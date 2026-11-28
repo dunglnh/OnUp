@@ -334,7 +334,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Turn right", "and", "you can see", "the library."],
         x: "We tell the way, and then we say what you can see: Turn right and you can see the library.", lv: 3 },
       { topic: "Unit 17 · In the City", type: "mc", q: "Ben walks to school, and the library is on his right. Then he walks home on that road. Where is the library now?",
-        o: ["It's on his left.", "It's on his right.", "It's at school.", "It's very nice."],
+        o: ["It's on his left.", "It's on his right.", "It's at home.", "It's very nice."],
         x: "When Ben walks to school, the library is on his right. When he walks home, it is on his left.", lv: 3 },
       { topic: "Unit 18 · At the Shopping Centre", type: "mc", q: "– Where's the gift shop? – ___",
         o: ["It's near the school.", "It's 30 000 dong.", "It's a nice gift.", "I like the gift shop."],
