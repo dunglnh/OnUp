@@ -543,8 +543,9 @@ window.ONTAP_SEED_BANKS = [
       "Viết tên cơ quan, tổ chức": [0, 1, 0], "Lựa chọn từ ngữ": [0, 1, 1], "Dấu câu": [0, 0, 1], "Danh từ": [0, 1, 0],
       "Động từ": [1, 0, 0], "Tính từ": [0, 1, 0], "Chính tả": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 4 · Kiểm tra cuối năm học (Global Success 4 tập hai, Unit 11–20, Review 3, 4; Phiên N15). Kho câu = 24 câu riêng trong
-     file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo
+  /* Tiếng Anh 4 · Kiểm tra cuối năm học (Global Success 4 tập hai, Unit 11–20, Review 3, 4; Phiên N15). Kho câu = 59 câu riêng trong
+     file (1 đoạn đọc; Phiên BS4-5-ta thêm 35 câu để mỗi Unit 11–20 có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1
+     đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo
      Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 18, 20 mỗi Unit 3), Reading 3 câu (một đoạn 3 câu mức 1-2-3, nên lần rút
      nào cũng lấy trọn một đoạn, đúng mức). Câu phát âm (âm trong từ của Unit 11–15) và trọng âm (Unit 16–20) nằm ở ô Hiểu của Unit
      đó. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút câu, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó
@@ -2390,10 +2391,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 1 · My Friends", 6, "ck1"], ["Unit 2 · Time and Daily Routines", 8, "ck1"], ["Unit 3 · My Week", 6, "ck1"],
     ["Unit 4 · My Birthday Party", 8, "ck1"], ["Unit 5 · Things We Can Do", 6, "ck1"], ["Unit 6 · Our School Facilities", 6, "ck1"],
     ["Unit 7 · Our Timetables", 6, "ck1"], ["Unit 8 · My Favourite Subjects", 6, "ck1"], ["Unit 9 · Our Sports Day", 6, "ck1"],
-    ["Unit 10 · Our Summer Holidays", 6, "ck1"], ["Reading", 21, "ck1 ck2"], ["Unit 11 · My Home", 6, "ck2"], ["Unit 12 · Jobs", 7, "ck2"],
-    ["Unit 13 · Appearance", 6, "ck2"], ["Unit 14 · Daily Activities", 6, "ck2"], ["Unit 15 · My Family's Weekends", 6, "ck2"],
-    ["Unit 16 · Weather", 6, "ck2"], ["Unit 17 · In the City", 6, "ck2"], ["Unit 18 · At the Shopping Centre", 8, "ck2"],
-    ["Unit 19 · The Animal World", 6, "ck2"], ["Unit 20 · At Summer Camp", 8, "ck2"]
+    ["Unit 10 · Our Summer Holidays", 6, "ck1"], ["Reading", 21, "ck1 ck2"], ["Unit 11 · My Home", 10, "ck2"], ["Unit 12 · Jobs", 10, "ck2"],
+    ["Unit 13 · Appearance", 10, "ck2"], ["Unit 14 · Daily Activities", 10, "ck2"], ["Unit 15 · My Family's Weekends", 10, "ck2"],
+    ["Unit 16 · Weather", 10, "ck2"], ["Unit 17 · In the City", 10, "ck2"], ["Unit 18 · At the Shopping Centre", 10, "ck2"],
+    ["Unit 19 · The Animal World", 10, "ck2"], ["Unit 20 · At Summer Camp", 10, "ck2"]
   ],
   "4-tincn.js": [
     ["Tin học · Phần cứng và phần mềm", 4, "ck1"], ["Tin học · Gõ bàn phím đúng cách", 4, "ck1"],
