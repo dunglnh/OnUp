@@ -543,12 +543,12 @@ window.ONTAP_SEED_BANKS = [
       "Viết tên cơ quan, tổ chức": [0, 1, 0], "Lựa chọn từ ngữ": [0, 1, 1], "Dấu câu": [0, 0, 1], "Danh từ": [0, 1, 0],
       "Động từ": [1, 0, 0], "Tính từ": [0, 1, 0], "Chính tả": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 4 · Kiểm tra cuối năm học (Global Success 4 tập hai, Unit 11–20, Review 3, 4; Phiên N15). Kho câu = 24 câu riêng trong
-     file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo
-     Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 18, 20 mỗi Unit 3), Reading 3 câu (một đoạn 3 câu mức 1-2-3, nên lần rút
-     nào cũng lấy trọn một đoạn, đúng mức). Câu phát âm (âm trong từ của Unit 11–15) và trọng âm (Unit 16–20) nằm ở ô Hiểu của Unit
-     đó. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút câu, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó
-     rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 4 · Kiểm tra cuối năm học (Global Success 4 tập hai, Unit 11–20, Review 3, 4; Phiên N15). Kho câu = 59 câu riêng trong
+     file (1 đoạn đọc; Phiên BS4-5-ta thêm 35 câu để mỗi Unit 11–20 có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1
+     đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit
+     18, 20 mỗi Unit 3), Reading 3 câu (một đoạn 3 câu mức 1-2-3, nên lần rút nào cũng lấy trọn một đoạn, đúng mức). Câu phát âm (âm
+     trong từ của Unit 11–15) và trọng âm (Unit 16–20) nằm ở ô Hiểu của Unit đó. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có
+     rút câu, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta4-ck2-de1", title: "Tiếng Anh 4 · Cuối năm · Đề 1", grade: 4, subject: "Tiếng Anh", minutes: 35, n: 25, file: "4-ta.js" },
   { id: "ta4-ck2-de2", title: "Tiếng Anh 4 · Cuối năm · Đề 2", grade: 4, subject: "Tiếng Anh", minutes: 35, n: 25, file: "4-ta.js" },
   { id: "ta4-ck2-ngau-nhien", title: "Tiếng Anh 4 · Cuối năm · Đề ngẫu nhiên", grade: 4, subject: "Tiếng Anh", minutes: 35, n: 25, file: "4-ta.js",
@@ -1494,10 +1494,11 @@ window.ONTAP_SEED_BANKS = [
       "Unit 7 · Our Favourite School Activities": [0, 1, 1], "Unit 8 · In Our Classroom": [1, 1, 0], "Unit 9 · Our Outdoor Activities": [1, 1, 1],
       "Unit 10 · Our School Trip": [1, 0, 1], "Reading": [1, 1, 1] } } },
   /* Tiếng Anh 5 · Kiểm tra cuối năm học (Global Success 5 tập hai, Units 11–20, Review 3–4; Phiên N5-ck2-ta). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
-     độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 11, 14 ba câu), Reading 3 câu một
-     đoạn đọc (mức 1-2-3). Hai đề cố định và phần câu riêng đều chia đúng ma trận: mỗi ô rút 1 câu và có 3 câu (một câu ở mỗi đề cố
-     định, một câu riêng), nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu nghe, câu phát âm. */
+     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 59 câu riêng trong file (Phiên BS4-5-ta thêm 34 câu để mỗi Unit 11–20 có
+     10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
+     10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 11, 14 ba câu), Reading 3 câu một đoạn đọc (mức 1-2-3). Hai đề cố định và 25 câu riêng đầu
+     đều chia đúng ma trận: mỗi ô rút 1 câu và có từ 3 câu (một câu ở mỗi đề cố định, một câu riêng trở lên), nên học sinh đã làm một đề
+     cố định vẫn gặp câu mới. Không có câu nghe, câu phát âm. */
   { id: "ta5-ck2-de1", title: "Tiếng Anh 5 · Cuối năm · Đề 1", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js" },
   { id: "ta5-ck2-de2", title: "Tiếng Anh 5 · Cuối năm · Đề 2", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js" },
   { id: "ta5-ck2-ngau-nhien", title: "Tiếng Anh 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js",
@@ -2390,10 +2391,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 1 · My Friends", 6, "ck1"], ["Unit 2 · Time and Daily Routines", 8, "ck1"], ["Unit 3 · My Week", 6, "ck1"],
     ["Unit 4 · My Birthday Party", 8, "ck1"], ["Unit 5 · Things We Can Do", 6, "ck1"], ["Unit 6 · Our School Facilities", 6, "ck1"],
     ["Unit 7 · Our Timetables", 6, "ck1"], ["Unit 8 · My Favourite Subjects", 6, "ck1"], ["Unit 9 · Our Sports Day", 6, "ck1"],
-    ["Unit 10 · Our Summer Holidays", 6, "ck1"], ["Reading", 21, "ck1 ck2"], ["Unit 11 · My Home", 6, "ck2"], ["Unit 12 · Jobs", 7, "ck2"],
-    ["Unit 13 · Appearance", 6, "ck2"], ["Unit 14 · Daily Activities", 6, "ck2"], ["Unit 15 · My Family's Weekends", 6, "ck2"],
-    ["Unit 16 · Weather", 6, "ck2"], ["Unit 17 · In the City", 6, "ck2"], ["Unit 18 · At the Shopping Centre", 8, "ck2"],
-    ["Unit 19 · The Animal World", 6, "ck2"], ["Unit 20 · At Summer Camp", 8, "ck2"]
+    ["Unit 10 · Our Summer Holidays", 6, "ck1"], ["Reading", 21, "ck1 ck2"], ["Unit 11 · My Home", 10, "ck2"], ["Unit 12 · Jobs", 10, "ck2"],
+    ["Unit 13 · Appearance", 10, "ck2"], ["Unit 14 · Daily Activities", 10, "ck2"], ["Unit 15 · My Family's Weekends", 10, "ck2"],
+    ["Unit 16 · Weather", 10, "ck2"], ["Unit 17 · In the City", 10, "ck2"], ["Unit 18 · At the Shopping Centre", 10, "ck2"],
+    ["Unit 19 · The Animal World", 10, "ck2"], ["Unit 20 · At Summer Camp", 10, "ck2"]
   ],
   "4-tincn.js": [
     ["Tin học · Phần cứng và phần mềm", 4, "ck1"], ["Tin học · Gõ bàn phím đúng cách", 4, "ck1"],
@@ -2458,10 +2459,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 4 · Our Free-Time Activities", 9, "ck1"], ["Unit 5 · My Future Job", 6, "ck1"], ["Unit 6 · Our School Rooms", 6, "ck1"],
     ["Unit 7 · Our Favourite School Activities", 6, "ck1"], ["Unit 8 · In Our Classroom", 6, "ck1"],
     ["Unit 9 · Our Outdoor Activities", 9, "ck1"], ["Unit 10 · Our School Trip", 6, "ck1"], ["Reading", 18, "ck1 ck2"],
-    ["Unit 11 · Family Time", 9, "ck2"], ["Unit 12 · Our Tet Holiday", 6, "ck2"], ["Unit 13 · Our Special Days", 6, "ck2"],
-    ["Unit 14 · Staying Healthy", 9, "ck2"], ["Unit 15 · Our Health", 6, "ck2"], ["Unit 16 · Seasons and the Weather", 6, "ck2"],
-    ["Unit 17 · Stories for Children", 6, "ck2"], ["Unit 18 · Means of Transport", 6, "ck2"], ["Unit 19 · Places of Interest", 6, "ck2"],
-    ["Unit 20 · Our Summer Holidays", 6, "ck2"]
+    ["Unit 11 · Family Time", 10, "ck2"], ["Unit 12 · Our Tet Holiday", 10, "ck2"], ["Unit 13 · Our Special Days", 10, "ck2"],
+    ["Unit 14 · Staying Healthy", 10, "ck2"], ["Unit 15 · Our Health", 10, "ck2"], ["Unit 16 · Seasons and the Weather", 10, "ck2"],
+    ["Unit 17 · Stories for Children", 10, "ck2"], ["Unit 18 · Means of Transport", 10, "ck2"], ["Unit 19 · Places of Interest", 10, "ck2"],
+    ["Unit 20 · Our Summer Holidays", 10, "ck2"]
   ],
   "5-tincn.js": [
     ["Tin học · Làm được gì với máy tính", 2, "ck1"], ["Tin học · Tìm kiếm thông tin trên website", 4, "ck1"],
