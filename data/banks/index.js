@@ -2786,8 +2786,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Câu rút gọn", 3, "ck1"], ["Câu đặc biệt", 3, "ck1"], ["Giải mã những bí mật", 30, "gk2 ck2"], ["Hồn thơ muôn điệu", 30, "gk2 ck2"],
     ["Các kiểu câu ghép", 10, "gk2 ck2"], ["Phương tiện nối các vế câu ghép", 10, "gk2"], ["Lựa chọn câu đơn hoặc câu ghép", 10, "gk2 ck2"],
     ["Nghĩa của từ ngữ", 10, "gk2"], ["Sự phát triển của từ vựng", 10, "gk2 ck2"], ["Biện pháp tu từ", 10, "gk2 ck2"],
-    ["Tiếng nói của lương tri", 12, "ck2"], ["Đi và suy ngẫm", 12, "ck2"], ["Tên viết tắt các tổ chức quốc tế", 6, "ck2"],
-    ["Biến đổi cấu trúc câu", 6, "ck2"], ["Mở rộng cấu trúc câu", 6, "ck2"], ["Đọc hiểu truyện", 8, "vao10"],
+    ["Tiếng nói của lương tri", 12, "ck2"], ["Đi và suy ngẫm", 12, "ck2"], ["Tên viết tắt các tổ chức quốc tế", 10, "ck2"],
+    ["Biến đổi cấu trúc câu", 10, "ck2"], ["Mở rộng cấu trúc câu", 10, "ck2"], ["Đọc hiểu truyện", 8, "vao10"],
     ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
     ["Đọc hiểu kí", 8, "vao10"]
   ],

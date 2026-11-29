@@ -215,7 +215,33 @@ const CHECKS = [
     } })).map((c, i) => Object.assign(c, { id: [S.de1, S.de2, S.pool][i] })),
   { id: S.de1, has: "«Những chiếc lá vàng rơi xuống như những cánh bướm", right: (q) => { assert.ok(/ như /.test(trich(q.q)[0])); return "So sánh"; } },
   { id: S.de2, has: "«Tôi nhớ con đường đất đỏ, nhớ mái trường", right: (q) => { assert.ok(tu(trich(q.q)[0]).filter((w) => w === "nhớ").length >= 3, "lặp «nhớ»"); return "Điệp ngữ"; } },
-  { id: S.de2, has: "chọn câu ghép «Vì thường xuyên thức khuya nên", right: (q) => { assert.ok(/^Vì .+ nên /.test(trich(q.q)[0])); return q.o.find((o) => /quan hệ nguyên nhân – kết quả/.test(o)); } }
+  { id: S.de2, has: "chọn câu ghép «Vì thường xuyên thức khuya nên", right: (q) => { assert.ok(/^Vì .+ nên /.test(trich(q.q)[0])); return q.o.find((o) => /quan hệ nguyên nhân – kết quả/.test(o)); } },
+  /* ---- câu riêng thêm ở Phiên BS9-nho ---- */
+  { id: S.pool, has: "Biến đổi câu «Cơn bão đã quật đổ hàng cây ven đường.» thành câu bị động", right: (q) => {
+    // câu bị động: thêm «bị», cùng các từ của câu chủ động, đối tượng «hàng cây ven đường» lên đầu câu; chỉ một lựa chọn như vậy
+    const a = trich(q.q)[0], dung = q.o.filter((o) => tuiTu(o) === tu(a).concat("bị").sort().join(" ") && tu(o).slice(0, 4).join(" ") === "hàng cây ven đường");
+    assert.equal(dung.length, 1); return dung[0];
+  } },
+  { id: S.pool, has: "Viết lại câu «Khu rừng hồi sinh làm cả bản vui mừng.»", right: (q) => {
+    // cụm chủ ngữ – vị ngữ «khu rừng / hồi sinh» làm chủ ngữ thành «sự hồi sinh của khu rừng», phần còn lại giữ nguyên
+    const a = trich(q.q)[0], cn = "khu rừng", vn = "hồi sinh", con = "làm cả bản vui mừng";
+    assert.equal(a, "Khu rừng " + vn + " " + con + "."); return "Sự " + vn + " của " + cn + " " + con + ".";
+  } },
+  { id: S.pool, has: "Câu «Sách thì tôi đọc nhiều, còn truyện tranh thì tôi ít đọc.»", right: (q) => {
+    const ve = trich(q.q)[0].split(", còn "); assert.ok(/^Sách thì tôi /.test(ve[0]) && /^truyện tranh thì tôi /.test(ve[1]), "hai đối tượng đứng đầu hai vế, có «thì»");
+    return q.o.find((o) => /^Nêu hai thứ cần so sánh/.test(o));
+  } },
+  { id: S.pool, has: "đã giúp nhà mình trong việc sửa lại mái bếp.»", right: (q) => {
+    // hai câu cùng các từ (bỏ «trong», «của»), chỉ khác trật tự; từ ngữ đứng ngay sau «giúp» là chỗ sự giúp đỡ hướng vào
+    const [a, b] = trich(q.q), bo = (c, w) => tu(c).filter((x) => x !== w).sort().join(" "), sau = (c) => tu(c).slice(tu(c).indexOf("giúp") + 1, tu(c).indexOf("giúp") + 3).join(" ");
+    assert.equal(bo(a, "trong"), bo(b, "của"), "cùng các từ ngữ"); assert.equal(sau(a), "nhà mình"); assert.equal(sau(b), "việc sửa");
+    return q.o.find((o) => /^Vào công việc/.test(o));
+  } },
+  { id: S.pool, has: "Trong câu «Mẹ tin rằng con sẽ làm được.»", right: (q) => { const w = tu(trich(q.q)[0]); return w.slice(w.indexOf("rằng") + 1).join(" "); } },
+  { id: S.pool, has: "được mở rộng từ câu «Chiều nay đội tuyển sẽ về tới trường.»", right: (q) => {
+    const [a, b] = trich(q.q); assert.equal(a, "Có lẽ, " + b[0].toLowerCase() + b.slice(1), "chỉ thêm «Có lẽ» ở đầu câu"); return "Thành phần tình thái";
+  } },
+  { id: S.pool, has: "«Giữa trưa hè nắng gắt, các chú công nhân", right: (q) => { assert.ok(/^Giữa [^,]+, .+ vẫn /.test(trich(q.q)[0]), "trạng ngữ nêu hoàn cảnh, vị ngữ có «vẫn»"); return q.o.find((o) => /chịu khó/.test(o)); } }
 ];
 CHECKS.forEach((c) => { c.re = new RegExp(c.has.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); });
 let n = 0;
@@ -242,9 +268,14 @@ const TEN = { // tên viết tắt: [tên tiếng Việt, tên tiếng Anh]
   APEC: ["Diễn đàn Hợp tác Kinh tế châu Á – Thái Bình Dương", "Asia-Pacific Economic Cooperation"],
   FAO: ["Tổ chức Lương thực và Nông nghiệp Liên hợp quốc", "Food and Agriculture Organization"],
   UNICEF: ["Quỹ Nhi đồng Liên hợp quốc", "United Nations International Children's Emergency Fund"],
-  UNESCO: ["Tổ chức Giáo dục, Khoa học và Văn hoá của Liên hợp quốc", "United Nations Educational, Scientific and Cultural Organization"]
+  UNESCO: ["Tổ chức Giáo dục, Khoa học và Văn hoá của Liên hợp quốc", "United Nations Educational, Scientific and Cultural Organization"],
+  // Phiên BS9-nho
+  IOC: ["Uỷ ban Olympic Quốc tế", "International Olympic Committee"],
+  WIPO: ["Tổ chức Sở hữu Trí tuệ Thế giới", "World Intellectual Property Organization"],
+  ICAO: ["Tổ chức Hàng không Dân dụng Quốc tế", "International Civil Aviation Organization"],
+  ITU: ["Liên minh Viễn thông Quốc tế", "International Telecommunication Union"]
 };
-const SAI = ["IFM", "MIF", "Imf", "ANSEA", "Asean", "asean"]; // cách viết sai cố ý, chỉ ở lựa chọn sai của câu về cách viết
+const SAI = ["IFM", "MIF", "Imf", "ANSEA", "Asean", "asean", "WPIO", "Wipo", "TCSH", "Itu"]; // cách viết sai cố ý, chỉ ở lựa chọn sai của câu về cách viết
 const PHO_BIEN = ["UNESCO"]; // tên viết tắt quen thuộc, đoạn đọc dùng không cần chú thích
 const tat = (en) => en.split(/[\s-]+/).filter((w) => !/^(of|and|the)$/i.test(w)).map((w) => w[0].toUpperCase()).join("");
 Object.entries(TEN).forEach(([a, [, en]]) => assert.equal(tat(en), a, `${a}: chữ cái đầu của «${en}»`));
