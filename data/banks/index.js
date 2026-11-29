@@ -1635,12 +1635,12 @@ window.ONTAP_SEED_BANKS = [
 
   /* Tiếng Anh 12 · Kiểm tra giữa học kì II (Global Success 12, Units 6–7 và ôn Units 1–5; Phiên N12-gk2-ta). Khối 12 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo đề cương giữa kì II (Units 6–7); trường đã học Unit 8 thì đối chiếu đề
-     cương của trường (lời dặn của đề). Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1
-     đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (từ đồng âm của
+     cương của trường (lời dặn của đề). Kho câu = 29 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm 4 câu Review of Units
+     1–5 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (từ đồng âm của
      Unit 6, âm /r/ nối của Unit 7), Unit 6 8, Unit 7 7 (ô Hiểu, Vận dụng của mỗi Unit rút 2 câu: một câu ngữ pháp, một câu khác),
      Review of Units 1–5 2 (ngữ pháp của học kì I, như kho Tiếng Anh 9 giữa kì II), Cloze 3 (một đoạn điền 3 chỗ trống mức 1-2-3),
-     Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và câu riêng đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có gấp ba
-     số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+     Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có
+     từ gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta12-gk2-de1", title: "Tiếng Anh 12 · Giữa kì II · Đề 1", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-gk2-de2", title: "Tiếng Anh 12 · Giữa kì II · Đề 2", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-gk2-ngau-nhien", title: "Tiếng Anh 12 · Giữa kì II · Đề ngẫu nhiên", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js",
@@ -1833,12 +1833,13 @@ window.ONTAP_SEED_BANKS = [
   { id: "van12-tn-de5", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 5", grade: 12, subject: "Ngữ văn", minutes: 120, n: 7, file: "12-van.js", pts: 10, auto: 3 },
 
   /* Tiếng Anh 12 · Kiểm tra cuối năm học (Global Success 12, Units 6–10, Review 3, 4, trọng tâm Units 8–10; Phiên N12-ck2-ta). Khối 12
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2
-     đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Tiếng Anh
+     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm
+     1 câu Unit 10 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng
+     có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Tiếng Anh
      12 cuối kì I: Pronunciation 2 (ngữ điệu câu hỏi của Unit 10; đồng hóa âm của Unit 8, trọng âm câu của Unit 9), Unit 6, 7, 10 mỗi
      Unit 3, Unit 8, 9 mỗi Unit 4 (trọng tâm Units 8–10: 11 câu, ôn Units 6–7: 6 câu, chữ chủ đề như kho giữa kì II), Cloze 3 (một đoạn
-     điền 3 chỗ trống mức 1-2-3), Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và câu riêng đều chia đúng ma trận nên ô (chủ
-     đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+     điền 3 chỗ trống mức 1-2-3), Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận nên ô
+     (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta12-ck2-de1", title: "Tiếng Anh 12 · Cuối năm · Đề 1", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-ck2-de2", title: "Tiếng Anh 12 · Cuối năm · Đề 2", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-ck2-ngau-nhien", title: "Tiếng Anh 12 · Cuối năm · Đề ngẫu nhiên", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js",
@@ -2940,8 +2941,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Pronunciation", 18, "ck1 gk2 ck2"], ["Unit 1 · Life Stories We Admire", 9, "ck1"], ["Unit 2 · A Multicultural World", 9, "ck1"],
     ["Unit 3 · Green Living", 9, "ck1"], ["Unit 4 · Urbanisation", 12, "ck1"], ["Unit 5 · The World of Work", 12, "ck1"],
     ["Cloze", 147, "ck1 gk2 ck2 tn"], ["Reading", 207, "ck1 gk2 ck2 tn"], ["Unit 6 · Artificial Intelligence", 33, "gk2 ck2"],
-    ["Unit 7 · The World of Mass Media", 30, "gk2 ck2"], ["Review of Units 1–5", 6, "gk2"], ["Unit 8 · Wildlife Conservation", 12, "ck2"],
-    ["Unit 9 · Career Paths", 12, "ck2"], ["Unit 10 · Lifelong Learning", 9, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
+    ["Unit 7 · The World of Mass Media", 30, "gk2 ck2"], ["Review of Units 1–5", 10, "gk2"], ["Unit 8 · Wildlife Conservation", 12, "ck2"],
+    ["Unit 9 · Career Paths", 12, "ck2"], ["Unit 10 · Lifelong Learning", 10, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
   ],
   "12-tin.js": [
     ["Làm quen với Trí tuệ nhân tạo", 9, "ck1 tn"], ["Trí tuệ nhân tạo trong khoa học và đời sống", 11, "ck1 tn"],

@@ -1,5 +1,6 @@
 // Kiểm tra ngân hàng Tiếng Anh 12 giữa kì II của Phiên N12-gk2-ta (data/banks/12-ta.js, ta12-gk2-*), theo mẫu tests/ta12-ck1.js,
-// tests/ta9-gk2.js, tests/ta9-gk1.js. Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên. Số câu, số đề lấy từ danh mục (không ghi cứng);
+// tests/ta9-gk2.js, tests/ta9-gk1.js. Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên (25 câu chia đúng ma trận; Phiên BS12 thêm 4 câu
+// ôn Units 1–5 sau 25 câu đó, đúng ô ở THEM). Số câu, số đề lấy từ danh mục (không ghi cứng);
 // ma trận 10 – 8 – 7 như mọi kho lớp 12 (đoạn “Chung của các phiên lớp 12” của docs/KE-HOACH-NOI-DUNG.md): Pronunciation, Unit 6, 7,
 // hai câu ôn Units 1–5 mỗi đề (như kho Tiếng Anh 9 giữa kì II), Cloze, Reading.
 // Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho):
@@ -14,7 +15,9 @@
 //   tính từ + danh từ số ít + that, such + tính từ + danh từ số nhiều + that, so many + danh từ số nhiều + that (loiKQ); câu nối, câu đồng
 //   nghĩa giữ hai vế và quan hệ kết quả;
 // - ôn Units 1–5: learn about (động từ + giới từ của Unit 3), quá khứ tiếp diễn và quá khứ đơn (Unit 1), mạo từ (Unit 2), so sánh kép
-//   (Unit 4), hiện tại hoàn thành với for (Unit 4), câu phức với although (Unit 5); mỗi câu ôn không trùng đáp án câu nào của kho cuối kì I;
+//   (Unit 4), hiện tại hoàn thành với for (Unit 4), câu phức với although (Unit 5); Phiên BS12 thêm respond to (Unit 3), so sánh nhất +
+//   present perfect + ever (Unit 4), mệnh đề quan hệ which thay cho cả câu trước (Unit 3, tính lại câu nối), câu ghép với so (Unit 5,
+//   tính lại từ câu gốc có because); mỗi câu ôn không trùng đáp án câu nào của kho cuối kì I;
 // - Cloze: cụm từ cố định (free of charge, open to, log in), câu sai khiến, so … that, liên từ theo quan hệ ý có tín hiệu trong đoạn;
 // - câu khác của Unit 6, 7: nghĩa của từ (gần nghĩa, trái nghĩa) theo bảng, dạng của từ theo bảng họ từ, Everyday English (ngắt lời lịch
 //   sự, bắt chuyện), câu đúng/sai 4 ý về biểu đồ tròn tính lại từ số liệu trong đề, câu sắp xếp câu thành đoạn văn, thư, hội thoại.
@@ -81,7 +84,15 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
 assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
 assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 assert.equal(sum(cells.map(sum)), p.n, "ma trận đủ số câu của đề");
-const NGUON = [[d1.questions, "Đề 1", S.de1], [d2.questions, "Đề 2", S.de2], [rieng, "câu riêng", S.pool]];
+// 25 câu riêng đầu tiên chia đúng ma trận như mỗi đề cố định. Phiên BS12 thêm 4 câu ôn Units 1–5 (sau 25 câu đó) ở các ô ghi trong THEM
+// (chỉ ô có rút câu), để chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề” (đoạn đầu nhóm “bổ sung câu cho chủ đề ít câu”, mục 7 của
+// docs/KE-HOACH-NOI-DUNG.md); cách làm như tests/ta9-gk2.js (Phiên BS9-nho)
+const RIENG_GOC = 25, rieng0 = rieng.slice(0, RIENG_GOC), them = rieng.slice(RIENG_GOC);
+const THEM = { "Review of Units 1–5|2": 2, "Review of Units 1–5|3": 2 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+{ const demThem = {}; them.forEach((q) => { const k = q.topic + "|" + q.lv; demThem[k] = (demThem[k] || 0) + 1; });
+  assert.deepEqual(demThem, THEM, "câu riêng của Phiên BS12 nằm đúng các ô ghi trong THEM"); }
+const NGUON = [[d1.questions, "Đề 1", S.de1], [d2.questions, "Đề 2", S.de2], [rieng0, "câu riêng", S.pool]];
 NGUON.forEach(([d, at]) => {
   assert.deepEqual([...new Set(d.map((q) => q.topic))], TOPICS, `${at}: đủ chủ đề, theo thứ tự của ma trận`);
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${at}: đúng ma trận ở chủ đề ${t}`));
@@ -345,7 +356,7 @@ const loiMaoTu = (s) => {
   return loi;
 };
 // ôn Unit 3: động từ + giới từ (khung Remember! tr. 34)
-const VP = { learn: "about" }, VP_GOC = ["learn about"];
+const VP = { learn: "about", respond: "to" }, VP_GOC = ["learn about", "respond to"];
 // ôn Unit 4: so sánh kép (The + so sánh hơn …, the + so sánh hơn …); hiện tại hoàn thành phủ định với for + khoảng thời gian
 const ssKep = (s) => /^the (more|less|\w+er) [^,]+, the (more|less|\w+er)\b/i.test(s);
 const KHOANG = /\b(two|three|four|five|six) (days|weeks|months|years)\b/;
@@ -468,6 +479,29 @@ const CHECKS = [
   { has: "The online course was free, but", right: (q) => motLuaChon(q, (o) => !loiNoi(o).length && QH[lienTu(o) || (/, (so|but) /.exec(o) || [])[1]] === "trái ngược") },
   { has: "you practise speaking English, the more confident", right: (q) => motLuaChon(q, (o) => ssKep(dien(q, o))) },
   { has: "The last time I watched TV was two weeks ago", right: (q) => motLuaChon(q, httPhuDinh) },
+  // Phiên BS12
+  { has: "Our new manager ___ every email", right: (q) => {
+    assert.ok(VP_GOC.includes("respond " + VP.respond), "respond to có trong khung của sách");
+    q.o.forEach((o) => assert.ok(/^responded \w+$/.test(o), "mọi lựa chọn là responded + một giới từ"));
+    return motLuaChon(q, (o) => o === "responded " + VP.respond);
+  } },
+  { has: "the most beautiful place I ___", right: (q) => {
+    assert.ok(/\bthe most \w+ \w+ I ___/.test(q.q), "so sánh nhất, chủ ngữ I");
+    return motLuaChon(q, (o) => /^have ever \w+ed$/.test(o), "present perfect + ever, hợp chủ ngữ I");
+  } },
+  { has: "The new bus line runs every ten minutes. This has made", right: (q) => {
+    // câu sau mở đầu bằng This (nói về cả câu trước) → , which + phần còn lại của câu sau
+    const [a, b] = trongNgoac(q.q).split(/(?<=\.) /);
+    assert.ok(/^This /.test(b), "câu sau mở đầu bằng This");
+    return motLuaChon(q, (o) => o === a.replace(/\.$/, "") + ", which " + b.replace(/^This /, ""));
+  } },
+  { has: "Lan didn't apply for the job because she didn't have enough experience", right: (q) => {
+    // X because Y → Y, so X (đổi chỗ tên và đại từ); so chỉ kết quả
+    const [x, y] = trongNgoac(q.q).replace(/\.$/, "").split(" because ");
+    assert.equal(QH.so, "kết quả");
+    const want = y.replace(/^she /, "Lan ") + ", so " + x.replace(/^Lan /, "she ") + ".";
+    return motLuaChon(q, (o) => !loiNoi(o).length && o === want);
+  } },
   // Cloze
   ...Object.entries({ "photo-day": 1, "podcast-contest": 1, "max-robot": 1 }).map(([pp, k]) => ({ has: "", p: pp, k, right: (q) => {
     const c = Object.keys(CUM).find((x) => PSG[q.p].text.includes(x.replace("___", "(1) ___"))); assert.ok(c, "chỗ trống (1) là cụm từ cố định trong bảng: " + q.p);
@@ -522,7 +556,7 @@ assert.equal(kho.filter((q) => q.topic === "Reading" || daTinh.has(q) || tuVung.
   const ck1 = bank("ta12-ck1-ngau-nhien").questions, da = (q) => String(q.type === "mc" ? q.o[0] : q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.o.join(" ") : q.o.join(" ")).toLowerCase();
   const daCk1 = new Set(ck1.map(da));
   kho.filter((q) => q.topic === ON).forEach((q) => assert.ok(!daCk1.has(da(q)), "câu ôn trùng đáp án của kho cuối kì I: " + ten.get(q)));
-  assert.equal(kho.filter((q) => q.topic === ON).length, 6, "sáu câu ôn: learn about, quá khứ tiếp diễn, mạo từ, so sánh kép, hiện tại hoàn thành, although");
+  assert.equal(kho.filter((q) => q.topic === ON).length, 10, "mười câu ôn: learn about, quá khứ tiếp diễn, mạo từ, so sánh kép, hiện tại hoàn thành, although; Phiên BS12 thêm respond to, the most … have ever, which thay cho cả câu, so");
 }
 
 /* ---------- đề bài không trùng câu nào khác trong file (Rút ra N8) ---------- */

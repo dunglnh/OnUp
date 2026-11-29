@@ -90,7 +90,15 @@ assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng
 assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 assert.equal(sum(cells.map(sum)), p.n, "ma trận đủ số câu của đề");
 // câu của mỗi đề cố định lấy từ kho (bản chép có src), để dùng chung với các bảng theo câu bên dưới
-const NGUON = [[kho.filter((q) => q.src === S.de1), "Đề 1", S.de1], [kho.filter((q) => q.src === S.de2), "Đề 2", S.de2], [rieng, "câu riêng", S.pool]];
+// 25 câu riêng đầu tiên chia đúng ma trận như mỗi đề cố định. Phiên BS12 thêm 1 câu Unit 10 (sau 25 câu đó) ở ô ghi trong THEM, để chủ
+// đề có 10 câu chấm tự động cho đề “Ôn chủ đề” (đoạn đầu nhóm “bổ sung câu cho chủ đề ít câu”, mục 7 của docs/KE-HOACH-NOI-DUNG.md);
+// cách làm như tests/ta12-gk2.js, tests/ta9-ck2.js
+const RIENG_GOC = 25, rieng0 = rieng.slice(0, RIENG_GOC), them = rieng.slice(RIENG_GOC);
+const THEM = { "Unit 10 · Lifelong Learning|3": 1 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+{ const demThem = {}; them.forEach((q) => { const k = q.topic + "|" + q.lv; demThem[k] = (demThem[k] || 0) + 1; });
+  assert.deepEqual(demThem, THEM, "câu riêng của Phiên BS12 nằm đúng các ô ghi trong THEM"); }
+const NGUON = [[kho.filter((q) => q.src === S.de1), "Đề 1", S.de1], [kho.filter((q) => q.src === S.de2), "Đề 2", S.de2], [rieng0, "câu riêng", S.pool]];
 assert.deepEqual(NGUON.slice(0, 2).map(([d]) => d.length), [d1.n, d2.n], "kho có đủ câu của hai đề cố định");
 NGUON.forEach(([d, at]) => {
   assert.deepEqual([...new Set(d.map((q) => q.topic))], TOPICS, `${at}: đủ chủ đề, theo thứ tự của ma trận`);
@@ -502,6 +510,11 @@ const CHECKS = [
     return motLuaChon(q, (o) => !loiTT(o).length && /\bnot to\b/.test(o) === phuDinh && /\btold us\b/.test(o));
   } },
   { has: "my aunt offered me to cook", np: 1, right: (q) => kiemLoi(q, loiTT, "offered to cook") },
+  // Phiên BS12: tường thuật lời đề nghị lịch sự (Could you …, please?) bằng ask + tân ngữ + to-infinitive
+  { has: "Grandpa said to me", np: 1, right: (q) => {
+    assert.ok(/^Could you \w+ me\b.*please\?$/.test(trongNgoac(q.q)), "câu gốc là lời đề nghị lịch sự");
+    return motLuaChon(q, (o) => !loiTT(o).length && /\basked me to show him\b/.test(o) && !/\bnot to\b/.test(o));
+  } },
   { has: "advised my grandfather ___ (not / sit)", np: 1, right: (q) => {
     const c = (f) => dien(q, f).replace(" (not / sit)", "");
     assert.deepEqual(loiTT(c(q.ans[0])), []); assert.ok(/\bnot\b/.test(q.ans[0]), "từ trong ngoặc có not: lời khuyên phủ định");
@@ -590,7 +603,8 @@ Object.entries(O_NP).forEach(([u, l]) => {
   const t = `Unit ${u} · ${UNITS[u]}`;
   kho.filter((q) => q.topic === t && q.lv === 1).forEach((q) => assert.ok(tuVung.includes(q), `ô (${t}, Biết) chỉ có câu từ vựng: ` + ten.get(q)));
   kho.filter((q) => q.topic === t && NP.has(q)).forEach((q) => assert.equal(q.lv, l, `câu ngữ pháp của ${t} ở ô mức ${l}: ` + ten.get(q)));
-  NGUON.forEach(([, at, id]) => assert.equal(kho.filter((q) => q.src === id && q.topic === t && NP.has(q)).length, 1, `${at}: ${t} đúng một câu ngữ pháp`));
+  // (25 câu riêng đầu; câu Phiên BS12 thêm sau đó không tính)
+  NGUON.forEach(([d, at]) => assert.equal(d.filter((q) => q.topic === t && NP.has(q)).length, 1, `${at}: ${t} đúng một câu ngữ pháp`));
 });
 { const da = [...NP].map((q) => String(q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.o.join() : q.o[0]).toLowerCase()); assert.equal(new Set(da).size, da.length, "mỗi câu ngữ pháp một đáp án riêng"); }
 // Cloze dùng điểm ngữ pháp, từ của Unit 8–10 (điều kiện, cụm động từ ba từ, câu tường thuật)
