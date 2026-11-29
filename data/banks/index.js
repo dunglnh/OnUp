@@ -636,8 +636,9 @@ window.ONTAP_SEED_BANKS = [
       "Nghĩa của từ": [0, 1, 0], "Văn bản và đoạn văn": [1, 0, 0], "Từ đơn và từ phức": [1, 0, 0],
       "Cụm danh từ, cụm động từ, cụm tính từ": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 6 · Kiểm tra cuối năm học (Global Success 6, Unit 7–12, Review 3, 4, trọng tâm Unit 10–12; Phiên N20). Kho câu = 25 câu
-     riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu:
+  /* Tiếng Anh 6 · Kiểm tra cuối năm học (Global Success 6, Unit 7–12, Review 3, 4, trọng tâm Unit 10–12; Phiên N20). Kho câu = 26 câu
+     riêng trong file (2 đoạn đọc; Phiên BS6-nho thêm 1 câu Unit 12 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố
+     định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu:
      Pronunciation 2 (âm của Unit 7–9, trọng âm từ hai âm tiết của Unit 10), Unit 7, 8, 9 mỗi Unit 3, Unit 10, 11 mỗi Unit 4, Unit 12 3,
      Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định chia đúng ma trận nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô
      đó rút; câu riêng chỉ ở ô có rút câu. Không có câu nghe, không có câu tự luận. */
@@ -2563,7 +2564,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 3 · My Friends", 29, "gk1 ck1"], ["Unit 4 · My Neighbourhood", 9, "ck1"], ["Unit 5 · Natural Wonders of Viet Nam", 9, "ck1"],
     ["Unit 6 · Our Tet Holiday", 9, "ck1"], ["Reading", 56, "gk1 ck1 gk2 ck2"], ["Unit 7 · Television", 25, "gk2 ck2"],
     ["Unit 8 · Sports and Games", 24, "gk2 ck2"], ["Unit 9 · Cities of the World", 25, "gk2 ck2"],
-    ["Unit 10 · Our Houses in the Future", 12, "ck2"], ["Unit 11 · Our Greener World", 12, "ck2"], ["Unit 12 · Robots", 9, "ck2"]
+    ["Unit 10 · Our Houses in the Future", 12, "ck2"], ["Unit 11 · Our Greener World", 12, "ck2"], ["Unit 12 · Robots", 10, "ck2"]
   ],
   "6-thunghiem.js": [
     ["Ngữ văn · Đọc hiểu", 3, ""], ["English · Reading", 2, ""], ["English · Vocabulary", 1, ""], ["KHTN · Đo lường", 2, ""],

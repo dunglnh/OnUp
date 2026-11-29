@@ -828,7 +828,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   /* ---------- Toán 6 · Kiểm tra cuối năm học (Kết nối tri thức, học kì II, Bài 23–43) ----------
-     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 50 câu riêng của đề ngẫu nhiên. Câu tự soạn. */
+     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 54 câu riêng của đề ngẫu nhiên (Phiên BS6-nho thêm 4 câu cuối về dữ liệu,
+     biểu đồ). Câu tự soạn. */
   "toan6-ck2-de1": {
     note: "Học kì II (Bài 23–43, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm, góc; dữ liệu, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép, xác suất thực nghiệm. Có lời giải từng câu.",
     questions: [
