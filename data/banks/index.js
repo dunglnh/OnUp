@@ -604,11 +604,11 @@ window.ONTAP_SEED_BANKS = [
       "Công nghệ · Làm đèn lồng": [1, 0, 1], "Công nghệ · Làm chuồn chuồn thăng bằng": [1, 1, 0] } } },
 
   /* Toán 6 · Kiểm tra cuối năm học (Kết nối tri thức, học kì II, Bài 23–43: Chương VI Phân số, Chương VII Số thập phân, Chương VIII
-     Những hình hình học cơ bản, Chương IX Dữ liệu và xác suất thực nghiệm; Phiên N18). Kho câu = 50 câu riêng trong file + 50 câu của
-     2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 15 chủ đề: phân số 5 câu (Bài 23–27),
+     Những hình hình học cơ bản, Chương IX Dữ liệu và xác suất thực nghiệm; Phiên N18). Kho câu = 54 câu riêng trong file (Phiên BS6-nho
+     thêm 4 câu cuối để hai chủ đề dữ liệu, biểu đồ có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 15 chủ đề: phân số 5 câu (Bài 23–27),
      số thập phân và tỉ số phần trăm 5 (Bài 28–31), hình học 8 (Bài 32–37), dữ liệu và xác suất 7 (Bài 38–43); chủ đề Bài 23–35 đúng
-     chữ của kho giữa kì II. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng gấp đôi số câu ô đó rút, nên ô (chủ đề, mức)
-     nào cũng có gấp bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Bốn câu tự luận chỉ ở hai ô Vận dụng rút
+     chữ của kho giữa kì II. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng từ gấp đôi số câu ô đó rút, nên ô (chủ đề, mức)
+     nào cũng có từ gấp bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Bốn câu tự luận chỉ ở hai ô Vận dụng rút
      1 câu (Hai bài toán về phân số; Đoạn thẳng, trung điểm): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan6-ck2-de1", title: "Toán 6 · Cuối năm · Đề 1", grade: 6, subject: "Toán", minutes: 45, n: 25, file: "6-toan.js" },
   { id: "toan6-ck2-de2", title: "Toán 6 · Cuối năm · Đề 2", grade: 6, subject: "Toán", minutes: 45, n: 25, file: "6-toan.js" },
@@ -2585,7 +2585,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Nhân, chia phân số", 12, "gk2 ck2"], ["Hai bài toán về phân số", 10, "gk2 ck2"], ["Số thập phân", 12, "gk2 ck2"],
     ["Tính toán với số thập phân", 13, "gk2 ck2"], ["Làm tròn và ước lượng", 12, "gk2 ck2"], ["Tỉ số, tỉ số phần trăm", 18, "gk2 ck2"],
     ["Điểm, đường thẳng, tia", 19, "gk2 ck2"], ["Đoạn thẳng, trung điểm", 17, "gk2 ck2"], ["Góc, số đo góc", 16, "ck2"],
-    ["Dữ liệu, biểu đồ tranh", 8, "ck2"], ["Biểu đồ cột, biểu đồ cột kép", 8, "ck2"], ["Xác suất thực nghiệm", 12, "ck2"]
+    ["Dữ liệu, biểu đồ tranh", 10, "ck2"], ["Biểu đồ cột, biểu đồ cột kép", 10, "ck2"], ["Xác suất thực nghiệm", 12, "ck2"]
   ],
   "6-van.js": [
     ["Tôi và các bạn", 22, "gk1 ck1"], ["Dấu câu", 10, "gk1 ck1 gk2"], ["Từ đơn và từ phức", 24, "gk1 ck1 gk2 ck2"],
