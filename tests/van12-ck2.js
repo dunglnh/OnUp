@@ -249,7 +249,7 @@ const CHECKS = [
   { id: S.pool, has: "Quyền tác giả đối với một tác phẩm như bài thơ, bài hát", right: (q) => {
     // bảng giải thích thuật ngữ tr. 134: phát sinh khi tác phẩm được sáng tạo và thể hiện dưới một hình thức nhất định
     assert.ok(q.o.some((o) => /đăng kí/.test(o)) && q.o.some((o) => /in thành sách/.test(o)), "lựa chọn sai: đăng kí, in sách");
-    return motLuaChon(q, /được làm ra và mang một dạng cụ thể/); } },
+    return motLuaChon(q, /được sáng tác và ghi lại dưới dạng cụ thể/); } },
   { id: S.pool, has: "Nhóm của Hà dùng một bức ảnh ruộng bậc thang", right: (q) => {
     // dòng ghi đúng: có cả tên người chụp và tên báo đã đăng ảnh (lấy từ đề bài); chỉ một lựa chọn như vậy
     const ng = /nhiếp ảnh gia (.+?) chụp/.exec(q.q)[1], bao = /đăng trên (báo điện tử .+?) \(/.exec(q.q)[1];

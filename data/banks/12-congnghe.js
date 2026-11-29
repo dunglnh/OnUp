@@ -817,7 +817,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "congnghe12-ck2-ngau-nhien": {
     note: "Sách Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần hai Công nghệ điện tử. Cuối năm học (Chương V–IX, Bài 13–26, trọng tâm Chương VIII–IX): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường học sách Công nghệ 12 – Lâm nghiệp – Thuỷ sản thì phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
     questions: [
-      { topic: "Bo mạch lập trình vi điều khiển", type: "mc", q: "Một bo mạch lập trình chạy lặp mãi đoạn lệnh: digitalWrite(13, HIGH); delay(200); digitalWrite(13, LOW); delay(800); Biết LED nối với chân 13 sáng khi chân ở mức HIGH, lệnh delay(t) cho chương trình chờ t mili giây. Nhận xét nào đúng về LED?",
+      { topic: "Bo mạch lập trình vi điều khiển", type: "mc", q: "Một bo mạch lập trình chạy lặp mãi đoạn lệnh «digitalWrite(13, HIGH); delay(200); digitalWrite(13, LOW); delay(800);». Biết LED nối với chân 13 sáng khi chân ở mức HIGH, lệnh delay(t) cho chương trình chờ t mili giây. Nhận xét nào đúng về LED?",
         o: ["LED sáng 0,2 giây rồi tắt 0,8 giây, mỗi giây nháy một lần", "LED sáng 0,8 giây rồi tắt 0,2 giây, mỗi giây nháy một lần", "LED sáng 200 giây rồi tắt 800 giây, rồi lặp lại", "LED sáng liên tục vì đoạn lệnh được lặp lại mãi"],
         x: "Ghi HIGH ra chân 13 thì LED sáng, chờ 200 ms = 0,2 giây; ghi LOW thì LED tắt, chờ 800 ms = 0,8 giây. Một lượt lặp mất 0,2 + 0,8 = 1 giây, nên LED nháy mỗi giây một lần, thời gian sáng ngắn hơn thời gian tắt.", lv: 3 }
     ]
