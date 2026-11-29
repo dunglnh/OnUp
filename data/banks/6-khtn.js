@@ -594,7 +594,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Không được nhìn thẳng vào Mặt Trời vì ánh sáng rất mạnh của nó có thể làm hỏng mắt, nhất là khi nhìn qua kính lúp hay ống nhòm thường. Các nhà thiên văn chụp ảnh bề mặt Mặt Trời qua loại kính thiên văn đặc biệt.", lv: 1 },
       { topic: "Hệ Mặt Trời, Ngân Hà", type: "mc", q: "Đài thiên văn là công trình dùng để:",
         o: ["Quan sát và nghiên cứu bầu trời, vũ trụ", "Đo lượng mưa, dự báo thời tiết hằng ngày", "Phát sóng các chương trình truyền hình", "Ghi lại các trận động đất trong lòng đất"],
-        x: "Đài thiên văn là nơi đặt các thiết bị để quan sát, nghiên cứu Mặt Trời, Mặt Trăng, các hành tinh, các vì sao. Ở nước ta có Đài thiên văn Nha Trang, Đài thiên văn Hoà Lạc.", lv: 1 },
+        x: "Đài thiên văn là nơi đặt các thiết bị để quan sát, nghiên cứu Mặt Trời, Mặt Trăng, các hành tinh, các vì sao trên bầu trời. Đo mưa, dự báo thời tiết là việc của trạm khí tượng.", lv: 1 },
       { topic: "Hệ Mặt Trời, Ngân Hà", type: "mc", q: "Bốn hành tinh vòng trong khác bốn hành tinh vòng ngoài chủ yếu ở điểm nào?",
         o: ["Vòng trong gồm đá, kim loại; vòng ngoài chủ yếu là khí", "Vòng trong rất to; vòng ngoài chỉ nhỏ bằng Mặt Trăng", "Vòng trong không quay quanh Mặt Trời; vòng ngoài thì có", "Vòng trong có nhiệt độ thấp; vòng ngoài có nhiệt độ cao"],
         x: "Bốn hành tinh vòng trong có thành phần chủ yếu là silicat (đá) và kim loại. Bốn hành tinh vòng ngoài là các hành tinh khí khổng lồ: chúng chủ yếu được tạo nên từ các chất khí, kích thước rất lớn. Mọi hành tinh đều quay quanh Mặt Trời.", lv: 2 },
