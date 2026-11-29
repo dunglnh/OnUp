@@ -869,9 +869,10 @@ assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút đư�
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // đã xem: “cuộn thứ cấp”: hai câu máy biến áp của kho giữa kì II, không nói về sạc không dây; “ăn mòn nhanh”, “sắt hoạt động”, “hoá học
 // mạnh hơn”: hai câu ống gang, ống thép của kho giữa kì II nói kim loại hoạt động hoá học mạnh hơn bị ăn mòn (cùng nguyên tắc của bài), không
-// nói về sắt tráng thiếc; “Fe₂O₃”: chất trong hỗn hợp oxide bị khử, không nói tên quặng.
+// nói về sắt tráng thiếc; “Fe₂O₃”: chất trong hỗn hợp oxide bị khử, không nói tên quặng. Phiên BS12: “lớp ngoài cùng” có ở cả bốn lựa chọn
+// của câu cấu hình vanadium (câu riêng của kho giữa kì II); câu gallium nói gallium có 3 electron lớp ngoài cùng, không nói vanadium.
 const DA_XEM_CHU_DE = ["gk2-vl1#21 → vl1#7: cuộn thứ cấp", "gk2-vl1#22 → vl1#7: cuộn thứ cấp", "gk2-hh1#20 → hh1#7: ăn mòn nhanh", "gk2-hh1#20 → hh1#7: sắt hoạt động",
-  "gk2-hh1#21 → hh1#7: ăn mòn nhanh", "gk2-hh1#21 → hh1#7: hoá học mạnh", "gk2-hh1#21 → hh1#7: học mạnh hơn", "hh1#5 → gk2-hh2#14: fe₂o₃"];
+  "gk2-hh1#21 → hh1#7: ăn mòn nhanh", "gk2-hh1#21 → hh1#7: hoá học mạnh", "gk2-hh1#21 → hh1#7: học mạnh hơn", "hh2#1 → gk2-hhr#2: lớp ngoài cùng", "hh1#5 → gk2-hh2#14: fe₂o₃"];
 assert.deepEqual(chuLoCD, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề của kho giữa kì II đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của hai kho:\n" + loCD.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “≈ 168,6 g”, “= 1,8 · 10¹⁴ J”, “là 16,25 g”, cụm của đáp án bằng chữ; nguyên tử khối đề cho không tính

@@ -1618,8 +1618,9 @@ window.ONTAP_SEED_BANKS = [
       "Phương trình đường thẳng trong không gian": [2, 1, 1] } } },
 
   /* Ngữ văn 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–7; Phiên N12-gk2-van). Khối 12 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), không có câu
-     riêng, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề
+     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 2 câu
+     riêng trong file (Phiên BS12 thêm để chủ đề «Biện pháp làm tăng tính phủ định» có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có
+     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề
      [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài: Bài 6 một bài thơ chữ Hán của Hồ Chí Minh và một văn bản nghị luận, Bài 7
      một bài viết theo lối phóng sự và một đoạn hồi kí), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt
      theo hai mục Thực hành tiếng Việt của Bài 6, 7 (ba chủ đề); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề
@@ -1634,12 +1635,12 @@ window.ONTAP_SEED_BANKS = [
 
   /* Tiếng Anh 12 · Kiểm tra giữa học kì II (Global Success 12, Units 6–7 và ôn Units 1–5; Phiên N12-gk2-ta). Khối 12 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo đề cương giữa kì II (Units 6–7); trường đã học Unit 8 thì đối chiếu đề
-     cương của trường (lời dặn của đề). Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1
-     đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (từ đồng âm của
+     cương của trường (lời dặn của đề). Kho câu = 29 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm 4 câu Review of Units
+     1–5 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (từ đồng âm của
      Unit 6, âm /r/ nối của Unit 7), Unit 6 8, Unit 7 7 (ô Hiểu, Vận dụng của mỗi Unit rút 2 câu: một câu ngữ pháp, một câu khác),
      Review of Units 1–5 2 (ngữ pháp của học kì I, như kho Tiếng Anh 9 giữa kì II), Cloze 3 (một đoạn điền 3 chỗ trống mức 1-2-3),
-     Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và câu riêng đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có gấp ba
-     số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+     Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có
+     từ gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta12-gk2-de1", title: "Tiếng Anh 12 · Giữa kì II · Đề 1", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-gk2-de2", title: "Tiếng Anh 12 · Giữa kì II · Đề 2", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-gk2-ngau-nhien", title: "Tiếng Anh 12 · Giữa kì II · Đề ngẫu nhiên", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js",
@@ -1664,7 +1665,8 @@ window.ONTAP_SEED_BANKS = [
   /* Hoá học 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 12, Bài 16, Chương 6 Đại cương về kim loại Bài 18–23, Bài 24 Nguyên tố
      nhóm IA; trọng tâm Chương 6; Phiên N12-gk2-vatli-hoahoc). Phạm vi theo nguồn đa số (hai nguồn giữa kì II đều không có Bài 25, nên
      Bài 25 để sang kho cuối năm); trường đã kiểm tra Bài 16 ở cuối kì I, trường mới học hết Chương 6 hay đã học Bài 25 thì xem lời dặn
-     của đề. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu,
+     của đề. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để
+     chủ đề «Cấu tạo và liên kết trong tinh thể kim loại» có 10 câu cho đề “Ôn chủ đề”). Ma trận [Biết, Hiểu,
      Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài (Bài 23 ôn tập chương không ra chủ đề riêng): Bài 16 4 câu, Chương 6 17 câu,
      Bài 24 4 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô
      Vận dụng rút 1 câu (Kim loại trong tự nhiên và phương pháp tách kim loại; Nguyên tố nhóm IA): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1679,7 +1681,8 @@ window.ONTAP_SEED_BANKS = [
   /* Sinh học 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 12, Bài 19–24: Chương 5 Bằng chứng và các học thuyết tiến hoá,
      Chương 6 Môi trường và sinh thái học quần thể; Phiên N12-gk2-sinhhoc-ktpl). Phạm vi theo ma trận giữa kì II tra được; lời dặn của
      đề nhắc phụ huynh đối chiếu đề cương của trường. Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu
-     của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên Bài 19–24 (Bài 25 là
+     của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để chủ đề «Các bằng chứng tiến hoá» có 10 câu cho đề “Ôn chủ đề”).
+     Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên Bài 19–24 (Bài 25 là
      bài thực hành nên không ra chủ đề riêng): Chương 5 16 câu, Chương 6 9 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức)
      nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Môi trường và các nhân tố sinh thái; Sinh thái
      học quần thể): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1798,8 +1801,9 @@ window.ONTAP_SEED_BANKS = [
   { id: "toan12-tn-de10", title: "Toán 12 · Thi thử tốt nghiệp · Đề 10", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
 
   /* Ngữ văn 12 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N12-ck2-van). Khối 12
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 2 câu
-     Viết riêng trong file, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Ngữ văn 9 cuối năm: bốn chủ
+     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 12 câu
+     riêng trong file (2 câu Viết; Phiên BS12 thêm 10 câu để bốn chủ đề Bài 8, 9 có 10 câu cho đề “Ôn chủ đề”: mỗi chủ đề đọc hiểu 2 câu
+     lẻ tự mang ngữ liệu ngắn, không có đoạn đọc, chỉ rút sau khi đã làm hết các đoạn), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Ngữ văn 9 cuối năm: bốn chủ
      đề đọc hiểu theo tên Bài 6–9, Bài 6, 7 mỗi chủ đề [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, 9 mỗi chủ đề [1, 1, 2] (đoạn 4 câu mức
      1-2-3-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 10 câu tiếng Việt theo bốn mục Thực hành tiếng Việt Bài 6–9:
      3 câu ôn Bài 6, 7 (đúng chữ chủ đề của kho giữa kì II), 7 câu Bài 8, 9; 1 câu Viết tự chấm. Hai đề cố định đúng ma trận nên ô
@@ -1831,12 +1835,13 @@ window.ONTAP_SEED_BANKS = [
   { id: "van12-tn-de5", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 5", grade: 12, subject: "Ngữ văn", minutes: 120, n: 7, file: "12-van.js", pts: 10, auto: 3 },
 
   /* Tiếng Anh 12 · Kiểm tra cuối năm học (Global Success 12, Units 6–10, Review 3, 4, trọng tâm Units 8–10; Phiên N12-ck2-ta). Khối 12
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2
-     đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Tiếng Anh
+     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm
+     1 câu Unit 10 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng
+     có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Tiếng Anh
      12 cuối kì I: Pronunciation 2 (ngữ điệu câu hỏi của Unit 10; đồng hóa âm của Unit 8, trọng âm câu của Unit 9), Unit 6, 7, 10 mỗi
      Unit 3, Unit 8, 9 mỗi Unit 4 (trọng tâm Units 8–10: 11 câu, ôn Units 6–7: 6 câu, chữ chủ đề như kho giữa kì II), Cloze 3 (một đoạn
-     điền 3 chỗ trống mức 1-2-3), Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và câu riêng đều chia đúng ma trận nên ô (chủ
-     đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+     điền 3 chỗ trống mức 1-2-3), Reading 3 (một bài đọc 3 câu mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận nên ô
+     (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta12-ck2-de1", title: "Tiếng Anh 12 · Cuối năm · Đề 1", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-ck2-de2", title: "Tiếng Anh 12 · Cuối năm · Đề 2", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
   { id: "ta12-ck2-ngau-nhien", title: "Tiếng Anh 12 · Cuối năm · Đề ngẫu nhiên", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js",
@@ -2002,8 +2007,9 @@ window.ONTAP_SEED_BANKS = [
 
   /* Sinh học 12 · Kiểm tra cuối năm học (Kết nối tri thức, Sinh học 12, Phần sáu Sinh thái học và môi trường, Bài 23–35; Phiên
      N12-ck2-sinhhoc-ktpl). Phạm vi theo ma trận cuối kì II tra được, trọng tâm Chương 7–8; lời dặn của đề nhắc trường kiểm tra cả Tiến
-     hoá (Bài 19–22) ôn thêm các đề giữa kì II. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không
-     có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề theo tên bài (Bài 25, 27, 32 thực hành, Bài 35 dự án
+     hoá (Bài 19–22) ôn thêm các đề giữa kì II. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định + 5
+     câu riêng trong file (Phiên BS12 thêm để Hệ sinh thái, Diễn thế sinh thái, Sinh thái học phục hồi và bảo tồn đa dạng sinh vật có
+     10 câu cho đề “Ôn chủ đề”). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề theo tên bài (Bài 25, 27, 32 thực hành, Bài 35 dự án
      không ra chủ đề riêng): ôn Bài 23–24 5 câu (chữ chủ đề như kho giữa kì II), Chương 7 16 câu, Chương 8 4 câu. Hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Quần xã sinh
      vật; Sinh quyển, khu sinh học và chu trình sinh – địa – hoá): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -2088,7 +2094,8 @@ window.ONTAP_SEED_BANKS = [
      Chương V–IX: Bài 13–16, 18–19, 21–22, 24–25, trọng tâm Chương VIII–IX; bài thực hành Bài 17, 20, 23, 26 không ra chủ đề riêng; Phiên
      N12-ck2-tin-congnghe). Phạm vi mặc định của PO (chưa xem được nguồn); lời dặn của đề nhắc trường chỉ kiểm tra Chương VIII–IX bỏ qua
      câu ôn, trường học sách Lâm nghiệp – Thuỷ sản đối chiếu đề cương. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu
-     của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài: ôn Chương V–VII
+     của 2 đề cố định + 1 câu riêng trong file (Phiên BS12 thêm để chủ đề «Bo mạch lập trình vi điều khiển» có 10 câu cho đề “Ôn chủ
+     đề”). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài: ôn Chương V–VII
      9 câu (chữ chủ đề như kho giữa kì II), Chương VIII–IX 16 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp
      đôi số câu ô đó rút. Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "congnghe12-ck2-de1", title: "Công nghệ 12 · Cuối năm · Đề 1", grade: 12, subject: "Công nghệ", minutes: 45, n: 25, file: "12-congnghe.js" },
@@ -2807,7 +2814,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Khuếch đại thuật toán", 12, "gk2 ck2 tn"], ["Lớp 10 · Đại cương về công nghệ", 4, "tn"], ["Lớp 10 · Vẽ kĩ thuật", 5, "tn"],
     ["Lớp 11 · Vật liệu cơ khí", 2, "tn"], ["Lớp 11 · Động cơ đốt trong", 4, "tn"], ["Khái quát về vi điều khiển", 11, "ck2 tn"],
     ["Lớp 10 · Thiết kế kĩ thuật", 3, "tn"], ["Lớp 11 · Các phương pháp gia công cơ khí", 1, "tn"],
-    ["Bo mạch lập trình vi điều khiển", 9, "ck2 tn"], ["Một số mạch xử lí tín hiệu trong điện tử số", 10, "ck2 tn"],
+    ["Bo mạch lập trình vi điều khiển", 10, "ck2 tn"], ["Một số mạch xử lí tín hiệu trong điện tử số", 10, "ck2 tn"],
     ["Tín hiệu số và các cổng logic cơ bản", 12, "ck2 tn"], ["Lớp 11 · Giới thiệu chung về cơ khí chế tạo", 1, "tn"],
     ["Lớp 11 · Ô tô", 1, "tn"], ["Lớp 11 · Sản xuất cơ khí", 2, "tn"], ["Lớp 11 · Giới thiệu chung về cơ khí động lực", 1, "tn"],
     ["Lớp 10 · Giới thiệu chung về trồng trọt", 1, "tn"], ["Lớp 10 · Phân bón", 1, "tn"],
@@ -2866,7 +2873,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Tinh bột và cellulose", 13, "ck1 tn"], ["Amine", 17, "ck1 tn"], ["Amino acid và peptide", 17, "ck1 tn"],
     ["Protein và enzyme", 8, "ck1 tn"], ["Đại cương về polymer", 18, "ck1 tn"], ["Vật liệu polymer", 14, "ck1 tn"],
     ["Thế điện cực và nguồn điện hoá học", 20, "ck1 tn"], ["Điện phân", 16, "gk2 tn"],
-    ["Cấu tạo và liên kết trong tinh thể kim loại", 8, "gk2 ck2 tn"], ["Tính chất vật lí và tính chất hoá học của kim loại", 29, "gk2 ck2 tn"],
+    ["Cấu tạo và liên kết trong tinh thể kim loại", 10, "gk2 ck2 tn"], ["Tính chất vật lí và tính chất hoá học của kim loại", 29, "gk2 ck2 tn"],
     ["Kim loại trong tự nhiên và phương pháp tách kim loại", 17, "gk2 ck2 tn"], ["Hợp kim", 11, "gk2 ck2 tn"],
     ["Sự ăn mòn kim loại", 10, "gk2 ck2 tn"], ["Nguyên tố nhóm IA", 19, "gk2 ck2 tn"], ["Nguyên tố nhóm IIA", 26, "ck2 tn"],
     ["Đại cương về kim loại chuyển tiếp dãy thứ nhất", 20, "ck2 tn"], ["Sơ lược về phức chất", 10, "ck2 tn"],
@@ -2925,21 +2932,21 @@ window.ONTAP_SEED_TOPICS = {
     ["Liên kết gene và hoán vị gene", 13, "ck1 tn"], ["Đột biến nhiễm sắc thể", 16, "ck1 tn"],
     ["Di truyền học người và di truyền y học", 16, "ck1 tn"], ["Di truyền gene ngoài nhân", 6, "ck1 tn"],
     ["Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống", 7, "ck1 tn"], ["Di truyền học quần thể", 17, "ck1 tn"],
-    ["Các bằng chứng tiến hoá", 8, "gk2 tn"], ["Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài", 10, "gk2 tn"],
+    ["Các bằng chứng tiến hoá", 10, "gk2 tn"], ["Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài", 10, "gk2 tn"],
     ["Học thuyết tiến hoá tổng hợp hiện đại", 16, "gk2 tn"], ["Tiến hoá lớn và quá trình phát sinh chủng loại", 14, "gk2 tn"],
     ["Môi trường và các nhân tố sinh thái", 19, "gk2 ck2 tn"], ["Sinh thái học quần thể", 26, "gk2 ck2 tn"], ["Quần xã sinh vật", 16, "ck2 tn"],
-    ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 9, "ck2 tn"], ["Lớp 11 · Cảm ứng ở sinh vật", 6, "tn"],
+    ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 10, "ck2 tn"], ["Lớp 11 · Cảm ứng ở sinh vật", 6, "tn"],
     ["Lớp 11 · Sinh sản ở sinh vật", 5, "tn"], ["Lớp 11 · Trao đổi chất và chuyển hoá năng lượng ở sinh vật", 8, "tn"],
     ["Trao đổi vật chất và chuyển hoá năng lượng trong hệ sinh thái", 17, "ck2 tn"],
     ["Sinh quyển, khu sinh học và chu trình sinh – địa – hoá", 10, "ck2 tn"], ["Phát triển bền vững", 10, "ck2 tn"],
-    ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 5, "tn"], ["Hệ sinh thái", 7, "ck2 tn"], ["Diễn thế sinh thái", 9, "ck2 tn"]
+    ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 5, "tn"], ["Hệ sinh thái", 10, "ck2 tn"], ["Diễn thế sinh thái", 10, "ck2 tn"]
   ],
   "12-ta.js": [
     ["Pronunciation", 18, "ck1 gk2 ck2"], ["Unit 1 · Life Stories We Admire", 9, "ck1"], ["Unit 2 · A Multicultural World", 9, "ck1"],
     ["Unit 3 · Green Living", 9, "ck1"], ["Unit 4 · Urbanisation", 12, "ck1"], ["Unit 5 · The World of Work", 12, "ck1"],
     ["Cloze", 147, "ck1 gk2 ck2 tn"], ["Reading", 207, "ck1 gk2 ck2 tn"], ["Unit 6 · Artificial Intelligence", 33, "gk2 ck2"],
-    ["Unit 7 · The World of Mass Media", 30, "gk2 ck2"], ["Review of Units 1–5", 6, "gk2"], ["Unit 8 · Wildlife Conservation", 12, "ck2"],
-    ["Unit 9 · Career Paths", 12, "ck2"], ["Unit 10 · Lifelong Learning", 9, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
+    ["Unit 7 · The World of Mass Media", 30, "gk2 ck2"], ["Review of Units 1–5", 10, "gk2"], ["Unit 8 · Wildlife Conservation", 12, "ck2"],
+    ["Unit 9 · Career Paths", 12, "ck2"], ["Unit 10 · Lifelong Learning", 10, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
   ],
   "12-tin.js": [
     ["Làm quen với Trí tuệ nhân tạo", 9, "ck1 tn"], ["Trí tuệ nhân tạo trong khoa học và đời sống", 11, "ck1 tn"],
@@ -2985,11 +2992,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Yếu tố kì ảo trong truyện kể", 6, "ck1"], ["Tiếng cười của hài kịch", 6, "ck1"], ["Nói mỉa", 2, "ck1"], ["Nghịch ngữ", 2, "ck1"],
     ["Biện pháp tu từ trong thơ", 2, "ck1"], ["Lỗi logic", 4, "ck1"], ["Lỗi câu mơ hồ", 4, "ck1"], ["Điển cố", 4, "ck1"],
     ["Hồ Chí Minh – “Văn hoá phải soi đường cho quốc dân đi”", 18, "gk2 ck2"], ["Sự thật trong tác phẩm kí", 18, "gk2 ck2"],
-    ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"], ["Biện pháp làm tăng tính phủ định", 8, "gk2 ck2"],
-    ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"], ["Dữ liệu trong văn bản thông tin", 8, "ck2"],
-    ["Văn học và cuộc đời", 8, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 6, "ck2"], ["Giữ gìn và phát triển tiếng Việt", 8, "ck2"],
-    ["Đọc hiểu truyện", 5, "tn"], ["Đọc hiểu văn bản nghị luận", 5, "tn"], ["Đọc hiểu thơ", 5, "tn"], ["Đọc hiểu văn bản thông tin", 5, "tn"],
-    ["Đọc hiểu kí", 4, "tn"]
+    ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"], ["Biện pháp làm tăng tính phủ định", 10, "gk2 ck2"],
+    ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"], ["Dữ liệu trong văn bản thông tin", 10, "ck2"],
+    ["Văn học và cuộc đời", 10, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 10, "ck2"],
+    ["Giữ gìn và phát triển tiếng Việt", 10, "ck2"], ["Đọc hiểu truyện", 5, "tn"], ["Đọc hiểu văn bản nghị luận", 5, "tn"],
+    ["Đọc hiểu thơ", 5, "tn"], ["Đọc hiểu văn bản thông tin", 5, "tn"], ["Đọc hiểu kí", 4, "tn"]
   ],
   "12-vatli.js": [
     ["Cấu trúc của chất. Sự chuyển thể", 10, "ck1 tn"], ["Nội năng. Định luật I của nhiệt động lực học", 13, "ck1 tn"],

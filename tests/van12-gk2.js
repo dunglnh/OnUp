@@ -1,5 +1,6 @@
 // Kiểm tra ngân hàng Ngữ văn 12 giữa kì II của Phiên N12-gk2-van (data/banks/12-van.js, van12-gk2-*), theo mẫu tests/van12-ck1.js,
-// tests/van9-gk2.js. Kho = Đề 1 + Đề 2 (đề ngẫu nhiên không có câu riêng). Số câu, số đề lấy từ danh mục (không ghi cứng); ma trận
+// tests/van9-gk2.js. Kho = Đề 1 + Đề 2 + 2 câu riêng của đề ngẫu nhiên (Phiên BS12: chủ đề «Biện pháp làm tăng tính phủ định» lên
+// 10 câu cho đề “Ôn chủ đề”; đúng ô ở THEM, đáp án tính lại ở CHECKS). Số câu, số đề lấy từ danh mục (không ghi cứng); ma trận
 // 10 – 8 – 7 của kho lớp 12 (đoạn “Chung của các phiên lớp 12” của docs/KE-HOACH-NOI-DUNG.md).
 // Đọc lại bằng code: phần phiên âm của hai bài thơ chữ Hán (bốn câu bảy chữ mỗi bài), bản dịch thơ «Đi đường» (lục bát: số tiếng, bằng
 // trắc, vần lục – bát, bát – lục), rồi tính lại đáp án các câu về thể thơ, việc lặp «tẩu lộ», các mốc của cảnh (đêm, bình minh), và các
@@ -69,11 +70,13 @@ assert.deepEqual(p.pool.from, [S.de1, S.de2], "đề ngẫu nhiên lấy câu c�
 [d1, d2, p].forEach((b) => { assert.equal(b.minutes, 45, b.id + ": 45 phút"); assert.equal(b.grade, 12); assert.equal(b.subject, "Ngữ văn"); assert.equal(b.file, "12-van.js"); });
 assert.equal(d1.questions.length, d1.n); assert.equal(d2.questions.length, d2.n);
 const kho = p.questions, rieng = kho.filter((q) => q.src === S.pool);
-assert.equal(rieng.length, 0, "đề ngẫu nhiên không có câu riêng (lời giao việc)");
-assert.equal(kho.length, d1.n + d2.n, "kho = hai đề cố định");
+// Phiên BS12: câu riêng chỉ để chủ đề «Biện pháp làm tăng tính phủ định» đủ 10 câu cho đề “Ôn chủ đề”; ô (chủ đề|mức) → số câu
+const THEM = { "Biện pháp làm tăng tính phủ định|1": 1, "Biện pháp làm tăng tính phủ định|2": 1 };
+{ const dem = {}; rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
+assert.equal(kho.length, d1.n + d2.n + rieng.length, "kho = hai đề cố định + câu riêng");
 const PSG = Object.assign({}, d1.passages, d2.passages);
 const ten = new Map();
-[S.de1, S.de2].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("van12-gk2-", "") + "#" + (i + 1))));
+[S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("van12-gk2-", "") + "#" + (i + 1))));
 const doan = (id) => { assert.ok(PSG[id], "không có đoạn " + id); return PSG[id].text; };
 const motCau = (has) => { const m = kho.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu trong kho, có ${m.length}`); return m[0]; };
 const trongNgoac = (q) => /«([^»]+)»/.exec(q.q)[1];
@@ -122,7 +125,20 @@ const CHECKS = [
   { id: S.de2, has: "những từ ngữ nào thể hiện thái độ coi thường", right: (q) => { const dv = trongNgoac(q).toLowerCase(), ok = q.o.filter((o) => (o.match(/«[^»]+»/g) || []).every((w) => dv.includes(w.slice(1, -1)))); assert.equal(ok.length, q.o.length, "mọi từ ngữ ở các lựa chọn đều có trong đoạn văn"); return q.o.find((o) => /«lũ»/.test(o) && /«hắn»/.test(o)); } },
   { id: S.de2, has: "Ai bảo rác thải nhựa", right: (q) => { const dv = trongNgoac(q); return q.o.map((o, i) => (/nhằm hỏi thông tin/.test(o) ? !/^Ai bảo/.test(dv) : /không dùng từ ngữ nào mang nghĩa phủ định/.test(o) ? !/(chẳng|không|chưa)/.test(dv.toLowerCase()) : q.a[i])); } },
   { id: S.de2, has: "có dùng tiếng lóng", right: (q) => motLuaChon(q, /(xịn|con xe)/, "tiếng lóng") },
-  { id: S.de2, has: "Tin nhắn nào phù hợp nhất", right: (q) => { const ok = q.o.filter((o) => /^Thưa thầy/.test(o) && /ạ\.$/.test(o) && !THAN_MAT.test(o.toLowerCase())); assert.equal(ok.length, 1, "tin nhắn xin phép: đúng một lựa chọn lễ phép"); return ok[0]; } }
+  { id: S.de2, has: "Tin nhắn nào phù hợp nhất", right: (q) => { const ok = q.o.filter((o) => /^Thưa thầy/.test(o) && /ạ\.$/.test(o) && !THAN_MAT.test(o.toLowerCase())); assert.equal(ok.length, 1, "tin nhắn xin phép: đúng một lựa chọn lễ phép"); return ok[0]; } },
+  /* ---- câu riêng thêm ở Phiên BS12 ---- */
+  { id: S.pool, has: "chưa từng bảo đảm cho ai một cuộc sống hạnh phúc", right: (q) => {
+    // các lựa chọn đều là từ ngữ có trong câu; chỉ một lựa chọn là từ ngữ mang nghĩa phủ định (khung tr. 27)
+    const c = trongNgoac(q).toLowerCase();
+    q.o.forEach((o) => assert.ok(/^«[^»]+»$/.test(o) && c.includes(o.slice(1, -1)), "lựa chọn là từ ngữ có trong câu: " + o));
+    return motLuaChon(q, /^«(không|chẳng|chưa|không hề|chẳng bao giờ|chưa bao giờ|chưa từng)»$/, "từ ngữ phủ định");
+  } },
+  { id: S.pool, has: "chứ không phải những lời khen ngọt ngào", right: (q) => {
+    // «… là A, chứ không phải B»: gạt B, đề cao A; chỉ một lựa chọn gạt đi lời khen mà đề cao lòng chân thành
+    const [a, b] = trongNgoac(q).replace(/\.$/, "").split(", chứ không phải ");
+    assert.ok(/ là sự chân thành$/.test(a) && /lời khen/.test(b), "kiểu câu «… là A, chứ không phải B»");
+    return motLuaChon(q, /^gạt đi [^,]*lời khen[^,]*, đề cao lòng chân thành$/, "phủ định B, khẳng định A");
+  } }
 ];
 let n = 0;
 CHECKS.forEach((c) => {
@@ -192,6 +208,8 @@ KIEU.forEach(([b, re]) => assert.equal(viet.filter((q) => re.test(q.q)).length, 
 assert.deepEqual([S.de1, S.de2].map((id) => KIEU.find(([, re]) => re.test(viet.find((q) => q.src === id).q))[0]), [7, 6], "câu Viết của hai đề cố định: Bài 7, Bài 6");
 // từ khoá vấn đề nghị luận xã hội của các đề thi thử vào 10 (VAN_DE ở tests/van9-vao10.js) không có ở đề bài câu Viết
 ["so sánh bản thân", "nghệ thuật truyền thống", "nhận lỗi", "khuyết tật", "giữ lời hứa", "thức khuya"].forEach((k) => viet.forEach((q) => assert.ok(!q.q.toLowerCase().includes(k), "đề Viết trùng vấn đề của đề thi thử vào 10: " + k)));
+// note của đề ngẫu nhiên (Phiên BS12): phạm vi, nhắc trường đã học sang Bài 8, không có câu về đề chung của Sở
+assert.ok(/^Giữa học kì II \(Bài 6–7\)/.test(p.note) && /đã học sang Bài 8/.test(p.note) && !/Sở GD&ĐT/.test(p.note), p.id + ": note ghi phạm vi, nhắc Bài 8");
 [d1, d2].forEach((b) => {
   assert.ok(/Trường đã học Bài 8 \(Dữ liệu trong văn bản thông tin\) trước khi kiểm tra thì đối chiếu đề cương của trường/.test(b.note), b.id + ": note nhắc trường đã học Bài 8");
   assert.ok(/10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": note ghi ma trận");

@@ -261,7 +261,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      điện tử, Chương V–IX: Bài 13–16, 18–19, 21–22, 24–25, trọng tâm Chương VIII–IX; Phiên N12-ck2-tin-congnghe) ----------
      Phạm vi mặc định của PO (chưa xem được nguồn); bài thực hành Bài 17, 20, 23, 26 không ra chủ đề riêng. Hai đề cố định 25 câu (ôn
      Chương V–VII 9 câu, chữ chủ đề như kho giữa kì II; Chương VIII 9 câu, Chương IX 7 câu), chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận
-     dụng trên 10 chủ đề theo tên bài. Hai đề là kho của đề ngẫu nhiên Công nghệ 12 · Cuối năm (không có câu riêng). Bốn hình tự vẽ cổng
+     dụng trên 10 chủ đề theo tên bài. Hai đề là kho của đề ngẫu nhiên Công nghệ 12 · Cuối năm (cùng 1 câu riêng ở cuối file: Phiên BS12 thêm để chủ đề «Bo mạch lập trình vi điều khiển» có 10 câu cho đề “Ôn chủ đề”). Bốn hình tự vẽ cổng
      logic theo kí hiệu của sách (cổng AND: cạnh sau thẳng, phía trước nửa hình tròn; cổng OR: cạnh sau cong lõm, phía trước nhọn; cổng
      NOT: tam giác; dấu đảo: vòng tròn nhỏ ở lối ra); tests/tin-congnghe12-ck2.js đọc lại các cổng, dây nối trong hình rồi lập bảng chân lí,
      tính lại các câu có số (mã ba chữ số của tụ điện, vạch màu, hệ số khuếch đại, β, khoảng bit, bộ đếm, xung nhịp của CPU, bus địa chỉ).
@@ -812,6 +812,14 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Đây là bệnh do virus nên trộn chất diệt khuẩn vào thức ăn không có tác dụng.", "Khử trùng nước ao bằng BKC nên làm vào ngày âm u, ít gió để thuốc lắng nhanh.", "Cá trong ao nhiều khả năng mắc bệnh gan thận mủ do vi khuẩn Edwardsiella ictaluri.", "Có thể cho cá ăn thức ăn trộn allicin hoặc dịch chiết tỏi và vitamin C liền 5–7 ngày; trị xong thì dùng thêm men vi sinh cho ao."],
         a: [false, false, true, true],
         x: "a) Sai: tác nhân là trực khuẩn Gram âm Edwardsiella ictaluri, nên trộn chất diệt khuẩn vào thức ăn có tác dụng. b) Sai: thuốc khử trùng làm tốn nhiều oxygen trong nước, nên không dùng vào ngày âm u, ít gió; khi dùng cần bật quạt nước. c) Đúng: gan, thận, lách có đốm trắng đục, cá từ cỡ cá hương đến khoảng 6 tháng tuổi bệnh nặng vào mùa trời mát là dấu hiệu của gan thận mủ. d) Đúng: đây là cách trị bệnh gan thận mủ, kèm khử trùng nước ao.", lv: 3, pt: 1 }
+    ]
+  },
+  "congnghe12-ck2-ngau-nhien": {
+    note: "Sách Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần hai Công nghệ điện tử. Cuối năm học (Chương V–IX, Bài 13–26, trọng tâm Chương VIII–IX): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường học sách Công nghệ 12 – Lâm nghiệp – Thuỷ sản thì phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    questions: [
+      { topic: "Bo mạch lập trình vi điều khiển", type: "mc", q: "Một bo mạch lập trình chạy lặp mãi đoạn lệnh «digitalWrite(13, HIGH); delay(200); digitalWrite(13, LOW); delay(800);». Biết LED nối với chân 13 sáng khi chân ở mức HIGH, lệnh delay(t) cho chương trình chờ t mili giây. Nhận xét nào đúng về LED?",
+        o: ["LED sáng 0,2 giây rồi tắt 0,8 giây, mỗi giây nháy một lần", "LED sáng 0,8 giây rồi tắt 0,2 giây, mỗi giây nháy một lần", "LED sáng 200 giây rồi tắt 800 giây, rồi lặp lại", "LED sáng liên tục vì đoạn lệnh được lặp lại mãi"],
+        x: "Ghi HIGH ra chân 13 thì LED sáng, chờ 200 ms = 0,2 giây; ghi LOW thì LED tắt, chờ 800 ms = 0,8 giây. Một lượt lặp mất 0,2 + 0,8 = 1 giây, nên LED nháy mỗi giây một lần, thời gian sáng ngắn hơn thời gian tắt.", lv: 3 }
     ]
   }
 });

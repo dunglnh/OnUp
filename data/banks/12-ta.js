@@ -159,7 +159,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      chỉ cách thức ở ô Hiểu, chỉ kết quả ở ô Vận dụng) và một câu khác (Everyday English, nghĩa của từ, dạng của từ, sắp xếp câu); mỗi
      câu ngữ pháp một đáp án riêng; ô Biết chỉ có từ vựng. Dạng câu của đề thi tốt nghiệp: đoạn điền (Cloze, chỗ trống thứ ba có thể là
      cả một mệnh đề), sắp xếp câu thành đoạn văn, thư, hội thoại (mỗi đề một câu), bài đọc dài. Cách xếp mức như kho cuối kì I. Địa
-     danh theo sách in năm 2026: không ghi tỉnh đã sáp nhập, không ghi quận, huyện. */
+     danh theo sách in năm 2026: không ghi tỉnh đã sáp nhập, không ghi quận, huyện. Phiên BS12 thêm 4 câu riêng Review of Units 1–5
+     (sau 25 câu chia đúng ma trận; respond to, the most … have ever, which thay cho cả câu trước, câu ghép với so) để chủ đề có 10 câu
+     chấm tự động cho đề “Ôn chủ đề”. */
   "ta12-gk2-de1": {
     note: "Global Success 12, Units 6–7: Artificial Intelligence, The World of Mass Media, with two questions reviewing Units 1–5. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
     passages: {
@@ -279,7 +281,19 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Cloze", type: "mc", q: "Choose the best option for blank (3).", o: ["but more languages will be added later this year", "because more languages will be added later this year", "unless more languages will be added later this year", "so that more languages will be added later this year"], x: "But shows a contrast: Max speaks only two languages now, but more will come later.", lv: 3, p: "max-robot" },
       { topic: "Reading", type: "mc", q: "Why did the editors decide to change The Bridge?", o: ["Most printed copies were never read.", "The school could no longer pay for paper.", "Teachers asked for longer articles.", "Students wanted a monthly issue."], x: "By 2024, most copies stayed on the tables until the cleaners threw them away, so hardly anyone read the printed paper.", lv: 1, p: "school-paper" },
       { topic: "Reading", type: "tf4", q: "Read the text again. Is each sentence true or false?", o: ["The Bridge was first published online twenty years ago.", "After the change, the editors published articles more often.", "Every teacher was happy with the move online.", "Each article is checked by two people before it goes online."], a: [false, true, false, true], x: "False: for twenty years it was a printed newspaper. True: they published short articles every few days instead of once a month. False: some teachers worried about the quality. True: two people check every name, date and number first.", lv: 2, p: "school-paper" },
-      { topic: "Reading", type: "mc", q: "What can be inferred from the text?", o: ["Shorter, more frequent posts won the paper more readers.", "Students at the school no longer read anything on paper.", "The editors are planning to stop the printed issue next year.", "Teachers prefer the videos to the written articles."], x: "After the editors began posting short articles every few days and added videos, The Bridge had more readers than ever before.", lv: 3, p: "school-paper" }
+      { topic: "Reading", type: "mc", q: "What can be inferred from the text?", o: ["Shorter, more frequent posts won the paper more readers.", "Students at the school no longer read anything on paper.", "The editors are planning to stop the printed issue next year.", "Teachers prefer the videos to the written articles."], x: "After the editors began posting short articles every few days and added videos, The Bridge had more readers than ever before.", lv: 3, p: "school-paper" },
+      { topic: "Review of Units 1–5", type: "mc", q: "Our new manager ___ every email from job applicants within two days.",
+        o: ["responded to", "responded for", "responded on", "responded at"],
+        x: "Respond goes with to: we respond to an email, a letter or a question. Our new manager responded to every email from job applicants within two days.", lv: 2 },
+      { topic: "Review of Units 1–5", type: "mc", q: "The new riverside park is the most beautiful place I ___ in my home town.",
+        o: ["have ever visited", "has ever visited", "ever visit", "am ever visiting"],
+        x: "After the most + adjective + noun, we use the present perfect with ever for all our experience up to now: the most beautiful place I have ever visited.", lv: 2 },
+      { topic: "Review of Units 1–5", type: "mc", q: "Choose the sentence that best combines the two sentences: “The new bus line runs every ten minutes. This has made life much easier for many office workers.”",
+        o: ["The new bus line runs every ten minutes, which has made life much easier for many office workers.", "The new bus line runs every ten minutes, that has made life much easier for many office workers.", "The new bus line runs every ten minutes, what has made life much easier for many office workers.", "The new bus line runs every ten minutes, who has made life much easier for many office workers."],
+        x: "To stand for everything said in the clause before it, we put a comma and use which; that, what and who cannot do this.", lv: 3 },
+      { topic: "Review of Units 1–5", type: "mc", q: "Choose the sentence closest in meaning: “Lan didn't apply for the job because she didn't have enough experience.”",
+        o: ["Lan didn't have enough experience, so she didn't apply for the job.", "Lan didn't have enough experience, but she didn't apply for the job.", "Lan didn't apply for the job, so she didn't have enough experience.", "Although Lan didn't have enough experience, she didn't apply for the job."],
+        x: "Because gives the reason; in a compound sentence, so introduces the result: Lan didn't have enough experience, so she didn't apply for the job.", lv: 3 }
     ]
   },
 
@@ -304,7 +318,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      mời giúp, lời khuyên ở ô Vận dụng; ô còn lại của mỗi Unit là câu khác (nghĩa của từ, dạng của từ, Everyday English, biểu đồ tròn,
      sắp xếp câu); ô Biết chỉ có từ vựng. Câu Unit 6, 7 dùng đúng chữ chủ đề của kho giữa kì II, đáp án không trùng câu cùng Unit của kho
      đó. Dạng câu của đề thi tốt nghiệp: đoạn điền (Cloze), sắp xếp câu thành đoạn văn, thư, hội thoại (mỗi đề một câu), bài đọc dài.
-     Cách xếp mức như kho cuối kì I. Địa danh theo sách in năm 2026: không ghi tỉnh đã sáp nhập, không ghi quận, huyện. */
+     Cách xếp mức như kho cuối kì I. Địa danh theo sách in năm 2026: không ghi tỉnh đã sáp nhập, không ghi quận, huyện. Phiên BS12 thêm
+     1 câu riêng Unit 10 (sau 25 câu chia đúng ma trận; tường thuật lời đề nghị lịch sự bằng ask + tân ngữ + to-infinitive, ô Vận dụng)
+     để chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. */
   "ta12-ck2-de1": {
     note: "Global Success 12, Units 6–10 (Review 3, 4): Artificial Intelligence, The World of Mass Media, Wildlife Conservation, Career Paths, Lifelong Learning, with more questions on Units 8–10. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. If your school's test covers only some of these units, check your school's revision guide. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
     passages: {
@@ -423,7 +439,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Cloze", type: "mc", q: "Choose the best option for blank (3).", o: ["In order to", "Because of", "Instead of", "In spite of"], x: "In order to shows a purpose: the free play corner is there to help parents who have young children.", lv: 3, p: "evening-classes" },
       { topic: "Reading", type: "mc", q: "What did Hai do for most of his life?", o: ["He worked as a fisherman.", "He worked in a hotel kitchen.", "He taught English at school.", "He built and sold boats."], x: "Hai worked as a fisherman for most of his life before he started taking tourists to the islands.", lv: 1, p: "boat-captain" },
       { topic: "Reading", type: "tf4", q: "Read the text again. Is each sentence true or false?", o: ["Hai's son offered to teach him English.", "Hai's class met every evening of the week.", "Hai practised new words while he waited for passengers.", "The family from Australia enjoyed the captain's stories most."], a: [true, false, true, true], x: "True: his son offered to teach him. False: the course met three evenings a week. True: he practised the words on small cards while he waited for passengers. True: what they enjoyed most was the captain and his stories.", lv: 2, p: "boat-captain" },
-      { topic: "Reading", type: "mc", q: "What can be inferred about Hai from the last paragraph?", o: ["He plans to keep studying English.", "He is going to stop running his boat trips.", "He thinks the course was a waste of time.", "He wants his son to teach the next course."], x: "He has already signed up for the next course and says he does not want to stop.", lv: 3, p: "boat-captain" }
+      { topic: "Reading", type: "mc", q: "What can be inferred about Hai from the last paragraph?", o: ["He plans to keep studying English.", "He is going to stop running his boat trips.", "He thinks the course was a waste of time.", "He wants his son to teach the next course."], x: "He has already signed up for the next course and says he does not want to stop.", lv: 3, p: "boat-captain" },
+      { topic: "Unit 10 · Lifelong Learning", type: "mc", q: "Choose the sentence closest in meaning: “Could you show me how to join the online class, please?” Grandpa said to me.",
+        o: ["Grandpa asked me to show him how to join the online class.", "Grandpa asked me show him how to join the online class.", "Grandpa asked me if I showed him how to join the online class.", "Grandpa told me not to show him how to join the online class."],
+        x: "A polite request is reported with ask + object + to-infinitive: Grandpa asked me to show him how to join the online class.", lv: 3 }
     ]
   },
   /* ---------- Tiếng Anh 12 · Thi thử tốt nghiệp THPT (đề tính điểm, Phiên N12-tn-ta: Đề 1–2; Phiên N12-tn-ta-b: Đề 3–4; Phiên N12-tn-ta-c: Đề 5–6;
