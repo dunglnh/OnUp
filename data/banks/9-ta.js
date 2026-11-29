@@ -486,7 +486,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Reading", type: "mc", q: "What can we learn from Tuan's story?", o: ["A vocational course can lead to a good job.", "Only students with high marks find good jobs.", "Electricians never need to learn new things.", "Working outside is always better than inside."], x: "Tuan was not good at academic subjects, but after his vocational course he found a job he enjoys, and he earns a good living.", lv: 3, p: "tuan-electrician" }
     ]
   },
-  /* Đề ngẫu nhiên (Phiên N9-ck2-ta): 25 câu riêng chia như một đề thứ ba (1 đoạn đọc), cùng hai đề cố định làm kho 75 câu. */
+  /* Đề ngẫu nhiên (Phiên N9-ck2-ta): 25 câu riêng chia như một đề thứ ba (1 đoạn đọc), cùng hai đề cố định làm kho 75 câu; Phiên
+     BS9-nho thêm 1 câu Unit 11 cuối (kho 76 câu) để chủ đề có 10 câu cho đề “Ôn chủ đề”. */
   "ta9-ck2-ngau-nhien": {
     note: "Global Success 9, Units 7–12, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
     passages: {

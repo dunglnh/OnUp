@@ -779,11 +779,12 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 9 · Kiểm tra cuối năm học (Kết nối tri thức, Toán 9 tập hai, Bài 18–32; Phiên N9-ck2-toan). Trọng tâm phần sau giữa kì II:
      Chương VII Tần số và tần số tương đối (Bài 22–24), Chương VIII Xác suất của biến cố trong một số mô hình xác suất đơn giản (Bài
      25–26), Chương X Một số hình khối trong thực tiễn (Bài 31–32); ôn Chương VI, IX (phạm vi kho giữa kì II toan9-gk2-*), không có câu
-     ôn học kì I. Khối 9 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề
-     cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 15 chủ đề theo tên bài của sách: 17 câu
+     ôn học kì I. Khối 9 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 58 câu riêng trong file (Phiên BS9-nho thêm 8
+     câu cuối để bốn chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     dụng] 10 – 8 – 7 câu trên 15 chủ đề theo tên bài của sách: 17 câu
      Chương VII, VIII, X (thống kê 7, xác suất 5, hình khối 5) và 8 câu ôn (Chương VI 4, Chương IX 4; chữ chủ đề như kho giữa kì II).
-     Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng gấp đôi số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu
-     ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Ba câu tự luận chỉ ở ba ô Vận dụng rút 1 câu (Xác suất của biến cố
+     Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng từ gấp đôi số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có từ gấp
+     bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Ba câu tự luận chỉ ở ba ô Vận dụng rút 1 câu (Xác suất của biến cố
      liên quan tới phép thử; Tứ giác nội tiếp; Hình trụ và hình nón): mỗi lần rút nhiều nhất 3 câu tự luận. */
   { id: "toan9-ck2-de1", title: "Toán 9 · Cuối năm · Đề 1", grade: 9, subject: "Toán", minutes: 45, n: 25, file: "9-toan.js" },
   { id: "toan9-ck2-de2", title: "Toán 9 · Cuối năm · Đề 2", grade: 9, subject: "Toán", minutes: 45, n: 25, file: "9-toan.js" },
@@ -847,8 +848,9 @@ window.ONTAP_SEED_BANKS = [
       "Câu rút gọn": [1, 0, 0], "Câu đặc biệt": [0, 1, 0], "Viết": [0, 0, 1] } } },
 
   /* Ngữ văn 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–7; Phiên N9-gk2-van). Khối 9 chưa bật nên đề
-     chưa hiện với gia đình. Kho câu = 27 câu riêng trong file (4 đoạn đọc, 3 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn
-     đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, như kho Ngữ văn 6 giữa kì II: hai bài
+     chưa hiện với gia đình. Kho câu = 45 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 18 câu Tiếng Việt cuối
+     để sáu chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma
+     trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, như kho Ngữ văn 6 giữa kì II: hai bài
      đọc (Bài 6, 7) mỗi bài 7 câu, rút theo đoạn (truyện trinh thám [2, 2, 3]: đoạn 4 câu mức 1-2-3-3 và đoạn 3 câu mức 1-2-3; thơ
      [3, 2, 2]: đoạn 3 câu mức 1-2-3 và đoạn 4 câu mức 1-1-2-3), nên lần nào cũng lấy hai đoạn mỗi bài, đúng mức; 10 câu Tiếng Việt
      theo năm mục Thực hành tiếng Việt của Bài 6–7 (Biết 5, Hiểu 4, Vận dụng 1); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận,
@@ -863,8 +865,9 @@ window.ONTAP_SEED_BANKS = [
       "Biện pháp tu từ": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
   /* Ngữ văn 9 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N9-ck2-van). Khối 9
-     chưa bật nên đề chưa hiện với gia đình. Kho câu = 27 câu riêng trong file (4 đoạn đọc, 3 câu Viết) + 50 câu của 2 đề cố định
-     (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, như kho Ngữ văn 6 cuối
+     chưa bật nên đề chưa hiện với gia đình. Kho câu = 39 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 12 câu
+     Tiếng Việt cuối để ba chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào
+     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, như kho Ngữ văn 6 cuối
      năm: bốn chủ đề đọc hiểu theo tên Bài 6–9, Bài 6, 7 mỗi bài [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, 9 mỗi bài [1, 1, 2] (đoạn
      4 câu mức 1-2-3-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 10 câu Tiếng Việt theo bảy chủ đề (năm chủ đề
      theo bốn mục Thực hành tiếng Việt của Bài 8–9, hai chủ đề ôn Bài 7; Biết 6, Hiểu 4); 1 câu Viết tự chấm. Hai đề cố định đúng
@@ -920,11 +923,12 @@ window.ONTAP_SEED_BANKS = [
       "Unit 6 · Vietnamese Lifestyle: Then and Now": [1, 1, 1], "Reading": [1, 1, 1] } } },
 
   /* Tiếng Anh 9 · Kiểm tra giữa học kì II (Global Success 9, Units 7–9, Review 3; Phiên N9-gk2-ta). Khối 9 chưa bật nên đề chưa hiện
-     với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức
-     độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (âm /sl/, /sn/ của Unit 7, trọng âm từ tận cùng -ic, -ious của
+     với gia đình. Kho câu = 29 câu riêng trong file (1 đoạn đọc; Phiên BS9-nho thêm 4 câu Review of Units 1–6 cuối để chủ đề có 10 câu cho
+     đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
+     câu: Pronunciation 3 (âm /sl/, /sn/ của Unit 7, trọng âm từ tận cùng -ic, -ious của
      Unit 8, -ion, -ity của Unit 9), Unit 7, 8 mỗi Unit 6, Unit 9 5, Review of Units 1–6 2 (ngữ pháp của học kì I), Reading 3 (một đoạn
-     3 câu mức 1-2-3). Hai đề cố định và câu riêng đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không
-     có câu nghe, không có câu tự luận. */
+     3 câu mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó
+     rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta9-gk2-de1", title: "Tiếng Anh 9 · Giữa kì II · Đề 1", grade: 9, subject: "Tiếng Anh", minutes: 45, n: 25, file: "9-ta.js" },
   { id: "ta9-gk2-de2", title: "Tiếng Anh 9 · Giữa kì II · Đề 2", grade: 9, subject: "Tiếng Anh", minutes: 45, n: 25, file: "9-ta.js" },
   { id: "ta9-gk2-ngau-nhien", title: "Tiếng Anh 9 · Giữa kì II · Đề ngẫu nhiên", grade: 9, subject: "Tiếng Anh", minutes: 45, n: 25, file: "9-ta.js",
@@ -933,11 +937,11 @@ window.ONTAP_SEED_BANKS = [
       "Unit 9 · World Englishes": [2, 1, 2], "Review of Units 1–6": [0, 1, 1], "Reading": [1, 1, 1] } } },
 
   /* Tiếng Anh 9 · Kiểm tra cuối năm học (Global Success 9, Units 7–12, Review 3, 4, trọng tâm Units 10–12; Phiên N9-ck2-ta). Khối 9
-     chưa bật nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn
-     đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm /sl/, /sn/ của Unit 7, trọng âm
+     chưa bật nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (1 đoạn đọc; Phiên BS9-nho thêm 1 câu Unit 11 cuối để
+     chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm /sl/, /sn/ của Unit 7, trọng âm
      từ tận cùng -ic, -ious, -ion, -ity của Unit 8, 9; Unit 10–12 dạy ngữ điệu, không hỏi được bằng chữ), Unit 7, 8, 9, 11 mỗi Unit 3,
-     Unit 10, 12 mỗi Unit 4, Reading 3 (một đoạn 3 câu mức 1-2-3, bài đọc theo chủ đề Unit 10–12). Hai đề cố định và câu riêng đều
-     chia đúng ma trận nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+     Unit 10, 12 mỗi Unit 4, Reading 3 (một đoạn 3 câu mức 1-2-3, bài đọc theo chủ đề Unit 10–12). Hai đề cố định và 25 câu riêng
+     đầu đều chia đúng ma trận nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta9-ck2-de1", title: "Tiếng Anh 9 · Cuối năm · Đề 1", grade: 9, subject: "Tiếng Anh", minutes: 45, n: 25, file: "9-ta.js" },
   { id: "ta9-ck2-de2", title: "Tiếng Anh 9 · Cuối năm · Đề 2", grade: 9, subject: "Tiếng Anh", minutes: 45, n: 25, file: "9-ta.js" },
   { id: "ta9-ck2-ngau-nhien", title: "Tiếng Anh 9 · Cuối năm · Đề ngẫu nhiên", grade: 9, subject: "Tiếng Anh", minutes: 45, n: 25, file: "9-ta.js",
@@ -1203,9 +1207,9 @@ window.ONTAP_SEED_BANKS = [
 
   /* Tin học 9 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 9: ôn Chủ đề 4 phần a, Bài 9a–13a; trọng tâm Bài 14–17; Phiên
      N9-ck2-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Trường học phần b. Làm quen với phần mềm làm video thì phần
-     bảng tính của đề không hợp (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng]
-     10 – 8 – 7: mỗi đề 7 câu ôn Bài 9a–13a (chữ chủ đề như kho giữa kì II) và 18 câu Bài 14–17; hai đề cố định chia đúng ma trận, nên
-     ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+     bảng tính của đề không hợp (lời dặn của đề). Kho câu = 6 câu riêng trong file (Phiên BS9-nho thêm để Bài 14, 16, 17 mỗi bài có 10 câu cho đề “Ôn chủ đề”)
+     + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7: mỗi đề 7 câu ôn Bài 9a–13a (chữ chủ đề như kho giữa kì II)
+     và 18 câu Bài 14–17; hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "tin9-ck2-de1", title: "Tin học 9 · Cuối năm · Đề 1", grade: 9, subject: "Tin học", minutes: 35, n: 25, file: "9-tin.js" },
   { id: "tin9-ck2-de2", title: "Tin học 9 · Cuối năm · Đề 2", grade: 9, subject: "Tin học", minutes: 35, n: 25, file: "9-tin.js" },
   { id: "tin9-ck2-ngau-nhien", title: "Tin học 9 · Cuối năm · Đề ngẫu nhiên", grade: 9, subject: "Tin học", minutes: 35, n: 25, file: "9-tin.js",
@@ -1216,10 +1220,10 @@ window.ONTAP_SEED_BANKS = [
 
   /* Công nghệ 9 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 9 – Trải nghiệm nghề nghiệp, mô đun Lắp đặt mạng điện trong nhà,
      Bài 1–7, trọng tâm Bài 5–7; 2 câu ôn Định hướng nghề nghiệp; Phiên N9-ck2-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia
-     đình. Trường học mô đun khác hoặc học Định hướng nghề nghiệp ở học kì II thì đối chiếu đề cương (lời dặn của đề). Kho câu = 50 câu
-     của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7: mỗi đề 6 câu ôn Bài 1–4, 17 câu Bài 5–7 và 2 câu
-     ôn Định hướng nghề nghiệp (chữ chủ đề như kho giữa kì II, cuối kì I); hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào
-     cũng có gấp đôi số câu ô đó rút. */
+     đình. Trường học mô đun khác hoặc học Định hướng nghề nghiệp ở học kì II thì đối chiếu đề cương (lời dặn của đề). Kho câu = 2 câu
+     riêng trong file (Phiên BS9-nho thêm để Bài 7 có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận
+     dụng] 10 – 8 – 7: mỗi đề 6 câu ôn Bài 1–4, 17 câu Bài 5–7 và 2 câu ôn Định hướng nghề nghiệp (chữ chủ đề như kho giữa kì II, cuối
+     kì I); hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "congnghe9-ck2-de1", title: "Công nghệ 9 · Cuối năm · Đề 1", grade: 9, subject: "Công nghệ", minutes: 35, n: 25, file: "9-congnghe.js" },
   { id: "congnghe9-ck2-de2", title: "Công nghệ 9 · Cuối năm · Đề 2", grade: 9, subject: "Công nghệ", minutes: 35, n: 25, file: "9-congnghe.js" },
   { id: "congnghe9-ck2-ngau-nhien", title: "Công nghệ 9 · Cuối năm · Đề ngẫu nhiên", grade: 9, subject: "Công nghệ", minutes: 35, n: 25, file: "9-congnghe.js",
@@ -2699,7 +2703,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Tự đánh giá mức độ phù hợp với nghề", 6, "ck1"], ["Thiết bị đóng cắt và lấy điện trong gia đình", 14, "gk2 ck2"],
     ["Dụng cụ đo điện cơ bản", 14, "gk2 ck2"], ["Thiết kế mạng điện trong nhà", 16, "gk2 ck2"],
     ["Vật liệu, thiết bị và dụng cụ lắp đặt mạng điện", 18, "gk2 ck2"], ["Tính toán chi phí mạng điện trong nhà", 12, "ck2"],
-    ["Lắp đặt mạng điện trong nhà", 14, "ck2"], ["Ngành nghề liên quan đến lắp đặt mạng điện", 8, "ck2"]
+    ["Lắp đặt mạng điện trong nhà", 14, "ck2"], ["Ngành nghề liên quan đến lắp đặt mạng điện", 10, "ck2"]
   ],
   "9-gdcd.js": [
     ["Sống có lí tưởng", 24, "gk1 ck1"], ["Khoan dung", 24, "gk1 ck1"], ["Hoạt động cộng đồng", 26, "gk1 ck1"],
@@ -2758,8 +2762,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Một số vấn đề pháp lí về sử dụng dịch vụ Internet", 24, "gk1 ck1"], ["Phần mềm mô phỏng", 10, "ck1"],
     ["Trình bày thông tin trong trao đổi và hợp tác", 12, "ck1"], ["Công cụ xác thực dữ liệu", 14, "gk2 ck2"], ["Hàm COUNTIF", 12, "gk2 ck2"],
     ["Hàm SUMIF", 12, "gk2 ck2"], ["Hàm IF", 14, "gk2 ck2"], ["Hoàn thiện bảng tính quản lí tài chính gia đình", 12, "gk2 ck2"],
-    ["Giải quyết vấn đề", 8, "ck2"], ["Bài toán tin học", 12, "ck2"], ["Lập chương trình máy tính", 8, "ck2"],
-    ["Tin học và thế giới nghề nghiệp", 8, "ck2"]
+    ["Giải quyết vấn đề", 10, "ck2"], ["Bài toán tin học", 12, "ck2"], ["Lập chương trình máy tính", 10, "ck2"],
+    ["Tin học và thế giới nghề nghiệp", 10, "ck2"]
   ],
   "9-toan.js": [
     ["Phương trình và hệ hai phương trình bậc nhất hai ẩn", 16, "gk1 ck1"], ["Giải hệ hai phương trình bậc nhất hai ẩn", 20, "gk1 ck1"],

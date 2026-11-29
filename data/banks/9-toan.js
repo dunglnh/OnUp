@@ -677,8 +677,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
 
   /* ---------- Toán 9 · Kiểm tra cuối năm học (Kết nối tri thức, Toán 9 tập hai, Bài 18–32, trọng tâm Bài 22–26, 31–32) ----------
-     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; 17 câu Chương VII, VIII, X và 8 câu ôn Chương VI, IX) và 50 câu riêng của đề
-     ngẫu nhiên. Câu tự soạn; đáp án tính lại, hình đọc lại bằng tests/toan9-ck2.js. */
+     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; 17 câu Chương VII, VIII, X và 8 câu ôn Chương VI, IX) và 58 câu riêng của đề
+     ngẫu nhiên (Phiên BS9-nho thêm 8 câu cuối để bốn chủ đề Bài 22, 23, 25, 32 có 10 câu cho đề “Ôn chủ đề”). Câu tự soạn; đáp án tính
+     lại, hình đọc lại bằng tests/toan9-ck2.js. */
   "toan9-ck2-de1": {
     note: "Học kì II (Bài 18–32, sách Kết nối tri thức, Toán 9 tập hai), trọng tâm phần sau giữa kì II: bảng tần số, tần số tương đối, bảng ghép nhóm và biểu đồ (Bài 22–24); phép thử ngẫu nhiên, không gian mẫu, xác suất (Bài 25–26); hình trụ, hình nón, hình cầu (Bài 31–32). Có câu ôn hàm số y = ax², phương trình bậc hai, định lí Viète, giải bài toán bằng cách lập phương trình (Bài 18–21) và góc nội tiếp, đường tròn ngoại tiếp, nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 27–30); không có câu của học kì I. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
     questions: [
