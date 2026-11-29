@@ -228,9 +228,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Phạm vi theo phân phối chương trình dạy song song ba phân môn, tiếp sau kho cuối kì I (nguồn đa số, ghi ở Pull Request của phiên):
      Vật lí Bài 11–13 (Chương III Điện), Hoá học Bài 18–21 (Chương VI Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại), Sinh học
      Bài 42–46 (Chương XII Di truyền nhiễm sắc thể). Tỉ lệ ba phân môn theo số tiết của phạm vi (khoảng 9, 15 và 9 tiết): 7 câu Vật lí,
-     11 câu Hoá học, 7 câu Sinh học. Câu tự soạn, đối chiếu với sách in năm 2026. Hai đề cố định và 25 câu riêng của
+     11 câu Hoá học, 7 câu Sinh học. Câu tự soạn, đối chiếu với sách in năm 2026. Hai đề cố định và 25 câu riêng đầu của
      "khtn9-gk2-ngau-nhien" là kho của đề ngẫu nhiên; mỗi phần chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 12 chủ đề theo tên
-     bài của sách (ma trận ở data/banks/index.js). Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi phần 4 câu,
+     bài của sách (ma trận ở data/banks/index.js). Phiên BS9-khtn thêm 28 câu riêng sau đó (đúng ô có rút của ma trận) để mỗi chủ đề
+     có 10 câu chấm tự động cho đề “Ôn chủ đề”. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi phần 4 câu,
      kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi phần 6 câu); không có tự luận. 7 câu có hình (năm sơ đồ mạch điện, đồ thị cường
      độ dòng điện theo hiệu điện thế, NST trước và sau đột biến); tests/khtn9-gk2.js đọc lại hình (giải lại mạch điện) và tính lại
      câu có số, có phương trình hoá học.
@@ -424,9 +425,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Request của phiên): Vật lí Bài 11–17 (trọng tâm Bài 14–17), Hoá học Bài 18–21 và Bài 33–35 (trọng tâm Bài 33–35), Sinh học Bài
      42–51 (trọng tâm Bài 47–51). 19 câu phần sau giữa kì II, 6 câu ôn phần giữa kì II (Bài 13, 19, 20, 21, 43, 46; chữ chủ đề như
      kho giữa kì II, câu không trùng ý câu của kho đó); 8 câu Vật lí, 10 câu Hoá học, 7 câu Sinh học (theo số tiết: Hoá học 2 tiết
-     mỗi tuần). Hai đề cố định và 25 câu riêng của "khtn9-ck2-ngau-nhien" là kho của đề ngẫu nhiên; mỗi phần chia đúng ma trận 10
-     Biết, 8 Hiểu, 7 Vận dụng trên 18 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js; chủ đề Bài 33, 35 rút gọn để mã
-     đề “Ôn chủ đề” không quá 80 kí tự). Dạng câu theo khung Công văn 7991 như kho cuối kì I, giữa kì II: nhiều lựa chọn, đúng/sai 4
+     mỗi tuần). Hai đề cố định và 25 câu riêng đầu của "khtn9-ck2-ngau-nhien" là kho của đề ngẫu nhiên; mỗi phần chia đúng ma
+     trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 18 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js; chủ đề Bài 33, 35 rút gọn để
+     mã đề “Ôn chủ đề” không quá 80 kí tự). Phiên BS9-khtn thêm 66 câu riêng sau đó (đúng ô có rút của ma trận) để mỗi chủ đề có 10
+     câu chấm tự động cho đề “Ôn chủ đề”. Dạng câu theo khung Công văn 7991 như kho cuối kì I, giữa kì II: nhiều lựa chọn, đúng/sai 4
      ý (mỗi phần 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi phần 6 câu); không có tự luận. 4 câu có hình (đồ thị cường độ
      dòng điện xoay chiều theo thời gian; một phần chu trình carbon; NST trước và sau đột biến; dấu vết DNA của mẹ, con và ba người
      đàn ông), tests/khtn9-ck2.js đọc lại hình và tính lại câu có số, có phương trình hoá học. Ô nào cũng rút 1 câu nên mọi ô luôn

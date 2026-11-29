@@ -991,9 +991,10 @@ window.ONTAP_SEED_BANKS = [
   /* KHTN 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk2-khtn). Khối 9 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi theo phân phối chương trình dạy song song ba phân môn, tiếp sau kho cuối kì I (nguồn ghi ở Pull Request của
      phiên): Vật lí Bài 11–13 (Chương III Điện) 7 câu, Hoá học Bài 18–21 (Chương VI) 11 câu, Sinh học Bài 42–46 (Chương XII) 7 câu;
-     số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
-     độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 12 chủ đề theo tên bài của sách, ô nào cũng rút nhiều nhất 1 câu. Hai đề
-     cố định và 25 câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu tự luận. */
+     số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 53 câu riêng trong file (Phiên BS9-khtn thêm 28 câu để mỗi chủ đề có 10
+     câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
+     câu trên 12 chủ đề theo tên bài của sách, ô nào cũng rút nhiều nhất 1 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma
+     trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn9-gk2-de1", title: "KHTN 9 · Giữa kì II · Đề 1", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-gk2-de2", title: "KHTN 9 · Giữa kì II · Đề 2", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-gk2-ngau-nhien", title: "KHTN 9 · Giữa kì II · Đề ngẫu nhiên", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js",
@@ -1007,10 +1008,11 @@ window.ONTAP_SEED_BANKS = [
      gia đình. Phạm vi cả học kì II theo phân phối chương trình dạy song song ba phân môn, trọng tâm phần sau giữa kì II (nguồn ghi ở
      Pull Request của phiên): Vật lí Bài 11–17 (trọng tâm Bài 14–17) 8 câu, Hoá học Bài 18–21 và Bài 33–35 (trọng tâm Bài 33–35) 10
      câu, Sinh học Bài 42–51 (trọng tâm Bài 47–51) 7 câu; số câu mỗi phân môn theo số tiết (Hoá học 2 tiết mỗi tuần, Vật lí, Sinh học
-     mỗi môn 1 tiết). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     mỗi môn 1 tiết). Kho câu = 91 câu riêng trong file (Phiên BS9-khtn thêm 66 câu để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn
+     chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7 câu trên 18 chủ đề theo tên bài của sách: 19 câu của 12 bài phần sau giữa kì II và 6 câu ôn (Bài 13, 19, 20, 21,
      43, 46; chữ chủ đề như kho giữa kì II); chủ đề Bài 33, 35 rút gọn tên bài. Ô nào cũng rút nhiều nhất 1 câu; hai đề cố định và 25
-     câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu tự luận. */
+     câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn9-ck2-de1", title: "KHTN 9 · Cuối năm · Đề 1", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck2-de2", title: "KHTN 9 · Cuối năm · Đề 2", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck2-ngau-nhien", title: "KHTN 9 · Cuối năm · Đề ngẫu nhiên", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js",
