@@ -2750,7 +2750,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 3 · Healthy Living for Teens", 27, "gk1 ck1"], ["Reading", 39, "gk1 ck1 gk2 ck2"], ["Unit 4 · Remembering the Past", 12, "ck1"],
     ["Unit 5 · Our Experiences", 12, "ck1"], ["Unit 6 · Vietnamese Lifestyle: Then and Now", 9, "ck1"],
     ["Unit 7 · Natural Wonders of the World", 27, "gk2 ck2"], ["Unit 8 · Tourism", 27, "gk2 ck2"], ["Unit 9 · World Englishes", 24, "gk2 ck2"],
-    ["Review of Units 1–6", 6, "gk2"], ["Unit 10 · Planet Earth", 12, "ck2"], ["Unit 11 · Electronic Devices", 9, "ck2"],
+    ["Review of Units 1–6", 10, "gk2"], ["Unit 10 · Planet Earth", 12, "ck2"], ["Unit 11 · Electronic Devices", 10, "ck2"],
     ["Unit 12 · Career Choices", 12, "ck2"]
   ],
   "9-tin.js": [

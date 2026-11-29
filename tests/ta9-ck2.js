@@ -83,7 +83,15 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
 assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
 assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 assert.equal(sum(cells.map(sum)), p.n, "ma trận đủ số câu của đề");
-[[d1.questions, "Đề 1"], [d2.questions, "Đề 2"], [rieng, "câu riêng"]].forEach(([d, at]) => {
+// 25 câu riêng đầu tiên chia đúng ma trận như mỗi đề cố định. Phiên BS9-nho thêm 1 câu Unit 11 (sau 25 câu đó) ở các ô ghi trong THEM (chỉ ô
+// có rút câu), để chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề” (đoạn đầu nhóm “bổ sung câu cho chủ đề ít câu”, mục 7 của
+// docs/KE-HOACH-NOI-DUNG.md); cách làm như tests/ta5-ck2.js (Phiên BS4-5-ta)
+const RIENG_GOC = 25, rieng0 = rieng.slice(0, RIENG_GOC), them = rieng.slice(RIENG_GOC);
+const THEM = { "Unit 11 · Electronic Devices|1": 1 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+{ const demThem = {}; them.forEach((q) => { const k = q.topic + "|" + q.lv; demThem[k] = (demThem[k] || 0) + 1; });
+  assert.deepEqual(demThem, THEM, "câu riêng của Phiên BS9-nho nằm đúng các ô ghi trong THEM"); }
+[[d1.questions, "Đề 1"], [d2.questions, "Đề 2"], [rieng0, "câu riêng"]].forEach(([d, at]) => {
   assert.deepEqual([...new Set(d.map((q) => q.topic))], TOPICS, `${at}: đủ chủ đề, theo thứ tự của ma trận`);
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${at}: đúng ma trận ở chủ đề ${t}`));
   // trọng tâm Units 10–12: nhiều câu hơn Units 7–9
@@ -405,7 +413,7 @@ fills.forEach((q) => {
 // câu từ vựng: đáp án là từ của Unit trong TU (mỗi từ đúng một câu); câu hỏi nghĩa của từ theo DONG_NGHIA; từ khác loại theo nhóm;
 // loại hình du lịch theo nơi đi, nơi đến và mục đích (đúng một loại khớp)
 const TU = { 7: ["landscape", "destination", "feature"], 8: ["agency", "hop-on hop-off", "world-famous"], 9: ["an exchange student", "borrowed words", "second language"],
-  10: ["habitat", "nature reserve", "food chain", "orbit", "pesticides", "threat"], 11: ["smartwatch", "wireless", "rubber"],
+  10: ["habitat", "nature reserve", "food chain", "orbit", "pesticides", "threat"], 11: ["smartwatch", "wireless", "rubber", "touchscreen"],
   12: ["surgeon", "an assembly worker", "tailor", "rewarding", "inquiring", "demanding"] };
 // dạng của sách (Glossary ghi dạng gốc)
 const GOC = { "an exchange student": "exchange student", "borrowed words": "borrowed word", pesticides: "pesticide", "an assembly worker": "assembly worker" };
