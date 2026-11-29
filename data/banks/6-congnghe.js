@@ -222,8 +222,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Công nghệ 6 · Kiểm tra cuối năm học (Kết nối tri thức) ----------
      Phạm vi học kì II ghi ở note: Chương IV Đồ dùng điện trong gia đình (Bài 10–14; chữ chủ đề Bài 10 như kho giữa kì II) và ôn
      Chương III (Bài 7–9, chữ chủ đề như kho giữa kì II). Câu tự soạn, mức độ lv ở từng câu (Phiên N22b). Hai đề là kho của đề ngẫu
-     nhiên "congnghe6-ck2-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận ở data/banks/index.js); hai đề cùng phân
-     bố chủ đề và mức như ma trận, nên ô nào cũng có gấp đôi số câu ô đó rút. Cách xếp mức: nêu bộ phận, nguyên lí, chức năng, nghề,
+     nhiên "congnghe6-ck2-ngau-nhien" (cùng 6 câu riêng ở cuối file: Phiên BS6-nho thêm để Bài 12, 13, 14 mỗi bài có 10 câu cho đề
+     “Ôn chủ đề”; ma trận ở data/banks/index.js); hai đề cùng phân bố chủ đề và mức như ma trận, nên ô nào cũng có từ gấp đôi số câu
+     ô đó rút. Cách xếp mức: nêu bộ phận, nguyên lí, chức năng, nghề,
      dụng cụ, đơn vị, việc làm an toàn là Biết; giải thích vì sao, nối bộ phận với chức năng, đọc sơ đồ khối nguyên lí, nhận ra việc
      làm không an toàn, các ý về bóng đèn, bếp hồng ngoại là Hiểu; sắp xếp các bước sử dụng, chọn đồ dùng cho một tình huống, tìm chỗ
      cần kiểm tra khi đồ dùng không chạy, tính điện năng tiêu thụ là Vận dụng. Sách Công nghệ 6 không viết công thức tính điện năng
@@ -292,6 +293,28 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Trang phục trong đời sống", type: "mc", q: "Chiếc áo may bằng vải viscose (vải sợi nhân tạo) có đặc điểm nào?", o: ["Hút ẩm tốt, mặc thoáng mát, ít bị nhàu", "Rất bền, nhanh khô nhưng mặc bí, ít thấm hút", "Giữ nhiệt rất tốt, chỉ hợp với mùa đông", "Không bao giờ bị bẩn, không cần giặt"], x: "Vải viscose dệt từ sợi nhân tạo nên thấm mồ hôi tốt, mặc mát và không dễ nhàu. Bền, nhanh khô nhưng ít thấm hút là đặc điểm của vải sợi tổng hợp.", lv: 1 },
       { topic: "Sử dụng và bảo quản trang phục", type: "mc", q: "Hà chỉ có đủ tiền mua một chiếc quần nhưng muốn mặc được với nhiều áo đang có. Hà nên chọn chiếc quần nào?", o: ["Quần màu trơn, kiểu đơn giản", "Quần nhiều hoạ tiết sặc sỡ", "Quần kiểu lạ, chỉ hợp một chiếc áo", "Quần thật rộng, dài quá mắt cá chân"], x: "Quần màu trơn, kiểu đơn giản dễ phối với nhiều áo, tạo được nhiều bộ khác nhau mà không phải mua thêm. Quần nhiều hoạ tiết hay kiểu lạ khó phối với áo khác.", lv: 2 },
       { topic: "Thời trang", type: "mc", q: "Những năm 1970, quần ống loe được rất nhiều người mặc; sau đó ít người mặc, rồi gần đây lại được ưa chuộng. Việc kiểu quần áo được nhiều người chuộng thay đổi qua từng thời kì như vậy gọi là gì?", o: ["Mốt thời trang", "Phong cách thời trang cổ điển", "Phong cách thời trang dân gian", "Ngành công nghiệp thời trang"], x: "Kiểu quần áo, cách mặc được nhiều người thích thay đổi theo từng giai đoạn: đó là mốt thời trang.", lv: 1 }
+    ]
+  },
+  "congnghe6-ck2-ngau-nhien": {
+    note: "Cuối năm, sách Kết nối tri thức, Công nghệ 6: Bài 10–14 về đồ dùng điện trong gia đình, ôn Bài 7–9 về trang phục. Câu tính điện năng có ghi sẵn cách tính.",
+    questions: [
+      { topic: "Nồi cơm điện", type: "mc", q: "Bộ phận sinh nhiệt (mâm nhiệt) của nồi cơm điện có dạng gì và thường được đặt ở đâu?",
+        o: ["Hình đĩa, đặt ở đáy, phía trong thân nồi", "Hình trụ, gắn bên trong nắp nồi", "Hình vuông, gắn ở mặt ngoài thân nồi", "Hình que dài, nằm ngay trong van thoát hơi"],
+        x: "Mâm nhiệt là một tấm hình đĩa nằm ở đáy, phía trong thân nồi, ngay dưới nồi nấu. Nút bấm, đèn báo gắn ở mặt ngoài thân nồi; van thoát hơi nằm trên nắp nồi.", lv: 1 },
+      { topic: "Nồi cơm điện", type: "mc", q: "Mâm nhiệt của nồi cơm điện nhà Tú bị hỏng, không nóng lên được nữa. Nếu Tú vẫn cho gạo, nước vào nồi rồi cắm điện, bật nút nấu thì:",
+        o: ["Nước không sôi, gạo trong nồi không chín", "Cơm chín nhanh hơn bình thường", "Nồi chuyển ngay sang chế độ giữ ấm", "Hơi nước phụt ra rất mạnh ở van thoát hơi trên nắp"],
+        x: "Mâm nhiệt là bộ phận cung cấp nhiệt cho nồi nấu. Mâm nhiệt hỏng thì nồi nấu không được đun nóng: nước không sôi, gạo không chín dù nồi vẫn được cắm điện.", lv: 2 },
+      { topic: "Bếp hồng ngoại", type: "mc", q: "Ở bếp từ, bộ phận nào làm nhiệm vụ cung cấp nhiệt cho bếp, giống như mâm nhiệt ở bếp hồng ngoại?",
+        o: ["Mâm từ", "Mặt kính", "Nút hẹn giờ", "Dây nguồn"],
+        x: "Bếp từ có các bộ phận gần giống bếp hồng ngoại, nhưng bộ phận cung cấp nhiệt của nó là mâm từ. Mặt kính là nơi đặt nồi; nút bấm dùng để điều khiển; dây nguồn đưa điện vào bếp.", lv: 1 },
+      { topic: "Bếp hồng ngoại", type: "mc", q: "Mẹ đang nấu canh bằng bếp hồng ngoại thì có khách đến. Mẹ muốn bếp ngừng đun một lúc rồi nấu tiếp mà không phải chọn lại chế độ nấu. Mẹ nên nhấn nút nào của bếp?",
+        o: ["Tạm dừng", "Hẹn giờ", "Chọn chức năng", "Điều chỉnh công suất"],
+        x: "Nút Tạm dừng cho bếp ngừng đun một lúc nhưng chưa tắt hẳn; nhấn lại thì bếp đun tiếp. Các nút Hẹn giờ, Chọn chức năng, Điều chỉnh công suất không làm bếp ngừng đun.", lv: 2 },
+      { topic: "An toàn và tiết kiệm điện năng", type: "mc", q: "Trong bốn thói quen sau của các bạn lớp 6A, thói quen nào làm tốn điện vô ích?",
+        o: ["Để máy tính bật suốt đêm dù không ai dùng", "Tắt đèn khi không còn ai trong phòng", "Rút phích sạc khi điện thoại đã đầy pin", "Kéo rèm lấy ánh sáng tự nhiên khi học ban ngày"],
+        x: "Máy tính bật suốt đêm mà không ai dùng vẫn tiêu thụ điện vô ích. Tắt đèn khi ra khỏi phòng, rút sạc khi pin đã đầy, tận dụng ánh sáng tự nhiên đều giúp tiết kiệm điện.", lv: 2 },
+      { topic: "An toàn và tiết kiệm điện năng", type: "num", q: "Quạt cây nhà Hưng ghi 220 V – 50 W. Trước đây, mỗi ngày quạt chạy không khoảng 3 giờ vì cả nhà quên tắt khi ra khỏi phòng; nay mọi người đã nhớ tắt quạt. Biết điện năng tiêu thụ (Wh) bằng công suất (W) nhân với thời gian sử dụng (giờ). 1 kWh = 1 000 Wh. Sau 30 ngày, nhà Hưng tiết kiệm được bao nhiêu kWh?", ans: 4.5, unit: "kWh",
+        x: "Mỗi ngày quạt chạy không 3 giờ: 50 × 3 = 150 (Wh). Trong 30 ngày: 150 × 30 = 4 500 (Wh) = 4,5 kWh.", lv: 3 }
     ]
   }
 });

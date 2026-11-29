@@ -1,6 +1,6 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 6 cuối năm của Phiên N22b: Tin học (data/banks/6-tin.js) và Công nghệ
 // (6-congnghe.js), theo mẫu tests/tin-congnghe6-gk2.js. Mỗi ngân hàng = Đề 1 + Đề 2 (25 câu mỗi đề, cùng chia theo ma trận) + đề
-// ngẫu nhiên không có câu riêng. Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai
+// ngẫu nhiên (câu riêng chỉ ở các ô ghi ở THEM: Phiên BS6-nho thêm 6 câu Công nghệ để Bài 12, 13, 14 có 10 câu cho đề “Ôn chủ đề”). Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai
 // kho, đúng đề ghi ở id); so đáp án với kết quả tính bằng code: trả lời bằng số ans, trắc nghiệm o[0], đúng/sai 4 ý a, sắp xếp o.
 // Tin học: câu có hình đọc lại hình rồi chạy thử. Sơ đồ khối (docSoDoKhoi): Bắt đầu, Kết thúc là hình bầu dục tô moc-soft; nhập,
 // thông báo là hình bình hành tô ioe-soft; bước xử lí là hình chữ nhật tô sun-soft; điều kiện là hình thoi tô ok-soft; mũi tên là
@@ -17,7 +17,8 @@
 // Rồi kiểm tra mức độ và ma trận như tests/lsdl-gdcd6-ck2.js: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ
 // tự của ma trận; cả hai đề chia đúng theo ma trận; mỗi kho có ít nhất 3 câu đúng/sai 4 ý (kiểu Đ/S không lặp quá một phần ba),
 // không có câu tự luận; đáp án đúng không dài hơn hẳn các lựa chọn sai, không phải lựa chọn duy nhất có chữ của nhãn chủ đề; rút
-// thử nhiều lần ra đúng ma trận, không ghi chú; học sinh đã làm hết một đề cố định thì đề ngẫu nhiên rút đúng 25 câu của đề kia.
+// thử nhiều lần ra đúng ma trận, không ghi chú, gặp đủ câu của kho; học sinh đã làm hết một đề cố định thì đề ngẫu nhiên không rút
+// lại câu của đề đó; câu riêng nằm ở ô có rút câu, không gần trùng câu của hai đề cố định cùng kho.
 // Cuối cùng: đề bài không trùng câu nào khác trong file, không gần trùng (nhiều chữ chung) câu nào của các kho cũ cùng môn, và dò
 // lộ đáp án giữa các câu rút được cùng lúc (Rút ra N5; bộ dò theo tests/lsdl-gdcd6-ck2.js; DO_LO=1 in các chỗ đáp án bằng chữ có ở
 // câu khác để xem tay, danh sách đã xem ghi ở DA_XEM).
@@ -32,8 +33,11 @@ const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz;
-const ma = (m) => ({ de1: m + "6-ck2-de1", de2: m + "6-ck2-de2", pool: m + "6-ck2-ngau-nhien" });
+const ma = (m) => ({ m, de1: m + "6-ck2-de1", de2: m + "6-ck2-de2", pool: m + "6-ck2-ngau-nhien" });
 const T = ma("tin"), C = ma("congnghe");
+/* câu riêng của đề ngẫu nhiên: Phiên BS6-nho thêm để chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu) */
+const THEM = { tin: {}, congnghe: { "Nồi cơm điện|1": 1, "Nồi cơm điện|2": 1, "Bếp hồng ngoại|1": 1, "Bếp hồng ngoại|2": 1,
+  "An toàn và tiết kiệm điện năng|2": 1, "An toàn và tiết kiệm điện năng|3": 1 } };
 
 const close = (x, y) => Math.abs(x - y) < 1e-9;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
@@ -396,11 +400,24 @@ const CHECKS = [
     // mọi lựa chọn đều 220 V (đề không dạy điện áp ở câu này); chỉ lựa chọn đúng là quạt bàn công suất nhỏ
     const ok = q.o.map((o) => { const m = /^Quạt (.+) ghi (\d+) V – (\d+) W$/.exec(o); assert.ok(m && +m[2] === 220, "lựa chọn ghi 220 V: " + o); return /^bàn /.test(m[1]) && +m[3] <= 60; });
     assert.deepEqual(ok, [true, false, false, false], "chỉ lựa chọn đúng là quạt bàn công suất nhỏ");
-    return q.o[0]; } }
+    return q.o[0]; } },
+  // câu riêng (Phiên BS6-nho): điện năng tiết kiệm được khi không để quạt chạy không, đổi Wh ra kWh
+  { id: C.pool, has: "Quạt cây nhà Hưng ghi 220 V –", right: (q) => {
+    const m = /ghi 220 V – (\d+) W\. Trước đây, mỗi ngày quạt chạy không khoảng (\d+) giờ .* Sau (\d+) ngày/.exec(q.q);
+    assert.ok(m && q.q.includes(DIEN) && q.q.includes("1 kWh = 1 000 Wh")); assert.equal(q.unit, "kWh");
+    const ngay = +m[1] * +m[2], wh = ngay * +m[3];
+    assert.ok(q.x.includes(`= ${ngay} (Wh)`) && q.x.includes(`= ${String(wh).replace(/\B(?=(\d{3})+$)/g, " ")} (Wh)`), "lời giải ghi Wh mỗi ngày và cả 30 ngày");
+    return wh / 1000; } }
 ];
 
 const KHO = {};
-[T, C].forEach((s) => { KHO[s.pool] = bank(s.pool).questions; assert.equal(KHO[s.pool].length, 50, s.pool + ": kho 50 câu"); });
+[T, C].forEach((s) => {
+  KHO[s.pool] = bank(s.pool).questions;
+  const rieng = KHO[s.pool].filter((q) => q.src === s.pool), dem = {};
+  rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; });
+  assert.deepEqual(dem, THEM[s.m], s.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM");
+  assert.equal(KHO[s.pool].length, 50 + rieng.length, s.pool + ": kho = 50 câu của hai đề cố định + câu riêng");
+});
 const kho = [...KHO[T.pool], ...KHO[C.pool]];
 const checked = new Set();
 let n = 0;
@@ -453,14 +470,16 @@ const chuThuong = (s) => String(s).normalize("NFC").toLowerCase().split(/[^\p{L}
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, `${s.pool}: rút đúng ma trận ở chủ đề ${t}`));
     d.questions.forEach((q) => seen.add(Quiz.key(q)));
   }
-  assert.equal(seen.size, 50, s.pool + ": 300 lần rút thử phải gặp đủ 50 câu của kho");
-  // học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên rút đúng 25 câu của đề kia
+  assert.equal(seen.size, K.length, s.pool + ": 300 lần rút thử phải gặp đủ câu của kho");
+  // câu riêng nằm ở ô có rút câu
+  K.filter((q) => q.src === s.pool).forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, s.pool + ": câu riêng ở ô không rút: " + q.q.slice(0, 50)));
+  // học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên không rút lại câu của đề đó (rút câu của đề kia và câu riêng)
   [[s.de1, s.de2], [s.de2, s.de1]].forEach(([lam, con]) => {
     const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null); // lịch sử câu như PoolHist
     for (let k = 0; k < 30; k++) {
       const d = Quiz.draw(p, hist);
       assert.equal(d.notes.length, 0); assert.equal(d.questions.length, 25);
-      assert.ok(d.questions.every((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì rút toàn câu của ${con}`);
+      assert.ok(d.questions.every((q) => q.src !== lam) && d.questions.some((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
     }
   });
 });
@@ -479,6 +498,12 @@ const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2(
     deBai.filter((e) => !/-ck2-/.test(e.at)).forEach((e) => {
       const chung = [...d.c].filter((x) => e.c.has(x)).length;
       assert.ok(chung / Math.min(d.c.size, e.c.size) < 0.5, `gần trùng câu của kho cũ ${e.at}: ${d.at} “${d.q.q.slice(0, 50)}”`);
+    });
+    // câu riêng (Phiên BS6-nho) không gần trùng câu của hai đề cố định cùng kho (bỏ hai câu ghi sẵn cách tính điện năng, đổi đơn vị)
+    const boCachTinh = (q) => capAm(Object.assign({}, q, { q: q.q.replace(DIEN, " ").replace("1 kWh = 1 000 Wh.", " ") }));
+    if (/-ck2-ngau-nhien#/.test(d.at)) deBai.filter((e) => /-ck2-de\d#/.test(e.at)).forEach((e) => {
+      const A = boCachTinh(d.q), B = boCachTinh(e.q), chung = [...A].filter((x) => B.has(x)).length;
+      assert.ok(chung / Math.min(A.size, B.size) < 0.5, `câu riêng gần trùng câu của đề cố định ${e.at}: ${d.at} “${d.q.q.slice(0, 50)}”`);
     });
   });
 });
@@ -510,6 +535,7 @@ const doLo = (qs, M, tenCau) => {
 };
 const ten = new Map();
 [T, C].forEach((s) => [s.de1, s.de2].forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/6-ck2-/, "-") + "#" + (i + 1)))));
+[T, C].forEach((s) => KHO[s.pool].filter((q) => q.src === s.pool).forEach((q, i) => ten.set(q, s.pool.replace(/6-ck2-/, "-") + "#" + (i + 1)))); // câu riêng: congnghe-ngau-nhien#1…
 const loAll = [], chuAll = [];
 [T, C].forEach((s) => { const r = doLo(KHO[s.pool], bank(s.pool).pool.matrix, (q) => ten.get(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));

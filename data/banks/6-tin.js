@@ -146,8 +146,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* ---------- Tin học 6 · Kiểm tra giữa học kì II (Kết nối tri thức) ----------
      Phạm vi nửa đầu học kì II ghi ở note (Bài 9–13; Bài 14 thực hành tổng hợp không ra câu). Câu tự soạn, mức độ lv ở từng câu
-     (Phiên N12b). Hai đề là kho của đề ngẫu nhiên "tin6-gk2-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận ở
-     data/banks/index.js); hai đề cùng phân bố chủ đề và mức như ma trận, nên ô nào cũng có gấp đôi số câu ô đó rút. Bài 9 có cả
+     (Phiên N12b). Hai đề là kho của đề ngẫu nhiên "tin6-gk2-ngau-nhien" (cùng 2 câu riêng ở cuối file: Phiên BS6-nho thêm để Bài 13
+     có 10 câu cho đề “Ôn chủ đề”; ma trận ở data/banks/index.js); hai đề cùng phân bố chủ đề và mức như ma trận, nên ô nào cũng có
+     từ gấp đôi số câu ô đó rút. Bài 9 có cả
      trong đề cuối kì I (tin6-ck1): câu ở đây soạn mới, không trùng ý với câu ở đó (tests/kiem-tra-de.js so trùng chữ trong mọi
      đề). Cách xếp mức: nêu khái niệm, thành phần, tên lệnh, nhóm lệnh, đơn vị là Biết; phân biệt định dạng kí tự, đoạn, trang,
      giải thích vì sao, đọc sơ đồ, đọc bảng trong hình, nhận xét một ý là Hiểu; sắp xếp các bước làm, chọn cách làm cho một tình
@@ -291,6 +292,17 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Định dạng văn bản", type: "mc", q: "Trường hợp nào dưới đây cho thấy phần mềm soạn thảo văn bản trực tuyến giúp làm việc cộng tác?", o: ["Cả nhóm cùng sửa một bản báo cáo, mỗi bạn ở nhà mình", "Lan in bài báo cáo ra giấy để nộp cho cô giáo", "Nam đổi phông chữ cho bài văn của riêng mình", "Hà lưu bài văn vào thẻ nhớ để mang đến lớp"], x: "Làm việc cộng tác là nhiều người cùng làm trên một tài liệu dù mỗi người ở một nơi; phần mềm soạn thảo trực tuyến cho phép làm như vậy. In bài, đổi phông chữ, lưu bài là việc một người tự làm.", lv: 1 },
       { topic: "Trình bày thông tin ở dạng bảng", type: "mc", q: "Linh muốn xoá một cột của bảng nhưng không thấy thẻ Layout của nhóm Table Tools trên dải lệnh. Lí do có thể là:", o: ["Con trỏ soạn thảo chưa đặt trong bảng", "Bảng chưa có hàng tiêu đề ở trên cùng", "Văn bản chưa được in ra giấy lần nào", "Bảng chỉ có hai cột nên không xoá được"], x: "Nhóm thẻ Table Tools (có thẻ Layout chứa các lệnh xoá, chèn hàng, cột) chỉ hiện ra khi con trỏ soạn thảo nằm trong bảng. Nháy chuột vào một ô của bảng là thấy thẻ này.", lv: 2 },
       { topic: "Tìm kiếm và thay thế", type: "mc", q: "Trong hộp thoại Find and Replace, ô Replace with dùng để gõ:", o: ["Từ, cụm từ mới sẽ thay vào chỗ tìm thấy", "Từ, cụm từ cần tìm trong văn bản", "Tên của tệp văn bản cần mở", "Số trang cần in ra giấy"], x: "Ô Find what nhận chữ cần tìm; ô Replace with nhận chữ mới sẽ thay vào những chỗ tìm thấy.", lv: 1 }
+    ]
+  },
+  "tin6-gk2-ngau-nhien": {
+    note: "Giữa học kì II, sách Kết nối tri thức, Tin học 6: Bài 9–13. Có trường dạy Bài 9 ở học kì I, phụ huynh đối chiếu với đề cương của trường.",
+    questions: [
+      { topic: "Tìm kiếm và thay thế", type: "mc", q: "Trong truyện Lan viết, nhân vật chính tên là “Nam”; ở vài chỗ khác có cụm từ “Việt Nam”. Lan cho máy đổi tất cả chữ “Nam” trong truyện thành “Hùng” trong một lần. Sau khi đổi, cụm từ “Việt Nam” trong truyện sẽ thành:",
+        o: ["Việt Hùng", "Việt Nam (giữ nguyên)", "Hùng", "Việt Nam Hùng"],
+        x: "Máy đổi mọi chỗ có chữ “Nam”, kể cả chữ “Nam” nằm trong cụm từ “Việt Nam”, nên “Việt Nam” thành “Việt Hùng”. Vì vậy, trước khi đổi mọi chỗ trong một lần, cần xem kĩ chữ đó còn nằm ở những chỗ nào.", lv: 2 },
+      { topic: "Tìm kiếm và thay thế", type: "mc", q: "Tệp nhật kí của Hà dài 40 trang. Hà muốn đọc lại đoạn kể chuyến đi Đà Lạt nhưng không nhớ ở trang nào. Cách làm nhanh nhất là:",
+        o: ["Tìm “Đà Lạt” rồi nháy vào từng kết quả hiện ra", "Đọc lại lần lượt từ trang đầu", "In cả 40 trang ra giấy rồi lật lần lượt từng trang để tìm", "Đổi chữ “Đà Lạt” thành chữ in hoa cho dễ nhìn"],
+        x: "Lệnh tìm kiếm cho biết ngay mọi chỗ có “Đà Lạt”; nháy vào từng kết quả là tới đoạn văn đó. Đọc lại từ đầu hay in ra giấy rất mất thời gian; đổi chữ làm thay đổi nội dung nhật kí mà vẫn phải tự tìm.", lv: 3 }
     ]
   }
 });

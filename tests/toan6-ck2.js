@@ -399,7 +399,19 @@ const own = [
   { has: "theo dõi thời tiết trong 24 ngày và thấy có 15 ngày trời nắng", right: () => fmtAns(F(24 - 15, 24)) },
   { has: "Tâm làm như vậy 72 lần", right: () => toNum(ev("72 · 4/9")) },
   { has: "dây chuyền A có 6 sản phẩm bị lỗi trong 200 sản phẩm được kiểm tra, dây chuyền B có 5 sản phẩm bị lỗi trong 120", right: () => { const c = cmp(F(6, 200), F(5, 120)); return c < 0 ? "Dây chuyền B" : c > 0 ? "Dây chuyền A" : "Hai dây chuyền bằng nhau"; },
-    more: (q) => assert.ok(q.x.includes("= 18/600") && q.x.includes("= 25/600")) }
+    more: (q) => assert.ok(q.x.includes("= 18/600") && q.x.includes("= 25/600")) },
+  // Phiên BS6-nho: 4 câu cuối để hai chủ đề dữ liệu, biểu đồ có 10 câu cho đề “Ôn chủ đề”
+  { has: "thích loại quả nào nhất. Cách thu thập dữ liệu nào", right: () => "Phát phiếu hỏi cho cả lớp rồi tổng hợp" },
+  { has: "nhà trường ghi kết quả vào biểu đồ tranh dưới đây, nhưng hàng «Đá cầu» bị nhoè", right: (q) => {
+    const t = tranh(q.svg); assert.equal(t.don, "bạn"); assert.deepEqual(t.hang.map((h) => h[0]), ["Bóng đá", "Cầu lông", "Bơi"], "hàng Đá cầu không có biểu tượng");
+    assert.ok(texts(q.svg).some((x) => x.t === "Đá cầu"), "hình có tên hàng Đá cầu"); const [tong] = xs(q, /khối 6 có (\d+) học sinh/);
+    const ba = t.hang.reduce((s, h) => s + h[1] * t.k, 0); assert.ok(q.x.includes(`= ${ba} (bạn)`), "lời giải ghi tổng ba môn"); return tong - ba; } },
+  { has: "ghi số bạn đăng kí học bơi và học võ trong ba tháng hè vào biểu đồ cột kép", right: (q) => {
+    const d = cotDo(q.svg); assert.deepEqual(keys(q.svg), ["Học bơi", "Học võ"]); assert.deepEqual(d.map((c) => c[0]), ["Tháng 6", "Tháng 7", "Tháng 8"]);
+    const [k] = xs(q, /đúng (\d+) bạn\?/), m = d.filter(([, [boi, vo]]) => boi - vo === k); assert.equal(m.length, 1, "đúng một tháng hơn kém " + k + " bạn"); return m[0][0]; } },
+  { has: "ghi số chai nhựa thu gom được trong bốn tuần đầu", right: (q) => {
+    const d = cotDo(q.svg); assert.deepEqual(d.map((c) => c[0]), ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4"]);
+    const [tb, tuan] = xs(q, /trung bình mỗi tuần (\d+) chai trong (\d+) tuần/), da = d.reduce((s, c) => s + c[1], 0); assert.ok(q.x.includes(`= ${da} (chai)`)); return tb * tuan - da; } }
 ];
 
 let n = 0;
@@ -466,7 +478,7 @@ mine.forEach((q, i) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${POOL
 const oTuLuan = [...new Set(pool.questions.filter((q) => q.type === "essay").map((q) => q.topic + "|" + q.lv))];
 assert.ok(oTuLuan.length <= 2 && oTuLuan.every((k) => { const [t, lv] = k.split("|"); return +lv === 3 && M[t][2] === 1 && pool.questions.some((q) => q.topic === t && q.lv === 3 && q.type !== "essay"); }), "câu tự luận: " + oTuLuan);
 const dem = (f) => pool.questions.filter(f).length;
-assert.deepEqual([dem((q) => q.type === "essay"), dem((q) => q.svg), dem((q) => q.type === "tf4"), dem((q) => q.type === "num")], [4, 16, 12, 20], "kho: 4 tự luận, 16 câu có hình, 12 đúng/sai 4 ý, 20 trả lời bằng số");
+assert.deepEqual([dem((q) => q.type === "essay"), dem((q) => q.svg), dem((q) => q.type === "tf4"), dem((q) => q.type === "num")], [4, 19, 12, 22], "kho: 4 tự luận, 19 câu có hình, 12 đúng/sai 4 ý, 22 trả lời bằng số");
 assert.ok(dem((q) => q.type === "match") >= 3 && dem((q) => q.type === "order") >= 3, "kho có nối cột, sắp xếp");
 const seen = new Set();
 let essays = 0;

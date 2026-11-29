@@ -462,11 +462,11 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd6-gk2-ngau-nhien", title: "GDCD 6 · Giữa kì II · Đề ngẫu nhiên", grade: 6, subject: "GDCD", minutes: 35, n: 25, file: "6-gdcd.js",
     pool: { from: ["gdcd6-gk2-de1", "gdcd6-gk2-de2"], matrix: {
       "Ứng phó với tình huống nguy hiểm": [4, 3, 3], "Tiết kiệm": [4, 4, 3], "Công dân nước Việt Nam": [2, 1, 1] } } },
-  /* Ngân hàng Tin học 6 giữa kì II (Phiên N12b): kho câu = 50 câu của 2 đề cố định ở trên (không có câu riêng), câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Bài 9 An
+  /* Ngân hàng Tin học 6 giữa kì II (Phiên N12b): kho câu = 50 câu của 2 đề cố định ở trên + 2 câu riêng trong file (Phiên BS6-nho
+     thêm để Bài 13 có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Bài 9 An
      toàn thông tin trên Internet 3 câu (có trường dạy ở học kì I), Bài 10 Sơ đồ tư duy 5 câu, Bài 11 Định dạng văn bản 8 câu, Bài 12
      Trình bày thông tin ở dạng bảng 6 câu, Bài 13 Tìm kiếm và thay thế 3 câu. Hai đề cố định chia đúng theo ma trận, nên ô (chủ
-     đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu ô đó rút. */
+     đề, mức) nào cũng có từ 2 câu, từ gấp đôi số câu ô đó rút. */
   { id: "tin6-gk2-ngau-nhien", title: "Tin học 6 · Giữa kì II · Đề ngẫu nhiên", grade: 6, subject: "Tin học", minutes: 35, n: 25, file: "6-tin.js",
     pool: { from: ["tin6-gk2-de1", "tin6-gk2-de2"], matrix: {
       "An toàn thông tin trên Internet": [1, 1, 1], "Sơ đồ tư duy": [2, 2, 1], "Định dạng văn bản": [3, 3, 2],
@@ -604,11 +604,11 @@ window.ONTAP_SEED_BANKS = [
       "Công nghệ · Làm đèn lồng": [1, 0, 1], "Công nghệ · Làm chuồn chuồn thăng bằng": [1, 1, 0] } } },
 
   /* Toán 6 · Kiểm tra cuối năm học (Kết nối tri thức, học kì II, Bài 23–43: Chương VI Phân số, Chương VII Số thập phân, Chương VIII
-     Những hình hình học cơ bản, Chương IX Dữ liệu và xác suất thực nghiệm; Phiên N18). Kho câu = 50 câu riêng trong file + 50 câu của
-     2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 15 chủ đề: phân số 5 câu (Bài 23–27),
+     Những hình hình học cơ bản, Chương IX Dữ liệu và xác suất thực nghiệm; Phiên N18). Kho câu = 54 câu riêng trong file (Phiên BS6-nho
+     thêm 4 câu cuối để hai chủ đề dữ liệu, biểu đồ có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 15 chủ đề: phân số 5 câu (Bài 23–27),
      số thập phân và tỉ số phần trăm 5 (Bài 28–31), hình học 8 (Bài 32–37), dữ liệu và xác suất 7 (Bài 38–43); chủ đề Bài 23–35 đúng
-     chữ của kho giữa kì II. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng gấp đôi số câu ô đó rút, nên ô (chủ đề, mức)
-     nào cũng có gấp bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Bốn câu tự luận chỉ ở hai ô Vận dụng rút
+     chữ của kho giữa kì II. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng từ gấp đôi số câu ô đó rút, nên ô (chủ đề, mức)
+     nào cũng có từ gấp bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Bốn câu tự luận chỉ ở hai ô Vận dụng rút
      1 câu (Hai bài toán về phân số; Đoạn thẳng, trung điểm): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan6-ck2-de1", title: "Toán 6 · Cuối năm · Đề 1", grade: 6, subject: "Toán", minutes: 45, n: 25, file: "6-toan.js" },
   { id: "toan6-ck2-de2", title: "Toán 6 · Cuối năm · Đề 2", grade: 6, subject: "Toán", minutes: 45, n: 25, file: "6-toan.js" },
@@ -619,8 +619,9 @@ window.ONTAP_SEED_BANKS = [
       "Tỉ số, tỉ số phần trăm": [0, 1, 1], "Điểm, đường thẳng, tia": [1, 1, 0], "Đoạn thẳng, trung điểm": [1, 0, 1], "Góc, số đo góc": [2, 1, 1],
       "Dữ liệu, biểu đồ tranh": [1, 0, 1], "Biểu đồ cột, biểu đồ cột kép": [0, 1, 1], "Xác suất thực nghiệm": [1, 1, 1] } } },
 
-  /* Ngữ văn 6 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 6–9, trọng tâm Bài 8–9; Phiên N19). Kho câu = 25 câu riêng trong file
-     (4 đoạn đọc, 3 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu,
+  /* Ngữ văn 6 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 6–9, trọng tâm Bài 8–9; Phiên N19). Kho câu = 45 câu riêng trong file
+     (4 đoạn đọc, 3 câu Viết; Phiên BS6-nho thêm 20 câu Tiếng Việt cuối để bốn chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề
+     cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu,
      Vận dụng] 10 – 8 – 7 câu: Bài 6, Bài 7 mỗi bài [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, Bài 9 mỗi bài [1, 1, 2] (đoạn 4 câu mức
      1-2-3-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 10 câu Tiếng Việt chỉ mức Biết, Hiểu (trạng ngữ 3, từ mượn 2,
      lựa chọn từ ngữ và cấu trúc câu 1, nghĩa của thành ngữ 1, văn bản và đoạn văn 1, ôn từ đơn và từ phức 1, cụm từ 1); 1 câu Viết tự
@@ -635,8 +636,9 @@ window.ONTAP_SEED_BANKS = [
       "Nghĩa của từ": [0, 1, 0], "Văn bản và đoạn văn": [1, 0, 0], "Từ đơn và từ phức": [1, 0, 0],
       "Cụm danh từ, cụm động từ, cụm tính từ": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 6 · Kiểm tra cuối năm học (Global Success 6, Unit 7–12, Review 3, 4, trọng tâm Unit 10–12; Phiên N20). Kho câu = 25 câu
-     riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu:
+  /* Tiếng Anh 6 · Kiểm tra cuối năm học (Global Success 6, Unit 7–12, Review 3, 4, trọng tâm Unit 10–12; Phiên N20). Kho câu = 26 câu
+     riêng trong file (2 đoạn đọc; Phiên BS6-nho thêm 1 câu Unit 12 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố
+     định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu:
      Pronunciation 2 (âm của Unit 7–9, trọng âm từ hai âm tiết của Unit 10), Unit 7, 8, 9 mỗi Unit 3, Unit 10, 11 mỗi Unit 4, Unit 12 3,
      Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định chia đúng ma trận nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô
      đó rút; câu riêng chỉ ở ô có rút câu. Không có câu nghe, không có câu tự luận. */
@@ -705,11 +707,12 @@ window.ONTAP_SEED_BANKS = [
       "Trình bày thông tin ở dạng bảng": [0, 1, 0], "Tìm kiếm và thay thế": [1, 0, 0] } } },
 
   /* Công nghệ 6 · Kiểm tra cuối năm học (Kết nối tri thức; Chương IV Đồ dùng điện trong gia đình, Bài 10–14; ôn Chương III, Bài 7–9;
-     Phiên N22b). Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
+     Phiên N22b). Kho câu = 50 câu của 2 đề cố định + 6 câu riêng trong file (Phiên BS6-nho thêm để Bài 12, 13, 14 mỗi bài có 10 câu
+     cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Bài 10 5 câu, Bài 11 Đèn điện 5 câu, Bài 12
      Nồi cơm điện 4 câu, Bài 13 Bếp hồng ngoại 4 câu, Bài 14 Dự án An toàn và tiết kiệm điện năng trong gia đình 4 câu (2 câu tính
      điện năng tiêu thụ); ôn Bài 7, 8, 9 mỗi bài 1 câu (chữ chủ đề như kho giữa kì II). Hai đề cố định chia đúng theo ma trận, nên
-     ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+     ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "congnghe6-ck2-de1", title: "Công nghệ 6 · Cuối năm · Đề 1", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js" },
   { id: "congnghe6-ck2-de2", title: "Công nghệ 6 · Cuối năm · Đề 2", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js" },
   { id: "congnghe6-ck2-ngau-nhien", title: "Công nghệ 6 · Cuối năm · Đề ngẫu nhiên", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js",
@@ -2517,8 +2520,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Khái quát về nhà ở", 20, "gk1 ck1"], ["Xây dựng nhà ở", 20, "gk1 ck1"], ["Ngôi nhà thông minh", 36, "gk1 ck1"],
     ["Thực phẩm và dinh dưỡng", 9, "ck1"], ["Bảo quản và chế biến thực phẩm", 11, "ck1"], ["Bữa ăn kết nối yêu thương", 4, "ck1"],
     ["Trang phục trong đời sống", 16, "gk2 ck2"], ["Sử dụng và bảo quản trang phục", 18, "gk2 ck2"], ["Thời trang", 12, "gk2 ck2"],
-    ["Đồ dùng điện trong gia đình", 20, "gk2 ck2"], ["Đèn điện", 10, "ck2"], ["Nồi cơm điện", 8, "ck2"], ["Bếp hồng ngoại", 8, "ck2"],
-    ["An toàn và tiết kiệm điện năng", 8, "ck2"]
+    ["Đồ dùng điện trong gia đình", 20, "gk2 ck2"], ["Đèn điện", 10, "ck2"], ["Nồi cơm điện", 10, "ck2"], ["Bếp hồng ngoại", 10, "ck2"],
+    ["An toàn và tiết kiệm điện năng", 10, "ck2"]
   ],
   "6-gdcd.js": [
     ["Truyền thống gia đình, dòng họ", 22, "gk1 ck1"], ["Yêu thương con người", 22, "gk1 ck1"], ["Siêng năng, kiên trì", 23, "gk1 ck1"],
@@ -2562,7 +2565,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 3 · My Friends", 29, "gk1 ck1"], ["Unit 4 · My Neighbourhood", 9, "ck1"], ["Unit 5 · Natural Wonders of Viet Nam", 9, "ck1"],
     ["Unit 6 · Our Tet Holiday", 9, "ck1"], ["Reading", 56, "gk1 ck1 gk2 ck2"], ["Unit 7 · Television", 25, "gk2 ck2"],
     ["Unit 8 · Sports and Games", 24, "gk2 ck2"], ["Unit 9 · Cities of the World", 25, "gk2 ck2"],
-    ["Unit 10 · Our Houses in the Future", 12, "ck2"], ["Unit 11 · Our Greener World", 12, "ck2"], ["Unit 12 · Robots", 9, "ck2"]
+    ["Unit 10 · Our Houses in the Future", 12, "ck2"], ["Unit 11 · Our Greener World", 12, "ck2"], ["Unit 12 · Robots", 10, "ck2"]
   ],
   "6-thunghiem.js": [
     ["Ngữ văn · Đọc hiểu", 3, ""], ["English · Reading", 2, ""], ["English · Vocabulary", 1, ""], ["KHTN · Đo lường", 2, ""],
@@ -2573,7 +2576,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Mạng máy tính", 14, "gk1 ck1"], ["Internet", 12, "gk1 ck1"], ["Mạng thông tin toàn cầu", 5, "ck1"],
     ["Tìm kiếm thông tin trên Internet", 4, "ck1"], ["Thư điện tử", 7, "ck1"], ["An toàn thông tin trên Internet", 14, "ck1 gk2 ck2"],
     ["Sơ đồ tư duy", 12, "gk2 ck2"], ["Định dạng văn bản", 18, "gk2 ck2"], ["Trình bày thông tin ở dạng bảng", 14, "gk2 ck2"],
-    ["Tìm kiếm và thay thế", 8, "gk2 ck2"], ["Thuật toán", 14, "ck2"], ["Các cấu trúc điều khiển", 16, "ck2"],
+    ["Tìm kiếm và thay thế", 10, "gk2 ck2"], ["Thuật toán", 14, "ck2"], ["Các cấu trúc điều khiển", 16, "ck2"],
     ["Chương trình máy tính", 10, "ck2"]
   ],
   "6-toan.js": [
@@ -2584,15 +2587,15 @@ window.ONTAP_SEED_TOPICS = {
     ["Nhân, chia phân số", 12, "gk2 ck2"], ["Hai bài toán về phân số", 10, "gk2 ck2"], ["Số thập phân", 12, "gk2 ck2"],
     ["Tính toán với số thập phân", 13, "gk2 ck2"], ["Làm tròn và ước lượng", 12, "gk2 ck2"], ["Tỉ số, tỉ số phần trăm", 18, "gk2 ck2"],
     ["Điểm, đường thẳng, tia", 19, "gk2 ck2"], ["Đoạn thẳng, trung điểm", 17, "gk2 ck2"], ["Góc, số đo góc", 16, "ck2"],
-    ["Dữ liệu, biểu đồ tranh", 8, "ck2"], ["Biểu đồ cột, biểu đồ cột kép", 8, "ck2"], ["Xác suất thực nghiệm", 12, "ck2"]
+    ["Dữ liệu, biểu đồ tranh", 10, "ck2"], ["Biểu đồ cột, biểu đồ cột kép", 10, "ck2"], ["Xác suất thực nghiệm", 12, "ck2"]
   ],
   "6-van.js": [
     ["Tôi và các bạn", 22, "gk1 ck1"], ["Dấu câu", 10, "gk1 ck1 gk2"], ["Từ đơn và từ phức", 24, "gk1 ck1 gk2 ck2"],
     ["Nghĩa của từ", 21, "gk1 ck1 gk2 ck2"], ["Biện pháp tu từ", 29, "gk1 ck1 gk2"], ["Gõ cửa trái tim", 20, "gk1 ck1"],
     ["Yêu thương và chia sẻ", 22, "gk1 ck1"], ["Cụm danh từ, cụm động từ, cụm tính từ", 21, "gk1 ck1 gk2 ck2"], ["Quê hương yêu dấu", 9, "ck1"],
     ["Từ đồng âm và từ đa nghĩa", 4, "ck1"], ["Những nẻo đường xứ sở", 8, "ck1"], ["Chuyện kể về những người anh hùng", 30, "gk2 ck2"],
-    ["Thế giới cổ tích", 30, "gk2 ck2"], ["Khác biệt và gần gũi", 12, "ck2"], ["Trái Đất – ngôi nhà chung", 12, "ck2"], ["Trạng ngữ", 8, "ck2"],
-    ["Từ mượn", 6, "ck2"], ["Lựa chọn từ ngữ và cấu trúc câu", 3, "ck2"], ["Văn bản và đoạn văn", 3, "ck2"]
+    ["Thế giới cổ tích", 30, "gk2 ck2"], ["Khác biệt và gần gũi", 12, "ck2"], ["Trái Đất – ngôi nhà chung", 12, "ck2"],
+    ["Trạng ngữ", 10, "ck2"], ["Từ mượn", 10, "ck2"], ["Lựa chọn từ ngữ và cấu trúc câu", 10, "ck2"], ["Văn bản và đoạn văn", 10, "ck2"]
   ],
   "7-congnghe.js": [
     ["Giới thiệu về trồng trọt", 8, "ck1"], ["Làm đất trồng cây", 6, "ck1"], ["Gieo trồng, chăm sóc và phòng trừ sâu, bệnh", 8, "ck1"],
