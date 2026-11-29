@@ -1665,7 +1665,8 @@ window.ONTAP_SEED_BANKS = [
   /* Hoá học 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 12, Bài 16, Chương 6 Đại cương về kim loại Bài 18–23, Bài 24 Nguyên tố
      nhóm IA; trọng tâm Chương 6; Phiên N12-gk2-vatli-hoahoc). Phạm vi theo nguồn đa số (hai nguồn giữa kì II đều không có Bài 25, nên
      Bài 25 để sang kho cuối năm); trường đã kiểm tra Bài 16 ở cuối kì I, trường mới học hết Chương 6 hay đã học Bài 25 thì xem lời dặn
-     của đề. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu,
+     của đề. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để
+     chủ đề «Cấu tạo và liên kết trong tinh thể kim loại» có 10 câu cho đề “Ôn chủ đề”). Ma trận [Biết, Hiểu,
      Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài (Bài 23 ôn tập chương không ra chủ đề riêng): Bài 16 4 câu, Chương 6 17 câu,
      Bài 24 4 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô
      Vận dụng rút 1 câu (Kim loại trong tự nhiên và phương pháp tách kim loại; Nguyên tố nhóm IA): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -2869,7 +2870,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Tinh bột và cellulose", 13, "ck1 tn"], ["Amine", 17, "ck1 tn"], ["Amino acid và peptide", 17, "ck1 tn"],
     ["Protein và enzyme", 8, "ck1 tn"], ["Đại cương về polymer", 18, "ck1 tn"], ["Vật liệu polymer", 14, "ck1 tn"],
     ["Thế điện cực và nguồn điện hoá học", 20, "ck1 tn"], ["Điện phân", 16, "gk2 tn"],
-    ["Cấu tạo và liên kết trong tinh thể kim loại", 8, "gk2 ck2 tn"], ["Tính chất vật lí và tính chất hoá học của kim loại", 29, "gk2 ck2 tn"],
+    ["Cấu tạo và liên kết trong tinh thể kim loại", 10, "gk2 ck2 tn"], ["Tính chất vật lí và tính chất hoá học của kim loại", 29, "gk2 ck2 tn"],
     ["Kim loại trong tự nhiên và phương pháp tách kim loại", 17, "gk2 ck2 tn"], ["Hợp kim", 11, "gk2 ck2 tn"],
     ["Sự ăn mòn kim loại", 10, "gk2 ck2 tn"], ["Nguyên tố nhóm IA", 19, "gk2 ck2 tn"], ["Nguyên tố nhóm IIA", 26, "ck2 tn"],
     ["Đại cương về kim loại chuyển tiếp dãy thứ nhất", 20, "ck2 tn"], ["Sơ lược về phức chất", 10, "ck2 tn"],

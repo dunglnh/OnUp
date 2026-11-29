@@ -143,7 +143,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ở Bài 15), Chương 6 Đại cương về kim loại (Bài 18–22; Bài 23 ôn tập không ra chủ đề riêng) là trọng tâm, Chương 7 đến Bài 24 Nguyên
      tố nhóm IA. Cả hai nguồn không có Bài 25 (Nguyên tố nhóm IIA), nên bài này để sang kho cuối năm. Hai đề cố định 25 câu, mỗi đề 4 câu
      Bài 16, 17 câu Chương 6, 4 câu Bài 24, chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 7 chủ đề theo tên bài của sách (ma trận ở
-     data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "hoahoc12-gk2-ngau-nhien" (không có câu riêng), nên ô (chủ đề, mức) nào cũng có
+     data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "hoahoc12-gk2-ngau-nhien" (cùng 2 câu riêng ở cuối file: Phiên BS12 thêm để chủ đề «Cấu tạo và liên kết trong tinh thể kim loại» có 10 câu cho đề “Ôn chủ đề”), nên ô (chủ đề, mức) nào cũng có
      đúng gấp đôi số câu ô đó rút. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi đề 3 câu, kiểu Đ/S không lặp), trả
      lời ngắn bằng số, mỗi đề 1 câu tự luận tự chấm ở hai ô Vận dụng khác nhau (Kim loại trong tự nhiên và phương pháp tách kim loại;
      Nguyên tố nhóm IA). Sách in năm 2026 không dạy định luật Faraday nên câu điện phân chỉ tính theo phương trình hoá học. Nguyên tử khối,
@@ -897,6 +897,17 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O. n(CaCO₃) = n(CO₂) = 2,2311 : 24,79 = 0,09 (mol); khối lượng CaCO₃ là 0,09 · 100 = 9 (g), chiếm 9 : 10 · 100% = 90%.", lv: 2, pt: 0.25 },
       { part: "Phần III. Trả lời ngắn", topic: "Đại cương về kim loại chuyển tiếp dãy thứ nhất", type: "num", q: "Một mẫu nước giếng nhiễm sắt chứa ion Fe³⁺ với nồng độ 0,002 mol/L. Để xử lí, người ta thêm nước vôi để chuyển hết ion Fe³⁺ thành kết tủa Fe(OH)₃ rồi lọc bỏ. Xử lí 500 L nước giếng này thì thu được bao nhiêu gam kết tủa Fe(OH)₃? (Cho H = 1, O = 16, Fe = 56.)", ans: 107, unit: "g",
         x: "2Fe³⁺ + 3Ca(OH)₂ → 2Fe(OH)₃ + 3Ca²⁺. n(Fe³⁺) = 500 · 0,002 = 1 (mol) = n(Fe(OH)₃); khối lượng kết tủa: 1 · 107 = 107 (g).", lv: 2, pt: 0.25 }
+    ]
+  },
+  "hoahoc12-gk2-ngau-nhien": {
+    note: "Sách Kết nối tri thức, Hoá học 12. Giữa học kì II (Bài 16, Chương 6 Bài 18–23, Bài 24): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường học khác phạm vi thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    questions: [
+      { topic: "Cấu tạo và liên kết trong tinh thể kim loại", type: "mc", q: "Các nguyên tố thuộc khối nào sau đây đều là kim loại?",
+        o: ["Khối d", "Khối s", "Khối p", "Nhóm VIIIA"],
+        x: "Mọi nguyên tố khối d (cũng như khối f) đều là kim loại. Khối s có hydrogen và helium là phi kim; khối p có cả kim loại lẫn phi kim; nhóm VIIIA gồm các khí hiếm.", lv: 1 },
+      { topic: "Cấu tạo và liên kết trong tinh thể kim loại", type: "mc", q: "Nguyên tử vanadium (Z = 23) có cấu hình electron 1s²2s²2p⁶3s²3p⁶3d³4s². Phát biểu nào về nguyên tử này là đúng?",
+        o: ["Lớp ngoài cùng có 2 electron, phân lớp 3d chứa 3 electron", "Lớp ngoài cùng có 5 electron, tính cả các electron ở phân lớp 3d", "Lớp ngoài cùng là lớp thứ ba, có tất cả 11 electron", "Lớp ngoài cùng có 8 electron, bền vững như khí hiếm"],
+        x: "Lớp ngoài cùng là lớp thứ tư (4s²) nên chỉ có 2 electron; 3 electron ở phân lớp 3d thuộc lớp thứ ba, sát lớp ngoài cùng. Lớp thứ ba có 3s²3p⁶3d³, tức 11 electron, nhưng không phải lớp ngoài cùng.", lv: 2 }
     ]
   }
 });

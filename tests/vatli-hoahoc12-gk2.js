@@ -1,6 +1,7 @@
 // Kiểm tra ngân hàng Vật lí 12 và Hoá học 12 giữa kì II của Phiên N12-gk2-vatli-hoahoc (data/banks/12-vatli.js, data/banks/12-hoahoc.js:
-// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/vatli-hoahoc12-ck1.js. Số đề, số câu
-// lấy từ danh mục (không ghi cứng).
+// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó; Phiên BS12 thêm 2 câu riêng Hoá học cho chủ đề «Cấu tạo và liên kết
+// trong tinh thể kim loại», đúng ô ở THEM, kiểm tra với id "hhr"), theo mẫu tests/vatli-hoahoc12-ck1.js. Số đề, số câu lấy từ danh mục
+// (không ghi cứng).
 // Câu có phép tính hoặc có hình nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id); số liệu đọc từ chữ của
 // đề, đáp án tính bằng code (so với ans, o[0] hoặc các ý tính được của câu đúng/sai 4 ý; câu tự luận so với thang chấm và đáp số).
 // Vật lí (Bài 14–19): lực từ F = BILsinα (cả khi chỉ một phần dây nằm trong từ trường, khi tăng dòng điện, thanh treo cân bằng), suất
@@ -70,7 +71,13 @@ MON.forEach((m) => {
   assert.equal(m.file, "12-" + m.ma + ".js", "file câu hỏi theo mã môn");
   assert.equal(m.DE.length, 2, m.ma + ": đề ngẫu nhiên lấy câu của hai đề cố định");
   assert.deepEqual(BANKS.filter((b) => b.id.startsWith(m.ma + "12-gk2-")).map((b) => b.id).sort(), [...m.DE, pool.id].sort(), m.ma + ": kho gồm hai đề cố định và đề ngẫu nhiên");
-  assert.equal(m.kho.filter((q) => q.src === pool.id).length, 0, m.ma + ": đề ngẫu nhiên không có câu riêng");
+  // câu riêng: chỉ Phiên BS12 thêm, để chủ đề ít câu đủ 10 câu cho đề “Ôn chủ đề”; ô (chủ đề|mức) → số câu
+  m.THEM = m.ma === "hoahoc" ? { "Cấu tạo và liên kết trong tinh thể kim loại|1": 1, "Cấu tạo và liên kết trong tinh thể kim loại|2": 1 } : {};
+  m.rieng = m.kho.filter((q) => q.src === pool.id);
+  { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
+  Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+  m.rieng.forEach((q, i) => { ten.set(q, m.ki + "r#" + (i + 1)); monCua.set(q, m); });
+  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, Hoá học 12\. Giữa học kì II/.test(pool.note) && !/Sở GD&ĐT|đề chung/.test(pool.note) && pool.note.endsWith("Có lời giải từng câu."), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.title === m.ten + " 12 · Giữa kì II · Đề ngẫu nhiên" && pool.grade === 12 && pool.subject === m.ten, m.ma + ": tên, khối, môn của đề ngẫu nhiên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -79,7 +86,7 @@ MON.forEach((m) => {
     assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
     m.kho.filter((q) => q.src === id).forEach((q, i) => { ten.set(q, m.ki + (k + 1) + "#" + (i + 1)); monCua.set(q, m); });
   });
-  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)), m.ma + ": kho = câu của hai đề cố định");
+  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)) + m.rieng.length, m.ma + ": kho = câu của hai đề cố định + câu riêng");
   // kho cuối kì I cùng môn (để so: không có câu ôn, đề bài không gần trùng)
   const ck1 = BANKS.find((b) => b.pool && b.id === m.ma + "12-ck1-ngau-nhien");
   assert.ok(ck1 && ck1.file === m.file, m.ma + ": có kho cuối kì I cùng file");
@@ -504,7 +511,21 @@ const CHECKS = [
     assert.equal(dapSo(q), "b) " + vn(mS) + " kg; c) ≈ " + vnf(V, 1) + " m³."); } },
   { id: "hh2", has: "Kim loại nào sau đây KHÔNG dùng được để thu hồi đồng", right: (q) => {
     // thuỷ luyện: kim loại khử được Cu²⁺ phải có E° nhỏ hơn của đồng
-    const sai = q.o.filter((o) => E0_SACH[kiHieu(o)] > E0_SACH.Cu); assert.equal(sai.length, 1); coX(q, "E°(Ag⁺/Ag) = +0,799 V"); return sai[0]; } }
+    const sai = q.o.filter((o) => E0_SACH[kiHieu(o)] > E0_SACH.Cu); assert.equal(sai.length, 1); coX(q, "E°(Ag⁺/Ag) = +0,799 V"); return sai[0]; } },
+  // câu riêng của đề ngẫu nhiên (Phiên BS12)
+  { id: "hhr", has: "Các nguyên tố thuộc khối nào sau đây đều là kim loại", right: (q) => {
+    // khối d (và khối f) chỉ gồm kim loại; khối s có H, He; khối p có cả kim loại và phi kim; nhóm VIIIA là khí hiếm
+    const DEU_KL = { "Khối d": true, "Khối f": true, "Khối s": false, "Khối p": false, "Nhóm VIIIA": false };
+    q.o.forEach((o) => assert.ok(o in DEU_KL, "lựa chọn chưa có trong bảng: " + o));
+    const d = q.o.filter((o) => DEU_KL[o]); assert.equal(d.length, 1); return d[0]; } },
+  { id: "hhr", has: "Nguyên tử vanadium (Z = 23) có cấu hình electron", right: (q) => {
+    // đọc cấu hình: số electron mỗi lớp, lớp ngoài cùng là lớp có số thứ tự lớn nhất; tổng bằng Z
+    const SO = { "⁰": 0, "¹": 1, "²": 2, "³": 3, "⁴": 4, "⁵": 5, "⁶": 6, "⁷": 7, "⁸": 8, "⁹": 9 };
+    const ch = /cấu hình electron ((?:\d[spdf][⁰¹²³⁴⁵⁶⁷⁸⁹]+)+)/.exec(q.q)[1], [Z] = so(q.q, "(Z = #)"), lop = {}, phan = {};
+    [...ch.matchAll(/(\d)([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].forEach(([, n, l, e]) => { const k = [...e].reduce((a, c) => a * 10 + SO[c], 0); lop[n] = (lop[n] || 0) + k; phan[n + l] = k; });
+    assert.equal(sum(Object.values(lop)), Z, "tổng số electron bằng Z");
+    const ngoai = Math.max(...Object.keys(lop).map(Number));
+    return "Lớp ngoài cùng có " + lop[ngoai] + " electron, phân lớp 3d chứa " + phan["3d"] + " electron"; } }
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -515,7 +536,7 @@ CHECKS.forEach((c) => {
   assert.equal(cau.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${cau.length}`);
   const q = cau[0], at = ten.get(q) + ": " + c.has;
   try {
-    assert.equal(q.src, m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
+    assert.equal(q.src, c.id.slice(2) === "r" ? m.pool.id : m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
     if (q.type === "essay") {
       assert.ok(c.essay, "tự luận cần kiểm tra thang chấm"); c.essay(q);
       assert.ok(q.rubric.every((r) => r.p > 0 && Number.isInteger(r.p * 4)) && sum(q.rubric.map((r) => r.p)) === 2, "thang chấm 2 điểm, mỗi ý chia hết cho 0,25");
@@ -687,7 +708,7 @@ MON.forEach((m) => {
   assert.equal(seen.size, m.kho.length, m.ma + ": 300 lần rút thử phải gặp đủ các câu của kho");
   m.DE.forEach((id) => { const done = new Set(m.kho.filter((q) => q.src === id).map(Quiz.key)); for (let k = 0; k < 20; k++) thu((q) => ({ done: done.has(Quiz.key(q)) ? 1 : 0, wrong: 0 })).questions.forEach((q) => assert.ok(!done.has(Quiz.key(q)), "đã làm hết " + id + " mà vẫn gặp lại câu của đề đó")); });
   // đề bài không trùng câu nào khác trong file (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng
-  const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""), deBai = BANKS.filter((b) => b.file === m.file && !b.pool).flatMap((b) => b.questions).map((q) => ({ q, k: goc(q.q) }));
+  const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""), deBai = BANKS.filter((b) => b.file === m.file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)).map((q) => ({ q, k: goc(q.q) }));
   m.kho.forEach((q) => { const cung = deBai.filter((e) => e.k === goc(q.q)); assert.equal(cung.length, 1, "đề bài trùng câu khác trong " + m.file + ": " + ten.get(q)); });
 });
 
@@ -755,8 +776,10 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // “electron tự do”: câu tính chất vật lí chung nói dẫn điện, tính dẻo, dẫn nhiệt, không nói ánh kim (câu ánh kim có cả lựa chọn sai nhắc
 // electron tự do); “bạc (Ag)”: câu dẫn điện tốt nhất và câu thuỷ luyện, mỗi câu không nói điều câu kia hỏi; “Fe₂O₃”: lựa chọn sai của
 // câu CO khử oxide, không nói tên quặng; “khu vực cathode”: câu điện phân KBr nói môi trường base ở cathode, không nói Cl₂ tác dụng với NaOH.
-const DA_XEM = ["vl2#20 → vl1#20: dòng điện foucault", "hh2#9 → hh1#7: các electron tự", "hh2#9 → hh1#7: electron tự do", "hh2#15 → hh1#8: bạc ag",
-  "hh1#15 → hh2#14: fe₂o₃", "hh1#8 → hh2#15: bạc ag", "hh2#2 → hh2#24: khu vực cathode"];
+// Phiên BS12: “lớp ngoài cùng” có ở cả bốn lựa chọn của câu cấu hình vanadium (hhr#2), câu kia chỉ hỏi số electron lớp ngoài cùng của
+// kim loại nói chung hay nhắc tên lớp, không nói vanadium có mấy electron ở lớp nào.
+const DA_XEM = ["vl2#20 → vl1#20: dòng điện foucault", "hh2#5 → hhr#2: lớp ngoài cùng", "hh2#22 → hhr#2: lớp ngoài cùng", "hh2#9 → hh1#7: các electron tự",
+  "hh2#9 → hh1#7: electron tự do", "hh2#15 → hh1#8: bạc ag", "hh1#15 → hh2#14: fe₂o₃", "hh1#8 → hh2#15: bạc ag", "hh2#2 → hh2#24: khu vực cathode"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 0,28 T”, “là 4,86 tấn”, cụm của đáp án bằng chữ
