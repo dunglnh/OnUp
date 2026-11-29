@@ -20,6 +20,9 @@
 // được có; chuỗi 3 từ của đáp án bằng chữ in ra với DO_LO=1 để xem tay, đã xem ghi ở DA_XEM). Có sách ở ../OnUp-Book (repo riêng tư)
 // thì so mọi trường chữ với chữ OCR của mọi cuốn sau khi bỏ dấu, gộp nguyên âm (không chuỗi 8 từ nào trùng; DO_SACH=1 in chuỗi 6 từ) và
 // với câu của mọi kho khác, cả câu riêng của các đề ngẫu nhiên khác (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 5 từ).
+// Phiên BS9-khtn thêm câu riêng (sau 25 câu riêng cũ, vẫn chia đúng ma trận) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ
+// đề”: câu mới đúng ô ở THEM, câu nào cũng ở ô có rút câu, chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 9, câu
+// trùng tính một lần); dạng câu theo khung chỉ xét 25 câu riêng cũ; dò lộ xét thêm mọi cặp cùng chủ đề có câu mới.
 // Chạy: node tests/khtn9-gk2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -39,7 +42,9 @@ assert.deepEqual(BANKS.filter((b) => /^khtn9-gk2-/.test(b.id)).map((b) => b.id).
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.own);
 [S.de1, S.de2].forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
 assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câu riêng + câu của hai đề cố định");
-assert.equal(mine.length, pool.n, "câu riêng chia đúng ma trận nên có đúng n câu");
+// 25 câu riêng đầu (Phiên N9-gk2-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS9-khtn thêm (bảng THEM ở phần ma trận)
+const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n), laMoi = new Set(moi);
+const cauCua = (id) => (id === S.own ? cu : kho.filter((q) => q.src === id));
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- số ---------- */
@@ -466,9 +471,18 @@ assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], 
 assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
 assert.ok(cells.every((v) => v.every((k) => k <= 1)), "ô nào cũng rút nhiều nhất 1 câu");
 assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo thứ tự bài của sách");
-[S.de1, S.de2, S.own].forEach((id) => assert.deepEqual([...new Set(kho.filter((q) => q.src === id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự"));
-// hai đề cố định và câu riêng đều chia đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút
-[S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => kho.filter((q) => q.src === id && q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+[S.de1, S.de2, S.own].forEach((id) => assert.deepEqual([...new Set(cauCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự"));
+// hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
+[S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
+// câu riêng Phiên BS9-khtn thêm (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = { /* BS9-khtn: điền sau */ };
+{ const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
+CHU_DE.forEach(([t]) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "9-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 // số câu mỗi phân môn đúng như lời dặn của đề
 const theoMon = Object.keys(PHAN_MON).map((m) => [m, sum(Object.entries(M).filter(([t]) => monCua(t) === m).map(([, v]) => sum(v)))]);
 [S.de1, S.de2].forEach((id) => theoMon.forEach(([m, k]) => assert.ok(new RegExp(`${m} Bài ${PHAN_MON[m][0]}–${PHAN_MON[m][1]} \\([^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + m + " " + k + " câu")));
@@ -486,7 +500,7 @@ theoMon.forEach(([m]) => assert.ok(bank(S.own).note.includes(`${m} Bài ${PHAN_M
 /* ---------- dạng câu ---------- */
 assert.ok(kho.every((q) => ["mc", "tf4", "num"].includes(q.type)), "chỉ dùng dạng câu của khung Công văn 7991, không có tự luận");
 [S.de1, S.de2, S.own].forEach((id) => {
-  const qs = kho.filter((q) => q.src === id);
+  const qs = cauCua(id);
   assert.equal(qs.filter((q) => q.type === "tf4").length, 4, id + ": 4 câu đúng/sai 4 ý");
   assert.equal(qs.filter((q) => q.type === "num").length, 6, id + ": 6 câu trả lời bằng số");
 });
@@ -546,7 +560,8 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
 const ten = new Map();
 [S.de1, S.de2, S.own].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, (id === S.own ? "own" : id.slice(-3)) + "#" + (i + 1))));
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
-const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
+// cùng chủ đề, cùng mức: đề “Ôn chủ đề” rút chung mọi câu của chủ đề, nên xét thêm mọi cặp có câu Phiên BS9-khtn thêm
+const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2 || laMoi.has(p) || laMoi.has(q));
 const tu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
 // cụm chung của môn, có ở nhiều câu (tên đại lượng, “ra khỏi dung dịch”, “tế bào sinh dưỡng”…): không tính là lộ đáp án
 const CUM_CHUNG = ["hiệu điện thế", "dung dịch hcl", "ra khỏi dung", "khỏi dung dịch", "tế bào sinh", "mỗi tế bào", "tế bào con", "là kim loại", "nst tương đồng", "một cặp nst", "vào dung dịch", "và dung dịch", "điện thế của"];

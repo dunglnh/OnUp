@@ -24,6 +24,9 @@
 // DA_XEM). Có sách ở ../OnUp-Book (repo riêng tư) thì so mọi trường chữ với chữ OCR của mọi cuốn sau khi bỏ dấu, gộp nguyên âm (không
 // chuỗi 8 từ nào trùng; DO_SACH=1 in chuỗi 6 từ) và với câu của mọi kho khác, cả câu riêng của các đề ngẫu nhiên khác (không chuỗi 8
 // từ nào trùng; DO_KHO=1 in chuỗi 5 từ).
+// Phiên BS9-khtn thêm câu riêng (sau 25 câu riêng cũ, vẫn chia đúng ma trận) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ
+// đề”: câu mới đúng ô ở THEM, câu nào cũng ở ô có rút câu, chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 9, câu
+// trùng tính một lần); dạng câu theo khung chỉ xét 25 câu riêng cũ; dò lộ xét thêm mọi cặp cùng chủ đề có câu mới.
 // Chạy: node tests/khtn9-ck2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -43,7 +46,9 @@ assert.deepEqual(BANKS.filter((b) => /^khtn9-ck2-/.test(b.id)).map((b) => b.id).
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.own);
 [S.de1, S.de2].forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
 assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câu riêng + câu của hai đề cố định");
-assert.equal(mine.length, pool.n, "câu riêng chia đúng ma trận nên có đúng n câu");
+// 25 câu riêng đầu (Phiên N9-ck2-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS9-khtn thêm (bảng THEM ở phần ma trận)
+const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n), laMoi = new Set(moi);
+const cauCua = (id) => (id === S.own ? cu : kho.filter((q) => q.src === id));
 const gk2 = BANKS.find((b) => b.pool && /^khtn9-gk2-/.test(b.id));
 assert.ok(gk2, "thiếu kho giữa kì II khtn9-gk2 để so phần ôn");
 const sum = (a) => a.reduce((s, v) => s + v, 0);
@@ -384,8 +389,18 @@ assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], 
 assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
 assert.ok(cells.every((v) => v.every((k) => k <= 1)), "ô nào cũng rút nhiều nhất 1 câu");
 assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo thứ tự bài của sách");
-[S.de1, S.de2, S.own].forEach((id) => assert.deepEqual([...new Set(kho.filter((q) => q.src === id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự"));
-[S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => kho.filter((q) => q.src === id && q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+[S.de1, S.de2, S.own].forEach((id) => assert.deepEqual([...new Set(cauCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự"));
+// hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
+[S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
+// câu riêng Phiên BS9-khtn thêm (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = { /* BS9-khtn: điền sau */ };
+{ const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
+CHU_DE.forEach(([t]) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "9-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 // phần ôn mang đúng chữ chủ đề của kho giữa kì II; phần sau giữa kì II (trọng tâm) chiếm phần lớn đề
 const gk2M = gk2.pool.matrix;
 CHU_DE.forEach(([t, , , on]) => assert.equal(t in gk2M, !!on, (on ? "chủ đề ôn phải có ở kho giữa kì II: " : "chủ đề mới không trùng chữ chủ đề của kho giữa kì II: ") + t));
@@ -411,7 +426,7 @@ theoMon.forEach(([m]) => assert.ok(bank(S.own).note.includes(`${m} ${PHAM_VI[m]}
 /* ---------- dạng câu ---------- */
 assert.ok(kho.every((q) => ["mc", "tf4", "num"].includes(q.type)), "chỉ dùng dạng câu của khung Công văn 7991, không có tự luận");
 [S.de1, S.de2, S.own].forEach((id) => {
-  const qs = kho.filter((q) => q.src === id);
+  const qs = cauCua(id);
   assert.equal(qs.filter((q) => q.type === "tf4").length, 4, id + ": 4 câu đúng/sai 4 ý");
   assert.equal(qs.filter((q) => q.type === "num").length, 6, id + ": 6 câu trả lời bằng số");
 });
@@ -490,7 +505,8 @@ pool.pool.from.forEach((id) => { const done = new Set(bank(id).questions.map(Qui
 const ten = new Map();
 [S.de1, S.de2, S.own].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, (id === S.own ? "own" : id.slice(-3)) + "#" + (i + 1))));
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
-const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
+// cùng chủ đề, cùng mức: đề “Ôn chủ đề” rút chung mọi câu của chủ đề, nên xét thêm mọi cặp có câu Phiên BS9-khtn thêm
+const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2 || laMoi.has(p) || laMoi.has(q));
 // cụm chung của môn, có ở nhiều câu: không tính là lộ đáp án
 const CUM_CHUNG = ["dòng điện xoay chiều", "hiệu điện thế", "khí quyển co₂", "năng lượng mặt trời"];
 const cum = (s) => { const w = tuThuong(s); if (w.length <= 3) return w.length ? [w.join(" ")] : []; const r = []; for (let i = 0; i + 3 <= w.length; i++) r.push(w.slice(i, i + 3).join(" ")); return r.filter((c) => !CUM_CHUNG.includes(c)); };
