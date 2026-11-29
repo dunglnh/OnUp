@@ -619,8 +619,9 @@ window.ONTAP_SEED_BANKS = [
       "Tỉ số, tỉ số phần trăm": [0, 1, 1], "Điểm, đường thẳng, tia": [1, 1, 0], "Đoạn thẳng, trung điểm": [1, 0, 1], "Góc, số đo góc": [2, 1, 1],
       "Dữ liệu, biểu đồ tranh": [1, 0, 1], "Biểu đồ cột, biểu đồ cột kép": [0, 1, 1], "Xác suất thực nghiệm": [1, 1, 1] } } },
 
-  /* Ngữ văn 6 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 6–9, trọng tâm Bài 8–9; Phiên N19). Kho câu = 25 câu riêng trong file
-     (4 đoạn đọc, 3 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu,
+  /* Ngữ văn 6 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 6–9, trọng tâm Bài 8–9; Phiên N19). Kho câu = 45 câu riêng trong file
+     (4 đoạn đọc, 3 câu Viết; Phiên BS6-nho thêm 20 câu Tiếng Việt cuối để bốn chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề
+     cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu,
      Vận dụng] 10 – 8 – 7 câu: Bài 6, Bài 7 mỗi bài [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, Bài 9 mỗi bài [1, 1, 2] (đoạn 4 câu mức
      1-2-3-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 10 câu Tiếng Việt chỉ mức Biết, Hiểu (trạng ngữ 3, từ mượn 2,
      lựa chọn từ ngữ và cấu trúc câu 1, nghĩa của thành ngữ 1, văn bản và đoạn văn 1, ôn từ đơn và từ phức 1, cụm từ 1); 1 câu Viết tự
@@ -2591,8 +2592,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Nghĩa của từ", 21, "gk1 ck1 gk2 ck2"], ["Biện pháp tu từ", 29, "gk1 ck1 gk2"], ["Gõ cửa trái tim", 20, "gk1 ck1"],
     ["Yêu thương và chia sẻ", 22, "gk1 ck1"], ["Cụm danh từ, cụm động từ, cụm tính từ", 21, "gk1 ck1 gk2 ck2"], ["Quê hương yêu dấu", 9, "ck1"],
     ["Từ đồng âm và từ đa nghĩa", 4, "ck1"], ["Những nẻo đường xứ sở", 8, "ck1"], ["Chuyện kể về những người anh hùng", 30, "gk2 ck2"],
-    ["Thế giới cổ tích", 30, "gk2 ck2"], ["Khác biệt và gần gũi", 12, "ck2"], ["Trái Đất – ngôi nhà chung", 12, "ck2"], ["Trạng ngữ", 8, "ck2"],
-    ["Từ mượn", 6, "ck2"], ["Lựa chọn từ ngữ và cấu trúc câu", 3, "ck2"], ["Văn bản và đoạn văn", 3, "ck2"]
+    ["Thế giới cổ tích", 30, "gk2 ck2"], ["Khác biệt và gần gũi", 12, "ck2"], ["Trái Đất – ngôi nhà chung", 12, "ck2"],
+    ["Trạng ngữ", 10, "ck2"], ["Từ mượn", 10, "ck2"], ["Lựa chọn từ ngữ và cấu trúc câu", 10, "ck2"], ["Văn bản và đoạn văn", 10, "ck2"]
   ],
   "7-congnghe.js": [
     ["Giới thiệu về trồng trọt", 8, "ck1"], ["Làm đất trồng cây", 6, "ck1"], ["Gieo trồng, chăm sóc và phòng trừ sâu, bệnh", 8, "ck1"],
