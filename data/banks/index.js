@@ -433,8 +433,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta6-gk2-de1", "ta6-gk2-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 7 · Television": [2, 2, 2], "Unit 8 · Sports and Games": [3, 1, 2], "Unit 9 · Cities of the World": [2, 2, 2],
       "Reading": [1, 2, 1] } } },
-  /* Ngân hàng KHTN 6 giữa kì II (Phiên N11): kho câu = 26 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): 10 chủ đề
+  /* Ngân hàng KHTN 6 giữa kì II (Phiên N11): kho câu = 48 câu riêng trong file (Phiên BS6-khtn thêm 22 câu để mỗi chủ đề có 10 câu
+     chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): 10 chủ đề
      theo nhóm bài của Chương VII (Bài 25–39), mỗi chủ đề 1–4 câu (Động vật nhiều nhất). Hai đề cố định chia đúng theo ma trận, câu
      riêng ở ô nào cũng ít nhất bằng số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút và học sinh
      đã làm một đề cố định vẫn gặp câu mới. */
@@ -651,11 +651,11 @@ window.ONTAP_SEED_BANKS = [
       "Reading": [1, 1, 1] } } },
 
   /* KHTN 6 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 40–55: Chương VIII Lực trong đời sống, Chương IX Năng lượng, Chương X Trái Đất
-     và bầu trời; ôn Bài 34–39; Phiên N21). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma
+     và bầu trời; ôn Bài 34–39; Phiên N21). Kho câu = 55 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma
      trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 12 chủ đề: lực 9 câu (Bài 40–45), năng lượng 7 (Bài 46–51), Trái Đất và bầu trời 4
-     (Bài 52–55), ôn thực vật, động vật, đa dạng sinh học 5 (chữ chủ đề như kho giữa kì II). Hai đề cố định và 25 câu riêng đều chia
-     đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp toàn câu mới. Không
-     có câu tự luận. */
+     (Bài 52–55), ôn thực vật, động vật, đa dạng sinh học 5 (chữ chủ đề như kho giữa kì II). Hai đề cố định và 25 câu riêng đầu đều chia
+     đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp toàn câu mới;
+     Phiên BS6-khtn thêm 30 câu riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề” (kho 55 câu riêng). Không có câu tự luận. */
   { id: "khtn6-ck2-de1", title: "KHTN 6 · Cuối năm · Đề 1", grade: 6, subject: "KHTN", minutes: 45, n: 25, file: "6-khtn.js" },
   { id: "khtn6-ck2-de2", title: "KHTN 6 · Cuối năm · Đề 2", grade: 6, subject: "KHTN", minutes: 45, n: 25, file: "6-khtn.js" },
   { id: "khtn6-ck2-ngau-nhien", title: "KHTN 6 · Cuối năm · Đề ngẫu nhiên", grade: 6, subject: "KHTN", minutes: 45, n: 25, file: "6-khtn.js",
@@ -2534,12 +2534,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Kính lúp, kính hiển vi", 13, "gk1 ck1"], ["Đo chiều dài, khối lượng, thời gian", 22, "gk1 ck1"], ["Đo nhiệt độ", 16, "gk1 ck1"],
     ["Chất và sự chuyển thể", 19, "gk1 ck1"], ["Oxygen và không khí", 15, "gk1 ck1"],
     ["Vật liệu, nhiên liệu, lương thực – thực phẩm", 15, "gk1 ck1"], ["Hỗn hợp và tách chất", 14, "gk1 ck1"], ["Tế bào", 9, "ck1"],
-    ["Từ tế bào đến cơ thể", 3, "ck1"], ["Phân loại sinh vật", 6, "gk2"], ["Khoá lưỡng phân", 6, "gk2"], ["Vi khuẩn", 10, "gk2"],
-    ["Virus", 9, "gk2"], ["Nguyên sinh vật", 6, "gk2"], ["Nấm", 9, "gk2"], ["Thực vật", 15, "gk2 ck2"], ["Động vật", 18, "gk2 ck2"],
-    ["Đa dạng sinh học", 9, "gk2 ck2"], ["Tìm hiểu sinh vật ngoài thiên nhiên", 3, "gk2"], ["Lực và biểu diễn lực", 9, "ck2"],
-    ["Biến dạng của lò xo", 6, "ck2"], ["Trọng lượng, lực hấp dẫn", 6, "ck2"], ["Lực ma sát, lực cản của nước", 6, "ck2"],
-    ["Năng lượng và các dạng năng lượng", 6, "ck2"], ["Chuyển hoá năng lượng, năng lượng hao phí", 9, "ck2"],
-    ["Năng lượng tái tạo, tiết kiệm năng lượng", 6, "ck2"], ["Mặt Trời, Mặt Trăng", 6, "ck2"], ["Hệ Mặt Trời, Ngân Hà", 6, "ck2"]
+    ["Từ tế bào đến cơ thể", 3, "ck1"], ["Phân loại sinh vật", 10, "gk2"], ["Khoá lưỡng phân", 10, "gk2"], ["Vi khuẩn", 10, "gk2"],
+    ["Virus", 10, "gk2"], ["Nguyên sinh vật", 10, "gk2"], ["Nấm", 10, "gk2"], ["Thực vật", 15, "gk2 ck2"], ["Động vật", 18, "gk2 ck2"],
+    ["Đa dạng sinh học", 10, "gk2 ck2"], ["Tìm hiểu sinh vật ngoài thiên nhiên", 10, "gk2"], ["Lực và biểu diễn lực", 10, "ck2"],
+    ["Biến dạng của lò xo", 10, "ck2"], ["Trọng lượng, lực hấp dẫn", 10, "ck2"], ["Lực ma sát, lực cản của nước", 10, "ck2"],
+    ["Năng lượng và các dạng năng lượng", 10, "ck2"], ["Chuyển hoá năng lượng, năng lượng hao phí", 10, "ck2"],
+    ["Năng lượng tái tạo, tiết kiệm năng lượng", 10, "ck2"], ["Mặt Trời, Mặt Trăng", 10, "ck2"], ["Hệ Mặt Trời, Ngân Hà", 10, "ck2"]
   ],
   "6-lsdl.js": [
     ["Tư liệu lịch sử", 10, "gk1 ck1"], ["Thời gian trong lịch sử", 11, "gk1 ck1"], ["Thời kì nguyên thủy", 4, "ck1"],

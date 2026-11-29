@@ -8,6 +8,9 @@
 // Cuối cùng kiểm tra mức độ và ma trận như tests/khtn6-gk1.js: mọi câu có lv, mỗi ô (chủ đề, mức) có ít nhất gấp đôi số câu ô đó
 // rút, câu riêng nằm ở ô có rút câu, cả hai đề cố định chia đúng ma trận, rút thử nhiều lần ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng,
 // đúng ma trận từng chủ đề và gặp đủ các câu riêng; học sinh đã làm hết Đề 1 hoặc Đề 2 vẫn rút được 25 câu toàn câu chưa làm.
+// Phiên BS6-khtn thêm 22 câu riêng (sau 26 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở
+// THEM, chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 6, câu trùng tính một lần); khoá lưỡng phân mới (tra con
+// dơi theo khoá bốn con vật, bảng CON2) và câu tách gà với vịt (bảng GA_VIT) đọc lại bằng code.
 // Chạy: node tests/khtn6-gk2.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -208,6 +211,18 @@ const CON = {
   "Châu chấu": { "Có vỏ cứng xoắn?": false, "Có chân?": true, "Có cánh?": true, "Sống dưới nước?": false },
   "Rết": { "Có vỏ cứng xoắn?": false, "Có chân?": true, "Có cánh?": false, "Sống dưới nước?": false }
 };
+// Phiên BS6-khtn: khoá bốn con vật (cá chép, bồ câu, thằn lằn, mèo) dùng để tra con dơi; gà và vịt với bốn câu hỏi của câu tách hai con
+const CON2 = {
+  "Cá chép": { "Sống dưới nước?": true },
+  "Bồ câu": { "Sống dưới nước?": false, "Có cánh?": true },
+  "Thằn lằn": { "Sống dưới nước?": false, "Có cánh?": false, "Đẻ trứng?": true },
+  "Mèo": { "Sống dưới nước?": false, "Có cánh?": false, "Đẻ trứng?": false }
+};
+const DOI = { "Sống dưới nước?": false, "Có cánh?": true, "Đẻ trứng?": false };
+const GA_VIT = {
+  gà: { "Chân có màng bơi?": false, "Có mỏ và hai cánh?": true, "Đẻ trứng có vỏ cứng?": true, "Ăn được thóc, gạo?": true },
+  vịt: { "Chân có màng bơi?": true, "Có mỏ và hai cánh?": true, "Đẻ trứng có vỏ cứng?": true, "Ăn được thóc, gạo?": true }
+};
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans hoặc o[0]). */
@@ -227,6 +242,20 @@ const CHECKS = [
     const ok = q.o.filter((cau) => Object.entries(CON).every(([con, dd]) => k.walk(dd, { "?": cau }) === con));
     assert.equal(ok.length, 1, "đúng một lựa chọn làm khoá xếp đúng cả bốn con vật, có " + ok.length);
     return ok[0];
+  } },
+  { id: POOL, has: "Nếu dùng đúng khoá này để tra một con dơi", right: (q) => {
+    const k = docKhoa(q.svg);
+    assert.deepEqual(k.leaves.slice().sort(), Object.keys(CON2).sort(), "bốn ô kết quả là bốn con vật");
+    Object.entries(CON2).forEach(([con, dd]) => assert.equal(k.walk(dd), con, con + " phải tới đúng ô của nó"));
+    assert.ok(q.q.includes(Object.keys(CON2).map((c) => c.toLowerCase()).join(", ")), "đề kể đủ bốn con vật");
+    assert.deepEqual(q.o.slice().sort(), Object.keys(CON2).sort(), "bốn lựa chọn là bốn ô kết quả");
+    return k.walk(DOI);
+  } },
+  { id: POOL, has: "một nhóm còn lại hai con: con gà và con vịt", right: (q) => {
+    assert.deepEqual(q.o.slice().sort(), Object.keys(GA_VIT.gà).sort(), "bốn lựa chọn là bốn câu hỏi trong bảng GA_VIT");
+    const tach = q.o.filter((c) => GA_VIT.gà[c] !== GA_VIT.vịt[c]);
+    assert.equal(tach.length, 1, "đúng một câu hỏi tách được gà với vịt");
+    return tach[0];
   } },
   { id: DE1, has: "sơ đồ cấu tạo một vi khuẩn. Bộ phận số", right: (q) => cauTao(q, viKhuan) },
   { id: DE2, has: "sơ đồ cấu tạo một virus có vỏ ngoài. Bộ phận số", right: (q) => cauTao(q, virus) },
@@ -266,7 +295,7 @@ CHECKS.forEach((c) => {
 });
 // câu trả lời bằng số và câu điền có đáp án là số nào cũng phải được tính lại ở trên; câu có hình nào cũng phải được đọc lại
 kho.filter((q) => q.svg || q.type === "num" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
-assert.equal(kho.filter((q) => q.svg).length, 6, "6 câu có hình");
+assert.equal(kho.filter((q) => q.svg).length, 7, "7 câu có hình");
 
 /* ---------- mức độ và ma trận ---------- */
 assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
@@ -283,6 +312,18 @@ Object.entries(M).forEach(([t, v]) => v.forEach((k, i) => { const have = kho.fil
 kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không có trong ma trận: ${q.q.slice(0, 50)}`));
 // cả hai đề cố định chia đúng theo ma trận
 [DE1, DE2].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => bank(id).questions.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+// câu riêng Phiên BS6-khtn thêm (sau 26 câu riêng cũ), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = {
+  "Phân loại sinh vật|1": 2, "Phân loại sinh vật|2": 2, "Khoá lưỡng phân|2": 2, "Khoá lưỡng phân|3": 2, "Virus|2": 1, "Nguyên sinh vật|1": 2,
+  "Nguyên sinh vật|3": 2, "Nấm|3": 1, "Đa dạng sinh học|1": 1, "Tìm hiểu sinh vật ngoài thiên nhiên|1": 7
+};
+assert.equal(mine.length, 26 + 22, "26 câu riêng cũ và 22 câu riêng Phiên BS6-khtn thêm");
+{ const dem = {}; mine.slice(26).forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 6 (đề “Ôn chủ đề”; câu trùng tính một lần)
+CHU_DE.forEach((t) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "6-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 // ít nhất 2 câu đúng/sai 4 ý mỗi đề, không có câu tự luận
 [DE1, DE2].forEach((id) => { assert.ok(bank(id).questions.filter((q) => q.type === "tf4").length >= 2, id + ": cần câu đúng/sai 4 ý"); assert.ok(!bank(id).questions.some((q) => q.type === "essay"), id + ": không có tự luận"); });
 assert.ok(!mine.some((q) => q.type === "essay"), "câu riêng không có tự luận");
