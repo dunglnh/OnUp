@@ -2773,10 +2773,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Hàm số y = ax² (a ≠ 0)", 20, "gk2 ck2"], ["Phương trình bậc hai một ẩn", 20, "gk2 ck2"], ["Định lí Viète và ứng dụng", 19, "gk2 ck2"],
     ["Giải bài toán bằng cách lập phương trình", 11, "gk2 ck2"], ["Góc nội tiếp", 16, "gk2 ck2"],
     ["Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác", 16, "gk2 ck2"], ["Tứ giác nội tiếp", 14, "gk2 ck2"],
-    ["Đa giác đều", 12, "gk2 ck2"], ["Bảng tần số và biểu đồ tần số", 8, "ck2"],
-    ["Bảng tần số tương đối và biểu đồ tần số tương đối", 12, "ck2"], ["Bảng tần số, tần số tương đối ghép nhóm và biểu đồ", 8, "ck2"],
-    ["Phép thử ngẫu nhiên và không gian mẫu", 8, "ck2"], ["Xác suất của biến cố liên quan tới phép thử", 11, "ck2"],
-    ["Hình trụ và hình nón", 11, "ck2"], ["Hình cầu", 8, "ck2"]
+    ["Đa giác đều", 12, "gk2 ck2"], ["Bảng tần số và biểu đồ tần số", 10, "ck2"],
+    ["Bảng tần số tương đối và biểu đồ tần số tương đối", 12, "ck2"], ["Bảng tần số, tần số tương đối ghép nhóm và biểu đồ", 10, "ck2"],
+    ["Phép thử ngẫu nhiên và không gian mẫu", 10, "ck2"], ["Xác suất của biến cố liên quan tới phép thử", 11, "ck2"],
+    ["Hình trụ và hình nón", 11, "ck2"], ["Hình cầu", 10, "ck2"]
   ],
   "9-van.js": [
     ["Thế giới kì ảo", 21, "gk1 ck1"], ["Những cung bậc tâm trạng", 21, "gk1 ck1"], ["Hồn nước nằm trong tiếng mẹ cha", 21, "gk1 ck1"],

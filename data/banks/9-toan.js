@@ -920,7 +920,27 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Hình cầu", type: "num", q: "Một bể cá dạng hình hộp chữ nhật có đáy là hình chữ nhật kích thước 40 cm × 25 cm, đang chứa nước. Thả vào bể 8 viên bi thuỷ tinh dạng hình cầu, mỗi viên có bán kính 3 cm, các viên bi chìm hẳn và nước không tràn ra ngoài. Mực nước trong bể dâng thêm bao nhiêu centimét (làm tròn đến hàng phần mười)?", ans: 0.9, tol: 0.05, unit: "cm",
         x: "Thể tích 8 viên bi: 8 · (4/3) · π · 3³ = 288π ≈ 904,8 (cm³). Phần nước dâng lên có thể tích bằng thể tích các viên bi. Diện tích đáy bể: 40 · 25 = 1 000 (cm²). Mực nước dâng thêm 904,8 : 1 000 ≈ 0,9 (cm).", lv: 3 },
       { topic: "Hình cầu", type: "mc", q: "Hai quả cầu có bán kính lần lượt là R và 2R. Thể tích quả cầu lớn gấp bao nhiêu lần thể tích quả cầu nhỏ?", o: ["8 lần", "2 lần", "4 lần", "6 lần"],
-        x: "Thể tích quả cầu nhỏ: (4/3)πR³; thể tích quả cầu lớn: (4/3)π(2R)³ = 8 · (4/3)πR³. Vậy thể tích quả cầu lớn gấp 8 lần thể tích quả cầu nhỏ.", lv: 3 }
+        x: "Thể tích quả cầu nhỏ: (4/3)πR³; thể tích quả cầu lớn: (4/3)π(2R)³ = 8 · (4/3)πR³. Vậy thể tích quả cầu lớn gấp 8 lần thể tích quả cầu nhỏ.", lv: 3 },
+      { topic: "Bảng tần số và biểu đồ tần số", type: "num", q: "Bảng tần số của một mẫu dữ liệu có bốn giá trị với các tần số lần lượt là 11; 6; 9; 13. Cỡ mẫu là bao nhiêu?", ans: 39,
+        x: "Cỡ mẫu bằng tổng các tần số trong bảng: 11 + 6 + 9 + 13 = 39.", lv: 1 },
+      { topic: "Bảng tần số và biểu đồ tần số", type: "mc", q: "Bạn Minh ghi lại số tin nhắn nhận được mỗi ngày trong 15 ngày: 3; 5; 2; 3; 4; 5; 3; 2; 6; 3; 4; 3; 5; 2; 3. Từ dãy dữ liệu này, tần số của các giá trị 2; 3; 4; 5; 6 lần lượt là",
+        o: ["3; 6; 2; 3; 1", "3; 5; 3; 3; 1", "2; 6; 2; 4; 1", "3; 6; 2; 2; 2"],
+        x: "Đếm trong dãy dữ liệu: có 3 ngày nhận 2 tin nhắn, 6 ngày nhận 3 tin nhắn, 2 ngày nhận 4 tin nhắn, 3 ngày nhận 5 tin nhắn, 1 ngày nhận 6 tin nhắn. Các số ngày ấy là tần số của các giá trị 2; 3; 4; 5; 6; cộng lại đúng bằng số ngày đã ghi.", lv: 2 },
+      { topic: "Bảng tần số, tần số tương đối ghép nhóm và biểu đồ", type: "num", q: "Một mẫu số liệu có 50 số liệu, trong đó có 31 số liệu thuộc nhóm [5; 10). Tần số tương đối của nhóm [5; 10) là bao nhiêu phần trăm?", ans: 62, unit: "%",
+        x: "Tần số tương đối của một nhóm bằng tần số của nhóm chia cho cỡ mẫu: 31/50 · 100% = 62%.", lv: 1 },
+      { topic: "Bảng tần số, tần số tương đối ghép nhóm và biểu đồ", type: "num", q: "Chiều cao (cm) của 25 cây giống trong vườn ươm được ghi lại như sau: 41; 30; 21; 47; 52; 46; 40; 43; 29; 35; 49; 50; 42; 24; 37; 45; 32; 41; 55; 34; 46; 27; 42; 39; 47. Lập bảng tần số ghép nhóm với các nhóm [20; 30), [30; 40), [40; 50), [50; 60). Tần số tương đối của nhóm [40; 50) là bao nhiêu phần trăm?", ans: 48, unit: "%",
+        x: "Cây cao 40 cm thuộc nhóm [40; 50) vì 40 ≤ 40 < 50; cây cao 50 cm không thuộc nhóm này mà thuộc nhóm [50; 60). Đếm theo nhóm: [20; 30) có 4 cây, [30; 40) có 6 cây, [40; 50) có 12 cây, [50; 60) có 3 cây. Tần số tương đối của nhóm [40; 50): 12/25 · 100% = 48%.", lv: 3 },
+      { topic: "Phép thử ngẫu nhiên và không gian mẫu", type: "mc", q: "Tổ 2 có ba bạn Quân, Ngọc, Trâm. Cô giáo chọn ngẫu nhiên một bạn làm tổ trưởng. Không gian mẫu của phép thử là",
+        o: ["Ω = {Quân; Ngọc; Trâm}", "Ω = {Quân; Ngọc}", "Ω = {Ngọc; Trâm}", "Ω = {Quân; Ngọc; Trâm; tổ trưởng}"],
+        x: "Mỗi kết quả có thể là tên bạn được chọn làm tổ trưởng: Quân, Ngọc hoặc Trâm. Vậy Ω = {Quân; Ngọc; Trâm}; «tổ trưởng» là việc được giao, không phải một kết quả của phép thử.", lv: 1 },
+      { topic: "Phép thử ngẫu nhiên và không gian mẫu", type: "mc", q: "Gieo một đồng xu: nếu được mặt sấp (S) thì gieo thêm một lần nữa, nếu được mặt ngửa (N) thì dừng lại. Ghi lại các mặt xuất hiện theo thứ tự. Không gian mẫu của phép thử là",
+        o: ["Ω = {SS; SN; N}", "Ω = {S; N}", "Ω = {SS; SN}", "Ω = {S; SS; SN; N}"],
+        x: "Nếu lần đầu được N thì dừng ngay, kết quả là N. Nếu lần đầu được S thì gieo thêm, lần sau được S hoặc N, kết quả là SS hoặc SN. Vậy Ω = {SS; SN; N}; không có kết quả NS vì sau mặt ngửa không gieo nữa.", lv: 2 },
+      { topic: "Hình cầu", type: "mc", q: "Thể tích của hình cầu có bán kính 9 cm là",
+        o: ["972π cm³", "324π cm³", "729π cm³", "108π cm³"],
+        x: "Thể tích hình cầu bán kính R: V = (4/3)πR³ = (4/3) · π · 9³ = 972π (cm³). Số 324π là kết quả của 4πR² (diện tích mặt cầu), không phải thể tích.", lv: 1 },
+      { topic: "Hình cầu", type: "num", q: "Một quả bóng bay dạng hình cầu có đường kính 24 cm. Bạn Lan bơm thêm hơi để đường kính của quả bóng tăng lên 36 cm. Diện tích mặt ngoài của quả bóng đã tăng thêm bao nhiêu xăng-ti-mét vuông (làm tròn đến hàng đơn vị của cm²)?", ans: 2262, unit: "cm²", tol: 0.5,
+        x: "Lúc đầu bán kính 12 cm, diện tích mặt cầu 4π · 12² = 576π (cm²). Sau khi bơm, bán kính 18 cm, diện tích 4π · 18² = 1 296π (cm²). Diện tích tăng thêm: 1 296π − 576π = 720π ≈ 2 262 (cm²).", lv: 3 }
     ]
   },
 
