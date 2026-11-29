@@ -1618,8 +1618,9 @@ window.ONTAP_SEED_BANKS = [
       "Phương trình đường thẳng trong không gian": [2, 1, 1] } } },
 
   /* Ngữ văn 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–7; Phiên N12-gk2-van). Khối 12 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), không có câu
-     riêng, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề
+     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 2 câu
+     riêng trong file (Phiên BS12 thêm để chủ đề «Biện pháp làm tăng tính phủ định» có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có
+     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề
      [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài: Bài 6 một bài thơ chữ Hán của Hồ Chí Minh và một văn bản nghị luận, Bài 7
      một bài viết theo lối phóng sự và một đoạn hồi kí), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt
      theo hai mục Thực hành tiếng Việt của Bài 6, 7 (ba chủ đề); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề
@@ -1798,8 +1799,9 @@ window.ONTAP_SEED_BANKS = [
   { id: "toan12-tn-de10", title: "Toán 12 · Thi thử tốt nghiệp · Đề 10", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
 
   /* Ngữ văn 12 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N12-ck2-van). Khối 12
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 2 câu
-     Viết riêng trong file, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Ngữ văn 9 cuối năm: bốn chủ
+     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 12 câu
+     riêng trong file (2 câu Viết; Phiên BS12 thêm 10 câu để bốn chủ đề Bài 8, 9 có 10 câu cho đề “Ôn chủ đề”: mỗi chủ đề đọc hiểu 2 câu
+     lẻ tự mang ngữ liệu ngắn, không có đoạn đọc, chỉ rút sau khi đã làm hết các đoạn), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Ngữ văn 9 cuối năm: bốn chủ
      đề đọc hiểu theo tên Bài 6–9, Bài 6, 7 mỗi chủ đề [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, 9 mỗi chủ đề [1, 1, 2] (đoạn 4 câu mức
      1-2-3-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 10 câu tiếng Việt theo bốn mục Thực hành tiếng Việt Bài 6–9:
      3 câu ôn Bài 6, 7 (đúng chữ chủ đề của kho giữa kì II), 7 câu Bài 8, 9; 1 câu Viết tự chấm. Hai đề cố định đúng ma trận nên ô
@@ -2985,11 +2987,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Yếu tố kì ảo trong truyện kể", 6, "ck1"], ["Tiếng cười của hài kịch", 6, "ck1"], ["Nói mỉa", 2, "ck1"], ["Nghịch ngữ", 2, "ck1"],
     ["Biện pháp tu từ trong thơ", 2, "ck1"], ["Lỗi logic", 4, "ck1"], ["Lỗi câu mơ hồ", 4, "ck1"], ["Điển cố", 4, "ck1"],
     ["Hồ Chí Minh – “Văn hoá phải soi đường cho quốc dân đi”", 18, "gk2 ck2"], ["Sự thật trong tác phẩm kí", 18, "gk2 ck2"],
-    ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"], ["Biện pháp làm tăng tính phủ định", 8, "gk2 ck2"],
-    ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"], ["Dữ liệu trong văn bản thông tin", 8, "ck2"],
-    ["Văn học và cuộc đời", 8, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 6, "ck2"], ["Giữ gìn và phát triển tiếng Việt", 8, "ck2"],
-    ["Đọc hiểu truyện", 5, "tn"], ["Đọc hiểu văn bản nghị luận", 5, "tn"], ["Đọc hiểu thơ", 5, "tn"], ["Đọc hiểu văn bản thông tin", 5, "tn"],
-    ["Đọc hiểu kí", 4, "tn"]
+    ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"], ["Biện pháp làm tăng tính phủ định", 10, "gk2 ck2"],
+    ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"], ["Dữ liệu trong văn bản thông tin", 10, "ck2"],
+    ["Văn học và cuộc đời", 10, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 10, "ck2"],
+    ["Giữ gìn và phát triển tiếng Việt", 10, "ck2"], ["Đọc hiểu truyện", 5, "tn"], ["Đọc hiểu văn bản nghị luận", 5, "tn"],
+    ["Đọc hiểu thơ", 5, "tn"], ["Đọc hiểu văn bản thông tin", 5, "tn"], ["Đọc hiểu kí", 4, "tn"]
   ],
   "12-vatli.js": [
     ["Cấu trúc của chất. Sự chuyển thể", 10, "ck1 tn"], ["Nội năng. Định luật I của nhiệt động lực học", 13, "ck1 tn"],
