@@ -462,11 +462,11 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd6-gk2-ngau-nhien", title: "GDCD 6 · Giữa kì II · Đề ngẫu nhiên", grade: 6, subject: "GDCD", minutes: 35, n: 25, file: "6-gdcd.js",
     pool: { from: ["gdcd6-gk2-de1", "gdcd6-gk2-de2"], matrix: {
       "Ứng phó với tình huống nguy hiểm": [4, 3, 3], "Tiết kiệm": [4, 4, 3], "Công dân nước Việt Nam": [2, 1, 1] } } },
-  /* Ngân hàng Tin học 6 giữa kì II (Phiên N12b): kho câu = 50 câu của 2 đề cố định ở trên (không có câu riêng), câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Bài 9 An
+  /* Ngân hàng Tin học 6 giữa kì II (Phiên N12b): kho câu = 50 câu của 2 đề cố định ở trên + 2 câu riêng trong file (Phiên BS6-nho
+     thêm để Bài 13 có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Bài 9 An
      toàn thông tin trên Internet 3 câu (có trường dạy ở học kì I), Bài 10 Sơ đồ tư duy 5 câu, Bài 11 Định dạng văn bản 8 câu, Bài 12
      Trình bày thông tin ở dạng bảng 6 câu, Bài 13 Tìm kiếm và thay thế 3 câu. Hai đề cố định chia đúng theo ma trận, nên ô (chủ
-     đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu ô đó rút. */
+     đề, mức) nào cũng có từ 2 câu, từ gấp đôi số câu ô đó rút. */
   { id: "tin6-gk2-ngau-nhien", title: "Tin học 6 · Giữa kì II · Đề ngẫu nhiên", grade: 6, subject: "Tin học", minutes: 35, n: 25, file: "6-tin.js",
     pool: { from: ["tin6-gk2-de1", "tin6-gk2-de2"], matrix: {
       "An toàn thông tin trên Internet": [1, 1, 1], "Sơ đồ tư duy": [2, 2, 1], "Định dạng văn bản": [3, 3, 2],
@@ -707,11 +707,12 @@ window.ONTAP_SEED_BANKS = [
       "Trình bày thông tin ở dạng bảng": [0, 1, 0], "Tìm kiếm và thay thế": [1, 0, 0] } } },
 
   /* Công nghệ 6 · Kiểm tra cuối năm học (Kết nối tri thức; Chương IV Đồ dùng điện trong gia đình, Bài 10–14; ôn Chương III, Bài 7–9;
-     Phiên N22b). Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
+     Phiên N22b). Kho câu = 50 câu của 2 đề cố định + 6 câu riêng trong file (Phiên BS6-nho thêm để Bài 12, 13, 14 mỗi bài có 10 câu
+     cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Bài 10 5 câu, Bài 11 Đèn điện 5 câu, Bài 12
      Nồi cơm điện 4 câu, Bài 13 Bếp hồng ngoại 4 câu, Bài 14 Dự án An toàn và tiết kiệm điện năng trong gia đình 4 câu (2 câu tính
      điện năng tiêu thụ); ôn Bài 7, 8, 9 mỗi bài 1 câu (chữ chủ đề như kho giữa kì II). Hai đề cố định chia đúng theo ma trận, nên
-     ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+     ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "congnghe6-ck2-de1", title: "Công nghệ 6 · Cuối năm · Đề 1", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js" },
   { id: "congnghe6-ck2-de2", title: "Công nghệ 6 · Cuối năm · Đề 2", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js" },
   { id: "congnghe6-ck2-ngau-nhien", title: "Công nghệ 6 · Cuối năm · Đề ngẫu nhiên", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js",
@@ -2519,8 +2520,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Khái quát về nhà ở", 20, "gk1 ck1"], ["Xây dựng nhà ở", 20, "gk1 ck1"], ["Ngôi nhà thông minh", 36, "gk1 ck1"],
     ["Thực phẩm và dinh dưỡng", 9, "ck1"], ["Bảo quản và chế biến thực phẩm", 11, "ck1"], ["Bữa ăn kết nối yêu thương", 4, "ck1"],
     ["Trang phục trong đời sống", 16, "gk2 ck2"], ["Sử dụng và bảo quản trang phục", 18, "gk2 ck2"], ["Thời trang", 12, "gk2 ck2"],
-    ["Đồ dùng điện trong gia đình", 20, "gk2 ck2"], ["Đèn điện", 10, "ck2"], ["Nồi cơm điện", 8, "ck2"], ["Bếp hồng ngoại", 8, "ck2"],
-    ["An toàn và tiết kiệm điện năng", 8, "ck2"]
+    ["Đồ dùng điện trong gia đình", 20, "gk2 ck2"], ["Đèn điện", 10, "ck2"], ["Nồi cơm điện", 10, "ck2"], ["Bếp hồng ngoại", 10, "ck2"],
+    ["An toàn và tiết kiệm điện năng", 10, "ck2"]
   ],
   "6-gdcd.js": [
     ["Truyền thống gia đình, dòng họ", 22, "gk1 ck1"], ["Yêu thương con người", 22, "gk1 ck1"], ["Siêng năng, kiên trì", 23, "gk1 ck1"],
@@ -2575,7 +2576,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Mạng máy tính", 14, "gk1 ck1"], ["Internet", 12, "gk1 ck1"], ["Mạng thông tin toàn cầu", 5, "ck1"],
     ["Tìm kiếm thông tin trên Internet", 4, "ck1"], ["Thư điện tử", 7, "ck1"], ["An toàn thông tin trên Internet", 14, "ck1 gk2 ck2"],
     ["Sơ đồ tư duy", 12, "gk2 ck2"], ["Định dạng văn bản", 18, "gk2 ck2"], ["Trình bày thông tin ở dạng bảng", 14, "gk2 ck2"],
-    ["Tìm kiếm và thay thế", 8, "gk2 ck2"], ["Thuật toán", 14, "ck2"], ["Các cấu trúc điều khiển", 16, "ck2"],
+    ["Tìm kiếm và thay thế", 10, "gk2 ck2"], ["Thuật toán", 14, "ck2"], ["Các cấu trúc điều khiển", 16, "ck2"],
     ["Chương trình máy tính", 10, "ck2"]
   ],
   "6-toan.js": [
