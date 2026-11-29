@@ -245,8 +245,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      với dây 3 m, 10 m, tổng 645 000 đồng; bài luyện tập lớp học 2 đèn, 2 quạt; bảng vật liệu 6.1–6.3; cách nối dây trung tính của
      mục Kết nối năng lực); số liệu chi phí, chỉ số công tơ tự đặt. Sơ đồ nguyên lí tự vẽ theo kí hiệu của Bảng 3.1 và lưu ý khi vẽ của
      Bài 3, như kho giữa kì II; bảng chi phí vẽ thành bảng có đường kẻ. Hai đề là kho của đề ngẫu nhiên "congnghe9-ck2-ngau-nhien"
-     (không có câu riêng nên không ghi vào file này); mỗi đề chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng (ma trận ở
-     data/banks/index.js), nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu ở hai ô khác nhau có thể cùng được rút vào một
+     (cùng 2 câu riêng ở cuối file: Phiên BS9-nho thêm để Bài 7 có 10 câu cho đề “Ôn chủ đề”); mỗi đề chia đúng ma trận 10 Biết, 8
+     Hiểu, 7 Vận dụng (ma trận ở data/banks/index.js), nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. Câu ở hai ô khác nhau có thể cùng được rút vào một
      đề, nên đề bài, lựa chọn, lời giải không ghi sẵn đáp án của câu khác (ví dụ: câu đèn cầu thang không gọi tên loại công tắc; câu kiểm
      tra sau khi nối nguồn không nhắc bút thử điện; lời giải câu tính chi phí không phát biểu cách tính thành tiền). 5 câu có hình (ba
      sơ đồ nguyên lí, hai bảng); tests/tin-congnghe9-ck2.js đọc lại sơ đồ, bảng, xét thiết bị nào có điện khi đóng, ngắt công tắc, khi
@@ -312,6 +312,17 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Ngành nghề liên quan đến lắp đặt mạng điện", lv: 3, type: "mc", q: "Tuấn tự đánh giá theo bảng tiêu chí gợi ý của bài (14 tiêu chí): 2 tiêu chí ở cột «Phù hợp hoàn toàn», 4 tiêu chí ở cột «Phù hợp phần lớn», 6 tiêu chí ở cột «Phù hợp một phần», 2 tiêu chí ở cột «Hoàn toàn không phù hợp». Theo cách cho điểm và thang xếp loại của bài, kết quả của Tuấn là:", o: ["Phù hợp một phần","Phù hợp phần lớn","Phù hợp hoàn toàn","Hoàn toàn không phù hợp"], x: "Tổng điểm: 2 × 4 + 4 × 3 + 6 × 2 + 2 × 1 = 8 + 12 + 12 + 2 = 34, thuộc khoảng 25–35 nên xếp loại Phù hợp một phần." },
       { topic: "Thị trường lao động kĩ thuật, công nghệ", lv: 1, type: "mc", q: "Khi tìm hiểu tin tức về thị trường lao động trên mạng, cần xét nguồn tin theo những tính chất nào?", o: ["Mới cập nhật, đúng việc cần tìm, chính xác, có tính pháp lí","Số lượt xem, số lượt thích và số người theo dõi trang đưa tin","Màu sắc, hình ảnh, cách trình bày đẹp mắt","Độ dài bài viết và số hình minh hoạ"], x: "Nguồn tin đáng tin cậy khi được cập nhật, liên quan đến nghề cần tìm, chính xác và có tính pháp lí; nhiều lượt xem không làm tin đáng tin hơn." },
       { topic: "Quy trình lựa chọn nghề nghiệp", lv: 2, type: "mc", q: "Nga rất thích làm phát thanh viên, nhưng giọng nói nhỏ, hay run khi đứng trước đông người và chưa chịu luyện tập. Đài phát thanh của tỉnh đang cần tuyển thêm người. Theo ba yếu tố «Tôi thích – Tôi có thể – Tôi cần làm», yếu tố nào Nga chưa đáp ứng?", o: ["Tôi có thể (năng lực)","Tôi thích (sở thích)","Tôi cần làm (nhu cầu xã hội)","Cả ba yếu tố đều đã đáp ứng"], x: "Nga có sở thích (Tôi thích), xã hội đang cần người làm nghề này (Tôi cần làm), nhưng giọng nói, sự tự tin chưa đáp ứng yêu cầu của nghề: yếu tố năng lực (Tôi có thể) chưa có." }
+    ]
+  },
+  "congnghe9-ck2-ngau-nhien": {
+    note: "Cuối năm, sách Kết nối tri thức, Công nghệ 9 – mô đun Lắp đặt mạng điện trong nhà: ôn Bài 1–4, trọng tâm Bài 5–7; mỗi lần rút 6 câu Bài 1–4, 17 câu Bài 5–7 và 2 câu ôn Định hướng nghề nghiệp. Trường học mô đun khác hoặc học Định hướng nghề nghiệp ở học kì II thì phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    questions: [
+      { topic: "Ngành nghề liên quan đến lắp đặt mạng điện", type: "mc", q: "Theo bài học, nhóm nào dưới đây thuộc đối tượng lao động của các ngành nghề liên quan đến lắp đặt mạng điện trong nhà?",
+        o: ["Nguồn điện một chiều, xoay chiều loại điện áp thấp", "Đường dây điện cao áp và các trạm biến áp ngoài phố", "Máy móc, dây chuyền sản xuất trong các nhà máy lớn", "Ống nước, vòi nước và máy bơm nước trong gia đình"],
+        x: "Theo bài học, nguồn điện một chiều, xoay chiều loại điện áp thấp là một trong những thứ mà người làm nghề trực tiếp làm việc cùng khi lắp đặt mạng điện trong nhà. Đường dây cao áp, máy móc của nhà máy, đường ống nước không thuộc mạng điện trong nhà.", lv: 1 },
+      { topic: "Ngành nghề liên quan đến lắp đặt mạng điện", type: "mc", q: "Chú Hải học nghề điện ở trình độ sơ cấp. Theo yêu cầu về năng lực của các ngành nghề trong bài học, công việc nào dưới đây hợp với trình độ của chú?",
+        o: ["Lắp đặt, sửa chữa để xử lí những sự cố điện đơn giản trong nhà", "Thiết kế, quản lí những mạng điện phức tạp cho các toà nhà lớn", "Dùng phần mềm thiết kế, mô phỏng mạch điện cho khu đô thị mới", "Nghiên cứu, tư vấn và chỉ đạo lắp đặt hệ thống điện của cả toà nhà"],
+        x: "Thợ điện cần kiến thức chuyên môn ở mức sơ cấp, biết lắp đặt, sửa chữa, khắc phục những sự cố đơn giản và dùng thiết bị đo để tìm chỗ hỏng. Thiết kế, quản lí hệ thống điện phức tạp, dùng phần mềm mô phỏng mạch điện, nghiên cứu và tư vấn là yêu cầu đối với kĩ sư điện hay kĩ thuật viên.", lv: 2 }
     ]
   }
 });

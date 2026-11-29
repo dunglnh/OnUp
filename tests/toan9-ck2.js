@@ -844,7 +844,23 @@ const CHECKS = [
   { has: "Một khối gỗ hình lập phương cạnh 10 cm được tiện thành một quả cầu lớn nhất", right: (q) => lamTronDung(q, 1000 - PI(mul(F(4, 3), pw(F(5), 3)))) },
   { has: "Người ta mạ vàng mặt ngoài của 50 viên bi dạng hình cầu", right: (q) => lamTronDung(q, PI(mul(F(50), mul(F(4), pw(fr("0,6"), 2))))) },
   { has: "Một bể cá dạng hình hộp chữ nhật có đáy là hình chữ nhật kích thước 40 cm × 25 cm", right: (q) => lamTronDung(q, PI(mul(F(8), mul(F(4, 3), pw(F(3), 3)))) / (40 * 25)) },
-  { has: "Hai quả cầu có bán kính lần lượt là R và 2R", right: (q) => theo(q, /^(.+) lần$/, (k) => eq(ev(k[1]), div(pw(F(2), 3), F(1)))) }
+  { has: "Hai quả cầu có bán kính lần lượt là R và 2R", right: (q) => theo(q, /^(.+) lần$/, (k) => eq(ev(k[1]), div(pw(F(2), 3), F(1)))) },
+  /* ----- câu riêng thêm ở Phiên BS9-nho (chủ đề dưới 10 câu chấm tự động) ----- */
+  { has: "có bốn giá trị với các tần số lần lượt là", right: (q) => dsTrongDe(q, /lần lượt là ([\d; ]+)\./).reduce((s, x) => s + +x, 0) },
+  { has: "số tin nhắn nhận được mỗi ngày trong 15 ngày", right: (q) => {
+    const d = dsTrongDe(q, /trong 15 ngày: ([\d; ]+)\./); assert.equal(d.length, 15); return ["2", "3", "4", "5", "6"].map((v) => dem(d, v)).join("; "); } },
+  { has: "có 31 số liệu thuộc nhóm [5; 10)", right: () => mul(F(31, 50), F(100)) },
+  { has: "của 25 cây giống trong vườn ươm", right: (q) => {
+    // nhóm [40; 50) gồm số liệu x với 40 ≤ x < 50: tính lại từ dãy dữ liệu trong đề (có số liệu 40, 50 ở đầu mút)
+    const d = dsTrongDe(q, /như sau: ([\d; ]+)\./).map(Number); assert.equal(d.length, 25); assert.ok(d.includes(40) && d.includes(50), "có số liệu ở đầu mút nhóm");
+    return mul(F(d.filter((x) => x >= 40 && x < 50).length, d.length), F(100)); } },
+  { has: "Cô giáo chọn ngẫu nhiên một bạn làm tổ trưởng", right: (q) => theo(q, /^Ω = \{(.+)\}$/, (k) => cungTapChu(k[1].split("; "), ["Quân", "Ngọc", "Trâm"])) },
+  { has: "nếu được mặt sấp (S) thì gieo thêm một lần nữa", right: (q) => {
+    // gieo lần hai chỉ khi lần đầu được S: các kết quả SS, SN và N
+    const om = ["S", "N"].flatMap((a) => (a === "S" ? ["S", "N"].map((b) => a + b) : [a])); assert.deepEqual(om, ["SS", "SN", "N"]);
+    return theo(q, /^Ω = \{(.+)\}$/, (k) => cungTapChu(k[1].split("; "), om)); } },
+  { has: "Thể tích của hình cầu có bán kính 9 cm là", right: (q) => theo(q, /^(.+) cm³$/, (k) => eq(ev(k[1]), PI(mul(F(4, 3), pw(F(9), 3))))) },
+  { has: "Một quả bóng bay dạng hình cầu có đường kính 24 cm", right: (q) => lamTronDung(q, PI(mul(F(4), sub(pw(F(18), 2), pw(F(12), 2))))) }
 ];
 
 /* ---------- chạy kiểm tra: mỗi câu khớp đúng một mục của CHECKS (theo chữ has trong đề bài) ---------- */

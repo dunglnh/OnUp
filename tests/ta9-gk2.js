@@ -15,7 +15,8 @@
 //   chọn đúng phủ chỗ khác nhau giữa hai câu;
 // - dạng của từ (Unit 7, 8, 9): từ trong ngoặc và đáp án theo bảng họ từ, chỗ trống cần đúng từ loại của đáp án;
 // - ôn Units 1–6: when + to-infinitive (tín hiệu giờ), promise + to-infinitive, must (quy định), hang out with (cụm động từ của Unit 2),
-//   so sánh nhất + present perfect + ever, quá khứ tiếp diễn và quá khứ đơn; đáp án không trùng đáp án câu nào của kho cuối kì I;
+//   so sánh nhất + present perfect + ever, quá khứ tiếp diễn và quá khứ đơn; Phiên BS9-nho thêm mind + V-ing, wish + past simple
+//   (were), present perfect với never … before, so sánh kép (the more …, the less …); đáp án không trùng đáp án câu nào của kho cuối kì I;
 // - câu sắp xếp: mảnh đầu viết hoa, mảnh cuối có dấu chấm, các mảnh khác viết thường, lời giải ghi lại cả câu; câu tìm lỗi sai: các
 //   lựa chọn là các phần của câu trong ngoặc; còn lại là câu từ vựng (từ của sách theo Unit) và câu Reading.
 // Rồi kiểm tra ma trận (hai đề cố định và câu riêng đều chia đúng ma trận, theo thứ tự chủ đề), tên chủ đề theo Contents của sách,
@@ -82,7 +83,15 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
 assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
 assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 assert.equal(sum(cells.map(sum)), p.n, "ma trận đủ số câu của đề");
-[[d1.questions, "Đề 1"], [d2.questions, "Đề 2"], [rieng, "câu riêng"]].forEach(([d, at]) => {
+// 25 câu riêng đầu tiên chia đúng ma trận như mỗi đề cố định. Phiên BS9-nho thêm 4 câu ôn Units 1–6 (sau 25 câu đó) ở các ô ghi trong THEM (chỉ ô
+// có rút câu), để chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề” (đoạn đầu nhóm “bổ sung câu cho chủ đề ít câu”, mục 7 của
+// docs/KE-HOACH-NOI-DUNG.md); cách làm như tests/ta5-ck2.js (Phiên BS4-5-ta)
+const RIENG_GOC = 25, rieng0 = rieng.slice(0, RIENG_GOC), them = rieng.slice(RIENG_GOC);
+const THEM = { "Review of Units 1–6|2": 2, "Review of Units 1–6|3": 2 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+{ const demThem = {}; them.forEach((q) => { const k = q.topic + "|" + q.lv; demThem[k] = (demThem[k] || 0) + 1; });
+  assert.deepEqual(demThem, THEM, "câu riêng của Phiên BS9-nho nằm đúng các ô ghi trong THEM"); }
+[[d1.questions, "Đề 1"], [d2.questions, "Đề 2"], [rieng0, "câu riêng"]].forEach(([d, at]) => {
   assert.deepEqual([...new Set(d.map((q) => q.topic))], TOPICS, `${at}: đủ chủ đề, theo thứ tự của ma trận`);
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${at}: đúng ma trận ở chủ đề ${t}`));
 });
@@ -91,7 +100,8 @@ Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
   assert.ok(v[l - 1] ? o >= 2 * v[l - 1] : o === 0, `ô (${t}, mức ${l}) rút ${v[l - 1]} câu, kho có ${o}`);
 }));
 [7, 8, 9].forEach((u) => { const n = kho.filter((q) => unitOf(q) === u).length / 3; assert.ok(n >= 5 && n <= 6, `Unit ${u}: mỗi đề 5–6 câu`); });
-assert.ok(kho.filter((q) => q.topic === ON).length / 3 === 2, "mỗi đề 2 câu ôn Units 1–6");
+[S.de1, S.de2].forEach((id) => assert.equal(kho.filter((q) => q.topic === ON && q.src === id).length, 2, id + ": 2 câu ôn Units 1–6"));
+assert.equal(kho.filter((q) => q.topic === ON && q.src === S.pool).length, 6, "câu riêng: 6 câu ôn Units 1–6 (Phiên BS9-nho thêm 4)");
 // Reading: mỗi đề cố định và phần câu riêng một đoạn, 3 câu mức 1-2-3 đứng liền nhau; câu khác không có đoạn đọc
 assert.ok(kho.filter((q) => q.topic === "Reading").every((q) => q.p) && kho.filter((q) => q.topic !== "Reading").every((q) => !q.p), "chỉ câu Reading có đoạn đọc");
 [S.de1, S.de2, S.pool].forEach((id) => {
@@ -279,6 +289,8 @@ const loiPhu = (q) => {
 // động từ + to-infinitive (Unit 6); cụm động từ của Unit 2 (A Closer Look 2)
 const V_TO = ["promise", "hope", "decide", "agree", "want", "plan", "learn"];
 const PV2 = ["get around", "carry out", "come down with", "hang out with", "cut down on", "throw away"];
+// động từ + V-ing (Unit 6, Remember: enjoy, fancy, finish, mind, avoid, suggest)
+const V_ING = ["enjoy", "fancy", "finish", "mind", "avoid", "suggest"];
 const KHUYET = { must: "bắt buộc", might: "có thể xảy ra", "can't": "không thể", "shouldn't": "khuyên không nên" };
 const TU_HOI = { when: /\b\d+ (a|p)\.m\.|\bo'clock\b|\btime\b/, what: /: a \w+ or a \w+/, who: /\b(ask|invite)\b/, where: /\b(put|leave|go)\b/, which: /\bwhich one\b/ };
 const PP = { eat: "eaten", see: "seen", visit: "visited", try: "tried" };
@@ -331,7 +343,12 @@ const CHECKS = [
   { has: "borrow books from our school library", right: (q) => { assert.ok(/It's the rule\.$/.test(q.q)); q.o.forEach((o) => assert.ok(KHUYET[o])); const d = q.o.filter((o) => KHUYET[o] === "bắt buộc"); assert.equal(d.length, 1); return d[0]; } },
   { has: "hangs out his best friend", right: (q) => { const { sua, ch } = loiPhu(q); assert.ok(PV2.includes("hang out with") && coCum(sua, "hangs out with"), "cụm động từ hang out with"); assert.equal(ch.length, 1); return ch[0]; } },
   { has: "This is the best pho I ___", right: (q) => { assert.ok(/\bthe best\b/.test(q.q), "so sánh nhất"); const d = q.o.filter((o) => o === "have ever " + PP.eat); assert.equal(d.length, 1); return d[0]; } },
-  { has: "we were seeing a shooting star", right: (q) => { const { sua, ch } = loiPhu(q); assert.ok(/^While we were \w+ing\b/.test(sua) && coCum(sua, "we saw"), "quá khứ tiếp diễn cho việc dài, quá khứ đơn cho việc ngắn"); assert.equal(ch.length, 1); return ch[0]; } }
+  { has: "we were seeing a shooting star", right: (q) => { const { sua, ch } = loiPhu(q); assert.ok(/^While we were \w+ing\b/.test(sua) && coCum(sua, "we saw"), "quá khứ tiếp diễn cho việc dài, quá khứ đơn cho việc ngắn"); assert.equal(ch.length, 1); return ch[0]; } },
+  // Phiên BS9-nho
+  { has: "Would you mind ___ your music down", right: (q) => { assert.ok(V_ING.includes("mind")); const d = q.o.filter((o) => /^[a-z]+ing$/.test(o)); assert.equal(d.length, 1, "đúng một lựa chọn dạng V-ing"); return d[0]; } },
+  { has: "I wish our house ___ nearer", right: (q) => { assert.ok(/\bis far\b/.test(q.q), "điều ước trái với hiện tại"); const d = q.o.filter((o) => ["were", "was"].includes(o)); assert.equal(d.length, 1, "đúng một lựa chọn quá khứ đơn của be"); return d[0]; } },
+  { has: "“This is my first time visiting Hue.”", right: (q) => { const d = q.o.filter((o) => o === "I have never " + PP.visit + " Hue before."); assert.equal(d.length, 1, "present perfect với never … before"); return d[0]; } },
+  { has: "The more time you spend on your phone at night, ___", right: (q) => { assert.ok(/^The more /.test(q.q)); const d = q.o.filter((o) => /^the (less|more|[a-z]+er) you [a-z]+$/.test(o)); assert.equal(d.length, 1, "đúng một vế the + so sánh hơn + chủ ngữ + động từ"); return d[0]; } }
 ];
 const daTinh = new Set();
 CHECKS.forEach((c) => {
@@ -387,7 +404,7 @@ assert.ok(kho.filter((q) => q.topic === "Pronunciation" || q.topic === "Reading"
   const daCk1 = new Set(ck1.map(da));
   kho.filter((q) => q.topic === ON).forEach((q) => assert.ok(!daCk1.has(da(q)), "câu ôn trùng đáp án của kho cuối kì I: " + ten.get(q)));
   // đề bài, đáp án, lời giải của kho cuối kì I (lựa chọn sai không tính) chưa có các điểm này
-  assert.ok(!ck1.some((q) => /\bpromise|\bhang(s)? out\b|\bever eaten\b|\bshooting star\b|___ to arrive/.test([q.q, q.x].concat(q.type === "mc" ? [q.o[0]] : q.o || [], q.ans || []).join(" "))), "kho cuối kì I đã hỏi điểm này");
+  assert.ok(!ck1.some((q) => /\bpromise|\bhang(s)? out\b|\bever eaten\b|\bshooting star\b|___ to arrive|\bmind turning\b|\bwish our house\b|\bnever visited Hue\b|\bthe less you sleep\b/.test([q.q, q.x].concat(q.type === "mc" ? [q.o[0]] : q.o || [], q.ans || []).join(" "))), "kho cuối kì I đã hỏi điểm này");
 }
 
 /* ---------- đề bài không trùng câu nào khác trong file (Rút ra N8) ---------- */
@@ -455,7 +472,9 @@ const doLo = (qs, tenCau) => {
 };
 const lo = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án có ở câu rút được cùng lúc (xem tay):\n" + lo.join("\n"));
-const DA_XEM = [];
+// đã xem (Phiên BS9-nho): «were» ở câu tìm lỗi của ngau-nhien#22 là trợ động từ của quá khứ tiếp diễn (we were walking), không gợi ý
+// điều ước của câu wish + past simple (ngau-nhien#27).
+const DA_XEM = ["ngau-nhien#22 → ngau-nhien#27: were"];
 assert.deepEqual(lo, DA_XEM, "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {

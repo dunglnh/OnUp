@@ -331,8 +331,9 @@ if (process.env.DO_LO) console.log("Đáp án có ở câu rút được cùng l
 // nhận ra tiếng hiệp vần); “bao” ở câu khác là «bao gạo», «bao nhiêu», «biết bao» trong lời trích bài thơ ấy, không nói gì về vần.
 // “vần chân vần”, “chân vần liền”: đề câu tập làm thơ tám chữ dặn «gieo vần chân (vần liền hoặc vần cách)», nêu cả hai cách gieo
 // vần, không cho biết bài «Phố cũ vào thu» gieo theo cách nào.
+// Phiên BS9-nho: câu riêng 32 hỏi cặp từ «bao nhiêu… bấy nhiêu» nối hai vế câu ghép, không nói gì về vần của bài thơ.
 const DA_XEM = ["ngau-nhien#25 → ngau-nhien#12: vần chân vần", "ngau-nhien#25 → ngau-nhien#12: chân vần liền", "ngau-nhien#5 → de1#8: bao",
-  "ngau-nhien#6 → de1#8: bao", "ngau-nhien#7 → de1#8: bao", "de1#9 → de1#8: bao", "de1#17 → de1#8: bao"];
+  "ngau-nhien#6 → de1#8: bao", "ngau-nhien#7 → de1#8: bao", "ngau-nhien#32 → de1#8: bao", "de1#9 → de1#8: bao", "de1#17 → de1#8: bao"];
 assert.deepEqual(lo, DA_XEM, "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {

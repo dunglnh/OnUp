@@ -377,7 +377,19 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Review of Units 1–6", type: "mc", q: "Which part of the sentence is wrong? “While we were walking home, we were seeing a shooting star.”", o: ["were seeing", "While we", "were walking", "a shooting star"], x: "The shooting star was a quick event during the walk, so it needs the past simple: While we were walking home, we saw a shooting star.", lv: 3 },
       { topic: "Reading", type: "mc", q: "What was the last stop on the tour?", o: ["A tiny cafe", "A soup stall", "A silver shop", "A bookshop"], x: "The text says: Our last stop was a tiny cafe.", lv: 1, p: "food-tour" },
       { topic: "Reading", type: "tf4", q: "Read the text again. Is each sentence true or false?", o: ["The tour lasted the whole day.", "The writer's aunt was in Ha Noi for the first time.", "Egg coffee was part of the tour.", "The group ate everything at one big restaurant."], a: [false, true, true, false], x: "False: it was a three-hour tour in the evening. True: she came to Ha Noi for the first time. True: they drank egg coffee at the last stop. False: they walked from one food stall to another.", lv: 2, p: "food-tour" },
-      { topic: "Reading", type: "mc", q: "Why did the writer's aunt enjoy the tour so much?", o: ["She tasted local food and learnt about the city.", "She bought many cheap souvenirs in the Old Quarter.", "She could rest at her hotel between the stops.", "She met many other tourists from Canada on the tour."], x: "She loves trying new dishes, and the family learnt more about the city on the tour than from any guidebook. So she got good food and learnt about Ha Noi at the same time.", lv: 3, p: "food-tour" }
+      { topic: "Reading", type: "mc", q: "Why did the writer's aunt enjoy the tour so much?", o: ["She tasted local food and learnt about the city.", "She bought many cheap souvenirs in the Old Quarter.", "She could rest at her hotel between the stops.", "She met many other tourists from Canada on the tour."], x: "She loves trying new dishes, and the family learnt more about the city on the tour than from any guidebook. So she got good food and learnt about Ha Noi at the same time.", lv: 3, p: "food-tour" },
+      { topic: "Review of Units 1–6", type: "mc", q: "Would you mind ___ your music down a little? I'm trying to study for my test.",
+        o: ["turning", "to turn", "turn", "turned"],
+        x: "Mind is followed by a verb in the -ing form: Would you mind turning your music down a little?", lv: 2 },
+      { topic: "Review of Units 1–6", type: "mc", q: "Our house is far from the school, so I have to get up very early. I wish our house ___ nearer to the school.",
+        o: ["were", "is", "will be", "has been"],
+        x: "We use wish + past simple for a wish about now that is not true. Our house is far now, so we say: I wish our house were nearer to the school.", lv: 2 },
+      { topic: "Review of Units 1–6", type: "mc", q: "Choose the sentence closest in meaning: “This is my first time visiting Hue.”",
+        o: ["I have never visited Hue before.", "I have visited Hue many times before.", "I visited Hue last year.", "I will visit Hue for the first time next year."],
+        x: "My first time visiting Hue means I did not visit Hue at any time before now, so we use the present perfect with never: I have never visited Hue before.", lv: 3 },
+      { topic: "Review of Units 1–6", type: "mc", q: "The more time you spend on your phone at night, ___.",
+        o: ["the less you sleep", "the fewer sleep you get", "you sleep less", "less you sleep"],
+        x: "In a double comparative, both parts start with the + a comparative: The more time you spend on your phone at night, the less you sleep.", lv: 3 }
     ]
   },
 
@@ -474,7 +486,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Reading", type: "mc", q: "What can we learn from Tuan's story?", o: ["A vocational course can lead to a good job.", "Only students with high marks find good jobs.", "Electricians never need to learn new things.", "Working outside is always better than inside."], x: "Tuan was not good at academic subjects, but after his vocational course he found a job he enjoys, and he earns a good living.", lv: 3, p: "tuan-electrician" }
     ]
   },
-  /* Đề ngẫu nhiên (Phiên N9-ck2-ta): 25 câu riêng chia như một đề thứ ba (1 đoạn đọc), cùng hai đề cố định làm kho 75 câu. */
+  /* Đề ngẫu nhiên (Phiên N9-ck2-ta): 25 câu riêng chia như một đề thứ ba (1 đoạn đọc), cùng hai đề cố định làm kho 75 câu; Phiên
+     BS9-nho thêm 1 câu Unit 11 cuối (kho 76 câu) để chủ đề có 10 câu cho đề “Ôn chủ đề”. */
   "ta9-ck2-ngau-nhien": {
     note: "Global Success 9, Units 7–12, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
     passages: {
@@ -508,7 +521,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Unit 12 · Career Choices", type: "tf4", q: "Is each sentence grammatically correct?", o: ["Though Hoa felt sick, she finished her shift at the hospital.", "Since the factory was far away, Nam moved to a flat near it.", "Because Mai was tired, but she kept working.", "Although it rained heavily, but the farmers worked in the fields."], a: [true, true, false, false], x: "Correct: though shows a contrast and since gives a reason. Wrong: we don't use because and but together, or although and but together.", lv: 3 },
       { topic: "Reading", type: "mc", q: "Where should you take a broken phone, according to the text?", o: ["To a collection point", "To a second-hand bookshop", "To a post office", "To a hospital"], x: "The text says: if it is broken, take it to a collection point.", lv: 1, p: "old-phones" },
       { topic: "Reading", type: "tf4", q: "Read the text again. Is each sentence true or false?", o: ["Old phones contain gold and copper.", "Most of the world's old devices are recycled.", "The writer says we should buy a new phone every year.", "Some shops give a discount to people who bring old devices."], a: [true, false, false, true], x: "True: old phones contain copper, gold and plastic. False: most of them are never recycled. False: the writer says we should use our devices for as long as possible. True: some shops give customers a discount on new ones.", lv: 2, p: "old-phones" },
-      { topic: "Reading", type: "mc", q: "What is the main purpose of the text?", o: ["To tell readers what to do with old devices", "To sell new phones to young people", "To explain how phones are made in big factories", "To compare different kinds of batteries"], x: "The text explains why old devices are a problem and then gives three things readers can do with them.", lv: 3, p: "old-phones" }
+      { topic: "Reading", type: "mc", q: "What is the main purpose of the text?", o: ["To tell readers what to do with old devices", "To sell new phones to young people", "To explain how phones are made in big factories", "To compare different kinds of batteries"], x: "The text explains why old devices are a problem and then gives three things readers can do with them.", lv: 3, p: "old-phones" },
+      { topic: "Unit 11 · Electronic Devices", type: "mc", q: "My grandma loves her new phone because it has a big ___: she just taps the pictures with her finger instead of pressing buttons.",
+        o: ["touchscreen", "remote control", "charger", "speaker"],
+        x: "A touchscreen is a screen that you touch with your finger to make a device work.", lv: 1 }
     ]
   }
 });
