@@ -522,7 +522,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Reading", type: "mc", q: "Which of these things would Long's family probably do?", o: ["Plant trees around their house.", "Buy a new plastic bag every day.", "Throw their old clothes into the bin.", "Go to the park near their house by motorbike."], x: "Long's family tries to go green, so they would probably plant trees too. The other things are bad for the environment.", lv: 3, p: "long-family" },
       { topic: "Unit 12 · Robots", type: "mc", q: "Your friend says, “A robot can be a good friend for old people.” You think the same. What do you say?",
         o: ["I agree with you.", "I don't agree with you.", "No, it can't.", "You're welcome."],
-        x: "You think the same as your friend, so you say: I agree with you. We say I don't agree with you. when we think differently.", lv: 2 }
+        x: "You think the same as your friend, so you agree: I agree with you. If you think differently, you say: I don't agree with you.", lv: 2 }
     ]
   }
 });
