@@ -251,6 +251,17 @@ const CHECKS = [
   { id: "own", has: "Công suất điện của máy hút bụi", right: (q) => { const [t, W] = so(q, new RegExp(`liên tục trong ${SO} giờ thì tiêu thụ ${SO} kWh`)); coX(q, `${vn(W)} : ${vn(t)} = ${vn(W / t)} (kW)`); return (W / t) * 1000; } },
   { id: "own", has: "Tần số của dòng điện này là bao nhiêu héc", right: (q) => { const [n, t] = so(q, new RegExp(`đổi chiều ${SO} lần trong ${SO} s`)); coX(q, `${vn(n)} : ${vn(t)} = ${vn(n / t)} (lần)`); return n / t / 2; } },
   { id: "own", has: "Một tua-bin gió có công suất", right: (q) => { const [P] = so(q, new RegExp(`công suất ${SO} MW \\(1 MW = 1 000 kW\\)`)), [h] = so(q, new RegExp(`trong ${SO} giờ`)); return P * 1000 * h; } },
+  // Phiên BS9-khtn (câu riêng thêm sau 25 câu riêng cũ)
+  { id: "own", has: "So sánh năng lượng điện hai thiết bị tiêu thụ", right: (q) => {
+    const [U1, P1, p] = so(q, new RegExp(`bàn là ghi ${SO} V – ${SO} W được dùng trong ${SO} phút`)), [U2, P2, h] = so(q, new RegExp(`quạt điện ghi ${SO} V – ${SO} W chạy liên tục trong ${SO} giờ`));
+    assert.ok(U1 === U2 && /đúng hiệu điện thế định mức/.test(q.q), "hai thiết bị dùng đúng hiệu điện thế định mức");
+    const W1 = (P1 / 1000) * (p / 60), W2 = (P2 / 1000) * h; // kWh
+    coX(q, `${vn(P1 / 1000)} kW · ${vn(p / 60)} h = ${vn(W1)} kWh`, `${vn(P2 / 1000)} kW · ${vn(h)} h = ${vn(W2)} kWh`);
+    assert.ok(q.o.includes(`Bàn là tiêu thụ gấp ${vn(P1 / P2)} lần quạt`), "lựa chọn sai: chỉ so công suất, quên thời gian dùng");
+    return close(W1, W2) ? "Bàn là và quạt tiêu thụ lượng điện bằng nhau" : q.o.find((o) => o.startsWith(W1 > W2 ? "Bàn là tiêu thụ điện năng nhiều hơn" : "Quạt tiêu thụ điện năng nhiều hơn")); } },
+  { id: "own", has: "máy nước nóng năng lượng mặt trời", right: (q) => {
+    const [P, h] = so(q, new RegExp(`công suất ${SO} W, trung bình mỗi ngày bình hoạt động ${SO} giờ`)), [n] = so(q, new RegExp(`Trong ${SO} ngày`)), ngay = (P / 1000) * h;
+    coX(q, `${vn(P / 1000)} kW · ${vn(h)} h = ${vn(ngay)} kWh`, `${vn(ngay)} · ${vn(n)} = ${vn(ngay * n)} (kWh)`); return ngay * n; } },
   /* ----- Hoá học ----- */
   { id: "de1", has: "Ngâm một chiếc đinh sắt sạch trong dung dịch copper(II) sulfate", right: (q) => {
     const pt = ptTrong(q.x, "Fe", "Cu"); assert.ok(canBang(pt) && phanUng("Fe", "CuSO₄"), "sắt đẩy được đồng ra khỏi dung dịch CuSO₄");
@@ -288,6 +299,19 @@ const CHECKS = [
     [["(2)", "Cây xanh", "Khí quyển (CO₂)", "hô hấp của cây"], ["(3)", "Động vật", "Khí quyển (CO₂)", "hô hấp của động vật"], ["(4)", "Xe, nhà máy", "Khí quyển (CO₂)", "đốt nhiên liệu"]].forEach(([s, a, b, c]) => {
       assert.ok(ten(s) && ten(s).tu === a && ten(s).den === b, "mũi tên " + s + " đi từ " + a + " đến " + b); coX(q, s, c); });
     assert.ok(q.o.every((o) => mt.some((m) => m.so === o)), "lựa chọn là số của mũi tên trong hình"); return qh[0].so; } },
+  // Phiên BS9-khtn (câu riêng thêm sau 25 câu riêng cũ)
+  { id: "own", has: "magnesium chiếm khoảng 2% về khối lượng", right: (q) => {
+    // hàm lượng p% về khối lượng: 100 kg đất đá có p kg nguyên tố, 1 kg có 10p g; lựa chọn sai “1 kg ... đúng p g” phải sai
+    const [p] = so(q, new RegExp(`magnesium chiếm khoảng ${SO}% về khối lượng`)), kg100 = (100 * p) / 100, g1 = (1000 * p) / 100;
+    const sai1kg = q.o.slice(1).find((o) => /^1 kg đất đá/.test(o)); assert.ok(sai1kg && !sai1kg.includes(`${vn(g1)} g`), "lựa chọn sai về 1 kg đất đá ghi sai khối lượng");
+    coX(q, `100 kg đất đá chứa khoảng ${vn(kg100)} kg`, `1 kg đất đá chứa khoảng ${vn(g1)} g magnesium`);
+    return `100 kg đất đá chứa khoảng ${vn(kg100)} kg magnesium`; } },
+  { id: "own", has: "một mẩu là đá vôi, mẩu kia là thạch anh", right: (q) => {
+    // đá vôi (CaCO₃) tác dụng với dung dịch HCl sinh ra khí CO₂ nên sủi bọt; phương trình ở lời giải phải cân bằng
+    const pt = ptTrong(q.x, "CaCO₃", "HCl"); assert.ok(canBang(pt), "phương trình chưa cân bằng: " + pt);
+    assert.ok(tach(pt)[1].some((v) => v.f === "CO₂"), "đá vôi tác dụng với HCl sinh ra khí CO₂");
+    const dung = q.o.filter((o) => o.includes("HCl")); assert.equal(dung.length, 1, "đúng một lựa chọn dùng dung dịch HCl");
+    assert.ok(/sủi bọt khí là đá vôi$/.test(dung[0]), "mẩu sủi bọt khí là đá vôi"); return dung[0]; } },
   /* ----- Sinh học ----- */
   { id: "de1", has: "giờ mỗi tế bào lại nguyên phân một lần", right: (q) => {
     const [p] = so(q, new RegExp(`cứ ${SO} giờ`)), [n0] = so(q, new RegExp(`Ban đầu bình có ${SO} tế bào`)), [d] = so(q, new RegExp(`Sau ${SO} ngày`)), k = (d * 24) / p;
@@ -307,7 +331,13 @@ const CHECKS = [
     return duoc[0]; } },
   { id: "own", has: "một tế bào da nguyên phân liên tiếp", right: (q) => {
     const [n2] = so(q, /lợn \(2n = (\d+)\)/), [k] = so(q, /nguyên phân liên tiếp (\d+) lần/); assert.equal(n2, BO_NST["lợn"]);
-    const np = 2 ** k * n2, gp = 4 * (n2 / 2); coX(q, `= ${vn(np)} (NST)`, `4 · ${n2 / 2} = ${vn(gp)} (NST)`); return np - gp; } }
+    const np = 2 ** k * n2, gp = 4 * (n2 / 2); coX(q, `= ${vn(np)} (NST)`, `4 · ${n2 / 2} = ${vn(gp)} (NST)`); return np - gp; } },
+  // Phiên BS9-khtn (câu riêng thêm sau 25 câu riêng cũ): tỉ lệ châu chấu màu nâu còn sống sau khi bị chim bắt
+  { id: "own", has: "châu chấu màu nâu chiếm bao nhiêu phần trăm số con còn sống", right: (q) => {
+    const [xanh, nau] = so(q, new RegExp(`có ${SO} con màu xanh và ${SO} con màu nâu`)), [bx, bn] = so(q, new RegExp(`chim bắt được ${SO}% số con màu xanh nhưng chỉ bắt được ${SO}% số con màu nâu`));
+    assert.ok(bn < bx, "chim bắt tỉ lệ con màu nâu ít hơn"); const sx = (xanh * (100 - bx)) / 100, sn = (nau * (100 - bn)) / 100;
+    coX(q, `${vn(xanh)} · ${vn(100 - bx)} : 100 = ${vn(sx)} (con)`, `${vn(nau)} · ${vn(100 - bn)} : 100 = ${vn(sn)} (con)`, `tăng so với ${vn((nau / (xanh + nau)) * 100)}% lúc đầu`);
+    return (sn / (sx + sn)) * 100; } },
 ];
 
 let n = 0;
@@ -394,7 +424,15 @@ assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo th�
 [S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
 kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
 // câu riêng Phiên BS9-khtn thêm (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
-const THEM = { /* BS9-khtn: điền sau */ };
+const THEM = {
+  "Năng lượng của dòng điện và công suất điện|2": 1, "Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều|2": 1, "Tác dụng của dòng điện xoay chiều|1": 7,
+  "Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch|1": 7, "Một số dạng năng lượng tái tạo|1": 2, "Một số dạng năng lượng tái tạo|3": 2,
+  "Hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất|1": 2, "Hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất|2": 2,
+  "Khai thác đá vôi. Công nghiệp silicate|3": 1, "Nhiên liệu hoá thạch. Chu trình carbon và sự ấm lên toàn cầu|1": 2,
+  "Nhiên liệu hoá thạch. Chu trình carbon và sự ấm lên toàn cầu|2": 2, "Đột biến nhiễm sắc thể|2": 2, "Di truyền học với con người|1": 7,
+  "Ứng dụng công nghệ di truyền vào đời sống|3": 7, "Khái niệm tiến hoá và các hình thức chọn lọc|1": 7, "Cơ chế tiến hoá|3": 7,
+  "Sự phát sinh và phát triển sự sống trên Trái Đất|1": 7
+};
 { const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
 // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
 CHU_DE.forEach(([t]) => {
@@ -532,7 +570,10 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // chiếm phần trăm khối lượng lớn nhất, ở nhiệt độ thường).
 const DA_XEM = [
   "de1#10 → own#9: kẽm", "own#8 → de1#7: tua bin gió", "own#15 → de1#12: oxygen", "own#17 → de1#12: oxygen", "own#8 → de2#1: có công suất",
-  "de1#12 → de2#6: khối lượng lớn", "own#11 → de2#10: ở nhiệt độ", "own#15 → de2#10: ở nhiệt độ", "de2#11 → de2#10: ở nhiệt độ"
+  "de1#12 → de2#6: khối lượng lớn", "own#11 → de2#10: ở nhiệt độ", "own#15 → de2#10: ở nhiệt độ", "de2#11 → de2#10: ở nhiệt độ",
+  // Phiên BS9-khtn (cặp cùng chủ đề của đề “Ôn chủ đề”): own#73 chỉ gọi tên chọn lọc tự nhiên để hỏi nó tác động trực tiếp lên gì; de2#23
+  // tả quá trình rồi hỏi tên (bốn lựa chọn đều là tên quá trình), nên biết tên không chỉ ra lựa chọn nào khớp với mô tả
+  "own#73 → de2#23: chọn lọc tự", "own#73 → de2#23: lọc tự nhiên"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));

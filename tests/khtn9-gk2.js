@@ -245,7 +245,7 @@ const klMuoi = (f) => { const m = /^[A-Z][a-z]?/.exec(f); assert.ok(m && DAY.inc
 const phanUng = (M, X) => (X === "HCl" ? manhHon(M, "H") : !["K", "Na", "Ca"].includes(M) && manhHon(M, klMuoi(X)));
 
 /* ---------- sinh học: bộ NST lưỡng bội của các loài dùng trong đề (đối chiếu sách, tài liệu sinh học phổ thông) ---------- */
-const BO_NST = { "người": 46, "mèo": 38, "thỏ": 44, "đậu tương": 40, "ếch": 26, "cà rốt": 18, "bò": 60, "ngựa": 64 };
+const BO_NST = { "người": 46, "mèo": 38, "thỏ": 44, "đậu tương": 40, "ếch": 26, "cà rốt": 18, "bò": 60, "ngựa": 64, "lợn": 38 };
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu (de1, de2, own); has: đoạn chữ của đề; right(q): đáp án tính bằng code. */
@@ -254,6 +254,23 @@ const coX = (q, ...cum) => cum.forEach((c) => assert.ok(q.x.includes(c), "lời 
 const rho = (q) => { const m = /(\S+) có điện trở suất ([^Ω]+) Ωm/.exec(q.q); assert.ok(m, "đề cho điện trở suất"); m[1] = m[1].toLowerCase();
   const RHO = { nicrom: 110e-8, constantan: 50e-8, "đồng": 1.7e-8 }; // Bảng 11.3 của sách
   const v = khoa(m[2]); assert.ok(close(v, RHO[m[1]], 1e-15), "điện trở suất của " + m[1] + " đúng như sách"); return v; };
+/* ---------- di truyền liên kết: hai cặp gene liên kết hoàn toàn trên một cặp NST, trội hoàn toàn ----------
+   Mỗi cơ thể ghi bằng hai NST tương đồng, mỗi NST là chuỗi allele trên đó ("AB", "ab"); giao tử là một trong hai NST, tỉ lệ ngang nhau.
+   ten = { A, a, B, b }: tên tính trạng do từng allele quy định (đọc từ đề). laiLK(me, bo, ten) → tỉ lệ kiểu hình đời con, viết như lựa chọn:
+   "3 X, Y : 1 Z, W" (thứ tự trội–trội, trội–lặn, lặn–trội, lặn–lặn; đã rút gọn), một kiểu hình thì "100% X, Y". */
+const tenTT = (ten, h1, h2) => [["A", "a"], ["B", "b"]].map(([T, l], i) => (h1[i] === T || h2[i] === T ? ten[T] : ten[l])).join(", ");
+const laiLK = (me, bo, ten) => {
+  const dem = new Map();
+  me.forEach((x) => bo.forEach((y) => { const k = tenTT(ten, x, y); dem.set(k, (dem.get(k) || 0) + 1); }));
+  const thu = ["AB", "Ab", "aB", "ab"].map((h) => tenTT(ten, h, h)), ds = [...dem].sort((p, r) => thu.indexOf(p[0]) - thu.indexOf(r[0]));
+  const ucln = (x, y) => (y ? ucln(y, x % y) : x), g = ds.reduce((a, [, c]) => ucln(a, c), 0);
+  return ds.length === 1 ? "100% " + ds[0][0] : ds.map(([k, c]) => c / g + " " + k).join(" : ");
+};
+// dòng thuần chủng có kiểu hình "X, Y": hai NST giống nhau
+const thuanLK = (ten, kh) => { const [u, v] = kh.split(", "); assert.ok([ten.A, ten.a].includes(u) && [ten.B, ten.b].includes(v), "kiểu hình lạ: " + kh);
+  const h = (u === ten.A ? "A" : "a") + (v === ten.B ? "B" : "b"); return [h, h]; };
+// tên tính trạng khi đề viết "cây mang allele A thì X, cây aa thì Y; cây mang allele B thì Z, cây bb thì W."
+const tenCay = (q) => { const m = /cây mang allele A thì (.+?), cây aa thì (.+?); cây mang allele B thì (.+?), cây bb thì (.+?)\./.exec(q.q); assert.ok(m, "đề ghi tính trạng của từng allele"); return { A: m[1], a: m[2], B: m[3], b: m[4] }; };
 const CHECKS = [
   /* ----- Vật lí ----- */
   { id: "de1", has: "Điện trở của vật dẫn này là bao nhiêu ôm", right: (q) => {
@@ -306,6 +323,25 @@ const CHECKS = [
   { id: "own", has: "nồi cơm điện tiêu thụ bao nhiêu kilôoát giờ", right: (q) => {
     const [U, I] = so(q, new RegExp(`hiệu điện thế ${SO} V thì cường độ dòng điện chạy qua nồi là ${SO} A`)), [h] = so(q, new RegExp(`dùng ${SO} giờ`)), [n] = so(q, new RegExp(`Trong ${SO} ngày`));
     const W = (U * I * h * n) / 1000; assert.ok(close(q.ans, tron(W), 1e-9) && q.tol, "làm tròn hai chữ số, có sai số tol"); return tron(W); } },
+  // Phiên BS9-khtn (câu riêng thêm sau 25 câu riêng cũ): đoạn mạch nối tiếp, song song, đèn LED, chập điện không cần tính
+  { id: "own", has: "mắc nối tiếp được thay bằng một điện trở", right: (q) => {
+    const [R1, R2, R] = so(q, new RegExp(`hai điện trở ${SO} Ω và ${SO} Ω mắc nối tiếp được thay bằng một điện trở ${SO} Ω`));
+    assert.ok(/vẫn mắc vào nguồn điện như cũ/.test(q.q), "cùng nguồn điện (cùng hiệu điện thế)");
+    assert.ok(close(R1 + R2, R), "điện trở mới bằng điện trở tương đương của đoạn mạch nối tiếp"); coX(q, `${vn(R1)} + ${vn(R2)} = ${vn(R)} (Ω)`);
+    return "không thay đổi"; } },
+  { id: "own", has: "lớn gấp bao nhiêu lần điện trở tương đương khi mắc cả ba song song", right: (q) => {
+    assert.ok(/ba điện trở giống nhau/.test(q.q)); const [R] = so(q, new RegExp(`mỗi điện trở ${SO} Ω`)), nt = 3 * R, ss = 1 / (1 / R + 1 / R + 1 / R);
+    coX(q, `${vn(R)} + ${vn(R)} + ${vn(R)} = ${vn(nt)} (Ω)`, `Rtđ = ${vn(R)} : 3 = ${vn(ss)} (Ω)`, `${vn(nt)} : ${vn(ss)} = ${vn(nt / ss)} (lần)`); return nt / ss; } },
+  { id: "own", has: "Để trang trí cành đào ngày Tết", right: (q) => {
+    const [n, u, U] = so(q, new RegExp(`có ${SO} bóng đèn nhỏ giống nhau, trên mỗi bóng ghi ${SO} V, và một bộ nguồn có hiệu điện thế ${SO} V`));
+    // các bóng giống nhau: nối tiếp cả n bóng thì mỗi bóng U : n; song song cả n bóng thì mỗi bóng U; dãy n/2 bóng nối tiếp (đứng riêng hay hai dãy
+    // mắc song song) thì mỗi bóng U : (n/2). Chỉ cách đầu cho mỗi bóng đúng số ghi trên bóng.
+    assert.ok(close(U / n, u) && !close(U, u) && !close(U / (n / 2), u), "chỉ cách nối tiếp cả n bóng cho mỗi bóng đúng hiệu điện thế ghi trên bóng");
+    assert.ok(q.o.some((o) => o.startsWith("Mắc song song cả " + n + " bóng")) && q.o.filter((o) => o.includes(n / 2 + " bóng nối tiếp") || o.includes("Nối tiếp " + n / 2 + " bóng")).length === 2, "các lựa chọn sai: song song cả n bóng, dãy n/2 bóng");
+    coX(q, `${vn(U)} : ${vn(n)} = ${vn(U / n)} (V)`, `${vn(U)} V hoặc ${vn(U / (n / 2))} V`); return `Nối tiếp cả ${n} bóng thành một dãy rồi nối vào bộ nguồn`; } },
+  { id: "own", has: "cổng sạc USB", right: (q) => {
+    const [Ud, I] = so(q, new RegExp(`hai đầu đèn hiệu điện thế ${SO} V thì dòng điện qua đèn có cường độ ${SO} A`)), [U] = so(q, new RegExp(`cổng sạc USB có hiệu điện thế ${SO} V`));
+    assert.ok(/mắc đèn nối tiếp với một điện trở R/.test(q.q)); coX(q, `${vn(U)} − ${vn(Ud)} = ${vn(U - Ud)} (V)`, `R = ${vn(U - Ud)} : ${vn(I)} = ${vn((U - Ud) / I)} (Ω)`); return (U - Ud) / I; } },
   /* ----- Hoá học ----- */
   { id: "de1", has: "Cho 5,4 g nhôm (Al)", right: (q) => {
     const nt = ntDe(q), [m] = so(q, /([\d,]+) g nhôm/), pt = ptCua(q, "Al", "H₂"), V = molTheoPT(pt, "Al", m / KL("Al", nt), "H₂") * V0(q);
@@ -396,7 +432,52 @@ const CHECKS = [
   { id: "own", has: "tế bào sinh tinh của ngựa", right: (q) => { const [t, n2] = so(q, /Có (\d+) tế bào sinh tinh của ngựa \(2n = (\d+)\)/); coX(q, `${t} · 4 = ${4 * t}`); return t * 4 * (n2 / 2); } },
   { id: "own", has: "Một loài thực vật có bộ NST 2n = 12", right: (q) => {
     const [n2] = so(q, /2n = (\d+)\./), [c, k] = so(q, /có (\d+) NST trong mỗi tế bào sinh dưỡng, mỗi nhóm NST tương đồng đều có (\d+) chiếc/);
-    assert.equal(c, (n2 / 2) * k, "số NST khớp với số chiếc mỗi nhóm"); return `thể ${["", "đơn", "", "tam", "tứ"][k]} bội (${k}n)`; } }
+    assert.equal(c, (n2 / 2) * k, "số NST khớp với số chiếc mỗi nhóm"); return `thể ${["", "đơn", "", "tam", "tứ"][k]} bội (${k}n)`; } },
+  // Phiên BS9-khtn: số cặp NST thường, so sánh bộ NST của hai loài, phép lai hai cặp gene liên kết hoàn toàn (laiLK)
+  { id: "own", has: "Trong số đó có bao nhiêu cặp NST thường", right: (q) => {
+    // 2n NST xếp thành n cặp: một cặp NST giới tính, còn lại là các cặp NST thường
+    const [n2] = so(q, /của người có (\d+) NST/); assert.equal(n2, BO_NST["người"]); coX(q, `${n2 / 2 - 1} cặp NST thường`); return `${n2 / 2 - 1} cặp`; } },
+  { id: "own", has: "Mèo (2n = 38) và lợn (2n = 38)", right: (q) => {
+    // số liệu: hai loài cùng 2n; lựa chọn sai về giao tử (mèo nhiều NST hơn lợn) phải sai
+    const [a, b] = so(q, /^Mèo \(2n = (\d+)\) và lợn \(2n = (\d+)\)/); assert.ok(a === BO_NST["mèo"] && a === b, "mèo, lợn cùng 2n = 38");
+    assert.ok(/^Giao tử bình thường của mèo có nhiều NST hơn giao tử của lợn$/.test(q.o[2]) && !(a / 2 > b / 2), "lựa chọn sai về giao tử");
+    return "Các NST của hai loài vẫn khác nhau ở hình dạng và cấu trúc"; } },
+  { id: "own", has: "Tế bào sinh dưỡng của ngựa (2n = 64) có nhiều NST hơn", right: (q) => {
+    // lựa chọn sai về số NST trong tinh trùng (n), số cặp NST (n) phải sai
+    const [a] = so(q, /ngựa \(2n = (\d+)\)/), [b] = so(q, /người \(2n = (\d+)\)/); assert.ok(a === BO_NST["ngựa"] && b === BO_NST["người"] && a > b);
+    assert.ok(/^Mỗi tinh trùng của ngựa có ít NST hơn mỗi tinh trùng của người$/.test(q.o[2]) && !(a / 2 < b / 2), "lựa chọn sai về tinh trùng");
+    assert.ok(/^Tế bào sinh dưỡng của người có nhiều cặp NST hơn của ngựa$/.test(q.o[3]) && !(b / 2 > a / 2), "lựa chọn sai về số cặp NST");
+    return "Số NST ít hay nhiều không nói lên loài nào tiến hoá cao hơn"; } },
+  { id: "own", has: "Ở một loài cây cảnh, cây mang allele A thì", right: (q) => {
+    // F₁: A cùng B trên một NST, a cùng b trên NST kia; F₁ tự thụ phấn
+    const ten = tenCay(q); assert.ok(/A cùng B nằm trên một chiếc NST, a cùng b nằm trên chiếc NST tương đồng với nó/.test(q.q) && /Cho F₁ tự thụ phấn/.test(q.q));
+    const f1 = ["AB", "ab"]; coX(q, "Giao tử của F₁ chỉ gồm AB và ab"); return laiLK(f1, f1, ten); } },
+  { id: "own", has: "Lai cây chín sớm, thân mềm thuần chủng với cây chín muộn, thân cứng thuần chủng", right: (q) => {
+    // P thuần chủng khác nhau hai tính trạng (trội–lặn × lặn–trội): F₁ nhận một NST của mỗi bên; F₁ lai với cây lặn cả hai tính trạng
+    const m = /allele A \((.+?)\) là trội hoàn toàn, allele a \((.+?)\) là lặn; allele B \((.+?)\) là trội hoàn toàn, allele b \((.+?)\) là lặn\./.exec(q.q);
+    assert.ok(m, "đề ghi tính trạng của từng allele"); const ten = { A: m[1], a: m[2], B: m[3], b: m[4] };
+    const p = /Lai cây (.+?) thuần chủng với cây (.+?) thuần chủng được F₁/.exec(q.q), f1 = [thuanLK(ten, p[1])[0], thuanLK(ten, p[2])[0]];
+    const [, lan] = /Cho F₁ lai với cây (.+?)\./.exec(q.q), pt = thuanLK(ten, lan); assert.equal(pt[0], "ab", "lai với cây lặn cả hai tính trạng");
+    coX(q, "giao tử " + f1[0], "giao tử " + f1[1]); return laiLK(f1, pt, ten); } },
+  { id: "own", has: "Một cơ thể dị hợp ba cặp gene Aa, Bb, Dd", right: (q) => {
+    // A cùng B trên một NST, a cùng b trên NST kia (không tách nhau); Dd trên cặp NST khác, phân li độc lập
+    assert.ok(/Trên một NST có allele A và allele B, NST tương đồng với nó mang a và b/.test(q.q) && /Cặp Dd thuộc một cặp NST khác/.test(q.q));
+    const gt = ["AB", "ab"].flatMap((h) => ["D", "d"].map((d) => h + d)); assert.equal(new Set(gt).size, 4);
+    assert.ok(q.o.some((o) => o.split(", ").length === 8), "một lựa chọn sai là 8 loại giao tử (như khi ba cặp gene phân li độc lập)");
+    return gt.join(", "); } },
+  { id: "own", has: "Cho con chuột này giao phối với con chuột nào sau đây", right: (q) => {
+    // con chuột đã cho: A cùng B trên một NST, a cùng b trên NST kia; tìm con chuột lai với nó cho đời con toàn trội cả hai tính trạng
+    const m = /(\S+ \S+) \(do allele A\) trội hoàn toàn với (\S+ \S+) \(do allele a\), (\S+ \S+) \(do allele B\) trội hoàn toàn với (\S+ \S+) \(do allele b\)/.exec(q.q);
+    assert.ok(m && /có A và B cùng nằm trên một NST/.test(q.q)); const ten = { A: m[1], a: m[2], B: m[3], b: m[4] }, chuot = ["AB", "ab"];
+    const kgCua = (o) => { if (/cùng kiểu gene với nó$/.test(o)) return chuot; const k = /^Chuột (.+?)( thuần chủng)?$/.exec(o), g = thuanLK(ten, k[1]);
+      assert.ok(k[2] || g[0] === "ab", "chuột mang tính trạng trội phải ghi thuần chủng: " + o); return g; };
+    const dung = q.o.filter((o) => laiLK(chuot, kgCua(o), ten) === "100% " + ten.A + ", " + ten.B);
+    assert.equal(dung.length, 1, "đúng một con chuột cho đời con toàn " + ten.A + ", " + ten.B); return dung[0]; } },
+  { id: "own", has: "Cho cây X lai với cây thân nhẵn, quả cay thuần chủng", right: (q) => {
+    // cây X: A cùng B trên một NST, a cùng b trên NST kia; lai với dòng thuần lặn–trội
+    const ten = tenCay(q); assert.ok(/Cây X dị hợp hai cặp gene có A cùng B nằm trên một NST, a cùng b nằm trên NST kia/.test(q.q));
+    const [, kh] = /Cho cây X lai với cây (.+?) thuần chủng/.exec(q.q), x = ["AB", "ab"], d = thuanLK(ten, kh);
+    coX(q, "chỉ cho giao tử " + d[0]); return laiLK(x, d, ten); } },
 ];
 
 let n = 0;
@@ -425,7 +506,7 @@ assert.equal(dangDotBien("ABC•DE", "ABBC•DE"), "Lặp đoạn"); assert.equa
   assert.throws(() => docMach(q.svg.replace('x2="138" y2="100"', 'x2="130" y2="100"')), /có dây nối|bỏ lửng/, "dây nối hở thì báo");
 }
 // bộ NST của các loài trong đề đúng như bảng
-kho.forEach((q) => chu(q).forEach((s) => [...s.matchAll(/(người|mèo|thỏ|đậu tương|ếch|cà rốt|bò|ngựa)(?: bình thường)? (?:\(2n = (\d+)\)|có 2n = (\d+))/g)].forEach((m) => assert.equal(+(m[2] || m[3]), BO_NST[m[1]], "bộ NST của " + m[1]))));
+kho.forEach((q) => chu(q).forEach((s) => [...s.matchAll(/(người|mèo|thỏ|đậu tương|ếch|cà rốt|bò|ngựa|lợn)(?: bình thường)? (?:\(2n = (\d+)\)|có 2n = (\d+))/giu)].forEach((m) => assert.equal(+(m[2] || m[3]), BO_NST[m[1].toLowerCase()], "bộ NST của " + m[1]))));
 
 /* ---------- chữ ---------- */
 function chu(q) { return [q.q, q.x].concat(q.o || [], q.unit || []).map(String); }
@@ -476,7 +557,11 @@ assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo th�
 [S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
 kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
 // câu riêng Phiên BS9-khtn thêm (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
-const THEM = { /* BS9-khtn: điền sau */ };
+const THEM = {
+  "Điện trở. Định luật Ohm|3": 1, "Đoạn mạch nối tiếp, song song|2": 2, "Đoạn mạch nối tiếp, song song|3": 2, "Tính chất chung của kim loại|2": 1,
+  "Sự khác nhau cơ bản giữa phi kim và kim loại|1": 1, "Nhiễm sắc thể và bộ nhiễm sắc thể|1": 2, "Nhiễm sắc thể và bộ nhiễm sắc thể|2": 2,
+  "Nguyên phân và giảm phân|1": 1, "Nhiễm sắc thể giới tính và cơ chế xác định giới tính|1": 7, "Di truyền liên kết|2": 7, "Đột biến nhiễm sắc thể|1": 2
+};
 { const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
 // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
 CHU_DE.forEach(([t]) => {
@@ -564,7 +649,7 @@ const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|đư�
 const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2 || laMoi.has(p) || laMoi.has(q));
 const tu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
 // cụm chung của môn, có ở nhiều câu (tên đại lượng, “ra khỏi dung dịch”, “tế bào sinh dưỡng”…): không tính là lộ đáp án
-const CUM_CHUNG = ["hiệu điện thế", "dung dịch hcl", "ra khỏi dung", "khỏi dung dịch", "tế bào sinh", "mỗi tế bào", "tế bào con", "là kim loại", "nst tương đồng", "một cặp nst", "vào dung dịch", "và dung dịch", "điện thế của"];
+const CUM_CHUNG = ["hiệu điện thế", "dung dịch hcl", "ra khỏi dung", "khỏi dung dịch", "tế bào sinh", "mỗi tế bào", "tế bào con", "là kim loại", "nst tương đồng", "một cặp nst", "vào dung dịch", "và dung dịch", "điện thế của", "nst giới tính"];
 const cum = (s) => { const w = tu(s); if (w.length <= 3) return w.length ? [w.join(" ")] : []; const r = []; for (let i = 0; i + 3 <= w.length; i++) r.push(w.slice(i, i + 3).join(" ")); return r.filter((c) => !CUM_CHUNG.includes(c)); };
 const doLo = (qs, tenCau = (q) => ten.get(q)) => {
   const lo = [], chuLo = [];
@@ -589,9 +674,16 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // sulfate (FeSO₄)”: lựa chọn sai của câu sắt tác dụng với lưu huỳnh; “19”, “80”: số NST của cà rốt lệch bội, 80% Fe₂O₃ của quặng
 // (câu này hỏi số NST của trứng mèo, số chromatid); “thụ tinh”: câu tinh trùng mang X hay Y, lựa chọn sai của câu lai phân tích (câu
 // này hỏi quá trình khôi phục bộ NST lưỡng bội); “lưu huỳnh”: câu sắt tác dụng với lưu huỳnh (câu này hỏi phi kim có trong que diêm).
+// đã xem (Phiên BS9-khtn, câu riêng mới và cặp cùng chủ đề của đề “Ôn chủ đề”): “các kim loại”: mọi lựa chọn của câu dây tóc tungsten
+// (own#31) đều kết thúc bằng “trong các kim loại”, câu kia chỉ nhắc kim loại nói chung; “tâm động”: tf4 own#19 gọi tên NST theo vị trí
+// tâm động, hình de1#25 ghi chấm tròn là tâm động, không câu nào nói NST đính vào thoi phân bào ở tâm động (own#33 hỏi); “di truyền
+// cùng”, “truyền cùng nhau”: giả thiết chung của các câu phép lai liên kết (own#24, own#45, own#51), còn own#50 hỏi cặp gene nào trên
+// bản đồ cùng một NST (phải đọc bản đồ để chọn đúng cặp).
 const DA_XEM = [
   "de2#6 → own#4: thế của mạng", "de2#6 → own#4: của mạng điện", "de2#10 → own#9: + 2hcl →", "de2#13 → own#9: + 2hcl →",
-  "own#9 → own#13: dung dịch feso₄", "de1#22 → own#21: nguyên phân", "de2#22 → own#21: nguyên phân", "own#8 → de1#12: iron ii sulfate", "own#8 → de1#12: ii sulfate feso₄",
+  "own#9 → own#13: dung dịch feso₄", "de1#22 → own#21: nguyên phân", "de2#22 → own#21: nguyên phân", "de2#11 → own#31: các kim loại",
+  "own#19 → own#33: tâm động", "de1#25 → own#33: tâm động", "own#24 → own#50: di truyền cùng", "own#24 → own#50: truyền cùng nhau",
+  "own#45 → own#50: truyền cùng nhau", "own#51 → own#50: truyền cùng nhau", "own#8 → de1#12: iron ii sulfate", "own#8 → de1#12: ii sulfate feso₄",
   "de2#25 → de1#20: 19", "own#23 → de1#21: thụ tinh", "own#24 → de1#21: thụ tinh", "own#8 → de2#17: lưu huỳnh", "de1#16 → de2#20: 80"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
