@@ -12,6 +12,10 @@
 // data/banks/6-khtn.js và dò lộ đáp án giữa các câu rút được cùng lúc (Rút ra N5; bộ dò theo tests/toan6-ck2.js): đáp án bằng số ở
 // vị trí kết quả của câu kia, cặp nối có cả hai vế ở câu kia, thứ tự của câu sắp xếp có ở câu kia; đáp án bằng chữ có ở câu kia thì
 // in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM.
+// Phiên BS6-khtn thêm 30 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở
+// THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 6); tính lại chiều
+// dài ban đầu của lò xo, khoảng cách vạch chia của cân lò xo tự làm, lực hấp dẫn trên Hoả tinh và vật đo được bằng lực kế có GHĐ cho
+// trước; dò lộ xét thêm mọi cặp câu cùng chủ đề (đề “Ôn chủ đề” rút chung cả chủ đề).
 // Chạy: node tests/khtn6-ck2.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -206,6 +210,35 @@ const CHECKS = [
   { id: DE2, has: "bao xi măng", right: (q) => { const [n, m] = so(q, /chở (\d+) bao xi măng, mỗi bao có khối lượng (\d+) kg/); return n * m * 10; } },
   { id: POOL, has: "Một quả trứng gà có khối lượng khoảng", right: (q) => { const [m] = so(q, /khoảng (\d+) g\. Mười quả/); return Math.round(10 * m / 1000 * 10 * 1e6) / 1e6; } },
   { id: POOL, has: "Một cần cẩu kéo thùng hàng", right: (q) => { const [F, N] = so(q, /bằng lực ([\d ]+) N\. .*1 cm ứng với (\d+) N/); return F / N; } },
+  // Phiên BS6-khtn: độ dãn tỉ lệ với khối lượng vật treo; chiều dài ban đầu = chiều dài khi treo vật thứ nhất − độ dãn do vật đó
+  { id: POOL, has: "Chiều dài ban đầu của lò xo (lúc chưa móc vật)", right: (q) => {
+    const [m1, l1, m2, l2] = so(q, /móc quả nặng (\d+) g thì nó dài ([\d,]+) cm, móc quả nặng (\d+) g thì nó dài ([\d,]+) cm/);
+    const moiG = (l2 - l1) / (m2 - m1), l0 = Math.round((l1 - moiG * m1) * 1e6) / 1e6;
+    assert.ok(q.x.includes(`${m2} − ${m1} = ${m2 - m1}`) && q.x.includes(`${l2} − ${l1} = ${l2 - l1}`) && q.x.includes(`${l1} − ${moiG * m1} = ${l0}`), "lời giải ghi các phép tính");
+    return l0;
+  } },
+  { id: POOL, has: "Hai vạch liền nhau cách nhau bao nhiêu xentimét", right: (q) => {
+    const [m, d] = so(q, /treo quả cân (\d+) g vào thì lò xo dãn ([\d,]+) cm/), buoc = so(q, /các vạch ứng với 0 g, (\d+) g, /)[0];
+    const kq = Math.round((d * buoc) / m * 1e6) / 1e6;
+    assert.ok(q.x.includes(`${vn(d)} : ${m / buoc} = ${vn(kq)}`), "lời giải ghi phép chia");
+    return kq;
+  } },
+  { id: POOL, has: "Một lực kế lò xo có giới hạn đo là", right: (q) => {
+    const ghd = so(q, /giới hạn đo là (\d+) N/)[0];
+    // khối lượng ghi trong từng lựa chọn (g hoặc kg); trọng lượng (N) gần bằng 10 lần khối lượng (kg)
+    const P = (o) => { const m = /([\d ,]+) (g|kg)$/.exec(o); assert.ok(m, "lựa chọn thiếu khối lượng: " + o); return 10 * val(m[1]) / (m[2] === "g" ? 1000 : 1); };
+    const duoc = q.o.filter((o) => P(o) <= ghd);
+    assert.equal(duoc.length, 1, "đúng một vật có trọng lượng không quá GHĐ");
+    q.o.forEach((o) => assert.ok(q.x.includes(`khoảng ${vn(P(o))} N`), "lời giải ghi trọng lượng của " + o));
+    return duoc[0];
+  } },
+  { id: POOL, has: "Một xe tự hành có khối lượng", right: (q) => {
+    const [g, m] = so(q, /cứ 1 kg khối lượng chịu lực hấp dẫn của Hoả tinh khoảng ([\d,]+) N\. Một xe tự hành có khối lượng (\d+) kg/);
+    assert.equal(g, 3.6, "số liệu Hoả tinh theo Bảng 43.1 của sách");
+    const kq = Math.round(m * g * 1e6) / 1e6;
+    assert.ok(q.x.includes(`${m} × ${vn(g)} = ${kq}`), "lời giải ghi phép nhân");
+    return kq;
+  } },
   { id: DE2, has: "Năng lượng 3,6 kJ", right: (q) => so(q, /Năng lượng ([\d,]+) kJ/)[0] * 1000 },
   { id: DE1, has: "Một chiếc máy khoan được cung cấp", right: (q) => {
     const [E, u] = so(q, /cung cấp (\d+) J năng lượng điện thì có (\d+) J chuyển hoá thành động năng/);
@@ -260,7 +293,8 @@ const pool = bank(POOL);
 assert.ok(pool && bank(DE1) && bank(DE2), "thiếu đề");
 assert.equal(bank(DE1).questions.length, 25); assert.equal(bank(DE2).questions.length, 25);
 const kho = pool.questions, mine = kho.filter((q) => q.src === POOL);
-assert.equal(mine.length, 25, "25 câu riêng");
+assert.equal(mine.length, 25 + 30, "25 câu riêng cũ và 30 câu riêng Phiên BS6-khtn thêm");
+const cu = mine.slice(0, 25), moi = mine.slice(25);
 let n = 0;
 const checked = new Set();
 CHECKS.forEach((c) => {
@@ -291,8 +325,22 @@ assert.deepEqual(Object.keys(M), CHU_DE, "12 chủ đề theo thứ tự bài tr
 // phần ôn dùng đúng chữ chủ đề của kho giữa kì II
 const gk2 = new Set(bank("khtn6-gk2-ngau-nhien").questions.map((q) => q.topic));
 ["Thực vật", "Động vật", "Đa dạng sinh học"].forEach((t) => assert.ok(gk2.has(t), "chủ đề ôn “" + t + "” có ở kho giữa kì II"));
-// hai đề cố định và 25 câu riêng đều chia đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
-[DE1, DE2, POOL].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => kho.filter((q) => q.src === id && q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+// hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
+const cauCua = (id) => (id === POOL ? cu : kho.filter((q) => q.src === id));
+[DE1, DE2, POOL].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+// câu riêng Phiên BS6-khtn thêm (sau 25 câu riêng cũ), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = {
+  "Lực và biểu diễn lực|2": 1, "Biến dạng của lò xo|1": 2, "Biến dạng của lò xo|3": 2, "Trọng lượng, lực hấp dẫn|2": 2, "Trọng lượng, lực hấp dẫn|3": 2,
+  "Lực ma sát, lực cản của nước|1": 2, "Lực ma sát, lực cản của nước|2": 2, "Năng lượng và các dạng năng lượng|1": 2, "Năng lượng và các dạng năng lượng|2": 2,
+  "Chuyển hoá năng lượng, năng lượng hao phí|2": 1, "Năng lượng tái tạo, tiết kiệm năng lượng|1": 2, "Năng lượng tái tạo, tiết kiệm năng lượng|2": 2,
+  "Mặt Trời, Mặt Trăng|1": 2, "Mặt Trời, Mặt Trăng|3": 2, "Hệ Mặt Trời, Ngân Hà|1": 2, "Hệ Mặt Trời, Ngân Hà|2": 2
+};
+{ const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 6 (đề “Ôn chủ đề”; câu trùng tính một lần)
+CHU_DE.forEach((t) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "6-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không có trong ma trận: ${q.q.slice(0, 50)}`));
 // dạng câu theo khung Công văn 7991: mỗi đề cố định có ít nhất 3 câu đúng/sai 4 ý, 3 câu trả lời bằng số; không có tự luận
 [DE1, DE2].forEach((id) => {
@@ -322,15 +370,15 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
 const deBai = BANKS.filter((b) => b.file === "6-khtn.js").flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), k: goc(q.q) })));
 deBai.filter((d) => /^khtn6-ck2-/.test(d.at)).forEach((d) => { const cung = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung, [d.at], "đề bài trùng: " + cung.join(", ")); });
 
-/* ---------- dò lộ đáp án (Rút ra N5; bộ dò theo tests/toan6-ck2.js) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức), hoặc
-   cùng một ô rút từ 2 câu (kho này không có ô nào rút 2 câu). Đáp án là số (từ hai chữ số, hoặc số thập phân) chỉ tìm ở vị trí kết quả
+/* ---------- dò lộ đáp án (Rút ra N5; bộ dò theo tests/toan6-ck2.js) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức), cùng một
+   ô rút từ 2 câu (kho này không có ô nào rút 2 câu), hoặc cùng chủ đề (đề “Ôn chủ đề” rút chung mọi câu của chủ đề; Phiên BS6-khtn). Đáp án là số (từ hai chữ số, hoặc số thập phân) chỉ tìm ở vị trí kết quả
    của câu kia (ngay sau “=”, “là”, “bằng”, “được”); cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có đủ các ô theo đúng thứ tự.
    Đáp án bằng chữ có ở câu kia thì chỉ in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. ---------- */
 const ten = new Map();
 [POOL, DE1, DE2].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, (id === POOL ? "own" : id.slice(-3)) + "#" + (i + 1))));
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).map(String);
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
-const cungLuc = (p, q) => p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2;
+const cungLuc = (p, q) => p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2 || p.topic === q.topic;
 // t có cụm s đứng thành từ riêng (“mũi tên c” không khớp “mũi tên chỉ”)
 const coCum = (t, s) => { for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) if (!/[\p{L}\p{N}]/u.test(t[i - 1] || " ") && !/[\p{L}\p{N}]/u.test(t[i + s.length] || " ")) return true; return false; };
 const theoThuTu = (s, o) => { let i = 0; return o.every((x) => { const j = s.toLowerCase().indexOf(x.toLowerCase(), i); if (j < 0) return false; i = j + x.length; return true; }); };
@@ -354,7 +402,11 @@ const { lo, chuLo } = doLo(kho);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
 // đã xem (Phiên N21): “khoảng cách” là chữ trong đề của câu về khoảng cách từ các hành tinh đến Mặt Trời (đo bằng AU); câu đó không
 // nói năm ánh sáng đo gì
-const DA_XEM = ["de1#20 → own#19: Khoảng cách"];
+// đã xem (Phiên BS6-khtn, cặp cùng chủ đề của đề “Ôn chủ đề”): “Năng lượng địa nhiệt”, “Năng lượng nước”, “Năng lượng sinh khối” chỉ là
+// lựa chọn sai của câu kia; lời giải de2#19 (Ngân Hà xoắn ốc) nêu hệ Mặt Trời nằm trong Ngân Hà, lời giải de1#8 (ma sát trượt) gọi tên lực
+// ma sát nghỉ của quyển sách trên bàn nghiêng: hai đề cố định cũ, phiên bổ sung câu không sửa đề cố định (ghi ở Pull Request)
+const DA_XEM = ["de2#15 → own#15: Năng lượng địa nhiệt", "de1#20 → own#19: Khoảng cách", "de2#15 → own#44: Năng lượng nước",
+  "de2#19 → de1#19: Hệ Mặt Trời nằm bên trong Ngân Hà", "de1#8 → de2#8: Lực ma sát nghỉ", "own#15 → de2#15: Năng lượng sinh khối"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 30 (N)”, “là 16,5 cm”, đủ thứ tự hành tinh, cả hai vế một cặp nối
