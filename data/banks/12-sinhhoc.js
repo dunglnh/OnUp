@@ -186,8 +186,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Phạm vi theo ma trận giữa kì II tra được (nguồn ghi ở Pull Request của phiên): Chương 5 Bằng chứng và các học thuyết tiến hoá
      (Bài 19–22) và Chương 6 Môi trường và sinh thái học quần thể (Bài 23–24; Bài 25 là bài thực hành nên không ra chủ đề riêng).
      Hai đề cố định 25 câu (16 câu Chương 5, 9 câu Chương 6), chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 6 chủ đề theo tên
-     bài của sách (ma trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "sinhhoc12-gk2-ngau-nhien" (không có câu riêng nên
-     không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút. Dạng câu theo khung Công văn 7991: nhiều
+     bài của sách (ma trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "sinhhoc12-gk2-ngau-nhien" (cùng 2 câu riêng ở
+     cuối file: Phiên BS12 thêm để chủ đề «Các bằng chứng tiến hoá» có 10 câu cho đề “Ôn chủ đề”), nên ô (chủ đề, mức) nào cũng có từ
+     gấp đôi số câu ô đó rút. Dạng câu theo khung Công văn 7991: nhiều
      lựa chọn, đúng/sai 4 ý (mỗi đề bốn câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (Đề 1 ba câu, Đề 2 bốn câu; tỉ lệ viết phân số
      hoặc số thập phân), mỗi đề 1 câu tự luận tự chấm ở hai ô Vận dụng khác nhau (Sinh thái học quần thể; Môi trường và các nhân tố
      sinh thái). Ba hình tự vẽ: giới hạn sinh thái về nhiệt độ, hai đường cong tăng trưởng (chữ J, chữ S), tháp tuổi của ba quần thể.
@@ -383,8 +384,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Chương 7 Sinh thái học quần xã (Bài 26, 28–31), Chương 8 Sinh thái học phục hồi, bảo tồn và phát triển bền vững (Bài 33–34), trọng
      tâm Chương 7–8; Bài 25, 27, 32 là bài thực hành, Bài 35 là bài dự án nên không ra chủ đề riêng. Hai đề cố định 25 câu (5 câu ôn
      Chương 6, 16 câu Chương 7, 4 câu Chương 8), chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 9 chủ đề theo tên bài của sách (ma
-     trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "sinhhoc12-ck2-ngau-nhien" (không có câu riêng nên không ghi vào file
-     này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý
+     trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "sinhhoc12-ck2-ngau-nhien" (cùng 5 câu riêng ở cuối file: Phiên BS12
+     thêm để Hệ sinh thái, Diễn thế sinh thái, Sinh thái học phục hồi và bảo tồn đa dạng sinh vật có 10 câu cho đề “Ôn chủ đề”), nên ô
+     (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý
      (Đề 1 bốn câu, Đề 2 ba câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi đề 3 câu), mỗi đề 1 câu tự luận tự chấm ở hai ô Vận dụng
      khác nhau (Quần xã sinh vật; Sinh quyển, khu sinh học và chu trình sinh – địa – hoá). Ba hình tự vẽ: lưới thức ăn, một phần chu trình
      nitrogen, tháp năng lượng. Thuật ngữ theo sách (sinh vật đẳng nhiệt, biến nhiệt, khoảng ức chế, loài chủ chốt, loài ưu thế, phì dưỡng
@@ -1273,6 +1275,37 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Sau khi thả, hồ có 360 + 240 = 600 con; mật độ là 600 : 3 = 200 con/ha.", lv: 2, pt: 0.25 },
       { part: "Phần III. Trả lời ngắn", topic: "Trao đổi vật chất và chuyển hoá năng lượng trong hệ sinh thái", type: "num", q: "Ở một vùng thảo nguyên, mỗi năm cỏ tích luỹ được 1 000 000 kcal. Đàn dê chỉ ăn được 40% lượng cỏ này và tích luỹ vào cơ thể 10% năng lượng đã ăn. Bầy sói săn dê tích luỹ được 15% năng lượng tích luỹ ở đàn dê. Năng lượng tích luỹ ở bầy sói mỗi năm là bao nhiêu kcal?", ans: 6000, unit: "kcal",
         x: "Năng lượng dê ăn vào: 1 000 000 × 40% = 400 000 kcal; dê tích luỹ: 400 000 × 10% = 40 000 kcal; sói tích luỹ: 40 000 × 15% = 6 000 kcal.", lv: 3, pt: 0.25 }
+    ]
+  },
+  "sinhhoc12-gk2-ngau-nhien": {
+    note: "Sách Kết nối tri thức, Sinh học 12. Giữa học kì II (Chương 5 Bài 19–22, Chương 6 Bài 23–25): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường học khác phạm vi thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    questions: [
+      { topic: "Các bằng chứng tiến hoá", type: "mc", q: "Chuột nhắt có cổ rất ngắn, lạc đà có cổ dài, nhưng cả hai đều có 7 đốt sống cổ như phần lớn động vật có vú. Vì sao lại có sự giống nhau này?",
+        o: ["Cả hai cùng thừa hưởng đặc điểm ấy từ những loài thú cổ xưa", "Cổ dài hay ngắn đều cần đúng 7 đốt thì mới cử động được", "Lạc đà và chuột nhắt luôn sống trong cùng một môi trường", "Mỗi loài tự tạo ra đúng 7 đốt sống cổ để thích nghi với nơi sống"],
+        x: "Số đốt sống cổ giống nhau dù độ dài cổ rất khác cho thấy đặc điểm này không do nơi sống hay cách sống quyết định, mà được truyền lại từ những loài thú cổ xưa qua rất nhiều thế hệ: đây là một cấu trúc tương đồng. Lạc đà sống ở vùng khô hạn, chuột nhắt sống quanh nhà, môi trường rất khác nhau.", lv: 2 },
+      { topic: "Các bằng chứng tiến hoá", type: "mc", q: "Hầu hết các loài thú tự tổng hợp được vitamin C nhờ một gene mã hoá enzyme xúc tác bước cuối của quá trình này. Ở người, đoạn DNA ứng với gene ấy vẫn còn trong hệ gene nhưng mang nhiều đột biến nên không tạo ra được enzyme. Từ hiện tượng này, có thể suy ra điều gì?",
+        o: ["Tổ tiên của người từng có gene này hoạt động như các loài thú ấy", "Gene ấy chỉ mới xuất hiện ở người nên chưa kịp tạo ra được enzyme", "Người vẫn tự tổng hợp được vitamin C mỗi khi cơ thể bị thiếu", "Người không có quan hệ họ hàng với các loài thú ấy"],
+        x: "Gene đã mất chức năng nhưng vẫn còn trong hệ gene người cho thấy tổ tiên của người từng có gene này hoạt động; về sau gene bị đột biến nhưng vẫn được truyền lại qua các thế hệ. Đây là một bằng chứng phân tử cho thấy người và các loài thú có cùng nguồn gốc. Người không tự tổng hợp được vitamin C nên phải lấy vitamin C từ thức ăn.", lv: 3 }
+    ]
+  },
+  "sinhhoc12-ck2-ngau-nhien": {
+    note: "Sách Kết nối tri thức, Sinh học 12. Cuối năm học (Chương 6–8, Bài 23–35, trọng tâm Chương 7–8): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường kiểm tra cả Phần năm Tiến hoá thì ôn thêm các đề giữa kì II. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    questions: [
+      { topic: "Hệ sinh thái", type: "mc", q: "Các thành phần không sống của một hệ sinh thái được chia thành ba nhóm: khí hậu, chất vô cơ, chất hữu cơ. Yếu tố nào sau đây thuộc nhóm khí hậu?",
+        o: ["Lượng mưa hằng năm", "Muối khoáng tan trong nước", "Xác sinh vật, lá cây rụng", "Khí carbon dioxide (CO₂)"],
+        x: "Lượng mưa, ánh sáng, gió là các yếu tố khí hậu. Muối khoáng, CO₂ thuộc nhóm chất vô cơ; xác sinh vật, lá rụng thuộc nhóm chất hữu cơ.", lv: 1 },
+      { topic: "Hệ sinh thái", type: "mc", q: "Dựa vào môi trường, các hệ sinh thái tự nhiên được chia thành hai nhóm nào?",
+        o: ["Hệ sinh thái trên cạn và hệ sinh thái dưới nước", "Hệ sinh thái nước ngọt và hệ sinh thái nước mặn", "Hệ sinh thái nhiệt đới và hệ sinh thái ôn đới", "Hệ sinh thái đồng bằng và hệ sinh thái miền núi"],
+        x: "Hệ sinh thái tự nhiên gồm hệ sinh thái trên cạn (rừng, đồng cỏ…) và hệ sinh thái dưới nước (hồ, sông, biển…). Nước ngọt, nước mặn chỉ là cách chia nhỏ trong nhóm dưới nước.", lv: 1 },
+      { topic: "Hệ sinh thái", type: "mc", q: "Lá cây từ khu rừng ven bờ rụng xuống dòng suối và trở thành thức ăn cho nhiều loài động vật trong suối; một số loài chim bắt cá ở suối rồi bay về rừng làm tổ. Ví dụ này cho thấy đặc điểm nào của hệ sinh thái?",
+        o: ["Là hệ thống mở, luôn có liên hệ với những hệ khác ở xung quanh", "Là hệ thống khép kín, tách biệt với những hệ xung quanh", "Chỉ gồm các loài sinh vật, hoàn toàn không có thành phần không sống", "Mọi sinh vật sống trong suối đều tự tổng hợp chất hữu cơ"],
+        x: "Vật chất và năng lượng đi từ rừng vào suối (lá rụng) và từ suối ra rừng (cá do chim mang về): hệ sinh thái là một hệ thống mở, luôn trao đổi chất và năng lượng với các hệ xung quanh.", lv: 2 },
+      { topic: "Diễn thế sinh thái", type: "mc", q: "Trước khi cho phép san một quả đồi để xây khu công nghiệp, cơ quan quản lí yêu cầu đánh giá các quần xã sinh vật ở đồi và vùng lân cận sẽ biến đổi ra sao trong nhiều năm tới. Việc đánh giá này vận dụng hiểu biết về diễn thế nhằm mục đích chủ yếu nào?",
+        o: ["Dự đoán biến đổi bất lợi để có biện pháp hạn chế trước", "Làm cho các quần xã trên đồi ngừng biến đổi theo thời gian", "Đưa thêm nhiều loài ngoại lai vào vùng lân cận", "Xác định số cá thể chính xác của từng loài trên quả đồi"],
+        x: "Hiểu quy luật diễn thế giúp dự đoán các quần xã sẽ biến đổi thế nào khi môi trường bị tác động, từ đó chọn cách xây dựng, khai thác, xử lí chất thải phù hợp để hạn chế hậu quả xấu. Không thể làm quần xã ngừng biến đổi; đưa loài ngoại lai vào có thể làm hại các loài bản địa.", lv: 2 },
+      { topic: "Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", type: "mc", q: "Một bãi thải sau khai thác mỏ có đất khô cằn, nghèo đạm, cây cối khó mọc. Để cây cối sớm mọc lại, phủ xanh khu đất, biện pháp nào phù hợp nhất?",
+        o: ["Trồng trước các cây chịu đất xấu, cải tạo được đất như cây họ Đậu", "Rải thật nhiều phân hoá học một lần rồi để khu đất tự hồi phục", "Trồng dày một loài cây ngoại lai mọc rất nhanh, lấn át mọi loài khác", "Rào kín khu đất, không trồng gì, chờ rừng tự mọc trở lại"],
+        x: "Cây họ Đậu sống được trên đất nghèo, có vi khuẩn cố định đạm ở rễ nên làm đất giàu đạm dần; bổ sung những sinh vật cần cho hệ như vậy (gia tăng sinh học) là một cách phục hồi sinh thái. Bón quá nhiều phân hoá học làm đất thoái hoá; loài ngoại lai lấn át có thể gây hại; để mặc thì đất quá cằn, cây rất khó tự mọc.", lv: 3 }
     ]
   }
 });

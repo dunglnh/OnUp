@@ -1,5 +1,6 @@
 // Kiểm tra ngân hàng Tin học 12 và Công nghệ 12 cuối năm của Phiên N12-ck2-tin-congnghe (data/banks/12-tin.js, data/banks/12-congnghe.js:
-// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/tin-congnghe12-gk2.js (bộ đọc HTML,
+// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó; Phiên BS12 thêm câu riêng cho các chủ đề ít câu, đúng ô ở THEM,
+// kiểm tra với id "cnr"), theo mẫu tests/tin-congnghe12-gk2.js (bộ đọc HTML,
 // CSS, khung mã, bộ áp mẫu định dạng) và tests/vatli-hoahoc12-ck2.js (câu ôn, so với kho giữa kì II, cuối kì I cùng môn). Số đề, số câu lấy
 // từ danh mục. Câu có phép tính, có hình, có đoạn mã, câu sắp xếp, câu tự luận nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong
 // kho, đúng đề ghi ở id); đáp án tính bằng code (so với ans, o[0], thứ tự của câu sắp xếp, hoặc các ý tính được của câu đúng/sai 4 ý; câu
@@ -91,7 +92,13 @@ MON.forEach((m) => {
   assert.equal(m.file, "12-" + m.ma + ".js", "file câu hỏi theo mã môn");
   assert.equal(m.DE.length, 2, m.ma + ": đề ngẫu nhiên lấy câu của hai đề cố định");
   assert.deepEqual(BANKS.filter((b) => b.id.startsWith(m.ma + "12-ck2-")).map((b) => b.id).sort(), [...m.DE, pool.id].sort(), m.ma + ": kho gồm hai đề cố định và đề ngẫu nhiên");
-  assert.equal(m.kho.filter((q) => q.src === pool.id).length, 0, m.ma + ": đề ngẫu nhiên không có câu riêng");
+  // câu riêng: chỉ Phiên BS12 thêm, để chủ đề ít câu đủ 10 câu cho đề “Ôn chủ đề”; ô (chủ đề|mức) → số câu
+  m.THEM = m.ma === "congnghe" ? { "Bo mạch lập trình vi điều khiển|3": 1 } : {};
+  m.rieng = m.kho.filter((q) => q.src === pool.id);
+  { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
+  Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+  m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
+  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, /.test(pool.note) && /mỗi lần rút 25 câu theo ma trận như hai đề cố định/.test(pool.note) && /Sở GD&ĐT ra đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.subject === m.ten && pool.grade === 12 && pool.minutes === 45 && pool.title === m.ten + " 12 · Cuối năm · Đề ngẫu nhiên", pool.id + ": môn, khối, số phút, tên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -101,7 +108,7 @@ MON.forEach((m) => {
     assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
     m.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, m.ki + (k + 1) + "#" + (i + 1)));
   });
-  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)), m.ma + ": kho = câu của hai đề cố định");
+  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)) + m.rieng.length, m.ma + ": kho = câu của hai đề cố định + câu riêng");
   // kho giữa kì II (câu cùng chủ đề) và cuối kì I cùng môn (để so: đề bài không gần trùng)
   ["gk2", "ck1"].forEach((k) => {
     const p = BANKS.find((b) => b.pool && b.id === m.ma + "12-" + k + "-ngau-nhien");
@@ -784,7 +791,15 @@ const CHECKS = [
   // Bài 22: bộ đếm nhị phân 3 bit
   { id: "cn2", has: "Ghép ba Flip-Flop D thành bộ đếm nhị phân 3 bit", right: (q) => { assert.ok(/đếm từ 0 đến 7/.test(q.q)); return giaTri(demTien(3, so(q.q, "Sau # xung")[0])); } },
   // Bài 24: thời gian chạy theo tần số xung nhịp
-  { id: "cn2", has: "Một đoạn chương trình cần 300 xung nhịp", right: (q) => lam((so(q.q, "cần # xung nhịp")[0] / (so(q.q, "tần số # MHz")[0] * 1e6)) * 1e6, 6) }
+  { id: "cn2", has: "Một đoạn chương trình cần 300 xung nhịp", right: (q) => lam((so(q.q, "cần # xung nhịp")[0] / (so(q.q, "tần số # MHz")[0] * 1e6)) * 1e6, 6) },
+  // câu riêng của đề ngẫu nhiên (Phiên BS12): chạy thử đoạn lệnh nháy LED, tính thời gian sáng, tắt, chu kì
+  { id: "cnr", has: "digitalWrite(13, HIGH); delay(200)", right: (q) => {
+    const lenh = [...q.q.matchAll(/digitalWrite\(13, (HIGH|LOW)\); delay\((\d+)\);/g)];
+    assert.ok(lenh.length === 2 && /delay\(t\) cho chương trình chờ t mili giây/.test(q.q) && /sáng khi chân ở mức HIGH/.test(q.q), "đọc được đoạn lệnh và quy ước của đề");
+    const sang = sum(lenh.filter((x) => x[1] === "HIGH").map((x) => +x[2])) / 1000, tat = sum(lenh.filter((x) => x[1] === "LOW").map((x) => +x[2])) / 1000;
+    const vn1 = (x) => String(x).replace(".", ","), chuKi = sang + tat;
+    assert.equal(chuKi, 1, "đáp án viết cho chu kì 1 giây");
+    return "LED sáng " + vn1(sang) + " giây rồi tắt " + vn1(tat) + " giây, mỗi giây nháy một lần"; } }
 ];
 // lựa chọn sai của câu tìm mẫu viết đúng cú pháp, câu tìm mẫu cùng đường viền
 const SAI_CU_PHAP = new Set(["h3 {color = olive; text-align = right;}", "h3 {color: olive, text-align: right,}", ".the {border-color: 3px; border-style: dashed; border-width: green;}"]);
@@ -799,7 +814,7 @@ CHECKS.forEach((c) => {
   assert.equal(cau.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${cau.length}`);
   const q = cau[0], at = ten.get(q) + ": " + c.has;
   try {
-    assert.equal(q.src, m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
+    assert.equal(q.src, c.id.slice(2) === "r" ? m.pool.id : m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
     if (q.type === "essay") {
       assert.ok(c.essay, "tự luận cần kiểm tra thang chấm"); c.essay(q);
       assert.ok(q.rubric.every((r) => r.p > 0 && Number.isInteger(r.p * 4)) && sum(q.rubric.map((r) => r.p)) === 2, "thang chấm 2 điểm, mỗi ý chia hết cho 0,25");

@@ -1,5 +1,6 @@
 // Kiểm tra ngân hàng Sinh học 12 và GDKT&PL 12 giữa kì II của Phiên N12-gk2-sinhhoc-ktpl (data/banks/12-sinhhoc.js, data/banks/12-ktpl.js:
-// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/sinhhoc-ktpl12-ck1.js (phần chung),
+// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó; Phiên BS12 thêm câu riêng cho các chủ đề ít câu, đúng ô ở THEM,
+// kiểm tra với id "shr"), theo mẫu tests/sinhhoc-ktpl12-ck1.js (phần chung),
 // tests/vatli-hoahoc12-gk2.js (lời dặn của đề giữa kì, so với kho cuối kì I). Số đề, số câu lấy từ danh mục (không ghi cứng).
 // Câu có phép tính, có số liệu hay có hình nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id); số liệu đọc
 // từ chữ của đề, đáp án tính bằng code (so với ans, o[0] hoặc các ý tính được của câu đúng/sai 4 ý; câu tự luận so với thang chấm và đáp số).
@@ -75,7 +76,13 @@ MON.forEach((m) => {
   assert.equal(m.file, "12-" + m.ma + ".js", "file câu hỏi theo mã môn");
   assert.equal(m.DE.length, 2, m.ma + ": đề ngẫu nhiên lấy câu của hai đề cố định");
   assert.deepEqual(BANKS.filter((b) => b.id.startsWith(m.ma + "12-gk2-")).map((b) => b.id).sort(), [...m.DE, pool.id].sort(), m.ma + ": kho gồm hai đề cố định và đề ngẫu nhiên");
-  assert.equal(m.kho.filter((q) => q.src === pool.id).length, 0, m.ma + ": đề ngẫu nhiên không có câu riêng");
+  // câu riêng: chỉ Phiên BS12 thêm, để chủ đề ít câu đủ 10 câu cho đề “Ôn chủ đề”; ô (chủ đề|mức) → số câu
+  m.THEM = m.ma === "sinhhoc" ? { "Các bằng chứng tiến hoá|2": 1, "Các bằng chứng tiến hoá|3": 1 } : {};
+  m.rieng = m.kho.filter((q) => q.src === pool.id);
+  { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
+  Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+  m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
+  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, /.test(pool.note) && /mỗi lần rút 25 câu theo ma trận như hai đề cố định/.test(pool.note) && !/Sở GD&ĐT|đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.title === m.ten + " 12 · Giữa kì II · Đề ngẫu nhiên" && pool.grade === 12 && pool.subject === m.ten, m.ma + ": tên, khối, môn của đề ngẫu nhiên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -84,7 +91,7 @@ MON.forEach((m) => {
     assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
     m.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, m.ki + (k + 1) + "#" + (i + 1)));
   });
-  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)), m.ma + ": kho = câu của hai đề cố định");
+  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)) + m.rieng.length, m.ma + ": kho = câu của hai đề cố định + câu riêng");
   // kho cuối kì I cùng môn (để so: không có câu ôn, đề bài không gần trùng, đáp án không trùng)
   const ck1 = BANKS.find((b) => b.pool && b.id === m.ma + "12-ck1-ngau-nhien");
   assert.ok(ck1 && ck1.file === m.file, m.ma + ": có kho cuối kì I cùng file");
@@ -416,7 +423,16 @@ const CHECKS = [
     coX(q, "chưa đủ " + LUAT.conNho + " tháng tuổi"); return nho[0]; } },
   { id: "kt2", has: "Bạn Lục 13 tuổi, đang học lớp 7", right: (q) => {
     const [tuoi, lop] = so(q.q, "Bạn Lục # tuổi, đang học lớp #"); assert.ok(tuoi - lop === LUAT.vaoLop1 && lop <= LUAT.lopCuoiTHCS, "đúng tuổi của lớp, còn ở cấp trung học cơ sở");
-    coX(q, "Bắt Lục " + tuoi + " tuổi nghỉ học"); return "Bố mẹ Lục vi phạm vì không để con trong độ tuổi quy định được đi học"; } }
+    coX(q, "Bắt Lục " + tuoi + " tuổi nghỉ học"); return "Bố mẹ Lục vi phạm vì không để con trong độ tuổi quy định được đi học"; } },
+  // câu riêng của đề ngẫu nhiên (Phiên BS12)
+  { id: "shr", has: "Chuột nhắt có cổ rất ngắn, lạc đà có cổ dài", right: (q) => {
+    // cấu trúc tương đồng: cùng số đốt sống cổ dù độ dài cổ khác xa → thừa hưởng từ tổ tiên; lựa chọn sai: chức năng, môi trường, tự tạo ra
+    assert.ok(/cả hai đều có 7 đốt sống cổ/.test(q.q), "đề cho cùng số đốt sống cổ");
+    const d = q.o.filter((o) => /thừa hưởng/.test(o) && /cổ xưa/.test(o)); assert.equal(d.length, 1); return d[0]; } },
+  { id: "shr", has: "tự tổng hợp được vitamin C nhờ một gene", right: (q) => {
+    // gene còn dấu vết nhưng mất chức năng (như gene hemoglobin của cá băng, tr. 100) → tổ tiên từng có gene hoạt động
+    assert.ok(/vẫn còn trong hệ gene nhưng mang nhiều đột biến/.test(q.q));
+    const d = q.o.filter((o) => /^Tổ tiên của người từng có gene này hoạt động/.test(o)); assert.equal(d.length, 1); return d[0]; } }
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -427,7 +443,7 @@ CHECKS.forEach((c) => {
   assert.equal(cau.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${cau.length}`);
   const q = cau[0], at = ten.get(q) + ": " + c.has;
   try {
-    assert.equal(q.src, m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
+    assert.equal(q.src, c.id.slice(2) === "r" ? m.pool.id : m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
     if (q.type === "essay") {
       assert.ok(c.essay, "tự luận cần kiểm tra thang chấm"); c.essay(q);
       assert.ok(q.rubric.every((r) => r.p > 0 && Number.isInteger(r.p * 4)) && sum(q.rubric.map((r) => r.p)) === 2, "thang chấm 2 điểm, mỗi ý chia hết cho 0,25");

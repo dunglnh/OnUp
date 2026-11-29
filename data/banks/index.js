@@ -1681,7 +1681,8 @@ window.ONTAP_SEED_BANKS = [
   /* Sinh học 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 12, Bài 19–24: Chương 5 Bằng chứng và các học thuyết tiến hoá,
      Chương 6 Môi trường và sinh thái học quần thể; Phiên N12-gk2-sinhhoc-ktpl). Phạm vi theo ma trận giữa kì II tra được; lời dặn của
      đề nhắc phụ huynh đối chiếu đề cương của trường. Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu
-     của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên Bài 19–24 (Bài 25 là
+     của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để chủ đề «Các bằng chứng tiến hoá» có 10 câu cho đề “Ôn chủ đề”).
+     Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên Bài 19–24 (Bài 25 là
      bài thực hành nên không ra chủ đề riêng): Chương 5 16 câu, Chương 6 9 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức)
      nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Môi trường và các nhân tố sinh thái; Sinh thái
      học quần thể): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -2006,8 +2007,9 @@ window.ONTAP_SEED_BANKS = [
 
   /* Sinh học 12 · Kiểm tra cuối năm học (Kết nối tri thức, Sinh học 12, Phần sáu Sinh thái học và môi trường, Bài 23–35; Phiên
      N12-ck2-sinhhoc-ktpl). Phạm vi theo ma trận cuối kì II tra được, trọng tâm Chương 7–8; lời dặn của đề nhắc trường kiểm tra cả Tiến
-     hoá (Bài 19–22) ôn thêm các đề giữa kì II. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không
-     có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề theo tên bài (Bài 25, 27, 32 thực hành, Bài 35 dự án
+     hoá (Bài 19–22) ôn thêm các đề giữa kì II. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định + 5
+     câu riêng trong file (Phiên BS12 thêm để Hệ sinh thái, Diễn thế sinh thái, Sinh thái học phục hồi và bảo tồn đa dạng sinh vật có
+     10 câu cho đề “Ôn chủ đề”). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề theo tên bài (Bài 25, 27, 32 thực hành, Bài 35 dự án
      không ra chủ đề riêng): ôn Bài 23–24 5 câu (chữ chủ đề như kho giữa kì II), Chương 7 16 câu, Chương 8 4 câu. Hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Quần xã sinh
      vật; Sinh quyển, khu sinh học và chu trình sinh – địa – hoá): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -2092,7 +2094,8 @@ window.ONTAP_SEED_BANKS = [
      Chương V–IX: Bài 13–16, 18–19, 21–22, 24–25, trọng tâm Chương VIII–IX; bài thực hành Bài 17, 20, 23, 26 không ra chủ đề riêng; Phiên
      N12-ck2-tin-congnghe). Phạm vi mặc định của PO (chưa xem được nguồn); lời dặn của đề nhắc trường chỉ kiểm tra Chương VIII–IX bỏ qua
      câu ôn, trường học sách Lâm nghiệp – Thuỷ sản đối chiếu đề cương. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu
-     của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài: ôn Chương V–VII
+     của 2 đề cố định + 1 câu riêng trong file (Phiên BS12 thêm để chủ đề «Bo mạch lập trình vi điều khiển» có 10 câu cho đề “Ôn chủ
+     đề”). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài: ôn Chương V–VII
      9 câu (chữ chủ đề như kho giữa kì II), Chương VIII–IX 16 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp
      đôi số câu ô đó rút. Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "congnghe12-ck2-de1", title: "Công nghệ 12 · Cuối năm · Đề 1", grade: 12, subject: "Công nghệ", minutes: 45, n: 25, file: "12-congnghe.js" },
@@ -2811,7 +2814,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Khuếch đại thuật toán", 12, "gk2 ck2 tn"], ["Lớp 10 · Đại cương về công nghệ", 4, "tn"], ["Lớp 10 · Vẽ kĩ thuật", 5, "tn"],
     ["Lớp 11 · Vật liệu cơ khí", 2, "tn"], ["Lớp 11 · Động cơ đốt trong", 4, "tn"], ["Khái quát về vi điều khiển", 11, "ck2 tn"],
     ["Lớp 10 · Thiết kế kĩ thuật", 3, "tn"], ["Lớp 11 · Các phương pháp gia công cơ khí", 1, "tn"],
-    ["Bo mạch lập trình vi điều khiển", 9, "ck2 tn"], ["Một số mạch xử lí tín hiệu trong điện tử số", 10, "ck2 tn"],
+    ["Bo mạch lập trình vi điều khiển", 10, "ck2 tn"], ["Một số mạch xử lí tín hiệu trong điện tử số", 10, "ck2 tn"],
     ["Tín hiệu số và các cổng logic cơ bản", 12, "ck2 tn"], ["Lớp 11 · Giới thiệu chung về cơ khí chế tạo", 1, "tn"],
     ["Lớp 11 · Ô tô", 1, "tn"], ["Lớp 11 · Sản xuất cơ khí", 2, "tn"], ["Lớp 11 · Giới thiệu chung về cơ khí động lực", 1, "tn"],
     ["Lớp 10 · Giới thiệu chung về trồng trọt", 1, "tn"], ["Lớp 10 · Phân bón", 1, "tn"],
@@ -2929,14 +2932,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Liên kết gene và hoán vị gene", 13, "ck1 tn"], ["Đột biến nhiễm sắc thể", 16, "ck1 tn"],
     ["Di truyền học người và di truyền y học", 16, "ck1 tn"], ["Di truyền gene ngoài nhân", 6, "ck1 tn"],
     ["Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống", 7, "ck1 tn"], ["Di truyền học quần thể", 17, "ck1 tn"],
-    ["Các bằng chứng tiến hoá", 8, "gk2 tn"], ["Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài", 10, "gk2 tn"],
+    ["Các bằng chứng tiến hoá", 10, "gk2 tn"], ["Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài", 10, "gk2 tn"],
     ["Học thuyết tiến hoá tổng hợp hiện đại", 16, "gk2 tn"], ["Tiến hoá lớn và quá trình phát sinh chủng loại", 14, "gk2 tn"],
     ["Môi trường và các nhân tố sinh thái", 19, "gk2 ck2 tn"], ["Sinh thái học quần thể", 26, "gk2 ck2 tn"], ["Quần xã sinh vật", 16, "ck2 tn"],
-    ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 9, "ck2 tn"], ["Lớp 11 · Cảm ứng ở sinh vật", 6, "tn"],
+    ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 10, "ck2 tn"], ["Lớp 11 · Cảm ứng ở sinh vật", 6, "tn"],
     ["Lớp 11 · Sinh sản ở sinh vật", 5, "tn"], ["Lớp 11 · Trao đổi chất và chuyển hoá năng lượng ở sinh vật", 8, "tn"],
     ["Trao đổi vật chất và chuyển hoá năng lượng trong hệ sinh thái", 17, "ck2 tn"],
     ["Sinh quyển, khu sinh học và chu trình sinh – địa – hoá", 10, "ck2 tn"], ["Phát triển bền vững", 10, "ck2 tn"],
-    ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 5, "tn"], ["Hệ sinh thái", 7, "ck2 tn"], ["Diễn thế sinh thái", 9, "ck2 tn"]
+    ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 5, "tn"], ["Hệ sinh thái", 10, "ck2 tn"], ["Diễn thế sinh thái", 10, "ck2 tn"]
   ],
   "12-ta.js": [
     ["Pronunciation", 18, "ck1 gk2 ck2"], ["Unit 1 · Life Stories We Admire", 9, "ck1"], ["Unit 2 · A Multicultural World", 9, "ck1"],
