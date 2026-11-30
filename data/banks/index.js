@@ -991,9 +991,10 @@ window.ONTAP_SEED_BANKS = [
   /* KHTN 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk2-khtn). Khối 9 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi theo phân phối chương trình dạy song song ba phân môn, tiếp sau kho cuối kì I (nguồn ghi ở Pull Request của
      phiên): Vật lí Bài 11–13 (Chương III Điện) 7 câu, Hoá học Bài 18–21 (Chương VI) 11 câu, Sinh học Bài 42–46 (Chương XII) 7 câu;
-     số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
-     độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 12 chủ đề theo tên bài của sách, ô nào cũng rút nhiều nhất 1 câu. Hai đề
-     cố định và 25 câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu tự luận. */
+     số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 53 câu riêng trong file (Phiên BS9-khtn thêm 28 câu để mỗi chủ đề có 10
+     câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
+     câu trên 12 chủ đề theo tên bài của sách, ô nào cũng rút nhiều nhất 1 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma
+     trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn9-gk2-de1", title: "KHTN 9 · Giữa kì II · Đề 1", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-gk2-de2", title: "KHTN 9 · Giữa kì II · Đề 2", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-gk2-ngau-nhien", title: "KHTN 9 · Giữa kì II · Đề ngẫu nhiên", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js",
@@ -1007,10 +1008,11 @@ window.ONTAP_SEED_BANKS = [
      gia đình. Phạm vi cả học kì II theo phân phối chương trình dạy song song ba phân môn, trọng tâm phần sau giữa kì II (nguồn ghi ở
      Pull Request của phiên): Vật lí Bài 11–17 (trọng tâm Bài 14–17) 8 câu, Hoá học Bài 18–21 và Bài 33–35 (trọng tâm Bài 33–35) 10
      câu, Sinh học Bài 42–51 (trọng tâm Bài 47–51) 7 câu; số câu mỗi phân môn theo số tiết (Hoá học 2 tiết mỗi tuần, Vật lí, Sinh học
-     mỗi môn 1 tiết). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     mỗi môn 1 tiết). Kho câu = 91 câu riêng trong file (Phiên BS9-khtn thêm 66 câu để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn
+     chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7 câu trên 18 chủ đề theo tên bài của sách: 19 câu của 12 bài phần sau giữa kì II và 6 câu ôn (Bài 13, 19, 20, 21,
      43, 46; chữ chủ đề như kho giữa kì II); chủ đề Bài 33, 35 rút gọn tên bài. Ô nào cũng rút nhiều nhất 1 câu; hai đề cố định và 25
-     câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu tự luận. */
+     câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn9-ck2-de1", title: "KHTN 9 · Cuối năm · Đề 1", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck2-de2", title: "KHTN 9 · Cuối năm · Đề 2", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck2-ngau-nhien", title: "KHTN 9 · Cuối năm · Đề ngẫu nhiên", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js",
@@ -2729,18 +2731,18 @@ window.ONTAP_SEED_TOPICS = {
     ["Lăng kính", 3, "ck1"], ["Thấu kính", 3, "ck1"], ["Kính lúp. Bài tập thấu kính", 3, "ck1"], ["Ethylic alcohol", 3, "ck1"],
     ["Acetic acid", 3, "ck1"], ["Lipid", 3, "ck1"], ["Carbohydrate", 3, "ck1"], ["Protein", 3, "ck1"], ["Polymer", 3, "ck1"],
     ["Tái bản DNA và phiên mã tạo RNA", 3, "ck1"], ["Dịch mã và mối quan hệ từ gene đến tính trạng", 3, "ck1"], ["Đột biến gene", 3, "ck1"],
-    ["Điện trở. Định luật Ohm", 9, "gk2"], ["Đoạn mạch nối tiếp, song song", 6, "gk2"],
-    ["Năng lượng của dòng điện và công suất điện", 9, "gk2 ck2"], ["Tính chất chung của kim loại", 9, "gk2"],
+    ["Điện trở. Định luật Ohm", 10, "gk2"], ["Đoạn mạch nối tiếp, song song", 10, "gk2"],
+    ["Năng lượng của dòng điện và công suất điện", 10, "gk2 ck2"], ["Tính chất chung của kim loại", 10, "gk2"],
     ["Dãy hoạt động hoá học", 12, "gk2 ck2"], ["Tách kim loại và việc sử dụng hợp kim", 12, "gk2 ck2"],
-    ["Sự khác nhau cơ bản giữa phi kim và kim loại", 9, "gk2 ck2"], ["Nhiễm sắc thể và bộ nhiễm sắc thể", 6, "gk2"],
-    ["Nguyên phân và giảm phân", 9, "gk2 ck2"], ["Nhiễm sắc thể giới tính và cơ chế xác định giới tính", 3, "gk2"],
-    ["Di truyền liên kết", 3, "gk2"], ["Đột biến nhiễm sắc thể", 6, "gk2 ck2"],
-    ["Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều", 9, "ck2"], ["Tác dụng của dòng điện xoay chiều", 3, "ck2"],
-    ["Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch", 3, "ck2"], ["Một số dạng năng lượng tái tạo", 6, "ck2"],
-    ["Hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất", 6, "ck2"], ["Khai thác đá vôi. Công nghiệp silicate", 9, "ck2"],
-    ["Nhiên liệu hoá thạch. Chu trình carbon và sự ấm lên toàn cầu", 6, "ck2"], ["Di truyền học với con người", 3, "ck2"],
-    ["Ứng dụng công nghệ di truyền vào đời sống", 3, "ck2"], ["Khái niệm tiến hoá và các hình thức chọn lọc", 3, "ck2"],
-    ["Cơ chế tiến hoá", 3, "ck2"], ["Sự phát sinh và phát triển sự sống trên Trái Đất", 3, "ck2"]
+    ["Sự khác nhau cơ bản giữa phi kim và kim loại", 10, "gk2 ck2"], ["Nhiễm sắc thể và bộ nhiễm sắc thể", 10, "gk2"],
+    ["Nguyên phân và giảm phân", 10, "gk2 ck2"], ["Nhiễm sắc thể giới tính và cơ chế xác định giới tính", 10, "gk2"],
+    ["Di truyền liên kết", 10, "gk2"], ["Đột biến nhiễm sắc thể", 10, "gk2 ck2"],
+    ["Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều", 10, "ck2"], ["Tác dụng của dòng điện xoay chiều", 10, "ck2"],
+    ["Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch", 10, "ck2"], ["Một số dạng năng lượng tái tạo", 10, "ck2"],
+    ["Hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất", 10, "ck2"], ["Khai thác đá vôi. Công nghiệp silicate", 10, "ck2"],
+    ["Nhiên liệu hoá thạch. Chu trình carbon và sự ấm lên toàn cầu", 10, "ck2"], ["Di truyền học với con người", 10, "ck2"],
+    ["Ứng dụng công nghệ di truyền vào đời sống", 10, "ck2"], ["Khái niệm tiến hoá và các hình thức chọn lọc", 10, "ck2"],
+    ["Cơ chế tiến hoá", 10, "ck2"], ["Sự phát sinh và phát triển sự sống trên Trái Đất", 10, "ck2"]
   ],
   "9-lsdl.js": [
     ["Nước Nga và Liên Xô (1918 – 1945)", 4, "gk1 ck1"], ["Châu Âu và nước Mỹ (1918 – 1945)", 4, "gk1 ck1"],
