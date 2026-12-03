@@ -115,7 +115,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Khoa học 4 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 19–31; Phiên N16) ----------
      Chủ đề 4 Nấm (Bài 19–21), Chủ đề 5 Con người và sức khoẻ (Bài 23–27), Chủ đề 6 Sinh vật và môi trường (Bài 29–30); Bài 22,
      28, 31 là ôn tập, không ra câu riêng. Câu tự soạn. Đề 1, đề 2 chia đúng ma trận của "khoahoc4-ck2-ngau-nhien" (data/banks/
-     index.js); cùng các câu riêng bên dưới là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) 3 câu. Hình đọc lại bằng code:
+     index.js); cùng 25 câu riêng đầu bên dưới là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) 3 câu. Phiên BS4-5-khoahoc thêm 25
+     câu riêng sau đó (đúng ô có rút của ma trận) để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Hình đọc lại bằng code:
      tests/khoahoc4-ck2.js. */
   "khoahoc4-ck2-de1": {
     note: "Cuối năm học, sách Kết nối tri thức, Bài 19–31: Nấm (đặc điểm, nấm ăn, nấm men, nấm gây hỏng thực phẩm, nấm độc), Con người và sức khoẻ (chất dinh dưỡng, ăn uống cân bằng, bệnh liên quan đến dinh dưỡng, thực phẩm an toàn, phòng tránh đuối nước), Sinh vật và môi trường (chuỗi thức ăn, vai trò của thực vật). Có lời giải từng câu.",

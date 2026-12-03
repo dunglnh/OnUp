@@ -112,7 +112,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Khoa học 5 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học 5, Bài 18–29; Phiên N5-ck2-khoahoc) ----------
      Chủ đề 4 Vi khuẩn (Bài 18–20), Chủ đề 5 Con người và sức khoẻ (Bài 22–26), Chủ đề 6 Sinh vật và môi trường (Bài 28–29); Bài 21, 27, 30
      là ôn tập chủ đề, không có chủ đề riêng. Câu tự soạn. Hai đề cố định chia đúng ma trận của "khoahoc5-ck2-ngau-nhien" (data/banks/index.js);
-     cùng các câu riêng ở cuối là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) 3 câu: một câu ở mỗi đề cố định, một câu riêng. Như sách in năm
+     cùng 25 câu riêng đầu ở cuối là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) 3 câu: một câu ở mỗi đề cố định, một câu riêng. Phiên
+     BS4-5-khoahoc thêm 25 câu riêng sau đó (đúng ô có rút của ma trận) để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Như sách in năm
      2026: “khoẻ”, “hoá”, “tuỷ”, “huỷ”. Bài 24–26 viết đúng chữ, đúng mức của sách, tình huống nhẹ nhàng. Hình (sơ đồ sự hình thành cơ thể
      người, sơ đồ các giai đoạn phát triển) đọc lại bằng code; bảng giai đoạn và độ tuổi, vi khuẩn có ích hay gây bệnh, bệnh và đường lây,
      nhiệt độ ủ: tests/khoahoc5-ck2.js. */
