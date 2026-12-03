@@ -668,10 +668,12 @@ window.ONTAP_SEED_BANKS = [
       "Đa dạng sinh học": [0, 1, 0] } } },
 
   /* Lịch sử và Địa lí 6 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 16–20, Địa lí Bài 23–29;
-     Phiên N22). Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
+     Phiên N22). Kho câu = 50 câu của 2 đề cố định + 60 câu riêng trong file (Phiên BS6-lsdl-b thêm để mỗi chủ đề có 10 câu cho đề
+     “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): 12 câu Lịch sử (Bài 16, 18 mỗi bài 3 câu;
      Bài 17, 19, 20 mỗi bài 2 câu), 13 câu Địa lí (Bài 27 3 câu; Bài 23, 24, 25, 28, 29 mỗi bài 2 câu; Bài 26, 30 là bài thực hành).
-     Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu ô đó rút. */
+     Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ 2 câu, từ gấp đôi số câu ô đó rút; câu riêng chỉ ở
+     ô có rút. */
   { id: "lsdl6-ck2-de1", title: "Lịch sử và Địa lí 6 · Cuối năm · Đề 1", grade: 6, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "6-lsdl.js" },
   { id: "lsdl6-ck2-de2", title: "Lịch sử và Địa lí 6 · Cuối năm · Đề 2", grade: 6, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "6-lsdl.js" },
   { id: "lsdl6-ck2-ngau-nhien", title: "Lịch sử và Địa lí 6 · Cuối năm · Đề ngẫu nhiên", grade: 6, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "6-lsdl.js",
@@ -2558,11 +2560,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Giao lưu văn hóa ở Đông Nam Á", 10, "gk2"], ["Nhà nước Văn Lang, Âu Lạc", 10, "gk2"], ["Thời Bắc thuộc", 10, "gk2"],
     ["Nhiệt độ không khí, mây và mưa", 10, "gk2"], ["Thời tiết, khí hậu và biến đổi khí hậu", 10, "gk2"],
     ["Biểu đồ nhiệt độ, lượng mưa", 10, "gk2"], ["Thủy quyển, vòng tuần hoàn của nước", 10, "gk2"], ["Sông, hồ, nước ngầm, băng hà", 10, "gk2"],
-    ["Biển và đại dương", 10, "gk2"], ["Lớp đất trên Trái Đất", 10, "gk2"], ["Khởi nghĩa giành độc lập trước thế kỉ X", 6, "ck2"],
-    ["Bảo tồn và phát triển văn hoá dân tộc", 4, "ck2"], ["Bước ngoặt lịch sử đầu thế kỉ X", 6, "ck2"], ["Vương quốc Chăm-pa", 4, "ck2"],
-    ["Vương quốc Phù Nam", 4, "ck2"], ["Sự sống trên Trái Đất", 4, "ck2"], ["Rừng nhiệt đới", 4, "ck2"],
-    ["Các đới thiên nhiên trên Trái Đất", 4, "ck2"], ["Dân số và phân bố dân cư", 6, "ck2"], ["Con người và thiên nhiên", 4, "ck2"],
-    ["Bảo vệ tự nhiên, khai thác thông minh tài nguyên", 4, "ck2"]
+    ["Biển và đại dương", 10, "gk2"], ["Lớp đất trên Trái Đất", 10, "gk2"], ["Khởi nghĩa giành độc lập trước thế kỉ X", 10, "ck2"],
+    ["Bảo tồn và phát triển văn hoá dân tộc", 10, "ck2"], ["Bước ngoặt lịch sử đầu thế kỉ X", 10, "ck2"], ["Vương quốc Chăm-pa", 10, "ck2"],
+    ["Vương quốc Phù Nam", 10, "ck2"], ["Sự sống trên Trái Đất", 10, "ck2"], ["Rừng nhiệt đới", 10, "ck2"],
+    ["Các đới thiên nhiên trên Trái Đất", 10, "ck2"], ["Dân số và phân bố dân cư", 10, "ck2"], ["Con người và thiên nhiên", 10, "ck2"],
+    ["Bảo vệ tự nhiên, khai thác thông minh tài nguyên", 10, "ck2"]
   ],
   "6-ta.js": [
     ["Pronunciation", 29, "gk1 ck1 gk2 ck2"], ["Unit 1 · My New School", 27, "gk1 ck1"], ["Unit 2 · My House", 29, "gk1 ck1"],
