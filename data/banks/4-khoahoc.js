@@ -220,7 +220,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Đặc điểm chung của nấm", type: "mc", q: "Bác Hưng trồng nấm sò ở hai lán. Lán thứ nhất thoáng mát, luôn đủ ẩm; lán thứ hai nóng, hay bị khô. Nấm ở lán thứ nhất to, dày; nấm ở lán thứ hai nhỏ, mỏng. Điều này cho thấy:",
         o: ["Nơi mọc khác nhau làm nấm lớn khác nhau", "Nấm ở hai lán chắc chắn là hai loại khác nhau", "Nấm sò lớn nhanh hơn khi trời nóng và khô", "Kích thước của nấm sò không bao giờ thay đổi"],
         x: "Cùng là nấm sò nhưng mọc ở lán thoáng mát, đủ ẩm thì to, dày; ở lán nóng, khô thì nhỏ, mỏng. Nơi sống có thể làm kích thước của nấm khác đi.", lv: 2 },
-      { topic: "Đặc điểm chung của nấm", type: "tf", q: "Bạn Nga nói: “Cây nấm mọc lên từ đất giống như cây đậu, cây ngô, nên nấm cũng là một loại cây.” Lan nói đúng.", a: false,
+      { topic: "Đặc điểm chung của nấm", type: "tf", q: "Bạn Nga nói: “Cây nấm mọc lên từ đất giống như cây đậu, cây ngô, nên nấm cũng là một loại cây.” Nga nói đúng.", a: false,
         x: "Sai. Nhìn bên ngoài, nấm khác hẳn các loại cây: nấm không có lá, không ra hoa, kết hạt như cây đậu, cây ngô.", lv: 2 },
       { topic: "Nấm ăn, nấm trong chế biến thực phẩm", type: "mc", q: "Món nào dưới đây khi làm cần dùng đến nấm men?",
         o: ["Bánh bao", "Bánh chưng", "Xôi gấc", "Bánh cốm"],
