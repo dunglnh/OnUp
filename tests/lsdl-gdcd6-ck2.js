@@ -1,6 +1,10 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 6 cuối năm của Phiên N22: Lịch sử và Địa lí (data/banks/6-lsdl.js) và GDCD
-// (6-gdcd.js), theo mẫu tests/lsdl-gdcd6-gk2.js. Mỗi ngân hàng = Đề 1 + Đề 2 (25 câu mỗi đề, cùng chia theo ma trận) + đề ngẫu nhiên
-// không có câu riêng. Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề
+// (6-gdcd.js), theo mẫu tests/lsdl-gdcd6-gk2.js. Mỗi ngân hàng = Đề 1 + Đề 2 (25 câu mỗi đề, cùng chia theo ma trận) + câu riêng của
+// đề ngẫu nhiên (chỉ ở các ô ghi ở THEM: Phiên BS6-lsdl-b thêm 60 câu riêng Lịch sử và Địa lí để 11 chủ đề có 10 câu cho đề “Ôn chủ
+// đề”; GDCD không có câu riêng). Câu riêng có số liệu cũng được tính lại, đọc lại ở đây: số năm Mỹ Sơn là Di sản văn hoá thế giới,
+// diện tích rừng nhiệt đới mất trong 5 năm, số liệu của sách (SO_LIEU: rừng mưa nhiệt đới 4 – 5 tầng, rừng Tai-ga khoảng 9% diện
+// tích Trái Đất, số dân thế giới năm 2018), vĩ độ nằm ngoài vành đai nhiệt đới, hướng dời kinh đô Chăm-pa (vĩ độ gần đúng của các
+// vùng, KINH_DO). Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề
 // ghi ở id); so đáp án với kết quả tính bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0]. Lịch sử và Địa lí: số
 // năm (đọc các năm trong đề), thế kỉ của một năm trong ý đúng/sai, mật độ dân số (số dân : diện tích, đọc trong đề), điều kiện khí
 // hậu của rừng mưa nhiệt đới; câu có hình đọc lại hình: biểu đồ cột số dân (trục số bên trái, số ở đỉnh cột, năm dưới cột), sơ đồ năm
@@ -9,11 +13,14 @@
 // nào trong hai kho cũng phải có kiểm tra ở đây.
 // Rồi kiểm tra mức độ và ma trận như tests/lsdl-gdcd6-gk2.js: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ tự
 // bài như hai đề; cả hai đề chia đúng theo ma trận; mỗi kho có ít nhất 3 câu đúng/sai 4 ý (kiểu Đ/S không lặp quá một phần ba), không
-// có câu tự luận; rút thử nhiều lần ra đúng ma trận, không ghi chú; học sinh đã làm hết một đề cố định thì đề ngẫu nhiên rút đúng 25
-// câu của đề kia. Cuối cùng: đề bài không trùng câu nào khác trong file và dò lộ đáp án giữa các câu rút được cùng lúc (Rút ra N5; bộ
-// dò theo tests/khtn6-ck2.js): đáp án bằng số ở vị trí kết quả của câu kia, cặp nối có cả hai vế ở câu kia; đáp án bằng chữ (trắc
-// nghiệm, điền) có ở câu kia thì in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. Câu 13 của
-// gdcd6-ck1-de1 (Phiên N22 hỏi theo chiều khác) cũng được dò với các câu rút được cùng lúc trong kho cuối kì I.
+// có câu tự luận; rút thử nhiều lần ra đúng ma trận, không ghi chú, gặp đủ câu của kho; câu riêng chỉ ở ô có rút câu; học sinh đã làm
+// hết một đề cố định thì đề ngẫu nhiên không rút lại câu của đề đó; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các
+// đề có sẵn của môn (gộp mọi kì của khối 6, câu trùng tính một lần theo Quiz.key); đề bài của câu riêng không có chuỗi 6 từ (bỏ dấu)
+// trùng đề bài câu khác của kho. Cuối cùng: đề bài không trùng câu nào khác trong file và dò lộ đáp án giữa các câu rút được cùng lúc
+// (Rút ra N5; bộ dò theo tests/khtn6-ck2.js; kho Lịch sử và Địa lí: mọi cặp câu của kho, vì đề “Ôn chủ đề” rút chung các câu cùng chủ
+// đề, đề ngẫu nhiên rút chung các câu khác chủ đề): đáp án bằng số ở vị trí kết quả của câu kia, cặp nối có cả hai vế ở câu kia; đáp
+// án bằng chữ (trắc nghiệm, điền) có ở câu kia thì in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. Câu 13
+// của gdcd6-ck1-de1 (Phiên N22 hỏi theo chiều khác) cũng được dò với các câu rút được cùng lúc trong kho cuối kì I.
 // Chạy: node tests/lsdl-gdcd6-ck2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -25,8 +32,32 @@ const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz;
-const ma = (m) => ({ de1: m + "6-ck2-de1", de2: m + "6-ck2-de2", pool: m + "6-ck2-ngau-nhien" });
+const ma = (m) => ({ m, de1: m + "6-ck2-de1", de2: m + "6-ck2-de2", pool: m + "6-ck2-ngau-nhien" });
 const L = ma("lsdl"), G = ma("gdcd");
+/* câu riêng của đề ngẫu nhiên: Phiên BS6-lsdl-b thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có
+   rút của ma trận, ô nhiều mức chia theo tỉ lệ ô */
+const THEM = {
+  lsdl: {
+    "Khởi nghĩa giành độc lập trước thế kỉ X|1": 1, "Khởi nghĩa giành độc lập trước thế kỉ X|2": 2, "Khởi nghĩa giành độc lập trước thế kỉ X|3": 1,
+    "Bảo tồn và phát triển văn hoá dân tộc|1": 3, "Bảo tồn và phát triển văn hoá dân tộc|2": 3,
+    "Bước ngoặt lịch sử đầu thế kỉ X|1": 1, "Bước ngoặt lịch sử đầu thế kỉ X|2": 2, "Bước ngoặt lịch sử đầu thế kỉ X|3": 1,
+    "Vương quốc Chăm-pa|1": 3, "Vương quốc Chăm-pa|3": 3,
+    "Vương quốc Phù Nam|1": 3, "Vương quốc Phù Nam|2": 3,
+    "Sự sống trên Trái Đất|1": 3, "Sự sống trên Trái Đất|2": 3,
+    "Rừng nhiệt đới|1": 3, "Rừng nhiệt đới|3": 3,
+    "Các đới thiên nhiên trên Trái Đất|1": 3, "Các đới thiên nhiên trên Trái Đất|2": 3,
+    "Dân số và phân bố dân cư|1": 1, "Dân số và phân bố dân cư|2": 2, "Dân số và phân bố dân cư|3": 1,
+    "Con người và thiên nhiên|2": 3, "Con người và thiên nhiên|3": 3,
+    "Bảo vệ tự nhiên, khai thác thông minh tài nguyên|1": 3, "Bảo vệ tự nhiên, khai thác thông minh tài nguyên|3": 3
+  },
+  gdcd: {}
+};
+/* số liệu của sách in năm 2026 dùng ở câu riêng (Phiên BS6-lsdl-b): Bài 19 (Thánh địa Mỹ Sơn được ghi danh là Di sản văn hoá thế giới
+   năm 1999, hình 6), Bài 24 (rừng mưa nhiệt đới có 4 – 5 tầng; mỗi năm mất khoảng 130 nghìn km² rừng nhiệt đới; rừng A-ma-dôn tạo ra
+   khoảng 20% lượng oxy), Bài 25 (rừng Tai-ga chiếm 9% diện tích Trái Đất), Bài 27 (năm 2018 thế giới có 7,6 tỉ dân) */
+const SO_LIEU = { mySon: 1999, tang: "4 – 5", matRung: 130, oxy: 20, taiGa: 9, danSo2018: "7,6" };
+/* vĩ độ gần đúng (°B) của vùng có kinh đô Chăm-pa (Bài 19): trước thế kỉ VIII và thế kỉ IX ở vùng Đà Nẵng, thế kỉ VIII ở vùng Khánh Hoà */
+const KINH_DO = { "thành phố Đà Nẵng": 15.9, "tỉnh Khánh Hoà": 12.2 };
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -211,6 +242,29 @@ const CHECKS = [
     const v = [...q.q.matchAll(/Vùng ([MN]) có diện tích ([\d ]+) km², số dân ([\d ]+) người/g)].map((m) => ({ s: val(m[2]), d: val(m[3]) }));
     assert.equal(v.length, 2); const [m, n] = v.map((x) => x.d / x.s); assert.ok(Number.isInteger(m) && Number.isInteger(n) && Number.isInteger(m / n));
     assert.ok(q.unit === "lần" && q.x.includes(`${vn(m)} : ${vn(n)} = ${m / n}`)); return m / n; } },
+  // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS6-lsdl-b)
+  { id: L.pool, has: "Thánh địa Mỹ Sơn là quần thể đền tháp tiêu biểu", right: (q) => {
+    assert.equal(nam(q.q)[0], SO_LIEU.mySon, "năm Mỹ Sơn được ghi danh đúng sách"); return hieu(q, "năm"); } },
+  { id: L.pool, has: "Trái Đất mất đi khoảng 130 nghìn km² rừng nhiệt đới", right: (q) => {
+    const m = /khoảng (\d+) nghìn km².*sau (\d+) năm/.exec(q.q); assert.ok(m, "đọc được diện tích mất mỗi năm, số năm");
+    assert.equal(+m[1], SO_LIEU.matRung, "diện tích mất mỗi năm đúng sách"); const v = +m[1] * 1000 * +m[2];
+    assert.ok(q.unit === "km²" && q.x.includes(`${vn(+m[1] * 1000)} × ${m[2]} = ${vn(v)}`), "lời giải đổi ra km² rồi nhân"); return v; } },
+  { id: L.pool, has: "thường có khoảng bao nhiêu tầng cây", right: () => SO_LIEU.tang + " tầng" },
+  { id: L.pool, has: "lượng oxy cho Trái Đất", right: (q) => {
+    assert.ok(q.q.includes(`khoảng ${SO_LIEU.oxy}% lượng oxy`), "tỉ lệ oxy đúng sách"); return q.o[0]; } },
+  { id: L.pool, has: "rừng Tai-ga chiếm khoảng bao nhiêu", right: () => `Khoảng ${SO_LIEU.taiGa}%` },
+  { id: L.pool, has: "Năm 2018, số dân thế giới vào khoảng bao nhiêu", right: () => SO_LIEU.danSo2018 + " tỉ người" },
+  { id: L.pool, has: "Nơi nào dưới đây không thể có rừng nhiệt đới", right: (q) => {
+    // vành đai nhiệt đới: giữa hai chí tuyến (23°27′B, 23°27′N); đúng một lựa chọn nằm ngoài
+    const lat = (o) => { const m = /vĩ độ (\d+)°([BN])/.exec(o); return m ? +m[1] : /Xích đạo/.test(o) ? 0 : NaN; };
+    q.o.forEach((o) => assert.ok(!isNaN(lat(o)), "đọc được vĩ độ: " + o));
+    const ngoai = q.o.filter((o) => lat(o) > 23 + 27 / 60); assert.equal(ngoai.length, 1, "đúng một nơi nằm ngoài vành đai nhiệt đới");
+    return ngoai[0]; } },
+  { id: L.pool, has: "Nhận xét nào đúng về việc thay đổi kinh đô", right: (q) => {
+    const noi = [...q.q.matchAll(/kinh đô (?:Chăm-pa |lại )?ở vùng nay thuộc ((?:thành phố|tỉnh) [^;.]+)/g)].map((m) => m[1].trim());
+    assert.equal(noi.length, 3, "đọc được ba vùng có kinh đô"); const v = noi.map((n) => { assert.ok(KINH_DO[n], "có vĩ độ của " + n); return KINH_DO[n]; });
+    assert.ok(v[1] < v[0] && v[2] > v[1] && v[2] === v[0], "dời về phía nam rồi chuyển trở lại vùng cũ ở phía bắc");
+    return "Kinh đô từng dời về phía nam rồi lại chuyển ra phía bắc"; } },
   // GDCD: số liệu của sách, không phải phép tính
   { id: G.de1, has: "trẻ em là người dưới ___ tuổi", right: () => "16" }, // Luật Trẻ em năm 2016; Một số thuật ngữ dùng trong sách GDCD 6 (tr. 59)
   { id: G.de2, has: "thông qua vào năm ___", right: () => "1989" } // ngày 20/11/1989 (GDCD 6, tr. 50)
@@ -224,7 +278,10 @@ const KHO = {}; // mã pool → câu trong kho (câu của hai đề, mỗi câu
   assert.ok(d1.minutes === d2.minutes && d2.minutes === p.minutes, s.pool + ": cùng số phút");
   assert.equal(d1.questions.length, 25); assert.equal(d2.questions.length, 25);
   KHO[s.pool] = p.questions;
-  assert.equal(p.questions.length, 50, s.pool + ": 50 câu, không có câu riêng");
+  const rieng = p.questions.filter((q) => q.src === s.pool), dem = {};
+  rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; });
+  assert.deepEqual(dem, THEM[s.m], s.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM");
+  assert.equal(p.questions.length, 50 + rieng.length, s.pool + ": kho = 50 câu của hai đề cố định + câu riêng");
 });
 const kho = Object.values(KHO).flat();
 let n = 0;
@@ -234,7 +291,7 @@ CHECKS.forEach((c) => {
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.o[0];
+  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf" ? q.a : q.o[0];
   assert.ok(typeof want === "number" ? typeof got === "number" && close(got, want) : got === want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   if (c.more) c.more(q);
@@ -276,16 +333,30 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, `${s.pool}: rút đúng ma trận ở chủ đề ${t}`));
     d.questions.forEach((q) => seen.add(Quiz.key(q)));
   }
-  assert.equal(seen.size, 50, s.pool + ": 300 lần rút thử phải gặp đủ 50 câu của kho");
-  // học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên rút đúng 25 câu của đề kia
+  assert.equal(seen.size, K.length, s.pool + ": 300 lần rút thử phải gặp đủ câu của kho");
+  // câu riêng nằm ở ô có rút câu
+  K.filter((q) => q.src === s.pool).forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, s.pool + ": câu riêng ở ô không rút: " + q.q.slice(0, 50)));
+  // học sinh đã làm hết một đề cố định (đúng cả): không rút lại câu của đề đó (rút câu của đề kia và câu riêng)
   [[s.de1, s.de2], [s.de2, s.de1]].forEach(([lam, con]) => {
     const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null); // lịch sử câu như PoolHist
     for (let k = 0; k < 30; k++) {
       const d = Quiz.draw(p, hist);
       assert.equal(d.notes.length, 0); assert.equal(d.questions.length, 25);
-      assert.ok(d.questions.every((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì rút toàn câu của ${con}`);
+      assert.ok(d.questions.every((q) => q.src !== lam) && d.questions.some((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
     }
   });
+  // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của môn (gộp mọi kì của khối 6; đề “Ôn chủ đề” rút 10 câu)
+  const cauMon = new Map();
+  BANKS.filter((b) => b.grade === 6 && b.subject === p.subject).forEach((b) => (b.pool ? b.questions.filter((q) => q.src === b.id) : b.questions)
+    .filter((q) => q.type !== "essay").forEach((q) => cauMon.set(Quiz.key(q), q)));
+  if (THEM[s.m] && Object.keys(THEM[s.m]).length) Object.keys(M).forEach((t) => { const c = [...cauMon.values()].filter((q) => q.topic === t).length; assert.ok(c >= 10, `${s.pool}: chủ đề “${t}” chỉ có ${c} câu chấm tự động`); });
+  // đề bài của câu riêng không có chuỗi 6 từ trùng đề bài câu khác của kho (bỏ dấu, bỏ cụm hỏi chung)
+  const tu6 = (q) => { const w = q.q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/moi (nhan xet|y) sau dung hay sai/g, " ").replace(/[^a-z0-9]+/g, " ").trim().split(" ");
+    return new Set(w.slice(5).map((x, i) => w.slice(i, i + 6).join(" "))); };
+  K.filter((q) => q.src === s.pool).forEach((a) => K.filter((b) => b !== a).forEach((b) => {
+    const A = tu6(a), chung = [...tu6(b)].filter((c) => A.has(c));
+    assert.equal(chung.length, 0, `${s.pool}: đề bài câu riêng trùng chuỗi 6 từ “${chung[0]}” với câu khác của kho: ${a.q.slice(0, 50)}`);
+  }));
 });
 
 /* ---------- đề bài không trùng câu nào khác trong file (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng ---------- */
@@ -296,15 +367,15 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
 });
 
 /* ---------- dò lộ đáp án (Rút ra N5; bộ dò theo tests/khtn6-ck2.js) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức), hoặc
-   cùng một ô rút từ 2 câu. Đáp án là số (từ hai chữ số, hoặc số thập phân) chỉ tìm ở vị trí kết quả của câu kia (ngay sau “=”, “là”,
+   cùng một ô rút từ 2 câu; kho Lịch sử và Địa lí: mọi cặp câu (đề “Ôn chủ đề” rút chung các câu cùng chủ đề, Phiên BS6-lsdl-b). Đáp án là số (từ hai chữ số, hoặc số thập phân) chỉ tìm ở vị trí kết quả của câu kia (ngay sau “=”, “là”,
    “bằng”, “được”); cặp nối: câu kia có cả hai vế. Đáp án bằng chữ (lựa chọn đúng của câu trắc nghiệm, đáp án câu điền) có ở câu kia
    thì chỉ in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. ---------- */
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).map(String);
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 // t có cụm s đứng thành từ riêng (“Na” không khớp “Nam”)
 const coCum = (t, s) => { for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) if (!/[\p{L}\p{N}]/u.test(t[i - 1] || " ") && !/[\p{L}\p{N}]/u.test(t[i + s.length] || " ")) return true; return false; };
-const doLo = (qs, M, tenCau) => {
-  const cungLuc = (p, q) => p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2;
+const doLo = (qs, M, tenCau, moiCap) => {
+  const cungLuc = (p, q) => moiCap || p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2;
   const lo = [], chuLo = [];
   qs.forEach((q, i) => {
     const so = (q.type === "num" && (q.ans >= 10 || !Number.isInteger(q.ans))) || (q.type === "fill" && /^\d{2,}$/.test(q.ans[0])) ? [val(q.type === "num" ? q.ans : q.ans[0])] : [];
@@ -320,9 +391,9 @@ const doLo = (qs, M, tenCau) => {
   return { lo, chuLo };
 };
 const ten = new Map();
-[L, G].forEach((s) => [s.de1, s.de2].forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/6-ck2-/, "-") + "#" + (i + 1)))));
+[L, G].forEach((s) => [s.de1, s.de2, s.pool].forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/6-ck2-/, "-").replace("-ngau-nhien", "-nn") + "#" + (i + 1)))));
 const loAll = [], chuAll = [];
-[L, G].forEach((s) => { const r = doLo(KHO[s.pool], bank(s.pool).pool.matrix, (q) => ten.get(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
+[L, G].forEach((s) => { const r = doLo(KHO[s.pool], bank(s.pool).pool.matrix, (q) => ten.get(q), s === L); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
 // câu 13 của gdcd6-ck1-de1 với các câu rút được cùng lúc trong kho cuối kì I
 const ck1 = bank("gdcd6-ck1-ngau-nhien"), c13 = bank("gdcd6-ck1-de1").questions[12];
 assert.ok(c13.topic === "Siêng năng, kiên trì" && c13.type === "mc" && c13.lv === 2 && c13.q.includes("học nghề sửa xe máy"), "câu 13 của gdcd6-ck1-de1 giữ chủ đề, mức, dạng câu");
@@ -331,8 +402,9 @@ const k13 = ck1.questions.find((q) => q.src === "gdcd6-ck1-de1" && q.q === c13.q
 { const r = doLo(ck1.questions, ck1.pool.matrix, (q) => (q === k13 ? "ck1-de1#13" : q.src.replace("gdcd6-", "") + "#" + (bank(q.src).questions.findIndex((x) => x.q === q.q) + 1)));
   r.lo.filter((s) => s.includes("ck1-de1#13")).forEach((s) => loAll.push(s)); r.chuLo.filter((s) => s.includes("ck1-de1#13")).forEach((s) => chuAll.push(s)); }
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
-// đã xem (Phiên N22): …
-const DA_XEM = [];
+// đã xem (Phiên N22): …; Phiên BS6-lsdl-b: “Mã Viện” chỉ là lựa chọn sai của lsdl-de2#6 (chủ tướng quân Nam Hán năm 938), lời giải câu đó
+// nói Tô Định, Mã Viện, Dương Tư Húc đều là tướng phương Bắc thời trước, không nói ai sang đàn áp Hai Bà Trưng: không lộ.
+const DA_XEM = ["lsdl-de2#6 → lsdl-nn#1: Mã Viện"];
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 33 (năm)”, “là 400 người/km²”, cả hai vế một cặp nối, lựa chọn đúng
@@ -343,5 +415,5 @@ assert.deepEqual(thu([tim("Năm 905, người Việt giành lại"), gia(khac, "
 assert.deepEqual(thu([tim("Một xã có 18 000 người"), gia(khac, "Mật độ là 400 người/km².")]), ["400"]);
 assert.deepEqual(thu([tim("Nối mỗi cuộc khởi nghĩa"), gia(khac, "Khởi nghĩa Bà Triệu chống nhà Ngô.")]), ["Khởi nghĩa Bà Triệu → Nhà Ngô"]);
 assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), gia(khac, "Nước Lâm Ấp ra đời năm 192.")]), ["Lâm Ấp"]);
-console.log(n, "câu, ý đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu, 2 ma trận 10 – 8 – 7.");
+console.log(n, "câu, ý đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu (" + kho.filter((q) => q.src === L.pool).length + " câu riêng Lịch sử và Địa lí), 2 ma trận 10 – 8 – 7.");
 console.log("MATH OK");
