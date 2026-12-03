@@ -245,6 +245,7 @@ const CHECKS = [
     };
     q.o.forEach((o, i) => assert.equal(ly(o), i === 0, "lí do của lựa chọn: " + o));
     assert.ok(q.x.includes(`(tháng ${viTriLon(nhiet)}) khoảng ${hi} °C`) && mua.every((v) => v < 100) && q.x.includes("thấp hơn vạch 100 mm"), "lời giải ghi đúng số liệu");
+    assert.ok(tb < 20 && q.x.includes(`nhiệt độ trung bình năm dưới 20 °C (khoảng ${Math.round(tb)} °C)`), "lời giải ghi đúng nhiệt độ trung bình năm");
     return q.o.find((o) => o.startsWith(doi + ", vì")); } },
   { id: L.pool, has: "Ở địa điểm M (biểu đồ dưới đây), tổng lượng mưa của ba tháng", right: (q) => {
     const { mua } = docBieuDo(q.svg), th = q.q.match(/ba tháng (\d+), (\d+) và (\d+)/).slice(1).map(Number), v = th.map((m) => mua[m - 1]);
