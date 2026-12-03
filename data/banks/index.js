@@ -1564,11 +1564,12 @@ window.ONTAP_SEED_BANKS = [
       "Triều Lý và việc định đô ở Thăng Long": [1, 0, 1], "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên": [1, 1, 1] } } },
 
   /* Lịch sử và Địa lí 5 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 12–27; Phiên N5-ck2-lsdl). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma
+     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 110 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma
      trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 16 chủ đề theo tên Bài 12–27 (Bài 28 là ôn tập): Lịch sử Việt Nam
      (Bài 12–17) và văn minh Ai Cập, Hy Lạp (Bài 24–25) 13 câu; các nước láng giềng, châu lục và đại dương, dân số, xây dựng thế giới (Bài
-     18–23, 26–27) 12 câu; mỗi bài 1–2 câu. Mỗi ô (chủ đề, mức) rút 1 câu và có 3 câu: một câu ở mỗi đề cố định, một câu riêng; hai đề cố định
-     chia đúng ma trận, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu tự luận. */
+     18–23, 26–27) 12 câu; mỗi bài 1–2 câu. Mỗi ô (chủ đề, mức) rút 1 câu; hai đề cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh
+     đã làm một đề cố định vẫn gặp câu mới. Phiên BS5-lsdl thêm 85 câu riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Không
+     có câu tự luận. */
   { id: "lsdl5-ck2-de1", title: "Lịch sử và Địa lí 5 · Cuối năm · Đề 1", grade: 5, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "5-lsdl.js" },
   { id: "lsdl5-ck2-de2", title: "Lịch sử và Địa lí 5 · Cuối năm · Đề 2", grade: 5, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "5-lsdl.js" },
   { id: "lsdl5-ck2-ngau-nhien", title: "Lịch sử và Địa lí 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "5-lsdl.js",
@@ -2464,12 +2465,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Biển, đảo Việt Nam", 6, "ck1"], ["Dân cư và dân tộc ở Việt Nam", 9, "ck1"], ["Nhà nước Văn Lang, Nhà nước Âu Lạc", 6, "ck1"],
     ["Vương quốc Phù Nam", 6, "ck1"], ["Vương quốc Chăm-pa", 6, "ck1"], ["Đấu tranh giành độc lập thời kì Bắc thuộc", 9, "ck1"],
     ["Triều Lý và việc định đô ở Thăng Long", 6, "ck1"], ["Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", 9, "ck1"],
-    ["Khởi nghĩa Lam Sơn và Triều Hậu Lê", 6, "ck2"], ["Triều Nguyễn", 6, "ck2"], ["Cách mạng tháng Tám năm 1945", 6, "ck2"],
-    ["Chiến dịch Điện Biên Phủ năm 1954", 6, "ck2"], ["Chiến dịch Hồ Chí Minh năm 1975", 6, "ck2"], ["Đất nước Đổi mới", 3, "ck2"],
-    ["Nước Cộng hoà Nhân dân Trung Hoa", 6, "ck2"], ["Nước Cộng hoà Dân chủ Nhân dân Lào", 3, "ck2"], ["Vương quốc Cam-pu-chia", 3, "ck2"],
-    ["Hiệp hội các quốc gia Đông Nam Á", 6, "ck2"], ["Các châu lục và đại dương trên thế giới", 6, "ck2"],
-    ["Dân số và các chủng tộc chính trên thế giới", 6, "ck2"], ["Văn minh Ai Cập", 3, "ck2"], ["Văn minh Hy Lạp", 3, "ck2"],
-    ["Xây dựng thế giới xanh – sạch – đẹp", 3, "ck2"], ["Xây dựng thế giới hoà bình", 3, "ck2"]
+    ["Khởi nghĩa Lam Sơn và Triều Hậu Lê", 10, "ck2"], ["Triều Nguyễn", 10, "ck2"], ["Cách mạng tháng Tám năm 1945", 10, "ck2"],
+    ["Chiến dịch Điện Biên Phủ năm 1954", 10, "ck2"], ["Chiến dịch Hồ Chí Minh năm 1975", 10, "ck2"], ["Đất nước Đổi mới", 10, "ck2"],
+    ["Nước Cộng hoà Nhân dân Trung Hoa", 10, "ck2"], ["Nước Cộng hoà Dân chủ Nhân dân Lào", 10, "ck2"], ["Vương quốc Cam-pu-chia", 10, "ck2"],
+    ["Hiệp hội các quốc gia Đông Nam Á", 10, "ck2"], ["Các châu lục và đại dương trên thế giới", 10, "ck2"],
+    ["Dân số và các chủng tộc chính trên thế giới", 10, "ck2"], ["Văn minh Ai Cập", 10, "ck2"], ["Văn minh Hy Lạp", 10, "ck2"],
+    ["Xây dựng thế giới xanh – sạch – đẹp", 10, "ck2"], ["Xây dựng thế giới hoà bình", 10, "ck2"]
   ],
   "5-ta.js": [
     ["Unit 1 · All About Me!", 6, "ck1"], ["Unit 2 · Our Homes", 6, "ck1"], ["Unit 3 · My Foreign Friends", 6, "ck1"],
