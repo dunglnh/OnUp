@@ -558,11 +558,11 @@ window.ONTAP_SEED_BANKS = [
       "Unit 17 · In the City": [0, 1, 1], "Unit 18 · At the Shopping Centre": [1, 1, 1], "Unit 19 · The Animal World": [1, 0, 1],
       "Unit 20 · At Summer Camp": [1, 1, 1], "Reading": [1, 1, 1] } } },
 
-  /* Khoa học 4 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 19–31; Phiên N16). Kho câu = 25 câu riêng trong file + 50 câu của 2
+  /* Khoa học 4 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 19–31; Phiên N16). Kho câu = 50 câu riêng trong file + 50 câu của 2
      đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 10 chủ đề theo tên
      bài: Nấm 7 câu (Bài 19–21), Con người và sức khoẻ 12 câu (Bài 23–27), Sinh vật và môi trường 6 câu (Bài 29–30). Mỗi ô (chủ đề,
-     mức) rút 1 câu và có 3 câu: một câu ở mỗi đề cố định, một câu riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một
-     đề cố định vẫn gặp câu mới. Không có câu tự luận. */
+     mức) rút 1 câu; hai đề cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên
+     BS4-5-khoahoc thêm 25 câu riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Không có câu tự luận. */
   { id: "khoahoc4-ck2-de1", title: "Khoa học 4 · Cuối năm · Đề 1", grade: 4, subject: "Khoa học", minutes: 35, n: 25, file: "4-khoahoc.js" },
   { id: "khoahoc4-ck2-de2", title: "Khoa học 4 · Cuối năm · Đề 2", grade: 4, subject: "Khoa học", minutes: 35, n: 25, file: "4-khoahoc.js" },
   { id: "khoahoc4-ck2-ngau-nhien", title: "Khoa học 4 · Cuối năm · Đề ngẫu nhiên", grade: 4, subject: "Khoa học", minutes: 35, n: 25, file: "4-khoahoc.js",
@@ -1533,11 +1533,11 @@ window.ONTAP_SEED_BANKS = [
       "Năng lượng mặt trời, gió, nước chảy": [0, 1, 0], "Sinh sản của thực vật có hoa": [1, 1, 0], "Sự phát triển của cây con": [1, 0, 1],
       "Sinh sản của động vật": [1, 0, 0], "Vòng đời của động vật": [0, 1, 1] } } },
   /* Khoa học 5 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học 5, Bài 18–29; Phiên N5-ck2-khoahoc). Khối 5 chưa bật (data/grades.js)
-     nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+     nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 10 chủ đề theo tên bài (Bài 21, 27, 30 là ôn tập, không có chủ đề riêng):
      Vi khuẩn 8 câu (Bài 18–20), Con người và sức khoẻ 12 câu (Bài 22–26), Sinh vật và môi trường 5 câu (Bài 28–29). Mỗi ô (chủ đề, mức)
-     rút 1 câu và có 3 câu: một câu ở mỗi đề cố định, một câu riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một đề cố định
-     vẫn gặp câu mới. Không có câu tự luận. */
+     rút 1 câu; hai đề cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên BS4-5-khoahoc
+     thêm 25 câu riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Không có câu tự luận. */
   { id: "khoahoc5-ck2-de1", title: "Khoa học 5 · Cuối năm · Đề 1", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js" },
   { id: "khoahoc5-ck2-de2", title: "Khoa học 5 · Cuối năm · Đề 2", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js" },
   { id: "khoahoc5-ck2-ngau-nhien", title: "Khoa học 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js",
@@ -2386,10 +2386,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Tính chất của nước", 7, "ck1"], ["Sự chuyển thể của nước", 10, "ck1"], ["Bảo vệ nguồn nước", 7, "ck1"], ["Không khí", 8, "ck1"],
     ["Ô nhiễm không khí", 3, "ck1"], ["Ánh sáng", 9, "ck1"], ["Âm thanh", 8, "ck1"], ["Nhiệt độ và sự truyền nhiệt", 8, "ck1"],
     ["Thực vật cần gì để sống", 5, "ck1"], ["Động vật cần gì để sống", 3, "ck1"], ["Chăm sóc cây trồng, vật nuôi", 3, "ck1"],
-    ["Gió, bão và phòng chống bão", 6, "ck1"], ["Đặc điểm chung của nấm", 6, "ck2"], ["Nấm ăn, nấm trong chế biến thực phẩm", 6, "ck2"],
-    ["Nấm gây hỏng thực phẩm, nấm độc", 9, "ck2"], ["Chất dinh dưỡng", 9, "ck2"], ["Chế độ ăn uống cân bằng", 9, "ck2"],
-    ["Bệnh liên quan đến dinh dưỡng", 6, "ck2"], ["Thực phẩm an toàn", 6, "ck2"], ["Phòng tránh đuối nước", 6, "ck2"],
-    ["Chuỗi thức ăn", 9, "ck2"], ["Vai trò của thực vật trong chuỗi thức ăn", 9, "ck2"]
+    ["Gió, bão và phòng chống bão", 6, "ck1"], ["Đặc điểm chung của nấm", 10, "ck2"], ["Nấm ăn, nấm trong chế biến thực phẩm", 10, "ck2"],
+    ["Nấm gây hỏng thực phẩm, nấm độc", 10, "ck2"], ["Chất dinh dưỡng", 10, "ck2"], ["Chế độ ăn uống cân bằng", 10, "ck2"],
+    ["Bệnh liên quan đến dinh dưỡng", 10, "ck2"], ["Thực phẩm an toàn", 10, "ck2"], ["Phòng tránh đuối nước", 10, "ck2"],
+    ["Chuỗi thức ăn", 10, "ck2"], ["Vai trò của thực vật trong chuỗi thức ăn", 10, "ck2"]
   ],
   "4-lsdl.js": [
     ["Phương tiện học tập", 6, "ck1"], ["Thiên nhiên Trung du và miền núi phía Bắc", 6, "ck1"],
@@ -2452,11 +2452,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Chất ở trạng thái rắn, lỏng, khí", 6, "ck1"], ["Sự biến đổi hoá học", 3, "ck1"], ["Vai trò của năng lượng", 3, "ck1"],
     ["Sử dụng năng lượng điện", 6, "ck1"], ["Mạch điện, vật dẫn điện và vật cách điện", 9, "ck1"], ["Năng lượng chất đốt", 6, "ck1"],
     ["Năng lượng mặt trời, gió, nước chảy", 3, "ck1"], ["Sinh sản của thực vật có hoa", 6, "ck1"], ["Sự phát triển của cây con", 6, "ck1"],
-    ["Sinh sản của động vật", 3, "ck1"], ["Vòng đời của động vật", 6, "ck1"], ["Vi khuẩn xung quanh chúng ta", 6, "ck2"],
-    ["Vi khuẩn có ích trong chế biến thực phẩm", 9, "ck2"], ["Vi khuẩn gây bệnh ở người", 9, "ck2"], ["Sự hình thành cơ thể người", 6, "ck2"],
-    ["Các giai đoạn phát triển của con người", 9, "ck2"], ["Nam và nữ", 6, "ck2"], ["Chăm sóc sức khoẻ tuổi dậy thì", 9, "ck2"],
-    ["Phòng tránh bị xâm hại", 6, "ck2"], ["Chức năng của môi trường đối với sinh vật", 6, "ck2"],
-    ["Tác động của con người đến môi trường", 9, "ck2"]
+    ["Sinh sản của động vật", 3, "ck1"], ["Vòng đời của động vật", 6, "ck1"], ["Vi khuẩn xung quanh chúng ta", 10, "ck2"],
+    ["Vi khuẩn có ích trong chế biến thực phẩm", 10, "ck2"], ["Vi khuẩn gây bệnh ở người", 10, "ck2"],
+    ["Sự hình thành cơ thể người", 10, "ck2"], ["Các giai đoạn phát triển của con người", 10, "ck2"], ["Nam và nữ", 10, "ck2"],
+    ["Chăm sóc sức khoẻ tuổi dậy thì", 10, "ck2"], ["Phòng tránh bị xâm hại", 10, "ck2"],
+    ["Chức năng của môi trường đối với sinh vật", 10, "ck2"], ["Tác động của con người đến môi trường", 10, "ck2"]
   ],
   "5-lsdl.js": [
     ["Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca", 9, "ck1"], ["Thiên nhiên Việt Nam", 9, "ck1"],

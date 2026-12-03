@@ -21,6 +21,10 @@
 // ../OnUp-Book (repo riêng tư): mọi trường chữ, cả chữ trong hình, không có chuỗi 8 từ liền nhau trùng chữ OCR của mọi cuốn (bỏ dấu, gộp
 // nguyên âm; DO_SACH=1 in chuỗi 6 từ). So thêm với mọi câu của các kho khác, cả câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng;
 // DO_KHO=1 in chuỗi 6 từ và câu gần trùng kho lớp 4, kho cuối kì I.
+// Phiên BS4-5-khoahoc thêm 25 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô
+// ở THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Khoa học 5); câu đúng/sai
+// và câu của chủ đề các giai đoạn phát triển mới thêm đều có kiểm tra theo bảng (vi khuẩn là sinh vật, nhiều hình dạng; đặc điểm sinh học,
+// xã hội; quyền được an toàn; rừng ngập mặn chắn sóng; AU_THO).
 // Chạy: node tests/khoahoc5-ck2.js → in KHOAHOC5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");
@@ -49,7 +53,8 @@ DE.concat(S.pool).forEach((id) => {
 });
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.pool);
 assert.equal(kho.length, sum(DE.map((id) => bank(id).n)) + mine.length, "kho = câu của hai đề cố định + câu riêng");
-assert.equal(mine.length, pool.n, "câu riêng của đề ngẫu nhiên: đủ một đề");
+assert.equal(mine.length, pool.n + 25, "câu riêng của đề ngẫu nhiên: 25 câu cũ (đủ một đề) và 25 câu Phiên BS4-5-khoahoc thêm");
+const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n);
 {
   const cal = fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ck2 = /id: "ck2-l5"[\s\S]*?banks: \[([^\]]*)\]/.exec(cal);
   assert.ok(ck2, "lịch có kì ck2-l5");
@@ -129,7 +134,8 @@ const TA_LAY = { "gỏi cá": true, "ruồi": true, "đã đun sôi": false, "ta
 const TA_BIEU_HIEN = ["Đầy bụng, sôi bụng", "Đi ngoài nhiều lần, nôn mửa", "Cơ thể mất nước, mệt lả"];
 // nhiệt độ, thời gian (Bài 19): vi khuẩn lactic muối chua hoạt động tốt 30–50 °C; sữa chua ủ 40–50 °C trong 8–12 giờ
 const NHIET = { muoiChua: [30, 50], suaChua: [40, 50], uSuaChua: [8, 12] };
-const DAC_DIEM = { "mọc râu": "sinh học", "cờ vua": "xã hội", "tóc dài": "xã hội", "lái xe": "xã hội", "nấu ăn": "xã hội" };
+const DAC_DIEM = { "mọc râu": "sinh học", "cờ vua": "xã hội", "tóc dài": "xã hội", "lái xe": "xã hội", "nấu ăn": "xã hội",
+  "màu tóc": "sinh học", "đọc truyện": "xã hội", "đuôi ngựa": "xã hội", "hay nói": "xã hội" };
 const CHUC_NANG = { "gặm cỏ": "Cung cấp thức ăn", "che chở": "Bảo vệ khỏi những tác động bên ngoài", "phân trâu": "Chứa đựng chất thải của sinh vật" };
 const YEU_TO = ["ánh sáng", "không khí", "đất", "nước", "nhiệt độ"];
 const TAI_NGUYEN = ["dầu mỏ", "than đá", "nước", "gió", "ánh sáng mặt trời", "khoáng sản"];
@@ -197,6 +203,10 @@ const CHECKS = [
   { has: "Cốm có thể đang ở độ tuổi nào?", right: (q) => {
     const diem = AU_THO.map((g) => g.dac.filter((d) => low(q.q).includes(d)).length), max = Math.max(...diem);
     assert.equal(diem.filter((d) => d === max).length, 1, "đặc điểm trong đề chỉ khớp một giai đoạn"); return AU_THO[diem.indexOf(max)].ten; } },
+  // Phiên BS4-5-khoahoc: thay răng, tự chăm sóc bản thân, học tập là chính → từ 6 đến 9 tuổi
+  { has: "Độ tuổi nào dưới đây phù hợp với Ti?", right: (q) => {
+    const diem = AU_THO.map((g) => g.dac.filter((d) => low(q.q).includes(d)).length), max = Math.max(...diem);
+    assert.equal(diem.filter((d) => d === max).length, 1, "đặc điểm trong đề chỉ khớp một giai đoạn"); return motDung(q, (o) => o === AU_THO[diem.indexOf(max)].ten); } },
   { has: "Ai trong số đó đang ở tuổi già?", right: (q) => motDung(q, (o) => giaiDoan(so(/\((\d+) tuổi\)/, o)) === "Tuổi già") },
   { has: "bước vào tuổi vị thành niên?", right: (q) => { const t = so(/lên (\d+) tuổi/, q.q), kq = batDau("Tuổi vị thành niên") - t; assert.equal(giaiDoan(t), "Tuổi ấu thơ"); assert.ok(q.x.includes(`10 − ${t} = ${kq}`)); return kq; } },
   { has: "Mỗi ý sau về tuổi vị thành niên", right: (q) => q.o.map(yDungSai) },
@@ -205,11 +215,21 @@ const CHECKS = [
   // nam và nữ
   { has: "Đặc điểm nào dưới đây là đặc điểm sinh học?", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
   { has: "Thích nấu ăn là một đặc điểm sinh học", right: () => tra(DAC_DIEM, "nấu ăn") === "sinh học" },
+  // Phiên BS4-5-khoahoc (Bài 24): đặc điểm sinh học có từ khi còn là thai nhi, ít thay đổi; đặc điểm xã hội có thể thay đổi theo thời gian
+  { has: "đã có từ khi còn ở trong bụng mẹ và ít thay đổi", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
+  { has: "Một người có thể thay đổi sở thích, cách ăn mặc khi lớn lên", right: () => true },
   // chăm sóc sức khoẻ tuổi dậy thì
   { has: "thay băng vệ sinh", right: (q) => motDung(q, (o) => o === `Từ ${BANG_VS[0]} đến ${BANG_VS[1]} giờ một lần`) },
   { has: "giúp cơ thể sạch sẽ ở tuổi dậy thì", right: (q) => q.o.map(yDungSai) },
   // phòng tránh bị xâm hại (Bài 26: nguy cơ có thể từ người lạ, cũng có thể từ người quen biết)
   { has: "Nguy cơ bị xâm hại có thể đến cả từ người quen biết", right: () => true },
+  // Phiên BS4-5-khoahoc (Bài 26): mọi trẻ em đều có quyền được bảo vệ sự toàn vẹn cá nhân, phản đối mọi sự xâm hại
+  { has: "Mọi trẻ em đều có quyền được an toàn", right: () => true },
+  // vi khuẩn xung quanh chúng ta (Bài 18; Phiên BS4-5-khoahoc): vi khuẩn là sinh vật; vi khuẩn có nhiều hình dạng (Hình 3)
+  { has: "Vi khuẩn không phải là sinh vật", right: () => false },
+  { has: "Mọi loại vi khuẩn đều có chung một hình dạng", right: () => false },
+  // chức năng của môi trường (Bài 28, Hình 9; Phiên BS4-5-khoahoc): rừng ngập mặn chắn sóng, bảo vệ bờ biển
+  { has: "Rừng ngập mặn ven biển giúp chắn sóng", right: () => true },
   // chức năng của môi trường
   { has: "Nối mỗi ví dụ với chức năng của môi trường", right: (q) => { const r = q.l.map((l) => tra(CHUC_NANG, l)); assert.equal(q.r.filter((x) => !r.includes(x)).length, 1); return r; } },
   { has: "chỉ có những yếu tố của môi trường tự nhiên?", right: (q) => motDung(q, (o) => o.split(", ").every((x) => YEU_TO.includes(low(x)))) },
@@ -261,10 +281,24 @@ DE.forEach((id) => {
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
 });
 Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.concat(S.pool).sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng`);
+  const o = kho.filter((q) => q.topic === t && q.lv === l && (q.src !== S.pool || cu.includes(q)));
+  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.concat(S.pool).sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng cũ`);
   assert.ok(v[l - 1] <= 1, `ô (${t}, mức ${l}) rút nhiều nhất 1 câu`);
 }));
+// câu riêng Phiên BS4-5-khoahoc thêm (sau 25 câu riêng cũ), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có rút
+const THEM = {
+  "Vi khuẩn xung quanh chúng ta|1": 2, "Vi khuẩn xung quanh chúng ta|2": 2, "Vi khuẩn có ích trong chế biến thực phẩm|1": 1, "Vi khuẩn gây bệnh ở người|3": 1,
+  "Sự hình thành cơ thể người|1": 2, "Sự hình thành cơ thể người|2": 2, "Các giai đoạn phát triển của con người|2": 1, "Nam và nữ|1": 2, "Nam và nữ|3": 2,
+  "Chăm sóc sức khoẻ tuổi dậy thì|1": 1, "Phòng tránh bị xâm hại|1": 2, "Phòng tránh bị xâm hại|3": 2, "Chức năng của môi trường đối với sinh vật|1": 2,
+  "Chức năng của môi trường đối với sinh vật|2": 2, "Tác động của con người đến môi trường|2": 1
+};
+{ const d = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+moi.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng mới ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của Khoa học 5 (đề “Ôn chủ đề”; câu trùng tính một lần)
+CHU_DE.forEach((t) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "5-khoahoc.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 2 && !kho.some((q) => q.type === "essay"), "ít nhất 2 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -315,11 +349,11 @@ const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\
 }
 
 /* ---------- dò lộ đáp án (Rút ra N5, N25, RS9; như tests/khoahoc5-ck1.js) giữa mọi cặp câu của kho: đề “Ôn chủ đề” rút chung mọi câu của một
-   chủ đề (chủ đề nào cũng dưới 10 câu nên lấy hết), đề ngẫu nhiên rút chung câu của các chủ đề khác; lời dặn (note) hiện ở màn mở đề nên cũng
-   là “câu kia”. Chữ của câu kia gồm đề bài, lời giải, các ô, đáp án và chữ trong hình. Số (từ 10) chỉ tìm ở vị trí kết quả (ngay sau “=”,
-   “là”, “bằng”, “được”); cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có hai ô liền nhau theo đúng thứ tự; đáp án bằng chữ (lựa
-   chọn đúng, đáp án điền) có ở câu kia thì in ra với DO_LO=1 để người làm xem (đáp án một, hai từ chỉ tính khi câu kia cùng chủ đề), danh
-   sách đã xem ghi ở DA_XEM. ---------- */
+   chủ đề (từ Phiên BS4-5-khoahoc chủ đề nào cũng đúng 10 câu nên lấy hết), đề ngẫu nhiên rút chung câu của các chủ đề khác; lời dặn (note)
+   hiện ở màn mở đề nên cũng là “câu kia”. Chữ của câu kia gồm đề bài, lời giải, các ô, đáp án và chữ trong hình. Số (từ 10) chỉ tìm ở vị trí
+   kết quả (ngay sau “=”, “là”, “bằng”, “được”); cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có hai ô liền nhau theo đúng thứ tự;
+   đáp án bằng chữ (lựa chọn đúng, đáp án điền) có ở câu kia thì in ra với DO_LO=1 để người làm xem (đáp án một, hai từ chỉ tính khi câu kia
+   cùng chủ đề), danh sách đã xem ghi ở DA_XEM. ---------- */
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.ans == null || typeof q.ans === "number" ? [] : [].concat(q.ans), q.l || [], q.r || [], q.svg ? TEXTS(q.svg).map((t) => t.t) : []).map(String);
 const val = (s) => +String(s).replace(/\s/g, "").replace(",", ".");
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
@@ -429,5 +463,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n + " câu đã tính lại hoặc đọc lại hình (" + DE.map((id) => bank(id).questions.length).join(" + ") + " câu của " + DE.length + " đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + kho.filter((q) => q.svg).length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn.");
+console.log(n + " câu đã tính lại hoặc đọc lại hình (" + DE.map((id) => bank(id).questions.length).join(" + ") + " câu của " + DE.length + " đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên: " + cu.length + " câu cũ, " + moi.length + " câu Phiên BS4-5-khoahoc); kho " + kho.length + " câu, " + kho.filter((q) => q.svg).length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn.");
 console.log("KHOAHOC5 CK2 OK");
