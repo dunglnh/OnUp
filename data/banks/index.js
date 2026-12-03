@@ -572,11 +572,12 @@ window.ONTAP_SEED_BANKS = [
       "Bệnh liên quan đến dinh dưỡng": [1, 1, 0], "Thực phẩm an toàn": [1, 0, 1], "Phòng tránh đuối nước": [1, 0, 1],
       "Chuỗi thức ăn": [1, 1, 1], "Vai trò của thực vật trong chuỗi thức ăn": [1, 1, 1] } } },
 
-  /* Lịch sử và Địa lí 4 · Kiểm tra cuối năm học (Kết nối tri thức bản chỉnh sửa năm 2026, Bài 15–26; Phiên N16b). Kho câu = 25 câu
+  /* Lịch sử và Địa lí 4 · Kiểm tra cuối năm học (Kết nối tri thức bản chỉnh sửa năm 2026, Bài 15–26; Phiên N16b). Kho câu = 80 câu
      riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7
      câu trên 13 chủ đề theo tên bài (Bài 24 tách hai chủ đề): Bắc Trung Bộ và Nam Trung Bộ 14 câu (Bài 15–21), Nam Bộ 11 câu (Bài 22–26);
-     mỗi chủ đề 2 câu, riêng “Văn hoá vùng Nam Bộ” 1 câu. Mỗi ô (chủ đề, mức) rút 1 câu và có 3 câu: một câu ở mỗi đề cố định, một câu
-     riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu tự luận. */
+     mỗi chủ đề 2 câu, riêng “Văn hoá vùng Nam Bộ” 1 câu. Mỗi ô (chủ đề, mức) rút 1 câu; hai đề cố định và 25 câu riêng đầu mỗi ô một
+     câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên BS4-lsdl thêm 55 câu riêng để mỗi chủ đề có 10 câu chấm tự động cho
+     đề “Ôn chủ đề”. Không có câu tự luận. */
   { id: "lsdl4-ck2-de1", title: "Lịch sử và Địa lí 4 · Cuối năm · Đề 1", grade: 4, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "4-lsdl.js" },
   { id: "lsdl4-ck2-de2", title: "Lịch sử và Địa lí 4 · Cuối năm · Đề 2", grade: 4, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "4-lsdl.js" },
   { id: "lsdl4-ck2-ngau-nhien", title: "Lịch sử và Địa lí 4 · Cuối năm · Đề ngẫu nhiên", grade: 4, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "4-lsdl.js",
@@ -2397,11 +2398,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Thiên nhiên Đồng bằng Bắc Bộ", 6, "ck1"], ["Dân cư, sản xuất ở Đồng bằng Bắc Bộ", 7, "ck1"],
     ["Sông Hồng và văn minh sông Hồng", 9, "ck1"], ["Thăng Long – Hà Nội", 9, "ck1"], ["Văn Miếu – Quốc Tử Giám", 10, "ck1"],
     ["Văn hoá vùng Trung du và miền núi phía Bắc", 6, "ck1"], ["Văn hoá vùng Đồng bằng Bắc Bộ", 5, "ck1"],
-    ["Thiên nhiên Bắc Trung Bộ và Nam Trung Bộ", 6, "ck2"], ["Dân cư, sản xuất ở Bắc Trung Bộ và Nam Trung Bộ", 6, "ck2"],
-    ["Văn hoá vùng Bắc Trung Bộ và Nam Trung Bộ", 6, "ck2"], ["Truyền thống yêu nước, cách mạng ở Bắc Trung Bộ và Nam Trung Bộ", 6, "ck2"],
-    ["Cố đô Huế", 6, "ck2"], ["Phố cổ Hội An", 6, "ck2"], ["Lễ hội Cồng chiêng Tây Nguyên", 6, "ck2"], ["Thiên nhiên Nam Bộ", 6, "ck2"],
-    ["Dân cư, sản xuất ở Nam Bộ", 6, "ck2"], ["Văn hoá vùng Nam Bộ", 3, "ck2"], ["Truyền thống yêu nước, cách mạng ở Nam Bộ", 6, "ck2"],
-    ["Thành phố Hồ Chí Minh", 6, "ck2"], ["Địa đạo Củ Chi", 6, "ck2"]
+    ["Thiên nhiên Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"], ["Dân cư, sản xuất ở Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"],
+    ["Văn hoá vùng Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"], ["Truyền thống yêu nước, cách mạng ở Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"],
+    ["Cố đô Huế", 10, "ck2"], ["Phố cổ Hội An", 10, "ck2"], ["Lễ hội Cồng chiêng Tây Nguyên", 10, "ck2"], ["Thiên nhiên Nam Bộ", 10, "ck2"],
+    ["Dân cư, sản xuất ở Nam Bộ", 10, "ck2"], ["Văn hoá vùng Nam Bộ", 10, "ck2"], ["Truyền thống yêu nước, cách mạng ở Nam Bộ", 10, "ck2"],
+    ["Thành phố Hồ Chí Minh", 10, "ck2"], ["Địa đạo Củ Chi", 10, "ck2"]
   ],
   "4-ta.js": [
     ["Unit 1 · My Friends", 6, "ck1"], ["Unit 2 · Time and Daily Routines", 8, "ck1"], ["Unit 3 · My Week", 6, "ck1"],
