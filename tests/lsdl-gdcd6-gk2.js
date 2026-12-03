@@ -1,5 +1,10 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 6 giữa kì II của Phiên N12: Lịch sử và Địa lí (data/banks/6-lsdl.js) và
-// GDCD (6-gdcd.js). Mỗi ngân hàng = Đề 1 + Đề 2 (25 câu mỗi đề, cùng chia theo ma trận) + đề ngẫu nhiên không có câu riêng.
+// GDCD (6-gdcd.js). Mỗi ngân hàng = Đề 1 + Đề 2 (25 câu mỗi đề, cùng chia theo ma trận) + câu riêng của đề ngẫu nhiên (chỉ ở các ô ghi ở
+// THEM: Phiên BS6-lsdl-a thêm 70 câu riêng Lịch sử và Địa lí để 12 chủ đề có 10 câu cho đề “Ôn chủ đề”; GDCD không có câu riêng).
+// Câu riêng mới có số liệu, hình cũng được tính lại, đọc lại ở đây: số năm nước Âu Lạc tồn tại (hai năm TCN: trừ), lượng mưa trung bình
+// năm từ lượng mưa nhiều năm, tỉ lệ hạt khoáng trong đất (SO_LIEU), sáu biểu đồ nhiệt độ – lượng mưa mới (địa điểm E, G, H, K, L, M:
+// tháng lạnh nhất, mưa ít nhất; tháng nóng nhất có phải tháng mưa ít nhất; nhiệt độ của tháng mưa nhiều nhất; chênh lệch lượng mưa;
+// xếp đới khí hậu theo nhiệt độ các tháng; tổng lượng mưa ba tháng).
 // Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề ghi ở id); so đáp
 // án với kết quả tính bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0]. Lịch sử và Địa lí: số năm (từ năm TCN
 // đến năm Công nguyên: cộng hai số năm, như các ngân hàng trước), nhiệt độ trung bình ngày, năm, tổng lượng mưa năm (đọc số liệu
@@ -10,8 +15,10 @@
 // cũng phải có kiểm tra ở đây; câu có hình nào cũng phải được đọc lại hình (docBieuDo, docVongTuanHoan).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ tự bài như hai đề; cả
 // hai đề chia đúng theo ma trận (nên ô nào cũng có gấp đôi số câu ô đó rút); mỗi kho có ít nhất 3 câu đúng/sai 4 ý, không có câu
-// tự luận; rút thử nhiều lần ra đúng ma trận, không ghi chú; học sinh đã làm hết một đề cố định thì đề ngẫu nhiên rút đúng 25 câu
-// của đề kia.
+// tự luận; rút thử nhiều lần ra đúng ma trận, không ghi chú, gặp đủ câu của kho; câu riêng chỉ ở ô có rút câu; học sinh đã làm hết
+// một đề cố định thì đề ngẫu nhiên không rút lại câu của đề đó; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có
+// sẵn của môn (gộp mọi kì của khối 6, câu trùng tính một lần theo Quiz.key; đề “Ôn chủ đề” rút 10 câu); đề bài của câu riêng không
+// có chuỗi 6 từ (bỏ dấu) trùng đề bài câu khác của kho.
 // Chạy: node tests/lsdl-gdcd6-gk2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -23,11 +30,35 @@ const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz;
-const ma = (m) => ({ de1: m + "6-gk2-de1", de2: m + "6-gk2-de2", pool: m + "6-gk2-ngau-nhien" });
+const ma = (m) => ({ m, de1: m + "6-gk2-de1", de2: m + "6-gk2-de2", pool: m + "6-gk2-ngau-nhien" });
 const L = ma("lsdl"), G = ma("gdcd");
+/* câu riêng của đề ngẫu nhiên: Phiên BS6-lsdl-a thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có
+   rút của ma trận, ô nhiều mức chia theo tỉ lệ ô */
+const THEM = {
+  lsdl: {
+    "Các quốc gia sơ kì ở Đông Nam Á|1": 3, "Các quốc gia sơ kì ở Đông Nam Á|2": 3,
+    "Các vương quốc phong kiến ở Đông Nam Á|1": 3, "Các vương quốc phong kiến ở Đông Nam Á|2": 3,
+    "Giao lưu văn hóa ở Đông Nam Á|1": 3, "Giao lưu văn hóa ở Đông Nam Á|3": 3,
+    "Nhà nước Văn Lang, Âu Lạc|1": 1, "Nhà nước Văn Lang, Âu Lạc|2": 2, "Nhà nước Văn Lang, Âu Lạc|3": 1,
+    "Thời Bắc thuộc|1": 2, "Thời Bắc thuộc|2": 1, "Thời Bắc thuộc|3": 1,
+    "Nhiệt độ không khí, mây và mưa|1": 2, "Nhiệt độ không khí, mây và mưa|2": 1, "Nhiệt độ không khí, mây và mưa|3": 1,
+    "Thời tiết, khí hậu và biến đổi khí hậu|1": 1, "Thời tiết, khí hậu và biến đổi khí hậu|2": 1, "Thời tiết, khí hậu và biến đổi khí hậu|3": 2,
+    "Biểu đồ nhiệt độ, lượng mưa|2": 3, "Biểu đồ nhiệt độ, lượng mưa|3": 3,
+    "Thủy quyển, vòng tuần hoàn của nước|2": 8,
+    "Sông, hồ, nước ngầm, băng hà|1": 3, "Sông, hồ, nước ngầm, băng hà|3": 3,
+    "Biển và đại dương|1": 8,
+    "Lớp đất trên Trái Đất|1": 8
+  },
+  gdcd: {}
+};
+/* số liệu của sách in năm 2026 dùng ở câu riêng (Phiên BS6-lsdl-a): Bài 14, 15 (Âu Lạc ra đời khoảng năm 208 TCN, năm 179 TCN Triệu Đà
+   chiếm Âu Lạc), Bài 22 (hình tỉ lệ trung bình các thành phần trong đất: hạt khoáng 45%, không khí 25%, nước 25%, chất hữu cơ 5%) */
+const SO_LIEU = { auLac: [208, 179], datKhoang: 45, datThanhPhan: [45, 25, 25, 5] };
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
+const nghin = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " "); // 1820 → “1 820” (số từ 1 000 viết có khoảng trắng)
+const tang = (a) => [...a].sort((x, y) => x - y);
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 const soSau = (s, mark) => { const i = s.indexOf(mark); assert.ok(i >= 0, "thiếu “" + mark + "”"); return s.slice(i + mark.length).split(".")[0].split(",").map((t) => +t.trim()); };
 
@@ -170,6 +201,59 @@ const CHECKS = [
   { id: L.de2, has: "Lượng mưa trung bình các tháng (mm) của địa điểm D", right: (q) => {
     const r = soSau(q.q, "lần lượt là:"); assert.equal(r.length, 12); assert.equal(q.unit, "mm");
     assert.ok(q.x.includes(`${r.join(" + ")} = 1 664`)); return sum(r); } },
+  // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS6-lsdl-a)
+  { id: L.pool, has: "Nước Âu Lạc ra đời khoảng năm 208 TCN và mất vào năm 179 TCN", right: (q) => {
+    const [ra, mat] = SO_LIEU.auLac, m = q.q.match(/năm (\d+) TCN và mất vào năm (\d+) TCN/);
+    assert.deepEqual([+m[1], +m[2]], [ra, mat], "hai mốc đúng sách"); assert.equal(q.unit, "năm");
+    assert.ok(q.x.includes(`${ra} − ${mat} = ${ra - mat}`)); return ra - mat; } }, // hai năm cùng trước Công nguyên: lấy năm lớn trừ năm nhỏ
+  { id: L.pool, has: "Tổng lượng mưa đo được ở một trạm khí tượng trong 5 năm liên tiếp", right: (q) => {
+    const r = [...q.q.split("Từ số liệu")[0].matchAll(/(\d{1,3}(?: \d{3})*) mm/g)].map((x) => +x[1].replace(/ /g, "")), s = sum(r);
+    assert.equal(r.length, 5); assert.equal(q.unit, "mm"); assert.equal(s % 5, 0, "lượng mưa trung bình năm là số nguyên");
+    assert.ok(q.x.includes(`(${r.map(nghin).join(" + ")}) : 5 = ${nghin(s)} : 5 = ${nghin(s / 5)}`)); return s / 5; } },
+  { id: L.pool, has: "Ở địa điểm E (biểu đồ dưới đây), tháng lạnh nhất và tháng mưa ít nhất", right: (q) => {
+    const { mua, nhiet } = docBieuDo(q.svg), t = viTriNho(nhiet), r = viTriNho(mua);
+    assert.ok(tang(nhiet)[1] - tang(nhiet)[0] >= 2 && tang(mua)[1] - tang(mua)[0] >= 20, "điểm thấp nhất của đường, cột thấp nhất nhìn rõ");
+    assert.ok(q.x.includes(`tháng ${t} (${Math.min(...nhiet)} °C)`) && q.x.includes(`tháng ${r} (${Math.min(...mua)} mm)`), "lời giải ghi đúng số liệu đọc trên biểu đồ");
+    return `Tháng ${t} và tháng ${r}`; } },
+  { id: L.pool, has: "Ở địa điểm G (biểu đồ dưới đây), tháng nóng nhất cũng chính là tháng mưa ít nhất", right: (q) => {
+    const { mua, nhiet } = docBieuDo(q.svg), t = viTriLon(nhiet), r = viTriNho(mua);
+    assert.ok(tang(nhiet)[11] - tang(nhiet)[10] >= 2 && tang(mua)[1] - tang(mua)[0] >= 20, "đỉnh của đường, cột thấp nhất nhìn rõ");
+    assert.ok(q.x.includes(`tháng ${t} (${Math.max(...nhiet)} °C)`) && q.x.includes(`tháng ${r} (${Math.min(...mua)} mm)`), "lời giải ghi đúng số liệu đọc trên biểu đồ");
+    return t === r; } },
+  { id: L.pool, has: "Ở địa điểm H (biểu đồ dưới đây), tháng mưa nhiều nhất có nhiệt độ", right: (q) => {
+    const { mua, nhiet } = docBieuDo(q.svg), r = viTriLon(mua), t = nhiet[r - 1];
+    assert.ok(tang(mua)[11] - tang(mua)[10] >= 40, "cột cao nhất nhìn rõ"); assert.equal(t % 5, 0, "chấm của tháng mưa nhiều nhất nằm đúng trên đường lưới");
+    assert.ok(q.tol === 1 && q.unit === "°C" && q.x.includes(`cao nhất ở tháng ${r};`) && q.x.includes(`tháng ${r} nằm đúng trên vạch ${t} °C`)); return t; } },
+  { id: L.pool, has: "Ở địa điểm K (biểu đồ dưới đây), lượng mưa của tháng mưa nhiều nhất hơn", right: (q) => {
+    const { mua } = docBieuDo(q.svg), hi = Math.max(...mua), lo = Math.min(...mua);
+    assert.ok(hi % 50 === 0 && lo % 50 === 0, "cột cao nhất, thấp nhất đúng trên đường lưới (đọc được chính xác)");
+    assert.ok(tang(mua)[11] - tang(mua)[10] >= 40 && tang(mua)[1] - tang(mua)[0] >= 40, "cột cao nhất, thấp nhất nhìn rõ");
+    assert.ok(q.tol === 10 && q.unit === "mm" && q.x.includes(`tháng ${viTriLon(mua)} (${hi} mm)`) && q.x.includes(`tháng ${viTriNho(mua)} (${lo} mm)`) && q.x.includes(`${hi} − ${lo} = ${hi - lo}`));
+    return hi - lo; } },
+  { id: L.pool, has: "Dựa vào biểu đồ, địa điểm L thuộc đới khí hậu nào", right: (q) => {
+    const { mua, nhiet } = docBieuDo(q.svg), hi = Math.max(...nhiet), tb = sum(nhiet) / 12;
+    // Bài 17: đới nóng có nhiệt độ trung bình năm từ 20 °C; ôn đới dưới 20 °C, tháng nóng nhất từ 10 °C; hàn đới tháng nào cũng dưới 10 °C
+    const doi = nhiet.every((t) => t < 10) ? "Hàn đới" : tb >= 20 ? "Nhiệt đới" : hi >= 10 ? "Ôn đới" : "?";
+    // lí do ghi sau “vì” của từng lựa chọn: đúng với biểu đồ chỉ ở đáp án đúng
+    const ly = (o) => {
+      let m;
+      if ((m = /tháng nào cũng có nhiệt độ trên (\d+) °C$/.exec(o))) return nhiet.every((t) => t > +m[1]);
+      if ((m = /tháng nào cũng có nhiệt độ dưới (\d+) °C$/.exec(o))) return nhiet.every((t) => t < +m[1]);
+      if ((m = /tháng nào cũng có lượng mưa trên (\d+) mm$/.exec(o))) return mua.every((v) => v > +m[1]);
+      if ((m = /nhiều tháng dưới (\d+) °C, tháng ấm nhất trên (\d+) °C$/.exec(o))) return nhiet.filter((t) => t < +m[1]).length > 6 && hi > +m[2];
+      return assert.fail("không đọc được lí do: " + o);
+    };
+    q.o.forEach((o, i) => assert.equal(ly(o), i === 0, "lí do của lựa chọn: " + o));
+    assert.ok(q.x.includes(`(tháng ${viTriLon(nhiet)}) khoảng ${hi} °C`) && mua.every((v) => v < 100) && q.x.includes("thấp hơn vạch 100 mm"), "lời giải ghi đúng số liệu");
+    return q.o.find((o) => o.startsWith(doi + ", vì")); } },
+  { id: L.pool, has: "Ở địa điểm M (biểu đồ dưới đây), tổng lượng mưa của ba tháng", right: (q) => {
+    const { mua } = docBieuDo(q.svg), th = q.q.match(/ba tháng (\d+), (\d+) và (\d+)/).slice(1).map(Number), v = th.map((m) => mua[m - 1]);
+    assert.ok(v.every((x) => x % 50 === 0), "cột của ba tháng đúng trên đường lưới (đọc được chính xác)");
+    th.forEach((m, i) => assert.ok(q.x.includes(`tháng ${m} khoảng ${v[i]} mm`), "lời giải đọc đúng cột tháng " + m));
+    assert.ok(q.tol === 10 && q.unit === "mm" && q.x.includes(`${v.join(" + ")} = ${sum(v)}`)); return sum(v); } },
+  { id: L.pool, has: "Trong đất, hạt khoáng chiếm tỉ lệ trung bình khoảng bao nhiêu phần trăm", right: (q) => {
+    assert.equal(sum(SO_LIEU.datThanhPhan), 100); assert.equal(q.unit, "%"); assert.ok(q.x.includes(`khoảng ${SO_LIEU.datKhoang}%`));
+    return SO_LIEU.datKhoang; } }, // số liệu của sách, không phải phép tính
   // GDCD: Đề 2
   { id: G.de2, has: "Mỗi tuần Duy để dành được 25 000 đồng", right: (q) => { assert.ok(q.q.includes("giá 150 000 đồng") && q.unit === "tuần"); return Math.ceil(150000 / 25000); } }
 ];
@@ -182,7 +266,10 @@ const KHO = {}; // mã pool → câu trong kho (câu của hai đề, mỗi câu
   assert.ok(d1.minutes === d2.minutes && d2.minutes === p.minutes, s.pool + ": cùng số phút");
   assert.equal(d1.questions.length, 25); assert.equal(d2.questions.length, 25);
   KHO[s.pool] = p.questions;
-  assert.equal(p.questions.length, 50, s.pool + ": 50 câu, không có câu riêng");
+  const rieng = p.questions.filter((q) => q.src === s.pool), dem = {};
+  rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; });
+  assert.deepEqual(dem, THEM[s.m], s.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM");
+  assert.equal(p.questions.length, 50 + rieng.length, s.pool + ": kho = 50 câu của hai đề cố định + câu riêng");
 });
 const kho = Object.values(KHO).flat();
 let n = 0;
@@ -192,7 +279,7 @@ CHECKS.forEach((c) => {
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.o[0];
+  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf" ? q.a : q.o[0];
   assert.ok(typeof want === "number" ? typeof got === "number" && close(got, want) : got === want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   if (c.more) c.more(q);
@@ -222,16 +309,30 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, `${s.pool}: rút đúng ma trận ở chủ đề ${t}`));
     d.questions.forEach((q) => seen.add(Quiz.key(q)));
   }
-  assert.equal(seen.size, 50, s.pool + ": 300 lần rút thử phải gặp đủ 50 câu của kho");
-  // học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên rút đúng 25 câu của đề kia
+  assert.equal(seen.size, K.length, s.pool + ": 300 lần rút thử phải gặp đủ câu của kho");
+  // câu riêng nằm ở ô có rút câu
+  K.filter((q) => q.src === s.pool).forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, s.pool + ": câu riêng ở ô không rút: " + q.q.slice(0, 50)));
+  // học sinh đã làm hết một đề cố định (đúng cả): không rút lại câu của đề đó (rút câu của đề kia và câu riêng)
   [[s.de1, s.de2], [s.de2, s.de1]].forEach(([lam, con]) => {
     const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null); // lịch sử câu như PoolHist
     for (let k = 0; k < 30; k++) {
       const d = Quiz.draw(p, hist);
       assert.equal(d.notes.length, 0); assert.equal(d.questions.length, 25);
-      assert.ok(d.questions.every((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì rút toàn câu của ${con}`);
+      assert.ok(d.questions.every((q) => q.src !== lam) && d.questions.some((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
     }
   });
+  // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của môn (gộp mọi kì của khối 6; đề “Ôn chủ đề” rút 10 câu)
+  const cauMon = new Map();
+  BANKS.filter((b) => b.grade === 6 && b.subject === p.subject).forEach((b) => (b.pool ? b.questions.filter((q) => q.src === b.id) : b.questions)
+    .filter((q) => q.type !== "essay").forEach((q) => cauMon.set(Quiz.key(q), q)));
+  Object.keys(M).forEach((t) => { const c = [...cauMon.values()].filter((q) => q.topic === t).length; assert.ok(c >= 10, `${s.pool}: chủ đề “${t}” chỉ có ${c} câu chấm tự động`); });
+  // đề bài của câu riêng không có chuỗi 6 từ trùng đề bài câu khác của kho (bỏ dấu, bỏ cụm hỏi chung)
+  const tu6 = (q) => { const w = q.q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/moi (nhan xet|y) sau dung hay sai/g, " ").replace(/[^a-z0-9]+/g, " ").trim().split(" ");
+    return new Set(w.slice(5).map((x, i) => w.slice(i, i + 6).join(" "))); };
+  K.filter((q) => q.src === s.pool).forEach((a) => K.filter((b) => b !== a).forEach((b) => {
+    const A = tu6(a), chung = [...tu6(b)].filter((c) => A.has(c));
+    assert.equal(chung.length, 0, `${s.pool}: đề bài câu riêng trùng chuỗi 6 từ “${chung[0]}” với câu khác của kho: ${a.q.slice(0, 50)}`);
+  }));
 });
-console.log(n, "câu đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu, 2 ma trận 10 – 8 – 7.");
+console.log(n, "câu đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu (" + kho.filter((q) => q.src === L.pool).length + " câu riêng Lịch sử và Địa lí), 2 ma trận 10 – 8 – 7.");
 console.log("MATH OK");
