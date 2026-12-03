@@ -1,6 +1,6 @@
 // Kiểm tra ngân hàng Lịch sử và Địa lí 4 cuối năm của Phiên N16b (data/banks/4-lsdl.js, lsdl4-ck2-*), theo mẫu tests/khoahoc4-ck2.js.
-// Kho = Đề 1 + Đề 2 (25 câu mỗi đề, chia đúng ma trận) + 25 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có đúng 3 câu: một ở
-// mỗi đề cố định, một câu riêng. Câu có hình, có số năm hoặc có thứ tự được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong
+// Kho = Đề 1 + Đề 2 (25 câu mỗi đề, chia đúng ma trận) + 80 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có một câu ở mỗi đề
+// cố định và một trong 25 câu riêng đầu. Câu có hình, có số năm hoặc có thứ tự được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong
 // kho, đúng đề ghi ở id) và tính lại đáp án bằng code: trắc nghiệm o[0], trả lời bằng số ans, sắp xếp o, nối cột l, r. Hình đọc lại
 // từ chuỗi SVG: bảng lượng mưa 12 tháng (tháng có lượng mưa từ 100 mm trở lên là mùa mưa, không tháng nào cách 100 mm dưới 20 mm),
 // mặt cắt địa hình từ tây sang đông (phần số 1 ở phía tây, cao và bằng phẳng là cao nguyên; số 2 có đỉnh nhọn là dãy núi; số 3 thấp,
@@ -12,10 +12,13 @@
 // Rồi kiểm tra mức độ, ma trận (10 Biết, 8 Hiểu, 7 Vận dụng), kiểu Đ/S của câu đúng/sai 4 ý không lặp quá một phần ba, đáp án đúng
 // không dài hơn hẳn lựa chọn sai, tên vùng như sách chỉnh sửa năm 2026 (không “Duyên hải miền Trung”, “Tây Nguyên” chỉ trong tên lễ
 // hội, “Đông Nam Bộ” chỉ là khu vực, không hỏi “thuộc tỉnh nào”), đề bài không trùng câu nào khác trong file, rút thử nhiều lần (đúng
-// ma trận, gặp đủ 75 câu; đã làm hết một đề cố định thì không rút lại câu của đề đó) và dò lộ đáp án giữa các câu rút được cùng lúc
-// (khác ô; bộ dò theo tests/khoahoc4-ck2.js): số ở vị trí kết quả, năm của các sự kiện trong câu đúng/sai về thứ tự thời gian, cặp
+// ma trận, gặp đủ mọi câu của kho; đã làm hết một đề cố định thì không rút lại câu của đề đó) và dò lộ đáp án giữa các câu rút được
+// cùng lúc (khác ô, hoặc cùng chủ đề; bộ dò theo tests/khoahoc4-ck2.js): số ở vị trí kết quả, năm của các sự kiện trong câu đúng/sai về thứ tự thời gian, cặp
 // nối có cả hai vế, chuỗi của câu sắp xếp;
 // đáp án bằng chữ có ở câu kia thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM.
+// Phiên BS4-lsdl thêm 55 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở
+// THEM (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Lịch sử và Địa lí 4); câu
+// số năm mới tính lại như câu cũ; dò lộ xét thêm mọi cặp câu cùng chủ đề (đề “Ôn chủ đề” rút chung cả chủ đề, nên cả hai câu cùng ô).
 // Có sách ở ../OnUp-Book/lop-4/lich-su-dia-li-4/chu.txt (repo riêng tư, mục 4 của docs/KE-HOACH-NOI-DUNG.md) thì so mọi trường chữ
 // của câu với chữ OCR của sách sau khi bỏ dấu, gộp nguyên âm và gộp các tên riêng nhiều chữ (tên vùng, tên di sản) thành một từ:
 // không có chuỗi 8 từ liền nhau trùng sách; DO_SACH=1 in cả chuỗi 6 từ để xem tay. Không có sách thì bỏ qua bước này. So thêm với
@@ -226,7 +229,9 @@ assert.deepEqual(p.pool.from, [S.de1, S.de2], "from là Đề 1 và Đề 2");
 assert.ok(d1.minutes === 35 && d2.minutes === 35 && p.minutes === 35, "35 phút");
 assert.equal(d1.questions.length, 25); assert.equal(d2.questions.length, 25);
 const kho = p.questions;
-assert.equal(kho.length, 75, "kho 75 câu: 50 câu của hai đề, 25 câu riêng");
+const mine = kho.filter((q) => q.src === S.pool), cu = mine.slice(0, 25), moi = mine.slice(25);
+assert.equal(kho.length, 130, "kho 130 câu: 50 câu của hai đề, 25 câu riêng cũ, 55 câu riêng Phiên BS4-lsdl thêm");
+assert.equal(mine.length, 25 + 55, "25 câu riêng cũ và 55 câu riêng Phiên BS4-lsdl thêm");
 let n = 0;
 const checked = new Set();
 CHECKS.forEach((c) => {
@@ -263,10 +268,29 @@ assert.deepEqual(Object.keys(M).map((t) => sum(M[t])), [2, 2, 2, 2, 2, 2, 2, 2, 
   assert.deepEqual([...new Set(d.map((q) => q.topic))], Object.keys(M), `Đề ${i + 1} đủ chủ đề, theo thứ tự của ma trận`);
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `Đề ${i + 1} đúng ma trận ở chủ đề ${t}`));
 });
+// hai đề cố định và 25 câu riêng cũ: mỗi ô có rút một câu ở mỗi đề, một câu riêng
 Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? [S.de1, S.de2, S.pool].sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng`);
+  const o = kho.filter((q) => q.topic === t && q.lv === l && (q.src !== S.pool || cu.includes(q)));
+  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? [S.de1, S.de2, S.pool].sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng cũ`);
 }));
+// câu riêng Phiên BS4-lsdl thêm (sau 25 câu riêng cũ), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có rút
+const THEM = {
+  "Thiên nhiên Bắc Trung Bộ và Nam Trung Bộ|1": 2, "Thiên nhiên Bắc Trung Bộ và Nam Trung Bộ|3": 2,
+  "Dân cư, sản xuất ở Bắc Trung Bộ và Nam Trung Bộ|1": 2, "Dân cư, sản xuất ở Bắc Trung Bộ và Nam Trung Bộ|2": 2,
+  "Văn hoá vùng Bắc Trung Bộ và Nam Trung Bộ|1": 2, "Văn hoá vùng Bắc Trung Bộ và Nam Trung Bộ|2": 2,
+  "Truyền thống yêu nước, cách mạng ở Bắc Trung Bộ và Nam Trung Bộ|1": 2, "Truyền thống yêu nước, cách mạng ở Bắc Trung Bộ và Nam Trung Bộ|3": 2,
+  "Cố đô Huế|1": 2, "Cố đô Huế|3": 2, "Phố cổ Hội An|1": 2, "Phố cổ Hội An|2": 2, "Lễ hội Cồng chiêng Tây Nguyên|2": 2, "Lễ hội Cồng chiêng Tây Nguyên|3": 2,
+  "Thiên nhiên Nam Bộ|1": 2, "Thiên nhiên Nam Bộ|2": 2, "Dân cư, sản xuất ở Nam Bộ|2": 2, "Dân cư, sản xuất ở Nam Bộ|3": 2, "Văn hoá vùng Nam Bộ|1": 7,
+  "Truyền thống yêu nước, cách mạng ở Nam Bộ|2": 2, "Truyền thống yêu nước, cách mạng ở Nam Bộ|3": 2,
+  "Thành phố Hồ Chí Minh|1": 2, "Thành phố Hồ Chí Minh|2": 2, "Địa đạo Củ Chi|1": 2, "Địa đạo Củ Chi|3": 2
+};
+{ const d = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+moi.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng mới ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của Lịch sử và Địa lí 4 (đề “Ôn chủ đề”; câu trùng tính một lần)
+Object.keys(M).forEach((t) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "4-lsdl.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 4 && !kho.some((q) => q.type === "essay"), "ít nhất 4 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -296,7 +320,7 @@ for (let k = 0; k < 400; k++) {
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, `rút đúng ma trận ở chủ đề ${t}`));
   d.questions.forEach((q) => seen.add(Quiz.key(q)));
 }
-assert.equal(seen.size, 75, "400 lần rút thử phải gặp đủ 75 câu của kho");
+assert.equal(seen.size, kho.length, "400 lần rút thử phải gặp đủ " + kho.length + " câu của kho");
 // học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên không rút lại câu của đề đó; làm hết cả hai đề thì rút đúng 25 câu riêng
 [[S.de1], [S.de2], [S.de1, S.de2]].forEach((lam) => {
   const hist = (q) => (lam.includes(q.src) ? { done: 1, wrong: 0 } : null);
@@ -314,8 +338,8 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
   deBai.filter((d) => /-ck2-/.test(d.at)).forEach((d) => { const cung = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung, [d.at], "đề bài trùng: " + cung.join(", ")); });
 }
 
-/* ---------- dò lộ đáp án (Rút ra N5) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức); mọi ô của kho này rút 1 câu, và mỗi đề
-   cố định có một câu mỗi ô, nên hai câu cùng ô không bao giờ cùng một đề. Số (từ hai chữ số) chỉ tìm ở vị trí kết quả của câu kia;
+/* ---------- dò lộ đáp án (Rút ra N5) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức), hoặc cùng chủ đề (đề “Ôn chủ đề” rút
+   chung mọi câu của chủ đề, kể cả hai câu cùng ô; Phiên BS4-lsdl). Số (từ hai chữ số) chỉ tìm ở vị trí kết quả của câu kia;
    câu đúng/sai về thứ tự thời gian: năm của các sự kiện không có ở câu kia; cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có cả chuỗi
    (“A → B → C”). Lựa chọn đúng, đáp án điền có ở câu kia thì in ra với DO_LO=1, danh sách đã xem ở DA_XEM. ---------- */
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,]| \d)/gu)].map((m) => val(m[1]));
@@ -328,7 +352,7 @@ const doLo = (qs, tenCau) => {
     const nam = (namCua.get(q) || []).map(String);
     const xep = q.type === "order" ? [q.o.join(" → ").toLowerCase()] : [];
     qs.forEach((p2, j) => {
-      if (j === i || (p2.topic === q.topic && p2.lv === q.lv)) return;
+      if (j === i) return;
       const C = chu(p2), T = C.map((s) => s.toLowerCase()), at = `${tenCau(p2)} → ${tenCau(q)}: `;
       so.filter((x) => C.flatMap(soKQ).some((y) => close(x, y))).forEach((x) => lo.push(at + x));
       nam.filter((y) => T.some((t) => coCum(t, y))).forEach((y) => lo.push(at + "năm " + y));
@@ -346,11 +370,14 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // đã xem (Phiên N16b): “cao nguyên” ở các câu kia là tên vùng, tên cao nguyên (vùng cao nguyên, cao nguyên Mơ Nông…), không cho biết
 // phần nào của mặt cắt là cao nguyên; “phía tây” ở các câu kia nói về địa hình, vị trí của cả vùng, không nói chùa Thiên Mụ ở phía nào
 // Kinh thành; “Đinh Núp” ở de1#7 chỉ là một lựa chọn sai (tên người), không cho biết ông là người dân tộc nào.
+// đã xem (Phiên BS4-lsdl, thêm cặp cùng chủ đề của đề “Ôn chủ đề”; 55 câu riêng mới không có dòng nào): “cao nguyên” ở ý b của de1#1
+// (đi về phía tây gặp đồi núi và cao nguyên) và tên các cao nguyên ở de2#1 không cho biết phần nào của mặt cắt là cao nguyên (phía tây
+// của mặt cắt có cả dãy núi); “Sông Đồng Nai” ở de2#15 chỉ là một lựa chọn sai, không cho biết sông chảy qua khu vực nào.
 const DA_XEM = [
-  "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên", "de1#14 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên",
-  "de2#17 → ngau-nhien#1: Cao nguyên",
+  "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên", "de1#14 → ngau-nhien#1: Cao nguyên",
+  "de2#1 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên", "de2#17 → ngau-nhien#1: Cao nguyên",
   "ngau-nhien#1 → ngau-nhien#10: Phía tây", "de1#1 → ngau-nhien#10: Phía tây", "de2#1 → ngau-nhien#10: Phía tây", "de2#13 → ngau-nhien#10: Phía tây",
-  "de1#7 → de2#8: Đinh Núp"
+  "de2#15 → ngau-nhien#15: Sông Đồng Nai", "de1#7 → de2#8: Đinh Núp"
 ];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
@@ -401,5 +428,5 @@ if (fs.existsSync(SACH)) {
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng đề khác (xem tay):\n" + [...new Set(bao(5))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng đề khác trong data/banks/");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu, ma trận 10 – 8 – 7 trên " + Object.keys(M).length + " chủ đề.");
+console.log(n, "câu đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu (" + cu.length + " câu riêng cũ, " + moi.length + " câu riêng Phiên BS4-lsdl), ma trận 10 – 8 – 7 trên " + Object.keys(M).length + " chủ đề.");
 console.log("MATH OK");
