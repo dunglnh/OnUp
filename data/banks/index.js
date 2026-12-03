@@ -2464,12 +2464,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Biển, đảo Việt Nam", 6, "ck1"], ["Dân cư và dân tộc ở Việt Nam", 9, "ck1"], ["Nhà nước Văn Lang, Nhà nước Âu Lạc", 6, "ck1"],
     ["Vương quốc Phù Nam", 6, "ck1"], ["Vương quốc Chăm-pa", 6, "ck1"], ["Đấu tranh giành độc lập thời kì Bắc thuộc", 9, "ck1"],
     ["Triều Lý và việc định đô ở Thăng Long", 6, "ck1"], ["Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", 9, "ck1"],
-    ["Khởi nghĩa Lam Sơn và Triều Hậu Lê", 6, "ck2"], ["Triều Nguyễn", 6, "ck2"], ["Cách mạng tháng Tám năm 1945", 6, "ck2"],
-    ["Chiến dịch Điện Biên Phủ năm 1954", 6, "ck2"], ["Chiến dịch Hồ Chí Minh năm 1975", 6, "ck2"], ["Đất nước Đổi mới", 3, "ck2"],
-    ["Nước Cộng hoà Nhân dân Trung Hoa", 6, "ck2"], ["Nước Cộng hoà Dân chủ Nhân dân Lào", 3, "ck2"], ["Vương quốc Cam-pu-chia", 3, "ck2"],
-    ["Hiệp hội các quốc gia Đông Nam Á", 6, "ck2"], ["Các châu lục và đại dương trên thế giới", 6, "ck2"],
-    ["Dân số và các chủng tộc chính trên thế giới", 6, "ck2"], ["Văn minh Ai Cập", 3, "ck2"], ["Văn minh Hy Lạp", 3, "ck2"],
-    ["Xây dựng thế giới xanh – sạch – đẹp", 3, "ck2"], ["Xây dựng thế giới hoà bình", 3, "ck2"]
+    ["Khởi nghĩa Lam Sơn và Triều Hậu Lê", 10, "ck2"], ["Triều Nguyễn", 10, "ck2"], ["Cách mạng tháng Tám năm 1945", 10, "ck2"],
+    ["Chiến dịch Điện Biên Phủ năm 1954", 10, "ck2"], ["Chiến dịch Hồ Chí Minh năm 1975", 10, "ck2"], ["Đất nước Đổi mới", 10, "ck2"],
+    ["Nước Cộng hoà Nhân dân Trung Hoa", 10, "ck2"], ["Nước Cộng hoà Dân chủ Nhân dân Lào", 10, "ck2"], ["Vương quốc Cam-pu-chia", 10, "ck2"],
+    ["Hiệp hội các quốc gia Đông Nam Á", 10, "ck2"], ["Các châu lục và đại dương trên thế giới", 10, "ck2"],
+    ["Dân số và các chủng tộc chính trên thế giới", 10, "ck2"], ["Văn minh Ai Cập", 10, "ck2"], ["Văn minh Hy Lạp", 10, "ck2"],
+    ["Xây dựng thế giới xanh – sạch – đẹp", 10, "ck2"], ["Xây dựng thế giới hoà bình", 10, "ck2"]
   ],
   "5-ta.js": [
     ["Unit 1 · All About Me!", 6, "ck1"], ["Unit 2 · Our Homes", 6, "ck1"], ["Unit 3 · My Foreign Friends", 6, "ck1"],

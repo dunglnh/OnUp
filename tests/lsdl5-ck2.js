@@ -26,6 +26,11 @@
 // có chuỗi 8 từ liền nhau trùng chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm, tên riêng nhiều chữ tính là một từ; DO_SACH=1 in chuỗi 6 từ). So
 // thêm với mọi câu của các kho khác, cả kho cuối kì I và câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng; DO_KHO=1 in chuỗi 6 từ và
 // câu gần trùng.
+// Phiên BS5-lsdl thêm 85 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở THEM
+// (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Lịch sử và Địa lí 5); câu mới có số
+// liệu, phép tính tính lại như câu cũ: số tháng từ khi quyết định mở chiến dịch Điện Biên Phủ đến khi kết thúc, số năm Việt Nam là thành viên
+// ASEAN, số năm xây kim tự tháp Kê-ốp, số dân Lào năm 2024, Cánh đồng Chum (CHUM), từng ý của câu đúng/sai 4 ý về bảng diện tích các châu lục
+// và bảng số dân các châu lục (số liệu chép trong đề phải đúng BANG_CHAU, DAN_SO).
 // Chạy: node tests/lsdl5-ck2.js → in LSDL5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");
@@ -54,9 +59,9 @@ DE.concat(S.pool).forEach((id) => {
   assert.ok(b.grade === 5 && b.subject === "Lịch sử và Địa lí" && b.minutes === 35 && b.file === FILE, id + ": lớp 5, Lịch sử và Địa lí, 35 phút, file " + FILE);
   if (id !== S.pool) assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
 });
-const kho = pool.questions, mine = kho.filter((q) => q.src === S.pool);
+const kho = pool.questions, mine = kho.filter((q) => q.src === S.pool), cu = mine.slice(0, pool.n), moi = mine.slice(pool.n);
 assert.equal(kho.length, sum(DE.map((id) => bank(id).n)) + mine.length, "kho = câu của hai đề cố định + câu riêng");
-assert.equal(mine.length, pool.n, "câu riêng của đề ngẫu nhiên: đủ một đề");
+assert.equal(mine.length, pool.n + 85, "câu riêng của đề ngẫu nhiên: 25 câu cũ (đủ một đề) và 85 câu Phiên BS5-lsdl thêm");
 {
   const cal = fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ck2 = /id: "ck2-l5"[\s\S]*?banks: \[([^\]]*)\]/.exec(cal);
   assert.ok(ck2, "lịch có kì ck2-l5");
@@ -183,7 +188,13 @@ const docCotChau = (svg, donVi) => {
 // giữa cao 45 m), Bài 21 (Đông Nam Á 11 quốc gia, đều là thành viên ASEAN; Việt Nam là thành viên thứ 7), Bài 22 (đại dương chứa hơn 96% lượng
 // nước trên Trái Đất), Bài 24 (kim tự tháp Kê-ốp cao 147 m)
 const SO_LIEU = { tinhPhu: "30 tỉnh và 1 phủ", chienSi: 34, danTocTQ: 56, hanTQ: 90, danSoTQ: "1,4 tỉ", dienTichTQ: "9,6 triệu km²", thuTQ: "thứ tư",
-  thatLuong: 45, quocGiaDNA: 11, thuTuVN: 7, nuocDaiDuong: 96, keOp: 147 };
+  thatLuong: 45, quocGiaDNA: 11, thuTuVN: 7, nuocDaiDuong: 96, keOp: 147,
+  // Phiên BS5-lsdl: Bài 15 (tháng 12 – 1953 Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ), Bài 19 (Lào khoảng 7,7 triệu người năm 2024),
+  // Bài 21 (Việt Nam gia nhập ASEAN năm 1995), Bài 24 (xây kim tự tháp Kê-ốp trong khoảng 20 năm), Bài 25 (Hy Lạp ở phía nam châu Âu)
+  quyetDinhDBP: [12, 1953], danSoLao: "7,7", vnAsean: 1995, keOpNam: 20, hyLap: "phía nam châu Âu" };
+// Cánh đồng Chum (Bài 19, tr. 84): di tích khảo cổ trên cao nguyên Xiêng Khoảng, khoảng 2 000 chiếc chum, tạo từ những khối đá cổ, chiếc lớn
+// nhất nặng khoảng 14 tấn
+const CHUM = { caoNguyen: "Xiêng Khoảng", so: 2000, chatLieu: "đá", nangNhat: 14 };
 const SO_CHU = ["", "nhất", "hai", "ba", "tư", "năm", "sáu", "bảy", "tám", "chín", "mười"];
 const BANG_CHAU = { "châu Á": 44.4, "châu Âu": 10.3, "châu Phi": 30.3, "châu Mỹ": 42, "châu Đại Dương": 8.5, "châu Nam Cực": 14 }; // triệu km², tr. 93
 const BANG_DD = { "Đại Tây Dương": [106.4, 3338], "Ấn Độ Dương": [70.6, 3741], "Thái Bình Dương": [165.3, 4280], "Bắc Băng Dương": [14.1, 987], "Nam Đại Dương": [22.0, 3270] }; // tr. 97
@@ -262,6 +273,50 @@ const yDan = (d, s) => {
 const motDung = (q, f) => { const d = q.o.map(f); assert.deepEqual(d.map(Boolean), q.o.map((o, i) => i === 0), "chỉ lựa chọn đầu khớp: " + q.q.slice(0, 50)); return q.o[0]; };
 const namTimeline = new Map(); // câu trục thời gian → năm của mốc được hỏi (dò lộ đáp án)
 
+// Phiên BS5-lsdl: số tháng từ khi quyết định mở chiến dịch Điện Biên Phủ đến khi kết thúc (tháng, năm ghi trong đề đúng sách; lời giải ghi kết quả)
+const soThang = (q) => {
+  const t = [...q.q.matchAll(/tháng (\d{1,2}) – (\d{4})/g)].map((m) => [+m[1], +m[2]]);
+  assert.deepEqual(t[0], SO_LIEU.quyetDinhDBP, "tháng quyết định mở chiến dịch đúng sách"); assert.deepEqual(t[1], DBP.cuoi.slice(1), "tháng kết thúc chiến dịch đúng sách");
+  const n = (t[1][1] - t[0][1]) * 12 + t[1][0] - t[0][0]; assert.equal(q.unit, "tháng"); assert.ok(q.x.includes(`= ${n} (tháng)`), "lời giải ghi số tháng"); return n;
+};
+// bảng diện tích các châu lục chép trong đề (phải đúng BANG_CHAU); một ý → đúng hay sai
+const bangChau = (q) => {
+  const t = {}; [...q.q.matchAll(/châu (Á|Âu|Phi|Mỹ|Nam Cực|Đại Dương) (\d+(?:,\d)?)/g)].forEach(([, c, v]) => { t["châu " + c] = val(v); });
+  assert.deepEqual(t, BANG_CHAU, "diện tích các châu lục trong đề đúng bảng của sách"); return t;
+};
+const yChau = (t, s) => {
+  const v = (c) => Math.round(t["châu " + c] * 10), tong = Object.values(t).reduce((a, x) => a + Math.round(x * 10), 0);
+  let m;
+  if ((m = /^Châu (.+?) và châu (.+?) cộng lại rộng hơn bốn châu lục còn lại cộng lại\.$/.exec(s))) return v(m[1]) + v(m[2]) > tong - v(m[1]) - v(m[2]);
+  if ((m = /^Châu (.+?) rộng gấp hơn (\d+) lần châu (.+?)\.$/.exec(s))) return v(m[1]) > +m[2] * v(m[3]);
+  if ((m = /^Diện tích châu (.+?) nhỏ hơn diện tích châu (.+?)\.$/.exec(s))) return v(m[1]) < v(m[2]);
+  if ((m = /^Châu (.+?) rộng hơn châu (.+?)\.$/.exec(s))) return v(m[1]) > v(m[2]);
+  return assert.fail("không đọc được ý: " + s);
+};
+// bảng số dân các châu lục năm 2024 chép trong đề (phải đúng DAN_SO); một ý → đúng hay sai
+const bangDan = (q) => {
+  const d = {}; [...q.q.matchAll(/châu (Á|Âu|Phi|Mỹ|Đại Dương) (\d{1,3}(?: \d{3})*)/g)].forEach(([, c, v]) => { d["Châu " + c] = val(v); });
+  assert.deepEqual(d, DAN_SO, "số dân các châu lục trong đề đúng sách"); return d;
+};
+const yDanSo = (d, s) => {
+  const v = (c) => d["Châu " + c];
+  let m;
+  if ((m = /^Số dân châu (.+?) gấp đôi số dân châu (.+?)\.$/.exec(s))) return v(m[1]) >= 2 * v(m[2]);
+  if ((m = /^Số dân châu (.+?) và châu (.+?) cộng lại nhiều hơn số dân châu (.+?)\.$/.exec(s))) return v(m[1]) + v(m[2]) > v(m[3]);
+  if ((m = /^Số dân châu (.+?) nhiều hơn (\d+) triệu người\.$/.exec(s))) return v(m[1]) > +m[2];
+  if ((m = /^Số dân châu (.+?) gấp hơn (\d+) lần số dân châu (.+?)\.$/.exec(s))) return v(m[1]) > +m[2] * v(m[3]);
+  return assert.fail("không đọc được ý: " + s);
+};
+// một ý về Cánh đồng Chum → đúng hay sai, theo bảng CHUM
+const yChum = (s) => {
+  let m;
+  if ((m = /cao nguyên (.+?)\.$/.exec(s))) return m[1] === CHUM.caoNguyen;
+  if ((m = /khoảng (\d[\d ]*) chiếc/.exec(s))) return val(m[1]) === CHUM.so;
+  if ((m = /nặng khoảng (\d+) tấn/.exec(s))) return +m[1] === CHUM.nangNhat;
+  if ((m = /bằng (\S+)\.$/.exec(s))) return m[1] === CHUM.chatLieu;
+  return assert.fail("không đọc được ý: " + s);
+};
+
 /* ---------- kiểm tra từng câu: has (chữ có trong đề bài), right(q) (đáp án tính bằng code) ---------- */
 const CHECKS = [
   { has: "trị vì trong bao nhiêu năm", right: (q) => hieu(q, [1460, 1497]) },
@@ -307,7 +362,16 @@ const CHECKS = [
     const n = d["Châu Phi"] - d["Châu Mỹ"]; assert.equal(q.unit, "triệu người"); return n; } },
   { has: "Quan sát biểu đồ số dân các châu lục năm 2024 (theo sách). Nhận xét nào đúng", right: (q) => {
     const d = docCotChau(q.svg, "Triệu người"); assert.deepEqual(d, DAN_SO, "biểu đồ đúng số dân các châu lục năm 2024 trong sách"); return motDung(q, (o) => yDan(d, o)); } },
-  { has: "Kim tự tháp Kê-ốp cao", right: (q) => { const h = +/Kê-ốp cao (\d+) m/.exec(q.q)[1]; return h === SO_LIEU.keOp; } }
+  { has: "Kim tự tháp Kê-ốp cao", right: (q) => { const h = +/Kê-ốp cao (\d+) m/.exec(q.q)[1]; return h === SO_LIEU.keOp; } },
+  // câu riêng Phiên BS5-lsdl thêm
+  { has: "Tính theo tháng, từ tháng", right: (q) => soThang(q) },
+  { has: "Việt Nam đã là thành viên của ASEAN được bao nhiêu năm", right: (q) => hieu(q, [SO_LIEU.vnAsean, 2030]) },
+  { has: "xây kim tự tháp Kê-ốp trong khoảng bao nhiêu năm", right: (q) => { assert.equal(q.unit, "năm"); return SO_LIEU.keOpNam; } },
+  { has: "số dân của Lào năm 2024 khoảng", right: () => SO_LIEU.danSoLao },
+  { has: "Hy Lạp là một quốc gia ở", right: (q) => q.q.includes(SO_LIEU.hyLap) },
+  { has: "Mỗi ý sau về Cánh đồng Chum", right: (q) => q.o.map(yChum) },
+  { has: "Diện tích các châu lục theo sách", right: (q) => { const t = bangChau(q); return q.o.map((s) => yChau(t, s)); } },
+  { has: "Số dân các châu lục năm 2024 (theo sách, triệu người)", right: (q) => { const d = bangDan(q); return q.o.map((s) => yDanSo(d, s)); } }
 ];
 let n = 0;
 const checked = new Set();
@@ -344,11 +408,30 @@ DE.forEach((id) => {
   assert.deepEqual([...new Set(d.map((q) => q.topic))], CHU_DE, id + ": đủ chủ đề, theo thứ tự của ma trận");
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
 });
+// hai đề cố định và 25 câu riêng cũ: mỗi ô có rút một câu ở mỗi đề, một câu riêng
 Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.concat(S.pool).sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng`);
+  const o = kho.filter((q) => q.topic === t && q.lv === l && !moi.includes(q));
+  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.concat(S.pool).sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng cũ`);
   assert.ok(v[l - 1] <= 1, `ô (${t}, mức ${l}) rút nhiều nhất 1 câu`);
 }));
+// câu riêng Phiên BS5-lsdl thêm (sau 25 câu riêng cũ), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có rút, ô hai
+// mức chia đều
+const THEM = {
+  "Khởi nghĩa Lam Sơn và Triều Hậu Lê|1": 2, "Khởi nghĩa Lam Sơn và Triều Hậu Lê|3": 2, "Triều Nguyễn|1": 2, "Triều Nguyễn|2": 2,
+  "Cách mạng tháng Tám năm 1945|1": 2, "Cách mạng tháng Tám năm 1945|3": 2, "Chiến dịch Điện Biên Phủ năm 1954|2": 2, "Chiến dịch Điện Biên Phủ năm 1954|3": 2,
+  "Chiến dịch Hồ Chí Minh năm 1975|1": 2, "Chiến dịch Hồ Chí Minh năm 1975|2": 2, "Đất nước Đổi mới|2": 7,
+  "Nước Cộng hoà Nhân dân Trung Hoa|1": 2, "Nước Cộng hoà Nhân dân Trung Hoa|2": 2, "Nước Cộng hoà Dân chủ Nhân dân Lào|1": 7, "Vương quốc Cam-pu-chia|2": 7,
+  "Hiệp hội các quốc gia Đông Nam Á|1": 2, "Hiệp hội các quốc gia Đông Nam Á|3": 2, "Các châu lục và đại dương trên thế giới|1": 2,
+  "Các châu lục và đại dương trên thế giới|3": 2, "Dân số và các chủng tộc chính trên thế giới|2": 2, "Dân số và các chủng tộc chính trên thế giới|3": 2,
+  "Văn minh Ai Cập|1": 7, "Văn minh Hy Lạp|1": 7, "Xây dựng thế giới xanh – sạch – đẹp|3": 7, "Xây dựng thế giới hoà bình|2": 7
+};
+{ const d = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+moi.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng mới ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của Lịch sử và Địa lí 5 (đề “Ôn chủ đề”; câu trùng tính một lần)
+Object.keys(M).forEach((t) => {
+  const keys = new Set(BANKS.filter((b) => b.file === FILE).flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 2 && !kho.some((q) => q.type === "essay"), "ít nhất 2 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -516,9 +599,13 @@ const GOP = ["doi viet nam tuyen truyen giai phong quan", "anh hung luc luong vu
   "mon go lo it", "ne gro it", "o ro pe o it", "o xtra lo it", "ai cap", "ke op", "pha ra ong", "pa pi rut", "song nin", "cho le o pat", "ghi da",
   "hy lap", "pac te nong", "a cro pon", "a te na", "a ten", "po xe dong", "he ra", "mi lo", "o lim pic", "no e", "lien hop quoc", "chu thap do", "niu ooc",
   "hoa ky", "dong thap", "cao bang", "tuyen quang", "dien bien", "khanh hoa", "ninh binh", "hung yen", "lang son", "nghe an", "ha tinh", "quang tri",
-  "thanh hoa", "ha noi", "da nang", "can tho", "bien dong", "chien tranh the gioi thu hai"]
+  "thanh hoa", "ha noi", "da nang", "can tho", "bien dong", "chien tranh the gioi thu hai",
+  // Phiên BS5-lsdl
+  "binh dinh vuong", "an duong vuong", "trung vuong", "ly nam de", "dai viet su ky toan thu", "hoang thanh thang long", "quan giai phong",
+  "he cra let", "dia trung hai", "xu dang", "li bi", "tho nhi ky", "bang coc"]
   .sort((a, b) => b.length - a.length).map((g, i) => [" " + g + " ", " g" + i + " "]);
-const TRICH = ["Một thước núi, một tấc sông của ta, lẽ nào lại tự tiện vứt bỏ đi được"];
+// lời ca ngợi chiến thắng Điện Biên Phủ trích trong ngoặc kép (Bài 15; Phiên BS5-lsdl)
+const TRICH = ["Một thước núi, một tấc sông của ta, lẽ nào lại tự tiện vứt bỏ đi được", "lừng lẫy năm châu, chấn động địa cầu"];
 // nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần (các vòng lặp lồng nhau gọi lại trên cùng chữ; kết quả như cũ)
 const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
 // tra nhanh chuỗi k từ (như tests/lsdl5-ck1.js): băm mọi chuỗi k từ của chữ đã chuẩn hoá, chỉ so thật (includes) khi băm có
