@@ -113,8 +113,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Lịch sử và Địa lí 5 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 12–27; Phiên N5-ck2-lsdl) ----------
      Chủ đề 3 phần còn lại (Bài 12–17), Chủ đề 4 Các nước láng giềng (Bài 18–21), Chủ đề 5 Tìm hiểu thế giới (Bài 22–25), Chủ đề 6 Chung tay
      xây dựng thế giới (Bài 26–27); Bài 28 là ôn tập, không có chủ đề riêng. Chữ chủ đề theo tên bài. Câu tự soạn. Hai đề cố định chia đúng ma
-     trận của "lsdl5-ck2-ngau-nhien" (data/banks/index.js); cùng các câu riêng ở cuối là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) 3 câu: một
-     câu ở mỗi đề cố định, một câu riêng. Năm, số liệu (diện tích, số dân, độ sâu các đại dương) theo sách in năm 2026; “hoà”, “thuỷ”. Hình (sơ
+     trận của "lsdl5-ck2-ngau-nhien" (data/banks/index.js); cùng các câu riêng ở cuối là kho của đề ngẫu nhiên: hai đề cố định và 25 câu
+     riêng đầu mỗi ô (chủ đề, mức) một câu; Phiên BS5-lsdl thêm 85 câu riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Năm, số liệu (diện tích, số dân, độ sâu các đại dương) theo sách in năm 2026; “hoà”, “thuỷ”. Hình (sơ
      đồ vị trí của Lào, của Cam-pu-chia, trục thời gian thời nhà Nguyễn, biểu đồ cột số dân các châu lục năm 2024) đọc lại bằng code; năm, ngày,
      bảng số liệu, số năm, số ngày: tests/lsdl5-ck2.js. */
   "lsdl5-ck2-de1": {
@@ -280,8 +280,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Phong trào Chữ thập đỏ là phong trào nhân đạo quốc tế: bảo vệ cuộc sống, sức khoẻ của con người, giúp các dân tộc hiểu nhau, hợp tác, hữu nghị.", lv: 2 }
     ]
   },
-  /* Câu riêng của đề ngẫu nhiên Lịch sử và Địa lí 5 cuối năm (Phiên N5-ck2-lsdl): 25 câu, mỗi ô (chủ đề, mức) của ma trận một câu, chia
-     đúng ma trận như hai đề cố định. Kho của đề ngẫu nhiên = 50 câu của hai đề cố định ở trên + 25 câu này. */
+  /* Câu riêng của đề ngẫu nhiên Lịch sử và Địa lí 5 cuối năm: 110 câu. 25 câu đầu (Phiên N5-ck2-lsdl): mỗi ô (chủ đề, mức) của ma trận một
+     câu, chia đúng ma trận như hai đề cố định. 85 câu sau (Phiên BS5-lsdl): thêm ở các ô có rút câu để mỗi chủ đề có 10 câu chấm tự động
+     cho đề “Ôn chủ đề”. Kho của đề ngẫu nhiên = 50 câu của hai đề cố định ở trên + 110 câu này. */
   "lsdl5-ck2-ngau-nhien": {
     note: "Cuối năm học (Bài 12–27, sách Kết nối tri thức, bản chỉnh sửa năm 2026; Bài 28 là bài ôn tập). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường kiểm tra cả năm học thì ôn thêm đề Lịch sử và Địa lí 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
     questions: [
