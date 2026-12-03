@@ -443,11 +443,11 @@ window.ONTAP_SEED_BANKS = [
       "Phân loại sinh vật": [1, 1, 0], "Khoá lưỡng phân": [0, 1, 1], "Vi khuẩn": [1, 1, 1], "Virus": [1, 1, 1], "Nguyên sinh vật": [1, 0, 1],
       "Nấm": [1, 1, 1], "Thực vật": [1, 1, 1], "Động vật": [2, 1, 1], "Đa dạng sinh học": [1, 1, 0],
       "Tìm hiểu sinh vật ngoài thiên nhiên": [1, 0, 0] } } },
-  /* Ngân hàng Lịch sử và Địa lí 6 giữa kì II (Phiên N12): kho câu = 50 câu của 2 đề cố định ở trên (không có câu riêng), câu nào
-     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991):
+  /* Ngân hàng Lịch sử và Địa lí 6 giữa kì II (Phiên N12): kho câu = 50 câu của 2 đề cố định ở trên + 70 câu riêng trong file (Phiên
+     BS6-lsdl-a thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991):
      12 câu Lịch sử (Bài 11–15, chủ đề theo tên bài rút gọn, mỗi bài 2–3 câu), 13 câu Địa lí (Bài 16, 17 mỗi bài 3 câu; Bài 18, 20
-     mỗi bài 2 câu; Bài 19, 21, 22 mỗi bài 1 câu). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu,
-     gấp đôi số câu ô đó rút. */
+     mỗi bài 2 câu; Bài 19, 21, 22 mỗi bài 1 câu). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ 2 câu,
+     từ gấp đôi số câu ô đó rút; câu riêng chỉ ở ô có rút. */
   { id: "lsdl6-gk2-ngau-nhien", title: "Lịch sử và Địa lí 6 · Giữa kì II · Đề ngẫu nhiên", grade: 6, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "6-lsdl.js",
     pool: { from: ["lsdl6-gk2-de1", "lsdl6-gk2-de2"], matrix: {
       "Các quốc gia sơ kì ở Đông Nam Á": [1, 1, 0], "Các vương quốc phong kiến ở Đông Nam Á": [1, 1, 0], "Giao lưu văn hóa ở Đông Nam Á": [1, 0, 1],
@@ -2554,11 +2554,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp vỏ khí, khí áp và gió", 3, "ck1"], ["Lịch sử và cuộc sống", 4, "gk1"], ["Nguồn gốc loài người", 4, "gk1"],
     ["Xã hội nguyên thủy", 4, "gk1"], ["Chuyển biến của xã hội nguyên thủy", 2, "gk1"], ["Kí hiệu và chú giải bản đồ", 2, "gk1"],
     ["Phương hướng và tỉ lệ bản đồ", 6, "gk1"], ["Lược đồ trí nhớ", 2, "gk1"], ["Chuyển động tự quay của Trái Đất", 4, "gk1"],
-    ["Các quốc gia sơ kì ở Đông Nam Á", 4, "gk2"], ["Các vương quốc phong kiến ở Đông Nam Á", 4, "gk2"],
-    ["Giao lưu văn hóa ở Đông Nam Á", 4, "gk2"], ["Nhà nước Văn Lang, Âu Lạc", 6, "gk2"], ["Thời Bắc thuộc", 6, "gk2"],
-    ["Nhiệt độ không khí, mây và mưa", 6, "gk2"], ["Thời tiết, khí hậu và biến đổi khí hậu", 6, "gk2"],
-    ["Biểu đồ nhiệt độ, lượng mưa", 4, "gk2"], ["Thủy quyển, vòng tuần hoàn của nước", 2, "gk2"], ["Sông, hồ, nước ngầm, băng hà", 4, "gk2"],
-    ["Biển và đại dương", 2, "gk2"], ["Lớp đất trên Trái Đất", 2, "gk2"], ["Khởi nghĩa giành độc lập trước thế kỉ X", 6, "ck2"],
+    ["Các quốc gia sơ kì ở Đông Nam Á", 10, "gk2"], ["Các vương quốc phong kiến ở Đông Nam Á", 10, "gk2"],
+    ["Giao lưu văn hóa ở Đông Nam Á", 10, "gk2"], ["Nhà nước Văn Lang, Âu Lạc", 10, "gk2"], ["Thời Bắc thuộc", 10, "gk2"],
+    ["Nhiệt độ không khí, mây và mưa", 10, "gk2"], ["Thời tiết, khí hậu và biến đổi khí hậu", 10, "gk2"],
+    ["Biểu đồ nhiệt độ, lượng mưa", 10, "gk2"], ["Thủy quyển, vòng tuần hoàn của nước", 10, "gk2"], ["Sông, hồ, nước ngầm, băng hà", 10, "gk2"],
+    ["Biển và đại dương", 10, "gk2"], ["Lớp đất trên Trái Đất", 10, "gk2"], ["Khởi nghĩa giành độc lập trước thế kỉ X", 6, "ck2"],
     ["Bảo tồn và phát triển văn hoá dân tộc", 4, "ck2"], ["Bước ngoặt lịch sử đầu thế kỉ X", 6, "ck2"], ["Vương quốc Chăm-pa", 4, "ck2"],
     ["Vương quốc Phù Nam", 4, "ck2"], ["Sự sống trên Trái Đất", 4, "ck2"], ["Rừng nhiệt đới", 4, "ck2"],
     ["Các đới thiên nhiên trên Trái Đất", 4, "ck2"], ["Dân số và phân bố dân cư", 6, "ck2"], ["Con người và thiên nhiên", 4, "ck2"],
