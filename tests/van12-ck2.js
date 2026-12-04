@@ -524,9 +524,10 @@ const ten1 = new Map(kho1.map((q) => [q, "ck1:" + q.src.replace("van12-ck1-", ""
 }
 // gần trùng (Rút ra N25; như tests/van12-gk2.js): đề bài cùng lựa chọn có từ 4 cặp hai âm tiết liền nhau chung với một câu của kho cuối kì
 // I, giữa kì II và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cụm chung của đề Ngữ văn (CUM), cặp có số hay chữ
-// đơn, cặp của nhãn chủ đề và cặp có ở từ 3% số câu của data/banks/12-van.js.
+// đơn, cặp của nhãn chủ đề và cặp có ở từ 3% số câu của data/banks/12-van.js. «trong các câu sau» thêm ở Phiên N12-gk1-van: kho giữa kì I
+// thêm 50 câu vào file làm ngưỡng 3% tăng, cặp của mở đầu chung ấy (7 câu) hết bị bỏ qua.
 {
-  const CUM = ["mỗi nhận xét sau", "đúng hay sai", "người soạn viết", "dưới đây", "biện pháp tu từ", "đoạn trích", "người viết", "khoảng 600 chữ"];
+  const CUM = ["mỗi nhận xét sau", "đúng hay sai", "người soạn viết", "dưới đây", "trong các câu sau", "biện pháp tu từ", "đoạn trích", "người viết", "khoảng 600 chữ"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const deVan12 = VAN12.flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)), df = {};

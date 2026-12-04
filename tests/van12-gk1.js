@@ -150,7 +150,7 @@ const CHECKS = [
   { id: S.de1, has: "mỗi em còn nhận được một thùng", right: () => /một chiếc cặp sách và một thùng (\S+?)\./.exec(doan("trao-qua"))[1] },
   { id: S.de1, has: "Thật ra ông chỉ vượt một con dốc trải nhựa", right: (q) => coTrong("trao-qua", "vượt núi cao, vượt suối sâu") && coTrong("trao-qua", "một con dốc trải nhựa") && motLuaChon(q, /^lật tẩy/, "giễu lời ca ngợi") },
   { id: S.de1, has: "câu hỏi của cậu bé lớp ba", right: (q) => coTrong("trao-qua", "chụp ảnh xong rồi, chúng con về được chưa ạ?") && motLuaChon(q, /^không thoả đáng: .*buổi lễ chỉ là cuộc chụp ảnh$/, "chi tiết cuối đoạn") },
-  { id: S.de1, has: "Theo hai câu luận của bài thơ", right: (q) => {
+  { id: S.de1, has: "Theo hai câu luận", right: (q) => {
     const [l5, l6] = dongTho("tham-thay").slice(4, 6);
     assert.ok(/^Sớm gieo luống cải bên hiên/.test(l5) && /^Chiều đọc trang thơ dưới gốc cây/.test(l6), "hai câu luận của «Thăm thầy»");
     return motLuaChon(q, /^sớm gieo cải bên hiên, chiều đọc thơ dưới gốc cây$/, "việc buổi sớm, buổi chiều");
@@ -471,7 +471,7 @@ assert.deepEqual(lo.concat(loCK1), DA_XEM, "đáp án có ở câu rút được
 // kì I và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cụm chung của đề Ngữ văn (CUM), cặp có số hay chữ đơn,
 // cặp của nhãn chủ đề và cặp có ở từ 3% số câu của data/banks/12-van.js.
 {
-  const CUM = ["mỗi nhận xét sau", "đúng hay sai", "người soạn viết", "dưới đây", "biện pháp tu từ", "đoạn trích", "người viết", "khoảng 600 chữ"];
+  const CUM = ["mỗi nhận xét sau", "đúng hay sai", "người soạn viết", "dưới đây", "trong các câu sau", "biện pháp tu từ", "đoạn trích", "người viết", "khoảng 600 chữ"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const deVan12 = VAN12.flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)), df = {};
