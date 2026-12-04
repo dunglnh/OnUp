@@ -1258,6 +1258,21 @@ window.ONTAP_SEED_BANKS = [
       "Đường tiệm cận của đồ thị hàm số": [1, 1, 0], "Khảo sát sự biến thiên và vẽ đồ thị của hàm số": [1, 0, 1],
       "Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn": [0, 1, 1], "Vectơ trong không gian": [1, 1, 1], "Hệ trục toạ độ trong không gian": [1, 1, 0],
       "Biểu thức toạ độ của các phép toán vectơ": [1, 0, 1], "Khoảng biến thiên và khoảng tứ phân vị": [1, 1, 0], "Phương sai và độ lệch chuẩn": [1, 1, 1] } } },
+  /* Toán 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Toán 12 tập một, Bài 1–5: Chương I Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm
+     số; bài tập cuối chương không có chủ đề riêng; Phiên N12-gk1-toan). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi
+     theo đa số đề giữa kì I năm học 2026–2027 tra được (15/20 đề của các trường chỉ hỏi Chương I); lời dặn nhắc trường kiểm tra cả Bài 6–8
+     (vectơ, toạ độ trong không gian) ôn thêm đề cuối kì I. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có
+     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 5 chủ đề, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung câu
+     của hai kho): Bài 1 7 câu, Bài 2 5 câu, Bài 3 4 câu, Bài 4 5 câu, Bài 5 4 câu. Hai đề cố định và phần câu riêng đều chia đúng ma trận,
+     nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Hai câu tự luận (bài toán tối ưu thực tiễn, mỗi đề cố định một câu) chỉ ở ô
+     Vận dụng rút 1 câu của Bài 5: mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "toan12-gk1-de1", title: "Toán 12 · Giữa kì I · Đề 1", grade: 12, subject: "Toán", minutes: 45, n: 25, file: "12-toan.js" },
+  { id: "toan12-gk1-de2", title: "Toán 12 · Giữa kì I · Đề 2", grade: 12, subject: "Toán", minutes: 45, n: 25, file: "12-toan.js" },
+  { id: "toan12-gk1-ngau-nhien", title: "Toán 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Toán", minutes: 45, n: 25, file: "12-toan.js",
+    pool: { from: ["toan12-gk1-de1", "toan12-gk1-de2"], matrix: {
+      "Tính đơn điệu và cực trị của hàm số": [3, 2, 2], "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số": [2, 2, 1],
+      "Đường tiệm cận của đồ thị hàm số": [2, 1, 1], "Khảo sát sự biến thiên và vẽ đồ thị của hàm số": [2, 1, 2],
+      "Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn": [1, 2, 1] } } },
 
   /* Ngữ văn 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 12 tập một, Bài 1–5; Phiên N12-ck1-van). Khối 12 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu Viết) + 3 câu Viết
@@ -2981,9 +2996,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Khoa học máy tính · Làm quen với Khoa học dữ liệu", 1, "tn"]
   ],
   "12-toan.js": [
-    ["Tính đơn điệu và cực trị của hàm số", 23, "ck1 tn"], ["Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", 14, "ck1 tn"],
-    ["Đường tiệm cận của đồ thị hàm số", 11, "ck1 tn"], ["Khảo sát sự biến thiên và vẽ đồ thị của hàm số", 12, "ck1 tn"],
-    ["Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn", 17, "ck1 tn"], ["Vectơ trong không gian", 10, "ck1 tn"],
+    ["Tính đơn điệu và cực trị của hàm số", 44, "gk1 ck1 tn"], ["Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", 29, "gk1 ck1 tn"],
+    ["Đường tiệm cận của đồ thị hàm số", 23, "gk1 ck1 tn"], ["Khảo sát sự biến thiên và vẽ đồ thị của hàm số", 27, "gk1 ck1 tn"],
+    ["Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn", 27, "gk1 ck1 tn"], ["Vectơ trong không gian", 10, "ck1 tn"],
     ["Hệ trục toạ độ trong không gian", 9, "ck1 tn"], ["Biểu thức toạ độ của các phép toán vectơ", 9, "ck1 tn"],
     ["Khoảng biến thiên và khoảng tứ phân vị", 11, "ck1 tn"], ["Phương sai và độ lệch chuẩn", 13, "ck1 tn"], ["Nguyên hàm", 28, "gk2 ck2 tn"],
     ["Tích phân", 32, "gk2 ck2 tn"], ["Ứng dụng hình học của tích phân", 32, "gk2 ck2 tn"], ["Phương trình mặt phẳng", 29, "gk2 ck2 tn"],
