@@ -1288,6 +1288,22 @@ window.ONTAP_SEED_BANKS = [
       "Khả năng lớn lao của tiểu thuyết": [1, 1, 1], "Những thế giới thơ": [1, 1, 1], "Lập luận trong văn bản nghị luận": [1, 1, 1],
       "Yếu tố kì ảo trong truyện kể": [1, 1, 1], "Tiếng cười của hài kịch": [1, 1, 1], "Nói mỉa": [1, 0, 0], "Nghịch ngữ": [1, 0, 0],
       "Biện pháp tu từ trong thơ": [0, 1, 0], "Lỗi logic": [1, 1, 0], "Lỗi câu mơ hồ": [1, 0, 1], "Điển cố": [1, 1, 0], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 12 tập một, Bài 1–2; Phiên N12-gk1-van). Kì đã thi
+     (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi theo đề cương giữa kì I của VietJack (tiểu thuyết hiện đại, phong cách
+     hiện thực, biểu tượng, yếu tố siêu thực, phong cách cổ điển, lãng mạn) và đề mẫu của hoatieu.vn; lời dặn nhắc trường kiểm tra
+     cả Bài 3 ôn thêm đề cuối kì I. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), không có câu riêng, câu nào
+     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung câu
+     của hai kho): hai chủ đề đọc hiểu theo tên Bài 1, 2, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần
+     rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 1, 2 (ba chủ đề,
+     mỗi đề 4 câu mỗi chủ đề, để cùng 2 câu của kho cuối kì I đủ 10 câu cho đề “Ôn chủ đề”); 1 câu Viết tự chấm (hai kiểu bài Viết
+     của Bài 1, 2). Hai đề cố định đúng ma trận nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết:
+     mỗi lần rút đúng 1 câu. */
+  { id: "van12-gk1-de1", title: "Ngữ văn 12 · Giữa kì I · Đề 1", grade: 12, subject: "Ngữ văn", minutes: 45, n: 25, file: "12-van.js" },
+  { id: "van12-gk1-de2", title: "Ngữ văn 12 · Giữa kì I · Đề 2", grade: 12, subject: "Ngữ văn", minutes: 45, n: 25, file: "12-van.js" },
+  { id: "van12-gk1-ngau-nhien", title: "Ngữ văn 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Ngữ văn", minutes: 45, n: 25, file: "12-van.js",
+    pool: { from: ["van12-gk1-de1", "van12-gk1-de2"], matrix: {
+      "Khả năng lớn lao của tiểu thuyết": [2, 2, 2], "Những thế giới thơ": [2, 2, 2], "Nói mỉa": [2, 1, 1], "Nghịch ngữ": [2, 1, 1],
+      "Biện pháp tu từ trong thơ": [2, 2, 0], "Viết": [0, 0, 1] } } },
 
   /* Tiếng Anh 12 · Kiểm tra cuối học kì I (Global Success 12, Units 1–5, Review 1, 2; Phiên N12-ck1-ta). Khối 12 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố
@@ -3014,13 +3030,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 11 · Quan hệ song song trong không gian", 1, "tn"]
   ],
   "12-van.js": [
-    ["Khả năng lớn lao của tiểu thuyết", 6, "ck1"], ["Những thế giới thơ", 6, "ck1"], ["Lập luận trong văn bản nghị luận", 6, "ck1"],
-    ["Yếu tố kì ảo trong truyện kể", 6, "ck1"], ["Tiếng cười của hài kịch", 6, "ck1"], ["Nói mỉa", 2, "ck1"], ["Nghịch ngữ", 2, "ck1"],
-    ["Biện pháp tu từ trong thơ", 2, "ck1"], ["Lỗi logic", 4, "ck1"], ["Lỗi câu mơ hồ", 4, "ck1"], ["Điển cố", 4, "ck1"],
-    ["Hồ Chí Minh – “Văn hoá phải soi đường cho quốc dân đi”", 18, "gk2 ck2"], ["Sự thật trong tác phẩm kí", 18, "gk2 ck2"],
-    ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"], ["Biện pháp làm tăng tính phủ định", 10, "gk2 ck2"],
-    ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"], ["Dữ liệu trong văn bản thông tin", 10, "ck2"],
-    ["Văn học và cuộc đời", 10, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 10, "ck2"],
+    ["Khả năng lớn lao của tiểu thuyết", 18, "gk1 ck1"], ["Những thế giới thơ", 18, "gk1 ck1"], ["Lập luận trong văn bản nghị luận", 6, "ck1"],
+    ["Yếu tố kì ảo trong truyện kể", 6, "ck1"], ["Tiếng cười của hài kịch", 6, "ck1"], ["Nói mỉa", 10, "gk1 ck1"],
+    ["Nghịch ngữ", 10, "gk1 ck1"], ["Biện pháp tu từ trong thơ", 10, "gk1 ck1"], ["Lỗi logic", 4, "ck1"], ["Lỗi câu mơ hồ", 4, "ck1"],
+    ["Điển cố", 4, "ck1"], ["Hồ Chí Minh – “Văn hoá phải soi đường cho quốc dân đi”", 18, "gk2 ck2"],
+    ["Sự thật trong tác phẩm kí", 18, "gk2 ck2"], ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"],
+    ["Biện pháp làm tăng tính phủ định", 10, "gk2 ck2"], ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"],
+    ["Dữ liệu trong văn bản thông tin", 10, "ck2"], ["Văn học và cuộc đời", 10, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 10, "ck2"],
     ["Giữ gìn và phát triển tiếng Việt", 10, "ck2"], ["Đọc hiểu truyện", 5, "tn"], ["Đọc hiểu văn bản nghị luận", 5, "tn"],
     ["Đọc hiểu thơ", 5, "tn"], ["Đọc hiểu văn bản thông tin", 5, "tn"], ["Đọc hiểu kí", 4, "tn"]
   ],
