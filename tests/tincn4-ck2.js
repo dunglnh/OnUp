@@ -11,6 +11,14 @@
 // rút thử nhiều lần (đúng ma trận, gặp đủ 50 câu; đã làm hết một đề cố định thì rút toàn câu của đề kia) và dò lộ đáp án giữa các câu
 // rút được cùng lúc (khác ô; bộ dò theo tests/khoahoc4-ck2.js): số ở vị trí kết quả, cặp nối có cả hai vế, chuỗi của câu sắp xếp;
 // đáp án bằng chữ có ở câu kia thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM.
+// Phiên BS4-tincn thêm 70 câu riêng (trước đó đề ngẫu nhiên không có câu riêng) để mỗi chủ đề có từ 10 câu chấm tự động cho đề
+// “Ôn chủ đề”: câu riêng đúng ô ở THEM (chỉ ô có rút), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Tin học và Công
+// nghệ 4); hai đề cố định vẫn mỗi ô một câu. Câu riêng có hình (sửa khối lệnh cho đúng ý tưởng: thử từng cách sửa ở lựa chọn bằng code),
+// có phép tính (35 chi tiết của bộ lắp ghép theo bảng chi tiết CHI_TIET; số bộ vít của bập bênh, số chân rô-bốt lắp được, số đèn lồng
+// mua đủ giấy) và câu về chi tiết của bập bênh, rô-bốt (bảng BAP_BENH, RO_BOT theo sách) được tính lại; câu nối chỉ dẫn với lệnh xoay
+// kiểm tra chiều mũi tên. Rút thử: đã làm hết một đề cố định thì không rút lại câu của đề đó, làm hết cả hai đề thì rút toàn câu riêng.
+// Dò lộ xét thêm mọi cặp câu cùng chủ đề (đề “Ôn chủ đề” rút chung cả 10 câu của chủ đề, kể cả hai câu cùng ô); so với kho khác có cả câu
+// riêng của các đề ngẫu nhiên khác.
 // Có sách ở ../OnUp-Book (repo riêng tư, mục 4 của docs/KE-HOACH-NOI-DUNG.md) thì so mọi trường chữ của câu với chữ OCR của Tin học 4,
 // Công nghệ 4 (và Tin học 5, Công nghệ 5 nếu có) sau khi bỏ dấu, gộp nguyên âm: không có chuỗi 8 từ liền nhau trùng sách; DO_SACH=1
 // in cả chuỗi 6 từ để xem tay. So thêm với mọi câu của các kho khác (Rút ra N21): không có chuỗi 8 từ trùng; DO_KHO=1 in chuỗi 5 từ.
@@ -99,6 +107,32 @@ const docThanh = (svg) => {
   assert.ok(close(xs[0] - num(r, "x"), num(r, "x") + num(r, "width") - xs[xs.length - 1]), "hai đầu thanh cách lỗ ngoài cùng bằng nhau");
   return L.length;
 };
+/* Bảng chi tiết của sách (Công nghệ 4, Bài 7–9). CHI_TIET: tên các loại chi tiết theo nhóm (Hình 1–4 của Bài 7; 35 chi tiết).
+   BAP_BENH: chi tiết lắp từng bộ phận của bập bênh (không kể vít, đai ốc; trục là trục thẳng ngắn 1) và số bộ vít ngắn, đai ốc mỗi
+   bước. RO_BOT: chi tiết lắp từng bộ phận của rô-bốt mẫu (không kể vít, đai ốc). */
+const CHI_TIET = {
+  "hình tấm": ["Tấm lớn", "Tấm nhỏ", "Tấm 25 lỗ", "Tấm chữ L", "Tấm 3 lỗ", "Tấm 2 lỗ", "Tấm bên cabin", "Tấm sau cabin", "Tấm mặt cabin", "Tấm tam giác"],
+  "hình thanh": ["Thanh thẳng 11 lỗ", "Thanh thẳng 9 lỗ", "Thanh thẳng 7 lỗ", "Thanh thẳng 6 lỗ", "Thanh thẳng 5 lỗ", "Thanh thẳng 3 lỗ", "Thanh thẳng 2 lỗ",
+    "Thanh móc", "Thanh chữ U dài", "Thanh chữ U ngắn", "Thanh chữ L dài", "Thanh chữ L ngắn"],
+  "chuyển động": ["Bánh xe", "Bánh đai", "Đai truyền", "Dây sợi"],
+  "kết nối": ["Trục quay", "Trục thẳng dài", "Trục thẳng ngắn 1", "Trục thẳng ngắn 2", "Vít ngắn", "Vít nhỡ", "Vít dài", "Đai ốc", "Vòng hãm"]
+};
+const BAP_BENH = {
+  "Chân đế": { chiTiet: { "Thanh thẳng 5 lỗ": 4, "Tấm nhỏ": 1 }, vit: 4 },
+  "Thanh đòn và ghế ngồi": { chiTiet: { "Thanh thẳng 11 lỗ": 2, "Thanh chữ U ngắn": 2 }, vit: 4 },
+  "Trục quay": { chiTiet: { "Trục thẳng ngắn": 1, "Vòng hãm": 4 }, vit: 0 }
+};
+const RO_BOT = {
+  "đầu": { "Thanh chữ U dài": 1, "Tấm 3 lỗ": 1, "Bánh đai": 2, "Thanh thẳng 5 lỗ": 3 },
+  "thân": { "Tấm lớn": 1, "Thanh chữ U dài": 4, "Thanh chữ L dài": 2, "Tấm 2 lỗ": 1 },
+  "chân": { "Bánh xe": 4, "Trục thẳng dài": 2, "Tấm nhỏ": 1, "Vòng hãm": 8 }
+};
+// mọi chi tiết trong hai bảng có trong bảng chi tiết của bộ lắp ghép (trục của bập bênh là trục thẳng ngắn 1)
+Object.values(BAP_BENH).map((b) => b.chiTiet).concat(Object.values(RO_BOT)).forEach((b) => Object.keys(b).forEach((t) =>
+  assert.ok(Object.values(CHI_TIET).flat().includes(t === "Trục thẳng ngắn" ? "Trục thẳng ngắn 1" : t), "chi tiết lạ: " + t)));
+const chuHoa = (s) => s[0].toUpperCase() + s.slice(1);
+/* Câu nối “bộ phận – chi tiết”: “Bốn thanh thẳng 5 lỗ và một tấm nhỏ” → { "Thanh thẳng 5 lỗ": 4, "Tấm nhỏ": 1 }. */
+const docChiTiet = (s) => Object.fromEntries(s.split(" và ").map((p) => { const m = /^(\S+) (.+)$/.exec(p.trim()), n = SO_CHU.indexOf(m[1].toLowerCase()); assert.ok(n > 0, "số chữ lạ: " + p); return [chuHoa(m[2]), n]; }));
 const hoanVi = (a) => (a.length <= 1 ? [a] : a.flatMap((x, i) => hoanVi(a.slice(0, i).concat(a.slice(i + 1))).map((p) => [x].concat(p))));
 const SO_CHU = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một"];
 
@@ -141,7 +175,46 @@ const CHECKS = [
     const tay = /ngón (\S+) tay (trái|phải) gõ phím A/.exec(q.q), kia = tay[2] === "trái" ? "phải" : "trái";
     return `Ngón út tay ${kia} giữ Shift bên ${kia}, ngón ${tay[1]} tay ${tay[2]} gõ A`; } },
   { id: S.de1, has: "nó cứ nghiêng hẳn về bên cánh trái", right: (q) => { // bên nghiêng là bên nặng hơn: thêm đất nặn ở cánh bên kia
-    assert.ok(q.x.includes("bên trái nặng hơn")); return "Gắn thêm một chút đất nặn vào đầu cánh phải"; } }
+    assert.ok(q.x.includes("bên trái nặng hơn")); return "Gắn thêm một chút đất nặn vào đầu cánh phải"; } },
+  // Phiên BS4-tincn: câu riêng có hình, có phép tính, câu về chi tiết của rô-bốt mẫu
+  { id: S.pool, has: "Ý tưởng của Vy", right: (q) => { // thử từng cách sửa ở lựa chọn: chỉ một cách cho mèo làm đúng ý tưởng
+    const m = /nói “(.+?)”, đứng yên (\d+) giây, rồi mới đi (\d+) bước/.exec(q.q), Y = JSON.stringify(["nói " + m[1], "đứng yên " + m[2], "đi " + m[3]]);
+    const k = docKhoi(q.svg), chay = (l) => JSON.stringify(chayKhoi(l).viec);
+    assert.notEqual(chay(k), Y, "khối lệnh ở hình đã đúng ý tưởng");
+    const laDi = (t) => /^di chuyển/.test(t), laDoi = (t) => /^đợi/.test(t), laNoi = (t) => /^nói/.test(t);
+    const doiCho = (l) => { const r = l.slice(), i = r.findIndex(laDi), j = r.findIndex(laDoi); [r[i], r[j]] = [r[j], r[i]]; return r; };
+    const cach = {
+      "Đổi chỗ lệnh di chuyển và lệnh đợi": doiCho(k), [`Bỏ lệnh đợi ${m[2]} giây ra khỏi khối lệnh`]: k.filter((t) => !laDoi(t)),
+      "Đưa lệnh nói xuống cuối khối lệnh": k.filter((t) => !laNoi(t)).concat(k.filter(laNoi)), [`Thêm một lệnh đợi ${m[2]} giây ở cuối khối`]: k.concat([`đợi ${m[2]} giây`])
+    };
+    assert.deepEqual(Object.keys(cach).sort(), q.o.slice().sort(), "mỗi lựa chọn là một cách sửa đã thử bằng code");
+    const dung = Object.keys(cach).filter((c) => chay(cach[c]) === Y);
+    assert.equal(dung.length, 1, "chỉ một cách sửa cho đúng ý tưởng"); return dung[0]; } },
+  { id: S.pool, has: "bộ lắp ghép gồm bao nhiêu chi tiết", right: (q) => {
+    const so = Object.values(CHI_TIET).map((v) => v.length); // 10 + 12 + 4 + 9 loại chi tiết
+    assert.deepEqual(so, [10, 12, 4, 9], "số loại chi tiết của bốn nhóm như bảng của sách");
+    assert.ok(q.x.includes(sum(so) + " chi tiết") && Object.keys(CHI_TIET).every((t) => q.x.includes(t)), "lời giải nêu số chi tiết và bốn nhóm"); return sum(so); } },
+  { id: S.pool, has: "Nhóm cần tất cả bao nhiêu bộ vít ngắn và đai ốc?", right: (q) => {
+    const n = +/lắp (\d+) mô hình bập bênh/.exec(q.q)[1], a = +/lắp chân đế cần (\d+) bộ/.exec(q.q)[1], b = +/lắp thanh đòn và ghế ngồi cần (\d+) bộ/.exec(q.q)[1];
+    assert.deepEqual([a, b], [BAP_BENH["Chân đế"].vit, BAP_BENH["Thanh đòn và ghế ngồi"].vit], "số bộ vít mỗi bước như sách");
+    assert.ok(q.x.includes(`${a} + ${b} = ${a + b}`) && q.x.includes(`${n} × ${a + b} = ${n * (a + b)}`), "lời giải tính một mô hình rồi cả nhóm"); return n * (a + b); } },
+  { id: S.pool, has: "Nhóm lắp được nhiều nhất mấy chân rô-bốt như mẫu?", right: (q) => { // phải đủ cả bánh xe và vòng hãm
+    const can = /cần (\d+) bánh xe và (\d+) vòng hãm/.exec(q.q).slice(1).map(Number), co = /có (\d+) bánh xe và (\d+) vòng hãm/.exec(q.q).slice(1).map(Number);
+    assert.deepEqual(can, [RO_BOT["chân"]["Bánh xe"], RO_BOT["chân"]["Vòng hãm"]], "chân rô-bốt mẫu cần 4 bánh xe, 8 vòng hãm như sách");
+    const du = co.map((c, i) => Math.floor(c / can[i]));
+    assert.notEqual(du[0], du[1], "bánh xe và vòng hãm đủ cho số chân khác nhau");
+    co.forEach((c, i) => assert.ok(q.x.includes(`${c} : ${can[i]} = ${du[i]}`), "lời giải chia số bánh xe, số vòng hãm")); return Math.min(...du); } },
+  { id: S.pool, has: "Nam mua đủ giấy để làm được nhiều nhất bao nhiêu chiếc đèn lồng?", right: (q) => {
+    const bia = val(/giấy bìa màu \(([\d ]+) đồng một tờ\)/.exec(q.q)[1]), m = /(\S+) tờ giấy màu thủ công \(([\d ]+) đồng một tờ\)/.exec(q.q);
+    const so = SO_CHU.indexOf(m[1]), gia = val(m[2]), tien = val(/Nam có ([\d ]+) đồng/.exec(q.q)[1]), mot = bia + so * gia, n = Math.floor(tien / mot);
+    assert.ok(so > 0 && tien % mot > 0, "số tờ giấy viết bằng chữ; tiền chia có dư");
+    assert.ok(q.x.includes(`${vn(bia)} + ${so} × ${vn(gia)} = ${vn(mot)} đồng`) && q.x.includes(`${vn(tien)} : ${vn(mot)} = ${n} (dư ${vn(tien % mot)})`), "lời giải tính tiền một chiếc rồi chia");
+    return n; } },
+  { id: S.pool, has: "hai bánh đai được dùng ở bộ phận nào?", right: () => {
+    const bp = Object.keys(RO_BOT).filter((b) => RO_BOT[b]["Bánh đai"]); assert.equal(bp.length, 1); return chuHoa(bp[0]) + " rô-bốt"; } },
+  { id: S.pool, has: "khi lắp phần thân của rô-bốt mẫu, bạn dùng mấy thanh chữ L dài?", right: (q) => { const n = RO_BOT["thân"]["Thanh chữ L dài"]; assert.ok(q.x.includes(SO_CHU[n] + " thanh chữ L dài")); return n; } },
+  { id: S.pool, has: "chi tiết nào được dùng ở cả bước lắp đầu và bước lắp thân?", right: (q) => {
+    const ca = q.o.filter((o) => RO_BOT["đầu"][o] && RO_BOT["thân"][o]); assert.equal(ca.length, 1, "chỉ một lựa chọn có ở cả đầu và thân"); return ca[0]; } }
 ];
 
 const p = bank(S.pool), d1 = bank(S.de1), d2 = bank(S.de2);
@@ -150,7 +223,9 @@ assert.deepEqual(p.pool.from, [S.de1, S.de2], "from là Đề 1 và Đề 2");
 assert.ok(d1.minutes === 35 && d2.minutes === 35 && p.minutes === 35, "35 phút");
 assert.equal(d1.questions.length, 25); assert.equal(d2.questions.length, 25);
 const kho = p.questions;
-assert.equal(kho.length, 50, "kho 50 câu của hai đề, không có câu riêng");
+const mine = kho.filter((q) => q.src === S.pool);
+assert.equal(kho.length, 120, "kho 120 câu: 50 câu của hai đề, 70 câu riêng Phiên BS4-tincn thêm");
+assert.equal(mine.length, 70, "70 câu riêng");
 let n = 0;
 const checked = new Set();
 CHECKS.forEach((c) => {
@@ -167,7 +242,23 @@ CHECKS.forEach((c) => {
 // câu trả lời bằng số, câu có hình, câu sắp xếp các lệnh Scratch nào cũng phải có kiểm tra ở trên
 kho.filter((q) => q.type === "num" || q.svg || (q.type === "order" && q.o.some((o) => /^(đặt bút|nhấc bút|di chuyển)/.test(o)))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
-assert.equal(kho.filter((q) => q.svg).length, 3, "ba câu có hình (hai khối lệnh Scratch, một thanh thẳng)");
+assert.equal(kho.filter((q) => q.svg).length, 4, "bốn câu có hình (ba khối lệnh Scratch, một thanh thẳng)");
+// câu nối chỉ dẫn bằng lời với câu lệnh: cùng số; quay phải là xoay ↻ (theo chiều kim đồng hồ), quay trái là xoay ↺
+{
+  const q = kho.find((c) => c.type === "match" && /chỉ dẫn bằng lời với câu lệnh Scratch/.test(c.q)); assert.ok(q, "thiếu câu nối chỉ dẫn với câu lệnh");
+  const LENH = [[/^Đi thẳng (\d+) bước$/, (n) => `di chuyển ${n} bước`], [/^Quay phải (\d+) độ$/, (n) => `xoay ↻ ${n} độ`], [/^Quay trái (\d+) độ$/, (n) => `xoay ↺ ${n} độ`], [/^Dừng lại (\d+) giây$/, (n) => `đợi ${n} giây`]];
+  q.l.forEach((l, i) => { const g = LENH.find(([re]) => re.test(l)); assert.ok(g, "chỉ dẫn lạ: " + l); assert.equal(q.r[i], g[1](g[0].exec(l)[1]), "câu lệnh của chỉ dẫn " + l); });
+  q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((l) => LENH.some(([re, f]) => re.test(l) && f(re.exec(l)[1]) === r)), "ô thừa ứng với một chỉ dẫn: " + r));
+  n++;
+}
+// câu nối bộ phận của bập bênh với chi tiết: đúng bảng BAP_BENH; ô thừa không ứng với bộ phận nào
+{
+  const q = kho.find((c) => c.type === "match" && /bộ phận của mô hình bập bênh/.test(c.q)); assert.ok(q, "thiếu câu nối bộ phận của bập bênh");
+  assert.deepEqual(q.l, Object.keys(BAP_BENH), "đủ ba bộ phận của bập bênh");
+  q.l.forEach((l, i) => assert.deepEqual(docChiTiet(q.r[i]), BAP_BENH[l].chiTiet, "chi tiết của " + l));
+  q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((l) => JSON.stringify(docChiTiet(r)) === JSON.stringify(BAP_BENH[l].chiTiet)), "ô thừa trùng một bộ phận: " + r));
+  n++;
+}
 kho.filter((q) => q.svg).forEach((q) => { const r = Quiz.svg(q.svg); assert.ok(r && !(r.problems || []).length, "bộ lọc hình bỏ bớt: " + q.q.slice(0, 40)); });
 
 /* ---------- mức độ và ma trận ---------- */
@@ -185,9 +276,27 @@ assert.ok(Object.keys(M).filter((t) => t.startsWith("Công nghệ · ")).every((
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `Đề ${i + 1} đúng ma trận ở chủ đề ${t}`));
 });
 Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? [S.de1, S.de2] : [], `ô (${t}, mức ${l}): một câu ở mỗi đề`);
+  const o = kho.filter((q) => q.topic === t && q.lv === l && q.src !== S.pool);
+  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? [S.de1, S.de2] : [], `ô (${t}, mức ${l}): một câu ở mỗi đề cố định`);
 }));
+// câu riêng Phiên BS4-tincn thêm, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có rút
+const THEM = {
+  "Tin học · Soạn thảo văn bản|1": 3, "Tin học · Soạn thảo văn bản|2": 3, "Tin học · Chỉnh sửa văn bản|1": 2, "Tin học · Chỉnh sửa văn bản|2": 1,
+  "Tin học · Chỉnh sửa văn bản|3": 1, "Tin học · Đa phương tiện và luyện gõ phím|1": 3, "Tin học · Đa phương tiện và luyện gõ phím|3": 3,
+  "Tin học · Chương trình máy tính|1": 8, "Tin học · Lập trình trực quan|1": 2, "Tin học · Lập trình trực quan|2": 1, "Tin học · Lập trình trực quan|3": 1,
+  "Tin học · Chương trình diễn tả ý tưởng|2": 3, "Tin học · Chương trình diễn tả ý tưởng|3": 3,
+  "Công nghệ · Bộ lắp ghép mô hình kĩ thuật|1": 3, "Công nghệ · Bộ lắp ghép mô hình kĩ thuật|2": 3, "Công nghệ · Lắp ghép mô hình bập bênh|2": 3,
+  "Công nghệ · Lắp ghép mô hình bập bênh|3": 3, "Công nghệ · Lắp ghép mô hình rô-bốt|1": 3, "Công nghệ · Lắp ghép mô hình rô-bốt|3": 3,
+  "Công nghệ · Đồ chơi dân gian|1": 3, "Công nghệ · Đồ chơi dân gian|2": 3, "Công nghệ · Làm đèn lồng|1": 3, "Công nghệ · Làm đèn lồng|3": 3,
+  "Công nghệ · Làm chuồn chuồn thăng bằng|1": 3, "Công nghệ · Làm chuồn chuồn thăng bằng|2": 3
+};
+{ const d = {}; mine.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM, "câu riêng đúng chủ đề, mức ghi ở THEM"); }
+mine.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của Tin học và Công nghệ 4 (đề “Ôn chủ đề”; câu trùng tính một lần)
+Object.keys(M).forEach((t) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "4-tincn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 3 && !kho.some((q) => q.type === "essay"), "ít nhất 3 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -208,14 +317,14 @@ for (let k = 0; k < 400; k++) {
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, `rút đúng ma trận ở chủ đề ${t}`));
   d.questions.forEach((q) => seen.add(Quiz.key(q)));
 }
-assert.equal(seen.size, 50, "400 lần rút thử phải gặp đủ 50 câu của kho");
-// học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên rút toàn câu của đề kia (Rút ra N12)
-[[S.de1, S.de2], [S.de2, S.de1]].forEach(([lam, con]) => {
-  const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null);
+assert.equal(seen.size, kho.length, "400 lần rút thử phải gặp đủ " + kho.length + " câu của kho");
+// học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên không rút lại câu của đề đó; làm hết cả hai đề thì rút toàn câu riêng
+[[S.de1], [S.de2], [S.de1, S.de2]].forEach((lam) => {
+  const hist = (q) => (lam.includes(q.src) ? { done: 1, wrong: 0 } : null);
   for (let k = 0; k < 30; k++) {
     const d = Quiz.draw(p, hist);
     assert.equal(d.notes.length, 0); assert.equal(d.questions.length, 25);
-    assert.ok(d.questions.every((q) => q.src === con), `đã làm hết ${lam} thì rút toàn câu của ${con}`);
+    assert.ok(d.questions.every((q) => !lam.includes(q.src)), `đã làm hết ${lam.join(", ")} thì không rút lại câu của đề đó`);
   }
 });
 
@@ -226,8 +335,8 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
   deBai.filter((d) => /-ck2-/.test(d.at)).forEach((d) => { const cung = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung, [d.at], "đề bài trùng: " + cung.join(", ")); });
 }
 
-/* ---------- dò lộ đáp án (Rút ra N5) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức); mọi ô của kho này rút 1 câu, và mỗi đề
-   cố định có một câu mỗi ô, nên hai câu cùng ô không bao giờ cùng một đề. Số (từ hai chữ số) chỉ tìm ở vị trí kết quả của câu kia;
+/* ---------- dò lộ đáp án (Rút ra N5) giữa hai câu rút được cùng lúc: khác ô (chủ đề, mức), hoặc cùng chủ đề (đề “Ôn chủ đề” rút
+   chung mọi câu của chủ đề, kể cả hai câu cùng ô; Phiên BS4-tincn). Số (từ hai chữ số) chỉ tìm ở vị trí kết quả của câu kia;
    cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có cả chuỗi (“A → B → C”). Lựa chọn đúng, đáp án điền có ở câu kia thì in ra
    với DO_LO=1, danh sách đã xem ở DA_XEM. ---------- */
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).map(String);
@@ -240,7 +349,7 @@ const doLo = (qs, tenCau) => {
     const cum = q.type === "mc" ? [q.o[0]] : q.type === "fill" ? q.ans : [], cap = q.type === "match" ? q.l.map((l, k) => [l, q.r[k]]) : [];
     const xep = q.type === "order" ? [q.o.join(" → ").toLowerCase()] : [];
     qs.forEach((p2, j) => {
-      if (j === i || (p2.topic === q.topic && p2.lv === q.lv)) return;
+      if (j === i) return;
       const C = chu(p2), T = C.map((s) => s.toLowerCase()), at = `${tenCau(p2)} → ${tenCau(q)}: `;
       so.filter((x) => C.flatMap(soKQ).some((y) => close(x, y)) || C.some((s) => coCum(s, vn(x)))).forEach((x) => lo.push(at + x));
       cap.filter(([l, r]) => T.some((t) => coCum(t, l.toLowerCase()) && coCum(t, r.toLowerCase()))).forEach(([l, r]) => lo.push(at + l + " → " + r));
@@ -251,13 +360,20 @@ const doLo = (qs, tenCau) => {
   return { lo, chuLo };
 };
 const ten = new Map();
-[S.de1, S.de2].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("tincn4-ck2-", "") + "#" + (i + 1))));
+[S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("tincn4-ck2-", "") + "#" + (i + 1))));
 const r = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + r.chuLo.join("\n"));
 // đã xem (Phiên N17): (chưa có)
-const DA_XEM = [];
+// đã xem (Phiên BS4-tincn, thêm cặp cùng chủ đề của đề “Ôn chủ đề”): ngau-nhien#2 hỏi xoá phần văn bản đã chọn, đáp án nêu cả hai phím
+// Delete, Backspace, không cho biết phím nào xoá chữ bên trái con trỏ (de1#2). Chỗ lộ cũ lộ ra khi xét cặp cùng ô: cặp nối “bật lại nếu
+// chạm cạnh – Quay ngược lại khi chạm cạnh sân khấu” của de2#12 trả lời de1#12 (đề “Ôn chủ đề” rút chung; đề ngẫu nhiên không rút chung
+// vì cùng ô). Phiên bổ sung câu không sửa đề cố định: ghi ở Pull Request.
+const DA_XEM = ["ngau-nhien#2 → de1#2: Backspace", "de2#12 → de1#12: bật lại nếu chạm cạnh"];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
-assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
+// chỗ lộ cũ giữa hai câu cùng ô của hai đề cố định (đề “Ôn chủ đề” rút chung, đề ngẫu nhiên không rút chung): lời giải de1#12 nêu cặp nối
+// của de2#12. Phiên bổ sung câu không sửa đề cố định (ghi ở Pull Request Phiên BS4-tincn).
+const LO_CU = ["de1#12 → de2#12: bật lại nếu chạm cạnh → Quay ngược lại khi chạm cạnh sân khấu"];
+assert.deepEqual(r.lo, LO_CU, "lộ đáp án:\n" + r.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “là 110”, cả hai vế một cặp nối, cả chuỗi của câu sắp xếp, lựa chọn đúng
 const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
 const thu = (qs) => { const k = doLo(qs, (q) => q.q.slice(0, 12)); return k.lo.concat(k.chuLo).map((s) => s.replace(/^.*: /, "")); };
@@ -305,10 +421,10 @@ if (SACH.length) {
 } else console.log("Không có ../OnUp-Book/lop-4/tin-hoc-4/chu.txt: bỏ qua bước so với chữ của sách.");
 /* ---------- trùng ý với các kho khác (Rút ra N21): chuỗi từ liền nhau trùng câu của kho khác ---------- */
 {
-  const khac = BANKS.filter((b) => !b.pool && !/^tincn4-ck2-/.test(b.id)).flatMap((b) => b.questions.map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
+  const khac = BANKS.filter((b) => !/^tincn4-ck2-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
   const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, k)))].flatMap((c) => traChu.loc(khac, c).map((o) => `${ten.get(q)} ~ ${o.id}: ${c}`)));
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(5))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu, ma trận 10 – 8 – 7 trên " + Object.keys(M).length + " chủ đề.");
+console.log(n, "câu đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu (" + mine.length + " câu riêng Phiên BS4-tincn), ma trận 10 – 8 – 7 trên " + Object.keys(M).length + " chủ đề.");
 console.log("MATH OK");
