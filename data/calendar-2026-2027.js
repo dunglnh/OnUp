@@ -81,7 +81,7 @@
   { id: "gk1-l11", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [11],
     start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THPT, scope: "Nửa đầu học kì I.", modules: [], banks: [] },
   { id: "gk1-l12", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [12],
-    start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THPT, scope: "Nửa đầu học kì I.", modules: [], banks: [] },
+    start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THPT, scope: "Nửa đầu học kì I.", modules: [], banks: ["toan12-gk1-de1", "toan12-gk1-de2", "toan12-gk1-ngau-nhien"] },
   { id: "ioe-truong", title: "IOE cấp trường", kind: "ioe", grades: [4, 6],
     start: "2026-11-26", end: "2026-11-28", tentative: false,
     subjects: ["Tiếng Anh"], scope: "Lớp 4: Unit 1–6. Lớp 6: Unit 1–4.",
