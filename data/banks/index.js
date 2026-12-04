@@ -2424,12 +2424,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Công nghệ · Lợi ích của hoa, cây cảnh", 4, "ck1"], ["Công nghệ · Một số loại hoa, cây cảnh", 4, "ck1"],
     ["Công nghệ · Vật liệu và dụng cụ trồng cây trong chậu", 4, "ck1"], ["Công nghệ · Gieo hạt hoa, cây cảnh trong chậu", 4, "ck1"],
     ["Công nghệ · Trồng hoa, cây cảnh trong chậu", 4, "ck1"], ["Công nghệ · Chăm sóc hoa, cây cảnh trong chậu", 4, "ck1"],
-    ["Tin học · Soạn thảo văn bản", 4, "ck2"], ["Tin học · Chỉnh sửa văn bản", 6, "ck2"],
-    ["Tin học · Đa phương tiện và luyện gõ phím", 4, "ck2"], ["Tin học · Chương trình máy tính", 2, "ck2"],
-    ["Tin học · Lập trình trực quan", 6, "ck2"], ["Tin học · Chương trình diễn tả ý tưởng", 4, "ck2"],
-    ["Công nghệ · Bộ lắp ghép mô hình kĩ thuật", 4, "ck2"], ["Công nghệ · Lắp ghép mô hình bập bênh", 4, "ck2"],
-    ["Công nghệ · Lắp ghép mô hình rô-bốt", 4, "ck2"], ["Công nghệ · Đồ chơi dân gian", 4, "ck2"], ["Công nghệ · Làm đèn lồng", 4, "ck2"],
-    ["Công nghệ · Làm chuồn chuồn thăng bằng", 4, "ck2"]
+    ["Tin học · Soạn thảo văn bản", 10, "ck2"], ["Tin học · Chỉnh sửa văn bản", 10, "ck2"],
+    ["Tin học · Đa phương tiện và luyện gõ phím", 10, "ck2"], ["Tin học · Chương trình máy tính", 10, "ck2"],
+    ["Tin học · Lập trình trực quan", 10, "ck2"], ["Tin học · Chương trình diễn tả ý tưởng", 10, "ck2"],
+    ["Công nghệ · Bộ lắp ghép mô hình kĩ thuật", 10, "ck2"], ["Công nghệ · Lắp ghép mô hình bập bênh", 10, "ck2"],
+    ["Công nghệ · Lắp ghép mô hình rô-bốt", 10, "ck2"], ["Công nghệ · Đồ chơi dân gian", 10, "ck2"], ["Công nghệ · Làm đèn lồng", 10, "ck2"],
+    ["Công nghệ · Làm chuồn chuồn thăng bằng", 10, "ck2"]
   ],
   "4-toan.js": [
     ["Số có nhiều chữ số", 51, "gk1 ck1 ck2"], ["Làm tròn số", 12, "gk1 ck1"], ["Số chẵn, số lẻ", 12, "gk1 ck1"],
