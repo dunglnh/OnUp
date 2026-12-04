@@ -649,8 +649,8 @@ const CHECKS = [
     const [, a, b, src] = /thuộc đoạn \[(.+); (.+)\] để hàm số y = (.+) có đúng một/.exec(q.q); let n = 0;
     for (let m = toNum(fr(a)); m <= toNum(fr(b)); m++) if (soDoiDau(rfDer(hs(src, "x", { m: F(m) })).P) === 1) n++;
     return F(n); } },
-  { has: "có hai điểm cực trị nằm về hai phía của trục hoành?", right: (q) => {
-    const src = /đồ thị hàm số y = (.+) có hai điểm/.exec(q.q)[1]; let n = 0;
+  { has: "nằm ở hai phía khác nhau so với trục hoành?", right: (q) => {
+    const src = /đồ thị hàm số y = (.+) nằm ở hai phía/.exec(q.q)[1]; let n = 0;
     for (let m = -300; m <= 300; m++) if (menhDeHam("Đồ thị hàm số có hai điểm cực trị nằm về hai phía của trục hoành", hs(src, "x", { m: F(m) }))) { assert.ok(Math.abs(m) < 300, "tập giá trị m không bị chặn"); n++; }
     return F(n); } },
   { has: "trên đoạn [−1; 3] (lưới ô vuông). Giá trị nhỏ nhất", right: (q) => {
@@ -696,7 +696,7 @@ const CHECKS = [
     // tiệm cận ngang y = a, tiệm cận đứng x = −c, giao điểm với trục tung (0; b/c)
     const a = g.tcn[0], c = -g.tcd[0], b = toNum(rfEval(f, F(0))) * c, dauSo = { a, b, c };
     return theo(q, /^(.+)$/, (k) => k[1].split(", ").every((t) => { const m = /^([abc]) ([<>]) 0$/.exec(t); assert.ok(m, "lựa chọn lạ " + t); return m[2] === ">" ? dauSo[m[1]] > 0 : dauSo[m[1]] < 0; })); } },
-  { has: "phương trình |f(x)| = 1 có bao nhiêu nghiệm thực.", right: (q) => {
+  { has: "Phương trình |f(x)| = 1 có mấy nghiệm thực?", right: (q) => {
     const g = doc(q, docDoThi, "đồ thị"), f = hs("x³ − 3x² + 1"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
     bacBa(g).forEach((c, i) => assert.ok(Math.abs(c - toNum(f.P[i] || F(0))) < 0.01, "đường cong không xác định đúng hàm bậc ba"));
     return F(demNghiem(rfSub(f, RF([F(1)])).P) + demNghiem(rfAdd(f, RF([F(1)])).P)); } },
@@ -715,7 +715,7 @@ const CHECKS = [
     // V(r) = 4πr³/3: V′(r) = 4πr² (hệ số của π)
     assert.ok(/V\(r\) = 4πr³\/3/.test(q.q)); const r = fr(/khi bán kính bằng (\d+) cm/.exec(q.q)[1]), k = rfEval(rfDer(hs("4x³/3")), r);
     return theo(q, /^(\d+)π cm³\/cm$/, (m) => eq(fr(m[1]), k)); } },
-  { has: "Lượng nước trong một bể chứa sau t phút kể từ lúc mở van", right: (q) => rfEval(rfDer(hamTrongDe(q, /V\(t\) = (.+?) \(lít\)/, "t")), fr(/tại thời điểm t = (\d+)/.exec(q.q)[1])) },
+  { has: "Lượng nước trong bể ở phút thứ t tính từ lúc mở van", right: (q) => rfEval(rfDer(hamTrongDe(q, /V\(t\) = (.+?) \(lít\)/, "t")), fr(/tại thời điểm t = (\d+)/.exec(q.q)[1])) },
   { has: "Một trang sách hình chữ nhật có diện tích 600 cm²", right: (q) => {
     const S = +/diện tích (\d+) cm²/.exec(q.q)[1], tb = +/Lề trên và lề dưới mỗi lề rộng (\d+) cm/.exec(q.q)[1], lr = +/lề trái và lề phải mỗi lề rộng (\d+) cm/.exec(q.q)[1];
     // chiều rộng x, chiều dài S/x: phần in (x − 2·lr)(S/x − 2·tb)
@@ -793,7 +793,7 @@ hinh.forEach((q) => chuHinh(q.svg, q.q.slice(0, 40)));
   const tim = (has) => pool.questions.find((q) => q.q.includes(has));
   const q1 = tim("Điểm cực tiểu của đồ thị hàm số đã cho là");
   assert.throws(() => khopBBT(docBBT(q1.svg.replace(">−20<", ">−21<"), "thử"), hs("2x³ − 15x² + 24x − 4"), "thử"), /giá trị tại x = 4/);
-  const q2 = tim("phương trình |f(x)| = 1 có bao nhiêu nghiệm thực.");
+  const q2 = tim("Phương trình |f(x)| = 1 có mấy nghiệm thực?");
   assert.equal(khopDoThi(docDoThi(q2.svg, "thử"), hs("x³ − 3x² + 2")), false);
   const q3 = tim("tiệm cận đứng và tiệm cận xiên của đồ thị. Tiệm cận xiên");
   assert.throws(() => khopTiemCan(docDoThi(q3.svg, "thử"), hs("(x² + 3x + 1)/(x − 1)"), "thử"), /tiệm cận xiên vẽ sai/);
@@ -924,8 +924,8 @@ assert.deepEqual(loCD.lo, [], "lộ đáp án giữa câu cùng chủ đề củ
 // bộ dò bắt được chỗ lộ cố ý viết sai
 { const tim = (has) => pool.questions.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const khac = tim("Doanh thu (nghìn đồng) khi bán được x sản phẩm"), thuLo = (qs) => { const r = doLo(qs, (q) => q.q.slice(0, 10)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  assert.deepEqual(thuLo([tim("Lượng nước trong một bể chứa sau t phút"), gia(khac, "Ta được V′ = 35.")]), [35]);
-  assert.deepEqual(thuLo([tim("Lượng nước trong một bể chứa sau t phút"), gia(khac, "Có 35 sản phẩm, x = 35x + 1.")]), []);
+  assert.deepEqual(thuLo([tim("Lượng nước trong bể ở phút thứ t"), gia(khac, "Ta được V′ = 35.")]), [35]);
+  assert.deepEqual(thuLo([tim("Lượng nước trong bể ở phút thứ t"), gia(khac, "Có 35 sản phẩm, x = 35x + 1.")]), []);
   assert.deepEqual(thuLo([tim("Tính khoảng cách giữa hai điểm cực trị"), gia(khac, "Kết quả ≈ 8,25.")]), ["8,25"]);
   assert.deepEqual(thuLo([tim("đạt cực tiểu tại x = 2. Tìm m."), gia(khac, "Khi đó m = −7 thì")]), ["−7"]);
   assert.deepEqual(thuLo([tim("Hàm số y = x⁴ − 8x³ + 1 đạt cực tiểu tại điểm nào"), gia(khac, "Điểm x = 6 là")]), ["x = 6"]); }
