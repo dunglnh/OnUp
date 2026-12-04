@@ -1064,12 +1064,12 @@ window.ONTAP_SEED_BANKS = [
       "Dịch vụ": [1, 0, 0], "Vùng Trung du và miền núi phía Bắc": [1, 1, 0], "Vùng Đồng bằng sông Hồng": [0, 1, 1] } } },
 
   /* Lịch sử và Địa lí 9 · Kiểm tra giữa học kì II (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 13–17, Địa lí Bài 14–17,
-     mỗi phân môn một câu ôn học kì I; Phiên N9-gk2-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2
-     đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì
+     mỗi phân môn một câu ôn học kì I; Phiên N9-gk2-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 30 câu riêng trong file (Phiên
+     BS9-lsdl thêm để 7 chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì
      (Công văn 7991): 12 câu Lịch sử (câu ôn Bài 8 Cách mạng tháng Tám năm 1945; Bài 13–16 mỗi bài 2 câu, Bài 17 3 câu; chữ chủ đề
      theo tên bài, rút gọn), 13 câu Địa lí (câu ôn Bài 13 Vùng Đồng bằng sông Hồng; vùng Bắc Trung Bộ gồm cả bài thực hành Bài 15,
      vùng Duyên hải Nam Trung Bộ và Tây Nguyên, vùng Đông Nam Bộ mỗi vùng 4 câu). Hai đề cố định chia đúng theo ma trận, nên ô (chủ
-     đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+     đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng chỉ ở ô có rút. */
   { id: "lsdl9-gk2-de1", title: "Lịch sử và Địa lí 9 · Giữa kì II · Đề 1", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js" },
   { id: "lsdl9-gk2-de2", title: "Lịch sử và Địa lí 9 · Giữa kì II · Đề 2", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js" },
   { id: "lsdl9-gk2-ngau-nhien", title: "Lịch sử và Địa lí 9 · Giữa kì II · Đề ngẫu nhiên", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js",
@@ -2752,14 +2752,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Nước Nga và Liên Xô (1918 – 1945)", 4, "gk1 ck1"], ["Châu Âu và nước Mỹ (1918 – 1945)", 4, "gk1 ck1"],
     ["Châu Á (1918 – 1945)", 4, "gk1 ck1"], ["Chiến tranh thế giới thứ hai", 6, "gk1 ck1"],
     ["Phong trào dân tộc dân chủ (1918 – 1930)", 6, "gk1 ck1"], ["Nguyễn Ái Quốc và sự thành lập Đảng", 4, "gk1 ck1"],
-    ["Phong trào cách mạng (1930 – 1939)", 6, "gk1 ck1"], ["Cách mạng tháng Tám năm 1945", 8, "gk1 ck1 gk2"],
+    ["Phong trào cách mạng (1930 – 1939)", 6, "gk1 ck1"], ["Cách mạng tháng Tám năm 1945", 10, "gk1 ck1 gk2"],
     ["Dân tộc và dân số", 6, "gk1 ck1"], ["Phân bố dân cư và quần cư", 6, "gk1 ck1"], ["Lao động và việc làm", 6, "gk1 ck1"],
     ["Nông nghiệp", 10, "gk1 ck1"], ["Lâm nghiệp và thuỷ sản", 6, "gk1 ck1"], ["Công nghiệp", 8, "gk1 ck1"], ["Chiến tranh lạnh", 2, "ck1"],
     ["Liên Xô và Đông Âu (1945 – 1991)", 2, "ck1"], ["Nước Mỹ và Tây Âu (1945 – 1991)", 2, "ck1"],
     ["Mỹ La-tinh và châu Á (1945 – 1991)", 2, "ck1"], ["Dịch vụ", 2, "ck1"], ["Vùng Trung du và miền núi phía Bắc", 4, "ck1"],
-    ["Vùng Đồng bằng sông Hồng", 6, "ck1 gk2"], ["Năm đầu sau Cách mạng tháng Tám", 4, "gk2"],
-    ["Kháng chiến chống Pháp (1946 – 1950)", 4, "gk2"], ["Kháng chiến chống Pháp (1951 – 1954)", 6, "gk2 ck2"],
-    ["Kháng chiến chống Mỹ (1954 – 1965)", 4, "gk2"], ["Kháng chiến chống Mỹ (1965 – 1975)", 8, "gk2 ck2"],
+    ["Vùng Đồng bằng sông Hồng", 10, "ck1 gk2"], ["Năm đầu sau Cách mạng tháng Tám", 10, "gk2"],
+    ["Kháng chiến chống Pháp (1946 – 1950)", 10, "gk2"], ["Kháng chiến chống Pháp (1951 – 1954)", 10, "gk2 ck2"],
+    ["Kháng chiến chống Mỹ (1954 – 1965)", 10, "gk2"], ["Kháng chiến chống Mỹ (1965 – 1975)", 10, "gk2 ck2"],
     ["Vùng Bắc Trung Bộ", 10, "gk2 ck2"], ["Vùng Duyên hải Nam Trung Bộ và Tây Nguyên", 10, "gk2 ck2"], ["Vùng Đông Nam Bộ", 12, "gk2 ck2"],
     ["Trật tự thế giới, Nga và Mỹ (1991 – nay)", 4, "ck2"], ["Châu Á (1991 – nay)", 4, "ck2"],
     ["Thống nhất đất nước, bảo vệ Tổ quốc", 4, "ck2"], ["Công cuộc Đổi mới (1986 – nay)", 4, "ck2"],
