@@ -1600,10 +1600,11 @@ window.ONTAP_SEED_BANKS = [
       "Công nghệ · Vai trò của công nghệ": [1, 1, 0], "Công nghệ · Nhà sáng chế": [1, 1, 0], "Công nghệ · Tìm hiểu thiết kế": [1, 1, 0],
       "Công nghệ · Thiết kế sản phẩm": [0, 0, 1], "Công nghệ · Sử dụng điện thoại": [1, 1, 1], "Công nghệ · Sử dụng tủ lạnh": [1, 0, 1] } } },
   /* Tin học và Công nghệ 5 · Kiểm tra cuối năm học (Kết nối tri thức; Tin học 5 Chủ đề 6, Bài 10–16; Công nghệ 5 Phần hai, Bài 7–9;
-     Phiên N5-ck2-tincn). Khối 5 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu
-     riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, 13 câu Tin học (7 chủ đề theo tên
-     Bài 10–16) và 12 câu Công nghệ (3 chủ đề theo tên Bài 7–9, mỗi chủ đề 4 câu) như kho cuối kì I. Ô (chủ đề, mức) của Tin học rút 1 câu và
-     có 2 câu, một ở mỗi đề cố định; Công nghệ chỉ có 3 bài nên có ô rút 2 câu, có 4 câu, hai ở mỗi đề. Không có câu tự luận. */
+     Phiên N5-ck2-tincn). Kho câu = 50 câu của 2 đề cố định + 50 câu riêng trong file (Phiên BS5-tincn thêm để mỗi chủ đề có 10 câu cho đề
+     “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, 13 câu Tin học (7 chủ đề theo
+     tên Bài 10–16) và 12 câu Công nghệ (3 chủ đề theo tên Bài 7–9, mỗi chủ đề 4 câu) như kho cuối kì I. Ô (chủ đề, mức) của Tin học rút 1 câu
+     và có 2 câu ở hai đề cố định, một ở mỗi đề; Công nghệ chỉ có 3 bài nên có ô rút 2 câu, có 4 câu ở hai đề cố định, hai ở mỗi đề; câu riêng
+     chỉ ở ô có rút. Không có câu tự luận. */
   { id: "tincn5-ck2-de1", title: "Tin học và Công nghệ 5 · Cuối năm · Đề 1", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js" },
   { id: "tincn5-ck2-de2", title: "Tin học và Công nghệ 5 · Cuối năm · Đề 2", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js" },
   { id: "tincn5-ck2-ngau-nhien", title: "Tin học và Công nghệ 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js",
@@ -2492,11 +2493,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Tin học · Thực hành soạn thảo văn bản", 2, "ck1"], ["Tin học · Phần mềm đồ hoạ", 4, "ck1"],
     ["Công nghệ · Vai trò của công nghệ", 4, "ck1"], ["Công nghệ · Nhà sáng chế", 4, "ck1"], ["Công nghệ · Tìm hiểu thiết kế", 4, "ck1"],
     ["Công nghệ · Thiết kế sản phẩm", 2, "ck1"], ["Công nghệ · Sử dụng điện thoại", 6, "ck1"], ["Công nghệ · Sử dụng tủ lạnh", 4, "ck1"],
-    ["Tin học · Cấu trúc tuần tự", 4, "ck2"], ["Tin học · Cấu trúc lặp", 4, "ck2"], ["Tin học · Thực hành sử dụng lệnh lặp", 2, "ck2"],
-    ["Tin học · Cấu trúc rẽ nhánh", 4, "ck2"], ["Tin học · Sử dụng biến trong chương trình", 4, "ck2"],
-    ["Tin học · Sử dụng biểu thức trong chương trình", 4, "ck2"], ["Tin học · Từ kịch bản đến chương trình", 4, "ck2"],
-    ["Công nghệ · Lắp ráp mô hình xe điện chạy bằng pin", 8, "ck2"], ["Công nghệ · Mô hình máy phát điện gió", 8, "ck2"],
-    ["Công nghệ · Mô hình điện mặt trời", 8, "ck2"]
+    ["Tin học · Cấu trúc tuần tự", 10, "ck2"], ["Tin học · Cấu trúc lặp", 10, "ck2"], ["Tin học · Thực hành sử dụng lệnh lặp", 10, "ck2"],
+    ["Tin học · Cấu trúc rẽ nhánh", 10, "ck2"], ["Tin học · Sử dụng biến trong chương trình", 10, "ck2"],
+    ["Tin học · Sử dụng biểu thức trong chương trình", 10, "ck2"], ["Tin học · Từ kịch bản đến chương trình", 10, "ck2"],
+    ["Công nghệ · Lắp ráp mô hình xe điện chạy bằng pin", 10, "ck2"], ["Công nghệ · Mô hình máy phát điện gió", 10, "ck2"],
+    ["Công nghệ · Mô hình điện mặt trời", 10, "ck2"]
   ],
   "5-toan.js": [
     ["Phân số thập phân", 8, "gk1 ck1"], ["Hỗn số", 16, "gk1 ck1"], ["Cộng, trừ phân số", 8, "gk1 ck1"], ["Số thập phân", 16, "gk1 ck1"],
