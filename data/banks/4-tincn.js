@@ -351,7 +351,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Chiếc mỏ nhọn ở đầu", "Đầu một bên cánh", "Chính giữa cái đuôi", "Giữa lưng chuồn chuồn"],
         x: "Chuồn chuồn tre đứng được trên chiếc mỏ nhọn nhờ sự cân bằng giữa hai cánh và đuôi.", lv: 1 },
       { topic: "Công nghệ · Làm chuồn chuồn thăng bằng", type: "order", q: "Bạn Ngân đã cắt xong hai cánh, thân chuồn chuồn và tô màu xong. Sắp xếp những việc Ngân làm sau đó.",
-        o: ["Gắn thân vào giữa hai cánh cho chắc", "Gắn đất nặn vào hai đầu cánh", "Đặt chuồn chuồn lên đầu ngón tay để thử", "Thêm, bớt đất nặn đến khi chuồn chuồn đứng cân"],
+        o: ["Gắn thân vào giữa hai cánh cho chắc", "Gắn đất nặn vào hai đầu cánh của chuồn chuồn vừa ghép", "Đặt chuồn chuồn lên đầu ngón tay để thử", "Thêm, bớt đất nặn đến khi chuồn chuồn đứng cân"],
         x: "Phải có chuồn chuồn hoàn chỉnh (thân gắn vào cánh, đất nặn ở hai đầu cánh) thì mới đặt lên ngón tay thử được. Thử rồi mới biết bên nào nặng để thêm, bớt đất nặn.", lv: 2 },
       { topic: "Công nghệ · Làm chuồn chuồn thăng bằng", type: "mc", q: "Nhà bạn không có giấy bìa. Vật liệu nào dưới đây có thể thay giấy bìa để làm cánh chuồn chuồn?",
         o: ["Bìa cứng của vỏ hộp bánh đã dùng xong", "Tờ giấy ăn mỏng, mềm vừa mới mở", "Chiếc túi ni lông mềm vẫn còn dùng được", "Chiếc khăn vải mềm đã cũ"],
