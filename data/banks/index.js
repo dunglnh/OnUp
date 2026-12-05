@@ -1473,6 +1473,20 @@ window.ONTAP_SEED_BANKS = [
       "Cách mạng tháng Tám năm 1945": [2, 1, 2], "Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)": [2, 2, 1],
       "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)": [2, 1, 2] } } },
 
+  /* Lịch sử 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Lịch sử 12, Bài 1–5: Chủ đề 1 Thế giới trong và sau Chiến tranh lạnh, Chủ đề 2
+     ASEAN: những chặng đường lịch sử; Phiên N12-gk1-lichsu-diali). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi theo lịch
+     thi và các đề giữa kì I tra được; lời dặn nhắc trường kiểm tra hẹp hơn bỏ qua câu của bài chưa học, trường kiểm tra cả Bài 6 ôn thêm đề
+     cuối kì I. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 5 chủ đề theo tên
+     bài, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung câu của các kho): Chủ đề 1 14 câu, Chủ đề 2 11 câu. Hai đề cố định
+     chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận (Đề 2) ở ô Vận dụng rút 1 câu của Bài 4:
+     mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "lichsu12-gk1-de1", title: "Lịch sử 12 · Giữa kì I · Đề 1", grade: 12, subject: "Lịch sử", minutes: 45, n: 25, file: "12-lichsu.js" },
+  { id: "lichsu12-gk1-de2", title: "Lịch sử 12 · Giữa kì I · Đề 2", grade: 12, subject: "Lịch sử", minutes: 45, n: 25, file: "12-lichsu.js" },
+  { id: "lichsu12-gk1-ngau-nhien", title: "Lịch sử 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Lịch sử", minutes: 45, n: 25, file: "12-lichsu.js",
+    pool: { from: ["lichsu12-gk1-de1", "lichsu12-gk1-de2"], matrix: {
+      "Liên hợp quốc": [2, 2, 2], "Trật tự thế giới trong Chiến tranh lạnh": [3, 3, 1], "Trật tự thế giới sau Chiến tranh lạnh": [1, 0, 0],
+      "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á": [1, 1, 1], "Cộng đồng ASEAN: Từ ý tưởng đến hiện thực": [3, 2, 3] } } },
+
   /* Địa lí 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Địa lí 12 bản chỉnh sửa năm 2026, Bài 1–19: Phần 1 Địa lí tự nhiên, Phần 2 Địa lí
      dân cư, Phần 3 đến hết công nghiệp, trọng tâm Bài 11–19; Phiên N12-ck1-lichsu-diali). Phạm vi theo hai ma trận cuối kì I tra được; lời
      dặn của đề nhắc phụ huynh đối chiếu đề cương của trường (một kế hoạch dạy học dừng học kì I ở dân cư). Khối 12 chưa bật nên đề chưa
@@ -1490,6 +1504,21 @@ window.ONTAP_SEED_BANKS = [
       "Vấn đề phát triển ngành lâm nghiệp và thuỷ sản": [1, 0, 1], "Tổ chức lãnh thổ nông nghiệp": [1, 1, 0],
       "Chuyển dịch cơ cấu ngành công nghiệp": [1, 1, 1], "Một số ngành công nghiệp": [1, 1, 1],
       "Một số hình thức tổ chức lãnh thổ công nghiệp": [1, 0, 1] } } },
+
+  /* Địa lí 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Địa lí 12 bản chỉnh sửa năm 2026, Bài 1–9: Phần 1 Địa lí tự nhiên, Phần 2 Địa lí
+     dân cư đến hết Bài 9; Phiên N12-gk1-lichsu-diali). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi theo lịch thi và các
+     đề giữa kì I tra được; lời dặn nhắc trường kiểm tra hẹp hơn bỏ qua câu của bài chưa học, trường kiểm tra cả Bài 10–11 ôn thêm đề cuối kì
+     I. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài (Bài
+     4, 6 thực hành không ra chủ đề riêng; tên Bài 5 rút gọn), đúng chữ chủ đề của kho cuối kì I: Phần 1 14 câu, Phần 2 11 câu. Hai đề cố định
+     chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận (Đề 2) ở ô Vận dụng rút 1 câu của Bài 5:
+     mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "diali12-gk1-de1", title: "Địa lí 12 · Giữa kì I · Đề 1", grade: 12, subject: "Địa lí", minutes: 45, n: 25, file: "12-diali.js" },
+  { id: "diali12-gk1-de2", title: "Địa lí 12 · Giữa kì I · Đề 2", grade: 12, subject: "Địa lí", minutes: 45, n: 25, file: "12-diali.js" },
+  { id: "diali12-gk1-ngau-nhien", title: "Địa lí 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Địa lí", minutes: 45, n: 25, file: "12-diali.js",
+    pool: { from: ["diali12-gk1-de1", "diali12-gk1-de2"], matrix: {
+      "Vị trí địa lí và phạm vi lãnh thổ": [2, 1, 0], "Thiên nhiên nhiệt đới ẩm gió mùa": [2, 2, 1], "Sự phân hoá đa dạng của thiên nhiên": [1, 1, 1],
+      "Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường": [1, 1, 1], "Dân số Việt Nam": [2, 1, 2], "Lao động và việc làm": [1, 1, 1],
+      "Đô thị hoá": [1, 1, 1] } } },
 
   /* Tin học 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 12, phần chung của hai sách Định hướng Tin học ứng dụng và Định hướng
      Khoa học máy tính, Bài 1–12: Chủ đề 1 Trí tuệ nhân tạo, Chủ đề 2 Mạng máy tính và Internet, Chủ đề 3 Bài 6, Chủ đề 4 HTML Bài 7–12,
@@ -2961,9 +2990,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Lâm nghiệp – Thuỷ sản · Bệnh thuỷ sản: công nghệ sinh học", 1, "tn"]
   ],
   "12-diali.js": [
-    ["Vị trí địa lí và phạm vi lãnh thổ", 10, "ck1 tn"], ["Thiên nhiên nhiệt đới ẩm gió mùa", 10, "ck1 tn"],
-    ["Sự phân hoá đa dạng của thiên nhiên", 10, "ck1 tn"], ["Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường", 10, "ck1 tn"],
-    ["Dân số Việt Nam", 10, "ck1 tn"], ["Lao động và việc làm", 10, "ck1 tn"], ["Đô thị hoá", 10, "ck1 tn"],
+    ["Vị trí địa lí và phạm vi lãnh thổ", 16, "gk1 ck1 tn"], ["Thiên nhiên nhiệt đới ẩm gió mùa", 20, "gk1 ck1 tn"],
+    ["Sự phân hoá đa dạng của thiên nhiên", 16, "gk1 ck1 tn"], ["Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường", 15, "gk1 ck1 tn"],
+    ["Dân số Việt Nam", 20, "gk1 ck1 tn"], ["Lao động và việc làm", 16, "gk1 ck1 tn"], ["Đô thị hoá", 16, "gk1 ck1 tn"],
     ["Chuyển dịch cơ cấu kinh tế", 14, "ck1 tn"], ["Vấn đề phát triển ngành nông nghiệp", 14, "ck1 tn"],
     ["Vấn đề phát triển ngành lâm nghiệp và thuỷ sản", 11, "ck1 tn"], ["Tổ chức lãnh thổ nông nghiệp", 12, "ck1 tn"],
     ["Chuyển dịch cơ cấu ngành công nghiệp", 14, "ck1 tn"], ["Một số ngành công nghiệp", 13, "ck1 tn"],
@@ -3022,9 +3051,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 10 · Lập kế hoạch tài chính cá nhân", 2, "tn"], ["Lớp 11 · Đạo đức kinh doanh", 3, "tn"]
   ],
   "12-lichsu.js": [
-    ["Liên hợp quốc", 13, "ck1 tn"], ["Trật tự thế giới trong Chiến tranh lạnh", 13, "ck1 tn"],
-    ["Trật tự thế giới sau Chiến tranh lạnh", 9, "ck1 tn"], ["Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á", 12, "ck1 tn"],
-    ["Cộng đồng ASEAN: Từ ý tưởng đến hiện thực", 20, "ck1 tn"], ["Cách mạng tháng Tám năm 1945", 20, "ck1 tn"],
+    ["Liên hợp quốc", 25, "gk1 ck1 tn"], ["Trật tự thế giới trong Chiến tranh lạnh", 27, "gk1 ck1 tn"],
+    ["Trật tự thế giới sau Chiến tranh lạnh", 11, "gk1 ck1 tn"],
+    ["Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á", 17, "gk1 ck1 tn"],
+    ["Cộng đồng ASEAN: Từ ý tưởng đến hiện thực", 36, "gk1 ck1 tn"], ["Cách mạng tháng Tám năm 1945", 20, "ck1 tn"],
     ["Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)", 20, "ck1 tn"], ["Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)", 20, "ck1 tn"],
     ["Khái quát về công cuộc Đổi mới từ năm 1986 đến nay", 24, "gk2 ck2 tn"],
     ["Thành tựu cơ bản và bài học của công cuộc Đổi mới", 37, "gk2 ck2 tn"],
