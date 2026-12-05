@@ -1039,6 +1039,11 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác (x
 // Đề 3: “mất một cặp”, “một cặp nucleotide” ở lựa chọn sai, lời giải câu liên kết hydrogen không nói dạng đột biến nào làm lệch khung đọc.
 // Đề 4: “tự thụ phấn” ở lựa chọn sai của câu lai phân tích, đề bài câu AaBb tự thụ phấn (kho) và một ý của câu phép lai (Đề 1) không nói Mendel
 // tạo dòng thuần bằng cách nào; ý “Allele gây bệnh là allele trội và gene này nằm trên NST thường” của câu phả hệ không nói kiểu di truyền của phả hệ ở câu kia.
+// Giữa kì I (Phiên N12-gk1-sinhhoc-ktpl): “tự thụ phấn”, “trình tự nucleotide”, “có trình tự”, “thông tin di truyền”, “tế bào chất”, “đột biến
+// gene”, “ở tế bào” là thuật ngữ chung của bài, câu kia không nói điều câu này hỏi (Mendel tạo dòng thuần bằng cách nào; hai DNA con giống DNA
+// mẹ; chức năng của DNA; vì sao ở vi khuẩn dịch mã bắt đầu khi đang phiên mã; che nắng để làm gì); “trình tự amino acid của chuỗi” ở ý đột biến
+// UUU thành UUC của câu kia không nói thay một cặp nucleotide trong intron có làm đổi chuỗi polypeptide hay không; “hoa đỏ 1”: tỉ lệ kiểu gene
+// viết liền ở lời giải câu kia, không nói F1 hoa hồng lai với cây hoa đỏ thuần chủng cho tỉ lệ nào.
 const DA_XEM = [
   "tn-de3#3 → ck1-de1#6: mất một cặp", "tn-de3#3 → ck1-de1#6: một cặp nucleotide",
   "ck1-de1#10 → tn-de4#6: tự thụ phấn", "ck1-de1#9 → tn-de4#6: tự thụ phấn", "tn-de1#19 → tn-de4#6: tự thụ phấn", "tn-de4#20 → ck1-de1#21: nằm trên nst",
@@ -1054,7 +1059,14 @@ const DA_XEM = [
   "ck1-de2#20 → tn-de6#9: tư vấn di", "ck1-de2#20 → tn-de6#9: vấn di truyền",
   "gk2-de1#14 → tn-de7#10: đại paleozoic cổ", "gk2-de1#14 → tn-de7#10: paleozoic cổ sinh", "tn-de7#10 → gk2-de1#14: đại mesozoic trung", "tn-de7#10 → gk2-de1#14: mesozoic trung sinh",
   "tn-de7#20 → ck1-de1#21: nằm trên nst", "tn-de7#20 → ck1-de1#21: trên nst thường",
-  "tn-de8#20 → gk2-de1#7: chọn lọc tự", "tn-de8#20 → gk2-de1#7: lọc tự nhiên", "ck2-de1#19 → tn-de8#15: savanna"];
+  "tn-de8#20 → gk2-de1#7: chọn lọc tự", "tn-de8#20 → gk2-de1#7: lọc tự nhiên", "ck2-de1#19 → tn-de8#15: savanna",
+  "gk1-de1#21 → tn-de4#6: tự thụ phấn", "gk1-de2#21 → tn-de4#6: tự thụ phấn", "gk1-de2#22 → tn-de4#6: tự thụ phấn",
+  "gk1-de2#1 → tn-de8#1: trình tự nucleotide", "gk1-de2#2 → tn-de8#1: có trình tự", "tn-de2#19 → gk1-de1#13: trình tự amino",
+  "tn-de2#19 → gk1-de1#13: tự amino acid", "tn-de2#19 → gk1-de1#13: amino acid của", "tn-de2#19 → gk1-de1#13: acid của chuỗi",
+  "tn-de7#19 → gk1-de1#24: hoa đỏ 1", "tn-de8#1 → gk1-de2#1: thông tin di", "tn-de8#1 → gk1-de2#1: tin di truyền",
+  "tn-de4#2 → gk1-de2#7: tế bào chất", "tn-de4#3 → gk1-de2#14: đột biến gene", "tn-de4#3 → gk1-de2#14: ở tế bào",
+  "tn-de8#3 → gk1-de2#14: đột biến gene"
+];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 

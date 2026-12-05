@@ -1415,6 +1415,22 @@ window.ONTAP_SEED_BANKS = [
       "Đột biến nhiễm sắc thể": [1, 0, 1], "Di truyền học người và di truyền y học": [1, 1, 0], "Di truyền gene ngoài nhân": [1, 0, 0],
       "Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống": [0, 1, 0], "Di truyền học quần thể": [0, 1, 1] } } },
 
+  /* Sinh học 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học, Bài 1–9: Chương 1 Di truyền phân tử
+     và Bài 7–9 của Chương 2 Di truyền nhiễm sắc thể; Phiên N12-gk1-sinhhoc-ktpl). Kì đã thi (2–13/11/2026), đề dùng cho năm học
+     2027–2028. Phạm vi theo lịch thi và các đề giữa kì I tra được; lời dặn nhắc trường kiểm tra hẹp hơn bỏ qua câu của bài chưa học,
+     trường kiểm tra đến Bài 10–12 ôn thêm đề cuối kì I. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận
+     dụng] 10 – 8 – 7 câu trên 8 chủ đề theo tên bài (Bài 6 thực hành không ra chủ đề riêng), đúng chữ chủ đề của kho cuối kì I (đề “Ôn
+     chủ đề” rút chung câu của hai kho): Chương 1 17 câu, Chương 2 8 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng
+     có gấp đôi số câu ô đó rút. Một câu tự luận (Đề 1) ở ô Vận dụng rút 1 câu của “Mở rộng học thuyết Mendel”: mỗi lần rút nhiều nhất 1
+     câu tự luận. */
+  { id: "sinhhoc12-gk1-de1", title: "Sinh học 12 · Giữa kì I · Đề 1", grade: 12, subject: "Sinh học", minutes: 45, n: 25, file: "12-sinhhoc.js" },
+  { id: "sinhhoc12-gk1-de2", title: "Sinh học 12 · Giữa kì I · Đề 2", grade: 12, subject: "Sinh học", minutes: 45, n: 25, file: "12-sinhhoc.js" },
+  { id: "sinhhoc12-gk1-ngau-nhien", title: "Sinh học 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Sinh học", minutes: 45, n: 25, file: "12-sinhhoc.js",
+    pool: { from: ["sinhhoc12-gk1-de1", "sinhhoc12-gk1-de2"], matrix: {
+      "DNA và cơ chế tái bản DNA": [2, 1, 1], "Gene, hệ gene và quá trình truyền đạt thông tin di truyền": [2, 2, 0],
+      "Điều hoà biểu hiện gene": [1, 1, 1], "Đột biến gene": [1, 1, 1], "Công nghệ gene": [1, 1, 1],
+      "Cấu trúc và chức năng của nhiễm sắc thể": [1, 1, 0], "Học thuyết di truyền Mendel": [1, 0, 2], "Mở rộng học thuyết Mendel": [1, 1, 1] } } },
+
   /* GDKT&PL 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần một Giáo dục kinh tế, Bài 1–7, trọng
      tâm Bài 4–7; Phiên N12-ck1-sinhhoc-ktpl). Phạm vi theo đề cương học kì I tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương
      của trường. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; câu tình huống là
@@ -1427,6 +1443,19 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ktpl12-ck1-de1", "ktpl12-ck1-de2"], matrix: {
       "Tăng trưởng và phát triển kinh tế": [1, 1, 1], "Hội nhập kinh tế quốc tế": [1, 1, 1], "Bảo hiểm": [1, 1, 1], "An sinh xã hội": [2, 1, 1],
       "Lập kế hoạch kinh doanh": [2, 1, 1], "Trách nhiệm xã hội của doanh nghiệp": [2, 1, 1], "Quản lí thu, chi trong gia đình": [1, 2, 1] } } },
+
+  /* GDKT&PL 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần một Giáo dục kinh tế, Bài 1–4;
+     Phiên N12-gk1-sinhhoc-ktpl). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi theo lịch thi và đa số đề giữa kì I tra
+     được; lời dặn nhắc trường chỉ kiểm tra Bài 1–3 bỏ qua các câu Bài 4. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; câu tình
+     huống là chính. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 4 chủ đề theo tên bài, đúng chữ chủ đề của kho cuối kì I (đề “Ôn
+     chủ đề” rút chung câu của hai kho): Bài 1 7 câu, Bài 2, 3, 4 mỗi bài 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức)
+     nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận (Đề 1) ở ô Vận dụng rút 1 câu của “An sinh xã hội”: mỗi lần rút nhiều nhất 1 câu
+     tự luận. */
+  { id: "ktpl12-gk1-de1", title: "GDKT&PL 12 · Giữa kì I · Đề 1", grade: 12, subject: "GDKT&PL", minutes: 45, n: 25, file: "12-ktpl.js" },
+  { id: "ktpl12-gk1-de2", title: "GDKT&PL 12 · Giữa kì I · Đề 2", grade: 12, subject: "GDKT&PL", minutes: 45, n: 25, file: "12-ktpl.js" },
+  { id: "ktpl12-gk1-ngau-nhien", title: "GDKT&PL 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "GDKT&PL", minutes: 45, n: 25, file: "12-ktpl.js",
+    pool: { from: ["ktpl12-gk1-de1", "ktpl12-gk1-de2"], matrix: {
+      "Tăng trưởng và phát triển kinh tế": [3, 2, 2], "Hội nhập kinh tế quốc tế": [2, 2, 2], "Bảo hiểm": [2, 2, 2], "An sinh xã hội": [3, 2, 1] } } },
 
   /* Lịch sử 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Lịch sử 12, Bài 1–8: Chủ đề 1 Thế giới trong và sau Chiến tranh lạnh, Chủ đề 2
      ASEAN: những chặng đường lịch sử, Chủ đề 3 đến hết Bài 8, trọng tâm Bài 6–8; Phiên N12-ck1-lichsu-diali). Phạm vi theo ma trận cuối kì I
@@ -2970,8 +2999,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 11 · Đại cương về hoá học hữu cơ", 2, "tn"]
   ],
   "12-ktpl.js": [
-    ["Tăng trưởng và phát triển kinh tế", 11, "ck1 tn"], ["Hội nhập kinh tế quốc tế", 11, "ck1 tn"], ["Bảo hiểm", 11, "ck1 tn"],
-    ["An sinh xã hội", 13, "ck1 tn"], ["Lập kế hoạch kinh doanh", 13, "ck1 tn"], ["Trách nhiệm xã hội của doanh nghiệp", 13, "ck1 tn"],
+    ["Tăng trưởng và phát triển kinh tế", 25, "gk1 ck1 tn"], ["Hội nhập kinh tế quốc tế", 23, "gk1 ck1 tn"], ["Bảo hiểm", 23, "gk1 ck1 tn"],
+    ["An sinh xã hội", 24, "gk1 ck1 tn"], ["Lập kế hoạch kinh doanh", 13, "ck1 tn"], ["Trách nhiệm xã hội của doanh nghiệp", 13, "ck1 tn"],
     ["Quản lí thu, chi trong gia đình", 12, "ck1 tn"], ["Quyền và nghĩa vụ của công dân về kinh doanh và nộp thuế", 19, "gk2 tn"],
     ["Quyền và nghĩa vụ về sở hữu tài sản, tôn trọng tài sản người khác", 17, "gk2 tn"],
     ["Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình", 25, "gk2 ck2 tn"],
@@ -3010,10 +3039,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 11 · Một số cuộc cải cách lớn trong lịch sử Việt Nam", 8, "tn"]
   ],
   "12-sinhhoc.js": [
-    ["DNA và cơ chế tái bản DNA", 12, "ck1 tn"], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 15, "ck1 tn"],
-    ["Điều hoà biểu hiện gene", 5, "ck1 tn"], ["Đột biến gene", 9, "ck1 tn"], ["Công nghệ gene", 7, "ck1 tn"],
-    ["Cấu trúc và chức năng của nhiễm sắc thể", 9, "ck1 tn"], ["Học thuyết di truyền Mendel", 19, "ck1 tn"],
-    ["Mở rộng học thuyết Mendel", 10, "ck1 tn"], ["Di truyền giới tính và di truyền liên kết với giới tính", 12, "ck1 tn"],
+    ["DNA và cơ chế tái bản DNA", 20, "gk1 ck1 tn"], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 23, "gk1 ck1 tn"],
+    ["Điều hoà biểu hiện gene", 11, "gk1 ck1 tn"], ["Đột biến gene", 15, "gk1 ck1 tn"], ["Công nghệ gene", 13, "gk1 ck1 tn"],
+    ["Cấu trúc và chức năng của nhiễm sắc thể", 13, "gk1 ck1 tn"], ["Học thuyết di truyền Mendel", 25, "gk1 ck1 tn"],
+    ["Mở rộng học thuyết Mendel", 15, "gk1 ck1 tn"], ["Di truyền giới tính và di truyền liên kết với giới tính", 12, "ck1 tn"],
     ["Liên kết gene và hoán vị gene", 13, "ck1 tn"], ["Đột biến nhiễm sắc thể", 16, "ck1 tn"],
     ["Di truyền học người và di truyền y học", 16, "ck1 tn"], ["Di truyền gene ngoài nhân", 6, "ck1 tn"],
     ["Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống", 7, "ck1 tn"], ["Di truyền học quần thể", 17, "ck1 tn"],

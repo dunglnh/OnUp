@@ -592,6 +592,13 @@ const onCD = TNQ.concat(KHO_Q.filter((q) => q.type !== "essay" && TNQ.some((t) =
 const r2 = doLo(onCD, [], (p, q) => p.topic === q.topic && p._de !== q._de && (/^ktpl12-tn-/.test(p._de) || /^ktpl12-tn-/.test(q._de)));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác (xem tay):\n" + [...r1.chuLo, ...r2.chuLo].join("\n"));
 // Đã xem tay (Phiên N12-tn-ktpl): chữ của đáp án có ở câu khác nhưng không chỉ ra đáp án.
+// Giữa kì I (Phiên N12-gk1-sinhhoc-ktpl): chữ chung của bài (“khi ốm đau”, “có tăng trưởng”, “người lao động”, “phải đáp ứng”, “của thị
+// trường”, “ngân sách nhà nước”, “được chi trả”, “mua bảo hiểm”, “người có công với cách mạng”, “xã hội cho người”, “lao động và”, “phí bảo
+// hiểm”, “theo hợp đồng”, “quỹ bảo hiểm y tế”, “người yếu thế”, “ổn định cuộc sống”), câu kia không chỉ ra đáp án: lựa chọn sai “làm giảm
+// nguồn thu của ngân sách nhà nước”, “Chỉ giúp đỡ những người có công với cách mạng” không nói bảo hiểm giúp ngân sách ra sao, ông Ba hưởng
+// chính sách nào; câu bảo hiểm y tế tự nguyện, câu các loại bảo hiểm của anh Toàn chỉ nói quỹ bảo hiểm y tế chi trả theo mức hưởng, không
+// nói bảo hiểm sức khoẻ của doanh nghiệp có cùng chi trả hay không; ý “không đáp ứng tiêu chuẩn thì khó giữ được đơn hàng” (tỉnh V) là ý
+// chung của bài hội nhập, câu thanh long bị trả lại vẫn phải chọn bài học đúng trong bốn lựa chọn.
 const DA_XEM = [
   // câu hỏi chọn một nhóm, một loại: tên nhóm, loại là đáp án của câu này đứng trong lựa chọn của câu kia (chính sách an sinh xã hội,
   // kế hoạch trong bản kế hoạch kinh doanh, hình thức trách nhiệm xã hội, cấp độ hội nhập, chế độ đãi ngộ, quyền của chủ sở hữu, nguyên tắc của
@@ -618,7 +625,18 @@ const DA_XEM = [
   "tn-de2#17 → ck1-de2#18: trách nhiệm kinh", "tn-de2#17 → ck1-de2#18: nhiệm kinh tế",
   // lời giải của câu kho nói bảo hiểm xã hội tự nguyện do Nhà nước tổ chức; tn-de1#14 hỏi bảo hiểm y tế tự nguyện, lựa chọn sai là bảo hiểm
   // của doanh nghiệp tư nhân: phải biết bảo hiểm y tế tự nguyện cũng do Nhà nước cung cấp
-  "ck1-de1#7 → tn-de1#14: tự nguyện do", "ck1-de1#7 → tn-de1#14: nguyện do nhà"
+  "ck1-de1#7 → tn-de1#14: tự nguyện do", "ck1-de1#7 → tn-de1#14: nguyện do nhà",
+  "gk1-de1#24 → tn-de2#15: khi ốm đau", "gk1-de2#1 → tn-de3#13: có tăng trưởng", "gk1-de1#16 → tn-de4#14: cho người lao",
+  "tn-de1#25 → gk1-de1#10: phải đáp ứng", "tn-de4#25 → gk1-de1#10: của thị trường", "tn-de2#14 → gk1-de1#14: ngân sách nhà",
+  "tn-de2#14 → gk1-de1#14: sách nhà nước", "tn-de1#14 → gk1-de1#18: được chi trả", "tn-de1#14 → gk1-de1#19: mua bảo hiểm",
+  "tn-de3#25 → gk1-de1#19: mua bảo hiểm", "tn-de5#15 → gk1-de1#20: người có công", "tn-de5#15 → gk1-de1#20: có công với",
+  "tn-de5#15 → gk1-de1#20: công với cách", "tn-de5#15 → gk1-de1#20: với cách mạng", "tn-de3#15 → gk1-de1#22: xã hội cho",
+  "tn-de3#15 → gk1-de1#22: hội cho người", "tn-de3#13 → gk1-de2#1: có tăng trưởng", "tn-de1#25 → gk1-de2#11: lao động và",
+  "tn-de2#14 → gk1-de2#15: phí bảo hiểm", "tn-de3#25 → gk1-de2#15: phí bảo hiểm", "tn-de3#25 → gk1-de2#15: theo hợp đồng",
+  "tn-de5#14 → gk1-de2#15: đóng phí bảo", "tn-de5#14 → gk1-de2#15: phí bảo hiểm", "tn-de1#14 → gk1-de2#16: quỹ bảo hiểm",
+  "tn-de1#14 → gk1-de2#16: bảo hiểm y", "tn-de1#14 → gk1-de2#16: hiểm y tế", "tn-de3#25 → gk1-de2#16: quỹ bảo hiểm",
+  "tn-de3#25 → gk1-de2#16: bảo hiểm y", "tn-de3#25 → gk1-de2#16: hiểm y tế", "tn-de5#15 → gk1-de2#20: người yếu thế",
+  "tn-de4#26 → gk1-de2#21: ổn định cuộc", "tn-de4#26 → gk1-de2#21: định cuộc sống"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
