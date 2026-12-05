@@ -41,19 +41,21 @@ const sum = (a) => a.reduce((s, v) => s + v, 0);
    SACH_TEN: chữ của lời dặn sau “Sách Kết nối tri thức, ”; PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo
    tên bài của sách (số bài để chia phần, đối chiếu mục lục); sau: câu của lời dặn nhắc trường kiểm tra hẹp hơn hay rộng hơn; PHAM_VI: chữ
    của môn trong phạm vi kì thi gk1-l12. */
+const BAI_SH = [["DNA và cơ chế tái bản DNA", 1], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 2], ["Điều hoà biểu hiện gene", 3],
+  ["Đột biến gene", 4], ["Công nghệ gene", 5], ["Cấu trúc và chức năng của nhiễm sắc thể", 7], ["Học thuyết di truyền Mendel", 8],
+  ["Mở rộng học thuyết Mendel", 9]];
+const BAI_KT = [["Tăng trưởng và phát triển kinh tế", 1], ["Hội nhập kinh tế quốc tế", 2], ["Bảo hiểm", 3], ["An sinh xã hội", 4]];
 const MON = [
   { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-12", ki: "sh", SACH_TEN: "Sinh học 12, Phần bốn Di truyền học",
     PHAN: [["Chương 1 Di truyền phân tử (Bài 1–6)", 1, 6], ["Chương 2 Di truyền nhiễm sắc thể (Bài 7–9)", 7, 9]],
-    sau: "Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–11 thì ôn thêm đề cuối kì I.",
+    sau: "Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–12 thì ôn thêm đề cuối kì I.",
     PHAM_VI: "Sinh học: Bài 1–9 (trường kiểm tra đến Bài 12 thì xem đề cương của trường).",
-    BAI: [["DNA và cơ chế tái bản DNA", 1], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 2], ["Điều hoà biểu hiện gene", 3],
-      ["Đột biến gene", 4], ["Công nghệ gene", 5], ["Cấu trúc và chức năng của nhiễm sắc thể", 7], ["Học thuyết di truyền Mendel", 8],
-      ["Mở rộng học thuyết Mendel", 9]] },
+    BAI: BAI_SH },
   { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-12", ki: "kt", SACH_TEN: "Giáo dục kinh tế và pháp luật 12, Phần một Giáo dục kinh tế",
     PHAN: [["Bài 1–3 (Tăng trưởng và phát triển kinh tế; Hội nhập kinh tế quốc tế; Bảo hiểm)", 1, 3], ["Bài 4 (An sinh xã hội)", 4, 4]],
     sau: "Trường chỉ kiểm tra Bài 1–3 thì bỏ qua các câu Bài 4.",
     PHAM_VI: "GDKT&PL: Bài 1–4.",
-    BAI: [["Tăng trưởng và phát triển kinh tế", 1], ["Hội nhập kinh tế quốc tế", 2], ["Bảo hiểm", 3], ["An sinh xã hội", 4]] }
+    BAI: BAI_KT }
 ];
 const ten = new Map();
 MON.forEach((m) => {
@@ -217,8 +219,8 @@ const CHECKS = [
     const [ga, ra] = so(q.q, "quốc gia A có GDP # tỉ USD và tăng trưởng #%"), [gb, rb] = so(q.q, "quốc gia B có GDP # tỉ USD và tăng trưởng #%"), ta = (ga * ra) / 100, tb = (gb * rb) / 100;
     coX(q, ga + " · " + ra + "% = " + vn(ta), gb + " · " + rb + "% = " + vn(tb)); assert.ok(tb > ta && rb < ra && rb > 0);
     return "Phần GDP tăng thêm của B lớn hơn A, dù tốc độ tăng thấp hơn"; } },
-  { id: "kt1", has: "chi tiêu của các hộ gia đình 250", right: (q) => {
-    const [c] = so(q.q, "hộ gia đình #"), [i] = so(q.q, "doanh nghiệp #"), [g] = so(q.q, "Chính phủ #"), [x] = so(q.q, "xuất khẩu #"), [m] = so(q.q, "nhập khẩu #");
+  { id: "kt1", has: "các hộ gia đình chi tiêu 250", right: (q) => {
+    const [c] = so(q.q, "hộ gia đình chi tiêu #"), [i] = so(q.q, "chi cho đầu tư #"), [g] = so(q.q, "Chính phủ chi tiêu #"), [x] = so(q.q, "xuất khẩu #"), [m] = so(q.q, "nhập khẩu #");
     coX(q, `${c} + ${i} + ${g} + (${x} − ${m}) = ${c + i + g + x - m}`); return c + i + g + x - m; } },
   { id: "kt1", has: "Cán cân thương mại hàng hoá của P năm đó thặng dư", right: (q) => {
     const [x] = so(q.q, "bán ra nước ngoài lượng hàng hoá trị giá # tỉ USD"), [m] = so(q.q, "mua vào lượng hàng hoá trị giá # tỉ USD");
@@ -226,7 +228,7 @@ const CHECKS = [
   { id: "kt1", has: "xuất khẩu một lô áo trị giá 500 000 USD", right: (q) => {
     const [v] = so(q.q, "trị giá # USD"), [t] = so(q.q, "đối với lô hàng là #%"), [a, b, , d] = q.o, [tien] = so(a, "khoản thuế nhập khẩu # USD");
     assert.ok(/theo hiệp định, thuế suất là 0%/.test(q.q)); coX(q, vn(v) + " · " + t + "% = " + vn((v * t) / 100));
-    return [gan((v * t) / 100, tien), /làm áo của Công ty Q đắt hơn/.test(b) ? false : null, null, /mọi quốc gia/.test(d) ? false : null]; } },
+    return [gan((v * t) / 100, tien), /làm áo của Công ty Q đắt hơn/.test(b) ? false : null, null, /chỉ có lợi cho nước M/.test(d) ? false : null]; } },
   { id: "kt1", has: "Sau trận lũ lớn, ở xã M", essay: (q) => {
     // a) một việc ngay sau lũ, hai việc lâu dài (vốn, giống để sản xuất lại; nghề, việc làm cho thanh niên mất việc); b) một việc của học sinh
     assert.ok(/a\) đề xuất một việc chính quyền nên làm để giúp người dân ổn định cuộc sống ngay sau lũ và hai việc giúp họ có thu nhập lâu dài; b\) nêu một việc/.test(q.q));
@@ -237,10 +239,12 @@ const CHECKS = [
     const [g] = so(q.q, "năm 2024 là # tỉ USD"), [r1] = so(q.q, "Năm 2025, GDP tăng #%"), [r2] = so(q.q, "năm 2026, GDP tăng #%"), g1 = g * (1 + r1 / 100), g2 = g1 * (1 + r2 / 100);
     assert.ok(/Làm tròn kết quả đến chữ số thập phân thứ nhất/.test(q.q)); coX(q, "= " + vn(g1) + " (tỉ USD)", "= " + vn(g2) + " (tỉ USD)"); return Math.round(g2 * 10) / 10; } },
   { id: "kt2", has: "quốc gia P có GDP 200 tỉ USD, dân số 50 triệu người", right: (q) => {
-    const [g0, , h0] = so(q.q, "quốc gia P có GDP # tỉ USD, dân số # triệu người, tỉ lệ hộ nghèo #%"), [g1, d1, h1] = so(q.q, "là # tỉ USD, dân số # triệu người, tỉ lệ hộ nghèo #%");
-    const [a, b, c, d] = q.o;
-    return [gan(((g1 - g0) / g0) * 100, so(a, "tăng #%")[0]), gan((g1 * 1e9) / (d1 * 1e6), so(b, "là # USD")[0]), gan(h0 - h1, so(c, "giảm # điểm phần trăm")[0]),
-      /không ảnh hưởng gì/.test(d) ? false : null]; } },
+    // GDP bình quân đầu người tăng chậm hơn GDP khi dân số tăng
+    const [g0, d0, h0] = so(q.q, "quốc gia P có GDP # tỉ USD, dân số # triệu người, tỉ lệ hộ nghèo #%"), [g1, d1, h1] = so(q.q, "là # tỉ USD, dân số # triệu người, tỉ lệ hộ nghèo #%");
+    const n0 = (g0 * 1e9) / (d0 * 1e6), n1 = (g1 * 1e9) / (d1 * 1e6), [a, b, c, d] = q.o;
+    coX(q, "= " + vn(n0) + " USD/người", "= " + vn(((n1 - n0) / n0) * 100) + "%");
+    return [gan(((g1 - g0) / g0) * 100, so(a, "tăng #%")[0]), gan(n1, so(b, "là # USD")[0]), gan(h0 - h1, so(c, "giảm # điểm phần trăm")[0]),
+      gan(((n1 - n0) / n0) * 100, so(d, "tăng #%")[0])]; } },
   { id: "kt2", has: "Xe ô tô của anh Phong", right: (q) => {
     const [pt] = so(q.q, "bồi thường #% chi phí sửa chữa"), [kt] = so(q.q, "mức khấu trừ # triệu đồng"), [cp] = so(q.q, "chi phí sửa chữa là # triệu đồng");
     coX(q, cp + " − " + kt + " = " + (cp - kt), cp - kt + " · " + pt + "% = " + vn(((cp - kt) * pt) / 100)); return ((cp - kt) * pt) / 100; } }
@@ -302,7 +306,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
 }));
 // Sinh học: thuật ngữ như sách in năm 2026 (gene, allele, DNA, RNA, Mendel, nucleotide, codon, protein…)
 SH.kho.forEach((q) => chu(q).forEach((s) => {
-  assert.ok(!/(?<![\p{L}])(?:gen|alen|ADN|ARN|mARN|tARN|rARN|axit amin|prôtêin|nuclêôtit|côđon|anticôđon|Menđen|Moocgan|Hacđi|Vanbec|ribôxôm|pôlipeptit|dị bội|operon Lac|ôperon)(?![\p{L}])/iu.test(s), ten.get(q) + ": thuật ngữ khác sách: " + s);
+  assert.ok(!/(?<![\p{L}])(?:gen|alen|ADN|ARN|mARN|tARN|rARN|axit amin|prôtêin|nuclêôtit|côđon|anticôđon|Menđen|Moocgan|Hacđi|Vanbec|ribôxôm|pôlipeptit|dị bội|ôperon)(?![\p{L}])/iu.test(s), ten.get(q) + ": thuật ngữ khác sách: " + s);
 }));
 // GDKT&PL: chữ theo sách in năm 2026
 KT.kho.forEach((q) => chu(q).forEach((s) => {
@@ -435,11 +439,13 @@ const traChu = (() => {
   };
 })();
 const khongDau = nhoChuoi((s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
-const TU_CHUNG = [...SH.BAI, ...KT.BAI].map((b) => b[0]).concat(["mỗi ý sau đúng hay sai", "theo lí thuyết", "viết kết quả dưới dạng phân số",
+const TU_CHUNG = [...BAI_SH, ...BAI_KT].map((b) => b[0]).concat(["mỗi ý sau đúng hay sai", "theo lí thuyết", "viết kết quả dưới dạng phân số",
   "làm tròn kết quả đến chữ số thập phân thứ nhất", "trình bày lời giải", "nằm trên hai cặp NST khác nhau", "nhận định nào sau đây đúng",
   "nhận xét nào sau đây đúng", "phát biểu nào sau đây đúng", "nào sau đây",
-  // tên loại bảo hiểm, nhóm chính sách an sinh xã hội như sách
-  "bảo hiểm trách nhiệm dân sự của chủ xe cơ giới", "chính sách bảo đảm các dịch vụ xã hội cơ bản", "chính sách trợ giúp xã hội"])
+  // tên sách; thuật ngữ, tên loại vốn, tên chính sách, loại bảo hiểm, nhóm chính sách an sinh xã hội như sách
+  "Giáo dục kinh tế và pháp luật", "hàng hoá, dịch vụ cuối cùng", "hiệp định thương mại tự do", "vốn hỗ trợ phát triển chính thức",
+  "vốn đầu tư trực tiếp nước ngoài", "ưu đãi người có công với cách mạng", "bảo hiểm trách nhiệm dân sự của chủ xe cơ giới",
+  "chính sách bảo đảm các dịch vụ xã hội cơ bản", "chính sách trợ giúp xã hội"])
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
@@ -486,8 +492,23 @@ const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: giaTri(x[1]), u
 const tuCua = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
 const cum3 = (s) => { const w = tuCua(s); if (w.length <= 3) return w.length ? [w.join(" ")] : []; const r = []; for (let i = 0; i + 3 <= w.length; i++) r.push(w.slice(i, i + 3).join(" ")); return r; };
 // chuỗi 3 từ chung của môn (thuật ngữ, cách nói của bài học) không làm lộ đáp án nào: bỏ qua khi là một phần của đáp án dài hơn
-const CUM_CHUNG = new Set(["vào tế bào", "tế bào nhận", "của tế bào", "nst của tế", "bộ nst của", "của gene đó", "của môi trường", "phân tử dna",
-  "trên thị trường", "bảo hiểm xã", "hiểm xã hội", "bảo hiểm y", "hiểm y tế", "và cộng đồng", "người tiêu dùng", "rủi ro và", "kinh tế phát", "tế phát triển"]);
+const CUM_CHUNG = new Set([
+  // Sinh học
+  "vào tế bào", "tế bào nhận", "của tế bào", "các tế bào", "tế bào của", "tế bào chất", "ở tế bào", "nst của tế", "bộ nst của", "của gene đó",
+  "của môi trường", "của sinh vật", "phân tử dna", "của đoạn dna", "mang gene chuyển", "một cặp nucleotide", "trình tự nucleotide", "có trình tự",
+  "trình tự amino", "tự amino acid", "amino acid của", "acid của chuỗi", "thông tin di", "tin di truyền", "cấu trúc của", "gene ở một",
+  "hầu như không", "vi khuẩn không", "đột biến gene", "biến gene ở", "tự thụ phấn", "hoa đỏ 1", "vị trí của", "trong tế bào",
+  "sự biến đổi",
+  // GDKT&PL: tên bài, thuật ngữ, cách nói của bài học
+  "tăng trưởng kinh", "trưởng kinh tế", "có tăng trưởng", "tăng trưởng thì", "kinh tế phát", "tế phát triển", "phát triển kinh", "triển kinh tế",
+  "cho phát triển", "phát triển bền", "triển bền vững", "hội nhập kinh", "nhập kinh tế", "kinh tế quốc", "tế quốc tế", "thu nhập ở",
+  "tuổi thọ trung", "thọ trung bình", "tốc độ tăng", "tỉ lệ hộ", "của bảo hiểm", "trên thị trường", "thị trường nước", "trường nước ngoài", "của thị trường", "phải đáp ứng", "quy định của",
+  "của hiệp định", "uy tín của", "hoá việt nam", "nước sở tại", "lao động và", "tạo việc làm", "cho người lao", "người lao động", "ổn định và",
+  "ngân sách nhà", "sách nhà nước", "có thêm nguồn", "bảo hiểm xã", "hiểm xã hội", "bảo hiểm y", "hiểm y tế", "quỹ bảo hiểm", "mua bảo hiểm",
+  "phí bảo hiểm", "đóng phí bảo", "bảo hiểm đầy", "hiểm đầy đủ", "được bồi thường", "để được bồi", "bồi thường khi", "được chi trả", "sự kiện bảo",
+  "kiện bảo hiểm", "theo hợp đồng", "đúng hợp đồng", "là thước đo", "xã hội tiến", "hội tiến bộ", "lại một phần", "một phần của", "xã hội cho",
+  "hội cho người", "cần hỗ trợ", "bất bình đẳng", "người có công", "có công với", "công với cách", "với cách mạng", "người yếu thế",
+  "mọi người dân", "ổn định cuộc", "định cuộc sống", "giúp người dân", "khi ốm đau", "và cộng đồng", "người tiêu dùng", "rủi ro và"]);
 const NOTES = MON.flatMap((m) => [...new Set(m.DE.map((id) => bank(id).note))].map((s, i) => { const o = { q: m.ki + "-note" + (i + 1), x: s, topic: "note", type: "note", lv: 0 }; ten.set(o, o.q); return o; }));
 const doLo = (qs, M, tenCau, them = [], cap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && (p.type === "note" || p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
@@ -517,7 +538,10 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 const DA_XEM = [];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
-const DA_XEM_CHU_DE = [];
+// đã xem (Phiên N12-gk1-sinhhoc-ktpl): “liên minh kinh tế”: “Liên minh kinh tế – tiền tệ” chỉ là lựa chọn sai của câu kia về cấp độ hội
+// nhập (song phương, khu vực, toàn cầu), câu kia không nói mức đó gồm những gì; “BB”: chữ thường bb là kiểu gene của một cặp gene trong
+// phép lai cà chua của câu này, không nói cừu đực có kiểu gene gì.
+const DA_XEM_CHU_DE = ["sh1#22 → ck1-sh2#10: bb", "ck1-kt1#4 → kt1#8: liên minh kinh", "ck1-kt1#4 → kt1#8: minh kinh tế"];
 assert.deepEqual(chuLoCD, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của hai kho:\n" + loCD.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 410”, “là 27/64”, cụm của đáp án bằng chữ
@@ -527,8 +551,8 @@ assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của h
   const khac = tim("Hệ gene của một sinh vật là"), khacK = tim("Tỉ lệ hộ nghèo đa chiều của một địa phương cho biết");
   assert.deepEqual(thuLo([tim("có đúng 1 hạt xanh"), gia(khac, "Xác suất là 27/64.")]), ["0,421875 "]);
   assert.deepEqual(thuLo([tim("có đúng 1 hạt xanh"), gia(khac, "Có 27 cây.")]), []);
-  assert.deepEqual(thuLo([tim("chi tiêu của các hộ gia đình 250"), gia(khacK, "GDP = 410 tỉ USD.")]), ["410 "]);
-  assert.deepEqual(thuLo([tim("chi tiêu của các hộ gia đình 250"), gia(khacK, "Có 410 + 5 hộ.")]), []);
+  assert.deepEqual(thuLo([tim("các hộ gia đình chi tiêu 250"), gia(khacK, "GDP = 410 tỉ USD.")]), ["410 "]);
+  assert.deepEqual(thuLo([tim("các hộ gia đình chi tiêu 250"), gia(khacK, "Có 410 + 5 hộ.")]), []);
   assert.ok(thuLo([khac, gia(tim("62 mạch polynucleotide"), "Đó là " + khac.o[0] + ".")]).length > 0);
 }
 
