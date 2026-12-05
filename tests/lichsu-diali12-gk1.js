@@ -402,7 +402,7 @@ const CHECKS = [
   { id: "dl1", has: "rộng 9 860 km²", right: (q) => {
     const [dt] = so(q.q, "rộng # km²"), [d] = so(q.q, "có # nghìn dân"), v = (d * 1000) / dt;
     assert.ok(q.unit === "người/km²" && /làm tròn kết quả đến hàng đơn vị/.test(q.q)); coX(q, `${vn(d * 1000)} : ${vn(dt)} ≈ ${vn(Math.round(v))}`); return Math.round(v); } },
-  { id: "dl1", has: "cơ cấu lao động đang làm việc theo khu vực kinh tế ở tỉnh M", right: (q) => {
+  { id: "dl1", has: "người đang có việc trong ba khu vực kinh tế", right: (q) => {
     const c = docMien(q.svg), N = "Nông nghiệp, lâm nghiệp, thuỷ sản", C = "Công nghiệp, xây dựng", D = "Dịch vụ", nam = Object.keys(c[D]).sort(), a = nam[0], b = nam[nam.length - 1];
     const t = (k) => c[k][b] - c[k][a];
     const LUAT = [
@@ -821,7 +821,7 @@ if (SACH.length) {
   const kh = hinh("nhiệt độ và lượng mưa của địa điểm A");
   assert.throws(() => docKhiHau(kh.replace(/<circle cx="56" cy="[\d.]+" r="3.5" fill="bad" stroke="none"\/>/, "")));
   assert.throws(() => docKhiHau(kh.replace('<text x="290" y="51" text-anchor="start" font-size="15">40</text>', '<text x="290" y="51" text-anchor="start" font-size="15">45</text>')));
-  assert.throws(() => docMien(doi(hinh("cơ cấu lao động đang làm việc theo khu vực kinh tế ở tỉnh M"), "52", "57")));
+  assert.throws(() => docMien(doi(hinh("người đang có việc trong ba khu vực kinh tế"), "52", "57")));
   assert.throws(() => docCot(doi(hinh("dân cư thành thị, nông thôn của tỉnh P"), "520", "560"), "Nghìn người"));
   assert.throws(() => docCot(doi(hinh("số lao động đang làm việc và số lao động đã qua đào tạo của tỉnh N"), "710", "750"), "Nghìn người"));
   assert.throws(() => docDuong(doi(hinh("tỉ suất sinh thô và tỉ suất tử thô của tỉnh H"), "17,2", "19,2"), "‰"));

@@ -711,6 +711,12 @@ const DA_XEM = [
   // tn-de8#23 (Tuần lễ vàng giải quyết khó khăn tài chính): ck2-de1#17 chỉ có “Lời kêu gọi đồng bào tham gia Tuần lễ vàng” ở một lựa chọn sai,
   // không cho biết phong trào đó nhằm việc gì
   "ck2-de1#17 → tn-de8#23: tuần lễ vàng",
+  // Phiên N12-gk1-lichsu-diali: chữ chung, tên cơ quan, tên trụ cột; câu kia không cho biết điều câu của kho giữa kì I hỏi (gk1-de2#1: các
+  // điểm cơ bản các nước Đồng minh thoả thuận năm 1943; gk1-de2#18: nền tảng của Cộng đồng Chính trị – An ninh; gk1-de1#10, #11, #16: ý
+  // nghĩa của Cách mạng Trung Quốc 1949, của sự sụp đổ trật tự hai cực, của các văn kiện kinh tế ASEAN năm 1992)
+  "tn-de1#7 → gk1-de2#1: đại hội đồng", "tn-de2#7 → gk1-de2#1: đại hội đồng", "tn-de6#7 → gk1-de2#1: đại hội đồng",
+  "tn-de4#11 → gk1-de2#18: chính trị an", "tn-de4#11 → gk1-de2#18: trị an ninh", "tn-de7#8 → gk1-de1#10: của liên xô",
+  "tn-de2#8 → gk1-de1#11: các quốc gia", "tn-de4#10 → gk1-de1#16: các thành viên",
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));

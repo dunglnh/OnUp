@@ -1079,12 +1079,15 @@ const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.i
   const ca = KHO_Q.concat(TNQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * ca.length)); };
+  // đã xem (Phiên N12-gk1-lichsu-diali): hai câu cùng nói về thuỷ điện của vùng nhưng hỏi khác nhau (sông của nhà máy Ialy; các ý đúng/sai về
+  // thuỷ điện cả vùng); thêm kho giữa kì I làm nhiều cặp của tên vùng xuống dưới 3% số câu của file nên cặp này mới bị báo
+  const GAN_DA_XEM = ["tn-de1#14 ~ ck2-de2#9"];
   const gan_ = [], gan6 = [], trung = [];
   TNQ.forEach((q) => {
     const c = capAm(q);
     KHO_Q.concat(TNQ.filter((p) => p._de !== q._de)).forEach((p) => {
       const d = capAm(p), chung = [...c].filter((x) => d.has(x));
-      if (!/^diali12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
+      if (!/^diali12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) && !GAN_DA_XEM.includes(`${ten.get(q)} ~ ${ten.get(p)}`)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
       const s = " " + khongDau(p.q) + " "; chuoi(q.q, 6).forEach((x) => { if (s.includes(" " + x + " ")) gan6.push(ten.get(q) + " ~ " + ten.get(p) + ": " + x); });
       if (p.topic !== q.topic) return;
       if (q.type === "mc" && p.type === "mc" && gocChu(q.o[0]) === gocChu(p.o[0])) trung.push(ten.get(q) + " ~ " + ten.get(p) + ": đáp án trùng câu cùng chủ đề");
@@ -1181,7 +1184,15 @@ const DA_XEM = [
   "ck2-de1#22 → tn-de8#15: vịnh hạ long",
   "tn-de5#20 → ck1-de2#19: tư nước ngoài", "tn-de5#20 → ck1-de2#19: vốn đầu tư", "tn-de5#20 → ck1-de2#19: đầu tư nước",
   "tn-de6#19 → ck1-de2#17: trang trại",
-  "tn-de8#22 → ck2-de2#20: cây ăn quả"
+  "tn-de8#22 → ck2-de2#20: cây ăn quả",
+  // Phiên N12-gk1-lichsu-diali. gk1-de2#11 tính biên độ nhiệt năm của một địa điểm (số liệu tự đặt), không nói phía nam dãy Bạch Mã có
+  // biên độ nhỏ (tn-de8#3); tn-de8#19 nói cơ cấu lao động cả nước, không cho biết biểu đồ của tỉnh M (gk1-de1#21); tn-de3#2 chỉ gọi tên
+  // gió mùa Đông Bắc ở câu về Tín phong, không nói vụ đông ở đồng bằng Bắc Bộ (gk1-de2#8); tn-de3#19 nói biến đổi khí hậu ảnh hưởng tới đất,
+  // không nói vì sao đồng bằng sông Cửu Long thiếu nước ngọt mùa khô (gk1-de2#13)
+  "gk1-de2#11 → tn-de8#3: biên độ nhiệt", "gk1-de2#11 → tn-de8#3: độ nhiệt năm",
+  "tn-de8#19 → gk1-de1#21: công nghiệp xây", "tn-de8#19 → gk1-de1#21: dịch vụ tăng", "tn-de8#19 → gk1-de1#21: nghiệp xây dựng",
+  "tn-de3#2 → gk1-de2#8: gió mùa đông", "tn-de3#2 → gk1-de2#8: mùa đông bắc",
+  "tn-de3#19 → gk1-de2#13: biến đổi khí", "tn-de3#19 → gk1-de2#13: đổi khí hậu"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
