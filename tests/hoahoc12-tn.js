@@ -1011,7 +1011,9 @@ const DA_XEM = [
   // Đề 8: câu lòng trắng trứng (Đề 2) nói protein đông tụ khi đun nóng, không nói protein đông tụ bởi acid của nước chanh; “acetylene và
   // hydrogen” là lựa chọn sai của câu thành phần khí LPG (Đề 5), không nói acetylene dùng trong đèn xì; câu aniline với nitrous acid không nói
   // aniline có làm quỳ tím đổi màu hay không.
-  "tn-de2#20 → tn-de8#6: bị đông tụ", "tn-de5#12 → tn-de8#11: acetylene", "tn-de8#5 → ck1-de2#10: aniline"];
+  "tn-de2#20 → tn-de8#6: bị đông tụ", "tn-de5#12 → tn-de8#11: acetylene", "tn-de8#5 → ck1-de2#10: aniline",
+  // Phiên N12-gk1-vatli-hoahoc (kho giữa kì I): câu glucose và fructose khử Cu(OH)₂ không nói fructose có bị thuỷ phân hay không.
+  "gk1-de2#12 → tn-de1#3: fructose"];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 

@@ -717,7 +717,10 @@ MON.forEach((m) => {
    và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm chung của đề
    (CUM) và cặp có ở từ 3% số câu của file. */
 {
-  const CUM = ["mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "làm tròn kết quả đến chữ số thập phân thứ hai", "thể tích mol khí", "điều kiện chuẩn", "trình bày lời giải"];
+  // “cho thế điện cực chuẩn”: cách cho số liệu chung (thêm ở Phiên N12-gk1-vatli-hoahoc: kho giữa kì I làm tăng số câu của file, cặp “cho thế”,
+  // “cực chuẩn” không còn bị loại theo ngưỡng 3% nữa)
+  const CUM = ["mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "làm tròn kết quả đến chữ số thập phân thứ hai", "thể tích mol khí", "điều kiện chuẩn", "trình bày lời giải",
+    "cho thế điện cực chuẩn"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const gan_ = [];
