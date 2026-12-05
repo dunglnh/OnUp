@@ -574,6 +574,21 @@ Chủ app ngày 27/11/2026: IOE là cuộc thi tự nguyện, chỉ là phần t
 - Nguyên nhân: `practiceEvent` (kì gần nhất có bài ôn) và `nextEvent` không phân biệt loại kì; ở kì IOE, bài ôn IOE là bài ôn thường (`examItems`); `practiceFor`, `practiceCount` đếm mọi bài ôn của kì; `todayPick`, `weekTips`, `examSubjects` lấy cả `it.ioe`; `practiceGroups` xếp nhóm theo ngày và mở nhóm đầu.
 - Hệ quả: con không thi IOE bị kéo sang IOE nhiều tuần liền, không bao giờ “đã làm hết” kì thường; bố mẹ được nhắc về IOE như một kì thi.
 
+### Nhóm X · Kiểm thử định kì ngày 4/12 (Phiên 9ab)
+
+QC chạy mọi bộ kiểm thử trên `main` commit `d1ba7fe` (sau PR #378), Playwright 1.63.0, PostgreSQL 16, máy có locale POSIX. Tất cả in OK: `kiem-tra-de.js` (390 đề cố định, 145 đề ngẫu nhiên, 13 368 câu), `so-bo-cham.js` (0, 0, 0), `admin-test.mjs` (106 kiểm tra), `store-test.mjs`, `run.sh` (224 kiểm tra), `e2e.js` (khoảng 15 phút), `cloud-e2e.js` (khoảng 3,5 phút); qua `tests/chay-theo-ngay.js` với `FAKE_NOW=2027-04-03T10:00:00Z` hai script đó cũng in OK. 12 959 câu chấm tự động của đề có sẵn đều được 1 điểm. Chạy thêm `node tests/chay-mon.js`: 110/110 script OK. Không có lỗi chập chờn, không có Pull Request nào đang mở. `so-bo-cham.js` đếm 374 câu điền của đề có sẵn, còn `kiem-tra-de.js` đếm 536: soát chỗ lệch thì thấy L55.
+
+**L55. Hai công cụ bỏ qua câu riêng của đề ngẫu nhiên: `tests/so-bo-cham.js` không so 162 câu điền, `supabase/banks-to-sql.js` không có 3 620 câu.**
+- Hiện tượng:
+  - `tests/so-bo-cham.js` so bộ chấm câu điền bản cũ với bản mới; CLAUDE.md bắt chạy khi sửa cách chấm câu điền. Đầu file ghi là so “trên mọi câu điền khuyết của đề có sẵn”, nhưng script chỉ lấy câu của đề cố định. Trên `d1ba7fe` script in “Số câu điền khuyết: 393 (trong đó 19 câu chữ kiểu quản trị viên nhập)”, tức 374 câu của đề có sẵn; `kiem-tra-de.js` đếm 536. 162 câu điền riêng của 50 đề ngẫu nhiên (30%) không được so. Lúc đặt bản mặc định `c66061e` (Phiên 9k, 21/10/2026) mới thiếu 17 câu.
+  - `supabase/banks-to-sql.js` sinh SQL cho bảng `paid_banks`: `run.sh` nạp SQL này để thử giới hạn cột; Phiên B2 sẽ dùng nó để đưa đề trả phí lên máy chủ. Script bỏ mọi đề ngẫu nhiên, cả câu riêng: dòng đầu SQL ghi “390 đề từ data/banks/”. 3 620 câu riêng của 92 trong 145 đề ngẫu nhiên (27% của 13 368 câu) không có trong SQL. Mục 5 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md) lại ghi script “chuyển mọi đề trong `data/banks/` thành SQL”.
+- Cách tái hiện: `node tests/so-bo-cham.js` (dòng đầu), `node tests/kiem-tra-de.js` (“536 điền khuyết”), `node supabase/banks-to-sql.js | head -1`. Đếm bằng `tests/nap-de.js`: câu của đề ngẫu nhiên có `q.src === b.id` là câu riêng.
+- Nguyên nhân: Phiên K3 (commit `69ad297`, 18/10/2026) thêm đề ngẫu nhiên và cho cả hai script lọc `filter(b => !b.pool)`, vì kho câu của đề ngẫu nhiên gộp từ các đề cố định trong `from`. Chú thích còn ghi như vậy: “đề ngẫu nhiên chỉ gộp câu của đề cố định” (`so-bo-cham.js`), “app tự gộp từ các đề cố định” (`banks-to-sql.js`). Từ Phiên N1 (commit `bef0fcf`, 19/10/2026) đề ngẫu nhiên có câu riêng, chỉ ghi ở mục của đề ngẫu nhiên trong file câu hỏi; hai script không sửa theo. Phiên BS chỉ thêm câu riêng, nhiều phiên N cũng vậy, nên phần bị bỏ tăng dần. `tests/de-chung.js` (`cacCau`, dùng ở mục “Kho khác” của `tests/soat-nhap.js`), `tests/nap-de.js` (đếm chủ đề), `tests/ghep-de.js` đã lấy câu riêng (`!b.pool || q.src === b.id`).
+- Hệ quả:
+  - Hôm nay chưa sai gì. QC chạy bản chép của `so-bo-cham.js` có lấy câu riêng (thư mục tạm, không đẩy lên): 536 câu của đề có sẵn và 19 câu kiểu quản trị viên nhập, 30 517 cách gõ; ba dòng cuối đều 0. Lượt kiểm thử định kì đã thử đáp án đúng của mọi câu riêng.
+  - Phiên sau sửa cách chấm câu điền không thấy chỗ khác ở 30% câu điền (phần này còn tăng), nhất là gõ sai mà được điểm: kiểm thử định kì chỉ thử đáp án đúng.
+  - Lời giao việc B2 (mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md)) ghi “Câu hỏi của các đề còn lại chỉ nằm trong bảng paid_banks (supabase/banks-to-sql.js sinh SQL…)” và “Gỡ câu hỏi đề trả phí khỏi data/”, không nhắc đề ngẫu nhiên. Làm đúng như vậy thì mất 3 620 câu riêng: đề trộn chỉ còn câu của đề cố định; số chủ đề “Ôn chủ đề” đủ 10 câu giảm từ 669 còn 314 (QC đếm bằng `Quiz.topicBank`, bỏ câu riêng).
+
 ---
 
 ## 2. Cách sửa gợi ý và điều kiện xong
@@ -1394,11 +1409,36 @@ Chỉ sửa `data/banks/`, `tests/`, tài liệu. Không sửa `js/`, `css/`, `m
 - `node tests/e2e.js` in `E2E OK`; `node tests/supabase/cloud-e2e.js` in `CLOUD E2E OK`.
 - Pull Request ghi các lệnh đã chạy và kết quả; bước mới ghi vào mục 4 của tests/README.md.
 
+### Phiên 9ab
+
+**L55 · Công cụ không bỏ câu riêng của đề ngẫu nhiên.** Chỉ sửa `tests/so-bo-cham.js` và tài liệu. Không sửa `supabase/` (cả `banks-to-sql.js`: Phiên B2 làm lại script này), `js/`, file đề, `tests/nap-de.js`.
+- **`tests/so-bo-cham.js`:**
+  - Lấy câu điền của đề cố định và câu điền riêng của đề ngẫu nhiên (`!b.pool || q.src === b.id`, như `tests/de-chung.js`). Sửa chú thích ở đầu file và ở dòng lọc.
+  - Dòng đầu in thêm số câu riêng, ví dụ “Số câu điền khuyết: 555 (trong đó 162 câu riêng của đề ngẫu nhiên, 19 câu chữ kiểu quản trị viên nhập)”.
+  - Tự kiểm: nạp lại `data/banks/index.js` và các file câu hỏi trong một `vm` riêng (như đầu hàm `napDe` của `tests/nap-de.js`), đếm câu `type: "fill"` trong mọi mục của `window.ONTAP_SEED_QUESTIONS`. Số này phải bằng số câu của đề có sẵn script đã so; khác thì in lỗi, thoát mã 1. Lần sau có cách ghi đề mới, script không lặng lẽ bỏ sót.
+  - Giữ bản mặc định `c66061e`: tính cả câu riêng, QC đã thử ra 0 chỗ khác (nhóm X).
+- **Lời giao việc Phiên B2** (mục 4 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md), thêm một ý:
+  - Đề ngẫu nhiên có câu riêng, chỉ ghi ở file câu hỏi: 3 620 câu ở 92 đề ngày 4/12/2026; phiên BS, nhiều phiên N chỉ thêm câu riêng.
+  - `supabase/banks-to-sql.js` hiện bỏ mọi đề ngẫu nhiên; chú thích “app tự gộp từ các đề cố định” đã cũ từ Phiên N1.
+  - B2 đưa cả câu riêng lên máy chủ, ví dụ mỗi đề ngẫu nhiên có câu riêng là một dòng `paid_banks` chỉ chứa câu riêng, app gộp với các đề trong `from` như `Store.loadBank`.
+  - Kiểm tra SQL sinh ra đếm đủ mọi câu của `data/banks/` (đề cố định và câu riêng), trừ đề thử còn để ở `data/`.
+- **docs/THIET-KE-TAI-KHOAN.md**, mục 5, câu về `paid_banks`: ghi đúng phạm vi hiện nay (chỉ đề cố định; câu riêng của đề ngẫu nhiên chưa có, B2 làm).
+
+**Xong khi:**
+- `node tests/so-bo-cham.js`: số câu của đề có sẵn bằng số câu điền `node tests/kiem-tra-de.js` in (536 ngày 4/12/2026, tăng khi có đề mới); ba dòng cuối là 0.
+- Tạm đổi bộ lọc về `filter(b=>!b.pool)` (không commit): phần tự kiểm báo lỗi, thoát mã 1.
+- `node tests/e2e.js` in `E2E OK` (bắt buộc trước mỗi Pull Request).
+- Lời giao việc B2 có ý về câu riêng; mục 5 của docs/THIET-KE-TAI-KHOAN.md ghi đúng phạm vi.
+- Pull Request ghi các lệnh đã chạy và kết quả.
+
 ---
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358). Phiên chờ làm: 9x (L50), lời giao việc bên dưới. Lỗi mới thì QC ghi mã (tiếp theo L55) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358). Phiên chờ làm: 9x (L50), 9ab (L55), lời giao việc bên dưới. Lỗi mới thì QC ghi mã (tiếp theo L56) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
 
 **Phiên 9x · Nhãn khối của mốc năm học không xếp theo thứ tự (L50)** (không gấp: chỉ là thứ tự chữ, máy có lịch cũ; sửa `js/app.js` nên chủ app Merge; không chạy cùng lúc với phiên khác sửa bước “default calendar reaches old data” của `tests/e2e.js`)
 > Đọc CLAUDE.md (mục “Lịch mặc định đến máy đã có dữ liệu”, mục “Chạy và kiểm tra”) và docs/SUA-LOI-CHAY-THU.md: L50 ở nhóm U của mục 1; cách sửa và "Xong khi" ở mục 2, "Phiên 9x". L50: từ khi bật lớp 5 (Phiên RS5), máy hay tài khoản có lịch cũ ghi “Lớp 4, 6, 5, 9, 12” ở mốc năm học, vì `gradesTxt` (js/app.js) giữ thứ tự `grades` của kì thi mà khi gộp lịch mặc định khối mới được nối vào cuối. Sửa `gradesTxt` xếp khối tăng dần, rà các chỗ khác ghi danh sách khối; không đổi dữ liệu đã lưu. Trong `tests/e2e.js`, bước “default calendar reaches old data”, bỏ `gradesAre` của Phiên RS5, so lại đúng chữ. Làm đủ "Xong khi": node tests/e2e.js, node tests/supabase/cloud-e2e.js. Mở Pull Request, ghi các lệnh đã chạy và kết quả. Làm xong thì cập nhật docs/KE-HOACH-PHAT-TRIEN-ONUP.md (bảng "Đã xong", bỏ dòng 9x ở mục 3); ở mục 3 của docs/SUA-LOI-CHAY-THU.md xóa lời giao việc này và “9x (L50)” ở câu "Phiên chờ làm".
+
+**Phiên 9ab · Công cụ kiểm thử bỏ qua câu riêng của đề ngẫu nhiên (L55)** (không gấp: hôm nay chưa sai gì; làm trước phiên nào sửa cách chấm câu điền và trước Phiên B2. Chỉ sửa `tests/so-bo-cham.js` và tài liệu, nên chạy xen được với các phiên N; không chạy cùng lúc với phiên khác sửa `tests/so-bo-cham.js` hay lời giao việc B2)
+> Đọc CLAUDE.md (mục “Chạy và kiểm tra”; ý “Đề ngẫu nhiên” ở mục “Đề có sẵn”; câu về `so-bo-cham.js` ở mục “Nội dung câu hỏi”) và docs/SUA-LOI-CHAY-THU.md: L55 ở nhóm X của mục 1; cách sửa và "Xong khi" ở mục 2, "Phiên 9ab". L55: `tests/so-bo-cham.js` và `supabase/banks-to-sql.js` lọc bỏ mọi đề ngẫu nhiên (`filter(b => !b.pool)`, từ Phiên K3), nên bỏ cả câu riêng của đề ngẫu nhiên (có từ Phiên N1): `so-bo-cham.js` không so 162 trong 536 câu điền, SQL của `banks-to-sql.js` thiếu 3 620 câu. Sửa `so-bo-cham.js` lấy cả câu điền riêng (`!b.pool || q.src === b.id`), in số câu riêng, thêm tự kiểm so với số câu điền đếm thẳng từ các file câu hỏi; giữ bản mặc định `c66061e`. Không sửa `supabase/`: thêm vào lời giao việc Phiên B2 (mục 4 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md) một ý về câu riêng của đề ngẫu nhiên, sửa câu về `paid_banks` ở mục 5 của docs/THIET-KE-TAI-KHOAN.md. Làm đủ "Xong khi": node tests/so-bo-cham.js, node tests/kiem-tra-de.js, node tests/e2e.js. Mở Pull Request, ghi các lệnh đã chạy và kết quả. Làm xong thì cập nhật docs/KE-HOACH-PHAT-TRIEN-ONUP.md (bảng "Đã xong", bỏ dòng 9ab ở mục 3); ở mục 3 của docs/SUA-LOI-CHAY-THU.md xóa lời giao việc này và “9ab (L55)” ở câu "Phiên chờ làm".
