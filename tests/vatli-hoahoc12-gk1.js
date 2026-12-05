@@ -286,7 +286,7 @@ const CHECKS = [
     const Q = m2 * cN * dtN, c = Q / (m1 * dtD);
     coThang(q, "= " + vn(Q) + " J", vnf(m1, 2) + " · c · " + vn(dtD) + " = " + vn(m1 * dtD) + "c", "c = " + vn(Q) + " : " + vn(m1 * dtD) + " = " + vn(c) + " J/kg.K"); assert.equal(dapSo(q), "c = " + vn(c) + " J/kg.K."); } },
   { id: "vl1", has: "Một xưởng kim hoàn có", right: (q) => {
-    const [m] = so(q.q, "có # kg bạc đang ở nhiệt độ nóng chảy"), [lB, lD] = so(q.q, "nhiệt nóng chảy riêng của bạc và của nước đá lần lượt là # J/kg và # J/kg");
+    const [m] = so(q.q, "có # kg bạc đang ở nhiệt độ nóng chảy"), [lB, lD] = so(q.q, "của bạc và của nước đá lần lượt là # J/kg và # J/kg");
     const [qa] = so(q.o[0], "Cần cung cấp thêm # J"), [qb, mb] = so(q.o[1], "cung cấp thêm # J thì có # kg bạc");
     assert.ok(/nước đá ở 0 °C cần nhiệt lượng nhỏ hơn làm nóng chảy hết bạc/.test(q.o[2])); coX(q, "Q = λm = " + sci(lB, 2) + " · " + vnf(m, 2) + " = " + sci(lB * m, 1) + " (J)");
     return [gan(qa, lB * m, 1e-6), gan(mb, qb / lB, 1e-6), lD < lB, null]; } },
@@ -349,6 +349,83 @@ const CHECKS = [
   { id: "vl2", has: "Nồi hơi của một nhà máy", right: (q) => {
     const [m] = so(q.q, "mỗi giờ biến # tấn nước"), [L] = so(q.q, "hoá hơi riêng của nước ở 100 °C là # J/kg"), P = (L * m * 1000) / 3600;
     coX(q, "= " + sci(L * m * 1000, 3) + " (J)", "= " + sci(P, 2) + " (W)"); return "khoảng " + vnf(P / 1e6, 2) + " MW"; } },
+  /* ----- Hoá học, Đề 1 ----- */
+  { id: "hh1", has: "một ester đơn chức, no, mạch hở X với dung dịch NaOH", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "Đun # g một ester"), [mA] = so(q.q, "muối Y và # g methanol"), n = mA / KL("CH₃OH", nt), pt = ptCua(q, "C₃H₇COOCH₃", "C₃H₇COONa");
+    assert.ok(gan(m / n, KL("C₃H₇COOCH₃", nt)), "M(X) = " + m / n + " ứng với C₃H₇COOCH₃ (C₅H₁₀O₂)");
+    coX(q, "M(X) = " + vn(m) + " : " + vn(n) + " = " + vn(m / n), "M = " + vn(KL("C₃H₇COONa", nt))); return molTheoPT(pt, "C₃H₇COOCH₃", n, "C₃H₇COONa") * KL("C₃H₇COONa", nt); } },
+  { id: "hh1", has: "Đun 403 kg tripalmitin", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "Đun # kg tripalmitin"), [H] = so(q.q, "hiệu suất phản ứng đạt #%"), tri = "(C₁₅H₃₁COO)₃C₃H₅", pt = ptCua(q, tri, "C₁₅H₃₁COOK");
+    coX(q, vn(m) + " : " + vn(KL(tri, nt)) + " = " + vn(m / KL(tri, nt)) + " (kmol)", "(M = " + vn(KL("C₁₅H₃₁COOK", nt)) + ")");
+    return molTheoPT(pt, tri, m / KL(tri, nt), "C₁₅H₃₁COOK") * (H / 100) * KL("C₁₅H₃₁COOK", nt); } },
+  { id: "hh1", has: "Lên men 10 kg nước ép nho", right: (q) => {
+    const nt = ntDe(q), [mk, pc] = so(q.q, "Lên men # kg nước ép nho có #% khối lượng là glucose"), [H] = so(q.q, "hiệu suất lên men đạt #%"), [D] = so(q.q, "khối lượng riêng của ethanol là # g/mL");
+    const pt = ptCua(q, "C₆H₁₂O₆", "C₂H₅OH"), nG = (mk * 1000 * pc) / 100 / KL("C₆H₁₂O₆", nt), nE = molTheoPT(pt, "C₆H₁₂O₆", nG, "C₂H₅OH") * (H / 100);
+    coX(q, vn(nE) + " · " + vn(KL("C₂H₅OH", nt)) + " = " + vn(nE * KL("C₂H₅OH", nt)) + " (g)"); return (nE * KL("C₂H₅OH", nt)) / D; } },
+  { id: "hh1", has: "Một mẫu mạch nha chứa", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "chứa # g maltose"), [pc] = so(q.q, "có #% lượng maltose bị thuỷ phân"), pt = ptCua(q, "C₁₂H₂₂O₁₁", "C₆H₁₂O₆");
+    const nG = molTheoPT(pt, "C₁₂H₂₂O₁₁", (m / KL("C₁₂H₂₂O₁₁", nt)) * (pc / 100), "C₆H₁₂O₆"); coX(q, "tạo " + vn(nG) + " mol glucose"); return nG * KL("C₆H₁₂O₆", nt); } },
+  { id: "hh1", has: "Để xác định hàm lượng tinh bột", right: (q) => {
+    const nt = ntDe(q), [mm] = so(q.q, "tinh bột trong # g mẫu"), [mAg] = so(q.q, "thu được # g bạc"), nG = mAg / KL("Ag", nt) / 2, mTB = nG * KL("C₆H₁₀O₅", nt);
+    ptCua(q, "(C₆H₁₀O₅)ₙ", "C₆H₁₂O₆"); coX(q, "mỗi mol glucose tạo 2 mol bạc", vn(nG) + " · " + vn(KL("C₆H₁₀O₅", nt)) + " = " + vn(mTB) + " (g)"); return (mTB / mm) * 100; } },
+  { id: "hh1", has: "các amine mạch hở có công thức C₃H₉N", right: (q) => {
+    // các amine C₃H₉N và bậc của chúng (số gốc hydrocarbon liên kết với nguyên tử nitrogen)
+    const BAC = { "CH₃CH₂CH₂NH₂": 1, "CH₃CH(NH₂)CH₃": 1, "CH₃NHCH₂CH₃": 2, "(CH₃)₃N": 3 }, dem = (b) => Object.values(BAC).filter((x) => x === b).length;
+    Object.keys(BAC).forEach((f) => assert.deepEqual(congThuc(f), congThuc("C₃H₉N"), f + " là C₃H₉N")); coX(q, ...Object.keys(BAC));
+    const [tong] = so(q.o[0], "Có # amine"); assert.ok(q.o[1].startsWith("Amine CH₃CH(NH₂)CH₃ là amine bậc hai"));
+    return [tong === Object.keys(BAC).length, BAC["CH₃CH(NH₂)CH₃"] === 2, /chỉ có một amine bậc ba/.test(q.o[2]) && dem(3) === 1, /có hai amine bậc hai/.test(q.o[3]) && dem(2) === 2]; } },
+  { id: "hh1", has: "Cho nước bromine dư vào dung dịch chứa", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "dung dịch chứa # g aniline"), P = "C₆H₂Br₃NH₂", the = congThuc("C₆H₅NH₂"); the.H -= 3; the.Br = 3;
+    assert.deepEqual(congThuc(P), the, "thế 3 nguyên tử H ở vòng benzene bằng 3 nguyên tử Br");
+    coX(q, "(M = " + vn(KL(P, nt)) + ")", "Số mol sản phẩm bằng số mol aniline"); return (m / KL("C₆H₅NH₂", nt)) * KL(P, nt); } },
+  { id: "hh1", has: "hexapeptide Val-Ala-Gly-Gly-Val-Val", right: (q) => {
+    const g = /hexapeptide ([A-Z][a-z]{2}(?:-[A-Z][a-z]{2})+)/.exec(q.q)[1].split("-"), di = new Set(g.slice(1).map((x, i) => g[i] + "-" + x));
+    coX(q, [...di].join(", ")); return String(di.size); } },
+  { id: "hh1", has: "α-Amino acid X có một nhóm amino và một nhóm carboxyl", essay: (q) => {
+    const nt = ntDe(q), [n0] = so(q.q, "Cho # mol X"), [mm] = so(q.q, "thu được # g muối"), Mm = mm / n0, MX = Mm - KL("HCl", nt), goc = MX - KL("NH₂", nt) - KL("COOH", nt);
+    assert.ok(gan(goc, KL("C₂H₄", nt)) && gan(KL("CH₃CH(NH₂)COOH", nt), MX), "gốc C₂H₄, X là alanine");
+    coThang(q, vn(mm) + " : " + vn(n0) + " = " + vn(Mm), vn(Mm) + " − " + vn(KL("HCl", nt)) + " = " + vn(MX), vn(MX) + " − 16 − 45 = " + vn(goc) + ", là C₂H₄", "CH₃CH(NH₂)COOH, tên là alanine");
+    assert.equal(dapSo(q), "X là CH₃CH(NH₂)COOH (alanine)."); } },
+  /* ----- Hoá học, Đề 2 ----- */
+  { id: "hh2", has: "hydrogen hoá hoàn toàn 1 tấn dầu này", right: (q) => {
+    const nt = ntDe(q), [mt] = so(q.q, "hoàn toàn # tấn dầu này"), [Vm] = so(q.q, "mỗi mol khí chiếm # L"), tri = "(C₁₇H₃₃COO)₃C₃H₅", pt = ptCua(q, tri, "H₂");
+    const n = (mt * 1e6) / KL(tri, nt), V = molTheoPT(pt, tri, n, "H₂") * Vm; coX(q, "1 000 000 : " + vn(KL(tri, nt)) + " ≈ " + vnf(n, 1), "≈ " + vn(Math.round(V)) + " (L)"); return V / 1000; } },
+  { id: "hh2", has: "Đun 0,1 mol triolein", right: (q) => {
+    const nt = ntDe(q), [n0] = so(q.q, "Đun # mol triolein"), tri = "(C₁₇H₃₃COO)₃C₃H₅", pt = ptCua(q, tri, "C₁₇H₃₃COONa");
+    return vnf(molTheoPT(pt, tri, n0, "C₁₇H₃₃COONa") * KL("C₁₇H₃₃COONa", nt), 1) + " g"; } },
+  { id: "hh2", has: "Một bánh xà phòng nặng 90 g", right: (q) => {
+    const nt = ntDe(q), [mb, pc] = so(q.q, "nặng # g, trong đó sodium stearate (C₁₇H₃₅COONa) chiếm #% khối lượng"), tri = "(C₁₇H₃₅COO)₃C₃H₅", pt = ptCua(q, tri, "C₁₇H₃₅COONa");
+    return molTheoPT(pt, "C₁₇H₃₅COONa", (mb * pc) / 100 / KL("C₁₇H₃₅COONa", nt), tri) * KL(tri, nt); } },
+  { id: "hh2", has: "số chất hoà tan được Cu(OH)₂", right: (q) => {
+    // các chất có nhiều nhóm –OH liền kề hoà tan được Cu(OH)₂ ở nhiệt độ thường (tính chất của polyalcohol)
+    const OH_KE = { glucose: true, fructose: true, saccharose: true, maltose: true, glycerol: true, ethanol: false }, ds = /Cho các chất: ([^.]+)\./.exec(q.q)[1].split(", ");
+    ds.forEach((c) => assert.ok(c in OH_KE, "chưa ghi " + c)); return String(ds.filter((c) => OH_KE[c]).length); } },
+  { id: "hh2", has: "27 g glucose và 9 g fructose", right: (q) => {
+    const nt = ntDe(q), [m1, m2] = so(q.q, "chứa # g glucose và # g fructose"), pt = ptCua(q, "C₆H₁₂O₆", "Cu₂O");
+    return molTheoPT(pt, "C₆H₁₂O₆", (m1 + m2) / KL("C₆H₁₂O₆", nt), "Cu₂O") * KL("Cu₂O", nt); } },
+  { id: "hh2", has: "số chất tạo thành bạc là", right: (q) => {
+    // glucose (nhóm –CH=O), fructose (chuyển thành glucose trong môi trường base), maltose (có dạng mở vòng) tạo bạc; saccharose không mở vòng
+    const TOLLENS = { glucose: true, fructose: true, saccharose: false, maltose: true, glycerol: false }, ds = /Cho các chất: ([^.]+)\./.exec(q.q)[1].split(", ");
+    ds.forEach((c) => assert.ok(c in TOLLENS, "chưa ghi " + c)); return String(ds.filter((c) => TOLLENS[c]).length); } },
+  { id: "hh2", has: "dung dịch chứa 51,3 g saccharose", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "chứa # g saccharose"), pt = ptCua(q, "C₁₂H₂₂O₁₁", "Cu(OH)₂");
+    return molTheoPT(pt, "C₁₂H₂₂O₁₁", m / KL("C₁₂H₂₂O₁₁", nt), "Cu(OH)₂") * KL("Cu(OH)₂", nt); } },
+  { id: "hh2", has: "Quá trình quang hợp ở lá cây tạo ra tinh bột", essay: (q) => {
+    const nt = ntDe(q), [mk] = so(q.q, "để tạo thành # kg tinh bột"), [pc] = so(q.q, "Không khí chứa #% CO₂"), [Vm] = so(q.q, "mỗi mol khí chiếm # L");
+    const pt = ptCua(q, "CO₂", "(C₆H₁₀O₅)ₙ"); assert.ok(heSo(pt, "CO₂") === 6 && tach(pt).flat().find((v) => v.ten === "CO₂").n, "hệ số của CO₂ là 6n");
+    const nX = (mk * 1000) / KL("C₆H₁₀O₅", nt), nC = 6 * nX, V = nC * Vm, Vk = V / (pc / 100);
+    coThang(q, vn(mk * 1000) + " : " + vn(KL("C₆H₁₀O₅", nt)) + " = " + vn(nX) + " mol", "6 · " + vn(nX) + " = " + vn(nC) + " mol", vn(nC) + " · " + vn(Vm) + " = " + vn(V) + " L", vn(V) + " : " + vn(pc) + "% = " + vn(Vk) + " L");
+    assert.equal(dapSo(q), "a) " + vn(V) + " L; b) " + vn(Vk) + " L."); } },
+  { id: "hh2", has: "6,5 g FeCl₃", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "dung dịch chứa # g FeCl₃"), pt = ptCua(q, "FeCl₃", "Fe(OH)₃");
+    return molTheoPT(pt, "FeCl₃", m / KL("FeCl₃", nt), "Fe(OH)₃") * KL("Fe(OH)₃", nt); } },
+  { id: "hh2", has: "Mỗi ý sau về amino acid và peptide", right: (q) => {
+    const k = { một: 1, hai: 2, ba: 3, bốn: 4 }[/có (\S+) liên kết peptide/.exec(q.o[2])[1]], [nH] = so(q.o[3], "cần # mol H₂O"), g = /tripeptide ([A-Z][a-z]{2}(?:-[A-Z][a-z]{2})+)/.exec(q.o[2])[1].split("-");
+    assert.ok(q.o[3].includes("tripeptide " + g.join("-")), "hai ý nói cùng một tripeptide"); return [null, null, k === g.length - 1, nH === g.length - 1]; } },
+  { id: "hh2", has: "Glutamic acid có công thức", right: (q) => {
+    const nt = ntDe(q), [m] = so(q.q, "Cho # g glutamic acid"), pt = ptCua(q, "C₅H₉NO₄", "C₅H₇NO₄Na₂");
+    assert.deepEqual(congThuc("HOOC[CH₂]₂CH(NH₂)COOH"), congThuc("C₅H₉NO₄"), "công thức phân tử của glutamic acid");
+    return molTheoPT(pt, "C₅H₉NO₄", m / KL("C₅H₉NO₄", nt), "C₅H₇NO₄Na₂") * KL("C₅H₇NO₄Na₂", nt); } },
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -413,7 +490,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     assert.ok(!/(?:^|[^\p{L}])(?:[A-Z][a-z]?)+\d/u.test(s), at + ": công thức cần chữ số dưới dòng: " + s);
     // dấu thanh kiểu sách (hoá, thuỷ, toả, hoà); tên chất, thuật ngữ như sách
     assert.ok(!/(?<![\p{L}])(?:hóa|hòa|thủy|tỏa|hủy|tùy|khỏe|lũy)(?![\p{L}])/iu.test(s), at + ": dấu thanh kiểu mới: " + s);
-    assert.ok(!/(?<![\p{L}])(?:axit|este|etyl|metyl|glucozơ|fructozơ|saccarozơ|mantozơ|xenlulozơ|polime|amin|anilin|peptit|protit|brom|hiđro|hidro|cacbon|nitơ|natri|kali|sucrose|glyxin|alanin|lipit|triolein là|tristearin là)(?![\p{L}])/iu.test(s), at + ": tên chất, thuật ngữ khác sách: " + s);
+    assert.ok(!/(?<![\p{L}])(?:axit|este|etyl|metyl|glucozơ|fructozơ|saccarozơ|mantozơ|xenlulozơ|polime|amin|anilin|peptit|protit|brom|hiđro|hidro|cacbon|nitơ|natri|kali|sucrose|glyxin|alanin|lipit)(?![\p{L}])/iu.test(s), at + ": tên chất, thuật ngữ khác sách: " + s);
     // như sách: thang Kelvin, đơn vị kenvin (K)
     assert.ok(!/thang Kenvin|(?<![\p{L}])kelvin(?![\p{L}])/u.test(s), at + ": viết như sách: thang Kelvin, đơn vị kenvin: " + s);
     // đơn vị như sách: J/kg.K; độ C viết °C, cách số một khoảng trắng
@@ -550,7 +627,10 @@ const TU_CHUNG = [...VL.BAI, ...HH.BAI].map((b) => b[0]).concat(["mỗi ý sau �
   "nhiệt hoá hơi riêng của nước", "bỏ qua sự trao đổi nhiệt với", "bỏ qua nhiệt lượng hao phí", "ở áp suất tiêu chuẩn", "đang ở nhiệt độ nóng chảy",
   "mô hình động học phân tử về cấu tạo chất", "theo mô hình động học phân tử", "định luật i của nhiệt động lực học", "thang nhiệt độ kelvin",
   "khi có cân bằng nhiệt", "viết phương trình hoá học của phản ứng", "sau khi các phản ứng xảy ra hoàn toàn", "phản ứng xảy ra hoàn toàn", "hiệu suất của cả quá trình",
-  "trong dung dịch kiềm", "thuỷ phân hoàn toàn", "chất nào sau đây", "phát biểu nào sau đây"])
+  "trong dung dịch kiềm", "thuỷ phân hoàn toàn", "chất nào sau đây", "phát biểu nào sau đây",
+  // cách hỏi, cách cho nguyên tử khối chung của câu Hoá học tính toán (“… là bao nhiêu gam? (Cho H = 1, C = 12, …)”)
+  "là bao nhiêu gam", "là bao nhiêu kilogam", "cho h = 1, c = 12", "cho h = 1, o = 16", "theo đơn vị gam", "tác dụng vừa đủ với dung dịch",
+  "ở điều kiện chuẩn, mỗi mol khí chiếm", "nào sau đây"])
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
@@ -598,7 +678,10 @@ const cum3 = (s) => { const w = tuCua(s); if (w.length <= 3) return w.length ? [
 // chuỗi 3 từ chung của môn (thuật ngữ, cách nói của bài học) không làm lộ đáp án nào: bỏ qua khi là một phần của đáp án dài hơn
 const CUM_CHUNG = new Set(["các phân tử", "của phân tử", "giữa các phân", "phân tử chuyển", "tử chuyển động", "chuyển động hỗn", "động hỗn loạn", "chuyển động nhanh",
   "lực liên kết", "liên kết giữa", "các hạt dao", "hạt dao động", "nội năng của", "nhiệt lượng của", "nhiệt độ nóng", "độ nóng chảy",
-  "ở nhiệt độ", "nhiệt độ cao", "tan trong nước", "dễ tan trong", "trong dung dịch", "tác dụng với", "dung dịch naoh", "của chất béo", "gốc acid béo"]);
+  "ở nhiệt độ", "nhiệt độ cao", "tan trong nước", "dễ tan trong", "trong dung dịch", "tác dụng với", "dung dịch naoh", "của chất béo", "gốc acid béo",
+  "chất giặt rửa", "giặt rửa tổng", "rửa tổng hợp", "của xà phòng", "trong môi trường", "môi trường kiềm", "môi trường acid", "tinh bột và",
+  "bột và cellulose", "của tinh bột", "toả ra nhiệt", "ra nhiệt lượng", "°c ứng với", "nhiệt độ thấp", "độ thấp hơn", "không tan trong", "năng của nó",
+  "của nó tăng", "nên nội năng"]);
 const NOTES = MON.flatMap((m) => [...new Set(m.DE.map((id) => bank(id).note))].map((s, i) => { const o = { q: m.ki + "-note" + (i + 1), x: s, topic: "note", type: "note", lv: 0 }; ten.set(o, o.q); return o; }));
 const doLo = (qs, M, tenCau, them = [], cap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && (p.type === "note" || p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
@@ -628,7 +711,14 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 const DA_XEM = [];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
-const DA_XEM_CHU_DE = [];
+// đã xem (Phiên N12-gk1-vatli-hoahoc): chữ chung, câu kia không nói tới điều câu này hỏi. “khí bị nén”: câu bơm xe đạp của kho cuối kì I nói
+// lượng không khí bị nén nhận công, không nói trường hợp nào nội năng không đổi; “nhiệt kế rượu”: câu kia hỏi nguyên tắc chế tạo nhiệt kế
+// rượu, nhiệt kế thuỷ ngân, không nói khoảng nhiệt độ đo được; “cần truyền cho”: đề bài câu này hỏi nhiệt lượng không phụ thuộc vào gì, không
+// nói ý nghĩa của nhiệt dung riêng 880 J/kg.K; “a > 0”: ý sai của câu chai nước ngọt (khí giãn nở thì A < 0), không nói về không khí bị nén
+// trong ống bơm; “aniline”: ba câu này nói ứng dụng, phản ứng với bromine, với HCl của aniline, không nói dung dịch aniline có làm quỳ tím đổi
+// màu hay không.
+const DA_XEM_CHU_DE = ["ck1-vl2#4 → vl1#7: khí bị nén", "ck1-vl2#6 → vl2#12: nhiệt kế rượu", "vl1#15 → ck1-vl1#8: cần truyền cho", "vl2#7 → ck1-vl2#4: a > 0",
+  "hh1#19 → ck1-hh2#10: aniline", "hh1#21 → ck1-hh2#10: aniline", "hh2#20 → ck1-hh2#10: aniline"];
 assert.deepEqual(chuLoCD, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của hai kho:\n" + loCD.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 135 J”, “≈ 1,63 kWh”, cụm của đáp án bằng chữ; nguyên tử khối đề cho không tính

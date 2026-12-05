@@ -1381,6 +1381,21 @@ window.ONTAP_SEED_BANKS = [
       "Protein và enzyme": [1, 1, 0], "Đại cương về polymer": [1, 1, 0], "Vật liệu polymer": [1, 1, 0],
       "Thế điện cực và nguồn điện hoá học": [1, 1, 2] } } },
 
+  /* Hoá học 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Hoá học 12, Bài 1–11: Chương 1–3; Phiên N12-gk1-vatli-hoahoc). Kì đã thi
+     (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi theo nguồn đa số (ma trận, đề giữa kì I của các trường có Chương 3), rộng hơn
+     mặc định Bài 1–6; lời dặn nhắc trường chỉ kiểm tra Chương 1–2 bỏ qua các câu Bài 8–10. Kho câu = 50 câu của 2 đề cố định, không có câu
+     riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 8 chủ đề theo tên bài, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề”
+     rút chung câu của hai kho): Chương 1–2 18 câu, Chương 3 7 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp
+     đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Amino acid và peptide; Tinh bột và cellulose): mỗi lần rút nhiều
+     nhất 2 câu tự luận. */
+  { id: "hoahoc12-gk1-de1", title: "Hóa học 12 · Giữa kì I · Đề 1", grade: 12, subject: "Hóa học", minutes: 45, n: 25, file: "12-hoahoc.js" },
+  { id: "hoahoc12-gk1-de2", title: "Hóa học 12 · Giữa kì I · Đề 2", grade: 12, subject: "Hóa học", minutes: 45, n: 25, file: "12-hoahoc.js" },
+  { id: "hoahoc12-gk1-ngau-nhien", title: "Hóa học 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Hóa học", minutes: 45, n: 25, file: "12-hoahoc.js",
+    pool: { from: ["hoahoc12-gk1-de1", "hoahoc12-gk1-de2"], matrix: {
+      "Ester – Lipid": [3, 2, 1], "Xà phòng và chất giặt rửa": [1, 1, 1], "Giới thiệu về carbohydrate. Glucose và fructose": [1, 1, 1],
+      "Saccharose và maltose": [1, 1, 1], "Tinh bột và cellulose": [1, 1, 1], "Amine": [1, 1, 1], "Amino acid và peptide": [1, 1, 1],
+      "Protein và enzyme": [1, 0, 0] } } },
+
   /* Sinh học 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học, Bài 1–18: Chương 1 Di truyền phân tử,
      Chương 2 Di truyền nhiễm sắc thể, Chương 3 Mở rộng học thuyết di truyền nhiễm sắc thể, Chương 4 Di truyền quần thể, trọng tâm Bài 7–18;
      Phiên N12-ck1-sinhhoc-ktpl). Phạm vi theo ma trận cuối kì I tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương của trường.
@@ -2938,10 +2953,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 11 · Ô-xtrây-li-a", 1, "tn"], ["Lớp 10 · Địa lí ngành công nghiệp", 1, "tn"], ["Lớp 11 · Cộng hoà Nam Phi", 2, "tn"]
   ],
   "12-hoahoc.js": [
-    ["Ester – Lipid", 24, "ck1 tn"], ["Xà phòng và chất giặt rửa", 8, "ck1 tn"],
-    ["Giới thiệu về carbohydrate. Glucose và fructose", 14, "ck1 tn"], ["Saccharose và maltose", 5, "ck1 tn"],
-    ["Tinh bột và cellulose", 13, "ck1 tn"], ["Amine", 17, "ck1 tn"], ["Amino acid và peptide", 17, "ck1 tn"],
-    ["Protein và enzyme", 8, "ck1 tn"], ["Đại cương về polymer", 18, "ck1 tn"], ["Vật liệu polymer", 14, "ck1 tn"],
+    ["Ester – Lipid", 36, "gk1 ck1 tn"], ["Xà phòng và chất giặt rửa", 14, "gk1 ck1 tn"],
+    ["Giới thiệu về carbohydrate. Glucose và fructose", 20, "gk1 ck1 tn"], ["Saccharose và maltose", 11, "gk1 ck1 tn"],
+    ["Tinh bột và cellulose", 18, "gk1 ck1 tn"], ["Amine", 23, "gk1 ck1 tn"], ["Amino acid và peptide", 22, "gk1 ck1 tn"],
+    ["Protein và enzyme", 10, "gk1 ck1 tn"], ["Đại cương về polymer", 18, "ck1 tn"], ["Vật liệu polymer", 14, "ck1 tn"],
     ["Thế điện cực và nguồn điện hoá học", 20, "ck1 tn"], ["Điện phân", 16, "gk2 tn"],
     ["Cấu tạo và liên kết trong tinh thể kim loại", 10, "gk2 ck2 tn"], ["Tính chất vật lí và tính chất hoá học của kim loại", 29, "gk2 ck2 tn"],
     ["Kim loại trong tự nhiên và phương pháp tách kim loại", 17, "gk2 ck2 tn"], ["Hợp kim", 11, "gk2 ck2 tn"],
