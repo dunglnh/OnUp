@@ -423,7 +423,7 @@ const CHECKS = [
     const k = { một: 1, hai: 2, ba: 3, bốn: 4 }[/có (\S+) liên kết peptide/.exec(q.o[2])[1]], [nH] = so(q.o[3], "cần # mol H₂O"), g = /tripeptide ([A-Z][a-z]{2}(?:-[A-Z][a-z]{2})+)/.exec(q.o[2])[1].split("-");
     assert.ok(q.o[3].includes("tripeptide " + g.join("-")), "hai ý nói cùng một tripeptide"); return [null, null, k === g.length - 1, nH === g.length - 1]; } },
   { id: "hh2", has: "Glutamic acid có công thức", right: (q) => {
-    const nt = ntDe(q), [m] = so(q.q, "Cho # g glutamic acid"), pt = ptCua(q, "C₅H₉NO₄", "C₅H₇NO₄Na₂");
+    const nt = ntDe(q), [m] = so(q.q, "Trung hoà vừa hết # g glutamic acid"), pt = ptCua(q, "C₅H₉NO₄", "C₅H₇NO₄Na₂");
     assert.deepEqual(congThuc("HOOC[CH₂]₂CH(NH₂)COOH"), congThuc("C₅H₉NO₄"), "công thức phân tử của glutamic acid");
     return molTheoPT(pt, "C₅H₉NO₄", m / KL("C₅H₉NO₄", nt), "C₅H₇NO₄Na₂") * KL("C₅H₇NO₄Na₂", nt); } },
 ];
