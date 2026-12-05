@@ -1319,6 +1319,19 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 1 · Life Stories We Admire": [1, 1, 1], "Unit 2 · A Multicultural World": [1, 1, 1],
       "Unit 3 · Green Living": [1, 1, 1], "Unit 4 · Urbanisation": [2, 1, 1], "Unit 5 · The World of Work": [2, 1, 1],
       "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 12 · Kiểm tra giữa học kì I (Global Success 12, Units 1–3, Review 1; Phiên N12-gk1-ta). Kì đã thi (2–13/11/2026),
+     đề dùng cho năm học 2027–2028. Phạm vi Units 1–3 theo đề cương giữa kì I của VietJack, của secenglish.vn và đề mẫu của
+     VietJack (Marie Curie, toàn cầu hoá, tái chế). Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố
+     định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề, đúng
+     chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung câu của hai kho): Pronunciation 2 (Biết), Unit 1 6, Unit 2 5, Unit 3 6,
+     Cloze 3, Reading 3. Hai đề cố định và phần câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó
+     rút. Không có câu tự luận. */
+  { id: "ta12-gk1-de1", title: "Tiếng Anh 12 · Giữa kì I · Đề 1", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
+  { id: "ta12-gk1-de2", title: "Tiếng Anh 12 · Giữa kì I · Đề 2", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js" },
+  { id: "ta12-gk1-ngau-nhien", title: "Tiếng Anh 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Tiếng Anh", minutes: 45, n: 25, file: "12-ta.js",
+    pool: { from: ["ta12-gk1-de1", "ta12-gk1-de2"], matrix: {
+      "Pronunciation": [2, 0, 0], "Unit 1 · Life Stories We Admire": [2, 2, 2], "Unit 2 · A Multicultural World": [2, 2, 1],
+      "Unit 3 · Green Living": [2, 2, 2], "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
 
   /* Vật lí 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Vật lí 12, Bài 1–13: Chương I Vật lí nhiệt, Chương II Khí lí tưởng, trọng
      tâm Chương II; Phiên N12-ck1-vatli-hoahoc). Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Trường đã học thêm
@@ -2984,11 +2997,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 5, "tn"], ["Hệ sinh thái", 10, "ck2 tn"], ["Diễn thế sinh thái", 10, "ck2 tn"]
   ],
   "12-ta.js": [
-    ["Pronunciation", 18, "ck1 gk2 ck2"], ["Unit 1 · Life Stories We Admire", 9, "ck1"], ["Unit 2 · A Multicultural World", 9, "ck1"],
-    ["Unit 3 · Green Living", 9, "ck1"], ["Unit 4 · Urbanisation", 12, "ck1"], ["Unit 5 · The World of Work", 12, "ck1"],
-    ["Cloze", 147, "ck1 gk2 ck2 tn"], ["Reading", 207, "ck1 gk2 ck2 tn"], ["Unit 6 · Artificial Intelligence", 33, "gk2 ck2"],
-    ["Unit 7 · The World of Mass Media", 30, "gk2 ck2"], ["Review of Units 1–5", 10, "gk2"], ["Unit 8 · Wildlife Conservation", 12, "ck2"],
-    ["Unit 9 · Career Paths", 12, "ck2"], ["Unit 10 · Lifelong Learning", 10, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
+    ["Pronunciation", 24, "gk1 ck1 gk2 ck2"], ["Unit 1 · Life Stories We Admire", 27, "gk1 ck1"],
+    ["Unit 2 · A Multicultural World", 24, "gk1 ck1"], ["Unit 3 · Green Living", 27, "gk1 ck1"], ["Unit 4 · Urbanisation", 12, "ck1"],
+    ["Unit 5 · The World of Work", 12, "ck1"], ["Cloze", 156, "gk1 ck1 gk2 ck2 tn"], ["Reading", 216, "gk1 ck1 gk2 ck2 tn"],
+    ["Unit 6 · Artificial Intelligence", 33, "gk2 ck2"], ["Unit 7 · The World of Mass Media", 30, "gk2 ck2"],
+    ["Review of Units 1–5", 10, "gk2"], ["Unit 8 · Wildlife Conservation", 12, "ck2"], ["Unit 9 · Career Paths", 12, "ck2"],
+    ["Unit 10 · Lifelong Learning", 10, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
   ],
   "12-tin.js": [
     ["Làm quen với Trí tuệ nhân tạo", 9, "ck1 tn"], ["Trí tuệ nhân tạo trong khoa học và đời sống", 11, "ck1 tn"],
