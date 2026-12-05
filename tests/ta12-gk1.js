@@ -214,6 +214,17 @@ const IPA = { height: "haɪt", weight: "weɪt", heat: "hiːt", hint: "hɪnt", ru
   throat: "θrəʊt", thought: "θɔːt", threat: "θret", through: "θruː", beard: "bɪəd", breadth: "bredθ", bird: "bɜːd", board: "bɔːd",
   doubt: "daʊt", dust: "dʌst", dirt: "dɜːt", dart: "dɑːt", bear: "beə", fear: "fɪə", gear: "gɪə", shear: "ʃɪə" };
 const NGUYEN_AM = /[æɑɒɔəɜeɪiʊuʌaː]+/g;
+// phiên âm của từng từ trong từ điển CMU (cmusphinx/cmudict, chép lúc soạn; rumour tra theo cách viết Mỹ rumor): nguyên âm mang trọng âm
+// của CMU đổi sang IPA Anh – Anh phải là nguyên âm đầu tiên trong bảng IPA (từ nào cũng nhấn âm tiết đầu)
+const CMU = { height: "HH AY1 T", weight: "W EY1 T", heat: "HH IY1 T", hint: "HH IH1 N T", rural: "R UH1 R AH0 L", rumour: "R UW1 M ER0",
+  ruler: "R UW1 L ER0", rubber: "R AH1 B ER0", throat: "TH R OW1 T", thought: "TH AO1 T", threat: "TH R EH1 T", through: "TH R UW1",
+  beard: "B IH1 R D", breadth: "B R EH1 D TH", bird: "B ER1 D", board: "B AO1 R D", doubt: "D AW1 T", dust: "D AH1 S T", dirt: "D ER1 T",
+  dart: "D AA1 R T", bear: "B EH1 R", fear: "F IH1 R", gear: "G IH1 R", shear: "SH IH1 R" };
+const CMU_IPA = { AY: "aɪ", EY: "eɪ", OW: "əʊ", OY: "ɔɪ", AW: "aʊ", IY: "iː", IH: "ɪ", EH: "e", AE: "æ", AH: "ʌ", AO: "ɔː", UW: "uː", UH: "ʊ", ER: "ɜː",
+  "IH R": "ɪə", "EH R": "eə", "UH R": "ʊə", "AA R": "ɑː", "AO R": "ɔː" };
+const amCMU = (s) => { const m = /\b([A-Z]{2})1( R)?\b/.exec(s); return CMU_IPA[m[1] + (m[2] || "")] || CMU_IPA[m[1]]; };
+assert.deepEqual(Object.keys(CMU).sort(), Object.keys(IPA).sort(), "mỗi từ của bảng IPA có phiên âm CMU");
+Object.keys(IPA).forEach((w) => assert.equal(IPA[w].match(NGUYEN_AM)[0], amCMU(CMU[w]), `nguyên âm mang trọng âm của “${w}” khác từ điển CMU`));
 // từ luyện âm của sách (tr. 9, 21, 33: bảng từ và câu luyện): không dùng
 const TU_SACH_AM = ["age", "saved", "translated", "against", "soldier", "wrote", "hero", "shows", "join", "enjoy", "spicy", "buy", "crowded",
   "around", "idea", "years", "awareness", "sure", "ecotour", "joyce", "proud", "designer", "identity", "destroyed", "noisy", "crowd", "appeared",
@@ -330,10 +341,11 @@ const DAP_GT = ["nice to meet you", "how nice to meet you", "a pleasure to meet 
 const DU_DOAN = ["i guess", "i think", "i expect", "it's likely that", "it's unlikely that", "is going to", "it's going to", "it's hard to predict", "it's hard to say", " will "];
 const co = (o, ds) => ds.some((c) => (" " + o.toLowerCase() + " ").includes(c));
 const motCum = (q, ds, ten2, cam = ds) => { assert.ok(co(q.o[0], ds), `đáp án không có cụm ${ten2} của sách: ` + ten.get(q)); q.o.slice(1).forEach((o) => assert.ok(!co(o, cam), `lựa chọn sai có cụm ${ten2}: ${o} (${ten.get(q)})`)); return q.o[0]; };
-// Unit 5 của lớp 12 không thuộc phạm vi: liên từ của đoạn điền theo quan hệ ý (tín hiệu trong đoạn)
-const QH = { "for example": "ví dụ", "in contrast": "trái ngược", "as a result": "kết quả", otherwise: "điều kiện phủ định", "thanks to": "nguyên nhân + danh từ",
+// liên từ của chỗ trống (3) trong đoạn điền theo quan hệ ý, có tín hiệu trong đoạn (liên từ, câu phức là ngữ pháp Unit 5, ngoài phạm vi,
+// nên chỉ hỏi ở đoạn điền như các kho Tiếng Anh 12 khác)
+const QH = { "for example": "ví dụ", "even so": "trái ngược", "by then": "thời gian", "in the end": "kết thúc", "thanks to": "nguyên nhân + danh từ",
   "in spite of": "trái ngược + danh từ", "except for": "ngoại trừ + danh từ", "regardless of": "không kể + danh từ", "that's why": "kết quả",
-  "even so": "trái ngược", "by contrast": "trái ngược", "in the same way": "giống nhau", "by then": "thời gian", "in the end": "kết thúc" };
+  "by contrast": "trái ngược", "in the same way": "giống nhau" };
 // tự thử các bộ kiểm tra với câu cố ý viết sai
 assert.ok(loiQK("When the alarm went off, I was having breakfast.").length === 0 && loiQK("When the alarm went off, I had breakfast.").length && loiQK("While I was walking home, I was seeing a cat.".replace("walking", "driving")).length, "loiQK tự thử");
 assert.ok(loiMaoTu("We climbed in the Andes.").length === 0 && loiMaoTu("We visited the China.").length && loiMaoTu("She is the doctor.").length, "loiMaoTu tự thử");
