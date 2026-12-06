@@ -373,7 +373,7 @@ const CHECKS = [
   { has: "Tam giác DEF có DE = 12 cm, DF = 16 cm. Kẻ DK vuông góc với EF", right: (q) => motDung(q, MAU.deDF, (o, H) => dungDoan(H, o)) },
   { has: "Đoạn thẳng nào dưới đây là một đường xiên kẻ từ A đến đường thẳng BC?", right: (q) => motDung(q, () => { const H = { H: [0, 0], A: [0, rnd(1, 6)], B: [-rnd(1, 6), 0], C: [rnd(1, 6), 0] }; return H; },
     (o, H) => o[0] === "A" && Math.abs(H[o[1]][1]) < 1e-12 && kc(H[o[1]], H.H) > 1e-9) },
-  { has: "Cho điểm O cách đường thẳng d một khoảng 4 cm", right: () => moiHinh(() => rnd(0.01, 50) * (Math.random() < 0.5 ? -1 : 1), (m) => Math.hypot(4, m) > 4, "đường xiên") },
+  { has: "Cho điểm O cách đường thẳng d một khoảng 5 cm", right: () => moiHinh(() => rnd(0.01, 50) * (Math.random() < 0.5 ? -1 : 1), (m) => Math.hypot(5, m) > 5, "đường xiên") },
   { has: "Tam giác ABC vuông tại A có AB = 9 cm, AC = 12 cm, BC = 15 cm. Khoảng cách", right: (q) => { const [b, c, a] = xs(q, /AB = (\d+) cm, AC = (\d+) cm, BC = (\d+) cm/).map(Number); assert.equal(b * b + c * c, a * a, "số đo khớp tam giác vuông"); return bangDV(q, F(b)); } },
   { has: "Trên d lấy hai điểm M, N sao cho M nằm giữa H và N", right: (q) => motDung(q, MAU.haiXien, (o, H) => dungDoan(H, o)) },
   { has: "Gọi H là chân đường vuông góc hạ từ A xuống BC. Khẳng định", right: (q) => motDung(q, MAU.vuongA, (o, H) => dungDoan(H, o)) },
@@ -471,8 +471,8 @@ kho.forEach((q) => {
     assert.ok(!/\b\d{4,}\b/.test(s_.replace(/\b(?:19|20)\d\d\b/g, "").replace(/\d+\/\d+/g, "").replace(/,\d+/g, "")), at + ": số từ bốn chữ số ngăn hàng nghìn bằng khoảng trắng: " + s_);
     assert.ok(!/lũy|thỏa|tùy|hóa|khỏe|thủy|huyện|63 tỉnh/i.test(s_), at + ": chữ như sách (luỹ thừa, thoả mãn; không “huyện”): " + s_);
     assert.ok(!/(^|[^A-Za-z])x\^|\*|<=|>=|!=/.test(s_), at + ": kí hiệu như sách (² ³, ·, ≤ ≥ ≠): " + s_);
-    // sách in năm 2026 không dùng các tên gọi này; Toán 7 không dạy định lí Pythagore, đơn thức nhiều biến
-    assert.ok(!/ngoại tỉ|trung tỉ|hình chiếu|Pythagore|Py-ta-go|nhị thức|tam thức|đơn thức nhiều biến|kilôgam|ki lô gam/i.test(s_), at + ": tên gọi không dùng: " + s_);
+    // sách in năm 2026 không dùng các tên gọi này (đơn vị viết “kilôgam”, “xentimét” như Toán 7); Toán 7 không dạy định lí Pythagore, đơn thức nhiều biến
+    assert.ok(!/ngoại tỉ|trung tỉ|hình chiếu|Pythagore|Py-ta-go|nhị thức|tam thức|đơn thức nhiều biến|ki-lô-gam|xăng-ti-mét/i.test(s_), at + ": tên gọi không dùng: " + s_);
   });
   // đa thức trong đề bài, lựa chọn, ô nối viết thu gọn, sắp xếp theo luỹ thừa giảm (lời giải, thang chấm có bước nhóm hạng tử thì không xét)
   [q.q].concat(q.o || [], q.l || [], q.r || []).forEach((s_) => daThuc(s_).forEach((p) => { if (!KHONG_SAP.includes(p)) assert.ok(sapGiam(p), at + ": đa thức viết thu gọn, sắp xếp theo luỹ thừa giảm của biến: " + p); }));
@@ -591,6 +591,47 @@ const { lo: loDA, chuLo } = doLo(kho, tenCau, LOI_DAN);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho (xem tay):\n" + chuLo.join("\n"));
 // DA_XEM: dòng của bước dò lộ trên đã xem tay, và dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 từ) đã xem tay
 const DA_XEM = [
+  // dòng của tests/soat-nhap.js đã xem tay (ngày 6/12/2026), không lộ thật: số nhỏ (2, 3, 4, 5, 6, 7) là kết quả của một phép tính khác,
+  // số đo cho sẵn của câu khác; “AB”, “EF”, “PR”, “góc A”, “góc lớn nhất” là tên đoạn, tên góc của tam giác khác; chuỗi 3 từ của một đa
+  // thức khác (“x² + x”, “+ 5x −”), của bộ ba độ dài khác (“cm 9 cm”); “7 = 12” nằm trong phép tính “12 − 7 = 5”; “ah < ab” là bước giải
+  // của câu khoảng cách lớn nhất (một hình khác); 27, 20 là thừa số trong phép tính (“27/3”, “20 · p₂”).
+  "gk2-de1#10 → gk2-de1#1: 7 = 12", "gk2-de1#1 → gk2-de1#8: 3", "gk2-de1#2 → gk2-de1#8: 3",
+  "gk2-de1#3 → gk2-de1#8: 3", "gk2-de1#7 → gk2-de1#8: 3", "gk2-de1#10 → gk2-de1#8: 3",
+  "gk2-de1#12 → gk2-de1#8: 3", "gk2-de1#13 → gk2-de1#8: 3", "gk2-de1#23 → gk2-de1#8: 3",
+  "gk2-de1#25 → gk2-de1#8: 3", "gk2-de1#3 → gk2-de1#10: 5", "gk2-de1#3 → gk2-de1#11: 5",
+  "gk2-de1#10 → gk2-de1#11: 5", "gk2-de1#21 → gk2-de1#24: 9 cm", "gk2-de2#1 → gk2-de2#4: 5 2",
+  "gk2-de2#1 → gk2-de2#11: 6", "gk2-de2#10 → gk2-de2#11: 6", "gk2-de2#23 → gk2-de2#11: 6",
+  "gk2-de2#10 → gk2-de2#14: 7", "gk2-de2#18 → gk2-de2#14: 7", "gk2-de2#23 → gk2-de2#14: 7",
+  "gk2-de2#20 → gk2-de2#17: ef", "gk2-de2#18 → gk2-de2#22: 7 cm", "gk2-de2#1 → gk2-de2#23: 4",
+  "gk2-de2#10 → gk2-de2#23: 4", "gk2-de2#19 → gk2-de2#23: 4", "gk2-ngau-nhien#4 → gk2-ngau-nhien#9: 27",
+  "gk2-ngau-nhien#6 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#10 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#19 → gk2-ngau-nhien#30: 2",
+  "gk2-ngau-nhien#28 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#29 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#31 → gk2-ngau-nhien#30: 2",
+  "gk2-ngau-nhien#33 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#35 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#36 → gk2-ngau-nhien#30: 2",
+  "gk2-ngau-nhien#37 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#40 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#54 → gk2-ngau-nhien#30: 2",
+  "gk2-ngau-nhien#59 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#60 → gk2-ngau-nhien#30: 2", "gk2-ngau-nhien#23 → gk2-ngau-nhien#34: + x −",
+  "gk2-ngau-nhien#29 → gk2-ngau-nhien#34: x² + x", "gk2-ngau-nhien#29 → gk2-ngau-nhien#34: + x −", "gk2-ngau-nhien#31 → gk2-ngau-nhien#34: x² + x",
+  "gk2-ngau-nhien#31 → gk2-ngau-nhien#34: + x −", "gk2-ngau-nhien#34 → gk2-ngau-nhien#35: + 5x −", "gk2-ngau-nhien#2 → gk2-ngau-nhien#36: 5",
+  "gk2-ngau-nhien#6 → gk2-ngau-nhien#36: 5", "gk2-ngau-nhien#24 → gk2-ngau-nhien#36: 5", "gk2-ngau-nhien#30 → gk2-ngau-nhien#36: 5",
+  "gk2-ngau-nhien#35 → gk2-ngau-nhien#36: 5", "gk2-ngau-nhien#38 → gk2-ngau-nhien#36: 5", "gk2-ngau-nhien#43 → gk2-ngau-nhien#36: 5",
+  "gk2-ngau-nhien#53 → gk2-ngau-nhien#36: 5", "gk2-ngau-nhien#54 → gk2-ngau-nhien#36: 5", "gk2-ngau-nhien#59 → gk2-ngau-nhien#36: 5",
+  "gk2-ngau-nhien#6 → gk2-ngau-nhien#37: 6", "gk2-ngau-nhien#10 → gk2-ngau-nhien#37: 6", "gk2-ngau-nhien#32 → gk2-ngau-nhien#37: 6",
+  "gk2-ngau-nhien#44 → gk2-ngau-nhien#37: 6", "gk2-ngau-nhien#45 → gk2-ngau-nhien#37: 6", "gk2-ngau-nhien#55 → gk2-ngau-nhien#37: 6",
+  "gk2-ngau-nhien#41 → gk2-ngau-nhien#44: là góc lớn", "gk2-ngau-nhien#41 → gk2-ngau-nhien#44: góc lớn nhất", "gk2-ngau-nhien#42 → gk2-ngau-nhien#44: là góc lớn",
+  "gk2-ngau-nhien#42 → gk2-ngau-nhien#44: góc lớn nhất", "gk2-ngau-nhien#42 → gk2-ngau-nhien#47: ab", "gk2-ngau-nhien#45 → gk2-ngau-nhien#47: ab",
+  "gk2-ngau-nhien#49 → gk2-ngau-nhien#47: ab", "gk2-ngau-nhien#51 → gk2-ngau-nhien#47: ab", "gk2-ngau-nhien#52 → gk2-ngau-nhien#47: ab",
+  "gk2-ngau-nhien#54 → gk2-ngau-nhien#47: ab", "gk2-ngau-nhien#56 → gk2-ngau-nhien#47: ab", "gk2-ngau-nhien#61 → gk2-ngau-nhien#47: ab",
+  "gk2-ngau-nhien#52 → gk2-ngau-nhien#51: ah < ab", "gk2-ngau-nhien#5 → gk2-ngau-nhien#52: 7", "gk2-ngau-nhien#22 → gk2-ngau-nhien#52: 7",
+  "gk2-ngau-nhien#61 → gk2-ngau-nhien#52: 7", "gk2-ngau-nhien#2 → gk2-ngau-nhien#59: 5", "gk2-ngau-nhien#6 → gk2-ngau-nhien#59: 5",
+  "gk2-ngau-nhien#24 → gk2-ngau-nhien#59: 5", "gk2-ngau-nhien#30 → gk2-ngau-nhien#59: 5", "gk2-ngau-nhien#35 → gk2-ngau-nhien#59: 5",
+  "gk2-ngau-nhien#38 → gk2-ngau-nhien#59: 5", "gk2-ngau-nhien#43 → gk2-ngau-nhien#59: 5", "gk2-ngau-nhien#53 → gk2-ngau-nhien#59: 5",
+  "gk2-ngau-nhien#54 → gk2-ngau-nhien#59: 5", "gk2-ngau-nhien#10 → gk2-de1#8: 3", "gk2-ngau-nhien#15 → gk2-de1#8: 3",
+  "gk2-de2#11 → gk2-de1#11: 5", "gk2-ngau-nhien#24 → gk2-de1#11: 5", "gk2-ngau-nhien#45 → gk2-de1#17: góc a",
+  "gk2-de2#21 → gk2-de1#21: cm 6 cm", "gk2-de2#21 → gk2-de1#21: cm 9 cm", "gk2-de2#24 → gk2-de1#24: 9 cm",
+  "gk2-ngau-nhien#13 → gk2-de2#8: 20", "gk2-ngau-nhien#44 → gk2-de2#17: ef", "gk2-de1#21 → gk2-de2#21: cm 5 cm",
+  "gk2-de1#21 → gk2-de2#21: cm 9 cm", "gk2-de1#23 → gk2-de2#22: 7 cm", "gk2-ngau-nhien#54 → gk2-de2#22: 7 cm",
+  "gk2-de1#23 → gk2-de2#23: 4", "gk2-de1#13 → gk2-ngau-nhien#30: 2", "gk2-de2#18 → gk2-ngau-nhien#41: pr",
+  "gk2-de1#17 → gk2-ngau-nhien#44: là góc lớn", "gk2-de1#17 → gk2-ngau-nhien#44: góc lớn nhất", "gk2-de2#17 → gk2-ngau-nhien#44: góc lớn nhất",
+  "gk2-de2#18 → gk2-ngau-nhien#44: là góc lớn", "gk2-de2#18 → gk2-ngau-nhien#44: góc lớn nhất",
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
@@ -636,7 +677,31 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
    có từ ba số cùng ở một trang của Toán 7 tập hai (dò bối cảnh, số liệu của bài tập, ví dụ; DO_SACH=1 in các trang có từ hai số chung). */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
-const khongDau = (s_) => String(s_).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim();
+// nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần (các vòng lặp lồng nhau gọi lại trên cùng chữ; kết quả như cũ)
+const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
+// tra nhanh chuỗi k từ: băm mọi chuỗi k từ của chữ đã chuẩn hoá (một lần cho mỗi chữ, mỗi k), chỉ so thật (includes) khi băm có;
+// kết quả như sach.includes(" " + c + " "), ds.filter((o) => o.s.includes(" " + c + " ")) mà không quét lại cả chữ cho mỗi chuỗi
+const traChu = (() => {
+  const bam = (w, k) => {
+    const A = new Uint32Array(w.length), B = new Uint32Array(w.length), n = Math.max(0, w.length - k + 1), H = new Float64Array(n);
+    for (let i = 0; i < w.length; i++) { let a = 0x811c9dc5, b = 0x1b873593; const t = w[i]; for (let j = 0; j < t.length; j++) { const x = t.charCodeAt(j); a = Math.imul(a ^ x, 0x01000193); b = Math.imul(b ^ x, 0x5bd1e995); } A[i] = a; B[i] = b; }
+    for (let i = 0; i < n; i++) { let a = 0x9e3779b9, b = 0x85ebca6b; for (let j = i; j < i + k; j++) { a = Math.imul(a ^ A[j], 0x01000193); b = Math.imul(b ^ B[j], 0x5bd1e995); } H[i] = (a >>> 0) * 2097152 + (b >>> 11); }
+    return H;
+  };
+  const co = (H, h) => { let l = 0, r = H.length - 1; while (l <= r) { const m = (l + r) >> 1; if (H[m] === h) return true; if (H[m] < h) l = m + 1; else r = m - 1; } return false; };
+  const chuMot = new Map(), chuDs = new WeakMap();
+  const bang = (m, k, tao) => { if (!m.has(k)) m.set(k, tao().sort()); return m.get(k); };
+  return {
+    co: (s, c) => { const w = c.split(" "); if (!chuMot.has(s)) chuMot.set(s, new Map()); return co(bang(chuMot.get(s), w.length, () => bam(s.split(" "), w.length)), bam(w, w.length)[0]) && s.includes(" " + c + " "); },
+    loc: (ds, c) => {
+      const w = c.split(" "), k = w.length;
+      if (!chuDs.has(ds)) chuDs.set(ds, new Map());
+      const H = bang(chuDs.get(ds), k, () => { const hs = ds.map((o) => bam(o.s.split(" "), k)), ra = new Float64Array(hs.reduce((a, h) => a + h.length, 0)); let i = 0; hs.forEach((h) => { ra.set(h, i); i += h.length; }); return ra; });
+      return co(H, bam(w, k)[0]) ? ds.filter((o) => o.s.includes(" " + c + " ")) : [];
+    },
+  };
+})();
+const khongDau = nhoChuoi((s_) => String(s_).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
 const TU_CHUNG = [...Object.values(TEN_BAI), ...CHU_DE, ...CHUONG, "mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "trình bày lời giải", "khẳng định nào dưới đây đúng",
   "theo hệ số tỉ lệ", "hai đại lượng tỉ lệ thuận", "hai đại lượng tỉ lệ nghịch", "tỉ lệ thuận với", "tỉ lệ nghịch với", "theo tính chất của dãy tỉ số bằng nhau", "dãy tỉ số bằng nhau",
   "hệ số tỉ lệ", "hai tích chéo", "biểu thức số", "biểu thức đại số", "giá trị của biểu thức", "đa thức một biến", "hệ số cao nhất", "hệ số tự do", "sắp xếp theo luỹ thừa giảm của biến",
@@ -652,8 +717,8 @@ const chuoi = (s_, k) => { let t = " " + khongDau(s_) + " "; TU_CHUNG.forEach((p
 if (SACH.length) {
   assert.ok(SACH.some((f) => /toan-7-tap-2/.test(f)), "OnUp-Book có Toán 7 tập hai");
   const sach = " " + SACH.map((f) => khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " "))).join(" | ") + " ";
-  const bao = (k) => kho.flatMap((q) => chu(q).flatMap((s_) => chuoi(s_, k).filter((c) => sach.includes(" " + c + " ")).map((c) => `${ten.get(q.q)}: ${c}`)))
-    .concat(LOI_DAN.flatMap((nd) => chuoi(nd.q, k).filter((c) => sach.includes(" " + c + " ")).map((c) => `${nd.ten}: ${c}`)));
+  const bao = (k) => kho.flatMap((q) => chu(q).flatMap((s_) => chuoi(s_, k).filter((c) => traChu.co(sach, c)).map((c) => `${ten.get(q.q)}: ${c}`)))
+    .concat(LOI_DAN.flatMap((nd) => chuoi(nd.q, k).filter((c) => traChu.co(sach, c)).map((c) => `${nd.ten}: ${c}`)));
   if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
   // số liệu riêng của từng câu so với từng trang của Toán 7 tập hai
@@ -671,7 +736,7 @@ if (SACH.length) {
 {
   const laCuaMinh = (b) => b.id === POOL || DE.includes(b.id);
   const khac = BANKS.filter((b) => !laCuaMinh(b)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
-  const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s_) => chuoi(s_, k)))].flatMap((c) => khac.filter((o) => o.s.includes(" " + c + " ")).map((o) => `${ten.get(q.q)} ~ ${o.id}: ${c}`)));
+  const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s_) => chuoi(s_, k)))].flatMap((c) => traChu.loc(khac, c).map((o) => `${ten.get(q.q)} ~ ${o.id}: ${c}`)));
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
