@@ -253,7 +253,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ở mỗi đề cố định, câu riêng thêm vào để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự soạn; đáp án tính lại bằng
      tests/toan7-gk2.js. Không có hình: bảng giá trị của hai đại lượng viết bằng chữ, tam giác cho bằng số đo. */
   "toan7-gk2-de1": {
-    note: "Giữa kì II (sách Kết nối tri thức, Toán 7 tập hai): Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ; Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; Bài 31–34 của Chương IX (quan hệ giữa các yếu tố trong một tam giác), vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34 ghi gọn. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Giữa kì II (sách Kết nối tri thức, Toán 7 tập hai): Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ; Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; Bài 31–34 của Chương IX (quan hệ giữa các yếu tố trong một tam giác), vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34 ghi gọn. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII (biến cố, xác suất) hay Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "mc", q: "Từ đẳng thức 3 · 28 = 7 · 12, ta lập được tỉ lệ thức nào dưới đây?",
         o: ["3/7 = 12/28", "3/12 = 28/7", "7/3 = 12/28", "3/28 = 7/12"],
@@ -325,7 +325,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-gk2-de2": {
-    note: "Giữa kì II (sách Kết nối tri thức, Toán 7 tập hai): Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ; Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; Bài 31–34 của Chương IX (quan hệ giữa các yếu tố trong một tam giác), vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34 ghi gọn. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Giữa kì II (sách Kết nối tri thức, Toán 7 tập hai): Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ; Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; Bài 31–34 của Chương IX (quan hệ giữa các yếu tố trong một tam giác), vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34 ghi gọn. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII (biến cố, xác suất) hay Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "mc", q: "Cặp tỉ số nào dưới đây lập thành một tỉ lệ thức?",
         o: ["1,2 : 3 và 2 : 5", "4 : 9 và 2 : 3", "0,5 : 2 và 3 : 4", "6 : 8 và 9 : 15"],
@@ -399,7 +399,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-gk2-ngau-nhien": {
-    note: "Toán 7 tập hai, Bài 20–28 và Bài 31–34. Trường chưa học Chương IX thì bỏ qua các câu về tam giác. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 7 tập hai, Bài 20–28 và Bài 31–34. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII hay Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "mc", q: "Cho a/3 = b/4 (các tỉ số đều có nghĩa). Tỉ số nào dưới đây bằng (a + b)/7?",
         o: ["a/3", "a/4", "b/7", "(a − b)/7"],
