@@ -1111,7 +1111,9 @@ if (SACH.length) {
 const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 {
   const CUM = ["mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "phát biểu nào sau đây đúng", "làm tròn kết quả đến hàng đơn vị", "cho đoạn mã trong hình",
-    "hình bên là kí hiệu của", "cho mạch logic trong hình", "em hãy"];
+    "hình bên là kí hiệu của", "cho mạch logic trong hình", "em hãy",
+    // tên mạch của sách (Bài 19, 20): kho giữa kì I thêm 50 câu vào file làm ngưỡng 3% cao lên, cặp của tên này thành cặp hiếm (Phiên N12-gk1-tin-congnghe)
+    "mạch khuếch đại đảo dùng khuếch đại thuật toán"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const gan_ = [], trungOn = [];
