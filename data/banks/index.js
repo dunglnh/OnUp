@@ -1535,6 +1535,18 @@ window.ONTAP_SEED_BANKS = [
       "Giao thức mạng": [1, 1, 0], "Thực hành chia sẻ tài nguyên trên mạng": [0, 0, 1], "Giao tiếp và ứng xử trong không gian mạng": [1, 0, 1],
       "HTML và cấu trúc trang web": [1, 1, 0], "Định dạng văn bản": [1, 1, 1], "Tạo danh sách, bảng": [1, 1, 1], "Tạo liên kết": [1, 0, 1],
       "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web": [1, 1, 0], "Tạo biểu mẫu": [1, 0, 1] } } },
+  /* Tin học 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Tin học 12, phần chung của hai sách, Bài 1–6; Phiên N12-gk1-tin-congnghe). Phạm vi theo
+     đề, ma trận giữa kì I tra được (đa số dừng ở Bài 6; có đề hỏi thêm Bài 7, có ma trận chỉ đến Bài 5). Kho câu = 50 câu của 2 đề cố định, không có
+     câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên bài, cùng chữ chủ đề với kho cuối kì I (đề Ôn chủ đề rút chung):
+     Bài 1–2 8 câu, Bài 3–5 12 câu, Bài 6 5 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự
+     luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "tin12-gk1-de1", title: "Tin học 12 · Giữa kì I · Đề 1", grade: 12, subject: "Tin học", minutes: 45, n: 25, file: "12-tin.js" },
+  { id: "tin12-gk1-de2", title: "Tin học 12 · Giữa kì I · Đề 2", grade: 12, subject: "Tin học", minutes: 45, n: 25, file: "12-tin.js" },
+  { id: "tin12-gk1-ngau-nhien", title: "Tin học 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Tin học", minutes: 45, n: 25, file: "12-tin.js",
+    pool: { from: ["tin12-gk1-de1", "tin12-gk1-de2"], matrix: {
+      "Làm quen với Trí tuệ nhân tạo": [2, 1, 1], "Trí tuệ nhân tạo trong khoa học và đời sống": [1, 2, 1],
+      "Một số thiết bị mạng thông dụng": [2, 1, 1], "Giao thức mạng": [2, 2, 1], "Thực hành chia sẻ tài nguyên trên mạng": [1, 1, 1],
+      "Giao tiếp và ứng xử trong không gian mạng": [2, 1, 2] } } },
 
   /* Công nghệ 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần một Công nghệ điện, Chương I–IV,
      Bài 1–12, trọng tâm Chương II–IV; Phiên N12-ck1-tin-congnghe). Phạm vi theo ma trận cuối kì I tra được (hai nguồn khác cùng Bài 1–12);
@@ -1550,6 +1562,18 @@ window.ONTAP_SEED_BANKS = [
       "Hệ thống điện quốc gia": [1, 1, 0], "Sản xuất điện năng": [1, 1, 0], "Mạng điện sản xuất quy mô nhỏ": [1, 0, 1],
       "Mạng điện hạ áp dùng trong sinh hoạt": [0, 1, 1], "Hệ thống điện trong gia đình": [1, 1, 0], "Thiết bị điện trong hệ thống điện gia đình": [1, 0, 1],
       "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình": [0, 1, 1], "An toàn điện": [1, 1, 0], "Tiết kiệm điện năng": [1, 0, 1] } } },
+  /* Công nghệ 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần một Công nghệ điện, Bài 1–7; Phiên
+     N12-gk1-tin-congnghe). Phạm vi theo đề, đề cương giữa kì I tra được (Chương I, Chương II); trường học sách Lâm nghiệp – Thuỷ sản thì ôn theo sách
+     của mình (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề
+     theo tên bài, cùng chữ chủ đề với kho cuối kì I (đề Ôn chủ đề rút chung): Chương I 6 câu, Chương II 19 câu. Hai đề cố định chia đúng ma trận, nên
+     ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "congnghe12-gk1-de1", title: "Công nghệ 12 · Giữa kì I · Đề 1", grade: 12, subject: "Công nghệ", minutes: 45, n: 25, file: "12-congnghe.js" },
+  { id: "congnghe12-gk1-de2", title: "Công nghệ 12 · Giữa kì I · Đề 2", grade: 12, subject: "Công nghệ", minutes: 45, n: 25, file: "12-congnghe.js" },
+  { id: "congnghe12-gk1-ngau-nhien", title: "Công nghệ 12 · Giữa kì I · Đề ngẫu nhiên", grade: 12, subject: "Công nghệ", minutes: 45, n: 25, file: "12-congnghe.js",
+    pool: { from: ["congnghe12-gk1-de1", "congnghe12-gk1-de2"], matrix: {
+      "Giới thiệu tổng quan về kĩ thuật điện": [2, 1, 0], "Ngành nghề trong lĩnh vực kĩ thuật điện": [1, 1, 1],
+      "Mạch điện xoay chiều ba pha": [2, 1, 2], "Hệ thống điện quốc gia": [2, 1, 1], "Sản xuất điện năng": [1, 2, 1],
+      "Mạng điện sản xuất quy mô nhỏ": [1, 1, 1], "Mạng điện hạ áp dùng trong sinh hoạt": [1, 1, 1] } } },
 
   /* Toán 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 5 tập một, Bài 1–35; Phiên N5-ck1-toan). Khối 5 chưa bật (data/grades.js)
      nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
@@ -2946,9 +2970,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Đọc hiểu kí", 8, "vao10"]
   ],
   "12-congnghe.js": [
-    ["Giới thiệu tổng quan về kĩ thuật điện", 6, "ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 6, "ck1 tn"],
-    ["Mạch điện xoay chiều ba pha", 9, "ck1 tn"], ["Hệ thống điện quốc gia", 7, "ck1 tn"], ["Sản xuất điện năng", 6, "ck1 tn"],
-    ["Mạng điện sản xuất quy mô nhỏ", 6, "ck1 tn"], ["Mạng điện hạ áp dùng trong sinh hoạt", 6, "ck1 tn"],
+    ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
+    ["Mạch điện xoay chiều ba pha", 19, "gk1 ck1 tn"], ["Hệ thống điện quốc gia", 14, "gk1 ck1 tn"], ["Sản xuất điện năng", 14, "gk1 ck1 tn"],
+    ["Mạng điện sản xuất quy mô nhỏ", 11, "gk1 ck1 tn"], ["Mạng điện hạ áp dùng trong sinh hoạt", 12, "gk1 ck1 tn"],
     ["Hệ thống điện trong gia đình", 7, "ck1 tn"], ["Thiết bị điện trong hệ thống điện gia đình", 7, "ck1 tn"],
     ["Thiết kế và lắp đặt mạch điện điều khiển trong gia đình", 5, "ck1 tn"], ["An toàn điện", 7, "ck1 tn"],
     ["Tiết kiệm điện năng", 7, "ck1 tn"], ["Khái quát về kĩ thuật điện tử", 11, "gk2 ck2 tn"],
@@ -3094,11 +3118,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 10 · Lifelong Learning", 10, "ck2"], ["Arrangement", 50, "tn"], ["Text completion", 50, "tn"]
   ],
   "12-tin.js": [
-    ["Làm quen với Trí tuệ nhân tạo", 9, "ck1 tn"], ["Trí tuệ nhân tạo trong khoa học và đời sống", 11, "ck1 tn"],
-    ["Một số thiết bị mạng thông dụng", 6, "ck1 tn"], ["Giao thức mạng", 10, "ck1 tn"], ["Thực hành chia sẻ tài nguyên trên mạng", 8, "ck1 tn"],
-    ["Giao tiếp và ứng xử trong không gian mạng", 12, "ck1 tn"], ["HTML và cấu trúc trang web", 9, "ck1 tn"],
-    ["Định dạng văn bản", 11, "ck1 tn"], ["Tạo danh sách, bảng", 10, "ck1 tn"], ["Tạo liên kết", 8, "ck1 tn"],
-    ["Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", 8, "ck1 tn"], ["Tạo biểu mẫu", 9, "ck1 tn"],
+    ["Làm quen với Trí tuệ nhân tạo", 17, "gk1 ck1 tn"], ["Trí tuệ nhân tạo trong khoa học và đời sống", 18, "gk1 ck1 tn"],
+    ["Một số thiết bị mạng thông dụng", 13, "gk1 ck1 tn"], ["Giao thức mạng", 20, "gk1 ck1 tn"],
+    ["Thực hành chia sẻ tài nguyên trên mạng", 14, "gk1 ck1 tn"], ["Giao tiếp và ứng xử trong không gian mạng", 22, "gk1 ck1 tn"],
+    ["HTML và cấu trúc trang web", 9, "ck1 tn"], ["Định dạng văn bản", 11, "ck1 tn"], ["Tạo danh sách, bảng", 10, "ck1 tn"],
+    ["Tạo liên kết", 8, "ck1 tn"], ["Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", 8, "ck1 tn"], ["Tạo biểu mẫu", 9, "ck1 tn"],
     ["Khái niệm, vai trò của CSS", 11, "gk2 ck2 tn"], ["Định dạng văn bản bằng CSS", 15, "gk2 ck2 tn"],
     ["Tạo màu cho chữ và nền", 16, "gk2 ck2 tn"], ["Định dạng khung", 16, "gk2 ck2 tn"], ["Các mức ưu tiên của bộ chọn", 26, "gk2 ck2"],
     ["Dịch vụ sửa chữa và bảo trì máy tính", 12, "gk2 ck2 tn"], ["Nhóm nghề quản trị trong ngành Công nghệ thông tin", 12, "gk2 ck2"],

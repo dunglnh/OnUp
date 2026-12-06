@@ -924,6 +924,9 @@ const DA_XEM = [
   // tên cổng logic có ở mọi câu về cổng logic; câu thi thử hỏi cổng cho máy dập chạy khi bấm cả hai nút
   "ck2-de1#10 → tn-de3#20: cổng and", "ck2-de1#12 → tn-de3#20: cổng and", "ck2-de2#10 → tn-de3#20: cổng and", "ck2-de2#12 → tn-de3#20: cổng and",
   "ck2-de2#13 → tn-de3#20: cổng and", "tn-de1#28 → tn-de3#20: cổng and", "tn-de3#20 → ck2-de1#10: cổng nor",
+  // tên tủ điện, tên cách sản xuất điện (Bài 5–7) có ở lựa chọn, lời giải câu thi thử; câu kho giữa kì I (Phiên N12-gk1-tin-congnghe) hỏi tủ
+  // nào cần lắp thêm cho phân xưởng mới, tủ nào ngắt để chỉ khu C mất điện, nguồn điện cho hòn đảo: câu thi thử không nêu ý của câu kia
+  "tn-de1#15 → gk1-de2#22: tủ động lực", "tn-de3#25 → gk1-de2#24: tủ khu vực", "tn-de2#7 → gk1-de1#19: điện mặt trời",
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
