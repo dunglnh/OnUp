@@ -2294,6 +2294,24 @@ window.ONTAP_SEED_BANKS = [
       "Trường hợp bằng nhau thứ hai và thứ ba của tam giác": [0, 1, 1], "Các trường hợp bằng nhau của tam giác vuông": [0, 0, 1],
       "Tam giác cân. Đường trung trực của đoạn thẳng": [1, 1, 0], "Thu thập và phân loại dữ liệu": [1, 0, 0],
       "Biểu đồ hình quạt tròn": [0, 0, 1], "Biểu đồ đoạn thẳng": [0, 1, 0] } } },
+  { id: "toan7-gk2-de1", title: "Toán 7 · Giữa kì II · Đề 1", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
+  { id: "toan7-gk2-de2", title: "Toán 7 · Giữa kì II · Đề 2", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
+  /* Toán 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 7 tập hai: Chương VI Tỉ lệ thức và đại lượng tỉ lệ, Bài 20–23; Chương VII
+     Biểu thức đại số và đa thức một biến, Bài 24–28; Chương IX Quan hệ giữa các yếu tố trong một tam giác, Bài 31–34; Phiên N7-gk2-toan).
+     Phạm vi theo các đề giữa kì II tra ngày 6/12/2026 (9 đề xem được trên Loigiaihay, VietJack đều gồm Chương VI, VII và đầu Chương IX,
+     không đề nào có Chương VIII): nhiều trường dạy song song đại số và hình học; trường học hết Chương VII, VIII rồi mới học Chương IX thì
+     bỏ qua các câu về tam giác (note của đề có ghi). Khối 7 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 62 câu
+     riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ đề theo
+     tên bài (Bài 20 và 21, Bài 27 và 28 gộp; Bài 34 ghi gọn): Chương VI 8 câu, Chương VII 8, Chương IX 9. Hai đề cố định chia đúng ma
+     trận (mỗi ô rút 1 câu và có một câu ở mỗi đề cố định), câu riêng thêm vào để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự
+     luận chỉ ở hai ô Vận dụng (bài toán chia theo tỉ lệ; chia đa thức): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan7-gk2-ngau-nhien", title: "Toán 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js",
+    pool: { from: ["toan7-gk2-de1", "toan7-gk2-de2"], matrix: {
+      "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau": [1, 1, 1], "Đại lượng tỉ lệ thuận": [1, 1, 1], "Đại lượng tỉ lệ nghịch": [1, 0, 1],
+      "Biểu thức đại số": [1, 1, 0], "Đa thức một biến": [1, 1, 0], "Phép cộng và phép trừ đa thức một biến": [0, 1, 1],
+      "Phép nhân và phép chia đa thức một biến": [1, 0, 1], "Quan hệ giữa góc và cạnh đối diện trong một tam giác": [1, 1, 0],
+      "Quan hệ giữa đường vuông góc và đường xiên": [1, 1, 0], "Quan hệ giữa ba cạnh của một tam giác": [1, 1, 1],
+      "Sự đồng quy của ba đường trung tuyến, ba đường phân giác": [1, 0, 1] } } },
   /* Ngữ văn 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–5; Phiên N7-ck1-van). Khối 7 chưa bật nên đề chưa
      hiện với gia đình. Kho câu = 50 câu riêng trong file (5 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
@@ -2807,7 +2825,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Tổng các góc trong một tam giác", 8, "ck1"], ["Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất", 4, "ck1"],
     ["Trường hợp bằng nhau thứ hai và thứ ba của tam giác", 5, "ck1"], ["Tam giác cân. Đường trung trực của đoạn thẳng", 8, "ck1"],
     ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu đồ hình quạt tròn", 4, "ck1"], ["Biểu đồ đoạn thẳng", 4, "ck1"],
-    ["Các trường hợp bằng nhau của tam giác vuông", 1, "ck1"]
+    ["Các trường hợp bằng nhau của tam giác vuông", 1, "ck1"], ["Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", 10, "gk2"],
+    ["Đại lượng tỉ lệ thuận", 10, "gk2"], ["Đại lượng tỉ lệ nghịch", 10, "gk2"], ["Biểu thức đại số", 10, "gk2"],
+    ["Đa thức một biến", 10, "gk2"], ["Phép cộng và phép trừ đa thức một biến", 10, "gk2"],
+    ["Phép nhân và phép chia đa thức một biến", 10, "gk2"], ["Quan hệ giữa góc và cạnh đối diện trong một tam giác", 10, "gk2"],
+    ["Quan hệ giữa đường vuông góc và đường xiên", 10, "gk2"], ["Quan hệ giữa ba cạnh của một tam giác", 10, "gk2"],
+    ["Sự đồng quy của ba đường trung tuyến, ba đường phân giác", 10, "gk2"]
   ],
   "7-van.js": [
     ["Bầu trời tuổi thơ", 9, "ck1"], ["Khúc nhạc tâm hồn", 9, "ck1"], ["Cội nguồn yêu thương", 9, "ck1"], ["Giai điệu đất nước", 9, "ck1"],
