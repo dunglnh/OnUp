@@ -187,7 +187,7 @@
       "lsdl6-gk2-de1", "lsdl6-gk2-de2", "lsdl6-gk2-ngau-nhien", "gdcd6-gk2-de1", "gdcd6-gk2-de2", "gdcd6-gk2-ngau-nhien",
       "tin6-gk2-de1", "tin6-gk2-de2", "tin6-gk2-ngau-nhien", "congnghe6-gk2-de1", "congnghe6-gk2-de2", "congnghe6-gk2-ngau-nhien"] },
   { id: "gk2-l7", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [7],
-    start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THCS, scope: "Nửa đầu học kì II.", modules: [], banks: [] },
+    start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THCS, scope: "Nửa đầu học kì II.", modules: [], banks: ["toan7-gk2-de1", "toan7-gk2-de2", "toan7-gk2-ngau-nhien"] },
   { id: "gk2-l8", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [8],
     start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THCS, scope: "Nửa đầu học kì II.", modules: [], banks: [] },
   { id: "gk2-l10", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [10],
