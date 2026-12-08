@@ -365,9 +365,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "The question How do … travel to work? asks about the means of transport, so the answer is by car.", lv: 2 },
       { topic: "Unit 7 · Traffic", type: "mc", q: "Choose the sentence closest in meaning: “The distance from our school to the bus station is about 800 metres.”",
         o: ["It is about 800 metres from our school to the bus station.", "It is about 800 metres our school to the bus station.", "It is about 800 metres from our school and the bus station.", "There is about 800 metres from our school to the bus station."],
-        x: "To say how long the way between two places is, we start with It: It is about 800 metres from our school to the bus station.", lv: 3 },
+        x: "To talk about the distance between two places, we use It is + distance + from … to …: It is about 800 metres from our school to the bus station.", lv: 3 },
       { topic: "Unit 7 · Traffic", type: "mc", q: "You see a ‘No cycling’ sign at the gate of a park. What does it tell you?",
-        o: ["You can't ride a bike in the park.", "You must ride a bike in the park.", "There is a bike lane in the park.", "You can only walk in the park."],
+        o: ["You can't ride a bike in the park.", "You must ride a bike in the park.", "There is a bike lane in the park.", "You can't walk in the park."],
         x: "A ‘No cycling’ sign means people are not allowed to ride bikes in that place.", lv: 3 },
       { topic: "Unit 8 · Films", type: "mc", q: "This film is very funny, and the audience laughed from the beginning to the end. It's a ___.",
         o: ["comedy", "fantasy", "science fiction film", "talent show"],
@@ -507,7 +507,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "ta7-gk2-ngau-nhien": {
     note: "Global Success 7, Units 7–9 (Review 3): Traffic, Films, Festivals around the World. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation.",
     passages: {
-      "lost-robot": { title: "Read the text. Then answer the questions.", text: "Last Saturday, I watched The Lost Robot with my cousin. It is a cartoon about a small robot. One day, it gets lost in a big city and tries to find its way home. On the way, it meets a cat and an old man, and they help it.\nThe film is about friendship and family. The robot is very cute, and the cat is really funny. My cousin and I laughed a lot. The music is beautiful too.\nBut some parts of the film are a bit slow, and the ending is quite sad. My little cousin cried at the end!\nI think children and teenagers will love this film. You can see it at Sun Cinema at 3 p.m. or 7 p.m. every day this month." },
+      "lost-robot": { title: "Read the text. Then answer the questions.", text: "Last Saturday, I watched Robo Goes Home with my cousin. It is a cartoon about a small robot. One day, it gets lost in a big city and tries to find its way home. On the way, it meets a cat and an old man, and they help it.\nThe film is about friendship and family. The robot is very cute, and the cat is really funny. My cousin and I laughed a lot. The music is beautiful too.\nBut some parts of the film are a bit slow, and the ending is quite sad. My little cousin cried at the end!\nI think children and teenagers will love this film. You can see it at Sun Cinema at 3 p.m. or 7 p.m. every day this month." },
       "international-day": { title: "Read the text. Then answer the questions.", text: "Every December, my school holds an International Day. Each class chooses a country and shows its food, music and festivals.\nThis year, my class chose Japan. We made rice balls and green tea for our visitors. Some of my friends wore kimonos, the traditional clothes of the country. We also showed photos of the cherry flower festival in spring. Lots of parents and teachers came to our room.\nThe class next to us chose Brazil. They showed photos of the Rio Carnival, and they played samba music all day. It was so loud that we could hardly hear our visitors!\nAt the end of the day, the teachers chose the best room. We didn't win, but we were very proud of our work." }
     },
     questions: [
@@ -534,7 +534,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "A zebra crossing has black and white lines on the road. It is a safe place for people on foot to cross.", lv: 1 },
       { topic: "Unit 7 · Traffic", type: "mc", q: "Cars, buses, motorbikes and bikes are all ___.",
         o: ["vehicles", "car parks", "road signs", "traffic lights"],
-        x: "We use these things to travel or carry things on the road.", lv: 1 },
+        x: "A vehicle carries people or things from one place to another on the road.", lv: 1 },
       { topic: "Unit 7 · Traffic", type: "mc", q: "My new bike is too big for me. Its ___ are so high that I can't hold them easily.",
         o: ["handlebars", "helmets", "lights", "seats"],
         x: "We hold the handlebars with our hands to control a bike.", lv: 1 },
@@ -565,7 +565,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Unit 7 · Traffic", type: "mc", q: "– How do your grandparents travel to Hue? – ___",
         o: ["They usually take the train.", "They usually stay there for a week.", "They visit Hue every summer.", "They love the food in Hue."],
         x: "The question asks about the means of transport, and take the train answers it.", lv: 3 },
-      { topic: "Unit 8 · Films", type: "mc", q: "It was full of ghosts and strange noises in the dark. I was too afraid to sleep last night! It was a ___.",
+      { topic: "Unit 8 · Films", type: "mc", q: "At the cinema last night, we saw a story full of ghosts and strange noises in the dark. I was too afraid to sleep! It was a ___.",
         o: ["horror film", "science fiction film", "cartoon", "fantasy"],
         x: "A horror film has ghosts and strange things in it, and it makes people feel afraid.", lv: 1 },
       { topic: "Unit 8 · Films", type: "mc", q: "This ___ has five films, and all of them are about the same family.",
@@ -644,7 +644,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["What a disappointing day!", "What a wonderful day!", "What a great idea!", "What a beautiful flower market!"],
         x: "The flowers weren't fresh and everything was expensive, so the speaker is not happy.", lv: 3 },
       { topic: "Reading", type: "mc", p: "lost-robot", q: "Who helps the robot on its way home?",
-        o: ["A cat and an old man", "A dog and a young girl", "Two other robots", "The writer and her cousin"],
+        o: ["A cat and an old man", "A dog and a young girl", "Two other robots", "The writer's family"],
         x: "The text says: On the way, it meets a cat and an old man, and they help it.", lv: 1 },
       { topic: "Reading", type: "tf4", p: "lost-robot", q: "Read the text again. Is each sentence true or false?",
         o: ["The writer watched the film with a cousin.", "The robot gets lost in a small village.", "Every part of the film is fast and exciting.", "The film is on twice a day this month."],
@@ -657,11 +657,11 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Japan", "Brazil", "Thailand", "Mexico"],
         x: "The text says: This year, my class chose Japan.", lv: 1 },
       { topic: "Reading", type: "tf4", p: "international-day", q: "Read the text again. Is each sentence true or false?",
-        o: ["The school has its International Day every June.", "Some of the writer's friends wore kimonos.", "The class next door played music from Mexico.", "The writer's class didn't get the prize."],
+        o: ["The school has its International Day every June.", "Some of the writer's friends wore kimonos.", "The class next door played music from Mexico.", "The writer's class was not chosen as the best room."],
         a: [false, true, false, true],
-        x: "False: it is every December. True: some friends wore kimonos. False: they played samba music from Brazil. True: we didn't win.", lv: 2 },
+        x: "False: it is every December. True: some friends wore kimonos. False: they played samba music from Brazil. True: the teachers chose the best room, and we didn't win.", lv: 2 },
       { topic: "Reading", type: "mc", p: "international-day", q: "How did the writer feel at the end of the day?",
-        o: ["Proud of the class's work, even without a prize", "Sad because the room next door was much too loud", "Worried because no visitors came to the room", "Bored after a long and tiring day"],
+        o: ["Proud of the class's work, even without winning", "Sad because the room next door was much too loud", "Worried because no visitors came to the room", "Bored after a long and tiring day"],
         x: "The writer says: We didn't win, but we were very proud of our work.", lv: 3 }
     ]
   }

@@ -468,8 +468,15 @@ const doLo = (qs, tenCau, cungHien = () => true, khacDoan = false) => {
 };
 const lo = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng hiện (xem tay):\n" + lo.join("\n"));
-// đã xem tay; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia)
-const DA_XEM = [];
+// đã xem tay; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia; Phiên N7-gk2-ta): should, shouldn't,
+// although, though, however là chữ của câu khác cùng điểm ngữ pháp (lời dặn câu điền nêu cả hai từ để chọn, ý sai của câu đúng/sai 4 ý,
+// lựa chọn sai, câu sắp xếp, câu tìm lỗi, câu đồng nghĩa), không chỉ ra từ nào hợp chỗ trống của câu kia; bộ dò của script này so đáp án
+// một từ ngữ pháp cùng chữ ngay sau chỗ trống nên không báo các dòng này.
+const DA_XEM = ["gk2-ngau-nhien#13 → gk2-ngau-nhien#17: should", "gk2-ngau-nhien#15 → gk2-ngau-nhien#17: should", "gk2-de1#6 → gk2-ngau-nhien#17: should",
+  "gk2-ngau-nhien#13 → gk2-de1#6: shouldn't", "gk2-ngau-nhien#17 → gk2-de1#6: shouldn't", "gk2-ngau-nhien#27 → gk2-ngau-nhien#25: although",
+  "gk2-ngau-nhien#29 → gk2-ngau-nhien#25: although", "gk2-ngau-nhien#31 → gk2-ngau-nhien#25: although", "gk2-de2#15 → gk2-ngau-nhien#25: although",
+  "gk2-de1#15 → gk2-de2#13: though", "gk2-ngau-nhien#27 → gk2-ngau-nhien#31: however", "gk2-de1#13 → gk2-ngau-nhien#31: however",
+  "gk2-ngau-nhien#27 → gk2-de1#13: however", "gk2-ngau-nhien#31 → gk2-de1#13: however"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // đề “Ôn chủ đề” Pronunciation, Reading: câu cùng chủ đề của kho cuối kì I; không trùng đáp án; dò lộ mọi cặp có ít nhất một câu của kho này
 const tenCD = (q) => ten.get(q) || tenCK1.get(q);
@@ -581,14 +588,14 @@ if (SACH.length) {
   Object.entries(TU).forEach(([u, ws]) => { const c = chuUnit(+u); ws.forEach((t) => assert.ok(c.includes(GOC[t] || t), `từ “${GOC[t] || t}” không có trong trang của Unit ${u}`)); });
   // từ đã học: câu của Unit N chỉ dùng từ có trong sách Tiếng Anh 4, 5, 6 (hai tập mỗi lớp) và các trang lớp 7 đến hết Unit N, cộng Glossary
   // Units 1–9; câu Pronunciation, Reading đến hết Review 3. TEN: tên riêng; META: chữ lời giải dùng để gọi tên phần của câu.
-  const TEN = "mexico kimonos samba".split(" "); // tên nước, trang phục, điệu nhạc của đoạn đọc international-day
+  const TEN = "mexico kimonos samba robo".split(" "); // tên nước, trang phục, điệu nhạc của đoạn đọc international-day; tên phim tự đặt (lost-robot)
   const META = "clause clauses noun nouns verb verbs adjective adjectives syllable syllables stressed pronounced letters letter base form plural modal subject continuous".split(" ");
   const tuSach = (s) => new Set(s.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' -]+/g, " ").split(/[\s-]+/).map((w) => w.replace(/^'+|'+$/g, "")).filter(Boolean));
   const CU = SACH.filter((f) => /lop-[456][\\/]tieng-anh-/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join(" ");
   const hocDen = (het) => { const s = tuSach(CU + " " + trangDen(1, het) + " " + GLOSSARY); TEN.concat(META).forEach((w) => s.add(w)); return s; };
   const HOC = { 0: hocDen(HET_REVIEW3) }; [7, 8, 9].forEach((u) => (HOC[u] = hocDen(BAT_DAU[u + 1])));
   const BQT = { broke: "break", flew: "fly", taught: "teach", gave: "give", stood: "stand", went: "go", made: "make", took: "take", came: "come", bought: "buy", met: "meet", learnt: "learn", sold: "sell", showed: "show", ate: "eat", drank: "drink", sang: "sing", kept: "keep",
-    held: "hold", found: "find", wore: "wear", won: "win", put: "put", told: "tell", forgot: "forget", fell: "fall", got: "get", saw: "see", thought: "think", heard: "hear", began: "begin", chose: "choose", meant: "mean" };
+    held: "hold", found: "find", wore: "wear", won: "win", put: "put", told: "tell", forgot: "forget", fell: "fall", got: "get", saw: "see", thought: "think", heard: "hear", began: "begin", chose: "choose", chosen: "choose", meant: "mean" };
   const bien = (w) => { const r = [w];
     if (/n't$/.test(w)) r.push(w === "can't" ? "can" : w === "won't" ? "will" : w.replace(/n't$/, ""), "not");
     if (/'(s|m|re|d|ll|ve)$/.test(w)) r.push(w.replace(/'(s|m|re|d|ll|ve)$/, ""));
