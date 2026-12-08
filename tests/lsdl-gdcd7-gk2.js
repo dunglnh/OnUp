@@ -10,6 +10,7 @@
 // Như Nguyệt năm 1077 (docSong: sông, bờ của Thăng Long, doanh trại giặc, mũi tên của từng bên, mũi tên vượt sông), hai biểu đồ tròn dân đô
 // thị, dân nông thôn của quốc gia X (mỗi ý đúng/sai xét lại bằng số đọc từ hình); chữ trong hình từ cỡ 13, trong khung, không đè nhau.
 // GDCD: số tuần để dành, số tiền để dành. Câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào trong hai kho cũng phải có kiểm tra ở đây.
+// Sáu mã gắn vào kì thi gk2-l7, phạm vi Lịch sử và Địa lí, GDCD của kì thi như note.
 // Rồi kiểm tra mức độ và ma trận như tests/lsdl-gdcd7-ck1.js (10 – 8 – 7, đề nào cũng chia đúng ma trận; số câu Lịch sử, Địa lí của mỗi đề
 // ghi đúng ở note; mỗi kho có ít nhất 4 câu đúng/sai 4 ý, kiểu Đ/S không lặp quá một phần ba; câu nối có một ô thừa, cặp nối không có chữ
 // chung; đáp án đúng không dài hơn hẳn, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không lặp chữ của
@@ -38,7 +39,16 @@ const L = { pool: "lsdl7-gk2-ngau-nhien", ck1: "lsdl7-ck1-" }, G = { pool: "gdcd
   const p = bank(s.pool); assert.ok(p && p.pool, "thiếu đề ngẫu nhiên " + s.pool);
   s.from = p.pool.from; s.de1 = s.from[0]; s.de2 = s.from[1]; s.file = p.file;
   assert.ok(s.from.length === 2 && s.from.every((id) => bank(id) && bank(id).file === p.file), s.pool + ": from là hai đề cố định cùng file");
+  const dau = s.pool.replace(/ngau-nhien$/, "");
+  assert.deepEqual(BANKS.filter((b) => b.id.startsWith(dau)).map((b) => b.id).sort(), s.from.concat(s.pool).sort(), dau + "…: hai đề cố định và đề ngẫu nhiên");
 });
+// sáu mã gắn vào kì thi giữa kì II của khối 7; phạm vi của kì thi như note: Lịch sử Bài 11–13, Địa lí Bài 13–15; GDCD Bài 7–9
+{ vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
+  const gk2 = ctx.window.ONTAP_SEED_EVENTS.find((e) => e.id === "gk2-l7");
+  assert.ok(gk2 && gk2.grades.includes(7), "có kì thi gk2-l7 của khối 7");
+  [L, G].forEach((s) => s.from.concat(s.pool).forEach((id) => assert.ok(gk2.banks.includes(id), "gk2-l7 gắn " + id)));
+  assert.ok(/Lịch sử và Địa lí: Lịch sử Bài 11–13, Địa lí Bài 13–15 /.test(gk2.scope), "phạm vi Lịch sử và Địa lí của gk2-l7");
+  assert.ok(/GDCD: Bài 7–9\./.test(gk2.scope), "phạm vi GDCD của gk2-l7: Bài 7–9"); }
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
