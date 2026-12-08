@@ -282,7 +282,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Nuôi ở gần như mọi vùng miền nước ta", "Chỉ được nuôi ở các vùng núi phía Bắc", "Được nhập từ nước ngoài về để nuôi thử", "Chỉ nuôi trong các trang trại lớn"],
         x: "Vật nuôi phổ biến được nuôi ở hầu hết các vùng của nước ta, như lợn, gà, vịt.", lv: 1 },
       { topic: "Giới thiệu về chăn nuôi", type: "mc", q: "Gà Đông Tảo (Hưng Yên) nổi tiếng nhờ điều gì?",
-        o: ["Chân to, thô; thịt thơm ngon, chắc", "Chân nhỏ, lông trắng, đẻ nhiều trứng", "Mào to, đuôi dài, nuôi làm cảnh", "Lông đen tuyền, chịu rét rất tốt"],
+        o: ["Đôi chân to, thô; thịt thơm ngon", "Chân nhỏ, lông trắng, đẻ nhiều trứng", "Mào to, đuôi dài, nuôi làm cảnh", "Lông đen tuyền, chịu rét rất tốt"],
         x: "Gà Đông Tảo nổi tiếng với cặp chân to, sần sùi; thịt gà thơm ngon, gà trống lớn có thể nặng hơn 4,5 kg.", lv: 1 },
       { topic: "Giới thiệu về chăn nuôi", type: "mc", q: "Ý nào tả đúng giống chó Phú Quốc?",
         o: ["Lưng có xoáy lông, giữa các ngón chân có màng", "Lông trắng muốt, hai tai dài cụp xuống", "Thân to lớn, lông xoăn và rất dày, chịu lạnh tốt", "Chân ngắn, đuôi cụt, lông màu xám tro rất mượt"],

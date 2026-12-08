@@ -354,7 +354,7 @@ const CHECKS = [
     assert.equal(an.length, 1, "đúng một cột bị ẩn"); const k = cot.findIndex((c) => soCot(c) > soCot(an[0]));
     return `Cột ${cot[k - 1]} và cột ${cot[k]}`; } }, // Tin học 7, tr. 48: chọn các cột xung quanh vị trí cột bị ẩn rồi chọn Unhide
   { id: T.de2, has: "ô D3 có công thức =C3/B3", right: (q) => Math.round(tinh("=C3/B3", docTrang(q.svg).o) * 100) },
-  { id: T.de2, has: "Ô D3 có công thức =C3-B3", right: (q) => tinh("=C3-B3", docTrang(q.svg).o) },
+  { id: T.de2, has: "có công thức =C3-B3", right: (q) => tinh("=C3-B3", docTrang(q.svg).o) },
   { id: T.de2, has: "Ô B2 chứa số 7.456", right: (q) => { const [b] = q.q.match(/số (\d+\.\d+)/).slice(1), [k] = soCua(/=B2\*(\d+)/, q.q);
     assert.ok(q.q.includes("hiện " + (Math.round(+b * 100) / 100).toFixed(2)), "đề bài ghi đúng số hiện khi lấy hai chữ số thập phân");
     return String(Math.round(+b * k * 1e6) / 1e6); } },
