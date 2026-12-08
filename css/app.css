@@ -64,6 +64,9 @@ a{color:var(--acc)}
 .row.between{justify-content:space-between}
 .sec{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .label{font-size:.8125rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+/* nhãn có chữ lấy từ dữ liệu (tên đề, môn, chủ đề; Phiên UX17, X55): giữ đúng chữ hoa, chữ thường ("y = ax²" không thành "Y = AX²"),
+   cùng cỡ, màu, độ đậm với .label; dùng ở nhãn trên câu và nhãn đầu màn kết quả (js/quiz.js). Nhãn cố định của giao diện vẫn viết hoa. */
+.label.as-is{text-transform:none;letter-spacing:0}
 .muted{color:var(--muted)} .small{font-size:.875rem}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .hero{background:var(--acc);color:var(--on-acc);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
@@ -412,6 +415,15 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .mode:hover{border-color:var(--acc)}
 .mode .grow b{font-size:1.05rem}
 .mode>svg:last-child{width:20px;height:20px;color:var(--muted)}
+/* lời dặn dài của đề (Phiên UX17, X54): details.panel.note-more#qNote ngay sau hai thẻ cách làm; dòng summary cao ≥ 44px (dòng đậm "Lời dặn
+   của đề", dòng nhỏ "Cấu trúc, phạm vi, cách chấm", chữ V xoay như .grp>summary), mở ra là cả đoạn lời dặn. Lời dặn ngắn ở .hero. */
+.note-more{display:block;padding:0}
+.note-more>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:44px;cursor:pointer;list-style:none}
+.note-more>summary::-webkit-details-marker{display:none}
+.note-more>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.note-more[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+.note-more>summary .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.note-more>p{margin:0;padding:0 14px 14px;overflow-wrap:anywhere}
 .qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
 .qtext{font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
 .qtext.long{font-size:1.02rem;font-weight:500;line-height:1.65}

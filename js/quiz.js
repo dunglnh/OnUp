@@ -172,7 +172,10 @@
       // màn mở đề (UX5, X9): thẻ "Lần trước" (số câu đúng; lúc làm · cách làm · thời gian), hai thẻ chọn cách làm có một dòng giải thích.
       // appWhen: lúc làm (diff: số ngày trước hôm nay, hm: giờ:phút, d/m: ngày, tháng), cũng là chữ "Hôm nay 12:43" của ago() trong js/app.js
       appPrev: (r, t) => `Lần trước: ${r}/${t} câu đúng`, appPrevPts: (r, t) => `Lần trước: ${r}/${t} điểm`, appPrevAuto: (r, t) => `Lần trước: ${r}/${t} điểm phần app chấm`, appPrevMode: { exam: "làm như thi", practice: "ôn luyện", part: "dừng giữa chừng" },
-      appScored: (m) => `Chấm như đề thi thật: điểm từng câu, từng phần, thang ${m} điểm.`,
+      // dòng tóm tắt của màn mở đề (Phiên UX17, X54): "28 câu · 50 phút · chấm thang 10 điểm như đề thật." hay "25 câu · 40 phút · có lời giải
+      // từng câu."; lời dặn dài của đề thu gọn trong #qNote (appNoteHead, appNoteSub là dòng summary)
+      appMin: (m) => `${m} phút`, appSol: "có lời giải từng câu", appScoredLine: (m) => `chấm thang ${m} điểm như đề thật`,
+      appNoteHead: "Lời dặn của đề", appNoteSub: "Cấu trúc, phạm vi, cách chấm",
       appWhen: (diff, hm, d, m) => (diff <= 0 ? "Hôm nay " + hm : diff === 1 ? "Hôm qua " + hm : `${d}/${m} ${hm}`),
       appDur: (s) => (s < 60 ? `${s} giây` : `${Math.round(s / 60)} phút`),
       appChoose: "Chọn cách làm", appPractice: "Ôn luyện", appPracticeNote: "Xem đáp án và lời giải ngay sau mỗi câu. Không tính giờ.",
@@ -250,7 +253,8 @@
       appSaved: "Result saved", appSavedSelf: "Self-check score saved",
       appSent: "Saved and sent to your parents.", appPending: "Saved on this device. It will be sent to your parents when you're online.", appModScore: (r, t) => `${r}/${t} correct.`,
       appPrev: (r, t) => `Last time: ${r}/${t} correct`, appPrevPts: (r, t) => `Last time: ${r}/${t} points`, appPrevAuto: (r, t) => `Last time: ${r}/${t} points on the auto-marked part`, appPrevMode: { exam: "test mode", practice: "practice", part: "stopped early" },
-      appScored: (m) => `Scored like the real exam: points for each question and part, out of ${m}.`,
+      appMin: (m) => `${m} ${+m === 1 ? "minute" : "minutes"}`, appSol: "worked solutions for every question", appScoredLine: (m) => `marked out of ${m} like the real exam`,
+      appNoteHead: "Test notes", appNoteSub: "Structure, scope, marking",
       appWhen: (diff, hm, d, m) => (diff <= 0 ? "Today " + hm : diff === 1 ? "Yesterday " + hm : `${d} ${MONTHS[m - 1]} ${hm}`),
       appDur: (s) => (s < 60 ? `${s} ${s === 1 ? "second" : "seconds"}` : `${Math.round(s / 60)} ${Math.round(s / 60) === 1 ? "minute" : "minutes"}`),
       appChoose: "Choose a mode", appPractice: "Practice", appPracticeNote: "See the answer and guide right after each question. No timer.",
@@ -915,6 +919,8 @@
       const reopen = st !== "blank" && st !== "skip";
       S.cur = reopen ? (Array.isArray(prev.g) ? prev.g.slice() : prev.g) : blank(q); S.checked = false; S.recap = false;
       const inRound = S.from === "round" && S.round.includes(S.i) && !reopen;
+      // nhãn trên câu (môn · chủ đề · cách làm) là chữ lấy từ dữ liệu: .label.as-is giữ đúng chữ hoa, chữ thường ("y = ax²"; Phiên UX17, X55),
+      // như nhãn đầu màn kết quả (tên đề · cách làm); nhãn cố định của giao diện ("Bảng câu", "Theo phần") vẫn viết hoa
       el.innerHTML = `<div class="stack"${LANG}>
         <div class="row between qz-top">${exam ? "" : `<button class="linkbtn" id="qzExit">${L.exit}</button>`}
           <div class="row">${timerHtml()}<button type="button" class="btn ghost sm qz-prog" id="qzProg" aria-expanded="false" aria-controls="qzGrid"><span>${L.progress(S.i + 1, qs.length)}</span>${CHEV}</button></div>
@@ -924,7 +930,7 @@
         ${q.p && passages[q.p] ? passageHtml(q.p) : ""}
         <section class="qcard">
           ${inRound ? `<span class="tag warn qz-left">${L.leftTag(S.round.indexOf(S.i) + 1, S.round.length)}</span>` : ""}
-          <div class="label">${nb(nbNum(esc([subj, q.topic, INSTR[q.type]].filter(Boolean).join(" · "))))}</div>
+          <div class="label as-is">${nb(nbNum(esc([subj, q.topic, INSTR[q.type]].filter(Boolean).join(" · "))))}</div>
           ${body(q)}
           ${exam && reopen ? `<p class="small muted" id="qzEditNote">${L.editNote}</p>` : ""}
           <div id="qzFb" aria-live="polite"></div>
@@ -1119,7 +1125,7 @@
       ended();
       if (!answered()) {
         el.innerHTML = `<div class="stack"${LANG}>
-          <section class="panel"><div class="label">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div><p>${L.noneDone}</p></section>
+          <section class="panel"><div class="label as-is">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div><p>${L.noneDone}</p></section>
           <div class="row"><button class="btn main" id="qzAgain">${againTxt}</button><button class="btn ghost" id="qzHome">${L.home}</button></div></div>`;
         el.querySelector("#qzAgain").onclick = again;
         el.querySelector("#qzHome").onclick = () => opts.onExit && opts.onExit();
@@ -1224,7 +1230,7 @@
             <p class="small muted">${saved ? L.selfSaved(N(saved.got), N(saved.max), saved.max) + " " : ""}${L.selfNoAvg}</p></section>`;
       el.innerHTML = `<div class="stack"${LANG}>
         <section class="panel" id="qzScore">
-          <div class="label">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div>
+          <div class="label as-is">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div>
           ${total ? `<h2 class="praise">${praise}</h2>
           <div class="row" style="gap:18px;align-items:flex-end"><div class="score">${G ? N(G.got) : d10}<span class="score-sub">/${G ? N(SC) : 10}</span></div>
           <div class="stack tight"><b>${G ? (AUTO ? L.scoredAuto : L.scoredHow) : L.scoreLine(N(right), total)}</b><span class="muted small">${L.time}${fmtTime(secs)}</span></div></div>

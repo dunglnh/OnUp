@@ -2003,6 +2003,11 @@
     if (!b.questions) { loadQuiz(u, b, () => Store.loadBank(b.id).then((x) => !!(x && x.questions)), () => renderQuiz(u, id, cach)); return; }
     quizScreen(u, b, cach);
   }
+  /* Lời dặn của đề dài hơn NOTE_WORDS chữ (đếm theo khoảng trắng) hoặc hơn NOTE_CHARS kí tự thu gọn trong #qNote của màn mở đề (Phiên
+     UX17, X54). Ngưỡng kí tự cho đề Tiếng Anh: từ tiếng Anh dài hơn chữ tiếng Việt (lời dặn tiếng Việt đến 40 chữ dài tối đa 165 kí tự,
+     lời dặn tiếng Anh đến 40 từ dài tới 262 kí tự, 6–7 dòng ở 360px, đẩy thẻ "Làm như thi" ra khỏi màn đầu). */
+  const NOTE_WORDS = 40, NOTE_CHARS = 170, wordsOf = (s) => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+  const longNote = (s) => wordsOf(s) > NOTE_WORDS || String(s || "").trim().length > NOTE_CHARS;
   /* Màn mở đề và các lượt làm của một đề đã có câu hỏi: đề trong kho (renderQuiz) hoặc đề "Ôn chủ đề" dựng trên máy (renderTopic,
      Phiên UX14: b.topic; rút như đề ngẫu nhiên, chỉ có Ôn luyện vì không có số phút). cach: xem renderQuiz. */
   function quizScreen(u, b, cach) {
@@ -2023,13 +2028,24 @@
     const prevCard = !pr ? "" : `<section class="panel prev" id="qPrev">${ICO('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>')}<span class="grow">
         <b>${autoRes(pr) ? L.appPrevAuto(Quiz.fmtN(pr.r, lang), Quiz.fmtN(autoRes(pr), lang)) : scoredBank(b) ? L.appPrevPts(Quiz.fmtN(pr.r, lang), Quiz.fmtN(pr.t, lang)) : L.appPrev(Quiz.fmtN(pr.r, lang), pr.t)}</b><span class="small muted">${nb(esc([ago(pr.at, L), L.appPrevMode[pr.mode], pr.s > 0 ? L.appDur(pr.s) : ""].filter(Boolean).join(" · ")))}</span></span></section>`;
     const modeCard = (id, ic, head, note, main) => `<button class="mode${main ? " main" : ""}" id="${id}">${ICO(ic)}<span class="grow"><b>${head}</b><span class="small muted">${note}</span></span>${ICO('<path d="m9 6 6 6-6 6"/>')}</button>`;
+    /* Dòng tóm tắt và lời dặn (Phiên UX17, X54): .hero p chỉ một dòng app dựng, ngăn bằng " · ": số câu (kèm "(N câu tự luận tự chấm)"),
+       số phút, cách chấm: đề tính điểm "chấm thang 10 điểm như đề thật", đề khác "có lời giải từng câu" khi mọi câu có lời giải (x). Đề trộn,
+       đề "Ôn chủ đề" giữ dòng giới thiệu của chúng. Lời dặn của đề (b.note) dài (longNote) thu gọn trong details#qNote ngay sau
+       hai thẻ cách làm (Linh mở đề thi thử thấy ngay "Làm như thi"); lời dặn ngắn là đoạn thứ hai của .hero. */
+    const ess = essayN(qs) ? L.appEssayN(essayN(qs)) : "";
+    const line = b.topic != null ? L.appTopicIntro(qs.length, b.questions.length, b.grade) + ess
+      : b.pool ? L.appPoolIntro(qs.length, b.questions.length) + ess
+      : [L.appCount(qs.length) + ess, b.minutes ? L.appMin(b.minutes) : "",
+        scoredBank(b) ? L.appScoredLine(Quiz.fmtN(b.pts, lang)) : qs.length && qs.every((q) => String(q.x || "").trim()) ? L.appSol : ""].filter(Boolean).join(" · ");
+    const note = String(b.note || "").trim(), noteMore = longNote(note);
     view.innerHTML = `<div class="stack"${en ? ' lang="en"' : ""}>${back("#/home", L.appHome)}
       <section class="hero"><span class="label">${nb(`${L.appGrade(b.grade)} · ${en ? L.english : esc(b.subject)}${b.topic != null ? " · " + L.appTopic : b.pool ? " · " + L.appRandom : ""}`)}</span><h1>${nb(esc(Quiz.title(b, lang)))}</h1>
-        <p>${b.topic != null ? L.appTopicIntro(qs.length, b.questions.length, b.grade) : b.pool ? L.appPoolIntro(qs.length, b.questions.length) : L.appCount(qs.length)}${essayN(qs) ? L.appEssayN(essayN(qs)) : ""}.${scoredBank(b) ? " " + L.appScored(Quiz.fmtN(b.pts, lang)) : ""}${b.note ? " " + esc(b.note) : ""}</p>
+        <p>${nb(esc(line))}.</p>${note && !noteMore ? `<p>${esc(note)}</p>` : ""}
         ${drawn && drawn.notes.length ? `<p class="small" id="qNotes">${L.appNotes(esc(drawn.notes.join("; ")))}</p>` : ""}</section>
       ${prevCard}
       <div class="label" id="qModes">${L.appChoose}</div>
       <div class="modes" role="group" aria-labelledby="qModes">${modeCard("qPractice", P_BOOK, L.appPractice, L.appPracticeNote, true)}${b.minutes ? modeCard("qExam", P_CLOCK, nb(esc(L.appExam(b.minutes))), L.appExamNote) : ""}</div>
+      ${noteMore ? `<details class="panel note-more" id="qNote"><summary><span class="grow"><b>${L.appNoteHead}</b><span class="small muted">${L.appNoteSub}</span></span></summary><p>${esc(note)}</p></details>` : ""}
       ${u.role !== "student" ? `<div class="notice" lang="vi">Chế độ xem thử: điểm không được lưu.</div>` : ""}</div>`;
     wireGo();
     // Báo câu sai (Phiên R1): ai cũng báo được, kể cả phụ huynh, quản trị đang xem thử. Câu của đề ngẫu nhiên ghi mã đề gốc (q.src)
