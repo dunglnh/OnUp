@@ -312,10 +312,10 @@ const DONG_TOI_DA = 7;
 // Công nghệ 7, tr. 41: vật nuôi phổ biến chia thành hai nhóm chính là gia súc và gia cầm
 const NHOM_VN = { "Lợn": "gia súc", "Bò": "gia súc", "Trâu": "gia súc", "Dê": "gia súc", "Gà": "gia cầm", "Vịt": "gia cầm", "Ngan": "gia cầm", "Ngỗng": "gia cầm" };
 // Công nghệ 7, tr. 45: biogas là khí sinh ra khi vi sinh vật lên men, phân huỷ chất hữu cơ; dùng đun nấu, chạy máy phát điện
-const BIOGAS = ["Gom phân, nước thải của chuồng nuôi", "Cho chất thải vào hầm biogas kín", "Vi sinh vật phân huỷ chất thải, sinh ra khí", "Dùng khí để đun nấu, chạy máy phát điện"];
+const BIOGAS = ["Gom phân, nước thải của chuồng nuôi", "Đưa chất thải xuống hầm biogas", "Vi sinh vật lên men, sinh ra khí", "Dùng khí để đun nấu, chạy máy phát điện"];
 // Công nghệ 7, tr. 53, Hình 11.2: bốn nhóm nguyên nhân gây bệnh cho vật nuôi
-const NGUYEN_NHAN = { "Gà có mạt bám đầy dưới cánh": "Động vật kí sinh", "Lợn sốt cao vì nhiễm virus tai xanh": "Vi sinh vật gây bệnh",
-  "Lợn con run rẩy, co ro trong đợt rét đậm": "Môi trường sống không thuận lợi", "Vịt ngộ độc sau khi mổ thóc mốc": "Thức ăn không an toàn" };
+const NGUYEN_NHAN = { "Gà có mạt bám đầy dưới cánh": "Động vật kí sinh", "Đàn vịt nhiễm khuẩn qua nguồn nước bẩn": "Vi sinh vật gây bệnh",
+  "Lợn con run rẩy, co ro trong đợt rét đậm": "Môi trường sống không thuận lợi", "Gà mổ phải thóc có tẩm thuốc diệt chuột": "Thức ăn không an toàn" };
 // Công nghệ 7, tr. 51: thời gian mang thai (ngày)
 const MANG_THAI = { "lợn": [113, 115], "bò": [280, 283], "trâu": [315, 320], "dê": [145, 157] };
 
@@ -365,6 +365,20 @@ const CHECKS = [
   { id: T.de2, has: "là một trang nội dung trong bài", right: (q) => { const c = docChieu(q.svg);
     assert.ok(!c.tieuDe && c.dong.length <= DONG_TOI_DA && c.dong.every((d) => d.bac === 1), "trang chiếu chưa có tiêu đề, ít dòng"); return "Thêm một dòng tiêu đề nêu điều cả trang muốn nói"; } },
   { id: T.de2, has: "của Vinh có 20 dòng chữ", right: (q) => { const [d] = soCua(/có (\d+) dòng chữ/, q.q); assert.ok(q.q.includes("5 đến " + DONG_TOI_DA + " dòng")); return Math.ceil(d / DONG_TOI_DA); } },
+  // Công nghệ: Đề 1
+  { id: C.de1, has: "Trang trại có tất cả bao nhiêu con gia cầm", right: (q) => { const h = docBang(q.svg);
+    h.forEach(([t]) => assert.ok(NHOM_VN[t], "bảng nhóm vật nuôi có " + t)); assert.ok(h.some(([t]) => NHOM_VN[t] === "gia súc"), "bảng có cả gia súc");
+    return sum(h.filter(([t]) => NHOM_VN[t] === "gia cầm").map(([, v]) => v)); } },
+  { id: C.de1, has: "được phối giống ngày 10/3/2027", right: (q) => { const [d] = q.q.match(/ngày (\d+\/\d+\/\d{4})/).slice(1), [k] = soCua(/khoảng (\d+) ngày/, q.q);
+    assert.ok(k >= MANG_THAI["lợn"][0] && k <= MANG_THAI["lợn"][1], "thời gian mang thai của lợn như sách"); return ghiNgay(ngay(d) + k); } },
+  { id: C.de1, has: "Nối mỗi trường hợp vật nuôi bị bệnh", right: (q) => q.l.map((l) => { assert.ok(NGUYEN_NHAN[l], "bảng nguyên nhân có " + l); return NGUYEN_NHAN[l]; }) },
+  { id: C.de1, has: "Đàn gà nhà cô Hạnh có 230 con", right: (q) => { const [con, lo] = soCua(/có (\d+) con.*Mỗi lọ vaccine có (\d+) liều/, q.q); return Math.ceil(con / lo); } },
+  // Công nghệ: Đề 2
+  { id: C.de2, has: "tận dụng chất thải chăn nuôi bằng hầm biogas", right: (q) => buoc(q, BIOGAS) },
+  { id: C.de2, has: "con nào có thời gian mang thai dài nhất", right: (q) => { const ten = (o) => { const t = o.replace(/^Con /, "").replace(/ nái$/, "").toLowerCase(); assert.ok(MANG_THAI[t], "bảng mang thai có " + t); return t; };
+    return lc(q, (o) => q.o.every((x) => MANG_THAI[ten(o)][0] >= MANG_THAI[ten(x)][0])); } },
+  { id: C.de2, has: "Trại nuôi 15 con bê", right: (q) => { const [con, kg, ngayN] = soCua(/nuôi (\d+) con bê, mỗi con ăn khoảng (\d+) kg.*Trong (\d+) ngày/, q.q); return con * kg * ngayN; } },
+  { id: C.de2, has: "phun thuốc khử khuẩn nền chuồng", right: (q) => { const [l, d, r] = soCua(/cần (\d+(?:,\d+)?) lít dung dịch; nền chuồng hình chữ nhật dài (\d+) m, rộng (\d+) m/, q.q); return l * d * r; } },
 ];
 let n = 0, nCt = 0; // số câu đã tính lại hoặc đọc lại hình; số công thức trong câu Tin học đã đọc
 const checked = new Set();
@@ -525,7 +539,7 @@ MON.forEach((s) => {
    đã xem ghi ở DA_XEM. CUM_CHUNG: chuỗi 3 từ chung của môn (thao tác chuột, phím; tên trang tính, vật nuôi hay gặp) mà tests/soat-nhap.js
    không coi là lộ đáp án. ---------- */
 const CUM_CHUNG = ["nháy nút phải", "nút phải chuột", "phải chuột vào", "phải chuột rồi", "chuột rồi chọn", "chuột vào tên", "đó nháy nút", "nháy đúp chuột",
-  "đúp chuột vào", "rồi nhấn enter", "tổ hợp phím", "hợp phím ctrl", "các trang tính", "trang tính mới", "của trang tính"];
+  "đúp chuột vào", "rồi nhấn enter", "tổ hợp phím", "hợp phím ctrl", "các trang tính", "trang tính mới", "của trang tính", "chất dinh dưỡng"];
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 const chuDo = (q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []);
 const doLo = (qs, tenCau, cungLuc) => {
@@ -558,7 +572,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thu = (qs) => { const r = doLo(qs, (q) => q.q.slice(0, 12), () => true); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
-  const khac = tim("Muốn thêm một trang tính mới vào bảng tính đang mở");
+  const khac = tim("Muốn thêm một trang tính mới vào tệp bảng tính");
   assert.ok(khac, "câu dùng để tự thử bộ dò");
   assert.deepEqual(thu([tim("=AVERAGE(B2:B6)"), gia(khac, "Ví dụ: =AVERAGE(B2:B6) = 15.")]), ["15"]);
   assert.deepEqual(thu([tim("in riêng phần điểm của tổ 1"), gia(khac, "Mở thẻ File rồi chọn lệnh Print, sau đó Đặt máy in, khổ giấy, hướng giấy.")]), ["Mở thẻ File rồi chọn lệnh Print | Đặt máy in, khổ giấy, hướng giấy"]);
