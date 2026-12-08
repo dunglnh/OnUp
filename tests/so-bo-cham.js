@@ -1,12 +1,23 @@
-// So bộ chấm điền khuyết bản cũ và bản mới (js/quiz.js) trên mọi câu điền khuyết của đề có sẵn (data/banks/)
-// và một nhóm câu chữ kiểu quản trị viên nhập, với nhiều cách gõ.
-// Chạy: node tests/so-bo-cham.js [bản cũ, mặc định c66061e: bộ chấm sau L35, Phiên 9k] → in 0 chỗ khác, hai dòng cuối là 0.
+// So bộ chấm điền khuyết bản cũ và bản mới (js/quiz.js) trên mọi câu điền khuyết của đề có sẵn (data/banks/: câu của đề cố định
+// và câu riêng của đề ngẫu nhiên; Phiên 9ab, L55) và một nhóm câu chữ kiểu quản trị viên nhập, với nhiều cách gõ.
+// Chạy: node tests/so-bo-cham.js [bản cũ, mặc định c66061e: bộ chấm sau L35, Phiên 9k] → dòng thứ hai “Tự kiểm: … đã so đủ”,
+// ba dòng cuối là 0 (không có chỗ khác).
 // Sửa bộ chấm câu điền thì so với bản mặc định, ghi các chỗ khác vào Pull Request, rồi đổi bản mặc định sang commit của phiên đó.
 // Bản sao nông (git clone --depth) có thể thiếu commit đó: chạy git fetch --unshallow trước.
+// Tự kiểm (L55): số câu của đề có sẵn đã so phải bằng số câu điền khuyết đếm thẳng trong các file câu hỏi; khác thì dòng cuối là
+// “LỖI tự kiểm”, thoát mã 1 (có cách ghi đề mới mà dòng lấy câu bỏ sót hay lấy hai lần).
 const fs=require('fs'),vm=require('vm'),cp=require('child_process'),R=__dirname+'/../';
 function load(src){const w={};vm.runInNewContext(src,{window:w});return w.Quiz.isRight}
 const oldR=load(cp.execSync('git show '+(process.argv[2]||'c66061e')+':js/quiz.js',{cwd:R}).toString()),newR=load(fs.readFileSync(R+'js/quiz.js','utf8'));
-let qs=[];require('./nap-de.js').napDe().filter(b=>!b.pool).forEach(b=>b.questions.forEach((q,i)=>q.type==='fill'&&qs.push({id:b.id+'#'+i,q}))); // đề ngẫu nhiên chỉ gộp câu của đề cố định
+// câu của đề có sẵn: mọi câu của đề cố định và câu riêng của đề ngẫu nhiên (q.src là mã đề ngẫu nhiên, như cacCau của tests/de-chung.js);
+// kho của đề ngẫu nhiên còn gộp câu của các đề cố định trong from, các câu đó đã lấy ở đề cố định
+let qs=[],rieng=0;require('./nap-de.js').napDe().forEach(b=>(b.questions||[]).forEach((q,i)=>{if(q.type==='fill'&&(!b.pool||q.src===b.id)){qs.push({id:b.id+'#'+i,q});if(b.pool)rieng++}}));
+const coSan=qs.length;
+// tự kiểm: nạp lại danh mục và các file câu hỏi trong một vm riêng (như đầu napDe của tests/nap-de.js), đếm câu điền khuyết trong mọi mục
+// của window.ONTAP_SEED_QUESTIONS (đề cố định, câu riêng của đề ngẫu nhiên); file, mục không có trong danh mục thì tests/kiem-tra-de.js báo lỗi
+const demThang=(()=>{const ctx=vm.createContext({window:{}}),run=f=>vm.runInContext(fs.readFileSync(R+f,'utf8'),ctx,{filename:f});run('data/banks/index.js');
+ [...new Set(ctx.window.ONTAP_SEED_BANKS.map(b=>b.file))].forEach(f=>run('data/banks/'+f));
+ return Object.values(ctx.window.ONTAP_SEED_QUESTIONS||{}).reduce((s,v)=>s+((v&&v.questions)||[]).filter(q=>q&&q.type==='fill').length,0)})();
 // câu chữ kiểu quản trị viên nhập (Quiz.parse) — không được chấm đúng nhầm; them: cách gõ thêm riêng cho câu đó
 const admin=[
  {q:'Bạn ngủ đủ ___ tiếng mỗi ngày.',ans:['tám','8']},{q:'Thủ đô nước ta là ___ .',ans:['Hà Nội']},
@@ -28,7 +39,8 @@ for(const {id,q} of qs){const u=unit(q),G=new Set();
  ['', ' ', '()', '(', ')', u, '('+u+')', 'abc', 'không biết', '???', '0', '(0)', '-', '( )', u+' '+u].concat(q.them||[]).forEach(g=>G.add(g));
  for(let k=0;k<6;k++)G.add(others[(id.length*7+k*13)%others.length]);
  for(const g of G){n++;const o=oldR(q,g),m=newR(q,g);if(o!==m){diff.push(`${id} | "${g}" | cũ ${o} → mới ${m} | ans ${JSON.stringify(q.ans)} | q: ${q.q}`);if(m&&!o)newWrongAccept.push(g)}}}
-console.log('Số câu điền khuyết:',qs.length,'(trong đó',admin.length,'câu chữ kiểu quản trị viên nhập) · số cách gõ đã so:',n);
+console.log(`Số câu điền khuyết: ${qs.length} (${coSan} câu của đề có sẵn, trong đó ${rieng} câu riêng của đề ngẫu nhiên; ${admin.length} câu chữ kiểu quản trị viên nhập) · số cách gõ đã so: ${n}`);
+if(demThang===coSan)console.log(`Tự kiểm: đếm thẳng trong các file câu hỏi có ${demThang} câu điền khuyết, đã so đủ.`);
 console.log('Khác nhau:',diff.length);if(process.env.CHI_TIET)diff.forEach(d=>console.log('  '+d));
 const lost=diff.filter(d=>/cũ true → mới false/.test(d));console.log('Cũ đúng → mới sai:',lost.length);
 // Mọi trường hợp cũ sai → mới đúng phải là: bỏ ngoặc hoặc bỏ từ in sau ___, hoặc đổi dấu chấm thập phân thành dấu phẩy (L31),
@@ -37,4 +49,6 @@ const lost=diff.filter(d=>/cũ true → mới false/.test(d));console.log('Cũ �
 const strip=g=>{let s=g.trim().replace(/[.!?;:]+$/,'').trim();const m=/^\(\s*(.+?)\s*\)(.*)$/.exec(s);if(m)s=(m[1]+m[2]).trim();return s};
 let bad=0;for(const {id,q} of qs){const u=unit(q).toLowerCase(),tru=q.ans.map(a=>(/^\s*([-−–]\s*)/.exec(a)||[])[1]).filter(Boolean);for(const d of diff.filter(d=>d.startsWith(id+' |'))){const g=d.split(' | ')[1].slice(1,-1);let s=strip(g);const F=x=>x.normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').toLowerCase().replace(/2/g,'²');for(let k=1;u&&k<=s.length;k++)if(F(s.slice(-k))===F(u)){s=s.slice(0,-k).trim();break}s=strip(s);if(![s,s.replace(/^(-?\d+)\.(\d+)$/,'$1,$2'),s.replace(/\s*\/\s*/g,'/')].concat(tru.map(m=>s.replace(/^[-−–]\s*/,m))).some(x=>oldR(q,x))){bad++;console.log('NGHI:',d)}}}
 console.log('Chấm đúng nhầm (sau khi bỏ ngoặc/đơn vị mà bản cũ vẫn chấm sai):',bad);
+if(demThang!==coSan){process.exitCode=1;console.log(`LỖI tự kiểm: đếm thẳng trong các file câu hỏi có ${demThang} câu điền khuyết, script so ${coSan} câu của đề có sẵn`+
+ ` (${coSan<demThang?'thiếu':'thừa'} ${Math.abs(demThang-coSan)}). Sửa dòng lấy câu: mọi câu của đề cố định và câu riêng của đề ngẫu nhiên (q.src là mã đề ngẫu nhiên), mỗi câu một lần.`)}
 if(bad||lost.length)process.exitCode=1;

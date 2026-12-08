@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (8/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #393 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (8/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #394 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -337,6 +337,7 @@
 | #389 | Phiên N7-gk2-van: ngân hàng Ngữ văn 7 giữa kì II, 98 câu; tests/van7-gk2.js |
 | #392 | Phiên N7-gk2-ta: ngân hàng Tiếng Anh 7 giữa kì II, 100 câu; tests/ta7-gk2.js |
 | #393 | Phiên 9x: nhãn khối của kì thi xếp tăng dần (L50) |
+| #394 | Phiên 9ab: `tests/so-bo-cham.js` so cả câu riêng của đề ngẫu nhiên, tự kiểm số câu; ý về câu riêng trong lời giao việc B2 (L55) |
 
 </details>
 
@@ -411,7 +412,6 @@ Thứ tự các phiên:
 | — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026) | UX20 | như UX17 (khung W1–W3); trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
 | — | trước 20/2/2027 | **Phiên UX19 · Đường tới kì thi lớn** (X57, X58; PO chọn 26/11/2026) | UX18 | như UX17 (khung Y1, Y2); thẻ `#bigExam` chỉ để xem (PD rà lại 27/11/2026) |
 | — | trước 28/2/2027 | **Phiên UX21 · Làm đề bằng bàn phím** (X60; PO chọn 26/11/2026) | UX19 | như UX17 (khung Z1); không kịp thì làm sau khi mở dùng thử |
-| — | trước B2 (tháng 3/2027) và trước phiên nào sửa cách chấm câu điền | **Phiên 9ab · Công cụ kiểm thử bỏ qua câu riêng của đề ngẫu nhiên (L55)**: `tests/so-bo-cham.js` không so 162 trong 536 câu điền (câu riêng của 50 đề ngẫu nhiên); `supabase/banks-to-sql.js`, nguồn của `paid_banks` trong lời giao việc B2, bỏ 3 620 câu riêng (27% số câu); sửa `so-bo-cham.js` (kèm tự kiểm), thêm ý về câu riêng vào lời giao việc B2; lời giao việc ở mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) | | không gấp: hôm nay chưa sai gì (QC thử bản sửa của `so-bo-cham.js`: 0 chỗ khác); chỉ sửa `tests/`, `docs/` nên chạy xen được với các phiên N |
 | — | khi có | **Sửa lỗi từ góp ý chạy thử**: QC ghi mã lỗi (tiếp theo L56) và lời giao việc phiên 9 + chữ cái ở [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) | | chen vào bất cứ lúc nào; gấp thì xếp vào bảng “Làm ngay” |
 
 Từ 25/10/2026 còn khoảng 232 phiên (217 phiên làm đề, K5, 7 phiên rà soát, Lịch 2027–2028, gộp bài ôn dạng trang, G0, B1, B2, B4, G1; mục 2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)). Số này không tính phiên giao diện (UX9–UX14 xong 28/10/2026, UX9b 29/10, PR #210–#221; UX15 3/11, PR #273), phiên sửa lỗi và lượt kiểm thử thiết kế: các phiên đó chen vào theo nhu cầu, không có trong bảng mốc. Đến 1/11/2026 còn khoảng 189 phiên (đếm theo khối ở mục 2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); 26/10–1/11 xong khoảng 6 phiên làm đề mỗi ngày, nhanh hơn nhịp 3 phiên mỗi ngày mà cột Hạn dùng. Ngày 20–25/10/2026 xong khoảng 9 phiên của kế hoạch mỗi ngày (cả phiên dò sách); cột Hạn tính với 3 phiên mỗi ngày cho các khối mới, nên đủ đề lớp 4–12 khoảng giữa tháng 1/2027, sớm hơn mốc tháng 2/2027 khoảng 6 tuần (mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)). Cột Hạn là mốc kiểm tra theo nhịp (hạn theo kì thi trong ngoặc); chậm hơn mốc quá một tuần thì PO báo chủ app và lùi theo mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md). Phiên rà soát của mỗi khối không bỏ khi chậm.
@@ -589,6 +589,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 > - Trong thời gian dùng thử gói Miễn phí vẫn đọc được mọi đề (plans.all_banks), nên gia đình dùng thử chỉ thấy đề tải từ máy chủ, không mất đề nào; G1 mới đổi hạn mức.
 > - Bản lưu trên máy chỉ có đề thử.
 > - Gỡ câu hỏi đề trả phí khỏi data/; tests/kiem-tra-de.js kiểm cả SQL sinh ra.
+> - Đề ngẫu nhiên có câu riêng, chỉ ghi ở mục của đề ngẫu nhiên trong file câu hỏi: 3 620 câu ở 92 đề ngày 4/12/2026; phiên BS, nhiều phiên N chỉ thêm câu riêng, nên số này còn tăng (L55 ở mục 1 của docs/SUA-LOI-CHAY-THU.md). supabase/banks-to-sql.js hiện bỏ mọi đề ngẫu nhiên, cả câu riêng (chú thích “app tự gộp từ các đề cố định” đã cũ từ Phiên N1): gỡ câu hỏi khỏi data/ theo SQL đó thì đề trộn chỉ còn câu của đề cố định, “Ôn chủ đề” mất hơn nửa số chủ đề đủ 10 câu. Đưa cả câu riêng lên máy chủ, ví dụ mỗi đề ngẫu nhiên có câu riêng là một dòng paid_banks chỉ chứa câu riêng, app gộp với các đề trong from như Store.loadBank. Kiểm tra SQL sinh ra đếm đủ mọi câu của data/banks/ (câu của đề cố định và câu riêng của đề ngẫu nhiên), trừ đề thử còn để ở data/.
 > - Sửa mục “Thêm đề có sẵn” của CLAUDE.md và Quy định chung của các phiên N (mục 7 của docs/KE-HOACH-NOI-DUNG.md) theo cách thêm đề sau B2, để các phiên làm đề còn lại (đề lùi sang tháng 3–8/2027 theo cách lùi ở mục 4 của file đó, Lịch 2027–2028) vẫn chạy được.
 >
 > Chạy đủ các bộ kiểm thử, chỉ tự rà soát một vòng, rồi mở Pull Request ghi việc chủ app cần làm.
