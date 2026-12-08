@@ -847,7 +847,7 @@ Bảy phiên N12-gk1-* đã xong 4–6/12/2026 (PR #380–#382, #384–#386, #38
 
 ### Lớp 7, giữa kì II: đã xong 8/12/2026
 
-Sáu phiên N7-gk2-* đã xong 6–8/12/2026 (PR #388, #389, #392, #397, #398 và Pull Request của Phiên N7-gk2-tin-congnghe); phạm vi từng môn ở `scope` của `gk2-l7` (theo nguồn đa số, có môn hẹp hơn mặc định PO: Lịch sử và Địa lí, Công nghệ), nguồn ở mục “Nguồn phạm vi bài lớp 8 cuối kì I, lớp 7 giữa kì II (tra ngày 16/11/2026)”. Các phiên lớp 7 cuối năm so kho mới với kho giữa kì II cùng môn như các script giữa kì II so với kho cuối kì I (đề bài không chung chuỗi 6 từ, đáp án không trùng; `tests/khtn7-gk2.js`, `tests/lsdl-gdcd7-gk2.js`, `tests/tin-congnghe7-gk2.js`).
+Sáu phiên N7-gk2-* đã xong 6–8/12/2026 (PR #388, #389, #392, #397, #398, #399); phạm vi từng môn ở `scope` của `gk2-l7` (theo nguồn đa số, có môn hẹp hơn mặc định PO: Lịch sử và Địa lí, Công nghệ), nguồn ở mục “Nguồn phạm vi bài lớp 8 cuối kì I, lớp 7 giữa kì II (tra ngày 16/11/2026)”. Các phiên lớp 7 cuối năm so kho mới với kho giữa kì II cùng môn như các script giữa kì II so với kho cuối kì I (đề bài không chung chuỗi 6 từ, đáp án không trùng; `tests/khtn7-gk2.js`, `tests/lsdl-gdcd7-gk2.js`, `tests/tin-congnghe7-gk2.js`).
 
 ### Trước 31/12/2026: lớp 7, cuối năm
 
