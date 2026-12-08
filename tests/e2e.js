@@ -1660,7 +1660,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       const bank = await p.evaluate((id) => Store.bank(id).questions, id);
       const open = await check("màn mở đề");
       r.open = (await txt(".hero h1")) === title && (await txt(".hero .label")) === label && (await txt("#qPractice b")) === "Practice" && (await txt("#qExam b")) === `Test mode · ${minutes} minutes` && (await txt("#qModes")) === "Choose a mode"
-        && (await txt("#view .linkbtn")) === "← Home" && (await p.$eval("#view > .stack", (e) => e.getAttribute("lang"))) === "en" && /25 questions\./.test(open);
+        && (await txt("#view .linkbtn")) === "← Home" && (await p.$eval("#view > .stack", (e) => e.getAttribute("lang"))) === "en" && (await txt(".hero p")) === `25 questions · ${minutes} minutes · worked solutions for every question.`; // dòng tóm tắt (Phiên UX17)
       if (!snapped("mo-de")) await snap("mo-de");
       // làm như thi, rời khi chưa trả lời: nút Back hỏi "Exit the test?"; nút "Finish test" (X6) hỏi ngay trong trang
       await p.click("#qExam"); await p.evaluate(() => history.back()); await p.waitForSelector("#leaveBox");
@@ -3980,13 +3980,13 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && JSON.stringify(r.parts1) === JSON.stringify([[K5_P[0], "2,5/3"], [K5_P[1], "1,85/4"], [K5_P[2], "2/3"]])
       && r.saved1 === JSON.stringify([[6.35, 10, "exam"]]) && r.score2 === "9,75/10" && r.cmp2 === "Hơn lần trước 3,4 điểm (6,35/10)"
       && r.saved2 === JSON.stringify([[9.75, 10, "exam"], [6.35, 10, "exam"]]) && r.prev === "Lần trước: 9,75/10 điểm"
-      && r.intro.includes("Chấm như đề thi thật: điểm từng câu, từng phần, thang 10 điểm.") && r.list.join("|") === "9,75/10 điểm|6,35/10 điểm"
+      && r.intro === `${K5_BANK.questions.length} câu · ${K5_BANK.minutes} phút · chấm thang 10 điểm như đề thật.` && r.list.join("|") === "9,75/10 điểm|6,35/10 điểm" // dòng tóm tắt (Phiên UX17)
       && r.score3 === "6.35/8" && r.how3 === "Points on the auto-marked part, scored like the real exam." && r.praise3 === "Good work, Na! Keep it up."
       && JSON.stringify(r.parts3) === JSON.stringify([[K5_PE[0], "6/6"], [K5_PE[1], "0.35/2"], [K5_PE[2], "0/2", "writing not self-checked yet"]])
       && r.total3 === "Provisional total: 6.35/10 points. Your writing is not self-checked yet."
       && JSON.stringify(r.parts3b[2]) === JSON.stringify([K5_PE[2], "2/2", "includes your self-checked writing"]) && r.total3b === "Provisional total, including your self-checked writing: 8.35/10 points."
       && r.saved3 === JSON.stringify([[8, 8, "self"], [6.35, 10, "exam"]]) && r.prevEn === "Last time: 6.35/8 points on the auto-marked part" && r.h1En === "English 6 · Mock Entrance Exam · Test 1"
-      && r.introEn.includes("Scored like the real exam: points for each question and part, out of 10.") && !r.viet.length && !r.viet2.length
+      && r.introEn === `${K5_EN.questions.length} questions (1 self-check writing question) · ${K5_EN.minutes} minutes · marked out of 10 like the real exam.` && !r.viet.length && !r.viet2.length
       && r.week.includes("9,75/10 điểm") && r.week.includes("6,35/10 điểm") && r.foot.includes("đề tính điểm (đề thi thử) lấy điểm của đề")
       && r.weekEn.join("|") === "6,35/8 điểm" && r.foot.includes("đề có tự luận chỉ tính phần app chấm")
       && K5_SUB(r, "Toán", "2 đề tính điểm: 16,1/20 điểm") && K5_SUB(r, "Tiếng Anh", "1 đề tính điểm: 6,35/8 điểm phần app chấm"))
@@ -6287,6 +6287,176 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && t3.acts.join() === "todayExam,todayTopic"
       && r.mock.h1 === "Toán · Đề thi thử 1" && !!r.mock.go && r.mock.go.cls === "btn lg main" && r.mock.go.t === "Mở đề thi thử" && r.mock.go.href === "#/quiz/toan9-vao10-de1" && r.mock.acts.join() === "todayGo";
   });
+  step("quiz open screen: one summary line, long notes folded; labels keep the data's case (UX17, X54, X55)");
+  /* Phiên UX17 (docs/CAI-TIEN-UX-4X.md, mục UX17; X54, X55): 360 × 740 sáng và tối, bản lưu trên máy. Mỗi khối đang bật một học sinh tạo trong
+     bước (chưa làm đề nào: không có thẻ "Lần trước"); khối có đề mà chưa bật (lớp 7, 8) xem bằng Bố Minh (xem thử: dòng "Chế độ xem thử" nằm
+     dưới thẻ cách làm). Đề và chữ mong đợi tính từ dữ liệu (tests/nap-de.js). Mong đợi:
+     - Màn mở đề của đề có lời dặn dài nhất của mỗi khối có đề, mọi đề tính điểm, đề Tiếng Anh (không tính điểm) có lời dặn đến 40 từ mà
+       dài nhất tính theo kí tự, đề lớp 4 có lời dặn ngắn dài nhất (không phải đề trộn): #qPractice (và #qExam khi đề có số phút) nằm trọn
+       trong màn đầu (đáy ≤ 740px); đoạn đầu của .hero là dòng tóm tắt "<N câu>[ (k câu tự luận tự chấm)] · <m phút> · chấm thang 10 điểm
+       như đề thật." (đề tính điểm) hoặc "… · có lời giải từng câu." (đề Tiếng Anh: "N questions · m minutes · marked out of 10 like the real
+       exam." / "worked solutions for every question."). Lời dặn dài (hơn 40 chữ hoặc hơn 170 kí tự): details.panel.note-more#qNote ngay sau
+       .modes, đóng sẵn, summary cao ≥ 44px "Lời dặn của đề" + "Cấu trúc, phạm vi, cách chấm" ("Test notes" + "Structure, scope, marking"),
+       mở ra thì đoạn <p> đúng chữ của note; .hero chỉ có dòng tóm tắt. Lời dặn ngắn: không có #qNote, đoạn thứ hai của .hero đúng chữ của note.
+     - Đề Tiếng Anh: innerText của #view (đã mở #qNote; trừ dòng lang="vi" chỉ phụ huynh thấy) không có chữ cái tiếng Việt.
+     - Nhãn trên câu (X55): đề Ôn chủ đề "Hàm số y = ax² (a ≠ 0)" lớp 9 (?cach=on-luyen) và Toán 4 · Cuối kì I · Đề 1 (Ôn luyện): .qcard .label có
+       lớp as-is, innerText (có tính text-transform) đúng "Toán · <chủ đề của câu>[ · <cách làm>]" như dữ liệu; trả lời một câu rồi dừng: nhãn
+       đầu màn kết quả (#qzScore .label, as-is) innerText đúng "<tên đề> · Ôn luyện"; hai nhãn đó text-transform none, cùng cỡ chữ, độ đậm,
+       màu với nhãn cố định #qzSheet .label, nhãn cố định vẫn viết hoa ("BẢNG CÂU").
+     - Bảng chữ: appMin, appSol, appScoredLine, appNoteHead, appNoteSub có ở cả hai cột, cột en không có chữ cái tiếng Việt; không còn appScored.
+     Đề trộn (giữ dòng giới thiệu ba dòng của nó) có lời dặn ngắn thì thẻ "Làm như thi" có thể thiếu vài px ở mép dưới màn 740px: không đo ở đây.
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux17/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux17/. */
+  const OUTUX17 = OUT + "ux17/"; fs.mkdirSync(OUTUX17, { recursive: true });
+  const ux17 = { problems: [], shots: [], picks: [] }, UX17_SHOTS = ["mo-de", "loi-dan", "ngan", "tieng-anh", "nhan", "nhan-lop-4", "ket-qua"];
+  {
+    const w = {}; require("vm").runInNewContext(fs.readFileSync(ROOT + "js/quiz.js", "utf8"), { window: w });
+    const T = w.Quiz.TXT, val = (x) => (typeof x === "function" ? x(50) + " " + x("10") + " " + x(1) : x);
+    ux17.txt = ["appMin", "appSol", "appScoredLine", "appNoteHead", "appNoteSub"].every((k) => k in T.vi && k in T.en && !CHU_VIET.test(val(T.en[k])) && val(T.en[k]) !== val(T.vi[k]))
+      && !("appScored" in T.vi) && !("appScored" in T.en) && T.vi.appMin(50) === "50 phút" && T.en.appMin(1) === "1 minute" && T.en.appMin(50) === "50 minutes";
+    ux17.INSTR = { tf4: T.vi.tf4Label, match: T.vi.matchLabel, order: T.vi.orderLabel, essay: T.vi.essayLabel };
+  }
+  {
+    const KHO = require("./nap-de.js").napDe(), wordsN = (s) => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+    const isLong = (s) => wordsN(s) > 40 || String(s || "").trim().length > 170, isEn = (b) => b.subject === "Tiếng Anh", add = new Map();
+    [...new Set(KHO.map((b) => b.grade))].sort((a, b) => a - b).forEach((g) => { const b = KHO.filter((x) => x.grade === g).sort((a, b) => wordsN(b.note) - wordsN(a.note))[0]; add.set(b.id, "lời dặn dài nhất lớp " + g); });
+    KHO.filter((b) => b.pts > 0).forEach((b) => add.has(b.id) || add.set(b.id, "đề tính điểm"));
+    const en = KHO.filter((b) => isEn(b) && !b.pts && !b.pool && wordsN(b.note) <= 40).sort((a, b) => b.note.length - a.note.length)[0];
+    const g4 = KHO.filter((b) => b.grade === 4 && !b.pool && b.note && !isLong(b.note)).sort((a, b) => b.note.length - a.note.length)[0];
+    add.set(en.id, "Tiếng Anh"); add.set(g4.id, "lớp 4, lời dặn ngắn");
+    // dòng tóm tắt mong đợi (đề trộn: chỉ đầu dòng giới thiệu, số câu tự luận rút được thay đổi theo lượt)
+    const lineOf = (b) => {
+      const e = isEn(b), n = b.questions.length, k = b.questions.filter((q) => q.type === "essay").length;
+      if (b.pool) return null;
+      return [e ? `${n} questions${k ? ` (${k} self-check writing ${k === 1 ? "question" : "questions"})` : ""}` : `${n} câu${k ? ` (${k} câu tự luận tự chấm)` : ""}`,
+        b.minutes ? (e ? `${b.minutes} minutes` : `${b.minutes} phút`) : "",
+        b.pts ? (e ? `marked out of ${b.pts} like the real exam` : `chấm thang ${b.pts} điểm như đề thật`) : e ? "worked solutions for every question" : "có lời giải từng câu"].filter(Boolean).join(" · ") + ".";
+    };
+    ux17.list = [...add].map(([id, why]) => { const b = KHO.find((x) => x.id === id); return { id, why, grade: b.grade, en: isEn(b), pool: !!b.pool, minutes: !!b.minutes, line: lineOf(b), note: String(b.note || "").trim().replace(/\s+/g, " "), long: isLong(b.note) }; })
+      .sort((a, b) => a.grade - b.grade);
+    ux17.ids = { en: en.id, g4: g4.id };
+    // câu của chủ đề lớp 9 (mọi đề Toán 9) và của Toán 4 · Cuối kì I · Đề 1: nhận câu đang hiện theo chữ câu hỏi
+    ux17.T9 = "Hàm số y = ax² (a ≠ 0)";
+    ux17.q9 = KHO.filter((b) => b.grade === 9 && b.subject === "Toán").flatMap((b) => b.questions).filter((q) => String(q.topic || "").replace(/\s+/g, " ").trim() === ux17.T9);
+    ux17.q4 = KHO.find((b) => b.id === "toan4-ck1-de1").questions;
+  }
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    // cùng một dãy số "ngẫu nhiên" ở hai màu (mỗi lần tải trang bắt đầu lại): câu rút được, thứ tự lựa chọn giống nhau, ảnh sáng và tối cùng một màn
+    await c.addInitScript(() => { let a = 1717; Math.random = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; });
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX17: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX17: " + m.text()); });
+    const r = (ux17[scheme] = { opens: [] });
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux17.problems.push(`UX17 · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await p.screenshot({ path: `${OUTUX17}${n}-${scheme}.png`, fullPage: true }); ux17.shots.push(`${n}-${scheme}`);
+    };
+    const login = async (id, pin) => { await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload(); await p.click(`.tile[data-u="${id}"]`); await p.fill("#pinIn", pin); await p.waitForSelector("#view .stack"); await p.waitForTimeout(200); };
+    // mở màn mở đề của một đề, chờ đúng tên đề (đề chưa tải câu hỏi: màn tải đề trước)
+    const openBank = async (id) => {
+      await p.goto(BASE + "/#/quiz/" + id);
+      await p.waitForFunction((id) => { const b = Store.bank(id), h = document.querySelector(".hero h1");
+        return !!b && !!document.querySelector("#qPractice") && !!h && h.textContent.replace(/\s+/g, " ").trim() === Quiz.title(b, Quiz.lang(b)).replace(/\s+/g, " "); }, id);
+      await p.evaluate(() => scrollTo(0, 0));
+    };
+    const screen = () => p.evaluate(() => {
+      const q = (s) => document.querySelector(s), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), bot = (s) => (q(s) ? q(s).getBoundingClientRect().bottom : null);
+      const n = q("#qNote"), sum = n && n.querySelector(":scope > summary");
+      return { ps: [...document.querySelectorAll(".hero p")].map(f), prev: !!q("#qPrev"), practice: bot("#qPractice"), exam: bot("#qExam"), H: innerHeight,
+        note: n ? { cls: [...n.classList].sort().join(" "), tag: n.tagName, afterModes: !!n.previousElementSibling && n.previousElementSibling.classList.contains("modes"), open: n.open,
+          sumH: sum ? sum.getBoundingClientRect().height : 0, head: f(sum && sum.querySelector("b")), sub: f(sum && sum.querySelector(".small")) } : null };
+    });
+    // chữ tiếng Việt đang hiện (innerText có tính phần đang mở của <details>)
+    const viet = () => p.evaluate((re) => { const rx = new RegExp(re, "iu"), vi = [...document.querySelectorAll('#view [lang="vi"]')].map((e) => e.innerText.trim()); // bỏ dòng chỉ phụ huynh thấy (lang="vi")
+      return document.querySelector("#view").innerText.split("\n").filter((l) => rx.test(l) && !vi.includes(l.trim())); }, CHU_VIET.source);
+    // nhãn: chữ đọc bằng innerText (có tính text-transform) và textContent, lớp, kiểu chữ
+    const labelOf = (sel) => p.$eval(sel, (l) => { const cs = getComputedStyle(l), g = (x) => x.replace(/\s+/g, " ").trim();
+      return { inner: g(l.innerText), text: g(l.textContent), cls: l.className, tt: cs.textTransform, fs: cs.fontSize, fw: cs.fontWeight, color: cs.color }; });
+    // câu đang hiện, nhận theo chữ câu hỏi trong danh sách câu; trả lời được ngay (trắc nghiệm, đúng/sai, điền, số) thì trả lời và Kiểm tra,
+    // dạng khác thì Bỏ qua, tới khi trả lời được một câu
+    const current = async (list) => { const t = await p.$eval(".qcard .qtext", (e) => e.textContent); return list.find((q) => flatQ(q.q) === flatQ(t)) || null; };
+    const answerOne = async (list) => {
+      for (let i = 0; i < 10; i++) {
+        const q = await current(list);
+        if (q && ["mc", "tf", "fill", "num"].includes(q.type)) {
+          if (await p.$("#qzFill")) await p.fill("#qzFill", "1"); else if (await p.$("#qzNum")) await p.fill("#qzNum", "1"); else await p.click(".opts .opt >> nth=0");
+          await p.click("#qzGo"); return true;
+        }
+        await p.click("#qzSkip"); await p.waitForTimeout(80);
+      }
+      return false;
+    };
+    const stop = async () => { await p.click("#qzExit"); await p.click("#qzYes"); await p.waitForSelector("#qzScore"); };
+    const want = (q) => ["Toán", String(q.topic || "").replace(/\s+/g, " ").trim(), ux17.INSTR[q.type]].filter(Boolean).join(" · ");
+
+    await p.goto(BASE + "/");
+    const kids = await p.evaluate(async (on) => { const o = {}; for (const g of on) o[g] = (await Store.createUser({ role: "student", name: "Bạn lớp " + g, pin: "1717", grade: g, className: g + "A" })).id; return o; }, ON);
+    // màn mở đề: theo khối (đăng nhập một lần cho mỗi khối)
+    let who = null;
+    for (const x of ux17.list) {
+      const viewer = ON.includes(x.grade) ? kids[x.grade] : ids["Bố Minh"];
+      if (viewer !== who) { await login(viewer, ON.includes(x.grade) ? "1717" : PINS["Bố Minh"]); who = viewer; }
+      await openBank(x.id);
+      const s = await screen(), o = { id: x.id, why: x.why, s };
+      const bad = (m) => ux17.problems.push(`UX17 · ${scheme} · ${x.id} (${x.why}): ${m}`);
+      if (s.prev) bad("có thẻ Lần trước");
+      if (!(s.practice <= s.H) || (x.minutes ? !(s.exam !== null && s.exam <= s.H) : s.exam !== null)) bad(`thẻ cách làm không nằm trọn trong màn đầu (Ôn luyện ${s.practice}, Làm như thi ${s.exam})`);
+      if (x.line !== null ? s.ps[0] !== x.line : !s.ps[0].startsWith(x.en ? "A new test every time:" : "Mỗi lần một đề khác:")) bad(`dòng tóm tắt "${s.ps[0]}", cần "${x.line}"`);
+      if (x.long) {
+        const nt = s.note;
+        if (!nt || nt.tag !== "DETAILS" || nt.cls !== "note-more panel" || !nt.afterModes || nt.open || nt.sumH < 44 || nt.head !== (x.en ? "Test notes" : "Lời dặn của đề") || nt.sub !== (x.en ? "Structure, scope, marking" : "Cấu trúc, phạm vi, cách chấm")) bad("#qNote sai: " + JSON.stringify(nt));
+        if (s.ps.length !== (x.pool ? s.ps.length : 1) || s.ps.some((t) => t === x.note)) bad("lời dặn dài vẫn ở .hero: " + JSON.stringify(s.ps));
+        if (nt) { await p.click("#qNote > summary"); o.body = await p.$eval("#qNote > p", (e) => e.textContent.replace(/\s+/g, " ").trim()); o.opened = await p.$eval("#qNote", (e) => e.open); if (o.body !== x.note || !o.opened) bad("mở #qNote không đúng chữ của note"); }
+      } else if (s.note || (x.note ? s.ps[1] !== x.note : s.ps.length !== 1)) bad("lời dặn ngắn không ở .hero: " + JSON.stringify(s.ps));
+      if (x.en) { const v = await viet(); if (v.length) bad("có chữ tiếng Việt: " + v.slice(0, 3).join(" | ")); }
+      await check(`${x.id}, màn mở đề`);
+      r.opens.push(o);
+    }
+    // ảnh: màn mở đề thi thử (T1), lời dặn đang mở (T2), đề lớp 4 lời dặn ngắn, đề Tiếng Anh
+    await login(kids[12], "1717"); await openBank("vatli12-tn-de2"); r.t1 = await screen(); await snap("mo-de");
+    await p.click("#qNote > summary"); await check("#qNote đang mở"); await snap("loi-dan");
+    await login(kids[4], "1717"); await openBank(ux17.ids.g4); await snap("ngan");
+    const enGrade = ux17.list.find((x) => x.id === ux17.ids.en).grade;
+    await login(kids[enGrade], "1717"); await openBank(ux17.ids.en); await snap("tieng-anh");
+    // X55: nhãn trên câu, lớp 9 (Ôn chủ đề "Hàm số y = ax² (a ≠ 0)", vào thẳng câu 1)
+    await login(kids[9], "1717");
+    await p.goto(BASE + "/#/chu-de/9/toan/" + encodeURIComponent(ux17.T9) + "?cach=on-luyen"); await p.waitForSelector(".qcard .label");
+    const q9 = await current(ux17.q9);
+    r.l9 = Object.assign(await labelOf(".qcard .label"), { want: q9 ? want(q9) : "(không nhận ra câu)" });
+    await check("nhãn trên câu, lớp 9"); await snap("nhan");
+    r.ans9 = await answerOne(ux17.q9); await stop();
+    r.res9 = await labelOf("#qzScore .label"); r.sheet9 = await labelOf("#qzSheet .label");
+    await check("màn kết quả, lớp 9"); await snap("ket-qua");
+    // lớp 4: Toán 4 · Cuối kì I · Đề 1, Ôn luyện
+    await login(kids[4], "1717"); await openBank("toan4-ck1-de1"); await p.click("#qPractice"); await p.waitForSelector(".qcard .label");
+    const q4 = await current(ux17.q4);
+    r.l4 = Object.assign(await labelOf(".qcard .label"), { want: q4 ? want(q4) : "(không nhận ra câu)" });
+    await check("nhãn trên câu, lớp 4"); await snap("nhan-lop-4");
+    r.ans4 = await answerOne(ux17.q4); await stop();
+    r.res4 = await labelOf("#qzScore .label"); r.sheet4 = await labelOf("#qzSheet .label");
+    await check("màn kết quả, lớp 4");
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux17/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX17_SHOTS) {
+      if (!ux17.shots.includes(n + "-light") || !ux17.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX17}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX17}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("UX17:", ux17.list.length, "đề:", ux17.list.map((x) => x.id + (x.long ? "+" : "")).join(" "), "light:", JSON.stringify(Object.assign({}, ux17.light, { opens: undefined })),
+    "dark:", JSON.stringify(Object.assign({}, ux17.dark, { opens: undefined })), "problems:", ux17.problems);
+  const ux17OK = !ux17.problems.length && ux17.txt && UX17_SHOTS.every((n) => ux17.shots.includes(n + "-light") && ux17.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux17[sc], same = (a, b) => a.fs === b.fs && a.fw === b.fw && a.color === b.color, asIs = (l) => / as-is/.test(" " + l.cls) && l.tt === "none" && l.inner === l.text;
+    return r.opens.length === ux17.list.length && ux17.list.some((x) => x.long) && ux17.list.some((x) => !x.long && x.note)
+      && r.t1.ps.join("|") === "28 câu · 50 phút · chấm thang 10 điểm như đề thật." && !!r.t1.note
+      && asIs(r.l9) && r.l9.inner === r.l9.want && r.l9.inner.startsWith("Toán · " + ux17.T9) && asIs(r.l4) && r.l4.inner === r.l4.want && /^Toán · \S/.test(r.l4.inner)
+      && r.ans9 && asIs(r.res9) && r.res9.inner === `Toán 9 · Ôn chủ đề · ${ux17.T9} · Ôn luyện` && r.ans4 && asIs(r.res4) && r.res4.inner === "Toán 4 · Cuối kì I · Đề 1 · Ôn luyện"
+      && [r.l9, r.res9, r.l4, r.res4].every((l) => same(l, r.sheet9)) && r.sheet9.tt === "uppercase" && r.sheet9.inner === "BẢNG CÂU" && r.sheet4.inner === "BẢNG CÂU";
+  });
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -6417,7 +6587,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux17OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
