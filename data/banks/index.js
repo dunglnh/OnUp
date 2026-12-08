@@ -2372,6 +2372,21 @@ window.ONTAP_SEED_BANKS = [
       "Đồ thị quãng đường – thời gian": [0, 1, 1], "Ảnh hưởng của tốc độ trong an toàn giao thông": [0, 1, 0], "Sóng âm": [1, 0, 0],
       "Độ to và độ cao của âm": [1, 1, 0], "Phản xạ âm, chống ô nhiễm tiếng ồn": [1, 0, 0], "Năng lượng ánh sáng. Tia sáng, vùng tối": [1, 0, 0],
       "Sự phản xạ ánh sáng": [0, 1, 0], "Ảnh của vật qua gương phẳng": [0, 0, 1] } } },
+  /* KHTN 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-gk2-khtn). Khối 7 chưa bật nên đề chưa
+     hiện với gia đình. Phạm vi mặc định PO chọn theo đề giữa kì II của Loigiaihay, VietJack (nguồn ghi ở Pull Request của phiên):
+     Chương VI (Bài 18–20) 8 câu, Chương VII (Bài 21–31) 17 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note
+     của đề có ghi). Kho câu = 32 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     dụng] 10 – 8 – 7 câu trên 8 chủ đề (ghép các bài liền nhau cùng chương; bài thực hành 24, 27, 32 không có chủ đề riêng). Hai
+     đề cố định chia đúng ma trận, câu riêng chỉ ở ô có trong ma trận, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó
+     rút. Không có câu tự luận. */
+  { id: "khtn7-gk2-de1", title: "KHTN 7 · Giữa kì II · Đề 1", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
+  { id: "khtn7-gk2-de2", title: "KHTN 7 · Giữa kì II · Đề 2", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
+  { id: "khtn7-gk2-ngau-nhien", title: "KHTN 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js",
+    pool: { from: ["khtn7-gk2-de1", "khtn7-gk2-de2"], matrix: {
+      "Nam châm": [1, 1, 1], "Từ trường. Chế tạo nam châm điện đơn giản": [2, 2, 1], "Khái quát về trao đổi chất và chuyển hoá năng lượng": [1, 1, 0],
+      "Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp": [1, 1, 2], "Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào": [1, 1, 1],
+      "Trao đổi khí ở sinh vật": [1, 1, 0], "Vai trò của nước và chất dinh dưỡng đối với sinh vật": [1, 0, 1],
+      "Trao đổi nước và chất dinh dưỡng ở thực vật và động vật": [2, 1, 1] } } },
   /* Lịch sử và Địa lí 7 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–10, Địa lí Bài 1–12; Phiên
      N7-ck1-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 12 câu Lịch sử (Bài 9, 10 mỗi bài 2 câu, các
@@ -2816,7 +2831,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Giới thiệu về liên kết hoá học", 3, "ck1"], ["Hoá trị và công thức hoá học", 6, "ck1"], ["Tốc độ chuyển động", 6, "ck1"],
     ["Đo tốc độ", 3, "ck1"], ["Đồ thị quãng đường – thời gian", 6, "ck1"], ["Ảnh hưởng của tốc độ trong an toàn giao thông", 3, "ck1"],
     ["Sóng âm", 3, "ck1"], ["Độ to và độ cao của âm", 6, "ck1"], ["Phản xạ âm, chống ô nhiễm tiếng ồn", 3, "ck1"],
-    ["Năng lượng ánh sáng. Tia sáng, vùng tối", 3, "ck1"], ["Sự phản xạ ánh sáng", 3, "ck1"], ["Ảnh của vật qua gương phẳng", 3, "ck1"]
+    ["Năng lượng ánh sáng. Tia sáng, vùng tối", 3, "ck1"], ["Sự phản xạ ánh sáng", 3, "ck1"], ["Ảnh của vật qua gương phẳng", 3, "ck1"],
+    ["Nam châm", 10, "gk2"], ["Từ trường. Chế tạo nam châm điện đơn giản", 12, "gk2"],
+    ["Khái quát về trao đổi chất và chuyển hoá năng lượng", 10, "gk2"],
+    ["Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp", 10, "gk2"],
+    ["Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào", 10, "gk2"], ["Trao đổi khí ở sinh vật", 10, "gk2"],
+    ["Vai trò của nước và chất dinh dưỡng đối với sinh vật", 10, "gk2"], ["Trao đổi nước và chất dinh dưỡng ở thực vật và động vật", 10, "gk2"]
   ],
   "7-lsdl.js": [
     ["Chế độ phong kiến ở Tây Âu", 2, "ck1"], ["Các cuộc phát kiến địa lí", 2, "ck1"], ["Văn hoá Phục hưng và Cải cách tôn giáo", 2, "ck1"],
