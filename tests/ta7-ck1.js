@@ -417,7 +417,11 @@ if (process.env.DO_LO) console.log("Đáp án có ở câu cùng hiện (xem tay
 // cùng ô; does trong cách viết đủ does not like của câu điền; is not as là khung câu chung của các câu so sánh cùng ô Vận dụng (đề “Ôn chủ
 // đề”), không chỉ ra vế nào đứng trước.
 const DA_XEM = ["de1#6 → de1#14: like", "de2#14 → de1#14: like", "de2#15 → de1#15: is not as", "ngau-nhien#30 → de1#15: is not as",
-  "ngau-nhien#41 → de1#21: in november", "de1#14 → de2#14: different from", "de1#18 → de2#18: some", "de1#6 → ngau-nhien#9: does"];
+  "ngau-nhien#41 → de1#21: in november", "de1#14 → de2#14: different from", "de1#18 → de2#18: some", "de1#6 → ngau-nhien#9: does",
+  // cùng tám dòng đó theo cách tests/soat-nhap.js gọi tên câu từ khi data/banks/7-ta.js có thêm kho giữa kì II (Phiên N7-gk2-ta): công
+  // cụ bỏ tiền tố chung “ta7-” của mọi mã đề trong file, nên tên câu thành “ck1-de1#6” (công cụ đọc mảng này như chữ, nên ghi đủ từng dòng)
+  "ck1-de1#6 → ck1-de1#14: like", "ck1-de2#14 → ck1-de1#14: like", "ck1-de2#15 → ck1-de1#15: is not as", "ck1-ngau-nhien#30 → ck1-de1#15: is not as",
+  "ck1-ngau-nhien#41 → ck1-de1#21: in november", "ck1-de1#14 → ck1-de2#14: different from", "ck1-de1#18 → ck1-de2#18: some", "ck1-de1#6 → ck1-ngau-nhien#9: does"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
