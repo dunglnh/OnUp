@@ -2349,6 +2349,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta7-ck1-de1", "ta7-ck1-de2"], matrix: {
       "Pronunciation": [1, 1, 0], "Unit 1 · Hobbies": [2, 1, 1], "Unit 2 · Healthy Living": [1, 1, 1], "Unit 3 · Community Service": [1, 1, 1],
       "Unit 4 · Music and Arts": [1, 1, 1], "Unit 5 · Food and Drink": [2, 1, 1], "Unit 6 · A Visit to a School": [1, 1, 1], "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 7 · Kiểm tra giữa học kì II (Global Success 7, Units 7–9, Review 3; Phiên N7-gk2-ta). Phạm vi Units 7–9 theo mặc định PO, hai nguồn tra lại cùng phạm vi (đề cương giữa kì II của VietJack, đề cương giữa kì II năm học 2025–2026 của một trường THCS ở TP Hồ Chí Minh). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (âm /aɪ/, /eɪ/ của Unit 7, /ɪə/, /eə/ của Unit 8, trọng âm từ hai âm tiết của Unit 9), Unit 7, 9 mỗi Unit 6, Unit 8 7, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  { id: "ta7-gk2-de1", title: "Tiếng Anh 7 · Giữa kì II · Đề 1", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
+  { id: "ta7-gk2-de2", title: "Tiếng Anh 7 · Giữa kì II · Đề 2", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
+  { id: "ta7-gk2-ngau-nhien", title: "Tiếng Anh 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js",
+    pool: { from: ["ta7-gk2-de1", "ta7-gk2-de2"], matrix: {
+      "Pronunciation": [2, 1, 0], "Unit 7 · Traffic": [2, 2, 2], "Unit 8 · Films": [3, 2, 2], "Unit 9 · Festivals around the World": [2, 2, 2],
+      "Reading": [1, 1, 1] } } },
   /* KHTN 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck1-khtn). Khối 7 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi mặc định PO chọn theo đề học kì 1 của Loigiaihay, đối chiếu đề cương học kì 1 của Loigiaihay, VietJack
      (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Bài 1 2 câu, Chương I, II (Bài 2–7) 10 câu, Chương III–V (Bài 8–17) 13 câu; trường dạy song song ba phân môn thì xem đề cương của
@@ -2822,9 +2829,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Con người khai thác thiên nhiên châu Phi", 2, "ck1"]
   ],
   "7-ta.js": [
-    ["Pronunciation", 8, "ck1"], ["Unit 1 · Hobbies", 16, "ck1"], ["Unit 2 · Healthy Living", 12, "ck1"],
+    ["Pronunciation", 20, "ck1 gk2"], ["Unit 1 · Hobbies", 16, "ck1"], ["Unit 2 · Healthy Living", 12, "ck1"],
     ["Unit 3 · Community Service", 12, "ck1"], ["Unit 4 · Music and Arts", 12, "ck1"], ["Unit 5 · Food and Drink", 16, "ck1"],
-    ["Unit 6 · A Visit to a School", 12, "ck1"], ["Reading", 12, "ck1"]
+    ["Unit 6 · A Visit to a School", 12, "ck1"], ["Reading", 24, "ck1 gk2"], ["Unit 7 · Traffic", 24, "gk2"], ["Unit 8 · Films", 28, "gk2"],
+    ["Unit 9 · Festivals around the World", 24, "gk2"]
   ],
   "7-tin.js": [
     ["Thiết bị vào – ra", 4, "ck1"], ["Phần mềm máy tính", 4, "ck1"], ["Quản lí dữ liệu trong máy tính", 6, "ck1"],
