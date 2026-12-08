@@ -49,7 +49,11 @@
   const gradesOf = (users) => [...new Set(users.map((u) => +u.grade))].sort((a, b) => a - b);
   const shownGrades = () => gradeList(gradesOf(Store.users("student")));
   const shownEvents = (evs, gl) => { const s = gl || shownGrades(); return evs.filter((e) => (e.grades || []).some((g) => s.includes(+g))); };
-  const gradesTxt = (e) => { const s = shownGrades(), v = (e.grades || []).map(Number).filter((g) => s.includes(g)); return (v.length ? v : (e.grades || [])).join(", "); };
+  /* Khối của một kì thi, tăng dần (Phiên 9x, L50): máy, tài khoản có lịch cũ có grades không tăng dần (Store._mergeSeedEvents nối khối
+     mới vào cuối: [4, 6, 1, 2, 3, 5, …]; form kì thi nối khối ẩn sau khối đang hiện), nên chữ "Lớp …" (gradesTxt, cả khi kì thi không có
+     khối nào đang hiện) và nút "Thêm vào lịch · Lớp N" (icsGrades) xếp theo khối, không theo thứ tự đã lưu; dữ liệu giữ nguyên. */
+  const evGrades = (e) => (e.grades || []).map(Number).sort((a, b) => a - b);
+  const gradesTxt = (e) => { const s = shownGrades(), all = evGrades(e), v = all.filter((g) => s.includes(g)); return (v.length ? v : all).join(", "); };
 
   /* ---------------- ngày tháng ---------------- */
   const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
@@ -1705,9 +1709,9 @@
       .concat(icsAlarm("-P6DT5H", title + ": còn 7 ngày"), icsAlarm("-PT5H", title + ": bắt đầu từ ngày mai"), "END:VEVENT"));
   }
   /* Khối của file lịch: khối đang xem (tab khối ở lịch thi, khối của con) nếu kì thi có khối đó; không thì mỗi khối đang hiện của
-     kì thi một nút "Thêm vào lịch · Lớp N" (kì IOE của lớp 4 và 6 ở tab "Cả hai khối"; chữ ngắn để nút vừa một dòng ở 360px). */
+     kì thi một nút "Thêm vào lịch · Lớp N", khối tăng dần (evGrades; kì IOE của lớp 4 và 6 ở tab "Mọi khối"; chữ ngắn để nút vừa một dòng ở 360px). */
   function icsGrades(e, g) {
-    const eg = (e.grades || []).map(Number);
+    const eg = evGrades(e);
     if (g && eg.includes(+g)) return [+g];
     const s = shownGrades(), v = eg.filter((x) => s.includes(x));
     return v.length ? v : eg;
