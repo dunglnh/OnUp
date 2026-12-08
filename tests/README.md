@@ -314,7 +314,7 @@ Bước này tính số câu mong đợi của mọi đề trong `4-toan.js` t�
 
 ### 4.4 `default calendar reaches old data; exams of inactive grades stay hidden (Lịch các khối mới)`
 
-Kiểm thử: bước “default calendar reaches old data” của `tests/e2e.js` (máy có lịch cũ mở bản mới; khối chưa bật không hiện; hàm thuần với kì thi giả gắn đề giả), mục 7b của `tests/supabase/store-test.mjs`, kiểm tra “Lịch các khối mới” của `tests/supabase/cloud-e2e.js` (tài khoản cũ, máy chủ giả có công tắc `be.noEventsSeen`), `tests/supabase/rls-test.sql` (cột, grant theo cột, trần mới).
+Kiểm thử: bước “default calendar reaches old data” của `tests/e2e.js` (máy có lịch cũ mở bản mới; khối chưa bật không hiện; hàm thuần với kì thi giả gắn đề giả; nhãn khối so đúng chữ, khối tăng dần dù `grades` đã lưu không tăng dần: thẻ Khai giảng, Tết ở tab “Mọi khối” “… · Lớp ” + `ON` (Tết bỏ khối 6), chi tiết Khai giảng; kì IOE `ioe-xa` sửa tạm thành khối 4, 6, 5 thì chi tiết ghi “Lớp 4, 5, 6”, nút “Thêm vào lịch · Lớp N” theo thứ tự 4, 5, 6, dữ liệu giữ “4,6,5”; Phiên 9x, L50, trước đó Phiên RS5 chỉ so tập khối), mục 7b của `tests/supabase/store-test.mjs`, kiểm tra “Lịch các khối mới” của `tests/supabase/cloud-e2e.js` (tài khoản cũ, máy chủ giả có công tắc `be.noEventsSeen`), `tests/supabase/rls-test.sql` (cột, grant theo cột, trần mới).
 
 ### 4.5 `new question types (K2): 360px light + dark`
 
