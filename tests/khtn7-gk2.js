@@ -45,6 +45,12 @@ assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câ
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 const ck1 = BANKS.filter((b) => /^khtn7-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));
 assert.ok(ck1.length > 0, "có kho KHTN 7 cuối kì I để so");
+// ba mã gắn vào kì thi giữa kì II của khối 7; phạm vi KHTN của kì thi là Bài 18–32 (Bài 32 là bài thực hành)
+{ vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
+  const gk2 = ctx.window.ONTAP_SEED_EVENTS.find((e) => e.id === "gk2-l7");
+  assert.ok(gk2 && gk2.grades.includes(7), "có kì thi gk2-l7 của khối 7");
+  Object.values(S).forEach((id) => assert.ok(gk2.banks.includes(id), "gk2-l7 gắn " + id));
+  assert.ok(/KHTN: Bài 18–32 /.test(gk2.scope), "phạm vi KHTN của gk2-l7: Bài 18–32"); }
 
 /* ---------- số ---------- */
 const val = (s) => +String(s).replace(/\s/g, "").replace(/−/g, "-").replace(",", "."); // "1 200" → 1200, "4,5" → 4.5
