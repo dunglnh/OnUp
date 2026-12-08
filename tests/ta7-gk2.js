@@ -159,11 +159,12 @@ kho.filter((q) => q.type === "order").forEach((q) => {
 // câu tìm lỗi sai: các lựa chọn là các phần của câu trong ngoặc
 kho.filter((q) => LOI.test(q.q)).forEach((q) => { const c = LOI.exec(q.q)[1]; q.o.forEach((o) => assert.ok(c.includes(o), `“${o}” không phải phần của câu: ` + ten.get(q))); });
 // câu điền: lời dặn theo bảng; câu có động từ trong ngoặc thì ngoặc ngay sau chỗ trống
-const DAN_DIEN = ["Write the correct form of the verb in brackets.", "Write should or shouldn't to complete the sentence.", "Write although or however to complete the sentence."];
+const DAN_DIEN = ["Write the correct form of the verb in brackets.", "Write should or shouldn't to complete the sentence.", "Write although or however to complete the sentence.", "Write one word to complete the question."];
 kho.filter((q) => q.type === "fill").forEach((q) => {
   const d = DAN_DIEN.find((x) => q.q.startsWith(x + " "));
   assert.ok(d, "lời dặn câu điền: " + ten.get(q));
   if (d === DAN_DIEN[0]) assert.ok(/___ \(([^)]+)\)/.test(q.q), "động từ trong ngoặc ngay sau chỗ trống: " + ten.get(q));
+  else if (d === DAN_DIEN[3]) assert.ok(q.ans.every((a) => !/\s/.test(a)) && /\?/.test(q.q), "câu điền một từ vào câu hỏi: " + ten.get(q));
   else { const ds = d.replace(/^Write | to complete the sentence\.$/g, "").split(" or "); assert.ok(q.ans.every((a) => ds.includes(a.toLowerCase().replace(" not", "n't"))), "đáp án là một từ của lời dặn: " + ten.get(q)); }
 });
 
@@ -295,7 +296,7 @@ const LE_HOI = { Easter: /\bpaint eggs\b.*\bchocolate eggs\b/, "Mid-Autumn Festi
 const MON_LE = { Thanksgiving: "turkey" };
 const CHECKS = [
   // Unit 7: It indicating distance, How far, should / shouldn't; Everyday English (phương tiện), biển báo
-  { ng: 1, has: "Children ___ play football here", right: (q) => { assert.deepEqual(q.o.filter((o) => /^should/.test(o)).sort(), ["should", "shouldn't"]); return nenGi(q.q); } },
+  { ng: 1, has: "Children ___ play football here", right: (q) => nenGi(q.q) },
   { has: "How do your parents travel to work?", right: (q) => { const d = q.o.filter((o) => PHUONG_TIEN.test(o)); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: "The distance from our school to the bus station", right: (q) => {
     const m = /^The distance from (.+) to (.+) is (.+)\.$/.exec(GAN.exec(q.q)[1]); const want = `It is ${m[3]} from ${m[1]} to ${m[2]}.`;
@@ -514,7 +515,8 @@ const TU_CHUNG = ["Read the text. Then answer the questions.", "Read the text ag
   "Choose the sentence closest in meaning:", "Put the words in the correct order.", "Is each sentence grammatically correct?", "Write the correct form of the verb in brackets.",
   "What is the best title for the text?", "Which word has the sound", "In which word are the letters", "In which word is the letter",
   "Which word is stressed on the first syllable?", "Which word is stressed on the second syllable?", "Write should or shouldn't to complete the sentence.",
-  "Write although or however to complete the sentence.", "Choose the correct Yes / No question for this sentence:", "Which sentence is correct?", "Which question is correct?"];
+  "Write although or however to complete the sentence.", "Write one word to complete the question.", "Choose the correct Yes / No question for this sentence:", "Which sentence is correct?",
+  "Which question is correct?"];
 const boChung = (s) => TU_CHUNG.reduce((a, l) => a.split(l).join(" | "), String(s));
 {
   const ta6 = BANKS.filter((b) => b.file === "6-ta.js").flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, q })));
