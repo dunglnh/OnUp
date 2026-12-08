@@ -2445,6 +2445,16 @@ window.ONTAP_SEED_BANKS = [
       "Thiết bị vào – ra": [1, 0, 1], "Phần mềm máy tính": [1, 1, 0], "Quản lí dữ liệu trong máy tính": [1, 1, 1],
       "Mạng xã hội và kênh trao đổi thông tin": [1, 1, 0], "Ứng xử trên mạng": [1, 1, 1], "Làm quen với phần mềm bảng tính": [2, 1, 1],
       "Tính toán tự động trên bảng tính": [1, 2, 1], "Công cụ hỗ trợ tính toán": [2, 1, 2] } } },
+  /* Tin học 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 7, Bài 9–12; Phiên N7-gk2-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện
+     với gia đình. Bốn chủ đề theo tên bài, mỗi đề 7 – 6 – 6 – 6 câu (Bài 13 thực hành tổng hợp không có chủ đề riêng). Kho câu = 50 câu của 2 đề
+     cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp
+     đôi số câu ô đó rút; chủ đề nào cũng có từ 12 câu. */
+  { id: "tin7-gk2-de1", title: "Tin học 7 · Giữa kì II · Đề 1", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
+  { id: "tin7-gk2-de2", title: "Tin học 7 · Giữa kì II · Đề 2", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
+  { id: "tin7-gk2-ngau-nhien", title: "Tin học 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js",
+    pool: { from: ["tin7-gk2-de1", "tin7-gk2-de2"], matrix: {
+      "Trình bày bảng tính": [3, 2, 2], "Hoàn thiện bảng tính": [2, 2, 2], "Tạo bài trình chiếu": [3, 2, 1],
+      "Định dạng đối tượng trên trang chiếu": [2, 2, 2] } } },
   /* Công nghệ 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 7, Chương I Trồng trọt Bài 1–6, Chương II Lâm nghiệp Bài 7–8; Phiên
      N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với gia đình. Bảy chủ đề theo tên bài (Bài 3 rút gọn; Bài 6 dự án và ôn tập chương không
      có chủ đề riêng), mỗi đề 4 – 3 – 4 – 3 – 4 – 3 – 4 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng]
@@ -2456,6 +2466,15 @@ window.ONTAP_SEED_BANKS = [
       "Giới thiệu về trồng trọt": [2, 1, 1], "Làm đất trồng cây": [1, 1, 1], "Gieo trồng, chăm sóc và phòng trừ sâu, bệnh": [2, 1, 1],
       "Thu hoạch sản phẩm trồng trọt": [1, 1, 1], "Nhân giống vô tính cây trồng": [1, 2, 1], "Giới thiệu về rừng": [1, 1, 1],
       "Trồng, chăm sóc và bảo vệ rừng": [2, 1, 1] } } },
+  /* Công nghệ 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 7, Chương III Chăn nuôi Bài 9–11; Phiên N7-gk2-tin-congnghe). Khối 7
+     chưa bật nên đề chưa hiện với gia đình. Ba chủ đề theo tên bài, mỗi đề 9 – 8 – 8 câu (Bài 12–13 học sau giữa kì: lời dặn nhắc). Kho câu = 50
+     câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào
+     cũng có gấp đôi số câu ô đó rút; chủ đề nào cũng có từ 16 câu. */
+  { id: "congnghe7-gk2-de1", title: "Công nghệ 7 · Giữa kì II · Đề 1", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js" },
+  { id: "congnghe7-gk2-de2", title: "Công nghệ 7 · Giữa kì II · Đề 2", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js" },
+  { id: "congnghe7-gk2-ngau-nhien", title: "Công nghệ 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js",
+    pool: { from: ["congnghe7-gk2-de1", "congnghe7-gk2-de2"], matrix: {
+      "Giới thiệu về chăn nuôi": [4, 3, 2], "Nuôi dưỡng và chăm sóc vật nuôi": [3, 3, 2], "Phòng và trị bệnh cho vật nuôi": [3, 2, 3] } } },
   /* Toán 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 8 tập một, Bài 1–20; Phiên N8-ck1-toan). Khối 8 chưa bật nên đề chưa
      hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
      Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 20 chủ đề theo tên Bài 1–20 như mục lục của sách: Chương I 6 câu, Chương II 6,
@@ -2840,7 +2859,8 @@ window.ONTAP_SEED_TOPICS = {
   "7-congnghe.js": [
     ["Giới thiệu về trồng trọt", 8, "ck1"], ["Làm đất trồng cây", 6, "ck1"], ["Gieo trồng, chăm sóc và phòng trừ sâu, bệnh", 8, "ck1"],
     ["Thu hoạch sản phẩm trồng trọt", 6, "ck1"], ["Nhân giống vô tính cây trồng", 8, "ck1"], ["Giới thiệu về rừng", 6, "ck1"],
-    ["Trồng, chăm sóc và bảo vệ rừng", 8, "ck1"]
+    ["Trồng, chăm sóc và bảo vệ rừng", 8, "ck1"], ["Giới thiệu về chăn nuôi", 18, "gk2"], ["Nuôi dưỡng và chăm sóc vật nuôi", 16, "gk2"],
+    ["Phòng và trị bệnh cho vật nuôi", 16, "gk2"]
   ],
   "7-gdcd.js": [
     ["Tự hào về truyền thống quê hương", 6, "ck1"], ["Quan tâm, cảm thông và chia sẻ", 6, "ck1"], ["Học tập tự giác, tích cực", 8, "ck1"],
@@ -2881,7 +2901,8 @@ window.ONTAP_SEED_TOPICS = {
   "7-tin.js": [
     ["Thiết bị vào – ra", 4, "ck1"], ["Phần mềm máy tính", 4, "ck1"], ["Quản lí dữ liệu trong máy tính", 6, "ck1"],
     ["Mạng xã hội và kênh trao đổi thông tin", 4, "ck1"], ["Ứng xử trên mạng", 6, "ck1"], ["Làm quen với phần mềm bảng tính", 8, "ck1"],
-    ["Tính toán tự động trên bảng tính", 8, "ck1"], ["Công cụ hỗ trợ tính toán", 10, "ck1"]
+    ["Tính toán tự động trên bảng tính", 8, "ck1"], ["Công cụ hỗ trợ tính toán", 10, "ck1"], ["Trình bày bảng tính", 14, "gk2"],
+    ["Hoàn thiện bảng tính", 12, "gk2"], ["Tạo bài trình chiếu", 12, "gk2"], ["Định dạng đối tượng trên trang chiếu", 12, "gk2"]
   ],
   "7-toan.js": [
     ["Tập hợp các số hữu tỉ", 8, "ck1"], ["Cộng, trừ, nhân, chia số hữu tỉ", 8, "ck1"],
