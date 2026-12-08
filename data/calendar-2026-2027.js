@@ -189,7 +189,7 @@
   { id: "gk2-l7", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [7],
     start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THCS,
     scope: "Toán: Bài 20–28, Bài 31–34 (trường học hết Chương VII, VIII rồi mới học Chương IX thì xem đề cương của trường). Ngữ văn: Bài 6–7. Tiếng Anh: Units 7–9. KHTN: Bài 18–32 (trường dạy song song ba phân môn thì xem đề cương của trường). Lịch sử và Địa lí: Lịch sử Bài 11–15, Địa lí Bài 13–17. GDCD: Bài 7–9. Tin học: Bài 9–12. Công nghệ: Bài 9–12.",
-    modules: [], banks: ["toan7-gk2-de1", "toan7-gk2-de2", "toan7-gk2-ngau-nhien"] },
+    modules: [], banks: ["toan7-gk2-de1", "toan7-gk2-de2", "toan7-gk2-ngau-nhien", "van7-gk2-de1", "van7-gk2-de2", "van7-gk2-ngau-nhien"] },
   { id: "gk2-l8", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [8],
     start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THCS, scope: "Nửa đầu học kì II.", modules: [], banks: [] },
   { id: "gk2-l10", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [10],
