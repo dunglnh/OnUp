@@ -6777,7 +6777,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await home(); await p.click("#todayResume"); await p.waitForSelector("#qzProg"); await p.waitForTimeout(150);
     r.cont = { prog: await txt("#qzProg"), timer: await txt("#qzTimer"), hash: await p.evaluate(() => location.hash) };
     await p.click("#qzProg"); await p.waitForSelector("#qzGrid:not([hidden])");
-    r.cont.cells = await p.$$eval("#qzGrid .qz-cell.st-ans", (l) => l.length);
+    r.cont.cells = await p.$$eval("#qzGrid button.qz-cell.st-ans", (l) => l.length); // ô câu (không đếm ô mẫu i.qz-cell của chú thích)
     await check("làm tiếp, bảng số câu"); await snap("lam-tiep");
     await p.click("#qzProg");
     await p.click("#qzSubmit"); await p.waitForSelector("#qzYes"); await p.click("#qzYes"); await p.waitForSelector("#qzScore");

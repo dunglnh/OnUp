@@ -288,8 +288,10 @@ button.item{width:100%;text-align:left;background:transparent;border-left:0;bord
 .grp-prog .bar,.bdg .bar{height:6px}
 .btn.done{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600;padding:7px 10px;gap:4px}
 .done-ic{color:var(--ok);font-weight:700}
-/* đề đang làm dở (Phiên UX16, X52; khung U4): "◐" trước chữ trên nút đề, cùng màu chữ của nút (nút vàng: sun-ink) */
-.part-ic{font-weight:700}
+/* đề đang làm dở (Phiên UX16, X52; khung U4): dấu "◐" trước chữ trên nút đề, cùng màu chữ của nút (nút vàng: sun-ink). Font của app không có
+   kí tự này (font dự phòng của máy vẽ rất nhỏ), nên vẽ bằng CSS: vòng tròn tô nửa trái; kí tự "◐" vẫn trong span (aria-hidden), đẩy ra ngoài
+   khung bằng text-indent */
+.part-ic{display:inline-block;flex:none;box-sizing:border-box;width:.8em;height:.8em;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);overflow:hidden;white-space:nowrap;text-indent:2em}
 /* tab Bài ôn, bên "Ôn theo chủ đề" (Phiên UX23a; js/app.js, topicGroups): mỗi môn một details.tsub (summary cao ≥ 52px, chữ V xoay như
    .grp>summary), mỗi chủ đề một a.item.trow (cả dòng là link, lề trái 28px, cao ≥ 56px; ô bên phải 44px: ✓, "›" hay nút vàng nhỏ "Ôn");
    dòng .t-note cuối nhóm cho môn không có chủ đề ("Toán chỉ có ở Làm đề như thi.") */

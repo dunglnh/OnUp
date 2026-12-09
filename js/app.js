@@ -1332,8 +1332,9 @@
       } else {
         const b = Store.bank(id);
         if (!b || +b.grade !== g) continue;
-        const ev = evOf((e) => examItems(e, g).bks.some((y) => y.id === id));
-        it = { href: "#/quiz/" + id, title: shortName(b, ev ? examItems(ev, g).bks : Store.banks(g), !ev), minutes: resumeMin(x, b), ev };
+        // shortName tìm đề trong danh sách theo đối tượng (Store.banks dựng đối tượng mới mỗi lần gọi): lấy đề từ chính danh sách đó
+        const ev = evOf((e) => examItems(e, g).bks.some((y) => y.id === id)), bks = ev ? examItems(ev, g).bks : Store.banks(g);
+        it = { href: "#/quiz/" + id, title: shortName(bks.find((y) => y.id === id) || b, bks, !ev), minutes: resumeMin(x, b), ev };
       }
       return Object.assign(it, { kind: "resume", id, go: it.href + "?cach=tiep", k, n, tip: "đang làm dở",
         why: `Bạn đang làm dở: ${k}/${n} câu${it.minutes ? `, còn ${it.minutes} phút` : ""}.` });
