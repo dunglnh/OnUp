@@ -228,7 +228,8 @@
      - link và nút trong app (go(), thẻ <a href="#…">, kể cả chữ OnUp và nút tài khoản trên thanh đầu): hỏi trước khi đổi hash;
      - nút Back/Forward, gõ địa chỉ: hashchange không hủy được, nên thêm lại địa chỉ cũ vào lịch sử (không vẽ lại màn hình)
        rồi hỏi; đồng ý thì lùi về đúng địa chỉ đích;
-     - tải lại, đóng tab: hộp hỏi của trình duyệt (beforeunload).
+     - tải lại, đóng tab: hộp hỏi của trình duyệt (beforeunload). Đề ngân hàng không nộp bài ở đây: lượt đã có câu trả lời còn trên máy
+       để làm tiếp (Quiz.run lưu khi trang ẩn, pagehide; Phiên UX16, Resume).
      guard = {busy(): còn bài làm dở?, ask, note, yes, no: chữ trên hộp, leave(): việc làm trước khi rời (nộp bài)}.
               Chữ đổi theo bài đang làm thì thêm text() trả về {ask, note, yes, no}, đọc lúc mở hộp.
               route() bỏ chốt; màn hình nào cần thì đặt lại. */
@@ -268,6 +269,10 @@
      trung bình, số bài, độ sẵn sàng: các màn hình lọc bằng graded() rồi mới tính; báo cáo tuần ghi riêng. */
   const isSelf = (r) => r.mode === "self";
   const graded = (list) => list.filter((r) => !isSelf(r));
+  /* Kết quả mode "part": lượt ôn luyện dừng giữa chừng (js/quiz.js; Ôn chủ đề từ Phiên UX23a, mọi đề từ Phiên UX16, X52). Vẫn tính vào số
+     bài, chuỗi ngày, điểm; không tính là đã làm bài đó: dấu ✓, tiến độ kì (doneMap, progressOf; chủ đề: topicState), huy hiệu "Hết bài
+     ôn", bài chính của Hôm nay (ux22Pick, nearPick), "Bài ôn chưa làm" của báo cáo tuần, thẻ "Hôm nay đã ôn" (renderToday). */
+  const isPart = (r) => r.mode === "part";
   /* Đề tính điểm (Phiên K5): đề có pts trong danh mục (đề thi thử, thang 10) chấm theo điểm từng câu, từng phần (Quiz.grade);
      kết quả lưu r = điểm phần chấm tự động, t = pts. Chỗ ghi số câu đúng thì ghi “điểm”.
      Đề có cả câu chấm tự động và câu tự luận (Phiên 9u, L47; Ngữ văn thi thử) ghi thêm auto trong danh mục: điểm tối đa của phần app chấm
@@ -313,11 +318,12 @@
     return Array.from({ length: 7 }, (_, i) => { const d = addDays(mon, i), k = isoDay(d); return { name: WD[d.getDay()], on: done.has(k), today: k === isoDay(t), future: d > t }; });
   }
   /* Bài đã làm của một học sinh (Phiên UX9, X38). Khóa "m:<mã bài ôn dạng trang>" hay "b:<mã đề>" (itemKey của bài, resKey của kết quả);
-     n[khóa]: số kết quả, mọi lần, cả kết quả tự chấm (đề toàn tự luận chỉ có kết quả tự chấm); last[khóa]: kết quả chấm tự động gần nhất. */
+     n[khóa]: số kết quả, mọi lần, cả kết quả tự chấm (đề toàn tự luận chỉ có kết quả tự chấm); last[khóa]: kết quả chấm tự động gần nhất.
+     Lượt dừng giữa chừng (isPart, Phiên UX16) không tính. */
   const itemKey = (x) => (x.path ? "m:" : "b:") + x.id, resKey = (r) => (r.source === "module" ? "m:" : "b:") + r.refId;
   function doneMap(results) {
     const n = {}, last = {};
-    (results || []).forEach((r) => { const k = resKey(r); n[k] = (n[k] || 0) + 1; if (!isSelf(r) && (!last[k] || new Date(r.at) > new Date(last[k].at))) last[k] = r; });
+    (results || []).forEach((r) => { if (isPart(r)) return; const k = resKey(r); n[k] = (n[k] || 0) + 1; if (!isSelf(r) && (!last[k] || new Date(r.at) > new Date(last[k].at))) last[k] = r; });
     return { n, last };
   }
   /* Tiến độ của một kì thi với một học sinh (X38): { done, total, p }. total: bài ôn dạng trang và đề cố định của kì cho khối của con
@@ -918,6 +924,7 @@
      ✓ dù đã làm); bài đã làm (doneMap) là nút viền có dấu ✓ (btn sm done, span.done-ic; aria-label thêm ", đã làm, lần gần nhất đúng 76%");
      bài chưa làm, Đề trộn là btn sm (nền acc-soft). Không đặt lớp .ck (lớp của dòng ô đánh dấu). */
   const CK = `<span class="done-ic" aria-hidden="true">✓</span>`;
+  const PART_IC = `<span class="part-ic" aria-hidden="true">◐</span>`; // đề đang làm dở (Phiên UX16, X52): thay ✓, cả trên nút vàng
   const pickCls = (x, done, pick) => ["btn", pick === x.id ? "main" : done ? "done" : "", "sm"].filter(Boolean).join(" ");
   const pickTail = (dn, x, done, pick) => { const l = dn.last[itemKey(x)];
     return (done ? ", đã làm" + (l && l.t ? `, lần gần nhất đúng ${pct(...rtOf(l))}%` : "") : "") + (pick === x.id ? ", nên làm trước" : ""); };
@@ -931,8 +938,10 @@
      theo bankLabels (full: luôn ghi kèm tên kì, "Giữa kì I · Đề 1"); aria-label là tên hiển thị đầy đủ. Dòng môn (Phiên UX23a): "Mỗi đề 25
      câu, 40 phút", đã làm "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút" (các đề khác số câu, số phút: "3 đề", "Đã làm 1/3 đề"); đề thi thử
      "Mỗi đề 120 phút", "Đã làm 2/10 đề · mỗi đề 120 phút" (UX22). exam (bên "Làm đề như thi"): học sinh chạm đề có số phút, không phải đề
-     thi thử là vào thẳng lượt làm như thi (#/quiz/<mã>?cach=thi, UX22); đề thi thử, đề không có số phút, bố mẹ xem thử: tới màn mở đề. */
-  function bankRows(bks, canPlay, full, dn, pick, exam) {
+     thi thử là vào thẳng lượt làm như thi (#/quiz/<mã>?cach=thi, UX22); đề thi thử, đề không có số phút, bố mẹ xem thử: tới màn mở đề.
+     live: lượt dở của con (todayPick, Phiên UX16): nút đề có lượt dở có span.part-ic "◐" thay ✓, aria-label thêm ", đang làm dở 6 trên 25
+     câu"; ?cach=thi không bắt đầu lượt mới mà ra màn mở đề có #qResume (quizScreen). */
+  function bankRows(bks, canPlay, full, dn, pick, exam, live) {
     const subs = new Map();
     bks.forEach((b) => { const k = subjOf(b); subs.set(k, (subs.get(k) || []).concat(b)); });
     return [...subs].map(([sub, list]) => {
@@ -945,7 +954,8 @@
       return `<div class="item subj"><span class="grow"><b>${esc(sub)}</b><span class="small muted">${info}</span></span>
           <span class="des">${bankLabels(list, full).map((lb, i) => { const b = list[i], done = !b.pool && dn.n[itemKey(b)], nm = bankName(b);
             const href = "#/quiz/" + esc(b.id) + (exam && canPlay && b.minutes && !scoredBank(b) ? "?cach=thi" : "");
-            return `<a class="${pickCls(b, done, pick)}${b.pool ? " rnd" : ""}" href="${href}" aria-label="${canPlay ? "" : "Xem thử "}${esc(nm.includes(lb) ? nm : lb + " · " + nm)}${pickTail(dn, b, done, pick)}">${done && pick !== b.id ? CK : ""}${nb(esc(lb))}</a>`; }).join("")}</span></div>`;
+            const lv = live && live[b.id], ic = lv ? PART_IC : done && pick !== b.id ? CK : "", lvTxt = lv ? `, đang làm dở ${lv.k} trên ${lv.n} câu` : "";
+            return `<a class="${pickCls(b, done, pick)}${b.pool ? " rnd" : ""}" href="${href}" aria-label="${canPlay ? "" : "Xem thử "}${esc(nm.includes(lb) ? nm : lb + " · " + nm)}${lvTxt}${pickTail(dn, b, done, pick)}">${ic}${nb(esc(lb))}</a>`; }).join("")}</span></div>`;
     }).join("");
   }
 
@@ -1027,20 +1037,21 @@
   })();
   /* Dòng chủ đề (a.item.trow, cả dòng là link, lề trái 28px, cao ≥ 56px): tên đậm; dòng nhỏ "Đã ôn · đúng 9/10" (theo full, kể cả khi có
      lượt dừng mới hơn), chỉ có lượt dừng: "10 câu · lần trước dừng ở câu 4" (số câu đã làm, part.t), chưa ôn: "10 câu" (chủ đề ít câu ghi
-     số thật: "5 câu"); bên phải (ô 44px): ✓ khi đã ôn, "›" khi chưa; chủ đề gợi ý (pickRef, UX23b) là nút vàng nhỏ "Ôn". Học sinh: tới
-     href?cach=on-luyen (vào thẳng câu 1, renderTopic); bố mẹ: tới href (màn mở đề, xem thử). */
-  function trowHTML(y, st, canPlay, pickRef) {
+     số thật: "5 câu"); có lượt dở (lv: { k, n } của todayPick, Phiên UX16): "Đang làm dở 3/10 câu"; bên phải (ô 44px): ✓ khi đã ôn, "›" khi
+     chưa; chủ đề gợi ý (pickRef, UX23b) là nút vàng nhỏ "Ôn". Học sinh: tới href?cach=on-luyen (vào thẳng câu 1, renderTopic; có lượt dở thì
+     ra màn mở đề có #qResume); bố mẹ: tới href (màn mở đề, xem thử). */
+  function trowHTML(y, st, canPlay, pickRef, lv) {
     const f = st.full, p = st.part, hint = !!pickRef && pickRef === y.ref;
-    const line = f ? `Đã ôn · đúng ${nf(f.r)}/${nf(f.t)}` : p ? `${y.n} câu · lần trước dừng ở câu ${p.t}` : `${y.n} câu`;
-    const aria = [y.t, f ? `đã ôn, đúng ${nf(f.r)}/${nf(f.t)}` : p ? `${y.n} câu, lần trước dừng ở câu ${p.t}` : `${y.n} câu`, hint ? "nên ôn trước" : ""].filter(Boolean).join(", ");
+    const line = lv ? `Đang làm dở ${lv.k}/${lv.n} câu` : f ? `Đã ôn · đúng ${nf(f.r)}/${nf(f.t)}` : p ? `${y.n} câu · lần trước dừng ở câu ${p.t}` : `${y.n} câu`;
+    const aria = [y.t, lv ? `đang làm dở ${lv.k} trên ${lv.n} câu` : f ? `đã ôn, đúng ${nf(f.r)}/${nf(f.t)}` : p ? `${y.n} câu, lần trước dừng ở câu ${p.t}` : `${y.n} câu`, hint ? "nên ôn trước" : ""].filter(Boolean).join(", ");
     const end = hint ? `<span class="btn main sm" aria-hidden="true">Ôn</span>` : f ? `<span class="done-ic" aria-hidden="true">✓</span>` : `<span class="chev" aria-hidden="true">›</span>`;
     return `<a class="item trow" href="${esc(y.href + (canPlay ? "?cach=on-luyen" : ""))}" aria-label="${esc(aria)}"><span class="grow"><b>${esc(y.t)}</b><span class="small muted">${nb(esc(line))}</span></span><span class="t-end">${end}</span></a>`;
   }
   /* Một môn ở bên chủ đề (details.tsub): summary có tên môn đậm và "13 chủ đề" hoặc "Đã ôn 1/13 chủ đề" (cao ≥ 52px, chữ V xoay như
      .grp>summary); chỉ môn có chủ đề gợi ý (UX23b) mở sẵn. */
-  function tsubHTML(x, res, canPlay, pickRef) {
+  function tsubHTML(x, res, canPlay, pickRef, live) {
     const st = x.list.map((y) => topicState(res, y.ref)), done = st.filter((z) => z.full).length, open = !!pickRef && x.list.some((y) => y.ref === pickRef);
-    return `<details class="tsub"${open ? " open" : ""}><summary><span class="grow"><b>${esc(x.subject)}</b><span class="small muted">${done ? `Đã ôn ${done}/${x.list.length} chủ đề` : `${x.list.length} chủ đề`}</span></span></summary>${x.list.map((y, i) => trowHTML(y, st[i], canPlay, pickRef)).join("")}</details>`;
+    return `<details class="tsub"${open ? " open" : ""}><summary><span class="grow"><b>${esc(x.subject)}</b><span class="small muted">${done ? `Đã ôn ${done}/${x.list.length} chủ đề` : `${x.list.length} chủ đề`}</span></span></summary>${x.list.map((y, i) => trowHTML(y, st[i], canPlay, pickRef, live && live[y.ref])).join("")}</details>`;
   }
   // môn của một nhóm không có chủ đề nào (Toán 9 thi vào 10, môn chỉ có đề tự soạn): "Toán chỉ có ở Làm đề như thi."
   const noTopicNote = (tp) => { const l = tp.filter((x) => !x.list.length).map((x) => x.subject); return l.length ? `<p class="small muted t-note">${esc(l.join(", "))} chỉ có ở Làm đề như thi.</p>` : ""; };
@@ -1080,17 +1091,19 @@
     return all.map((g, i) => {
       const nT = topicRefs(g.tp).length, pick = pickMod(g);
       const head = [g.e ? esc(range(g.e)) : "", g.mods.length ? `${g.mods.length} bài ôn` : "", nT ? `${nT} chủ đề` : ""].filter(Boolean).join(" · ");
-      const body = `<div class="list">${g.mods.map((m) => modRow(m, canPlay, dn, pick)).join("")}${g.tp.filter((x) => x.list.length).map((x) => tsubHTML(x, res, canPlay, pickRef(g))).join("")}${g.ioe.map((m) => modRow(m, canPlay, dn, pick, true)).join("")}${g.e ? noTopicNote(g.tp) : ""}</div>`;
+      const body = `<div class="list">${g.mods.map((m) => modRow(m, canPlay, dn, pick)).join("")}${g.tp.filter((x) => x.list.length).map((x) => tsubHTML(x, res, canPlay, pickRef(g), pk && pk.live)).join("")}${g.ioe.map((m) => modRow(m, canPlay, dn, pick, true)).join("")}${g.e ? noTopicNote(g.tp) : ""}</div>`;
       return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Chủ đề khác", head, g.e && res && nT ? progBox(topicProgress(g.e, grade, res, g.tp)) : "", body);
     }).join("");
   }
   /* Bên "Làm đề như thi": mỗi kì có đề một nhóm (không có bài ôn dạng trang, IOE), dòng tóm tắt "28/12 – 8/1/2027 · 13 đề" (kì chỉ có đề thi
      thử: "16 đề thi thử") rồi tiến độ "Đã làm 1/13 đề · đúng 80%" (progressOf chỉ đếm đề cố định); dòng môn, nút như bankRows (exam).
      Nhóm "Đề khác": đề của kì đã qua, đề chưa gắn kì (nút ghi kèm tên kì, "Giữa kì I · Đề 1"). Nút vàng: bài chính của Hôm nay khi bài đó
-     là đề (gần thi: đề trộn làm như thi, Phiên UX23b; đề thi thử); không có kì nào có bài ôn thì ở nhóm "Đề khác". */
+     là đề (gần thi: đề trộn làm như thi, Phiên UX23b; đề thi thử; lượt dở của một đề, Phiên UX16: ở nhóm kì của nó, main.ev); không có kì
+     nào có bài ôn thì ở nhóm "Đề khác". Nút đề có lượt dở có "◐" (pk.live, bankRows). */
   function examGroups(grade, canPlay, res, pk, evs) {
     const dn = doneMap(res);
-    const pickIn = (g) => (pk && pk.main && (pk.main.kind === "bank" || pk.main.kind === "mock") && (pk.ev ? g.e && g.e.id === pk.ev.id : !g.e) ? pk.main.id : null);
+    const m = pk && pk.main, isBank = m && (m.kind === "bank" || m.kind === "mock" || (m.kind === "resume" && !m.ref)), ev = m && m.kind === "resume" ? m.ev : pk && pk.ev;
+    const pickIn = (g) => (isBank && (ev ? g.e && g.e.id === ev.id : !g.e) ? m.id : null), live = pk && pk.live;
     const groups = evs.filter((g) => g.bks.length), seen = new Set(groups.flatMap((g) => g.bks.map((b) => itemKey(b))));
     const rest = examItems(null, grade, { mods: [], bks: Store.banks(grade).filter((b) => !seen.has(itemKey(b))) });
     const all = groups.filter((g) => !optGrp(g)).concat(rest.bks.length ? [rest] : [], groups.filter(optGrp));
@@ -1098,7 +1111,7 @@
     return all.map((g, i) => {
       const head = (g.e ? esc(range(g.e)) + " · " : "") + deTxt(g.bks);
       return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Đề khác", head, g.e && res ? progBox(progressOf(g.e, { grade }, res, true)) : "",
-        `<div class="list">${bankRows(g.bks, canPlay, !g.e, dn, pickIn(g), true)}</div>`);
+        `<div class="list">${bankRows(g.bks, canPlay, !g.e, dn, pickIn(g), true, live)}</div>`);
     }).join("");
   }
 
@@ -1194,8 +1207,10 @@
      - why: "<kì thi> còn N ngày." (đang diễn ra: "<kì thi> đang diễn ra.") rồi một lí do (topicItem, nearPick, ux22Pick);
      - tip: ghi chú của dòng "Làm thêm: <title> (<tip>)." ở thẻ "Hôm nay đã ôn" (X40);
      - href: địa chỉ không có ?cach (màn mở đề; nút "Làm bài đầu tiên" của tab Kết quả); chủ đề: topicHref (ref: topicRef, n: số câu của lượt).
-     results: mọi kết quả của con (bài có kết quả tự chấm cũng là bài đã làm, như progressOf). Tab Bài ôn tô vàng đúng các bài này (topicGroups:
-     pk.topic; examGroups: main là đề; X64). */
+     results: mọi kết quả của con (bài có kết quả tự chấm cũng là bài đã làm, như progressOf; lượt dừng giữa chừng thì không, isPart). Tab Bài
+     ôn tô vàng đúng các bài này (topicGroups: pk.topic; examGroups: main là đề; X64).
+     Lượt dở (Phiên UX16, X52): có lượt dở còn hạn (Resume) thì main là lượt lưu gần nhất (resumePick, kind "resume"), trước mọi bài khác;
+     lượt của một chủ đề thì topic là chủ đề đó và ev là kì của nó. live: { <mã đề>: { k, n } } mọi lượt dở của con (◐ ở tab Bài ôn). */
   /* kì thi gần nhất (chưa qua) có bài ôn của khối: bài chính của Hôm nay, mục tiêu "Hết bài ôn" của huy hiệu (X39), nhóm mở sẵn ở tab Bài
      ôn. Không tính kì IOE và bài ôn IOE của kì thường (practiceFor; IOE là phần tự chọn, Phiên 9aa, L54). */
   const practiceEvent = (s) => Store.events(s.grade).filter((e) => e.kind !== "moc" && e.kind !== "ioe" && status(e) !== "past").find((e) => { const p = practiceFor(e, s.grade); return p.mods.length + p.bks.length; }) || null;
@@ -1257,7 +1272,7 @@
     it.bks.filter((b) => +b.minutes > 0 && !scoredBank(b)).forEach((b) => { const k = subjOf(b); subs.set(k, (subs.get(k) || []).concat(b)); });
     const latest = (f) => results.filter(f).sort((a, b) => at(b) - at(a))[0] || null;
     const rows = [...subs.values()].map((list) => {
-      const ids = new Set(list.map((b) => b.id)), fixed = list.filter((b) => !b.pool), last = (b) => latest((r) => r.refId === b.id);
+      const ids = new Set(list.map((b) => b.id)), fixed = list.filter((b) => !b.pool), last = (b) => latest((r) => r.refId === b.id && !isPart(r));
       const test = list.find((b) => b.pool) || fixed.find((b) => !last(b)) || fixed.slice().sort((a, b) => at(last(a)) - at(last(b)))[0];
       return { test, exam: latest((r) => r.mode === "exam" && ids.has(r.refId)) };
     });
@@ -1272,7 +1287,7 @@
      của bài trong data/modules.js), "Lần trước bạn đúng 64%, làm lại để lên điểm.", "Mỗi lần một bộ 25 câu khác, câu bạn hay sai được hỏi lại.",
      "Bạn đã làm tốt cả kì này, làm lại một bài để nhớ lâu hơn.". kind: "bank" (thẻ có Ôn luyện, Làm như thi), "mock", "mod". */
   function ux22Pick(it, results, evTxt, full) {
-    const did = (x) => results.filter((r) => r.refId === x.id);
+    const did = (x) => results.filter((r) => r.refId === x.id && !isPart(r)); // lượt dừng giữa chừng: coi như chưa làm (Phiên UX16)
     const pctOf = (x) => { const [r, t] = sumRT(graded(did(x))); return t ? pct(r, t) : null; };
     const fixed = it.bks.filter((b) => !b.pool), pools = it.bks.filter((b) => b.pool), list = it.mods.concat(fixed); // không lấy it.ioe (L54)
     const item = (x, why, tip) => ({ id: x.id, href: (x.path ? "#/play/" : "#/quiz/") + x.id, title: shortName(x, it.bks, full), why: evTxt + why, tip: tip || "",
@@ -1286,11 +1301,44 @@
     return item(list[0], "Bạn đã làm tốt cả kì này, làm lại một bài để nhớ lâu hơn.");
   }
   function todayPick(s, results) {
-    const ev = practiceEvent(s), it = examItems(ev, s.grade), evTxt = evNote(ev);
+    const ev = practiceEvent(s), it = examItems(ev, s.grade), evTxt = evNote(ev), list = Resume.list(s.id);
+    const live = Object.fromEntries(list.map(([id, x]) => [id, { k: resumeDone(x), n: x.keys.length }]));
+    const r = resumePick(s, list);
     const q = topicQueue(s, results, topicsOf(ev, s.grade, it)), topic = q.length ? topicItem(q[0], evTxt) : null;
-    if (!topic) return { ev, main: ux22Pick(it, results, evTxt, !ev), topic: null };
+    if (r) return r.topic ? { ev: r.ev, main: r, topic: r.topic, live } : { ev, main: r, topic, live };
+    if (!topic) return { ev, main: ux22Pick(it, results, evTxt, !ev), topic: null, live };
     const main = isNear(ev) ? (mockOnly(it) ? ux22Pick(it, results, evTxt, false) : nearPick(ev, it, results, evTxt)) : null;
-    return { ev, main: main || topic, topic };
+    return { ev, main: main || topic, topic, live };
+  }
+  /* Lượt dở thành bài chính của Hôm nay (Phiên UX16, X52; khung U3): lượt lưu gần nhất (list: Resume.list) của một đề của khối con (đề có
+     sẵn, đề tự soạn, đề trộn) hay một chủ đề trong danh mục (SEED_TOPICS); lượt của đề, chủ đề không còn thì bỏ qua. { kind: "resume", id,
+     ref?, href, go, title, k, n, minutes, why, tip, ev, topic? }: title là tên ngắn ("Toán · Đề 3", "Tiếng Việt · Danh từ"); k/n: số câu đã
+     làm trên số câu của lượt; minutes: số phút còn lại khi làm như thi (0: ôn luyện); go: vào thẳng câu đang mở (?cach=tiep); why: "Bạn đang
+     làm dở: 6/25 câu, còn 38 phút." (ôn luyện: "… 3/10 câu."); ev: kì của nhóm có nút vàng ở tab Bài ôn (kì thường chưa qua đầu tiên có đề,
+     chủ đề đó; không có thì nhóm "Đề khác", "Chủ đề khác"); lượt của chủ đề có thêm ref và topic (dòng chủ đề tô vàng, như topicItem). */
+  function resumePick(s, list) {
+    const g = +s.grade, evs = Store.events(g).filter((e) => e.kind !== "moc" && status(e) !== "past");
+    const evOf = (has) => evs.find((e) => e.kind !== "ioe" && has(e)) || evs.find(has) || null;
+    for (const [id, x] of list) {
+      const k = resumeDone(x), n = x.keys.length, m = /^chu-de:(\d+):([a-z]+):/.exec(id);
+      let it = null;
+      if (m) {
+        const code = m[2], f = +m[1] === g ? Store.banks(g).find((b) => b.seed && b.file && fileCode(b.file) === code) : null;
+        const row = f && (SEED_TOPICS[f.file] || []).find((y) => topicRef(g, code, y[0]) === id);
+        if (!row) continue;
+        const href = topicHref(g, code, row[0]), title = f.subject + " · " + row[0];
+        it = { ref: id, href, title, minutes: 0, ev: evOf((e) => topicsOf(e, g).some((z) => z.list.some((y) => y.ref === id))),
+          topic: { kind: "topic", id, ref: id, href, title, subject: f.subject, t: row[0], n: Math.min(Quiz.TOPIC_N, row[1]), minutes: 0, why: "", tip: "" } };
+      } else {
+        const b = Store.bank(id);
+        if (!b || +b.grade !== g) continue;
+        const ev = evOf((e) => examItems(e, g).bks.some((y) => y.id === id));
+        it = { href: "#/quiz/" + id, title: shortName(b, ev ? examItems(ev, g).bks : Store.banks(g), !ev), minutes: resumeMin(x, b), ev };
+      }
+      return Object.assign(it, { kind: "resume", id, go: it.href + "?cach=tiep", k, n, tip: "đang làm dở",
+        why: `Bạn đang làm dở: ${k}/${n} câu${it.minutes ? `, còn ${it.minutes} phút` : ""}.` });
+    }
+    return null;
   }
   /* Huy hiệu (phần thưởng nhẹ, không có bảng xếp hạng): chuỗi 3, 7, 14 ngày ôn (chuỗi dài nhất từ trước đến nay, tính từ kết quả
      đã lưu, nên không mất khi chuỗi đứt) và "Hết bài ôn" của một kì thi (Phiên UX22, X65; trước đó "Hết đề"; mã exam:<mã kì thi> giữ
@@ -1371,18 +1419,25 @@
        giờ); bài ôn dạng trang (kì không có chủ đề): "Vào ôn" (#todayGo);
      - kì không có chủ đề (như UX22): nút chính "Ôn luyện" (#todayPractice), nút phụ "Làm như thi · N phút" (#todayExam; đề không có số phút
        thì không có). Nhóm "Chọn cách làm".
-     Hôm nay con đã có kết quả (từ 0:00, cả kết quả tự chấm; Phiên UX9, X40) thì thẻ là "Bạn đã ôn rồi. Giỏi lắm!" (#today.done: nền
-     ok-soft, hải cẩu tung bóng 64px): số bài, số phút (như báo cáo tuần, MAX_SECS), số câu đúng hôm nay; "Làm thêm: <tên ngắn> (<ghi chú>)."
+     - lượt dở (Phiên UX16, X52; khung U3): nút chính a.btn.main.go#todayResume (biểu tượng play) "Làm tiếp", dòng nhỏ "còn 38 phút" (làm như
+       thi) hay "còn 7 câu" (ôn luyện), tới #/quiz/<mã>?cach=tiep (chủ đề: #/chu-de/…?cach=tiep); link thứ ba #todayOther như chủ đề. Nhóm
+       "Làm tiếp". Thẻ lượt dở đứng trước cả thẻ đã ôn.
+     Hôm nay con đã có kết quả không phải lượt dừng giữa chừng hay điểm tự chấm (từ 0:00; Phiên UX9, X40; UX16, X52) thì thẻ là "Hôm nay bạn
+     đã ôn xong." (#today.done: nền ok-soft, hình đại diện của chính con 64px, avatar(s, true); X61): số bài, số phút (như báo cáo tuần,
+     MAX_SECS), số câu đúng hôm nay (mọi kết quả hôm nay, cả lượt dừng giữa chừng); "Làm thêm: <tên ngắn> (<ghi chú>)."
      (gần thi: "Làm thêm: Toán · Đề trộn (gần thi)."); nút chính trên thành nút phụ (nút viền nền surface), nút phụ thành link (gần thi:
      a.linkbtn#todayTopic "Ôn chủ đề: Toán · Làm tròn số →"; như UX22: "Làm như thi · N phút →"); #todayOther vẫn là link; #todayGo là nút
      viền. Khối chưa có đề thì thẻ đầu là trang rỗng (noBanksBox). */
   const P_BOOK = '<path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>', P_CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+  const P_PLAY = '<path d="M7 5v14l11-7z"/>'; // "Làm tiếp" lượt dở (Phiên UX16): thẻ #qResume, nút #todayResume
   function goModes(pk, done) {
     const m = pk.main, tp = pk.topic;
     if (m.kind === "mod" || m.kind === "mock") return `<a class="btn ${done ? "ghost" : "main lg"}" id="todayGo" href="${esc(m.href)}">${m.kind === "mock" ? "Mở đề thi thử" : "Vào ôn"}</a>`;
     const btn = (id, cls, href, ic, head, note) => `<a class="btn ${cls} go" id="${id}" href="${esc(href)}">${ICO(ic)}<span class="grow"><b>${head}</b> <small>${note}</small></span></a>`;
     const group = (label, html) => `<div class="go-modes" role="group" aria-label="${label}">${html}</div>`;
     const on = (x) => x.href + "?cach=on-luyen", href = (c) => `#/quiz/${m.id}?cach=${c}`, exam = nb(`Làm như thi · ${m.minutes} phút`);
+    if (m.kind === "resume") return group("Làm tiếp", btn("todayResume", "main", m.go, P_PLAY, "Làm tiếp", m.minutes ? `còn ${m.minutes} phút` : `còn ${m.n - m.k} câu`)
+      + `<a class="linkbtn" id="todayOther" href="#/practice?cach=chu-de">Chọn chủ đề khác →</a>`);
     if (m.kind === "topic") return group("Bắt đầu ôn", btn("todayTopic", done ? "ghost" : "main", on(m), P_BOOK, `Ôn ${m.n} câu`, "Xem đáp án sau mỗi câu")
       + `<a class="linkbtn" id="todayOther" href="#/practice?cach=chu-de">Chọn chủ đề khác →</a>`);
     if (m.near) return group("Bắt đầu ôn", btn("todayExam", done ? "ghost" : "main", href("thi"), P_CLOCK, exam, "Tính giờ, chấm điểm khi nộp bài")
@@ -1394,9 +1449,10 @@
     const all = Store.resultsFor(s.id), results = graded(all), t = today0(), pk = todayPick(s, all), main = pk.main;
     const todayAll = all.filter((r) => new Date(r.at) >= t), todayG = graded(todayAll), st = weekStats(todayG.length ? todayG : todayAll);
     const score = todayG.length && st.t ? (todayG.some(scoredRes) ? ` · đúng ${pct(st.r, st.t)}%` : ` · đúng ${nf(st.r)}/${nf(st.t)} câu`) : "";
+    const did = main && main.kind !== "resume" && todayAll.some((r) => !isSelf(r) && !isPart(r)); // lượt dở, lượt dừng giữa chừng: chưa ôn xong (UX16)
     const card = !main ? noBanksBox("today", s.grade)
-      : todayAll.length ? `<section class="hero today done" id="today">
-        <div class="done-head"><img src="icons/avatars/hai-cau-bong.svg" alt="" width="64" height="64"><div class="stack tight"><span class="label">Hôm nay</span><h1>Bạn đã ôn rồi. Giỏi lắm!</h1></div></div>
+      : did ? `<section class="hero today done" id="today">
+        <div class="done-head">${avatar(s, true)}<div class="stack tight"><span class="label">Hôm nay</span><h1>Hôm nay bạn đã ôn xong.</h1></div></div>
         <p id="todayDone">Hôm nay: ${st.n} bài${st.mins ? ` · ${st.mins} phút` : ""}${score}. Nghỉ một chút, hoặc làm thêm một bài nếu muốn.</p>
         <p class="small done-tip">${nb(`Làm thêm: ${esc(main.title)}${main.tip ? ` (${esc(main.tip)})` : ""}.`)}</p>
         ${goModes(pk, true)}</section>`
@@ -1474,7 +1530,7 @@
     const later = [];
     if (nx) {
       const it = examItems(nx, s.grade), items = it.mods.concat(it.bks); // thứ tự của Hôm nay, tab Bài ôn (Phiên UX15); không có bài ôn IOE (L54)
-      const did = (x) => all.some((r) => r.refId === x.id), done = items.filter(did);
+      const did = (x) => all.some((r) => r.refId === x.id && !isPart(r)), done = items.filter(did); // lượt dừng giữa chừng: chưa làm (UX16)
       const todo = items.filter((x) => !x.pool && !did(x)).map(bankName); // đề ngẫu nhiên không tính là bài chưa làm; tên hiển thị (UX22)
       const tq = topicQueue(s, all, topicsOf(nx, s.grade, it)).filter((z) => !z.st.full).map((z) => z.subject + " · " + z.y.t); // chủ đề chưa ôn (UX23b)
       let t = `${nx.title}: ${status(nx) === "now" ? "đang diễn ra" : "còn " + daysTo(nx) + " ngày"}.`;
@@ -2011,8 +2067,42 @@
       return { done: h[0] + fixed.length, wrong: h[1] + wrongIn(fixed, q.topic) + (wrongIn(byRef[b.id] || [], q.topic) ? 1 : 0) };
     };
   }
+  /* Lượt dở (Phiên UX16, X52): lượt đang làm của một đề (đề có sẵn, đề tự soạn, đề trộn, đề "Ôn chủ đề"; không có lượt "Ôn lại câu sai")
+     giữ trên máy này để làm tiếp sau khi bị ngắt (đóng app, tải lại trang, máy tắt), localStorage ontap_resume_v1:
+     { <mã học sinh>: { <mã đề>: { mode, keys, order, ans, idx, used, at } } } (state của Quiz.run, opts.onSave; mã đề "Ôn chủ đề" là topicRef).
+     Chỉ có trên máy đang làm, cả ở bản đám mây (không gửi lên máy chủ). Giữ RESUME_DAYS ngày kể từ lần lưu gần nhất (at): quá hạn thì bỏ khi
+     đọc; lượt có câu không còn trong đề (Quiz.canResume) thì bỏ khi mở đề (quizScreen). Lượt kết thúc (nộp bài, dừng, thoát khi chưa làm câu
+     nào) thì Quiz.run gọi onSave(null); bấm "Bắt đầu lại" (#qRestartYes) thì app bỏ. */
+  const RESUME_DAYS = 7;
+  const Resume = (() => {
+    const KEY = "ontap_resume_v1";
+    let mem = {};
+    const read = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : mem; } catch (e) { return mem; } };
+    const write = (o) => { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* chỉ giữ trong bộ nhớ */ } };
+    const live = (x) => !!x && typeof x === "object" && Array.isArray(x.keys) && x.keys.length > 0 && Array.isArray(x.ans) && Date.now() - Date.parse(x.at) <= RESUME_DAYS * DAY;
+    // các lượt còn hạn của một học sinh ({ <mã đề>: lượt }); lượt quá hạn, hỏng thì xóa luôn
+    const mine = (uid) => {
+      const o = read(), m = o[uid];
+      if (!m || typeof m !== "object") return {};
+      const old = Object.keys(m).filter((id) => !live(m[id]));
+      if (old.length) { old.forEach((id) => delete m[id]); if (!Object.keys(m).length) delete o[uid]; write(o); }
+      return o[uid] || {};
+    };
+    return {
+      get: (uid, id) => mine(uid)[id] || null,
+      // mọi lượt dở của một học sinh: [[mã đề, lượt]], lưu gần nhất trước
+      list: (uid) => Object.entries(mine(uid)).sort((a, b) => Date.parse(b[1].at) - Date.parse(a[1].at)),
+      set(uid, id, x) { const o = read(); o[uid] = Object.assign(o[uid] && typeof o[uid] === "object" ? o[uid] : {}, { [id]: x }); write(o); },
+      drop(uid, id) { const o = read(); if (o[uid] && o[uid][id]) { delete o[uid][id]; if (!Object.keys(o[uid]).length) delete o[uid]; write(o); } }
+    };
+  })();
+  // số câu đã làm của một lượt dở (câu đã trả lời, câu đã Kiểm tra; không tính câu bỏ qua) và số phút còn lại khi làm như thi (0: ôn luyện)
+  const resumeDone = (x) => x.ans.filter((a) => a && (a.done || (a.g != null && a.g !== ""))).length;
+  const resumeMin = (x, b) => (x.mode === "exam" && b && +b.minutes > 0 ? Math.max(1, Math.round((b.minutes * 60 - (+x.used || 0)) / 60)) : 0);
   /* cach (Phiên UX22, X62; #/quiz/<mã>?cach=on-luyen|thi, nút chọn cách làm ở thẻ Hôm nay): vẽ màn mở đề rồi bắt đầu ngay lượt theo cách
-     đó, như bấm thẻ cách làm (cach=thi mà đề không có số phút thì chỉ vẽ màn mở đề). Đề chưa tải câu hỏi: màn tải đề, tải xong thì bắt đầu. */
+     đó, như bấm thẻ cách làm (cach=thi mà đề không có số phút thì chỉ vẽ màn mở đề). Đề chưa tải câu hỏi: màn tải đề, tải xong thì bắt đầu.
+     Lượt dở (Phiên UX16): cach=tiep vào thẳng câu đang mở của lượt dở; đề đang có lượt dở thì cach=on-luyen, thi không bắt đầu lượt mới mà
+     chỉ vẽ màn mở đề có thẻ "Làm tiếp" (#qResume), để một chạm ở tab Bài ôn không làm mất lượt dở. */
   function renderQuiz(u, id, cach) {
     const b = Store.bank(id);
     if (!b) { renderMissing("Không tìm thấy đề", "Đề này không có trong app, hoặc đã được bỏ đi."); return; }
@@ -2031,6 +2121,10 @@
     // Đề Tiếng Anh (TA2): mọi chữ quanh đề bằng tiếng Anh, lấy từ bảng chữ của js/quiz.js (Quiz.lang, Quiz.TXT, Quiz.title);
     // dòng chỉ phụ huynh thấy ("Chế độ xem thử") giữ tiếng Việt. Tên đề trong kết quả (label) vẫn là tên trong danh mục.
     const lang = Quiz.lang(b), L = Quiz.TXT[lang], en = lang === "en";
+    // lượt dở của học sinh với đề này (Phiên UX16, X52): còn hạn (Resume) và mọi câu của lượt còn trong đề (đề trộn, "Ôn chủ đề": trong kho)
+    let R = u.role === "student" ? Resume.get(u.id, b.id) : null;
+    if (R && !Quiz.canResume(b, R)) { Resume.drop(u.id, b.id); R = null; }
+    const kR = R ? resumeDone(R) : 0, nR = R ? R.keys.length : 0, modeR = R && R.mode === "exam" && b.minutes ? "exam" : "practice";
     // hist đọc lại mỗi lần rút: "Làm đề khác" tính cả lượt vừa làm xong
     const hist = () => (b.topic != null ? topicHist(u, b) : b.pool && u.role === "student" ? poolHist(u, b) : null);
     let drawn = b.pool ? Quiz.draw(b, hist(), lang) : null;
@@ -2061,16 +2155,19 @@
         ${drawn && drawn.notes.length ? `<p class="small" id="qNotes">${L.appNotes(esc(drawn.notes.join("; ")))}</p>` : ""}</section>
       ${prevCard}
       <div class="label" id="qModes">${L.appChoose}</div>
-      <div class="modes" role="group" aria-labelledby="qModes">${modeCard("qPractice", P_BOOK, L.appPractice, L.appPracticeNote, true)}${b.minutes ? modeCard("qExam", P_CLOCK, nb(esc(L.appExam(b.minutes))), L.appExamNote) : ""}</div>
+      <div class="modes" role="group" aria-labelledby="qModes">${R ? modeCard("qResume", P_PLAY, nb(esc(L.appResume(resumeMin(R, b), nR - kR))), esc(L.appResumeNote(kR, nR)), true) : ""}${modeCard("qPractice", P_BOOK, L.appPractice, L.appPracticeNote, !R)}${b.minutes ? modeCard("qExam", P_CLOCK, nb(esc(L.appExam(b.minutes))), L.appExamNote) : ""}</div>
       ${noteMore ? `<details class="panel note-more" id="qNote"><summary><span class="grow"><b>${L.appNoteHead}</b><span class="small muted">${L.appNoteSub}</span></span></summary><p>${esc(note)}</p></details>` : ""}
       ${u.role !== "student" ? `<div class="notice" lang="vi">Chế độ xem thử: điểm không được lưu.</div>` : ""}</div>`;
     wireGo();
     // Báo câu sai (Phiên R1): ai cũng báo được, kể cả phụ huynh, quản trị đang xem thử. Câu của đề ngẫu nhiên ghi mã đề gốc (q.src)
     // để người làm đề tìm đúng file; mỗi người chỉ báo một câu một lần (link thành "Đã báo câu này").
     const bankOf = (q) => q.src || b.id;
-    const start = (mode) => {
-      const run = (quizRun = Quiz.run(view, drawn ? Object.assign({}, b, { questions: drawn.questions }) : b, {
-        mode, lang, onExit: () => go("#/home"),
+    /* resume: lượt dở làm tiếp (Phiên UX16): Quiz.run nhận cả đề (đề trộn, "Ôn chủ đề": cả kho) và tự lấy đúng các câu của lượt. onSave: giữ
+       lượt đang làm của học sinh trên máy này (Resume; xem thử thì không giữ). */
+    const start = (mode, resume) => {
+      const run = (quizRun = Quiz.run(view, !resume && drawn ? Object.assign({}, b, { questions: drawn.questions }) : b, {
+        mode, lang, onExit: () => go("#/home"), resume: resume || null,
+        onSave: u.role === "student" ? (state) => (state ? Resume.set(u.id, b.id, state) : Resume.drop(u.id, b.id)) : undefined,
         // Chế độ tập trung (UX5, X5): trong lúc làm một lượt (cả "Làm lại", "Ôn lại câu sai"), thanh trên chỉ còn chữ OnUp
         onStart: () => focusMode(true), onEnd: () => focusMode(false),
         name: u.role === "student" ? u.name : "", previous: u.role === "student" ? previous : undefined,
@@ -2084,10 +2181,9 @@
         onReport: (q, { reason, note }) => Store.addReport({ userId: u.id, bankId: bankOf(q), qKey: q.key, qText: Quiz.text(q), reason, note }),
         onFinish: (res) => {
           if (u.role !== "student") return;
-          // lượt "Ôn chủ đề" dừng giữa chừng (Phiên UX23a): ôn luyện mà làm chưa hết các câu của lượt thì lưu mode "part": vẫn tính điểm,
-          // số bài, chuỗi ngày như lượt ôn luyện, không tính là đã ôn chủ đề (topicState); dòng kết quả ghi "· dừng giữa chừng"
-          const part = b.topic != null && res.mode === "practice" && res.t < run.count();
-          Store.addResult(Object.assign({ userId: u.id, source: "bank", refId: b.id, subject: b.subject, label: b.title }, res, part ? { mode: "part" } : {}));
+          // lượt ôn luyện dừng giữa chừng (Ôn chủ đề: Phiên UX23a; mọi đề: Phiên UX16, X52): Quiz.run trả mode "part" khi lượt kết thúc trước
+          // câu cuối; vẫn tính điểm, số bài, chuỗi ngày, không tính là đã làm bài đó (isPart); dòng kết quả ghi "· dừng giữa chừng"
+          Store.addResult(Object.assign({ userId: u.id, source: "bank", refId: b.id, subject: b.subject, label: b.title }, res));
           // bản đám mây (UX6): dòng #qzSaved ở màn kết quả và thông báo ghi bài đã gửi cho bố mẹ chưa; bản lưu trên máy giữ "Đã lưu kết quả"
           // Quiz.run gọi onFinish ngay trước khi vẽ màn kết quả (lưu điểm tự chấm khi làm như thi: màn đó đã có): lấy chỗ trống của đúng màn
           // này ở microtask kế tiếp, xếp trước mọi lần whenSent gọi lại. Gửi xong muộn mà đã sang lượt khác thì không ghi (chỗ đó đã bị gỡ).
@@ -2105,14 +2201,29 @@
         text: () => (!run.answered() ? L.appLeaveNone : run.retry ? L.appLeaveRetry : run.exam ? L.appLeaveExam : L.appLeavePractice)
       };
     };
-    $("#qPractice").onclick = () => start("practice");
-    if ($("#qExam")) $("#qExam").onclick = () => start("exam");
+    /* Đề có lượt dở (Phiên UX16, khung U1, U2): thẻ #qResume là thẻ chính; bấm "Ôn luyện" hay "Làm như thi" thì hỏi lại ngay dưới .modes
+       (.confirm#qRestart: "Bắt đầu lại" bỏ lượt dở rồi bắt đầu lượt mới theo thẻ vừa bấm, "Thôi" đóng hộp, giữ lượt dở). */
+    const restart = (mode) => {
+      let box = $("#qRestart");
+      if (!box) {
+        $(".modes").insertAdjacentHTML("afterend", `<div class="confirm" id="qRestart"><div>${esc(L.appRestart.ask(kR, nR))}</div><div class="row"><button class="btn danger" id="qRestartYes">${L.appRestart.yes}</button><button class="btn ghost" id="qRestartNo">${L.appRestart.no}</button></div></div>`);
+        box = $("#qRestart");
+        $("#qRestartNo").onclick = () => box.remove();
+      }
+      $("#qRestartYes").onclick = () => { Resume.drop(u.id, b.id); start(mode); };
+      $("#qRestartNo").focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    if (R) $("#qResume").onclick = () => start(modeR, R);
+    $("#qPractice").onclick = () => (R ? restart("practice") : start("practice"));
+    if ($("#qExam")) $("#qExam").onclick = () => (R ? restart("exam") : start("exam"));
     if (cach) {
       // Vào thẳng câu 1 (UX22): địa chỉ bỏ ?cach (#/quiz/<mã>; đề "Ôn chủ đề": #/chu-de/<khối>/<mã môn>/<chủ đề>, Phiên UX23a; replaceState,
       // không có hashchange) và shownHash theo, nên tải lại trang thì về màn mở đề, không tự làm lại; nút Back về trang trước (Hôm nay, tab
-      // Bài ôn), đang làm thì hỏi như khi bấm thẻ cách làm (chốt rời trang).
+      // Bài ôn), đang làm thì hỏi như khi bấm thẻ cách làm (chốt rời trang). Có lượt dở (UX16): chỉ cach=tiep bắt đầu, vào câu đang mở.
       try { history.replaceState(history.state, "", (location.hash || "").split("?")[0] || "#/quiz/" + b.id); } catch (e) { /* trình duyệt chặn: giữ địa chỉ cũ */ }
       shownHash = location.hash;
+      if (R) { if (cach === "tiep") start(modeR, R); return; }
       const mode = cach === "on-luyen" ? "practice" : cach === "thi" && b.minutes ? "exam" : null;
       if (mode) start(mode);
     }
@@ -3043,8 +3154,8 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       case "practice": if (u.role !== "student") { go("#/home"); return; } return renderPractice(u, query);
       case "results": if (u.role !== "student") { go("#/home"); return; } return renderResults(u);
       case "play": return renderPlay(u, a);
-      case "quiz": return renderQuiz(u, a, query.cach); // ?cach=on-luyen|thi: bắt đầu ngay (thẻ Hôm nay, UX22)
-      case "chu-de": return renderTopic(u, a, b, parts.slice(3).join("/"), query.cach); // đề "Ôn chủ đề" (UX14, X48): #/chu-de/<khối>/<mã môn>/<chủ đề>; ?cach=on-luyen: bắt đầu ngay (UX23a)
+      case "quiz": return renderQuiz(u, a, query.cach); // ?cach=on-luyen|thi: bắt đầu ngay (thẻ Hôm nay, UX22); ?cach=tiep: làm tiếp lượt dở (UX16)
+      case "chu-de": return renderTopic(u, a, b, parts.slice(3).join("/"), query.cach); // đề "Ôn chủ đề" (UX14, X48): #/chu-de/<khối>/<mã môn>/<chủ đề>; ?cach=on-luyen: bắt đầu ngay (UX23a); ?cach=tiep: làm tiếp (UX16)
       case "account": return renderAccount(u);
       case "vao": location.replace("#/home"); return; // đã đăng nhập mà còn ở bước nhập PIN (UX4): về trang chính
       case "child":

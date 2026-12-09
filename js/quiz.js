@@ -36,10 +36,22 @@
    Chế độ tập trung (Phiên UX5, X5): opts.onStart() khi một lượt bắt đầu (cả "Làm lại", "Ôn lại câu sai"), opts.onEnd() khi lượt
      đó xong, ở mọi nhánh của finish() (có màn kết quả hoặc chưa trả lời câu nào) và khi thoát đề chưa làm câu nào. App ẩn thanh trên
      trong khoảng giữa hai lần gọi.
+   Lượt dở (Phiên UX16, X52): opts.onSave(state) giữ lượt đang làm để làm tiếp sau khi bị ngắt (đóng app, tải lại trang, máy tắt). Gọi
+     khi lượt đã có ít nhất một câu trả lời: sau mỗi lần vẽ câu, vẽ màn "Xem lại bài làm", Kiểm tra, chọn mức tự chấm; mỗi 15 giây khi làm
+     như thi; khi trang ẩn (visibilitychange, pagehide); khi app dừng lượt chưa xong (stop()). state = { mode, keys, order, ans, idx, used,
+     at }: keys mã câu (Quiz.key) theo thứ tự của lượt; order thứ tự phương án đã xáo của từng câu (trắc nghiệm, nối cột, sắp xếp; câu
+     khác null); ans câu trả lời đã ghi của từng câu (null: chưa làm; {g: null}: bỏ qua; {g}: đã trả lời, cả câu đã Kiểm tra khi ôn luyện;
+     câu tự luận {g, done: true}, đã tự chấm thì thêm self); idx câu đang mở (-1: màn "Xem lại bài làm"); used số giây đã làm; at lúc lưu
+     (ISO). Lượt kết thúc (finish: nộp bài, dừng, hết giờ, ra màn kết quả; thoát khi chưa làm câu nào) thì gọi opts.onSave(null). Lượt
+     "Ôn lại câu sai" không lưu. opts.resume (một state đã lưu, Quiz.canResume(bank, state) phải đúng: bank.questions có mọi câu của keys;
+     đề trộn, đề "Ôn chủ đề" đưa cả kho) thì dựng lại đúng lượt đó (điểm chấm lại theo đáp án hiện tại) và mở câu idx. Đồng hồ chỉ chạy
+     khi trang đang hiện: "Còn …" là số phút của đề trừ used; trang ẩn thì đồng hồ dừng.
    onFinish(res) được gọi cho hai loại kết quả:
      - phần chấm tự động: {r, t, s, mode, wrongTopics}. t: số câu, r: số câu đúng, có thể lẻ đến 0,01 vì câu đúng/sai 4 ý
        và nối cột chấm theo từng ý (score); câu tự luận không tính vào r, t. Đề tính điểm (bank.pts, Phiên K5): r là điểm phần
-       chấm tự động của cả đề (Quiz.grade, câu chưa làm 0 điểm), t là bank.pts (10);
+       chấm tự động của cả đề (Quiz.grade, câu chưa làm 0 điểm), t là bank.pts (10). mode: "exam", "practice", hoặc "part" (Phiên
+       UX16, X52; UX23a cho đề "Ôn chủ đề"): lượt ôn luyện kết thúc trước câu cuối của lượt (bấm "← Thoát" rồi "Dừng": còn câu chưa
+       tới; đi hết lượt rồi nộp ở màn "Xem lại bài làm" thì không phải "part");
      - điểm tự chấm phần tự luận: {mode: "self", r, t, s: 0}, r và t tính bằng phần tư điểm (số nguyên), không cộng vào
        điểm trung bình (app ghi riêng). Ôn luyện: lưu lúc nộp; làm như thi: lưu khi bấm "Lưu điểm tự chấm" ở trang kết quả.
    Lịch sử câu (đề ngẫu nhiên): opts.onMarks(marks, late) khi một lượt làm xong (không gọi ở lượt ôn lại câu sai), marks:
@@ -180,6 +192,9 @@
       appDur: (s) => (s < 60 ? `${s} giây` : `${Math.round(s / 60)} phút`),
       appChoose: "Chọn cách làm", appPractice: "Ôn luyện", appPracticeNote: "Xem đáp án và lời giải ngay sau mỗi câu. Không tính giờ.",
       appExam: (m) => `Làm như thi · ${m} phút`, appExamNote: "Tính giờ như ở trường, chấm điểm khi nộp bài.",
+      // lượt dở (Phiên UX16, X52): thẻ #qResume của màn mở đề (m: số phút còn lại khi làm như thi; n: số câu còn lại), hộp hỏi #qRestart
+      appResume: (m, n) => (m ? `Làm tiếp · còn ${m} phút` : `Làm tiếp · còn ${n} câu`), appResumeNote: (k, n) => `Đã làm ${k}/${n} câu. Câu trả lời lưu trên máy này.`,
+      appRestart: { ask: (k, n) => `Bắt đầu lại từ câu 1? Lượt đang làm dở (${k}/${n} câu) sẽ bị bỏ.`, yes: "Bắt đầu lại", no: "Thôi" },
       appLeaveNone: { ask: "Thoát đề?", note: "Bạn chưa làm câu nào nên không lưu điểm.", yes: "Thoát", no: "Làm tiếp" },
       appLeaveExam: { ask: "Nộp bài và rời trang?", note: "Câu chưa làm tính là sai.", yes: "Nộp bài", no: "Làm tiếp" },
       appLeavePractice: { ask: "Dừng ôn và rời trang?", note: "Kết quả các câu đã làm được lưu lại.", yes: "Dừng ôn", no: "Ôn tiếp" },
@@ -259,6 +274,8 @@
       appDur: (s) => (s < 60 ? `${s} ${s === 1 ? "second" : "seconds"}` : `${Math.round(s / 60)} ${Math.round(s / 60) === 1 ? "minute" : "minutes"}`),
       appChoose: "Choose a mode", appPractice: "Practice", appPracticeNote: "See the answer and guide right after each question. No timer.",
       appExam: (m) => `Test mode · ${m} minutes`, appExamNote: "Timed like at school, scored when you finish.",
+      appResume: (m, n) => (m ? `Continue · ${m} ${+m === 1 ? "minute" : "minutes"} left` : `Continue · ${n} left`), appResumeNote: (k, n) => `${k} of ${n} done. Your answers are saved on this device.`,
+      appRestart: { ask: (k, n) => `Start again from question 1? Your unfinished attempt (${k} of ${n}) will be dropped.`, yes: "Start again", no: "Cancel" },
       appLeaveNone: { ask: "Exit the test?", note: "You haven't answered any questions, so no score is saved.", yes: "Exit", no: "Keep going" },
       appLeaveExam: { ask: "Finish the test and leave?", note: "Unanswered questions count as wrong.", yes: "Finish test", no: "Keep going" },
       appLeavePractice: { ask: "End practice and leave?", note: "Your answers so far will be saved.", yes: "End practice", no: "Keep practising" },
@@ -721,13 +738,40 @@
     return s.length > 500 ? s.slice(0, 499) + "…" : s;
   }
 
+  /* Lượt dở (Phiên UX16, X52; xem đầu file): canResume(bank, state) đúng khi mọi câu của lượt đã lưu (state.keys) còn trong bank.questions
+     (phiên làm đề sửa câu thì mã câu đổi: bỏ lượt dở). orderOf, setOrder: thứ tự phương án đã xáo của một câu của lượt (trắc nghiệm: order;
+     nối cột: rOrder; sắp xếp: pOrder; câu khác không xáo); thứ tự đã lưu không khớp số phương án thì giữ thứ tự vừa xáo. okAns: câu trả lời
+     đã lưu đúng dạng của câu (lượt dựng lại bỏ câu trả lời hỏng, coi như câu chưa làm). */
+  function canResume(bank, state) {
+    if (!state || !Array.isArray(state.keys) || !state.keys.length) return false;
+    const have = new Set((bank.questions || []).map(key));
+    return state.keys.every((k) => have.has(k));
+  }
+  const orderOf = (x) => (x.type === "mc" ? x.order : x.type === "match" ? x.rOrder : x.type === "order" ? x.pOrder : null);
+  const isPerm = (o, n) => Array.isArray(o) && o.length === n && o.slice().sort((a, b) => a - b).every((v, i) => v === i);
+  function setOrder(x, o) {
+    if (x.type === "mc" && isPerm(o, x.o.length)) x.order = o.slice();
+    if (x.type === "match" && isPerm(o, x.r.length)) x.rOrder = o.slice();
+    if (x.type === "order" && isPerm(o, x.o.length)) x.pOrder = o.slice();
+    return x;
+  }
+  const idxIn = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
+  function okAns(q, g) {
+    if (q.type === "mc" || q.type === "tf") return idxIn(g, q.o.length);
+    if (q.type === "tf4") return Array.isArray(g) && g.length === 4 && g.every((v) => typeof v === "boolean");
+    if (q.type === "match") return Array.isArray(g) && g.length === q.l.length && g.every((v) => idxIn(v, q.r.length));
+    if (q.type === "order") return Array.isArray(g) && g.length === q.o.length && new Set(g).size === g.length && g.every((v) => idxIn(v, q.o.length));
+    return typeof g === "string";
+  }
   const run = (el, bank, opts) => start(el, bank, opts, {});
   /* retry (UX1, "Ôn lại câu sai"): lượt ôn luyện chỉ gồm các câu sai của lượt trước, không gọi onFinish (không lưu điểm);
      h.full, h.opts0: đề và tùy chọn của lượt đầy đủ, để "Làm lại cả đề" quay về đề đầy đủ (cùng cách làm). */
   function start(el, bank, opts, h, retry) {
     const exam = opts.mode === "exam";
     h.exam = exam; h.retry = !!retry;
-    if (!retry) { h.full = bank; h.opts0 = opts; }
+    // lượt dở đã lưu (Phiên UX16): chỉ dựng lại ở lượt đầu của lần mở đề; "Làm lại", "Ôn lại câu sai" là lượt mới (h.opts0 bỏ resume)
+    const R = !retry && opts.resume && canResume(bank, opts.resume) ? opts.resume : null;
+    if (!retry) { h.full = bank; h.opts0 = opts.resume ? Object.assign({}, opts, { resume: null }) : opts; }
     // Ngôn ngữ của màn làm bài (TA2): opts.lang, mặc định theo môn của đề (Quiz.lang). N: số theo ngôn ngữ; LANG: lang="en" cho khung.
     const lang = TXT[opts.lang] ? opts.lang : langOf(bank), L = TXT[lang], N = (x) => fmtN(x, lang), ttl = title(bank, lang), LANG = lang === "en" ? ' lang="en"' : "";
     // Dòng nhãn trên câu (UX1): "môn · chủ đề", dạng phức tạp ghi thêm cách làm. Đề Tiếng Anh ghi môn bằng tiếng Anh; đề không ghi môn thì tên đề.
@@ -743,11 +787,25 @@
     (bank.questions || []).forEach((q) => {
       if (q.p && passages[q.p]) { if (!seenP[q.p]) units.push((seenP[q.p] = [])); seenP[q.p].push(q); } else units.push([q]);
     });
-    const qs = (PTS ? units : shuffle(units)).flat().map((q) => prep(q, L));
+    // lượt dở: đúng các câu, thứ tự câu và thứ tự phương án đã lưu (mỗi câu lấy theo mã câu trong bank.questions); dữ liệu hỏng thì lượt mới
+    const qsR = R && (() => {
+      try {
+        const byKey = {}, ord = Array.isArray(R.order) ? R.order : [];
+        (bank.questions || []).forEach((q) => { const k = key(q); if (!byKey[k]) byKey[k] = q; });
+        return R.keys.map((k, i) => setOrder(prep(byKey[k], L), ord[i]));
+      } catch (e) { return null; }
+    })();
+    const qs = qsR || (PTS ? units : shuffle(units)).flat().map((q) => prep(q, L));
     /* Đi giữa các câu (Phiên 9n, L38, L39): from = "seq" (lượt đầu: đi tiếp theo số câu), "round" (vòng làm tiếp: S.round là danh sách
        câu còn trống lúc bấm "Làm tiếp", đi tiếp tới câu kế tiếp trong danh sách còn trống), "recap" (câu mở từ màn "Xem lại bài làm":
        xong câu đó thì về lại màn đó). recap: đang ở màn "Xem lại bài làm" (#qzRecap). */
-    const S = { i: 0, ans: [], cur: null, checked: false, start: Date.now(), limit: exam && bank.minutes ? bank.minutes * 60 : 0, timer: null, done: false, psgOpen: {}, self: {}, from: "seq", round: null, recap: false };
+    const S = { i: 0, ans: [], cur: null, checked: false, limit: exam && bank.minutes ? bank.minutes * 60 : 0, timer: null, autosave: null, done: false, psgOpen: {}, self: {}, from: "seq", round: null, recap: false };
+    /* Thời gian làm (Phiên UX16, X52): chỉ tính khi trang đang hiện. T.used: số giây đã làm đến lần trang ẩn gần nhất (lượt dở: số giây đã
+       lưu); T.since: lúc trang hiện lại gần nhất, null khi trang đang ẩn. Con bị gọi đi ăn cơm, đóng app thì không mất giờ. */
+    const T = { used: 0, since: document.visibilityState === "hidden" ? null : Date.now() };
+    const usedNow = () => T.used + (T.since == null ? 0 : (Date.now() - T.since) / 1000);
+    const pause = () => { T.used = usedNow(); T.since = null; };
+    const unpause = () => { if (T.since == null) T.since = Date.now(); };
     const answered = () => S.ans.filter((a) => a && (a.done || (a.g != null && a.g !== ""))).length;
     /* Trạng thái từng câu (bảng số câu): blank chưa làm (chưa mở, hoặc mở rồi rời đi mà chưa trả lời), skip đã bỏ qua, ans đã trả lời
        (làm như thi), done đã làm (ôn luyện, câu tự luận đã Xem gợi ý), ok đúng, bad chưa đúng (ôn luyện, dưới 1 điểm). "Câu còn trống" là
@@ -759,9 +817,65 @@
     const curFilled = () => { const q = qs[S.i]; return !!q && S.cur != null && (q.type === "essay" ? String(S.cur).trim() !== "" : filled(q, S.cur)); };
     const pending = () => exam && !S.done && !S.recap && !S.checked && isBlank(S.i) && curFilled();
     const answeredNow = () => answered() + (pending() ? 1 : 0);
+    /* Lượt dở (Phiên UX16): câu trả lời đã lưu (điểm chấm lại theo đáp án hiện tại; câu trả lời không đúng dạng của câu thì coi như chưa
+       làm), điểm tự chấm câu tự luận, số giây đã làm, câu đang mở (idx -1: màn "Xem lại bài làm"). Đang ở vòng làm tiếp các câu còn trống
+       (có câu đã làm sau câu đang mở) thì đi tiếp theo các câu còn trống, như sau "Làm tiếp N câu". */
+    let atRecap = false;
+    if (qsR) try {
+      const ans = [], self = {};
+      (Array.isArray(R.ans) ? R.ans : []).forEach((a, i) => {
+        const q = qs[i];
+        if (!q || !a || typeof a !== "object") return;
+        if (a.done && q.type === "essay") {
+          ans[i] = { q, g: typeof a.g === "string" ? a.g : "", done: true };
+          if (q.rubric && Array.isArray(a.self) && a.self.length === q.rubric.length) self[i] = a.self.map((v) => (typeof v === "number" ? v : null));
+        } else if (a.g == null) ans[i] = { q, g: null, ok: false, pts: 0 };
+        else if (q.type !== "essay" && okAns(q, a.g)) { const pts = score(q, a.g); ans[i] = { q, g: a.g, pts, ok: pts === 1 }; }
+      });
+      S.ans = ans; S.self = self;
+      T.used = Math.max(0, +R.used || 0);
+      atRecap = R.idx === -1;
+      S.i = idxIn(R.idx, qs.length) ? R.idx : 0;
+      if (!atRecap && range(qs.length).some((k) => k > S.i && !isBlank(k))) { S.round = blanks(); S.from = "round"; }
+    } catch (e) { S.ans = []; S.self = {}; T.used = 0; S.i = 0; S.round = null; S.from = "seq"; atRecap = false; }
     // đồng hồ (X7): "Còn 12:30"; còn dưới 2 phút thì chip đổi màu (.warn)
-    const remain = () => S.limit - (Date.now() - S.start) / 1000;
+    const remain = () => S.limit - usedNow();
     if (S.limit) S.timer = setInterval(() => { const s = remain(), t = el.querySelector("#qzTimer"); if (t) { t.lastElementChild.textContent = L.timeLeft(fmtTime(s)); t.classList.toggle("warn", s < 120); } if (s <= 0) finish(); }, 500);
+    /* Giữ lượt đang làm (Phiên UX16; xem đầu file): snap() là lượt lúc này; làm như thi thì lựa chọn đã đủ của câu đang mở lưu như đã trả
+       lời (như khi rời câu, nộp bài: leaveCur, X23). save() chỉ khi đã có câu trả lời; drop() khi lượt kết thúc. Lượt "Ôn lại câu sai"
+       (retry) không lưu. Trang ẩn thì đồng hồ dừng và lưu; trang hiện lại thì đồng hồ chạy tiếp. quiet(): bỏ đồng hồ, lần lưu 15 giây,
+       các sự kiện của trang khi lượt dừng. */
+    const canSave = !retry && typeof opts.onSave === "function";
+    function snap() {
+      const q0 = qs[S.i], cur = exam && !S.recap && curFilled() ? (q0.type === "essay" ? { g: String(S.cur).trim(), done: true } : { g: Array.isArray(S.cur) ? S.cur.slice() : S.cur }) : null;
+      return {
+        mode: exam ? "exam" : "practice",
+        keys: qs.map((q) => q.key),
+        order: qs.map((q) => { const o = orderOf(q); return o ? o.slice() : null; }),
+        ans: qs.map((q, i) => {
+          const a = cur && i === S.i ? cur : S.ans[i];
+          if (!a) return null;
+          const o = { g: a.g == null ? null : a.g };
+          if (a.done) o.done = true;
+          if (S.self[i] && S.self[i].some((v) => v != null)) o.self = S.self[i].slice();
+          return o;
+        }),
+        idx: S.recap ? -1 : S.i, used: Math.round(usedNow()), at: new Date().toISOString()
+      };
+    }
+    function save() { if (canSave && !S.done && answeredNow()) try { opts.onSave(snap()); } catch (e) { /* không lưu được: lượt vẫn làm tiếp */ } }
+    function drop() { if (canSave) try { opts.onSave(null); } catch (e) { /* như trên */ } }
+    if (canSave && exam) S.autosave = setInterval(save, 15000);
+    const onVis = () => { if (S.done) return; if (document.visibilityState === "hidden") { pause(); save(); } else unpause(); };
+    const onHide = () => { if (!S.done) { pause(); save(); } };
+    const onShow = () => { if (!S.done && document.visibilityState !== "hidden") unpause(); };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pagehide", onHide);
+    window.addEventListener("pageshow", onShow);
+    function quiet() {
+      clearInterval(S.timer); clearInterval(S.autosave);
+      document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", onHide); window.removeEventListener("pageshow", onShow);
+    }
 
     function passageHtml(id) {
       const p = passages[id], open = S.psgOpen[id] !== false, n = qs.filter((x) => x.p === id).length;
@@ -1003,7 +1117,7 @@
         if (!filled(q, S.cur)) { fb.innerHTML = `<div class="fb bad">${NEED[q.type] || L.needAnswer}${reopen ? "." : L.needTail}</div>`; return; }
         record(q);
         if (exam) { next(); return; }
-        reveal();
+        reveal(); save();
       };
       /* Phần sau Kiểm tra (ôn luyện), theo câu trả lời đã ghi ở S.ans[S.i]: ẩn hẳn "Bỏ qua" (X8), nút đi tiếp ghi tên màn sẽ tới (X25),
          đánh dấu ô đúng, sai, khóa ô, đáp án, lời giải, link báo câu sai. Dùng cho câu vừa Kiểm tra và câu đã Kiểm tra mở lại từ bảng số câu. */
@@ -1013,7 +1127,7 @@
         if (q.type === "essay") {
           $("#qzEssay").readOnly = true;
           fb.innerHTML = `<div class="expl pre"><b>${L.guide}</b> ${nbNum(esc(q.x || L.noGuide))}</div>${rubricHtml(S.i)}${reportHtml(q)}`;
-          wireRubric(fb); wireReport(fb);
+          wireRubric(fb, save); wireReport(fb);
           return;
         }
         let msg = "";
@@ -1050,6 +1164,7 @@
         if (!exam) reveal();
       }
       window.scrollTo(0, 0);
+      save();
     }
     /* Màn "Xem lại bài làm" (#qzRecap, L38; X21: không dùng #qzReview, id của mục "Câu cần xem lại" ở màn kết quả) vẫn thuộc lượt đang
        làm: đồng hồ chạy tiếp, chế độ tập trung giữ nguyên, rời trang vẫn hỏi. Hiện khi đi qua câu cuối mà còn câu trống (làm như thi: cả
@@ -1083,6 +1198,7 @@
         fb.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
       window.scrollTo(0, 0);
+      save();
     }
     function confirmExit() {
       // làm như thi: lựa chọn đã đủ của câu đang mở tính là đã trả lời (nộp thì ghi, X23); lời hỏi lại ghi số câu còn trống
@@ -1090,7 +1206,7 @@
       const [ask0, yes] = none ? L.exNone : h.retry ? L.exRetry : exam ? L.exExam : L.exPractice;
       const ask = !none && exam && n ? `${ask0} ${L.leftWarn(n)}` : ask0;
       fb.innerHTML = `<div class="confirm"><div>${ask}</div><div class="row"><button class="btn danger" id="qzYes">${yes}</button><button class="btn ghost" id="qzNo">${L.keepGoing}</button></div></div>`;
-      fb.querySelector("#qzYes").onclick = none ? () => { h.stop(); ended(); if (opts.onExit) opts.onExit(); } : finish;
+      fb.querySelector("#qzYes").onclick = none ? () => { h.stop(); drop(); ended(); if (opts.onExit) opts.onExit(); } : finish;
       fb.querySelector("#qzNo").onclick = () => (fb.innerHTML = "");
       // hộp hỏi nằm cuối thẻ câu hỏi: câu dài (đoạn đọc, nối cột…) thì cuộn tới để thấy ngay sau khi bấm nút trên cùng (X6)
       fb.querySelector("#qzNo").focus({ preventScroll: true });
@@ -1121,7 +1237,9 @@
     function finish() {
       if (S.done) return;
       leaveCur(); // làm như thi: lựa chọn đã đủ của câu đang mở được ghi trước khi chấm (nút Nộp bài, hết giờ, rời trang; X23)
-      S.done = true; clearInterval(S.timer);
+      const secs = Math.min(usedNow(), S.limit || Infinity);
+      S.done = true; quiet();
+      drop(); // lượt kết thúc: bỏ lượt dở đã lưu (Phiên UX16)
       ended();
       if (!answered()) {
         el.innerHTML = `<div class="stack"${LANG}>
@@ -1138,7 +1256,6 @@
       // Tự luận: ôn luyện thì các câu đã xem gợi ý; làm như thi thì mọi câu (có thể đã viết ra giấy).
       const essays = idx.filter((i) => qs[i].type === "essay" && (exam || S.ans[i].done));
       const right = r2(auto.reduce((a, x) => a + (x.pts || 0), 0)), total = auto.length;
-      const secs = Math.min((Date.now() - S.start) / 1000, S.limit || Infinity);
       const wrong = auto.filter((a) => (a.pts || 0) < 1);
       const byTopic = {}, byLv = {};
       auto.forEach((a) => { const k = a.q.topic || "Chung"; byTopic[k] = byTopic[k] || [0, 0]; byTopic[k][1]++; byTopic[k][0] += a.pts || 0; });
@@ -1152,7 +1269,9 @@
          lần trước theo phần app chấm (G.got trên G.auto: "3/3", đúng hết thì "Xuất sắc"), không theo thang của đề; dòng tổng tạm tính vẫn
          theo thang của đề. Điểm lưu không đổi (K5): r = G.got, t = PTS; app quy phần app chấm về thang của đề khi tính điểm trung bình. */
       const AUTO = G && G.auto > 0 && G.auto < G.max ? G.auto : 0, SC = AUTO || PTS;
-      if (total && !h.retry && opts.onFinish) opts.onFinish({ r: G ? G.got : right, t: G ? PTS : total, s: Math.round(secs), mode: exam ? "exam" : "practice", wrongTopics: wrong.map((a) => a.q.topic || "Chung") });
+      // lượt ôn luyện kết thúc trước câu cuối của lượt (còn câu chưa tới: "← Thoát" rồi "Dừng"; Phiên UX16, X52) lưu mode "part"
+      const stopped = !exam && qs.some((_, i) => !S.ans[i]);
+      if (total && !h.retry && opts.onFinish) opts.onFinish({ r: G ? G.got : right, t: G ? PTS : total, s: Math.round(secs), mode: exam ? "exam" : stopped ? "part" : "practice", wrongTopics: wrong.map((a) => a.q.topic || "Chung") });
       // lịch sử câu: câu chấm tự động và câu tự luận đã làm (ôn luyện: đã xem gợi ý; làm như thi: đã trả lời), kể cả lượt chỉ có câu
       // tự luận (không có phần chấm tự động để lưu)
       if (!h.retry && opts.onMarks) opts.onMarks(auto.map((a) => [a.q.key, a.pts || 0]).concat(essays.filter((i) => S.ans[i].done).map((i) => [qs[i].key, essayMark(i)])));
@@ -1294,14 +1413,15 @@
       window.scrollTo(0, 0);
     }
     h.reported = h.reported || new Set();
-    h.stop = () => { clearInterval(S.timer); S.done = true; };
+    // app dừng lượt chưa xong mà không nộp (rời màn hình không qua chốt rời trang): lưu lượt dở trước khi dừng (Phiên UX16)
+    h.stop = () => { if (!S.done) save(); quiet(); S.done = true; };
     h.busy = () => !S.done && (exam || S.ans.some(Boolean));
     h.count = () => qs.length;
     h.answered = answeredNow;
     h.submit = finish;
     if (!qs.length) { h.stop(); el.innerHTML = `<div class="panel"${LANG}>${L.emptyBank}</div>`; return h; }
     if (opts.onStart) opts.onStart();
-    render();
+    if (atRecap) recap(); else render();
     return h;
   }
 
@@ -1445,5 +1565,5 @@
     return { questions, passages, errors, issues };
   }
 
-  window.Quiz = { run, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, key, text, REASONS, LV, fmtN, nbNum, TXT, lang: langOf, title };
+  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, key, text, REASONS, LV, fmtN, nbNum, TXT, lang: langOf, title };
 })();

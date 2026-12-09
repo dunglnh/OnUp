@@ -2341,7 +2341,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   step("today page, tabs, badges, result screen (UX1)");
   /* Trang chủ học sinh là trang "Hôm nay" với thanh tab dưới (Hôm nay · Bài ôn · Lịch thi · Kết quả); thanh trên không còn nút Lịch thi.
      Ngày giả lập thứ tư 21/10/2026; Bin có 3 ngày ôn liền (Toán 4 Đề 1 21/25 sai "Góc và đo góc" hôm kia, bài ôn giữa kì I 18/20 hôm qua,
-     Tiếng Anh 4 Đề 1 hôm nay). Hôm nay đã có bài nên thẻ đầu là "Bạn đã ôn rồi. Giỏi lắm!" (UX9, X40), nút viền "Vào ôn" tới bài chính
+     Tiếng Anh 4 Đề 1 hôm nay). Hôm nay đã có bài nên thẻ đầu là "Hôm nay bạn đã ôn xong." (UX9, X40; UX16, X61), nút viền "Vào ôn" tới bài chính
      (bài ôn của kì giữa kì I, kì gần nhất có bài ôn); không có link tới tab Bài ôn, bài phụ, kết quả gần đây, kì thi tiếp theo (Phiên UX22;
      thẻ kì thi "Đã làm hết 1 bài · đúng 90%" ở tab Lịch thi). Chuỗi 3 ngày, tuần này 3/5 ngày (T2–T4), huy hiệu "Chuỗi 3 ngày" và "Hết bài
      ôn · Kiểm tra giữa học kì I" mới nhận (dòng chúc mừng chỉ một lần, hàng "Đã có"), mục tiêu kế tiếp "Chuỗi 7 ngày" (X39); kì giữa kì I ở
@@ -2484,7 +2484,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("UX1:", JSON.stringify(ux1.light), "dark:", JSON.stringify(ux1.dark), "problems:", ux1.problems);
   const ux1OK = !ux1.problems.length && ["light", "dark"].every((sc) => { const r = ux1[sc];
     return r.date === "21/10/2026" && /^Chào Bin! .*Thứ tư 21\/10 · Lớp 4 · 4A$/.test(r.head)
-      && r.today.title === "Bạn đã ôn rồi. Giỏi lắm!" && r.today.why === "Hôm nay: 1 bài · 15 phút · đúng 22/25 câu. Nghỉ một chút, hoặc làm thêm một bài nếu muốn." && r.today.go === "#/play/l4-giua-ki-1|Vào ôn|btn ghost" && r.today.goH >= 44
+      && r.today.title === "Hôm nay bạn đã ôn xong." && r.today.why === "Hôm nay: 1 bài · 15 phút · đúng 22/25 câu. Nghỉ một chút, hoặc làm thêm một bài nếu muốn." && r.today.go === "#/play/l4-giua-ki-1|Vào ôn|btn ghost" && r.today.goH >= 44
       && !r.today.gone
       && /3 ngày liền/.test(r.streak) && /Mục tiêu 5 ngày\/tuần/.test(r.streak) && /Tuần này bạn ôn 3\/5 ngày\.$/.test(r.streak) && r.week === "on|on|on now|later|later|later|later"
       && r.newBadge === "🎉 Bạn vừa nhận huy hiệu “Chuỗi 3 ngày”, “Hết bài ôn · Kiểm tra giữa học kì I”!" && r.badgeOn === "🏅 Chuỗi 3 ngày|🎯 Hết bài ôn · Kiểm tra giữa học kì I" && /Chuỗi 7 ngày ?3\/7 ngày ?Đã có:.*Ôn 4 ngày liền nữa là có “Chuỗi 7 ngày”\.$/.test(r.badges) && !r.newBadgeAgain
@@ -4744,7 +4744,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        màu ok), nhóm kì thi ở bên đề "Đã làm hết 4 đề · đúng 84%" (thanh, chữ màu ok); nút "Vào ôn" có ✓, dòng bài ôn là mô tả của bài rồi câu "Đã ôn 1
        lần." ("… ôn câu sai. Đã ôn 1 lần.", Phiên UX9b, X49) ở tab Bài ôn, chi tiết kì thi của Bin và "Bài ôn của Bin" của Mẹ Bin; mô tả
        không có dấu chấm cuối (sửa tạm trong trang) thì "… ôn câu sai. Đã ôn 1 lần."; không màn nào của bước có dấu chấm liền dấu "·".
-     - X40: hôm nay có bài thì #today.done (hải cẩu tung bóng 64px, "Bạn đã ôn rồi. Giỏi lắm!", "Hôm nay: 1 bài · 21 phút · đúng 23/25 câu.",
+     - X40: hôm nay có bài thì #today.done (X61, Phiên UX16: hình đại diện của chính con 64px, span.av.lg: 🐣 của Bin; Bin đổi sang hình hải
+       cẩu đội mũ thì thẻ có hình đó; không có hình hải cẩu tung bóng; "Hôm nay bạn đã ôn xong.", "Hôm nay: 1 bài · 21 phút · đúng 23/25 câu.",
        gần thi (UX23b): "Làm thêm: Toán · Đề trộn (gần thi).", nút viền #todayExam "Làm như thi · 40 phút", link #todayTopic "Ôn chủ đề: Toán
        · <chủ đề đầu> →"); sang hôm sau thì về thẻ "Hôm nay ôn gì?" với nút chính #todayExam. Na (lớp 6, chưa có bài):
        tab Kết quả chỉ có .empty (hải cẩu đeo kính, nút "Làm bài đầu tiên" tới bài chính của Hôm nay), không có .stats. 20/6/2027: Lịch thi
@@ -4815,14 +4816,29 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     r.nTopics = await p.evaluate(() => { const ev = window.ONTAP_SEED_EVENTS.find((e) => e.id === "gk1-l4"), seen = new Set(); // số chủ đề của kì (ma trận các đề trộn, có trong danh mục)
       ev.banks.map((id) => window.ONTAP_SEED_BANKS.find((b) => b.id === id)).filter((b) => b && b.grade === 4 && b.pool).forEach((b) => { const cat = new Set((window.ONTAP_SEED_TOPICS[b.file] || []).map((x) => x[0])); Object.keys(b.pool.matrix).forEach((t) => cat.has(t) && seen.add(b.file + "|" + t)); });
       return seen.size; });
-    r.today = await p.evaluate(() => { const m = document.querySelector("#today"), go = document.querySelector("#todayExam"), tp = document.querySelector("#todayTopic"), img = m.querySelector(".done-head img"), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : "");
+    // hình ở đầu thẻ đã ôn (Phiên UX16, X61): hình đại diện của chính con (span.av.lg 64px): "<rộng>x<cao>|aria-hidden|<emoji hay src:alt:đã tải>|<số hình hải cẩu tung bóng>"
+    const doneAv = () => p.evaluate(() => { const a = document.querySelector("#today .done-head > .av.lg"), i = a && a.querySelector("img.art"), b = a && a.getBoundingClientRect();
+      return a ? [Math.round(b.width) + "x" + Math.round(b.height), a.getAttribute("aria-hidden"), i ? i.getAttribute("src") + ":" + i.getAttribute("alt") + ":" + (i.complete && i.naturalWidth > 0) : a.textContent.trim(),
+        document.querySelectorAll('#today img[src*="hai-cau-bong"]').length].join("|") : ""; });
+    await p.waitForFunction(() => [...document.querySelectorAll("#today img.art")].every((i) => i.complete)).catch(() => {});
+    r.today = await p.evaluate(() => { const m = document.querySelector("#today"), go = document.querySelector("#todayExam"), tp = document.querySelector("#todayTopic"), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : "");
       return { done: m.classList.contains("done"), label: f(m.querySelector(".label")), h1: f(m.querySelector("h1")), line: f(m.querySelector("#todayDone")), tip: f(m.querySelector(".done-tip")),
-        img: img && img.getAttribute("src") + ":" + img.getAttribute("alt") + ":" + Math.round(img.getBoundingClientRect().width), go: go && [...go.classList].sort().join(" ") + ":" + f(go) + ":" + go.getAttribute("href"), goH: go && go.getBoundingClientRect().height,
+        go: go && [...go.classList].sort().join(" ") + ":" + f(go) + ":" + go.getAttribute("href"), goH: go && go.getBoundingClientRect().height,
         topic: tp && [...tp.classList].sort().join(" ") + ":" + f(tp) + ":" + tp.getAttribute("href"),
         bg: getComputedStyle(m).backgroundColor, okSoft: (() => { const t = document.createElement("i"); t.style.color = "var(--ok-soft)"; document.body.append(t); const c = getComputedStyle(t).color; t.remove(); return c; })(),
         gone: ["#toBanks", "#nextEvent", "#todayMore", "#recent"].filter((s) => document.querySelector(s)).join() }; }); // Phiên UX22: không còn link, thẻ kì thi, bài phụ, kết quả gần đây
+    r.today.av = await doneAv();
     r.badges = await badgesOf();
     await check9("Hôm nay đã ôn"); await snap9("hom-nay");
+    // hình đại diện vẽ riêng (X61): thẻ có hình đó (Bin đổi sang hải cẩu đội mũ), không có hình hải cẩu tung bóng; rồi trả lại hình cũ của Bin
+    const setAv = (a) => p.evaluate((a) => { const d = JSON.parse(localStorage.getItem("ontap_db_v1")), u = d.users.find((x) => x.name === "Bin"), old = u.avatar; u.avatar = a; localStorage.setItem("ontap_db_v1", JSON.stringify(d)); return old; }, a);
+    const oldAv = await setAv("hai-cau-mu");
+    await p.goto(BASE + "/#/home"); await p.reload(); await p.waitForSelector("#today.done");
+    await p.waitForFunction(() => [...document.querySelectorAll("#today img.art")].every((i) => i.complete)).catch(() => {});
+    r.today.art = await doneAv();
+    await check9("Hôm nay đã ôn, hình vẽ riêng");
+    r.today.oldAv = oldAv;
+    await setAv(oldAv); await p.reload(); await p.waitForSelector("#today.done");
     // tab Bài ôn (Phiên UX23a): bài ôn dạng trang ở bên "Ôn theo chủ đề" (nút vàng của bên này: chủ đề gợi ý, UX23b); tiến độ đề của nhóm kì
     // thi, nút đề đã làm ở bên "Làm đề như thi"
     await p.goto(BASE + "/#/practice?cach=chu-de"); await p.waitForSelector("#allPractice");
@@ -4927,8 +4943,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const doneBtn = (b, lb) => b.t === "✓" + lb && b.cls === "btn done sm" && b.ic && b.h === 44 && /, đã làm, lần gần nhất đúng \d+%$/.test(b.aria);
     const plainBtn = (b, lb, rnd) => b.t === lb && b.cls === (rnd ? "btn rnd sm" : "btn sm") && !b.ic && !/đã làm/.test(b.aria); // nền nhạt (UX22: chỉ bài chính là nút vàng)
     const ltr = (row) => row.btns.every((b, i) => (i ? b.top > row.btns[i - 1].top || (b.top === row.btns[i - 1].top && b.left > row.btns[i - 1].left) : b.left === row.nameLeft)); // đọc từ trái sang, nút đầu căn trái dưới tên môn (360px)
-    return t.done && t.label === "Hôm nay" && t.h1 === "Bạn đã ôn rồi. Giỏi lắm!" && t.line === "Hôm nay: 1 bài · 21 phút · đúng 23/25 câu. Nghỉ một chút, hoặc làm thêm một bài nếu muốn."
-      && t.tip === "Làm thêm: Toán · Đề trộn (gần thi)." && t.img === "icons/avatars/hai-cau-bong.svg::64" && t.go === "btn ghost go:Làm như thi · 40 phút Tính giờ, chấm điểm khi nộp bài:#/quiz/toan4-gk1-ngau-nhien?cach=thi" && t.goH >= 44 && t.bg === t.okSoft
+    return t.done && t.label === "Hôm nay" && t.h1 === "Hôm nay bạn đã ôn xong." && t.line === "Hôm nay: 1 bài · 21 phút · đúng 23/25 câu. Nghỉ một chút, hoặc làm thêm một bài nếu muốn."
+      && t.tip === "Làm thêm: Toán · Đề trộn (gần thi)." && t.oldAv === "🐣" && t.av === "64x64|true|🐣|0" && t.art === "64x64|true|icons/avatars/hai-cau-mu.svg::true|0" && t.go === "btn ghost go:Làm như thi · 40 phút Tính giờ, chấm điểm khi nộp bài:#/quiz/toan4-gk1-ngau-nhien?cach=thi" && t.goH >= 44 && t.bg === t.okSoft
       && !!r.first && t.topic === `linkbtn:Ôn chủ đề: Toán · ${r.first.t} →:${r.first.href}?cach=on-luyen` && !t.gone
       && N === 16 && r.badges.goals.join("/") === `${CK}||Ôn 0/${N} chủ đề hoặc làm 3/4 đề|Đã ôn 0 trên ${N} chủ đề, đã làm 3 trên 4 đề/Chuỗi 3 ngày|2/3 ngày||Đã ôn 2 trên 3 ngày liền` && !r.badges.got.length && !r.badges.gotHead && !r.badges.chips && !r.badges.fresh
       && r.badges.hint === "Ôn thêm ngày mai là có “Chuỗi 3 ngày”. Ôn hết chủ đề hoặc làm hết đề của kì này là có “Hết bài ôn”."
@@ -5734,7 +5750,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        span.tag); dòng cuối của nhóm cuối kì I là "IOE · Global Success 4" ("… 6") có nhãn "Tự chọn"; bên này có đúng một nút vàng (bài chính
        là một chủ đề, xa thi: UX23b). Bên "Làm đề như thi": không có nhóm kì IOE; nhóm cuối kì I đứng đầu, mở, "… · 13 đề" (lớp 4), "… · 16
        đề" (lớp 6), không có nút vàng.
-     - Cốm làm hết 13 đề cố định của cuối kì I, không làm ioe-4 (ghi thẳng vào kho, sáng 27/11, đúng hết): thẻ "Bạn đã ôn rồi", "Làm thêm"
+     - Cốm làm hết 13 đề cố định của cuối kì I, không làm ioe-4 (ghi thẳng vào kho, sáng 27/11, đúng hết): thẻ "Hôm nay bạn đã ôn xong.", "Làm thêm"
        không phải bài ôn IOE; dòng chúc mừng và hàng "Đã có" có "Hết bài ôn · Kiểm tra cuối học kì I", không còn mục tiêu "Hết bài ôn"; nhóm
        cuối kì I ở bên "Làm đề như thi" "Đã làm hết 13 đề · đúng 100%".
      - 20/1/2027 9:00 (IOE cấp tỉnh/thành phố còn 43 ngày, giữa kì II còn 54 ngày): #today của Cốm, Su "Kiểm tra giữa học kì II còn 54
@@ -6582,6 +6598,286 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.ans9 && asIs(r.res9) && r.res9.inner === `Toán 9 · Ôn chủ đề · ${ux17.T9} · Ôn luyện` && r.ans4 && asIs(r.res4) && r.res4.inner === "Toán 4 · Cuối kì I · Đề 1 · Ôn luyện"
       && [r.l9, r.res9, r.l4, r.res4].every((l) => same(l, r.sheet9)) && r.sheet9.tt === "uppercase" && r.sheet9.inner === "BẢNG CÂU" && r.sheet4.inner === "BẢNG CÂU";
   });
+  step("unfinished attempts: stop, interrupt, continue (UX16)");
+  /* Phiên UX16 (docs/CAI-TIEN-UX-4X.md, mục UX16; X52, X61; khung U1–U5): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định. Bin lớp 4 ngày
+     8/12/2026 19:45, dữ liệu như bước UX23b (Ôn chủ đề Tiếng Việt "Danh từ" 8/10, "Danh từ chung, danh từ riêng" 6/10, Toán "Số có nhiều chữ số"
+     9/10, Toán 4 · Cuối kì I · Đề 1 20/25, "Làm tròn số" hôm qua dừng ở câu 4). Mong đợi:
+     - Bảng chữ: appResume, appResumeNote, appRestart có ở cả hai cột, đúng chữ của khung U1, U2 ("Làm tiếp · còn 38 phút", "Continue · 17
+       left"…), cột en không có chữ cái tiếng Việt.
+     - Bỏ: lượt dở lưu 8 ngày trước (Tiếng Việt · Cuối kì I · Đề 1) không hiện và bị xóa khỏi ontap_resume_v1 khi mở Hôm nay; lượt lưu 6 ngày
+       trước (Đề 2, ôn luyện, 2 câu) là bài chính: h1 "Tiếng Việt · Đề 2", dòng "Bạn đang làm dở: 2/25 câu.", nút "Làm tiếp còn 23 câu".
+     - Dừng: ôn luyện Toán 4 · Cuối kì I · Đề 2 từ màn mở đề, làm 5 câu, "← Thoát", "Dừng": kết quả mode "part", t 5; tab Bài ôn, bên đề: nút
+       Đề 2 là btn sm không có ✓, Đề 1 vẫn có ✓; tiến độ nhóm cuối kì I "Đã làm 1/13 đề · đúng 80%" như trước khi dừng; Hôm nay không có
+       .hero.done; tab Kết quả ghi "· dừng giữa chừng".
+     - Bị ngắt: làm như thi Đề 3, trả lời đúng 6 câu, sang 2 phút sau (đồng hồ giả lập), tải lại trang (trình duyệt hỏi: đồng ý): ontap_resume_v1
+       có lượt { mode "exam", 25 mã câu, 6 câu trả lời, idx 6, used 120–179 giây }; màn mở đề (khung U1): thẻ đầu của .modes là #qResume
+       (.mode.main, biểu tượng play) "Làm tiếp · còn 38 phút", "Đã làm 6/25 câu. Câu trả lời lưu trên máy này."; #qPractice, #qExam không phải
+       thẻ chính. Hôm nay (khung U3): #today h1 "Toán · Đề 3", dòng "Bạn đang làm dở: 6/25 câu, còn 38 phút.", nhóm "Làm tiếp": #todayResume
+       (btn main go) "Làm tiếp còn 38 phút" tới #/quiz/toan4-ck1-de3?cach=tiep, #todayOther "Chọn chủ đề khác →"; đúng 2 hành động.
+     - Tab Bài ôn, bên đề (khung U4): nút Đề 3 là nút vàng duy nhất (btn main sm), có span.part-ic "◐" (aria-hidden), aria-label "Toán 4 · Cuối
+       kì I · Đề 3, đang làm dở 6 trên 25 câu, nên làm trước". Chạm Đề 3 (?cach=thi): màn mở đề có #qResume, không bắt đầu lượt mới (địa chỉ
+       #/quiz/toan4-ck1-de3). Bấm #qExam (khung U2): .confirm#qRestart ngay sau .modes "Bắt đầu lại từ câu 1? Lượt đang làm dở (6/25 câu) sẽ
+       bị bỏ.", button.btn.danger#qRestartYes "Bắt đầu lại", button.btn.ghost#qRestartNo "Thôi" (có focus); "Thôi" đóng hộp, lượt dở còn.
+     - Làm tiếp từ Hôm nay: "Câu 7/25", đồng hồ "Còn 37:…", bảng số câu có 6 ô đã trả lời; nộp bài: kết quả mode "exam", r 6, t 25;
+       ontap_resume_v1 không còn Đề 3. "Ôn lại câu sai", trả lời một câu rồi tải lại: không lưu (màn mở đề không có #qResume).
+     - Chủ đề: Ôn chủ đề "Danh từ" (?cach=on-luyen), làm 3 câu, tải lại: màn mở đề có #qResume "Làm tiếp · còn 7 câu"; tab Bài ôn, bên chủ đề:
+       dòng "Danh từ" ghi "Đang làm dở 3/10 câu" (trước đó "Đã ôn · đúng 8/10"), nút vàng "Ôn" là nút vàng duy nhất; chạm dòng (?cach=on-luyen):
+       màn mở đề có #qResume, không bắt đầu lượt mới. Hôm nay (hôm nay đã có kết quả, lượt dở vẫn đứng trước): h1 "Tiếng Việt · Danh từ", dòng
+       "Bạn đang làm dở: 3/10 câu.", #todayResume "Làm tiếp còn 7 câu" tới #/chu-de/4/tv/…?cach=tiep; chạm: "Câu 4/10"; làm hết: kết quả mode
+       "practice", t 10; lượt dở bị xóa.
+     - Hôm nay đã ôn xong (X61, khung U5): #today.done h1 "Hôm nay bạn đã ôn xong.", hình đại diện của Bin (span.av.lg 64px, hải cẩu đội mũ),
+       không có hình hải cẩu tung bóng.
+     - Tiếng Anh: Tiếng Anh 4 · Cuối kì I · Đề 1, ôn luyện, làm 2 câu, tải lại: #qResume "Continue · 23 left", "2 of 25 done. Your answers are
+       saved on this device.", không có chữ cái tiếng Việt; bấm #qPractice: #qRestart bằng tiếng Anh; "Start again": lượt mới ở câu 1, lượt dở bị bỏ.
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux16/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux16/. */
+  const OUTUX16 = OUT + "ux16/"; fs.mkdirSync(OUTUX16, { recursive: true });
+  const ux16 = { problems: [], shots: [] }, UX16_SHOTS = ["bo-qua-han", "dung", "mo-de-lam-tiep", "hom-nay-lam-tiep", "bai-on-lam-do", "hoi-lai", "lam-tiep", "chu-de-lam-do", "hom-nay-chu-de", "hom-nay-da-on", "tieng-anh"];
+  {
+    const w = {}; require("vm").runInNewContext(fs.readFileSync(ROOT + "js/quiz.js", "utf8"), { window: w });
+    const T = w.Quiz.TXT, en = [T.en.appResume(38, 17), T.en.appResume(1, 17), T.en.appResume(0, 17), T.en.appResumeNote(6, 25), T.en.appRestart.ask(6, 25), T.en.appRestart.yes, T.en.appRestart.no];
+    ux16.txt = ["appResume", "appResumeNote", "appRestart"].every((k) => k in T.vi && k in T.en)
+      && T.vi.appResume(38, 17) === "Làm tiếp · còn 38 phút" && T.vi.appResume(0, 17) === "Làm tiếp · còn 17 câu"
+      && en.slice(0, 3).join("|") === "Continue · 38 minutes left|Continue · 1 minute left|Continue · 17 left"
+      && T.vi.appResumeNote(6, 25) === "Đã làm 6/25 câu. Câu trả lời lưu trên máy này." && en[3] === "6 of 25 done. Your answers are saved on this device."
+      && T.vi.appRestart.ask(6, 25) === "Bắt đầu lại từ câu 1? Lượt đang làm dở (6/25 câu) sẽ bị bỏ." && T.vi.appRestart.yes === "Bắt đầu lại" && T.vi.appRestart.no === "Thôi"
+      && en.slice(4).join("|") === "Start again from question 1? Your unfinished attempt (6 of 25) will be dropped.|Start again|Cancel" && !en.some((x) => CHU_VIET.test(x));
+  }
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX16: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX16: " + m.text()); });
+    const r = (ux16[scheme] = { dialogs: [] });
+    p.on("dialog", (d) => { r.dialogs.push(d.type()); d.accept().catch(() => {}); }); // tải lại khi đang làm: trình duyệt hỏi (beforeunload), đồng ý
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux16.problems.push(`UX16 · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true); await p.screenshot({ path: `${OUTUX16}${n}-${scheme}.png`, fullPage: true }); await pinTabs(p, false);
+      ux16.shots.push(`${n}-${scheme}`);
+    };
+    const txt = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
+    const home = async () => { await p.goto(BASE + "/#/home"); await p.reload(); await p.waitForSelector("#today"); await p.waitForTimeout(150); };
+    const practice = async (q) => { await p.goto(BASE + "/#/practice" + q); await p.reload(); await p.waitForSelector("#allPractice"); await p.waitForTimeout(150); };
+    // mở một địa chỉ: tải lại để đọc dữ liệu mới (địa chỉ có ?cach= thì không: app bắt đầu lượt rồi bỏ ?cach khỏi địa chỉ)
+    const open = async (hash, sel) => { await p.goto(BASE + "/" + hash); if (!hash.includes("?cach=")) await p.reload(); await p.waitForSelector(sel); await p.waitForTimeout(150); };
+    // tải lại trang khi đang làm (trình duyệt hỏi: đồng ý), chờ màn mở đề
+    const reload = async (sel) => { await p.reload(); await p.waitForSelector(sel || ".modes"); await p.waitForTimeout(150); };
+    // lượt dở của Bin trong ontap_resume_v1 ({ <mã đề>: lượt })
+    const saved = () => p.evaluate((id) => { try { return JSON.parse(localStorage.getItem("ontap_resume_v1") || "{}")[id] || {}; } catch (e) { return { bad: true }; } }, ids.Bin);
+    // kết quả hôm nay của một đề: "mode|r|t", cũ trước
+    const results = (ref) => p.evaluate((ref) => { const t = new Date(); t.setHours(0, 0, 0, 0);
+      return Store.resultsFor(Store.sessionUser().id).filter((x) => x.refId === ref && new Date(x.at) >= t).reverse().map((x) => [x.mode, x.r, x.t].join("|")); }, ref);
+    // thẻ Hôm nay: lớp, tên, lí do, các nút (lớp, chữ, địa chỉ), nhóm nút, các hành động đang hiện trong #view; hình ở thẻ đã ôn
+    const card = () => p.evaluate(() => {
+      const m = document.querySelector("#today"), q = (s) => document.querySelector(s), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), gm = m.querySelector(".go-modes");
+      const b = (s) => (q(s) ? { cls: [...q(s).classList].sort().join(" "), t: f(q(s)), href: q(s).getAttribute("href"), play: !!q(s).querySelector("svg path[d='M7 5v14l11-7z']") } : null);
+      const av = m.querySelector(".done-head > .av.lg"), img = av && av.querySelector("img.art"), box = av && av.getBoundingClientRect();
+      return { cls: [...m.classList].sort().join(" "), h1: f(m.querySelector("h1")), why: f(m.querySelector("h1 + p")), resume: b("#todayResume"), other: b("#todayOther"),
+        group: gm ? gm.getAttribute("role") + "|" + gm.getAttribute("aria-label") : "", acts: [...document.querySelectorAll("#view a, #view button")].filter((x) => x.checkVisibility()).map((x) => x.id || f(x)),
+        av: av ? [Math.round(box.width) + "x" + Math.round(box.height), img ? img.getAttribute("src") : f(av)].join("|") : "", bong: m.querySelectorAll('img[src*="hai-cau-bong"]').length };
+    });
+    // màn mở đề: thẻ cách làm theo thứ tự (* thẻ chính), chữ của #qResume, đang làm (có #qzProg), địa chỉ
+    const opening = () => p.evaluate(() => { const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), q = (s) => document.querySelector(s);
+      return { modes: [...document.querySelectorAll(".modes > .mode")].map((x) => x.id + (x.classList.contains("main") ? "*" : "")).join(), head: f(q("#qResume b")), note: f(q("#qResume .small")),
+        play: !!q("#qResume svg path[d='M7 5v14l11-7z']"), inner: q("#qResume") ? q("#qResume").innerText : "", run: !!q("#qzProg"), hash: location.hash }; });
+    // nút đề của một môn ở nhóm cuối kì I (bên "Làm đề như thi"); tiến độ của nhóm; các nút vàng của tab
+    const examRow = (sub) => p.evaluate((sub) => { const g = document.querySelector('#allPractice details.grp[data-grp="ck1-l4"]'), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : "");
+      const row = g && [...g.querySelectorAll(".item.subj")].find((x) => x.querySelector(".grow > b").textContent === sub);
+      return { prog: f(g && g.querySelector(".grp-prog .prog-txt")), mains: document.querySelectorAll("#allPractice .btn.main").length,
+        btns: row ? [...row.querySelectorAll(".des a")].map((a) => ({ t: f(a), cls: [...a.classList].sort().join(" "), ck: !!a.querySelector(".done-ic"), part: a.querySelector(".part-ic") ? a.querySelector(".part-ic").getAttribute("aria-hidden") + ":" + a.querySelector(".part-ic").textContent : "",
+          aria: a.getAttribute("aria-label"), href: a.getAttribute("href") })) : [] }; }, sub);
+    const topicRow = (t) => p.evaluate((t) => { const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : "");
+      const a = [...document.querySelectorAll('#allPractice details.grp[data-grp="ck1-l4"] a.trow')].find((x) => x.querySelector(".grow b").textContent.trim() === t);
+      return a ? { line: f(a.querySelector(".grow .small")), end: f(a.querySelector(".t-end")), main: !!a.querySelector(".btn.main"), aria: a.getAttribute("aria-label"), href: a.getAttribute("href"),
+        mains: [...document.querySelectorAll("#allPractice .btn.main")].map((x) => (x.closest("a.trow") ? "trow:" + x.closest("a.trow").querySelector(".grow b").textContent.trim() : x.getAttribute("href"))).join() } : null; }, t);
+    // trả lời đúng n câu (ôn luyện: Kiểm tra rồi đi tiếp; làm như thi: Trả lời); Q: câu hỏi của đề
+    const play = async (Q, n, exam, label) => {
+      for (let i = 0; i < n; i++) {
+        const q = await currentOn(p, Q);
+        if (!q || !(await answerOn(p, q, true))) { ux16.problems.push(`UX16 · ${scheme} · ${label}: không trả lời được câu ${i + 1}`); return false; }
+        if (!exam) await p.click("#qzGo");
+        await p.waitForTimeout(40);
+      }
+      return true;
+    };
+    const qsOf = (id) => p.evaluate(async (id) => { await Store.loadBank(id); return Store.bank(id).questions; }, id);
+
+    await p.clock.install({ time: new Date("2026-12-08T19:45:00") });
+    await p.goto(BASE + "/");
+    await p.evaluate((bin) => {
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1")), b = d.users.find((x) => x.id === bin);
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)); // lịch mặc định
+      const mk = (o, i) => Object.assign({ id: "ux16-" + i, userId: bin, source: "bank", s: 300, wrongTopics: [] }, o, { at: new Date(o.at).toISOString() });
+      d.results = d.results.filter((x) => x.userId !== bin).concat([
+        { refId: "chu-de:4:tv:Danh từ", subject: "Tiếng Việt", label: "Tiếng Việt 4 · Ôn chủ đề · Danh từ", mode: "practice", r: 8, t: 10, at: "2026-12-01T19:00:00" },
+        { refId: "chu-de:4:tv:Danh từ chung, danh từ riêng", subject: "Tiếng Việt", label: "Tiếng Việt 4 · Ôn chủ đề · Danh từ chung, danh từ riêng", mode: "practice", r: 6, t: 10, at: "2026-12-03T19:00:00" },
+        { refId: "chu-de:4:toan:Số có nhiều chữ số", subject: "Toán", label: "Toán 4 · Ôn chủ đề · Số có nhiều chữ số", mode: "practice", r: 9, t: 10, at: "2026-12-05T19:00:00" },
+        { refId: "toan4-ck1-de1", subject: "Toán", label: "Toán 4 · Cuối kì I · Đề 1", mode: "practice", r: 20, t: 25, s: 1500, at: "2026-12-06T19:00:00" },
+        { refId: "chu-de:4:toan:Làm tròn số", subject: "Toán", label: "Toán 4 · Ôn chủ đề · Làm tròn số", mode: "part", r: 3, t: 4, at: "2026-12-07T19:00:00" }].map(mk));
+      b.avatar = "hai-cau-mu"; // hình đại diện như khung U3–U5
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1", "ontap_resume_v1"].forEach((k) => localStorage.removeItem(k));
+    }, ids.Bin);
+    await p.evaluate(() => Store.setSession(null)); await p.reload();
+    await p.click(`.tile[data-u="${ids.Bin}"]`); await p.fill("#pinIn", PINS.Bin); await p.waitForSelector("#today"); await p.waitForTimeout(200);
+    r.vis = await p.evaluate(() => document.visibilityState);
+
+    // Bỏ: lượt 8 ngày trước (Đề 1) bị xóa khi đọc; lượt 6 ngày trước (Đề 2, ôn luyện, 2 câu) là bài chính
+    await p.evaluate(async (bin) => {
+      const mk = async (id, days) => { await Store.loadBank(id); const keys = Store.bank(id).questions.map(Quiz.key);
+        return { mode: "practice", keys, order: keys.map(() => null), ans: keys.map((k, i) => (i < 2 ? { g: 0 } : null)), idx: 2, used: 300, at: new Date(Date.now() - days * 864e5).toISOString() }; };
+      localStorage.setItem("ontap_resume_v1", JSON.stringify({ [bin]: { "tv4-ck1-de1": await mk("tv4-ck1-de1", 8), "tv4-ck1-de2": await mk("tv4-ck1-de2", 6) } }));
+    }, ids.Bin);
+    await home();
+    r.stale = Object.assign(await card(), { left: Object.keys(await saved()).join() });
+    await check("Hôm nay, lượt dở 6 ngày trước"); await snap("bo-qua-han");
+    await p.evaluate(() => localStorage.removeItem("ontap_resume_v1"));
+
+    // Dừng: ôn luyện Toán Đề 2, làm 5 câu, "← Thoát", "Dừng"
+    await practice("?cach=thi"); r.prog0 = (await examRow("Toán")).prog;
+    const Q2 = await qsOf("toan4-ck1-de2");
+    await open("#/quiz/toan4-ck1-de2", "#qPractice"); await p.click("#qPractice"); await p.waitForSelector("#qzProg");
+    await play(Q2, 5, false, "Đề 2");
+    r.stopAt = await txt("#qzProg");
+    await p.click("#qzExit"); await p.waitForSelector("#qzYes"); r.stopAsk = await txt("#qzYes"); await p.click("#qzYes"); await p.waitForSelector("#qzScore");
+    r.stopSaved = (await results("toan4-ck1-de2")).join(); r.stopLeft = Object.keys(await saved()).join();
+    await check("kết quả lượt dừng");
+    await practice("?cach=thi"); r.stopRow = await examRow("Toán");
+    await check("tab Bài ôn sau khi dừng"); await snap("dung");
+    await home(); r.stopToday = await card();
+    await p.goto(BASE + "/#/results"); await p.waitForSelector("#allResults");
+    r.stopLine = await p.$$eval("#allResults .item", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ").trim()).find((t) => t.includes("Cuối kì I · Đề 2")) || "");
+
+    // Bị ngắt: làm như thi Đề 3, trả lời 6 câu, 2 phút sau tải lại trang
+    const Q3 = await qsOf("toan4-ck1-de3");
+    await open("#/quiz/toan4-ck1-de3", "#qExam"); await p.click("#qExam"); await p.waitForSelector("#qzTimer");
+    await play(Q3, 6, true, "Đề 3");
+    r.at6 = await txt("#qzProg");
+    await p.clock.setSystemTime(new Date((await nowIn(p)) + 120000));
+    await p.waitForFunction(() => /^Còn 37:\d\d$/.test(document.querySelector("#qzTimer").textContent.replace(/\s+/g, " ").trim()), null, { timeout: 5000 }).catch(() => ux16.problems.push(`UX16 · ${scheme}: đồng hồ không chạy sau 2 phút`));
+    await reload("#qResume");
+    const s3 = (await saved())["toan4-ck1-de3"] || {};
+    r.s3 = { mode: s3.mode, keys: (s3.keys || []).length, ans: (s3.ans || []).filter(Boolean).length, idx: s3.idx, used: s3.used };
+    r.open3 = await opening();
+    await check("màn mở đề có lượt dở"); await snap("mo-de-lam-tiep");
+    await home(); r.t3 = await card();
+    await check("Hôm nay, làm tiếp đề"); await snap("hom-nay-lam-tiep");
+    // tab Bài ôn: Đề 3 có ◐, là nút vàng; chạm: màn mở đề có #qResume (không bắt đầu lượt mới); #qExam hỏi lại; "Thôi" giữ lượt dở
+    await practice("?cach=thi"); r.row3 = await examRow("Toán");
+    await check("tab Bài ôn, đề làm dở"); await snap("bai-on-lam-do");
+    await p.click('#allPractice details.grp[data-grp="ck1-l4"] a[href^="#/quiz/toan4-ck1-de3"]'); await p.waitForSelector("#qResume"); await p.waitForTimeout(150);
+    r.tap3 = await opening();
+    await p.click("#qExam"); await p.waitForSelector("#qRestart");
+    r.ask = await p.evaluate(() => { const b = document.querySelector("#qRestart"), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), cls = (s) => { const x = document.querySelector(s); return x ? x.tagName.toLowerCase() + "." + [...x.classList].sort().join(".") : ""; };
+      return { cls: [...b.classList].join(), after: !!b.previousElementSibling && b.previousElementSibling.classList.contains("modes"), q: f(b.firstElementChild), yes: cls("#qRestartYes") + ":" + f(document.querySelector("#qRestartYes")),
+        no: cls("#qRestartNo") + ":" + f(document.querySelector("#qRestartNo")), focus: document.activeElement && document.activeElement.id }; });
+    await check("hỏi lại khi bắt đầu lại"); await snap("hoi-lai");
+    await p.click("#qRestartNo"); await p.waitForTimeout(100);
+    r.kept = { box: !!(await p.$("#qRestart")), ans: (((await saved())["toan4-ck1-de3"] || {}).ans || []).filter(Boolean).length, run: !!(await p.$("#qzProg")) };
+    // làm tiếp từ Hôm nay: câu 7/25, 6 câu đã trả lời; nộp bài
+    await home(); await p.click("#todayResume"); await p.waitForSelector("#qzProg"); await p.waitForTimeout(150);
+    r.cont = { prog: await txt("#qzProg"), timer: await txt("#qzTimer"), hash: await p.evaluate(() => location.hash) };
+    await p.click("#qzProg"); await p.waitForSelector("#qzGrid:not([hidden])");
+    r.cont.cells = await p.$$eval("#qzGrid .qz-cell.st-ans", (l) => l.length);
+    await check("làm tiếp, bảng số câu"); await snap("lam-tiep");
+    await p.click("#qzProg");
+    await p.click("#qzSubmit"); await p.waitForSelector("#qzYes"); await p.click("#qzYes"); await p.waitForSelector("#qzScore");
+    r.done3 = { saved: (await results("toan4-ck1-de3")).join(), left: Object.keys(await saved()).join() };
+    await check("kết quả đề làm tiếp");
+    // "Ôn lại câu sai" không được lưu: trả lời một câu rồi tải lại
+    await p.click("#qzRetry"); await p.waitForSelector("#qzProg");
+    await play(Q3, 1, false, "Ôn lại câu sai");
+    await reload(".modes");
+    r.retry = { resume: !!(await p.$("#qResume")), left: Object.keys(await saved()).join() };
+
+    // Chủ đề "Danh từ": làm 3 câu, tải lại
+    const DT = "#/chu-de/4/tv/" + encodeURIComponent("Danh từ");
+    await practice("?cach=chu-de"); r.dt0 = await topicRow("Danh từ");
+    await open(DT + "?cach=on-luyen", "#qzProg");
+    const QT = await p.evaluate(() => Store.banks(4).filter((b) => b.seed && b.file === "4-tv.js").flatMap((b) => b.questions || []));
+    await play(QT, 3, false, "Danh từ");
+    await reload("#qResume");
+    r.dtOpen = await opening();
+    await check("màn mở đề chủ đề có lượt dở");
+    await practice("?cach=chu-de"); r.dt = await topicRow("Danh từ");
+    await check("tab Bài ôn, chủ đề làm dở"); await snap("chu-de-lam-do");
+    await p.evaluate(() => { const a = [...document.querySelectorAll('#allPractice details.grp[data-grp="ck1-l4"] a.trow')].find((x) => x.querySelector(".grow b").textContent.trim() === "Danh từ"); a.closest("details").open = true; a.click(); });
+    await p.waitForSelector("#qResume"); await p.waitForTimeout(150); r.dtTap = await opening();
+    await home(); r.tT = await card();
+    await check("Hôm nay, làm tiếp chủ đề"); await snap("hom-nay-chu-de");
+    await p.click("#todayResume"); await p.waitForSelector("#qzProg"); r.dtCont = await txt("#qzProg");
+    for (let i = 0; i < 12 && !(await p.$("#qzScore")) && (await p.$(".qcard .qtext")); i++) {
+      const q = await currentOn(p, QT);
+      if (!q || !(await answerOn(p, q, true))) { ux16.problems.push(`UX16 · ${scheme}: Danh từ, không trả lời được câu "${await txt(".qcard .qtext")}"`); break; }
+      await p.click("#qzGo"); await p.waitForTimeout(40);
+    }
+    await endRecap(p); await p.waitForSelector("#qzScore");
+    r.dtDone = { saved: (await results("chu-de:4:tv:Danh từ")).join(), left: Object.keys(await saved()).join() };
+    // Hôm nay đã ôn xong: hình đại diện của Bin (X61)
+    await home(); await p.waitForFunction(() => [...document.querySelectorAll("#today img.art")].every((i) => i.complete)).catch(() => {});
+    r.tDone = await card();
+    await check("Hôm nay đã ôn xong"); await snap("hom-nay-da-on");
+
+    // Tiếng Anh: làm 2 câu, tải lại; #qResume bằng tiếng Anh; "Start again"
+    const QE = await qsOf("ta4-ck1-de1");
+    await open("#/quiz/ta4-ck1-de1", "#qPractice"); await p.click("#qPractice"); await p.waitForSelector("#qzProg");
+    for (let i = 0; i < 2; i++) {
+      const q = await currentOn(p, QE);
+      const ok = !!q && (q.type === "tf" ? (await p.click(".opts .opt"), await p.click("#qzGo"), true) : await answerOn(p, q, true));
+      if (!ok) { ux16.problems.push(`UX16 · ${scheme}: Tiếng Anh, không trả lời được câu ${i + 1}`); break; }
+      await p.click("#qzGo"); await p.waitForTimeout(40);
+    }
+    await reload("#qResume");
+    r.en = await opening();
+    await check("màn mở đề Tiếng Anh có lượt dở"); await snap("tieng-anh");
+    await p.click("#qPractice"); await p.waitForSelector("#qRestart");
+    r.en.ask = [await txt("#qRestart > div"), await txt("#qRestartYes"), await txt("#qRestartNo")].join("|");
+    await p.click("#qRestartYes"); await p.waitForSelector("#qzProg"); await p.waitForTimeout(100);
+    r.en.again = { prog: await txt("#qzProg"), left: Object.keys(await saved()).join() };
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux16/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX16_SHOTS) {
+      if (!ux16.shots.includes(n + "-light") || !ux16.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX16}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX16}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("UX16:", JSON.stringify(ux16.light), "dark:", JSON.stringify(ux16.dark), "problems:", ux16.problems);
+  const ux16OK = !ux16.problems.length && ux16.txt && UX16_SHOTS.every((n) => ux16.shots.includes(n + "-light") && ux16.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux16[sc], DT = "#/chu-de/4/tv/" + encodeURIComponent("Danh từ"), PROG = "Đã làm 1/13 đề · đúng 80%";
+    const b = (row, lb) => row.btns.find((x) => x.t.replace(/^[✓◐]/, "") === lb) || {};
+    const resumeCard = (t, h1, why, small, href) => t.cls === "hero today" && t.h1 === h1 && t.why === why && !!t.resume && t.resume.cls === "btn go main" && t.resume.t === "Làm tiếp " + small
+      && t.resume.href === href && t.resume.play && !!t.other && t.other.cls === "linkbtn" && t.other.t === "Chọn chủ đề khác →" && t.other.href === "#/practice?cach=chu-de"
+      && t.acts.join() === "todayResume,todayOther" && t.group === "group|Làm tiếp";
+    return r.vis === "visible"
+      && resumeCard(r.stale, "Tiếng Việt · Đề 2", "Bạn đang làm dở: 2/25 câu.", "còn 23 câu", "#/quiz/tv4-ck1-de2?cach=tiep") && r.stale.left === "tv4-ck1-de2"
+      && r.prog0 === PROG && r.stopAt === "Câu 6/25" && r.stopAsk === "Dừng" && r.stopSaved === "part|5|5" && !r.stopLeft
+      && r.stopRow.prog === PROG && b(r.stopRow, "Đề 2").cls === "btn sm" && !b(r.stopRow, "Đề 2").ck && b(r.stopRow, "Đề 1").ck && !r.stopRow.mains
+      && !/\bdone\b/.test(r.stopToday.cls) && / · dừng giữa chừng/.test(r.stopLine)
+      && r.at6 === "Câu 7/25" && r.s3.mode === "exam" && r.s3.keys === 25 && r.s3.ans === 6 && r.s3.idx === 6 && r.s3.used >= 120 && r.s3.used < 180
+      && r.open3.modes === "qResume*,qPractice,qExam" && r.open3.head === "Làm tiếp · còn 38 phút" && r.open3.note === "Đã làm 6/25 câu. Câu trả lời lưu trên máy này." && r.open3.play && !r.open3.run
+      && r.open3.hash === "#/quiz/toan4-ck1-de3" && r.dialogs.length >= 3 && r.dialogs.every((d) => d === "beforeunload")
+      && resumeCard(r.t3, "Toán · Đề 3", "Bạn đang làm dở: 6/25 câu, còn 38 phút.", "còn 38 phút", "#/quiz/toan4-ck1-de3?cach=tiep")
+      && r.row3.mains === 1 && b(r.row3, "Đề 3").cls === "btn main sm" && b(r.row3, "Đề 3").part === "true:◐" && /^◐Đề\s3$/.test(b(r.row3, "Đề 3").t)
+      && b(r.row3, "Đề 3").aria === "Toán 4 · Cuối kì I · Đề 3, đang làm dở 6 trên 25 câu, nên làm trước" && b(r.row3, "Đề 1").ck && r.row3.prog === PROG
+      && r.tap3.modes === "qResume*,qPractice,qExam" && !r.tap3.run && r.tap3.hash === "#/quiz/toan4-ck1-de3"
+      && r.ask.cls === "confirm" && r.ask.after && r.ask.q === "Bắt đầu lại từ câu 1? Lượt đang làm dở (6/25 câu) sẽ bị bỏ." && r.ask.yes === "button.btn.danger:Bắt đầu lại"
+      && r.ask.no === "button.btn.ghost:Thôi" && r.ask.focus === "qRestartNo" && !r.kept.box && r.kept.ans === 6 && !r.kept.run
+      && r.cont.prog === "Câu 7/25" && /^Còn 37:\d\d$/.test(r.cont.timer) && r.cont.hash === "#/quiz/toan4-ck1-de3" && r.cont.cells === 6
+      && r.done3.saved === "exam|6|25" && !r.done3.left && !r.retry.resume && !r.retry.left
+      && !!r.dt0 && r.dt0.line === "Đã ôn · đúng 8/10"
+      && r.dtOpen.modes === "qResume*,qPractice" && r.dtOpen.head === "Làm tiếp · còn 7 câu" && r.dtOpen.note === "Đã làm 3/10 câu. Câu trả lời lưu trên máy này."
+      && !!r.dt && r.dt.line === "Đang làm dở 3/10 câu" && r.dt.main && r.dt.end === "Ôn" && r.dt.mains === "trow:Danh từ" && r.dt.aria === "Danh từ, đang làm dở 3 trên 10 câu, nên ôn trước"
+      && r.dtTap.modes === "qResume*,qPractice" && !r.dtTap.run && r.dtTap.hash === DT
+      && resumeCard(r.tT, "Tiếng Việt · Danh từ", "Bạn đang làm dở: 3/10 câu.", "còn 7 câu", DT + "?cach=tiep") && r.dtCont === "Câu 4/10"
+      && /^practice\|\d+(\.\d+)?\|10$/.test(r.dtDone.saved) && !r.dtDone.left
+      && r.tDone.cls === "done hero today" && r.tDone.h1 === "Hôm nay bạn đã ôn xong." && r.tDone.av === "64x64|icons/avatars/hai-cau-mu.svg" && !r.tDone.bong
+      && r.en.modes === "qResume*,qPractice,qExam" && r.en.head === "Continue · 23 left" && r.en.note === "2 of 25 done. Your answers are saved on this device." && !CHU_VIET.test(r.en.inner)
+      && r.en.ask === "Start again from question 1? Your unfinished attempt (2 of 25) will be dropped.|Start again|Cancel" && r.en.again.prog === "1 of 25" && !r.en.again.left;
+  });
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -6712,7 +7008,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
