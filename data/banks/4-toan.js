@@ -9,7 +9,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      SGK Toán 4 tập một in năm 2026 (mã G1HH4T001h26): câu gần câu chữ, bài tập hay hình của sách đã soạn lại (giữ chủ đề,
      mức độ, dạng câu), không chép bối cảnh và số liệu của bài tập trong sách. */
   "toan4-ck1-de1": {
-    note: "Toàn bộ chương trình học kì I (Bài 1–37), sách Kết nối tri thức. Có lời giải từng câu.",
+    note: "Toàn bộ chương trình học kì I (Bài 1–37), sách Kết nối tri thức.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số “Ba trăm linh năm nghìn bốn trăm hai mươi” viết là:", o: ["305 420", "300 542", "350 420", "305 042"], x: "Ba trăm linh năm nghìn là 305 nghìn, bốn trăm hai mươi là 420. Viết liền: 305 420.", lv: 1 },
       { topic: "Số có nhiều chữ số", type: "mc", q: "Trong số 47 256 913, chữ số 7 thuộc hàng nào?", o: ["Hàng triệu", "Hàng chục triệu", "Hàng trăm nghìn", "Hàng chục nghìn"], x: "Tách lớp: 47 | 256 | 913. Chữ số 4 ở hàng chục triệu, chữ số 7 ở hàng triệu.", lv: 1 },
@@ -39,7 +39,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-ck1-de2": {
-    note: "Toàn bộ chương trình học kì I (Bài 1–37), sách Kết nối tri thức. Có lời giải từng câu.",
+    note: "Toàn bộ chương trình học kì I (Bài 1–37), sách Kết nối tri thức.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số 2 050 300 đọc là:", o: ["Hai triệu không trăm năm mươi nghìn ba trăm", "Hai triệu năm trăm nghìn ba trăm", "Hai trăm linh năm nghìn ba trăm", "Hai triệu không trăm năm mươi nghìn không trăm ba mươi"], x: "Tách lớp: 2 | 050 | 300. Đọc: hai triệu, không trăm năm mươi nghìn, ba trăm.", lv: 1 },
       { topic: "Số có nhiều chữ số", type: "fill", q: "Giá trị của chữ số 8 trong số 3 816 405 là ___", ans: ["800 000", "800 nghìn", "8 trăm nghìn", "tám trăm nghìn"], x: "Tách lớp: 3 | 816 | 405. Chữ số 8 ở hàng trăm nghìn nên có giá trị 800 000.", lv: 1 },
@@ -358,7 +358,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tính”. Đáp án tính lại bằng tests/toan4-gk1.js. Câu tự soạn, đã dò với sách bản in năm 2026: không câu nào theo khung câu,
      hình của sách. */
   "toan4-gk1-de1": {
-    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số 45 207 đọc là:", o: ["Bốn mươi lăm nghìn hai trăm linh bảy", "Bốn mươi lăm nghìn hai trăm bảy mươi", "Bốn trăm năm mươi nghìn hai trăm linh bảy", "Bốn mươi lăm nghìn không trăm hai mươi bảy"],
         x: "Tách lớp: 45 | 207. Đọc lớp nghìn: bốn mươi lăm nghìn; đọc lớp đơn vị: hai trăm linh bảy (chữ số hàng chục là 0 nên đọc “linh”).", lv: 1 },
@@ -414,7 +414,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-gk1-de2": {
-    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số “Sáu triệu không trăm bốn mươi nghìn năm trăm” viết là:", o: ["6 040 500", "6 400 500", "6 040 050", "604 500"],
         x: "Sáu triệu: lớp triệu là 6. Không trăm bốn mươi nghìn: lớp nghìn là 040. Năm trăm: lớp đơn vị là 500. Viết liền: 6 040 500.", lv: 1 },

@@ -6,7 +6,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ghi ở Phiên N3 (nội dung, chủ đề giữ nguyên); đề 1, đề 2 cùng các câu riêng của "khoahoc4-ck1-ngau-nhien" bên dưới là
      kho của đề ngẫu nhiên. */
   "khoahoc4-ck1-de1": {
-    note: "Học kì I, sách Kết nối tri thức: Chủ đề Chất (nước, không khí), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật. Có lời giải từng câu.",
+    note: "Học kì I, sách Kết nối tri thức: Chủ đề Chất (nước, không khí), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật.",
     questions: [
       { topic: "Tính chất của nước", type: "mc", q: "Nước tinh khiết có đặc điểm nào sau đây?", o: ["Không màu, không mùi, không vị", "Màu trắng đục, không mùi", "Không màu, có vị ngọt nhẹ", "Không màu, có mùi thơm"], x: "Nước tinh khiết trong suốt, không màu, không mùi, không vị.", lv: 1 },
       { topic: "Tính chất của nước", type: "tf", q: "Nước có thể tự chảy từ chỗ thấp lên chỗ cao.", a: false, x: "Nước chảy từ chỗ cao xuống chỗ thấp và lan ra khắp mọi phía.", lv: 1 },

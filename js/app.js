@@ -14,8 +14,11 @@
   /* Chữ có " · " (tên đề, tên kì thi, dòng tóm tắt): khoảng trắng ngay trước dấu "·" thành khoảng trắng không ngắt (U+00A0, &nbsp;),
      để khi xuống dòng dấu "·" ở cuối dòng trên chứ không mở đầu dòng dưới (L26). Dùng sau esc() cho chữ hiện ở tiêu đề và thẻ;
      không dùng cho aria-label, dữ liệu lưu. js/quiz.js có bản giống hệt cho nhãn tên đề khi làm bài. Tên hiển thị "Đề N", "Đề trộn"
-     (tiếng Anh "Test N", "Mixed test"; Quiz.title, Phiên UX23a) cũng không tách dòng. */
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test/g, (x) => x.replace(/ /g, "\u00a0"));
+     (tiếng Anh "Test N", "Mixed test"; Quiz.title, Phiên UX23a) cũng không tách dòng. Bốn tên kì kiểm tra định kì "Giữa kì I", "Giữa kì
+     II", "Cuối kì I", "Cuối năm" và bản tiếng Anh "Mid-term 1", "Mid-term 2", "End-of-term 1", "End-of-year" (TERMS của js/quiz.js) giữ
+     liền (Phiên UX24, X74): khoảng trắng thành U+00A0, gạch nối thành U+2011 (gạch nối không ngắt), nên tên đề ngắt ở "·" ("Toán 4 · /
+     Cuối kì I · Đề 1"). Tên đề thi thử ("Thi thử tốt nghiệp", "Mock …") giữ như cũ. Kiểm thử đọc chữ thì đổi U+2011 về "-". */
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
   const view = $("#view"), who = $("#who"), foot = $(".foot");
   const MODULES = window.ONTAP_MODULES || [];
   const modById = (id) => MODULES.find((m) => m.id === id) || null;
@@ -230,8 +233,11 @@
        rồi hỏi; đồng ý thì lùi về đúng địa chỉ đích;
      - tải lại, đóng tab: hộp hỏi của trình duyệt (beforeunload). Đề ngân hàng không nộp bài ở đây: lượt đã có câu trả lời còn trên máy
        để làm tiếp (Quiz.run lưu khi trang ẩn, pagehide; Phiên UX16, Resume).
-     guard = {busy(): còn bài làm dở?, ask, note, yes, no: chữ trên hộp, leave(): việc làm trước khi rời (nộp bài)}.
-              Chữ đổi theo bài đang làm thì thêm text() trả về {ask, note, yes, no}, đọc lúc mở hộp.
+     guard = {busy(): còn bài làm dở?, ask, note, yes, no: chữ trên hộp, leave(): việc làm trước khi rời (nộp bài),
+              later(): rời mà không nộp, giữ lượt dở (đề ngân hàng, Phiên UX24, X71)}.
+              Chữ đổi theo bài đang làm thì thêm text() trả về {ask, note, yes, no, later?}, đọc lúc mở hộp. Có later() và chữ later thì
+              dưới hàng nút có link thứ ba button.linkbtn#leaveLater (khung Q2; id khác #qzLater của hộp "← Thoát" vì hai hộp có thể cùng
+              mở): chạm thì gọi later() rồi đi tới chỗ con vừa chạm, như "Nộp bài".
               route() bỏ chốt; màn hình nào cần thì đặt lại. */
   let guard = null, shownHash = location.hash, leaving = null;
   const guardOn = () => !!(guard && guard.busy());
@@ -239,21 +245,25 @@
   function askLeave(to, viaHistory) {
     leaving = { to, viaHistory };
     if ($("#leaveBox")) return;
-    const g = guard, t = g.text ? g.text() : g, box = document.createElement("div");
+    const g = guard, t = g.text ? g.text() : g, lt = !!g.later && !!t.later, box = document.createElement("div");
     box.id = "leaveBox"; box.className = "leave";
     box.innerHTML = `<div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="leaveQ"${t.note ? ` aria-describedby="leaveNote"` : ""}>
       <b id="leaveQ">${esc(t.ask)}</b>${t.note ? `<span id="leaveNote">${esc(t.note)}</span>` : ""}
-      <div class="row"><button class="btn danger" id="leaveYes">${esc(t.yes)}</button><button class="btn main" id="leaveNo">${esc(t.no)}</button></div></div>`;
+      <div class="row"><button class="btn danger" id="leaveYes">${esc(t.yes)}</button><button class="btn main" id="leaveNo">${esc(t.no)}</button></div>
+      ${lt ? `<button type="button" class="linkbtn" id="leaveLater">${esc(t.later)}</button>` : ""}</div>`;
     document.body.append(box);
     const stay = $("#leaveNo");
     stay.onclick = closeLeave;
     box.onkeydown = (e) => { if (e.key === "Escape") closeLeave(); };
-    $("#leaveYes").onclick = () => {
+    // rời: việc của nút (nộp bài, hay giữ lượt dở) rồi bỏ chốt và đi tới địa chỉ đích
+    const out = (fn) => () => {
       const { to, viaHistory } = leaving; closeLeave();
-      if (g.leave) g.leave();
+      if (fn) fn();
       guard = null;
       if (viaHistory) history.back(); else go(to);
     };
+    $("#leaveYes").onclick = out(g.leave);
+    if (lt) $("#leaveLater").onclick = out(g.later);
     stay.focus();
   }
   function closeLeave() { const b = $("#leaveBox"); if (b) b.remove(); leaving = null; }
@@ -965,19 +975,21 @@
   }
   /* Các dòng môn của đề: mỗi môn một dòng (.item.subj), nút theo thứ tự của bks (examItems: Đề 1, Đề 2… rồi Đề trộn cuối hàng), chữ trên nút
      theo bankLabels (full: luôn ghi kèm tên kì, "Giữa kì I · Đề 1"); aria-label là tên hiển thị đầy đủ. Dòng môn (Phiên UX23a): "Mỗi đề 25
-     câu, 40 phút", đã làm "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút" (các đề khác số câu, số phút: "3 đề", "Đã làm 1/3 đề"); đề thi thử
-     "Mỗi đề 120 phút", "Đã làm 2/10 đề · mỗi đề 120 phút" (UX22). exam (bên "Làm đề như thi"): học sinh chạm đề có số phút, không phải đề
+     câu, 40 phút", đã làm "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút"; số câu, số phút của các đề trong dòng (cả Đề trộn) khác nhau thì ghi
+     khoảng: "Mỗi đề 25 câu, 35–40 phút", "Mỗi đề 25–30 câu, 40 phút" (rangeTxt, Phiên UX24, X76); có đề không ghi số phút thì chỉ ghi số
+     câu. Đề thi thử chỉ ghi số phút của các đề: "Mỗi đề 120 phút", "Đã làm 2/10 đề · mỗi đề 90–120 phút" (UX22, UX24); có đề thi thử không
+     ghi số phút thì "10 đề", "Đã làm 2/10 đề". exam (bên "Làm đề như thi"): học sinh chạm đề có số phút, không phải đề
      thi thử là vào thẳng lượt làm như thi (#/quiz/<mã>?cach=thi, UX22); đề thi thử, đề không có số phút, bố mẹ xem thử: tới màn mở đề.
      live: lượt dở của con (todayPick, Phiên UX16): nút đề có lượt dở có span.part-ic "◐" thay ✓, aria-label thêm ", đang làm dở 6 trên 25
      câu"; ?cach=thi không bắt đầu lượt mới mà ra màn mở đề có #qResume (quizScreen). */
+  const rangeTxt = (xs) => { const lo = Math.min(...xs), hi = Math.max(...xs); return lo === hi ? String(lo) : `${lo}–${hi}`; }; // 35, 40 → "35–40"
   function bankRows(bks, canPlay, full, dn, pick, exam, live) {
     const subs = new Map();
     bks.forEach((b) => { const k = subjOf(b); subs.set(k, (subs.get(k) || []).concat(b)); });
     return [...subs].map(([sub, list]) => {
       const fixed = list.filter((b) => !b.pool), nDone = fixed.filter((b) => dn.n[itemKey(b)]).length, mock = fixed.length && fixed.every(scoredBank);
-      const m = list[0].minutes, nq = qCount(list[0]);
-      const each = mock ? (m && fixed.every((b) => b.minutes === m) ? `mỗi đề ${m} phút` : "")
-        : list.every((b) => qCount(b) === nq && (+b.minutes || 0) === (+m || 0)) ? `mỗi đề ${nq} câu${m ? `, ${m} phút` : ""}` : "";
+      const mins = (mock ? fixed : list).map((b) => +b.minutes || 0), allMin = mins.every((x) => x > 0);
+      const each = mock ? (allMin ? `mỗi đề ${rangeTxt(mins)} phút` : "") : `mỗi đề ${rangeTxt(list.map(qCount))} câu${allMin ? `, ${rangeTxt(mins)} phút` : ""}`;
       const n = (fixed.length || list.length) + " đề";
       const info = nDone ? `Đã làm ${nDone}/${fixed.length} đề` + (each ? " · " + each : "") : each ? "M" + each.slice(1) : n;
       return `<div class="item subj"><span class="grow"><b>${esc(sub)}</b><span class="small muted">${info}</span></span>
@@ -1401,12 +1413,17 @@
       mark(uid, ids) { const o = read(); o[uid] = ids; mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* chỉ giữ trong bộ nhớ */ } }
     };
   })();
-  /* who: "bạn" ở trang của học sinh, "con" khi phụ huynh, quản trị xem hồ sơ của con. */
+  /* who: "bạn" ở trang của học sinh, "con" khi phụ huynh, quản trị xem hồ sơ của con.
+     Chuỗi 0 ngày (Phiên UX24, X73; khung Q3): không có ngọn lửa (.fire) và số 0; dòng đậm cỡ thường (<b>, không .big) "Chưa có chuỗi ngày ôn"
+     (con đã có kết quả: "Bắt đầu lại chuỗi ngày ôn"), dòng nhỏ "Ôn hôm nay là có chuỗi 1 ngày."; #goalTxt chỉ còn câu đầu (dòng nhỏ đã nhắc
+     ôn hôm nay). Chuỗi từ 1 ngày: "🔥 3 ngày liền" như trước. */
   function streakPanel(results, who) {
     const st = streak(results), wk = weekRow(results), n = wk.filter((d) => d.on).length, today = wk.some((d) => d.today && d.on), w = who || "bạn";
-    const goalTxt = n >= GOAL ? `Tuần này ${w} đã ôn đủ ${GOAL} ngày. Giỏi lắm!` : `Tuần này ${w} ôn ${n}/${GOAL} ngày.${today ? "" : " Hôm nay làm một bài là thêm một ngày."}`;
+    const goalTxt = n >= GOAL ? `Tuần này ${w} đã ôn đủ ${GOAL} ngày. Giỏi lắm!` : `Tuần này ${w} ôn ${n}/${GOAL} ngày.${today || !st ? "" : " Hôm nay làm một bài là thêm một ngày."}`;
+    const head = st ? `<span class="fire" aria-hidden="true">🔥</span><div class="stack tight"><b class="big">${st} ngày liền</b><span class="small muted">Chuỗi ngày ôn</span></div>`
+      : `<div class="stack tight"><b>${results.length ? "Bắt đầu lại chuỗi ngày ôn" : "Chưa có chuỗi ngày ôn"}</b><span class="small muted">Ôn hôm nay là có chuỗi 1 ngày.</span></div>`;
     return `<section class="panel streak" id="streak">
-      <div class="row between"><div class="row" style="gap:8px"><span class="fire" aria-hidden="true">🔥</span><div class="stack tight"><b class="big">${st} ngày liền</b><span class="small muted">Chuỗi ngày ôn</span></div></div>
+      <div class="row between"><div class="row" style="gap:8px">${head}</div>
         <span class="tag${n >= GOAL ? " ioe" : ""}">${n >= GOAL ? "Đạt mục tiêu tuần" : `Mục tiêu ${GOAL} ngày/tuần`}</span></div>
       <div class="week" role="list" aria-label="Các ngày trong tuần">${wk.map((d) => `<span class="wd${d.on ? " on" : ""}${d.today ? " now" : ""}${d.future ? " later" : ""}" role="listitem" aria-label="${d.name}: ${d.on ? "có ôn" : d.future ? "chưa tới" : "chưa ôn"}">${d.name}</span>`).join("")}</div>
       <p class="small" id="goalTxt">${goalTxt}</p></section>`;
@@ -2252,10 +2269,13 @@
       // Xem thử (phụ huynh, quản trị) không lưu điểm nên không cần hỏi.
       // Gọi qua run: "Làm lại" thay busy/answered/submit của lượt mới vào cùng đối tượng.
       // Chưa trả lời câu nào thì rời là thoát đề, không nộp (nộp cũng không lưu điểm).
+      // "Để sau" (Phiên UX24, X71; khung Q2): đã trả lời ít nhất một câu, không phải "Ôn lại câu sai", cả ôn luyện lẫn làm như thi, hộp có
+      // link #leaveLater (chữ L.later); later() lưu lượt dở và dừng đồng hồ (run.stop), không nộp, không lưu kết quả.
       if (u.role === "student") guard = {
         busy: () => run.busy(),
         leave: () => (run.answered() ? run.submit() : run.stop()),
-        text: () => (!run.answered() ? L.appLeaveNone : run.retry ? L.appLeaveRetry : run.exam ? L.appLeaveExam : L.appLeavePractice)
+        later: () => run.stop(),
+        text: () => (!run.answered() ? L.appLeaveNone : run.retry ? L.appLeaveRetry : Object.assign({ later: L.later }, run.exam ? L.appLeaveExam : L.appLeavePractice))
       };
     };
     /* Đề có lượt dở (Phiên UX16, khung U1, U2): thẻ #qResume là thẻ chính; bấm "Ôn luyện" hay "Làm như thi" thì hỏi lại ngay dưới .modes

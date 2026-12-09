@@ -7,7 +7,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Đoạn văn và câu hỏi tự soạn. Mức độ lv ghi ở Phiên N2 (nội dung, chủ đề giữ nguyên); hai đề cùng các câu riêng của
      "tv4-ck1-ngau-nhien" bên dưới là kho của đề ngẫu nhiên. */
   "tv4-ck1-de1": {
-    note: "Đọc hiểu và Luyện từ và câu học kì I, sách Kết nối tri thức tập 1. Đoạn văn tự soạn. Có lời giải từng câu.",
+    note: "Đọc hiểu và Luyện từ và câu học kì I, sách Kết nối tri thức tập 1. Đoạn văn tự soạn.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Lớp 4A có hai bạn rất khác nhau. Lan thích ngồi đọc truyện dưới gốc bàng. Còn Hùng thì mê đá cầu, giờ ra chơi nào cũng rủ các bạn ra sân. Một hôm, cô giáo giao cho hai bạn cùng làm tờ báo tường. Lan viết bài, Hùng vẽ tranh, và tờ báo của lớp được cả trường khen.” Lan thích làm gì?", o: ["Ngồi đọc truyện dưới gốc bàng", "Đá cầu ngoài sân", "Vẽ tranh trong lớp", "Rủ các bạn ra sân chơi"], x: "Câu thứ hai của đoạn văn viết: “Lan thích ngồi đọc truyện dưới gốc bàng.” Đá cầu và rủ bạn ra sân là sở thích của Hùng.", lv: 1 },
       { topic: "Đọc hiểu", type: "fill", q: "Đọc đoạn văn: “Lớp 4A có hai bạn rất khác nhau. Lan thích ngồi đọc truyện dưới gốc bàng. Còn Hùng thì mê đá cầu, giờ ra chơi nào cũng rủ các bạn ra sân. Một hôm, cô giáo giao cho hai bạn cùng làm tờ báo tường. Lan viết bài, Hùng vẽ tranh, và tờ báo của lớp được cả trường khen.” Khi làm báo tường, Lan viết bài, còn Hùng ___ tranh.", ans: ["vẽ"], x: "Đoạn văn viết: “Lan viết bài, Hùng vẽ tranh.” Hai bạn chia nhau phần việc để cùng làm tờ báo tường.", lv: 1 },
@@ -37,7 +37,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tv4-ck1-de2": {
-    note: "Đọc hiểu và Luyện từ và câu học kì I, sách Kết nối tri thức tập 1. Đoạn văn tự soạn. Có lời giải từng câu.",
+    note: "Đọc hiểu và Luyện từ và câu học kì I, sách Kết nối tri thức tập 1. Đoạn văn tự soạn.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Mai gom những vỏ chai nhựa bỏ đi ở góc bếp. Em rửa sạch, cắt đôi rồi sơn màu vàng, màu đỏ. Mấy hôm sau, trên bậu cửa sổ đã có một hàng chậu hoa nhỏ xinh. Bà nhìn những chậu hoa, cười khen cháu khéo tay. Mai vui lắm vì đã biến đồ bỏ đi thành đồ có ích.” Mai đã làm gì với những vỏ chai nhựa?", o: ["Làm thành những chậu hoa nhỏ", "Đem bán cho người thu mua", "Làm thành ô tô đồ chơi", "Bỏ vào thùng rác"], x: "Mai rửa sạch, cắt đôi, sơn màu vỏ chai, rồi trên bậu cửa sổ có “một hàng chậu hoa nhỏ xinh”.", lv: 1 },
       { topic: "Đọc hiểu", type: "fill", q: "Đọc đoạn văn: “Mai gom những vỏ chai nhựa bỏ đi ở góc bếp. Em rửa sạch, cắt đôi rồi sơn màu vàng, màu đỏ. Mấy hôm sau, trên bậu cửa sổ đã có một hàng chậu hoa nhỏ xinh. Bà nhìn những chậu hoa, cười khen cháu khéo tay. Mai vui lắm vì đã biến đồ bỏ đi thành đồ có ích.” Bà khen Mai là cháu khéo ___", ans: ["tay"], x: "Đoạn văn viết: “Bà nhìn những chậu hoa, cười khen cháu khéo tay.”", lv: 1 },
@@ -337,7 +337,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      trong câu, nhận ra câu, nhắc lại quy tắc là Biết; cho biết chủ ngữ, vị ngữ, trạng ngữ chỉ gì, tìm câu có bộ phận loại cho
      trước, nghĩa của tục ngữ là Hiểu; chọn hoặc thêm bộ phận cho câu, sửa câu, chọn từ ngữ hợp văn cảnh là Vận dụng. */
   "tv4-gk2-de1": {
-    note: "Đọc hiểu và Luyện từ và câu nửa đầu học kì II, sách Kết nối tri thức tập 2 (Bài 1–16). Đoạn văn tự soạn. Có lời giải từng câu.",
+    note: "Đọc hiểu và Luyện từ và câu nửa đầu học kì II, sách Kết nối tri thức tập 2 (Bài 1–16). Đoạn văn tự soạn.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Bà nội của Minh đã già, mắt bà không còn nhìn rõ nữa. Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe. Hôm bà bị cảm, Minh rót nước ấm mời bà uống, rồi lấy khăn lau mặt cho bà. Bà xoa đầu cháu, bảo có cháu ở bên, bà thấy khoẻ hẳn ra. Minh mỉm cười, lòng ấm áp lạ thường.” Tối nào, Minh cũng làm gì?", o: ["Ngồi bên bà, đọc truyện cho bà nghe", "Ngồi học bài đến khuya", "Xem ti vi cùng bà", "Đưa bà đi dạo quanh xóm"], x: "Câu thứ hai của đoạn văn viết: “Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe.”", lv: 1 },
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Bà nội của Minh đã già, mắt bà không còn nhìn rõ nữa. Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe. Hôm bà bị cảm, Minh rót nước ấm mời bà uống, rồi lấy khăn lau mặt cho bà. Bà xoa đầu cháu, bảo có cháu ở bên, bà thấy khoẻ hẳn ra. Minh mỉm cười, lòng ấm áp lạ thường.” Vì sao Minh đọc truyện cho bà nghe?", o: ["Vì mắt bà không còn nhìn rõ nữa", "Vì bà muốn Minh luyện đọc to", "Vì bà bị cảm", "Vì Minh muốn được bà khen"], x: "Câu đầu tiên cho biết bà đã già, mắt không còn nhìn rõ nữa, nên bà khó tự đọc. Minh đọc truyện để bà được nghe. Tối nào Minh cũng đọc, không phải chỉ hôm bà bị cảm.", lv: 2 },
@@ -367,7 +367,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tv4-gk2-de2": {
-    note: "Đọc hiểu và Luyện từ và câu nửa đầu học kì II, sách Kết nối tri thức tập 2 (Bài 1–16). Đoạn văn tự soạn. Có lời giải từng câu.",
+    note: "Đọc hiểu và Luyện từ và câu nửa đầu học kì II, sách Kết nối tri thức tập 2 (Bài 1–16). Đoạn văn tự soạn.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Trận lũ cuối thu cuốn trôi nhiều sách vở của các bạn học sinh vùng cao. Nghe tin ấy, lớp 4C rủ nhau quyên góp được hai thùng sách và một trăm quyển vở mới. Hoa còn viết một lá thư nhỏ, chúc các bạn sớm được trở lại trường. Cô giáo khen cả lớp đã biết sẻ chia với các bạn gặp khó khăn.” Vì sao các bạn học sinh vùng cao bị mất nhiều sách vở?", o: ["Vì trận lũ cuối thu cuốn trôi", "Vì các bạn để quên ở trường", "Vì đường đến trường quá xa", "Vì trời rét đậm kéo dài"], x: "Câu đầu tiên viết: “Trận lũ cuối thu cuốn trôi nhiều sách vở của các bạn học sinh vùng cao.”", lv: 1 },
       { topic: "Đọc hiểu", type: "fill", q: "Đọc đoạn văn: “Trận lũ cuối thu cuốn trôi nhiều sách vở của các bạn học sinh vùng cao. Nghe tin ấy, lớp 4C rủ nhau quyên góp được hai thùng sách và một trăm quyển vở mới. Hoa còn viết một lá thư nhỏ, chúc các bạn sớm được trở lại trường. Cô giáo khen cả lớp đã biết sẻ chia với các bạn gặp khó khăn.” Lớp 4C quyên góp được hai thùng sách và một trăm quyển ___ mới.", ans: ["vở"], x: "Đoạn văn viết: “…quyên góp được hai thùng sách và một trăm quyển vở mới.”", lv: 1 },

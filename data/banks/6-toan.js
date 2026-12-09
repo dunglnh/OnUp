@@ -6,7 +6,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tính chia hết, số nguyên tố, ƯCLN, BCNN, số nguyên, hình phẳng, chu vi và diện tích,
      hình có trục đối xứng, hình có tâm đối xứng. Câu tự soạn. */
   "toan6-ck1-de1": {
-    note: "Toàn bộ chương trình học kì I (Chương I–V, Bài 1–22), sách Kết nối tri thức. Có lời giải từng câu.",
+    note: "Toàn bộ chương trình học kì I (Chương I–V, Bài 1–22), sách Kết nối tri thức.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Cho tập hợp A = {x ∈ ℕ | 5 < x ≤ 9}. Viết tập hợp A bằng cách liệt kê các phần tử, ta được:", o: ["A = {6; 7; 8; 9}", "A = {5; 6; 7; 8; 9}", "A = {6; 7; 8}", "A = {5; 6; 7; 8}"], x: "x là số tự nhiên lớn hơn 5 (không lấy 5) và nhỏ hơn hoặc bằng 9 (lấy cả 9). Vậy A = {6; 7; 8; 9}.", lv: 2 },
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Số La Mã XVII biểu diễn số nào?", o: ["17", "15", "18", "22"], x: "XVII gồm bốn thành phần X, V, I, I có giá trị 10, 5, 1, 1. XVII = 10 + 5 + 1 + 1 = 17.", lv: 1 },
@@ -36,7 +36,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan6-ck1-de2": {
-    note: "Toàn bộ chương trình học kì I (Chương I–V, Bài 1–22), sách Kết nối tri thức. Có lời giải từng câu.",
+    note: "Toàn bộ chương trình học kì I (Chương I–V, Bài 1–22), sách Kết nối tri thức.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Tập hợp H = {x ∈ ℕ* | x ≤ 9} có bao nhiêu phần tử?", o: ["9", "10", "8", "11"], x: "ℕ* là tập hợp các số tự nhiên khác 0. H = {1; 2; 3; 4; 5; 6; 7; 8; 9}, có 9 phần tử.", lv: 2 },
       { topic: "Tập hợp các số tự nhiên", type: "tf", q: "Số La Mã XIX biểu diễn số 21.", a: false, x: "XIX gồm hai thành phần X và IX, có giá trị 10 và 9. XIX = 10 + 9 = 19. Số 21 viết là XXI.", lv: 1 },
@@ -213,7 +213,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nằm ở hai ô Vận dụng (ƯCLN và BCNN; Nhân, chia số nguyên), nên mỗi lần rút có nhiều nhất 2 câu tự luận. Câu về số âm dùng câu
      trả lời bằng số hoặc trắc nghiệm (L33). Đáp án tính lại bằng tests/toan6-gk1.js. Câu tự soạn. */
   "toan6-gk1-de1": {
-    note: "Chương I–II (Bài 1–12), sách Kết nối tri thức. Đề không có câu về số nguyên, dành cho lớp chưa học Chương III. Có lời giải từng câu.",
+    note: "Chương I–II (Bài 1–12), sách Kết nối tri thức. Đề không có câu về số nguyên, dành cho lớp chưa học Chương III.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Tập hợp các chữ số của số 2 026 là:", o: ["{0; 2; 6}", "{2; 0; 2; 6}", "{2 026}", "{2; 6}"],
         x: "Số 2 026 có các chữ số 2, 0, 2, 6. Mỗi phần tử của một tập hợp chỉ được viết một lần (thứ tự viết không quan trọng), nên tập hợp các chữ số là {0; 2; 6}. Cách viết {2; 0; 2; 6} lặp lại chữ số 2; {2 026} là tập hợp có một phần tử là số 2 026; {2; 6} thiếu chữ số 0.", lv: 1 },
@@ -268,7 +268,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan6-gk1-de2": {
-    note: "Chương I–III (Bài 1–17), sách Kết nối tri thức. Có lời giải từng câu.",
+    note: "Chương I–III (Bài 1–17), sách Kết nối tri thức.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Tập hợp các số tự nhiên lớn hơn 5 và không vượt quá 11 được viết là:", o: ["{x ∈ ℕ | 5 < x ≤ 11}", "{x ∈ ℕ | 5 ≤ x ≤ 11}", "{x ∈ ℕ | 5 < x < 11}", "{x ∈ ℕ | 5 ≤ x < 11}"],
         x: "“Lớn hơn 5” viết là 5 < x (không lấy số 5); “không vượt quá 11” nghĩa là nhỏ hơn hoặc bằng 11, viết là x ≤ 11 (lấy cả số 11). Vậy tập hợp đó là {x ∈ ℕ | 5 < x ≤ 11} = {6; 7; 8; 9; 10; 11}.", lv: 1 },
@@ -574,7 +574,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (ma trận trong data/banks/index.js). Câu tự soạn; đáp án tính lại bằng tests/toan6-gk2.js. Câu về số âm dùng trắc nghiệm
      hoặc câu trả lời bằng số (L33). */
   "toan6-gk2-de1": {
-    note: "Nửa đầu học kì II (Bài 23–35, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm. Có lời giải từng câu.",
+    note: "Nửa đầu học kì II (Bài 23–35, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm.",
     questions: [
       { topic: "Phân số bằng nhau", type: "mc", q: "Cách viết nào dưới đây cho ta một phân số?", o: ["−5/9", "6/0", "1,5/4", "3/0,2"],
         x: "Phân số a/b có tử số a và mẫu số b là các số nguyên, b ≠ 0. −5/9 có tử −5 và mẫu 9 đều là số nguyên nên là phân số. 6/0 có mẫu bằng 0; 1,5/4 và 3/0,2 có tử hoặc mẫu không phải số nguyên.", lv: 1 },
@@ -633,7 +633,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan6-gk2-de2": {
-    note: "Nửa đầu học kì II (Bài 23–35, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm. Có lời giải từng câu.",
+    note: "Nửa đầu học kì II (Bài 23–35, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm.",
     questions: [
       { topic: "Phân số bằng nhau", type: "tf", q: "Hai phân số −3/5 và 6/−10 bằng nhau.", a: true,
         x: "Áp dụng quy tắc bằng nhau của hai phân số: (−3) · (−10) = 30 và 5 · 6 = 30. Hai tích bằng nhau nên −3/5 = 6/−10.", lv: 1 },
