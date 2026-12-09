@@ -3,8 +3,11 @@
 // tests/khtn9-ck2.js, tests/toan7-ck2.js. Số đề, số câu lấy từ danh mục (không ghi cứng); ma trận 10 – 8 – 7 như mọi kho lớp 7; số câu ôn
 // và số câu mỗi chương so với lời dặn (note) của đề.
 // Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id) và tính lại bằng
-// code (so với ans, o[0]): vật bị nam châm hút (VAT_LIEU_TU), ngưỡng khí oxygen của hô hấp ở thực vật (NGUONG_OXYGEN), nguyên tố rau ăn lá
-// cần nhiều (RAU_AN_LA), hoa đơn tính, lưỡng tính (LOAI_HOA), đường đi của ống phấn (ONG_PHAN),
+// code (so với ans, o[0], a): vật bị nam châm hút (VAT_LIEU_TU), ngưỡng khí oxygen của hô hấp ở thực vật (NGUONG_OXYGEN), nguyên tố rau ăn lá
+// cần nhiều (RAU_AN_LA), hoa đơn tính, lưỡng tính (LOAI_HOA), đường đi của ống phấn (ONG_PHAN); bảng đặc điểm của lời giao việc: loại cảm
+// ứng, tập tính (HIEN_TUONG, TAP_TINH, LOAI_TAP_TINH, CUP_KHI_CHAM: câu nhiều lựa chọn và từng ý đúng/sai), kiểu phát triển (VONG_DOI: các
+// giai đoạn của sơ đồ vòng đời), hình thức sinh sản và cách trồng (HINH_THUC, SINH_SAN, NHAN_GIONG: sinh sản vô tính hay hữu tính, nảy chồi,
+// trinh sản, sinh sản bào tử, sinh sản sinh dưỡng);
 // tỉ lệ cây hướng sáng, lượng khí carbon dioxide chậu cây hấp thụ, chênh lệch tăng khối lượng của gà ngày rét, số lần phân chia của trùng
 // roi, số cây khoai tây, số hạt của cây đậu, số bê con từ phôi tách, chiều cao tăng nhiều nhất trong tuần, số cá bột, số lần (lời giải phải
 // có đúng các phép tính). Hình đọc lại: đồ thị mức độ sinh trưởng theo nhiệt độ (số trên hai trục cách đều, điểm gãy ở nút lưới, hai đầu
@@ -254,6 +257,33 @@ const VAT_LIEU_TU = { sắt: true, thép: true, cobalt: true, nickel: true, nhô
 const NGUONG_OXYGEN = "5%", RAU_AN_LA = "Nitrogen", ONG_PHAN = "Vòi nhuỵ";
 const LOAI_HOA = { mướp: "đơn tính", bí: "đơn tính", "dưa chuột": "đơn tính", liễu: "đơn tính", "dưa hấu": "đơn tính", li: "lưỡng tính", hồng: "lưỡng tính", đào: "lưỡng tính",
   sen: "lưỡng tính", "dâm bụt": "lưỡng tính", "cà chua": "lưỡng tính" };
+// Bài 33 (tr. 138–140): cảm ứng là phản ứng của sinh vật đối với kích thích từ môi trường (cây hướng về phía có ánh sáng, rễ mọc về phía nguồn
+// nước, lá cây trinh nữ cụp lại khi bị chạm; vật không sống, phần đã chết của cây không có cảm ứng); tập tính bẩm sinh sinh ra đã có, đặc
+// trưng cho loài, tập tính học được hình thành trong quá trình sống nhờ học tập, rút kinh nghiệm; các tập tính thường gặp (kiếm ăn, bảo vệ
+// lãnh thổ, sinh sản, chăm sóc con non, di cư; Bảng 33.2: đánh dấu lãnh thổ, sống theo đàn). Hiện tượng của các câu trong kho → loại.
+const HIEN_TUONG = {
+  "Hoa mười giờ nở ra khi có nắng ấm": "cảm ứng ở thực vật", "Hoa hướng dương quay về phía mặt trời": "cảm ứng ở thực vật",
+  "Cây bàng rụng hết lá vào mùa đông": "cảm ứng ở thực vật", "Khi trời tối, các lá chét của cây me khép lại": "cảm ứng ở thực vật",
+  "Tua cuốn của cây mướp quấn quanh chiếc cọc khi chạm vào cọc": "cảm ứng ở thực vật",
+  "Đất trong chậu cây khô nứt khi nắng to": "không phải cảm ứng", "Cành cây khô bị gió thổi gãy": "không phải cảm ứng",
+  "Chiếc lá đã rụng bị nắng làm khô giòn": "không phải cảm ứng", "Gà con lớn thêm, nặng hơn sau mỗi tuần nuôi": "sinh trưởng",
+  "Chim sẻ tha cỏ khô về làm tổ để đẻ trứng": "tập tính sinh sản", "Nhện giăng tơ để bắt mồi": "tập tính bẩm sinh",
+  "Chó chạy lại khi nghe chủ gọi tên": "tập tính học được" };
+const TAP_TINH = { "bẩm sinh": { sinhRaDaCo: true, phaiHoc: false, caLoai: true }, "học được": { sinhRaDaCo: false, phaiHoc: true, caLoai: false } };
+const LOAI_TAP_TINH = ["kiếm ăn", "bảo vệ lãnh thổ", "sinh sản", "chăm sóc con non", "di cư", "đánh dấu lãnh thổ", "sống theo đàn"], TAP_TINH_CUA = { sếu: "di cư" };
+const CUP_KHI_CHAM = { "trinh nữ": true, bàng: false };
+// Bài 37 (Hình 37.5, tr. 155): vòng đời của muỗi, bướm có giai đoạn ấu trùng (sâu non) và nhộng; châu chấu không có giai đoạn nhộng, trứng nở
+// ra con non giống con trưởng thành (kiểu phát triển). Các giai đoạn theo thứ tự, bắt đầu từ trứng.
+const VONG_DOI = { "Châu chấu": ["Trứng", "Châu chấu non", "Châu chấu trưởng thành"], "Bướm cải": ["Trứng", "Sâu non", "Nhộng", "Bướm"] };
+// Bài 39 (tr. 158–160): thực vật sinh sản vô tính bằng sinh sản sinh dưỡng (chủ yếu; từ rễ, thân, lá như khoai lang, dâu tây; giâm cành mía,
+// sắn) và sinh sản bào tử (rêu, dương xỉ); động vật: phân đôi (trùng roi, Hình 39.2), nảy chồi (thuỷ tức; san hô dính với cơ thể mẹ thành tập
+// đoàn), phân mảnh, trinh sản (ở ong mật, trứng không được thụ tinh phát triển thành ong đực); Bài 40: cây mọc từ hạt, động vật mang thai, đẻ
+// trứng là sinh sản hữu tính. Sinh vật, cây của các câu trong kho → hình thức sinh sản, bộ phận dùng để trồng.
+const HINH_THUC = ["Phân đôi", "Nảy chồi", "Phân mảnh", "Trinh sản", "Sinh sản bằng bào tử", "Sinh sản sinh dưỡng"], VO_TINH_CHU_YEU = "Sinh sản sinh dưỡng";
+const SINH_SAN = { "trùng roi": "Phân đôi", "san hô": "Nảy chồi", "ong đực": "Trinh sản", rêu: "Sinh sản bằng bào tử", "dương xỉ": "Sinh sản bằng bào tử",
+  "rau má": "Sinh sản sinh dưỡng", "hạt đỗ": "hữu tính", mèo: "hữu tính", lúa: "hữu tính" };
+const TRINH_SAN_TU = "trứng không được thụ tinh";
+const NHAN_GIONG = { lúa: ["hạt"], mía: ["đoạn thân"], "khoai lang": ["củ", "đoạn thân"], gừng: ["củ"] };
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu (de1, de2, own); has: đoạn chữ của đề; right(q): đáp án tính bằng code. */
@@ -274,6 +304,20 @@ const CHECKS = [
   /* ----- Chương VIII ----- */
   { id: "de1", has: "Bạn Mai gieo 40 hạt đậu", right: (q) => {
     const [n] = so(q, /gieo (\d+) hạt/), [k] = so(q, /đếm được (\d+) cây con/); coX(q, `${k} : ${n} · 100% = ${k * 100 / n}%`); return (k * 100) / n; } },
+  { id: "de1", has: "Hiện tượng nào sau đây là cảm ứng ở thực vật?", right: (q) => motDung(q, (o) => { assert.ok(o in HIEN_TUONG, "biết hiện tượng: " + o); return HIEN_TUONG[o] === "cảm ứng ở thực vật"; }) },
+  { id: "own", has: "Ví dụ nào sau đây là một tập tính của động vật?", right: (q) => motDung(q, (o) => { assert.ok(o in HIEN_TUONG, "biết hiện tượng: " + o); return HIEN_TUONG[o].startsWith("tập tính"); }) },
+  { id: "de1", has: "Mỗi ý sau về tập tính của các con vật đúng hay sai?", right: (q) => q.o.map((s) => {
+    const m = /^(.+) là tập tính (bẩm sinh|học được)\.$/.exec(s); if (m) { assert.ok(m[1] in HIEN_TUONG, "biết hiện tượng: " + m[1]); return HIEN_TUONG[m[1]] === "tập tính " + m[2]; }
+    if (s === "Tập tính bẩm sinh có ở mọi cá thể cùng loài, không phải học.") return TAP_TINH["bẩm sinh"].caLoai && !TAP_TINH["bẩm sinh"].phaiHoc;
+    if (s === "Tập tính học được có sẵn ngay từ khi con vật mới sinh ra.") return TAP_TINH["học được"].sinhRaDaCo;
+    return assert.fail("không rõ ý: " + s); }) },
+  { id: "de1", has: "Mỗi ý sau về cảm ứng ở thực vật đúng hay sai?", right: (q) => q.o.map((s) => {
+    if (s === "Thực vật không có cảm ứng vì không di chuyển được như động vật.") return !Object.values(HIEN_TUONG).includes("cảm ứng ở thực vật");
+    const m = /^Lá cây (\S+) cụp lại ngay khi bị chạm nhẹ, giống như lá cây (.+)\.$/.exec(s);
+    if (m) { assert.ok(m[1] in CUP_KHI_CHAM && CUP_KHI_CHAM[m[2]], "biết cây " + m[1] + "; cây so sánh cụp lá khi bị chạm"); return CUP_KHI_CHAM[m[1]]; }
+    const h = s.replace(/\.$/, ""); assert.ok(h in HIEN_TUONG, "không rõ ý: " + s); return HIEN_TUONG[h] === "cảm ứng ở thực vật"; }) },
+  { id: "de2", has: "những đàn sếu bay về phương nam", right: (q) => {
+    assert.ok(q.o.every((o) => LOAI_TAP_TINH.includes(o.replace(/^Tập tính /, ""))), "lựa chọn là các tập tính như sách"); return "Tập tính " + TAP_TINH_CUA.sếu; } },
   /* ----- Chương IX ----- */
   { id: "de1", has: "mức độ sinh trưởng của một loài cá nuôi", right: (q) => {
     const d = docDoThi(q.svg); assert.ok(d.tenX === "Nhiệt độ (°C)" && d.tenY === "Mức độ sinh trưởng", "tên trục");
@@ -282,6 +326,7 @@ const CHECKS = [
     coX(q, `${duoi} °C`, `${trenG} °C`, `${trenG} − ${duoi} = ${trenG - duoi}`); return trenG - duoi; } },
   { id: "de2", has: "sơ đồ vòng đời của châu chấu (1) và bướm cải (2)", right: (q) => {
     const v = docVongDoi(q.svg); assert.ok(v[1] && v[1].ten === "Châu chấu" && v[2] && v[2].ten === "Bướm cải", "tên hai vòng đời như đề");
+    [1, 2].forEach((k) => assert.deepEqual(v[k].o, VONG_DOI[v[k].ten], "các giai đoạn của vòng đời " + v[k].ten + " như bảng VONG_DOI"));
     const co = (k, g) => v[k].o.includes(g), lien = (k) => v[k].o[1] === v[k].o[v[k].o.length - 1];
     const MD = { "Chỉ vòng đời (2) có giai đoạn nhộng": co(2, "Nhộng") && !co(1, "Nhộng"), "Cả hai vòng đời đều có giai đoạn nhộng": co(1, "Nhộng") && co(2, "Nhộng"),
       "Vòng đời (1) có nhiều giai đoạn hơn vòng đời (2)": v[1].o.length > v[2].o.length, "Ở cả hai loài, trứng nở ra ngay con trưởng thành": lien(1) && lien(2) };
@@ -296,8 +341,27 @@ const CHECKS = [
     const tang = h.slice(1).map(([, c], i) => c - h[i][1]); tang.forEach((d, i) => coX(q, `${h[i + 1][1]} − ${h[i][1]} = ${d}`));
     assert.equal(tang.filter((d) => d === Math.max(...tang)).length, 1, "đúng một tuần tăng nhiều nhất"); return Math.max(...tang); } },
   /* ----- Chương X ----- */
+  { id: "de1", has: "Trường hợp nào sau đây là sinh sản vô tính?", right: (q) => motDung(q, (o) => {
+    const k = Object.keys(SINH_SAN).filter((s) => o.toLowerCase().includes(s)); assert.equal(k.length, 1, "biết sinh vật của lựa chọn: " + o); return SINH_SAN[k[0]] !== "hữu tính"; }) },
+  { id: "de1", has: "khi nói về cây xanh sinh sản vô tính", right: (q) => q.o.map((s) => {
+    if (s === "Từ các mầm trên củ gừng có thể mọc lên những cây gừng mới.") return NHAN_GIONG.gừng.includes("củ");
+    if (s === "Rêu, dương xỉ có thể sinh sản bằng bào tử.") return ["rêu", "dương xỉ"].every((k) => SINH_SAN[k] === "Sinh sản bằng bào tử");
+    if (s === "Ở thực vật, sinh sản bằng bào tử phổ biến hơn sinh sản sinh dưỡng.") return VO_TINH_CHU_YEU === "Sinh sản bằng bào tử";
+    if (s === "Cây con mọc từ một đoạn thân của cây mẹ là nhờ có hạt phấn.") return !HINH_THUC.includes("Sinh sản sinh dưỡng");
+    return assert.fail("không rõ ý: " + s); }) },
+  { id: "own", has: "cách nhân giống cây bằng rễ, thân, lá", right: (q) => q.o.map((s) => {
+    const m = /^Cây (\S+) thường được trồng bằng (?:cách cắm )?(lá|những đoạn thân)/.exec(s);
+    if (m) { assert.ok(m[1] in NHAN_GIONG, "biết cây " + m[1]); return NHAN_GIONG[m[1]].includes(m[2] === "lá" ? "lá" : "đoạn thân"); }
+    if (s === "Mọi loài thực vật đều chỉ sinh sản bằng hạt.") return Object.values(NHAN_GIONG).every((v) => v.join() === "hạt");
+    if (s === "Củ khoai lang chỉ dùng để ăn, không mọc thành cây được.") return !NHAN_GIONG["khoai lang"].includes("củ");
+    return assert.fail("không rõ ý: " + s); }) },
+  { id: "de2", has: "Ở san hô, từ thân mỗi con mẹ mọc ra", right: (q) => {
+    assert.ok(q.o.every((o) => HINH_THUC.includes(o)), "lựa chọn là tên hình thức sinh sản vô tính như sách"); return SINH_SAN["san hô"]; } },
+  { id: "own", has: "Ở loài ong mật, ong đực được phát triển từ", right: (q) => { assert.equal(SINH_SAN["ong đực"], "Trinh sản", "ong đực sinh ra nhờ trinh sản");
+    assert.ok(q.o.slice(1).every((o) => /^trứng đã (?:được )?thụ tinh/.test(o)), "lựa chọn sai là trứng đã thụ tinh"); return TRINH_SAN_TU; } },
   { id: "de1", has: "mô tả trùng roi sinh sản", right: (q) => {
     const h = docTrungRoi(q.svg); h.forEach((k, i) => assert.equal(k, 2 ** i, "sau mỗi lần phân chia, số trùng roi gấp đôi"));
+    assert.ok(SINH_SAN["trùng roi"] === "Phân đôi" && q.q.includes("tự phân chia thành hai"), "trùng roi sinh sản bằng phân đôi");
     const [gio] = so(q, /cứ (\d+) giờ/), [ngay] = so(q, /sau (\d+) ngày/), lan = (ngay * 24) / gio; assert.ok(Number.isInteger(lan), "số lần phân chia là số tự nhiên");
     coX(q, `${ngay * 24} : ${gio} = ${lan}`, Array(lan).fill(2).join(" · ") + " = " + 2 ** lan); return 2 ** lan; } },
   { id: "de2", has: "Bác Hai trồng khoai tây bằng củ", right: (q) => {
@@ -679,5 +743,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + soOn + " câu ôn, " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; câu chấm tự động mỗi chủ đề: " + soCau.map(([, k]) => k).join(", ") + "; đáp án đúng dài nhất + ngắn nhất ở " + daiNgan.join(", ") + " câu nhiều lựa chọn.");
+console.log(n, "câu đã tính lại, đọc lại hình hoặc so với bảng đặc điểm (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + soOn + " câu ôn, " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; câu chấm tự động mỗi chủ đề: " + soCau.map(([, k]) => k).join(", ") + "; đáp án đúng dài nhất + ngắn nhất ở " + daiNgan.join(", ") + " câu nhiều lựa chọn.");
 console.log("MATH OK");
