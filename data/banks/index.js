@@ -2312,6 +2312,26 @@ window.ONTAP_SEED_BANKS = [
       "Phép nhân và phép chia đa thức một biến": [1, 0, 1], "Quan hệ giữa góc và cạnh đối diện trong một tam giác": [1, 1, 0],
       "Quan hệ giữa đường vuông góc và đường xiên": [1, 1, 0], "Quan hệ giữa ba cạnh của một tam giác": [1, 1, 1],
       "Sự đồng quy của ba đường trung tuyến, ba đường phân giác": [1, 0, 1] } } },
+  { id: "toan7-ck2-de1", title: "Toán 7 · Cuối năm · Đề 1", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
+  { id: "toan7-ck2-de2", title: "Toán 7 · Cuối năm · Đề 2", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
+  /* Toán 7 · Kiểm tra cuối năm (Kết nối tri thức, Toán 7 tập hai, Bài 20–37; Phiên N7-ck2-toan). Phạm vi theo đề cương học kì II
+     của Loigiaihay, VietJack và đề học kì II của Loigiaihay (tra ngày 9/12/2026): Chương VI–X, trọng tâm Chương VIII (biến cố, xác suất),
+     Chương IX (quan hệ giữa các yếu tố trong một tam giác), Chương X (hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng); trường không
+     kiểm tra Chương X thì bỏ qua các câu về hình khối (note của đề có ghi). Khối 7 chưa bật (data/grades.js) nên đề chưa hiện với gia đình.
+     Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên
+     16 chủ đề theo tên bài (Bài 20 và 21, Bài 27 và 28 gộp; Bài 34, Bài 35 ghi gọn): ôn Chương VI, VII 7 câu, trọng tâm Chương VIII 5 câu,
+     Chương IX 8, Chương X 5. Hai đề cố định chia đúng ma trận (mỗi ô rút 1 câu và có một câu ở mỗi đề cố định), câu riêng thêm vào để chủ
+     đề mới nào cũng có ít nhất 10 câu chấm tự động. Câu tự luận chỉ ở hai ô Vận dụng (chứng minh với tam giác ở Đề 1, bài toán thể tích ở
+     Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan7-ck2-ngau-nhien", title: "Toán 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js",
+    pool: { from: ["toan7-ck2-de1", "toan7-ck2-de2"], matrix: {
+      "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau": [0, 1, 0], "Đại lượng tỉ lệ thuận": [0, 0, 1], "Đại lượng tỉ lệ nghịch": [0, 1, 0],
+      "Biểu thức đại số": [1, 0, 0], "Đa thức một biến": [1, 0, 0], "Phép cộng và phép trừ đa thức một biến": [0, 1, 0],
+      "Phép nhân và phép chia đa thức một biến": [0, 0, 1], "Làm quen với biến cố": [1, 1, 0], "Làm quen với xác suất của biến cố": [1, 1, 1],
+      "Quan hệ giữa góc và cạnh đối diện trong một tam giác": [1, 0, 0], "Quan hệ giữa đường vuông góc và đường xiên": [1, 0, 0],
+      "Quan hệ giữa ba cạnh của một tam giác": [0, 1, 1], "Sự đồng quy của ba đường trung tuyến, ba đường phân giác": [1, 0, 1],
+      "Sự đồng quy của ba đường trung trực, ba đường cao": [1, 1, 0], "Hình hộp chữ nhật và hình lập phương": [1, 1, 1],
+      "Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác": [1, 0, 1] } } },
   /* Ngữ văn 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–5; Phiên N7-ck1-van). Khối 7 chưa bật nên đề chưa
      hiện với gia đình. Kho câu = 50 câu riêng trong file (5 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
@@ -2913,12 +2933,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Tổng các góc trong một tam giác", 8, "ck1"], ["Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất", 4, "ck1"],
     ["Trường hợp bằng nhau thứ hai và thứ ba của tam giác", 5, "ck1"], ["Tam giác cân. Đường trung trực của đoạn thẳng", 8, "ck1"],
     ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu đồ hình quạt tròn", 4, "ck1"], ["Biểu đồ đoạn thẳng", 4, "ck1"],
-    ["Các trường hợp bằng nhau của tam giác vuông", 1, "ck1"], ["Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", 10, "gk2"],
-    ["Đại lượng tỉ lệ thuận", 10, "gk2"], ["Đại lượng tỉ lệ nghịch", 10, "gk2"], ["Biểu thức đại số", 10, "gk2"],
-    ["Đa thức một biến", 10, "gk2"], ["Phép cộng và phép trừ đa thức một biến", 10, "gk2"],
-    ["Phép nhân và phép chia đa thức một biến", 10, "gk2"], ["Quan hệ giữa góc và cạnh đối diện trong một tam giác", 10, "gk2"],
-    ["Quan hệ giữa đường vuông góc và đường xiên", 10, "gk2"], ["Quan hệ giữa ba cạnh của một tam giác", 10, "gk2"],
-    ["Sự đồng quy của ba đường trung tuyến, ba đường phân giác", 10, "gk2"]
+    ["Các trường hợp bằng nhau của tam giác vuông", 1, "ck1"], ["Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", 14, "gk2 ck2"],
+    ["Đại lượng tỉ lệ thuận", 14, "gk2 ck2"], ["Đại lượng tỉ lệ nghịch", 14, "gk2 ck2"], ["Biểu thức đại số", 14, "gk2 ck2"],
+    ["Đa thức một biến", 14, "gk2 ck2"], ["Phép cộng và phép trừ đa thức một biến", 14, "gk2 ck2"],
+    ["Phép nhân và phép chia đa thức một biến", 14, "gk2 ck2"], ["Quan hệ giữa góc và cạnh đối diện trong một tam giác", 13, "gk2 ck2"],
+    ["Quan hệ giữa đường vuông góc và đường xiên", 13, "gk2 ck2"], ["Quan hệ giữa ba cạnh của một tam giác", 15, "gk2 ck2"],
+    ["Sự đồng quy của ba đường trung tuyến, ba đường phân giác", 17, "gk2 ck2"], ["Làm quen với biến cố", 10, "ck2"],
+    ["Làm quen với xác suất của biến cố", 11, "ck2"], ["Sự đồng quy của ba đường trung trực, ba đường cao", 10, "ck2"],
+    ["Hình hộp chữ nhật và hình lập phương", 11, "ck2"], ["Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", 10, "ck2"]
   ],
   "7-van.js": [
     ["Bầu trời tuổi thơ", 9, "ck1"], ["Khúc nhạc tâm hồn", 9, "ck1"], ["Cội nguồn yêu thương", 9, "ck1"], ["Giai điệu đất nước", 9, "ck1"],
