@@ -630,7 +630,7 @@ Kiểm thử Phiên UX24 (`docs/CAI-TIEN-UX-4X.md`, mục UX24, X71, X73–X76, 
 
 `audit` ở mọi màn (cờ `ux24OK`). Ảnh 360px sáng/tối ở `tests/screenshots/ux24/`: `dong-mon-lop6`, `chuoi-chua-co`, `chuoi-bat-dau-lai` (khung Q3), `dong-mon` (Q5), `thoat-de-sau` (Q1), `hai-hop`, `hom-nay-de-sau`, `roi-trang-on-luyen`, `roi-trang-thi` (Q2), `ten-de` (Q4), `ten-de-en`, `tieng-anh`, bản ghép `<tên>.jpg`, chép sang `docs/hinh-ux24/`.
 
-Các bước cũ đã sửa theo UX24: TA2 (mục 4.10: chữ hộp “← Exit”, link “Save and finish later →”, đổi U+2011 về “-”), UX1 (mục 4.13: chuỗi đã đứt), L38 (mục 4.18: hộp “← Thoát” ghi số câu và có link). `tests/supabase/cloud-e2e.js`: kiểm tra TA2 (`c8f`) đọc chữ mới của hai hộp, hàm `text` đổi U+2011 về “-”.
+Các bước cũ đã sửa theo UX24: TA2 (mục 4.10: chữ hộp “← Exit”, link “Save and finish later →”, đổi U+2011 về “-”), UX1 (mục 4.13: chuỗi đã đứt), L38 (mục 4.18: hộp “← Thoát” ghi số câu và có link), UX17 (mục 4.44: chờ tên đề ở `h1` màn mở đề thì đổi U+2011 về “-” trước khi so với `Quiz.title`). `tests/supabase/cloud-e2e.js`: kiểm tra TA2 (`c8f`) đọc chữ mới của hai hộp, hàm `text` đổi U+2011 về “-”.
 
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 

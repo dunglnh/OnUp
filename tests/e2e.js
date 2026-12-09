@@ -6494,11 +6494,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       await p.screenshot({ path: `${OUTUX17}${n}-${scheme}.png`, fullPage: true }); ux17.shots.push(`${n}-${scheme}`);
     };
     const login = async (id, pin) => { await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload(); await p.click(`.tile[data-u="${id}"]`); await p.fill("#pinIn", pin); await p.waitForSelector("#view .stack"); await p.waitForTimeout(200); };
-    // mở màn mở đề của một đề, chờ đúng tên đề (đề chưa tải câu hỏi: màn tải đề trước)
+    // mở màn mở đề của một đề, chờ đúng tên đề (đề chưa tải câu hỏi: màn tải đề trước); gạch nối không ngắt (U+2011) của tên kì tiếng Anh
+    // (nb, Phiên UX24, X74) đọc là "-"
     const openBank = async (id) => {
       await p.goto(BASE + "/#/quiz/" + id);
       await p.waitForFunction((id) => { const b = Store.bank(id), h = document.querySelector(".hero h1");
-        return !!b && !!document.querySelector("#qPractice") && !!h && h.textContent.replace(/\s+/g, " ").trim() === Quiz.title(b, Quiz.lang(b)).replace(/\s+/g, " "); }, id);
+        return !!b && !!document.querySelector("#qPractice") && !!h && h.textContent.replace(/\s+/g, " ").split(String.fromCharCode(0x2011)).join("-").trim() === Quiz.title(b, Quiz.lang(b)).replace(/\s+/g, " "); }, id);
       await p.evaluate(() => scrollTo(0, 0));
     };
     const screen = () => p.evaluate(() => {
