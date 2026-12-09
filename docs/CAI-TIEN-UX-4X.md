@@ -1,13 +1,13 @@
-# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và phiên ứng viên UX24, UX25 ngày 9/12/2026)
+# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026)
 
 Bản 3.x đã làm xong UX9–UX15; UX13 không làm. Kiểm thử thiết kế ghi ở mục 6 của [CAI-TIEN-UX-3X.md](CAI-TIEN-UX-3X.md). Bản 4.x là kết quả đợt UAT định kì đầu tiên, chạy theo bộ persona ba cấp ở [PERSONA.md](PERSONA.md). Đợt này trả lời ba câu hỏi:
 - một giao diện có hợp cả con 9 tuổi lẫn con 17 tuổi không;
 - chỗ nào làm một persona khó dùng, đo được bao nhiêu;
 - sửa thế nào để không persona nào bị thiệt.
 
-**Figma:** trang [🚧 Master 4.x · Persona và đề xuất](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-2). Trang có ba khung persona, rồi mỗi phiên một section có ghi chú. Khung màn hình của phiên chỉ vẽ khi chủ app chọn phiên đó, như cách làm của bản 3.x. Phiên UX22 có khung ở section [UX22](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=380-63), ngay dưới persona; UX23 ở section [UX23](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=421-658). Sáu phiên UX17, UX16, UX20, UX18, UX19, UX21 có khung từ ngày 27/11/2026, trong section của từng phiên. UX23c có section riêng (khung S6, vẽ theo code ngày 9/12/2026), ngay dưới UX23.
+**Figma:** trang [🚧 Master 4.x · Persona và đề xuất](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-2). Trang có ba khung persona, rồi mỗi phiên một section có ghi chú. Khung màn hình của phiên chỉ vẽ khi chủ app chọn phiên đó, như cách làm của bản 3.x. Phiên UX22 có khung ở section [UX22](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=380-63), ngay dưới persona; UX23 ở section [UX23](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=421-658). Sáu phiên UX17, UX16, UX20, UX18, UX19, UX21 có khung từ ngày 27/11/2026, trong section của từng phiên. UX23c có section riêng (khung S6, vẽ theo code ngày 9/12/2026), ngay dưới UX23. UX24 có section [UX24](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=461-4487) (khung Q1–Q5, vẽ ngày 9/12/2026), ngay dưới UX20, vì làm trước UX18.
 
-File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X76, nối tiếp bản 3.x), đề xuất theo phiên, ảnh và “Xong khi”. Các phiên UX16–UX21 là phiên ứng viên; **ngày 26/11/2026 PO đã chọn cả sáu** (chủ app giao PO chốt các điểm còn chờ), thứ tự và hạn ở cột “Gợi ý” của bảng dưới. Phiên UX22 (X62–X65) đến từ góp ý của chủ app ngày 25/11/2026 và **đã được chọn**. Phiên UX23 (X66–X68) đến từ yêu cầu của chủ app ngày 27/11/2026 và **đã được chọn**: PO viết vấn đề và yêu cầu; lượt PD (27/11/2026) vẽ khung, viết đề xuất chi tiết, “Xong khi” và lời giao việc của hai phiên code UX23a, UX23b. Phiên đã chọn thì PD vẽ khung ở Figma và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); dòng của sáu phiên ở mục 3 của file đó (PO thêm ngày 26/11/2026). Ngày 27/11/2026 PD đã rà lại đề xuất của sáu phiên theo UX22, UX23 (đoạn “Rà lại ngày 27/11/2026” ở đầu mỗi phiên), vẽ khung và viết lời giao việc. Ngày 8/12/2026 PD kiểm thử thiết kế UX22, UX23a, UX23b (mục 6) và vẽ lại khung theo code; hai chỗ mới X69, X70 thành Phiên UX23c. Trạng thái chỉ ghi ở file đó.
+File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X76, nối tiếp bản 3.x), đề xuất theo phiên, ảnh và “Xong khi”. Các phiên UX16–UX21 là phiên ứng viên; **ngày 26/11/2026 PO đã chọn cả sáu** (chủ app giao PO chốt các điểm còn chờ), thứ tự và hạn ở cột “Gợi ý” của bảng dưới. Phiên UX22 (X62–X65) đến từ góp ý của chủ app ngày 25/11/2026 và **đã được chọn**. Phiên UX23 (X66–X68) đến từ yêu cầu của chủ app ngày 27/11/2026 và **đã được chọn**: PO viết vấn đề và yêu cầu; lượt PD (27/11/2026) vẽ khung, viết đề xuất chi tiết, “Xong khi” và lời giao việc của hai phiên code UX23a, UX23b. Phiên đã chọn thì PD vẽ khung ở Figma và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); dòng của sáu phiên ở mục 3 của file đó (PO thêm ngày 26/11/2026). Ngày 27/11/2026 PD đã rà lại đề xuất của sáu phiên theo UX22, UX23 (đoạn “Rà lại ngày 27/11/2026” ở đầu mỗi phiên), vẽ khung và viết lời giao việc. Ngày 8/12/2026 PD kiểm thử thiết kế UX22, UX23a, UX23b (mục 6) và vẽ lại khung theo code; hai chỗ mới X69, X70 thành Phiên UX23c. Ngày 9/12/2026 chủ app chọn Phiên UX24 từ đợt UAT cùng ngày (gộp phiên ứng viên UX25 vào, bỏ X72); PD vẽ khung, viết lời giao việc. Trạng thái chỉ ghi ở file đó.
 
 ## 1. Tóm tắt
 
@@ -19,11 +19,10 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X76, n
 | **UX17** · Màn mở đề gọn, nhãn câu giữ đúng chữ | X54, X55 | Linh, An; lớp 5 | nhỏ | **PO chọn 26/11/2026**; thứ 2 (sau UX23, 9x), trước 15/12/2026 (chủ app giữ hạn này ngày 27/11/2026): nhỏ, cả ba cấp được lợi |
 | **UX16** · Làm dở, làm tiếp; lời khen đúng việc | X52, X61 (X53 gộp vào UX22) | Bin, Mẹ Hạnh; cả An, Linh | vừa | **PO chọn 26/11/2026**; thứ 3, trước 31/12/2026; PD đã rà lại X52 theo cách ôn mới của UX23 (27/11/2026) |
 | **UX20** · Môn học của con, khối 10–12 | X59 | Linh, Mẹ Thu | lớn; lưu trên máy chủ (PO quyết 26/11/2026) | **PO chọn 26/11/2026**; thứ 4, trước 20/1/2027 (trước khi bật khối 10, 11; khối 12 đã bật khi Merge PR #334; `run.sh` chạy lại được từ PR #346) |
+| **UX24** · Dừng mà không mất lượt; chữ trên màn đúng việc | X71, X73–X76 (X72 bỏ) | Bin, Mẹ Hạnh; An, Linh (đề thi thử dài); con lớp 4, 5 | vừa | **chủ app chọn 9/12/2026** (đợt UAT cùng ngày; gộp phiên ứng viên UX25, bỏ X72); làm ngay, trước UX18: trước 31/12/2026, vì con ôn nhiều nhất trong hai tuần trước kì thi cuối kì I |
 | **UX18** · Đề thi thử làm ra giấy | X56 | An; Linh (Ngữ văn) | lớn | **PO chọn 26/11/2026**; thứ 5, trước 10/2/2027 (9u đã xong) |
 | **UX19** · Đường tới kì thi lớn | X57, X58 | An, Linh, Bố Tuấn, Mẹ Thu | vừa | **PO chọn 26/11/2026**; thứ 6, trước 20/2/2027; PD rà lại 27/11/2026: thẻ `#bigExam` chỉ để xem |
 | **UX21** · Làm đề bằng bàn phím | X60 | Linh | nhỏ | **PO chọn 26/11/2026**; thứ 7, trước 28/2/2027 nếu còn lượt, không thì sau khi mở dùng thử |
-| **UX24** · Dừng mà không mất lượt; lần đầu gần thi bắt đầu nhẹ | X71, X72 | Bin, Na, An, Linh; Mẹ Hạnh | vừa | **ứng viên** (PD, đợt UAT 9/12/2026), chờ chủ app chọn; sau UX16 (cùng lượt dở, `todayPick`) |
-| **UX25** · Chữ trên màn đúng việc: chuỗi 0 ngày, tên đề ngắt dòng, lời dặn lặp ý, dòng môn | X73–X76 | Bin, Na; mọi cấp | nhỏ | **ứng viên** (PD, đợt UAT 9/12/2026), chờ chủ app chọn; X75 sửa chữ lời dặn trong dữ liệu đề |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -90,7 +89,7 @@ Lời dặn của đề (`note`), số chữ trung vị theo khối:
 - Trang thật https://dunglnh.github.io/OnUp/, tài khoản gia đình thử của chủ app: năm hồ sơ con lớp 4, 5, 6, 9, 12, chưa có kết quả. Chrome, khung 360 × 740, chế độ tối. PD chỉ xem: không làm bài, không đổi cài đặt; mở câu 1 của một đề Ôn chủ đề rồi thoát khi chưa trả lời, không lưu gì. Không vào Khu phụ huynh (phải nhập mật khẩu; PD không gõ mật khẩu vào trang thật).
 - `main` `309e49a`, bản lưu trên máy, 360 × 740 sáng và tối: dữ liệu như mục 6 (Bin ngày 8/12 có lượt dở, Linh chọn môn), thêm Na lớp 6 và An lớp 9 mới dùng app ngày 9/12/2026; đi lại các luồng dừng, làm tiếp, chọn môn.
 - Trang thật chạy đúng code của UX16, UX17, UX20, UX23c. Thẻ Môn học chưa có vì máy chủ chưa chạy `supabase/cap-nhat-ux20.sql`: hồ sơ lớp 12 thấy đủ 11 môn, huy hiệu “Ôn 0/119 chủ đề hoặc làm 0/22 đề”.
-- Chỗ khó dùng mới: X71–X76, gom thành hai phiên ứng viên UX24, UX25 (mục 4). Hai ghi nhận chưa cần phiên ở mục 5.
+- Chỗ khó dùng mới: X71–X76, gom thành hai phiên ứng viên UX24, UX25. Chủ app chọn cùng ngày: gộp thành một Phiên UX24, bỏ X72 (mục 4). Hai ghi nhận chưa cần phiên ở mục 5.
 
 ## 4. Vấn đề và đề xuất theo phiên
 
@@ -844,61 +843,103 @@ Sửa `js/quiz.js`, `css/app.css`.
   - `tests/e2e.js` ở 1366 × 768: phím 2 chọn lựa chọn thứ hai, Enter kiểm tra, Enter nữa sang câu tiếp.
   - Ở 360px không có dòng phím; gõ trong ô điền không bị bắt phím.
 
-### Phiên UX24 · Dừng mà không mất lượt; lần đầu gần thi bắt đầu nhẹ (X71, X72; ứng viên, UAT 9/12/2026)
+### Phiên UX24 · Dừng mà không mất lượt; chữ trên màn đúng việc (X71, X73–X76; chủ app chọn 9/12/2026)
 
-Sửa `js/quiz.js`, `js/app.js`; cả hai bản. Làm sau UX16 (dùng lượt dở `ontap_resume_v1`, `resumePick`). Phiên ứng viên, chờ chủ app chọn; chọn thì PD vẽ khung ở Figma và viết lời giao việc.
+Đợt UAT 9/12/2026 tìm ra X71–X76 và chia thành hai phiên ứng viên UX24, UX25. Cùng ngày chủ app chọn: gộp UX25 vào UX24 thành một phiên, bỏ X72. PD vẽ khung Q1–Q5 ở section [UX24](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=461-4487) và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). Phiên sửa `js/quiz.js`, `js/app.js` và lời dặn của 15 đề ở `data/banks/`, cho cả hai bản. Làm sau UX16, vì dùng lượt dở `ontap_resume_v1` và `resumePick`.
 
-![Đợt UAT 9/12/2026: X71–X76](hinh-ux-4x/uat-9-12.jpg)
+![Đợt UAT 9/12/2026: X71–X76, trước khi sửa](hinh-ux-4x/uat-9-12.jpg)
+
+![Đề xuất UX24: khung Q1–Q5 dựng trong app thật bằng lớp có sẵn](hinh-ux-4x/ux24-de-xuat.jpg)
 
 **X71. Bấm “← Thoát” là mất lượt, dù app giữ được lượt dở (Vừa; Bin, Mẹ Hạnh, An, Linh).**
-- Tái hiện (`main` `309e49a`): Bin ôn luyện Toán 4 · Cuối kì I · Đề 2, làm 5 câu thì bị gọi đi ăn cơm, bấm “← Thoát”. Hộp hỏi “Dừng ôn và xem kết quả?” chỉ có “Dừng” và “Làm tiếp”. Chọn “Dừng” thì lưu kết quả `part` 5 câu; lần sau làm lại từ câu 1. Nếu Bin đóng app thay vì bấm Thoát thì Hôm nay có “Làm tiếp” (UX16).
-- Làm như thi: rời đề bằng link hay nút Back hỏi “Nộp bài và rời trang? Câu chưa làm tính là sai.”; không có cách để dở. Nặng nhất với đề thi thử 90–120 phút của An, Linh.
-- Vì sao: đặc tả UX16 (PD) xếp “dừng” và rời trang bằng link vào các cách kết thúc lượt; chỉ đóng app, tải lại trang mới giữ lượt.
-- Đề xuất:
-  - Hộp hỏi khi bấm “← Thoát” (ôn luyện) và khi rời đề bằng link, nút Back (`appLeaveExam`, `appLeavePractice`), lúc lượt đã có câu trả lời và không phải “Ôn lại câu sai”: thêm `button.linkbtn#qzLater` “Để sau, lần tới làm tiếp →” ngay dưới hàng hai nút, là hành động thứ ba của hộp.
-  - Chạm “Để sau…” thì giữ lượt trong `ontap_resume_v1` như khi đóng app, không lưu kết quả, về Hôm nay (hay tới địa chỉ con vừa chạm). Hôm nay có `#todayResume`.
-  - Câu hỏi khi ôn luyện ghi số câu đã làm: “Dừng ôn? Bạn đã làm 5/25 câu.”. “Dừng” lưu như nay (`part`). Làm như thi giữ câu hỏi nay.
-  - Chữ ở hai cột `TXT`: `later` “Để sau, lần tới làm tiếp →” / “Save for later →”; `exPractice` có số câu.
-- Persona: Bin (1 chạm “Để sau”, tối 1 chạm “Làm tiếp”, không mất 5 câu); An, Linh (đề 120 phút làm hai buổi).
-- Xong khi: bước mới của `tests/e2e.js`, 360 × 740 sáng và tối:
-  - ôn luyện Đề 2 làm 5 câu, “← Thoát”, “Để sau…”: về Hôm nay, `#todayResume` “còn 20 câu”, không có kết quả mới;
-  - làm như thi Đề 3 trả lời 6 câu, chạm tab Hôm nay: hộp hỏi có `#qzLater`; chạm thì lượt còn, đồng hồ không chạy;
-  - “Ôn lại câu sai” không có `#qzLater`; đề Tiếng Anh có chữ tiếng Anh; `audit`.
+- Tái hiện (`main` `309e49a`): Bin ôn luyện Toán 4 · Cuối kì I · Đề 2. Làm 5 câu thì bị gọi đi ăn cơm, Bin bấm “← Thoát”.
+  - Hộp hỏi “Dừng ôn và xem kết quả?” chỉ có “Dừng” và “Làm tiếp”.
+  - Chọn “Dừng” thì app lưu kết quả `part` 5 câu, lần sau làm lại từ câu 1.
+  - Nếu Bin đóng app thay vì bấm Thoát thì Hôm nay có “Làm tiếp” (UX16).
+- Làm như thi: rời đề bằng link hay nút Back thì app hỏi “Nộp bài và rời trang? Câu chưa làm tính là sai.”, không có cách để dở. Nặng nhất với đề thi thử 90–120 phút của An, Linh.
+- Vì sao: đặc tả UX16 (PD) xếp “dừng” và rời trang bằng link vào các cách kết thúc lượt. Chỉ khi đóng app, tải lại trang thì lượt mới được giữ.
+- Đề xuất, khung Q1 (hộp hỏi khi bấm “← Thoát” lúc ôn luyện; `confirmExit`, `#qzFb`):
+  - Câu hỏi ghi số câu đã làm: “Dừng ôn và xem kết quả? Bạn đã làm 5/25 câu.”.
+  - Dưới hàng “Dừng”, “Làm tiếp” thêm `button.linkbtn#qzLater` “Để sau, lần tới làm tiếp →”, là hành động thứ ba của hộp.
+  - Chạm link thì app giữ lượt dở trong `ontap_resume_v1` như khi đóng app (`stop()` đã lưu), không lưu kết quả, bỏ chế độ tập trung (`onEnd`), rồi gọi `opts.onExit` để về Hôm nay. Hôm nay có `#todayResume`, màn mở đề có `#qResume`.
+  - “Dừng” giữ như nay (lưu `part`).
+- Đề xuất, khung Q2 (hộp hỏi khi rời đề bằng link, nút Back, cả lúc ôn luyện lẫn làm như thi; `askLeave`, `#leaveBox`):
+  - Chốt rời trang của đề ngân hàng có thêm `later()`. Có `later()` thì hộp có `button.linkbtn#leaveLater` cùng chữ, dưới hàng “Nộp bài”, “Làm tiếp” (ôn luyện: “Dừng ôn”, “Ôn tiếp”).
+  - Chạm link thì app lưu lượt, dừng đồng hồ, không nộp, rồi đi tới chỗ con vừa chạm (`go(to)` hay lùi lịch sử).
+  - Id khác `#qzLater` vì hai hộp có thể cùng mở, mà `audit` bắt id trùng.
+- Không có link “Để sau” khi:
+  - lượt chưa trả lời câu nào (“Thoát đề?”);
+  - “Ôn lại câu sai” (lượt này không lưu);
+  - bài ôn trong khung (không có lượt dở);
+  - con bấm “Nộp bài” lúc làm như thi (con muốn nộp).
+- Chữ ở hai cột `TXT`:
+  - `later`: “Để sau, lần tới làm tiếp →” / “Save and finish later →”;
+  - `exPractice` nhận số câu: “End practice and see your results? You've answered 5/25 questions.”.
+- Persona:
+  - Bin: 1 chạm “Để sau”, buổi tối 1 chạm “Làm tiếp”, không mất 5 câu;
+  - An, Linh: đề 120 phút làm hai buổi.
+- Xong khi (bước mới của `tests/e2e.js`, 360 × 740 sáng và tối):
+  - Ôn luyện Toán 4 · Cuối kì I · Đề 2, làm 5 câu, bấm “← Thoát”, chạm `#qzLater`: về Hôm nay; `#todayResume` ghi còn 20 câu; không có kết quả mới; mở lại thì vào câu 6.
+  - Làm như thi Toán 4 · Cuối kì I · Đề 1, trả lời 6 câu, chạm chữ OnUp: hộp hỏi có `#leaveLater`. Chạm link thì tới Hôm nay, lượt còn, số giây đã làm không tăng sau khi rời đề.
+  - Nút Back lúc đang ôn luyện: hộp hỏi có `#leaveLater`.
+  - “Ôn lại câu sai” và lượt chưa trả lời câu nào không có link.
+  - Đề Tiếng Anh: chữ tiếng Anh.
+  - `audit` không báo id trùng.
 
-**X72. Con mới dùng app lúc gần thi: bài đầu tiên là đề 45 phút (Vừa; Na, An, Linh, Bố Tuấn).**
-- Đo (trang thật và `main`, ngày 9/12/2026): hồ sơ mới lớp 6 (cuối kì I còn 12 ngày), lớp 9, 12 (còn 5 ngày): thẻ Hôm nay “Toán · Đề trộn”, nút vàng “Làm như thi · 45 phút”, nút phụ “Ôn chủ đề”. Hồ sơ mới lớp 4, 5 (còn 19 ngày) được “Ôn 10 câu”.
-- Bố mẹ hay mở app cho con lúc gần thi, nên “lần đầu” thường trùng “gần thi” (≤ 14 ngày, UX23b). Bài đầu 45 phút tính giờ dễ làm con bỏ ngay buổi đầu, khi chưa quen các dạng câu trong app.
-- Đề xuất (`todayPick`, `nearPick`): gần thi mà con chưa có kết quả nào (không tính `part`) ở môn của bài chính thì:
-  - nút chính là chủ đề gợi ý (`#todayTopic` “Ôn 10 câu”), nút phụ là đề trộn (`#todayExam` “Làm như thi · 45 phút”, nút viền);
-  - lí do: “Kiểm tra cuối học kì I còn 12 ngày. Bắt đầu bằng 10 câu, xem đáp án sau mỗi câu; quen rồi thì làm một đề như thi.”;
-  - có kết quả đầu tiên rồi thì như UX23b (đề trộn là nút chính). Tab Bài ôn: nút vàng theo nút chính của Hôm nay.
-- Persona: Na, An ngày đầu (bài đầu 5–10 phút thay vì 45 phút); Linh không thiệt (từ bài thứ hai như nay).
-- Xong khi: bước mới của `tests/e2e.js`: con mới lớp 6 ngày 9/12/2026: `#todayTopic` là `.btn.main`, `#todayExam` là nút viền; làm xong 10 câu Toán thì hôm sau `#todayExam` là nút chính; bước UX23b vẫn qua.
-
-### Phiên UX25 · Chữ trên màn đúng việc: chuỗi 0 ngày, tên đề ngắt dòng, lời dặn lặp ý, dòng môn (X73–X76; ứng viên, UAT 9/12/2026)
-
-Sửa `js/app.js`, `js/quiz.js` (`nb`); X75 sửa chữ lời dặn trong `data/banks/` (chạy `node tests/kiem-tra-de.js`, `node tests/chay-mon.js`). Nhỏ. Phiên ứng viên, chờ chủ app chọn; X75 PO có thể xếp vào một phiên làm đề.
+**X72. Con mới dùng app lúc gần thi: bài đầu tiên là đề 45 phút (bỏ).** Chủ app chốt 9/12/2026: gần ngày thi (≤ 14 ngày, `isNear`, UX23b), Hôm nay phải gợi ý đề làm như thi để con làm thử, kể cả với con mới dùng app. Giữ như nay; khung Q3 vẽ đúng điều này.
 
 **X73. Con chưa ôn ngày nào thấy “🔥 0 ngày liền” (Thấp; Bin, Na).**
-- Đo: mọi hồ sơ mới (trang thật: cả năm hồ sơ) và con vừa đứt chuỗi: dòng đầu khối chuỗi ngày là “0 ngày liền” to, đậm, kèm ngọn lửa. Số 0 là chữ to nhất khối, đọc như bị chê.
-- Đề xuất (`streakPanel`): chuỗi 0 ngày thì không có `.fire`; dòng đậm “Chưa có chuỗi ngày ôn” (đã từng có chuỗi: “Bắt đầu lại chuỗi ngày ôn”), dòng nhỏ “Ôn hôm nay để bắt đầu chuỗi.”. Hàng ngày, mục tiêu tuần giữ như nay.
-- Xong khi: e2e đọc chữ mới ở hồ sơ mới và khi chuỗi đứt; chuỗi từ 1 ngày như nay.
+- Đo: mọi hồ sơ mới (trên trang thật là cả năm hồ sơ) và con vừa đứt chuỗi đều thấy dòng đầu khối chuỗi ngày “0 ngày liền” to, đậm, kèm ngọn lửa. Số 0 là chữ to nhất khối, đọc như bị chê.
+- Đề xuất (khung Q3; `streakPanel`), khi chuỗi 0 ngày:
+  - không có `.fire`;
+  - dòng đậm cỡ thường (`<b>`, không có `.big`): “Chưa có chuỗi ngày ôn”; con đã có kết quả trước đó thì “Bắt đầu lại chuỗi ngày ôn”;
+  - dòng nhỏ: “Ôn hôm nay là có chuỗi 1 ngày.”;
+  - `#goalTxt` chỉ còn câu đầu (“Tuần này bạn ôn 0/5 ngày.”), vì dòng nhỏ đã nhắc ôn hôm nay;
+  - ở 360px, tag “Mục tiêu 5 ngày/tuần” xuống hàng dưới dòng nhỏ (`.row` vẫn xuống dòng như nay): giữ như vậy.
+  - Chuỗi từ 1 ngày trở lên giữ như nay.
+- Xong khi: e2e đọc chữ mới ở hồ sơ mới và khi chuỗi đứt (có kết quả 3 ngày trước); chuỗi 1 ngày như nay; `audit` qua.
 
-**X74. Tên đề ở màn mở đề ngắt giữa “Cuối” và “kì I” (Thấp; Bin, con lớp 5).**
-- Đo: 360px, `h1` 28px trong `.hero`: “Toán 4 · Cuối / kì I · Đề 1”. `nb()` giữ “· Đề 1” liền một khối, còn tên kì thì không.
-- Đề xuất: `nb()` (bản giống nhau ở js/app.js, js/quiz.js) đổi thêm khoảng trắng trong “Giữa kì I”, “Giữa kì II”, “Cuối kì I”, “Cuối kì II” thành khoảng trắng không ngắt, để dòng ngắt ở “·”: “Toán 4 · / Cuối kì I · Đề 1”. Không dùng cho `aria-label`, dữ liệu lưu.
-- Xong khi: `tests/e2e.js` đo `h1` màn mở đề của mọi đề kiểm tra định kì ở 360px: không dòng nào bắt đầu bằng “kì”; `audit`.
+**X74. Tên đề ngắt dòng giữa tên kì (Thấp; Bin, con lớp 5).**
+- Đo ở 360px, `h1` 28px trong `.hero` của màn mở đề (`text-wrap: balance`):
+  - “Toán 4 · Cuối / kì I · Đề 1”;
+  - đặt lần lượt 665 tên hiển thị (598 đề; tiếng Việt và tiếng Anh) vào `h1` đó thì 397 tên ngắt giữa tên kì;
+  - `nb()` giữ “· Đề 1” liền, nhưng không giữ tên kì;
+  - tên tiếng Anh còn ngắt sau gạch nối: “English 4 · End-of- / term 1 · Test 1”.
+- Đề xuất (khung Q4): `nb()` (bản giống nhau ở js/app.js, js/quiz.js) giữ liền tám tên kì ngắn:
+  - tiếng Việt: “Giữa kì I”, “Giữa kì II”, “Cuối kì I”, “Cuối năm”, khoảng trắng thành U+00A0;
+  - tiếng Anh, theo `TERMS`: “Mid-term 1”, “Mid-term 2”, “End-of-term 1”, “End-of-year”, khoảng trắng thành U+00A0, gạch nối thành U+2011 (gạch nối không ngắt);
+  - nhờ vậy dòng ngắt ở “·”: “Toán 4 · / Cuối kì I · Đề 1”.
+- Đo lại sau khi giữ liền:
+  - không tên nào ngắt giữa tám tên kì, không dòng nào tràn;
+  - 33 tên tiếng Anh thành ba dòng (“English 4 · / End-of-term 1 · / Mixed test”), vẫn dễ đọc hơn ngắt sau gạch nối;
+  - còn 106 tên ngắt trong “Thi thử vào 10”, “Thi thử tốt nghiệp”, “Mock Graduation Exam”. Giữ như vậy, vì cụm dài (“Thi thử tốt nghiệp ·” rộng 270 trên 288px, tên tiếng Anh rộng hơn cả dòng), và “Thi thử / tốt nghiệp” vẫn đọc tự nhiên.
+- Không dùng cho `aria-label`, dữ liệu lưu. Kiểm thử đọc chữ thì đổi U+2011 về “-”.
+- Xong khi: bước mới của `tests/e2e.js` đặt lần lượt tên hiển thị (tiếng Việt, tiếng Anh) của mọi đề có sẵn vào `h1` màn mở đề ở 360px. Không dòng nào bắt đầu giữa tám tên kì, không tràn (`audit`).
 
 **X75. Lời dặn ngắn lặp ý của dòng tóm tắt (Thấp; Bin).**
-- Đo: 28/43 lời dặn ngắn (đa số đề lớp 4, 6) có câu “Có lời giải từng câu.”; ở 15 đề cố định, dòng tóm tắt ngay trên đã ghi “có lời giải từng câu” (UX17). PR #395 đã đề xuất.
-- Đề xuất: bỏ câu “Có lời giải từng câu.” khỏi lời dặn của 15 đề đó (`data/banks/`).
-- Xong khi: `node tests/kiem-tra-de.js` DE OK; màn mở đề của 15 đề không còn hai lần “lời giải từng câu”.
+- Đo: 28/43 lời dặn ngắn có câu “Có lời giải từng câu.”.
+  - Ở 15 đề cố định, dòng tóm tắt ngay trên đã ghi “có lời giải từng câu” (UX17): khoahoc4-ck1-de1; toan4-gk1-de1, -de2; toan4-ck1-de1, -de2; tv4-ck1-de1, -de2; tv4-gk2-de1, -de2; toan6-gk1-de1, -de2; toan6-ck1-de1, -de2; toan6-gk2-de1, -de2.
+  - 13 lời dặn còn lại là của đề trộn: dòng tóm tắt của đề trộn không ghi câu đó, nên không lặp.
+- Đề xuất (khung Q4):
+  - Bỏ câu “Có lời giải từng câu.” khỏi lời dặn của 15 đề trên, ở `data/banks/4-khoahoc.js`, `4-toan.js`, `4-tv.js`, `6-toan.js`. Đề trộn và lời dặn dài (thu gọn trong `#qNote`) giữ nguyên.
+  - Thêm vào `tests/kiem-tra-de.js` một kiểm tra để phiên làm đề sau không lặp lại: lời dặn ngắn của đề cố định không tính điểm, có mọi câu có lời giải, thì không ghi “lời giải từng câu”. Lời dặn ngắn là lời dặn không quá `NOTE_WORDS` chữ và `NOTE_CHARS` kí tự của js/app.js.
+- Xong khi:
+  - `node tests/kiem-tra-de.js` in DE OK, `node tests/chay-mon.js` in OK;
+  - màn mở đề của 15 đề không còn hai lần “lời giải từng câu”.
 
 **X76. Dòng môn ở bên “Làm đề như thi” chỉ ghi “2 đề” (Thấp; Bin, Mẹ Hạnh).**
-- Đo: Tiếng Việt 4 cuối kì I có Đề 1, Đề 2 (25 câu, 35 phút) và Đề trộn (25 câu, 40 phút). Dòng môn chỉ ghi “2 đề”; các môn khác ghi “Mỗi đề 25 câu, 35 phút”.
-- Vì sao: dòng môn (`examGroups`) chỉ ghi số câu, số phút khi mọi đề, cả Đề trộn, giống nhau.
-- Đề xuất: số phút khác nhau thì ghi khoảng, “Mỗi đề 25 câu, 35–40 phút”; số câu khác nhau thì “2 đề · 25–30 câu”. PO xem Đề trộn Tiếng Việt 4 (40 phút) có cần bằng hai đề cố định (35 phút) không.
-- Xong khi: e2e: dòng Tiếng Việt 4 cuối kì I “Mỗi đề 25 câu, 35–40 phút”; `audit`.
+- Đo: ba nhóm có đề khác số phút.
+  - Tiếng Việt 4, cuối kì I và giữa kì II: Đề 1, Đề 2 25 câu, 35 phút; Đề trộn 25 câu, 40 phút. Dòng môn chỉ ghi “2 đề”.
+  - Toán 6 giữa kì I: hai đề 45 phút, hai đề 60 phút, Đề trộn 45 phút. Dòng môn chỉ ghi “4 đề”.
+  - Các môn khác ghi “Mỗi đề 25 câu, 35 phút”.
+- Vì sao: dòng môn (`bankRows`) chỉ ghi số câu, số phút khi mọi đề, cả Đề trộn, giống nhau.
+- Đề xuất (khung Q5): số câu hay số phút khác nhau thì ghi khoảng, nối bằng “–”.
+  - Ví dụ: “Mỗi đề 25 câu, 35–40 phút”, “Mỗi đề 25–30 câu, 40 phút”.
+  - Đã làm: “Đã làm 1/2 đề · mỗi đề 25 câu, 35–40 phút”.
+  - Đề thi thử: “Mỗi đề 90–120 phút”.
+  - Có đề không ghi số phút thì chỉ ghi số câu.
+  - PO xem Đề trộn Tiếng Việt 4 (40 phút) có cần bằng hai đề cố định (35 phút) không.
+- Xong khi: e2e đọc dòng Tiếng Việt 4 cuối kì I “Mỗi đề 25 câu, 35–40 phút” và dòng Toán 6 giữa kì I “Mỗi đề 25 câu, 45–60 phút”; `audit` qua.
 
 ## 5. Ghi nhận khác, chưa cần phiên
 
@@ -912,6 +953,7 @@ Sửa `js/app.js`, `js/quiz.js` (`nb`); X75 sửa chữ lời dặn trong `data/
 - **Đề tính điểm ở thẻ “Bạn đã ôn rồi”** (ghi khi kiểm thử thiết kế 8/12/2026; có từ trước UX22): An làm một đề thi thử vào 10 (120 phút) thì thẻ ghi “1 bài · 90 phút · đúng 73%”. Số phút bị chặn ở 90 (`MAX_SECS`, dùng chung với báo cáo tuần), tỉ lệ đúng thay cho điểm. Xem cùng Phiên UX19 (đường tới kì thi lớn), hoặc khi có ghi chép dùng thử của lớp 9, 12.
 - **“Ai đang học?” với năm hồ sơ con** (trang thật, 9/12/2026): ở 360 × 740 ô Phụ huynh nằm dưới màn đầu; hồ sơ xếp theo lúc tạo (lớp 4, 6, 9, 12, 5), không theo khối. Gói Miễn phí cho tối đa 5 hồ sơ, nên chỉ gặp ở nhà đông con. Chờ ghi chép dùng thử.
 - **Chi tiết kì thi của con chưa ôn gì** (UX23c, 9/12/2026): không có dòng tiến độ; link “Ôn cho kì này →” là dòng cuối của hộp, dưới nút lịch điện thoại, môn và phạm vi, nên ở 360 × 740 nằm dưới màn đầu. Xem lại ở đợt UAT sau.
+- **Khoảng số trong lời dặn ngắt sau gạch nối** (khi vẽ khung UX24, 9/12/2026): ở 360px, lời dặn của Toán 4 · Cuối kì I · Đề 1 xuống dòng thành “(Bài 1–” / “37), sách…”. Trình duyệt được ngắt sau “–”. `nbNum` chỉ giữ liền nhóm số (“1 200”) và có bản riêng ở hai bài ôn l4, l6, nên chưa gộp vào UX24. Xem cùng lượt sửa `nbNum` sau.
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
@@ -941,7 +983,7 @@ UX17, UX23c, UX16, UX20 kiểm thử ngày 9/12/2026 trên `main` `309e49a` (sau
 
 **Khác Figma nhưng chấp nhận** (PR #395 đã ghi): ngưỡng 170 kí tự cho lời dặn tiếng Anh; “(15 câu tự luận tự chấm)” ở đề thi thử vào 10 môn Toán; 8 đề trộn thiếu 3px ở mép dưới (con vào đề trộn thẳng từ Hôm nay, tab Bài ôn).
 
-**Ghi nhận:** 28/43 lời dặn ngắn có câu “Có lời giải từng câu.”; ở 15 đề cố định, dòng tóm tắt ngay trên cũng ghi “có lời giải từng câu” (X75, Phiên UX25).
+**Ghi nhận:** 28/43 lời dặn ngắn có câu “Có lời giải từng câu.”; ở 15 đề cố định, dòng tóm tắt ngay trên cũng ghi “có lời giải từng câu” (X75, Phiên UX24).
 
 **Figma:** T2 mở ra là cả lời dặn, chữ 16px màu `ink` (trước: 14px, cắt “…”); khung cao 1394px, section UX17 cao 1634px. Bản tối dựng lại.
 

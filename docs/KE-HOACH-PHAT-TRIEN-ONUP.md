@@ -13,7 +13,7 @@
 > **Tiếp theo (9/12/2026)** (tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1):
 > - Làm đề lớp 7, 8 trước 31/12/2026. Hàng đợi 29 phiên, theo thứ tự: lớp 7 cuối năm (6 phiên N7-ck2-*), RS7 (bật khối 7); lớp 8 giữa kì II (6), cuối năm (6), RS8 (bật khối 8); giữa kì I lớp 7 (6) và lớp 8 Toán, Ngữ văn, Tiếng Anh (3). Ba phiên giữa kì I lớp 8 còn lại (KHTN; Lịch sử và Địa lí, GDCD; Tin học, Công nghệ) chưa có lời giao việc.
 > - Rồi lớp 10, 11 (mốc kiểm tra 20/1/2027, dự phòng đến 28/2/2027): lượt PO viết lời giao việc từ khoảng 10/12/2026; mỗi khối làm giữa kì II, cuối năm, rà soát (bật khối), rồi cuối kì I, giữa kì I. Phiên UX20 xong trước khi bật hai khối này.
-> - Giao diện (chủ app mở phiên tay và Merge, vì sửa `js/`): UX17, UX23c, UX16, UX20 đã gộp (PR #395, #402, #403, #405) và kiểm thử thiết kế 9/12/2026, đạt (mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)). Trang thật chưa có thẻ Môn học của con lớp 12 cho tới khi chủ app chạy `supabase/cap-nhat-ux20.sql` (việc 1 ở mục 2). Tiếp theo UX18 (10/2/2027), UX19 (20/2/2027), UX21 (28/2/2027); hai phiên ứng viên mới UX24, UX25 (đợt UAT 9/12/2026, mục 4 của CAI-TIEN-UX-4X) chờ chủ app chọn. Không chạy cùng lúc hai phiên sửa `js/app.js` hay `js/quiz.js`. Pull Request của phiên mở tay còn mở thì lượt tự chạy làm đề nghỉ, nên Merge sớm.
+> - Giao diện (chủ app mở phiên tay và Merge, vì sửa `js/`): UX17, UX23c, UX16, UX20 đã gộp (PR #395, #402, #403, #405) và kiểm thử thiết kế 9/12/2026, đạt (mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)). Trang thật chưa có thẻ Môn học của con lớp 12 cho tới khi chủ app chạy `supabase/cap-nhat-ux20.sql` (việc 1 ở mục 2). Tiếp theo Phiên UX24 (đợt UAT 9/12/2026; chủ app chọn cùng ngày, gộp UX25, bỏ X72; trước 31/12/2026, lời giao việc ở mục 4), rồi UX18 (10/2/2027), UX19 (20/2/2027), UX21 (28/2/2027). Không chạy cùng lúc hai phiên sửa `js/app.js` hay `js/quiz.js`. Pull Request của phiên mở tay còn mở thì lượt tự chạy làm đề nghỉ, nên Merge sớm.
 > - Đề kiểm tra chung của Sở (Thông tư 89/2026): 8 tỉnh, thành đã công bố lịch cuối kì I của lớp 5, 9, 12 (Hà Nội 18/12/2026, TP.HCM 21–22/12, Hải Phòng 29/12…; bảng ở mục 2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)). Lịch mặc định của app là khoảng dự kiến và máy đang dùng không tự nhận ngày mới, nên chủ app nhắn các gia đình có con lớp 5, 9, 12 sửa ngày (việc 7 ở mục 2). Lượt PO so đề chung với kho cuối năm lớp 5, 9, 12 trước 15/1/2027; phiên bổ sung (nếu lệch) xong trước 6/4/2027 (việc 12).
 > - Đề thi thử vào 10 Tiếng Anh vẫn hoãn: quy chế tuyển sinh năm 2027 còn là dự thảo (chỉ thi Toán, Ngữ văn); xét lại trước 28/2/2027 (đoạn “Quyết định còn hiệu lực khi viết lời giao việc”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)).
 > - Chuẩn bị dùng thử: chủ app chốt các điểm của việc 9 (mục 2) trước 31/1/2027; G0, B1 làm trong tháng 2/2027; mở dùng thử đầu tháng 3/2027.
@@ -56,7 +56,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 
 | Việc | Hạn | Tình hình |
 |---|---|---|
-| Giao diện 4.x: UX18 → UX19 → UX21 | 10/2/2027 đến 28/2/2027 (mục 3) | UX22, UX23a, UX23b kiểm thử 8/12/2026; UX17, UX23c, UX16, UX20 (PR #395, #402, #403, #405) kiểm thử 9/12/2026; ứng viên UX24, UX25 chờ chủ app chọn |
+| Giao diện 4.x: UX24 → UX18 → UX19 → UX21 | 31/12/2026; 10/2/2027 đến 28/2/2027 (mục 3) | UX22, UX23a, UX23b kiểm thử 8/12/2026; UX17, UX23c, UX16, UX20 (PR #395, #402, #403, #405) kiểm thử 9/12/2026; UX24 (gộp UX25, bỏ X72) chủ app chọn 9/12/2026, PD vẽ khung, viết lời giao việc |
 | Sửa lỗi | khi có | chưa có phiên chờ làm; mã lỗi mới tiếp theo L56 ([SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md)) |
 | So đề kiểm tra chung của Sở với kho cuối năm lớp 5, 9, 12 (lượt PO) | so trước 15/1/2027; phiên bổ sung xong trước 6/4/2027 | 8 tỉnh, thành đã công bố lịch (đến 9/12/2026); đề chung lớp 9 tự luận 90 phút, đề cuối kì của app 45 phút, chủ yếu câu chấm tự động; chưa so |
 | Lịch cuối kì I của lớp 5, 9, 12 trong app | trước 18/12/2026 | lịch mặc định là khoảng dự kiến (lớp 5 từ 28/12, muộn hơn Hà Nội 18/12, TP.HCM 21–22/12); máy đang dùng không tự nhận ngày mới: chủ app nhắn các gia đình có con lớp 5, 9, 12 sửa ngày trong Khu phụ huynh (việc 7) |
@@ -453,7 +453,8 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 | 3 | 28/2/2027 | **G0 · Chuẩn bị dùng thử** → **B1 · Chuyển hosting sang Cloudflare Pages, repo riêng tư** | | trước khi mở dùng thử (đầu tháng 3/2027); lời giao việc ở mục 4 |
 | 4 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
 | 5 | 31/8/2027 | Rà đề theo sách chỉnh sửa năm 2027 (dự trù khoảng 15 phiên, theo danh mục Bộ công bố); Lịch 2027–2028 (khi Bộ, Sở công bố khung năm học); gộp bài ôn dạng trang vào ngân hàng | | trước năm học 2027–2028: khách mua từ tháng 6/2027 dùng đề cho năm học đó (mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Sách”) |
-| — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026) | UX20 | lời giao việc ở mục 4 (PD viết 27/11/2026); đề xuất ở mục UX18 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung W1–W3 ở Figma; sửa `js/`, `css/` nên chủ app Merge; các phiên 4.x chạy lần lượt, kiểm thử thiết kế ở mục 6 của file đó; trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
+| — | trước 31/12/2026 | **Phiên UX24 · Dừng mà không mất lượt; chữ trên màn đúng việc** (X71, X73–X76; chủ app chọn 9/12/2026, gộp UX25, bỏ X72) | | lời giao việc ở mục 4 (PD viết 9/12/2026); đề xuất ở mục UX24 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung Q1–Q5 ở Figma; sửa `js/` và lời dặn 15 đề ở `data/banks/`, nên chủ app Merge; làm trước UX18 vì con ôn nhiều nhất trong hai tuần trước kì thi cuối kì I (28/12/2026) |
+| — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026) | UX24 | lời giao việc ở mục 4 (PD viết 27/11/2026); đề xuất ở mục UX18 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung W1–W3 ở Figma; sửa `js/`, `css/` nên chủ app Merge; các phiên 4.x chạy lần lượt, kiểm thử thiết kế ở mục 6 của file đó; trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
 | — | trước 20/2/2027 | **Phiên UX19 · Đường tới kì thi lớn** (X57, X58; PO chọn 26/11/2026) | UX18 | như UX18 (khung Y1, Y2); thẻ `#bigExam` chỉ để xem (PD rà lại 27/11/2026) |
 | — | trước 28/2/2027 | **Phiên UX21 · Làm đề bằng bàn phím** (X60; PO chọn 26/11/2026) | UX19 | như UX18 (khung Z1); không kịp thì làm sau khi mở dùng thử |
 | — | xét lại trước 28/2/2027 | **Đề thi thử vào 10 Tiếng Anh** (3 phiên N9-vao10-ta, hoãn) | | quy chế tuyển sinh năm 2027 (hay kế hoạch tuyển sinh của TP.HCM) còn môn Tiếng Anh thì lượt PO viết lời giao việc, xong trước 30/4/2027; bỏ môn thứ ba thì bỏ ba phiên (đoạn “Quyết định còn hiệu lực khi viết lời giao việc”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)) |
@@ -483,7 +484,34 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 
 **Ghi tài liệu (Phiên D1, 26/11/2026; áp dụng cho mọi phiên, cả lời giao việc viết trước đó ghi “Sửa CLAUDE.md, mục …”):** phiên thêm, sửa tính năng ghi mô tả chi tiết vào mục 9 “Chi tiết cho người làm code” của [TINH-NANG.md](TINH-NANG.md) (mỗi tính năng một mục con cùng tên với mục ở CLAUDE.md), các bước kiểm thử của `tests/e2e.js`, `tests/supabase/cloud-e2e.js` vào mục 4 của `tests/README.md` (mỗi bước một mục con theo tên bước trong script); CLAUDE.md chỉ thêm quy tắc chung và dòng trỏ, giữ dưới 80 KB (`wc -c CLAUDE.md`).
 
-<details><summary>Phiên UX18 · Đề thi thử làm ra giấy (PO chọn 26/11/2026; PD thiết kế 27/11/2026; trước 10/2/2027, sau UX20)</summary>
+<details><summary>Phiên UX24 · Dừng mà không mất lượt; chữ trên màn đúng việc (chủ app chọn 9/12/2026, gộp UX25, bỏ X72; PD thiết kế 9/12/2026; trước 31/12/2026, trước UX18)</summary>
+
+**Phiên UX24 · Dừng mà không mất lượt; chữ trên màn đúng việc (X71, X73–X76)**
+> Đọc CLAUDE.md (bảng chữ `TXT`; “Làm bài tập trung”, nhất là lượt dở; “Chốt rời trang”; `nb()` trong “Quy ước code”; “Đề có sẵn”), mục “Phiên UX24” của docs/CAI-TIEN-UX-4X.md (X71, X73–X76 và “Xong khi” của từng mục; X72 đã bỏ; ảnh docs/hinh-ux-4x/ux24-de-xuat.jpg, uat-9-12.jpg), khung Q1–Q5 ở section UX24 của Figma (https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=461-4487). Sửa `js/quiz.js`, `js/app.js` và lời dặn của 15 đề trong `data/banks/`; làm cho cả hai bản:
+> - **Để sau (X71, khung Q1, Q2):**
+>   - Hộp hỏi khi bấm “← Thoát” lúc ôn luyện ghi số câu đã làm (“Dừng ôn và xem kết quả? Bạn đã làm 5/25 câu.”). Dưới hàng nút thêm `button.linkbtn#qzLater` “Để sau, lần tới làm tiếp →”. Chạm link thì giữ lượt dở (`ontap_resume_v1`), không lưu kết quả, gọi `onEnd` rồi `onExit` (về Hôm nay).
+>   - Chốt rời trang của đề ngân hàng thêm `later()`. Hộp `#leaveBox` có `button.linkbtn#leaveLater` cùng chữ, cả lúc ôn luyện lẫn làm như thi. Chạm link thì lưu lượt, dừng đồng hồ, không nộp, rồi đi tới chỗ con vừa chạm.
+>   - Không có link khi chưa trả lời câu nào, khi “Ôn lại câu sai”, ở bài ôn trong khung, và ở nút “Nộp bài”.
+>   - Chữ ở cả hai cột `TXT`: `later`; `exPractice` có số câu.
+> - **Chuỗi 0 ngày (X73, khung Q3):** khi chuỗi 0 ngày, `streakPanel` bỏ `.fire`. Dòng `<b>` ghi “Chưa có chuỗi ngày ôn” (con đã có kết quả trước đó: “Bắt đầu lại chuỗi ngày ôn”), dòng nhỏ ghi “Ôn hôm nay là có chuỗi 1 ngày.”, `#goalTxt` chỉ còn câu đầu.
+> - **Tên đề (X74, khung Q4):** `nb()` (cả hai bản) giữ liền bốn tên kì tiếng Việt: “Giữa kì I”, “Giữa kì II”, “Cuối kì I”, “Cuối năm” (khoảng trắng thành U+00A0). Bốn tên tiếng Anh “Mid-term 1”, “Mid-term 2”, “End-of-term 1”, “End-of-year” cũng vậy, thêm gạch nối thành U+2011. Tên “Thi thử …”, “Mock …” giữ như nay. Kiểm thử đọc tên đề tiếng Anh thì đổi U+2011 về “-”.
+> - **Lời dặn (X75, khung Q4):**
+>   - Bỏ câu “Có lời giải từng câu.” khỏi lời dặn của 15 đề ghi ở mục X75 (`4-khoahoc.js`, `4-toan.js`, `4-tv.js`, `6-toan.js`).
+>   - `tests/kiem-tra-de.js` báo lỗi khi đề cố định không tính điểm, mọi câu có lời giải, mà lời dặn ngắn vẫn ghi “lời giải từng câu”. Lời dặn ngắn tính theo `NOTE_WORDS`, `NOTE_CHARS` của js/app.js.
+> - **Dòng môn (X76, khung Q5):** số câu hay số phút khác nhau thì `bankRows` ghi khoảng: “Mỗi đề 25 câu, 35–40 phút”; đã làm thì “Đã làm 1/2 đề · mỗi đề 25 câu, 35–40 phút”. Có đề không ghi số phút thì chỉ ghi số câu.
+>
+> Ghi chi tiết tính năng vào mục 9 của docs/TINH-NANG.md (9.7, 9.11, 9.19, 9.22), bước kiểm thử vào mục 4 của tests/README.md, điều `kiem-tra-de.js` kiểm tra vào mục 5 của file đó. CLAUDE.md chỉ thêm quy tắc chung, tên hàm, id mới và dòng trỏ, giữ dưới 80 KB (`wc -c CLAUDE.md`).
+>
+> Chạy đến khi in OK:
+> - `node tests/kiem-tra-de.js` (in DE OK) và `node tests/chay-mon.js`;
+> - `tests/e2e.js`: thêm bước mới theo “Xong khi” của X71, X73, X74, X76; các bước UX16, UX23a, UX23b, TA2 vẫn qua;
+> - `tests/supabase/cloud-e2e.js`.
+>
+> Chụp ảnh 360px sáng/tối, chép sang docs/hinh-ux24/. Chỉ tự rà soát một vòng, rồi mở Pull Request (không Merge). Làm xong thì cập nhật bảng “Đã xong”, dòng của phiên ở mục 3, và ghi vào khối này “đã làm, chờ kiểm thử thiết kế”.
+
+</details>
+
+<details><summary>Phiên UX18 · Đề thi thử làm ra giấy (PO chọn 26/11/2026; PD thiết kế 27/11/2026; trước 10/2/2027, sau UX24)</summary>
 
 **Phiên UX18 · Đề thi thử làm ra giấy (X56)**
 > Đọc CLAUDE.md (bảng chữ `TXT`; đề tính điểm `pts`, `pt`, `part`, `auto`; “Làm bài tập trung”), mục “Phiên UX18” của docs/CAI-TIEN-UX-4X.md (X56, “Rà lại ngày 27/11/2026”, “Xong khi”; ảnh docs/hinh-ux-4x/ux18-lam-ra-giay.jpg), khung W1–W3 ở section UX18 của Figma (https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-254). Chỉ sửa `js/quiz.js`, `css/app.css`; cả hai bản:
