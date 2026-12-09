@@ -115,11 +115,10 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .today h1{font-size:1.5rem}
 .btn.lg{padding:14px 24px;font-size:1.1rem;width:100%;min-height:52px} /* "Mở đề thi thử", "Vào ôn" (Hôm nay), "Cho con học" (thẻ Bắt đầu của khu phụ huynh, UX3) */
 .hero .linkbtn{color:inherit;text-decoration:underline;font-weight:600;align-self:flex-start}
-/* hôm nay đã ôn (Phiên UX9, X40; UX22): thẻ đầu trang nền ok-soft, hải cẩu tung bóng 64px, nút viền nền surface (Ôn luyện; đề thi thử, bài ôn dạng trang: #todayGo) */
+/* hôm nay đã ôn (Phiên UX9, X40; UX22; UX16, X61): thẻ đầu trang nền ok-soft, hình đại diện của chính con 64px (.av.lg), nút viền nền surface (Ôn luyện; đề thi thử, bài ôn dạng trang: #todayGo) */
 .hero.done{background:var(--ok-soft);color:var(--ink)}
 .hero.done .label{color:var(--ok);opacity:1}
 .done-head{display:flex;gap:14px;align-items:center}
-.done-head img{width:64px;height:64px;flex:none}
 .done-tip{color:var(--muted)}
 .hero.done .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink);align-self:flex-start}
 .hero.done .linkbtn{color:var(--acc)}
@@ -289,6 +288,10 @@ button.item{width:100%;text-align:left;background:transparent;border-left:0;bord
 .grp-prog .bar,.bdg .bar{height:6px}
 .btn.done{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600;padding:7px 10px;gap:4px}
 .done-ic{color:var(--ok);font-weight:700}
+/* đề đang làm dở (Phiên UX16, X52; khung U4): dấu "◐" trước chữ trên nút đề, cùng màu chữ của nút (nút vàng: sun-ink). Font của app không có
+   kí tự này (font dự phòng của máy vẽ rất nhỏ), nên vẽ bằng CSS: vòng tròn tô nửa trái; kí tự "◐" vẫn trong span (aria-hidden), đẩy ra ngoài
+   khung bằng text-indent */
+.part-ic{display:inline-block;flex:none;box-sizing:border-box;width:.8em;height:.8em;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);overflow:hidden;white-space:nowrap;text-indent:2em}
 /* tab Bài ôn, bên "Ôn theo chủ đề" (Phiên UX23a; js/app.js, topicGroups): mỗi môn một details.tsub (summary cao ≥ 52px, chữ V xoay như
    .grp>summary), mỗi chủ đề một a.item.trow (cả dòng là link, lề trái 28px, cao ≥ 56px; ô bên phải 44px: ✓, "›" hay nút vàng nhỏ "Ôn");
    dòng .t-note cuối nhóm cho môn không có chủ đề ("Toán chỉ có ở Làm đề như thi.") */
