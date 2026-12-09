@@ -164,12 +164,14 @@ kho.filter((q) => q.type === "order").forEach((q) => {
 // câu tìm lỗi sai: các lựa chọn là các phần của câu trong ngoặc
 kho.filter((q) => LOI.test(q.q)).forEach((q) => { const c = LOI.exec(q.q)[1]; q.o.forEach((o) => assert.ok(c.includes(o), `“${o}” không phải phần của câu: ` + ten.get(q))); });
 // câu điền: lời dặn theo bảng; câu có động từ trong ngoặc thì ngoặc ngay sau chỗ trống
-const DAN_DIEN = ["Write the correct form of the verb in brackets.", "Write one word to complete the sentence."];
+// đại từ sở hữu theo người sở hữu (Unit 11)
+const SO_HUU = { i: "mine", you: "yours", he: "his", she: "hers", we: "ours", they: "theirs" };
+const DAN_DIEN = ["Write the correct form of the verb in brackets.", "Write the possessive pronoun for the words in brackets."];
 kho.filter((q) => q.type === "fill").forEach((q) => {
   const d = DAN_DIEN.find((x) => q.q.startsWith(x + " "));
   assert.ok(d, "lời dặn câu điền: " + ten.get(q));
-  if (d === DAN_DIEN[0]) assert.ok(/___ \(([^)]+)\)/.test(q.q), "động từ trong ngoặc ngay sau chỗ trống: " + ten.get(q));
-  else assert.ok(q.ans.every((a) => !/\s/.test(a)), "câu điền một từ: " + ten.get(q));
+  assert.ok(/___ \(([^)]+)\)/.test(q.q), "chữ trong ngoặc ngay sau chỗ trống: " + ten.get(q));
+  if (d === DAN_DIEN[1]) assert.ok(q.ans.every((a) => Object.values(SO_HUU).includes(a)), "đáp án là một đại từ sở hữu: " + ten.get(q));
 });
 
 /* ---------- Pronunciation: tính lại đáp án theo phiên âm, bảng trọng âm ---------- */
@@ -324,9 +326,7 @@ const willDung = (s) => {
   const m = [...s.matchAll(/\b(will|won't)(?: not)? (\w+)/g)];
   return m.length > 0 && m.every((x) => NM11.includes(x[2]));
 };
-// đại từ sở hữu theo người sở hữu; tính từ sở hữu (my, her…) không đứng cuối mệnh đề, không đứng một mình sau is
-const SO_HUU = { i: "mine", you: "yours", he: "his", she: "hers", we: "ours", they: "theirs" };
-const TT_SO_HUU = { i: "my", you: "your", he: "his", she: "her", we: "our", they: "their" };
+// đại từ sở hữu (SO_HUU ở trên) đứng cuối mệnh đề sau is, isn't, gave me; tính từ sở hữu (my, her…) không đứng ở chỗ đó
 const soHuuDung = (s, chu) => { const m = /\b(?:is|isn't|me) (\w+('s)?)[.!?]?$/.exec(s.replace(/[.!?]$/, "")); return !!m && m[1] === SO_HUU[chu]; };
 // Unit 12: mạo từ. Âm đầu của từ ngay sau a / an (AM_DAU: v nguyên âm, c phụ âm); so sánh nhất cần the; the USA, the UK, the capital of …
 const AM_DAU = { interesting: "v", amazing: "v", island: "v", old: "v", uniform: "c", house: "c", houses: "c", hotel: "c", usa: "c", biggest: "c", longest: "c", most: "c", map: "c" };
@@ -406,7 +406,7 @@ const CHECKS = [
   { ng: 1, has: "This is our walkcar.", right: (q) => { const want = "This walkcar is " + SO_HUU.we + "."; assert.deepEqual(q.o.filter((o) => soHuuDung(o, "we")), [want]); return want; } },
   { ng: 1, has: DUNG, tf4: "Robots will do most of the housework", right: (q) => q.o.map(willDung) },
   { has: "Will people stop using planes in the future?", right: (q) => { assert.ok(/still the fastest/.test(q.q), "máy bay vẫn nhanh nhất: không bỏ"); return duDoan(q, false); } },
-  { ng: 1, has: "Tom and Mary have a flying car.", right: () => SO_HUU.they },
+  { ng: 1, has: "(Tom and Mary's car)", right: (q) => { const m = /___ \((.+)'s? (\w+)\)/.exec(q.q); assert.ok(m && / and /.test(m[1]), "của hai người: they"); return SO_HUU.they; } },
   // Unit 12: mạo từ; Everyday English (tỏ ý ngạc nhiên)
   { ng: 1, has: "The Pacific is ___ in the world.", right: (q) => { const d = q.o.filter((o) => maoTuDung(dien(q, o))); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: "We had a interesting trip", right: (q) => loiSua(q, "a interesting", "an interesting", maoTuDung) },
@@ -597,7 +597,7 @@ const TU_CHUNG = ["Read the text. Then answer the questions.", "Read the text ag
   "Choose the sentence closest in meaning:", "Put the words in the correct order.", "Is each sentence grammatically correct?", "Write the correct form of the verb in brackets.",
   "What is the best title for the text?", "Which word has the sound", "In which word are the letters", "In which word is the letter",
   "Which word is stressed on the first syllable?", "Which word is stressed on the second syllable?", "Write should or shouldn't to complete the sentence.",
-  "Write although or however to complete the sentence.", "Write one word to complete the question.", "Write one word to complete the sentence.",
+  "Write although or however to complete the sentence.", "Write one word to complete the question.", "Write the possessive pronoun for the words in brackets.",
   "Choose the correct Yes / No question for this sentence:", "Which sentence is correct?", "Which question is correct?"];
 const boChung = (s) => TU_CHUNG.reduce((a, l) => a.split(l).join(" | "), String(s));
 {
