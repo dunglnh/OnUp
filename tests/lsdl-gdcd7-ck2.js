@@ -3,12 +3,13 @@
 // hàng = hai đề cố định trong from của đề ngẫu nhiên (cùng chia theo ma trận) + đề ngẫu nhiên không có câu riêng; số câu, số đề lấy từ danh
 // mục. Câu trả lời bằng số, câu có hình và vài câu trắc nghiệm có số liệu được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai
 // kho, đúng đề ghi ở id); đáp án tính bằng code: trả lời bằng số ans, trắc nghiệm o[0], đúng/sai 4 ý a. Lịch sử và Địa lí: số năm (bảng năm
-// theo sách NAM_SACH; mọi năm ghi trong kho Lịch sử và Địa lí phải có trong bảng), tầng rừng A-ma-dôn theo độ cao (TANG). Đọc lại hình bằng
+// theo sách NAM_SACH; mọi năm ghi trong kho Lịch sử và Địa lí phải có trong bảng; thế kỉ ở “năm … thuộc thế kỉ …” và cạnh sự kiện của
+// THE_KI tính lại từ năm), tầng rừng A-ma-dôn theo độ cao (TANG). Đọc lại hình bằng
 // code: trục thời gian khởi nghĩa Lam Sơn (như tests/lsdl-gdcd7-ck1.js; mốc được hỏi khớp năm của sự kiện theo SU_KIEN), lược đồ đơn giản ba
 // cuộc tiến quân của nghĩa quân Lam Sơn (docLuocDo: nơi đi, nơi đến, hướng của từng mũi tên so với bảng TIEN_QUAN), sơ đồ ba khu vực địa hình
 // của lục địa Ô-xtrây-li-a (docKhuVuc: thứ tự từ tây sang đông, độ cao theo KHU_VUC), biểu đồ nhiệt độ và lượng mưa của một địa điểm ở
 // Ô-xtrây-li-a (như tests/lsdl-gdcd8-ck1.js; mỗi ý đúng/sai xét lại bằng số đọc từ hình); chữ trong hình từ cỡ 13, trong khung, không đè
-// nhau. GDCD: tiền lãi, tiền để dành. Câu trả lời bằng số, câu có hình nào trong hai kho cũng phải có kiểm tra. Sáu mã gắn vào kì thi ck2-l7,
+// nhau. GDCD: tiền bán giấy vụn, tiền để dành. Câu trả lời bằng số, câu có hình nào trong hai kho cũng phải có kiểm tra. Sáu mã gắn vào kì thi ck2-l7,
 // phạm vi Lịch sử và Địa lí, GDCD của kì thi như note.
 // Rồi kiểm tra mức độ và ma trận như tests/lsdl-gdcd7-gk2.js (10 – 8 – 7, đề nào cũng chia đúng ma trận; số câu Lịch sử, Địa lí ghi đúng ở note;
 // mỗi kho ít nhất 4 câu đúng/sai 4 ý, kiểu Đ/S không lặp quá một phần ba; đáp án đúng không dài hơn hẳn, là lựa chọn dài nhất hay ngắn nhất ở
@@ -230,7 +231,8 @@ const NAM_SACH = {
   1258: "kháng chiến chống quân Mông Cổ (tr. 68 – 69)", 1285: "kháng chiến chống quân Nguyên lần thứ hai (tr. 69 – 71)",
   1287: "quân Nguyên xâm lược lần thứ ba (tr. 71)", 1288: "trận Bạch Đằng (tr. 72)", 1397: "Hồ Quý Ly ép vua Trần dời đô (tr. 74)",
   1406: "quân Minh sang xâm lược (tr. 76)", 1407: "kháng chiến của nhà Hồ thất bại (tr. 76)", 1416: "hội thề Lũng Nhai (tr. 79)",
-  1418: "Lê Lợi xưng Bình Định Vương (tr. 79)", 1424: "nghĩa quân giải phóng Nghệ An (tr. 80)", 1425: "mở rộng hoạt động (1424 – 1425, tr. 80)",
+  1418: "Lê Lợi xưng Bình Định Vương (tr. 79)", 1423: "những năm đầu của cuộc khởi nghĩa (1418 – 1423, tr. 79)",
+  1424: "nghĩa quân giải phóng Nghệ An (tr. 80)", 1425: "mở rộng hoạt động (1424 – 1425, tr. 80)",
   1426: "tiến quân ra Bắc (tr. 80)", 1427: "Chi Lăng – Xương Giang (tr. 81)", 1428: "Lê Lợi lên ngôi (tr. 83)",
   1442: "khoa thi được ghi danh ở văn bia Tiến sĩ đầu tiên (tr. 87); Ngô Sỹ Liên đỗ Tiến sĩ (tr. 88)", 1471: "biên giới Đại Việt đến đèo Cù Mông (tr. 84)",
   1484: "soạn văn bia Tiến sĩ đầu tiên (tr. 87)", 1492: "C. Cô-lôm-bô đến châu Mỹ (tr. 141)", 1497: "A-mê-ri-gô Ve-xpu-xi (tr. 141)",
@@ -248,7 +250,7 @@ const KHU_VUC = [["sơn nguyên tây Ô-xtrây-li-a", "dưới 500 m"], ["đồn
 // các tầng của rừng A-ma-dôn (tr. 154): tầng, độ cao thấp nhất, cao nhất (m)
 const TANG = [["Tầng vượt tán", 50, 60], ["Tầng tán", 30, 45]];
 // thế kỉ ghi cạnh một sự kiện: [chữ nhận ra trong câu, năm theo sách] (câu “năm … thuộc thế kỉ …” tính lại từ năm)
-const THE_KI = [];
+const THE_KI = [["biên giới Đại Việt được mở rộng", 1471], ["tiến vào nước ta lần thứ ba", 1287]];
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans, o[0] hoặc a). */
@@ -284,12 +286,12 @@ const CHECKS = [
     const m = docLuocDo(q.svg), [nam1] = nam(q.q), x = q.x;
     Object.entries(m).forEach(([k, v]) => {
       const t = TIEN_QUAN.filter(([a, b]) => a === v.tu && b === v.den); assert.equal(t.length, 1, `mũi tên ${k}: từ ${v.tu} đến ${v.den} không có trong bảng`);
-      assert.ok(x.includes(`Mũi tên ${k} đi `) && x.includes(v.tu) && x.includes(v.den.toLowerCase().replace(/^đèo/, "đèo")), "lời giải nói mũi tên " + k);
+      assert.ok(x.includes(`Mũi tên ${k} đi `) && x.includes(v.tu) && x.includes(v.den.replace(/^Đèo/, "đèo")), "lời giải nói mũi tên " + k);
       assert.equal(v.huong, v.den === "Đông Quan" ? "bắc" : "nam", `mũi tên ${k}: hướng ${v.huong}`);
     });
     const dung = Object.entries(m).filter(([, v]) => TIEN_QUAN.find(([a, b, y]) => a === v.tu && b === v.den && y === nam1));
     assert.ok(dung.length === 1 && /tiến quân ra Bắc/.test(q.q) && dung[0][1].den === "Đông Quan", "đúng một mũi tên là cuộc tiến quân ra Bắc năm " + nam1);
-    assert.deepEqual(q.o.map((o) => /^Mũi tên \(\d\)$/.test(o) ? o.slice(9) : null).filter(Boolean).sort(), Object.keys(m).sort(), "các lựa chọn là các mũi tên trên lược đồ");
+    assert.deepEqual(q.o.map((o) => /^Mũi tên \(\d\)$/.test(o) ? o.replace(/^Mũi tên /, "") : null).filter(Boolean).sort(), Object.keys(m).sort(), "các lựa chọn là các mũi tên trên lược đồ");
     return "Mũi tên " + dung[0][0]; } },
   { id: L.de2, has: "chia lục địa Ô-xtrây-li-a thành ba khu vực", right: (q) => {
     const kv = docKhuVuc(q.svg), cao = /độ cao trung bình (dưới \d+ m)/.exec(q.q)[1], i = KHU_VUC.findIndex(([, c]) => c === cao);
@@ -301,10 +303,10 @@ const CHECKS = [
     TANG.forEach(([ten, a, b]) => assert.ok(q.q.includes(`${a} – ${b} m`) && q.q.toLowerCase().includes(ten.toLowerCase()), "đề ghi độ cao của " + ten));
     assert.equal(t.length, 1, "độ cao thuộc đúng một tầng"); assert.ok(q.x.includes(`${h} m nằm trong khoảng ${t[0][1]} – ${t[0][2]} m`), "lời giải so độ cao");
     return t[0][0]; } },
-  // GDCD: tiền lãi, tiền để dành
-  { id: G.de1, has: "nhóm của An mua", right: (q) => {
-    const [sl, mua, ban] = so(/mua (\d+) chiếc bánh với giá ([\d ]+) đồng một chiếc và bán hết với giá ([\d ]+) đồng một chiếc/, q.q), v = sl * ban - sl * mua;
-    assert.ok(q.unit === "đồng" && q.x.includes(`${sl} × ${vn(ban)} = ${vn(sl * ban)}`) && q.x.includes(`${sl} × ${vn(mua)} = ${vn(sl * mua)}`) && q.x.includes(`${vn(sl * ban)} − ${vn(sl * mua)} = ${vn(v)}`), "lời giải ghi phép tính"); return v; } },
+  // GDCD: tiền bán giấy vụn, tiền để dành
+  { id: G.de1, has: "kg giấy vụn và bán với giá", right: (q) => {
+    const [kg, gia] = so(/được (\d+) kg giấy vụn và bán với giá ([\d ]+) đồng một ki-lô-gam/, q.q), tong = kg * gia, v = tong / 2;
+    assert.ok(/một nửa số tiền/.test(q.q) && Number.isInteger(v) && q.unit === "đồng" && q.x.includes(`${kg} × ${vn(gia)} = ${vn(tong)}`) && q.x.includes(`${vn(tong)} : 2 = ${vn(v)}`), "lời giải ghi phép tính"); return v; } },
   { id: G.de2, has: "Mai đặt mục tiêu để dành", right: (q) => {
     const [tien, pt, thang] = so(/cho ([\d ]+) đồng tiêu vặt\. Mai đặt mục tiêu để dành (\d+)% số tiền đó\. Sau (\d+) tháng/, q.q), mot = (tien * pt) / 100, v = mot * thang;
     assert.ok(Number.isInteger(mot) && q.unit === "đồng" && q.x.includes(`${vn(tien)} × ${pt} : 100 = ${vn(mot)}`) && q.x.includes(`${vn(mot)} × ${thang} = ${vn(v)}`), "lời giải ghi phép tính"); return v; } }
@@ -446,7 +448,7 @@ const ON = { [L.pool]: ["Đại Việt thời Lý (1009 – 1225)", "Đại Vi�
 // (tên riêng, “Anh”, “Chú”, “Ông”…) hay của một nơi, một nhóm cụ thể (“Lớp”, “Xóm”, “Gia đình”, “Nhà”); từ một nửa kho
 {
   const AI = "Anh|Chị|Chú|Cô|Bố|Mẹ|Ông|Bà|Bác|Nhóm|Xã|Xóm|Lớp|Trường|Gia đình|Nhà|Một số người|Một người|Một bạn";
-  const TEN = "Tú|Pả|Linh|An|Hoa|Tư|Nga|Tuấn|Thảo|Hằng|Duy|Kiên|Phong|Khoa|Minh|Hùng|Mai|Khang|Bình|Lan|Vy|Hạnh|Long|Thu|Tâm|Trung|Hoà";
+  const TEN = "Tú|Pả|Linh|Hoa|Nga|Tuấn|Thảo|Hằng|Duy|Toàn|Phong|Khoa|Minh|Hùng|Mai|Khang|Bình|Lan|Vy|Hạnh|Long|Thu|Tâm|Trung|Hoà";
   const RE = new RegExp(`(?<!\\p{L})(?:${AI}|${TEN})(?!\\p{L})`, "u");
   const tinhHuong = (q) => RE.test(q.q + (q.type === "tf4" ? " " + q.o.join(" ") : ""));
   assert.ok(tinhHuong({ q: "Chú Bình uống rượu say." }) && tinhHuong({ q: "Mỗi ý sau đúng hay sai?", type: "tf4", o: ["Minh nói dối bố mẹ."] }) && !tinhHuong({ q: "Quản lí tiền là gì?" }) && !tinhHuong({ q: "Tệ nạn xã hội gây ra hậu quả nào?" }), "tự thử câu tình huống");
@@ -497,10 +499,8 @@ const GK2 = {}; // mã pool → câu của kho giữa kì II cùng môn ở các
    thời gian: câu khác không ghi năm của mốc được hỏi. Đáp án bằng chữ (lựa chọn đúng của câu trắc nghiệm, đáp án câu điền) có ở câu kia thì
    chỉ in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. CUM_CHUNG: chuỗi 3 từ chung của môn mà tests/soat-nhap.js
    không coi là lộ đáp án (cụm của tên bài, lời khuyên chung có ở nhiều câu tình huống). ---------- */
-const CUM_CHUNG = ["có thể bị", "và gia đình", "dùng ma tuý", "chất ma tuý", "với bố mẹ", "bố mẹ và", "bị bắt nạt", "bị ảnh hưởng", "ông bà nội",
-  "việc học của", "nhất thế giới", "lục địa nam", "địa nam cực", "trường gia đình", "của người việt", "rơi vào thế", "những việc chung",
-  "cả nhà cùng", "bố mẹ lo", "lo cho việc", "cho việc học", "giáo dục cháu", "gia đình được", "ông bà còn", "chăm sóc em", "được học tập",
-  "xâm phạm quyền", "báo người lớn", "người lớn để", "báo công an", "mất trật tự", "vì đó là", "ở hội chợ", "bị xử lí", "và em trai"];
+const CUM_CHUNG = ["có thể bị", "và gia đình", "dùng ma tuý", "chất ma tuý", "với bố mẹ", "bố mẹ và", "bị bắt nạt", "nhất thế giới", "ông bà nội",
+  "và em trai", "vì đó là", "gia đình được"];
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 // t có cụm s đứng thành từ riêng (“Na” không khớp “Nam”)
 const coCum = (t, s) => { for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) if (!/[\p{L}\p{N}]/u.test(t[i - 1] || " ") && !/[\p{L}\p{N}]/u.test(t[i + s.length] || " ")) return true; return false; };
@@ -543,7 +543,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thu = (qs) => { const r = doLo(qs, (q) => q.q.slice(0, 12), () => true); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  const khac = tim("Lục địa Ô-xtrây-li-a nằm ở phía nào"), khac2 = tim("Việc phòng, chống bạo lực học đường là trách nhiệm của ai");
+  const khac = tim("Lục địa Ô-xtrây-li-a nằm ở phía nào"), khac2 = tim("Ai có trách nhiệm ngăn chặn bạo lực học đường");
   assert.ok(khac && khac2, "câu dùng để tự thử bộ dò");
   assert.deepEqual(thu([tim("Văn bia Tiến sĩ đầu tiên"), gia(khac, "Ví dụ: 1484 − 1442 = 42 (năm).")]), ["42"]);
   assert.deepEqual(thu([tim("Tháng 1 năm 1258, quân Mông Cổ"), gia(khac, "Vua Trần Thái Tông chỉ huy.")]), ["Trần Thái Tông"]);
@@ -556,7 +556,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 const soKhoCu = () => [L, G].forEach((s) => {
   const cu = BANKS.filter((b) => s.cu.some((d) => b.id.startsWith(d))).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));
   assert.ok(cu.length >= 100, "có kho cuối kì I, giữa kì II để so: " + s.cu.join(", "));
-  const daCu = (q) => (q.type === "mc" ? [q.o[0]] : q.type === "fill" ? q.ans : []).map(khongDau);
+  const daCu = (q) => (q.type === "mc" ? [q.o[0]] : q.type === "fill" ? q.ans : []).map(khongDau).filter(Boolean); // đáp án là câu trích (TRICH) thì bỏ
   const deCu = cu.map((q) => " " + khongDau(q.q) + " "), dapCu = new Set(cu.flatMap(daCu));
   const trung = KHO[s.pool].flatMap((q) => chuoi(q.q, 6).filter((c) => deCu.some((t) => t.includes(" " + c + " "))).map((c) => `${ten.get(q)}: ${c}`));
   assert.deepEqual([...new Set(trung)], [], "đề bài có chuỗi 6 từ trùng đề bài của kho cuối kì I, giữa kì II " + s.cu.join(", ") + ":\n" + [...new Set(trung)].join("\n"));
@@ -595,7 +595,8 @@ const TRICH = ["Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2
   "Lá lành đùm lá rách", "tránh chỗ mạnh, đánh chỗ yếu", "lá phổi xanh", "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
   "ba lần kháng chiến chống quân xâm lược Mông – Nguyên", "Vương quốc Chăm-pa và vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI",
   "từ đầu thế kỉ X đến đầu thế kỉ XVI", "từ thế kỉ X đến đầu thế kỉ XVI", "khai thác, sử dụng và bảo vệ rừng A-ma-dôn",
-  "Quyền và nghĩa vụ của công dân trong gia đình", "quyền và nghĩa vụ của công dân trong gia đình", "Di sản Văn hoá thế giới"];
+  "Quyền và nghĩa vụ của công dân trong gia đình", "quyền và nghĩa vụ của công dân trong gia đình", "Di sản Văn hoá thế giới",
+  "Các cuộc đại phát kiến địa lí", "Đô thị: Lịch sử và hiện tại"];
 // nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần (các vòng lặp lồng nhau gọi lại trên cùng chữ; kết quả như cũ)
 const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
 const khongDau = nhoChuoi((s) => { let t = " " + TRICH.reduce((x, c) => x.split(c).join(" "), String(s).normalize("NFC")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
