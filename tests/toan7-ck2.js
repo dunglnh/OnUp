@@ -338,7 +338,13 @@ function docKhoi(svg, ten) {
   const ch = circles(svg).filter((c) => c.r <= 4 && c.fill === "ink"), T = texts(svg), o = {};
   T.filter((t) => t.b && /^[A-Z]′?$/.test(t.t)).forEach((t) => { const c = tamChu(t), p = ch.slice().sort((u, v) => dist(u.c, c) - dist(v.c, c))[0];
     assert.ok(p && dist(p.c, c) < 30, ten + ": nhãn " + t.t + " phải đặt cạnh một điểm"); assert.ok(!o[t.t], ten + ": hai nhãn " + t.t); const v = trungDinh(V, p.c); assert.ok(v, ten + ": nhãn " + t.t + " không ở một đỉnh"); o[t.t] = v; });
-  Object.keys(o).filter((k) => !k.endsWith("′")).forEach((k) => { assert.ok(o[k + "′"], ten + ": thiếu đỉnh " + k + "′"); assert.ok(truoc.includes(o[k]) && sau[truoc.indexOf(o[k])] === o[k + "′"], ten + ": " + k + "′ phải là đỉnh của mặt sau ứng với " + k); });
+  // tên đỉnh như sách: hình lăng trụ ABC.A′B′C′ vẽ nằm thì K ở đáy trước, K′ ở đáy sau (KK′ chạy vào trong); hình hộp ABCD.A′B′C′D′
+  // thì ABCD là mặt đáy, K′ ở ngay trên K (KK′ thẳng đứng). Mọi cạnh KK′ là cạnh của hình, cùng một véc tơ; A, B, C(, D) nối thành vòng.
+  const ten0 = Object.keys(o).filter((k) => !k.endsWith("′")).sort(), canhCo = (P, Q) => canh.some((c) => (c.a === P && c.b === Q) || (c.a === Q && c.b === P));
+  ten0.forEach((k, i) => { assert.ok(o[k + "′"], ten + ": thiếu đỉnh " + k + "′"); assert.ok(canhCo(o[k], o[k + "′"]), ten + ": " + k + k + "′ phải là một cạnh");
+    assert.ok(dist(subv(o[k + "′"], o[k]), subv(o[ten0[0] + "′"], o[ten0[0]])) < 0.6, ten + ": các cạnh " + ten0[0] + ten0[0] + "′, " + k + k + "′ phải song song, bằng nhau");
+    assert.ok(canhCo(o[k], o[ten0[(i + 1) % ten0.length]]), ten + ": " + k + ten0[(i + 1) % ten0.length] + " phải là một cạnh của đáy"); });
+  if (ten0.length) { const v = subv(o[ten0[0] + "′"], o[ten0[0]]); assert.ok(ten0.length === 4 ? Math.abs(v[0]) < 0.6 && v[1] < 0 : dist(v, d) < 0.6, ten + (ten0.length === 4 ? ": hình hộp: " + ten0[0] + "′ phải ở ngay trên " + ten0[0] : ": hình lăng trụ: " + ten0[0] + "′ phải ở đáy sau")); }
   // số đo ghi trên hình
   const so = T.filter((t) => !t.b && /^(?:[\d,]+ cm|\?)$/.test(t.t)).map((t) => { const c = tamChu(t), e = canh.slice().sort((u, v) => dist(giuaP(u.a, u.b), c) - dist(giuaP(v.a, v.b), c))[0]; return { t: t.t, e, v: t.t === "?" ? null : fr(t.t.replace(" cm", "")) }; });
   return { V, canh, d, truoc, sau, khuat: khuat[0], o, so, dai: Math.hypot(...d) };
@@ -462,8 +468,8 @@ const CHECKS = [
   /* Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau */
   { has: "Tìm x, biết (x + 2)/5 = (x − 1)/2.", right: (q) => { const [e1, e2] = xs(q, /biết (.+) = (.+)\.$/); const v = nghiem1(`${e1.replace(/\/(\d+)$/, " : $1")} − ${e2.replace(/\/(\d+)$/, " : $1")}`); assert.ok(eq(ev(e1, { x: v }), ev(e2, { x: v }))); return v; } },
   { has: "x/4 = y/6 = z/9 và x + y + z = 38", right: (q) => { const [a, b, c, S] = xs(q, /x\/(\d+) = y\/(\d+) = z\/(\d+) và x \+ y \+ z = (\d+)/).map(Number), k = F(S, a + b + c), v = { x: mul(F(a), k), y: mul(F(b), k), z: mul(F(c), k) }; return q.o.map((o) => stmt(o, v)); } },
-  { has: "biết 3x = 5y và x − y = 8", right: (q) => { const [a, b, h] = xs(q, /biết (\d+)x = (\d+)y và x − y = (\d+)/).map(Number); const k = F(h, b - a); return mul(F(b), k); } }, // ax = by ⇒ x/b = y/a
-  { has: "Số đo ba góc của một tam giác tỉ lệ với 2; 3; 4", right: (q) => { const t = xs(q, /tỉ lệ với (\d+); (\d+); (\d+)\./).map(Number), k = F(180, t[0] + t[1] + t[2]); return motLuaChon(q, (o) => eq(soDV(o), mul(F(Math.max(...t)), k))); } },
+  { has: "biết 3x = 5y và x − y = 10", right: (q) => { const [a, b, h] = xs(q, /biết (\d+)x = (\d+)y và x − y = (\d+)/).map(Number); const k = F(h, b - a); return mul(F(b), k); } }, // ax = by ⇒ x/b = y/a
+  { has: "Số đo ba góc của một tam giác tỉ lệ với 1; 3; 5", right: (q) => { const t = xs(q, /tỉ lệ với (\d+); (\d+); (\d+)\./).map(Number), k = F(180, t[0] + t[1] + t[2]); return motLuaChon(q, (o) => eq(soDV(o), mul(F(Math.max(...t)), k))); } },
   /* Đại lượng tỉ lệ thuận */
   { has: "cứ 2 phần nước cốt chanh thì pha với 7 phần nước lọc", right: (q) => { const [a, b, V] = xs(q, /cứ (\d+) phần nước cốt chanh thì pha với (\d+) phần nước lọc .* pha được ([\d,]+) lít/); return mul(mul(fr(V), F(1000)), F(+a, +a + +b)); } },
   { has: "Ba lớp 7A, 7B, 7C góp sách cho thư viện", right: (q) => { const [a, b, c, h] = xs(q, /lớp: (\d+); (\d+); (\d+) học sinh\. Lớp đông nhất góp nhiều hơn lớp ít nhất (\d+) quyển/).map(Number); const k = F(h, Math.max(a, b, c) - Math.min(a, b, c)); return mul(k, F(a + b + c)); } },
@@ -471,13 +477,13 @@ const CHECKS = [
   { has: "đoạn thẳng dài 4 cm ứng với quãng đường thật dài 10 km", right: (q) => { const [a, b, c, v] = xs(q, /dài (\d+) cm ứng với quãng đường thật dài (\d+) km .* dài (\d+) cm trên bản đồ\. .* vận tốc (\d+) km\/h/).map(Number); return mul(F(c * b, a * v), F(60)); } },
   /* Đại lượng tỉ lệ nghịch */
   { has: "Biết y tỉ lệ nghịch với x và x = 4 thì y = 15", right: (q) => { const [x1, y1, y2] = xs(q, /x = (\S+) thì y = (\S+)\. Tìm x khi y = (\S+)\./).map(fr); return div(mul(x1, y1), y2); } },
-  { has: "Một đội 12 công nhân làm xong một đoạn đường trong 10 ngày", right: (q) => { const [n1, d1, n2] = xs(q, /đội (\d+) công nhân làm xong một đoạn đường trong (\d+) ngày\. .* đội có (\d+) công nhân/).map(Number); return bangDV(q, F(n1 * d1, n2)); } },
+  { has: "Một đội 12 công nhân làm xong một đoạn đường trong 15 ngày", right: (q) => { const [n1, d1, n2] = xs(q, /đội (\d+) công nhân làm xong một đoạn đường trong (\d+) ngày\. .* đội có (\d+) công nhân/).map(Number); return bangDV(q, F(n1 * d1, n2)); } },
   { has: "Khi x tăng lên gấp 3 lần thì y", right: (q) => { const k = +xs(q, /gấp (\d+) lần/)[0]; [F(2), F(-3), F(5, 2)].forEach((x) => [F(12), F(-7)].forEach((a) => assert.ok(eq(div(div(a, x), div(a, mul(F(k), x))), F(k))))); return motLuaChon(q, (o) => o === `giảm đi ${k} lần`); } },
   { has: "Mảnh vườn thứ nhất dài 12 m, rộng 6 m", right: (q) => { const [a, b, c] = xs(q, /thứ nhất dài (\d+) m, rộng (\d+) m\. .* dài (\d+) m và có cùng diện tích/).map(Number); return F(a * b, c); } },
   /* Biểu thức đại số */
   { has: "Biểu thức biểu thị lượng nước (lít) có trong bể sau t phút là", right: (q) => { const [V, k] = xs(q, /đang chứa (\d+) lít nước\. .* mỗi phút (\d+) lít/).map(Number); return motLuaChon(q, (o) => [1, 3, 10].every((t) => eq(ev(o, { t: F(t) }), F(V + k * t)))); } },
   { has: "Biểu thức biểu thị số tiền mua 5 quyển vở và 2 cây bút là", right: (q) => motLuaChon(q, (o) => [[3, 2], [8, 5], [12, 7]].every(([x, y]) => eq(ev(o, { x: F(x), y: F(y) }), F(5 * x + 2 * y)))) },
-  { has: "Giá trị của biểu thức 4a − 7 tại a = 3 là ___.", right: (q) => { const [e, a] = xs(q, /biểu thức (.+) tại a = (\d+) là/); return str(ev(e, { a: F(+a) })); } },
+  { has: "Giá trị của biểu thức 5a − 9 tại a = 8 là ___.", right: (q) => { const [e, a] = xs(q, /biểu thức (.+) tại a = (\d+) là/); return str(ev(e, { a: F(+a) })); } },
   { has: "Giá một chiếc bánh là a nghìn đồng", right: (q) => { const [k, s_] = xs(q, /Mẹ mua (\d+) chiếc bánh và một hộp sữa giá (\d+) nghìn đồng/).map(Number); return motLuaChon(q, (o) => [3, 5, 12].every((a) => eq(ev(o, { a: F(a) }), F(k * a + s_)))); } },
   /* Đa thức một biến */
   { has: "Biểu thức nào dưới đây là đa thức một biến?", right: (q) => motLuaChon(q, (o) => { const bien = [...new Set(o.match(/[a-z]/g))]; return bien.length === 1 && bien[0] === "x"; }) },
@@ -491,7 +497,7 @@ const CHECKS = [
   { has: "Cho hai đa thức A(x) = 2x³ − x + 4 và B(x) = x² + x − 1", right: (q) => { const [A, B] = xs(q, /A\(x\) = (.+) và B\(x\) = (.+)\. Mỗi/), S = `(${A}) + (${B})`, D = `(${A}) − (${B})`;
     const [o1, o2, o3, o4] = q.o; return [dongNhat(o1.split(" = ")[1], S), dongNhat(o2.split(" = ")[1], D), bac(S) === +/là (\d+)$/.exec(o3)[1], eq(tuDo(`(${B}) − (${A})`), fr(/bằng (\S+)$/.exec(o4)[1]))]; } },
   /* Phép nhân và phép chia đa thức một biến */
-  { has: "Tìm x, biết (x + 4)(x − 3) − x(x + 2) = 8.", right: (q) => { const [e, v] = xs(q, /biết (.+) = (\S+)\.$/); return nghiem1(`${e} − ${v}`); } },
+  { has: "Tìm x, biết (x + 4)(x − 1) − x(x + 2) = 40.", right: (q) => { const [e, v] = xs(q, /biết (.+) = (\S+)\.$/); return nghiem1(`${e} − ${v}`); } },
   { has: "biết (x − 2) · Q(x) = x³ − 8, rồi tính Q(3)", right: (q) => { const [b, a] = xs(q, /biết \((.+)\) · Q\(x\) = (.+), rồi/); const k = chiaDT(heSo(a), heSo(b)); assert.ok(k.r.length === 1 && eq(k.r[0], F(0)), "phép chia hết"); assert.ok(q.x.includes("Q(x) = x² + 2x + 4")); return giaTriDT(k.q, F(3)); } },
   { has: "có giá trị như nhau với mọi x. Tính giá trị đó.", right: (q) => { const e = xs(q, /biểu thức A = (.+) có giá trị như nhau/)[0], a = heSo(e); assert.equal(a.length, 1, "biểu thức không phụ thuộc vào x"); return a[0]; } },
   { has: "Khu đất nhà bác Tư hình chữ nhật, chiều rộng kém chiều dài 5 m", right: (q) => { const [h, t, g, S] = xs(q, /kém chiều dài (\d+) m\. Nếu tăng chiều rộng thêm (\d+) m và giảm chiều dài đi (\d+) m thì diện tích khu đất tăng thêm (\d+) m²/).map(Number);
@@ -528,10 +534,12 @@ const CHECKS = [
   { has: "số ghi trên thẻ lấy ra là bội của 5", right: (q) => { const [a, b, k] = xs(q, /số tự nhiên từ (\d+) đến (\d+), .* là bội của (\d+)\./).map(Number); return xacSuat(tu(a, b), (n) => n % k === 0); } },
   { has: "Lớp 7B có 35 học sinh. Cô giáo chọn ngẫu nhiên một học sinh", right: (q) => { const n = +xs(q, /có (\d+) học sinh/)[0]; return bang(q, xacSuat(tu(1, n), (i) => i === 1)); } },
   { has: "Số nào dưới đây không thể là xác suất của một biến cố?", right: (q) => motLuaChon(q, (o) => { const v = fr(o); return cmp(v, F(0)) < 0 || cmp(v, F(1)) > 0; }) },
-  { has: "Bạn An nghĩ ngẫu nhiên một số tự nhiên có một chữ số", right: () => xacSuat(tu(0, 9), (n) => n % 2 === 0) },
+  { has: "Bạn Khánh nghĩ ngẫu nhiên một số tự nhiên có một chữ số", right: () => xacSuat(tu(0, 9), (n) => n % 2 === 0) },
   { has: "có chữ số tận cùng là 7. Viết kết quả", right: (q) => { const [a, b, c] = xs(q, /ghi các số (\d+); \d+; \d+; …; (\d+)\. .* chữ số tận cùng là (\d)\./).map(Number); return xacSuat(tu(a, b), (n) => n % 10 === c); } },
-  { has: "Trò chơi A: gieo một đồng xu cân đối, thắng nếu xuất hiện mặt sấp", right: (q) => { const pA = xacSuat(["S", "N"], (x) => x === "S"), pB = xacSuat(XUC_XAC, (n) => n > +xs(q, /số chấm xuất hiện lớn hơn (\d)/)[0]);
-    assert.ok(q.x.includes(str(pA)) && q.x.includes(str(pB))); return motLuaChon(q, (o) => o === (cmp(pA, pB) > 0 ? "Trò chơi A" : cmp(pA, pB) < 0 ? "Trò chơi B" : "Khả năng thắng như nhau")); } },
+  { has: "Sắp xếp ba biến cố theo khả năng xảy ra từ thấp đến cao.", right: (q) => { const [ds, gt] = xs(q, /ba biến cố (.+) lần lượt là (.+)\. Sắp xếp/), T = ds.split(/, | và /),
+      V = gt.split("; ").map((s_) => (/%$/.test(s_) ? div(fr(s_.slice(0, -1)), F(100)) : fr(s_)));
+    assert.ok(T.length === 3 && V.length === 3, "ba biến cố, ba xác suất"); V.forEach((v) => assert.ok(cmp(v, F(0)) >= 0 && cmp(v, F(1)) <= 0, "xác suất từ 0 đến 1")); assert.equal(new Set(V.map(str)).size, 3, "ba xác suất khác nhau");
+    return T.map((t, i) => [t, V[i]]).sort((a, b) => cmp(a[1], b[1])).map(([t]) => "Biến cố " + t); } },
   /* Quan hệ giữa góc và cạnh đối diện trong một tam giác */
   { has: "Tam giác RST trong hình vẽ có góc S = 75° và góc T = 40°", right: (q) => { const svg = doc(q), H = docHinh(svg, "tam giác 75°, 40°");
     ["RS", "ST", "TR"].forEach((s_) => assert.ok(H.coNet(H.P(s_[0]), H.P(s_[1])), "thiếu cạnh " + s_));
@@ -551,7 +559,7 @@ const CHECKS = [
   { has: "Khoảng cách từ điểm C đến đường thẳng AB bằng độ dài đoạn thẳng nào?", right: (q) => { const svg = doc(q), H = docHinh(svg, "khoảng cách"), A = H.P("A"), B = H.P("B"), C = H.P("C"), K = H.P("K");
     assert.ok(dDoan(K, A, B) < 0.8 && coVuong(svg, K, C, B), "CK vuông góc với AB tại K có kí hiệu"); return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return [X, Y].includes("C") && Math.abs(dist(H.P(X), H.P(Y)) - dThang(C, A, B)) < 0.5; }); } },
   /* Quan hệ giữa ba cạnh của một tam giác */
-  { has: "Ba thanh nẹp gỗ dài 15 cm, 24 cm và 45 cm", right: (q) => { const [a, b, c] = xs(q, /dài (\d+) cm, (\d+) cm và (\d+) cm/).map(Number); for (let k = 1; k < c; k++) if (laTamGiac([a, b, c - k])) return F(k); throw new Error("không cắt được"); } },
+  { has: "Ba thanh nẹp gỗ dài 12 cm, 20 cm và 45 cm", right: (q) => { const [a, b, c] = xs(q, /dài (\d+) cm, (\d+) cm và (\d+) cm/).map(Number); for (let k = 1; k < c; k++) if (laTamGiac([a, b, c - k])) return F(k); throw new Error("không cắt được"); } },
   { has: "Cho tam giác ABC cân tại A và điểm M nằm trong tam giác sao cho MB = MC", essay: (q) => {
     // M nằm trong tam giác cân, MB = MC: M nằm trên đường trung trực của BC (đường cao từ A), giữa A và trung điểm của BC
     for (let i = 0; i < 300; i++) { const b = rnd(0.5, 6), h = rnd(0.5, 8), A = [0, h], B = [-b, 0], C = [b, 0], M = [0, rnd(0.01, 0.99) * h];
@@ -559,37 +567,37 @@ const CHECKS = [
       assert.ok(kc(M, A) + kc(M, B) + kc(M, C) > (kc(A, B) + kc(B, C) + kc(C, A)) / 2, "MA + MB + MC lớn hơn nửa chu vi trên mọi hình"); }
     essayCheck(q, ["AB = AC", "MB = MC", "cạnh AM chung", "ΔAMB = ΔAMC (c.c.c)", "MA + MB > AB, MB + MC > BC, MC + MA > CA", "2(MA + MB + MC) > AB + BC + CA", "nửa chu vi"],
       ["ΔAMB = ΔAMC (c.c.c)", "MA + MB > AB, MB + MC > BC, MC + MA > CA", "2(MA + MB + MC) > AB + BC + CA", "MA + MB + MC > (AB + BC + CA) : 2"]); } },
-  { has: "Cho ba điểm A, B, C thoả mãn AB = 4 cm, BC = 7 cm và AC = 11 cm", right: (q) => { const [ab, bc, ac] = xs(q, /AB = (\d+) cm, BC = (\d+) cm và AC = (\d+) cm/).map(Number);
+  { has: "Cho ba điểm A, B, C thoả mãn AB = 5 cm, BC = 8 cm và AC = 13 cm", right: (q) => { const [ab, bc, ac] = xs(q, /AB = (\d+) cm, BC = (\d+) cm và AC = (\d+) cm/).map(Number);
     const giua = ab + bc === ac ? "B" : ab + ac === bc ? "A" : ac + bc === ab ? "C" : null; return motLuaChon(q, (o) => (giua ? o === `Điểm ${giua} nằm giữa hai điểm ${"ABC".replace(giua, "").split("").join(" và ")}` : o === "AB, BC, CA là ba cạnh của một tam giác")); } },
   { has: "Bạn Nam có bốn que tính dài 2 cm, 3 cm, 4 cm và 6 cm", right: (q) => { const v = xs(q, /dài (\d+) cm, (\d+) cm, (\d+) cm và (\d+) cm/).map(Number); let k = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) for (let l = j + 1; l < 4; l++) if (laTamGiac([v[i], v[j], v[l]])) k++; return motLuaChon(q, (o) => +o === k); } },
   { has: "bộ nào là độ dài ba cạnh của một tam giác cân?", right: (q) => motLuaChon(q, (o) => { const v = baDoDai(o); return laTamGiac(v) && new Set(v).size < 3; }) },
-  { has: "Cho tam giác ABC với AB = 5 cm, AC = 9 cm; AM là đường trung tuyến", right: (q) => { const [b, c] = xs(q, /AB = (\d+) cm, AC = (\d+) cm/).map(Number);
+  { has: "Cho tam giác ABC với AB = 5 cm, AC = 11 cm; AM là đường trung tuyến", right: (q) => { const [b, c] = xs(q, /AB = (\d+) cm, AC = (\d+) cm/).map(Number);
     return luonDung(q, () => { const g = rnd(0.5, 179.5) * RAD, A = [0, 0], B = [b, 0], C = [c * Math.cos(g), c * Math.sin(g)]; return { AM: kc(A, giuaP(B, C)) }; },
       (o, H) => { const p = o.replace(/ cm/g, "").split(/ (<|>|=) /), v = (s_) => (s_ === "AM" ? H.AM : toNum(fr(s_))), ok = (u, op, w) => (op === "<" ? u < w - 1e-9 : op === ">" ? u > w + 1e-9 : Math.abs(u - w) < 1e-9); for (let i = 1; i < p.length; i += 2) if (!ok(v(p[i - 1]), p[i], v(p[i + 1]))) return false; return true; }); } },
   /* Sự đồng quy của ba đường trung tuyến, ba đường phân giác */
-  { has: "Tỉ số GM/AM bằng", right: (q) => { const svg = doc(q), H = docHinh(svg, "trọng tâm"), [A, B, C, M, N, P, G] = ["A", "B", "C", "M", "N", "P", "G"].map(H.P);
-    [["B", "M", "C", 1], ["C", "N", "A", 2], ["A", "P", "B", 3]].forEach(([X, Y, Z, k]) => { assert.ok(dist(H.P(Y), giuaP(H.P(X), H.P(Z))) < 0.5, Y + " là trung điểm của " + X + Z); assert.ok(vachTren(svg, H.P(X), H.P(Y)) === k && vachTren(svg, H.P(Y), H.P(Z)) === k, "kí hiệu " + X + Y + " = " + Y + Z); });
-    [[A, M], [B, N], [C, P]].forEach(([X, Y]) => assert.ok(H.coNet(X, Y) && dDoan(G, X, Y) < 0.8, "G nằm trên ba đường trung tuyến"));
-    return motLuaChon(q, (o) => Math.abs(toNum(fr(o)) - dist(G, M) / dist(A, M)) < 0.01); } },
-  { has: "Gọi K là trung điểm của đoạn thẳng GM. Tính độ dài đoạn thẳng AK.", right: (q) => { const am = F(+xs(q, /AM = (\d+) cm/)[0]), ag = mul(F(2, 3), am), gm = sub(am, ag); return add(ag, div(gm, F(2))); } },
+  { has: "Trong hình vẽ, G là trọng tâm của tam giác ABC. Khẳng định nào dưới đây đúng?", right: (q) => { const svg = doc(q), H = docHinh(svg, "trọng tâm"), [A, B, C, K, L, N, G] = ["A", "B", "C", "K", "L", "N", "G"].map(H.P);
+    [["B", "K", "C", 1], ["C", "L", "A", 2], ["A", "N", "B", 3]].forEach(([X, Y, Z, k]) => { assert.ok(dist(H.P(Y), giuaP(H.P(X), H.P(Z))) < 0.5, Y + " là trung điểm của " + X + Z); assert.ok(vachTren(svg, H.P(X), H.P(Y)) === k && vachTren(svg, H.P(Y), H.P(Z)) === k, "kí hiệu " + X + Y + " = " + Y + Z); });
+    [[A, K], [B, L], [C, N]].forEach(([X, Y]) => assert.ok(H.coNet(X, Y) && dDoan(G, X, Y) < 0.8, "G nằm trên ba đường trung tuyến"));
+    assert.ok(dist(G, [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]) < 0.8, "G là trọng tâm");
+    return motLuaChon(q, (o) => { const m = /^Ba điểm ([A-Z]), ([A-Z]), ([A-Z]) thẳng hàng$/.exec(o); assert.ok(m, "lựa chọn lạ " + o); const [X, Y, Z] = m.slice(1).map(H.P);
+      return Math.abs((Y[0] - X[0]) * (Z[1] - X[1]) - (Y[1] - X[1]) * (Z[0] - X[0])) / dist(X, Z) < 0.8; }); } },
+  { has: "Gọi Q là trung điểm của đoạn thẳng GM. Tính độ dài đoạn thẳng AQ.", right: (q) => { const am = F(+xs(q, /AM = (\d+) cm/)[0]), ag = mul(F(2, 3), am), gm = sub(am, ag); return add(ag, div(gm, F(2))); } },
   { has: "Tam giác ABC có AD là đường phân giác (D thuộc cạnh BC)", right: (q) => motDung(q, () => { const { A, B, C } = tamGiacLech(), b = kc(A, C), c = kc(A, B); return { A, B, C, D: [(b * B[0] + c * C[0]) / (b + c), (b * B[1] + c * C[1]) / (b + c)] }; }, (o, H) => {
     if (o === "Góc BAD bằng góc CAD") return Math.abs(gocP(H.A, H.B, H.D) - gocP(H.A, H.C, H.D)) < 1e-6;
     if (o === "Điểm D là trung điểm của BC") return kc(H.D, giuaP(H.B, H.C)) < 1e-6;
     if (o === "AD vuông góc với BC") return Math.abs(gocP(H.D, H.A, H.B) - 90) < 1e-6;
     if (o === "Góc ABD bằng góc ACD") return Math.abs(gocP(H.B, H.A, H.D) - gocP(H.C, H.A, H.D)) < 1e-6;
     throw new Error("lựa chọn lạ " + o); }) },
-  { has: "Biết GM + GN + GP = 7 cm. Tính tổng AM + BN + CP.", right: (q) => { const s_ = F(+xs(q, /GP = (\d+) cm/)[0]); for (let i = 0; i < 50; i++) { const { A, B, C } = tamGiacLech(), G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], tg = kc(G, giuaP(B, C)) + kc(G, giuaP(C, A)) + kc(G, giuaP(A, B)), tt = kc(A, giuaP(B, C)) + kc(B, giuaP(C, A)) + kc(C, giuaP(A, B)); assert.ok(Math.abs(tt - 3 * tg) < 1e-9); } return mul(F(3), s_); } },
-  { has: "Người ta đặt một chiếc đèn tại giao điểm các đường phân giác", right: (q) => motDung(q, () => { const t = tamGiacLech(); return Object.assign(t, { I: noiTiepP(t.A, t.B, t.C) }); }, (o, T) => {
-    const canh = [[T.A, T.B], [T.B, T.C], [T.C, T.A]], d = canh.map(([U, W]) => dThang(T.I, U, W)), v = [T.A, T.B, T.C].map((X) => kc(T.I, X));
-    if (o === "Đèn cách đều ba bờ rào") return Math.abs(d[0] - d[1]) < 1e-9 && Math.abs(d[1] - d[2]) < 1e-9;
-    if (o === "Đèn cách đều ba góc vườn") return Math.abs(v[0] - v[1]) < 1e-9 && Math.abs(v[1] - v[2]) < 1e-9;
-    if (o === "Đèn nằm trên một bờ rào") return d.some((x) => x < 1e-9);
-    if (o === "Đèn ở trung điểm một bờ rào") return canh.some(([U, W]) => kc(T.I, giuaP(U, W)) < 1e-9);
-    throw new Error("lựa chọn lạ " + o); }) },
-  { has: "Trong hình vẽ, đoạn thẳng nào là một đường trung tuyến của tam giác ABC?", right: (q) => { const svg = doc(q), H = docHinh(svg, "ba đường"), [A, B, C, Hh, D, M] = ["A", "B", "C", "H", "D", "M"].map(H.P);
-    [Hh, D, M].forEach((X) => assert.ok(dDoan(X, B, C) < 0.8, "chân đường nằm trên BC"));
+  { has: "Biết GM + GN + GP = 11 cm. Tính tổng AM + BN + CP.", right: (q) => { const s_ = F(+xs(q, /GP = (\d+) cm/)[0]); for (let i = 0; i < 50; i++) { const { A, B, C } = tamGiacLech(), G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], tg = kc(G, giuaP(B, C)) + kc(G, giuaP(C, A)) + kc(G, giuaP(A, B)), tt = kc(A, giuaP(B, C)) + kc(B, giuaP(C, A)) + kc(C, giuaP(A, B)); assert.ok(Math.abs(tt - 3 * tg) < 1e-9); } return mul(F(3), s_); } },
+  { has: "Lấy điểm G trên đoạn thẳng AM sao cho AG = 2GM; tia BG cắt cạnh AC tại E.", right: (q) => { const ac = fr(xs(q, /AC = (\d+) cm/)[0]);
+    const giao = (P, Q, U, W) => { const d = (Q[0] - P[0]) * (W[1] - U[1]) - (Q[1] - P[1]) * (W[0] - U[0]), t = ((U[0] - P[0]) * (W[1] - U[1]) - (U[1] - P[1]) * (W[0] - U[0])) / d; return [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]; };
+    for (let i = 0; i < 50; i++) { const { A, B, C } = tamGiacLech(), M = giuaP(B, C), G = [A[0] + (M[0] - A[0]) * 2 / 3, A[1] + (M[1] - A[1]) * 2 / 3], E = giao(B, G, A, C);
+      assert.ok(Math.abs(kc(A, G) - 2 * kc(G, M)) < 1e-9 && Math.abs(kc(A, E) - kc(A, C) / 2) < 1e-6, "G chia AM theo tỉ số 2 : 1 thì tia BG đi qua trung điểm của AC"); }
+    assert.ok(q.x.includes("trọng tâm"), "lời giải nêu G là trọng tâm"); return div(ac, F(2)); } },
+  { has: "Trong hình vẽ, đoạn thẳng nào là một đường trung tuyến của tam giác ABC?", right: (q) => { const svg = doc(q), H = docHinh(svg, "ba đường"), [A, B, C, Hh, D, N] = ["A", "B", "C", "H", "D", "N"].map(H.P);
+    [Hh, D, N].forEach((X) => assert.ok(dDoan(X, B, C) < 0.8, "chân đường nằm trên BC"));
     assert.ok(coVuong(svg, Hh, A, C), "kí hiệu AH vuông góc với BC"); assert.ok(cungTai(svg, A, B, D) === 1 && cungTai(svg, A, D, C) === 1 && Math.abs(goc(A, B, D) - goc(A, D, C)) < 0.5, "kí hiệu AD là đường phân giác");
-    assert.ok(dist(M, giuaP(B, C)) < 0.5 && vachTren(svg, B, M) === 1 && vachTren(svg, M, C) === 1, "kí hiệu M là trung điểm của BC");
+    assert.ok(dist(N, giuaP(B, C)) < 0.5 && vachTren(svg, B, N) === 1 && vachTren(svg, N, C) === 1, "kí hiệu N là trung điểm của BC");
     return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return X === "A" && dist(H.P(Y), giuaP(B, C)) < 0.5; }); } },
   { has: "Tam giác ABC vuông tại A có AB = 20 cm, AC = 21 cm, BC = 29 cm", right: (q) => { const [b, c, a] = xs(q, /AB = (\d+) cm, AC = (\d+) cm, BC = (\d+) cm/).map(Number); assert.equal(b * b + c * c, a * a, "ba cạnh của tam giác vuông tại A"); return div(F(b * c), F(a + b + c)); } },
   /* Sự đồng quy của ba đường trung trực, ba đường cao */
@@ -597,10 +605,10 @@ const CHECKS = [
     [[D, B, C, A, C], [E, C, A, B, C], [Fp, A, B, C, B]].forEach(([X, U, W, Z, Y]) => { assert.ok(dDoan(X, U, W) < 0.8 && coVuong(svg, X, Z, Y), "đường cao có kí hiệu góc vuông"); assert.ok(H.coNet(Z, X) && dDoan(Hh, Z, X) < 0.8, "H nằm trên ba đường cao"); });
     assert.ok(dist(Hh, trucTamP(A, B, C)) < 0.8, "H là giao điểm của ba đường cao");
     return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return X === "B" && H.coNet(B, H.P(Y)) && Math.abs(dist(B, H.P(Y)) - dThang(B, A, C)) < 0.5 && dDoan(H.P(Y), A, C) < 0.8; }); } },
-  { has: "Biết góc OAB = 30° và góc OAC = 20°. Số đo góc OBC bằng bao nhiêu độ?", right: (q) => { const [a, b] = xs(q, /góc OAB = (\d+)° và góc OAC = (\d+)°/).map(Number), x = (180 - 2 * (a + b)) / 2;
+  { has: "Biết góc OAB = 25° và góc OAC = 30°. Số đo góc OBC bằng bao nhiêu độ?", right: (q) => { const [a, b] = xs(q, /góc OAB = (\d+)° và góc OAC = (\d+)°/).map(Number), x = (180 - 2 * (a + b)) / 2;
     const A0 = a + b, B0 = a + x, C0 = b + x; assert.ok([A0, B0, C0].every((g) => g < 90), "tam giác nhọn: O nằm trong tam giác"); return F(x); } },
-  { has: "Tam giác ABC cân tại A có BC = 10 cm và AH là đường cao (H thuộc BC)", right: (q) => { const a = F(+xs(q, /BC = (\d+) cm/)[0]);
-    for (let i = 0; i < 50; i++) { const b = rnd(0.5, 6), h = rnd(0.5, 8), A = [rnd(-3, 3), h], u = [rnd(-1, 1), rnd(-1, 1)], B = [A[0] + b * 0, 0]; const C_ = [b, 0], B_ = [-b, 0], A_ = [0, h], Hh = chanP(A_, B_, C_); assert.ok(Math.abs(kc(B_, Hh) - kc(B_, C_) / 2) < 1e-9, "đường cao từ đỉnh của tam giác cân đi qua trung điểm cạnh đáy"); }
+  { has: "Tam giác ABC cân tại A có BC = 18 cm và AH là đường cao (H thuộc BC)", right: (q) => { const a = F(+xs(q, /BC = (\d+) cm/)[0]);
+    for (let i = 0; i < 50; i++) { const b = rnd(0.5, 6), h = rnd(0.5, 8), A = [0, h], B = [-b, 0], C = [b, 0], Hh = chanP(A, B, C); assert.ok(Math.abs(kc(B, Hh) - kc(B, C) / 2) < 1e-9, "đường cao từ đỉnh của tam giác cân đi qua trung điểm cạnh đáy"); }
     return bangDV(q, div(a, F(2))); } },
   { has: "Tam giác nhọn MNP có NE và PF là hai đường cao", right: (q) => motDung(q, () => { const t = tamGiacLech(true); return Object.assign(t, { H: trucTamP(t.A, t.B, t.C) }); }, (o, T) => {
     const M = giuaP(T.B, T.C), dir = [T.H[0] - T.A[0], T.H[1] - T.A[1]], bc = [T.C[0] - T.B[0], T.C[1] - T.B[1]]; // M, N, P của đề ứng với A, B, C của hình thử
@@ -619,9 +627,9 @@ const CHECKS = [
     return moiHinh(() => { const m = rnd(1, 8), p = rnd(1, 8), M = [0, 0], N = [m, 0], P = [p * Math.cos(g * RAD), p * Math.sin(g * RAD)], H = trucTamP(M, N, P), s = [cross(subv(N, M), subv(H, M)), cross(subv(P, N), subv(H, N)), cross(subv(M, P), subv(H, P))]; return s.every((x) => x > 0) || s.every((x) => x < 0); }, (x) => x, "trực tâm nằm trong tam giác"); } },
   { has: "AD là đường cao (D thuộc BC). Số đo góc BAD bằng bao nhiêu độ?", right: (q) => { const [b, c] = xs(q, /góc B = (\d+)°, góc C = (\d+)°/).map(Number); assert.ok(b < 90 && c < 90, "D nằm giữa B và C"); return F(90 - b); } },
   { has: "Biết góc OBC = 25°, số đo góc BOC bằng bao nhiêu độ?", right: (q) => F(180 - 2 * +xs(q, /góc OBC = (\d+)°/)[0]) },
-  { has: "Đoạn thẳng nào là đường cao kẻ từ đỉnh A của tam giác?", right: (q) => { const svg = doc(q), H = docHinh(svg, "đường cao, góc tù"), [A, B, C, Hh, M] = ["A", "B", "C", "H", "M"].map(H.P);
-    assert.ok(goc(B, A, C) > 90, "góc B tù"); assert.ok(dThang(Hh, B, C) < 0.8 && dDoan(Hh, B, C) > 5, "H nằm trên đường thẳng BC, ngoài đoạn BC"); assert.ok(H.coNet(Hh, B, true), "phần kéo dài HB vẽ nét đứt");
-    assert.ok(coVuong(svg, Hh, A, B), "kí hiệu AH vuông góc với BC"); assert.ok(dist(M, giuaP(B, C)) < 0.5 && vachTren(svg, B, M) === 1 && vachTren(svg, M, C) === 1, "kí hiệu M là trung điểm của BC");
+  { has: "Đoạn thẳng nào là đường cao kẻ từ đỉnh A của tam giác?", right: (q) => { const svg = doc(q), H = docHinh(svg, "đường cao, góc tù"), [A, B, C, Kk, M] = ["A", "B", "C", "K", "M"].map(H.P);
+    assert.ok(goc(B, A, C) > 90, "góc B tù"); assert.ok(dThang(Kk, B, C) < 0.8 && dDoan(Kk, B, C) > 5, "K nằm trên đường thẳng BC, ngoài đoạn BC"); assert.ok(H.coNet(Kk, B, true), "phần kéo dài KB vẽ nét đứt");
+    assert.ok(coVuong(svg, Kk, A, B), "kí hiệu AK vuông góc với BC"); assert.ok(dist(M, giuaP(B, C)) < 0.5 && vachTren(svg, B, M) === 1 && vachTren(svg, M, C) === 1, "kí hiệu M là trung điểm của BC");
     return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return X === "A" && Math.abs(dist(A, H.P(Y)) - dThang(A, B, C)) < 0.5; }); } },
   /* Hình hộp chữ nhật và hình lập phương */
   { has: "đoạn thẳng nào là một đường chéo của hình hộp?", right: (q) => { const B = docHop(doc(q), "hộp ABCD"); return motLuaChon(q, (o) => { const [X, Y] = doanTen(o), a = B.vt(B.o[X]), b = B.vt(B.o[Y]); return a.every((v, i) => v !== b[i]); }); } },
@@ -636,20 +644,22 @@ const CHECKS = [
   { has: "Gấp hình khai triển bên thì được một hình hộp chữ nhật", right: (q) => { const v = docLuoiHop(doc(q), "khai triển hộp"); return bangDV(q, v.reduce(mul, F(1))); } },
   { has: "Hình hộp chữ nhật ABCD.A′B′C′D′ trong hình có AB = 6 cm, BC = 4 cm, AA′ = 5 cm", right: (q) => { const B = docHop(doc(q), "hộp 6, 4, 5"), S = soHop(q.svg, B, "hộp 6, 4, 5"), L = S.r.dai, W = S.r.rong, H = S.r.cao;
     assert.ok([["AB", L], ["BC", W], ["AA′", H]].every(([s_, v]) => q.q.includes(`${s_} = ${str(v)} cm`)), "đề bài ghi đúng số đo trên hình");
+    const ab = subv(B.o.B, B.o.A), bc = subv(B.o.C, B.o.B), aa = subv(B.o["A′"], B.o.A);
+    assert.ok(Math.abs(ab[1]) < 0.6 && Math.abs(aa[0]) < 0.6 && Math.abs(bc[0]) > 1 && Math.abs(bc[1]) > 1, "AB là chiều dài, BC chiều rộng, AA′ chiều cao trên hình");
     const so = (o) => fr(/(\d+) cm[²³]?$/.exec(o)[1]);
     return q.o.map((o) => { if (/^Cạnh CC′ dài/.test(o)) return eq(so(o), H); if (/mặt đáy ABCD/.test(o)) return eq(so(o), mul(L, W)); if (/xung quanh/.test(o)) return eq(so(o), mul(mul(F(2), add(L, W)), H)); if (/Thể tích/.test(o)) return eq(so(o), mul(mul(L, W), H)); throw new Error("ý lạ " + o); }); } },
   { has: "chiều dài gấp đôi chiều rộng, chiều cao 5 cm và diện tích xung quanh 120 cm²", right: (q) => { const [h, S] = xs(q, /chiều cao (\d+) cm và diện tích xung quanh (\d+) cm²/).map(Number), a = F(S, 2 * 3 * h); return mul(mul(mul(F(2), a), a), F(h)); } },
   { has: "Nếu độ dài cạnh của một hình lập phương tăng lên gấp 2 lần", right: (q) => { const k = +xs(q, /gấp (\d+) lần/)[0]; return motLuaChon(q, (o) => o === `${k ** 3} lần`); } },
   /* Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác */
   { has: "Hình lăng trụ đứng tam giác ABC.A′B′C′ ở hình bên có bao nhiêu mặt bên?", right: (q) => { const K = docKhoi(doc(q), "lăng trụ ABC"); assert.equal(K.truoc.length, 3, "đáy là tam giác"); assert.ok(["A", "B", "C"].every((k) => K.o[k] && K.o[k + "′"])); return motLuaChon(q, (o) => +o === K.truoc.length); } },
-  { has: "Một nhà kho gồm phần dưới dạng hình hộp chữ nhật dài 10 m", right: (q) => { const [a, b, c, l, e, h] = xs(q, /dài (\d+) m, rộng (\d+) m, cao (\d+) m và phần mái dạng hình lăng trụ đứng tam giác dài (\d+) m, mặt đáy là tam giác có một cạnh (\d+) m và chiều cao tương ứng (\d+) m/).map(Number);
+  { has: "Một nhà kho gồm phần dưới dạng hình hộp chữ nhật dài 12 m", right: (q) => { const [a, b, c, l, e, h] = xs(q, /dài (\d+) m, rộng (\d+) m, cao (\d+) m và phần mái dạng hình lăng trụ đứng tam giác dài (\d+) m, mặt đáy là tam giác có một cạnh (\d+) m và chiều cao tương ứng (\d+) m/).map(Number);
     assert.ok(l === a && e === b, "mái phủ vừa phần dưới"); return add(F(a * b * c), F(e * h * l, 2)); } },
   { has: "đáy là hình thoi cạnh 5 cm, chiều cao của hình lăng trụ là 8 cm", right: (q) => { const [a, h] = xs(q, /hình thoi cạnh (\d+) cm, chiều cao của hình lăng trụ là (\d+) cm/).map(Number); return F(4 * a * h); } },
   { has: "Một hộp bánh có dạng hình lăng trụ đứng tam giác dài 25 cm", essay: (q) => { const [l, d, b, h] = xs(q, /dài (\d+) cm; mặt đáy là tam giác cân có cạnh đáy (\d+) cm, hai cạnh bên (\d+) cm và chiều cao ứng với cạnh đáy (\d+) cm/).map(Number);
     assert.equal((d / 2) ** 2 + h * h, b * b, "tam giác cân có chiều cao đúng với ba cạnh"); const S = d * h / 2, V = S * l, Sxq = (2 * b + d) * l;
     essayCheck(q, [`${d} · ${h} : 2 = ${S} (cm²)`, `${S} · ${l} = ${V} (cm³)`, `(${b} + ${b} + ${d}) · ${l} = ${Sxq} (cm²)`, `${Sxq} + 2 · ${S} = ${Sxq + 2 * S} (cm²)`], [`${V} (cm³)`, `${Sxq + 2 * S} (cm²)`]); } },
   { has: "đoạn thẳng nào là một cạnh bên?", right: (q) => { const K = docKhoi(doc(q), "lăng trụ DEF"); return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return Y === X + "′" && K.truoc.includes(K.o[X]); }); } },
-  { has: "có diện tích đáy 12 cm² và chiều cao 10 cm. Thể tích", right: (q) => { const [S, h] = xs(q, /diện tích đáy (\d+) cm² và chiều cao (\d+) cm/).map(Number); return bangDV(q, F(S * h)); } },
+  { has: "có diện tích đáy 14 cm² và chiều cao 9 cm. Thể tích", right: (q) => { const [S, h] = xs(q, /diện tích đáy (\d+) cm² và chiều cao (\d+) cm/).map(Number); return bangDV(q, F(S * h)); } },
   { has: "Tính diện tích xung quanh của hình lăng trụ đứng tam giác có kích thước như hình bên", right: (q) => { const svg = doc(q), K = docKhoi(svg, "lăng trụ 3, 4, 5"); assert.equal(K.truoc.length, 3);
     const day = K.so.filter((s_) => K.truoc.includes(s_.e.a) && K.truoc.includes(s_.e.b)), ben = K.so.filter((s_) => !day.includes(s_));
     assert.ok(day.length === 3 && ben.length === 1 && Math.abs(Math.abs(cross(subv(ben[0].e.b, ben[0].e.a), K.d))) < 1, "ghi ba cạnh đáy và chiều cao trên một cạnh bên");
@@ -913,15 +923,15 @@ const DA_XEM = [
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
-// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 351”, “là 2,96”, “= −20”, “là 1/35”; bộ đọc hình, bộ tính bắt hình, đáp án sai
+// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 351”, “là 2,96”, “= −10”, “là 1/35”; bộ đọc hình, bộ tính bắt hình, đáp án sai
 { const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const khac = tim("Thể tích của hình lập phương có cạnh 5 cm là"), thuLo = (qs) => doLo(qs, (q) => q.q.slice(0, 10).replace(/:/g, "")).lo.map((s_) => s_.replace(/^.*? lộ đáp án [^:]*: /, ""));
   assert.deepEqual(thuLo([tim("Ba lớp 7A, 7B, 7C góp sách"), gia(khac, "Ví dụ tổng là 351.")]), [351]);
   assert.deepEqual(thuLo([tim("Một thùng gỗ dạng hình hộp chữ nhật"), gia(khac, "Diện tích là 2,96.")]), ["2,96"]);
-  assert.deepEqual(thuLo([tim("Tìm x, biết (x + 4)(x − 3)"), gia(khac, "Ta được x = −20.")]), ["−20"]);
+  assert.deepEqual(thuLo([tim("Biết y tỉ lệ nghịch với x và x = 4 thì y = 15"), gia(khac, "Ta được x = −10.")]), ["−10"]);
   assert.deepEqual(thuLo([tim("Lớp 7B có 35 học sinh"), gia(khac, "Xác suất bằng 1/35.")]), []); // đáp án trắc nghiệm “1/35” là phân số: tìm ở vị trí kết quả
   assert.deepEqual(thuLo([tim("Ba lớp 7A, 7B, 7C góp sách"), gia(khac, "Ví dụ 351 · 2 = 702.")]), []);
-  const c1 = CHECKS.find((c) => c.has === "Tỉ số GM/AM bằng"), q1 = tim("Tỉ số GM/AM bằng");
+  const c1 = CHECKS.find((c) => c.has === "Trong hình vẽ, G là trọng tâm của tam giác ABC. Khẳng định nào dưới đây đúng?"), q1 = tim("Trong hình vẽ, G là trọng tâm của tam giác ABC.");
   assert.throws(() => c1.right(Object.assign({}, q1, { svg: q1.svg.replace(/(<circle cx=")([\d.]+)(" cy="[\d.]+" r="3.5" fill="ink" stroke="none"\/><text[^>]*>G<)/, (m, a, x, b) => a + (+x + 9) + b) })), /G nằm trên|nhãn G/);
   const c2 = CHECKS.find((c) => c.has === "Tính xác suất để mũi tên dừng ở phần ghi “Vở”."), q2 = tim("Tính xác suất để mũi tên dừng ở phần ghi “Vở”.");
   assert.throws(() => c2.right(Object.assign({}, q2, { svg: q2.svg.replace(">Kẹo<", ">Vở<") })), /cùng số phần|đồng khả năng/);
