@@ -1,13 +1,13 @@
 # OnUp
 Daily Drill for your kids — web app ôn thi cả năm học cho học sinh lớp 4, lớp 5, lớp 6, lớp 9, lớp 12 và phụ huynh.
 
-Có lịch thi năm học 2026–2027, đề luyện giữa kì, cuối kì và IOE, ngân hàng câu hỏi nhập được, báo cáo tuần cho phụ huynh.
+Có lịch thi năm học 2026–2027, đề luyện giữa kì, cuối kì, đề thi thử vào 10 và tốt nghiệp THPT, ôn theo chủ đề, IOE (lớp 4, 6), ngân hàng câu hỏi nhập được, báo cáo tuần cho phụ huynh.
 
 - Mô tả tính năng: [docs/TINH-NANG.md](docs/TINH-NANG.md)
-- Trạng thái, lộ trình và lời giao việc từng phiên (chỗ duy nhất ghi trạng thái): [docs/KE-HOACH-PHAT-TRIEN-ONUP.md](docs/KE-HOACH-PHAT-TRIEN-ONUP.md)
-- Kế hoạch nội dung (đủ đề lớp 4 và 6, rồi lớp 9, 12, 5, 7, 8, 10, 11, xong trong tháng 2/2027; lời giao việc các phiên làm đề chưa làm; chuẩn bị dùng thử và bán): [docs/KE-HOACH-NOI-DUNG.md](docs/KE-HOACH-NOI-DUNG.md)
-- Cải tiến giao diện 2.x (vấn đề X1–X16, lời giao việc UI1, UX4–UX8): [docs/CAI-TIEN-UX-2X.md](docs/CAI-TIEN-UX-2X.md)
-- Lỗi tìm được khi dùng thử (L1–L31) và lời giao việc các phiên sửa lỗi chưa làm: [docs/SUA-LOI-CHAY-THU.md](docs/SUA-LOI-CHAY-THU.md)
+- **Tiến độ, trạng thái, lộ trình** và lời giao việc từng phiên (chỗ duy nhất ghi trạng thái; xem nhanh: bảng “Tiến độ” ở đầu mục 1): [docs/KE-HOACH-PHAT-TRIEN-ONUP.md](docs/KE-HOACH-PHAT-TRIEN-ONUP.md)
+- Kế hoạch nội dung (kho đề từng khối, từng kì; đủ đề lớp 4–12 trong tháng 2/2027; hàng đợi và lời giao việc các phiên làm đề; chuẩn bị dùng thử và bán): [docs/KE-HOACH-NOI-DUNG.md](docs/KE-HOACH-NOI-DUNG.md)
+- Cải tiến giao diện: bản 2.x (X1–X37; UX1–UX8, UI1, UI2, 9n, 9o): [docs/CAI-TIEN-UX-2X.md](docs/CAI-TIEN-UX-2X.md); bản 3.x (X38–X51; UX9–UX15): [docs/CAI-TIEN-UX-3X.md](docs/CAI-TIEN-UX-3X.md); bản 4.x (X52–X70; UX16–UX23c): [docs/CAI-TIEN-UX-4X.md](docs/CAI-TIEN-UX-4X.md); persona theo cấp học: [docs/PERSONA.md](docs/PERSONA.md)
+- Lỗi tìm được khi dùng thử (L1–L55) và lời giao việc các phiên sửa lỗi chưa làm: [docs/SUA-LOI-CHAY-THU.md](docs/SUA-LOI-CHAY-THU.md)
 - Thiết kế khung tài khoản, trang admin và hướng đi bản trả phí: [docs/THIET-KE-TAI-KHOAN.md](docs/THIET-KE-TAI-KHOAN.md)
 - Hướng dẫn cho Claude khi sửa code: [CLAUDE.md](CLAUDE.md)
 - Cài bản đám mây (Supabase), từng bước: [docs/HUONG-DAN-SUPABASE.md](docs/HUONG-DAN-SUPABASE.md)

@@ -1,10 +1,10 @@
 # Mô tả tính năng — OnUp - Ôn Luyện Mỗi Ngày
 
-Phiên bản 1.1 · 18/10/2026 · Năm học 2026–2027. File này mô tả những gì app đang có; trạng thái và lộ trình các phiên chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
+Phiên bản 1.1 · 18/10/2026 (mục 1, 2, 6 sửa ngày 9/12/2026 theo các khối đang bật) · Năm học 2026–2027. File này mô tả những gì app đang có; trạng thái và lộ trình các phiên chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
 
 ## 1. Mục tiêu
 
-Một nơi duy nhất để học sinh lớp 4, lớp 6 và lớp 9 ôn **mọi kì thi trong năm học**: kiểm tra định kì (giữa kì, cuối kì) và các cuộc thi như IOE. Phụ huynh xem con đã ôn gì, điểm ra sao, còn bao lâu đến kì thi tiếp theo.
+Một nơi duy nhất để học sinh ôn **mọi kì thi trong năm học**: kiểm tra định kì (giữa kì, cuối kì), thi vào 10 và thi tốt nghiệp THPT (đề thi thử), và các cuộc thi như IOE. Hôm nay app mở cho lớp 4, 5, 6, 9 và 12; các khối khác bật dần khi đủ đề (`data/grades.js`). Phụ huynh xem con đã ôn gì, điểm ra sao, còn bao lâu đến kì thi tiếp theo.
 
 App được ghép từ 4 trang ôn tập đã làm trước đó:
 
@@ -21,7 +21,7 @@ Phần mở rộng so với 4 trang gốc: **tài khoản người dùng**, **l�
 
 | Vai trò | Ai | Làm được gì |
 |---|---|---|
-| Học sinh | Con lớp 4 hoặc lớp 6 | Xem kì thi tiếp theo của khối mình, làm bài ôn, xem điểm và chủ đề hay sai của mình |
+| Học sinh | Con học một khối đang bật (hôm nay lớp 4, 5, 6, 9, 12) | Xem kì thi tiếp theo của khối mình, làm bài ôn, ôn theo chủ đề, xem điểm và chủ đề hay sai của mình |
 | Phụ huynh | Bố, mẹ, người giám hộ | Xem hồ sơ và kết quả của các con được gắn với mình; thêm con; đổi tên, lớp, PIN của con; xem thử bài ôn (không lưu điểm) |
 | Quản trị | Thầy cô, hoặc bố/mẹ quản lý app | Mọi quyền trên, cộng: tạo/sửa/xóa mọi tài khoản, gắn phụ huynh với con, sửa lịch thi, nhập ngân hàng câu hỏi, sao lưu/khôi phục, xóa dữ liệu |
 
@@ -189,8 +189,9 @@ Trang thật **chỉ dành cho gia đình được mời** (quyết định 18/1
 - **Không làm:** tự đăng ký, đăng nhập bằng email, mã mời, mã gia đình (trang chỉ dành cho gia đình được mời; lí do ở [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md) mục 1, 2). Bản trả phí: xem mục 5.
 - Violympic Toán, Trạng Nguyên Tiếng Việt (tạm bỏ khỏi lịch; quản trị viên vẫn tự thêm được nếu cần).
 - Giáo viên giao bài cho cả lớp, bảng xếp hạng.
-- Đề giữa kì II lớp 6 và đề cuối năm lớp 4, lớp 6 (đã có chỗ trong lịch, chưa có câu hỏi; lớp 4 đã có 4 đề giữa kì II). Số đề đang có: `node tests/kiem-tra-de.js`.
-- Thông báo nhắc ôn qua điện thoại.
+- Đề của các khối chưa bật (lớp 7, 8, 10, 11). Kì thi của các khối đó đã có trong lịch nhưng chưa hiện. Tiến độ: [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); số đề đang có: `node tests/kiem-tra-de.js`.
+- Bài ôn IOE cho khối khác lớp 4, 6 (năm học 2026–2027 không thêm).
+- Thông báo đẩy nhắc ôn qua điện thoại; app chỉ tạo file lịch (.ics) để điện thoại tự nhắc (mục 9.16).
 
 ## 7. Lộ trình tiếp theo
 
