@@ -6461,7 +6461,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const isLong = (s) => wordsN(s) > 40 || String(s || "").trim().length > 170, isEn = (b) => b.subject === "Tiếng Anh", add = new Map();
     [...new Set(KHO.map((b) => b.grade))].sort((a, b) => a - b).forEach((g) => { const b = KHO.filter((x) => x.grade === g).sort((a, b) => wordsN(b.note) - wordsN(a.note))[0]; add.set(b.id, "lời dặn dài nhất lớp " + g); });
     KHO.filter((b) => b.pts > 0).forEach((b) => add.has(b.id) || add.set(b.id, "đề tính điểm"));
-    const en = KHO.filter((b) => isEn(b) && !b.pts && !b.pool && wordsN(b.note) <= 40).sort((a, b) => b.note.length - a.note.length)[0];
+    const en = KHO.filter((b) => isEn(b) && ON.includes(b.grade) && !b.pts && !b.pool && wordsN(b.note) <= 40).sort((a, b) => b.note.length - a.note.length)[0]; // khối đang bật: học sinh của bước mở đề (Phiên N7-ck2-ta)
     const g4 = KHO.filter((b) => b.grade === 4 && !b.pool && b.note && !isLong(b.note)).sort((a, b) => b.note.length - a.note.length)[0];
     add.set(en.id, "Tiếng Anh"); add.set(g4.id, "lớp 4, lời dặn ngắn");
     // dòng tóm tắt mong đợi (đề trộn: chỉ đầu dòng giới thiệu, số câu tự luận rút được thay đổi theo lượt)
