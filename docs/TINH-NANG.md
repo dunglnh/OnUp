@@ -1,6 +1,6 @@
 # Mô tả tính năng — OnUp - Ôn Luyện Mỗi Ngày
 
-Phiên bản 1.1 · 18/10/2026 (mục 1, 2, 6 sửa ngày 9/12/2026 theo các khối đang bật) · Năm học 2026–2027. File này mô tả những gì app đang có; trạng thái và lộ trình các phiên chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
+Phiên bản 1.1 · 18/10/2026 (mục 1, 2, 3, 6 sửa ngày 9/12/2026) · Năm học 2026–2027. File này mô tả những gì app đang có; trạng thái và lộ trình các phiên chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
 
 ## 1. Mục tiêu
 
@@ -62,7 +62,7 @@ Lịch năm học 2026–2027 có sẵn cho mọi khối 4–12 (mốc năm họ
 | 1–2/6/2027 | Thi tuyển sinh vào lớp 10 (Toán, Ngữ văn, Tiếng Anh; mỗi tỉnh một lịch, ở đây như TP.HCM năm 2026) | 9 | Dự kiến |
 | 11–12/6/2027 | Thi tốt nghiệp THPT (Toán, Ngữ văn và 2 môn tự chọn) | 12 | Dự kiến (khung năm học của Bộ) |
 
-Môn thi: lớp 4, 5 giữa kì Toán, Tiếng Việt, cuối kì thêm Tiếng Anh, Lịch sử và Địa lí, Khoa học, Tin học và Công nghệ; lớp 6–9 tám môn (Toán, Ngữ văn, Tiếng Anh, KHTN, Lịch sử và Địa lí, GDCD, Tin học, Công nghệ); lớp 10–12 Toán, Ngữ văn, Tiếng Anh, Lịch sử, Vật lí, Hóa học, Sinh học, Địa lí, GDKT&PL, Tin học, Công nghệ. Từ 1/12/2026 Sở GD&ĐT ra đề chung một số môn cuối kì của lớp 5, 9, 12 (Thông tư 89/2026): các kì đó có ghi chú nhắc xem thông báo của Sở.
+Môn thi: lớp 4, 5 giữa kì Toán, Tiếng Việt, cuối kì thêm Tiếng Anh, Lịch sử và Địa lí, Khoa học, Tin học và Công nghệ; lớp 6–9 tám môn (Toán, Ngữ văn, Tiếng Anh, KHTN, Lịch sử và Địa lí, GDCD, Tin học, Công nghệ); lớp 10–12 Toán, Ngữ văn, Tiếng Anh, Lịch sử, Vật lí, Hóa học, Sinh học, Địa lí, GDKT&PL, Tin học, Công nghệ. Từ 1/12/2026 Sở GD&ĐT ra đề chung một số môn cuối kì của lớp 5, 9, 12 (Thông tư 89/2026): các kì đó có ghi chú nhắc xem thông báo của Sở. Lịch kiểm tra chung các Sở đã công bố (ví dụ cuối kì I: Hà Nội 18/12/2026, TP.HCM 21–22/12/2026, Hải Phòng 29/12/2026) ghi ở mục 2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md). Lịch mặc định của app giữ khoảng ngày dự kiến cho cả nước, máy đang dùng không tự nhận ngày mới, nên bố mẹ sửa ngày theo thông báo của Sở và trường (Khu phụ huynh → Lịch thi).
 
 Mỗi kì thi có: tên, loại (kiểm tra định kì / IOE / thi khác / mốc), khối, ngày bắt đầu–kết thúc, cờ "dự kiến", môn, phạm vi kiến thức, ghi chú, **bài ôn và ngân hàng câu hỏi được gắn vào**.
 
