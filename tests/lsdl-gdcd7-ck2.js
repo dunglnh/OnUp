@@ -7,7 +7,8 @@
 // THE_KI tính lại từ năm), tầng rừng A-ma-dôn theo độ cao (TANG). Đọc lại hình bằng
 // code: trục thời gian khởi nghĩa Lam Sơn (như tests/lsdl-gdcd7-ck1.js; mốc được hỏi khớp năm của sự kiện theo SU_KIEN), lược đồ đơn giản ba
 // cuộc tiến quân của nghĩa quân Lam Sơn (docLuocDo: nơi đi, nơi đến, hướng của từng mũi tên so với bảng TIEN_QUAN), sơ đồ ba khu vực địa hình
-// của lục địa Ô-xtrây-li-a (docKhuVuc: thứ tự từ tây sang đông, độ cao theo KHU_VUC), biểu đồ nhiệt độ và lượng mưa của một địa điểm ở
+// của lục địa Ô-xtrây-li-a (docKhuVuc: thứ tự từ tây sang đông, độ cao theo KHU_VUC), lược đồ đơn giản châu Nam Cực (docNamCuc: phần lục địa
+// trong vòng cực Nam, điểm cực Nam, khoảng cách tới châu lục khác; mỗi lựa chọn xét lại bằng điều đọc từ hình), biểu đồ nhiệt độ và lượng mưa của một địa điểm ở
 // Ô-xtrây-li-a (như tests/lsdl-gdcd8-ck1.js; mỗi ý đúng/sai xét lại bằng số đọc từ hình); chữ trong hình từ cỡ 13, trong khung, không đè
 // nhau. GDCD: tiền bán giấy vụn, tiền để dành. Câu trả lời bằng số, câu có hình nào trong hai kho cũng phải có kiểm tra. Sáu mã gắn vào kì thi ck2-l7,
 // phạm vi Lịch sử và Địa lí, GDCD của kì thi như note.
@@ -172,6 +173,41 @@ const docKhuVuc = (svg) => {
   return o.map((v) => v.nhan);
 };
 
+/* Lược đồ đơn giản châu Nam Cực (nhìn từ cực Nam): vòng cực Nam là đường tròn nét đứt màu ink, không tô, có chữ “Vòng cực Nam” ngay cạnh
+   đường tròn; lục địa là đa giác tô surface; điểm cực Nam là chấm ink (r ≤ 5) có chữ “Cực Nam” ngay cạnh; châu lục khác là đa giác tô line
+   có tên ngay cạnh. Trả về { trong: phần diện tích lục địa nằm trong vòng cực Nam (đếm điểm lưới cách 1), cuc: chấm cực Nam nằm trong lục địa,
+   cách tâm vòng cực Nam không quá 5, xa: { tên châu lục: khoảng cách nhỏ nhất tới lục địa } }. */
+const trongDaGiac = (q, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > q[1]) !== (yj > q[1]) && q[0] < ((xj - xi) * (q[1] - yi)) / (yj - yi) + xi) c = !c; } return c; };
+const kcDoan = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]); };
+const kcDaGiac = (A, B) => { const canh = (P) => P.map((p, i) => [p, P[(i + 1) % P.length]]); return Math.min(...A.flatMap((p) => canh(B).map(([a, b]) => kcDoan(p, a, b))), ...B.flatMap((p) => canh(A).map(([a, b]) => kcDoan(p, a, b)))); };
+const tamChu = (t) => { const f = +(t["font-size"] || 15), w = rongChu(t.t, f), a = t["text-anchor"]; return [a === "middle" ? +t.x : a === "end" ? +t.x - w / 2 : +t.x + w / 2, +t.y - 0.3 * f]; };
+const docNamCuc = (svg) => {
+  daDoc.add(svg); chuTrongHinh(svg, "lược đồ châu Nam Cực");
+  const tx = texts(svg), C = tags(svg, "circle"), K = khung(svg);
+  const chu1 = (ten) => { const t = tx.filter((x) => x.t === ten); assert.equal(t.length, 1, "lược đồ châu Nam Cực: một chữ “" + ten + "”"); return tamChu(t[0]); };
+  const vong = C.filter((c) => c.stroke === "ink" && c["stroke-dasharray"] && c.fill === "none");
+  assert.equal(vong.length, 1, "lược đồ châu Nam Cực: một đường tròn nét đứt");
+  const O = [num(vong[0], "cx"), num(vong[0], "cy")], R = num(vong[0], "r"), v = chu1("Vòng cực Nam");
+  assert.ok(Math.abs(Math.hypot(v[0] - O[0], v[1] - O[1]) - R) <= 20, "lược đồ châu Nam Cực: chữ Vòng cực Nam ở ngay cạnh đường tròn nét đứt");
+  const ld = tags(svg, "polygon").filter((p) => p.fill === "surface");
+  assert.equal(ld.length, 1, "lược đồ châu Nam Cực: một lục địa");
+  const P = pts(ld[0].points);
+  let tong = 0, trong = 0;
+  for (let x = 0.5; x < K.w; x++) for (let y = 0.5; y < K.h; y++) if (trongDaGiac([x, y], P)) { tong++; if (Math.hypot(x - O[0], y - O[1]) <= R) trong++; }
+  const cham = C.filter((c) => c.fill === "ink" && num(c, "r") <= 5);
+  assert.equal(cham.length, 1, "lược đồ châu Nam Cực: một chấm cực Nam");
+  const Q = [num(cham[0], "cx"), num(cham[0], "cy")], c = chu1("Cực Nam");
+  assert.ok(Math.hypot(c[0] - Q[0], c[1] - Q[1]) <= 40, "lược đồ châu Nam Cực: chữ Cực Nam ở ngay cạnh chấm");
+  const xa = {};
+  tags(svg, "polygon").filter((p) => p.fill === "line").forEach((p) => {
+    const B = pts(p.points), ten = tx.filter((t) => !["Vòng cực Nam", "Cực Nam"].includes(t.t)).map((t) => [t.t, Math.min(...B.map((b) => Math.hypot(tamChu(t)[0] - b[0], tamChu(t)[1] - b[1])))]).sort((a, b) => a[1] - b[1])[0];
+    assert.ok(ten && ten[1] <= 45 && !(ten[0] in xa), "lược đồ châu Nam Cực: châu lục nào cũng có tên ngay cạnh");
+    xa[ten[0]] = kcDaGiac(P, B);
+  });
+  assert.ok(Object.keys(xa).length >= 2, "lược đồ châu Nam Cực: có các châu lục khác");
+  return { trong: trong / tong, cuc: trongDaGiac(Q, P) && Math.hypot(Q[0] - O[0], Q[1] - O[1]) <= 5, xa };
+};
+
 /* Biểu đồ nhiệt độ và lượng mưa (như tests/lsdl-gdcd8-ck1.js): đường lưới ngang (nét line) chung cho hai trục, số của trục lượng mưa (bên
    trái, mm) và trục nhiệt độ (bên phải, °C) đặt ngay cạnh đầu một đường lưới; cột lượng mưa tô acc-soft đứng trên đường đáy, chấm nhiệt độ tô
    bad nối bằng một đường gấp khúc; chữ số tháng 1–12 dưới đáy, cột và chấm đứng thẳng trên chữ số tháng. Trả về { mua, nhiet } (12 tháng).
@@ -227,6 +263,10 @@ const viTriLon = (a) => { const m = Math.max(...a), i = a.indexOf(m); assert.equ
 // của Chăm-pa (988 – 1220, 1220 – 1353, cuối thế kỉ XIV – 1471, 1471 – đầu thế kỉ XVI) ở tr. 91 (chữ OCR không đọc được cột giai đoạn); năm đo
 // nhiệt độ thấp nhất ở châu Nam Cực là 1967 (tr. 164, chữ OCR đọc nhầm 1987; kho không dùng năm này).
 const NAM_SACH = {
+  1009: "nhà Lý thành lập (Đại Việt thời Lý 1009 – 1225, tr. 51)", 1010: "dời đô ra Thăng Long (tr. 53)", 1042: "bộ Hình thư (tr. 54)",
+  1054: "đổi tên nước là Đại Việt (tr. 53)", 1070: "dựng Văn Miếu (tr. 57)", 1075: "khoa thi đầu tiên (tr. 57); kháng chiến chống Tống 1075 – 1077 (tr. 58)",
+  1077: "phòng tuyến sông Như Nguyệt (tr. 60)", 1225: "nhà Lý kết thúc (tr. 51)", 1226: "nhà Trần thành lập (Đại Việt thời Trần 1226 – 1400, tr. 62)",
+  1232: "kì thi Thái học sinh (tr. 66)", 1400: "Hồ Quý Ly lập ra nhà Hồ (tr. 75)", 1527: "Đại Việt thời Lê sơ (1428 – 1527, tr. 77)",
   1069: "vua Chăm-pa cắt ba châu cho Đại Việt (tr. 91)", 1220: "Chăm-pa thịnh đạt từ năm 1220 (tr. 91)", 1353: "đến năm 1353 (tr. 91)",
   1258: "kháng chiến chống quân Mông Cổ (tr. 68 – 69)", 1285: "kháng chiến chống quân Nguyên lần thứ hai (tr. 69 – 71)",
   1287: "quân Nguyên xâm lược lần thứ ba (tr. 71)", 1288: "trận Bạch Đằng (tr. 72)", 1397: "Hồ Quý Ly ép vua Trần dời đô (tr. 74)",
@@ -280,6 +320,15 @@ const CHECKS = [
     assert.ok(q.x.includes(`khoảng ${vn(tong)} mm`) && q.x.includes(`khoảng ${nf1(Math.max(...nhiet))} °C`) && q.x.includes(`khoảng ${nf1(Math.min(...nhiet))} °C`) && q.x.includes(`từ ${Math.min(...mua)} mm`), "lời giải ghi đúng số đọc từ hình");
     return q.o.map((o) => { const l = LUAT.map(([re, f]) => [re.exec(o), f]).filter(([m]) => m); assert.equal(l.length, 1, "ý nào cũng có luật: " + o); return l[0][1](l[0][0]); }); } },
   { id: L.de1, has: "kí Hiệp ước châu Nam Cực", right: (q) => { assert.equal(q.unit, "năm"); return hieuNam(q, 1959, 2026); } },
+  { id: L.de1, has: "lược đồ đơn giản châu Nam Cực", right: (q) => {
+    const h = docNamCuc(q.svg);
+    assert.ok(h.trong >= 0.9 && h.trong < 1 && h.cuc && Object.values(h.xa).every((d) => d >= 40), "lược đồ: đại bộ phận lục địa (không phải toàn bộ) trong vòng cực Nam, cực Nam ở giữa lục địa, châu lục khác ở xa");
+    const LUAT = [[/^Đại bộ phận lục địa nằm phía nam vòng cực Nam$/, () => h.trong > 0.5], [/^Đại bộ phận lục địa nằm phía bắc vòng cực Nam$/, () => h.trong < 0.5],
+      [/^Điểm cực Nam nằm ngoài lục địa$/, () => !h.cuc], [/^Lục địa nằm sát, nối liền với lục địa (.+)$/, (m) => { assert.ok(m[1] in h.xa, "châu lục có trên lược đồ: " + m[1]); return h.xa[m[1]] < 5; }]];
+    const dung = q.o.filter((o) => { const l = LUAT.map(([re, f]) => [re.exec(o), f]).filter(([m]) => m); assert.equal(l.length, 1, "lựa chọn nào cũng có luật: " + o); return l[0][1](l[0][0]); });
+    assert.equal(dung.length, 1, "đúng một lựa chọn đúng theo lược đồ");
+    assert.ok(q.x.includes("bên trong đường tròn nét đứt là vòng cực Nam") && q.x.includes("điểm cực Nam ở giữa lục địa"), "lời giải nói điều đọc từ lược đồ");
+    return dung[0]; } },
   // Lịch sử và Địa lí: Đề 2
   { id: L.de2, has: "từ năm 1397 đến năm 2011", right: (q) => { assert.equal(q.unit, "năm"); return hieuNam(q, 1397, 2011); } },
   { id: L.de2, has: "ba cuộc tiến quân của nghĩa quân Lam Sơn", right: (q) => {
@@ -340,7 +389,7 @@ CHECKS.forEach((c) => {
 // câu trả lời bằng số, câu điền có đáp án là số, câu có hình, câu sắp xếp, câu nối nào cũng phải được tính lại ở trên
 kho.filter((q) => q.type === "num" || q.svg || q.type === "order" || q.type === "match" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
-assert.ok(KHO[L.pool].filter((q) => q.svg).length >= 4 && L.from.every((id) => KHO[L.pool].filter((q) => q.src === id && q.svg).length >= 2), "Lịch sử và Địa lí: bốn câu có hình, đề nào cũng có hai câu");
+assert.ok(KHO[L.pool].filter((q) => q.svg).length >= 5 && L.from.every((id) => KHO[L.pool].filter((q) => q.src === id && q.svg).length >= 2), "Lịch sử và Địa lí: năm câu có hình, đề nào cũng có từ hai câu");
 assert.ok(L.from.concat(G.from).every((id) => KHO[id.startsWith("lsdl") ? L.pool : G.pool].some((q) => q.src === id && q.type === "num")), "đề nào cũng có câu trả lời bằng số");
 
 // năm: mọi năm ghi trong kho Lịch sử và Địa lí có trong bảng năm theo sách (hay là năm hiện tại); “năm … thuộc thế kỉ …” tính lại từ năm;
