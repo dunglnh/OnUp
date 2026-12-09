@@ -99,7 +99,7 @@ Quên mật khẩu: dưới ô đăng nhập có dòng “Quên mật khẩu? Li
 |---|---|---|
 | `app_owners` | id người dùng của chủ app | chỉ owner |
 | `families` | 1 dòng mỗi tài khoản: `id`, `auth_user_id`, `username` (duy nhất), `display_name`, `must_change_password`, `status` (`active`/`locked`), **`plan` (mặc định `free`), `plan_until` (để trống)**, `created_at`, `last_seen_at` | phụ huynh đọc dòng của mình, sửa `display_name`; chỉ owner sửa `status`, `plan` |
-| `profiles` | hồ sơ con: `family_id`, tên, hình, `grade` (1–12), lớp, `pin_hash` tùy chọn | phụ huynh của gia đình đó |
+| `profiles` | hồ sơ con: `family_id`, tên, hình, `grade` (1–12), lớp, `pin_hash` tùy chọn; con lớp 10–12: `subjects`, `tn_subjects` (môn lựa chọn, môn thi tốt nghiệp tự chọn; Phiên UX20) | phụ huynh của gia đình đó |
 | `results`, `exam_events` | giữ như hiện nay, theo `family_id` | phụ huynh của gia đình đó |
 | `plans` | hạn mức theo gói. Hôm nay chỉ có `free`: tối đa **5** hồ sơ con (chặn lạm dụng), dùng mọi nội dung | ai đã đăng nhập đều đọc; chỉ owner sửa |
 | `question_reports` | câu bị báo sai từ nút “Báo câu này sai” (Phiên R1): `family_id`, `profile_id` (trống khi phụ huynh báo), `bank_id`, `q_key`, `q_text` (bản chụp câu ≤ 500 kí tự), `reason`, `note` (≤ 200), `status` (`new`/`fixed`/`rejected`), `created_at`; tối đa 30 báo cáo mỗi ngày mỗi gia đình | gia đình chỉ thêm và đọc của mình; owner đọc tất cả, chỉ đổi `status` (tab “Câu bị báo” của trang admin) |

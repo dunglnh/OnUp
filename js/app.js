@@ -334,7 +334,7 @@
      hiệu "Hết bài ôn" (badges, badgePanel). unit: "đề" khi mọi bài của kì là đề thi thử (mockOnly, Phiên UX22: "Đã làm 2/16 đề"), còn lại "bài".
      de (Phiên UX23a): chỉ đếm đề (bên "Làm đề như thi" của tab Bài ôn, chi tiết kì thi của học sinh), unit "đề". */
   function progressOf(e, s, results, de) {
-    const p = practiceFor(e, s.grade), mods = de ? [] : p.mods, bks = p.bks, items = mods.concat(bks.filter((b) => !b.pool)), dn = doneMap(results);
+    const p = practiceFor(e, s.grade, s), mods = de ? [] : p.mods, bks = p.bks, items = mods.concat(bks.filter((b) => !b.pool)), dn = doneMap(results);
     const [r, t] = sumRT(mods.concat(bks).map((x) => dn.last[itemKey(x)]).filter(Boolean));
     return { done: items.filter((x) => dn.n[itemKey(x)]).length, total: items.length, p: t ? pct(r, t) : null, unit: de || mockOnly({ mods, bks }) ? "đề" : "bài" };
   }
@@ -349,12 +349,39 @@
   /* Bài ôn, đề của một kì thi cho một khối (grade null: mọi khối): { mods, bks, ioe }, theo thứ tự ghi trong kì. IOE là phần tự chọn
      (chủ app chốt 27/11/2026; Phiên 9aa, L54): ở kì thường, bài ôn IOE (isIoeMod) nằm riêng ở ioe, nên chỗ đếm (practiceCount: "13 bài ôn",
      progressOf: tiến độ, huy hiệu "Hết bài ôn", practiceEvent) chỉ đọc mods, bks; ở kì IOE (kind "ioe") bài ôn IOE là bài ôn thường của kì
-     (ioe rỗng), nên kì IOE vẫn có số bài ôn, tiến độ, huy hiệu của nó. */
-  function practiceFor(e, grade) {
+     (ioe rỗng), nên kì IOE vẫn có số bài ôn, tiến độ, huy hiệu của nó. s: học sinh (Phiên UX20): đề môn con không học ở other (byStudy). */
+  function practiceFor(e, grade, s) {
     const all = (e.modules || []).map(modById).filter((m) => m && (grade == null || m.grade === +grade));
     const bks = (e.banks || []).map((id) => Store.bank(id)).filter((b) => b && (grade == null || +b.grade === +grade));
     const ioe = e.kind === "ioe" ? [] : all.filter((m) => isIoeMod(m, grade));
-    return { mods: all.filter((m) => !ioe.includes(m)), bks, ioe };
+    return byStudy({ mods: all.filter((m) => !ioe.includes(m)), bks, ioe }, s, e);
+  }
+  /* ================= MÔN HỌC CỦA CON, KHỐI 10–12 (Phiên UX20, X59) =================
+     Thông tư 13/2022: con học 4 môn bắt buộc có điểm (SUBJ_MUST) và chọn 4 môn lựa chọn (SUBJ_MAX); SUBJ_OPT là 7 môn lựa chọn có đề trong
+     app (con học Âm nhạc, Mĩ thuật thì chọn ít hơn). Thi tốt nghiệp: Toán, Ngữ văn (TN_MUST) và TN_MAX môn tự chọn trong Tiếng Anh, Lịch sử
+     và các môn lựa chọn đã chọn (tnOptions). Lưu ở học sinh: subjects, tnSubjects (Store.updateUser). Store.subjectsReady() false (bản đám
+     mây, máy chủ chưa chạy supabase/cap-nhat-ux20.sql) thì không chọn được, app như chưa chọn.
+     studySet(s, e): Set tên môn con học với kì e, null khi không lọc (s không phải học sinh khối 10–12, chưa chọn môn): kì thi tốt nghiệp
+     (isTnEv: kì có đề thi thử tốt nghiệp) mà con đã chọn môn thi thì Toán, Ngữ văn và môn thi tự chọn; còn lại môn bắt buộc và môn lựa chọn.
+     byStudy: đề có sẵn của môn con không học ra khỏi bks, vào other (đề tự soạn luôn ở bks). Mọi chỗ đếm, tiến độ, huy hiệu, bài chính, gợi
+     ý chỉ đọc bks; tab Bài ôn gom other vào "Môn khác" (moreHTML). */
+  const SUBJ_MUST = ["Toán", "Ngữ văn", "Tiếng Anh", "Lịch sử"], SUBJ_OPT = ["Vật lí", "Hóa học", "Sinh học", "Địa lí", "GDKT&PL", "Tin học", "Công nghệ"];
+  const SUBJ_MAX = 4, TN_MAX = 2, TN_MUST = ["Toán", "Ngữ văn"];
+  const subjGrade = (g) => +g >= 10 && +g <= 12;
+  const canPickSubj = (s) => !!s && s.role === "student" && subjGrade(s.grade) && Store.subjectsReady();
+  const tnOptions = (opt) => ["Tiếng Anh", "Lịch sử"].concat(SUBJ_OPT.filter((x) => opt.includes(x)));
+  const cleanOpt = (list) => SUBJ_OPT.filter((x) => (list || []).includes(x)).slice(0, SUBJ_MAX); // theo thứ tự SUBJ_OPT
+  const cleanTn = (opt, list) => tnOptions(opt).filter((x) => (list || []).includes(x)).slice(0, TN_MAX);
+  const optSubj = (s) => (canPickSubj(s) ? cleanOpt(s.subjects) : []);
+  const tnSubj = (s) => (canPickSubj(s) && +s.grade === 12 ? cleanTn(optSubj(s), s.tnSubjects) : []);
+  const isTnEv = (e) => !!e && (e.banks || []).some((id) => kiOf(id) === "tn");
+  function studySet(s, e) {
+    const tn = isTnEv(e) ? tnSubj(s) : [], o = optSubj(s);
+    return tn.length ? new Set(TN_MUST.concat(tn)) : o.length ? new Set(SUBJ_MUST.concat(o)) : null;
+  }
+  function byStudy(p, s, e) {
+    const st = s ? studySet(s, e) : null, mine = (b) => !b.seed || st.has(b.subject);
+    return Object.assign({}, p, st ? { bks: p.bks.filter(mine), other: (p.other || []).concat(p.bks.filter((b) => !mine(b))) } : { other: p.other || [] });
   }
   /* Thứ tự bài ôn của một kì thi (Phiên UX15, X50, X51): { mods, bks, ioe }.
      - mods: bài ôn dạng trang thường, theo thứ tự trong modules của kì;
@@ -368,19 +395,20 @@
      của khối); môn theo subjOrder([], [khối]); trong một môn đề cố định trước rồi đề ngẫu nhiên (Đề trộn cuối hàng, Phiên UX22), mỗi loại
      theo tên (nút ghi kèm tên kì, L18, L24). Một thứ tự cho tab Bài ôn, chi tiết kì thi, "Bài ôn của <tên>" (practiceList), bài chính của
      Hôm nay (todayPick), "Bài ôn chưa làm" của báo cáo tuần (weekTips) và môn chưa ôn của thẻ con (kidCard, examSubjects). Chỗ chỉ đếm
-     (progressOf, practiceCount) dùng practiceFor. */
+     (progressOf, practiceCount) dùng practiceFor. s: học sinh (Phiên UX20): đề có sẵn của môn con không học ở other, cùng thứ tự (tab Bài
+     ôn: "Môn khác"); from cũng được tách như vậy. */
   const isIoeMod = (m, grade) => m.lang === "en" || Store.events(grade != null ? grade : m.grade).some((x) => x.kind === "ioe" && (x.modules || []).includes(m.id));
   const subjOf = (b) => b.subject || "Khác";
-  function examItems(e, grade, from) {
-    const p = from || (e ? practiceFor(e, grade) : { mods: MODULES.filter((m) => grade == null || m.grade === +grade), bks: Store.banks(grade) });
+  function examItems(e, grade, from, s) {
+    const p = from ? byStudy(from, s, e) : e ? practiceFor(e, grade, s) : byStudy({ mods: MODULES.filter((m) => grade == null || m.grade === +grade), bks: Store.banks(grade) }, s, e);
     const ioe = p.ioe || p.mods.filter((m) => isIoeMod(m, grade)); // practiceFor đã tách sẵn (kì IOE: rỗng)
     const gs = grade != null ? [+grade] : e ? (e.grades || []).map(Number) : [];
-    const subs = [...new Set(p.bks.map(subjOf))].sort(bySubj(subjOrder(e ? e.subjects || [] : [], gs)));
+    const subs = [...new Set(p.bks.concat(p.other).map(subjOf))].sort(bySubj(subjOrder(e ? e.subjects || [] : [], gs)));
     const key = (b) => ({ title: b.title, pool: !!b.pool, own: !b.seed }); // bankOrder đọc own: đề tự soạn
     const byTitle = (a, b) => a.title.localeCompare(b.title, "vi", { numeric: true });
     const inSubj = e ? (a, b) => bankOrder(key(a), key(b)) : (a, b) => !!a.pool - !!b.pool || byTitle(a, b);
-    const bks = p.bks.slice().sort((a, b) => subs.indexOf(subjOf(a)) - subs.indexOf(subjOf(b)) || inSubj(a, b));
-    return { mods: p.mods.filter((m) => !ioe.includes(m)), bks, ioe };
+    const sortB = (list) => list.slice().sort((a, b) => subs.indexOf(subjOf(a)) - subs.indexOf(subjOf(b)) || inSubj(a, b));
+    return { mods: p.mods.filter((m) => !ioe.includes(m)), bks: sortB(p.bks), ioe, other: sortB(p.other) };
   }
   /* các môn của một kì theo thứ tự của examItems (bài ôn dạng trang thường, đề), xếp theo ô "Môn thi" của kì như các dòng đề; không
      tính bài ôn IOE (phần tự chọn, Phiên 9aa, L54): "chưa ôn …" của thẻ con, gợi ý tuần */
@@ -844,15 +872,16 @@
      như thi"): cuối kì I lớp 4 "70 chủ đề · 13 đề", giữa kì I lớp 4 "1 bài ôn · … chủ đề · … đề", thi vào 10 "5 chủ đề · 16 đề thi thử", kì
      không có chủ đề "13 đề", kì IOE "1 bài ôn"; phần nào là 0 thì bỏ; bài ôn IOE của kì thường (phần tự chọn) không đếm, kì thường chỉ có bài
      ôn IOE không có nhãn (như trước). Tab "Mọi khối", "Cả hai khối" của Lịch thi không chọn khối: kì chỉ của một khối đếm theo khối đó (cùng
-     chữ với tab của khối); kì chung nhiều khối (IOE) thì không biết khối: countTxt ("2 bài ôn") như trước. */
-  function evCountTxt(e, g) {
+     chữ với tab của khối); kì chung nhiều khối (IOE) thì không biết khối: countTxt ("2 bài ôn") như trước. s: học sinh (thẻ kì thi của con;
+     Phiên UX20): chỉ đếm môn con học, như tiến độ trên cùng thẻ. */
+  function evCountTxt(e, g, s) {
     if (g == null && (e.grades || []).length === 1) g = e.grades[0];
     if (g == null) { const p = practiceFor(e, null), it = { mods: p.mods, bks: p.bks }; return practiceCount(it) ? countTxt(it) : ""; }
-    const it = examItems(e, g), nT = topicRefs(topicsOf(e, g, it)).length;
+    const it = examItems(e, g, null, s), nT = topicRefs(topicsOf(e, g, it)).length;
     return [it.mods.length ? it.mods.length + " bài ôn" : "", nT ? nT + " chủ đề" : "", it.bks.length ? deTxt(it.bks) : ""].filter(Boolean).join(" · ");
   }
   function eventRow(e, opts) {
-    const st = status(e), g = opts && opts.grade, cnt = evCountTxt(e, g);
+    const st = status(e), g = opts && opts.grade, cnt = evCountTxt(e, g, opts && (opts.student || opts.countFor)); // con khối 10–12 đã chọn môn: chỉ môn của con (UX20; countFor: kì chưa có lịch, không có tiến độ)
     // tiến độ của con (examProg, Phiên UX23b): "Đã ôn 3/70 chủ đề · làm 1/13 đề"; opts.results: mọi kết quả của con (cả tự chấm)
     const extra = opts && opts.student && e.kind !== "moc" ? examProg(e, opts.student, opts.results || []) : null;
     const dd = !e.start ? `<span class="d">?<small>chưa có</small></span>` : `<span class="d">${dm(e.start)}<small>${e.end && e.end !== e.start ? "đến " + dm(e.end) : WD[pd(e.start).getDay()]}</small></span>`;
@@ -1019,7 +1048,7 @@
      - Kì không có chủ đề (kì chỉ có bài ôn dạng trang, đề tự soạn; Toán 9 thi vào 10 không có câu chấm tự động nhưng kì đó có Ngữ văn): như
        trước, progTxt(progressOf) ("Đã làm 3/5 bài · đúng 83%", kì chỉ có đề thi thử "Đã làm 2/16 đề …"); chưa làm bài nào thì txt rỗng. */
   function examProg(e, s, results) {
-    const t = topicProgress(e, s.grade, results), old = progressOf(e, s, results);
+    const t = topicProgress(e, s.grade, results, topicsOf(e, s.grade, examItems(e, s.grade, null, s))), old = progressOf(e, s, results); // môn của con (UX20)
     if (!t.total) return { both: false, t, x: old, old, done: allDone(old), txt: old.done ? progTxt(old) : "" };
     const x = progressOf(e, s, results, true);
     return { both: true, t, x, old, done: allDone(t) || allDone(x) || allDone(old), txt: progBoth(t, x) };
@@ -1060,11 +1089,14 @@
      ({ ev, main } của todayPick; chỉ khi học sinh xem): nút vàng duy nhất. Nhóm tự chọn (Phiên 9aa, L54): kì IOE (kind "ioe"), hay kì chỉ
      có bài ôn IOE; đứng sau mọi nhóm khác, theo ngày; luôn thu gọn, trừ khi là nhóm duy nhất (mở bằng ?ki=<mã kì> thì renderPractice mở);
      dòng ngày bắt đầu bằng nhãn "Tự chọn" (OPT_TAG). */
-  function practiceGroups(grade, canPlay, res, pk, cach) {
-    const evs = Store.events(grade).filter((e) => e.kind !== "moc" && status(e) !== "past").map((e) => Object.assign({ e }, examItems(e, grade)));
-    return cach === "thi" ? examGroups(grade, canPlay, res, pk, evs) : topicGroups(grade, canPlay, res, pk, evs);
+  function practiceGroups(s, canPlay, res, pk, cach) {
+    const evs = Store.events(s.grade).filter((e) => e.kind !== "moc" && status(e) !== "past").map((e) => Object.assign({ e }, examItems(e, s.grade, null, s)));
+    return cach === "thi" ? examGroups(s, canPlay, res, pk, evs) : topicGroups(s, canPlay, res, pk, evs);
   }
-  const optGrp = (g) => !!g.e && (g.e.kind === "ioe" || (!g.mods.length && !g.bks.length));
+  const optGrp = (g) => !!g.e && (g.e.kind === "ioe" || (!g.mods.length && !g.bks.length && !(g.other || []).length));
+  /* "Môn khác" (Phiên UX20, X59): cuối mỗi nhóm kì của tab Bài ôn, cả hai bên, các môn con không học (other của examItems): details.tsub.more,
+     summary "Môn khác · 3 môn" và dòng nhỏ tên các môn; thu gọn sẵn, mở sẵn khi có bài chính, chủ đề gợi ý của Hôm nay. subs: tên môn. */
+  const moreHTML = (subs, inner, open) => (subs.length ? `<details class="tsub more"${open ? " open" : ""}><summary><span class="grow"><b>${nb(`Môn khác · ${subs.length} môn`)}</b><span class="small muted">${esc(subs.join(", "))}</span></span></summary>${inner}</details>` : "");
   const grpHTML = (g, open, title, head, prog, body) => `<details class="grp"${g.e ? ` data-grp="${esc(g.e.id)}"` : ""}${open ? " open" : ""}>
       <summary><span class="grow"><b>${title}</b><span class="small muted">${optGrp(g) ? OPT_TAG : ""}${nb(head)}</span>${prog}</span></summary>
       ${body}</details>`;
@@ -1076,22 +1108,25 @@
      của Hôm nay (kì không có chủ đề); chủ đề gợi ý của Hôm nay (pk.topic, Phiên UX23b; cả khi gần thi, lúc đó là nút phụ "Ôn chủ đề" của thẻ)
      là nút vàng nhỏ "Ôn" và môn của nó mở sẵn, chỉ trong nhóm của kì đó (pk.ev; không có kì: nhóm "Chủ đề khác"): một chủ đề có ở nhiều kì
      (giữa kì I, cuối kì I…) vẫn chỉ có một nút vàng. */
-  function topicGroups(grade, canPlay, res, pk, evs) {
-    const dn = doneMap(res), g0 = +grade, inPick = (g) => (pk && pk.ev ? !!g.e && g.e.id === pk.ev.id : !g.e);
+  function topicGroups(s, canPlay, res, pk, evs) {
+    const grade = s.grade, dn = doneMap(res), g0 = +grade, inPick = (g) => (pk && pk.ev ? !!g.e && g.e.id === pk.ev.id : !g.e);
     const pickMod = (g) => (pk && pk.main && pk.main.kind === "mod" && inPick(g) ? pk.main.id : null), pickRef = (g) => (pk && pk.topic && inPick(g) ? pk.topic.ref : null);
-    const groups = evs.filter((g) => g.mods.length || g.bks.length || g.ioe.length).map((g) => Object.assign({ tp: topicsOf(g.e, grade, g) }, g));
-    const seenMod = new Set(groups.flatMap((g) => g.mods.concat(g.ioe).map((m) => m.id))), seenRef = new Set(groups.flatMap((g) => g.tp.flatMap((x) => x.list.map((y) => y.ref))));
+    const groups = evs.filter((g) => g.mods.length || g.bks.length || g.other.length || g.ioe.length).map((g) => Object.assign({ tp: topicsOf(g.e, grade, g), tpo: topicsOf(g.e, grade, { bks: g.other }) }, g));
+    const seenMod = new Set(groups.flatMap((g) => g.mods.concat(g.ioe).map((m) => m.id))), seenRef = new Set(groups.flatMap((g) => g.tp.concat(g.tpo).flatMap((x) => x.list.map((y) => y.ref))));
     const files = [...new Set(Store.banks(grade).filter((b) => b.seed && b.file).map((b) => b.file))], order = bySubj(subjOrder([], [g0]));
     const restTp = files.map((f) => { const code = fileCode(f), subject = Store.banks(grade).find((b) => b.seed && b.file === f).subject;
       return { subject, file: f, code, list: (SEED_TOPICS[f] || []).map((x) => ({ t: x[0], n: Math.min(Quiz.TOPIC_N, x[1]), ref: topicRef(g0, code, x[0]), href: topicHref(g0, code, x[0]) })).filter((y) => !seenRef.has(y.ref)) }; })
       .filter((x) => x.list.length).sort((a, b) => order(a.subject, b.subject));
-    const rest = Object.assign(examItems(null, grade, { mods: MODULES.filter((m) => m.grade === g0 && !seenMod.has(m.id)), bks: [] }), { tp: restTp });
-    const all = groups.filter((g) => !optGrp(g)).concat(rest.mods.length || rest.ioe.length || rest.tp.length ? [rest] : [], groups.filter(optGrp));
+    const st = studySet(s, null), mine = (x) => !st || st.has(x.subject); // môn con không học: "Môn khác" của nhóm (UX20)
+    const rest = Object.assign(examItems(null, grade, { mods: MODULES.filter((m) => m.grade === g0 && !seenMod.has(m.id)), bks: [] }), { tp: restTp.filter(mine), tpo: restTp.filter((x) => !mine(x)) });
+    const all = groups.filter((g) => !optGrp(g)).concat(rest.mods.length || rest.ioe.length || rest.tp.length || rest.tpo.length ? [rest] : [], groups.filter(optGrp));
     if (!all.length) return noBanksBox("noBanks", grade);
     return all.map((g, i) => {
       const nT = topicRefs(g.tp).length, pick = pickMod(g);
       const head = [g.e ? esc(range(g.e)) : "", g.mods.length ? `${g.mods.length} bài ôn` : "", nT ? `${nT} chủ đề` : ""].filter(Boolean).join(" · ");
-      const body = `<div class="list">${g.mods.map((m) => modRow(m, canPlay, dn, pick)).join("")}${g.tp.filter((x) => x.list.length).map((x) => tsubHTML(x, res, canPlay, pickRef(g), pk && pk.live)).join("")}${g.ioe.map((m) => modRow(m, canPlay, dn, pick, true)).join("")}${g.e ? noTopicNote(g.tp) : ""}</div>`;
+      const tsubs = (tp) => tp.filter((x) => x.list.length).map((x) => tsubHTML(x, res, canPlay, pickRef(g), pk && pk.live)).join("");
+      const more = moreHTML(g.tpo.map((x) => x.subject), tsubs(g.tpo) + (g.e ? noTopicNote(g.tpo) : ""), !!pickRef(g) && g.tpo.some((x) => x.list.some((y) => y.ref === pickRef(g))));
+      const body = `<div class="list">${g.mods.map((m) => modRow(m, canPlay, dn, pick)).join("")}${tsubs(g.tp)}${g.ioe.map((m) => modRow(m, canPlay, dn, pick, true)).join("")}${g.e ? noTopicNote(g.tp) : ""}${more}</div>`;
       return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Chủ đề khác", head, g.e && res && nT ? progBox(topicProgress(g.e, grade, res, g.tp)) : "", body);
     }).join("");
   }
@@ -1100,18 +1135,19 @@
      Nhóm "Đề khác": đề của kì đã qua, đề chưa gắn kì (nút ghi kèm tên kì, "Giữa kì I · Đề 1"). Nút vàng: bài chính của Hôm nay khi bài đó
      là đề (gần thi: đề trộn làm như thi, Phiên UX23b; đề thi thử; lượt dở của một đề, Phiên UX16: ở nhóm kì của nó, main.ev); không có kì
      nào có bài ôn thì ở nhóm "Đề khác". Nút đề có lượt dở có "◐" (pk.live, bankRows). */
-  function examGroups(grade, canPlay, res, pk, evs) {
-    const dn = doneMap(res);
+  function examGroups(s, canPlay, res, pk, evs) {
+    const grade = s.grade, dn = doneMap(res);
     const m = pk && pk.main, isBank = m && (m.kind === "bank" || m.kind === "mock" || (m.kind === "resume" && !m.ref)), ev = m && m.kind === "resume" ? m.ev : pk && pk.ev;
     const pickIn = (g) => (isBank && (ev ? g.e && g.e.id === ev.id : !g.e) ? m.id : null), live = pk && pk.live;
-    const groups = evs.filter((g) => g.bks.length), seen = new Set(groups.flatMap((g) => g.bks.map((b) => itemKey(b))));
-    const rest = examItems(null, grade, { mods: [], bks: Store.banks(grade).filter((b) => !seen.has(itemKey(b))) });
-    const all = groups.filter((g) => !optGrp(g)).concat(rest.bks.length ? [rest] : [], groups.filter(optGrp));
+    const groups = evs.filter((g) => g.bks.length || g.other.length), seen = new Set(groups.flatMap((g) => g.bks.concat(g.other).map((b) => itemKey(b))));
+    const rest = examItems(null, grade, { mods: [], bks: Store.banks(grade).filter((b) => !seen.has(itemKey(b))) }, s);
+    const all = groups.filter((g) => !optGrp(g)).concat(rest.bks.length || rest.other.length ? [rest] : [], groups.filter(optGrp));
     if (!all.length) return noBanksBox("noBanks", grade);
     return all.map((g, i) => {
-      const head = (g.e ? esc(range(g.e)) + " · " : "") + deTxt(g.bks);
-      return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Đề khác", head, g.e && res ? progBox(progressOf(g.e, { grade }, res, true)) : "",
-        `<div class="list">${bankRows(g.bks, canPlay, !g.e, dn, pickIn(g), true, live)}</div>`);
+      const head = [g.e ? esc(range(g.e)) : "", g.bks.length ? deTxt(g.bks) : ""].filter(Boolean).join(" · "), pick = pickIn(g);
+      const more = moreHTML([...new Set(g.other.map(subjOf))], bankRows(g.other, canPlay, !g.e, dn, pick, true, live), g.other.some((b) => b.id === pick));
+      return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Đề khác", head, g.e && res ? progBox(progressOf(g.e, s, res, true)) : "",
+        `<div class="list">${bankRows(g.bks, canPlay, !g.e, dn, pick, true, live)}${more}</div>`);
     }).join("");
   }
 
@@ -1161,7 +1197,7 @@
     }
     let cach = CACH[q.cach] ? q.cach : Cach.get(s.id) || "chu-de";
     if (CACH[q.cach]) Cach.set(s.id, cach);
-    const groupsOf = (c) => practiceGroups(s.grade, canPlay, all, pk, c);
+    const groupsOf = (c) => practiceGroups(s, canPlay, all, pk, c);
     const txt = (c) => (c === "thi" ? "Mỗi đề tính giờ, chấm điểm khi nộp bài như đề thi thật." : "Mỗi chủ đề 10 câu, xem đáp án sau mỗi câu." + (pk && pk.topic ? " Chủ đề màu vàng nên ôn trước." : ""));
     let html = groupsOf(cach);
     const hasKi = (h) => h.includes(`data-grp="${esc(q.ki)}"`);
@@ -1213,7 +1249,7 @@
      lượt của một chủ đề thì topic là chủ đề đó và ev là kì của nó. live: { <mã đề>: { k, n } } mọi lượt dở của con (◐ ở tab Bài ôn). */
   /* kì thi gần nhất (chưa qua) có bài ôn của khối: bài chính của Hôm nay, mục tiêu "Hết bài ôn" của huy hiệu (X39), nhóm mở sẵn ở tab Bài
      ôn. Không tính kì IOE và bài ôn IOE của kì thường (practiceFor; IOE là phần tự chọn, Phiên 9aa, L54). */
-  const practiceEvent = (s) => Store.events(s.grade).filter((e) => e.kind !== "moc" && e.kind !== "ioe" && status(e) !== "past").find((e) => { const p = practiceFor(e, s.grade); return p.mods.length + p.bks.length; }) || null;
+  const practiceEvent = (s) => Store.events(s.grade).filter((e) => e.kind !== "moc" && e.kind !== "ioe" && status(e) !== "past").find((e) => { const p = practiceFor(e, s.grade, s); return p.mods.length + p.bks.length; }) || null;
   /* Gần thi (Phiên UX23b): từ NEAR ngày trước ngày đầu kì đến hết kì, trùng mốc "Sắp thi" của báo cáo tuần (weekTips). */
   const NEAR = 14;
   const isNear = (e) => !!e && (status(e) === "now" || (status(e) === "future" && daysTo(e) <= NEAR));
@@ -1301,7 +1337,7 @@
     return item(list[0], "Bạn đã làm tốt cả kì này, làm lại một bài để nhớ lâu hơn.");
   }
   function todayPick(s, results) {
-    const ev = practiceEvent(s), it = examItems(ev, s.grade), evTxt = evNote(ev), list = Resume.list(s.id);
+    const ev = practiceEvent(s), it = examItems(ev, s.grade, null, s), evTxt = evNote(ev), list = Resume.list(s.id); // chỉ môn của con (UX20)
     const live = Object.fromEntries(list.map(([id, x]) => [id, { k: resumeDone(x), n: x.keys.length }]));
     const r = resumePick(s, list);
     const q = topicQueue(s, results, topicsOf(ev, s.grade, it)), topic = q.length ? topicItem(q[0], evTxt) : null;
@@ -1473,8 +1509,27 @@
   /* Tab Bài ôn: hai cách ôn (Phiên UX23a): ôn theo chủ đề hay làm đề như thi (practiceView); một nút vàng là bài chính của Hôm nay
      (todayPick, X64). ?cach=chu-de|thi: mở sẵn bên đó; ?ki=<mã kì thi>: mở sẵn và cuộn tới nhóm đó. */
   function renderPractice(s, query) {
-    practiceView(s, true, query, `<div><h2>Bài ôn lớp ${s.grade}</h2></div>`);
+    practiceView(s, true, query, `${subjHint(s)}<div><h2>Bài ôn lớp ${s.grade}</h2></div>`);
+    const no = $("#subjHintNo");
+    if (no) no.onclick = () => {
+      SubjHint.hide(s.id); $("#subjHint").remove();
+      const f = $("#pMode [aria-pressed='true']"); if (f) f.focus();
+    };
   }
+  /* Dòng nhắc chọn môn (Phiên UX20, X59; khung V3): đầu tab Bài ôn của con khối 10–12 chưa chọn môn lựa chọn (canPickSubj, optSubj).
+     div.notice#subjHint: "Bạn học 8 môn? …", link a.linkbtn "Chọn môn →" tới #/account?muc=mon (trang Tài khoản cuộn tới #subjBox), nút
+     button.linkbtn.muted#subjHintNo "Thôi" ẩn dòng trên máy này, theo mã học sinh (localStorage ontap_subj_hint_v1: { <mã>: 1 }). */
+  const SubjHint = (() => {
+    const KEY = "ontap_subj_hint_v1";
+    let mem = {};
+    const read = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" ? o : mem; } catch (e) { return mem; } };
+    return {
+      off: (uid) => !!read()[uid],
+      hide(uid) { const o = read(); o[uid] = 1; mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* chỉ giữ trong bộ nhớ */ } }
+    };
+  })();
+  const subjHint = (s) => (canPickSubj(s) && !optSubj(s).length && !SubjHint.off(s.id) ? `<div class="notice" id="subjHint"><p>Bạn học 8 môn? Chọn môn để danh sách gọn hơn.</p>
+      <div class="row"><a class="linkbtn" href="#/account?muc=mon">Chọn môn →</a><button type="button" class="linkbtn muted" id="subjHintNo" aria-label="Thôi, ẩn lời nhắc chọn môn">Thôi</button></div></div>` : "");
   /* Tab Kết quả: ba ô số liệu, theo môn, chủ đề hay sai, 30 bài gần nhất. Chưa có bài nào thì chỉ có trang rỗng (X40) với nút
      "Làm bài đầu tiên" tới bài chính của Hôm nay (khối chưa có đề thì không có nút). */
   function renderResults(s) {
@@ -1530,7 +1585,7 @@
     const nx = nextEvent(s.grade);
     const later = [];
     if (nx) {
-      const it = examItems(nx, s.grade), items = it.mods.concat(it.bks); // thứ tự của Hôm nay, tab Bài ôn (Phiên UX15); không có bài ôn IOE (L54)
+      const it = examItems(nx, s.grade, null, s), items = it.mods.concat(it.bks); // thứ tự của Hôm nay, tab Bài ôn (Phiên UX15); không có bài ôn IOE (L54), môn con không học (UX20)
       const did = (x) => all.some((r) => r.refId === x.id && !isPart(r)), done = items.filter(did); // lượt dừng giữa chừng: chưa làm (UX16)
       const todo = items.filter((x) => !x.pool && !did(x)).map(bankName); // đề ngẫu nhiên không tính là bài chưa làm; tên hiển thị (UX22)
       const tq = topicQueue(s, all, topicsOf(nx, s.grade, it)).filter((z) => !z.st.full).map((z) => z.subject + " · " + z.y.t); // chủ đề chưa ôn (UX23b)
@@ -1700,7 +1755,7 @@
     const nx = nextEvent(c.grade);
     let ev = "";
     if (nx) {
-      const miss = examSubjects(nx, c.grade, examItems(nx, c.grade)).filter((x) => !week.some((r) => r.subject === x)); // môn theo ô "Môn thi" (Phiên UX15)
+      const miss = examSubjects(nx, c.grade, examItems(nx, c.grade, null, c)).filter((x) => !week.some((r) => r.subject === x)); // môn theo ô "Môn thi" (Phiên UX15), chỉ môn của con (UX20)
       const when = status(nx) === "now" ? "đang diễn ra" : "còn " + daysTo(nx) + " ngày";
       const missTxt = miss.length > 3 ? miss.slice(0, 3).join(", ") + ` và ${miss.length - 3} môn khác` : miss.join(", ");
       ev = `<span class="kid-ev">${CAL_ICO}<span>${nb(esc(nx.title) + " " + when + (miss.length ? " · chưa ôn " + esc(missTxt) : ""))}</span></span>`;
@@ -1865,17 +1920,18 @@
     const canPlay = u.role === "student";
     const res = student ? Store.resultsFor(student.id) : null, mine = canPlay && !!student;
     const prog = mine && e.kind !== "moc" ? examProg(e, student, res).txt : "";
+    const st = studySet(student, e), subs = (e.subjects || []).filter((x) => !st || st.has(x)); // con khối 10–12 đã chọn môn: chỉ môn của con (UX20)
     const box = document.createElement("div");
     box.className = "panel"; box.id = "evDetail";
     box.innerHTML = `<div class="row between"><span class="label">${esc(KIND[e.kind] || "")}${e.tentative && e.start ? " · Dự kiến" : ""}</span><button class="linkbtn" id="evClose">Đóng ✕</button></div>
       <h2>${nb(esc(e.title))}</h2>
       <p>${nb(`<b>${esc(range(e))}</b> · Lớp ${esc(gradesTxt(e))}`)}</p>
       ${icsBox(e, g)}
-      ${e.subjects && e.subjects.length ? `<p>Môn: ${esc(e.subjects.join(", "))}</p>` : ""}
+      ${subs.length ? `<p>Môn: ${esc(subs.join(", "))}</p>` : ""}
       ${e.scope ? `<p class="small">Phạm vi: ${esc(e.scope)}</p>` : ""}
       ${e.note ? `<p class="small muted">${esc(e.note)}</p>` : ""}
       ${e.kind === "moc" ? "" : mine ? `${prog ? `<p class="small prog-txt" id="evProg">${prog}</p>` : ""}<a class="linkbtn" id="evPractice" href="#/practice?ki=${encodeURIComponent(e.id)}">Ôn cho kì này →</a>`
-        : `<div class="label">Bài ôn cho kì này</div>${practiceList(examItems(e, g), canPlay, false, res, null)}`}
+        : `<div class="label">Bài ôn cho kì này</div>${practiceList(examItems(e, g, null, student), canPlay, false, res, null)}`}
       ${u.role === "admin" ? `<div class="row"><a class="btn sm" href="#/admin/event/${esc(e.id)}">Sửa kì thi</a></div>` : ""}`;
     const old = $("#evDetail"); if (old) old.remove();
     let anchor = $(`[data-ev="${CSS.escape(id)}"]`);
@@ -1916,7 +1972,7 @@
       ${fixed ? "" : `<div class="tabs" role="group" aria-label="Chọn khối">${[[0, gl.length === 2 ? "Cả hai khối" : "Mọi khối"]].concat(gl.map((g) => [g, gradeName(g)])).map(([g, t]) => `<button data-g="${g}" aria-pressed="${calGrade === g}">${t}</button>`).join("")}</div>`}
       <div class="timeline">
         ${monthsHTML(months, (e) => eventRow(e, { grade: calGrade || null, student, results }))}
-        ${undated.length ? `<div class="month">Chưa có lịch</div>${undated.map((e) => eventRow(e, { grade: calGrade || null })).join("")}` : ""}
+        ${undated.length ? `<div class="month">Chưa có lịch</div>${undated.map((e) => eventRow(e, { grade: calGrade || null, countFor: student })).join("")}` : ""}
         ${fixed && !evs.length ? emptyBox("noEvents", "hai-cau-mu", "Không còn kì thi nào", "Năm học này đã hết các kì thi. Bạn vẫn ôn lại được ở tab Bài ôn.") : ""}
       </div></div>`;
     $$("[data-g]").forEach((b) => (b.onclick = () => { calGrade = +b.dataset.g; renderCalendar(u); }));
@@ -2626,6 +2682,7 @@
         ${role === "student" ? `<label class="field"><span>Khối</span><select id="uGrade">${gradeOptions(editing ? editing.grade : null)}</select></label>
           <label class="field"><span>Lớp (không bắt buộc)</span><input id="uClass" value="${esc(editing ? editing.className || "" : "")}" placeholder="Ví dụ: 4A"></label>` : ""}
         ${cloud && editing && editing.hasPin ? `<div class="field full"><div class="checks"><label><input type="checkbox" id="uNoPin">Bỏ mã PIN (con bấm vào hồ sơ là vào)</label></div></div>` : ""}
+        ${role === "student" && Store.subjectsReady() ? `<div class="field full" id="subjBox" hidden><span>Môn học</span><div class="subj-body"></div></div>` : ""}
         <div class="field full"><span>Hình đại diện</span>${emojiPicker(emo)}</div>
         ${isAdmin && !cloud && role === "student" ? `<div class="field full"><span>Phụ huynh</span>${parents.length ? `<div class="checks">${parents.map((p) => `<label><input type="checkbox" name="par" value="${esc(p.id)}" ${editing && (editing.parentIds || []).includes(p.id) ? "checked" : ""}>${esc(p.name)}</label>`).join("")}</div>` : `<span class="small muted">Chưa có tài khoản phụ huynh.</span>`}</div>` : ""}
         ${isAdmin && role === "parent" ? `<div class="field full"><span>Con</span>${studs.length ? `<div class="checks">${studs.map((s) => `<label><input type="checkbox" name="kid" value="${esc(s.id)}" ${editing && (s.parentIds || []).includes(editing.id) ? "checked" : ""}>${esc(s.name)} (lớp ${s.grade})</label>`).join("")}</div>` : `<span class="small muted">Chưa có tài khoản học sinh.</span>`}</div>` : ""}
@@ -2634,10 +2691,20 @@
       <div id="uDelArea"></div></form></div>`;
     wireGo(); wireEmoji(view, (e) => (emo = e)); wireReveal(view);
     if (fromStart) { const pin = $("#uPin"); pin.scrollIntoView({ block: "center" }); pin.focus({ preventScroll: true }); }
+    // Môn học của con khối 10–12 (Phiên UX20): hiện theo ô Khối, lưu cùng nút Lưu (khối 10, 11 không có môn thi tốt nghiệp)
+    const sb = $("#subjBox"), gNow = () => +$("#uGrade").value;
+    const sst = { opt: cleanOpt(editing && editing.subjects), tn: [] };
+    sst.tn = cleanTn(sst.opt, editing && editing.tnSubjects);
+    if (sb) {
+      const draw = wireSubjPick(sb, gNow, sst, () => {});
+      sb.hidden = !subjGrade(gNow());
+      $("#uGrade").addEventListener("change", () => { sb.hidden = !subjGrade(gNow()); draw(); });
+    }
     $("#uForm").onsubmit = async (ev) => {
       ev.preventDefault();
       const data = { name: $("#uName").value, pin: $("#uPin").value.trim(), avatar: emo, noPin: !!($("#uNoPin") && $("#uNoPin").checked) };
       if (role === "student") { data.grade = +$("#uGrade").value; data.className = $("#uClass").value; }
+      if (sb && !sb.hidden) { data.subjects = sst.opt.slice(); data.tnSubjects = gNow() === 12 ? sst.tn.slice() : []; }
       if (isAdmin && !cloud && role === "student") data.parentIds = $$("input[name=par]:checked").map((x) => x.value);
       try {
         let saved;
@@ -2999,18 +3066,72 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       }
     });
   }
+  /* Thẻ "Môn học" của con khối 10–12 (Phiên UX20, X59; khung V1), chỉ khi canPickSubj (khối 10–12, Store.subjectsReady()): dòng "Môn bắt
+     buộc: …"; nhóm "Môn lựa chọn · tối đa 4" (SUBJ_OPT); lớp 12 thêm nhóm "Môn thi tốt nghiệp tự chọn · 2 môn" (tnOptions: Tiếng Anh, Lịch
+     sử và các môn lựa chọn đã chọn). Mỗi nhóm div.subj-pick (role group, aria-labelledby tên nhóm, data-pick "opt" hay "tn"), mỗi môn một
+     button[aria-pressed] (data-subj; đã chọn có "✓ " aria-hidden). Đủ số môn thì nút chưa chọn tắt và có dòng "Đã chọn đủ 4 môn. Bỏ một môn
+     để chọn môn khác."; bỏ một môn lựa chọn thì môn đó ra khỏi môn thi. Hai chỗ: trang Tài khoản của con (subjCard: section.panel#subjBox,
+     chạm là lưu, toast "Đã lưu môn học"), form hồ sơ của bố mẹ (renderUserForm: div.field.full#subjBox, lưu cùng nút Lưu, ẩn khi ô Khối
+     không phải 10–12). */
+  function subjPickHTML(grade, opt, tn) {
+    const grp = (k, id, title, list, on, max) => {
+      const full = on.length >= max;
+      return `<div class="label" id="${id}">${title}</div>
+        <div class="subj-pick" role="group" aria-labelledby="${id}" data-pick="${k}">${list.map((x) => { const p = on.includes(x);
+          return `<button type="button" data-subj="${esc(x)}" aria-pressed="${p}"${!p && full ? " disabled" : ""}>${p ? `<span aria-hidden="true">✓ </span>` : ""}${esc(x)}</button>`; }).join("")}</div>
+        ${full ? `<p class="small muted">Đã chọn đủ ${max} môn. Bỏ một môn để chọn môn khác.</p>` : ""}`;
+    };
+    return `<p class="small">Môn bắt buộc: ${esc(SUBJ_MUST.join(", "))}.</p>${grp("opt", "subjOptL", `Môn lựa chọn · tối đa ${SUBJ_MAX}`, SUBJ_OPT, opt, SUBJ_MAX)}`
+      + (+grade === 12 ? grp("tn", "subjTnL", `Môn thi tốt nghiệp tự chọn · ${TN_MAX} môn`, tnOptions(opt), tn, TN_MAX) : "");
+  }
+  /* Vẽ phần chọn môn trong box (.subj-body); chạm một môn thì đổi st ({ opt, tn }), vẽ lại (focus về nút vừa chạm) rồi gọi onPick(st).
+     grade: hàm trả khối đang chọn. Trả về hàm vẽ lại. */
+  function wireSubjPick(box, grade, st, onPick) {
+    const body = $(".subj-body", box);
+    const draw = (focus) => {
+      body.innerHTML = subjPickHTML(grade(), st.opt, st.tn);
+      $$("[data-subj]", body).forEach((b) => (b.onclick = () => {
+        const k = b.closest("[data-pick]").dataset.pick, x = b.dataset.subj, on = st[k].includes(x);
+        if (k === "opt") { st.opt = SUBJ_OPT.filter((y) => (y === x ? !on : st.opt.includes(y))); st.tn = cleanTn(st.opt, st.tn); }
+        else st.tn = tnOptions(st.opt).filter((y) => (y === x ? !on : st.tn.includes(y)));
+        draw([k, x]); onPick(st);
+      }));
+      const f = focus && $(`[data-pick="${focus[0]}"] [data-subj="${CSS.escape(focus[1])}"]`, body);
+      if (f) f.focus();
+    };
+    draw();
+    return draw;
+  }
+  const subjCard = (u) => (canPickSubj(u) ? `<section class="panel" id="subjBox"><h3>Môn học</h3><div class="subj-body"></div><div id="subjErr"></div></section>` : "");
+  // Trang Tài khoản: chạm là lưu (như hình đại diện); các lần lưu nối nhau theo thứ tự chạm, lỗi thì báo và vẽ lại theo môn đang lưu.
+  function wireSubjCard(u, query) {
+    const box = $("#subjBox");
+    if (!box) return;
+    const st = { opt: optSubj(u), tn: tnSubj(u) };
+    let chain = Promise.resolve();
+    const draw = wireSubjPick(box, () => u.grade, st, (cur) => {
+      const want = { subjects: cur.opt.slice(), tnSubjects: cur.tn.slice() };
+      chain = chain.then(() => Store.updateUser(u.id, want)).then(() => { toast("Đã lưu môn học"); if ($("#subjErr")) $("#subjErr").innerHTML = ""; }, (er) => {
+        if (!$("#subjErr")) return;
+        $("#subjErr").innerHTML = `<div class="fb bad">${esc(er.message)}</div>`;
+        const nu = Store.user(u.id) || u; st.opt = optSubj(nu); st.tn = tnSubj(nu); draw();
+      });
+    });
+    if (query && query.muc === "mon") box.scrollIntoView({ block: "start" });
+  }
   const acHead = (u, sub) => `<div class="row"><span class="av lg" id="acAv" aria-hidden="true">${avIn(u.avatar)}</span><div><h2>${esc(u.name)}</h2><span class="muted">${sub}</span></div></div>`;
-  /* Bản lưu trên máy, mọi vai trò: hình đại diện (chạm là đổi) và form đổi mã PIN riêng, nút "Đổi mã PIN". */
-  function renderAccount(u) {
-    if (Store.cloud) return renderCloudAccount(u);
+  /* Bản lưu trên máy, mọi vai trò: hình đại diện (chạm là đổi), môn học của con khối 10–12 (subjCard, UX20) và form đổi mã PIN riêng, nút
+     "Đổi mã PIN". */
+  function renderAccount(u, query) {
+    if (Store.cloud) return renderCloudAccount(u, query);
     view.innerHTML = `<div class="stack"><div class="row between">${back("#/home", "Trang chính")}<button class="btn ghost sm" id="logout">Đăng xuất</button></div>
       ${acHead(u, esc(gradeTxt(u)))}
-      ${avatarCard(u)}
+      ${avatarCard(u)}${subjCard(u)}
       <form class="panel" id="aForm" autocomplete="off"><h3>Đổi mã PIN</h3>
         <div class="form"><label class="field"><span>Mã PIN hiện tại</span><input id="aOld" type="password" inputmode="numeric" maxlength="6"></label>
         <label class="field"><span>Mã PIN mới (4–6 số)</span><input id="aNew" type="password" inputmode="numeric" maxlength="6"></label></div>
         <div id="aErr"></div><div class="row"><button class="btn sm" type="submit">Đổi mã PIN</button></div></form></div>`;
-    wireGo(); wireReveal(view); wireAvatarCard(u);
+    wireGo(); wireReveal(view); wireAvatarCard(u); wireSubjCard(u, query);
     $("#aForm").onsubmit = async (ev) => {
       ev.preventDefault();
       const nw = $("#aNew").value.trim(), old = $("#aOld").value.trim();
@@ -3039,16 +3160,16 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       <p class="small muted">Mã chỉ lưu trên máy này, không gửi đi đâu; máy khác muốn dùng thì đặt riêng. Đăng xuất thì mã bị xóa.</p></form>`;
   }
   /* Bản đám mây. Phụ huynh: tên đăng nhập, đổi mật khẩu, mã mở nhanh (UX3), chọn hồ sơ khác, đăng xuất khỏi máy này (hỏi mật khẩu
-     trước, openSignOut). Hồ sơ con: hình đại diện (chạm là đổi, X4), chọn hồ sơ khác (PIN do bố mẹ đặt trong khu phụ huynh; con không
-     đăng xuất được tài khoản). */
-  function renderCloudAccount(u) {
+     trước, openSignOut). Hồ sơ con: hình đại diện (chạm là đổi, X4), môn học của con khối 10–12 (subjCard, UX20), chọn hồ sơ khác (PIN do
+     bố mẹ đặt trong khu phụ huynh; con không đăng xuất được tài khoản). */
+  function renderCloudAccount(u, query) {
     const adult = u.role !== "student";
     // "Chọn hồ sơ khác" ở hàng trên cùng, ngang link quay lại (chủ app 26/11/2026): để dưới thẻ hình đại diện thì trông như nút lưu của thẻ đó
     view.innerHTML = `<div class="stack"><div class="row between">${back(adult ? "#/admin/settings" : "#/home", adult ? "Cài đặt" : "Trang chính")}<button class="btn ghost sm" id="switchWho">Chọn hồ sơ khác</button></div>
       ${acHead(u, adult ? "Tên đăng nhập: " + esc(Store.username()) : esc(gradeTxt(u)))}
       ${adult ? `<form class="panel" id="pwForm" autocomplete="on"><h3>Đổi mật khẩu</h3><div class="form">${pwFields(true)}</div>
           <div class="row"><button class="btn sm" type="submit">Đổi mật khẩu</button></div></form>${quickBox()}`
-        : avatarCard(u)}
+        : avatarCard(u) + subjCard(u)}
       ${adult ? `<div class="row"><button class="btn ghost" id="signOut">Đăng xuất khỏi máy này</button></div>` : ""}
       ${adult ? `<div id="outArea"></div><p class="small muted">Con dùng máy này hằng ngày thì chỉ cần “Chọn hồ sơ khác”. Đăng xuất thì lần sau phải nhập lại tên đăng nhập và mật khẩu.</p>` : ""}</div>`;
     wireGo(); wireReveal(view);
@@ -3069,7 +3190,7 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       }
       return;
     }
-    wireAvatarCard(u);
+    wireAvatarCard(u); wireSubjCard(u, query);
   }
   /* Hộp hỏi mật khẩu trước khi đăng xuất khỏi máy này (Phiên UX3b, X17, màn E4): mở ngay dưới nút #signOut (trong #outArea), kiểu
      .confirm, không phải hộp nổi. Lúc nào cũng hỏi, kể cả khi vừa nhập mật khẩu; mã mở nhanh không dùng được (ai biết mã, ví dụ con,
@@ -3157,7 +3278,7 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       case "play": return renderPlay(u, a);
       case "quiz": return renderQuiz(u, a, query.cach); // ?cach=on-luyen|thi: bắt đầu ngay (thẻ Hôm nay, UX22); ?cach=tiep: làm tiếp lượt dở (UX16)
       case "chu-de": return renderTopic(u, a, b, parts.slice(3).join("/"), query.cach); // đề "Ôn chủ đề" (UX14, X48): #/chu-de/<khối>/<mã môn>/<chủ đề>; ?cach=on-luyen: bắt đầu ngay (UX23a); ?cach=tiep: làm tiếp (UX16)
-      case "account": return renderAccount(u);
+      case "account": return renderAccount(u, query); // ?muc=mon: cuộn tới thẻ Môn học (link "Chọn môn →" của #subjHint, Phiên UX20)
       case "vao": location.replace("#/home"); return; // đã đăng nhập mà còn ở bước nhập PIN (UX4): về trang chính
       case "child":
       case "report": {

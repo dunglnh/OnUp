@@ -395,7 +395,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 
 **Đang làm (từ 18/10/2026):**
 1. **Supabase:**
-   - Chạy một lần, nếu chưa chạy (SQL Editor → dán → Run; xem `docs/HUONG-DAN-SUPABASE.md`): `supabase/cap-nhat-k2.sql`, `supabase/cap-nhat-r1.sql` (sau Phiên R1), `supabase/cap-nhat-lich.sql` (sau PR #113).
+   - Chạy một lần, nếu chưa chạy (SQL Editor → dán → Run; xem `docs/HUONG-DAN-SUPABASE.md`): `supabase/cap-nhat-k2.sql`, `supabase/cap-nhat-r1.sql` (sau Phiên R1), `supabase/cap-nhat-lich.sql` (sau PR #113), `supabase/cap-nhat-ux20.sql` (ngay sau khi Merge Pull Request của Phiên UX20; chưa chạy thì app vẫn chạy, chỉ chưa chọn được môn học cho con lớp 10–12).
    - Giữ gói Free đến khi bắt đầu thu tiền. Gói này không có sao lưu và dự án tự tạm dừng khi cả tuần không ai dùng, nên:
      - mỗi tuần vào Table Editor xuất CSV các bảng `families`, `profiles`, `results`, `exam_events`, `question_banks`, cất vào Google Drive;
      - dịp nghỉ dài (Tết, hè) vẫn mở app ít nhất mỗi tuần một lần; bị tạm dừng thì vào Supabase bấm Restore.
@@ -577,7 +577,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 **Phiên G0 · Chuẩn bị dùng thử: Điều khoản, Quyền riêng tư, dòng dùng thử** (tháng 2/2027, trước B1; xong trước khi mở dùng thử)
 > Đọc CLAUDE.md, mục 9 của docs/THIET-KE-TAI-KHOAN.md và mục 5 của docs/KE-HOACH-NOI-DUNG.md. Dùng thử miễn phí đến: 30/6/2027 (PO chọn ngày 26/11/2026, sau kì thi tốt nghiệp THPT; chủ app muốn ngày khác thì sửa trước khi dán). Không đổi gói, bảng plans, Store.can.
 > - **Trang tĩnh** dieu-khoan.html và quyen-rieng-tu.html: nội dung khung theo Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 1/1/2026), để chủ app sửa lời trước khi Merge:
->   - app chỉ thu những gì ở mục “Bảo mật và quyền riêng tư” của docs/HUONG-DAN-SUPABASE.md: tên đăng nhập, tên hiển thị của gia đình; tên, hình, khối, lớp của hồ sơ con do phụ huynh tạo; kết quả làm bài; câu bị báo sai; ghi chú của chủ app về tài khoản (ví dụ cách liên lạc); không có email, số điện thoại, ngày sinh, ảnh của trẻ;
+>   - app chỉ thu những gì ở mục “Bảo mật và quyền riêng tư” của docs/HUONG-DAN-SUPABASE.md: tên đăng nhập, tên hiển thị của gia đình; tên, hình, khối, lớp của hồ sơ con do phụ huynh tạo (con lớp 10–12 thêm môn học lựa chọn, môn thi tốt nghiệp tự chọn: Phiên UX20); kết quả làm bài; câu bị báo sai; ghi chú của chủ app về tài khoản (ví dụ cách liên lạc); không có email, số điện thoại, ngày sinh, ảnh của trẻ;
 >   - dùng để con ôn và để bố mẹ theo dõi; lưu trên Supabase (Singapore); chủ app không xem bài làm của các con;
 >   - phụ huynh xóa hồ sơ con trong Khu phụ huynh, nhờ chủ app xóa cả tài khoản; liên hệ theo contactText, contactUrl của js/config.js;
 >   - dùng thử miễn phí đến ngày ở trên, sau đó có gói trả phí (không ghi giá).

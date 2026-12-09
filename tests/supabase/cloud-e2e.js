@@ -964,6 +964,70 @@ async function run(browser, scheme) {
   be.T.exam_events = be.T.exam_events.filter((x) => x.family_id !== oldFam.id); be.T.families = be.T.families.filter((f) => f.id !== oldFam.id); be.users.delete(oldUser.id);
   for (const [t, uid] of be.tokens) if (uid === oldUser.id) be.tokens.delete(t);
 
+  /* ---- con lớp 12: môn học (Phiên UX20, X59). Tài khoản tạo thẳng trong máy chủ giả như tài khoản cũ ở trên, xóa khi xong.
+     Máy chủ chưa chạy supabase/cap-nhat-ux20.sql (be.noSubjects): form thêm hồ sơ con không có thẻ Môn học (cả khi chọn lớp 12), thêm hồ sơ Linh
+     lớp 12 vẫn được; trang Tài khoản của Linh không có #subjBox, tab Bài ôn không có #subjHint; không báo lỗi. Máy chủ có cột (tải lại trang):
+     tab Bài ôn có #subjHint; Linh chạm 4 môn lựa chọn và 2 môn thi ở trang Tài khoản: mỗi lần toast "Đã lưu môn học", subjects, tn_subjects lên
+     máy chủ; tab Bài ôn hết lời nhắc, nhóm cuối kì I có "Môn khác · 3 môn"; form hồ sơ của Phụ huynh có #subjBox với môn đã chọn, đổi Tin học
+     thành Địa lí rồi Lưu thì máy chủ đổi theo; hồ sơ lớp 12 thứ hai (Khoa) chọn môn ngay trong form thêm hồ sơ: lên máy chủ khi tạo. ---- */
+  c.ux20 = {};
+  const subjUser = be.addUser("nha.linh@" + LOGIN_DOMAIN, "mat-khau-linh-2026");
+  const subjFam = { id: nodeCrypto.randomUUID(), auth_user_id: subjUser.id, username: "nha.linh", display_name: "Nhà Linh", school_year: "2026–2027", seed_banks_seen: SEED_BANK_IDS.slice(), seed_events_seen: [],
+    plan: "free", plan_until: null, must_change_password: false, status: "active", created_at: new Date(Date.now() + be.clock).toISOString(), last_seen_at: null };
+  be.T.families.push(subjFam);
+  const subjRow = (n) => be.T.profiles.find((x) => x.family_id === subjFam.id && x.name === n) || null, subjOf = (n) => { const r = subjRow(n); return r ? [r.subjects, r.tn_subjects].map((a) => (a || []).join()).join(" / ") : ""; };
+  const subjDev = await device(), qs = await subjDev.newPage();
+  const fpick = () => qs.evaluate(() => { const b = document.querySelector("#subjBox"); if (!b) return "không có"; if (b.hidden) return "ẩn";
+    return [...b.querySelectorAll(".subj-pick")].map((g) => g.dataset.pick + ":" + [...g.querySelectorAll("button")].filter((x) => x.getAttribute("aria-pressed") === "true").map((x) => x.dataset.subj).join(",")).join(" "); });
+  be.noSubjects = true;
+  await qs.goto(BASE + "/"); await qs.waitForSelector("#loginForm");
+  await qs.fill("#lUser", "nha.linh"); await qs.fill("#lPass", "mat-khau-linh-2026"); await qs.click("#lGo"); await qs.waitForSelector("#kids"); await wait(qs, 300);
+  await qs.goto(BASE + "/#/admin/user/new?role=student"); await qs.waitForSelector("#uForm");
+  await qs.fill("#uName", "Linh"); await qs.selectOption("#uGrade", "12"); await qs.fill("#uClass", "12A1"); await wait(qs, 100);
+  c.ux20.old = { form: await fpick(), ready: await qs.evaluate(() => Store.subjectsReady()) };
+  await qs.click("#uForm [type=submit]"); await qs.waitForSelector("#kids a.kid");
+  c.ux20.old.row = await until(qs, () => !!subjRow("Linh"));
+  await qs.click("#letStudy"); await qs.waitForSelector(WHO); await tile(qs, "Linh"); await qs.waitForSelector("text=Chào Linh");
+  await qs.goto(BASE + "/#/practice"); await qs.waitForSelector("#allPractice"); c.ux20.old.hint = !!(await qs.$("#subjHint"));
+  await qs.goto(BASE + "/#/account"); await qs.waitForSelector("#avBox"); c.ux20.old.box = !!(await qs.$("#subjBox"));
+  c.ux20.old.toast = await text(qs, "#toast");
+  be.noSubjects = false;
+  await qs.goto(BASE + "/#/practice"); await qs.reload(); await qs.waitForSelector("#allPractice"); await wait(qs, 300);
+  c.ux20.ready = await qs.evaluate(() => Store.subjectsReady()); c.ux20.hint = !!(await qs.$("#subjHint"));
+  await qs.goto(BASE + "/#/account?muc=mon"); await qs.waitForSelector("#subjBox"); await wait(qs, 300);
+  c.ux20.toasts = [];
+  for (const [k, x] of [["opt", "Vật lí"], ["opt", "Hóa học"], ["opt", "Sinh học"], ["opt", "Tin học"], ["tn", "Vật lí"], ["tn", "Hóa học"]]) {
+    await qs.evaluate(() => { const t = document.querySelector("#toast"); if (t) { t.hidden = true; t.textContent = ""; } });
+    await qs.click(`#subjBox [data-pick="${k}"] button[data-subj="${x}"]`);
+    c.ux20.toasts.push(await qs.waitForFunction(() => { const t = document.querySelector("#toast"); return !!t && !t.hidden && t.textContent === "Đã lưu môn học"; }, null, { timeout: 4000 }).then(() => true, () => false));
+  }
+  c.ux20.server = await until(qs, () => subjOf("Linh") === "Vật lí,Hóa học,Sinh học,Tin học / Vật lí,Hóa học");
+  await shot(qs, "c15c-mon-hoc");
+  await qs.goto(BASE + "/#/practice?cach=chu-de"); await qs.waitForSelector("#allPractice"); await wait(qs, 200);
+  c.ux20.after = await qs.evaluate(() => { const m = document.querySelector('#allPractice details.grp[data-grp="ck1-l12"] details.tsub.more');
+    return { hint: !!document.querySelector("#subjHint"), more: m ? m.querySelector("summary b").textContent.replace(/\s+/g, " ").trim() : "" }; });
+  // Phụ huynh (vừa đăng nhập: không hỏi lại mật khẩu) sửa môn trong form hồ sơ, rồi thêm hồ sơ lớp 12 thứ hai có chọn môn
+  await qs.goto(BASE + "/#/account"); await qs.waitForSelector("#switchWho");
+  await qs.click("#switchWho"); await qs.waitForSelector(WHO); await tile(qs, "Phụ huynh");
+  await qs.waitForSelector("#kids, #pwBox:not([hidden])");
+  if (await qs.$("#pwBox:not([hidden])")) { await qs.fill("#pwIn", "mat-khau-linh-2026"); await qs.click("#pwGo"); await qs.waitForSelector("#kids"); }
+  await qs.goto(BASE + "/#/admin/user/" + subjRow("Linh").id); await qs.waitForSelector("#uForm"); await wait(qs, 100);
+  c.ux20.form0 = await fpick();
+  await qs.click('#subjBox [data-pick="opt"] button[data-subj="Tin học"]'); await qs.click('#subjBox [data-pick="opt"] button[data-subj="Địa lí"]');
+  await shot(qs, "c15d-ho-so-lop-12");
+  await qs.click("#uForm [type=submit]"); await qs.waitForSelector("#kids, #kidsBox");
+  c.ux20.formServer = await until(qs, () => subjOf("Linh") === "Vật lí,Hóa học,Sinh học,Địa lí / Vật lí,Hóa học");
+  await qs.goto(BASE + "/#/admin/user/new?role=student"); await qs.waitForSelector("#uForm");
+  await qs.fill("#uName", "Khoa"); await qs.selectOption("#uGrade", "12"); await wait(qs, 100);
+  for (const x of ["Địa lí", "GDKT&PL"]) await qs.click(`#subjBox [data-pick="opt"] button[data-subj="${x}"]`);
+  await qs.click('#subjBox [data-pick="tn"] button[data-subj="Lịch sử"]');
+  await qs.click("#uForm [type=submit]"); await qs.waitForFunction(() => document.querySelectorAll("#kids a.kid").length === 2);
+  c.ux20.created = await until(qs, () => subjOf("Khoa") === "Địa lí,GDKT&PL / Lịch sử");
+  await subjDev.close();
+  be.T.profiles = be.T.profiles.filter((x) => x.family_id !== subjFam.id); be.T.exam_events = be.T.exam_events.filter((x) => x.family_id !== subjFam.id);
+  be.T.families = be.T.families.filter((f) => f.id !== subjFam.id); be.users.delete(subjUser.id);
+  for (const [t, uid] of be.tokens) if (uid === subjUser.id) be.tokens.delete(t);
+
   /* ---- service worker: đã cài và điều khiển trang; gọi Supabase, Cloudflare, CDN rồi tải lại trang ---- */
   await swControl(q, "#loginForm");
   await q.evaluate(() => Promise.all(["https://fake.supabase.co/rest/v1/families?select=*", "https://challenges.cloudflare.com/turnstile/v0/api.js",
@@ -1303,6 +1367,10 @@ async function run(browser, scheme) {
       && c.lich.after.tet === "4,1,2,3,5,7,8,9,10,11,12" && c.lich.after.kg === "4,6,1,2,3,5,7,8,9,10,11,12" && c.lich.after.hk1 === "2027-01-18" && c.lich.after.vao10 && c.lich.after.l12
       && c.lich.after.inApp === SEED_EVENTS.length - 1 && c.lich.again.n === SEED_EVENTS.length - 1 && c.lich.again.seen === c.lich.keysN && c.lich.removed.n === SEED_EVENTS.length - 2 && !c.lich.removed.vao10
       && c.lich.cal.tabs === "Các con,Lịch thi*,Cài đặt / " + [ALL_TAB + "*"].concat(ON.map((g) => "Lớp " + g)).join() && c.lich.cal.n === c.lich.cal.shown && c.lich.cal.all > c.lich.cal.shown && !c.lich.cal.hidden,
+    "UX20: con lớp 12 chọn môn ở trang Tài khoản (chạm là lưu lên máy chủ), Phụ huynh sửa, chọn môn ở form hồ sơ (sửa, thêm); máy chủ chưa chạy cap-nhat-ux20.sql thì không có thẻ Môn học, lời nhắc chọn môn, không báo lỗi":
+      !!c.ux20.old && c.ux20.old.form === "không có" && !c.ux20.old.ready && c.ux20.old.row && !c.ux20.old.hint && !c.ux20.old.box && !/lỗi|chưa nhận|không lưu/i.test(c.ux20.old.toast)
+      && c.ux20.ready && c.ux20.hint && c.ux20.toasts.length === 6 && c.ux20.toasts.every(Boolean) && c.ux20.server && !c.ux20.after.hint && c.ux20.after.more === "Môn khác · 3 môn"
+      && c.ux20.form0 === "opt:Vật lí,Hóa học,Sinh học,Tin học tn:Vật lí,Hóa học" && c.ux20.formServer && c.ux20.created,
     "U1: nút xem mật khẩu, mã PIN, mã mở nhanh (lPass, pwNew, pwNew2, pwIn, uPin, pwOld, qcNew, pinIn, outPw, adPass): hiện, ẩn, giữ giá trị và focus; gửi form, xóa hết ô thì ẩn lại": rv.length === 0,
     "hình hải cẩu (22/10/2026): chọn là lưu lên máy chủ (hai-cau-con); đầu trang, thanh trên, ô hồ sơ ở “Ai đang học?” vẽ hình; bộ chọn có 6 hải cẩu có tên đọc":
       !!c.art && c.art.head && c.art.top && c.art.seals === 6 && c.art.server && c.art.tile,

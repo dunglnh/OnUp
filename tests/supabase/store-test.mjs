@@ -175,6 +175,23 @@ let bin, na;
   await S.updateUser(bin.id, { pin: "1357" });
   await throwsMsg(() => S.updateUser(bin.id, { grade: 7 }), /Chọn khối/, "đổi sang khối chưa có nội dung bị từ chối");
   await throwsMsg(() => S.updateUser(S.users("admin")[0].id, { name: "Mẹ" }), /người cấp tài khoản/, "không sửa Phụ huynh ở đây");
+  // môn học của con khối 10–12 (Phiên UX20): cột profiles.subjects, profiles.tn_subjects
+  const row = (id) => be.T.profiles.find((p) => p.id === id);
+  ok(S.subjectsReady() && Array.isArray(bin.subjects) && !bin.subjects.length && Array.isArray(bin.tnSubjects) && !bin.tnSubjects.length && row(bin.id).subjects.length === 0,
+    "máy chủ có cột môn học: subjectsReady(); hồ sơ chưa chọn môn có subjects, tnSubjects trống");
+  const linh = await S.createUser({ role: "student", name: "Linh", grade: 12, subjects: [" Vật lí ", "Hóa học", "Vật lí", "", 3], tnSubjects: ["Hóa học"] });
+  ok(row(linh.id).subjects.join() === "Vật lí,Hóa học" && row(linh.id).tn_subjects.join() === "Hóa học" && linh.subjects.join() === "Vật lí,Hóa học" && linh.tnSubjects.join() === "Hóa học",
+    "tạo hồ sơ kèm môn học: lưu lên máy chủ (bỏ khoảng trắng, tên trùng, mục trống, mục không phải chữ)");
+  await S.updateUser(linh.id, { subjects: ["Vật lí", "Hóa học", "Sinh học", "Tin học"], tnSubjects: ["Vật lí", "Hóa học"] });
+  ok(row(linh.id).subjects.length === 4 && row(linh.id).tn_subjects.join() === "Vật lí,Hóa học" && S.user(linh.id).subjects.length === 4 && S.user(linh.id).tnSubjects.join() === "Vật lí,Hóa học",
+    "sửa môn học: máy chủ và bộ nhớ đệm cùng đổi");
+  await S.refresh();
+  ok(S.user(linh.id).subjects.join() === "Vật lí,Hóa học,Sinh học,Tin học" && S.user(linh.id).tnSubjects.join() === "Vật lí,Hóa học" && S.user(bin.id).subjects.length === 0,
+    "tải lại từ máy chủ: còn đủ môn đã chọn");
+  await S.updateUser(linh.id, { name: "Linh Linh" });
+  ok(row(linh.id).subjects.length === 4, "sửa hồ sơ không kèm môn học: giữ môn đã chọn");
+  S.removeUser(linh.id); await S.flush();
+  ok(profilesOf("nha.bin").length === 4 && S.can("addChild"), "xóa hồ sơ thử: còn 4 hồ sơ");
 }
 
 /* ---------- 6. ghi nhớ trên máy, nhiều tab, kết quả qua hộp gửi ---------- */
@@ -436,6 +453,17 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
     const d2 = Lb.Store.load();
     ok(d2.events.length === SEED.length - 1 && Lb.Store.events(9).length === 9 && Lb.Store.events(4).length === 11,
       "LocalStore.load lần hai không chép thêm; events(9) có 9 kì (4 kì định kì, thi vào 10, 4 mốc năm học), events(4) có 11 kì (12 kì cũ trừ ioe-qg đã xóa)");
+    // môn học của con (Phiên UX20): dữ liệu cũ chưa có subjects, tnSubjects đọc vào là []
+    const Lc = browser({ realConfig: true, blank: true });
+    Lc.localStorage.setItem("ontap_db_v1", JSON.stringify({ v: 1, settings: {}, events: oldEvents(), banks: [], results: [], seedBanksSeen: bankIds(), users: [
+      { id: "a1", role: "admin", name: "Bố", salt: "s", pinHash: "h", pinLen: 4 }, { id: "s1", role: "student", name: "Linh", grade: 12, salt: "s", pinHash: "h", pinLen: 4, parentIds: [] },
+      { id: "s2", role: "student", name: "Nam", grade: 12, salt: "s", pinHash: "h", pinLen: 4, parentIds: [], subjects: ["Vật lí", " Vật lí", 7], tnSubjects: "Vật lí" }] }));
+    const dc = Lc.Store.load(), u1 = Lc.Store.user("s1"), u2 = Lc.Store.user("s2");
+    ok(dc && u1.subjects.length === 0 && u1.tnSubjects.length === 0 && u2.subjects.join() === "Vật lí" && u2.tnSubjects.length === 0 && !("subjects" in Lc.Store.user("a1")) && Lc.Store.subjectsReady(),
+      "LocalStore: học sinh chưa có môn học đọc vào là [] (sửa dạng sai); người lớn không có trường này; subjectsReady()");
+    await Lc.Store.updateUser("s1", { subjects: ["Vật lí", "Hóa học"], tnSubjects: ["Hóa học"] });
+    const sv = JSON.parse(Lc.localStorage.getItem("ontap_db_v1")).users.find((u) => u.id === "s1");
+    ok(sv.subjects.join() === "Vật lí,Hóa học" && sv.tnSubjects.join() === "Hóa học", "LocalStore: lưu môn học của con");
   }
   // bản đám mây: tài khoản cũ (tạo thẳng trong máy chủ giả, đã đổi mật khẩu tạm) có lịch cũ, chưa xét kì thi nào
   const mkOld = (username) => {
@@ -477,6 +505,33 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
   ok(rowsOf(f1).length === SEED.length && f1.seed_events_seen.length === keysN && !!row("ioe-qg") && row("gk1-l4").tentative === true, "Khôi phục lịch mặc định: cả lịch mới, đã xét đủ (bản sửa bị thay)");
   ok(M.errors.length === 0 && N.errors.length === 0, "Lịch các khối mới: không lỗi ở hai máy");
   await M.Store.signOut(); await N.Store.signOut();
+}
+
+/* ---------- 7d. môn học của con: máy chủ chưa chạy supabase/cap-nhat-ux20.sql (Phiên UX20) ---------- */
+{
+  const S = A.Store, nErr = A.errors.length, row = (id) => be.T.profiles.find((p) => p.id === id);
+  be.noSubjects = true;
+  await S.refresh(); await S.flush();
+  ok(!S.subjectsReady() && S.users("student").every((u) => Array.isArray(u.subjects) && !u.subjects.length && Array.isArray(u.tnSubjects) && !u.tnSubjects.length),
+    "máy chủ chưa có cột môn học: subjectsReady() = false, hồ sơ con có hai mảng trống");
+  const cls = S.user(bin.id).className;
+  await S.updateUser(bin.id, { className: "4C", subjects: ["Vật lí"], tnSubjects: ["Vật lí"] });
+  ok(row(bin.id).class_name === "4C" && !row(bin.id).subjects.length && !S.user(bin.id).subjects.length && A.errors.length === nErr,
+    "chưa có cột: sửa hồ sơ bỏ qua môn học, vẫn lưu phần còn lại, không lỗi");
+  await S.updateUser(bin.id, { className: cls });
+  const tam = await S.createUser({ role: "student", name: "Tạm", grade: 12, subjects: ["Vật lí"], tnSubjects: ["Vật lí"] });
+  ok(!!row(tam.id) && !row(tam.id).subjects.length && !tam.subjects.length && A.errors.length === nErr, "chưa có cột: tạo hồ sơ kèm môn học vẫn được (không gửi môn)");
+  S.removeUser(tam.id); await S.flush();
+  // tài khoản chưa có hồ sơ con: không có dòng để xem cột, app hỏi thử cột subjects
+  const accR = await admin({ action: "create_account", username: "nha.rong", display_name: "Nhà Rỗng" });
+  const R = browser();
+  await R.Store.init(); await R.Store.signIn("nha.rong", accR.password); await R.Store.changePassword("nha-rong-2026-ok"); await R.Store.flush();
+  ok(R.Store.authState() === "ready" && !R.Store.subjectsReady() && R.errors.length === 0, "tài khoản chưa có hồ sơ con, máy chủ chưa có cột: hỏi thử cột, subjectsReady() = false, không lỗi");
+  be.noSubjects = false; // chủ app đã chạy file cập nhật
+  await R.Store.refresh(); await S.refresh(); await S.flush();
+  ok(R.Store.subjectsReady() && S.subjectsReady() && S.users("student").every((u) => !u.subjects.length) && A.errors.length === nErr && R.errors.length === 0,
+    "chủ app chạy cap-nhat-ux20.sql: chọn được môn (có hồ sơ con và chưa có hồ sơ con), hồ sơ cũ chưa chọn môn");
+  await R.Store.signOut();
 }
 
 /* ---------- 8. chuyển dữ liệu từ bản lưu trên máy ---------- */

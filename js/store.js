@@ -46,9 +46,13 @@
   }
   /* Giá trị mặc định cho trường thêm sau khi đã có dữ liệu trên máy.
      pinLen: độ dài PIN (4–6) để bàn phím tự vào khi gõ đủ số. Tài khoản cũ chưa có thì 0 = chưa biết; checkPin đúng sẽ ghi lại.
-     settings.lastBackupAt: lần tải file sao lưu gần nhất, để nhắc sao lưu. Dữ liệu cũ chưa có thì null = chưa sao lưu lần nào. */
+     settings.lastBackupAt: lần tải file sao lưu gần nhất, để nhắc sao lưu. Dữ liệu cũ chưa có thì null = chưa sao lưu lần nào.
+     subjects, tnSubjects của học sinh (Phiên UX20): môn lựa chọn, môn thi tốt nghiệp tự chọn của con khối 10–12. Dữ liệu cũ: []. */
   function fillDefaults() {
-    db.users.forEach((u) => { if (!(u.pinLen >= 4 && u.pinLen <= 6)) u.pinLen = 0; });
+    db.users.forEach((u) => {
+      if (!(u.pinLen >= 4 && u.pinLen <= 6)) u.pinLen = 0;
+      if (u.role === "student") { u.subjects = subjList(u.subjects); u.tnSubjects = subjList(u.tnSubjects); }
+    });
     if (!db.settings || typeof db.settings !== "object") db.settings = {};
     if (typeof db.settings.lastBackupAt !== "string") db.settings.lastBackupAt = null;
     if (!Array.isArray(db.reports)) db.reports = []; // câu bị báo sai (Phiên R1): dữ liệu cũ chưa có
@@ -177,6 +181,12 @@
     return "Chọn khối lớp " + (a.length > 1 ? a.slice(0, -1).join(", ") + " hoặc " + a[a.length - 1] : a.join("")) + ".";
   }
 
+  /* Môn học của con (subjects, tnSubjects; Phiên UX20): mảng tên môn, không trùng, tối đa 10 môn, mỗi tên tối đa 40 kí tự
+     (như ràng buộc profiles_subjects_check của bản đám mây). Kho chỉ giữ dạng; số môn được chọn do màn chọn môn quyết. */
+  function subjList(x) {
+    if (!Array.isArray(x)) return [];
+    return Array.from(new Set(x.filter((s) => typeof s === "string" && s.trim()).map((s) => s.trim().slice(0, 40)))).slice(0, 10);
+  }
   async function createUser(data) {
     if (!data.name || !String(data.name).trim()) throw new Error("Cần nhập tên.");
     if (!ROLES[data.role]) throw new Error("Vai trò không hợp lệ.");
@@ -192,6 +202,8 @@
       u.grade = +data.grade;
       u.className = String(data.className || "").trim().slice(0, 20);
       u.parentIds = Array.isArray(data.parentIds) ? data.parentIds.slice() : [];
+      u.subjects = subjList(data.subjects);
+      u.tnSubjects = subjList(data.tnSubjects);
     }
     db.users.push(u); save();
     return u;
@@ -209,6 +221,8 @@
       if (patch.grade != null) { if (+patch.grade !== u.grade && !activeGrades().includes(+patch.grade)) throw new Error(gradeMsg()); u.grade = +patch.grade; }
       if (patch.className != null) u.className = String(patch.className).trim().slice(0, 20);
       if (Array.isArray(patch.parentIds)) u.parentIds = patch.parentIds.slice();
+      if (Array.isArray(patch.subjects)) u.subjects = subjList(patch.subjects);
+      if (Array.isArray(patch.tnSubjects)) u.tnSubjects = subjList(patch.tnSubjects);
     }
     save(); return u;
   }
@@ -410,9 +424,11 @@
     settings: () => db.settings, setSettings: (p) => { Object.assign(db.settings, p); save(); },
     // Quyền theo gói (docs/THIET-KE-TAI-KHOAN.md mục 5, 9). Bản lưu trên máy không có gói: luôn được.
     can: () => true,
+    // Lưu được môn học của con (Phiên UX20). Bản đám mây: false khi máy chủ chưa chạy supabase/cap-nhat-ux20.sql.
+    subjectsReady: () => true,
     _mem: null,
     _fillSeedFile: fillSeedFile, // chỉ cho tests/nap-de.js
     // hàm thuần gộp lịch mặc định, gắn đề có sẵn: SupabaseStore dùng chung (và kiểm thử)
-    _mergeSeedEvents: mergeSeedEvents, _linkSeedBanks: linkSeedBanks, _seedEventKeys: seedEventKeys
+    _mergeSeedEvents: mergeSeedEvents, _linkSeedBanks: linkSeedBanks, _seedEventKeys: seedEventKeys, _subjList: subjList
   };
 })();

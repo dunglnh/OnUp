@@ -145,6 +145,19 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .day-pick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .day-pick button{min-height:44px;padding:0;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-weight:700}
 .day-pick button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+/* môn học của con khối 10–12 (Phiên UX20, X59; thẻ #subjBox ở trang Tài khoản và form hồ sơ; js/app.js, subjPickHTML): nút môn như
+   .day-pick button (cao ≥ 44px, viền 2px line, bo 10px, chữ đậm ink), rộng theo chữ, xuống hàng ở 360px; đã chọn: viền acc, nền acc-soft,
+   chữ acc, có "✓ " trước tên; đủ số môn thì nút chưa chọn tắt, mờ như nút tắt khác. Không dùng .chip (nhãn nhỏ không bấm). */
+.subj-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.subj-body>.label{margin-top:4px}
+.subj-pick{display:flex;flex-wrap:wrap;gap:8px}
+.subj-pick button{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700}
+.subj-pick button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.subj-pick button:disabled{opacity:.45;cursor:default}
+#subjBox{scroll-margin-top:96px}
+/* dòng nhắc chọn môn đầu tab Bài ôn (#subjHint, UX20): link "Chọn môn →", nút "Thôi" chữ nhạt */
+#subjHint .row{gap:20px}
+.linkbtn.muted{color:var(--muted)}
 .streak .big{font-size:1.3rem;line-height:1.15}
 .fire{font-size:1.7rem;line-height:1}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -307,6 +320,10 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .trow .chev{color:var(--muted);font-size:1.25rem;line-height:1}
 .t-note{margin:0;padding:12px 14px;border-top:1px solid var(--line)}
 .list>.t-note:first-child{border-top:0}
+/* "Môn khác" cuối nhóm kì (details.tsub.more, Phiên UX20, X59; js/app.js, moreHTML): môn con không học, thu gọn sẵn; bên trong lùi vào 28px
+   như dòng chủ đề (dòng môn của bên đề, môn của bên chủ đề), dòng chủ đề lùi thêm */
+.more>.item,.more>.tsub>summary,.more>.t-note{padding-left:28px}
+.more>.tsub a.trow{padding-left:42px}
 
 /* lịch thi */
 .timeline{display:flex;flex-direction:column;gap:6px}

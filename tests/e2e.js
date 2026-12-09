@@ -6878,6 +6878,257 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.en.modes === "qResume*,qPractice,qExam" && r.en.head === "Continue · 23 left" && r.en.note === "2 of 25 done. Your answers are saved on this device." && !CHU_VIET.test(r.en.inner)
       && r.en.ask === "Start again from question 1? Your unfinished attempt (2 of 25) will be dropped.|Start again|Cancel" && r.en.again.prog === "1 of 25" && !r.en.again.left;
   });
+  step("subjects of a grade 10–12 child (UX20, X59)");
+  /* Phiên UX20 (docs/CAI-TIEN-UX-4X.md, mục UX20; X59): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định, ngày 8/12/2026 19:30 (kì cuối
+     kì I lớp 12 còn 6 ngày: gần thi). Mẹ Thu và Linh lớp 12 (con của Mẹ Thu) tạo trong bước. Trong tuần Linh đã làm "Toán 12 · Cuối kì I · Đề 1"
+     (ôn luyện, 20/25) và đề trộn cuối kì I của Toán, Ngữ văn, Tiếng Anh, Lịch sử, Vật lí, Hóa học, Sinh học (làm như thi). Số đề mong đợi
+     tính từ data/banks/index.js và lịch mặc định (thứ tự môn theo ô "Môn thi" của kì), số chủ đề lấy từ chính tab Bài ôn khi chưa chọn môn
+     (dòng của từng môn), để thêm đề lớp 12 không phải sửa bước này. Mong đợi:
+     - chưa chọn môn (như trước UX20): tab Bài ôn có #subjHint đầu trang "Bạn học 8 môn? Chọn môn để danh sách gọn hơn." (link "Chọn môn →"
+       tới #/account?muc=mon, nút "Thôi"); nhóm cuối kì I đủ 11 môn ở cả hai bên, không có "Môn khác"; bên đề "Đã làm 1/22 đề"; nhóm thi tốt
+       nghiệp 11 môn; Hôm nay: đề trộn Địa lí làm như thi (môn đầu tiên chưa làm như thi trong 14 ngày); huy hiệu "Ôn 0/T chủ đề hoặc làm 1/22
+       đề"; (lượt sáng) thẻ của Linh ở Các con "chưa ôn Địa lí, GDKT&PL, Tin học và 1 môn khác", gợi ý tuần "Tuần này chưa ôn Địa lí, GDKT&PL,
+       Tin học, Công nghệ cho kì thi sắp tới.";
+     - (lượt sáng) "Chọn môn →" mở Tài khoản, #subjBox ngay dưới thanh trên; "Thôi": #subjHint mất, tải lại vẫn không có
+       (ontap_subj_hint_v1), con trỏ về nút đang bật của #pMode;
+     - Tài khoản của Linh: #subjBox (h3 "Môn học", "Môn bắt buộc: …"), nhóm "Môn lựa chọn · tối đa 4" (div.subj-pick, role group,
+       aria-labelledby) 7 nút cao ≥ 44px, không có .chip; chạm Vật lí, Hóa học, Sinh học, Tin học: mỗi lần lưu và toast "Đã lưu môn học", nút
+       có "✓", ba nút còn lại tắt, dòng "Đã chọn đủ 4 môn. Bỏ một môn để chọn môn khác."; nhóm "Môn thi tốt nghiệp tự chọn · 2 môn": Tiếng
+       Anh, Lịch sử và 4 môn vừa chọn; chọn Vật lí, Hóa học; (lượt sáng) bỏ Hóa học ở môn lựa chọn thì nhóm môn thi mất Hóa học, chọn lại thì
+       có lại (chưa chọn); tải lại vẫn như vậy;
+     - đã chọn: không còn #subjHint; nhóm cuối kì I ở cả hai bên có 8 môn của Linh rồi details.tsub.more "Môn khác · 3 môn" (dòng nhỏ "Địa lí,
+       GDKT&PL, Công nghệ") cuối nhóm, thu gọn; số chủ đề của nhóm là tổng của 8 môn; mở ra thì dòng thụt vào (28px, dòng chủ đề 42px); bên đề
+       "· 16 đề", "Đã làm 1/16 đề"; nhóm thi tốt nghiệp: Toán, Ngữ văn, Vật lí, Hóa học và "Môn khác · 7 môn", "31 đề thi thử"; Hôm nay: đề
+       trộn Tin học; huy hiệu "Ôn 0/T' chủ đề hoặc làm 1/16 đề"; chi tiết kì cuối kì I: "Môn: " 8 môn của Linh, #evProg "Đã làm 1/16 đề";
+       Mẹ Thu: thẻ của Linh "chưa ôn Tin học", gợi ý tuần "Tuần này chưa ôn Tin học cho kì thi sắp tới." và "Chủ đề chưa ôn của …" chỉ đếm
+       chủ đề môn của Linh; "Bài ôn của Linh" cũng gom "Môn khác";
+     - (lượt sáng) form hồ sơ của quản trị (Bố Minh): Linh có #subjBox với môn đã chọn, đổi Tin học thành Địa lí rồi Lưu thì kho đổi theo;
+       form thêm học sinh: #subjBox ẩn với lớp 4, hiện với lớp 12 (có nhóm môn thi), ẩn lại với lớp 9; Bin lớp 4 không có #subjBox, #subjHint;
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux20/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux20/. */
+  const OUTUX20 = OUT + "ux20/"; fs.mkdirSync(OUTUX20, { recursive: true });
+  const ux20 = { problems: [], shots: [] }, UX20_SHOTS = ["nhac", "tai-khoan", "chu-de", "de", "the-con"];
+  const LINH = ["Vật lí", "Hóa học", "Sinh học", "Tin học"], LINH_TN = ["Vật lí", "Hóa học"], LINH8 = ["Toán", "Ngữ văn", "Tiếng Anh", "Lịch sử"].concat(LINH);
+  const LINH_DID = ["Toán", "Ngữ văn", "Tiếng Anh", "Lịch sử", "Vật lí", "Hóa học", "Sinh học"]; // môn Linh đã làm đề trộn như thi trong tuần
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX20: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX20: " + m.text()); });
+    const r = (ux20[scheme] = {}), full = scheme === "light"; // lượt sáng thử thêm link "Chọn môn →", bỏ môn, thẻ con khi chưa chọn, form của quản trị
+    const check20 = async (label) => (await p.evaluate(audit)).forEach((x) => ux20.problems.push(`UX20 · ${scheme} · ${label}: ${x}`));
+    const snap20 = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true); await p.screenshot({ path: `${OUTUX20}${n}-${scheme}.png`, fullPage: true }); await pinTabs(p, false);
+      ux20.shots.push(`${n}-${scheme}`);
+    };
+    const txt = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
+    const login = async (id, pin, wait) => { await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload(); await p.click(`.tile[data-u="${id}"]`); await p.fill("#pinIn", pin); await p.waitForSelector(wait || "#view .stack"); await p.waitForTimeout(200); };
+    const open = async (h, sel) => { await p.goto(BASE + "/" + h); await p.reload(); await p.waitForSelector(sel); await p.waitForTimeout(150); };
+    const stored = (id) => p.evaluate((id) => JSON.stringify([Store.user(id).subjects, Store.user(id).tnSubjects]), id);
+    /* một nhóm kì ở tab Bài ôn: mở chưa, dòng ngày, tiến độ; các môn ngoài "Môn khác" (summary của details.tsub ở bên chủ đề, .subj ở bên đề)
+       và số chủ đề của từng môn (bên chủ đề); "Môn khác": chữ summary, dòng nhỏ, mở chưa, có là cuối nhóm không, các môn bên trong */
+    const grp = (id) => p.evaluate((id) => {
+      const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), g = document.querySelector(`#allPractice details.grp[data-grp="${id}"]`);
+      if (!g) return null;
+      const list = g.querySelector(":scope > .list"), more = list && list.querySelector(":scope > details.tsub.more");
+      const subs = (root) => [...root.querySelectorAll(":scope > details.tsub:not(.more) > summary, :scope > .subj")].map((x) => f(x.querySelector("b")));
+      const nT = (root) => [...root.querySelectorAll(":scope > details.tsub:not(.more) > summary .small")].map((x) => +((/^(?:Đã ôn \d+\/)?(\d+) chủ đề$/.exec(f(x)) || [])[1] || 0));
+      return { open: g.open, head: f(g.querySelector(":scope > summary .small")), prog: f(g.querySelector(":scope > summary .prog-txt")), subs: list ? subs(list) : [], nT: list ? nT(list) : [],
+        more: more ? { sum: f(more.querySelector(":scope > summary b")), line: f(more.querySelector(":scope > summary .small")), open: more.open, last: list.lastElementChild === more, subs: subs(more), nT: nT(more) } : null };
+    }, id);
+    const sides = async () => { const o = {}; for (const c of ["chu-de", "thi"]) { await open("#/practice?cach=" + c, "#allPractice"); o[c] = { ck: await grp("ck1-l12"), tn: await grp("tn-thpt-2027") }; } return o; };
+    const todayCard = async () => ({ h1: await txt("#today h1"), exam: await p.$eval("#todayExam", (a) => a.getAttribute("href")).catch(() => ""), bdg: await txt(".bdg-sub") });
+    const tipsOf = () => p.$$eval("#rpTips li", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+    // nút chọn môn của #subjBox (trang Tài khoản, form hồ sơ): "chữ*" khi aria-pressed, "(x)" khi tắt; dòng nhỏ ngay sau nhóm
+    const pick = () => p.evaluate(() => {
+      const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), box = document.querySelector("#subjBox");
+      if (!box) return null;
+      return { h: f(box.querySelector("h3")), must: f(box.querySelector(".subj-body > p.small")), chip: !!box.querySelector(".chip"),
+        grps: [...box.querySelectorAll(".subj-pick")].map((g) => { const n = g.nextElementSibling;
+          return { k: g.dataset.pick, role: g.getAttribute("role"), label: f(document.getElementById(g.getAttribute("aria-labelledby"))),
+            btns: [...g.querySelectorAll("button")].map((b) => f(b) + (b.getAttribute("aria-pressed") === "true" ? "*" : "") + (b.disabled ? "(x)" : "")).join("|"),
+            low: Math.min(...[...g.querySelectorAll("button")].map((b) => b.getBoundingClientRect().height)), note: n && n.matches("p.small") ? f(n) : "" }; }) };
+    });
+    // chạm một môn ở trang Tài khoản: chờ toast "Đã lưu môn học" của lần chạm này
+    const tap = async (k, x) => {
+      await p.evaluate(() => { const t = document.querySelector("#toast"); if (t) { t.hidden = true; t.textContent = ""; } });
+      await p.click(`#subjBox [data-pick="${k}"] button[data-subj="${x}"]`);
+      await p.waitForFunction(() => { const t = document.querySelector("#toast"); return !!t && !t.hidden && t.textContent === "Đã lưu môn học"; }, null, { timeout: 3000 })
+        .catch(() => ux20.problems.push(`UX20 · ${scheme}: chạm ${x} (${k}) không thấy toast "Đã lưu môn học"`));
+    };
+
+    await p.clock.install({ time: new Date("2026-12-08T19:30:00") });
+    await p.goto(BASE + "/");
+    const [thu, linh] = await p.evaluate(async (did) => {
+      const m = await Store.createUser({ role: "parent", name: "Mẹ Thu", pin: "5555" });
+      const u = await Store.createUser({ role: "student", name: "Linh", pin: "1212", grade: 12, className: "12A1", parentIds: [m.id] });
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1")), code = { "Toán": "toan", "Ngữ văn": "van", "Tiếng Anh": "ta", "Lịch sử": "lichsu", "Vật lí": "vatli", "Hóa học": "hoahoc", "Sinh học": "sinhhoc" };
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)); // lịch mặc định
+      const mk = (o, i) => Object.assign({ id: "ux20-" + i, userId: u.id, source: "bank", r: 20, t: 25, s: 1800, wrongTopics: [] }, o, { at: new Date(o.at).toISOString() });
+      d.results = d.results.concat([{ refId: "toan12-ck1-de1", subject: "Toán", label: "Toán 12 · Cuối kì I · Đề 1", mode: "practice", at: "2026-12-05T19:30:00" }]
+        .concat(did.map((sub, i) => ({ refId: code[sub] + "12-ck1-ngau-nhien", subject: sub, label: sub + " 12 · Cuối kì I · Đề ngẫu nhiên", mode: "exam", s: 2700, at: `2026-12-0${3 + (i % 5)}T${18 + (i >> 2)}:00:00` }))).map(mk));
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      ["ontap_subj_hint_v1", "ontap_cach_v1", "ontap_badges_v1", "ontap_resume_v1"].forEach((k) => localStorage.removeItem(k));
+      return [m.id, u.id];
+    }, LINH_DID);
+    if (!ux20.want) ux20.want = await p.evaluate(([l8, tn4]) => { // số đề cố định, thứ tự môn theo lịch mặc định
+      const B = window.ONTAP_SEED_BANKS, E = window.ONTAP_SEED_EVENTS, ev = (id) => E.find((e) => e.id === id);
+      const bks = (id) => (ev(id).banks || []).map((x) => B.find((b) => b.id === x)).filter((b) => b && +b.grade === 12);
+      const fixed = (id, set) => bks(id).filter((b) => !b.pool && (!set || set.includes(b.subject))).length;
+      const ord = (id) => ev(id).subjects.filter((s) => bks(id).some((b) => b.subject === s));
+      return { ck0: fixed("ck1-l12"), ck1: fixed("ck1-l12", l8), tn0: fixed("tn-thpt-2027"), tn1: fixed("tn-thpt-2027", tn4), ord: ord("ck1-l12"), ordTn: ord("tn-thpt-2027"),
+        otherBks: bks("ck1-l12").filter((b) => !l8.includes(b.subject)).length };
+    }, [LINH8, ["Toán", "Ngữ văn"].concat(LINH_TN)]);
+
+    // A. chưa chọn môn: như trước UX20
+    if (full) {
+      await login(thu, "5555", "#kids");
+      r.kid0 = await txt(`#kids a.panel.kid[data-child="${linh}"] .kid-ev`);
+      await open("#/child/" + linh, "#rpTips"); r.tips0 = await tipsOf();
+    }
+    await login(linh, "1212", "#today");
+    r.today0 = await todayCard();
+    Object.assign(r, { side0: await sides() });
+    await open("#/practice?cach=chu-de", "#allPractice");
+    r.hint0 = await p.evaluate(() => { const h = document.querySelector("#subjHint"); if (!h) return null; const a = h.querySelector("a.linkbtn"), b = h.querySelector("#subjHintNo");
+      return { cls: h.className, t: h.querySelector("p").textContent.trim(), a: a ? a.textContent.trim() + "=" + a.getAttribute("href") : "", b: b ? [b.textContent.trim(), b.className, b.type, b.getAttribute("aria-label")].join("|") : "",
+        first: h === document.querySelector("#view .stack").firstElementChild }; });
+    await check20("chưa chọn môn, bên chủ đề"); await snap20("nhac");
+    await p.click('#pMode [data-cach="thi"]'); await p.waitForTimeout(150); await check20("chưa chọn môn, bên đề");
+    await open("#/practice?cach=chu-de", "#allPractice");
+    // B. "Chọn môn →" (lượt sáng), "Thôi"
+    if (full) {
+      await p.click("#subjHint a.linkbtn"); await p.waitForSelector("#subjBox"); await p.waitForTimeout(500);
+      r.go = await p.evaluate(() => { const b = document.querySelector("#subjBox").getBoundingClientRect(), t = document.querySelector("header.top").getBoundingClientRect();
+        return { hash: location.hash, under: b.top >= t.bottom - 1 && b.top < t.bottom + 40 }; });
+      await open("#/practice?cach=chu-de", "#allPractice");
+    }
+    await p.click("#subjHintNo"); await p.waitForTimeout(100);
+    r.thoi = { gone: !(await p.$("#subjHint")), focus: await p.evaluate(() => { const a = document.activeElement; return a && a.closest("#pMode") ? a.textContent.trim() + "=" + a.getAttribute("aria-pressed") : a ? a.tagName : ""; }),
+      key: await p.evaluate((id) => { try { return JSON.parse(localStorage.getItem("ontap_subj_hint_v1") || "{}")[id] === 1; } catch (e) { return false; } }, linh) };
+    await open("#/practice", "#allPractice"); r.thoi.reload = !(await p.$("#subjHint"));
+
+    // C. Tài khoản của Linh: chạm là lưu
+    await open("#/account", "#subjBox");
+    r.pick0 = await pick();
+    for (const x of LINH) await tap("opt", x);
+    r.pick4 = await pick();
+    for (const x of LINH_TN) await tap("tn", x);
+    r.pickTn = await pick();
+    if (full) { // bỏ Hóa học ở môn lựa chọn: nhóm môn thi mất Hóa học; chọn lại thì có lại, chưa chọn
+      await tap("opt", "Hóa học"); r.drop = await pick(); r.dropStore = await stored(linh);
+      await tap("opt", "Hóa học"); r.back = await pick();
+      await tap("tn", "Hóa học");
+    }
+    r.focus = await p.evaluate(() => { const a = document.activeElement, g = a && a.closest("[data-pick]"); return a && g ? a.dataset.subj + "@" + g.dataset.pick : ""; });
+    r.stored = await stored(linh);
+    await check20("Tài khoản, đã chọn môn"); await snap20("tai-khoan");
+    await open("#/account", "#subjBox"); r.reloaded = await pick();
+
+    // D. đã chọn môn
+    await open("#/home", "#today"); r.today1 = await todayCard();
+    Object.assign(r, { side1: await sides() });
+    await open("#/practice?cach=chu-de", "#allPractice");
+    r.hint1 = !!(await p.$("#subjHint"));
+    await check20("đã chọn môn, bên chủ đề"); await snap20("chu-de");
+    const openMore = () => p.evaluate(() => { const m = document.querySelector('#allPractice details.grp[data-grp="ck1-l12"] details.tsub.more'); if (!m) return null;
+      m.open = true; const t = m.querySelector(":scope > details.tsub"); if (t) t.open = true;
+      const pad = (e) => (e ? Math.round(parseFloat(getComputedStyle(e).paddingLeft)) : -1);
+      return { sum: pad(m.querySelector(":scope > details.tsub > summary")), row: pad(m.querySelector(":scope > details.tsub > a.trow")), subj: pad(m.querySelector(":scope > .subj")),
+        des: m.querySelectorAll(":scope > .subj .des a").length, top: pad(m.querySelector(":scope > summary")) }; });
+    r.moreTopic = await openMore(); await check20("đã chọn môn, bên chủ đề, Môn khác mở");
+    await open("#/practice?cach=thi", "#allPractice");
+    await check20("đã chọn môn, bên đề"); await snap20("de");
+    r.moreExam = await openMore(); await check20("đã chọn môn, bên đề, Môn khác mở");
+    await open("#/calendar", '.ev[data-ev="ck1-l12"]');
+    await p.click('.ev[data-ev="ck1-l12"]'); await p.waitForSelector("#evDetail");
+    r.ev = { subs: await p.evaluate(() => { const x = [...document.querySelectorAll("#evDetail p")].find((e) => /^Môn: /.test(e.textContent.trim())); return x ? x.textContent.trim() : ""; }), prog: await txt("#evProg") };
+    await check20("chi tiết kì cuối kì I");
+
+    // E. Mẹ Thu: thẻ của Linh, gợi ý tuần, "Bài ôn của Linh"
+    await login(thu, "5555", "#kids");
+    r.kid1 = await txt(`#kids a.panel.kid[data-child="${linh}"] .kid-ev`);
+    await check20("Các con của Mẹ Thu"); await snap20("the-con");
+    await open("#/child/" + linh, "#rpTips"); r.tips1 = await tipsOf(); await check20("báo cáo tuần của Linh");
+    await open("#/child/" + linh + "/practice?cach=thi", "#allPractice"); r.child = await grp("ck1-l12"); await check20("Bài ôn của Linh (Mẹ Thu)");
+
+    // F. (lượt sáng) form hồ sơ của quản trị; Bin lớp 4
+    if (full) {
+      const fpick = () => p.evaluate(() => { const b = document.querySelector("#subjBox"); if (!b) return "không có"; if (b.hidden) return "ẩn";
+        return [...b.querySelectorAll(".subj-pick")].map((g) => g.dataset.pick + ":" + [...g.querySelectorAll("button")].filter((x) => x.getAttribute("aria-pressed") === "true").map((x) => x.dataset.subj).join(",")).join(" "); });
+      await login(ids["Bố Minh"], PINS["Bố Minh"]);
+      await open("#/admin/user/" + linh, "#uName");
+      r.form0 = await fpick(); await check20("form hồ sơ của Linh (quản trị)");
+      await p.click('#subjBox [data-pick="opt"] button[data-subj="Tin học"]'); await p.click('#subjBox [data-pick="opt"] button[data-subj="Địa lí"]');
+      r.form1 = await fpick();
+      await p.click("button[type=submit]"); await p.waitForTimeout(300);
+      r.formSaved = await stored(linh);
+      await open("#/admin/user/new?role=student", "#uGrade");
+      r.newForm = [];
+      for (const g of ["4", "12", "9"]) { await p.selectOption("#uGrade", g); await p.waitForTimeout(80); r.newForm.push(g + ":" + (await fpick())); }
+      await login(ids.Bin, PINS.Bin, "#today");
+      await open("#/account", "#aForm"); r.bin = { box: !!(await p.$("#subjBox")) };
+      await open("#/practice", "#allPractice"); r.bin.hint = !!(await p.$("#subjHint"));
+    }
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux20/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX20_SHOTS) {
+      if (!ux20.shots.includes(n + "-light") || !ux20.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX20}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX20}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("UX20:", JSON.stringify(ux20.light), "dark:", JSON.stringify(ux20.dark), "want:", JSON.stringify(ux20.want), "problems:", ux20.problems);
+  const ux20OK = !ux20.problems.length && UX20_SHOTS.every((n) => ux20.shots.includes(n + "-light") && ux20.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux20[sc], w = ux20.want, sum = (a) => a.reduce((x, y) => x + y, 0), j = (a) => a.join(","), only = (o, set) => o.filter((x) => set.includes(x)), not = (o, set) => o.filter((x) => !set.includes(x));
+    const n = (g, re) => { const m = re.exec(g ? g.head : ""); return m ? +m[1] : -1; }, T = (g) => n(g, / · (\d+) chủ đề$/);
+    const t0 = r.side0["chu-de"], x0 = r.side0.thi, t1 = r.side1["chu-de"], x1 = r.side1.thi, TN4 = ["Toán", "Ngữ văn"].concat(LINH_TN);
+    const T0 = T(t0.ck), T1 = T(t1.ck), nOf = (g, s) => g.nT[g.subs.indexOf(s)];
+    const miss = (set) => { const l = not(only(w.ord, set), LINH_DID); return l.length > 3 ? l.slice(0, 3).join(", ") + ` và ${l.length - 3} môn khác` : l.join(", "); };
+    const kid = (s, set) => new RegExp(`^Kiểm tra cuối học kì I còn \\d+ ngày · chưa ôn ${miss(set)}$`).test(s);
+    const tips = (l, set, nT) => l.includes(`Tuần này chưa ôn ${not(only(w.ord, set), LINH_DID).join(", ")} cho kì thi sắp tới.`)
+      && l.some((x) => x.startsWith("Chủ đề chưa ôn của Kiểm tra cuối học kì I: Toán · ") && x.endsWith(` và ${nT - 3} chủ đề khác.`));
+    const OPT0 = "Vật lí|Hóa học|Sinh học|Địa lí|GDKT&PL|Tin học|Công nghệ", FULL4 = "Đã chọn đủ 4 môn. Bỏ một môn để chọn môn khác.", FULL2 = "Đã chọn đủ 2 môn. Bỏ một môn để chọn môn khác.";
+    const g4 = (pk, k) => (pk && pk.grps.find((g) => g.k === k)) || {};
+    const OPT4 = "✓ Vật lí*|✓ Hóa học*|✓ Sinh học*|Địa lí(x)|GDKT&PL(x)|✓ Tin học*|Công nghệ(x)", TN2 = "Tiếng Anh(x)|Lịch sử(x)|✓ Vật lí*|✓ Hóa học*|Sinh học(x)|Tin học(x)";
+    const more = (g, subs) => !!g && !!g.more && g.more.sum === `Môn khác · ${subs.length} môn` && g.more.line === subs.join(", ") && !g.more.open && g.more.last && j(g.more.subs) === j(subs);
+    // chưa chọn môn: như trước UX20
+    const before = !!r.hint0 && r.hint0.cls === "notice" && r.hint0.t === "Bạn học 8 môn? Chọn môn để danh sách gọn hơn." && r.hint0.a === "Chọn môn →=#/account?muc=mon"
+      && r.hint0.b === "Thôi|linkbtn muted|button|Thôi, ẩn lời nhắc chọn môn" && r.hint0.first
+      && [t0, x0].every((s) => !!s.ck && s.ck.open && j(s.ck.subs) === j(w.ord) && !s.ck.more && !!s.tn && j(s.tn.subs) === j(w.ordTn) && !s.tn.more)
+      && T0 > 0 && T0 === sum(t0.ck.nT) && t0.ck.nT.every((x) => x > 0)
+      && x0.ck.head.endsWith(` · ${w.ck0} đề`) && x0.ck.prog.startsWith(`Đã làm 1/${w.ck0} đề`) && x0.tn.head.endsWith(` · ${w.tn0} đề thi thử`)
+      && r.today0.exam === "#/quiz/diali12-ck1-ngau-nhien?cach=thi" && /Địa lí/.test(r.today0.h1) && r.today0.bdg === `Ôn 0/${T0} chủ đề hoặc làm 1/${w.ck0} đề`;
+    // "Thôi", trang Tài khoản
+    const hint = r.thoi.gone && r.thoi.focus === "Ôn theo chủ đề=true" && r.thoi.key && r.thoi.reload;
+    const p0 = r.pick0, acc = !!p0 && p0.h === "Môn học" && p0.must === "Môn bắt buộc: Toán, Ngữ văn, Tiếng Anh, Lịch sử." && !p0.chip && p0.grps.length === 2
+      && g4(p0, "opt").role === "group" && g4(p0, "opt").label === "Môn lựa chọn · tối đa 4" && g4(p0, "opt").btns === OPT0 && !g4(p0, "opt").note
+      && g4(p0, "tn").role === "group" && g4(p0, "tn").label === "Môn thi tốt nghiệp tự chọn · 2 môn" && g4(p0, "tn").btns === "Tiếng Anh|Lịch sử" && !g4(p0, "tn").note
+      && p0.grps.every((g) => g.low >= 44)
+      && g4(r.pick4, "opt").btns === OPT4 && g4(r.pick4, "opt").note === FULL4 && g4(r.pick4, "tn").btns === "Tiếng Anh|Lịch sử|Vật lí|Hóa học|Sinh học|Tin học" && !g4(r.pick4, "tn").note
+      && g4(r.pickTn, "tn").btns === TN2 && g4(r.pickTn, "tn").note === FULL2 && r.pickTn.grps.every((g) => g.low >= 44)
+      && r.stored === JSON.stringify([LINH, LINH_TN]) && r.focus === "Hóa học@tn"
+      && !!r.reloaded && g4(r.reloaded, "opt").btns === OPT4 && g4(r.reloaded, "tn").btns === TN2;
+    // đã chọn môn
+    const L8 = only(w.ord, LINH8), O3 = not(w.ord, LINH8), TNL = only(w.ordTn, TN4), TNO = not(w.ordTn, TN4);
+    const after = !r.hint1 && [t1, x1].every((s) => !!s.ck && s.ck.open && j(s.ck.subs) === j(L8) && more(s.ck, O3) && !!s.tn && j(s.tn.subs) === j(TNL) && more(s.tn, TNO))
+      && T1 === sum(t1.ck.nT) && T1 < T0 && T0 === T1 + sum(t1.ck.more.nT) && t1.ck.subs.every((s) => nOf(t1.ck, s) === nOf(t0.ck, s))
+      && x1.ck.head.endsWith(` · ${w.ck1} đề`) && x1.ck.prog.startsWith(`Đã làm 1/${w.ck1} đề`) && x1.tn.head.endsWith(` · ${w.tn1} đề thi thử`)
+      && !!r.moreTopic && r.moreTopic.sum === 28 && r.moreTopic.row === 42 && !!r.moreExam && r.moreExam.subj === 28 && r.moreExam.des === w.otherBks
+      && r.today1.exam === "#/quiz/tin12-ck1-ngau-nhien?cach=thi" && /Tin học/.test(r.today1.h1) && r.today1.bdg === `Ôn 0/${T1} chủ đề hoặc làm 1/${w.ck1} đề`
+      && r.ev.subs === "Môn: " + L8.join(", ") && r.ev.prog === `Đã làm 1/${w.ck1} đề`
+      && kid(r.kid1, LINH8) && tips(r.tips1, LINH8, T1) && !!r.child && j(r.child.subs) === j(L8) && more(r.child, O3);
+    if (sc !== "light") return before && hint && acc && after;
+    const ALL = w.ord;
+    return before && hint && acc && after && kid(r.kid0, ALL) && tips(r.tips0, ALL, T0) && r.go.hash === "#/account?muc=mon" && r.go.under
+      && g4(r.drop, "opt").btns === "✓ Vật lí*|Hóa học|✓ Sinh học*|Địa lí|GDKT&PL|✓ Tin học*|Công nghệ" && !g4(r.drop, "opt").note && g4(r.drop, "tn").btns === "Tiếng Anh|Lịch sử|✓ Vật lí*|Sinh học|Tin học"
+      && r.dropStore === JSON.stringify([["Vật lí", "Sinh học", "Tin học"], ["Vật lí"]]) && g4(r.back, "tn").btns === "Tiếng Anh|Lịch sử|✓ Vật lí*|Hóa học|Sinh học|Tin học"
+      && r.form0 === "opt:Vật lí,Hóa học,Sinh học,Tin học tn:Vật lí,Hóa học" && r.form1 === "opt:Vật lí,Hóa học,Sinh học,Địa lí tn:Vật lí,Hóa học"
+      && r.formSaved === JSON.stringify([["Vật lí", "Hóa học", "Sinh học", "Địa lí"], LINH_TN]) && r.newForm.join() === "4:ẩn,12:opt: tn:,9:ẩn" && !r.bin.box && !r.bin.hint;
+  });
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -7008,7 +7259,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

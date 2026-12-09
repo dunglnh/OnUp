@@ -169,6 +169,10 @@
   const flush = () => queue;
   /* Dòng families đọc bằng select("*"): cột có mặt trong kết quả cho biết máy chủ đã chạy file cập nhật nào (seed_events_seen: supabase/cap-nhat-lich.sql). */
   let eventsSeenCol = true; // false: máy chủ chưa có cột families.seed_events_seen
+  /* Môn học của con (Phiên UX20): cột profiles.subjects, profiles.tn_subjects thêm ở supabase/cap-nhat-ux20.sql. Chưa có cột thì
+     subjectsReady() = false: app không cho chọn môn, con khối 10–12 thấy đủ các môn như trước. */
+  let subjCol = true;
+  const noCol = (e) => /^(42703|PGRST204)$/.test(String((e && e.code) || "")) && /subjects/.test(String((e && e.message) || ""));
   const famSeen = (banks, events) => Object.assign({ seed_banks_seen: banks }, eventsSeenCol ? { seed_events_seen: events } : {});
 
   async function all(table, order) {
@@ -187,7 +191,8 @@
     const pin = parsePin(p.pin_hash);
     if (pin) pins.set(p.id, pin); else pins.delete(p.id);
     return { id: p.id, role: "student", name: p.name, avatar: p.avatar, grade: +p.grade, className: p.class_name || "", parentIds: [PARENT],
-      createdAt: p.created_at, pinLen: pin ? pin.len : 0, hasPin: !!pin, locked: !!p.locked };
+      createdAt: p.created_at, pinLen: pin ? pin.len : 0, hasPin: !!pin, locked: !!p.locked,
+      subjects: Local._subjList(p.subjects), tnSubjects: Local._subjList(p.tn_subjects) };
   }
   const toEvent = (e) => ({
     id: e.id, title: e.title, kind: e.kind, grades: (e.grades || []).map(Number), start: e.start_date || null, end: e.end_date || null,
@@ -233,6 +238,9 @@
       run(sb.from("plans").select("id, name, max_children")),
       all("question_reports", (q) => q.order("created_at", { ascending: false }).order("id")).catch((e) => (noTable(e) ? null : Promise.reject(e)))
     ]);
+    // Dòng hồ sơ con có cột subjects thì máy chủ đã chạy supabase/cap-nhat-ux20.sql; tài khoản chưa có hồ sơ con thì hỏi thử cột đó.
+    subjCol = profs.length ? Object.prototype.hasOwnProperty.call(profs[0], "subjects")
+      : await run(sb.from("profiles").select("subjects").range(0, 0)).then(() => true, (e) => !noCol(e));
     const paid = f.plan !== "free" && !!f.plan_until && f.plan_until >= todayVN(); // như plan_active() trong schema.sql
     const p = (plans || []).find((x) => x.id === (paid ? f.plan : "free")) || (plans || []).find((x) => x.id === "free") || {};
     plan = { id: p.id || "free", name: p.name || "", maxChildren: +p.max_children || 0, until: paid ? f.plan_until : null };
@@ -529,14 +537,17 @@
     if (!(state === "ready" && db)) throw new Error("Phiên đăng nhập đã hết. Tải lại trang.");
     if (!can("addChild")) throw new Error(`Tài khoản đã có đủ ${plan ? plan.maxChildren : 0} hồ sơ con theo gói hiện tại.`);
     await flush();
-    const row = { id: uuid(), family_id: famId, name: name.slice(0, 40), avatar: data.avatar || "🐣", grade: +data.grade,
-      class_name: String(data.className || "").trim().slice(0, 20), pin_hash: pin ? await makePinHash(pin) : null };
+    const subj = Local._subjList(data.subjects), tn = Local._subjList(data.tnSubjects);
+    const row = Object.assign({ id: uuid(), family_id: famId, name: name.slice(0, 40), avatar: data.avatar || "🐣", grade: +data.grade,
+      class_name: String(data.className || "").trim().slice(0, 20), pin_hash: pin ? await makePinHash(pin) : null },
+      subjCol && (subj.length || tn.length) ? { subjects: subj, tn_subjects: tn } : {}); // chưa chọn môn: máy chủ cũ vẫn tạo được
     try { await run(sb.from("profiles").insert(row)); } catch (e) { throw new Error(errMsg(e, "Chưa tạo được hồ sơ. Thử lại nhé.")); }
     const u = toUser(Object.assign({ created_at: new Date().toISOString(), locked: false }, row));
     db.users.push(u);
     return u;
   }
-  /* patch: name, avatar, grade, className, pin (4 số mới; để trống là giữ), noPin (true: bỏ PIN). */
+  /* patch: name, avatar, grade, className, pin (4 số mới; để trống là giữ), noPin (true: bỏ PIN),
+     subjects, tnSubjects (mảng tên môn; máy chủ chưa có cột thì bỏ qua). */
   async function updateUser(id, patch) {
     const u = db && db.users.find((x) => x.id === id);
     if (!u) throw new Error("Không tìm thấy người dùng.");
@@ -550,6 +561,8 @@
       if (!validPin(String(patch.pin).trim())) throw new Error(PIN_MSG);
       cols.pin_hash = await makePinHash(String(patch.pin).trim());
     } else if (patch.noPin) cols.pin_hash = null;
+    if (subjCol && Array.isArray(patch.subjects)) cols.subjects = Local._subjList(patch.subjects);
+    if (subjCol && Array.isArray(patch.tnSubjects)) cols.tn_subjects = Local._subjList(patch.tnSubjects);
     if (!Object.keys(cols).length) return u;
     await flush();
     try { await run(sb.from("profiles").update(cols).eq("id", id)); }
@@ -559,6 +572,8 @@
     if (cols.grade != null) u.grade = cols.grade;
     if (cols.class_name != null) u.className = cols.class_name;
     if ("pin_hash" in cols) Object.assign(u, (({ pinLen, hasPin }) => ({ pinLen, hasPin }))(toUser({ id, pin_hash: cols.pin_hash })));
+    if (cols.subjects) u.subjects = cols.subjects;
+    if (cols.tn_subjects) u.tnSubjects = cols.tn_subjects;
     return u;
   }
   function removeUser(id) {
@@ -852,10 +867,11 @@
     addReport, reports,
     exportJSON, importJSON, wipe,
     settings: () => (db ? db.settings : {}), setSettings,
-    can,
+    can, subjectsReady: () => subjCol,
     _mem: null,
     _fillSeedFile: Local._fillSeedFile, // chỉ cho tests/nap-de.js (như LocalStore)
     _mergeSeedEvents: Local._mergeSeedEvents, _linkSeedBanks: Local._linkSeedBanks, _seedEventKeys: Local._seedEventKeys, // hàm thuần dùng chung (như LocalStore)
+    _subjList: Local._subjList,
     // chỉ có ở bản đám mây
     init, refresh, flush, authState: () => state,
     signIn, signOut, checkPassword, changePassword, parentUnlocked,

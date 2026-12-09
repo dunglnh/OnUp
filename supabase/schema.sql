@@ -78,6 +78,12 @@ create table profiles (
   grade smallint not null check (grade between 1 and 12),
   class_name text not null default '' check (char_length(class_name) <= 20),
   pin_hash text check (char_length(pin_hash) <= 200),  -- PIN tùy chọn, app tự băm; máy chủ không đọc
+  -- Môn học của con khối 10–12 (Phiên UX20, supabase/cap-nhat-ux20.sql): môn lựa chọn, môn thi tốt nghiệp tự chọn (tên môn).
+  -- App chọn tối đa 4 và 2 môn; máy chủ chỉ giữ trần chung: 10 tên, không tên trống (null), tổng 400 kí tự.
+  subjects text[] not null default '{}'
+    constraint profiles_subjects_check check (cardinality(subjects) <= 10 and array_position(subjects, null) is null and char_length(array_to_string(subjects, '')) <= 400),
+  tn_subjects text[] not null default '{}'
+    constraint profiles_tn_subjects_check check (cardinality(tn_subjects) <= 10 and array_position(tn_subjects, null) is null and char_length(array_to_string(tn_subjects, '')) <= 400),
   locked boolean not null default false,             -- vượt hạn mức của gói đang hiệu lực (sync_profile_locks)
   import_key text,                                   -- mã cũ ở máy cục bộ, để chuyển dữ liệu nhiều lần không bị trùng
   created_at timestamptz not null default now(),
@@ -412,8 +418,8 @@ grant select on plans to authenticated;
 grant insert, update, delete on plans to authenticated;  -- chính sách bên dưới chỉ cho owner
 grant select on app_owners to authenticated;
 grant select, update (display_name, school_year, seed_banks_seen, seed_events_seen) on families to authenticated;
-grant select, delete, insert (id, family_id, name, avatar, grade, class_name, pin_hash),
-  update (name, avatar, grade, class_name, pin_hash) on profiles to authenticated;
+grant select, delete, insert (id, family_id, name, avatar, grade, class_name, pin_hash, subjects, tn_subjects),
+  update (name, avatar, grade, class_name, pin_hash, subjects, tn_subjects) on profiles to authenticated;
 grant select, insert, update, delete on exam_events, question_banks to authenticated;
 grant select, delete, insert (id, profile_id, source, ref_id, subject, label, mode, r, t, s, wrong_topics) on results to authenticated;
 grant select, insert, update, delete on paid_banks, admin_notes to authenticated;
