@@ -122,10 +122,10 @@ assert.ok(Math.max(...Object.values(kieu)) === 1, "kiểu Đ/S của các câu �
 assert.ok(kho.every((q) => ["mc", "tf4", "fill", "order"].includes(q.type)), "chỉ dùng trắc nghiệm, đúng/sai 4 ý, trả lời ngắn (điền), sắp xếp");
 ["fill", "order"].forEach((t) => assert.ok(kho.filter((q) => q.type === t).length >= 3, "có ít nhất 3 câu dạng " + t));
 [S.de1, S.de2].forEach((id) => assert.ok(kho.some((q) => q.src === id && q.type === "fill"), id + ": mỗi đề cố định có câu trả lời ngắn (điền)"));
-const LOI = /^Which part of the sentence is wrong\? “([^”]+)”$/, GAN = /^Choose the sentence closest in meaning: “([^”]+)”$/, DUNG = "Is each sentence grammatically correct?";
+const LOI = /^Which part of the sentence is wrong\? “([^”]+)”$/, GAN = /^Choose the correct sentence with the same meaning: “([^”]+)”$/, DUNG = "Is each sentence grammatically correct?";
 const HOI = /^Choose the correct Yes \/ No question for this sentence: “([^”]+)”$/;
 assert.ok(kho.filter((q) => LOI.test(q.q)).length >= 3, "có câu tìm lỗi sai");
-assert.ok(kho.filter((q) => GAN.test(q.q) || HOI.test(q.q)).length >= 2, "có câu chọn câu đồng nghĩa (viết lại câu)");
+assert.ok(kho.filter((q) => GAN.test(q.q) || HOI.test(q.q)).length >= 2, "có câu chọn câu đúng cùng nghĩa (viết lại câu)");
 // lời giải không nói “option A”, “the second sentence”: app xáo phương án
 kho.forEach((q) => assert.ok(!/\b(option|answer|sentence|statement)s? [A-D]\b|\bthe (first|second|third|fourth|last) (option|answer|sentence|statement|one)\b/i.test(q.x), "lời giải nhắc vị trí: " + ten.get(q)));
 // đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2); các lựa chọn không trùng nhau; đúng một chỗ trống; đáp án đúng là lựa chọn
@@ -329,7 +329,7 @@ const willDung = (s) => {
 // đại từ sở hữu (SO_HUU ở trên) đứng cuối mệnh đề sau is, isn't, gave me; tính từ sở hữu (my, her…) không đứng ở chỗ đó
 const soHuuDung = (s, chu) => { const m = /\b(?:is|isn't|me) (\w+('s)?)[.!?]?$/.exec(s.replace(/[.!?]$/, "")); return !!m && m[1] === SO_HUU[chu]; };
 // Unit 12: mạo từ. Âm đầu của từ ngay sau a / an (AM_DAU: v nguyên âm, c phụ âm); so sánh nhất cần the; the USA, the UK, the capital of …
-const AM_DAU = { interesting: "v", amazing: "v", island: "v", old: "v", uniform: "c", house: "c", houses: "c", hotel: "c", usa: "c", biggest: "c", longest: "c", most: "c", map: "c" };
+const AM_DAU = { interesting: "v", amazing: "v", island: "v", old: "v", artist: "v", english: "v", uniform: "c", house: "c", houses: "c", hotel: "c", usa: "c", biggest: "c", longest: "c", most: "c", map: "c" };
 const SIEU = { big: "biggest", long: "longest" };
 const maoTuDung = (s) => {
   const w = s.replace(/[.,!?]/g, "").split(" ");
@@ -370,7 +370,7 @@ const CHECKS = [
   // Unit 7: biển báo; It indicating distance, should + động từ nguyên mẫu
   { has: "‘Hospital ahead’", right: (q) => theoBang(q, BIEN["Hospital ahead"]) },
   { has: "‘School ahead’", right: (q) => theoBang(q, BIEN["School ahead"]) },
-  { ng: 1, has: DUNG, tf4: "It is about 30 kilometres", right: (q) => q.o.map(dungU7) },
+  { ng: 1, has: DUNG, tf4: "Cyclists should ride", right: (q) => q.o.map(dungU7) },
   { ng: 1, has: "", order: "It is", right: (q) => { assert.ok(khoangDung(q.o.join(" ")), "It is + khoảng cách + from … to …"); return null; } },
   // Unit 8: although / though, however; Everyday English (nhận lời, từ chối)
   { ng: 1, has: "Although my grandma is 80", right: (q) => {
@@ -396,7 +396,7 @@ const CHECKS = [
   { has: "What does ‘overheat’ mean?", right: (q) => theoBang(q, NGHIA.overheat) },
   // Unit 11: tương lai đơn, đại từ sở hữu; Everyday English (dự đoán)
   { ng: 1, has: "I think cars ___ in the sky one day.", right: (q) => { assert.ok(TUONG_LAI.test(q.q), "tín hiệu tương lai"); const d = q.o.filter((o) => willDung(o)); assert.equal(d.length, 1); return d[0]; } },
-  { has: "people will use flying cars in Viet Nam soon?", right: (q) => { assert.ok(/too expensive/.test(q.q), "quá đắt: không"); return duDoan(q, false); } },
+  { has: "flying cars will be popular in Viet Nam soon?", right: (q) => { assert.ok(/too expensive/.test(q.q), "quá đắt: không"); return duDoan(q, false); } },
   { ng: 1, has: "No, it isn't ___. My helmet is black.", right: (q) => { assert.ok(/yours, Nam\?/.test(q.q), "người hỏi nói yours, người đáp nói về đồ của mình"); assert.ok(!q.o.slice(1).includes(SO_HUU.i)); return SO_HUU.i; } },
   { ng: 1, has: "(have) more traffic jams", right: (q) => { assert.ok(TUONG_LAI.test(q.q), "tín hiệu tương lai"); const m = /___ \((\w+)\)/.exec(q.q); assert.ok(willDung("We will " + m[1] + ".")); return "will " + m[1]; } },
   { has: "skyTrans will be popular in big cities?", right: (q) => { assert.ok(/fast and quiet/.test(q.q), "nhanh, êm: có"); return duDoan(q, true); } },
@@ -413,9 +413,9 @@ const CHECKS = [
   { has: "cars drive on the left side of the road", right: (q) => motTrong(q, NGAC_NHIEN) },
   { ng: 1, has: "My aunt has ___ near the sea", right: (q) => { const d = q.o.filter((o) => maoTuDung(dien(q, o)) && coMaoTu(dien(q, o), "house")); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: DUNG, tf4: "Students in the UK usually wear", right: (q) => q.o.map(maoTuDung) },
-  { has: "Australia has more than 10,000 beaches.", right: (q) => motTrong(q, NGAC_NHIEN) },
+  { has: "Australia has more than 10 000 beaches.", right: (q) => motTrong(q, NGAC_NHIEN) },
   { ng: 1, has: "My uncle lives in ___. He works in New York.", right: (q) => { const d = q.o.filter((o) => maoTuDung(dien(q, o))); assert.equal(d.length, 1); return d[0]; } },
-  { ng: 1, has: "", order: "Canberra", right: (q) => { assert.ok(maoTuDung(q.o.join(" ")), "the capital of …"); return null; } },
+  { ng: 1, has: "Which sentence is correct?", right: (q) => { const d = q.o.filter((o) => maoTuDung(o) && coMaoTu(o, "artist")); assert.equal(d.length, 1); return d[0]; } },
   { has: "Some trees in California", right: (q) => motTrong(q, NGAC_NHIEN) },
   { ng: 1, has: "My grandfather bought ___ of Australia", right: (q) => { const d = q.o.filter((o) => maoTuDung(dien(q, o)) && coMaoTu(dien(q, o), "map")); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: "The Thames is a longest river", right: (q) => loiSua(q, "a longest", "the longest", maoTuDung) }
@@ -432,8 +432,9 @@ CHECKS.forEach((c) => {
   const got = q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.a : q.o[0];
   assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
 });
-// câu điền: đáp án viết một cách
-kho.filter((q) => q.type === "fill").forEach((q) => assert.equal(q.ans.length, 1, "câu điền có một cách viết đáp án: " + ten.get(q)));
+// câu điền: các cách viết được nhận là cùng một đáp án (viết tắt; be going to cùng nghĩa tương lai với will)
+const BIEN_THE = { "will have": ["are going to have", "'ll have"] };
+kho.filter((q) => q.type === "fill").forEach((q) => assert.deepEqual(q.ans.slice(1), BIEN_THE[q.ans[0]] || [], "cách viết khác của đáp án: " + ten.get(q)));
 // câu nào cũng đã tính lại, trừ câu từ vựng (kiểm tra theo từ của sách ở dưới), câu Reading
 const TU = { 7: ["crossroads", "fine", "safety", "rush hour"], 8: ["fantasy", "science fiction film", "twins", "scene"], 9: ["prosperity", "cannes film festival", "decorations", "tulips"],
   10: ["solar", "tap", "hydro", "coal", "non-renewable", "nuclear", "bulbs", "limited"], 11: ["bamboo-copter", "driverless", "hyperloop", "fumes", "teleporter", "eco-friendly", "solowheel", "economical"],
@@ -547,13 +548,15 @@ const doLo = (qs, tenCau, cungHien = () => true, khacDoan = false) => {
 const lo = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng hiện (xem tay):\n" + lo.join("\n"));
 // đã xem tay; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia; Phiên N7-ck2-ta): fantasy, science fiction
-// film chỉ là lựa chọn sai của câu Unit 8 kho giữa kì II; should, although, though, however là chữ của câu cùng điểm ngữ pháp (ý của câu
-// đúng/sai 4 ý, lựa chọn của câu đồng nghĩa), không chỉ ra từ nào hợp chỗ trống của câu kia (như tests/ta7-gk2.js).
+// film chỉ là lựa chọn sai của câu Unit 8 kho giữa kì II, documentary chỉ là lựa chọn sai của hai câu Unit 8 kho này; should, shouldn't,
+// although, though, however là chữ của câu cùng điểm ngữ pháp (ý của câu đúng/sai 4 ý, lựa chọn của câu đồng nghĩa), không chỉ ra từ nào hợp
+// chỗ trống của câu kia (như tests/ta7-gk2.js).
 const DA_XEM = ["gk2-de1#10 → ck2-de1#5: fantasy", "gk2-de2#10 → ck2-de1#5: fantasy", "gk2-ngau-nhien#19 → ck2-de1#5: fantasy",
   "ck2-de1#6 → gk2-de1#13: however", "ck2-de1#6 → gk2-ngau-nhien#25: although", "ck2-de1#6 → gk2-ngau-nhien#31: however",
   "gk2-de1#10 → ck2-de2#5: science fiction film", "gk2-ngau-nhien#19 → ck2-de2#5: science fiction film",
   "ck2-ngau-nhien#4 → gk2-ngau-nhien#17: should", "ck2-ngau-nhien#6 → gk2-de1#13: however", "ck2-ngau-nhien#6 → gk2-de2#13: though",
-  "ck2-ngau-nhien#6 → gk2-ngau-nhien#25: although", "ck2-ngau-nhien#6 → gk2-ngau-nhien#31: however"];
+  "ck2-ngau-nhien#6 → gk2-ngau-nhien#25: although", "ck2-ngau-nhien#6 → gk2-ngau-nhien#31: however",
+  "ck2-de1#5 → gk2-de2#10: documentary", "ck2-de2#5 → gk2-de2#10: documentary", "ck2-ngau-nhien#4 → gk2-de1#6: shouldn't"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // đề “Ôn chủ đề” Pronunciation, Reading, Unit 7–9: câu cùng chủ đề của kho cuối kì I, giữa kì II; không trùng đáp án; dò lộ mọi cặp có ít nhất
 // một câu của kho này
@@ -594,7 +597,7 @@ assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án 
    nửa số cặp của câu ít cặp hơn thì báo. Không tính lời dặn chuẩn (TU_CHUNG) và cặp có ở từ 3% số câu đem so. Với kho cuối kì I, giữa kì II:
    không có chuỗi 6 từ của đề bài trùng đề bài câu nào (lời giao việc của nhóm lớp 7 cuối năm). */
 const TU_CHUNG = ["Read the text. Then answer the questions.", "Read the text again. Is each sentence true or false?", "Which part of the sentence is wrong?",
-  "Choose the sentence closest in meaning:", "Put the words in the correct order.", "Is each sentence grammatically correct?", "Write the correct form of the verb in brackets.",
+  "Choose the sentence closest in meaning:", "Choose the correct sentence with the same meaning:", "Put the words in the correct order.", "Is each sentence grammatically correct?", "Write the correct form of the verb in brackets.",
   "What is the best title for the text?", "Which word has the sound", "In which word are the letters", "In which word is the letter",
   "Which word is stressed on the first syllable?", "Which word is stressed on the second syllable?", "Write should or shouldn't to complete the sentence.",
   "Write although or however to complete the sentence.", "Write one word to complete the question.", "Write the possessive pronoun for the words in brackets.",
