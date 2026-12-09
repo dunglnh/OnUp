@@ -819,9 +819,10 @@
     return renderAdmin(u, "overview");
   }
 
-  /* Số "bài ôn" của một kì (nhãn trên thẻ kì thi, đầu nhóm bài ôn, danh sách kì thi ở quản trị): bài ôn dạng trang và đề cố định,
-     không đếm đề ngẫu nhiên (Đề trộn: chỉ là cách làm lại các đề cố định), để khớp với nút "Đề ôn · N đề" (L25). Không đếm bài ôn IOE
-     của kì thường (ioe của practiceFor, examItems; phần tự chọn, Phiên 9aa, L54): cuối kì I lớp 4 "13 bài ôn", lớp 6 "16 bài ôn". */
+  /* Số "bài ôn" của một kì khi không biết khối (danh sách kì thi ở quản trị, thẻ của kì chung nhiều khối ở tab "Mọi khối" của Lịch thi;
+     biết khối thì thẻ kì thi đếm chủ đề và đề như tab Bài ôn: evCountTxt, Phiên UX23c): bài ôn dạng trang và đề cố định, không đếm đề ngẫu
+     nhiên (Đề trộn: chỉ là cách làm lại các đề cố định; L25). Không đếm bài ôn IOE của kì thường (ioe của practiceFor, examItems; phần tự
+     chọn, Phiên 9aa, L54): cuối kì I lớp 4 "13 bài ôn", lớp 6 "16 bài ôn". */
   const practiceCount = ({ mods, bks }) => mods.length + bks.filter((b) => !b.pool).length;
   /* Nhóm (kì thi) chỉ có đề thi thử: mọi đề cố định là đề tính điểm (Phiên K5), không có bài ôn dạng trang (bài ôn IOE tự chọn không
      tính). Nhóm đó ghi "16 đề thi thử", tiến độ "Đã làm 2/16 đề" (Phiên UX22, X65); nhóm khác "16 bài ôn". */
@@ -829,9 +830,23 @@
   // nhóm, kì thường chỉ có bài ôn IOE (bố mẹ chỉ gắn bài ôn IOE): "1 bài ôn tự chọn" thay cho "0 bài ôn"
   const countTxt = (it) => { const n = practiceCount(it), o = (it.ioe || []).length;
     return !n && o && !it.mods.length && !it.bks.length ? o + " bài ôn tự chọn" : n + (mockOnly(it) ? " đề thi thử" : " bài ôn"); };
+  /* Số đề của một nhóm, một kì (dòng ngày của nhóm ở bên "Làm đề như thi" của tab Bài ôn, thẻ kì thi; Phiên UX23a, UX23c): đề cố định, "13
+     đề"; mọi đề cố định là đề thi thử: "16 đề thi thử"; chỉ có đề ngẫu nhiên thì đếm đề ngẫu nhiên. */
+  const deTxt = (bks) => { const n = bks.filter((b) => !b.pool).length || bks.length; return n + (mockOnly({ mods: [], bks }) ? " đề thi thử" : " đề"); };
+  /* Nhãn số bài trên thẻ kì thi (eventRow; Phiên UX23c, X69). Biết khối: đếm như nhóm của kì ở tab Bài ôn, nối bằng " · ": bài ôn dạng
+     trang thường ("1 bài ôn"), chủ đề (topicRefs của topicsOf, như dòng ngày bên "Ôn theo chủ đề": "70 chủ đề"), đề (deTxt, như bên "Làm đề
+     như thi"): cuối kì I lớp 4 "70 chủ đề · 13 đề", giữa kì I lớp 4 "1 bài ôn · … chủ đề · … đề", thi vào 10 "5 chủ đề · 16 đề thi thử", kì
+     không có chủ đề "13 đề", kì IOE "1 bài ôn"; phần nào là 0 thì bỏ; bài ôn IOE của kì thường (phần tự chọn) không đếm, kì thường chỉ có bài
+     ôn IOE không có nhãn (như trước). Tab "Mọi khối", "Cả hai khối" của Lịch thi không chọn khối: kì chỉ của một khối đếm theo khối đó (cùng
+     chữ với tab của khối); kì chung nhiều khối (IOE) thì không biết khối: countTxt ("2 bài ôn") như trước. */
+  function evCountTxt(e, g) {
+    if (g == null && (e.grades || []).length === 1) g = e.grades[0];
+    if (g == null) { const p = practiceFor(e, null), it = { mods: p.mods, bks: p.bks }; return practiceCount(it) ? countTxt(it) : ""; }
+    const it = examItems(e, g), nT = topicRefs(topicsOf(e, g, it)).length;
+    return [it.mods.length ? it.mods.length + " bài ôn" : "", nT ? nT + " chủ đề" : "", it.bks.length ? deTxt(it.bks) : ""].filter(Boolean).join(" · ");
+  }
   function eventRow(e, opts) {
-    const st = status(e), g = opts && opts.grade;
-    const { mods, bks } = practiceFor(e, g), nPr = practiceCount({ mods, bks });
+    const st = status(e), g = opts && opts.grade, cnt = evCountTxt(e, g);
     // tiến độ của con (examProg, Phiên UX23b): "Đã ôn 3/70 chủ đề · làm 1/13 đề"; opts.results: mọi kết quả của con (cả tự chấm)
     const extra = opts && opts.student && e.kind !== "moc" ? examProg(e, opts.student, opts.results || []) : null;
     const dd = !e.start ? `<span class="d">?<small>chưa có</small></span>` : `<span class="d">${dm(e.start)}<small>${e.end && e.end !== e.start ? "đến " + dm(e.end) : WD[pd(e.start).getDay()]}</small></span>`;
@@ -841,7 +856,7 @@
         <span class="tags">${e.kind !== "moc" ? `<span class="tag ${e.kind === "ioe" ? "ioe" : ""}">${esc(KIND[e.kind] || e.kind)}</span>` : `<span class="tag moc">Mốc năm học</span>`}
           ${e.tentative && e.start ? `<span class="tag warn">Dự kiến</span>` : ""}
           ${st === "now" ? `<span class="tag warn">Đang diễn ra</span>` : st === "future" && e.kind !== "moc" ? `<span class="tag">Còn ${daysTo(e)} ngày</span>` : ""}
-          ${nPr ? `<span class="tag">${countTxt({ mods, bks })}</span>` : ""}</span>
+          ${cnt ? `<span class="tag">${nb(cnt)}</span>` : ""}</span>
         ${extra && extra.txt ? `<span class="small ready${extra.done ? " good" : ""}">${extra.txt}</span>` : ""}
         ${e.subjects && e.subjects.length ? `<span class="small muted">${esc(e.subjects.join(", "))}</span>` : ""}</span>
     </button>`;
@@ -958,6 +973,9 @@
       return { subject, file, code, list: names.map((t) => ({ t, n: Math.min(Quiz.TOPIC_N, byT.get(t)[1]), ref: topicRef(g, code, t), href: topicHref(g, code, t) })) };
     });
   }
+  /* Mã đề "Ôn chủ đề" của các chủ đề của topicsOf, mỗi mã một lần: một cách đếm cho dòng ngày của nhóm kì ở bên "Ôn theo chủ đề" ("70 chủ
+     đề"), nhãn trên thẻ kì thi (evCountTxt, Phiên UX23c) và tiến độ chủ đề (topicProgress: "Đã ôn 3/70 chủ đề"), nên ba chỗ luôn cùng số. */
+  const topicRefs = (tp) => [...new Set(tp.flatMap((x) => x.list.map((y) => y.ref)))];
   /* Trạng thái một chủ đề với một học sinh: full là kết quả gần nhất của đề "Ôn chủ đề" đó (refId) mà mode không phải "part" (lượt dừng giữa
      chừng) hay "self"; part là kết quả "part" gần nhất, chỉ khi nó mới hơn full. Đã ôn = có full (lúc nào trong năm học cũng được; chủ đề ở
      hai kì cùng refId nên tính cho cả hai). Kết quả lưu trước UX23a không phân biệt lượt dừng giữa chừng nên tính là đã ôn. */
@@ -972,7 +990,7 @@
   /* Tiến độ chủ đề của một kì: { done, total, p, unit: "chủ đề", verb: "Đã ôn" } (progTxt: "Đã ôn 3/70 chủ đề · đúng 77%"); p: tỉ lệ câu
      đúng của lượt làm hết gần nhất của mỗi chủ đề đã ôn. tp: topicsOf(e, grade) đã có. */
   function topicProgress(e, grade, results, tp) {
-    const refs = [...new Set((tp || topicsOf(e, grade)).flatMap((x) => x.list.map((y) => y.ref)))];
+    const refs = topicRefs(tp || topicsOf(e, grade));
     let done = 0, r = 0, t = 0;
     refs.forEach((ref) => { const f = topicState(results, ref).full; if (f) { done++; const [a, b] = rtOf(f); r += a; t += b; } });
     return { done, total: refs.length, p: t ? pct(r, t) : null, unit: "chủ đề", verb: "Đã ôn" };
@@ -1060,7 +1078,7 @@
     const all = groups.filter((g) => !optGrp(g)).concat(rest.mods.length || rest.ioe.length || rest.tp.length ? [rest] : [], groups.filter(optGrp));
     if (!all.length) return noBanksBox("noBanks", grade);
     return all.map((g, i) => {
-      const nT = new Set(g.tp.flatMap((x) => x.list.map((y) => y.ref))).size, pick = pickMod(g);
+      const nT = topicRefs(g.tp).length, pick = pickMod(g);
       const head = [g.e ? esc(range(g.e)) : "", g.mods.length ? `${g.mods.length} bài ôn` : "", nT ? `${nT} chủ đề` : ""].filter(Boolean).join(" · ");
       const body = `<div class="list">${g.mods.map((m) => modRow(m, canPlay, dn, pick)).join("")}${g.tp.filter((x) => x.list.length).map((x) => tsubHTML(x, res, canPlay, pickRef(g))).join("")}${g.ioe.map((m) => modRow(m, canPlay, dn, pick, true)).join("")}${g.e ? noTopicNote(g.tp) : ""}</div>`;
       return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Chủ đề khác", head, g.e && res && nT ? progBox(topicProgress(g.e, grade, res, g.tp)) : "", body);
@@ -1078,8 +1096,7 @@
     const all = groups.filter((g) => !optGrp(g)).concat(rest.bks.length ? [rest] : [], groups.filter(optGrp));
     if (!all.length) return noBanksBox("noBanks", grade);
     return all.map((g, i) => {
-      const fixed = g.bks.filter((b) => !b.pool), n = fixed.length || g.bks.length;
-      const head = (g.e ? esc(range(g.e)) + " · " : "") + (mockOnly({ mods: [], bks: g.bks }) ? `${n} đề thi thử` : `${n} đề`);
+      const head = (g.e ? esc(range(g.e)) + " · " : "") + deTxt(g.bks);
       return grpHTML(g, optGrp(g) ? all.length === 1 : !i, g.e ? nb(esc(g.e.title)) : "Đề khác", head, g.e && res ? progBox(progressOf(g.e, { grade }, res, true)) : "",
         `<div class="list">${bankRows(g.bks, canPlay, !g.e, dn, pickIn(g), true)}</div>`);
     }).join("");
@@ -1781,9 +1798,9 @@
 
   /* ================= CHI TIẾT KÌ THI =================
      Học sinh xem kì thi của mình (Lịch thi; Phiên UX23a): thay danh sách bài ôn bằng dòng tiến độ "Đã ôn 3/70 chủ đề · làm 1/13 đề"
-     (#evProg, examProg như thẻ kì thi; chưa ôn, chưa làm gì thì không có) và nút a.btn.sm#evPractice "Ôn cho kì này" tới #/practice?ki=<mã kì thi> (tab Bài
-     ôn mở nhóm của kì đó). Bố mẹ, quản trị: danh sách bài ôn, đề như trước (practiceList, tên "Đề N", "Đề trộn"). Nút "Thêm vào lịch điện
-     thoại" (icsBox) giữ nguyên. */
+     (#evProg, examProg như thẻ kì thi; chưa ôn, chưa làm gì thì không có) và ngay dưới là link a.linkbtn#evPractice "Ôn cho kì này →" tới
+     #/practice?ki=<mã kì thi> (tab Bài ôn mở nhóm của kì đó). Link là hành động thứ ba (Phiên UX23c, X70): nút "Thêm vào lịch điện thoại"
+     (icsBox, nền nhạt) là nút phụ duy nhất của hộp. Bố mẹ, quản trị: danh sách bài ôn, đề như trước (practiceList, tên "Đề N", "Đề trộn"). */
   function openEvent(id, grade, student) {
     const e = Store.event(id); if (!e) return;
     const u = Store.sessionUser();
@@ -1800,7 +1817,7 @@
       ${e.subjects && e.subjects.length ? `<p>Môn: ${esc(e.subjects.join(", "))}</p>` : ""}
       ${e.scope ? `<p class="small">Phạm vi: ${esc(e.scope)}</p>` : ""}
       ${e.note ? `<p class="small muted">${esc(e.note)}</p>` : ""}
-      ${e.kind === "moc" ? "" : mine ? `${prog ? `<p class="small prog-txt" id="evProg">${prog}</p>` : ""}<div class="row"><a class="btn sm" id="evPractice" href="#/practice?ki=${encodeURIComponent(e.id)}">Ôn cho kì này</a></div>`
+      ${e.kind === "moc" ? "" : mine ? `${prog ? `<p class="small prog-txt" id="evProg">${prog}</p>` : ""}<a class="linkbtn" id="evPractice" href="#/practice?ki=${encodeURIComponent(e.id)}">Ôn cho kì này →</a>`
         : `<div class="label">Bài ôn cho kì này</div>${practiceList(examItems(e, g), canPlay, false, res, null)}`}
       ${u.role === "admin" ? `<div class="row"><a class="btn sm" href="#/admin/event/${esc(e.id)}">Sửa kì thi</a></div>` : ""}`;
     const old = $("#evDetail"); if (old) old.remove();
