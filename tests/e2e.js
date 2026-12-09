@@ -1131,7 +1131,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && / · 13 đề$/.test(f9e.l4.grpHead) && /\|\d+ chủ đề · 13 đề\|/.test("|" + f9e.l4.calTags + "|")
     && f9e.l6.taOther.join() === "Giữa kì I · Đề 1,Giữa kì I · Đề 2,Giữa kì I · Đề trộn" && f9e.l6.taCk1.join() === "Đề 1,Đề 2,Đề trộn" && f9e.l6.thu.join() === "Đề thử nghiệm · Các dạng câu mới"
     && f9e.l6.aria.some((x) => x.startsWith("Tiếng Anh 6 · Giữa kì I · Đề 1")) && !f9e.l6.aria.some((x) => /·.*·.*·/.test(x))
-    && Object.values(f9e.nb).every((s) => /·/.test(s) && !/[^\u00a0]·/.test(s)) && f9e.nb.h1 === "Toán 6\u00a0· Cuối kì I\u00a0· Đề\u00a0trộn";
+    && Object.values(f9e.nb).every((s) => /·/.test(s) && !/[^\u00a0]·/.test(s)) && f9e.nb.h1 === "Toán 6\u00a0· Cuối\u00a0kì\u00a0I\u00a0· Đề\u00a0trộn"; // tên kì giữ liền (Phiên UX24, X74)
 
   step("random exam by matrix (K3)");
   /* Đề ngẫu nhiên (mục có pool trong data/banks/index.js; tên hiển thị "Đề trộn", Phiên UX23a): hàng Toán của kì cuối kì I lớp 6 có
@@ -1759,7 +1759,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
         && (await txt("#qzProg")) === "1 of 25" && !(await p.$("#qzExit"));
       for (let k = 0; k < 2; k++) { if (await p.$("#qzFill")) await p.fill("#qzFill", "x"); else await p.click(".opt >> nth=0"); r.examBtn = (await txt("#qzGo")) === "Answer" && (await txt("#qzSkip")) === "Skip"; await p.click("#qzGo"); }
       await p.evaluate(() => history.back()); await p.waitForSelector("#leaveBox");
-      await check("hộp rời trang, làm như thi"); r.leaveExam = (await txt("#leaveBox")) === "Finish the test and leave?Unanswered questions count as wrong. Finish testKeep going";
+      await check("hộp rời trang, làm như thi"); r.leaveExam = (await txt("#leaveBox")) === "Finish the test and leave?Unanswered questions count as wrong. Finish testKeep going Save and finish later →"; // link "Để sau" (Phiên UX24, X71)
       await p.click("#leaveNo"); await p.click("#qzSubmit");
       r.exitExam = (await txt("#qzFb .confirm")) === "Finish test now? 23 questions are not done and will count as wrong.Finish testKeep going"; // 9n: ghi số câu còn trống
       if (!snapped("nop-bai")) await snap("nop-bai");
@@ -6934,12 +6934,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && nb("English 4 · End-of-term 1 · Mixed test") === `English 4${S}· End${H}of${H}term${S}1${S}· Mixed${S}test` && nb("English 6 · Mid-term 2 · Test 1") === `English 6${S}· Mid${H}term${S}2${S}· Test${S}1`
       && nb("English 6 · Mid-term 1 · Test 2") === `English 6${S}· Mid${H}term${S}1${S}· Test${S}2` && nb("English 6 · End-of-year · Test 3") === `English 6${S}· End${H}of${H}year${S}· Test${S}3`
       && nb("Toán 9 · Thi thử vào 10 · Đề 3") === `Toán 9${S}· Thi thử vào 10${S}· Đề${S}3` && nb("English 12 · Mock Graduation Exam · Test 2") === `English 12${S}· Mock Graduation Exam${S}· Test${S}2`;
-    // tên hiển thị (Quiz.title) qua nb, như h1 của màn mở đề (esc không đổi gì: tên đề không có & < > " ')
+    // tên hiển thị (Quiz.title) qua nb, như h1 của màn mở đề; fit đặt bằng textContent nên chữ hiện ra đúng bằng nb(esc(tên)) mà màn mở đề
+    // đặt bằng innerHTML (esc chỉ đổi kí tự đặc biệt của HTML như & < > " thành thực thể, nb không đụng tới; ví dụ “GDKT&PL 12 · …”)
     ux24.titles = { vi: [], en: [] };
     w.ONTAP_SEED_BANKS.forEach((b) => { ux24.titles.vi.push(nb(w.Quiz.title(b, "vi"))); if (w.Quiz.lang(b) === "en") ux24.titles.en.push(nb(w.Quiz.title(b, "en"))); });
     const bk = (id) => w.ONTAP_SEED_BANKS.find((b) => b.id === id);
     ux24.want = { vi: nb(w.Quiz.title(bk("toan4-ck1-de1"), "vi")), en: nb(w.Quiz.title(bk("ta4-ck1-de1"), "en")) };
-    ux24.esc = [...ux24.titles.vi, ...ux24.titles.en].filter((t) => /[&<>"']/.test(t)).length;
   }
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
@@ -7196,8 +7196,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     }
     await gp.close();
   }
-  console.log("UX24:", JSON.stringify({ txt: ux24.txt, nb: ux24.nb, esc: ux24.esc, nVi: ux24.titles.vi.length, nEn: ux24.titles.en.length }), "light:", JSON.stringify(ux24.light), "dark:", JSON.stringify(ux24.dark), "problems:", ux24.problems);
-  const ux24OK = !ux24.problems.length && ux24.txt && ux24.nb && !ux24.esc && UX24_SHOTS.every((n) => ux24.shots.includes(n + "-light") && ux24.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+  console.log("UX24:", JSON.stringify({ txt: ux24.txt, nb: ux24.nb, nVi: ux24.titles.vi.length, nEn: ux24.titles.en.length }), "light:", JSON.stringify(ux24.light), "dark:", JSON.stringify(ux24.dark), "problems:", ux24.problems);
+  const ux24OK = !ux24.problems.length && ux24.txt && ux24.nb && UX24_SHOTS.every((n) => ux24.shots.includes(n + "-light") && ux24.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
     const r = ux24[sc], VI = "Để sau, lần tới làm tiếp →", EN = "Save and finish later →", link = (id, t) => `button|linkbtn|button|${t}`;
     const fitOK = (x, n) => x.n === n && !x.split.length && !x.over.length;
     return !r.dialogs.length

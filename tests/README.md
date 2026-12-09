@@ -346,7 +346,7 @@ Bước TA1 làm 3 đề Tiếng Anh có sẵn ở chế độ ôn luyện bằn
 
 ### 4.10 `English test UI in English (TA2)`
 
-Bước TA2: học sinh lớp 4 và lớp 6 làm đề Tiếng Anh ở cả ôn luyện (có câu sai, báo câu sai) và làm như thi (nộp sớm), bài ôn IOE 4 trong khung, phụ huynh xem thử: mọi chữ trong `#view`, `#leaveBox`, `#toast` không có chữ cái tiếng Việt, tên đề, nút, hộp hỏi đúng bảng chữ (từ Phiên UX24: hộp “← Exit” lúc ôn luyện “End practice and see your results? You've answered 3/25 questions.” và hai hộp có link “Save and finish later →”; tên đề tiếng Anh có gạch nối không ngắt U+2011, hàm đọc chữ đổi về “-”); ảnh `tests/screenshots/tieng-anh/ta2-*.png` (bản ghép `ta2-<tên>.jpg`); bài ôn lớp 4 vẫn tiếng Việt.
+Bước TA2: học sinh lớp 4 và lớp 6 làm đề Tiếng Anh ở cả ôn luyện (có câu sai, báo câu sai) và làm như thi (nộp sớm), bài ôn IOE 4 trong khung, phụ huynh xem thử: mọi chữ trong `#view`, `#leaveBox`, `#toast` không có chữ cái tiếng Việt, tên đề, nút, hộp hỏi đúng bảng chữ (từ Phiên UX24: hộp “← Exit” lúc ôn luyện “End practice and see your results? You've answered 3/25 questions.”; hộp “← Exit” và hộp rời trang, cả khi làm như thi, có link “Save and finish later →”; tên đề tiếng Anh có gạch nối không ngắt U+2011, hàm đọc chữ đổi về “-”); ảnh `tests/screenshots/tieng-anh/ta2-*.png` (bản ghép `ta2-<tên>.jpg`); bài ôn lớp 4 vẫn tiếng Việt.
 
 Màn làm đề Tiếng Anh (TA2) cũng ở cả hai: bước TA2 của tests/e2e.js và `c8e`–`c8g` của cloud-e2e.js (hồ sơ con thứ hai làm một đề Tiếng Anh; hộp “← Exit” ghi “You've answered 2/25 questions.”, hai hộp có “Save and finish later →”; hàm `text` đổi U+2011 về “-”).
 
@@ -630,7 +630,7 @@ Kiểm thử Phiên UX24 (`docs/CAI-TIEN-UX-4X.md`, mục UX24, X71, X73–X76, 
 
 `audit` ở mọi màn (cờ `ux24OK`). Ảnh 360px sáng/tối ở `tests/screenshots/ux24/`: `dong-mon-lop6`, `chuoi-chua-co`, `chuoi-bat-dau-lai` (khung Q3), `dong-mon` (Q5), `thoat-de-sau` (Q1), `hai-hop`, `hom-nay-de-sau`, `roi-trang-on-luyen`, `roi-trang-thi` (Q2), `ten-de` (Q4), `ten-de-en`, `tieng-anh`, bản ghép `<tên>.jpg`, chép sang `docs/hinh-ux24/`.
 
-Các bước cũ đã sửa theo UX24: TA2 (mục 4.10: chữ hộp “← Exit”, link “Save and finish later →”, đổi U+2011 về “-”), UX1 (mục 4.13: chuỗi đã đứt), L38 (mục 4.18: hộp “← Thoát” ghi số câu và có link), UX17 (mục 4.44: chờ tên đề ở `h1` màn mở đề thì đổi U+2011 về “-” trước khi so với `Quiz.title`). `tests/supabase/cloud-e2e.js`: kiểm tra TA2 (`c8f`) đọc chữ mới của hai hộp, hàm `text` đổi U+2011 về “-”.
+Các bước cũ đã sửa theo UX24: TA2 (mục 4.10: chữ hộp “← Exit”, link “Save and finish later →” ở hộp “← Exit” và hộp rời trang, cả khi làm như thi, đổi U+2011 về “-”), UX1 (mục 4.13: chuỗi đã đứt), L38 (mục 4.18: hộp “← Thoát” ghi số câu và có link), `after K3 review (9e)` (L26: `h1` của Đề trộn Toán 6 cuối kì I giữ liền “Cuối kì I” bằng U+00A0), UX17 (mục 4.44: chờ tên đề ở `h1` màn mở đề thì đổi U+2011 về “-” trước khi so với `Quiz.title`). `tests/supabase/cloud-e2e.js`: kiểm tra TA2 (`c8f`) đọc chữ mới của hai hộp, hàm `text` đổi U+2011 về “-”.
 
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 
