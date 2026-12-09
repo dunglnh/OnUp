@@ -133,7 +133,7 @@ const DA = { "đa số": "nhiều", "cây đa": "tên cây", "gốc đa": "tên 
 const YEU_TO = ["hải", "ngư", "sinh", "lâm", "thiên", "đa"]; // yếu tố Hán Việt các câu dùng (yếu tố chung tính bằng code phải có ở đây)
 const chungTieng = (ds) => { const t = ds.map((x) => tieng(x.toLowerCase())); return t[0].filter((x, i) => t[0].indexOf(x) === i && t.every((y) => y.includes(x))); };
 // cước chú, tài liệu tham khảo: ý đúng/sai về kiến thức chung (đọc tay), theo bảng
-const CC_DUNG = [[/lộn xộn|không theo quy ước/, false], [/giải nghĩa .*nguồn/, true], [/chuẩn xác hơn/, true], [/đánh số thứ tự/, true]];
+const CC_DUNG = [[/đánh số thứ tự/, true], [/bài nghị luận đăng báo .*cước chú/, true], [/lộn xộn/, false], [/chưa hề đọc/, false]];
 
 /* ---------- đáp án tính lại bằng code ---------- */
 const yTf = (q, y) => q.o.map((o, i) => { const f = y.filter(([re]) => re.test(o)); assert.equal(f.length, 1, "ý cần đúng một cách tính: " + o); return !!f[0][1](q, i); });
@@ -155,7 +155,7 @@ const CHECKS = [
     q.o.forEach((o) => assert.ok(cs.includes(o) || tachCau(dau).includes(o), "phương án là câu của hai đoạn: " + o));
     return motCai(cs.filter((c) => noiDau(c) && lapLai(dau, c)), "câu mở đầu đoạn sau có từ nối và nhắc lại từ ngữ của đoạn trước"); } },
   { id: S.de2, has: "liên kết với nhau bằng phép thế", right: (q) => motCai(q.o.filter((o) => cungTap(phepLK(o), new Set(["thế"]))), "cặp câu chỉ dùng phép thế") },
-  { id: S.pool, has: "thường đứng đầu câu để nối với câu đứng trước", right: (q) => motCai(q.o.filter((o) => o.split(", ").every((x) => TU_NOI.includes(x))), "nhóm từ ngữ nối") },
+  { id: S.pool, has: "gồm toàn những từ ngữ nối", right: (q) => motCai(q.o.filter((o) => o.split(", ").every((x) => TU_NOI.includes(x))), "nhóm từ ngữ nối") },
   { id: S.pool, has: "câu thứ hai nối với câu đứng trước nó bằng cách nào", right: (q) => {
     const c = tachCau(trich(q)), lap = lapLai(c[0], c[1]);
     assert.ok(lap && !noiDau(c[1]) && !coThe(c[1]) && noiDau(c[2]) === "Nhờ vậy", "câu thứ hai chỉ lặp cụm từ, từ nối ở câu thứ ba");
@@ -190,7 +190,7 @@ const CHECKS = [
     assert.ok(m && m[1].toLowerCase().trim().endsWith(doiTuong.toLowerCase()), "kí hiệu (1) đặt ngay sau từ ngữ được giải thích");
     return motCai(q.o.filter((o) => coCum(o, doiTuong)), "cước chú giải nghĩa «" + doiTuong + "»"); } },
   { id: S.de2, has: "mục «Tài liệu tham khảo» thường được đặt ở đâu", right: (q) => motCai(q.o.filter((o) => /cuối|kết thúc/.test(o)), "đặt sau phần kết thúc") },
-  { id: S.pool, has: "Một cước chú hoàn chỉnh thường gồm", right: (q) => motCai(q.o.filter((o) => /^Kí hiệu/.test(o) && /hai chấm/.test(o)), "các thành phần của cước chú") },
+  { id: S.pool, has: "Một cước chú giải nghĩa từ ngữ thường gồm", right: (q) => motCai(q.o.filter((o) => /^Kí hiệu/.test(o) && /hai chấm/.test(o)), "các thành phần của cước chú") },
   { id: S.pool, has: "Cước chú trong văn bản thông tin giúp gì", right: (q) => motCai(q.o.filter((o) => /chỗ khó|còn lạ/.test(o)), "hiểu chỗ khó") },
   { id: S.pool, has: "Cước chú dưới đây (người soạn viết) cho người đọc biết điều gì", right: (q) => {
     assert.ok(/^\(\d\) Số liệu dẫn theo /.test(trich(q)), "cước chú ghi nguồn của số liệu");
@@ -200,7 +200,7 @@ const CHECKS = [
     assert.ok(m, "mục tài liệu tham khảo ghi tác giả (năm), tên tài liệu, nhà xuất bản, nơi xuất bản");
     const co = { "tác giả": /[Tt]ên tác giả/, "năm": /[Nn]ăm/, "nơi": /[Nn]ơi/ };
     return motCai(q.o.filter((o) => !Object.values(co).some((re) => re.test(o))), "thông tin không có trong mục"); } },
-  { id: S.pool, has: "Phần ghi tài liệu tham khảo ở sau cùng văn bản có ích gì", right: (q) => motCai(q.o.filter((o) => /đáng tin/.test(o)), "độ tin cậy") },
+  { id: S.pool, has: "Mục tài liệu tham khảo của một văn bản thông tin có ích gì", right: (q) => motCai(q.o.filter((o) => /đáng tin/.test(o)), "độ tin cậy") },
   { id: S.pool, has: "Khi dẫn nguyên văn ý kiến của một nhà khoa học", right: (q) => motCai(q.o.filter((o) => /ngoặc kép/.test(o) && /ghi rõ tên/.test(o)), "ngoặc kép, ghi tên") },
   { id: S.pool, has: "Chữ số (3) đặt sau cụm từ", right: (q) => { assert.ok(/[^\s]\(3\)/.test(trich(q))); return motCai(q.o.filter((o) => /chú thích riêng/.test(o)), "kí hiệu đánh dấu"); } },
   { id: S.pool, has: "Mỗi ý sau nói về cước chú và tài liệu tham khảo", right: (q) => yTf(q, CC_DUNG.map(([re, v]) => [re, () => v])) },
