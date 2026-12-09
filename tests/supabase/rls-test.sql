@@ -181,7 +181,22 @@ select t.ok(t.rows($$update profiles set name = 'Bin Bin', avatar = '🦊', pin_
 select t.blocked($$update profiles set locked = true$$, 'PA đổi cờ locked');
 select t.blocked($$update profiles set family_id = t.id('FB')$$, 'PA chuyển hồ sơ sang nhà khác');
 select t.blocked($$update profiles set created_at = '2000-01-01'$$, 'PA đổi thời điểm tạo');
+-- môn học của con khối 10–12 (Phiên UX20, supabase/cap-nhat-ux20.sql): cột subjects, tn_subjects
+select t.ok((select subjects = '{}' and tn_subjects = '{}' from profiles where name = 'Cả'), 'hồ sơ mới: chưa chọn môn học (hai mảng trống)');
+select t.ok(t.rows($$update profiles set subjects = '{Vật lí,Hóa học,Sinh học,Tin học}', tn_subjects = '{Vật lí,Hóa học}' where name = 'Cả'$$) = 1, 'PA lưu môn lựa chọn, môn thi tốt nghiệp tự chọn của con');
+select t.ok((select subjects = '{Vật lí,Hóa học,Sinh học,Tin học}' and tn_subjects = '{Vật lí,Hóa học}' from profiles where name = 'Cả'), 'đọc lại đúng môn đã lưu');
+select t.blocked($$update profiles set subjects = array(select 'Môn ' || i from generate_series(1, 11) i) where name = 'Cả'$$, 'quá 10 môn lựa chọn');
+select t.blocked($$update profiles set tn_subjects = array(select 'Môn ' || i from generate_series(1, 11) i) where name = 'Cả'$$, 'quá 10 môn thi tự chọn');
+select t.blocked($$update profiles set tn_subjects = array[null]::text[] where name = 'Cả'$$, 'tên môn trống (null)');
+select t.blocked($$update profiles set subjects = array[repeat('x', 401)] where name = 'Cả'$$, 'tên môn quá dài (tổng quá 400 kí tự)');
+select t.blocked($$update profiles set subjects = null where name = 'Cả'$$, 'môn học không để null');
+select t.ok(has_column_privilege('authenticated', 'profiles', 'subjects', 'insert') and has_column_privilege('authenticated', 'profiles', 'subjects', 'update')
+  and has_column_privilege('authenticated', 'profiles', 'tn_subjects', 'insert') and has_column_privilege('authenticated', 'profiles', 'tn_subjects', 'update')
+  and not has_column_privilege('authenticated', 'profiles', 'locked', 'update'), 'grant theo cột: authenticated thêm, sửa được subjects, tn_subjects; không sửa được locked');
 select t.ok(t.rows($$delete from profiles where name = 'Cả'$$) = 1 and t.n('select * from profiles') = 4, 'PA xóa hồ sơ con');
+select t.ok(t.rows($$insert into profiles (name, grade, subjects, tn_subjects) values ('Linh', 12, '{Vật lí,Hóa học}', '{Hóa học}')$$) = 1, 'PA thêm hồ sơ con kèm môn học');
+select t.ok((select subjects = '{Vật lí,Hóa học}' and tn_subjects = '{Hóa học}' from profiles where name = 'Linh'), 'hồ sơ thêm kèm môn học: đúng môn đã gửi');
+select t.ok(t.rows($$delete from profiles where name = 'Linh'$$) = 1 and t.n('select * from profiles') = 4, 'xóa lại hồ sơ vừa thêm');
 reset role;
 insert into t.ids select 'BIN', id from profiles where name = 'Bin Bin';
 insert into t.ids select 'NA', id from profiles where name = 'Na';
@@ -252,6 +267,7 @@ select t.ok(my_family_id() = t.id('FB'), 'PB: gia đình B');
 select t.ok(t.n('select id from families') = 1 and t.n('select * from profiles') = 0 and t.n('select * from results') = 0
   and t.n('select * from exam_events') = 0 and t.n('select * from question_banks') = 0, 'PB không thấy gì của nhà A');
 select t.ok(t.rows($$update profiles set name = 'hack' where id = t.id('BIN')$$) = 0, 'PB không sửa hồ sơ nhà A');
+select t.ok(t.rows($$update profiles set subjects = '{Tin học}', tn_subjects = '{Tin học}' where id = t.id('BIN')$$) = 0, 'PB không sửa môn học của hồ sơ nhà A');
 select t.ok(t.rows($$delete from profiles where id = t.id('BIN')$$) = 0, 'PB không xóa hồ sơ nhà A');
 select t.ok(t.rows($$delete from results$$) = 0 and t.rows($$delete from exam_events$$) = 0, 'PB không xóa kết quả, lịch thi nhà A');
 select t.ok(t.rows($$update families set display_name = 'hack' where id = t.id('FA')$$) = 0, 'PB không sửa tài khoản A');

@@ -688,7 +688,7 @@ Theo mốc chủ app chốt ngày 21/10/2026 (mục 4): **G0 → B1** làm trong
 
 Việc hành chính chủ app tự làm (ngày cụ thể ở việc 9, mục 2 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md)); việc nào chưa xong thì lùi ngày mở bán, dùng thử vẫn chạy đến hết kì thi:
 - Supabase: giữ gói Free đến khi bắt đầu thu tiền (quyết định 18/10/2026), lên gói Pro trước ngày mở bán (dự án không bị tạm dừng, có sao lưu hằng ngày). Trước đó xuất CSV hằng tuần, mở app ít nhất mỗi tuần một lần ([HUONG-DAN-SUPABASE.md](HUONG-DAN-SUPABASE.md), mục “Gói và đề trả phí”); trước khi mở dùng thử, chủ app xem lại có nên lên Pro sớm hơn không.
-- Trang Điều khoản và Quyền riêng tư theo Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 1/1/2026) có từ G0, trước khi mở dùng thử; nhờ người hiểu luật xem lời. App đã chỉ thu tên hiển thị, khối, lớp; phụ huynh là người tạo hồ sơ của con.
+- Trang Điều khoản và Quyền riêng tư theo Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 1/1/2026) có từ G0, trước khi mở dùng thử; nhờ người hiểu luật xem lời. App đã chỉ thu tên hiển thị, khối, lớp (con lớp 10–12 thêm môn học lựa chọn, môn thi tốt nghiệp tự chọn: Phiên UX20); phụ huynh là người tạo hồ sơ của con.
 - Hỏi kế toán về thuế hộ, cá nhân kinh doanh, hóa đơn (tháng 3–4/2027).
 - Thông báo website bán hàng với Bộ Công Thương tại online.gov.vn (không mất phí, cần mã số thuế cá nhân), sau G1, khi trang đã có màn Nâng cấp và Điều khoản đủ phần thanh toán (tháng 5/2027).
 

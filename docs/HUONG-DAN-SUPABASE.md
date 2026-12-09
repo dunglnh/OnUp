@@ -147,8 +147,9 @@ Project đã cài từ trước thì **không** chạy lại `supabase/schema.sq
 | `supabase/cap-nhat-k2.sql` | K2 (dạng câu mới) | `results.r` nhận số lẻ đến 0,01 (câu đúng/sai 4 ý, nối cột chấm từng ý); thêm cột `passages` (đoạn đọc dùng chung) cho `question_banks`, `paid_banks`; `import_local` chuyển cả hai | Kết quả có số câu đúng lẻ được làm tròn trước khi lưu; ngân hàng tự nhập có “Đoạn đọc:” chưa lưu được |
 | `supabase/cap-nhat-r1.sql` | R1 (nút “Báo câu này sai”) | Thêm bảng `question_reports` (câu bị báo sai), trigger (tối đa 30 báo cáo mỗi ngày mỗi gia đình) và RLS (gia đình chỉ thêm, đọc của mình; chủ app đọc tất cả, đổi trạng thái) | App vẫn chạy; bấm Gửi báo cáo thì báo “Máy chủ chưa cập nhật để nhận báo cáo”; tab Câu bị báo ở trang admin báo chưa có bảng |
 | `supabase/cap-nhat-lich.sql` | Lịch các khối mới (kì thi của lớp 5, 7–12) | Thêm cột `families.seed_events_seen` (kì thi của lịch mặc định mà tài khoản đã xét, phụ huynh sửa được); nâng trần số mã đã xét của `seed_banks_seen`, `seed_events_seen` lên 5 000 và số đề gắn vào một kì thi lên 500; `import_local` gộp thêm `seedEventsSeen` | App vẫn chạy, tài khoản mới vẫn có đủ lịch; nhưng gia đình đang dùng **không nhận** kì thi mới của lịch mặc định (lớp 5, 7–12, thi vào 10, thi tốt nghiệp) và các đề gắn vào kì thi mới, đến khi chạy file này |
+| `supabase/cap-nhat-ux20.sql` | UX20 (môn học của con lớp 10–12) | Thêm cột `profiles.subjects` (môn lựa chọn), `profiles.tn_subjects` (môn thi tốt nghiệp tự chọn, lớp 12), mỗi cột là danh sách tên môn, hồ sơ đang có nhận danh sách trống; phụ huynh thêm, sửa được hai cột | App vẫn chạy như trước phiên này: không có thẻ “Môn học” ở trang Tài khoản của con, form hồ sơ, không có lời nhắc chọn môn; con lớp 10–12 thấy đủ các môn |
 
-Kiểm tra sau khi chạy: **Table Editor → results**, cột `r` có kiểu `numeric`; **question_banks** có cột `passages`; có bảng **question_reports**; **families** có cột `seed_events_seen`.
+Kiểm tra sau khi chạy: **Table Editor → results**, cột `r` có kiểu `numeric`; **question_banks** có cột `passages`; có bảng **question_reports**; **families** có cột `seed_events_seen`; **profiles** có cột `subjects`, `tn_subjects`.
 
 ## Tự kiểm tra sau khi cài
 
@@ -159,7 +160,7 @@ Kiểm tra sau khi chạy: **Table Editor → results**, cột `r` có kiểu `n
 
 ## Bảo mật và quyền riêng tư
 
-- Máy chủ lưu: tên đăng nhập, tên hiển thị của tài khoản; tên, hình, khối, lớp của hồ sơ con; kết quả làm bài; câu bị báo sai (nội dung câu, lí do, ghi chú người báo gõ). Không có email, số điện thoại, ngày sinh, ảnh. Thông tin liên lạc của phụ huynh (nếu cần) ghi trong **ghi chú admin**, chỉ chủ app đọc được.
+- Máy chủ lưu: tên đăng nhập, tên hiển thị của tài khoản; tên, hình, khối, lớp của hồ sơ con (con lớp 10–12 thêm môn học lựa chọn và môn thi tốt nghiệp tự chọn, Phiên UX20); kết quả làm bài; câu bị báo sai (nội dung câu, lí do, ghi chú người báo gõ). Không có email, số điện thoại, ngày sinh, ảnh. Thông tin liên lạc của phụ huynh (nếu cần) ghi trong **ghi chú admin**, chỉ chủ app đọc được.
 - Quyền được kiểm tra trên máy chủ (RLS): mỗi tài khoản chỉ đọc/ghi dữ liệu của gia đình mình; phụ huynh không tự đổi gói, trạng thái; tài khoản bị khóa không đọc/ghi được gì và không đăng nhập được. Chủ app xem danh sách tài khoản, số hồ sơ con, khối, lần dùng gần nhất và các câu bị báo sai (không kèm tên hồ sơ con), **không** xem bài làm của các con.
 - Mật khẩu do Supabase Auth băm và giới hạn số lần thử sai. Đặt lại mật khẩu ở trang admin thì mọi máy đang đăng nhập tài khoản đó bị đăng xuất.
 - PIN của hồ sơ con chỉ để anh em khỏi dùng nhầm hồ sơ, **không phải bảo mật**.
@@ -176,6 +177,7 @@ Kiểm tra sau khi chạy: **Table Editor → results**, cột `r` có kiểu `n
 | Trang admin báo “chỉ dùng với bản đám mây” | `js/config.js` chưa điền URL và khóa (bước 7). |
 | Tab Câu bị báo báo “chưa có bảng”; app báo “Máy chủ chưa cập nhật để nhận báo cáo” | Chưa chạy `supabase/cap-nhat-r1.sql` (mục “Cập nhật máy chủ”). |
 | Gia đình đang dùng không thấy kì thi của lớp 5, 7–12 trong Lịch thi dù đã có con học khối đó | Chưa chạy `supabase/cap-nhat-lich.sql` (mục “Cập nhật máy chủ”); chạy xong, mở lại app là có. |
+| Con lớp 10–12 không thấy thẻ “Môn học” ở trang Tài khoản, form hồ sơ không có ô chọn môn | Chưa chạy `supabase/cap-nhat-ux20.sql` (mục “Cập nhật máy chủ”); chạy xong, mở lại app là có. |
 | Lỗi `42501` “permission denied for table …” (ở **Logs** của hàm `admin`, hoặc app báo chưa lưu được) | Bảng thiếu quyền (grant). Kiểm tra đã chạy đủ các file `cap-nhat-*.sql` (mục “Cập nhật máy chủ”); còn lỗi thì ghi tên bảng vào GitHub Issues để sửa file cập nhật. |
 | Gọi hàm `admin` báo lỗi 401 | Chưa tắt **Verify JWT** (bước 5.4), hoặc phiên đăng nhập đã hết hạn: đăng nhập lại. |
 | Gọi hàm `admin` báo lỗi máy chủ | Xem **Edge Functions → admin → Logs**. Kiểm tra đã chạy `schema.sql` (bước 2). |

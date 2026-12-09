@@ -9,7 +9,9 @@
      cloud-e2e.js gọi máy chủ giả qua exposeFunction, không qua mạng, nên context.setOffline không làm lượt gửi lỗi được.
    be.delayResults = <ms>: lệnh ghi vào bảng results trả lời chậm chừng đó (mạng chậm hơn thời gian app chờ lượt gửi, UX6).
    be.noEventsSeen = true: như máy chủ chưa chạy supabase/cap-nhat-lich.sql (families chưa có cột seed_events_seen: select không trả cột đó,
-     update có cột đó lỗi PGRST204; app bỏ qua bước gộp lịch mặc định). */
+     update có cột đó lỗi PGRST204; app bỏ qua bước gộp lịch mặc định).
+   be.noSubjects = true: như máy chủ chưa chạy supabase/cap-nhat-ux20.sql (profiles chưa có cột subjects, tn_subjects: select * không trả hai cột,
+     select ghi tên cột lỗi 42703, insert, update có cột đó lỗi PGRST204; app không cho chọn môn học). */
 "use strict";
 const nodeCrypto = require("crypto");
 
@@ -23,7 +25,8 @@ const GRANT = {
   plans: { select: ALL, insert: ALL, update: ALL, delete: true },
   app_owners: { select: ALL, insert: null, update: null, delete: false },
   families: { select: ALL, insert: null, update: ["display_name", "school_year", "seed_banks_seen", "seed_events_seen"], delete: false },
-  profiles: { select: ALL, insert: ["id", "family_id", "name", "avatar", "grade", "class_name", "pin_hash"], update: ["name", "avatar", "grade", "class_name", "pin_hash"], delete: true },
+  profiles: { select: ALL, insert: ["id", "family_id", "name", "avatar", "grade", "class_name", "pin_hash", "subjects", "tn_subjects"],
+    update: ["name", "avatar", "grade", "class_name", "pin_hash", "subjects", "tn_subjects"], delete: true },
   exam_events: { select: ALL, insert: ALL, update: ALL, delete: true },
   question_banks: { select: ALL, insert: ALL, update: ALL, delete: true },
   results: { select: ALL, insert: ["id", "profile_id", "source", "ref_id", "subject", "label", "mode", "r", "t", "s", "wrong_topics"], update: null, delete: true },
@@ -39,6 +42,15 @@ const fail = (message, code) => ({ data: null, error: { message, code: code == n
 class Fail extends Error { constructor(m, code) { super(m); this.code = code; } }
 const denied = (t) => new Fail("permission denied for table " + t);
 const rlsFail = (t) => new Fail('new row violates row-level security policy for table "' + t + '"');
+// profiles.subjects, profiles.tn_subjects (Phiên UX20): như ràng buộc profiles_subjects_check, profiles_tn_subjects_check trong schema.sql
+const SUBJ_COLS = ["subjects", "tn_subjects"];
+function checkSubj(row) {
+  SUBJ_COLS.forEach((c) => {
+    const x = row[c];
+    if (x === null) throw new Fail(`null value in column "${c}" of relation "profiles" violates not-null constraint`, "23502");
+    if (!Array.isArray(x) || x.length > 10 || x.some((v) => v == null) || x.join("").length > 400) throw new Fail(`new row for relation "profiles" violates check constraint "profiles_${c}_check"`, "23514");
+  });
+}
 
 function createBackend() {
   const T = {}; Object.keys(PK).forEach((k) => (T[k] = []));
@@ -123,6 +135,8 @@ function createBackend() {
       if (!row.name || row.name.length > 40) throw new Fail('new row for relation "profiles" violates check constraint "profiles_name_check"', "23514");
       if (!(Number.isInteger(+row.grade) && row.grade >= 1 && row.grade <= 12)) throw new Fail('new row for relation "profiles" violates check constraint "profiles_grade_check"', "23514");
       row.avatar = row.avatar || "🐣"; row.class_name = row.class_name || ""; row.pin_hash = row.pin_hash == null ? null : row.pin_hash;
+      SUBJ_COLS.forEach((c) => { if (row[c] === undefined) row[c] = []; });
+      checkSubj(row);
       row.locked = false; row.import_key = row.import_key || null;
       // thời điểm tạo tăng dần (như clock_timestamp()), để thứ tự khóa hồ sơ ổn định
       lastCreated = Math.max(+now(), lastCreated + 1);
@@ -191,6 +205,7 @@ function createBackend() {
       ["seed_banks_seen", "seed_events_seen"].forEach((c) => { if (c in patch && (!Array.isArray(patch[c]) || patch[c].length > 5000)) throw new Fail(`new row for relation "families" violates check constraint "families_${c}_check"`, "23514"); });
     }
     if (table === "profiles" && "name" in patch) row.name = String(row.name).trim();
+    if (table === "profiles" && SUBJ_COLS.some((c) => c in patch)) checkSubj(row);
     if (table === "paid_banks") row.updated_at = iso();
   }
   function removeRow(table, row) {
@@ -223,11 +238,14 @@ function createBackend() {
     if (!cols || cols === "*") out = clone(row);
     else { out = {}; cols.split(",").map((c) => c.trim()).forEach((c) => (out[c] = row[c] === undefined ? null : clone(row[c]))); }
     if (table === "families" && be.noEventsSeen) delete out.seed_events_seen; // máy chủ chưa có cột
+    if (table === "profiles" && be.noSubjects) SUBJ_COLS.forEach((c) => delete out[c]);
     return out;
   };
   const pkOf = (table, row, keys) => (keys || PK[table]).map((k) => row[k]).join("|");
   function checkCols(table, op, row, service) {
     if (table === "families" && be.noEventsSeen && "seed_events_seen" in row) throw new Fail("Could not find the 'seed_events_seen' column of 'families' in the schema cache", "PGRST204");
+    const noSubj = table === "profiles" && be.noSubjects && SUBJ_COLS.find((c) => c in row);
+    if (noSubj) throw new Fail(`Could not find the '${noSubj}' column of 'profiles' in the schema cache`, "PGRST204");
     if (service) return;
     const g = GRANT[table];
     if (!g || g[op] == null) throw denied(table);
@@ -242,6 +260,8 @@ function createBackend() {
     if (q.op !== "select" && be.failWrites > 0) { be.failWrites--; throw new Fail(be.failMsg || "TypeError: Failed to fetch", be.failCode || ""); }
     if (q.op !== "select" && table === "results" && be.failResults) throw new Fail("TypeError: Failed to fetch", "");
     if (q.op === "select") {
+      const noSubj = table === "profiles" && be.noSubjects && q.cols && q.cols !== "*" && SUBJ_COLS.find((c) => q.cols.split(",").map((x) => x.trim()).includes(c));
+      if (noSubj) throw new Fail(`column profiles.${noSubj} does not exist`, "42703");
       let rows = T[table].filter((r) => visible(r) && match(r, q.filters));
       q.orders.slice().reverse().forEach(([c, asc]) => rows.sort((a, b) => (a[c] === b[c] ? 0 : (a[c] < b[c] ? -1 : 1) * (asc ? 1 : -1))));
       const [a, b] = q.range || [0, 999];

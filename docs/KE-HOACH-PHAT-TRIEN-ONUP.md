@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1 · phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (9/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #404 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (9/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #405 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -388,6 +388,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 | #402 | Phiên UX23c · Lịch thi đếm chủ đề và đề; chi tiết kì thi một nút phụ (X69, X70) |
 | #403 | Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc (X52, X61) |
 | #404 | Phiên N7-ck2-van: ngân hàng Ngữ văn 7 cuối năm, 93 câu; tests/van7-ck2.js |
+| #405 | Phiên UX20 · Môn học của con, khối 10–12 (X59) |
 
 </details>
 
@@ -395,7 +396,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 
 **Đang làm (từ 18/10/2026):**
 1. **Supabase:**
-   - Chạy một lần, nếu chưa chạy (SQL Editor → dán → Run; xem `docs/HUONG-DAN-SUPABASE.md`): `supabase/cap-nhat-k2.sql`, `supabase/cap-nhat-r1.sql` (sau Phiên R1), `supabase/cap-nhat-lich.sql` (sau PR #113).
+   - Chạy một lần, nếu chưa chạy (SQL Editor → dán → Run; xem `docs/HUONG-DAN-SUPABASE.md`): `supabase/cap-nhat-k2.sql`, `supabase/cap-nhat-r1.sql` (sau Phiên R1), `supabase/cap-nhat-lich.sql` (sau PR #113), `supabase/cap-nhat-ux20.sql` (ngay sau khi Merge Pull Request của Phiên UX20; chưa chạy thì app vẫn chạy, chỉ chưa chọn được môn học cho con lớp 10–12).
    - Giữ gói Free đến khi bắt đầu thu tiền. Gói này không có sao lưu và dự án tự tạm dừng khi cả tuần không ai dùng, nên:
      - mỗi tuần vào Table Editor xuất CSV các bảng `families`, `profiles`, `results`, `exam_events`, `question_banks`, cất vào Google Drive;
      - dịp nghỉ dài (Tết, hè) vẫn mở app ít nhất mỗi tuần một lần; bị tạm dừng thì vào Supabase bấm Restore.
@@ -455,7 +456,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 | — | trước 15/12/2026 (chủ app giữ hạn này ngày 27/11/2026) | **Phiên UX17 · Màn mở đề gọn, nhãn câu giữ đúng chữ** (X54, X55; PO chọn 26/11/2026; đã làm ở PR #395, 8/12/2026, chờ kiểm thử thiết kế) | UX23b, 9x | lời giao việc ở mục 4 (PD viết 27/11/2026; đề xuất, đoạn rà lại ở mục UX17 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung T1–T3 ở Figma); sửa `js/`, `css/` nên chủ app Merge; các phiên 4.x chạy lần lượt, kiểm thử thiết kế ở mục 6 của file đó |
 | — | trước 31/12/2026 | **Phiên UX23c · Lịch thi đếm chủ đề và đề; chi tiết kì thi một nút phụ** (X69, X70; PD tìm ra khi kiểm thử thiết kế UX23 ngày 8/12/2026; đã làm ở PR #402, 9/12/2026, chờ kiểm thử thiết kế) | UX17 | nhỏ; lời giao việc ở mục 4 (PD viết 8/12/2026); đề xuất, “Xong khi” ở mục UX23c, ảnh hiện tại ở mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md); không có khung mới; sửa `js/` nên chủ app Merge |
 | — | trước 31/12/2026 | **Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc** (X52, X61; PO chọn 26/11/2026; đã làm ở PR #403, 9/12/2026, chờ kiểm thử thiết kế) | UX17, UX23c | như UX17 (khung U1–U5); PD đã rà lại X52 theo UX23 ngày 27/11/2026: lượt ôn luyện dừng giữa chừng lưu `mode: "part"`, bỏ “Làm tiếp” của lượt đã dừng, thêm giữ lượt bị ngắt (đóng app, tải lại) để làm tiếp, nhất là đề thi thử |
-| — | trước 20/1/2027 | **Phiên UX20 · Môn học của con, khối 10–12** (X59; PO chọn 26/11/2026; lưu trên máy chủ, cột `profiles.subjects`, `profiles.tn_subjects`) | UX16 | như UX17 (khung V1–V3); `run.sh` chạy lại được từ PR #346; có file `supabase/cap-nhat-ux20.sql` chủ app chạy sau khi Merge; xong trước khi bật khối 10, 11 |
+| — | trước 20/1/2027 | **Phiên UX20 · Môn học của con, khối 10–12** (X59; PO chọn 26/11/2026; lưu trên máy chủ, cột `profiles.subjects`, `profiles.tn_subjects`; đã làm ở PR #405, 9/12/2026, chờ kiểm thử thiết kế) | UX16 | như UX17 (khung V1–V3); `run.sh` chạy lại được từ PR #346; có file `supabase/cap-nhat-ux20.sql` chủ app chạy sau khi Merge; xong trước khi bật khối 10, 11 |
 | — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026) | UX20 | như UX17 (khung W1–W3); trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
 | — | trước 20/2/2027 | **Phiên UX19 · Đường tới kì thi lớn** (X57, X58; PO chọn 26/11/2026) | UX18 | như UX17 (khung Y1, Y2); thẻ `#bigExam` chỉ để xem (PD rà lại 27/11/2026) |
 | — | trước 28/2/2027 | **Phiên UX21 · Làm đề bằng bàn phím** (X60; PO chọn 26/11/2026) | UX19 | như UX17 (khung Z1); không kịp thì làm sau khi mở dùng thử |
@@ -522,7 +523,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 
 </details>
 
-<details><summary>Phiên UX20 · Môn học của con, khối 10–12 (PO chọn 26/11/2026, lưu trên máy chủ; PD thiết kế 27/11/2026; trước 20/1/2027, sau UX16)</summary>
+<details><summary>Phiên UX20 · Môn học của con, khối 10–12 (PO chọn 26/11/2026, lưu trên máy chủ; PD thiết kế 27/11/2026; trước 20/1/2027, sau UX16; đã làm ở PR #405, chờ kiểm thử thiết kế)</summary>
 
 **Phiên UX20 · Môn học của con, khối 10–12 (X59)**
 > Đọc CLAUDE.md (mục “Bản đám mây”, nhất là “Grant khi thêm bảng, cột, hàm”; “Kho dữ liệu”: thêm trường thì có giá trị mặc định khi đọc dữ liệu cũ), mục “Phiên UX20” của docs/CAI-TIEN-UX-4X.md (X59, “Rà lại ngày 27/11/2026”, PO quyết lưu trên máy chủ, “Xong khi”), docs/PERSONA.md (Linh, Mẹ Thu), khung V1–V3 ở section UX20 của Figma (https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-222). Làm cho cả hai bản:
@@ -577,7 +578,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 **Phiên G0 · Chuẩn bị dùng thử: Điều khoản, Quyền riêng tư, dòng dùng thử** (tháng 2/2027, trước B1; xong trước khi mở dùng thử)
 > Đọc CLAUDE.md, mục 9 của docs/THIET-KE-TAI-KHOAN.md và mục 5 của docs/KE-HOACH-NOI-DUNG.md. Dùng thử miễn phí đến: 30/6/2027 (PO chọn ngày 26/11/2026, sau kì thi tốt nghiệp THPT; chủ app muốn ngày khác thì sửa trước khi dán). Không đổi gói, bảng plans, Store.can.
 > - **Trang tĩnh** dieu-khoan.html và quyen-rieng-tu.html: nội dung khung theo Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 1/1/2026), để chủ app sửa lời trước khi Merge:
->   - app chỉ thu những gì ở mục “Bảo mật và quyền riêng tư” của docs/HUONG-DAN-SUPABASE.md: tên đăng nhập, tên hiển thị của gia đình; tên, hình, khối, lớp của hồ sơ con do phụ huynh tạo; kết quả làm bài; câu bị báo sai; ghi chú của chủ app về tài khoản (ví dụ cách liên lạc); không có email, số điện thoại, ngày sinh, ảnh của trẻ;
+>   - app chỉ thu những gì ở mục “Bảo mật và quyền riêng tư” của docs/HUONG-DAN-SUPABASE.md: tên đăng nhập, tên hiển thị của gia đình; tên, hình, khối, lớp của hồ sơ con do phụ huynh tạo (con lớp 10–12 thêm môn học lựa chọn, môn thi tốt nghiệp tự chọn: Phiên UX20); kết quả làm bài; câu bị báo sai; ghi chú của chủ app về tài khoản (ví dụ cách liên lạc); không có email, số điện thoại, ngày sinh, ảnh của trẻ;
 >   - dùng để con ôn và để bố mẹ theo dõi; lưu trên Supabase (Singapore); chủ app không xem bài làm của các con;
 >   - phụ huynh xóa hồ sơ con trong Khu phụ huynh, nhờ chủ app xóa cả tài khoản; liên hệ theo contactText, contactUrl của js/config.js;
 >   - dùng thử miễn phí đến ngày ở trên, sau đó có gói trả phí (không ghi giá).
