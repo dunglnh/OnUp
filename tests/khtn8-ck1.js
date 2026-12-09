@@ -328,7 +328,7 @@ const CHECKS = [
     const that = ca ? voiAcid(ox) && voiBase(ox) : acid ? voiAcid(ox) : base ? voiBase(ox) : assert.fail("không rõ ý: " + s);
     return khong ? !that : that; }) },
   { id: "own", has: "Oxide của nitrogen có công thức", right: (q) => tenTienTo(/công thức ([A-Z][A-Za-z₀-₉]*)\./.exec(q.q)[1]) },
-  { id: "de2", has: "bị lẫn một ít copper(II) sulfate", right: (q) => {
+  { id: "de2", has: "trong cốc còn có cả CuSO₄", right: (q) => {
     // kim loại đứng trước copper trong dãy hoạt động thì đẩy copper ra khỏi muối; để không lẫn muối mới, kim loại đó phải là zinc
     const dung = q.o.filter((o) => DAY.indexOf(o) >= 0 && DAY.indexOf(o) < DAY.indexOf("Cu") && o === "Zn"); assert.ok(q.o.every((o) => DAY.includes(o)), "lựa chọn là kim loại trong dãy");
     assert.ok(q.o.filter((o) => DAY.indexOf(o) < DAY.indexOf("Cu")).length >= 2, "có kim loại khác cũng đẩy được copper (để thấy lí do chọn zinc)");

@@ -140,7 +140,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["SO₃ không phản ứng với dung dịch sodium hydroxide.", "CaO tác dụng được với dung dịch hydrochloric acid tạo thành muối và nước.", "NO phản ứng với dung dịch base, sinh ra muối và nước.", "ZnO tác dụng được với cả dung dịch acid và dung dịch base."],
         a: [false, true, false, true],
         x: "a) Sai: SO₃ là oxide acid, phản ứng với dung dịch base sinh ra muối và nước: SO₃ + 2NaOH → Na₂SO₄ + H₂O. b) Đúng: CaO là oxide base: CaO + 2HCl → CaCl₂ + H₂O. c) Sai: NO là oxide trung tính, không tác dụng với dung dịch acid hay dung dịch base. d) Đúng: ZnO là oxide lưỡng tính.", lv: 2 },
-      { topic: "Muối", type: "mc", q: "Dung dịch zinc sulfate (ZnSO₄) bị lẫn một ít copper(II) sulfate (CuSO₄). Cho kim loại nào sau đây vào dung dịch (rồi lọc bỏ chất rắn) để thu được dung dịch ZnSO₄ không còn lẫn CuSO₄?",
+      { topic: "Muối", type: "mc", q: "Bạn Hà pha một cốc dung dịch ZnSO₄ nhưng trong cốc còn có cả CuSO₄ (dung dịch hơi xanh). Muốn loại hết CuSO₄ mà không để dung dịch có thêm muối mới, Hà nên thả dư kim loại nào sau đây vào cốc, khuấy đều rồi lọc?",
         o: ["Zn", "Cu", "Mg", "Fe"],
         x: "Zn + CuSO₄ → ZnSO₄ + Cu: kẽm đẩy copper ra khỏi muối, tạo thêm ZnSO₄, còn copper sinh ra là chất rắn bị lọc bỏ. Fe, Mg phản ứng với CuSO₄ nhưng tạo ra FeSO₄, MgSO₄ lẫn vào dung dịch; cho Cu vào thì CuSO₄ vẫn còn nguyên.", lv: 3 },
       { topic: "Phân bón hoá học", type: "tf4", q: "Mỗi ý sau về phân bón đúng hay sai?",

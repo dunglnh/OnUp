@@ -2423,6 +2423,23 @@ window.ONTAP_SEED_BANKS = [
       "Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp": [1, 1, 2], "Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào": [1, 1, 1],
       "Trao đổi khí ở sinh vật": [1, 1, 0], "Vai trò của nước và chất dinh dưỡng đối với sinh vật": [1, 0, 1],
       "Trao đổi nước và chất dinh dưỡng ở thực vật và động vật": [2, 1, 1] } } },
+  /* KHTN 7 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck2-khtn). Khối 7 chưa bật nên đề chưa hiện với
+     gia đình. Phạm vi mặc định PO chọn, đối chiếu đề cương, đề học kì II của VietJack, Loigiaihay (nguồn ở mục 7 của
+     docs/KE-HOACH-NOI-DUNG.md): ôn Chương VI, VII (Bài 18–31) 6 câu, chữ chủ đề như kho giữa kì II; trọng tâm Chương VIII (Bài 33–34)
+     5 câu, Chương IX (Bài 36–37) 5 câu, Chương X (Bài 39–42) 9 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note
+     của đề có ghi). Kho câu = 21 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     dụng] 10 – 8 – 7 câu trên 11 chủ đề (Chương VIII, IX mỗi chương một chủ đề theo tên chương; Bài 41–42 gộp; bài thực hành 35, 38
+     không có chủ đề riêng). Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút, nên ô (chủ đề, mức) nào cũng có ít nhất gấp
+     đôi số câu ô đó rút; năm chủ đề mới mỗi chủ đề có từ 10 câu chấm tự động. Không có câu tự luận. */
+  { id: "khtn7-ck2-de1", title: "KHTN 7 · Cuối năm · Đề 1", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
+  { id: "khtn7-ck2-de2", title: "KHTN 7 · Cuối năm · Đề 2", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
+  { id: "khtn7-ck2-ngau-nhien", title: "KHTN 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js",
+    pool: { from: ["khtn7-ck2-de1", "khtn7-ck2-de2"], matrix: {
+      "Nam châm": [1, 0, 0], "Từ trường. Chế tạo nam châm điện đơn giản": [0, 1, 0],
+      "Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp": [0, 0, 1], "Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào": [1, 0, 0],
+      "Trao đổi khí ở sinh vật": [0, 1, 0], "Trao đổi nước và chất dinh dưỡng ở thực vật và động vật": [1, 0, 0], "Cảm ứng ở sinh vật": [2, 2, 1],
+      "Sinh trưởng và phát triển ở sinh vật": [2, 1, 2], "Sinh sản vô tính ở sinh vật": [1, 1, 1], "Sinh sản hữu tính ở sinh vật": [1, 1, 1],
+      "Điều khiển sinh sản. Cơ thể sinh vật là một thể thống nhất": [1, 1, 1] } } },
   /* Lịch sử và Địa lí 7 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–10, Địa lí Bài 1–12; Phiên
      N7-ck1-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 12 câu Lịch sử (Bài 9, 10 mỗi bài 2 câu, các
@@ -2910,11 +2927,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Đo tốc độ", 3, "ck1"], ["Đồ thị quãng đường – thời gian", 6, "ck1"], ["Ảnh hưởng của tốc độ trong an toàn giao thông", 3, "ck1"],
     ["Sóng âm", 3, "ck1"], ["Độ to và độ cao của âm", 6, "ck1"], ["Phản xạ âm, chống ô nhiễm tiếng ồn", 3, "ck1"],
     ["Năng lượng ánh sáng. Tia sáng, vùng tối", 3, "ck1"], ["Sự phản xạ ánh sáng", 3, "ck1"], ["Ảnh của vật qua gương phẳng", 3, "ck1"],
-    ["Nam châm", 10, "gk2"], ["Từ trường. Chế tạo nam châm điện đơn giản", 12, "gk2"],
+    ["Nam châm", 12, "gk2 ck2"], ["Từ trường. Chế tạo nam châm điện đơn giản", 14, "gk2 ck2"],
     ["Khái quát về trao đổi chất và chuyển hoá năng lượng", 10, "gk2"],
-    ["Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp", 10, "gk2"],
-    ["Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào", 10, "gk2"], ["Trao đổi khí ở sinh vật", 10, "gk2"],
-    ["Vai trò của nước và chất dinh dưỡng đối với sinh vật", 10, "gk2"], ["Trao đổi nước và chất dinh dưỡng ở thực vật và động vật", 10, "gk2"]
+    ["Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp", 12, "gk2 ck2"],
+    ["Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào", 12, "gk2 ck2"], ["Trao đổi khí ở sinh vật", 13, "gk2 ck2"],
+    ["Vai trò của nước và chất dinh dưỡng đối với sinh vật", 10, "gk2"],
+    ["Trao đổi nước và chất dinh dưỡng ở thực vật và động vật", 13, "gk2 ck2"], ["Cảm ứng ở sinh vật", 13, "ck2"],
+    ["Sinh trưởng và phát triển ở sinh vật", 14, "ck2"], ["Sinh sản vô tính ở sinh vật", 10, "ck2"],
+    ["Sinh sản hữu tính ở sinh vật", 10, "ck2"], ["Điều khiển sinh sản. Cơ thể sinh vật là một thể thống nhất", 10, "ck2"]
   ],
   "7-lsdl.js": [
     ["Chế độ phong kiến ở Tây Âu", 2, "ck1"], ["Các cuộc phát kiến địa lí", 2, "ck1"], ["Văn hoá Phục hưng và Cải cách tôn giáo", 2, "ck1"],
