@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1 · phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (9/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #402 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (9/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #403 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -386,6 +386,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 | #399 | Phiên N7-gk2-tin-congnghe: ngân hàng Tin học 7, Công nghệ 7 giữa kì II, 100 câu; tests/tin-congnghe7-gk2.js |
 | #401 | Phiên N7-ck2-toan: ngân hàng Toán 7 cuối năm, 100 câu; tests/toan7-ck2.js |
 | #402 | Phiên UX23c · Lịch thi đếm chủ đề và đề; chi tiết kì thi một nút phụ (X69, X70) |
+| #403 | Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc (X52, X61) |
 
 </details>
 
@@ -452,7 +453,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 | 5 | 31/8/2027 | Rà đề theo sách chỉnh sửa năm 2027 (dự trù khoảng 15 phiên, theo danh mục Bộ công bố); Lịch 2027–2028 (khi Bộ, Sở công bố khung năm học); gộp bài ôn dạng trang vào ngân hàng | | trước năm học 2027–2028: khách mua từ tháng 6/2027 dùng đề cho năm học đó (mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Sách”) |
 | — | trước 15/12/2026 (chủ app giữ hạn này ngày 27/11/2026) | **Phiên UX17 · Màn mở đề gọn, nhãn câu giữ đúng chữ** (X54, X55; PO chọn 26/11/2026; đã làm ở PR #395, 8/12/2026, chờ kiểm thử thiết kế) | UX23b, 9x | lời giao việc ở mục 4 (PD viết 27/11/2026; đề xuất, đoạn rà lại ở mục UX17 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung T1–T3 ở Figma); sửa `js/`, `css/` nên chủ app Merge; các phiên 4.x chạy lần lượt, kiểm thử thiết kế ở mục 6 của file đó |
 | — | trước 31/12/2026 | **Phiên UX23c · Lịch thi đếm chủ đề và đề; chi tiết kì thi một nút phụ** (X69, X70; PD tìm ra khi kiểm thử thiết kế UX23 ngày 8/12/2026; đã làm ở PR #402, 9/12/2026, chờ kiểm thử thiết kế) | UX17 | nhỏ; lời giao việc ở mục 4 (PD viết 8/12/2026); đề xuất, “Xong khi” ở mục UX23c, ảnh hiện tại ở mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md); không có khung mới; sửa `js/` nên chủ app Merge |
-| — | trước 31/12/2026 | **Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc** (X52, X61; PO chọn 26/11/2026) | UX17, UX23c | như UX17 (khung U1–U5); PD đã rà lại X52 theo UX23 ngày 27/11/2026: lượt ôn luyện dừng giữa chừng lưu `mode: "part"`, bỏ “Làm tiếp” của lượt đã dừng, thêm giữ lượt bị ngắt (đóng app, tải lại) để làm tiếp, nhất là đề thi thử |
+| — | trước 31/12/2026 | **Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc** (X52, X61; PO chọn 26/11/2026; đã làm ở PR #403, 9/12/2026, chờ kiểm thử thiết kế) | UX17, UX23c | như UX17 (khung U1–U5); PD đã rà lại X52 theo UX23 ngày 27/11/2026: lượt ôn luyện dừng giữa chừng lưu `mode: "part"`, bỏ “Làm tiếp” của lượt đã dừng, thêm giữ lượt bị ngắt (đóng app, tải lại) để làm tiếp, nhất là đề thi thử |
 | — | trước 20/1/2027 | **Phiên UX20 · Môn học của con, khối 10–12** (X59; PO chọn 26/11/2026; lưu trên máy chủ, cột `profiles.subjects`, `profiles.tn_subjects`) | UX16 | như UX17 (khung V1–V3); `run.sh` chạy lại được từ PR #346; có file `supabase/cap-nhat-ux20.sql` chủ app chạy sau khi Merge; xong trước khi bật khối 10, 11 |
 | — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026) | UX20 | như UX17 (khung W1–W3); trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
 | — | trước 20/2/2027 | **Phiên UX19 · Đường tới kì thi lớn** (X57, X58; PO chọn 26/11/2026) | UX18 | như UX17 (khung Y1, Y2); thẻ `#bigExam` chỉ để xem (PD rà lại 27/11/2026) |
@@ -507,7 +508,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 
 </details>
 
-<details><summary>Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc (PO chọn 26/11/2026; PD rà lại theo UX23 và thiết kế 27/11/2026; trước 31/12/2026, sau UX17, UX23c)</summary>
+<details><summary>Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc (PO chọn 26/11/2026; PD rà lại theo UX23 và thiết kế 27/11/2026; trước 31/12/2026, sau UX17, UX23c; đã làm ở PR #403, chờ kiểm thử thiết kế)</summary>
 
 **Phiên UX16 · Làm dở, làm tiếp; lời khen đúng việc (X52, X61)**
 > Đọc CLAUDE.md (quy tắc một chính, một phụ, một thứ ba; “Chốt rời trang”; mọi đọc/ghi localStorage bọc try/catch), mục “Phiên UX16” của docs/CAI-TIEN-UX-4X.md (đoạn “Rà lại ngày 27/11/2026”: đề xuất ngày 11/11 về “Làm tiếp” của lượt ôn luyện đã dừng **không làm nữa**; X52, X61, “Xong khi”), mục UX23 (lượt `mode: "part"` của UX23a, thẻ Hôm nay của UX23b), khung U1–U5 ở section UX16 của Figma (https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-188). Làm cho cả hai bản:
