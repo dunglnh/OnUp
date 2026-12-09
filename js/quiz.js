@@ -3,8 +3,9 @@
      busy(): đang làm dở (làm như thi chưa nộp, hoặc ôn luyện đã trả lời hoặc bỏ qua ít nhất một câu);
      answered(): số câu đã trả lời (câu bấm "Bỏ qua" không tính); submit(): nộp bài như bấm Nộp; count(): số câu của lượt đang làm.
      Nút trên cùng (Phiên UX5, X6): ôn luyện "← Thoát" (#qzExit); làm như thi "Nộp bài" (#qzSubmit, bên phải). Cả hai hỏi lại trong
-     trang trước (chưa trả lời câu nào thì hỏi "Thoát đề?"). Chip đồng hồ "Còn 12:30" (#qzTimer, role="timer", aria-label "Thời gian
-     còn lại", X7) và tiến độ "Câu 9/25" (#qzProg).
+     trang trước (chưa trả lời câu nào thì hỏi "Thoát đề?"). Ôn luyện đã trả lời: hộp hỏi ghi số câu đã làm, có link #qzLater "Để sau,
+     lần tới làm tiếp →" giữ lượt dở (Phiên UX24, X71; xem confirmExit). Chip đồng hồ "Còn 12:30" (#qzTimer, role="timer", aria-label
+     "Thời gian còn lại", X7) và tiến độ "Câu 9/25" (#qzProg).
      Chưa trả lời câu nào (kể cả khi hết giờ) thì nộp bài không gọi onFinish: không lưu điểm.
      Bỏ qua rồi quay lại, bảng số câu (Phiên 9n, L38, L39; flow ở docs/SUA-LOI-CHAY-THU.md mục 2, thiết kế ở docs/CAI-TIEN-UX-2X.md mục 3):
      #qzProg là nút mở bảng số câu #qzGrid (ô .qz-cell theo trạng thái chưa làm, bỏ qua, đã trả lời, đã làm, đúng, chưa đúng; bấm ô thì
@@ -135,9 +136,11 @@
       mtNone: "Chưa nối", mtItem: (i) => "Ô " + i, mtDone: "Đã nối đủ. Chạm một ô bên trái để đổi.", mtPick: (i) => `Chọn ô nối với ô ${i}`,
       mtWrong: (g) => `Bạn nối: ${g} · Đúng: `, mtAll: "Nối đúng hết!", mtPart: (k, n, p, m = "1") => `Nối đúng ${k}/${n} cặp · được ${p}/${m} điểm.`,
       ordRemove: (i, s) => `Bỏ ô ${i}: ${s}`, ordTap: (i) => `Chạm ô thứ ${i}`, ordDone: "Đã xếp đủ. Chạm một ô ở trên để bỏ ra.",
-      // hộp hỏi khi bấm "← Thoát" (ôn luyện) hoặc "Nộp bài" (làm như thi, X6) trong màn làm bài
+      // hộp hỏi khi bấm "← Thoát" (ôn luyện) hoặc "Nộp bài" (làm như thi, X6) trong màn làm bài; exPractice ghi số câu đã làm (k/n, Phiên
+      // UX24, X71); later: link "Để sau" của hộp "← Thoát" lúc ôn luyện (#qzLater) và của hộp rời trang (#leaveLater, js/app.js)
       exNone: ["Thoát đề? Bạn chưa làm câu nào nên không lưu điểm.", "Thoát"], exExam: ["Nộp bài ngay?", "Nộp bài"],
-      exPractice: ["Dừng ôn và xem kết quả?", "Dừng"], exRetry: ["Dừng ôn lại câu sai? Lượt này không lưu điểm.", "Dừng"], keepGoing: "Làm tiếp",
+      exPractice: [(k, n) => `Dừng ôn và xem kết quả? Bạn đã làm ${k}/${n} câu.`, "Dừng"], exRetry: ["Dừng ôn lại câu sai? Lượt này không lưu điểm.", "Dừng"], keepGoing: "Làm tiếp",
+      later: "Để sau, lần tới làm tiếp →",
       // bảng số câu và màn "Xem lại bài làm" (Phiên 9n, L38, L39): ô số câu (aria và chú thích theo trạng thái), nhãn vòng làm tiếp, dòng ở câu đã trả lời mở lại
       gridAria: "Bảng số câu", cellAria: (n, st, cur) => `Câu ${n}, ${st}${cur ? ", đang làm" : ""}`,
       stAria: { blank: "chưa làm", skip: "đã bỏ qua", ans: "đã trả lời", done: "đã làm", ok: "đúng", bad: "chưa đúng" },
@@ -232,7 +235,8 @@
       mtWrong: (g) => `You matched: ${g} · Correct: `, mtAll: "All matched!", mtPart: (k, n, p, m = "1") => `${k}/${n} matched · ${p}/${m} ${m === "1" ? "point" : "points"}.`,
       ordRemove: (i, s) => `Remove item ${i}: ${s}`, ordTap: (i) => `Tap item ${i}`, ordDone: "All placed. Tap an item above to remove it.",
       exNone: ["Exit the test? You haven't answered any questions, so no score is saved.", "Exit"], exExam: ["Finish test now?", "Finish test"],
-      exPractice: ["End practice and see your results?", "End practice"], exRetry: ["Stop reviewing your mistakes? This round is not scored.", "Stop"], keepGoing: "Keep going",
+      exPractice: [(k, n) => `End practice and see your results? You've answered ${k}/${n} questions.`, "End practice"], exRetry: ["Stop reviewing your mistakes? This round is not scored.", "Stop"], keepGoing: "Keep going",
+      later: "Save and finish later →",
       gridAria: "Question board", cellAria: (n, st, cur) => `Question ${n}, ${st}${cur ? ", current" : ""}`,
       stAria: { blank: "not done", skip: "skipped", ans: "answered", done: "done", ok: "correct", bad: "not correct" },
       stKey: { blank: "Not done", skip: "Skipped", ans: "Answered", done: "Done", ok: "Correct", bad: "Not correct", cur: "Current" },
@@ -321,8 +325,9 @@
   const TF4_PTS = [0, 0.1, 0.25, 0.5, 1]; // đúng 0/1/2/3/4 ý, như đề thi tốt nghiệp THPT
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // khoảng trắng ngay trước " · " thành khoảng trắng không ngắt, để tên đề không xuống dòng bắt đầu bằng "·" (như nb của js/app.js, L26);
-  // tên hiển thị "Đề N", "Đề trộn" (tiếng Anh "Test N", "Mixed test") không tách dòng (Phiên UX23a; title)
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test/g, (x) => x.replace(/ /g, "\u00a0"));
+  // tên hiển thị "Đề N", "Đề trộn" (tiếng Anh "Test N", "Mixed test") không tách dòng (Phiên UX23a; title); bốn tên kì ngắn và bản tiếng
+  // Anh (TERMS: "Cuối kì I", "End-of-term 1"…) giữ liền, gạch nối thành U+2011 (Phiên UX24, X74; bản giống hệt nb của js/app.js)
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
   /* Số trong dữ liệu ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt,
      để số không bị tách ra hai dòng ở màn hình hẹp. Dùng sau esc() cho chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời,
      lời giải, đoạn đọc, thang tự chấm, chủ đề); không dùng cho aria-label, hình. Dữ liệu, Quiz.key, Quiz.text giữ khoảng trắng thường;
@@ -1200,13 +1205,20 @@
       window.scrollTo(0, 0);
       save();
     }
+    /* Hộp hỏi khi bấm "← Thoát" (ôn luyện) hay "Nộp bài" (làm như thi). Ôn luyện đã trả lời câu nào thì câu hỏi ghi số câu đã làm ("Bạn đã
+       làm 5/25 câu.") và dưới hàng nút có link thứ ba #qzLater "Để sau, lần tới làm tiếp →" (Phiên UX24, X71; khung Q1): giữ lượt dở như khi
+       đóng app (h.stop() lưu rồi dừng), không lưu kết quả, bỏ chế độ tập trung (onEnd) rồi onExit (về Hôm nay; Hôm nay có #todayResume, màn
+       mở đề có #qResume). Không có link khi: chưa trả lời câu nào ("Thoát đề?"), "Ôn lại câu sai" (lượt không lưu), làm như thi (nút "Nộp
+       bài": con muốn nộp), không lưu được lượt dở (canSave: phụ huynh xem thử). "Dừng" vẫn lưu kết quả "part" như trước. */
     function confirmExit() {
       // làm như thi: lựa chọn đã đủ của câu đang mở tính là đã trả lời (nộp thì ghi, X23); lời hỏi lại ghi số câu còn trống
       const fb = el.querySelector("#qzFb"), none = !answeredNow(), n = blanks().length - (pending() ? 1 : 0);
       const [ask0, yes] = none ? L.exNone : h.retry ? L.exRetry : exam ? L.exExam : L.exPractice;
-      const ask = !none && exam && n ? `${ask0} ${L.leftWarn(n)}` : ask0;
-      fb.innerHTML = `<div class="confirm"><div>${ask}</div><div class="row"><button class="btn danger" id="qzYes">${yes}</button><button class="btn ghost" id="qzNo">${L.keepGoing}</button></div></div>`;
+      const ask = typeof ask0 === "function" ? ask0(answeredNow(), qs.length) : !none && exam && n ? `${ask0} ${L.leftWarn(n)}` : ask0;
+      const later = canSave && !none && !exam;
+      fb.innerHTML = `<div class="confirm"><div>${ask}</div><div class="row"><button class="btn danger" id="qzYes">${yes}</button><button class="btn ghost" id="qzNo">${L.keepGoing}</button></div>${later ? `<button type="button" class="linkbtn" id="qzLater">${L.later}</button>` : ""}</div>`;
       fb.querySelector("#qzYes").onclick = none ? () => { h.stop(); drop(); ended(); if (opts.onExit) opts.onExit(); } : finish;
+      if (later) fb.querySelector("#qzLater").onclick = () => { h.stop(); ended(); if (opts.onExit) opts.onExit(); };
       fb.querySelector("#qzNo").onclick = () => (fb.innerHTML = "");
       // hộp hỏi nằm cuối thẻ câu hỏi: câu dài (đoạn đọc, nối cột…) thì cuộn tới để thấy ngay sau khi bấm nút trên cùng (X6)
       fb.querySelector("#qzNo").focus({ preventScroll: true });
@@ -1413,7 +1425,8 @@
       window.scrollTo(0, 0);
     }
     h.reported = h.reported || new Set();
-    // app dừng lượt chưa xong mà không nộp (rời màn hình không qua chốt rời trang): lưu lượt dở trước khi dừng (Phiên UX16)
+    // app dừng lượt chưa xong mà không nộp (rời màn hình không qua chốt rời trang; "Để sau" của hộp rời trang, Phiên UX24): lưu lượt dở
+    // trước khi dừng (Phiên UX16), đồng hồ thôi chạy (quiet)
     h.stop = () => { if (!S.done) save(); quiet(); S.done = true; };
     h.busy = () => !S.done && (exam || S.ans.some(Boolean));
     h.count = () => qs.length;
