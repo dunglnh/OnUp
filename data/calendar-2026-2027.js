@@ -227,7 +227,7 @@
   { id: "ck2-l7", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [7],
     start: "2027-04-26", end: "2027-05-14", tentative: true, subjects: MON_THCS,
     scope: "Học kì II. Toán: Bài 20–37, trọng tâm Bài 29–37 (trường không kiểm tra Chương X thì xem đề cương của trường). Ngữ văn: Bài 6–9, trọng tâm Bài 8–9. Tiếng Anh: Units 7–12, trọng tâm Units 10–12. KHTN: Bài 18–42, trọng tâm Bài 33–42. Lịch sử và Địa lí: Lịch sử Bài 11–18, trọng tâm Bài 16–18; Địa lí Bài 13–19, trọng tâm Bài 18–19. GDCD: Bài 7–10, trọng tâm Bài 10. Tin học, Công nghệ: Học kì II, theo đề cương của trường.",
-    modules: [], banks: ["toan7-ck2-de1", "toan7-ck2-de2", "toan7-ck2-ngau-nhien", "van7-ck2-de1", "van7-ck2-de2", "van7-ck2-ngau-nhien"] },
+    modules: [], banks: ["toan7-ck2-de1", "toan7-ck2-de2", "toan7-ck2-ngau-nhien", "van7-ck2-de1", "van7-ck2-de2", "van7-ck2-ngau-nhien", "ta7-ck2-de1", "ta7-ck2-de2", "ta7-ck2-ngau-nhien"] },
   { id: "ck2-l8", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [8],
     start: "2027-04-26", end: "2027-05-14", tentative: true, subjects: MON_THCS, scope: "Toàn bộ chương trình lớp 8.", modules: [], banks: [] },
   { id: "ck2-l10", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [10],
