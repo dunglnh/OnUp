@@ -6298,7 +6298,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - chi tiết kì cuối kì I (Bin): #evProg "Đã ôn 3/70 chủ đề · làm 1/13 đề", ngay sau là #evPractice: a.linkbtn, chữ "Ôn cho kì này →", tới
        #/practice?ki=ck1-l4; trong hộp chỉ một nút nền nhạt (nút "Thêm vào lịch điện thoại" của #evIcs), không có nút vàng; (lượt sáng) chạm
        link thì tới tab Bài ôn, nhóm ck1-l4 mở;
-     - Mẹ Bin, Lịch thi tab Lớp 4 (#/calendar?g=4): thẻ ck1-l4 cùng nhãn "70 chủ đề · 13 đề"; tab "Cả hai khối" (không chọn khối): ck1-l4 (kì
+     - Mẹ Bin, Lịch thi tab Lớp 4 (#/calendar?g=4): thẻ ck1-l4 cùng nhãn "70 chủ đề · 13 đề"; tab "Mọi khối" (không chọn khối): ck1-l4 (kì
        chỉ của lớp 4) vẫn "70 chủ đề · 13 đề", ioe-xa (chung lớp 4, 6: không biết khối) "2 bài ôn" như trước; chi tiết kì của bố mẹ vẫn có danh
        sách bài ôn, không có #evPractice;
      - An ngày 20/5/2027: thẻ vao10-2027 "5 chủ đề · 16 đề thi thử", mọi thẻ khớp tab Bài ôn như trên;
@@ -6372,7 +6372,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       r.go = await p.evaluate(() => ({ hash: location.hash, open: !!document.querySelector('#allPractice details.grp[data-grp="ck1-l4"][open]') }));
     }
     r.bin.diff = await vsTab(r.bin.cards);
-    // Mẹ Bin: Lịch thi tab Lớp 4 cùng chữ; tab "Cả hai khối": kì chỉ của một khối đếm theo khối đó, kì chung nhiều khối như trước; chi tiết kì như trước
+    // Mẹ Bin: Lịch thi tab Lớp 4 cùng chữ; tab "Mọi khối": kì chỉ của một khối đếm theo khối đó, kì chung nhiều khối như trước; chi tiết kì như trước
     await login(ids["Mẹ Bin"], PINS["Mẹ Bin"], "#kids");
     await calendar("?g=4");
     r.mom = { l4: ((await cards())["ck1-l4"] || {}).cnt };
