@@ -1078,8 +1078,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      "Đề 2", "Đề trộn" (Đề 2 và đề ngẫu nhiên thêm ở Phiên N5); aria-label vẫn là tên đầy đủ; đề thử nghiệm (tên tự đặt) ghi nguyên tên.
      L25: kì cuối kì I lớp 4 (1 bài IOE, 13 đề cố định, 6 đề ngẫu nhiên; Phiên N3b thêm Đề 2 và đề ngẫu nhiên của Tiếng Anh,
      Tin học và Công nghệ; Phiên N3 thêm Đề 2 và đề ngẫu nhiên của Khoa học, Lịch sử và Địa lí) ghi "13 đề" ở đầu nhóm của bên "Làm đề như
-     thi" (đề ngẫu nhiên không tính; Phiên UX23a) và "13 bài ôn" ở thẻ kì thi ở trang Lịch thi (bài ôn IOE là phần tự chọn, không tính từ
-     Phiên 9aa, L54; thẻ kì thi và link "Tất cả bài ôn cho kì này" ở trang "Hôm nay" đã bỏ ở Phiên UX22).
+     thi" (đề ngẫu nhiên không tính; Phiên UX23a) và "… chủ đề · 13 đề" ở nhãn thẻ kì thi ở trang Lịch thi (Phiên UX23c, X69: đếm như tab
+     Bài ôn, trước đó "13 bài ôn"; bài ôn IOE là phần tự chọn, không tính từ Phiên 9aa, L54; thẻ kì thi và link "Tất cả bài ôn cho kì này" ở
+     trang "Hôm nay" đã bỏ ở Phiên UX22).
      L26: tên đề ở màn mở đề toan6-ck1-ngau-nhien (h1 và dòng nhãn), nhãn trên thẻ câu hỏi, tên kì thi trên thẻ kì thi và đầu nhóm
      có khoảng trắng không ngắt (U+00A0) trước mỗi dấu "·"; aria-label của nút đề vẫn là khoảng trắng thường. */
   const nc = await newContext({ storageState: state, viewport: { width: 360, height: 740 } });
@@ -1127,7 +1128,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await nc.close();
   console.log("9e:", JSON.stringify(f9e));
   const fix9eOK = f9e.l4.today === "21/12/2026" && f9e.l4.tincn.join() === "Đề 1,Đề 2,Đề trộn"
-    && / · 13 đề$/.test(f9e.l4.grpHead) && /\|13 bài ôn\|/.test("|" + f9e.l4.calTags + "|")
+    && / · 13 đề$/.test(f9e.l4.grpHead) && /\|\d+ chủ đề · 13 đề\|/.test("|" + f9e.l4.calTags + "|")
     && f9e.l6.taOther.join() === "Giữa kì I · Đề 1,Giữa kì I · Đề 2,Giữa kì I · Đề trộn" && f9e.l6.taCk1.join() === "Đề 1,Đề 2,Đề trộn" && f9e.l6.thu.join() === "Đề thử nghiệm · Các dạng câu mới"
     && f9e.l6.aria.some((x) => x.startsWith("Tiếng Anh 6 · Giữa kì I · Đề 1")) && !f9e.l6.aria.some((x) => /·.*·.*·/.test(x))
     && Object.values(f9e.nb).every((s) => /·/.test(s) && !/[^\u00a0]·/.test(s)) && f9e.nb.h1 === "Toán 6\u00a0· Cuối kì I\u00a0· Đề\u00a0trộn";
@@ -4834,7 +4835,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.goto(BASE + "/#/calendar"); await p.waitForSelector(".timeline");
     r.calReady = await txt('.ev[data-ev="gk1-l4"] .ready');
     await p.click('.ev[data-ev="gk1-l4"]'); await p.waitForSelector("#evDetail");
-    r.evProg = await txt("#evProg"); // chi tiết kì thi của con: dòng tiến độ và nút "Ôn cho kì này" (Phiên UX23a), không còn danh sách đề
+    r.evProg = await txt("#evProg"); // chi tiết kì thi của con: dòng tiến độ và link "Ôn cho kì này →" (Phiên UX23a, UX23c), không còn danh sách đề
     await check9("Lịch thi, chi tiết kì thi");
     // làm thêm Tiếng Việt Đề 2 (làm hết đề của kì: "Hết bài ôn" sang hàng "Đã có", UX23b), rồi bài ôn giữa kì I
     await addRes([{ source: "bank", refId: "tv4-gk1-de2", subject: "Tiếng Việt", label: "Tiếng Việt 4 · Giữa kì I · Đề 2", r: 22, t: 25, d: 0, h: 17 }]);
@@ -5881,8 +5882,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        chưa gặp ở mọi mức thì không có câu nào vừa ôn. Kho "Danh từ" của đề trộn chỉ 7 câu, hai lượt Ôn chủ đề (ưu tiên câu của kì gần nhất)
        ôn hết cả 7, nên thử thêm với Toán "Số có nhiều chữ số" (19 câu trong kho của Toán 4 · Cuối kì I · Đề trộn, 5 câu của Đề 1 đã làm, 10
        câu vừa ôn): kho phải còn câu chưa gặp, điều kiện trên phải đúng;
-     - chi tiết kì cuối kì I mở từ Lịch thi của Bin: #evProg "Đã ôn 3/70 chủ đề · làm 1/13 đề", nút #evPractice "Ôn cho kì này" tới
-       #/practice?ki=ck1-l4, không còn danh sách đề;
+     - chi tiết kì cuối kì I mở từ Lịch thi của Bin: #evProg "Đã ôn 3/70 chủ đề · làm 1/13 đề", #evPractice "Ôn cho kì này →" (link từ Phiên
+       UX23c) tới #/practice?ki=ck1-l4, không còn danh sách đề;
      - "Bài ôn của Bin" (Mẹ Bin xem): có #pMode, không có .btn.main ở cả hai bên, link chủ đề, nút đề không có ?cach;
      - An ngày 20/5/2027 (thi vào 10): bên chủ đề, nhóm vao10-2027 có môn Ngữ văn và dòng "Toán chỉ có ở Làm đề như thi.";
      audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux23a/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux23/. */
@@ -6080,7 +6081,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && / · 13 đề$/.test(grp(x, "ck1-l4").head) && grp(x, "ck1-l4").prog === "Đã làm 1/13 đề · đúng 80%" && x.groups.filter((g) => g.open).map((g) => g.id).join() === "ck1-l4"
       && x.des === "✓Đề 1(done)|Đề 2|Đề 3|Đề trộn(rnd)" && x.info === "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút" && !x.old && x.hrefs.every((h) => /^#\/quiz\/toan4-ck1-[\w-]+\?cach=thi$/.test(h))
       && r.keep === "Ôn theo chủ đề=false|Làm đề như thi=true" && r.keepTopic === "Ôn theo chủ đề=true|Làm đề như thi=false"
-      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/13 đề" && r.ev.btn === "Ôn cho kì này" && r.ev.href === "#/practice?ki=ck1-l4" && !r.ev.list
+      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/13 đề" && r.ev.btn === "Ôn cho kì này →" && r.ev.href === "#/practice?ki=ck1-l4" && !r.ev.list
       && r.parent.mode && !r.parent.main && !r.parent.cach && r.parent.rows > 0 && !r.parentExam.main && !r.parentExam.cach && r.parentExam.des > 0
       && !!r.vao10 && r.vao10.subs.includes("Ngữ văn") && r.vao10.note === "Toán chỉ có ở Làm đề như thi.";
     if (sc !== "light") return base;
@@ -6286,6 +6287,130 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && t3.cls === "done hero today" && t3.tip === "Làm thêm: Toán · Đề trộn (gần thi)." && !!t3.exam && t3.exam.cls === "btn ghost go" && !!t3.topic && t3.topic.cls === "linkbtn" && /^Ôn chủ đề: \S.* · \S.* →$/.test(t3.topic.t)
       && t3.acts.join() === "todayExam,todayTopic"
       && r.mock.h1 === "Toán · Đề thi thử 1" && !!r.mock.go && r.mock.go.cls === "btn lg main" && r.mock.go.t === "Mở đề thi thử" && r.mock.go.href === "#/quiz/toan9-vao10-de1" && r.mock.acts.join() === "todayGo";
+  });
+  step("calendar: topics and tests on exam cards (UX23c)");
+  /* Phiên UX23c (docs/CAI-TIEN-UX-4X.md, mục UX23c; X69, X70): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định. Dữ liệu như bước UX23a:
+     Bin lớp 4 ngày 8/12/2026 19:30 (Ôn chủ đề Tiếng Việt "Danh từ" 8/10, "Danh từ chung, danh từ riêng" 6/10, Toán "Số có nhiều chữ số" 9/10,
+     Toán 4 · Cuối kì I · Đề 1 20/25, "Làm tròn số" hôm qua dừng ở câu 4); An lớp 9 (con của Mẹ Bin) tạo trong bước. Mong đợi:
+     - Lịch thi của Bin: thẻ ck1-l4 có nhãn số bài "70 chủ đề · 13 đề" (nhãn cuối của thẻ), trên thẻ không còn chữ "bài ôn"; gk2-l4 "23 chủ đề ·
+       4 đề"; ioe-xa (IOE cấp xã/phường) "1 bài ôn". Mọi thẻ: nhãn số bài (nhãn bắt đầu bằng chữ số) là các phần sau ngày ở dòng tóm tắt của
+       nhóm kì đó ở bên "Ôn theo chủ đề" rồi bên "Làm đề như thi" của tab Bài ôn, nối bằng " · " (kì không có nhóm: không có nhãn);
+     - chi tiết kì cuối kì I (Bin): #evProg "Đã ôn 3/70 chủ đề · làm 1/13 đề", ngay sau là #evPractice: a.linkbtn, chữ "Ôn cho kì này →", tới
+       #/practice?ki=ck1-l4; trong hộp chỉ một nút nền nhạt (nút "Thêm vào lịch điện thoại" của #evIcs), không có nút vàng; (lượt sáng) chạm
+       link thì tới tab Bài ôn, nhóm ck1-l4 mở;
+     - Mẹ Bin, Lịch thi tab Lớp 4 (#/calendar?g=4): thẻ ck1-l4 cùng nhãn "70 chủ đề · 13 đề"; tab "Mọi khối" (không chọn khối): ck1-l4 (kì
+       chỉ của lớp 4) vẫn "70 chủ đề · 13 đề", ioe-xa (chung lớp 4, 6: không biết khối) "2 bài ôn" như trước; chi tiết kì của bố mẹ vẫn có danh
+       sách bài ôn, không có #evPractice;
+     - An ngày 20/5/2027: thẻ vao10-2027 "5 chủ đề · 16 đề thi thử", mọi thẻ khớp tab Bài ôn như trên;
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux23c/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux23c/. */
+  const OUTUX23C = OUT + "ux23c/"; fs.mkdirSync(OUTUX23C, { recursive: true });
+  const ux23c = { problems: [], shots: [] }, UX23C_SHOTS = ["lich-thi", "chi-tiet", "bo-me", "vao10"];
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX23c: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX23c: " + m.text()); });
+    const r = (ux23c[scheme] = {});
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux23c.problems.push(`UX23c · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true); await p.screenshot({ path: `${OUTUX23C}${n}-${scheme}.png`, fullPage: true }); await pinTabs(p, false);
+      ux23c.shots.push(`${n}-${scheme}`);
+    };
+    const login = async (id, pin, wait) => { await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload(); await p.click(`.tile[data-u="${id}"]`); await p.fill("#pinIn", pin); await p.waitForSelector(wait || "#view .stack"); await p.waitForTimeout(200); };
+    const calendar = async (q) => { await p.goto(BASE + "/#/calendar" + (q || "")); await p.reload(); await p.waitForSelector(".timeline .ev"); await p.waitForTimeout(150); };
+    // thẻ kì thi đang hiện: mã kì → { cnt: nhãn số bài (nhãn bắt đầu bằng chữ số), last: nhãn cuối, text: chữ cả thẻ }
+    const cards = () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".timeline .ev[data-ev]")].map((b) => {
+      const f = (x) => x.textContent.replace(/\s+/g, " ").trim(), tags = [...b.querySelectorAll(".tags .tag")].map(f);
+      return [b.dataset.ev, { cnt: tags.find((t) => /^\d/.test(t)) || "", last: tags[tags.length - 1] || "", text: f(b) }];
+    })));
+    // dòng tóm tắt các nhóm kì ở một bên của tab Bài ôn: mã kì → các phần sau ngày ("70 chủ đề"; bỏ ngày và nhãn "Tự chọn" đứng trước ngày)
+    const heads = async (cach) => {
+      await p.goto(BASE + "/#/practice?cach=" + cach); await p.reload(); await p.waitForSelector("#allPractice");
+      return p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#allPractice > details.grp[data-grp]")]
+        .map((d) => [d.dataset.grp, d.querySelector("summary .small").textContent.replace(/\s+/g, " ").trim().split(" · ").slice(1)])));
+    };
+    // thẻ có nhãn số bài khác tab Bài ôn: "mã kì: trên thẻ ≠ mong đợi"
+    const vsTab = async (cs) => { const a = await heads("chu-de"), b = await heads("thi");
+      return Object.keys(cs).map((id) => [id, cs[id].cnt, (a[id] || []).concat(b[id] || []).join(" · ")]).filter((x) => x[1] !== x[2]).map((x) => `${x[0]}: ${x[1]} ≠ ${x[2]}`); };
+
+    await p.clock.install({ time: new Date("2026-12-08T19:30:00") });
+    await p.goto(BASE + "/");
+    const an = await p.evaluate(async ([mom, bin]) => {
+      const u = await Store.createUser({ role: "student", name: "An", pin: "9999", grade: 9, className: "9A2", parentIds: [mom] });
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1")), b = d.users.find((x) => x.id === bin);
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)); // lịch mặc định
+      b.parentIds = [mom];
+      const mk = (o, i) => Object.assign({ id: "ux23c-" + i, userId: bin, source: "bank", s: 300, wrongTopics: [] }, o, { at: new Date(o.at).toISOString() });
+      d.results = d.results.filter((x) => x.userId !== bin).concat([
+        { refId: "chu-de:4:tv:Danh từ", subject: "Tiếng Việt", label: "Tiếng Việt 4 · Ôn chủ đề · Danh từ", mode: "practice", r: 8, t: 10, at: "2026-12-01T19:00:00" },
+        { refId: "chu-de:4:tv:Danh từ chung, danh từ riêng", subject: "Tiếng Việt", label: "Tiếng Việt 4 · Ôn chủ đề · Danh từ chung, danh từ riêng", mode: "practice", r: 6, t: 10, at: "2026-12-03T19:00:00" },
+        { refId: "chu-de:4:toan:Số có nhiều chữ số", subject: "Toán", label: "Toán 4 · Ôn chủ đề · Số có nhiều chữ số", mode: "practice", r: 9, t: 10, at: "2026-12-05T19:00:00" },
+        { refId: "toan4-ck1-de1", subject: "Toán", label: "Toán 4 · Cuối kì I · Đề 1", mode: "practice", r: 20, t: 25, s: 1500, at: "2026-12-06T19:00:00" },
+        { refId: "chu-de:4:toan:Làm tròn số", subject: "Toán", label: "Toán 4 · Ôn chủ đề · Làm tròn số", mode: "part", r: 3, t: 4, at: "2026-12-07T19:00:00" }].map(mk));
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1"].forEach((k) => localStorage.removeItem(k));
+      return u.id;
+    }, [ids["Mẹ Bin"], ids.Bin]);
+
+    // Lịch thi của Bin: nhãn số bài trên thẻ kì thi
+    await login(ids.Bin, PINS.Bin, "#today");
+    await calendar();
+    r.bin = { cards: await cards() };
+    await check("Lịch thi của Bin"); await snap("lich-thi");
+    // chi tiết kì cuối kì I: link thứ ba ngay dưới dòng tiến độ, một nút nền nhạt
+    await p.click('.ev[data-ev="ck1-l4"]'); await p.waitForSelector("#evDetail");
+    r.ev = await p.evaluate(() => {
+      const box = document.querySelector("#evDetail"), a = box.querySelector("#evPractice"), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : "");
+      const btns = [...box.querySelectorAll(".btn")].filter((b) => { const q = b.getBoundingClientRect(); return q.width > 0 && q.height > 0; });
+      const soft = btns.filter((b) => !b.classList.contains("main") && getComputedStyle(b).backgroundColor !== "rgba(0, 0, 0, 0)");
+      return { prog: f(box.querySelector("#evProg")), el: a ? [a.tagName.toLowerCase()].concat([...a.classList]).join(".") : "", t: f(a), href: a ? a.getAttribute("href") : "",
+        prev: a && a.previousElementSibling ? a.previousElementSibling.id : "", soft: soft.map((b) => ((b.closest("[id]") || {}).id || "") + ":" + f(b)), main: box.querySelectorAll(".btn.main").length };
+    });
+    await check("chi tiết kì cuối kì I"); await snap("chi-tiet");
+    if (scheme === "light") { // chạm link: tab Bài ôn, nhóm của kì mở
+      await p.click("#evPractice"); await p.waitForSelector("#allPractice");
+      r.go = await p.evaluate(() => ({ hash: location.hash, open: !!document.querySelector('#allPractice details.grp[data-grp="ck1-l4"][open]') }));
+    }
+    r.bin.diff = await vsTab(r.bin.cards);
+    // Mẹ Bin: Lịch thi tab Lớp 4 cùng chữ; tab "Mọi khối": kì chỉ của một khối đếm theo khối đó, kì chung nhiều khối như trước; chi tiết kì như trước
+    await login(ids["Mẹ Bin"], PINS["Mẹ Bin"], "#kids");
+    await calendar("?g=4");
+    r.mom = { l4: ((await cards())["ck1-l4"] || {}).cnt };
+    await check("Lịch thi của Mẹ Bin, Lớp 4"); await snap("bo-me");
+    await p.click('.tabs [data-g="0"]'); await p.waitForSelector('.ev[data-ev="ck1-l4"]');
+    { const cs = await cards(); r.mom.all = (cs["ck1-l4"] || {}).cnt; r.mom.ioe = (cs["ioe-xa"] || {}).cnt; }
+    await p.click('.ev[data-ev="ck1-l4"]'); await p.waitForSelector("#evDetail");
+    r.mom.detail = { list: !!(await p.$("#evDetail .list")), practice: !!(await p.$("#evPractice")) };
+    await check("Lịch thi của Mẹ Bin, Mọi khối, chi tiết kì");
+    // An ngày 20/5/2027: kì thi vào 10 chỉ có đề thi thử và chủ đề Ngữ văn
+    await p.clock.setSystemTime(new Date("2027-05-20T19:30:00"));
+    await login(an, "9999");
+    await calendar();
+    r.an = { cards: await cards() };
+    await check("Lịch thi của An, thi vào 10"); await snap("vao10");
+    r.an.diff = await vsTab(r.an.cards);
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux23c/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX23C_SHOTS) {
+      if (!ux23c.shots.includes(n + "-light") || !ux23c.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX23C}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX23C}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("UX23c:", JSON.stringify(ux23c.light), "dark:", JSON.stringify(ux23c.dark), "problems:", ux23c.problems);
+  const ux23cOK = !ux23c.problems.length && UX23C_SHOTS.every((n) => ux23c.shots.includes(n + "-light") && ux23c.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux23c[sc], card = (o, id) => o.cards[id] || {}, ck1 = card(r.bin, "ck1-l4");
+    return ck1.cnt === "70 chủ đề · 13 đề" && ck1.last === ck1.cnt && !/bài ôn/.test(ck1.text) && card(r.bin, "gk2-l4").cnt === "23 chủ đề · 4 đề" && card(r.bin, "ioe-xa").cnt === "1 bài ôn"
+      && !r.bin.diff.length
+      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/13 đề" && r.ev.el === "a.linkbtn" && r.ev.t === "Ôn cho kì này →" && r.ev.href === "#/practice?ki=ck1-l4" && r.ev.prev === "evProg"
+      && r.ev.soft.join() === "evIcs:Thêm vào lịch điện thoại" && !r.ev.main
+      && (sc !== "light" || (!!r.go && r.go.hash === "#/practice?ki=ck1-l4" && r.go.open))
+      && r.mom.l4 === "70 chủ đề · 13 đề" && r.mom.all === "70 chủ đề · 13 đề" && r.mom.ioe === "2 bài ôn" && r.mom.detail.list && !r.mom.detail.practice
+      && card(r.an, "vao10-2027").cnt === "5 chủ đề · 16 đề thi thử" && !r.an.diff.length;
   });
   step("quiz open screen: one summary line, long notes folded; labels keep the data's case (UX17, X54, X55)");
   /* Phiên UX17 (docs/CAI-TIEN-UX-4X.md, mục UX17; X54, X55): 360 × 740 sáng và tối, bản lưu trên máy. Mỗi khối đang bật một học sinh tạo trong
@@ -6587,7 +6712,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux17OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
