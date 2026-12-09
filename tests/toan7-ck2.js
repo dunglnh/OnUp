@@ -476,7 +476,7 @@ const CHECKS = [
   { has: "Mua 4 m vải hết 260 000 đồng", right: (q) => { const [m1, g1, m2, dua] = xs(q, /Mua (\d+) m vải hết ([\d ]+) đồng\. .* mua (\d+) m vải và đưa cho người bán ([\d ]+) đồng/).map(fr); return sub(dua, mul(div(g1, m1), m2)); } },
   { has: "đoạn thẳng dài 4 cm ứng với quãng đường thật dài 10 km", right: (q) => { const [a, b, c, v] = xs(q, /dài (\d+) cm ứng với quãng đường thật dài (\d+) km .* dài (\d+) cm trên bản đồ\. .* vận tốc (\d+) km\/h/).map(Number); return mul(F(c * b, a * v), F(60)); } },
   /* Đại lượng tỉ lệ nghịch */
-  { has: "Biết y tỉ lệ nghịch với x và x = 4 thì y = 15", right: (q) => { const [x1, y1, y2] = xs(q, /x = (\S+) thì y = (\S+)\. Tìm x khi y = (\S+)\./).map(fr); return div(mul(x1, y1), y2); } },
+  { has: "Biết x và y là hai đại lượng tỉ lệ nghịch, khi x = 4 thì y = 15", right: (q) => { const [x1, y1, y2] = xs(q, /x = (\S+) thì y = (\S+)\. Tìm x khi y = (\S+)\./).map(fr); return div(mul(x1, y1), y2); } },
   { has: "Một đội 12 công nhân làm xong một đoạn đường trong 15 ngày", right: (q) => { const [n1, d1, n2] = xs(q, /đội (\d+) công nhân làm xong một đoạn đường trong (\d+) ngày\. .* đội có (\d+) công nhân/).map(Number); return bangDV(q, F(n1 * d1, n2)); } },
   { has: "Khi x tăng lên gấp 3 lần thì y", right: (q) => { const k = +xs(q, /gấp (\d+) lần/)[0]; [F(2), F(-3), F(5, 2)].forEach((x) => [F(12), F(-7)].forEach((a) => assert.ok(eq(div(div(a, x), div(a, mul(F(k), x))), F(k))))); return motLuaChon(q, (o) => o === `giảm đi ${k} lần`); } },
   { has: "Mảnh vườn thứ nhất dài 12 m, rộng 6 m", right: (q) => { const [a, b, c] = xs(q, /thứ nhất dài (\d+) m, rộng (\d+) m\. .* dài (\d+) m và có cùng diện tích/).map(Number); return F(a * b, c); } },
@@ -488,13 +488,13 @@ const CHECKS = [
   /* Đa thức một biến */
   { has: "Biểu thức nào dưới đây là đa thức một biến?", right: (q) => motLuaChon(q, (o) => { const bien = [...new Set(o.match(/[a-z]/g))]; return bien.length === 1 && bien[0] === "x"; }) },
   { has: "hạng tử bậc hai có hệ số là", right: (q) => { const p = xs(q, /P\(x\) = (.+), hạng tử bậc hai/)[0]; return bang(q, heSoMu(p, 2)); } },
-  { has: "Đa thức 3x − 5 + x³ − 2x² được viết lại theo luỹ thừa giảm", right: (q) => { const p = xs(q, /Đa thức (.+) được viết lại/)[0], h = p.split(/ (?=[+−] )/).map((s_) => s_.replace(/^\+ /, "").replace(/^− /, "−")); return h.slice().sort((a, b) => muCua(b) - muCua(a)); } },
+  { has: "Đa thức 3x − 5 + x³ − 2x² được viết lại theo số mũ giảm dần", right: (q) => { const p = xs(q, /Đa thức (.+) được viết lại/)[0], h = p.split(/ (?=[+−] )/).map((s_) => s_.replace(/^\+ /, "").replace(/^− /, "−")); return h.slice().sort((a, b) => muCua(b) - muCua(a)); } },
   { has: "Đa thức nào dưới đây có bậc bằng 3?", right: (q) => motLuaChon(q, (o) => bac(o) === 3) },
   /* Phép cộng và phép trừ đa thức một biến */
   { has: "Hiệu P(x) − Q(x) bằng", right: (q) => { const [P, Q] = xs(q, /P\(x\) = (.+) và Q\(x\) = (.+)\. Hiệu/); return motLuaChon(q, (o) => dongNhat(o, `(${P}) − (${Q})`)); } },
   { has: "Hệ số của hạng tử có số mũ lớn nhất bằng", right: (q) => { const [A, B] = xs(q, /A\(x\) = (.+) và B\(x\) = (.+)\. Thu gọn/); return bang(q, caoNhat(`(${A}) − (${B})`)); } },
-  { has: "Tìm nghiệm của đa thức P(x) + Q(x).", right: (q) => { const [P, Q] = xs(q, /P\(x\) = (.+) và Q\(x\) = (.+)\. Tìm/); return nghiem1(`(${P}) + (${Q})`); } },
-  { has: "Cho hai đa thức A(x) = 2x³ − x + 4 và B(x) = x² + x − 1", right: (q) => { const [A, B] = xs(q, /A\(x\) = (.+) và B\(x\) = (.+)\. Mỗi/), S = `(${A}) + (${B})`, D = `(${A}) − (${B})`;
+  { has: "Tìm nghiệm của đa thức nhận được khi cộng P(x) với Q(x).", right: (q) => { const [P, Q] = xs(q, /P\(x\) = (.+) và Q\(x\) = (.+)\. Tìm/); return nghiem1(`(${P}) + (${Q})`); } },
+  { has: "Cho hai đa thức A(x) = 2x³ − x + 4 và B(x) = −x² + x − 1", right: (q) => { const [A, B] = xs(q, /A\(x\) = (.+) và B\(x\) = (.+)\. Mỗi/), S = `(${A}) + (${B})`, D = `(${A}) − (${B})`;
     const [o1, o2, o3, o4] = q.o; return [dongNhat(o1.split(" = ")[1], S), dongNhat(o2.split(" = ")[1], D), bac(S) === +/là (\d+)$/.exec(o3)[1], eq(tuDo(`(${B}) − (${A})`), fr(/bằng (\S+)$/.exec(o4)[1]))]; } },
   /* Phép nhân và phép chia đa thức một biến */
   { has: "Tìm x, biết (x + 4)(x − 1) − x(x + 2) = 40.", right: (q) => { const [e, v] = xs(q, /biết (.+) = (\S+)\.$/); return nghiem1(`${e} − ${v}`); } },
@@ -503,7 +503,11 @@ const CHECKS = [
   { has: "Khu đất nhà bác Tư hình chữ nhật, chiều rộng kém chiều dài 5 m", right: (q) => { const [h, t, g, S] = xs(q, /kém chiều dài (\d+) m\. Nếu tăng chiều rộng thêm (\d+) m và giảm chiều dài đi (\d+) m thì diện tích khu đất tăng thêm (\d+) m²/).map(Number);
     return nghiem1(`(x + ${t})(x + ${h - g}) − x(x + ${h}) − ${S}`); } },
   /* Làm quen với biến cố */
-  { has: "Gieo một con xúc xắc. Biến cố nào dưới đây là biến cố không thể?", right: (q) => chonLoai(q, XUC_XAC, (o) => dieuKien(o.replace(/^Số chấm xuất hiện /, "")), "không thể") },
+  { has: "Gieo một con xúc xắc. Biến cố nào dưới đây là biến cố không thể?", right: (q) => chonLoai(q, XUC_XAC, (o) => { let m;
+      if ((m = /^Xuất hiện mặt (\d+) chấm$/.exec(o))) return (n) => n === +m[1];
+      if ((m = /^Xuất hiện mặt có số chấm (chẵn|lẻ)$/.exec(o))) return (n) => n % 2 === (m[1] === "chẵn" ? 0 : 1);
+      if ((m = /^Xuất hiện mặt có (ít|nhiều) hơn (\d+) chấm$/.exec(o))) return (n) => (m[1] === "ít" ? n < +m[2] : n > +m[2]);
+      throw new Error("biến cố lạ: " + o); }, "không thể") },
   { has: "Gieo đồng thời hai con xúc xắc. Mỗi ý sau đúng hay sai?", right: (q) => q.o.map((o) => { const [dk, l] = tachLoai(o); let m, f;
     if ((m = /^Tổng số chấm xuất hiện (.+)$/.exec(dk))) { const g = dieuKien(m[1]); f = ([a, b]) => g(a + b); }
     else if ((m = /^Số chấm trên hai con xúc xắc hơn kém nhau không quá (\d+)$/.exec(dk))) f = ([a, b]) => Math.abs(a - b) <= +m[1];
@@ -529,7 +533,7 @@ const CHECKS = [
     assert.equal(nhan.length, +xs(q, /(\d+) phần/)[0]); assert.ok(Object.values(dem).every((v) => v === dem["Vở"]), "mỗi phần quà ghi ở cùng số phần (các biến cố đồng khả năng)");
     assert.ok(q.x.includes(Object.keys(dem).join(", "))); return xacSuat(nhan, (t) => t === "Vở"); } },
   { has: "Phải bỏ thêm vào túi bao nhiêu viên bi tím cùng loại", right: (q) => { const [v, t] = xs(q, /đựng (\d+) viên bi vàng và (\d+) viên bi tím/).map(Number); assert.ok(v > t); return F(v - t); } },
-  { has: "Một hộp chỉ đựng các viên bi màu đỏ có cùng kích thước", right: (q) => bang(q, xacSuat(["đỏ", "đỏ", "đỏ"], (x) => x === "đỏ")) },
+  { has: "Trong túi chỉ có các quả bóng màu xanh, cùng kích thước", right: (q) => bang(q, xacSuat(["xanh", "xanh", "xanh"], (x) => x === "xanh")) },
   { has: "Xác suất để số chấm xuất hiện là số chia hết cho 3 bằng", right: (q) => bang(q, xacSuat(XUC_XAC, dieuKien("chia hết cho 3"))) },
   { has: "số ghi trên thẻ lấy ra là bội của 5", right: (q) => { const [a, b, k] = xs(q, /số tự nhiên từ (\d+) đến (\d+), .* là bội của (\d+)\./).map(Number); return xacSuat(tu(a, b), (n) => n % k === 0); } },
   { has: "Lớp 7B có 35 học sinh. Cô giáo chọn ngẫu nhiên một học sinh", right: (q) => { const n = +xs(q, /có (\d+) học sinh/)[0]; return bang(q, xacSuat(tu(1, n), (i) => i === 1)); } },
@@ -545,7 +549,7 @@ const CHECKS = [
     ["RS", "ST", "TR"].forEach((s_) => assert.ok(H.coNet(H.P(s_[0]), H.P(s_[1])), "thiếu cạnh " + s_));
     const S = gocGhi(svg, H, "góc S", "S", "R", "T"), T_ = gocGhi(svg, H, "góc T", "T", "R", "S"), [a, b] = xs(q, /góc S = (\d+)° và góc T = (\d+)°/).map(Number);
     assert.ok(S === a && T_ === b, "đề bài ghi đúng số đo trên hình"); const T = tgGoc("RST", { R: 180 - S - T_, S, T: T_ }); return motLuaChon(q, (o) => dungTG(T, o)); } },
-  { has: "Cho tam giác XYZ có XY < XZ. Khẳng định nào dưới đây đúng?", right: (q) => motDung(q, () => { const { A, B, C } = tamGiacLech(); return kc(A, B) < kc(A, C) ? { X: A, Y: B, Z: C } : { X: A, Y: C, Z: B }; },
+  { has: "Cho tam giác XYZ có XY < XZ. Khẳng định nào sau đây đúng?", right: (q) => motDung(q, () => { const { A, B, C } = tamGiacLech(); return kc(A, B) < kc(A, C) ? { X: A, Y: B, Z: C } : { X: A, Y: C, Z: B }; },
     (o, H) => { const g = { X: gocP(H.X, H.Y, H.Z), Y: gocP(H.Y, H.Z, H.X), Z: gocP(H.Z, H.X, H.Y) }, c = { XY: kc(H.X, H.Y), YZ: kc(H.Y, H.Z), XZ: kc(H.X, H.Z) }; return dungTG({ g, c }, o.replace(/^Góc/, "góc")); }) },
   { has: "Ba hòn đảo A, B, C tạo thành một tam giác", right: (q) => { const [a, b] = xs(q, /góc BAC = (\d+)° và góc ABC = (\d+)°/).map(Number), T = tgGoc("ABC", { A: a, B: b, C: 180 - a - b });
     const xa = ["BC", "AC", "AB"].sort((u, v) => T.c[chuan(v)] - T.c[chuan(u)])[0]; return motLuaChon(q, (o) => chuan(o.replace(/Đảo |đảo | và /g, "")) === chuan(xa)); } },
@@ -567,15 +571,15 @@ const CHECKS = [
       assert.ok(kc(M, A) + kc(M, B) + kc(M, C) > (kc(A, B) + kc(B, C) + kc(C, A)) / 2, "MA + MB + MC lớn hơn nửa chu vi trên mọi hình"); }
     essayCheck(q, ["AB = AC", "MB = MC", "cạnh AM chung", "ΔAMB = ΔAMC (c.c.c)", "MA + MB > AB, MB + MC > BC, MC + MA > CA", "2(MA + MB + MC) > AB + BC + CA", "nửa chu vi"],
       ["ΔAMB = ΔAMC (c.c.c)", "MA + MB > AB, MB + MC > BC, MC + MA > CA", "2(MA + MB + MC) > AB + BC + CA", "MA + MB + MC > (AB + BC + CA) : 2"]); } },
-  { has: "Cho ba điểm A, B, C thoả mãn AB = 5 cm, BC = 8 cm và AC = 13 cm", right: (q) => { const [ab, bc, ac] = xs(q, /AB = (\d+) cm, BC = (\d+) cm và AC = (\d+) cm/).map(Number);
+  { has: "Cho ba điểm A, B, C thoả mãn AB = 6 cm, BC = 10 cm và AC = 16 cm", right: (q) => { const [ab, bc, ac] = xs(q, /AB = (\d+) cm, BC = (\d+) cm và AC = (\d+) cm/).map(Number);
     const giua = ab + bc === ac ? "B" : ab + ac === bc ? "A" : ac + bc === ab ? "C" : null; return motLuaChon(q, (o) => (giua ? o === `Điểm ${giua} nằm giữa hai điểm ${"ABC".replace(giua, "").split("").join(" và ")}` : o === "AB, BC, CA là ba cạnh của một tam giác")); } },
   { has: "Bạn Nam có bốn que tính dài 2 cm, 3 cm, 4 cm và 6 cm", right: (q) => { const v = xs(q, /dài (\d+) cm, (\d+) cm, (\d+) cm và (\d+) cm/).map(Number); let k = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) for (let l = j + 1; l < 4; l++) if (laTamGiac([v[i], v[j], v[l]])) k++; return motLuaChon(q, (o) => +o === k); } },
-  { has: "bộ nào là độ dài ba cạnh của một tam giác cân?", right: (q) => motLuaChon(q, (o) => { const v = baDoDai(o); return laTamGiac(v) && new Set(v).size < 3; }) },
+  { has: "Một tam giác cân có thể có độ dài ba cạnh là bộ số đo nào sau đây?", right: (q) => motLuaChon(q, (o) => { const v = baDoDai(o); return laTamGiac(v) && new Set(v).size < 3; }) },
   { has: "Cho tam giác ABC với AB = 5 cm, AC = 11 cm; AM là đường trung tuyến", right: (q) => { const [b, c] = xs(q, /AB = (\d+) cm, AC = (\d+) cm/).map(Number);
     return luonDung(q, () => { const g = rnd(0.5, 179.5) * RAD, A = [0, 0], B = [b, 0], C = [c * Math.cos(g), c * Math.sin(g)]; return { AM: kc(A, giuaP(B, C)) }; },
       (o, H) => { const p = o.replace(/ cm/g, "").split(/ (<|>|=) /), v = (s_) => (s_ === "AM" ? H.AM : toNum(fr(s_))), ok = (u, op, w) => (op === "<" ? u < w - 1e-9 : op === ">" ? u > w + 1e-9 : Math.abs(u - w) < 1e-9); for (let i = 1; i < p.length; i += 2) if (!ok(v(p[i - 1]), p[i], v(p[i + 1]))) return false; return true; }); } },
   /* Sự đồng quy của ba đường trung tuyến, ba đường phân giác */
-  { has: "Trong hình vẽ, G là trọng tâm của tam giác ABC. Khẳng định nào dưới đây đúng?", right: (q) => { const svg = doc(q), H = docHinh(svg, "trọng tâm"), [A, B, C, K, L, N, G] = ["A", "B", "C", "K", "L", "N", "G"].map(H.P);
+  { has: "Trong hình vẽ, G là trọng tâm của tam giác ABC. Khẳng định nào sau đây đúng?", right: (q) => { const svg = doc(q), H = docHinh(svg, "trọng tâm"), [A, B, C, K, L, N, G] = ["A", "B", "C", "K", "L", "N", "G"].map(H.P);
     [["B", "K", "C", 1], ["C", "L", "A", 2], ["A", "N", "B", 3]].forEach(([X, Y, Z, k]) => { assert.ok(dist(H.P(Y), giuaP(H.P(X), H.P(Z))) < 0.5, Y + " là trung điểm của " + X + Z); assert.ok(vachTren(svg, H.P(X), H.P(Y)) === k && vachTren(svg, H.P(Y), H.P(Z)) === k, "kí hiệu " + X + Y + " = " + Y + Z); });
     [[A, K], [B, L], [C, N]].forEach(([X, Y]) => assert.ok(H.coNet(X, Y) && dDoan(G, X, Y) < 0.8, "G nằm trên ba đường trung tuyến"));
     assert.ok(dist(G, [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]) < 0.8, "G là trọng tâm");
@@ -654,22 +658,22 @@ const CHECKS = [
   { has: "Hình lăng trụ đứng tam giác ABC.A′B′C′ ở hình bên có bao nhiêu mặt bên?", right: (q) => { const K = docKhoi(doc(q), "lăng trụ ABC"); assert.equal(K.truoc.length, 3, "đáy là tam giác"); assert.ok(["A", "B", "C"].every((k) => K.o[k] && K.o[k + "′"])); return motLuaChon(q, (o) => +o === K.truoc.length); } },
   { has: "Một nhà kho gồm phần dưới dạng hình hộp chữ nhật dài 12 m", right: (q) => { const [a, b, c, l, e, h] = xs(q, /dài (\d+) m, rộng (\d+) m, cao (\d+) m và phần mái dạng hình lăng trụ đứng tam giác dài (\d+) m, mặt đáy là tam giác có một cạnh (\d+) m và chiều cao tương ứng (\d+) m/).map(Number);
     assert.ok(l === a && e === b, "mái phủ vừa phần dưới"); return add(F(a * b * c), F(e * h * l, 2)); } },
-  { has: "đáy là hình thoi cạnh 5 cm, chiều cao của hình lăng trụ là 8 cm", right: (q) => { const [a, h] = xs(q, /hình thoi cạnh (\d+) cm, chiều cao của hình lăng trụ là (\d+) cm/).map(Number); return F(4 * a * h); } },
+  { has: "đáy là hình thoi cạnh 5 cm, chiều cao của hình lăng trụ là 7 cm", right: (q) => { const [a, h] = xs(q, /hình thoi cạnh (\d+) cm, chiều cao của hình lăng trụ là (\d+) cm/).map(Number); return F(4 * a * h); } },
   { has: "Một hộp bánh có dạng hình lăng trụ đứng tam giác dài 25 cm", essay: (q) => { const [l, d, b, h] = xs(q, /dài (\d+) cm; mặt đáy là tam giác cân có cạnh đáy (\d+) cm, hai cạnh bên (\d+) cm và chiều cao ứng với cạnh đáy (\d+) cm/).map(Number);
     assert.equal((d / 2) ** 2 + h * h, b * b, "tam giác cân có chiều cao đúng với ba cạnh"); const S = d * h / 2, V = S * l, Sxq = (2 * b + d) * l;
     essayCheck(q, [`${d} · ${h} : 2 = ${S} (cm²)`, `${S} · ${l} = ${V} (cm³)`, `(${b} + ${b} + ${d}) · ${l} = ${Sxq} (cm²)`, `${Sxq} + 2 · ${S} = ${Sxq + 2 * S} (cm²)`], [`${V} (cm³)`, `${Sxq + 2 * S} (cm²)`]); } },
   { has: "đoạn thẳng nào là một cạnh bên?", right: (q) => { const K = docKhoi(doc(q), "lăng trụ DEF"); return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return Y === X + "′" && K.truoc.includes(K.o[X]); }); } },
-  { has: "có diện tích đáy 14 cm² và chiều cao 9 cm. Thể tích", right: (q) => { const [S, h] = xs(q, /diện tích đáy (\d+) cm² và chiều cao (\d+) cm/).map(Number); return bangDV(q, F(S * h)); } },
-  { has: "Tính diện tích xung quanh của hình lăng trụ đứng tam giác có kích thước như hình bên", right: (q) => { const svg = doc(q), K = docKhoi(svg, "lăng trụ 3, 4, 5"); assert.equal(K.truoc.length, 3);
+  { has: "có diện tích đáy 13 cm² và chiều cao 9 cm. Thể tích", right: (q) => { const [S, h] = xs(q, /diện tích đáy (\d+) cm² và chiều cao (\d+) cm/).map(Number); return bangDV(q, F(S * h)); } },
+  { has: "Hình lăng trụ đứng tam giác ở hình bên có các số đo như trên hình.", right: (q) => { const svg = doc(q), K = docKhoi(svg, "lăng trụ 3, 4, 5"); assert.equal(K.truoc.length, 3);
     const day = K.so.filter((s_) => K.truoc.includes(s_.e.a) && K.truoc.includes(s_.e.b)), ben = K.so.filter((s_) => !day.includes(s_));
     assert.ok(day.length === 3 && ben.length === 1 && Math.abs(Math.abs(cross(subv(ben[0].e.b, ben[0].e.a), K.d))) < 1, "ghi ba cạnh đáy và chiều cao trên một cạnh bên");
     const ti = dist(day[0].e.a, day[0].e.b) / toNum(day[0].v); day.forEach((s_) => assert.ok(Math.abs(dist(s_.e.a, s_.e.b) / toNum(s_.v) - ti) < 0.01 * ti, "cạnh đáy đúng tỉ lệ"));
     assert.ok(Math.abs(2 * K.dai / toNum(ben[0].v) - ti) < 0.01 * ti, "chiều cao vẽ bằng nửa độ dài, đúng tỉ lệ"); return mul(day.reduce((s_, x) => add(s_, x.v), F(0)), ben[0].v); } },
   { has: "Gấp hình khai triển bên thì được một hình lăng trụ đứng tam giác", right: (q) => { const L = docLuoiLangTru(doc(q), "khai triển lăng trụ"); return mul(L.rong.reduce(add, F(0)), L.cao); } },
-  { has: "mặt đáy là hình thang cân có hai cạnh đáy 4 cm và 10 cm", right: (q) => { const [l, a, b, c, h] = xs(q, /dài (\d+) cm; mặt đáy là hình thang cân có hai cạnh đáy (\d+) cm và (\d+) cm, hai cạnh bên (\d+) cm, chiều cao (\d+) cm/).map(Number);
+  { has: "mặt đáy là hình thang ABCD với AB = 5 cm, CD = 11 cm, AB song song với CD", right: (q) => { const [l, a, b, c, h] = xs(q, /dài (\d+) cm; mặt đáy là hình thang ABCD với AB = (\d+) cm, CD = (\d+) cm, AB song song với CD, AD = BC = (\d+) cm và chiều cao (\d+) cm/).map(Number);
     assert.equal(((b - a) / 2) ** 2 + h * h, c * c, "hình thang cân có chiều cao đúng với các cạnh"); return F((a + b + 2 * c) * l + (a + b) * h); } },
   { has: "Một con dốc bằng bê tông có dạng hình lăng trụ đứng tam giác", right: (q) => { const [a, b, r, k] = xs(q, /AB = ([\d,]+) m, AC = ([\d,]+) m; con dốc rộng ([\d,]+) m .* cần (\d+) kg xi măng/).map(fr); return mul(mul(div(mul(a, b), F(2)), r), k); } },
-  { has: "Một khối nhựa có dạng hình lăng trụ đứng tam giác, thể tích 270 cm³", right: (q) => { const [V, a, b] = xs(q, /thể tích (\d+) cm³, mặt đáy là tam giác có một góc vuông, hai cạnh kề góc vuông dài (\d+) cm và (\d+) cm/).map(Number); return F(V * 2, a * b); } },
+  { has: "Một khối nhựa có dạng hình lăng trụ đứng tam giác, thể tích 390 cm³", right: (q) => { const [V, a, b] = xs(q, /thể tích (\d+) cm³, mặt đáy là tam giác có một góc vuông, hai cạnh kề góc vuông dài (\d+) cm và (\d+) cm/).map(Number); return F(V * 2, a * b); } },
 ];
 
 /* ---------- chạy kiểm tra: mỗi câu khớp đúng một mục của CHECKS (mục có chữ has dài nhất nằm trong đề bài hoặc một lựa chọn) ---------- */
@@ -885,6 +889,10 @@ const { lo: loDA, chuLo } = doLo(kho.concat(cuGk2On), tenCau, LOI_DAN, cungLuc);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác (xem tay):\n" + chuLo.join("\n"));
 // DA_XEM: dòng của bước dò lộ trên đã xem tay, và dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 từ) đã xem tay
 const DA_XEM = [
+  // dòng của bước dò lộ trên (DO_LO=1) đã xem tay (ngày 9/12/2026): “biến cố ngẫu nhiên” là chữ chung của bài, ở câu kia nói về biến cố khác.
+  "own#16 lộ đáp án own#17: biến cố ngẫu nhiên", "own#18 lộ đáp án own#17: biến cố ngẫu nhiên", "own#19 lộ đáp án own#17: biến cố ngẫu nhiên",
+  "own#20 lộ đáp án own#17: biến cố ngẫu nhiên", "de1#8 lộ đáp án own#17: biến cố ngẫu nhiên", "de1#9 lộ đáp án own#17: biến cố ngẫu nhiên",
+  "de2#8 lộ đáp án own#17: biến cố ngẫu nhiên", "de2#9 lộ đáp án own#17: biến cố ngẫu nhiên",
   // dòng của tests/soat-nhap.js đã xem tay (ngày 9/12/2026), không lộ thật: số nhỏ (1, 2, 3, 4, 6, 10, 25) là kết quả của một phép tính
   // khác hay số đo cho sẵn của câu khác (“là 1/6”, “là 1/35” đọc thành số 1); “1 6” là lựa chọn sai “1/6” của câu khác; chuỗi 3 từ của
   // một đa thức khác (“− 2x +”, “2x + x³”, “+ 5x −”); “ab”, “ah”, “ak” là tên đoạn thẳng của hình khác, lựa chọn sai, hay bước giải nêu
@@ -928,10 +936,11 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
   const khac = tim("Thể tích của hình lập phương có cạnh 5 cm là"), thuLo = (qs) => doLo(qs, (q) => q.q.slice(0, 10).replace(/:/g, "")).lo.map((s_) => s_.replace(/^.*? lộ đáp án [^:]*: /, ""));
   assert.deepEqual(thuLo([tim("Ba lớp 7A, 7B, 7C góp sách"), gia(khac, "Ví dụ tổng là 351.")]), [351]);
   assert.deepEqual(thuLo([tim("Một thùng gỗ dạng hình hộp chữ nhật"), gia(khac, "Diện tích là 2,96.")]), ["2,96"]);
-  assert.deepEqual(thuLo([tim("Biết y tỉ lệ nghịch với x và x = 4 thì y = 15"), gia(khac, "Ta được x = −10.")]), ["−10"]);
-  assert.deepEqual(thuLo([tim("Lớp 7B có 35 học sinh"), gia(khac, "Xác suất bằng 1/35.")]), []); // đáp án trắc nghiệm “1/35” là phân số: tìm ở vị trí kết quả
+  assert.deepEqual(thuLo([tim("Biết x và y là hai đại lượng tỉ lệ nghịch, khi x = 4 thì y = 15"), gia(khac, "Ta được x = −10.")]), ["−10"]);
+  assert.deepEqual(thuLo([tim("Lớp 7B có 35 học sinh"), gia(khac, "Xác suất bằng 1/35.")]), ["1/35"]); // đáp án “1/35” là phân số: tìm ở vị trí kết quả
+  assert.deepEqual(thuLo([tim("Lớp 7B có 35 học sinh"), gia(khac, "Lấy ra 1/35 số bi.")]), []); // không ở vị trí kết quả thì không tính
   assert.deepEqual(thuLo([tim("Ba lớp 7A, 7B, 7C góp sách"), gia(khac, "Ví dụ 351 · 2 = 702.")]), []);
-  const c1 = CHECKS.find((c) => c.has === "Trong hình vẽ, G là trọng tâm của tam giác ABC. Khẳng định nào dưới đây đúng?"), q1 = tim("Trong hình vẽ, G là trọng tâm của tam giác ABC.");
+  const c1 = CHECKS.find((c) => c.has === "Trong hình vẽ, G là trọng tâm của tam giác ABC. Khẳng định nào sau đây đúng?"), q1 = tim("Trong hình vẽ, G là trọng tâm của tam giác ABC.");
   assert.throws(() => c1.right(Object.assign({}, q1, { svg: q1.svg.replace(/(<circle cx=")([\d.]+)(" cy="[\d.]+" r="3.5" fill="ink" stroke="none"\/><text[^>]*>G<)/, (m, a, x, b) => a + (+x + 9) + b) })), /G nằm trên|nhãn G/);
   const c2 = CHECKS.find((c) => c.has === "Tính xác suất để mũi tên dừng ở phần ghi “Vở”."), q2 = tim("Tính xác suất để mũi tên dừng ở phần ghi “Vở”.");
   assert.throws(() => c2.right(Object.assign({}, q2, { svg: q2.svg.replace(">Kẹo<", ">Vở<") })), /cùng số phần|đồng khả năng/);
@@ -945,7 +954,7 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
    đề bài cùng lựa chọn, ô nối, ô sắp xếp có từ 4 cặp từ liền nhau chung với một câu của kho kia và số cặp chung từ một nửa số cặp của câu ít
    cặp hơn thì báo. Cặp từ tính cả số; bỏ cách hỏi chung của đề Toán (CUM), cặp của nhãn chủ đề và cặp có ở từ 3% số câu đem so. ---------- */
 {
-  const CUM = ["mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "khẳng định nào dưới đây đúng", "khẳng định nào dưới đây chắc chắn đúng", "trong hình vẽ", "ở hình bên",
+  const CUM = ["mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "khẳng định nào dưới đây đúng", "khẳng định nào dưới đây chắc chắn đúng", "khẳng định nào sau đây đúng", "mỗi ý dưới đây đúng hay sai", "trong hình vẽ", "ở hình bên",
     "số đo góc", "dưới dạng", "giá trị của biểu thức", "kết quả của phép tính", "theo hệ số tỉ lệ", "hai đại lượng tỉ lệ thuận", "hai đại lượng tỉ lệ nghịch",
     "theo tính chất của dãy tỉ số bằng nhau", "sắp xếp theo luỹ thừa giảm của biến", "tam giác abc vuông tại a có", "tam giác abc cân tại a có", "biến cố nào dưới đây là biến cố",
     "hình hộp chữ nhật", "hình lăng trụ đứng tam giác", "hình lăng trụ đứng tứ giác", "diện tích xung quanh", "hình khai triển", "có cùng kích thước"];
@@ -994,7 +1003,7 @@ const traChu = (() => {
 })();
 const khongDau = nhoChuoi((s_) => String(s_).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
 const TU_CHUNG = [...Object.values(TEN_BAI), ...CHU_DE, ...CHUONG, "mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "trình bày lời giải", "khẳng định nào dưới đây đúng",
-  "khẳng định nào dưới đây chắc chắn đúng", "khẳng định nào dưới đây luôn đúng", "theo hệ số tỉ lệ", "hai đại lượng tỉ lệ thuận", "hai đại lượng tỉ lệ nghịch", "tỉ lệ thuận với", "tỉ lệ nghịch với",
+  "khẳng định nào dưới đây chắc chắn đúng", "khẳng định nào dưới đây luôn đúng", "khẳng định nào sau đây đúng", "mỗi ý dưới đây đúng hay sai", "theo hệ số tỉ lệ", "hai đại lượng tỉ lệ thuận", "hai đại lượng tỉ lệ nghịch", "tỉ lệ thuận với", "tỉ lệ nghịch với",
   "theo tính chất của dãy tỉ số bằng nhau", "dãy tỉ số bằng nhau", "hệ số tỉ lệ", "biểu thức số", "biểu thức đại số", "giá trị của biểu thức", "đa thức một biến", "hệ số cao nhất",
   "hệ số tự do", "sắp xếp theo luỹ thừa giảm của biến", "theo luỹ thừa giảm của biến", "bậc của đa thức", "là một nghiệm của",
   // biến cố, xác suất
