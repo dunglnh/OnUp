@@ -38,13 +38,13 @@ data/banks/index.js     danh mục đề có sẵn (window.ONTAP_SEED_BANKS: mã
 data/banks/<khối>-<mã môn>.js  câu hỏi các đề của một khối, một môn (window.ONTAP_SEED_QUESTIONS), chỉ tải khi mở đề
 modules/<mã>/index.html bài ôn độc lập, mỗi bài là một file HTML tự chứa (từ 4 artifact gốc)
 supabase/schema.sql     bảng, chính sách RLS, trigger, hàm RPC cho bản đám mây (tài khoản = gia đình, hồ sơ con, gói)
-supabase/cap-nhat-*.sql cập nhật project đã cài trước Phiên K2 (cap-nhat-k2.sql), R1 (cap-nhat-r1.sql), Lịch các khối mới (cap-nhat-lich.sql), UX20 (cap-nhat-ux20.sql); chủ app chạy một lần
+supabase/cap-nhat-*.sql cập nhật project cài trước phiên đổi bảng (k2, r1, lich, ux20); chủ app chạy một lần
 supabase/functions/admin/index.ts  Edge Function của chủ app: tạo, đặt lại mật khẩu, đổi gói, khóa, xóa, liệt kê tài khoản
 supabase/banks-to-sql.js  chuyển đề trong data/banks/ thành SQL chèn vào bảng paid_banks (chưa dùng, để dành khi bán gói)
 tests/kiem-tra-de.js    bộ kiểm tra đề có sẵn (node, không cần trình duyệt); tests/nap-de.js nạp đề trong node cho các script khác
 tests/README.md         công cụ làm đề (mục 1), cách làm một đề (mục 2), script kiểm tra của từng môn (mục 3), các bước của e2e.js, cloud-e2e.js (mục 4), điều kiem-tra-de.js kiểm tra (mục 5)
 tests/xem-chu-de.js, phu-sach.js, tim.js, soat-nhap.js, ghep-de.js, chay-mon.js, thu-cong-cu.js, de-chung.js  công cụ làm đề (tests/README.md, mục 1)
-tests/so-du-lieu-bai-on.js  so phần dữ liệu câu hỏi của 4 bài ôn dạng trang với một commit (phiên chỉ sửa phần làm bài: phải giống hệt)
+tests/so-du-lieu-bai-on.js  so phần dữ liệu của 4 bài ôn với một commit (xem “Hợp đồng giữa bài ôn và app”)
 tests/bai-on-l4.js, bai-on-l6.js, bai-on-ioe4.js, bai-on-ioe6.js  phần dữ liệu của 4 bài ôn khi sửa nội dung (xem “Hợp đồng giữa bài ôn và app”; phần chung tests/ioe-chung.js, câu IOE đổi chữ tests/ioe-sua.js)
 tests/supabase/         kiểm thử bản đám mây: RLS trên PostgreSQL, Edge Function trên máy chủ giả, giao diện
 docs/HUONG-DAN-SUPABASE.md  hướng dẫn chủ app cài Supabase từng bước
@@ -140,12 +140,12 @@ Ngoài ba chỗ nối, bài ôn chỉ khác artifact gốc ở các chỗ ghi t�
 - Chi tiết: `docs/TINH-NANG.md`, mục 9.10; kiểm thử: `tests/README.md`, mục 4.15.
 
 ### Làm bài tập trung
-- Trong lúc làm một lượt đề ngân hàng `body` có class `quizzing` (thanh trên chỉ còn chữ OnUp): `Quiz.run` gọi `opts.onStart()` khi một lượt bắt đầu, `opts.onEnd()` ở mọi nhánh của `finish()` và khi thoát đề chưa làm câu nào; `renderQuiz` bật, tắt qua `focusMode`, `route()` cũng bỏ class.
-- Hàng trên cùng `.qz-top`: “← Thoát” (`#qzExit`) hoặc “Nộp bài” (`#qzSubmit`), chip `#qzTimer` “Còn 12:30”, nút `#qzProg` “Câu 9/25” mở bảng số câu `section#qzGrid` (ô `button.qz-cell` lớp `st-<trạng thái>`; chú thích `p.qz-key` chỉ ghi trạng thái đang có). Màn mở đề: thẻ “Lần trước” `#qPrev`, hai thẻ cách làm `#qPractice`, `#qExam` (chỉ khi đề có `minutes`); `.hero` một dòng tóm tắt, lời dặn dài (`longNote`) trong `details#qNote` sau `.modes` (UX17).
-- Qua câu cuối mà còn câu trống (làm như thi: cả khi đã làm hết) thì tới màn “Xem lại bài làm” `section#qzRecap` (không dùng `#qzReview`): `#qzMore` “Làm tiếp N câu”, `#qzEnd` nộp (hỏi lại trong `#qzFb`). Màn kết quả có bảng câu `#qzSheet` (ô câu sai mở `details.rv` `#qzRv<N>`, ô khác mở `#qzPeek`).
+- Lúc làm một lượt đề ngân hàng, `body` có class `quizzing` (thanh trên chỉ còn chữ OnUp): `opts.onStart()` khi lượt bắt đầu, `opts.onEnd()` ở mọi nhánh của `finish()` và khi thoát đề chưa làm câu nào; `renderQuiz` bật, tắt qua `focusMode`, `route()` cũng bỏ class.
+- Hàng trên cùng `.qz-top`: “← Thoát” (`#qzExit`) hoặc “Nộp bài” (`#qzSubmit`), chip `#qzTimer`, nút `#qzProg` mở bảng số câu `section#qzGrid` (ô `button.qz-cell` lớp `st-<trạng thái>`; chú thích `p.qz-key` chỉ ghi trạng thái đang có). Màn mở đề: thẻ “Lần trước” `#qPrev`, hai thẻ cách làm `#qPractice`, `#qExam` (chỉ khi đề có `minutes`); `.hero` một dòng tóm tắt, lời dặn dài (`longNote`) trong `details#qNote` sau `.modes` (UX17).
+- Qua câu cuối mà còn câu trống (làm như thi: cả khi đã làm hết) thì tới màn “Xem lại bài làm” `section#qzRecap` (không dùng `#qzReview`): `#qzMore` “Làm tiếp N câu”, `#qzEnd` nộp (hỏi lại trong `#qzFb`). Màn kết quả có bảng câu `#qzSheet` (ô câu sai mở `details.rv` `#qzRv<N>`, ô khác mở `#qzPeek`). Đề tính điểm có tự luận, làm như thi (UX18): trang cả đề `renderAll` (`#qzAll`, `#qzAllBack`, `#qzAllDone`; lượt dở `all: true`), kết quả mở đầu bằng `#qzMark`, không có `#qzSelf`.
 - **Lượt dở** (UX16): `Quiz.run` gọi `opts.onSave(state)` khi lượt có câu trả lời, `onSave(null)` khi lượt kết thúc; `opts.resume` dựng lại lượt (`Quiz.canResume`). App giữ ở localStorage `ontap_resume_v1` theo mã học sinh, mã đề (`Resume`, `RESUME_DAYS` = 7; chỉ trên máy); đồng hồ chỉ chạy khi trang hiện. Link “Để sau” (UX24) giữ lượt dở, không lưu kết quả: `#qzLater` (hộp “← Thoát” khi ôn luyện), `#leaveLater` (hộp rời đề). Màn mở đề: thẻ chính `#qResume`, bắt đầu lại thì hỏi `#qRestart` (`#qRestartYes`, `#qRestartNo`); `?cach=tiep` vào thẳng câu đang mở, có lượt dở thì `?cach=on-luyen|thi` chỉ vẽ màn mở đề.
 - Lượt ôn luyện kết thúc khi còn câu chưa tới lưu `mode: "part"` (mọi đề, UX16; `isPart`): vẫn tính số bài, chuỗi ngày, điểm; không tính là đã làm bài đó (✓, tiến độ, huy hiệu, bài chính, thẻ đã ôn, `topicState`).
-- Chi tiết: `docs/TINH-NANG.md`, mục 9.11; kiểm thử: `tests/README.md`, mục 4.17, 4.18, 4.31, 4.44, 4.46, 4.49.
+- Chi tiết: `docs/TINH-NANG.md`, mục 9.11; kiểm thử: `tests/README.md`, mục 4.17, 4.18, 4.31, 4.44, 4.46, 4.49, 4.50.
 
 ### Quản lí đề
 - Ô tìm đề (`findBox`, `findKey`, `findHit`): không phân biệt dấu, mọi từ gõ vào phải là đầu một từ của tên; `data-k` ghi tên trong danh mục, tên hiển thị và môn (`bankKeys`).
