@@ -12,7 +12,7 @@
 // đứng sau nhỏ hơn thì đổi chỗ (n − 1 vòng lặp); sắp xếp chọn: vòng lặp thứ i so sánh số ở vị trí i với từng số phía sau, gặp số nhỏ hơn thì
 // đổi chỗ ngay. Bộ chạy thuật toán tự thử với các ví dụ của sách. Câu hỏi dãy sau vòng lặp thứ k của sắp xếp chọn phải cho cùng một dãy với
 // cách “tìm số nhỏ nhất rồi đổi một lần” (để con học theo cách nào cũng đúng). Đọc lại hình: trang tính (như mẫu, hàng bị ẩn), dãy ô (số thứ
-// tự vị trí, giá trị, ô đã bỏ khỏi vùng tìm kiếm), bảng danh sách, sơ đồ khối đổi chỗ hai số (chạy sơ đồ với từng lựa chọn ở ô “?”); tính lại
+// tự vị trí, giá trị, ô đã bỏ khỏi vùng tìm kiếm), bảng danh sách, trang chiếu, sơ đồ khối đổi chỗ hai số (chạy sơ đồ với từng lựa chọn ở ô “?”); tính lại
 // công thức bảng tính, định dạng phần trăm. Công nghệ: tính lại số liệu nuôi cá, nuôi gà theo bảng ghi trong script (lượng vôi bột, lượng
 // thức ăn, độ trong trung bình, mật độ thả, số cá giống, lớp độn chuồng; mức dùng trong đề nằm trong khoảng của sách), thứ tự các bước chuẩn
 // bị ao (CHUAN_BI_AO), sơ đồ quy trình nuôi cá (QUY_TRINH), sơ đồ ao (cống nối với kênh cấp nước, mương thoát nước). Câu trả lời bằng số, câu
@@ -177,6 +177,36 @@ const docDanhSach = (svg) => {
   const h = docBang(svg);
   assert.ok(h.every((r, i) => r.length === 2 && r[0] === i + 1 && typeof r[1] === "string"), "danh sách: cột đầu đánh số 1, 2, 3… liền nhau, cột sau là tên");
   return h.map((r) => r[1]);
+};
+
+/* Trang chiếu (như tests/tin-congnghe7-gk2.js, không có ảnh): khung rect ở (0, 0) bằng cả hình, tô surface viền line; tiêu đề (nếu có) chữ đậm
+   cỡ 18 ở x = 16, y = 32; các dòng nội dung từ y = 60 (có tiêu đề) hay 32, cách nhau 22; dòng bậc 1 chữ cỡ 15 ở x = 32, chấm tròn r = 3 tô ink ở
+   (22, y − 5); dòng bậc 2 chữ cỡ 13 ở x = 56, chấm tròn r = 2.5 tô muted ở (46, y − 4); chữ không vượt quá x = 308; mọi dòng nội dung cùng một
+   kiểu chữ (không dòng nào đậm, nghiêng hay tô màu riêng). Trả về { tieuDe, dong: [{ t, bac }] }. */
+const docChieu = (svg) => {
+  daDoc.add(svg);
+  const K = khung(svg), R = tags(svg, "rect"), TX = texts(svg), CI = tags(svg, "circle");
+  assert.ok(K.w === 320 && R.length === 1 && num(R[0], "x") === 0 && num(R[0], "y") === 0 && num(R[0], "width") === K.w && num(R[0], "height") === K.h && R[0].fill === "surface" && R[0].stroke === "line", "trang chiếu: khung tô surface viền line bằng cả hình");
+  TX.forEach(coChu);
+  const tdT = TX.filter((t) => t["font-weight"] === "700");
+  assert.ok(tdT.length <= 1, "nhiều nhất một tiêu đề");
+  const tieuDe = tdT[0] || null;
+  if (tieuDe) assert.ok(+tieuDe.x === 16 && +tieuDe.y === 32 && tieuDe["font-size"] === "18" && 16 + rong(tieuDe) <= 304, "tiêu đề cỡ 18 ở (16, 32), vừa trang");
+  const dongT = TX.filter((t) => t !== tieuDe).sort((a, b) => +a.y - +b.y);
+  assert.ok(dongT.every((t) => !t.fill && !t["font-style"] && !t["text-decoration"]), "các dòng nội dung cùng một kiểu chữ, không dòng nào tô màu, nghiêng, gạch chân riêng");
+  assert.equal(CI.length, dongT.length, "mỗi dòng một chấm đầu dòng");
+  const dong = dongT.map((t, i) => {
+    assert.equal(+t.y, (tieuDe ? 60 : 32) + 22 * i, "dòng thứ " + (i + 1) + " đặt đúng chỗ");
+    const bac = +t.x === 32 && t["font-size"] === "15" ? 1 : +t.x === 56 && t["font-size"] === "13" ? 2 : 0;
+    assert.ok(bac, "dòng bậc 1 cỡ 15 ở x = 32, bậc 2 cỡ 13 ở x = 56: " + t.t);
+    assert.ok(+t.x + rong(t) <= 308, "dòng chữ vừa trang: " + t.t);
+    const c = CI.filter((c) => close(+c.cy, +t.y - (bac === 1 ? 5 : 4)));
+    assert.ok(c.length === 1 && +c[0].cx === (bac === 1 ? 22 : 46) && +c[0].r === (bac === 1 ? 3 : 2.5) && c[0].fill === (bac === 1 ? "ink" : "muted"), "chấm đầu dòng đúng bậc: " + t.t);
+    return { t: t.t, bac };
+  });
+  assert.ok(!dong.length || dong[0].bac === 1, "dòng đầu tiên ở bậc 1");
+  assert.ok(K.h >= (dongT.length ? +dongT[dongT.length - 1].y + 8 : 40), "trang chiếu cao đủ cho dòng cuối");
+  return { tieuDe: tieuDe ? tieuDe.t : null, dong };
 };
 
 /* Sơ đồ các bước, từ trên xuống (như tests/tin-congnghe7-gk2.js): mỗi bước một ô (rect x = 10, cao 34, rộng bằng khung trừ 20), ô cách nhau
@@ -494,9 +524,20 @@ const CHECKS = [
     const { o, anHang } = docTrang(q.svg), [b4, b5] = soCua(/B4 \(số (\d+)\) và B5 \(số (\d+)\)/, q.q);
     assert.deepEqual(anHang, [4, 5], "trang tính ẩn đúng hàng 4, 5"); assert.ok(!("B8" in o), "ô B8 còn trống trong hình");
     return tinh("=SUM(B2:B7)", Object.assign({}, o, { B4: b4, B5: b5 })); } },
+  { id: T.de1, has: "Đạt soạn trang chiếu như ở hình", right: (q) => { // Tin học 7, tr. 62: thông điệp chính làm nổi bật bằng kiểu chữ đậm, màu; không dùng nhiều màu, nhiều phông chữ trên một trang
+    const c = docChieu(q.svg), chinh = q.q.match(/dòng “([^”]+)” là thông điệp chính/)[1];
+    assert.ok(c.tieuDe && c.dong.every((d) => d.bac === 1) && c.dong.some((d) => d.t === chinh), "trang chiếu có tiêu đề, các dòng bậc 1, có dòng thông điệp chính");
+    assert.ok(q.o.includes(`Viết cả ${["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy"][c.dong.length]} dòng bằng chữ in hoa`), "lựa chọn ghi đúng số dòng của trang chiếu");
+    return "In đậm và đổi màu chữ riêng cho dòng đó"; } },
   { id: T.de1, has: "Tìm số 36 trong dãy ở hình", right: (q) => { const r = tuanTu(docDay(q.svg).gt, 36); assert.ok(r.vt, "có số 36"); return r.buoc; } },
   { id: T.de1, has: "bạn Hoàng đứng thứ 25", right: (q) => { const [n, k] = soCua(/có (\d+) bạn.*đứng thứ (\d+)/, q.q); return k - (n - k + 1); } },
-  { id: T.de1, has: "Dãy 13 số ở hình đã xếp tăng dần", right: (q) => { const { gt } = docDay(q.svg); assert.equal(gt.length, 13); nhiPhan(gt, gt[0]); return nhiPhan(gt, -1).giua[0]; } },
+  { id: T.de1, has: "các ô tô xám đã bị bỏ khỏi vùng tìm kiếm", right: (q) => { // các ô đã bỏ sau bước lặp thứ nhất: từ đầu dãy (hay từ cuối) đến vị trí giữa
+    const { gt, bo } = docDay(q.svg), n = gt.length, g = Math.floor((1 + n) / 2);
+    const truoc = Array.from({ length: g }, (_, i) => i + 1), sau = Array.from({ length: n - g + 1 }, (_, i) => g + i);
+    assert.ok(JSON.stringify(bo) === JSON.stringify(truoc) || JSON.stringify(bo) === JSON.stringify(sau), "các ô tô xám là phần bị bỏ sau bước lặp thứ nhất, gồm cả vị trí giữa " + g);
+    const x = bo[0] === 1 ? gt[g - 1] + 0.5 : gt[g - 1] - 0.5, r = nhiPhan(gt, x); // một số bất kì lớn hơn (nhỏ hơn) số ở vị trí giữa
+    assert.equal(r.giua[0], g); const [d, c] = r.vung[1]; assert.equal(r.giua[1], Math.floor((d + c) / 2));
+    assert.ok(q.x.includes(`(${d} + ${c}) : 2`), "lời giải ghi cách tính vị trí giữa của vùng còn lại"); return r.giua[1]; } },
   { id: T.de1, has: "tìm số 58 trong dãy ở hình", right: (q) => { const { gt } = docDay(q.svg), r = nhiPhan(gt, 58);
     assert.equal(gt[r.giua[0] - 1], 33, "bước lặp thứ nhất so sánh với 33 như đề bài");
     const [d, c] = r.vung[1]; return `Từ vị trí ${d} đến vị trí ${c}`; } },
@@ -792,7 +833,11 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => kho.find((q) => q.q.includes(has));
   const day = tim("Tìm số 36 trong dãy ở hình").svg, ds = tim("danh sách các loại bánh").svg, ao = tim("hai cống nối với kênh, mương").svg;
-  const sdk = tim("Sơ đồ khối ở hình đưa hai số a, b").svg, trangAn = tim("hàng 4 và hàng 5 đang bị ẩn").svg;
+  const sdk = tim("Sơ đồ khối ở hình đưa hai số a, b").svg, trangAn = tim("hàng 4 và hàng 5 đang bị ẩn").svg, chieu = tim("Đạt soạn trang chiếu như ở hình").svg;
+  assert.ok(chieu.includes('<circle cx="22" cy="77" r="3" fill="ink"/><text x="32" y="82" font-size="15">Luôn đội mũ bảo hiểm<'), "hình trang chiếu dùng để tự thử");
+  assert.throws(() => docChieu(chieu.replace('font-size="15">Luôn đội mũ bảo hiểm<', 'font-size="15" fill="sun">Luôn đội mũ bảo hiểm<')), /cùng một kiểu chữ/, "bộ đọc trang chiếu bắt dòng đã tô màu riêng");
+  assert.throws(() => docChieu(chieu.replace('<circle cx="22" cy="77" r="3"', '<circle cx="46" cy="77" r="3"')), /chấm/, "bộ đọc trang chiếu bắt chấm đầu dòng sai bậc");
+  assert.throws(() => docChieu(chieu.replace('<text x="32" y="82"', '<text x="32" y="84"')), /đặt đúng chỗ|chấm/, "bộ đọc trang chiếu bắt dòng lệch chỗ");
   assert.throws(() => docDay(day.replace('fill="muted">2<', 'fill="muted">3<')), /số thứ tự/, "bộ đọc dãy ô bắt số thứ tự vị trí sai");
   assert.throws(() => docDay(day.replace('<rect x="37" y="24"', '<rect x="39" y="24"')), /liền nhau|một số thứ tự/, "bộ đọc dãy ô bắt ô lệch chỗ");
   assert.deepEqual(docDay(day.replace('<rect x="1" y="24" width="36" height="34" fill="surface"', '<rect x="1" y="24" width="36" height="34" fill="bg"').replace('font-size="14">23<', 'font-size="14" fill="muted">23<')).bo, [1], "bộ đọc dãy ô thấy ô đã bỏ");
