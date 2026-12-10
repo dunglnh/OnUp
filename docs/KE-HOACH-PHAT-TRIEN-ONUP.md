@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1 · phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (9/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #410 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (10/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #411 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -31,7 +31,7 @@ Xem nhanh tiến độ ở đây. Phiên làm đề xong thì sửa ô của kh�
 | 4 | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ dò sách DS (25/10/2026) |
 | 5 | ✓ PR #344 | ✓ | ✓ | ✓ | ✓ | — | ✓ RS5 |
 | 6 | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ dò sách DS (25/10/2026) |
-| 7 | chưa | 0/6 | ✓ | ✓ | 4/6 | — | RS7 chưa |
+| 7 | chưa | 0/6 | ✓ | ✓ | 5/6 | — | RS7 chưa |
 | 8 | chưa | 0/6 | ✓ | 0/6 | 0/6 | — | RS8 chưa |
 | 9 | ✓ PR #258 | ✓ | ✓ | ✓ | ✓ | vào 10: Toán ✓, Ngữ văn ✓, Tiếng Anh hoãn (0/3) | ✓ RS9 |
 | 10 | chưa | 0/7 | 0/7 | 0/7 | 0/7 | — | RS10 chưa |
@@ -392,6 +392,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 | #407 | Phiên N7-ck2-ta: ngân hàng Tiếng Anh 7 cuối năm, 100 câu; tests/ta7-ck2.js |
 | #409 | Phiên UX24 · Dừng mà không mất lượt; chữ trên màn đúng việc (X71, X73–X76) |
 | #410 | Phiên N7-ck2-khtn: ngân hàng KHTN 7 cuối năm, 71 câu; tests/khtn7-ck2.js |
+| #411 | Phiên N7-ck2-lsdl-gdcd: ngân hàng Lịch sử và Địa lí 7, GDCD 7 cuối năm, 100 câu; tests/lsdl-gdcd7-ck2.js |
 
 </details>
 
@@ -451,7 +452,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 
 | Thứ tự | Hạn | Phiên | Cần trước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 31/12/2026 | Lớp 7, 8 (mỗi khối 24 phiên làm đề); RS7, RS8. Đã xong 22/50 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): N7-ck2-* (2), RS7, N8-gk2-* (6), N8-ck2-* (6), RS8, N7-gk1-* (6), N8-gk1-toan, -van, -ta. Chưa có lời giao việc: N8-gk1-khtn, -lsdl-gdcd, -tin-congnghe (lượt PO sau) | | thứ tự khối, thứ tự kì trong mỗi khối và mốc kiểm tra: mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); các bước trước khi bật một khối: mục 7 (“Lớp 5, 7–12”) |
+| 1 | 31/12/2026 | Lớp 7, 8 (mỗi khối 24 phiên làm đề); RS7, RS8. Đã xong 23/50 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): N7-ck2-* (1), RS7, N8-gk2-* (6), N8-ck2-* (6), RS8, N7-gk1-* (6), N8-gk1-toan, -van, -ta. Chưa có lời giao việc: N8-gk1-khtn, -lsdl-gdcd, -tin-congnghe (lượt PO sau) | | thứ tự khối, thứ tự kì trong mỗi khối và mốc kiểm tra: mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); các bước trước khi bật một khối: mục 7 (“Lớp 5, 7–12”) |
 | 2 | 20/1/2027 (dự phòng đến 28/2/2027) | Lớp 10, 11 (mỗi khối 28 phiên làm đề); RS10, RS11; sửa lỗi các phiên rà soát tìm ra. Chưa có lời giao việc (lượt PO viết từ khoảng 10/12/2026): mỗi khối giữa kì II, cuối năm, rà soát, rồi cuối kì I, giữa kì I | UX20 (trước khi bật khối) | xong là đủ đề lớp 4–12 và rà xong; phần dự phòng cho sửa lỗi, rà đề, nghỉ Tết |
 | 3 | 28/2/2027 | **G0 · Chuẩn bị dùng thử** → **B1 · Chuyển hosting sang Cloudflare Pages, repo riêng tư** | | trước khi mở dùng thử (đầu tháng 3/2027); lời giao việc ở mục 4 |
 | 4 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
