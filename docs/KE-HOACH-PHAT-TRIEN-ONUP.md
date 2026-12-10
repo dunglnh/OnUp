@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1 · phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (10/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #412 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (10/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #413 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -394,6 +394,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 | #410 | Phiên N7-ck2-khtn: ngân hàng KHTN 7 cuối năm, 71 câu; tests/khtn7-ck2.js |
 | #411 | Phiên N7-ck2-lsdl-gdcd: ngân hàng Lịch sử và Địa lí 7, GDCD 7 cuối năm, 100 câu; tests/lsdl-gdcd7-ck2.js |
 | #412 | Phiên N7-ck2-tin-congnghe: ngân hàng Tin học 7, Công nghệ 7 cuối năm, 100 câu; tests/tin-congnghe7-ck2.js |
+| #413 | Phiên UX18 · Đề thi thử làm ra giấy (X56) |
 
 </details>
 
@@ -459,7 +460,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 | 4 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
 | 5 | 31/8/2027 | Rà đề theo sách chỉnh sửa năm 2027 (dự trù khoảng 15 phiên, theo danh mục Bộ công bố); Lịch 2027–2028 (khi Bộ, Sở công bố khung năm học); gộp bài ôn dạng trang vào ngân hàng | | trước năm học 2027–2028: khách mua từ tháng 6/2027 dùng đề cho năm học đó (mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Sách”) |
 | — | trước 31/12/2026 | **Phiên UX24 · Dừng mà không mất lượt; chữ trên màn đúng việc** (X71, X73–X76; chủ app chọn 9/12/2026, gộp UX25, bỏ X72; đã làm ở PR #409, 9/12/2026, chờ kiểm thử thiết kế) | | lời giao việc ở mục 4 (PD viết 9/12/2026); đề xuất ở mục UX24 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung Q1–Q5 ở Figma; sửa `js/` và lời dặn 15 đề ở `data/banks/`, nên chủ app Merge; làm trước UX18 vì con ôn nhiều nhất trong hai tuần trước kì thi cuối kì I (28/12/2026) |
-| — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026) | UX24 | lời giao việc ở mục 4 (PD viết 27/11/2026); đề xuất ở mục UX18 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung W1–W3 ở Figma; sửa `js/`, `css/` nên chủ app Merge; các phiên 4.x chạy lần lượt, kiểm thử thiết kế ở mục 6 của file đó; trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
+| — | trước 10/2/2027 | **Phiên UX18 · Đề thi thử làm ra giấy** (X56; PO chọn 26/11/2026; đã làm ở PR #413, 10/12/2026, chờ kiểm thử thiết kế) | UX24 | lời giao việc ở mục 4 (PD viết 27/11/2026); đề xuất ở mục UX18 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), khung W1–W3 ở Figma; sửa `js/`, `css/` nên chủ app Merge; các phiên 4.x chạy lần lượt, kiểm thử thiết kế ở mục 6 của file đó; trước khi mở dùng thử (lớp 9, 12 luyện đề thi thử) |
 | — | trước 20/2/2027 | **Phiên UX19 · Đường tới kì thi lớn** (X57, X58; PO chọn 26/11/2026) | UX18 | như UX18 (khung Y1, Y2); thẻ `#bigExam` chỉ để xem (PD rà lại 27/11/2026) |
 | — | trước 28/2/2027 | **Phiên UX21 · Làm đề bằng bàn phím** (X60; PO chọn 26/11/2026) | UX19 | như UX18 (khung Z1); không kịp thì làm sau khi mở dùng thử |
 | — | xét lại trước 28/2/2027 | **Đề thi thử vào 10 Tiếng Anh** (3 phiên N9-vao10-ta, hoãn) | | quy chế tuyển sinh năm 2027 (hay kế hoạch tuyển sinh của TP.HCM) còn môn Tiếng Anh thì lượt PO viết lời giao việc, xong trước 30/4/2027; bỏ môn thứ ba thì bỏ ba phiên (đoạn “Quyết định còn hiệu lực khi viết lời giao việc”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)) |
@@ -516,7 +517,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 
 </details>
 
-<details><summary>Phiên UX18 · Đề thi thử làm ra giấy (PO chọn 26/11/2026; PD thiết kế 27/11/2026; trước 10/2/2027, sau UX24)</summary>
+<details><summary>Phiên UX18 · Đề thi thử làm ra giấy (PO chọn 26/11/2026; PD thiết kế 27/11/2026; trước 10/2/2027, sau UX24; đã làm ở PR #413, chờ kiểm thử thiết kế)</summary>
 
 **Phiên UX18 · Đề thi thử làm ra giấy (X56)**
 > Đọc CLAUDE.md (bảng chữ `TXT`; đề tính điểm `pts`, `pt`, `part`, `auto`; “Làm bài tập trung”), mục “Phiên UX18” của docs/CAI-TIEN-UX-4X.md (X56, “Rà lại ngày 27/11/2026”, “Xong khi”; ảnh docs/hinh-ux-4x/ux18-lam-ra-giay.jpg), khung W1–W3 ở section UX18 của Figma (https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-254). Chỉ sửa `js/quiz.js`, `css/app.css`; cả hai bản:
