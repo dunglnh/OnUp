@@ -510,7 +510,7 @@ const CHECKS = [
       throw new Error("biến cố lạ: " + o); }, "không thể") },
   { has: "Gieo đồng thời hai con xúc xắc. Mỗi ý sau đúng hay sai?", right: (q) => q.o.map((o) => { const [dk, l] = tachLoai(o); let m, f;
     if ((m = /^Tổng số chấm xuất hiện (.+)$/.exec(dk))) { const g = dieuKien(m[1]); f = ([a, b]) => g(a + b); }
-    else if ((m = /^Số chấm trên hai con xúc xắc hơn kém nhau không quá (\d+)$/.exec(dk))) f = ([a, b]) => Math.abs(a - b) <= +m[1];
+    else if ((m = /^Tích số chấm xuất hiện (.+)$/.exec(dk))) { const g = dieuKien(m[1]); f = ([a, b]) => g(a * b); }
     else throw new Error("biến cố lạ: " + dk);
     return loai(HAI_XX, f) === l; }) },
   { has: "Một hộp có sáu quả bóng cùng kích thước, ghi các số như hình vẽ", right: (q) => { const so = docBong(doc(q), "bóng"); assert.ok(q.x.includes(so.join("; "))); return chonLoai(q, so, (o) => dieuKien(o.replace(/^Lấy được quả bóng ghi /, "")), "chắc chắn"); } },
@@ -659,7 +659,7 @@ const CHECKS = [
   { has: "Một nhà kho gồm phần dưới dạng hình hộp chữ nhật dài 12 m", right: (q) => { const [a, b, c, l, e, h] = xs(q, /dài (\d+) m, rộng (\d+) m, cao (\d+) m và phần mái dạng hình lăng trụ đứng tam giác dài (\d+) m, mặt đáy là tam giác có một cạnh (\d+) m và chiều cao tương ứng (\d+) m/).map(Number);
     assert.ok(l === a && e === b, "mái phủ vừa phần dưới"); return add(F(a * b * c), F(e * h * l, 2)); } },
   { has: "đáy là hình thoi cạnh 5 cm, chiều cao của hình lăng trụ là 7 cm", right: (q) => { const [a, h] = xs(q, /hình thoi cạnh (\d+) cm, chiều cao của hình lăng trụ là (\d+) cm/).map(Number); return F(4 * a * h); } },
-  { has: "Một hộp bánh có dạng hình lăng trụ đứng tam giác dài 25 cm", essay: (q) => { const [l, d, b, h] = xs(q, /dài (\d+) cm; mặt đáy là tam giác cân có cạnh đáy (\d+) cm, hai cạnh bên (\d+) cm và chiều cao ứng với cạnh đáy (\d+) cm/).map(Number);
+  { has: "Một chiếc hộp đựng bút có dạng hình lăng trụ đứng tam giác dài 25 cm", essay: (q) => { const [l, d, b, h] = xs(q, /dài (\d+) cm; mặt đáy là tam giác cân có cạnh đáy (\d+) cm, hai cạnh bên (\d+) cm và chiều cao ứng với cạnh đáy (\d+) cm/).map(Number);
     assert.equal((d / 2) ** 2 + h * h, b * b, "tam giác cân có chiều cao đúng với ba cạnh"); const S = d * h / 2, V = S * l, Sxq = (2 * b + d) * l;
     essayCheck(q, [`${d} · ${h} : 2 = ${S} (cm²)`, `${S} · ${l} = ${V} (cm³)`, `(${b} + ${b} + ${d}) · ${l} = ${Sxq} (cm²)`, `${Sxq} + 2 · ${S} = ${Sxq + 2 * S} (cm²)`], [`${V} (cm³)`, `${Sxq + 2 * S} (cm²)`]); } },
   { has: "đoạn thẳng nào là một cạnh bên?", right: (q) => { const K = docKhoi(doc(q), "lăng trụ DEF"); return motLuaChon(q, (o) => { const [X, Y] = doanTen(o); return Y === X + "′" && K.truoc.includes(K.o[X]); }); } },

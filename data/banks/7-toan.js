@@ -277,7 +277,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Với cùng một lô hàng, số máy và số ngày may xong là hai đại lượng tỉ lệ nghịch: 9 · 8 = m · 6. Từ đó m = 72 : 6, tức là cần 12 máy; xưởng phải thêm 12 − 9 = 3 (máy).", lv: 3 },
       { topic: "Biểu thức đại số", type: "mc", q: "Trong các biểu thức dưới đây, biểu thức nào là biểu thức số?",
         o: ["5 · 3² − 7 : 2", "2x + 1", "a · b − 3", "4(y − 2)"],
-        x: "5 · 3² − 7 : 2 chỉ gồm các số nối với nhau bởi dấu các phép tính nên là biểu thức số. Ba biểu thức còn lại có chứa chữ (x, a, b, y) nên là biểu thức đại số.", lv: 1 },
+        x: "5 · 3² − 7 : 2 chỉ gồm các số nối với nhau bởi dấu các phép tính nên là biểu thức số. Ba biểu thức còn lại có chứa chữ (x, a, b, y) nên không phải biểu thức số.", lv: 1 },
       { topic: "Biểu thức đại số", type: "num", q: "Cho biểu thức A = 3a² − 5b. Tính giá trị của A tại a = −2 và b = 1,4.", ans: 5,
         x: "Thay a = −2 và b = 1,4 vào biểu thức: A = 3 · (−2)² − 5 · 1,4 = 3 · 4 − 7 = 12 − 7 = 5.", lv: 2 },
       { topic: "Đa thức một biến", type: "mc", q: "Bậc của đa thức P(x) = 4x³ − x⁵ + 2x − 7 là",
@@ -595,9 +595,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Xuất hiện mặt 7 chấm", "Xuất hiện mặt có số chấm chẵn", "Xuất hiện mặt có ít hơn 7 chấm", "Xuất hiện mặt có nhiều hơn 5 chấm"],
         x: "Mỗi mặt của xúc xắc có từ 1 đến 6 chấm nên “Xuất hiện mặt 7 chấm” không bao giờ xảy ra: đó là biến cố không thể. “Xuất hiện mặt có ít hơn 7 chấm” luôn xảy ra (biến cố chắc chắn); hai biến cố còn lại có thể xảy ra hoặc không (biến cố ngẫu nhiên).", lv: 1 },
       { topic: "Làm quen với biến cố", type: "tf4", q: "Gieo đồng thời hai con xúc xắc. Mỗi ý sau đúng hay sai?",
-        o: ["Biến cố “Tổng số chấm xuất hiện nhỏ hơn 2” là biến cố không thể", "Biến cố “Tổng số chấm xuất hiện lớn hơn 12” là biến cố ngẫu nhiên", "Biến cố “Tổng số chấm xuất hiện là số chẵn” là biến cố ngẫu nhiên", "Biến cố “Số chấm trên hai con xúc xắc hơn kém nhau không quá 5” là biến cố chắc chắn"],
+        o: ["Biến cố “Tích số chấm xuất hiện bằng 7” là biến cố không thể", "Biến cố “Tổng số chấm xuất hiện lớn hơn 12” là biến cố ngẫu nhiên", "Biến cố “Tổng số chấm xuất hiện là số chẵn” là biến cố ngẫu nhiên", "Biến cố “Tổng số chấm xuất hiện chia hết cho 5” là biến cố ngẫu nhiên"],
         a: [true, false, true, true],
-        x: "Tổng nhỏ nhất là 1 + 1 = 2 nên tổng nhỏ hơn 2 không thể xảy ra: đúng. Tổng lớn nhất là 6 + 6 = 12 nên tổng lớn hơn 12 cũng là biến cố không thể: sai. Tổng có thể chẵn (3 + 5) hoặc lẻ (2 + 5): đúng. Mỗi con có từ 1 đến 6 chấm nên hai số chấm hơn kém nhau nhiều nhất 6 − 1 = 5: đúng.", lv: 2 },
+        x: "Mỗi con có từ 1 đến 6 chấm, mà 7 chỉ viết được thành tích 1 · 7, nên tích không thể bằng 7: đúng. Tổng lớn nhất là 6 + 6 = 12 nên tổng lớn hơn 12 là biến cố không thể: sai. Tổng có thể chẵn (3 + 5) hoặc lẻ (2 + 5): đúng. Tổng có thể chia hết cho 5 (1 + 4) hoặc không chia hết cho 5 (1 + 2): đúng.", lv: 2 },
       { topic: "Làm quen với xác suất của biến cố", type: "mc", q: "Bạn Minh gieo một con xúc xắc cân đối. Xác suất để xuất hiện mặt 5 chấm là",
         o: ["1/6", "1/5", "5/6", "1/2"],
         x: "Sáu biến cố “Xuất hiện mặt 1 chấm”, …, “Xuất hiện mặt 6 chấm” đồng khả năng và mỗi lần gieo xảy ra đúng một biến cố trong số đó, nên xác suất xuất hiện mặt 5 chấm là 1/6.", lv: 1 },
@@ -718,9 +718,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Diện tích xung quanh: 2 · (1,2 + 0,8) · 0,5 = 2 (m²). Diện tích mặt đáy: 1,2 · 0,8 = 0,96 (m²). Diện tích cần sơn: 2 + 0,96 = 2,96 (m²).", lv: 3 },
       { topic: "Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", type: "num", q: "Một hình lăng trụ đứng tứ giác có đáy là hình thoi cạnh 5 cm, chiều cao của hình lăng trụ là 7 cm. Tính diện tích xung quanh của hình lăng trụ đó.", ans: 140, unit: "cm²",
         x: "Chu vi đáy: 4 · 5 = 20 (cm). Diện tích xung quanh bằng chu vi đáy nhân chiều cao: 20 · 7 = 140 (cm²).", lv: 1 },
-      { topic: "Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", type: "essay", q: "Trình bày lời giải. Một hộp bánh có dạng hình lăng trụ đứng tam giác dài 25 cm; mặt đáy là tam giác cân có cạnh đáy 6 cm, hai cạnh bên 5 cm và chiều cao ứng với cạnh đáy 4 cm. a) Tính thể tích của hộp bánh. b) Hộp làm bằng bìa cứng, kể cả hai mặt đáy; phần mép dán không tính. Tính diện tích bìa cần dùng.",
-        rubric: [{ c: "a) Diện tích mặt đáy: 6 · 4 : 2 = 12 (cm²)", p: 0.5 }, { c: "Thể tích hộp bánh: 12 · 25 = 300 (cm³)", p: 0.5 }, { c: "b) Diện tích xung quanh: (5 + 5 + 6) · 25 = 400 (cm²)", p: 0.5 }, { c: "Diện tích bìa: 400 + 2 · 12 = 424 (cm²)", p: 0.5 }],
-        x: "a) Diện tích mặt đáy (tam giác cân): 6 · 4 : 2 = 12 (cm²). Thể tích hộp bánh: 12 · 25 = 300 (cm³). b) Chu vi đáy: 5 + 5 + 6 = 16 (cm), diện tích xung quanh: 16 · 25 = 400 (cm²). Diện tích bìa làm hộp: 400 + 2 · 12 = 424 (cm²).", lv: 3 }
+      { topic: "Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", type: "essay", q: "Trình bày lời giải. Một chiếc hộp đựng bút có dạng hình lăng trụ đứng tam giác dài 25 cm; mặt đáy là tam giác cân có cạnh đáy 6 cm, hai cạnh bên 5 cm và chiều cao ứng với cạnh đáy 4 cm. a) Tính thể tích của chiếc hộp. b) Bạn Lan dán giấy màu phủ kín mọi mặt ngoài của hộp, kể cả hai mặt đáy, các mảnh giấy không chồng lên nhau. Tính diện tích giấy màu cần dùng.",
+        rubric: [{ c: "a) Diện tích mặt đáy: 6 · 4 : 2 = 12 (cm²)", p: 0.5 }, { c: "Thể tích chiếc hộp: 12 · 25 = 300 (cm³)", p: 0.5 }, { c: "b) Diện tích xung quanh: (5 + 5 + 6) · 25 = 400 (cm²)", p: 0.5 }, { c: "Diện tích giấy màu: 400 + 2 · 12 = 424 (cm²)", p: 0.5 }],
+        x: "a) Diện tích mặt đáy (tam giác cân): 6 · 4 : 2 = 12 (cm²). Thể tích chiếc hộp: 12 · 25 = 300 (cm³). b) Chu vi đáy: 5 + 5 + 6 = 16 (cm), diện tích xung quanh: 16 · 25 = 400 (cm²). Giấy màu phủ cả mặt xung quanh và hai mặt đáy: 400 + 2 · 12 = 424 (cm²).", lv: 3 }
     ]
   },
   "toan7-ck2-ngau-nhien": {
