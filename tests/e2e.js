@@ -7486,6 +7486,205 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.form0 === "opt:Vật lí,Hóa học,Sinh học,Tin học tn:Vật lí,Hóa học" && r.form1 === "opt:Vật lí,Hóa học,Sinh học,Địa lí tn:Vật lí,Hóa học"
       && r.formSaved === JSON.stringify([["Vật lí", "Hóa học", "Sinh học", "Địa lí"], LINH_TN]) && r.newForm.join() === "4:ẩn,12:opt: tn:,9:ẩn" && !r.bin.box && !r.bin.hint;
   });
+  step("mock tests done on paper: whole test page, submit prompt, marking part by part (UX18, X56)");
+  /* Phiên UX18 (docs/CAI-TIEN-UX-4X.md, mục UX18; X56; khung W1–W3): đề tính điểm có câu tự luận, làm như thi. Học sinh lớp 9 An thêm vào
+     kho trong bước (con của Mẹ Bin, PIN 9999), bản lưu trên máy, 360 × 740 sáng và tối. Mong đợi:
+     - Bảng chữ (node): chín khóa mới có ở hai cột vi, en, chữ như khung ("7 bài, 10 điểm. Bạn làm ra giấy; …", "Marked all 7 parts"…).
+     - "Toán 9 · Thi thử vào 10 · Đề 1" (15 ý tự luận, làm ra giấy; khung W1): bấm #qExam là trang cả đề (body.quizzing, không có .qcard,
+       không có ô trả lời): hàng trên #qzTimer, #qzSubmit; .all-head tên đề và "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng
+       bài."; 7 thẻ section.all-part (tiêu đề "Bài 1 (1,5 điểm)" … "Bài 6. Toán thực tế", "Bài 7 (3 điểm)"), 15 ý .all-q, điểm từng ý
+       (.all-pt "(1 điểm)"…), hình; cuối trang nút chính #qzAllDone "Làm xong, chấm bài" rồi #qzFb. Lượt dở lưu ngay (exam, all: true).
+     - Lượt dở (UX16): chạm chữ OnUp, "Để sau" (#leaveLater): về Hôm nay; #todayResume mở lại trang cả đề, đồng hồ chạy tiếp.
+     - Nộp (khung W2): #qzSubmit hỏi "Nộp bài ngay? 15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý." (không có "sẽ tính
+       là sai"); #qzAllDone hỏi cùng câu. Nộp: không còn lượt dở; màn kết quả mở đầu bằng section.panel.qz-mark#qzMark (khung W3):
+       h2#qzMarkHead "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", thanh 1/7, dòng nhắc, 2 ý có thang tự chấm, nút chính #qzMarkNext "Bài 2 →" (nút
+       chính duy nhất của màn; "Làm lại cả đề" là nút viền); không có mục #qzSelf; ô điểm "Lượt này chỉ có câu tự luận…", "Tổng tạm tính:
+       0/10 điểm, còn phần tự luận chưa tự chấm.". Chấm từng bài ("Đủ" mọi ý, riêng ý đầu của bài 1 mức giữa): tiêu đề 2/7 … 7/7, nút "Bài 3 →"
+       … "Bài 7 →" (bài 6 "Bài 6. Toán thực tế" → "Bài 6 →"), focus ở tiêu đề sau mỗi lần sang bài; bài 7 có #qzSelfSave. Lưu: khối thu thành
+       "Đã chấm 7/7 bài" và "Đã lưu điểm tự chấm: 9,75/10 điểm."; điểm to là điểm cả đề "9,75/10", "Xuất sắc, An!", không còn #qzTotal;
+       kết quả lưu như trước UX18 (một kết quả "self" 39/40 phần tư điểm).
+     - "Ngữ văn 9 · Thi thử vào 10 · Đề 1" (6 câu chấm tự động, 4 câu tự luận): bắt đầu ở câu 1 (không mở trang cả đề); trả lời câu 1, bảng số
+       câu có button.linkbtn#qzAll "Xem cả đề" cuối bảng (cao ≥ 44px); chạm: trang cả đề "2 bài, 10 điểm." (2 thẻ theo đoạn chung, có các
+       phương án), nút chính #qzAllBack "Về câu đang làm", lượt dở lưu all: true; chạm #qzAllBack: "Câu 2/10", lượt dở không còn all. Trả lời
+       câu 2–4, 7, bỏ qua 5, 6, 8–10: màn "Xem lại bài làm", "Nộp bài" hỏi "Còn 1 câu chưa làm, sẽ tính là sai. 4 câu tự luận: bạn chấm ngay
+       sau khi nộp, theo thang điểm của từng ý.". Nộp: #qzMark "Chấm bài: Phần I. Đọc hiểu và viết đoạn văn (2,5 điểm) · 1/2 bài", đoạn chung
+       thu gọn (details.psg), "Phần II →"; điểm to phần app chấm như trước.
+     audit ở mọi màn. Ảnh sáng/tối ở tests/screenshots/ux18/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux18/. */
+  const OUTUX18 = OUT + "ux18/"; fs.mkdirSync(OUTUX18, { recursive: true });
+  const ux18 = { problems: [], shots: [] };
+  const UX18_SHOTS = ["ca-de", "hoi-nop-giay", "cham-bai", "cham-xong", "ca-de-van", "hoi-nop", "cham-van"];
+  const UX18_PAPER = "toan9-vao10-de1", UX18_MIX = "van9-vao10-de1";
+  { // bảng chữ (node): chín khóa mới ở hai cột
+    const vm = require("vm"), w = {}, cx = vm.createContext({ window: w });
+    vm.runInContext(fs.readFileSync(ROOT + "js/quiz.js", "utf8"), cx, { filename: "js/quiz.js" });
+    const T = w.Quiz.TXT, KEYS = ["allBtn", "allIntro", "allDone", "allBack", "essayLeft", "markHead", "markHint", "markNext", "markDone"];
+    ux18.txt = KEYS.every((k) => !!T.vi[k] && !!T.en[k] && typeof T.vi[k] === typeof T.en[k])
+      && T.vi.allBtn === "Xem cả đề" && T.en.allBtn === "See the whole test" && T.vi.allDone === "Làm xong, chấm bài" && T.en.allDone === "Finish and mark"
+      && T.vi.allBack === "Về câu đang làm" && T.en.allBack === "Back to the question"
+      && T.vi.allIntro(7, "10", 10, true) === "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." && T.vi.allIntro(2, "10", 10, false) === "2 bài, 10 điểm."
+      && T.en.allIntro(7, "10", 10, true) === "7 parts, 10 points. Work on paper, then mark each part after you finish." && T.en.allIntro(1, "1", 1, false) === "1 part, 1 point."
+      && T.vi.essayLeft(15) === "15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý."
+      && T.en.essayLeft(4) === "4 writing questions: you mark them right after you finish, using the guide for each point." && T.en.essayLeft(1) === "1 writing question: you mark it right after you finish, using the guide for each point."
+      && T.vi.markHead("Bài 1 (1,5 điểm)", 1, 7) === "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài" && T.en.markHead("Part 1 (1.5 points)", 1, 7) === "Mark your work: Part 1 (1.5 points) · 1 of 7"
+      && T.vi.markHint === "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý." && T.en.markHint === "Put your paper next to the screen. Choose the level that matches your work for each point."
+      && T.vi.markNext("Bài 2") === "Bài 2 →" && T.en.markNext("Part 2") === "Part 2 →"
+      && T.vi.markDone(7, 7) === "Đã chấm 7/7 bài" && T.vi.markDone(5, 7) === "Đã chấm 5/7 bài" && T.en.markDone(7, 7) === "Marked all 7 parts" && T.en.markDone(5, 7) === "Marked 5 of 7 parts";
+  }
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX18: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX18: " + m.text()); });
+    const r = (ux18[scheme] = { dialogs: [] });
+    p.on("dialog", (d) => { r.dialogs.push(d.type()); d.accept().catch(() => {}); });
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux18.problems.push(`UX18 · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true); await p.screenshot({ path: `${OUTUX18}${n}-${scheme}.png`, fullPage: true }); await pinTabs(p, false);
+      ux18.shots.push(`${n}-${scheme}`);
+    };
+    const txt = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
+    // lượt dở của An cho một đề (ontap_resume_v1): cách làm, đang ở trang cả đề, câu đang mở, số câu có trả lời
+    const runOf = (id) => p.evaluate((id) => { try { const x = (JSON.parse(localStorage.getItem("ontap_resume_v1") || "{}")[Store.sessionUser().id] || {})[id];
+      return x ? [x.mode, x.all === true ? "all" : "-", x.idx, (x.ans || []).filter(Boolean).length].join("|") : ""; } catch (e) { return "bad"; } }, id);
+    const results = (id) => p.evaluate((id) => JSON.stringify(Store.resultsFor(Store.sessionUser().id).filter((y) => y.refId === id).map((y) => [y.r, y.t, y.mode])), id);
+    const qsOf = (id) => p.evaluate(async (id) => { await Store.loadBank(id); return Store.bank(id).questions; }, id);
+    // trang cả đề: hàng trên, đầu trang, tiêu đề các thẻ, số ý, điểm từng ý, số hình, phương án, ô trả lời, nút cuối trang
+    const pageOf = () => p.evaluate(() => {
+      const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), st = document.querySelector("#view .stack"), q = (s) => document.querySelector(s);
+      const end = q("#qzAllDone") || q("#qzAllBack");
+      return { quizzing: document.body.classList.contains("quizzing"), qcard: !!q(".qcard"), inputs: document.querySelectorAll("#view textarea, #view input, #view .opt, #view .qz-cell").length,
+        top: [...document.querySelectorAll(".qz-top #qzTimer, .qz-top #qzSubmit")].map((e) => e.id).join(), timer: f(q("#qzTimer")), label: f(q(".all-head .label")), intro: f(q(".all-head p")),
+        parts: [...document.querySelectorAll("section.panel.all-part")].map((s) => f(s.querySelector("h3"))), items: document.querySelectorAll(".all-part .all-q").length,
+        pts: [...document.querySelectorAll(".all-q .all-pt")].map(f), figs: document.querySelectorAll(".all-part .qfig svg").length, opts: document.querySelectorAll(".all-part .all-opts li").length,
+        end: end ? [end.id, end.className, f(end)].join("|") : "", last: !!st && st.lastElementChild.id === "qzFb" && !!end && st.lastElementChild.previousElementSibling === end };
+    });
+    const ask = () => txt("#qzFb .confirm > div:first-child");
+    const resultOf = () => p.evaluate(() => {
+      const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), st = document.querySelector("#view .stack"), m = document.querySelector("#qzMark"), q = (s) => document.querySelector(s);
+      const bar = m && m.querySelector(".bar i"), nx = q("#qzMarkNext");
+      return { first: st.firstElementChild.id, second: st.children[1] ? st.children[1].id : "", cls: m ? m.className : "", head: f(m && m.querySelector("h2#qzMarkHead")),
+        bar: bar ? Math.round(parseFloat(bar.style.width)) : -1, hint: f(m && m.querySelector(".bar + p")), items: m ? m.querySelectorAll(".self-q").length : 0, rubrics: m ? m.querySelectorAll(".rubric").length : 0,
+        psg: !!(m && m.querySelector("details.psg:not([open])")), next: nx ? nx.className + "|" + f(nx) : "", save: !!q("#qzMark #qzSelfSave"), self: !!q("#qzSelf"),
+        score: f(q("#qzScore")), big: f(q(".score")), again: (q("#qzAgain") || {}).className + "|" + f(q("#qzAgain")), mains: document.querySelectorAll("#view .btn.main").length };
+    });
+    await p.goto(BASE + "/");
+    const an = await p.evaluate(async (mom) => (await Store.createUser({ role: "student", name: "An", pin: "9999", grade: 9, className: "9A", parentIds: [mom] })).id, ids["Mẹ Bin"]);
+    await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload();
+    await p.click(`.tile[data-u="${an}"]`); await p.fill("#pinIn", "9999"); await p.waitForSelector("#today");
+    // 1. Toán 9 · Thi thử vào 10 · Đề 1, làm như thi: trang cả đề ngay khi bắt đầu
+    const QP = await qsOf(UX18_PAPER);
+    r.want = { n: QP.length, pts: QP.map((q) => `(${String(q.pt).replace(".", ",")} điểm)`), figs: (await p.evaluate((id) => { const b = Store.bank(id), ps = new Set(b.questions.map((q) => q.p).filter(Boolean));
+      return [...ps].filter((k) => b.passages[k] && b.passages[k].svg).length + b.questions.filter((q) => q.svg).length; }, UX18_PAPER)) };
+    await p.goto(BASE + "/#/quiz/" + UX18_PAPER); await p.waitForSelector("#qExam");
+    await p.click("#qExam"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150);
+    r.page = await pageOf(); r.run0 = await runOf(UX18_PAPER);
+    await check("Toán 9, trang cả đề"); await snap("ca-de");
+    // 2. lượt dở: chạm chữ OnUp, "Để sau"; Hôm nay: làm tiếp là trang cả đề
+    await p.click(".brand"); await p.waitForSelector("#leaveLater");
+    await p.click("#leaveLater"); await p.waitForSelector("#today"); await p.waitForTimeout(150);
+    r.run1 = await runOf(UX18_PAPER); r.resumeHref = await p.evaluate(() => { const a = document.querySelector("#todayResume"); return a ? a.getAttribute("href") : ""; });
+    if (r.resumeHref) { await p.click("#todayResume"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150); }
+    r.resumed = await pageOf();
+    await check("Toán 9, trang cả đề, làm tiếp");
+    // 3. nộp: lời hỏi không có "sẽ tính là sai"
+    await p.click("#qzSubmit"); await p.waitForSelector("#qzFb .confirm");
+    r.askTop = await ask(); await p.click("#qzNo");
+    await p.click("#qzAllDone"); await p.waitForSelector("#qzFb .confirm");
+    r.askEnd = await ask();
+    await check("Toán 9, hỏi khi nộp"); await snap("hoi-nop-giay");
+    await p.click("#qzYes"); await p.waitForSelector("#qzMark"); await p.waitForTimeout(150);
+    r.res = await resultOf(); r.run2 = await runOf(UX18_PAPER);
+    await check("Toán 9, chấm bài 1/7"); await snap("cham-bai");
+    // 4. chấm từng bài: "Đủ" ở mọi ý, riêng ý đầu của bài 1 chọn mức giữa (ghi lại số điểm của mức đó); sau mỗi lần sang bài, focus ở tiêu đề
+    r.heads = []; r.focus = [];
+    for (let k = 0; k < 7; k++) {
+      r.heads.push(await txt("#qzMarkHead"));
+      const v = await p.$$eval("#qzMark .rb-b", (gs, k) => { let mid = null; gs.forEach((g, j) => { const b = k === 0 && j === 0 ? g.children[1] : g.lastElementChild; if (k === 0 && j === 0) mid = +b.dataset.v; b.click(); }); return mid; }, k);
+      if (k === 0) { r.mid = v; r.rowP = QP[0].rubric[0].p; r.live = await txt("#qzTotal"); }
+      if (k < 6) {
+        r.heads.push(await txt("#qzMarkNext")); await p.click("#qzMarkNext"); await p.waitForTimeout(80);
+        r.focus.push(await p.evaluate(() => (document.activeElement || {}).id || ""));
+      }
+    }
+    r.last = { next: !!(await p.$("#qzMarkNext")), save: await txt("#qzMark #qzSelfSave") };
+    await p.click("#qzMark #qzSelfSave"); await p.waitForTimeout(250);
+    r.done = await p.evaluate(() => { const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), m = document.querySelector("#qzMark");
+      return { b: f(m.querySelector(":scope > p b")), area: f(m.querySelector("#qzSelfArea")), rubrics: m.querySelectorAll(".rubric").length, first: document.querySelector("#view .stack").firstElementChild.id }; });
+    r.score = await txt(".score"); r.praise = await txt(".praise"); r.how = await txt("#qzScore .stack b"); r.total = !!(await p.$("#qzTotal")); r.saved = await results(UX18_PAPER);
+    const max = QP.reduce((a, q) => a + q.rubric.reduce((x, y) => x + y.p, 0), 0), got = max - (QP[0].rubric[0].p - (r.mid == null ? QP[0].rubric[0].p : r.mid));
+    r.want.score = String(Math.round((10 - (max - got) / QP[0].rubric.reduce((x, y) => x + y.p, 0) * QP[0].pt) * 100) / 100).replace(".", ",") + "/10";
+    r.want.saved = JSON.stringify([[Math.round(got * 4), Math.round(max * 4), "self"]]);
+    r.want.self = [got, max].map((x) => String(Math.round(x * 100) / 100).replace(".", ",")).join("/");
+    await check("Toán 9, đã chấm 7/7 bài"); await snap("cham-xong");
+    // 5. Ngữ văn 9 · Thi thử vào 10 · Đề 1 (câu chấm tự động và câu tự luận): "Xem cả đề" trong bảng số câu, lời hỏi đếm hai loại câu
+    const QV = await qsOf(UX18_MIX), v = (r.v = {});
+    await p.goto(BASE + "/#/quiz/" + UX18_MIX); await p.waitForSelector("#qExam");
+    await p.click("#qExam"); await p.waitForSelector(".qcard");
+    v.start = [!!(await p.$(".all-part")), await txt("#qzProg")].join("|");
+    const step1 = async (i) => {
+      const q = await currentOn(p, QV);
+      if (!q) { ux18.problems.push(`UX18 · ${scheme} · Ngữ văn: không nhận ra câu ${i + 1}`); return false; }
+      if (q.type === "essay" || q === QV[7]) { await p.click("#qzSkip"); await p.waitForTimeout(60); return true; }
+      if (!(await answerOn(p, q, true))) { ux18.problems.push(`UX18 · ${scheme} · Ngữ văn: không trả lời được câu ${i + 1}`); return false; }
+      await p.waitForTimeout(60); return true;
+    };
+    await step1(0);
+    await p.click("#qzProg"); await p.waitForSelector("#qzGrid:not([hidden])");
+    v.link = await p.evaluate(() => { const a = document.querySelector("#qzGrid #qzAll"); return a ? [a.tagName.toLowerCase(), a.className, a.getAttribute("type"), a.textContent.trim(), a.getBoundingClientRect().height >= 44, a === a.parentElement.lastElementChild].join("|") : ""; });
+    await check("Ngữ văn, bảng số câu");
+    await p.click("#qzAll"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150);
+    v.page = await pageOf(); v.run = await runOf(UX18_MIX);
+    await check("Ngữ văn, trang cả đề"); await snap("ca-de-van");
+    await p.click("#qzAllBack"); await p.waitForSelector(".qcard"); await p.waitForTimeout(100);
+    v.back = await txt("#qzProg"); v.run2 = await runOf(UX18_MIX);
+    for (let i = 1; i < QV.length; i++) if (!(await step1(i))) break;
+    await p.waitForSelector("#qzRecap"); v.recap = await txt("#qzRecap p");
+    await p.click("#qzEnd"); await p.waitForSelector("#qzFb .confirm");
+    v.ask = await ask();
+    await check("Ngữ văn, hỏi khi nộp"); await snap("hoi-nop");
+    await p.click("#qzYes"); await p.waitForSelector("#qzMark"); await p.waitForTimeout(150);
+    v.res = await resultOf();
+    v.want = { big: String(Math.round((3 - QV[7].pt) * 100) / 100).replace(".", ",") + "/3" };
+    await check("Ngữ văn, chấm bài 1/2"); await snap("cham-van");
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux18/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX18_SHOTS) {
+      if (!ux18.shots.includes(n + "-light") || !ux18.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX18}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX18}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("UX18:", JSON.stringify(ux18.light), "dark:", JSON.stringify(ux18.dark), "txt:", ux18.txt, "problems:", ux18.problems);
+  const ux18OK = !!ux18.txt && !ux18.problems.length && UX18_SHOTS.every((n) => ux18.shots.includes(n + "-light") && ux18.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux18[sc], w = r.want, v = r.v, j = (a) => JSON.stringify(a);
+    const ESS = "15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý.", PARTS = ["Bài 1 (1,5 điểm)", "Bài 2 (1 điểm)", "Bài 3 (1,5 điểm)", "Bài 4 (1 điểm)", "Bài 5 (1 điểm)", "Bài 6. Toán thực tế", "Bài 7 (3 điểm)"];
+    const page = (g) => !!g && g.quizzing && !g.qcard && g.inputs === 0 && g.top === "qzTimer,qzSubmit" && /^Còn \d+:\d\d$/.test(g.timer) && g.label === "Toán 9 · Thi thử vào 10 · Đề 1"
+      && g.intro === "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." && j(g.parts) === j(PARTS) && g.items === w.n && j(g.pts) === j(w.pts) && g.figs === w.figs && w.figs > 0
+      && g.opts === 0 && g.end === "qzAllDone|btn main all-end|Làm xong, chấm bài" && g.last;
+    const HEADS = ["Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", "Bài 2 →", "Chấm bài: Bài 2 (1 điểm) · 2/7 bài", "Bài 3 →", "Chấm bài: Bài 3 (1,5 điểm) · 3/7 bài", "Bài 4 →",
+      "Chấm bài: Bài 4 (1 điểm) · 4/7 bài", "Bài 5 →", "Chấm bài: Bài 5 (1 điểm) · 5/7 bài", "Bài 6 →", "Chấm bài: Bài 6. Toán thực tế (1 điểm) · 6/7 bài", "Bài 7 →", "Chấm bài: Bài 7 (3 điểm) · 7/7 bài"];
+    const paper = page(r.page) && r.run0 === "exam|all|0|0" && r.run1 === "exam|all|0|0" && r.resumeHref === "#/quiz/toan9-vao10-de1?cach=tiep" && page(r.resumed)
+      && r.askTop === "Nộp bài ngay? " + ESS && r.askEnd === r.askTop && !/sẽ tính là sai/.test(r.askTop) && r.run2 === ""
+      && r.res.first === "qzMark" && r.res.second === "qzScore" && r.res.cls === "panel qz-mark" && r.res.head === HEADS[0] && r.res.bar === 14
+      && r.res.hint === "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý." && r.res.items === 2 && r.res.rubrics === 2 && !r.res.psg
+      && r.res.next === "btn main|Bài 2 →" && !r.res.save && !r.res.self && r.res.mains === 1 && r.res.again === "btn ghost|Làm lại cả đề" && !r.res.big
+      && r.res.score.includes("Lượt này chỉ có câu tự luận.") && r.res.score.endsWith("Tổng tạm tính: 0/10 điểm, còn phần tự luận chưa tự chấm.")
+      && j(r.heads) === j(HEADS) && r.focus.length === 6 && r.focus.every((x) => x === "qzMarkHead") && !r.last.next && r.last.save === "Lưu điểm tự chấm"
+      && r.mid > 0 && r.mid < r.rowP && /^Tổng tạm tính: /.test(r.live)
+      && r.done.b === "Đã chấm 7/7 bài" && r.done.area === `Đã lưu điểm tự chấm: ${w.self} điểm.` && r.done.rubrics === 0 && r.done.first === "qzMark"
+      && r.score === w.score && r.praise === "Xuất sắc, An!" && r.how === "Chấm theo điểm từng câu, từng phần như đề thi." && !r.total && r.saved === w.saved;
+    const mix = v.start === "false|Câu 1/10" && v.link === "button|linkbtn|button|Xem cả đề|true|true"
+      && !!v.page && v.page.quizzing && !v.page.qcard && v.page.inputs === 0 && v.page.intro === "2 bài, 10 điểm." && v.page.parts.length === 2 && v.page.items === 10 && v.page.opts > 0
+      && v.page.end === "qzAllBack|btn main all-end|Về câu đang làm" && v.page.last && v.run === "exam|all|1|1" && v.back === "Câu 2/10" && v.run2 === "exam|-|1|1"
+      && v.recap === "Bạn còn 5 câu chưa làm." && v.ask === "Còn 1 câu chưa làm, sẽ tính là sai. 4 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý."
+      && v.res.first === "qzMark" && v.res.head === "Chấm bài: Phần I. Đọc hiểu và viết đoạn văn (2,5 điểm) · 1/2 bài" && v.res.bar === 50 && v.res.psg && v.res.items === 2
+      && v.res.next === "btn main|Phần II →" && v.res.big === v.want.big && !v.res.self && v.res.mains === 1;
+    return paper && mix && !r.dialogs.length;
+  });
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -7616,7 +7815,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

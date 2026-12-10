@@ -148,6 +148,11 @@
       recapHead: "Xem lại bài làm", recapLeft: (n) => `Bạn còn ${n} câu chưa làm.`, recapAll: (n) => `Bạn đã làm hết ${n} câu. Xem lại hoặc nộp bài.`,
       doLeft: (n) => `Làm tiếp ${n} câu`, leftWarn: (n) => `Còn ${n} câu chưa làm, sẽ tính là sai.`, leftTag: (i, n) => `Câu còn trống ${i}/${n}`,
       editNote: "Bạn đã trả lời câu này. Muốn sửa thì chọn lại rồi bấm Trả lời.", backRecap: "Xem lại bài làm",
+      // đề thi thử làm ra giấy (Phiên UX18, X56): trang cả đề (nút #qzAll trong bảng số câu; đề mà mọi câu tự chấm mở thẳng trang này), dòng
+      // đầu trang (n: số bài; p: số điểm đã định dạng, v: số điểm; paper: đề làm ra giấy), nút cuối trang; lời hỏi khi nộp đếm riêng câu tự luận còn trống
+      allBtn: "Xem cả đề", allIntro: (n, p, v, paper) => `${n} bài, ${p} điểm.${paper ? " Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." : ""}`,
+      allDone: "Làm xong, chấm bài", allBack: "Về câu đang làm",
+      essayLeft: (n) => `${n} câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý.`,
       // màn kết quả
       modeExam: "Làm như thi", modePractice: "Ôn luyện", noneDone: "Bạn chưa làm câu nào nên không lưu điểm.", again: "Làm lại", newTest: "Làm đề khác", home: "Về trang chính",
       // UX1: lời khen theo điểm (thang 10; nm: ", tên" hoặc rỗng), so với lần trước cùng đề, ôn lại câu sai, câu sai thu gọn, chủ đề cần ôn
@@ -163,6 +168,10 @@
       essayHead: (n) => `Tự luận · tự chấm (${n} câu)`, essayExamNote: "Không tính vào điểm trung bình. Đọc gợi ý, chọn mức cho từng ý rồi bấm Lưu.",
       saveSelf: "Lưu điểm tự chấm", notMarked: "chưa chấm", selfSaved: (g, m) => `Đã lưu điểm tự chấm: ${g}/${m} điểm.`, selfNoAvg: "Không tính vào điểm trung bình.",
       selfNeed: "Chọn mức cho từng ý của ít nhất một câu rồi bấm Lưu nhé.",
+      // chấm từng bài (Phiên UX18, X56): khối #qzMark đầu màn kết quả (b: tên bài kèm điểm "Bài 1 (1,5 điểm)"; i/n: bài thứ mấy trên số bài;
+      // k: số bài đã chấm đủ mọi ý)
+      markHead: (b, i, n) => `Chấm bài: ${b} · ${i}/${n} bài`, markHint: "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý.",
+      markNext: (b) => `${b} →`, markDone: (k, n) => `Đã chấm ${k}/${n} bài`,
       scoreLine: (r, t) => `${r}/${t} câu đúng`, time: "Thời gian: ", partNote: "Câu đúng/sai 4 ý và nối cột tính điểm theo từng ý.",
       onlyEssay: "Lượt này chỉ có câu tự luận.", byTopic: "Theo chủ đề", byLv: "Theo mức độ", review: (n) => `Câu cần xem lại (${n})`,
       yourAns: "Bạn trả lời: ", gotPts: (p, m = "1") => ` (được ${p}/${m} điểm)`, ansIn: " · Đáp án: ", emptyBank: "Ngân hàng này chưa có câu hỏi.",
@@ -243,6 +252,9 @@
       recapHead: "Review your answers", recapLeft: (n) => `You have ${n} ${n === 1 ? "question" : "questions"} left.`, recapAll: (n) => `You have answered all ${n} questions. Review or finish the test.`,
       doLeft: (n) => `Do the ${n} left`, leftWarn: (n) => (n === 1 ? "1 question is not done and will count as wrong." : `${n} questions are not done and will count as wrong.`), leftTag: (i, n) => `Left to do: ${i} of ${n}`,
       editNote: "You have answered this question. To change it, choose again and tap Answer.", backRecap: "Back to review",
+      allBtn: "See the whole test", allIntro: (n, p, v, paper) => `${n} ${n === 1 ? "part" : "parts"}, ${p} ${v === 1 ? "point" : "points"}.${paper ? " Work on paper, then mark each part after you finish." : ""}`,
+      allDone: "Finish and mark", allBack: "Back to the question",
+      essayLeft: (n) => `${n} writing ${n === 1 ? "question" : "questions"}: you mark ${n === 1 ? "it" : "them"} right after you finish, using the guide for each point.`,
       modeExam: "Test mode", modePractice: "Practice", noneDone: "You haven't answered any questions, so no score is saved.", again: "Try again", newTest: "New test", home: "Go to home",
       praise: (d, nm) => (d >= 9 ? `Excellent${nm}!` : d >= 8 ? `Great job${nm}!` : d >= 6.5 ? `Good work${nm}! Keep it up.` : d >= 5 ? `Nice try${nm}! A bit more practice and you'll get there.` : `Don't worry${nm}. Read the guides and try again.`),
       cmpMore: (n, p) => `${n} more than last time (${p})`, cmpLess: (n, p) => `${n} fewer than last time (${p})`, cmpSame: (p) => `Same as last time (${p})`, cmpPrev: (p) => `Last time: ${p}`,
@@ -255,6 +267,8 @@
       essayHead: (n) => `Writing · self-check (${n} ${n === 1 ? "question" : "questions"})`, essayExamNote: "Not counted in your average score. Read the guide, choose a level for each part, then tap Save.",
       saveSelf: "Save my score", notMarked: "not marked", selfSaved: (g, m, n) => `Self-check score saved: ${g}/${m} ${n === 1 ? "point" : "points"}.`, selfNoAvg: "Not counted in your average score.",
       selfNeed: "Choose a level for each part of at least one question, then tap Save.",
+      markHead: (b, i, n) => `Mark your work: ${b} · ${i} of ${n}`, markHint: "Put your paper next to the screen. Choose the level that matches your work for each point.",
+      markNext: (b) => `${b} →`, markDone: (k, n) => (k === n && n > 1 ? `Marked all ${n} parts` : `Marked ${k} of ${n} ${n === 1 ? "part" : "parts"}`),
       scoreLine: (r, t) => `${r}/${t} correct`, time: "Time: ", partNote: "True/false and matching questions are scored by part.",
       onlyEssay: "This round had only writing questions.", byTopic: "By topic", byLv: "By level", review: (n) => `Review mistakes (${n})`,
       yourAns: "Your answer: ", gotPts: (p, m = "1") => ` (${p}/${m} ${m === "1" ? "point" : "points"})`, ansIn: " · Answer: ", emptyBank: "This bank has no questions yet.",
@@ -801,10 +815,14 @@
       } catch (e) { return null; }
     })();
     const qs = qsR || (PTS ? units : shuffle(units)).flat().map((q) => prep(q, L));
+    /* Đề thi thử làm ra giấy (Phiên UX18, X56): đề tính điểm có câu tự luận, làm như thi (allOn) có trang cả đề (renderAll; nút #qzAll
+       trong bảng số câu) và khối chấm từng bài ở màn kết quả (#qzMark). Đề mà mọi câu tự chấm (paper: Toán thi thử vào 10) mở thẳng trang
+       cả đề khi bắt đầu: đó là màn làm bài, con làm ra giấy, không có màn từng câu. */
+    const allOn = exam && scored && qs.some((q) => q.type === "essay"), paper = allOn && qs.every((q) => q.type === "essay");
     /* Đi giữa các câu (Phiên 9n, L38, L39): from = "seq" (lượt đầu: đi tiếp theo số câu), "round" (vòng làm tiếp: S.round là danh sách
        câu còn trống lúc bấm "Làm tiếp", đi tiếp tới câu kế tiếp trong danh sách còn trống), "recap" (câu mở từ màn "Xem lại bài làm":
-       xong câu đó thì về lại màn đó). recap: đang ở màn "Xem lại bài làm" (#qzRecap). */
-    const S = { i: 0, ans: [], cur: null, checked: false, limit: exam && bank.minutes ? bank.minutes * 60 : 0, timer: null, autosave: null, done: false, psgOpen: {}, self: {}, from: "seq", round: null, recap: false };
+       xong câu đó thì về lại màn đó). recap: đang ở màn "Xem lại bài làm" (#qzRecap); all: đang ở trang cả đề (UX18). */
+    const S = { i: 0, ans: [], cur: null, checked: false, limit: exam && bank.minutes ? bank.minutes * 60 : 0, timer: null, autosave: null, done: false, psgOpen: {}, self: {}, from: "seq", round: null, recap: false, all: false };
     /* Thời gian làm (Phiên UX16, X52): chỉ tính khi trang đang hiện. T.used: số giây đã làm đến lần trang ẩn gần nhất (lượt dở: số giây đã
        lưu); T.since: lúc trang hiện lại gần nhất, null khi trang đang ẩn. Con bị gọi đi ăn cơm, đóng app thì không mất giờ. */
     const T = { used: 0, since: document.visibilityState === "hidden" ? null : Date.now() };
@@ -820,12 +838,15 @@
     const blanks = () => range(qs.length).filter(isBlank);
     // câu đang mở có lựa chọn đã đủ (câu tự luận: có chữ); làm như thi thì nộp bài hay rời câu bằng bảng số câu đều ghi lựa chọn đó (X23)
     const curFilled = () => { const q = qs[S.i]; return !!q && S.cur != null && (q.type === "essay" ? String(S.cur).trim() !== "" : filled(q, S.cur)); };
-    const pending = () => exam && !S.done && !S.recap && !S.checked && isBlank(S.i) && curFilled();
-    const answeredNow = () => answered() + (pending() ? 1 : 0);
+    const pending = () => exam && !S.done && !S.recap && !S.all && !S.checked && isBlank(S.i) && curFilled();
+    // đề làm ra giấy (UX18): lượt đang làm tính như đã có câu trả lời (con làm trên giấy): lưu lượt dở ngay, nộp bài thì ra màn chấm bài,
+    // hộp rời trang của app hỏi "Nộp bài và rời trang?" kèm "Để sau"
+    const answeredNow = () => answered() + (pending() ? 1 : 0) || (paper && !S.done ? 1 : 0);
     /* Lượt dở (Phiên UX16): câu trả lời đã lưu (điểm chấm lại theo đáp án hiện tại; câu trả lời không đúng dạng của câu thì coi như chưa
        làm), điểm tự chấm câu tự luận, số giây đã làm, câu đang mở (idx -1: màn "Xem lại bài làm"). Đang ở vòng làm tiếp các câu còn trống
-       (có câu đã làm sau câu đang mở) thì đi tiếp theo các câu còn trống, như sau "Làm tiếp N câu". */
-    let atRecap = false;
+       (có câu đã làm sau câu đang mở) thì đi tiếp theo các câu còn trống, như sau "Làm tiếp N câu". Lượt lưu khi đang ở trang cả đề (all:
+       true; đề làm ra giấy: luôn) mở lại trang đó (UX18). */
+    let atRecap = false, atAll = paper;
     if (qsR) try {
       const ans = [], self = {};
       (Array.isArray(R.ans) ? R.ans : []).forEach((a, i) => {
@@ -839,10 +860,11 @@
       });
       S.ans = ans; S.self = self;
       T.used = Math.max(0, +R.used || 0);
-      atRecap = R.idx === -1;
+      atAll = paper || (allOn && R.all === true);
+      atRecap = !atAll && R.idx === -1;
       S.i = idxIn(R.idx, qs.length) ? R.idx : 0;
       if (!atRecap && range(qs.length).some((k) => k > S.i && !isBlank(k))) { S.round = blanks(); S.from = "round"; }
-    } catch (e) { S.ans = []; S.self = {}; T.used = 0; S.i = 0; S.round = null; S.from = "seq"; atRecap = false; }
+    } catch (e) { S.ans = []; S.self = {}; T.used = 0; S.i = 0; S.round = null; S.from = "seq"; atRecap = false; atAll = paper; }
     // đồng hồ (X7): "Còn 12:30"; còn dưới 2 phút thì chip đổi màu (.warn)
     const remain = () => S.limit - usedNow();
     if (S.limit) S.timer = setInterval(() => { const s = remain(), t = el.querySelector("#qzTimer"); if (t) { t.lastElementChild.textContent = L.timeLeft(fmtTime(s)); t.classList.toggle("warn", s < 120); } if (s <= 0) finish(); }, 500);
@@ -852,8 +874,8 @@
        các sự kiện của trang khi lượt dừng. */
     const canSave = !retry && typeof opts.onSave === "function";
     function snap() {
-      const q0 = qs[S.i], cur = exam && !S.recap && curFilled() ? (q0.type === "essay" ? { g: String(S.cur).trim(), done: true } : { g: Array.isArray(S.cur) ? S.cur.slice() : S.cur }) : null;
-      return {
+      const q0 = qs[S.i], cur = exam && !S.recap && !S.all && curFilled() ? (q0.type === "essay" ? { g: String(S.cur).trim(), done: true } : { g: Array.isArray(S.cur) ? S.cur.slice() : S.cur }) : null;
+      return Object.assign({
         mode: exam ? "exam" : "practice",
         keys: qs.map((q) => q.key),
         order: qs.map((q) => { const o = orderOf(q); return o ? o.slice() : null; }),
@@ -866,7 +888,7 @@
           return o;
         }),
         idx: S.recap ? -1 : S.i, used: Math.round(usedNow()), at: new Date().toISOString()
-      };
+      }, S.all ? { all: true } : {}); // all: đang ở trang cả đề (UX18; idx vẫn là câu đang làm, để "Về câu đang làm")
     }
     function save() { if (canSave && !S.done && answeredNow()) try { opts.onSave(snap()); } catch (e) { /* không lưu được: lượt vẫn làm tiếp */ } }
     function drop() { if (canSave) try { opts.onSave(null); } catch (e) { /* như trên */ } }
@@ -1028,7 +1050,7 @@
     }
     // rời câu đang mở không qua nút (bảng số câu, nộp bài, hết giờ; X23): làm như thi ghi lựa chọn đã đủ như bấm "Trả lời", chưa đủ thì giữ
     // câu trả lời cũ; ôn luyện bỏ lựa chọn chưa Kiểm tra (câu giữ trạng thái cũ)
-    function leaveCur() { if (exam && !S.recap && !S.checked && curFilled()) record(qs[S.i]); }
+    function leaveCur() { if (exam && !S.recap && !S.all && !S.checked && curFilled()) record(qs[S.i]); }
     function goTo(i) { leaveCur(); S.i = i; render(); }
 
     function render() {
@@ -1036,7 +1058,7 @@
       // câu đã trả lời (làm như thi) hoặc đã Kiểm tra (ôn luyện) mở lại từ bảng số câu: vẽ sẵn câu trả lời cũ; làm như thi sửa được,
       // ôn luyện chỉ xem lại (như ngay sau Kiểm tra); không có nút "Bỏ qua"
       const reopen = st !== "blank" && st !== "skip";
-      S.cur = reopen ? (Array.isArray(prev.g) ? prev.g.slice() : prev.g) : blank(q); S.checked = false; S.recap = false;
+      S.cur = reopen ? (Array.isArray(prev.g) ? prev.g.slice() : prev.g) : blank(q); S.checked = false; S.recap = false; S.all = false;
       const inRound = S.from === "round" && S.round.includes(S.i) && !reopen;
       // nhãn trên câu (môn · chủ đề · cách làm) là chữ lấy từ dữ liệu: .label.as-is giữ đúng chữ hoa, chữ thường ("y = ax²"; Phiên UX17, X55),
       // như nhãn đầu màn kết quả (tên đề · cách làm); nhãn cố định của giao diện ("Bảng câu", "Theo phần") vẫn viết hoa
@@ -1057,9 +1079,17 @@
         <div class="row between qz-nav">${reopen ? "" : `<button class="btn ghost" id="qzSkip">${L.skip}</button>`}<button class="btn main" id="qzGo">${exam ? L.answer : q.type === "essay" ? L.seeGuide : L.check}</button></div>
       </div>`;
       const $ = (s) => el.querySelector(s), $$ = (s) => el.querySelectorAll(s), go = $("#qzGo"), fb = $("#qzFb");
-      // nút "Câu 9/25" mở, đóng bảng số câu ngay dưới hàng trên cùng; mỗi lần mở vẽ lại bảng theo trạng thái hiện tại
+      // nút "Câu 9/25" mở, đóng bảng số câu ngay dưới hàng trên cùng; mỗi lần mở vẽ lại bảng theo trạng thái hiện tại. Đề tính điểm có câu
+      // tự luận, làm như thi (UX18): cuối bảng có link #qzAll "Xem cả đề" (lựa chọn đã đủ của câu đang mở được ghi như khi rời câu bằng bảng)
       const grid = $("#qzGrid"), prog = $("#qzProg");
-      const showGrid = (open) => { if (open) { grid.innerHTML = cellsHtml(S.i) + keyHtml(S.i); wireCells(grid, () => showGrid(false)); } grid.hidden = !open; prog.setAttribute("aria-expanded", open); };
+      const showGrid = (open) => {
+        if (open) {
+          grid.innerHTML = cellsHtml(S.i) + keyHtml(S.i) + (allOn ? `<button type="button" class="linkbtn" id="qzAll">${L.allBtn}</button>` : "");
+          wireCells(grid, () => showGrid(false));
+          if (allOn) grid.querySelector("#qzAll").onclick = () => { leaveCur(); renderAll(); };
+        }
+        grid.hidden = !open; prog.setAttribute("aria-expanded", open);
+      };
       prog.onclick = () => showGrid(grid.hidden);
       const ps = $(".psg");
       if (ps) ps.addEventListener("toggle", () => { S.psgOpen[ps.dataset.p] = ps.open; ps.querySelector(".psg-t").textContent = ps.open ? L.psgHide : L.psgShow; });
@@ -1177,7 +1207,7 @@
        nhất (X24): còn câu trống thì "Nộp bài"/"Xem kết quả" hỏi lại "Còn N câu chưa làm, sẽ tính là sai." (ôn luyện ghi các câu đó như
        câu bỏ qua rồi finish()); chưa trả lời câu nào thì hỏi "Thoát đề?" như confirmExit; làm như thi đã làm hết thì "Nộp bài" nộp ngay. */
     function recap() {
-      S.recap = true; S.from = "recap";
+      S.recap = true; S.all = false; S.from = "recap";
       const left = blanks(), n = left.length;
       el.innerHTML = `<div class="stack"${LANG}>
         ${S.limit ? `<div class="row between qz-top"><div class="row">${timerHtml()}</div></div>` : ""}
@@ -1196,12 +1226,58 @@
         if (!answered()) { confirmExit(); return; }
         if (!n) { finish(); return; }
         const fb = el.querySelector("#qzFb");
-        fb.innerHTML = `<div class="confirm"><div>${L.leftWarn(n)}</div><div class="row"><button class="btn danger" id="qzYes">${exam ? L.submit : L.seeResults}</button><button class="btn ghost" id="qzNo">${L.keepGoing}</button></div></div>`;
+        fb.innerHTML = `<div class="confirm"><div>${exam ? leftAsk() : L.leftWarn(n)}</div><div class="row"><button class="btn danger" id="qzYes">${exam ? L.submit : L.seeResults}</button><button class="btn ghost" id="qzNo">${L.keepGoing}</button></div></div>`;
         fb.querySelector("#qzYes").onclick = () => { if (!exam) left.forEach((i) => { if (isBlank(i)) S.ans[i] = { q: qs[i], g: null, ok: false, pts: 0 }; }); finish(); };
         fb.querySelector("#qzNo").onclick = () => (fb.innerHTML = "");
         fb.querySelector("#qzNo").focus({ preventScroll: true });
         fb.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
+      window.scrollTo(0, 0);
+      save();
+    }
+    /* Lời hỏi khi nộp bài (làm như thi; Phiên UX18, X56, khung W2): câu còn trống đếm riêng hai loại, không tính câu đang mở có lựa chọn đã
+       đủ (nộp thì ghi): câu chấm tự động "Còn 1 câu chưa làm, sẽ tính là sai." (leftWarn), câu tự luận "4 câu tự luận: bạn chấm ngay sau khi
+       nộp, theo thang điểm của từng ý." (essayLeft; tự chấm ở màn kết quả, không tính là sai). Đề không có câu tự luận: như trước UX18. */
+    function leftAsk() {
+      const b = blanks().filter((i) => !(i === S.i && pending())), e = b.filter((i) => qs[i].type === "essay").length;
+      return [b.length - e ? L.leftWarn(b.length - e) : "", e ? L.essayLeft(e) : ""].filter(Boolean).join(" ");
+    }
+    /* Trang cả đề (Phiên UX18, X56; khung W1): đọc cả đề theo thứ tự, không có ô trả lời. Đầu trang .all-head: tên đề (.label.as-is) và dòng
+       "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." (đề có câu chấm tự động: chỉ câu đầu). Mỗi bài một thẻ
+       section.all-part (allCards): câu dùng chung một đoạn chung là một thẻ, tiêu đề là tên đoạn chung ("Bài 1 (1,5 điểm)"), rồi đoạn chung,
+       hình; câu không có đoạn chung đứng liền nhau cùng phần là một thẻ, tiêu đề là tên phần (không có phần: "Câu N"). Mỗi câu .all-q: đề bài
+       kèm điểm của câu (chữ nhỏ muted), hình, các phương án (trắc nghiệm, đúng/sai 4 ý, nối cột, sắp xếp: theo thứ tự đã xáo của lượt).
+       Hàng trên cùng: đồng hồ, "Nộp bài" (#qzSubmit, hỏi lại như confirmExit). Cuối trang: đề làm ra giấy nút chính #qzAllDone "Làm xong,
+       chấm bài" (cùng việc với "Nộp bài"); đề có câu chấm tự động (mở từ #qzAll trong bảng số câu) #qzAllBack "Về câu đang làm". Vẫn thuộc
+       lượt đang làm: đồng hồ chạy, chế độ tập trung giữ nguyên, lượt dở lưu kèm all: true (làm tiếp thì mở lại trang này). */
+    const allCards = () => qs.reduce((out, q, i) => {
+      const last = out[out.length - 1], p = q.p && passages[q.p] ? q.p : null;
+      if (last && (p ? last.p === p : !last.p && q.part && last.part === q.part)) last.list.push(i);
+      else out.push({ p, part: p ? "" : q.part || "", list: [i] });
+      return out;
+    }, []);
+    function allQ(i) {
+      const q = qs[i], pt = ptOf(q), T = (s) => nbNum(esc(s)), list = (xs) => `<ul class="all-opts">${xs.join("")}</ul>`;
+      const opts = q.type === "mc" ? list(q.order.map((oi, k) => `<li><b>${LET[k]}.</b> ${T(q.o[oi])}</li>`))
+        : q.type === "tf4" ? list(q.o.map((s, k) => `<li><b>${ABCD[k]})</b> ${T(s)}</li>`))
+        : q.type === "match" ? list(q.l.map((s, k) => `<li><b>${k + 1}.</b> ${T(s)}</li>`)) + list(q.rOrder.map((ri, k) => `<li><b>${LET[k]}.</b> ${T(q.r[ri])}</li>`))
+        : q.type === "order" ? list(q.pOrder.map((k) => `<li>${T(q.o[k])}</li>`)) : "";
+      return `<div class="all-q"><p>${T(q.q)}${pt ? ` <span class="small muted all-pt">${L.rubricPts(N(pt), pt)}</span>` : ""}</p>${fig(q.svg)}${opts}</div>`;
+    }
+    function renderAll() {
+      S.all = true; S.recap = false;
+      const cards = allCards();
+      el.innerHTML = `<div class="stack"${LANG}>
+        <div class="row between qz-top"><div class="row">${timerHtml()}</div><button class="btn ghost sm" id="qzSubmit">${L.submit}</button></div>
+        <div class="panel all-head"><div class="label as-is">${nb(nbNum(esc(ttl)))}</div><p>${L.allIntro(cards.length, N(PTS), PTS, paper)}</p></div>
+        ${cards.map((c) => { const p = c.p ? passages[c.p] : null;
+          return `<section class="panel all-part"><h3>${nbNum(esc(p ? p.title || L.psgTitle : c.part || L.qN(c.list[0] + 1)))}</h3>
+            ${p && p.text ? `<div class="psg-text">${nbNum(esc(p.text))}</div>` : ""}${p ? fig(p.svg) : ""}${c.list.map(allQ).join("")}</section>`; }).join("")}
+        <button class="btn main all-end" id="${paper ? "qzAllDone" : "qzAllBack"}">${paper ? L.allDone : L.allBack}</button>
+        <div id="qzFb" aria-live="polite"></div>
+      </div>`;
+      el.querySelector("#qzSubmit").onclick = confirmExit;
+      el.querySelector(paper ? "#qzAllDone" : "#qzAllBack").onclick = paper ? confirmExit : () => render();
       window.scrollTo(0, 0);
       save();
     }
@@ -1211,10 +1287,10 @@
        mở đề có #qResume). Không có link khi: chưa trả lời câu nào ("Thoát đề?"), "Ôn lại câu sai" (lượt không lưu), làm như thi (nút "Nộp
        bài": con muốn nộp), không lưu được lượt dở (canSave: phụ huynh xem thử). "Dừng" vẫn lưu kết quả "part" như trước. */
     function confirmExit() {
-      // làm như thi: lựa chọn đã đủ của câu đang mở tính là đã trả lời (nộp thì ghi, X23); lời hỏi lại ghi số câu còn trống
-      const fb = el.querySelector("#qzFb"), none = !answeredNow(), n = blanks().length - (pending() ? 1 : 0);
+      // làm như thi: lựa chọn đã đủ của câu đang mở tính là đã trả lời (nộp thì ghi, X23); lời hỏi lại ghi số câu còn trống (leftAsk)
+      const fb = el.querySelector("#qzFb"), none = !answeredNow(), left = exam ? leftAsk() : "";
       const [ask0, yes] = none ? L.exNone : h.retry ? L.exRetry : exam ? L.exExam : L.exPractice;
-      const ask = typeof ask0 === "function" ? ask0(answeredNow(), qs.length) : !none && exam && n ? `${ask0} ${L.leftWarn(n)}` : ask0;
+      const ask = typeof ask0 === "function" ? ask0(answeredNow(), qs.length) : !none && left ? `${ask0} ${left}` : ask0;
       const later = canSave && !none && !exam;
       fb.innerHTML = `<div class="confirm"><div>${ask}</div><div class="row"><button class="btn danger" id="qzYes">${yes}</button><button class="btn ghost" id="qzNo">${L.keepGoing}</button></div>${later ? `<button type="button" class="linkbtn" id="qzLater">${L.later}</button>` : ""}</div>`;
       fb.querySelector("#qzYes").onclick = none ? () => { h.stop(); drop(); ended(); if (opts.onExit) opts.onExit(); } : finish;
@@ -1253,7 +1329,7 @@
       S.done = true; quiet();
       drop(); // lượt kết thúc: bỏ lượt dở đã lưu (Phiên UX16)
       ended();
-      if (!answered()) {
+      if (!answered() && !paper) { // đề làm ra giấy (UX18): nộp lúc nào cũng ra màn chấm bài
         el.innerHTML = `<div class="stack"${LANG}>
           <section class="panel"><div class="label as-is">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div><p>${L.noneDone}</p></section>
           <div class="row"><button class="btn main" id="qzAgain">${againTxt}</button><button class="btn ghost" id="qzHome">${L.home}</button></div></div>`;
@@ -1312,7 +1388,7 @@
       }).join("");
       const totalTxt = () => { const s = selfIn(essAll), part2 = r2(essAll.reduce((a, i) => a + (selfPt(i) || 0), 0)); return s == null ? L.totalWait(N(r2(G.got + part2)), N(PTS)) : L.totalTmp(N(r2(G.got + s)), N(PTS)); };
       // đề toàn tự luận (Toán vào 10: 7 câu tự luận) không có điểm chấm tự động, vẫn có dòng tổng tạm tính
-      const totalLine = essAll.length ? `<p class="small" id="qzTotal">${totalTxt()}</p>` : "";
+      const totalLine = () => (essAll.length ? `<p class="small" id="qzTotal">${totalTxt()}</p>` : "");
       const partsPanel = !G ? "" : `<section class="panel" id="qzParts"><div class="label">${L.byPart}</div><div class="qz-parts">${partsHtml()}</div></section>`;
       // theo chủ đề: chỉ hiện chủ đề cần ôn thêm, cả bảng thu gọn trong "Xem cả N chủ đề"
       const topicName = (k) => (k === "Chung" ? L.topicGeneral : k), topics = Object.entries(byTopic), need = topics.filter(([, [r, t]]) => r < t), full = topics.length - need.length;
@@ -1351,7 +1427,51 @@
       const againAllTxt = h.opts0.redraw ? L.newTest : L.againAll;
       // chỗ trống để app ghi bài đã gửi cho bố mẹ chưa (bản đám mây, UX6); lượt không lưu điểm (ôn lại câu sai, xem thử) để trống
       const saved0 = `<p class="saved" id="qzSaved" hidden></p>`;
-      const essayPanel = !essays.length ? "" : exam
+      /* Chấm từng bài (Phiên UX18, X56; khung W3): đề tính điểm có câu tự luận, làm như thi (marking): màn kết quả mở đầu bằng khối
+         section.panel#qzMark, mỗi lần một bài: tiêu đề h2#qzMarkHead "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", thanh tiến độ, dòng nhắc, đoạn
+         chung của bài (dài hơn 300 kí tự thì thu gọn trong details.psg), các ý (.self-q: câu hỏi, bài đã viết trong app, gợi ý thu gọn
+         details.mk-guide "Xem gợi ý" kèm link báo câu sai, thang tự chấm như trước), nút chính #qzMarkNext "Bài 2 →" (tên ngắn của bài sau).
+         Bài cuối có nút #qzSelfSave "Lưu điểm tự chấm" thay cho nút đó: lưu như trước (saveMarks: saveSelf, onMarks). Lưu xong khối thu thành
+         dòng "Đã chấm 7/7 bài" (số bài đã chấm đủ mọi ý trên số bài) và lời báo đã lưu (#qzSelfArea); đã chấm đủ mọi câu tự luận thì điểm to
+         là điểm cả đề (phần app chấm cộng phần tự chấm quy về điểm của câu, trên thang của đề; lời khen theo điểm đó). Không có mục #qzSelf:
+         thang tự chấm chỉ ở khối này. Bài (groups): các câu tự luận cùng part; câu không ghi part thì theo đoạn chung p, rồi từng câu; xếp theo
+         câu đầu tiên của bài. Tên bài: tiêu đề của đoạn chung (cả bài một đoạn chung) bỏ phần điểm trong ngoặc khi tiêu đề có phần đó ("Bài 1
+         (1,5 điểm)" → "Bài 1"); còn lại tên phần (không có: tiêu đề đoạn chung, rồi "Câu N"). Điểm của bài: tổng pt các câu tự luận của bài. */
+      const marking = !!(exam && G && essays.length);
+      const PT_TAIL = /\s*\(\s*[\d.,]+\s*(?:điểm|points?)\s*\)\s*$/iu;
+      const groups = !marking ? [] : essays.reduce((out, i) => {
+        const q = qs[i], k = q.part ? "t:" + q.part : q.p && passages[q.p] ? "p:" + q.p : "q:" + i, g = out.find((x) => x.k === k);
+        if (g) g.list.push(i); else out.push({ k, list: [i] });
+        return out;
+      }, []).map(({ list }) => {
+        const ps = [...new Set(list.map((i) => qs[i].p).filter((p) => p && passages[p]))], p = ps.length === 1 ? ps[0] : null;
+        const t = p ? String(passages[p].title || "").trim() : "", m = PT_TAIL.exec(t);
+        return { list, p, name: m && m.index > 0 ? t.slice(0, m.index) : qs[list[0]].part || t || L.qN(list[0] + 1), pts: r2(list.reduce((a, i) => a + ptOf(qs[i]), 0)) };
+      });
+      // tên ngắn trên nút "Bài 2 →": phần trước dấu chấm của tên phần ("Bài 6. Toán thực tế" → "Bài 6", "Part III. Writing" → "Part III")
+      const shortName = (s) => { const m = /^(\S+\s+[0-9IVXLC]+)[.:]\s/.exec(s); return m ? m[1] : s; };
+      const groupDone = (g) => g.list.every((i) => selfSum(i));
+      let mk = 0, mkSaved = null; // bài đang chấm; điểm tự chấm đã lưu ({got, max})
+      const mkItem = (i) => {
+        const q = qs[i], g = S.ans[i] && S.ans[i].g;
+        return `<div class="self-q"><b>${nbNum(esc(q.q))}</b>${fig(q.svg)}${g ? `<div class="essay-done">${nbNum(esc(g))}</div>` : ""}
+          <details class="small mk-guide"><summary>${L.seeGuide}</summary><div class="expl pre">${nbNum(esc(q.x || L.noGuide))}</div>${reportHtml(q)}</details>${rubricHtml(i)}</div>`;
+      };
+      const mkPsg = (p) => {
+        const x = passages[p], inner = `${x.text ? `<div class="psg-text">${nbNum(esc(x.text))}</div>` : ""}${fig(x.svg)}`;
+        return String(x.text || "").length > 300 ? `<details class="psg"><summary><span class="grow"><b>${nbNum(esc(x.title || L.psgTitle))}</b></span><span class="psg-t small">${L.psgShow}</span></summary><div class="psg-body">${inner}</div></details>` : inner;
+      };
+      const markHtml = () => {
+        if (mkSaved) return `<p><b>${L.markDone(groups.filter(groupDone).length, groups.length)}</b></p><div id="qzSelfArea"><div class="fb ok">${L.selfSaved(N(mkSaved.got), N(mkSaved.max), mkSaved.max)}</div></div>`;
+        const g = groups[mk], nx = groups[mk + 1];
+        return `<h2 id="qzMarkHead" tabindex="-1">${nb(nbNum(L.markHead(`${esc(g.name)} ${L.rubricPts(N(g.pts), g.pts)}`, mk + 1, groups.length)))}</h2>
+          <div class="bar" aria-hidden="true"><i style="width:${((mk + 1) / groups.length) * 100}%"></i></div>
+          <p class="small muted">${L.markHint}</p>
+          ${g.p ? mkPsg(g.p) : ""}${g.list.map(mkItem).join("")}
+          <div class="row mk-nav">${nx ? `<button class="btn main" id="qzMarkNext">${nbNum(esc(L.markNext(shortName(nx.name))))}</button>` : `<button class="btn main" id="qzSelfSave">${L.saveSelf}</button>`}</div>
+          <div id="qzSelfMsg" aria-live="polite"></div>`;
+      };
+      const essayPanel = !essays.length || marking ? "" : exam
         ? `<section class="panel" id="qzSelf"><div class="label">${L.essayHead(essays.length)}</div>
             <p class="small muted">${L.essayExamNote}</p>
             ${essays.map((i) => `<div class="self-q"><b>${nbNum(esc(qs[i].q))}</b>${S.ans[i].g ? `<div class="essay-done">${nbNum(esc(S.ans[i].g))}</div>` : ""}<div class="expl pre"><b>${L.guide}</b> ${nbNum(esc(qs[i].x || L.noGuide))}</div>${rubricHtml(i)}${reportHtml(qs[i])}</div>`).join("")}
@@ -1359,19 +1479,25 @@
         : `<section class="panel" id="qzSelf"><div class="label">${L.essayLabel}</div>
             <div class="ubreak">${essays.map((i) => { const s = selfSum(i); return `<span>${nbNum(esc(String(qs[i].q).slice(0, 60)))}${String(qs[i].q).length > 60 ? "…" : ""}</span><span></span><span>${s ? N(s.got) + "/" + N(s.max) : L.notMarked}</span>`; }).join("")}</div>
             <p class="small muted">${saved ? L.selfSaved(N(saved.got), N(saved.max), saved.max) + " " : ""}${L.selfNoAvg}</p></section>`;
-      el.innerHTML = `<div class="stack"${LANG}>
-        <section class="panel" id="qzScore">
-          <div class="label as-is">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div>
-          ${total ? `<h2 class="praise">${praise}</h2>
-          <div class="row" style="gap:18px;align-items:flex-end"><div class="score">${G ? N(G.got) : d10}<span class="score-sub">/${G ? N(SC) : 10}</span></div>
-          <div class="stack tight"><b>${G ? (AUTO ? L.scoredAuto : L.scoredHow) : L.scoreLine(N(right), total)}</b><span class="muted small">${L.time}${fmtTime(secs)}</span></div></div>
+      /* Ô điểm (#qzScore): điểm to là phần chấm tự động (đề tính điểm: G.got trên SC; đề thường: thang 10, kèm số câu đúng); lượt chỉ có câu
+         tự luận thì một dòng thời gian. w: điểm cả đề khi đã chấm đủ mọi câu tự luận ở khối chấm từng bài (UX18): lời khen theo điểm đó,
+         không còn dòng tổng tạm tính. */
+      const scoreInner = (w) => `<div class="label as-is">${nb(nbNum(`${esc(ttl)} · ${h.retry ? L.retryHead : exam ? L.modeExam : L.modePractice}`))}</div>
+          ${total || w != null ? `<h2 class="praise">${w != null ? L.praise((w / PTS) * 10, opts.name ? ", " + esc(opts.name) : "") : praise}</h2>
+          <div class="row" style="gap:18px;align-items:flex-end"><div class="score">${w != null ? N(w) : G ? N(G.got) : d10}<span class="score-sub">/${w != null ? N(PTS) : G ? N(SC) : 10}</span></div>
+          <div class="stack tight"><b>${w != null ? L.scoredHow : G ? (AUTO ? L.scoredAuto : L.scoredHow) : L.scoreLine(N(right), total)}</b><span class="muted small">${L.time}${fmtTime(secs)}</span></div></div>
           ${cmp ? `<div class="tags" id="qzCmp">${cmp}</div>` : ""}
-          ${totalLine}
+          ${w != null ? "" : totalLine()}
           ${saved0}
           ${h.retry ? `<p class="small muted">${L.retryNote}</p>` : ""}
-          ${part ? `<p class="small muted">${L.partNote}</p>` : ""}` : `<p>${L.onlyEssay} ${L.time}${fmtTime(secs)}</p>${totalLine}${saved0}`}
+          ${part ? `<p class="small muted">${L.partNote}</p>` : ""}` : `<p>${L.onlyEssay} ${L.time}${fmtTime(secs)}</p>${totalLine()}${saved0}`}`;
+      // khối chấm từng bài có nút chính của màn (UX18): "Ôn lại N câu sai" thành nút thường, "Làm lại cả đề" nút viền
+      el.innerHTML = `<div class="stack"${LANG}>
+        ${marking ? `<section class="panel qz-mark" id="qzMark"></section>` : ""}
+        <section class="panel" id="qzScore">
+          ${scoreInner(null)}
         </section>
-        <div class="row">${wrong.length ? `<button class="btn main" id="qzRetry">${L.retry(wrong.length)}</button>` : ""}<button class="btn ${wrong.length ? "ghost" : "main"}" id="qzAgain">${wrong.length || h.retry ? againAllTxt : againTxt}</button></div>
+        <div class="row">${wrong.length ? `<button class="btn${marking ? "" : " main"}" id="qzRetry">${L.retry(wrong.length)}</button>` : ""}<button class="btn ${wrong.length || marking ? "ghost" : "main"}" id="qzAgain">${wrong.length || h.retry || marking ? againAllTxt : againTxt}</button></div>
         ${sheetPanel}
         ${partsPanel}
         ${reviewPanel}
@@ -1403,24 +1529,54 @@
         wireReport(peek);
         peek.scrollIntoView({ block: "nearest" });
       }));
-      const save = el.querySelector("#qzSelfSave");
+      // "Lưu điểm tự chấm" (làm như thi): một kết quả "self" cho các câu đã chấm đủ mọi ý (saveSelf) và lịch sử câu (onMarks); chưa chấm
+      // đủ câu nào thì nhắc trong #qzSelfMsg. Trả về {got, max} hoặc null.
+      const saveMarks = () => {
+        const s = saveSelf(essays);
+        if (!s) { el.querySelector("#qzSelfMsg").innerHTML = `<div class="fb bad">${L.selfNeed}</div>`; return null; }
+        // lịch sử câu: câu đã trả lời có lần làm ghi lúc nộp bài, nay chỉ thêm lần sai nếu tự chấm dưới một nửa số điểm (late); câu bỏ
+        // qua hoặc chưa tới mà nay tự chấm (có thể đã làm ra giấy) thì ghi một lần làm
+        if (opts.onMarks) {
+          const marked = essays.filter((i) => selfSum(i)), mark = (i) => [qs[i].key, essayMark(i)];
+          const fresh = marked.filter((i) => !S.ans[i].done).map(mark), late = marked.filter((i) => S.ans[i].done && !essayMark(i)).map(mark);
+          if (fresh.length) opts.onMarks(fresh);
+          if (late.length) opts.onMarks(late, true);
+        }
+        return s;
+      };
+      // chọn mức tự chấm: bỏ lời nhắc; đề tính điểm thì bảng theo phần và tổng tạm tính tính lại ngay
+      const onRubric = () => { el.querySelector("#qzSelfMsg").innerHTML = ""; if (G) { el.querySelector("#qzParts .qz-parts").innerHTML = partsHtml(); el.querySelector("#qzTotal").textContent = totalTxt(); } };
+      const save = !marking && el.querySelector("#qzSelfSave");
       if (save) {
-        // đề tính điểm: chọn mức tự chấm thì bảng theo phần và tổng tạm tính tính lại ngay
-        wireRubric(el, () => { el.querySelector("#qzSelfMsg").innerHTML = ""; if (G) { el.querySelector("#qzParts .qz-parts").innerHTML = partsHtml(); el.querySelector("#qzTotal").textContent = totalTxt(); } });
+        wireRubric(el, onRubric);
         save.onclick = () => {
-          const s = saveSelf(essays);
-          if (!s) { el.querySelector("#qzSelfMsg").innerHTML = `<div class="fb bad">${L.selfNeed}</div>`; return; }
-          // lịch sử câu: câu đã trả lời có lần làm ghi lúc nộp bài, nay chỉ thêm lần sai nếu tự chấm dưới một nửa số điểm (late); câu bỏ
-          // qua hoặc chưa tới mà nay tự chấm (có thể đã làm ra giấy) thì ghi một lần làm
-          if (opts.onMarks) {
-            const marked = essays.filter((i) => selfSum(i)), mark = (i) => [qs[i].key, essayMark(i)];
-            const fresh = marked.filter((i) => !S.ans[i].done).map(mark), late = marked.filter((i) => S.ans[i].done && !essayMark(i)).map(mark);
-            if (fresh.length) opts.onMarks(fresh);
-            if (late.length) opts.onMarks(late, true);
-          }
+          const s = saveMarks();
+          if (!s) return;
           el.querySelectorAll("#qzSelf .rubric .opt").forEach((b) => (b.disabled = true));
           el.querySelector("#qzSelfArea").innerHTML = `<div class="fb ok">${L.selfSaved(N(s.got), N(s.max), s.max)}</div>`;
         };
+      }
+      if (marking) {
+        const box = el.querySelector("#qzMark");
+        const draw = () => {
+          box.innerHTML = markHtml();
+          if (mkSaved) return;
+          wireRubric(box, onRubric); wireReport(box);
+          const ps = box.querySelector(".psg");
+          if (ps) ps.addEventListener("toggle", () => (ps.querySelector(".psg-t").textContent = ps.open ? L.psgHide : L.psgShow));
+          const nx = box.querySelector("#qzMarkNext"), sv = box.querySelector("#qzSelfSave");
+          if (nx) nx.onclick = () => { mk++; draw(); box.scrollIntoView({ block: "start" }); box.querySelector("#qzMarkHead").focus({ preventScroll: true }); };
+          if (sv) sv.onclick = () => {
+            const s = saveMarks();
+            if (!s) return;
+            mkSaved = s; draw();
+            // chấm đủ mọi câu tự luận: điểm to là điểm cả đề; giữ nguyên phần tử #qzSaved (app ghi bài đã gửi cho bố mẹ chưa vào đó)
+            const all = selfIn(essAll), top = el.querySelector("#qzScore"), keep = top.querySelector("#qzSaved");
+            if (all != null) { top.innerHTML = scoreInner(r2(G.got + all)); top.querySelector("#qzSaved").replaceWith(keep); }
+            box.scrollIntoView({ block: "start" });
+          };
+        };
+        draw();
       }
       window.scrollTo(0, 0);
     }
@@ -1434,7 +1590,7 @@
     h.submit = finish;
     if (!qs.length) { h.stop(); el.innerHTML = `<div class="panel"${LANG}>${L.emptyBank}</div>`; return h; }
     if (opts.onStart) opts.onStart();
-    if (atRecap) recap(); else render();
+    if (atAll) renderAll(); else if (atRecap) recap(); else render();
     return h;
   }
 

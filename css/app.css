@@ -423,6 +423,21 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .qz-peek b.ans{color:var(--ok)}
 .qz-recap h2{font-size:1.25rem;margin:0}
 .qz-recap p{margin:0}
+/* đề thi thử làm ra giấy (Phiên UX18, X56): trang cả đề (renderAll; khung W1, W2): thẻ đầu trang, mỗi bài một .panel.all-part (tên bài,
+   đoạn chung, hình, các ý .all-q kèm số điểm không ngắt dòng, lựa chọn của câu trắc nghiệm, nối cột, sắp xếp là danh sách chữ, không có ô
+   trả lời), nút cuối trang rộng hết hàng. Khối chấm từng bài (#qzMark, khung W3): tiêu đề như màn "Xem lại bài làm", nút "Bài 2 →" bên
+   phải; dòng "Xem gợi ý" là link chữ cao ≥ 44px (details.small). */
+.all-head p,.all-q p{margin:0}
+.all-part h3{font-size:1.05rem}
+.all-part{gap:14px}
+.all-q{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+.all-pt{white-space:nowrap}
+.all-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.all-end{width:100%}
+.qz-mark h2{font-size:1.25rem}
+.qz-mark>p{margin:0}
+.mk-nav{justify-content:flex-end}
+.mk-guide>summary{color:var(--acc);font-weight:700}
 .qz-left{align-self:flex-start} /* nhãn "Câu còn trống 2/3" đầu thẻ câu trong vòng làm tiếp */
 /* màn mở đề (renderQuiz, UX5 X9): thẻ "Lần trước" và hai thẻ chọn cách làm (cao ≥ 64px, biểu tượng, một dòng giải thích, mũi tên) */
 .prev{flex-direction:row;align-items:center;gap:12px}
