@@ -1,4 +1,4 @@
-# CLAUDE.md — OnUp - Ôn Luyện Mỗi Ngày (lớp 4, 5, 6, 9 và 12)
+# CLAUDE.md — OnUp - Ôn Luyện Mỗi Ngày (lớp 4, 5, 6, 7, 9 và 12)
 
 Hướng dẫn cho Claude (và người) khi làm việc trong repo này. Đọc hết file này trước khi sửa code.
 
@@ -6,7 +6,7 @@ Hướng dẫn cho Claude (và người) khi làm việc trong repo này. Đọc
 
 ## App này là gì
 
-Web app ôn thi **cả năm học** cho học sinh **lớp 4, lớp 5, lớp 6, lớp 9 và lớp 12** (sách Kết nối tri thức, Tiếng Anh Global Success) và **phụ huynh** theo dõi con. Có ba vai trò: học sinh, phụ huynh, quản trị (thầy cô hoặc bố mẹ quản lý). Bản mô tả tính năng đầy đủ: `docs/TINH-NANG.md`.
+Web app ôn thi **cả năm học** cho học sinh **lớp 4, 5, 6, 7, 9 và 12** (sách Kết nối tri thức, Tiếng Anh Global Success) và **phụ huynh** theo dõi con. Có ba vai trò: học sinh, phụ huynh, quản trị (thầy cô hoặc bố mẹ quản lý). Bản mô tả tính năng đầy đủ: `docs/TINH-NANG.md`.
 
 Người dùng là trẻ 9–17 tuổi và phụ huynh (persona theo cấp và nguyên tắc cân đối ba cấp ở `docs/PERSONA.md`), nên:
 - Giao diện tiếng Việt, câu ngắn. Gọi người đang dùng app là "bạn" (cả học sinh, phụ huynh, quản trị); chỉ dùng "con" khi nói với phụ huynh về con của họ ("hồ sơ của con"). Không thuật ngữ kỹ thuật trên màn hình.
@@ -31,7 +31,7 @@ js/store-supabase.js    SupabaseStore: cùng các hàm với LocalStore, chỉ b
 js/app.js               định tuyến hash + tất cả màn hình (đăng nhập, trang chủ theo vai trò, báo cáo tuần, lịch, quản trị)
 js/quiz.js              bộ làm bài chung cho ngân hàng câu hỏi (`Quiz.run`), `Quiz.parse` (cú pháp nhập đề), `Quiz.preview`, `Quiz.draw` (rút đề theo ma trận), `Quiz.key`, `Quiz.grade` (đề tính điểm), `Quiz.topicBank`, `Quiz.svg`, bảng chữ `Quiz.TXT`, `Quiz.lang`, `Quiz.title` (tên hiển thị)
 js/bridge.js            nạp bên trong mỗi bài ôn: tách dữ liệu theo học sinh, gửi điểm về app
-data/grades.js          danh sách khối lớp 1–12 (window.ONTAP_GRADES), chỉ lớp 4, 5, 6, 9 và 12 `active`. Không viết cứng danh sách khối ở đâu khác (kiểm thử: hằng `ON`)
+data/grades.js          danh sách khối lớp 1–12 (window.ONTAP_GRADES), chỉ lớp 4, 5, 6, 7, 9 và 12 `active`. Không viết cứng danh sách khối ở đâu khác (kiểm thử: hằng `ON`)
 data/calendar-2026-2027.js  lịch thi mặc định (window.ONTAP_SEED_EVENTS): kì thi của khối 4–12, mốc năm học cho mọi khối; máy đã có dữ liệu nhận kì thi mới qua seedEventsSeen (xem "Lịch mặc định đến máy đã có dữ liệu")
 data/modules.js         danh mục bài ôn dạng trang riêng (window.ONTAP_MODULES; `lang: "en"` ở bài IOE: phần app bọc ngoài bài hiện tiếng Anh)
 data/banks/index.js     danh mục đề có sẵn (window.ONTAP_SEED_BANKS: mã, tên, khối, môn, số phút, số câu, file; đề ngẫu nhiên có thêm `pool`), nạp lúc mở app. Bỏ một bộ thì thêm mã vào RETIRED_SEED_BANKS ở cả hai kho

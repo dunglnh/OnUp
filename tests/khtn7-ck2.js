@@ -319,7 +319,7 @@ const CHECKS = [
   { id: "de2", has: "những đàn sếu bay về phương nam", right: (q) => {
     assert.ok(q.o.every((o) => LOAI_TAP_TINH.includes(o.replace(/^Tập tính /, ""))), "lựa chọn là các tập tính như sách"); return "Tập tính " + TAP_TINH_CUA.sếu; } },
   /* ----- Chương IX ----- */
-  { id: "de1", has: "mức độ sinh trưởng của một loài cá nuôi", right: (q) => {
+  { id: "de1", has: "mức độ sinh trưởng của một loài tôm nuôi", right: (q) => {
     const d = docDoThi(q.svg); assert.ok(d.tenX === "Nhiệt độ (°C)" && d.tenY === "Mức độ sinh trưởng", "tên trục");
     const p = d.p, duoi = p[0][0], trenG = p[p.length - 1][0];
     assert.ok(p[0][1] === 0 && p[p.length - 1][1] === 0 && p.slice(1, -1).every((x) => x[1] > 0), "đồ thị bằng 0 ở hai đầu (giới hạn dưới, giới hạn trên), dương ở giữa");
@@ -410,7 +410,7 @@ hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị
 // vào khoảng trống, hàng trùng roi thiếu một con, chữ trong hình quá nhỏ
 {
   const cau = (has) => kho.find((q) => q.q.includes(has)), tim = (has) => CHECKS.find((c) => c.has === has), sua = (q, svg) => Object.assign({}, q, { svg });
-  const dt = cau("mức độ sinh trưởng của một loài cá nuôi");
+  const dt = cau("mức độ sinh trưởng của một loài tôm nuôi");
   assert.throws(() => docDoThi(dt.svg.replace(/(<polyline points="[\d.]+,[\d.]+ )([\d.]+),/, (m0, a, x) => a + (+x + 7) + ",")), /nút lưới/);
   const vd = cau("sơ đồ vòng đời của châu chấu (1) và bướm cải (2)");
   const lech = vd.svg.replace(/(<line x1="[\d.]+" y1="[\d.]+" x2="[\d.]+" y2="[\d.]+" stroke="ink" stroke-width="2"\/><polygon points=")([\d.]+),([\d.]+)/, (m0, a, x, y) => a + (+x + 3) + "," + (+y + 3));

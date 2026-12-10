@@ -378,7 +378,7 @@ const CHECKS = [
     assert.deepEqual(q.o.filter((o) => noiDung(o) && /However, /.test(o)), [want]); return want;
   } },
   { has: "Shall we watch the new cartoon", right: (q) => { assert.ok(/are coming for dinner\.$/.test(q.q), "có việc bận: từ chối"); assert.ok(!q.o.some((o) => o !== q.o[0] && TU_CHOI.includes(o))); return motTrong(q, TU_CHOI); } },
-  { ng: 1, has: DUNG, tf4: "Though the story was simple", right: (q) => q.o.map(noiDung) },
+  { ng: 1, has: DUNG, tf4: "Although we were tired, however", right: (q) => q.o.map(noiDung) },
   { has: "How about watching a film at the cinema", right: (q) => { assert.ok(/I'm free then\.$/.test(q.q), "rảnh: nhận lời"); return motTrong(q, NHAN_LOI); } },
   // Unit 9: câu hỏi Yes / No; lễ hội
   { ng: 1, has: "watching the boat race on the river now?", right: (q) => troDung(q, "watching") },
@@ -433,7 +433,7 @@ CHECKS.forEach((c) => {
   assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
 });
 // câu điền: các cách viết được nhận là cùng một đáp án (viết tắt; be going to cùng nghĩa tương lai với will)
-const BIEN_THE = { "will have": ["are going to have", "'ll have"] };
+const BIEN_THE = { "will have": ["are going to have", "'ll have", "'re going to have"] };
 kho.filter((q) => q.type === "fill").forEach((q) => assert.deepEqual(q.ans.slice(1), BIEN_THE[q.ans[0]] || [], "cách viết khác của đáp án: " + ten.get(q)));
 // câu nào cũng đã tính lại, trừ câu từ vựng (kiểm tra theo từ của sách ở dưới), câu Reading
 const TU = { 7: ["crossroads", "fine", "safety", "rush hour"], 8: ["fantasy", "science fiction film", "twins", "scene"], 9: ["prosperity", "cannes film festival", "decorations", "tulips"],

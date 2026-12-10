@@ -536,7 +536,7 @@ const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
 const TRICH = []; // câu trích nguyên văn được phép trùng sách (không có)
 // tên văn bản, tác giả của sách nhắc trong câu Viết: gộp thành một từ trước khi so
-const GOP = ["Vừa nhắm mắt vừa mở cửa sổ", "Nguyễn Ngọc Thuần"];
+const GOP = []; // (không có: câu Viết về nhân vật người bố trong «Vừa nhắm mắt vừa mở cửa sổ» đã thay ở Phiên RS7)
 // cụm chữ chung (cách hỏi chung của đề Ngữ văn, tên chủ đề theo tên bài và mục Thực hành tiếng Việt của sách, quốc hiệu – tiêu ngữ của
 // văn bản tường trình): thay bằng dấu ngăn trước khi so, vì không phải câu văn riêng của sách hay của câu khác
 const TU_CHUNG = ["người soạn viết", "mỗi ý sau đúng hay sai", "nào dưới đây", "trong câu", "dùng biện pháp tu từ nào", "có tác dụng gì", "nhằm điều gì",

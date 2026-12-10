@@ -275,7 +275,7 @@ const CHECKS = [
   { has: "you do to help your neighbourhood last weekend", right: (q) => mot(troDT("you", thi(q.q))) },
   { has: "didn't cleaned the playground", right: (q) => { const c = LOI.exec(q.q)[1]; assert.ok(!quaKhuDung(c) && quaKhuDung(c.replace("didn't cleaned", "didn't clean")) && q.x.includes(c.replace("didn't cleaned", "didn't clean"))); return "didn't cleaned"; } },
   { has: "his old toys to the children in the orphanage", right: (q) => chia("give", "my brother", thi(q.q)) },
-  { has: "We collected 300 books for the village library", right: (q) => { const d = q.o.filter((o) => KHEN.includes(o)); assert.equal(d.length, 1); return d[0]; } },
+  { has: "Our club repaired 20 old bikes", right: (q) => { const d = q.o.filter((o) => KHEN.includes(o)); assert.equal(d.length, 1); return d[0]; } },
   { has: "", order: "Last year,", right: (q) => { const c = q.o.join(" "); assert.ok(c.includes(" " + chia("collect", "the students", thi(c)) + " ") && quaKhuDung(c)); return null; } },
   { has: DUNG, tf4: "We visit the old farmers last week.", right: (q) => q.o.map(quaKhuDung) },
   // Unit 4: so sánh like, different from, (not) as … as; Everyday English (chọn sở thích)
