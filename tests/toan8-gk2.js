@@ -437,7 +437,7 @@ const CHECKS = [
   { has: "Kết quả của phép nhân 3x/(x − 1) · (x − 1)/(6x²) là", right: (q) => lcRG(q, PT(xs(q, /phép nhân (.+) là$/)[0])) },
   { has: "Cho biểu thức P = (x² − 4x)/(x² − 4) · (x + 2)/(3x)", essay: (q) => { const P_ = PT(xs(q, /P = (.+) với x ≠/)[0]); goiYDung(q);
     assert.ok(q.rubric.some((r) => r.c.includes("P = (x − 4)/(3(x − 2))")) && fEq(PT("(x − 4)/(3(x − 2))"), P_), "thang chấm có kết quả rút gọn đúng");
-    const x = xs(q, /Tính P khi x = (\S+)\./)[0]; assert.ok(xacDinh(P_, x), "x thoả mãn điều kiện"); assert.ok(q.rubric.some((r) => r.c.includes("P = 6/24 = 1/4")) && eq(fVal(P_, x), F(1, 4)), "thang chấm có giá trị đúng"); } },
+    const x = xs(q, /Với x = (\S+), P bằng bao nhiêu\?/)[0]; assert.ok(xacDinh(P_, x), "x thoả mãn điều kiện"); assert.ok(q.rubric.some((r) => r.c.includes("P = 6/24 = 1/4")) && eq(fVal(P_, x), F(1, 4)), "thang chấm có giá trị đúng"); } },
   { has: "Phân thức nghịch đảo của phân thức (x + 2)/(x − 5) là", right: (q) => { const a = PT(xs(q, /phân thức (.+) là$/)[0]); return motLuaChon(q, (o) => fEq(fMul(PT(o), a), PS(mot()))); } },
   { has: "Mỗi ý sau về phép nhân, phép chia phân thức đúng hay sai", right: (q) => q.o.map((s) => { const m = /^Phân thức nghịch đảo của (.+) là (.+)$/.exec(s); return m ? fEq(fMul(PT(m[1]), PT(m[2])), PS(mot())) : ptDung(s); }) },
   { has: "Kết quả của phép chia (x + 1)/x : (x + 1)/x² là", right: (q) => lcPT(q, PT(xs(q, /phép chia (.+) là$/)[0])) },

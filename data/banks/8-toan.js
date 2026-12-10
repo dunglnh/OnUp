@@ -349,7 +349,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Phép nhân và phép chia phân thức đại số", type: "mc", q: "Kết quả của phép nhân 3x/(x − 1) · (x − 1)/(6x²) là",
         o: ["1/(2x)", "1/(2x²)", "(x − 1)/(2x)", "2/x"],
         x: "3x/(x − 1) · (x − 1)/(6x²) = 3x(x − 1)/((x − 1) · 6x²), chia cả tử và mẫu cho 3x(x − 1) được 1/(2x).", lv: 1 },
-      { topic: "Phép nhân và phép chia phân thức đại số", type: "essay", q: "Cho biểu thức P = (x² − 4x)/(x² − 4) · (x + 2)/(3x) với x ≠ 0, x ≠ 2 và x ≠ −2. a) Rút gọn biểu thức P; b) Tính P khi x = 10.",
+      { topic: "Phép nhân và phép chia phân thức đại số", type: "essay", q: "Cho biểu thức P = (x² − 4x)/(x² − 4) · (x + 2)/(3x) với x ≠ 0, x ≠ 2 và x ≠ −2. a) Rút gọn P. b) Với x = 10, P bằng bao nhiêu?",
         rubric: [{ c: "a) Phân tích tử và mẫu: x² − 4x = x(x − 4), x² − 4 = (x − 2)(x + 2)", p: 0.5 }, { c: "a) Nhân hai phân thức rồi chia cả tử và mẫu cho x(x + 2): P = (x − 4)/(3(x − 2))", p: 0.75 }, { c: "b) x = 10 thoả mãn điều kiện; thay vào: P = 6/24 = 1/4", p: 0.75 }],
         x: "a) «P = x(x − 4)/((x − 2)(x + 2)) · (x + 2)/(3x) = x(x − 4)(x + 2)/(3x(x − 2)(x + 2)) = (x − 4)/(3(x − 2))». b) Tại x = 10: «P = (10 − 4)/(3 · 8) = 6/24 = 1/4».", lv: 3 },
       { topic: "Phương trình bậc nhất một ẩn", type: "mc", q: "Trong các phương trình sau, đâu là phương trình bậc nhất một ẩn?",
