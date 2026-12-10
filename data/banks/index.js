@@ -2644,6 +2644,13 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 1 · Leisure Time": [2, 1, 1], "Unit 2 · Life in the Countryside": [1, 1, 1], "Unit 3 · Teenagers": [1, 1, 1],
       "Unit 4 · Ethnic Groups of Viet Nam": [2, 1, 1], "Unit 5 · Our Customs and Traditions": [1, 1, 1], "Unit 6 · Lifestyles": [1, 1, 1],
       "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 8 · Kiểm tra giữa học kì II (Global Success 8, Units 7–9, Review 3; Phiên N8-gk2-ta). Phạm vi Units 7–9 theo mặc định PO; hai nguồn tra lại cùng phạm vi (đề cương ôn tập giữa kì 2 Tiếng Anh 8 Global Success của VietJack, đề thi giữa kì 2 Tiếng Anh 8 Global Success, Đề số 2 của Loigiaihay). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (/bl/, /kl/ của Unit 7, /sp/, /st/ của Unit 8, trọng âm từ tận cùng -al, -ous của Unit 9), Unit 7, 9 mỗi Unit 6, Unit 8 7, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  { id: "ta8-gk2-de1", title: "Tiếng Anh 8 · Giữa kì II · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
+  { id: "ta8-gk2-de2", title: "Tiếng Anh 8 · Giữa kì II · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
+  { id: "ta8-gk2-ngau-nhien", title: "Tiếng Anh 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js",
+    pool: { from: ["ta8-gk2-de1", "ta8-gk2-de2"], matrix: {
+      "Pronunciation": [2, 1, 0], "Unit 7 · Environmental Protection": [2, 2, 2], "Unit 8 · Shopping": [3, 2, 2],
+      "Unit 9 · Natural Disasters": [2, 2, 2], "Reading": [1, 1, 1] } } },
   /* KHTN 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 8, Bài 1–19; Phiên N8-ck1-khtn). Khối 8 chưa bật nên đề chưa
      hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 18 chủ đề theo tên bài (Bài 14 thực hành không có chủ đề riêng): Bài 1 2 câu, Chương I 9 câu, Chương II 5 câu,
@@ -3099,9 +3106,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"], ["Tác động của biến đổi khí hậu", 2, "ck1"]
   ],
   "8-ta.js": [
-    ["Pronunciation", 8, "ck1"], ["Unit 1 · Leisure Time", 16, "ck1"], ["Unit 2 · Life in the Countryside", 12, "ck1"],
+    ["Pronunciation", 20, "ck1 gk2"], ["Unit 1 · Leisure Time", 16, "ck1"], ["Unit 2 · Life in the Countryside", 12, "ck1"],
     ["Unit 3 · Teenagers", 12, "ck1"], ["Unit 4 · Ethnic Groups of Viet Nam", 16, "ck1"], ["Unit 5 · Our Customs and Traditions", 12, "ck1"],
-    ["Unit 6 · Lifestyles", 12, "ck1"], ["Reading", 12, "ck1"]
+    ["Unit 6 · Lifestyles", 12, "ck1"], ["Reading", 24, "ck1 gk2"], ["Unit 7 · Environmental Protection", 24, "gk2"],
+    ["Unit 8 · Shopping", 28, "gk2"], ["Unit 9 · Natural Disasters", 24, "gk2"]
   ],
   "8-tin.js": [
     ["Lược sử công cụ tính toán", 8, "ck1"], ["Thông tin trong môi trường số", 8, "ck1"],
