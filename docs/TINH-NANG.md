@@ -4,7 +4,7 @@ Phiên bản 1.1 · 18/10/2026 (mục 1, 2, 3, 6 sửa ngày 9/12/2026) · Năm 
 
 ## 1. Mục tiêu
 
-Một nơi duy nhất để học sinh ôn **mọi kì thi trong năm học**: kiểm tra định kì (giữa kì, cuối kì), thi vào 10 và thi tốt nghiệp THPT (đề thi thử), và các cuộc thi như IOE. Hôm nay app mở cho lớp 4, 5, 6, 9 và 12; các khối khác bật dần khi đủ đề (`data/grades.js`). Phụ huynh xem con đã ôn gì, điểm ra sao, còn bao lâu đến kì thi tiếp theo.
+Một nơi duy nhất để học sinh ôn **mọi kì thi trong năm học**: kiểm tra định kì (giữa kì, cuối kì), thi vào 10 và thi tốt nghiệp THPT (đề thi thử), và các cuộc thi như IOE. Hôm nay app mở cho lớp 4, 5, 6, 7, 9 và 12; các khối khác bật dần khi đủ đề (`data/grades.js`). Phụ huynh xem con đã ôn gì, điểm ra sao, còn bao lâu đến kì thi tiếp theo.
 
 App được ghép từ 4 trang ôn tập đã làm trước đó:
 
@@ -21,7 +21,7 @@ Phần mở rộng so với 4 trang gốc: **tài khoản người dùng**, **l�
 
 | Vai trò | Ai | Làm được gì |
 |---|---|---|
-| Học sinh | Con học một khối đang bật (hôm nay lớp 4, 5, 6, 9, 12) | Xem kì thi tiếp theo của khối mình, làm bài ôn, ôn theo chủ đề, xem điểm và chủ đề hay sai của mình |
+| Học sinh | Con học một khối đang bật (hôm nay lớp 4, 5, 6, 7, 9, 12) | Xem kì thi tiếp theo của khối mình, làm bài ôn, ôn theo chủ đề, xem điểm và chủ đề hay sai của mình |
 | Phụ huynh | Bố, mẹ, người giám hộ | Xem hồ sơ và kết quả của các con được gắn với mình; thêm con; đổi tên, lớp, PIN của con; xem thử bài ôn (không lưu điểm) |
 | Quản trị | Thầy cô, hoặc bố/mẹ quản lý app | Mọi quyền trên, cộng: tạo/sửa/xóa mọi tài khoản, gắn phụ huynh với con, sửa lịch thi, nhập ngân hàng câu hỏi, sao lưu/khôi phục, xóa dữ liệu |
 
@@ -37,7 +37,7 @@ Bảng trên là **bản lưu trên máy** (một máy dùng chung cho cả nhà
 
 ## 3. Lịch thi cả năm
 
-Lịch năm học 2026–2027 có sẵn cho mọi khối 4–12 (mốc năm học cho mọi khối), chia theo tháng. App chỉ hiện kì thi của khối đang mở (hôm nay lớp 4, 5, 6, 9, 12) và khối đang có học sinh; kì thi của các khối khác đã nằm sẵn trong dữ liệu, bật khối nào là thấy ngay.
+Lịch năm học 2026–2027 có sẵn cho mọi khối 4–12 (mốc năm học cho mọi khối), chia theo tháng. App chỉ hiện kì thi của khối đang mở (hôm nay lớp 4, 5, 6, 7, 9, 12) và khối đang có học sinh; kì thi của các khối khác đã nằm sẵn trong dữ liệu, bật khối nào là thấy ngay.
 
 | Thời gian | Kì thi | Khối | Trạng thái |
 |---|---|---|---|
@@ -193,7 +193,7 @@ Trang thật **chỉ dành cho gia đình được mời** (quyết định 18/1
 - **Không làm:** tự đăng ký, đăng nhập bằng email, mã mời, mã gia đình (trang chỉ dành cho gia đình được mời; lí do ở [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md) mục 1, 2). Bản trả phí: xem mục 5.
 - Violympic Toán, Trạng Nguyên Tiếng Việt (tạm bỏ khỏi lịch; quản trị viên vẫn tự thêm được nếu cần).
 - Giáo viên giao bài cho cả lớp, bảng xếp hạng.
-- Đề của các khối chưa bật (lớp 7, 8, 10, 11). Kì thi của các khối đó đã có trong lịch nhưng chưa hiện. Tiến độ: [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); số đề đang có: `node tests/kiem-tra-de.js`.
+- Đề của các khối chưa bật (lớp 8, 10, 11). Kì thi của các khối đó đã có trong lịch nhưng chưa hiện. Tiến độ: [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); số đề đang có: `node tests/kiem-tra-de.js`.
 - Bài ôn IOE cho khối khác lớp 4, 6 (năm học 2026–2027 không thêm).
 - Thông báo đẩy nhắc ôn qua điện thoại; app chỉ tạo file lịch (.ics) để điện thoại tự nhắc (mục 9.16).
 
@@ -233,7 +233,7 @@ js/store-supabase.js    SupabaseStore: cùng các hàm với LocalStore, chỉ b
 js/app.js               định tuyến hash + tất cả màn hình (đăng nhập, trang chủ theo vai trò, báo cáo tuần, lịch, quản trị)
 js/quiz.js              bộ làm bài chung cho ngân hàng câu hỏi (mọi dạng câu, đoạn đọc chung, bộ lọc hình SVG Quiz.svg, opts.onStart/onEnd của một lượt cho chế độ tập trung, bảng số câu và màn “Xem lại bài làm” của Phiên 9n) + bộ đọc cú pháp nhập câu hỏi (Quiz.parse; lỗi gắn với câu, đoạn đọc ở issues, Phiên UX7) + xem trước một câu ở màn nhập đề (Quiz.preview) + bộ rút đề theo ma trận (Quiz.draw, mã câu Quiz.key, lịch sử câu opts.onMarks) + chấm đề tính điểm (Quiz.grade, Phiên K5) + kho câu của đề “Ôn chủ đề” (Quiz.topicBank, Phiên UX14) + bảng chữ hai ngôn ngữ của màn làm đề (Quiz.TXT, Quiz.lang, Quiz.title: đề Tiếng Anh hiện tiếng Anh, Phiên TA2; tên hiển thị “Đề N”, “Đề trộn”, Phiên UX23a)
 js/bridge.js            nạp bên trong mỗi bài ôn: tách dữ liệu theo học sinh, gửi điểm về app
-data/grades.js          danh sách khối lớp 1–12 (window.ONTAP_GRADES), chỉ lớp 4, 5, 6, 9 và 12 `active`. Không viết cứng danh sách khối ở đâu khác (kiểm thử: hằng `ON`)
+data/grades.js          danh sách khối lớp 1–12 (window.ONTAP_GRADES), chỉ lớp 4, 5, 6, 7, 9 và 12 `active`. Không viết cứng danh sách khối ở đâu khác (kiểm thử: hằng `ON`)
 data/calendar-2026-2027.js  lịch thi mặc định (window.ONTAP_SEED_EVENTS): kì thi của khối 4–12, mốc năm học cho mọi khối; máy đã có dữ liệu nhận kì thi mới qua seedEventsSeen (xem "Lịch mặc định đến máy đã có dữ liệu")
 data/modules.js         danh mục bài ôn dạng trang riêng (window.ONTAP_MODULES; `lang: "en"` ở bài IOE: phần app bọc ngoài bài hiện tiếng Anh)
 data/banks/index.js     danh mục đề có sẵn (window.ONTAP_SEED_BANKS: mã, tên, khối, môn, số phút, số câu, file; đề ngẫu nhiên có thêm `pool`), nạp lúc mở app. Bỏ một bộ thì thêm mã vào RETIRED_SEED_BANKS ở cả hai kho
@@ -458,7 +458,7 @@ App còn **đọc** (không ghi) DOM của khung để biết học sinh đang l
 - `seedBanksSeen`: mã các ngân hàng có sẵn (danh mục data/banks/index.js) máy này đã xét. Khi thêm bộ mới vào danh mục và gắn vào `banks` của một kì thi trong lịch mặc định, `load()` tự gắn bộ đó vào kì thi trên máy đã có dữ liệu; bộ quản trị viên đã bỏ gắn thì không gắn lại; bộ gắn vào kì thi máy chưa có thì chưa ghi là đã xét (`linkSeedBanks`).
 - `seedEventsSeen`: khóa `"<mã kì thi>:<khối>"` của lịch mặc định máy này đã xét; `load()` chép kì thi chưa xét và thêm khối mới vào kì dùng chung, giữ ngày đã sửa (xem “Lịch mặc định đến máy đã có dữ liệu”). Dữ liệu cũ chưa có thì coi như đã xét lịch khối 4, 6 ban đầu.
 
-Khối lớp: `data/grades.js` là chỗ duy nhất. Hồ sơ học sinh mới chỉ chọn được khối `active` (sửa hồ sơ thì giữ được khối đang có); form kì thi, ngân hàng đề, tab khối ở Lịch thi, “Kì thi tiếp theo” ở trang quản trị đọc danh sách này (`gradeList()` trong js/app.js). Hôm nay lớp 4, 5, 6, 9 và 12 `active` (lớp 9 bật ở Phiên RS9, 2/11/2026; lớp 12 ở Phiên RS12, PR #334; lớp 5 ở Phiên RS5, PR #344). Lịch mặc định đã có kì thi của mọi khối 4–12, nhưng kì thi của khối chưa bật không hiện ở đâu (`shownGrades()`: khối đang bật + khối đang có học sinh). Thêm lớp mới: thêm nội dung, qua phiên rà soát, rồi đổi `active` thành `true` và thêm khối vào hằng `ON` ở đầu `tests/e2e.js` và `tests/supabase/cloud-e2e.js` (các bước về ô chọn khối, tab khối, lịch thi “Cả hai khối”/“Mọi khối”, chữ “Lớp …” tính chữ mong đợi từ `ON`), sửa câu báo lỗi khối trong `tests/supabase/store-test.mjs`.
+Khối lớp: `data/grades.js` là chỗ duy nhất. Hồ sơ học sinh mới chỉ chọn được khối `active` (sửa hồ sơ thì giữ được khối đang có); form kì thi, ngân hàng đề, tab khối ở Lịch thi, “Kì thi tiếp theo” ở trang quản trị đọc danh sách này (`gradeList()` trong js/app.js). Hôm nay lớp 4, 5, 6, 7, 9 và 12 `active` (lớp 9 bật ở Phiên RS9, 2/11/2026; lớp 12 ở Phiên RS12, PR #334; lớp 5 ở Phiên RS5, PR #344; lớp 7 ở Phiên RS7). Lịch mặc định đã có kì thi của mọi khối 4–12, nhưng kì thi của khối chưa bật không hiện ở đâu (`shownGrades()`: khối đang bật + khối đang có học sinh). Thêm lớp mới: thêm nội dung, qua phiên rà soát, rồi đổi `active` thành `true` và thêm khối vào hằng `ON` ở đầu `tests/e2e.js` và `tests/supabase/cloud-e2e.js` (các bước về ô chọn khối, tab khối, lịch thi “Cả hai khối”/“Mọi khối”, chữ “Lớp …” tính chữ mong đợi từ `ON`), sửa câu báo lỗi khối trong `tests/supabase/store-test.mjs`.
 
 `Store.can(feature)` (cả hai kho): chỗ duy nhất hỏi quyền theo gói (`"addChild"`, `"bank:<mã>"`…). Bản lưu trên máy luôn trả `true`; bản đám mây hôm nay chỉ giới hạn `"addChild"` theo `max_children` của gói. Sau này bật gói trả phí chỉ sửa hàm này và bảng `plans`.
 
