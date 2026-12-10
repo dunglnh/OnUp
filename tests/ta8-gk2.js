@@ -484,8 +484,18 @@ const doLo = (qs, tenCau, cungHien = () => true, khacDoan = false) => {
 };
 const lo = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng hiện (xem tay):\n" + lo.join("\n"));
-// đã xem tay; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia)
-const DA_XEM = [];
+// đã xem tay; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia; Phiên N8-gk2-ta): while, until, before,
+// never là lựa chọn sai của câu cùng điểm ngữ pháp, ý sai của câu đúng/sai 4 ý, lựa chọn sai của câu đồng nghĩa, hay chữ của câu khác
+// không đi với chữ ngay sau chỗ trống (before the storm, before we will leave); bộ dò của script này so đáp án một từ ngữ pháp cùng chữ ngay
+// sau chỗ trống (while you are, until they, before you, never goes) nên không báo các dòng này.
+const DA_XEM = ["ta8-gk2-ngau-nhien#16 → ta8-gk2-ngau-nhien#12: before", "ta8-gk2-ngau-nhien#18 → ta8-gk2-ngau-nhien#12: before",
+  "ta8-gk2-ngau-nhien#39 → ta8-gk2-ngau-nhien#12: before", "ta8-gk2-ngau-nhien#41 → ta8-gk2-ngau-nhien#12: before",
+  "ta8-gk2-ngau-nhien#42 → ta8-gk2-ngau-nhien#12: before", "ta8-gk2-ngau-nhien#45 → ta8-gk2-ngau-nhien#12: before",
+  "ta8-gk2-ngau-nhien#47 → ta8-gk2-ngau-nhien#12: before", "ta8-gk2-ngau-nhien#48 → ta8-gk2-ngau-nhien#12: before",
+  "ta8-gk2-ngau-nhien#49 → ta8-gk2-ngau-nhien#12: before", "ta8-gk2-ngau-nhien#50 → ta8-gk2-ngau-nhien#12: before",
+  "ta8-gk2-de2#9 → ta8-gk2-ngau-nhien#12: before", "ta8-gk2-de2#7 → ta8-gk2-de1#7: while", "ta8-gk2-ngau-nhien#18 → ta8-gk2-de1#7: while",
+  "ta8-gk2-de1#7 → ta8-gk2-de2#7: until", "ta8-gk2-ngau-nhien#12 → ta8-gk2-de2#7: until", "ta8-gk2-ngau-nhien#16 → ta8-gk2-de2#7: until",
+  "ta8-gk2-ngau-nhien#18 → ta8-gk2-de2#7: until", "ta8-gk2-ngau-nhien#30 → ta8-gk2-de2#14: never"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // đề “Ôn chủ đề” Pronunciation, Reading: câu cùng chủ đề của kho cuối kì I; không trùng đáp án; dò lộ mọi cặp có ít nhất một câu của kho này
 const tenCD = (q) => ten.get(q) || tenCK1.get(q);
