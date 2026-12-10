@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1 · phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (10/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #413 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (10/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #413 (bảng “Đã xong” ở mục 1); PR #414 (Phiên RS7, bật khối 7) chờ chủ app Merge. Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -10,8 +10,8 @@
 
 > **Quy ước:** chỉ file này ghi trạng thái và lộ trình; CLAUDE.md, README và các tài liệu khác chỉ trỏ sang đây. Làm xong một phiên thì: thêm **một dòng ngắn** vào cuối bảng “Đã xong” ở mục 1 (số PR và tiêu đề Pull Request, không chép mô tả); sửa ngày và số PR ở dòng trạng thái; phiên làm đề, rà soát sửa ô của mình trong bảng “Tiến độ” ở đầu mục 1 (Quy định chung ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); xóa dòng (hay tên) của phiên ở mục 3, dòng nhóm không ghi thêm danh sách phiên đã xong; xóa lời giao việc của phiên (ở mục 4 hoặc ở file đang giữ lời giao việc đó; phiên UX, UI thì xóa sau lượt kiểm thử thiết kế ở mục 5 của [CAI-TIEN-UX-2X.md](CAI-TIEN-UX-2X.md), bản 3.x ở mục 6 của [CAI-TIEN-UX-3X.md](CAI-TIEN-UX-3X.md), bản 4.x ở mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)). Không viết thêm vào “Tiếp theo”, trừ khi thứ tự lớn đổi; lượt PO viết lại đoạn đó khi nó đã cũ. Chi tiết của phiên để ở mô tả Pull Request; lịch sử git giữ bản cũ. Đổi quyết định thì sửa đoạn “Đã chốt” trước.
 
-> **Tiếp theo (9/12/2026)** (tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1):
-> - Làm đề lớp 7, 8 trước 31/12/2026. Hàng đợi 29 phiên, theo thứ tự: lớp 7 cuối năm (6 phiên N7-ck2-*), RS7 (bật khối 7); lớp 8 giữa kì II (6), cuối năm (6), RS8 (bật khối 8); giữa kì I lớp 7 (6) và lớp 8 Toán, Ngữ văn, Tiếng Anh (3). Ba phiên giữa kì I lớp 8 còn lại (KHTN; Lịch sử và Địa lí, GDCD; Tin học, Công nghệ) chưa có lời giao việc.
+> **Tiếp theo (10/12/2026)** (tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1):
+> - Làm đề lớp 7, 8 trước 31/12/2026. Lớp 7 cuối năm xong 10/12/2026 (PR #401–#412); Phiên RS7 (PR #414) rà đề lớp 7 và bật khối 7, chủ app Merge rồi mời vài gia đình có con lớp 7 dùng thử. Hàng đợi 22 phiên, theo thứ tự: lớp 8 giữa kì II (6), cuối năm (6), RS8 (bật khối 8); giữa kì I lớp 7 (6) và lớp 8 Toán, Ngữ văn, Tiếng Anh (3). Ba phiên giữa kì I lớp 8 còn lại (KHTN; Lịch sử và Địa lí, GDCD; Tin học, Công nghệ) chưa có lời giao việc.
 > - Rồi lớp 10, 11 (mốc kiểm tra 20/1/2027, dự phòng đến 28/2/2027): lượt PO viết lời giao việc từ khoảng 10/12/2026; mỗi khối làm giữa kì II, cuối năm, rà soát (bật khối), rồi cuối kì I, giữa kì I. Phiên UX20 xong trước khi bật hai khối này.
 > - Giao diện (chủ app mở phiên tay và Merge, vì sửa `js/`): UX17, UX23c, UX16, UX20 đã gộp (PR #395, #402, #403, #405) và kiểm thử thiết kế 9/12/2026, đạt (mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)). Trang thật chưa có thẻ Môn học của con lớp 12 cho tới khi chủ app chạy `supabase/cap-nhat-ux20.sql` (việc 1 ở mục 2). Tiếp theo Phiên UX24 (đợt UAT 9/12/2026; chủ app chọn cùng ngày, gộp UX25, bỏ X72; trước 31/12/2026, lời giao việc ở mục 4), rồi UX18 (10/2/2027), UX19 (20/2/2027), UX21 (28/2/2027). Không chạy cùng lúc hai phiên sửa `js/app.js` hay `js/quiz.js`. Pull Request của phiên mở tay còn mở thì lượt tự chạy làm đề nghỉ, nên Merge sớm.
 > - Đề kiểm tra chung của Sở (Thông tư 89/2026): 8 tỉnh, thành đã công bố lịch cuối kì I của lớp 5, 9, 12 (Hà Nội 18/12/2026, TP.HCM 21–22/12, Hải Phòng 29/12…; bảng ở mục 2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)). Lịch mặc định của app là khoảng dự kiến và máy đang dùng không tự nhận ngày mới, nên chủ app nhắn các gia đình có con lớp 5, 9, 12 sửa ngày (việc 7 ở mục 2). Lượt PO so đề chung với kho cuối năm lớp 5, 9, 12 trước 15/1/2027; phiên bổ sung (nếu lệch) xong trước 6/4/2027 (việc 12).
@@ -31,7 +31,7 @@ Xem nhanh tiến độ ở đây. Phiên làm đề xong thì sửa ô của kh�
 | 4 | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ dò sách DS (25/10/2026) |
 | 5 | ✓ PR #344 | ✓ | ✓ | ✓ | ✓ | — | ✓ RS5 |
 | 6 | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ dò sách DS (25/10/2026) |
-| 7 | chưa | 0/6 | ✓ | ✓ | ✓ | — | RS7 chưa |
+| 7 | ✓ PR #414 | 0/6 | ✓ | ✓ | ✓ | — | ✓ RS7 |
 | 8 | chưa | 0/6 | ✓ | 0/6 | 0/6 | — | RS8 chưa |
 | 9 | ✓ PR #258 | ✓ | ✓ | ✓ | ✓ | vào 10: Toán ✓, Ngữ văn ✓, Tiếng Anh hoãn (0/3) | ✓ RS9 |
 | 10 | chưa | 0/7 | 0/7 | 0/7 | 0/7 | — | RS10 chưa |
@@ -46,7 +46,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 |---|---|---|
 | Lớp 9 đủ đề, bật khối | 15/11/2026 | ✓ 2/11/2026 (trừ đề thi thử vào 10 Tiếng Anh, hoãn) |
 | Lớp 12, 5 đủ đề, bật khối | 10/12/2026 | ✓ 6/12/2026 |
-| Lớp 7, 8 đủ đề, rà soát, bật khối | 31/12/2026 | 18/50 phiên; còn 32, giữ nhịp khoảng 2 phiên làm đề mỗi ngày thì xong khoảng 22–25/12 |
+| Lớp 7, 8 đủ đề, rà soát, bật khối | 31/12/2026 | 25/50 phiên; còn 25, giữ nhịp khoảng 2 phiên làm đề mỗi ngày thì xong khoảng 22–25/12 |
 | Lớp 10, 11 đủ đề, rà soát, bật khối | 20/1/2027 (dự phòng đến 28/2/2027) | 0/58; giữ nhịp thì xong khoảng 20–25/1/2027 |
 | Đủ đề lớp 4–12, rà xong (mốc chủ app) | 28/2/2027 | |
 | Mở dùng thử | đầu tháng 3/2027 | trước đó G0, B1 (tháng 2/2027) |
@@ -395,6 +395,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 đã ở hàng đợ
 | #411 | Phiên N7-ck2-lsdl-gdcd: ngân hàng Lịch sử và Địa lí 7, GDCD 7 cuối năm, 100 câu; tests/lsdl-gdcd7-ck2.js |
 | #412 | Phiên N7-ck2-tin-congnghe: ngân hàng Tin học 7, Công nghệ 7 cuối năm, 100 câu; tests/tin-congnghe7-ck2.js |
 | #413 | Phiên UX18 · Đề thi thử làm ra giấy (X56) |
+| #414 | Phiên RS7: rà soát đề lớp 7, bật khối 7 |
 
 </details>
 
@@ -454,7 +455,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 
 | Thứ tự | Hạn | Phiên | Cần trước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 31/12/2026 | Lớp 7, 8 (mỗi khối 24 phiên làm đề); RS7, RS8. Đã xong 24/50 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): RS7, N8-gk2-* (6), N8-ck2-* (6), RS8, N7-gk1-* (6), N8-gk1-toan, -van, -ta. Chưa có lời giao việc: N8-gk1-khtn, -lsdl-gdcd, -tin-congnghe (lượt PO sau) | | thứ tự khối, thứ tự kì trong mỗi khối và mốc kiểm tra: mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); các bước trước khi bật một khối: mục 7 (“Lớp 5, 7–12”) |
+| 1 | 31/12/2026 | Lớp 7, 8 (mỗi khối 24 phiên làm đề); RS8. Đã xong 25/50 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): N8-gk2-* (6), N8-ck2-* (6), RS8, N7-gk1-* (6), N8-gk1-toan, -van, -ta. Chưa có lời giao việc: N8-gk1-khtn, -lsdl-gdcd, -tin-congnghe (lượt PO sau) | | thứ tự khối, thứ tự kì trong mỗi khối và mốc kiểm tra: mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); các bước trước khi bật một khối: mục 7 (“Lớp 5, 7–12”) |
 | 2 | 20/1/2027 (dự phòng đến 28/2/2027) | Lớp 10, 11 (mỗi khối 28 phiên làm đề); RS10, RS11; sửa lỗi các phiên rà soát tìm ra. Chưa có lời giao việc (lượt PO viết từ khoảng 10/12/2026): mỗi khối giữa kì II, cuối năm, rà soát, rồi cuối kì I, giữa kì I | UX20 (trước khi bật khối) | xong là đủ đề lớp 4–12 và rà xong; phần dự phòng cho sửa lỗi, rà đề, nghỉ Tết |
 | 3 | 28/2/2027 | **G0 · Chuẩn bị dùng thử** → **B1 · Chuyển hosting sang Cloudflare Pages, repo riêng tư** | | trước khi mở dùng thử (đầu tháng 3/2027); lời giao việc ở mục 4 |
 | 4 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
