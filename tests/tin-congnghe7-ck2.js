@@ -531,10 +531,11 @@ const CHECKS = [
     return "In đậm và đổi màu chữ riêng cho dòng đó"; } },
   { id: T.de1, has: "Tìm số 36 trong dãy ở hình", right: (q) => { const r = tuanTu(docDay(q.svg).gt, 36); assert.ok(r.vt, "có số 36"); return r.buoc; } },
   { id: T.de1, has: "bạn Hoàng đứng thứ 25", right: (q) => { const [n, k] = soCua(/có (\d+) bạn.*đứng thứ (\d+)/, q.q); return k - (n - k + 1); } },
-  { id: T.de1, has: "các ô tô xám đã bị bỏ khỏi vùng tìm kiếm", right: (q) => { // các ô đã bỏ sau bước lặp thứ nhất: từ đầu dãy (hay từ cuối) đến vị trí giữa
+  { id: T.de1, has: "đã bị bỏ khỏi vùng tìm kiếm. Bước lặp thứ hai", right: (q) => { // các ô đã bỏ sau bước lặp thứ nhất: từ đầu dãy (hay từ cuối) đến vị trí giữa
     const { gt, bo } = docDay(q.svg), n = gt.length, g = Math.floor((1 + n) / 2);
     const truoc = Array.from({ length: g }, (_, i) => i + 1), sau = Array.from({ length: n - g + 1 }, (_, i) => g + i);
     assert.ok(JSON.stringify(bo) === JSON.stringify(truoc) || JSON.stringify(bo) === JSON.stringify(sau), "các ô tô xám là phần bị bỏ sau bước lặp thứ nhất, gồm cả vị trí giữa " + g);
+    assert.ok(q.q.includes(`các ô tô xám (từ vị trí ${bo[0]} đến vị trí ${bo[bo.length - 1]})`), "đề ghi đúng vị trí các ô đã bỏ (ô tô bg tương phản thấp với surface)");
     const x = bo[0] === 1 ? gt[g - 1] + 0.5 : gt[g - 1] - 0.5, r = nhiPhan(gt, x); // một số bất kì lớn hơn (nhỏ hơn) số ở vị trí giữa
     assert.equal(r.giua[0], g); const [d, c] = r.vung[1]; assert.equal(r.giua[1], Math.floor((d + c) / 2));
     assert.ok(q.x.includes(`(${d} + ${c}) : 2`), "lời giải ghi cách tính vị trí giữa của vùng còn lại"); return r.giua[1]; } },
