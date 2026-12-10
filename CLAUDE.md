@@ -6,7 +6,7 @@ Hướng dẫn cho Claude (và người) khi làm việc trong repo này. Đọc
 
 ## App này là gì
 
-Web app ôn thi **cả năm học** cho học sinh **lớp 4, lớp 5, lớp 6, lớp 7, lớp 9 và lớp 12** (sách Kết nối tri thức, Tiếng Anh Global Success) và **phụ huynh** theo dõi con. Có ba vai trò: học sinh, phụ huynh, quản trị (thầy cô hoặc bố mẹ quản lý). Bản mô tả tính năng đầy đủ: `docs/TINH-NANG.md`.
+Web app ôn thi **cả năm học** cho học sinh **lớp 4, 5, 6, 7, 9 và 12** (sách Kết nối tri thức, Tiếng Anh Global Success) và **phụ huynh** theo dõi con. Có ba vai trò: học sinh, phụ huynh, quản trị (thầy cô hoặc bố mẹ quản lý). Bản mô tả tính năng đầy đủ: `docs/TINH-NANG.md`.
 
 Người dùng là trẻ 9–17 tuổi và phụ huynh (persona theo cấp và nguyên tắc cân đối ba cấp ở `docs/PERSONA.md`), nên:
 - Giao diện tiếng Việt, câu ngắn. Gọi người đang dùng app là "bạn" (cả học sinh, phụ huynh, quản trị); chỉ dùng "con" khi nói với phụ huynh về con của họ ("hồ sơ của con"). Không thuật ngữ kỹ thuật trên màn hình.
