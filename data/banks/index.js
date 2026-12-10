@@ -2620,6 +2620,22 @@ window.ONTAP_SEED_BANKS = [
       "Những câu chuyện hài": [1, 1, 1], "Biệt ngữ xã hội": [1, 0, 0], "Từ ngữ địa phương": [1, 0, 0], "Từ tượng hình, từ tượng thanh": [1, 0, 0],
       "Đảo ngữ": [0, 1, 0], "Đoạn văn diễn dịch, quy nạp, song song, phối hợp": [0, 1, 0], "Từ, thành ngữ Hán Việt": [1, 0, 0],
       "Sắc thái nghĩa của từ ngữ": [0, 0, 1], "Câu hỏi tu từ": [1, 0, 0], "Nghĩa tường minh và nghĩa hàm ẩn": [0, 1, 0], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 8 tập hai, Bài 6–7; Phiên N8-gk2-van). Phạm vi mặc định PO
+     chọn; năm nguồn tra lại ngày 10/12/2026 (đề cương giữa kì II của VietJack; hai trang đề giữa kì II của Hoatieu; Đề số 7, Đề số 9 giữa
+     kì II của Loigiaihay) cùng có truyện (cốt truyện đơn tuyến, đa tuyến) và thơ tự do của Bài 6–7, nguồn ở mục 7 của
+     docs/KE-HOACH-NOI-DUNG.md; trường chỉ kiểm tra đến hết Bài 6 hay kiểm tra cả Bài 8 thì note của đề nhắc. Khối 8 chưa bật nên đề chưa
+     hiện với gia đình. Kho câu = 44 câu riêng trong file (4 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu
+     Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, Bài 7, mỗi chủ đề
+     [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo năm chủ đề của
+     các mục Thực hành tiếng Việt (Biết 6, Hiểu 4, Vận dụng 2); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ
+     đề, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút và chủ đề nào cũng có từ 10 câu chấm tự động. Câu tự luận chỉ ở ô
+     Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 6–7. */
+  { id: "van8-gk2-de1", title: "Ngữ văn 8 · Giữa kì II · Đề 1", grade: 8, subject: "Ngữ văn", minutes: 45, n: 25, file: "8-van.js" },
+  { id: "van8-gk2-de2", title: "Ngữ văn 8 · Giữa kì II · Đề 2", grade: 8, subject: "Ngữ văn", minutes: 45, n: 25, file: "8-van.js" },
+  { id: "van8-gk2-ngau-nhien", title: "Ngữ văn 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Ngữ văn", minutes: 45, n: 25, file: "8-van.js",
+    pool: { from: ["van8-gk2-de1", "van8-gk2-de2"], matrix: {
+      "Chân dung cuộc sống": [2, 2, 2], "Tin yêu và ước vọng": [2, 2, 2], "Trợ từ": [2, 1, 0], "Thán từ": [1, 1, 0], "Biện pháp tu từ": [1, 1, 1],
+      "Nghĩa của từ ngữ": [1, 1, 0], "Lựa chọn cấu trúc câu": [1, 0, 1], "Viết": [0, 0, 1] } } },
   /* Tiếng Anh 8 · Kiểm tra cuối học kì I (Global Success 8, Units 1–6, Review 1, 2; Phiên N8-ck1-ta). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–5), Unit 1, 4 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 5, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta8-ck1-de1", title: "Tiếng Anh 8 · Cuối kì I · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-ck1-de2", title: "Tiếng Anh 8 · Cuối kì I · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
@@ -3112,7 +3128,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Tiếng cười trào phúng trong thơ", 9, "ck1"], ["Những câu chuyện hài", 9, "ck1"], ["Biệt ngữ xã hội", 5, "ck1"],
     ["Từ ngữ địa phương", 5, "ck1"], ["Từ tượng hình, từ tượng thanh", 5, "ck1"], ["Đảo ngữ", 6, "ck1"],
     ["Đoạn văn diễn dịch, quy nạp, song song, phối hợp", 6, "ck1"], ["Từ, thành ngữ Hán Việt", 5, "ck1"],
-    ["Sắc thái nghĩa của từ ngữ", 6, "ck1"], ["Câu hỏi tu từ", 5, "ck1"], ["Nghĩa tường minh và nghĩa hàm ẩn", 6, "ck1"]
+    ["Sắc thái nghĩa của từ ngữ", 6, "ck1"], ["Câu hỏi tu từ", 5, "ck1"], ["Nghĩa tường minh và nghĩa hàm ẩn", 6, "ck1"],
+    ["Chân dung cuộc sống", 18, "gk2"], ["Tin yêu và ước vọng", 18, "gk2"], ["Trợ từ", 11, "gk2"], ["Thán từ", 10, "gk2"],
+    ["Biện pháp tu từ", 11, "gk2"], ["Nghĩa của từ ngữ", 10, "gk2"], ["Lựa chọn cấu trúc câu", 10, "gk2"]
   ],
   "9-congnghe.js": [
     ["Nghề nghiệp trong lĩnh vực kĩ thuật và công nghệ", 26, "gk1 ck1"], ["Cơ cấu hệ thống giáo dục quốc dân", 22, "gk1 ck1"],
