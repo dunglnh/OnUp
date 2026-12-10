@@ -2583,6 +2583,19 @@ window.ONTAP_SEED_BANKS = [
      tứ giác là hình bình hành (Bài 12); mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan8-ck1-de1", title: "Toán 8 · Cuối kì I · Đề 1", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
   { id: "toan8-ck1-de2", title: "Toán 8 · Cuối kì I · Đề 2", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
+  /* Toán 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 8 tập hai, Bài 21–26 và Bài 33–37; Phiên N8-gk2-toan). Phạm vi theo đa số đề giữa kì II
+     tra ngày 10/12/2026 (Loigiaihay Đề số 1, 2, 6, 9, 10; bộ 10 đề của Thư viện Pháp luật; ma trận CV 7991 của hoatieu.vn): Chương VI, Bài 25–26
+     và Chương IX, không đề nào có Bài 27–29 (mặc định PO: Bài 21–29). Ma trận 10 – 8 – 7 trên 11 chủ đề theo tên bài; mỗi chủ đề 10 câu chấm
+     tự động; câu tự luận ở ô Vận dụng của Bài 24, Bài 26. */
+  { id: "toan8-gk2-de1", title: "Toán 8 · Giữa kì II · Đề 1", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
+  { id: "toan8-gk2-de2", title: "Toán 8 · Giữa kì II · Đề 2", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
+  { id: "toan8-gk2-ngau-nhien", title: "Toán 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js",
+    pool: { from: ["toan8-gk2-de1", "toan8-gk2-de2"], matrix: {
+      "Phân thức đại số": [1, 1, 0], "Tính chất cơ bản của phân thức đại số": [1, 1, 0], "Phép cộng và phép trừ phân thức đại số": [1, 1, 1],
+      "Phép nhân và phép chia phân thức đại số": [1, 0, 1], "Phương trình bậc nhất một ẩn": [1, 1, 1],
+      "Giải bài toán bằng cách lập phương trình": [0, 1, 1], "Hai tam giác đồng dạng": [1, 1, 0],
+      "Ba trường hợp đồng dạng của hai tam giác": [1, 1, 1], "Định lí Pythagore và ứng dụng": [1, 0, 1],
+      "Các trường hợp đồng dạng của hai tam giác vuông": [1, 1, 0], "Hình đồng dạng": [1, 0, 1] } } },
   { id: "toan8-ck1-ngau-nhien", title: "Toán 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js",
     pool: { from: ["toan8-ck1-de1", "toan8-ck1-de2"], matrix: {
       "Đơn thức": [1, 0, 0], "Đa thức": [0, 1, 0], "Phép cộng và phép trừ đa thức": [1, 0, 0], "Phép nhân đa thức": [1, 0, 1],
@@ -3087,7 +3100,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình chữ nhật", 4, "ck1"], ["Hình thoi và hình vuông", 4, "ck1"], ["Định lí Thalès trong tam giác", 8, "ck1"],
     ["Đường trung bình của tam giác", 4, "ck1"], ["Tính chất đường phân giác của tam giác", 4, "ck1"],
     ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu diễn dữ liệu bằng bảng, biểu đồ", 4, "ck1"],
-    ["Phân tích số liệu thống kê dựa vào biểu đồ", 4, "ck1"]
+    ["Phân tích số liệu thống kê dựa vào biểu đồ", 4, "ck1"], ["Phân thức đại số", 10, "gk2"],
+    ["Tính chất cơ bản của phân thức đại số", 10, "gk2"], ["Phép cộng và phép trừ phân thức đại số", 10, "gk2"],
+    ["Phép nhân và phép chia phân thức đại số", 10, "gk2"], ["Phương trình bậc nhất một ẩn", 10, "gk2"],
+    ["Giải bài toán bằng cách lập phương trình", 10, "gk2"], ["Hai tam giác đồng dạng", 10, "gk2"],
+    ["Ba trường hợp đồng dạng của hai tam giác", 10, "gk2"], ["Định lí Pythagore và ứng dụng", 10, "gk2"],
+    ["Các trường hợp đồng dạng của hai tam giác vuông", 10, "gk2"], ["Hình đồng dạng", 10, "gk2"]
   ],
   "8-van.js": [
     ["Câu chuyện của lịch sử", 9, "ck1"], ["Vẻ đẹp cổ điển", 9, "ck1"], ["Lời sông núi", 9, "ck1"],
