@@ -447,7 +447,10 @@ if (process.env.DO_LO) console.log("Đáp án có ở câu cùng hiện (xem tay
 // đã xem tay; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia; Phiên N8-ck1-ta): but, therefore là
 // lựa chọn sai của câu chọn liên từ cùng chủ đề; but ở câu đã sửa (lời giải) của câu tìm lỗi Unit 3 là quy tắc hai ý tương phản, câu khác
 // bối cảnh với câu chọn liên từ.
-const DA_XEM = ["de2#11 → de1#11: but", "de2#12 → de1#11: but", "ngau-nhien#23 → de2#11: therefore"];
+const DA_XEM = ["de2#11 → de1#11: but", "de2#12 → de1#11: but", "ngau-nhien#23 → de2#11: therefore",
+  // cùng ba dòng đó theo cách tests/soat-nhap.js gọi tên câu từ khi data/banks/8-ta.js có thêm kho giữa kì II (Phiên N8-gk2-ta; như
+  // tests/ta7-ck1.js): công cụ ghi đủ mã đề trong tên câu (công cụ đọc mảng này như chữ, nên ghi đủ từng dòng)
+  "ta8-ck1-de2#11 → ta8-ck1-de1#11: but", "ta8-ck1-de2#12 → ta8-ck1-de1#11: but", "ta8-ck1-ngau-nhien#23 → ta8-ck1-de2#11: therefore"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
