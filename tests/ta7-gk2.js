@@ -337,12 +337,12 @@ const CHECKS = [
     const m = /^(\w+) (can) (\w+) (.+)\.$/.exec(HOI.exec(q.q)[1]), want = `Can ${m[1]} ${m[3]} ${m[4]}?`;
     assert.deepEqual(q.o.filter(cauHoiDung), [want]); return want;
   } },
-  { has: "but there wasn't much food to try", right: (q) => { const d = q.o.filter((o) => /disappoint/.test(o)); assert.equal(d.length, 1); return d[0]; } },
+  { has: "but there was no wind, so the kites couldn't fly", right: (q) => { const d = q.o.filter((o) => /disappoint/.test(o)); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: "Which question is correct?", right: (q) => { const d = q.o.filter(cauHoiDung); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: DUNG, tf4: "Are they watching the lion dance now?", right: (q) => q.o.map(cauHoiDung) },
   { has: "On Thanksgiving Day", right: (q) => { assert.ok(q.o.includes(MON_LE.Thanksgiving)); return MON_LE.Thanksgiving; } },
   { ng: 1, has: "", order: "Did", right: (q) => { assert.ok(cauHoiDung(q.o.join(" ")), "Did + chủ ngữ + động từ nguyên mẫu"); return null; } },
-  { has: "How was the music show at the festival?", right: (q) => { const d = q.o.filter((o) => /disappoint/.test(o)); assert.equal(d.length, 1); return d[0]; } },
+  { has: "How was the dragon dance at the festival?", right: (q) => { const d = q.o.filter((o) => /disappoint/.test(o)); assert.equal(d.length, 1); return d[0]; } },
   { ng: 1, has: "Does your English teacher ___ (celebrate)", right: (q) => { const m = /\((\w+)\)/.exec(q.q); assert.ok(/\. – Does [^?]* ___ \(\w+\)/.test(q.q) && DT[m[1]], "sau Does là động từ nguyên mẫu"); return m[1]; } },
   { has: "How was the Tet flower market yesterday?", right: (q) => { const d = q.o.filter((o) => /disappoint/.test(o)); assert.equal(d.length, 1); return d[0]; } }
 ];
