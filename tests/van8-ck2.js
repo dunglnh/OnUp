@@ -141,7 +141,7 @@ const bietLap = (s) => {
 const coBL = (s, k) => bietLap(s).some(([x]) => x === k);
 const TEN_BL = { TT: "tình thái", CT: "cảm thán", GD: "gọi – đáp", CX: "chêm xen" };
 // chức năng của từng loại (lựa chọn mở đầu bằng cách nói ấy), độ tin cậy của từ ngữ tình thái, cảm xúc của từ ngữ cảm thán
-const CHUC_NANG = { CX: /^(Giới thiệu thêm|Cho biết thêm|Bổ sung)/, CT: /^Bộc lộ/, TT: /chắc chắn|phân vân/, GD: /(^|\s)gọi(\s|$)/ };
+const CHUC_NANG = { CX: /^(Giới thiệu thêm|Cho biết thêm|Bổ sung)/, CT: /^Bộc lộ/, TT: /chắc chắn|phân vân/, GD: /(^|\s)gọi(\s|$)/i };
 const DO_TIN = { "chắc chắn": /hoàn toàn tin/, "có lẽ": /phỏng đoán|chưa chắc/, "dường như": /chưa chắc/, "có vẻ như": /phỏng đoán/ };
 const CAM_XUC = { "than ôi": /xót xa|tiếc thương/ };
 // kiểu câu theo mục đích nói (Bài 9, tr. 93): dấu kết thúc câu và từ ngữ đặc thù
@@ -149,7 +149,7 @@ const TU_CAM = /(^|\s)(ôi|chao|chà|trời ơi|than ôi|biết bao|quá|thật|
 const TU_KHIEN = /((^|\s)(hãy|đừng|chớ)\s)|(\s(đi|thôi|nào|nhé)[.!]$)/i;
 const kieuCau = (s) => { const t = boDauCau(s).trim(); if (/\?$/.test(t)) return "hỏi"; if (/!$/.test(t) && TU_CAM.test(t)) return "cảm"; if (TU_KHIEN.test(t)) return "khiến"; return "kể"; };
 // mục đích thật của câu trong tình huống (mượn hình thức của kiểu câu khác): hình thức → lựa chọn đúng mở đầu bằng cách nói ấy
-const MUC_DICH = { "Cậu đóng giúp tớ cái cửa sổ được không?": ["hỏi", /^Nhờ/], "Bao giờ mới đến kì nghỉ hè nhỉ?": ["hỏi", /^Bộc lộ/],
+const MUC_DICH = { "Cậu đóng giúp tớ cái cửa sổ được không?": ["hỏi", /^Nhờ/], "Bao giờ mới đến kì nghỉ hè nhỉ?": ["hỏi", /^Bày tỏ/],
   "Con định ngồi đến bao giờ nữa?": ["hỏi", /^Nhắc/], "Ngoài trời đang mưa to lắm đấy.": ["kể", /^Đừng/] };
 // câu phủ định (Bài 9, tr. 101): có từ ngữ phủ định; câu phủ định bác bỏ: phản bác một ý kiến (ghi ở BAC_BO, đọc tay theo tình huống)
 const TU_PD = ["không phải", "chẳng phải", "đâu phải", "đâu có", "không", "chẳng", "chả", "chưa"];
@@ -166,10 +166,10 @@ const kieuLuaChon = (q, s) => motCai(q.o.filter((o) => o.startsWith("Câu " + ki
 const CHECKS = [
   // truyện
   { id: S.de1, has: "Đọc lại truyện «Chiếc cúp giấy»", right: (q) => yTf(q, [
-    [/^Lời xin lỗi và lời hứa/, noiDung], [/^Truyện có hai mạch sự việc/, () => daTuyen(q.p)],
-    [/^Chi tiết cuối truyện/, () => /Mỗi lần thua một ván/.test(doanVan(q.p).slice(-1)[0])], [/^Người kể chuyện là Bin, xưng «tôi»/, () => / tôi /.test(" " + chuThuong(PSG[q.p].text) + " ")]]) },
+    [/^Lời xin lỗi và lời hứa/, noiDung], [/^Truyện có hai mạch chuyện/, () => daTuyen(q.p)],
+    [/^Chi tiết cuối truyện/, () => /Mỗi lần thua một ván/.test(doanVan(q.p).slice(-1)[0])], [/^Người kể chuyện là Bin/, () => / tôi /.test(" " + chuThuong(PSG[q.p].text) + " ")]]) },
   { id: S.de2, has: "Nhận xét nào đúng về cách sắp xếp các sự việc trong truyện «Hai món quà»", right: (q) => { assert.ok(daTuyen(q.p));
-    return motCai(q.o.filter((o) => /xen kẽ/.test(o) && /gặp nhau/.test(o)), "hai mạch kể xen kẽ rồi gặp nhau"); } },
+    return motCai(q.o.filter((o) => /thay phiên/.test(o) && /khai mạc/.test(o)), "hai mạch kể thay phiên rồi gặp nhau ở buổi khai mạc"); } },
   { id: S.de2, has: "Đọc lại truyện «Hai món quà»", right: (q) => yTf(q, [
     [/^Cả hai món quà đều được làm vội/, () => !/lần thứ năm/.test(PSG[q.p].text)], [/^Lời ông bảo đường xa/, noiDung],
     [/^Hai ông cháu đều dồn tâm sức/, () => /lần thứ năm/.test(PSG[q.p].text) && /hết lần này đến lần khác/.test(PSG[q.p].text)], [/^Câu nói của ông ở cuối truyện/, noiDung]]) },
@@ -177,10 +177,10 @@ const CHECKS = [
     [/^Người kể chuyện là cô Thu/, () => !/ tôi /.test(" " + chuThuong(PSG[q.p].text) + " ")], [/^Bài văn viết lại được nộp cho cô/, () => !/không phải để lấy điểm/.test(PSG[q.p].text)],
     [/^Lời phê của cô giúp người kể/, noiDung], [/^Truyện gợi một điều về cách viết/, noiDung]]) },
   // văn bản nghị luận văn học
-  { id: S.de1, has: "Xét cách lập luận của văn bản «Con cò trong ca dao»", right: (q) => yTf(q, [
+  { id: S.de1, has: "Đọc lại văn bản «Con cò trong ca dao»", right: (q) => yTf(q, [
     [/^Các luận điểm đi từ nét quen thuộc nhất/, noiDung], [/^Đoạn \(4\) bổ sung một nét mới/, () => doanSo(q.p, 4).startsWith("Thế nhưng")],
     [/^Người viết chỉ nêu cảm nghĩ, không dẫn câu ca dao nào/, () => !/“[^”]+”/.test(PSG[q.p].text)], [/^Đoạn \(5\) nêu một luận đề mới/, () => !doanSo(q.p, 5).startsWith("Như vậy")]]) },
-  { id: S.de2, has: "Xét cách lập luận của văn bản bàn về «Sự tích dưa hấu»", right: (q) => yTf(q, [
+  { id: S.de2, has: "Mỗi nhận xét sau về bài viết bàn về «Sự tích dưa hấu»", right: (q) => yTf(q, [
     [/^Luận đề được nêu ngay ở đoạn mở đầu/, () => /ngợi ca/.test(doanSo(q.p, 1))], [/^Chi tiết khắc tên lên quả dưa/, () => /khắc tên/.test(doanSo(q.p, 4)) && /thành quả lao động/.test(doanSo(q.p, 4))],
     [/^Người viết chỉ tóm tắt truyện/, () => !/đáng quý nhất|đặc sắc/.test(PSG[q.p].text)], [/^Theo người viết, kết thúc có hậu/, () => /chăm chỉ, kiên trì/.test(doanSo(q.p, 5))]]) },
   { id: S.pool, has: "Xét cách triển khai văn bản «Chàng Bờm khờ hay khôn?»", right: (q) => yTf(q, [
@@ -195,9 +195,9 @@ const CHECKS = [
     [/^Phủ rơm rạ hoặc ni lông/, () => /rơm rạ/.test(d5)], [/^Để trâu bò ở ngoài đồi qua đêm/, () => !/chuồng kín gió/.test(d5)],
     [/^Chờ đến trưa mới ra vườn/, () => !/thiệt hại/.test(PSG[q.p].text)], [/^Tưới nước rửa lớp băng trên lá vào sáng sớm/, () => /tưới nước rửa sạch lớp băng/.test(d5)]]); } },
   { id: S.de2, has: "Một nhóm bạn đang đi học về thì gặp mưa đá", right: (q) => { const d5 = doanSo(q.p, 5); return yTf(q, [
-    [/^Đứng nép dưới gốc cây to/, () => !/không trú dưới gốc cây to/.test(d5)], [/^Chạy nhanh vào trú trong một ngôi nhà kiên cố/, () => /trú trong nhà kiên cố/.test(d5)],
-    [/^Trú dưới cột điện/, () => !/cột điện/.test(d5)], [/^Khi đã vào trong nhà, đứng tránh xa/, () => /tránh xa cửa kính/.test(d5)]]); } },
-  { id: S.de2, has: "câu chữ nào dưới đây là ý kiến đánh giá chủ quan", right: (q) => { q.o.forEach((o) => trichHet(o).forEach((c) => assert.ok(coCum(PSG[q.p].text, c), "trích đúng văn bản: " + c)));
+    [/^Đứng nép dưới gốc cây to/, () => !/không nấp dưới gốc cây to/.test(d5)], [/^Chạy nhanh vào một ngôi nhà vững chắc/, () => /ngôi nhà vững chắc để trú/.test(d5)],
+    [/^Trú dưới cột điện/, () => !/cột điện/.test(d5)], [/^Khi đã vào trong nhà, đứng tránh xa/, () => /đứng xa các ô cửa kính/.test(d5)]]); } },
+  { id: S.de2, has: "câu chữ nào dưới đây thể hiện cách nhìn riêng", right: (q) => { q.o.forEach((o) => trichHet(o).forEach((c) => assert.ok(coCum(PSG[q.p].text, c), "trích đúng văn bản: " + c)));
     return motCai(q.o.filter((o) => / nên /.test(" " + chuThuong(o) + " ")), "lời khuyên, đánh giá của người viết"); } },
   { id: S.pool, has: "Trời nồm, bạn Minh định làm những việc sau", right: (q) => { const d4 = doanSo(q.p, 4); return yTf(q, [
     [/^Mở toang cửa/, () => !/đóng kín cửa/.test(d4)], [/^Lau sàn nhà bằng khăn khô/, () => /lau sàn bằng khăn khô/.test(d4)],
@@ -272,8 +272,8 @@ const CHI_TIET = [["Bin đã dùng thứ gì", "vỏ hộp bánh"], ["người v
   ["thuở nhỏ ta thường đến với truyện cổ tích", "tò mò"], ["sương muối thường hình thành", "lặng gió"], ["ở nhà máy nước", "khử trùng"],
   ["Ông nội đã làm món quà gì", "cây sáo"], ["gió trên đồi cát đã làm gì", "rát mặt"], ["truyện còn ngợi ca điều gì", "ý chí tự lập"],
   ["cóc đã rủ những con vật nào", "cua, ong, cáo, gấu, cọp"], ["mưa đá thường xảy ra", "giao mùa"], ["bộ phim ra mắt khán giả vào dịp nào", "Ngày Đại dương thế giới"],
-  ["Cô Thu đã phê", "chưa thấy mẹ em"], ["mồ hôi của bố rơi xuống ruộng", "hạt muối"], ["một con chuột đã đề nghị", "đeo nhạc"],
-  ["những người cho rằng Bờm khờ", "nắm xôi"], ["dấu hiệu nào cho biết trời đang nồm", "sàn nhà ướt"], ["Giờ Trái Đất là sự kiện gì", "không cần thiết"]];
+  ["Cô Thu đã phê", "chưa thấy"], ["mồ hôi của bố rơi xuống ruộng", "hạt muối"], ["một con chuột đã đề nghị", "đeo nhạc"],
+  ["những người cho rằng Bờm khờ", "nắm xôi"], ["dấu hiệu nào cho biết trời đang nồm", "sàn nhà ướt"], ["Giờ Trái Đất là sự kiện gì", "chưa cần đến"]];
 CHI_TIET.forEach(([has, c]) => { const q = cau(has); assert.ok(q.lv === 1 && coCum(q.o[0], c) && coCum(PSG[q.p].text, c), `«${c}» có ở đáp án và đoạn đọc: ${has}`); assert.ok(q.o.slice(1).every((o) => !coCum(o, c)), "lựa chọn sai không có " + c); daTinh.add(q); });
 // chữ trích trong «» của câu có đoạn đọc (đề bài, lời giải, ý của câu đúng/sai, lựa chọn) có trong đoạn đọc (hay tên đoạn đọc)
 {
