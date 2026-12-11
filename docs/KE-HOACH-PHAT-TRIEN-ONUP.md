@@ -499,7 +499,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 
 **Ghi tài liệu (Phiên D1, 26/11/2026; áp dụng cho mọi phiên, cả lời giao việc viết trước đó ghi “Sửa CLAUDE.md, mục …”):** phiên thêm, sửa tính năng ghi mô tả chi tiết vào mục 9 “Chi tiết cho người làm code” của [TINH-NANG.md](TINH-NANG.md) (mỗi tính năng một mục con cùng tên với mục ở CLAUDE.md), các bước kiểm thử của `tests/e2e.js`, `tests/supabase/cloud-e2e.js` vào mục 4 của `tests/README.md` (mỗi bước một mục con theo tên bước trong script); CLAUDE.md chỉ thêm quy tắc chung và dòng trỏ, giữ dưới 80 KB (`wc -c CLAUDE.md`).
 
-<details><summary>Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất (PD tìm ra khi kiểm thử thiết kế 11/12/2026; trước 31/12/2026, trước UX21)</summary>
+<details><summary>Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất (PD tìm ra khi kiểm thử thiết kế 11/12/2026; trước 31/12/2026)</summary>
 
 **Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất (X77–X79)**
 > Đọc CLAUDE.md (bảng chữ `TXT`; “Làm bài tập trung”, nhất là lượt dở và trang cả đề của đề tính điểm; “Chốt rời trang”; “Con biết mình đã ôn đến đâu”), mục 4 của docs/CAI-TIEN-UX-4X.md, đoạn “Đợt UAT 11/12/2026” (X77–X79), và mục 6 của file đó (kiểm thử UX18, UX19 ngày 11/12/2026). Làm:

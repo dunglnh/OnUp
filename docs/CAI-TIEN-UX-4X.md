@@ -23,7 +23,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X90, n
 | **UX18** · Đề thi thử làm ra giấy | X56 | An; Linh (Ngữ văn) | lớn | **PO chọn 26/11/2026**; thứ 5, trước 10/2/2027 (9u đã xong) |
 | **UX19** · Đường tới kì thi lớn | X57, X58 | An, Linh, Bố Tuấn, Mẹ Thu | vừa | **PO chọn 26/11/2026**; thứ 6, trước 20/2/2027; PD rà lại 27/11/2026: thẻ `#bigExam` chỉ để xem |
 | **UX21** · Làm đề bằng bàn phím | X60 | Linh | nhỏ | **PO chọn 26/11/2026**; thứ 7, trước 28/2/2027 nếu còn lượt, không thì sau khi mở dùng thử |
-| **UX18b** · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất | X77–X79 | An, Linh, Mẹ Hạnh | nhỏ | PD tìm ra khi kiểm thử thiết kế UX18, UX19 (11/12/2026); đề xuất làm trước UX21 |
+| **UX18b** · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất | X77–X79 | An, Linh, Mẹ Hạnh | nhỏ | PD tìm ra khi kiểm thử thiết kế UX18, UX19 (11/12/2026); đề xuất làm trước 31/12/2026 |
 | **UX26** · Bớt vẻ “app dựng sẵn” | X80–X82, X87 | mọi cấp | vừa | **chủ app yêu cầu 11/12/2026** (phiên riêng, PD vẽ khung); sau Phiên UI3 (màu Cổ vịt) |
 | **UX27** · Một tên cho mỗi thứ trong tài khoản gia đình | X83 | Mẹ Hạnh, chủ app | nhỏ | chủ app hỏi 11/12/2026; chờ chủ app chọn từ cho bố mẹ (“Bố mẹ” hay “Phụ huynh”) |
 | **UX28** · Báo câu sai có người nhận, có hồi âm | X84 | con, bố mẹ, chủ app | vừa | chủ app hỏi 11/12/2026; chờ chủ app chọn phạm vi |
@@ -965,7 +965,7 @@ Cách chạy ở mục 3 (đoạn “Đợt UAT 11/12/2026”). Ảnh chụp mà
 
 #### Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất (X77–X79)
 
-Ba chỗ còn lệch sau UX18, UX19 (kiểm thử thiết kế 11/12/2026, mục 6). Chỉ đổi chữ và cách đếm, không cần khung mới. PD đề xuất làm trước UX21.
+Ba chỗ còn lệch sau UX18, UX19 (kiểm thử thiết kế 11/12/2026, mục 6). Chỉ đổi chữ và cách đếm, không cần khung mới. PD đề xuất làm sớm, trước 31/12/2026.
 
 **X77. Thẻ làm tiếp của đề làm ra giấy đếm câu (Nhẹ; An, Linh).**
 - Tái hiện: An làm như thi “Toán 9 · Thi thử vào 10 · Đề 1” (15 câu tự luận, trang cả đề `#qzAll`), bỏ dở rồi mở Hôm nay. Thẻ bài chính ghi “Bạn đang làm dở: 0/15 câu, còn 120 phút.”
