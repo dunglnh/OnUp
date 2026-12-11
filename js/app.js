@@ -430,6 +430,29 @@
   function nextEvent(grade) {
     return Store.events(grade).find((e) => e.kind !== "moc" && e.kind !== "ioe" && (status(e) === "now" || status(e) === "future")) || null;
   }
+  /* Kì thi lớn (Phiên UX19, X57): kì "thi-khac" đầu tiên đang diễn ra hoặc sắp tới của khối con (thi vào 10, thi tốt nghiệp) mà mọi đề cố
+     định của kì cho con là đề thi thử (đề tính điểm, mockOnly; sau UX20 chỉ môn con học với kì đó: practiceFor, studySet). Trả
+     { e, pr, last, short, mock }: pr: progressOf chỉ đếm đề ("Đề thi thử đã làm 2/16"); last: kết quả chấm tự động gần nhất của các đề
+     đó (graded: không tính điểm tự chấm, như thẻ "Lần trước"; không tính lượt dừng giữa chừng), null khi chưa có (Toán 9 thi vào 10 toàn
+     câu tự luận nên không có); short, mock: tên ngắn theo mã kì của đề (kiOf): "Thi vào 10", "Thi thử vào 10"; "Thi tốt nghiệp", "Thi
+     thử tốt nghiệp"; kì khác: tên kì. Không có thì null. Dùng ở Hôm nay (#bigExam, bigExamCard), thẻ của con (kidCard) và tin nhắn tuần
+     (reportMsg). results: mọi kết quả của con (Store.resultsFor, chưa lọc graded). */
+  const BIG_KI = { vao10: ["Thi vào 10", "Thi thử vào 10"], tn: ["Thi tốt nghiệp", "Thi thử tốt nghiệp"] };
+  function bigExam(s, results) {
+    for (const e of Store.events(s.grade)) {
+      if (e.kind !== "thi-khac" || (status(e) !== "now" && status(e) !== "future")) continue;
+      const bks = practiceFor(e, s.grade, s).bks.filter((b) => !b.pool);
+      if (!mockOnly({ mods: [], bks })) continue;
+      const ids = new Set(bks.map((b) => b.id)), at = (r) => new Date(r.at).getTime();
+      const last = graded(results).filter((r) => r.source === "bank" && ids.has(r.refId) && !isPart(r)).sort((a, b) => at(b) - at(a))[0] || null;
+      const [short, mock] = BIG_KI[bks.map((b) => kiOf(b.id)).find((k) => BIG_KI[k])] || [e.title, e.title];
+      return { e, pr: progressOf(e, s, results, true), last, short, mock };
+    }
+    return null;
+  }
+  // điểm của lần làm gần nhất: "6,5/10"; đề có tự luận ghi phần app chấm trên thang của phần đó, như ptsTxt: "2,5/3 điểm phần app chấm"
+  const bigPts = (r) => (autoRes(r) ? `${nf(r.r)}/${nf(autoRes(r))} điểm phần app chấm` : `${nf(r.r)}/${nf(r.t)}`);
+  const whenTxt = (e) => (status(e) === "now" ? "đang diễn ra" : "còn " + daysTo(e) + " ngày");
   function bySubject(list) {
     const m = {};
     list.forEach((x) => { const k = x.subject || "Khác", o = (m[k] = m[k] || { name: k, n: 0, r: 0, t: 0 }), [r, t] = rtOf(x); o.n++; o.r += r; o.t += t; });
@@ -1484,6 +1507,22 @@
      viền. Khối chưa có đề thì thẻ đầu là trang rỗng (noBanksBox). */
   const P_BOOK = '<path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>', P_CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
   const P_PLAY = '<path d="M7 5v14l11-7z"/>'; // "Làm tiếp" lượt dở (Phiên UX16): thẻ #qResume, nút #todayResume
+  const P_TARGET = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'; // icon/target: kì thi lớn (UX19)
+  /* Thẻ kì thi lớn (Phiên UX19, X57; khung Y1): section.panel.big-ex#bigExam ngay sau thẻ bài chính, chỉ để xem (không có nút, link: thẻ bài
+     chính đã có một nút chính, một phụ, một thứ ba; đề thi thử ở tab Bài ôn, bên "Làm đề như thi"). Dòng đầu biểu tượng icon/target và
+     "Thi tuyển sinh vào lớp 10 · còn 175 ngày" (đậm); dòng nhỏ "1/6/2027 (dự kiến) · Toán, Ngữ văn, Tiếng Anh" (ngày đầu kì; môn: môn thi
+     của kì mà con học, studySet; thi tốt nghiệp khi con chưa chọn môn thi: "Toán, Ngữ văn và 2 môn tự chọn"; quá 4 môn: "A, B, C và N môn
+     khác"); "Đề thi thử đã làm 0/16" (bigExam.pr), có điểm thì " · gần nhất 6,5/10" (bigPts); thanh .bar 8px. big: bigExam(s, …). */
+  function bigExamCard(s, big) {
+    const { e, pr, last } = big, st = studySet(s, e), subs = (e.subjects || []).filter((x) => !st || st.has(x));
+    const subTxt = isTnEv(e) && !tnSubj(s).length ? `${TN_MUST.join(", ")} và ${TN_MAX} môn tự chọn`
+      : subs.length > 4 ? `${subs.slice(0, 3).join(", ")} và ${subs.length - 3} môn khác` : subs.join(", ");
+    return `<section class="panel big-ex" id="bigExam" aria-labelledby="bigExamH">
+      <div class="big-ex-head">${ICO(P_TARGET)}<b id="bigExamH">${nb(esc(e.title) + " · " + whenTxt(e))}</b></div>
+      <span class="small muted">${nb(esc(dmy(e.start) + (e.tentative ? " (dự kiến)" : "") + (subTxt ? " · " + subTxt : "")))}</span>
+      <span class="small" id="bigExamProg">${nb(`Đề thi thử đã làm ${pr.done}/${pr.total}` + (last ? " · gần nhất " + esc(bigPts(last)) : ""))}</span>
+      ${progBar(pr.done, pr.total, `Đã làm ${pr.done} trên ${pr.total} đề thi thử`)}</section>`;
+  }
   function goModes(pk, done) {
     const m = pk.main, tp = pk.topic;
     if (m.kind === "mod" || m.kind === "mock") return `<a class="btn ${done ? "ghost" : "main lg"}" id="todayGo" href="${esc(m.href)}">${m.kind === "mock" ? "Mở đề thi thử" : "Vào ôn"}</a>`;
@@ -1513,11 +1552,14 @@
       : `<section class="hero today" id="today"><span class="label">Hôm nay ôn gì?</span>
         <h1>${nb(esc(main.title))}</h1><p>${esc(main.why)}</p>
         ${goModes(pk, false)}</section>`;
+    // kì thi lớn (Phiên UX19, X57): không có thẻ khi kì đó là kì của bài chính (lượt dở của một đề: kì của đề đó, resumePick)
+    const big = main ? bigExam(s, all) : null, mainEv = main && main.kind === "resume" ? main.ev : pk.ev;
     view.innerHTML = `<div class="stack">
       <div><h2>Chào ${esc(s.name)}! ${avIn(s.avatar)}</h2><span class="muted">${WDL[t.getDay()]} ${dm(isoDay(t))} · ${esc(gradeTxt(s))}</span></div>
       ${unsentBar(s.id)}
       ${s.locked ? `<div class="notice">Hồ sơ này đang khóa vì tài khoản có nhiều hồ sơ con hơn gói hiện tại cho phép. Vẫn xem được kết quả cũ, bài làm mới chưa được lưu.</div>` : ""}
       ${card}
+      ${big && !(mainEv && mainEv.id === big.e.id) ? bigExamCard(s, big) : ""}
       ${streakPanel(results)}
       ${badgePanel(s, all)}
     </div>`;
@@ -1621,17 +1663,27 @@
       if (st.n && miss.length) later.push({ k: "later", t: `Tuần này chưa ôn ${miss.join(", ")} cho kì thi sắp tới.` });
       if (st.n && items.length && status(nx) === "future" && daysTo(nx) <= 14 && !week.some((r) => r.mode === "exam")) later.push({ k: "later", t: "Sắp thi: làm ít nhất một đề ở chế độ “Làm như thi” (có tính giờ) để quen với thời gian làm bài." });
     }
+    /* môn đúng dưới 70%. Môn mà mọi bài trong 7 ngày là đề tính điểm chấm cả đề (scoredRes, không phải đề có tự luận: autoRes) ghi theo
+       điểm (X58, Phiên UX19): "Vật lí thi thử 6,5/10 điểm: xem lại các câu sai rồi làm một đề thi thử khác." (nhiều lần: "Vật lí thi thử 2 lần,
+       trung bình 6,5/10 điểm"); môn khác như trước: "Toán mới đúng 60%: xem lại lời giải các câu sai rồi làm lại đề đó.". Có cả hai loại thì
+       hai câu trong một gợi ý, câu có môn thấp nhất trước. */
     const weak = bySubject(week).filter((x) => x.t >= 5 && pct(x.r, x.t) < 70);
-    if (weak.length) tips.push({ k: "weak", t: `${weak.map((x) => x.name + " mới đúng " + pct(x.r, x.t) + "%").join(", ")}: xem lại lời giải các câu sai rồi làm lại đề đó.` });
+    const mockSub = (x) => week.every((r) => (r.subject || "Khác") !== x.name || (scoredRes(r) && !autoRes(r)));
+    const ten = (x) => nf(Math.round((x.r / x.t) * 1000) / 100), low = (list) => Math.min(...list.map((x) => x.r / x.t));
+    const wm = weak.filter(mockSub), wp = weak.filter((x) => !mockSub(x));
+    const ws = [wm.length ? { lo: low(wm), t: `${wm.map((x) => `${x.name} thi thử ${x.n > 1 ? x.n + " lần, trung bình " : ""}${ten(x)}/10 điểm`).join(", ")}: xem lại các câu sai rồi làm một đề thi thử khác.` } : null,
+      wp.length ? { lo: low(wp), t: `${wp.map((x) => x.name + " mới đúng " + pct(x.r, x.t) + "%").join(", ")}: xem lại lời giải các câu sai rồi làm lại đề đó.` } : null].filter(Boolean);
+    if (ws.length) tips.push({ k: "weak", t: ws.sort((a, b) => a.lo - b.lo).map((x) => x.t).join(" ") });
     const tp = wrongTopics(week).slice(0, 3).map(([t]) => t);
     if (tp.length) tips.push({ k: "topics", t: `Ôn lại chủ đề hay sai: ${tp.join("; ")}.` }); // "; " như tin nhắn (reportMsg): tên chủ đề có thể có dấu phẩy (X37)
     return tips.concat(later).slice(0, 5);
   }
   /* Tin nhắn gửi báo cáo tuần (Phiên UX8, X14): chữ thuần để bố mẹ gửi ông bà, cô giáo hay người kia trong nhà qua Zalo, khoảng
      600 chữ cái trở xuống (MSG_MAX). Từng dòng: tên con và khoảng ngày (span, như đầu trang); số bài, số ngày ôn, số phút; điểm trung bình so với tuần trước;
-     tối đa 3 chủ đề hay sai (ngăn bằng dấu chấm phẩy); kì thi gần nhất (ngày, còn N ngày); 1–2 gợi ý của weekTips, bỏ gợi ý về kì thi và về chủ đề hay sai (trùng
+     tối đa 3 chủ đề hay sai (ngăn bằng dấu chấm phẩy); kì thi gần nhất (ngày, còn N ngày); đề thi thử của kì thi lớn khi đã làm ít nhất một
+     đề (bigExam, Phiên UX19); 1–2 gợi ý của weekTips, bỏ gợi ý về kì thi và về chủ đề hay sai (trùng
      hai dòng trên), gợi ý thứ hai chỉ thêm khi tin nhắn chưa quá MSG_MAX (gợi ý có ms, như "Chủ đề chưa ôn của <kì>: …": câu dài nhất còn vừa,
-     Phiên UX23b); dòng cuối "Gửi từ OnUp.". Không có tên đăng nhập, tên gia
+     Phiên UX23b; gợi ý đầu luôn có, không câu nào vừa thì câu ngắn nhất, Phiên UX19); dòng cuối "Gửi từ OnUp.". Không có tên đăng nhập, tên gia
      đình hay đường dẫn nào. */
   const MSG_MAX = 600;
   /* past: tuần đã chọn ở thanh chọn tuần không phải 7 ngày gần nhất (X43): span, week, st, pv của tuần đó; kì thi, gợi ý vẫn theo hôm nay. */
@@ -1646,8 +1698,12 @@
       const when = nx.end && nx.end !== nx.start ? dm(nx.start) + " – " + dmy(nx.end) : dmy(nx.start);
       out.push(status(nx) === "now" ? `• Đang diễn ra: ${nx.title}, ${when}.` : `• Sắp tới: ${nx.title}, ${when} (${nx.tentative ? "dự kiến, " : ""}còn ${daysTo(nx)} ngày).`);
     }
+    // kì thi lớn (Phiên UX19, X57): đã làm ít nhất một đề thi thử thì "• Thi thử vào 10: 2/16 đề, gần nhất 6,5/10." (theo hôm nay, như dòng trên)
+    const big = bigExam(s, Store.resultsFor(s.id));
+    if (big && big.pr.done) out.push(`• ${big.mock}: ${big.pr.done}/${big.pr.total} đề${big.last ? ", gần nhất " + bigPts(big.last) : ""}.`);
     tips.filter((x) => x.k !== "exam" && x.k !== "topics").slice(0, 2).forEach((x, i) => {
-      const lines = (x.ms || [x.m || x.t]).map((t) => "• Gợi ý: " + t), line = i ? lines.find((l) => out.concat(l, end).join("\n").length <= MSG_MAX) : lines[0];
+      const lines = (x.ms || [x.m || x.t]).map((t) => "• Gợi ý: " + t);
+      const line = lines.find((l) => out.concat(l, end).join("\n").length <= MSG_MAX) || (i ? null : lines[lines.length - 1]);
       if (line) out.push(line);
     });
     return out.concat(end).join("\n");
@@ -1764,19 +1820,23 @@
      ba ô (số bài hôm nay, chưa làm thì "0 bài" như ô của con khác, không đặt chữ vào chỗ của số: Phiên UX12, X44; điểm hôm nay, chưa
      làm hôm nay thì điểm trung bình tuần; chuỗi ngày ôn) và dòng kì thi gần nhất của khối con
      ("còn N ngày") kèm môn chưa ôn trong 7 ngày (môn của bài ôn gắn với kì đó, như weekTips; theo ô "Môn thi" của kì, examSubjects,
-     Phiên UX15). Bấm cả thẻ thì mở báo cáo (#/child/<mã>). */
+     Phiên UX15); khối có kì thi lớn (bigExam, Phiên UX19) thì thêm dòng .kid-ev.big của kì đó. Bấm cả thẻ thì mở báo cáo (#/child/<mã>). */
   const CAL_ICO = ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>');
   function kidCard(c) {
-    const res = graded(Store.resultsFor(c.id)), t0 = today0();
+    const mine = Store.resultsFor(c.id), res = graded(mine), t0 = today0();
     const todayL = res.filter((r) => new Date(r.at) >= t0), week = within(res, 7), [rT, tT] = sumRT(todayL), [rW, tW] = sumRT(week);
     const nx = nextEvent(c.grade);
     let ev = "";
     if (nx) {
       const miss = examSubjects(nx, c.grade, examItems(nx, c.grade, null, c)).filter((x) => !week.some((r) => r.subject === x)); // môn theo ô "Môn thi" (Phiên UX15), chỉ môn của con (UX20)
-      const when = status(nx) === "now" ? "đang diễn ra" : "còn " + daysTo(nx) + " ngày";
       const missTxt = miss.length > 3 ? miss.slice(0, 3).join(", ") + ` và ${miss.length - 3} môn khác` : miss.join(", ");
-      ev = `<span class="kid-ev">${CAL_ICO}<span>${nb(esc(nx.title) + " " + when + (miss.length ? " · chưa ôn " + esc(missTxt) : ""))}</span></span>`;
+      ev = `<span class="kid-ev">${CAL_ICO}<span>${nb(esc(nx.title) + " " + whenTxt(nx) + (miss.length ? " · chưa ôn " + esc(missTxt) : ""))}</span></span>`;
     }
+    /* dòng thứ hai: kì thi lớn (Phiên UX19, X57; khung Y2): "Thi vào 10 còn 175 ngày · đề thi thử 2/16 · gần nhất 6,5/10"; kì thi lớn đã là
+       kì ở dòng trên thì không ghi lại số ngày ("Thi vào 10 · đề thi thử 2/16") */
+    const big = bigExam(c, mine);
+    if (big) ev += `<span class="kid-ev big">${ICO(P_TARGET)}<span>${nb(esc(big.short) + (nx && nx.id === big.e.id ? "" : " " + whenTxt(big.e))
+      + ` · đề thi thử ${big.pr.done}/${big.pr.total}` + (big.last ? " · gần nhất " + esc(bigPts(big.last)) : ""))}</span></span>`;
     return `<a class="panel kid" href="#/child/${esc(c.id)}" data-child="${esc(c.id)}" aria-label="Báo cáo của ${esc(c.name)}">
       <span class="row between"><span class="row" style="gap:10px">${avatar(c)}<span class="stack tight"><b>${esc(c.name)}</b><span class="small muted">${esc(gradeTxt(c))}${esc(lockTag(c))}</span></span></span><span class="chev" aria-hidden="true">›</span></span>
       <span class="stats">

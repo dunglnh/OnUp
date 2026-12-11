@@ -132,6 +132,13 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .btn.go b{font-size:1.05rem;font-weight:700;overflow-wrap:anywhere}
 .btn.go small{font-size:.875rem;font-weight:500;line-height:1.35}
 .hero.done .btn.go>svg{color:var(--acc)}
+/* kì thi lớn ở Hôm nay (Phiên UX19, X57; khung Y1): section.panel.big-ex#bigExam ngay sau thẻ bài chính, chỉ để xem. Các dòng cách nhau
+   8px; dòng đầu biểu tượng icon/target 24px màu muted, tên kì đậm 16px; hai dòng nhỏ 14px; thanh .bar 8px rộng hết thẻ */
+.big-ex{gap:8px}
+.big-ex-head{display:flex;gap:10px;align-items:center}
+.big-ex-head svg{flex:none;width:24px;height:24px;color:var(--muted)}
+.big-ex-head b{font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+.big-ex .small{line-height:1.5;overflow-wrap:anywhere}
 /* trang rỗng (emptyBox, X40): hình hải cẩu 96px, tên đậm 18px, một dòng nhạt, không quá một nút; căn giữa */
 .empty{align-items:center;text-align:center;padding:24px 16px}
 .empty img{width:96px;height:96px}
@@ -182,13 +189,15 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .bdg-got{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ready{color:var(--ink);font-weight:600} .ready.good{color:var(--ok)} /* "Đã làm 3/5 bài · đúng 82%" trên thẻ kì thi (progTxt, X38); làm hết thì màu ok */
 
-/* khu phụ huynh (Phiên UX2): thẻ của từng con ở mục "Các con" (kidCard, cả thẻ là link mở báo cáo), dòng kì thi gần nhất (.kid-ev);
+/* khu phụ huynh (Phiên UX2): thẻ của từng con ở mục "Các con" (kidCard, cả thẻ là link mở báo cáo), dòng kì thi gần nhất (.kid-ev; dòng
+   kì thi lớn .kid-ev.big cùng kiểu, biểu tượng icon/target, Phiên UX19);
    tab Lịch thi: hàng nút dưới thẻ kì thi (.ev-act: "Trường đã báo lịch? Sửa ngày") và hộp sửa ngày tại chỗ (#fixBox) */
 a.kid{color:inherit;text-decoration:none;gap:12px}
 .kid>.row{width:100%}
 .kid .chev{font-size:1.5rem;line-height:1;color:var(--muted)}
 .kid-ev{display:flex;gap:8px;align-items:flex-start;background:var(--sun-soft);border-radius:10px;padding:8px 12px;font-size:.875rem;font-weight:500;overflow-wrap:anywhere}
 .kid-ev svg{flex:none;width:18px;height:18px;margin-top:2px}
+.kid-ev.big svg{color:var(--muted)} /* icon/target màu muted như khung Y2 (Phiên UX19) */
 .ev-act{display:flex;flex-wrap:wrap;gap:0 16px;padding:0 12px 0 17px;margin-top:-2px}
 .fix{border-color:var(--acc);margin:2px 0 4px}
 /* thẻ "Bắt đầu trong 3 bước" ở đầu mục Các con (startCard, Phiên UX3): số bước trong vòng tròn, bước đang làm nền acc, bước xong dấu ✓ */
