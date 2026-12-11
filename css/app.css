@@ -1,10 +1,17 @@
-/* Cùng hệ màu với các bài ôn: nền dịu, chữ Noto Sans (chữ OnUp và điểm to bằng Lora), nút hành động chính màu hoa hướng dương. */
+/* Màu Cổ vịt (chủ app chọn 11/12/2026, PD): nền giấy ấm, xanh cổ vịt cho thương hiệu (--brand: chữ OnUp, thẻ bài chính, link, nút
+   thường, tab, nhãn) và trạng thái đang chọn (--acc: ô trả lời, ô số câu đã trả lời, nút chọn môn, hình đại diện, ngày; phần tô của hình;
+   cùng --pick của 4 bài ôn), nút hành động chính vàng nghệ (--sun). Xanh cổ vịt không lẫn với màu đúng (xanh lá), sai (cam); IOE xanh dương.
+   --brand, --acc cùng giá trị nhưng tách nghĩa: đổi màu thương hiệu sau này không đổi màu ô đang chọn. Giao diện sáng là mặc định; tối,
+   theo máy chọn ở trang Tài khoản (data-theme trên <html>, xem index.html, js/app.js Theme). */
 :root{
-  --bg:#f3f5f7; --surface:#ffffff; --line:#dde2e8; --ink:#172029; --muted:#5c6773;
-  --sun:#f5b700; --sun-soft:#fdf1c7; --sun-ink:#3a2a00;
+  --bg:#f4f1ea; --surface:#ffffff; --line:#e2dccf; --ink:#172120; --muted:#596461;
+  --sun:#f2a900; --sun-soft:#fcefc8; --sun-ink:#352400;
   --ok:#167a3a; --ok-soft:#e2f4e8; --bad:#b23a0b; --bad-soft:#fde9df;
-  --acc:#1f3c8f; --acc-soft:#e3eafb; --on-acc:#ffffff; --scrim:rgb(23 32 41 / .55);
-  --ioe:#0f5f63; --ioe-soft:#dcefee; --moc:#6b5b95; --moc-soft:#ece8f6;
+  --brand:#094c5b; --brand-soft:#dbeced; --on-brand:#ffffff;
+  --acc:#094c5b; --acc-soft:#dbeced; --on-acc:#ffffff; --scrim:rgb(23 33 32 / .55);
+  --ioe:#2a54a8; --ioe-soft:#e3eafa; --moc:#6b5b95; --moc-soft:#ece8f6;
+  /* hải cẩu của màn chờ (.sl): màu cố định như hình đại diện icons/avatars/hai-cau-xam.svg, sáng tối như nhau */
+  --seal:#8796a8; --seal-fin:#6d7b8e; --seal-belly:#c9d2dc; --seal-snout:#dfe5ec; --seal-eye:#1c232b; --seal-blush:#f28b95; --seal-hi:#ffffff;
   --display:"Lora",Georgia,serif; /* Chỉ hai chỗ: chữ OnUp (.brand) và điểm to ở màn kết quả (.score). Mọi chữ khác, kể cả tiêu đề,
      số liệu, ngày thi, bàn phím PIN, dùng --body. Lora chỉ lấy 700; số bằng Lora dùng chữ số tỉ lệ: tabular-nums của Lora rộng,
      dấu phẩy rộng gần nửa chữ số (“9 ,25”) */
@@ -14,17 +21,19 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#11151a; --surface:#1a2028; --line:#2c3540; --ink:#e8edf2; --muted:#9aa6b2;
-  --sun:#ffc933; --sun-soft:#3a3010; --sun-ink:#2b1f00;
+  --bg:#0f1516; --surface:#182021; --line:#2a3537; --ink:#e6edeb; --muted:#9aa8a6;
+  --sun:#ffbf33; --sun-soft:#3a2d0e; --sun-ink:#2b1d00;
   --ok:#4ade80; --ok-soft:#123323; --bad:#fb923c; --bad-soft:#3a1d10;
-  --acc:#9db7ff; --acc-soft:#1f2c4f; --on-acc:#11151a; --scrim:rgb(0 0 0 / .65);
-  --ioe:#7fd4d0; --ioe-soft:#173a38; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}}
+  --brand:#7ccbd6; --brand-soft:#14353a; --on-brand:#0f1516;
+  --acc:#7ccbd6; --acc-soft:#14353a; --on-acc:#0f1516; --scrim:rgb(0 0 0 / .65);
+  --ioe:#9fbaff; --ioe-soft:#1c2a4c; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11151a; --surface:#1a2028; --line:#2c3540; --ink:#e8edf2; --muted:#9aa6b2;
-  --sun:#ffc933; --sun-soft:#3a3010; --sun-ink:#2b1f00;
+  --bg:#0f1516; --surface:#182021; --line:#2a3537; --ink:#e6edeb; --muted:#9aa8a6;
+  --sun:#ffbf33; --sun-soft:#3a2d0e; --sun-ink:#2b1d00;
   --ok:#4ade80; --ok-soft:#123323; --bad:#fb923c; --bad-soft:#3a1d10;
-  --acc:#9db7ff; --acc-soft:#1f2c4f; --on-acc:#11151a; --scrim:rgb(0 0 0 / .65);
-  --ioe:#7fd4d0; --ioe-soft:#173a38; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}
+  --brand:#7ccbd6; --brand-soft:#14353a; --on-brand:#0f1516;
+  --acc:#7ccbd6; --acc-soft:#14353a; --on-acc:#0f1516; --scrim:rgb(0 0 0 / .65);
+  --ioe:#9fbaff; --ioe-soft:#1c2a4c; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
@@ -36,13 +45,13 @@ p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-a{color:var(--acc)}
+a{color:var(--brand)}
 [hidden]{display:none!important}
 
 /* thanh trên */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;position:sticky;top:0;background:var(--bg);z-index:10}
 /* Logo: chữ OnUp (Lora), dưới là dòng nhỏ màu nhạt (Noto Sans) ở mọi bề rộng màn hình */
-.brand{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1;color:var(--acc);display:flex;flex-direction:column;align-items:flex-start;gap:0;background:none;border:0;padding:0;text-decoration:none}
+.brand{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1;color:var(--brand);display:flex;flex-direction:column;align-items:flex-start;gap:0;background:none;border:0;padding:0;text-decoration:none}
 .brand-sub{font-family:var(--body);font-size:.8125rem;font-weight:600;color:var(--muted)}
 .who .btn{white-space:nowrap}
 @media (max-width:560px){
@@ -51,7 +60,7 @@ a{color:var(--acc)}
 .brand b{background:var(--sun);color:var(--sun-ink);border-radius:8px;padding:0 8px;font-size:.95rem}
 .who{display:flex;align-items:center;gap:8px;min-width:0}
 .who .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}
-.av{width:36px;height:36px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;font-size:1.25rem;flex:none}
+.av{width:36px;height:36px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-size:1.25rem;flex:none}
 .av.lg{width:64px;height:64px;font-size:2.2rem}
 /* hình đại diện vẽ riêng (img.art, icons/avatars/): to bằng emoji cùng cỡ chữ; trong vòng tròn và ô chọn hình thì đứng giữa */
 .art{width:1.4em;height:1.4em;vertical-align:-.3em}
@@ -69,14 +78,14 @@ a{color:var(--acc)}
 .label.as-is{text-transform:none;letter-spacing:0}
 .muted{color:var(--muted)} .small{font-size:.875rem}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.hero{background:var(--acc);color:var(--on-acc);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hero{background:var(--brand);color:var(--on-brand);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .hero .label{color:inherit;opacity:.85}
 .hero .btn.ghost{border-color:currentColor;color:inherit}
 .hero p{opacity:.95}
 .count{font-weight:700;font-size:2.6rem;line-height:1}
 
 /* nút: mọi .btn có viền 1px (trong suốt, .btn.ghost tô màu line) để nút chính và nút viền đứng cạnh nhau cao bằng nhau (Phiên UX12, X45) */
-.btn{border:1px solid transparent;border-radius:12px;padding:12px 18px;font-weight:700;background:var(--acc-soft);color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn{border:1px solid transparent;border-radius:12px;padding:12px 18px;font-weight:700;background:var(--brand-soft);color:var(--brand);text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .btn.main{background:var(--sun);color:var(--sun-ink)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .btn.danger{background:var(--bad-soft);color:var(--bad)}
@@ -86,7 +95,7 @@ a{color:var(--acc)}
 /* Nút chính và phím Vào của bàn phím PIN bị tắt (X32, Phiên UI2): nền line, chữ muted, không làm mờ. Làm mờ nền sun trên thẻ tối
    thành khối màu ô liu, trông như một nút khác màu vẫn bấm được. Nút khác (.btn thường, ghost, danger, phím số, Hiện số) vẫn mờ .45. */
 .btn.main:disabled,.pad .ok:disabled{background:var(--line);color:var(--muted);opacity:1}
-.linkbtn{border:0;background:none;color:var(--acc);font-weight:700;padding:4px 0;text-align:left;align-self:flex-start;min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+.linkbtn{border:0;background:none;color:var(--brand);font-weight:700;padding:4px 0;text-align:left;align-self:flex-start;min-height:44px;min-width:44px;display:inline-flex;align-items:center}
 /* <details class="small"> (hướng dẫn gấp lại, ví dụ "Cách viết câu hỏi" ở màn nhập đề): dòng summary là vùng bấm, cao ≥ 44px, chữ căn giữa;
    giữ dấu tam giác mặc định (display: list-item). .grp>summary, .psg>summary có kiểu riêng bên dưới. */
 details.small>summary{min-height:44px;padding:12px 0;cursor:pointer}
@@ -98,7 +107,7 @@ details.small>summary{min-height:44px;padding:12px 0;cursor:pointer}
 /* Màn hẹp: tab xuống dòng (không cuộn ngang) để thấy đủ mọi tab. */
 .tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
 .tabs button{border:0;background:transparent;border-radius:10px;padding:9px 12px;font-weight:700;color:var(--muted);white-space:nowrap;flex:1 1 auto;min-height:44px}
-.tabs button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc)}
+.tabs button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
 /* thanh tab dưới màn hình của học sinh (drawTabs trong js/app.js, Phiên UX1): Hôm nay · Bài ôn · Lịch thi · Kết quả.
    Cố định ở mép dưới, mỗi tab cao ≥ 52px; body.tabbed chừa chỗ ở dưới, thông báo nổi (.toast) nhảy lên trên thanh. */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
@@ -106,7 +115,7 @@ details.small>summary{min-height:44px;padding:12px 0;cursor:pointer}
 .tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:.8125rem;font-weight:700;padding:4px 2px;min-width:0}
 .tabbar a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.tabbar a[aria-current="page"]{color:var(--acc);background:var(--acc-soft)}
+.tabbar a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
 .tabbar svg{width:24px;height:24px;flex:none}
 body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .tabbed .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
@@ -121,7 +130,7 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .done-head{display:flex;gap:14px;align-items:center}
 .done-tip{color:var(--muted)}
 .hero.done .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink);align-self:flex-start}
-.hero.done .linkbtn{color:var(--acc)}
+.hero.done .linkbtn{color:var(--brand)}
 /* chọn cách làm ngay trên thẻ bài chính (Phiên UX22, X62): div.go-modes, nút a.btn.go căn trái, rộng hết thẻ, cao ≥ 60px, cách nhau 10px,
    biểu tượng 24px, dòng đậm và dòng nhỏ 14px. Chưa ôn: Ôn luyện là nút chính (vàng), Làm như thi là nút viền (viền, chữ theo màu chữ của
    thẻ); đã ôn: Ôn luyện là nút viền nền surface, biểu tượng acc; Làm như thi là link (.linkbtn). */
@@ -131,7 +140,7 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .btn.go .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .btn.go b{font-size:1.05rem;font-weight:700;overflow-wrap:anywhere}
 .btn.go small{font-size:.875rem;font-weight:500;line-height:1.35}
-.hero.done .btn.go>svg{color:var(--acc)}
+.hero.done .btn.go>svg{color:var(--brand)}
 /* kì thi lớn ở Hôm nay (Phiên UX19, X57; khung Y1): section.panel.big-ex#bigExam ngay sau thẻ bài chính, chỉ để xem. Các dòng cách nhau
    8px; dòng đầu biểu tượng icon/target 24px màu muted, tên kì đậm 16px; hai dòng nhỏ 14px; thanh .bar 8px rộng hết thẻ */
 .big-ex{gap:8px}
@@ -204,7 +213,7 @@ a.kid{color:inherit;text-decoration:none;gap:12px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .step{display:flex;gap:12px;align-items:flex-start}
 .step .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font:700 .875rem var(--body);color:var(--muted)}
-.step.now .n{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.step.now .n{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .step.done .n{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .step:not(.now):not(.done)>.grow>b{color:var(--muted)}
 .step .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:3px}
@@ -337,7 +346,7 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 /* lịch thi */
 .timeline{display:flex;flex-direction:column;gap:6px}
 .month{font-weight:700;color:var(--muted);margin-top:10px;font-size:1rem}
-.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
+.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
 .ev.ioe{border-left-color:var(--ioe)} .ev.moc{border-left-color:var(--moc);background:transparent} .ev.thi-khac{border-left-color:var(--sun)}
 .ev.past{opacity:.6}
 .ev.now{border-color:var(--sun);border-left-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
@@ -346,7 +355,7 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .ev .t{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ev .t b{overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
-.tag{font-size:.8125rem;border-radius:6px;padding:1px 7px;background:var(--acc-soft);color:var(--acc);font-weight:600}
+.tag{font-size:.8125rem;border-radius:6px;padding:1px 7px;background:var(--brand-soft);color:var(--brand);font-weight:600}
 .tag.ioe{background:var(--ioe-soft);color:var(--ioe)}
 .tag.moc{background:var(--moc-soft);color:var(--moc)}
 .tag.warn{background:var(--sun-soft);color:var(--ink)}
@@ -389,7 +398,7 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 @media (max-width:520px){.stats.four{grid-template-columns:1fr 1fr}}
 /* khối "Tin nhắn sẽ gửi" (Phiên UX8, X14): viền acc; tin nhắn nền bg, xuống dòng đúng như khi gửi (.share-msg); hai nút chia hàng,
    không đủ chỗ thì mỗi nút một hàng; không in (noprint). Nút "In" ở hàng trên chữ ngắn: rộng ít nhất 44px. */
-.rp-msg{border:2px solid var(--acc)}
+.rp-msg{border:2px solid var(--brand)}
 .rp-msg .share-msg{background:var(--bg);font-size:.9375rem}
 .rp-msg .row>.btn{flex:1 1 auto}
 .rp-msg .btn svg{width:20px;height:20px;flex:none}
@@ -405,8 +414,8 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .qz-top .chip.timer{padding:5px 10px;gap:4px}
 .qz-top .btn.sm{padding:7px 10px}
 .qz-prog{padding:7px 6px 7px 10px;gap:2px;font-variant-numeric:tabular-nums}
-.qz-prog svg{color:var(--acc);flex:none}
-.qz-prog[aria-expanded="true"]{border-color:var(--acc)}
+.qz-prog svg{color:var(--brand);flex:none}
+.qz-prog[aria-expanded="true"]{border-color:var(--brand)}
 .qz-prog[aria-expanded="true"] svg{transform:rotate(180deg)}
 .qz-grid{gap:12px}
 .qz-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px} /* 360px: 5 ô một hàng */
@@ -446,17 +455,17 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .qz-mark h2{font-size:1.25rem}
 .qz-mark>p{margin:0}
 .mk-nav{justify-content:flex-end}
-.mk-guide>summary{color:var(--acc);font-weight:700}
+.mk-guide>summary{color:var(--brand);font-weight:700}
 .qz-left{align-self:flex-start} /* nhãn "Câu còn trống 2/3" đầu thẻ câu trong vòng làm tiếp */
 /* màn mở đề (renderQuiz, UX5 X9): thẻ "Lần trước" và hai thẻ chọn cách làm (cao ≥ 64px, biểu tượng, một dòng giải thích, mũi tên) */
 .prev{flex-direction:row;align-items:center;gap:12px}
-:is(.prev,.mode)>svg{flex:none;width:24px;height:24px;color:var(--acc)}
+:is(.prev,.mode)>svg{flex:none;width:24px;height:24px;color:var(--brand)}
 :is(.prev,.mode) .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 :is(.prev,.mode) .grow b{overflow-wrap:anywhere}
 .modes{display:flex;flex-direction:column;gap:10px;margin-top:-6px}
 .mode{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--r);color:var(--ink)}
-.mode.main{border-color:var(--acc)}
-.mode:hover{border-color:var(--acc)}
+.mode.main{border-color:var(--brand)}
+.mode:hover{border-color:var(--brand)}
 .mode .grow b{font-size:1.05rem}
 .mode>svg:last-child{width:20px;height:20px;color:var(--muted)}
 /* lời dặn dài của đề (Phiên UX17, X54): details.panel.note-more#qNote ngay sau hai thẻ cách làm; dòng summary cao ≥ 44px (dòng đậm "Lời dặn
@@ -488,7 +497,7 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .fb.bad{background:var(--bad-soft);color:var(--bad)}
 .fb span{color:var(--ink);font-weight:500}
 .expl{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;font-size:.92rem}
-.score{font-family:var(--display);font-size:3.2rem;font-weight:700;color:var(--acc);line-height:1}
+.score{font-family:var(--display);font-size:3.2rem;font-weight:700;color:var(--ink);line-height:1}
 .score-sub{font-size:1.4rem;color:var(--muted)}
 .praise{font-size:1.3rem} /* lời khen theo điểm ở màn kết quả (UX1) */
 /* đề tính điểm (Phiên K5): bảng theo phần ở màn kết quả (#qzParts): tên phần, điểm, thanh, dòng phần tự luận */
@@ -514,11 +523,11 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .rv b{color:var(--ok)} .rv s{color:var(--bad)}
 /* dạng câu mới (js/quiz.js): đoạn đọc dùng chung (thu gọn được, dài thì cuộn trong khung), hình SVG, đúng/sai 4 ý,
    trả lời bằng số, nối cột, sắp xếp, tự luận tự chấm. Mọi thao tác là chạm, nút cao ít nhất 44px. */
-.psg{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:var(--r);min-width:0}
+.psg{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:var(--r);min-width:0}
 .psg>summary{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:44px;cursor:pointer;list-style:none}
 .psg>summary::-webkit-details-marker{display:none}
 .psg>summary .grow{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
-.psg-t{color:var(--acc);font-weight:700;white-space:nowrap}
+.psg-t{color:var(--brand);font-weight:700;white-space:nowrap}
 .psg-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px;max-height:min(50vh,460px);overflow-y:auto}
 .psg-text{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
 /* Hình: màu chỉ từ token (bộ lọc trong js/quiz.js đổi fill, stroke thành var(--…)); mặc định nét màu chữ, không tô. */
@@ -605,7 +614,7 @@ textarea.report-note{font:inherit;min-height:72px;background:var(--surface)}
 .pv-x{color:var(--muted);overflow-wrap:anywhere}
 .pv-src{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:10px 12px}
 .pv-err{font-weight:500}
-.pv-psg>summary{min-height:44px;padding:12px 0;cursor:pointer;color:var(--acc);font-weight:700}
+.pv-psg>summary{min-height:44px;padding:12px 0;cursor:pointer;color:var(--brand);font-weight:700}
 .remind{background:var(--sun-soft);border-color:var(--sun)} /* thẻ nhắc sao lưu (trang chủ quản trị, phụ huynh) */
 .remind .code{background:var(--surface)} /* ô mã trong thẻ nhắc (tên đăng nhập, mật khẩu tạm ở trang admin) nổi khung thay vì cùng nền sun-soft */
 .code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1.35rem;letter-spacing:.12em;background:var(--sun-soft);color:var(--ink);border-radius:10px;padding:6px 12px;overflow-wrap:anywhere}
@@ -645,6 +654,43 @@ body.playing{padding-bottom:0}
 .unsent .linkbtn{flex:none;align-self:center}
 .player .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .player iframe{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.player .pframe{position:relative;flex:1;min-height:0;display:flex}
+/* Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026, PD): hải cẩu của hình đại diện hai-cau-xam đội quả bóng, nhún trên sóng. Hiện khi mở app
+   (index.html, #bootLoad), tải dữ liệu (bản đám mây), tải đề (#qLoad), mở bài ôn (#playLoad); chỉ hiện khi chờ quá 0,3 giây (sl-in).
+   Màu hải cẩu cố định như hình đại diện (--seal-*), nước, bóng theo màu thương hiệu; máy giảm chuyển động thì hình đứng yên. */
+.seal-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:min(56vh,420px);padding:24px 16px;text-align:center;animation:sl-in .25s ease-out .3s both}
+.seal-load p{margin:0;color:var(--muted);font-size:.9375rem}
+.sl{width:136px;height:136px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,var(--ink) 20%,var(--ink) 80%,transparent);mask-image:linear-gradient(90deg,transparent,var(--ink) 20%,var(--ink) 80%,transparent)}
+.sl .sl-body{fill:var(--seal)}
+.sl .sl-fl{fill:var(--seal-fin)}
+.sl .sl-belly{fill:var(--seal-belly)}
+.sl .sl-snout{fill:var(--seal-snout)}
+.sl .sl-eyes,.sl .sl-dots,.sl .sl-nose{fill:var(--seal-eye)}
+.sl .sl-dots{opacity:.55}
+.sl .sl-hi{fill:var(--seal-hi)}
+.sl .sl-blush{fill:var(--seal-blush);opacity:.45}
+.sl .sl-smile{fill:none;stroke:var(--seal-eye);stroke-width:1.1;stroke-linecap:round}
+.sl .sl-ball>circle:first-child{fill:var(--sun)}
+.sl .sl-ball>path{fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linecap:round}
+.sl .sl-ball>.sl-hi{opacity:.7}
+.sl .sl-back{fill:var(--brand);opacity:.16;animation:sl-wave 3.6s linear infinite reverse}
+.sl .sl-water{fill:var(--brand-soft)}
+.sl .sl-crest{fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;opacity:.55}
+.sl .sl-front{animation:sl-wave 2.4s linear infinite}
+.sl .sl-seal{transform-box:fill-box;transform-origin:50% 100%;animation:sl-bob 1.2s ease-in-out infinite}
+.sl .sl-ball{transform-box:fill-box;transform-origin:50% 50%;animation:sl-ball 1.2s linear infinite}
+.sl .sl-fl{transform-box:fill-box;transform-origin:100% 0;animation:sl-fin .6s ease-in-out infinite alternate}
+.sl .sl-fl-r{transform-origin:0 0;animation-name:sl-fin-r}
+.sl .sl-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:sl-blink 3.6s linear infinite}
+@keyframes sl-in{from{opacity:0}to{opacity:1}}
+@keyframes sl-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px) scale(1.03,.96)}}
+@keyframes sl-ball{0%{transform:translateY(-15px) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,1,.9)}50%{transform:translateY(2px) rotate(180deg);animation-timing-function:cubic-bezier(0,.1,.55,1)}100%{transform:translateY(-15px) rotate(360deg)}}
+@keyframes sl-fin{to{transform:rotate(-16deg)}}
+@keyframes sl-fin-r{to{transform:rotate(16deg)}}
+@keyframes sl-blink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.12)}}
+@keyframes sl-wave{to{transform:translateX(-25px)}}
+@media (prefers-reduced-motion:reduce){.sl,.sl *{animation:none!important}}
+.seal-load.over{position:absolute;inset:1px;min-height:0;border-radius:15px;background:var(--bg);pointer-events:none}
 .foot{margin-top:28px;font-size:.8125rem;color:var(--muted)}
 /* Hàng 3 ô giữ 3 cột ở mọi bề rộng (chỉ .stats.four về 2 cột): màn hẹp thì số nhỏ lại, nhãn xuống dòng. */
 @media (max-width:520px){.stat{padding:8px 10px}.stat b{font-size:1.3rem}.count{font-size:2.2rem}}
@@ -654,11 +700,12 @@ body.playing{padding-bottom:0}
 @media screen{.onlyprint{display:none!important}} /* chỉ hiện khi in (nhãn đầu báo cáo tuần) */
 @media print{
   :root:root:root{
-    --bg:#ffffff; --surface:#ffffff; --line:#dde2e8; --ink:#172029; --muted:#5c6773;
-    --sun:#f5b700; --sun-soft:#fdf1c7; --sun-ink:#3a2a00;
+    --bg:#ffffff; --surface:#ffffff; --line:#e2dccf; --ink:#172120; --muted:#596461;
+    --sun:#f2a900; --sun-soft:#fcefc8; --sun-ink:#352400;
     --ok:#167a3a; --ok-soft:#e2f4e8; --bad:#b23a0b; --bad-soft:#fde9df;
-    --acc:#1f3c8f; --acc-soft:#e3eafb; --on-acc:#ffffff;
-    --ioe:#0f5f63; --ioe-soft:#dcefee; --moc:#6b5b95; --moc-soft:#ece8f6; color-scheme:light}
+    --brand:#094c5b; --brand-soft:#dbeced; --on-brand:#ffffff;
+    --acc:#094c5b; --acc-soft:#dbeced; --on-acc:#ffffff;
+    --ioe:#2a54a8; --ioe-soft:#e3eafa; --moc:#6b5b95; --moc-soft:#ece8f6; color-scheme:light}
   @page{margin:12mm}
   body{padding:0}
   .app{max-width:none}
