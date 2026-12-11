@@ -5,7 +5,7 @@
 // (so với ans, o[0] hoặc a) theo các bảng ghi trong script: hai vật nhiễm điện cùng dấu đẩy nhau, khác dấu hút nhau (TUONG_TAC), vật nhận
 // thêm electron nhiễm điện âm (NHIEM_DIEN, QUY_UOC), chiều dòng điện từ cực dương qua mạch ngoài về cực âm, tác dụng của dòng điện
 // (TAC_DUNG), đổi đơn vị cường độ dòng điện, hiệu điện thế (DON_VI), chất dẫn nhiệt tốt, chất nở vì nhiệt nhiều hơn (DAN_NHIET, THE,
-// NO_NHIEU), năng lượng đo bằng joulemeter, độ nở, hệ cơ quan (HE_CO_QUAN), đường đi của thức ăn, enzyme, nhóm máu, vòng tuần hoàn nhỏ,
+// NO_NHIEU), cách truyền nhiệt (CACH_TRUYEN), năng lượng đo bằng joulemeter, độ nở, hệ cơ quan (HE_CO_QUAN), đường đi của thức ăn, enzyme, nhóm máu, vòng tuần hoàn nhỏ,
 // trao đổi khí, đường đi của nước tiểu (ONG_TIEU_HOA, ENZYME, NHOM_MAU, VONG_NHO, TRAO_DOI_KHI, NUOC_TIEU), mạch đập, huyết áp, nhu cầu
 // năng lượng. Hình đọc lại: quả cầu treo nhiễm điện (hai sợi chỉ lệch vào nhau là hút, lệch ra là đẩy), sơ đồ mạch điện (nguồn, công tắc,
 // bóng đèn, ampe kế, vôn kế nối bằng dây; đèn sáng khi có mạch kín qua đèn; ampe kế mắc nối tiếp, vôn kế mắc song song với đèn, chốt dương
@@ -232,6 +232,9 @@ const DON_VI = { A: 1, mA: 0.001, V: 1, mV: 0.001, kV: 1000 };
 // Bài 28, 29: chất dẫn nhiệt tốt (kim loại) và kém; chất khí nở vì nhiệt nhiều hơn chất lỏng, chất lỏng nhiều hơn chất rắn
 const DAN_NHIET = { Nhôm: "tốt", Nhựa: "kém", Bông: "kém", "Không khí": "kém" };
 const THE = { "Khí nitrogen": "khí", "Nước cất": "lỏng", "Dầu ăn": "lỏng", "Thép không gỉ": "rắn" }, NO_NHIEU = ["khí", "lỏng", "rắn"];
+// Bài 28: Mặt Trời truyền năng lượng tới Trái Đất nhờ bức xạ nhiệt (tia nhiệt truyền qua được chân không); vật nóng truyền năng lượng nhiệt
+// cho vật tiếp xúc với nó bằng dẫn nhiệt; chất khí nóng lên bốc lên cao, mang năng lượng nhiệt theo (đối lưu)
+const CACH_TRUYEN = { "Mặt Trời|Mặt đất": "bức xạ nhiệt", "Mặt đất|Không khí sát mặt đất": "dẫn nhiệt", "Không khí sát mặt đất|Không khí ở trên cao": "đối lưu" };
 // Bài 30: các hệ cơ quan và cơ quan (Bảng 30.1, phần cần dùng)
 const HE_CO_QUAN = { "Hệ tuần hoàn": ["tim", "mạch máu"], "Hệ hô hấp": ["mũi", "khí quản", "phổi"], "Hệ tiêu hoá": ["dạ dày", "ruột non"], "Hệ bài tiết": ["thận", "phổi", "da"],
   "Hệ thần kinh": ["não", "tuỷ sống", "dây thần kinh"] };
@@ -315,6 +318,12 @@ const CHECKS = [
   { id: "de1", has: "Bốn bình kín như nhau chứa bốn chất", right: (q) => {
     q.o.forEach((o) => assert.ok(o in THE, "chưa ghi thể của " + o)); const it = Math.min(...q.o.map((o) => NO_NHIEU.indexOf(THE[o])));
     const ds = q.o.filter((o) => NO_NHIEU.indexOf(THE[o]) === it); assert.equal(ds.length, 1, "đúng một chất ở thể nở vì nhiệt nhiều nhất"); return ds[0]; } },
+  { id: "own", has: "Sơ đồ bên cho biết đường truyền năng lượng nhiệt đó", right: (q) => {
+    const s = docSoDo(q.svg); assert.equal(s.noi.length, 3, "ba mũi tên");
+    const cach = Object.fromEntries(s.noi.map(([i, j, nh]) => { const k = s.khung[i] + "|" + s.khung[j]; assert.ok(k in CACH_TRUYEN, "chưa ghi cách truyền nhiệt " + k); return [nh, CACH_TRUYEN[k]]; }));
+    assert.deepEqual(Object.keys(cach).sort(), ["X", "Y", "Z"], "ba mũi tên ghi X, Y, Z");
+    q.o.forEach((o) => assert.deepEqual(o.split("; ").map((p) => p.slice(3)).sort(), Object.values(CACH_TRUYEN).sort(), "lựa chọn nào cũng ghi đủ ba cách truyền nhiệt: " + o));
+    return ["X", "Y", "Z"].map((nh) => nh + ": " + cach[nh]).join("; "); } },
   { id: "de2", has: "Vật liệu nào sau đây dẫn nhiệt tốt nhất", right: (q) => {
     q.o.forEach((o) => assert.ok(o in DAN_NHIET, "chưa ghi khả năng dẫn nhiệt của " + o)); const ds = q.o.filter((o) => DAN_NHIET[o] === "tốt"); assert.equal(ds.length, 1); return ds[0]; } },
   { id: "de1", has: "bình nhiệt lượng kế có dây đốt nối với joulemeter", right: (q) => {
@@ -394,7 +403,7 @@ kho.filter((q) => q.svg || q.type === "num").forEach((q) => assert.ok(daKiem.has
 const hinh = kho.filter((q) => q.svg);
 hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị lọc: " + q.q.slice(0, 50)); chuHinh(q.svg, q.q.slice(0, 40)); });
 // bộ đọc hình bắt được hình vẽ sai: cặp quả cầu lệch ngược, công tắc K₂ vẽ đóng, đổi dấu hai chốt vôn kế, mũi tên đúng bị đảo, kim lệch vạch,
-// đổi chỗ hai khung của sơ đồ, chữ nhỏ hơn cỡ 13
+// đổi chỗ hai khung của sơ đồ, đổi chỗ hai nhãn mũi tên, chữ nhỏ hơn cỡ 13
 {
   const cau = (has) => kho.find((q) => q.q.includes(has)), tim = (has) => CHECKS.find((c) => c.has === has), sua = (q, svg) => Object.assign({}, q, { svg });
   const qc = cau("Ba quả cầu nhẹ A, B, C đều đã bị nhiễm điện");
@@ -408,6 +417,8 @@ hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị
   assert.throws(() => tim("bốn mũi tên đánh số đặt dọc theo dây nối").right(sua(ch, ch.svg.replace('<line x1="266" y1="56" x2="266" y2="76"', '<line x1="266" y1="86" x2="266" y2="66"').replace('points="266,86 261.5,76 270.5,76"', 'points="266,56 261.5,66 270.5,66"'))), /đúng một mũi tên/);
   const ak = cau("Hình bên là mặt một ampe kế"); assert.throws(() => docDongHo(ak.svg.replace('x2="206.2" y2="70.1"', 'x2="209.2" y2="71.6"')), /kim chỉ đúng một vạch/);
   const th = cau("các đoạn ống tiêu hoá mà thức ăn lần lượt đi qua"); assert.throws(() => tim("các đoạn ống tiêu hoá mà thức ăn lần lượt đi qua").right(sua(th, th.svg.replace(">Hầu<", ">#<").replace(">Dạ dày<", ">Hầu<").replace(">#<", ">Dạ dày<"))), /đúng thứ tự/);
+  const tn = cau("Sơ đồ bên cho biết đường truyền năng lượng nhiệt đó"), doiNhan = tn.svg.replace(">X<", ">#<").replace(">Y<", ">X<").replace(">#<", ">Y<");
+  assert.notEqual(doiNhan, tn.svg); assert.notEqual(tim("Sơ đồ bên cho biết đường truyền năng lượng nhiệt đó").right(sua(tn, doiNhan)), tn.o[0], "đổi chỗ nhãn X, Y thì đáp án tính lại phải khác");
   assert.throws(() => chuHinh(qc.svg.replace(/font-size="\d+"/, 'font-size="12"'), "thử"), /cỡ 13/);
 }
 
@@ -573,12 +584,35 @@ const DA_XEM = [
   "de1#4 lộ đáp án own#5: Chuông điện",
   "own#5 lộ đáp án de1#4: điốt phát quang",
   "de1#24 lộ đáp án de1#12: Khí nitrogen",
-  "own#25 lộ đáp án de1#20: Hồng cầu",
+  "own#26 lộ đáp án de1#20: Hồng cầu",
   "de1#21 lộ đáp án de1#20: Hồng cầu",
   "de2#20 lộ đáp án de1#20: Hồng cầu",
   "own#1 lộ đáp án de2#11: Nhôm",
-  "own#25 lộ đáp án de2#20: Tiểu cầu",
+  "own#26 lộ đáp án de2#20: Tiểu cầu",
   "de1#20 lộ đáp án de2#20: Tiểu cầu",
+  // câu sơ đồ truyền nhiệt nói bức xạ nhiệt từ Mặt Trời tới mặt đất, không nói đèn sưởi làm ấm người bằng cách nào
+  "own#14 lộ đáp án de1#11: Bức xạ nhiệt",
+  // dòng của tests/soat-nhap.js (dò lộ theo chuỗi 3 từ) đã xem tay: câu kia chỉ có tên hay cụm chung của bài (qua ampe kế, chốt + của, đèn không
+  // sáng, tia lửa điện, vật cách điện, nhiễm điện dương), không nêu điều câu này hỏi
+  "khtn8-gk2-de1#24 → khtn8-gk2-de1#12: khí nitrogen",
+  "khtn8-gk2-de1#21 → khtn8-gk2-de1#20: hồng cầu",
+  "khtn8-gk2-de2#8 → khtn8-gk2-de2#7: qua ampe kế",
+  "khtn8-gk2-ngau-nhien#4 → khtn8-gk2-de1#3: tia lửa điện",
+  "khtn8-gk2-ngau-nhien#5 → khtn8-gk2-de1#4: điốt phát quang",
+  "khtn8-gk2-de2#5 → khtn8-gk2-de1#5: đèn không sáng",
+  "khtn8-gk2-de2#8 → khtn8-gk2-de1#8: chốt + của",
+  "khtn8-gk2-de2#20 → khtn8-gk2-de1#20: hồng cầu",
+  "khtn8-gk2-ngau-nhien#26 → khtn8-gk2-de1#20: hồng cầu",
+  "khtn8-gk2-de1#2 → khtn8-gk2-de2#2: nhiễm điện dương",
+  "khtn8-gk2-ngau-nhien#3 → khtn8-gk2-de2#2: nhiễm điện dương",
+  "khtn8-gk2-ngau-nhien#1 → khtn8-gk2-de2#3: vật cách điện",
+  "khtn8-gk2-de1#8 → khtn8-gk2-de2#7: dòng điện qua",
+  "khtn8-gk2-de1#8 → khtn8-gk2-de2#7: qua ampe kế",
+  "khtn8-gk2-ngau-nhien#11 → khtn8-gk2-de2#7: dòng điện qua",
+  "khtn8-gk2-de1#20 → khtn8-gk2-de2#20: tiểu cầu",
+  "khtn8-gk2-ngau-nhien#26 → khtn8-gk2-de2#20: tiểu cầu",
+  "khtn8-gk2-de1#4 → khtn8-gk2-ngau-nhien#5: chuông điện",
+  "khtn8-gk2-ngau-nhien#14 → khtn8-gk2-de1#11: bức xạ nhiệt",
 ];
 // chuỗi 3 từ chung của bài (cho tests/soat-nhap.js: không tính khi dò lộ đáp án dài hơn 3 từ); không đáp án nào chỉ là một trong các chuỗi này
 const CUM_CHUNG = ["có dòng điện", "dòng điện chạy", "điện chạy qua", "hai cực của", "của nguồn điện", "nhiễm điện dương", "nhiễm điện âm", "khí carbon dioxide", "khí oxygen và"];
@@ -676,8 +710,8 @@ if (SACH.length) {
   if (process.env.DO_SACH) console.log("Trang sách có từ hai số liệu chung với một câu (xem tay):\n" + soChung.join("\n"));
   const SO_XEM = [
     // số trang ở mục lục (trang 5), ở bảng tra cứu thuật ngữ (trang 196), số trang và số trong Bảng 32.3 (trang 132): trùng tình cờ
-    "own#27 ~ trang 5: 118; 152; 105 (câu có 9 số)",
-    "own#27 ~ trang 196: 118; 76; 105 (câu có 9 số)",
+    "own#28 ~ trang 5: 118; 152; 105 (câu có 9 số)",
+    "own#28 ~ trang 196: 118; 76; 105 (câu có 9 số)",
     "de1#22 ~ trang 132: 200; 132; 56 (câu có 4 số)",
   ];
   assert.deepEqual(soChung.filter((s) => /: (.+) \(/.exec(s)[1].split("; ").length >= 3 && !SO_XEM.includes(s)), [], "trang sách có từ ba số liệu chung với một câu");

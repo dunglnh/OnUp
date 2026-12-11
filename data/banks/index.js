@@ -3110,7 +3110,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Áp suất chất lỏng. Áp suất khí quyển", 6, "ck1"], ["Lực đẩy Archimedes", 3, "ck1"], ["Tác dụng làm quay của lực. Moment lực", 3, "ck1"],
     ["Đòn bẩy và ứng dụng", 6, "ck1"], ["Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", 10, "gk2"],
     ["Mạch điện đơn giản. Tác dụng của dòng điện", 10, "gk2"], ["Cường độ dòng điện và hiệu điện thế", 10, "gk2"],
-    ["Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt", 12, "gk2"], ["Khái quát về cơ thể người. Hệ vận động ở người", 10, "gk2"],
+    ["Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt", 13, "gk2"], ["Khái quát về cơ thể người. Hệ vận động ở người", 10, "gk2"],
     ["Dinh dưỡng và tiêu hoá ở người", 10, "gk2"], ["Máu và hệ tuần hoàn của cơ thể người", 10, "gk2"],
     ["Hệ hô hấp ở người. Hệ bài tiết ở người", 10, "gk2"]
   ],
