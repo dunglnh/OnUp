@@ -32,7 +32,7 @@ Xem nhanh tiến độ ở đây. Phiên làm đề xong thì sửa ô của kh�
 | 5 | ✓ PR #344 | ✓ | ✓ | ✓ | ✓ | — | ✓ RS5 |
 | 6 | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ dò sách DS (25/10/2026) |
 | 7 | ✓ PR #414 | 0/6 | ✓ | ✓ | ✓ | — | ✓ RS7 |
-| 8 | chưa | 0/6 | ✓ | 4/6 | 0/6 | — | RS8 chưa |
+| 8 | chưa | 0/6 | ✓ | 5/6 | 0/6 | — | RS8 chưa |
 | 9 | ✓ PR #258 | ✓ | ✓ | ✓ | ✓ | vào 10: Toán ✓, Ngữ văn ✓, Tiếng Anh hoãn (0/3) | ✓ RS9 |
 | 10 | chưa | 0/7 | 0/7 | 0/7 | 0/7 | — | RS10 chưa |
 | 11 | chưa | 0/7 | 0/7 | 0/7 | 0/7 | — | RS11 chưa |
@@ -401,6 +401,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 và bảy phiên gi�
 | #417 | Phiên N8-gk2-ta: ngân hàng Tiếng Anh 8 giữa kì II, 100 câu; tests/ta8-gk2.js |
 | #418 | Phiên N8-gk2-khtn: ngân hàng KHTN 8 giữa kì II, 83 câu; tests/khtn8-gk2.js |
 | #420 | Phiên UX19 · Đường tới kì thi lớn (X57, X58) |
+| #421 | Phiên N8-gk2-lsdl-gdcd: ngân hàng Lịch sử và Địa lí 8, GDCD 8 giữa kì II, 100 câu; tests/lsdl-gdcd8-gk2.js |
 | #422 | Phiên UX21 · Làm đề bằng bàn phím (X60) |
 
 </details>
@@ -461,7 +462,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 
 | Thứ tự | Hạn | Phiên | Cần trước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 31/12/2026 | Lớp 7, 8 (mỗi khối 24 phiên làm đề); RS8. Đã xong 29/50 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): N8-gk2-lsdl-gdcd, -tin-congnghe (2), N8-ck2-* (6), RS8, N7-gk1-* (6), N8-gk1-toan, -van, -ta, -khtn, -lsdl-gdcd, -tin-congnghe | | thứ tự khối, thứ tự kì trong mỗi khối và mốc kiểm tra: mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); các bước trước khi bật một khối: mục 7 (“Lớp 5, 7–12”) |
+| 1 | 31/12/2026 | Lớp 7, 8 (mỗi khối 24 phiên làm đề); RS8. Đã xong 30/50 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): N8-gk2-tin-congnghe, N8-ck2-* (6), RS8, N7-gk1-* (6), N8-gk1-toan, -van, -ta, -khtn, -lsdl-gdcd, -tin-congnghe | | thứ tự khối, thứ tự kì trong mỗi khối và mốc kiểm tra: mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); các bước trước khi bật một khối: mục 7 (“Lớp 5, 7–12”) |
 | 2 | 20/1/2027 (dự phòng đến 28/2/2027) | Lớp 10, 11 (mỗi khối 28 phiên làm đề); RS10, RS11; sửa lỗi các phiên rà soát tìm ra. Mỗi khối giữa kì II, cuối năm, rà soát, rồi cuối kì I, giữa kì I. Hàng đợi (sau các phiên lớp 7, 8): N10-gk2-* (7, lượt PO 11/12/2026). Chưa có lời giao việc: lớp 10 cuối năm, RS10, cuối kì I, giữa kì I; lớp 11 (lượt PO sau) | UX20 (trước khi bật khối) | xong là đủ đề lớp 4–12 và rà xong; phần dự phòng cho sửa lỗi, rà đề, nghỉ Tết |
 | 3 | 28/2/2027 | **G0 · Chuẩn bị dùng thử** → **B1 · Chuyển hosting sang Cloudflare Pages, repo riêng tư** | | trước khi mở dùng thử (đầu tháng 3/2027); lời giao việc ở mục 4 |
 | 4 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
