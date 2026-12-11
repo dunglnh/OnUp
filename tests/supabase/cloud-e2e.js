@@ -1315,7 +1315,7 @@ async function run(browser, scheme) {
       c.ux4.locked.dis === 12 && c.ux4.locked.show && c.ux4.locked.order && /^Mã mở nhanh chưa đúng\. Đợi (30|29) giây rồi thử lại\.$/.test(c.ux4.locked.err) && c.ux4.locked.fails === 5
       && c.ux4.unlocked.dis === 0 && !c.ux4.unlocked.show && c.ux4.unlocked.order && c.ux4.unlocked.err === "Bạn nhập lại được rồi.",
     "UX4: trang Tài khoản của con: thẻ Hình đại diện chạm là đổi ngay (lên máy chủ), toast “Đã đổi hình đại diện”, hình đầu trang và thanh trên đổi theo, không có nút Lưu":
-      c.ux4.account.hint === "Chạm vào hình là đổi ngay." && !c.ux4.account.save && c.ux4.account.h3 === "Hình đại diện" && c.ux4.avatar.av === "🐬" && c.ux4.avatar.toast === "Đã đổi hình đại diện" && c.ux4.avatar.head === "🐬" && c.ux4.avatar.top === "🐬" && c.ux4.avatar.pressed === "🐬" && c.ux4.avatarServer,
+      c.ux4.account.hint === "Chạm vào hình là đổi ngay." && !c.ux4.account.save && c.ux4.account.h3 === "Hình đại diện,Giao diện" && c.ux4.avatar.av === "🐬" && c.ux4.avatar.toast === "Đã đổi hình đại diện" && c.ux4.avatar.head === "🐬" && c.ux4.avatar.top === "🐬" && c.ux4.avatar.pressed === "🐬" && c.ux4.avatarServer,
     "trang tài khoản của con: chọn hồ sơ khác, không đăng xuất, không đổi mật khẩu, không có ô mã mở nhanh": !!c.kidAccount,
     "hồ sơ không PIN bấm là vào; con không vào được khu phụ huynh bằng địa chỉ": c.na && c.kidBlocked,
     "tab mới: nhớ hồ sơ chọn gần nhất, khu phụ huynh phải nhập lại mật khẩu": c.preselect === "Na" && /Mật khẩu chưa đúng/.test(c.wrongPw),

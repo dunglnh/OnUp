@@ -688,7 +688,7 @@ Kiểm thử Phiên UI3 (màu Cổ vịt, giao diện sáng mặc định, công
 - chạm “Sáng”: `data-theme` light dù máy tối; thẻ bài chính `#today` nền `--brand` rgb(9, 76, 91);
 - `audit` ở trang Tài khoản sáng và tối (cờ `themeOK`). Ô đang chọn: bước `answer colors` (`pickOK`, `--pick` của 4 bài ôn cùng `--acc`); phần tô của hình: bước `partition fills` và `tests/kiem-tra-de.js` (mục 5).
 
-Bước cũ đổi theo: UX4 (mục 4.15: tiêu đề các thẻ ở trang Tài khoản thêm “Giao diện”), bộ lọc hình của bước dạng câu (màu `acc` đã vẽ rgb(9, 76, 91)).
+Bước cũ đổi theo: UX4 (mục 4.15: tiêu đề các thẻ ở trang Tài khoản thêm “Giao diện”; cả kiểm tra UX4 của `tests/supabase/cloud-e2e.js`, trang Tài khoản của con), bộ lọc hình của bước dạng câu (màu `acc` đã vẽ rgb(9, 76, 91)).
 
 ### 4.53 `seal loader: opening the app, a test, a lesson (UI3)`
 
