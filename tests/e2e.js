@@ -7844,6 +7844,165 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.an2.none && r.an2.acts.includes("todayGo")
       && r.kids2.length === 2 && r.kids2[0].startsWith(`Thi tuyển sinh vào lớp 10 còn ${dAn2} ngày`) && r.kids2[1] === `big:Thi vào 10 · đề thi thử 1/${w.nAn} · ${AN_PTS}`;
   });
+  step("keyboard in a test (UX21, X60)");
+  /* Phiên UX21 (docs/CAI-TIEN-UX-4X.md, mục UX21; X60, khung Z1): làm đề bằng bàn phím. Bin (lớp 4) làm đề tự soạn "Toán 4 · phím" (5 câu:
+     ba câu trắc nghiệm 4 lựa chọn, một câu đúng/sai, một câu điền; có số phút để làm như thi; thứ tự câu xáo nên bước nhận câu theo chữ).
+     - 1366 × 768 (máy tính, không cảm ứng), sáng và tối, ôn luyện: chưa gõ phím thì #qzKeys có trong câu trắc nghiệm nhưng ẩn. Câu trắc
+       nghiệm đầu tiên (tới bằng "Bỏ qua"): phím 2 chọn lựa chọn thứ hai (ô đó .sel và được focus), dòng
+       #qzKeys hiện "Phím 1–4 chọn đáp án, Enter để tiếp" ngay dưới .opts; phím c chọn lựa chọn thứ ba; phím 9, x không đổi gì; hộp hỏi lại
+       (bấm "← Thoát") đang mở thì phím 1 không chọn; Enter kiểm tra (nút chính thành "Câu tiếp"/"Xem kết quả", có .fb); phím 1 sau Kiểm tra
+       không đổi lựa chọn; Enter nữa sang câu tiếp. Câu đúng/sai: dòng "Phím 1–2…"; Enter khi chưa chọn thì báo "Bạn trả lời trước…"; phím b chọn "Sai". Câu điền: không có #qzKeys; con trỏ ở ô
+       điền, gõ "50a3" (chữ a, số 3 vào ô, không chọn gì), sửa thành đáp án, Enter trong ô kiểm tra, Enter nữa sang câu tiếp. Đi hết đề chỉ
+       bằng phím (phím số chọn đáp án đúng theo dữ liệu) rồi màn kết quả 10/10. Làm như thi (light): phím chọn, Enter "Trả lời" sang
+       câu tiếp ngay; hết đề thì màn "Xem lại bài làm" (phím không làm gì: không có #qzGo); nộp ra 10/10.
+     - Thu cửa sổ về 360 × 740 (vẫn không cảm ứng) ở câu trắc nghiệm đã có dòng phím: audit, dòng phím không tràn.
+     - 360 × 740 điện thoại (isMobile, hasTouch), sáng và tối: phím 2 vẫn chọn (bàn phím rời), nhưng #qzKeys không hiện (display none);
+       gõ "12" trong ô điền thì ô ghi "12", không có lựa chọn nào bị chọn.
+     audit ở mọi màn. Ảnh ở tests/screenshots/ux21/ (bản ghép sáng/tối <tên>.jpg), chép sang docs/hinh-ux21/. */
+  const OUTUX21 = OUT + "ux21/"; fs.mkdirSync(OUTUX21, { recursive: true });
+  const ux21 = { problems: [], shots: [] }, UX21_SHOTS = ["may-tinh", "may-tinh-360", "dien-thoai"];
+  const UX21_SRC = ["Số nào lớn nhất?", "* 9 000", "- 8 999", "- 900", "- 99", "", "Số nào bé nhất?", "* 1 005", "- 1 050", "- 1 500", "- 5 001", "",
+    "Số liền sau của 999 là số nào?", "* 1 000", "- 998", "- 1 001", "- 990", "", "Đúng: Hình vuông có 4 góc vuông.", "", "5 tấn 30 kg = [5030] kg"].join("\n");
+  const UX21_ID = "ux21-phim";
+  const ux21Ctx = async (scheme, phone) => {
+    const c = await newContext(Object.assign({ storageState: state, colorScheme: scheme }, phone ? { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }));
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX21: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX21: " + m.text()); });
+    await p.goto(BASE + "/");
+    await p.evaluate(([id, src]) => { const x = Quiz.parse(src); Store.upsertBank({ id, title: "Toán 4 · phím", grade: 4, subject: "Toán", minutes: 10, questions: x.questions }); }, [UX21_ID, UX21_SRC]);
+    await p.evaluate(() => Store.setSession(null)); await p.reload();
+    await p.click(`.tile[data-u="${ids.Bin}"]`); await p.fill("#pinIn", PINS.Bin); await p.waitForSelector("#today");
+    return { c, p };
+  };
+  // câu đang hiện: kiểu (mc|tf|fill), chữ trên các ô theo thứ tự đang hiện, ô đang chọn, ô đang focus, dòng phím (null: không có; "" khi ẩn),
+  // dòng phím đứng ngay sau .opts, chữ nút chính, có .fb, tiến độ
+  const qNow = (p) => p.evaluate(() => {
+    const f = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : ""), ops = [...document.querySelectorAll(".opts .opt")], k = document.querySelector("#qzKeys");
+    return { type: document.querySelector("#qzFill") ? "fill" : ops.length === 2 ? "tf" : ops.length ? "mc" : "?", q: f(document.querySelector(".qcard .qtext")),
+      ops: ops.map((o) => f(o.lastElementChild)), sel: ops.findIndex((o) => o.classList.contains("sel")), focus: ops.indexOf(document.activeElement),
+      keys: k ? (k.checkVisibility() ? f(k) : "") : null, keysAfterOpts: !!k && !!k.previousElementSibling && k.previousElementSibling.matches(".opts"),
+      go: f(document.querySelector("#qzGo")), fb: f(document.querySelector("#qzFb .fb")), prog: f(document.querySelector("#qzProg")), fill: (document.querySelector("#qzFill") || {}).value,
+      fillFocus: document.activeElement === document.querySelector("#qzFill") };
+  });
+  const RIGHT = { "Số nào lớn nhất?": "9 000", "Số nào bé nhất?": "1 005", "Số liền sau của 999 là số nào?": "1 000", "Hình vuông có 4 góc vuông.": "Đúng" };
+  // mở đề từ Hôm nay (màn kết quả cũng ở #/quiz/<mã>: goto cùng địa chỉ không vẽ lại), chọn cách làm
+  const open21 = async (p, mode) => { await p.goto(BASE + "/#/home"); await p.waitForSelector("#today"); await p.goto(BASE + "/#/quiz/" + UX21_ID); await p.waitForSelector(mode); await p.click(mode); await p.waitForSelector(".qcard"); };
+  const key21 = async (p, k) => { await p.keyboard.press(k); await p.waitForTimeout(60); };
+  // tới câu kiểu type bằng chuột ("Bỏ qua"; ở màn "Xem lại bài làm" thì "Làm tiếp N câu"), không gõ phím
+  const toType = async (p, type) => {
+    for (let n = 0; n < 12; n++) {
+      if (await p.$("#qzMore")) await p.click("#qzMore");
+      else if ((await p.$("#qzGo")) && (await qNow(p)).type === type) return true;
+      else if (await p.$("#qzSkip")) await p.click("#qzSkip");
+      else return false;
+      await p.waitForTimeout(60);
+    }
+    return false;
+  };
+  // đi hết đề chỉ bằng phím: trắc nghiệm phím số của đáp án đúng, câu điền gõ đáp án; ôn luyện Enter hai lần, làm như thi một lần
+  const keyRun = async (p, exam, tag) => {
+    for (let n = 0; n < 5; n++) {
+      const s = await qNow(p);
+      if (s.type === "fill") { await p.waitForFunction(() => document.activeElement === document.querySelector("#qzFill")); await p.keyboard.type("5030"); }
+      else { const i = s.ops.indexOf(RIGHT[s.q]); if (i < 0) { ux21.problems.push(`UX21 · ${tag}: không nhận ra câu “${s.q}”`); return; } await key21(p, String(i + 1)); }
+      await key21(p, "Enter");
+      if (!exam) await key21(p, "Enter");
+    }
+    await p.waitForSelector(exam ? "#qzRecap" : ".score");
+  };
+  for (const scheme of ["light", "dark"]) {
+    const r = (ux21[scheme] = {});
+    const { c, p } = await ux21Ctx(scheme, false);
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux21.problems.push(`UX21 · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => { await p.screenshot({ path: `${OUTUX21}${n}-${scheme}.png`, fullPage: true }); ux21.shots.push(`${n}-${scheme}`); };
+    await open21(p, "#qPractice");
+    r.start = await qNow(p);
+    // tới câu trắc nghiệm 4 lựa chọn đầu tiên, không gõ phím: bấm "Bỏ qua" bằng chuột
+    await toType(p, "mc");
+    r.mc0 = await qNow(p);
+    await key21(p, "2"); r.k2 = await qNow(p);
+    await check("câu trắc nghiệm, đã gõ phím 2"); await snap("may-tinh");
+    await key21(p, "c"); r.kc = await qNow(p);
+    await key21(p, "9"); await key21(p, "x"); r.k9 = await qNow(p);
+    await p.click("#qzExit"); await p.waitForSelector("#qzNo"); await p.evaluate(() => document.activeElement.blur());
+    await key21(p, "1"); r.dlg = await qNow(p); r.dlgOpen = !!(await p.$("#qzFb .confirm"));
+    await p.click("#qzNo");
+    await key21(p, "Enter"); r.checked = await qNow(p);
+    await key21(p, "1"); r.after1 = await qNow(p);
+    // thu cửa sổ về 360px (vẫn không cảm ứng): dòng phím vừa khung
+    await p.setViewportSize({ width: 360, height: 740 });
+    await check("câu trắc nghiệm đã Kiểm tra, cửa sổ 360px"); await snap("may-tinh-360");
+    await p.setViewportSize({ width: 1366, height: 768 });
+    await key21(p, "Enter"); r.next = await qNow(p);
+    // các câu còn lại của lượt: đúng/sai, câu điền; rồi tới màn "Xem lại bài làm" (đã bỏ qua câu đầu) hay kết quả
+    r.seen = {};
+    for (let n = 0; n < 12 && !(await p.$(".score")); n++) {
+      if (await p.$("#qzMore")) { await p.click("#qzMore"); await p.waitForTimeout(60); continue; }
+      const s = await qNow(p);
+      if (s.type === "tf") { r.seen.tf = s; await key21(p, "Enter"); r.seen.tfEmpty = await qNow(p); await key21(p, "b"); r.seen.tfB = await qNow(p); await key21(p, "a"); }
+      else if (s.type === "fill") {
+        await p.waitForFunction(() => document.activeElement === document.querySelector("#qzFill"));
+        r.seen.fill = s; await p.keyboard.type("50a3"); r.seen.fillTyped = await qNow(p);
+        await p.fill("#qzFill", ""); await p.keyboard.type("5030");
+      } else { const i = s.ops.indexOf(RIGHT[s.q]); if (i < 0) break; await key21(p, String(i + 1)); }
+      await key21(p, "Enter"); await key21(p, "Enter");
+    }
+    r.endScreen = (await p.$(".score")) ? "score" : "?";
+    // một lượt nữa, chỉ bằng phím: ôn luyện (đúng hết), rồi (sáng) làm như thi
+    await open21(p, "#qPractice");
+    await keyRun(p, false, scheme + " ôn luyện");
+    r.score = await p.$eval(".score", (e) => e.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
+    await check("màn kết quả");
+    if (scheme === "light") {
+      await open21(p, "#qExam");
+      r.examFirst = (await qNow(p)).prog;
+      await keyRun(p, true, "làm như thi");
+      await key21(p, "1"); await key21(p, "Enter"); r.examRecap = !!(await p.$("#qzRecap")) && !(await p.$("#qzFb .confirm"));
+      await endRecap(p); await p.waitForSelector(".score");
+      r.examScore = await p.$eval(".score", (e) => e.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
+    }
+    await c.close();
+    // điện thoại 360px
+    const ph = await ux21Ctx(scheme, true), pp = ph.p;
+    const pcheck = async (label) => (await pp.evaluate(audit)).forEach((x) => ux21.problems.push(`UX21 · ${scheme} · điện thoại · ${label}: ${x}`));
+    r.coarse = await pp.evaluate(() => matchMedia("(hover: none) and (pointer: coarse)").matches);
+    await open21(pp, "#qPractice");
+    await toType(pp, "mc");
+    await key21(pp, "2"); r.phone = await qNow(pp);
+    await pcheck("câu trắc nghiệm, đã gõ phím 2");
+    await pp.screenshot({ path: `${OUTUX21}dien-thoai-${scheme}.png`, fullPage: true }); ux21.shots.push(`dien-thoai-${scheme}`);
+    await pp.click("#qzGo"); await pp.click("#qzGo");
+    if (await toType(pp, "fill")) { await pp.waitForFunction(() => document.activeElement === document.querySelector("#qzFill")); await pp.keyboard.type("12"); r.phoneFill = await qNow(pp); }
+    await pcheck("câu điền");
+    await ph.c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux21/<tên>.jpg); ảnh máy tính thu nửa
+    const gp = await browser.newPage({ viewport: { width: 1400, height: 400 }, deviceScaleFactor: 1 });
+    for (const n of UX21_SHOTS) {
+      if (!ux21.shots.includes(n + "-light") || !ux21.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX21}${n}-${sc}.png`).toString("base64"), w = n === "may-tinh" ? 683 : 360;
+      await gp.setViewportSize({ width: 2 * w + 32, height: 400 });
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="${w}"><img src="${img("dark")}" width="${w}"></body>`);
+      await gp.screenshot({ path: `${OUTUX21}${n}.jpg`, fullPage: true, type: "jpeg", quality: 75 });
+    }
+    await gp.close();
+  }
+  console.log("UX21:", JSON.stringify(ux21.light), "dark:", JSON.stringify(ux21.dark), "problems:", ux21.problems);
+  const ux21OK = !ux21.problems.length && UX21_SHOTS.every((n) => ux21.shots.includes(n + "-light") && ux21.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux21[sc], HINT4 = "Phím 1–4 chọn đáp án, Enter để tiếp", S = r.seen || {};
+    return r.mc0.type === "mc" && r.mc0.keys === "" && r.mc0.sel === -1
+      && r.k2.sel === 1 && r.k2.focus === 1 && r.k2.keys === HINT4 && r.k2.keysAfterOpts
+      && r.kc.sel === 2 && r.kc.focus === 2 && r.k9.sel === 2
+      && r.dlgOpen && r.dlg.sel === 2
+      && r.checked.sel === 2 && r.checked.go !== "Kiểm tra" && !!r.checked.fb && r.after1.sel === 2 && r.after1.go === r.checked.go
+      && r.next.prog !== r.checked.prog
+      && S.tf && S.tfEmpty.sel === -1 && /^Bạn trả lời trước/.test(S.tfEmpty.fb) && S.tfEmpty.go === "Kiểm tra" && S.tf.keys === "Phím 1–2 chọn đáp án, Enter để tiếp" && S.tfB.sel === 1 && S.tfB.ops[1] === "Sai"
+      && S.fill && S.fill.keys === null && S.fill.fillFocus && S.fillTyped.fill === "50a3" && S.fillTyped.sel === -1
+      && r.endScreen === "score"
+      && r.score === "10/10"
+      && (sc !== "light" || (r.examFirst === "Câu 1/5" && r.examRecap && r.examScore === "10/10"))
+      && r.coarse && r.phone.sel === 1 && r.phone.keys === "" && !!r.phoneFill && r.phoneFill.fill === "12" && r.phoneFill.sel === -1;
+  });
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -7974,7 +8133,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
