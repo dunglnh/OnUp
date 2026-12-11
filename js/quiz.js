@@ -1,13 +1,14 @@
 /* Bộ làm bài chung cho các ngân hàng câu hỏi (đề có sẵn trong data/banks/ và ngân hàng do quản trị viên nhập).
-   Quiz.run(el, bank, {mode:"exam"|"practice", onExit, onFinish, name?, previous?}) → {stop(), busy(), answered(), submit(), count(), exam, retry}
+   Quiz.run(el, bank, {mode:"exam"|"practice", onExit, onFinish, name?, previous?}) → {stop(), busy(), answered(), submit(), count(), left(), exam, retry}
      busy(): đang làm dở (làm như thi chưa nộp, hoặc ôn luyện đã trả lời hoặc bỏ qua ít nhất một câu);
-     answered(): số câu đã trả lời (câu bấm "Bỏ qua" không tính); submit(): nộp bài như bấm Nộp; count(): số câu của lượt đang làm.
+     answered(): số câu đã trả lời (câu bấm "Bỏ qua" không tính); submit(): nộp bài như bấm Nộp; count(): số câu của lượt đang làm;
+     left(): [số câu chấm tự động còn trống, số câu tự luận còn trống] như lời hỏi khi nộp bài (Phiên UX18b, X78).
      Nút trên cùng (Phiên UX5, X6): ôn luyện "← Thoát" (#qzExit); làm như thi "Nộp bài" (#qzSubmit, bên phải). Cả hai hỏi lại trong
      trang trước (chưa trả lời câu nào thì hỏi "Thoát đề?"). Ôn luyện đã trả lời: hộp hỏi ghi số câu đã làm, có link #qzLater "Để sau,
      lần tới làm tiếp →" giữ lượt dở (Phiên UX24, X71; xem confirmExit). Chip đồng hồ "Còn 12:30" (#qzTimer, role="timer", aria-label
      "Thời gian còn lại", X7) và tiến độ "Câu 9/25" (#qzProg).
      Bàn phím (Phiên UX21, X60): câu nhiều lựa chọn phím 1–9, A–J chọn lựa chọn; Enter bấm nút chính #qzGo; dòng #qzKeys sau lần gõ phím
-     đầu tiên (xem keyFor).
+     đầu tiên (xem keyFor); ôn luyện, sau Kiểm tra thì không có dòng đó (Phiên UX18b, X91).
      Chưa trả lời câu nào (kể cả khi hết giờ) thì nộp bài không gọi onFinish: không lưu điểm.
      Bỏ qua rồi quay lại, bảng số câu (Phiên 9n, L38, L39; flow ở docs/SUA-LOI-CHAY-THU.md mục 2, thiết kế ở docs/CAI-TIEN-UX-2X.md mục 3):
      #qzProg là nút mở bảng số câu #qzGrid (ô .qz-cell theo trạng thái chưa làm, bỏ qua, đã trả lời, đã làm, đúng, chưa đúng; bấm ô thì
@@ -212,9 +213,14 @@
       appExam: (m) => `Làm như thi · ${m} phút`, appExamNote: "Tính giờ như ở trường, chấm điểm khi nộp bài.",
       // lượt dở (Phiên UX16, X52): thẻ #qResume của màn mở đề (m: số phút còn lại khi làm như thi; n: số câu còn lại), hộp hỏi #qRestart
       appResume: (m, n) => (m ? `Làm tiếp · còn ${m} phút` : `Làm tiếp · còn ${n} câu`), appResumeNote: (k, n) => `Đã làm ${k}/${n} câu. Câu trả lời lưu trên máy này.`,
-      appRestart: { ask: (k, n) => `Bắt đầu lại từ câu 1? Lượt đang làm dở (${k}/${n} câu) sẽ bị bỏ.`, yes: "Bắt đầu lại", no: "Thôi" },
+      // lượt dở ở trang cả đề (all: true; đề làm ra giấy, Phiên UX18b, X77): không đếm câu (con làm trên giấy); m: số phút còn lại, 0 khi không có giờ.
+      // Dòng của thẻ #qResume và dòng lí do của thẻ #todayResume ở Hôm nay (js/app.js, cột vi); askPaper: hộp #qRestart của lượt đó
+      appResumePaper: (m) => (m ? `Bạn đang làm đề ra giấy, còn ${m} phút.` : "Bạn đang làm đề ra giấy."),
+      appRestart: { ask: (k, n) => `Bắt đầu lại từ câu 1? Lượt đang làm dở (${k}/${n} câu) sẽ bị bỏ.`, askPaper: "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ.", yes: "Bắt đầu lại", no: "Thôi" },
       appLeaveNone: { ask: "Thoát đề?", note: "Bạn chưa làm câu nào nên không lưu điểm.", yes: "Thoát", no: "Làm tiếp" },
       appLeaveExam: { ask: "Nộp bài và rời trang?", note: "Câu chưa làm tính là sai.", yes: "Nộp bài", no: "Làm tiếp" },
+      // hộp rời trang khi làm như thi mà câu còn trống chỉ là câu tự luận (Phiên UX18b, X78; đếm như hộp nộp bài, essayLeft): thay note của appLeaveExam
+      appLeaveEssay: (n) => `Bạn chấm ${n} câu tự luận ngay sau khi nộp.`,
       appLeavePractice: { ask: "Dừng ôn và rời trang?", note: "Kết quả các câu đã làm được lưu lại.", yes: "Dừng ôn", no: "Ôn tiếp" },
       appLeaveRetry: { ask: "Dừng ôn lại và rời trang?", note: "Lượt ôn lại câu sai không lưu điểm.", yes: "Dừng", no: "Ôn tiếp" },
       appLoading: "Đang tải đề…", appOpening: "Đang mở bài ôn…", appLoadFail: "Chưa tải được đề này. Bạn kiểm tra mạng rồi bấm Thử lại nhé.",
@@ -300,9 +306,11 @@
       appChoose: "Choose a mode", appPractice: "Practice", appPracticeNote: "See the answer and guide right after each question. No timer.",
       appExam: (m) => `Test mode · ${m} minutes`, appExamNote: "Timed like at school, scored when you finish.",
       appResume: (m, n) => (m ? `Continue · ${m} ${+m === 1 ? "minute" : "minutes"} left` : `Continue · ${n} left`), appResumeNote: (k, n) => `${k} of ${n} done. Your answers are saved on this device.`,
-      appRestart: { ask: (k, n) => `Start again from question 1? Your unfinished attempt (${k} of ${n}) will be dropped.`, yes: "Start again", no: "Cancel" },
+      appResumePaper: (m) => (m ? `You are doing this test on paper, ${m} ${+m === 1 ? "minute" : "minutes"} left.` : "You are doing this test on paper."),
+      appRestart: { ask: (k, n) => `Start again from question 1? Your unfinished attempt (${k} of ${n}) will be dropped.`, askPaper: "Start again from the beginning? The test you are doing on paper will be dropped.", yes: "Start again", no: "Cancel" },
       appLeaveNone: { ask: "Exit the test?", note: "You haven't answered any questions, so no score is saved.", yes: "Exit", no: "Keep going" },
       appLeaveExam: { ask: "Finish the test and leave?", note: "Unanswered questions count as wrong.", yes: "Finish test", no: "Keep going" },
+      appLeaveEssay: (n) => `You mark ${n} writing ${n === 1 ? "question" : "questions"} right after you finish.`,
       appLeavePractice: { ask: "End practice and leave?", note: "Your answers so far will be saved.", yes: "End practice", no: "Keep practising" },
       appLeaveRetry: { ask: "Stop reviewing and leave?", note: "Reviewing your mistakes is not scored.", yes: "Stop", no: "Keep going" },
       appLoading: "Loading the test…", appOpening: "Opening the lesson…", appLoadFail: "Can't load this test. Check your internet and tap Try again.",
@@ -1199,6 +1207,8 @@
       function reveal() {
         const a = S.ans[S.i], g = a.g, pts = a.pts;
         S.checked = true; go.textContent = nextLabel(); if ($("#qzSkip")) $("#qzSkip").hidden = true;
+        // sau Kiểm tra không có dòng phím (Phiên UX18b, X91): phím số không đổi được đáp án nữa; Enter vẫn sang câu tiếp như nút chính
+        if ($("#qzKeys")) $("#qzKeys").remove();
         if (q.type === "essay") {
           $("#qzEssay").readOnly = true;
           fb.innerHTML = `<div class="expl pre"><b>${L.guide}</b> ${nbNum(esc(q.x || L.noGuide))}</div>${rubricHtml(S.i)}${reportHtml(q)}`;
@@ -1278,9 +1288,14 @@
     /* Lời hỏi khi nộp bài (làm như thi; Phiên UX18, X56, khung W2): câu còn trống đếm riêng hai loại, không tính câu đang mở có lựa chọn đã
        đủ (nộp thì ghi): câu chấm tự động "Còn 1 câu chưa làm, sẽ tính là sai." (leftWarn), câu tự luận "4 câu tự luận: bạn chấm ngay sau khi
        nộp, theo thang điểm của từng ý." (essayLeft; tự chấm ở màn kết quả, không tính là sai). Đề không có câu tự luận: như trước UX18. */
-    function leftAsk() {
+    // [số câu chấm tự động còn trống, số câu tự luận còn trống]; cũng là h.left() cho hộp rời trang của app (Phiên UX18b, X78)
+    function leftCount() {
       const b = blanks().filter((i) => !(i === S.i && pending())), e = b.filter((i) => qs[i].type === "essay").length;
-      return [b.length - e ? L.leftWarn(b.length - e) : "", e ? L.essayLeft(e) : ""].filter(Boolean).join(" ");
+      return [b.length - e, e];
+    }
+    function leftAsk() {
+      const [a, e] = leftCount();
+      return [a ? L.leftWarn(a) : "", e ? L.essayLeft(e) : ""].filter(Boolean).join(" ");
     }
     /* Trang cả đề (Phiên UX18, X56; khung W1): đọc cả đề theo thứ tự, không có ô trả lời. Đầu trang .all-head: tên đề (.label.as-is) và dòng
        "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." (đề có câu chấm tự động: chỉ câu đầu). Mỗi bài một thẻ
@@ -1627,6 +1642,7 @@
     h.busy = () => !S.done && (exam || S.ans.some(Boolean));
     h.count = () => qs.length;
     h.answered = answeredNow;
+    h.left = leftCount;
     h.submit = finish;
     if (!qs.length) { h.stop(); el.innerHTML = `<div class="panel"${LANG}>${L.emptyBank}</div>`; return h; }
     if (opts.onStart) opts.onStart();

@@ -2,7 +2,7 @@
 
 > **Tìm nhanh:** tiến độ từng khối, từng mốc: bảng “Tiến độ” ở đầu mục 1 · phiên làm đề, dò sách, kĩ thuật cho đề: hàng đợi ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (mở từ trên xuống) · phiên sửa lỗi: mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) · việc của chủ app: mục 2 · thứ tự các phiên: mục 3 · lời giao việc phiên giao diện, chuẩn bị bán: mục 4 · đã xong: mục 1.
 
-> **Trạng thái (11/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #426 (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
+> **Trạng thái (11/12/2026):** trang thật https://dunglnh.github.io/OnUp/ chạy bản đám mây từ 17/10/2026 (PR #27), chỉ dành cho gia đình được mời. Đã gộp tới PR #426; PR #427 (Phiên UX18b) chờ chủ app Merge (bảng “Đã xong” ở mục 1). Phiên xong chỉ sửa ngày và số PR ở dòng này.
 
 > **Đã chốt 18/10/2026, đổi mốc 21/10/2026:** đủ đề lớp 4–12 và rà xong trong tháng 2/2027; từ đầu tháng 3/2027 mời khách tiềm năng dùng thử miễn phí đến hết các kì thi của năm học 2026–2027 (kì cuối là thi tốt nghiệp THPT, dự kiến 11–12/6/2027); mở bán chính thức từ tháng 6/2027 nếu không vướng thủ tục hành chính (thay mốc “bán khi đủ đề lớp 4–12, khoảng cuối năm học 2028–2029” của ngày 18/10; nhịp cần, mốc kiểm tra và cách lùi khi chậm ở mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); trong thời gian dùng thử và đến lúc bán, gói Miễn phí giữ như hiện nay (5 hồ sơ, mọi đề; bảng `plans` không đổi), hạn mức hai gói lúc bán chốt sau (giữa tháng 5/2027); các phiên chuẩn bị G0, B1 làm trước khi mở dùng thử, B2, B4, G1 trước khi bán (mục 3); Supabase giữ gói Free đến khi bắt đầu thu tiền (chủ app xuất CSV hằng tuần, mở app mỗi tuần); trang công khai chỉ dành cho gia đình được mời, gia đình dùng thử cũng do chủ app tạo tài khoản (màn đăng nhập có dòng “Chưa có tài khoản?”, Phiên S1; muốn mở tự đăng kí thì đổi quyết định này trước, việc 9 ở mục 2); câu sai báo bằng nút trong app (Phiên R1), GitHub Issues chỉ còn cho chủ app; không ghi giá bán, chi phí hay so sánh đối thủ vào repo. Thiết kế gói: mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md).
 
@@ -56,7 +56,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 và bảy phiên gi�
 
 | Việc | Hạn | Tình hình |
 |---|---|---|
-| Giao diện 4.x: UX18b, UX26, UX27, UX28 | 31/12/2026 (UX18b); 31/1/2027 (UX26, UX27); 28/2/2027 (UX28) (mục 3) | UX22, UX23a, UX23b kiểm thử 8/12/2026; UX17, UX23c, UX16, UX20 kiểm thử 9/12/2026; UX24, UX18, UX19, UX21 (PR #409, #413, #420, #422) kiểm thử 11/12/2026; Phiên UI3 (màu Cổ vịt) đã gộp (PR #424); UX26–UX28 chủ app chọn 11/12/2026, khung P1, K1–K4, M1–M6 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) |
+| Giao diện 4.x: UX18b, UX26, UX27, UX28 | 31/12/2026 (UX18b); 31/1/2027 (UX26, UX27); 28/2/2027 (UX28) (mục 3) | UX22, UX23a, UX23b kiểm thử 8/12/2026; UX17, UX23c, UX16, UX20 kiểm thử 9/12/2026; UX24, UX18, UX19, UX21 (PR #409, #413, #420, #422) kiểm thử 11/12/2026; UX18b (PR #427) chờ kiểm thử thiết kế; Phiên UI3 (màu Cổ vịt) đã gộp (PR #424); UX26–UX28 chủ app chọn 11/12/2026, khung P1, K1–K4, M1–M6 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) |
 | Sửa lỗi | khi có | chưa có phiên chờ làm; mã lỗi mới tiếp theo L56 ([SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md)) |
 | So đề kiểm tra chung của Sở với kho cuối năm lớp 5, 9, 12 (lượt PO) | so trước 15/1/2027; phiên bổ sung xong trước 6/4/2027 | 8 tỉnh, thành đã công bố lịch (đến 9/12/2026); đề chung lớp 9 tự luận 90 phút, đề cuối kì của app 45 phút, chủ yếu câu chấm tự động; chưa so |
 | Lịch cuối kì I của lớp 5, 9, 12 trong app | trước 18/12/2026 | lịch mặc định là khoảng dự kiến (lớp 5 từ 28/12, muộn hơn Hà Nội 18/12, TP.HCM 21–22/12); máy đang dùng không tự nhận ngày mới: chủ app nhắn các gia đình có con lớp 5, 9, 12 sửa ngày trong Khu phụ huynh (việc 7) |
@@ -405,6 +405,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8 và bảy phiên gi�
 | #422 | Phiên UX21 · Làm đề bằng bàn phím (X60) |
 | #424 | Phiên UI3 · Màu Cổ vịt, giao diện sáng mặc định, công tắc Sáng/Tối/Theo máy, màn chờ hải cẩu (PD làm code, chủ app chọn 11/12/2026) |
 | #426 | Phiên N8-gk2-tin-congnghe: ngân hàng Tin học 8, Công nghệ 8 giữa kì II, 100 câu; tests/tin-congnghe8-gk2.js |
+| #427 | Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra (X77–X79, X91) |
 
 </details>
 
@@ -469,7 +470,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 | 3 | 28/2/2027 | **G0 · Chuẩn bị dùng thử** → **B1 · Chuyển hosting sang Cloudflare Pages, repo riêng tư** | | trước khi mở dùng thử (đầu tháng 3/2027); lời giao việc ở mục 4 |
 | 4 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
 | 5 | 31/8/2027 | Rà đề theo sách chỉnh sửa năm 2027 (dự trù khoảng 15 phiên, theo danh mục Bộ công bố); Lịch 2027–2028 (khi Bộ, Sở công bố khung năm học); gộp bài ôn dạng trang vào ngân hàng | | trước năm học 2027–2028: khách mua từ tháng 6/2027 dùng đề cho năm học đó (mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Sách”) |
-| — | trước 31/12/2026 | **Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra** (X77–X79, X91; PD tìm ra khi kiểm thử thiết kế UX18, UX19, UX21, 11/12/2026) | | lời giao việc ở mục 4 (PD viết 11/12/2026); đề xuất ở mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), đoạn “Đợt UAT 11/12/2026”; chỉ đổi chữ, cách đếm; sửa `js/` nên chủ app Merge |
+| — | trước 31/12/2026 | **Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra** (X77–X79, X91; PD tìm ra khi kiểm thử thiết kế UX18, UX19, UX21, 11/12/2026; đã làm ở PR #427, 11/12/2026, chờ kiểm thử thiết kế) | | lời giao việc ở mục 4 (PD viết 11/12/2026); đề xuất ở mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), đoạn “Đợt UAT 11/12/2026”; chỉ đổi chữ, cách đếm; sửa `js/` nên chủ app Merge |
 | — | trước 31/1/2027 | **Phiên UX26 · Bớt vẻ “app dựng sẵn”** (X80–X82, X87; chủ app chọn 11/12/2026) | UX18b | lời giao việc ở mục 4 (PD viết 11/12/2026); khung P1, P1b ở Figma; sửa `js/`, `css/` nên chủ app Merge |
 | — | trước 31/1/2027 | **Phiên UX27 · Một tên cho mỗi thứ trong tài khoản gia đình** (X83; chủ app chọn 11/12/2026: vai ghi “Phụ huynh”) | UX26 | lời giao việc ở mục 4; khung K1–K4 ở Figma; chỉ bản đám mây; sửa `js/`, `admin.html` nên chủ app Merge |
 | — | trước 28/2/2027 | **Phiên UX28 · Báo câu sai có người nhận, có hồi âm** (X84; chủ app chọn 11/12/2026, cả năm ý) | UX27 | lời giao việc ở mục 4; khung M1–M6 ở Figma; thêm cột ở `question_reports`: chủ app chạy `supabase/cap-nhat-ux28.sql` sau khi Merge |
@@ -500,7 +501,7 @@ Chỉ giữ lời giao việc của phiên chưa làm (phiên UX, UI đã xong t
 
 **Ghi tài liệu (Phiên D1, 26/11/2026; áp dụng cho mọi phiên, cả lời giao việc viết trước đó ghi “Sửa CLAUDE.md, mục …”):** phiên thêm, sửa tính năng ghi mô tả chi tiết vào mục 9 “Chi tiết cho người làm code” của [TINH-NANG.md](TINH-NANG.md) (mỗi tính năng một mục con cùng tên với mục ở CLAUDE.md), các bước kiểm thử của `tests/e2e.js`, `tests/supabase/cloud-e2e.js` vào mục 4 của `tests/README.md` (mỗi bước một mục con theo tên bước trong script); CLAUDE.md chỉ thêm quy tắc chung và dòng trỏ, giữ dưới 80 KB (`wc -c CLAUDE.md`).
 
-<details><summary>Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra (PD tìm ra khi kiểm thử thiết kế 11/12/2026; trước 31/12/2026)</summary>
+<details><summary>Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra (PD tìm ra khi kiểm thử thiết kế 11/12/2026; trước 31/12/2026; đã làm ở PR #427, chờ kiểm thử thiết kế)</summary>
 
 **Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra (X77–X79, X91)**
 > Đọc CLAUDE.md (bảng chữ `TXT`; “Làm bài tập trung”, nhất là lượt dở và trang cả đề của đề tính điểm; “Chốt rời trang”; “Con biết mình đã ôn đến đâu”), mục 4 của docs/CAI-TIEN-UX-4X.md, đoạn “Đợt UAT 11/12/2026” (X77–X79, X91), và mục 6 của file đó (kiểm thử UX18, UX19, UX21 ngày 11/12/2026). Làm:

@@ -437,10 +437,9 @@
   }
   /* Kì thi lớn (Phiên UX19, X57): kì "thi-khac" đầu tiên đang diễn ra hoặc sắp tới của khối con (thi vào 10, thi tốt nghiệp) mà mọi đề cố
      định của kì cho con là đề thi thử (đề tính điểm, mockOnly; sau UX20 chỉ môn con học với kì đó: practiceFor, studySet). Trả
-     { e, pr, last, short, mock }: pr: progressOf chỉ đếm đề ("Đề thi thử đã làm 2/16"); last: kết quả chấm tự động gần nhất của các đề
-     đó (graded: không tính điểm tự chấm, như thẻ "Lần trước"; không tính lượt dừng giữa chừng), null khi chưa có (Toán 9 thi vào 10 toàn
-     câu tự luận nên không có); short, mock: tên ngắn theo mã kì của đề (kiOf): "Thi vào 10", "Thi thử vào 10"; "Thi tốt nghiệp", "Thi
-     thử tốt nghiệp"; kì khác: tên kì. Không có thì null. Dùng ở Hôm nay (#bigExam, bigExamCard), thẻ của con (kidCard) và tin nhắn tuần
+     { e, pr, last, short, mock }: pr: progressOf chỉ đếm đề ("Đề thi thử đã làm 2/16"); last: chữ điểm của lần làm gần nhất các đề đó
+     (bigLast: "6,5/10", "7,5/10 (tự chấm)"…; không tính lượt dừng giữa chừng), null khi chưa có; short, mock: tên ngắn theo mã kì của đề
+     (kiOf): "Thi vào 10", "Thi thử vào 10"; "Thi tốt nghiệp", "Thi thử tốt nghiệp"; kì khác: tên kì. Không có thì null. Dùng ở Hôm nay (#bigExam, bigExamCard), thẻ của con (kidCard) và tin nhắn tuần
      (reportMsg). results: mọi kết quả của con (Store.resultsFor, chưa lọc graded). */
   const BIG_KI = { vao10: ["Thi vào 10", "Thi thử vào 10"], tn: ["Thi tốt nghiệp", "Thi thử tốt nghiệp"] };
   function bigExam(s, results) {
@@ -448,15 +447,30 @@
       if (e.kind !== "thi-khac" || (status(e) !== "now" && status(e) !== "future")) continue;
       const bks = practiceFor(e, s.grade, s).bks.filter((b) => !b.pool);
       if (!mockOnly({ mods: [], bks })) continue;
-      const ids = new Set(bks.map((b) => b.id)), at = (r) => new Date(r.at).getTime();
-      const last = graded(results).filter((r) => r.source === "bank" && ids.has(r.refId) && !isPart(r)).sort((a, b) => at(b) - at(a))[0] || null;
+      const last = bigLast(results, new Set(bks.map((b) => b.id)));
       const [short, mock] = BIG_KI[bks.map((b) => kiOf(b.id)).find((k) => BIG_KI[k])] || [e.title, e.title];
       return { e, pr: progressOf(e, s, results, true), last, short, mock };
     }
     return null;
   }
-  // điểm của lần làm gần nhất: "6,5/10"; đề có tự luận ghi phần app chấm trên thang của phần đó, như ptsTxt: "2,5/3 điểm phần app chấm"
-  const bigPts = (r) => (autoRes(r) ? `${nf(r.r)}/${nf(autoRes(r))} điểm phần app chấm` : `${nf(r.r)}/${nf(r.t)}`);
+  /* Điểm của lần làm gần nhất các đề thi thử của kì thi lớn (ids: mã đề), chữ để ghi sau "gần nhất " (Phiên UX19; UX18b, X79), lượt dừng
+     giữa chừng không tính; null khi chưa có:
+     - đề chỉ chấm tự động (Vật lí 12 thi thử tốt nghiệp): "6,5/10";
+     - đề có cả câu chấm tự động và câu tự luận (Ngữ văn thi thử, autoRes): cộng như màn kết quả, kết quả chấm tự động (r: điểm phần app
+       chấm, t: thang của đề) cộng điểm tự chấm của cùng lượt (kết quả "self" cùng mã đề, lưu sau nó khi làm như thi, ngay trước nó khi ôn
+       luyện: từ PAIR_MS trước trở đi): "10/10"; chưa tự chấm thì như thẻ "Lần trước": "2,5/3 điểm phần app chấm";
+     - đề chỉ có tự luận (Toán 9 thi thử vào 10, làm ra giấy; chỉ có kết quả "self", r, t tính bằng phần tư điểm): "7,5/10 (tự chấm)".
+     Lượt nào lưu sau cùng (lượt có hai phần: lần lưu sau của hai kết quả) thì là gần nhất. */
+  const PAIR_MS = 60 * 1000;
+  function bigLast(results, ids) {
+    const at = (r) => new Date(r.at).getTime();
+    const mine = results.filter((r) => r.source === "bank" && ids.has(r.refId) && !isPart(r)).sort((a, b) => at(b) - at(a));
+    const A = mine.find((r) => !isSelf(r)), S = mine.find((r) => isSelf(r) && !(scaleOf(r.refId) || [])[1]);
+    const SA = A && autoRes(A) ? mine.find((r) => isSelf(r) && r.refId === A.refId && at(r) >= at(A) - PAIR_MS) : null;
+    const a = A ? { at: Math.max(at(A), SA ? at(SA) : 0), txt: SA ? `${nf(A.r + SA.r / 4)}/${nf(A.t)}` : autoRes(A) ? `${nf(A.r)}/${nf(autoRes(A))} điểm phần app chấm` : `${nf(A.r)}/${nf(A.t)}` } : null;
+    const s = S ? { at: at(S), txt: `${nf(S.r / 4)}/${nf(S.t / 4)} (tự chấm)` } : null;
+    return a && (!s || a.at >= s.at) ? a.txt : s ? s.txt : null;
+  }
   const whenTxt = (e) => (status(e) === "now" ? "đang diễn ra" : "còn " + daysTo(e) + " ngày");
   function bySubject(list) {
     const m = {};
@@ -1388,10 +1402,10 @@
   }
   /* Lượt dở thành bài chính của Hôm nay (Phiên UX16, X52; khung U3): lượt lưu gần nhất (list: Resume.list) của một đề của khối con (đề có
      sẵn, đề tự soạn, đề trộn) hay một chủ đề trong danh mục (SEED_TOPICS); lượt của đề, chủ đề không còn thì bỏ qua. { kind: "resume", id,
-     ref?, href, go, title, k, n, minutes, why, tip, ev, topic? }: title là tên ngắn ("Toán · Đề 3", "Tiếng Việt · Danh từ"); k/n: số câu đã
+     ref?, href, go, title, k, n, paper, minutes, why, tip, ev, topic? }: title là tên ngắn ("Toán · Đề 3", "Tiếng Việt · Danh từ"); k/n: số câu đã
      làm trên số câu của lượt; minutes: số phút còn lại khi làm như thi (0: ôn luyện); go: vào thẳng câu đang mở (?cach=tiep); why: "Bạn đang
-     làm dở: 6/25 câu, còn 38 phút." (ôn luyện: "… 3/10 câu."); ev: kì của nhóm có nút vàng ở tab Bài ôn (kì thường chưa qua đầu tiên có đề,
-     chủ đề đó; không có thì nhóm "Đề khác", "Chủ đề khác"); lượt của chủ đề có thêm ref và topic (dòng chủ đề tô vàng, như topicItem). */
+     làm dở: 6/25 câu, còn 38 phút." (ôn luyện: "… 3/10 câu."; paper, lượt ở trang cả đề: "Bạn đang làm đề ra giấy, còn 120 phút.");
+     ev: kì của nhóm có nút vàng ở tab Bài ôn (kì thường chưa qua đầu tiên có đề, chủ đề đó; không có thì nhóm "Đề khác", "Chủ đề khác"); lượt của chủ đề có thêm ref và topic (dòng chủ đề tô vàng, như topicItem). */
   function resumePick(s, list) {
     const g = +s.grade, evs = Store.events(g).filter((e) => e.kind !== "moc" && status(e) !== "past");
     const evOf = (has) => evs.find((e) => e.kind !== "ioe" && has(e)) || evs.find(has) || null;
@@ -1412,8 +1426,11 @@
         const ev = evOf((e) => examItems(e, g).bks.some((y) => y.id === id)), bks = ev ? examItems(ev, g).bks : Store.banks(g);
         it = { href: "#/quiz/" + id, title: shortName(bks.find((y) => y.id === id) || b, bks, !ev), minutes: resumeMin(x, b), ev };
       }
-      return Object.assign(it, { kind: "resume", id, go: it.href + "?cach=tiep", k, n, tip: "đang làm dở",
-        why: `Bạn đang làm dở: ${k}/${n} câu${it.minutes ? `, còn ${it.minutes} phút` : ""}.` });
+      // lượt ở trang cả đề (all: true; đề làm ra giấy, Phiên UX18b, X77): "Bạn đang làm đề ra giấy, còn 120 phút." (không đếm câu; Hôm nay
+      // là chữ tiếng Việt: cột vi của Quiz.TXT, như thẻ #qResume)
+      const paper = x.all === true;
+      return Object.assign(it, { kind: "resume", id, go: it.href + "?cach=tiep", k, n, paper, tip: "đang làm dở",
+        why: paper ? Quiz.TXT.vi.appResumePaper(it.minutes) : `Bạn đang làm dở: ${k}/${n} câu${it.minutes ? `, còn ${it.minutes} phút` : ""}.` });
     }
     return null;
   }
@@ -1517,7 +1534,7 @@
      chính đã có một nút chính, một phụ, một thứ ba; đề thi thử ở tab Bài ôn, bên "Làm đề như thi"). Dòng đầu biểu tượng icon/target và
      "Thi tuyển sinh vào lớp 10 · còn 175 ngày" (đậm); dòng nhỏ "1/6/2027 (dự kiến) · Toán, Ngữ văn, Tiếng Anh" (ngày đầu kì; môn: môn thi
      của kì mà con học, studySet; thi tốt nghiệp khi con chưa chọn môn thi: "Toán, Ngữ văn và 2 môn tự chọn"; quá 4 môn: "A, B, C và N môn
-     khác"); "Đề thi thử đã làm 0/16" (bigExam.pr), có điểm thì " · gần nhất 6,5/10" (bigPts); thanh .bar 8px. big: bigExam(s, …). */
+     khác"); "Đề thi thử đã làm 0/16" (bigExam.pr), có điểm thì " · gần nhất 6,5/10" (bigExam.last, bigLast); thanh .bar 8px. big: bigExam(s, …). */
   function bigExamCard(s, big) {
     const { e, pr, last } = big, st = studySet(s, e), subs = (e.subjects || []).filter((x) => !st || st.has(x));
     const subTxt = isTnEv(e) && !tnSubj(s).length ? `${TN_MUST.join(", ")} và ${TN_MAX} môn tự chọn`
@@ -1525,7 +1542,7 @@
     return `<section class="panel big-ex" id="bigExam" aria-labelledby="bigExamH">
       <div class="big-ex-head">${ICO(P_TARGET)}<b id="bigExamH">${nb(esc(e.title) + " · " + whenTxt(e))}</b></div>
       <span class="small muted">${nb(esc(dmy(e.start) + (e.tentative ? " (dự kiến)" : "") + (subTxt ? " · " + subTxt : "")))}</span>
-      <span class="small" id="bigExamProg">${nb(`Đề thi thử đã làm ${pr.done}/${pr.total}` + (last ? " · gần nhất " + esc(bigPts(last)) : ""))}</span>
+      <span class="small" id="bigExamProg">${nb(`Đề thi thử đã làm ${pr.done}/${pr.total}` + (last ? " · gần nhất " + esc(last) : ""))}</span>
       ${progBar(pr.done, pr.total, `Đã làm ${pr.done} trên ${pr.total} đề thi thử`)}</section>`;
   }
   function goModes(pk, done) {
@@ -1534,7 +1551,7 @@
     const btn = (id, cls, href, ic, head, note) => `<a class="btn ${cls} go" id="${id}" href="${esc(href)}">${ICO(ic)}<span class="grow"><b>${head}</b> <small>${note}</small></span></a>`;
     const group = (label, html) => `<div class="go-modes" role="group" aria-label="${label}">${html}</div>`;
     const on = (x) => x.href + "?cach=on-luyen", href = (c) => `#/quiz/${m.id}?cach=${c}`, exam = nb(`Làm như thi · ${m.minutes} phút`);
-    if (m.kind === "resume") return group("Làm tiếp", btn("todayResume", "main", m.go, P_PLAY, "Làm tiếp", m.minutes ? `còn ${m.minutes} phút` : `còn ${m.n - m.k} câu`)
+    if (m.kind === "resume") return group("Làm tiếp", btn("todayResume", "main", m.go, P_PLAY, "Làm tiếp", m.minutes ? `còn ${m.minutes} phút` : m.paper ? "làm ra giấy" : `còn ${m.n - m.k} câu`)
       + `<a class="linkbtn" id="todayOther" href="#/practice?cach=chu-de">Chọn chủ đề khác →</a>`);
     if (m.kind === "topic") return group("Bắt đầu ôn", btn("todayTopic", done ? "ghost" : "main", on(m), P_BOOK, `Ôn ${m.n} câu`, "Xem đáp án sau mỗi câu")
       + `<a class="linkbtn" id="todayOther" href="#/practice?cach=chu-de">Chọn chủ đề khác →</a>`);
@@ -1705,7 +1722,7 @@
     }
     // kì thi lớn (Phiên UX19, X57): đã làm ít nhất một đề thi thử thì "• Thi thử vào 10: 2/16 đề, gần nhất 6,5/10." (theo hôm nay, như dòng trên)
     const big = bigExam(s, Store.resultsFor(s.id));
-    if (big && big.pr.done) out.push(`• ${big.mock}: ${big.pr.done}/${big.pr.total} đề${big.last ? ", gần nhất " + bigPts(big.last) : ""}.`);
+    if (big && big.pr.done) out.push(`• ${big.mock}: ${big.pr.done}/${big.pr.total} đề${big.last ? ", gần nhất " + big.last : ""}.`);
     tips.filter((x) => x.k !== "exam" && x.k !== "topics").slice(0, 2).forEach((x, i) => {
       const lines = (x.ms || [x.m || x.t]).map((t) => "• Gợi ý: " + t);
       const line = lines.find((l) => out.concat(l, end).join("\n").length <= MSG_MAX) || (i ? null : lines[lines.length - 1]);
@@ -1841,7 +1858,7 @@
        kì ở dòng trên thì không ghi lại số ngày ("Thi vào 10 · đề thi thử 2/16") */
     const big = bigExam(c, mine);
     if (big) ev += `<span class="kid-ev big">${ICO(P_TARGET)}<span>${nb(esc(big.short) + (nx && nx.id === big.e.id ? "" : " " + whenTxt(big.e))
-      + ` · đề thi thử ${big.pr.done}/${big.pr.total}` + (big.last ? " · gần nhất " + esc(bigPts(big.last)) : ""))}</span></span>`;
+      + ` · đề thi thử ${big.pr.done}/${big.pr.total}` + (big.last ? " · gần nhất " + esc(big.last) : ""))}</span></span>`;
     return `<a class="panel kid" href="#/child/${esc(c.id)}" data-child="${esc(c.id)}" aria-label="Báo cáo của ${esc(c.name)}">
       <span class="row between"><span class="row" style="gap:10px">${avatar(c)}<span class="stack tight"><b>${esc(c.name)}</b><span class="small muted">${esc(gradeTxt(c))}${esc(lockTag(c))}</span></span></span><span class="chev" aria-hidden="true">›</span></span>
       <span class="stats">
@@ -2265,6 +2282,8 @@
     let R = u.role === "student" ? Resume.get(u.id, b.id) : null;
     if (R && !Quiz.canResume(b, R)) { Resume.drop(u.id, b.id); R = null; }
     const kR = R ? resumeDone(R) : 0, nR = R ? R.keys.length : 0, modeR = R && R.mode === "exam" && b.minutes ? "exam" : "practice";
+    // lượt dở ở trang cả đề (all: true; đề làm ra giấy, Phiên UX18b, X77): thẻ #qResume, hộp #qRestart không đếm câu
+    const paperR = !!R && R.all === true;
     // hist đọc lại mỗi lần rút: "Làm đề khác" tính cả lượt vừa làm xong
     const hist = () => (b.topic != null ? topicHist(u, b) : b.pool && u.role === "student" ? poolHist(u, b) : null);
     let drawn = b.pool ? Quiz.draw(b, hist(), lang) : null;
@@ -2295,7 +2314,7 @@
         ${drawn && drawn.notes.length ? `<p class="small" id="qNotes">${L.appNotes(esc(drawn.notes.join("; ")))}</p>` : ""}</section>
       ${prevCard}
       <div class="label" id="qModes">${L.appChoose}</div>
-      <div class="modes" role="group" aria-labelledby="qModes">${R ? modeCard("qResume", P_PLAY, nb(esc(L.appResume(resumeMin(R, b), nR - kR))), esc(L.appResumeNote(kR, nR)), true) : ""}${modeCard("qPractice", P_BOOK, L.appPractice, L.appPracticeNote, !R)}${b.minutes ? modeCard("qExam", P_CLOCK, nb(esc(L.appExam(b.minutes))), L.appExamNote) : ""}</div>
+      <div class="modes" role="group" aria-labelledby="qModes">${R ? modeCard("qResume", P_PLAY, nb(esc(L.appResume(resumeMin(R, b), nR - kR))), esc(paperR ? L.appResumePaper(resumeMin(R, b)) : L.appResumeNote(kR, nR)), true) : ""}${modeCard("qPractice", P_BOOK, L.appPractice, L.appPracticeNote, !R)}${b.minutes ? modeCard("qExam", P_CLOCK, nb(esc(L.appExam(b.minutes))), L.appExamNote) : ""}</div>
       ${noteMore ? `<details class="panel note-more" id="qNote"><summary><span class="grow"><b>${L.appNoteHead}</b><span class="small muted">${L.appNoteSub}</span></span></summary><p>${esc(note)}</p></details>` : ""}
       ${u.role !== "student" ? `<div class="notice" lang="vi">Chế độ xem thử: điểm không được lưu.</div>` : ""}</div>`;
     wireGo();
@@ -2341,15 +2360,18 @@
         busy: () => run.busy(),
         leave: () => (run.answered() ? run.submit() : run.stop()),
         later: () => run.stop(),
-        text: () => (!run.answered() ? L.appLeaveNone : run.retry ? L.appLeaveRetry : Object.assign({ later: L.later }, run.exam ? L.appLeaveExam : L.appLeavePractice))
+        text: () => (!run.answered() ? L.appLeaveNone : run.retry ? L.appLeaveRetry : Object.assign({ later: L.later }, run.exam ? leaveExam() : L.appLeavePractice))
       };
+      // làm như thi (Phiên UX18b, X78): câu còn trống chỉ là câu tự luận (đề làm ra giấy: mọi câu) thì "Bạn chấm 15 câu tự luận ngay sau khi
+      // nộp." (đếm như lời hỏi khi nộp bài, run.left); còn câu chấm tự động trống (hay không còn câu trống) thì giữ "Câu chưa làm tính là sai."
+      const leaveExam = () => { const [a, e] = run.left(); return !a && e ? Object.assign({}, L.appLeaveExam, { note: L.appLeaveEssay(e) }) : L.appLeaveExam; };
     };
     /* Đề có lượt dở (Phiên UX16, khung U1, U2): thẻ #qResume là thẻ chính; bấm "Ôn luyện" hay "Làm như thi" thì hỏi lại ngay dưới .modes
        (.confirm#qRestart: "Bắt đầu lại" bỏ lượt dở rồi bắt đầu lượt mới theo thẻ vừa bấm, "Thôi" đóng hộp, giữ lượt dở). */
     const restart = (mode) => {
       let box = $("#qRestart");
       if (!box) {
-        $(".modes").insertAdjacentHTML("afterend", `<div class="confirm" id="qRestart"><div>${esc(L.appRestart.ask(kR, nR))}</div><div class="row"><button class="btn danger" id="qRestartYes">${L.appRestart.yes}</button><button class="btn ghost" id="qRestartNo">${L.appRestart.no}</button></div></div>`);
+        $(".modes").insertAdjacentHTML("afterend", `<div class="confirm" id="qRestart"><div>${esc(paperR ? L.appRestart.askPaper : L.appRestart.ask(kR, nR))}</div><div class="row"><button class="btn danger" id="qRestartYes">${L.appRestart.yes}</button><button class="btn ghost" id="qRestartNo">${L.appRestart.no}</button></div></div>`);
         box = $("#qRestart");
         $("#qRestartNo").onclick = () => box.remove();
       }
