@@ -358,12 +358,13 @@ function nguonKho(tu, ds) {
    chính script đó; câu mới có chuỗi 8 từ chung với câu của kho kia làm script kia báo lỗi dù script của môn mình không báo (tên riêng, cụm
    chung mỗi script gộp một khác; Rút ra từ việc làm công cụ làm đề ở mục 3.5 của docs/KE-HOACH-NOI-DUNG.md). Tìm cặp (trường nháp, câu kho) có chuỗi 8 từ chung theo cách chuẩn hoá trơn (bỏ dấu,
    gộp nguyên âm, không gộp tên), rồi xét lại cặp đó bằng danh sách của từng script giữ kho kia (theo tên script: lsdl-gdcd9-ck1.js giữ
-   lsdl9-ck1-…, gdcd9-ck1-…; không đoán được theo tên thì script có ghi tiền tố mã đề đó). */
+   lsdl9-ck1-…, gdcd9-ck1-…; không đoán được theo tên thì script có ghi tiền tố mã đề đó). tests/lsdl4-ck2.js ghi lời báo khác (“chuỗi 8 từ
+   trùng đề khác”) nên trước Phiên N8-gk2-lsdl-gdcd không được xét: câu Lịch sử 8 trùng chuỗi 8 từ với kho đó chỉ chay-mon.js bắt được. */
 let soScript = 0;
 {
   const THU = path.join(D.ROOT, "tests"), monTen = opt.mon ? path.basename(opt.mon) : null;
   const SC = fs.readdirSync(THU).filter((f) => f.endsWith(".js") && f !== monTen).map((f) => ({ f, src: fs.readFileSync(path.join(THU, f), "utf8") }))
-    .filter((s) => s.src.includes("chuỗi 8 từ trùng câu của kho khác"));
+    .filter((s) => s.src.includes("chuỗi 8 từ trùng câu của kho khác") || s.src.includes("chuỗi 8 từ trùng đề khác"));
   soScript = SC.length;
   SC.forEach((s) => {
     const m = /^([a-z]+(?:-[a-z]+)*?)(\d+)-([a-z0-9]+)\.js$/.exec(s.f);
