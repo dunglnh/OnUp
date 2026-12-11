@@ -677,6 +677,19 @@ Kiểm thử Phiên UX19 (`docs/CAI-TIEN-UX-4X.md`, mục UX19, X57, X58, khung 
 
 Bước cũ vẫn qua, không sửa: UX8 (mục 4.29: tin nhắn của Bin, Na lớp 4, 6 không có kì thi lớn, so đúng từng dòng), UX23b (mục 4.43: An lớp 9, Linh lớp 12 có thẻ `#bigExam`; bước đếm `a`, `button` của Hôm nay, thẻ không có nên số hành động không đổi), L47 (mục 4.25: tin nhắn của An đọc bằng `includes`), UX20 (mục 4.47: thẻ của Linh đọc dòng `.kid-ev` đầu tiên; gợi ý tuần của Linh không có đề thi thử). Bản đám mây: `tests/supabase/cloud-e2e.js` không có kiểm tra riêng (thẻ, dòng, tin nhắn chỉ đọc kết quả và lịch thi, cùng code với bản lưu trên máy) và vẫn in `CLOUD E2E OK`.
 
+### 4.52 `keyboard in a test (UX21, X60)`
+
+Bước của `tests/e2e.js` chạy sau bước UX19 (mục 4.51), trước bước `offline (L13)`.
+
+Kiểm thử Phiên UX21 (`docs/CAI-TIEN-UX-4X.md`, mục UX21, X60, khung Z1 ở Figma section UX21; mô tả ở `docs/TINH-NANG.md`, mục 9.11, đoạn “Làm đề bằng bàn phím”). Bin (lớp 4) làm đề tự soạn “Toán 4 · phím” (`ux21-phim`, tạo bằng `Quiz.parse` và `Store.upsertBank` trong bước): ba câu trắc nghiệm 4 lựa chọn, một câu đúng/sai, một câu điền, 10 phút. Thứ tự câu xáo, nên bước nhận câu theo chữ (`qNow`) và tới câu cần thử bằng chuột (`toType`: “Bỏ qua”, “Làm tiếp N câu”).
+- 1366 × 768 (máy tính, không cảm ứng), sáng và tối, ôn luyện. Chưa gõ phím: câu trắc nghiệm có `#qzKeys` nhưng ẩn. Câu trắc nghiệm đầu tiên: phím 2 chọn lựa chọn thứ hai (`.sel`, được focus), `#qzKeys` hiện “Phím 1–4 chọn đáp án, Enter để tiếp” ngay sau `.opts`; phím c chọn lựa chọn thứ ba; phím 9, x không đổi gì; hộp hỏi lại của “← Thoát” đang mở thì phím 1 không chọn; Enter kiểm tra (nút chính đổi chữ, có `.fb`); phím 1 sau Kiểm tra không đổi lựa chọn; Enter nữa sang câu tiếp.
+- Các câu còn lại của lượt: câu đúng/sai có dòng “Phím 1–2…”, Enter khi chưa chọn thì báo “Bạn trả lời trước…”, phím b chọn “Sai”; câu điền không có `#qzKeys`, con trỏ ở ô điền, gõ “50a3” thì ô ghi đúng “50a3”, không ô nào được chọn; Enter trong ô kiểm tra, Enter nữa đi tiếp. Lượt kết thúc ở màn kết quả.
+- Một lượt ôn luyện nữa chỉ bằng phím (phím số của đáp án đúng, câu điền gõ đáp án, Enter hai lần mỗi câu): 10/10. Sáng: làm như thi chỉ bằng phím (Enter “Trả lời” sang câu tiếp ngay), hết đề tới màn “Xem lại bài làm”, ở đó phím 1, Enter không làm gì; nộp ra 10/10.
+- Thu cửa sổ về 360 × 740 (vẫn không cảm ứng) ở câu trắc nghiệm đã Kiểm tra, có dòng phím: `audit`.
+- 360 × 740 điện thoại (`isMobile`, `hasTouch`; `matchMedia("(hover: none) and (pointer: coarse)")` đúng), sáng và tối: phím 2 vẫn chọn (bàn phím rời) nhưng `#qzKeys` không hiện; gõ “12” trong ô điền thì ô ghi “12”, không ô nào được chọn.
+
+`audit` ở mọi màn (cờ `ux21OK`). Ảnh ở `tests/screenshots/ux21/`: `may-tinh` (1366 × 768, chụp cột app rộng 760px, tỉ lệ 2×; khung Z1), `may-tinh-360` (cửa sổ 360px không cảm ứng, có dòng phím), `dien-thoai` (360px điện thoại, không có dòng phím); bản ghép sáng/tối `<tên>.jpg`, chép sang `docs/hinh-ux21/`.
+
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 
 Đến Phiên D1 (26/11/2026) đoạn dưới đây nằm trong CLAUDE.md (mục “Chạy và kiểm tra”); Phiên D1 chép nguyên văn sang đây. Thêm dạng câu mới, kiểm tra mới thì ghi vào đây.
