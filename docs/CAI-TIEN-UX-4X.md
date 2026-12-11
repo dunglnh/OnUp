@@ -1,13 +1,13 @@
-# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, đợt UAT và các phiên ứng viên UX18b, UX26–UX28 ngày 11/12/2026)
+# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026)
 
 Bản 3.x đã làm xong UX9–UX15; UX13 không làm. Kiểm thử thiết kế ghi ở mục 6 của [CAI-TIEN-UX-3X.md](CAI-TIEN-UX-3X.md). Bản 4.x là kết quả đợt UAT định kì đầu tiên, chạy theo bộ persona ba cấp ở [PERSONA.md](PERSONA.md). Đợt này trả lời ba câu hỏi:
 - một giao diện có hợp cả con 9 tuổi lẫn con 17 tuổi không;
 - chỗ nào làm một persona khó dùng, đo được bao nhiêu;
 - sửa thế nào để không persona nào bị thiệt.
 
-**Figma:** trang [🚧 Master 4.x · Persona và đề xuất](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-2). Trang có ba khung persona, rồi mỗi phiên một section có ghi chú. Khung màn hình của phiên chỉ vẽ khi chủ app chọn phiên đó, như cách làm của bản 3.x. Phiên UX22 có khung ở section [UX22](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=380-63), ngay dưới persona; UX23 ở section [UX23](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=421-658). Sáu phiên UX17, UX16, UX20, UX18, UX19, UX21 có khung từ ngày 27/11/2026, trong section của từng phiên. UX23c có section riêng (khung S6, vẽ theo code ngày 9/12/2026), ngay dưới UX23. UX24 có section [UX24](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=461-4487) (khung Q1–Q5, vẽ ngày 9/12/2026), ngay dưới UX20, vì làm trước UX18.
+**Figma:** trang [🚧 Master 4.x · Persona và đề xuất](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-2). Trang có ba khung persona, rồi mỗi phiên một section có ghi chú. Khung màn hình của phiên chỉ vẽ khi chủ app chọn phiên đó, như cách làm của bản 3.x. Phiên UX22 có khung ở section [UX22](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=380-63), ngay dưới persona; UX23 ở section [UX23](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=421-658). Sáu phiên UX17, UX16, UX20, UX18, UX19, UX21 có khung từ ngày 27/11/2026, trong section của từng phiên. UX23c có section riêng (khung S6, vẽ theo code ngày 9/12/2026), ngay dưới UX23. UX24 có section [UX24](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=461-4487) (khung Q1–Q5, vẽ ngày 9/12/2026), ngay dưới UX20, vì làm trước UX18. UX26, UX27, UX28 có section riêng ở cuối trang, dưới UI3 (khung P1, P1b; K1–K4; M1–M6, vẽ ngày 11/12/2026).
 
-File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X90, nối tiếp bản 3.x), đề xuất theo phiên, ảnh và “Xong khi”. Các phiên UX16–UX21 là phiên ứng viên; **ngày 26/11/2026 PO đã chọn cả sáu** (chủ app giao PO chốt các điểm còn chờ), thứ tự và hạn ở cột “Gợi ý” của bảng dưới. Phiên UX22 (X62–X65) đến từ góp ý của chủ app ngày 25/11/2026 và **đã được chọn**. Phiên UX23 (X66–X68) đến từ yêu cầu của chủ app ngày 27/11/2026 và **đã được chọn**: PO viết vấn đề và yêu cầu; lượt PD (27/11/2026) vẽ khung, viết đề xuất chi tiết, “Xong khi” và lời giao việc của hai phiên code UX23a, UX23b. Phiên đã chọn thì PD vẽ khung ở Figma và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); dòng của sáu phiên ở mục 3 của file đó (PO thêm ngày 26/11/2026). Ngày 27/11/2026 PD đã rà lại đề xuất của sáu phiên theo UX22, UX23 (đoạn “Rà lại ngày 27/11/2026” ở đầu mỗi phiên), vẽ khung và viết lời giao việc. Ngày 8/12/2026 PD kiểm thử thiết kế UX22, UX23a, UX23b (mục 6) và vẽ lại khung theo code; hai chỗ mới X69, X70 thành Phiên UX23c. Ngày 9/12/2026 chủ app chọn Phiên UX24 từ đợt UAT cùng ngày (gộp phiên ứng viên UX25 vào, bỏ X72); PD vẽ khung, viết lời giao việc. Trạng thái chỉ ghi ở file đó.
+File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X91, nối tiếp bản 3.x), đề xuất theo phiên, ảnh và “Xong khi”. Các phiên UX16–UX21 là phiên ứng viên; **ngày 26/11/2026 PO đã chọn cả sáu** (chủ app giao PO chốt các điểm còn chờ), thứ tự và hạn ở cột “Gợi ý” của bảng dưới. Phiên UX22 (X62–X65) đến từ góp ý của chủ app ngày 25/11/2026 và **đã được chọn**. Phiên UX23 (X66–X68) đến từ yêu cầu của chủ app ngày 27/11/2026 và **đã được chọn**: PO viết vấn đề và yêu cầu; lượt PD (27/11/2026) vẽ khung, viết đề xuất chi tiết, “Xong khi” và lời giao việc của hai phiên code UX23a, UX23b. Phiên đã chọn thì PD vẽ khung ở Figma và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); dòng của sáu phiên ở mục 3 của file đó (PO thêm ngày 26/11/2026). Ngày 27/11/2026 PD đã rà lại đề xuất của sáu phiên theo UX22, UX23 (đoạn “Rà lại ngày 27/11/2026” ở đầu mỗi phiên), vẽ khung và viết lời giao việc. Ngày 8/12/2026 PD kiểm thử thiết kế UX22, UX23a, UX23b (mục 6) và vẽ lại khung theo code; hai chỗ mới X69, X70 thành Phiên UX23c. Ngày 9/12/2026 chủ app chọn Phiên UX24 từ đợt UAT cùng ngày (gộp phiên ứng viên UX25 vào, bỏ X72); PD vẽ khung, viết lời giao việc. Trạng thái chỉ ghi ở file đó.
 
 ## 1. Tóm tắt
 
@@ -22,11 +22,11 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X90, n
 | **UX24** · Dừng mà không mất lượt; chữ trên màn đúng việc | X71, X73–X76 (X72 bỏ) | Bin, Mẹ Hạnh; An, Linh (đề thi thử dài); con lớp 4, 5 | vừa | **chủ app chọn 9/12/2026** (đợt UAT cùng ngày; gộp phiên ứng viên UX25, bỏ X72); làm ngay, trước UX18: trước 31/12/2026, vì con ôn nhiều nhất trong hai tuần trước kì thi cuối kì I |
 | **UX18** · Đề thi thử làm ra giấy | X56 | An; Linh (Ngữ văn) | lớn | **PO chọn 26/11/2026**; thứ 5, trước 10/2/2027 (9u đã xong) |
 | **UX19** · Đường tới kì thi lớn | X57, X58 | An, Linh, Bố Tuấn, Mẹ Thu | vừa | **PO chọn 26/11/2026**; thứ 6, trước 20/2/2027; PD rà lại 27/11/2026: thẻ `#bigExam` chỉ để xem |
-| **UX21** · Làm đề bằng bàn phím | X60 | Linh | nhỏ | **PO chọn 26/11/2026**; thứ 7, trước 28/2/2027 nếu còn lượt, không thì sau khi mở dùng thử |
-| **UX18b** · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất | X77–X79 | An, Linh, Mẹ Hạnh | nhỏ | PD tìm ra khi kiểm thử thiết kế UX18, UX19 (11/12/2026); đề xuất làm trước 31/12/2026 |
-| **UX26** · Bớt vẻ “app dựng sẵn” | X80–X82, X87 | mọi cấp | vừa | **chủ app yêu cầu 11/12/2026** (phiên riêng, PD vẽ khung); sau Phiên UI3 (màu Cổ vịt) |
-| **UX27** · Một tên cho mỗi thứ trong tài khoản gia đình | X83 | Mẹ Hạnh, chủ app | nhỏ | chủ app hỏi 11/12/2026; chờ chủ app chọn từ cho bố mẹ (“Bố mẹ” hay “Phụ huynh”) |
-| **UX28** · Báo câu sai có người nhận, có hồi âm | X84 | con, bố mẹ, chủ app | vừa | chủ app hỏi 11/12/2026; chờ chủ app chọn phạm vi |
+| **UX21** · Làm đề bằng bàn phím | X60 | Linh | nhỏ | **PO chọn 26/11/2026**; đã làm ở PR #422, kiểm thử thiết kế 11/12/2026: đạt (mục 6) |
+| **UX18b** · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra | X77–X79, X91 | An, Linh, Mẹ Hạnh | nhỏ | PD tìm ra khi kiểm thử thiết kế UX18, UX19, UX21 (11/12/2026); đề xuất làm trước 31/12/2026 |
+| **UX26** · Bớt vẻ “app dựng sẵn” | X80–X82, X87 | mọi cấp | vừa | **chủ app chọn 11/12/2026**, làm theo khung P1, P1b; sau UX18b, trước 31/1/2027 |
+| **UX27** · Một tên cho mỗi thứ trong tài khoản gia đình | X83 | Mẹ Hạnh, chủ app | nhỏ | **chủ app chọn 11/12/2026**: vai ghi “Phụ huynh”, sau này có thể thêm “Giáo viên”; khung K1–K4; sau UX26, trước 31/1/2027 |
+| **UX28** · Báo câu sai có người nhận, có hồi âm | X84 | con, bố mẹ, chủ app | vừa | **chủ app chọn 11/12/2026**, cả năm ý; khung M1–M6; sau UX27, trước 28/2/2027; chủ app chạy `supabase/cap-nhat-ux28.sql` |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -951,7 +951,7 @@ Sửa `js/quiz.js`, `css/app.css`.
   - PO xem Đề trộn Tiếng Việt 4 (40 phút) có cần bằng hai đề cố định (35 phút) không.
 - Xong khi: e2e đọc dòng Tiếng Việt 4 cuối kì I “Mỗi đề 25 câu, 35–40 phút” và dòng Toán 6 giữa kì I “Mỗi đề 25 câu, 45–60 phút”; `audit` qua.
 
-### Đợt UAT 11/12/2026 · X77–X90 (phiên ứng viên UX18b, UX26, UX27, UX28)
+### Đợt UAT 11/12/2026 · X77–X91 (Phiên UX18b, UX26, UX27, UX28)
 
 Cách chạy ở mục 3 (đoạn “Đợt UAT 11/12/2026”). Ảnh chụp màu cũ (trước Phiên UI3).
 
@@ -963,9 +963,9 @@ Cách chạy ở mục 3 (đoạn “Đợt UAT 11/12/2026”). Ảnh chụp mà
 
 ![Lịch thi, Kết quả](hinh-ux-4x/uat-11-12-lich-ket-qua.jpg)
 
-#### Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất (X77–X79)
+#### Phiên UX18b · Đề làm ra giấy: chữ đúng ở thẻ làm tiếp, hộp rời đề, điểm gần nhất; dòng phím sau Kiểm tra (X77–X79, X91)
 
-Ba chỗ còn lệch sau UX18, UX19 (kiểm thử thiết kế 11/12/2026, mục 6). Chỉ đổi chữ và cách đếm, không cần khung mới. PD đề xuất làm sớm, trước 31/12/2026.
+Bốn chỗ còn lệch sau UX18, UX19, UX21 (kiểm thử thiết kế 11/12/2026, mục 6). Chỉ đổi chữ và cách đếm, không cần khung mới. PD đề xuất làm sớm, trước 31/12/2026.
 
 **X77. Thẻ làm tiếp của đề làm ra giấy đếm câu (Nhẹ; An, Linh).**
 - Tái hiện: An làm như thi “Toán 9 · Thi thử vào 10 · Đề 1” (15 câu tự luận, trang cả đề `#qzAll`), bỏ dở rồi mở Hôm nay. Thẻ bài chính ghi “Bạn đang làm dở: 0/15 câu, còn 120 phút.”
@@ -981,9 +981,13 @@ Ba chỗ còn lệch sau UX18, UX19 (kiểm thử thiết kế 11/12/2026, mục
 - Thẻ `#bigExam`, dòng `.kid-ev.big` và tin nhắn tuần (UX19) lấy điểm gần nhất từ kết quả chấm tự động. Đề Toán 9 thi thử vào 10 chỉ có kết quả `self` (tự chấm), nên An làm xong vẫn không có “gần nhất”.
 - Đề xuất: lấy cả điểm tự chấm và ghi rõ: “gần nhất 7,5/10 (tự chấm)”.
 
-Phạm vi: js/app.js (thẻ làm tiếp, `askLeave`, `bigExamCard`, `kidCard`, `reportMsg`), js/quiz.js (`TXT`). Kiểm thử: thêm vào bước UX18, UX19 của `tests/e2e.js`.
+**X91. Sau Kiểm tra, dòng phím vẫn ghi “Phím 1–4 chọn đáp án” (Thấp; Linh; kiểm thử thiết kế UX21).**
+- Tái hiện: máy tính 1366 × 768, Linh ôn luyện “Toán 12 · Cuối kì I · Đề 1”, gõ 2 rồi Enter. Câu đã chấm, lựa chọn đã khóa; dòng `#qzKeys` vẫn ghi “Phím 1–4 chọn đáp án, Enter để tiếp”. Gõ 1 không làm gì.
+- Đề xuất: sau Kiểm tra không vẽ dòng phím; Enter vẫn sang câu tiếp, nút “Câu tiếp” đã nói việc đó. Làm như thi giữ như cũ (còn đổi được đáp án).
 
-#### Phiên UX26 · Bớt vẻ “app dựng sẵn” (X80–X82, X87; chủ app yêu cầu 11/12/2026: phiên riêng, PD vẽ khung)
+Phạm vi: js/app.js (thẻ làm tiếp, `askLeave`, `bigExamCard`, `kidCard`, `reportMsg`), js/quiz.js (`TXT`, dòng `#qzKeys`). Kiểm thử: thêm vào bước UX18, UX19, UX21 của `tests/e2e.js`.
+
+#### Phiên UX26 · Bớt vẻ “app dựng sẵn” (X80–X82, X87; chủ app yêu cầu và chọn 11/12/2026: phiên riêng, PD vẽ khung)
 
 Chủ app thấy app “nhìn là biết làm bằng AI”. Màu Cổ vịt (Phiên UI3) đã đổi phần màu. Ba dấu hiệu còn lại:
 
@@ -995,9 +999,21 @@ Chủ app thấy app “nhìn là biết làm bằng AI”. Màu Cổ vịt (Phi
 
 **X87. “Unit 1 · My Friends” ngắt “Unit / 1” (Nhẹ).** Tên chủ đề Tiếng Anh ở tiêu đề thẻ bài chính xuống dòng giữa “Unit” và số. Đề xuất: `nb()` giữ “Unit N” liền như “Đề N”.
 
-Khung V1 (Hôm nay sáng, tối; nhãn chữ thường, thẻ chính nền đậm khi tối) ở section [UX26](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=475-5479). Biểu tượng nét `icon/flame`, `icon/target` đã có trong Figma từ bản 3.x; code chưa dùng. Chủ app chốt phạm vi thì PD viết lời giao việc.
+**Chủ app chọn 11/12/2026: làm theo khung.** Khung P1 (Hôm nay sáng, tối: nhãn chữ thường, thẻ chính nền đậm khi tối) và P1b (cuộn xuống: chuỗi ngày, huy hiệu với biểu tượng nét) ở section [UX26](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=475-5479). Lúc mới vẽ, khung P1 mang mã V1, trùng mã khung của UX20; nay đổi thành P1.
 
-#### Phiên UX27 · Một tên cho mỗi thứ trong tài khoản gia đình (X83; chủ app hỏi 11/12/2026)
+![Khung P1, P1b của UX26](hinh-ux-4x/ux26-khung.jpg)
+
+Chi tiết (PD, 11/12/2026; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md)):
+- X80: biểu tượng nét 24px vẽ bằng `ICO()` như `P_TARGET` của UX19. Ngọn lửa (`icon/flame`, màu `--sun`) thay 🔥 ở chuỗi ngày; đích (`P_TARGET`) thay 🎯, huy chương (`icon/award`) thay 🏅, 🏆 ở Huy hiệu, màu `--muted` ở mục tiêu chưa đạt; chip “Đã có” có biểu tượng 16px theo màu chữ; `#newBadge` bỏ 🎉, đầu dòng là huy chương 20px. Mã, tên huy hiệu giữ nguyên.
+- X81: `.label` 14px, đậm 600, `--muted`, không viết hoa, không giãn chữ. Chữ của nhãn trong code đã viết thường đầu câu nên không phải đổi chữ; `.label.as-is` (UX17) không còn tác dụng.
+- X82: chỉ chế độ tối, mọi `.hero` (thẻ bài chính, màn mở đề, “Chào mừng”): nền `--brand-soft`, viền 1px `--brand`, chữ `--ink`; nhãn, link, biểu tượng, viền nút viền màu `--brand`; nút chính vàng giữ nguyên. Chế độ sáng, bản in, `.hero.done` không đổi.
+- X87: `nb()` (js/app.js, js/quiz.js) giữ liền “Unit N” như “Đề N”.
+
+Xong khi:
+- `tests/e2e.js` có bước mới ở 360px sáng và tối: Hôm nay của một con có chuỗi ngày và huy hiệu (có cả huy hiệu đã đạt, lời chúc mừng `#newBadge`) không có emoji ngoài hình đại diện và lời chào; `.fire svg` 24px màu `--sun`; `.bdg-ic svg` màu `--muted`; `.label` có `text-transform: none`, 14px, 600; chế độ tối `#today` nền `--brand-soft`, viền 1px `--brand`, nút chính vẫn vàng; chế độ sáng `#today` không đổi; h1 có chủ đề Tiếng Anh “Unit 1 · …” có khoảng trắng không ngắt sau “Unit”; `audit` sạch.
+- Bước cũ nào đọc chữ `.label` bằng `innerText` (ra chữ hoa) thì sửa theo chữ thường; `tests/supabase/cloud-e2e.js` in CLOUD E2E OK.
+
+#### Phiên UX27 · Một tên cho mỗi thứ trong tài khoản gia đình (X83; chủ app hỏi và chọn 11/12/2026)
 
 ![Tên, nhãn của tài khoản gia đình ở bản đám mây](hinh-ux-4x/ten-goi-11-12.jpg)
 
@@ -1027,7 +1043,24 @@ Khung V1 (Hôm nay sáng, tối; nhãn chữ thường, thẻ chính nền đậ
 
 Phạm vi: js/app.js (`renderLogin`, bước nhập mật khẩu, đầu `renderAdmin`, Cài đặt, `renderAccount`), admin.html (nhãn). Dữ liệu giữ nguyên (`families.display_name`, `school_year`).
 
-#### Phiên UX28 · Báo câu sai có người nhận, có hồi âm (X84; chủ app hỏi 11/12/2026)
+**Chủ app chọn 11/12/2026:** vai của người lớn ghi “Phụ huynh” (cách khác của ý 1); sau này có thể có thêm vai “Giáo viên”. Ý 2–5 giữ như đề xuất, sửa theo từ đã chọn (khung K1–K4):
+1. “Phụ huynh” là tên vai ở mọi chỗ: ô ở “Ai đang học?”, tiêu đề bước nhập, trang Tài khoản, “Khu phụ huynh”. Ô “Mật khẩu của bố mẹ” (bước nhập, hộp đăng xuất) thành “Mật khẩu”. Câu nói với con giữ “bố mẹ” (“Đã lưu và gửi cho bố mẹ.”, “Quên mã PIN? Nhờ bố mẹ đặt lại…”). Câu nói với người lớn xưng “bạn”, không gọi tên vai: “Chưa có hồ sơ con. Chọn “Phụ huynh” để thêm hồ sơ cho con.”; “…thì giữ kín mật khẩu đăng nhập.”; màn đăng nhập “Đăng nhập bằng tài khoản OnUp cấp cho gia đình. Sau đó con chọn hồ sơ của mình để học.”
+2. K1 · “Ai đang học?”: bỏ nhãn nhóm “Bố mẹ”; ô Phụ huynh đứng riêng, cách nhóm Con 24px; giữ nhãn “Con”.
+3. K3 · Tên gia đình sửa ở trang Tài khoản, thẻ “Tài khoản gia đình” ngay dưới đầu trang (ô “Tên gia đình”, nút Lưu). K4 · Cài đặt bỏ thẻ Thông tin chung; bản đám mây không còn ô Năm học, Lịch thi ghi năm học theo lịch mặc định. Trang admin: “Tên gia đình (phụ huynh sửa được)”.
+4. K2, K3 · Tên đăng nhập chỉ hiện ở thẻ “Tài khoản gia đình”, chỉ để xem, kèm dòng “OnUp tạo khi mời gia đình, không đổi được.” Bước nhập mật khẩu, đầu trang Tài khoản ghi tên gia đình thay cho tên đăng nhập; dòng Tài khoản ở Cài đặt không ghi tên đăng nhập.
+5. Bản lưu trên máy giữ như cũ.
+
+Để sau này thêm vai Giáo viên đứng ngang hàng: tên vai đọc từ một chỗ (tên của người dùng ảo `Phụ huynh`), không viết cứng ở từng màn.
+
+Khung K1–K4 (sáng, tối) ở section [UX27](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=488-5782).
+
+![Khung K1–K4 của UX27](hinh-ux-4x/ux27-khung.jpg)
+
+Xong khi:
+- `tests/supabase/cloud-e2e.js`: “Ai đang học?” chỉ có nhãn nhóm “Con”, ô Phụ huynh vẫn vào được; bước nhập ghi tên gia đình, không có tên đăng nhập, ô “Mật khẩu”; trang Tài khoản có thẻ `#famBox` (tên đăng nhập chỉ để xem; sửa tên gia đình, Lưu thì “Ai đang học?” và đầu Khu phụ huynh đổi theo); Cài đặt không còn `#infoBox`, dòng Tài khoản không có tên đăng nhập; Lịch thi ghi “Năm học 2026–2027”; hộp đăng xuất ô “Mật khẩu”; `audit` 360px sáng, tối.
+- `tests/supabase/admin-test.mjs`: nhãn “Tên gia đình”; `tests/e2e.js` (bản lưu trên máy) qua, không đổi.
+
+#### Phiên UX28 · Báo câu sai có người nhận, có hồi âm (X84; chủ app hỏi và chọn 11/12/2026)
 
 ![Báo câu sai hôm nay: con, bố mẹ, chủ app](hinh-ux-4x/bao-cau-sai-11-12.jpg)
 
@@ -1045,6 +1078,25 @@ Phạm vi: js/app.js (`renderLogin`, bước nhập mật khẩu, đầu `render
 5. Bản lưu trên máy: “Chép để gửi” kèm cách liên hệ (`contactText`, `contactUrl` của js/config.js).
 
 Phạm vi: js/app.js, js/quiz.js (`TXT`), admin.html. Ghi số PR thì thêm cột ở `question_reports` (file `supabase/cap-nhat-ux28.sql`, grant theo cột).
+
+**Chủ app chọn 11/12/2026: làm cả năm ý.** PD chỉnh chữ, vị trí như sau (khung M1–M6):
+1. M1 · Gửi xong: bản đám mây “Cảm ơn bạn! OnUp sẽ xem lại câu này và báo cho bố mẹ khi sửa xong.”; bản lưu trên máy “Cảm ơn bạn! Nhờ bố mẹ hoặc thầy cô gửi câu này cho OnUp.” Cả hai cột `TXT`.
+2. M2 · Thẻ của con ở Các con (bản đám mây): dòng nhỏ có lá cờ “An báo 2 câu sai · OnUp đã sửa 1” (chưa sửa câu nào: “· OnUp đang xem”; sửa hết: “· OnUp đã sửa cả 2”), khi con còn câu chờ xem hoặc có câu đổi trạng thái trong 14 ngày. Dòng chỉ để xem; chạm thẻ vẫn mở hồ sơ của con.
+   M3 · Hồ sơ của con (báo cáo tuần): mục `#rpReports` “Câu An báo sai” sau “Gợi ý ôn tuần sau”, không in. Mỗi câu: tên đề, câu (tối đa hai dòng), lí do và ngày báo, nhãn “Chờ xem” · “Đã sửa 11/12” · “Giữ nguyên”. Dòng cuối: “OnUp xem từng câu. Câu sửa xong thì An thấy lời cảm ơn khi mở app. Câu đúng rồi thì ghi “Giữ nguyên”.” Cài đặt › Chuyển dữ liệu và sao lưu chỉ còn câu Phụ huynh tự báo khi xem thử.
+3. M4 · Hôm nay của con (bản đám mây): câu con báo vừa được ghi “Đã sửa” thì sau lời chào có một dòng `#fixedNote`: “Câu bạn báo ở Toán 9 · Cuối kì I · Đề 2 đã được sửa. Cảm ơn bạn!” (nhiều câu: “3 câu bạn báo đã được sửa. Cảm ơn bạn!”). Mỗi máy hiện một lần (localStorage). Câu “Giữ nguyên” không báo cho con.
+4. M5 · Trang admin, tab Câu bị báo: nút chính “Chép cho phiên sửa đề” (chép mọi câu Mới đang lọc: mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu); mỗi câu “Đã sửa…” (nút thường) hỏi số Pull Request đã gộp vào main (không bắt buộc), rồi “Ghi đã sửa”; “Bỏ qua” đổi chữ thành “Giữ nguyên”. Gia đình thấy ngày đổi trạng thái (“Đã sửa 11/12”), nên chỉ bấm “Đã sửa” khi bản sửa đã lên `main`.
+5. M6 · Bản lưu trên máy, Quản trị › Dữ liệu: “Chép rồi gửi cho OnUp:” kèm link `contactText` (`contactUrl` của js/config.js); văn bản chép có dòng liên hệ. Không có cách liên hệ thì “Chép rồi gửi cho người làm đề (Zalo, tin nhắn).”
+
+Máy chủ: `supabase/cap-nhat-ux28.sql` (chạy lại được), sửa cả `schema.sql`: `question_reports` thêm `fixed_pr` (chủ app ghi) và `status_at` (trigger ghi khi `status` đổi; không ai ghi tay); grant `update (status, fixed_pr)` cho `authenticated`, chính sách `qr_update` vẫn chỉ cho chủ app. Chủ app chưa chạy file thì app vẫn chạy: không có ngày “Đã sửa”, không có dòng cho con, trang admin không có ô số PR.
+
+Khung M1–M6 (sáng, tối) ở section [UX28](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=490-6104).
+
+![Khung M1–M6 của UX28](hinh-ux-4x/ux28-khung.jpg)
+
+Xong khi:
+- `sh tests/supabase/run.sh` in RLS OK: gia đình không ghi được `fixed_pr`, `status_at`; chủ app ghi được `status`, `fixed_pr`; `status_at` tự ghi khi đổi trạng thái; file cập nhật chạy hai lần không lỗi.
+- `tests/supabase/cloud-e2e.js`: con báo một câu, thấy lời cảm ơn mới; trang admin “Chép cho phiên sửa đề” chép đủ các ý; “Đã sửa…” ghi số PR; thẻ của con có dòng “… báo 1 câu sai · OnUp đã sửa 1”; hồ sơ của con có `#rpReports` với nhãn “Đã sửa <ngày>”; con mở lại app thấy `#fixedNote` một lần, lần sau không thấy; `audit` 360px sáng, tối.
+- `tests/supabase/admin-test.mjs`, `store-test.mjs` in OK; `tests/e2e.js`: lời cảm ơn của bản lưu trên máy, dòng liên hệ ở Dữ liệu.
 
 #### Ghi nhận khác của đợt 11/12/2026 (lượt PO, nội dung; chưa cần phiên UX)
 
@@ -1071,6 +1123,28 @@ Phạm vi: js/app.js, js/quiz.js (`TXT`), admin.html. Ghi số PR thì thêm c�
 ## 6. Kiểm thử thiết kế sau khi gộp
 
 Như mục 5 của [CAI-TIEN-UX-2X.md](CAI-TIEN-UX-2X.md). Kết quả của các phiên 4.x ghi vào mục này. Chỗ lệch thành mã X mới, nối tiếp mã lớn nhất, và một phiên sửa ngắn.
+
+UX21 kiểm thử ngày 11/12/2026 trên `main` `46a10db` (sau PR #424: màu Cổ vịt), bản lưu trên máy. Linh lớp 12 ôn luyện “Toán 12 · Cuối kì I · Đề 1” và làm như thi “Tiếng Anh 12 · Cuối kì I · Đề 1”, ở ba cỡ màn, mỗi cỡ sáng và tối: máy tính 1366 × 768 không cảm ứng, cửa sổ 360px không cảm ứng, điện thoại 360 × 740 cảm ứng. `audit` sạch ở mọi màn (cả sau Kiểm tra và đề Tiếng Anh), không lỗi JavaScript.
+
+![Kiểm thử thiết kế UX21 (11/12/2026)](hinh-ux-4x/kt-ux21-11-12.jpg)
+
+### UX21 · Làm đề bằng bàn phím · PR #422 · kiểm thử 11/12/2026
+
+**Kết luận:** đạt, sáng và tối. Một chỗ chữ sau Kiểm tra thành X91, gộp vào Phiên UX18b (mục 4).
+
+| Yêu cầu (“Xong khi”) | Kết quả | Ghi chú |
+|---|---|---|
+| Z1: 1366 × 768, cột app 720px | Khớp | lựa chọn hai cột |
+| Phím 2 chọn lựa chọn thứ hai | Khớp | ô B viền `--acc`, nền `--acc-soft`, được focus |
+| Dòng phím sau lần gõ đầu | Khớp | trước khi gõ: ẩn; sau: “Phím 1–4 chọn đáp án, Enter để tiếp”, 14px, `--muted`, cách lựa chọn cuối 10px |
+| Enter kiểm tra, Enter nữa sang câu tiếp | Khớp | “Kiểm tra” → “Câu tiếp” → câu sau |
+| Đề Tiếng Anh, làm như thi | Khớp | “Press 1–4 to choose, Enter to go on”; Enter là “Answer”, sang câu sau ngay |
+| Cửa sổ 360px không cảm ứng | Khớp | lựa chọn một cột, có dòng phím |
+| Điện thoại 360px | Khớp | bàn phím rời vẫn chọn được; không có dòng phím |
+| Gõ trong ô nhập | Khớp | gõ “2a1” vào ô: ô ghi “2a1”, không ô lựa chọn nào đổi |
+| Sau Kiểm tra | Lệch (X91) | dòng phím vẫn ghi “Phím 1–4 chọn đáp án” dù lúc đó phím số không đổi được đáp án |
+
+**Khác Figma nhưng chấp nhận** (PR #422 đã ghi): chọn bằng phím thì ô được focus nên có thêm viền focus vàng 3px, cách ô 2px (`:focus-visible` của app), để Tab, phím cách, trình đọc màn hình biết đang ở ô nào; câu đúng/sai ghi “Phím 1–2 …”; đúng/sai 4 ý, nối cột, sắp xếp chưa có phím chọn. **Figma:** Z1 sáng, tối vẽ thêm viền focus; ghi chú có mục “Kiểm thử thiết kế 11/12/2026”, nhãn “Đã làm · PR #422”. Lời giao việc của UX21 bỏ khỏi mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
 
 UX24, UX18, UX19 kiểm thử ngày 11/12/2026 trên `main` `7aea30c` (sau PR #420), bản lưu trên máy, 360 × 740 sáng và tối. Dữ liệu: Bin lớp 4 ôn luyện “Toán 4 · Cuối kì I · Đề 2” tới câu 5; Cốm lớp 6 mới dùng app (16/12/2026); An lớp 9, Linh lớp 12 (Vật lí 12 thi thử 6,5/10), Mẹ Hạnh; ngày 8/12/2026 19:30. Mọi màn `audit` sạch, không lỗi JavaScript; `tests/supabase/cloud-e2e.js` trên cùng commit in CLOUD E2E OK. Ảnh chụp màu cũ (Phiên UI3 đổi màu cùng ngày; khung Figma đổi theo biến).
 
