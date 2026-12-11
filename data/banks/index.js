@@ -2698,6 +2698,17 @@ window.ONTAP_SEED_BANKS = [
       "Phong trào công nhân và chủ nghĩa xã hội khoa học": [1, 0, 1], "Vị trí địa lí và phạm vi lãnh thổ Việt Nam": [1, 0, 1],
       "Địa hình Việt Nam": [1, 1, 0], "Khoáng sản Việt Nam": [1, 0, 0], "Khí hậu Việt Nam": [1, 1, 1], "Thuỷ văn Việt Nam": [0, 1, 1],
       "Vai trò của tài nguyên khí hậu và tài nguyên nước": [0, 1, 0], "Tác động của biến đổi khí hậu": [0, 0, 1] } } },
+  /* Lịch sử và Địa lí 8 · Kiểm tra giữa học kì II (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 12–16, Địa lí Bài 9–10; Phiên
+     N8-gk2-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
+     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 4 chủ đề, mỗi chủ đề từ 10 câu chấm tự động: Lịch sử 13 câu (Bài 12–13 6 câu,
+     Bài 14–16 7 câu), Địa lí 12 câu (Bài 9 Thổ nhưỡng 7 câu, Bài 10 Sinh vật 5 câu). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề,
+     mức) nào cũng có gấp đôi số câu ô đó rút. */
+  { id: "lsdl8-gk2-de1", title: "Lịch sử và Địa lí 8 · Giữa kì II · Đề 1", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
+  { id: "lsdl8-gk2-de2", title: "Lịch sử và Địa lí 8 · Giữa kì II · Đề 2", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
+  { id: "lsdl8-gk2-ngau-nhien", title: "Lịch sử và Địa lí 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js",
+    pool: { from: ["lsdl8-gk2-de1", "lsdl8-gk2-de2"], matrix: {
+      "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học": [2, 2, 2],
+      "Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn": [3, 2, 2], "Thổ nhưỡng Việt Nam": [3, 2, 2], "Sinh vật Việt Nam": [2, 2, 1] } } },
   /* GDCD 8 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình.
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung
      đề định kì (Công văn 7991): Bài 1, 2 mỗi bài 3 câu, Bài 3 Lao động cần cù, sáng tạo 4 câu, Bài 4–6 mỗi bài 5 câu, bài nào cũng có câu xử lí
@@ -2708,6 +2719,15 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["gdcd8-ck1-de1", "gdcd8-ck1-de2"], matrix: {
       "Tự hào về truyền thống dân tộc Việt Nam": [1, 1, 1], "Tôn trọng sự đa dạng của các dân tộc": [1, 1, 1], "Lao động cần cù, sáng tạo": [2, 1, 1],
       "Bảo vệ lẽ phải": [2, 2, 1], "Bảo vệ môi trường và tài nguyên thiên nhiên": [2, 2, 1], "Xác định mục tiêu cá nhân": [2, 1, 2] } } },
+  /* GDCD 8 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7–8; Phiên N8-gk2-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình.
+     Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, mỗi bài một
+     chủ đề: Bài 7 Phòng, chống bạo lực gia đình 13 câu, Bài 8 Lập kế hoạch chi tiêu 12 câu; từ một nửa kho là câu tình huống. Hai đề cố định
+     chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+  { id: "gdcd8-gk2-de1", title: "GDCD 8 · Giữa kì II · Đề 1", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
+  { id: "gdcd8-gk2-de2", title: "GDCD 8 · Giữa kì II · Đề 2", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
+  { id: "gdcd8-gk2-ngau-nhien", title: "GDCD 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js",
+    pool: { from: ["gdcd8-gk2-de1", "gdcd8-gk2-de2"], matrix: {
+      "Phòng, chống bạo lực gia đình": [7, 3, 3], "Lập kế hoạch chi tiêu": [3, 5, 4] } } },
   /* Tin học 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 8, Bài 1–7; Phiên N8-ck1-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với
      gia đình. Sáu chủ đề theo tên bài (Bài 3 thực hành không có chủ đề riêng), mỗi đề 4 – 4 – 4 – 5 – 4 – 4 câu (13 câu bảng tính, Bài 5–7).
      Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
@@ -3099,7 +3119,7 @@ window.ONTAP_SEED_TOPICS = {
   "8-gdcd.js": [
     ["Tự hào về truyền thống dân tộc Việt Nam", 6, "ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 6, "ck1"],
     ["Lao động cần cù, sáng tạo", 8, "ck1"], ["Bảo vệ lẽ phải", 10, "ck1"], ["Bảo vệ môi trường và tài nguyên thiên nhiên", 10, "ck1"],
-    ["Xác định mục tiêu cá nhân", 10, "ck1"]
+    ["Xác định mục tiêu cá nhân", 10, "ck1"], ["Phòng, chống bạo lực gia đình", 26, "gk2"], ["Lập kế hoạch chi tiêu", 24, "gk2"]
   ],
   "8-khtn.js": [
     ["Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", 6, "ck1"], ["Phản ứng hoá học", 6, "ck1"],
@@ -3122,7 +3142,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Kinh tế, văn hoá, tôn giáo thế kỉ XVI – XVIII", 2, "ck1"], ["Sự hình thành chủ nghĩa đế quốc", 2, "ck1"],
     ["Phong trào công nhân và chủ nghĩa xã hội khoa học", 4, "ck1"], ["Vị trí địa lí và phạm vi lãnh thổ Việt Nam", 4, "ck1"],
     ["Địa hình Việt Nam", 4, "ck1"], ["Khoáng sản Việt Nam", 2, "ck1"], ["Khí hậu Việt Nam", 6, "ck1"], ["Thuỷ văn Việt Nam", 4, "ck1"],
-    ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"], ["Tác động của biến đổi khí hậu", 2, "ck1"]
+    ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"], ["Tác động của biến đổi khí hậu", 2, "ck1"],
+    ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 12, "gk2"],
+    ["Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn", 14, "gk2"], ["Thổ nhưỡng Việt Nam", 14, "gk2"],
+    ["Sinh vật Việt Nam", 10, "gk2"]
   ],
   "8-ta.js": [
     ["Pronunciation", 20, "ck1 gk2"], ["Unit 1 · Leisure Time", 16, "ck1"], ["Unit 2 · Life in the Countryside", 12, "ck1"],
