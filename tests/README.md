@@ -686,7 +686,7 @@ Kiểm thử Phiên UX21 (`docs/CAI-TIEN-UX-4X.md`, mục UX21, X60, khung Z1 �
 - Thu cửa sổ về 360 × 740 (vẫn không cảm ứng) ở câu trắc nghiệm đã Kiểm tra, có dòng phím: `audit`.
 - 360 × 740 điện thoại (`isMobile`, `hasTouch`; `matchMedia("(hover: none) and (pointer: coarse)")` đúng), sáng và tối: phím 2 vẫn chọn (bàn phím rời) nhưng `#qzKeys` không hiện; gõ “12” trong ô điền thì ô ghi “12”, không ô nào được chọn.
 
-`audit` ở mọi màn (cờ `ux21OK`). Ảnh ở `tests/screenshots/ux21/`: `may-tinh` (1366 × 768, khung Z1), `may-tinh-360` (cửa sổ 360px không cảm ứng, có dòng phím), `dien-thoai` (360px điện thoại, không có dòng phím); bản ghép sáng/tối `<tên>.jpg`, chép sang `docs/hinh-ux21/`.
+`audit` ở mọi màn (cờ `ux21OK`). Ảnh ở `tests/screenshots/ux21/`: `may-tinh` (1366 × 768, chụp cột app rộng 760px, tỉ lệ 2×; khung Z1), `may-tinh-360` (cửa sổ 360px không cảm ứng, có dòng phím), `dien-thoai` (360px điện thoại, không có dòng phím); bản ghép sáng/tối `<tên>.jpg`, chép sang `docs/hinh-ux21/`.
 
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 

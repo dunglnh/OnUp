@@ -7865,7 +7865,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     "Số liền sau của 999 là số nào?", "* 1 000", "- 998", "- 1 001", "- 990", "", "Đúng: Hình vuông có 4 góc vuông.", "", "5 tấn 30 kg = [5030] kg"].join("\n");
   const UX21_ID = "ux21-phim";
   const ux21Ctx = async (scheme, phone) => {
-    const c = await newContext(Object.assign({ storageState: state, colorScheme: scheme }, phone ? { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }));
+    const c = await newContext(Object.assign({ storageState: state, colorScheme: scheme }, phone ? { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 2 }));
     await localConfig(c); watchOut(c);
     const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX21: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX21: " + m.text()); });
     await p.goto(BASE + "/");
@@ -7914,14 +7914,18 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const r = (ux21[scheme] = {});
     const { c, p } = await ux21Ctx(scheme, false);
     const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux21.problems.push(`UX21 · ${scheme} · ${label}: ${x}`));
-    const snap = async (n) => { await p.screenshot({ path: `${OUTUX21}${n}-${scheme}.png`, fullPage: true }); ux21.shots.push(`${n}-${scheme}`); };
+    // col: chỉ chụp cột app (rộng 760px quanh cột 720px, từ đầu trang tới dưới hàng nút), để ảnh máy tính đọc được chữ khi ghép
+    const snap = async (n, col) => {
+      const clip = col ? await p.evaluate(() => ({ x: (innerWidth - 760) / 2, y: 0, width: 760, height: Math.ceil(document.querySelector(".qcard").closest(".stack").getBoundingClientRect().bottom + scrollY + 24) })) : null;
+      await p.screenshot(Object.assign({ path: `${OUTUX21}${n}-${scheme}.png` }, clip ? { clip } : { fullPage: true })); ux21.shots.push(`${n}-${scheme}`);
+    };
     await open21(p, "#qPractice");
     r.start = await qNow(p);
     // tới câu trắc nghiệm 4 lựa chọn đầu tiên, không gõ phím: bấm "Bỏ qua" bằng chuột
     await toType(p, "mc");
     r.mc0 = await qNow(p);
     await key21(p, "2"); r.k2 = await qNow(p);
-    await check("câu trắc nghiệm, đã gõ phím 2"); await snap("may-tinh");
+    await check("câu trắc nghiệm, đã gõ phím 2"); await snap("may-tinh", true);
     await key21(p, "c"); r.kc = await qNow(p);
     await key21(p, "9"); await key21(p, "x"); r.k9 = await qNow(p);
     await p.click("#qzExit"); await p.waitForSelector("#qzNo"); await p.evaluate(() => document.activeElement.blur());
@@ -7976,11 +7980,11 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await pcheck("câu điền");
     await ph.c.close();
   }
-  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux21/<tên>.jpg); ảnh máy tính thu nửa
-    const gp = await browser.newPage({ viewport: { width: 1400, height: 400 }, deviceScaleFactor: 1 });
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux21/<tên>.jpg); ảnh máy tính là cột app 760px
+    const gp = await browser.newPage({ viewport: { width: 1552, height: 400 }, deviceScaleFactor: 1 });
     for (const n of UX21_SHOTS) {
       if (!ux21.shots.includes(n + "-light") || !ux21.shots.includes(n + "-dark")) continue;
-      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX21}${n}-${sc}.png`).toString("base64"), w = n === "may-tinh" ? 683 : 360;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX21}${n}-${sc}.png`).toString("base64"), w = n === "may-tinh" ? 760 : 360;
       await gp.setViewportSize({ width: 2 * w + 32, height: 400 });
       await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="${w}"><img src="${img("dark")}" width="${w}"></body>`);
       await gp.screenshot({ path: `${OUTUX21}${n}.jpg`, fullPage: true, type: "jpeg", quality: 75 });
