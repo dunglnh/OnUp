@@ -488,6 +488,9 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .opt.sel{border-color:var(--acc);background:var(--acc-soft)}
 .opt.right{border-color:var(--ok);background:var(--ok-soft)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+/* dòng phím dưới các lựa chọn (Phiên UX21, X60; #qzKeys): hiện sau lần gõ phím đầu tiên; máy cảm ứng không thấy */
+.key-hint{margin:-4px 0 0;line-height:1.4}
+@media (hover:none) and (pointer:coarse){.key-hint{display:none}}
 .qtext .blank{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--acc);background:var(--acc-soft);border-radius:6px 6px 0 0;padding:2px 8px;width:8em;max-width:100%;text-align:center}
 .fb{border-radius:12px;padding:12px 14px;font-weight:600}
 .fb.ok{background:var(--ok-soft);color:var(--ok)}

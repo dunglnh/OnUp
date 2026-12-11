@@ -6,6 +6,8 @@
      trang trước (chưa trả lời câu nào thì hỏi "Thoát đề?"). Ôn luyện đã trả lời: hộp hỏi ghi số câu đã làm, có link #qzLater "Để sau,
      lần tới làm tiếp →" giữ lượt dở (Phiên UX24, X71; xem confirmExit). Chip đồng hồ "Còn 12:30" (#qzTimer, role="timer", aria-label
      "Thời gian còn lại", X7) và tiến độ "Câu 9/25" (#qzProg).
+     Bàn phím (Phiên UX21, X60): câu nhiều lựa chọn phím 1–9, A–J chọn lựa chọn; Enter bấm nút chính #qzGo; dòng #qzKeys sau lần gõ phím
+     đầu tiên (xem keyFor).
      Chưa trả lời câu nào (kể cả khi hết giờ) thì nộp bài không gọi onFinish: không lưu điểm.
      Bỏ qua rồi quay lại, bảng số câu (Phiên 9n, L38, L39; flow ở docs/SUA-LOI-CHAY-THU.md mục 2, thiết kế ở docs/CAI-TIEN-UX-2X.md mục 3):
      #qzProg là nút mở bảng số câu #qzGrid (ô .qz-cell theo trạng thái chưa làm, bỏ qua, đã trả lời, đã làm, đúng, chưa đúng; bấm ô thì
@@ -93,6 +95,8 @@
      tiếng Anh dùng dấu chấm. Khung làm bài có lang="en" để trình đọc màn hình đọc đúng giọng. */
 (function () {
   const LET = "ABCDEFGHIJ";
+  // Làm đề bằng bàn phím (Phiên UX21, X60; xem keyFor trong start): true sau lần gõ phím đầu tiên trên màn câu hỏi (trong lần mở trang này)
+  let kbUsed = false;
   const ABCD = "abcd";
   /* ---------------- bảng chữ hai ngôn ngữ (Phiên TA2) ----------------
      Mọi chữ học sinh thấy khi làm một đề (màn làm bài, màn kết quả, hộp hỏi, thang tự chấm, đoạn đọc, gợi ý nối cột và sắp xếp,
@@ -148,6 +152,8 @@
       recapHead: "Xem lại bài làm", recapLeft: (n) => `Bạn còn ${n} câu chưa làm.`, recapAll: (n) => `Bạn đã làm hết ${n} câu. Xem lại hoặc nộp bài.`,
       doLeft: (n) => `Làm tiếp ${n} câu`, leftWarn: (n) => `Còn ${n} câu chưa làm, sẽ tính là sai.`, leftTag: (i, n) => `Câu còn trống ${i}/${n}`,
       editNote: "Bạn đã trả lời câu này. Muốn sửa thì chọn lại rồi bấm Trả lời.", backRecap: "Xem lại bài làm",
+      // dòng phím dưới các lựa chọn (Phiên UX21, X60; #qzKeys): n là số lựa chọn của câu (câu 4 lựa chọn: "Phím 1–4…")
+      keyHint: (n) => `Phím 1–${n} chọn đáp án, Enter để tiếp`,
       // đề thi thử làm ra giấy (Phiên UX18, X56): trang cả đề (nút #qzAll trong bảng số câu; đề mà mọi câu tự chấm mở thẳng trang này), dòng
       // đầu trang (n: số bài; p: số điểm đã định dạng, v: số điểm; paper: đề làm ra giấy), nút cuối trang; lời hỏi khi nộp đếm riêng câu tự luận còn trống
       allBtn: "Xem cả đề", allIntro: (n, p, v, paper) => `${n} bài, ${p} điểm.${paper ? " Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." : ""}`,
@@ -252,6 +258,7 @@
       recapHead: "Review your answers", recapLeft: (n) => `You have ${n} ${n === 1 ? "question" : "questions"} left.`, recapAll: (n) => `You have answered all ${n} questions. Review or finish the test.`,
       doLeft: (n) => `Do the ${n} left`, leftWarn: (n) => (n === 1 ? "1 question is not done and will count as wrong." : `${n} questions are not done and will count as wrong.`), leftTag: (i, n) => `Left to do: ${i} of ${n}`,
       editNote: "You have answered this question. To change it, choose again and tap Answer.", backRecap: "Back to review",
+      keyHint: (n) => `Press 1–${n} to choose, Enter to go on`,
       allBtn: "See the whole test", allIntro: (n, p, v, paper) => `${n} ${n === 1 ? "part" : "parts"}, ${p} ${v === 1 ? "point" : "points"}.${paper ? " Work on paper, then mark each part after you finish." : ""}`,
       allDone: "Finish and mark", allBack: "Back to the question",
       essayLeft: (n) => `${n} writing ${n === 1 ? "question" : "questions"}: you mark ${n === 1 ? "it" : "them"} right after you finish, using the guide for each point.`,
@@ -899,9 +906,41 @@
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", onHide);
     window.addEventListener("pageshow", onShow);
+    /* Làm đề bằng bàn phím (Phiên UX21, X60; khung Z1) ở màn câu hỏi (render): câu nhiều lựa chọn (mc, tf) phím 1–9 hoặc A–J chọn lựa
+       chọn theo thứ tự đang hiện (chữ A, B… trên ô), rồi focus ô đó; Enter bấm nút chính #qzGo (Kiểm tra, Trả lời, Câu tiếp, Xem gợi ý…)
+       ở mọi dạng câu. Enter trên một nút, link đang focus thì giữ việc của trình duyệt (bấm nút đó), trừ ô lựa chọn của câu nhiều lựa chọn
+       đã chọn (hay câu đã Kiểm tra): khi đó Enter là nút chính. Giữ phím Enter (lặp) không đi tiếp. Không bắt phím: khi đang gõ trong ô
+       nhập (ô điền, ô số, ô tự luận, ô ghi chú báo câu sai: Enter trong ô điền, ô số vẫn là nút chính như trước), có phím Ctrl, Alt, Meta,
+       hộp hỏi lại đang mở (#qzFb .confirm, hộp rời trang #leaveBox của app), hộp báo câu sai đang mở, ở màn "Xem lại bài làm", trang cả đề
+       (UX18), màn kết quả. Lần gõ phím đầu tiên (trừ phím gõ trong ô nhập) bật kbUsed: câu nhiều lựa chọn có dòng nhỏ #qzKeys "Phím 1–4
+       chọn đáp án, Enter để tiếp" (keyHint) dưới các lựa chọn, từ câu đó đến hết lần mở trang; máy cảm ứng không thấy (css/app.css). */
+    function keyFor(e) {
+      if (S.done || S.recap || S.all || !el.isConnected || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      const t = e.target && e.target.closest ? e.target : null;
+      if (t && t.closest("input, textarea, select, [contenteditable]")) return;
+      const q = qs[S.i], go = el.querySelector("#qzGo");
+      if (!q || !go || /^(Shift|Control|Alt|Meta|CapsLock|Dead|Unidentified)$/.test(e.key)) return;
+      if (!kbUsed) { kbUsed = true; const hint = el.querySelector("#qzKeys"); if (hint) hint.hidden = false; }
+      if (document.querySelector("#leaveBox, [aria-modal='true']") || el.querySelector("#qzFb .confirm, .report-box")) return;
+      const choice = q.type === "mc" || q.type === "tf";
+      if (e.key === "Enter") {
+        const b = t && t.closest("button, a, summary");
+        if (b && !(choice && b.matches(".opts .opt") && (S.checked || b.classList.contains("sel")))) return;
+        e.preventDefault();
+        if (!e.repeat) go.click();
+        return;
+      }
+      if (!choice || S.checked || e.key.length !== 1) return;
+      const k = /[1-9]/.test(e.key) ? +e.key - 1 : LET.indexOf(e.key.toUpperCase()), ops = el.querySelectorAll(".opts .opt");
+      if (k < 0 || k >= ops.length) return;
+      e.preventDefault();
+      ops[k].click(); ops[k].focus();
+    }
+    document.addEventListener("keydown", keyFor);
     function quiet() {
       clearInterval(S.timer); clearInterval(S.autosave);
       document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", onHide); window.removeEventListener("pageshow", onShow);
+      document.removeEventListener("keydown", keyFor);
     }
 
     function passageHtml(id) {
@@ -1073,6 +1112,7 @@
           ${inRound ? `<span class="tag warn qz-left">${L.leftTag(S.round.indexOf(S.i) + 1, S.round.length)}</span>` : ""}
           <div class="label as-is">${nb(nbNum(esc([subj, q.topic, INSTR[q.type]].filter(Boolean).join(" · "))))}</div>
           ${body(q)}
+          ${q.type === "mc" || q.type === "tf" ? `<p class="small muted key-hint" id="qzKeys"${kbUsed ? "" : " hidden"}>${L.keyHint(q.o.length)}</p>` : ""}
           ${exam && reopen ? `<p class="small muted" id="qzEditNote">${L.editNote}</p>` : ""}
           <div id="qzFb" aria-live="polite"></div>
         </section>

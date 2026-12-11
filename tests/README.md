@@ -677,9 +677,22 @@ Kiểm thử Phiên UX19 (`docs/CAI-TIEN-UX-4X.md`, mục UX19, X57, X58, khung 
 
 Bước cũ vẫn qua, không sửa: UX8 (mục 4.29: tin nhắn của Bin, Na lớp 4, 6 không có kì thi lớn, so đúng từng dòng), UX23b (mục 4.43: An lớp 9, Linh lớp 12 có thẻ `#bigExam`; bước đếm `a`, `button` của Hôm nay, thẻ không có nên số hành động không đổi), L47 (mục 4.25: tin nhắn của An đọc bằng `includes`), UX20 (mục 4.47: thẻ của Linh đọc dòng `.kid-ev` đầu tiên; gợi ý tuần của Linh không có đề thi thử). Bản đám mây: `tests/supabase/cloud-e2e.js` không có kiểm tra riêng (thẻ, dòng, tin nhắn chỉ đọc kết quả và lịch thi, cùng code với bản lưu trên máy) và vẫn in `CLOUD E2E OK`.
 
-### 4.52 `theme: petrol palette, light by default, theme switch (UI3)`
+### 4.52 `keyboard in a test (UX21, X60)`
 
-Bước của `tests/e2e.js` chạy sau bước UX19 (mục 4.51), trước bước `seal loader` (mục 4.53) và `offline (L13)`.
+Bước của `tests/e2e.js` chạy sau bước UX19 (mục 4.51), trước bước `offline (L13)`.
+
+Kiểm thử Phiên UX21 (`docs/CAI-TIEN-UX-4X.md`, mục UX21, X60, khung Z1 ở Figma section UX21; mô tả ở `docs/TINH-NANG.md`, mục 9.11, đoạn “Làm đề bằng bàn phím”). Bin (lớp 4) làm đề tự soạn “Toán 4 · phím” (`ux21-phim`, tạo bằng `Quiz.parse` và `Store.upsertBank` trong bước): ba câu trắc nghiệm 4 lựa chọn, một câu đúng/sai, một câu điền, 10 phút. Thứ tự câu xáo, nên bước nhận câu theo chữ (`qNow`) và tới câu cần thử bằng chuột (`toType`: “Bỏ qua”, “Làm tiếp N câu”).
+- 1366 × 768 (máy tính, không cảm ứng), sáng và tối, ôn luyện. Chưa gõ phím: câu trắc nghiệm có `#qzKeys` nhưng ẩn. Câu trắc nghiệm đầu tiên: phím 2 chọn lựa chọn thứ hai (`.sel`, được focus), `#qzKeys` hiện “Phím 1–4 chọn đáp án, Enter để tiếp” ngay sau `.opts`; phím c chọn lựa chọn thứ ba; phím 9, x không đổi gì; hộp hỏi lại của “← Thoát” đang mở thì phím 1 không chọn; Enter kiểm tra (nút chính đổi chữ, có `.fb`); phím 1 sau Kiểm tra không đổi lựa chọn; Enter nữa sang câu tiếp.
+- Các câu còn lại của lượt: câu đúng/sai có dòng “Phím 1–2…”, Enter khi chưa chọn thì báo “Bạn trả lời trước…”, phím b chọn “Sai”; câu điền không có `#qzKeys`, con trỏ ở ô điền, gõ “50a3” thì ô ghi đúng “50a3”, không ô nào được chọn; Enter trong ô kiểm tra, Enter nữa đi tiếp. Lượt kết thúc ở màn kết quả.
+- Một lượt ôn luyện nữa chỉ bằng phím (phím số của đáp án đúng, câu điền gõ đáp án, Enter hai lần mỗi câu): 10/10. Sáng: làm như thi chỉ bằng phím (Enter “Trả lời” sang câu tiếp ngay), hết đề tới màn “Xem lại bài làm”, ở đó phím 1, Enter không làm gì; nộp ra 10/10.
+- Thu cửa sổ về 360 × 740 (vẫn không cảm ứng) ở câu trắc nghiệm đã Kiểm tra, có dòng phím: `audit`.
+- 360 × 740 điện thoại (`isMobile`, `hasTouch`; `matchMedia("(hover: none) and (pointer: coarse)")` đúng), sáng và tối: phím 2 vẫn chọn (bàn phím rời) nhưng `#qzKeys` không hiện; gõ “12” trong ô điền thì ô ghi “12”, không ô nào được chọn.
+
+`audit` ở mọi màn (cờ `ux21OK`). Ảnh ở `tests/screenshots/ux21/`: `may-tinh` (1366 × 768, chụp cột app rộng 760px, tỉ lệ 2×; khung Z1), `may-tinh-360` (cửa sổ 360px không cảm ứng, có dòng phím), `dien-thoai` (360px điện thoại, không có dòng phím); bản ghép sáng/tối `<tên>.jpg`, chép sang `docs/hinh-ux21/`.
+
+### 4.53 `theme: petrol palette, light by default, theme switch (UI3)`
+
+Bước của `tests/e2e.js` chạy sau bước UX21 (mục 4.52), trước bước `seal loader` (mục 4.54) và `offline (L13)`.
 
 Kiểm thử Phiên UI3 (màu Cổ vịt, giao diện sáng mặc định, công tắc Sáng · Tối · Theo máy; chủ app chọn 11/12/2026; chi tiết `docs/TINH-NANG.md` mục 9.22, 9.5). Mọi context khác của `tests/e2e.js` và `tests/supabase/cloud-e2e.js` (`newContext`, `device()`) chạy với `ontap_theme_v1` = `"auto"` (init script, chỉ ghi khi chưa có khóa), để ảnh tối của các bước cũ vẫn theo `colorScheme`; bước này dùng context riêng không có init script đó (`rawTheme`), máy ở chế độ tối:
 - lần đầu mở: `<html data-theme="light">`, nền `--bg` rgb(244, 241, 234), hai thẻ `<meta name="theme-color">` `#f4f1ea`, chưa ghi `ontap_theme_v1`;
@@ -690,9 +703,9 @@ Kiểm thử Phiên UI3 (màu Cổ vịt, giao diện sáng mặc định, công
 
 Bước cũ đổi theo: UX4 (mục 4.15: tiêu đề các thẻ ở trang Tài khoản thêm “Giao diện”; cả kiểm tra UX4 của `tests/supabase/cloud-e2e.js`, trang Tài khoản của con), bộ lọc hình của bước dạng câu (màu `acc` đã vẽ rgb(9, 76, 91)).
 
-### 4.53 `seal loader: opening the app, a test, a lesson (UI3)`
+### 4.54 `seal loader: opening the app, a test, a lesson (UI3)`
 
-Bước của `tests/e2e.js` chạy sau mục 4.52, trước bước `offline (L13)`.
+Bước của `tests/e2e.js` chạy sau mục 4.53, trước bước `offline (L13)`.
 
 Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026; chi tiết `docs/TINH-NANG.md` mục 9.22). Mỗi chế độ sáng, tối một context 360 × 740 chặn service worker (`serviceWorkers: "block"`, để `page.route` giữ được request), giữ tạm từng file để thấy màn chờ:
 - giữ `js/app.js`: `#bootLoad` (role `status`, chữ “Đang mở OnUp…”, có hình `.sl`), `.foot` ẩn; `animation` của khung là `sl-in` trễ `0.3s` (chờ ngắn hơn thì không nháy), 0,7 giây sau `opacity` 1; bóng chạy `sl-ball`; thả ra thì app vẽ màn hình đầu, không còn `#bootLoad`;
