@@ -2739,6 +2739,14 @@ window.ONTAP_SEED_BANKS = [
       "Lược sử công cụ tính toán": [2, 2, 0], "Thông tin trong môi trường số": [2, 1, 1],
       "Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số": [1, 1, 2], "Sử dụng bảng tính giải quyết bài toán thực tế": [1, 2, 2],
       "Sắp xếp và lọc dữ liệu": [2, 1, 1], "Trình bày dữ liệu bằng biểu đồ": [2, 1, 1] } } },
+  /* Tin học 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 8, Bài 12–14; Phiên N8-gk2-tin-congnghe). Khối 8 chưa bật nên đề
+     chưa hiện với gia đình. Ba chủ đề theo tên bài, mỗi đề 7 – 8 – 10 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận
+     [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+  { id: "tin8-gk2-de1", title: "Tin học 8 · Giữa kì II · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-gk2-de2", title: "Tin học 8 · Giữa kì II · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-gk2-ngau-nhien", title: "Tin học 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
+    pool: { from: ["tin8-gk2-de1", "tin8-gk2-de2"], matrix: {
+      "Từ thuật toán đến chương trình": [3, 2, 2], "Biểu diễn dữ liệu": [4, 3, 1], "Cấu trúc điều khiển": [3, 3, 4] } } },
   /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe). Khối 8
      chưa bật nên đề chưa hiện với gia đình. Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
      3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
@@ -2750,6 +2758,15 @@ window.ONTAP_SEED_BANKS = [
       "Tiêu chuẩn trình bày bản vẽ kĩ thuật": [1, 1, 1], "Hình chiếu vuông góc": [2, 1, 1], "Bản vẽ chi tiết": [1, 1, 1], "Bản vẽ lắp": [1, 1, 0],
       "Bản vẽ nhà": [1, 1, 1], "Vật liệu cơ khí": [1, 1, 1], "Truyền và biến đổi chuyển động": [1, 1, 2], "Gia công cơ khí bằng tay": [1, 1, 0],
       "Ngành nghề trong lĩnh vực cơ khí": [1, 0, 0] } } },
+  /* Công nghệ 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 8, Chương III Bài 11–13, Bài 14; Phiên N8-gk2-tin-congnghe).
+     Khối 8 chưa bật nên đề chưa hiện với gia đình. Bốn chủ đề theo tên bài, mỗi đề 6 – 7 – 5 – 7 câu. Kho câu = 50 câu của 2 đề cố định,
+     không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
+     gấp đôi số câu ô đó rút. */
+  { id: "congnghe8-gk2-de1", title: "Công nghệ 8 · Giữa kì II · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
+  { id: "congnghe8-gk2-de2", title: "Công nghệ 8 · Giữa kì II · Đề 2", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
+  { id: "congnghe8-gk2-ngau-nhien", title: "Công nghệ 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js",
+    pool: { from: ["congnghe8-gk2-de1", "congnghe8-gk2-de2"], matrix: {
+      "Tai nạn điện": [3, 2, 1], "Biện pháp an toàn điện": [3, 2, 2], "Sơ cứu người bị tai nạn điện": [2, 2, 1], "Khái quát về mạch điện": [2, 2, 3] } } },
   /* Toán 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 5 tập hai, Bài 36–55; Phiên N5-gk2-toan). Khối 5 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 88 câu riêng trong file (Phiên BS5-toan-tv thêm 38 câu cho các chủ đề
      dưới 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
@@ -3114,7 +3131,8 @@ window.ONTAP_SEED_TOPICS = {
   "8-congnghe.js": [
     ["Tiêu chuẩn trình bày bản vẽ kĩ thuật", 6, "ck1"], ["Hình chiếu vuông góc", 8, "ck1"], ["Bản vẽ chi tiết", 6, "ck1"],
     ["Bản vẽ lắp", 4, "ck1"], ["Bản vẽ nhà", 6, "ck1"], ["Vật liệu cơ khí", 6, "ck1"], ["Truyền và biến đổi chuyển động", 8, "ck1"],
-    ["Gia công cơ khí bằng tay", 4, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 2, "ck1"]
+    ["Gia công cơ khí bằng tay", 4, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 2, "ck1"], ["Tai nạn điện", 12, "gk2"],
+    ["Biện pháp an toàn điện", 14, "gk2"], ["Sơ cứu người bị tai nạn điện", 10, "gk2"], ["Khái quát về mạch điện", 14, "gk2"]
   ],
   "8-gdcd.js": [
     ["Tự hào về truyền thống dân tộc Việt Nam", 6, "ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 6, "ck1"],
@@ -3156,7 +3174,8 @@ window.ONTAP_SEED_TOPICS = {
   "8-tin.js": [
     ["Lược sử công cụ tính toán", 8, "ck1"], ["Thông tin trong môi trường số", 8, "ck1"],
     ["Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số", 8, "ck1"], ["Sử dụng bảng tính giải quyết bài toán thực tế", 10, "ck1"],
-    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"]
+    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 14, "gk2"],
+    ["Biểu diễn dữ liệu", 16, "gk2"], ["Cấu trúc điều khiển", 20, "gk2"]
   ],
   "8-toan.js": [
     ["Đơn thức", 4, "ck1"], ["Đa thức", 4, "ck1"], ["Phép cộng và phép trừ đa thức", 4, "ck1"], ["Phép nhân đa thức", 8, "ck1"],
