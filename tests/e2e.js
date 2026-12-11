@@ -7496,12 +7496,17 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   step("mock tests done on paper: whole test page, submit prompt, marking part by part (UX18, X56)");
   /* Phiên UX18 (docs/CAI-TIEN-UX-4X.md, mục UX18; X56; khung W1–W3): đề tính điểm có câu tự luận, làm như thi. Học sinh lớp 9 An thêm vào
      kho trong bước (con của Mẹ Bin, PIN 9999), bản lưu trên máy, 360 × 740 sáng và tối. Mong đợi:
-     - Bảng chữ (node): chín khóa mới có ở hai cột vi, en, chữ như khung ("7 bài, 10 điểm. Bạn làm ra giấy; …", "Marked all 7 parts"…).
+     - Bảng chữ (node): chín khóa mới có ở hai cột vi, en, chữ như khung ("7 bài, 10 điểm. Bạn làm ra giấy; …", "Marked all 7 parts"…);
+       appResumePaper, appRestart.askPaper, appLeaveEssay (Phiên UX18b) ở hai cột, cột en không có chữ cái tiếng Việt.
      - "Toán 9 · Thi thử vào 10 · Đề 1" (15 ý tự luận, làm ra giấy; khung W1): bấm #qExam là trang cả đề (body.quizzing, không có .qcard,
        không có ô trả lời): hàng trên #qzTimer, #qzSubmit; .all-head tên đề và "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng
        bài."; 7 thẻ section.all-part (tiêu đề "Bài 1 (1,5 điểm)" … "Bài 6. Toán thực tế", "Bài 7 (3 điểm)"), 15 ý .all-q, điểm từng ý
        (.all-pt "(1 điểm)"…), hình; cuối trang nút chính #qzAllDone "Làm xong, chấm bài" rồi #qzFb. Lượt dở lưu ngay (exam, all: true).
-     - Lượt dở (UX16): chạm chữ OnUp, "Để sau" (#leaveLater): về Hôm nay; #todayResume mở lại trang cả đề, đồng hồ chạy tiếp.
+     - Lượt dở (UX16): chạm chữ OnUp: hộp rời đề "Nộp bài và rời trang?", "Bạn chấm 15 câu tự luận ngay sau khi nộp." (Phiên UX18b, X78);
+       "Để sau" (#leaveLater): về Hôm nay; dòng của thẻ bài chính "Bạn đang làm đề ra giấy, còn 120 phút." (X77; 119 nếu đồng hồ qua nửa
+       phút), #todayResume "Làm tiếp còn 120 phút"; màn mở đề: #qResume "Làm tiếp · còn 120 phút", "Bạn đang làm đề ra giấy, còn 120 phút.";
+       bấm #qExam: #qRestart "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ."; không chỗ nào có chữ "câu"; "Thôi" rồi về Hôm nay;
+       #todayResume mở lại trang cả đề, đồng hồ chạy tiếp.
      - Nộp (khung W2): #qzSubmit hỏi "Nộp bài ngay? 15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý." (không có "sẽ tính
        là sai"); #qzAllDone hỏi cùng câu. Nộp: không còn lượt dở; màn kết quả mở đầu bằng section.panel.qz-mark#qzMark (khung W3):
        h2#qzMarkHead "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", thanh 1/7, dòng nhắc, 2 ý có thang tự chấm, nút chính #qzMarkNext "Bài 2 →" (nút
@@ -7512,14 +7517,15 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        kết quả lưu như trước UX18 (một kết quả "self" 39/40 phần tư điểm).
      - "Ngữ văn 9 · Thi thử vào 10 · Đề 1" (6 câu chấm tự động, 4 câu tự luận): bắt đầu ở câu 1 (không mở trang cả đề); trả lời câu 1, bảng số
        câu có button.linkbtn#qzAll "Xem cả đề" cuối bảng (cao ≥ 44px); chạm: trang cả đề "2 bài, 10 điểm." (2 thẻ theo đoạn chung, có các
-       phương án), nút chính #qzAllBack "Về câu đang làm", lượt dở lưu all: true; chạm #qzAllBack: "Câu 2/10", lượt dở không còn all. Trả lời
+       phương án), nút chính #qzAllBack "Về câu đang làm", lượt dở lưu all: true; chạm #qzAllBack: "Câu 2/10", lượt dở không còn all; chạm
+       chữ OnUp: hộp rời đề giữ "Câu chưa làm tính là sai." (còn câu chấm tự động trống; X78), "Làm tiếp". Trả lời
        câu 2–4, 7, bỏ qua 5, 6, 8–10: màn "Xem lại bài làm", "Nộp bài" hỏi "Còn 1 câu chưa làm, sẽ tính là sai. 4 câu tự luận: bạn chấm ngay
        sau khi nộp, theo thang điểm của từng ý.". Nộp: #qzMark "Chấm bài: Phần I. Đọc hiểu và viết đoạn văn (2,5 điểm) · 1/2 bài", đoạn chung
        thu gọn (details.psg), "Phần II →"; điểm to phần app chấm như trước.
      audit ở mọi màn. Ảnh sáng/tối ở tests/screenshots/ux18/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux18/. */
   const OUTUX18 = OUT + "ux18/"; fs.mkdirSync(OUTUX18, { recursive: true });
   const ux18 = { problems: [], shots: [] };
-  const UX18_SHOTS = ["ca-de", "hoi-nop-giay", "cham-bai", "cham-xong", "ca-de-van", "hoi-nop", "cham-van"];
+  const UX18_SHOTS = ["ca-de", "lam-tiep-giay", "hoi-nop-giay", "cham-bai", "cham-xong", "ca-de-van", "hoi-nop", "cham-van"];
   const UX18_PAPER = "toan9-vao10-de1", UX18_MIX = "van9-vao10-de1";
   { // bảng chữ (node): chín khóa mới ở hai cột
     const vm = require("vm"), w = {}, cx = vm.createContext({ window: w });
@@ -7535,7 +7541,13 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && T.vi.markHead("Bài 1 (1,5 điểm)", 1, 7) === "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài" && T.en.markHead("Part 1 (1.5 points)", 1, 7) === "Mark your work: Part 1 (1.5 points) · 1 of 7"
       && T.vi.markHint === "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý." && T.en.markHint === "Put your paper next to the screen. Choose the level that matches your work for each point."
       && T.vi.markNext("Bài 2") === "Bài 2 →" && T.en.markNext("Part 2") === "Part 2 →"
-      && T.vi.markDone(7, 7) === "Đã chấm 7/7 bài" && T.vi.markDone(5, 7) === "Đã chấm 5/7 bài" && T.en.markDone(7, 7) === "Marked all 7 parts" && T.en.markDone(5, 7) === "Marked 5 of 7 parts";
+      && T.vi.markDone(7, 7) === "Đã chấm 7/7 bài" && T.vi.markDone(5, 7) === "Đã chấm 5/7 bài" && T.en.markDone(7, 7) === "Marked all 7 parts" && T.en.markDone(5, 7) === "Marked 5 of 7 parts"
+      // Phiên UX18b (X77, X78): lượt dở ở trang cả đề, hộp #qRestart của lượt đó, hộp rời trang khi chỉ còn câu tự luận
+      && T.vi.appResumePaper(120) === "Bạn đang làm đề ra giấy, còn 120 phút." && T.vi.appResumePaper(0) === "Bạn đang làm đề ra giấy."
+      && T.en.appResumePaper(120) === "You are doing this test on paper, 120 minutes left." && T.en.appResumePaper(1) === "You are doing this test on paper, 1 minute left." && T.en.appResumePaper(0) === "You are doing this test on paper."
+      && T.vi.appRestart.askPaper === "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ." && T.en.appRestart.askPaper === "Start again from the beginning? The test you are doing on paper will be dropped."
+      && T.vi.appLeaveEssay(15) === "Bạn chấm 15 câu tự luận ngay sau khi nộp." && T.en.appLeaveEssay(15) === "You mark 15 writing questions right after you finish." && T.en.appLeaveEssay(1) === "You mark 1 writing question right after you finish."
+      && ![T.en.appResumePaper(120), T.en.appRestart.askPaper, T.en.appLeaveEssay(4)].some((x) => CHU_VIET.test(x));
   }
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
@@ -7586,9 +7598,19 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click("#qExam"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150);
     r.page = await pageOf(); r.run0 = await runOf(UX18_PAPER);
     await check("Toán 9, trang cả đề"); await snap("ca-de");
-    // 2. lượt dở: chạm chữ OnUp, "Để sau"; Hôm nay: làm tiếp là trang cả đề
+    // 2. lượt dở: chạm chữ OnUp (hộp rời đề chỉ còn câu tự luận: UX18b, X78), "Để sau"; Hôm nay, màn mở đề ghi đề làm ra giấy (X77), không
+    // đếm câu; Hôm nay: làm tiếp là trang cả đề
     await p.click(".brand"); await p.waitForSelector("#leaveLater");
+    r.leave = [await txt("#leaveQ"), await txt("#leaveNote")].join("|");
+    await check("Toán 9, hộp rời đề");
     await p.click("#leaveLater"); await p.waitForSelector("#today"); await p.waitForTimeout(150);
+    r.why = await txt("#today h1 + p"); r.resumeBtn = await txt("#todayResume");
+    await check("Toán 9, Hôm nay, làm tiếp đề ra giấy"); await snap("lam-tiep-giay");
+    await p.goto(BASE + "/#/quiz/" + UX18_PAPER); await p.waitForSelector("#qResume"); await p.waitForTimeout(150);
+    r.qResume = [await txt("#qResume b"), await txt("#qResume .small")].join("|");
+    await p.click("#qExam"); await p.waitForSelector("#qRestart"); r.restart = await txt("#qRestart > div:first-child");
+    await check("Toán 9, màn mở đề, làm tiếp đề ra giấy");
+    await p.click("#qRestartNo"); await p.goto(BASE + "/#/home"); await p.waitForSelector("#today"); await p.waitForTimeout(150);
     r.run1 = await runOf(UX18_PAPER); r.resumeHref = await p.evaluate(() => { const a = document.querySelector("#todayResume"); return a ? a.getAttribute("href") : ""; });
     if (r.resumeHref) { await p.click("#todayResume"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150); }
     r.resumed = await pageOf();
@@ -7644,6 +7666,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await check("Ngữ văn, trang cả đề"); await snap("ca-de-van");
     await p.click("#qzAllBack"); await p.waitForSelector(".qcard"); await p.waitForTimeout(100);
     v.back = await txt("#qzProg"); v.run2 = await runOf(UX18_MIX);
+    // hộp rời đề khi còn câu chấm tự động trống (UX18b, X78): giữ "Câu chưa làm tính là sai."
+    await p.click(".brand"); await p.waitForSelector("#leaveLater");
+    v.leave = [await txt("#leaveQ"), await txt("#leaveNote")].join("|"); await p.click("#leaveNo"); await p.waitForTimeout(60);
     for (let i = 1; i < QV.length; i++) if (!(await step1(i))) break;
     await p.waitForSelector("#qzRecap"); v.recap = await txt("#qzRecap p");
     await p.click("#qzEnd"); await p.waitForSelector("#qzFb .confirm");
@@ -7674,7 +7699,11 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && g.opts === 0 && g.end === "qzAllDone|btn main all-end|Làm xong, chấm bài" && g.last;
     const HEADS = ["Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", "Bài 2 →", "Chấm bài: Bài 2 (1 điểm) · 2/7 bài", "Bài 3 →", "Chấm bài: Bài 3 (1,5 điểm) · 3/7 bài", "Bài 4 →",
       "Chấm bài: Bài 4 (1 điểm) · 4/7 bài", "Bài 5 →", "Chấm bài: Bài 5 (1 điểm) · 5/7 bài", "Bài 6 →", "Chấm bài: Bài 6. Toán thực tế (1 điểm) · 6/7 bài", "Bài 7 →", "Chấm bài: Bài 7 (3 điểm) · 7/7 bài"];
+    const PAPER_LINE = /^Bạn đang làm đề ra giấy, còn (\d+) phút\.$/, mins = (x) => +((PAPER_LINE.exec(x) || [])[1] || 0);
     const paper = page(r.page) && r.run0 === "exam|all|0|0" && r.run1 === "exam|all|0|0" && r.resumeHref === "#/quiz/toan9-vao10-de1?cach=tiep" && page(r.resumed)
+      && r.leave === "Nộp bài và rời trang?|Bạn chấm 15 câu tự luận ngay sau khi nộp." && mins(r.why) >= 119 && mins(r.why) <= 120 && r.resumeBtn === `Làm tiếp còn ${mins(r.why)} phút`
+      && r.qResume === `Làm tiếp · còn ${mins(r.why)} phút|Bạn đang làm đề ra giấy, còn ${mins(r.why)} phút.` && r.restart === "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ."
+      && ![r.why, r.resumeBtn, r.qResume, r.restart].some((x) => /câu/.test(x))
       && r.askTop === "Nộp bài ngay? " + ESS && r.askEnd === r.askTop && !/sẽ tính là sai/.test(r.askTop) && r.run2 === ""
       && r.res.first === "qzMark" && r.res.second === "qzScore" && r.res.cls === "panel qz-mark" && r.res.head === HEADS[0] && r.res.bar === 14
       && r.res.hint === "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý." && r.res.items === 2 && r.res.rubrics === 2 && !r.res.psg
@@ -7687,6 +7716,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const mix = v.start === "false|Câu 1/10" && v.link === "button|linkbtn|button|Xem cả đề|true|true"
       && !!v.page && v.page.quizzing && !v.page.qcard && v.page.inputs === 0 && v.page.intro === "2 bài, 10 điểm." && v.page.parts.length === 2 && v.page.items === 10 && v.page.opts > 0
       && v.page.end === "qzAllBack|btn main all-end|Về câu đang làm" && v.page.last && v.run === "exam|all|1|1" && v.back === "Câu 2/10" && v.run2 === "exam|-|1|1"
+      && v.leave === "Nộp bài và rời trang?|Câu chưa làm tính là sai."
       && v.recap === "Bạn còn 5 câu chưa làm." && v.ask === "Còn 1 câu chưa làm, sẽ tính là sai. 4 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý."
       && v.res.first === "qzMark" && v.res.head === "Chấm bài: Phần I. Đọc hiểu và viết đoạn văn (2,5 điểm) · 1/2 bài" && v.res.bar === 50 && v.res.psg && v.res.items === 2
       && v.res.next === "btn main|Phần II →" && v.res.big === v.want.big && !v.res.self && v.res.mains === 1;
@@ -7702,22 +7732,23 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        hai dòng nhỏ "1/6/2027 (dự kiến) · Toán, Ngữ văn, Tiếng Anh", "Đề thi thử đã làm 0/16"; thanh .bar 0% ("Đã làm 0 trên 16 đề thi
        thử"); trong thẻ không có a, button; các hành động của Hôm nay như bước UX23b (todayExam, todayTopic).
      - An làm "Ngữ văn 9 · Thi thử vào 10 · Đề 1" (ôn luyện, đúng hết phần app chấm, tự chấm "Đủ" như bước L47: lưu 3/10 và 28/28 tự chấm):
-       thẻ bài chính là thẻ đã ôn, #bigExam "Đề thi thử đã làm 1/16 · gần nhất 3/3 điểm phần app chấm" (như thẻ "Lần trước"), thanh 6%, vẫn
-       hai hành động.
+       thẻ bài chính là thẻ đã ôn, #bigExam "Đề thi thử đã làm 1/16 · gần nhất 10/10" (phần app chấm cộng điểm tự chấm như màn kết quả;
+       Phiên UX18b, X79), thanh 6%, vẫn hai hành động. Rồi An tự chấm xong "Toán 9 · Thi thử vào 10 · Đề 1" (làm ra giấy: một kết quả "self"
+       30/40 phần tư điểm, lưu lúc đó): "Đề thi thử đã làm 2/16 · gần nhất 7,5/10 (tự chấm)", thanh 13%.
      - Linh: "Thi tốt nghiệp THPT · còn 185 ngày", "11/6/2027 (dự kiến) · Toán, Ngữ văn, Vật lí, Hóa học", "Đề thi thử đã làm 1/31 · gần nhất
        6,5/10" (chỉ môn thi của Linh, UX20); hai hành động. Lan: "11/6/2027 (dự kiến) · Toán, Ngữ văn và 2 môn tự chọn", "Đề thi thử đã làm
        0/80". Bin (lớp 4): không có #bigExam.
-     - Mẹ Bin, Các con: thẻ của An có dòng .kid-ev.big thứ hai, có biểu tượng: "Thi vào 10 còn 175 ngày · đề thi thử 1/16 · gần nhất 3/3 điểm
-       phần app chấm"; của Linh "Thi tốt nghiệp còn 185 ngày · đề thi thử 1/31 · gần nhất 6,5/10"; thẻ của Bin không có dòng này.
+     - Mẹ Bin, Các con: thẻ của An có dòng .kid-ev.big thứ hai, có biểu tượng: "Thi vào 10 còn 175 ngày · đề thi thử 2/16 · gần nhất 7,5/10
+       (tự chấm)"; của Linh "Thi tốt nghiệp còn 185 ngày · đề thi thử 1/31 · gần nhất 6,5/10"; thẻ của Bin không có dòng này.
      - Báo cáo tuần của Linh: gợi ý "Vật lí thi thử 6,5/10 điểm: xem lại các câu sai rồi làm một đề thi thử khác." (X58), không có "Vật lí mới
        đúng"; tin nhắn có "• Thi thử tốt nghiệp: 1/31 đề, gần nhất 6,5/10." ngay sau dòng "• Sắp tới: …", không quá 600 chữ cái. Tin nhắn của
-       An có "• Thi thử vào 10: 1/16 đề, gần nhất 3/3 điểm phần app chấm.".
+       An có "• Thi thử vào 10: 2/16 đề, gần nhất 7,5/10 (tự chấm).".
      - 20/5/2027 (thi vào 10 là kì của bài chính, UX22): Hôm nay của An không có #bigExam (vẫn có #todayGo); thẻ của An ở Các con: dòng đầu
-       "Thi tuyển sinh vào lớp 10 còn 12 ngày…", dòng thứ hai không ghi lại số ngày: "Thi vào 10 · đề thi thử 1/16 · gần nhất 3/3 điểm phần
-       app chấm".
+       "Thi tuyển sinh vào lớp 10 còn 12 ngày…", dòng thứ hai không ghi lại số ngày: "Thi vào 10 · đề thi thử 2/16 · gần nhất 7,5/10 (tự
+       chấm)".
      audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux19/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux19/. */
   const OUTUX19 = OUT + "ux19/"; fs.mkdirSync(OUTUX19, { recursive: true });
-  const ux19 = { problems: [], shots: [] }, UX19_SHOTS = ["hom-nay", "da-lam-de", "lop-12", "cac-con", "bao-cao"];
+  const ux19 = { problems: [], shots: [] }, UX19_SHOTS = ["hom-nay", "da-lam-de", "tu-cham", "lop-12", "cac-con", "bao-cao"];
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
     await localConfig(c); watchOut(c);
@@ -7785,6 +7816,13 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.goto(BASE + "/#/home"); await p.waitForSelector("#today");
     r.an1 = await big(); r.an1.done = await p.$eval("#today", (e) => e.classList.contains("done"));
     await check("Hôm nay của An, đã làm một đề thi thử"); await snap("da-lam-de");
+    // An tự chấm xong "Toán 9 · Thi thử vào 10 · Đề 1" (làm ra giấy, chỉ có tự luận; UX18b, X79): một kết quả "self" 30/40 phần tư điểm, lưu lúc này
+    await p.evaluate(() => { const d = JSON.parse(localStorage.getItem("ontap_db_v1")), u = Store.sessionUser();
+      d.results.push({ id: "ux19-toan9", userId: u.id, source: "bank", refId: "toan9-vao10-de1", subject: "Toán", label: "Toán 9 · Thi thử vào 10 · Đề 1", mode: "self", r: 30, t: 40, s: 0, at: new Date().toISOString() });
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d)); });
+    await p.reload(); await p.waitForSelector("#today"); await p.waitForTimeout(150);
+    r.an3 = await big();
+    await check("Hôm nay của An, đã tự chấm đề làm ra giấy"); await snap("tu-cham");
     // Linh: thi tốt nghiệp, chỉ môn thi của Linh; Lan chưa chọn môn; Bin lớp 4
     await login(kid.linh, "1212", "#today");
     r.linh = await big();
@@ -7835,21 +7873,22 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const card = (x, head, date, done, n, pts) => !!x && !x.none && x.cls === "SECTION.big-ex.panel" && x.after === "today" && x.head === head && x.icon === "24x24"
       && j(x.lines) === j([date, `Đề thi thử đã làm ${done}/${n}` + (pts ? " · " + pts : "")]) && x.bar === `${Math.round((done / n) * 100)}%|Đã làm ${done} trên ${n} đề thi thử` && x.inner === 0;
     const AN_HEAD = `Thi tuyển sinh vào lớp 10 · còn ${dAn} ngày`, AN_DATE = `${when(w.vao10)} · ${w.vao10.subjects.join(", ")}`, TN_HEAD = `Thi tốt nghiệp THPT · còn ${dTn} ngày`;
-    const AN_PTS = "gần nhất 3/3 điểm phần app chấm", msgL = r.rpLinh.msg.split("\n"), soon = msgL.findIndex((x) => x.startsWith("• Sắp tới: "));
+    const AN_PTS = "gần nhất 10/10", AN_SELF = "gần nhất 7,5/10 (tự chấm)", msgL = r.rpLinh.msg.split("\n"), soon = msgL.findIndex((x) => x.startsWith("• Sắp tới: "));
     return card(r.an0, AN_HEAD, AN_DATE, 0, w.nAn) && r.an0.acts.join() === ACTS
       && r.saved === j([[28, 28, "self"], [3, 10, "practice"]])
       && card(r.an1, AN_HEAD, AN_DATE, 1, w.nAn, AN_PTS) && r.an1.done && r.an1.acts.join() === ACTS
+      && card(r.an3, AN_HEAD, AN_DATE, 2, w.nAn, AN_SELF) && r.an3.acts.join() === ACTS
       && card(r.linh, TN_HEAD, `${when(w.tn)} · Toán, Ngữ văn, Vật lí, Hóa học`, 1, w.nLinh, "gần nhất 6,5/10") && r.linh.acts.join() === ACTS
       && card(r.lan, TN_HEAD, `${when(w.tn)} · Toán, Ngữ văn và 2 môn tự chọn`, 0, w.nLan)
       && r.bin.none && r.bin.acts.length > 0
-      && r.kids.an.length === 2 && !r.kids.an[0].startsWith("big:") && r.kids.an[1] === `big:Thi vào 10 còn ${dAn} ngày · đề thi thử 1/${w.nAn} · ${AN_PTS}`
+      && r.kids.an.length === 2 && !r.kids.an[0].startsWith("big:") && r.kids.an[1] === `big:Thi vào 10 còn ${dAn} ngày · đề thi thử 2/${w.nAn} · ${AN_SELF}`
       && r.kids.linh.length === 2 && r.kids.linh[1] === `big:Thi tốt nghiệp còn ${dTn} ngày · đề thi thử 1/${w.nLinh} · gần nhất 6,5/10`
       && r.kids.bin.length === 1 && !r.kids.bin[0].startsWith("big:") && !r.kids.bin[0].includes("không có biểu tượng")
       && r.rpLinh.tips.includes("Vật lí thi thử 6,5/10 điểm: xem lại các câu sai rồi làm một đề thi thử khác.") && !r.rpLinh.tips.some((x) => /Vật lí mới đúng/.test(x))
       && soon > 0 && msgL[soon + 1] === `• Thi thử tốt nghiệp: 1/${w.nLinh} đề, gần nhất 6,5/10.` && r.rpLinh.msg.length <= 600
-      && r.rpAn.includes(`\n• Thi thử vào 10: 1/${w.nAn} đề, ${AN_PTS}.\n`) && r.rpAn.length <= 600
+      && r.rpAn.includes(`\n• Thi thử vào 10: 2/${w.nAn} đề, ${AN_SELF}.\n`) && r.rpAn.length <= 600
       && r.an2.none && r.an2.acts.includes("todayGo")
-      && r.kids2.length === 2 && r.kids2[0].startsWith(`Thi tuyển sinh vào lớp 10 còn ${dAn2} ngày`) && r.kids2[1] === `big:Thi vào 10 · đề thi thử 1/${w.nAn} · ${AN_PTS}`;
+      && r.kids2.length === 2 && r.kids2[0].startsWith(`Thi tuyển sinh vào lớp 10 còn ${dAn2} ngày`) && r.kids2[1] === `big:Thi vào 10 · đề thi thử 2/${w.nAn} · ${AN_SELF}`;
   });
   step("keyboard in a test (UX21, X60)");
   /* Phiên UX21 (docs/CAI-TIEN-UX-4X.md, mục UX21; X60, khung Z1): làm đề bằng bàn phím. Bin (lớp 4) làm đề tự soạn "Toán 4 · phím" (5 câu:
@@ -7857,12 +7896,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - 1366 × 768 (máy tính, không cảm ứng), sáng và tối, ôn luyện: chưa gõ phím thì #qzKeys có trong câu trắc nghiệm nhưng ẩn. Câu trắc
        nghiệm đầu tiên (tới bằng "Bỏ qua"): phím 2 chọn lựa chọn thứ hai (ô đó .sel và được focus), dòng
        #qzKeys hiện "Phím 1–4 chọn đáp án, Enter để tiếp" ngay dưới .opts; phím c chọn lựa chọn thứ ba; phím 9, x không đổi gì; hộp hỏi lại
-       (bấm "← Thoát") đang mở thì phím 1 không chọn; Enter kiểm tra (nút chính thành "Câu tiếp"/"Xem kết quả", có .fb); phím 1 sau Kiểm tra
-       không đổi lựa chọn; Enter nữa sang câu tiếp. Câu đúng/sai: dòng "Phím 1–2…"; Enter khi chưa chọn thì báo "Bạn trả lời trước…"; phím b chọn "Sai". Câu điền: không có #qzKeys; con trỏ ở ô
+       (bấm "← Thoát") đang mở thì phím 1 không chọn; Enter kiểm tra (nút chính thành "Câu tiếp"/"Xem kết quả", có .fb) và không còn
+       #qzKeys (Phiên UX18b, X91); phím 1 sau Kiểm tra không đổi lựa chọn; Enter nữa sang câu tiếp, câu sau (trắc nghiệm, đúng/sai) có lại dòng phím. Câu đúng/sai: dòng "Phím 1–2…"; Enter khi chưa chọn thì báo "Bạn trả lời trước…"; phím b chọn "Sai". Câu điền: không có #qzKeys; con trỏ ở ô
        điền, gõ "50a3" (chữ a, số 3 vào ô, không chọn gì), sửa thành đáp án, Enter trong ô kiểm tra, Enter nữa sang câu tiếp. Đi hết đề chỉ
        bằng phím (phím số chọn đáp án đúng theo dữ liệu) rồi màn kết quả 10/10. Làm như thi (light): phím chọn, Enter "Trả lời" sang
        câu tiếp ngay; hết đề thì màn "Xem lại bài làm" (phím không làm gì: không có #qzGo); nộp ra 10/10.
-     - Thu cửa sổ về 360 × 740 (vẫn không cảm ứng) ở câu trắc nghiệm đã có dòng phím: audit, dòng phím không tràn.
+     - Thu cửa sổ về 360 × 740 (vẫn không cảm ứng) ở câu trắc nghiệm đã có dòng phím, trước khi Kiểm tra: audit, dòng phím không tràn.
      - 360 × 740 điện thoại (isMobile, hasTouch), sáng và tối: phím 2 vẫn chọn (bàn phím rời), nhưng #qzKeys không hiện (display none);
        gõ "12" trong ô điền thì ô ghi "12", không có lựa chọn nào bị chọn.
      audit ở mọi màn. Ảnh ở tests/screenshots/ux21/ (bản ghép sáng/tối <tên>.jpg), chép sang docs/hinh-ux21/. */
@@ -7938,12 +7977,14 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click("#qzExit"); await p.waitForSelector("#qzNo"); await p.evaluate(() => document.activeElement.blur());
     await key21(p, "1"); r.dlg = await qNow(p); r.dlgOpen = !!(await p.$("#qzFb .confirm"));
     await p.click("#qzNo");
-    await key21(p, "Enter"); r.checked = await qNow(p);
-    await key21(p, "1"); r.after1 = await qNow(p);
     // thu cửa sổ về 360px (vẫn không cảm ứng): dòng phím vừa khung
     await p.setViewportSize({ width: 360, height: 740 });
-    await check("câu trắc nghiệm đã Kiểm tra, cửa sổ 360px"); await snap("may-tinh-360");
+    await check("câu trắc nghiệm có dòng phím, cửa sổ 360px"); await snap("may-tinh-360");
     await p.setViewportSize({ width: 1366, height: 768 });
+    // sau Kiểm tra không còn dòng phím (UX18b, X91); câu sau có lại dòng phím (đã gõ phím trong lần mở trang này)
+    await key21(p, "Enter"); r.checked = await qNow(p);
+    await key21(p, "1"); r.after1 = await qNow(p);
+    await check("câu trắc nghiệm đã Kiểm tra");
     await key21(p, "Enter"); r.next = await qNow(p);
     // các câu còn lại của lượt: đúng/sai, câu điền; rồi tới màn "Xem lại bài làm" (đã bỏ qua câu đầu) hay kết quả
     r.seen = {};
@@ -8006,7 +8047,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.kc.sel === 2 && r.kc.focus === 2 && r.k9.sel === 2
       && r.dlgOpen && r.dlg.sel === 2
       && r.checked.sel === 2 && r.checked.go !== "Kiểm tra" && !!r.checked.fb && r.after1.sel === 2 && r.after1.go === r.checked.go
-      && r.next.prog !== r.checked.prog
+      && r.checked.keys === null && r.after1.keys === null
+      && r.next.prog !== r.checked.prog && r.next.keys === (r.next.type === "mc" ? HINT4 : r.next.type === "tf" ? "Phím 1–2 chọn đáp án, Enter để tiếp" : null)
       && S.tf && S.tfEmpty.sel === -1 && /^Bạn trả lời trước/.test(S.tfEmpty.fb) && S.tfEmpty.go === "Kiểm tra" && S.tf.keys === "Phím 1–2 chọn đáp án, Enter để tiếp" && S.tfB.sel === 1 && S.tfB.ops[1] === "Sai"
       && S.fill && S.fill.keys === null && S.fill.fillFocus && S.fillTyped.fill === "50a3" && S.fillTyped.sel === -1
       && r.endScreen === "score"
