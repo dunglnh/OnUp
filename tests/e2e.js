@@ -7685,6 +7685,165 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && v.res.next === "btn main|Phần II →" && v.res.big === v.want.big && !v.res.self && v.res.mains === 1;
     return paper && mix && !r.dialogs.length;
   });
+  step("the big exam on Today and the child card (UX19)");
+  /* Phiên UX19 (docs/CAI-TIEN-UX-4X.md, mục UX19; X57, X58): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định, ngày 8/12/2026 19:30
+     (cuối kì I lớp 9, 12 còn 6 ngày: gần thi). Con của Mẹ Bin tạo trong bước: An lớp 9; Linh lớp 12 (môn lựa chọn Vật lí, Hóa học, Sinh học,
+     Tin học; môn thi tốt nghiệp Vật lí, Hóa học), hôm qua làm "Vật lí 12 · Thi thử tốt nghiệp · Đề 1" như thi, 6,5/10. Lan lớp 12 chưa chọn
+     môn (không là con của ai). Số đề, số ngày, chữ "(dự kiến)" tính từ lịch mặc định và data/banks/index.js, để thêm đề thi thử không phải
+     sửa bước này (hôm nay: 16 đề thi vào 10, 175 ngày; Linh 31 đề, 185 ngày). Mong đợi:
+     - An 8/12: section.panel.big-ex#bigExam ngay sau #today; dòng đầu biểu tượng 24 × 24 và "Thi tuyển sinh vào lớp 10 · còn 175 ngày";
+       hai dòng nhỏ "1/6/2027 (dự kiến) · Toán, Ngữ văn, Tiếng Anh", "Đề thi thử đã làm 0/16"; thanh .bar 0% ("Đã làm 0 trên 16 đề thi
+       thử"); trong thẻ không có a, button; các hành động của Hôm nay như bước UX23b (todayExam, todayTopic).
+     - An làm "Ngữ văn 9 · Thi thử vào 10 · Đề 1" (ôn luyện, đúng hết phần app chấm, tự chấm "Đủ" như bước L47: lưu 3/10 và 28/28 tự chấm):
+       thẻ bài chính là thẻ đã ôn, #bigExam "Đề thi thử đã làm 1/16 · gần nhất 3/3 điểm phần app chấm" (như thẻ "Lần trước"), thanh 6%, vẫn
+       hai hành động.
+     - Linh: "Thi tốt nghiệp THPT · còn 185 ngày", "11/6/2027 (dự kiến) · Toán, Ngữ văn, Vật lí, Hóa học", "Đề thi thử đã làm 1/31 · gần nhất
+       6,5/10" (chỉ môn thi của Linh, UX20); hai hành động. Lan: "11/6/2027 (dự kiến) · Toán, Ngữ văn và 2 môn tự chọn", "Đề thi thử đã làm
+       0/80". Bin (lớp 4): không có #bigExam.
+     - Mẹ Bin, Các con: thẻ của An có dòng .kid-ev.big thứ hai, có biểu tượng: "Thi vào 10 còn 175 ngày · đề thi thử 1/16 · gần nhất 3/3 điểm
+       phần app chấm"; của Linh "Thi tốt nghiệp còn 185 ngày · đề thi thử 1/31 · gần nhất 6,5/10"; thẻ của Bin không có dòng này.
+     - Báo cáo tuần của Linh: gợi ý "Vật lí thi thử 6,5/10 điểm: xem lại các câu sai rồi làm một đề thi thử khác." (X58), không có "Vật lí mới
+       đúng"; tin nhắn có "• Thi thử tốt nghiệp: 1/31 đề, gần nhất 6,5/10." ngay sau dòng "• Sắp tới: …", không quá 600 chữ cái. Tin nhắn của
+       An có "• Thi thử vào 10: 1/16 đề, gần nhất 3/3 điểm phần app chấm.".
+     - 20/5/2027 (thi vào 10 là kì của bài chính, UX22): Hôm nay của An không có #bigExam (vẫn có #todayGo); thẻ của An ở Các con: dòng đầu
+       "Thi tuyển sinh vào lớp 10 còn 12 ngày…", dòng thứ hai không ghi lại số ngày: "Thi vào 10 · đề thi thử 1/16 · gần nhất 3/3 điểm phần
+       app chấm".
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux19/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux19/. */
+  const OUTUX19 = OUT + "ux19/"; fs.mkdirSync(OUTUX19, { recursive: true });
+  const ux19 = { problems: [], shots: [] }, UX19_SHOTS = ["hom-nay", "da-lam-de", "lop-12", "cac-con", "bao-cao"];
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX19: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX19: " + m.text()); });
+    const r = (ux19[scheme] = {});
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux19.problems.push(`UX19 · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true); await p.screenshot({ path: `${OUTUX19}${n}-${scheme}.png`, fullPage: true }); await pinTabs(p, false);
+      ux19.shots.push(`${n}-${scheme}`);
+    };
+    const login = async (id, pin, wait) => { await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload(); await p.click(`.tile[data-u="${id}"]`); await p.fill("#pinIn", pin); await p.waitForSelector(wait || "#view .stack"); await p.waitForTimeout(200); };
+    // thẻ kì thi lớn của Hôm nay (none: không có): lớp, thẻ đứng sau phần tử nào, dòng đầu, cỡ biểu tượng, hai dòng nhỏ, thanh (độ rộng|nhãn),
+    // số a, button trong thẻ; các hành động đang hiện trong #view (như bước UX23b)
+    const big = () => p.evaluate(() => {
+      const x = document.querySelector("#bigExam"), f = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
+      const acts = [...document.querySelectorAll("#view a, #view button")].filter((e) => e.checkVisibility()).map((e) => e.id || f(e));
+      if (!x) return { none: true, acts };
+      const ic = x.querySelector(".big-ex-head svg"), box = ic ? ic.getBoundingClientRect() : null, bar = x.querySelector(".bar");
+      return { cls: x.tagName + "." + [...x.classList].sort().join("."), after: (x.previousElementSibling || {}).id || "", head: f(x.querySelector(".big-ex-head b")),
+        icon: box ? Math.round(box.width) + "x" + Math.round(box.height) : "", lines: [...x.querySelectorAll(":scope > .small")].map(f),
+        bar: bar ? bar.querySelector("i").style.width + "|" + bar.getAttribute("aria-label") : "", inner: x.querySelectorAll("a, button").length, acts };
+    });
+    // các dòng .kid-ev của thẻ một con ở Các con ("big:" trước dòng .kid-ev.big; dòng không có biểu tượng thì ghi thêm)
+    const kidEv = (id) => p.evaluate((id) => [...document.querySelectorAll(`#kids a.kid[data-child="${id}"] .kid-ev`)]
+      .map((e) => (e.classList.contains("big") ? "big:" : "") + e.textContent.replace(/\s+/g, " ").trim() + (e.querySelector("svg") ? "" : " (không có biểu tượng)")), id);
+    await p.clock.install({ time: new Date("2026-12-08T19:30:00") });
+    await p.goto(BASE + "/");
+    const kid = await p.evaluate(async ([mom, bin]) => {
+      const an = await Store.createUser({ role: "student", name: "An", pin: "9999", grade: 9, className: "9A2", avatar: "🐯", parentIds: [mom] });
+      const linh = await Store.createUser({ role: "student", name: "Linh", pin: "1212", grade: 12, className: "12A1", avatar: "🌻", parentIds: [mom] });
+      const lan = await Store.createUser({ role: "student", name: "Lan", pin: "3434", grade: 12, className: "12A2", parentIds: [] });
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1")), L = d.users.find((x) => x.id === linh.id);
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)); // lịch mặc định
+      d.users.find((x) => x.id === bin).parentIds = [mom];
+      L.subjects = ["Vật lí", "Hóa học", "Sinh học", "Tin học"]; L.tnSubjects = ["Vật lí", "Hóa học"];
+      d.results.push({ id: "ux19-vatli", userId: linh.id, source: "bank", refId: "vatli12-tn-de1", subject: "Vật lí", label: "Vật lí 12 · Thi thử tốt nghiệp · Đề 1", mode: "exam", r: 6.5, t: 10, s: 3000, at: new Date(2026, 11, 7, 20, 0).toISOString(), wrongTopics: [] });
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1"].forEach((k) => localStorage.removeItem(k));
+      // số đề cố định của kì cho khối (môn) của con, ngày đầu kì, dự kiến, môn thi
+      const ev = (id) => window.ONTAP_SEED_EVENTS.find((e) => e.id === id), bk = (id) => window.ONTAP_SEED_BANKS.find((b) => b.id === id);
+      const n = (id, g, subs) => ev(id).banks.map(bk).filter((b) => b && +b.grade === g && !b.pool && (!subs || subs.includes(b.subject))).length;
+      const evInfo = (id) => ({ start: ev(id).start, tentative: !!ev(id).tentative, subjects: ev(id).subjects });
+      return { an: an.id, linh: linh.id, lan: lan.id, nAn: n("vao10-2027", 9), nLinh: n("tn-thpt-2027", 12, ["Toán", "Ngữ văn", "Vật lí", "Hóa học"]), nLan: n("tn-thpt-2027", 12),
+        vao10: evInfo("vao10-2027"), tn: evInfo("tn-thpt-2027") };
+    }, [ids["Mẹ Bin"], ids.Bin]);
+    r.want = kid;
+    // An 8/12: chưa làm đề thi thử nào
+    await login(kid.an, "9999", "#today");
+    r.an0 = await big();
+    await check("Hôm nay của An"); await snap("hom-nay");
+    // An làm Ngữ văn 9 · Thi thử vào 10 · Đề 1: ôn luyện, câu theo thứ tự của đề, đúng hết phần app chấm, tự chấm "Đủ" mọi ý (như bước L47)
+    const VAN = "van9-vao10-de1", Q = await p.evaluate(async (id) => { await Store.loadBank(id); return Store.bank(id).questions; }, VAN);
+    await p.goto(BASE + "/#/quiz/" + VAN); await p.waitForSelector("#qPractice");
+    await p.click("#qPractice"); await p.waitForSelector(".qcard");
+    for (let i = 0; i < Q.length; i++) {
+      const q = Q[i], t = await p.$eval(".qcard .qtext", (e) => e.textContent);
+      if (flatQ(t) !== flatQ(q.q)) { ux19.problems.push(`UX19 · ${scheme}: câu ${i + 1} là “${t.slice(0, 40)}”, cần “${q.q.slice(0, 40)}”`); break; }
+      if (!(await answerOn(p, q, true))) { ux19.problems.push(`UX19 · ${scheme}: không trả lời được câu ${i + 1}`); break; }
+      if (q.type === "essay") await p.$$eval("#qzFb .rb-b", (gs) => gs.forEach((g) => g.lastElementChild.click()));
+      await p.click("#qzGo");
+    }
+    await endRecap(p); await p.waitForSelector(".score");
+    r.saved = JSON.stringify(await p.evaluate((id) => Store.resultsFor(Store.sessionUser().id).filter((y) => y.refId === id).map((y) => [y.r, y.t, y.mode]).sort(), VAN));
+    await p.goto(BASE + "/#/home"); await p.waitForSelector("#today");
+    r.an1 = await big(); r.an1.done = await p.$eval("#today", (e) => e.classList.contains("done"));
+    await check("Hôm nay của An, đã làm một đề thi thử"); await snap("da-lam-de");
+    // Linh: thi tốt nghiệp, chỉ môn thi của Linh; Lan chưa chọn môn; Bin lớp 4
+    await login(kid.linh, "1212", "#today");
+    r.linh = await big();
+    await check("Hôm nay của Linh"); await snap("lop-12");
+    await login(kid.lan, "3434", "#today");
+    r.lan = await big();
+    await check("Hôm nay của Lan");
+    await login(ids.Bin, PINS.Bin, "#today");
+    r.bin = await big();
+    // Mẹ Bin: Các con, báo cáo tuần của Linh, của An
+    await login(ids["Mẹ Bin"], PINS["Mẹ Bin"], "#kids");
+    r.kids = { an: await kidEv(kid.an), linh: await kidEv(kid.linh), bin: await kidEv(ids.Bin) };
+    await check("Các con"); await snap("cac-con");
+    await p.goto(BASE + "/#/child/" + kid.linh); await p.waitForSelector("#rpTips");
+    r.rpLinh = { tips: await p.$$eval("#rpTips li", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ").trim())), msg: await p.$eval("#rpMsgText", (x) => x.textContent) };
+    await check("báo cáo tuần của Linh"); await snap("bao-cao");
+    await p.goto(BASE + "/#/child/" + kid.an); await p.waitForSelector("#rpTips");
+    r.rpAn = await p.$eval("#rpMsgText", (x) => x.textContent);
+    await check("báo cáo tuần của An");
+    // 20/5/2027: thi vào 10 là kì của bài chính
+    await p.clock.setSystemTime(new Date("2027-05-20T19:30:00"));
+    await login(kid.an, "9999", "#today");
+    r.an2 = await big();
+    await check("Hôm nay của An, 20/5/2027");
+    await login(ids["Mẹ Bin"], PINS["Mẹ Bin"], "#kids");
+    r.kids2 = await kidEv(kid.an);
+    await check("Các con, 20/5/2027");
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux19/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX19_SHOTS) {
+      if (!ux19.shots.includes(n + "-light") || !ux19.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX19}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX19}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  const brief19 = (r) => r && JSON.stringify(r, (k, v) => (k === "msg" ? v.split("\n").length + " dòng" : v));
+  console.log("UX19:", brief19(ux19.light), "dark:", brief19(ux19.dark), "problems:", ux19.problems);
+  const ux19OK = !ux19.problems.length && UX19_SHOTS.every((n) => ux19.shots.includes(n + "-light") && ux19.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux19[sc], w = r.want, j = (a) => JSON.stringify(a), ACTS = "todayExam,todayTopic";
+    const days = (from, to) => Math.round((Date.parse(to + "T00:00:00") - Date.parse(from + "T00:00:00")) / 864e5);
+    const dmy = (s) => { const [y, m, d] = s.split("-").map(Number); return `${d}/${m}/${y}`; }, when = (e) => dmy(e.start) + (e.tentative ? " (dự kiến)" : "");
+    const dAn = days("2026-12-08", w.vao10.start), dTn = days("2026-12-08", w.tn.start), dAn2 = days("2027-05-20", w.vao10.start);
+    // thẻ #bigExam: dòng đầu, hai dòng nhỏ ("Đề thi thử đã làm <done>/<n>…"), thanh <done>/<n>, không có a, button
+    const card = (x, head, date, done, n, pts) => !!x && !x.none && x.cls === "SECTION.big-ex.panel" && x.after === "today" && x.head === head && x.icon === "24x24"
+      && j(x.lines) === j([date, `Đề thi thử đã làm ${done}/${n}` + (pts ? " · " + pts : "")]) && x.bar === `${Math.round((done / n) * 100)}%|Đã làm ${done} trên ${n} đề thi thử` && x.inner === 0;
+    const AN_HEAD = `Thi tuyển sinh vào lớp 10 · còn ${dAn} ngày`, AN_DATE = `${when(w.vao10)} · ${w.vao10.subjects.join(", ")}`, TN_HEAD = `Thi tốt nghiệp THPT · còn ${dTn} ngày`;
+    const AN_PTS = "gần nhất 3/3 điểm phần app chấm", msgL = r.rpLinh.msg.split("\n"), soon = msgL.findIndex((x) => x.startsWith("• Sắp tới: "));
+    return card(r.an0, AN_HEAD, AN_DATE, 0, w.nAn) && r.an0.acts.join() === ACTS
+      && r.saved === j([[28, 28, "self"], [3, 10, "practice"]])
+      && card(r.an1, AN_HEAD, AN_DATE, 1, w.nAn, AN_PTS) && r.an1.done && r.an1.acts.join() === ACTS
+      && card(r.linh, TN_HEAD, `${when(w.tn)} · Toán, Ngữ văn, Vật lí, Hóa học`, 1, w.nLinh, "gần nhất 6,5/10") && r.linh.acts.join() === ACTS
+      && card(r.lan, TN_HEAD, `${when(w.tn)} · Toán, Ngữ văn và 2 môn tự chọn`, 0, w.nLan)
+      && r.bin.none && r.bin.acts.length > 0
+      && r.kids.an.length === 2 && !r.kids.an[0].startsWith("big:") && r.kids.an[1] === `big:Thi vào 10 còn ${dAn} ngày · đề thi thử 1/${w.nAn} · ${AN_PTS}`
+      && r.kids.linh.length === 2 && r.kids.linh[1] === `big:Thi tốt nghiệp còn ${dTn} ngày · đề thi thử 1/${w.nLinh} · gần nhất 6,5/10`
+      && r.kids.bin.length === 1 && !r.kids.bin[0].startsWith("big:") && !r.kids.bin[0].includes("không có biểu tượng")
+      && r.rpLinh.tips.includes("Vật lí thi thử 6,5/10 điểm: xem lại các câu sai rồi làm một đề thi thử khác.") && !r.rpLinh.tips.some((x) => /Vật lí mới đúng/.test(x))
+      && soon > 0 && msgL[soon + 1] === `• Thi thử tốt nghiệp: 1/${w.nLinh} đề, gần nhất 6,5/10.` && r.rpLinh.msg.length <= 600
+      && r.rpAn.includes(`\n• Thi thử vào 10: 1/${w.nAn} đề, ${AN_PTS}.\n`) && r.rpAn.length <= 600
+      && r.an2.none && r.an2.acts.includes("todayGo")
+      && r.kids2.length === 2 && r.kids2[0].startsWith(`Thi tuyển sinh vào lớp 10 còn ${dAn2} ngày`) && r.kids2[1] === `big:Thi vào 10 · đề thi thử 1/${w.nAn} · ${AN_PTS}`;
+  });
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -7815,7 +7974,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
