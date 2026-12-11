@@ -2665,6 +2665,21 @@ window.ONTAP_SEED_BANKS = [
       "Oxide": [0, 1, 0], "Muối": [0, 0, 1], "Phân bón hoá học": [1, 0, 0], "Khối lượng riêng": [1, 0, 1], "Áp suất trên một bề mặt": [0, 1, 0],
       "Áp suất chất lỏng. Áp suất khí quyển": [1, 0, 1], "Lực đẩy Archimedes": [0, 1, 0], "Tác dụng làm quay của lực. Moment lực": [1, 0, 0],
       "Đòn bẩy và ứng dụng": [0, 1, 1] } } },
+  /* KHTN 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 8; Phiên N8-gk2-khtn). Khối 8 chưa bật nên đề chưa hiện với gia đình.
+     Phạm vi mặc định PO chọn theo thứ tự sách, nối tiếp kho cuối kì I (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Chương V (Bài 20–24) 9 câu,
+     Chương VI (Bài 26–29) 5 câu, Chương VII (Bài 30–35) 11 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note của đề có ghi).
+     Kho câu = 32 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 8 chủ đề
+     (ghép các bài liền nhau cùng chương; Chương VI một chủ đề gồm ba bài lí thuyết; bài thực hành 25, 27 không có chủ đề riêng). Hai đề cố định chia
+     đúng ma trận, câu riêng chỉ ở ô có trong ma trận, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút; chủ đề nào cũng có từ 10 câu chấm
+     tự động. Không có câu tự luận. */
+  { id: "khtn8-gk2-de1", title: "KHTN 8 · Giữa kì II · Đề 1", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
+  { id: "khtn8-gk2-de2", title: "KHTN 8 · Giữa kì II · Đề 2", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
+  { id: "khtn8-gk2-ngau-nhien", title: "KHTN 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js",
+    pool: { from: ["khtn8-gk2-de1", "khtn8-gk2-de2"], matrix: {
+      "Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện": [1, 1, 1], "Mạch điện đơn giản. Tác dụng của dòng điện": [1, 1, 1],
+      "Cường độ dòng điện và hiệu điện thế": [1, 1, 1], "Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt": [3, 1, 1],
+      "Khái quát về cơ thể người. Hệ vận động ở người": [1, 1, 0], "Dinh dưỡng và tiêu hoá ở người": [1, 1, 1],
+      "Máu và hệ tuần hoàn của cơ thể người": [1, 1, 1], "Hệ hô hấp ở người. Hệ bài tiết ở người": [1, 1, 1] } } },
   /* Lịch sử và Địa lí 8 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–11, Địa lí Bài 1–8; Phiên
      N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các
@@ -3093,7 +3108,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Tốc độ phản ứng và chất xúc tác", 3, "ck1"], ["Acid", 3, "ck1"], ["Base. Thang pH", 3, "ck1"], ["Oxide", 3, "ck1"], ["Muối", 3, "ck1"],
     ["Phân bón hoá học", 3, "ck1"], ["Khối lượng riêng", 6, "ck1"], ["Áp suất trên một bề mặt", 3, "ck1"],
     ["Áp suất chất lỏng. Áp suất khí quyển", 6, "ck1"], ["Lực đẩy Archimedes", 3, "ck1"], ["Tác dụng làm quay của lực. Moment lực", 3, "ck1"],
-    ["Đòn bẩy và ứng dụng", 6, "ck1"]
+    ["Đòn bẩy và ứng dụng", 6, "ck1"], ["Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", 10, "gk2"],
+    ["Mạch điện đơn giản. Tác dụng của dòng điện", 10, "gk2"], ["Cường độ dòng điện và hiệu điện thế", 10, "gk2"],
+    ["Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt", 12, "gk2"], ["Khái quát về cơ thể người. Hệ vận động ở người", 10, "gk2"],
+    ["Dinh dưỡng và tiêu hoá ở người", 10, "gk2"], ["Máu và hệ tuần hoàn của cơ thể người", 10, "gk2"],
+    ["Hệ hô hấp ở người. Hệ bài tiết ở người", 10, "gk2"]
   ],
   "8-lsdl.js": [
     ["Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", 2, "ck1"], ["Cách mạng tư sản Pháp cuối thế kỉ XVIII", 2, "ck1"],
