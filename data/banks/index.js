@@ -2596,6 +2596,20 @@ window.ONTAP_SEED_BANKS = [
       "Giải bài toán bằng cách lập phương trình": [0, 1, 1], "Hai tam giác đồng dạng": [1, 1, 0],
       "Ba trường hợp đồng dạng của hai tam giác": [1, 1, 1], "Định lí Pythagore và ứng dụng": [1, 0, 1],
       "Các trường hợp đồng dạng của hai tam giác vuông": [1, 1, 0], "Hình đồng dạng": [1, 0, 1] } } },
+  /* Toán 8 · Kiểm tra cuối năm (Kết nối tri thức, Toán 8 tập hai, Bài 21–39; Phiên N8-ck2-toan). Phạm vi theo ba nguồn tra ngày 11/12/2026 (bộ 10 đề cuối học kì 2 của Thư viện Pháp luật, đề học kì II Đề số 7 của Loigiaihay, ma trận CV 7991 của hoatieu.vn): Chương VI–X, như mặc định PO. Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 54 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận 10 – 8 – 7 trên 19 chủ đề theo tên bài: ôn Chương VI 4 câu, Chương VII 5 câu (chữ chủ đề Bài 21–26 như kho giữa kì II); trọng tâm Chương VIII 6 câu, Chương IX 6 câu, Chương X 4 câu. Mỗi ô rút 1 câu và có một câu ở mỗi đề cố định; câu riêng thêm vào tám chủ đề mới (Bài 27–32, 38–39) để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự luận chỉ ở hai ô Vận dụng (Bài 34 ở Đề 1, Bài 36 ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan8-ck2-de1", title: "Toán 8 · Cuối năm · Đề 1", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
+  { id: "toan8-ck2-de2", title: "Toán 8 · Cuối năm · Đề 2", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
+  { id: "toan8-ck2-ngau-nhien", title: "Toán 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js",
+    pool: { from: ["toan8-ck2-de1", "toan8-ck2-de2"], matrix: {
+      "Phân thức đại số": [1, 0, 0], "Tính chất cơ bản của phân thức đại số": [0, 1, 0], "Phép cộng và phép trừ phân thức đại số": [0, 1, 0],
+      "Phép nhân và phép chia phân thức đại số": [0, 0, 1], "Phương trình bậc nhất một ẩn": [1, 0, 0],
+      "Giải bài toán bằng cách lập phương trình": [0, 0, 1], "Khái niệm hàm số và đồ thị của hàm số": [1, 0, 0],
+      "Hàm số bậc nhất và đồ thị của hàm số bậc nhất": [0, 1, 0], "Hệ số góc của đường thẳng": [0, 0, 1],
+      "Kết quả có thể và kết quả thuận lợi": [1, 1, 0], "Cách tính xác suất của biến cố bằng tỉ số": [1, 1, 0],
+      "Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng": [0, 1, 1], "Hai tam giác đồng dạng": [1, 0, 0],
+      "Ba trường hợp đồng dạng của hai tam giác": [0, 1, 1], "Định lí Pythagore và ứng dụng": [1, 0, 0],
+      "Các trường hợp đồng dạng của hai tam giác vuông": [0, 0, 1], "Hình đồng dạng": [1, 0, 0], "Hình chóp tam giác đều": [1, 1, 0],
+      "Hình chóp tứ giác đều": [1, 0, 1] } } },
   { id: "toan8-ck1-ngau-nhien", title: "Toán 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js",
     pool: { from: ["toan8-ck1-de1", "toan8-ck1-de2"], matrix: {
       "Đơn thức": [1, 0, 0], "Đa thức": [0, 1, 0], "Phép cộng và phép trừ đa thức": [1, 0, 0], "Phép nhân đa thức": [1, 0, 1],
@@ -3185,12 +3199,16 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình chữ nhật", 4, "ck1"], ["Hình thoi và hình vuông", 4, "ck1"], ["Định lí Thalès trong tam giác", 8, "ck1"],
     ["Đường trung bình của tam giác", 4, "ck1"], ["Tính chất đường phân giác của tam giác", 4, "ck1"],
     ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu diễn dữ liệu bằng bảng, biểu đồ", 4, "ck1"],
-    ["Phân tích số liệu thống kê dựa vào biểu đồ", 4, "ck1"], ["Phân thức đại số", 10, "gk2"],
-    ["Tính chất cơ bản của phân thức đại số", 10, "gk2"], ["Phép cộng và phép trừ phân thức đại số", 10, "gk2"],
-    ["Phép nhân và phép chia phân thức đại số", 10, "gk2"], ["Phương trình bậc nhất một ẩn", 10, "gk2"],
-    ["Giải bài toán bằng cách lập phương trình", 10, "gk2"], ["Hai tam giác đồng dạng", 10, "gk2"],
-    ["Ba trường hợp đồng dạng của hai tam giác", 10, "gk2"], ["Định lí Pythagore và ứng dụng", 10, "gk2"],
-    ["Các trường hợp đồng dạng của hai tam giác vuông", 10, "gk2"], ["Hình đồng dạng", 10, "gk2"]
+    ["Phân tích số liệu thống kê dựa vào biểu đồ", 4, "ck1"], ["Phân thức đại số", 12, "gk2 ck2"],
+    ["Tính chất cơ bản của phân thức đại số", 12, "gk2 ck2"], ["Phép cộng và phép trừ phân thức đại số", 12, "gk2 ck2"],
+    ["Phép nhân và phép chia phân thức đại số", 12, "gk2 ck2"], ["Phương trình bậc nhất một ẩn", 12, "gk2 ck2"],
+    ["Giải bài toán bằng cách lập phương trình", 12, "gk2 ck2"], ["Hai tam giác đồng dạng", 12, "gk2 ck2"],
+    ["Ba trường hợp đồng dạng của hai tam giác", 13, "gk2 ck2"], ["Định lí Pythagore và ứng dụng", 12, "gk2 ck2"],
+    ["Các trường hợp đồng dạng của hai tam giác vuông", 11, "gk2 ck2"], ["Hình đồng dạng", 12, "gk2 ck2"],
+    ["Khái niệm hàm số và đồ thị của hàm số", 10, "ck2"], ["Hàm số bậc nhất và đồ thị của hàm số bậc nhất", 10, "ck2"],
+    ["Hệ số góc của đường thẳng", 10, "ck2"], ["Kết quả có thể và kết quả thuận lợi", 10, "ck2"],
+    ["Cách tính xác suất của biến cố bằng tỉ số", 10, "ck2"], ["Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng", 10, "ck2"],
+    ["Hình chóp tam giác đều", 10, "ck2"], ["Hình chóp tứ giác đều", 10, "ck2"]
   ],
   "8-van.js": [
     ["Câu chuyện của lịch sử", 9, "ck1"], ["Vẻ đẹp cổ điển", 9, "ck1"], ["Lời sông núi", 9, "ck1"],
