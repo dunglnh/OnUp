@@ -27,7 +27,14 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
 (async () => {
   const browser = await chromium.launch();
   // chỗ duy nhất tạo context (L28); trang ghép ảnh (browser.newPage) không mở app nên không cần
-  const newContext = async (opts) => { const c = await browser.newContext(opts); await c.clock.install({ time: new Date(Date.parse(TODAY) + Date.now() - T0) }); return c; };
+  /* Giao diện: app mặc định sáng (ontap_theme_v1, UI3); kiểm thử đặt "Theo máy" cho mọi context để colorScheme "dark" vẫn ra giao diện tối như
+     trước. Bước UI3 tạo context với rawTheme: true để thử giao diện mặc định. */
+  const newContext = async (opts) => {
+    const { rawTheme, ...o } = opts || {};
+    const c = await browser.newContext(o); await c.clock.install({ time: new Date(Date.parse(TODAY) + Date.now() - T0) });
+    if (!rawTheme) await c.addInitScript(() => { try { if (!localStorage.getItem("ontap_theme_v1")) localStorage.setItem("ontap_theme_v1", "auto"); } catch (e) {} });
+    return c;
+  };
   const ctx = await newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const errs = [];
@@ -1012,7 +1019,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
           bad: nodes.filter((n) => [...n.attributes].some((a) => /^on|href/i.test(a.name)) || !/^(svg|circle|title)$/.test(n.tagName)).map((n) => n.tagName) };
         el.remove(); return out;
       });
-      r.svgSafe = !r.svgSafe.x && r.svgSafe.circle && !r.svgSafe.bad.length && r.svgSafe.fill === "rgb(31, 60, 143)" && r.svgSafe.acc === "#1f3c8f" ? true : JSON.stringify(r.svgSafe);
+      r.svgSafe = !r.svgSafe.x && r.svgSafe.circle && !r.svgSafe.bad.length && r.svgSafe.fill === "rgb(9, 76, 91)" && r.svgSafe.acc === "#094c5b" ? true : JSON.stringify(r.svgSafe);
     }
     await c.close();
   }
@@ -2670,7 +2677,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.locked.dis === 12 && r.locked.show && r.locked.order && /^Mã PIN chưa đúng\. Đợi (30|29) giây rồi thử lại\.$/.test(r.locked.err) && r.locked.inputW <= 1
       && r.unlocked.dis === 0 && !r.unlocked.show && r.unlocked.order && r.unlocked.err === "Bạn nhập lại được rồi." && r.in === "Na"
       && offTone(r.okOff) && onTone(r.okOn) && r.dim.length === 12 && r.dim.every((o) => o === "0.45")
-      && r.account.hint === "Chạm vào hình là đổi ngay." && !r.account.save && r.account.pinBtn === "Đổi mã PIN" && r.account.h3 === "Hình đại diện,Đổi mã PIN"
+      && r.account.hint === "Chạm vào hình là đổi ngay." && !r.account.save && r.account.pinBtn === "Đổi mã PIN" && r.account.h3 === "Hình đại diện,Đổi mã PIN,Giao diện"
       && r.changed.av && r.changed.toast === "Đã đổi hình đại diện" && r.changed.head && r.changed.top && r.changed.pressed && r.changed.saved && /Nhập mã PIN mới/.test(r.pinForm); });
 
   step("seal avatars: drawn art in the avatar picker and everywhere the avatar shows");
@@ -7844,6 +7851,113 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.an2.none && r.an2.acts.includes("todayGo")
       && r.kids2.length === 2 && r.kids2[0].startsWith(`Thi tuyển sinh vào lớp 10 còn ${dAn2} ngày`) && r.kids2[1] === `big:Thi vào 10 · đề thi thử 1/${w.nAn} · ${AN_PTS}`;
   });
+  step("theme: petrol palette, light by default, theme switch (UI3)");
+  /* Màu Cổ vịt, giao diện sáng mặc định, thẻ "Giao diện" ở trang Tài khoản (chủ app chọn 11/12/2026; PD, docs/TINH-NANG.md mục 9.22).
+     Context riêng không có init script "auto" của newContext (rawTheme), máy đang ở chế độ tối (colorScheme dark):
+     - lần đầu mở: <html data-theme="light">, nền --bg #f4f1ea, hai thẻ <meta name="theme-color"> #f4f1ea, chưa ghi ontap_theme_v1;
+     - Tài khoản của học sinh mới (bản lưu trên máy): #thBox có ba nút "Sáng" (đang chọn), "Tối", "Theo máy"; chạm "Tối": data-theme dark,
+       nền #0f1516, hai meta #0f1516, ontap_theme_v1 "dark"; tải lại vẫn tối; bài ôn trong khung (l4-giua-ki-1) có data-theme dark (js/bridge.js);
+     - chạm "Theo máy": không có data-theme; máy tối thì nền tối, chuyển máy sang sáng (emulateMedia) thì nền sáng; meta sáng, tối như ở index.html;
+     - chạm "Sáng": data-theme light dù máy tối; thẻ bài chính (#today.hero) nền --brand #094c5b;
+     - audit ở trang Tài khoản sáng và tối. Ô đang chọn --acc cùng --pick của 4 bài ôn: bước "answer colors" (pickOK). */
+  const theme = { problems: [] };
+  {
+    const c = await newContext({ rawTheme: true, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: "dark" });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UI3: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UI3: " + m.text()); });
+    const st = () => p.evaluate(() => ({ th: document.documentElement.getAttribute("data-theme"), bg: getComputedStyle(document.body).backgroundColor,
+      meta: [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content).join(","), key: localStorage.getItem("ontap_theme_v1") }));
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => theme.problems.push(`UI3 · ${label}: ${x}`));
+    await p.goto(BASE + "/"); await p.waitForFunction(() => window.Store);
+    theme.first = await st();
+    const kid = await p.evaluate(async () => { Store.setup({ schoolName: "Nhà Mơ" }); await Store.createUser({ role: "admin", name: "Mẹ Mơ", pin: "1234" });
+      return (await Store.createUser({ role: "student", name: "Mơ", pin: "1111", grade: 4, className: "4A" })).id; });
+    await p.evaluate((id) => Store.setSession(id), kid);
+    await p.goto(BASE + "/#/account"); await p.reload(); await p.waitForSelector("#thBox");
+    theme.btns = await p.$$eval("#thBox [data-th]", (b) => b.map((x) => x.textContent + (x.getAttribute("aria-pressed") === "true" ? "*" : "")).join(","));
+    await check("Tài khoản, sáng");
+    await p.click('[data-th="dark"]'); theme.dark = await st();
+    await check("Tài khoản, tối");
+    await p.reload(); await p.waitForSelector("#thBox"); theme.darkReload = await st();
+    await p.goto(BASE + "/#/play/l4-giua-ki-1"); await p.waitForSelector("iframe");
+    const fr = await (await p.$("iframe")).contentFrame(); await fr.waitForLoadState();
+    theme.frame = await fr.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    await p.goto(BASE + "/#/account"); await p.waitForSelector("#thBox");
+    await p.click('[data-th="auto"]'); theme.autoDark = await st();
+    await p.emulateMedia({ colorScheme: "light" }); theme.autoLight = await st();
+    await p.emulateMedia({ colorScheme: "dark" }); await p.click('[data-th="light"]'); theme.light = await st();
+    await p.goto(BASE + "/#/home"); await p.waitForSelector("#today");
+    theme.hero = await p.$eval("#today", (x) => getComputedStyle(x).backgroundColor);
+    await c.close();
+  }
+  console.log("UI3:", JSON.stringify(theme));
+  const L3 = "rgb(244, 241, 234)", D3 = "rgb(15, 21, 22)";
+  const themeOK = !theme.problems.length && theme.first.th === "light" && theme.first.bg === L3 && theme.first.meta === "#f4f1ea,#f4f1ea" && !theme.first.key
+    && theme.btns === "Sáng*,Tối,Theo máy"
+    && theme.dark.th === "dark" && theme.dark.bg === D3 && theme.dark.meta === "#0f1516,#0f1516" && theme.dark.key === "dark"
+    && theme.darkReload.th === "dark" && theme.darkReload.bg === D3 && theme.frame === "dark"
+    && theme.autoDark.th === null && theme.autoDark.bg === D3 && theme.autoDark.meta === "#f4f1ea,#0f1516" && theme.autoDark.key === "auto"
+    && theme.autoLight.bg === L3
+    && theme.light.th === "light" && theme.light.bg === L3 && theme.light.key === "light"
+    && theme.hero === "rgb(9, 76, 91)";
+
+  step("seal loader: opening the app, a test, a lesson (UI3)");
+  /* Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026; PD, docs/TINH-NANG.md mục 9.22). Mỗi chế độ sáng, tối một context 360×740 chặn service
+     worker (page.route mới chặn được), giữ tạm js/app.js, file câu hỏi, trang bài ôn để thấy màn chờ:
+     - mở app khi js/app.js chưa tải xong: #bootLoad (role status, chữ "Đang mở OnUp…", có hình .sl), .foot ẩn; hiện dần sau 0,3 giây
+       (animation sl-in, trễ 0.3s: chờ ngắn hơn thì không nháy), 0,7 giây sau thấy rõ (opacity 1); app vẽ xong thì không còn #bootLoad;
+     - mở đề Toán 4 khi file câu hỏi chưa tải xong: #qLoad có .seal-load "Đang tải đề…", hình giống hệt #bootLoad; máy giảm chuyển động
+       (reducedMotion reduce) thì bóng đứng yên (animation-name none), máy thường sl-ball; tải xong thì vào màn mở đề (#qPractice);
+     - đề Tiếng Anh 4: "Loading the test…", khung có lang="en";
+     - mở bài ôn l4-giua-ki-1 khi trang bài ôn chưa tải xong: #playLoad "Đang mở bài ôn…" phủ đúng khung, không nhận chạm (pointer-events
+       none); khung tải xong thì bỏ #playLoad;
+     - audit ở ba màn chờ; ảnh tests/screenshots/360/man-cho-<sáng|tối>-<app|de|bai-on>.png. */
+  const seal = { problems: [] }; fs.mkdirSync(OUT + "360/", { recursive: true });
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme, serviceWorkers: "block" });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror seal: " + e.message));
+    const hold = async (re) => { let open, done = Promise.resolve(); const gate = new Promise((ok) => { open = ok; });
+      const h = (r) => (done = gate.then(() => r.continue()).catch(() => {})); await p.route(re, h);
+      return async () => { open(); await done; await p.unroute(re, h); }; }; // giữ request tới khi gọi hàm trả về
+    const look = (sel) => p.$eval(sel, (x) => ({ op: getComputedStyle(x).opacity, anim: getComputedStyle(x).animationName + " " + getComputedStyle(x).animationDelay, role: x.getAttribute("role"), txt: x.textContent.trim(), sl: (x.querySelector(".sl") || {}).outerHTML || "",
+      ball: getComputedStyle(x.querySelector(".sl-ball")).animationName, pe: getComputedStyle(x).pointerEvents, lang: (x.closest("[lang]") || {}).lang || "" }));
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => seal.problems.push(`seal ${scheme} · ${label}: ${x}`));
+    const shot = (n) => p.screenshot({ path: OUT + `360/man-cho-${scheme === "light" ? "sang" : "toi"}-${n}.png` });
+    const r = (seal[scheme] = {});
+    let open = await hold(/\/js\/app\.js$/);
+    await p.goto(BASE + "/", { waitUntil: "commit" }); await p.waitForSelector("#bootLoad");
+    r.boot0 = await look("#bootLoad"); await p.waitForTimeout(700); r.boot = await look("#bootLoad");
+    r.foot = await p.$eval(".foot", (x) => x.hidden); await check("mở app"); await shot("app");
+    await open(); await p.waitForFunction(() => window.Store && !document.querySelector("#bootLoad")); await p.waitForLoadState("load");
+    const ids = await p.evaluate(async () => { Store.setup({ schoolName: "Nhà Sò" }); await Store.createUser({ role: "admin", name: "Mẹ Sò", pin: "1234" });
+      const kid = (await Store.createUser({ role: "student", name: "Sò", pin: "1111", grade: 4, className: "4A" })).id; Store.setSession(kid);
+      const ta = Store.banks(4).find((b) => b.seed && b.subject === "Tiếng Anh" && !b.pool); return { kid, ta: ta.id, taFile: ta.file }; });
+    open = await hold(/\/data\/banks\/4-toan\.js$/);
+    await p.evaluate(() => { location.hash = "#/quiz/toan4-ck1-de1"; }); await p.waitForSelector("#qLoad .seal-load"); await p.waitForTimeout(700);
+    r.quiz = await look("#qLoad .seal-load"); await check("tải đề"); await shot("de");
+    await p.emulateMedia({ reducedMotion: "reduce" }); r.still = (await look("#qLoad .seal-load")).ball; await p.emulateMedia({ reducedMotion: "no-preference" });
+    await open(); await p.waitForSelector("#qPractice");
+    open = await hold(new RegExp("/" + ids.taFile.replace(/[.]/g, "\\.") + "$"));
+    await p.evaluate((id) => { location.hash = "#/quiz/" + id; }, ids.ta); await p.waitForSelector("#qLoad .seal-load"); await p.waitForTimeout(700);
+    r.en = await look("#qLoad .seal-load"); await open(); await p.waitForSelector("#qPractice");
+    open = await hold(/\/modules\/l4-giua-ki-1\/index\.html/);
+    await p.evaluate(() => { location.hash = "#/play/l4-giua-ki-1"; }); await p.waitForSelector("#playLoad"); await p.waitForTimeout(700);
+    r.play = await look("#playLoad");
+    r.cover = await p.evaluate(() => { const a = document.querySelector("#playLoad").getBoundingClientRect(), b = document.querySelector("#playerFrame").getBoundingClientRect();
+      return Math.abs(a.top - b.top) <= 2 && Math.abs(a.left - b.left) <= 2 && Math.abs(a.width - b.width) <= 3 && Math.abs(a.height - b.height) <= 3; });
+    await check("mở bài ôn"); await shot("bai-on");
+    await open(); await p.waitForSelector("#playLoad", { state: "detached" });
+    r.played = !!(await (await (await p.$("#playerFrame")).contentFrame()).$("body"));
+    await c.close();
+  }
+  console.log("seal:", JSON.stringify(seal, (k, v) => (k === "sl" ? (v ? v.length : 0) : v)));
+  const sealOK = !seal.problems.length && ["light", "dark"].every((sc) => { const r = seal[sc];
+    return r.boot0.anim === "sl-in 0.3s" && r.boot.op === "1" && r.boot.role === "status" && r.boot.txt === "Đang mở OnUp…" && r.boot.sl.length > 1000 && r.boot.ball === "sl-ball" && r.foot
+      && r.quiz.op === "1" && r.quiz.txt === "Đang tải đề…" && r.quiz.sl === r.boot.sl && r.quiz.ball === "sl-ball" && r.still === "none"
+      && r.en.txt === "Loading the test…" && r.en.lang === "en" && r.en.sl === r.boot.sl
+      && r.play.op === "1" && r.play.txt === "Đang mở bài ôn…" && r.play.pe === "none" && r.cover && r.played; });
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -7974,7 +8088,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, themeOK, sealOK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

@@ -156,6 +156,8 @@ async function run(browser, scheme) {
     await ctx.clock.install({ time: new Date(Date.now() + be.clock) }); // đồng hồ giả lập cùng giờ với máy chủ giả (L28)
     await ctx.exposeFunction("__fakeSupabase", (msg) => be.handle(msg));
     await ctx.addInitScript(FAKE_CLIENT);
+    // app mặc định giao diện sáng (UI3): lượt "dark" đặt "Theo máy" để colorScheme tối vẫn ra giao diện tối như trước
+    await ctx.addInitScript(() => { try { if (!localStorage.getItem("ontap_theme_v1")) localStorage.setItem("ontap_theme_v1", "auto"); } catch (e) {} });
     if (withCaptcha) await ctx.addInitScript(TURNSTILE_STUB);
     await ctx.route("**/js/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: config(withCaptcha ? "0x4AAAAAAAtest" : "", withSignup) }));
     await ctx.route(/challenges\.cloudflare\.com/, (r) => r.abort());

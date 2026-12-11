@@ -20,6 +20,11 @@
      Cuối kì I · Đề 1"). Tên đề thi thử ("Thi thử tốt nghiệp", "Mock …") giữ như cũ. Kiểm thử đọc chữ thì đổi U+2011 về "-". */
   const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
   const view = $("#view"), who = $("#who"), foot = $(".foot");
+  /* Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026, PD; css/app.css .seal-load): hình lấy từ #bootLoad của index.html (một chỗ vẽ), trước
+     khi app vẽ màn hình đầu. sealLoad(chữ, id, lớp) cho lúc tải dữ liệu (bản đám mây), tải đề (#qLoad), mở bài ôn (#playLoad, lớp over).
+     Chỉ hiện khi chờ quá 0,3 giây (CSS). */
+  const SEAL = (($("#bootLoad .sl") || {}).outerHTML) || "";
+  const sealLoad = (text, id, cls) => `<div class="seal-load${cls ? " " + cls : ""}"${id ? ` id="${id}"` : ""} role="status">${SEAL}<p>${text}</p></div>`;
   const MODULES = window.ONTAP_MODULES || [];
   const modById = (id) => MODULES.find((m) => m.id === id) || null;
   const qCount = (b) => (b.pool ? b.n || 0 : b.questions ? b.questions.length : b.n || 0); // đề có sẵn chưa tải câu hỏi: số câu ghi ở danh mục; đề ngẫu nhiên: số câu rút mỗi lần
@@ -2132,7 +2137,8 @@
     const note = u.role === "student" ? L.appScoreSaved : ["Xem thử, không lưu điểm", "Chế độ xem thử: điểm không được lưu."];
     view.innerHTML = `<div class="player"${en}>
       <div class="row between">${back("#/home", L.appHome)}<span class="small muted note"${u.role === "student" ? "" : ' lang="vi"'} title="${note[1]}">${note[0]}</span></div>
-      <iframe id="playerFrame" title="${esc(m.title)}" src="${esc(src)}"></iframe></div>`;
+      <div class="pframe"><iframe id="playerFrame" title="${esc(m.title)}" src="${esc(src)}"></iframe>${sealLoad(L.appOpening, "playLoad", "over")}</div></div>`;
+    $("#playerFrame").addEventListener("load", () => { const s = $("#playLoad"); if (s) s.remove(); }, { once: true }); // màn chờ hải cẩu phủ khung tới khi bài ôn tải xong
     document.body.classList.add("playing");
     wireGo();
     if (u.role !== "student") return;
@@ -2371,11 +2377,12 @@
   function loadQuiz(u, b, load, again) {
     const lang = Quiz.lang(b), L = Quiz.TXT[lang]; // đề Tiếng Anh: màn tải đề cũng bằng tiếng Anh (TA2)
     view.innerHTML = `<div class="stack"${lang === "en" ? ' lang="en"' : ""}>${back("#/home", L.appHome)}
-      <section class="panel" id="qLoad"><p class="muted">${L.appLoading}</p></section></div>`;
+      <section id="qLoad">${sealLoad(L.appLoading)}</section></div>`;
     wireGo();
     const box = $("#qLoad");
     const failed = () => {
       if (!box.isConnected) return;
+      box.className = "panel";
       box.innerHTML = `<h1>${nb(esc(Quiz.title(b, lang)))}</h1><p>${L.appLoadFail}</p>
         <p class="small muted">${L.appLoadTip}</p>
         <div class="row"><button class="btn main" id="qRetry">${L.appRetry}</button></div>`;
@@ -3131,6 +3138,32 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
   }
 
   /* -------- tài khoản của tôi -------- */
+  /* Giao diện (chủ app chọn 11/12/2026): sáng là mặc định; tối, theo máy chọn ở thẻ "Giao diện" của trang Tài khoản (themeCard), chạm là
+     đổi ngay. Lưu ở localStorage ontap_theme_v1 ("light" | "dark" | "auto"), chung cho mọi hồ sơ trên máy này; đặt data-theme trên <html>
+     ("auto": bỏ data-theme, theo prefers-color-scheme). index.html đặt trước khi vẽ (cùng cách đọc), js/bridge.js đặt trong khung bài ôn;
+     màu thanh trình duyệt (<meta name="theme-color">, sáng rồi tối) chép từ --bg của css/app.css. */
+  const Theme = {
+    KEY: "ontap_theme_v1", BG: { light: "#f4f1ea", dark: "#0f1516" },
+    get() { let t = null; try { t = localStorage.getItem(this.KEY); } catch (e) {} return t === "dark" || t === "auto" ? t : "light"; },
+    set(t) {
+      try { localStorage.setItem(this.KEY, t); } catch (e) {}
+      const r = document.documentElement;
+      if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
+      $$('meta[name="theme-color"]').forEach((x, i) => x.setAttribute("content", t === "auto" ? (i ? this.BG.dark : this.BG.light) : this.BG[t]));
+    }
+  };
+  const THEMES = [["light", "Sáng"], ["dark", "Tối"], ["auto", "Theo máy"]];
+  // Thẻ "Giao diện": ba nút kiểu .tabs (một nhóm, nút đang chọn aria-pressed), dòng nhỏ nói rõ đổi cho cả máy
+  const themeCard = () => `<section class="panel" id="thBox"><h3 id="thL">Giao diện</h3>
+    <div class="tabs" role="group" aria-labelledby="thL">${THEMES.map(([k, t]) => `<button type="button" data-th="${k}" aria-pressed="${Theme.get() === k}">${t}</button>`).join("")}</div>
+    <p class="small muted" style="margin:0">Đổi cho mọi hồ sơ trên máy này. “Theo máy”: sáng, tối theo cài đặt của điện thoại.</p></section>`;
+  function wireThemeCard() {
+    const box = $("#thBox");
+    if (box) $$("[data-th]", box).forEach((b) => (b.onclick = () => {
+      Theme.set(b.dataset.th);
+      $$("[data-th]", box).forEach((x) => x.setAttribute("aria-pressed", x === b));
+    }));
+  }
   /* Thẻ "Hình đại diện" (UX4, X4): chạm một hình là Store.updateUser ngay, toast "Đã đổi hình đại diện", đổi luôn hình ở đầu trang
      và thanh trên; không có nút Lưu. Dùng ở trang Tài khoản của cả hai bản. */
   const avatarCard = (u) => `<section class="panel" id="avBox"><h3>Hình đại diện</h3><p class="small muted" style="margin:0">Chạm vào hình là đổi ngay.</p>${emojiPicker(u.avatar)}<div id="avErr"></div></section>`;
@@ -3210,8 +3243,8 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       <form class="panel" id="aForm" autocomplete="off"><h3>Đổi mã PIN</h3>
         <div class="form"><label class="field"><span>Mã PIN hiện tại</span><input id="aOld" type="password" inputmode="numeric" maxlength="6"></label>
         <label class="field"><span>Mã PIN mới (4–6 số)</span><input id="aNew" type="password" inputmode="numeric" maxlength="6"></label></div>
-        <div id="aErr"></div><div class="row"><button class="btn sm" type="submit">Đổi mã PIN</button></div></form></div>`;
-    wireGo(); wireReveal(view); wireAvatarCard(u); wireSubjCard(u, query);
+        <div id="aErr"></div><div class="row"><button class="btn sm" type="submit">Đổi mã PIN</button></div></form>${themeCard()}</div>`;
+    wireGo(); wireReveal(view); wireAvatarCard(u); wireSubjCard(u, query); wireThemeCard();
     $("#aForm").onsubmit = async (ev) => {
       ev.preventDefault();
       const nw = $("#aNew").value.trim(), old = $("#aOld").value.trim();
@@ -3248,11 +3281,11 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     view.innerHTML = `<div class="stack"><div class="row between">${back(adult ? "#/admin/settings" : "#/home", adult ? "Cài đặt" : "Trang chính")}<button class="btn ghost sm" id="switchWho">Chọn hồ sơ khác</button></div>
       ${acHead(u, adult ? "Tên đăng nhập: " + esc(Store.username()) : esc(gradeTxt(u)))}
       ${adult ? `<form class="panel" id="pwForm" autocomplete="on"><h3>Đổi mật khẩu</h3><div class="form">${pwFields(true)}</div>
-          <div class="row"><button class="btn sm" type="submit">Đổi mật khẩu</button></div></form>${quickBox()}`
-        : avatarCard(u) + subjCard(u)}
+          <div class="row"><button class="btn sm" type="submit">Đổi mật khẩu</button></div></form>${quickBox()}${themeCard()}`
+        : avatarCard(u) + subjCard(u) + themeCard()}
       ${adult ? `<div class="row"><button class="btn ghost" id="signOut">Đăng xuất khỏi máy này</button></div>` : ""}
       ${adult ? `<div id="outArea"></div><p class="small muted">Con dùng máy này hằng ngày thì chỉ cần “Chọn hồ sơ khác”. Đăng xuất thì lần sau phải nhập lại tên đăng nhập và mật khẩu.</p>` : ""}</div>`;
-    wireGo(); wireReveal(view);
+    wireGo(); wireReveal(view); wireThemeCard();
     $("#switchWho").onclick = switchWho;
     if (adult) {
       wirePwForm($("#pwForm"), true, () => { toast("Đã đổi mật khẩu"); renderCloudAccount(u); });
@@ -3399,7 +3432,7 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     const calm = () => !/^\/(play|quiz|chu-de|account|vao)|^\/admin\/(user|event|bank|data|settings)/.test((location.hash || "#/").slice(1)) && !$("#fixBox"); // #fixBox: đang sửa ngày thi tại chỗ (UX2); /vao: đang nhập PIN (UX4); /chu-de: đề "Ôn chủ đề" (UX14)
     Store.onError = toast;
     Store.onChange = () => { if (booted && calm()) route(); };
-    view.innerHTML = `<div class="panel muted" role="status">Đang tải dữ liệu…</div>`;
+    view.innerHTML = sealLoad("Đang tải dữ liệu…");
     Store.init().then(() => { booted = true; route(); }, (e) => {
       view.innerHTML = `<div class="stack"><div class="fb bad">${esc((e && e.message) || "Không kết nối được máy chủ.")}</div><div class="row"><button class="btn main" id="retry">Tải lại trang</button></div></div>`;
       $("#retry").onclick = () => location.reload();

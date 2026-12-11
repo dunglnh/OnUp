@@ -52,7 +52,7 @@
    - bộ lọc hình (Quiz.svg) bỏ được mã chạy và link ngoài trong vài hình mẫu cố ý viết sai (SVG_THU).
    - phần tô của hình chia phần (Phiên 9y, L51): trong một hình, các hình con cùng loại, cùng cỡ mà có cái tô, có cái không tô thì phần tô
      tương phản từ 3:1 với phần không tô ở cả sáng và tối, nền surface và bg (token của css/app.css; tính cả fill-opacity, opacity, màu kế
-     thừa từ thẻ cha); phần tô dùng fill="acc" fill-opacity="0.6" (acc-soft chỉ 1,1–1,2:1); hình có phần tô nhạt mà phần tô không phải dữ
+     thừa từ thẻ cha); phần tô dùng fill="acc" fill-opacity="0.6" (acc-soft chỉ 1,1–1,4:1); hình có phần tô nhạt mà phần tô không phải dữ
      kiện ghi ở TO_DA_XEM kèm lí do; tự thử hình cũ của toan5-ck1-ngau-nhien câu riêng 3 (bị báo), hình đã sửa (không) và vài hình mẫu.
    - đề Tiếng Anh 100% tiếng Anh (Phiên TA1): đề có môn Tiếng Anh (mọi khối) và câu có topic bắt đầu bằng "English" trong đề
      khác (kèm đoạn đọc câu đó dùng): mọi trường chữ (note, tên và chữ đoạn đọc, topic, q, o, ans, l, r, x, rubric[].c, unit)
@@ -744,8 +744,8 @@ if (dep.problems.length || dep.svg !== '<svg viewBox="0 0 10 10" role="img" focu
    độ dài các cạnh và bán kính cung; làm tròn 0,5) mà có cái tô, có cái không tô (không ghi fill, none, surface, bg, độ mờ 0) là hình chia
    phần: phần tô phải tương phản từ 3:1 với phần không tô (WCAG 2.2, tiêu chí 1.4.11) ở cả sáng và tối, nền surface và bg (token của
    css/app.css; fill, fill-opacity kế thừa từ thẻ cha; độ mờ = fill-opacity × opacity của thẻ và các thẻ cha; màu đã vẽ = màu tô trộn lên
-   nền theo độ mờ, như trình duyệt). acc-soft chỉ 1,1–1,2:1; phần tô dùng fill="acc" fill-opacity="0.6" (sáng 3,3:1 trở lên, tối 3,9:1 trở
-   lên). Hình có phần tô nhạt mà phần tô không phải dữ kiện (ô nào cũng có tên, màu chỉ để dễ nhìn) đã xem tay, ghi ở TO_DA_XEM kèm lí do;
+   nền theo độ mờ, như trình duyệt). acc-soft chỉ 1,1–1,4:1; phần tô dùng fill="acc" fill-opacity="0.6" (màu Cổ vịt: sáng 3,2:1 trở lên,
+   tối 4,1:1 trở lên; đổi màu --acc thì giữ từ 3:1). Hình có phần tô nhạt mà phần tô không phải dữ kiện (ô nào cũng có tên, màu chỉ để dễ nhìn) đã xem tay, ghi ở TO_DA_XEM kèm lí do;
    chỗ ghi ở đó mà không còn bị báo cũng là lỗi (bỏ dòng). Tự thử: hình cũ của toan5-ck1-ngau-nhien câu riêng 3 (11 ô acc-soft, 1 ô trắng)
    bị báo, hình đã sửa thì không; vài hình mẫu (màu tô ở thẻ g, sun chỉ nhạt ở chế độ sáng, hình quạt bằng nhau, opacity của thẻ cha). */
 const TO_DA_XEM = [ // [chỗ, lí do]: hình có phần tô nhạt mà phần tô không phải dữ kiện của câu hỏi
@@ -766,7 +766,7 @@ const quat = (f) => ["M50,50 L90,50 A40,40 0 0,1 50,90 Z", "M50,50 L50,90 A40,40
   .map((d, i) => `<path d="${d}"${i ? "" : ` fill="${f}"`}/>`).join("");
 const toMoi = ((questions["toan5-ck1-ngau-nhien"] || {}).questions || [])[2];
 [
-  ["hình cũ của toan5-ck1-ngau-nhien câu riêng 3", TO_CU, "11 phần tô acc-soft, 1 phần không tô (rect 22 × 44): tương phản 1,1:1"],
+  ["hình cũ của toan5-ck1-ngau-nhien câu riêng 3", TO_CU, "11 phần tô acc-soft, 1 phần không tô (rect 22 × 44): tương phản 1,"],
   ["hình đã sửa của toan5-ck1-ngau-nhien câu riêng 3", toMoi && toMoi.svg, ""],
   ["màu tô ở thẻ g", '<svg viewBox="0 0 60 20"><g fill="acc-soft"><rect x="0" y="0" width="20" height="20"/><rect x="20" y="0" width="20" height="20"/></g><rect x="40" y="0" width="20" height="20"/></svg>', "2 phần tô acc-soft, 1 phần không tô (rect 20 × 20)"],
   ["phần tô đúng ở thẻ g", '<svg viewBox="0 0 60 20"><g fill="acc" fill-opacity="0.6"><rect x="0" y="0" width="20" height="20"/><rect x="20" y="0" width="20" height="20"/></g><rect x="40" y="0" width="20" height="20"/></svg>', ""],

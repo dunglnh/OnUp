@@ -675,6 +675,32 @@ Kiểm thử Phiên UX19 (`docs/CAI-TIEN-UX-4X.md`, mục UX19, X57, X58, khung 
 
 Bước cũ vẫn qua, không sửa: UX8 (mục 4.29: tin nhắn của Bin, Na lớp 4, 6 không có kì thi lớn, so đúng từng dòng), UX23b (mục 4.43: An lớp 9, Linh lớp 12 có thẻ `#bigExam`; bước đếm `a`, `button` của Hôm nay, thẻ không có nên số hành động không đổi), L47 (mục 4.25: tin nhắn của An đọc bằng `includes`), UX20 (mục 4.47: thẻ của Linh đọc dòng `.kid-ev` đầu tiên; gợi ý tuần của Linh không có đề thi thử). Bản đám mây: `tests/supabase/cloud-e2e.js` không có kiểm tra riêng (thẻ, dòng, tin nhắn chỉ đọc kết quả và lịch thi, cùng code với bản lưu trên máy) và vẫn in `CLOUD E2E OK`.
 
+### 4.52 `theme: petrol palette, light by default, theme switch (UI3)`
+
+Bước của `tests/e2e.js` chạy sau bước UX19 (mục 4.51), trước bước `seal loader` (mục 4.53) và `offline (L13)`.
+
+Kiểm thử Phiên UI3 (màu Cổ vịt, giao diện sáng mặc định, công tắc Sáng · Tối · Theo máy; chủ app chọn 11/12/2026; chi tiết `docs/TINH-NANG.md` mục 9.22, 9.5). Mọi context khác của `tests/e2e.js` và `tests/supabase/cloud-e2e.js` (`newContext`, `device()`) chạy với `ontap_theme_v1` = `"auto"` (init script, chỉ ghi khi chưa có khóa), để ảnh tối của các bước cũ vẫn theo `colorScheme`; bước này dùng context riêng không có init script đó (`rawTheme`), máy ở chế độ tối:
+- lần đầu mở: `<html data-theme="light">`, nền `--bg` rgb(244, 241, 234), hai thẻ `<meta name="theme-color">` `#f4f1ea`, chưa ghi `ontap_theme_v1`;
+- trang Tài khoản của một học sinh mới (bản lưu trên máy): `#thBox` có ba nút “Sáng” (`aria-pressed` true), “Tối”, “Theo máy”; chạm “Tối”: `data-theme` dark, nền rgb(15, 21, 22), hai meta `#0f1516`, khóa `"dark"`; tải lại vẫn tối; bài ôn trong khung `l4-giua-ki-1` có `data-theme` dark (js/bridge.js);
+- chạm “Theo máy”: không có `data-theme`, nền tối; máy chuyển sang sáng (`emulateMedia`) thì nền sáng; meta `#f4f1ea`, `#0f1516` như `index.html`;
+- chạm “Sáng”: `data-theme` light dù máy tối; thẻ bài chính `#today` nền `--brand` rgb(9, 76, 91);
+- `audit` ở trang Tài khoản sáng và tối (cờ `themeOK`). Ô đang chọn: bước `answer colors` (`pickOK`, `--pick` của 4 bài ôn cùng `--acc`); phần tô của hình: bước `partition fills` và `tests/kiem-tra-de.js` (mục 5).
+
+Bước cũ đổi theo: UX4 (mục 4.15: tiêu đề các thẻ ở trang Tài khoản thêm “Giao diện”), bộ lọc hình của bước dạng câu (màu `acc` đã vẽ rgb(9, 76, 91)).
+
+### 4.53 `seal loader: opening the app, a test, a lesson (UI3)`
+
+Bước của `tests/e2e.js` chạy sau mục 4.52, trước bước `offline (L13)`.
+
+Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026; chi tiết `docs/TINH-NANG.md` mục 9.22). Mỗi chế độ sáng, tối một context 360 × 740 chặn service worker (`serviceWorkers: "block"`, để `page.route` giữ được request), giữ tạm từng file để thấy màn chờ:
+- giữ `js/app.js`: `#bootLoad` (role `status`, chữ “Đang mở OnUp…”, có hình `.sl`), `.foot` ẩn; `animation` của khung là `sl-in` trễ `0.3s` (chờ ngắn hơn thì không nháy), 0,7 giây sau `opacity` 1; bóng chạy `sl-ball`; thả ra thì app vẽ màn hình đầu, không còn `#bootLoad`;
+- giữ `data/banks/4-toan.js`, mở `#/quiz/toan4-ck1-de1`: `#qLoad .seal-load` “Đang tải đề…”, hình giống hệt `#bootLoad` (js/app.js lấy hình từ đó); `reducedMotion: "reduce"` thì bóng đứng yên (`animation-name` none); thả ra thì vào màn mở đề (`#qPractice`);
+- giữ file câu hỏi của đề Tiếng Anh 4 đầu tiên: “Loading the test…”, khung có `lang="en"`;
+- giữ `modules/l4-giua-ki-1/index.html`, mở `#/play/l4-giua-ki-1`: `#playLoad` “Đang mở bài ôn…” phủ đúng khung `#playerFrame` (lệch ≤ 2–3px), `pointer-events` none; khung tải xong thì không còn `#playLoad`;
+- `audit` ở ba màn chờ (cờ `sealOK`). Ảnh `tests/screenshots/360/man-cho-<sang|toi>-<app|de|bai-on>.png`.
+
+Tải đề lỗi (`#qLoad` thành `.panel` có “Chưa tải được đề này…”, nút `#qRetry`): các bước cũ có `#qRetry` (đề chưa tải được, `offline (L13)`) vẫn qua, không sửa.
+
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 
 Đến Phiên D1 (26/11/2026) đoạn dưới đây nằm trong CLAUDE.md (mục “Chạy và kiểm tra”); Phiên D1 chép nguyên văn sang đây. Thêm dạng câu mới, kiểm tra mới thì ghi vào đây.

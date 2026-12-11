@@ -5,6 +5,10 @@
    - Sau mỗi lần làm xong, bài ôn gọi ontapReport({...}); hàm này gửi điểm về app chính.
    Mở bài ôn trực tiếp (không có ?u=) thì bài chạy như trang độc lập, dùng khóa lưu cũ. */
 (function () {
+  // Giao diện như app (js/app.js, Theme): sáng là mặc định, "dark" tối, "auto" theo máy; cùng origin nên đọc chung khóa ontap_theme_v1
+  var th = "light";
+  try { th = localStorage.getItem("ontap_theme_v1") || "light"; } catch (e) {}
+  if (th !== "auto") document.documentElement.setAttribute("data-theme", th === "dark" ? "dark" : "light");
   var p;
   try { p = new URLSearchParams(location.search); } catch (e) { p = { get: function () { return null; } }; }
   var u = (p.get("u") || "").replace(/[^a-zA-Z0-9_-]/g, "");
