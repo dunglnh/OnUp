@@ -312,7 +312,7 @@ const CHECKS = [
     const buoc = (o) => { const m = BUOC.filter(([k]) => o.includes(k)); assert.equal(m.length, 1, "không nhận ra đúng một bước: " + o); return m[0][1]; };
     assert.deepEqual(q.o.map(buoc).sort(), [1, 2, 3, 4], "bốn bước đầu của kế hoạch");
     return [...q.o].sort((a, b) => buoc(a) - buoc(b)); } },
-  { id: G.de2, has: "Thành ngữ nào dưới đây chỉ thái độ không bảo vệ lẽ phải", right: () => "Gió chiều nào che chiều ấy" }
+  { id: G.de2, has: "Câu nào dưới đây nói về thái độ không bảo vệ lẽ phải", right: () => "Gió chiều nào che chiều ấy" }
 ];
 
 /* ---------- tính lại ---------- */
