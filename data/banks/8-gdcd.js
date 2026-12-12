@@ -373,7 +373,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Lập kế hoạch chi tiêu", type: "mc", q: "Thảo My ghi các khoản chi của tháng tới. Khoản nào dưới đây My có thể bớt đi khi cần mà không ảnh hưởng đến sức khoẻ, việc học?",
         o: ["Mua thêm một cuốn truyện tranh mới", "Đóng tiền ăn trưa bán trú ở trường", "Mua chiếc bút mới thay cho bút đã hỏng", "Tiền gửi xe đạp ở trường mỗi tháng"],
         x: "Truyện, sách tham khảo thuộc nhóm chi cần thiết mà có thể linh hoạt, nên bớt được khi cần. Tiền ăn, tiền gửi xe, mua bút thay bút hỏng là các khoản thiết yếu.", lv: 1 },
-      { topic: "Lập kế hoạch chi tiêu", type: "mc", q: "Phúc An và Gia Bảo mỗi tháng cùng có 200 000 đồng. An dành 80% cho các khoản thiết yếu, còn Bảo dành 70%. Nhận xét nào dưới đây đúng?",
+      { topic: "Lập kế hoạch chi tiêu", type: "mc", q: "Phúc An và Gia Bảo mỗi tháng cùng có 200 000 đồng. An dành 75% cho các khoản thiết yếu, còn Bảo dành 60%. Nhận xét nào dưới đây đúng?",
         o: ["Mỗi người có thể tự chọn tỉ lệ cho hợp với nhu cầu của mình", "Mọi người đều phải chia tiền theo cùng một tỉ lệ như nhau", "Chỉ cách chia của An là đúng vì An chi thiết yếu nhiều hơn", "Chia theo tỉ lệ là không cần, tiêu đến đâu tính đến đó"],
         x: "Khi lập kế hoạch, mỗi người tự quyết định dành bao nhiêu phần trăm cho từng nhóm khoản chi, miễn là hợp với nhu cầu và cân đối được thu, chi. Không có một tỉ lệ bắt buộc cho mọi người; tiêu đến đâu tính đến đó là không có kế hoạch.", lv: 2 },
       { topic: "Lập kế hoạch chi tiêu", type: "mc", q: "Tháng này Lan Anh có 250 000 đồng, các khoản thiết yếu đã cần 180 000 đồng. Lan Anh muốn mua một cuốn sách giá 90 000 đồng. Cách làm nào hợp lí?",
