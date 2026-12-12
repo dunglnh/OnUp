@@ -9,7 +9,7 @@ window.ONTAP_GRADES = [
   { grade: 5, name: "Lớp 5", active: true },
   { grade: 6, name: "Lớp 6", active: true },
   { grade: 7, name: "Lớp 7", active: true },
-  { grade: 8, name: "Lớp 8", active: false },
+  { grade: 8, name: "Lớp 8", active: true },
   { grade: 9, name: "Lớp 9", active: true },
   { grade: 10, name: "Lớp 10", active: false },
   { grade: 11, name: "Lớp 11", active: false },
