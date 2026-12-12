@@ -692,5 +692,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + soOn + " câu ôn, " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; đáp án dài nhất + ngắn nhất: " + daiNgan.join(", ") + "; số câu chấm tự động từng chủ đề mới: " + soCau.filter(([t]) => !onCua(t)).map(([, k]) => k).join(", "));
+console.log(n, "câu đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên), " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + soOn + " câu ôn, " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; đáp án dài nhất + ngắn nhất: " + daiNgan.join(", ") + "; số câu chấm tự động từng chủ đề mới: " + soCau.filter(([t]) => !onCua(t)).map(([, k]) => k).join(", "));
 console.log("MATH OK");
