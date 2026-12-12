@@ -1470,7 +1470,11 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      cần xem lại. Màn kết quả: mỗi câu cần xem lại có link, câu đã báo (câu 1, câu 2) thì link tắt, câu 3 báo ở đó. opts.reported (đã
      báo từ trước) và onReport bị từ chối (hiện lỗi, bấm lại được) thử bằng Quiz.run trực tiếp.
      Dữ liệu cũ chưa có trường reports: đọc vào là []. Quản trị → Dữ liệu: danh sách và nút "Chép để gửi" (văn bản dán Zalo).
-     Phụ huynh xem thử cũng báo được (trả lời đúng: câu đúng cũng có link). Mỗi màn hình kiểm tra 360px, ảnh 20-*.png. */
+     Phụ huynh xem thử cũng báo được (trả lời đúng: câu đúng cũng có link). Mỗi màn hình kiểm tra 360px, ảnh 20-*.png.
+     Phiên UX28 (X84): lời cảm ơn của bản lưu trên máy nhờ bố mẹ, thầy cô gửi câu cho OnUp (M1); Dữ liệu (M6): js/config.js không có
+     contactUrl thì dòng #rpHow ghi "Chép rồi gửi cho người làm đề (Zalo, tin nhắn).", không có link; có contactUrl (cấu hình giả) thì
+     #rpHow "… Chép rồi gửi cho OnUp:", link #rpContact (contactText, mở tab mới), văn bản chép có dòng cuối "Gửi cho OnUp: …";
+     360px sáng/tối, ảnh 20-du-lieu-lien-he-<light|dark>.png, bản ghép 20-du-lieu-lien-he.jpg. */
   const rc = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2 });
   await localConfig(rc); watchOut(rc); await rc.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   const rp = await rc.newPage(); rp.on("pageerror", (e) => errs.push("pageerror R1: " + e.message)); rp.on("console", (m) => { if (m.type() === "error") errs.push("console R1: " + m.text()); });
@@ -1541,6 +1545,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await rp.click(`.tile[data-u="${ids["Bố Minh"]}"]`); await rp.fill("#pinIn", PINS["Bố Minh"]); await rp.waitForTimeout(400);
   await rp.goto(BASE + "/#/admin/data"); await rp.waitForSelector("#reportsBox");
   r1.list = await rp.evaluate(() => { const b = document.querySelector("#reportsBox"); return { head: b.querySelector("h3").textContent, n: b.querySelectorAll(".item").length, first: b.querySelector(".item").textContent.replace(/\s+/g, " ").trim(), copy: !!b.querySelector("#copyReports"), chips: b.querySelectorAll(".chip").length }; });
+  r1.how = await rtext("#rpHow"); r1.noContact = !(await rp.$("#rpContact")); // M6: js/config.js không có contactUrl
   await rcheck("dữ liệu: câu bị báo"); await rsnap("du-lieu-cau-bi-bao");
   await rp.click("#copyReports"); await rp.waitForTimeout(300);
   r1.clip = await rp.evaluate(() => navigator.clipboard.readText()).catch((e) => "lỗi: " + e.message);
@@ -1552,16 +1557,52 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await rp.click(".rp-link"); await rp.click('.rsn .opt[data-r="unclear"]'); await rp.click(".report-box [type=submit]"); await rp.waitForSelector(".rp-done");
   // số báo cáo = số trước đó + 1 (trước đó 3: câu 1, câu 2 báo lúc làm, câu 3 báo ở màn kết quả)
   r1.parent = await rp.evaluate(([id, n3]) => { const r = Store.reports()[0]; return r.userId === id && r.reason === "unclear" && Store.reports().length === n3 + 1; }, [ids["Mẹ Bin"], r1.n3]);
+  const rstate = await rc.storageState();
   await rc.close();
+  // M6 (UX28): js/config.js có cách liên hệ (contactUrl) thì Dữ liệu có link liên hệ, văn bản chép có dòng "Gửi cho OnUp: …"
+  const CONTACT_CONFIG = LOCAL_CONFIG.replace(/contactText:\s*"[^"]*"/, 'contactText: "Nhắn Zalo cho OnUp"').replace(/contactUrl:\s*"[^"]*"/, 'contactUrl: "https://zalo.me/0912345678"');
+  r1.m6 = {};
+  for (const scheme of ["light", "dark"]) {
+    const mc = await newContext({ storageState: rstate, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme, serviceWorkers: "block" });
+    await mc.route("**/js/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: CONTACT_CONFIG })); watchOut(mc);
+    await mc.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+    const mp = await mc.newPage(); mp.on("pageerror", (e) => errs.push("pageerror R1 M6: " + e.message)); mp.on("console", (m) => { if (m.type() === "error") errs.push("console R1 M6: " + m.text()); });
+    await mp.goto(BASE + "/"); await mp.click(`.tile[data-u="${ids["Bố Minh"]}"]`); await mp.fill("#pinIn", PINS["Bố Minh"]); await mp.waitForTimeout(400);
+    await mp.goto(BASE + "/#/admin/data"); await mp.waitForSelector("#rpContact");
+    (await mp.evaluate(audit)).forEach((x) => r1.problems.push(`R1 · Dữ liệu có cách liên hệ (${scheme}): ${x}`));
+    if (scheme === "light") {
+      r1.m6.how = await mp.textContent("#rpHow").then((t) => t.replace(/\s+/g, " ").trim());
+      r1.m6.link = await mp.$eval("#rpContact", (a) => ({ text: a.textContent.trim(), href: a.getAttribute("href"), blank: a.target === "_blank" && a.rel === "noopener", h: Math.round(a.getBoundingClientRect().height),
+        afterHow: !!a.previousElementSibling && a.previousElementSibling.id === "rpHow", beforeCopy: !!a.nextElementSibling && !!a.nextElementSibling.querySelector("#copyReports") }));
+      await mp.click("#copyReports"); await mp.waitForTimeout(300);
+      r1.m6.clip = await mp.evaluate(() => navigator.clipboard.readText()).catch((e) => "lỗi: " + e.message);
+      r1.m6.toast = await mp.textContent("#toast").then((t) => t.replace(/\s+/g, " ").trim());
+    }
+    await mp.evaluate(() => { const t = document.querySelector("#toast"); if (t) t.hidden = true; document.querySelector("#reportsBox").scrollIntoView({ block: "start" }); scrollBy(0, -72); });
+    await mp.screenshot({ path: `${OUT}20-du-lieu-lien-he-${scheme}.png` });
+    await mc.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/20-du-lieu-lien-he.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUT}20-du-lieu-lien-he-${sc}.png`).toString("base64");
+    await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+    await gp.screenshot({ path: `${OUT}20-du-lieu-lien-he.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    await gp.close();
+  }
   console.log("R1:", r1);
   const r1OK = !r1.problems.length && r1.oldDefault && r1.examNoLink && r1.beforeCheck && r1.link.h >= 44 && r1.link.text === "Báo câu này sai" && r1.link.flag && r1.link.inFb && r1.link.after
     && r1.box.inline && r1.box.reasons === "Đáp án sai,Câu hỏi khó hiểu,Lỗi chính tả,Khác" && r1.box.max === 200 && r1.box.btns === "Gửi,Thôi" && /chọn một lí do/.test(r1.needReason) && r1.closed
-    && r1.pressed === "true" && /Cảm ơn bạn/.test(r1.done) && r1.after === "true Đã báo câu này false" && r1.noReopen && r1.saved
+    && r1.pressed === "true" && r1.done === "Cảm ơn bạn! Nhờ bố mẹ hoặc thầy cô gửi câu này cho OnUp." && r1.after === "true Đã báo câu này false" && r1.noReopen && r1.saved
     && r1.resultLinks.n >= 1 && r1.resultLinks.all && r1.resultLinks.off.every((x) => /:Đã báo câu này$/.test(x) && [rk1[0], rk2[0]].includes(x.split(":")[0])) && r1.n3 === 2 + (r1.resultLinks.on ? 1 : 0)
     && r1.direct.was.disabled && r1.direct.was.text === "Đã báo câu này" && /Mất kết nối mạng/.test(r1.direct.err) && r1.direct.again && r1.direct.none
     && /^Câu bị báo sai \(\d\)$/.test(r1.list.head) && r1.list.n === r1.n3 && /Toán 4 · Cuối kì I · Đề 1/.test(r1.list.first) && /Bin · /.test(r1.list.first) && r1.list.copy && r1.list.chips === 0
     && r1.clip.startsWith(`Báo câu sai · OnUp · Nhà Bin · ${r1.n3} câu`) && /\n1\) Toán 4 · Cuối kì I · Đề 1 · /.test(r1.clip) && /· toan4-ck1-de1 · /.test(r1.clip) && /Lỗi chính tả\nCâu: /.test(r1.clip) && /Ghi chú: Thiếu dấu\. /.test(r1.clip)
-    && /\nBin · /.test(r1.clip) && /toan4-ck1-de1 · /.test(r1.clip) && /Đã chép \d câu/.test(r1.toast) && r1.parent;
+    && /\nBin · /.test(r1.clip) && /toan4-ck1-de1 · /.test(r1.clip) && /^Đã chép \d câu\. Dán vào Zalo gửi người làm đề nhé\.$/.test(r1.toast) && r1.parent
+    && r1.how === "Các câu học sinh đã báo trên máy này. Chép rồi gửi cho người làm đề (Zalo, tin nhắn)." && r1.noContact && !/Gửi cho OnUp/.test(r1.clip)
+    && r1.m6.how === "Các câu học sinh đã báo trên máy này. Chép rồi gửi cho OnUp:" && r1.m6.link.text === "Nhắn Zalo cho OnUp" && r1.m6.link.href === "https://zalo.me/0912345678"
+    && r1.m6.link.blank && r1.m6.link.h >= 44 && r1.m6.link.afterHow && r1.m6.link.beforeCopy
+    && r1.m6.clip.startsWith(`Báo câu sai · OnUp · Nhà Bin · ${r1.n3 + 1} câu`) && r1.m6.clip.endsWith("\n\nGửi cho OnUp: Nhắn Zalo cho OnUp · https://zalo.me/0912345678")
+    && /^Đã chép \d câu\. Dán vào tin nhắn gửi cho OnUp nhé\.$/.test(r1.m6.toast);
 
   step("English banks 100% English (TA1)");
   /* Ba đề Tiếng Anh có sẵn (ta6-gk1-de1, ta6-ck1-de1: Na lớp 6; ta4-ck1-de1: Bin lớp 4) viết 100% tiếng Anh, đoạn đọc dùng chung
@@ -1707,7 +1748,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
           await p.click(".report-box [type=submit]"); r.rpNeed = (await txt(".rp-err")) === "Please choose a reason.";
           await check("hộp báo câu sai"); if (!snapped("bao-cau-sai")) await snap("bao-cau-sai");
           await p.click('.rsn .opt[data-r="typo"]'); await p.click(".report-box [type=submit]"); await p.waitForSelector(".rp-done");
-          r.rpDone = (await txt(".rp-done")) === "Thank you! We will check this question." && (await txt(".rp-link")) === "Reported";
+          r.rpDone = (await txt(".rp-done")) === "Thanks! Ask your parents or teacher to send this question to OnUp." && (await txt(".rp-link")) === "Reported";
           await check("đã báo câu sai"); if (!snapped("bao-cau-sai-xong")) await snap("bao-cau-sai-xong");
         }
         if (n === 3) { // đã trả lời: nút Back hỏi "End practice and leave?"; "← Exit" hỏi "End practice and see your results? You've answered 3/25 questions."; cả hai có link "Save and finish later →" (UX24)
@@ -3726,8 +3767,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   nm.saved = await nump.evaluate(() => { const r = Store.reports(); return r.length === 1 && /\d \d{3}/.test(r[0].qText) && !r[0].qText.includes("\u00a0"); });
   await nump.goto(BASE + "/#/account"); await nump.click("#logout"); await nump.waitForTimeout(200);
   await nump.click(`.tile[data-u="${ids["Bố Minh"]}"]`); await nump.fill("#pinIn", PINS["Bố Minh"]); await nump.waitForTimeout(400);
-  await nump.goto(BASE + "/#/admin/data"); await nump.waitForSelector("#reportsBox .rp-q");
-  const nSeen = nm.seen; await numCheck("Quản trị → Dữ liệu, câu bị báo", "#reportsBox .rp-q"); nm.list = nm.seen - nSeen;
+  await nump.goto(BASE + "/#/admin/data"); await nump.waitForSelector("#reportsBox .rp-q2");
+  const nSeen = nm.seen; await numCheck("Quản trị → Dữ liệu, câu bị báo", "#reportsBox .rp-q2"); nm.list = nm.seen - nSeen;
   await numc.close();
   console.log("số:", { seen: nm.seen, pool: nm.pool, typed: nm.typed, reported: nm.reported, essay: nm.essay, saved: nm.saved, list: nm.list }, "problems:", nm.problems.length, nm.problems.slice(0, 30));
   const numOK = !nm.problems.length && nm.seen > 600 && nm.pool > 0 && nm.typed.length === 2 && nm.typed.every(Boolean) && nm.reported === NUM_BANKS[0] && nm.essay && nm.saved && nm.list > 0;

@@ -387,6 +387,21 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
   ok(be.T.question_reports.find((r) => r.id === r2.id).profile_id === null && r2.userId === parent.id, "phụ huynh báo: không có hồ sơ (profile_id trống), trong app ghi là Phụ huynh");
   await S.refresh();
   ok(S.reports().length === 2 && S.reports()[0].id === r2.id && S.reports()[1].userId === bin.id, "máy khác tải lại: thấy cả hai, mới nhất trước; báo cáo của phụ huynh ghi userId Phụ huynh");
+  // Phiên UX28: chủ app ghi "Đã sửa" kèm số Pull Request; gia đình đọc fixedPr, statusAt ở lần tải sau
+  ok(S.reports().every((r) => r.fixedPr === null && r.statusAt === null) && r1.fixedPr === null && r1.statusAt === null, "câu mới báo: chưa có số Pull Request, lúc đổi trạng thái (UX28)");
+  const upd = await owner.from("question_reports").update({ status: "fixed", fixed_pr: 431 }).eq("id", r1.id).select("status_at");
+  ok(!upd.error && upd.data.length === 1 && upd.data[0].status_at && S.reports().find((r) => r.id === r1.id).status === "new", "chủ app ghi đã sửa: bộ nhớ đệm của máy đang mở chưa đổi (UX28)");
+  await S.refresh();
+  const f1 = S.reports().find((r) => r.id === r1.id);
+  ok(f1.status === "fixed" && f1.fixedPr === 431 && f1.statusAt === new Date(upd.data[0].status_at).toISOString() && S.reports().find((r) => r.id === r2.id).statusAt === null,
+    "tải lại: reports() có status, fixedPr, statusAt (UX28)");
+  be.noFixedPr = true;
+  const nErr = B.errors.length;
+  await S.refresh();
+  ok(S.reports().find((r) => r.id === r1.id).status === "fixed" && S.reports().every((r) => r.fixedPr === null && r.statusAt === null) && B.errors.length === nErr,
+    "máy chủ chưa chạy cap-nhat-ux28.sql: vẫn đọc trạng thái, không có số Pull Request, lúc đổi (UX28)");
+  be.noFixedPr = false;
+  await S.refresh();
   for (let i = 0; i < 28; i++) await S.addReport({ userId: bin.id, bankId: "toan4-ck1-de2", qKey: "k" + i, reason: "other" });
   await throwsMsg(() => S.addReport({ userId: bin.id, bankId: "toan4-ck1-de2", qKey: "k31", reason: "typo" }), /tối đa 30 câu một ngày/, "câu thứ 31 trong ngày: máy chủ từ chối, app báo đúng lời");
   ok(S.reports().length === 30 && be.T.question_reports.filter((r) => r.family_id === fid).length === 30, "giữ đúng 30 báo cáo");

@@ -1598,6 +1598,7 @@
     const big = main ? bigExam(s, all) : null, mainEv = main && main.kind === "resume" ? main.ev : pk.ev;
     view.innerHTML = `<div class="stack">
       <div><h2>Chào ${esc(s.name)}! ${avIn(s.avatar)}</h2><span class="muted">${WDL[t.getDay()]} ${dm(isoDay(t))} · ${esc(gradeTxt(s))}</span></div>
+      ${fixedNote(s)}
       ${unsentBar(s.id)}
       ${s.locked ? `<div class="notice">Hồ sơ này đang khóa vì tài khoản có nhiều hồ sơ con hơn gói hiện tại cho phép. Vẫn xem được kết quả cũ, bài làm mới chưa được lưu.</div>` : ""}
       ${card}
@@ -1606,6 +1607,31 @@
       ${badgePanel(s, all)}
     </div>`;
     wireGo(); wireUnsent(s.id);
+  }
+  /* Câu con báo đã được sửa (bản đám mây, Phiên UX28, X84; khung M4): sau lời chào của Hôm nay, div.fb.ok#fixedNote "Câu bạn báo ở <tên
+     đề> đã được sửa. Cảm ơn bạn!" (nhiều câu: "N câu bạn báo đã được sửa. Cảm ơn bạn!") cho các câu con báo có status fixed, có statusAt
+     (máy chủ chưa chạy supabase/cap-nhat-ux28.sql thì không có) mà máy này chưa báo. Hiện một lần mỗi máy: lần vẽ đầu ghi các câu vào
+     FixedSeen (localStorage ontap_fixed_seen_v1: { <mã con>: [mã báo cáo] }); vẽ lại khi trang Hôm nay đang có dòng này (dữ liệu đổi) thì
+     vẫn hiện, rời trang hay mở lại app thì thôi. Câu "Giữ nguyên" không báo cho con. */
+  const FixedSeen = (() => {
+    const KEY = "ontap_fixed_seen_v1";
+    const read = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+    return {
+      has: (uid, id) => { const l = read()[uid]; return Array.isArray(l) && l.includes(id); },
+      add: (uid, ids) => { try { const o = read(), l = Array.isArray(o[uid]) ? o[uid] : []; o[uid] = l.concat(ids.filter((x) => !l.includes(x))).slice(-500); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* không ghi được: lần sau báo lại */ } }
+    };
+  })();
+  let fixedNow = null; // { uid, ids }: câu đang báo ở trang Hôm nay đang mở
+  function fixedNote(s) {
+    if (!Store.cloud) return "";
+    const keep = fixedNow && fixedNow.uid === s.id && $("#fixedNote") ? fixedNow.ids : [];
+    const fresh = Store.reports().filter((r) => r.userId === s.id && r.status === "fixed" && r.statusAt && !keep.includes(r.id) && !FixedSeen.has(s.id, r.id)).map((r) => r.id);
+    if (fresh.length) FixedSeen.add(s.id, fresh);
+    const list = Store.reports().filter((r) => r.status === "fixed" && (keep.includes(r.id) || fresh.includes(r.id)));
+    fixedNow = list.length ? { uid: s.id, ids: list.map((r) => r.id) } : null;
+    if (!list.length) return "";
+    const b = list.length === 1 && Store.bank(list[0].bankId);
+    return `<div class="fb ok" id="fixedNote">${list.length > 1 ? `${list.length} câu bạn báo đã được sửa.` : b ? `Câu bạn báo ở ${nb(esc(bankName(b)))} đã được sửa.` : "Câu bạn báo đã được sửa."} Cảm ơn bạn!</div>`;
   }
   /* Tab Bài ôn: hai cách ôn (Phiên UX23a): ôn theo chủ đề hay làm đề như thi (practiceView); một nút vàng là bài chính của Hôm nay
      (todayPick, X64). ?cach=chu-de|thi: mở sẵn bên đó; ?ki=<mã kì thi>: mở sẵn và cuộn tới nhóm đó. */
@@ -1834,6 +1860,7 @@
       <section class="sec" id="rpEvents"><div class="row between"><h2>Kì thi sắp tới</h2><a class="linkbtn noprint" id="rpCal" href="${calHref(viewer)}?g=${s.grade}">Xem cả năm →</a></div>${evs.length ? `<div class="timeline">${evs.map((e) => eventRow(e, { grade: s.grade, student: s, results: mine })).join("")}</div>` : `<div class="panel muted">Không còn kì thi nào có lịch trong năm học.</div>`}</section>
       <section class="panel" id="rpTips"><h2>Gợi ý ôn tuần sau</h2><ol class="tips">${tips.map((x) => `<li>${nb(esc(x.t))}</li>`).join("")}</ol>
         <a class="linkbtn noprint" id="rpPractice" href="#/child/${esc(s.id)}/practice">Bài ôn của ${esc(s.name)} →</a></section>
+      ${kidReports(s)}
       ${st.n ? `<section class="sec"><h2>Bài đã làm trong tuần</h2>${resultsList(week)}</section>` : ""}
       ${olderN ? `<details class="grp noprint" id="rpOlder"><summary><span class="grow"><b>Bài làm trước tuần này</b><span class="small muted">${olderN} bài${olderN > 30 ? " · hiện 30 bài gần nhất" : ""}</span></span></summary>${resultsList(older.slice(0, 30))}</details>` : ""}
       <p class="small muted">Lập ngày ${dmy(isoDay(t0))}. Điểm quy về thang 10 theo số câu đúng${week.some(scoredRes) ? "; đề tính điểm (đề thi thử) lấy điểm của đề" : ""}${week.some(autoRes) ? "; đề có tự luận chỉ tính phần app chấm, đúng hết phần đó là 10 điểm" : ""}.</p>
@@ -1849,6 +1876,16 @@
     $("#rpCopy").onclick = () => copyMsg(msg, $("#rpMsgText"));
   }
 
+  /* Câu con đã báo sai ở hồ sơ của con (bản đám mây, Phiên UX28, X84; khung M3): section.panel#rpReports (không in) sau Gợi ý ôn tuần
+     sau, mới nhất trước, tối đa 10 câu: tên đề, câu (tối đa hai dòng), lí do và ngày báo, nhãn rpTag; dòng cuối nói OnUp xử lí thế nào.
+     Con chưa báo câu nào thì không có mục. */
+  function kidReports(s) {
+    const list = Store.cloud ? Store.reports().filter((r) => r.userId === s.id) : [];
+    if (!list.length) return "";
+    return `<section class="panel noprint" id="rpReports" aria-labelledby="rpReportsH"><div class="label" id="rpReportsH">Câu ${esc(s.name)} báo sai</div>
+      <div class="list">${list.slice(0, 10).map((r) => rpItem(r, s.name + " báo", true)).join("")}</div>${list.length > 10 ? `<p class="small muted">Hiện 10 câu gần nhất.</p>` : ""}
+      <p class="small muted">OnUp xem từng câu. Câu sửa xong thì ${esc(s.name)} thấy lời cảm ơn khi mở app. Câu đúng rồi thì ghi “Giữ nguyên”.</p></section>`;
+  }
   /* Bản đám mây: hồ sơ vượt số hồ sơ của gói (máy chủ đặt profiles.locked) không ghi được kết quả mới. */
   const lockTag = (u) => (u.locked ? " · đang khóa theo gói" : "");
   /* Dòng học sinh ở tab Tổng quan của quản trị bản lưu trên máy (giữ nguyên ở Phiên UX2). */
@@ -1879,6 +1916,7 @@
     const big = bigExam(c, mine);
     if (big) ev += `<span class="kid-ev big">${ICO(P_TARGET)}<span>${nb(esc(big.short) + (nx && nx.id === big.e.id ? "" : " " + whenTxt(big.e))
       + ` · đề thi thử ${big.pr.done}/${big.pr.total}` + (big.last ? " · gần nhất " + esc(big.last) : ""))}</span></span>`;
+    ev += kidRpLine(c);
     return `<a class="panel kid" href="#/child/${esc(c.id)}" data-child="${esc(c.id)}" aria-label="Báo cáo của ${esc(c.name)}">
       <span class="row between"><span class="row" style="gap:10px">${avatar(c)}<span class="stack tight"><b>${esc(c.name)}</b><span class="small muted">${esc(gradeTxt(c))}${esc(lockTag(c))}</span></span></span><span class="chev" aria-hidden="true">›</span></span>
       <span class="stats">
@@ -1886,6 +1924,20 @@
         <span class="stat"><b>${tT ? d10(rT, tT) : tW ? d10(rW, tW) : "–"}</b><span>${tT ? "điểm hôm nay" : "điểm TB tuần"}</span></span>
         <span class="stat"><b>${streak(res)}</b><span>chuỗi ngày</span></span>
       </span>${ev}</a>`;
+  }
+  /* Dòng câu con đã báo sai trên thẻ của con (bản đám mây, Phiên UX28, X84; khung M2): span.kid-rp có lá cờ, chữ muted, chỉ để xem (chạm
+     thẻ vẫn mở hồ sơ của con). Tính trên các câu con báo còn "Mới" hoặc đổi trạng thái trong RP_DAYS (14) ngày: "An báo 2 câu sai · OnUp
+     đã sửa 1"; chưa sửa câu nào "· OnUp đang xem"; sửa hết (từ 2 câu) "· OnUp đã sửa cả 2"; chỉ còn câu "Giữ nguyên" "· OnUp đã xem".
+     Không có câu nào như vậy thì không có dòng. */
+  const RP_DAYS = 14, FLAG_ICO = ICO('<path d="M5 21V4h12l-2.5 4.5L17 13H5"/>');
+  function kidRpLine(c) {
+    if (!Store.cloud) return "";
+    const since = Date.now() - RP_DAYS * DAY;
+    const list = Store.reports().filter((r) => r.userId === c.id && (r.status === "new" || (r.statusAt && new Date(r.statusAt).getTime() >= since)));
+    if (!list.length) return "";
+    const n = list.length, fixed = list.filter((r) => r.status === "fixed").length, open = list.some((r) => r.status === "new");
+    const how = fixed ? (fixed === n && n > 1 ? `OnUp đã sửa cả ${n}` : `OnUp đã sửa ${fixed}`) : open ? "OnUp đang xem" : "OnUp đã xem";
+    return `<span class="kid-rp">${FLAG_ICO}<span>${esc(c.name)} báo ${n} câu sai · ${how}</span></span>`;
   }
   const kidsHint = `<p class="small muted">Bấm vào thẻ của con để xem báo cáo tuần, chủ đề hay sai và bài đã làm.</p>`;
   /* Thẻ "Bắt đầu trong 3 bước" ở đầu mục Các con (bản đám mây, Phiên UX3): thêm hồ sơ con → đặt mã PIN (không bắt buộc) → đưa máy
@@ -2358,6 +2410,7 @@
         topicHref: u.role === "student" && b.seed ? (t) => topicHref(b.grade, fileCode(b.file), t) : undefined,
         reported: (q) => Store.reports().some((r) => r.userId === u.id && r.bankId === bankOf(q) && r.qKey === q.key),
         onReport: (q, { reason, note }) => Store.addReport({ userId: u.id, bankId: bankOf(q), qKey: q.key, qText: Quiz.text(q), reason, note }),
+        reportLocal: !Store.cloud, // lời cảm ơn khi gửi xong (UX28): bản lưu trên máy nhờ bố mẹ, thầy cô gửi câu cho OnUp
         onFinish: (res) => {
           if (u.role !== "student") return;
           // lượt ôn luyện dừng giữa chừng (Ôn chủ đề: Phiên UX23a; mọi đề: Phiên UX16, X52): Quiz.run trả mode "part" khi lượt kết thúc trước
@@ -2493,27 +2546,45 @@
     quizScreen(u, b, cach);
   }
 
-  /* ---------------- câu bị báo sai (Phiên R1) ----------------
-     Danh sách ở Quản trị → Dữ liệu (bản đám mây: Khu phụ huynh → Dữ liệu). Bản lưu trên máy: nút "Chép để gửi" chép văn bản
-     gọn (reportText) để dán vào Zalo gửi người làm đề. Bản đám mây: báo cáo đã lên máy chủ, hiện kèm trạng thái chủ app xử lí. */
+  /* ---------------- câu bị báo sai (Phiên R1; có người nhận, có hồi âm: Phiên UX28, X84) ----------------
+     Bản lưu trên máy (Quản trị → Dữ liệu, khung M6): mọi câu đã báo trên máy, nút "Chép để gửi" chép văn bản gọn (reportText) để
+     gửi cho OnUp theo cách liên hệ của js/config.js (contactOf: contactUrl https:, tel:, sms:, mailto:; link chữ contactText, văn bản
+     chép có dòng "Gửi cho OnUp: …"); không có thì "Chép rồi gửi cho người làm đề (Zalo, tin nhắn)". Bản đám mây: báo cáo đã lên máy
+     chủ, chủ app xử lí ở trang admin; câu của con ở thẻ của con (kidRpLine, M2), hồ sơ của con (#rpReports, M3), Hôm nay của con
+     (#fixedNote, M4); Cài đặt → Chuyển dữ liệu và sao lưu chỉ còn câu Phụ huynh tự báo khi xem thử (không có câu nào thì không có mục).
+     Nhãn trạng thái (rpTag): "Chờ xem" / "Đã sửa 11/12" (ngày từ statusAt; máy chủ chưa có cột thì "Đã sửa") / "Giữ nguyên". */
   const REASON = Object.fromEntries(Quiz.REASONS);
-  const RP_STATUS = { new: "Mới", fixed: "Đã sửa", rejected: "Bỏ qua" };
   const bankTitle = (id) => { const b = Store.bank(id); return b ? bankName(b) : id; }; // tên hiển thị (UX22); văn bản chép vẫn kèm mã đề
   const whoName = (id) => { const w = Store.user(id); return w ? w.name : "?"; };
+  const dmAt = (iso) => dm(isoDay(new Date(iso))); // "2/12" từ thời điểm ISO
+  const ownRp = (r) => { const w = Store.user(r.userId); return !w || w.role !== "student"; }; // câu Phụ huynh báo khi xem thử
+  const contactOf = () => {
+    const c = window.ONTAP_CONFIG || {}, url = String(c.contactUrl || "").trim();
+    return /^(https:|tel:|sms:|mailto:)/i.test(url) ? { txt: String(c.contactText || "").trim() || "Nhắn cho OnUp", url } : null;
+  };
   function reportText(list) {
-    const school = Store.settings().schoolName;
+    const school = Store.settings().schoolName, ct = contactOf();
     return [`Báo câu sai · OnUp${school ? " · " + school : ""} · ${list.length} câu`].concat(list.map((r, i) =>
       [`${i + 1}) ${bankTitle(r.bankId)} · ${REASON[r.reason] || r.reason}`, `Câu: ${r.qText}`, r.note ? `Ghi chú: ${r.note}` : "",
-        `${whoName(r.userId)} · ${ago(r.at)} · ${r.bankId} · ${r.qKey}`].filter(Boolean).join("\n"))).join("\n\n");
+        `${whoName(r.userId)} · ${ago(r.at)} · ${r.bankId} · ${r.qKey}`].filter(Boolean).join("\n")), ct ? [`Gửi cho OnUp: ${ct.txt} · ${ct.url}`] : []).join("\n\n");
   }
+  const rpTag = (r) => (r.status === "fixed" ? `<span class="tag ok">Đã sửa${r.statusAt ? " " + dmAt(r.statusAt) : ""}</span>`
+    : r.status === "rejected" ? `<span class="tag keep">Giữ nguyên</span>` : `<span class="tag">Chờ xem</span>`);
+  /* một câu đã báo: tên đề, câu (tối đa hai dòng), "<lí do> · <ai báo> <ngày>". cloud: có nhãn trạng thái, không có ghi chú (khung M3);
+     bản lưu trên máy: thêm ghi chú sau lí do như trước Phiên UX28 (văn bản chép luôn có ghi chú) */
+  const rpItem = (r, who, cloud) => `<div class="item rp-item"><span class="grow"><span class="rp-top"><b>${nb(esc(bankTitle(r.bankId)))}</b>${cloud ? rpTag(r) : ""}</span>
+    <span class="small rp-q2">${Quiz.nbNum(esc(r.qText))}</span><span class="small muted">${esc(REASON[r.reason] || r.reason)}${!cloud && r.note ? " · “" + esc(r.note) + "”" : ""} · ${esc(who)} ${dmAt(r.at)}</span></span></div>`;
   function reportsPanel(cloud) {
-    const list = Store.reports();
+    const list = cloud ? Store.reports().filter(ownRp) : Store.reports(), more = list.length > 50 ? `<p class="small muted">Chỉ hiện 50 câu mới nhất.</p>` : "";
+    if (cloud) return !list.length ? "" : `<section class="panel" id="reportsBox"><h3>Câu bạn báo sai (${list.length})</h3>
+      <p class="small">Câu bạn báo khi xem thử đề. OnUp xem từng câu; câu con báo ghi ở hồ sơ của từng con.</p>
+      <div class="list">${list.slice(0, 50).map((r) => rpItem(r, "bạn báo", true)).join("")}</div>${more}</section>`;
+    const ct = contactOf();
     return `<section class="panel" id="reportsBox"><h3>Câu bị báo sai${list.length ? ` (${list.length})` : ""}</h3>
-      ${list.length ? `<p class="small">${cloud ? "Các câu đã báo từ tài khoản này. Người làm đề xem và đánh dấu đã sửa hay bỏ qua." : "Bấm “Chép để gửi” rồi dán vào Zalo gửi người làm đề."}</p>
-        <div class="list">${list.slice(0, 50).map((r) => `<div class="item"><span class="grow"><b>${nb(esc(bankTitle(r.bankId)))}</b><span class="small rp-q">${Quiz.nbNum(esc(r.qText))}</span>
-          <span class="small muted">${esc(REASON[r.reason] || r.reason)}${r.note ? " · " + esc(r.note) : ""} · ${esc(whoName(r.userId))} · ${esc(ago(r.at))}</span></span>${cloud ? `<span class="chip${r.status === "new" ? " warn" : ""}">${esc(RP_STATUS[r.status] || r.status)}</span>` : ""}</div>`).join("")}</div>
-        ${list.length > 50 ? `<p class="small muted">Chỉ hiện 50 câu mới nhất.</p>` : ""}
-        ${cloud ? "" : `<div class="row"><button class="btn main sm" id="copyReports">Chép để gửi</button></div>`}`
+      ${list.length ? `<p class="small" id="rpHow">Các câu học sinh đã báo trên máy này. ${ct ? "Chép rồi gửi cho OnUp:" : "Chép rồi gửi cho người làm đề (Zalo, tin nhắn)."}</p>
+        ${ct ? `<a class="linkbtn rp-contact" id="rpContact" href="${esc(ct.url)}"${/^https:/i.test(ct.url) ? ` target="_blank" rel="noopener"` : ""}>${esc(ct.txt)}</a>` : ""}
+        <div class="row"><button class="btn sm" id="copyReports">Chép để gửi</button></div>
+        <div class="list">${list.slice(0, 50).map((r) => rpItem(r, whoName(r.userId) + " ·")).join("")}</div>${more}`
         : `<p class="small muted">Chưa có câu nào bị báo. Khi làm bài, dưới lời giải có link “Báo câu này sai”.</p>`}</section>`;
   }
 
@@ -2608,7 +2679,7 @@
         <section class="panel" id="banksBox"><h3>Đề tự soạn</h3>
           <p class="small">${mine.length ? `Bạn đã nhập ${mine.length} đề.` : "Bạn chưa nhập đề nào."} Dán câu hỏi từ Word, Zalo, sách bài tập; app tự nhận dạng các dạng câu. Đề có sẵn của app xem ở cùng chỗ.</p>
           <div class="row"><a class="btn sm" href="#/admin/banks">Xem đề tự soạn</a><a class="btn main sm" href="#/admin/bank/new">+ Nhập đề</a></div></section>
-        <div class="list" id="moreBox">${itemLink("#/admin/data", "Chuyển dữ liệu và sao lưu", "Chuyển dữ liệu của bản lưu trên máy lên đám mây, tải file sao lưu, xem câu đã báo sai")}
+        <div class="list" id="moreBox">${itemLink("#/admin/data", "Chuyển dữ liệu và sao lưu", "Chuyển dữ liệu của bản lưu trên máy lên đám mây, tải file sao lưu" + (Store.reports().some(ownRp) ? ", xem câu đã báo sai" : ""))}
           ${itemLink("#/account", "Tài khoản", "Tên gia đình, mật khẩu, mã mở nhanh, đăng xuất khỏi máy này")}</div>`;
     } else if (tab === "users") {
       const sect = (role, name) => { const us = Store.users(role); return `<section class="sec"><div class="row between"><h2>${name} (${us.length})</h2><a class="btn sm" href="#/admin/user/new?role=${role}">+ Thêm</a></div>${us.length ? `<div class="list">${us.map((x) => `<a class="item" href="#/admin/user/${esc(x.id)}" style="color:inherit;text-decoration:none">${avatar(x)}<span class="grow"><b>${esc(x.name)}</b><span class="small muted">${esc(gradeTxt(x))}${role === "student" ? " · Phụ huynh: " + esc((x.parentIds || []).map((p) => (Store.user(p) || {}).name).filter(Boolean).join(", ") || "chưa gắn") : role === "parent" ? " · Con: " + esc(Store.childrenOf(x.id).map((c) => c.name).join(", ") || "chưa gắn") : ""}</span></span><span aria-hidden="true">›</span></a>`).join("")}</div>` : `<div class="panel muted">Chưa có.</div>`}</section>`; };
@@ -2683,7 +2754,7 @@
       if ($("#dImport")) $("#dImport").onchange = (e) => importFile(e.target.files[0], () => go("#/"));
       if ($("#copyReports")) $("#copyReports").onclick = async () => {
         const list = Store.reports();
-        toast((await copyText(reportText(list))) ? `Đã chép ${list.length} câu. Dán vào Zalo gửi người làm đề nhé.` : "Chưa chép được. Bấm giữ vào danh sách để chép.");
+        toast((await copyText(reportText(list))) ? `Đã chép ${list.length} câu. ${contactOf() ? "Dán vào tin nhắn gửi cho OnUp nhé." : "Dán vào Zalo gửi người làm đề nhé."}` : "Chưa chép được. Bấm giữ vào danh sách để chép.");
       };
       if (cloud) wireCloudData();
       if ($("#dWipe")) $("#dWipe").onclick = () => {

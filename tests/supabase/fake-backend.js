@@ -11,7 +11,10 @@
    be.noEventsSeen = true: như máy chủ chưa chạy supabase/cap-nhat-lich.sql (families chưa có cột seed_events_seen: select không trả cột đó,
      update có cột đó lỗi PGRST204; app bỏ qua bước gộp lịch mặc định).
    be.noSubjects = true: như máy chủ chưa chạy supabase/cap-nhat-ux20.sql (profiles chưa có cột subjects, tn_subjects: select * không trả hai cột,
-     select ghi tên cột lỗi 42703, insert, update có cột đó lỗi PGRST204; app không cho chọn môn học). */
+     select ghi tên cột lỗi 42703, insert, update có cột đó lỗi PGRST204; app không cho chọn môn học).
+   be.noFixedPr = true: như máy chủ chưa chạy supabase/cap-nhat-ux28.sql (question_reports chưa có cột fixed_pr, status_at, chưa có trigger
+     ghi status_at: select * không trả hai cột, select ghi tên cột lỗi 42703, update có cột đó lỗi PGRST204; gia đình không thấy ngày
+     "Đã sửa", con không được báo, trang admin không có ô số Pull Request). */
 "use strict";
 const nodeCrypto = require("crypto");
 
@@ -31,7 +34,7 @@ const GRANT = {
   question_banks: { select: ALL, insert: ALL, update: ALL, delete: true },
   results: { select: ALL, insert: ["id", "profile_id", "source", "ref_id", "subject", "label", "mode", "r", "t", "s", "wrong_topics"], update: null, delete: true },
   paid_banks: { select: ALL, insert: ALL, update: ALL, delete: true },
-  question_reports: { select: ALL, insert: ["id", "profile_id", "bank_id", "q_key", "q_text", "reason", "note"], update: ["status"], delete: false },
+  question_reports: { select: ALL, insert: ["id", "profile_id", "bank_id", "q_key", "q_text", "reason", "note"], update: ["status", "fixed_pr"], delete: false },
   admin_notes: { select: ALL, insert: ALL, update: ALL, delete: true },
   plan_log: { select: ALL, insert: null, update: null, delete: false },
   admin_log: { select: ALL, insert: null, update: null, delete: false }
@@ -44,6 +47,7 @@ const denied = (t) => new Fail("permission denied for table " + t);
 const rlsFail = (t) => new Fail('new row violates row-level security policy for table "' + t + '"');
 // profiles.subjects, profiles.tn_subjects (Phiên UX20): như ràng buộc profiles_subjects_check, profiles_tn_subjects_check trong schema.sql
 const SUBJ_COLS = ["subjects", "tn_subjects"];
+const FIX_COLS = ["fixed_pr", "status_at"]; // question_reports, Phiên UX28
 function checkSubj(row) {
   SUBJ_COLS.forEach((c) => {
     const x = row[c];
@@ -195,6 +199,7 @@ function createBackend() {
       if (row.q_text.length > 500) throw new Fail("question_reports_q_text_check", "23514");
       if (!["wrong", "unclear", "typo", "other"].includes(row.reason)) throw new Fail("question_reports_reason_check", "23514");
       row.status = "new"; row.created_at = iso();
+      if (!be.noFixedPr) FIX_COLS.forEach((c) => { if (row[c] === undefined) row[c] = null; });
       const dayStart = new Date(todayVN() + "T00:00:00+07:00");
       if (T.question_reports.filter((x) => x.family_id === row.family_id && new Date(x.created_at) >= dayStart).length >= 30) throw new Fail("Mỗi gia đình báo được tối đa 30 câu một ngày. Mai báo tiếp nhé.", "P0001");
     }
@@ -238,14 +243,16 @@ function createBackend() {
     if (!cols || cols === "*") out = clone(row);
     else { out = {}; cols.split(",").map((c) => c.trim()).forEach((c) => (out[c] = row[c] === undefined ? null : clone(row[c]))); }
     if (table === "families" && be.noEventsSeen) delete out.seed_events_seen; // máy chủ chưa có cột
-    if (table === "profiles" && be.noSubjects) SUBJ_COLS.forEach((c) => delete out[c]);
+    gone(table).forEach((c) => delete out[c]);
     return out;
   };
+  // cột của file cập nhật chưa chạy: select * không trả, select ghi tên cột lỗi 42703, ghi cột đó lỗi PGRST204
+  const gone = (table) => (table === "profiles" && be.noSubjects ? SUBJ_COLS : table === "question_reports" && be.noFixedPr ? FIX_COLS : []);
   const pkOf = (table, row, keys) => (keys || PK[table]).map((k) => row[k]).join("|");
   function checkCols(table, op, row, service) {
     if (table === "families" && be.noEventsSeen && "seed_events_seen" in row) throw new Fail("Could not find the 'seed_events_seen' column of 'families' in the schema cache", "PGRST204");
-    const noSubj = table === "profiles" && be.noSubjects && SUBJ_COLS.find((c) => c in row);
-    if (noSubj) throw new Fail(`Could not find the '${noSubj}' column of 'profiles' in the schema cache`, "PGRST204");
+    const miss = gone(table).find((c) => c in row);
+    if (miss) throw new Fail(`Could not find the '${miss}' column of '${table}' in the schema cache`, "PGRST204");
     if (service) return;
     const g = GRANT[table];
     if (!g || g[op] == null) throw denied(table);
@@ -260,8 +267,8 @@ function createBackend() {
     if (q.op !== "select" && be.failWrites > 0) { be.failWrites--; throw new Fail(be.failMsg || "TypeError: Failed to fetch", be.failCode || ""); }
     if (q.op !== "select" && table === "results" && be.failResults) throw new Fail("TypeError: Failed to fetch", "");
     if (q.op === "select") {
-      const noSubj = table === "profiles" && be.noSubjects && q.cols && q.cols !== "*" && SUBJ_COLS.find((c) => q.cols.split(",").map((x) => x.trim()).includes(c));
-      if (noSubj) throw new Fail(`column profiles.${noSubj} does not exist`, "42703");
+      const miss = q.cols && q.cols !== "*" && gone(table).find((c) => q.cols.split(",").map((x) => x.trim()).includes(c));
+      if (miss) throw new Fail(`column ${table}.${miss} does not exist`, "42703");
       let rows = T[table].filter((r) => visible(r) && match(r, q.filters));
       q.orders.slice().reverse().forEach(([c, asc]) => rows.sort((a, b) => (a[c] === b[c] ? 0 : (a[c] < b[c] ? -1 : 1) * (asc ? 1 : -1))));
       const [a, b] = q.range || [0, 999];
@@ -307,7 +314,17 @@ function createBackend() {
       if (table === "families") afterUpdate(table, {}, q.patch); // ràng buộc trên patch (trần số mã đã xét) trước khi ghi
       if (table === "question_reports" && "status" in q.patch && !["new", "fixed", "rejected"].includes(q.patch.status)) throw new Fail("question_reports_status_check", "23514");
       const rows = T[table].filter((r) => visible(r) && match(r, q.filters) && (service || canWrite(table, r, uid, "update")));
-      rows.forEach((r) => { Object.assign(r, clone(q.patch)); afterUpdate(table, r, q.patch); });
+      const qrTrig = table === "question_reports" && !be.noFixedPr; // question_reports_before_update, question_reports_fixed_pr_check (UX28)
+      if (qrTrig && rows.some((r) => {
+        const pr = "fixed_pr" in q.patch ? q.patch.fixed_pr : r.fixed_pr;
+        return ("status" in q.patch ? q.patch.status : r.status) === "fixed" && pr != null && !(Number.isInteger(pr) && pr > 0);
+      })) throw new Fail('new row for relation "question_reports" violates check constraint "question_reports_fixed_pr_check"', "23514");
+      rows.forEach((r) => {
+        const was = { status: r.status, at: r.status_at == null ? null : r.status_at };
+        Object.assign(r, clone(q.patch));
+        if (qrTrig) { r.status_at = r.status !== was.status ? iso() : was.at; if (r.status !== "fixed") r.fixed_pr = null; }
+        afterUpdate(table, r, q.patch);
+      });
       if (!q.returning) return null;
       const out = rows.map((r) => pick(r, q.returning, table));
       return q.single ? out[0] || null : out;

@@ -17,7 +17,7 @@
 --  * plans: ai đã đăng nhập cũng đọc; chỉ owner sửa. paid_banks: đọc được khi đề đã đăng VÀ (là đề thử, hoặc gói
 --    đang hiệu lực cho đọc mọi đề); chỉ owner ghi.
 --  * question_reports (câu bị báo sai, Phiên R1): gia đình chỉ thêm và đọc báo cáo của mình (tối đa 30 mỗi ngày);
---    owner đọc tất cả và chỉ đổi được status.
+--    owner đọc tất cả và chỉ đổi được status, fixed_pr (Phiên UX28; status_at do trigger ghi).
 --  * app_owners, admin_notes, admin_log, plan_log: chỉ owner.
 --
 -- Gói: hôm nay mọi tài khoản là 'free', và gói 'free' cho dùng mọi nội dung, tối đa 5 hồ sơ con (chặn lạm dụng).
@@ -163,7 +163,9 @@ create index on paid_banks (grade, exam);
 -- Câu bị báo sai (Phiên R1): học sinh hoặc phụ huynh bấm "Báo câu này sai" khi làm bài (js/quiz.js). Chủ app xem ở trang admin
 -- (tab "Câu bị báo") và đổi status. bank_id: mã đề chứa câu (đề ngẫu nhiên ghi mã đề gốc), q_key: mã câu (Quiz.key),
 -- q_text: bản chụp nội dung câu để sau khi sửa đề vẫn biết câu nào. profile_id: hồ sơ con đã báo, trống khi phụ huynh báo;
--- xóa hồ sơ thì giữ báo cáo. family_id, status, created_at do trigger đặt. Giống hệt supabase/cap-nhat-r1.sql.
+-- xóa hồ sơ thì giữ báo cáo. family_id, status, created_at do trigger đặt. Giống hệt supabase/cap-nhat-r1.sql, cộng hai cột của
+-- supabase/cap-nhat-ux28.sql (Phiên UX28): fixed_pr, số Pull Request đã sửa câu (chủ app ghi khi bấm "Đã sửa…", không bắt buộc;
+-- chỉ giữ khi status = 'fixed'); status_at, lúc status đổi lần gần nhất (trigger ghi, không ai ghi tay; trống: chưa đổi lần nào).
 create table question_reports (
   id uuid primary key default gen_random_uuid(),
   family_id uuid not null references families(id) on delete cascade,
@@ -174,7 +176,9 @@ create table question_reports (
   reason text not null check (reason in ('wrong','unclear','typo','other')),  -- Quiz.REASONS: đáp án sai, khó hiểu, chính tả, khác
   note text not null default '' check (char_length(note) <= 200),
   status text not null default 'new' check (status in ('new','fixed','rejected')),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  fixed_pr integer constraint question_reports_fixed_pr_check check (fixed_pr is null or fixed_pr > 0),
+  status_at timestamptz
 );
 create index question_reports_family_idx on question_reports (family_id, created_at desc);
 create index question_reports_created_idx on question_reports (created_at desc);
@@ -394,6 +398,16 @@ begin
   return new;
 end $$;
 create trigger question_reports_before_insert before insert on question_reports for each row execute function question_reports_before_insert();
+-- Đổi trạng thái (Phiên UX28): status_at là lúc status đổi lần gần nhất, chỉ trigger ghi (kể cả khóa bí mật cũng không ghi tay được);
+-- fixed_pr chỉ giữ khi status = 'fixed' (mở lại, "Giữ nguyên" thì bỏ). Gia đình thấy "Đã sửa <ngày>", con được báo khi mở app.
+create function question_reports_before_update() returns trigger
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  new.status_at := case when new.status is distinct from old.status then now() else old.status_at end;
+  if new.status <> 'fixed' then new.fixed_pr := null; end if;
+  return new;
+end $$;
+create trigger question_reports_before_update before update on question_reports for each row execute function question_reports_before_update();
 
 -- ============================== RLS ==============================
 
@@ -423,7 +437,7 @@ grant select, delete, insert (id, family_id, name, avatar, grade, class_name, pi
 grant select, insert, update, delete on exam_events, question_banks to authenticated;
 grant select, delete, insert (id, profile_id, source, ref_id, subject, label, mode, r, t, s, wrong_topics) on results to authenticated;
 grant select, insert, update, delete on paid_banks, admin_notes to authenticated;
-grant select, insert (id, profile_id, bank_id, q_key, q_text, reason, note), update (status) on question_reports to authenticated;
+grant select, insert (id, profile_id, bank_id, q_key, q_text, reason, note), update (status, fixed_pr) on question_reports to authenticated;
 grant select on plan_log, admin_log to authenticated;
 
 create policy plans_select on plans for select to authenticated using (true);
@@ -455,7 +469,8 @@ create policy pb_insert on paid_banks for insert to authenticated with check (is
 create policy pb_update on paid_banks for update to authenticated using (is_owner()) with check (is_owner());
 create policy pb_delete on paid_banks for delete to authenticated using (is_owner());
 
--- Báo câu sai: gia đình đọc và thêm của mình (trigger điền family_id); owner đọc tất cả, chỉ đổi status (quyền theo cột). Không ai xóa.
+-- Báo câu sai: gia đình đọc và thêm của mình (trigger điền family_id); owner đọc tất cả, chỉ đổi status, fixed_pr (quyền theo cột).
+-- Không ai xóa.
 create policy qr_select on question_reports for select to authenticated using (family_id = (select my_family_id()) or (select is_owner()));
 create policy qr_insert on question_reports for insert to authenticated with check (family_id = (select my_family_id()));
 create policy qr_update on question_reports for update to authenticated using (is_owner()) with check (is_owner());

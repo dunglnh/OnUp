@@ -320,6 +320,28 @@ const PB = client();
   ok((await O.from("question_reports").update({ status: "xong" }).in("id", k1)).error && (await O.from("question_reports").update({ note: "x" }).in("id", k1)).error
     && (await O.from("question_reports").insert({ bank_id: "x", q_key: "k", reason: "wrong" })).error && (await O.from("question_reports").delete().in("id", k1)).error,
     "chủ app: trạng thái lạ, sửa ghi chú, tự báo, xóa: bị chặn");
+  // Phiên UX28: số Pull Request (fixed_pr), lúc đổi trạng thái (status_at), như rls-test.sql
+  const at1 = await rows(O.from("question_reports").select("status_at, fixed_pr").in("id", k1));
+  ok(at1.length === 2 && at1.every((r) => r.status_at && r.fixed_pr === null) && (await rows(O.from("question_reports").select("status_at").eq("q_key", "k2")))[0].status_at === null,
+    "máy chủ giả: đổi trạng thái thì ghi status_at, câu chưa đổi thì trống (UX28)");
+  ok((await O.from("question_reports").update({ fixed_pr: 431 }).in("id", k1).select("id")).data.length === 2
+    && (await rows(O.from("question_reports").select("status_at, fixed_pr").in("id", k1))).every((r, i) => r.fixed_pr === 431 && r.status_at === at1[i].status_at),
+    "chủ app ghi số Pull Request; trạng thái không đổi thì status_at giữ nguyên (UX28)");
+  ok((await O.from("question_reports").update({ fixed_pr: 0 }).in("id", k1)).error && (await O.from("question_reports").update({ status_at: "2020-01-01" }).in("id", k1)).error
+    && (await PB.from("question_reports").update({ fixed_pr: 5 }).eq("q_key", "k1").select("id")).data.length === 0
+    && (await PB.from("question_reports").update({ status_at: "2020-01-01" }).eq("q_key", "k1")).error,
+    "số Pull Request phải lớn hơn 0; không ai ghi tay status_at; phụ huynh không ghi được số Pull Request (UX28)");
+  const k2 = all.filter((r) => r.q_key === "k2").map((r) => r.id);
+  ok(!(await O.from("question_reports").update({ status: "rejected", fixed_pr: 9 }).in("id", k2)).error
+    && (await rows(PB.from("question_reports").select("status, fixed_pr, status_at").eq("q_key", "k2"))).every((r) => r.status === "rejected" && r.fixed_pr === null && r.status_at)
+    && (await rows(PB.from("question_reports").select("fixed_pr, status_at").eq("q_key", "k1"))).every((r) => r.fixed_pr === 431 && r.status_at),
+    "“Giữ nguyên” bỏ số Pull Request; phụ huynh đọc được số Pull Request, lúc đổi (UX28)");
+  be.noFixedPr = true;
+  const nf = await rows(PB.from("question_reports").select("*").eq("q_key", "k1"));
+  ok(nf.length === 2 && nf.every((r) => !("fixed_pr" in r) && !("status_at" in r)) && (await O.from("question_reports").select("id, fixed_pr")).error.code === "42703"
+    && (await O.from("question_reports").update({ status: "fixed", fixed_pr: 3 }).in("id", k2)).error.code === "PGRST204" && !(await O.from("question_reports").update({ status: "new" }).in("id", k2)).error,
+    "be.noFixedPr: như máy chủ chưa chạy cap-nhat-ux28.sql (select * không có hai cột, ghi tên cột thì lỗi; vẫn đổi được trạng thái)");
+  be.noFixedPr = false;
   for (let i = 0; i < 27; i++) await ins({ bank_id: "toan4-ck1-de2", q_key: "n" + i, reason: "other" });
   ok((await rows(PB.from("question_reports").select("id"))).length === 30 && (await ins({ bank_id: "x", q_key: "n31", reason: "wrong" })).error.message.includes("tối đa 30 câu"), "tối đa 30 báo cáo mỗi ngày mỗi gia đình");
   await PB.from("profiles").delete().eq("id", ti.id);
