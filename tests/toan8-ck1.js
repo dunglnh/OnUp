@@ -11,7 +11,9 @@
 // (góc vẽ bằng số đo ghi, độ dài ghi tỉ lệ với độ dài vẽ, hình là tứ giác, hình thang cân, hình bình hành, hình chữ nhật, hình thoi đúng
 // như đề; đường song song, trung điểm, tia phân giác vẽ đúng) rồi mới tính: góc của tứ giác, tỉ số Thalès, đường trung bình, tính chất
 // đường phân giác; biểu đồ cột, cột kép, đoạn thẳng, hình quạt tròn đọc lại từ hình (số ở đỉnh cột, điểm khớp trục; góc ở tâm khớp số
-// phần trăm). Rồi kiểm tra như script Toán 7 cuối kì I: ma trận (mỗi ô rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng;
+// phần trăm); câu “Tìm x, biết … = 0” bằng phân tích thành nhân tử (Phiên RS8): tìm mọi giá trị của x bằng code (nghiemX), lời giải có tích
+// bằng đa thức đề cho. Rồi kiểm tra như script Toán 7 cuối kì I: ma trận (mỗi ô rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng;
+// ô Hiểu, Vận dụng của Bài 9 thêm 3 câu riêng “Tìm x”;
 // rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng; đã làm hết một đề cố định thì không gặp lại câu của đề đó), câu tự luận chỉ ở hai ô Vận
 // dụng (phân tích đa thức thành nhân tử, chứng minh tứ giác là hình bình hành), đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn
 // dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không lặp chữ của nhãn chủ đề, đúng/sai 4 ý không lặp kiểu Đ/S,
@@ -453,6 +455,33 @@ const lechHBH = (A, B, C, D) => dist(subv(B, A), subv(C, D));
 // chuỗi là một tích: bỏ hết các cặp ngoặc thì không còn dấu “+”, “−” giữa các hạng tử, và có ít nhất một ngoặc
 const laTich = (s) => { let t = String(s), u_; do { u_ = t; t = t.replace(/\([^()]*\)/g, "■"); } while (t !== u_); return /■/.test(t) && !/ [+−] /.test(t); };
 const phanTich = (q) => { const s = xs(q, /Phân tích đa thức (.+) thành nhân tử/)[0], o = lcDT(q, P(s)); assert.ok(laTich(o), "đáp án là một tích: " + o); return o; };
+// “Tìm x, biết A = B.” bằng phân tích thành nhân tử (Phiên RS8, PO chốt 26/11/2026; như bài tập 2.24 của Bài 9): A − B là đa thức một biến x
+// bậc 1–3. nghiemX tìm mọi giá trị hữu tỉ n/d (|n| ≤ 120, d ≤ 12) làm đa thức bằng 0, chia dần cho x − r (chia Horner); phần còn lại phải là
+// hằng số hay bậc 2 có biệt thức âm (không còn giá trị nào khác, kể cả số vô tỉ). Lời giải có tích `tich` bằng A − B; lựa chọn đúng là lựa
+// chọn duy nhất ghi đúng các giá trị đó (“x = 0, x = 4 hoặc x = −4”), các lựa chọn khác ghi tập khác.
+const nghiemX = (p) => {
+  assert.ok([...p.keys()].every((k) => /^(x\d)?$/.test(k)), "đa thức chỉ có biến x");
+  let he = [3, 2, 1, 0].map((k) => heSo(p, k ? "x" + k : ""));
+  while (he.length && he[0].n === 0) he.shift();
+  assert.ok(he.length >= 2 && he.length <= 4, "đa thức bậc 1–3");
+  const giaTriHe = (h, r) => h.reduce((s_, c) => add(mul(s_, r), c), F(0));
+  const chia = (h, r) => { const kq = [h[0]]; for (let i = 1; i < h.length - 1; i++) kq.push(add(h[i], mul(kq[i - 1], r))); return kq; };
+  const ra = [];
+  for (let d = 1; d <= 12; d++) for (let n = -120; n <= 120; n++) {
+    if (gcd(n, d) !== 1) continue;
+    const r = F(n, d);
+    while (he.length > 1 && giaTriHe(he, r).n === 0) { he = chia(he, r); if (!ra.some((v) => eq(v, r))) ra.push(r); }
+  }
+  assert.ok(he.length === 1 || (he.length === 3 && cmp(sub(mul(he[1], he[1]), mul(F(4), mul(he[0], he[2]))), F(0)) < 0), "còn giá trị của x không phải số hữu tỉ");
+  return ra;
+};
+const giaTriX = (o) => o.split(/, | hoặc /).map((g) => { const m = /^x = (\S+)$/.exec(g); assert.ok(m, "lựa chọn ghi “x = …”: " + o); return fr(m[1]); });
+const timX = (tich) => (q) => {
+  const [a, b] = xs(q, /^Tìm x, biết (.+) = (.+)\.$/), p = pSub(P(a), P(b));
+  assert.ok(laTich(tich) && pEq(P(tich), p), "tích " + tich + " bằng vế trái trừ vế phải"); assert.ok(q.x.includes(tich), "lời giải có tích " + tich);
+  const ra = nghiemX(p);
+  return motLuaChon(q, (o) => { const v = giaTriX(o); return v.length === ra.length && ra.every((r) => v.some((x) => eq(x, r))); });
+};
 // tự luận phân tích thành nhân tử: vế cuối của ý thang chấm cuối của mỗi câu a), b) là một tích bằng đa thức đề cho
 const kiemPhanTich = (q) => {
   const de = Object.fromEntries([...q.q.matchAll(/([ab])\) ([^;]+?)(?:;|\.$)/g)].map((m) => [m[1], m[2]]));
@@ -619,6 +648,12 @@ const CHECKS = [
   { has: "a) x² + 3x − xy − 3y; b) 9x² + 6x + 1 − 16y².", essay: (q) => { essayCheck(q, ["(x + 3)(x − y)", "(3x + 1 − 4y)(3x + 1 + 4y)"], ["(x + 3)(x − y)"]); kiemPhanTich(q); } },
   { has: "Tính giá trị của biểu thức x² + 10x + 25 − y² tại x = 47, y = 28.", right: (q) => { const [s, x, y] = xs(q, /biểu thức (.+) tại x = (\S+), y = (\S+)\.$/);
     assert.ok(pEq(P(s), P("(x + 5 − y)(x + 5 + y)"))); return giaTri(P(s), { x: fr(x), y: fr(y) }); } },
+  { has: "Tìm x, biết x² = 9x.", right: timX("x(x − 9)") },
+  { has: "Tìm x, biết 5x² + 15x = 0.", right: timX("5x(x + 3)") },
+  { has: "Tìm x, biết x(x − 5) + 2(x − 5) = 0.", right: timX("(x − 5)(x + 2)") },
+  { has: "Tìm x, biết x³ + 2x² − 9x − 18 = 0.", right: timX("(x + 2)(x − 3)(x + 3)") },
+  { has: "Tìm x, biết x³ − 4x² + 4x − 16 = 0.", right: timX("(x − 4)(x² + 4)") },
+  { has: "Tìm x, biết (2x + 1)² − 25 = 0.", right: timX("(2x − 4)(2x + 6)") },
   /* Tứ giác */
   { has: "Tính số đo góc D của tứ giác ABCD trong hình vẽ.", right: (q) => { const svg = doc(q), H = docHinh(svg, "tứ giác"), t = tuGiac(H, "ABCD", "tứ giác"), g = gocTuGiac(svg, H, "tứ giác");
     assert.deepEqual([Object.keys(g).filter((k) => /^[A-Z]$/.test(k)).sort(), g["?"]], [["A", "B", "C"], "D"], "số đo ở A, B, C; dấu ? ở D");
@@ -841,13 +876,17 @@ const TEN_BAI = ["Đơn thức", "Đa thức", "Phép cộng và phép trừ đa
 assert.deepEqual(CHU_DE, TEN_BAI, "chủ đề theo tên Bài 1–20, đúng thứ tự");
 const SACH_README = path.join(__dirname, "../../OnUp-Book/lop-8/toan-8-tap-1/README.md");
 if (fs.existsSync(SACH_README)) { const md = fs.readFileSync(SACH_README, "utf8"); TEN_BAI.forEach((t, i) => assert.ok(md.includes("Bài " + (i + 1) + ". " + t + " |"), "tên Bài " + (i + 1) + " như mục lục trong README của sách: " + t)); }
-// mỗi ô rút 1 câu và có đúng 4 câu: một câu ở mỗi đề cố định, hai câu riêng; ô không rút thì không có câu
+// mỗi ô rút 1 câu và có đúng 4 câu: một câu ở mỗi đề cố định, hai câu riêng; ô Hiểu, ô Vận dụng của Bài 9 có thêm 3 câu riêng “Tìm x”
+// (Phiên RS8: 6 câu trắc nghiệm, lựa chọn là các giá trị của x); ô không rút thì không có câu
+const TIM_X = { [CHU_DE[8] + " · 2"]: 3, [CHU_DE[8] + " · 3"]: 3 };
 Object.entries(M).forEach(([t, v]) => v.forEach((k, i) => {
   const have = kho.filter((q) => q.topic === t && q.lv === i + 1);
   assert.ok(k <= 1, `ô (${t}, mức ${i + 1}) rút ${k} câu: mỗi ô rút nhiều nhất 1 câu`);
   if (!k) { assert.equal(have.length, 0, `ô (${t}, mức ${i + 1}) không rút mà kho có ${have.length} câu`); return; }
-  assert.deepEqual(DE.concat(POOL).map((s_) => have.filter((q) => q.src === s_).length), [1, 1, 2], `ô (${t}, mức ${i + 1})`);
+  assert.deepEqual(DE.concat(POOL).map((s_) => have.filter((q) => q.src === s_).length), [1, 1, 2 + (TIM_X[t + " · " + (i + 1)] || 0)], `ô (${t}, mức ${i + 1})`);
 }));
+{ const tx = mine.filter((q) => /^Tìm x, biết /.test(q.q));
+  assert.ok(tx.length === 6 && tx.every((q) => q.topic === CHU_DE[8] && q.type === "mc" && q.lv >= 2), "6 câu “Tìm x” trắc nghiệm ở ô Hiểu, Vận dụng của Bài 9"); }
 // câu tự luận chỉ ở hai ô Vận dụng: phân tích đa thức thành nhân tử (Bài 9), chứng minh tứ giác là hình bình hành (Bài 12); mỗi đề cố định 2 câu
 const tuLuan = kho.filter((q) => q.type === "essay");
 assert.deepEqual([...new Set(tuLuan.map((q) => q.topic + " · " + q.lv))].sort(), [CHU_DE[8] + " · 3", CHU_DE[11] + " · 3"].sort(), "câu tự luận chỉ ở ô Vận dụng của Bài 9, 12");

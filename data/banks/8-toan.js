@@ -315,7 +315,27 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Tuần 3: B bán 36, A bán 40, B ít hơn: sai. Tuần 4 cửa hàng A bán 47, tuần 1 bán 30, tuần 4 bán nhiều hơn tuần 1 chứ không ít hơn: sai. Cả bốn tuần: A bán 30 + 35 + 40 + 47 = 152, B bán 42 + 38 + 36 + 44 = 160, B nhiều hơn: đúng. Cửa hàng A: 30, 35, 40, 47, tăng dần: đúng.", lv: 3 },
       { topic: "Phân tích số liệu thống kê dựa vào biểu đồ", type: "mc", q: "Năm học trước, trường X có 800 học sinh, trong đó 40% đi học bằng xe đạp. Năm học này trường có 900 học sinh, trong đó 36% đi học bằng xe đạp (đọc từ hai biểu đồ hình quạt tròn của trường). Bạn Lan nói: “Năm nay số học sinh đi xe đạp ít hơn năm trước.” Nhận xét nào dưới đây đúng?",
         o: ["Lan nói sai: số bạn đi xe đạp tăng thêm 4 bạn", "Lan nói đúng: số bạn đi xe đạp đã giảm đi 4 bạn", "Lan nói đúng vì tỉ lệ đã giảm từ 40% xuống còn 36%", "Lan nói sai: số bạn đi xe đạp tăng thêm 100 bạn"],
-        x: "Năm trước: 800 · 40% = 320 bạn đi xe đạp. Năm nay: 900 · 36% = 324 bạn. Tỉ lệ giảm nhưng tổng số học sinh tăng, nên số bạn đi xe đạp vẫn tăng thêm 4 bạn. Muốn so sánh số lượng phải kết hợp tỉ lệ với tổng số của mỗi năm.", lv: 3 }
+        x: "Năm trước: 800 · 40% = 320 bạn đi xe đạp. Năm nay: 900 · 36% = 324 bạn. Tỉ lệ giảm nhưng tổng số học sinh tăng, nên số bạn đi xe đạp vẫn tăng thêm 4 bạn. Muốn so sánh số lượng phải kết hợp tỉ lệ với tổng số của mỗi năm.", lv: 3 },
+      /* Phiên RS8 (PO chốt 26/11/2026): “Tìm x” bằng phân tích đa thức thành nhân tử (dạng A · B = 0, như bài tập 2.24 của Bài 9), ở ô Hiểu,
+         Vận dụng của Bài 9; lựa chọn là các giá trị của x. Không dùng phương trình bậc nhất của Chương VII. */
+      { topic: "Phân tích đa thức thành nhân tử", type: "mc", q: "Tìm x, biết x² = 9x.",
+        o: ["x = 0 hoặc x = 9", "x = 9", "x = 3 hoặc x = −3", "x = 0 hoặc x = −9"],
+        x: "Chuyển 9x sang vế trái rồi đặt nhân tử chung x: x² − 9x = x(x − 9). Tích x(x − 9) bằng 0 khi x = 0 hoặc x − 9 = 0, tức là x = 0 hoặc x = 9. Nếu chia cả hai vế cho x thì mất giá trị x = 0.", lv: 2 },
+      { topic: "Phân tích đa thức thành nhân tử", type: "mc", q: "Tìm x, biết 5x² + 15x = 0.",
+        o: ["x = 0 hoặc x = −3", "x = −3", "x = 0 hoặc x = 3", "x = −5 hoặc x = −3"],
+        x: "Đặt nhân tử chung 5x: 5x² + 15x = 5x(x + 3). Tích bằng 0 khi 5x = 0 hoặc x + 3 = 0, tức là x = 0 hoặc x = −3.", lv: 2 },
+      { topic: "Phân tích đa thức thành nhân tử", type: "mc", q: "Tìm x, biết x(x − 5) + 2(x − 5) = 0.",
+        o: ["x = 5 hoặc x = −2", "x = −5 hoặc x = 2", "x = 5 hoặc x = 2", "x = 5"],
+        x: "Đặt nhân tử chung x − 5: x(x − 5) + 2(x − 5) = (x − 5)(x + 2). Tích bằng 0 khi x − 5 = 0 hoặc x + 2 = 0, tức là x = 5 hoặc x = −2.", lv: 2 },
+      { topic: "Phân tích đa thức thành nhân tử", type: "mc", q: "Tìm x, biết x³ + 2x² − 9x − 18 = 0.",
+        o: ["x = −2, x = 3 hoặc x = −3", "x = −2 hoặc x = 3", "x = 2, x = 3 hoặc x = −3", "x = −2, x = 9 hoặc x = −9"],
+        x: "Nhóm hạng tử rồi dùng hiệu hai bình phương: x³ + 2x² − 9x − 18 = x²(x + 2) − 9(x + 2) = (x + 2)(x² − 9) = (x + 2)(x − 3)(x + 3). Tích bằng 0 khi x + 2 = 0, x − 3 = 0 hoặc x + 3 = 0, tức là x = −2, x = 3 hoặc x = −3.", lv: 3 },
+      { topic: "Phân tích đa thức thành nhân tử", type: "mc", q: "Tìm x, biết x³ − 4x² + 4x − 16 = 0.",
+        o: ["x = 4", "x = 4 hoặc x = −2", "x = 4 hoặc x = 2", "x = 4, x = 2 hoặc x = −2"],
+        x: "Nhóm hạng tử: x³ − 4x² + 4x − 16 = x²(x − 4) + 4(x − 4) = (x − 4)(x² + 4). Vì x² ≥ 0 nên x² + 4 ≥ 4, luôn khác 0. Tích bằng 0 chỉ khi x − 4 = 0, tức là x = 4.", lv: 3 },
+      { topic: "Phân tích đa thức thành nhân tử", type: "mc", q: "Tìm x, biết (2x + 1)² − 25 = 0.",
+        o: ["x = 2 hoặc x = −3", "x = −2 hoặc x = 3", "x = 2", "x = 2 hoặc x = 3"],
+        x: "Dùng hiệu hai bình phương: (2x + 1)² − 25 = (2x + 1)² − 5² = (2x + 1 − 5)(2x + 1 + 5) = (2x − 4)(2x + 6). Tích bằng 0 khi 2x − 4 = 0 hoặc 2x + 6 = 0, tức là x = 2 hoặc x = −3.", lv: 3 }
     ]
   },
   /* Toán 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 8 tập hai, Bài 21–26 và Bài 33–37; Phiên N8-gk2-toan). Phạm vi theo đa số đề giữa kì II
