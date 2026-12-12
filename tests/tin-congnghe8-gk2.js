@@ -482,8 +482,8 @@ const CHECKS = [
         assert.equal(lap.t, "lặp lại " + m[1]); return daGiac(chay([P[0], Object.assign({}, lap, { t: "lặp lại " + m[2] })]).duong).kin; }
       return assert.fail("ý lạ: " + s); };
     return q.o.map(y); } },
-  { id: T.de2, has: "Lần lặp ← 1; kiểm tra «Lần lặp ≤ 6?»", right: (q) => {
-    const [dau, max, buoc, tang] = soCua(/Lần lặp ← (\d+); kiểm tra «Lần lặp ≤ (\d+)\?»: nếu đúng thì nhân vật di chuyển (\d+) bước, tăng Lần lặp thêm (\d+)/, q.q);
+  { id: T.de2, has: "Đếm ← 1; kiểm tra «Đếm ≤ 6?»", right: (q) => {
+    const [dau, max, buoc, tang] = soCua(/Đếm ← (\d+); kiểm tra «Đếm ≤ (\d+)\?»: nếu đúng thì nhân vật di chuyển (\d+) bước, tăng Đếm thêm (\d+)/, q.q);
     let lan = dau, di = 0; while (lan <= max) { di += buoc; lan += tang; } return di; } },
   { id: T.de2, has: "kết quả của phép toán trong Scratch", right: (q) => q.o.map(yTraLai) },
   { id: T.de2, has: "chữ số hàng đơn vị của n", right: (q) => lc(q, (o) => [7, 30, 347, 1234, 5061].every((n) => tinh(o, { n }) === n % 10)) },
