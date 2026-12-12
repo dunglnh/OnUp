@@ -288,11 +288,13 @@ const CHECKS = [
     const dv = V[1].v - V[0].v, dk = K[1].v - K[0].v, CHI_TUYEN = 23 + 27 / 60;
     const LUAT = [
       [/^Theo chiều bắc – nam, phần đất liền trải qua gần (\d+) vĩ độ\.$/, (m) => dv < +m[1] && dv > +m[1] - 0.5],
+      [/^Vĩ tuyến (\d+)°B đi qua phần đất liền nước ta\.$/, (m) => +m[1] > V[0].v && +m[1] < V[1].v],
       [/^Theo chiều tây – đông, phần đất liền trải qua hơn (\d+) kinh độ\.$/, (m) => dk > +m[1]],
       [/^Phần đất liền nằm ở nửa cầu Tây\.$/, () => K.every((d) => d.h === "T")],
       [/^Toàn bộ phần đất liền nằm giữa Xích đạo và chí tuyến Bắc \(23°27'B\)\.$/, () => V.every((d) => d.v > 0 && d.v < CHI_TUYEN)]
     ];
-    assert.ok(q.x.includes(`= ${doPhut(Math.round(dv * 60))}`) && q.x.includes(`= ${doPhut(Math.round(dk * 60))}`), "lời giải ghi số vĩ độ, kinh độ tính được");
+    // RS8: ý về số vĩ độ (14°49') đã đổi thành ý về vĩ tuyến 20°B, vì đáp án của câu tính chiều dài bắc – nam ở đề 1 cũng là số đó
+    assert.ok(q.x.includes(`= ${doPhut(Math.round(dk * 60))}`) && !q.x.includes(`= ${doPhut(Math.round(dv * 60))}`), "lời giải ghi số kinh độ tính được, không ghi số vĩ độ (đáp án câu đề 1)");
     return q.o.map((o) => { const l = LUAT.map(([re, f]) => [re.exec(o), f]).filter(([m]) => m); assert.equal(l.length, 1, "ý nào cũng có luật: " + o); return l[0][1](l[0][0]); }); } },
   { id: L.de2, has: "thể hiện khí hậu của địa điểm B", right: (q) => {
     const { mua, nhiet } = docBieuDo(q.svg), nong = viTriLon(nhiet), mn = viTriLon(mua);

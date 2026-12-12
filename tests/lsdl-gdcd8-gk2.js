@@ -300,6 +300,7 @@ const CHECKS = [
     const LUAT_COT = [
       [/^Giảm đến năm (\d{4}), rồi tăng trở lại khi được bảo vệ tốt hơn$/, (m) => +m[1] === +mo && giam(v.slice(0, i + 1)) && tang(v.slice(i))],
       [/^Tăng đều đặn qua từng năm trong suốt giai đoạn (\d{4}) – (\d{4})$/, (m) => +m[1] === y[0] && +m[2] === y[y.length - 1] && tang(v)],
+      [/^Tăng đều đến năm (\d{4}), rồi giảm dần dù được bảo vệ tốt hơn$/, (m) => +m[1] === +mo && tang(v.slice(0, i + 1)) && giam(v.slice(i))],
       [/^Giảm dần qua từng năm trong suốt giai đoạn (\d{4}) – (\d{4})$/, (m) => +m[1] === y[0] && +m[2] === y[y.length - 1] && giam(v)],
       [/^Năm (\d{4}), số voọc vẫn còn ít hơn so với năm (\d{4})$/, (m) => c[m[1]] < c[m[2]]]
     ];
