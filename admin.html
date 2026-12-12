@@ -175,6 +175,7 @@
     confirm: "Gõ đúng tên đăng nhập để xác nhận.",
     bad_request: "Yêu cầu chưa đúng. Tải lại trang rồi thử lại.",
     notable: "Máy chủ chưa có bảng câu bị báo. Chạy supabase/cap-nhat-r1.sql một lần (mục “Cập nhật máy chủ” của docs/HUONG-DAN-SUPABASE.md).",
+    nocol: "Máy chủ chưa có cột số Pull Request. Chạy supabase/cap-nhat-ux28.sql một lần (mục “Cập nhật máy chủ” của docs/HUONG-DAN-SUPABASE.md).",
     network: "Mất kết nối mạng. Kiểm tra mạng rồi thử lại.",
     server: "Máy chủ đang lỗi. Thử lại sau ít phút; vẫn lỗi thì xem Edge Functions → admin → Logs trong Supabase."
   };
@@ -200,6 +201,7 @@
     if (r && r.error) {
       const m = String(r.error.message || ""), c = String(r.error.code || "");
       throw fail(/^PGRST30\d$/.test(c) || /JWT/i.test(m) ? "auth" : c === "42501" ? "forbidden" : /^(PGRST205|42P01)$/.test(c) || /Could not find the table/i.test(m) ? "notable"
+        : /^(42703|PGRST204)$/.test(c) ? "nocol" // cột chưa có (file supabase/cap-nhat-*.sql chưa chạy)
         : /fetch|network|Load failed/i.test(m) ? "network" : "server");
     }
     return r ? r.data : null;
@@ -648,39 +650,71 @@
     loadLog({ box: "#logList", from: 0, n: LOG_PAGE, user: true, more: "#logMore" });
   }
 
-  /* ---------------- câu bị báo sai (question_reports, Phiên R1) ----------------
-     Đọc thẳng bảng (RLS: owner đọc tất cả, chỉ đổi được status). Gom theo câu (bank_id + q_key): đếm số lần bị báo, hiện từng
-     lượt báo (lí do, ghi chú, lúc nào); nút "Đã sửa" / "Bỏ qua" đổi status của mọi lượt báo về câu đó, câu đã xử lí có nút
-     "Mở lại". Mới nhất trước; lọc theo đề và trạng thái (mặc định: Mới). Tên đề và file lấy từ danh mục data/banks/index.js
+  /* ---------------- câu bị báo sai (question_reports, Phiên R1; có người nhận, có hồi âm: Phiên UX28, X84) ----------------
+     Đọc thẳng bảng (RLS: owner đọc tất cả, chỉ đổi được status, fixed_pr). Gom theo câu (bank_id + q_key): đếm số lần bị báo, hiện từng
+     lượt báo (lí do, ghi chú, lúc nào). Câu Mới: "Đã sửa…" mở hộp ngay dưới câu (.rp-fix: ô "Số Pull Request đã gộp vào main" #rpPr, số,
+     không bắt buộc; "Ghi đã sửa" #rpFixGo, "Thôi" #rpFixNo), "Giữ nguyên" (status rejected: câu đúng rồi); câu đã xử lí có "Mở lại" (máy
+     chủ bỏ số Pull Request). Câu đã sửa ghi "Đã sửa · PR #431 · 11/12/2026" (ngày: status_at, trigger ghi khi đổi trạng thái). Nút chính
+     "Chép cho phiên sửa đề" (#rpCopy) chép mọi câu Mới đang lọc (fixText: mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu).
+     Máy chủ chưa chạy supabase/cap-nhat-ux28.sql (chưa có cột fixed_pr, status_at) thì prCols = false: đọc như cũ, hộp "Đã sửa…" không
+     có ô số Pull Request. Mới nhất trước; lọc theo đề và trạng thái (mặc định: Mới). Tên đề và file lấy từ danh mục data/banks/index.js
      (đề phụ huynh tự nhập thì chỉ có mã). Không đọc tên hồ sơ con. */
-  const RP_COLS = "id, family_id, profile_id, bank_id, q_key, q_text, reason, note, status, created_at";
+  const RP_COLS = "id, family_id, profile_id, bank_id, q_key, q_text, reason, note, status, created_at", RP_UX28 = ", fixed_pr, status_at";
   const REASON = { wrong: "Đáp án sai", unclear: "Câu hỏi khó hiểu", typo: "Lỗi chính tả", other: "Khác" }; // như Quiz.REASONS (js/quiz.js)
-  const RP_STATUS = { new: "Mới", fixed: "Đã sửa", rejected: "Bỏ qua" };
+  const RP_STATUS = { new: "Mới", fixed: "Đã sửa", rejected: "Giữ nguyên" };
   const BANKS = window.ONTAP_SEED_BANKS || [];
   const bankOf = (id) => BANKS.find((b) => b.id === id) || null;
   const bankTitle = (id) => { const b = bankOf(id); return b ? b.title : id; };
   const rpFilter = { bank: "", st: "new" };
   let reports = null; // mọi lượt báo, mới nhất trước
+  let prCols = true; // false: máy chủ chưa có cột fixed_pr, status_at
+  let fixOpen = null; // câu (bank_id|q_key) đang mở hộp "Đã sửa…"
   async function loadReports() {
-    const out = [];
-    for (let from = 0; ; from += 1000) {
-      const rows = (await q(sb.from("question_reports").select(RP_COLS).order("created_at", { ascending: false }).order("id").range(from, from + 999))) || [];
-      out.push(...rows);
-      if (rows.length < 1000) break;
-    }
-    reports = out;
+    const read = async (cols) => {
+      const out = [];
+      for (let from = 0; ; from += 1000) {
+        const rows = (await q(sb.from("question_reports").select(cols).order("created_at", { ascending: false }).order("id").range(from, from + 999))) || [];
+        out.push(...rows);
+        if (rows.length < 1000) return out;
+      }
+    };
+    try { reports = await read(RP_COLS + RP_UX28); prCols = true; }
+    catch (e) { if (e.code !== "nocol") throw e; prCols = false; reports = await read(RP_COLS); }
   }
   function groupReports(list) {
     const m = new Map();
     list.forEach((r) => { const k = r.bank_id + "|" + r.q_key; if (!m.has(k)) m.set(k, { key: k, bank_id: r.bank_id, q_key: r.q_key, q_text: r.q_text, items: [] }); m.get(k).items.push(r); });
-    return [...m.values()].map((g) => Object.assign(g, { status: g.items.some((r) => r.status === "new") ? "new" : g.items.some((r) => r.status === "fixed") ? "fixed" : "rejected" }));
+    return [...m.values()].map((g) => {
+      const status = g.items.some((r) => r.status === "new") ? "new" : g.items.some((r) => r.status === "fixed") ? "fixed" : "rejected", mine = g.items.filter((r) => r.status === status);
+      const pr = (mine.find((r) => r.fixed_pr) || {}).fixed_pr || null, at = mine.map((r) => r.status_at).filter(Boolean).sort().pop() || null;
+      return Object.assign(g, { status, pr, at });
+    });
+  }
+  // Văn bản cho phiên sửa đề: mỗi câu mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu (chỉ các lượt báo còn Mới)
+  function fixText(groups) {
+    return [`Câu bị báo sai · OnUp · ${groups.length} câu mới · chép ngày ${dmy(new Date())}`].concat(groups.map((g, i) => {
+      const b = bankOf(g.bank_id), items = g.items.filter((r) => r.status === "new"), n = {};
+      items.forEach((r) => (n[r.reason] = (n[r.reason] || 0) + 1));
+      const notes = items.map((r) => r.note).filter(Boolean);
+      return [`${i + 1}) Mã đề: ${g.bank_id} · File: ${b ? "data/banks/" + b.file : "đề tự nhập của một gia đình"} · Mã câu: ${g.q_key} · ${items.length} lượt báo`,
+        `Lí do: ${Object.keys(n).map((k) => (REASON[k] || k) + (n[k] > 1 ? ` (${n[k]})` : "")).join(", ")}`,
+        notes.length ? `Ghi chú: ${notes.map((x) => `“${x}”`).join("; ")}` : "", `Câu: ${g.q_text || "(không có nội dung câu)"}`].filter(Boolean).join("\n");
+    })).join("\n\n");
   }
   function renderReports() {
+    fixOpen = null;
     view.innerHTML = `<div class="stack">${tabs("#/reports")}
-      <div><h1>Câu bị báo</h1><p class="muted">Học sinh, phụ huynh bấm “Báo câu này sai” khi làm bài. Mỗi câu một dòng, mới nhất trước. Sửa đề xong thì bấm “Đã sửa”; câu đúng rồi thì “Bỏ qua”.</p></div>
+      <div><h1>Câu bị báo</h1><p class="muted">Học sinh, phụ huynh bấm “Báo câu này sai” khi làm bài. Chép câu mới cho phiên sửa đề. Pull Request sửa câu đã gộp vào main thì bấm “Đã sửa” và ghi số PR; câu đúng rồi thì “Giữ nguyên”.</p></div>
       <div id="rpBody"><p class="small muted">Đang tải…</p></div></div>`;
     wireGo();
     loadReports().then(drawReports, (e) => { if (!handled(e)) $("#rpBody").innerHTML = `<div class="fb bad" id="rpErr">${esc(e.message)}</div>`; });
+  }
+  function fixBox() {
+    const d = new Date();
+    return `<div class="rp-fix" id="rpFix">${prCols ? `<label class="field"><span>Số Pull Request đã gộp vào main</span><input id="rpPr" type="number" inputmode="numeric" min="1" step="1" placeholder="ví dụ: 431" autocomplete="off"></label>
+        <p class="small muted">Gia đình thấy “Đã sửa ${d.getDate()}/${d.getMonth() + 1}”; con thấy lời cảm ơn khi mở app.</p>`
+      : `<p class="small muted">Gia đình thấy “Đã sửa”. Máy chủ chưa chạy supabase/cap-nhat-ux28.sql nên chưa ghi được số Pull Request, ngày sửa và chưa báo cho con.</p>`}
+      <div class="row"><button class="btn main sm" id="rpFixGo">Ghi đã sửa</button><button class="btn ghost sm" id="rpFixNo">Thôi</button></div><div id="rpFixFb" aria-live="polite"></div></div>`;
   }
   function rpRow(g) {
     const b = bankOf(g.bank_id), n = g.items.length;
@@ -688,38 +722,64 @@
     const items = g.items.slice(0, 5).map((r) => `<span class="small">${esc(REASON[r.reason] || r.reason)}${r.note ? ` · “${esc(r.note)}”` : ""}<span class="muted"> · ${esc(when(r.created_at))}${r.status !== g.status ? " · " + esc(RP_STATUS[r.status] || r.status) : ""}</span></span>`).join("")
       + (n > 5 ? `<span class="small muted">… và ${n - 5} lượt báo khác</span>` : "");
     const btn = (st, cls, t) => `<button class="btn ${cls} sm" data-rp="${esc(g.key)}" data-st="${st}">${t}</button>`;
+    const done = g.status === "new" ? "" : [RP_STATUS[g.status], g.status === "fixed" && g.pr ? "PR #" + g.pr : "", g.at ? dmy(new Date(g.at)) : ""].filter(Boolean).join(" · ");
+    const acts = fixOpen === g.key ? fixBox()
+      : `<span class="row">${g.status === "new" ? `<button class="btn sm" data-fix="${esc(g.key)}">Đã sửa…</button>` + btn("rejected", "ghost", "Giữ nguyên") : btn("new", "ghost", "Mở lại")}</span>`;
     return `<div class="item rp-item" data-key="${esc(g.key)}"><span class="grow">
-      <span class="row" style="gap:6px"><b>${esc(bankTitle(g.bank_id))}</b>${n > 1 ? `<span class="chip warn">${n} lần</span>` : ""}<span class="chip">${esc(RP_STATUS[g.status])}</span></span>
+      <span class="rp-top"><b>${esc(bankTitle(g.bank_id))}</b><span class="row" style="gap:6px">${n > 1 ? `<span class="chip warn">${n} lần</span>` : ""}<span class="tag${g.status === "fixed" ? " ok" : g.status === "rejected" ? " keep" : ""}">${esc(RP_STATUS[g.status])}</span></span></span>
       <span class="small rp-q">${esc(g.q_text || "(không có nội dung câu)")}</span>
       <span class="small muted">${esc(file)} · mã câu ${esc(g.q_key)}</span>
-      ${items}
-      <span class="row">${g.status === "new" ? btn("fixed", "main", "Đã sửa") + btn("rejected", "ghost", "Bỏ qua") : btn("new", "ghost", "Mở lại")}</span></span></div>`;
+      ${items}${done ? `<span class="small rp-state"><b>${esc(done)}</b></span>` : ""}
+      ${acts}</span></div>`;
   }
   function drawReports() {
     const box = $("#rpBody"); if (!box || !reports) return;
     const groups = groupReports(reports), nNew = groups.filter((g) => g.status === "new").length;
     const banks = [...new Set(reports.map((r) => r.bank_id))].sort((a, b) => bankTitle(a).localeCompare(bankTitle(b), "vi"));
     const list = groups.filter((g) => (!rpFilter.bank || g.bank_id === rpFilter.bank) && (rpFilter.st === "all" || g.status === rpFilter.st));
+    const fresh = list.filter((g) => g.status === "new");
+    if (fixOpen && !list.some((g) => g.key === fixOpen && g.status === "new")) fixOpen = null;
     box.innerHTML = `<div class="stats" id="rpStats"><div class="stat"><b>${nNew}</b><span>câu chưa xử lí</span></div><div class="stat"><b>${groups.length}</b><span>câu bị báo</span></div><div class="stat"><b>${reports.length}</b><span>lượt báo</span></div></div>
       <div class="form">
         <label class="field"><span>Đề</span><select id="rpBank"><option value="">Mọi đề</option>${banks.map((b) => `<option value="${esc(b)}" ${rpFilter.bank === b ? "selected" : ""}>${esc(bankTitle(b))}</option>`).join("")}</select></label>
-        <label class="field"><span>Trạng thái</span><select id="rpSt">${[["new", "Mới"], ["fixed", "Đã sửa"], ["rejected", "Bỏ qua"], ["all", "Tất cả"]].map(([k, t]) => `<option value="${k}" ${rpFilter.st === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label class="field"><span>Trạng thái</span><select id="rpSt">${[["new", "Mới"], ["fixed", "Đã sửa"], ["rejected", "Giữ nguyên"], ["all", "Tất cả"]].map(([k, t]) => `<option value="${k}" ${rpFilter.st === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       </div>
+      <div class="row"><button class="btn main" id="rpCopy"${fresh.length ? "" : " disabled"}>Chép cho phiên sửa đề</button><span class="small muted" id="rpNew">${fresh.length ? fresh.length + " câu mới" : "Không có câu mới"}</span></div>
       <p class="small muted" id="rpCount" aria-live="polite">${reports.length ? (list.length === groups.length ? groups.length + " câu" : "Thấy " + list.length + "/" + groups.length + " câu") : ""}</p>
       ${!reports.length ? `<div class="panel muted">Chưa có câu nào bị báo.</div>` : list.length ? `<div class="list" id="rpList">${list.map(rpRow).join("")}</div>` : `<div class="panel muted">Không có câu nào khớp.</div>`}
       <div class="row"><button class="btn ghost sm" id="rpReload">Tải lại</button></div>`;
-    $("#rpBank").onchange = () => { rpFilter.bank = $("#rpBank").value; drawReports(); };
-    $("#rpSt").onchange = () => { rpFilter.st = $("#rpSt").value; drawReports(); };
+    $("#rpBank").onchange = () => { rpFilter.bank = $("#rpBank").value; fixOpen = null; drawReports(); };
+    $("#rpSt").onchange = () => { rpFilter.st = $("#rpSt").value; fixOpen = null; drawReports(); };
     $("#rpReload").onclick = renderReports;
+    $("#rpCopy").onclick = async () => toast((await copy(fixText(fresh))) ? `Đã chép ${fresh.length} câu` : "Chưa chép được. Thử lại nhé.");
     $$("[data-rp]", box).forEach((b) => (b.onclick = () => setReportStatus(b.dataset.rp, b.dataset.st)));
+    $$("[data-fix]", box).forEach((b) => (b.onclick = () => { fixOpen = b.dataset.fix; drawReports(); const f = $("#rpPr") || $("#rpFixGo"); if (f) f.focus(); }));
+    if ($("#rpFix")) {
+      const key = fixOpen;
+      $("#rpFixNo").onclick = () => { fixOpen = null; drawReports(); const b = $(`[data-fix="${CSS.escape(key)}"]`); if (b) b.focus(); };
+      $("#rpFixGo").onclick = () => {
+        const v = $("#rpPr") ? $("#rpPr").value.trim() : "", pr = v === "" ? null : Number(v);
+        if (pr !== null && !(Number.isInteger(pr) && pr > 0 && pr < 2147483648)) { $("#rpFixFb").innerHTML = `<div class="fb bad">Số Pull Request là số nguyên lớn hơn 0, ví dụ 431.</div>`; $("#rpPr").focus(); return; }
+        setReportStatus(key, "fixed", pr);
+      };
+      if ($("#rpPr")) {
+        $("#rpPr").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("#rpFixGo").click(); } };
+        $("#rpPr").oninput = () => ($("#rpFixFb").innerHTML = ""); // gõ lại số thì bỏ lời báo số sai
+      }
+    }
   }
-  async function setReportStatus(key, status) {
+  /* Đổi trạng thái mọi lượt báo của một câu; máy chủ trả lại status, fixed_pr, status_at (trigger) để ghi vào danh sách. */
+  async function setReportStatus(key, status, pr) {
     const ids = reports.filter((r) => r.bank_id + "|" + r.q_key === key).map((r) => r.id);
-    const btns = $$(`[data-rp="${CSS.escape(key)}"]`); btns.forEach((b) => (b.disabled = true));
-    try { await q(sb.from("question_reports").update({ status }).in("id", ids)); }
+    const btns = $$(`[data-rp="${CSS.escape(key)}"], [data-fix="${CSS.escape(key)}"], #rpFixGo, #rpFixNo`); btns.forEach((b) => (b.disabled = true));
+    const patch = Object.assign({ status }, prCols && status === "fixed" ? { fixed_pr: pr == null ? null : pr } : {});
+    let rows;
+    try { rows = (await q(sb.from("question_reports").update(patch).in("id", ids).select("id, status" + (prCols ? RP_UX28 : "")))) || []; }
     catch (e) { if (!handled(e)) { toast(e.message); btns.forEach((b) => (b.disabled = false)); } return; }
-    reports.forEach((r) => { if (ids.includes(r.id)) r.status = status; });
-    toast(status === "fixed" ? "Đã đánh dấu đã sửa" : status === "rejected" ? "Đã bỏ qua" : "Đã mở lại");
+    const got = new Map(rows.map((r) => [r.id, r]));
+    reports.forEach((r) => { if (ids.includes(r.id)) Object.assign(r, got.get(r.id) || { status }); });
+    fixOpen = null;
+    toast(status === "fixed" ? "Đã ghi đã sửa" + (pr ? " · PR #" + pr : "") : status === "rejected" ? "Đã ghi giữ nguyên" : "Đã mở lại");
     drawReports();
   }
 

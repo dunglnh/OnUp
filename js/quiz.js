@@ -84,7 +84,9 @@
    Báo câu sai (Phiên R1): có opts.onReport thì dưới lời giải khi ôn luyện (sau khi Kiểm tra, cả câu tự luận sau khi Xem gợi ý)
      và dưới từng câu ở màn kết quả (câu cần xem lại, câu tự luận tự chấm) có link nhỏ "Báo câu này sai"; bấm thì mở hộp
      chọn lí do (Quiz.REASONS) và ghi chú (tối đa 200 kí tự) ngay bên dưới, không dùng hộp nổi.
-     onReport(q, {reason, note}) → Promise: gửi xong thì hiện lời cảm ơn, lỗi (reject) thì hiện e.message trong hộp.
+     onReport(q, {reason, note}) → Promise: gửi xong thì hiện lời cảm ơn, lỗi (reject) thì hiện e.message trong hộp. Lời cảm ơn
+     (Phiên UX28): bản đám mây L.rpThanks (OnUp xem lại, báo cho bố mẹ khi sửa xong); opts.reportLocal (bản lưu trên máy: báo cáo chỉ
+     nằm trên máy) thì L.rpThanksLocal (nhờ bố mẹ, thầy cô gửi cho OnUp).
      opts.reported(q) → true nếu người này đã báo câu đó từ trước: link ghi "Đã báo câu này", không bấm được.
      q là câu đã dựng (có key = Quiz.key(câu gốc), src nếu từ đề ngẫu nhiên). Quiz.text(q): bản chụp nội dung câu
      (câu hỏi, các ô, đáp án; tối đa 500 kí tự) để lưu kèm báo cáo.
@@ -131,7 +133,8 @@
       rpLink: "Báo câu này sai", rpDone: "Đã báo câu này", rpHead: "Câu này sai ở đâu?", rpReason: "Lí do",
       reasons: { wrong: "Đáp án sai", unclear: "Câu hỏi khó hiểu", typo: "Lỗi chính tả", other: "Khác" },
       rpNote: "Ghi chú", rpNoteOpt: "(không bắt buộc, tối đa 200 kí tự)", rpNotePh: "Viết thêm nếu muốn", rpSend: "Gửi", rpCancel: "Thôi",
-      rpNeed: "Bạn chọn một lí do nhé.", rpThanks: "Cảm ơn bạn! Người làm đề sẽ xem lại câu này.", rpFail: "Chưa gửi được. Thử lại nhé.",
+      rpNeed: "Bạn chọn một lí do nhé.", rpThanks: "Cảm ơn bạn! OnUp sẽ xem lại câu này và báo cho bố mẹ khi sửa xong.",
+      rpThanksLocal: "Cảm ơn bạn! Nhờ bố mẹ hoặc thầy cô gửi câu này cho OnUp.", rpFail: "Chưa gửi được. Thử lại nhé.",
       // màn làm bài
       // X7: chip đồng hồ "Còn 12:30" (aria-label "Thời gian còn lại"), tiến độ "Câu 9/25"
       timeLeft: (t) => `Còn ${t}`, timeAria: "Thời gian còn lại", progress: (i, n) => `Câu ${i}/${n}`,
@@ -247,7 +250,8 @@
       rpLink: "Report a problem", rpDone: "Reported", rpHead: "What's wrong with this question?", rpReason: "Reason",
       reasons: { wrong: "Wrong answer", unclear: "Confusing question", typo: "Spelling mistake", other: "Other" },
       rpNote: "Note", rpNoteOpt: "(optional, up to 200 characters)", rpNotePh: "Write more if you like", rpSend: "Send", rpCancel: "Cancel",
-      rpNeed: "Please choose a reason.", rpThanks: "Thank you! We will check this question.", rpFail: "Couldn't send. Please try again.",
+      rpNeed: "Please choose a reason.", rpThanks: "Thanks! OnUp will check this question and tell your parents when it is fixed.",
+      rpThanksLocal: "Thanks! Ask your parents or teacher to send this question to OnUp.", rpFail: "Couldn't send. Please try again.",
       timeLeft: (t) => `${t} left`, timeAria: "Time left", progress: (i, n) => `${i} of ${n}`,
       exit: "← Exit", submit: "Finish test", skip: "Skip", answer: "Answer", seeGuide: "See the guide", check: "Check", next: "Next question", seeResults: "See results",
       guide: "Guide:", noGuide: "No guide yet.", right: "Correct!", wrong: "Not quite.", ansLabel: "Answer:", ordRight: "Correct order:",
@@ -1053,7 +1057,7 @@
           try {
             await opts.onReport(q, { reason, note });
             h.reported.add(q.key);
-            area.innerHTML = `<div class="fb ok rp-done">${L.rpThanks}</div>`;
+            area.innerHTML = `<div class="fb ok rp-done">${opts.reportLocal ? L.rpThanksLocal : L.rpThanks}</div>`;
             btn.disabled = true; btn.setAttribute("aria-expanded", "false"); btn.querySelector("span").textContent = L.rpDone;
             // câu tự luận ở màn kết quả có link ở cả hộp #qzPeek (UX11) và mục tự chấm: báo xong thì tắt cả hai
             el.querySelectorAll(".rp-link").forEach((x) => { if (x !== btn && x.dataset.k === q.key) { x.disabled = true; x.querySelector("span").textContent = L.rpDone; } });

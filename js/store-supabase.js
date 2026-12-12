@@ -211,10 +211,12 @@
     id: r.id, userId: r.profile_id, source: r.source, refId: r.ref_id, subject: r.subject || "", label: r.label || "", mode: r.mode || "",
     r: +r.r, t: r.t, s: r.s, at: new Date(r.at).toISOString(), wrongTopics: r.wrong_topics || undefined
   });
-  // Câu bị báo sai (bảng question_reports, Phiên R1). Phụ huynh báo thì profile_id trống: userId là PARENT.
+  // Câu bị báo sai (bảng question_reports, Phiên R1). Phụ huynh báo thì profile_id trống: userId là PARENT. fixedPr: số Pull Request
+  // đã sửa câu, statusAt: lúc trạng thái đổi lần gần nhất (Phiên UX28; máy chủ chưa chạy supabase/cap-nhat-ux28.sql thì cả hai null).
   const toReport = (r) => ({
     id: r.id, userId: r.profile_id || PARENT, bankId: r.bank_id, qKey: r.q_key, qText: r.q_text || "", reason: r.reason, note: r.note || "",
-    status: r.status || "new", at: new Date(r.created_at).toISOString()
+    status: r.status || "new", at: new Date(r.created_at).toISOString(),
+    fixedPr: r.fixed_pr > 0 ? r.fixed_pr : null, statusAt: r.status_at ? new Date(r.status_at).toISOString() : null
   });
 
   /* ---------------- tải dữ liệu ---------------- */
@@ -770,7 +772,8 @@
   /* ---------------- câu bị báo sai (Phiên R1) ----------------
      Như addReport của LocalStore (xem chú thích ở js/store.js): gửi thẳng lên bảng question_reports và chờ máy chủ trả lời
      (trigger giới hạn 30 báo cáo mỗi ngày mỗi gia đình; máy chủ tự điền family_id, thời điểm). Phụ huynh báo thì profile_id
-     trống. Máy chủ chưa có bảng (chưa chạy supabase/cap-nhat-r1.sql) thì báo lỗi dễ hiểu. reports(): của gia đình này, mới nhất trước. */
+     trống. Máy chủ chưa có bảng (chưa chạy supabase/cap-nhat-r1.sql) thì báo lỗi dễ hiểu. reports(): của gia đình này, mới nhất trước,
+     kèm status, fixedPr, statusAt (toReport) đọc lúc tải dữ liệu: chủ app đổi trạng thái thì app thấy ở lần tải sau (mở app, Store.refresh). */
   const REASON_CODES = ["wrong", "unclear", "typo", "other"];
   const NO_REPORTS_MSG = "Máy chủ chưa cập nhật để nhận báo cáo. Bạn nhắn cho người cấp tài khoản giúp nhé.";
   async function addReport(r) {

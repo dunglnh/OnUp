@@ -27,6 +27,9 @@ echo "cap-nhat-lich.sql: OK"
 $PSQL < "$ROOT/supabase/cap-nhat-ux20.sql"
 $PSQL < "$ROOT/supabase/cap-nhat-ux20.sql"   # chạy lại lần hai cũng không lỗi
 echo "cap-nhat-ux20.sql: OK"
+$PSQL < "$ROOT/supabase/cap-nhat-ux28.sql"
+$PSQL < "$ROOT/supabase/cap-nhat-ux28.sql"   # chạy lại lần hai cũng không lỗi
+echo "cap-nhat-ux28.sql: OK"
 node "$ROOT/supabase/banks-to-sql.js" > "$TMP/paid-banks.sql"
 $PSQL < "$TMP/paid-banks.sql"
 $PSQL < "$TMP/paid-banks.sql"   # chạy lại lần hai không lỗi, không trùng

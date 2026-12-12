@@ -357,7 +357,7 @@ Cách rút giữ trọn đoạn đọc và điều `tests/kiem-tra-de.js` thử:
 
 ### 4.8 `report wrong question (R1)`
 
-Nút báo câu sai (R1) thử ở cả hai: tests/e2e.js (bước R1, ảnh `tests/screenshots/20-*.png`) và cloud-e2e.js (`c8c`, `c8d`, tab admin `c23`).
+Nút báo câu sai (R1) thử ở cả hai: tests/e2e.js (bước R1, ảnh `tests/screenshots/20-*.png`) và cloud-e2e.js (`c8c`, `c8d`, tab admin `c23`). Người nhận, hồi âm (Phiên UX28): mục 4.57.
 
 ### 4.9 `English banks 100% English (TA1)`
 
@@ -753,6 +753,26 @@ Kiểm thử Phiên UX27 (X83: một tên cho mỗi thứ trong tài khoản gia
 `tests/supabase/admin-test.mjs` (mục 16) đọc `admin.html`: ô “Tên gia đình (phụ huynh sửa được)”, dòng “Chưa có tên gia đình”, gợi ý ô Tìm “Tên đăng nhập, tên gia đình, ghi chú”, không còn chữ “tên hiển thị”.
 
 Bước cũ đổi theo: kiểm tra “UX2: Cài đặt …” (không còn Thông tin chung), “UX3, UX4 (A5b)” và “UX4: ô Phụ huynh …” (dòng dưới tên chỉ là tên gia đình), “UX3b (X17)” (chữ của hộp đăng xuất).
+
+### 4.57 Báo câu sai có người nhận, có hồi âm (Phiên UX28, X84)
+
+Khung M1–M6 ở Figma section UX28; chi tiết `docs/TINH-NANG.md` mục 9.6 (báo câu sai, máy chủ, trang admin), 9.7 (`#fixedNote`), 9.8 (thẻ của con, `#rpReports`), 9.21 (`supabase/cap-nhat-ux28.sql`). Ảnh 360px sáng/tối chép sang `docs/hinh-ux28/`.
+
+`tests/e2e.js`, bước `report wrong question (R1)` (bản lưu trên máy):
+- Lời cảm ơn sau khi gửi (M1) đúng chữ “Cảm ơn bạn! Nhờ bố mẹ hoặc thầy cô gửi câu này cho OnUp.”; đề Tiếng Anh (bước TA2) “Thanks! Ask your parents or teacher to send this question to OnUp.”.
+- Quản trị → Dữ liệu (M6) với js/config.js thật (không có `contactUrl`): `#rpHow` “Các câu học sinh đã báo trên máy này. Chép rồi gửi cho người làm đề (Zalo, tin nhắn).”, không có `#rpContact`, văn bản chép không có dòng “Gửi cho OnUp”, toast “Đã chép N câu. Dán vào Zalo gửi người làm đề nhé.”.
+- Cấu hình giả có `contactText` “Nhắn Zalo cho OnUp”, `contactUrl` “https://zalo.me/0912345678” (context mới từ dữ liệu của bước, chặn service worker): `#rpHow` “… Chép rồi gửi cho OnUp:”, ngay sau là link `#rpContact` (đúng chữ, địa chỉ, mở tab mới, cao ≥ 44px), rồi hàng nút “Chép để gửi”; văn bản chép kết thúc bằng “Gửi cho OnUp: Nhắn Zalo cho OnUp · https://zalo.me/0912345678”, toast “Đã chép N câu. Dán vào tin nhắn gửi cho OnUp nhé.”; `audit` 360px sáng, tối; ảnh `tests/screenshots/20-du-lieu-lien-he-light.png`, `…-dark.png` (bản ghép `20-du-lieu-lien-he.jpg`).
+- Bước `numbers with thousands spaces stay on one line (360px)` đọc câu ở danh sách Dữ liệu bằng `#reportsBox .rp-q2` (câu tối đa hai dòng).
+
+`tests/supabase/cloud-e2e.js` (máy chủ giả có hai cột mới; `be.noFixedPr = true` giả máy chủ chưa chạy `supabase/cap-nhat-ux28.sql`):
+- “R1: link …”: lời cảm ơn đúng chữ “Cảm ơn bạn! OnUp sẽ xem lại câu này và báo cho bố mẹ khi sửa xong.” (ảnh `c8d-bao-cau-sai-xong`). “R1: báo cáo lên máy chủ …”: tab Dữ liệu của Phụ huynh không có `#reportsBox` (chỉ con báo), dòng phụ của “Chuyển dữ liệu và sao lưu” ở Cài đặt không có “xem câu đã báo sai”.
+- “UX28 (M5)”, trang admin, tab Câu bị báo (hai câu Mới của Bin): nút chính `#rpCopy` “Chép cho phiên sửa đề”, `#rpNew` “2 câu mới”; bấm thì toast “Đã chép 2 câu”, văn bản chép bắt đầu “Câu bị báo sai · OnUp · 2 câu mới · chép ngày …”, mỗi câu có “Mã đề: … · File: data/banks/4-toan.js · Mã câu: … · 1 lượt báo”, “Lí do: …”, ghi chú, “Câu: …”. “Đã sửa…” mở `#rpFix` trong câu (ô `#rpPr` nhãn “Số Pull Request đã gộp vào main”, gợi ý “ví dụ: 431”, con trỏ ở ô; dòng “Gia đình thấy “Đã sửa 21/10”; con thấy lời cảm ơn khi mở app.”; nút chính “Ghi đã sửa”, “Thôi”; câu đó không còn nút “Đã sửa…”, “Giữ nguyên”); “Thôi” đóng hộp, con trỏ về “Đã sửa…”, máy chủ không đổi; số 0 thì `#rpFixFb` “Số Pull Request là số nguyên lớn hơn 0, ví dụ 431.”, gõ lại thì lời báo mất (ảnh `c23b-admin-da-sua`); 431 thì máy chủ ghi `fixed`, `fixed_pr` 431, `status_at` (câu Mới vẫn trống); lọc “Tất cả”: `.rp-state` “Đã sửa · PR #431 · 21/10/2026”; “Mở lại” xóa số PR; “Giữ nguyên” là nút viền. Máy chủ chưa có cột: tải lại vẫn có danh sách, câu đã xử lí chỉ ghi “Đã sửa”, “Giữ nguyên” (không ngày), hộp “Đã sửa…” không có ô số, dòng “Gia đình thấy “Đã sửa”. Máy chủ chưa chạy supabase/cap-nhat-ux28.sql …”. Cuối cùng câu của Bin là “Đã sửa” kèm PR 431, câu kia “Giữ nguyên” lùi 20 ngày (ngoài 14 ngày của thẻ con), thêm một câu Phụ huynh báo khi xem thử.
+- “UX28 (M2–M4)”, máy mới của gia đình “nha.bin”: Các con, thẻ của Bin có `span.kid-rp` “Bin báo 1 câu sai · OnUp đã sửa 1” (lá cờ, chữ `--muted`, nằm trong link của thẻ; thẻ của Na, Bông không có; ảnh `c24-the-con-cau-bao`); hồ sơ của Bin có `section.panel.noprint#rpReports` ngay sau `#rpTips`, nhãn “Câu Bin báo sai”, hai câu “Toán 4 · Cuối kì I · Đề 1 · Đã sửa 21/10 · Câu hỏi khó hiểu · Bin báo 21/10”, “… · Giữ nguyên · Đáp án sai · Bin báo 21/10” (không ghi chú), câu `-webkit-line-clamp: 2`, dòng cuối “OnUp xem từng câu. …” (ảnh `c25-ho-so-cau-bao`, riêng mục `c25b-cau-con-bao`); tab Dữ liệu chỉ có câu Phụ huynh báo (“Câu bạn báo sai (1)”, nhãn “Chờ xem”, dòng “Lỗi chính tả · bạn báo 21/10”, không có nút chép), dòng phụ ở Cài đặt có “, xem câu đã báo sai”. Bin vào: `div.fb.ok#fixedNote` ngay sau lời chào “Câu bạn báo ở Toán 4 · Cuối kì I · Đề 1 đã được sửa. Cảm ơn bạn!”, localStorage `ontap_fixed_seen_v1` = `{ <mã Bin>: [mã báo cáo đã sửa] }` (ảnh `c26-hom-nay-cau-da-sua`); `Store.refresh()` vẽ lại vẫn còn; sang tab Bài ôn rồi về Hôm nay, tải lại thì không còn. Máy chủ chưa có cột (xóa `ontap_fixed_seen_v1`, tải lại): không có `#fixedNote`, không thẻ nào có dòng câu đã báo, nhãn ở hồ sơ “Đã sửa”, “Giữ nguyên” không ngày.
+- `audit` 360px sáng, tối ở mọi ảnh trên.
+
+`tests/supabase/store-test.mjs` (mục 7b): báo cáo mới có `fixedPr`, `statusAt` là `null`; chủ app ghi `fixed` kèm 431 thì `Store.refresh()` đọc được số PR và thời điểm ISO; `be.noFixedPr` thì vẫn đọc được trạng thái, hai trường `null`, không thêm lỗi. `tests/supabase/admin-test.mjs` (mục 15): `status_at` chỉ đổi khi trạng thái đổi; chủ app ghi `fixed_pr`, giữ `status_at`; số 0, ghi tay `status_at` bị từ chối; gia đình không ghi được `fixed_pr`; “Giữ nguyên” xóa số PR; máy chủ chưa có cột (`42703`, `PGRST204`). `sh tests/supabase/run.sh`: các kiểm tra `question_reports` của PA và OWNER trong `rls-test.sql` (gia đình không ghi `fixed_pr`, `status_at` khi thêm hay sửa; chủ app ghi `status`, `fixed_pr`; `status_at` tự ghi khi đổi trạng thái, không đổi khi chỉ sửa số; `fixed_pr` 0 bị chặn; trạng thái khác `fixed` thì số PR về trống; service_role cũng không ghi tay `status_at`), `cap-nhat-ux28.sql` chạy hai lần.
+
+Bước cũ đổi theo: R1 (lời cảm ơn), TA2 (lời cảm ơn tiếng Anh), mục 4.22 (`.rp-q` → `.rp-q2`); kiểm tra “R1: …” và “admin: tab Câu bị báo …” (nút “Đã sửa…”, “Giữ nguyên” thay “Đã sửa”, “Bỏ qua”; nhãn trạng thái `span.tag`) của `cloud-e2e.js`.
 
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 

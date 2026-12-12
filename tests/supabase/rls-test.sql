@@ -255,6 +255,12 @@ select t.blocked($$insert into question_reports (bank_id, q_key, reason, created
 select t.ok(t.rows($$update question_reports set status = 'fixed'$$) = 0 and (select count(*) from question_reports where status = 'new') = 4, 'PA không tự đổi trạng thái báo cáo');
 select t.blocked($$update question_reports set note = 'sửa'$$, 'PA sửa ghi chú đã gửi');
 select t.blocked($$delete from question_reports$$, 'PA xóa báo cáo');
+-- Phiên UX28: số Pull Request (fixed_pr), lúc đổi trạng thái (status_at): gia đình không ghi được, câu mới báo để trống
+select t.blocked($$insert into question_reports (bank_id, q_key, reason, fixed_pr) values ('x', 'k', 'wrong', 5)$$, 'PA tự ghi số Pull Request khi báo (UX28)');
+select t.blocked($$insert into question_reports (bank_id, q_key, reason, status_at) values ('x', 'k', 'wrong', now())$$, 'PA tự ghi lúc đổi trạng thái khi báo (UX28)');
+select t.ok(t.rows($$update question_reports set fixed_pr = 5$$) = 0 and t.n('select * from question_reports where fixed_pr is not null') = 0, 'PA không ghi được số Pull Request (UX28)');
+select t.blocked($$update question_reports set status_at = now()$$, 'PA ghi lúc đổi trạng thái (UX28)');
+select t.ok(t.n('select * from question_reports where fixed_pr is null and status_at is null') = 4, 'câu mới báo: chưa có số Pull Request, chưa có lúc đổi trạng thái (UX28)');
 select t.ok(t.rows($$insert into question_reports (bank_id, q_key, reason) select 'toan4-ck1-de2', 'k' || i, 'other' from generate_series(1, 26) i$$) = 26, 'báo tới 30 câu trong ngày được');
 select t.blocked_with($$insert into question_reports (bank_id, q_key, reason) values ('x', 'k31', 'wrong')$$, 'tối đa 30 câu', 'câu thứ 31 trong ngày bị chặn');
 select t.blocked($$insert into question_reports (bank_id, q_key, reason) select 'x', 'n' || i, 'wrong' from generate_series(1, 2) i$$, 'chèn nhiều báo cáo một lệnh cũng không vượt 30');
@@ -441,6 +447,35 @@ select t.blocked($$update question_reports set note = 'x'$$, 'owner sửa ghi ch
 select t.blocked($$insert into question_reports (bank_id, q_key, reason) values ('x', 'k', 'wrong')$$, 'owner (không có gia đình) báo câu sai');
 select t.blocked($$delete from question_reports$$, 'owner xóa báo cáo');
 select t.ok(t.rows($$update question_reports set status = 'new' where q_key = 'k3ghi'$$) = 1, 'owner mở lại một câu');
+-- Phiên UX28: status_at do trigger ghi khi status đổi; fixed_pr chủ app ghi, chỉ giữ khi status = 'fixed'
+select t.ok(t.n($$select * from question_reports where q_key in ('k1abc', 'k3ghi') and status_at > now() - interval '1 minute' and fixed_pr is null$$) = 3
+  and t.n($$select * from question_reports where q_key not in ('k1abc', 'k3ghi') and status_at is not null$$) = 0, 'đổi trạng thái: máy chủ ghi lúc đổi, câu chưa đổi thì trống (UX28)');
+select t.ok(t.rows($$update question_reports set fixed_pr = 431 where q_key = 'k1abc'$$) = 2
+  and t.n($$select * from question_reports where q_key = 'k1abc' and status = 'fixed' and fixed_pr = 431$$) = 2, 'owner ghi số Pull Request cho câu đã sửa (UX28)');
+select t.ok(t.rows($$update question_reports set status = 'fixed', fixed_pr = 433 where q_key = 'k2def'$$) = 1
+  and t.n($$select * from question_reports where q_key = 'k2def' and status = 'fixed' and fixed_pr = 433 and status_at > now() - interval '1 minute'$$) = 1,
+  'owner ghi đã sửa kèm số Pull Request trong một lệnh (UX28)');
+select status_at as qr_at from question_reports where q_key = 'k2def' \gset
+select t.ok(t.rows($$update question_reports set status = 'fixed', fixed_pr = 434 where q_key = 'k2def'$$) = 1
+  and t.n(format('select * from question_reports where q_key = %L and fixed_pr = 434 and status_at = %L::timestamptz', 'k2def', :'qr_at')) = 1,
+  'owner sửa số Pull Request, trạng thái không đổi: status_at giữ nguyên (UX28)');
+select t.blocked($$update question_reports set fixed_pr = 0 where q_key = 'k2def'$$, 'số Pull Request phải lớn hơn 0 (UX28)');
+select t.blocked($$update question_reports set status_at = now() - interval '3 days' where q_key = 'k2def'$$, 'owner ghi tay lúc đổi trạng thái (UX28)');
+select t.ok(t.rows($$update question_reports set status = 'rejected', fixed_pr = 435 where q_key = 'k2def'$$) = 1
+  and t.n(format('select * from question_reports where q_key = %L and status = %L and fixed_pr is null and status_at > %L::timestamptz', 'k2def', 'rejected', :'qr_at')) = 1,
+  '“Giữ nguyên” (rejected): bỏ số Pull Request, ghi lúc đổi mới (UX28)');
+reset role;
+select t.as_service();
+select t.ok(t.rows($$update question_reports set status_at = '2020-01-01' where q_key = 'k1abc'$$) = 2
+  and t.n($$select * from question_reports where q_key = 'k1abc' and status_at > now() - interval '1 minute'$$) = 2, 'khóa bí mật cũng không ghi tay được lúc đổi trạng thái (UX28)');
+reset role;
+select t.login('PA');
+select t.ok(t.n($$select * from question_reports where q_key = 'k1abc' and status = 'fixed' and fixed_pr = 431 and status_at > now() - interval '1 minute'$$) = 1,
+  'PA thấy trạng thái, số Pull Request, lúc đổi của câu nhà mình (UX28)');
+select t.ok(t.rows($$update question_reports set fixed_pr = 1 where q_key = 'k1abc'$$) = 0 and t.rows($$update question_reports set status = 'new' where q_key = 'k1abc'$$) = 0,
+  'PA vẫn không đổi được trạng thái, số Pull Request (UX28)');
+reset role;
+select t.login('OWNER');
 select t.blocked($$update families set status = 'locked'$$, 'owner đổi trạng thái trực tiếp (chỉ qua Edge Function, có nhật ký)');
 select t.blocked($$insert into admin_log (action) values ('x')$$, 'owner tự ghi nhật ký (chỉ Edge Function ghi)');
 reset role;

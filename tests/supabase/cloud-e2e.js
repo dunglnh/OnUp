@@ -877,8 +877,12 @@ async function run(browser, scheme) {
   c.migHint = /Trên iPhone, iPad: hãy chuyển trong Safari, nơi đang có dữ liệu, trước khi dùng app ở Màn hình chính/.test(await text(p2, "#migBox"));
   c.noHomeScreen = !(await p2.$("#homeScreen")); // hướng dẫn Màn hình chính (L17) chỉ ở bản lưu trên máy
   c.ux2.data = (await text(p2, "#view .linkbtn[data-go]")) + " | " + (await p2.$$eval("#view h2", (h) => h.pop().textContent)) + " | " + (await tabsOf(p2)) + " | " + !(await p2.$("#dSchool")) + " | " + !!(await p2.$("#dExport"));
-  // R1: tab Dữ liệu của khu phụ huynh liệt kê câu đã báo kèm trạng thái, không có nút chép (đã lên máy chủ)
-  c.r1.data = await p2.evaluate(() => { const b = document.querySelector("#reportsBox"); return { n: b.querySelectorAll(".item").length, head: b.querySelector("h3").textContent, chips: [...b.querySelectorAll(".chip")].map((x) => x.textContent).join(), copy: !!b.querySelector("#copyReports"), who: /Bin/.test(b.textContent) && /Toán 4 · Cuối kì I · Đề 1/.test(b.textContent.replace(/\s+/g, " ")) }; }); // tên hiển thị (UX22, UX23a)
+  // R1, UX28: tab Dữ liệu của khu phụ huynh chỉ còn câu Phụ huynh tự báo khi xem thử (câu của con ở hồ sơ của con): Bin đã báo 2 câu,
+  // Phụ huynh chưa báo câu nào nên không có mục, dòng tóm tắt ở Cài đặt không ghi “xem câu đã báo sai”
+  c.r1.data = { box: !!(await p2.$("#reportsBox")) };
+  await p2.goto(BASE + "/#/admin/settings"); await p2.waitForSelector("#moreBox");
+  c.r1.data.sub = await text(p2, '#moreBox a[href="#/admin/data"] .muted');
+  await p2.goto(BASE + "/#/admin/data"); await p2.waitForSelector("#migBox");
   await p2.click("#dMigrate"); await p2.waitForSelector("#migRes .fb");
   c.migrate = await text(p2, "#migRes");
   await shot(p2, "c14-du-lieu");
@@ -1184,24 +1188,64 @@ async function run(browser, scheme) {
   await a.fill("#q", "0987"); ad.noteSearch = await rows();
   await a.fill("#q", "nha bin"); ad.foldSearch = await rows(); // tên hiển thị “Nhà Bin”: tìm không dấu
   await a.fill("#q", "");
-  // R1: tab "Câu bị báo": gom theo câu, đếm số lần, lọc theo đề và trạng thái, nút Đã sửa / Bỏ qua / Mở lại
+  // R1: tab "Câu bị báo": gom theo câu, đếm số lần, lọc theo đề và trạng thái, nút Đã sửa… / Giữ nguyên / Mở lại (tên nút: UX28)
   await a.click('.tabs [data-go="#/reports"]'); await a.waitForSelector("#rpList");
   const rpState = () => a.evaluate(() => ({ stats: [...document.querySelectorAll("#rpStats .stat")].map((s) => s.querySelector("b").textContent + " " + s.querySelector("span").textContent).join(" | "),
-    rows: [...document.querySelectorAll("#rpList .rp-item")].map((r) => r.querySelector("b").textContent + " · " + [...r.querySelectorAll(".chip")].map((c) => c.textContent).join("/") + " · " + [...r.querySelectorAll("[data-rp]")].map((b) => b.textContent).join("/")),
+    rows: [...document.querySelectorAll("#rpList .rp-item")].map((r) => r.querySelector("b").textContent + " · " + [...r.querySelectorAll(".chip, .tag")].map((c) => c.textContent).join("/") + " · " + [...r.querySelectorAll("[data-fix], [data-rp]")].map((b) => b.textContent).join("/")),
     banks: [...document.querySelectorAll("#rpBank option")].map((o) => o.textContent).join(), count: document.querySelector("#rpCount").textContent, file: /data\/banks\/4-toan\.js · toan4-ck1-de1 · mã câu/.test(document.querySelector("#rpList").textContent),
     reasons: /Đáp án sai · “Đáp án phải là 6 080/.test(document.querySelector("#rpList").textContent) && /Câu hỏi khó hiểu/.test(document.querySelector("#rpList").textContent) }));
   const st0 = await rpState();
   await shot(a, "c23-admin-cau-bi-bao");
+  // UX28 (M5): nút chính “Chép cho phiên sửa đề” chép mọi câu Mới đang lọc: mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu
+  ad.ux28 = { copyBtn: await a.$eval("#rpCopy", (b) => b.className + " | " + b.textContent + " | " + document.querySelector("#rpNew").textContent) };
+  await a.evaluate(() => navigator.clipboard.writeText("trước")); await a.click("#rpCopy"); await a.waitForFunction(() => /Đã chép/.test((document.querySelector("#toast") || {}).textContent || ""));
+  ad.ux28.toast = await text(a, "#toast");
+  ad.ux28.clip = await a.evaluate(() => navigator.clipboard.readText()).catch((e) => "lỗi: " + e.message);
+  ad.ux28.clipOk = be.T.question_reports.filter((r) => r.status === "new").every((r) => ad.ux28.clip.includes(`Mã đề: ${r.bank_id} · File: data/banks/4-toan.js · Mã câu: ${r.q_key} · 1 lượt báo`)
+    && ad.ux28.clip.includes(`Câu: ${r.q_text}`)) && /^Câu bị báo sai · OnUp · 2 câu mới · chép ngày \d+\/\d+\/\d{4}\n\n1\) /.test(ad.ux28.clip)
+    && ad.ux28.clip.includes("\nLí do: Đáp án sai\n") && ad.ux28.clip.includes("\nLí do: Câu hỏi khó hiểu\n") && ad.ux28.clip.includes("\nGhi chú: “Đáp án phải là 6 080. x");
   const nStatus = (st) => be.T.question_reports.filter((r) => r.status === st).length;
   const mark = async (sel, st, n) => { await a.click(sel); const ok = await until(a, () => nStatus(st) === n); await wait(a, 200); return ok; }; // chờ máy chủ nhận rồi vẽ lại
-  const fixedKey = await mark('#rpList .rp-item >> nth=0 >> [data-st="fixed"]', "fixed", 1);
+  // “Đã sửa…” mở hộp ngay dưới câu: ô số Pull Request (không bắt buộc), dòng gia đình, con thấy gì, “Ghi đã sửa”, “Thôi”; số phải > 0
+  const fixBoxOf = () => a.evaluate(() => { const b = document.querySelector("#rpFix"); return b && { inItem: !!b.closest(".rp-item"), label: (b.querySelector(".field span") || {}).textContent || "", ph: (b.querySelector("#rpPr") || {}).placeholder || "",
+    line: b.querySelector("p").textContent, btns: [...b.querySelectorAll("button")].map((x) => x.textContent + (x.classList.contains("main") ? "*" : "")).join(","), focus: document.activeElement.id,
+    acts: document.querySelectorAll(".rp-item:has(#rpFix) [data-fix], .rp-item:has(#rpFix) [data-rp]").length }; });
+  await a.click("#rpList .rp-item >> nth=0 >> [data-fix]"); await a.waitForSelector("#rpFix");
+  ad.ux28.box = await fixBoxOf();
+  await a.click("#rpFixNo"); await wait(a, 100);
+  ad.ux28.cancel = !(await a.$("#rpFix")) && (await a.evaluate(() => document.activeElement && document.activeElement.matches("[data-fix]"))) && nStatus("fixed") === 0;
+  await a.click("#rpList .rp-item >> nth=0 >> [data-fix]"); await a.waitForSelector("#rpFix");
+  await a.fill("#rpPr", "0"); await a.click("#rpFixGo"); ad.ux28.bad = await text(a, "#rpFixFb");
+  await a.fill("#rpPr", "431"); ad.ux28.cleared = !(await text(a, "#rpFixFb")); await shot(a, "c23b-admin-da-sua"); // gõ lại thì hết lời báo số sai
+  const fixedKey = await mark("#rpFixGo", "fixed", 1);
+  const prRow = be.T.question_reports.find((r) => r.status === "fixed");
+  ad.ux28.server = !!prRow && prRow.fixed_pr === 431 && !!prRow.status_at && be.T.question_reports.filter((r) => r.status === "new").every((r) => r.fixed_pr === null && r.status_at === null);
   const st1 = await rpState();
   await a.selectOption("#rpSt", "all"); const st2 = await rpState();
+  ad.ux28.state = await a.$$eval("#rpList .rp-state", (x) => x.map((e) => e.textContent).join("|"));
+  ad.ux28.today = await a.evaluate(() => { const d = new Date(); return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); });
   await a.selectOption("#rpBank", "toan4-ck1-de1"); const st3 = await rpState();
   const reopened = await mark('#rpList .rp-item [data-st="new"]', "new", 2);
+  ad.ux28.reopen = be.T.question_reports.every((r) => r.fixed_pr === null);
   await a.selectOption("#rpSt", "new"); await a.selectOption("#rpBank", "");
   const rejected = await mark('#rpList .rp-item >> nth=1 >> [data-st="rejected"]', "rejected", 1);
   ad.reports = { st0, st1, st2, st3, fixedKey, reopened, rejected, rows: (await rpState()).rows.length };
+  // câu còn lại: “Đã sửa…” kèm số Pull Request 431 (con, Phụ huynh thấy ở bước UX28 sau); máy chủ chưa chạy cap-nhat-ux28.sql (be.noFixedPr): hộp không có ô số
+  await a.click("#rpList .rp-item >> nth=0 >> [data-fix]"); await a.waitForSelector("#rpFix");
+  await a.fill("#rpPr", "431"); ad.ux28.final = await mark("#rpFixGo", "fixed", 1);
+  be.noFixedPr = true;
+  await a.click("#rpReload"); await a.waitForSelector("#rpBody .stats"); await a.selectOption("#rpSt", "all"); await wait(a, 100);
+  ad.ux28.noCol = { state: await a.$$eval("#rpList .rp-state", (x) => x.map((e) => e.textContent).join("|")) };
+  await a.click('#rpList .rp-item [data-st="new"]'); await until(a, () => nStatus("new") === 1); await wait(a, 200); // mở lại câu đã sửa để có câu Mới
+  await a.selectOption("#rpSt", "new"); await a.click("#rpList .rp-item >> nth=0 >> [data-fix]"); await a.waitForSelector("#rpFix");
+  ad.ux28.noCol.box = await fixBoxOf();
+  await a.click("#rpFixNo");
+  be.noFixedPr = false;
+  // trả lại trạng thái đã sửa kèm số 431 (máy chủ có cột)
+  await a.click("#rpReload"); await a.waitForSelector("#rpBody .stats");
+  await a.click("#rpList .rp-item >> nth=0 >> [data-fix]"); await a.waitForSelector("#rpFix"); await a.fill("#rpPr", "431"); await mark("#rpFixGo", "fixed", 1);
+  // câu “Giữ nguyên” đã xử lí từ 20 ngày trước (ngoài 14 ngày của dòng trên thẻ của con)
+  be.T.question_reports.filter((r) => r.status === "rejected").forEach((r) => (r.status_at = new Date(Date.now() + be.clock - 20 * 864e5).toISOString()));
   // trang học trong cùng thẻ không dùng phiên của trang admin; quay lại trang admin vẫn đăng nhập
   await a.goto(BASE + "/"); await a.waitForSelector("#loginForm");
   await a.goto(BASE + "/admin.html#/log"); await a.waitForSelector("#logList .item");
@@ -1215,6 +1259,64 @@ async function run(browser, scheme) {
   await a.click("#outBtn"); await a.waitForSelector("#adLogin");
   ad.out = await a.evaluate(() => !sessionStorage.getItem("onup_admin_auth"));
   await adm.close();
+  /* ---- UX28 (X84): câu con báo có người nhận, có hồi âm. Chủ app vừa ghi “Đã sửa” kèm số Pull Request cho một câu Bin báo (câu kia “Giữ
+     nguyên” từ 20 ngày trước); Phụ huynh tự báo một câu khi xem thử (chèn thẳng vào máy chủ giả). Phụ huynh mở app trên máy mới: thẻ của Bin
+     có dòng “Bin báo 1 câu sai · OnUp đã sửa 1” (câu Phụ huynh báo không tính), hồ sơ của Bin có #rpReports sau Gợi ý ôn tuần sau (nhãn
+     “Đã sửa <ngày>”, “Giữ nguyên”), tab Dữ liệu chỉ có câu Phụ huynh báo (“Chờ xem”), Cài đặt ghi “xem câu đã báo sai”. Bin mở app: Hôm nay
+     có #fixedNote ngay sau lời chào; dữ liệu đổi (vẽ lại) vẫn còn; sang tab khác rồi về, tải lại thì không còn. Máy chủ chưa chạy
+     cap-nhat-ux28.sql (be.noFixedPr): nhãn “Đã sửa” không có ngày, thẻ của con không có dòng câu đã báo. ---- */
+  c.ux28 = {};
+  const binRp = be.T.question_reports.filter((r) => r.profile_id === binId);
+  c.ux28.setup = binRp.length === 2 && binRp.filter((r) => r.status === "fixed" && r.fixed_pr === 431 && r.status_at).length === 1 && binRp.filter((r) => r.status === "rejected").length === 1;
+  be.T.question_reports.push({ id: nodeCrypto.randomUUID(), family_id: acc.id, profile_id: null, bank_id: "tv4-ck1-de1", q_key: "k-ph", q_text: "Câu Phụ huynh báo khi xem thử", reason: "typo", note: "",
+    status: "new", created_at: new Date(Date.now() + be.clock).toISOString(), fixed_pr: null, status_at: null });
+  const famDev = await device(), u8 = await famDev.newPage();
+  await u8.goto(BASE + "/"); await u8.waitForSelector("#loginForm");
+  await u8.fill("#lUser", "nha.bin"); await u8.fill("#lPass", PW2); await u8.click("#lGo"); await u8.waitForSelector(WHO);
+  await tile(u8, "Phụ huynh"); await u8.waitForSelector("#kids, #pwBox:not([hidden])");
+  if (await u8.$("#pwBox:not([hidden])")) { await u8.fill("#pwIn", PW2); await u8.click("#pwGo"); }
+  await u8.waitForSelector("#kids a.kid"); await wait(u8, 200);
+  const kidRp = () => u8.evaluate(() => [...document.querySelectorAll("#kids a.kid")].map((k) => k.querySelector("b").textContent + ":" + ((k.querySelector(".kid-rp") || {}).textContent || "")).join("|"));
+  c.ux28.card = await kidRp();
+  c.ux28.cardLook = await u8.evaluate(() => { const r = document.querySelector("#kids a.kid .kid-rp"); return !!r && !!r.querySelector("svg") && r.parentElement.matches("a.kid") && getComputedStyle(r).color === getComputedStyle(document.querySelector(".muted") || r).color && !r.closest("button"); });
+  await shot(u8, "c24-the-con-cau-bao");
+  await u8.click('#kids a.kid:has(b:text-is("Bin"))'); await u8.waitForSelector("#rpTips");
+  c.ux28.today = await u8.evaluate(() => { const d = new Date(); return d.getDate() + "/" + (d.getMonth() + 1); });
+  c.ux28.report = await u8.evaluate(() => { const b = document.querySelector("#rpReports"); return b && { after: b.previousElementSibling && b.previousElementSibling.id, noprint: b.classList.contains("noprint"), label: b.querySelector(".label").textContent,
+    items: [...b.querySelectorAll(".rp-item")].map((i) => i.querySelector("b").textContent.replace(/\s+/g, " ") + " · " + i.querySelector(".tag").textContent + " · " + i.querySelector(".muted").textContent).join("|"),
+    clamp: [...b.querySelectorAll(".rp-q2")].every((q) => getComputedStyle(q).webkitLineClamp === "2"), foot: b.querySelector(":scope > p.muted:last-child").textContent }; });
+  await shot(u8, "c25-ho-so-cau-bao");
+  await u8.locator("#rpReports").screenshot({ path: path.join(OUT, `c25b-cau-con-bao-${scheme}.png`) }); // riêng mục này, để đưa vào tài liệu
+  await u8.goto(BASE + "/#/admin/data"); await u8.waitForSelector("#migBox");
+  c.ux28.data = await u8.evaluate(() => { const b = document.querySelector("#reportsBox"); return b && { head: b.querySelector("h3").textContent, n: b.querySelectorAll(".rp-item").length, tag: [...b.querySelectorAll(".tag")].map((t) => t.textContent).join(),
+    meta: b.querySelector(".rp-item .muted").textContent, copy: !!b.querySelector("#copyReports") }; });
+  await u8.goto(BASE + "/#/admin/settings"); await u8.waitForSelector("#moreBox");
+  c.ux28.sub = await text(u8, '#moreBox a[href="#/admin/data"] .muted');
+  // Bin mở app trên máy này: lời cảm ơn một lần
+  await u8.click("#switchWho"); await u8.waitForSelector(WHO); await tile(u8, "Bin"); await pad(u8, "1357"); await u8.waitForSelector("text=Chào Bin");
+  c.ux28.note = await u8.evaluate(() => { const n = document.querySelector("#fixedNote"); return n && { text: n.textContent.replace(/\s+/g, " ").trim(), cls: n.className, afterHello: !!n.previousElementSibling && /Chào Bin/.test(n.previousElementSibling.textContent),
+    seen: JSON.parse(localStorage.getItem("ontap_fixed_seen_v1") || "{}") }; });
+  c.ux28.seenOk = !!c.ux28.note && JSON.stringify(c.ux28.note.seen) === JSON.stringify({ [binId]: binRp.filter((r) => r.status === "fixed").map((r) => r.id) });
+  await shot(u8, "c26-hom-nay-cau-da-sua");
+  await u8.evaluate(() => Store.refresh()); await wait(u8, 400);
+  c.ux28.redraw = !!(await u8.$("#fixedNote"));
+  await u8.click('#tabbar a[href="#/practice"]'); await u8.waitForSelector("#allPractice"); await u8.click('#tabbar a[href="#/home"]'); await u8.waitForSelector("text=Chào Bin");
+  c.ux28.back = !(await u8.$("#fixedNote"));
+  await u8.reload(); await u8.waitForSelector("text=Chào Bin"); await wait(u8, 200);
+  c.ux28.reload = !(await u8.$("#fixedNote"));
+  // máy chủ chưa chạy cap-nhat-ux28.sql: Phụ huynh thấy “Đã sửa” không có ngày, thẻ của con không có dòng câu đã báo
+  be.noFixedPr = true;
+  await u8.evaluate(() => localStorage.removeItem("ontap_fixed_seen_v1")); await u8.reload(); await u8.waitForSelector("text=Chào Bin"); await wait(u8, 200);
+  c.ux28.noCol = { note: !(await u8.$("#fixedNote")) };
+  await u8.goto(BASE + "/#/account"); await u8.waitForSelector("#switchWho"); await u8.click("#switchWho"); await u8.waitForSelector(WHO); await tile(u8, "Phụ huynh"); await u8.waitForSelector("#kids, #pwBox:not([hidden])");
+  if (await u8.$("#pwBox:not([hidden])")) { await u8.fill("#pwIn", PW2); await u8.click("#pwGo"); }
+  await u8.waitForSelector("#kids a.kid"); c.ux28.noCol.card = await kidRp();
+  await u8.click('#kids a.kid:has(b:text-is("Bin"))'); await u8.waitForSelector("#rpReports");
+  c.ux28.noCol.tags = await u8.$$eval("#rpReports .tag", (t) => t.map((x) => x.textContent).join());
+  be.noFixedPr = false;
+  await famDev.close();
+  be.T.question_reports = be.T.question_reports.filter((r) => r.q_key !== "k-ph");
+
   const libOf = (f) => { const s = fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8"); return [(/src:\s*"(https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^"]+)"/.exec(s) || [])[1], (/integrity:\s*"([^"]+)"/.exec(s) || [])[1]].join(" "); };
   ad.lib = /supabase-js@[\d.]+\/.* sha384-/.test(libOf("admin.html")) && libOf("admin.html") === libOf("js/store-supabase.js");
 
@@ -1240,10 +1342,10 @@ async function run(browser, scheme) {
     "K3: đề ngẫu nhiên (Đề trộn) rút 25 câu từ kho 106 câu (31 câu riêng và 3 đề, N1), kết quả lên máy chủ với ref_id là mã pool, lịch sử câu trên máy (cả câu tự luận)": /Mỗi lần một đề khác: 25 câu rút từ 106 câu của các đề/.test(c.k3.intro) && c.k3.kho === "106/25/25"
       && c.k3.again === "Làm đề khác" && c.k3.server && c.k3.hist === 25,
     "R1: link “Báo câu này sai” (≥ 44px) dưới lời giải và ở từng câu cần xem lại; hộp lí do mở tại chỗ; phải chọn lí do; gửi xong cảm ơn, link thành “Đã báo câu này”":
-      c.r1.link.h >= 44 && c.r1.link.text === "Báo câu này sai" && c.r1.link.inFb && c.r1.inline && /chọn một lí do/.test(c.r1.needReason) && /Cảm ơn bạn/.test(c.r1.done)
+      c.r1.link.h >= 44 && c.r1.link.text === "Báo câu này sai" && c.r1.link.inFb && c.r1.inline && /chọn một lí do/.test(c.r1.needReason) && c.r1.done === "Cảm ơn bạn! OnUp sẽ xem lại câu này và báo cho bố mẹ khi sửa xong."
       && c.r1.after === "true Đã báo câu này" && c.r1.result,
-    "R1: báo cáo lên máy chủ (hồ sơ con, gia đình, mã đề, mã câu, nội dung câu ≤ 500, ghi chú cắt 200, trạng thái mới); tab Dữ liệu liệt kê kèm trạng thái": c.r1.server && c.r1.row
-      && c.r1.data.n === 2 && c.r1.data.head === "Câu bị báo sai (2)" && c.r1.data.chips === "Mới,Mới" && !c.r1.data.copy && c.r1.data.who,
+    "R1: báo cáo lên máy chủ (hồ sơ con, gia đình, mã đề, mã câu, nội dung câu ≤ 500, ghi chú cắt 200, trạng thái mới); UX28: tab Dữ liệu không liệt kê câu con báo, Phụ huynh chưa báo câu nào thì không có mục, Cài đặt không ghi “xem câu đã báo sai”":
+      c.r1.server && c.r1.row && !c.r1.data.box && c.r1.data.sub === "Chuyển dữ liệu của bản lưu trên máy lên đám mây, tải file sao lưu",
     "TA2: đề Tiếng Anh: màn mở đề, câu hỏi, hộp hỏi khi rời, màn kết quả, thông báo lưu điểm bằng tiếng Anh, không có chữ tiếng Việt; kết quả lên máy chủ vẫn ghi môn Tiếng Anh": c.ta2.h1 === "English 6 · Mid-term 1 · Test 1" && c.ta2.lang === "en"
       && [c.ta2.open, c.ta2.fb, c.ta2.leave, c.ta2.exit, c.ta2.result, c.ta2.toast].every((t) => t && !CHU_VIET.test(t)) && /Choose a mode ?PracticeSee the answer and guide right after each question\. No timer\. ?Test mode · 45 minutesTimed like at school, scored when you finish\./.test(c.ta2.open)
       && /Report a problem$/.test(c.ta2.fb) && c.ta2.next === "Next question" && c.ta2.leave === "End practice and leave?Your answers so far will be saved. End practiceKeep practising Save and finish later →"
@@ -1408,12 +1510,27 @@ async function run(browser, scheme) {
     "admin: đặt lại mật khẩu, khóa, mở khóa, xóa (gõ đúng tên đăng nhập mới xóa được)": /8–72/.test(ad.shortPw) && ad.reset && ad.lock && ad.unlock && ad.delOff && ad.delOn && ad.deleted,
     "admin: nhật ký thao tác (mới nhất trước, ai làm) và nhật ký của từng tài khoản": ad.actor && ad.accLog === "Mở khóa,Khóa tài khoản,Tạo tài khoản"
       && ad.log === "Mở khóa · nha.bin | Xóa tài khoản · nha.tom | Khóa tài khoản · nha.tom | Đặt lại mật khẩu · nha.tom | Tạo tài khoản · nha.tom | Tạo tài khoản · nha.na | Khóa tài khoản · nha.bin | Tạo tài khoản · nha.bin",
-    "admin: tab Câu bị báo (gom theo câu, đếm số lần, lọc theo đề và trạng thái, Đã sửa / Bỏ qua / Mở lại)": ad.reports.st0.stats === "2 câu chưa xử lí | 2 câu bị báo | 2 lượt báo"
-      && ad.reports.st0.rows.length === 2 && ad.reports.st0.rows.every((r) => /^Toán 4 · Cuối kì I · Đề 1 · Mới · Đã sửa\/Bỏ qua$/.test(r)) && ad.reports.st0.banks === "Mọi đề,Toán 4 · Cuối kì I · Đề 1"
+    "admin: tab Câu bị báo (gom theo câu, đếm số lần, lọc theo đề và trạng thái, Đã sửa… / Giữ nguyên / Mở lại)": ad.reports.st0.stats === "2 câu chưa xử lí | 2 câu bị báo | 2 lượt báo"
+      && ad.reports.st0.rows.length === 2 && ad.reports.st0.rows.every((r) => /^Toán 4 · Cuối kì I · Đề 1 · Mới · Đã sửa…\/Giữ nguyên$/.test(r)) && ad.reports.st0.banks === "Mọi đề,Toán 4 · Cuối kì I · Đề 1"
       && ad.reports.st0.count === "2 câu" && ad.reports.st0.file && ad.reports.st0.reasons
       && ad.reports.st1.rows.length === 1 && /1 câu chưa xử lí/.test(ad.reports.st1.stats) && ad.reports.st1.count === "Thấy 1/2 câu" && ad.reports.fixedKey
       && ad.reports.st2.rows.length === 2 && ad.reports.st2.rows.some((r) => /Đã sửa · Mở lại$/.test(r)) && ad.reports.st3.rows.length === 2
       && ad.reports.reopened && ad.reports.rejected && ad.reports.rows === 1,
+    "UX28 (M5): trang admin: nút chính “Chép cho phiên sửa đề” chép mọi câu Mới (mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu), báo “Đã chép 2 câu”; “Đã sửa…” mở hộp ngay dưới câu (ô số Pull Request, dòng gia đình, con thấy gì, “Ghi đã sửa”, “Thôi”), “Thôi” đóng, số 0 bị từ chối; ghi số 431 lên máy chủ kèm lúc đổi; câu đã sửa ghi “Đã sửa · PR #431 · <ngày>”; mở lại bỏ số; máy chủ chưa chạy cap-nhat-ux28.sql: không có ô số, “Đã sửa”, “Giữ nguyên” không ngày":
+      ad.ux28.copyBtn === "btn main | Chép cho phiên sửa đề | 2 câu mới" && ad.ux28.toast === "Đã chép 2 câu" && ad.ux28.clipOk
+      && ad.ux28.box && ad.ux28.box.inItem && ad.ux28.box.label === "Số Pull Request đã gộp vào main" && ad.ux28.box.ph === "ví dụ: 431" && ad.ux28.box.btns === "Ghi đã sửa*,Thôi" && ad.ux28.box.focus === "rpPr" && ad.ux28.box.acts === 0
+      && ad.ux28.box.line === `Gia đình thấy “Đã sửa ${ad.ux28.today.replace(/\/\d+$/, "")}”; con thấy lời cảm ơn khi mở app.` && ad.ux28.cancel && ad.ux28.bad === "Số Pull Request là số nguyên lớn hơn 0, ví dụ 431." && ad.ux28.cleared
+      && ad.ux28.server && ad.ux28.state === "Đã sửa · PR #431 · " + ad.ux28.today && ad.ux28.reopen && ad.ux28.final
+      && ad.ux28.noCol.state === "Đã sửa|Giữ nguyên" && ad.ux28.noCol.box && ad.ux28.noCol.box.label === "" && /^Gia đình thấy “Đã sửa”\. Máy chủ chưa chạy supabase\/cap-nhat-ux28\.sql/.test(ad.ux28.noCol.box.line),
+    "UX28 (M2–M4): thẻ của Bin “Bin báo 1 câu sai · OnUp đã sửa 1” (lá cờ, chữ muted, trong link của thẻ; câu “Giữ nguyên” 20 ngày trước, câu Phụ huynh báo không tính); hồ sơ của Bin có #rpReports (không in) sau Gợi ý ôn tuần sau: “Đã sửa <ngày>”, “Giữ nguyên”, câu tối đa hai dòng; tab Dữ liệu chỉ còn câu Phụ huynh báo; Bin thấy #fixedNote sau lời chào một lần (vẽ lại vẫn còn; về lại Hôm nay, tải lại thì không); máy chủ chưa có cột: không ngày, không dòng, không lời cảm ơn":
+      c.ux28.setup && c.ux28.card.split("|").every((x) => (/^Bin:/.test(x) ? x === "Bin:Bin báo 1 câu sai · OnUp đã sửa 1" : /:$/.test(x))) && c.ux28.card.includes("Bin:Bin báo") && c.ux28.cardLook
+      && !!c.ux28.report && c.ux28.report.after === "rpTips" && c.ux28.report.noprint && c.ux28.report.label === "Câu Bin báo sai" && c.ux28.report.clamp
+      && c.ux28.report.items === `Toán 4 · Cuối kì I · Đề 1 · Đã sửa ${c.ux28.today} · Câu hỏi khó hiểu · Bin báo ${c.ux28.today}|Toán 4 · Cuối kì I · Đề 1 · Giữ nguyên · Đáp án sai · Bin báo ${c.ux28.today}`
+      && c.ux28.report.foot === "OnUp xem từng câu. Câu sửa xong thì Bin thấy lời cảm ơn khi mở app. Câu đúng rồi thì ghi “Giữ nguyên”."
+      && !!c.ux28.data && c.ux28.data.head === "Câu bạn báo sai (1)" && c.ux28.data.n === 1 && c.ux28.data.tag === "Chờ xem" && /^Lỗi chính tả · bạn báo \d+\/\d+$/.test(c.ux28.data.meta) && !c.ux28.data.copy
+      && c.ux28.sub === "Chuyển dữ liệu của bản lưu trên máy lên đám mây, tải file sao lưu, xem câu đã báo sai"
+      && !!c.ux28.note && c.ux28.note.text === "Câu bạn báo ở Toán 4 · Cuối kì I · Đề 1 đã được sửa. Cảm ơn bạn!" && c.ux28.note.cls === "fb ok" && c.ux28.note.afterHello && c.ux28.seenOk
+      && c.ux28.redraw && c.ux28.back && c.ux28.reload && c.ux28.noCol.note && c.ux28.noCol.card.split("|").every((x) => /:$/.test(x)) && c.ux28.noCol.tags === "Đã sửa,Giữ nguyên",
     "admin: đăng xuất; CAPTCHA (khi bật) khi đăng nhập": ad.out && (!withCaptcha || ad.captcha === "adCaptcha,adCaptcha,adCaptcha"),
     "admin: không đi qua service worker; cùng bản supabase-js với trang học": ad.swSkip && ad.lib,
     "Lịch các khối mới: tài khoản cũ (lịch khối 4, 6) mở bản mới: máy chủ chưa chạy cap-nhat-lich.sql thì lịch giữ nguyên, không lỗi; có cột thì kì thi của khối 5, 7–12 (thi vào 10, tốt nghiệp) lên máy chủ, mốc năm học thêm khối (tet-2027 không thêm lại khối 6), gk1-l4 giữ ngày đã sửa, ioe-qg không quay lại, het-hk1 sang 18/1; mở lại không chép lần hai; kì mới bố mẹ xóa không quay lại; tab Lịch thi không có khối chưa bật":
