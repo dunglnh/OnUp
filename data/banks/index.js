@@ -2682,6 +2682,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta8-gk2-de1", "ta8-gk2-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 7 · Environmental Protection": [2, 2, 2], "Unit 8 · Shopping": [3, 2, 2],
       "Unit 9 · Natural Disasters": [2, 2, 2], "Reading": [1, 1, 1] } } },
+  { id: "ta8-ck2-de1", title: "Tiếng Anh 8 · Cuối năm · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
+  { id: "ta8-ck2-de2", title: "Tiếng Anh 8 · Cuối năm · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
+  { id: "ta8-ck2-ngau-nhien", title: "Tiếng Anh 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js",
+    pool: { from: ["ta8-ck2-de1", "ta8-ck2-de2"], matrix: {
+      "Pronunciation": [1, 1, 0], "Unit 7 · Environmental Protection": [1, 1, 0], "Unit 8 · Shopping": [1, 0, 1],
+      "Unit 9 · Natural Disasters": [1, 1, 0], "Unit 10 · Communication in the Future": [2, 1, 1], "Unit 11 · Science and Technology": [1, 2, 2],
+      "Unit 12 · Life on Other Planets": [2, 1, 2], "Reading": [1, 1, 1] } } },
   /* KHTN 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 8, Bài 1–19; Phiên N8-ck1-khtn). Khối 8 chưa bật nên đề chưa
      hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 18 chủ đề theo tên bài (Bài 14 thực hành không có chủ đề riêng): Bài 1 2 câu, Chương I 9 câu, Chương II 5 câu,
@@ -3197,10 +3204,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Sinh vật Việt Nam", 10, "gk2"]
   ],
   "8-ta.js": [
-    ["Pronunciation", 20, "ck1 gk2"], ["Unit 1 · Leisure Time", 16, "ck1"], ["Unit 2 · Life in the Countryside", 12, "ck1"],
+    ["Pronunciation", 28, "ck1 gk2 ck2"], ["Unit 1 · Leisure Time", 16, "ck1"], ["Unit 2 · Life in the Countryside", 12, "ck1"],
     ["Unit 3 · Teenagers", 12, "ck1"], ["Unit 4 · Ethnic Groups of Viet Nam", 16, "ck1"], ["Unit 5 · Our Customs and Traditions", 12, "ck1"],
-    ["Unit 6 · Lifestyles", 12, "ck1"], ["Reading", 24, "ck1 gk2"], ["Unit 7 · Environmental Protection", 24, "gk2"],
-    ["Unit 8 · Shopping", 28, "gk2"], ["Unit 9 · Natural Disasters", 24, "gk2"]
+    ["Unit 6 · Lifestyles", 12, "ck1"], ["Reading", 36, "ck1 gk2 ck2"], ["Unit 7 · Environmental Protection", 32, "gk2 ck2"],
+    ["Unit 8 · Shopping", 36, "gk2 ck2"], ["Unit 9 · Natural Disasters", 32, "gk2 ck2"], ["Unit 10 · Communication in the Future", 16, "ck2"],
+    ["Unit 11 · Science and Technology", 20, "ck2"], ["Unit 12 · Life on Other Planets", 20, "ck2"]
   ],
   "8-tin.js": [
     ["Lược sử công cụ tính toán", 8, "ck1"], ["Thông tin trong môi trường số", 8, "ck1"],
