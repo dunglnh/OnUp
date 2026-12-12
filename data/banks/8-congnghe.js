@@ -555,7 +555,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Giới thiệu về thiết kế kĩ thuật", type: "mc", q: "Theo Bảng 18.1, kiến trúc sư cảnh quan tìm giải pháp cho những vấn đề nào?",
         o: ["Chức năng, chất lượng của môi trường bên ngoài", "Hệ thống điện, nước, điều hoà ở bên trong toà nhà", "Kích thước, màu sắc của quần áo", "Động cơ, nhiên liệu của máy bay"],
         x: "Theo Bảng 18.1, kiến trúc sư cảnh quan tìm giải pháp tốt nhất cho chức năng, chất lượng của môi trường bên ngoài (công viên, đường phố…) rồi đưa ra thiết kế, bản vẽ, kế hoạch.", lv: 1 },
-      { topic: "Giới thiệu về thiết kế kĩ thuật", type: "mc", q: "Một hãng xe thiết kế mẫu xe máy chạy điện để thay cho xe chạy xăng. Sản phẩm này chủ yếu nhằm khắc phục điều gì?",
+      { topic: "Giới thiệu về thiết kế kĩ thuật", type: "mc", q: "Một hãng xe thiết kế mẫu xe máy chạy điện để thay cho xe chạy xăng. Mẫu xe này chủ yếu nhằm mục đích gì?",
         o: ["Giảm khí thải làm ô nhiễm không khí", "Làm cho đường phố rộng ra", "Giúp người đi xe không cần đội mũ bảo hiểm", "Làm xe máy chạy được trên mặt nước"],
         x: "Xe máy điện không đốt xăng nên giảm khí thải ra không khí; đây là ví dụ về thiết kế kĩ thuật khắc phục một khó khăn của đời sống.", lv: 2 }
     ]
