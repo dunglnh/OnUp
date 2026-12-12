@@ -394,7 +394,7 @@
       <section class="sec">
         <div class="row between"><h2>Tài khoản</h2><button class="btn sm" data-go="#/new">+ Tạo tài khoản</button></div>
         <div class="form">
-          <label class="field"><span>Tìm</span><input id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Tên đăng nhập, tên, ghi chú" value="${esc(filter.q)}"></label>
+          <label class="field"><span>Tìm</span><input id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Tên đăng nhập, tên gia đình, ghi chú" value="${esc(filter.q)}"></label>
           <label class="field"><span>Lọc</span><select id="st">${ST.map(([k, t]) => `<option value="${k}" ${filter.st === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         </div>
         <p class="small muted" id="count" aria-live="polite"></p>
@@ -458,7 +458,7 @@
       <form class="panel" id="cForm" autocomplete="off">
         <div class="form">
           <label class="field"><span>Tên đăng nhập</span><input id="cUser" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" placeholder="ví dụ: nha.bin" required></label>
-          <label class="field"><span>Tên hiển thị <span class="opt-note">(không bắt buộc)</span></span><input id="cName" maxlength="80" placeholder="ví dụ: Nhà Bin"></label>
+          <label class="field"><span>Tên gia đình <span class="opt-note">(phụ huynh sửa được)</span></span><input id="cName" maxlength="80" placeholder="ví dụ: Nhà Bin"></label>
           ${pwField("cPass", "Mật khẩu tạm (gợi ý sẵn, sửa được)")}
           <label class="field full"><span>Ghi chú <span class="opt-note">(chỉ bạn đọc được)</span></span><textarea id="cNote" class="note-in" maxlength="2000" placeholder="ví dụ: Mẹ Lan, Zalo 0912 345 678"></textarea></label>
         </div>
@@ -499,7 +499,7 @@
     }
     const locked = a.status === "locked", u = esc(a.username);
     view.innerHTML = `<div class="stack"><button class="linkbtn" data-go="#/">← Danh sách tài khoản</button>
-      <div><h1 class="wrap">${u}</h1><span class="muted">${esc(a.display_name || "Chưa có tên hiển thị")}</span></div>
+      <div><h1 class="wrap">${u}</h1><span class="muted">${esc(a.display_name || "Chưa có tên gia đình")}</span></div>
       ${flash || ""}
       <section class="panel" id="quick"><h2>Xem nhanh</h2>
         <dl class="kv">

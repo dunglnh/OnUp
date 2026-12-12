@@ -103,6 +103,14 @@
   const avIn = (a) => (isArt(a) ? `<img class="art" src="icons/avatars/${a}.svg" alt="">` : esc(a || "🙂"));
   const avatar = (u, lg) => `<span class="av${lg ? " lg" : ""}" aria-hidden="true">${avIn(u.avatar)}</span>`;
   const gradeTxt = (u) => (u.role === "student" ? "Lớp " + u.grade + (u.className ? " · " + u.className : "") : Store.ROLES[u.role]);
+  /* Tên vai của người lớn ở bản đám mây (Phiên UX27, X83): tên của người dùng ảo vai "admin" ("Phụ huynh", js/store-supabase.js), không
+     viết cứng ở từng màn, để sau này thêm vai khác (ví dụ "Giáo viên") cùng kiểu; chưa đăng nhập thì Store.ROLES.admin. areaName: tên khu
+     của vai ("Khu phụ huynh"; low: viết thường giữa câu). Câu nói với con vẫn gọi "bố mẹ"; câu nói với người lớn xưng "bạn", không gọi tên vai. */
+  const adultName = () => (Store.users("admin")[0] || {}).name || Store.ROLES.admin;
+  const areaName = (low) => (low ? "khu " : "Khu ") + adultName().toLocaleLowerCase("vi");
+  // Năm học ghi ở Lịch thi: bản đám mây theo lịch mặc định (data/calendar-2026-2027.js, UX27), không đọc families.school_year;
+  // bản lưu trên máy theo Thông tin chung của quản trị.
+  const yearTxt = () => (Store.cloud ? "" : Store.settings().schoolYear) || window.ONTAP_SCHOOL_YEAR || "";
   function emojiPicker(sel) {
     return `<div class="emojis" role="group" aria-label="Chọn hình đại diện">${AVATARS.map((a) => `<button type="button" data-emo="${a}" aria-pressed="${a === sel}"${isArt(a) ? ` aria-label="${ART[a]}"` : ""}>${avIn(a)}</button>`).join("")}</div>`;
   }
@@ -699,13 +707,14 @@
     const m = /^#\/vao\/([^/?#]+)/.exec(location.hash || ""), target = m ? Store.user(decodeURIComponent(m[1])) : null;
     if (needsEntry(target, c)) { if (c.isParent(target.id) && Store.parentUnlocked()) { loginEnter(target.id); return; } renderEnter(target, c); return; } // Phụ huynh vừa nhập mật khẩu: vào thẳng như khi chạm ô
     if (m) { try { history.replaceState(null, "", "#/"); } catch (e) { /* vẫn hiện danh sách */ } } // mã lạ hoặc hồ sơ không có PIN: về danh sách
-    const groups = cloud ? [["student", "Con"], ["admin", "Bố mẹ"]] : [["student", "Học sinh"], ["parent", "Phụ huynh"], ["admin", "Quản trị"]];
+    // Bản đám mây (UX27, K1): nhóm "Con" có nhãn; ô Phụ huynh đứng riêng ở nhóm không nhãn bên dưới (cách nhóm Con 24px: .stack + .sec).
+    const groups = cloud ? [["student", "Con"], ["admin", ""]] : [["student", "Học sinh"], ["parent", "Phụ huynh"], ["admin", "Quản trị"]];
     const sub = (u) => (cloud && u.role === "admin" ? (quick ? "Nhập mã mở nhanh" : "Nhập mật khẩu") : gradeTxt(u));
     const last = Store.user(Store.lastUserId()) ? Store.lastUserId() : null;
     view.innerHTML = `<div class="stack">
       <div><h1>${cloud ? "Ai đang học?" : "Xin chào!"}</h1><p class="muted">${esc(Store.settings().schoolName || (cloud ? "Chọn hồ sơ của bạn." : "Chọn tên của bạn để bắt đầu."))}</p></div>
-      ${cloud && !Store.users("student").length ? `<div class="notice">Chưa có hồ sơ con. Bố mẹ chọn “Phụ huynh” để thêm hồ sơ cho con.</div>` : ""}
-      ${groups.map(([role, name]) => { const us = Store.users(role); return us.length ? `<section class="sec"><div class="label">${name}</div><div class="tiles">${us.map((u) => `<button class="tile" data-u="${esc(u.id)}" aria-pressed="${u.id === last}">${avatar(u, true)}<span class="nm">${esc(u.name)}</span><span class="small muted">${esc(sub(u))}</span></button>`).join("")}</div></section>` : ""; }).join("")}</div>`;
+      ${cloud && !Store.users("student").length ? `<div class="notice">Chưa có hồ sơ con. Chọn “${esc(adultName())}” để thêm hồ sơ cho con.</div>` : ""}
+      ${groups.map(([role, name]) => { const us = Store.users(role); return us.length ? `<section class="sec">${name ? `<div class="label">${name}</div>` : ""}<div class="tiles">${us.map((u) => `<button class="tile" data-u="${esc(u.id)}" aria-pressed="${u.id === last}">${avatar(u, true)}<span class="nm">${esc(u.name)}</span><span class="small muted">${esc(sub(u))}</span></button>`).join("")}</div></section>` : ""; }).join("")}</div>`;
     $$(".tile").forEach((t) => (t.onclick = () => {
       const id = t.dataset.u, u = Store.user(id);
       if (!u) return;
@@ -720,21 +729,22 @@
   function renderEnter(u, c) {
     const { cloud, quick } = c, parentIn = c.isParent(u.id), id = u.id;
     let usePw = false, busy = false; // usePw: Phụ huynh có mã mở nhanh nhưng chọn nhập mật khẩu
-    const sub = u.role === "student" ? gradeTxt(u) : cloud ? [Store.settings().schoolName, Store.username()].filter(Boolean).join(" · ") : Store.ROLES[u.role];
+    // Phụ huynh bản đám mây (UX27, K2): dòng dưới tên chỉ là tên gia đình (trống thì không có dòng), không ghi tên đăng nhập
+    const sub = u.role === "student" ? gradeTxt(u) : cloud ? Store.settings().schoolName || "" : Store.ROLES[u.role];
     view.innerHTML = `<div class="stack enter" id="enterBox">
       <button class="linkbtn" type="button" id="toList">← Chọn hồ sơ khác</button>
-      <div class="enter-who" id="pinWho">${avatar(u, true)}<b>${esc(u.name)}</b><span class="muted">${nb(esc(sub))}</span></div>
+      <div class="enter-who" id="pinWho">${avatar(u, true)}<b>${esc(u.name)}</b>${sub ? `<span class="muted">${nb(esc(sub))}</span>` : ""}</div>
       ${pinBoxHTML()}
       ${parentIn ? `<form class="panel" id="pwBox" hidden autocomplete="on">
         <input type="text" name="username" autocomplete="username" value="${esc(Store.username())}" hidden>
-        <label class="field"><span>Mật khẩu của bố mẹ</span><input id="pwIn" type="password" autocomplete="current-password" maxlength="72"></label>
+        <label class="field"><span>Mật khẩu</span><input id="pwIn" type="password" autocomplete="current-password" maxlength="72"></label>
         <div class="captcha" id="pwCaptcha"></div>
         <div id="pwErr" aria-live="assertive"></div>
-        <button class="btn main lg" type="submit" id="pwGo">Vào khu phụ huynh</button>
+        <button class="btn main lg" type="submit" id="pwGo">Vào ${esc(areaName(true))}</button>
         ${contactLine("Quên mật khẩu?")}
         ${quick ? `<div class="row" style="justify-content:center"><button type="button" class="linkbtn" id="pwToPin">Dùng mã mở nhanh</button></div>` : ""}
       </form>` : ""}
-      ${u.role === "admin" ? "" : `<p class="small muted enter-help" id="pinHelp">Quên mã PIN? ${cloud ? "Nhờ bố mẹ đặt lại trong Khu phụ huynh → Cài đặt → Hồ sơ con." : "Nhờ quản trị đặt lại trong Quản trị → Tài khoản."}</p>`}
+      ${u.role === "admin" ? "" : `<p class="small muted enter-help" id="pinHelp">Quên mã PIN? ${cloud ? `Nhờ bố mẹ đặt lại trong ${esc(areaName())} → Cài đặt → Hồ sơ con.` : "Nhờ quản trị đặt lại trong Quản trị → Tài khoản."}</p>`}
     </div>`;
     const box = wirePinBox(submit, probe), here = $("#enterBox");
     wireReveal(view);
@@ -833,9 +843,9 @@
     drawWho(null);
     // Máy còn dữ liệu của bản lưu trên máy (có học sinh) mà chưa chuyển lên đám mây: nhắc ngay trên form (Phiên S1).
     const loc = Store.localData(), kids = loc ? loc.users.filter((x) => x.role === "student").length : 0;
-    const oldData = kids && !Store.migratedAt() ? `<div class="notice" id="oldData">Máy này còn dữ liệu ôn tập cũ (${kids} học sinh, ${(loc.results || []).length} kết quả). Đăng nhập tài khoản gia đình, rồi vào Khu phụ huynh → Cài đặt → Chuyển dữ liệu và sao lưu.</div>` : "";
+    const oldData = kids && !Store.migratedAt() ? `<div class="notice" id="oldData">Máy này còn dữ liệu ôn tập cũ (${kids} học sinh, ${(loc.results || []).length} kết quả). Đăng nhập tài khoản gia đình, rồi vào ${esc(areaName())} → Cài đặt → Chuyển dữ liệu và sao lưu.</div>` : "";
     view.innerHTML = `<div class="stack">
-      <div><h1>Xin chào!</h1><p class="muted">Bố mẹ đăng nhập bằng tài khoản được cấp. Sau đó con chọn hồ sơ của mình để học.</p></div>
+      <div><h1>Xin chào!</h1><p class="muted">Đăng nhập bằng tài khoản OnUp cấp cho gia đình. Sau đó con chọn hồ sơ của mình để học.</p></div>
       ${oldData}
       <form class="panel" id="loginForm" autocomplete="on">
         <label class="field"><span>Tên đăng nhập</span><input id="lUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" required></label>
@@ -983,7 +993,7 @@
     const u = Store.sessionUser() || {};
     if (u.role === "admin") return Store.cloud ? { t: "Bạn có thể nhập đề ở Cài đặt → Đề tự soạn.", btn: `<a class="btn main" id="toMyBanks" href="#/admin/banks">Mở Đề tự soạn</a>` }
       : { t: "Bạn có thể nhập đề ở tab Ngân hàng đề.", btn: `<a class="btn main" id="toMyBanks" href="#/admin/banks">Mở Ngân hàng đề</a>` };
-    return { t: Store.cloud && u.role === "student" ? "Bố mẹ có thể nhập đề trong Khu phụ huynh." : "Nhờ thầy cô nhập đề trong mục Quản trị." };
+    return { t: Store.cloud && u.role === "student" ? `Bố mẹ có thể nhập đề trong ${areaName()}.` : "Nhờ thầy cô nhập đề trong mục Quản trị." };
   }
   const noBanksBox = (id, grade) => { const x = noBanks(); return emptyBox(id, "hai-cau-xam", `Chưa có bài ôn cho lớp ${+grade}`, esc(x.t), x.btn); };
   // Câu s đứng sau đoạn chữ t: t chưa kết thúc bằng dấu chấm (hay ? ! …) thì thêm dấu chấm trước s; t trống thì chỉ có s (Phiên UX9b, X49).
@@ -2073,7 +2083,7 @@
     const evs = (calGrade ? Store.events(calGrade) : shownEvents(Store.events(), gl)).filter((e) => !fixed || (e.kind !== "moc" && status(e) !== "past"));
     const { months, undated } = byMonth(evs);
     const student = u.role === "student" ? u : null, results = student ? Store.resultsFor(u.id) : []; // mọi kết quả, cả tự chấm (progressOf)
-    const year = esc(Store.settings().schoolYear || "2026–2027");
+    const year = esc(yearTxt()); // bản đám mây: năm học của lịch mặc định (UX27)
     view.innerHTML = `<div class="stack">
       ${fixed ? "" : `<div class="row between">${back("#/home", "Trang chính")}${u.role === "admin" ? `<a class="btn sm" href="#/admin/event/new">+ Thêm kì thi</a>` : ""}</div>`}
       ${fixed ? `<div><h1>Lịch thi lớp ${fixed}</h1><p class="muted small">Năm học ${year}. Ngày dự kiến sẽ đổi khi trường báo lịch.</p></div>`
@@ -2508,9 +2518,10 @@
   }
 
   /* ================= QUẢN TRỊ ================= */
-  /* Bản lưu trên máy: năm tab quản trị của thầy cô (ADMIN_TABS). Bản đám mây gọi phần này là "Khu phụ huynh" với ba mục (PARENT_TABS,
-     Phiên UX2): Các con (mặc định; thẻ từng con, kidCard) · Lịch thi (xem và sửa ngày ở cùng một chỗ, parentCalendar) · Cài đặt (hồ sơ con,
-     đề tự soạn, thông tin chung, rồi hai trang con: Chuyển dữ liệu và sao lưu #/admin/data, Tài khoản #/account). #/admin/users (địa chỉ cũ)
+  /* Bản lưu trên máy: năm tab quản trị của thầy cô (ADMIN_TABS). Bản đám mây gọi phần này là "Khu phụ huynh" (areaName, UX27) với ba mục
+     (PARENT_TABS, Phiên UX2): Các con (mặc định; thẻ từng con, kidCard) · Lịch thi (xem và sửa ngày ở cùng một chỗ, parentCalendar) · Cài đặt
+     (hồ sơ con, nhắc con ôn bài, đề tự soạn, rồi hai trang con: Chuyển dữ liệu và sao lưu #/admin/data, Tài khoản #/account; tên gia đình sửa
+     ở trang Tài khoản, #famBox, UX27). #/admin/users (địa chỉ cũ)
      về Cài đặt; #/admin/banks là trang "Đề tự soạn" (đề tự nhập trước, đề có sẵn thu gọn) với tab Cài đặt đang chọn. */
   const ADMIN_TABS = [["overview", "Tổng quan"], ["users", "Tài khoản"], ["events", "Lịch thi"], ["banks", "Ngân hàng đề"], ["data", "Dữ liệu"]];
   const PARENT_TABS = [["overview", "Các con"], ["events", "Lịch thi"], ["settings", "Cài đặt"]];
@@ -2518,7 +2529,7 @@
   const adminKeys = () => (Store.cloud ? PARENT_TABS.map(([k]) => k).concat(Object.keys(SETTINGS_SUB)) : ADMIN_TABS.map(([k]) => k));
   function adminTabs(cur) {
     const tabs = Store.cloud ? PARENT_TABS : ADMIN_TABS, on = Store.cloud ? SETTINGS_SUB[cur] || cur : cur;
-    return `<div class="tabs" role="group" aria-label="${Store.cloud ? "Mục trong khu phụ huynh" : "Mục quản trị"}">${tabs.map(([k, t]) => `<button data-go="#/admin/${k}" aria-pressed="${k === on}">${t}</button>`).join("")}</div>`;
+    return `<div class="tabs" role="group" aria-label="${Store.cloud ? "Mục trong " + esc(areaName(true)) : "Mục quản trị"}">${tabs.map(([k, t]) => `<button data-go="#/admin/${k}" aria-pressed="${k === on}">${t}</button>`).join("")}</div>`;
   }
   const fullMsg = () => `Tài khoản đã có đủ ${(Store.plan() || {}).maxChildren || 0} hồ sơ con theo gói hiện tại.`;
   const itemLink = (href, title, sub, lead) => `<a class="item" href="${href}" style="color:inherit;text-decoration:none">${lead || ""}<span class="grow"><b>${title}</b><span class="small muted">${sub}</span></span><span aria-hidden="true">›</span></a>`;
@@ -2537,7 +2548,7 @@
     const act = (e) => `<div class="ev-act">${e.kind !== "moc" && (e.tentative || !e.start) ? `<button class="linkbtn" data-fix="${esc(e.id)}">Trường đã báo lịch? ${e.start ? "Sửa" : "Thêm"} ngày</button>`
       : `<a class="linkbtn" href="#/admin/event/${esc(e.id)}">${e.kind === "moc" ? "Sửa" : "Sửa ngày, bài ôn"}</a>`}</div>`;
     const row = (e) => eventRow(e, { grade: calGrade || null }) + act(e);
-    return `<div class="row between"><p class="muted small" style="flex:1">Năm học ${esc(Store.settings().schoolYear || "2026–2027")}. Kì thi “Dự kiến” sẽ được cập nhật khi trường thông báo: bấm “Trường đã báo lịch? Sửa ngày” ngay dưới kì thi đó.</p><a class="btn main sm" href="#/admin/event/new">+ Thêm kì thi</a></div>
+    return `<div class="row between"><p class="muted small" style="flex:1">Năm học ${esc(yearTxt())}. Kì thi “Dự kiến” sẽ được cập nhật khi trường thông báo: bấm “Trường đã báo lịch? Sửa ngày” ngay dưới kì thi đó.</p><a class="btn main sm" href="#/admin/event/new">+ Thêm kì thi</a></div>
       ${gl.length > 1 ? `<div class="tabs" role="group" aria-label="Chọn khối">${[[0, gl.length === 2 ? "Cả hai khối" : "Mọi khối"]].concat(gl.map((g) => [g, tabLabel(g)])).map(([g, t]) => `<button data-g="${g}" aria-pressed="${calGrade === g}">${nb(esc(t))}</button>`).join("")}</div>` : ""}
       <div class="timeline" id="parentCal">${monthsHTML(months, row)}
         ${undated.length ? `<div class="month">Chưa có lịch</div>${undated.map(row).join("")}` : ""}
@@ -2588,21 +2599,17 @@
         <section class="sec"><h2>Học sinh</h2>${studs.length ? `<div class="list">${studs.map(childCard).join("")}</div>` : `<div class="panel">Chưa có học sinh. <div class="row"><a class="btn main" href="#/admin/user/new?role=student">Thêm học sinh</a></div></div>`}</section>`
         + shownGrades().map((g) => { const n = nextEvent(g); return n ? `<section class="sec"><h2>${nb("Kì thi tiếp theo · " + esc(gradeName(g)))}</h2><div class="timeline">${eventRow(n, { grade: g })}</div></section>` : ""; }).join("");
     } else if (tab === "settings") {
-      const us = Store.users("student"), full = !Store.can("addChild"), st = Store.settings(), mine = Store.banks().filter((b) => !b.seed);
+      const us = Store.users("student"), full = !Store.can("addChild"), mine = Store.banks().filter((b) => !b.seed);
       body = `<section class="panel" id="kidsBox"><div class="row between"><h3>Hồ sơ con (${us.length}/${(Store.plan() || {}).maxChildren || 0})</h3>${full ? "" : `<a class="btn sm" href="#/admin/user/new?role=student">+ Thêm</a>`}</div>
           ${us.length ? `<div class="list">${us.map(kidRow).join("")}</div>` : `<p class="small muted">Chưa có hồ sơ con.</p>`}
           ${full ? `<p class="small muted">${esc(fullMsg())} Xóa bớt hồ sơ không dùng nữa để thêm hồ sơ mới.</p>` : ""}
-          <p class="small muted">Mã PIN 4 số giúp anh em không vào nhầm hồ sơ của nhau. Đây không phải mật khẩu: muốn giữ dữ liệu an toàn thì giữ kín mật khẩu của bố mẹ.</p></section>
+          <p class="small muted">Mã PIN 4 số giúp anh em không vào nhầm hồ sơ của nhau. Đây không phải mật khẩu: muốn giữ dữ liệu an toàn thì giữ kín mật khẩu đăng nhập.</p></section>
         ${us.length ? studyRemindCard() : ""}
         <section class="panel" id="banksBox"><h3>Đề tự soạn</h3>
           <p class="small">${mine.length ? `Bạn đã nhập ${mine.length} đề.` : "Bạn chưa nhập đề nào."} Dán câu hỏi từ Word, Zalo, sách bài tập; app tự nhận dạng các dạng câu. Đề có sẵn của app xem ở cùng chỗ.</p>
           <div class="row"><a class="btn sm" href="#/admin/banks">Xem đề tự soạn</a><a class="btn main sm" href="#/admin/bank/new">+ Nhập đề</a></div></section>
-        <section class="panel" id="infoBox"><h3>Thông tin chung</h3><div class="form">
-          <label class="field"><span>Tên gia đình</span><input id="dSchool" value="${esc(st.schoolName || "")}" maxlength="80" placeholder="Ví dụ: Nhà Bin"></label>
-          <label class="field"><span>Năm học</span><input id="dYear" value="${esc(st.schoolYear || "")}" maxlength="20"></label></div>
-          <div class="row"><button class="btn sm" id="dSave">Lưu</button></div></section>
         <div class="list" id="moreBox">${itemLink("#/admin/data", "Chuyển dữ liệu và sao lưu", "Chuyển dữ liệu của bản lưu trên máy lên đám mây, tải file sao lưu, xem câu đã báo sai")}
-          ${itemLink("#/account", "Tài khoản", `Tên đăng nhập ${esc(Store.username())} · đổi mật khẩu, mã mở nhanh, đăng xuất khỏi máy này`)}</div>`;
+          ${itemLink("#/account", "Tài khoản", "Tên gia đình, mật khẩu, mã mở nhanh, đăng xuất khỏi máy này")}</div>`;
     } else if (tab === "users") {
       const sect = (role, name) => { const us = Store.users(role); return `<section class="sec"><div class="row between"><h2>${name} (${us.length})</h2><a class="btn sm" href="#/admin/user/new?role=${role}">+ Thêm</a></div>${us.length ? `<div class="list">${us.map((x) => `<a class="item" href="#/admin/user/${esc(x.id)}" style="color:inherit;text-decoration:none">${avatar(x)}<span class="grow"><b>${esc(x.name)}</b><span class="small muted">${esc(gradeTxt(x))}${role === "student" ? " · Phụ huynh: " + esc((x.parentIds || []).map((p) => (Store.user(p) || {}).name).filter(Boolean).join(", ") || "chưa gắn") : role === "parent" ? " · Con: " + esc(Store.childrenOf(x.id).map((c) => c.name).join(", ") || "chưa gắn") : ""}</span></span><span aria-hidden="true">›</span></a>`).join("")}</div>` : `<div class="panel muted">Chưa có.</div>`}</section>`; };
       body = sect("student", "Học sinh") + sect("parent", "Phụ huynh") + sect("admin", "Quản trị");
@@ -2652,7 +2659,7 @@
         <section class="panel"><h3>Xóa toàn bộ dữ liệu</h3><p class="small">Xóa mọi tài khoản, kết quả và lịch đã sửa trên máy này. Không hoàn tác được.</p>
           <div class="row"><button class="btn danger sm" id="dWipe">Xóa toàn bộ…</button></div><div id="wipeArea"></div></section>`;
     }
-    view.innerHTML = `<div class="stack"><div class="row between"><div><h2>${cloud ? "Khu phụ huynh" : "Quản trị"}</h2><span class="muted">${esc(Store.settings().schoolName || "")}</span></div>${cloud ? `<button class="btn ghost sm" id="switchWho">Chọn hồ sơ khác</button>` : ""}</div>${adminTabs(tab)}${body}</div>`;
+    view.innerHTML = `<div class="stack"><div class="row between"><div><h2>${cloud ? esc(areaName()) : "Quản trị"}</h2><span class="muted">${esc(Store.settings().schoolName || "")}</span></div>${cloud ? `<button class="btn ghost sm" id="switchWho">Chọn hồ sơ khác</button>` : ""}</div>${adminTabs(tab)}${body}</div>`;
     wireGo();
     wireBackupCard(); wireStudyRemind(); // thẻ "Nhắc con ôn bài" ở Cài đặt (UX10)
     $$("button[data-child]").forEach((b) => (b.onclick = () => go("#/child/" + b.dataset.child))); // dòng học sinh của quản trị bản lưu trên máy (thẻ của con là link)
@@ -3264,7 +3271,8 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     });
     if (query && query.muc === "mon") box.scrollIntoView({ block: "start" });
   }
-  const acHead = (u, sub) => `<div class="row"><span class="av lg" id="acAv" aria-hidden="true">${avIn(u.avatar)}</span><div><h2>${esc(u.name)}</h2><span class="muted">${sub}</span></div></div>`;
+  // sub: HTML đã esc; trống thì ẩn dòng (#acSub; Phụ huynh bản đám mây chưa có tên gia đình, UX27)
+  const acHead = (u, sub) => `<div class="row"><span class="av lg" id="acAv" aria-hidden="true">${avIn(u.avatar)}</span><div><h2>${esc(u.name)}</h2><span class="muted" id="acSub"${sub ? "" : " hidden"}>${sub}</span></div></div>`;
   /* Bản lưu trên máy, mọi vai trò: hình đại diện (chạm là đổi), môn học của con khối 10–12 (subjCard, UX20) và form đổi mã PIN riêng, nút
      "Đổi mã PIN". */
   function renderAccount(u, query) {
@@ -3292,27 +3300,46 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
   /* Ô mã mở nhanh khu phụ huynh ở trang Tài khoản (bản đám mây, Phiên UX3): mã 4–6 số băm và lưu trên máy này (Store.setQuickCode),
      chỉ đặt được khi máy đã ghi nhớ đăng nhập (Store.rememberLogin()); đã có mã thì đổi hoặc bỏ. Đổi mật khẩu, đăng xuất vẫn cần mật khẩu. */
   function quickBox() {
-    const len = Store.quickCodeLen();
+    const len = Store.quickCodeLen(), area = esc(areaName(true)); // "khu phụ huynh" (UX27)
     // Máy chưa ghi nhớ đăng nhập (X20): nói rõ phải đăng xuất rồi đăng nhập lại và chọn "Ghi nhớ trên máy này" (bố mẹ đang đăng nhập rồi).
-    if (!Store.rememberLogin()) return `<section class="panel" id="qcBox"><h3>Mã mở nhanh khu phụ huynh</h3>
-      <p class="small">Mã 4–6 số để vào khu phụ huynh mà không phải gõ mật khẩu, chỉ đặt được trên máy đã ghi nhớ đăng nhập. Máy này chưa ghi nhớ đăng nhập. Muốn đặt mã: bấm “Đăng xuất khỏi máy này”, rồi đăng nhập lại và chọn “Ghi nhớ trên máy này”.</p></section>`;
-    return `<form class="panel" id="qcBox" autocomplete="off"><h3>Mã mở nhanh khu phụ huynh</h3>
-      <p class="small">Trên máy này, bạn gõ mã ${len ? len + " số" : "4–6 số"} ở màn hình “Ai đang học?” là vào khu phụ huynh, không phải gõ mật khẩu. Quên mã thì nhập mật khẩu như cũ. Đổi mật khẩu và đăng xuất vẫn cần mật khẩu.</p>
+    if (!Store.rememberLogin()) return `<section class="panel" id="qcBox"><h3>Mã mở nhanh ${area}</h3>
+      <p class="small">Mã 4–6 số để vào ${area} mà không phải gõ mật khẩu, chỉ đặt được trên máy đã ghi nhớ đăng nhập. Máy này chưa ghi nhớ đăng nhập. Muốn đặt mã: bấm “Đăng xuất khỏi máy này”, rồi đăng nhập lại và chọn “Ghi nhớ trên máy này”.</p></section>`;
+    return `<form class="panel" id="qcBox" autocomplete="off"><h3>Mã mở nhanh ${area}</h3>
+      <p class="small">Trên máy này, bạn gõ mã ${len ? len + " số" : "4–6 số"} ở màn hình “Ai đang học?” là vào ${area}, không phải gõ mật khẩu. Quên mã thì nhập mật khẩu như cũ. Đổi mật khẩu và đăng xuất vẫn cần mật khẩu.</p>
       ${len ? `<div class="fb ok" id="qcState">Máy này đã có mã mở nhanh.</div>` : ""}
       <label class="field" style="max-width:300px"><span>${len ? "Mã mới (4–6 số)" : "Mã mở nhanh (4–6 số)"}</span><input id="qcNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" data-what="mã mở nhanh"></label>
       <div id="qcErr" aria-live="assertive"></div>
       <div class="row"><button class="btn sm" type="submit" id="qcSave">${len ? "Đổi mã" : "Lưu mã"}</button>${len ? `<button class="btn ghost sm" type="button" id="qcDrop">Bỏ mã</button>` : ""}</div>
       <p class="small muted">Mã chỉ lưu trên máy này, không gửi đi đâu; máy khác muốn dùng thì đặt riêng. Đăng xuất thì mã bị xóa.</p></form>`;
   }
-  /* Bản đám mây. Phụ huynh: tên đăng nhập, đổi mật khẩu, mã mở nhanh (UX3), chọn hồ sơ khác, đăng xuất khỏi máy này (hỏi mật khẩu
-     trước, openSignOut). Hồ sơ con: hình đại diện (chạm là đổi, X4), môn học của con khối 10–12 (subjCard, UX20), chọn hồ sơ khác (PIN do
-     bố mẹ đặt trong khu phụ huynh; con không đăng xuất được tài khoản). */
+  /* Bản đám mây. Phụ huynh: dòng dưới tên là tên gia đình (UX27), thẻ tài khoản gia đình (#famBox, famBox: tên đăng nhập chỉ để xem, sửa
+     tên gia đình), đổi mật khẩu, mã mở nhanh (UX3), chọn hồ sơ khác, đăng xuất khỏi máy này (hỏi mật khẩu trước, openSignOut). Hồ sơ con:
+     hình đại diện (chạm là đổi, X4), môn học của con khối 10–12 (subjCard, UX20), chọn hồ sơ khác (PIN do bố mẹ đặt trong khu phụ huynh;
+     con không đăng xuất được tài khoản). */
+  /* Thẻ "Tài khoản gia đình" (Phiên UX27, X83, khung K3), ngay sau đầu trang Tài khoản của Phụ huynh: tên đăng nhập chỉ để xem
+     (Store.username(); OnUp tạo khi mời gia đình, không đổi được) và ô tên gia đình #famName (families.display_name, tối đa 80 kí tự),
+     nút thường #famSave "Lưu" (Store.setSettings({ schoolName }), toast "Đã lưu"). Tên gia đình hiện ở "Ai đang học?", bước nhập của
+     Phụ huynh, đầu Khu phụ huynh và dưới tên ở trang này (#acSub, đổi ngay khi lưu). Năm học (school_year) không sửa ở app nữa. */
+  const famBox = () => `<section class="panel" id="famBox"><h3>Tài khoản gia đình</h3>
+      <div class="ro"><span class="k">Tên đăng nhập</span><span class="v" id="famUser">${esc(Store.username())}</span><span class="small muted">OnUp tạo khi mời gia đình, không đổi được.</span></div>
+      <label class="field"><span>Tên gia đình</span><input id="famName" value="${esc(Store.settings().schoolName || "")}" maxlength="80" placeholder="Ví dụ: Nhà Bin" autocomplete="off"></label>
+      <p class="small muted">Hiện ở “Ai đang học?” và đầu ${esc(areaName())}.</p>
+      <div class="row"><button class="btn sm" type="button" id="famSave">Lưu</button></div></section>`;
+  function wireFamBox() {
+    const inp = $("#famName"), save = () => {
+      const v = inp.value.trim().slice(0, 80), sub = $("#acSub");
+      inp.value = v; Store.setSettings({ schoolName: v }); toast("Đã lưu");
+      if (sub) { sub.textContent = v; sub.hidden = !v; }
+    };
+    $("#famSave").onclick = save;
+    inp.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); save(); } };
+  }
   function renderCloudAccount(u, query) {
     const adult = u.role !== "student";
     // "Chọn hồ sơ khác" ở hàng trên cùng, ngang link quay lại (chủ app 26/11/2026): để dưới thẻ hình đại diện thì trông như nút lưu của thẻ đó
     view.innerHTML = `<div class="stack"><div class="row between">${back(adult ? "#/admin/settings" : "#/home", adult ? "Cài đặt" : "Trang chính")}<button class="btn ghost sm" id="switchWho">Chọn hồ sơ khác</button></div>
-      ${acHead(u, adult ? "Tên đăng nhập: " + esc(Store.username()) : esc(gradeTxt(u)))}
-      ${adult ? `<form class="panel" id="pwForm" autocomplete="on"><h3>Đổi mật khẩu</h3><div class="form">${pwFields(true)}</div>
+      ${acHead(u, esc(adult ? Store.settings().schoolName || "" : gradeTxt(u)))}
+      ${adult ? `${famBox()}<form class="panel" id="pwForm" autocomplete="on"><h3>Đổi mật khẩu</h3><div class="form">${pwFields(true)}</div>
           <div class="row"><button class="btn sm" type="submit">Đổi mật khẩu</button></div></form>${quickBox()}${themeCard()}`
         : avatarCard(u) + subjCard(u) + themeCard()}
       ${adult ? `<div class="row"><button class="btn ghost" id="signOut">Đăng xuất khỏi máy này</button></div>` : ""}
@@ -3320,6 +3347,7 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     wireGo(); wireReveal(view); wireThemeCard();
     $("#switchWho").onclick = switchWho;
     if (adult) {
+      wireFamBox();
       wirePwForm($("#pwForm"), true, () => { toast("Đã đổi mật khẩu"); renderCloudAccount(u); });
       $("#signOut").onclick = () => openSignOut(u);
       if ($("#qcSave")) {
@@ -3348,9 +3376,9 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     clearInterval(outTick);
     const area = $("#outArea"), id = u.id;
     area.innerHTML = `<form class="confirm" id="outBox" autocomplete="on"><b>Đăng xuất khỏi máy này?</b>
-      <span class="small">Nhập mật khẩu của bố mẹ để xác nhận. Mã mở nhanh không dùng được ở đây.</span>
+      <span class="small">Nhập mật khẩu để xác nhận. Mã mở nhanh không dùng được ở đây.</span>
       <input type="text" name="username" autocomplete="username" value="${esc(Store.username())}" hidden>
-      <label class="field"><span>Mật khẩu của bố mẹ</span><input id="outPw" type="password" autocomplete="current-password" maxlength="72"></label>
+      <label class="field"><span>Mật khẩu</span><input id="outPw" type="password" autocomplete="current-password" maxlength="72"></label>
       <div class="captcha" id="outCaptcha"></div>
       <div id="outErr" aria-live="assertive"></div>
       <div class="row"><button class="btn main sm" type="submit" id="outYes">Đăng xuất</button><button class="btn ghost sm" type="button" id="outNo">Thôi</button></div>
