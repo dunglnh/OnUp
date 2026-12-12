@@ -237,7 +237,7 @@
   { id: "ck2-l8", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [8],
     start: "2027-04-26", end: "2027-05-14", tentative: true, subjects: MON_THCS,
     scope: "Học kì II. Toán: Bài 21–39, trọng tâm Bài 30–39 (trường không kiểm tra Chương X thì xem đề cương của trường). Ngữ văn: Bài 6–9, trọng tâm Bài 8–9. Tiếng Anh: Units 7–12, trọng tâm Units 10–12. KHTN: Bài 20–47, trọng tâm Bài 36–47. Lịch sử và Địa lí, GDCD, Tin học, Công nghệ: Học kì II, theo đề cương của trường.",
-    modules: [], banks: ["toan8-ck2-de1", "toan8-ck2-de2", "toan8-ck2-ngau-nhien", "van8-ck2-de1", "van8-ck2-de2", "van8-ck2-ngau-nhien", "ta8-ck2-de1", "ta8-ck2-de2", "ta8-ck2-ngau-nhien"] },
+    modules: [], banks: ["toan8-ck2-de1", "toan8-ck2-de2", "toan8-ck2-ngau-nhien", "van8-ck2-de1", "van8-ck2-de2", "van8-ck2-ngau-nhien", "ta8-ck2-de1", "ta8-ck2-de2", "ta8-ck2-ngau-nhien", "khtn8-ck2-de1", "khtn8-ck2-de2", "khtn8-ck2-ngau-nhien"] },
   { id: "ck2-l10", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [10],
     start: "2027-04-26", end: "2027-05-14", tentative: true, subjects: MON_THPT, scope: "Toàn bộ chương trình lớp 10.", modules: [], banks: [] },
   { id: "ck2-l11", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [11],
