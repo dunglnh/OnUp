@@ -399,8 +399,8 @@ const docBuoc = (svg) => {
 const BA_NHOM = ["Tiếp xúc với vật mang điện", "Đến quá gần lưới điện cao áp", "Đến gần dây dẫn có điện rơi xuống đất"];
 const TINH_HUONG = { "Dùng que sắt chọc vào lỗ ổ cắm": BA_NHOM[0], "Câu cá ngay dưới đường dây 110 kV": BA_NHOM[1], "Chạy tới nhặt quả bóng nằm cạnh một sợi cáp đứt trên bãi cỏ": BA_NHOM[2] };
 // tr. 64: việc khi sửa chữa điện (cắt nguồn điện và treo biển trước khi sửa; dùng đúng trang bị bảo hộ; không đóng điện khi đang sửa)
-const VIEC_SUA = { "Ngắt aptomat của mạch có ổ cắm đó rồi mới tháo ổ cắm ra.": true, "Đi chân trần cho khỏi trơn trượt khi đứng sửa.": false,
-  "Sửa xong, lắp lại mặt ổ cắm cẩn thận rồi mới đóng aptomat.": true, "Nhờ người nhà bật, tắt aptomat liên tục để thử trong lúc đang sửa.": false };
+const VIEC_SUA = { "Ngắt cầu dao của mạch có ổ cắm đó rồi mới tháo ổ cắm ra.": true, "Đi chân trần cho khỏi trơn trượt khi đứng sửa.": false,
+  "Sửa xong, lắp lại mặt ổ cắm cẩn thận rồi mới đóng cầu dao.": true, "Nhờ người nhà bật, tắt cầu dao liên tục để thử trong lúc đang sửa.": false };
 // tr. 69: một người cứu: 15 lần xoa bóp tim rồi 2 lần thổi ngạt; hai người cứu: tỉ lệ 5 : 1
 const MOT_NGUOI = [15, 2], HAI_NGUOI = [5, 1];
 // tr. 68–69: nạn nhân ngất, không thở thì xoa bóp tim ngoài lồng ngực kết hợp hô hấp nhân tạo cho tới khi thở được, tỉnh lại; rồi đưa đến cơ sở y tế
@@ -412,7 +412,7 @@ const yBang = (s) => {
   let m;
   if ((m = /^Đường dây (\d+) kV cần khoảng cách an toàn lớn hơn đường dây (\d+) kV\.$/.exec(s))) return kc(+m[1]) > kc(+m[2]);
   if ((m = /^Cùng điện áp (\d+) kV, dây bọc cần khoảng cách an toàn lớn hơn dây trần\.$/.exec(s))) return kc(+m[1], "bọc") > kc(+m[1], "trần");
-  if ((m = /^Đường dây đến (\d+) kV có khoảng cách an toàn nhỏ nhất trong bảng\.$/.exec(s))) return Math.min(...KHOANG_CACH.filter((r) => r[0] === +m[1]).map((r) => r[2])) === Math.min(...KHOANG_CACH.map((r) => r[2]));
+  if ((m = /^Đường dây (bọc|trần) đến (\d+) kV có khoảng cách an toàn nhỏ nhất trong bảng\.$/.exec(s))) return kc(+m[2], m[1]) === Math.min(...KHOANG_CACH.map((r) => r[2]));
   if (/^Điện áp càng cao thì người được phép đứng càng gần đường dây\.$/.test(s)) { const kv = [...new Set(KHOANG_CACH.map((r) => r[0]))]; return kv.slice(1).every((v, i) => kc(v) < kc(kv[i])); }
   return assert.fail("ý lạ về bảng khoảng cách: " + s);
 };
@@ -759,7 +759,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   assert.deepEqual(thu([tim("Một bể chứa 500 lít nước"), gia(khac, "Ví dụ: số phút là 11.")]), ["11"]);
   assert.deepEqual(thu([tim("Nối mỗi tình huống với nhóm nguyên nhân"), gia(khac, "Câu cá ngay dưới đường dây 110 kV là đến quá gần lưới điện cao áp.")]), ["Câu cá ngay dưới đường dây 110 kV → Đến quá gần lưới điện cao áp"]);
   assert.deepEqual(thu([tim("rồi nói diện tích của hình vuông đó"), gia(khac, "Sau đặt c thành trả lời là đặt s thành c * c.")]), ["đặt c thành trả lời | đặt s thành c * c"]);
-  assert.deepEqual(thu([tim("Phát hiện một người đang bị điện giật"), gia(khac, "Việc đầu tiên: nhanh chóng tách người đó ra khỏi nguồn điện.")]), ["Nhanh chóng tách người đó ra khỏi nguồn điện"]);
+  assert.deepEqual(thu([tim("khi hà hơi thổi ngạt cho nạn nhân, người cứu thổi khoảng"), gia(khac, "Khi hà hơi thổi ngạt: từ 16 đến 20 lần mỗi phút.")]), ["Từ 16 đến 20 lần"]);
   daDoc.clear();
 }
 
