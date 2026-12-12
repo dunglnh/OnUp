@@ -279,7 +279,7 @@ const PB = client();
   ok((await rows(O.from("families").select("id"))).length === 1 && (await rows(O.from("profiles").select("id"))).length === 0, "chủ app đọc mọi tài khoản, không đọc hồ sơ con");
   ok((await PB.from("families").update({ plan: "family" }).eq("id", B.account.id)).error && (await PB.from("families").update({ status: "active" })).error
     && (await PB.from("families").update({ must_change_password: false })).error, "phụ huynh không tự đổi gói, trạng thái, cờ đổi mật khẩu");
-  ok((await PB.from("families").update({ display_name: "Nhà B" }).eq("id", B.account.id).select("display_name")).data[0].display_name === "Nhà B", "phụ huynh sửa tên hiển thị");
+  ok((await PB.from("families").update({ display_name: "Nhà B" }).eq("id", B.account.id).select("display_name")).data[0].display_name === "Nhà B", "phụ huynh sửa tên gia đình (display_name)");
   ok((await PB.from("admin_log").select("id")).data.length === 0 && (await PB.from("admin_notes").insert({ family_id: B.account.id, note: "x" })).error
     && (await PB.from("paid_banks").insert({ id: "gia", title: "x", grade: 4, questions: [] })).error, "phụ huynh không đọc nhật ký, không ghi ghi chú hay đề");
   const imp = await PB.rpc("import_local", { p_data: { users: [{ id: "s1", role: "student", name: "Bông", grade: 6, salt: "s", pinHash: "s256:ab" }, { id: "a1", role: "admin", name: "Bố" }],
@@ -329,6 +329,15 @@ const PB = client();
   const e = (await PB.from("question_reports").select("id")).error;
   ok(e && e.code === "PGRST205" && !(await PB.from("profiles").select("id")).error, "be.noReports: như máy chủ chưa chạy cap-nhat-r1.sql (chỉ bảng question_reports báo lỗi)");
   be.noReports = false;
+}
+
+/* ---------- 16. trang admin: display_name gọi là “tên gia đình” (Phiên UX27, X83) ---------- */
+{
+  const fs = require("node:fs"), path = require("node:path"), { fileURLToPath } = require("node:url");
+  const html = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../admin.html"), "utf8");
+  ok(html.includes('<span>Tên gia đình <span class="opt-note">(phụ huynh sửa được)</span></span><input id="cName"') && html.includes('"Chưa có tên gia đình"')
+    && html.includes('placeholder="Tên đăng nhập, tên gia đình, ghi chú"') && !/tên hiển thị/i.test(html),
+    "trang admin: ô và dòng của display_name ghi “Tên gia đình” (phụ huynh sửa được), “Chưa có tên gia đình”; không còn “tên hiển thị”");
 }
 
 console.log(`\n${passed} kiểm tra đạt, ${failures.length} lỗi.`);

@@ -41,6 +41,10 @@
   const SO = "Sở GD&ĐT ra đề chung một số môn (Thông tư 89/2026/TT-BGDĐT, từ 1/12/2026); môn và ngày kiểm tra theo thông báo của Sở.";
   const TT27 = (k) => `Theo Thông tư 27, lớp ${k} kiểm tra giữa kì môn Toán và Tiếng Việt.`;
 
+  // Năm học của lịch này (Phiên UX27): Lịch thi của bản đám mây ghi "Năm học …" theo hằng này, không đọc families.school_year;
+  // bản lưu trên máy dùng khi quản trị chưa đặt năm học. Sang lịch năm học mới thì đổi cùng file lịch.
+  window.ONTAP_SCHOOL_YEAR = "2026–2027";
+
   window.ONTAP_SEED_EVENTS = [
   { id: "khai-giang", title: "Khai giảng năm học 2026–2027", kind: "moc", grades: ALL,
     start: "2026-09-05", end: "2026-09-05", tentative: false, subjects: [], scope: "", modules: [], banks: [] },

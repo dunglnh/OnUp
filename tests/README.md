@@ -735,6 +735,23 @@ Kiểm thử Phiên UX26 (X80–X82, X87; khung P1, P1b; chi tiết `docs/TINH-N
 
 Bước cũ đổi theo: UX17 (mục 4.44: nhãn cố định `#qzSheet .label` innerText “Bảng câu”, `text-transform` none).
 
+### 4.56 Chỉ ở bản đám mây: kiểm tra “UX27 (X83…)” của `tests/supabase/cloud-e2e.js`
+
+Kiểm thử Phiên UX27 (X83: một tên cho mỗi thứ trong tài khoản gia đình; khung K1–K4 ở Figma section UX27; chi tiết `docs/TINH-NANG.md` mục 9.8, 9.9, 9.10, 9.21). Chỉ bản đám mây; `tests/e2e.js` (bản lưu trên máy) không đổi. Ngay sau khi tạo tài khoản “nha.bin”, máy chủ giả ghi `families.school_year` là “2025–2026” (năm học cũ còn lưu trên máy chủ). Các kiểm tra:
+- Màn đăng nhập: dòng dưới “Xin chào!” là “Đăng nhập bằng tài khoản OnUp cấp cho gia đình. Sau đó con chọn hồ sơ của mình để học.”
+- Tab mới khi tài khoản chưa có hồ sơ con (chưa nhập lại mật khẩu trong tab đó; ảnh `c3b-ai-dang-hoc-chua-co-con`): lời nhắc “Chưa có hồ sơ con. Chọn “Phụ huynh” để thêm hồ sơ cho con.”, không có nhãn nhóm, chỉ ô Phụ huynh, dòng dưới tiêu đề “Nhà Bin”.
+- “Ai đang học?” khi đã có Bin, Na (ảnh `c7-ai-dang-hoc`): nhãn nhóm chỉ có “Con” (đứng đầu nhóm Bin, Na); nhóm sau chỉ có ô Phụ huynh, không nhãn; từ đáy ô con thấp nhất tới đỉnh ô Phụ huynh đúng 24px; dòng dưới tiêu đề “Nhà Bin”, không có lời nhắc.
+- Bước nhập của Phụ huynh (ảnh `c10-mat-khau-phu-huynh`): `#pinWho` gồm hình, “Phụ huynh”, “Nhà Bin” (không có tên đăng nhập); nhãn ô `#pwIn` là “Mật khẩu”; ô `username` ẩn còn, giá trị “nha.bin”. Kiểm tra UX3 (bàn phím mã mở nhanh) và UX4 (ô Phụ huynh) so `#pinWho` với “🌻Phụ huynhNhà Bin”.
+- Trang Tài khoản (ảnh `c13-tai-khoan-phu-huynh`, `c13a-ten-gia-dinh`): `#acSub` “Nhà Bin”; `section.panel#famBox` đứng ngay sau đầu trang, trước `#pwForm`: “Tài khoản gia đình”, khối `.ro` “Tên đăng nhập | nha.bin | OnUp tạo khi mời gia đình, không đổi được.”, chỉ một ô nhập `#famName` (nhãn “Tên gia đình”, giá trị “Nhà Bin”, `maxLength` 80, gợi ý “Ví dụ: Nhà Bin”), dòng “Hiện ở “Ai đang học?” và đầu Khu phụ huynh.”, nút `#famSave` “Lưu” (lớp `btn sm`, `type="button"`, cao ≥ 44px). Gõ “  Nhà Bin và Bông  ” rồi Lưu: toast “Đã lưu”, ô và `#acSub` thành “Nhà Bin và Bông”, máy chủ đổi `display_name`; tab mới ở “Ai đang học?” ghi tên mới; đầu Khu phụ huynh (Cài đặt) “Khu phụ huynh | Nhà Bin và Bông”. Để trống rồi Lưu: `#acSub` ẩn, máy chủ ghi chuỗi rỗng; tải lại tab kia: “Ai đang học?” ghi “Chọn hồ sơ của bạn.”, bước nhập của Phụ huynh chỉ có hình và tên. Cuối cùng đặt lại “Nhà Bin” (các bước sau so chữ “Nhà Bin”).
+- Cài đặt (ảnh `c5-cai-dat`): tiêu đề các thẻ “Hồ sơ con (2/5), Nhắc con ôn bài, Đề tự soạn”; không có `#infoBox`, `#dSchool`, `#dYear`; dòng phụ của “Tài khoản” là “Tên gia đình, mật khẩu, mã mở nhanh, đăng xuất khỏi máy này”; dòng cuối thẻ Hồ sơ con kết thúc bằng “…giữ kín mật khẩu đăng nhập.”.
+- Lịch thi của khu phụ huynh (ảnh `c6b-lich-thi`): dòng đầu bắt đầu bằng “Năm học 2026–2027. Kì thi “Dự kiến”…” trong khi `Store.settings().schoolYear` là “2025–2026”; tab Lịch thi của Bin: “Lịch thi lớp 4 | Năm học 2026–2027. Ngày dự kiến sẽ đổi khi trường báo lịch.”.
+- Hộp đăng xuất (ảnh `c13c-dang-xuat`; kiểm tra UX3b): chữ bắt đầu bằng “Đăng xuất khỏi máy này? Nhập mật khẩu để xác nhận. Mã mở nhanh không dùng được ở đây. Mật khẩu …”.
+- `audit` 360px sáng và tối ở mọi ảnh trên (kiểm tra “360px: …”). Ảnh ghép sáng/tối chép sang `docs/hinh-ux27/`.
+
+`tests/supabase/admin-test.mjs` (mục 16) đọc `admin.html`: ô “Tên gia đình (phụ huynh sửa được)”, dòng “Chưa có tên gia đình”, gợi ý ô Tìm “Tên đăng nhập, tên gia đình, ghi chú”, không còn chữ “tên hiển thị”.
+
+Bước cũ đổi theo: kiểm tra “UX2: Cài đặt …” (không còn Thông tin chung), “UX3, UX4 (A5b)” và “UX4: ô Phụ huynh …” (dòng dưới tên chỉ là tên gia đình), “UX3b (X17)” (chữ của hộp đăng xuất).
+
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 
 Đến Phiên D1 (26/11/2026) đoạn dưới đây nằm trong CLAUDE.md (mục “Chạy và kiểm tra”); Phiên D1 chép nguyên văn sang đây. Thêm dạng câu mới, kiểm tra mới thì ghi vào đây.

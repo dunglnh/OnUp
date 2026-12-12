@@ -146,6 +146,8 @@ async function run(browser, scheme) {
   const admin = async (body) => { const r = await owner.functions.invoke("admin", { body }); return r.error ? r.error.context.json() : r.data; };
   const TEMP = "tam-7k2m9q", PW = "me-bin-2026", PW2 = "me-bin-moi-2026";
   const acc = (await admin({ action: "create_account", username: "nha.bin", password: TEMP, display_name: "Nhà Bin" })).account;
+  // UX27: năm học lưu trên máy chủ cũ (families.school_year): Lịch thi của bản đám mây vẫn ghi năm học của lịch mặc định
+  be.T.families.find((f) => f.id === acc.id).school_year = "2025–2026";
 
   const withCaptcha = scheme === "dark"; // lượt tối chạy với CAPTCHA bật ở cả app và máy chủ
   const withSignup = scheme === "light"; // lượt sáng điền signupText, signupUrl; lượt tối để trống (thẻ dùng contactText, contactUrl)
@@ -222,6 +224,7 @@ async function run(browser, scheme) {
   await p.goto(BASE + "/");
   await p.waitForSelector("#loginForm");
   await shot(p, "c1-dang-nhap");
+  c.ux27 = { login: await text(p, "#view h1 + p") }; // UX27 (X83): lời đầu màn đăng nhập nói với người lớn, không gọi tên vai
   c.contact = await linkOf(p, "#contact");
   // S1: thẻ “Chưa có tài khoản?” dưới form; máy không có dữ liệu bản lưu trên máy thì không có thẻ nhắc dữ liệu cũ
   c.signup = { text: await text(p, "#signup"), link: await linkOf(p, "#signup"),
@@ -256,6 +259,14 @@ async function run(browser, scheme) {
     link2: [...st.querySelectorAll(".step:nth-child(2) a")].map((a) => a.getAttribute("href") + " · " + a.textContent).join() } : null; }); // link2: link đặt mã PIN của bước 2 (UX3b)
   c.ux3 = { start0: await startOf(p), switchTxt: await text(p, "#switchWho") }; c.ux3b = {}; // ux3b: các kiểm tra của Phiên UX3b
   c.ui2 = { letOff: await p.evaluate(btnTone, "#letStudy") }; // UI2 (X32): "Cho con học" bị tắt: nền line, chữ muted, không mờ
+  // UX27 (X83, K1): tab mới (chưa nhập lại mật khẩu), tài khoản chưa có hồ sơ con: “Ai đang học?” chỉ có ô Phụ huynh ở nhóm không nhãn,
+  // lời nhắc không gọi tên vai của người đọc (“Chọn “Phụ huynh” để thêm hồ sơ cho con.”)
+  const p0 = await home.newPage();
+  await p0.goto(BASE + "/"); await p0.waitForSelector(WHO);
+  c.ux27.empty = await p0.evaluate(() => ({ notice: (document.querySelector("#view .notice") || {}).textContent, labels: [...document.querySelectorAll("#view .sec .label")].map((x) => x.textContent).join(),
+    secs: [...document.querySelectorAll("#view .sec")].map((x) => [...x.querySelectorAll(".tile .nm")].map((n) => n.textContent).join("+")).join(" / "), sub: document.querySelector("#view h1 + p").textContent }));
+  await shot(p0, "c3b-ai-dang-hoc-chua-co-con");
+  await p0.close();
 
   /* ---- thêm hồ sơ con ---- */
   await p.click("a[href='#/admin/user/new?role=student']"); await p.waitForSelector("#uForm");
@@ -305,6 +316,7 @@ async function run(browser, scheme) {
     shown: Store.events().filter((e) => e.grades.some((g) => g === 4 || g === 6)).length, all: Store.events().length, kg: document.querySelector('[data-ev="khai-giang"] .t b').textContent.replace(/\s+/g, " "),
     hidden: [...document.querySelectorAll("[data-ev] .t b")].some((b) => new RegExp(re).test(b.textContent)) }), HIDDEN_GRADE);
   await shot(p, "c6b-lich-thi");
+  c.ux27.year = await p.evaluate(() => ({ line: ([...document.querySelectorAll("#view p")].find((x) => /^Năm học/.test(x.textContent)) || {}).textContent, stored: Store.settings().schoolYear })); // UX27
   await p.click('[data-fix="gk1-l4"]'); await p.waitForSelector("#fixBox");
   c.ux2.fixBox = await p.evaluate(() => { const f = document.querySelector("#fixBox"); return { after: f.previousElementSibling.classList.contains("ev-act") && f.previousElementSibling.previousElementSibling.dataset.ev === "gk1-l4", start: f.querySelector("#fxStart").value, end: f.querySelector("#fxEnd").value, official: f.querySelector("#fxOfficial").checked, text: f.textContent.replace(/\s+/g, " ").trim() }; });
   await p.fill("#fxStart", ""); await p.click("#fixBox [type=submit]"); c.ux2.fixErr = await text(p, "#fxErr");
@@ -319,7 +331,8 @@ async function run(browser, scheme) {
   // UX2: Cài đặt: hồ sơ con, đề tự soạn, thông tin chung, rồi "Chuyển dữ liệu và sao lưu" và "Tài khoản"; #/admin/users (địa chỉ cũ) về đây
   await p.goto(BASE + "/#/admin/users"); await p.waitForSelector("#kidsBox");
   c.ux2.settings = await p.evaluate(() => ({ tabs: [...document.querySelectorAll(".tabs button")].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")).join(), h3: [...document.querySelectorAll("#view h3")].map((h) => h.textContent).join(),
-    kids: document.querySelectorAll("#kidsBox .item").length, links: [...document.querySelectorAll("#banksBox a, #moreBox a")].map((a) => (a.querySelector("b") || a).textContent.trim() + "=" + a.getAttribute("href")).join(), info: !!document.querySelector("#dSchool") }));
+    kids: document.querySelectorAll("#kidsBox .item").length, links: [...document.querySelectorAll("#banksBox a, #moreBox a")].map((a) => (a.querySelector("b") || a).textContent.trim() + "=" + a.getAttribute("href")).join(), info: !!document.querySelector("#infoBox, #dSchool, #dYear"),
+    acct: (document.querySelector('#moreBox a[href="#/account"] .small') || {}).textContent, pin: [...document.querySelectorAll("#kidsBox p")].pop().textContent })); // UX27 (K4): không còn Thông tin chung
   await shot(p, "c5-cai-dat");
   // UX10 (X41): thẻ "Nhắc con ôn bài" ngay sau Hồ sơ con; bấm nút thì tải file nhắc ôn (mặc định T2–T6, 19:30)
   c.ux10 = await p.evaluate(() => { const b = document.querySelector("#studyRemind"); return b ? { after: b.previousElementSibling && b.previousElementSibling.id, h3: b.querySelector("h3").textContent,
@@ -419,6 +432,12 @@ async function run(browser, scheme) {
   await p.click("#letStudy"); await p.waitForSelector(WHO);
   c.ux3.letStudy = true;
   c.tiles = await p.$$eval(".tile .nm", (t) => t.map((x) => x.textContent).join());
+  // UX27 (X83, K1): nhãn nhóm chỉ có “Con”; ô Phụ huynh đứng riêng ở nhóm không nhãn, cách nhóm Con 24px; dòng dưới tiêu đề là tên gia đình
+  c.ux27.who = await p.evaluate(() => { const secs = [...document.querySelectorAll("#view .sec")], r = (e) => e.getBoundingClientRect();
+    const kids = secs[0] ? [...secs[0].querySelectorAll(".tile")] : [], par = secs[1] ? secs[1].querySelector(".tile") : null;
+    return { labels: [...document.querySelectorAll("#view .sec .label")].map((x) => x.textContent).join(), secs: secs.map((x) => [...x.querySelectorAll(".tile .nm")].map((n) => n.textContent).join("+")).join(" / "),
+      first: !!(secs[0] && secs[0].firstElementChild.classList.contains("label")), gap: par && kids.length ? Math.round(r(par).top - Math.max(...kids.map((k) => r(k).bottom))) : null,
+      sub: document.querySelector("#view h1 + p").textContent, notice: !!document.querySelector("#view .notice") }; });
   await shot(p, "c7-ai-dang-hoc");
   // UX4 X1: chạm hồ sơ có PIN thì sang bước nhập riêng (#/vao/<mã>): không cuộn, tên và 12 nút bàn phím trong khung nhìn 760px, không còn danh sách,
   // "← Chọn hồ sơ khác", hình to, tên, lớp, "Nhập mã PIN của bạn", nút chữ "Hiện số", dòng quên PIN của bản đám mây; ô #pinIn ẩn khỏi mắt (X2)
@@ -439,6 +458,9 @@ async function run(browser, scheme) {
   c.ux1 = await p.evaluate(() => ({ tabs: [...document.querySelectorAll("#tabbar a")].map((a) => a.textContent + (a.getAttribute("aria-current") ? "*" : "")).join(), tabH: [...document.querySelectorAll("#tabbar a")].every((a) => a.getBoundingClientRect().height >= 44 && a.getBoundingClientRect().bottom <= innerHeight),
     today: !!document.querySelector("#today :is(#todayTopic, #todayExam, #todayGo, #todayPractice)") && !!document.querySelector("#streak .week") && !!document.querySelector("#badges") && !document.querySelector("#recent, #nextEvent, #todayMore, #toBanks"), cal: !!document.querySelector(".who a[href='#/calendar']"), tabbed: document.body.classList.contains("tabbed") }));
   await shot(p, "c8-trang-con");
+  // UX27: Lịch thi của con (bản đám mây) ghi năm học của lịch mặc định, không đọc families.school_year (máy chủ giả để "2025–2026")
+  await p.goto(BASE + "/#/calendar"); await p.waitForSelector("#view h1");
+  c.ux27.kidYear = await p.evaluate(() => [...document.querySelectorAll("#view h1, #view h1 + p")].map((x) => x.textContent).join(" | "));
   await p.goto(BASE + "/#/quiz/toan4-ck1-de1"); await wait(p);
   c.ux1.quizTabs = !(await p.$("#tabbar")); // màn đề không có thanh tab
   await p.click("#qPractice");
@@ -673,6 +695,9 @@ async function run(browser, scheme) {
   // UX4 X1: ô Phụ huynh là bước riêng: "← Chọn hồ sơ khác", hình, tên, tên gia đình · tên đăng nhập, ô mật khẩu, nút to "Vào khu phụ huynh", dòng "Quên mật khẩu?" từ js/config.js
   c.ux4.parent = await p2.evaluate(() => ({ hash: /^#\/vao\//.test(location.hash), scroll: scrollY, back: document.querySelector("#toList").textContent, who: document.querySelector("#pinWho").textContent.replace(/\s+/g, " ").trim(), go: document.querySelector("#pwGo").textContent, goH: Math.round(document.querySelector("#pwGo").getBoundingClientRect().height),
     contact: document.querySelector("#pwBox #contact") ? document.querySelector("#pwBox #contact a").getAttribute("href") + " · " + document.querySelector("#pwBox #contact").textContent.replace(/\s+/g, " ").trim() : "", pin: document.querySelector("#pinBox").hidden, tiles: document.querySelectorAll(".tile").length, quick: !!document.querySelector("#pwToPin"), help: !!document.querySelector("#pinHelp") }));
+  // UX27 (X83, K2): dòng dưới “Phụ huynh” chỉ là tên gia đình; ô “Mật khẩu”; ô tên đăng nhập ẩn cho trình quản lí mật khẩu vẫn còn
+  c.ux27.enter = await p2.evaluate(() => { const u = document.querySelector("#pwBox input[name=username]"); return { label: document.querySelector("#pwIn").closest("label").querySelector("span").textContent,
+    lines: [...document.querySelectorAll("#pinWho > *")].map((x) => x.tagName.toLowerCase() + ":" + x.textContent).join("|"), user: u ? u.value + (u.hidden ? " hidden" : "") : "" }; });
   await shot(p2, "c10-mat-khau-phu-huynh");
   await p2.fill("#pwIn", "sai-mat-khau"); await revealTry(p2, "#pwIn", "mật khẩu");
   await eye(p2, "#pwIn"); await p2.click("#pwGo"); await p2.waitForSelector("#pwErr .fb");
@@ -767,7 +792,34 @@ async function run(browser, scheme) {
   // đổi mật khẩu (trang Tài khoản về Cài đặt)
   await p2.goto(BASE + "/#/account"); await p2.waitForSelector("#pwForm");
   c.ux2.accountBack = await text(p2, "#view .linkbtn[data-go]");
+  // UX27 (X83, K3): dòng dưới “Phụ huynh” là tên gia đình; thẻ “Tài khoản gia đình” ngay sau đầu trang: tên đăng nhập chỉ để xem, ô tên gia đình, nút thường “Lưu”
+  c.ux27.acc = await p2.evaluate(() => { const b = document.querySelector("section.panel#famBox"), t = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : ""), n = document.querySelector("#famName"), sv = document.querySelector("#famSave");
+    return b && n && sv ? { head: t(document.querySelector("#acSub")), after: !!(b.previousElementSibling && b.previousElementSibling.querySelector("h2")), next: b.nextElementSibling.id, h3: t(b.querySelector("h3")),
+      ro: [...b.querySelectorAll(".ro > *")].map(t).join("|"), inputs: [...b.querySelectorAll("input")].map((x) => x.id).join(), name: n.value, max: n.maxLength, ph: n.placeholder, label: t(n.closest("label").querySelector("span")),
+      note: t(b.querySelector(".ro ~ p")), save: t(sv) + " | " + sv.className + " | " + sv.type, saveH: Math.round(sv.getBoundingClientRect().height) } : null; });
   await shot(p2, "c13-tai-khoan-phu-huynh");
+  // UX27: sửa tên gia đình, Lưu: toast “Đã lưu”, dòng dưới tên đổi ngay, máy chủ (families.display_name) đổi; “Ai đang học?” (tab mới) và đầu Khu phụ huynh
+  // ghi tên mới. Để trống: không có dòng dưới tên, “Ai đang học?” ghi “Chọn hồ sơ của bạn.”, bước nhập của Phụ huynh không có dòng tên. Rồi đặt lại “Nhà Bin”.
+  const famRow = () => be.T.families.find((f) => f.id === acc.id);
+  const famSave = async (v) => { await p2.fill("#famName", v); await p2.click("#famSave"); await p2.waitForSelector("#toast:not([hidden])"); };
+  await famSave("  Nhà Bin và Bông  ");
+  c.ux27.saved = { toast: await text(p2, "#toast"), head: await text(p2, "#acSub"), val: await p2.$eval("#famName", (x) => x.value), server: await until(p2, () => famRow().display_name === "Nhà Bin và Bông") };
+  await shot(p2, "c13a-ten-gia-dinh");
+  const p4 = await home.newPage();
+  await p4.goto(BASE + "/"); await p4.waitForSelector(WHO);
+  c.ux27.saved.who = await text(p4, "#view h1 + p");
+  await p2.goto(BASE + "/#/admin/settings"); await p2.waitForSelector("#kidsBox");
+  c.ux27.saved.area = await p2.evaluate(() => { const h = document.querySelector("#view h2"); return h.textContent + " | " + h.nextElementSibling.textContent; });
+  await p2.goto(BASE + "/#/account"); await p2.waitForSelector("#famBox");
+  await famSave("");
+  c.ux27.cleared = { head: await p2.$eval("#acSub", (x) => x.hidden && !x.textContent), server: await until(p2, () => famRow().display_name === "") };
+  await p4.reload(); await p4.waitForSelector(WHO);
+  c.ux27.cleared.who = await text(p4, "#view h1 + p");
+  await tile(p4, "Phụ huynh"); await p4.waitForSelector("#pwBox:not([hidden])");
+  c.ux27.cleared.enter = await p4.$$eval("#pinWho > *", (x) => x.map((e) => e.tagName.toLowerCase()).join());
+  await p4.close();
+  await famSave("Nhà Bin");
+  c.ux27.back = await until(p2, () => famRow().display_name === "Nhà Bin");
   await p2.fill("#pwOld", "sai-mat-khau"); await p2.fill("#pwNew", PW2); await p2.fill("#pwNew2", PW2);
   await revealTry(p2, "#pwOld", "mật khẩu"); await eye(p2, "#pwOld");
   await p2.click("#pwForm [type=submit]");
@@ -1270,8 +1322,8 @@ async function run(browser, scheme) {
     "UX10 (X41): Cài đặt có thẻ “Nhắc con ôn bài” ngay sau Hồ sơ con (mặc định T2–T6, 19:30); bấm nút thì tải file nhắc ôn lặp theo tuần (CRLF, 19:30, 20 phút), toast “Mở file vừa tải…”":
       !!c.ux10 && c.ux10.after === "kidsBox" && c.ux10.h3 === "Nhắc con ôn bài" && c.ux10.pressed === "1111100" && c.ux10.time === "19:30" && !!c.ux10.file && c.ux10.file.name === "onup-nhac-on-bai.ics" && c.ux10.file.crlf
       && c.ux10.file.rule === "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR" && c.ux10.file.at === "193000" && c.ux10.file.dur === "PT20M" && c.ux10.file.sum === "OnUp: ôn bài 20 phút" && c.ux10.file.toast === "Mở file vừa tải để thêm vào Lịch.",
-    "UX2: Cài đặt: Hồ sơ con (2/5), Nhắc con ôn bài (UX10), Đề tự soạn, Thông tin chung, rồi Chuyển dữ liệu và sao lưu, Tài khoản; #/admin/users về đây; trang Đề tự soạn (đề có sẵn theo khối, các nhóm môn thu gọn; UX7), nhập đề, Dữ liệu, Tài khoản về Cài đặt":
-      c.ux2.settings.tabs === "Các con,Lịch thi,Cài đặt*" && c.ux2.settings.h3 === "Hồ sơ con (2/5),Nhắc con ôn bài,Đề tự soạn,Thông tin chung" && c.ux2.settings.kids === 2 && c.ux2.settings.info
+    "UX2: Cài đặt: Hồ sơ con (2/5), Nhắc con ôn bài (UX10), Đề tự soạn (không còn Thông tin chung, UX27), rồi Chuyển dữ liệu và sao lưu, Tài khoản; #/admin/users về đây; trang Đề tự soạn (đề có sẵn theo khối, các nhóm môn thu gọn; UX7), nhập đề, Dữ liệu, Tài khoản về Cài đặt":
+      c.ux2.settings.tabs === "Các con,Lịch thi,Cài đặt*" && c.ux2.settings.h3 === "Hồ sơ con (2/5),Nhắc con ôn bài,Đề tự soạn" && c.ux2.settings.kids === 2 && !c.ux2.settings.info
       && c.ux2.settings.links === "Xem đề tự soạn=#/admin/banks,+ Nhập đề=#/admin/bank/new,Chuyển dữ liệu và sao lưu=#/admin/data,Tài khoản=#/account"
       && c.ux2.banks.tabs === "Cài đặt" && c.ux2.banks.back === "← Cài đặt" && c.ux2.banks.h2 === "Khu phụ huynh,Đề tự soạn,Đề có sẵn của app" && /^Chưa có đề tự soạn/.test(c.ux2.banks.mine) && !c.ux2.banks.seedOpen && c.ux2.banks.seedN === c.ux2.banks.seedAll && c.ux2.banks.seedN > 20 && c.ux2.banks.add === "+ Nhập đề"
       && c.ux2.bankForm === "Nhập đề | ← Đề tự soạn | Lưu đề" && c.ux2.data === "← Cài đặt | Chuyển dữ liệu và sao lưu | Các con,Lịch thi,Cài đặt* | true | true" && c.ux2.accountBack === "← Cài đặt",
@@ -1303,13 +1355,13 @@ async function run(browser, scheme) {
       && /Mã chỉ lưu trên máy này, không gửi đi đâu; máy khác muốn dùng thì đặt riêng\. Đăng xuất thì mã bị xóa\.$/.test(c.ux3.qc0) && !/băm/i.test(c.ux3.qc0 + c.ux3.qc1.text + c.ux3.noRemember)
       && /chỉ đặt được trên máy đã ghi nhớ đăng nhập\. Máy này chưa ghi nhớ đăng nhập\. Muốn đặt mã: bấm “Đăng xuất khỏi máy này”, rồi đăng nhập lại và chọn “Ghi nhớ trên máy này”\. \| true$/.test(c.ux3.noRemember),
     "UX3, UX4 (A5b): tab mới trên máy đã ghi nhớ: ô Phụ huynh ghi “Nhập mã mở nhanh”, bước riêng mở bàn phím mã (dòng “Nhập mã mở nhanh của máy này”, nhãn Mã mở nhanh, 5 chấm), sai thì báo và tính vào khóa tạm, dòng “Quên mã? Nhập mật khẩu” (≥ 44px) mở ô mật khẩu có “Dùng mã mở nhanh”, đúng mã thì vào khu phụ huynh; đăng xuất thì xóa mã":
-      c.ux3.tileSub === "Nhập mã mở nhanh" && c.ux3.pad.pw && c.ux3.pad.who === "🌻Phụ huynh" + "Nhà Bin · nha.bin" && c.ux3.pad.sub === "Nhập mã mở nhanh của máy này" && c.ux3.pad.label === "Mã mở nhanh" && c.ux3.pad.dots === 5
+      c.ux3.tileSub === "Nhập mã mở nhanh" && c.ux3.pad.pw && c.ux3.pad.who === "🌻Phụ huynh" + "Nhà Bin" && c.ux3.pad.sub === "Nhập mã mở nhanh của máy này" && c.ux3.pad.label === "Mã mở nhanh" && c.ux3.pad.dots === 5
       && c.ux3.pad.alt === "Nhập mật khẩu" && c.ux3.pad.altAll === "Quên mã?Nhập mật khẩu" && c.ux3.pad.altH >= 44 && c.ux3.padWrong === "Mã mở nhanh chưa đúng. Thử lại nhé. | 1" && c.ux3.toPw === "true Dùng mã mở nhanh" && c.ux3.padIn === "Khu phụ huynh | true" && c.ux3.cleared,
     "UX4: chạm hồ sơ có PIN thì sang bước nhập riêng (#/vao/<mã>): không cuộn, tên và 12 nút bàn phím trong khung nhìn 760px, không còn danh sách, “← Chọn hồ sơ khác”, hình, tên, lớp, nút chữ “Hiện số”, dòng quên PIN; ô #pinIn ẩn khỏi mắt; lỗi ngay dưới hàng chấm":
       c.ux4.enter.hash && c.ux4.enter.scroll === 0 && c.ux4.enter.name === "Bin" && c.ux4.enter.nameIn && c.ux4.enter.pad && c.ux4.enter.tiles === 0 && c.ux4.enter.back === "← Chọn hồ sơ khác" && c.ux4.enter.whoOK && c.ux4.enter.sub === "Nhập mã PIN của bạn"
       && c.ux4.enter.show === "Hiện sốGiấu số" && c.ux4.enter.inputW <= 1 && c.ux4.enter.help === "Quên mã PIN? Nhờ bố mẹ đặt lại trong Khu phụ huynh → Cài đặt → Hồ sơ con." && c.ux4.enter.dots === 4 && c.ux4.errOrder,
-    "UX4: ô Phụ huynh là bước riêng: “← Chọn hồ sơ khác”, hình, tên, tên gia đình · tên đăng nhập, ô mật khẩu, nút “Vào khu phụ huynh” (≥ 44px), dòng “Quên mật khẩu?” từ js/config.js; không có bàn phím, dòng quên PIN":
-      c.ux4.parent.hash && c.ux4.parent.scroll === 0 && c.ux4.parent.back === "← Chọn hồ sơ khác" && c.ux4.parent.who === "🌻Phụ huynhNhà Bin · nha.bin" && c.ux4.parent.go === "Vào khu phụ huynh" && c.ux4.parent.goH >= 44
+    "UX4: ô Phụ huynh là bước riêng: “← Chọn hồ sơ khác”, hình, tên, tên gia đình (không có tên đăng nhập, UX27), ô mật khẩu, nút “Vào khu phụ huynh” (≥ 44px), dòng “Quên mật khẩu?” từ js/config.js; không có bàn phím, dòng quên PIN":
+      c.ux4.parent.hash && c.ux4.parent.scroll === 0 && c.ux4.parent.back === "← Chọn hồ sơ khác" && c.ux4.parent.who === "🌻Phụ huynhNhà Bin" && c.ux4.parent.go === "Vào khu phụ huynh" && c.ux4.parent.goH >= 44
       && c.ux4.parent.contact === CONTACT + " · Quên mật khẩu?Nhắn Zalo cho cô Lan" && c.ux4.parent.pin && c.ux4.parent.tiles === 0 && !c.ux4.parent.quick && !c.ux4.parent.help,
     "UX4: sai 5 lần mã mở nhanh thì đếm ngược ngay dưới hàng chấm, 12 nút bàn phím và Hiện số disabled; hết giờ thì bật lại kèm “Bạn nhập lại được rồi.”":
       c.ux4.locked.dis === 12 && c.ux4.locked.show && c.ux4.locked.order && /^Mã mở nhanh chưa đúng\. Đợi (30|29) giây rồi thử lại\.$/.test(c.ux4.locked.err) && c.ux4.locked.fails === 5
@@ -1335,7 +1387,7 @@ async function run(browser, scheme) {
     "chuyển dữ liệu: nhắc iPhone, iPad chuyển trong Safari; không có hướng dẫn Màn hình chính của bản trên máy": c.migHint && c.noHomeScreen,
     "đăng xuất: xóa phiên, tải lại vẫn ở trang đăng nhập": c.signedOut,
     "UX3b (X17): “Đăng xuất khỏi máy này” hỏi mật khẩu: hộp mở ngay dưới nút (chưa đăng xuất), dòng giải thích, ô mật khẩu có nút xem, nút Đăng xuất / Thôi, dòng “Quên mật khẩu?”; sai thì báo trong hộp, vẫn đăng nhập, tính vào khóa tạm; Thôi thì đóng; đúng thì về màn đăng nhập; CAPTCHA (khi bật) đặt trong hộp":
-      c.ux3b.out.under && c.ux3b.out.confirm && /^Đăng xuất khỏi máy này\? Nhập mật khẩu của bố mẹ để xác nhận\. Mã mở nhanh không dùng được ở đây\. Mật khẩu của bố mẹ /.test(c.ux3b.out.text) && /Đăng xuấtThôi Quên mật khẩu\?Nhắn Zalo cho cô Lan$/.test(c.ux3b.out.text)
+      c.ux3b.out.under && c.ux3b.out.confirm && /^Đăng xuất khỏi máy này\? Nhập mật khẩu để xác nhận\. Mã mở nhanh không dùng được ở đây\. Mật khẩu /.test(c.ux3b.out.text) && /Đăng xuấtThôi Quên mật khẩu\?Nhắn Zalo cho cô Lan$/.test(c.ux3b.out.text)
       && c.ux3b.out.contact === CONTACT && c.ux3b.out.focus === "outPw" && c.ux3b.out.yes === "Đăng xuất" && c.ux3b.out.no === "Thôi" && c.ux3b.out.state === "ready true"
       && c.ux3b.outWrong.err === "Mật khẩu chưa đúng. Thử lại nhé." && c.ux3b.outWrong.fails === 1 && c.ux3b.outWrong.state === "ready true" && c.ux3b.outNo && c.signedOut && c.ux3.cleared
       && (!withCaptcha || /outCaptcha/.test(captchaBoxes)),
@@ -1374,6 +1426,25 @@ async function run(browser, scheme) {
       !!c.ux20.old && c.ux20.old.form === "không có" && !c.ux20.old.ready && c.ux20.old.row && !c.ux20.old.hint && !c.ux20.old.box && !/lỗi|chưa nhận|không lưu/i.test(c.ux20.old.toast)
       && c.ux20.ready && c.ux20.hint && c.ux20.toasts.length === 6 && c.ux20.toasts.every(Boolean) && c.ux20.server && !c.ux20.after.hint && c.ux20.after.more === "Môn khác · 3 môn"
       && c.ux20.form0 === "opt:Vật lí,Hóa học,Sinh học,Tin học tn:Vật lí,Hóa học" && c.ux20.formServer && c.ux20.created,
+    "UX27 (X83): màn đăng nhập nói với người lớn (“Đăng nhập bằng tài khoản OnUp cấp cho gia đình…”); “Ai đang học?” chưa có hồ sơ con: chỉ ô Phụ huynh (nhóm không nhãn), lời nhắc “Chọn “Phụ huynh” để thêm hồ sơ cho con.”":
+      c.ux27.login === "Đăng nhập bằng tài khoản OnUp cấp cho gia đình. Sau đó con chọn hồ sơ của mình để học."
+      && !!c.ux27.empty && c.ux27.empty.notice === "Chưa có hồ sơ con. Chọn “Phụ huynh” để thêm hồ sơ cho con." && c.ux27.empty.labels === "" && c.ux27.empty.secs === "Phụ huynh" && c.ux27.empty.sub === "Nhà Bin",
+    "UX27 (X83, K1): “Ai đang học?” chỉ có nhãn nhóm “Con”; ô Phụ huynh đứng riêng ở nhóm không nhãn, cách nhóm Con 24px; dòng dưới tiêu đề là tên gia đình":
+      !!c.ux27.who && c.ux27.who.labels === "Con" && c.ux27.who.secs === "Bin+Na / Phụ huynh" && c.ux27.who.first && c.ux27.who.gap === 24 && c.ux27.who.sub === "Nhà Bin" && !c.ux27.who.notice,
+    "UX27 (X83, K2): bước nhập của Phụ huynh: dòng dưới tên chỉ là tên gia đình (không có tên đăng nhập), ô “Mật khẩu”, ô tên đăng nhập ẩn cho trình quản lí mật khẩu vẫn còn":
+      !!c.ux27.enter && c.ux27.enter.label === "Mật khẩu" && c.ux27.enter.lines === "span:🌻|b:Phụ huynh|span:Nhà Bin" && c.ux27.enter.user === "nha.bin hidden",
+    "UX27 (X83, K3): trang Tài khoản: dòng dưới “Phụ huynh” là tên gia đình; thẻ “Tài khoản gia đình” ngay sau đầu trang (tên đăng nhập chỉ để xem, ô Tên gia đình tối đa 80 kí tự, nút thường “Lưu”); Lưu thì báo “Đã lưu”, đổi ngay dòng dưới tên, máy chủ, “Ai đang học?”, đầu Khu phụ huynh; để trống thì không có dòng tên":
+      !!c.ux27.acc && c.ux27.acc.head === "Nhà Bin" && c.ux27.acc.after && c.ux27.acc.next === "pwForm" && c.ux27.acc.h3 === "Tài khoản gia đình"
+      && c.ux27.acc.ro === "Tên đăng nhập|nha.bin|OnUp tạo khi mời gia đình, không đổi được." && c.ux27.acc.inputs === "famName" && c.ux27.acc.name === "Nhà Bin" && c.ux27.acc.max === 80
+      && c.ux27.acc.ph === "Ví dụ: Nhà Bin" && c.ux27.acc.label === "Tên gia đình" && c.ux27.acc.note === "Hiện ở “Ai đang học?” và đầu Khu phụ huynh." && c.ux27.acc.save === "Lưu | btn sm | button" && c.ux27.acc.saveH >= 44
+      && c.ux27.saved.toast === "Đã lưu" && c.ux27.saved.head === "Nhà Bin và Bông" && c.ux27.saved.val === "Nhà Bin và Bông" && c.ux27.saved.server && c.ux27.saved.who === "Nhà Bin và Bông"
+      && c.ux27.saved.area === "Khu phụ huynh | Nhà Bin và Bông" && c.ux27.cleared.head && c.ux27.cleared.server && c.ux27.cleared.who === "Chọn hồ sơ của bạn." && c.ux27.cleared.enter === "span,b" && c.ux27.back,
+    "UX27 (X83, K4): Cài đặt không còn thẻ Thông tin chung (không sửa tên gia đình, năm học ở đây); dòng Tài khoản không có tên đăng nhập; lời ở Hồ sơ con “…giữ kín mật khẩu đăng nhập.”":
+      !c.ux2.settings.info && c.ux2.settings.acct === "Tên gia đình, mật khẩu, mã mở nhanh, đăng xuất khỏi máy này"
+      && c.ux2.settings.pin === "Mã PIN 4 số giúp anh em không vào nhầm hồ sơ của nhau. Đây không phải mật khẩu: muốn giữ dữ liệu an toàn thì giữ kín mật khẩu đăng nhập.",
+    "UX27 (X83): Lịch thi (khu phụ huynh, tab Lịch thi của con) ghi “Năm học 2026–2027” theo lịch mặc định, không theo năm học lưu trên máy chủ":
+      !!c.ux27.year && /^Năm học 2026–2027\. Kì thi “Dự kiến”/.test(c.ux27.year.line) && c.ux27.year.stored === "2025–2026"
+      && c.ux27.kidYear === "Lịch thi lớp 4 | Năm học 2026–2027. Ngày dự kiến sẽ đổi khi trường báo lịch.",
     "U1: nút xem mật khẩu, mã PIN, mã mở nhanh (lPass, pwNew, pwNew2, pwIn, uPin, pwOld, qcNew, pinIn, outPw, adPass): hiện, ẩn, giữ giá trị và focus; gửi form, xóa hết ô thì ẩn lại": rv.length === 0,
     "hình hải cẩu (22/10/2026): chọn là lưu lên máy chủ (hai-cau-con); đầu trang, thanh trên, ô hồ sơ ở “Ai đang học?” vẽ hình; bộ chọn có 6 hải cẩu có tên đọc":
       !!c.art && c.art.head && c.art.top && c.art.seals === 6 && c.art.server && c.art.tile,

@@ -84,7 +84,7 @@ Làm sau bước 7 (trang admin đọc `js/config.js`). Ảnh: [`docs/hinh-dam-m
 
 1. Mở **https://dunglnh.github.io/OnUp/admin.html** (trang học thêm `admin.html` vào cuối địa chỉ). Nên lưu dấu trang trên máy của bạn; trang học không có nút dẫn tới đây.
 2. Đăng nhập bằng tài khoản chủ app (bước 4): gõ tên đăng nhập, ví dụ `chu.app`. Đóng thẻ là thoát. Tài khoản gia đình đăng nhập vào đây chỉ thấy “Không có quyền”.
-3. **Tạo tài khoản**: tên đăng nhập (ví dụ `nha.bin`), tên hiển thị (ví dụ `Nhà Bin`), ghi chú nếu cần (cách liên lạc với phụ huynh; chỉ bạn đọc được). Mật khẩu tạm đã gợi ý sẵn (bấm **Gợi ý khác** để đổi). Bấm **Tạo tài khoản**.
+3. **Tạo tài khoản**: tên đăng nhập (ví dụ `nha.bin`, không đổi được sau khi tạo), tên gia đình (ví dụ `Nhà Bin`; phụ huynh sửa được ở trang Tài khoản của app), ghi chú nếu cần (cách liên lạc với phụ huynh; chỉ bạn đọc được). Mật khẩu tạm đã gợi ý sẵn (bấm **Gợi ý khác** để đổi). Bấm **Tạo tài khoản**.
 4. Bấm **Chép lời nhắn** rồi dán vào Zalo gửi phụ huynh. Lời nhắn đã xuống dòng sẵn: tên đăng nhập, mật khẩu tạm, rồi ba bước vào trang học. Dán vào là gửi được, không phải sửa. Mật khẩu tạm chỉ hiện lần này; phụ huynh đăng nhập lần đầu sẽ phải đặt mật khẩu mới.
 
 Ở trang admin còn có:
@@ -160,7 +160,7 @@ Kiểm tra sau khi chạy: **Table Editor → results**, cột `r` có kiểu `n
 
 ## Bảo mật và quyền riêng tư
 
-- Máy chủ lưu: tên đăng nhập, tên hiển thị của tài khoản; tên, hình, khối, lớp của hồ sơ con (con lớp 10–12 thêm môn học lựa chọn và môn thi tốt nghiệp tự chọn, Phiên UX20); kết quả làm bài; câu bị báo sai (nội dung câu, lí do, ghi chú người báo gõ). Không có email, số điện thoại, ngày sinh, ảnh. Thông tin liên lạc của phụ huynh (nếu cần) ghi trong **ghi chú admin**, chỉ chủ app đọc được.
+- Máy chủ lưu: tên đăng nhập, tên gia đình của tài khoản; tên, hình, khối, lớp của hồ sơ con (con lớp 10–12 thêm môn học lựa chọn và môn thi tốt nghiệp tự chọn, Phiên UX20); kết quả làm bài; câu bị báo sai (nội dung câu, lí do, ghi chú người báo gõ). Không có email, số điện thoại, ngày sinh, ảnh. Thông tin liên lạc của phụ huynh (nếu cần) ghi trong **ghi chú admin**, chỉ chủ app đọc được.
 - Quyền được kiểm tra trên máy chủ (RLS): mỗi tài khoản chỉ đọc/ghi dữ liệu của gia đình mình; phụ huynh không tự đổi gói, trạng thái; tài khoản bị khóa không đọc/ghi được gì và không đăng nhập được. Chủ app xem danh sách tài khoản, số hồ sơ con, khối, lần dùng gần nhất và các câu bị báo sai (không kèm tên hồ sơ con), **không** xem bài làm của các con.
 - Mật khẩu do Supabase Auth băm và giới hạn số lần thử sai. Đặt lại mật khẩu ở trang admin thì mọi máy đang đăng nhập tài khoản đó bị đăng xuất.
 - PIN của hồ sơ con chỉ để anh em khỏi dùng nhầm hồ sơ, **không phải bảo mật**.
