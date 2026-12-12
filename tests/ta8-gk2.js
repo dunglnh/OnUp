@@ -322,7 +322,7 @@ const CHECKS = [
   { ng: 1, has: "Remember to turn off the fans and lights ___", right: noiTheoQuan },
   { ng: 1, has: "photos of our clean-up day when my sister ___ (get)", right: htdTG },
   { ng: 1, has: DUNG, tf4: "We will go home as soon as", right: (q) => q.o.map(tgDung) },
-  { has: "What does ‘reuse’ mean?", right: (q) => motLuaChon(q, (o) => GIAI_NGHIA.reuse.test(o)) },
+  { has: "Can you explain ‘reuse’?", right: (q) => motLuaChon(q, (o) => GIAI_NGHIA.reuse.test(o)) },
   { ng: 1, has: "We picked up all the rubbish in the park. Then we went home.", right: (q) => {
     const [a, b] = /^(.+)\. Then (.+)\.$/.exec(GAN.exec(q.q)[1]).slice(1), want = `After ${mot(a[0]) + a.slice(1)}, ${b}.`;
     assert.deepEqual(q.o.filter((o) => o === want), [want]); return want;

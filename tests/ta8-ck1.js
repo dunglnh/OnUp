@@ -336,10 +336,10 @@ const CHECKS = [
   { has: "If Lan ___ (not finish)", right: (q) => phuDinh("finish", "Lan") },
   { has: "Next summer, my family ___", right: (q) => "will " + DANG.get(q.o.find((o) => DANG.has(o)))[0] },
   { has: "I'm sure you ___ well", right: (q) => "will " + DANG.get(q.o.find((o) => DANG.has(o)))[0] },
-  { has: "If you will spend too much time online", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("If you will spend", "If you spend"); assert.ok(!dkDung(c) && dkDung(dung) && q.x.includes(dung)); return "will spend"; } },
+  { has: "If my dad will be busy", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("If my dad will be busy", "If my dad is busy"); assert.ok(!dkDung(c) && dkDung(dung) && q.x.includes(dung)); return "will be busy"; } },
   { has: "Hoi An is a beautiful old town", right: (q) => { const d = q.o.filter((o) => CHAC.test(o)); assert.equal(d.length, 1); return d[0]; } },
-  { has: "If he doesn't hurry, he will miss the train", right: (q) => { const m = /^If (\w+) doesn't (\w+), (.+)$/.exec(GAN.exec(q.q)[1]); const d = `Unless ${m[1]} ${chia(m[2], m[1])}, ${m[3]}`; assert.ok(dkDung(d)); return d; } },
-  { has: DUNG, tf4: "If you study hard", right: (q) => q.o.map(dkDung) }
+  { has: "If you don't water these plants, they will die", right: (q) => { const m = /^If (\w+) (?:doesn't|don't) (\w+)( [^,]+)?, (.+)$/.exec(GAN.exec(q.q)[1]); const d = `Unless ${m[1]} ${chia(m[2], m[1])}${m[3] || ""}, ${m[4]}`; assert.ok(dkDung(d)); return d; } },
+  { has: DUNG, tf4: "If Minh finishes his homework early", right: (q) => q.o.map(dkDung) }
 ];
 const daTinh = new Set();
 CHECKS.forEach((c) => {
