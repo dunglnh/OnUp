@@ -2766,6 +2766,21 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["lsdl8-gk2-de1", "lsdl8-gk2-de2"], matrix: {
       "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học": [2, 2, 2],
       "Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn": [3, 2, 2], "Thổ nhưỡng Việt Nam": [3, 2, 2], "Sinh vật Việt Nam": [2, 2, 1] } } },
+  /* Lịch sử và Địa lí 8 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 12–19, trọng tâm Bài 17–19; Địa lí Bài 9–12,
+     trọng tâm Bài 11–12; hai Chủ đề chung; Phiên N8-ck2-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định
+     + 22 câu riêng của đề ngẫu nhiên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề: Lịch sử 12 câu (ôn Bài
+     12–13 1 câu, Bài 14–16 2 câu, chữ chủ đề như kho giữa kì II; Bài 17 4 câu, Bài 18 2 câu, Bài 19 3 câu), Địa lí 11 câu (ôn Bài 9 1 câu, Bài 10 2
+     câu; Bài 11 4 câu, Bài 12 4 câu), hai Chủ đề chung gộp một chủ đề 2 câu. Hai đề cố định chia đúng ma trận; câu riêng bù cho mỗi chủ đề mới đủ 10
+     câu chấm tự động, nằm ở ô có rút. */
+  { id: "lsdl8-ck2-de1", title: "Lịch sử và Địa lí 8 · Cuối năm · Đề 1", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
+  { id: "lsdl8-ck2-de2", title: "Lịch sử và Địa lí 8 · Cuối năm · Đề 2", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
+  { id: "lsdl8-ck2-ngau-nhien", title: "Lịch sử và Địa lí 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js",
+    pool: { from: ["lsdl8-ck2-de1", "lsdl8-ck2-de2"], matrix: {
+      "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học": [0, 1, 0],
+      "Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn": [1, 0, 1], "Kháng chiến chống Pháp (1858 – 1884)": [2, 1, 1],
+      "Phong trào chống Pháp (1885 – 1896)": [1, 1, 0], "Phong trào yêu nước từ đầu thế kỉ XX đến năm 1917": [1, 1, 1],
+      "Thổ nhưỡng Việt Nam": [1, 0, 0], "Sinh vật Việt Nam": [0, 1, 1], "Phạm vi Biển Đông. Vùng biển đảo và đặc điểm tự nhiên": [2, 1, 1],
+      "Môi trường và tài nguyên biển đảo Việt Nam": [1, 1, 2], "Văn minh châu thổ sông Hồng, sông Cửu Long. Chủ quyền ở Biển Đông": [1, 1, 0] } } },
   /* GDCD 8 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình.
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung
      đề định kì (Công văn 7991): Bài 1, 2 mỗi bài 3 câu, Bài 3 Lao động cần cù, sáng tạo 4 câu, Bài 4–6 mỗi bài 5 câu, bài nào cũng có câu xử lí
@@ -2785,6 +2800,16 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd8-gk2-ngau-nhien", title: "GDCD 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js",
     pool: { from: ["gdcd8-gk2-de1", "gdcd8-gk2-de2"], matrix: {
       "Phòng, chống bạo lực gia đình": [7, 3, 3], "Lập kế hoạch chi tiêu": [3, 5, 4] } } },
+  /* GDCD 8 · Kiểm tra cuối năm học (Kết nối tri thức, bản in năm 2026; ôn Bài 7–8, trọng tâm Bài 9–10; Phiên N8-ck2-lsdl-gdcd). Khối 8 chưa bật nên
+     đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8
+     – 7 câu, mỗi bài một chủ đề: Bài 7, Bài 8 mỗi bài 3 câu (chữ chủ đề như kho giữa kì II), Bài 9 10 câu, Bài 10 9 câu; từ một nửa kho là câu tình
+     huống. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+  { id: "gdcd8-ck2-de1", title: "GDCD 8 · Cuối năm · Đề 1", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
+  { id: "gdcd8-ck2-de2", title: "GDCD 8 · Cuối năm · Đề 2", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
+  { id: "gdcd8-ck2-ngau-nhien", title: "GDCD 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js",
+    pool: { from: ["gdcd8-ck2-de1", "gdcd8-ck2-de2"], matrix: {
+      "Phòng, chống bạo lực gia đình": [1, 1, 1], "Lập kế hoạch chi tiêu": [1, 1, 1],
+      "Phòng ngừa tai nạn vũ khí, cháy, nổ và các chất độc hại": [4, 3, 3], "Quyền và nghĩa vụ lao động của công dân": [4, 3, 2] } } },
   /* Tin học 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 8, Bài 1–7; Phiên N8-ck1-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với
      gia đình. Sáu chủ đề theo tên bài (Bài 3 thực hành không có chủ đề riêng), mỗi đề 4 – 4 – 4 – 5 – 4 – 4 câu (13 câu bảng tính, Bài 5–7).
      Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
@@ -3194,7 +3219,8 @@ window.ONTAP_SEED_TOPICS = {
   "8-gdcd.js": [
     ["Tự hào về truyền thống dân tộc Việt Nam", 6, "ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 6, "ck1"],
     ["Lao động cần cù, sáng tạo", 8, "ck1"], ["Bảo vệ lẽ phải", 10, "ck1"], ["Bảo vệ môi trường và tài nguyên thiên nhiên", 10, "ck1"],
-    ["Xác định mục tiêu cá nhân", 10, "ck1"], ["Phòng, chống bạo lực gia đình", 26, "gk2"], ["Lập kế hoạch chi tiêu", 24, "gk2"]
+    ["Xác định mục tiêu cá nhân", 10, "ck1"], ["Phòng, chống bạo lực gia đình", 32, "gk2 ck2"], ["Lập kế hoạch chi tiêu", 30, "gk2 ck2"],
+    ["Phòng ngừa tai nạn vũ khí, cháy, nổ và các chất độc hại", 20, "ck2"], ["Quyền và nghĩa vụ lao động của công dân", 18, "ck2"]
   ],
   "8-khtn.js": [
     ["Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", 6, "ck1"], ["Phản ứng hoá học", 6, "ck1"],
@@ -3222,9 +3248,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Phong trào công nhân và chủ nghĩa xã hội khoa học", 4, "ck1"], ["Vị trí địa lí và phạm vi lãnh thổ Việt Nam", 4, "ck1"],
     ["Địa hình Việt Nam", 4, "ck1"], ["Khoáng sản Việt Nam", 2, "ck1"], ["Khí hậu Việt Nam", 6, "ck1"], ["Thuỷ văn Việt Nam", 4, "ck1"],
     ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"], ["Tác động của biến đổi khí hậu", 2, "ck1"],
-    ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 12, "gk2"],
-    ["Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn", 14, "gk2"], ["Thổ nhưỡng Việt Nam", 14, "gk2"],
-    ["Sinh vật Việt Nam", 10, "gk2"]
+    ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 14, "gk2 ck2"],
+    ["Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn", 18, "gk2 ck2"], ["Thổ nhưỡng Việt Nam", 16, "gk2 ck2"],
+    ["Sinh vật Việt Nam", 14, "gk2 ck2"], ["Kháng chiến chống Pháp (1858 – 1884)", 10, "ck2"],
+    ["Phong trào chống Pháp (1885 – 1896)", 10, "ck2"], ["Phong trào yêu nước từ đầu thế kỉ XX đến năm 1917", 10, "ck2"],
+    ["Phạm vi Biển Đông. Vùng biển đảo và đặc điểm tự nhiên", 10, "ck2"], ["Môi trường và tài nguyên biển đảo Việt Nam", 10, "ck2"],
+    ["Văn minh châu thổ sông Hồng, sông Cửu Long. Chủ quyền ở Biển Đông", 10, "ck2"]
   ],
   "8-ta.js": [
     ["Pronunciation", 28, "ck1 gk2 ck2"], ["Unit 1 · Leisure Time", 16, "ck1"], ["Unit 2 · Life in the Countryside", 12, "ck1"],
