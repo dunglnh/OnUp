@@ -2495,7 +2495,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.today.title === "Hôm nay bạn đã ôn xong." && r.today.why === "Hôm nay: 1 bài · 15 phút · đúng 22/25 câu. Nghỉ một chút, hoặc làm thêm một bài nếu muốn." && r.today.go === "#/play/l4-giua-ki-1|Vào ôn|btn ghost" && r.today.goH >= 44
       && !r.today.gone
       && /3 ngày liền/.test(r.streak) && /Mục tiêu 5 ngày\/tuần/.test(r.streak) && /Tuần này bạn ôn 3\/5 ngày\.$/.test(r.streak) && r.week === "on|on|on now|later|later|later|later"
-      && r.newBadge === "🎉 Bạn vừa nhận huy hiệu “Chuỗi 3 ngày”, “Hết bài ôn · Kiểm tra giữa học kì I”!" && r.badgeOn === "🏅 Chuỗi 3 ngày|🎯 Hết bài ôn · Kiểm tra giữa học kì I" && /Chuỗi 7 ngày ?3\/7 ngày ?Đã có:.*Ôn 4 ngày liền nữa là có “Chuỗi 7 ngày”\.$/.test(r.badges) && !r.newBadgeAgain
+      && r.newBadge === "Bạn vừa nhận huy hiệu “Chuỗi 3 ngày”, “Hết bài ôn · Kiểm tra giữa học kì I”!" && r.badgeOn === "Chuỗi 3 ngày|Hết bài ôn · Kiểm tra giữa học kì I" /* biểu tượng nét thay 🎉, 🏅, 🎯 (UX26) */ && /Chuỗi 7 ngày ?3\/7 ngày ?Đã có:.*Ôn 4 ngày liền nữa là có “Chuỗi 7 ngày”\.$/.test(r.badges) && !r.newBadgeAgain
       && r.next === "Đã làm hết 1 bài · đúng 90%" && r.tabHome.tabs === "Hôm nay*,Bài ôn,Lịch thi,Kết quả" && r.tabHome.tabbed && !r.tabHome.cal
       && r.practice.tabs === "#/practice" && r.practice.open === "gk1-l4,ck1-l4" && r.practice.n > 2
       && r.calendar.h1 === "Lịch thi lớp 4" && r.calendar.n >= 7 && !r.calendar.moc && !r.calendar.past && r.calendar.days && !r.calendar.back && r.calendar.tab === "#/calendar"
@@ -4965,9 +4965,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && !pr.mod && !!r.practiceMod && r.practiceMod.cls === "btn sm" && r.practiceMod.t === "Vào ôn" && !r.practiceMod.aria && !/đã ôn/.test(r.practiceMod.desc) && r.topicMains.join() === "trow:" + r.first.t
       && pr.toan.btns.concat(pr.tv.btns).filter((b) => /main/.test(b.cls)).length === 1 && r.evProg === "Đã làm 3/4 đề"
       // làm hết đề của kì (4/4): có "Hết bài ôn" (UX23b), chúc mừng một lần
-      && r.four.badges.goals.join("/") === "Chuỗi 3 ngày|2/3 ngày||Đã ôn 2 trên 3 ngày liền" && r.four.badges.got.join("|") === `🎯 ${CK}` && r.four.badges.fresh === `🎉 Bạn vừa nhận huy hiệu “${CK}”!`
+      && r.four.badges.goals.join("/") === "Chuỗi 3 ngày|2/3 ngày||Đã ôn 2 trên 3 ngày liền" && r.four.badges.got.join("|") === CK && r.four.badges.fresh === `Bạn vừa nhận huy hiệu “${CK}”!` /* không còn 🎯, 🎉 (UX26) */
       && r.four.badges.hint === "Ôn thêm ngày mai là có “Chuỗi 3 ngày”." && r.four.line === "Hôm nay: 2 bài · 42 phút · đúng 45/50 câu. Nghỉ một chút, hoặc làm thêm một bài nếu muốn."
-      && r.five.badges.goals.join("/") === "Chuỗi 3 ngày|2/3 ngày||Đã ôn 2 trên 3 ngày liền" && r.five.badges.gotHead === "Đã có:" && r.five.badges.got.join("|") === `🎯 ${CK}`
+      && r.five.badges.goals.join("/") === "Chuỗi 3 ngày|2/3 ngày||Đã ôn 2 trên 3 ngày liền" && r.five.badges.gotHead === "Đã có:" && r.five.badges.got.join("|") === CK
       && r.five.badges.hint === "Ôn thêm ngày mai là có “Chuỗi 3 ngày”." && !r.five.badges.fresh && !r.five.freshAgain
       && r.five.ready === "Đã làm 4/4 đề" && r.five.readyGood // kì có chủ đề: "Đã ôn … chủ đề · làm … đề", bỏ bên là 0; làm hết đề thì màu ok
       && x.prog === "Đã làm hết 4 đề · đúng 84%" && x.good && x.fill === 100 && !!r.five.practiceMod && r.five.practiceMod.cls === "btn done sm" && r.five.practiceMod.t === "✓Vào ôn" && r.five.practiceMod.aria === "Vào ôn, đã làm, lần gần nhất đúng 90%"
@@ -6451,7 +6451,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Nhãn trên câu (X55): đề Ôn chủ đề "Hàm số y = ax² (a ≠ 0)" lớp 9 (?cach=on-luyen) và Toán 4 · Cuối kì I · Đề 1 (Ôn luyện): .qcard .label có
        lớp as-is, innerText (có tính text-transform) đúng "Toán · <chủ đề của câu>[ · <cách làm>]" như dữ liệu; trả lời một câu rồi dừng: nhãn
        đầu màn kết quả (#qzScore .label, as-is) innerText đúng "<tên đề> · Ôn luyện"; hai nhãn đó text-transform none, cùng cỡ chữ, độ đậm,
-       màu với nhãn cố định #qzSheet .label, nhãn cố định vẫn viết hoa ("BẢNG CÂU").
+       màu với nhãn cố định #qzSheet .label; nhãn cố định cũng viết thường từ Phiên UX26 (X81: "Bảng câu", text-transform none).
      - Bảng chữ: appMin, appSol, appScoredLine, appNoteHead, appNoteSub có ở cả hai cột, cột en không có chữ cái tiếng Việt; không còn appScored.
      Đề trộn (giữ dòng giới thiệu ba dòng của nó) có lời dặn ngắn thì thẻ "Làm như thi" có thể thiếu vài px ở mép dưới màn 740px: không đo ở đây.
      audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux17/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux17/. */
@@ -6605,7 +6605,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.t1.ps.join("|") === "28 câu · 50 phút · chấm thang 10 điểm như đề thật." && !!r.t1.note
       && asIs(r.l9) && r.l9.inner === r.l9.want && r.l9.inner.startsWith("Toán · " + ux17.T9) && asIs(r.l4) && r.l4.inner === r.l4.want && /^Toán · \S/.test(r.l4.inner)
       && r.ans9 && asIs(r.res9) && r.res9.inner === `Toán 9 · Ôn chủ đề · ${ux17.T9} · Ôn luyện` && r.ans4 && asIs(r.res4) && r.res4.inner === "Toán 4 · Cuối kì I · Đề 1 · Ôn luyện"
-      && [r.l9, r.res9, r.l4, r.res4].every((l) => same(l, r.sheet9)) && r.sheet9.tt === "uppercase" && r.sheet9.inner === "BẢNG CÂU" && r.sheet4.inner === "BẢNG CÂU";
+      && [r.l9, r.res9, r.l4, r.res4].every((l) => same(l, r.sheet9)) && r.sheet9.tt === "none" && r.sheet9.inner === "Bảng câu" && r.sheet4.inner === "Bảng câu"; // nhãn chữ thường (Phiên UX26, X81)
   });
   step("unfinished attempts: stop, interrupt, continue (UX16)");
   /* Phiên UX16 (docs/CAI-TIEN-UX-4X.md, mục UX16; X52, X61; khung U1–U5): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định. Bin lớp 4 ngày
@@ -6897,7 +6897,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút"; có thêm kết quả Tiếng Việt Đề 1 thì "Đã làm 1/2 đề · mỗi đề 25 câu, 35–40 phút".
      - Chuỗi 0 ngày (X73; hồ sơ mới Cốm lớp 4): #streak không có .fire, dòng đậm b (không .big) "Chưa có chuỗi ngày ôn", dòng nhỏ "Ôn hôm nay
        là có chuỗi 1 ngày.", #goalTxt "Tuần này bạn ôn 0/5 ngày.", tag "Mục tiêu 5 ngày/tuần" nằm dưới dòng nhỏ; có kết quả 5/12 (3 ngày
-       trước): "Bắt đầu lại chuỗi ngày ôn", cùng dòng nhỏ; có thêm kết quả 7/12: như trước UX24 ("🔥", b.big "1 ngày liền", "Chuỗi ngày ôn",
+       trước): "Bắt đầu lại chuỗi ngày ôn", cùng dòng nhỏ; có thêm kết quả 7/12: như trước UX24 (.fire, b.big "1 ngày liền", "Chuỗi ngày ôn",
        "Tuần này bạn ôn 1/5 ngày. Hôm nay làm một bài là thêm một ngày.").
      - Để sau khi ôn luyện (X71, khung Q1): Toán 4 · Cuối kì I · Đề 2, làm đúng 5 câu, "← Thoát": #qzFb .confirm "Dừng ôn và xem kết quả? Bạn
        đã làm 5/25 câu." · "Dừng" · "Làm tiếp", dưới hàng nút button.linkbtn#qzLater (type button) "Để sau, lần tới làm tiếp →" là phần tử
@@ -8056,6 +8056,129 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && (sc !== "light" || (r.examFirst === "Câu 1/5" && r.examRecap && r.examScore === "10/10"))
       && r.coarse && r.phone.sel === 1 && r.phone.keys === "" && !!r.phoneFill && r.phoneFill.fill === "12" && r.phoneFill.sel === -1;
   });
+  step("icons instead of emoji, sentence-case labels, dark main card, Unit N (UX26)");
+  /* Phiên UX26 (docs/CAI-TIEN-UX-4X.md, mục UX26; X80–X82, X87; khung P1, P1b): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định,
+     ngày 20/11/2026 19:30 (kì của bài chính: cuối kì I lớp 4, còn 38 ngày: xa thi, thẻ là chủ đề). Con lớp 4 "Sơn" (con của Mẹ Bin) tạo trong
+     bước, có lượt "Ôn chủ đề" (chủ đề đầu tiên của cuối kì I) của mọi môn trừ Tiếng Anh, chia vào ba ngày 17, 18, 19/11: chuỗi 3 ngày liền, có
+     huy hiệu "Chuỗi 3 ngày" (chưa ghi ở ontap_badges_v1 nên có lời chúc mừng #newBadge), môn chưa ôn chủ đề là Tiếng Anh nên bài chính là
+     "Tiếng Anh · Unit 1 · My Friends". Mong đợi:
+     - Hôm nay: chữ trong #view không có emoji (Emoji_Presentation, U+FE0F) ngoài hình đại diện (.av) và lời chào (h2 "Chào Sơn! …");
+       #today h1 là "Tiếng Anh · Unit 1 · My Friends" với khoảng trắng không ngắt sau "Unit" (nb, X87) và trước "·";
+     - .fire có một svg 24 × 24, màu --sun; mỗi .bdg-ic có một svg 24 × 24, màu --muted (hai mục tiêu: "Hết bài ôn …", "Chuỗi 7 ngày");
+       chip "Đã có" .badge.on có svg 16 × 16 cùng màu chữ của chip; #newBadge mở đầu bằng svg 20 × 20, chữ "Bạn vừa nhận huy hiệu “Chuỗi 3
+       ngày”!";
+     - mọi .label của Hôm nay, màn mở đề: text-transform none, 14px, đậm 600, letter-spacing normal; .label ngoài .hero màu --muted;
+     - #today (và .hero của màn mở đề "Toán 4 · Cuối kì I · Đề 1"): sáng nền --brand rgb(9, 76, 91), chữ trắng, không viền (box-shadow
+       trong suốt); tối nền --brand-soft rgb(20, 53, 58), chữ --ink, viền 1px --brand (box-shadow inset 1px), nhãn .label màu --brand, nút
+       viền #todayOther/… (nếu có .btn.ghost) viền --brand; nút chính vàng (--sun) ở cả hai chế độ;
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux26/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux26/. */
+  const OUTUX26 = OUT + "ux26/"; fs.mkdirSync(OUTUX26, { recursive: true });
+  const ux26 = { problems: [], shots: [] }, UX26_SHOTS = ["hom-nay", "chuoi-huy-hieu", "mo-de"];
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX26: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX26: " + m.text()); });
+    const r = (ux26[scheme] = {});
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux26.problems.push(`UX26 · ${scheme} · ${label}: ${x}`));
+    const snap = async (n, sel) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true);
+      if (sel) { // vùng từ phần tử đầu đến hết phần tử cuối của sel (chuỗi ngày, huy hiệu)
+        const box = await p.evaluate((sel) => { const l = [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect()), y = Math.min(...l.map((b) => b.top)) + scrollY;
+          return { x: 0, y: Math.max(0, y - 12), width: innerWidth, height: Math.max(...l.map((b) => b.bottom)) + scrollY - y + 24 }; }, sel);
+        await p.screenshot({ path: `${OUTUX26}${n}-${scheme}.png`, fullPage: true, clip: box });
+      } else await p.screenshot({ path: `${OUTUX26}${n}-${scheme}.png`, fullPage: true });
+      await pinTabs(p, false); ux26.shots.push(`${n}-${scheme}`);
+    };
+    // màu của một token (chuỗi rgb như getComputedStyle trả về)
+    const tok = (names) => p.evaluate((names) => Object.fromEntries(names.map((n) => { const d = document.createElement("i"); d.style.color = `var(--${n})`; document.body.appendChild(d);
+      const v = getComputedStyle(d).color; d.remove(); return [n, v]; })), names);
+    // emoji trong chữ của #view, trừ hình đại diện (.av, img) và lời chào (h2 "Chào …")
+    const emoji = () => p.evaluate(() => {
+      const re = /\p{Emoji_Presentation}|️/u, out = [], w = document.createTreeWalker(document.querySelector("#view"), NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const el = n.parentElement;
+        if (el.closest(".av") || (el.closest("h2") && /^Chào /.test(el.closest("h2").textContent.trim()))) continue;
+        if (re.test(n.textContent) && el.checkVisibility()) out.push(n.textContent.trim().slice(0, 40));
+      }
+      return out;
+    });
+    const labels = () => p.$$eval("#view .label", (l) => l.filter((e) => e.checkVisibility()).map((e) => { const cs = getComputedStyle(e);
+      return { t: e.textContent.replace(/\s+/g, " ").trim(), tt: cs.textTransform, fs: cs.fontSize, fw: cs.fontWeight, ls: cs.letterSpacing, color: cs.color, hero: !!e.closest(".hero") }; }));
+    const hero = (sel) => p.$eval(sel, (x) => { const cs = getComputedStyle(x), g = (e) => (e ? getComputedStyle(e) : null), main = x.querySelector(".btn.main"), ghost = x.querySelector(".btn.ghost");
+      return { bg: cs.backgroundColor, color: cs.color, shadow: cs.boxShadow, label: g(x.querySelector(".label")).color, main: main ? g(main).backgroundColor : "",
+        ghost: ghost ? g(ghost).borderTopColor + "|" + g(ghost.querySelector("svg") || ghost).color : "" }; });
+    const icons = () => p.evaluate(() => {
+      const sz = (e) => (e ? Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height) : ""), col = (e) => (e ? getComputedStyle(e).color : "");
+      const fire = document.querySelectorAll(".fire svg"), nb = document.querySelector("#newBadge");
+      return { fire: [...fire].map((e) => sz(e) + "|" + col(e)), bdg: [...document.querySelectorAll(".bdg")].map((b) => { const s = b.querySelectorAll(".bdg-ic svg");
+          return b.querySelector(".bdg-top b").textContent.replace(/\s+/g, " ").trim() + "|" + s.length + "|" + sz(s[0]) + "|" + col(s[0]); }),
+        got: [...document.querySelectorAll(".badge.on")].map((b) => { const s = b.querySelector("svg"); return b.textContent.replace(/\s+/g, " ").trim() + "|" + sz(s) + "|" + (col(s) === col(b)); }),
+        news: nb ? { first: nb.firstElementChild ? nb.firstElementChild.tagName.toLowerCase() + "|" + sz(nb.firstElementChild) : "", text: nb.textContent.replace(/\s+/g, " ").trim() } : null };
+    });
+    await p.clock.install({ time: new Date("2026-11-20T19:30:00") });
+    await p.goto(BASE + "/");
+    const kid = await p.evaluate(async (mom) => {
+      const son = await Store.createUser({ role: "student", name: "Sơn", pin: "2626", grade: 4, className: "4A1", avatar: "🐸", parentIds: [mom] });
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1"));
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)); // lịch mặc định
+      // một lượt "Ôn chủ đề" (chủ đề đầu tiên của cuối kì I) cho mỗi môn lớp 4 trừ Tiếng Anh, chia vào 17, 18, 19/11
+      const T = window.ONTAP_SEED_TOPICS, subj = (f) => (window.ONTAP_SEED_BANKS.find((b) => b.file === f) || {}).subject;
+      const done = Object.keys(T).filter((f) => /^4-/.test(f) && f !== "4-ta.js" && subj(f) && T[f].some((x) => /ck1/.test(x[2])));
+      done.forEach((f, i) => { const [t, n] = T[f].find((x) => /ck1/.test(x[2])), code = f.slice(2, -3);
+        d.results.push({ id: "ux26-" + code, userId: son.id, source: "bank", refId: ("chu-de:4:" + code + ":" + t).slice(0, 80), subject: subj(f), label: `${subj(f)} 4 · Ôn chủ đề · ${t}`,
+          mode: "practice", r: Math.min(n, 10), t: Math.min(n, 10), s: 300, at: new Date(2026, 10, 17 + (i % 3), 19, 0).toISOString(), wrongTopics: [] }); });
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1", "ontap_resume_v1"].forEach((k) => localStorage.removeItem(k));
+      return { id: son.id, done: done.length, topic: (window.ONTAP_SEED_TOPICS["4-ta.js"].find((x) => /ck1/.test(x[2])) || [""])[0] };
+    }, ids["Mẹ Bin"]);
+    r.kid = kid;
+    await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload();
+    await p.click(`.tile[data-u="${kid.id}"]`); await p.fill("#pinIn", "2626"); await p.waitForSelector("#today"); await p.waitForTimeout(200);
+    r.tok = await tok(["brand", "brand-soft", "on-brand", "ink", "muted", "sun"]);
+    r.h1 = await p.$eval("#today h1", (e) => e.textContent);
+    r.emoji = await emoji(); r.icons = await icons(); r.labels = await labels(); r.today = await hero("#today");
+    await check("Hôm nay"); await snap("hom-nay"); await snap("chuoi-huy-hieu", "#streak, #badges");
+    await p.reload(); await p.waitForSelector("#today"); r.newAgain = !!(await p.$("#newBadge")); // lần mở sau không còn lời chúc mừng
+    // màn mở đề
+    await p.goto(BASE + "/#/quiz/toan4-ck1-de1"); await p.waitForSelector("#qPractice"); await p.waitForTimeout(150);
+    r.open = await hero(".hero"); r.openLabels = await labels(); r.openEmoji = await emoji();
+    await check("màn mở đề"); await snap("mo-de");
+    // chủ đề Tiếng Anh ở màn "Ôn chủ đề" (tiêu đề tiếng Anh)
+    await p.goto(BASE + "/#/chu-de/4/ta/" + encodeURIComponent(kid.topic)); await p.waitForSelector("#qPractice"); await p.waitForTimeout(150);
+    r.topicH1 = await p.$eval(".hero h1", (e) => e.textContent);
+    await check("màn mở đề, Ôn chủ đề Tiếng Anh");
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/ux26/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UX26_SHOTS) {
+      if (!ux26.shots.includes(n + "-light") || !ux26.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTUX26}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTUX26}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("UX26:", JSON.stringify(ux26.light), "dark:", JSON.stringify(ux26.dark), "problems:", ux26.problems);
+  const ux26OK = !ux26.problems.length && UX26_SHOTS.every((n) => ux26.shots.includes(n + "-light") && ux26.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = ux26[sc], T = r.tok, dark = sc === "dark", NB = " ";
+    const lab = (l) => l.length > 0 && l.every((x) => x.tt === "none" && x.fs === "14px" && x.fw === "600" && x.ls === "normal" && (x.hero || x.color === T.muted));
+    // thẻ chính: sáng nền brand chữ on-brand không viền; tối nền brand-soft chữ ink viền 1px brand, nhãn brand; nút chính vàng
+    const card = (h, main) => (main ? h.main === T.sun : !h.main) && (dark ? h.bg === T["brand-soft"] && h.color === T.ink && h.shadow === `${T.brand} 0px 0px 0px 1px inset` && h.label === T.brand
+        && (!h.ghost || h.ghost === `${T.brand}|${T.brand}`)
+      : h.bg === T.brand && h.bg === "rgb(9, 76, 91)" && h.color === T["on-brand"] && /^rgba\(0, 0, 0, 0\)/.test(h.shadow) && (!h.ghost || h.ghost.startsWith(T["on-brand"] + "|")));
+    return r.kid.done >= 3 && r.kid.topic === "Unit 1 · My Friends"
+      && r.h1 === `Tiếng Anh${NB}· Unit${NB}1${NB}· My Friends` && r.topicH1.includes(`Unit${NB}1${NB}· My Friends`)
+      && !r.emoji.length && !r.openEmoji.length
+      && r.icons.fire.length === 1 && r.icons.fire[0] === `24x24|${T.sun}`
+      && r.icons.bdg.length === 2 && r.icons.bdg.every((x) => x.endsWith(`|1|24x24|${T.muted}`)) && /^Hết bài ôn · Kiểm tra cuối học kì I\|/.test(r.icons.bdg[0]) && /^Chuỗi 7 ngày\|/.test(r.icons.bdg[1])
+      && JSON.stringify(r.icons.got) === JSON.stringify(["Chuỗi 3 ngày|16x16|true"])
+      && !!r.icons.news && r.icons.news.first === "svg|20x20" && r.icons.news.text === "Bạn vừa nhận huy hiệu “Chuỗi 3 ngày”!" && !r.newAgain
+      && lab(r.labels) && r.labels.some((x) => x.t === "Hôm nay ôn gì?" && x.hero) && r.labels.some((x) => x.t === "Huy hiệu" && !x.hero)
+      && lab(r.openLabels) && card(r.today, true) && card(r.open, false);
+  });
+
   step("theme: petrol palette, light by default, theme switch (UI3)");
   /* Màu Cổ vịt, giao diện sáng mặc định, thẻ "Giao diện" ở trang Tài khoản (chủ app chọn 11/12/2026; PD, docs/TINH-NANG.md mục 9.22).
      Context riêng không có init script "auto" của newContext (rawTheme), máy đang ở chế độ tối (colorScheme dark):
@@ -8293,7 +8416,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, themeOK, sealOK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

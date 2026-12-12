@@ -17,8 +17,9 @@
      (tiếng Anh "Test N", "Mixed test"; Quiz.title, Phiên UX23a) cũng không tách dòng. Bốn tên kì kiểm tra định kì "Giữa kì I", "Giữa kì
      II", "Cuối kì I", "Cuối năm" và bản tiếng Anh "Mid-term 1", "Mid-term 2", "End-of-term 1", "End-of-year" (TERMS của js/quiz.js) giữ
      liền (Phiên UX24, X74): khoảng trắng thành U+00A0, gạch nối thành U+2011 (gạch nối không ngắt), nên tên đề ngắt ở "·" ("Toán 4 · /
-     Cuối kì I · Đề 1"). Tên đề thi thử ("Thi thử tốt nghiệp", "Mock …") giữ như cũ. Kiểm thử đọc chữ thì đổi U+2011 về "-". */
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
+     Cuối kì I · Đề 1"). Tên đề thi thử ("Thi thử tốt nghiệp", "Mock …") giữ như cũ. "Unit N" của chủ đề Tiếng Anh ("Unit 1 · My
+     Friends") giữ liền như "Đề N" (Phiên UX26, X87). Kiểm thử đọc chữ thì đổi U+2011 về "-". */
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
   const view = $("#view"), who = $("#who"), foot = $(".foot");
   /* Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026, PD; css/app.css .seal-load): hình lấy từ #bootLoad của index.html (một chỗ vẽ), trước
      khi app vẽ màn hình đầu. sealLoad(chữ, id, lớp) cho lúc tải dữ liệu (bản đám mây), tải đề (#qLoad), mở bài ôn (#playLoad, lớp over).
@@ -1439,13 +1440,14 @@
      nguyên): kì có chủ đề thì ôn hết chủ đề hoặc làm hết đề của kì (Phiên UX23b, X67; examProg), kì không có chủ đề thì mọi bài ôn dạng
      trang và đề cố định của kì, của khối học sinh, đã làm ít nhất một lần (progressOf); con đã có huy hiệu theo cách cũ vẫn giữ. Huy hiệu chưa ghi ở
      localStorage ontap_badges_v1 (theo mã học sinh) thì hiện dòng chúc mừng một lần. all: mọi kết quả của con (chuỗi ngày chỉ tính kết quả
-     chấm tự động, như thẻ chuỗi ngày ôn). */
+     chấm tự động, như thẻ chuỗi ngày ôn). icon: tên biểu tượng nét (BADGE_ICO; Phiên UX26, X80: thay emoji 🏅, 🏆, 🎯): "award" huy chương ở
+     huy hiệu chuỗi, "target" đích ở "Hết bài ôn". */
   const STREAKS = [3, 7, 14];
   function badges(s, all) {
     const best = bestStreak(graded(all));
-    const out = STREAKS.map((n) => ({ id: "streak" + n, name: `Chuỗi ${n} ngày`, icon: n >= 14 ? "🏆" : "🏅", got: best >= n, n }));
+    const out = STREAKS.map((n) => ({ id: "streak" + n, name: `Chuỗi ${n} ngày`, icon: "award", got: best >= n, n }));
     Store.events(s.grade).filter((e) => e.kind !== "moc").forEach((e) => {
-      if (examProg(e, s, all).done) out.push({ id: "exam:" + e.id, name: `Hết bài ôn · ${e.title}`, icon: "🎯", got: true });
+      if (examProg(e, s, all).done) out.push({ id: "exam:" + e.id, name: `Hết bài ôn · ${e.title}`, icon: "target", got: true });
     });
     return out;
   }
@@ -1461,11 +1463,12 @@
   /* who: "bạn" ở trang của học sinh, "con" khi phụ huynh, quản trị xem hồ sơ của con.
      Chuỗi 0 ngày (Phiên UX24, X73; khung Q3): không có ngọn lửa (.fire) và số 0; dòng đậm cỡ thường (<b>, không .big) "Chưa có chuỗi ngày ôn"
      (con đã có kết quả: "Bắt đầu lại chuỗi ngày ôn"), dòng nhỏ "Ôn hôm nay là có chuỗi 1 ngày."; #goalTxt chỉ còn câu đầu (dòng nhỏ đã nhắc
-     ôn hôm nay). Chuỗi từ 1 ngày: "🔥 3 ngày liền" như trước. */
+     ôn hôm nay). Chuỗi từ 1 ngày: ngọn lửa, "3 ngày liền" như trước. Ngọn lửa (.fire) là biểu tượng nét P_FLAME 24px màu --sun (Phiên UX26, X80;
+     trước đó emoji 🔥). */
   function streakPanel(results, who) {
     const st = streak(results), wk = weekRow(results), n = wk.filter((d) => d.on).length, today = wk.some((d) => d.today && d.on), w = who || "bạn";
     const goalTxt = n >= GOAL ? `Tuần này ${w} đã ôn đủ ${GOAL} ngày. Giỏi lắm!` : `Tuần này ${w} ôn ${n}/${GOAL} ngày.${today || !st ? "" : " Hôm nay làm một bài là thêm một ngày."}`;
-    const head = st ? `<span class="fire" aria-hidden="true">🔥</span><div class="stack tight"><b class="big">${st} ngày liền</b><span class="small muted">Chuỗi ngày ôn</span></div>`
+    const head = st ? `<span class="fire" aria-hidden="true">${ICO(P_FLAME)}</span><div class="stack tight"><b class="big">${st} ngày liền</b><span class="small muted">Chuỗi ngày ôn</span></div>`
       : `<div class="stack tight"><b>${results.length ? "Bắt đầu lại chuỗi ngày ôn" : "Chưa có chuỗi ngày ôn"}</b><span class="small muted">Ôn hôm nay là có chuỗi 1 ngày.</span></div>`;
     return `<section class="panel streak" id="streak">
       <div class="row between"><div class="row" style="gap:8px">${head}</div>
@@ -1479,7 +1482,9 @@
         ôn), thanh theo phần lớn hơn của hai tỉ lệ. Kì không có chủ đề: số "3/5 bài" (progressOf; kì chỉ có đề thi thử "2/16 đề") như trước;
      2. huy hiệu chuỗi đầu tiên chưa có · "2/3 ngày" (chuỗi hiện tại trên số ngày của huy hiệu).
      Huy hiệu đã có ở hàng "Đã có:" (.bdg-got, span.badge.on); #badgeHint ghi cách đạt cả hai mục tiêu ("Ôn hết chủ đề hoặc làm hết đề của kì
-     này là có “Hết bài ôn”."; kì không có chủ đề: "Làm thêm 2 bài của kì này là có “Hết bài ôn”."). */
+     này là có “Hết bài ôn”."; kì không có chủ đề: "Làm thêm 2 bài của kì này là có “Hết bài ôn”.").
+     Biểu tượng (Phiên UX26, X80; khung P1b): nét vẽ bằng ICO(), không emoji; mục tiêu 24px màu muted (.bdg-ic), chip "Đã có" 16px theo màu
+     chữ, lời chúc mừng #newBadge mở đầu bằng huy chương 20px (không 🎉). */
   function badgePanel(s, all) {
     const results = graded(all), list = badges(s, all), cur = streak(results), today = weekRow(results).some((d) => d.today && d.on);
     const got = list.filter((b) => b.got), seen = Badges.seen(s.id), fresh = got.filter((b) => !seen.has(b.id));
@@ -1487,12 +1492,12 @@
     const goals = [], hints = [], ev = practiceEvent(s), ep = ev ? examProg(ev, s, all) : null;
     if (ep && ep.both && !ep.done) {
       const { t, x } = ep, side = x.total && x.done / x.total > t.done / t.total ? x : t, de = x.total ? ` hoặc làm ${x.done}/${x.total} đề` : "";
-      goals.push({ icon: "🎯", name: `Hết bài ôn · ${ev.title}`, sub: `Ôn ${t.done}/${t.total} chủ đề${de}`,
+      goals.push({ icon: "target", name: `Hết bài ôn · ${ev.title}`, sub: `Ôn ${t.done}/${t.total} chủ đề${de}`,
         bar: progBar(side.done, side.total, `Đã ôn ${t.done} trên ${t.total} chủ đề` + (x.total ? `, đã làm ${x.done} trên ${x.total} đề` : "")) });
       hints.push(`Ôn hết chủ đề${x.total ? " hoặc làm hết đề" : ""} của kì này là có “Hết bài ôn”.`);
     } else if (ep && !ep.both && ep.old.total && !ep.done) {
       const pr = ep.old;
-      goals.push({ icon: "🎯", name: `Hết bài ôn · ${ev.title}`, n: `${pr.done}/${pr.total} ${pr.unit}`, bar: progBar(pr.done, pr.total, `Đã làm ${pr.done} trên ${pr.total} ${pr.unit}`) });
+      goals.push({ icon: "target", name: `Hết bài ôn · ${ev.title}`, n: `${pr.done}/${pr.total} ${pr.unit}`, bar: progBar(pr.done, pr.total, `Đã làm ${pr.done} trên ${pr.total} ${pr.unit}`) });
       hints.push(`Làm thêm ${pr.total - pr.done} ${pr.unit} của kì này là có “Hết bài ôn”.`);
     }
     const nx = list.find((b) => b.n && !b.got);
@@ -1502,9 +1507,9 @@
       hints.unshift(left === 1 ? `Ôn ${today ? "thêm ngày mai" : "hôm nay"} là có “${nx.name}”.` : `Ôn ${left} ngày liền nữa là có “${nx.name}”.`);
     }
     return `<section class="panel" id="badges"><div class="label">Huy hiệu</div>
-      ${fresh.length ? `<div class="fb ok" id="newBadge">🎉 Bạn vừa nhận huy hiệu ${fresh.map((b) => `“${esc(b.name)}”`).join(", ")}!</div>` : ""}
-      ${goals.length ? `<div class="bdg-list">${goals.map((g) => `<div class="bdg"><span class="bdg-ic" aria-hidden="true">${g.icon}</span><span class="grow"><span class="bdg-top"><b>${nb(esc(g.name))}</b>${g.n ? `<span class="bdg-n">${g.n}</span>` : ""}</span>${g.sub ? `<span class="small muted bdg-sub">${g.sub}</span>` : ""}${g.bar}</span></div>`).join("")}</div>` : ""}
-      ${got.length ? `<div class="bdg-got"><span class="small muted">Đã có:</span>${got.map((b) => `<span class="badge on" aria-label="${esc(b.name)}: đã đạt"><span aria-hidden="true">${b.icon}</span> ${nb(esc(b.name))}</span>`).join("")}</div>` : ""}
+      ${fresh.length ? `<div class="fb ok" id="newBadge">${ICO(P_AWARD)}Bạn vừa nhận huy hiệu ${fresh.map((b) => `“${esc(b.name)}”`).join(", ")}!</div>` : ""}
+      ${goals.length ? `<div class="bdg-list">${goals.map((g) => `<div class="bdg"><span class="bdg-ic" aria-hidden="true">${ICO(BADGE_ICO[g.icon])}</span><span class="grow"><span class="bdg-top"><b>${nb(esc(g.name))}</b>${g.n ? `<span class="bdg-n">${g.n}</span>` : ""}</span>${g.sub ? `<span class="small muted bdg-sub">${g.sub}</span>` : ""}${g.bar}</span></div>`).join("")}</div>` : ""}
+      ${got.length ? `<div class="bdg-got"><span class="small muted">Đã có:</span>${got.map((b) => `<span class="badge on" aria-label="${esc(b.name)}: đã đạt">${ICO(BADGE_ICO[b.icon])}${nb(esc(b.name))}</span>`).join("")}</div>` : ""}
       ${hints.length ? `<p class="small muted" id="badgeHint">${hints.join(" ")}</p>` : ""}</section>`;
   }
   /* Thẻ bài chính (Phiên UX22, X62, X63; UX23b, X66, X67): nhãn "Hôm nay ôn gì?", tên ngắn (h1), một dòng lí do (why), rồi các nút ngay trên
@@ -1529,7 +1534,12 @@
      viền. Khối chưa có đề thì thẻ đầu là trang rỗng (noBanksBox). */
   const P_BOOK = '<path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>', P_CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
   const P_PLAY = '<path d="M7 5v14l11-7z"/>'; // "Làm tiếp" lượt dở (Phiên UX16): thẻ #qResume, nút #todayResume
-  const P_TARGET = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'; // icon/target: kì thi lớn (UX19)
+  const P_TARGET = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'; // icon/target: kì thi lớn (UX19), "Hết bài ôn" (UX26)
+  /* biểu tượng nét thay emoji (Phiên UX26, X80; đường vẽ của icon/flame, icon/award ở Figma): ngọn lửa của chuỗi ngày ôn, huy chương của
+     huy hiệu chuỗi. BADGE_ICO: tên trong trường icon của huy hiệu (badges) → đường vẽ. */
+  const P_FLAME = '<path d="M12 21a6 6 0 0 0 6-6c0-3.5-2.5-5.5-3.5-8.5-1.5 2-2.5 3-3.5 3 .5-2.5-.5-4.5-2-6.5 0 4-3 6.5-3 12a6 6 0 0 0 6 6z"/>';
+  const P_AWARD = '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>';
+  const BADGE_ICO = { award: P_AWARD, target: P_TARGET };
   /* Thẻ kì thi lớn (Phiên UX19, X57; khung Y1): section.panel.big-ex#bigExam ngay sau thẻ bài chính, chỉ để xem (không có nút, link: thẻ bài
      chính đã có một nút chính, một phụ, một thứ ba; đề thi thử ở tab Bài ôn, bên "Làm đề như thi"). Dòng đầu biểu tượng icon/target và
      "Thi tuyển sinh vào lớp 10 · còn 175 ngày" (đậm); dòng nhỏ "1/6/2027 (dự kiến) · Toán, Ngữ văn, Tiếng Anh" (ngày đầu kì; môn: môn thi
