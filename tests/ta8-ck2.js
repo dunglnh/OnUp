@@ -377,7 +377,7 @@ const CHECKS = [
     const m = /^“(.+),” said (Hoa|Nam|Ann|the twins)\. → (.+)$/.exec(o); assert.ok(m, "ý dạng “…,” said X. → …: " + o);
     const ai = m[2] === "the twins" ? "The twins" : m[2], dai = m[2] === "the twins" ? { We: "they" } : { I: { Hoa: "she", Ann: "she", Nam: "he" }[m[2]] };
     return m[3] === baoCau(ai, m[1], dai); }) },
-  { has: "I won first prize in the school drawing contest!", right: (q) => motLuaChon(q, (o) => DAP_TIN_VUI.includes(o)) },
+  { has: "Our team won the school football match!", right: (q) => motLuaChon(q, (o) => DAP_TIN_VUI.includes(o)) },
   { has: "You want to tell your friend. What should you say?", right: (q) => motLuaChon(q, (o) => TIN_VUI.test(o) && / will sell ice cream next week\.$/.test(o)) },
   { has: "Our class will go to the science museum next Friday.", right: (q) => { assert.ok(/^– Great news, /.test(q.q), "đã báo tin vui"); return motLuaChon(q, (o) => DAP_TIN_VUI.includes(o)); } },
   // Unit 12: câu hỏi tường thuật; tỏ ý không chắc chắn
