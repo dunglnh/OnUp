@@ -264,6 +264,8 @@ const ing = (w) => Object.values(DT).some((f) => f[1] === w);
 // Unit 7 (ôn): mệnh đề thời gian (as soon as, before, after, when, while, until) nói về tương lai: hiện tại đơn, không will, 'll, won't
 const menhDeTG = (s) => { const r = [], re = /\b(as soon as|before|after|when|while|until|till)\b([^,.!?]*)/gi; let m; while ((m = re.exec(s))) r.push(m[2]); return r; };
 const tgDung = (s) => { const c = menhDeTG(s); return c.length > 0 && c.every((x) => !/\b(will|won't)\b|'ll\b/i.test(x)); };
+// … và động từ của mệnh đề thời gian ở hiện tại đơn (không quá khứ: finished, was, did)
+const tgHtd = (s) => tgDung(s) && menhDeTG(s).every((x) => !/\b(\w+ed|was|were|did)\b/i.test(x));
 // động từ trong mệnh đề thời gian đứng đầu câu, mệnh đề chính ở tương lai (we will …): hiện tại đơn theo chủ ngữ
 const htdTG = (q) => {
   const m = /\b(As soon as|When|After|Before) ([a-z ]+?) ___ \((\w+)\)[^,]*, (we|I|you|they) will\b/.exec(q.q);
@@ -346,7 +348,7 @@ const KHONG_CHAC = /^(I'm not sure about it\.|I doubt it\.)/;
 const dien = (q, o) => q.q.replace("___", o);
 const CHECKS = [
   // Unit 7 (ôn): mệnh đề thời gian
-  { ng: 1, has: "Which sentence is correct?", right: (q) => { assert.ok(q.o.every((o) => / after /.test(o)), "mọi lựa chọn có mệnh đề after"); return motLuaChon(q, tgDung); } },
+  { ng: 1, has: "Which sentence is correct?", right: (q) => { assert.ok(q.o.every((o) => / after /.test(o)), "mọi lựa chọn có mệnh đề after"); return motLuaChon(q, tgHtd); } },
   { ng: 1, has: "As soon as the bus ___ (reach)", right: htdTG },
   // Unit 8 (ôn): trạng từ chỉ tần suất, hiện tại đơn cho sự việc theo lịch
   { ng: 1, has: "", order: "My grandma", right: (q) => { assert.ok(tsDung(q.o.join(" ")), "trạng từ trước động từ thường"); return null; } },
@@ -354,7 +356,7 @@ const CHECKS = [
   { ng: 1, has: DUNG, tf4: "We go sometimes", right: (q) => q.o.map(tsDung) },
   // Unit 9 (ôn): quá khứ tiếp diễn
   { ng: 1, has: "While my mum ___ in the garden", right: () => qktd("my mum", "work") },
-  { ng: 1, has: "my sister and I ___ (study)", right: (q) => { assert.ok(/^At half past eight yesterday evening, /.test(q.q.replace(DAN_DIEN + " ", "")), "một lúc trong quá khứ"); return qktd("my sister and i", "study"); } },
+  { ng: 1, has: "my sister and I ___ (study)", right: (q) => { assert.ok(/^At half past eight yesterday evening, .+ when the strong wind broke /.test(q.q.replace(DAN_DIEN + " ", "")), "một lúc trong quá khứ, việc chen ngang"); return qktd("my sister and i", "study"); } },
   // Unit 10: giới từ chỉ thời gian, đại từ sở hữu sau of; ngắt lời lịch sự
   { ng: 1, has: "I think robots will cook our meals ___.", right: (q) => motLuaChon(q, (o) => gtDung(dien(q, o))) },
   { ng: 1, has: DUNG, tf4: "We waited for the bus", right: (q) => q.o.map(gtDung) },
@@ -366,12 +368,12 @@ const CHECKS = [
   { ng: 1, has: "“I am building a robot for the science fair,” said Tom.", right: (q) => motLuaChon(q, (o) => `Tom said that he ${o} a robot for the science fair.` === baoCau("Tom", "I am building a robot for the science fair", { I: "he" })) },
   { ng: 1, has: "“I will finish my science project tomorrow,” Lan said.", right: (q) => motLuaChon(q, (o) => o === baoCau("Lan", "I will finish my science project tomorrow", { I: "she", my: "her" })) },
   { ng: 1, has: "“We are testing a new app,” the students said.", right: (q) => { const r = baoCau("The students", "We are testing a new app", { We: "they" }); return /^The students said that they (\w+ \w+) a new app\.$/.exec(r)[1]; } },
-  { ng: 1, has: "Mai said that she is reading a book about robots then.", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("is reading", "was reading"); assert.equal(dung, baoCau("Mai", "I am reading a book about robots now", { I: "she" })); assert.ok(!baoCauDung(c) && baoCauDung(dung) && q.x.includes(dung)); return "is reading"; } },
+  { ng: 1, has: "Mai said that she is writing a story about robots then.", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("is writing", "was writing"); assert.equal(dung, baoCau("Mai", "I am writing a story about robots now", { I: "she" })); assert.ok(!baoCauDung(c) && baoCauDung(dung) && q.x.includes(dung)); return "is writing"; } },
   { ng: 1, has: "“I have a science test today,” said Minh.", right: (q) => motLuaChon(q, (o) => `Minh said that he had a science test ${o}.` === baoCau("Minh", "I have a science test today", { I: "he" })) },
   { ng: 1, has: "“My sister wants a new laptop,” Nick said.", right: (q) => motLuaChon(q, (o) => `Nick said that ${o} wanted a new laptop.` === baoCau("Nick", "My sister wants a new laptop", { My: "his" })) },
-  { ng: 1, has: "", order: "Minh", right: (q) => { const c = q.o.join(" "); assert.equal(c, baoCau("Minh", "I am designing a robot", { I: "he" })); assert.ok(baoCauDung(c)); return null; } },
+  { ng: 1, has: "", order: "Minh", right: (q) => { const c = q.o.join(" "); assert.equal(c, baoCau("Minh", "We are designing a robot", { We: "they" })); assert.ok(baoCauDung(c)); return null; } },
   { ng: 1, has: DUNG, tf4: "Tom said that", right: (q) => q.o.map(baoCauDung) },
-  { has: "Our robot won first prize at the school science fair!", right: (q) => motLuaChon(q, (o) => DAP_TIN_VUI.includes(o)) },
+  { has: "I won first prize in the school drawing contest!", right: (q) => motLuaChon(q, (o) => DAP_TIN_VUI.includes(o)) },
   { has: "You want to tell your classmate. What should you say?", right: (q) => motLuaChon(q, (o) => TIN_VUI.test(o)) },
   { has: "Our class will go to the science museum next Friday.", right: (q) => { assert.ok(/^– Great news, /.test(q.q), "đã báo tin vui"); return motLuaChon(q, (o) => DAP_TIN_VUI.includes(o)); } },
   // Unit 12: câu hỏi tường thuật; tỏ ý không chắc chắn
@@ -381,7 +383,7 @@ const CHECKS = [
   { ng: 1, has: "“What are you making?” Dad asked me.", right: (q) => /^what I (\w+ \w+)$/.exec(baoHoi("What are you making?", { you: "I" }))[1] },
   { ng: 1, has: "", order: "My aunt", right: (q) => { const c = q.o.join(" "); assert.equal(c, `My aunt asked me ${baoHoi("What time does the film start?", {})}.`, "câu hỏi tường thuật"); assert.ok(hoiDung(c)); return null; } },
   { ng: 1, has: DUNG, tf4: "She asked me where", right: (q) => q.o.map(hoiDung) },
-  { has: "Do you think scientists will find water on Mars this year?", right: (q) => motLuaChon(q, (o) => KHONG_CHAC.test(o)) },
+  { has: "Do you think people will go to Mars for their holidays one day?", right: (q) => motLuaChon(q, (o) => KHONG_CHAC.test(o)) },
   { has: "You think it won't rain because the sky is very clear today.", right: (q) => motLuaChon(q, (o) => KHONG_CHAC.test(o) && /^I doubt it/.test(o)) },
 ];
 const daTinh = new Set(), nguPhap = new Set();
@@ -398,6 +400,7 @@ CHECKS.forEach((c) => {
 });
 kho.filter((q) => q.type === "fill").forEach((q) => assert.equal(q.ans.length, 1, "câu điền một cách viết: " + ten.get(q)));
 // bộ tính ngữ pháp bắt được câu cố ý viết sai
+assert.ok(!tgHtd("I'll call you after I finished it.") && tgHtd("I'll call you after I finish it."), "tgHtd");
 assert.ok(!gtDung("The film starts on 8 p.m.") && gtDung("The film starts at 8 p.m.") && !gtDung("We stayed there in two days.") && gtDung("We will be there in two days."), "gtDung");
 assert.ok(!soHuuDung("Lan is a cousin of her.") && soHuuDung("Lan is a cousin of hers."), "soHuuDung");
 assert.ok(!baoCauDung("He said that he is tired now.") && baoCauDung("He said that he was tired then.") && !baoCauDung("She said that she will come tomorrow."), "baoCauDung");
