@@ -9,6 +9,9 @@
   --ok:#167a3a; --ok-soft:#e2f4e8; --bad:#b23a0b; --bad-soft:#fde9df;
   --brand:#094c5b; --brand-soft:#dbeced; --on-brand:#ffffff;
   --acc:#094c5b; --acc-soft:#dbeced; --on-acc:#ffffff; --scrim:rgb(23 33 32 / .55);
+  /* thẻ chính .hero (Phiên UX26, X82): sáng nền --brand chữ trắng, không viền; tối (hai khối dưới) nền --brand-soft, viền 1px --brand,
+     chữ --ink, nhãn, link, biểu tượng nút, viền nút viền --brand. --hero-dim: độ mờ của nhãn. */
+  --hero-bg:var(--brand); --hero-ink:var(--on-brand); --hero-line:transparent; --hero-accent:var(--on-brand); --hero-dim:.85;
   --ioe:#2a54a8; --ioe-soft:#e3eafa; --moc:#6b5b95; --moc-soft:#ece8f6;
   /* hải cẩu của màn chờ (.sl): màu cố định như hình đại diện icons/avatars/hai-cau-xam.svg, sáng tối như nhau */
   --seal:#8796a8; --seal-fin:#6d7b8e; --seal-belly:#c9d2dc; --seal-snout:#dfe5ec; --seal-eye:#1c232b; --seal-blush:#f28b95; --seal-hi:#ffffff;
@@ -26,6 +29,7 @@
   --ok:#4ade80; --ok-soft:#123323; --bad:#fb923c; --bad-soft:#3a1d10;
   --brand:#7ccbd6; --brand-soft:#14353a; --on-brand:#0f1516;
   --acc:#7ccbd6; --acc-soft:#14353a; --on-acc:#0f1516; --scrim:rgb(0 0 0 / .65);
+  --hero-bg:var(--brand-soft); --hero-ink:var(--ink); --hero-line:var(--brand); --hero-accent:var(--brand); --hero-dim:1;
   --ioe:#9fbaff; --ioe-soft:#1c2a4c; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1516; --surface:#182021; --line:#2a3537; --ink:#e6edeb; --muted:#9aa8a6;
@@ -33,6 +37,7 @@
   --ok:#4ade80; --ok-soft:#123323; --bad:#fb923c; --bad-soft:#3a1d10;
   --brand:#7ccbd6; --brand-soft:#14353a; --on-brand:#0f1516;
   --acc:#7ccbd6; --acc-soft:#14353a; --on-acc:#0f1516; --scrim:rgb(0 0 0 / .65);
+  --hero-bg:var(--brand-soft); --hero-ink:var(--ink); --hero-line:var(--brand); --hero-accent:var(--brand); --hero-dim:1;
   --ioe:#9fbaff; --ioe-soft:#1c2a4c; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -72,15 +77,15 @@ a{color:var(--brand)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row.between{justify-content:space-between}
 .sec{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.label{font-size:.8125rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-/* nhãn có chữ lấy từ dữ liệu (tên đề, môn, chủ đề; Phiên UX17, X55): giữ đúng chữ hoa, chữ thường ("y = ax²" không thành "Y = AX²"),
-   cùng cỡ, màu, độ đậm với .label; dùng ở nhãn trên câu và nhãn đầu màn kết quả (js/quiz.js). Nhãn cố định của giao diện vẫn viết hoa. */
-.label.as-is{text-transform:none;letter-spacing:0}
+.label{font-size:.875rem;font-weight:600;color:var(--muted)}
+/* nhãn chữ thường (Phiên UX26, X81): chữ của nhãn viết thường đầu câu như trong code ("Hôm nay ôn gì?"), 14px, đậm 600, muted; không
+   viết hoa, không giãn chữ. Lớp .label.as-is (UX17: nhãn có tên đề, môn, chủ đề) còn trong code nhưng không còn kiểu riêng. */
 .muted{color:var(--muted)} .small{font-size:.875rem}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.hero{background:var(--brand);color:var(--on-brand);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.hero .label{color:inherit;opacity:.85}
-.hero .btn.ghost{border-color:currentColor;color:inherit}
+.hero{background:var(--hero-bg);color:var(--hero-ink);box-shadow:inset 0 0 0 1px var(--hero-line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hero .label{color:var(--hero-accent);opacity:var(--hero-dim)}
+.hero .btn.ghost{border-color:var(--hero-accent);color:inherit}
+.hero .btn.ghost>svg{color:var(--hero-accent)}
 .hero p{opacity:.95}
 .count{font-weight:700;font-size:2.6rem;line-height:1}
 
@@ -123,9 +128,9 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 /* trang "Hôm nay" của học sinh (renderToday, Phiên UX1; UX22): thẻ bài chính có nút chọn cách làm, chuỗi ngày ôn T2–CN, huy hiệu */
 .today h1{font-size:1.5rem}
 .btn.lg{padding:14px 24px;font-size:1.1rem;width:100%;min-height:52px} /* "Mở đề thi thử", "Vào ôn" (Hôm nay), "Cho con học" (thẻ Bắt đầu của khu phụ huynh, UX3) */
-.hero .linkbtn{color:inherit;text-decoration:underline;font-weight:600;align-self:flex-start}
+.hero .linkbtn{color:var(--hero-accent);text-decoration:underline;font-weight:600;align-self:flex-start}
 /* hôm nay đã ôn (Phiên UX9, X40; UX22; UX16, X61): thẻ đầu trang nền ok-soft, hình đại diện của chính con 64px (.av.lg), nút viền nền surface (Ôn luyện; đề thi thử, bài ôn dạng trang: #todayGo) */
-.hero.done{background:var(--ok-soft);color:var(--ink)}
+.hero.done{background:var(--ok-soft);color:var(--ink);box-shadow:none}
 .hero.done .label{color:var(--ok);opacity:1}
 .done-head{display:flex;gap:14px;align-items:center}
 .done-tip{color:var(--muted)}
@@ -175,7 +180,8 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #subjHint .row{gap:20px}
 .linkbtn.muted{color:var(--muted)}
 .streak .big{font-size:1.3rem;line-height:1.15}
-.fire{font-size:1.7rem;line-height:1}
+.fire{display:inline-flex;flex:none;color:var(--sun)} /* ngọn lửa nét 24px (P_FLAME, Phiên UX26, X80) thay emoji 🔥 */
+.fire svg{width:24px;height:24px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd{width:100%;max-width:44px;aspect-ratio:1;margin:0 auto;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.8125rem;font-weight:700;color:var(--muted)}
 .wd.on{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
@@ -183,12 +189,16 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .wd.on.now{border-color:var(--ok);box-shadow:0 0 0 2px var(--acc-soft)}
 .wd.later{border-style:dashed}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;border-radius:999px;padding:3px 10px;background:var(--sun-soft);color:var(--ink);font-weight:600;border:1px solid transparent}
+.badge svg{width:16px;height:16px;flex:none} /* biểu tượng nét của chip "Đã có" theo màu chữ (UX26) */
 .badge:not(.on){background:transparent;border-color:var(--line);color:var(--muted)}
 /* huy hiệu có tiến độ (badgePanel, Phiên UX9, X39): tối đa hai mục tiêu kế tiếp, mỗi mục biểu tượng, tên đậm 15px, số 14px, thanh 6px;
    huy hiệu đã có ở một hàng "Đã có:" */
 .bdg-list{display:flex;flex-direction:column;gap:14px}
 .bdg{display:flex;gap:12px;align-items:center}
-.bdg-ic{font-size:1.6rem;line-height:1;flex:none}
+.bdg-ic{display:inline-flex;flex:none;color:var(--muted)} /* đích (P_TARGET), huy chương (P_AWARD) 24px (UX26, X80) */
+.bdg-ic svg{width:24px;height:24px}
+#newBadge{display:flex;gap:8px;align-items:flex-start}
+#newBadge>svg{width:20px;height:20px;flex:none;margin-top:2px}
 .bdg .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .bdg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .bdg-top b{font-size:.9375rem;min-width:0;overflow-wrap:anywhere}
@@ -705,6 +715,7 @@ body.playing{padding-bottom:0}
     --ok:#167a3a; --ok-soft:#e2f4e8; --bad:#b23a0b; --bad-soft:#fde9df;
     --brand:#094c5b; --brand-soft:#dbeced; --on-brand:#ffffff;
     --acc:#094c5b; --acc-soft:#dbeced; --on-acc:#ffffff;
+    --hero-bg:var(--brand); --hero-ink:var(--on-brand); --hero-line:transparent; --hero-accent:var(--on-brand); --hero-dim:.85;
     --ioe:#2a54a8; --ioe-soft:#e3eafa; --moc:#6b5b95; --moc-soft:#ece8f6; color-scheme:light}
   @page{margin:12mm}
   body{padding:0}

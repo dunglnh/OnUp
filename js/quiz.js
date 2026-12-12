@@ -355,8 +355,9 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // khoảng trắng ngay trước " · " thành khoảng trắng không ngắt, để tên đề không xuống dòng bắt đầu bằng "·" (như nb của js/app.js, L26);
   // tên hiển thị "Đề N", "Đề trộn" (tiếng Anh "Test N", "Mixed test") không tách dòng (Phiên UX23a; title); bốn tên kì ngắn và bản tiếng
-  // Anh (TERMS: "Cuối kì I", "End-of-term 1"…) giữ liền, gạch nối thành U+2011 (Phiên UX24, X74; bản giống hệt nb của js/app.js)
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
+  // Anh (TERMS: "Cuối kì I", "End-of-term 1"…) giữ liền, gạch nối thành U+2011 (Phiên UX24, X74; bản giống hệt nb của js/app.js);
+  // "Unit N" của chủ đề Tiếng Anh giữ liền như "Đề N" (Phiên UX26, X87)
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
   /* Số trong dữ liệu ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt,
      để số không bị tách ra hai dòng ở màn hình hẹp. Dùng sau esc() cho chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời,
      lời giải, đoạn đọc, thang tự chấm, chủ đề); không dùng cho aria-label, hình. Dữ liệu, Quiz.key, Quiz.text giữ khoảng trắng thường;
@@ -1108,7 +1109,7 @@
       S.cur = reopen ? (Array.isArray(prev.g) ? prev.g.slice() : prev.g) : blank(q); S.checked = false; S.recap = false; S.all = false;
       const inRound = S.from === "round" && S.round.includes(S.i) && !reopen;
       // nhãn trên câu (môn · chủ đề · cách làm) là chữ lấy từ dữ liệu: .label.as-is giữ đúng chữ hoa, chữ thường ("y = ax²"; Phiên UX17, X55),
-      // như nhãn đầu màn kết quả (tên đề · cách làm); nhãn cố định của giao diện ("Bảng câu", "Theo phần") vẫn viết hoa
+      // như nhãn đầu màn kết quả (tên đề · cách làm); từ Phiên UX26 (X81) mọi .label viết thường, lớp as-is không còn kiểu riêng
       el.innerHTML = `<div class="stack"${LANG}>
         <div class="row between qz-top">${exam ? "" : `<button class="linkbtn" id="qzExit">${L.exit}</button>`}
           <div class="row">${timerHtml()}<button type="button" class="btn ghost sm qz-prog" id="qzProg" aria-expanded="false" aria-controls="qzGrid"><span>${L.progress(S.i + 1, qs.length)}</span>${CHEV}</button></div>
