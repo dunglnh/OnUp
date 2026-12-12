@@ -679,13 +679,14 @@ const CHECKS = [
   { has: "Cho hình bình hành ABCD, hai đường chéo cắt nhau tại O như hình vẽ.", right: (q) => { const svg = doc(q), H = docHinh(svg, "bình hành O"), t = tuGiac(H, "ABCD", "bình hành O");
     assert.ok(t.hbh && !t.hcn && !t.thoi, "hình bình hành không phải hình chữ nhật, hình thoi"); assert.ok(trungDiem(H, "O", "AC") && trungDiem(H, "O", "BD"), "O là giao điểm hai đường chéo");
     return q.o.map((s) => yHinh(s, H.o, "ABCD")); } },
-  { has: "Cho tứ giác ABCD có ΔABC = ΔCDA. Chứng minh tứ giác ABCD là hình bình hành.", essay: (q) => {
-    essayCheck(q, ["AB = CD", "BC = DA", "các cạnh đối bằng nhau"], ["AB = CD, BC = DA"]);
-    // tứ giác (lồi) ABCD: B, D khác phía đối với AC; ΔABC = ΔCDA (AB = CD, BC = DA): D là ảnh của B qua phép đối xứng tâm là trung điểm của AC, tìm lại bằng giao hai đường tròn
-    thuDinhLi("ABCD hình bình hành", () => { const T_ = tamGiacNN(); if (!T_) return null; const [A, B, C] = T_, r1 = dist(A, B), r2 = dist(B, C), d = dist(C, A);
-      const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r1 * r1 - a * a)), u_ = donVi(subv(A, C)), P0 = cong(C, nhanV(u_, a)), nn = [-u_[1], u_[0]];
-      const D = [cong(P0, nhanV(nn, h)), cong(P0, nhanV(nn, -h))].find((X) => Math.sign(cross(subv(C, A), subv(X, A))) !== Math.sign(cross(subv(C, A), subv(B, A))));
-      assert.ok(Math.abs(dist(C, D) - r1) < 1e-9 && Math.abs(dist(D, A) - r2) < 1e-9, "dựng đúng ΔCDA = ΔABC"); return lechHBH(A, B, C, D); }); } },
+  { has: "Cho tam giác nhọn ABC với hai đường cao BE, CF gặp nhau ở H.", essay: (q) => {
+    essayCheck(q, ["BD // CF", "CD // BE", "các cạnh đối song song"], ["BD // CH", "CD // BH"]);
+    // RS8 (câu cũ lật ngược hoạt động của sách): tam giác nhọn ABC, H là giao hai đường cao; D là giao của đường vuông góc với AB tại B và
+    // đường vuông góc với AC tại C; thử BHCD là hình bình hành (vectơ BH = vectơ DC)
+    thuDinhLi("BHCD hình bình hành", () => { const T_ = tamGiacNN(); if (!T_) return null; const [A, B, C] = T_, vg = (v) => [-v[1], v[0]];
+      if (![[A, B, C], [B, C, A], [C, A, B]].every(([X, Y, Z]) => dot(subv(Y, X), subv(Z, X)) > 0.05)) return null;
+      const H = catDuong(B, vg(subv(C, A)), C, vg(subv(B, A))), D = catDuong(B, vg(subv(B, A)), C, vg(subv(C, A)));
+      if (!H || !D) return null; return lechHBH(B, H, C, D); }); } },
   { has: "Cho tứ giác ABCD có AB // CD và góc A = góc C. Chứng minh tứ giác ABCD là hình bình hành.", essay: (q) => {
     essayCheck(q, ["góc A + góc D = 180°", "góc B = góc D", "các góc đối bằng nhau"], ["góc B = góc D"]);
     // hình thang ABCD (AB // CD nằm ngang) có góc A = góc C: dò mọi vị trí của C trên đường thẳng CD, chỗ nào góc C = góc A thì ABCD là hình bình hành

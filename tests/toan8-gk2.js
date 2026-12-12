@@ -840,7 +840,6 @@ const DA_XEM = [
   "toan8-gk2-de1#6 → toan8-gk2-de1#14: 8",
   "toan8-gk2-de1#18 → toan8-gk2-de1#14: 8",
   "toan8-gk2-de1#23 → toan8-gk2-de1#14: 8",
-  "toan8-gk2-de1#15 → toan8-gk2-de1#16: 9",
   "toan8-gk2-de2#4 → toan8-gk2-de2#2: x² + 3x",
   "toan8-gk2-de2#9 → toan8-gk2-de2#2: x² + 3x",
   "toan8-gk2-de2#2 → toan8-gk2-de2#3: x x −",
