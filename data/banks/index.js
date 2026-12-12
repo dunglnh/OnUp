@@ -2829,6 +2829,13 @@ window.ONTAP_SEED_BANKS = [
   { id: "tin8-gk2-ngau-nhien", title: "Tin học 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
     pool: { from: ["tin8-gk2-de1", "tin8-gk2-de2"], matrix: {
       "Từ thuật toán đến chương trình": [3, 2, 2], "Biểu diễn dữ liệu": [4, 3, 1], "Cấu trúc điều khiển": [3, 3, 4] } } },
+  /* Tin học 8 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 8, Bài 12–16; Phiên N8-ck2-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với gia đình. Năm chủ đề theo tên bài: ôn Bài 12–14 (chữ chủ đề như kho giữa kì II), trọng tâm Bài 15, Bài 16; mỗi đề 2 – 3 – 3 – 11 – 6 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; chủ đề mới nào cũng có từ 12 câu. */
+  { id: "tin8-ck2-de1", title: "Tin học 8 · Cuối năm · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-ck2-de2", title: "Tin học 8 · Cuối năm · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-ck2-ngau-nhien", title: "Tin học 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
+    pool: { from: ["tin8-ck2-de1", "tin8-ck2-de2"], matrix: {
+      "Từ thuật toán đến chương trình": [1, 1, 0], "Biểu diễn dữ liệu": [1, 1, 1], "Cấu trúc điều khiển": [1, 1, 1], "Gỡ lỗi": [4, 3, 4],
+      "Tin học với nghề nghiệp": [3, 2, 1] } } },
   /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe). Khối 8
      chưa bật nên đề chưa hiện với gia đình. Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
      3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
@@ -3265,8 +3272,8 @@ window.ONTAP_SEED_TOPICS = {
   "8-tin.js": [
     ["Lược sử công cụ tính toán", 8, "ck1"], ["Thông tin trong môi trường số", 8, "ck1"],
     ["Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số", 8, "ck1"], ["Sử dụng bảng tính giải quyết bài toán thực tế", 10, "ck1"],
-    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 14, "gk2"],
-    ["Biểu diễn dữ liệu", 16, "gk2"], ["Cấu trúc điều khiển", 20, "gk2"]
+    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 18, "gk2 ck2"],
+    ["Biểu diễn dữ liệu", 22, "gk2 ck2"], ["Cấu trúc điều khiển", 26, "gk2 ck2"], ["Gỡ lỗi", 22, "ck2"], ["Tin học với nghề nghiệp", 12, "ck2"]
   ],
   "8-toan.js": [
     ["Đơn thức", 4, "ck1"], ["Đa thức", 4, "ck1"], ["Phép cộng và phép trừ đa thức", 4, "ck1"], ["Phép nhân đa thức", 8, "ck1"],
