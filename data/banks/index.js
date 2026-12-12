@@ -2829,6 +2829,13 @@ window.ONTAP_SEED_BANKS = [
   { id: "tin8-gk2-ngau-nhien", title: "Tin học 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
     pool: { from: ["tin8-gk2-de1", "tin8-gk2-de2"], matrix: {
       "Từ thuật toán đến chương trình": [3, 2, 2], "Biểu diễn dữ liệu": [4, 3, 1], "Cấu trúc điều khiển": [3, 3, 4] } } },
+  /* Tin học 8 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 8, Bài 12–16; Phiên N8-ck2-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với gia đình. Năm chủ đề theo tên bài: ôn Bài 12–14 (chữ chủ đề như kho giữa kì II), trọng tâm Bài 15, Bài 16; mỗi đề 2 – 3 – 3 – 11 – 6 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; chủ đề mới nào cũng có từ 12 câu. */
+  { id: "tin8-ck2-de1", title: "Tin học 8 · Cuối năm · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-ck2-de2", title: "Tin học 8 · Cuối năm · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-ck2-ngau-nhien", title: "Tin học 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
+    pool: { from: ["tin8-ck2-de1", "tin8-ck2-de2"], matrix: {
+      "Từ thuật toán đến chương trình": [1, 1, 0], "Biểu diễn dữ liệu": [1, 1, 1], "Cấu trúc điều khiển": [1, 1, 1], "Gỡ lỗi": [4, 3, 4],
+      "Tin học với nghề nghiệp": [3, 2, 1] } } },
   /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe). Khối 8
      chưa bật nên đề chưa hiện với gia đình. Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
      3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
@@ -2849,6 +2856,15 @@ window.ONTAP_SEED_BANKS = [
   { id: "congnghe8-gk2-ngau-nhien", title: "Công nghệ 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js",
     pool: { from: ["congnghe8-gk2-de1", "congnghe8-gk2-de2"], matrix: {
       "Tai nạn điện": [3, 2, 1], "Biện pháp an toàn điện": [3, 2, 2], "Sơ cứu người bị tai nạn điện": [2, 2, 1], "Khái quát về mạch điện": [2, 2, 3] } } },
+  /* Công nghệ 8 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 8, Chương IV Bài 14–17, Chương V Bài 18–19, ôn Bài 12–13; Phiên N8-ck2-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với gia đình. Tám chủ đề theo tên bài: ôn Bài 12, 13, 14 (chữ chủ đề như kho giữa kì II; Bài 11 đã hỏi kĩ ở kho đó), trọng tâm Bài 15–19; mỗi đề 1 – 1 – 2 – 4 – 4 – 4 – 4 – 5 câu. Kho câu = 8 câu riêng (Bài 15–18) + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng nằm ở ô có rút, để chủ đề mới nào cũng có 10 câu. */
+  { id: "congnghe8-ck2-de1", title: "Công nghệ 8 · Cuối năm · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
+  { id: "congnghe8-ck2-de2", title: "Công nghệ 8 · Cuối năm · Đề 2", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
+  { id: "congnghe8-ck2-ngau-nhien", title: "Công nghệ 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js",
+    pool: { from: ["congnghe8-ck2-de1", "congnghe8-ck2-de2"], matrix: {
+      "Biện pháp an toàn điện": [1, 0, 0], "Sơ cứu người bị tai nạn điện": [0, 1, 0], "Khái quát về mạch điện": [1, 0, 1],
+      "Cảm biến và mô đun cảm biến": [2, 1, 1], "Mạch điện điều khiển sử dụng mô đun cảm biến": [1, 2, 1],
+      "Ngành nghề trong lĩnh vực kĩ thuật điện": [2, 1, 1], "Giới thiệu về thiết kế kĩ thuật": [1, 1, 2],
+      "Các bước cơ bản trong thiết kế kĩ thuật": [2, 2, 1] } } },
   /* Toán 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 5 tập hai, Bài 36–55; Phiên N5-gk2-toan). Khối 5 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 88 câu riêng trong file (Phiên BS5-toan-tv thêm 38 câu cho các chủ đề
      dưới 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
@@ -3214,7 +3230,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Tiêu chuẩn trình bày bản vẽ kĩ thuật", 6, "ck1"], ["Hình chiếu vuông góc", 8, "ck1"], ["Bản vẽ chi tiết", 6, "ck1"],
     ["Bản vẽ lắp", 4, "ck1"], ["Bản vẽ nhà", 6, "ck1"], ["Vật liệu cơ khí", 6, "ck1"], ["Truyền và biến đổi chuyển động", 8, "ck1"],
     ["Gia công cơ khí bằng tay", 4, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 2, "ck1"], ["Tai nạn điện", 12, "gk2"],
-    ["Biện pháp an toàn điện", 14, "gk2"], ["Sơ cứu người bị tai nạn điện", 10, "gk2"], ["Khái quát về mạch điện", 14, "gk2"]
+    ["Biện pháp an toàn điện", 16, "gk2 ck2"], ["Sơ cứu người bị tai nạn điện", 12, "gk2 ck2"], ["Khái quát về mạch điện", 18, "gk2 ck2"],
+    ["Cảm biến và mô đun cảm biến", 10, "ck2"], ["Mạch điện điều khiển sử dụng mô đun cảm biến", 10, "ck2"],
+    ["Ngành nghề trong lĩnh vực kĩ thuật điện", 10, "ck2"], ["Giới thiệu về thiết kế kĩ thuật", 10, "ck2"],
+    ["Các bước cơ bản trong thiết kế kĩ thuật", 10, "ck2"]
   ],
   "8-gdcd.js": [
     ["Tự hào về truyền thống dân tộc Việt Nam", 6, "ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 6, "ck1"],
@@ -3265,8 +3284,8 @@ window.ONTAP_SEED_TOPICS = {
   "8-tin.js": [
     ["Lược sử công cụ tính toán", 8, "ck1"], ["Thông tin trong môi trường số", 8, "ck1"],
     ["Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số", 8, "ck1"], ["Sử dụng bảng tính giải quyết bài toán thực tế", 10, "ck1"],
-    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 14, "gk2"],
-    ["Biểu diễn dữ liệu", 16, "gk2"], ["Cấu trúc điều khiển", 20, "gk2"]
+    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 18, "gk2 ck2"],
+    ["Biểu diễn dữ liệu", 22, "gk2 ck2"], ["Cấu trúc điều khiển", 26, "gk2 ck2"], ["Gỡ lỗi", 22, "ck2"], ["Tin học với nghề nghiệp", 12, "ck2"]
   ],
   "8-toan.js": [
     ["Đơn thức", 4, "ck1"], ["Đa thức", 4, "ck1"], ["Phép cộng và phép trừ đa thức", 4, "ck1"], ["Phép nhân đa thức", 8, "ck1"],
