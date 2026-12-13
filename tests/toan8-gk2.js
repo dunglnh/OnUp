@@ -993,7 +993,8 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
 {
   const CUM = ["mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "khẳng định nào dưới đây đúng", "trong hình vẽ", "như hình vẽ", "kết quả của phép",
     "giá trị của biểu thức", "rút gọn biểu thức", "rút gọn phân thức", "tính giá trị của", "giải phương trình", "nối mỗi", "ở cột trái với", "ở cột phải",
-    "đúng hay sai", "vuông tại a", "tam giác abc", "tính độ dài", "điều kiện xác định", "cho biểu thức"];
+    "đúng hay sai", "vuông tại a", "tam giác abc", "tính độ dài", "điều kiện xác định", "cho biểu thức",
+    "độ dài nào dưới đây"]; // thêm ở Phiên N7-gk1-toan: kho mới làm ngưỡng 3% cao lên, “độ dài”, “6 cm”, “5 cm” thành cặp hiếm
   const cap2 = (s_) => { let t = String(s_).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/(\d),(?=\d)/g, "$1_").replace(/[^\p{L}\p{N}\s|_⁰¹²³⁴⁵⁶⁷⁸⁹]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => !c.includes("|") && c.split(" ").some((x) => x.length >= 2)); };
   const cauCua = (file, f) => BANKS.filter((b) => b.file === file && (!f || f(b))).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));

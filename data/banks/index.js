@@ -2332,6 +2332,23 @@ window.ONTAP_SEED_BANKS = [
       "Quan hệ giữa ba cạnh của một tam giác": [0, 1, 1], "Sự đồng quy của ba đường trung tuyến, ba đường phân giác": [1, 0, 1],
       "Sự đồng quy của ba đường trung trực, ba đường cao": [1, 1, 0], "Hình hộp chữ nhật và hình lập phương": [1, 1, 1],
       "Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác": [1, 0, 1] } } },
+  { id: "toan7-gk1-de1", title: "Toán 7 · Giữa kì I · Đề 1", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
+  { id: "toan7-gk1-de2", title: "Toán 7 · Giữa kì I · Đề 2", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
+  /* Toán 7 · Kiểm tra giữa học kì I (Kết nối tri thức, Toán 7 tập một: Chương I Số hữu tỉ, Bài 1–4; Chương II Số thực, Bài 5–7; Chương III
+     Góc và đường thẳng song song, Bài 8–11; Phiên N7-gk1-toan). Phạm vi theo đề cương giữa kì I của VietJack, bộ 10 đề giữa kì I và 19 đề
+     của trường năm học 2026–2027 trên toanmath (tra ngày 13/12/2026: 13 đề chỉ có ba chương này, 6 đề hỏi thêm Bài 12, vài đề có cả tam giác
+     bằng nhau): trường kiểm tra cả Bài 12 thì ôn thêm đề cuối kì I (note của đề có ghi). Kì đã thi, đề dùng cho năm học 2027–2028; khối 7 đã
+     bật nên đề hiện với gia đình có con lớp 7. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận
+     [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ đề theo tên bài, đúng chữ chủ đề của kho cuối kì I (Bài 5 ghi gọn): Chương I 8 câu,
+     Chương II 6, Chương III 11. Hai đề cố định chia đúng ma trận (mỗi ô rút 1 câu và có một câu ở mỗi đề cố định, hai câu riêng). Câu tự luận
+     chỉ ở hai ô Vận dụng (chứng minh định lí ở Đề 1, tính số đo góc ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan7-gk1-ngau-nhien", title: "Toán 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js",
+    pool: { from: ["toan7-gk1-de1", "toan7-gk1-de2"], matrix: {
+      "Tập hợp các số hữu tỉ": [1, 1, 0], "Cộng, trừ, nhân, chia số hữu tỉ": [1, 0, 1], "Luỹ thừa với số mũ tự nhiên của một số hữu tỉ": [1, 1, 0],
+      "Thứ tự thực hiện các phép tính. Quy tắc chuyển vế": [0, 1, 1], "Số thập phân vô hạn tuần hoàn": [1, 1, 0],
+      "Số vô tỉ. Căn bậc hai số học": [1, 1, 0], "Tập hợp các số thực": [1, 0, 1], "Góc ở vị trí đặc biệt. Tia phân giác của một góc": [1, 1, 1],
+      "Hai đường thẳng song song và dấu hiệu nhận biết": [1, 1, 1], "Tiên đề Euclid. Tính chất của hai đường thẳng song song": [1, 1, 1],
+      "Định lí và chứng minh định lí": [1, 0, 1] } } },
   /* Ngữ văn 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–5; Phiên N7-ck1-van). Khối 7 chưa bật nên đề chưa
      hiện với gia đình. Kho câu = 50 câu riêng trong file (5 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
@@ -3200,11 +3217,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Thuật toán tìm kiếm tuần tự", 12, "ck2"], ["Thuật toán tìm kiếm nhị phân", 12, "ck2"], ["Thuật toán sắp xếp", 16, "ck2"]
   ],
   "7-toan.js": [
-    ["Tập hợp các số hữu tỉ", 8, "ck1"], ["Cộng, trừ, nhân, chia số hữu tỉ", 8, "ck1"],
-    ["Luỹ thừa với số mũ tự nhiên của một số hữu tỉ", 4, "ck1"], ["Thứ tự thực hiện các phép tính. Quy tắc chuyển vế", 4, "ck1"],
-    ["Số thập phân vô hạn tuần hoàn", 4, "ck1"], ["Số vô tỉ. Căn bậc hai số học", 8, "ck1"], ["Tập hợp các số thực", 4, "ck1"],
-    ["Góc ở vị trí đặc biệt. Tia phân giác của một góc", 4, "ck1"], ["Hai đường thẳng song song và dấu hiệu nhận biết", 4, "ck1"],
-    ["Tiên đề Euclid. Tính chất của hai đường thẳng song song", 4, "ck1"], ["Định lí và chứng minh định lí", 4, "ck1"],
+    ["Tập hợp các số hữu tỉ", 16, "gk1 ck1"], ["Cộng, trừ, nhân, chia số hữu tỉ", 16, "gk1 ck1"],
+    ["Luỹ thừa với số mũ tự nhiên của một số hữu tỉ", 12, "gk1 ck1"], ["Thứ tự thực hiện các phép tính. Quy tắc chuyển vế", 12, "gk1 ck1"],
+    ["Số thập phân vô hạn tuần hoàn", 12, "gk1 ck1"], ["Số vô tỉ. Căn bậc hai số học", 16, "gk1 ck1"], ["Tập hợp các số thực", 12, "gk1 ck1"],
+    ["Góc ở vị trí đặc biệt. Tia phân giác của một góc", 16, "gk1 ck1"], ["Hai đường thẳng song song và dấu hiệu nhận biết", 16, "gk1 ck1"],
+    ["Tiên đề Euclid. Tính chất của hai đường thẳng song song", 15, "gk1 ck1"], ["Định lí và chứng minh định lí", 11, "gk1 ck1"],
     ["Tổng các góc trong một tam giác", 8, "ck1"], ["Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất", 4, "ck1"],
     ["Trường hợp bằng nhau thứ hai và thứ ba của tam giác", 5, "ck1"], ["Tam giác cân. Đường trung trực của đoạn thẳng", 8, "ck1"],
     ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu đồ hình quạt tròn", 4, "ck1"], ["Biểu đồ đoạn thẳng", 4, "ck1"],

@@ -1024,7 +1024,8 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
 {
   const CUM = ["mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "khẳng định nào dưới đây đúng", "trong hình vẽ", "số đo góc", "như hình vẽ", "biểu đồ đoạn thẳng",
     "biểu đồ hình quạt tròn", "biểu đồ cột kép", "biểu đồ cột", "trong hình vẽ cho biết", "kết quả của phép", "giá trị của biểu thức", "phân tích đa thức", "thành nhân tử", "tia phân giác của góc",
-    "nối mỗi", "ở cột trái với", "của nó ở cột phải", "ở cột phải", "mỗi đẳng thức sau", "đúng hay sai", "cắt cạnh bc tại d"];
+    "nối mỗi", "ở cột trái với", "của nó ở cột phải", "ở cột phải", "mỗi đẳng thức sau", "đúng hay sai", "cắt cạnh bc tại d",
+    "tam giác abc"]; // “tam giác abc” (như tests/toan8-gk2.js): thêm ở Phiên N7-gk1-toan, kho mới làm ngưỡng 3% cao lên, “abc có” thành cặp hiếm
   const cap2 = (s_) => { let t = String(s_).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/(\d),(?=\d)/g, "$1_").replace(/[^\p{L}\p{N}\s|_⁰¹²³⁴⁵⁶⁷⁸⁹]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => !c.includes("|") && c.split(" ").some((x) => x.length >= 2)); };
   const cauCua = (file) => BANKS.filter((b) => b.file === file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));
