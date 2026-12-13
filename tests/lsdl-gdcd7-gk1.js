@@ -142,6 +142,31 @@ const docViTri = (svg) => {
   return { chau: giua[0].chu, huong };
 };
 
+/* Tháp dân số: mỗi nhóm tuổi một hàng gồm thanh nam bên trái (các thanh cùng kết thúc ở một x), tên nhóm tuổi ở giữa, thanh nữ bên phải
+   (các thanh cùng bắt đầu ở một x); hai thanh của một hàng cùng y, cùng chiều cao; số ghi ngay cạnh đầu ngoài của thanh, độ dài thanh khớp
+   số theo cùng một tỉ lệ; chữ “Nam”, “Nữ” trên đầu hai bên; tổng các số là 100. Trả về [{ ten, nam, nu }] từ trên xuống. */
+const docThap = (svg) => {
+  daDoc.add(svg); chuTrongHinh(svg, "tháp dân số");
+  const tx = texts(svg), r = tags(svg, "rect").map((a) => ({ x: num(a, "x"), y: num(a, "y"), w: num(a, "width"), h: num(a, "height") }));
+  const xL = Math.max(...r.map((v) => v.x + v.w).filter((x) => x < 160)), xR = Math.min(...r.map((v) => v.x).filter((x) => x > 160));
+  const trai = r.filter((v) => close(v.x + v.w, xL)), phai = r.filter((v) => close(v.x, xR));
+  assert.ok(trai.length >= 3 && trai.length === phai.length && trai.length + phai.length === r.length, "tháp dân số: thanh nam cùng kết thúc, thanh nữ cùng bắt đầu, số thanh hai bên bằng nhau");
+  const soCanh = (x, y, neo) => { const t = tx.filter((v) => v["text-anchor"] === neo && Math.abs(+v.x - x) < 0.15 && Math.abs(+v.y - y) < 0.15); assert.ok(t.length === 1 && /^\d{1,2}(,\d)?$/.test(t[0].t), "tháp dân số: mỗi thanh một số ở đầu ngoài"); return val(t[0].t); };
+  const hang = trai.sort((a, b) => a.y - b.y).map((v) => {
+    const u = phai.find((p) => close(p.y, v.y) && close(p.h, v.h)); assert.ok(u, "tháp dân số: thanh nữ cùng hàng với thanh nam");
+    const ty = v.y + v.h / 2 + 5, ten = tx.filter((t) => t["text-anchor"] === "middle" && close(+t.x, (xL + xR) / 2) && Math.abs(+t.y - ty) < 0.15);
+    assert.equal(ten.length, 1, "tháp dân số: mỗi hàng một tên nhóm tuổi ở giữa");
+    return { ten: ten[0].t, nam: soCanh(v.x - 4, ty, "end"), nu: soCanh(u.x + u.w + 4, ty, "start"), wl: v.w, wr: u.w, y: v.y };
+  });
+  const k = hang[0].wl / hang[0].nam;
+  hang.forEach((h) => assert.ok(Math.abs(h.wl - h.nam * k) < 0.15 && Math.abs(h.wr - h.nu * k) < 0.15, `tháp dân số: độ dài thanh của nhóm ${h.ten} khớp số`));
+  const dau = tx.filter((t) => +t.y < hang[0].y);
+  assert.ok(dau.length === 2 && dau.some((t) => t.t === "Nam" && +t.x < xL) && dau.some((t) => t.t === "Nữ" && +t.x > xR), "tháp dân số: chữ Nam bên trái, Nữ bên phải ở trên");
+  assert.equal(tx.length, 2 + 3 * hang.length, "tháp dân số: không có chữ nào khác");
+  assert.ok(close(sum(hang.map((h) => h.nam + h.nu)), 100), "tháp dân số: tổng các nhóm là 100%");
+  return hang.map(({ ten, nam: a, nu }) => ({ ten, nam: a, nu }));
+};
+
 /* Biểu đồ cột (như tests/lsdl-gdcd8-gk2.js, thêm số có khoảng trắng ngăn hàng nghìn và nhãn chân cột là chữ): một trục ngang, một trục
    đứng gặp nhau ở gốc; vạch chia ở bên trái trục đứng, số của vạch ngay bên trái, đặt đúng tỉ lệ (vạch 0 trùng trục ngang); mỗi cột đứng
    trên trục ngang, số ghi ngay trên đỉnh cột, nhãn ghi dưới chân cột (cùng tâm), chiều cao cột khớp số theo tỉ lệ của các vạch. Trả về
@@ -268,6 +293,18 @@ const CHECKS = [
     const [nu, nm] = so(/nữ chiếm ([\d,]+)% dân số châu Âu, nam chiếm ([\d,]+)%/, q.q), v = Math.round((nu - nm) * 10) / 10;
     assert.ok(close(nu, GIOI_TINH.nu) && close(nm, GIOI_TINH.nam), "tỉ lệ nam, nữ năm 2020 như Bảng 2 của sách (tr. 101)");
     assert.ok(q.x.includes(`${vn(nu)} − ${vn(nm)} = ${vn(v)}`), "lời giải ghi phép trừ"); return v; } },
+  { id: L.pool, has: "tháp dân số của quốc gia K", right: (q) => {
+    const T = docThap(q.svg), tong = T.map((h) => h.nam + h.nu), gia = T.find((h) => h.ten === "60 trở lên"), tre = T.find((h) => h.ten === "0 – 14");
+    assert.ok(q.q.includes("Coi nhóm 0 – 14 là trẻ em, nhóm 60 trở lên là người già"), "đề bài nói rõ trẻ em, người già là nhóm nào");
+    assert.ok(gia && tre && T.indexOf(gia) === 0 && T.indexOf(tre) === T.length - 1, "tháp dân số: nhóm già nhất ở trên cùng, trẻ nhất ở dưới cùng");
+    const a = gia.nam + gia.nu, b = tre.nam + tre.nu;
+    assert.ok(q.x.includes(`${tre.nam} + ${tre.nu} = ${b}`) && q.x.includes(`${gia.nam} + ${gia.nu} = ${a}`), "lời giải ghi tổng hai nhóm đọc từ hình");
+    const LUAT = [
+      [/^Đáy tháp hẹp, số người già đông hơn số trẻ em$/, () => b === Math.min(...tong) && a > b],
+      [/^Đáy tháp rộng nhất, cho thấy tỉ lệ trẻ em rất cao$/, () => b === Math.max(...tong)],
+      [/^Trong số người già, nam nhiều hơn hẳn nữ$/, () => gia.nam > gia.nu],
+      [/^Trẻ em chiếm hơn một nửa tổng số dân của K$/, () => b > 50]];
+    const dung = q.o.filter((o) => xetLuat(o, LUAT)); assert.equal(dung.length, 1, "đúng một lựa chọn đúng theo tháp"); return dung[0]; } },
   { id: L.pool, has: "Nối mỗi tiểu thuyết chương hồi", right: (q) => {
     const thua = q.r[q.l.length]; assert.ok(Object.values(TAC_GIA).includes(thua) && !q.l.some((t) => TAC_GIA[t] === thua), "ô thừa là tác giả của một tiểu thuyết khác");
     return q.l.map((t) => { assert.ok(TAC_GIA[t] && q.x.includes(`${t} của ${TAC_GIA[t]}`), "bảng có " + t + ", lời giải ghi tác giả"); return TAC_GIA[t]; }); } }

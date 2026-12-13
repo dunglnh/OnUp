@@ -3239,7 +3239,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Ấn Độ thời trung đại", 10, "gk1 ck1"], ["Các vương quốc phong kiến Đông Nam Á", 2, "ck1"], ["Vương quốc Lào", 2, "ck1"],
     ["Vương quốc Cam-pu-chia", 2, "ck1"], ["Đất nước buổi đầu độc lập (939 – 967)", 4, "ck1"],
     ["Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)", 4, "ck1"], ["Vị trí địa lí, tự nhiên châu Âu", 10, "gk1 ck1"],
-    ["Dân cư, xã hội châu Âu", 10, "gk1 ck1"], ["Bảo vệ thiên nhiên ở châu Âu", 10, "gk1 ck1"], ["Liên minh châu Âu", 10, "gk1 ck1"],
+    ["Dân cư, xã hội châu Âu", 11, "gk1 ck1"], ["Bảo vệ thiên nhiên ở châu Âu", 10, "gk1 ck1"], ["Liên minh châu Âu", 10, "gk1 ck1"],
     ["Vị trí địa lí, tự nhiên châu Á", 10, "gk1 ck1"], ["Dân cư, xã hội châu Á", 2, "ck1"], ["Các khu vực của châu Á", 4, "ck1"],
     ["Vị trí địa lí, tự nhiên châu Phi", 4, "ck1"], ["Dân cư, xã hội châu Phi", 2, "ck1"],
     ["Con người khai thác thiên nhiên châu Phi", 2, "ck1"], ["Đại Việt thời Lý (1009 – 1225)", 16, "gk2 ck2"],
