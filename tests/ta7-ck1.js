@@ -421,7 +421,10 @@ const DA_XEM = ["de1#6 → de1#14: like", "de2#14 → de1#14: like", "de2#15 →
   // cùng tám dòng đó theo cách tests/soat-nhap.js gọi tên câu từ khi data/banks/7-ta.js có thêm kho giữa kì II (Phiên N7-gk2-ta): công
   // cụ bỏ tiền tố chung “ta7-” của mọi mã đề trong file, nên tên câu thành “ck1-de1#6” (công cụ đọc mảng này như chữ, nên ghi đủ từng dòng)
   "ck1-de1#6 → ck1-de1#14: like", "ck1-de2#14 → ck1-de1#14: like", "ck1-de2#15 → ck1-de1#15: is not as", "ck1-ngau-nhien#30 → ck1-de1#15: is not as",
-  "ck1-ngau-nhien#41 → ck1-de1#21: in november", "ck1-de1#14 → ck1-de2#14: different from", "ck1-de1#18 → ck1-de2#18: some", "ck1-de1#6 → ck1-ngau-nhien#9: does"];
+  "ck1-ngau-nhien#41 → ck1-de1#21: in november", "ck1-de1#14 → ck1-de2#14: different from", "ck1-de1#18 → ck1-de2#18: some", "ck1-de1#6 → ck1-ngau-nhien#9: does",
+  // dòng tests/soat-nhap.js báo khi soát kho này (tests/thu-cong-cu.js) từ khi có kho giữa kì I cùng chữ chủ đề (Phiên N7-gk1-ta): “feel
+  // active” chỉ là lựa chọn sai của câu put on weight, không chỉ ra đáp án active của câu ta7-gk1-de1#16 (xem tay; script này không báo)
+  "ta7-ck1-ngau-nhien#13 → ta7-gk1-de1#16: active"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
