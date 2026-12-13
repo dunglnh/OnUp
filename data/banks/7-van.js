@@ -1035,7 +1035,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Bài 2 Khúc nhạc tâm hồn (thơ bốn chữ, năm chữ, tản văn; biện pháp tu từ, nói giảm nói tránh, nghĩa của từ ngữ tr. 42, 47; Viết: đoạn văn
      ghi lại cảm xúc sau khi đọc một bài thơ bốn chữ hoặc năm chữ). Văn bản 1 của Bài 1 sách in năm 2026 là «Bồng chanh đỏ» (trích, Đỗ Chu),
      thay «Bầy chim chìa vôi»; đề không hỏi văn bản của sách. Kì đã thi (2–13/11/2026): đề dùng cho năm học 2027–2028. Mỗi đề bốn đoạn đọc
-     người soạn viết, mỗi đoạn 3 câu mức 1-2-3: Bài 1 hai truyện, Bài 2 một bài thơ (Đề 1 bốn chữ, Đề 2 năm chữ) và một bài tản văn. Tiếng Việt: 12 câu theo bốn chủ đề, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung): mở rộng thành
+     người soạn viết, mỗi đoạn 3 câu mức 1-2-3: Bài 1 hai truyện, Bài 2 một bài thơ (Đề 1 bốn chữ, Đề 2 năm chữ) và một bài tản văn.
+     Tiếng Việt: 12 câu theo bốn chủ đề, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung): mở rộng thành
      phần câu, từ láy, nói giảm nói tránh, nghĩa của từ ngữ trong ngữ cảnh, mỗi chủ đề 3 câu mỗi đề; ví dụ khác ví dụ của sách và của kho cuối
      kì I. Cách xếp mức như kho cuối kì I: nhận ra chi tiết, người kể, vần, trạng ngữ, chủ ngữ, từ láy, câu nói giảm nói tránh, từ dùng theo
      nghĩa gốc hay nghĩa chuyển là Biết; ý nghĩa của chi tiết, hình ảnh, tính cách nhân vật, tác dụng của từ láy, của việc mở rộng câu, của cách
@@ -1112,7 +1113,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Nói giảm nói tránh", type: "fill", q: "Câu (người soạn viết) «Mùa giải năm nay, đội bóng đá lớp tôi chưa thành công như mong muốn.» nhắc tới những trận thua của đội mà không gọi thẳng là thua. Cụm từ nói giảm nói tránh trong câu là: ___", ans: ["chưa thành công", "chưa thành công như mong muốn"],
         x: "«Chưa thành công» phủ định điều ngược lại, dùng thay cho «thua», «thất bại».", lv: 1 },
       { topic: "Nói giảm nói tránh", type: "mc", q: "Khi nói «Bạn Tùng có thân hình hơi đầy đặn.» thay cho «Bạn Tùng béo.», người nói muốn điều gì?",
-        o: ["Để lời nói tế nhị, bạn không ngại khi bị nhắc tới ngoại hình", "Cho mọi người biết chính xác cân nặng hiện nay của bạn Tùng", "Chê bạn Tùng một cách thẳng thắn trước cả lớp", "Khen bạn Tùng khoẻ mạnh hơn hẳn các bạn khác"],
+        o: ["Nói tế nhị để bạn không ngại vì chuyện ngoại hình", "Cho mọi người biết chính xác cân nặng hiện nay của bạn Tùng", "Chê bạn Tùng một cách thẳng thắn trước cả lớp", "Khen bạn Tùng khoẻ mạnh hơn hẳn các bạn khác"],
         x: "«Hơi đầy đặn» làm nhẹ đi cách nói thẳng «béo»: lời nói lịch sự, tôn trọng người nghe, tránh làm bạn tự ái. Câu không cho biết cân nặng, không chê hay khen bạn.", lv: 2 },
       { topic: "Nghĩa của từ ngữ trong ngữ cảnh", type: "mc", q: "Ở câu nào dưới đây (các câu do người soạn viết), từ «chân» được dùng theo nghĩa gốc: bộ phận dưới cùng của cơ thể, dùng để đi, đứng?",
         o: ["Bạn Nam bị trẹo chân khi đá bóng.", "Nhà dì tôi ở ngay dưới chân núi.", "Mây trắng bay sát tận chân trời xa.", "Chiếc bàn học bị gãy mất một chân."],
@@ -1151,7 +1152,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Tưới nước, xới đất, nhặt lá, che nắng cho đất", "Bón thật nhiều phân để cải lớn nhanh hơn các tổ", "Nhờ cô lao công tưới giúp mỗi buổi sáng sớm", "Chỉ lên sân thượng thăm rau vào ngày thu hoạch"],
         x: "Ngày nào Khuê cũng «xách bình nước leo lên sân thượng», «xới nhẹ quanh luống», nhặt lá khô, hôm nắng gắt thì «mang tấm bìa cũ ra che cho đất khỏi khô». Truyện không nói bạn bón phân hay nhờ người khác tưới.", lv: 1 },
       { topic: "Bầu trời tuổi thơ", type: "mc", p: "vuon-rau", q: "Chi tiết «Tôi bỗng thấy ngượng: mình chẳng làm gì mà lại định nhận công» cho thấy điều gì ở nhân vật «tôi»?",
-        o: ["Biết tự nhận ra lỗi, thấy có lỗi với bạn", "Ghen tị vì Khuê được cô giáo để ý hơn mình", "Sợ cô giáo phạt cả tổ vì bỏ việc tưới rau", "Chán trồng rau, muốn sang tổ khác"],
+        o: ["Biết tự thấy mình sai, áy náy với bạn", "Ghen tị vì Khuê được cô giáo để ý hơn mình", "Sợ cô giáo phạt cả tổ vì bỏ việc tưới rau", "Chán trồng rau, muốn sang tổ khác"],
         x: "«Tôi» bỏ bê luống rau, vậy mà suýt chạy đi khoe như công của mình; nhìn thấy cô đứng cạnh Khuê, «tôi» hiểu ra và xấu hổ: nhân vật biết tự soi xét, trung thực với chính mình. Không có chi tiết nào cho thấy «tôi» ghen tị, sợ bị phạt hay muốn đổi tổ.", lv: 2 },
       { topic: "Bầu trời tuổi thơ", type: "mc", p: "vuon-rau", q: "Lời Khuê «Tớ chỉ chịu khó lên thăm nó mỗi ngày thôi mà» và câu cuối truyện gửi đến bạn điều gì?",
         o: ["Kiên trì làm việc nhỏ mỗi ngày sẽ có kết quả tốt", "Muốn rau tốt thì chỉ cần trời có nhiều nắng và nước", "Làm việc nhóm thì không cần ai cố gắng hơn ai", "Chỉ nên làm những việc chắc chắn được cô giáo khen"],

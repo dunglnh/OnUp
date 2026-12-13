@@ -2382,6 +2382,11 @@ window.ONTAP_SEED_BANKS = [
   /* Ngữ văn 7 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 7 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N7-ck2-van). Phạm vi mặc định PO chọn, ba nguồn tra lại (đề cương học kì II của VietJack, Hoatieu; đề học kì II của Loigiaihay) cùng có Bài 6–9 (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md); trường kiểm tra cả kiểu bài Viết của Bài 6–7 hay Bài 10 thì note của đề nhắc ôn thêm. Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3), trọng tâm Bài 8 (văn bản nghị luận), Bài 9 (văn bản thông tin) mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3); 6 câu tiếng Việt theo các mục Thực hành tiếng Việt Bài 8–9 (Biết 4, Hiểu 2); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút và chủ đề nào cũng có từ 10 câu chấm tự động (tính cả kho giữa kì II). Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 8–9. */
   { id: "van7-ck2-de1", title: "Ngữ văn 7 · Cuối năm · Đề 1", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
   { id: "van7-ck2-de2", title: "Ngữ văn 7 · Cuối năm · Đề 2", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
+  { id: "van7-ck2-ngau-nhien", title: "Ngữ văn 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js",
+    pool: { from: ["van7-ck2-de1", "van7-ck2-de2"], matrix: {
+      "Bài học cuộc sống": [1, 1, 1], "Thế giới viễn tưởng": [1, 1, 1], "Trải nghiệm để trưởng thành": [2, 2, 2], "Hoà điệu với tự nhiên": [2, 2, 2],
+      "Mạch lạc và liên kết": [1, 0, 0], "Thuật ngữ": [1, 1, 0], "Cước chú và tài liệu tham khảo": [1, 0, 0], "Yếu tố Hán Việt": [1, 1, 0],
+      "Viết": [0, 0, 1] } } },
   /* Ngữ văn 7 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–2; Phiên N7-gk1-van). Phạm vi mặc định PO chọn, tra
      lại ngày 13/12/2026: đề cương giữa kì I của VietJack và đề giữa kì I của Loigiaihay cùng Bài 1–2, đề cương của Hoatieu thêm kiểu bài Viết
      của Bài 3 (phân tích đặc điểm nhân vật): trường kiểm tra cả Bài 3 thì ôn thêm đề cuối kì I (note của đề có ghi). Kì đã thi, đề dùng cho
@@ -2398,11 +2403,6 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van7-gk1-de1", "van7-gk1-de2"], matrix: {
       "Bầu trời tuổi thơ": [2, 2, 2], "Khúc nhạc tâm hồn": [2, 2, 2], "Mở rộng thành phần câu bằng cụm từ": [1, 1, 1], "Từ láy": [2, 1, 0],
       "Nói giảm nói tránh": [2, 1, 0], "Nghĩa của từ ngữ trong ngữ cảnh": [1, 1, 1], "Viết": [0, 0, 1] } } },
-  { id: "van7-ck2-ngau-nhien", title: "Ngữ văn 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js",
-    pool: { from: ["van7-ck2-de1", "van7-ck2-de2"], matrix: {
-      "Bài học cuộc sống": [1, 1, 1], "Thế giới viễn tưởng": [1, 1, 1], "Trải nghiệm để trưởng thành": [2, 2, 2], "Hoà điệu với tự nhiên": [2, 2, 2],
-      "Mạch lạc và liên kết": [1, 0, 0], "Thuật ngữ": [1, 1, 0], "Cước chú và tài liệu tham khảo": [1, 0, 0], "Yếu tố Hán Việt": [1, 1, 0],
-      "Viết": [0, 0, 1] } } },
   /* Tiếng Anh 7 · Kiểm tra cuối học kì I (Global Success 7, Units 1–6, Review 1, 2; Phiên N7-ck1-ta). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–6), Unit 1, 5 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 4, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta7-ck1-de1", title: "Tiếng Anh 7 · Cuối kì I · Đề 1", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-ck1-de2", title: "Tiếng Anh 7 · Cuối kì I · Đề 2", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
