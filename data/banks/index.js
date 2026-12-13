@@ -2480,6 +2480,15 @@ window.ONTAP_SEED_BANKS = [
       "Trao đổi khí ở sinh vật": [0, 1, 0], "Trao đổi nước và chất dinh dưỡng ở thực vật và động vật": [1, 0, 0], "Cảm ứng ở sinh vật": [2, 2, 1],
       "Sinh trưởng và phát triển ở sinh vật": [2, 1, 2], "Sinh sản vô tính ở sinh vật": [1, 1, 1], "Sinh sản hữu tính ở sinh vật": [1, 1, 1],
       "Điều khiển sinh sản. Cơ thể sinh vật là một thể thống nhất": [1, 1, 1] } } },
+  /* KHTN 7 · Kiểm tra giữa học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-gk1-khtn). Phạm vi mặc định PO chọn theo đề giữa kì I của Loigiaihay (đối chiếu đề cương của VietJack, ma trận đề của một trường; nguồn ghi ở Pull Request của phiên): Bài 1 2 câu, Chương I, II (Bài 2–7) 13 câu, Chương III (Bài 8–11) 10 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note của đề có ghi). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ đề, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung câu hai kho). Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút; chủ đề nào cũng có từ 10 câu chấm tự động khi gộp với kho cuối kì I. Không có câu tự luận. */
+  { id: "khtn7-gk1-de1", title: "KHTN 7 · Giữa kì I · Đề 1", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
+  { id: "khtn7-gk1-de2", title: "KHTN 7 · Giữa kì I · Đề 2", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
+  { id: "khtn7-gk1-ngau-nhien", title: "KHTN 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js",
+    pool: { from: ["khtn7-gk1-de1", "khtn7-gk1-de2"], matrix: {
+      "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên": [1, 1, 0], "Nguyên tử": [1, 1, 1], "Nguyên tố hoá học": [1, 1, 0],
+      "Sơ lược về bảng tuần hoàn các nguyên tố hoá học": [1, 0, 1], "Phân tử – Đơn chất – Hợp chất": [1, 0, 1],
+      "Giới thiệu về liên kết hoá học": [1, 1, 0], "Hoá trị và công thức hoá học": [0, 1, 1], "Tốc độ chuyển động": [1, 1, 1], "Đo tốc độ": [1, 1, 0],
+      "Đồ thị quãng đường – thời gian": [1, 1, 1], "Ảnh hưởng của tốc độ trong an toàn giao thông": [1, 0, 1] } } },
   /* Lịch sử và Địa lí 7 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–10, Địa lí Bài 1–12; Phiên
      N7-ck1-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 12 câu Lịch sử (Bài 9, 10 mỗi bài 2 câu, các
@@ -3196,13 +3205,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Quyền và nghĩa vụ của công dân trong gia đình", 28, "ck2"]
   ],
   "7-khtn.js": [
-    ["Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", 6, "ck1"], ["Nguyên tử", 6, "ck1"], ["Nguyên tố hoá học", 3, "ck1"],
-    ["Sơ lược về bảng tuần hoàn các nguyên tố hoá học", 6, "ck1"], ["Phân tử – Đơn chất – Hợp chất", 6, "ck1"],
-    ["Giới thiệu về liên kết hoá học", 3, "ck1"], ["Hoá trị và công thức hoá học", 6, "ck1"], ["Tốc độ chuyển động", 6, "ck1"],
-    ["Đo tốc độ", 3, "ck1"], ["Đồ thị quãng đường – thời gian", 6, "ck1"], ["Ảnh hưởng của tốc độ trong an toàn giao thông", 3, "ck1"],
-    ["Sóng âm", 3, "ck1"], ["Độ to và độ cao của âm", 6, "ck1"], ["Phản xạ âm, chống ô nhiễm tiếng ồn", 3, "ck1"],
-    ["Năng lượng ánh sáng. Tia sáng, vùng tối", 3, "ck1"], ["Sự phản xạ ánh sáng", 3, "ck1"], ["Ảnh của vật qua gương phẳng", 3, "ck1"],
-    ["Nam châm", 12, "gk2 ck2"], ["Từ trường. Chế tạo nam châm điện đơn giản", 14, "gk2 ck2"],
+    ["Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", 11, "gk1 ck1"], ["Nguyên tử", 14, "gk1 ck1"], ["Nguyên tố hoá học", 10, "gk1 ck1"],
+    ["Sơ lược về bảng tuần hoàn các nguyên tố hoá học", 12, "gk1 ck1"], ["Phân tử – Đơn chất – Hợp chất", 12, "gk1 ck1"],
+    ["Giới thiệu về liên kết hoá học", 10, "gk1 ck1"], ["Hoá trị và công thức hoá học", 12, "gk1 ck1"], ["Tốc độ chuyển động", 14, "gk1 ck1"],
+    ["Đo tốc độ", 10, "gk1 ck1"], ["Đồ thị quãng đường – thời gian", 14, "gk1 ck1"],
+    ["Ảnh hưởng của tốc độ trong an toàn giao thông", 10, "gk1 ck1"], ["Sóng âm", 3, "ck1"], ["Độ to và độ cao của âm", 6, "ck1"],
+    ["Phản xạ âm, chống ô nhiễm tiếng ồn", 3, "ck1"], ["Năng lượng ánh sáng. Tia sáng, vùng tối", 3, "ck1"], ["Sự phản xạ ánh sáng", 3, "ck1"],
+    ["Ảnh của vật qua gương phẳng", 3, "ck1"], ["Nam châm", 12, "gk2 ck2"], ["Từ trường. Chế tạo nam châm điện đơn giản", 14, "gk2 ck2"],
     ["Khái quát về trao đổi chất và chuyển hoá năng lượng", 10, "gk2"],
     ["Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp", 12, "gk2 ck2"],
     ["Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào", 12, "gk2 ck2"], ["Trao đổi khí ở sinh vật", 13, "gk2 ck2"],
