@@ -2606,6 +2606,16 @@ window.ONTAP_SEED_BANKS = [
       "Trình bày bảng tính": [0, 0, 1], "Hoàn thiện bảng tính": [1, 0, 0], "Tạo bài trình chiếu": [1, 0, 0],
       "Định dạng đối tượng trên trang chiếu": [1, 0, 1], "Thuật toán tìm kiếm tuần tự": [2, 3, 1], "Thuật toán tìm kiếm nhị phân": [2, 2, 2],
       "Thuật toán sắp xếp": [3, 3, 2] } } },
+  /* Tin học 7 · Kiểm tra giữa học kì I (Kết nối tri thức, Tin học 7, Bài 1–5; Phiên N7-gk1-tin-congnghe). Kì đã thi (2–13/11/2026),
+     đề dùng cho năm học 2027–2028. Năm chủ đề đúng chữ chủ đề của kho cuối kì I, mỗi đề 5 – 4 – 6 – 4 – 6 câu. Kho câu = 50 câu của 2 đề cố định,
+     không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số
+     câu ô đó rút; gộp kho cuối kì I, chủ đề nào cũng có từ 12 câu. */
+  { id: "tin7-gk1-de1", title: "Tin học 7 · Giữa kì I · Đề 1", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
+  { id: "tin7-gk1-de2", title: "Tin học 7 · Giữa kì I · Đề 2", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
+  { id: "tin7-gk1-ngau-nhien", title: "Tin học 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js",
+    pool: { from: ["tin7-gk1-de1", "tin7-gk1-de2"], matrix: {
+      "Thiết bị vào – ra": [2, 2, 1], "Phần mềm máy tính": [2, 1, 1], "Quản lí dữ liệu trong máy tính": [2, 1, 3],
+      "Mạng xã hội và kênh trao đổi thông tin": [2, 1, 1], "Ứng xử trên mạng": [2, 3, 1] } } },
   /* Công nghệ 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 7, Chương I Trồng trọt Bài 1–6, Chương II Lâm nghiệp Bài 7–8; Phiên
      N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với gia đình. Bảy chủ đề theo tên bài (Bài 3 rút gọn; Bài 6 dự án và ôn tập chương không
      có chủ đề riêng), mỗi đề 4 – 3 – 4 – 3 – 4 – 3 – 4 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng]
@@ -3256,11 +3266,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 11 · Travelling in the Future", 20, "ck2"], ["Unit 12 · English-speaking Countries", 20, "ck2"]
   ],
   "7-tin.js": [
-    ["Thiết bị vào – ra", 4, "ck1"], ["Phần mềm máy tính", 4, "ck1"], ["Quản lí dữ liệu trong máy tính", 6, "ck1"],
-    ["Mạng xã hội và kênh trao đổi thông tin", 4, "ck1"], ["Ứng xử trên mạng", 6, "ck1"], ["Làm quen với phần mềm bảng tính", 8, "ck1"],
-    ["Tính toán tự động trên bảng tính", 8, "ck1"], ["Công cụ hỗ trợ tính toán", 10, "ck1"], ["Trình bày bảng tính", 16, "gk2 ck2"],
-    ["Hoàn thiện bảng tính", 14, "gk2 ck2"], ["Tạo bài trình chiếu", 14, "gk2 ck2"], ["Định dạng đối tượng trên trang chiếu", 16, "gk2 ck2"],
-    ["Thuật toán tìm kiếm tuần tự", 12, "ck2"], ["Thuật toán tìm kiếm nhị phân", 12, "ck2"], ["Thuật toán sắp xếp", 16, "ck2"]
+    ["Thiết bị vào – ra", 14, "gk1 ck1"], ["Phần mềm máy tính", 12, "gk1 ck1"], ["Quản lí dữ liệu trong máy tính", 18, "gk1 ck1"],
+    ["Mạng xã hội và kênh trao đổi thông tin", 12, "gk1 ck1"], ["Ứng xử trên mạng", 18, "gk1 ck1"],
+    ["Làm quen với phần mềm bảng tính", 8, "ck1"], ["Tính toán tự động trên bảng tính", 8, "ck1"], ["Công cụ hỗ trợ tính toán", 10, "ck1"],
+    ["Trình bày bảng tính", 16, "gk2 ck2"], ["Hoàn thiện bảng tính", 14, "gk2 ck2"], ["Tạo bài trình chiếu", 14, "gk2 ck2"],
+    ["Định dạng đối tượng trên trang chiếu", 16, "gk2 ck2"], ["Thuật toán tìm kiếm tuần tự", 12, "ck2"],
+    ["Thuật toán tìm kiếm nhị phân", 12, "ck2"], ["Thuật toán sắp xếp", 16, "ck2"]
   ],
   "7-toan.js": [
     ["Tập hợp các số hữu tỉ", 16, "gk1 ck1"], ["Cộng, trừ, nhân, chia số hữu tỉ", 16, "gk1 ck1"],
