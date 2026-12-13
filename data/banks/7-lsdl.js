@@ -529,7 +529,14 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Băng tan làm mực nước biển dâng; các đồng bằng thấp ven biển, nhất là đồng bằng châu thổ, dễ bị ngập, nhiễm mặn. Vì vậy, cần tìm hiểu và sớm có cách ứng phó với biến đổi khí hậu.", lv: 3 }
     ]
   },
-  /* Lịch sử và Địa lí 7 · Kiểm tra giữa học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–5, Địa lí Bài 1–5; Phiên N7-gk1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 28 câu riêng của đề ngẫu nhiên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề, đúng chữ chủ đề của kho cuối kì I (mỗi bài một chủ đề): mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng (chỉ ở ô có rút) bù cho chủ đề nào cũng có từ 10 câu chấm tự động khi gộp với kho cuối kì I. */
+  /* ---------- Lịch sử và Địa lí 7 · Kiểm tra giữa học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Phiên N7-gk1-lsdl-gdcd) ----------
+     Sách in năm 2026 (OnUp-Book lop-7/lich-su-dia-li-7): Lịch sử Bài 1–5 (Tây Âu thời trung đại; Trung Quốc, Ấn Độ thời trung đại), Địa lí
+     Bài 1–5 (châu Âu; vị trí và tự nhiên châu Á). Phạm vi mặc định PO chọn; đa số đề cương, đề giữa kì I đã xem cũng hỏi Trung Quốc và châu Á
+     (nguồn ở Pull Request của phiên). Kho câu = 50 câu của 2 đề cố định + 28 câu riêng của đề ngẫu nhiên, câu nào cũng có mức độ. Ma trận
+     [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề, đúng chữ chủ đề của kho cuối kì I (mỗi bài một chủ đề): mỗi đề 13 câu Lịch sử,
+     12 câu Địa lí. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng (chỉ ở ô có
+     rút) bù cho chủ đề nào cũng có từ 10 câu chấm tự động khi gộp với kho cuối kì I. Năm, số liệu theo sách in năm 2026; hình tự vẽ (trục
+     thời gian, sơ đồ vị trí, biểu đồ cột). tests/lsdl-gdcd7-gk1.js tính lại đáp án, đọc lại hình, kiểm tra ma trận, dò lộ đáp án. */
   "lsdl7-gk1-de1": {
     note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì I. Lịch sử: Bài 1–5 (Tây Âu thời trung đại; Trung Quốc, Ấn Độ thời trung đại). Địa lí: Bài 1–5 (châu Âu; vị trí và tự nhiên châu Á). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra Lịch sử đến Bài 3 (Tây Âu) và Địa lí phần châu Âu (Bài 1–4) thì con bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á; trường kiểm tra cả các vương quốc phong kiến Đông Nam Á (Lịch sử Bài 6) hay dân cư, xã hội châu Á (Địa lí Bài 6) thì ôn thêm đề cuối kì I.",
     questions: [
@@ -549,7 +556,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Các cuộc phát kiến địa lí", type: "mc", q: "Nhà xã hội học người Anh Tô-mát Mo-rơ đã gọi một hiện tượng xảy ra ở Anh thời đó là “cừu ăn thịt người”. Đó là hiện tượng gì?",
         o: ["Quý tộc cướp ruộng của nông nô, rào lại để nuôi cừu", "Bệnh dịch lây từ đàn cừu sang người, làm rất nhiều người chết", "Đàn cừu phá sạch lúa mì, khiến nhiều vùng quê bị nạn đói", "Thương nhân bán cừu sang phương Đông để đổi lấy hương liệu"],
         x: "Giới quý tộc ở Anh chiếm ruộng của nông nô, rào kín để chăn cừu lấy lông bán cho các xưởng len dạ. Mất ruộng, hàng vạn gia đình nông nô sống lang thang, sau phải vào làm thuê.", lv: 2 },
-      { topic: "Các cuộc phát kiến địa lí", type: "mc", q: "Vì sao có thể nói các cuộc phát kiến địa lí đã góp phần làm chủ nghĩa tư bản nảy sinh ở Tây Âu?",
+      { topic: "Các cuộc phát kiến địa lí", type: "mc", q: "Vì sao có thể nói phát kiến địa lí đã góp phần làm chủ nghĩa tư bản nảy sinh ở Tây Âu?",
         o: ["Vàng bạc, nguyên liệu mang về giúp tư sản có vốn mở xưởng, đồn điền", "Các lãnh chúa có thêm thật nhiều nông nô ở những vùng đất mới tìm ra", "Buôn bán giữa các châu lục vì thế mà bị ngừng hẳn", "Giáo hội nhờ đó thu thêm được rất nhiều thuế của các nhà buôn"],
         x: "Sau phát kiến, quý tộc, thương nhân châu Âu đem về khối lượng lớn vàng bạc, nguyên liệu, của cải từ những vùng đất mới. Có vốn và có đông người làm thuê, tư sản lập công trường thủ công, đồn điền, công ti thương mại.", lv: 3 },
       { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Nước nào là nơi khởi đầu của phong trào Văn hoá Phục hưng?",
@@ -597,7 +604,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Bảo vệ thiên nhiên ở châu Âu", type: "mc", q: "Vì sao nhiều nước châu Âu đánh thuế các-bon đối với dầu mỏ, khí tự nhiên?",
         o: ["Để hạn chế dùng các nhiên liệu này, bớt CO₂ thải vào khí quyển", "Để dầu mỏ, khí tự nhiên được bán với giá rẻ hơn cho mọi người dân", "Để có tiền mua thêm thật nhiều ô tô cho các thành phố", "Để các nhà máy chuyển sang dùng than đá thay cho dầu mỏ"],
         x: "Dầu mỏ, khí tự nhiên chứa nhiều các-bon; đánh thuế cao thì người dân, doanh nghiệp dùng ít đi, nhờ đó giảm lượng CO₂ phát thải, góp phần cải thiện chất lượng không khí.", lv: 2 },
-      { topic: "Liên minh châu Âu", type: "mc", q: "Tiền thân của Liên minh châu Âu (EU) là tổ chức nào?",
+      { topic: "Liên minh châu Âu", type: "mc", q: "Tổ chức nào là tiền thân của EU (Liên minh châu Âu)?",
         o: ["Cộng đồng Kinh tế châu Âu", "Hiệp hội Thương mại Tự do châu Âu", "Liên hợp quốc", "Tổ chức Thương mại thế giới"],
         x: "Năm 1957, Cộng đồng Kinh tế châu Âu ra đời; đây là tiền thân của EU.", lv: 1 },
       { topic: "Liên minh châu Âu", type: "mc", q: "Biểu đồ dưới đây cho biết GDP năm 2020 của bốn trung tâm kinh tế lớn (số liệu theo sách). Nhận xét nào đúng?",
@@ -632,7 +639,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Công nhân làm thuê là chủ của nhà xưởng, công cụ và nguyên liệu sản xuất.", "Vốn ban đầu của tư sản một phần là của cải cướp bóc từ các nước thuộc địa.", "Nhiều nông nô mất ruộng trở thành người làm thuê trong các công xưởng.", "Chủ nghĩa tư bản chỉ ra đời sau khi chế độ phong kiến đã sụp đổ hoàn toàn."],
         a: [false, true, true, false],
         x: "a) Sai: nhà xưởng, công cụ, nguyên liệu thuộc về chủ; công nhân chỉ có sức lao động. b) Đúng: quý tộc, thương nhân châu Âu cướp bóc của cải, tài nguyên ở châu Á, châu Phi, châu Mỹ đem về. c) Đúng: bị cướp ruộng, nhiều nông nô đi lang thang rồi phải vào làm thuê cho tư sản. d) Sai: lối làm ăn kiểu tư bản xuất hiện ngay trong lòng xã hội phong kiến Tây Âu.", lv: 2 },
-      { topic: "Các cuộc phát kiến địa lí", type: "mc", q: "Một hậu quả của các cuộc phát kiến địa lí là làn sóng xâm chiếm thuộc địa kéo dài nhiều thế kỉ. Việt Nam từng bị thực dân nước nào xâm lược và biến thành thuộc địa?",
+      { topic: "Các cuộc phát kiến địa lí", type: "mc", q: "Một hậu quả của những chuyến phát kiến địa lí là làn sóng xâm chiếm thuộc địa kéo dài nhiều thế kỉ. Việt Nam từng bị thực dân nước nào xâm lược và biến thành thuộc địa?",
         o: ["Thực dân Pháp", "Thực dân Anh", "Thực dân Tây Ban Nha", "Thực dân Bồ Đào Nha"],
         x: "Nửa sau thế kỉ XIX, nước ta bị thực dân Pháp đánh chiếm rồi đặt ách cai trị thuộc địa. Đây là một phần của làn sóng xâm chiếm thuộc địa mà các nước phương Tây đẩy mạnh sau các cuộc phát kiến.", lv: 3 },
       { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Ai là tác giả của các vở kịch Rô-mê-ô và Giu-li-ét, Hăm-lét?",
@@ -641,9 +648,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "G. Ga-li-lê bênh vực ý kiến Trái Đất quay quanh Mặt Trời nên bị Giáo hội xử tù khi đã 70 tuổi. Sự việc đó cho thấy điều gì?",
         o: ["Giáo hội tìm cách ngăn cản những hiểu biết khoa học mới", "Nhà thờ luôn khuyến khích các nhà thiên văn học tìm tòi", "Ga-li-lê phạm tội lấy cắp tài sản của Giáo hội", "Thời đó, các nhà khoa học đều được nhà vua che chở"],
         x: "Giáo hội Thiên Chúa giáo bảo vệ những quan điểm cũ, trừng phạt người dám nói khác. Dù bị kết án, Ga-li-lê vẫn nói: “Dù sao thì Trái Đất vẫn quay”.", lv: 2 },
-      { topic: "Trung Quốc thời trung đại", type: "mc", q: "Hệ tư tưởng chính thống, được các triều đại phong kiến Trung Quốc đề cao từ thời Hán trở đi, là",
-        o: ["Nho giáo", "Phật giáo", "Đạo giáo", "Thiên Chúa giáo"],
-        x: "Từ thời Hán, Nho giáo được dùng làm hệ tư tưởng chính thống, giúp các triều đại củng cố bộ máy cai trị. Phật giáo cũng phát triển, thịnh hành nhất vào triều Đường.", lv: 1 },
+      { topic: "Trung Quốc thời trung đại", type: "mc", q: "Kinh Kim Cương, được in ở Trung Quốc năm 868, là bộ kinh của tôn giáo nào?",
+        o: ["Phật giáo", "Nho giáo", "Đạo giáo", "Thiên Chúa giáo"],
+        x: "Kinh Kim Cương là kinh Phật, in năm 868 dưới triều Đường, lúc đạo Phật thịnh hành nhất ở Trung Quốc, được nhiều vị vua tôn sùng. Nho giáo là hệ tư tưởng chính thống từ thời Hán.", lv: 1 },
       { topic: "Trung Quốc thời trung đại", type: "mc", q: "Thời Minh – Thanh, nhiều xưởng dệt, xưởng gốm sứ lớn ở Trung Quốc thuê nhiều người làm công ăn lương. Điều đó cho thấy",
         o: ["mầm mống của lối sản xuất tư bản đã xuất hiện", "chế độ phong kiến Trung Quốc đã bị xoá bỏ hẳn", "nông nghiệp không còn được nhà nước coi trọng", "Trung Quốc ngừng buôn bán với mọi nước ngoài"],
         x: "Xưởng thủ công lớn, chuyên môn hoá cao, thuê nhân công là dấu hiệu của sản xuất kiểu tư bản; nhưng mầm mống ấy còn nhỏ bé, chưa chi phối được nền kinh tế phong kiến.", lv: 2 },
@@ -656,9 +663,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Ấn Độ thời trung đại", type: "mc", q: "Dưới Vương triều Đê-li, tín đồ Hin-đu giáo bị gạt khỏi các chức vụ quan trọng; dưới thời vua A-cơ-ba, nhà nước hạn chế phân biệt sắc tộc, tôn giáo. Nhận xét nào hợp lí nhất?",
         o: ["Chính sách hoà hợp dân tộc giúp xã hội ổn định hơn", "Hai vương triều đều làm mâu thuẫn dân tộc gay gắt thêm", "Thời Đê-li, người theo các tôn giáo được đối xử như nhau", "Chính sách của A-cơ-ba khiến đất nước bị chia cắt"],
         x: "Phân biệt tôn giáo thời Đê-li làm mâu thuẫn dân tộc gay gắt, nhân dân nhiều lần nổi dậy. A-cơ-ba xây dựng khối hoà hợp dân tộc, nhờ đó đời sống yên ổn, đất nước giàu mạnh hơn.", lv: 3 },
-      { topic: "Vị trí địa lí, tự nhiên châu Âu", type: "mc", q: "Trên sơ đồ (không theo tỉ lệ) dưới đây là các đại dương, biển và châu lục tiếp giáp với châu Âu. Hai ô (1), (2) là gì?",
+      { topic: "Vị trí địa lí, tự nhiên châu Âu", type: "mc", q: "Châu Âu và những nơi giáp với nó được vẽ thành sơ đồ đơn giản dưới đây. Ô (1) và ô (2) ghi tên gì?",
         svg: "<svg viewBox=\"0 0 320 250\" width=\"320\"><title>Sơ đồ vị trí tiếp giáp của châu Âu (không theo tỉ lệ): ô (1) ở phía bắc, Đại Tây Dương ở phía tây, ô (2) ở phía nam, châu Á ở phía đông</title><rect x=\"102\" y=\"99\" width=\"116\" height=\"52\" fill=\"acc-soft\" stroke=\"ink\" stroke-width=\"1.5\"/><text x=\"160\" y=\"131\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\">Châu Âu</text><rect x=\"138.3\" y=\"15\" width=\"43.5\" height=\"34\" fill=\"surface\" stroke=\"ink\" stroke-width=\"1.5\"/><text x=\"160\" y=\"37\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\">(1)</text><rect x=\"8\" y=\"96\" width=\"86\" height=\"58\" fill=\"surface\" stroke=\"ink\" stroke-width=\"1.5\"/><text x=\"51\" y=\"121\" text-anchor=\"middle\" font-size=\"15\">Đại Tây</text><text x=\"51\" y=\"141\" text-anchor=\"middle\" font-size=\"15\">Dương</text><rect x=\"138.3\" y=\"203\" width=\"43.5\" height=\"34\" fill=\"surface\" stroke=\"ink\" stroke-width=\"1.5\"/><text x=\"160\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\">(2)</text><rect x=\"226\" y=\"108\" width=\"86\" height=\"34\" fill=\"surface\" stroke=\"ink\" stroke-width=\"1.5\"/><text x=\"269\" y=\"130\" text-anchor=\"middle\" font-size=\"15\">Châu Á</text><line x1=\"298\" y1=\"74\" x2=\"298\" y2=\"40\" stroke=\"ink\" stroke-width=\"2\"/><polygon points=\"291,42 298,28 305,42\" fill=\"ink\"/><text x=\"298\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\">B</text></svg>",
-        o: ["(1) Bắc Băng Dương, (2) Địa Trung Hải", "(1) Bắc Băng Dương, (2) Ấn Độ Dương", "(1) Thái Bình Dương, (2) Địa Trung Hải", "(1) Biển Đen, (2) Bắc Băng Dương"],
+        o: ["(1) Bắc Băng Dương, (2) Địa Trung Hải", "(1) Biển Bắc, (2) Biển Ca-xpi", "(1) Bắc Băng Dương, (2) Biển Ca-xpi", "(1) Biển Ca-xpi, (2) Địa Trung Hải"],
         x: "Phía bắc châu Âu giáp Bắc Băng Dương, phía tây giáp Đại Tây Dương, phía nam giáp Địa Trung Hải; phía đông giáp châu Á.", lv: 1 },
       { topic: "Vị trí địa lí, tự nhiên châu Âu", type: "tf4", q: "Xét tính đúng, sai của các nhận định về thiên nhiên châu Âu dưới đây.",
         o: ["Đới lạnh chiếm phần lớn diện tích, rừng lá rộng phủ khắp đới này.", "Phía bắc đới ôn hoà, rừng lá kim mọc trên đất pốt dôn.", "Các dãy núi trẻ như An-pơ, Các-pát nằm chủ yếu ở phía bắc châu lục.", "Vùng ven biển phía tây có mùa đông khá ấm, mưa nhiều và đều."],
@@ -708,20 +715,20 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Các cuộc phát kiến địa lí", type: "mc", q: "Người châu Âu chế tạo la bàn dựa trên kim chỉ nam do người Trung Quốc phát minh. La bàn giúp gì cho các nhà thám hiểm?",
         o: ["Xác định được phương hướng khi đi biển xa", "Đo được độ sâu của biển và đại dương", "Biết trước khi nào có bão trên biển", "Tính được số ngày đi từ châu Âu sang châu Mỹ"],
         x: "Kim của la bàn luôn chỉ về một hướng cố định; nhờ đó tàu thuyền đi xa ngoài khơi mà không bị lạc, mở đường cho các chuyến thám hiểm bằng đường biển.", lv: 1 },
-      { topic: "Các cuộc phát kiến địa lí", type: "tf4", q: "Về hai giai cấp mới là tư sản và vô sản ở Tây Âu thời kì này, ý nào đúng, ý nào sai?",
+      { topic: "Các cuộc phát kiến địa lí", type: "tf4", q: "Xét từng nhận định sau về hai giai cấp mới là tư sản và vô sản ở Tây Âu thời kì này: đúng hay sai?",
         o: ["Tư sản nắm nhiều của cải, có thế lực về kinh tế.", "Ngay từ đầu, tư sản đã nắm địa vị chính trị cao nhất trong xã hội.", "Thời gian đầu, vô sản đứng về phía chế độ phong kiến chống lại tư sản.", "Vô sản gồm những người bán sức lao động, làm thuê cho tư sản."],
         a: [true, false, false, true],
         x: "a) Đúng. b) Sai: tư sản giàu có nhưng chưa có quyền lực chính trị tương xứng. c) Sai: lúc đầu vô sản đi theo tư sản, cùng chống lại chế độ phong kiến đã lỗi thời. d) Đúng.", lv: 2 },
       { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Ai là nhà thiên văn học người Ba Lan đã chứng minh Trái Đất quay quanh trục của mình và quay quanh Mặt Trời?",
         o: ["N. Cô-péc-ních", "G. Ga-li-lê", "G. Bru-nô", "Lê-ô-na đơ Vanh-xi"],
         x: "N. Cô-péc-ních (người Ba Lan) là người đầu tiên chứng minh được điều đó; Giáo hội cấm lưu truyền học thuyết của ông.", lv: 1 },
-      { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Phong trào Cải cách tôn giáo đã làm bùng lên cuộc đấu tranh rộng lớn nào ở Đức?",
+      { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Ở Đức, Cải cách tôn giáo đã làm bùng lên cuộc đấu tranh rộng lớn nào?",
         o: ["Chiến tranh nông dân Đức", "Chiến tranh Trăm năm", "Cách mạng tư sản Anh", "Cuộc khởi nghĩa của nô lệ La Mã"],
         x: "Cải cách tôn giáo được nhiều người dân ủng hộ; ở Đức, phong trào làm bùng lên một cuộc đấu tranh lớn của nông dân, gọi là Chiến tranh nông dân Đức.", lv: 1 },
       { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Trong tiểu thuyết Đôn Ki-hô-tê của Xéc-van-tét có câu: “Dòng dõi thì chẳng qua là lưu truyền, còn việc làm tốt đẹp thì do tự mình mà có.” Câu nói thể hiện quan điểm nào của các nhà Văn hoá Phục hưng?",
         o: ["Coi trọng việc làm tốt của mỗi người hơn nguồn gốc dòng dõi", "Chỉ những người có dòng dõi quý tộc mới đáng được kính trọng", "Con người nên phó mặc mọi việc cho Giáo hội định đoạt", "Mọi việc làm tốt đẹp đều do thần thánh ban cho con người"],
         x: "Theo câu nói, giá trị của một người nằm ở việc làm của chính người đó chứ không ở dòng họ. Đó là tinh thần đề cao con người, chống lại đặc quyền của quý tộc phong kiến.", lv: 2 },
-      { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Năm 1517, M. Lu-thơ dán lên cửa một nhà thờ bài viết phê phán Giáo hội, phản đối việc giáo sĩ bán “thẻ miễn tội”. Việc làm đó phản ánh nguyên nhân nào của phong trào Cải cách tôn giáo?",
+      { topic: "Văn hoá Phục hưng và Cải cách tôn giáo", type: "mc", q: "Năm 1517, M. Lu-thơ dán lên cửa một nhà thờ bài viết phê phán Giáo hội, phản đối việc giáo sĩ bán “thẻ miễn tội”. Việc làm đó cho thấy nguyên nhân nào dẫn tới cuộc Cải cách tôn giáo?",
         o: ["Nhiều giáo sĩ ham tiền bạc, quyền lực, bày ra lễ nghi tốn kém", "Vua các nước Tây Âu ra lệnh cấm mọi người dân đi lễ nhà thờ", "Các nước phương Đông đem quân sang xâm chiếm Tây Âu", "Giáo hội đứng về phía tư sản, ủng hộ việc kinh doanh, làm giàu"],
         x: "Lu-thơ lên tiếng vào đầu thế kỉ XVI, khi nhiều giáo hoàng, giám mục chạy theo quyền lực, tiền bạc, bày ra những lễ nghi tốn kém; Giáo hội còn cản trở tư sản phát triển.", lv: 2 },
       { topic: "Trung Quốc thời trung đại", type: "mc", q: "“Con đường tơ lụa”, nổi tiếng từ triều Đường, có tác dụng gì?",
@@ -741,7 +748,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "2026 − 1983 = 43 (năm). Quần thể gồm 31 hang, phần lớn xây dựng trong khoảng thế kỉ IV – VIII.", lv: 3 },
       { topic: "Ấn Độ thời trung đại", type: "mc", q: "Lớp em làm triển lãm ảnh về kiến trúc tôn giáo của Ấn Độ thời phong kiến. Công trình nào dưới đây nên xếp vào nhóm “đền thờ của Hin-đu giáo”?",
         o: ["Đền Kha-giu-ra-hô", "Chùa hang A-gian-ta", "Vạn Lý Trường Thành", "Tử Cấm Thành"],
-        x: "Đền Kha-giu-ra-hô là đền thờ của Hin-đu giáo. Chùa hang A-gian-ta là công trình Phật giáo; Vạn Lý Trường Thành, Tử Cấm Thành ở Trung Quốc.", lv: 3 },
+        x: "Đền Kha-giu-ra-hô là đền thờ của Hin-đu giáo. Chùa hang A-gian-ta là công trình của đạo Phật; Vạn Lý Trường Thành, Tử Cấm Thành ở Trung Quốc.", lv: 3 },
       { topic: "Vị trí địa lí, tự nhiên châu Âu", type: "num", q: "Sông Von-ga dài 3 690 km, sông Rai-nơ dài 1 320 km. Sông Von-ga dài hơn sông Rai-nơ bao nhiêu ki-lô-mét?", ans: 2370, unit: "km",
         x: "3 690 − 1 320 = 2 370 (km). Von-ga đổ vào hồ Ca-xpi; Rai-nơ bắt nguồn từ dãy An-pơ ở Thuỵ Sỹ, chảy ra Biển Bắc.", lv: 3 },
       { topic: "Vị trí địa lí, tự nhiên châu Âu", type: "mc", q: "Vì sao sông ngòi châu Âu có chế độ nước rất phức tạp?",

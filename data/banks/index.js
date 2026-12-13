@@ -2569,6 +2569,11 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["gdcd7-ck2-de1", "gdcd7-ck2-de2"], matrix: {
       "Phòng, chống bạo lực học đường": [1, 1, 1], "Quản lí tiền": [1, 1, 1], "Phòng, chống tệ nạn xã hội": [2, 2, 1],
       "Quyền và nghĩa vụ của công dân trong gia đình": [6, 4, 4] } } },
+  { id: "gdcd7-gk1-de1", title: "GDCD 7 · Giữa kì I · Đề 1", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js" },
+  { id: "gdcd7-gk1-de2", title: "GDCD 7 · Giữa kì I · Đề 2", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js" },
+  { id: "gdcd7-gk1-ngau-nhien", title: "GDCD 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js",
+    pool: { from: ["gdcd7-gk1-de1", "gdcd7-gk1-de2"], matrix: {
+      "Tự hào về truyền thống quê hương": [3, 3, 2], "Quan tâm, cảm thông và chia sẻ": [3, 3, 2], "Học tập tự giác, tích cực": [4, 2, 3] } } },
   /* Tin học 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 7, Bài 1–8; Phiên N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với
      gia đình. Tám chủ đề theo tên bài (Bài 4 rút gọn), mỗi đề 2 – 2 – 3 – 2 – 3 – 4 – 4 – 5 câu (phần bảng tính, học sau giữa kì, nhiều câu hơn).
      Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
@@ -3207,10 +3212,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Chăn nuôi gà thịt trong nông hộ", 10, "ck2"], ["Giới thiệu về thuỷ sản", 12, "ck2"], ["Nuôi cá ao", 22, "ck2"]
   ],
   "7-gdcd.js": [
-    ["Tự hào về truyền thống quê hương", 6, "ck1"], ["Quan tâm, cảm thông và chia sẻ", 6, "ck1"], ["Học tập tự giác, tích cực", 8, "ck1"],
-    ["Giữ chữ tín", 10, "ck1"], ["Bảo tồn di sản văn hoá", 10, "ck1"], ["Ứng phó với tâm lí căng thẳng", 10, "ck1"],
-    ["Phòng, chống bạo lực học đường", 22, "gk2 ck2"], ["Quản lí tiền", 22, "gk2 ck2"], ["Phòng, chống tệ nạn xã hội", 28, "gk2 ck2"],
-    ["Quyền và nghĩa vụ của công dân trong gia đình", 28, "ck2"]
+    ["Tự hào về truyền thống quê hương", 22, "gk1 ck1"], ["Quan tâm, cảm thông và chia sẻ", 22, "gk1 ck1"],
+    ["Học tập tự giác, tích cực", 26, "gk1 ck1"], ["Giữ chữ tín", 10, "ck1"], ["Bảo tồn di sản văn hoá", 10, "ck1"],
+    ["Ứng phó với tâm lí căng thẳng", 10, "ck1"], ["Phòng, chống bạo lực học đường", 22, "gk2 ck2"], ["Quản lí tiền", 22, "gk2 ck2"],
+    ["Phòng, chống tệ nạn xã hội", 28, "gk2 ck2"], ["Quyền và nghĩa vụ của công dân trong gia đình", 28, "ck2"]
   ],
   "7-khtn.js": [
     ["Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", 11, "gk1 ck1"], ["Nguyên tử", 14, "gk1 ck1"], ["Nguyên tố hoá học", 10, "gk1 ck1"],

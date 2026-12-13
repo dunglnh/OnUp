@@ -71,7 +71,7 @@
       "tin6-gk1-ngau-nhien", "toan6-gk1-de3", "toan6-gk1-de4"] },
   { id: "gk1-l7", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [7],
     start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THCS,
-    scope: "Toán: Bài 1–11. Ngữ văn: Bài 1–2. Tiếng Anh: Units 1–3. KHTN: Bài 1–11 (trường dạy song song ba phân môn thì xem đề cương của trường). Lịch sử và Địa lí: Lịch sử Bài 1–5, Địa lí Bài 1–5. GDCD: Bài 1–3. Tin học: Bài 1–5. Công nghệ: Bài 1–4.", modules: [], banks: ["toan7-gk1-de1", "toan7-gk1-de2", "toan7-gk1-ngau-nhien", "van7-gk1-de1", "van7-gk1-de2", "van7-gk1-ngau-nhien", "ta7-gk1-de1", "ta7-gk1-de2", "ta7-gk1-ngau-nhien", "khtn7-gk1-de1", "khtn7-gk1-de2", "khtn7-gk1-ngau-nhien", "lsdl7-gk1-de1", "lsdl7-gk1-de2", "lsdl7-gk1-ngau-nhien"] },
+    scope: "Toán: Bài 1–11. Ngữ văn: Bài 1–2. Tiếng Anh: Units 1–3. KHTN: Bài 1–11 (trường dạy song song ba phân môn thì xem đề cương của trường). Lịch sử và Địa lí: Lịch sử Bài 1–5, Địa lí Bài 1–5. GDCD: Bài 1–3. Tin học: Bài 1–5. Công nghệ: Bài 1–4.", modules: [], banks: ["toan7-gk1-de1", "toan7-gk1-de2", "toan7-gk1-ngau-nhien", "van7-gk1-de1", "van7-gk1-de2", "van7-gk1-ngau-nhien", "ta7-gk1-de1", "ta7-gk1-de2", "ta7-gk1-ngau-nhien", "khtn7-gk1-de1", "khtn7-gk1-de2", "khtn7-gk1-ngau-nhien", "lsdl7-gk1-de1", "lsdl7-gk1-de2", "lsdl7-gk1-ngau-nhien", "gdcd7-gk1-de1", "gdcd7-gk1-de2", "gdcd7-gk1-ngau-nhien"] },
   { id: "gk1-l8", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [8],
     start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THCS, scope: "Nửa đầu học kì I.", modules: [], banks: [] },
   { id: "gk1-l9", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [9],

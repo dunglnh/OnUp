@@ -178,7 +178,8 @@ const docCot = (svg) => {
 // liệu tự soạn, năm hiện tại ở NAM_KHAC. Đã xem ảnh trang: năm 476 (tr. 9; chữ OCR đọc nhầm 478), các năm của nhà Đường, Ngũ đại, Tống,
 // Nguyên, Minh, Thanh (tr. 25; chữ OCR đọc nhầm 980, 1388), năm Cộng đồng Kinh tế châu Âu ra đời 1957 (tr. 108; chữ OCR đọc nhầm 1967).
 const NAM_SACH = {
-  476: "đế quốc La Mã bị diệt vong (tr. 9)", 618: "nhà Đường được thành lập (tr. 25)", 907: "nhà Đường kết thúc (tr. 25)",
+  476: "đế quốc La Mã bị diệt vong (tr. 9)", 742: "Sác-lơ-ma-nhơ sinh năm 742 (chú thích hình, tr. 9)",
+  814: "Sác-lơ-ma-nhơ mất năm 814 (chú thích hình, tr. 9)", 868: "Kinh Kim Cương được in (tr. 27)", 618: "nhà Đường được thành lập (tr. 25)", 907: "nhà Đường kết thúc (tr. 25)",
   960: "nhà Tống được thành lập (tr. 25)", 1271: "nhà Nguyên được thành lập (tr. 25)", 1644: "nhà Thanh được thành lập (tr. 25)",
   1088: "Trường Đại học Bô-lô-na ra đời (tr. 13)", 1517: "M. Lu-thơ công bố luận văn chỉ trích Giáo hội (tr. 21)",
   1983: "chùa hang A-gian-ta được UNESCO ghi danh (tr. 33)", 1957: "Cộng đồng Kinh tế châu Âu ra đời (tr. 108)",
@@ -255,8 +256,9 @@ const CHECKS = [
     sk.forEach(([, , ghi]) => assert.ok(q.x.includes("năm " + ghi), "lời giải ghi năm " + ghi));
     assert.equal(new Set(sk.map(([, y]) => y)).size, sk.length, "các sự kiện khác năm");
     namHoi = moc.find((m) => m.nhan === hoi).nam; return q.o.find((o) => suKien(o)[1] === namHoi); } },
-  { id: L.de2, has: "tiếp giáp với châu Âu", right: (q) => viTri(q, "Châu Âu") },
+  { id: L.de2, has: "Châu Âu và những nơi giáp với nó", right: (q) => viTri(q, "Châu Âu") },
   // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên
+  { id: L.pool, has: "Sác-lơ-ma-nhơ, người đưa", right: (q) => hieuNam(q, 742, 814) },
   { id: L.pool, has: "chùa hang A-gian-ta ở Ấn Độ được UNESCO", right: (q) => hieuNam(q, 1983, 2026) },
   { id: L.pool, has: "Sông Von-ga dài", right: (q) => {
     const [a, b] = so(/Sông Von-ga dài ([\d ]+) km, sông Rai-nơ dài ([\d ]+) km/, q.q);
@@ -416,7 +418,7 @@ const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2(
   L.from.forEach((id) => { const d = bank(id), ls = d.questions.filter((q) => T.indexOf(q.topic) < dau).length; assert.ok(d.note.includes(`${ls} câu Lịch sử, ${d.n - ls} câu Địa lí`), id + ": note ghi số câu Lịch sử, Địa lí"); });
   const lsP = sum(T.slice(0, dau).map((t) => sum(M[t]))); assert.ok(bank(L.pool).note.includes(`mỗi lần rút ${lsP} câu Lịch sử, ${bank(L.pool).n - lsP} câu Địa lí`), L.pool + ": note ghi số câu mỗi lần rút");
   const MG = bank(G.pool).pool.matrix;
-  G.from.forEach((id) => { const d = bank(id); Object.keys(MG).forEach((t, i) => { const c = d.questions.filter((q) => q.topic === t).length; assert.ok(d.note.includes(`Bài ${i + 1} (${t.toLowerCase()}) ${c} câu`) || d.note.includes(`Bài ${i + 1} ${c} câu`), id + ": note ghi số câu Bài " + (i + 1)); }); });
+  G.from.forEach((id) => { const d = bank(id); Object.keys(MG).forEach((t, i) => { const c = d.questions.filter((q) => q.topic === t).length; assert.ok(new RegExp(`Bài ${i + 1}(?: \\([^)]*\\))? ${c} câu`).test(d.note), id + ": note ghi số câu Bài " + (i + 1)); }); });
 }
 // GDCD: câu tình huống là chính (Rút ra N9-ck1-lsdl-gdcd): đề bài (câu đúng/sai 4 ý: cả các ý) kể việc làm, lời nói của một người cụ thể
 // (tên riêng, “Anh”, “Chú”, “Ông”…) hay của một nơi, một nhóm cụ thể (“Lớp”, “Xóm”, “Gia đình”, “Nhà”); từ một nửa kho
@@ -517,7 +519,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thu = (qs) => { const r = doLo(qs, (q) => q.q.slice(0, 12), () => true); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  const khac = tim("Tiền thân của Liên minh châu Âu"), khac2 = tim(G.thu || "Tiền thân của Liên minh châu Âu");
+  const khac = tim("tiền thân của EU"), khac2 = tim(G.thu || "tiền thân của EU");
   assert.ok(khac && khac2, "câu dùng để tự thử bộ dò");
   assert.deepEqual(thu([tim("Trường Đại học Bô-lô-na ra đời năm 1088"), gia(khac, "Ví dụ: 2026 − 1088 = 938 (năm).")]), ["938"]);
   assert.deepEqual(thu([tim("Nối mỗi tiểu thuyết chương hồi"), gia(khac, "Hồng lâu mộng do Tào Tuyết Cần viết.")]), ["Hồng lâu mộng → Tào Tuyết Cần"]);
@@ -561,7 +563,8 @@ const GOP = ["sac lo ma nho", "giec man", "pho rang", "ang glo xac xong", "tay g
 // câu nói, đoạn trích nguyên văn, tên văn bản và cách gọi chung của đề không tính là chép sách
 const TRICH = ["Dòng dõi thì chẳng qua là lưu truyền, còn việc làm tốt đẹp thì do tự mình mà có", "Dù sao thì Trái Đất vẫn quay", "cừu ăn thịt người",
   "Thuyền ví như vua, nước ví như dân, nước có thể chở thuyền, cũng có thể lật thuyền", "Các cuộc phát kiến địa lí", "các cuộc phát kiến địa lí",
-  "đúng hay sai"];
+  "đúng hay sai", "Ăn quả nhớ kẻ trồng cây", "Học ăn, học nói, học gói, học mở", "Ăn chọn nơi, chơi chọn bạn", "Tốt gỗ hơn tốt nước sơn",
+  "Lá lành đùm lá rách", "Ăn cháo đá bát", "Đèn nhà ai nấy rạng", "Học thầy không tày học bạn"];
 // nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần (các vòng lặp lồng nhau gọi lại trên cùng chữ; kết quả như cũ)
 const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
 const khongDau = nhoChuoi((s) => { let t = " " + TRICH.reduce((x, c) => x.split(c).join(" "), String(s).normalize("NFC")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
