@@ -275,8 +275,8 @@ const LUAT = ["Luật Phòng, chống bạo lực gia đình năm 2022", "Luật
   "Luật Quản lí, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ năm 2024"];
 // luật – một hành vi luật đó nghiêm cấm (Bài 9 tr. 54 – 55: báo cháy giả; dùng hoá chất không rõ nguồn gốc để bảo quản thực phẩm; chế tạo,
 // sử dụng trái phép vũ khí)
-const LUAT_CAM = { "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ năm 2024": "Gọi điện báo có hoả hoạn để trêu đùa",
-  "Luật Hoá chất năm 2025": "Ngâm thực phẩm bằng thứ thuốc tẩy không rõ nguồn gốc", "Luật Quản lí, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ năm 2024": "Tự chế súng săn đem vào rừng bắn thử" };
+const LUAT_CAM = { "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ năm 2024": "Bấm chuông báo hoả hoạn ở trường để trêu các bạn",
+  "Luật Hoá chất năm 2025": "Ngâm thực phẩm bằng thứ thuốc tẩy không rõ nguồn gốc", "Luật Quản lí, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ năm 2024": "Mua bán dao găm, kiếm trái phép qua mạng" };
 // việc làm – tai nạn dễ gây ra (Bài 9 tr. 52 – 53)
 const TAI_NAN = { "củi khô": "Hoả hoạn", "thuốc trừ sâu": "Ngộ độc", "quả đạn cũ": "Nổ" };
 // thời giờ làm việc của người chưa thành niên (Bộ luật Lao động năm 2019, Điều 146, Bài 10 tr. 62): chưa đủ 15 tuổi không quá 4 giờ một

@@ -692,21 +692,22 @@ const CHECKS = [
       const dE = subv(X.E, X.D), dB = subv(X.C, X.B), t = cross(subv(X.B, X.D), dB) / cross(dE, dB), Fp = [X.D[0] + t * dE[0], X.D[1] + t * dE[1]]; assert.ok(Math.abs(dist(Fp, X.B) - toNum(bf)) < 1e-9, "BF tính lại bằng toạ độ"); });
     return bf; } },
   /* Định lí Pythagore và ứng dụng */
-  { has: "Trong hình vẽ, IH là đường cao của tam giác IKL vuông tại I. Tính độ dài cạnh IL (cm).", right: (q) => { const svg = doc(q), Hh = docHinh(svg, "đường cao IH"), D = doDai(svg, Hh, "đường cao IH"), g = daiGhi(D, "đường cao IH");
-    assert.ok(coVuong(svg, Hh.o.I, Hh.o.K, Hh.o.L) && coVuong(svg, Hh.o.H, Hh.o.I, Hh.o.L), "kí hiệu góc vuông ở I và ở H"); assert.ok(tren(Hh, "H", "KL"), "H thuộc KL");
-    const ph = fr(String(g("IH"))), hr = fr(String(g("HL"))), qh = fr(String(g("KH"))); assert.ok(eq(binh(ph), mul(qh, hr)), "ba độ dài ghi trên hình khớp tam giác vuông"); return canDung(add(binh(ph), binh(hr))); } },
+  // RS8: hình, số liệu cũ là của bài 9.45 trong sách; tam giác mới không vuông ở I, KH là số liệu thừa
+  { has: "Trong hình vẽ, IH là đường cao của tam giác IKL. Tính độ dài cạnh IL (cm).", right: (q) => { const svg = doc(q), Hh = docHinh(svg, "đường cao IH"), D = doDai(svg, Hh, "đường cao IH"), g = daiGhi(D, "đường cao IH");
+    assert.ok(coVuong(svg, Hh.o.H, Hh.o.I, Hh.o.L), "kí hiệu góc vuông ở H"); assert.ok(tren(Hh, "H", "KL"), "H thuộc KL");
+    const ph = fr(String(g("IH"))), hr = fr(String(g("HL"))), qh = fr(String(g("KH"))); assert.ok(!eq(binh(ph), mul(qh, hr)), "tam giác không vuông ở I (khác bài 9.45)"); return canDung(add(binh(ph), binh(hr))); } },
   { has: "Ba cạnh của một mảnh vườn hình tam giác dài 15 m, 36 m và 39 m", right: (q) => { const c = xs(q, /dài (\d+) m, (\d+) m và (\d+) m\./).map(fr).sort(cmp), t = add(binh(c[0]), binh(c[1])), k = cmp(t, binh(c[2]));
     return motLuaChon(q, (o) => o === (k === 0 ? "góc vuông" : k > 0 ? "góc nhọn" : "góc tù")); } },
   /* Các trường hợp đồng dạng của hai tam giác vuông */
   { has: "Tam giác ABC có hai đường cao BD và CE (D thuộc cạnh AC, E thuộc cạnh AB).", right: (q) => { const C = canhDe(q.q), ae = div(mul(C.AD, C.AC), C.AB); assert.ok(cmp(ae, C.AB) < 0 && cmp(C.AD, C.AC) < 0, "D, E nằm trên hai cạnh"); return ae; } },
-  { has: "Vào một buổi chiều, bạn Khoa cắm một chiếc cọc CD cao 1,5 m", essay: (q) => { const cd = fr(xs(q, /cọc CD cao (\S+) m/)[0]), ed = fr(xs(q, /ED = (\S+) m/)[0]), db = fr(xs(q, /DB = (\S+) m/)[0]), eb = add(ed, db), ab = div(mul(cd, eb), ed);
+  { has: "Một lối đi dốc thẳng EA nối mặt sân", essay: (q) => { const cd = fr(xs(q, /CD = (\S+) m/)[0]), ed = fr(xs(q, /ED = (\S+) m/)[0]), db = fr(xs(q, /DB = (\S+) m/)[0]), eb = add(ed, db), ab = div(mul(cd, eb), ed);
     assert.ok(q.rubric.some((r) => r.c.includes("EB = ED + DB = " + fmtDec(eb) + " m")) && q.rubric.some((r) => r.c.includes("= " + fmtDec(ab) + " (m)")), "thang chấm ghi EB = " + fmtDec(eb) + ", AB = " + fmtDec(ab)); goiYDung(q); } },
   /* Hình đồng dạng */
   { has: "Hình tròn bán kính 6 cm là hình đồng dạng của hình tròn bán kính 4 cm.", right: (q) => { const [a, b] = xs(q, /bán kính (\d+) cm là hình đồng dạng của hình tròn bán kính (\d+) cm/).map(Number); return motLuaChon(q, (o) => eq(fr(o), F(a, b))); } },
   { has: "Bạn Vy vẽ thu nhỏ một lá cờ hình chữ nhật", right: (q) => { const [a, b] = xs(q, /cạnh dài (\d+) cm của lá cờ trên hình vẽ chỉ còn (\d+) cm/).map(Number); return motLuaChon(q, (o) => eq(fr(o), F(b, a))); } },
   /* Hình chóp tam giác đều */
   { has: "Cho hình chóp tam giác đều S.ABC như hình vẽ, O là trọng tâm của tam giác đáy ABC. Đoạn thẳng SO là", right: (q) => { docChop(doc(q), 3, "chóp S.ABC"); return motLuaChon(q, (o) => o === "đường cao của hình chóp"); } },
-  { has: "Một hình chóp tam giác đều có cạnh đáy 8 cm và diện tích xung quanh bằng 132 cm².", right: (q) => div(F(soCau(q, /bằng (\d+) cm²/)), div(F(3 * soCau(q, /cạnh đáy (\d+) cm/)), F(2))) },
+  { has: "Một hình chóp tam giác đều có cạnh đáy 8 cm và diện tích xung quanh bằng 114 cm².", right: (q) => div(F(soCau(q, /bằng (\d+) cm²/)), div(F(3 * soCau(q, /cạnh đáy (\d+) cm/)), F(2))) },
   { has: "Một hình chóp tam giác đều có cạnh đáy 6 cm và trung đoạn 8 cm.", right: (q) => sxq(3, F(soCau(q, /cạnh đáy (\d+) cm/)), F(soCau(q, /trung đoạn (\d+) cm/))) },
   { has: "Một hình chóp tam giác đều có cạnh đáy 24 cm và cạnh bên 20 cm. Tính trung đoạn", right: (q) => trungDoan(3, F(soCau(q, /cạnh bên (\d+) cm/)), F(soCau(q, /cạnh đáy (\d+) cm/))) },
   { has: "Hình chóp tam giác đều có tất cả bao nhiêu cạnh?", right: (q) => motLuaChon(q, (o) => +o === 3 + 3) },
@@ -973,12 +974,10 @@ const DA_XEM = [
   "toan8-ck2-de1#23 → toan8-ck2-de1#9: 3",
   "toan8-ck2-de1#18 → toan8-ck2-de1#10: 8",
   "toan8-ck2-de1#18 → toan8-ck2-de1#16: 6 cm",
-  "toan8-ck2-de1#20 → toan8-ck2-de1#16: 6 cm",
   "toan8-ck2-de1#21 → toan8-ck2-de1#16: 6 cm",
   "toan8-ck2-de1#5 → toan8-ck2-de1#20: 9",
   "toan8-ck2-de1#25 → toan8-ck2-de1#20: 9",
   "toan8-ck2-de1#19 → toan8-ck2-de1#22: đường cao của",
-  "toan8-ck2-de1#17 → toan8-ck2-de1#23: 11",
   "toan8-ck2-de2#9 → toan8-ck2-de2#5: 7",
   "toan8-ck2-de2#16 → toan8-ck2-de2#11: 4",
   "toan8-ck2-ngau-nhien#1 → toan8-ck2-ngau-nhien#7: 1",
@@ -1071,12 +1070,10 @@ const DA_XEM = [
   "toan8-ck2-ngau-nhien#24 → toan8-ck2-de1#9: 3",
   "toan8-ck2-de2#12 → toan8-ck2-de1#12: 3 10",
   "toan8-ck2-ngau-nhien#36 → toan8-ck2-de1#12: 3 10",
-  "toan8-gk2-de1#15 → toan8-ck2-de1#16: 6 cm",
   "toan8-gk2-de1#16 → toan8-ck2-de1#16: 6 cm",
   "toan8-gk2-de2#16 → toan8-ck2-de1#16: 6 cm",
   "toan8-ck2-de1#16 → toan8-gk2-ngau-nhien#38: 2",
   "toan8-ck2-de1#18 → toan8-gk2-de1#17: c c c",
-  "toan8-gk2-ngau-nhien#45 → toan8-ck2-de1#19: 20",
   "toan8-gk2-de2#23 → toan8-ck2-de1#20: 9",
   "toan8-gk2-de1#1 → toan8-ck2-de2#1: một phân thức",
   "toan8-gk2-ngau-nhien#5 → toan8-ck2-de2#1: thức 2x −",

@@ -189,7 +189,7 @@ const THE = { rượu: "lỏng", "thuỷ ngân": "lỏng" };
 // Bài 32: nhóm chất dinh dưỡng có nhiều trong từng món (carbohydrate, protein, chất béo, vitamin, chất khoáng)
 const NHOM_CHAT = { Cơm: ["carbohydrate"], "cá kho": ["protein", "chất béo"], "rau muống luộc": ["vitamin", "chất khoáng"], "một quả chuối": ["vitamin", "chất khoáng"],
   "bánh mì": ["carbohydrate"], "khoai tây chiên": ["carbohydrate", "chất béo"], "nước ngọt": ["carbohydrate"], "Thịt kho": ["protein", "chất béo"], "trứng rán": ["protein", "chất béo"],
-  "giò lụa": ["protein", "chất béo"], "nước lọc": [], "Rau luộc": ["vitamin", "chất khoáng"], "dưa hấu": ["vitamin"], "nước cam": ["vitamin"], "sữa chua": ["protein", "chất khoáng"] };
+  "giò lụa": ["protein", "chất béo"], "nước lọc": [], "Rau luộc": ["vitamin", "chất khoáng"], "dưa hấu": ["vitamin"], "nước cam": ["vitamin"], "quả ổi": ["vitamin", "chất khoáng"] };
 const DU_NHOM = ["carbohydrate", "protein", "chất béo", "vitamin", "chất khoáng"];
 // Bài 36: môi trường trong; ngưỡng glucose lúc đói của bệnh tiểu đường (trên 7 mmol/L); Bảng 36.1: uric acid bình thường ở nam 210 – 420 µmol/L
 const MOI_TRUONG_TRONG = ["máu", "nước mô", "bạch huyết"];
@@ -239,7 +239,7 @@ const CHECKS = [
   { id: "de1", has: "Mẹ chuẩn bị bữa trưa cho bạn Long", right: (q) => {
     assert.ok(q.q.includes("năm nhóm chất dinh dưỡng"), "đề hỏi đủ năm nhóm chất dinh dưỡng");
     return mot(q.o, (o) => { const mon = o.split(", "); mon.forEach((m) => assert.ok(m in NHOM_CHAT, "món chưa có trong bảng: " + m)); const c = new Set(mon.flatMap((m) => NHOM_CHAT[m])); return DU_NHOM.every((g) => c.has(g)); }, "đủ năm nhóm chất"); } },
-  { id: "de2", has: "trẻ sơ sinh bị vàng da có thể được chiếu ánh sáng", right: (q) => { q.o.forEach((o) => assert.ok(/^Tác dụng (nhiệt|phát sáng|hoá học|sinh lí)$/.test(o), "lựa chọn là một trong bốn tác dụng sách nêu: " + o));
+  { id: "de2", has: "Biển tên trường được gắn nhiều đèn LED nhỏ", right: (q) => { q.o.forEach((o) => assert.ok(/^Tác dụng (nhiệt|phát sáng|hoá học|sinh lí)$/.test(o), "lựa chọn là một trong bốn tác dụng sách nêu: " + o));
     return "Tác dụng " + TAC_DUNG_DEN["đèn LED"]; } },
   { id: "de2", has: "muốn đo hiệu điện thế của một acquy ghi 12 V", right: (q) => { const [U] = so(q, /acquy ghi (\d+) V/);
     const gh = q.o.map((o) => val(/giới hạn đo (\d+) V$/.exec(o)[1])), duoc = gh.filter((g) => g >= U); return "Vôn kế có giới hạn đo " + Math.min(...duoc) + " V"; } },
@@ -259,7 +259,7 @@ const CHECKS = [
   { id: "de1", has: "Ông của bạn An xét nghiệm lúc đói ba lần", right: (q) => {
     const [ng] = so(q, /cao hơn (\d+) mmol\/L trong thời gian dài/); assert.equal(ng, GLUCOSE_DOI, "ngưỡng glucose lúc đói như sách");
     const kq = [...q.q.matchAll(/(\d+,\d+) mmol\/L[;.]/g)].map((m) => val(m[1])); assert.equal(kq.length, 3, "ba lần xét nghiệm");
-    assert.ok(kq.every((x) => x > ng), "cả ba lần đều cao hơn ngưỡng"); return mot(q.o, (o) => /có biểu hiện của bệnh tiểu đường/.test(o), "nói có biểu hiện của bệnh tiểu đường"); } },
+    assert.ok(kq.every((x) => x > ng), "cả ba lần đều cao hơn ngưỡng"); return mot(q.o, (o) => /sớm đi khám/.test(o), "khuyên ông sớm đi khám"); } },
   { id: "de2", has: "Bộ phận ngoại biên của hệ thần kinh ở người gồm", right: () => THAN_KINH["ngoại biên"].join(" và ") },
   { id: "de2", has: "âm thanh đi từ ngoài vào tai rồi về não", right: (q) => {
     const c = docChuoi(q.svg); assert.equal(c.length, AM_THANH.length); c.forEach((t, i) => assert.ok(t === "X" || t === AM_THANH[i], "ô " + t + " đúng thứ tự"));
@@ -276,7 +276,7 @@ const CHECKS = [
     coX(q, "tuyến số " + k); return "Tuyến số " + k; } },
   { id: "de1", has: "cơ thể tăng toả nhiệt nhờ những thay đổi nào ở da", right: (q) =>
     mot(q.o, (o) => /mạch máu dưới da dãn ra/i.test(o) && /tuyến mồ hôi tiết nhiều hơn/.test(o), "dãn mạch, tăng tiết mồ hôi") },
-  { id: "de2", has: "da người lần lượt gồm những lớp nào", right: () => LOP_DA.join(", ") },
+  { id: "de2", has: "da người lần lượt gồm những lớp nào", right: () => { const s = LOP_DA.join(", "); return s[0].toUpperCase() + s.slice(1); } },
   { id: "de2", has: "cổ bà sưng to và bác sĩ cho biết bà bị bướu cổ", right: (q) => q.o.map((y) => {
     if (/^Bướu cổ là tình trạng tuyến giáp to ra bất thường\.$/.test(y)) return true;
     if (/^Thiếu iodine làm tuyến giáp không tạo đủ hormone thyroxine \(TH\)\.$/.test(y)) return TUYEN.giáp.includes("thyroxine");
@@ -579,6 +579,9 @@ const DA_XEM = [
   "khtn8-gk2-de2#4 → khtn8-ck2-de2#2: tác dụng phát",
   "khtn8-gk2-de2#4 → khtn8-ck2-de2#2: dụng phát sáng",
   "khtn8-ck2-de2#2 → khtn8-gk2-de2#4: tác dụng nhiệt",
+  // câu bữa ăn (Đề 1, Phiên RS8 viết lại lời giải bằng chữ “protein” như sách): lời giải nói cá kho cho protein, không nói enzyme nào biến
+  // đổi protein như câu pepsin của kho giữa kì II hỏi
+  "de1#5 lộ đáp án gk2-de1#17: Protein",
 ];
 // chuỗi 3 từ chung của bài (cho tests/soat-nhap.js: không tính khi dò lộ đáp án dài hơn 3 từ); không đáp án nào chỉ là một trong các chuỗi này
 const CUM_CHUNG = ["dây thần kinh", "sinh vật sản xuất", "sinh vật phân giải", "chuỗi thức ăn", "lưới thức ăn", "tuyến mồ hôi", "mạch máu dưới", "máu dưới da"];

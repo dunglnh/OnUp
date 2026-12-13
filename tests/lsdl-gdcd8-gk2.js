@@ -300,6 +300,7 @@ const CHECKS = [
     const LUAT_COT = [
       [/^Giảm đến năm (\d{4}), rồi tăng trở lại khi được bảo vệ tốt hơn$/, (m) => +m[1] === +mo && giam(v.slice(0, i + 1)) && tang(v.slice(i))],
       [/^Tăng đều đặn qua từng năm trong suốt giai đoạn (\d{4}) – (\d{4})$/, (m) => +m[1] === y[0] && +m[2] === y[y.length - 1] && tang(v)],
+      [/^Tăng đều đến năm (\d{4}), rồi giảm dần dù được bảo vệ tốt hơn$/, (m) => +m[1] === +mo && tang(v.slice(0, i + 1)) && giam(v.slice(i))],
       [/^Giảm dần qua từng năm trong suốt giai đoạn (\d{4}) – (\d{4})$/, (m) => +m[1] === y[0] && +m[2] === y[y.length - 1] && giam(v)],
       [/^Năm (\d{4}), số voọc vẫn còn ít hơn so với năm (\d{4})$/, (m) => c[m[1]] < c[m[2]]]
     ];
@@ -312,9 +313,9 @@ const CHECKS = [
     const [tien, a, b, c] = so(/cho ([\d ]+) đồng\. .*?thiết yếu (\d+)%, .*?linh hoạt (\d+)%, khoản phát sinh (\d+)%/, q.q), v = (tien * c) / 100;
     assert.ok(a + b + c === 100 && q.unit === "đồng" && q.x.includes(`${vn(tien)} × ${c} : 100 = ${vn(v)}`) && q.x.includes(`${a}% + ${b}% + ${c}% = 100%`), "lời giải ghi phép tính, ba tỉ lệ cộng lại 100%"); return v; } },
   { id: G.de1, has: "Kế hoạch tuần này của Minh Quân", right: (q) => {
-    const [truyen, sua] = so(/có ([\d ]+) đồng mua truyện\. .*?phải chi ([\d ]+) đồng sửa xe/, q.q);
-    assert.ok(sua < truyen && q.x.includes(`${vn(truyen)} − ${vn(sua)} = ${vn(truyen - sua)}`), "tiền truyện đủ bù tiền sửa xe; lời giải ghi phép trừ");
-    assert.ok(/^Giảm khoản truyện/.test(q.o[0]), "đáp án: giảm khoản không thiết yếu (truyện) để bù"); return q.o[0]; } },
+    const [truyen, sua] = so(/có ([\d ]+) đồng uống trà sữa với bạn\. .*?phải chi ([\d ]+) đồng sửa xe/, q.q);
+    assert.ok(sua < truyen && q.x.includes(`${vn(truyen)} − ${vn(sua)} = ${vn(truyen - sua)}`), "tiền trà sữa đủ bù tiền sửa xe; lời giải ghi phép trừ");
+    assert.ok(/^Giảm khoản trà sữa/.test(q.o[0]), "đáp án: giảm khoản không thiết yếu (trà sữa) để bù"); return q.o[0]; } },
   { id: G.de2, has: "Thiện có 300 000 đồng", right: (q) => {
     const [co, ty, lh, can] = so(/có ([\d ]+) đồng: chi thiết yếu ([\d ]+) đồng, chi có thể linh hoạt ([\d ]+) đồng, còn lại để dành\. Muốn có ít nhất ([\d ]+) đồng/, q.q);
     const thang = co - ty - lh, v = Math.ceil(can / thang);

@@ -124,7 +124,7 @@ const TRO = {
   "Cổng chính của trường mở ra một con đường lát gạch đỏ.": { khong: { chính: "tính từ" } },
   "Mẹ mua cho tôi một chiếc cặp màu xanh lá cây để vào năm học mới.": {},
   "Buổi sáng, sương mù phủ kín cánh đồng.": {},
-  "Nó ăn liền những ba bát cơm.": { tro: [["những", "D"]] },
+  "Bé Na uống liền những ba cốc nước cam.": { tro: [["những", "D"]] },
   "Những cánh diều bay cao trên bãi cỏ ven đê.": { khong: { những: "chỉ số nhiều" } },
   "Bà kể cho tôi nghe những truyện cổ tích.": { khong: { những: "chỉ số nhiều" } },
   "Trong vườn, những bông cúc đã nở vàng.": { khong: { những: "chỉ số nhiều" } },
@@ -180,6 +180,7 @@ const BPTT = {
   "Cây bàng già trầm ngâm nhìn lũ trẻ tan trường.": ["nhân hoá"],
   "Lúa chín vàng như tấm thảm, gió qua, bông lúa khẽ cúi đầu chào.": ["so sánh", "nhân hoá"],
   "Lúa chín vàng như tấm thảm trải dài tới chân đê.": ["so sánh"],
+  "lan can trắng như dải mây": ["so sánh"],
   "Lúa chín vàng, bông trĩu hạt, cánh đồng thơm mùi rơm mới.": [],
   "Gió qua, bông lúa khẽ cúi đầu chào người đi gặt.": ["nhân hoá"],
   "Mưa rơi, mưa rơi, mưa rơi mãi trên mái ngói rêu phong.": ["điệp ngữ"],
@@ -238,6 +239,8 @@ const CHECKS = [
     [/^Những cụm từ như «Cùng lúc ấy», «Ngoài đảo»/, (q2, i) => trichHet(q2.o[i]).every((c) => dv.some((d, k) => m[k] === "B" && d.startsWith(c)))],
     [/^Người kể chuyện là một bạn chài cùng tàu/, () => /(^|\s)tôi(\s|$)/i.test(chuThuong(PSG[q.p].text))],
     [/^Hai mạch sự việc gặp nhau khi tàu của bố/, () => /cập bến/.test(dv[m.indexOf("C")])],
+    // RS8: ý c cũ (“hai mạch sự việc”) cho biết đáp án câu kiểu cốt truyện cùng đoạn; ý mới: chi tiết trích có ở đoạn cuối của truyện
+    [/^Truyện kết thúc bằng một chi tiết gợi cảm giác \(«[^»]+»\)/, (q2, i) => dv[dv.length - 1].includes(/«([^»]+)»/.exec(q2.o[i])[1])],
     [/^Lời của bác lạ mặt/, noiDung]]); } },
   { id: S.de2, has: "Vì sao có thể nói truyện «Người đưa thư lên bản» có cốt truyện đa tuyến", right: (q) => {
     assert.ok(daTuyen(q.p)); const dv = doanVan(q.p), m = MACH[q.p];
@@ -261,7 +264,9 @@ const CHECKS = [
     q.o.forEach((o) => trichHet(o).forEach((c) => assert.ok(dong.includes(c) || dong.includes(c + ".") || dong.includes(c + ","), "lựa chọn trích đúng dòng thơ: " + c)));
     return motCai(q.o.filter((o) => { const [a, b] = trichHet(o); return van(cuoi(a)) === van(cuoi(b)); }), "cặp dòng hiệp vần"); } },
   { id: S.de2, has: "Đọc lại bài thơ «Cây cầu mới»", right: (q) => yTf(q, [
-    [/^Mạch cảm xúc đi từ niềm vui hôm nay/, noiDung], [/^Các dòng thơ dài ngắn khác nhau/, () => new Set(soTiengDong(q.p)).size >= 3],
+    [/^Mạch cảm xúc đi từ niềm vui hôm nay/, noiDung],
+    // RS8: ý a cũ (mạch cảm xúc) bị đáp án, lời giải câu trước cùng đoạn trả lời sẵn; ý mới hỏi biện pháp tu từ của một hình ảnh trích từ bài
+    [/^Hình ảnh «[^»]+» dùng phép (so sánh|nhân hoá)\.$/, (q2, i) => { const m = /^Hình ảnh «([^»]+)» dùng phép (so sánh|nhân hoá)\.$/.exec(q2.o[i]); assert.ok(PSG[q2.p].text.includes(m[1]), "hình ảnh trích từ bài thơ"); return bpCua(m[1]).includes(m[2]); }], [/^Các dòng thơ dài ngắn khác nhau/, () => new Set(soTiengDong(q.p)).size >= 3],
     [/^Hình ảnh «nhịp cầu»/, noiDung], [/^Dòng «mà lòng vẫn nghe/, noiDung]]) },
   { id: S.de2, has: "Xét bài thơ «Tấm ảnh ố vàng»", right: (q) => yTf(q, [
     [/^Cụm từ «đây là» được lặp lại ba lần/, () => dongTho(PSG[q.p].text).filter((l) => /^đây là /i.test(l)).length === 3],

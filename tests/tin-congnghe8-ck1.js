@@ -658,7 +658,7 @@ const CHECKS = [
   { id: C.de2, has: "Ba hình chiếu vuông góc ở hình là của một khối đa diện đều", right: (q) => { const v = docBaHinh(q.svg);
     assert.ok(v.canh && v.canh.bao === "tam giác" && close(v.canh.w, v.bang.h) && Object.keys(v.nhan).length === 0, "hình chiếu cạnh là tam giác; hình không có nhãn tên hình chiếu");
     return KHOI(v); } },
-  { id: C.de2, has: "dài 60 mm, rộng 40 mm, cao 30 mm nằm trên mặt bàn", right: (q) => { const [L, W, H] = soCua(/dài (\d+) mm, rộng (\d+) mm, cao (\d+) mm/, q.q);
+  { id: C.de2, has: "dài 60 mm, rộng 40 mm, cao 30 mm đặt nằm trên mặt bàn", right: (q) => { const [L, W, H] = soCua(/dài (\d+) mm, rộng (\d+) mm, cao (\d+) mm/, q.q);
     const kt = { "đứng": [L, H], "bằng": [L, W], "cạnh": [W, H] };
     return q.o.map((s) => { let m;
       if ((m = s.match(/^Hình chiếu (đứng|bằng|cạnh) là hình chữ nhật (\d+) mm × (\d+) mm$/))) return kt[m[1]][0] === +m[2] && kt[m[1]][1] === +m[3];

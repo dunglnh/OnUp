@@ -3291,7 +3291,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Đơn thức", 4, "ck1"], ["Đa thức", 4, "ck1"], ["Phép cộng và phép trừ đa thức", 4, "ck1"], ["Phép nhân đa thức", 8, "ck1"],
     ["Phép chia đa thức cho đơn thức", 4, "ck1"], ["Hiệu hai bình phương. Bình phương của một tổng hay một hiệu", 8, "ck1"],
     ["Lập phương của một tổng. Lập phương của một hiệu", 4, "ck1"], ["Tổng và hiệu hai lập phương", 4, "ck1"],
-    ["Phân tích đa thức thành nhân tử", 5, "ck1"], ["Tứ giác", 4, "ck1"], ["Hình thang cân", 4, "ck1"], ["Hình bình hành", 5, "ck1"],
+    ["Phân tích đa thức thành nhân tử", 11, "ck1"], ["Tứ giác", 4, "ck1"], ["Hình thang cân", 4, "ck1"], ["Hình bình hành", 5, "ck1"],
     ["Hình chữ nhật", 4, "ck1"], ["Hình thoi và hình vuông", 4, "ck1"], ["Định lí Thalès trong tam giác", 8, "ck1"],
     ["Đường trung bình của tam giác", 4, "ck1"], ["Tính chất đường phân giác của tam giác", 4, "ck1"],
     ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu diễn dữ liệu bằng bảng, biểu đồ", 4, "ck1"],

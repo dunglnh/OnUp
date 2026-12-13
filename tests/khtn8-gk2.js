@@ -352,7 +352,7 @@ const CHECKS = [
   { id: "own", has: "Một gói bánh quy ghi", right: (q) => {
     const [e, n, m] = so(q, /cứ 100 g bánh cung cấp (\d+) Kcal\. Bạn Tuấn ăn (\d+) chiếc bánh, mỗi chiếc nặng (\d+) g/); coX(q, `${n} · ${m} = ${n * m}`); return tron((n * m * e) / 100, 9); } },
   /* ----- Bài 33: máu và hệ tuần hoàn ----- */
-  { id: "de1", has: "Bạn Hùng có nhóm máu A", right: (q) => {
+  { id: "de1", has: "Bạn Hùng có nhóm máu B", right: (q) => {
     const [, nm] = /có nhóm máu (AB|A|B|O)\./.exec(q.q);
     return q.o.map((y) => { let m;
       if ((m = /^Trên hồng cầu của Hùng có kháng nguyên (A|B)\.$/.exec(y))) return NHOM_MAU[nm].kn.includes(m[1]);
