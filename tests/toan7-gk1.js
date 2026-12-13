@@ -393,8 +393,242 @@ const chieu = (P, A, B) => { const ab = subv(B, A), t = dot(subv(P, A), ab) / do
 const donVi = (v) => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l]; };
 const theoTia = (A, C, d) => { const u = donVi(subv(C, A)); return [A[0] + d * u[0], A[1] + d * u[1]]; };
 const phanGiacCat = (A, B, C) => { const u = donVi(subv(B, A)), v = donVi(subv(C, A)); return catDuong(A, [u[0] + v[0], u[1] + v[1]], B, subv(C, B)); };
-/* ---------- kiểm tra từng câu ---------- */
+/* ---------- hàm phụ riêng của kho giữa kì I ---------- */
+// cách viết “X ∈ ℕ”, “X ∉ ℚ”… (ℕ, ℤ, ℚ, ℝ, I là tập hợp các số vô tỉ như sách): đúng hay sai
+const TAP = { "ℕ": (v) => isInt(v) && v.n >= 0, "ℤ": (v) => isInt(v), "ℚ": (v) => isR(v), "ℝ": () => true, "I": (v) => !isR(v) };
+const thuoc = (s_) => { const m = /^(.+) (∈|∉) (ℕ|ℤ|ℚ|ℝ|I)$/.exec(s_); assert.ok(m, "cách viết lạ: " + s_); return TAP[m[3]](ev(m[1])) === (m[2] === "∈"); };
+// tên góc đánh số “góc A₁”, “Góc B₃” → "A1"
+const tenSo = (s_) => { const m = /^[Gg]óc ([A-Z])([₁₂₃₄])$/.exec(String(s_).trim()); assert.ok(m, "góc lạ: " + s_); return m[1] + SUB[m[2]]; };
+// đọc hình hai đường thẳng nằm ngang bị cát tuyến cắt, góc đánh số như Hình 3.18
+const docSo = (q, ten_) => { const svg = doc(q), H = docHinh(svg, ten_), S = gocSo(svg, H, ten_); soThuTu(H, S, ten_); return { svg, H, S }; };
+// số đo bốn góc ở giao điểm P khi biết góc P_k = v: góc đối đỉnh bằng v, góc kề bù bằng 180° − v; hình vẽ phải đúng các số đo đó
+const giaTri = (S, P, k, v) => { const r = {}; [1, 2, 3, 4].forEach((i) => { r[P + i] = i === k || quanHeGoc(S[P + k], S[P + i]) === "đối đỉnh" ? v : 180 - v; }); return r; };
+const kiemHinh = (S, val, ten_) => Object.keys(val).forEach((k) => assert.ok(Math.abs(S[k].h - val[k]) < 0.5, ten_ + ": góc " + k + " vẽ " + S[k].h.toFixed(1) + "°, số đo " + val[k] + "°"));
+// a // b theo dấu hiệu nhận biết: có một cặp góc đồng vị hoặc so le trong bằng nhau
+const coSS = (H, S, val) => ["A1", "A2", "A3", "A4"].some((a) => ["B1", "B2", "B3", "B4"].some((b) => ["đồng vị", "so le trong"].includes(viTriCap(H, S[a], S[b])) && val[a] === val[b]));
+// ý của câu đúng/sai 4 ý về góc đánh số
+function yGoc(s_, val, H, S, ss) {
+  let m;
+  if (s_ === "a // b") return ss;
+  if ((m = /^(\S+ \S+) và (\S+ \S+) là hai góc (so le trong|đồng vị|đối đỉnh|kề bù)$/.exec(s_))) { const g1 = S[tenSo(m[1])], g2 = S[tenSo(m[2])]; return g1.O === g2.O ? quanHeGoc(g1, g2) === m[3] : viTriCap(H, g1, g2) === m[3]; }
+  if ((m = /^(\S+ \S+) \+ (\S+ \S+) = (\d+)°$/.exec(s_))) return val[tenSo(m[1])] + val[tenSo(m[2])] === +m[3];
+  if ((m = /^(\S+ \S+) = (\d+)°$/.exec(s_))) return val[tenSo(m[1])] === +m[2];
+  if ((m = /^(\S+ \S+) = ([Gg]óc \S+)$/.exec(s_))) return val[tenSo(m[1])] === val[tenSo(m[2])];
+  throw new Error("ý lạ: " + s_);
+}
+// câu đúng/sai 4 ý có hình góc đánh số: các góc cho trong đề (“góc A₄ = 58°”), a // b cho trong đề hay suy ra
+function tf4So(q, ten_) {
+  const { svg, H, S } = docSo(q, ten_), cho = [...q.q.matchAll(/góc ([AB])([₁₂₃₄]) = (\d+)°/g)].map((m) => [m[1], SUB[m[2]], +m[3]]);
+  const val = {}, choSS = /a \/\/ b/.test(q.q);
+  cho.forEach(([P, k, v]) => Object.assign(val, giaTri(S, P, k, v)));
+  if (choSS) { assert.equal(cho.length, 1, ten_ + ": a // b và một góc"); const P = cho[0][0], Q = P === "A" ? "B" : "A"; [1, 2, 3, 4].forEach((i) => { val[Q + i] = val[P + i]; }); coSongSong(svg, H, ten_); }
+  assert.equal(Object.keys(val).length, 8, ten_ + ": biết đủ tám góc");
+  kiemHinh(S, val, ten_);
+  const ss = coSS(H, S, val);
+  assert.equal(songSong(svg, H, "a", "b", ten_).ss, ss, ten_ + ": hình vẽ a, b song song khớp số đo");
+  return q.o.map((s_) => yGoc(s_, val, H, S, ss));
+}
+// điều kiện về góc đánh số đủ để kết luận a // b (dấu hiệu nhận biết): cặp đồng vị, so le trong bằng nhau; đẳng thức giữa hai góc cùng
+// một giao điểm (đối đỉnh, kề bù) luôn đúng nên không đủ; cặp góc ở vị trí khác không đủ
+const duSongSong = (H, S, s_) => {
+  let m = /^(góc \S+) = (góc \S+)$/.exec(s_);
+  if (m) { const g1 = S[tenSo(m[1])], g2 = S[tenSo(m[2])]; return g1.O !== g2.O && ["đồng vị", "so le trong"].includes(viTriCap(H, g1, g2)); }
+  m = /^(góc \S+) \+ (góc \S+) = 180°$/.exec(s_); assert.ok(m, "điều kiện lạ: " + s_);
+  const g1 = S[tenSo(m[1])], g2 = S[tenSo(m[2])];
+  assert.equal(g1.O, g2.O, "kho không dùng tính chất hai góc trong cùng phía (sách không dạy)");
+  return false;
+};
+// ý về hai đường thẳng cắt nhau và tia phân giác, đọc trên hình
+const yTia = (H, s_) => {
+  let m;
+  if ((m = /^Góc (\S+) và góc (\S+) là hai góc (đối đỉnh|kề bù)$/.exec(s_))) return quanHeGoc(gocH(H, m[1]), gocH(H, m[2])) === m[3];
+  if ((m = /^Góc (\S+) và góc (\S+) có số đo bằng nhau$/.exec(s_))) return Math.abs(H.gocTen(m[1]) - H.gocTen(m[2])) < 0.5;
+  if ((m = /^Tia O(\S+) là tia phân giác của góc (\S+)$/.exec(s_))) { const [X, O, Y] = H.tachTen(m[2]), t = m[1], a = H.gocTen(X + O + t), b = H.gocTen(t + O + Y); return Math.abs(a - b) < 0.5 && Math.abs(a + b - H.gocTen(m[2])) < 0.5; }
+  throw new Error("ý lạ: " + s_);
+};
+// các bước sắp xếp: mỗi bước bắt đầu bằng một cụm cho trước, theo đúng thứ tự
+const theoBuoc = (q, dau) => dau.map((t) => { const c = q.o.filter((s_) => s_.startsWith(t)); assert.equal(c.length, 1, "bước bắt đầu bằng “" + t + "”"); return c[0]; });
+
+/* ---------- kiểm tra từng câu: has (chữ có trong đề bài hoặc một lựa chọn), right(q) (đáp án tính bằng code), essay(q) (câu tự luận) ---------- */
 const CHECKS = [
+  /* Tập hợp các số hữu tỉ */
+  { has: "Trong bốn cách viết sau, cách viết nào đúng?", right: (q) => motLuaChon(q, thuoc) },
+  { has: "Điểm nào trên hình biểu diễn số −5/4?", right: (q) => { const t = trucSo(doc(q), "trục số"); assert.equal(t.k, +xs(q, /chia thành (\d+) phần/)[0], "mỗi đơn vị chia số phần như đề"); const v = fr(xs(q, /biểu diễn số (\S+)\?$/)[0]); return motLuaChon(q, (o) => eq(t.o[o.slice(-1)], v)); } },
+  { has: "Phân số nào dưới đây biểu diễn số hữu tỉ −0,4?", right: (q) => bang(q, fr("−0,4")) },
+  { has: "nằm bên trái điểm 0 trên trục số?", right: (q) => motLuaChon(q, (o) => toNum(ev(o)) < 0) },
+  { has: "Xét bốn khẳng định so sánh dưới đây", right: (q) => q.o.map((s_) => stmt(s_)) },
+  { has: "gần điểm 0 hơn điểm −1", right: (q) => motLuaChon(q, (o) => { const v = ev(o); return cmp(v, F(-1)) > 0 && cmp(v, F(0)) < 0 && cmp(neg(v), add(v, F(1))) < 0; }) },
+  { has: "Số nguyên lớn nhất nhỏ hơn −13/4 là số nào?", right: () => { let x = 0; while (cmp(F(x), fr("−13/4")) >= 0) x--; return F(x); } },
+  { has: "Cho a = −7/9 và b = −0,7. So sánh a và b ta được", right: (q) => motLuaChon(q, (o) => stmt(o, { a: fr("−7/9"), b: fr("−0,7") })) },
+  /* Cộng, trừ, nhân, chia số hữu tỉ */
+  { has: "Tính 5/6 − 1,5.", right: () => ev("5/6 − 1,5") },
+  { has: "Thương (−0,9) : 1/3 bằng", right: (q) => bang(q, ev("(−0,9) : 1/3")) },
+  { has: "Tổng −0,25 + 3/8 bằng", right: (q) => bang(q, ev("−0,25 + 3/8")) },
+  { has: "Tích (−3/4) · (−8/9) nhỏ hơn 0.", right: () => cmp(ev("(−3/4) · (−8/9)"), F(0)) < 0 },
+  { has: "Giá niêm yết của một chiếc áo là 250 000 đồng", right: (q) => { const [g, p1, p2] = xs(q, /là ([\d ]+) đồng\. Cửa hàng giảm (\d+)% giá niêm yết, rồi giảm thêm (\d+)%/); return mul(mul(fr(g.trim()), sub(F(1), F(+p1, 100))), sub(F(1), F(+p2, 100))); } },
+  { has: "Một cửa hàng ghi lợi nhuận mỗi tháng", right: (q) => { const [a, b, c] = xs(q, /tháng Một (−?[\d,]+); tháng Hai (−?[\d,]+); tháng Ba (−?[\d,]+)\./); return add(add(fr(a), fr(b)), fr(c)); } },
+  { has: "Một kho có 240 bao gạo.", right: (q) => { const [n_, k1, k2] = xs(q, /có (\d+) bao gạo\. Ngày đầu kho xuất (\d+\/\d+) số bao gạo, ngày thứ hai xuất (\d+\/\d+) số bao gạo còn lại/); const con = sub(fr(n_), mul(fr(n_), fr(k1))); return sub(con, mul(con, fr(k2))); } },
+  { has: "Mẹ mua 2,5 kg táo giá 64 000 đồng/kg", right: (q) => {
+    const [kt, gt, kn, gn] = xs(q, /mua ([\d,]+) kg táo giá ([\d ]+) đồng\/kg và ([\d,]+) kg nho giá ([\d ]+) đồng\/kg/).map((s_) => fr(s_.trim())), tao = mul(kt, gt), nho = mul(kn, gn), tong = add(tao, nho);
+    const so = (s_, i) => fr(s_.match(/\d{1,3}(?: \d{3})+/g)[i]);
+    return [eq(tao, so(q.o[0], 0)), cmp(nho, tao) < 0, eq(tong, so(q.o[2], 0)), eq(sub(so(q.o[3], 0), tong), so(q.o[3], 1))]; } },
+  /* Luỹ thừa với số mũ tự nhiên của một số hữu tỉ */
+  { has: "Giá trị của (−2/3)³ là", right: (q) => bang(q, ev("(−2/3)³")) },
+  { has: "Tích (0,5)⁴ · (0,5)³ bằng luỹ thừa nào dưới đây?", right: (q) => { q.o.forEach((o) => assert.ok(/^\(0,(?:5|25)\)[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(o), "lựa chọn là một luỹ thừa")); return bang(q, ev("(0,5)⁴ · (0,5)³")); } },
+  { has: "Tính (−1,2)².", right: () => ev("(−1,2)²") },
+  { has: "biểu thức (x³)⁴ bằng", right: (q) => motLuaChon(q, (o) => [F(-1), F(2)].every((x) => eq(ev(o, { x }), ev("(x³)⁴", { x })))) },
+  { has: "Tính (2/5)⁷ : (2/5)⁵ + (−0,1)².", right: () => ev("(2/5)⁷ : (2/5)⁵ + (−0,1)²") },
+  { has: "Xét tính đúng, sai của từng đẳng thức về luỹ thừa sau.", right: (q) => q.o.map((s_) => stmt(s_)) },
+  { has: "Số nào dưới đây bằng 7¹⁰ : 49³?", right: (q) => bang(q, ev("7¹⁰ : 49³")) },
+  { has: "Tìm x, biết (2/3)³ · x = (2/3)⁵.", right: (q) => nghiemX(xs(q, /biết (.+ = .+?)\. Viết/)[0]) },
+  /* Thứ tự thực hiện các phép tính. Quy tắc chuyển vế */
+  { has: "Khi bỏ ngoặc, biểu thức 4,5 − (3/7 − x + 2,6) trở thành", right: (q) => motLuaChon(q, (o) => [F(0), F(1), F(-2), F(7, 3)].every((x) => eq(ev(o, { x }), ev("4,5 − (3/7 − x + 2,6)", { x })))) },
+  { has: "Từ đẳng thức x + 5/8 = −1/6, chuyển số hạng 5/8 sang vế phải ta được", right: (q) => {
+    const x0 = nghiemX("x + 5/8 = −1/6"), c = motLuaChon(q, (o) => eq(ev(o.replace(/^x = /, "")), x0));
+    assert.equal(c, "x = −1/6 − 5/8", "chuyển vế: số hạng đổi dấu, vế phải giữ nguyên"); return c; } },
+  { has: "Tính 6 − 2,5 · (1/2 + 0,3)².", right: () => ev("6 − 2,5 · (1/2 + 0,3)²") },
+  { has: "Bạn Nam tính 12 : 4 · 3 = 1, bạn Hà tính 12 : 4 · 3 = 9.", right: (q) => { assert.ok(eq(ev("12 : 4 · 3"), F(9)), "làm từ trái sang phải được 9"); return motLuaChon(q, (o) => o.startsWith("Hà,")); } },
+  { has: "Tìm x, biết (x + 1/3) : 2 − 3/4 = −1/6.", right: (q) => nghiemX(xs(q, /biết (.+ = .+?)\. Viết/)[0]) },
+  { has: "Chu vi một sân chơi hình chữ nhật là 21 m", right: (q) => { const [c, h] = xs(q, /là ([\d,]+) m, chiều dài sân hơn chiều rộng ([\d,]+) m/); return nghiemX("2 · (x + x + " + h + ") = " + c); } },
+  { has: "Tìm x, biết 1,2 − 3 · (x − 0,5) = −1,5.", right: (q) => nghiemX(xs(q, /biết (.+ = .+?)\.$/)[0]) },
+  { has: "Giá trị của biểu thức (−0,75 + 5/4) : (1/2)² − 3 là", right: (q) => bang(q, ev("(−0,75 + 5/4) : (1/2)² − 3")) },
+  /* Số thập phân vô hạn tuần hoàn */
+  { has: "Phân số nào dưới đây bằng một số thập phân vô hạn tuần hoàn?", right: (q) => motLuaChon(q, (o) => thapPhan(fr(o)).includes("(")) },
+  { has: "có thương là số thập phân vô hạn tuần hoàn 1,3(6)?", right: (q) => motLuaChon(q, (o) => { const [a, b] = o.split(" : ").map(Number); return thapPhan(F(a, b)) === "1,3(6)"; }) },
+  { has: "Nếu làm tròn 38,(57) theo độ chính xác 0,5 thì được số nào?", right: (q) => { const [s_, d] = xs(q, /làm tròn (\S+) theo độ chính xác ([\d,]+)/), k = DO_CHINH_XAC[d]; return fmtDec(lamTron(fr(s_), k), Math.max(k, 0)); } },
+  { has: "Viết phân số 4/11 dưới dạng số thập phân vô hạn tuần hoàn", right: () => { const s_ = thapPhan(F(4, 11)); assert.equal(s_, "0,(36)"); return chuKi(s_); } },
+  { has: "Trong bốn số dưới đây, số nào lớn nhất?", right: (q) => motLuaChon(q, (o) => q.o.every((p) => cmp(fr(o), fr(p)) >= 0)) },
+  { has: "Số −2,(36) sau khi được làm tròn tới hàng phần trăm là", right: () => fmtDec(lamTron(fr("−2,(36)"), 2), 2) },
+  { has: "Bạn Lan đổi bốn phân số ra số thập phân.", right: (q) => q.o.map((s_) => { const [a, b] = s_.split(" = "); return eq(fr(a), fr(b)); }) },
+  { has: "Phân số nào cho chu kì gồm đúng hai chữ số?", right: (q) => motLuaChon(q, (o) => { const s_ = thapPhan(fr(o)); return s_.includes("(") && chuKi(s_).length === 2; }) },
+  /* Số vô tỉ. Căn bậc hai số học */
+  { has: "Giá trị của √(36/121) là", right: (q) => bang(q, ev("√(36/121)")) },
+  { has: "Số π là một số hữu tỉ vì π ≈ 3,14.", right: () => isR(ev("π")) },
+  { has: "Tính √0,0144.", right: () => ev("√0,0144") },
+  { has: "Số nào dưới đây không có căn bậc hai số học?", right: (q) => motLuaChon(q, (o) => toNum(ev(o)) < 0) },
+  { has: "Số nào dưới đây lớn hơn 5 nhưng nhỏ hơn 6?", right: (q) => motLuaChon(q, (o) => { const v = toNum(ev(o)); return v > 5 && v < 6; }) },
+  { has: "Tính √144 : √9 − √0,64.", right: () => ev("√144 : √9 − √0,64") },
+  { has: "tính √12 và làm tròn đến hàng phần trăm", right: () => fmtDec(lamTron(Math.sqrt(12), 2), 2) },
+  { has: "Một chiếc khăn tay hình vuông có diện tích 961 cm²", right: (q) => { const v = ev("√" + xs(q, /diện tích ([\d ]+) cm²/)[0]); assert.ok(isInt(v), "cạnh là số nguyên"); return v; } },
+  /* Tập hợp các số thực */
+  { has: "Số đối của −√11 là", right: (q) => bang(q, neg(ev("−√11"))) },
+  { has: "Giá trị tuyệt đối của số thực −4,7 là", right: (q) => bang(q, ev("|−4,7|")) },
+  { has: "Cách viết nào dưới đây sai?", right: (q) => motLuaChon(q, (o) => !thuoc(o)) },
+  { has: "Số thực nào dưới đây có giá trị tuyệt đối bằng 3,8?", right: (q) => motLuaChon(q, (o) => eq(ev("|" + o + "|"), fr("3,8"))) },
+  { has: "Tính |−4,25| · √0,16 + |√3 − 2| + √3.", right: () => { const v = toNum(ev("|−4,25| · √0,16 + |√3 − 2| + √3")); assert.ok(Math.abs(v - 3.7) < 1e-9, "giá trị " + v); return F(37, 10); } },
+  { has: "Xếp bốn số đó từ số lớn nhất đến số nhỏ nhất.", right: (q) => { const s_ = xs(q, /viết một số: (.+)\. Xếp/)[0].split("; "), v = s_.map((x) => toNum(ev(x))); assert.equal(new Set(v.map((x) => x.toFixed(9))).size, 4, "bốn số khác nhau"); return s_.slice().sort((a, b) => toNum(ev(b)) - toNum(ev(a))); } },
+  { has: "Giữa hai số −√7 và √13 có tất cả mấy số nguyên?", right: () => { let k = 0; for (let x = -10; x <= 10; x++) if (x > -Math.sqrt(7) && x < Math.sqrt(13)) k++; return F(k); } },
+  { has: "Cho m = √2 + 1 và n = 3 − √2.", right: (q) => { const m = ev("√2 + 1"), n_ = ev("3 − √2"); return q.o.map((s_) => (s_ === "m − n là một số hữu tỉ" ? isR(sub(m, n_)) : stmt(s_, { m, n: n_ }))); } },
+  /* Góc ở vị trí đặc biệt. Tia phân giác của một góc */
+  { has: "Góc nào dưới đây đối đỉnh với góc AOC?", right: (q) => {
+    const H = docHinh(doc(q), "AB, CD"); assert.ok(Math.abs(H.gocTen("AOt") + H.gocTen("tOC") - H.gocTen("AOC")) < 0.5, "tia Ot nằm trong góc AOC");
+    return motLuaChon(q, (o) => quanHeGoc(gocH(H, "AOC"), gocH(H, o.replace("góc ", ""))) === "đối đỉnh"); } },
+  { has: "Cho góc mAn = 64° và tia Ak là tia phân giác của góc đó.", right: (q) => doLC(q, +xs(q, /góc mAn = (\d+)°/)[0] / 2) },
+  { has: "tia Om là tia phân giác của góc xOy. Mỗi ý sau đúng hay sai?", right: (q) => { const H = docHinh(doc(q), "xx′, yy′, Om"); assert.ok(Math.abs(H.gocTen("xOm") - H.gocTen("mOy")) < 0.5, "Om là tia phân giác của góc xOy"); return q.o.map((s_) => yTia(H, s_)); } },
+  { has: "một trong bốn góc tạo thành là góc vuông. Ba góc còn lại", right: (q) => { const v = 90, con = [180 - v, v, 180 - v], loai = (d) => (d === 90 ? "vuông" : d < 90 ? "nhọn" : "tù"); assert.ok(con.every((d) => loai(d) === "vuông")); return motLuaChon(q, (o) => o === "đều là góc vuông"); } },
+  { has: "góc MIP = 3 · góc PIN. Số đo góc MIQ là", right: (q) => doLC(q, 180 / (3 + 1)) },
+  { has: "Cho góc xOy = 122°. Vẽ tia Oz là tia đối của tia Ox và tia Ov là tia phân giác của góc yOz. Tính số đo góc vOz.", right: (q) => F((180 - +xs(q, /xOy = (\d+)°/)[0]) / 2) },
+  { has: "Hai đường thẳng aa′ và bb′ cắt nhau tại O, góc aOb = 115°.", right: (q) => {
+    const v = +xs(q, /aOb = (\d+)°/)[0], G = { "aOb": v, "a′Ob′": v, "aOb′": 180 - v, "a′Ob": 180 - v }, g = (s_) => { assert.ok(s_ in G, "góc lạ " + s_); return G[s_]; };
+    return q.o.map((s_) => { let m = /^góc (\S+) = (\d+)°$/.exec(s_); if (m) return g(m[1]) === +m[2]; m = /^góc (\S+) \+ góc (\S+) = (\d+)°$/.exec(s_); assert.ok(m, "ý lạ: " + s_); return g(m[1]) + g(m[2]) === +m[3]; }); } },
+  { has: "tia On là tia phân giác của góc x′Oy. Tính số đo góc nOy′.", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "On, x′Oy"), G = gocGhi(svg, H, "On, x′Oy"); assert.equal(G.length, 1); assert.deepEqual([G[0].A, G[0].B].sort(), ["x", "y"], "số đo ghi ở góc xOy");
+    assert.ok(Math.abs(H.gocTen("x′On") - H.gocTen("nOy")) < 0.5, "On là tia phân giác của góc x′Oy");
+    const v = (180 - G[0].v) / 2 + G[0].v; assert.ok(Math.abs(H.gocTen("nOy′") - v) < 0.5, "góc nOy′ vẽ bằng góc tính được"); return F(v); } },
+  { has: "góc EOG = 4/5 · góc FOG. Tính số đo góc EOH.", right: () => div(F(180), add(F(1), F(4, 5))) },
+  { has: "ba đường thẳng xx′, yy′, zz′ cùng đi qua điểm O. Số đo góc x′Oz là", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "xx′, yy′, zz′"), G = gocGhi(svg, H, "xx′, yy′, zz′"); assert.equal(G.length, 2);
+    assert.deepEqual(G.map((g) => [g.A, g.B].sort().join("")).sort(), ["xy", "yz"], "số đo ghi ở góc xOy và góc yOz");
+    const v = 180 - G.reduce((s_, g) => s_ + g.v, 0); assert.ok(Math.abs(H.gocTen("x′Oz") - v) < 0.5, "góc x′Oz vẽ bằng góc tính được"); return doLC(q, v); } },
+  { has: "Vẽ góc xOy = 38°, rồi vẽ tia Oz sao cho tia Ox là tia phân giác của góc yOz.", right: (q) => F(180 - 2 * +xs(q, /xOy = (\d+)°/)[0]) },
+  { has: "Hai góc mOn và nOp kề bù; tia Ok là tia phân giác của góc mOn", right: (q) => F(2 * (180 - +xs(q, /kOp = (\d+)°/)[0])) },
+  /* Hai đường thẳng song song và dấu hiệu nhận biết */
+  { has: "Góc nào ở U đồng vị với góc V₁?", right: (q) => { const { H, S } = docSo(q, "u, v, w"); return motLuaChon(q, (o) => viTriCap(H, S.V1, S[tenSo(o)]) === "đồng vị"); } },
+  { has: "Góc nào ở F so le trong với góc E₁?", right: (q) => { const { H, S } = docSo(q, "e, f, k"); return motLuaChon(q, (o) => viTriCap(H, S.E1, S[tenSo(o)]) === "so le trong"); } },
+  { has: "Góc R₃ và góc S₁ là hai góc so le trong.", right: (q) => { const { H, S } = docSo(q, "r, s, t"); return viTriCap(H, S.R3, S.S1) === "so le trong"; } },
+  { has: "Cặp góc nào dưới đây ở vị trí đồng vị?", right: (q) => { const { H, S } = docSo(q, "g, h, t"); return motLuaChon(q, (o) => { const m = /^(góc \S+) và (góc \S+)$/.exec(o), g1 = S[tenSo(m[1])], g2 = S[tenSo(m[2])]; return g1.O !== g2.O && viTriCap(H, g1, g2) === "đồng vị"; }); } },
+  { has: "Điều kiện nào dưới đây đủ để kết luận a // b?", right: (q) => { const { H, S } = docSo(q, "điều kiện"); return motLuaChon(q, (o) => duSongSong(H, S, o)); } },
+  { has: "góc A₄ = 58° và góc B₂ = 58°. Mỗi ý sau đúng hay sai?", right: (q) => tf4So(q, "58°") },
+  { has: "Có thể kết luận a // b hay không?", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "63°, 117°"), G = gocGhi(svg, H, "63°, 117°"); assert.equal(G.length, 2);
+    const gA = G.find((g) => g.O === "A"), gB = G.find((g) => g.O === "B");
+    const keBu = [{ O: "B", h1: gB.h2, h2: (gB.h1 + 180) % 360 }, { O: "B", h1: (gB.h2 + 180) % 360, h2: gB.h1 }];
+    keBu.forEach((k) => assert.equal(quanHeGoc(gB, k), "kề bù"));
+    const cap = keBu.filter((k) => viTriCap(H, gA, k) === "đồng vị" && 180 - gB.v === gA.v); assert.equal(cap.length, 1, "đúng một góc kề bù với góc ở B đồng vị và bằng góc ở A");
+    assert.ok(songSong(svg, H, "a", "b", "63°, 117°").ss, "hình vẽ a // b"); return motLuaChon(q, (o) => o === "Có, do hai góc đồng vị đều bằng " + gA.v + "°"); } },
+  { has: "góc A₃ = 67°, góc B₄ = 113°. Mỗi ý sau đúng hay sai?", right: (q) => tf4So(q, "67°, 113°") },
+  { has: "góc A₁ − góc A₂ = 30°. Góc B₂ phải có số đo bằng bao nhiêu độ thì a // b?", right: (q) => {
+    const { H, S } = docSo(q, "A₁ − A₂"), d = +xs(q, /góc A₁ − góc A₂ = (\d+)°/)[0], A2 = (180 - d) / 2;
+    assert.equal(quanHeGoc(S.A1, S.A2), "kề bù"); assert.equal(viTriCap(H, S.A2, S.B2), "đồng vị"); kiemHinh(S, { A2, A1: 180 - A2 }, "A₁ − A₂"); return F(A2); } },
+  { has: "Sắp xếp các bước sau để giải thích vì sao a // b.", right: (q) => {
+    const { H, S } = docSo(q, "các bước"), [B4, A1] = xs(q, /góc B₄ = (\d+)°, góc A₁ = (\d+)°/).map(Number);
+    assert.equal(quanHeGoc(S.B3, S.B4), "kề bù"); assert.equal(viTriCap(H, S.A1, S.B3), "so le trong"); assert.equal(180 - B4, A1, "góc B₃ bằng góc A₁");
+    kiemHinh(S, { A1, B4 }, "các bước"); return theoBuoc(q, ["Vì góc B₃ + góc B₄", "Do đó", "Hai góc so le trong"]); } },
+  { has: "góc A₄ = 79°. Để a // b thì góc B₁ cần bằng bao nhiêu độ?", right: (q) => {
+    const { H, S } = docSo(q, "A₄ = 79°"), A4 = +xs(q, /góc A₄ = (\d+)°/)[0]; assert.equal(viTriCap(H, S.A4, S.B4), "đồng vị"); assert.equal(quanHeGoc(S.B1, S.B4), "kề bù"); kiemHinh(S, { A4, B1: 180 - A4 }, "A₄ = 79°"); return F(180 - A4); } },
+  { has: "góc A₁ = (2x + 10)° và góc B₃ = (3x − 25)°. Tìm x để a // b.", right: (q) => {
+    const { H, S } = docSo(q, "2x + 10"); assert.equal(viTriCap(H, S.A1, S.B3), "so le trong");
+    const [e1, e2] = xs(q, /góc A₁ = \((.+?)\)° và góc B₃ = \((.+?)\)°/), x = nghiemX(e1 + " = " + e2);
+    kiemHinh(S, { A1: toNum(ev(e1, { x })), B3: toNum(ev(e2, { x })) }, "2x + 10"); return x; } },
+  /* Tiên đề Euclid. Tính chất của hai đường thẳng song song */
+  { has: "Qua điểm M nằm ngoài đường thẳng d, có bao nhiêu đường thẳng song song với d?", right: (q) => motLuaChon(q, (o) => o === "Chỉ có một đường thẳng") },
+  { has: "Biết p // q như hình vẽ.", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "p // q"), G = gocGhi(svg, H, "p // q"), S = gocSo(svg, H, "p // q"), k = songSong(svg, H, "p", "q", "p // q"); assert.ok(k.ss && k.mui, "p // q (vẽ song song, có kí hiệu)");
+    assert.equal(G.length, 1); const d = S["Q?"]; assert.ok(d, "dấu ? ở Q"); assert.equal(viTriCap(H, G[0], d), "đồng vị");
+    const v = theoSongSong(G[0], G[0].v, d); assert.ok(Math.abs(d.h - v) < 0.5, "góc ? vẽ bằng góc tính được"); return doLC(q, v); } },
+  { has: "Cho a // b và đường thẳng c vuông góc với a.", right: (q) => { const M = hinhMau(90); [1, 2, 3, 4].forEach((i) => assert.ok(Math.abs(M.S["B" + i].h - 90) < 1e-9, "c ⊥ a, a // b thì các góc ở B đều vuông")); return motLuaChon(q, (o) => o === "c ⊥ b"); } },
+  { has: "hai đường thẳng x và y song song. Hỏi góc có dấu “?” bằng bao nhiêu độ?", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "x // y"), G = gocGhi(svg, H, "x // y"), S = gocSo(svg, H, "x // y"), k = songSong(svg, H, "x", "y", "x // y"); assert.ok(k.ss && k.mui, "x // y (vẽ song song, có kí hiệu)");
+    assert.equal(G.length, 1); const d = S["Y?"]; assert.ok(d, "dấu ? ở Y"); assert.equal(viTriCap(H, G[0], d), "so le trong");
+    const v = theoSongSong(G[0], G[0].v, d); assert.ok(Math.abs(d.h - v) < 0.5, "góc ? vẽ bằng góc tính được"); return F(v); } },
+  { has: "Bạn Hùng vẽ hai đường thẳng m và n cùng đi qua điểm A", right: (q) => motLuaChon(q, (o) => o === "m và n trùng nhau") },
+  { has: "Tính số đo góc có dấu “?” ở B.", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "a // b, ?"), G = gocGhi(svg, H, "a // b, ?"), S = gocSo(svg, H, "a // b, ?"); coSongSong(svg, H, "a // b, ?");
+    assert.equal(G.length, 1); const d = S["B?"]; assert.ok(d, "dấu ? ở B"); const v = theoSongSong(G[0], G[0].v, d); assert.ok(Math.abs(d.h - v) < 0.5, "góc ? vẽ bằng góc tính được"); return F(v); } },
+  { has: "a // b và góc A₁ = 2 · góc A₂. Tính số đo góc B₃.", right: (q) => {
+    const { svg, H, S } = docSo(q, "A₁ = 2A₂"), A2 = 180 / 3, A1 = 2 * A2; coSongSong(svg, H, "A₁ = 2A₂");
+    assert.equal(quanHeGoc(S.A1, S.A2), "kề bù"); assert.equal(viTriCap(H, S.A1, S.B3), "so le trong"); kiemHinh(S, { A1, A2, B3: A1 }, "A₁ = 2A₂"); return F(A1); } },
+  { has: "Trong hình vẽ, a // b và góc A₄ = 52°. Mỗi ý sau đúng hay sai?", right: (q) => tf4So(q, "A₄ = 52°") },
+  { has: "a // b và góc B₁ = 4/11 · góc B₂. Tính số đo góc A₃.", right: (q) => {
+    const { svg, H, S } = docSo(q, "B₁ = 4/11 B₂"), B1 = div(mul(F(180), F(4)), F(15)); coSongSong(svg, H, "B₁ = 4/11 B₂");
+    assert.equal(quanHeGoc(S.B1, S.B2), "kề bù"); assert.equal(viTriCap(H, S.A1, S.B1), "đồng vị"); assert.equal(quanHeGoc(S.A1, S.A3), "đối đỉnh");
+    kiemHinh(S, { B1: toNum(B1), A3: toNum(B1) }, "B₁ = 4/11 B₂"); return B1; } },
+  { has: "xx′ // yy′, góc xAB = 64° và tia Bm là tia phân giác của góc ABy.", essay: (q) => {
+    const svg = doc(q), H = docHinh(svg, "xx′ // yy′, Bm"), G = gocGhi(svg, H, "xx′ // yy′, Bm"), k = songSong(svg, H, "x", "y", "xx′ // yy′, Bm"); assert.ok(k.ss && k.mui, "xx′ // yy′ (vẽ song song, có kí hiệu)");
+    assert.equal(G.length, 1); assert.deepEqual([G[0].A, G[0].B].sort(), ["B", "x"], "số đo ghi ở góc xAB"); assert.ok(Math.abs(H.gocTen("ABm") - H.gocTen("mBy")) < 0.5, "Bm là tia phân giác của góc ABy");
+    const xAB = G[0].v, ABy = 180 - xAB, mBy = ABy / 2; assert.ok(Math.abs(H.gocTen("ABy′") - xAB) < 0.5 && Math.abs(H.gocTen("mBy") - mBy) < 0.5, "hình vẽ đúng số đo");
+    essayCheck(q, [xAB + "°", ABy + "°", mBy + "°", "so le trong", "kề bù", "phân giác"], [ABy + "°", mBy + "°"]); } },
+  { has: "A là một điểm trên tia Ox, At // Oy và góc xOy = 46°.", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "At // Oy"), G = gocGhi(svg, H, "At // Oy"); assert.equal(G.length, 1); assert.ok([G[0].A, G[0].B].includes("y"), "số đo ghi ở góc xOy");
+    assert.ok(Math.abs(huong(H.o.A, H.o.t) - huong(H.o.O, H.o.y)) < 0.3, "At // Oy: hai tia cùng hướng"); assert.ok(H.coNet(H.o.O, H.o.A) && H.coNet(H.o.O, H.o.x), "A nằm trên tia Ox");
+    const v = 180 - G[0].v; assert.ok(Math.abs(H.gocTen("OAt") - v) < 0.5, "góc OAt vẽ bằng góc tính được"); return F(v); } },
+  { has: "tia AM là tia phân giác của góc xAB (M nằm trên b).", right: (q) => {
+    const svg = doc(q), H = docHinh(svg, "AM"), G = gocGhi(svg, H, "AM"), k = songSong(svg, H, "a", "b", "AM"); assert.ok(k.ss && k.mui, "a // b (vẽ song song, có kí hiệu)");
+    assert.equal(G.length, 1); assert.ok([G[0].A, G[0].B].includes("x"), "số đo ghi ở góc tạo bởi tia Ax và đường thẳng c");
+    assert.ok(Math.abs(H.gocTen("xAM") - H.gocTen("MAB")) < 0.5, "AM là tia phân giác của góc xAB"); assert.ok(Math.abs(H.gocTen("xAB") - (180 - G[0].v)) < 0.5, "góc xAB kề bù với góc đã ghi");
+    const v = (180 - G[0].v) / 2; assert.ok(Math.abs(H.gocTen("AMB") - v) < 0.5, "góc AMB vẽ bằng góc tính được"); return F(v); } },
+  /* Định lí và chứng minh định lí */
+  { has: "Phần giả thiết của định lí này là", right: (q) => {
+    // định lí đúng: a // b (y = 0, y = 1), c đi qua một điểm của a và không song song với a thì cắt b tại đúng một điểm
+    [-3, -0.5, 0.25, 2].forEach((k) => { const x = 1 + 1 / k; assert.ok(Number.isFinite(x) && Math.abs(k * (x - 1) - 1) < 1e-9); });
+    const m = /“Nếu (.+) thì (.+)”/.exec(q.q); return motLuaChon(q, (o) => o === m[1].replace("đường thẳng ", "")); } },
+  { has: "viết dưới dạng “Nếu … thì …” là", right: (q) => {
+    const am = [F(-5), F(-1, 3), F(-7, 2)]; assert.ok(am.every((a) => am.every((b) => toNum(add(a, b)) < 0)), "tổng hai số âm là số âm"); assert.ok(toNum(add(F(-5), F(2))) < 0, "phát biểu đảo sai: −5 + 2 < 0 mà 2 > 0");
+    return motLuaChon(q, (o) => o === "Nếu hai số hữu tỉ đều âm thì tổng của chúng là số âm"); } },
+  { has: "Kết luận của định lí viết bằng kí hiệu là", right: (q) => { const m = /thì ([^”]+)”/.exec(q.q); return motLuaChon(q, (o) => o === m[1].trim()); } },
+  { has: "Trong định lí “Nếu x > 3 thì x² > 9”, giả thiết là x² > 9.", right: (q) => { const m = /“Nếu (.+) thì (.+)”/.exec(q.q); return m[1] === "x² > 9"; } },
+  { has: "Chứng minh rằng nếu góc A₁ + góc B₄ = 180° thì a // b.", essay: (q) => {
+    const { H, S } = docSo(q, "chứng minh"); assert.equal(viTriCap(H, S.A1, S.B4), "trong cùng phía"); assert.equal(quanHeGoc(S.B3, S.B4), "kề bù"); assert.equal(viTriCap(H, S.A1, S.B3), "so le trong");
+    // điều phải chứng minh thử bằng số: góc A₁ + góc B₄ = 180° thì góc A₁ = góc B₃ (so le trong) với mọi cách vẽ cát tuyến
+    [40, 64, 90, 125].forEach((th) => { const M = hinhMau(th); assert.ok(Math.abs(M.S.A1.h + M.S.B4.h - 180) < 1e-9 && Math.abs(M.S.A1.h - M.S.B3.h) < 1e-9); });
+    essayCheck(q, ["KL: a // b", "góc A₁ + góc B₄ = 180°", "góc B₃ + góc B₄ = 180°", "kề bù", "góc A₁ = góc B₃", "so le trong"], ["KL: a // b", "góc A₁ = góc B₃", "so le trong"]); } },
+  { has: "Chứng minh “Nếu a // b và b // c thì a // c”", right: (q) => theoBuoc(q, ["Vẽ một đường thẳng d", "Vì a // b và b // c", "Góc đồng vị mà d tạo với a"]) },
+  { has: "nếu a² = b² thì a = b” là sai.", right: (q) => motLuaChon(q, (o) => { const [, a, b] = /^a = (\S+) và b = (\S+)$/.exec(o), A = fr(a), B = fr(b); return eq(mul(A, A), mul(B, B)) && !eq(A, B); }) },
+  { has: "Xét hai phát biểu: (P)", right: (q) => {
+    // √2 là số vô tỉ mà (√2)² = 2 là số hữu tỉ: Q sai; 1/2 và (1/2)² đều hữu tỉ: không cho thấy Q sai
+    assert.ok(!isR(ev("√2")) && Math.abs(toNum(ev("√2 · √2")) - 2) < 1e-12 && isR(F(2)) && isR(mul(F(1, 2), F(1, 2))));
+    const Y = { "Q là một định lí": false, "Số x = √2 cho thấy Q sai": true, "Giả thiết của P là x² là số hữu tỉ": false, "Số x = 1/2 cho thấy Q sai": false };
+    return q.o.map((s_) => { assert.ok(s_ in Y, "ý lạ: " + s_); return Y[s_]; }); } },
 ];
 /* ---------- chạy kiểm tra: mỗi câu khớp đúng một mục của CHECKS (mục có chữ has dài nhất nằm trong đề bài hoặc một lựa chọn) ---------- */
 let n = 0;
