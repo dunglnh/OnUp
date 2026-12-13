@@ -1,4 +1,28 @@
-// HEADER
+// Tính lại đáp án ngân hàng Toán 7 giữa kì I (data/banks/7-toan.js): hai đề cố định toan7-gk1-de1, toan7-gk1-de2 và các câu riêng
+// của đề ngẫu nhiên toan7-gk1-ngau-nhien (Phiên N7-gk1-toan; Toán 7 tập một, Bài 1–11). Mỗi câu khớp đúng một mục của CHECKS (chữ has
+// nằm trong đề bài hoặc một lựa chọn) rồi so đáp án với kết quả tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai a, đúng/sai
+// 4 ý a (từng ý tính lại), trả lời bằng số ans, sắp xếp o; tự luận: các bước trong thang chấm và đáp án gợi ý.
+// Số hữu tỉ tính chính xác ({n, d}); luỹ thừa với số mũ tự nhiên, thứ tự thực hiện phép tính, quy tắc chuyển vế (tìm x giải lại bằng hai
+// giá trị của vế trái trừ vế phải), số thập phân vô hạn tuần hoàn viết gọn “1,3(6)” (đổi thành phân số, chu kì), làm tròn căn cứ vào độ
+// chính xác (Bài 5), căn bậc hai số học (khai được thì hữu tỉ, không khai được là số vô tỉ, so theo giá trị), giá trị tuyệt đối, số đối.
+// Câu có hình: đọc toạ độ trong hình (điểm có nhãn, đường thẳng, tia, số đo góc ghi trong góc, góc đánh số 1–4 theo cách của sách ở
+// Hình 3.18, mũi tên đánh dấu hai đường thẳng song song, trục số), kiểm tra hình đúng tỉ lệ (góc vẽ bằng số đo ghi, tia phân giác chia
+// đôi góc, hai đường thẳng song song vẽ song song và có kí hiệu) rồi mới tính: cặp góc đối đỉnh, kề bù, so le trong, đồng vị, tia phân
+// giác, tiên đề Euclid, tính chất của hai đường thẳng song song; chữ trong hình cỡ từ 13, nằm trọn trong khung, không đè nhau. Rồi kiểm
+// tra như tests/toan7-ck1.js: ma trận (mỗi ô rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng; rút thử ra đúng 10 Biết,
+// 8 Hiểu, 7 Vận dụng; đã làm hết một đề cố định thì không gặp lại câu của đề đó), chữ chủ đề như kho cuối kì I, câu tự luận chỉ ở hai ô
+// Vận dụng (Đề 1: chứng minh hai đường thẳng song song; Đề 2: tính số đo góc), mỗi chủ đề cùng kho cuối kì I có từ 10 câu chấm tự động,
+// đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không
+// lặp chữ của nhãn chủ đề, đúng/sai 4 ý không lặp kiểu Đ/S, đề bài không trùng câu nào trong data/banks/7-toan.js; với câu cùng chủ đề
+// của kho cuối kì I: đề bài không trùng, đáp án không trùng; không gần trùng câu của data/banks/6-toan.js, 8-toan.js và các kho Toán 7
+// khác (cặp từ liền nhau chung); dò lộ đáp án giữa mọi cặp câu của kho và lời dặn, giữa câu cùng chủ đề của kho này và kho cuối kì I (đề
+// “Ôn chủ đề” rút chung) (Rút ra N5, N24, N8, RS9), có tự thử bộ dò và bộ đọc hình bằng chỗ sai cố ý; nếu có ../OnUp-Book, so mọi trường
+// chữ, cả chữ trong hình và lời dặn, với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng), so số liệu của từng câu với từng trang Toán 7
+// tập một (không trang nào có từ ba số hiếm của một câu), so với câu của mọi kho khác (không chuỗi 8 từ nào trùng). Số đề, số câu lấy từ
+// danh mục. DA_XEM ghi cả dòng dò lộ của tests/soat-nhap.js đã xem tay. Mô tả script: tests/README.md, mục 3, “Lớp 7”.
+// Chạy: node tests/toan7-gk1.js → in MATH OK. DO_LO=1 in đáp án bằng chữ có ở câu khác; DO_CK1=1 in chuỗi 5 từ của đề bài có ở câu cùng
+// chủ đề của kho cuối kì I; DO_SACH=1 in chuỗi 6 từ trùng sách và các trang có số liệu chung; DO_KHO=1 in chuỗi 6 từ trùng kho khác, câu
+// gần trùng (để người làm xem).
 "use strict";
 const assert = require("assert");
 const fs = require("fs");
@@ -836,11 +860,33 @@ const r1_ = doLo(kho, tenCau, LOI_DAN);
 const r2_ = CHU_DE.map((t) => doLo(kho.concat(cuCk1).filter((q) => q.topic === t), tenCau, [], (p, q) => tenCau(p).startsWith("ck1") !== tenCau(q).startsWith("ck1")));
 const loDA = r1_.lo.concat(...r2_.map((r) => r.lo)), chuLo = r1_.chuLo.concat(...r2_.map((r) => r.chuLo));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho hay câu cùng chủ đề của kho cuối kì I (xem tay):\n" + chuLo.join("\n"));
+// dòng dò lộ của tests/soat-nhap.js đã xem tay (để lần soát sau không báo lại): số nhỏ trùng ngẫu nhiên trong phép tính của câu khác;
+// câu tìm giả thiết (de1#24) có giả thiết ngay trong đề bài, câu khác có “a // b và”, “c cắt a” không cho biết thêm điều gì
 const DA_XEM = [
+  "toan7-gk1-de1#8 → toan7-gk1-de1#7: − 2 6", "toan7-gk1-ngau-nhien#1 → toan7-gk1-ngau-nhien#3: -4", "toan7-gk1-ngau-nhien#5 → toan7-gk1-ngau-nhien#16: -1",
+  "toan7-gk1-de1#8 → toan7-gk1-de2#7: = −1 6", "toan7-ck1-ngau-nhien#4 → toan7-gk1-ngau-nhien#3: -4",
+  "toan7-gk1-de1#8 → toan7-gk1-ngau-nhien#16: -1", "toan7-gk1-de2#7 → toan7-gk1-ngau-nhien#16: -1",
+  "toan7-gk1-de1#23 → toan7-gk1-de1#24: a b và", "toan7-gk1-de1#25 → toan7-gk1-de1#24: c cắt a", "toan7-gk1-de2#25 → toan7-gk1-de1#24: a b và",
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
-// TỰ THỬ BỘ DÒ
+// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 61°”, “là 72”, “bằng −2/3”; số đứng trước một phép tính, số không ở vị trí kết quả thì không
+{ const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
+  const khac = tim("một trong bốn góc tạo thành là góc vuông"), thuLo = (qs) => doLo(qs, (q) => q.q.slice(0, 10).replace(/:/g, "")).lo.map((s_) => String(s_).replace(/^.*? lộ đáp án [^:]*: /, ""));
+  assert.deepEqual(thuLo([tim("Số đo góc x′Oz là"), gia(khac, "Ví dụ góc đó = 61°.")]), ["61°"]);
+  assert.deepEqual(thuLo([tim("Một kho có 240 bao gạo."), gia(khac, "Số bao còn lại là 72.")]), ["72"]);
+  assert.deepEqual(thuLo([tim("Tính 5/6 − 1,5."), gia(khac, "Hiệu đó bằng −2/3.")]), ["−2/3"]);
+  assert.deepEqual(thuLo([tim("Tính 5/6 − 1,5."), gia(khac, "Ví dụ −2/3 · 3 = −2.")]), []);
+  assert.deepEqual(thuLo([tim("Số đo góc x′Oz là"), gia(khac, "Góc 61° nằm trong hình.")]), []); }
+// bộ đọc hình bắt được hình vẽ sai: số đo ghi không khớp góc vẽ, góc đánh số sai chỗ, thiếu kí hiệu song song, chữ nhỏ, trục số chia khác đề
+{ const tim = (has) => CHECKS.find((c) => c.has === has), cau = (has) => kho.find((q) => q.q.includes(has));
+  const g1 = cau("Số đo góc x′Oz là"), g2 = cau("Góc nào ở U đồng vị với góc V₁?"), g3 = cau("tia AM là tia phân giác của góc xAB"), g4 = cau("Điểm nào trên hình biểu diễn số −5/4?");
+  assert.throws(() => tim("ba đường thẳng xx′, yy′, zz′ cùng đi qua điểm O. Số đo góc x′Oz là").right(Object.assign({}, g1, { svg: g1.svg.replace(">44°<", ">50°<") })), /vẽ/);
+  const s2 = g2.svg.replace(/>1</, ">9<").replace(/>2</, ">1<").replace(/>9</, ">2<");
+  assert.throws(() => tim("Góc nào ở U đồng vị với góc V₁?").right(Object.assign({}, g2, { svg: s2 })), /Hình 3.18|đúng một lựa chọn/);
+  assert.throws(() => tim("tia AM là tia phân giác của góc xAB (M nằm trên b).").right(Object.assign({}, g3, { svg: g3.svg.replace(/<polyline [^>]*\/>/g, "") })), /kí hiệu/);
+  assert.throws(() => tim("Điểm nào trên hình biểu diễn số −5/4?").right(Object.assign({}, g4, { q: g4.q.replace("4 phần", "5 phần") })), /số phần/);
+  assert.throws(() => chuHinh(g1.svg.replace(/font-size="14">44°/, 'font-size="12">44°'), "thử"), /cỡ 13/); }
 
 /* ---------- không gần trùng câu của kho Toán 6, Toán 8 và các kho Toán 7 khác (lời giao việc; Rút ra N25, như tests/toan7-ck1.js,
    tests/toan9-gk1.js): đề bài cùng lựa chọn, ô nối, ô sắp xếp có từ 4 cặp từ liền nhau chung với một câu của các kho đó và số cặp chung từ
