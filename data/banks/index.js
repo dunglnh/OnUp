@@ -2382,6 +2382,22 @@ window.ONTAP_SEED_BANKS = [
   /* Ngữ văn 7 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 7 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N7-ck2-van). Phạm vi mặc định PO chọn, ba nguồn tra lại (đề cương học kì II của VietJack, Hoatieu; đề học kì II của Loigiaihay) cùng có Bài 6–9 (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md); trường kiểm tra cả kiểu bài Viết của Bài 6–7 hay Bài 10 thì note của đề nhắc ôn thêm. Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3), trọng tâm Bài 8 (văn bản nghị luận), Bài 9 (văn bản thông tin) mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3); 6 câu tiếng Việt theo các mục Thực hành tiếng Việt Bài 8–9 (Biết 4, Hiểu 2); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút và chủ đề nào cũng có từ 10 câu chấm tự động (tính cả kho giữa kì II). Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 8–9. */
   { id: "van7-ck2-de1", title: "Ngữ văn 7 · Cuối năm · Đề 1", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
   { id: "van7-ck2-de2", title: "Ngữ văn 7 · Cuối năm · Đề 2", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
+  /* Ngữ văn 7 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–2; Phiên N7-gk1-van). Phạm vi mặc định PO chọn, tra
+     lại ngày 13/12/2026: đề cương giữa kì I của VietJack và đề giữa kì I của Loigiaihay cùng Bài 1–2, đề cương của Hoatieu thêm kiểu bài Viết
+     của Bài 3 (phân tích đặc điểm nhân vật): trường kiểm tra cả Bài 3 thì ôn thêm đề cuối kì I (note của đề có ghi). Kì đã thi, đề dùng cho
+     năm học 2027–2028; khối 7 đã bật nên đề hiện với gia đình có con lớp 7. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết),
+     không có câu riêng, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, đúng chữ chủ đề của kho cuối kì I: hai chủ đề
+     đọc hiểu theo tên Bài 1, Bài 2, mỗi chủ đề [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức;
+     12 câu tiếng Việt theo bốn chủ đề (Biết 6, Hiểu 4, Vận dụng 2), mỗi chủ đề cùng kho cuối kì I đủ 10 câu chấm tự động; 1 câu Viết tự chấm.
+     Hai đề cố định đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần
+     rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 1–2 (tóm tắt văn bản theo yêu cầu về độ dài ở Đề 1, đoạn văn ghi lại cảm xúc về một bài thơ ở
+     Đề 2). */
+  { id: "van7-gk1-de1", title: "Ngữ văn 7 · Giữa kì I · Đề 1", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
+  { id: "van7-gk1-de2", title: "Ngữ văn 7 · Giữa kì I · Đề 2", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
+  { id: "van7-gk1-ngau-nhien", title: "Ngữ văn 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js",
+    pool: { from: ["van7-gk1-de1", "van7-gk1-de2"], matrix: {
+      "Bầu trời tuổi thơ": [2, 2, 2], "Khúc nhạc tâm hồn": [2, 2, 2], "Mở rộng thành phần câu bằng cụm từ": [1, 1, 1], "Từ láy": [2, 1, 0],
+      "Nói giảm nói tránh": [2, 1, 0], "Nghĩa của từ ngữ trong ngữ cảnh": [1, 1, 1], "Viết": [0, 0, 1] } } },
   { id: "van7-ck2-ngau-nhien", title: "Ngữ văn 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js",
     pool: { from: ["van7-ck2-de1", "van7-ck2-de2"], matrix: {
       "Bài học cuộc sống": [1, 1, 1], "Thế giới viễn tưởng": [1, 1, 1], "Trải nghiệm để trưởng thành": [2, 2, 2], "Hoà điệu với tự nhiên": [2, 2, 2],
@@ -3235,13 +3251,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình hộp chữ nhật và hình lập phương", 11, "ck2"], ["Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", 10, "ck2"]
   ],
   "7-van.js": [
-    ["Bầu trời tuổi thơ", 9, "ck1"], ["Khúc nhạc tâm hồn", 9, "ck1"], ["Cội nguồn yêu thương", 9, "ck1"], ["Giai điệu đất nước", 9, "ck1"],
-    ["Màu sắc trăm miền", 9, "ck1"], ["Mở rộng thành phần câu bằng cụm từ", 6, "ck1"], ["Từ láy", 5, "ck1"], ["Nói giảm nói tránh", 5, "ck1"],
-    ["Nghĩa của từ ngữ trong ngữ cảnh", 6, "ck1"], ["Biện pháp tu từ", 6, "ck1"], ["Số từ", 5, "ck1"], ["Phó từ", 5, "ck1"],
-    ["Dấu câu", 6, "ck1"], ["Từ ngữ địa phương", 5, "ck1"], ["Bài học cuộc sống", 27, "gk2 ck2"], ["Thế giới viễn tưởng", 27, "gk2 ck2"],
-    ["Thành ngữ", 16, "gk2"], ["Nói quá", 14, "gk2"], ["Mạch lạc và liên kết", 19, "gk2 ck2"], ["Dấu chấm lửng", 12, "gk2"],
-    ["Trải nghiệm để trưởng thành", 18, "ck2"], ["Hoà điệu với tự nhiên", 18, "ck2"], ["Thuật ngữ", 10, "ck2"],
-    ["Cước chú và tài liệu tham khảo", 10, "ck2"], ["Yếu tố Hán Việt", 10, "ck2"]
+    ["Bầu trời tuổi thơ", 21, "gk1 ck1"], ["Khúc nhạc tâm hồn", 21, "gk1 ck1"], ["Cội nguồn yêu thương", 9, "ck1"],
+    ["Giai điệu đất nước", 9, "ck1"], ["Màu sắc trăm miền", 9, "ck1"], ["Mở rộng thành phần câu bằng cụm từ", 12, "gk1 ck1"],
+    ["Từ láy", 11, "gk1 ck1"], ["Nói giảm nói tránh", 11, "gk1 ck1"], ["Nghĩa của từ ngữ trong ngữ cảnh", 12, "gk1 ck1"],
+    ["Biện pháp tu từ", 6, "ck1"], ["Số từ", 5, "ck1"], ["Phó từ", 5, "ck1"], ["Dấu câu", 6, "ck1"], ["Từ ngữ địa phương", 5, "ck1"],
+    ["Bài học cuộc sống", 27, "gk2 ck2"], ["Thế giới viễn tưởng", 27, "gk2 ck2"], ["Thành ngữ", 16, "gk2"], ["Nói quá", 14, "gk2"],
+    ["Mạch lạc và liên kết", 19, "gk2 ck2"], ["Dấu chấm lửng", 12, "gk2"], ["Trải nghiệm để trưởng thành", 18, "ck2"],
+    ["Hoà điệu với tự nhiên", 18, "ck2"], ["Thuật ngữ", 10, "ck2"], ["Cước chú và tài liệu tham khảo", 10, "ck2"],
+    ["Yếu tố Hán Việt", 10, "ck2"]
   ],
   "8-congnghe.js": [
     ["Tiêu chuẩn trình bày bản vẽ kĩ thuật", 6, "ck1"], ["Hình chiếu vuông góc", 8, "ck1"], ["Bản vẽ chi tiết", 6, "ck1"],
