@@ -617,7 +617,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Cập nhật liên tục, có nhiều dạng", "Chỉ có ở dạng chữ viết, không có hình ảnh", "Đăng lên rồi thì không bao giờ thay đổi", "Chỉ xem được trên máy tính để bàn"],
         x: "Thông tin trên Internet được cập nhật liên tục và có thể là chữ, ảnh, âm thanh, video hay phần mềm…; xem được trên máy tính, điện thoại, máy tính bảng có kết nối Internet.", lv: 1 },
       { topic: "Mạng xã hội và kênh trao đổi thông tin", type: "mc", q: "Vì sao trước khi tham gia một mạng xã hội, em cần cân nhắc và tìm hiểu kĩ?",
-        o: ["Vì mạng xã hội có cả mặt tốt và mặt xấu", "Vì mạng xã hội nào cũng thu phí rất cao", "Vì mạng xã hội chỉ dành cho người làm kinh doanh", "Vì tham gia rồi thì không xoá được tài khoản"],
+        o: ["Vì mạng xã hội có cả mặt tốt và mặt xấu", "Vì mạng xã hội nào cũng thu phí rất cao", "Vì mạng xã hội chỉ dành cho người làm kinh doanh", "Vì đã tạo tài khoản mạng xã hội thì không xoá được"],
         x: "Mạng xã hội giúp kết nối, học hỏi, chia sẻ, nhưng cũng có thể gây hại nếu dùng không đúng cách; hiểu rõ cả hai mặt giúp em chọn mạng xã hội phù hợp và tham gia an toàn.", lv: 2 },
       { topic: "Mạng xã hội và kênh trao đổi thông tin", type: "order", q: "Diệp muốn đăng ảnh buổi trồng cây của lớp lên tài khoản mạng xã hội của mình. Hãy xếp các thao tác theo thứ tự đúng.",
         o: ["Đăng nhập vào tài khoản mạng xã hội của mình", "Nháy vào hộp trạng thái để bắt đầu viết bài", "Chọn ảnh trong máy tính, viết vài dòng giới thiệu", "Nháy nút Đăng để chia sẻ bài viết"],
