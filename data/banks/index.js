@@ -2531,6 +2531,14 @@ window.ONTAP_SEED_BANKS = [
       "Kháng chiến chống Mông – Nguyên. Nước Đại Ngu thời Hồ": [2, 2, 1], "Khởi nghĩa Lam Sơn, Đại Việt thời Lê sơ. Vùng đất phía Nam": [2, 2, 2],
       "Vị trí, phạm vi châu Mỹ. Tự nhiên Bắc Mỹ": [1, 0, 0], "Tự nhiên, dân cư, xã hội Trung và Nam Mỹ": [2, 1, 2],
       "Châu Đại Dương và châu Nam Cực": [3, 2, 1] } } },
+  { id: "lsdl7-gk1-de1", title: "Lịch sử và Địa lí 7 · Giữa kì I · Đề 1", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
+  { id: "lsdl7-gk1-de2", title: "Lịch sử và Địa lí 7 · Giữa kì I · Đề 2", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
+  { id: "lsdl7-gk1-ngau-nhien", title: "Lịch sử và Địa lí 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js",
+    pool: { from: ["lsdl7-gk1-de1", "lsdl7-gk1-de2"], matrix: {
+      "Chế độ phong kiến ở Tây Âu": [1, 1, 1], "Các cuộc phát kiến địa lí": [1, 1, 1], "Văn hoá Phục hưng và Cải cách tôn giáo": [1, 1, 0],
+      "Trung Quốc thời trung đại": [1, 1, 1], "Ấn Độ thời trung đại": [1, 0, 1], "Vị trí địa lí, tự nhiên châu Âu": [1, 1, 1],
+      "Dân cư, xã hội châu Âu": [1, 0, 1], "Bảo vệ thiên nhiên ở châu Âu": [1, 1, 0], "Liên minh châu Âu": [1, 1, 0],
+      "Vị trí địa lí, tự nhiên châu Á": [1, 1, 1] } } },
   /* GDCD 7 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N7-ck1-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình.
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung
      đề định kì (Công văn 7991): Bài 1, 2 mỗi bài 3 câu, Bài 3 Học tập tự giác, tích cực 4 câu, Bài 4–6 mỗi bài 5 câu, bài nào cũng có câu xử lí
@@ -3221,12 +3229,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Sinh sản hữu tính ở sinh vật", 10, "ck2"], ["Điều khiển sinh sản. Cơ thể sinh vật là một thể thống nhất", 10, "ck2"]
   ],
   "7-lsdl.js": [
-    ["Chế độ phong kiến ở Tây Âu", 2, "ck1"], ["Các cuộc phát kiến địa lí", 2, "ck1"], ["Văn hoá Phục hưng và Cải cách tôn giáo", 2, "ck1"],
-    ["Trung Quốc thời trung đại", 2, "ck1"], ["Ấn Độ thời trung đại", 2, "ck1"], ["Các vương quốc phong kiến Đông Nam Á", 2, "ck1"],
-    ["Vương quốc Lào", 2, "ck1"], ["Vương quốc Cam-pu-chia", 2, "ck1"], ["Đất nước buổi đầu độc lập (939 – 967)", 4, "ck1"],
-    ["Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)", 4, "ck1"], ["Vị trí địa lí, tự nhiên châu Âu", 2, "ck1"],
-    ["Dân cư, xã hội châu Âu", 2, "ck1"], ["Bảo vệ thiên nhiên ở châu Âu", 2, "ck1"], ["Liên minh châu Âu", 2, "ck1"],
-    ["Vị trí địa lí, tự nhiên châu Á", 4, "ck1"], ["Dân cư, xã hội châu Á", 2, "ck1"], ["Các khu vực của châu Á", 4, "ck1"],
+    ["Chế độ phong kiến ở Tây Âu", 10, "gk1 ck1"], ["Các cuộc phát kiến địa lí", 10, "gk1 ck1"],
+    ["Văn hoá Phục hưng và Cải cách tôn giáo", 10, "gk1 ck1"], ["Trung Quốc thời trung đại", 10, "gk1 ck1"],
+    ["Ấn Độ thời trung đại", 10, "gk1 ck1"], ["Các vương quốc phong kiến Đông Nam Á", 2, "ck1"], ["Vương quốc Lào", 2, "ck1"],
+    ["Vương quốc Cam-pu-chia", 2, "ck1"], ["Đất nước buổi đầu độc lập (939 – 967)", 4, "ck1"],
+    ["Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)", 4, "ck1"], ["Vị trí địa lí, tự nhiên châu Âu", 10, "gk1 ck1"],
+    ["Dân cư, xã hội châu Âu", 10, "gk1 ck1"], ["Bảo vệ thiên nhiên ở châu Âu", 10, "gk1 ck1"], ["Liên minh châu Âu", 10, "gk1 ck1"],
+    ["Vị trí địa lí, tự nhiên châu Á", 10, "gk1 ck1"], ["Dân cư, xã hội châu Á", 2, "ck1"], ["Các khu vực của châu Á", 4, "ck1"],
     ["Vị trí địa lí, tự nhiên châu Phi", 4, "ck1"], ["Dân cư, xã hội châu Phi", 2, "ck1"],
     ["Con người khai thác thiên nhiên châu Phi", 2, "ck1"], ["Đại Việt thời Lý (1009 – 1225)", 16, "gk2 ck2"],
     ["Đại Việt thời Trần (1226 – 1400)", 14, "gk2 ck2"], ["Vị trí, phạm vi châu Mỹ. Tự nhiên Bắc Mỹ", 14, "gk2 ck2"],
