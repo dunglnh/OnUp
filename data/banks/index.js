@@ -2425,6 +2425,13 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 7 · Traffic": [1, 1, 0], "Unit 8 · Films": [1, 0, 1], "Unit 9 · Festivals around the World": [1, 1, 0],
       "Unit 10 · Energy Sources": [2, 1, 1], "Unit 11 · Travelling in the Future": [1, 2, 2], "Unit 12 · English-speaking Countries": [2, 1, 2],
       "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 7 · Kiểm tra giữa học kì I (Global Success 7, Units 1–3, Review 1; Phiên N7-gk1-ta). Phạm vi Units 1–3 theo mặc định PO, hai nguồn tra lại cùng phạm vi (đề cương giữa kì I Global Success của VietJack, đề giữa kì I số 3 của Loigiaihay). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Kho câu = 25 câu riêng trong file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (âm của Book map Units 1–3: /ə/, /ɜː/, /f/, /v/, đuôi -ed /t/, /d/, /ɪd/), Unit 1 7, Unit 2, 3 mỗi Unit 6, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định và câu riêng mỗi phần đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  { id: "ta7-gk1-de1", title: "Tiếng Anh 7 · Giữa kì I · Đề 1", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
+  { id: "ta7-gk1-de2", title: "Tiếng Anh 7 · Giữa kì I · Đề 2", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
+  { id: "ta7-gk1-ngau-nhien", title: "Tiếng Anh 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js",
+    pool: { from: ["ta7-gk1-de1", "ta7-gk1-de2"], matrix: {
+      "Pronunciation": [2, 1, 0], "Unit 1 · Hobbies": [3, 2, 2], "Unit 2 · Healthy Living": [2, 2, 2], "Unit 3 · Community Service": [2, 2, 2],
+      "Reading": [1, 1, 1] } } },
   /* KHTN 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck1-khtn). Khối 7 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi mặc định PO chọn theo đề học kì 1 của Loigiaihay, đối chiếu đề cương học kì 1 của Loigiaihay, VietJack
      (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Bài 1 2 câu, Chương I, II (Bài 2–7) 10 câu, Chương III–V (Bài 8–17) 13 câu; trường dạy song song ba phân môn thì xem đề cương của
@@ -3219,9 +3226,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Châu Đại Dương và châu Nam Cực", 12, "ck2"]
   ],
   "7-ta.js": [
-    ["Pronunciation", 28, "ck1 gk2 ck2"], ["Unit 1 · Hobbies", 16, "ck1"], ["Unit 2 · Healthy Living", 12, "ck1"],
-    ["Unit 3 · Community Service", 12, "ck1"], ["Unit 4 · Music and Arts", 12, "ck1"], ["Unit 5 · Food and Drink", 16, "ck1"],
-    ["Unit 6 · A Visit to a School", 12, "ck1"], ["Reading", 36, "ck1 gk2 ck2"], ["Unit 7 · Traffic", 32, "gk2 ck2"],
+    ["Pronunciation", 37, "gk1 ck1 gk2 ck2"], ["Unit 1 · Hobbies", 37, "gk1 ck1"], ["Unit 2 · Healthy Living", 30, "gk1 ck1"],
+    ["Unit 3 · Community Service", 30, "gk1 ck1"], ["Unit 4 · Music and Arts", 12, "ck1"], ["Unit 5 · Food and Drink", 16, "ck1"],
+    ["Unit 6 · A Visit to a School", 12, "ck1"], ["Reading", 45, "gk1 ck1 gk2 ck2"], ["Unit 7 · Traffic", 32, "gk2 ck2"],
     ["Unit 8 · Films", 36, "gk2 ck2"], ["Unit 9 · Festivals around the World", 32, "gk2 ck2"], ["Unit 10 · Energy Sources", 16, "ck2"],
     ["Unit 11 · Travelling in the Future", 20, "ck2"], ["Unit 12 · English-speaking Countries", 20, "ck2"]
   ],
