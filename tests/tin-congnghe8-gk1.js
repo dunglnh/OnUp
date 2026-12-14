@@ -377,10 +377,9 @@ const docDai = (svg) => {
 };
 
 /* ---------- bảng theo sách (OnUp-Book lop-8/tin-hoc-8, lop-8/cong-nghe-8; page-N là trang in N − 2) ---------- */
-// Tin học 8, tr. 7–8: năm bắt đầu của năm thế hệ máy tính điện tử (1945, 1955, 1965, 1974, 1990 – nay); Micral (1973) là một trong những máy vi tính
-// đầu tiên; tr. 6: máy ASCC cộng mất gần 1 giây, nhân mất khoảng 6 giây; tr. 7: mỗi giây ENIAC làm 5 000 phép cộng, IBM 7090 tính 229 000 phép tính
+// Tin học 8, tr. 7–8: năm bắt đầu của năm thế hệ máy tính điện tử (1945, 1955, 1965, 1974, 1990 – nay); tr. 6: máy ASCC cộng mất gần 1 giây, nhân mất
+// khoảng 6 giây; tr. 7: mỗi giây ENIAC làm 5 000 phép cộng, IBM 7090 tính 229 000 phép tính
 const THE_HE_NAM = [1945, 1955, 1965, 1974, 1990];
-const MICRAL = 1973;
 const ASCC = { cong: 1, nhan: 6 };
 const ENIAC_CONG = 5000, IBM_7090 = 229000;
 // Tin học 8, tr. 12–13 (xác định nguồn tin: thẩm quyền, uy tín của nơi đưa tin; blog có độ tin cậy thấp; nhà sản xuất có thể phóng đại lợi ích của
@@ -413,7 +412,6 @@ const CHECKS = [
     return q.o.map((s) => { let m;
       if ((m = s.match(/^Thế hệ thứ (\S+) kéo dài (\d+) năm$/))) return dai(TH[m[1]]) === +m[2];
       if ((m = s.match(/^Năm (\d{4}) nằm trong khoảng thời gian của thế hệ thứ (\S+)$/))) { const x = d[TH[m[2]]]; return +m[1] >= x.tu && (x.den === null || +m[1] < x.den); }
-      if ((m = s.match(/^Máy vi tính Micral ra đời năm (\d{4}), trước khi thế hệ thứ (\S+) bắt đầu$/))) { assert.equal(+m[1], MICRAL, "năm của máy Micral như sách"); return +m[1] < d[TH[m[2]]].tu; }
       if ((m = s.match(/^Thế hệ thứ (\S+) kéo dài lâu hơn thế hệ thứ (\S+)$/))) return dai(TH[m[1]]) > dai(TH[m[2]]);
       return assert.fail("không đọc được ý: " + s); }); } },
   { id: T.de1, has: "Máy cần khoảng bao nhiêu giây để tính giá trị biểu thức", right: (q) => {
@@ -434,7 +432,8 @@ const CHECKS = [
       if ((m = s.match(/^Về số học sinh bị cận thị trong cả nước, nguồn (\d) đáng tin cậy hơn nguồn (\d)$/))) return TIN_CAY[loai(+m[1])] > TIN_CAY[loai(+m[2])];
       if ((m = s.match(/^Nguồn (\d) có thể nói quá lợi ích của kính vì đó là trang bán hàng$/))) return loai(+m[1]) === "bán hàng";
       if ((m = s.match(/^Nguồn (\d) có thông tin mới nhất trong bốn nguồn$/))) return h[+m[1] - 1].nam === Math.max(...h.map((x) => x.nam));
-      if ((m = s.match(/^Blog ở nguồn (\d) đáng tin như nguồn (\d) vì nhiều người đọc blog đó$/))) return loai(+m[1]) === "blog" && TIN_CAY.blog === TIN_CAY[loai(+m[2])];
+      if ((m = s.match(/^Nguồn (\d) đăng sau nguồn (\d) nên chắc chắn đáng tin hơn$/))) { // năm đăng không làm nguồn tin đáng tin hơn (tr. 12–13)
+        assert.ok(h[+m[1] - 1].nam > h[+m[2] - 1].nam, "ý về năm đăng: nguồn đầu đăng sau thật"); return TIN_CAY[loai(+m[1])] > TIN_CAY[loai(+m[2])]; }
       return assert.fail("không đọc được ý: " + s); }); } },
   // Công nghệ: Đề 1
   { id: C.de1, has: "nét liền đậm rộng", right: (q) => { const [d] = soCua(/nét liền đậm rộng (\d+(?:,\d+)?) mm/, q.q);
@@ -486,7 +485,7 @@ const CHECKS = [
       if ((m = s.match(/^Các số (.+) trên hình có đơn vị là (xentimét|milimét)$/))) {
         assert.deepEqual(m[1].split(", ").map(Number).sort((a, b) => a - b), K.kt.map((k) => k.v).sort((a, b) => a - b), "ý nhắc đúng các số trên hình");
         return m[2] === "milimét"; } // Công nghệ 8, tr. 9: dùng milimét làm đơn vị đo kích thước dài, không ghi đơn vị trên bản vẽ
-      if ((m = s.match(/^Chiều dài của tấm lớn hơn chiều cao (\d+) mm$/))) return L.v - H.v === +m[1];
+      if ((m = s.match(/^Chiều dài của tấm lớn hơn chiều rộng (\d+) mm$/))) return L.v - H.v === +m[1];
       if (s === "Đường kích thước của lỗ được vẽ đi qua tâm đường tròn") return O.tron;
       return assert.fail("không đọc được ý: " + s); }); } },
   { id: C.de2, has: "Vật thể ấy có hình dạng gì", right: (q) => { const v = docBaHinh(q.svg);
@@ -553,7 +552,7 @@ const TINH_CU = ["Hà Giang", "Yên Bái", "Bắc Kạn", "Vĩnh Phúc", "Hoà B
 // tên nhân vật của sách Tin học 8 (An, Minh, Khoa): không dùng làm tên người trong câu (“An toàn” không phải tên)
 const TEN_SACH = ["An", "Minh", "Khoa"];
 // số bốn chữ số viết liền ở câu Tin học: năm (trục thời gian, bảng kết quả tìm kiếm) và tên máy IBM 7090
-const SO_LIEN = new Set([1945, 1955, 1965, 1973, 1974, 1980, 1990, 2011, 2017, 2024, 2025, 7090]);
+const SO_LIEN = new Set([1945, 1955, 1960, 1965, 1974, 1980, 1990, 2011, 2017, 2024, 2025, 7090]);
 kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
   const at = ten.get(q) + ": “" + s.slice(0, 60) + "”";
   assert.ok(!/(?<![\p{L}])(?:huyện|63 tỉnh|64 tỉnh)(?![\p{L}])/iu.test(s), at + ": đơn vị hành chính cũ");
@@ -584,7 +583,7 @@ MON.forEach((s) => s.from.forEach((id) => {
   const dem1 = (t) => bank(id).questions.filter((q) => q.topic === t).length, TT = Object.keys(bank(s.pool).pool.matrix);
   if (s === T) {
     assert.ok(/thì ôn thêm đề cuối kì I\.$/.test(note), id + ": lời dặn nhắc ôn đề cuối kì I khi trường kiểm tra cả Bài 5");
-    assert.ok(note.includes(`Bài 1 có ${dem1(TT[0])} câu, Bài 2 và Bài 3 có ${dem1(TT[1])} câu, Bài 4 có ${dem1(TT[2])} câu`), id + ": lời dặn ghi đúng số câu mỗi bài");
+    assert.ok(note.includes(`Bài 1 có ${dem1(TT[0])} câu, Bài 2 và Bài 3 có chung ${dem1(TT[1])} câu, Bài 4 có ${dem1(TT[2])} câu`), id + ": lời dặn ghi đúng số câu mỗi bài");
   } else {
     const c1 = sum(TT.slice(0, 5).map(dem1)), c2 = sum(TT.slice(5).map(dem1));
     assert.ok(note.includes(`${c1} câu Chương I, ${c2} câu Bài 6–7`) && /thì bỏ qua các câu Bài 6–7\.$/.test(note), id + ": lời dặn ghi số câu mỗi chương, nhắc bỏ Bài 6–7 khi trường chỉ kiểm tra Chương I");
@@ -762,15 +761,20 @@ const DA_XEM = [
   "congnghe8-gk1-de2#4 → congnghe8-ck1-de2#4: hình lăng trụ", "congnghe8-ck1-de2#4 → congnghe8-gk1-de2#7: hình lăng trụ",
   "congnghe8-gk1-de2#7 → congnghe8-ck1-de2#4: hình lăng trụ", "congnghe8-ck1-de2#6 → congnghe8-gk1-de2#7: tam giác đều",
   "congnghe8-gk1-de2#7 → congnghe8-ck1-de2#6: tứ giác đều",
+  "congnghe8-gk1-de2#5 → congnghe8-gk1-de2#4: hình nón", "congnghe8-gk1-de2#4 → congnghe8-gk1-de2#5: hình cầu", "congnghe8-gk1-de2#6 → congnghe8-gk1-de2#5: hình cầu",
+  "congnghe8-ck1-de1#5 → congnghe8-gk1-de2#5: hình cầu", "congnghe8-gk1-de2#5 → congnghe8-ck1-de1#5: hình trụ",
   // Giá đỡ: lựa chọn sai của câu tay quay thanh lắc ở kho cuối kì I, không nói xi lanh ứng với bộ phận nào
   "congnghe8-ck1-de1#19 → congnghe8-gk1-de1#24: giá đỡ",
-  // Chất dẻo: các câu kia nói chất dẻo làm từ gì, là phi kim loại, nhẹ, không dẫn điện, chịu nhiệt; không nói chất dẻo không gỉ, ít bị hoá chất tác dụng
+  // Chất dẻo: các câu kia nói chất dẻo làm từ gì, là phi kim loại, nhẹ, không gỉ, chịu nhiệt; không nói chất dẻo ít bị hoá chất tác dụng (điều câu can nước
+  // tẩy rửa cần để loại đồng: đồng cũng ít bị gỉ, dễ tạo hình)
   "congnghe8-gk1-de2#18 → congnghe8-gk1-de2#21: chất dẻo", "congnghe8-gk1-de2#20 → congnghe8-gk1-de2#21: chất dẻo",
   "congnghe8-ck1-de1#18 → congnghe8-gk1-de2#21: chất dẻo", "congnghe8-gk1-de1#19 → congnghe8-gk1-de2#21: chất dẻo",
   "congnghe8-gk1-de1#21 → congnghe8-gk1-de2#21: chất dẻo",
   // cùng các ý trên, dạng dòng của script này (đáp án đủ chữ)
   "congnghe-de1#7 → congnghe-ck1-de1#5: Hình trụ", "congnghe-de2#8 → congnghe-ck1-de1#5: Hình trụ",
   "congnghe-de1#6 → congnghe-de2#4: Hình nón", "congnghe-ck1-de1#5 → congnghe-de2#4: Hình nón", "congnghe-ck1-de2#4 → congnghe-de2#4: Hình nón",
+  "congnghe-de2#5 → congnghe-de2#4: Hình nón", "congnghe-de2#4 → congnghe-de2#5: Hình cầu", "congnghe-de2#6 → congnghe-de2#5: Hình cầu",
+  "congnghe-ck1-de1#5 → congnghe-de2#5: Hình cầu", "congnghe-de2#5 → congnghe-ck1-de1#5: Hình trụ",
   "congnghe-ck1-de1#19 → congnghe-de1#24: Giá đỡ",
   "congnghe-de1#19 → congnghe-de2#21: Chất dẻo", "congnghe-de1#21 → congnghe-de2#21: Chất dẻo", "congnghe-de2#18 → congnghe-de2#21: Chất dẻo",
   "congnghe-de2#20 → congnghe-de2#21: Chất dẻo", "congnghe-ck1-de1#18 → congnghe-de2#21: Chất dẻo",
@@ -784,7 +788,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thu = (qs) => { const r = doLo(qs, (q) => q.q.slice(0, 12), () => true); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
-  const khac = tim("Trang web có địa chỉ chứa");
+  const khac = tim("Trang web có tên miền kết thúc bằng");
   assert.deepEqual(thu([tim("Máy cần khoảng bao nhiêu giây để tính giá trị biểu thức"), gia(khac, "Ví dụ: 3 × 6 + 3 × 1 = 21.")]), ["21"]);
   assert.deepEqual(thu([tim("Sắp xếp bốn việc đầu tiên"), gia(khac, "Hà đọc khung tên rồi đọc bảng kê.")]), ["Đọc khung tên | Đọc bảng kê"]);
   assert.deepEqual(thu([tim("Bộ nhớ chính của các máy tính điện tử thế hệ thứ nhất"), gia(khac, "Máy đời đầu nhớ bằng trống từ.")]), ["Trống từ"]);
