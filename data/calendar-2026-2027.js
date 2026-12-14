@@ -203,7 +203,7 @@
   { id: "gk2-l10", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [10],
     start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THPT,
     scope: "Toán: Bài 15–22. Ngữ văn: Bài 6–7. Tiếng Anh: Units 6–8. Vật lí: Bài 21, 23–27. Hoá học: Bài 15, 17. Sinh học: Bài 16–22. Lịch sử: Bài 8–9. Địa lí: Bài 17–22. GDKT&PL: Bài 11–15. Tin học: Bài 20–27. Công nghệ: Thiết kế và công nghệ Bài 11–18.",
-    modules: [], banks: ["toan10-gk2-de1", "toan10-gk2-de2", "toan10-gk2-ngau-nhien"] },
+    modules: [], banks: ["toan10-gk2-de1", "toan10-gk2-de2", "toan10-gk2-ngau-nhien", "van10-gk2-de1", "van10-gk2-de2", "van10-gk2-ngau-nhien"] },
   { id: "gk2-l11", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [11],
     start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THPT, scope: "Nửa đầu học kì II.", modules: [], banks: [] },
   { id: "ioe-qg", title: "IOE cấp quốc gia", kind: "ioe", grades: [4, 6],
