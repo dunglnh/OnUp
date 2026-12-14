@@ -2787,7 +2787,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   step("focused test screen: top bar, Finish button, timer, Skip, open screen (UX5)");
   /* Phiên UX5 (X5–X9), bản lưu trên máy, ngày giả lập 14/12/2026 8:00. Bin (lớp 4) mở Toán 4 · Cuối kì I · Đề 3 (chưa làm lần nào):
      màn mở đề không có thẻ "Lần trước", có "Chọn cách làm" với hai thẻ (cao ≥ 64px, biểu tượng, một dòng giải thích). Làm như thi (X5–X7):
-     thanh trên chỉ còn chữ OnUp (không hình đại diện, không thanh tab, body.quizzing), nút "Nộp bài" thay "← Thoát", chip "Còn 40:00" có
+     thanh trên chỉ còn logo (không hình đại diện, không thanh tab, body.quizzing), nút "Nộp bài" thay "← Thoát", chip "Còn 40:00" có
      biểu tượng, role="timer", aria-label "Thời gian còn lại", tiến độ "Câu 1/25"; chưa trả lời mà bấm Nộp bài thì hỏi "Thoát đề?", thoát
      thì không lưu điểm. Trả lời 3 câu, tua đồng hồ còn dưới 2 phút (chip .warn), Nộp bài hỏi lại như cũ, nộp thì màn kết quả có lại hình
      đại diện. Mở lại đề (X9): thẻ "Lần trước: x/25 câu đúng" (Hôm nay … · làm như thi · N phút), không lấy kết quả tự chấm mới hơn
@@ -6947,7 +6947,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        5 }; thẻ Hôm nay "Toán · Đề 2", "Bạn đang làm dở: 5/25 câu.", #todayResume "Làm tiếp còn 20 câu" tới #/quiz/toan4-ck1-de2?cach=tiep;
        chạm: "Câu 6/25". Nút Back khi đang ôn luyện: #leaveBox "Dừng ôn và rời trang? … Dừng ôn · Ôn tiếp", #leaveLater cùng chữ dưới hàng nút;
        chạm: về Hôm nay (lùi lịch sử), lượt dở vẫn 5 câu, không có kết quả mới.
-     - Để sau khi làm như thi (khung Q2): Toán 4 · Cuối kì I · Đề 1, trả lời 6 câu, chạm chữ OnUp: #leaveBox "Nộp bài và rời trang? Câu chưa
+     - Để sau khi làm như thi (khung Q2): Toán 4 · Cuối kì I · Đề 1, trả lời 6 câu, chạm logo: #leaveBox "Nộp bài và rời trang? Câu chưa
        làm tính là sai. Nộp bài · Làm tiếp" và #leaveLater; chạm: tới chỗ vừa chạm (#/, Hôm nay), không có kết quả mới, lượt { exam, 6 câu,
        idx 6 }; 2 phút sau số giây đã làm (used)
        không đổi; #todayResume tới #/quiz/toan4-ck1-de1?cach=tiep: "Câu 7/25", đồng hồ "Còn 39:…" (2 phút rời đề không tính).
@@ -7149,7 +7149,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click("#leaveLater"); await p.waitForSelector("#today"); await p.waitForTimeout(150);
     r.a.back.after = { hash: await hash(), quizzing: await quizzing(), n: (await nRes()) - n0, run: await runOf("toan4-ck1-de2") };
 
-    // ---- Để sau khi làm như thi (khung Q2): Toán Đề 1, 6 câu, chạm chữ OnUp
+    // ---- Để sau khi làm như thi (khung Q2): Toán Đề 1, 6 câu, chạm logo
     const Q1 = await qsOf("toan4-ck1-de1");
     await open("#/quiz/toan4-ck1-de1", "#qExam"); await p.click("#qExam"); await p.waitForSelector("#qzTimer");
     await play(Q1, 6, true, "Đề 1");
@@ -7543,7 +7543,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        không có ô trả lời): hàng trên #qzTimer, #qzSubmit; .all-head tên đề và "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng
        bài."; 7 thẻ section.all-part (tiêu đề "Bài 1 (1,5 điểm)" … "Bài 6. Toán thực tế", "Bài 7 (3 điểm)"), 15 ý .all-q, điểm từng ý
        (.all-pt "(1 điểm)"…), hình; cuối trang nút chính #qzAllDone "Làm xong, chấm bài" rồi #qzFb. Lượt dở lưu ngay (exam, all: true).
-     - Lượt dở (UX16): chạm chữ OnUp: hộp rời đề "Nộp bài và rời trang?", "Bạn chấm 15 câu tự luận ngay sau khi nộp." (Phiên UX18b, X78);
+     - Lượt dở (UX16): chạm logo: hộp rời đề "Nộp bài và rời trang?", "Bạn chấm 15 câu tự luận ngay sau khi nộp." (Phiên UX18b, X78);
        "Để sau" (#leaveLater): về Hôm nay; dòng của thẻ bài chính "Bạn đang làm đề ra giấy, còn 120 phút." (X77; 119 nếu đồng hồ qua nửa
        phút), #todayResume "Làm tiếp còn 120 phút"; màn mở đề: #qResume "Làm tiếp · còn 120 phút", "Bạn đang làm đề ra giấy, còn 120 phút.";
        bấm #qExam: #qRestart "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ."; không chỗ nào có chữ "câu"; "Thôi" rồi về Hôm nay;
@@ -7559,7 +7559,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - "Ngữ văn 9 · Thi thử vào 10 · Đề 1" (6 câu chấm tự động, 4 câu tự luận): bắt đầu ở câu 1 (không mở trang cả đề); trả lời câu 1, bảng số
        câu có button.linkbtn#qzAll "Xem cả đề" cuối bảng (cao ≥ 44px); chạm: trang cả đề "2 bài, 10 điểm." (2 thẻ theo đoạn chung, có các
        phương án), nút chính #qzAllBack "Về câu đang làm", lượt dở lưu all: true; chạm #qzAllBack: "Câu 2/10", lượt dở không còn all; chạm
-       chữ OnUp: hộp rời đề giữ "Câu chưa làm tính là sai." (còn câu chấm tự động trống; X78), "Làm tiếp". Trả lời
+       logo: hộp rời đề giữ "Câu chưa làm tính là sai." (còn câu chấm tự động trống; X78), "Làm tiếp". Trả lời
        câu 2–4, 7, bỏ qua 5, 6, 8–10: màn "Xem lại bài làm", "Nộp bài" hỏi "Còn 1 câu chưa làm, sẽ tính là sai. 4 câu tự luận: bạn chấm ngay
        sau khi nộp, theo thang điểm của từng ý.". Nộp: #qzMark "Chấm bài: Phần I. Đọc hiểu và viết đoạn văn (2,5 điểm) · 1/2 bài", đoạn chung
        thu gọn (details.psg), "Phần II →"; điểm to phần app chấm như trước.
@@ -7639,7 +7639,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click("#qExam"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150);
     r.page = await pageOf(); r.run0 = await runOf(UX18_PAPER);
     await check("Toán 9, trang cả đề"); await snap("ca-de");
-    // 2. lượt dở: chạm chữ OnUp (hộp rời đề chỉ còn câu tự luận: UX18b, X78), "Để sau"; Hôm nay, màn mở đề ghi đề làm ra giấy (X77), không
+    // 2. lượt dở: chạm logo (hộp rời đề chỉ còn câu tự luận: UX18b, X78), "Để sau"; Hôm nay, màn mở đề ghi đề làm ra giấy (X77), không
     // đếm câu; Hôm nay: làm tiếp là trang cả đề
     await p.click(".brand"); await p.waitForSelector("#leaveLater");
     r.leave = [await txt("#leaveQ"), await txt("#leaveNote")].join("|");
@@ -8327,6 +8327,56 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.en.txt === "Loading the test…" && r.en.lang === "en" && r.en.sl === r.boot.sl
       && r.play.op === "1" && r.play.txt === "Đang mở bài ôn…" && r.play.pe === "none" && r.cover && r.played; });
 
+  step("logo in the top bar: blocks with a cap, tagline before choosing a learner (Logo)");
+  /* Logo Khối ghép có mũ (chủ app chốt 14/12/2026; Figma file OnUp, trang “🎨 Branding · OnUp”, khung “08 · Dùng trong app”; docs/TINH-NANG.md
+     mục 9.18). Mỗi chế độ sáng, tối một context 360×740 từ dữ liệu của các bước trên (state):
+     - “Ai đang học?” (chưa chọn người học): a.brand của thanh trên (aria-label “OnUp - Ôn luyện mỗi ngày, về trang chính”, cao ≥ 44px) có
+       svg.logo (aria-hidden, không nhận focus) cao 40px, rộng 40 × 1044/580,5 ≈ 72px; phần .lg-ink tô --brand, phần .lg-sun tô --sun (đọc token
+       trong trang: tối tự đổi, không có quy tắc riêng); sau đó khẩu hiệu .brand-sub.tagline “Ôn luyện mỗi ngày”, vạch trái 1px --line; cả hàng
+       nằm trong màn hình; thanh trên cao 70px; <title> “OnUp - Ôn luyện mỗi ngày”;
+     - Bin vào (Hôm nay, #who có hình đại diện .av): chỉ còn logo (.tagline không hiện), thanh trên vẫn cao 70px;
+     - admin.html (bản lưu trên máy: chỉ báo #noCloud): logo như trên, .brand-sub “Trang admin” không có lớp tagline; gắn tạm một .av vào #who
+       thì “Trang admin” vẫn hiện (luôn hiện, khác khẩu hiệu);
+     - audit ở ba màn (cờ logoOK); ảnh tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png (phần trên của sáu ảnh ghép thành docs/hinh-logo/thanh-tren.jpg). Bản đám mây: kiểm tra “Logo:” của
+       tests/supabase/cloud-e2e.js (trang admin khi chủ app đã đăng nhập, cạnh nút Đăng xuất). */
+  const logo = { problems: [] };
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror logo: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console logo: " + m.text()); });
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => logo.problems.push(`logo ${scheme} · ${label}: ${x}`));
+    const shot = (n) => p.screenshot({ path: OUT + `360/logo-${scheme === "light" ? "sang" : "toi"}-${n}.png` });
+    const bar = () => p.evaluate(() => {
+      const box = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { w: b.width, h: b.height, right: b.right, shown: b.width > 0 && b.height > 0 }; };
+      const tok = (n) => { const d = document.createElement("i"); d.style.color = `var(--${n})`; document.body.appendChild(d); const v = getComputedStyle(d).color; d.remove(); return v; };
+      const a = document.querySelector(".top a.brand"), svg = a && a.querySelector("svg.logo"), sub = a && a.querySelector(".brand-sub");
+      const fill = (sel) => { const e = svg && svg.querySelector(sel); return e ? getComputedStyle(e).fill : ""; };
+      return { top: box(document.querySelector(".top")), brand: box(a), logo: box(svg), sub: box(sub), label: a && a.getAttribute("aria-label"),
+        aria: svg ? svg.getAttribute("aria-hidden") + "," + svg.getAttribute("focusable") : "", ink: fill(".lg-ink") === tok("brand"), sun: fill(".lg-sun") === tok("sun"),
+        line: !!sub && getComputedStyle(sub).borderLeft === `1px solid ${tok("line")}`, subTxt: sub ? sub.textContent : "", tagline: !!sub && sub.classList.contains("tagline"),
+        av: !!document.querySelector("#who .av"), title: document.title, vw: innerWidth, sw: document.documentElement.scrollWidth };
+    });
+    const r = (logo[scheme] = {});
+    await p.goto(BASE + "/"); await p.waitForSelector(".tile");
+    r.login = await bar(); await check("Ai đang học?"); await shot("dang-nhap");
+    await p.click(`.tile[data-u="${ids.Bin}"]`); await p.fill("#pinIn", PINS.Bin); await p.waitForSelector("#today");
+    r.home = await bar(); await check("Hôm nay"); await shot("hom-nay");
+    await p.goto(BASE + "/admin.html"); await p.waitForSelector("#noCloud");
+    r.admin = await bar(); await check("trang admin"); await shot("admin");
+    await p.evaluate(() => { document.querySelector("#who").innerHTML = '<span class="av" aria-hidden="true">🧭</span>'; });
+    r.adminAv = await bar();
+    await c.close();
+  }
+  console.log("logo:", JSON.stringify(logo));
+  const logoOK = !logo.problems.length && ["light", "dark"].every((sc) => { const { login, home, admin, adminAv } = logo[sc];
+    const mark = (x) => !!x.logo && x.logo.shown && Math.abs(x.logo.h - 40) < 0.5 && Math.abs(x.logo.w - 40 * 1044 / 580.5) < 0.5 && x.brand.h >= 44 && x.aria === "true,false"
+      && x.ink && x.sun && Math.round(x.top.h) === 70 && x.brand.right <= x.vw && x.sw <= x.vw;
+    return mark(login) && login.label === "OnUp - Ôn luyện mỗi ngày, về trang chính" && login.title === "OnUp - Ôn luyện mỗi ngày" && !login.av
+      && login.tagline && login.sub.shown && login.subTxt === "Ôn luyện mỗi ngày" && login.line
+      && mark(home) && home.av && home.tagline && !home.sub.shown
+      && mark(admin) && admin.label === "OnUp - Trang admin, về danh sách tài khoản" && !admin.tagline && admin.sub.shown && admin.subTxt === "Trang admin" && admin.line
+      && adminAv.av && adminAv.sub.shown; });
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -8335,13 +8385,13 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const want = ["./", "manifest.webmanifest"].concat(ls("css/", /\.css$/), ls("js/", /\.js$/), ls("data/", /\.js$/), ["data/banks/index.js"], ls("fonts/", /\.(css|woff2)$/), ls("icons/", /\./), ls("icons/avatars/", /\.svg$/),
     fs.readdirSync(ROOT + "modules").map((m) => `modules/${m}/index.html`));
   const swList = { missing: want.filter((f) => !sw.FILES.includes(f)), extra: sw.FILES.filter((f) => !want.includes(f)) };
-  /* Chữ (luật trong CLAUDE.md, “Quy ước code”): Lora (var(--display)) chỉ ở chữ OnUp (.brand) và điểm to (.score) của css/app.css, ở
-     4 bài ôn chỉ .score; các quy tắc đó không ghi tabular-nums (chữ số bằng nhau và dấu phẩy của Lora rộng); h1,h2,h3 có line-height 1.35;
-     css/app.css không ghi độ đậm 800 (chỉ có font 400–700). */
+  /* Chữ (luật trong CLAUDE.md, “Quy ước code”): Lora (var(--display)) chỉ ở điểm to (.score), cả css/app.css lẫn 4 bài ôn (từ Phiên Logo,
+     14/12/2026, logo trên thanh trên là SVG, không còn chữ OnUp bằng Lora ở .brand); các quy tắc đó không ghi tabular-nums (chữ số bằng nhau
+     và dấu phẩy của Lora rộng); h1,h2,h3 có line-height 1.35; css/app.css không ghi độ đậm 800 (chỉ có font 400–700). */
   const fontBad = ["css/app.css"].concat(fs.readdirSync(ROOT + "modules").map((m) => `modules/${m}/index.html`)).flatMap((f) => {
     const css = fs.readFileSync(ROOT + f, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""), bad = [];
     const disp = css.match(/[^{}]*\{[^{}]*var\(--display\)[^{}]*\}/g) || [], sels = disp.map((r) => r.slice(0, r.indexOf("{")).trim()).join();
-    if (sels !== (f === "css/app.css" ? ".brand,.score" : ".score")) bad.push(f + ": Lora ở " + sels);
+    if (sels !== ".score") bad.push(f + ": Lora ở " + sels);
     disp.filter((r) => /tabular-nums/.test(r)).forEach((r) => bad.push(f + ": tabular-nums ở " + r.trim().slice(0, 40)));
     const h = css.match(/(^|\})\s*h1,h2,h3\{[^}]*\}/);
     if (!h || !/line-height:1\.35/.test(h[0])) bad.push(f + ": h1,h2,h3 chưa có line-height 1.35");
@@ -8387,6 +8437,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await off.route("**/*", (r) => r.abort("internetdisconnected"));
   await (await off.newCDPSession(op)).send("Network.clearBrowserCache");
   await op.reload(); await op.waitForSelector(`.tile[data-u="${ids.Bin}"]`, { timeout: 5000 }).catch(() => {});
+  /* Font đã tải ở màn đăng nhập khi mất mạng (đệm của service worker): chỉ còn Noto Sans. Trước Phiên Logo (14/12/2026) chữ OnUp trên thanh
+     trên viết bằng Lora nên có cả "Lora,Noto Sans"; logo nay là SVG, màn này không còn chữ nào dùng Lora (Lora chỉ ở điểm to .score của màn
+     kết quả), trình duyệt không tải file Lora. File Lora vẫn trong FILES của sw.js (bước này so FILES với thư mục fonts/). */
   const offFonts = await op.evaluate(async () => { await document.fonts.ready; return [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family))].sort().join(); });
   const ol = { login: !!(await op.$(`.tile[data-u="${ids.Bin}"]`)), fonts: offFonts };
   await op.click(`.tile[data-u="${ids.Bin}"]`); await op.fill("#pinIn", PINS.Bin); await op.waitForTimeout(400);
@@ -8411,7 +8464,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("offline:", ol, "font rules:", fontBad, "sw list:", swList, "sw version:", sw.VERSION, "cache:", cache.names, cache.urls.length, "new version:", bump, "sw requests:", swSeen.length, "leaked:", leaked);
   const offlineOK = !swList.missing.length && !swList.extra.length && !fontBad.length && cache.names.join() === sw.VERSION && cache.urls.length === sw.FILES.length && cache.urls.every((u) => u.startsWith(BASE + "/"))
     && bump.keys === sw.VERSION && bump.n === sw.FILES.length + 2 && bump.tv === "/* ban-cu */" && bump.toan && bump.index !== "/* ban-cu */" && bump.cu === null
-    && swSeen.length > 0 && !leaked.length && ol.login && ol.fonts === "Lora,Noto Sans" && ol.who === "Bin" && /Global Success 4/.test(ol.play) && ol.quiz && ol.keptTv && ol.notOpened && ol.other;
+    && swSeen.length > 0 && !leaked.length && ol.login && ol.fonts === "Noto Sans" && ol.who === "Bin" && /Global Success 4/.test(ol.play) && ol.quiz && ol.keptTv && ol.notOpened && ol.other;
 
   step("service worker: one set of files per page load (L19)");
   /* Service worker đã cài. Mọi file của app chậm 6 giây: trang vẫn hiện trước 6 giây (cả bộ lấy từ đệm), không lỗi JS,
@@ -8457,7 +8510,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

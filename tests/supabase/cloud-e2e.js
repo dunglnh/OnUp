@@ -464,7 +464,7 @@ async function run(browser, scheme) {
   await p.goto(BASE + "/#/quiz/toan4-ck1-de1"); await wait(p);
   c.ux1.quizTabs = !(await p.$("#tabbar")); // màn đề không có thanh tab
   await p.click("#qPractice");
-  // UX5 (X5): trong lúc làm đề, thanh trên chỉ còn chữ OnUp (không hình đại diện); ôn luyện giữ "← Thoát", tiến độ "Câu 1/25"
+  // UX5 (X5): trong lúc làm đề, thanh trên chỉ còn logo (không hình đại diện); ôn luyện giữ "← Thoát", tiến độ "Câu 1/25"
   const topBar = () => p.evaluate(() => { const av = document.querySelector("#who .av"); return { quizzing: document.body.classList.contains("quizzing"), av: !!av && av.getBoundingClientRect().width > 0 }; });
   c.ux5 = { run: await topBar(), exit: await text(p, "#qzExit"), prog: await text(p, "#qzProg") };
   c.ux1.label = await p.$$eval(".qcard .label", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ")).join("|")); // một dòng nhãn "Toán · chủ đề"
@@ -1133,6 +1133,12 @@ async function run(browser, scheme) {
   ad.stats = await a.$$eval("#stats .stat", (s) => s.map((x) => x.querySelector("b").textContent + " " + x.querySelector("span").textContent).join(" | "));
   ad.byGrade = await text(a, "#byGrade");
   ad.rows = await rows();
+  /* Logo (Phiên Logo, 14/12/2026): thanh trên của trang admin có logo SVG cao 40px, rồi dòng “Trang admin” (không phải khẩu hiệu .tagline
+     của trang học, nên luôn hiện), cả hàng nằm bên trái nút Đăng xuất; audit của ảnh c18 bắt chữ đè, chữ tràn ở 360px. */
+  ad.brand = await a.evaluate(() => { const svg = document.querySelector(".top a.brand svg.logo"), sub = document.querySelector(".top a.brand .brand-sub"), out = document.querySelector("#who #outBtn");
+    const b = (e) => e.getBoundingClientRect();
+    return !!svg && Math.abs(b(svg).height - 40) < 0.5 && !!sub && b(sub).width > 0 && sub.textContent === "Trang admin" && !sub.classList.contains("tagline")
+      && !!out && b(document.querySelector(".top a.brand")).right <= b(out).left; });
   await shot(a, "c18-admin-danh-sach");
   await a.fill("#q", "BIN"); ad.search = await rows();
   await a.fill("#q", "khong-co-ai"); ad.none = await text(a, "#accList");
@@ -1356,7 +1362,7 @@ async function run(browser, scheme) {
     "UX1: màn kết quả có lời khen, nút “Ôn lại N câu sai”, câu sai thu gọn; lượt ôn lại chỉ gồm câu sai và không gửi thêm kết quả lên máy chủ":
       /^(Xuất sắc|Giỏi lắm|Khá tốt|Được rồi|Chưa sao), Bin[!.]/.test(c.ux1.result.praise) && c.ux1.result.retry === `Ôn lại ${c.ux1.result.n} câu sai` && c.ux1.result.n > 0 && c.ux1.result.closed && c.ux1.result.again === "Làm lại cả đề"
       && c.ux1.retryChip === `Câu 1/${c.ux1.result.n}` && /· Ôn lại câu sai /.test(c.ux1.retryResult) && /Lượt ôn lại câu sai không lưu điểm\./.test(c.ux1.retryResult) && c.ux1.retryServer,
-    "UX5: làm đề tập trung (thanh trên chỉ còn chữ OnUp, màn kết quả có lại); làm như thi có “Nộp bài”, “Còn 40:00”; màn mở đề có thẻ “Lần trước” và hai thẻ cách làm":
+    "UX5: làm đề tập trung (thanh trên chỉ còn logo, màn kết quả có lại); làm như thi có “Nộp bài”, “Còn 40:00”; màn mở đề có thẻ “Lần trước” và hai thẻ cách làm":
       c.ux5.run.quizzing && !c.ux5.run.av && c.ux5.exit === "← Thoát" && c.ux5.prog === "Câu 1/25" && !c.ux5.result.quizzing && c.ux5.result.av
       && /^Lần trước: \d+(,\d+)?\/25 câu đúng$/.test(c.ux5.prev) && c.ux5.modes === "Ôn luyện,Làm như thi · 40 phút"
       && c.ux5.exam.submit === "Nộp bài" && !c.ux5.exam.exit && /^Còn (40:00|39:5\d)$/.test(c.ux5.exam.timer) && c.ux5.exam.top.quizzing && !c.ux5.exam.top.av,
@@ -1501,6 +1507,7 @@ async function run(browser, scheme) {
     "service worker không đệm, không gửi request ra ngoài app": cached.length > 0 && cached.every((u) => u.startsWith(BASE + "/")) && swOut.length === 0,
     "admin: tài khoản gia đình thấy “Không có quyền”; sai mật khẩu thì báo": /Không có quyền/.test(ad.noPerm) && /chưa đúng/.test(ad.wrong),
     "admin: phiên chỉ trong thẻ, riêng với trang học; tải lại vẫn đăng nhập": ad.session && ad.appSeparate,
+    "Logo: trang admin có logo SVG cao 40px, dòng “Trang admin” luôn hiện, bên trái nút Đăng xuất": ad.brand,
     "admin: số liệu nhanh (tài khoản, dùng trong 7 ngày, hồ sơ con theo khối)": ad.stats === "2 tài khoản | 1 dùng trong 7 ngày | 3 hồ sơ con" && /Lớp 4: 1/.test(ad.byGrade) && /Lớp 6: 2/.test(ad.byGrade),
     "admin: danh sách; tìm theo tên đăng nhập, tên (không dấu), ghi chú; lọc tài khoản đang khóa": ad.rows === "nha.na,nha.bin" && ad.search === "nha.bin" && /Không thấy/.test(ad.none)
       && ad.lockedOnly === "nha.bin" && ad.noteSearch === "nha.bin" && ad.foldSearch === "nha.bin",
