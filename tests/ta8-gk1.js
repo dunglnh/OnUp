@@ -10,12 +10,15 @@
 //   Pronunciation nào trong data/banks/8-ta.js (đề “Ôn chủ đề” rút chung câu của bốn kho Tiếng Anh 8), từ của bài luyện âm (A Closer Look 1
 //   của Unit 1–3) và Review 1 của sách (SACH_AM);
 // - Unit 1 (tr. 11): động từ chỉ sự yêu thích chỉ đi với V-ing (CHI_ING: dislike, enjoy, detest, fancy) hay đi được với cả V-ing và to V
-//   (CA_HAI: love, like, hate, prefer); nhận lời mời (Communication tr. 12);
-// - Unit 2 (tr. 21): so sánh hơn của trạng từ theo bảng SSA (more carefully, more loudly; late → later, high → higher, soon → sooner;
-//   well → better); cần trạng từ, không dùng tính từ (TINH_TU: more quiet, more clear, more easy là sai); khen, đáp lời khen (Communication tr. 22);
+//   (CA_HAI: love, like, hate, prefer), sau be into, keen on, interested in là V-ing; mỗi câu một động từ, một cụm, không trùng động từ mà
+//   lời giải của kho cuối kì I đã nêu luật (enjoy, detest, dislike, fancy, hate, crazy about, would like); nhận lời mời (Communication tr. 12);
+// - Unit 2 (tr. 21): so sánh hơn của trạng từ theo bảng SSA (more carefully; late → later, soon → sooner, long → longer; well → better,
+//   much → more, little → less), cần trạng từ, không dùng tính từ (TINH_TU: more quiet là sai; ssThan chấm câu tìm lỗi, câu sắp xếp, câu
+//   đúng/sai 4 ý); mỗi câu một trạng từ; khen (mọi lựa chọn là lời khen, chỉ một hợp chi tiết của lời đáp), đáp lời khen (lời đáp khiêm tốn
+//   KHIEM_TON, vì người khen nói lại “I mean it”) (Communication tr. 22);
 // - Unit 3 (tr. 31): câu đơn (một mệnh đề), câu ghép (hai mệnh đề nối bằng “, and / but / or / so / for” hay “; however, / therefore, /
-//   otherwise,”), gộp hai câu thành câu đơn hay câu ghép theo quan hệ ý (QUAN); lời đề nghị Can / Could you …, please? và đáp lời
-//   (Communication tr. 32);
+//   otherwise,”), or nối hai lựa chọn, for nêu lí do (LY_DO), gộp hai câu thành câu đơn hay câu ghép theo quan hệ ý (QUAN); lời đề nghị
+//   Can / Could you …, please? (lời đáp Here you are: nhờ đưa ngay một vật) và đáp lời đề nghị (Communication tr. 32);
 // - câu sắp xếp: mảnh đầu viết hoa, mảnh cuối có dấu chấm, lời giải ghi lại cả câu, câu đúng luật; câu tìm lỗi sai: các lựa chọn là các
 //   phần của câu, sửa phần sai theo luật thì thành câu ghi trong lời giải; câu đúng/sai 4 ý ngữ pháp: từng câu chấm theo luật.
 // Câu từ vựng: đáp án là từ của Unit trong TU, mỗi từ đúng một câu. Ô Biết chỉ có câu từ vựng; mỗi ô Hiểu, Vận dụng của Unit rút 2 câu,
@@ -121,7 +124,7 @@ assert.ok(Math.max(...Object.values(kieu)) === 1, "kiểu Đ/S của các câu �
 assert.ok(kho.every((q) => ["mc", "tf4", "fill", "order"].includes(q.type)), "chỉ dùng trắc nghiệm, đúng/sai 4 ý, trả lời ngắn (điền), sắp xếp");
 ["fill", "order"].forEach((t) => assert.ok(kho.filter((q) => q.type === t).length >= 3, "có ít nhất 3 câu dạng " + t));
 const LOI = /^Which part of the sentence is wrong\? “([^”]+)”$/, GAN = /^Choose the sentence closest in meaning: “([^”]+)”$/;
-const DUNG = "Is each sentence grammatically correct?", GHEP_HOI = "Is each sentence a compound sentence?";
+const DUNG = "Is each sentence grammatically correct?";
 assert.ok(kho.filter((q) => LOI.test(q.q)).length >= 3, "có câu tìm lỗi sai");
 assert.ok(kho.filter((q) => GAN.test(q.q)).length >= 3, "có câu chọn câu đồng nghĩa (viết lại câu)");
 // lời giải không nói “option A”, “the second sentence”: app xáo phương án
@@ -226,10 +229,10 @@ assert.deepEqual(AM.filter((a) => !daHoi.has(a)), [], "mỗi âm của Book map 
 /* ---------- ngữ pháp: tính lại đáp án ---------- */
 const mot = (s) => s.toLowerCase().replace(/[’]/g, "'");
 // động từ: nguyên mẫu → [ngôi thứ ba số ít, quá khứ, V-ing]
-const DT = { get: ["gets", "got", "getting"], dance: ["dances", "danced", "dancing"], fish: ["fishes", "fished", "fishing"], go: ["goes", "went", "going"],
-  stay: ["stays", "stayed", "staying"], grow: ["grows", "grew", "growing"], walk: ["walks", "walked", "walking"], make: ["makes", "made", "making"],
-  wash: ["washes", "washed", "washing"], read: ["reads", "read", "reading"], play: ["plays", "played", "playing"], watch: ["watches", "watched", "watching"],
-  cook: ["cooks", "cooked", "cooking"], sing: ["sings", "sang", "singing"], visit: ["visits", "visited", "visiting"] };
+const DT = { dance: ["dances", "danced", "dancing"], go: ["goes", "went", "going"], stay: ["stays", "stayed", "staying"], grow: ["grows", "grew", "growing"],
+  walk: ["walks", "walked", "walking"], make: ["makes", "made", "making"], read: ["reads", "read", "reading"], play: ["plays", "played", "playing"],
+  watch: ["watches", "watched", "watching"], cook: ["cooks", "cooked", "cooking"], sing: ["sings", "sang", "singing"], bake: ["bakes", "baked", "baking"], take: ["takes", "took", "taking"],
+  fix: ["fixes", "fixed", "fixing"], travel: ["travels", "travelled", "travelling"], learn: ["learns", "learned", "learning"] };
 const DANG = new Map();
 Object.entries(DT).forEach(([v, [s3, qk, ing]]) => { DANG.set(v, [v, "base"]); DANG.set(s3, [v, "s3"]); if (!DANG.has(qk)) DANG.set(qk, [v, "past"]); DANG.set(ing, [v, "ing"]); });
 // Unit 1 (tr. 11): động từ chỉ sự yêu thích chỉ đi với V-ing, hay đi được với cả V-ing và to V; giới từ + V-ing
@@ -243,7 +246,7 @@ const thichDung = (s) => {
       if (sau === "to") return CA_HAI.includes(v) && DANG.has(w[i + 2]) && DANG.get(w[i + 2])[1] === "base";
       if (DANG.has(sau)) return DANG.get(sau)[1] === "ing";
     }
-    if (["about", "of", "in", "on"].includes(x) && DANG.has(sau)) return DANG.get(sau)[1] === "ing";
+    if (["about", "of", "in", "on", "into"].includes(x) && DANG.has(sau)) return DANG.get(sau)[1] === "ing";
     return true;
   });
 };
@@ -251,50 +254,51 @@ const thichDung = (s) => {
 const NHAN_LOI = /^(Yes, I'd love to\.|That's great\. Thanks\.|Sounds great!)$/;
 const nhanLoi = (q) => { const d = q.o.filter((o) => NHAN_LOI.test(o)); assert.equal(d.length, 1, "đúng một lời nhận lời mời: " + ten.get(q)); return d[0]; };
 // Unit 2 (tr. 21): so sánh hơn của trạng từ; tính từ không thay được trạng từ
-const SSA = { well: "better", late: "later", high: "higher", soon: "sooner", carefully: "more carefully", frequently: "more frequently",
-  loudly: "more loudly", clearly: "more clearly", quietly: "more quietly", easily: "more easily", slowly: "more slowly", quickly: "more quickly", fast: "faster", hard: "harder",
-  early: "earlier", badly: "worse" };
-const SS = Object.values(SSA), TINH_TU = { quiet: "quietly", clear: "clearly", easy: "easily" };
-// câu có so sánh hơn của trạng từ: “more X” phải là dạng trong bảng; “Xer than” phải là dạng trong bảng
-const ssCau = (s) => { const t = mot(s), a = /\bmore (\w+)\b/.exec(t), b = /\b(\w+er) than\b/.exec(t);
-  if (a) return SS.includes("more " + a[1]);
-  return !b || SS.includes(b[1]); };
-const KHEN = /^What an? [a-z ]+!$/, DAP_KHEN = /^(Oh, )?(thank you|thanks)\b/i;
+const SSA = { well: "better", badly: "worse", much: "more", little: "less", late: "later", high: "higher", soon: "sooner", long: "longer", fast: "faster",
+  hard: "harder", early: "earlier", carefully: "more carefully", frequently: "more frequently", quietly: "more quietly", slowly: "more slowly", quickly: "more quickly" };
+const SS = Object.values(SSA), TINH_TU = { quiet: "quietly" };
+// câu có so sánh hơn của trạng từ: hai chữ đứng trước than: “… more than”, “… less than” (much → more, little → less); “more X than” thì
+// more X phải là dạng trong bảng; “Xer than” thì Xer phải là dạng trong bảng (không có more soon, more much, more quiet, littler)
+const ssThan = (s) => { const m = /\b([a-z']+) ([a-z']+) than\b/.exec(mot(s)); if (!m) return true; const [, a, b] = m;
+  if (b === "more" || b === "less") return a !== "more";
+  if (a === "more") return SS.includes("more " + b);
+  return !/er$/.test(b) || SS.includes(b); };
+const KHEN = /^What an? [a-z ]+!$/, DAP_KHEN = /^(Oh, )?(thank you|thanks)\b/i, KHIEM_TON = /\bnot that good\b/;
 // Unit 3 (tr. 31): câu ghép: hai mệnh đề độc lập nối bằng liên từ (for, and, but, or, so) sau dấu phẩy, hay trạng từ liên kết (however,
 // therefore, otherwise) sau dấu chấm phẩy; câu đơn: một mệnh đề (không câu ghép, không mệnh đề phụ)
 const ghep = (s) => /, (and|but|or|so|for) /.test(s) || /; (however|therefore|otherwise), /.test(s);
 const cauDon = (s) => !ghep(s) && !/\b(because|when|while|if|unless)\b/i.test(s);
-const QUAN = { "tương phản": ["but", "however"], "kết quả": ["so", "therefore"], "nếu không": ["or", "otherwise"] };
+const QUAN = { "tương phản": ["but", "however"], "kết quả": ["so", "therefore"], "nếu không": ["or", "otherwise"], "lựa chọn": ["or", null], "lí do": ["for", null] };
+// vế sau là lí do của vế trước (đọc tay)
+const LY_DO = { "Nam put on his coat": "it was very cold outside" };
 const DE_NGHI = /^(Could|Can) you [a-z]+ .+, please\?$/, DAP_DE_NGHI = /^(Certainly|Sure|Of course)\.$/;
 const CHECKS = [
-  // Unit 1: động từ chỉ sự yêu thích + V-ing / to V; nhận lời mời
-  { ng: 1, has: "dislike ___ (get) up early", right: (q) => { assert.ok(CHI_ING.includes(gocThich(/(\w+) ___/.exec(q.q)[1])), "động từ chỉ đi với V-ing"); return DT.get[2]; } },
+  // Unit 1: mỗi câu một động từ, một cụm chỉ sự yêu thích (like, love, prefer; be into, keen on, interested in), không trùng động từ mà lời
+  // giải của kho cuối kì I đã nêu luật (enjoy, detest, dislike, fancy, hate, crazy about, would like; lượt rà độc lập của Phiên N8-gk1-ta)
+  { ng: 1, has: "My cousins like ___ (bake)", right: (q) => { assert.ok(CA_HAI.includes(gocThich(/(\w+) ___/.exec(q.q)[1])), "động từ đi được với cả V-ing và to V"); assert.deepEqual(q.ans, [DT.bake[2], "to bake"], "nhận cả hai cách viết"); return DT.bake[2]; } },
   { has: "Would you like to play chess with me", right: nhanLoi },
-  { ng: 1, has: "My uncle enjoys to fish", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("enjoys to fish", "enjoys " + DT.fish[2]); assert.ok(!thichDung(c) && thichDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "enjoys to fish"; } },
-  { ng: 1, has: "enjoys ___ (dance)", right: (q) => { assert.ok(CHI_ING.includes(gocThich(/(\w+) ___/.exec(q.q)[1])), "động từ chỉ đi với V-ing"); return DT.dance[2]; } },
-  { ng: 1, has: "", order: "My grandparents", right: (q) => { const c = q.o.join(" "); assert.ok(thichDung(c) && /\bprefer to grow\b/.test(c), "prefer + to V đúng luật"); return null; } },
+  { ng: 1, has: "My brother is keen on fix", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("keen on fix", "keen on " + DT.fix[2]); assert.ok(!thichDung(c) && thichDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "keen on fix"; } },
+  { ng: 1, has: "My little sister loves ___ to music", right: (q) => { const d = q.o.filter((o) => thichDung(q.q.replace("___", o))); assert.equal(d.length, 1, "đúng một lựa chọn đúng luật"); return d[0]; } },
+  { ng: 1, has: "", order: "Our family", right: (q) => { const c = q.o.join(" "); assert.ok(thichDung(c) && /\bprefers to travel\b/.test(c), "prefer + to V đúng luật"); return null; } },
   { has: "Would you like to watch the football match", right: (q) => { assert.ok(/What time should I come\?/.test(q.q), "lời sau hỏi giờ: đã nhận lời"); return nhanLoi(q); } },
-  { ng: 1, has: "Nam doesn't like going to bed late", right: (q) => {
-    const want = GAN.exec(q.q)[1].replace("doesn't like", "dislikes");
-    assert.deepEqual(q.o.filter((o) => thichDung(o) && /\bdislikes\b/.test(o)), [want], "đúng một câu cùng nghĩa (không thích), đúng luật"); return want;
-  } },
-  { ng: 1, has: "so she fancies to visit", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("fancies to visit", "fancies " + DT.visit[2]); assert.ok(!thichDung(c) && thichDung(dung) && q.x.includes(dung), "hate + to V đúng, fancy chỉ đi với V-ing; câu sửa có trong lời giải"); return "fancies to visit"; } },
-  // Unit 2: so sánh hơn của trạng từ; khen, đáp lời khen
-  { ng: 1, has: "my grandma sleeps ___ than before", right: (q) => { assert.deepEqual(q.o.filter((o) => SS.includes(o)), [SSA.well], "đúng một dạng so sánh hơn trong bảng"); return SSA.well; } },
-  { has: "Thank you. My grandmother made it for me.", right: (q) => { const d = q.o.filter((o) => KHEN.test(o)); assert.equal(d.length, 1, "đúng một lời khen"); return d[0]; } },
-  { ng: 1, has: "", order: "My grandmother", right: (q) => { const c = q.o.join(" "); assert.ok(ssCau(c) && c.includes(" " + SSA.carefully + " than "), "so sánh hơn của trạng từ dài: more + trạng từ"); return null; } },
-  { ng: 1, has: "the sun goes down ___", right: (q) => { assert.deepEqual(q.o.filter((o) => SS.includes(o)), [SSA.late], "đúng một dạng so sánh hơn trong bảng"); return SSA.late; } },
-  { ng: 1, has: "more quiet than their parents", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("more quiet than", SSA[TINH_TU.quiet] + " than"); assert.ok(!ssCau(c) && ssCau(dung) && q.x.includes(dung), "cần trạng từ; câu sửa có trong lời giải"); return "more quiet"; } },
-  { has: "You sing really well, Mai!", right: (q) => { const d = q.o.filter((o) => DAP_KHEN.test(o)); assert.equal(d.length, 1, "đúng một lời đáp lời khen"); return d[0]; } },
-  { ng: 1, has: "the river rose ___ (high)", right: (q) => SSA[/\((\w+)\)/.exec(q.q)[1]] },
-  { ng: 1, has: DUNG, tf4: "My uncle speaks", right: (q) => q.o.map(ssCau) },
-  // Unit 3: câu đơn, câu ghép; đề nghị, đáp lời đề nghị
+  { ng: 1, has: "Nam thinks taking photos is boring", right: (q) => { const d = q.o.filter((o) => thichDung(o) && /\bisn't into\b/.test(o)); assert.equal(d.length, 1, "đúng một câu cùng nghĩa (không thích), đúng luật"); return d[0]; } },
+  { ng: 1, has: "My sister is interested in learn", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("interested in learn", "interested in " + DT.learn[2]); assert.ok(!thichDung(c) && thichDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "interested in learn"; } },
+  // Unit 2: mỗi câu một trạng từ (well, late, little; carefully, quietly; soon, much, long); khen, đáp lời khen
+  { ng: 1, has: "my grandma sleeps ___ (well)", right: (q) => SSA[/\((\w+)\)/.exec(q.q)[1]] },
+  { has: "Thanks! I made it from an old T-shirt.", right: (q) => { q.o.forEach((o) => assert.ok(KHEN.test(o), "mọi lựa chọn là lời khen: " + o)); const d = q.o.filter((o) => /\b(bag|hat|dress|scarf)\b/.test(o)); assert.equal(d.length, 1, "chỉ một thứ làm được từ áo phông cũ"); return d[0]; } },
+  { ng: 1, has: "", order: "My grandmother", right: (q) => { const c = q.o.join(" "); assert.ok(ssThan(c) && c.includes(" " + SSA.carefully + " than "), "so sánh hơn của trạng từ dài: more + trạng từ"); return null; } },
+  { ng: 1, has: "the sun goes down ___ than in winter", right: (q) => { assert.deepEqual(q.o.filter((o) => SS.includes(o)), [SSA.late], "đúng một dạng so sánh hơn trong bảng"); return SSA.late; } },
+  { ng: 1, has: "more quiet than their parents", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("more quiet than", SSA[TINH_TU.quiet] + " than"); assert.ok(!ssThan(c) && ssThan(dung) && q.x.includes(dung), "cần trạng từ; câu sửa có trong lời giải"); return "more quiet"; } },
+  { has: "You sing really well, Mai!", right: (q) => { assert.ok(/I mean it\./.test(q.q), "người khen nói lại: người được khen đã khiêm tốn"); q.o.forEach((o) => assert.ok(DAP_KHEN.test(o), "mọi lựa chọn mở đầu bằng lời cảm ơn: " + o)); const d = q.o.filter((o) => KHIEM_TON.test(o)); assert.equal(d.length, 1, "đúng một lời đáp khiêm tốn"); return d[0]; } },
+  { ng: 1, has: "she uses her car ___ (little)", right: (q) => SSA[/\((\w+)\)/.exec(q.q)[1]] },
+  { ng: 1, has: DUNG, tf4: "The rain stopped", right: (q) => q.o.map(ssThan) },
+  // Unit 3: câu đơn, câu ghép; or (lựa chọn), for (lí do), so (kết quả); đề nghị, đáp lời đề nghị
   { ng: 1, has: "Which sentence is a simple sentence?", right: (q) => { const d = q.o.filter(cauDon); assert.equal(d.length, 1, "đúng một câu đơn"); return d[0]; } },
   { has: "Could you turn down the music, please?", right: (q) => { const d = q.o.filter((o) => DAP_DE_NGHI.test(o)); assert.equal(d.length, 1, "đúng một lời nhận lời đề nghị"); return d[0]; } },
-  { ng: 1, has: "", order: "My cousin is a member", right: (q) => { const c = q.o.join(" "); assert.ok(ghep(c) && /, and she /.test(c), "câu ghép: hai mệnh đề nối bằng and"); return null; } },
-  { ng: 1, has: "Which sentence is a compound sentence?", right: (q) => { const d = q.o.filter(ghep); assert.equal(d.length, 1, "đúng một câu ghép"); return d[0]; } },
-  { ng: 1, has: GHEP_HOI, tf4: "Nam and his friends", right: (q) => q.o.map(ghep) },
-  { has: "Sure. Here you are.", right: (q) => { const d = q.o.filter((o) => DE_NGHI.test(o)); assert.equal(d.length, 1, "đúng một lời đề nghị"); return d[0]; } },
+  { ng: 1, has: "", order: "My cousin", right: (q) => { const c = q.o.join(" "); assert.ok(ghep(c) && /, and she /.test(c), "câu ghép: hai mệnh đề nối bằng and"); return null; } },
+  { ng: 1, has: "Which sentence gives a choice between two things?", right: (q) => { const d = q.o.filter((o) => ghep(o) && o.includes(", " + QUAN["lựa chọn"][0] + " ")); assert.equal(d.length, 1, "đúng một câu ghép nối hai lựa chọn bằng or"); return d[0]; } },
+  { ng: 1, has: "Nam put on his coat, ___ it was very cold outside.", right: (q) => { const [a, b] = q.q.replace(/\.$/, "").split(", ___ "); assert.equal(LY_DO[a], b, "vế sau là lí do của vế trước (bảng LY_DO)"); return QUAN["lí do"][0]; } },
+  { has: "Sure. Here you are.", right: (q) => { assert.ok(q.o.every((o) => /, please\?$/.test(o)), "mọi lựa chọn là câu hỏi lịch sự"); const d = q.o.filter((o) => DE_NGHI.test(o) && /^(Could|Can) you (pass|give|hand) me\b/.test(o)); assert.equal(d.length, 1, "đúng một lời nhờ đưa ngay một vật (Here you are)"); return d[0]; } },
   { ng: 1, has: "Phong joined the science club. His best friend joined it too.", right: (q) => {
     const m = /^(\w+) joined the (.+)\. His best friend joined it too\.$/.exec(GAN.exec(q.q)[1]), want = `${m[1]} and his best friend joined the ${m[2]}.`;
     assert.ok(cauDon(want), "hai người cùng làm một việc: gộp thành câu đơn có chủ ngữ ghép"); return want;
@@ -317,7 +321,7 @@ CHECKS.forEach((c) => {
   assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
 });
 // câu nào cũng đã tính lại, trừ câu từ vựng (kiểm tra theo từ của sách ở dưới), câu Reading
-const TU = { 1: ["recipes", "comedy", "mental", "creativity", "ingredients", "contest", "occasions", "interested", "memory", "relatives", "paper flowers", "save money", "patient"],
+const TU = { 1: ["recipes", "comedy", "mental", "creativity", "ingredients", "contest", "occasions", "physical", "memory", "relatives", "paper flowers", "save money", "patient"],
   2: ["cattle", "poultry", "cultivate", "paddy fields", "vast", "unloaded", "surrounded", "dry", "peaceful", "herd"],
   3: ["log on", "talkative", "mature", "participate", "social media", "peers", "comment", "sensitive", "schoolwork", "tolerant"] };
 const GOC = { "paddy fields": "paddy" }; // chữ tìm trong trang sách
@@ -437,15 +441,19 @@ const chungCD = (t) => (/^Unit /.test(t) ? CK1 : KHAC8).map((x) => x.q).filter((
 }
 const loCD = TOPICS.flatMap((t) => doLo(kho.concat(chungCD(t)).filter((q) => q.topic === t), tenCD, (a, b) => ten.has(a) || ten.has(b), t === "Reading")).filter((s) => !lo.includes(s));
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề của các kho Tiếng Anh 8 khác (đề “Ôn chủ đề”, xem tay):\n" + loCD.join("\n"));
-const DA_XEM_CHU_DE = [];
+// dòng của tests/soat-nhap.js (dò đáp án một từ ngữ pháp ở mọi chữ, cả lựa chọn sai của câu kia) đã xem tay: đáp án for (liên từ nêu lí do) của
+// câu Unit 3 có ở câu kho cuối kì I chỉ là giới từ (ask … for advice, use my calculator for the test, late for the concert) hay là lựa chọn
+// sai của câu chọn liên từ but; bộ dò của script này dò cụm “for it” nên không báo các dòng này.
+const DA_XEM_CHU_DE = ["ta8-ck1-de1#10 → ta8-gk1-de2#21: for", "ta8-ck1-de1#11 → ta8-gk1-de2#21: for", "ta8-ck1-ngau-nhien#22 → ta8-gk1-de2#21: for",
+  "ta8-ck1-ngau-nhien#23 → ta8-gk1-de2#21: for"];
 assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án có ở câu cùng chủ đề của kho khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
   const a = cauCua("Grandma keeps all her ___"), e = cauCua("We saw a ___ and laughed");
   const gia = Object.assign({}, e, { x: e.x + " My grandma writes her recipes in a notebook." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: recip$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
-  const c = cauCua("enjoys ___ (dance)"), gia2 = Object.assign({}, e, { x: e.x + " After the film, we went dancing." });
-  assert.ok(doLo([c, gia2], (q) => q.topic).some((s) => /: danc$/.test(s)), "bộ dò phải bắt được đáp án là động từ (bỏ đuôi -ing) ở lời giải câu khác");
+  const c = cauCua("My cousins like ___ (bake)"), gia2 = Object.assign({}, e, { x: e.x + " After the film, we went home and started baking." });
+  assert.ok(doLo([c, gia2], (q) => q.topic).some((s) => /: baking$/.test(s)), "bộ dò phải bắt được đáp án là động từ dạng -ing ở lời giải câu khác");
   const hoi = { topic: "Unit 3 · Teenagers", type: "mc", q: "Hoa was very tired, ___ she went to bed early.", o: ["so", "but", "or", "for"], x: "Going to bed early is the result, so we use so.", lv: 2 };
   const gia2b = Object.assign({}, e, { x: e.x + " It rained, so she stayed at home." });
   assert.ok(doLo([hoi, gia2b], (q) => q.topic).some((s) => /: so she$/.test(s)), "bộ dò phải bắt được đáp án một từ ngữ pháp cùng chữ sau nó");
