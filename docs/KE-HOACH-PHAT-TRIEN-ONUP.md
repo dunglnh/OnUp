@@ -34,7 +34,7 @@ Xem nhanh tiến độ ở đây. Phiên làm đề xong thì sửa ô của kh�
 | 7 | ✓ PR #414 | ✓ | ✓ | ✓ | ✓ | — | ✓ RS7 |
 | 8 | ✓ PR #439 | ✓ | ✓ | ✓ | ✓ | — | ✓ RS8 |
 | 9 | ✓ PR #258 | ✓ | ✓ | ✓ | ✓ | vào 10: Toán ✓, Ngữ văn ✓, Tiếng Anh hoãn (0/3) | ✓ RS9 |
-| 10 | chưa | 0/7 | 0/7 | 0/7 | 0/7 | — | RS10 chưa |
+| 10 | chưa | 0/7 | 0/7 | 1/7 | 0/7 | — | RS10 chưa |
 | 11 | chưa | 0/7 | 0/7 | 0/7 | 0/7 | — | RS11 chưa |
 | 12 | ✓ PR #334 | ✓ | ✓ | ✓ | ✓ | tốt nghiệp ✓ (11 môn, 80 đề) | ✓ RS12 |
 
@@ -47,7 +47,7 @@ Lời giao việc: mọi phiên còn lại của lớp 7, 8, giữa kì II, cu�
 | Lớp 9 đủ đề, bật khối | 15/11/2026 | ✓ 2/11/2026 (trừ đề thi thử vào 10 Tiếng Anh, hoãn) |
 | Lớp 12, 5 đủ đề, bật khối | 10/12/2026 | ✓ 6/12/2026 |
 | Lớp 7, 8 đủ đề, rà soát, bật khối | 31/12/2026 | ✓ 14/12/2026 (50/50 phiên; đã rà, bật khối ở RS7, RS8; giữa kì I lớp 7, 8 là kì đã thi, đề dùng cho năm học 2027–2028) |
-| Lớp 10, 11 đủ đề, rà soát, bật khối | 20/1/2027 (dự phòng đến 28/2/2027) | 0/58; giữ nhịp thì xong khoảng 20–25/1/2027 |
+| Lớp 10, 11 đủ đề, rà soát, bật khối | 20/1/2027 (dự phòng đến 28/2/2027) | 1/58; giữ nhịp thì xong khoảng 20–25/1/2027 |
 | Đủ đề lớp 4–12, rà xong (mốc chủ app) | 28/2/2027 | |
 | Mở dùng thử | đầu tháng 3/2027 | trước đó G0, B1 (tháng 2/2027) |
 | Mở bán | tháng 6/2027 | trước đó B2, B4, G1 (xong trước 31/5/2027) |
@@ -488,7 +488,7 @@ Mỗi dòng là **một phiên Claude Code riêng** (mở claude.ai/code, chọn
 
 | Thứ tự | Hạn | Phiên | Cần trước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 20/1/2027 (dự phòng đến 28/2/2027) | Lớp 10, 11 (mỗi khối 28 phiên làm đề); RS10, RS11; sửa lỗi các phiên rà soát tìm ra. Mỗi khối giữa kì II, cuối năm, rà soát, rồi cuối kì I, giữa kì I. Hàng đợi (sau các phiên lớp 7, 8): N10-gk2-* (7, lượt PO 11/12/2026), N10-ck2-* (7), RS10 (lượt PO 12/12/2026), N11-gk2-* (7, lượt PO 14/12/2026). Chưa có lời giao việc: lớp 11 cuối năm, RS11; lớp 10, 11 cuối kì I, giữa kì I (kì đã thi, sau RS11; lượt PO sau) | UX20 (trước khi bật khối) | xong là đủ đề lớp 4–12 và rà xong; phần dự phòng cho sửa lỗi, rà đề, nghỉ Tết |
+| 1 | 20/1/2027 (dự phòng đến 28/2/2027) | Lớp 10, 11 (mỗi khối 28 phiên làm đề); RS10, RS11; sửa lỗi các phiên rà soát tìm ra. Mỗi khối giữa kì II, cuối năm, rà soát, rồi cuối kì I, giữa kì I. Đã xong 1/58 (bảng “Tiến độ” ở mục 1). Hàng đợi (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), mở từ trên xuống): N10-gk2-van, -ta, -vatli-hoahoc, -sinhhoc-ktpl, -lichsu-diali, -tin-congnghe (lượt PO 11/12/2026), N10-ck2-* (7), RS10 (lượt PO 12/12/2026), N11-gk2-* (7, lượt PO 14/12/2026). Chưa có lời giao việc: lớp 11 cuối năm, RS11; lớp 10, 11 cuối kì I, giữa kì I (kì đã thi, sau RS11; lượt PO sau) | UX20 (trước khi bật khối) | xong là đủ đề lớp 4–12 và rà xong; phần dự phòng cho sửa lỗi, rà đề, nghỉ Tết |
 | 2 | 28/2/2027 | **G0 · Chuẩn bị dùng thử** → **B1 · Chuyển hosting sang Cloudflare Pages, repo riêng tư** | | trước khi mở dùng thử (đầu tháng 3/2027); lời giao việc ở mục 4 |
 | 3 | 31/5/2027 | **B2 · Đề trả phí lên máy chủ** → B4 (bớt tải dữ liệu) → **G1 · Kích hoạt gói, màn hình Nâng cấp** | B1 | trong thời gian dùng thử, xong trước khi mở bán (tháng 6/2027); lời giao việc ở mục 4, B4 ở [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 5 |
 | 4 | 31/8/2027 | Rà đề theo sách chỉnh sửa năm 2027 (dự trù khoảng 15 phiên, theo danh mục Bộ công bố); Lịch 2027–2028 (khi Bộ, Sở công bố khung năm học); gộp bài ôn dạng trang vào ngân hàng | | trước năm học 2027–2028: khách mua từ tháng 6/2027 dùng đề cho năm học đó (mục 4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Sách”) |
