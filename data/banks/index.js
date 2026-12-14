@@ -3092,6 +3092,20 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van10-gk2-de1", "van10-gk2-de2"], matrix: {
       "Nguyễn Trãi – “Dành còn để trợ dân này”": [2, 2, 2], "Quyền năng của người kể chuyện": [2, 2, 2], "Từ Hán Việt": [2, 1, 1],
       "Biện pháp chêm xen": [2, 1, 1], "Biện pháp liệt kê": [2, 2, 0], "Viết": [0, 0, 1] } } },
+  /* Tiếng Anh 10 · Kiểm tra giữa học kì II (Global Success 10, Units 6–8, Review 3; Phiên N10-gk2-ta). Phạm vi Units 6–8 theo mặc định PO;
+     hai trong ba nguồn tra lại cùng phạm vi (đề cương ôn tập giữa kì II Tiếng Anh 10 Global Success và bộ đề giữa kì II Tiếng Anh 10 Global
+     Success của VietJack, có câu mệnh đề quan hệ, đoạn viết về học trực tuyến của Unit 8), đề cương năm học 2025–2026 của trường THPT Trần
+     Phú (Hà Nội) chỉ có Units 6–7, nên note nhắc. Khối 10 chưa bật nên đề chưa hiện với gia đình. Kho đầu của Tiếng Anh 10. Kho câu = 25 câu
+     riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận
+     [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 4 (trọng âm từ ba âm tiết của Unit 6, từ hơn ba âm tiết của Unit 7, trọng âm câu
+     của Unit 8), Unit 6, 7 mỗi Unit 4, Unit 8 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố
+     định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  { id: "ta10-gk2-de1", title: "Tiếng Anh 10 · Giữa kì II · Đề 1", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js" },
+  { id: "ta10-gk2-de2", title: "Tiếng Anh 10 · Giữa kì II · Đề 2", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js" },
+  { id: "ta10-gk2-ngau-nhien", title: "Tiếng Anh 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js",
+    pool: { from: ["ta10-gk2-de1", "ta10-gk2-de2"], matrix: {
+      "Pronunciation": [2, 2, 0], "Unit 6 · Gender Equality": [2, 1, 1], "Unit 7 · Viet Nam and International Organisations": [2, 1, 1],
+      "Unit 8 · New Ways to Learn": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3600,6 +3614,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Biến đổi cấu trúc câu", 10, "ck2"], ["Mở rộng cấu trúc câu", 10, "ck2"], ["Đọc hiểu truyện", 8, "vao10"],
     ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
     ["Đọc hiểu kí", 8, "vao10"]
+  ],
+  "10-ta.js": [
+    ["Pronunciation", 12, "gk2"], ["Unit 6 · Gender Equality", 12, "gk2"], ["Unit 7 · Viet Nam and International Organisations", 12, "gk2"],
+    ["Unit 8 · New Ways to Learn", 15, "gk2"], ["Cloze", 12, "gk2"], ["Reading", 12, "gk2"]
   ],
   "10-toan.js": [
     ["Hàm số", 12, "gk2"], ["Hàm số bậc hai", 15, "gk2"], ["Dấu của tam thức bậc hai", 12, "gk2"],
