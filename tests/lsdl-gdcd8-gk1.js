@@ -562,7 +562,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thu = (qs) => { const r = doLo(qs, (q) => q.q.slice(0, 12), () => true); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  const khac = tim("Ti-tan là khoáng sản phân bố rải rác"), khac2 = tim("Thành quả lao động được trân trọng khi");
+  const khac = tim("Ti-tan là khoáng sản phân bố rải rác"), khac2 = tim("Việc làm nào cho thấy một người biết quý trọng thành quả lao động");
   assert.ok(khac && khac2, "câu dùng để tự thử bộ dò");
   assert.deepEqual(thu([tim("Tuyến đường sắt đầu tiên của nước Anh"), gia(khac, "Ví dụ: 10 000 : 25 = 400 (km).")]), ["400"]);
   assert.deepEqual(thu([tim("Nối mỗi khoáng sản với nhóm khoáng sản"), gia(khac, "Man-gan thuộc nhóm kim loại đen.")]), ["Man-gan → Kim loại đen"]);
@@ -613,7 +613,7 @@ const GOP = ["s m a r t", "sac lo", "crom oen", "bo xton", "xa ra to ga", "looc 
 ].sort((a, b) => b.length - a.length);
 // câu tục ngữ, khẩu hiệu, tên văn bản trích nguyên văn không tính là chép sách
 const TRICH = ["Kiến tha lâu cũng đầy tổ", "Ăn cây nào rào cây ấy", "Đói cho sạch, rách cho thơm", "Uống nước nhớ nguồn", "Công ước quốc tế về đa dạng văn hoá năm 2001",
-  "Công ước quốc tế về xoá bỏ mọi hình thức phân biệt chủng tộc", "Tuyên ngôn Nhân quyền và Dân quyền", "Tự do, Bình đẳng, Bác ái",
+  "Công ước quốc tế về xoá bỏ mọi hình thức phân biệt chủng tộc", "Tuyên ngôn Nhân quyền và Dân quyền",
   "công xưởng của thế giới", "Vua Lê – chúa Trịnh"];
 // nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần (các vòng lặp lồng nhau gọi lại trên cùng chữ; kết quả như cũ)
 const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
