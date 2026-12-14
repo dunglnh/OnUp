@@ -10,7 +10,7 @@
 // một biểu thức (đếm phép nhân, phép cộng), số lần IBM 7090 nhanh hơn ENIAC; đọc lại bảng kết quả tìm kiếm (bảng kẻ ô) rồi xét từng ý theo loại
 // nguồn tin và năm đăng. Công nghệ: đọc lại tờ giấy khổ A4 có khung bản vẽ (lề trái 20 mm, các lề khác 10 mm, kích thước tờ giấy cùng một tỉ lệ vẽ);
 // ghi kích thước (dài, Ø, kích thước Ø của khối trụ vẽ thành hình chữ nhật); ba hình chiếu vuông góc theo phương pháp chiếu góc thứ nhất (khối hộp có
-// khối trụ đặt đứng ở trên, hình lăng trụ tam giác đều); bảng kê, khung tên (bảng kẻ ô; hình ghép: hình biểu diễn trên, khung tên dưới); hàng ba bánh
+// khối trụ đặt đứng ở trên, hình lăng trụ tam giác đều); bảng kê, khung tên (bảng kẻ ô; hình ghép: hình biểu diễn trên, khung tên dưới); mặt bằng (các phòng xếp kín theo lưới, dãy kích thước khớp mép phòng) rồi tính chu vi phòng; hàng ba bánh
 // răng ăn khớp (bánh giữa là bánh trung gian) rồi tính tốc độ quay; bộ truyền đai (hai bánh đai, dây mắc thẳng hay chéo, đường kính ghi dưới bánh)
 // rồi xét chiều quay, tốc độ quay, tỉ số truyền theo sách in năm 2026: i = n1/n2 = D2/D1 = Z2/Z1 (Công nghệ 8, tr. 38–39). Câu trả lời bằng số, câu
 // có hình, câu sắp xếp nào cũng phải có kiểm tra ở đây; phạm vi Tin học (Bài 1–4), Công nghệ (Bài 1–7) của kì thi gk1-l8.
@@ -241,6 +241,31 @@ const docKhungA4 = (svg) => {
   return { rong: ngang.v, cao: dung.v, le: { trai: mm(f.x0 - g.x0), phai: mm(g.x1 - f.x1), tren: mm(f.y0 - g.y0), duoi: mm(g.y1 - f.y1) } };
 };
 
+/* Mặt bằng (Công nghệ 8, tr. 29; như tests/tin-congnghe8-ck1.js): các phòng là hình chữ nhật nét đậm (rect, stroke-width 3) xếp kín theo lưới, tên phòng ở giữa
+   phòng, vừa phòng; dãy kích thước phía trên ghi bề rộng từng cột, bên trái ghi chiều sâu từng hàng (docKichThuoc), cùng một tỉ lệ. Trả về
+   { phong: [{ ten, dai, rong }] } (milimét). */
+const docMatBang = (svg) => {
+  daDoc.add(svg);
+  assert.ok(khung(svg).w <= 320, "mặt bằng rộng không quá 320");
+  const R = tags(svg, "rect"), TX = texts(svg), K = docKichThuoc(svg);
+  kiemChu(svg, TX);
+  assert.ok(R.length >= 2 && R.every((r) => r.stroke === "ink" && r["stroke-width"] === "3" && r.fill === "none"), "các phòng là hình chữ nhật nét đậm");
+  const xs = [...new Set(R.flatMap((r) => [num(r, "x"), num(r, "x") + num(r, "width")].map((v) => Math.round(v * 100) / 100)))].sort((a, b) => a - b);
+  const ys = [...new Set(R.flatMap((r) => [num(r, "y"), num(r, "y") + num(r, "height")].map((v) => Math.round(v * 100) / 100)))].sort((a, b) => a - b);
+  assert.equal(R.length, (xs.length - 1) * (ys.length - 1), "các phòng xếp kín theo lưới");
+  const tren = K.kt.filter((k) => k.huong === "ngang").sort((a, b) => a.a[0] - b.a[0]), trai = K.kt.filter((k) => k.huong === "đứng").sort((a, b) => a.a[1] - b.a[1]);
+  assert.ok(tren.length === xs.length - 1 && tren.every((k, i) => close(k.a[0], xs[i], 0.02) && close(k.b[0], xs[i + 1], 0.02) && k.a[1] < ys[0]), "dãy kích thước phía trên ghi bề rộng từng cột");
+  assert.ok(trai.length === ys.length - 1 && trai.every((k, i) => close(k.a[1], ys[i], 0.02) && close(k.b[1], ys[i + 1], 0.02) && k.a[0] < xs[0]), "dãy kích thước bên trái ghi chiều sâu từng hàng");
+  const phong = R.map((r) => {
+    const x = num(r, "x"), y = num(r, "y"), w = num(r, "width"), h = num(r, "height");
+    const t = TX.filter((t) => +t.x > x && +t.x < x + w && +t.y > y && +t.y < y + h);
+    assert.ok(t.length >= 1 && t.every((u) => u["text-anchor"] === "middle" && close(+u.x, x + w / 2, 0.02) && hop(u)[0] > x + 3 && hop(u)[1] < x + w - 3), "tên phòng ở giữa phòng, vừa phòng");
+    return { ten: t.sort((a, b) => +a.y - +b.y).map((u) => u.t).join(" "), dai: Math.round(w * K.mm), rong: Math.round(h * K.mm) };
+  });
+  assert.equal(new Set(phong.map((x) => x.ten)).size, phong.length, "mỗi phòng một tên");
+  return { phong };
+};
+
 /* Ba hình chiếu vuông góc (Công nghệ 8, tr. 11–17; phương pháp chiếu góc thứ nhất; như tests/tin-congnghe8-ck1.js): mỗi hình chiếu có đúng một
    đường bao (đa giác hay đường tròn nét liền đậm: stroke ink, stroke-width 2, không tô); trong đường bao có cạnh thấy (nét liền đậm), cạnh khuất (nét
    đứt: stroke-width 1.2, dasharray "5 3"), đường tâm (nét gạch dài – chấm: muted, dasharray "12 3 2 3", được vượt ra ngoài đường bao tới 8). Các hình
@@ -444,8 +469,9 @@ const CHECKS = [
     B.o.slice(1).forEach((h, i) => assert.equal(h[0], String(i + 1), "số thứ tự tăng dần"));
     assert.ok(B.o.slice(1).some((h) => h[v] !== "Thép"), "có chi tiết không làm bằng thép");
     return sum(B.o.slice(1).filter((h) => h[v] === "Thép").map((h) => +h[c])); } },
-  { id: C.de1, has: "Bức tường đó dài thật bao nhiêu mét", right: (q) => { const [k] = soCua(/tỉ lệ 1 : (\d+)\./, q.q), [d] = soCua(/dài (\d+) mm\. Bức tường/, q.q);
-    return (d * k) / 1000; } },
+  { id: C.de1, has: "ốp len chân tường quanh phòng khách", right: (q) => { const p = docMatBang(q.svg).phong.find((x) => x.ten === "Phòng khách");
+    assert.ok(p && /không trừ chỗ cửa/.test(q.q), "mặt bằng có phòng khách; đề bài nói không trừ chỗ cửa");
+    return (2 * (p.dai + p.rong)) / 1000; } }, // len chạy quanh phòng: chu vi, đổi milimét ra mét
   { id: C.de1, has: "bánh 2 ở giữa là bánh trung gian", right: (q) => { const g = docBanhRang(q.svg), [n1] = soCua(/bánh dẫn, quay (\d+) vòng\/phút/, q.q);
     assert.deepEqual(g.banh.map((b) => b.ten), ["Bánh 1", "Bánh 2", "Bánh 3"], "ba bánh ghi Bánh 1, Bánh 2, Bánh 3 từ trái sang");
     let n = n1; g.banh.slice(1).forEach((b, i) => { n = (n * g.banh[i].Z) / b.Z; }); // mỗi cặp: n1/n2 = Z2/Z1 (Công nghệ 8, tr. 39)
@@ -794,6 +820,9 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
     assert.throws(() => docBanhRang(lech), /ăn khớp|dưới mỗi bánh/, "bộ đọc bánh răng bắt hai bánh không ăn khớp");
   }
   assert.throws(() => docDai(dai.replace(/>D2 = 80 mm</, ">D2 = 90 mm<")), /tỉ lệ/, "bộ đọc bộ truyền đai bắt đường kính ghi sai tỉ lệ");
+  const mb = tim("ốp len chân tường quanh phòng khách").svg;
+  assert.throws(() => docMatBang(mb.replace(/>3 900</, ">3 800<")), /tỉ lệ/, "bộ đọc mặt bằng bắt kích thước ghi sai tỉ lệ");
+  assert.throws(() => docMatBang(mb.replace(/<rect [^>]*\/>/, "")), /lưới/, "bộ đọc mặt bằng bắt thiếu một phòng");
   assert.throws(() => docDai(dai.replace(/<line [^>]*\/>/, "")), /hai đoạn/, "bộ đọc bộ truyền đai bắt thiếu một đoạn dây đai");
   daDoc.clear();
 }
