@@ -831,7 +831,8 @@ DE.forEach((b) => { const N = noi(b.note); b.questions.filter((q) => !khongChu(q
 const LOI_DAN = ["Choose the best option for blank", "Choose the best order of the lines in", "Choose the best order of the sentences in", "to make a meaningful exchange", "to make a meaningful letter",
   "to make a meaningful paragraph", "Which of the following is TRUE according to the passage?", "Which of the following best summarises paragraph", "Which of the following best summarises the passage?",
   "Which of the following best paraphrases the sentence", "Which of the following can be inferred from", "is closest in meaning to ___.", "is OPPOSITE in meaning to ___.", "refers to ___.",
-  "does the following sentence best fit?", "In which paragraph does the writer", "According to paragraph", "Which of the following is NOT mentioned as", "Which of the following is NOT mentioned", "which of the following", "in paragraph", "Read the text. Then answer the questions."];
+  "does the following sentence best fit?", "In which paragraph does the writer", "According to paragraph", "Which of the following is NOT mentioned as", "Which of the following is NOT mentioned", "which of the following", "in paragraph", "Read the text. Then answer the questions.",
+  "Read the text. Choose the best option for each numbered blank."]; // tên đoạn điền của các kho Tiếng Anh 10, 12 (Phiên N10-gk2-ta: tests/soat-nhap.js đọc danh sách này khi so tên đoạn)
 const LD_RE = new RegExp(LOI_DAN.map((l) => l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi"); // không phân biệt chữ hoa
 const boLoiDan = (s) => String(s).replace(LD_RE, " | ");
 {
