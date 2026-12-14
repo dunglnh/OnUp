@@ -2903,6 +2903,19 @@ window.ONTAP_SEED_BANKS = [
       "Phong trào chống Pháp (1885 – 1896)": [1, 1, 0], "Phong trào yêu nước từ đầu thế kỉ XX đến năm 1917": [1, 1, 1],
       "Thổ nhưỡng Việt Nam": [1, 0, 0], "Sinh vật Việt Nam": [0, 1, 1], "Phạm vi Biển Đông. Vùng biển đảo và đặc điểm tự nhiên": [2, 1, 1],
       "Môi trường và tài nguyên biển đảo Việt Nam": [1, 1, 2], "Văn minh châu thổ sông Hồng, sông Cửu Long. Chủ quyền ở Biển Đông": [1, 1, 0] } } },
+  /* Lịch sử và Địa lí 8 · Kiểm tra giữa học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–6, Địa lí Bài 1–3; Phiên
+     N8-gk1-lsdl-gdcd). Khối 8 đã bật nên đề hiện ngay với gia đình có con lớp 8. Kho câu = 50 câu của 2 đề cố định + 24 câu riêng của đề
+     ngẫu nhiên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề, đúng chữ chủ đề của kho cuối kì I: Lịch
+     sử 13 câu (Bài 1 3 câu, Bài 2–6 mỗi bài 2 câu), Địa lí 12 câu (Bài 1 4 câu, Bài 2 5 câu, Bài 3 3 câu). Hai đề cố định chia đúng ma trận;
+     câu riêng bù cho mỗi chủ đề đủ 10 câu chấm tự động khi gộp với kho cuối kì I, nằm ở ô có rút. */
+  { id: "lsdl8-gk1-de1", title: "Lịch sử và Địa lí 8 · Giữa kì I · Đề 1", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
+  { id: "lsdl8-gk1-de2", title: "Lịch sử và Địa lí 8 · Giữa kì I · Đề 2", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
+  { id: "lsdl8-gk1-ngau-nhien", title: "Lịch sử và Địa lí 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js",
+    pool: { from: ["lsdl8-gk1-de1", "lsdl8-gk1-de2"], matrix: {
+      "Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ": [1, 1, 1], "Cách mạng tư sản Pháp cuối thế kỉ XVIII": [1, 1, 0],
+      "Cách mạng công nghiệp": [1, 0, 1], "Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX": [1, 1, 0],
+      "Xung đột Nam – Bắc triều và Trịnh – Nguyễn": [1, 0, 1], "Khai phá vùng đất phía Nam (thế kỉ XVI – XVIII)": [1, 1, 0],
+      "Vị trí địa lí và phạm vi lãnh thổ Việt Nam": [1, 2, 1], "Địa hình Việt Nam": [2, 1, 2], "Khoáng sản Việt Nam": [1, 1, 1] } } },
   /* GDCD 8 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình.
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung
      đề định kì (Công văn 7991): Bài 1, 2 mỗi bài 3 câu, Bài 3 Lao động cần cù, sáng tạo 4 câu, Bài 4–6 mỗi bài 5 câu, bài nào cũng có câu xử lí
@@ -2932,6 +2945,15 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["gdcd8-ck2-de1", "gdcd8-ck2-de2"], matrix: {
       "Phòng, chống bạo lực gia đình": [1, 1, 1], "Lập kế hoạch chi tiêu": [1, 1, 1],
       "Phòng ngừa tai nạn vũ khí, cháy, nổ và các chất độc hại": [4, 3, 3], "Quyền và nghĩa vụ lao động của công dân": [4, 3, 2] } } },
+  /* GDCD 8 · Kiểm tra giữa học kì I (Kết nối tri thức, bản in năm 2026; Bài 1–3; Phiên N8-gk1-lsdl-gdcd). Khối 8 đã bật nên đề hiện
+     ngay với gia đình có con lớp 8. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     dụng] 10 – 8 – 7 câu, mỗi bài một chủ đề, đúng chữ chủ đề của kho cuối kì I: Bài 1 8 câu, Bài 2 8 câu, Bài 3 9 câu; từ một nửa kho là
+     câu tình huống. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
+  { id: "gdcd8-gk1-de1", title: "GDCD 8 · Giữa kì I · Đề 1", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
+  { id: "gdcd8-gk1-de2", title: "GDCD 8 · Giữa kì I · Đề 2", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
+  { id: "gdcd8-gk1-ngau-nhien", title: "GDCD 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js",
+    pool: { from: ["gdcd8-gk1-de1", "gdcd8-gk1-de2"], matrix: {
+      "Tự hào về truyền thống dân tộc Việt Nam": [3, 3, 2], "Tôn trọng sự đa dạng của các dân tộc": [3, 3, 2], "Lao động cần cù, sáng tạo": [4, 2, 3] } } },
   /* Tin học 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 8, Bài 1–7; Phiên N8-ck1-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với
      gia đình. Sáu chủ đề theo tên bài (Bài 3 thực hành không có chủ đề riêng), mỗi đề 4 – 4 – 4 – 5 – 4 – 4 câu (13 câu bảng tính, Bài 5–7).
      Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
@@ -3362,8 +3384,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Các bước cơ bản trong thiết kế kĩ thuật", 10, "ck2"]
   ],
   "8-gdcd.js": [
-    ["Tự hào về truyền thống dân tộc Việt Nam", 6, "ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 6, "ck1"],
-    ["Lao động cần cù, sáng tạo", 8, "ck1"], ["Bảo vệ lẽ phải", 10, "ck1"], ["Bảo vệ môi trường và tài nguyên thiên nhiên", 10, "ck1"],
+    ["Tự hào về truyền thống dân tộc Việt Nam", 22, "gk1 ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 22, "gk1 ck1"],
+    ["Lao động cần cù, sáng tạo", 26, "gk1 ck1"], ["Bảo vệ lẽ phải", 10, "ck1"], ["Bảo vệ môi trường và tài nguyên thiên nhiên", 10, "ck1"],
     ["Xác định mục tiêu cá nhân", 10, "ck1"], ["Phòng, chống bạo lực gia đình", 32, "gk2 ck2"], ["Lập kế hoạch chi tiêu", 30, "gk2 ck2"],
     ["Phòng ngừa tai nạn vũ khí, cháy, nổ và các chất độc hại", 20, "ck2"], ["Quyền và nghĩa vụ lao động của công dân", 18, "ck2"]
   ],
@@ -3385,15 +3407,15 @@ window.ONTAP_SEED_TOPICS = {
     ["Sinh quyển. Cân bằng tự nhiên. Bảo vệ môi trường", 10, "ck2"]
   ],
   "8-lsdl.js": [
-    ["Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", 2, "ck1"], ["Cách mạng tư sản Pháp cuối thế kỉ XVIII", 2, "ck1"],
-    ["Cách mạng công nghiệp", 2, "ck1"], ["Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX", 2, "ck1"],
-    ["Xung đột Nam – Bắc triều và Trịnh – Nguyễn", 2, "ck1"], ["Khai phá vùng đất phía Nam (thế kỉ XVI – XVIII)", 2, "ck1"],
+    ["Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", 10, "gk1 ck1"], ["Cách mạng tư sản Pháp cuối thế kỉ XVIII", 10, "gk1 ck1"],
+    ["Cách mạng công nghiệp", 10, "gk1 ck1"], ["Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX", 10, "gk1 ck1"],
+    ["Xung đột Nam – Bắc triều và Trịnh – Nguyễn", 10, "gk1 ck1"], ["Khai phá vùng đất phía Nam (thế kỉ XVI – XVIII)", 10, "gk1 ck1"],
     ["Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII", 2, "ck1"], ["Phong trào Tây Sơn", 4, "ck1"],
     ["Kinh tế, văn hoá, tôn giáo thế kỉ XVI – XVIII", 2, "ck1"], ["Sự hình thành chủ nghĩa đế quốc", 2, "ck1"],
-    ["Phong trào công nhân và chủ nghĩa xã hội khoa học", 4, "ck1"], ["Vị trí địa lí và phạm vi lãnh thổ Việt Nam", 4, "ck1"],
-    ["Địa hình Việt Nam", 4, "ck1"], ["Khoáng sản Việt Nam", 2, "ck1"], ["Khí hậu Việt Nam", 6, "ck1"], ["Thuỷ văn Việt Nam", 4, "ck1"],
-    ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"], ["Tác động của biến đổi khí hậu", 2, "ck1"],
-    ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 14, "gk2 ck2"],
+    ["Phong trào công nhân và chủ nghĩa xã hội khoa học", 4, "ck1"], ["Vị trí địa lí và phạm vi lãnh thổ Việt Nam", 12, "gk1 ck1"],
+    ["Địa hình Việt Nam", 14, "gk1 ck1"], ["Khoáng sản Việt Nam", 10, "gk1 ck1"], ["Khí hậu Việt Nam", 6, "ck1"],
+    ["Thuỷ văn Việt Nam", 4, "ck1"], ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"],
+    ["Tác động của biến đổi khí hậu", 2, "ck1"], ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 14, "gk2 ck2"],
     ["Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn", 18, "gk2 ck2"], ["Thổ nhưỡng Việt Nam", 16, "gk2 ck2"],
     ["Sinh vật Việt Nam", 14, "gk2 ck2"], ["Kháng chiến chống Pháp (1858 – 1884)", 10, "ck2"],
     ["Phong trào chống Pháp (1885 – 1896)", 10, "ck2"], ["Phong trào yêu nước từ đầu thế kỉ XX đến năm 1917", 10, "ck2"],
