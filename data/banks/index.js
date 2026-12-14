@@ -2980,6 +2980,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin8-ck2-de1", "tin8-ck2-de2"], matrix: {
       "Từ thuật toán đến chương trình": [1, 1, 0], "Biểu diễn dữ liệu": [1, 1, 1], "Cấu trúc điều khiển": [1, 1, 1], "Gỡ lỗi": [4, 3, 4],
       "Tin học với nghề nghiệp": [3, 2, 1] } } },
+  { id: "tin8-gk1-de1", title: "Tin học 8 · Giữa kì I · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  { id: "tin8-gk1-de2", title: "Tin học 8 · Giữa kì I · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
+  /* Tin học 8 · Kiểm tra giữa học kì I (Kết nối tri thức, Tin học 8, Bài 1–4; Phiên N8-gk1-tin-congnghe). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Ba chủ đề đúng chữ chủ đề của kho cuối kì I (Bài 3 thực hành mang chữ chủ đề của Bài 2), mỗi đề 8 – 9 – 8 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; gộp kho cuối kì I, chủ đề nào cũng có từ 24 câu. */
+  { id: "tin8-gk1-ngau-nhien", title: "Tin học 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
+    pool: { from: ["tin8-gk1-de1", "tin8-gk1-de2"], matrix: {
+      "Lược sử công cụ tính toán": [3, 3, 2], "Thông tin trong môi trường số": [4, 3, 2],
+      "Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số": [3, 2, 3] } } },
   /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe). Khối 8
      chưa bật nên đề chưa hiện với gia đình. Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
      3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
@@ -3009,6 +3016,13 @@ window.ONTAP_SEED_BANKS = [
       "Cảm biến và mô đun cảm biến": [2, 1, 1], "Mạch điện điều khiển sử dụng mô đun cảm biến": [1, 2, 1],
       "Ngành nghề trong lĩnh vực kĩ thuật điện": [2, 1, 1], "Giới thiệu về thiết kế kĩ thuật": [1, 1, 2],
       "Các bước cơ bản trong thiết kế kĩ thuật": [2, 2, 1] } } },
+  { id: "congnghe8-gk1-de1", title: "Công nghệ 8 · Giữa kì I · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
+  { id: "congnghe8-gk1-de2", title: "Công nghệ 8 · Giữa kì I · Đề 2", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
+  /* Công nghệ 8 · Kiểm tra giữa học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–7; Phiên N8-gk1-tin-congnghe). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Bảy chủ đề đúng chữ chủ đề của kho cuối kì I, mỗi đề 3 – 5 – 3 – 3 – 3 – 4 – 4 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; gộp kho cuối kì I, chủ đề nào cũng có từ 10 câu. */
+  { id: "congnghe8-gk1-ngau-nhien", title: "Công nghệ 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js",
+    pool: { from: ["congnghe8-gk1-de1", "congnghe8-gk1-de2"], matrix: {
+      "Tiêu chuẩn trình bày bản vẽ kĩ thuật": [1, 1, 1], "Hình chiếu vuông góc": [2, 2, 1], "Bản vẽ chi tiết": [1, 1, 1], "Bản vẽ lắp": [1, 1, 1],
+      "Bản vẽ nhà": [1, 1, 1], "Vật liệu cơ khí": [2, 1, 1], "Truyền và biến đổi chuyển động": [2, 1, 1] } } },
   /* Toán 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 5 tập hai, Bài 36–55; Phiên N5-gk2-toan). Khối 5 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 88 câu riêng trong file (Phiên BS5-toan-tv thêm 38 câu cho các chủ đề
      dưới 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
@@ -3375,13 +3389,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Yếu tố Hán Việt", 10, "ck2"]
   ],
   "8-congnghe.js": [
-    ["Tiêu chuẩn trình bày bản vẽ kĩ thuật", 6, "ck1"], ["Hình chiếu vuông góc", 8, "ck1"], ["Bản vẽ chi tiết", 6, "ck1"],
-    ["Bản vẽ lắp", 4, "ck1"], ["Bản vẽ nhà", 6, "ck1"], ["Vật liệu cơ khí", 6, "ck1"], ["Truyền và biến đổi chuyển động", 8, "ck1"],
-    ["Gia công cơ khí bằng tay", 4, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 2, "ck1"], ["Tai nạn điện", 12, "gk2"],
-    ["Biện pháp an toàn điện", 16, "gk2 ck2"], ["Sơ cứu người bị tai nạn điện", 12, "gk2 ck2"], ["Khái quát về mạch điện", 18, "gk2 ck2"],
-    ["Cảm biến và mô đun cảm biến", 10, "ck2"], ["Mạch điện điều khiển sử dụng mô đun cảm biến", 10, "ck2"],
-    ["Ngành nghề trong lĩnh vực kĩ thuật điện", 10, "ck2"], ["Giới thiệu về thiết kế kĩ thuật", 10, "ck2"],
-    ["Các bước cơ bản trong thiết kế kĩ thuật", 10, "ck2"]
+    ["Tiêu chuẩn trình bày bản vẽ kĩ thuật", 12, "gk1 ck1"], ["Hình chiếu vuông góc", 18, "gk1 ck1"], ["Bản vẽ chi tiết", 12, "gk1 ck1"],
+    ["Bản vẽ lắp", 10, "gk1 ck1"], ["Bản vẽ nhà", 12, "gk1 ck1"], ["Vật liệu cơ khí", 14, "gk1 ck1"],
+    ["Truyền và biến đổi chuyển động", 16, "gk1 ck1"], ["Gia công cơ khí bằng tay", 4, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 2, "ck1"],
+    ["Tai nạn điện", 12, "gk2"], ["Biện pháp an toàn điện", 16, "gk2 ck2"], ["Sơ cứu người bị tai nạn điện", 12, "gk2 ck2"],
+    ["Khái quát về mạch điện", 18, "gk2 ck2"], ["Cảm biến và mô đun cảm biến", 10, "ck2"],
+    ["Mạch điện điều khiển sử dụng mô đun cảm biến", 10, "ck2"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 10, "ck2"],
+    ["Giới thiệu về thiết kế kĩ thuật", 10, "ck2"], ["Các bước cơ bản trong thiết kế kĩ thuật", 10, "ck2"]
   ],
   "8-gdcd.js": [
     ["Tự hào về truyền thống dân tộc Việt Nam", 22, "gk1 ck1"], ["Tôn trọng sự đa dạng của các dân tộc", 22, "gk1 ck1"],
@@ -3431,8 +3445,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 12 · Life on Other Planets", 20, "ck2"]
   ],
   "8-tin.js": [
-    ["Lược sử công cụ tính toán", 8, "ck1"], ["Thông tin trong môi trường số", 8, "ck1"],
-    ["Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số", 8, "ck1"], ["Sử dụng bảng tính giải quyết bài toán thực tế", 10, "ck1"],
+    ["Lược sử công cụ tính toán", 24, "gk1 ck1"], ["Thông tin trong môi trường số", 26, "gk1 ck1"],
+    ["Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số", 24, "gk1 ck1"], ["Sử dụng bảng tính giải quyết bài toán thực tế", 10, "ck1"],
     ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 18, "gk2 ck2"],
     ["Biểu diễn dữ liệu", 22, "gk2 ck2"], ["Cấu trúc điều khiển", 26, "gk2 ck2"], ["Gỡ lỗi", 22, "ck2"], ["Tin học với nghề nghiệp", 12, "ck2"]
   ],
