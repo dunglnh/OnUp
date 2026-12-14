@@ -3071,6 +3071,14 @@ window.ONTAP_SEED_BANKS = [
       "Ôn tập các phép tính với phân số": [0, 1, 1], "Cộng, trừ phân số": [0, 0, 1], "Hỗn số": [1, 1, 0], "Ôn tập hình học và đo lường": [1, 0, 0],
       "Số thập phân": [1, 1, 0], "So sánh số thập phân": [1, 0, 1], "Viết số đo dưới dạng số thập phân": [1, 1, 1],
       "Làm tròn số thập phân": [1, 0, 1], "Đơn vị đo diện tích": [1, 1, 1] } } },
+  /* Toán 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 10 tập hai, Bài 15–22; Phiên N10-gk2-toan). Kho đầu tiên của khối 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 8 chủ đề theo tên Bài 15–22: Chương VI 13 câu, Chương VII 12 câu. Mỗi đề cố định chia đúng ma trận, câu riêng chia gấp đôi, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Hàm số bậc hai ở Đề 1; Đường tròn trong mặt phẳng toạ độ ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan10-gk2-de1", title: "Toán 10 · Giữa kì II · Đề 1", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
+  { id: "toan10-gk2-de2", title: "Toán 10 · Giữa kì II · Đề 2", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
+  { id: "toan10-gk2-ngau-nhien", title: "Toán 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js",
+    pool: { from: ["toan10-gk2-de1", "toan10-gk2-de2"], matrix: {
+      "Hàm số": [1, 1, 1], "Hàm số bậc hai": [2, 1, 1], "Dấu của tam thức bậc hai": [1, 1, 1], "Phương trình quy về phương trình bậc hai": [1, 1, 1],
+      "Phương trình đường thẳng": [2, 1, 0], "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách": [1, 1, 1],
+      "Đường tròn trong mặt phẳng toạ độ": [1, 1, 1], "Ba đường conic": [1, 1, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3579,6 +3587,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Biến đổi cấu trúc câu", 10, "ck2"], ["Mở rộng cấu trúc câu", 10, "ck2"], ["Đọc hiểu truyện", 8, "vao10"],
     ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
     ["Đọc hiểu kí", 8, "vao10"]
+  ],
+  "10-toan.js": [
+    ["Hàm số", 12, "gk2"], ["Hàm số bậc hai", 15, "gk2"], ["Dấu của tam thức bậc hai", 12, "gk2"],
+    ["Phương trình quy về phương trình bậc hai", 12, "gk2"], ["Phương trình đường thẳng", 12, "gk2"],
+    ["Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách", 12, "gk2"], ["Đường tròn trong mặt phẳng toạ độ", 11, "gk2"],
+    ["Ba đường conic", 12, "gk2"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
