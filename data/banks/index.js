@@ -2758,6 +2758,22 @@ window.ONTAP_SEED_BANKS = [
       "Chân dung cuộc sống": [1, 1, 1], "Tin yêu và ước vọng": [1, 1, 1], "Nhà văn và trang viết": [2, 2, 2], "Hôm nay và ngày mai": [2, 2, 2],
       "Thành phần biệt lập": [2, 1, 0], "Các kiểu câu phân loại theo mục đích nói": [1, 1, 0], "Câu phủ định và câu khẳng định": [1, 0, 0],
       "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 8 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 8 tập một, Bài 1–2; Phiên N8-gk1-van). Phạm vi mặc định PO chọn, tra
+     lại ngày 14/12/2026: đề mẫu 2, 3 giữa kì I của Hoatieu và Đề số 13 giữa kì I của Loigiaihay cùng Bài 1–2, đề cương giữa kì I của VietJack
+     thêm văn bản, kiểu đoạn văn của Bài 3: trường kiểm tra cả Bài 3 thì ôn thêm đề cuối kì I (note của đề có ghi). Kì đã thi, đề dùng cho năm
+     học 2027–2028; khối 8 đã bật nên đề hiện với gia đình có con lớp 8. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết),
+     không có câu riêng, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, đúng chữ chủ đề của kho cuối kì I: hai chủ đề
+     đọc hiểu theo tên Bài 1, Bài 2, mỗi chủ đề [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức;
+     12 câu tiếng Việt theo bốn chủ đề (Biết 6, Hiểu 4, Vận dụng 2), mỗi chủ đề cùng kho cuối kì I đủ 10 câu chấm tự động; 1 câu Viết tự chấm.
+     Hai đề cố định đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần
+     rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 1–2 (kể lại chuyến tham quan một di tích ở Đề 1, phân tích bài thơ tứ tuyệt Đường luật ở
+     Đề 2). */
+  { id: "van8-gk1-de1", title: "Ngữ văn 8 · Giữa kì I · Đề 1", grade: 8, subject: "Ngữ văn", minutes: 45, n: 25, file: "8-van.js" },
+  { id: "van8-gk1-de2", title: "Ngữ văn 8 · Giữa kì I · Đề 2", grade: 8, subject: "Ngữ văn", minutes: 45, n: 25, file: "8-van.js" },
+  { id: "van8-gk1-ngau-nhien", title: "Ngữ văn 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "Ngữ văn", minutes: 45, n: 25, file: "8-van.js",
+    pool: { from: ["van8-gk1-de1", "van8-gk1-de2"], matrix: {
+      "Câu chuyện của lịch sử": [2, 2, 2], "Vẻ đẹp cổ điển": [2, 2, 2], "Biệt ngữ xã hội": [2, 1, 0], "Từ ngữ địa phương": [2, 1, 0],
+      "Từ tượng hình, từ tượng thanh": [1, 1, 1], "Đảo ngữ": [1, 1, 1], "Viết": [0, 0, 1] } } },
   /* Tiếng Anh 8 · Kiểm tra cuối học kì I (Global Success 8, Units 1–6, Review 1, 2; Phiên N8-ck1-ta). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–5), Unit 1, 4 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 5, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta8-ck1-de1", title: "Tiếng Anh 8 · Cuối kì I · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-ck1-de2", title: "Tiếng Anh 8 · Cuối kì I · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
@@ -3404,9 +3420,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình chóp tứ giác đều", 10, "ck2"]
   ],
   "8-van.js": [
-    ["Câu chuyện của lịch sử", 9, "ck1"], ["Vẻ đẹp cổ điển", 9, "ck1"], ["Lời sông núi", 9, "ck1"],
-    ["Tiếng cười trào phúng trong thơ", 9, "ck1"], ["Những câu chuyện hài", 9, "ck1"], ["Biệt ngữ xã hội", 5, "ck1"],
-    ["Từ ngữ địa phương", 5, "ck1"], ["Từ tượng hình, từ tượng thanh", 5, "ck1"], ["Đảo ngữ", 6, "ck1"],
+    ["Câu chuyện của lịch sử", 21, "gk1 ck1"], ["Vẻ đẹp cổ điển", 21, "gk1 ck1"], ["Lời sông núi", 9, "ck1"],
+    ["Tiếng cười trào phúng trong thơ", 9, "ck1"], ["Những câu chuyện hài", 9, "ck1"], ["Biệt ngữ xã hội", 11, "gk1 ck1"],
+    ["Từ ngữ địa phương", 11, "gk1 ck1"], ["Từ tượng hình, từ tượng thanh", 11, "gk1 ck1"], ["Đảo ngữ", 12, "gk1 ck1"],
     ["Đoạn văn diễn dịch, quy nạp, song song, phối hợp", 6, "ck1"], ["Từ, thành ngữ Hán Việt", 5, "ck1"],
     ["Sắc thái nghĩa của từ ngữ", 6, "ck1"], ["Câu hỏi tu từ", 5, "ck1"], ["Nghĩa tường minh và nghĩa hàm ẩn", 6, "ck1"],
     ["Chân dung cuộc sống", 27, "gk2 ck2"], ["Tin yêu và ước vọng", 27, "gk2 ck2"], ["Trợ từ", 11, "gk2"], ["Thán từ", 10, "gk2"],
