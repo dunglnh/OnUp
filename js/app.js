@@ -242,7 +242,7 @@
 
   /* ---------------- chốt rời trang ----------------
      Đang làm bài (đề ngân hàng chưa nộp, bài ôn trong khung đang làm một lượt) thì rời màn hình phải qua hộp hỏi lại:
-     - link và nút trong app (go(), thẻ <a href="#…">, kể cả chữ OnUp và nút tài khoản trên thanh đầu): hỏi trước khi đổi hash;
+     - link và nút trong app (go(), thẻ <a href="#…">, kể cả logo và nút tài khoản trên thanh đầu): hỏi trước khi đổi hash;
      - nút Back/Forward, gõ địa chỉ: hashchange không hủy được, nên thêm lại địa chỉ cũ vào lịch sử (không vẽ lại màn hình)
        rồi hỏi; đồng ý thì lùi về đúng địa chỉ đích;
      - tải lại, đóng tab: hộp hỏi của trình duyệt (beforeunload). Đề ngân hàng không nộp bài ở đây: lượt đã có câu trả lời còn trên máy
@@ -524,7 +524,7 @@
   }
 
   /* ---------------- thanh người dùng ---------------- */
-  /* Thanh trên chỉ có chữ OnUp và nút tài khoản (hình đại diện). Lịch thi có một lối vào cố định ở mỗi vai trò: tab Lịch thi ở thanh
+  /* Thanh trên chỉ có logo (khẩu hiệu sau logo chỉ ở màn chưa chọn người học, CSS .tagline) và nút tài khoản (hình đại diện). Lịch thi có một lối vào cố định ở mỗi vai trò: tab Lịch thi ở thanh
      dưới (học sinh, UX1), tab Lịch thi của khu phụ huynh (bản đám mây, UX2) và của quản trị; phụ huynh bản lưu trên máy (không có tab)
      có link ở trang chủ. Báo cáo của con có link "Xem cả năm" ngay ở mục Kì thi sắp tới (calHref: bản đám mây là tab Lịch thi). */
   const calHref = (u) => (Store.cloud && u.role === "admin" ? "#/admin/events" : "#/calendar");
@@ -2255,7 +2255,7 @@
   /* ================= LÀM BÀI TỪ NGÂN HÀNG ================= */
   let quizRun = null;
   /* Chế độ tập trung (Phiên UX5, X5): body.quizzing ẩn hình đại diện (nút tài khoản) của thanh trên và thanh tab dưới, chỉ còn
-     chữ OnUp (vẫn qua chốt rời trang). Bật khi một lượt bắt đầu, tắt khi lượt xong (opts.onStart, onEnd của Quiz.run); route() cũng tắt. */
+     logo (vẫn qua chốt rời trang). Bật khi một lượt bắt đầu, tắt khi lượt xong (opts.onStart, onEnd của Quiz.run); route() cũng tắt. */
   const focusMode = (on) => document.body.classList.toggle("quizzing", on);
   const essayN = (qs) => (qs || []).filter((q) => q.type === "essay").length;
   /* Đề ngẫu nhiên (đề có pool, xem đầu data/banks/index.js): mỗi lần mở là rút một bộ câu mới theo ma trận (Quiz.draw),
@@ -2399,7 +2399,7 @@
       const run = (quizRun = Quiz.run(view, !resume && drawn ? Object.assign({}, b, { questions: drawn.questions }) : b, {
         mode, lang, onExit: () => go("#/home"), resume: resume || null,
         onSave: u.role === "student" ? (state) => (state ? Resume.set(u.id, b.id, state) : Resume.drop(u.id, b.id)) : undefined,
-        // Chế độ tập trung (UX5, X5): trong lúc làm một lượt (cả "Làm lại", "Ôn lại câu sai"), thanh trên chỉ còn chữ OnUp
+        // Chế độ tập trung (UX5, X5): trong lúc làm một lượt (cả "Làm lại", "Ôn lại câu sai"), thanh trên chỉ còn logo
         onStart: () => focusMode(true), onEnd: () => focusMode(false),
         name: u.role === "student" ? u.name : "", previous: u.role === "student" ? previous : undefined,
         // "Làm đề khác" ở trang kết quả: rút bộ câu mới (đã tính cả lượt vừa làm); kho chỉ có từng ấy câu thì là "Làm lại"

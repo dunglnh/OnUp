@@ -1,4 +1,4 @@
-/* Màu Cổ vịt (chủ app chọn 11/12/2026, PD): nền giấy ấm, xanh cổ vịt cho thương hiệu (--brand: chữ OnUp, thẻ bài chính, link, nút
+/* Màu Cổ vịt (chủ app chọn 11/12/2026, PD): nền giấy ấm, xanh cổ vịt cho thương hiệu (--brand: logo, thẻ bài chính, link, nút
    thường, tab, nhãn) và trạng thái đang chọn (--acc: ô trả lời, ô số câu đã trả lời, nút chọn môn, hình đại diện, ngày; phần tô của hình;
    cùng --pick của 4 bài ôn), nút hành động chính vàng nghệ (--sun). Xanh cổ vịt không lẫn với màu đúng (xanh lá), sai (cam); IOE xanh dương.
    --brand, --acc cùng giá trị nhưng tách nghĩa: đổi màu thương hiệu sau này không đổi màu ô đang chọn. Giao diện sáng là mặc định; tối,
@@ -15,7 +15,7 @@
   --ioe:#2a54a8; --ioe-soft:#e3eafa; --moc:#6b5b95; --moc-soft:#ece8f6;
   /* hải cẩu của màn chờ (.sl): màu cố định như hình đại diện icons/avatars/hai-cau-xam.svg, sáng tối như nhau */
   --seal:#8796a8; --seal-fin:#6d7b8e; --seal-belly:#c9d2dc; --seal-snout:#dfe5ec; --seal-eye:#1c232b; --seal-blush:#f28b95; --seal-hi:#ffffff;
-  --display:"Lora",Georgia,serif; /* Chỉ hai chỗ: chữ OnUp (.brand) và điểm to ở màn kết quả (.score). Mọi chữ khác, kể cả tiêu đề,
+  --display:"Lora",Georgia,serif; /* Chỉ một chỗ: điểm to ở màn kết quả (.score); logo là SVG. Mọi chữ khác, kể cả tiêu đề,
      số liệu, ngày thi, bàn phím PIN, dùng --body. Lora chỉ lấy 700; số bằng Lora dùng chữ số tỉ lệ: tabular-nums của Lora rộng,
      dấu phẩy rộng gần nửa chữ số (“9 ,25”) */
   --body:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -55,14 +55,18 @@ a{color:var(--brand)}
 
 /* thanh trên */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;position:sticky;top:0;background:var(--bg);z-index:10}
-/* Logo: chữ OnUp (Lora), dưới là dòng nhỏ màu nhạt (Noto Sans) ở mọi bề rộng màn hình */
-.brand{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1;color:var(--brand);display:flex;flex-direction:column;align-items:flex-start;gap:0;background:none;border:0;padding:0;text-decoration:none}
-.brand-sub{font-family:var(--body);font-size:.8125rem;font-weight:600;color:var(--muted)}
+/* Logo Khối ghép có mũ (chủ app chốt 14/12/2026; SVG trong index.html, admin.html): cao 40px, tô --brand, --sun (tối tự đổi theo token).
+   Sau vạch là dòng nhỏ .brand-sub: khẩu hiệu .tagline (index.html) chỉ ở màn chưa chọn người học; admin.html luôn ghi "Trang admin". */
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;background:none;border:0;padding:0;text-decoration:none;color:var(--brand)}
+.brand .logo{display:block;height:40px;width:auto;flex:none}
+.lg-ink{fill:var(--brand)}
+.lg-sun{fill:var(--sun)}
+.brand-sub{font-family:var(--body);font-size:.8125rem;font-weight:600;line-height:24px;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
+.top:has(#who .av) .tagline{display:none} /* đã vào app (có hình đại diện): chỉ còn logo */
 .who .btn{white-space:nowrap}
 @media (max-width:560px){
   .who .nm{display:none}
 }
-.brand b{background:var(--sun);color:var(--sun-ink);border-radius:8px;padding:0 8px;font-size:.95rem}
 .who{display:flex;align-items:center;gap:8px;min-width:0}
 .who .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}
 .av{width:36px;height:36px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-size:1.25rem;flex:none}
@@ -419,7 +423,7 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .rp-print{min-width:44px}
 
 /* làm bài */
-/* chế độ tập trung (body.quizzing, renderQuiz trong js/app.js, Phiên UX5): trong lúc làm một lượt, thanh trên chỉ còn chữ OnUp */
+/* chế độ tập trung (body.quizzing, renderQuiz trong js/app.js, Phiên UX5): trong lúc làm một lượt, thanh trên chỉ còn logo */
 .quizzing .who,.quizzing .tabbar{display:none}
 .qz-nav>.btn.main{margin-left:auto} /* sau Kiểm tra "Bỏ qua" ẩn hẳn (X8): "Câu tiếp" vẫn ở bên phải */
 /* bảng số câu và màn "Xem lại bài làm" (js/quiz.js, Phiên 9n, L38, L39). Hàng trên cùng vừa một hàng ở 360px từ câu 10 (X26):
