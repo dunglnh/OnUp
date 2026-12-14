@@ -1,7 +1,16 @@
 /* Câu hỏi các đề Ngữ văn lớp 10 có sẵn. Danh mục (tên, khối, môn, số phút, số câu): data/banks/index.js.
    App chỉ tải file này khi mở một đề trong đó. Dạng câu hỏi: xem đầu data/banks/index.js. */
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
-  /* Ngữ văn 10 · Giữa kì II (Bài 6–7; Phiên N10-gk2-van). Đề theo khung Công văn 7991 (nhiều lựa chọn, đúng/sai 4 ý, tự luận). Kì có hai bài nên mỗi đề hai đoạn đọc mỗi bài, mỗi đoạn 3 câu mức 1-2-3: Bài 6 một bài thơ của Nguyễn Trãi không có trong sách (thơ chữ Hán: phiên âm, dịch nghĩa của người soạn; thơ Nôm: chú thích của người soạn) và một bài chiếu năm 1429 của vua Lê Thái Tổ (nguyên văn chữ Hán chép trong Đại Việt sử ký toàn thư, dịch nghĩa của người soạn); Bài 7 hai đoạn truyện người soạn viết, mỗi đoạn một kiểu người kể chuyện (ngôi thứ nhất: nhân vật chính, người chứng kiến, người kể lại chuyện được nghe; ngôi thứ ba: toàn tri, theo điểm nhìn một nhân vật, chuyển điểm nhìn và có lời bình luận). Tiếng Việt 12 câu mỗi đề theo hai mục Thực hành tiếng Việt (từ Hán Việt; chêm xen, liệt kê), ví dụ khác ví dụ của sách. Cách xếp mức: nhận ra chi tiết, thể thơ, người kể chuyện, lời nhân vật, từ Hán Việt, thành phần chêm xen, chuỗi liệt kê là Biết; nghĩa, tác dụng của chi tiết, hình ảnh, cách kể, điểm nhìn, của từ Hán Việt, của chêm xen, liệt kê là Hiểu; đánh giá cách kể, chọn từ ngữ, cách chêm xen hợp ngữ cảnh là Vận dụng. Câu Viết: bài khoảng 600 chữ, thang 4 điểm; Đề 1 nghị luận về một vấn đề xã hội (Bài 6), Đề 2 nghị luận phân tích, đánh giá chủ đề và nhân vật trong tác phẩm truyện (Bài 7). */
+  /* Ngữ văn 10 · Giữa kì II (Bài 6–7; Phiên N10-gk2-van). Đề theo khung Công văn 7991 (nhiều lựa chọn, đúng/sai 4 ý, tự luận). Kì có hai
+     bài nên mỗi đề hai đoạn đọc mỗi bài, mỗi đoạn 3 câu mức 1-2-3: Bài 6 một bài thơ của Nguyễn Trãi không có trong sách (thơ chữ Hán:
+     phiên âm, dịch nghĩa của người soạn; thơ Nôm: chú thích của người soạn) và một bài chiếu năm 1429 của vua Lê Thái Tổ (nguyên văn chữ
+     Hán chép trong Đại Việt sử ký toàn thư, dịch nghĩa của người soạn); Bài 7 hai đoạn truyện người soạn viết, mỗi đoạn một kiểu người kể
+     chuyện (ngôi thứ nhất: nhân vật chính, người chứng kiến, người kể lại chuyện được nghe; ngôi thứ ba: toàn tri, theo điểm nhìn một nhân
+     vật, chuyển điểm nhìn và có lời bình luận). Tiếng Việt 12 câu mỗi đề theo hai mục Thực hành tiếng Việt (từ Hán Việt; chêm xen, liệt
+     kê), ví dụ khác ví dụ của sách. Cách xếp mức: nhận ra chi tiết, thể thơ, người kể chuyện, lời nhân vật, từ Hán Việt, thành phần chêm
+     xen, chuỗi liệt kê là Biết; nghĩa, tác dụng của chi tiết, hình ảnh, cách kể, điểm nhìn, của từ Hán Việt, của chêm xen, liệt kê là
+     Hiểu; đánh giá cách kể, chọn từ ngữ, cách chêm xen hợp ngữ cảnh là Vận dụng. Câu Viết: bài khoảng 600 chữ, thang 4 điểm; Đề 1 nghị
+     luận về một vấn đề xã hội (Bài 6), Đề 2 nghị luận phân tích, đánh giá chủ đề và nhân vật trong tác phẩm truyện (Bài 7). */
   "van10-gk2-de1": {
     note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một bài thơ của Nguyễn Trãi, một bài chiếu thời Lê sơ, hai đoạn truyện ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Trường kiểm tra cả Bài 8 thì đối chiếu đề cương của trường.",
     passages: {

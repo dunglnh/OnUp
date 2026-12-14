@@ -3079,7 +3079,13 @@ window.ONTAP_SEED_BANKS = [
       "Hàm số": [1, 1, 1], "Hàm số bậc hai": [2, 1, 1], "Dấu của tam thức bậc hai": [1, 1, 1], "Phương trình quy về phương trình bậc hai": [1, 1, 1],
       "Phương trình đường thẳng": [2, 1, 0], "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách": [1, 1, 1],
       "Đường tròn trong mặt phẳng toạ độ": [1, 1, 1], "Ba đường conic": [1, 1, 1] } } },
-  /* Ngữ văn 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–7; Phiên N10-gk2-van). Khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (ba chủ đề, mỗi chủ đề 12 câu trong kho); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
+  /* Ngữ văn 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–7; Phiên N10-gk2-van). Khối 10 chưa bật
+     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong
+     file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo
+     tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng
+     mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (ba chủ đề, mỗi chủ đề 12 câu trong kho); 1 câu Viết tự chấm
+     (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào
+     cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
   { id: "van10-gk2-de1", title: "Ngữ văn 10 · Giữa kì II · Đề 1", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
   { id: "van10-gk2-de2", title: "Ngữ văn 10 · Giữa kì II · Đề 2", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
   { id: "van10-gk2-ngau-nhien", title: "Ngữ văn 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js",
