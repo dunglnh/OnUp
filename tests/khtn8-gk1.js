@@ -396,8 +396,10 @@ const CHECKS = [
     klDeCho(q); const p = ptTrongDe(q), [mhh, mh] = so(q, /Ngâm ([\d,]+) g hỗn hợp .* tạo ra ([\d,]+) g khí hydrogen/), n = ((mh / KL("H₂")) * heSo(p, "Fe")) / heSo(p, "H₂");
     assert.ok(!TAC_DUNG_ACID.copper && q.q.includes("copper không tác dụng với acid này"), "đề nói copper không tác dụng"); coX(q, `= ${vn(n * KL("Fe"))} (g)`); return tron(mhh - n * KL("Fe"), 6); } },
   { id: "de2", has: "Base nào sau đây là kiềm", right: (q) => { const t = q.o.filter((o) => TAN[o]); assert.ok(q.o.every((o) => o in TAN), "base có trong TAN"); assert.equal(t.length, 1, "đúng một base tan"); return t[0]; } },
-  { id: "de2", has: "Bốn dung dịch X, Y, Z, T có cùng nồng độ", right: (q) => {
+  { id: "de2", has: "Dùng máy đo pH đo bốn dung dịch X, Y, Z, T", right: (q) => {
     const ph = Object.fromEntries([...q.q.matchAll(/([XYZT]) có pH = (\d+)/g)].map((m) => [m[1], +m[2]])); assert.equal(Object.keys(ph).length, 4, "đề cho pH bốn dung dịch");
+    // không ghi “cùng nồng độ”: X có pH = 2 thì nồng độ từ khoảng 0,005 M, sodium hydroxide cùng nồng độ có pH lớn hơn 11 (lượt rà độc lập)
+    assert.ok(!/cùng nồng độ/.test(q.q + " " + q.x), "đề, lời giải không ghi cùng nồng độ");
     assert.ok(/^Dung dịch Y có tính acid mạnh hơn dung dịch X/.test(q.o[0]) && /Z không làm giấy quỳ tím đổi màu/.test(q.o[1]) && /T có thể là dung dịch sodium hydroxide/.test(q.o[2]) && /Trộn X với T/.test(q.o[3]), "bốn ý như dự kiến");
     return [ph.Y < 7 && ph.X < 7 && ph.Y < ph.X, ph.Z === 7, ph.T > 7 && TAN.NaOH, ph.X < 7 && ph.T > 7]; } },
   { id: "de2", has: "Rót từ từ dung dịch sodium hydroxide 8%", right: (q) => {
