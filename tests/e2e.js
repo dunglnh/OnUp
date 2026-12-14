@@ -8337,7 +8337,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Bin vào (Hôm nay, #who có hình đại diện .av): chỉ còn logo (.tagline không hiện), thanh trên vẫn cao 70px;
      - admin.html (bản lưu trên máy: chỉ báo #noCloud): logo như trên, .brand-sub “Trang admin” không có lớp tagline; gắn tạm một .av vào #who
        thì “Trang admin” vẫn hiện (luôn hiện, khác khẩu hiệu);
-     - audit ở ba màn (cờ logoOK); ảnh tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png. Bản đám mây: kiểm tra “Logo:” của
+     - audit ở ba màn (cờ logoOK); ảnh tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png (phần trên của sáu ảnh ghép thành docs/hinh-logo/thanh-tren.jpg). Bản đám mây: kiểm tra “Logo:” của
        tests/supabase/cloud-e2e.js (trang admin khi chủ app đã đăng nhập, cạnh nút Đăng xuất). */
   const logo = { problems: [] };
   for (const scheme of ["light", "dark"]) {

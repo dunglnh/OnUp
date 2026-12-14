@@ -803,7 +803,7 @@ Logo Khối ghép có mũ (chủ app chốt 14/12/2026; Figma file OnUp, trang �
 - “Ai đang học?” (chưa chọn người học): `a.brand` của thanh trên có `aria-label` “OnUp - Ôn luyện mỗi ngày, về trang chính”, cao ≥ 44px; `svg.logo` (`aria-hidden="true"`, `focusable="false"`) cao 40px, rộng 40 × 1044/580,5 ≈ 72px; phần `.lg-ink` tô `--brand`, phần `.lg-sun` tô `--sun` (màu token đọc trong trang bằng thẻ tạm, nên lượt tối so với #7ccbd6, #ffbf33 mà không cần quy tắc riêng); khẩu hiệu `.brand-sub.tagline` “Ôn luyện mỗi ngày” có vạch trái `1px solid` `--line`; cả hàng nằm trong màn hình, không cuộn ngang; thanh trên `.top` cao 70px; `<title>` “OnUp - Ôn luyện mỗi ngày”;
 - Bin nhập PIN, vào Hôm nay (`#who .av` có): chỉ còn logo (`.tagline` không hiện, CSS `.top:has(#who .av) .tagline`), thanh trên vẫn cao 70px;
 - `admin.html` (bản lưu trên máy, chỉ báo `#noCloud`): logo như trên, `aria-label` “OnUp - Trang admin, về danh sách tài khoản”, `.brand-sub` “Trang admin” không có lớp `tagline`; gắn tạm một `.av` vào `#who` thì “Trang admin” vẫn hiện;
-- `audit` ở ba màn (cờ `logoOK`). Ảnh `tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png`.
+- `audit` ở ba màn (cờ `logoOK`). Ảnh `tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png`; phần trên của sáu ảnh ghép thành `docs/hinh-logo/thanh-tren.jpg` (ảnh biểu tượng `docs/hinh-logo/bieu-tuong.jpg` ghép từ các file trong `icons/`).
 
 `tests/supabase/cloud-e2e.js`, kiểm tra “Logo: …”: trang admin khi chủ app đã đăng nhập (danh sách tài khoản, ảnh `c18-admin-danh-sach`) có `svg.logo` cao 40px, `.brand-sub` “Trang admin” (không có lớp `tagline`) đang hiện, `a.brand` nằm bên trái nút Đăng xuất `#outBtn`; `audit` 360px sáng, tối của ảnh đó.
 
