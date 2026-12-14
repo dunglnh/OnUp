@@ -2851,6 +2851,14 @@ window.ONTAP_SEED_BANKS = [
       "Hệ nội tiết ở người. Da và điều hoà thân nhiệt ở người": [1, 1, 1], "Sinh sản ở người": [1, 1, 0],
       "Môi trường và các nhân tố sinh thái. Quần thể sinh vật": [1, 1, 1], "Quần xã sinh vật. Hệ sinh thái": [2, 1, 1],
       "Sinh quyển. Cân bằng tự nhiên. Bảo vệ môi trường": [1, 1, 1] } } },
+  /* KHTN 8 · Kiểm tra giữa học kì I (Kết nối tri thức, Khoa học tự nhiên 8; Phiên N8-gk1-khtn). Phạm vi mặc định PO chọn theo thứ tự sách (đối chiếu đề giữa kì I số 4 của Loigiaihay, đề và đề cương giữa kì I của hoatieu.vn; nguồn ghi ở Pull Request của phiên): Bài 1 2 câu, Chương I (Bài 2–7) 17 câu, Chương II (Bài 8–9) 6 câu; trường dạy song song ba phân môn hay đã học đến Bài 10, 11 thì xem đề cương của trường (note của đề có ghi). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề, đúng chữ chủ đề của kho cuối kì I (đề “Ôn chủ đề” rút chung câu hai kho). Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút; chủ đề nào cũng có từ 10 câu chấm tự động khi gộp với kho cuối kì I. Không có câu tự luận. */
+  { id: "khtn8-gk1-de1", title: "KHTN 8 · Giữa kì I · Đề 1", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
+  { id: "khtn8-gk1-de2", title: "KHTN 8 · Giữa kì I · Đề 2", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
+  { id: "khtn8-gk1-ngau-nhien", title: "KHTN 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js",
+    pool: { from: ["khtn8-gk1-de1", "khtn8-gk1-de2"], matrix: {
+      "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm": [1, 1, 0], "Phản ứng hoá học": [2, 1, 0],
+      "Mol và tỉ khối chất khí": [1, 1, 1], "Dung dịch và nồng độ": [1, 1, 1], "Định luật bảo toàn khối lượng và phương trình hoá học": [1, 1, 1],
+      "Tính theo phương trình hoá học": [0, 1, 1], "Tốc độ phản ứng và chất xúc tác": [2, 0, 1], "Acid": [1, 1, 1], "Base. Thang pH": [1, 1, 1] } } },
   /* Lịch sử và Địa lí 8 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–11, Địa lí Bài 1–8; Phiên
      N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các
@@ -3360,11 +3368,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Phòng ngừa tai nạn vũ khí, cháy, nổ và các chất độc hại", 20, "ck2"], ["Quyền và nghĩa vụ lao động của công dân", 18, "ck2"]
   ],
   "8-khtn.js": [
-    ["Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", 6, "ck1"], ["Phản ứng hoá học", 6, "ck1"],
-    ["Mol và tỉ khối chất khí", 6, "ck1"], ["Dung dịch và nồng độ", 6, "ck1"],
-    ["Định luật bảo toàn khối lượng và phương trình hoá học", 3, "ck1"], ["Tính theo phương trình hoá học", 3, "ck1"],
-    ["Tốc độ phản ứng và chất xúc tác", 3, "ck1"], ["Acid", 3, "ck1"], ["Base. Thang pH", 3, "ck1"], ["Oxide", 3, "ck1"], ["Muối", 3, "ck1"],
-    ["Phân bón hoá học", 3, "ck1"], ["Khối lượng riêng", 6, "ck1"], ["Áp suất trên một bề mặt", 3, "ck1"],
+    ["Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", 12, "gk1 ck1"], ["Phản ứng hoá học", 14, "gk1 ck1"],
+    ["Mol và tỉ khối chất khí", 14, "gk1 ck1"], ["Dung dịch và nồng độ", 14, "gk1 ck1"],
+    ["Định luật bảo toàn khối lượng và phương trình hoá học", 12, "gk1 ck1"], ["Tính theo phương trình hoá học", 11, "gk1 ck1"],
+    ["Tốc độ phản ứng và chất xúc tác", 12, "gk1 ck1"], ["Acid", 13, "gk1 ck1"], ["Base. Thang pH", 12, "gk1 ck1"], ["Oxide", 3, "ck1"],
+    ["Muối", 3, "ck1"], ["Phân bón hoá học", 3, "ck1"], ["Khối lượng riêng", 6, "ck1"], ["Áp suất trên một bề mặt", 3, "ck1"],
     ["Áp suất chất lỏng. Áp suất khí quyển", 6, "ck1"], ["Lực đẩy Archimedes", 3, "ck1"], ["Tác dụng làm quay của lực. Moment lực", 3, "ck1"],
     ["Đòn bẩy và ứng dụng", 6, "ck1"], ["Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", 12, "gk2 ck2"],
     ["Mạch điện đơn giản. Tác dụng của dòng điện", 12, "gk2 ck2"], ["Cường độ dòng điện và hiệu điện thế", 12, "gk2 ck2"],
