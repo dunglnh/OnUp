@@ -345,7 +345,8 @@ const docSoDo = (svg) => {
   for (let i = 0; i + 1 < cot.length; i++) {
     const mui = lien.filter((l) => close(num(l, "y1"), cot[i].y + cot[i].h));
     assert.equal(mui.length, 1, "sơ đồ: mũi tên đi xuống từ bước " + (i + 1));
-    assert.ok(tg.some((p) => trung(tip(p), [xm, cot[i + 1].y]) && trung(day(p), [xm, num(mui[0], "y2")])), "sơ đồ: mũi tên từ bước " + (i + 1) + " chạm đỉnh bước " + (i + 2));
+    const ye = num(mui[0], "y2"); // đoạn thẳng dừng trong đầu mũi tên (giữa đáy và mũi)
+    assert.ok(tg.some((p) => trung(tip(p), [xm, cot[i + 1].y]) && close(day(p)[0], xm) && ye >= day(p)[1] - 0.05 && ye < tip(p)[1]), "sơ đồ: mũi tên từ bước " + (i + 1) + " chạm đỉnh bước " + (i + 2));
   }
   // đường nét đứt: dãy điểm, điểm cuối là đáy một tam giác; nơi mũi của tam giác chạm vào
   const net = L.filter((l) => l["stroke-dasharray"]).map(dau).concat(PL.map(diem));
@@ -582,7 +583,7 @@ const CHECKS = [
       inRa(d.slice(0, 2).join("\n") + "\nprint(len(diem))") === "5",
       inRa(ma) === "[6, 7, 9, 8, 10]"]); } },
   { id: "ti2", has: 'Với s = "mèo", lệnh nào khi chạy sẽ báo lỗi?', right: (q) => motLuaChon(q, (o) => baoLoi('s = "mèo"\n' + o)) },
-  { id: "ti2", has: 'một kí tự như "A" thuộc kiểu dữ liệu nào?', right: () => { assert.equal(inRa('print(type("Anh"[0]).__name__, len("A"))'), "str 1"); return "Xâu có độ dài 1"; } },
+  { id: "ti2", has: 'Python coi một kí tự như "A" là dữ liệu gì?', right: () => { assert.equal(inRa('print(type("Anh"[0]).__name__, len("A"))'), "str 1"); return "Xâu có độ dài 1"; } },
   { id: "ti1", has: "tách xâu s rồi cộng hai phần tử của A", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Lệnh nào dưới đây in ra True?", right: (q) => motLuaChon(q, (o) => chayPy(o).out === "True") },
   { id: "ti2", has: "ghi điểm thi đua của ba tổ", right: (q) => { const ma = maCua(q), tong = inRa(dong(ma, 0) + "\nprint(sum(int(x) for x in s.split()))");
@@ -933,7 +934,7 @@ if (SACH.length) {
   const gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, TIN.M, CN.M), (q) => q.q.slice(0, 40)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
   // số ở vị trí kết quả của câu kia, cùng đơn vị: lộ; số không ở vị trí kết quả: không lộ; đáp án bằng chữ có ở câu kia: in ra để xem
-  const rec = tim("gõ lệnh rec"), ortho = tim("con trỏ chỉ di chuyển theo hướng Ox, Oy");
+  const rec = tim("gõ lệnh rec"), ortho = tim("nhiều nét bị lệch nghiêng");
   assert.deepEqual(thuLo([rec, gia(ortho, "Chu vi hình đó bằng " + vn(rec.ans) + " mm.")]), [vn(rec.ans) + " mm"]);
   assert.deepEqual(thuLo([rec, gia(ortho, "Bản vẽ có " + vn(rec.ans) + " nét.")]), []);
   assert.deepEqual(thuLo([ortho, gia(rec, "Bật " + ortho.o[0] + " cho nhanh.")]).filter((s) => !/mm/.test(s)), cum3(ortho.o[0]));
