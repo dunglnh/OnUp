@@ -3106,6 +3106,20 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta10-gk2-de1", "ta10-gk2-de2"], matrix: {
       "Pronunciation": [2, 2, 0], "Unit 6 · Gender Equality": [2, 1, 1], "Unit 7 · Viet Nam and International Organisations": [2, 1, 1],
       "Unit 8 · New Ways to Learn": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
+  /* Vật lí 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 10, Bài 21 Moment lực. Cân bằng của vật rắn và Chương IV Năng lượng, công, công suất, Bài 23–27; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Vật lí 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương V (động lượng) hay học kì II bắt đầu từ Bài 17 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (gộp các bài kề nhau cùng chương, tên là tên các bài): Bài 21 6 câu, Bài 23–24 7 câu, Bài 25–26 6 câu, Bài 27 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Hiệu suất): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "vatli10-gk2-de1", title: "Vật lí 10 · Giữa kì II · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-gk2-de2", title: "Vật lí 10 · Giữa kì II · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-gk2-ngau-nhien", title: "Vật lí 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
+    pool: { from: ["vatli10-gk2-de1", "vatli10-gk2-de2"], matrix: {
+      "Moment lực. Cân bằng của vật rắn": [2, 2, 2], "Năng lượng. Công cơ học. Công suất": [3, 2, 2],
+      "Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng": [2, 2, 2], "Hiệu suất": [3, 2, 1] } } },
+  /* Hoá học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 10, Bài 15 Phản ứng oxi hoá – khử, Bài 17 Biến thiên enthalpy trong các phản ứng hoá học; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Hoá học 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương 6 (tốc độ phản ứng) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo đề mục của Bài 15, Bài 17 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tính biến thiên enthalpy của phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "hoahoc10-gk2-de1", title: "Hóa học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-gk2-de2", title: "Hóa học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-gk2-ngau-nhien", title: "Hóa học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
+    pool: { from: ["hoahoc10-gk2-de1", "hoahoc10-gk2-de2"], matrix: {
+      "Số oxi hoá": [3, 2, 1], "Phản ứng oxi hoá – khử": [2, 2, 3], "Phản ứng toả nhiệt, phản ứng thu nhiệt": [3, 1, 2],
+      "Tính biến thiên enthalpy của phản ứng": [2, 3, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3615,6 +3629,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
     ["Đọc hiểu kí", 8, "vao10"]
   ],
+  "10-hoahoc.js": [
+    ["Số oxi hoá", 12, "gk2"], ["Phản ứng oxi hoá – khử", 14, "gk2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 12, "gk2"],
+    ["Tính biến thiên enthalpy của phản ứng", 11, "gk2"]
+  ],
   "10-ta.js": [
     ["Pronunciation", 12, "gk2"], ["Unit 6 · Gender Equality", 12, "gk2"], ["Unit 7 · Viet Nam and International Organisations", 12, "gk2"],
     ["Unit 8 · New Ways to Learn", 15, "gk2"], ["Cloze", 12, "gk2"], ["Reading", 12, "gk2"]
@@ -3628,6 +3646,10 @@ window.ONTAP_SEED_TOPICS = {
   "10-van.js": [
     ["Nguyễn Trãi – “Dành còn để trợ dân này”", 18, "gk2"], ["Quyền năng của người kể chuyện", 18, "gk2"], ["Từ Hán Việt", 12, "gk2"],
     ["Biện pháp chêm xen", 12, "gk2"], ["Biện pháp liệt kê", 12, "gk2"]
+  ],
+  "10-vatli.js": [
+    ["Moment lực. Cân bằng của vật rắn", 12, "gk2"], ["Năng lượng. Công cơ học. Công suất", 14, "gk2"],
+    ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 12, "gk2"], ["Hiệu suất", 11, "gk2"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
