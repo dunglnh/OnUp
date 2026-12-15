@@ -3120,6 +3120,17 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["hoahoc10-gk2-de1", "hoahoc10-gk2-de2"], matrix: {
       "Số oxi hoá": [3, 2, 1], "Phản ứng oxi hoá – khử": [2, 2, 3], "Phản ứng toả nhiệt, phản ứng thu nhiệt": [3, 1, 2],
       "Tính biến thiên enthalpy của phản ứng": [2, 3, 1] } } },
+  { id: "sinhhoc10-gk2-de1", title: "Sinh học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-gk2-de2", title: "Sinh học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-gk2-ngau-nhien", title: "Sinh học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
+    pool: { from: ["sinhhoc10-gk2-de1", "sinhhoc10-gk2-de2"], matrix: {
+      "Chu kì tế bào và nguyên phân": [2, 2, 2], "Giảm phân": [2, 3, 1], "Công nghệ tế bào": [2, 1, 2], "Sinh học vi sinh vật": [4, 2, 2] } } },
+  { id: "ktpl10-gk2-de1", title: "GDKT&PL 10 · Giữa kì II · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-gk2-de2", title: "GDKT&PL 10 · Giữa kì II · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-gk2-ngau-nhien", title: "GDKT&PL 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
+    pool: { from: ["ktpl10-gk2-de1", "ktpl10-gk2-de2"], matrix: {
+      "Khái niệm, đặc điểm và vai trò của pháp luật": [2, 1, 2], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [3, 1, 2],
+      "Thực hiện pháp luật": [3, 3, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [2, 3, 2] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3632,6 +3643,13 @@ window.ONTAP_SEED_TOPICS = {
   "10-hoahoc.js": [
     ["Số oxi hoá", 12, "gk2"], ["Phản ứng oxi hoá – khử", 14, "gk2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 12, "gk2"],
     ["Tính biến thiên enthalpy của phản ứng", 11, "gk2"]
+  ],
+  "10-ktpl.js": [
+    ["Khái niệm, đặc điểm và vai trò của pháp luật", 10, "gk2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 12, "gk2"],
+    ["Thực hiện pháp luật", 13, "gk2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 14, "gk2"]
+  ],
+  "10-sinhhoc.js": [
+    ["Chu kì tế bào và nguyên phân", 12, "gk2"], ["Giảm phân", 11, "gk2"], ["Công nghệ tế bào", 10, "gk2"], ["Sinh học vi sinh vật", 16, "gk2"]
   ],
   "10-ta.js": [
     ["Pronunciation", 12, "gk2"], ["Unit 6 · Gender Equality", 12, "gk2"], ["Unit 7 · Viet Nam and International Organisations", 12, "gk2"],
