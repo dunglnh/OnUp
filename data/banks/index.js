@@ -3143,6 +3143,20 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["diali10-gk2-de1", "diali10-gk2-de2"], matrix: {
       "Một số quy luật của vỏ địa lí": [3, 2, 1], "Địa lí dân cư": [3, 2, 2],
       "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [2, 2, 2], "Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản": [2, 2, 2] } } },
+  /* Tin học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 10, Chủ đề 5 Bài 20–27: lệnh lặp, danh sách, xâu kí tự, hàm; Phiên N10-gk2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
+  { id: "tin10-gk2-de1", title: "Tin học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  { id: "tin10-gk2-de2", title: "Tin học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  { id: "tin10-gk2-ngau-nhien", title: "Tin học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js",
+    pool: { from: ["tin10-gk2-de1", "tin10-gk2-de2"], matrix: {
+      "Câu lệnh lặp for. Câu lệnh lặp while": [3, 2, 2], "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách": [2, 2, 2],
+      "Xâu kí tự. Một số lệnh làm việc với xâu kí tự": [2, 2, 2], "Hàm trong Python. Tham số của hàm": [3, 2, 1] } } },
+  /* Công nghệ 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–18; Phiên N10-gk2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng */
+  { id: "congnghe10-gk2-de1", title: "Công nghệ 10 · Giữa kì II · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  { id: "congnghe10-gk2-de2", title: "Công nghệ 10 · Giữa kì II · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  { id: "congnghe10-gk2-ngau-nhien", title: "Công nghệ 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js",
+    pool: { from: ["congnghe10-gk2-de1", "congnghe10-gk2-de2"], matrix: {
+      "Hình chiếu trục đo. Hình chiếu phối cảnh": [3, 2, 2], "Biểu diễn quy ước ren. Bản vẽ cơ khí": [2, 2, 2],
+      "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính": [2, 2, 2], "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật": [3, 2, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3652,6 +3666,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
     ["Đọc hiểu kí", 8, "vao10"]
   ],
+  "10-congnghe.js": [
+    ["Hình chiếu trục đo. Hình chiếu phối cảnh", 14, "gk2"], ["Biểu diễn quy ước ren. Bản vẽ cơ khí", 12, "gk2"],
+    ["Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính", 12, "gk2"],
+    ["Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật", 11, "gk2"]
+  ],
   "10-diali.js": [
     ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 14, "gk2"],
     ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 12, "gk2"], ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 12, "gk2"]
@@ -3674,6 +3693,10 @@ window.ONTAP_SEED_TOPICS = {
   "10-ta.js": [
     ["Pronunciation", 12, "gk2"], ["Unit 6 · Gender Equality", 12, "gk2"], ["Unit 7 · Viet Nam and International Organisations", 12, "gk2"],
     ["Unit 8 · New Ways to Learn", 15, "gk2"], ["Cloze", 12, "gk2"], ["Reading", 12, "gk2"]
+  ],
+  "10-tin.js": [
+    ["Câu lệnh lặp for. Câu lệnh lặp while", 14, "gk2"], ["Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách", 12, "gk2"],
+    ["Xâu kí tự. Một số lệnh làm việc với xâu kí tự", 12, "gk2"], ["Hàm trong Python. Tham số của hàm", 11, "gk2"]
   ],
   "10-toan.js": [
     ["Hàm số", 12, "gk2"], ["Hàm số bậc hai", 15, "gk2"], ["Dấu của tam thức bậc hai", 12, "gk2"],
