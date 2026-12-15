@@ -1,5 +1,5 @@
 // Kiểm tra ngân hàng Tiếng Anh 10 giữa kì II của Phiên N10-gk2-ta (data/banks/10-ta.js, ta10-gk2-*), theo mẫu tests/ta12-gk2.js,
-// tests/ta9-gk1.js, tests/ta8-gk1.js và các ý chung của nhóm “Trước 20/1/2027: lớp 10, giữa kì II” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+// tests/ta9-gk1.js, tests/ta8-gk1.js và các ý chung của nhóm “Lớp 10, giữa kì II: đã xong 15/12/2026” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
 // Kho đầu của Tiếng Anh 10. Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên (chia như một đề nữa). Số câu, số đề lấy từ danh mục (không
 // ghi cứng); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên Pronunciation, Unit 6–8 (tên theo Contents), Cloze, Reading.
 // Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho):
