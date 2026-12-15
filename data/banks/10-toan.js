@@ -323,7 +323,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     note: "Cuối năm (sách Kết nối tri thức, Toán 10 tập hai, Bài 15–27): 13 câu phần sau giữa kì II (Bài 23–27: quy tắc đếm; hoán vị, chỉnh hợp và tổ hợp; nhị thức Newton; biến cố và định nghĩa cổ điển của xác suất; thực hành tính xác suất theo định nghĩa cổ điển) và 12 câu ôn Bài 15–22 (hàm số và đồ thị, phương pháp toạ độ trong mặt phẳng). Chủ đề ghi theo tên bài. Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
     questions: [
       { topic: "Hàm số", type: "mc", q: "Tập xác định của hàm số y = (x + 1)/(x² − 4) là",
-        o: ["ℝ \\ {−2; 2}", "ℝ \\ {2}", "ℝ \\ {−2; −1; 2}", "(−2; 2)"],
+        o: ["ℝ \\ {−2; 2}", "ℝ \\ {2}", "ℝ \\ {−1}", "(−2; 2)"],
         x: "Hàm số xác định khi mẫu số khác 0: x² − 4 ≠ 0, tức là x ≠ 2 và x ≠ −2. Tử số bằng 0 tại x = −1 nhưng không làm hàm số mất xác định. Vậy tập xác định là ℝ bỏ đi hai số −2 và 2.", lv: 1 },
       { topic: "Hàm số bậc hai", type: "mc", q: "Hàm số y = −2x² + 6x + 1 đạt giá trị lớn nhất tại",
         o: ["x = 3/2", "x = −3", "x = 3", "x = 6"],
