@@ -3108,6 +3108,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van10-gk2-de1", "van10-gk2-de2"], matrix: {
       "Nguyễn Trãi – “Dành còn để trợ dân này”": [2, 2, 2], "Quyền năng của người kể chuyện": [2, 2, 2], "Từ Hán Việt": [2, 1, 1],
       "Biện pháp chêm xen": [2, 1, 1], "Biện pháp liệt kê": [2, 2, 0], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 10 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N10-ck2-van). Phạm vi mặc định PO chọn; hai nguồn tra lại ngày 15/12/2026 (đề cương ôn tập học kì 2 và đề thi học kì 2 số 1 Ngữ văn 10 Kết nối tri thức của Loigiaihay) cùng Bài 6–9; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (6 đoạn đọc, 6 câu phương tiện phi ngôn ngữ, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn ba chủ đề của kho giữa kì II mỗi chủ đề một câu, «Sử dụng phương tiện phi ngôn ngữ» [2, 1, 0] (12 câu chấm tự động trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề đọc hiểu và chủ đề phương tiện phi ngôn ngữ (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
+  { id: "van10-ck2-de1", title: "Ngữ văn 10 · Cuối năm · Đề 1", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  { id: "van10-ck2-de2", title: "Ngữ văn 10 · Cuối năm · Đề 2", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  { id: "van10-ck2-ngau-nhien", title: "Ngữ văn 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js",
+    pool: { from: ["van10-ck2-de1", "van10-ck2-de2"], matrix: {
+      "Nguyễn Trãi – “Dành còn để trợ dân này”": [1, 1, 1], "Quyền năng của người kể chuyện": [1, 1, 1], "Thế giới đa dạng của thông tin": [2, 2, 2],
+      "Hành trang cuộc sống": [2, 2, 2], "Từ Hán Việt": [1, 0, 0], "Biện pháp chêm xen": [1, 0, 0], "Biện pháp liệt kê": [0, 1, 0],
+      "Sử dụng phương tiện phi ngôn ngữ": [2, 1, 0], "Viết": [0, 0, 1] } } },
   /* Tiếng Anh 10 · Kiểm tra giữa học kì II (Global Success 10, Units 6–8, Review 3; Phiên N10-gk2-ta). Phạm vi Units 6–8 theo mặc định PO;
      hai trong ba nguồn tra lại cùng phạm vi (đề cương ôn tập giữa kì II Tiếng Anh 10 Global Success và bộ đề giữa kì II Tiếng Anh 10 Global
      Success của VietJack, có câu mệnh đề quan hệ, đoạn viết về học trực tuyến của Unit 8), đề cương năm học 2025–2026 của trường THPT Trần
@@ -3722,8 +3730,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Biến cố và định nghĩa cổ điển của xác suất", 12, "ck2"], ["Thực hành tính xác suất theo định nghĩa cổ điển", 12, "ck2"]
   ],
   "10-van.js": [
-    ["Nguyễn Trãi – “Dành còn để trợ dân này”", 18, "gk2"], ["Quyền năng của người kể chuyện", 18, "gk2"], ["Từ Hán Việt", 12, "gk2"],
-    ["Biện pháp chêm xen", 12, "gk2"], ["Biện pháp liệt kê", 12, "gk2"]
+    ["Nguyễn Trãi – “Dành còn để trợ dân này”", 27, "gk2 ck2"], ["Quyền năng của người kể chuyện", 27, "gk2 ck2"],
+    ["Từ Hán Việt", 14, "gk2 ck2"], ["Biện pháp chêm xen", 14, "gk2 ck2"], ["Biện pháp liệt kê", 14, "gk2 ck2"],
+    ["Thế giới đa dạng của thông tin", 18, "ck2"], ["Hành trang cuộc sống", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 12, "ck2"]
   ],
   "10-vatli.js": [
     ["Moment lực. Cân bằng của vật rắn", 12, "gk2"], ["Năng lượng. Công cơ học. Công suất", 14, "gk2"],
