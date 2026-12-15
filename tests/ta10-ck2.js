@@ -301,8 +301,8 @@ const qhDung = (s) => { const t = mot(s), w = tuOf(s);
 assert.ok(qhDung("The girl who sings is my sister.") && !qhDung("The girl which sings is my sister.") && !qhDung("Hue, that is old, is nice.") && !qhDung("The app which I use it is free."), "qhDung tự thử");
 // Unit 9 (Remember! tr. 102): câu tường thuật lùi thì (QK), đổi đại từ (bảng truyền vào), đổi trạng từ thời gian (DOI_TG); câu hỏi: Wh- giữ
 // từ để hỏi, Yes-No dùng if, trật tự câu kể, bỏ dấu hỏi
-const QK = { am: "was", is: "was", are: "were", will: "would", can: "could", recycle: "recycled", want: "wanted" };
-const DOI_TG = [["next Sunday", "the following Sunday"], ["next week", "the following week"], ["tomorrow", "the following day"], ["yesterday", "the previous day"], ["today", "that day"], ["now", "then"], ["here", "there"]];
+const QK = { am: "was", is: "was", are: "were", will: "would", can: "could", recycle: "recycled", want: "wanted", clean: "cleaned", have: "had" };
+const DOI_TG = [["next Sunday", "the following Sunday"], ["next week", "the following week"], ["tomorrow", "the following day"], ["yesterday", "the previous day"], ["today", "that day"], ["now", "then"], ["here", "there"], ["this", "that"]];
 const doiCau = (cau, dai) => {
   let s = " " + cau.replace(/[.?!]$/, "") + " ";
   DOI_TG.forEach(([a, b]) => { s = s.replace(new RegExp(` ${a} `, "g"), ` ${b} `); });
@@ -383,7 +383,7 @@ const CHECKS = [
   { ng: 9, has: "‘I am cleaning the beach with my club now,’ Mai said.", right: (q) => {
     const want = baoCau("Mai", "I am cleaning the beach with my club now", { I: "she", my: "her" }), [truoc, sau] = /→ (.+)$/.exec(q.q)[1].split(/___ \([a-z]+\)/);
     assert.ok(want.startsWith(truoc) && want.endsWith(sau), "câu tường thuật của đề khớp câu dựng lại: " + want); return want.slice(truoc.length, want.length - sau.length); } },
-  { ng: 9, has: DUNG_TT, tf4: "‘We recycle all our paper,’", right: (q) => q.o.map((o) => {
+  { ng: 9, has: DUNG_TT, tf4: "‘I clean this beach every month,’", right: (q) => q.o.map((o) => {
     let m = /^‘(.+),’ (.+) said\. → (.+)$/.exec(o);
     if (m) { const ai = m[2][0].toUpperCase() + m[2].slice(1), dai = /^the /.test(m[2]) ? { We: "they", our: "their" } : { I: { Lan: "she", Hoa: "she" }[m[2]], my: { Lan: "her", Hoa: "her" }[m[2]] }; return m[3] === baoCau(ai, m[1], dai); }
     m = /^‘(.+\?)’ (\w+) asked me\. → (.+)$/.exec(o); assert.ok(m, "ý dạng ‘…,’ X said. → … hay ‘…?’ X asked me. → …: " + o);
@@ -406,11 +406,14 @@ const CHECKS = [
   // Cloze: chỗ trống (1) là cụm từ cố định; dạng của từ; ngữ pháp; từ nối
   ...Object.entries(CUM).map(([pp, [cum, dap]]) => ({ has: "", p: pp, k: 1, right: (q) => { assert.ok(cauTrong(q).includes(cum), `chỗ trống (1) của ${pp}: ${cum}`); return dap; } })),
   { has: "", p: "beach-day", k: 2, right: (q) => { assert.ok(/is very ___ for sea animals/.test(cauTrong(q)), "sau very, trước for: tính từ"); return motLuaChon(q, (o) => LOAI_TU[o] === "tính từ"); } },
-  { has: "", p: "beach-day", k: 3, right: (q) => { assert.ok(/said that the club ___ gloves/.test(cauTrong(q)), "câu tường thuật sau said that: will lùi thành would"); return motLuaChon(q, (o) => o === `${QK.will} provide`); } },
+  { has: "", p: "beach-day", k: 3, right: (q) => { assert.ok(/^Before that day, our leader, Mr Tuan, said that the club ___ gloves/.test(cauTrong(q)), "lời hứa nói trước buổi năm ngoái, tường thuật sau said that: will lùi thành would"); return motLuaChon(q, (o) => o === `${QK.will} provide`); } },
   { has: "", p: "beach-day", k: 4, right: (q) => { assert.ok(/^___ the work is hard, it is also a lot of fun/.test(cauTrong(q)), "vất vả mà vẫn vui: tương phản"); return noi(q, "tương phản", "mệnh đề"); } },
   { has: "", p: "camping-trip", k: 2, right: (q) => motLuaChon(q, (o) => dkDung(cauTrong(q).replace("___", o))) },
   { has: "", p: "camping-trip", k: 3, right: (q) => { const c = cauTrong(q).replace(/, or .*$/, "."); return motLuaChon(q, (o) => bdDung(c.replace("___", o))); } },
-  { has: "", p: "camping-trip", k: 4, right: (q) => { assert.ok(/^Our teacher said that the trip ___ a great chance/.test(cauTrong(q)), "câu tường thuật sau said that: will be lùi thành would be"); return motLuaChon(q, (o) => o === `${QK.will} be`); } },
+  { has: "", p: "camping-trip", k: 4, right: (q) => {
+    const sau = " enough warm clothes for the trip", r = baoHoi("Do you have" + sau + "?", { you: "I" });
+    assert.ok(/^My mum asked me ___ enough warm clothes for the trip/.test(cauTrong(q)) && r.endsWith(sau), "câu hỏi Yes-No tường thuật: if + chủ ngữ + động từ lùi thì");
+    return motLuaChon(q, (o) => o === r.slice(0, -sau.length)); } },
   { has: "", p: "green-week", k: 2, right: (q) => { assert.ok(/posters about ___ problems/.test(cauTrong(q)), "trước danh từ problems: tính từ"); return motLuaChon(q, (o) => LOAI_TU[o] === "tính từ"); } },
   { has: "", p: "green-week", k: 3, right: (q) => { const c = cauTrong(q).replace(/, as .*$/, "."); return motLuaChon(q, (o) => bdDung(c.replace("___", o))); } },
   { has: "", p: "green-week", k: 4, right: (q) => motLuaChon(q, (o) => dkDung(cauTrong(q).replace("___", o))) }

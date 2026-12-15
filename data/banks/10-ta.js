@@ -280,7 +280,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "ta10-ck2-de1": {
     note: "Global Success 10, Units 6–10 (Review 3, 4): Gender Equality, Viet Nam and International Organisations, New Ways to Learn, Protecting the Environment, Ecotourism, with more questions on Units 9–10. Pronunciation (rhythm and intonation), vocabulary, grammar, a cloze text and a reading text. No listening. If your school's test covers only some of these units, check your school's revision guide.",
     passages: {
-      "beach-day": { title: "Read the text. Choose the best option for each numbered blank.", text: "BEACH CLEAN-UP DAY\nOur Green Club is organising a beach clean-up on the first Sunday of May. Last year, more than 200 volunteers collected nearly two tonnes of rubbish, mostly plastic bottles and old fishing nets. This year, we hope to (1) ___ a difference by teaching local people and visitors about plastic pollution. Plastic rubbish is very (2) ___ for sea animals: many of them die after eating it. Our leader, Mr Tuan, said that the club (3) ___ gloves, bags and drinking water for everyone. (4) ___ the work is hard, it is also a lot of fun. Meet us at the main gate of the beach at 6 a.m." },
+      "beach-day": { title: "Read the text. Choose the best option for each numbered blank.", text: "BEACH CLEAN-UP DAY\nOur Green Club is organising a beach clean-up on the first Sunday of May. This year, we hope to (1) ___ a difference by teaching local people and visitors about plastic pollution. Plastic rubbish is very (2) ___ for sea animals: many of them die after eating it. At last year's clean-up, more than 200 volunteers collected nearly two tonnes of rubbish, mostly plastic bottles and old fishing nets. Before that day, our leader, Mr Tuan, said that the club (3) ___ gloves and bags for everyone, and it did. (4) ___ the work is hard, it is also a lot of fun. Meet us at the beach entrance at 6 a.m." },
       "lung-village": { title: "Read the text. Then answer the questions.", text: "Ten years ago, very few tourists visited Lung Village, high in the mountains of the north. Most families grew rice and corn on the hills, and many young people moved to the cities to find jobs. Then a group of villagers had an idea. With help from a travel company, they turned some of their wooden houses into homestays.\nToday, visitors sleep in these houses, eat meals with the families and share their daily life. In the morning, they can walk through the forest with a village guide or help the farmers in the fields. In the evening, the women show them how to weave colourful cloth.\nThe villagers have also made strict rules to protect nature. Visitors must stay on the paths, carry all their rubbish back with them and never pick wild flowers. The number of tourists is also kept to forty a week, so the forest and the streams stay clean.\nThese changes have brought good results. Families now earn more money than before, and some young people have come back to work as guides and cooks. 'In the past, our children thought there was nothing special about our village,' says Mr Pao, the village leader. 'Now they are proud of our culture, because people travel a long way to see it.'" }
     },
     questions: [
@@ -301,7 +301,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Experts are people who know a lot about a subject, so they can give farmers good advice.", lv: 1 },
       { topic: "Unit 7 · Viet Nam and International Organisations", type: "mc", q: "Since Viet Nam joined the WTO, its trade with other countries has become much ___ than before.",
         o: ["more important", "most important", "importanter", "the most important"],
-        x: "Than shows that we compare two times, so we need the comparative form. Important is a long adjective: more important.", lv: 2 },
+        x: "Than shows that we compare two periods: now and before Viet Nam joined the WTO. Important is a long adjective, so its comparative form is more important.", lv: 2 },
       { topic: "Unit 8 · New Ways to Learn", type: "mc", q: "Our school library now has thousands of ___ books that students can read on their phones or laptops.",
         o: ["digital", "printed", "second-hand", "paper"],
         x: "Digital books are stored on computers, so you can read them on a screen.", lv: 1 },
@@ -341,10 +341,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "To make a difference is to do something that changes a situation for the better.", lv: 1 },
       { topic: "Cloze", type: "mc", p: "beach-day", q: "Choose the best option for blank (2).",
         o: ["dangerous", "danger", "dangerously", "endanger"],
-        x: "After very we need an adjective: dangerous (able to hurt or kill).", lv: 2 },
+        x: "After is (very) we need an adjective: is very dangerous (able to hurt or kill).", lv: 2 },
       { topic: "Cloze", type: "mc", p: "beach-day", q: "Choose the best option for blank (3).",
-        o: ["would provide", "will provide", "provides", "has provided"],
-        x: "Mr Tuan's words are reported after said that, so will provide moves one step back to would provide.", lv: 3 },
+        o: ["would provide", "will provide", "is providing", "has provided"],
+        x: "Mr Tuan made this promise before last year's clean-up, and we report it after said that, so will provide moves back to would provide.", lv: 3 },
       { topic: "Cloze", type: "mc", p: "beach-day", q: "Choose the best option for blank (4).",
         o: ["While", "Before", "Unless", "In case"],
         x: "Hard work and fun look like opposite ideas, and While can join two different ideas: While the work is hard, it is also a lot of fun.", lv: 3 },
@@ -352,9 +352,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["They left to find jobs in the cities.", "They worked as guides for the travel company.", "They taught visitors to weave cloth.", "They grew vegetables for the hotels."],
         x: "The text says many young people moved to the cities to find jobs.", lv: 1 },
       { topic: "Reading", type: "tf4", p: "lung-village", q: "Read the text again. Is each sentence true or false?",
-        o: ["Tourists may pick wild flowers if a guide is with them.", "Visitors can learn how to weave cloth from the village women.", "No more than forty tourists can visit the village each week.", "Some young people now work as guides and cooks."],
+        o: ["Tourists may pick wild flowers if a guide is with them.", "Visitors can learn how to weave cloth from the village women.", "Visitors eat meals with the village families.", "Some young people now work as guides and cooks."],
         a: [false, true, true, true],
-        x: "False: visitors must never pick wild flowers. True: the women show visitors how to weave colourful cloth. True: the number of tourists is kept to forty a week. True: some young people have come back to work as guides and cooks.", lv: 2 },
+        x: "False: visitors must never pick wild flowers. True: the women show visitors how to weave colourful cloth. True: visitors eat meals with the families. True: some young people have come back to work as guides and cooks.", lv: 2 },
       { topic: "Reading", type: "mc", p: "lung-village", q: "Why is the number of tourists kept to forty a week?",
         o: ["So that the forest and the streams stay clean.", "Because there are only forty beds in the village.", "Because the paths in the forest are too narrow.", "To give the young people more free time."],
         x: "The text says the number is kept to forty a week, so the forest and the streams stay clean.", lv: 2 },
@@ -366,7 +366,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "ta10-ck2-de2": {
     note: "Global Success 10, Units 6–10 (Review 3, 4): Gender Equality, Viet Nam and International Organisations, New Ways to Learn, Protecting the Environment, Ecotourism, with more questions on Units 9–10. Pronunciation (rhythm and intonation), vocabulary, grammar, a cloze text and a reading text. No listening. If your school's test covers only some of these units, check your school's revision guide.",
     passages: {
-      "camping-trip": { title: "Read the text. Choose the best option for each numbered blank.", text: "Hi Lucy,\nNext weekend, my class is going camping in a national park. Our teacher wants it to be an eco-friendly trip, so she has given us some rules. First, we must not (1) ___ litter behind: everything we bring into the park, we must carry out again. If we (2) ___ on the paths, we will not damage the plants. Food (3) ___ in closed boxes at night, or monkeys may come into our tents to find it. Our teacher said that the trip (4) ___ a great chance to learn about nature. I'll send you some photos after the trip!\nBest wishes,\nMinh" },
+      "camping-trip": { title: "Read the text. Choose the best option for each numbered blank.", text: "Hi Lucy,\nNext weekend, my class is going camping in a national park. Our teacher wants it to be an eco-friendly trip, so she has given us some rules. First, we must not (1) ___ litter behind: everything we bring into the park, we must carry out again. If we (2) ___ on the paths, we will not damage the plants. Food (3) ___ in closed boxes at night, or monkeys may come into our tents to find it. My mum asked me (4) ___ enough warm clothes for the trip, so I packed two jackets. I'll send you some photos after the trip!\nBest wishes,\nMinh" },
       "turtle-island": { title: "Read the text. Then answer the questions.", text: "Last summer, Lan, a Grade 10 student, spent two weeks as a volunteer on a small island in the south of Viet Nam. Every night, she walked along the beach with a team of park workers, looking for sea turtles that came out of the water to lay their eggs.\nSea turtles are endangered. A mother turtle can lay about a hundred eggs at a time, but very few of the babies live long enough to become adults. Many eggs are eaten by dogs and crabs, and some are taken by people. Plastic in the sea is another danger, because turtles often mistake plastic bags for food.\nThe workers' job is to protect the eggs. When a turtle finishes laying, they carefully dig up the eggs and move them to a safe place with a fence around it. About two months later, the babies come out, and the team helps them to reach the sea.\n'The first time I saw the tiny babies run into the waves, I almost cried,' Lan says. 'They were so small, and the sea was so big.' Now she gives talks at her school about the dangers that turtles face. She also asks her friends to say no to plastic bags. 'Not everyone can go to the island,' she says, 'but everyone can help the turtles from home.'" }
     },
     questions: [
@@ -403,9 +403,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Unit 9 · Protecting the Environment", type: "fill", q: "Write the correct form of the verb in brackets. ‘I am cleaning the beach with my club now,’ Mai said. → Mai said that she ___ (clean) the beach with her club then.", ans: ["was cleaning"],
         x: "In reported speech, am cleaning moves one tense back to was cleaning, and now becomes then.", lv: 2 },
       { topic: "Unit 9 · Protecting the Environment", type: "tf4", q: "Is each reported sentence correct?",
-        o: ["‘We recycle all our paper,’ the club members said. → The club members said that they recycled all their paper.", "‘I am picking up rubbish on the beach now,’ Lan said. → Lan said that she was picking up rubbish on the beach now.", "‘What are you doing?’ Nam asked me. → Nam asked me what was I doing.", "‘I will switch off the fan,’ Hoa said. → Hoa said that she will switch off the fan."],
-        a: [true, false, false, false],
-        x: "True: recycle → recycled, we → they, our → their. False: now must change to then. False: a reported question has the word order of a statement: Nam asked me what I was doing. False: will must move back to would: Hoa said that she would switch off the fan.", lv: 3 },
+        o: ["‘I clean this beach every month,’ Lan said. → Lan said that I cleaned that beach every month.", "‘We recycle all our paper,’ the club members said. → The club members said that they recycled all their paper.", "‘What are you doing?’ Nam asked me. → Nam asked me what was I doing.", "‘I am busy today,’ Hoa said. → Hoa said that she was busy that day."],
+        a: [false, true, false, true],
+        x: "False: I must change to she: Lan said that she cleaned that beach every month. True: recycle → recycled, we → they, our → their. False: a reported question has the word order of a statement: Nam asked me what I was doing. True: am → was, I → she, today → that day.", lv: 3 },
       { topic: "Unit 10 · Ecotourism", type: "mc", q: "Before the trip, our guide made sure that we were ___ of the rules of the national park.",
         o: ["aware", "proud", "fond", "full"],
         x: "If you are aware of something, you know about it.", lv: 1 },
@@ -431,17 +431,17 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["must be kept", "must keep", "must be keeping", "must kept"],
         x: "Food cannot keep itself; people keep it, so the passive is needed: must be kept.", lv: 3 },
       { topic: "Cloze", type: "mc", p: "camping-trip", q: "Choose the best option for blank (4).",
-        o: ["would be", "will be", "is", "has been"],
-        x: "Minh is telling Lucy what the teacher said, so will be becomes would be after said that.", lv: 3 },
+        o: ["if I had", "had I", "if had I", "did I have"],
+        x: "Mum's question was Do you have …?, so we report it with if, put the subject before the verb and move have back to had: asked me if I had.", lv: 3 },
       { topic: "Reading", type: "mc", p: "turtle-island", q: "What did Lan do on the island every night?",
         o: ["She looked for turtles with the park workers.", "She cleaned the beach with her friends.", "She fed the baby turtles in a big pool.", "She gave talks about turtles to the tourists."],
         x: "Every night, she walked along the beach with a team of park workers, looking for sea turtles.", lv: 1 },
       { topic: "Reading", type: "tf4", p: "turtle-island", q: "Read the text again. Is each sentence true or false?",
-        o: ["Lan spent two weeks on the island.", "Most of the babies live long enough to become adults.", "Some turtle eggs are taken by people.", "The babies come out of the eggs about two months later."],
+        o: ["Lan spent two weeks on the island.", "Most of the babies live long enough to become adults.", "Turtles sometimes mistake plastic bags for food.", "The babies come out of the eggs about two months after the eggs are laid."],
         a: [true, false, true, true],
-        x: "True: she spent two weeks there as a volunteer. False: very few of the babies live long enough to become adults. True: some eggs are taken by people. True: the babies come out about two months later.", lv: 2 },
-      { topic: "Reading", type: "mc", p: "turtle-island", q: "Why are the eggs moved to a safe place?",
-        o: ["To keep them safe from animals and people.", "To count how many eggs each turtle lays.", "To show them to tourists on the island.", "Because the mother turtles cannot find their eggs again."],
+        x: "True: she spent two weeks there as a volunteer. False: very few of the babies live long enough to become adults. True: turtles often mistake plastic bags for food. True: the babies come out about two months after the turtle lays the eggs.", lv: 2 },
+      { topic: "Reading", type: "mc", p: "turtle-island", q: "Why do the workers move the eggs?",
+        o: ["To protect them from animals and people.", "To count how many eggs each turtle lays.", "To show them to tourists on the island.", "Because the mother turtles cannot find their eggs again."],
         x: "Many eggs are eaten by dogs and crabs or taken by people, so the workers move them to a safe place with a fence.", lv: 2 },
       { topic: "Reading", type: "mc", p: "turtle-island", q: "What does Lan mean when she says that everyone can help the turtles from home?",
         o: ["People can protect turtles through small daily actions.", "Students should not travel to the island at all.", "Turtles can live as pets in people's homes.", "Everyone should take turtle eggs home and look after them."],
@@ -451,7 +451,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "ta10-ck2-ngau-nhien": {
     note: "Global Success 10, Units 6–10, like Test 1 and Test 2, with more questions on Units 9–10. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one cloze text and one reading text. No listening. If your school's test covers only some of these units, check your school's revision guide.",
     passages: {
-      "green-week": { title: "Read the text. Choose the best option for each numbered blank.", text: "GREEN WEEK AT OUR SCHOOL\nNext month, our school will hold its first Green Week. To save energy, all students are asked to (1) ___ off the lights and fans whenever they go out of a classroom. Every class will also design posters about (2) ___ problems in our town, such as dirty rivers and noisy streets. Old batteries must (3) ___ in the red box next to the library, as they can harm the soil. The class that collects the most used paper will win a prize. If every student (4) ___ just one bag of used paper, our school would save hundreds of trees." },
+      "green-week": { title: "Read the text. Choose the best option for each numbered blank.", text: "GREEN WEEK AT OUR SCHOOL\nNext month, our school will hold its first Green Week. To save energy, all students are asked to (1) ___ off the lights and fans whenever they go out of a classroom. Every class will also design posters about (2) ___ problems in our town, such as dirty rivers and noisy streets. Old batteries must (3) ___ in the red box next to the library, as they can harm the soil. The class that collects the most used paper will win a prize. If every student (4) ___ just one bag of used paper, our school would save a lot of trees." },
       "green-fridays": { title: "Read the text. Then answer the questions.", text: "Two years ago, a group of students at a high school in a big city noticed something worrying. Every morning, hundreds of motorbikes and cars stopped in front of the school gate to drop off students, and the air there was full of smoke. Some younger students even started to cough on their way into class.\nThe group decided to start a campaign called 'Green Fridays'. On Fridays, students were asked to come to school on foot, by bike or by bus. The group made posters, visited every class to talk about the campaign and drew maps of safe cycling routes. They also asked parents who lived near each other to share one car instead of driving separately.\nAt first, only about fifty students joined. But the group did not give up. Every Friday, they counted the motorbikes at the gate and posted the results on the school's website. When students saw the numbers fall every week, more of them wanted to take part. By the end of the school year, nearly half of the students came to school without a motorbike or a car on Fridays.\nMr Tam, the head teacher, is very pleased. 'The air at the gate is fresher, and the students are healthier,' he says. 'But the best thing is that they solved a problem by themselves.'" }
     },
     questions: [
