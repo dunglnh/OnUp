@@ -3079,6 +3079,22 @@ window.ONTAP_SEED_BANKS = [
       "Hàm số": [1, 1, 1], "Hàm số bậc hai": [2, 1, 1], "Dấu của tam thức bậc hai": [1, 1, 1], "Phương trình quy về phương trình bậc hai": [1, 1, 1],
       "Phương trình đường thẳng": [2, 1, 0], "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách": [1, 1, 1],
       "Đường tròn trong mặt phẳng toạ độ": [1, 1, 1], "Ba đường conic": [1, 1, 1] } } },
+  /* Toán 10 · Kiểm tra cuối năm học (Kết nối tri thức, Toán 10 tập hai, Bài 15–27; Phiên N10-ck2-toan). Trọng tâm phần sau giữa kì II:
+     Chương VIII Đại số tổ hợp, Chương IX Tính xác suất theo định nghĩa cổ điển; phần ôn Bài 15–22 mang đúng chữ chủ đề của kho giữa kì II.
+     Khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 48 câu riêng trong file + 50 câu của 2 đề cố định, câu nào
+     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 13 chủ đề theo tên bài: 13 câu Bài 23–27 (mỗi bài một chủ đề) và
+     12 câu ôn Bài 15–22. Hai đề cố định chia đúng ma trận; câu riêng: mỗi ô ôn thêm 1 câu, năm chủ đề trọng tâm thêm 36 câu, nên chủ đề
+     trọng tâm nào cũng có 12 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Hoán vị, chỉnh hợp và tổ hợp ở Đề 1;
+     Thực hành tính xác suất theo định nghĩa cổ điển ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan10-ck2-de1", title: "Toán 10 · Cuối năm · Đề 1", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
+  { id: "toan10-ck2-de2", title: "Toán 10 · Cuối năm · Đề 2", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
+  { id: "toan10-ck2-ngau-nhien", title: "Toán 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js",
+    pool: { from: ["toan10-ck2-de1", "toan10-ck2-de2"], matrix: {
+      "Hàm số": [1, 0, 0], "Hàm số bậc hai": [1, 0, 1], "Dấu của tam thức bậc hai": [1, 1, 0], "Phương trình quy về phương trình bậc hai": [0, 1, 0],
+      "Phương trình đường thẳng": [1, 0, 0], "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách": [0, 0, 1],
+      "Đường tròn trong mặt phẳng toạ độ": [1, 1, 0], "Ba đường conic": [1, 0, 1], "Quy tắc đếm": [1, 1, 1],
+      "Hoán vị, chỉnh hợp và tổ hợp": [1, 1, 1], "Nhị thức Newton": [1, 1, 0], "Biến cố và định nghĩa cổ điển của xác suất": [1, 1, 1],
+      "Thực hành tính xác suất theo định nghĩa cổ điển": [0, 1, 1] } } },
   /* Ngữ văn 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–7; Phiên N10-gk2-van). Khối 10 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong
      file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo
@@ -3699,10 +3715,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Xâu kí tự. Một số lệnh làm việc với xâu kí tự", 12, "gk2"], ["Hàm trong Python. Tham số của hàm", 11, "gk2"]
   ],
   "10-toan.js": [
-    ["Hàm số", 12, "gk2"], ["Hàm số bậc hai", 15, "gk2"], ["Dấu của tam thức bậc hai", 12, "gk2"],
-    ["Phương trình quy về phương trình bậc hai", 12, "gk2"], ["Phương trình đường thẳng", 12, "gk2"],
-    ["Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách", 12, "gk2"], ["Đường tròn trong mặt phẳng toạ độ", 11, "gk2"],
-    ["Ba đường conic", 12, "gk2"]
+    ["Hàm số", 15, "gk2 ck2"], ["Hàm số bậc hai", 21, "gk2 ck2"], ["Dấu của tam thức bậc hai", 18, "gk2 ck2"],
+    ["Phương trình quy về phương trình bậc hai", 15, "gk2 ck2"], ["Phương trình đường thẳng", 15, "gk2 ck2"],
+    ["Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách", 15, "gk2 ck2"], ["Đường tròn trong mặt phẳng toạ độ", 17, "gk2 ck2"],
+    ["Ba đường conic", 18, "gk2 ck2"], ["Quy tắc đếm", 12, "ck2"], ["Hoán vị, chỉnh hợp và tổ hợp", 12, "ck2"], ["Nhị thức Newton", 12, "ck2"],
+    ["Biến cố và định nghĩa cổ điển của xác suất", 12, "ck2"], ["Thực hành tính xác suất theo định nghĩa cổ điển", 12, "ck2"]
   ],
   "10-van.js": [
     ["Nguyễn Trãi – “Dành còn để trợ dân này”", 18, "gk2"], ["Quyền năng của người kể chuyện", 18, "gk2"], ["Từ Hán Việt", 12, "gk2"],
