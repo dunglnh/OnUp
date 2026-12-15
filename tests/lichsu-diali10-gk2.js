@@ -297,8 +297,8 @@ const dungMot = (q, LUAT) => {
 const GIAI_DOAN = [[null, "Thế kỉ VII", "mới hình thành, bước đầu phát triển"], ["Thế kỉ VII", "Cuối thế kỉ XV", "phát triển rực rỡ"],
   ["Cuối thế kỉ XV", "Thế kỉ XIX", "có chuyển biến lớn do tác động của phương Tây"]];
 const SU_KIEN = [
-  ["Phật giáo bắt đầu xuất hiện", "0001", "khoảng những thế kỉ đầu Công nguyên", 53], ["chữ Khơ-me cổ", "0650", "khoảng thế kỉ VII", 55],
-  ["Hồi giáo bắt đầu xuất hiện", "1250", "khoảng thế kỉ XIII", 53], ["phát hiện khu đền Bô-rô-bu-đua", "1814", "năm 1814", 51]
+  ["Phật giáo bắt đầu xuất hiện", "0001", "khoảng những thế kỉ đầu Công nguyên", 53], ["Hồi giáo bắt đầu xuất hiện", "1250", "khoảng thế kỉ XIII", 53],
+  ["phát hiện khu đền Bô-rô-bu-đua", "1814", "năm 1814", 51], ["trùng tu khu đền Bô-rô-bu-đua", "1983", "đầu năm 1983", 51]
 ];
 const suKien = (s) => { const m = SU_KIEN.filter(([k]) => s.toLowerCase().includes(k.toLowerCase())); assert.equal(m.length, 1, "không nhận ra đúng một sự kiện: " + s); return m[0]; };
 const theoThoiGian = (q) => { const sk = q.o.map(suKien); sk.forEach(([, , ghi]) => coX(q, ghi)); assert.equal(new Set(sk.map((s) => s[1])).size, sk.length, "các sự kiện khác thời điểm nhau");
@@ -338,7 +338,7 @@ const CHECKS = [
     assert.equal(q.unit, "%"); coX(q, `= ${vn(sinh)} (‰)`, `= ${vn(tu)} (‰)`, `${vn(sinh)} − ${vn(tu)} = ${vn(sinh - tu)} (‰), tức ${vn(v)} (%)`); return v; } },
   { id: "dl1", has: "tạo ra 520 tỉ USD giá trị GDP", right: (q) => {
     const [g, d] = so(q.q, "tạo ra # tỉ USD giá trị GDP; dân số nước này là # triệu người"), v = (g * 1e9) / (d * 1e6);
-    assert.equal(q.unit, "USD"); coX(q, `${vn(g * 1e9)} : ${vn(d * 1e6)} = ${vn(v)}`); return v; } },
+    assert.equal(q.unit, "USD/người"); coX(q, `${vn(g * 1e9)} : ${vn(d * 1e6)} = ${vn(v)}`); return v; } },
   { id: "dl1", has: "tỉ trọng các khu vực trong GDP của quốc gia T", right: (q) => {
     const c = docTron(q.svg), ns = Object.keys(c).sort(), [a, b] = ns, N = "Nông nghiệp, lâm nghiệp và thuỷ sản", C = "Công nghiệp và xây dựng", D = "Dịch vụ";
     const doi = (k) => c[b][k] - c[a][k], nhoNhat = (n, k) => Object.values(c[n]).every((v) => v >= c[n][k]), lonNhat = (n, k) => Object.values(c[n]).every((v) => v <= c[n][k]);
@@ -586,7 +586,8 @@ MON.forEach((m) => {
 const CUM_CHUNG = new Set(["đông nam á", "trong khu vực", "của cư dân", "đầu công nguyên", "văn lang âu", "lang âu lạc", "văn minh văn", "minh văn lang",
   "văn minh đông", "minh đông nam", "của văn minh", "người việt cổ", "nông nghiệp lâm", "nghiệp lâm nghiệp", "lâm nghiệp và", "nghiệp và thuỷ", "và thuỷ sản",
   "công nghiệp và", "nghiệp và xây", "và xây dựng", "số dân của", "tổng số dân", "của quốc gia", "của dân tộc", "khoa học công", "học công nghệ",
-  "các thành phần", "quy luật địa", "phát triển của", "cơ cấu dân", "cấu dân số"]);
+  "các thành phần", "quy luật địa", "phát triển của", "cơ cấu dân", "cấu dân số",
+  "sự phát triển", "chăm pa có", "đại dương và", "các yếu tố"]);
 // đã xem (Phiên N10-gk2-lichsu-diali): chữ chung, câu kia không nói tới điều câu này hỏi. “nhiệt độ thấp” ở câu lúa mì (cây cần nhiệt độ thấp lúc
 // mới mọc) không cho biết vì sao Đà Lạt mát; “thường lớn hơn” ở ý tỉ suất nhập cư, xuất cư không nói gì về GDP, GNI.
 const DA_XEM = [
@@ -638,7 +639,7 @@ const TRICH = [];
    của môn CUM_CHUNG); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm của câu kia (chỉ có ở lựa chọn sai của câu kia thì không
    tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. Ô của câu sắp xếp: hai ô liền nhau theo đúng thứ tự có ở
    câu sắp xếp kia thì in ra để xem tay. */
-const DON_VI = "(?:triệu người|nghìn người|tỉ USD|USD|triệu tấn|tấn|tạ\\/ha|ha|‰|%|năm|lần)";
+const DON_VI = "(?:triệu người|nghìn người|tỉ USD|USD\\/người|USD|triệu tấn|tấn|tạ\\/ha|ha|‰|%|năm|lần)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được|đạt))\\s+(" + NUM + ")(?![\\d,])(?!\\s*[·+−:×](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
 const tuCua = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
@@ -672,9 +673,8 @@ const loNgay = (qs, M, tenCau) => {
   qs.forEach((q) => ngayCua(q).forEach((g) => qs.forEach((p) => { if (cungLuc(p, q) && chu(p).some((s) => coNgay(s, g))) ra.push(`${tenCau(p)} → ${tenCau(q)}: ngày ${g}`); })));
   return ra;
 };
-// đã xem: “thế kỉ VII” là mốc trên trục thời gian các thời kì (ls1#1) và có ở lựa chọn sai về thời gian của văn minh Văn Lang – Âu Lạc (ls2#9);
-// không câu nào nói tấm bia chữ Khơ-me cổ có từ thế kỉ VII.
-const NGAY_DA_XEM = ["ls1#1 → ls2#7: ngày khoảng thế kỉ VII", "ls2#9 → ls2#7: ngày khoảng thế kỉ VII"];
+// thời điểm đã xem tay: trùng mà không nói thời điểm của sự kiện trong câu sắp xếp
+const NGAY_DA_XEM = [];
 const lo = [], chuLo = [];
 MON.forEach((m) => { const r = doLo(m.kho, m.M, (q) => ten.get(q)); lo.push(...r.lo); chuLo.push(...r.chuLo); });
 const ngay = loNgay(LS.kho, LS.M, (q) => ten.get(q));
@@ -750,7 +750,7 @@ if (SACH.length) {
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, LS.M, DL.M), (q) => q.q.slice(0, 40)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
   // số ở vị trí kết quả của câu kia, cùng đơn vị: lộ; số không ở vị trí kết quả: không lộ; đáp án bằng chữ có ở câu kia: in ra để xem
   const gdp = tim("tạo ra 520 tỉ USD giá trị GDP"), xinGaPo = tim("Xin-ga-po có diện tích nhỏ");
-  assert.deepEqual(thuLo([gdp, gia(xinGaPo, "GDP bình quân đầu người của nước này đạt 8 000 USD.")]), ["8 000 USD"]);
+  assert.deepEqual(thuLo([gdp, gia(xinGaPo, "GDP bình quân đầu người của nước này đạt 8 000 USD/người.")]), ["8 000 USD/người"]);
   assert.deepEqual(thuLo([gdp, gia(xinGaPo, "Năm đó có 8 000 doanh nghiệp mới.")]), []);
   const riemKe = tim("Riêm-kê");
   assert.deepEqual(thuLo([riemKe, gia(xinGaPo, "Ở " + riemKe.o[0] + " cũng vậy.")]).filter((s) => !/USD/.test(s)), [tuCua(riemKe.o[0]).join(" ")]);
@@ -762,8 +762,8 @@ if (SACH.length) {
   const thuNgay = (qs) => loNgay(qs, LS.M, (q) => q.q.slice(0, 40)).map((s) => s.replace(/^.*: /, ""));
   const congGiao = tim("Công giáo");
   assert.deepEqual(thuNgay([x1, gia(congGiao, "Sau năm 1814, người châu Âu có mặt ở nhiều nơi.")]), ["ngày năm 1814"]);
-  assert.deepEqual(thuNgay([x1, gia(congGiao, "Đến thế kỉ VIII, nhiều đền tháp được dựng.")]), []);
-  assert.deepEqual(thuNgay([x1, gia(congGiao, "Đến thế kỉ VII, nhiều đền tháp được dựng.")]), ["ngày khoảng thế kỉ VII"]);
+  assert.deepEqual(thuNgay([x1, gia(congGiao, "Đến thế kỉ XII, nhiều đền tháp được dựng.")]), []);
+  assert.deepEqual(thuNgay([x1, gia(congGiao, "Đến thế kỉ XIII, thương nhân đã qua lại nhiều.")]), ["ngày khoảng thế kỉ XIII"]);
   // bộ đọc hình bắt được số ghi lệch, thanh lệch, mốc lệch
   const hinh = (has) => tim(has).svg, sai = (f, svg, msg) => assert.throws(() => f(svg), undefined, msg);
   const cot = hinh("sản lượng thuỷ sản của quốc gia V"), tron = hinh("tỉ trọng các khu vực trong GDP"), duong = hinh("tỉ lệ dân thành thị của quốc gia H");
