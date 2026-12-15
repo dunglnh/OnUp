@@ -250,7 +250,7 @@ const docLongNhau = (svg, at) => {
    chọn đúng, hoặc mảng 4 ý của câu đúng/sai, null ở ý không tính bằng code); essay(q) kiểm tra câu tự luận. */
 const CHECKS = [
   // ---- Sinh học, Đề 1 ----
-  { id: "sh1", has: "đang ở kì sau của nguyên phân; mỗi đoạn thẳng", right: (q) => {
+  { id: "sh1", has: "đang ở kì sau của nguyên phân; mỗi đoạn đậm", right: (q) => {
     const h = docTeBao(q.svg, "kì sau của nguyên phân"); assert.ok(!h.kep && h.hang === 0, "hình vẽ NST đơn đi về hai cực");
     const n2 = h.so / 2; assert.equal(KI["kì sau của nguyên phân"].so(n2), h.so);
     coX(q, "Hình có " + h.so + " NST đơn (mỗi cực " + h.so / 2 + ")", "2n = " + h.so + " : 2 = " + n2); return n2; } },
@@ -391,7 +391,7 @@ MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has
 // bộ đọc hình bắt được hình cố ý vẽ sai
 {
   const hinh = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)).svg;
-  const tbSau = hinh("đang ở kì sau của nguyên phân; mỗi đoạn thẳng"), tbGiua = hinh("Quan sát hình bên (loài có 2n = 4)"), tbI = hinh("Hình bên là sơ đồ một tế bào sinh dục");
+  const tbSau = hinh("đang ở kì sau của nguyên phân; mỗi đoạn đậm"), tbGiua = hinh("Quan sát hình bên (loài có 2n = 4)"), tbI = hinh("Hình bên là sơ đồ một tế bào sinh dục");
   const dcong = hinh("đường cong sinh trưởng"), thang_ = hinh("theo thứ bậc, từ cao xuống thấp"), long_ = hinh("biểu diễn cấu trúc bên trong");
   assert.throws(() => docTeBao(tbSau.replace(/<circle cx="236"/, '<circle cx="250"'), "thử"), /tâm động|chromatid/);
   assert.throws(() => docTeBao(tbGiua.replace(/(<line x1=")163\.5(" y1="[^"]*" x2=")163\.5(")/, "$1170$2170$3"), "thử"), /tâm động|song song/);
@@ -573,7 +573,7 @@ const CUM_CHUNG = new Set(["tế bào của", "của nguyên phân", "giảm ph�
   "chủ nghĩa việt", "nghĩa việt nam", "các văn bản", "cá nhân tổ", "nhân tổ chức", "mọi cá nhân", "quy định trong", "của quốc hội", "mà pháp luật",
   "hiến pháp quy", "pháp quy định", "hiến pháp có", "của đất nước", "phải thực hiện", "vì quy định", "được pháp luật", "ban hành loại", "hành loại văn",
   "loại văn bản", "văn bản nào", "được ban hành", "ban hành văn", "hành văn bản", "thẩm quyền ban", "quyền ban hành", "áp dụng pháp", "dụng pháp luật",
-  "trong xã hội", "có hiệu lực", "điều pháp luật", "của môi trường", "tế bào được", "nhân dân xã"]);
+  "trong xã hội", "có hiệu lực", "điều pháp luật", "của môi trường", "tế bào được", "nhân dân xã", "tế bào nào", "mỗi tế bào", "tế bào tạo"]);
 const doLo = (qs, M, tenCau) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && (p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
   qs.forEach((q) => {
