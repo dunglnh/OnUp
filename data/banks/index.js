@@ -3131,6 +3131,18 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ktpl10-gk2-de1", "ktpl10-gk2-de2"], matrix: {
       "Khái niệm, đặc điểm và vai trò của pháp luật": [2, 1, 2], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [3, 1, 2],
       "Thực hiện pháp luật": [3, 3, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [2, 3, 2] } } },
+  { id: "lichsu10-gk2-de1", title: "Lịch sử 10 · Giữa kì II · Đề 1", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
+  { id: "lichsu10-gk2-de2", title: "Lịch sử 10 · Giữa kì II · Đề 2", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
+  { id: "lichsu10-gk2-ngau-nhien", title: "Lịch sử 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js",
+    pool: { from: ["lichsu10-gk2-de1", "lichsu10-gk2-de2"], matrix: {
+      "Văn minh Đông Nam Á thời cổ – trung đại": [3, 2, 2], "Văn minh Văn Lang – Âu Lạc": [3, 2, 1], "Văn minh Chăm-pa": [2, 2, 2],
+      "Văn minh Phù Nam": [2, 2, 2] } } },
+  { id: "diali10-gk2-de1", title: "Địa lí 10 · Giữa kì II · Đề 1", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-gk2-de2", title: "Địa lí 10 · Giữa kì II · Đề 2", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-gk2-ngau-nhien", title: "Địa lí 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
+    pool: { from: ["diali10-gk2-de1", "diali10-gk2-de2"], matrix: {
+      "Một số quy luật của vỏ địa lí": [3, 2, 1], "Địa lí dân cư": [3, 2, 2],
+      "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [2, 2, 2], "Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản": [2, 2, 2] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3640,6 +3652,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
     ["Đọc hiểu kí", 8, "vao10"]
   ],
+  "10-diali.js": [
+    ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 14, "gk2"],
+    ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 12, "gk2"], ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 12, "gk2"]
+  ],
   "10-hoahoc.js": [
     ["Số oxi hoá", 12, "gk2"], ["Phản ứng oxi hoá – khử", 14, "gk2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 12, "gk2"],
     ["Tính biến thiên enthalpy của phản ứng", 11, "gk2"]
@@ -3647,6 +3663,10 @@ window.ONTAP_SEED_TOPICS = {
   "10-ktpl.js": [
     ["Khái niệm, đặc điểm và vai trò của pháp luật", 10, "gk2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 12, "gk2"],
     ["Thực hiện pháp luật", 13, "gk2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 14, "gk2"]
+  ],
+  "10-lichsu.js": [
+    ["Văn minh Đông Nam Á thời cổ – trung đại", 14, "gk2"], ["Văn minh Văn Lang – Âu Lạc", 11, "gk2"], ["Văn minh Chăm-pa", 12, "gk2"],
+    ["Văn minh Phù Nam", 12, "gk2"]
   ],
   "10-sinhhoc.js": [
     ["Chu kì tế bào và nguyên phân", 12, "gk2"], ["Giảm phân", 11, "gk2"], ["Công nghệ tế bào", 10, "gk2"], ["Sinh học vi sinh vật", 16, "gk2"]
