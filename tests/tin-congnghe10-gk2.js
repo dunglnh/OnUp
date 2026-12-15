@@ -14,8 +14,8 @@
 // Công nghệ (Thiết kế và công nghệ, Bài 11–18): đọc lại hình chiếu phối cảnh một điểm tụ (mọi cạnh vuông góc với mặt tranh kéo dài qua một điểm
 // F' trên đường tt, mặt trước không biến dạng), hình chiếu trục đo xiên góc cân của khối hộp (mặt trước là hình chữ nhật đúng tỉ lệ dài : cao,
 // cạnh theo O'y' nghiêng 45° và dài bằng 0,5 lần chiều rộng theo cùng tỉ lệ vẽ), ba trục đo (góc giữa các trục), quy ước vẽ ren trục (nét của
-// đường đỉnh ren, chân ren, giới hạn ren, vòng đỉnh, vòng chân hở 3/4 vòng theo TCVN như sách; số chỉ và đường dẫn chạm đúng một nét), khung tên
-// (bảng kẻ ô), sơ đồ các bước thiết kế kĩ thuật (thứ tự bước, mũi tên quay lại khi chưa đạt), mặt bằng (ghi kích thước, các phòng); hệ số biến
+// đường đỉnh ren, chân ren, giới hạn ren, vòng đỉnh, vòng chân vẽ 3/4 vòng theo TCVN như sách; đường dẫn của số chỉ có chấm ở đầu, chạm đúng một nét, không chồng lên nét khác), khung tên
+// (bảng kẻ ô), sơ đồ quy trình thiết kế kĩ thuật như Hình 18.2 (thứ tự bước, ô điều chỉnh thiết kế và các mũi tên quay về), mặt bằng (ghi kích thước, các phòng); hệ số biến
 // dạng, góc trục đo, kí hiệu ren, kí hiệu bản vẽ, các bước vẽ hình chiếu trục đo, các bước lập bản vẽ bằng máy tính theo bảng ghi trong script
 // (HCTD, NET_REN, KI_HIEU_REN, KI_HIEU_BAN_VE, VE_HCTD, CAD_BUOC, QUY_TRINH; sách in năm 2026).
 // Rồi: chữ (dấu thanh kiểu sách “hoá”, “toạ”, “thoả”, “khoá”; số từ 1 000 ngăn hàng nghìn bằng khoảng trắng, trừ mã Python và năm trong xâu;
@@ -226,7 +226,8 @@ const docHeTruc = (svg) => {
    cạnh (vòng tròn). Đường đỉnh ren: đoạn nằm ngang nét liền đậm cách tâm một bán kính đỉnh R; đường chân ren: đoạn nằm ngang nét liền mảnh cách tâm
    bán kính chân r < R, chỉ dài hết phần có ren; giới hạn ren: đoạn thẳng đứng nét liền đậm ở chỗ đường chân ren kết thúc; vòng đỉnh ren: đường tròn
    bán kính R nét liền đậm; vòng chân ren: cung bán kính r nét liền mảnh hở khoảng 1/4 vòng (vẽ 3/4 vòng). Số chỉ là chữ số trong một vòng tròn nhỏ
-   (bán kính 9, nét mảnh); đường dẫn là nét mảnh đi từ mép vòng tròn đó tới đúng một nét của hình. Trả về { số: { loai, net, cung } }. */
+   (bán kính 9, nét mảnh); đường dẫn là nét mảnh đi từ mép vòng tròn đó tới đúng một nét của hình, đầu đường dẫn có chấm tròn tô ink (bán kính 2)
+   để biết chỉ vào nét nào khi phải cắt qua nét khác; đường dẫn không chồng lên nét nào. Trả về { số: { loai, net, cung } }. */
 const NET = (e) => (e["stroke-dasharray"] ? "đứt" : "liền") + " " + (e["stroke-width"] === "2" ? "đậm" : e["stroke-width"] === "1" ? "mảnh" : "?");
 const docRen = (svg) => {
   daDoc.add(svg); LOAI_HINH.set(svg, "ren");
@@ -235,7 +236,8 @@ const docRen = (svg) => {
   const tam = L.filter((l) => l.stroke === "muted" && l["stroke-dasharray"] === "12 3 2 3");
   const truc = tam.filter((l) => close(num(l, "y1"), num(l, "y2"))); assert.ok(truc.length >= 1, "ren: có đường tâm nằm ngang");
   const yc = num(truc[0], "y1"); assert.ok(truc.every((l) => close(num(l, "y1"), yc)), "ren: các đường tâm ngang cùng một trục");
-  const so = C.filter((c) => close(num(c, "r"), 9)), vong = C.filter((c) => !so.includes(c));
+  const so = C.filter((c) => close(num(c, "r"), 9)), cham = C.filter((c) => close(num(c, "r"), 2)), vong = C.filter((c) => !so.includes(c) && !cham.includes(c));
+  assert.ok(cham.every((c) => c.fill === "ink"), "ren: chấm ở đầu đường dẫn tô ink");
   assert.equal(vong.length, 1, "ren: hình chiếu cạnh có một vòng đỉnh ren"); assert.ok(close(num(vong[0], "cy"), yc), "ren: hình chiếu cạnh cùng trục");
   const O = [num(vong[0], "cx"), num(vong[0], "cy")], Rr = num(vong[0], "r");
   assert.ok(tam.some((l) => close(num(l, "x1"), O[0]) && close(num(l, "x2"), O[0])), "ren: hình chiếu cạnh có đường tâm thẳng đứng");
@@ -266,7 +268,11 @@ const docRen = (svg) => {
   assert.equal(NET(PA[0]), NET_REN["vòng chân ren"], "ren: vòng chân ren vẽ nét " + NET_REN["vòng chân ren"]);
   assert.ok(Math.abs(cung - 270) < 1, "ren: vòng chân ren vẽ khoảng 3/4 vòng");
   const out = {};
+  assert.equal(cham.length, dan.length, "ren: mỗi đường dẫn một chấm ở đầu");
+  const giua = (l, t) => { const [a, b] = dau(l); return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]; };
   dan.forEach(({ n, l }) => { const P = dau(l)[1], k = [];
+    assert.ok(cham.some((c) => trung([num(c, "cx"), num(c, "cy")], P)), "ren: đầu đường dẫn của số " + n + " có chấm");
+    assert.ok(!L.some((x) => x !== l && [0.2, 0.4, 0.6, 0.8].filter((t) => tren(giua(l, t), x, 0.5)).length >= 2), "ren: đường dẫn của số " + n + " chồng lên một nét khác");
     LOAI.forEach(([t, ds]) => ds.forEach((x) => tren(P, x) && k.push({ loai: t, net: NET_REN[t] })));
     if (close(Math.hypot(P[0] - O[0], P[1] - O[1]), Rr, 0.05)) k.push({ loai: "vòng đỉnh ren", net: NET_REN["vòng đỉnh ren"] });
     if (trenCung(P)) k.push({ loai: "vòng chân ren", net: NET_REN["vòng chân ren"], cung });
@@ -299,34 +305,69 @@ const docBang = (svg) => {
   return { o, hang: ys.length - 1, cot: xs.length - 1 };
 };
 
-/* Sơ đồ các bước thiết kế kĩ thuật (Công nghệ 10, Bài 18, Hình 18.2, tr. 105): mỗi bước là một hình chữ nhật (rect nét ink, không tô), chữ của bước
-   căn giữa bên trong (một hay hai dòng); các bước xếp từ trên xuống, mũi tên (đoạn thẳng đứng và tam giác tô ink) nối đáy bước trước với đỉnh bước
-   sau; một đường gấp khúc (polyline) đi từ cạnh phải của một bước quay lên cạnh phải của một bước ở trên, đầu có tam giác, có chữ “Chưa” “đạt” cạnh
-   đoạn thẳng đứng; chữ “Đạt” cạnh mũi tên đi xuống từ bước đó. Trả về { buoc: [chữ của từng bước], quayLai: { tu, den } }. */
+/* Sơ đồ quy trình thiết kế kĩ thuật như Hình 18.2 (Công nghệ 10, Bài 18, tr. 105): các bước xếp một cột từ trên xuống (hình chữ nhật nét ink,
+   không tô; bước kiểm chứng là hình thoi), chữ của bước căn giữa bên trong (một hay hai dòng); mũi tên liền (đoạn thẳng đứng và tam giác tô ink,
+   đỉnh đầu tiên của tam giác là mũi) nối đáy bước trước với đỉnh bước sau. Ô điều chỉnh thiết kế (hình chữ nhật) ở bên phải cột; mỗi đường nét đứt
+   (line, polyline có stroke-dasharray) kết thúc ở đáy một tam giác: đường đi từ đỉnh phải của hình thoi vào đáy ô bên phải; các đường đi từ cạnh
+   của ô bên phải (hay rẽ nhánh từ một đường đi từ ô đó) quay về cạnh phải của một bước hay về đoạn mũi tên đi vào hình thoi.
+   Trả về { buoc: [chữ của từng bước], phai: chữ ô bên phải, vao: bước có đường đi vào ô bên phải, quayVe: [nơi các đường từ ô bên phải quay về,
+   từ trên xuống] }. */
 const docSoDo = (svg) => {
   daDoc.add(svg); LOAI_HINH.set(svg, "sơ đồ");
   const RC = tags(svg, "rect"), TX = texts(svg), L = tags(svg, "line"), PG = tags(svg, "polygon"), PL = tags(svg, "polyline");
   kiemChu(svg, TX);
-  const o = RC.map((r) => ({ x: num(r, "x"), y: num(r, "y"), w: num(r, "width"), h: num(r, "height") })).sort((a, b) => a.y - b.y);
-  assert.ok(RC.every((r) => r.stroke === "ink" && r.fill === "none") && o.every((b) => close(b.x, o[0].x) && close(b.w, o[0].w)), "sơ đồ: các bước là hình chữ nhật thẳng cột");
-  const trong = (t, b) => +t.x > b.x && +t.x < b.x + b.w && +t.y > b.y && +t.y < b.y + b.h;
-  const buoc = o.map((b) => { const t = TX.filter((x) => trong(x, b)).sort((p, q) => +p.y - +q.y);
-    assert.ok(t.length >= 1 && t.every((x) => x["text-anchor"] === "middle" && close(+x.x, b.x + b.w / 2) && hop(x)[0] > b.x + 3 && hop(x)[1] < b.x + b.w - 3), "sơ đồ: chữ của bước căn giữa, vừa ô");
-    return t.map((x) => x.t).join(" "); });
-  const tip = PG.map((p) => { const d = diem(p); assert.equal(d.length, 3, "sơ đồ: đầu mũi tên là tam giác"); return d[0]; });
-  for (let i = 0; i + 1 < o.length; i++) {
-    const xm = o[i].x + o[i].w / 2, mui = L.filter((l) => close(num(l, "x1"), xm) && close(num(l, "x2"), xm) && close(num(l, "y1"), o[i].y + o[i].h));
+  assert.ok(RC.concat(PL).every((r) => r.stroke === "ink" && r.fill === "none"), "sơ đồ: ô, đường gấp khúc nét ink, không tô");
+  assert.ok(PL.every((p) => p["stroke-dasharray"]), "sơ đồ: đường gấp khúc là đường quay lại, nét đứt");
+  const tg = PG.filter((p) => diem(p).length === 3), thoi = PG.filter((p) => diem(p).length === 4);
+  assert.ok(tg.every((p) => p.fill === "ink"), "sơ đồ: đầu mũi tên tô ink");
+  assert.equal(thoi.length, 1, "sơ đồ: bước kiểm chứng là một hình thoi");
+  const d4 = diem(thoi[0]), xs = d4.map((p) => p[0]), ys = d4.map((p) => p[1]);
+  const th = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys), thoi: true };
+  const xm = th.x + th.w / 2, cy = th.y + th.h / 2;
+  assert.ok(thoi[0].stroke === "ink" && thoi[0].fill === "none" && [[xm, th.y], [th.x + th.w, cy], [xm, th.y + th.h], [th.x, cy]].every((p, k) => trung(p, d4[k])),
+    "sơ đồ: hình thoi nét ink, bốn đỉnh ở giữa bốn cạnh của hình bao");
+  const o = RC.map((r) => ({ x: num(r, "x"), y: num(r, "y"), w: num(r, "width"), h: num(r, "height") })), cungCot = (b) => close(b.x, th.x) && close(b.w, th.w);
+  const cot = o.filter(cungCot).concat([th]).sort((a, b) => a.y - b.y), phai = o.filter((b) => !cungCot(b));
+  assert.equal(phai.length, 1, "sơ đồ: một ô bên phải cột các bước"); const P = phai[0];
+  assert.ok(P.x > th.x + th.w + 10, "sơ đồ: ô bên phải tách khỏi cột các bước");
+  const trongO = (t, b) => +t.x > b.x && +t.x < b.x + b.w && +t.y > b.y && +t.y < b.y + b.h;
+  const chuO = (b) => { const t = TX.filter((x) => trongO(x, b)).sort((p, q) => +p.y - +q.y);
+    assert.ok(t.length >= 1 && t.every((x) => x["text-anchor"] === "middle" && close(+x.x, b.x + b.w / 2)), "sơ đồ: chữ của ô căn giữa");
+    t.forEach((x) => { const h = hop(x);
+      assert.ok(b.thoi ? [[h[0], h[2]], [h[1], h[2]], [h[0], h[3]], [h[1], h[3]]].every(([px, py]) => Math.abs(px - xm) / (th.w / 2) + Math.abs(py - cy) / (th.h / 2) < 1)
+        : h[0] > b.x + 3 && h[1] < b.x + b.w - 3 && h[2] > b.y && h[3] < b.y + b.h, "sơ đồ: chữ nằm trong ô: " + x.t); });
+    return t.map((x) => x.t).join(" "); };
+  const buoc = cot.map(chuO);
+  assert.ok(TX.every((t) => cot.some((b) => trongO(t, b)) || trongO(t, P)), "sơ đồ: mọi chữ nằm trong một ô");
+  const tip = (p) => diem(p)[0], day = (p) => { const d = diem(p); return [(d[1][0] + d[2][0]) / 2, (d[1][1] + d[2][1]) / 2]; };
+  const lien = L.filter((l) => !l["stroke-dasharray"]), kt = cot.indexOf(th);
+  assert.ok(lien.every((l) => close(num(l, "x1"), xm) && close(num(l, "x2"), xm)), "sơ đồ: mũi tên liền chỉ đi xuống giữa cột");
+  for (let i = 0; i + 1 < cot.length; i++) {
+    const mui = lien.filter((l) => close(num(l, "y1"), cot[i].y + cot[i].h));
     assert.equal(mui.length, 1, "sơ đồ: mũi tên đi xuống từ bước " + (i + 1));
-    assert.ok(tip.some((p) => trung(p, [xm, o[i + 1].y])) && num(mui[0], "y2") < o[i + 1].y, "sơ đồ: mũi tên chạm đỉnh bước " + (i + 2));
+    assert.ok(tg.some((p) => trung(tip(p), [xm, cot[i + 1].y]) && trung(day(p), [xm, num(mui[0], "y2")])), "sơ đồ: mũi tên từ bước " + (i + 1) + " chạm đỉnh bước " + (i + 2));
   }
-  assert.equal(PL.length, 1, "sơ đồ: một đường quay lại"); const pl = diem(PL[0]);
-  const vao = o.findIndex((b) => close(pl[0][0], b.x + b.w) && pl[0][1] > b.y && pl[0][1] < b.y + b.h);
-  const den = o.findIndex((b) => tip.some((p) => close(p[0], b.x + b.w) && p[1] > b.y && p[1] < b.y + b.h));
-  assert.ok(vao >= 0 && den >= 0 && den < vao && close(pl[pl.length - 1][0] - 6, o[den].x + o[den].w, 0.05), "sơ đồ: đường quay lại đi từ cạnh phải một bước lên cạnh phải bước ở trên");
-  const xd = pl[1][0], chuQL = TX.filter((t) => +t.x > xd && +t.y > pl[2][1] && +t.y < pl[1][1]).map((t) => t.t).join(" ");
-  assert.equal(chuQL, "Chưa đạt", "sơ đồ: đường quay lại ghi “Chưa đạt”");
-  assert.ok(TX.some((t) => t.t === "Đạt" && +t.y > o[vao].y + o[vao].h && +t.y < o[vao + 1].y + 6), "sơ đồ: mũi tên đi xuống từ bước kiểm chứng ghi “Đạt”");
-  return { buoc, quayLai: { tu: buoc[vao], den: buoc[den] } };
+  // đường nét đứt: dãy điểm, điểm cuối là đáy một tam giác; nơi mũi của tam giác chạm vào
+  const net = L.filter((l) => l["stroke-dasharray"]).map(dau).concat(PL.map(diem));
+  const tren_ = (p, a, b) => tren(p, { x1: a[0], y1: a[1], x2: b[0], y2: b[1] });
+  const trenDuong = (p, ds) => ds.some((q, k) => k + 1 < ds.length && tren_(p, q, ds[k + 1]));
+  const vienP = [[P.x, P.y], [P.x + P.w, P.y], [P.x + P.w, P.y + P.h], [P.x, P.y + P.h], [P.x, P.y]];
+  const noi = (p) => {
+    const i = cot.findIndex((b) => !b.thoi && close(p[0], b.x + b.w) && close(p[1], b.y + b.h / 2));
+    if (i >= 0) return buoc[i];
+    if (close(p[0], xm) && p[1] > cot[kt - 1].y + cot[kt - 1].h && p[1] < th.y) return "kiểm chứng lại";
+    if (close(p[0], P.x + P.w / 2) && close(p[1], P.y + P.h)) return "ô bên phải";
+    return null; };
+  const duong = net.map((ds) => { const m = tg.find((p) => trung(day(p), ds[ds.length - 1]));
+    assert.ok(m, "sơ đồ: đường nét đứt kết thúc ở đáy một đầu mũi tên");
+    const den = noi(tip(m)); assert.ok(den, "sơ đồ: mũi tên nét đứt chạm cạnh phải một bước, đáy ô bên phải hay mũi tên vào bước kiểm chứng");
+    return { ds, den, y: tip(m)[1], tuPhai: trenDuong(ds[0], vienP), tuThoi: trung(ds[0], [th.x + th.w, cy]) }; });
+  let vao = null; const quayVe = [];
+  duong.forEach((d) => {
+    if (d.den === "ô bên phải") { assert.ok(d.tuThoi && vao === null, "sơ đồ: một đường vào ô bên phải, đi từ đỉnh phải của hình thoi"); vao = buoc[kt]; return; }
+    assert.ok(d.tuPhai || duong.some((k) => k !== d && k.tuPhai && trenDuong(d.ds[0], k.ds)), "sơ đồ: đường quay về đi từ ô bên phải hay rẽ nhánh từ đường đó");
+    quayVe.push(d); });
+  return { buoc, phai: chuO(P), vao, quayVe: quayVe.sort((a, b) => a.y - b.y).map((d) => d.den) };
 };
 
 /* Ghi kích thước, mặt bằng (Công nghệ 8, tr. 8–9, 29; chép từ tests/tin-congnghe8-gk1.js): nét kích thước mảnh tô ink, mũi tên tam giác tô ink;
@@ -455,8 +496,10 @@ const KI_HIEU_BAN_VE = { KT: "kiến trúc", KC: "kết cấu", "Đ": "điện",
 const VE_HCTD = [/Gắn hệ trục Oxyz/, /hình hộp bao ngoài/, /bên trong hình hộp/, /Tẩy nét phụ/];
 const CAD_BUOC = [/Mở phần mềm/, /bản vẽ mới/, /đơn vị đo, khổ giấy/, /Phân tích hình/, /Xuất bản vẽ/];
 // quy trình thiết kế kĩ thuật (Bài 18, Hình 18.2, tr. 105)
-const QUY_TRINH = ["Xác định vấn đề", "Tìm hiểu tổng quan", "Xác định yêu cầu", "Đề xuất, đánh giá, lựa chọn giải pháp", "Xây dựng nguyên mẫu",
+const QUY_TRINH = ["Xác định vấn đề", "Tìm hiểu tổng quan", "Xác định yêu cầu", "Đề xuất, đánh giá, lựa chọn giải pháp", "Xây dựng nguyên mẫu cho giải pháp",
   "Kiểm chứng giải pháp", "Lập hồ sơ kĩ thuật"];
+// ô bên phải của Hình 18.2: chưa đạt thì “điều chỉnh giải pháp, nguyên mẫu và thử nghiệm lại” (tr. 106), rồi quay về bước 4, bước 5 hay kiểm chứng lại
+const DIEU_CHINH = "Điều chỉnh thiết kế";
 // phím bật, tắt chức năng của AutoCAD (Bài 16, tr. 94–95)
 const PHIM_CAD = { F3: "Bắt điểm tự động", F8: "Ortho" };
 // lựa chọn đứng theo thứ tự của bảng các bước (mỗi lựa chọn khớp đúng một bước)
@@ -495,14 +538,14 @@ const CHECKS = [
   { id: "ti1", has: 'Cho s = "Hoa sen"', right: () => inRa('s = "Hoa sen"\nprint(s[5])') },
   { id: "ti1", has: "trả về giá trị nào khi xâu s không chứa xâu t", right: () => inRa('print("abc".find("x"), "Hoa sen".find("ha"))').split(" ")[0] },
   { id: "ti1", has: 'tìm xâu "cam" trong s', right: (q) => inRa(maCua(q)) },
-  { id: "ti1", has: "đổi cách viết một ngày", right: (q) => inRa(maCua(q)) },
-  { id: "ti1", has: "Lệnh nào in ra số chữ a có trong s?", right: (q) => { const thu = ["banana", "a", "", "xyz", "abracadabra", "aa b a"];
+  { id: "ti2", has: "đổi cách viết một ngày", right: (q) => inRa(maCua(q)) },
+  { id: "ti1", has: 'Lệnh nào in ra số lần kí tự "a" xuất hiện trong s?', right: (q) => { const thu = ["banana", "a", "", "xyz", "abracadabra", "aa b a"];
     return motLuaChon(q, (o) => thu.every((s) => chayPy("s = " + JSON.stringify(s) + "\n" + o).out === String(s.split("a").length - 1))); } },
   { id: "ti1", has: "tách một xâu thành danh sách A", right: (q) => { const ma = maCua(q), d = ma.split("\n");
-    return yTheo(q, ["gồm 3 xâu", "in ra 3 mùa hạ", "tách xâu tại mọi dấu cách", "A[3]"], [
+    return yTheo(q, ["gồm 3 xâu", "in ra 3 mùa hạ", "làm thay đổi xâu s", "A[3]"], [
       inRa(d.slice(0, 2).join("\n") + "\nprint(len(A) == 3 and all(type(x) == str for x in A))") === "True",
       inRa(ma) === "3 mùa hạ",
-      inRa(d[0] + '\nprint(s.split(", ") == s.split(" "))') === "True",
+      inRa(d[0] + "\nt = s\n" + d[1] + "\nprint(s == t)") === "False",
       chayPy(ma.replace("A[1]", "A[3]")).out === "3 mùa thu"]); } },
   // giá trị truyền vào khi gọi hàm là đối số, tên trong ngoặc ở dòng def là tham số (Bài 27, tr. 131–132)
   { id: "ti1", has: "Khi gọi hàm f(3, 5)", right: () => { assert.equal(inRa("def f(a, b):\n    return a, b\nprint(f(3, 5))"), "(3, 5)"); return "Đối số"; } },
@@ -513,7 +556,10 @@ const CHECKS = [
     const g5 = inRa(ma + "\nprint(tien_thue(5))"), tong = inRa(ma + "\nprint(tien_thue(3) + tien_thue(1))"), g3 = inRa(ma + "\nprint(tien_thue(3))"), g1 = inRa(ma + "\nprint(tien_thue(1))");
     coThang(q, "tien_thue", "gio", "= " + g5, "print(tien_thue(3) + tien_thue(1))", tong + " (" + g3 + " + " + g1 + ")"); coX(q, "= " + g5, "in ra " + tong, "trả lại " + g3, "trả lại " + g1); } },
   // Tin học, Đề 2
-  { id: "ti2", has: "Vòng lặp nào dưới đây không bao giờ dừng?", right: (q) => motLuaChon(q, (o) => chayPy("k = " + so(q.q, "giá trị #")[0] + "\n" + o).err === "LẶP MÃI") },
+  { id: "ti2", has: "Vòng lặp while nào dưới đây không bao giờ dừng?", right: (q) => motLuaChon(q, (o) => {
+    const m = /^Điều kiện (k [<>] \d+), mỗi lần lặp (tăng k thêm|giảm k đi|nhân k với) (\d+)$/.exec(o); assert.ok(m, "lựa chọn tả một vòng lặp while: " + o);
+    const phep = { "tăng k thêm": "+", "giảm k đi": "-", "nhân k với": "*" }[m[2]];
+    return chayPy(`k = ${so(q.q, "giá trị #")[0]}\nwhile ${m[1]}:\n    k = k ${phep} ${m[3]}`).err === "LẶP MÃI"; }) },
   { id: "ti2", has: "in các số trên một hàng", right: (q) => inRa(maCua(q)).trim() },
   { id: "ti2", has: "Bạn Mai bỏ ống tiết kiệm", right: (q) => { const [nd, dau_, sau_] = [so(q.q, "trong # ngày")[0], so(q.q, "mỗi ngày # nghìn đồng, các")[0], so(q.q, "ngày sau mỗi ngày # nghìn")[0]], k = so(q.q, "# ngày đầu")[0];
     const t = k * dau_ + (nd - k) * sau_; assert.equal(+inRa(maCua(q)), t, "tính lại bằng JS"); return t; } },
@@ -526,8 +572,8 @@ const CHECKS = [
     assert.equal(+inRa(maCua(q)), o, "tính lại bằng JS"); return o; } },
   { id: "ti2", has: "Cách khởi tạo danh sách nào sau đây là hợp lệ", right: (q) => motLuaChon(q, (o) => chayPy("x = " + o + "\nprint(type(x).__name__)").out === "list") },
   { id: "ti2", has: "5 in [2, 4, 6, 8]", right: () => inRa("print(5 in [2, 4, 6, 8])") },
-  { id: "ti2", has: "chèn lần lượt các số vào đầu danh sách A", right: (q) => inRa(maCua(q)) },
-  { id: "ti2", has: "xoá các số 7 khỏi danh sách A", right: (q) => +inRa(maCua(q)) },
+  { id: "ti2", has: "thêm lần lượt các số vào danh sách A bằng lệnh insert", right: (q) => inRa(maCua(q)) },
+  { id: "ti2", has: "dùng vòng lặp while thay đổi danh sách A", right: (q) => +inRa(maCua(q)) },
   { id: "ti2", has: "tạo danh sách B và đếm bằng biến d", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Danh sách diem được thay đổi", right: (q) => { const ma = maCua(q), d = ma.split("\n");
     return yTheo(q, ["remove(4) xoá phần tử có chỉ số 4", "remove(5)", "append(10)", "in ra [6, 7, 9, 8, 10]"], [
@@ -536,8 +582,8 @@ const CHECKS = [
       inRa(d.slice(0, 2).join("\n") + "\nprint(len(diem))") === "5",
       inRa(ma) === "[6, 7, 9, 8, 10]"]); } },
   { id: "ti2", has: 'Với s = "mèo", lệnh nào khi chạy sẽ báo lỗi?', right: (q) => motLuaChon(q, (o) => baoLoi('s = "mèo"\n' + o)) },
-  { id: "ti2", has: 'một kí tự như "A" được lưu dưới dạng nào?', right: () => { assert.equal(inRa('print(type("Anh"[0]).__name__, len("A"))'), "str 1"); return "Một xâu có độ dài 1"; } },
-  { id: "ti2", has: "tách xâu s rồi cộng hai phần tử của A", right: (q) => inRa(maCua(q)) },
+  { id: "ti2", has: 'một kí tự như "A" thuộc kiểu dữ liệu nào?', right: () => { assert.equal(inRa('print(type("Anh"[0]).__name__, len("A"))'), "str 1"); return "Xâu có độ dài 1"; } },
+  { id: "ti1", has: "tách xâu s rồi cộng hai phần tử của A", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Lệnh nào dưới đây in ra True?", right: (q) => motLuaChon(q, (o) => chayPy(o).out === "True") },
   { id: "ti2", has: "ghi điểm thi đua của ba tổ", right: (q) => { const ma = maCua(q), tong = inRa(dong(ma, 0) + "\nprint(sum(int(x) for x in s.split()))");
     return motLuaChon(q, (o) => chayPy(ma.replace("bieu_thuc", o)).out === tong); } },
@@ -551,9 +597,10 @@ const CHECKS = [
   { id: "ti2", has: "Biến a được truyền vào hàm tang", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Hàm xep trong hình có hai lệnh return", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Hàm diem_tb trong hình", right: (q) => { const ma = maCua(q), def = /def diem_tb\(([^)]*)\)/.exec(ma)[1].split(", ");
-    return yTheo(q, ["hai tham số là gk và ck", "ck nhận giá trị 6", "in ra 8.0 7.0", "print(diem_tb(9, 9))"], [
+    const [, goi, inD] = /thành print\((diem_tb\(\d+, \d+\))\) thì chương trình in ra (.+)\.$/.exec(q.o[3]);
+    return yTheo(q, ["hai tham số là gk và ck", "ck nhận giá trị 6", "Chương trình in ra ", "thì chương trình in ra"], [
       def.join() === "gk,ck", inRa("def f(" + def.join(", ") + "):\n    return ck\nprint(f(6, 9))") === "6",
-      inRa(ma) === "8.0 7.0", inRa(ma.split("\n").slice(0, 2).join("\n") + "\nprint(diem_tb(9, 9))") === "9.0"]); } },
+      inRa(ma) === /in ra (.+)\.$/.exec(q.o[2])[1], inRa(ma.split("\n").slice(0, 2).join("\n") + "\nprint(" + goi + ")") === inD]); } },
   // Công nghệ, Đề 1
   { id: "cn1", has: "theo phép chiếu phối cảnh", right: (q) => { const h = docPhoiCanh(q.svg); assert.equal(h.matTruoc, "không biến dạng");
     return (h.diemTu === 1 ? "Một" : "Hai") + " điểm tụ; mặt tranh song song với mặt trước của hộp"; } },
@@ -577,21 +624,24 @@ const CHECKS = [
     assert.ok(tl && o.includes("TẤM ỐP") && /tấm ốp/.test(q.q), "khung tên ghi tên chi tiết và tỉ lệ thu nhỏ");
     return vn(so(q.q, "được # mm")[0] * +tl[1]) + " mm"; } },
   { id: "cn1", has: "bản vẽ kết cấu của một công trình được kí hiệu", right: () => Object.keys(KI_HIEU_BAN_VE).find((k) => KI_HIEU_BAN_VE[k] === "kết cấu") },
-  { id: "cn1", has: "con trỏ chỉ di chuyển theo hướng Ox, Oy", right: () => { const k = Object.keys(PHIM_CAD).find((p) => PHIM_CAD[p] === "Ortho"); return `Ortho (phím ${k})`; } },
+  { id: "cn1", has: "nhiều nét bị lệch nghiêng", right: () => { const k = Object.keys(PHIM_CAD).find((p) => PHIM_CAD[p] === "Ortho"); return `Ortho (phím ${k})`; } },
   { id: "cn1", has: "gõ lệnh rec", right: (q) => { const [x1, y1, x2, y2] = so(q.q, "điểm thứ nhất #,# và điểm thứ hai #,#");
     return 2 * (Math.abs(x2 - x1) + Math.abs(y2 - y1)); } },
-  { id: "cn1", has: "sơ đồ các bước thiết kế kĩ thuật", right: (q) => { const s = docSoDo(q.svg);
-    assert.deepEqual(s.buoc, QUY_TRINH, "sơ đồ đúng các bước của quy trình như sách");
-    assert.ok(s.quayLai.tu === "Kiểm chứng giải pháp" && QUY_TRINH.indexOf(s.quayLai.den) === 3, "chưa đạt thì quay lại bước đề xuất, lựa chọn giải pháp");
-    return motLuaChon(q, (o) => /^Quay lại/.test(o) && o.toLowerCase().includes(s.quayLai.den.toLowerCase().replace("đề xuất, đánh giá, ", "đề xuất, "))); } },
+  { id: "cn1", has: "Ô (?) là việc gì", right: (q) => { const s = docSoDo(q.svg);
+    assert.deepEqual(s.buoc, QUY_TRINH, "sơ đồ đúng các bước của quy trình như Hình 18.2");
+    assert.equal(s.vao, "Kiểm chứng giải pháp", "mũi tên vào ô bên phải đi từ bước kiểm chứng");
+    assert.deepEqual(s.quayVe, [QUY_TRINH[3], QUY_TRINH[4], "kiểm chứng lại"], "từ ô bên phải quay về bước 4, bước 5 và về lại bước kiểm chứng như Hình 18.2");
+    assert.equal(s.phai, "(?)", "ô được hỏi ghi (?)");
+    return DIEU_CHINH; } },
   { id: "cn1", has: "bể nước trên mái", essay: (q) => { coThang(q, "a)", "b)", "c)", "chuông, đèn", "an toàn điện", "hạ dần"); coX(q, "a)", "b)", "c)"); } },
   // Công nghệ, Đề 2
   { id: "cn2", has: "Góc giữa hai trục đo O'y' và O'z'", right: (q) => { const g = docHeTruc(q.svg), V = HCTD["vuông góc đều"].goc;
     Object.keys(V).forEach((k) => assert.ok(Math.abs(g[k] - V[k]) < 0.1, "hệ trục vẽ đúng góc của hình chiếu trục đo vuông góc đều: " + k));
     return Math.round(g.yz) + "°"; } },
-  { id: "cn2", has: "Bạn Khôi dựng hình chiếu trục đo", right: (q) => { const [d, r, c] = so(q.q, "dài # mm, rộng # mm, cao # mm"), H = HCTD["vuông góc đều"].heSo;
-    return [d * H.p, r * H.q, c * H.r].map((v) => vn(v) + " mm").join(", "); } },
-  { id: "cn2", has: "M16 × 1,5", right: (q) => so(q.q, "đoạn ren dài # mm")[0] / so(q.q, "M16 × #")[0] },
+  { id: "cn2", has: "Bạn Khôi dựng hình chiếu trục đo", right: (q) => { const [d, r, c] = so(q.q, "dài # mm, rộng # mm, cao # mm"), H = HCTD["vuông góc đều"].heSo,
+    tl = so(q.q, "tỉ lệ 1 : #")[0];
+    return [d * H.p, r * H.q, c * H.r].map((v) => vn(v / tl) + " mm").join(", "); } },
+  { id: "cn2", has: "M16 × 1,5", right: (q) => so(q.q, "tiến được # mm")[0] / so(q.q, "M16 × #")[0] },
   { id: "cn2", has: "Phong dùng AutoCAD", right: (q) => theoBuoc(q, CAD_BUOC) },
   { id: "cn2", has: "lát sàn gỗ cho phòng ngủ và phòng làm việc", right: (q) => { const p = docMatBang(q.svg).phong, them = so(q.q, "diện tích cần lát #%")[0];
     const s = sum(["Phòng ngủ", "Phòng làm việc"].map((t) => { const x = p.find((y) => y.ten === t); assert.ok(x, "mặt bằng có " + t); return (x.dai * x.rong) / 1e6; }));
@@ -784,7 +834,7 @@ const DA_XEM = ["ti1#24 → ti2#15: có độ dài", "cn1#7 → cn2#14: các b�
 // tên riêng nhiều chữ: mỗi tên tính là một từ khi so với chữ của sách và của kho khác
 const GOP = ["Kết nối tri thức", "Thiết kế và công nghệ", "Công nghệ trồng trọt"];
 // cụm từ chung của môn: tên sách, tên chủ đề, tên bài, cách nói chuẩn của đề, thuật ngữ như sách (thay bằng dấu ngăn trước khi so)
-const TU_CHUNG = [...CHU_DE_TIN, ...CHU_DE_CN, ...QUY_TRINH, "Công nghệ 10 – Thiết kế và công nghệ", "Công nghệ 10 – Công nghệ trồng trọt", "sách Kết nối tri thức",
+const TU_CHUNG = [...CHU_DE_TIN, ...CHU_DE_CN, ...QUY_TRINH, "Xây dựng nguyên mẫu", DIEU_CHINH, "Công nghệ 10 – Thiết kế và công nghệ", "Công nghệ 10 – Công nghệ trồng trọt", "sách Kết nối tri thức",
   "mỗi ý sau đúng hay sai", "phụ huynh đối chiếu với đề cương của trường", "Câu tự luận: tự chấm theo thang", "Chủ đề ghi theo tên hai bài liền nhau",
   "Câu lệnh lặp for", "Câu lệnh lặp while", "Kiểu dữ liệu danh sách", "Một số lệnh làm việc với dữ liệu danh sách", "Xâu kí tự", "Một số lệnh làm việc với xâu kí tự",
   "Hàm trong Python", "Tham số của hàm", "Hình chiếu trục đo", "Hình chiếu phối cảnh", "Biểu diễn quy ước ren", "Bản vẽ cơ khí", "Bản vẽ xây dựng",
@@ -899,7 +949,7 @@ if (SACH.length) {
   assert.throws(() => kiemLenh("for k in range(1, 9, 2):\n    print(k)", "tự thử"), undefined, "range ba tham số sách chưa dạy");
   // hình: điểm tụ lệch, cạnh không qua F', hộp sai 45°, góc trục đo lệch, nét ren sai, số chỉ chạm hai nét, mũi tên của sơ đồ lệch, sơ đồ đổi chỗ hai bước
   const pc = tim("theo phép chiếu phối cảnh").svg, hx = tim("Bạn Nga vẽ chiếc hộp bút").svg, ht = tim("Góc giữa hai trục đo O'y' và O'z'").svg;
-  const rn = tim("đoạn trục có ren").svg, sd = tim("sơ đồ các bước thiết kế kĩ thuật").svg, mb = tim("lát sàn gỗ").svg;
+  const rn = tim("đoạn trục có ren").svg, sd = tim("Ô (?) là việc gì").svg, mb = tim("lát sàn gỗ").svg;
   sai(docPhoiCanh, pc.replace('cx="220" cy="50"', 'cx="220" cy="54"'), "phối cảnh: điểm tụ không nằm trên đường chân trời");
   sai(docPhoiCanh, pc.replace('x2="220" y2="50"', 'x2="226" y2="50"'), "phối cảnh: một đường kéo dài không tới F'");
   sai(docHopXien, hx.replace(/x2="(\d+\.?\d*)" y2="14\.64"/, (m, x) => `x2="${+x + 6}" y2="14.64"`), "hộp: cạnh theo O'y' không nghiêng 45°");
@@ -907,8 +957,14 @@ if (SACH.length) {
   sai(docRen, rn.replace('x1="30" y1="62" x2="150" y2="62" stroke="ink" stroke-width="1"', 'x1="30" y1="62" x2="150" y2="62" stroke="ink" stroke-width="2"'), "ren: chân ren vẽ nét đậm");
   sai(docRen, rn.replace("M 281 62 A 23 23 0 1 1 258 85", "M 281 62 A 23 23 0 1 1 281 108"), "ren: vòng chân ren chỉ vẽ nửa vòng");
   sai(docRen, rn.replace('x2="150" y2="75"', 'x2="150" y2="62"'), "ren: đường dẫn của số 3 chạm hai nét");
-  sai(docSoDo, sd.replace('points="120,206 116,199 124,199"', 'points="120,200 116,193 124,193"'), "sơ đồ: mũi tên không chạm bước dưới");
-  sai(docSoDo, sd.replace(">Chưa<", ">Sai<"), "sơ đồ: đường quay lại không ghi “Chưa đạt”");
+  sai(docRen, rn.replace('<circle cx="110" cy="108" r="2" fill="ink"/>', ""), "ren: đường dẫn của số 2 không có chấm ở đầu");
+  sai(docRen, rn.replace(/<line x1="[\d.]+" y1="[\d.]+" x2="297.26" y2="101.26"/, '<line x1="281" y1="141" x2="281" y2="108"').replace('cx="297.26" cy="101.26" r="2"', 'cx="281" cy="108" r="2"')
+    .replace('cx="306" cy="150" r="9"', 'cx="281" cy="150" r="9"').replace('<text x="306" y="154.5"', '<text x="281" y="154.5"'), "ren: đường dẫn của số 4 chồng lên đường tâm");
+  sai(docSoDo, sd.replace('points="108,180 104,173 112,173"', 'points="108,174 104,167 112,167"'), "sơ đồ: mũi tên không chạm bước dưới");
+  sai(docSoDo, sd.replace('y1="201" x2="213" y2="201"', 'y1="100" x2="213" y2="100"').replace('points="206,201 213,197 213,205"', 'points="206,100 213,96 213,104"'),
+    "sơ đồ: nhánh quay về không đi từ ô bên phải");
+  sai(docSoDo, sd.replace('<polyline points="206,292 268,292 268,270" fill="none" stroke="ink" stroke-width="1.5" stroke-dasharray="5 3"/>', '<polyline points="206,292 268,292 268,270" fill="none" stroke="ink" stroke-width="1.5"/>'),
+    "sơ đồ: đường vào ô điều chỉnh không phải nét đứt");
   assert.notDeepEqual(docSoDo(sd.replace(">Tìm hiểu tổng quan<", ">TAM<").replace(">Xác định yêu cầu<", ">Tìm hiểu tổng quan<").replace(">TAM<", ">Xác định yêu cầu<")).buoc, QUY_TRINH, "sơ đồ: đổi chỗ hai bước thì sai thứ tự");
   sai(docMatBang, mb.replace(">3 600<", ">3 800<"), "mặt bằng: số ghi không khớp tỉ lệ vẽ");
   // bảng: chữ lệch khỏi ô
