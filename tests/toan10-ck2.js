@@ -727,7 +727,7 @@ const docCay = (svg, ten) => {
   const T = texts(svg), dam = T.filter((t) => t.b), nut = T.filter((t) => !t.b), goc = circles(svg);
   assert.equal(goc.length, 1, ten + ": sơ đồ có đúng một gốc");
   assert.equal(dam.length, 2, ten + ": hai tên công đoạn ở trên");
-  const traiNut = (t) => [t.at[0] - 4, t.at[1] - 0.25 * t.fs], phaiNut = (t) => [t.at[0] + rong(t) + 4, t.at[1] - 0.25 * t.fs];
+  const traiNut = (t) => [t.at[0] - 4, t.at[1] - 0.25 * t.fs], phaiNut = (t) => [t.at[0] + rong(t) + 8, t.at[1] - 0.25 * t.fs];
   const ganNhat = (p, ds, f) => { const r = ds.map((t) => ({ t, d: dist(p, f(t)) })).sort((a, b) => a.d - b.d)[0]; return r && r.d < 2 ? r.t : null; };
   const L = lines(svg); const con = new Map(); let tang1 = [];
   L.forEach((l) => {
