@@ -3130,6 +3130,21 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta10-gk2-de1", "ta10-gk2-de2"], matrix: {
       "Pronunciation": [2, 2, 0], "Unit 6 · Gender Equality": [2, 1, 1], "Unit 7 · Viet Nam and International Organisations": [2, 1, 1],
       "Unit 8 · New Ways to Learn": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
+  /* Tiếng Anh 10 · Kiểm tra cuối năm học (Global Success 10, Units 6–10, Review 3, 4, trọng tâm Units 9–10; Phiên N10-ck2-ta). Phạm vi
+     Units 6–10 theo mặc định PO; hai nguồn tra lại cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 10 Global Success của Loigiaihay:
+     năm điểm ngữ pháp của Units 6–10, nhịp điệu, ngữ điệu; đề cương học kì 2 của VietJack: Units 6–10). Khối 10 chưa bật nên đề chưa
+     hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài
+     đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (ngữ điệu, nhịp điệu), Unit 6, 7, 8
+     mỗi Unit 2 (phần ôn, chữ chủ đề như kho giữa kì II), Unit 9 4, Unit 10 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một
+     đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không
+     có câu nghe, không có câu tự luận. */
+  { id: "ta10-ck2-de1", title: "Tiếng Anh 10 · Cuối năm · Đề 1", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js" },
+  { id: "ta10-ck2-de2", title: "Tiếng Anh 10 · Cuối năm · Đề 2", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js" },
+  { id: "ta10-ck2-ngau-nhien", title: "Tiếng Anh 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js",
+    pool: { from: ["ta10-ck2-de1", "ta10-ck2-de2"], matrix: {
+      "Pronunciation": [1, 1, 0], "Unit 6 · Gender Equality": [1, 0, 1], "Unit 7 · Viet Nam and International Organisations": [1, 1, 0],
+      "Unit 8 · New Ways to Learn": [1, 0, 1], "Unit 9 · Protecting the Environment": [2, 1, 1], "Unit 10 · Ecotourism": [2, 2, 1],
+      "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
   /* Vật lí 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 10, Bài 21 Moment lực. Cân bằng của vật rắn và Chương IV Năng lượng, công, công suất, Bài 23–27; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Vật lí 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương V (động lượng) hay học kì II bắt đầu từ Bài 17 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (gộp các bài kề nhau cùng chương, tên là tên các bài): Bài 21 6 câu, Bài 23–24 7 câu, Bài 25–26 6 câu, Bài 27 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Hiệu suất): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli10-gk2-de1", title: "Vật lí 10 · Giữa kì II · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   { id: "vatli10-gk2-de2", title: "Vật lí 10 · Giữa kì II · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
@@ -3715,8 +3730,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Chu kì tế bào và nguyên phân", 12, "gk2"], ["Giảm phân", 11, "gk2"], ["Công nghệ tế bào", 10, "gk2"], ["Sinh học vi sinh vật", 16, "gk2"]
   ],
   "10-ta.js": [
-    ["Pronunciation", 12, "gk2"], ["Unit 6 · Gender Equality", 12, "gk2"], ["Unit 7 · Viet Nam and International Organisations", 12, "gk2"],
-    ["Unit 8 · New Ways to Learn", 15, "gk2"], ["Cloze", 12, "gk2"], ["Reading", 12, "gk2"]
+    ["Pronunciation", 18, "gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
+    ["Unit 7 · Viet Nam and International Organisations", 18, "gk2 ck2"], ["Unit 8 · New Ways to Learn", 21, "gk2 ck2"],
+    ["Cloze", 24, "gk2 ck2"], ["Reading", 24, "gk2 ck2"], ["Unit 9 · Protecting the Environment", 12, "ck2"],
+    ["Unit 10 · Ecotourism", 15, "ck2"]
   ],
   "10-tin.js": [
     ["Câu lệnh lặp for. Câu lệnh lặp while", 14, "gk2"], ["Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách", 12, "gk2"],
