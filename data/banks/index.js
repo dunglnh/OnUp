@@ -3233,6 +3233,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin10-gk2-de1", "tin10-gk2-de2"], matrix: {
       "Câu lệnh lặp for. Câu lệnh lặp while": [3, 2, 2], "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách": [2, 2, 2],
       "Xâu kí tự. Một số lệnh làm việc với xâu kí tự": [2, 2, 2], "Hàm trong Python. Tham số của hàm": [3, 2, 1] } } },
+  /* Tin học 10 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 10, Bài 20–30, 33–34: ôn lệnh lặp, danh sách, xâu kí tự, hàm; trọng tâm phạm vi của biến, lỗi chương trình, kiểm thử và gỡ lỗi, hướng nghiệp với tin học; Phiên N10-ck2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
+  { id: "tin10-ck2-de1", title: "Tin học 10 · Cuối năm · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  { id: "tin10-ck2-de2", title: "Tin học 10 · Cuối năm · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  { id: "tin10-ck2-ngau-nhien", title: "Tin học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js",
+    pool: { from: ["tin10-ck2-de1", "tin10-ck2-de2"], matrix: {
+      "Câu lệnh lặp for. Câu lệnh lặp while": [1, 0, 1], "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách": [1, 1, 0],
+      "Xâu kí tự. Một số lệnh làm việc với xâu kí tự": [0, 1, 1], "Hàm trong Python. Tham số của hàm": [1, 0, 0], "Phạm vi của biến": [1, 4, 1],
+      "Nhận biết lỗi chương trình. Kiểm thử và gỡ lỗi chương trình": [3, 1, 2], "Nghề thiết kế đồ hoạ máy tính. Nghề phát triển phần mềm": [3, 1, 2] } } },
   /* Công nghệ 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–18; Phiên N10-gk2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng */
   { id: "congnghe10-gk2-de1", title: "Công nghệ 10 · Giữa kì II · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
   { id: "congnghe10-gk2-de2", title: "Công nghệ 10 · Giữa kì II · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
@@ -3240,6 +3248,15 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["congnghe10-gk2-de1", "congnghe10-gk2-de2"], matrix: {
       "Hình chiếu trục đo. Hình chiếu phối cảnh": [3, 2, 2], "Biểu diễn quy ước ren. Bản vẽ cơ khí": [2, 2, 2],
       "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính": [2, 2, 2], "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật": [3, 2, 1] } } },
+  /* Công nghệ 10 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–21: ôn vẽ kĩ thuật, khái quát và quy trình thiết kế; trọng tâm yếu tố ảnh hưởng, nguyên tắc, phương pháp và phương tiện hỗ trợ thiết kế kĩ thuật; Phiên N10-ck2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng */
+  { id: "congnghe10-ck2-de1", title: "Công nghệ 10 · Cuối năm · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  { id: "congnghe10-ck2-de2", title: "Công nghệ 10 · Cuối năm · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  { id: "congnghe10-ck2-ngau-nhien", title: "Công nghệ 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js",
+    pool: { from: ["congnghe10-ck2-de1", "congnghe10-ck2-de2"], matrix: {
+      "Hình chiếu trục đo. Hình chiếu phối cảnh": [1, 1, 0], "Biểu diễn quy ước ren. Bản vẽ cơ khí": [0, 1, 1],
+      "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính": [1, 1, 0],
+      "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật": [1, 0, 1], "Những yếu tố ảnh hưởng đến thiết kế kĩ thuật": [2, 2, 2],
+      "Nguyên tắc thiết kế kĩ thuật": [3, 2, 1], "Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật": [2, 1, 2] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3750,9 +3767,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Đọc hiểu kí", 8, "vao10"]
   ],
   "10-congnghe.js": [
-    ["Hình chiếu trục đo. Hình chiếu phối cảnh", 14, "gk2"], ["Biểu diễn quy ước ren. Bản vẽ cơ khí", 12, "gk2"],
-    ["Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính", 12, "gk2"],
-    ["Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật", 11, "gk2"]
+    ["Hình chiếu trục đo. Hình chiếu phối cảnh", 18, "gk2 ck2"], ["Biểu diễn quy ước ren. Bản vẽ cơ khí", 16, "gk2 ck2"],
+    ["Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính", 16, "gk2 ck2"],
+    ["Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật", 15, "gk2 ck2"], ["Những yếu tố ảnh hưởng đến thiết kế kĩ thuật", 12, "ck2"],
+    ["Nguyên tắc thiết kế kĩ thuật", 11, "ck2"], ["Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật", 10, "ck2"]
   ],
   "10-diali.js": [
     ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 18, "gk2 ck2"],
@@ -3787,8 +3805,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 10 · Ecotourism", 15, "ck2"]
   ],
   "10-tin.js": [
-    ["Câu lệnh lặp for. Câu lệnh lặp while", 14, "gk2"], ["Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách", 12, "gk2"],
-    ["Xâu kí tự. Một số lệnh làm việc với xâu kí tự", 12, "gk2"], ["Hàm trong Python. Tham số của hàm", 11, "gk2"]
+    ["Câu lệnh lặp for. Câu lệnh lặp while", 18, "gk2 ck2"],
+    ["Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách", 16, "gk2 ck2"],
+    ["Xâu kí tự. Một số lệnh làm việc với xâu kí tự", 16, "gk2 ck2"], ["Hàm trong Python. Tham số của hàm", 13, "gk2 ck2"],
+    ["Phạm vi của biến", 11, "ck2"], ["Nhận biết lỗi chương trình. Kiểm thử và gỡ lỗi chương trình", 12, "ck2"],
+    ["Nghề thiết kế đồ hoạ máy tính. Nghề phát triển phần mềm", 12, "ck2"]
   ],
   "10-toan.js": [
     ["Hàm số", 15, "gk2 ck2"], ["Hàm số bậc hai", 21, "gk2 ck2"], ["Dấu của tam thức bậc hai", 18, "gk2 ck2"],

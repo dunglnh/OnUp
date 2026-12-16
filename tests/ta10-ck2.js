@@ -1,5 +1,5 @@
 // Kiểm tra ngân hàng Tiếng Anh 10 cuối năm của Phiên N10-ck2-ta (data/banks/10-ta.js, ta10-ck2-*), theo mẫu tests/ta10-gk2.js,
-// tests/ta8-ck2.js, tests/ta12-ck2.js và các ý chung của nhóm “Trước 20/1/2027: lớp 10, cuối năm” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+// tests/ta8-ck2.js, tests/ta12-ck2.js và các ý chung của nhóm “Lớp 10, cuối năm: đã xong 16/12/2026” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
 // Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên (chia như một đề nữa). Số câu, số đề lấy từ danh mục (không ghi cứng); ma trận [Biết,
 // Hiểu, Vận dụng] 10 – 8 – 7 trên Pronunciation, Unit 6–10 (tên theo Contents), Cloze, Reading; Unit 9–10 là trọng tâm (nhiều câu hơn).
 // Pronunciation, Unit 6–8, Cloze, Reading cùng chữ chủ đề với kho giữa kì II (ta10-gk2-*): đề “Ôn chủ đề” rút chung.
