@@ -589,9 +589,10 @@ const CUM_CHUNG = new Set(["đông nam á", "trong khu vực", "của cư dân",
   "các thành phần", "quy luật địa", "phát triển của", "cơ cấu dân", "cấu dân số",
   "sự phát triển", "chăm pa có", "đại dương và", "các yếu tố"]);
 // đã xem (Phiên N10-gk2-lichsu-diali): chữ chung, câu kia không nói tới điều câu này hỏi. “nhiệt độ thấp” ở câu lúa mì (cây cần nhiệt độ thấp lúc
-// mới mọc) không cho biết vì sao Đà Lạt mát; “thường lớn hơn” ở ý tỉ suất nhập cư, xuất cư không nói gì về GDP, GNI.
+// mới mọc) không cho biết vì sao Đà Lạt mát. (Phiên RS10: ý tỉ suất nhập cư, xuất cư của dl1#11 viết lại thành tình huống, không còn
+// “thường lớn hơn”, nên bỏ cặp dl1#11 → dl2#19.)
 const DA_XEM = [
-  "dl1#20 → dl2#4: nhiệt độ thấp", "dl1#11 → dl2#19: thường lớn hơn"
+  "dl1#20 → dl2#4: nhiệt độ thấp"
 ];
 // tên riêng nhiều chữ (quốc gia, vương quốc, văn hoá khảo cổ, di tích, công trình, địa danh, tôn giáo, tác phẩm): mỗi tên tính là một từ khi
 // so với chữ của sách và của kho khác

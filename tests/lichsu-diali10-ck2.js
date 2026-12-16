@@ -10,8 +10,8 @@
 // đúng một thời kì), trình tự sự kiện (hai câu sắp xếp, bảng SU_KIEN theo sách in năm 2026 tr. 76–83), số dân tộc của mỗi nhóm ngôn ngữ đọc lại
 // từ biểu đồ thanh ngang (bảng NGON_NGU theo Hình 2 của Bài 11, tr. 88: tám nhóm, 54 dân tộc), tỉ lệ dân tộc Kinh (làm tròn đến hàng đơn
 // vị).
-// Địa lí (Bài 17–40, trọng tâm Bài 23–40): tốc độ tăng trưởng GDP, sản lượng điện, lương thực bình quân đầu người, cự li vận chuyển trung
-// bình, tỉ trọng điện từ năng lượng tái tạo, chi tiêu bình quân một lượt khách; ba loại hình đọc lại bằng code: cột một dãy, tròn hai năm,
+// Địa lí (Bài 17–40, trọng tâm Bài 23–40): tốc độ tăng trưởng GDP, sản lượng điện, lương thực bình quân đầu người, khối lượng luân
+// chuyển hành khách (từ cự li vận chuyển trung bình), tỉ trọng điện từ năng lượng tái tạo, chi tiêu bình quân một lượt khách; ba loại hình đọc lại bằng code: cột một dãy, tròn hai năm,
 // đường (trục số, số ghi trên hình khớp vị trí, chú giải, năm); nhận xét của câu đọc hình xét lại bằng số đọc được (mỗi lựa chọn đúng một
 // luật, đúng một lựa chọn đúng); câu so cơ cấu GDP của hai nước xét bằng số trong đề.
 // Rồi: chữ (số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân, dấu thanh kiểu sách “hoá”, “thuỷ”; không “huyện”, “63 tỉnh”; tên tỉnh
@@ -389,9 +389,9 @@ const CHECKS = [
       [/^Năm (\d{4}) có số lượt khách gấp đôi năm (\d{4})$/, (m) => Math.abs(v[m[1]] / v[m[2]] - 2) < 0.05]
     ];
     coX(q, c.map((p, i) => `${vn(p.v)}${i ? "" : " triệu lượt"} (${p.nam})`).join(", ")); return dungMot(q, LUAT); } },
-  { id: "dl1", has: "chở được 12 nghìn tấn hàng", right: (q) => {
-    const [t, l] = so(q.q, "chở được # nghìn tấn hàng, khối lượng luân chuyển đạt # triệu tấn.km"), v = (l * 1e6) / (t * 1e3);
-    assert.equal(q.unit, "km"); coX(q, `${vn(l * 1e6)} : ${vn(t * 1e3)} = ${vn(v)}`); return v; } },
+  { id: "dl1", has: "triệu lượt khách, cự li vận chuyển trung bình là", right: (q) => {
+    const [k, d] = so(q.q, "chở được # triệu lượt khách, cự li vận chuyển trung bình là # km"), v = k * d;
+    assert.ok(!q.unit && q.q.includes("theo đơn vị triệu lượt khách.km"), "đơn vị ghi trong đề"); coX(q, `${vn(k)} × ${vn(d)} = ${vn(v)}`); return v; } },
   { id: "dl1", has: "cơ cấu sản lượng điện theo nguồn của quốc gia B", right: (q) => {
     const c = docTron(q.svg), ns = Object.keys(c).sort(), [a, b] = ns, N = "Nhiệt điện", T = "Thuỷ điện", G = "Điện gió và điện mặt trời", doi = (k) => c[b][k] - c[a][k];
     const LUAT = [
