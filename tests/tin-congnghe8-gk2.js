@@ -665,9 +665,12 @@ MON.forEach((s) => {
     const cua = new Set(s.from.concat(s.pool));
     const cu = BANKS.filter((b2) => !cua.has(b2.id) && b2.subject === p.subject).flatMap((b2) => b2.questions.filter((q) => !b2.pool || q.src === b2.id).map((q, i) => ({ at: b2.id + "#" + (i + 1), f: b2.file, c: capAm(q) })));
     s.cu.concat([s.file]).forEach((f) => assert.ok(cu.some((e) => e.f === f), s.pool + ": có kho " + f + " để so"));
+    // đã xem (Phiên 9ad: từ khi đề Tin học lớp 4, 5 là môn “Tin học”, kho đó cũng được so): hai câu ngắn chỉ chung cách hỏi “… ở hình … tất
+    // cả mấy lần?”, nội dung khác (tin5: mèo hỏi, đổi trang phục theo câu trả lời gõ vào; tin8: đếm lời nói của nhân vật)
+    const DA_XEM_CU = ["tin5-ck2-ngau-nhien#26 ~ tin8-gk2-de2: Chạy chương trình ở hình. Nhân vật nói «Hai» tất cả mấy lần?"];
     K.forEach((q) => { const c = capAm(q); cu.forEach((e) => {
       const chung = [...c].filter((x) => e.c.has(x)).length;
-      assert.ok(chung / Math.min(c.size, e.c.size) < 0.5, `gần trùng câu của kho cũ ${e.at}: ${q.src} “${q.q.slice(0, 50)}”`);
+      assert.ok(chung / Math.min(c.size, e.c.size) < 0.5 || DA_XEM_CU.includes(`${e.at} ~ ${q.src}: ${q.q}`), `gần trùng câu của kho cũ ${e.at}: ${q.src} “${q.q.slice(0, 50)}”`);
     }); });
   }
   const seen = new Set();

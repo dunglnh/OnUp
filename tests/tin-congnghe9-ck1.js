@@ -410,7 +410,7 @@ const CHUNG = new Set(["nào dưới", "dưới đây", "đây là", "là một"
 const cap2 = (s) => { const w = String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x); };
 const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || [], q.l || [], q.r || []).join(" | ")).filter((c) => !CHUNG.has(c) && !nhan.has(c))); };
 MON.forEach((S) => {
-  const mon = BANKS.filter((b) => !b.pool && b.subject === S.ten || /^tincn/.test(b.id) && !b.pool);
+  const mon = BANKS.filter((b) => !b.pool && b.subject === S.ten); // lớp 4, 5 cũng là hai môn Tin học, Công nghệ từ Phiên 9ad
   const moi = S.kho.map((q) => ({ at: q.src + "#" + (bank(q.src).questions.indexOf(bank(q.src).questions.find((x) => x.q === q.q)) + 1), k: goc(q.q), c: capAm(q), q }));
   const file = BANKS.filter((b) => b.file === S.file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
   moi.forEach((d) => assert.equal(file.filter((k) => k === d.k).length, 1, "đề bài trùng câu khác trong file: " + d.q.q.slice(0, 50)));

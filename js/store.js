@@ -65,9 +65,12 @@
     db.events = db.events.filter((e) => !RETIRED_EVENTS.includes(e.id));
     if (db.events.length !== n) save();
   }
-  /* Bộ có sẵn đã bỏ khỏi danh mục data/banks/index.js (hai bộ mẫu 12 câu, thay bằng các đề cuối kì I): gỡ khỏi các kì thi trên máy.
-     Kết quả cũ vẫn giữ nguyên trong lịch sử. Giữ danh sách này giống RETIRED_SEED_BANKS ở store-supabase.js. */
-  const RETIRED_SEED_BANKS = ["mau-toan4-ck1", "mau-toan6-ck1"];
+  /* Bộ có sẵn đã bỏ khỏi danh mục data/banks/index.js (hai bộ mẫu 12 câu, thay bằng các đề cuối kì I; 12 đề Tin học và Công nghệ lớp 4, 5,
+     thay bằng đề Tin học, đề Công nghệ riêng: Phiên 9ad, L58): gỡ khỏi các kì thi trên máy. Kết quả cũ vẫn giữ nguyên trong lịch sử.
+     Giữ danh sách này giống RETIRED_SEED_BANKS ở store-supabase.js. */
+  const RETIRED_SEED_BANKS = ["mau-toan4-ck1", "mau-toan6-ck1",
+    "tincn4-ck1-de1", "tincn4-ck1-de2", "tincn4-ck1-ngau-nhien", "tincn4-ck2-de1", "tincn4-ck2-de2", "tincn4-ck2-ngau-nhien",
+    "tincn5-ck1-de1", "tincn5-ck1-de2", "tincn5-ck1-ngau-nhien", "tincn5-ck2-de1", "tincn5-ck2-de2", "tincn5-ck2-ngau-nhien"];
   function dropRetiredBanks() {
     if (!Array.isArray(db.events)) return;
     let changed = false;

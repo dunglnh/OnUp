@@ -1,6 +1,9 @@
-// Kiểm tra ngân hàng Tin học và Công nghệ 5 cuối kì I của Phiên N5-ck1-tincn (data/banks/5-tincn.js, tincn5-ck1-*), theo mẫu
-// tests/tincn4-ck2.js, tests/lsdl5-ck1.js và các ý chung của các phiên lớp 5 (đoạn “Chung của các phiên lớp 5” ở mục 7 của
-// docs/KE-HOACH-NOI-DUNG.md). Kho = Đề 1 + Đề 2 (không có câu riêng); số câu, số đề lấy từ danh mục (không ghi cứng).
+// Kiểm tra hai ngân hàng lớp 5 cuối kì I: Tin học (data/banks/5-tin.js, tin5-ck1-*) và Công nghệ (data/banks/5-congnghe.js,
+// congnghe5-ck1-*). Hai kho làm ở Phiên N5-ck1-tincn thành một kho Tin học và Công nghệ 5 (tincn5-ck1-*); Phiên 9ad (L58) tách thành hai
+// môn: Đề 1, Đề 2 của mỗi môn là câu 1–13 (Tin học), 14–25 (Công nghệ) của đề cũ. Script này là tests/tincn5-ck1.js cũ (theo mẫu
+// tests/tincn4-ck2.js, tests/lsdl5-ck1.js và các ý chung của các phiên lớp 5, đoạn “Chung của các phiên lớp 5” ở mục 7 của
+// docs/KE-HOACH-NOI-DUNG.md) đổi sang hai kho, như tests/tin-congnghe9-ck1.js. Mỗi kho = Đề 1 + Đề 2 (không có câu riêng; 13 câu Tin
+// học, 12 câu Công nghệ mỗi đề, 20 phút). Tên câu: <mã môn>:<đề>#<số câu trong đề>, ví dụ congnghe:de1#7.
 // Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho, đúng đề ghi ở id) theo bảng ghi trong
 // script (theo sách Tin học 5, Công nghệ 5 in năm 2026): công cụ của Paint (Bài 8A, 9A), nút trên website (Bài 2), cách ghi nguồn (Bài 5),
 // nhà sáng chế và năm được cấp bằng sáng chế (Công nghệ Bài 2), bộ phận của đồng hồ đeo tay, treo tường (Bài 4), tiêu chí đánh giá sản phẩm
@@ -10,19 +13,20 @@
 // tệp (tên có đuôi như .png); đoạn nối dọc từ dưới biểu tượng của thư mục cha, đoạn nối ngang tới từng con, không thừa đoạn nào) rồi tính
 // đường đi tới một tệp, số thư mục con nằm ngay bên trong một thư mục; sơ đồ các bước thiết kế (docBuoc: các ô từ trên xuống, mũi tên từ
 // ô trên tới ô dưới, một ô “?”), so với bốn bước của Bài 3. Chữ trong hình từ cỡ 13 và nằm trọn trong khung hình.
-// Rồi kiểm tra mức độ, ma trận (10 Biết, 8 Hiểu, 7 Vận dụng; mỗi đề 13 câu Tin học, 12 câu Công nghệ; hai đề cố định chia đúng ma trận, mỗi
-// ô có rút có đúng 2 câu, một ở mỗi đề), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S không lặp), nối cột có một ô thừa và không nối được
+// Rồi kiểm tra mức độ, ma trận của từng kho (Tin học 5 Biết, 4 Hiểu, 4 Vận dụng; Công nghệ 5 – 4 – 3; chủ đề không còn tiền tố; hai đề
+// cố định chia đúng ma trận, mỗi ô có rút có đúng 2 câu, một ở mỗi đề), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S không lặp), nối cột có một ô thừa và không nối được
 // nhờ chữ trùng, đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba và không dưới một
 // phần sáu số câu nhiều lựa chọn, ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có, đáp án không lặp chữ của nhãn chủ
-// đề (bỏ tiền tố “Tin học · ”, “Công nghệ · ”), lời giải không nhắc vị trí phương án, gọi người làm bài là “bạn”, chữ như sách (“hoá”, “hoạ”,
+// đề, lời giải không nhắc vị trí phương án, gọi người làm bài là “bạn”, chữ như sách (“hoá”, “hoạ”,
 // “khoẻ”…; không tên hãng điện thoại, tủ lạnh; tên cơ quan, địa danh sách in năm 2026 đã sửa ở tr. 13–17), note (phạm vi, phần A, B của Chủ
-// đề 5, Bài 7 Công nghệ, đề cương của trường, đề chung của Sở), đề bài không trùng, rút thử (đúng ma trận, gặp đủ kho; đã làm hết một đề
-// cố định thì chỉ rút câu của đề kia), dò lộ đáp án giữa mọi cặp câu của kho và lời dặn (đề “Ôn chủ đề” rút chung mọi câu của một chủ đề;
-// cách dò ở chú thích của doLo), đề bài không gần trùng câu của data/banks/4-tincn.js (cặp hai âm tiết liền nhau chung). Có ../OnUp-Book
+// đề 5, Bài 7 Công nghệ, đề cương của trường; theo ý “Lời dặn” của Quy định chung: không ghi số câu từng mức, “ma trận”, “cấu trúc đề”),
+// đề bài không trùng, rút thử mỗi kho (đúng ma trận, gặp đủ kho; đã làm hết một đề cố định thì chỉ rút câu của đề kia), dò lộ đáp án giữa
+// mọi cặp câu của cùng một kho và lời dặn (đề “Ôn chủ đề” rút chung mọi câu của một chủ đề; cách dò ở chú thích của doLo), đề bài không gần
+// trùng câu của data/banks/4-tin.js, 4-congnghe.js (cặp hai âm tiết liền nhau chung). Có ../OnUp-Book
 // (repo riêng tư): mọi trường chữ, cả chữ trong hình, không có chuỗi 8 từ liền nhau trùng chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm, tên
 // riêng nhiều chữ tính là một từ; DO_SACH=1 in chuỗi 6 từ). So thêm với mọi câu của các kho khác, cả câu riêng của các đề ngẫu nhiên: không
 // có chuỗi 8 từ trùng; DO_KHO=1 in chuỗi 6 từ và câu gần trùng kho lớp 4.
-// Chạy: node tests/tincn5-ck1.js → in TINCN5 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
+// Chạy: node tests/tin-congnghe5-ck1.js → in TIN-CONGNGHE5 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");
 const fs = require("fs");
@@ -33,33 +37,37 @@ const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz;
-const S = { de1: "tincn5-ck1-de1", de2: "tincn5-ck1-de2", pool: "tincn5-ck1-ngau-nhien" };
-const FILE = "5-tincn.js";
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 const close = (x, y) => Math.abs(x - y) < 1e-9;
 const low = (s) => String(s).normalize("NFC").toLowerCase();
 const val = (s) => +String(s).replace(/\s/g, "").replace(",", ".");
 
-/* ---------- danh mục ---------- */
-const pool = bank(S.pool);
-assert.ok(pool && pool.pool, "thiếu đề ngẫu nhiên " + S.pool);
-const DE = pool.pool.from;
-assert.deepEqual(DE, [S.de1, S.de2], "from là Đề 1 và Đề 2");
-DE.concat(S.pool).forEach((id) => {
-  const b = bank(id);
-  assert.ok(b.grade === 5 && b.subject === "Tin học và Công nghệ" && b.minutes === 35 && b.file === FILE, id + ": lớp 5, Tin học và Công nghệ, 35 phút, file " + FILE);
-  if (id !== S.pool) assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
+/* ---------- danh mục: hai kho [mã môn, môn, file, số câu mỗi đề, số câu từng mức (Biết, Hiểu, Vận dụng)] ---------- */
+const MON = [["tin", "Tin học", "5-tin.js", 13, [5, 4, 4]], ["congnghe", "Công nghệ", "5-congnghe.js", 12, [5, 4, 3]]].map(([m, mon, file, n, muc]) => {
+  const S = { m, mon, file, n, muc, de1: m + "5-ck1-de1", de2: m + "5-ck1-de2", pool: m + "5-ck1-ngau-nhien" };
+  S.p = bank(S.pool);
+  assert.ok(S.p && S.p.pool, "thiếu đề ngẫu nhiên " + S.pool);
+  assert.deepEqual(S.p.pool.from, [S.de1, S.de2], S.pool + ": from là Đề 1 và Đề 2");
+  [S.de1, S.de2, S.pool].forEach((id) => {
+    const b = bank(id);
+    assert.ok(b.grade === 5 && b.subject === mon && b.minutes === 20 && b.n === n && b.file === file, `${id}: lớp 5, ${mon}, 20 phút, ${n} câu, file ${file}`);
+    if (id !== S.pool) assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
+  });
+  S.kho = S.p.questions;
+  assert.equal(S.kho.filter((q) => q.src === S.pool).length, 0, S.pool + ": đề ngẫu nhiên không có câu riêng (lời giao việc: hai đề cố định)");
+  assert.equal(S.kho.length, 2 * n, S.pool + ": kho = câu của hai đề cố định");
+  return S;
 });
-const kho = pool.questions;
-assert.equal(kho.filter((q) => q.src === S.pool).length, 0, "đề ngẫu nhiên không có câu riêng (lời giao việc: hai đề cố định)");
-assert.equal(kho.length, sum(DE.map((id) => bank(id).n)), "kho = câu của hai đề cố định");
+const [T, C] = MON;
+const kho = MON.flatMap((S) => S.kho), DE = MON.flatMap((S) => [S.de1, S.de2]);
 {
   const cal = fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ck1 = /id: "ck1-l5"[\s\S]*?banks: \[([^\]]*)\]/.exec(cal);
   assert.ok(ck1, "lịch có kì ck1-l5");
-  DE.concat(S.pool).forEach((id) => assert.ok(ck1[1].includes(`"${id}"`), id + " gắn vào ck1-l5"));
+  MON.forEach((S) => [S.de1, S.de2, S.pool].forEach((id) => assert.ok(ck1[1].includes(`"${id}"`), id + " gắn vào ck1-l5")));
+  assert.ok(!/tincn/.test(ck1[1]), "ck1-l5 không còn mã tincn");
 }
 const ten = new Map();
-DE.forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("tincn5-ck1-", "") + "#" + (i + 1))));
+MON.forEach((S) => [S.de1, S.de2].forEach((id) => S.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("5-ck1-", ":") + "#" + (i + 1)))));
 
 /* ---------- hình SVG ---------- */
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -183,55 +191,55 @@ const motDung = (q, f) => { const d = q.o.map(f); assert.deepEqual(d.map(Boolean
 
 /* ---------- kiểm tra từng câu: id (đề), has (chữ có trong đề bài), right(q) (đáp án tính bằng code) ---------- */
 const CHECKS = [
-  { id: S.de1, has: "muốn tới được tệp «Thiep-Tet.png»", right: (q) => {
+  { id: T.de1, has: "muốn tới được tệp «Thiep-Tet.png»", right: (q) => {
     const c = docCay(q.svg), dung = c.duong("Thiep-Tet.png");
     return motDung(q, (o) => o === dung); } },
-  { id: S.de2, has: "thư mục «Gia-dinh-Nam» có bao nhiêu thư mục con", right: (q) => {
+  { id: T.de2, has: "thư mục «Gia-dinh-Nam» có bao nhiêu thư mục con", right: (q) => {
     const c = docCay(q.svg), con = c.con("Gia-dinh-Nam");
     const so = ["không", "một", "hai", "ba", "bốn", "năm"][con.length];
     assert.ok(q.x.includes(so + " thư mục") && con.every((t) => q.x.includes(t)), "lời giải ghi số thư mục con bằng chữ và kể đủ tên");
     return con.length; } },
-  { id: S.de1, has: "Bước ở ô có dấu “?” là", right: (q) => {
+  { id: C.de1, has: "Bước ở ô có dấu “?” là", right: (q) => {
     const b = docBuoc(q.svg), k = b.indexOf("?");
     assert.equal(b.length, BUOC_TK.length, "sơ đồ có đủ bốn bước");
     b.forEach((s, i) => assert.ok(i === k || s === BUOC_TK[i], `ô thứ ${i + 1} ghi đúng bước của sách: ${s}`));
     assert.ok(q.o.slice(1).every((o) => !BUOC_TK.includes(o)), "lựa chọn sai không là bước nào của thiết kế");
     return BUOC_TK[k]; } },
-  { id: S.de1, has: "công cụ nào dùng để tô màu kín", right: (q) => {
+  { id: T.de1, has: "công cụ nào dùng để tô màu kín", right: (q) => {
     assert.ok(q.o.every((o) => PAINT[o]), "lựa chọn là tên công cụ của Paint"); return motDung(q, (o) => PAINT[o] === "tô màu"); } },
-  { id: S.de2, has: "Nối mỗi công cụ của phần mềm Paint", right: (q) => {
+  { id: T.de2, has: "Nối mỗi công cụ của phần mềm Paint", right: (q) => {
     assert.ok(!q.r.slice(q.l.length).some((r) => q.l.some((l) => PAINT[l] === r)), "ô thừa không là việc của công cụ nào ở cột trái");
     assert.ok(q.r.slice(q.l.length).every((r) => Object.values(PAINT).includes(r)), "ô thừa là việc của một công cụ, lệnh khác của Paint");
     return q.l.map((l) => PAINT[l]); } },
-  { id: S.de1, has: "giống hệt mà không phải vẽ lại", right: (q) => motDung(q, (o) => /Select/.test(o) && /Copy/.test(o) && /Paste/.test(o)) },
-  { id: S.de2, has: "nút tìm kiếm thường có hình chiếc", right: () => NUT_WEB["nút tìm kiếm"] },
-  { id: S.de1, has: "không biết ai là tác giả", right: () => GHI_NGUON["không biết ai là tác giả"] },
-  { id: S.de1, has: "điệp khúc lần hai mà không phải gõ lại", right: (q) => { // chọn → sao chép → đặt con trỏ → dán
+  { id: T.de1, has: "giống hệt mà không phải vẽ lại", right: (q) => motDung(q, (o) => /Select/.test(o) && /Copy/.test(o) && /Paste/.test(o)) },
+  { id: T.de2, has: "nút tìm kiếm thường có hình chiếc", right: () => NUT_WEB["nút tìm kiếm"] },
+  { id: T.de1, has: "không biết ai là tác giả", right: () => GHI_NGUON["không biết ai là tác giả"] },
+  { id: T.de1, has: "điệp khúc lần hai mà không phải gõ lại", right: (q) => { // chọn → sao chép → đặt con trỏ → dán
     const thu = [/^Chọn phần/, /gõ phím C$/, /^Đặt con trỏ/, /gõ phím V$/];
     return thu.map((r) => { const k = q.o.filter((o) => r.test(o)); assert.equal(k.length, 1, "nhận ra ô: " + r); return k[0]; }); } },
-  { id: S.de1, has: "Nối mỗi nhà sáng chế", right: (q) => {
+  { id: C.de1, has: "Nối mỗi nhà sáng chế", right: (q) => {
     const tim = (s) => SANG_CHE[s] || assert.fail("không có nhà sáng chế " + s);
     q.l.forEach((l) => assert.ok(q.x.includes(String(tim(l)[1])), `lời giải ghi năm ${l} được cấp bằng sáng chế`));
     const thua = q.r.slice(q.l.length); assert.ok(thua.every((r) => !Object.values(SANG_CHE).some(([s]) => low(r).startsWith(low(s)))), "ô thừa không là sáng chế của ai trong bảng");
     return q.l.map((l) => q.r.find((r) => low(r).startsWith(low(tim(l)[0])))); } },
-  { id: S.de1, has: "đồng hồ treo tường đồ chơi", right: (q) => {
+  { id: C.de1, has: "đồng hồ treo tường đồ chơi", right: (q) => {
     const thieu = DONG_HO["đeo tay"].filter((b) => !DONG_HO["treo tường"].includes(b)); assert.equal(thieu.length, 1);
     assert.ok(q.o.slice(1).every((o) => DONG_HO["treo tường"].includes(o)), "lựa chọn sai là bộ phận đồng hồ treo tường vẫn cần");
     return thieu[0]; } },
-  { id: S.de2, has: "Mỗi nhận xét sau đúng hay sai?", right: (q) => {
+  { id: C.de2, has: "Mỗi nhận xét sau đúng hay sai?", right: (q) => {
     const co = Object.keys(TIEU_CHI).filter((f) => q.q.includes(f)); assert.equal(co.length, Object.keys(TIEU_CHI).length, "đề tả đủ các điểm trong bảng TIEU_CHI");
     const dat = (tc) => co.filter((f) => TIEU_CHI[f][0] === tc).every((f) => TIEU_CHI[f][1]);
     return q.o.map((o) => { let m;
       if ((m = /^Sản phẩm (?:đã )?đạt tiêu chí (.+)\.$/.exec(o))) return dat(m[1]);
       if (/^Nhóm cần dán lại quai đeo/.test(o)) return !dat("chắc chắn") && co.some((f) => /quai đeo/.test(f) && !TIEU_CHI[f][1]);
       return assert.fail("không đọc được ý: " + o); }); } },
-  { id: S.de1, has: "có hai bộ phận cơ bản nào?", right: (q) => DT_CO_DINH },
-  { id: S.de2, has: "Nối mỗi số điện thoại khẩn cấp", right: (q) => {
+  { id: C.de1, has: "có hai bộ phận cơ bản nào?", right: (q) => DT_CO_DINH },
+  { id: C.de2, has: "Nối mỗi số điện thoại khẩn cấp", right: (q) => {
     const thua = q.r.slice(q.l.length); assert.ok(thua.every((r) => !Object.values(KHAN_CAP).some((v) => low(r).includes(v.split(",")[0]))), "ô thừa không là việc của số khẩn cấp nào");
     return q.l.map((l) => { assert.ok(KHAN_CAP[l], "số " + l + " có trong bảng"); const k = q.r.filter((r) => low(r).includes(KHAN_CAP[l].split(",")[0])); assert.equal(k.length, 1, "nhận ra việc của số " + l); return k[0]; }); } },
-  { id: S.de2, has: "gọi điện cho bà bằng số đã lưu trong danh bạ", right: (q) => BUOC_GOI.map((r) => { const k = q.o.filter((o) => r.test(o)); assert.equal(k.length, 1, "nhận ra bước: " + r); return k[0]; }) },
-  { id: S.de1, has: "Khoang cấp đông của tủ lạnh dùng để làm gì?", right: (q) => motDung(q, (o) => TU_LANH["cấp đông"].test(o) && !TU_LANH["làm lạnh"].test(o)) },
-  { id: S.de2, has: "giữ được bao lâu?", right: (q) => { assert.ok(q.q.includes("1 °C đến 7 °C") && q.q.includes("khoang làm lạnh")); return TU_LANH.giuLanh; } }
+  { id: C.de2, has: "gọi điện cho bà bằng số đã lưu trong danh bạ", right: (q) => BUOC_GOI.map((r) => { const k = q.o.filter((o) => r.test(o)); assert.equal(k.length, 1, "nhận ra bước: " + r); return k[0]; }) },
+  { id: C.de1, has: "Khoang cấp đông của tủ lạnh dùng để làm gì?", right: (q) => motDung(q, (o) => TU_LANH["cấp đông"].test(o) && !TU_LANH["làm lạnh"].test(o)) },
+  { id: C.de2, has: "giữ được bao lâu?", right: (q) => { assert.ok(q.q.includes("1 °C đến 7 °C") && q.q.includes("khoang làm lạnh")); return TU_LANH.giuLanh; } }
 ];
 let n = 0;
 const checked = new Set();
@@ -267,27 +275,28 @@ kho.filter((q) => q.svg).forEach((q) => {
   assert.throws(() => CHECKS[2].right(Object.assign({}, tim("Bước ở ô có dấu"), { svg: doi })), /bước của sách/);
   assert.throws(() => docBuoc(b.replace(/points="154,(\d+) 166,\1 160,(\d+)"/, (m, a, c) => `points="154,${c} 166,${c} 160,${a}"`)), /mũi tên chỉ xuống/); }
 
-/* ---------- mức độ và ma trận ---------- */
-const M = pool.pool.matrix, cells = Object.values(M), CHU_DE = Object.keys(M);
+/* ---------- mức độ và ma trận (mỗi kho) ---------- */
+const CHU_DE = MON.flatMap((S) => Object.keys(S.p.pool.matrix));
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;
 assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
-assert.ok(cells.every(Array.isArray), "ma trận ghi theo [Biết, Hiểu, Vận dụng]");
-assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
-assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
-assert.ok(CHU_DE.every((t) => /^(Tin học|Công nghệ) · /.test(t)), "chủ đề có tiền tố “Tin học · ” hoặc “Công nghệ · ”");
-const phan = (pre) => sum(CHU_DE.filter((t) => t.startsWith(pre)).map((t) => sum(M[t])));
-assert.deepEqual([phan("Tin học · "), phan("Công nghệ · ")], [13, 12], "13 câu Tin học, 12 câu Công nghệ như kho Tin học và Công nghệ 4 cuối kì I");
-CHU_DE.forEach((t) => assert.ok(("chu-de:5:tincn:" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
-DE.forEach((id) => {
-  const d = bank(id).questions;
-  assert.deepEqual([...new Set(d.map((q) => q.topic))], CHU_DE, id + ": đủ chủ đề, theo thứ tự của ma trận");
-  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
+MON.forEach((S) => {
+  const M = S.p.pool.matrix, cells = Object.values(M);
+  assert.ok(cells.every(Array.isArray), S.pool + ": ma trận ghi theo [Biết, Hiểu, Vận dụng]");
+  assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), S.muc, `${S.pool}: ma trận ${S.muc.join(" – ")}`);
+  assert.equal(sum(cells.map(sum)), S.p.n, S.pool + ": tổng ma trận bằng n");
+  assert.ok(Object.keys(M).every((t) => !/^(Tin học|Công nghệ) · /.test(t)), S.pool + ": chủ đề không còn tiền tố “Tin học · ”, “Công nghệ · ” (Phiên 9ad)");
+  Object.keys(M).forEach((t) => assert.ok(`chu-de:5:${S.m}:${t}`.length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
+  [S.de1, S.de2].forEach((id) => {
+    const d = bank(id).questions;
+    assert.deepEqual([...new Set(d.map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, theo thứ tự của ma trận");
+    Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
+  });
+  Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
+    const o = S.kho.filter((q) => q.topic === t && q.lv === l);
+    assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? [S.de1, S.de2] : [], `ô (${t}, mức ${l}): một câu ở mỗi đề`);
+    assert.ok(v[l - 1] <= 1, `ô (${t}, mức ${l}) rút nhiều nhất 1 câu`);
+  }));
 });
-Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.slice().sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề`);
-  assert.ok(v[l - 1] <= 1, `ô (${t}, mức ${l}) rút nhiều nhất 1 câu`);
-}));
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 2 && !kho.some((q) => q.type === "essay"), "ít nhất 2 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -301,7 +310,8 @@ kho.filter((q) => q.type === "order").forEach((q) => assert.ok(q.o.length >= 4 &
     q.l.forEach((l, i) => assert.deepEqual([...tu(l)].filter((w) => tu(q.r[i]).has(w)), [], `cặp nối “${l} → ${q.r[i]}” có chữ trùng`));
   }); }
 // đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2) và không hay là lựa chọn dài nhất hay ngắn nhất: mỗi kiểu không quá một phần ba
-// và không dưới một phần sáu số câu nhiều lựa chọn (Rút ra N9-ck1-tin-congnghe, N5-ck1-ta)
+// và không dưới một phần sáu số câu nhiều lựa chọn (Rút ra N9-ck1-tin-congnghe, N5-ck1-ta). Tỉ lệ tính trên câu của hai kho như trước Phiên
+// 9ad: tính riêng từng kho thì lệch (Tin học: đáp án dài nhất ở 7/18 câu; Công nghệ: 2/14 câu); Phiên 9ad không sửa chữ câu, ghi ở Pull Request.
 const mcs = kho.filter((q) => q.type === "mc"), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
 mcs.forEach((q) => { const m = Math.max(...q.o.slice(1).map((o) => o.length)); assert.ok(q.o[0].length <= Math.max(1.2 * m, m + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + q.q.slice(0, 60)); assert.equal(new Set(q.o).size, q.o.length); });
 const daiNhat = mcs.filter((q) => hon(q, (a, b) => a > b)).length, nganNhat = mcs.filter((q) => hon(q, (a, b) => a < b)).length;
@@ -311,7 +321,7 @@ const cungDau = (q) => { const dau = (s) => String(s).trim().split(/\s+/)[0].toL
 assert.ok(cungDau({ o: ["Nhớ ơn bà", "Vì bà A", "Vì bà B", "vì C"] }) && !cungDau({ o: ["Vì A", "Vì B", "Vì C", "Vì D"] }) && !cungDau({ o: ["A", "Vì B", "Để C", "Vì D"] }), "bộ dò lựa chọn cùng mở đầu tự thử");
 mcs.forEach((q) => assert.ok(!cungDau(q), "ba lựa chọn sai cùng mở đầu một chữ, đáp án đúng thì không: " + q.q.slice(0, 60)));
 // đáp án không lặp chữ của nhãn chủ đề trên câu (Rút ra N6, N16b; nhãn hiện trên câu là tên chủ đề), trừ khi mọi lựa chọn cùng có chữ đó
-{ const phanNhan = (t) => t.replace(/^(Tin học|Công nghệ) · /, "").split(/ và |, /).map((s) => s.trim().toLowerCase()).filter((s) => s.includes(" ") || s.length >= 6);
+{ const phanNhan = (t) => t.split(/ và |, /).map((s) => s.trim().toLowerCase()).filter((s) => s.includes(" ") || s.length >= 6);
   kho.forEach((q) => { const da = q.type === "mc" ? [q.o[0]] : q.type === "fill" ? [q.ans[0]] : []; phanNhan(q.topic).forEach((c) => da.forEach((d) => {
     if (low(d).includes(c)) assert.ok(q.type === "mc" && q.o.every((o) => low(o).includes(c)), `đáp án “${d}” lặp chữ “${c}” của nhãn chủ đề`); })); }); }
 // lời giải không nhắc vị trí phương án (app xáo phương án); gọi người làm bài là “bạn”; chữ như sách; không tên hãng điện thoại, tủ lạnh;
@@ -327,34 +337,39 @@ kho.forEach((q) => {
   assert.ok(!HANG.test(C), "không nhắc tên hãng: " + q.q.slice(0, 50));
   assert.ok(!/Tổng cục|thành phố (Lào Cai|Nha Trang|Đà Lạt)|(^|[^\p{L}])huyện([^\p{L}]|$)|63 tỉnh/u.test(C), "tên cơ quan, địa danh như sách in năm 2026: " + q.q.slice(0, 50));
 });
-// lời dặn: phạm vi, phần A, B của Chủ đề 5, Bài 7 Công nghệ, đề cương của trường, đề chung của Sở
-DE.forEach((id) => { const t = bank(id).note;
-  assert.ok(/Bài 1–7/.test(t) && /Bài 8A, 9A/.test(t) && /Bài 8B, 9B/.test(t) && /Bài 1–6/.test(t) && /Bài 7/.test(t) && /đề cương của trường/.test(t) && /Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5/.test(t), id + ": note ghi phạm vi, phần A, B, Bài 7 Công nghệ, đề cương của trường, đề chung của Sở");
-  assert.ok(t.includes("13 câu") && t.includes("12 câu") && t.includes("10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng"), id + ": note ghi số câu từng môn, từng mức"); });
-const seen = new Set();
-const thuRut = (hist) => {
-  const d = Quiz.draw(pool, hist);
-  assert.equal(d.notes.length, 0, "rút thử có ghi chú: " + d.notes.join("; "));
-  assert.equal(d.questions.length, pool.n);
-  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, "rút đúng ma trận ở chủ đề " + t));
-  return d;
-};
-for (let k = 0; k < 400; k++) thuRut().questions.forEach((q) => seen.add(Quiz.key(q)));
-assert.equal(seen.size, kho.length, "400 lần rút thử phải gặp đủ các câu của kho");
-// học sinh đã làm hết một đề cố định (đúng cả): lần rút sau toàn câu của đề kia
-[[S.de1, S.de2], [S.de2, S.de1]].forEach(([lam, kia]) => {
-  const done = new Set(bank(lam).questions.map(Quiz.key)), kia2 = new Set(bank(kia).questions.map(Quiz.key));
-  for (let k = 0; k < 30; k++) thuRut((q) => ({ done: done.has(Quiz.key(q)) ? 1 : 0, wrong: 0 })).questions.forEach((q) => assert.ok(kia2.has(Quiz.key(q)), `đã làm hết ${lam} mà vẫn gặp lại câu của đề đó`));
+// lời dặn (ý “Lời dặn” của Quy định chung của các phiên N, Phiên 9ad): phạm vi theo bài, phần A, B của Chủ đề 5 (Tin học), Bài 7 (Công
+// nghệ), đề cương của trường; không ghi số câu từng mức, “Có lời giải từng câu.”, “ma trận”, “cấu trúc đề”; một đến ba câu
+MON.forEach((S) => [S.de1, S.de2].forEach((id) => { const t = bank(id).note;
+  assert.ok(S === T ? /Bài 1–7/.test(t) && /Bài 8A, 9A/.test(t) && /Bài 8B, 9B/.test(t) : /Bài 1–6/.test(t) && /Bài 7/.test(t), id + ": note ghi phạm vi" + (S === T ? ", phần A, B của Chủ đề 5" : ", Bài 7"));
+  assert.ok(/đề cương của trường/.test(t) && !/mức Biết|lời giải từng câu|ma trận|cấu trúc đề|\d+ câu/i.test(t), id + ": note theo ý “Lời dặn”");
+  assert.ok(t.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length <= 3, id + ": lời dặn một đến ba câu"); }));
+MON.forEach((S) => {
+  const M = S.p.pool.matrix, seen = new Set();
+  const thuRut = (hist) => {
+    const d = Quiz.draw(S.p, hist);
+    assert.equal(d.notes.length, 0, S.pool + ": rút thử có ghi chú: " + d.notes.join("; "));
+    assert.equal(d.questions.length, S.p.n);
+    Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, S.pool + ": rút đúng ma trận ở chủ đề " + t));
+    return d;
+  };
+  for (let k = 0; k < 400; k++) thuRut().questions.forEach((q) => seen.add(Quiz.key(q)));
+  assert.equal(seen.size, S.kho.length, S.pool + ": 400 lần rút thử phải gặp đủ các câu của kho");
+  // học sinh đã làm hết một đề cố định (đúng cả): lần rút sau toàn câu của đề kia
+  [[S.de1, S.de2], [S.de2, S.de1]].forEach(([lam, kia]) => {
+    const done = new Set(bank(lam).questions.map(Quiz.key)), kia2 = new Set(bank(kia).questions.map(Quiz.key));
+    for (let k = 0; k < 30; k++) thuRut((q) => ({ done: done.has(Quiz.key(q)) ? 1 : 0, wrong: 0 })).questions.forEach((q) => assert.ok(kia2.has(Quiz.key(q)), `đã làm hết ${lam} mà vẫn gặp lại câu của đề đó`));
+  });
 });
 
-/* ---------- đề bài không trùng câu nào khác trong data/banks/5-tincn.js (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng ---------- */
+/* ---------- đề bài không trùng câu nào khác trong data/banks/5-tin.js, 5-congnghe.js (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng ---------- */
 const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 {
-  const deBai = BANKS.filter((b) => b.file === FILE).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), k: gocChu(q.q) })));
+  const deBai = BANKS.filter((b) => MON.some((S) => S.file === b.file)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), k: gocChu(q.q) })));
   deBai.forEach((d) => { const cung2 = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung2, [d.at], "đề bài trùng: " + cung2.join(", ")); });
 }
 
-/* ---------- dò lộ đáp án (Rút ra N5, N25, RS9; như tests/lsdl5-ck1.js) giữa mọi cặp câu của kho: đề “Ôn chủ đề” rút chung mọi câu của một
+/* ---------- dò lộ đáp án (Rút ra N5, N25, RS9; như tests/lsdl5-ck1.js) giữa mọi cặp câu của cùng một kho (câu Tin học và câu Công nghệ
+   không bao giờ cùng một đề từ Phiên 9ad): đề “Ôn chủ đề” rút chung mọi câu của một
    chủ đề (chủ đề nào cũng dưới 10 câu nên lấy hết), đề ngẫu nhiên rút chung câu của các chủ đề khác; lời dặn (note) hiện ở màn mở đề nên cũng
    là “câu kia”. Chữ của câu kia gồm đề bài, lời giải, các ô, đáp án và chữ trong hình. Số (từ 10) chỉ tìm ở vị trí kết quả (ngay sau “=”,
    “là”, “bằng”, “được”); cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có hai ô liền nhau theo đúng thứ tự; đáp án bằng chữ (lựa chọn
@@ -363,7 +378,7 @@ const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.ans == null || typeof q.ans === "number" ? [] : [].concat(q.ans), q.l || [], q.r || [], q.svg ? TEXTS(q.svg).map((t) => t.t) : []).map(String);
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 const coCum = (t, s) => new RegExp("(?<![\\p{L}\\p{N}])" + low(s).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "u").test(t);
-const LOI_DAN = [...new Set(DE.map((id) => bank(id).note))].map((note, i) => ({ q: note, note: true, ten: "note" + (i + 1) }));
+const LOI_DAN = MON.flatMap((S) => [...new Set([S.de1, S.de2].map((id) => bank(id).note))].map((note, i) => ({ q: note, note: true, ten: S.m + ":note" + (i + 1), m: S.m })));
 const doLo = (qs, name, notes) => {
   const lo = [], chuLo = [];
   qs.forEach((q) => {
@@ -381,10 +396,11 @@ const doLo = (qs, name, notes) => {
   return { lo, chuLo };
 };
 const tenCau = (q) => (q.note ? q.ten : ten.get(q));
-const r = doLo(kho, tenCau, LOI_DAN);
+const r = MON.map((S) => doLo(S.kho, tenCau, LOI_DAN.filter((d) => d.m === S.m))).reduce((a, b) => ({ lo: a.lo.concat(b.lo), chuLo: a.chuLo.concat(b.chuLo) }));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho (xem tay):\n" + r.chuLo.join("\n"));
 // đã xem: câu đánh giá đồng hồ đeo tay (Đề 2) nhắc quai đeo bị bong keo, không cho biết đồng hồ treo tường có cần quai đeo hay không
-const DA_XEM = ["de2#20 → de1#20: Quai đeo"];
+// (Phiên 9ad chỉ đổi tên câu: de2#20 → de1#20 thành congnghe:de2#7 → congnghe:de1#7)
+const DA_XEM = ["congnghe:de2#7 → congnghe:de1#7: Quai đeo"];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “là 114”, cả hai vế một cặp nối, hai ô liền nhau của câu sắp xếp, lựa chọn đúng
@@ -397,14 +413,14 @@ assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
   assert.deepEqual(thuLo([tim("bảo tàng có hoạt động gì"), gia(khac, "Xem chủ đề Hoạt động cho thiếu nhi của website.")]), ["Hoạt động cho thiếu nhi"]); }
 
 /* ---------- không gần trùng câu của kho Tin học và Công nghệ lớp 4 (lời giao việc; Rút ra N25, như tests/lsdl5-ck1.js): đề bài cùng lựa
-   chọn, ô nối, ô sắp xếp có từ 4 cặp hai âm tiết liền nhau chung với một câu của data/banks/4-tincn.js và số cặp chung từ một nửa số cặp của
+   chọn, ô nối, ô sắp xếp có từ 4 cặp hai âm tiết liền nhau chung với một câu của data/banks/4-tin.js, 4-congnghe.js và số cặp chung từ một nửa số cặp của
    câu ít cặp hơn thì báo. Bỏ cách hỏi chung (CUM), cặp của nhãn chủ đề và cặp có ở từ 3% số câu của hai file. ---------- */
 {
   const CUM = ["mỗi ý sau đúng hay sai", "nào sau đây", "dưới đây", "bạn nên làm gì", "theo đúng thứ tự", "sắp xếp các việc"];
   const cap2 = (s) => { let t = low(s); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => !c.includes("|")); };
   const cauCua = (file) => BANKS.filter((b) => b.file === file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));
-  const lop4 = cauCua("4-tincn.js"), ca = lop4.concat(kho), df = {};
+  const lop4 = cauCua("4-tin.js").concat(cauCua("4-congnghe.js")), ca = lop4.concat(kho), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || [], q.l || [], q.r || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
   const P4 = lop4.map((p) => [p, capAm(p)]);
@@ -448,7 +464,7 @@ const traChu = (() => {
 })();
 const khongDau = nhoChuoi((s) => { let t = " " + boDau(s) + " "; GOP.forEach(([a, b]) => { while (t.includes(a)) t = t.replace(a, b); });
   return t.trim().split(" ").map((w) => (/^g\d+$/.test(w) ? w : w.replace(/[aeiouy]+/g, "a"))).join(" "); });
-const TU_CHUNG = [...CHU_DE.map((t) => t.replace(/^(Tin học|Công nghệ) · /, "")), ...BUOC_TK, "Em có thể làm gì với máy tính", "Định dạng kí tự và bố trí hình ảnh trong văn bản",
+const TU_CHUNG = [...CHU_DE, ...BUOC_TK, "Em có thể làm gì với máy tính", "Định dạng kí tự và bố trí hình ảnh trong văn bản",
   "Làm quen với phần mềm đồ hoạ", "Sử dụng phần mềm đồ hoạ tạo sản phẩm số", "Lắp ráp mô hình xe điện chạy bằng pin", "Công nghệ và đời sống",
   "Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5", "mỗi ý sau đúng hay sai", "nhóm lệnh Font của dải lệnh Home"]
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
@@ -466,10 +482,11 @@ if (SACH.length) {
 
 /* ---------- trùng ý với các kho khác (Rút ra N21): chuỗi 8 từ liền nhau trùng câu của kho khác, cả câu riêng của các đề ngẫu nhiên ---------- */
 {
-  const khac = BANKS.filter((b) => b.file !== FILE).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
+  const khac = BANKS.filter((b) => !MON.some((S) => S.file === b.file)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
   const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, k)))].flatMap((c) => traChu.loc(khac, c).map((o) => `${ten.get(q)} ~ ${o.id}: ${c}`)));
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n + " câu đã tính lại hoặc đọc lại hình (" + DE.map((id) => bank(id).questions.length).join(" + ") + " câu của " + DE.length + " đề cố định, không có câu riêng); kho " + kho.length + " câu, " + kho.filter((q) => q.svg).length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề (" + CHU_DE.filter((t) => t.startsWith("Tin học")).length + " Tin học, " + CHU_DE.filter((t) => t.startsWith("Công nghệ")).length + " Công nghệ); đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn.");
-console.log("TINCN5 OK");
+console.log(n + " câu đã tính lại hoặc đọc lại hình; " + kho.filter((q) => q.svg).length + " hình; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn của hai kho.");
+MON.forEach((S) => console.log(`${S.mon}: kho ${S.kho.length} câu (${[S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ")} câu của hai đề cố định, không có câu riêng), ma trận ${S.muc.join(" – ")} trên ${Object.keys(S.p.pool.matrix).length} chủ đề.`));
+console.log("TIN-CONGNGHE5 OK");

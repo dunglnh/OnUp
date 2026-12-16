@@ -534,7 +534,7 @@ MON.forEach((S) => {
   const cua = new Set([S.de1, S.de2, S.pool]);
   const file = BANKS.filter((b) => b.file === S.file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
   S.kho.forEach((q) => assert.equal(file.filter((k) => k === goc(q.q)).length, 1, "đề bài trùng câu khác trong file: " + q.q.slice(0, 50)));
-  const cu = BANKS.filter((b) => !cua.has(b.id) && (b.subject === S.ten || (S.m === "tin" && /^tincn/.test(b.id)))).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), c: capAm(q) })));
+  const cu = BANKS.filter((b) => !cua.has(b.id) && b.subject === S.ten).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), c: capAm(q) })));
   S.kho.forEach((q) => { const c = capAm(q); cu.forEach((e) => {
     const chung = [...c].filter((x) => e.c.has(x)).length;
     assert.ok(chung / Math.min(c.size, e.c.size) < 0.5, `gần trùng câu của kho cũ ${e.at}: ${q.src} “${q.q.slice(0, 50)}”`);
