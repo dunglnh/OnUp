@@ -140,8 +140,8 @@ const mu = (k) => String(k).split("").map((c) => SUP[+c]).join("");
    dưỡng, chất hữu cơ → dị dưỡng); SINH_VAT: kiểu dinh dưỡng của các vi sinh vật nhắc trong kho; PH, NHIET: nhóm vi sinh vật theo độ pH,
    theo nhiệt độ (Bảng 21.1). GIAI_DOAN: năm giai đoạn nhân lên của virus theo thứ tự (Bài 24); VIRUS: kích thước của đa số virus (nm), số
    gene của hệ gene nhỏ nhất, lớn nhất, số loại virus đã xác định (trên 2 000), virus kí sinh ở mọi nhóm sinh vật (Bài 24); CUM: virus cúm
-   (Bài 25: ba loại, loại gây đại dịch, số phân nhóm theo gai H, gai N, số đoạn RNA, chu kì nhân lên, gai làm nhiệm vụ giải phóng virus);
-   HIV: đã có vaccine chưa, người bệnh tử vong vì đâu, các đường lây (Bài 25). */
+   (Bài 25: ba loại, loại gây đại dịch, số phân nhóm theo gai H, gai N, gai bám vào thụ thể của tế bào, gai làm nhiệm vụ giải phóng virus);
+   HIV: đã có vaccine chưa, người bệnh tử vong vì đâu, các đường lây, thuốc hiện nay làm được gì (Bài 25). */
 const KI = {
   "kì giữa của nguyên phân": { kep: true, so: (n2) => n2, hang: 1 },
   "kì sau của nguyên phân": { kep: false, so: (n2) => 2 * n2, hang: 0 },
@@ -155,8 +155,8 @@ const SINH_VAT = { "vi khuẩn lam": DINH_DUONG("ánh sáng", "CO₂"), "nấm m
 const PH = ["ưa acid", "ưa pH trung tính", "ưa kiềm"], NHIET = ["ưa lạnh", "ưa ấm", "ưa nhiệt", "siêu ưa nhiệt"];
 const GIAI_DOAN = ["Hấp phụ", "Xâm nhập", "Tổng hợp", "Lắp ráp", "Giải phóng"];
 const VIRUS = { kichThuoc: [20, 300], geneIt: 3, geneNhieu: 2000, soLoai: 2000, kiSinhMoiNhom: true };
-const CUM = { loai: ["A", "B", "C"], daiDich: "A", H: 16, N: 9, doanRNA: [7, 8], chuKi: "sinh tan", gaiGiaiPhong: "N" };
-const HIV = { coVaccine: false, tuVong: "bệnh cơ hội", lay: ["máu", "tình dục", "mẹ sang con"] };
+const CUM = { loai: ["A", "B", "C"], daiDich: "A", H: 16, N: 9, gaiBam: "H", gaiGiaiPhong: "N" };
+const HIV = { coVaccine: false, tuVong: "bệnh cơ hội", lay: ["máu", "tình dục", "mẹ sang con"], thuoc: "ngăn virus nhân lên" };
 
 /* ---------- GDKT&PL: bảng theo sách in năm 2026 ----------
    VAN_BAN: như kho giữa kì II (các loại văn bản quy phạm pháp luật và cơ quan, người ban hành, xếp theo hiệu lực pháp lí giảm dần; chính
@@ -200,7 +200,7 @@ const NHIEM_VU = {
     "Chủ tịch Hội đồng Quốc phòng và An ninh"],
   "Chính phủ": ["tổ chức thực hiện Hiến pháp, luật, nghị quyết của Quốc hội", "quản lí thống nhất nền hành chính quốc gia"] };
 const TOA_AN = { "Toà án nhân dân khu vực": ["sơ thẩm"], "Toà án nhân dân cấp tỉnh": ["sơ thẩm", "phúc thẩm"], "Toà án nhân dân tối cao": ["giám đốc thẩm", "tái thẩm"] };
-const CHINH_QUYEN = { cap: ["cấp tỉnh", "cấp xã"], capXa: { "xã": "nông thôn", "phường": "đô thị", "đặc khu": "khu vực có vị trí quan trọng" }, dacKhuItDan: 1000 };
+const CHINH_QUYEN = { cap: ["cấp tỉnh", "cấp xã"], capTinh: ["tỉnh", "thành phố trực thuộc Trung ương"], capXa: { "xã": "nông thôn", "phường": "đô thị", "đặc khu": "khu vực có vị trí quan trọng" }, dacKhuItDan: 1000 };
 
 /* ---------- hình ---------- */
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -377,10 +377,12 @@ const CHECKS = [
     assert.deepEqual(q.o.map((o) => o.replace("Bộ phận ", "")).sort(), Object.keys(bo).sort(), "bốn lựa chọn là bốn nhãn của hình");
     coX(q, "Bộ phận " + k + " là các gai glycoprotein"); return "Bộ phận " + k; } },
   { id: "sh1", has: "bạn Thư ghi lại bốn ý sau", right: (q) => {
-    const [a, b, c, d] = q.o, [u, v] = so(a, "khoảng từ # nm đến # nm");
+    // ý a: khoảng kích thước của sách đổi ra µm (1 µm = 1 000 nm)
+    const [a, b, c, d] = q.o, [u, v] = so(a, "có kích thước từ # nm đến # nm"), [um] = so(a, "nhỏ hơn # µm");
     assert.ok(/^Mọi nhóm sinh vật, kể cả vi khuẩn, đều có thể bị virus kí sinh\.$/.test(b) && /lớn nhất cũng chỉ gồm khoảng vài gene\.$/.test(c) && /mới biết khoảng vài chục loại virus\.$/.test(d), "các ý");
-    coX(q, "đa số dài từ " + VIRUS.kichThuoc[0] + " nm đến " + VIRUS.kichThuoc[1] + " nm", "chỉ có " + VIRUS.geneIt + " gene", vn(VIRUS.geneNhieu) + " gene", vn(VIRUS.soLoai) + " loại");
-    return [u === VIRUS.kichThuoc[0] && v === VIRUS.kichThuoc[1], VIRUS.kiSinhMoiNhom, VIRUS.geneNhieu < 10, VIRUS.soLoai < 100]; } },
+    coX(q, "đa số dài từ " + VIRUS.kichThuoc[0] + " nm đến " + VIRUS.kichThuoc[1] + " nm, tức là từ " + vn(VIRUS.kichThuoc[0] / 1000) + " µm đến " + vn(VIRUS.kichThuoc[1] / 1000) + " µm",
+      "chỉ có " + VIRUS.geneIt + " gene", vn(VIRUS.geneNhieu) + " gene", vn(VIRUS.soLoai) + " loại");
+    return [u === VIRUS.kichThuoc[0] && v === VIRUS.kichThuoc[1] && VIRUS.kichThuoc[1] / 1000 < um, VIRUS.kiSinhMoiNhom, VIRUS.geneNhieu < 10, VIRUS.soLoai < 100]; } },
   { id: "sh1", has: "một thể thực khuẩn xâm nhập vào một tế bào vi khuẩn", essay: (q) => {
     const [k] = so(q.q, "giải phóng # thể thực khuẩn mới"), [pc] = so(q.q, "chỉ #% số thể thực khuẩn"), l2 = k * k, vo = 1 + k, vao = (k * pc) / 100, l2c = vao * k;
     assert.ok(Number.isInteger(vao), "số thể thực khuẩn xâm nhập được là số nguyên");
@@ -390,8 +392,8 @@ const CHECKS = [
   { id: "sh1", has: "Trong ba loại virus cúm A, B và C", right: (q) => { assert.deepEqual(CUM.loai, ["A", "B", "C"]); return "Virus cúm " + CUM.daiDich; } },
   { id: "sh1", has: "phòng tránh HIV/AIDS", right: (q) => {
     const [a, b, c, d] = q.o;
-    assert.ok(/bơm kim tiêm dùng chung/.test(a) && /đã có vaccine phòng HIV/.test(b) && /tử vong do chính HIV/.test(c) && /thuốc kháng virus .* tránh lây virus cho con/.test(d), "các ý");
-    coX(q, HIV.tuVong); return [HIV.lay.includes("máu"), HIV.coVaccine, HIV.tuVong === "HIV", HIV.lay.includes("mẹ sang con")]; } },
+    assert.ok(/bơm kim tiêm dùng chung/.test(a) && /đã có vaccine phòng HIV/.test(b) && /tử vong do chính HIV/.test(c) && /thuốc kháng virus .* vẫn phải điều trị lâu dài, vì thuốc mới chỉ ngăn HIV nhân lên\.$/.test(d), "các ý");
+    coX(q, HIV.tuVong, "chỉ " + HIV.thuoc); return [HIV.lay.includes("máu"), HIV.coVaccine, HIV.tuVong === "HIV", HIV.thuoc === "ngăn virus nhân lên"]; } },
   { id: "sh1", has: "gai H của virus cúm có 16 phân nhóm", right: (q) => {
     const [h] = so(q.q, "có # phân nhóm (H1"), [nn] = so(q.q, "gai N có # phân nhóm"); assert.ok(h === CUM.H && nn === CUM.N, "số phân nhóm theo sách");
     coX(q, h + " · " + nn + " = " + h * nn); return h * nn; } },
@@ -412,20 +414,24 @@ const CHECKS = [
     c.forEach((t, i) => i === k || assert.equal(t, GIAI_DOAN[i], "ô thứ " + (i + 1) + " theo GIAI_DOAN"));
     q.o.slice(1).forEach((o) => assert.ok(!GIAI_DOAN.includes(o), "lựa chọn sai không là giai đoạn nhân lên: " + o));
     coX(q, GIAI_DOAN.map((t) => t.toLowerCase()).join(" → ")); return GIAI_DOAN[k]; } },
-  { id: "sh2", has: "Khi tìm hiểu về virus cúm, các bạn trong tổ 2", right: (q) => {
-    const [a, b, c, d] = q.o, [u, v] = so(b, "gồm # đến # đoạn RNA");
-    assert.ok(/theo chu kì tiềm tan/.test(a) && /^Gai H là enzyme giúp virus mới thoát ra/.test(c) && /gai glycoprotein nằm trên lớp vỏ ngoài phospholipid kép/.test(d), "các ý");
-    coX(q, "chu kì " + CUM.chuKi, "gai nhóm " + CUM.gaiGiaiPhong);
-    return [CUM.chuKi === "tiềm tan", u === CUM.doanRNA[0] && v === CUM.doanRNA[1], CUM.gaiGiaiPhong === "H", true]; } },
+  { id: "sh2", has: "làm enzyme ở gai N của virus cúm mất tác dụng", right: (q) => {
+    // thuốc nhắm vào gai N: ý a đúng khi gai N là gai bám vào tế bào, ý b đúng khi gai N là gai giải phóng virus mới
+    const [a, b, c, d] = q.o;
+    assert.ok(/^Thuốc này ngăn không cho virus cúm bám vào các tế bào/.test(a) && /^Thuốc này làm các virus cúm mới khó được giải phóng ra khỏi tế bào bị nhiễm/.test(b)
+      && /không bao giờ mắc cúm nữa\.$/.test(c) && /^Dùng thuốc sớm/.test(d), "các ý");
+    coX(q, "nhờ các gai nhóm " + CUM.gaiBam, "gai " + CUM.gaiGiaiPhong + " là enzyme giúp giải phóng virus mới");
+    return [CUM.gaiBam === "N", CUM.gaiGiaiPhong === "N", null, null]; } },
   // ---- GDKT&PL, Đề 1 ----
   { id: "kt1", has: "một quyết định của Thủ tướng Chính phủ và một thông tư", right: (q) => {
     const cao = VAN_BAN[Math.min(bac("Quyết định của Thủ tướng Chính phủ"), bac("Thông tư"))][0]; return q.o.find((o) => o.startsWith(cao + ", vì có hiệu lực pháp lí cao hơn")); } },
-  { id: "kt1", has: "Năm nay anh Thành 19 tuổi", right: (q) => {
-    const [tuoi] = so(q.q, "anh Thành # tuổi"), bau = tuoi >= HIEN_PHAP.bauCu, ung = tuoi >= HIEN_PHAP.ungCu;
-    coX(q, "đủ " + HIEN_PHAP.bauCu + " tuổi trở lên có quyền bầu cử, đủ " + HIEN_PHAP.ungCu + " tuổi trở lên có quyền ứng cử");
-    const loai = (o) => (/được bầu cử, nhưng chưa đủ tuổi để ứng cử/.test(o) ? "bau" : /đủ tuổi bầu cử lẫn ứng cử/.test(o) ? "ca" : /chỉ có quyền ứng cử/.test(o) ? "ung" : "khong");
+  { id: "kt1", has: "anh Thành (23 tuổi) nói mình muốn ứng cử", right: (q) => {
+    // ý kiến kia nêu một tuổi ứng cử khác Hiến pháp; đáp án theo tuổi của anh Thành so với tuổi bầu cử, ứng cử của Hiến pháp
+    const [tuoi] = so(q.q, "anh Thành (# tuổi)"), [sai] = so(q.q, "phải đủ # tuổi mới được ứng cử"), bau = tuoi >= HIEN_PHAP.bauCu, ung = tuoi >= HIEN_PHAP.ungCu;
+    assert.ok(sai !== HIEN_PHAP.ungCu && tuoi < sai, "ý kiến kia nêu tuổi ứng cử khác Hiến pháp, anh Thành chưa tới tuổi đó");
+    coX(q, "đủ " + HIEN_PHAP.bauCu + " tuổi trở lên có quyền bầu cử, đủ " + HIEN_PHAP.ungCu + " tuổi trở lên có quyền ứng cử", "Anh Thành " + tuoi + " tuổi");
+    const loai = (o) => (/đã đủ tuổi ứng cử/.test(o) ? "ung" : /^Ý kiến kia đúng/.test(o) ? "theoYKien" : /chỉ có quyền bầu cử, chưa có quyền ứng cử/.test(o) ? "bau" : "khong");
     assert.equal(new Set(q.o.map(loai)).size, 4, "bốn lựa chọn là bốn trường hợp");
-    return q.o.find((o) => loai(o) === (bau && ung ? "ca" : bau ? "bau" : ung ? "ung" : "khong")); } },
+    return q.o.find((o) => loai(o) === (ung ? "ung" : bau ? "bau" : "khong")); } },
   { id: "kt1", has: "Chị gái của Minh thường tự ý mở điện thoại", essay: (q) => {
     assert.ok(/^Bạn hãy đọc tình huống và trả lời câu hỏi\./.test(q.q) && /^Bài gợi ý: a\) .+ b\) .+$/s.test(q.x), "lời dặn, bài gợi ý có hai ý a), b)");
     coThang(q, QUYEN_CD[4], "đời sống riêng tư, bí mật cá nhân", "nhờ bố mẹ"); coX(q, QUYEN_CD[4], "đời sống riêng tư, bí mật cá nhân", "nhờ bố mẹ"); } },
@@ -434,10 +440,15 @@ const CHECKS = [
     assert.equal(c.con.length, HE_THONG.toChuc.length, "năm ô con"); c.con.forEach((t, i) => i === k || assert.equal(t, HE_THONG.toChuc[i], "ô theo thứ tự của sách"));
     q.o.slice(1).forEach((o) => assert.ok(!HE_THONG.toChuc.includes(o), "lựa chọn sai không là tổ chức chính trị – xã hội trực thuộc Mặt trận: " + o));
     return HE_THONG.toChuc[k]; } },
-  { id: "kt1", has: "Bạn Khuê ghi lại bốn ý", right: (q) => {
-    const [a, b, c, d] = q.o; assert.ok(/gồm ba bộ phận/.test(a) && /^Mặt trận Tổ quốc Việt Nam là cơ sở chính trị/.test(b) && /là một cơ quan trong bộ máy nhà nước\.$/.test(c) && /hoạt động riêng rẽ, không cần phối hợp/.test(d), "các ý");
-    return [HE_THONG.boPhan.length === 3 && HE_THONG.boPhan.every((t) => a.includes(t)), b.includes(HE_THONG.matTran), "Mặt trận Tổ quốc Việt Nam" in CO_QUAN,
-      !HE_THONG.dacDiem.includes("tính thống nhất")]; } },
+  { id: "kt1", has: "Bạn Khuê nhận xét về việc này", right: (q) => {
+    // ý a: chính quyền xã thuộc Nhà nước, Mặt trận Tổ quốc xã thuộc Mặt trận (hai bộ phận khác nhau); ý c: hai hội là tổ chức chính trị – xã hội
+    const [a, b, c, d] = q.o;
+    assert.ok(/^Uỷ ban nhân dân xã và Mặt trận Tổ quốc xã đều là tổ chức trong hệ thống chính trị, nhưng thuộc hai bộ phận khác nhau\.$/.test(a)
+      && /biểu hiện của tính thống nhất\.$/.test(b) && /^Hội Cựu chiến binh, Hội Nông dân xã không thuộc hệ thống chính trị/.test(c)
+      && /Mặt trận Tổ quốc xã không cần tham gia vận động người dân\.$/.test(d), "các ý");
+    coX(q, "Hội Cựu chiến binh, Hội Nông dân là tổ chức chính trị – xã hội trực thuộc " + HE_THONG.boPhan[2]);
+    return [HE_THONG.boPhan.includes("Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam") && HE_THONG.boPhan.includes("Mặt trận Tổ quốc Việt Nam"), HE_THONG.dacDiem.includes("tính thống nhất"),
+      !["Hội Cựu chiến binh Việt Nam", "Hội Nông dân Việt Nam"].every((t) => HE_THONG.toChuc.includes(t)), null]; } },
   { id: "kt1", has: "Theo Hiến pháp, Quốc hội là", right: () => CO_QUAN["Quốc hội"].la },
   { id: "kt1", has: "nhiệm vụ nào sau đây là của Chủ tịch nước", right: (q) => {
     const v = hoa(NHIEM_VU["Chủ tịch nước"][0]); q.o.slice(1).forEach((o) => assert.ok(!NHIEM_VU["Chủ tịch nước"].some((t) => o.toLowerCase().includes(t.toLowerCase())), "lựa chọn sai không là nhiệm vụ của Chủ tịch nước: " + o)); return v; } },
@@ -453,12 +464,14 @@ const CHECKS = [
   { id: "kt1", has: "vụ án được Toà án nhân dân khu vực xét xử sơ thẩm", right: (q) => {
     assert.ok(TOA_AN["Toà án nhân dân khu vực"].includes("sơ thẩm")); const cap = Object.keys(TOA_AN).find((t) => TOA_AN[t].includes("phúc thẩm"));
     return q.o.find((o) => o === "Kháng cáo để " + cap + " xét xử phúc thẩm"); } },
-  { id: "kt1", has: "Bạn Hưng tìm hiểu về chính quyền địa phương", right: (q) => {
-    const [a, b, c, d] = q.o;
-    assert.ok(/gồm hai cấp: cấp tỉnh và cấp xã\.$/.test(a) && /^Mọi đặc khu, dù có ít hay nhiều dân, đều có Hội đồng nhân dân và Uỷ ban nhân dân\.$/.test(b)
-      && /^Uỷ ban nhân dân xã do người dân trong xã trực tiếp bầu ra\.$/.test(c) && /^Phường là đơn vị hành chính cấp xã ở khu vực đô thị\.$/.test(d), "các ý");
+  { id: "kt1", has: "Bạn Hưng tìm hiểu về chính quyền địa phương ở tỉnh Q", right: (q) => {
+    // ý b: đặc khu C có số người thường trú ghi ở đề bài, so với ngưỡng đặc khu ít dân của sách
+    const [a, b, c, d] = q.o, [dan] = so(q.q, "khoảng # người thường trú");
+    assert.ok(/^Phường A, xã B và đặc khu C là các đơn vị hành chính cùng một cấp\.$/.test(a) && /^Đặc khu C có Hội đồng nhân dân và Uỷ ban nhân dân giống như phường A\.$/.test(b)
+      && /^Uỷ ban nhân dân xã B do người dân trong xã trực tiếp bầu ra\.$/.test(c) && /^Tỉnh Q là đơn vị hành chính cấp tỉnh, cùng cấp với các thành phố trực thuộc Trung ương\.$/.test(d), "các ý");
     coX(q, "dưới " + vn(CHINH_QUYEN.dacKhuItDan) + " người");
-    return [CHINH_QUYEN.cap.join(" và ") === "cấp tỉnh và cấp xã", !(CHINH_QUYEN.dacKhuItDan > 0), CO_QUAN["Uỷ ban nhân dân"].bau === "người dân", CHINH_QUYEN.capXa["phường"] === "đô thị"]; } },
+    return [["phường", "xã", "đặc khu"].every((t) => t in CHINH_QUYEN.capXa), dan >= CHINH_QUYEN.dacKhuItDan, CO_QUAN["Uỷ ban nhân dân"].bau === "người dân",
+      CHINH_QUYEN.capTinh.includes("tỉnh") && CHINH_QUYEN.capTinh.includes("thành phố trực thuộc Trung ương")]; } },
   // ---- GDKT&PL, Đề 2 ----
   { id: "kt2", has: "bạn Linh tìm được bốn văn bản", right: (q) => {
     const vb = [...q.q.matchAll(/\((\d)\) (Hội đồng nhân dân|Uỷ ban nhân dân) (tỉnh|xã) [A-Z] ra một (nghị quyết|quyết định)/g)].map((m) => ({ so: m[1], k: bac(hoa(m[4]) + " của " + m[2] + " cấp " + m[3]) }));
