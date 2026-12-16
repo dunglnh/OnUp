@@ -1013,7 +1013,7 @@ MON.forEach((S) => {
   const cua = new Set([S.de1, S.de2, S.pool]);
   const file = BANKS.filter((b) => b.file === S.file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
   S.kho.forEach((q) => assert.equal(file.filter((k) => k === goc(q.q)).length, 1, "đề bài trùng câu khác trong file: " + q.q.slice(0, 50)));
-  const cu = BANKS.filter((b) => !cua.has(b.id) && (b.subject === S.ten || /^tincn/.test(b.id)))
+  const cu = BANKS.filter((b) => !cua.has(b.id) && b.subject === S.ten)
     .flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), c: capAm(q) })));
   assert.ok(cu.length > 0, S.m + ": có kho cũ cùng môn để so");
   S.kho.forEach((q) => { const c = capAm(q); cu.forEach((e) => {

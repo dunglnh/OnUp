@@ -1,6 +1,9 @@
-// Kiểm tra ngân hàng Tin học và Công nghệ 5 cuối năm của Phiên N5-ck2-tincn (data/banks/5-tincn.js, tincn5-ck2-*), theo mẫu
-// tests/tincn5-ck1.js, tests/tincn4-ck2.js và các ý chung của các phiên lớp 5 (đoạn “Chung của các phiên lớp 5” ở mục 7 của
-// docs/KE-HOACH-NOI-DUNG.md). Kho = Đề 1 + Đề 2 (không có câu riêng); số câu, số đề lấy từ danh mục (không ghi cứng).
+// Kiểm tra hai ngân hàng lớp 5 cuối năm: Tin học (data/banks/5-tin.js, tin5-ck2-*) và Công nghệ (data/banks/5-congnghe.js, congnghe5-ck2-*).
+// Hai kho làm ở Phiên N5-ck2-tincn (Phiên BS5-tincn thêm câu riêng) thành một kho Tin học và Công nghệ 5 (tincn5-ck2-*); Phiên 9ad (L58)
+// tách thành hai môn: Đề 1, Đề 2 của mỗi môn là câu 1–13 (Tin học), 14–25 (Công nghệ) của đề cũ, câu riêng chia theo môn (44 câu Tin học,
+// 6 câu Công nghệ). Script này là tests/tincn5-ck2.js cũ (theo mẫu tests/tincn5-ck1.js, tests/tincn4-ck2.js và các ý chung của các phiên lớp
+// 5, đoạn “Chung của các phiên lớp 5” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md) đổi sang hai kho, như tests/tin-congnghe9-ck1.js; 13 câu Tin
+// học, 12 câu Công nghệ mỗi đề, 20 phút. Tên câu: <mã môn>:<đề>#<số câu trong đề>, ví dụ tin:ngau-nhien#7.
 // Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho, đúng đề ghi ở id):
 // - Tin học 5 Bài 10–16: đọc lại khối lệnh Scratch trong hình (docScratch: mỗi lệnh một hình chữ nhật bo góc tô theo màu nhóm lệnh, lệnh
 //   “Khi bấm vào” có lá cờ xanh, lệnh nằm trong lệnh lặp, lệnh nếu lùi vào 18, lệnh lặp và lệnh nếu có thân chữ C và thanh đóng) rồi chạy thử
@@ -11,28 +14,29 @@
 // - Công nghệ 5 Bài 7–9: bảng ghi trong script theo sách in năm 2026 (bộ phận chính của mô hình xe điện, chi tiết và số lượng trong ba bảng
 //   chi tiết, chi tiết dùng để cố định động cơ, giá pin, đèn LED, dây đỏ nối với cực dương của động cơ và chân dài của đèn LED, lắp pin khi
 //   công tắc mở, bốn bước lắp xe điện, tiêu chí đánh giá mô hình máy phát điện gió); đọc lại sơ đồ các bước lắp ráp (docBuoc, như
-//   tests/tincn5-ck1.js); câu sắp xếp: thử mọi thứ tự, chỉ thứ tự của đáp án thoả bảng “việc nào phải làm trước” ghi trong script.
+//   tests/tin-congnghe5-ck1.js); câu sắp xếp: thử mọi thứ tự, chỉ thứ tự của đáp án thoả bảng “việc nào phải làm trước” ghi trong script.
 // Chữ trong hình từ cỡ 13 và nằm trọn trong khung hình.
-// Rồi kiểm tra mức độ, ma trận (10 Biết, 8 Hiểu, 7 Vận dụng; mỗi đề 13 câu Tin học, 12 câu Công nghệ; hai đề cố định chia đúng ma trận; ô
-// rút k câu có đúng 2k câu, k câu ở mỗi đề: Công nghệ chỉ có ba bài nên có ô rút 2 câu), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S
+// Rồi kiểm tra mức độ, ma trận của từng kho (Tin học 5 Biết, 4 Hiểu, 4 Vận dụng; Công nghệ 5 – 4 – 3; chủ đề không còn tiền tố; hai đề cố
+// định chia đúng ma trận; ô rút k câu có k câu ở mỗi đề: Công nghệ chỉ có ba bài nên có ô rút 2 câu), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S
 // không lặp), nối cột có một ô thừa và không nối được nhờ chữ trùng, đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay
 // ngắn nhất ở không quá một phần ba và không dưới một phần sáu số câu nhiều lựa chọn, ba lựa chọn sai không cùng mở đầu bằng một chữ mà
 // đáp án đúng không có, đáp án không lặp chữ của nhãn chủ đề, lời giải không nhắc vị trí phương án, gọi người làm bài là “bạn”, chữ như sách
-// (“hoá”, “hoạ”…), không tên hãng, note (phạm vi, phần B của Chủ đề 5, đề cương của trường, đề chung của Sở), đề bài không trùng câu khác
-// trong file, rút thử (đúng ma trận, gặp đủ kho; đã làm hết một đề cố định thì chỉ rút câu của đề kia), dò lộ đáp án giữa mọi cặp câu của
-// kho và lời dặn (đề “Ôn chủ đề” rút chung mọi câu của một chủ đề; đã xem ghi ở DA_XEM), đề bài không gần trùng câu của data/banks/4-tincn.js
-// và của kho cuối kì I lớp 5 (cặp hai âm tiết chung). Có ../OnUp-Book (repo riêng tư): mọi trường chữ, cả chữ trong hình và note, không có
+// (“hoá”, “hoạ”…), không tên hãng, note (phạm vi, phần B của Chủ đề 5, đề cương của trường; theo ý “Lời dặn” của Quy định
+// chung: không ghi số câu từng mức, “ma trận”, “cấu trúc đề”), đề bài không trùng câu khác trong hai file, rút thử mỗi kho (đúng ma trận,
+// gặp đủ kho; đã làm hết một đề cố định thì chỉ rút câu của đề kia), dò lộ đáp án giữa mọi cặp câu của cùng một kho và lời dặn (đề “Ôn chủ
+// đề” rút chung mọi câu của một chủ đề; đã xem ghi ở DA_XEM), đề bài không gần trùng câu của data/banks/4-tin.js, 4-congnghe.js và của
+// kho cuối kì I lớp 5 (cặp hai âm tiết chung). Có ../OnUp-Book (repo riêng tư): mọi trường chữ, cả chữ trong hình và note, không có
 // chuỗi 8 từ liền nhau trùng chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm; DO_SACH=1 in chuỗi 6 từ). So thêm với mọi câu của các kho khác,
 // cả câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng; DO_KHO=1 in chuỗi 6 từ và câu gần trùng.
 // Phiên BS5-tincn thêm 50 câu riêng (trước đó đề ngẫu nhiên không có câu riêng) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn
-// chủ đề”: câu riêng đúng ô ở THEM (chỉ ô có rút), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Tin học và Công nghệ 5);
+// chủ đề”: câu riêng đúng ô ở THEM (chỉ ô có rút), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn cùng file);
 // hai đề cố định vẫn chia đúng ma trận. Câu riêng có hình đọc lại bằng docScratch rồi chạy thử (bộ chạy nhận thêm giá trị ban đầu của biến
 // và điều kiện là biểu thức so sánh như trả lời = “có”, Điểm = 10); câu sửa, chọn chương trình thử từng lựa chọn bằng code (lệnh lặp cho ong
 // dừng khi chạm hoa, sửa số giây đợi, số bước, đặt lại biến khi chơi lại, điều kiện thắng); câu đời thường, câu Công nghệ đọc lại bằng bảng
 // theo sách (LOAI_LAP, DIEU_KIEN_CHAM, BIEN_SAN, PHAM_VI_BIEN, KHUNG_XE, DUNG_CU_GIO, BO_PHAN_GIO, BO_PHAN_MT…). Rút thử: đã làm hết một đề cố
 // định thì không rút lại câu của đề đó; làm hết cả hai đề thì ô nào cũng rút câu riêng trước. Lời dặn của đề ngẫu nhiên cũng là “câu kia”
 // khi dò lộ, cũng được so với sách.
-// Chạy: node tests/tincn5-ck2.js → in TINCN5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
+// Chạy: node tests/tin-congnghe5-ck2.js → in TIN-CONGNGHE5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");
 const fs = require("fs");
@@ -43,37 +47,39 @@ const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz;
-const S = { de1: "tincn5-ck2-de1", de2: "tincn5-ck2-de2", pool: "tincn5-ck2-ngau-nhien" };
-const FILE = "5-tincn.js";
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 const close = (x, y) => Math.abs(x - y) < 1e-9;
 const low = (s) => String(s).normalize("NFC").toLowerCase();
 const val = (s) => +String(s).replace(/\s/g, "").replace(",", ".");
 
-/* ---------- danh mục ---------- */
-const pool = bank(S.pool);
-assert.ok(pool && pool.pool, "thiếu đề ngẫu nhiên " + S.pool);
-const DE = pool.pool.from;
-assert.deepEqual(DE, [S.de1, S.de2], "from là Đề 1 và Đề 2");
-DE.concat(S.pool).forEach((id) => {
-  const b = bank(id);
-  assert.ok(b.grade === 5 && b.subject === "Tin học và Công nghệ" && b.minutes === 35 && b.file === FILE, id + ": lớp 5, Tin học và Công nghệ, 35 phút, file " + FILE);
-  if (id !== S.pool) assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
+/* ---------- danh mục: hai kho [mã môn, môn, file, số câu mỗi đề, số câu từng mức (Biết, Hiểu, Vận dụng), số câu riêng] ---------- */
+const MON = [["tin", "Tin học", "5-tin.js", 13, [5, 4, 4], 44], ["congnghe", "Công nghệ", "5-congnghe.js", 12, [5, 4, 3], 6]].map(([m, mon, file, n, muc, rieng]) => {
+  const S = { m, mon, file, n, muc, rieng, de1: m + "5-ck2-de1", de2: m + "5-ck2-de2", pool: m + "5-ck2-ngau-nhien" };
+  S.p = bank(S.pool);
+  assert.ok(S.p && S.p.pool, "thiếu đề ngẫu nhiên " + S.pool);
+  assert.deepEqual(S.p.pool.from, [S.de1, S.de2], S.pool + ": from là Đề 1 và Đề 2");
+  [S.de1, S.de2, S.pool].forEach((id) => {
+    const b = bank(id);
+    assert.ok(b.grade === 5 && b.subject === mon && b.minutes === 20 && b.n === n && b.file === file, `${id}: lớp 5, ${mon}, 20 phút, ${n} câu, file ${file}`);
+    if (id !== S.pool) assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
+  });
+  S.kho = S.p.questions; S.mine = S.kho.filter((q) => q.src === S.pool); // câu riêng Phiên BS5-tincn thêm
+  assert.equal(S.mine.length, rieng, `${S.pool}: ${rieng} câu riêng (Phiên BS5-tincn)`);
+  assert.equal(S.kho.length, 2 * n + rieng, S.pool + ": kho = câu của hai đề cố định + câu riêng");
+  return S;
 });
-const kho = pool.questions;
-const mine = kho.filter((q) => q.src === S.pool); // câu riêng Phiên BS5-tincn thêm
-assert.equal(mine.length, 50, "50 câu riêng (Phiên BS5-tincn)");
-assert.equal(kho.length, sum(DE.map((id) => bank(id).n)) + mine.length, "kho = câu của hai đề cố định + câu riêng");
-assert.ok(/Tin học 5 Bài 10–16, Công nghệ 5 Bài 7–9/.test(pool.note) && pool.note.includes("13 câu Tin học, 12 câu Công nghệ") &&
-  pool.note.includes("10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng"), "note của đề ngẫu nhiên ghi phạm vi, số câu từng môn, từng mức");
+const [T, C] = MON;
+const kho = MON.flatMap((S) => S.kho), mine = MON.flatMap((S) => S.mine), DE = MON.flatMap((S) => [S.de1, S.de2]);
+assert.equal(mine.length, 50, "50 câu riêng (Phiên BS5-tincn) như kho Tin học và Công nghệ 5 cũ");
 {
   const cal = fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ck2 = /id: "ck2-l5"[\s\S]*?scope: "([^"]*)"[\s\S]*?banks: \[([^\]]*)\]/.exec(cal);
   assert.ok(ck2, "lịch có kì ck2-l5");
-  DE.concat(S.pool).forEach((id) => assert.ok(ck2[2].includes(`"${id}"`), id + " gắn vào ck2-l5"));
-  assert.ok(ck2[1].includes("Tin học và Công nghệ: Tin học Bài 10–16, Công nghệ Bài 7–9"), "phạm vi của ck2-l5 ghi Tin học Bài 10–16, Công nghệ Bài 7–9");
+  MON.forEach((S) => [S.de1, S.de2, S.pool].forEach((id) => assert.ok(ck2[2].includes(`"${id}"`), id + " gắn vào ck2-l5")));
+  assert.ok(!/tincn/.test(ck2[2]), "ck2-l5 không còn mã tincn");
+  assert.ok(ck2[1].includes("Tin học: Bài 10–16. Công nghệ: Bài 7–9"), "phạm vi của ck2-l5 ghi Tin học Bài 10–16, Công nghệ Bài 7–9 (Phiên 9ad)");
 }
 const ten = new Map();
-DE.concat(S.pool).forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("tincn5-ck2-", "") + "#" + (i + 1))));
+MON.forEach((S) => [S.de1, S.de2, S.pool].forEach((id) => S.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("5-ck2-", ":") + "#" + (i + 1)))));
 
 /* ---------- hình SVG ---------- */
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -249,7 +255,7 @@ const docBieuThuc = (svg) => {
   };
   return gt(ngoai[0]);
 };
-/* Sơ đồ các bước (như tests/tincn5-ck1.js): các ô chữ nhật từ trên xuống, chữ của mỗi ô (một hay hai dòng, căn giữa) nằm trong ô; giữa hai ô
+/* Sơ đồ các bước (như tests/tin-congnghe5-ck1.js): các ô chữ nhật từ trên xuống, chữ của mỗi ô (một hay hai dòng, căn giữa) nằm trong ô; giữa hai ô
    liền nhau một đoạn dọc từ đáy ô trên và một đầu tam giác chạm đỉnh ô dưới; ô “?” tô màu sun-soft. Trả về chữ các ô theo thứ tự. */
 const docBuoc = (svg) => {
   daDoc.add(svg);
@@ -363,8 +369,8 @@ const cauTruc = (o) => (/^Nếu .+ thì .+, nếu không thì .+/.test(o) ? "r�
 /* ---------- kiểm tra từng câu: id (đề), has (chữ có trong đề bài), right(q) (đáp án tính bằng code) ---------- */
 const CHECKS = [
   // ----- Đề 1, Tin học -----
-  { id: S.de1, has: "được làm theo cấu trúc tuần tự", right: (q) => motDung(q, (o) => cauTruc(o) === "tuần tự") },
-  { id: S.de1, has: "Khối lệnh của Bình có đúng hai lệnh đó", right: (q) => {
+  { id: T.de1, has: "được làm theo cấu trúc tuần tự", right: (q) => motDung(q, (o) => cauTruc(o) === "tuần tự") },
+  { id: T.de1, has: "Khối lệnh của Bình có đúng hai lệnh đó", right: (q) => {
     const m = /Khối lệnh của Phong: (nói “.+” trong \d+ giây), rồi (di chuyển \d+ bước)\./.exec(q.q); assert.ok(m, "đọc được khối lệnh của Phong");
     const phong = chay([{ t: "Khi bấm vào" }, { t: m[1] }, { t: m[2] }]), binh = chay([{ t: "Khi bấm vào" }, { t: m[2] }, { t: m[1] }]);
     const truoc = (r) => (r.viec[0].startsWith("nói") ? "chào" : "đi");
@@ -375,11 +381,11 @@ const CHECKS = [
       if (/giống hệt nhau/.test(o)) return JSON.stringify(phong.viec) === JSON.stringify(binh.viec);
       return assert.fail("không đọc được lựa chọn: " + o); };
     return motDung(q, dung); } },
-  { id: S.de1, has: "Ba lệnh lặp của Scratch", right: (q) => {
+  { id: T.de1, has: "Ba lệnh lặp của Scratch", right: (q) => {
     const lenh = ["lặp lại", "liên tục", "lặp lại cho đến khi"]; assert.ok(lenh.every((l) => q.q.includes(l)), "đề bài kể đủ ba lệnh lặp");
     const nhom = [...new Set(lenh.map((l) => NHOM_TEN[l]))]; assert.equal(nhom.length, 1);
     assert.ok(q.o.every((o) => Object.values(NHOM_TEN).includes(o)), "lựa chọn là tên nhóm lệnh"); return nhom[0]; } },
-  { id: S.de1, has: "Chạy khối lệnh ở hình. Mỗi ý sau đúng hay sai?", right: (q) => {
+  { id: T.de1, has: "Chạy khối lệnh ở hình. Mỗi ý sau đúng hay sai?", right: (q) => {
     const P = docScratch(q.svg), r = chay(P), lap = P.find((b) => /^lặp lại \d+$/.test(b.t));
     return q.o.map((o) => { let m;
       if ((m = /^Lệnh (.+) được thực hiện (\d+) lần\.$/.exec(o))) return r.dem.get(khoi(P, m[1])) === +m[2];
@@ -387,72 +393,72 @@ const CHECKS = [
       if ((m = /^Nếu không dùng lệnh lặp, phải ghép (\d+) lệnh nối tiếp nhau thay cho lệnh lặp này\.$/.exec(o))) return lap.body.length * +/\d+/.exec(lap.t)[0] === +m[1];
       if ((m = /^Lệnh (.+) chỉ chạy một lần vì nằm ngoài lệnh lặp\.$/.exec(o))) return !lap.body.includes(khoi(P, m[1])) && r.dem.get(khoi(P, m[1])) === 1;
       return assert.fail("không đọc được ý: " + o); }); } },
-  { id: S.de1, has: "Chó đi tất cả bao nhiêu bước?", right: (q) => { const r = chay(docScratch(q.svg)); assert.equal(q.unit, "bước"); return r.di; } },
-  { id: S.de1, has: "Câu nói nào có cấu trúc rẽ nhánh dạng đủ?", right: (q) => motDung(q, (o) => cauTruc(o) === "rẽ nhánh dạng đủ") },
-  { id: S.de1, has: "rồi không bấm phím nào. Mèo làm gì?", right: (q) => {
+  { id: T.de1, has: "Chó đi tất cả bao nhiêu bước?", right: (q) => { const r = chay(docScratch(q.svg)); assert.equal(q.unit, "bước"); return r.di; } },
+  { id: T.de1, has: "Câu nói nào có cấu trúc rẽ nhánh dạng đủ?", right: (q) => motDung(q, (o) => cauTruc(o) === "rẽ nhánh dạng đủ") },
+  { id: T.de1, has: "rồi không bấm phím nào. Mèo làm gì?", right: (q) => {
     const P = docScratch(q.svg), khong = chay(P, { phim: () => false, luot: 30 }), co = chay(P, { phim: () => true, luot: 30 });
     assert.ok(co.di > 0, "bấm phím thì mèo đi"); assert.equal(khong.di, 0);
     return motDung(q, (o) => o === "Đứng yên tại chỗ" && khong.di === 0); } },
-  { id: S.de1, has: "Trong nhóm lệnh Các biến số, bạn nháy vào nút nào?", right: () => NUT_TAO_BIEN },
-  { id: S.de1, has: "(Sao là một biến). Mèo nói số nào?", right: (q) => { const r = chay(docScratch(q.svg)); assert.equal(r.viec.filter((v) => v.startsWith("nói")).length, 1); return r.viec.find((v) => v.startsWith("nói")).slice(4); } },
-  { id: S.de1, has: "hai khối phép toán lồng nhau", right: (q) => {
+  { id: T.de1, has: "Trong nhóm lệnh Các biến số, bạn nháy vào nút nào?", right: () => NUT_TAO_BIEN },
+  { id: T.de1, has: "(Sao là một biến). Mèo nói số nào?", right: (q) => { const r = chay(docScratch(q.svg)); assert.equal(r.viec.filter((v) => v.startsWith("nói")).length, 1); return r.viec.find((v) => v.startsWith("nói")).slice(4); } },
+  { id: T.de1, has: "hai khối phép toán lồng nhau", right: (q) => {
     const b = docBieuThuc(q.svg); assert.ok(q.x.includes(b.chu.replace(/^\((.+)\) /, "$1 = ").split(" = ")[0]), "lời giải tính khối bên trong trước");
     const [, a, d, c, , e] = /^\((\d+) ([+−*/]) (\d+)\) ([+−*/]) (\d+)$/.exec(b.chu) || []; assert.ok(a, "biểu thức hai khối lồng nhau: " + b.chu);
     assert.ok(q.o.includes(String(+a - +c * +e)) || q.o.includes(String(+a * +e)), "có lựa chọn sai của cách tính không theo khối"); // 12 − 4 * 3, 12 * 3
     return String(b.gt); } },
-  { id: S.de1, has: "(Xe, Bánh là hai biến), bạn gõ 7", right: (q) => { const r = chay(docScratch(q.svg), { nhap: ["7"] }); return +r.viec.find((v) => v.startsWith("nói")).slice(4); } },
-  { id: S.de1, has: "Phần (3) của kịch bản cho biết điều gì?", right: (q) => {
+  { id: T.de1, has: "(Xe, Bánh là hai biến), bạn gõ 7", right: (q) => { const r = chay(docScratch(q.svg), { nhap: ["7"] }); return +r.viec.find((v) => v.startsWith("nói")).slice(4); } },
+  { id: T.de1, has: "Phần (3) của kịch bản cho biết điều gì?", right: (q) => {
     const phan = /\(3\) ([^;.]+)/.exec(q.q)[1], k = KICH_BAN.findIndex(([re]) => re.test(phan)); assert.equal(k, 2, "phần (3) là hành động của nhân vật");
     return motDung(q, (o) => KICH_BAN[k][1].test(o)); } },
-  { id: S.de1, has: "mỗi lần thỏ chạy ngang qua củ cà rốt", right: (q) => {
+  { id: T.de1, has: "mỗi lần thỏ chạy ngang qua củ cà rốt", right: (q) => {
     const P = docScratch(q.svg), luon = chay(P, { cham: () => true, luot: 30 }), mot = chay(P, { cham: (l) => l === 5, luot: 30 }), qua = chay(P, { cham: (l) => l >= 5 && l < 15, luot: 30 });
     assert.equal(luon.bien["Điểm"], 30, "thỏ còn chạm cà rốt thì lượt lặp nào cũng cộng 1"); assert.equal(mot.bien["Điểm"], 1, "chạm một lượt thì cộng 1");
     assert.equal(qua.bien["Điểm"], 10, "chạy ngang qua cà rốt trong 10 lượt lặp thì cộng 10"); assert.equal(luon.di, 30 * 5, "mỗi lượt thỏ đi 5 bước");
     assert.ok(["đặt Điểm thành 0", "bật lại nếu chạm cạnh"].every((t) => khoi(P, t)), "lựa chọn sai nhắc lệnh có trong chương trình");
     return motDung(q, (o) => /lượt lặp nào cũng cộng thêm 1/.test(o)); } },
   // ----- Đề 1, Công nghệ -----
-  { id: S.de1, has: "nguồn điện và bộ phận nào nữa?", right: (q) => {
+  { id: C.de1, has: "nguồn điện và bộ phận nào nữa?", right: (q) => {
     const con = BO_PHAN_XE.filter((b) => !low(q.q).includes(b)); assert.equal(con.length, 1, "đề bài kể ba bộ phận chính"); return motDung(q, (o) => low(o) === con[0]); } },
-  { id: S.de1, has: "tấm 2 lỗ được dùng để làm gì?", right: (q) => motDung(q, (o) => o.includes(CO_DINH["Tấm 2 lỗ"]) && /khung xe/.test(o)) },
-  { id: S.de1, has: "các bước lắp mô hình xe điện trong bài", right: (q) => {
+  { id: C.de1, has: "tấm 2 lỗ được dùng để làm gì?", right: (q) => motDung(q, (o) => o.includes(CO_DINH["Tấm 2 lỗ"]) && /khung xe/.test(o)) },
+  { id: C.de1, has: "các bước lắp mô hình xe điện trong bài", right: (q) => {
     const b = docBuoc(q.svg), k = b.indexOf("?"); assert.equal(b.length, BUOC_XE.length, "sơ đồ có đủ bốn bước");
     b.forEach((s, i) => assert.ok(i === k || BUOC_XE[i].test(s), `ô thứ ${i + 1} đúng bước của sách: ${s}`));
     assert.ok(q.o.slice(1).every((o) => !BUOC_XE.some((re) => re.test(o))), "lựa chọn sai không là bước nào của bài");
     return motDung(q, (o) => BUOC_XE[k].test(o)); } },
-  { id: S.de1, has: "Lớp còn thiếu bao nhiêu con vít?", right: (q) => {
+  { id: C.de1, has: "Lớp còn thiếu bao nhiêu con vít?", right: (q) => {
     const m = /có (\d+) nhóm[\s\S]*cần (\d+) vít ngắn và (\d+) vít dài[\s\S]*có (\d+) con vít/.exec(q.q); assert.ok(m, "đọc được số liệu");
     assert.ok(+m[2] === CHI_TIET_XE["Vít ngắn"] && +m[3] === CHI_TIET_XE["Vít dài"], "số vít đúng bảng chi tiết"); return +m[1] * (+m[2] + +m[3]) - +m[4]; } },
-  { id: S.de1, has: "chỗ nối giữa chân đèn LED và đầu dây dẫn điện được cố định bằng gì?", right: (q) => {
+  { id: C.de1, has: "chỗ nối giữa chân đèn LED và đầu dây dẫn điện được cố định bằng gì?", right: (q) => {
     assert.ok(q.o.every((o) => CO_DINH[o] || !/^Băng dính/.test(o)), "lựa chọn băng dính có trong bảng"); return motDung(q, (o) => (CO_DINH[o] || "").startsWith("đèn LED với đầu dây")); } },
-  { id: S.de1, has: "không thải ra khí thải", right: () => GIO.khiThai === false },
-  { id: S.de1, has: "Nối mỗi lần thử với trạng thái của đèn LED", right: (q) => {
+  { id: C.de1, has: "không thải ra khí thải", right: () => GIO.khiThai === false },
+  { id: C.de1, has: "Nối mỗi lần thử với trạng thái của đèn LED", right: (q) => {
     const gio = (l) => (/^Tắt quạt$/.test(l) ? 0 : /số nhỏ/.test(l) ? 1 : /số lớn/.test(l) ? 2 : assert.fail(l)), sang = (r) => (/không sáng/.test(r) ? 0 : /sáng yếu/.test(r) ? 1 : /sáng rõ/.test(r) ? 2 : null);
     assert.ok(q.r.slice(q.l.length).every((r) => sang(r) === null), "ô thừa không là độ sáng"); // gió càng mạnh đèn càng sáng
     return q.l.map((l) => q.r.find((r) => sang(r) === gio(l))); } },
-  { id: S.de1, has: "cánh quạt quay nhanh nhưng đèn LED vẫn không sáng", right: (q) => motDung(q, (o) => /dây/.test(o) && /đèn LED/.test(o)) },
-  { id: S.de1, has: "tấm pin mặt trời đã hỏng cần được thu gom", right: (q) => motDung(q, (o) => HAN_CHE_MT.docHai && /chất độc hại/.test(o)) },
-  { id: S.de1, has: "bốn thanh chữ U dài dựng ở bốn góc", right: (q) => {
+  { id: C.de1, has: "cánh quạt quay nhanh nhưng đèn LED vẫn không sáng", right: (q) => motDung(q, (o) => /dây/.test(o) && /đèn LED/.test(o)) },
+  { id: C.de1, has: "tấm pin mặt trời đã hỏng cần được thu gom", right: (q) => motDung(q, (o) => HAN_CHE_MT.docHai && /chất độc hại/.test(o)) },
+  { id: C.de1, has: "bốn thanh chữ U dài dựng ở bốn góc", right: (q) => {
     assert.equal(SO[/có (\S+) thanh chữ U dài/.exec(q.q)[1]], CHI_TIET_MT["Thanh chữ U dài"], "số thanh chữ U dài đúng bảng chi tiết"); return motDung(q, (o) => /vững/.test(o)); } },
-  { id: S.de1, has: "Đoạn đường ven sông ở xa khu dân cư", right: (q) => motDung(q, (o) => /dây điện/.test(o)) },
-  { id: S.de1, has: "lắp và thử mô hình điện mặt trời", right: (q) => motThuTu(q,
+  { id: C.de1, has: "Đoạn đường ven sông ở xa khu dân cư", right: (q) => motDung(q, (o) => /dây điện/.test(o)) },
+  { id: C.de1, has: "lắp và thử mô hình điện mặt trời", right: (q) => motThuTu(q,
     [["khung", /làm khung/], ["gắn", /^Gắn tấm pin/], ["thử", /quan sát đèn LED/], ["ghi", /^Ghi /]],
     [["gắn", "khung"], ["thử", "gắn"], ["ghi", "thử"]]) },
   // ----- Đề 2, Tin học -----
-  { id: S.de2, has: "Nhờ đổi trang phục liên tiếp như vậy", right: (q) => motDung(q, (o) => /cử động|bước đi/.test(o)) },
-  { id: S.de2, has: "Lan cần ghép thêm lệnh đợi 1 giây vào đâu", right: (q) => {
+  { id: T.de2, has: "Nhờ đổi trang phục liên tiếp như vậy", right: (q) => motDung(q, (o) => /cử động|bước đi/.test(o)) },
+  { id: T.de2, has: "Lan cần ghép thêm lệnh đợi 1 giây vào đâu", right: (q) => {
     const P = docScratch(q.svg);
     const dung = (o) => { const m = /^Ngay dưới lệnh (.+)$/.exec(o); assert.ok(m, "lựa chọn lạ: " + o);
       const Q = chep(P), k = Q.findIndex((b) => b.t === m[1] || b.t.startsWith(m[1] + " trong ")); assert.ok(k >= 0, "lựa chọn nhắc lệnh có trong khối: " + m[1]);
       Q.splice(k + 1, 0, { t: "đợi 1 giây" }); const v = chay(Q).viec, i = v.indexOf("di 40");
       return v[i + 1] === "đợi 1" && v[i + 2] === "nói Tới nơi rồi!"; };
     return motDung(q, dung); } },
-  { id: S.de2, has: "Trong các việc sau, việc nào có cấu trúc lặp?", right: (q) => motDung(q, (o) => cauTruc(o) === "lặp") },
-  { id: S.de2, has: "mèo nói “Mình dừng rồi!” vào lúc nào?", right: (q) => {
+  { id: T.de2, has: "Trong các việc sau, việc nào có cấu trúc lặp?", right: (q) => motDung(q, (o) => cauTruc(o) === "lặp") },
+  { id: T.de2, has: "mèo nói “Mình dừng rồi!” vào lúc nào?", right: (q) => {
     const P = docScratch(q.svg);
     [1, 4, 9].forEach((p) => { const v = chay(P, { chuot: (l) => l >= p }).viec; assert.equal(v.filter((x) => x === "di 10").length, p, "mèo đi đến lượt lặp có nhấn chuột"); assert.equal(v[v.length - 1], "nói Mình dừng rồi!", "nhấn chuột thì mèo nói"); });
     assert.throws(() => chay(P, { chuot: () => false }), /lặp mãi/, "không nhấn chuột thì mèo đi mãi, không nói");
     return motDung(q, (o) => /nhấn chuột/.test(o)); } },
-  { id: S.de2, has: "vịt chỉ đi 25 bước một lần", right: (q) => {
+  { id: T.de2, has: "vịt chỉ đi 25 bước một lần", right: (q) => {
     const P = docScratch(q.svg), muon = [].concat(...Array(4).fill(["di 25", "đổi trang phục", "đợi 1"]));
     const sua = (o) => { const Q = chep(P), lap = Q.find((b) => /^lặp lại \d+$/.test(b.t)); let m;
       if (/^Kéo lệnh di chuyển (\d+) bước vào đầu bên trong lệnh lặp$/.test(o)) { const k = Q.findIndex((b) => /^di chuyển/.test(b.t)); lap.body.unshift(Q.splice(k, 1)[0]); }
@@ -463,8 +469,8 @@ const CHECKS = [
       return JSON.stringify(chay(Q).viec) === JSON.stringify(muon); };
     assert.notDeepEqual(chay(P).viec, muon, "khối lệnh chưa sửa chưa đúng ý Mai");
     return motDung(q, sua); } },
-  { id: S.de2, has: "Lệnh nào đưa mèo trở về màu ban đầu?", right: () => VE_MAU_CU },
-  { id: S.de2, has: "Khối lệnh ở hình đang chạy. Mỗi ý sau đúng hay sai?", right: (q) => {
+  { id: T.de2, has: "Lệnh nào đưa mèo trở về màu ban đầu?", right: () => VE_MAU_CU },
+  { id: T.de2, has: "Khối lệnh ở hình đang chạy. Mỗi ý sau đúng hay sai?", right: (q) => {
     const P = docScratch(q.svg), nhan = chay(P, { chuot: () => true, luot: 5 }), khong = chay(P, { chuot: () => false, luot: 5 }), xen = chay(P, { chuot: (l) => l % 2 === 0, luot: 6 });
     const motViec = xen.viec.length === 6 && xen.viec.every((v, i) => v === (i % 2 ? "đổi trang phục" : "nói Nhấn chuột!"));
     const boLap = chay(P.filter((b) => b.t !== "liên tục").concat(khoi(P, "liên tục").body), { chuot: () => false });
@@ -474,53 +480,53 @@ const CHECKS = [
       if (/^Trong một lượt lặp, mèo vừa đổi trang phục vừa nói/.test(o)) return !motViec;
       if (/^Nếu bỏ lệnh liên tục, điều kiện chỉ được kiểm tra một lần\.$/.test(o)) return boLap.kiemTra === 1;
       return assert.fail("không đọc được ý: " + o); }); } },
-  { id: S.de2, has: "Muốn giá trị của biến Điểm hiện trên sân khấu", right: (q) => motDung(q, (o) => /hộp kiểm/.test(o)) },
-  { id: S.de2, has: "(Truyện là một biến), bạn gõ 5", right: (q) => { const r = chay(docScratch(q.svg), { nhap: ["5"] }); return r.viec.find((v) => v.startsWith("nói")).slice(4); } },
-  { id: S.de2, has: "Biến a đang có giá trị 12, biến b đang có giá trị 30", right: (q) => { const bien = { a: 12, b: 30 }; return q.o.map((o) => tinh(o, bien)); } },
-  { id: S.de2, has: "chưa đủ một nhóm?", right: (q) => {
+  { id: T.de2, has: "Muốn giá trị của biến Điểm hiện trên sân khấu", right: (q) => motDung(q, (o) => /hộp kiểm/.test(o)) },
+  { id: T.de2, has: "(Truyện là một biến), bạn gõ 5", right: (q) => { const r = chay(docScratch(q.svg), { nhap: ["5"] }); return r.viec.find((v) => v.startsWith("nói")).slice(4); } },
+  { id: T.de2, has: "Biến a đang có giá trị 12, biến b đang có giá trị 30", right: (q) => { const bien = { a: 12, b: 30 }; return q.o.map((o) => tinh(o, bien)); } },
+  { id: T.de2, has: "chưa đủ một nhóm?", right: (q) => {
     const k = +/từng nhóm (\d+) bạn/.exec(q.q)[1], sisi = Array.from({ length: 26 }, (_, i) => 20 + i);
     assert.ok(q.x.includes(": " + k + " = "), "lời giải có ví dụ chia cho " + k);
     return motDung(q, (o) => sisi.every((m) => tinh(o, { m }) === m % k)); } },
-  { id: S.de2, has: "Viết kịch bản trước khi tạo chương trình", right: (q) => motDung(q, (o) => /cần làm gì/.test(o)) },
-  { id: S.de2, has: "Sắp xếp các việc nhóm làm tiếp theo", right: (q) => motThuTu(q,
+  { id: T.de2, has: "Viết kịch bản trước khi tạo chương trình", right: (q) => motDung(q, (o) => /cần làm gì/.test(o)) },
+  { id: T.de2, has: "Sắp xếp các việc nhóm làm tiếp theo", right: (q) => motThuTu(q,
     [["chay", /^Bấm lá cờ xanh, chơi thử/], ["so", /^Đối chiếu/], ["sua", /^Sửa lệnh/], ["lai", /^Chơi lại/]],
     [["so", "chay"], ["sua", "so"], ["lai", "sua"]]) },
   // ----- Đề 2, Công nghệ -----
-  { id: S.de2, has: "dây màu đỏ nối vào cực ___ của động cơ", right: () => DAY_DONG_CO["đỏ"] },
-  { id: S.de2, has: "trong lúc công tắc đang đóng", right: () => LAP_PIN.congTac !== "mở" },
-  { id: S.de2, has: "Nếu đai truyền bị tuột ra", right: (q) => { const dongCo = true, banhXe = false; // động cơ vẫn có điện; chuyển động không tới trục bánh xe
+  { id: C.de2, has: "dây màu đỏ nối vào cực ___ của động cơ", right: () => DAY_DONG_CO["đỏ"] },
+  { id: C.de2, has: "trong lúc công tắc đang đóng", right: () => LAP_PIN.congTac !== "mở" },
+  { id: C.de2, has: "Nếu đai truyền bị tuột ra", right: (q) => { const dongCo = true, banhXe = false; // động cơ vẫn có điện; chuyển động không tới trục bánh xe
     return motDung(q, (o) => (/^Động cơ quay/.test(o) && dongCo) && (/bánh xe đứng yên/.test(o) && !banhXe)); } },
-  { id: S.de2, has: "nhưng động cơ không quay, xe không chạy", right: (q) => motDung(q, (o) => /^Pin lắp đúng chiều/.test(o) && LAP_PIN.cuc === "đúng") },
-  { id: S.de2, has: "gió là nguồn năng lượng như thế nào?", right: (q) => motDung(q, (o) => GIO.coSan && /có sẵn/i.test(o) && /không hết/.test(o)) },
-  { id: S.de2, has: "dây màu đỏ được nối với chân ___ của đèn LED", right: () => DAY_LED["đỏ"] },
-  { id: S.de2, has: "Vì sao không đặt máy phát nằm sát mặt bàn?", right: (q) => motDung(q, (o) => /cánh quạt không chạm mặt bàn/.test(o)) },
-  { id: S.de2, has: "Đánh giá theo phiếu đánh giá sản phẩm", right: (q) => {
+  { id: C.de2, has: "nhưng động cơ không quay, xe không chạy", right: (q) => motDung(q, (o) => /^Pin lắp đúng chiều/.test(o) && LAP_PIN.cuc === "đúng") },
+  { id: C.de2, has: "gió là nguồn năng lượng như thế nào?", right: (q) => motDung(q, (o) => GIO.coSan && /có sẵn/i.test(o) && /không hết/.test(o)) },
+  { id: C.de2, has: "dây màu đỏ được nối với chân ___ của đèn LED", right: () => DAY_LED["đỏ"] },
+  { id: C.de2, has: "Vì sao không đặt máy phát nằm sát mặt bàn?", right: (q) => motDung(q, (o) => /cánh quạt không chạm mặt bàn/.test(o)) },
+  { id: C.de2, has: "Đánh giá theo phiếu đánh giá sản phẩm", right: (q) => {
     const dat = { "đúng và đủ các bộ phận": /đủ các bộ phận/.test(q.q), "mối ghép chắc chắn": /mối ghép chắc chắn/.test(q.q), "dây dẫn điện gọn gàng": !/lòng thòng/.test(q.q) };
     return q.o.map((o) => { const m = /^Mô hình đạt tiêu chí (.+)\.$/.exec(o);
       if (m) { assert.ok(TIEU_CHI_GIO.includes(m[1]), "tiêu chí có trong phiếu đánh giá: " + m[1]); return dat[m[1]]; }
       if (/^Nhóm nên buộc gọn dây dẫn điện rồi thử lại\.$/.test(o)) return !dat["dây dẫn điện gọn gàng"];
       return assert.fail("không đọc được ý: " + o); }); } },
-  { id: S.de2, has: "điều nào là một hạn chế khi dùng điện từ năng lượng mặt trời?", right: (q) => motDung(q, (o) => HAN_CHE_MT.luuTruTon && /^Lưu trữ điện/.test(o)) },
-  { id: S.de2, has: "che mất một nửa tấm pin", right: (q) => motDung(q, (o) => o === "Sáng yếu hơn") }, // ít ánh sáng chiếu vào tấm pin thì đèn sáng yếu hơn
-  { id: S.de2, has: "Vì sao số vít ngắn bằng số đai ốc?", right: (q) => {
+  { id: C.de2, has: "điều nào là một hạn chế khi dùng điện từ năng lượng mặt trời?", right: (q) => motDung(q, (o) => HAN_CHE_MT.luuTruTon && /^Lưu trữ điện/.test(o)) },
+  { id: C.de2, has: "che mất một nửa tấm pin", right: (q) => motDung(q, (o) => o === "Sáng yếu hơn") }, // ít ánh sáng chiếu vào tấm pin thì đèn sáng yếu hơn
+  { id: C.de2, has: "Vì sao số vít ngắn bằng số đai ốc?", right: (q) => {
     const m = /có (\d+) vít ngắn và (\d+) đai ốc/.exec(q.q); assert.ok(+m[1] === CHI_TIET_MT["Vít ngắn"] && +m[2] === CHI_TIET_MT["Đai ốc"], "số vít, đai ốc đúng bảng chi tiết");
     return motDung(q, (o) => /^Mỗi mối ghép/.test(o)); } },
-  { id: S.de2, has: "Trời nhiều mây, không có nắng", right: (q) => motDung(q, (o) => /đèn bàn/.test(o)) }, // tấm pin tạo ra điện khi có ánh sáng chiếu vào
+  { id: C.de2, has: "Trời nhiều mây, không có nắng", right: (q) => motDung(q, (o) => /đèn bàn/.test(o)) }, // tấm pin tạo ra điện khi có ánh sáng chiếu vào
   // ----- Câu riêng Phiên BS5-tincn: Tin học · Cấu trúc tuần tự -----
-  { id: S.pool, has: "chỉ có cấu trúc tuần tự?", right: (q) => motDung(q, (o) => /^Khi bấm vào, /.test(o) && !/lặp lại|liên tục|nếu/.test(o)) },
-  { id: S.pool, has: "chuẩn bị một đĩa táo", right: (q) => motThuTu(q,
+  { id: T.pool, has: "chỉ có cấu trúc tuần tự?", right: (q) => motDung(q, (o) => /^Khi bấm vào, /.test(o) && !/lặp lại|liên tục|nếu/.test(o)) },
+  { id: T.pool, has: "chuẩn bị một đĩa táo", right: (q) => motThuTu(q,
     [["got", /^Gọt vỏ/], ["cat", /^Cắt quả táo đã gọt/], ["xep", /^Xếp các miếng táo/], ["moi", /^Mời cả nhà/]],
     [["cat", "got"], ["xep", "cat"], ["moi", "xep"]]) },
-  { id: S.pool, has: "giây sau lời đó tự tắt", right: (q) => { // lệnh nói có ghi số giây: lời nói hiện đúng số giây đó rồi tắt (Hình 73)
+  { id: T.pool, has: "giây sau lời đó tự tắt", right: (q) => { // lệnh nói có ghi số giây: lời nói hiện đúng số giây đó rồi tắt (Hình 73)
     const m = /hiện lời “(.+?)” trên sân khấu, (\d+) giây sau/.exec(q.q); return `nói “${m[1]}” trong ${m[2]} giây`; } },
-  { id: S.pool, has: "Lúc mèo bắt đầu nói “Đến nơi!”", right: (q) => {
+  { id: T.pool, has: "Lúc mèo bắt đầu nói “Đến nơi!”", right: (q) => {
     const r = chay(docScratch(q.svg)), k = r.viec.indexOf("nói Đến nơi!"); assert.ok(k > 0 && k < r.viec.length - 1, "còn lệnh di chuyển sau lệnh nói");
     assert.equal(q.unit, "bước"); return sum(r.viec.slice(0, k).filter((v) => /^di /.test(v)).map((v) => +v.slice(3))); } },
-  { id: S.pool, has: "Ý tưởng của Nga", right: (q) => { // thử mọi thứ tự: chỉ một thứ tự cho chim làm đúng ý tưởng
+  { id: T.pool, has: "Ý tưởng của Nga", right: (q) => { // thử mọi thứ tự: chỉ một thứ tự cho chim làm đúng ý tưởng
     const m = /bay tới (\d+) bước, dừng lại (\d+) giây, đổi sang động tác vỗ cánh rồi chào “(.+?)”/.exec(q.q), muon = JSON.stringify(["di " + m[1], "đợi " + m[2], "đổi trang phục", "nói " + m[3]]);
     const dung = hoanVi(q.o).filter((p) => JSON.stringify(chay([{ t: "Khi bấm vào" }].concat(p.map((t) => ({ t })))).viec) === muon);
     assert.equal(dung.length, 1, "chỉ một thứ tự đúng ý tưởng"); return dung[0]; } },
-  { id: S.pool, has: "Đọc khối lệnh trong hình rồi cho biết", right: (q) => {
+  { id: T.pool, has: "Đọc khối lệnh trong hình rồi cho biết", right: (q) => {
     const P = docScratch(q.svg), r = chay(P), v = r.viec, diTruoc = (k) => sum(v.slice(0, k).filter((x) => /^di /.test(x)).map((x) => +x.slice(3)));
     return q.o.map((o) => { let m;
       if (/^Mèo chào cả lớp trước khi bắt đầu đi\.$/.test(o)) return v.indexOf("nói Chào cả lớp!") < v.findIndex((x) => /^di /.test(x));
@@ -529,40 +535,40 @@ const CHECKS = [
       if (/^Bỏ lệnh đợi 1 giây thì mèo không đổi trang phục nữa\.$/.test(o)) return !chay(P.filter((b) => b.t !== "đợi 1 giây")).viec.includes("đổi trang phục");
       return assert.fail("không đọc được ý: " + o); }); } },
   // ----- Cấu trúc lặp -----
-  { id: S.pool, has: "lệnh lặp lại 10 thuộc loại lệnh lặp nào?", right: (q) => {
+  { id: T.pool, has: "lệnh lặp lại 10 thuộc loại lệnh lặp nào?", right: (q) => {
     assert.ok(Object.values(LOAI_LAP).filter((t) => t !== LOAI_LAP["lặp lại"]).every((t) => q.o.includes(t)), "lựa chọn sai có hai loại lệnh lặp còn lại");
     return LOAI_LAP["lặp lại"]; } },
-  { id: S.pool, has: "điều kiện chuột được nhấn? nằm ở nhóm lệnh nào?", right: (q) => {
+  { id: T.pool, has: "điều kiện chuột được nhấn? nằm ở nhóm lệnh nào?", right: (q) => {
     assert.ok(!q.o.includes(NHOM_TEN["lặp lại"]), "không lấy tên nhóm là đáp án câu nhóm lệnh của lệnh lặp làm lựa chọn sai"); return NHOM_TEN["chuột được nhấn?"]; } },
-  { id: S.pool, has: "chỉ dừng khi một điều kiện đã xảy ra?", right: (q) => {
+  { id: T.pool, has: "chỉ dừng khi một điều kiện đã xảy ra?", right: (q) => {
     const loai = (o) => (/^Nếu /.test(o) ? "rẽ nhánh" : / đến lúc .+ hết$/.test(o) ? "lặp có điều kiện" : / đủ \S+ lần$|^Rửa ba /.test(o) ? "lặp số lần biết trước" : assert.fail("không phân loại được: " + o));
     return motDung(q, (o) => loai(o) === "lặp có điều kiện"); } },
-  { id: S.pool, has: "ngôi sao trên thiệp nhấp nháy", right: (q) => { // phải nhấp nháy mãi (thử 300 lượt), không dừng khi nháy chuột
+  { id: T.pool, has: "ngôi sao trên thiệp nhấp nháy", right: (q) => { // phải nhấp nháy mãi (thử 300 lượt), không dừng khi nháy chuột
     const lan = (o) => { const P = [{ t: "Khi bấm vào" }, { t: o, body: [{ t: "trang phục kế tiếp" }, { t: "đợi 1 giây" }] }];
       return chay(P, { luot: 300, chuot: () => true }).viec.filter((v) => v === "đổi trang phục").length; };
     return motDung(q, (o) => lan(o) >= 300); } },
-  { id: S.pool, has: "Lan tưới 6 chậu cây", right: (q) => { // mọi việc làm với mỗi chậu đều nằm trong lệnh lặp
+  { id: T.pool, has: "Lan tưới 6 chậu cây", right: (q) => { // mọi việc làm với mỗi chậu đều nằm trong lệnh lặp
     const viec = /Với mỗi chậu, Lan làm: (.+?)\. Nếu/.exec(q.q)[1].split(", "); assert.equal(viec.length, 3);
     return motDung(q, (o) => !/^Chỉ |một lần/.test(o) && [/^múc/, /^tưới/, /^bước sang/].every((re) => o.split(", ").some((x) => re.test(low(x))))); } },
-  { id: S.pool, has: "Muốn viết lại cho ngắn gọn bằng lệnh lặp lại", right: (q) => { // thử từng cách viết: chỉ một cách cho mèo làm đúng như cũ
+  { id: T.pool, has: "Muốn viết lại cho ngắn gọn bằng lệnh lặp lại", right: (q) => { // thử từng cách viết: chỉ một cách cho mèo làm đúng như cũ
     const P = docScratch(q.svg), muon = JSON.stringify(chay(P).viec);
     return motDung(q, (o) => { const m = /^lặp lại (\d+), bên trong (?:chỉ )?có (.+)$/.exec(o); assert.ok(m, "lựa chọn lạ: " + o);
       return JSON.stringify(chay([{ t: "Khi bấm vào" }, { t: "lặp lại " + m[1], body: m[2].split(" và ").map((t) => ({ t })) }]).viec) === muon; }); } },
   // ----- Thực hành sử dụng lệnh lặp -----
-  { id: S.pool, has: "Ếch phải đi đúng", right: (q) => {
+  { id: T.pool, has: "Ếch phải đi đúng", right: (q) => {
     const m = /đi (\d+) bước rồi đợi (\d+) giây\. Ếch phải đi đúng (\d+) bước/.exec(q.q), n = +m[3] / +m[1]; assert.ok(Number.isInteger(n), "số lượt là số tự nhiên");
     assert.equal(chay([{ t: "Khi bấm vào" }, { t: "lặp lại " + n, body: [{ t: `di chuyển ${m[1]} bước` }, { t: `đợi ${m[2]} giây` }] }]).di, +m[3]); return n; } },
-  { id: S.pool, has: "Chú ong bay về phía bông hoa", right: (q) => { // ong chạm hoa sau k lượt bay: chỉ một lựa chọn cho ong dừng đúng lúc đó
+  { id: T.pool, has: "Chú ong bay về phía bông hoa", right: (q) => { // ong chạm hoa sau k lượt bay: chỉ một lựa chọn cho ong dừng đúng lúc đó
     const DI = { t: "di chuyển 10 bước" }, khoi = (o) => { let m;
       if ((m = /^Lệnh (lặp lại cho đến khi .+|lặp lại \d+)$/.exec(o))) return { t: m[1], body: [DI] };
       if ((m = /^Lệnh (nếu .+ thì) … nếu không thì$/.exec(o))) return { t: m[1], body: [{ t: "đợi 1 giây" }], els: [DI] };
       return assert.fail("lựa chọn lạ: " + o); };
     return motDung(q, (o) => [2, 5, 9].every((k) => chay([{ t: "Khi bấm vào" }, khoi(o)], { cham: (l, ten) => ten === "Hoa" && l >= k }).di === 10 * k)); } },
-  { id: S.pool, has: "chim vỗ cánh chậm quá", right: (q) => { // vẫn 10 lượt, khoảng cách giữa hai lần đổi trang phục ngắn hơn
+  { id: T.pool, has: "chim vỗ cánh chậm quá", right: (q) => { // vẫn 10 lượt, khoảng cách giữa hai lần đổi trang phục ngắn hơn
     const m = /lặp lại (\d+), bên trong có: di chuyển (\d+) bước, trang phục kế tiếp, đợi (\d+) giây/.exec(q.q), g = { lap: +m[1], buoc: +m[2], doi: +m[3] }, cu = chayLap(g);
     return motDung(q, (o) => { const r = chayLap(suaLap(g, o)); return r.luot === cu.luot && r.moiLanDoi < cu.moiLanDoi; }); } },
-  { id: S.pool, has: "chạy hết mất bao nhiêu giây?", right: (q) => { const P = docScratch(q.svg); assert.equal(q.unit, "giây"); return thoiGian(P); } },
-  { id: S.pool, has: "Chú cá chạy khối lệnh ở hình", right: (q) => {
+  { id: T.pool, has: "chạy hết mất bao nhiêu giây?", right: (q) => { const P = docScratch(q.svg); assert.equal(q.unit, "giây"); return thoiGian(P); } },
+  { id: T.pool, has: "Chú cá chạy khối lệnh ở hình", right: (q) => {
     const P = docScratch(q.svg), r = chay(P), lap = P.find((b) => /^lặp lại \d+$/.test(b.t)), ten = lap.body.map((b) => b.t);
     return q.o.map((o) => { let m;
       if (/^Cá chỉ đổi trang phục khi chạm cạnh sân khấu\.$/.test(o)) return trongNeu(P, "trang phục kế tiếp");
@@ -570,76 +576,76 @@ const CHECKS = [
       if ((m = /^Lệnh bật lại nếu chạm cạnh được thực hiện (\d+) lần\.$/.exec(o))) return r.dem.get(khoi(P, "bật lại nếu chạm cạnh")) === +m[1];
       if (/^Cá chỉ đi một lượt rồi dừng hẳn\.$/.test(o)) return r.viec.filter((v) => /^di /.test(v)).length === 1;
       return assert.fail("không đọc được ý: " + o); }); } },
-  { id: S.pool, has: "bướm bay đủ 10 lượt nhưng không hề vỗ cánh", right: (q) => { // nhân vật có n trang phục: đổi trang phục chỉ thấy khác khi n ≥ 2
+  { id: T.pool, has: "bướm bay đủ 10 lượt nhưng không hề vỗ cánh", right: (q) => { // nhân vật có n trang phục: đổi trang phục chỉ thấy khác khi n ≥ 2
     const m = /lặp lại (\d+), bên trong có đợi (\d+) giây, di chuyển (\d+) bước và trang phục kế tiếp/.exec(q.q), lan = +m[1];
     const thayKhac = (n, k) => new Set(Array.from({ length: k + 1 }, (_, i) => i % n)).size > 1;
     assert.ok(!thayKhac(1, lan) && thayKhac(2, lan) && thayKhac(2, 1), "một trang phục thì không thấy đổi; hai trang phục thì đổi ngay lượt đầu");
     return motDung(q, (o) => /chỉ có một trang phục$/.test(o)); } },
-  { id: S.pool, has: "Nhân vật Bé Na có ba trang phục", right: (q) => { // trang phục kế tiếp: hết trang phục cuối thì quay lại trang phục đầu
+  { id: T.pool, has: "Nhân vật Bé Na có ba trang phục", right: (q) => { // trang phục kế tiếp: hết trang phục cuối thì quay lại trang phục đầu
     const m = /có (\S+) trang phục, xếp theo thứ tự: (.+?)\. Lúc bấm lá cờ, Bé Na đang ở trang phục (.+?)\. Chương trình chỉ có lệnh lặp lại (\d+), bên trong là trang phục kế tiếp/.exec(q.q);
     const ten = m[2].split(", "); assert.equal(ten.length, SO[m[1]]); const dau = ten.indexOf(m[3]); assert.ok(dau >= 0);
     return ten[(dau + +m[4]) % ten.length]; } },
-  { id: S.pool, has: "đi quãng đường dài gấp đôi", right: (q) => { // vẫn 5 lượt, quãng đường gấp đôi
+  { id: T.pool, has: "đi quãng đường dài gấp đôi", right: (q) => { // vẫn 5 lượt, quãng đường gấp đôi
     const m = /lặp lại (\d+), bên trong có: di chuyển (\d+) bước, trang phục kế tiếp và đợi (\d+) giây/.exec(q.q), g = { lap: +m[1], buoc: +m[2], doi: +m[3] }, cu = chayLap(g);
     return motDung(q, (o) => { const r = chayLap(suaLap(g, o)); return r.luot === cu.luot && r.di === 2 * cu.di; }); } },
   // ----- Cấu trúc rẽ nhánh -----
-  { id: S.pool, has: "Trong lệnh nếu đang chạm con trỏ chuột? thì, điều kiện được thoả mãn khi nào?", right: (q) => motDung(q, (o) => o === "Khi " + DIEU_KIEN_CHAM["đang chạm con trỏ chuột?"]) },
-  { id: S.pool, has: "Bố nhắn Tú", right: (q) => { const m = /“Nếu (.+?) thì (.+?)\.”/.exec(q.q); return motDung(q, (o) => low(o) === low(m[1])); } },
-  { id: S.pool, has: "Ô điều kiện của lệnh nếu … thì có thể nhận khối nào", right: (q) => { // điều kiện là câu hỏi đúng/sai; khối kia là lệnh
+  { id: T.pool, has: "Trong lệnh nếu đang chạm con trỏ chuột? thì, điều kiện được thoả mãn khi nào?", right: (q) => motDung(q, (o) => o === "Khi " + DIEU_KIEN_CHAM["đang chạm con trỏ chuột?"]) },
+  { id: T.pool, has: "Bố nhắn Tú", right: (q) => { const m = /“Nếu (.+?) thì (.+?)\.”/.exec(q.q); return motDung(q, (o) => low(o) === low(m[1])); } },
+  { id: T.pool, has: "Ô điều kiện của lệnh nếu … thì có thể nhận khối nào", right: (q) => { // điều kiện là câu hỏi đúng/sai; khối kia là lệnh
     assert.ok(q.o.slice(1).every((o) => NHOM.some(([re]) => re.test(o)) && !CO_THAN.test(o)), "lựa chọn sai là lệnh của nhân vật");
     return motDung(q, (o) => /^(đang chạm .+|chuột được nhấn|phím .+ được bấm)\?$/.test(o)); } },
-  { id: S.pool, has: "Cô giáo nói", right: (q) => {
+  { id: T.pool, has: "Cô giáo nói", right: (q) => {
     const m = /“Nếu (.+?) thì (.+?), nếu không thì (.+?)\.”/.exec(q.q), troi = /Sáng mai trời (\S+)/.exec(q.q)[1];
     const thoa = /trời (\S+)$/.exec(m[1])[1] === troi; return motDung(q, (o) => low(o) === low(thoa ? m[2] : m[3])); } },
-  { id: S.pool, has: "Diệp viết hai câu", right: (q) => { // gộp hai câu dạng thiếu cùng điều kiện thành một câu dạng đủ
+  { id: T.pool, has: "Diệp viết hai câu", right: (q) => { // gộp hai câu dạng thiếu cùng điều kiện thành một câu dạng đủ
     const [a, b] = [...q.q.matchAll(/“Nếu (.+?) thì (.+?)\.”/g)]; assert.equal(b[1], "không " + a[1], "câu thứ hai có điều kiện ngược lại");
     return `Nếu ${a[1]} thì ${a[2]}, nếu không thì ${b[2]}`; } },
-  { id: S.pool, has: "mèo hỏi bạn 5 lần", right: (q) => {
+  { id: T.pool, has: "mèo hỏi bạn 5 lần", right: (q) => {
     const go = /Bạn lần lượt gõ: (.+?) \(/.exec(q.q)[1].split(", "), r = chay(docScratch(q.svg), { nhap: go }); assert.equal(q.unit, "lần");
     return r.viec.filter((v) => v === "đổi trang phục").length; } },
   // ----- Sử dụng biến trong chương trình -----
-  { id: S.pool, has: "Lan ơi, chơi với mình nhé!", right: () => GHEP_CHU },
-  { id: S.pool, has: "Bạn không cần tạo biến trả lời", right: () => BIEN_SAN.includes("trả lời") },
-  { id: S.pool, has: "biến được dùng để làm gì?", right: (q) => motDung(q, (o) => /^Lưu một giá trị/.test(o)) },
-  { id: S.pool, has: "Trò chơi “Ong hút mật”", right: (q) => { // chơi hai lượt liền: lượt sau phải đếm lại từ 0 (biến còn giữ giá trị cũ)
+  { id: T.pool, has: "Lan ơi, chơi với mình nhé!", right: () => GHEP_CHU },
+  { id: T.pool, has: "Bạn không cần tạo biến trả lời", right: () => BIEN_SAN.includes("trả lời") },
+  { id: T.pool, has: "biến được dùng để làm gì?", right: (q) => motDung(q, (o) => /^Lưu một giá trị/.test(o)) },
+  { id: T.pool, has: "Trò chơi “Ong hút mật”", right: (q) => { // chơi hai lượt liền: lượt sau phải đếm lại từ 0 (biến còn giữ giá trị cũ)
     const lap = { t: "liên tục", body: [{ t: "nếu đang chạm Hoa? thì", body: [{ t: "thay đổi Mật một lượng 1" }] }] }, moi = { luot: 10, cham: (l, ten) => ten === "Hoa" && (l === 3 || l === 7) };
     const haiLuot = (them) => { const P = [{ t: "Khi bấm vào" }].concat(them ? [{ t: them }] : [], [lap]), a = chay(P, Object.assign({ bien: { "Mật": 0 } }, moi)), b = chay(P, Object.assign({ bien: a.bien }, moi)); return [a.bien["Mật"], b.bien["Mật"]]; };
     assert.deepEqual(haiLuot(null), [2, 4], "chưa sửa thì lượt sau cộng tiếp từ số cũ");
     return motDung(q, (o) => JSON.stringify(haiLuot(o)) === "[2,2]"); } },
-  { id: S.pool, has: "dùng hai biến a và b", right: (q) => chay(docScratch(q.svg)).viec.find((v) => v.startsWith("nói ")).slice(4) },
-  { id: S.pool, has: "Hình là khối lệnh dùng biến Số", right: (q) => chay(docScratch(q.svg)).viec.filter((v) => v.startsWith("nói ")).map((v) => v.slice(4)).join(", ") },
+  { id: T.pool, has: "dùng hai biến a và b", right: (q) => chay(docScratch(q.svg)).viec.find((v) => v.startsWith("nói ")).slice(4) },
+  { id: T.pool, has: "Hình là khối lệnh dùng biến Số", right: (q) => chay(docScratch(q.svg)).viec.filter((v) => v.startsWith("nói ")).map((v) => v.slice(4)).join(", ") },
   // ----- Sử dụng biểu thức trong chương trình -----
-  { id: S.pool, has: "khối lấy ngẫu nhiên từ 1 đến 6", right: (q) => {
+  { id: T.pool, has: "khối lấy ngẫu nhiên từ 1 đến 6", right: (q) => {
     const [a, b] = /lấy ngẫu nhiên từ (\d+) đến (\d+)/.exec(q.q).slice(1).map(Number); assert.equal(tinh(`lấy ngẫu nhiên từ ${a} đến ${b}`, {}), null);
     return q.o.map((o) => { let m;
       if ((m = /^Khối có thể cho kết quả là (\d+)\.$/.exec(o))) return +m[1] >= a && +m[1] <= b;
       if (/^Lần nào chạy, khối cũng cho kết quả là \d+\.$/.test(o)) return a === b;
       if (/^Chạy hai lần, hai kết quả có thể khác nhau\.$/.test(o)) return b > a;
       return assert.fail("không đọc được ý: " + o); }); } },
-  { id: S.pool, has: "biểu thức Bánh / Nhóm", right: (q) => {
+  { id: T.pool, has: "biểu thức Bánh / Nhóm", right: (q) => {
     const m = /Bánh đang có giá trị (\d+), biến Nhóm đang có giá trị (\d+)/.exec(q.q), v = tinh("Bánh / Nhóm", { "Bánh": +m[1], "Nhóm": +m[2] });
     assert.ok(q.x.includes(String(v).replace(".", ",")), "lời giải viết kết quả bằng dấu phẩy thập phân"); return v; } },
-  { id: S.pool, has: "hình tam giác đều", right: (q) => motDung(q, (o) => Array.from({ length: 20 }, (_, i) => i + 1).every((a) => close(tinh(o, { a }), 3 * a))) },
-  { id: S.pool, has: "25 + 17 bằng bao nhiêu?", right: (q) => { // điều kiện đúng khi và chỉ khi gõ đúng kết quả
+  { id: T.pool, has: "hình tam giác đều", right: (q) => motDung(q, (o) => Array.from({ length: 20 }, (_, i) => i + 1).every((a) => close(tinh(o, { a }), 3 * a))) },
+  { id: T.pool, has: "25 + 17 bằng bao nhiêu?", right: (q) => { // điều kiện đúng khi và chỉ khi gõ đúng kết quả
     const kq = sum(/“(\d+) \+ (\d+) bằng/.exec(q.q).slice(1).map(Number));
     return motDung(q, (o) => Array.from({ length: 101 }, (_, r) => r).every((r) => tinh(o, {}, String(r)) === (r === kq))); } },
-  { id: S.pool, has: "Khi mèo hỏi, bạn gõ số 8", right: (q) => {
+  { id: T.pool, has: "Khi mèo hỏi, bạn gõ số 8", right: (q) => {
     const P = docScratch(q.svg), noi = (g) => chay(P, { nhap: [g] }).viec.filter((v) => v.startsWith("nói ")).map((v) => v.slice(4));
     assert.deepEqual(noi("9"), ["Giỏi quá!"], "gõ số lớn hơn thì mèo khen"); const r = noi("8"); assert.equal(r.length, 1); return r[0]; } },
-  { id: S.pool, has: "dùng hai biến Tổng và Số", right: (q) => +chay(docScratch(q.svg)).viec.find((v) => v.startsWith("nói ")).slice(4) },
+  { id: T.pool, has: "dùng hai biến Tổng và Số", right: (q) => +chay(docScratch(q.svg)).viec.find((v) => v.startsWith("nói ")).slice(4) },
   // ----- Từ kịch bản đến chương trình -----
-  { id: S.pool, has: "RuaVeDich", right: (q) => motDung(q, (o) => /^Lưu với một tên tệp khác/.test(o)) }, // giữ tệp cũ: lưu thành tệp tên khác (Bài 16, Lưu ý)
-  { id: S.pool, has: "cả hai đều cần dùng biến Điểm", right: (q) => {
+  { id: T.pool, has: "RuaVeDich", right: (q) => motDung(q, (o) => /^Lưu với một tên tệp khác/.test(o)) }, // giữ tệp cũ: lưu thành tệp tên khác (Bài 16, Lưu ý)
+  { id: T.pool, has: "cả hai đều cần dùng biến Điểm", right: (q) => {
     assert.ok(Object.keys(PHAM_VI_BIEN).every((k) => q.o.includes(k)), "có cả hai mục của hộp thoại Biến mới");
     return Object.keys(PHAM_VI_BIEN).find((k) => PHAM_VI_BIEN[k] === "mọi nhân vật"); } },
-  { id: S.pool, has: "Nhóm bạn cùng viết kịch bản", right: (q) => motDung(q, (o) => /cùng góp ý/.test(o) && /thống nhất/.test(o)) },
-  { id: S.pool, has: "Kịch bản trò chơi “Khỉ hái chuối”", right: (q) => { // so chương trình với kịch bản: điều kiện chọn nhầm nhân vật
+  { id: T.pool, has: "Nhóm bạn cùng viết kịch bản", right: (q) => motDung(q, (o) => /cùng góp ý/.test(o) && /thống nhất/.test(o)) },
+  { id: T.pool, has: "Kịch bản trò chơi “Khỉ hái chuối”", right: (q) => { // so chương trình với kịch bản: điều kiện chọn nhầm nhân vật
     const P = docScratch(q.svg), dich = /mỗi lần khỉ chạm quả (\S+) thì/.exec(q.q)[1], neu = khoi(P, khoi(P, "liên tục").body.find((b) => /^nếu/.test(b.t)).t);
     const nhanVat = /^nếu đang chạm (.+)\? thì$/.exec(neu.t)[1];
     assert.ok(khoi(P, "đặt Điểm thành 0") && khoi(P, "đi tới con trỏ chuột") && khoi(P, "liên tục").body.includes(neu), "chương trình đã có các phần ở lựa chọn sai");
     assert.equal(chay(P, { luot: 10, cham: (l, ten) => low(ten) === dich }).bien["Điểm"], 0, "chạm quả chuối mà Điểm vẫn bằng 0");
     return motDung(q, (o) => o.includes(nhanVat) && low(o).includes(dich)); } },
-  { id: S.pool, has: "Kịch bản trò chơi “Gà nhặt thóc”", right: (q) => { // gà chạm thóc ở mọi lượt: nói “Thắng rồi!” đúng khi Điểm vừa bằng 10
+  { id: T.pool, has: "Kịch bản trò chơi “Gà nhặt thóc”", right: (q) => { // gà chạm thóc ở mọi lượt: nói “Thắng rồi!” đúng khi Điểm vừa bằng 10
     const them = (o) => { let m;
       if ((m = /^Lệnh (nếu .+ thì|lặp lại \d+), bên trong có lệnh (nói .+)$/.exec(o))) return [{ t: m[1], body: [{ t: m[2] }] }];
       if ((m = /^Lệnh (đặt .+), rồi lệnh (nói .+)$/.exec(o))) return [{ t: m[1] }, { t: m[2] }];
@@ -647,7 +653,7 @@ const CHECKS = [
     const choi = (o, n) => { const r = chay([{ t: "Khi bấm vào" }, { t: "đặt Điểm thành 0" }, { t: "liên tục", body: [{ t: "đi tới con trỏ chuột" }, { t: "nếu đang chạm Thóc? thì", body: [{ t: "thay đổi Điểm một lượng 1" }] }].concat(them(o)) }],
       { luot: n, cham: (l, ten) => ten === "Thóc" }); return { diem: r.bien["Điểm"], thang: r.viec.includes("nói Thắng rồi!") }; };
     return motDung(q, (o) => { const a = choi(o, 9), b = choi(o, 10); return a.diem === 9 && !a.thang && b.diem === 10 && b.thang; }); } },
-  { id: S.pool, has: "Thuyền tránh đá", right: (q) => { // đọc kịch bản: thuyền theo chuột, đá trôi liên tục, có số mạng; mỗi nhân vật một chương trình
+  { id: T.pool, has: "Thuyền tránh đá", right: (q) => { // đọc kịch bản: thuyền theo chuột, đá trôi liên tục, có số mạng; mỗi nhân vật một chương trình
     const hd = /\(3\) (.+?)\. Khi tạo/.exec(q.q)[1];
     return q.o.map((o) => {
       if (/^Thuyền và đá dùng chung một chương trình\.$/.test(o)) return false;
@@ -656,16 +662,16 @@ const CHECKS = [
       if (/^Chương trình của đá cần một lệnh lặp để đá trôi mãi\.$/.test(o)) return /đá trôi xuống liên tục/.test(hd);
       return assert.fail("không đọc được ý: " + o); }); } },
   // ----- Công nghệ (bảng tra theo sách) -----
-  { id: S.pool, has: "bốn bánh xe của mô hình xe điện", right: (q) => {
+  { id: C.pool, has: "bốn bánh xe của mô hình xe điện", right: (q) => {
     const truc = Object.keys(CHI_TIET_XE).filter((t) => /^Trục/.test(t)); assert.deepEqual(truc, ["Trục thẳng dài"]); assert.equal(CHI_TIET_XE["Bánh xe"], 4);
     return motDung(q, (o) => { const [t, n] = docChiTiet(o); return t === truc[0] && n === CHI_TIET_XE[t]; }); } },
-  { id: S.pool, has: "chuẩn bị chi tiết cho bước lắp khung xe", right: (q) => {
+  { id: C.pool, has: "chuẩn bị chi tiết cho bước lắp khung xe", right: (q) => {
     const co = Object.fromEntries(/Nhóm đã có (.+?)\. Theo/.exec(q.q)[1].split(/, | và /).map(docChiTiet)), thieu = Object.keys(KHUNG_XE).filter((t) => (co[t] || 0) < KHUNG_XE[t]);
     assert.equal(thieu.length, 1); return motDung(q, (o) => { const [t, n] = docChiTiet(o); return t === thieu[0] && n === KHUNG_XE[t] - (co[t] || 0); }); } },
-  { id: S.pool, has: "để lắp mô hình máy phát điện gió, bạn cần chuẩn bị những dụng cụ nào?", right: (q) => motDung(q, (o) => cungTap(dsChu(o), DUNG_CU_GIO)) },
-  { id: S.pool, has: "trang trại điện gió", right: (q) => motDung(q, (o) => TRANG_TRAI_GIO.duDienChoVung && /đủ điện/.test(o)) },
-  { id: S.pool, has: "điện tạo ra từ ánh sáng mặt trời được xếp vào", right: (q) => motDung(q, (o) => NANG_LUONG_MT.taiTao && NANG_LUONG_MT.sach && /tái tạo/.test(o) && /sạch/.test(o)) },
-  { id: S.pool, has: "có chung những bộ phận chính nào?", right: (q) => {
+  { id: C.pool, has: "để lắp mô hình máy phát điện gió, bạn cần chuẩn bị những dụng cụ nào?", right: (q) => motDung(q, (o) => cungTap(dsChu(o), DUNG_CU_GIO)) },
+  { id: C.pool, has: "trang trại điện gió", right: (q) => motDung(q, (o) => TRANG_TRAI_GIO.duDienChoVung && /đủ điện/.test(o)) },
+  { id: C.pool, has: "điện tạo ra từ ánh sáng mặt trời được xếp vào", right: (q) => motDung(q, (o) => NANG_LUONG_MT.taiTao && NANG_LUONG_MT.sach && /tái tạo/.test(o) && /sạch/.test(o)) },
+  { id: C.pool, has: "có chung những bộ phận chính nào?", right: (q) => {
     const chung = BO_PHAN_GIO.filter((b) => BO_PHAN_MT.includes(b)).map(low); return motDung(q, (o) => cungTap(dsChu(o), chung)); } },
 ];
 let n = 0;
@@ -712,48 +718,46 @@ kho.filter((q) => q.svg).forEach((q) => {
   assert.throws(() => suaLap({ lap: 5, buoc: 10, doi: 2 }, "Tăng số giây ở lệnh đợi từ 2 xuống 1"), /tăng thì lên/, "cách sửa ghi ngược chiều thì báo");
   assert.throws(() => docBuoc(b.replace(/points="154,(\d+) 166,\1 160,(\d+)"/, (m, a, c) => `points="154,${c} 166,${c} 160,${a}"`)), /mũi tên chỉ xuống/); }
 
-/* ---------- mức độ và ma trận ---------- */
-const M = pool.pool.matrix, cells = Object.values(M), CHU_DE = Object.keys(M);
+/* ---------- mức độ và ma trận (mỗi kho) ---------- */
+const CHU_DE = MON.flatMap((S) => Object.keys(S.p.pool.matrix));
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;
 assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
-assert.ok(cells.every(Array.isArray), "ma trận ghi theo [Biết, Hiểu, Vận dụng]");
-assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
-assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
-assert.ok(CHU_DE.every((t) => /^(Tin học|Công nghệ) · /.test(t)), "chủ đề có tiền tố “Tin học · ” hoặc “Công nghệ · ”");
-const phan = (pre) => sum(CHU_DE.filter((t) => t.startsWith(pre)).map((t) => sum(M[t])));
-assert.deepEqual([phan("Tin học · "), phan("Công nghệ · ")], [13, 12], "13 câu Tin học, 12 câu Công nghệ như kho cuối kì I");
-assert.deepEqual(CHU_DE.map((t) => t.replace(/^(Tin học|Công nghệ) · /, "")), ["Cấu trúc tuần tự", "Cấu trúc lặp", "Thực hành sử dụng lệnh lặp", "Cấu trúc rẽ nhánh",
+assert.deepEqual(CHU_DE, ["Cấu trúc tuần tự", "Cấu trúc lặp", "Thực hành sử dụng lệnh lặp", "Cấu trúc rẽ nhánh",
   "Sử dụng biến trong chương trình", "Sử dụng biểu thức trong chương trình", "Từ kịch bản đến chương trình", "Lắp ráp mô hình xe điện chạy bằng pin",
-  "Mô hình máy phát điện gió", "Mô hình điện mặt trời"], "chủ đề theo tên Bài 10–16 của Tin học 5 và Bài 7–9 của Công nghệ 5 (mục lục trong README của hai cuốn ở OnUp-Book)");
-CHU_DE.forEach((t) => assert.ok(("chu-de:5:tincn:" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
-DE.forEach((id) => {
-  const d = bank(id).questions;
-  assert.deepEqual([...new Set(d.map((q) => q.topic))], CHU_DE, id + ": đủ chủ đề, theo thứ tự của ma trận");
-  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
-});
-// ô rút k câu có k câu ở mỗi đề cố định (Tin học: ô rút 1 câu; Công nghệ chỉ có ba bài nên có ô rút 2 câu)
-Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  DE.forEach((id) => assert.equal(o.filter((q) => q.src === id).length, v[l - 1], `ô (${t}, mức ${l}): ${v[l - 1]} câu ở ${id}`));
-  assert.ok(v[l - 1] <= (t.startsWith("Tin học") ? 1 : 2), `ô (${t}, mức ${l}) rút nhiều nhất ${t.startsWith("Tin học") ? 1 : 2} câu`);
-}));
-// câu riêng Phiên BS5-tincn thêm, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có rút, ô nhiều mức chia theo tỉ lệ ô
+  "Mô hình máy phát điện gió", "Mô hình điện mặt trời"], "chủ đề theo tên Bài 10–16 của Tin học 5 và Bài 7–9 của Công nghệ 5 (mục lục trong README của hai cuốn ở OnUp-Book), không còn tiền tố (Phiên 9ad)");
+// câu riêng Phiên BS5-tincn thêm, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (môn → chủ đề|mức → số câu); chỉ ở ô có rút, ô nhiều mức chia theo
+// tỉ lệ ô
 const THEM = {
-  "Tin học · Cấu trúc tuần tự|1": 3, "Tin học · Cấu trúc tuần tự|2": 3, "Tin học · Cấu trúc lặp|1": 3, "Tin học · Cấu trúc lặp|2": 3,
-  "Tin học · Thực hành sử dụng lệnh lặp|3": 8, "Tin học · Cấu trúc rẽ nhánh|1": 3, "Tin học · Cấu trúc rẽ nhánh|2": 3,
-  "Tin học · Sử dụng biến trong chương trình|1": 3, "Tin học · Sử dụng biến trong chương trình|3": 3,
-  "Tin học · Sử dụng biểu thức trong chương trình|2": 3, "Tin học · Sử dụng biểu thức trong chương trình|3": 3,
-  "Tin học · Từ kịch bản đến chương trình|1": 3, "Tin học · Từ kịch bản đến chương trình|3": 3,
-  "Công nghệ · Lắp ráp mô hình xe điện chạy bằng pin|1": 1, "Công nghệ · Lắp ráp mô hình xe điện chạy bằng pin|3": 1,
-  "Công nghệ · Mô hình máy phát điện gió|1": 1, "Công nghệ · Mô hình máy phát điện gió|2": 1,
-  "Công nghệ · Mô hình điện mặt trời|1": 1, "Công nghệ · Mô hình điện mặt trời|2": 1
+  tin: { "Cấu trúc tuần tự|1": 3, "Cấu trúc tuần tự|2": 3, "Cấu trúc lặp|1": 3, "Cấu trúc lặp|2": 3, "Thực hành sử dụng lệnh lặp|3": 8, "Cấu trúc rẽ nhánh|1": 3,
+    "Cấu trúc rẽ nhánh|2": 3, "Sử dụng biến trong chương trình|1": 3, "Sử dụng biến trong chương trình|3": 3, "Sử dụng biểu thức trong chương trình|2": 3,
+    "Sử dụng biểu thức trong chương trình|3": 3, "Từ kịch bản đến chương trình|1": 3, "Từ kịch bản đến chương trình|3": 3 },
+  congnghe: { "Lắp ráp mô hình xe điện chạy bằng pin|1": 1, "Lắp ráp mô hình xe điện chạy bằng pin|3": 1, "Mô hình máy phát điện gió|1": 1,
+    "Mô hình máy phát điện gió|2": 1, "Mô hình điện mặt trời|1": 1, "Mô hình điện mặt trời|2": 1 }
 };
-{ const d = {}; mine.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM, "câu riêng đúng chủ đề, mức ghi ở THEM"); }
-mine.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
-// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của Tin học và Công nghệ 5 (đề “Ôn chủ đề”; câu trùng tính một lần)
-CHU_DE.forEach((t) => {
-  const keys = new Set(BANKS.filter((b) => b.file === FILE).flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
-  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+MON.forEach((S) => {
+  const M = S.p.pool.matrix, cells = Object.values(M);
+  assert.ok(cells.every(Array.isArray), S.pool + ": ma trận ghi theo [Biết, Hiểu, Vận dụng]");
+  assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), S.muc, `${S.pool}: ma trận ${S.muc.join(" – ")}`);
+  assert.equal(sum(cells.map(sum)), S.p.n, S.pool + ": tổng ma trận bằng n");
+  Object.keys(M).forEach((t) => assert.ok(`chu-de:5:${S.m}:${t}`.length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
+  [S.de1, S.de2].forEach((id) => {
+    const d = bank(id).questions;
+    assert.deepEqual([...new Set(d.map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, theo thứ tự của ma trận");
+    Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
+  });
+  // ô rút k câu có k câu ở mỗi đề cố định (Tin học: ô rút 1 câu; Công nghệ chỉ có ba bài nên có ô rút 2 câu)
+  Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
+    const o = S.kho.filter((q) => q.topic === t && q.lv === l);
+    [S.de1, S.de2].forEach((id) => assert.equal(o.filter((q) => q.src === id).length, v[l - 1], `ô (${t}, mức ${l}): ${v[l - 1]} câu ở ${id}`));
+    assert.ok(v[l - 1] <= (S === T ? 1 : 2), `ô (${t}, mức ${l}) rút nhiều nhất ${S === T ? 1 : 2} câu`);
+  }));
+  { const d = {}; S.mine.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM[S.m], S.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM"); }
+  S.mine.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+  // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn cùng file (đề “Ôn chủ đề”; câu trùng tính một lần)
+  Object.keys(M).forEach((t) => {
+    const keys = new Set(BANKS.filter((b) => b.file === S.file).flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+    assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+  });
 });
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 2 && !kho.some((q) => q.type === "essay"), "ít nhất 2 câu đúng/sai 4 ý, không có câu tự luận");
@@ -773,13 +777,16 @@ const mcs = kho.filter((q) => q.type === "mc"), hon = (q, f) => q.o.slice(1).eve
 mcs.forEach((q) => { const m = Math.max(...q.o.slice(1).map((o) => o.length)); assert.ok(q.o[0].length <= Math.max(1.2 * m, m + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + q.q.slice(0, 60)); assert.equal(new Set(q.o).size, q.o.length); });
 const daiNhat = mcs.filter((q) => hon(q, (a, b) => a > b)).length, nganNhat = mcs.filter((q) => hon(q, (a, b) => a < b)).length;
 [[daiNhat, "dài nhất"], [nganNhat, "ngắn nhất"]].forEach(([k, s]) => assert.ok(k <= mcs.length / 3 && k >= mcs.length / 6, `đáp án đúng là lựa chọn ${s} ở ${k}/${mcs.length} câu nhiều lựa chọn`));
+// từ Phiên 9ad mỗi môn là một kho riêng: tỉ lệ đó cũng đúng trong từng kho
+MON.forEach((S) => { const m = mcs.filter((q) => S.kho.includes(q)); [[(a, b) => a > b, "dài nhất"], [(a, b) => a < b, "ngắn nhất"]].forEach(([f, s]) => {
+  const k = m.filter((q) => hon(q, f)).length; assert.ok(k <= m.length / 3 && k >= m.length / 6, `${S.mon}: đáp án đúng là lựa chọn ${s} ở ${k}/${m.length} câu nhiều lựa chọn`); }); });
 DE.forEach((id) => { const d = mcs.filter((q) => q.src === id); [(a, b) => a > b, (a, b) => a < b].forEach((f) => assert.ok(d.filter((q) => hon(q, f)).length <= d.length / 3, id + ": đáp án đúng dài nhất hay ngắn nhất ở quá một phần ba số câu")); });
 // ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có
 const cungDau = (q) => { const dau = (s) => String(s).trim().split(/\s+/)[0].toLowerCase(), w = q.o.slice(1).map(dau); return w.every((x) => x === w[0]) && dau(q.o[0]) !== w[0]; };
 assert.ok(cungDau({ o: ["Đứng yên", "Đi A", "Đi B", "đi C"] }) && !cungDau({ o: ["Như A", "Như B", "Như C", "Như D"] }) && !cungDau({ o: ["A", "Đi B", "Để C", "Đi D"] }), "bộ dò lựa chọn cùng mở đầu tự thử");
 mcs.forEach((q) => assert.ok(!cungDau(q), "ba lựa chọn sai cùng mở đầu một chữ, đáp án đúng thì không: " + q.q.slice(0, 60)));
 // đáp án không lặp chữ của nhãn chủ đề trên câu (Rút ra N6, N16b), trừ khi mọi lựa chọn cùng có chữ đó
-{ const phanNhan = (t) => t.replace(/^(Tin học|Công nghệ) · /, "").split(/ và |, /).map((s) => s.trim().toLowerCase()).filter((s) => s.includes(" ") || s.length >= 6);
+{ const phanNhan = (t) => t.split(/ và |, /).map((s) => s.trim().toLowerCase()).filter((s) => s.includes(" ") || s.length >= 6);
   kho.forEach((q) => { const da = q.type === "mc" ? [q.o[0]] : q.type === "fill" ? [q.ans[0]] : []; phanNhan(q.topic).forEach((c) => da.forEach((d) => {
     if (low(d).includes(c)) assert.ok(q.type === "mc" && q.o.every((o) => low(o).includes(c)), `đáp án “${d}” lặp chữ “${c}” của nhãn chủ đề`); })); }); }
 // lời giải không nhắc vị trí phương án; gọi người làm bài là “bạn”; chữ như sách; không tên hãng
@@ -793,42 +800,49 @@ kho.forEach((q) => {
   assert.ok(!HANG.test(C), "không nhắc tên hãng: " + q.q.slice(0, 50));
   assert.ok(!/Tổng cục|(^|[^\p{L}])huyện([^\p{L}]|$)|63 tỉnh/u.test(C), "tên cơ quan, địa danh như sách in năm 2026: " + q.q.slice(0, 50));
 });
-// lời dặn: phạm vi, phần B của Chủ đề 5, đề cương của trường, đề chung của Sở, số câu từng môn, từng mức
-DE.forEach((id) => { const t = bank(id).note;
-  assert.ok(/Bài 10–16/.test(t) && /Bài 8B, 9B/.test(t) && /Bài 7–9/.test(t) && /đề cương của trường/.test(t) && /Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5/.test(t), id + ": note ghi phạm vi, phần B, đề cương của trường, đề chung của Sở");
-  assert.ok(t.includes("13 câu") && t.includes("12 câu") && t.includes("10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng"), id + ": note ghi số câu từng môn, từng mức"); });
-const seen = new Set();
-const thuRut = (hist) => {
-  const d = Quiz.draw(pool, hist);
-  assert.equal(d.notes.length, 0, "rút thử có ghi chú: " + d.notes.join("; "));
-  assert.equal(d.questions.length, pool.n);
-  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, "rút đúng ma trận ở chủ đề " + t));
-  return d;
-};
-for (let k = 0; k < 400; k++) thuRut().questions.forEach((q) => seen.add(Quiz.key(q)));
-assert.equal(seen.size, kho.length, "400 lần rút thử phải gặp đủ các câu của kho");
-// học sinh đã làm hết một đề cố định (đúng cả): lần rút sau không gặp lại câu của đề đó; làm hết cả hai đề thì ô nào cũng rút câu riêng
-// trước (ô có ít câu riêng hơn số câu ô rút thì lấy bù câu đã làm; Phiên BS5-tincn)
-[[S.de1], [S.de2], [S.de1, S.de2]].forEach((lam) => {
-  const done = new Set(lam.flatMap((id) => bank(id).questions.map(Quiz.key)));
-  for (let k = 0; k < 30; k++) {
-    const d = thuRut((q) => ({ done: done.has(Quiz.key(q)) ? 1 : 0, wrong: 0 }));
-    if (lam.length === 1) d.questions.forEach((q) => assert.ok(!done.has(Quiz.key(q)), `đã làm hết ${lam[0]} mà vẫn gặp lại câu của đề đó`));
-    else Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-      const rieng = mine.filter((q) => q.topic === t && q.lv === l).length, moi = d.questions.filter((q) => q.topic === t && q.lv === l && !done.has(Quiz.key(q))).length;
-      assert.equal(moi, Math.min(v[l - 1], rieng), `đã làm hết hai đề cố định: ô (${t}, mức ${l}) rút câu riêng trước`);
-    }));
-  }
+// lời dặn (ý “Lời dặn” của Quy định chung của các phiên N, Phiên 9ad): phạm vi theo bài (Tin học: Bài 10–16, phần B của Chủ đề 5; Công
+// nghệ: Bài 7–9), đề cương của trường; không ghi số câu từng mức, “Có lời giải từng câu.”, “ma trận”, “cấu trúc đề”; một đến ba câu; đề ngẫu
+// nhiên có câu riêng ghi lời dặn như hai đề cố định
+MON.forEach((S) => [S.de1, S.de2, S.pool].forEach((id) => { const t = bank(id).note;
+  assert.ok(S === T ? /Bài 10–16/.test(t) && /Bài 8B, 9B/.test(t) : /Bài 7–9/.test(t), id + ": note ghi phạm vi" + (S === T ? ", phần B của Chủ đề 5" : ""));
+  assert.ok(/đề cương của trường/.test(t) && !/mức Biết|lời giải từng câu|ma trận|cấu trúc đề|\d+ câu/i.test(t), id + ": note theo ý “Lời dặn”");
+  assert.ok(t.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length <= 3, id + ": lời dặn một đến ba câu");
+  assert.equal(t, bank(S.de1).note, id + ": lời dặn như Đề 1"); }));
+MON.forEach((S) => {
+  const M = S.p.pool.matrix, seen = new Set();
+  const thuRut = (hist) => {
+    const d = Quiz.draw(S.p, hist);
+    assert.equal(d.notes.length, 0, S.pool + ": rút thử có ghi chú: " + d.notes.join("; "));
+    assert.equal(d.questions.length, S.p.n);
+    Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, S.pool + ": rút đúng ma trận ở chủ đề " + t));
+    return d;
+  };
+  for (let k = 0; k < 400; k++) thuRut().questions.forEach((q) => seen.add(Quiz.key(q)));
+  assert.equal(seen.size, S.kho.length, S.pool + ": 400 lần rút thử phải gặp đủ các câu của kho");
+  // học sinh đã làm hết một đề cố định (đúng cả): lần rút sau không gặp lại câu của đề đó; làm hết cả hai đề thì ô nào cũng rút câu riêng
+  // trước (ô có ít câu riêng hơn số câu ô rút thì lấy bù câu đã làm; Phiên BS5-tincn)
+  [[S.de1], [S.de2], [S.de1, S.de2]].forEach((lam) => {
+    const done = new Set(lam.flatMap((id) => bank(id).questions.map(Quiz.key)));
+    for (let k = 0; k < 30; k++) {
+      const d = thuRut((q) => ({ done: done.has(Quiz.key(q)) ? 1 : 0, wrong: 0 }));
+      if (lam.length === 1) d.questions.forEach((q) => assert.ok(!done.has(Quiz.key(q)), `đã làm hết ${lam[0]} mà vẫn gặp lại câu của đề đó`));
+      else Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
+        const rieng = S.mine.filter((q) => q.topic === t && q.lv === l).length, moi = d.questions.filter((q) => q.topic === t && q.lv === l && !done.has(Quiz.key(q))).length;
+        assert.equal(moi, Math.min(v[l - 1], rieng), `đã làm hết hai đề cố định: ô (${t}, mức ${l}) rút câu riêng trước`);
+      }));
+    }
+  });
 });
 
-/* ---------- đề bài không trùng câu nào khác trong data/banks/5-tincn.js (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng ---------- */
+/* ---------- đề bài không trùng câu nào khác trong data/banks/5-tin.js, 5-congnghe.js (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng ---------- */
 const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 {
-  const deBai = BANKS.filter((b) => b.file === FILE).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), k: gocChu(q.q) })));
+  const deBai = BANKS.filter((b) => MON.some((S) => S.file === b.file)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ at: b.id + "#" + (i + 1), k: gocChu(q.q) })));
   deBai.forEach((d) => { const cung2 = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung2, [d.at], "đề bài trùng: " + cung2.join(", ")); });
 }
 
-/* ---------- dò lộ đáp án (Rút ra N5, N25, RS9; như tests/tincn5-ck1.js) giữa mọi cặp câu của kho: đề “Ôn chủ đề” rút chung mọi câu của một
+/* ---------- dò lộ đáp án (Rút ra N5, N25, RS9; như tests/tin-congnghe5-ck1.js) giữa mọi cặp câu của cùng một kho (câu Tin học và câu
+   Công nghệ không bao giờ cùng một đề từ Phiên 9ad): đề “Ôn chủ đề” rút chung mọi câu của một
    chủ đề, đề ngẫu nhiên rút chung câu của các chủ đề khác; lời dặn (note) hiện ở màn mở đề nên cũng là “câu kia”. Chữ của câu kia gồm đề bài,
    lời giải, các ô, đáp án và chữ trong hình. Số (từ 10) chỉ tìm ở vị trí kết quả (ngay sau “=”, “là”, “bằng”, “được”); cặp nối: câu kia có
    cả hai vế; câu sắp xếp: câu kia có hai ô liền nhau theo đúng thứ tự; đáp án bằng chữ (lựa chọn đúng, đáp án điền) có ở câu kia thì in ra
@@ -836,7 +850,7 @@ const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.ans == null || typeof q.ans === "number" ? [] : [].concat(q.ans), q.l || [], q.r || [], q.svg ? TEXTS(q.svg).map((t) => t.t) : []).map(String);
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 const coCum = (t, s) => new RegExp("(?<![\\p{L}\\p{N}])" + low(s).replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "u").test(t);
-const LOI_DAN = [...new Set(DE.map((id) => bank(id).note).concat(pool.note))].map((note, i) => ({ q: note, note: true, ten: "note" + (i + 1) }));
+const LOI_DAN = MON.flatMap((S) => [...new Set([S.de1, S.de2, S.pool].map((id) => bank(id).note))].map((note, i) => ({ q: note, note: true, ten: S.m + ":note" + (i + 1), m: S.m })));
 const doLo = (qs, name, notes) => {
   const lo = [], chuLo = [];
   qs.forEach((q) => {
@@ -854,11 +868,11 @@ const doLo = (qs, name, notes) => {
   return { lo, chuLo };
 };
 const tenCau = (q) => (q.note ? q.ten : ten.get(q));
-const r = doLo(kho, tenCau, LOI_DAN);
+const r = MON.map((S) => doLo(S.kho, tenCau, LOI_DAN.filter((d) => d.m === S.m))).reduce((a, b) => ({ lo: a.lo.concat(b.lo), chuLo: a.chuLo.concat(b.chuLo) }));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho (xem tay):\n" + r.chuLo.join("\n"));
-// đã xem (Phiên BS5-tincn): ngau-nhien#7 (tên ba loại lệnh lặp, “Lệnh lặp liên tục” là lựa chọn sai) và de1#3 (kể tên ba lệnh lặp) chỉ nhắc tên
+// đã xem (Phiên BS5-tincn; Phiên 9ad chỉ đổi tên câu, thêm “tin:”): ngau-nhien#7 (tên ba loại lệnh lặp, “Lệnh lặp liên tục” là lựa chọn sai) và de1#3 (kể tên ba lệnh lặp) chỉ nhắc tên
 // lệnh liên tục, không cho biết lệnh nào làm ngôi sao nhấp nháy mãi đến khi bấm nút dừng (ngau-nhien#10)
-const DA_XEM = ["ngau-nhien#7 → ngau-nhien#10: liên tục", "de1#3 → ngau-nhien#10: liên tục"];
+const DA_XEM = ["tin:ngau-nhien#7 → tin:ngau-nhien#10: liên tục", "tin:de1#3 → tin:ngau-nhien#10: liên tục"];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “là 78”, cả hai vế một cặp nối, hai ô liền nhau của câu sắp xếp, lựa chọn đúng
@@ -870,15 +884,16 @@ assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
   assert.deepEqual(thuLo([tim("Sắp xếp các việc nhóm làm tiếp theo"), gia(khac, "Đối chiếu những gì thấy được với kịch bản rồi sửa lệnh ở chỗ sóc chưa làm đúng kịch bản.")]), ["Đối chiếu những gì thấy được với kịch bản → Sửa lệnh ở chỗ sóc chưa làm đúng kịch bản"]);
   assert.deepEqual(thuLo([tim("nguồn điện và bộ phận nào nữa?"), gia(khac, "Mô hình có động cơ và hệ truyền động.")]), ["Động cơ và hệ truyền động"]); }
 
-/* ---------- không gần trùng câu của kho Tin học và Công nghệ lớp 4 và kho cuối kì I lớp 5 (lời giao việc; Rút ra N25, như tests/tincn5-ck1.js):
-   đề bài cùng lựa chọn, ô nối, ô sắp xếp có từ 4 cặp hai âm tiết liền nhau chung với một câu của data/banks/4-tincn.js hay của tincn5-ck1-* và số
+/* ---------- không gần trùng câu của kho Tin học, Công nghệ lớp 4 và kho cuối kì I lớp 5 (lời giao việc; Rút ra N25, như tests/tin-congnghe5-ck1.js):
+   đề bài cùng lựa chọn, ô nối, ô sắp xếp có từ 4 cặp hai âm tiết liền nhau chung với một câu của data/banks/4-tin.js, 4-congnghe.js hay của
+   tin5-ck1-*, congnghe5-ck1-* và số
    cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Bỏ cách hỏi chung (CUM), cặp của nhãn chủ đề và cặp có ở từ 3% số câu đem so. ---------- */
 {
   const CUM = ["mỗi ý sau đúng hay sai", "nào sau đây", "dưới đây", "bạn nên làm gì", "theo đúng thứ tự", "sắp xếp các việc", "khối lệnh ở hình", "chạy khối lệnh"];
   const cap2 = (s) => { let t = low(s); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => !c.includes("|")); };
   const cauCua = (file, f) => BANKS.filter((b) => b.file === file && f(b)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));
-  const cu = cauCua("4-tincn.js", () => true).concat(cauCua(FILE, (b) => b.id.startsWith("tincn5-ck1-"))), ca = cu.concat(kho), df = {};
+  const cu = ["4-tin.js", "4-congnghe.js"].flatMap((f) => cauCua(f, () => true)).concat(MON.flatMap((S) => cauCua(S.file, (b) => b.id.startsWith(S.m + "5-ck1-")))), ca = cu.concat(kho), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || [], q.l || [], q.r || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
   const P4 = cu.map((p) => [p, capAm(p)]);
@@ -897,7 +912,7 @@ const boDau = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").
 const GOP = ["ket noi tri thuc", "khi bam vao"].sort((a, b) => b.length - a.length).map((g, i) => [" " + g + " ", " g" + i + " "]);
 // nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần (các vòng lặp lồng nhau gọi lại trên cùng chữ; kết quả như cũ)
 const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
-// tra nhanh chuỗi k từ (như tests/tincn5-ck1.js)
+// tra nhanh chuỗi k từ (như tests/tin-congnghe5-ck1.js)
 const traChu = (() => {
   const bam = (w, k) => {
     const A = new Uint32Array(w.length), B = new Uint32Array(w.length), n = Math.max(0, w.length - k + 1), H = new Float64Array(n);
@@ -920,7 +935,7 @@ const traChu = (() => {
 })();
 const khongDau = nhoChuoi((s) => { let t = " " + boDau(s) + " "; GOP.forEach(([a, b]) => { while (t.includes(a)) t = t.replace(a, b); });
   return t.trim().split(" ").map((w) => (/^g\d+$/.test(w) ? w : w.replace(/[aeiouy]+/g, "a"))).join(" "); });
-const TU_CHUNG = [...CHU_DE.map((t) => t.replace(/^(Tin học|Công nghệ) · /, "")), "Cấu trúc tuần tự", "Cấu trúc lặp", "Thực hành sử dụng lệnh lặp",
+const TU_CHUNG = [...CHU_DE, "Cấu trúc tuần tự", "Cấu trúc lặp", "Thực hành sử dụng lệnh lặp",
   "Cấu trúc rẽ nhánh", "Sử dụng biến trong chương trình", "Sử dụng biểu thức trong chương trình", "Từ kịch bản đến chương trình",
   "Lắp ráp mô hình xe điện chạy bằng pin", "Mô hình máy phát điện gió", "Mô hình điện mặt trời", "Giải quyết vấn đề với sự trợ giúp của máy tính", "Thủ công kĩ thuật",
   "Làm sản phẩm thủ công theo video hướng dẫn", "Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5", "mỗi ý sau đúng hay sai", "lặp lại cho đến khi",
@@ -940,10 +955,11 @@ if (SACH.length) {
 
 /* ---------- trùng ý với các kho khác (Rút ra N21): chuỗi 8 từ liền nhau trùng câu của kho khác, cả câu riêng của các đề ngẫu nhiên ---------- */
 {
-  const khac = BANKS.filter((b) => b.file !== FILE || b.id.startsWith("tincn5-ck1-")).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
+  const khac = BANKS.filter((b) => !MON.some((S) => S.file === b.file) || /^(tin|congnghe)5-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
   const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, k)))].flatMap((c) => traChu.loc(khac, c).map((o) => `${ten.get(q)} ~ ${o.id}: ${c}`)));
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n + " câu đã tính lại hoặc đọc lại hình (" + DE.map((id) => bank(id).questions.length).join(" + ") + " câu của " + DE.length + " đề cố định, " + mine.length + " câu riêng Phiên BS5-tincn); kho " + kho.length + " câu, " + kho.filter((q) => q.svg).length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề (" + CHU_DE.filter((t) => t.startsWith("Tin học")).length + " Tin học, " + CHU_DE.filter((t) => t.startsWith("Công nghệ")).length + " Công nghệ); đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn.");
-console.log("TINCN5 CK2 OK");
+console.log(n + " câu đã tính lại hoặc đọc lại hình; " + kho.filter((q) => q.svg).length + " hình; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn của hai kho.");
+MON.forEach((S) => console.log(`${S.mon}: kho ${S.kho.length} câu (${[S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ")} câu của hai đề cố định, ${S.mine.length} câu riêng Phiên BS5-tincn), ma trận ${S.muc.join(" – ")} trên ${Object.keys(S.p.pool.matrix).length} chủ đề.`));
+console.log("TIN-CONGNGHE5 CK2 OK");

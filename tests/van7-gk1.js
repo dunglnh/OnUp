@@ -423,7 +423,7 @@ assert.ok(kho.every((q) => ["mc", "tf4", "fill", "essay"].includes(q.type)), "ch
 // gọi người làm bài là «bạn» (trừ lời dẫn trong ngoặc), lời giải không nói “ý thứ hai”, “phương án A” (app xáo ý, phương án)
 kho.forEach((q) => assert.ok(!/(của em|(?<![Cc]ác )em hãy|Em hãy|theo em|Theo em|em chọn|(^|[\s(])em (có|nên|cần)\b)/.test([q.q, q.x].concat(q.o || [], (q.rubric || []).map((r) => r.c)).join(" ").replace(/«[^»]*»|“[^”]*”/g, "")), "gọi người làm bài là «bạn»: " + ten.get(q)));
 kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn|đáp án) (thứ|số) (nhất|hai|ba|tư|\d)|(phương án|đáp án) [A-D]\b/i.test([q.x].concat(q.o || []).join(" ")), "nhắc vị trí của ý, phương án: " + ten.get(q)));
-// đáp án đúng không dài hơn hẳn các lựa chọn sai (ngưỡng như tests/tincn4-ck2.js); các lựa chọn không trùng nhau; ba lựa chọn sai không
+// đáp án đúng không dài hơn hẳn các lựa chọn sai (ngưỡng như tests/tin-congnghe4-ck2.js); các lựa chọn không trùng nhau; ba lựa chọn sai không
 // cùng mở đầu một chữ mà đáp án thì không
 const mcs = kho.filter((q) => q.type === "mc");
 mcs.forEach((q) => {

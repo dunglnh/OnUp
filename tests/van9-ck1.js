@@ -1,4 +1,4 @@
-// Kiểm tra ngân hàng Ngữ văn 9 cuối kì I của Phiên N9-ck1-van (data/banks/9-van.js, van9-ck1-*), theo mẫu tests/tincn4-ck2.js.
+// Kiểm tra ngân hàng Ngữ văn 9 cuối kì I của Phiên N9-ck1-van (data/banks/9-van.js, van9-ck1-*), theo mẫu tests/tincn4-ck2.js (nay là tests/tin-congnghe4-ck2.js).
 // Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên. Số câu, số đề lấy từ danh mục (không ghi cứng); ma trận 10 – 8 – 7 như mọi kho
 // lớp 9 (đoạn “Chung của các phiên lớp 9” của docs/KE-HOACH-NOI-DUNG.md).
 // Đọc lại luật thơ bằng code: số tiếng mỗi dòng (song thất lục bát 7-7-6-8, lục bát 6-8, thất ngôn 7), thanh bằng – trắc và vần của
@@ -163,7 +163,7 @@ assert.ok(kho.every((q) => ["mc", "tf4", "fill", "essay"].includes(q.type)), "ch
 kho.forEach((q) => assert.ok(!/(của em|(?<![Cc]ác )em hãy|Em hãy|theo em|Theo em|em chọn)\b/.test([q.q, q.x].concat(q.o || [], (q.rubric || []).map((r) => r.c)).join(" ").replace(/«[^»]*»|“[^”]*”/g, "")), "gọi người làm bài là «bạn» (trừ lời dẫn trong ngoặc kép): " + ten.get(q)));
 // lời giải không nói “ý thứ hai”, “phương án A”: app xáo ý, phương án
 kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), "lời giải nhắc vị trí của ý: " + ten.get(q)));
-// đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2; ngưỡng như tests/tincn4-ck2.js); các lựa chọn không trùng nhau
+// đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2; ngưỡng như tests/tin-congnghe4-ck2.js); các lựa chọn không trùng nhau
 kho.filter((q) => q.type === "mc").forEach((q) => {
   const m = Math.max(...q.o.slice(1).map((o) => o.length));
   assert.ok(q.o[0].length <= Math.max(1.2 * m, m + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + ten.get(q));
