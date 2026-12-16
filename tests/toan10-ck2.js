@@ -801,11 +801,12 @@ const menhDeBaBan = (s, ten, Om) => { let m; const P = (f) => xs(Om, f), vt = (p
   if ((m = /^Xác suất để (\S+) và (\S+) ngồi cạnh nhau bằng (.+)$/.exec(s))) return eq(P((p) => Math.abs(vt(p, m[1]) - vt(p, m[2])) === 1), fr(m[3]));
   if ((m = /^Xác suất để (\S+) không ngồi ở ghế đầu bên trái bằng (.+)$/.exec(s))) return eq(P((p) => p[0] !== m[1]), fr(m[2]));
   throw new Error("không hiểu mệnh đề: " + s); };
-// máy bán nước: không gian mẫu là các lá của sơ đồ hình cây
-const menhDeNuoc = (s, la) => { let m; const P = (f) => xs(la, f), co = (l, x) => l.some((y) => y.toLowerCase() === x);
+// chọn phương tiện rồi chọn buổi tham quan: không gian mẫu là các lá của sơ đồ hình cây (lá = [phương tiện, buổi])
+const menhDeThamQuan = (s, la) => { let m; const P = (f) => xs(la, f), la_ = (x) => x.toLowerCase();
   if ((m = /^Không gian mẫu có (\d+) phần tử$/.exec(s))) return la.length === +m[1];
-  if ((m = /^Xác suất để \S+ chọn được (?:vị|cốc) (\S+) bằng (.+)$/.exec(s))) return eq(P((l) => co(l, m[1])), fr(m[2]));
-  if ((m = /^Xác suất để \S+ chọn được cốc (\S+) vị (\S+) bằng (.+)$/.exec(s))) return eq(P((l) => co(l, m[1]) && co(l, m[2])), fr(m[3]));
+  if ((m = /^Xác suất để \S+ đi (.+) và tham quan buổi (\S+) bằng (.+)$/.exec(s))) return eq(P((l) => la_(l[0]) === m[1] && la_(l[1]) === m[2]), fr(m[3]));
+  if ((m = /^Xác suất để \S+ đi (.+) bằng (.+)$/.exec(s))) return eq(P((l) => la_(l[0]) === m[1]), fr(m[2]));
+  if ((m = /^Xác suất để \S+ tham quan buổi (\S+) bằng (.+)$/.exec(s))) return eq(P((l) => la_(l[1]) === m[1]), fr(m[2]));
   throw new Error("không hiểu mệnh đề: " + s); };
 // biến cố về số chấm của một con xúc xắc viết bằng lời
 const bienCoXX = (s) => { let m; s = s.replace(/^“|”$/g, "");
@@ -856,7 +857,7 @@ const CHECKS = [
   { has: "Cho tam thức bậc hai f(x) = x² − 2x − 8. Mỗi ý", right: (q) => { const P = daThuc(q, /f\(x\) = (.+)\. Mỗi/); return q.o.map((s) => menhDeTT2(s, P)); } },
   { has: "Tập nghiệm của bất phương trình x² − 5x ≥ 0 là", right: (q) => tapBPT(q, /bất phương trình (.+) là$/) },
   { has: "Cho tam thức bậc hai f(x) = x² + 10x + 25. Mỗi ý", right: (q) => { const P = daThuc(q, /f\(x\) = (.+)\. Mỗi/); return q.o.map((s) => menhDeTT2(s, P)); } },
-  { has: "Tam thức bậc hai f(x) = x² − 5x + 4 nhận giá trị âm khi và chỉ khi", right: (q) => { const P = daThuc(q, /f\(x\) = (.+) nhận giá trị/);
+  { has: "Tam thức bậc hai f(x) = x² − 9x + 14 nhận giá trị âm khi và chỉ khi", right: (q) => { const P = daThuc(q, /f\(x\) = (.+) nhận giá trị/);
     return theo(q, /^(.+)$/, (k) => thuTap((x) => pEval(P, x).n < 0, tapBDT(k[1]), nghiem(P))); } },
   { has: "Tập xác định của hàm số y = √(x² − 7x + 6) là", right: (q) => txd(q, /hàm số y = (.+) là$/) },
   // Bài 18. Phương trình quy về phương trình bậc hai
@@ -868,7 +869,7 @@ const CHECKS = [
   { has: "Đường thẳng OM có phương trình tổng quát là", right: (q) => { const M = vec(/điểm M(\(.+?\))/.exec(q.q)[1]); return theo(q, /^(.+)$/, (k) => { const d = dt(k[1]); return thuocDT([F(0), F(0)], d) && thuocDT(M, d); }); } },
   { has: "đường thẳng đi qua điểm M(3; −2) và song song với trục hoành", right: (q) => { const M = vec(/điểm M(\(.+?\))/.exec(q.q)[1]); return theo(q, /^(.+)$/, (k) => { const d = dt(k[1]); return thuocDT(M, d) && d[0].n === 0 && d[1].n !== 0; }); } },
   // Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách
-  { has: "hai đường thẳng d₁: x − 2y + 3 = 0 và d₂: 2x + y − 4 = 0 cắt nhau tại I", right: (q) => { const m = /d₁: (.+ = 0) và d₂: (.+ = 0) cắt nhau/.exec(q.q), d1 = dt(m[1]), d2 = dt(m[2]), Ox = [F(0), F(1), F(0)];
+  { has: "hai đường thẳng d₁: x − y − 1 = 0 và d₂: x + y − 7 = 0 cắt nhau tại I", right: (q) => { const m = /d₁: (.+ = 0) và d₂: (.+ = 0) cắt nhau/.exec(q.q), d1 = dt(m[1]), d2 = dt(m[2]), Ox = [F(0), F(1), F(0)];
     const A = giaoDT(d1, Ox), B = giaoDT(d2, Ox), I = giaoDT(d1, d2); assert.ok(I[1].n !== 0, "ba đường thẳng phải tạo thành tam giác");
     const S = div(mul(sub(A[0], B[0]), I[1]), F(2)); return S.n < 0 ? neg(S) : S; } },
   { has: "d₁: 2x − y + 1 = 0 và d₂: mx + y − 1 = 0 (m là tham số). Có hai giá trị của m", right: (q) => { const d1 = dt(/d₁: (.+ = 0) và d₂/.exec(q.q)[1]); assert.ok(/d₂: mx \+ y − 1 = 0/.test(q.q) && /bằng 45°/.test(q.q));
@@ -881,18 +882,18 @@ const CHECKS = [
     const t = div(add(add(mul(d[0], A[0]), mul(d[1], A[1])), d[2]), add(mul(d[0], d[0]), mul(d[1], d[1]))), H = [sub(A[0], mul(t, d[0])), sub(A[1], mul(t, d[1]))];
     assert.ok(gan(vLen(vSub(H, A)), kcDT(A, d))); return theo(q, /^M(\(.+\))$/, (k) => vEq(vec(k[1]), H)); } },
   // Bài 21. Đường tròn trong mặt phẳng toạ độ
-  { has: "Đường tròn (C): x² + y² − 4x + 6y − 3 = 0 có tâm I và bán kính R là", right: (q) => { const C = tron(/\(C\): (.+) có tâm/.exec(q.q)[1]);
+  { has: "Đường tròn (C): x² + y² − 8x + 2y + 8 = 0 có tâm I và bán kính R là", right: (q) => { const C = tron(/\(C\): (.+) có tâm/.exec(q.q)[1]);
     return theo(q, /^I\((.+); (.+)\), R = (.+)$/, (k) => eq(fr(k[1]), C.I[0]) && eq(fr(k[2]), C.I[1]) && gan(toNum(ev(k[3])) ** 2, C.R2)); } },
   { has: "Cho đường tròn (C): x² + y² + 2x − 4y − 20 = 0. Mỗi ý", right: (q) => { const C = tron(/\(C\): (.+)\. Mỗi/.exec(q.q)[1]); return q.o.map((s) => menhDeTron2(s, C)); } },
   { has: "Phương trình nào dưới đây là phương trình của một đường tròn?", right: (q) => theo(q, /^(.+)$/, (k) => { let C; try { C = tron(k[1]); } catch (e) { return false; } return C.R2.n > 0; }) },
-  { has: "đường thẳng Δ: 3x − 4y + 20 = 0 cắt đường tròn (C): (x − 1)² + (y − 2)² = 25", right: (q) => { const d = dt(/Δ: (.+ = 0) cắt/.exec(q.q)[1]), C = tron(/\(C\): (.+) tại hai điểm/.exec(q.q)[1]);
+  { has: "đường thẳng Δ: 4x − 3y − 4 = 0 cắt đường tròn (C): (x + 2)² + (y − 1)² = 25", right: (q) => { const d = dt(/Δ: (.+ = 0) cắt/.exec(q.q)[1]), C = tron(/\(C\): (.+) tại hai điểm/.exec(q.q)[1]);
     const h = kcDT(C.I, d), r2 = sub(C.R2, mul(h, h)); assert.ok(isR(h) && r2.n > 0, "đường thẳng cắt đường tròn tại hai điểm"); return mul(F(2), sqrt(r2)); } },
   { has: "Đường tròn có tâm I(−3; 1) và đi qua điểm A(1; 4) có phương trình là", right: (q) => { const I = vec(/tâm I(\(.+?\))/.exec(q.q)[1]), A = vec(/điểm A(\(.+?\))/.exec(q.q)[1]), R2 = vDot(vSub(A, I), vSub(A, I));
     return theo(q, /^(.+)$/, (k) => { const C = tron(k[1]); return vEq(C.I, I) && eq(C.R2, R2); }); } },
   { has: "Đường tròn đi qua ba điểm O(0; 0), A(6; 0), B(0; 8) có phương trình là", right: (q) => { const D = [...q.q.matchAll(/[A-Z](\(−?\d+; −?\d+\))/g)].map((m) => vec(m[1])); assert.equal(D.length, 3);
     return theo(q, /^(.+)$/, (k) => { const C = tron(k[1]); return C.R2.n > 0 && D.every((P) => p2Eval(C.P, P).n === 0); }); } },
   // Bài 22. Ba đường conic
-  { has: "Hypebol (H): x²/9 − y²/7 = 1 có hai tiêu điểm là", right: (q) => { const K = conic(/\(H\): (.+) có hai/.exec(q.q)[1]); assert.equal(K.loai, "hypebol"); const c = toNum(sqrt(K.c2));
+  { has: "Hypebol (H): x²/40 − y²/24 = 1 có hai tiêu điểm là", right: (q) => { const K = conic(/\(H\): (.+) có hai/.exec(q.q)[1]); assert.equal(K.loai, "hypebol"); const c = toNum(sqrt(K.c2));
     return theo(q, /^F₁\((.+); (.+)\), F₂\((.+); (.+)\)$/, (k) => gan(ev(k[1]), -c) && gan(ev(k[2]), 0) && gan(ev(k[3]), c) && gan(ev(k[4]), 0)); } },
   { has: "Điểm nào dưới đây là một tiêu điểm của elip (E): x²/90 + y²/9 = 1?", right: (q) => { const K = conic(/\(E\): (.+)\?$/.exec(q.q)[1]); assert.equal(K.loai, "elip"); const c = toNum(sqrt(K.c2));
     return theo(q, /^\((.+); (.+)\)$/, (k) => gan(ev(k[2]), 0) && gan(Math.abs(toNum(ev(k[1]))), c)); } },
@@ -937,8 +938,9 @@ const CHECKS = [
   { has: "Trên một đường tròn cho 6 điểm phân biệt. Mỗi ý", right: (q) => { const [n] = soTrongDe(q, /cho (\d+) điểm phân biệt/); return q.o.map((s) => menhDeDinh(s, n)); } },
   { has: "Một lớp có 25 học sinh. Giáo viên chọn 3 học sinh vào nhóm trực nhật", right: (q) => { const [n, k] = soTrongDe(q, /có (\d+) học sinh\. Giáo viên chọn (\d+) học sinh/); return toHop(day(1, n), k).length; } },
   { has: "Một giải cờ vua có 10 kì thủ", right: (q) => { const [n] = soTrongDe(q, /có (\d+) kì thủ/); return tich(day(1, n), day(1, n)).filter(([a, b]) => a !== b).length; } },
-  { has: "Một đa giác lồi có tất cả 20 đường chéo", right: (q) => { const [d] = soTrongDe(q, /có tất cả (\d+) đường chéo/);
-    const ok = day(3, 60).filter((n) => toHop(day(1, n), 2).filter(([a, b]) => b - a !== 1 && b - a !== n - 1).length === d); assert.equal(ok.length, 1); return ok[0]; } },
+  { has: "Cần chọn ra 3 cặp nhảy, mỗi cặp gồm một bạn nam và một bạn nữ", right: (q) => { const [a, b, k] = soTrongDe(q, /có (\d+) bạn nam và (\d+) bạn nữ\. Cần chọn ra (\d+) cặp nhảy/);
+    // liệt kê mọi bộ k cặp (nam; nữ) không xếp thứ tự, không bạn nào ở hai cặp
+    return toHop(tich(day(1, a), day(1, b)), k).filter((c) => new Set(c.map((p) => p[0])).size === k && new Set(c.map((p) => p[1])).size === k).length; } },
   { has: "xếp 4 bạn nam và 2 bạn nữ thành một hàng ngang sao cho 2 bạn nữ đứng cạnh nhau?", right: (q) => { const [a, b] = soTrongDe(q, /xếp (\d+) bạn nam và (\d+) bạn nữ/); assert.equal(b, 2);
     return hoanVi(day(1, a + b)).filter((p) => Math.abs(p.indexOf(a + 1) - p.indexOf(a + 2)) === 1).length; } },
   { has: "cho 6 đường thẳng song song với nhau và 5 đường thẳng song song khác", right: (q) => { const [m, n] = soTrongDe(q, /cho (\d+) đường thẳng song song với nhau và (\d+) đường thẳng song song khác/); return toHop(day(1, m), 2).length * toHop(day(1, n), 2).length; } },
@@ -958,8 +960,8 @@ const CHECKS = [
   { has: "Trong khai triển (a + b)⁵ theo công thức nhị thức Newton, hệ số của ab⁴ là", right: (q) => { const n = soSup(/\(a \+ b\)([⁴⁵])/.exec(q.q)[1]);
     // đếm các tích (chọn a hoặc b ở mỗi nhân tử) có đúng một a
     return theoSo(q, tich(...Array.from({ length: n }, () => ["a", "b"])).filter((t) => t.filter((x) => x === "a").length === 1).length); } },
-  { has: "Khi khai triển tích (a + b)(a + b)(a + b)", right: (q) => { const t = tich(["a", "b"], ["a", "b"], ["a", "b"]); assert.ok(q.q.includes("ta được " + t.length + " tích"));
-    return theoSo(q, t.filter((x) => x.filter((y) => y === "a").length === 1).length); } },
+  { has: "Khi khai triển tích (a + b)(a + c)(a + d)", right: (q) => { const t = tich(["a", "b"], ["a", "c"], ["a", "d"]); assert.ok(q.q.includes("ta được " + t.length + " tích"));
+    return theoSo(q, t.filter((x) => x.filter((y) => y === "a").length === 2).length); } },
   { has: "Biết (1 + x)⁵ = a₀ + a₁x + a₂x² + a₃x³ + a₄x⁴ + a₅x⁵. Tính a₁ + a₂.", right: (q) => { const P = daThuc0("(1 + x)⁵"); return add(P[1], P[2]); } },
   { has: "Tìm hệ số của x³ trong khai triển của (1 − 2x)⁵.", right: (q) => daThuc0(/khai triển của (\(.+?\)[⁴⁵])\.$/.exec(q.q)[1])[3] },
   { has: "Rút gọn biểu thức (x + 1)⁵ − (x − 1)⁵, ta được", right: (q) => { const f = hs(/biểu thức (.+), ta được/.exec(q.q)[1]); return theo(q, /^(.+)$/, (k) => rfEq(hs(k[1]), f)); } },
@@ -981,10 +983,10 @@ const CHECKS = [
     return theo(q, /^\{(.+)\}$/, (k) => cungTap(k[1].split("; ").map(Number), A)); } },
   { has: "Xác suất nảy mầm của mỗi hạt giống trong một lô là 0,85", right: (q) => { const p = fr(/là (0,\d+)\./.exec(q.q)[1]), [n] = soTrongDe(q, /gieo (\d+ \d+) hạt/); return mul(p, F(n)); } },
   { has: "có ít nhất một chữ số 7 là", right: (q) => theoPS(q, xs(day(1, 100), (n) => String(n).includes("7"))) },
-  { has: "Hộp thứ nhất chứa bốn tấm thẻ", right: (q) => { const m = /lần lượt có các số ((?:\d, )+\d); hộp thứ hai chứa \S+ tấm thẻ, trên đó lần lượt có các số ((?:\d, )+\d)\./.exec(q.q);
-    return xs(tich(m[1].split(", ").map(Number), m[2].split(", ").map(Number)), ([a, b]) => (a + b) % 3 === 0); } },
+  { has: "rút ngẫu nhiên một lá phiếu trong năm lá phiếu ghi các số", right: (q) => { const L = /lá phiếu ghi các số ((?:\d, )+\d)\./.exec(q.q)[1].split(", ").map(Number), [k] = soTrongDe(q, /lớn hơn (\d+)\.$/);
+    assert.equal(L.length, 5); assert.ok(/gieo một con xúc xắc cân đối/.test(q.q)); return xs(tich(day(1, 6), L), ([a, b]) => a * b > k); } },
   // Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
-  { has: "Một hộp có 10 bóng đèn, trong đó có 3 bóng bị hỏng", right: (q) => { const [n, h, k] = soTrongDe(q, /có (\d+) bóng đèn, trong đó có (\d+) bóng bị hỏng\. Lấy ngẫu nhiên đồng thời (\d+) bóng/);
+  { has: "Một hộp có 13 bóng đèn, trong đó có 4 bóng bị hỏng", right: (q) => { const [n, h, k] = soTrongDe(q, /có (\d+) bóng đèn, trong đó có (\d+) bóng bị hỏng\. Lấy ngẫu nhiên đồng thời (\d+) bóng/);
     return xs(toHop(day(1, n), k), (c) => c.every((x) => x > h)); } },
   { has: "Xếp ngẫu nhiên 3 bạn nam và 3 bạn nữ thành một hàng ngang", right: (q) => xs(hoanVi([1, 2, 3, 4, 5, 6]), (p) => p.every((x, i) => !i || (x <= 3) !== (p[i - 1] <= 3))) },
   { has: "Ở một máy bán nước tự động, bạn Bình chọn ngẫu nhiên", right: (q) => { const c = doc(q, docCay, "sơ đồ hình cây"); assert.deepEqual(c.cong, ["Cỡ cốc", "Vị"]);
@@ -999,7 +1001,8 @@ const CHECKS = [
     return xs(toHop(day(1, n), k), (c) => c.some((x) => x <= h)); } },
   { has: "Một nhóm tình nguyện viên có 9 người, trong đó có 4 người biết tiếng Anh", right: (q) => { const [n, e, k, d] = soTrongDe(q, /có (\d+) người, trong đó có (\d+) người biết tiếng Anh\. Chọn ngẫu nhiên (\d+) người.*có đúng (\d+) người/);
     return xs(toHop(day(1, n), k), (c) => c.filter((x) => x <= e).length === d); } },
-  { has: "Bạn Chi chọn cỡ cốc rồi chọn vị nước", right: (q) => { const c = doc(q, docCay, "sơ đồ hình cây"); return q.o.map((s) => menhDeNuoc(s, c.la)); } },
+  { has: "Chi chọn ngẫu nhiên phương tiện đi (xe đạp hoặc xe buýt) rồi chọn ngẫu nhiên một buổi tham quan", right: (q) => { const c = doc(q, docCay, "sơ đồ hình cây"); assert.deepEqual(c.cong, ["Phương tiện", "Buổi"]);
+    return q.o.map((s) => menhDeThamQuan(s, c.la)); } },
   { has: "Chọn ngẫu nhiên 4 đỉnh trong 8 đỉnh của một hình bát giác đều", right: (q) => { const P = day(0, 7).map((i) => [Math.cos(i * Math.PI / 4), Math.sin(i * Math.PI / 4)]);
     const hcn = (c) => { const v = c.map((i) => P[i]); // tứ giác (đỉnh theo thứ tự trên đường tròn) có bốn góc vuông
       return v.every((p, i) => { const a = v[(i + 3) % 4], b = v[(i + 1) % 4]; return Math.abs((a[0] - p[0]) * (b[0] - p[0]) + (a[1] - p[1]) * (b[1] - p[1])) < 1e-9; }); };
@@ -1239,7 +1242,7 @@ const DA_XEM = [
   "gk2-ngau-nhien#18 → ck2-de2#4: ∪ 5 +∞", "ck2-de2#4 → gk2-ngau-nhien#18: ∪ 5 +∞", "ck2-de2#5 → gk2-de2#8: f x >", "ck2-de2#5 → gk2-de2#8: x > 0",
   "ck2-de2#5 → gk2-de2#8: > 0 với", "ck2-de2#5 → gk2-de2#8: 0 với mọi", "ck2-de2#5 → gk2-de2#8: với mọi x", "ck2-de2#5 → gk2-de2#8: mọi x ∈",
   "ck2-de2#5 → gk2-de2#8: x ∈ ℝ", "ck2-de2#5 → gk2-ngau-nhien#15: f x <", "ck2-de2#5 → gk2-ngau-nhien#15: x < 0", "ck2-de2#5 → gk2-ngau-nhien#15: mọi x ≠",
-  "ck2-de2#6 → gk2-ngau-nhien#21: 1", "gk2-ngau-nhien#31 → ck2-de2#7: 5x − 2y", "ck2-de2#7 → gk2-ngau-nhien#31: 5x − 2y", "ck2-de2#8 → gk2-de1#18: 45",
+  "ck2-de2#6 → gk2-ngau-nhien#21: 1", "ck2-de2#8 → gk2-de1#18: 45",
   "ck2-de2#8 → gk2-de2#17: 3", "ck2-de2#8 → gk2-ngau-nhien#34: + 1 =", "ck2-de2#8 → gk2-ngau-nhien#34: 1 = 0", "ck2-de2#8 → gk2-ngau-nhien#35: 2",
   "gk2-de1#21 → ck2-de2#9: x² + y²", "gk2-de1#21 → ck2-de2#9: + y² −", "gk2-de2#21 → ck2-de2#9: x² + y²", "gk2-de2#21 → ck2-de2#9: + y² −",
   "ck2-de2#9 → gk2-ngau-nhien#43: 9", "ck2-de1#9 → ck2-de2#9: x² + y²", "ck2-de1#9 → ck2-de2#9: + y² −", "ck2-de1#10 → ck2-de2#9: x² + y²",
