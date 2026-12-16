@@ -1262,7 +1262,7 @@ Không tính: logo (chữ o và mũ `--sun` 1,78:1 trên giấy; logo được m
 | Tên app | Khớp | `name` “OnUp - Ôn luyện mỗi ngày” (gạch nối, PO chốt 16/12/2026), `short_name` “OnUp” dưới biểu tượng |
 | Manifest | Lệch | còn khai `icons/icon.svg` (chữ ô, `sizes: "any"`) là biểu tượng app (X94) |
 
-Thử trên điện thoại: các bước cho chủ app (iPhone: Safari, Thêm vào Màn hình chính, còn biểu tượng cũ thì xóa rồi thêm lại; Android: biểu tượng tròn của bản maskable) ghi ở Pull Request của lượt này.
+Thử trên điện thoại: các bước cho chủ app (iPhone: Safari, Thêm vào Màn hình chính, còn biểu tượng cũ thì xóa rồi thêm lại; Android: biểu tượng tròn của bản maskable; máy tính: biểu tượng khi cài app, để xác nhận X94) ghi ở PR #472.
 
 ### Ba ghi nhận PO nhờ xem lại (16/12/2026)
 
