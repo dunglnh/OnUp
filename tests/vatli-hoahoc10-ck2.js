@@ -435,7 +435,7 @@ const CHECKS = [
     const [F] = so(q.q, "một lực # N"), [l] = so(q.q, "cách trục van # m"), [a] = so(q.q, "một góc #°"); coX(q, "d = " + vn(l) + " · sin " + vn(a) + "°"); return F * l * Math.sin((a * Math.PI) / 180); } },
   { id: "vl1", has: "Một xe nâng điện nâng một kiện gạch", right: (q) => {
     const [m] = so(q.q, "(khối lượng # kg)"), [h, t1] = so(q.q, "lên độ cao # m hết # s"), [t2] = so(q.q, "thêm # s"); return (m * G(q) * h) / (t1 + t2); } },
-  { id: "vl1", has: "quả bóng tennis khối lượng", right: (q) => { const [m] = so(q.q, "khối lượng # g"), [v] = so(q.q, "tốc độ # km/h"); return 0.5 * (m / 1000) * (v / 3.6) ** 2; } },
+  { id: "vl1", has: "quả bóng chuyền khối lượng", right: (q) => { const [m] = so(q.q, "khối lượng # g"), [v] = so(q.q, "tốc độ # km/h"); return 0.5 * (m / 1000) * (v / 3.6) ** 2; } },
   { id: "vl1", has: "Một cần trục ở bến cảng", right: (q) => {
     const [P] = so(q.q, "công suất tiêu thụ # kW"), [H] = so(q.q, "hiệu suất #%"), [m] = so(q.q, "khối lượng # tấn"), [h] = so(q.q, "lên cao # m");
     return (m * 1000 * G(q) * h) / ((H / 100) * P * 1000); } },
@@ -484,8 +484,9 @@ const CHECKS = [
     const [h2] = so(q.o[3], "độ sâu # m"); coY(q, 3, /tăng lên gấp đôi\.$/); assert.equal(h2, 2 * h, "ý d: độ sâu gấp đôi");
     return [yGan(q.o[0], "đó là # Pa", pn), yGan(q.o[1], "là # Pa", pa + pn), yGan(q.o[2], "lực ép # N", pn * S), gan(pa + rho * g * h2, 2 * (pa + pn))]; } },
   /* ----- Vật lí, Đề 2 ----- */
-  { id: "vl2", has: "khớp khuỷu tay O", right: (q) => {
-    const [d1] = so(q.q, "theo phương thẳng đứng tại điểm cách O # cm"), [P, d2] = so(q.q, "quả tạ nặng # N đặt cách O # cm"); return (P * d2) / d1; } },
+  { id: "vl2", has: "Thanh chắn (barie)", right: (q) => {
+    const [P, d1] = so(q.q, "Thanh nặng # N, trọng tâm của thanh cách O # m"), [d2] = so(q.q, "cách O # m, người ta gắn một đối trọng");
+    assert.ok(/ở phía bên kia O/.test(q.q), "đối trọng ở phía bên kia trục quay"); return (P * d1) / d2; } },
   { id: "vl2", has: "chạy thẳng đều lên một con dốc", right: (q) => {
     const [m] = so(q.q, "khối lượng # tấn"), [l, h] = so(q.q, "cứ đi # m dọc theo dốc thì lên cao thêm # m"), [v] = so(q.q, "tốc độ của xe là # km/h"), [Fc] = so(q.q, "tổng cộng # N");
     return (((m * 1000 * G(q) * h) / l + Fc) * v) / 3.6 / 1000; } },
@@ -567,8 +568,9 @@ const CHECKS = [
     const mBr = c * 1000, nCl2 = (mBr / nt.Br) / 2; coY(q, 3, /^Có thể dùng iodine thay cho chlorine/);
     return [v.get("Br").khu, yGan(q.o[1], "thu được # kg Br₂", mBr / 1000), yGan(q.o[2], "là # kg", (nCl2 * KL("Cl₂", nt)) / 1000), false]; } },
   { id: "hh1", has: "theo chiều tính acid tăng dần", right: () => ["HF", "HCl", "HBr", "HI"].join(", ") },
-  { id: "hh1", has: "hỗn hợp bột magnesium và magnesium oxide", right: (q) => {
-    const [m] = so(q.q, "Hoà tan hoàn toàn # g hỗn hợp"), [V] = so(q.q, "thoát ra # L khí H₂"), nt = ntDe(q), nMg = V / vmDe(q); ptCo(q, "Mg", "HCl"); ptCo(q, "MgO", "HCl"); return ((nMg * nt.Mg) / m) * 100; } },
+  { id: "hh1", has: "Để xác định nồng độ của một dung dịch hydrochloric acid", right: (q) => {
+    const [V0, V1] = so(q.q, "lấy # mL dung dịch đó pha loãng bằng nước cất thành # mL"), [V2, Vb, Cb] = so(q.q, "Lấy # mL dung dịch đã pha loãng cho phản ứng vừa đủ với # mL dung dịch NaOH # M"), pt = ptCo(q, "HCl", "NaOH");
+    const nHCl = ((Vb / 1000) * Cb * heSo(pt, "HCl")) / heSo(pt, "NaOH"); return (nHCl / (V2 / 1000)) * (V1 / V0); } },
   { id: "hh1", has: "thu được 2,87 g kết tủa trắng", right: (q) => {
     const [V] = so(q.q, "vào # mL dung dịch NaCl"), [m] = so(q.q, "thu được # g kết tủa"), nt = ntDe(q), n = m / KL("AgCl", nt);
     coY(q, 0, /^Kết tủa trắng thu được là silver chloride\.$/); coY(q, 2, /^Nếu thay dung dịch NaCl bằng dung dịch NaF/);
@@ -591,9 +593,12 @@ const CHECKS = [
   { id: "hh2", has: "2N₂O₅(g) → 4NO₂(g) + O₂(g)", right: (q) => { const pt = ptCo(q, "N₂O₅"), [t] = so(q.q, "sau # phút"), [c] = so(q.q, "đo được là # mol/L"); assert.ok(/Lúc đầu chưa có NO₂/.test(q.q)); return c / heSo(pt, "NO₂") / t; } },
   { id: "hh2", has: "nồng độ O₂ giảm đi 0,05 mol/L", right: (q) => { const pt = ptCo(q, "SO₂", "O₂"), [d] = so(q.q, "O₂ giảm đi # mol/L"); return "tăng " + vnf((d * heSo(pt, "SO₃")) / heSo(pt, "O₂"), 2) + " mol/L"; } },
   { id: "hh2", has: "Methanol được sản xuất", right: (q) => {
-    const pt = ptCo(q, "CO", "H₂"); assert.ok(tach(pt)[0].every((x) => x.tt === "g"), "các chất đầu đều là chất khí");
-    coY(q, 0, /^Tăng áp suất của hỗn hợp khí làm tăng tốc độ phản ứng\.$/); coY(q, 1, /^Sau phản ứng, chất xúc tác rắn bị tiêu hao/); coY(q, 2, /^Hạ nhiệt độ của hệ xuống thật thấp làm phản ứng xảy ra nhanh hơn\.$/); coY(q, 3, /^Tăng nồng độ khí hydrogen/);
-    return [true, false, false, true]; } },
+    const pt = ptCo(q, "CO", "H₂"), [t, p] = tach(pt); assert.ok(t.every((x) => x.tt === "g"), "các chất đầu đều là chất khí");
+    coY(q, 0, /^Chất xúc tác rắn được dùng ở dạng hạt nhỏ, xốp; diện tích bề mặt lớn giúp phản ứng xảy ra nhanh hơn\.$/); coY(q, 1, /^Sau phản ứng, chất xúc tác rắn bị tiêu hao/);
+    coY(q, 2, /^Chất xúc tác làm thay đổi biến thiên enthalpy của phản ứng/); coY(q, 3, /^Trong bình kín ở nhiệt độ không đổi, có thể dựa vào sự giảm áp suất của hỗn hợp khí để theo dõi tốc độ phản ứng\.$/);
+    // ý d: số phân tử khí giảm khi phản ứng xảy ra thì áp suất trong bình kín (nhiệt độ không đổi) giảm theo
+    const khi = (v) => sum(v.filter((x) => x.tt === "g").map((x) => x.k));
+    return [true, false, false, khi(t) > khi(p)]; } },
   { id: "hh2", has: "theo dõi nồng độ của chất A", essay: (q) => {
     const C = [...q.q.matchAll(/lúc (\d+) phút, (\d+,\d+) mol\/L/g)].map((m) => [+m[1], val(m[2])]); assert.equal(C.length, 4, "bảng số liệu bốn thời điểm");
     const v1 = (C[0][1] - C[1][1]) / (C[1][0] - C[0][0]), v2 = (C[2][1] - C[3][1]) / (C[3][0] - C[2][0]); assert.ok(v1 > v2, "tốc độ giảm dần");
