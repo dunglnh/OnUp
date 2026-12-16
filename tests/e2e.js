@@ -1078,14 +1078,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   /* Ngày giả lập 21/12/2026: kì cuối kì I lớp 6 bắt đầu, giữa kì I lớp 6 đã qua; cuối kì I lớp 4 còn một tuần. Kì ck1-l4 gắn
      lại đủ đề như lịch mặc định (bước "new seed banks" đã bỏ gắn một đề).
      Tab Bài ôn đọc ở bên "Làm đề như thi" (Phiên UX23a).
-     L22: học sinh lớp 4, hàng "Tin học và Công nghệ" của kì cuối kì I có các nút "Đề 1", "Đề 2", "Đề trộn" (tên hiển thị "Đề N", đề
-     ngẫu nhiên "Đề trộn" cuối hàng: Phiên UX23a; Đề 2 và đề ngẫu nhiên thêm ở Phiên N3b).
+     L22: học sinh lớp 4, hàng "Tin học" và hàng "Công nghệ" của kì cuối kì I (hai môn từ Phiên 9ad, L58; trước đó một hàng "Tin học và
+     Công nghệ") đều có các nút "Đề 1", "Đề 2", "Đề trộn" (tên hiển thị "Đề N", đề ngẫu nhiên "Đề trộn" cuối hàng: Phiên UX23a; Đề 2 và đề
+     ngẫu nhiên thêm ở Phiên N3b).
      L24: học sinh lớp 6, hàng Tiếng Anh của nhóm "Đề khác" (đề giữa kì I đã qua) ghi "Giữa kì I · Đề 1", "Giữa kì I · Đề 2",
      "Giữa kì I · Đề trộn" (Đề trộn cuối hàng; Đề 2 và đề ngẫu nhiên giữa kì I thêm ở Phiên N25b); nhóm cuối kì I vẫn ghi chữ ngắn "Đề 1",
      "Đề 2", "Đề trộn" (Đề 2 và đề ngẫu nhiên thêm ở Phiên N5); aria-label vẫn là tên đầy đủ; đề thử nghiệm (tên tự đặt) ghi nguyên tên.
-     L25: kì cuối kì I lớp 4 (1 bài IOE, 13 đề cố định, 6 đề ngẫu nhiên; Phiên N3b thêm Đề 2 và đề ngẫu nhiên của Tiếng Anh,
-     Tin học và Công nghệ; Phiên N3 thêm Đề 2 và đề ngẫu nhiên của Khoa học, Lịch sử và Địa lí) ghi "13 đề" ở đầu nhóm của bên "Làm đề như
-     thi" (đề ngẫu nhiên không tính; Phiên UX23a) và "… chủ đề · 13 đề" ở nhãn thẻ kì thi ở trang Lịch thi (Phiên UX23c, X69: đếm như tab
+     L25: kì cuối kì I lớp 4 (1 bài IOE, 15 đề cố định, 7 đề ngẫu nhiên; Phiên N3b thêm Đề 2 và đề ngẫu nhiên của Tiếng Anh,
+     Tin học và Công nghệ; Phiên N3 thêm Đề 2 và đề ngẫu nhiên của Khoa học, Lịch sử và Địa lí; Phiên 9ad tách đề Tin học và Công nghệ
+     thành đề Tin học, đề Công nghệ: 13 đề thành 15 đề) ghi "15 đề" ở đầu nhóm của bên "Làm đề như
+     thi" (đề ngẫu nhiên không tính; Phiên UX23a) và "… chủ đề · 15 đề" ở nhãn thẻ kì thi ở trang Lịch thi (Phiên UX23c, X69: đếm như tab
      Bài ôn, trước đó "13 bài ôn"; bài ôn IOE là phần tự chọn, không tính từ Phiên 9aa, L54; thẻ kì thi và link "Tất cả bài ôn cho kì này" ở
      trang "Hôm nay" đã bỏ ở Phiên UX22).
      L26: tên đề ở màn mở đề toan6-ck1-ngau-nhien (h1 và dòng nhãn), nhãn trên thẻ câu hỏi, tên kì thi trên thẻ kì thi và đầu nhóm
@@ -1116,7 +1118,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const textOf = (sel) => np.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => x.textContent.replace(/\s+/g, " ").trim()).join("|"), sel);
   f9e.l4 = { today: await np.evaluate(() => new Date().toLocaleDateString("vi")) };
   await toPractice();
-  Object.assign(f9e.l4, { tincn: await rowOf("ck1-l4", "Tin học và Công nghệ"), grpHead: await textOf('#allPractice details.grp[data-grp="ck1-l4"] summary .small') });
+  Object.assign(f9e.l4, { tin: await rowOf("ck1-l4", "Tin học"), cn: await rowOf("ck1-l4", "Công nghệ"), tincn: await rowOf("ck1-l4", "Tin học và Công nghệ"), grpHead: await textOf('#allPractice details.grp[data-grp="ck1-l4"] summary .small') });
   await np.goto(BASE + "/#/calendar"); await np.waitForSelector(".timeline");
   f9e.l4.calTags = await textOf('.ev[data-ev="ck1-l4"] .tag');
   await toPractice();
@@ -1134,8 +1136,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await np.click("#qPractice"); f9e.nb.card = await rawOf(".qcard .label");
   await nc.close();
   console.log("9e:", JSON.stringify(f9e));
-  const fix9eOK = f9e.l4.today === "21/12/2026" && f9e.l4.tincn.join() === "Đề 1,Đề 2,Đề trộn"
-    && / · 13 đề$/.test(f9e.l4.grpHead) && /\|\d+ chủ đề · 13 đề\|/.test("|" + f9e.l4.calTags + "|")
+  const fix9eOK = f9e.l4.today === "21/12/2026" && f9e.l4.tin.join() === "Đề 1,Đề 2,Đề trộn" && f9e.l4.cn.join() === "Đề 1,Đề 2,Đề trộn" && !f9e.l4.tincn.length
+    && / · 15 đề$/.test(f9e.l4.grpHead) && /\|\d+ chủ đề · 15 đề\|/.test("|" + f9e.l4.calTags + "|")
     && f9e.l6.taOther.join() === "Giữa kì I · Đề 1,Giữa kì I · Đề 2,Giữa kì I · Đề trộn" && f9e.l6.taCk1.join() === "Đề 1,Đề 2,Đề trộn" && f9e.l6.thu.join() === "Đề thử nghiệm · Các dạng câu mới"
     && f9e.l6.aria.some((x) => x.startsWith("Tiếng Anh 6 · Giữa kì I · Đề 1")) && !f9e.l6.aria.some((x) => /·.*·.*·/.test(x))
     && Object.values(f9e.nb).every((s) => /·/.test(s) && !/[^\u00a0]·/.test(s)) && f9e.nb.h1 === "Toán 6\u00a0· Cuối\u00a0kì\u00a0I\u00a0· Đề\u00a0trộn"; // tên kì giữ liền (Phiên UX24, X74)
@@ -4358,9 +4360,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   /* X34 (Phiên UX7b): trong một nhóm môn, đề có sẵn theo kì (Giữa kì I, Cuối kì I, Giữa kì II, Cuối năm), trong một kì Đề 1, Đề 2…
      rồi Đề trộn (đề ngẫu nhiên; thứ tự của Phiên UX22, tên hiển thị của Phiên UX23a); đề tự soạn (dòng ghi “· tự soạn”) sau đề có sẵn. inOrder(tên các
      dòng theo thứ tự trên màn). Nhóm môn theo lịch thi:
-     lớp 4 Toán, Tiếng Việt, Tiếng Anh, Lịch sử và Địa lí, Khoa học, Tin học và Công nghệ; lớp 6 Toán, Ngữ văn, Tiếng Anh, KHTN, Lịch sử và
-     Địa lí, GDCD, Tin học, Công nghệ; môn không có trong lịch (Thử nghiệm) cuối. */
-  const TERMS7 = ["Giữa kì I", "Cuối kì I", "Giữa kì II", "Cuối năm"], SUBJ4 = "Toán,Tiếng Việt,Tiếng Anh,Lịch sử và Địa lí,Khoa học,Tin học và Công nghệ";
+     lớp 4 Toán, Tiếng Việt, Tiếng Anh, Lịch sử và Địa lí, Khoa học, Tin học, Công nghệ (hai môn từ Phiên 9ad, L58); lớp 6 Toán, Ngữ văn,
+     Tiếng Anh, KHTN, Lịch sử và Địa lí, GDCD, Tin học, Công nghệ; môn không có trong lịch (Thử nghiệm) cuối. */
+  const TERMS7 = ["Giữa kì I", "Cuối kì I", "Giữa kì II", "Cuối năm"], SUBJ4 = "Toán,Tiếng Việt,Tiếng Anh,Lịch sử và Địa lí,Khoa học,Tin học,Công nghệ";
   // kì không có trong TERMS7 (đề thi thử vào 10 của lớp 9) đứng sau Cuối năm, như bankKey của js/app.js
   const orderKey = (t) => { const p = t.split(" · "), k = TERMS7.findIndex((m) => p.includes(m)); return /· tự soạn$/.test(t) ? [1, 0, 0, 0] : [0, k < 0 ? TERMS7.length : k, /· Đề trộn$/.test(t) ? 1 : 0, +((/· (?:Đề|Bài ôn) (\d+)$/.exec(t) || [])[1] || 0)]; };
   const inOrder = (titles) => titles.length > 0 && titles.every((t, i) => { if (!i) return true; const a = orderKey(titles[i - 1]), b = orderKey(t), j = a.findIndex((v, k) => v !== b[k]); return j < 0 || a[j] < b[j]; });
@@ -5792,16 +5794,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      360 × 740 sáng và tối, lịch mặc định (mọi kì thi như data/calendar-2026-2027.js: các bước trước có thể đã sửa kì thi, bỏ gắn đề); con
      lớp 4 Cốm và con lớp 6 Su mới tạo trong bước (con của Mẹ Bin, chưa làm bài nào). Mong đợi:
      - 27/11/2026 9:00 (IOE cấp trường 26–28/11 đang diễn ra): #today không có chữ "IOE", có "Kiểm tra cuối học kì I còn N ngày.", nút chính
-       không tới bài ôn IOE; mục tiêu đầu của thẻ Huy hiệu "Hết bài ôn · Kiểm tra cuối học kì I" · dòng nhỏ "Ôn 0/N chủ đề hoặc làm 0/13 đề"
-       (lớp 6 "… 0/16 đề"; Phiên UX23b); tab Bài ôn,
+       không tới bài ôn IOE; mục tiêu đầu của thẻ Huy hiệu "Hết bài ôn · Kiểm tra cuối học kì I" · dòng nhỏ "Ôn 0/N chủ đề hoặc làm 0/15 đề"
+       (lớp 6 "… 0/16 đề"; Phiên UX23b; lớp 4 có 15 đề cố định từ Phiên 9ad, trước đó 13); tab Bài ôn,
        bên "Ôn theo chủ đề" (mặc định, Phiên UX23a): chỉ nhóm cuối kì I mở, đứng đầu, đầu nhóm "… · N chủ đề"; các nhóm kì IOE chưa qua (cấp
        trường, xã/phường, tỉnh/thành phố, quốc gia) đứng cuối, ngay sau "Chủ đề khác", thu gọn, dòng ngày "Tự chọn <ngày> · 1 bài ôn" (nhãn
        span.tag); dòng cuối của nhóm cuối kì I là "IOE · Global Success 4" ("… 6") có nhãn "Tự chọn"; bên này có đúng một nút vàng (bài chính
-       là một chủ đề, xa thi: UX23b). Bên "Làm đề như thi": không có nhóm kì IOE; nhóm cuối kì I đứng đầu, mở, "… · 13 đề" (lớp 4), "… · 16
+       là một chủ đề, xa thi: UX23b). Bên "Làm đề như thi": không có nhóm kì IOE; nhóm cuối kì I đứng đầu, mở, "… · 15 đề" (lớp 4), "… · 16
        đề" (lớp 6), không có nút vàng.
-     - Cốm làm hết 13 đề cố định của cuối kì I, không làm ioe-4 (ghi thẳng vào kho, sáng 27/11, đúng hết): thẻ "Hôm nay bạn đã ôn xong.", "Làm thêm"
+     - Cốm làm hết 15 đề cố định của cuối kì I, không làm ioe-4 (ghi thẳng vào kho, sáng 27/11, đúng hết): thẻ "Hôm nay bạn đã ôn xong.", "Làm thêm"
        không phải bài ôn IOE; dòng chúc mừng và hàng "Đã có" có "Hết bài ôn · Kiểm tra cuối học kì I", không còn mục tiêu "Hết bài ôn"; nhóm
-       cuối kì I ở bên "Làm đề như thi" "Đã làm hết 13 đề · đúng 100%".
+       cuối kì I ở bên "Làm đề như thi" "Đã làm hết 15 đề · đúng 100%".
      - 20/1/2027 9:00 (IOE cấp tỉnh/thành phố còn 43 ngày, giữa kì II còn 54 ngày): #today của Cốm, Su "Kiểm tra giữa học kì II còn 54
        ngày.", không có "IOE"; trang quản trị (Bố Minh): "Kì thi tiếp theo · Lớp 4" là gk2-l4, "· Lớp 6" là gk2-l6; Mẹ Bin: thẻ của Cốm, báo
        cáo tuần của Cốm (mục Kì thi sắp tới: gk2-l4, ck2-l4) và #rpMsgText ("Sắp tới: Kiểm tra giữa học kì II…") không có chữ "IOE".
@@ -5912,17 +5914,151 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
         && !xe.some((y) => /^ioe/.test(y.id) || y.tag) && ce.id === `ck1-l${g}` && xe.filter((y) => y.open).map((y) => y.id).join() === `ck1-l${g}`
         && new RegExp(` · ${n} đề$`).test(ce.head) && ce.mains === 0;
     };
-    return [[4, 13], [6, 16]].every(([g, n]) => { const x = r["g" + g];
+    return [[4, 15], [6, 16]].every(([g, n]) => { const x = r["g" + g];
         return x.today.cls === "hero today" && !/IOE/.test(x.today.text) && /Kiểm tra cuối học kì I còn \d+ ngày\./.test(x.today.text) && !!x.today.go && !/ioe/.test(x.today.go)
           && new RegExp(`^${CK1}\\|\\|Ôn 0/\\d+ chủ đề hoặc làm 0/${n} đề$`).test(x.badges.goals[0]) && practiceOK(x, g, n); })
-      && r.fixed === 13 && r.done.today.cls === "done hero today" && /^Làm thêm: /.test(r.done.today.tip) && !/IOE/.test(r.done.today.text) && !/ioe/.test(r.done.today.go)
+      && r.fixed === 15 && r.done.today.cls === "done hero today" && /^Làm thêm: /.test(r.done.today.tip) && !/IOE/.test(r.done.today.text) && !/ioe/.test(r.done.today.go)
       && r.done.badges.fresh.includes(CK1) && r.done.badges.got.some((b) => b.endsWith(CK1)) && !r.done.badges.goals.some((b) => b.startsWith("Hết bài ôn"))
-      && r.done.ck1.prog === "Đã làm hết 13 đề · đúng 100%"
+      && r.done.ck1.prog === "Đã làm hết 15 đề · đúng 100%"
       && [4, 6].every((g) => /Kiểm tra giữa học kì II còn 54 ngày\./.test(r.jan["today" + g]) && !/IOE/.test(r.jan["today" + g]))
       && r.jan.next["Kì thi tiếp theo · Lớp 4"] === "gk2-l4" && r.jan.next["Kì thi tiếp theo · Lớp 6"] === "gk2-l6" && !Object.values(r.jan.next).some((x) => /^ioe/.test(x))
       && /^Kiểm tra giữa học kì II còn 54 ngày/.test(r.jan.kid) && !/IOE/.test(r.jan.kid)
       && !/IOE/.test(r.jan.report) && !/IOE/.test(r.jan.msg) && /Sắp tới: Kiểm tra giữa học kì II, 15\/3 – 26\/3\/2027/.test(r.jan.msg)
       && r.jan.evs.length > 0 && r.jan.evs[0] === "gk2-l4" && !r.jan.evs.some((x) => /^ioe/.test(x));
+  });
+
+  step("Tin học and Công nghệ are two subjects in grades 4, 5 (L58)");
+  /* Phiên 9ad (L58, docs/SUA-LOI-CHAY-THU.md mục 2): ở lớp 4, 5 Tin học và Công nghệ là hai môn như lớp 6–12 (mã tin, congnghe); 24 đề mới
+     thay 12 đề tincn (câu 1–13 của đề cũ là đề Tin học, câu 14–25 là đề Công nghệ; 20 phút; chủ đề bỏ tiền tố “Tin học · ”, “Công nghệ · ”).
+     Bản lưu trên máy, 360 × 740 sáng và tối, ngày TODAY (21/10/2026; kì gần nhất là giữa kì I nên nhóm cuối kì I mở bằng tay). Mong đợi:
+     - Con lớp 4 Mít mới tạo (con của Mẹ Bin), lịch mặc định: tab Bài ôn, nhóm cuối kì I (ck1-l4). Bên “Làm đề như thi”: hai hàng “Tin học”,
+       “Công nghệ”, mỗi hàng “Đề 1”, “Đề 2”, “Đề trộn”; không có hàng “Tin học và Công nghệ”. Bên “Ôn theo chủ đề”: hai môn Tin học
+       (7 chủ đề), Công nghệ (6 chủ đề), không chủ đề nào có tiền tố. Cả hai bên không có chữ “Tin học và Công nghệ”. Màn mở đề tin4-ck1-de1:
+       dòng tóm tắt bắt đầu “13 câu · 20 phút”, thẻ #qExam “Làm như thi · 20 phút”. Mở #/chu-de/4/congnghe/Lợi ích của hoa, cây cảnh
+       ?cach=on-luyen thì vào câu 1 ngay (“Câu 1/4”: chủ đề có 4 câu), địa chỉ không còn ?cach.
+     - Dữ liệu cũ giả lập (máy cài trước Phiên 9ad), con lớp 4 Mơ mới tạo: ck1-l4, ck2-l4, ck1-l5, ck2-l5 trên máy gắn đề tincn như lịch mặc
+       định cũ, không có mã mới, môn thi “Tin học và Công nghệ”; seedBanksSeen có 12 mã tincn, không có 24 mã mới; Mơ có kết quả
+       tincn4-ck1-de1 và kết quả “Ôn chủ đề” chu-de:4:tincn:Tin học · Bài trình chiếu (cả hai có wrongTopics); lượt dở (ontap_resume_v1)
+       của tincn4-ck2-de1 và của chu-de:4:tincn:Công nghệ · Làm đèn lồng. Tải lại: không lỗi JavaScript; bốn kì không còn mã tincn, có đủ mã
+       mới (linkSeedBanks gắn, dropRetiredBanks gỡ); tab Kết quả có hai kết quả cũ (tên đã lưu); Hôm nay, tab Bài ôn (hai bên) không có link
+       tới #/quiz/tincn…, #/chu-de/4/tincn/…; #weakTopics có chủ đề cũ “Tin học · Bài trình chiếu” nhưng không có link tới /tincn/ (topicSrc).
+     audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/l58/ (bản ghép <tên>.jpg). */
+  const OUTL58 = OUT + "l58/"; fs.mkdirSync(OUTL58, { recursive: true });
+  const l58 = { problems: [], shots: [] }, L58_SHOTS = ["bai-on-de", "bai-on-chu-de", "du-lieu-cu"];
+  const NEW58 = { "ck1-l4": "4-ck1", "ck2-l4": "4-ck2", "ck1-l5": "5-ck1", "ck2-l5": "5-ck2" }; // kì → phần giữa của mã đề (tin<…>-de1…)
+  for (const scheme of ["light", "dark"]) {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    let p = null;
+    const page58 = async () => {
+      if (p) await p.close();
+      p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror L58: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console L58: " + m.text()); });
+      await p.goto(BASE + "/");
+    };
+    const r = (l58[scheme] = {});
+    const check58 = async (label) => (await p.evaluate(audit)).forEach((x) => l58.problems.push(`L58 · ${scheme} · ${label}: ${x}`));
+    const snap58 = async (n) => {
+      await p.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await pinTabs(p, true); await p.screenshot({ path: `${OUTL58}${n}-${scheme}.png`, fullPage: true }); await pinTabs(p, false);
+      l58.shots.push(`${n}-${scheme}`);
+    };
+    const txt = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
+    const login = async (id, pin, wait) => { await p.evaluate(() => Store.setSession(null)); await p.goto(BASE + "/"); await p.reload(); await p.click(`.tile[data-u="${id}"]`); await p.fill("#pinIn", pin); await p.waitForSelector(wait || "#view .stack"); await p.waitForTimeout(200); };
+    const openCk1 = () => p.evaluate(() => { const g = document.querySelector('#allPractice details.grp[data-grp="ck1-l4"]'); if (g) { g.open = true; g.querySelectorAll("details.tsub").forEach((d) => (d.open = true)); } return !!g; });
+    const oldLinks = () => p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")).filter((h) => /tincn/.test(h)));
+    // 1. con lớp 4 mới tạo, lịch mặc định
+    await page58();
+    const mit = await p.evaluate(async (mom) => {
+      const u = await Store.createUser({ role: "student", name: "Mít", pin: "4545", grade: 4, className: "4C", parentIds: [mom] });
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1"));
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)); // lịch mặc định
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      return u.id;
+    }, ids["Mẹ Bin"]);
+    await login(mit, "4545", "#today");
+    await p.goto(BASE + "/#/practice?cach=thi"); await p.waitForSelector("#allPractice");
+    r.ck1 = await openCk1();
+    r.exam = await p.evaluate(() => {
+      const g = document.querySelector('#allPractice details.grp[data-grp="ck1-l4"]'), f = (x) => x.textContent.replace(/\s+/g, " ").trim();
+      return { rows: Object.fromEntries([...g.querySelectorAll(".subj")].map((x) => [f(x.querySelector("b")), [...x.querySelectorAll(".des a")].map((a) => f(a).replace(/^✓ ?/, ""))])),
+        old: /Tin học và Công nghệ/.test(document.querySelector("#view").textContent) };
+    });
+    await check58("tab Bài ôn, Làm đề như thi"); await snap58("bai-on-de");
+    await p.goto(BASE + "/#/practice?cach=chu-de"); await p.waitForSelector("#allPractice");
+    await openCk1();
+    r.topic = await p.evaluate(() => {
+      const g = document.querySelector('#allPractice details.grp[data-grp="ck1-l4"]'), f = (x) => x.textContent.replace(/\s+/g, " ").trim();
+      return { subs: [...g.querySelectorAll("details.tsub:not(.more)")].map((d) => f(d.querySelector("summary b")) + "|" + d.querySelectorAll("a.trow").length),
+        topics: [...g.querySelectorAll("a.trow .grow > b")].map(f), hrefs: [...g.querySelectorAll("a.trow")].map((a) => a.getAttribute("href")).filter((h) => /^#\/chu-de\/4\/(tin|congnghe)\//.test(h)).length,
+        old: /Tin học và Công nghệ/.test(document.querySelector("#view").textContent) };
+    });
+    await check58("tab Bài ôn, Ôn theo chủ đề"); await snap58("bai-on-chu-de");
+    await p.goto(BASE + "/#/quiz/tin4-ck1-de1"); await p.waitForSelector("#qExam");
+    r.open = { h1: await txt(".hero h1"), line: await txt(".hero p"), exam: await txt("#qExam") };
+    await check58("màn mở đề tin4-ck1-de1");
+    await p.goto(BASE + "/#/chu-de/4/congnghe/" + encodeURIComponent("Lợi ích của hoa, cây cảnh") + "?cach=on-luyen"); await p.waitForSelector("#qzProg");
+    r.cn = { prog: await txt("#qzProg"), hash: await p.evaluate(() => decodeURIComponent(location.hash)) };
+    await check58("Ôn chủ đề Công nghệ, câu 1");
+    // 2. dữ liệu cũ (máy cài trước Phiên 9ad): trang mới, rồi tải lại
+    await page58();
+    const mo = await p.evaluate(async ([mom, NEW]) => {
+      const u = await Store.createUser({ role: "student", name: "Mơ", pin: "4646", grade: 4, className: "4C", parentIds: [mom] });
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1")), moi = /^(tin|congnghe)[45]-/, cu = (k) => ["-de1", "-de2", "-ngau-nhien"].map((x) => "tincn" + k + x);
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS));
+      d.events.forEach((e) => { if (!NEW[e.id]) return;
+        e.banks = e.banks.filter((id) => !moi.test(id)).concat(cu(NEW[e.id]));
+        e.subjects = e.subjects.filter((x) => x !== "Tin học" && x !== "Công nghệ").concat("Tin học và Công nghệ"); });
+      d.seedBanksSeen = (d.seedBanksSeen || []).filter((id) => !moi.test(id)).concat(Object.values(NEW).flatMap(cu));
+      const now = Date.now();
+      d.results.push({ id: "l58-a", userId: u.id, source: "bank", refId: "tincn4-ck1-de1", subject: "Tin học và Công nghệ", label: "Tin học và Công nghệ 4 · Cuối kì I · Đề 1",
+        mode: "practice", r: 18, t: 25, s: 1500, at: new Date(now - 3 * 3600e3).toISOString(), wrongTopics: ["Tin học · Bài trình chiếu", "Công nghệ · Trồng hoa, cây cảnh trong chậu"] });
+      d.results.push({ id: "l58-b", userId: u.id, source: "bank", refId: "chu-de:4:tincn:Tin học · Bài trình chiếu", subject: "Tin học và Công nghệ",
+        label: "Tin học và Công nghệ 4 · Ôn chủ đề · Tin học · Bài trình chiếu", mode: "practice", r: 4, t: 6, s: 300, at: new Date(now - 2 * 3600e3).toISOString(),
+        wrongTopics: ["Tin học · Bài trình chiếu"] });
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      const luot = { keys: ["k1", "k2", "k3"], ans: [{ g: 0, done: true }, null, null], at: new Date(now - 3600e3).toISOString(), mode: "practice", cur: 1, used: 60 };
+      localStorage.setItem("ontap_resume_v1", JSON.stringify({ [u.id]: { "tincn4-ck2-de1": luot, "chu-de:4:tincn:Công nghệ · Làm đèn lồng": luot } }));
+      return u.id;
+    }, [ids["Mẹ Bin"], NEW58]);
+    await p.reload(); await p.waitForTimeout(300);
+    r.old = { evs: await p.evaluate((ids) => Object.fromEntries(ids.map((id) => [id, (Store.event(id) || {}).banks || []])), Object.keys(NEW58)) };
+    await login(mo, "4646", "#today");
+    r.old.today = await oldLinks(); r.old.todayText = await txt("#today");
+    await check58("Hôm nay, dữ liệu cũ");
+    for (const cach of ["chu-de", "thi"]) {
+      await p.goto(BASE + "/#/practice?cach=" + cach); await p.waitForSelector("#allPractice");
+      await p.evaluate(() => document.querySelectorAll("#allPractice details").forEach((d) => (d.open = true)));
+      r.old["bai-on-" + cach] = await oldLinks();
+      await check58("tab Bài ôn (" + cach + "), dữ liệu cũ");
+    }
+    await p.goto(BASE + "/#/results"); await p.waitForSelector("#weakTopics");
+    r.old.results = await txt("#view");
+    r.old.weak = await p.evaluate(() => { const w = document.querySelector("#weakTopics"); return { topics: [...w.querySelectorAll(".topic-row .grow > b")].map((b) => b.textContent.trim()), links: [...w.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")) }; });
+    r.old.links = await oldLinks();
+    await check58("Kết quả, dữ liệu cũ"); await snap58("du-lieu-cu");
+    await c.close();
+  }
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/l58/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of L58_SHOTS) {
+      if (!l58.shots.includes(n + "-light") || !l58.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUTL58}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUTL58}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  console.log("L58:", JSON.stringify(l58.light), "dark:", JSON.stringify(l58.dark), "problems:", l58.problems);
+  const l58OK = !l58.problems.length && L58_SHOTS.every((n) => l58.shots.includes(n + "-light") && l58.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = l58[sc], D = "Đề 1,Đề 2,Đề trộn", moi = (k) => ["tin", "congnghe"].flatMap((m) => ["-de1", "-de2", "-ngau-nhien"].map((x) => m + k + x));
+    return r.ck1 && (r.exam.rows["Tin học"] || []).join() === D && (r.exam.rows["Công nghệ"] || []).join() === D && !r.exam.rows["Tin học và Công nghệ"] && !r.exam.old
+      && r.topic.subs.includes("Tin học|7") && r.topic.subs.includes("Công nghệ|6") && r.topic.hrefs === 13 && !r.topic.topics.some((t) => /^(Tin học|Công nghệ) · /.test(t)) && !r.topic.old
+      && r.open.h1 === "Tin học 4 · Cuối kì I · Đề 1" && /^13 câu · 20 phút/.test(r.open.line) && r.open.exam.startsWith("Làm như thi · 20 phút")
+      && r.cn.prog === "Câu 1/4" && r.cn.hash === "#/chu-de/4/congnghe/Lợi ích của hoa, cây cảnh"
+      && Object.entries(NEW58).every(([id, k]) => !r.old.evs[id].some((x) => /^tincn/.test(x)) && moi(k).every((x) => r.old.evs[id].includes(x)))
+      && !r.old.today.length && !/đang làm dở/i.test(r.old.todayText) && !r.old["bai-on-chu-de"].length && !r.old["bai-on-thi"].length && !r.old.links.length
+      && r.old.results.includes("Tin học và Công nghệ 4 · Cuối kì I · Đề 1") && r.old.results.includes("Tin học và Công nghệ 4 · Ôn chủ đề · Tin học · Bài trình chiếu")
+      && r.old.weak.topics.includes("Tin học · Bài trình chiếu") && !r.old.weak.links.some((h) => /tincn/.test(h));
   });
 
   step("practice tab: by topic or exam-style tests (UX23a)");
@@ -5939,7 +6075,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        rồi "← Thoát", Dừng: một kết quả mới, mode "part", t 3; dòng "Danh từ" vẫn ghi "Đã ôn · đúng 8/10" (lượt cũ làm hết); lượt dừng mới
        nhất trong 7 ngày nên "Danh từ" thành chủ đề gợi ý (Phiên UX23b): bên phải là nút vàng "Ôn" thay cho ✓;
      - bên Làm đề như thi: hàng Toán "✓ Đề 1", "Đề 2", "Đề 3", "Đề trộn" (cuối hàng, .rnd), "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút";
-       không có chữ "Bài ôn", "Ôn tổng hợp" trong nhóm; nhóm "· 13 đề", "Đã làm 1/13 đề · đúng 80%"; nút đề của học sinh có ?cach=thi;
+       không có chữ "Bài ôn", "Ôn tổng hợp" trong nhóm; nhóm "· 15 đề", "Đã làm 1/15 đề · đúng 80%"; nút đề của học sinh có ?cach=thi;
        (lượt sáng) chạm "Đề 2" là "Còn 40:00" ngay; nhớ bên: tải lại #/practice vẫn là bên Làm đề như thi, ?cach=chu-de mở bên chủ đề;
      - (lượt sáng) Đề trộn (X68): ôn hết 10 câu "Danh từ" (đúng hết) rồi mở Tiếng Việt 4 · Cuối kì I · Đề trộn, đi "Bỏ qua" hết để đọc bộ
        câu rút được (Quiz.key, mức lv), thoát không lưu. Câu đã gặp ở các lượt Ôn chủ đề (lịch sử câu ontap_pool_v1) và câu của đề cố định
@@ -5947,7 +6083,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        chưa gặp ở mọi mức thì không có câu nào vừa ôn. Kho "Danh từ" của đề trộn chỉ 7 câu, hai lượt Ôn chủ đề (ưu tiên câu của kì gần nhất)
        ôn hết cả 7, nên thử thêm với Toán "Số có nhiều chữ số" (19 câu trong kho của Toán 4 · Cuối kì I · Đề trộn, 5 câu của Đề 1 đã làm, 10
        câu vừa ôn): kho phải còn câu chưa gặp, điều kiện trên phải đúng;
-     - chi tiết kì cuối kì I mở từ Lịch thi của Bin: #evProg "Đã ôn 3/70 chủ đề · làm 1/13 đề", #evPractice "Ôn cho kì này →" (link từ Phiên
+     - chi tiết kì cuối kì I mở từ Lịch thi của Bin: #evProg "Đã ôn 3/70 chủ đề · làm 1/15 đề", #evPractice "Ôn cho kì này →" (link từ Phiên
        UX23c) tới #/practice?ki=ck1-l4, không còn danh sách đề;
      - "Bài ôn của Bin" (Mẹ Bin xem): có #pMode, không có .btn.main ở cả hai bên, link chủ đề, nút đề không có ?cach;
      - An ngày 20/5/2027 (thi vào 10): bên chủ đề, nhóm vao10-2027 có môn Ngữ văn và dòng "Toán chỉ có ở Làm đề như thi.";
@@ -6143,10 +6279,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && row(t.toan, "Số có nhiều chữ số").done && row(t.toan, "Số có nhiều chữ số").line === "Đã ôn · đúng 9/10" && row(t.toan, "Tính chất phép cộng").line === "5 câu"
       && !!t.tv && t.tv.rows.length > 0 && !t.tv.rows.some((y) => y.t === "Viết") && row(t.tv, "Danh từ").done && t.toan.rows.concat(t.tv.rows).every((y) => /^#\/chu-de\/4\/(toan|tv)\/[^?]+\?cach=on-luyen$/.test(y.href))
       && x.btns === "Ôn theo chủ đề=false|Làm đề như thi=true" && x.txt === "Mỗi đề tính giờ, chấm điểm khi nộp bài như đề thi thật."
-      && / · 13 đề$/.test(grp(x, "ck1-l4").head) && grp(x, "ck1-l4").prog === "Đã làm 1/13 đề · đúng 80%" && x.groups.filter((g) => g.open).map((g) => g.id).join() === "ck1-l4"
+      && / · 15 đề$/.test(grp(x, "ck1-l4").head) && grp(x, "ck1-l4").prog === "Đã làm 1/15 đề · đúng 80%" && x.groups.filter((g) => g.open).map((g) => g.id).join() === "ck1-l4"
       && x.des === "✓Đề 1(done)|Đề 2|Đề 3|Đề trộn(rnd)" && x.info === "Đã làm 1/3 đề · mỗi đề 25 câu, 40 phút" && !x.old && x.hrefs.every((h) => /^#\/quiz\/toan4-ck1-[\w-]+\?cach=thi$/.test(h))
       && r.keep === "Ôn theo chủ đề=false|Làm đề như thi=true" && r.keepTopic === "Ôn theo chủ đề=true|Làm đề như thi=false"
-      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/13 đề" && r.ev.btn === "Ôn cho kì này →" && r.ev.href === "#/practice?ki=ck1-l4" && !r.ev.list
+      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/15 đề" && r.ev.btn === "Ôn cho kì này →" && r.ev.href === "#/practice?ki=ck1-l4" && !r.ev.list
       && r.parent.mode && !r.parent.main && !r.parent.cach && r.parent.rows > 0 && !r.parentExam.main && !r.parentExam.cach && r.parentExam.des > 0
       && !!r.vao10 && r.vao10.subs.includes("Ngữ văn") && r.vao10.note === "Toán chỉ có ở Làm đề như thi.";
     if (sc !== "light") return base;
@@ -6168,8 +6304,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        câu 4. Ôn lại 10 câu, xem đáp án sau mỗi câu."; .go-modes (role group, "Bắt đầu ôn"): #todayTopic .btn.main "Ôn 10 câu" tới
        #/chu-de/4/toan/<Làm tròn số>?cach=on-luyen, #todayOther .linkbtn "Chọn chủ đề khác →" tới #/practice?cach=chu-de; đúng 2 hành động, không
        có #todayPractice. Huy hiệu: mục tiêu "Hết bài ôn · Kiểm tra cuối học kì I" không có số bên phải, dòng .bdg-sub "Ôn 3/70 chủ đề hoặc làm
-       1/13 đề"; #badgeHint kết thúc bằng "Ôn hết chủ đề hoặc làm hết đề của kì này là có “Hết bài ôn”.". Lịch thi: thẻ ck1-l4 .ready "Đã ôn 3/70
-       chủ đề · làm 1/13 đề" (không .good). Tab Bài ôn, bên chủ đề: đúng 1 .btn.main, là nút "Ôn" của dòng "Làm tròn số", chỉ môn Toán mở sẵn,
+       1/15 đề"; #badgeHint kết thúc bằng "Ôn hết chủ đề hoặc làm hết đề của kì này là có “Hết bài ôn”.". Lịch thi: thẻ ck1-l4 .ready "Đã ôn 3/70
+       chủ đề · làm 1/15 đề" (không .good). Tab Bài ôn, bên chủ đề: đúng 1 .btn.main, là nút "Ôn" của dòng "Làm tròn số", chỉ môn Toán mở sẵn,
        #pModeTxt có "Chủ đề màu vàng nên ôn trước."; bên đề không có nút vàng.
      - Chạm #todayTopic: "Câu 1/10"; làm hết 10 câu thì thẻ .hero.done, .done-tip "Làm thêm: Tiếng Anh · <chủ đề đầu của ma trận đề trộn Tiếng
        Anh> (bạn chưa ôn)." (môn chưa ôn chủ đề lần nào, theo ô Môn thi), #todayTopic là nút phụ (btn ghost go) "Ôn N câu" (số câu thật của
@@ -6338,8 +6474,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && !!t0.topic && t0.topic.cls === "btn go main" && t0.topic.t === "Ôn 10 câu Xem đáp án sau mỗi câu" && t0.topic.href === LTS
       && !!t0.other && t0.other.cls === "linkbtn" && t0.other.t === "Chọn chủ đề khác →" && t0.other.href === "#/practice?cach=chu-de"
       && t0.acts.join() === "todayTopic,todayOther" && t0.group === "group|Bắt đầu ôn" && !t0.practice && !t0.exam && !t0.go
-      && r.b0.goals[0] === `${CK1}||Ôn 3/70 chủ đề hoặc làm 1/13 đề` && r.b0.hint.endsWith("Ôn hết chủ đề hoặc làm hết đề của kì này là có “Hết bài ôn”.")
-      && r.cal0 === "Đã ôn 3/70 chủ đề · làm 1/13 đề"
+      && r.b0.goals[0] === `${CK1}||Ôn 3/70 chủ đề hoặc làm 1/15 đề` && r.b0.hint.endsWith("Ôn hết chủ đề hoặc làm hết đề của kì này là có “Hết bài ôn”.")
+      && r.cal0 === "Đã ôn 3/70 chủ đề · làm 1/15 đề"
       && r.y0.mains.join() === "trow:Làm tròn số" && r.y0.open.join() === "Toán" && r.y0.txt === "Mỗi chủ đề 10 câu, xem đáp án sau mỗi câu. Chủ đề màu vàng nên ôn trước." && !r.y0x.mains.length
       && r.q1 === "Câu 1/10" && r.saved.split(",").includes("practice|10") && !!r.ta1
       && t1.cls === "done hero today" && t1.tip === `Làm thêm: Tiếng Anh · ${r.ta1.t} (bạn chưa ôn).` && !!t1.topic && t1.topic.cls === "btn ghost go" && t1.topic.t === `Ôn ${r.ta1.n} câu Xem đáp án sau mỗi câu`
@@ -6357,14 +6493,14 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   /* Phiên UX23c (docs/CAI-TIEN-UX-4X.md, mục UX23c; X69, X70): 360 × 740 sáng và tối, bản lưu trên máy, lịch mặc định. Dữ liệu như bước UX23a:
      Bin lớp 4 ngày 8/12/2026 19:30 (Ôn chủ đề Tiếng Việt "Danh từ" 8/10, "Danh từ chung, danh từ riêng" 6/10, Toán "Số có nhiều chữ số" 9/10,
      Toán 4 · Cuối kì I · Đề 1 20/25, "Làm tròn số" hôm qua dừng ở câu 4); An lớp 9 (con của Mẹ Bin) tạo trong bước. Mong đợi:
-     - Lịch thi của Bin: thẻ ck1-l4 có nhãn số bài "70 chủ đề · 13 đề" (nhãn cuối của thẻ), trên thẻ không còn chữ "bài ôn"; gk2-l4 "23 chủ đề ·
+     - Lịch thi của Bin: thẻ ck1-l4 có nhãn số bài "70 chủ đề · 15 đề" (nhãn cuối của thẻ), trên thẻ không còn chữ "bài ôn"; gk2-l4 "23 chủ đề ·
        4 đề"; ioe-xa (IOE cấp xã/phường) "1 bài ôn". Mọi thẻ: nhãn số bài (nhãn bắt đầu bằng chữ số) là các phần sau ngày ở dòng tóm tắt của
        nhóm kì đó ở bên "Ôn theo chủ đề" rồi bên "Làm đề như thi" của tab Bài ôn, nối bằng " · " (kì không có nhóm: không có nhãn);
-     - chi tiết kì cuối kì I (Bin): #evProg "Đã ôn 3/70 chủ đề · làm 1/13 đề", ngay sau là #evPractice: a.linkbtn, chữ "Ôn cho kì này →", tới
+     - chi tiết kì cuối kì I (Bin): #evProg "Đã ôn 3/70 chủ đề · làm 1/15 đề", ngay sau là #evPractice: a.linkbtn, chữ "Ôn cho kì này →", tới
        #/practice?ki=ck1-l4; trong hộp chỉ một nút nền nhạt (nút "Thêm vào lịch điện thoại" của #evIcs), không có nút vàng; (lượt sáng) chạm
        link thì tới tab Bài ôn, nhóm ck1-l4 mở;
-     - Mẹ Bin, Lịch thi tab Lớp 4 (#/calendar?g=4): thẻ ck1-l4 cùng nhãn "70 chủ đề · 13 đề"; tab "Mọi khối" (không chọn khối): ck1-l4 (kì
-       chỉ của lớp 4) vẫn "70 chủ đề · 13 đề", ioe-xa (chung lớp 4, 6: không biết khối) "2 bài ôn" như trước; chi tiết kì của bố mẹ vẫn có danh
+     - Mẹ Bin, Lịch thi tab Lớp 4 (#/calendar?g=4): thẻ ck1-l4 cùng nhãn "70 chủ đề · 15 đề"; tab "Mọi khối" (không chọn khối): ck1-l4 (kì
+       chỉ của lớp 4) vẫn "70 chủ đề · 15 đề", ioe-xa (chung lớp 4, 6: không biết khối) "2 bài ôn" như trước; chi tiết kì của bố mẹ vẫn có danh
        sách bài ôn, không có #evPractice;
      - An ngày 20/5/2027: thẻ vao10-2027 "5 chủ đề · 16 đề thi thử", mọi thẻ khớp tab Bài ôn như trên;
      audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux23c/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux23c/. */
@@ -6469,12 +6605,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("UX23c:", JSON.stringify(ux23c.light), "dark:", JSON.stringify(ux23c.dark), "problems:", ux23c.problems);
   const ux23cOK = !ux23c.problems.length && UX23C_SHOTS.every((n) => ux23c.shots.includes(n + "-light") && ux23c.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
     const r = ux23c[sc], card = (o, id) => o.cards[id] || {}, ck1 = card(r.bin, "ck1-l4");
-    return ck1.cnt === "70 chủ đề · 13 đề" && ck1.last === ck1.cnt && !/bài ôn/.test(ck1.text) && card(r.bin, "gk2-l4").cnt === "23 chủ đề · 4 đề" && card(r.bin, "ioe-xa").cnt === "1 bài ôn"
+    return ck1.cnt === "70 chủ đề · 15 đề" && ck1.last === ck1.cnt && !/bài ôn/.test(ck1.text) && card(r.bin, "gk2-l4").cnt === "23 chủ đề · 4 đề" && card(r.bin, "ioe-xa").cnt === "1 bài ôn"
       && !r.bin.diff.length
-      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/13 đề" && r.ev.el === "a.linkbtn" && r.ev.t === "Ôn cho kì này →" && r.ev.href === "#/practice?ki=ck1-l4" && r.ev.prev === "evProg"
+      && r.ev.prog === "Đã ôn 3/70 chủ đề · làm 1/15 đề" && r.ev.el === "a.linkbtn" && r.ev.t === "Ôn cho kì này →" && r.ev.href === "#/practice?ki=ck1-l4" && r.ev.prev === "evProg"
       && r.ev.soft.join() === "evIcs:Thêm vào lịch điện thoại" && !r.ev.main
       && (sc !== "light" || (!!r.go && r.go.hash === "#/practice?ki=ck1-l4" && r.go.open))
-      && r.mom.l4 === "70 chủ đề · 13 đề" && r.mom.all === "70 chủ đề · 13 đề" && r.mom.ioe === "2 bài ôn" && r.mom.detail.list && !r.mom.detail.practice
+      && r.mom.l4 === "70 chủ đề · 15 đề" && r.mom.all === "70 chủ đề · 15 đề" && r.mom.ioe === "2 bài ôn" && r.mom.detail.list && !r.mom.detail.practice
       && card(r.an, "vao10-2027").cnt === "5 chủ đề · 16 đề thi thử" && !r.an.diff.length;
   });
   step("quiz open screen: one summary line, long notes folded; labels keep the data's case (UX17, X54, X55)");
@@ -6657,7 +6793,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Bỏ: lượt dở lưu 8 ngày trước (Tiếng Việt · Cuối kì I · Đề 1) không hiện và bị xóa khỏi ontap_resume_v1 khi mở Hôm nay; lượt lưu 6 ngày
        trước (Đề 2, ôn luyện, 2 câu) là bài chính: h1 "Tiếng Việt · Đề 2", dòng "Bạn đang làm dở: 2/25 câu.", nút "Làm tiếp còn 23 câu".
      - Dừng: ôn luyện Toán 4 · Cuối kì I · Đề 2 từ màn mở đề, làm 5 câu, "← Thoát", "Dừng": kết quả mode "part", t 5; tab Bài ôn, bên đề: nút
-       Đề 2 là btn sm không có ✓, Đề 1 vẫn có ✓; tiến độ nhóm cuối kì I "Đã làm 1/13 đề · đúng 80%" như trước khi dừng; Hôm nay không có
+       Đề 2 là btn sm không có ✓, Đề 1 vẫn có ✓; tiến độ nhóm cuối kì I "Đã làm 1/15 đề · đúng 80%" như trước khi dừng; Hôm nay không có
        .hero.done; tab Kết quả ghi "· dừng giữa chừng".
      - Bị ngắt: làm như thi Đề 3, trả lời đúng 6 câu, sang 2 phút sau (đồng hồ giả lập), tải lại trang (trình duyệt hỏi: đồng ý): ontap_resume_v1
        có lượt { mode "exam", 25 mã câu, 6 câu trả lời, idx 6, used 120–179 giây }; màn mở đề (khung U1): thẻ đầu của .modes là #qResume
@@ -6897,7 +7033,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   }
   console.log("UX16:", JSON.stringify(ux16.light), "dark:", JSON.stringify(ux16.dark), "problems:", ux16.problems);
   const ux16OK = !ux16.problems.length && ux16.txt && UX16_SHOTS.every((n) => ux16.shots.includes(n + "-light") && ux16.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
-    const r = ux16[sc], DT = "#/chu-de/4/tv/" + encodeURIComponent("Danh từ"), PROG = "Đã làm 1/13 đề · đúng 80%";
+    const r = ux16[sc], DT = "#/chu-de/4/tv/" + encodeURIComponent("Danh từ"), PROG = "Đã làm 1/15 đề · đúng 80%";
     const b = (row, lb) => row.btns.find((x) => x.t.replace(/^[✓◐]/, "") === lb) || {};
     const resumeCard = (t, h1, why, small, href) => t.cls === "hero today" && t.h1 === h1 && t.why === why && !!t.resume && t.resume.cls === "btn go main" && t.resume.t === "Làm tiếp " + small
       && t.resume.href === href && t.resume.play && !!t.other && t.other.cls === "linkbtn" && t.other.t === "Chọn chủ đề khác →" && t.other.href === "#/practice?cach=chu-de"
@@ -8510,7 +8646,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
