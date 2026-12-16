@@ -605,6 +605,19 @@ Ngày 16/12/2026 chủ app giao PO chốt các điểm còn chờ: ghi nhận n�
 - Nguyên nhân: kiểm tra phần tô của L51 chỉ xét hình chia phần; Phiên 9y ghi hai hình này để PO xem.
 - PO quyết: Phiên 9ac sửa hai hình; không thêm kiểm tra chung (hai hình riêng lẻ).
 
+### Nhóm Z · Chủ app yêu cầu ngày 16/12 (Phiên 9ad)
+
+Tối 16/12/2026 chủ app yêu cầu tách Tin học và Công nghệ thành hai môn riêng (“hiện không hiểu sao lại chung nhau”). PO dò trên `main` commit `ac4a71b`.
+
+**L58. Lớp 4, 5: Tin học và Công nghệ là một môn, mỗi đề có cả hai phần.**
+- Hiện tượng:
+  - Lớp 4, 5 có môn “Tin học và Công nghệ” (mã `tincn`; `data/banks/4-tincn.js`, `5-tincn.js`). 8 đề cố định (cuối kì I, cuối năm), mỗi đề 25 câu, 35 phút: câu 1–13 là Tin học, câu 14–25 là Công nghệ. 4 đề ngẫu nhiên, ma trận rút 13 câu Tin học và 12 câu Công nghệ. Câu riêng của đề ngẫu nhiên cuối năm: lớp 4 có 34 câu Tin học, 36 câu Công nghệ; lớp 5 có 44 câu Tin học, 6 câu Công nghệ. Đề ngẫu nhiên cuối kì I không có câu riêng.
+  - Tab Bài ôn có một hàng “Tin học và Công nghệ”. Làm đề như thi thì con ôn Tin học cũng phải làm 12 câu Công nghệ, và ngược lại. Bên “Ôn theo chủ đề”, chủ đề có tiền tố “Tin học · ”, “Công nghệ · ”.
+  - Lớp 6–12 đã là hai môn “Tin học” (`tin`), “Công nghệ” (`congnghe`).
+- Căn cứ: chương trình 2018 có một môn “Tin học và Công nghệ” ở tiểu học, nhưng sách là hai cuốn riêng (Tin học 4, Công nghệ 4). Quyết định 2904/QĐ-BGDĐT ngày 7/10/2022 đính chính Phụ lục 1, 2 của Thông tư 27/2020/TT-BGDĐT: học bạ và bảng tổng hợp chia môn này thành hai dòng “Tin học và Công nghệ (Tin học)”, “Tin học và Công nghệ (Công nghệ)”, mỗi dòng có mức đạt được và điểm kiểm tra định kì riêng. Ở trường, con làm hai bài kiểm tra riêng.
+- Nguyên nhân: đề Tin học và Công nghệ 4 đầu tiên (PR #13, #14) đặt theo tên môn của chương trình; các phiên sau và lớp 5 làm theo (đoạn “Chung của các phiên lớp 5”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md): “mã môn như lớp 4”).
+- PO quyết: Phiên 9ad chia lại câu đã có thành hai môn. Gấp: kì “Kiểm tra cuối học kì I” của lớp 4, 5 trong lịch mặc định bắt đầu 28/12/2026.
+
 ---
 
 ## 2. Cách sửa gợi ý và điều kiện xong
@@ -1454,8 +1467,44 @@ Chỉ sửa `data/banks/`, `tests/`, tài liệu. Không sửa `js/`, `css/`, `m
 - `tests/kiem-tra-de.js` báo lỗi khi lời dặn có chữ của người làm đề, thuật ngữ, câu thừa; có phép tự thử.
 - Hai hình: các phần mang nghĩa khác nhau từ 3:1, hoặc không chỉ dựa vào màu; giữ chữ câu hỏi, các ô.
 
+### Phiên 9ad
+
+**L58 · Tin học, Công nghệ lớp 4, 5 thành hai môn.** Chỉ chia lại câu đã có. Không viết câu mới; không sửa chữ câu hỏi, lựa chọn, đáp án, lời giải, hình, `lv`; giữ thứ tự câu. Sửa `data/banks/`, `data/calendar-2026-2027.js`, hai hằng `RETIRED_SEED_BANKS` (js/store.js, js/store-supabase.js), hàm `topicSrc` (js/app.js), `tests/`, tài liệu. Không sửa `modules/`, `sw.js`, cách lưu, kết quả đã lưu.
+- **Đề mới** (24 mục danh mục thay 12 mục `tincn`):
+  - Đề cố định `tincn<k>-<kì>-de<N>` (k là 4, 5; kì là ck1, ck2; N là 1, 2) thành hai đề: `tin<k>-<kì>-de<N>` là câu 1–13 của đề cũ (n 13), `congnghe<k>-<kì>-de<N>` là câu 14–25 (n 12). Tên “Tin học 4 · Cuối kì I · Đề 1”, “Công nghệ 5 · Cuối năm · Đề 2”…; môn “Tin học”, “Công nghệ” như lớp 6–12; 20 phút (đề cũ 25 câu 35 phút); file `data/banks/4-tin.js`, `4-congnghe.js`, `5-tin.js`, `5-congnghe.js`.
+  - Đề ngẫu nhiên `tincn<k>-<kì>-ngau-nhien` thành `tin<k>-<kì>-ngau-nhien` (n 13) và `congnghe<k>-<kì>-ngau-nhien` (n 12), 20 phút: `from` là hai đề cố định mới cùng môn; `matrix` là các ô chủ đề của môn đó trong ma trận cũ (tổng đã là 13, 12); câu riêng chia theo môn.
+  - Chủ đề bỏ tiền tố “Tin học · ”, “Công nghệ · ” (“Tin học · Bài trình chiếu” thành “Bài trình chiếu”). Viết lại khối `window.ONTAP_SEED_TOPICS` bằng `node tests/ghep-de.js --chu-de`.
+  - Lời dặn (`note`) mới cho từng đề theo ý “Lời dặn” ở Quy định chung (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)): một đến ba câu về phạm vi của môn đó. Chú thích trước các mục ở danh mục viết lại cho từng môn.
+- **Bỏ mã cũ:** 12 mã `tincn4-*`, `tincn5-*` vào `RETIRED_SEED_BANKS` của js/store.js và js/store-supabase.js (hai danh sách giống nhau); xóa `data/banks/4-tincn.js`, `5-tincn.js`. Chú thích “Mã môn” ở đầu `data/banks/index.js` ghi `tincn` đã bỏ (lớp 4, 5 dùng `tin`, `congnghe`), không dùng lại.
+- **Lịch mặc định:** `MON_TH_CK` có “Tin học”, “Công nghệ” thay “Tin học và Công nghệ”. `banks` của `ck1-l4`, `ck1-l5`, `ck2-l4`, `ck2-l5` thay 12 mã cũ bằng 24 mã mới. Phạm vi viết “Tin học: Bài 1–9. Công nghệ: Bài 1–6.” thay “Tin học và Công nghệ: Tin học Bài 1–9, Công nghệ Bài 1–6” (giữ số bài; cuối năm cũng vậy). Máy đã có dữ liệu: đề mới tự gắn (`linkSeedBanks`), mã cũ tự gỡ (`dropRetiredBanks`). Ô Môn thi, Phạm vi đã chép về máy giữ chữ cũ (tên chính thức của môn ở tiểu học vẫn là “Tin học và Công nghệ”); không sửa `mergeSeedEvents` để đổi chữ này.
+- **Dữ liệu cũ dùng tiếp được:**
+  - Kết quả của mã cũ vẫn hiện ở Kết quả, báo cáo tuần với tên đã lưu (`label`) và môn cũ. Không sửa kết quả đã lưu (cả bản đám mây).
+  - Lượt dở của đề cũ, chủ đề cũ không lên Hôm nay, tab Bài ôn. `resumePick` đã bỏ qua lượt của đề, chủ đề không còn: thử lại bằng bước mới.
+  - “Chủ đề hay sai” từ kết quả “Ôn chủ đề” cũ (`chu-de:4:tincn:…`, `chu-de:5:tincn:…`) không dẫn tới trang “Không tìm thấy”: `topicSrc` chỉ trả khối, mã môn khi khối đó còn đề có sẵn của mã môn đó. Không còn thì chủ đề hiện không có link, như chủ đề của đề tự soạn.
+  - Không chuyển “đã làm”, “đã ôn” của mã cũ sang đề, chủ đề mới (PO chấp nhận). Tiến độ, huy hiệu “Hết bài ôn” của kì cuối kì I, cuối năm lớp 4, 5 tính theo đề mới.
+- **Kiểm thử:**
+  - Script của môn: `tests/tincn4-ck2.js`, `tincn5-ck1.js`, `tincn5-ck2.js` đổi tên thành `tests/tin-congnghe4-ck2.js`, `tin-congnghe5-ck1.js`, `tin-congnghe5-ck2.js` (như `tests/tin-congnghe9-ck1.js`) và kiểm các đề mới; thêm `tests/tin-congnghe4-ck1.js` (kho này chưa có script). Sửa mọi chỗ nhắc tên cũ (`grep -rn tincn tests/`), ví dụ chú thích “ngưỡng như tests/tincn4-ck2.js” ở các script khác, dòng lọc `/^tincn/` của `tests/tin-congnghe9-ck1.js`.
+  - `tests/kiem-tra-de.js`: khóa của `TO_DA_XEM` theo mã và số câu mới (câu 19 của `tincn5-ck1-de1` là câu 6 của `congnghe5-ck1-de1`; câu 16 của `tincn5-ck2-de1` là câu 3 của `congnghe5-ck2-de1`).
+  - `tests/e2e.js`: bước 9e (L22) đọc hai hàng “Tin học”, “Công nghệ” của nhóm `ck1-l4`, mỗi hàng “Đề 1, Đề 2, Đề trộn”; L25 “13 đề” thành “15 đề” (đề ngẫu nhiên 6 thành 7); `SUBJ4`; các bước khác đếm đề, môn của kì cuối kì I, cuối năm lớp 4, 5 (tìm “Tin học và Công nghệ”, `tincn`, “13 đề”, “13/13”). `tests/supabase/cloud-e2e.js`: `S4`.
+  - Bước mới “Tin học and Công nghệ are two subjects in grades 4, 5 (L58)” của `tests/e2e.js` (xem “Xong khi”).
+- **Tài liệu:** [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) mục 1 (bảng kho: lớp 4, 5 cuối kì I, cuối năm có 7 môn; câu “Môn: lớp 4, 5 …”; câu “Môn và kì kiểm tra …”), mục 2 (dòng Tiểu học: “Tin học 2 · Công nghệ 2”, đề 12–13 câu), đoạn “Chung của các phiên lớp 5” ở mục 7 (mã môn `tin`, `congnghe`); [TINH-NANG.md](TINH-NANG.md) (môn thi của lớp 4, 5; thứ tự môn lớp 4 ở “Danh sách đề”; chi tiết vào mục 9.2); mục 3, mục 4 của tests/README.md.
+
+**Xong khi:**
+- `node tests/kiem-tra-de.js` in `DE OK`: có 24 đề mới, không còn mục `tincn`, số câu cả kho không đổi.
+- Một lệnh so câu, ghi vào Pull Request: mọi câu của 12 đề cũ (`git show <commit trước phiên>:data/banks/4-tincn.js`, `5-tincn.js`) có ở đúng một đề mới cùng môn, cùng `Quiz.key`, cùng thứ tự; đề mới không có câu nào khác.
+- `node tests/chay-mon.js` in OK cho mọi script.
+- Bước mới của `tests/e2e.js`, bản lưu trên máy, 360 × 740 sáng và tối:
+  - Con lớp 4 mới tạo: tab Bài ôn, nhóm cuối kì I. Bên “Làm đề như thi” có hai hàng “Tin học”, “Công nghệ”, mỗi hàng “Đề 1, Đề 2, Đề trộn”. Bên “Ôn theo chủ đề” có hai môn, chủ đề không có tiền tố. Trang không còn chữ “Tin học và Công nghệ”. Màn mở đề `tin4-ck1-de1` ghi 13 câu, làm như thi 20 phút. Mở một chủ đề Công nghệ (`#/chu-de/4/congnghe/…?cach=on-luyen`) thì vào câu 1.
+  - Dữ liệu cũ giả lập (máy cài trước Phiên 9ad): `ck1-l4` còn `tincn4-ck1-de1`, chưa có mã mới; có kết quả `tincn4-ck1-de1` và kết quả “Ôn chủ đề” `chu-de:4:tincn:Tin học · Bài trình chiếu`, cả hai có `wrongTopics`; có lượt dở (`ontap_resume_v1`) của `tincn4-ck2-de1` và của một chủ đề `chu-de:4:tincn:…`. Tải lại thì không có lỗi JavaScript; `ck1-l4` không còn mã `tincn`, có đủ 6 mã mới của cuối kì I; Kết quả có hai kết quả cũ; Hôm nay, tab Bài ôn không có link tới `#/quiz/tincn…`, `#/chu-de/4/tincn/…`; `#weakTopics` không có link tới `/tincn/`.
+  - `audit` các màn của bước.
+- `node tests/e2e.js` in `E2E OK`; `node tests/supabase/store-test.mjs` in `SUPABASE STORE OK`; `node tests/supabase/admin-test.mjs` in `ADMIN OK`; `node tests/supabase/cloud-e2e.js` in `CLOUD E2E OK`; máy có PostgreSQL thì `sh tests/supabase/run.sh` in `RLS OK` (không có thì ghi trong Pull Request).
+- Pull Request ghi các lệnh đã chạy và kết quả. “Chỗ chủ app nên xem”: máy đã có dữ liệu giữ chữ “Tin học và Công nghệ” ở ô Môn thi, Phạm vi của kì; kết quả cũ hiện môn cũ; tiến độ, huy hiệu của kì tính lại theo đề mới.
+
 ---
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394). Phiên chờ làm: 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), làm theo thứ tự của hàng đợi (sau các phiên lớp 10, 11 có hạn 20/1/2027). Lỗi mới thì QC ghi mã (tiếp theo L58) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394). Phiên chờ làm: 9ad (L58, gấp), lời giao việc bên dưới; 9ad gấp từ 16/12/2026 (chủ app yêu cầu, PO chốt): lượt tự chạy làm trước hàng đợi, lượt tự chạy tạm dừng thì chủ app mở phiên tay; phiên sửa `js/` nên chủ app Merge. 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), làm theo thứ tự của hàng đợi (sau các phiên lớp 10, 11 có hạn 20/1/2027). Lỗi mới thì QC ghi mã (tiếp theo L59) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+
+**Phiên 9ad · Tin học, Công nghệ lớp 4, 5 thành hai môn (L58)** (gấp từ 16/12/2026, chủ app yêu cầu, PO chốt: lượt tự chạy làm trước hàng đợi, lượt tự chạy tạm dừng thì chủ app mở phiên tay; xong trước 23/12/2026, vì kì cuối kì I của lớp 4, 5 trong lịch mặc định bắt đầu 28/12; sửa `js/store.js`, `js/store-supabase.js`, `js/app.js` nên lượt tự chạy không tự gộp, chủ app Merge; không chạy cùng lúc với phiên khác sửa `data/banks/index.js`, `data/calendar-2026-2027.js` hay `js/app.js`)
+> Đọc CLAUDE.md (mục “Đề có sẵn (data/banks/)” và đoạn “Thêm đề có sẵn”; “Lịch mặc định đến máy đã có dữ liệu”; “Ôn 10 câu theo chủ đề hay sai”; “Bản đám mây (SupabaseStore)”; “Chạy và kiểm tra”), mục 1–3 của tests/README.md và docs/SUA-LOI-CHAY-THU.md: L58 ở nhóm Z của mục 1; cách sửa và "Xong khi" ở mục 2, "Phiên 9ad". L58: ở lớp 4, 5, Tin học và Công nghệ đang là một môn “Tin học và Công nghệ” (mã `tincn`), mỗi đề 25 câu gồm câu 1–13 Tin học, câu 14–25 Công nghệ; ở trường con làm hai bài kiểm tra riêng (Quyết định 2904/QĐ-BGDĐT ngày 7/10/2022: học bạ ghi hai dòng, mỗi dòng có điểm kiểm tra định kì riêng); lớp 6–12 đã là hai môn. Chia lại câu đã có thành hai môn “Tin học” (`tin`), “Công nghệ” (`congnghe`) theo mục 2: không viết câu mới, không sửa chữ câu; 24 đề mới thay 12 đề `tincn` (mã cũ vào `RETIRED_SEED_BANKS` của hai kho); lịch mặc định; `topicSrc`; kiểm thử; tài liệu. Làm đủ "Xong khi". Mở Pull Request, ghi các lệnh đã chạy và kết quả. Làm xong thì cập nhật docs/KE-HOACH-PHAT-TRIEN-ONUP.md (bảng "Đã xong"; bỏ dòng 9ad ở mục 3; dòng “Sửa lỗi” của bảng “Việc khác”); ở mục 3 của docs/SUA-LOI-CHAY-THU.md xóa lời giao việc này, “9ad (L58, gấp), lời giao việc bên dưới; ” và câu “9ad gấp từ 16/12/2026…” ở câu "Phiên chờ làm"; ghi chi tiết vào mục 9.2 của docs/TINH-NANG.md, bước mới vào mục 4 của tests/README.md.
