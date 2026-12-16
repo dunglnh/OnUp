@@ -3180,12 +3180,26 @@ window.ONTAP_SEED_BANKS = [
   { id: "sinhhoc10-gk2-ngau-nhien", title: "Sinh học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
     pool: { from: ["sinhhoc10-gk2-de1", "sinhhoc10-gk2-de2"], matrix: {
       "Chu kì tế bào và nguyên phân": [2, 2, 2], "Giảm phân": [2, 3, 1], "Công nghệ tế bào": [2, 1, 2], "Sinh học vi sinh vật": [4, 2, 2] } } },
+  { id: "sinhhoc10-ck2-de1", title: "Sinh học 10 · Cuối năm · Đề 1", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-ck2-de2", title: "Sinh học 10 · Cuối năm · Đề 2", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-ck2-ngau-nhien", title: "Sinh học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
+    pool: { from: ["sinhhoc10-ck2-de1", "sinhhoc10-ck2-de2"], matrix: {
+      "Chu kì tế bào và nguyên phân": [1, 0, 1], "Giảm phân": [1, 1, 1], "Công nghệ tế bào": [1, 0, 0], "Sinh học vi sinh vật": [2, 2, 2],
+      "Khái quát về virus": [3, 2, 1], "Một số bệnh do virus và thành tựu ứng dụng virus": [2, 3, 2] } } },
   { id: "ktpl10-gk2-de1", title: "GDKT&PL 10 · Giữa kì II · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
   { id: "ktpl10-gk2-de2", title: "GDKT&PL 10 · Giữa kì II · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
   { id: "ktpl10-gk2-ngau-nhien", title: "GDKT&PL 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
     pool: { from: ["ktpl10-gk2-de1", "ktpl10-gk2-de2"], matrix: {
       "Khái niệm, đặc điểm và vai trò của pháp luật": [2, 1, 2], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [3, 1, 2],
       "Thực hiện pháp luật": [3, 3, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [2, 3, 2] } } },
+  { id: "ktpl10-ck2-de1", title: "GDKT&PL 10 · Cuối năm · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-ck2-de2", title: "GDKT&PL 10 · Cuối năm · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-ck2-ngau-nhien", title: "GDKT&PL 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
+    pool: { from: ["ktpl10-ck2-de1", "ktpl10-ck2-de2"], matrix: {
+      "Khái niệm, đặc điểm và vai trò của pháp luật": [0, 1, 0], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [0, 0, 1],
+      "Thực hiện pháp luật": [0, 1, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [3, 2, 1],
+      "Đặc điểm, cấu trúc và nguyên tắc hoạt động của hệ thống chính trị": [2, 1, 2], "Quốc hội, Chủ tịch nước và Chính phủ": [3, 1, 1],
+      "Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân": [2, 2, 1] } } },
   { id: "lichsu10-gk2-de1", title: "Lịch sử 10 · Giữa kì II · Đề 1", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
   { id: "lichsu10-gk2-de2", title: "Lịch sử 10 · Giữa kì II · Đề 2", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
   { id: "lichsu10-gk2-ngau-nhien", title: "Lịch sử 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js",
@@ -3736,15 +3750,18 @@ window.ONTAP_SEED_TOPICS = {
     ["Hydrogen halide. Muối halide", 12, "ck2"]
   ],
   "10-ktpl.js": [
-    ["Khái niệm, đặc điểm và vai trò của pháp luật", 10, "gk2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 12, "gk2"],
-    ["Thực hiện pháp luật", 13, "gk2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 14, "gk2"]
+    ["Khái niệm, đặc điểm và vai trò của pháp luật", 12, "gk2 ck2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 14, "gk2 ck2"],
+    ["Thực hiện pháp luật", 17, "gk2 ck2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 25, "gk2 ck2"],
+    ["Đặc điểm, cấu trúc và nguyên tắc hoạt động của hệ thống chính trị", 10, "ck2"], ["Quốc hội, Chủ tịch nước và Chính phủ", 10, "ck2"],
+    ["Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân", 10, "ck2"]
   ],
   "10-lichsu.js": [
     ["Văn minh Đông Nam Á thời cổ – trung đại", 14, "gk2"], ["Văn minh Văn Lang – Âu Lạc", 11, "gk2"], ["Văn minh Chăm-pa", 12, "gk2"],
     ["Văn minh Phù Nam", 12, "gk2"]
   ],
   "10-sinhhoc.js": [
-    ["Chu kì tế bào và nguyên phân", 12, "gk2"], ["Giảm phân", 11, "gk2"], ["Công nghệ tế bào", 10, "gk2"], ["Sinh học vi sinh vật", 16, "gk2"]
+    ["Chu kì tế bào và nguyên phân", 16, "gk2 ck2"], ["Giảm phân", 17, "gk2 ck2"], ["Công nghệ tế bào", 12, "gk2 ck2"],
+    ["Sinh học vi sinh vật", 28, "gk2 ck2"], ["Khái quát về virus", 11, "ck2"], ["Một số bệnh do virus và thành tựu ứng dụng virus", 14, "ck2"]
   ],
   "10-ta.js": [
     ["Pronunciation", 18, "gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
