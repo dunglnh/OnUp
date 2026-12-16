@@ -519,8 +519,10 @@ const CHECKS = [
     assert.ok(ma.includes(`range(${a}, ${b})`) && ma.includes("k % 4 == 0 and k % 6 != 0"), "mã khớp lời của đề");
     let d = 0; for (let k = a; k < b; k++) if (k % 4 === 0 && k % 6 !== 0) d++; assert.equal(+inRa(ma), d, "đếm lại bằng JS"); return d; } },
   { id: "ti1", has: "Xét chương trình có vòng lặp while trong hình", right: (q) => { const ma = maCua(q), goc_ = inRa(ma);
-    return yTheo(q, ["được kiểm tra trước", "in ra 9 45", "s < 55", "bỏ dòng n = n + 1"], [
-      true, // while kiểm tra điều kiện rồi mới chạy khối lệnh (Bài 21, tr. 108)
+    // dừng ngay sau lần lặp thứ ba rồi in n, s lúc đó
+    const ba = inRa(ma.replace("    s = s + n\n", "    s = s + n\n    if n == 3:\n        break\n"));
+    return yTheo(q, ["Sau lần lặp thứ ba, biến s có giá trị", "in ra 9 45", "s < 55", "bỏ dòng n = n + 1"], [
+      ba === "3 " + so(q.o[0], "giá trị #")[0],
       goc_ === "9 45", inRa(ma.replace("s <= 50", "s < 55")) === goc_, chayPy(ma.replace("    n = n + 1\n", "")).out === "0 0"]); } },
   { id: "ti1", has: "Một vườn ươm có 100 cây giống", right: (q) => { const ma = maCua(q), [t0, nguong] = [so(q.q, "có # cây giống")[0], so(q.q, "từ # cây trở lên")[0]];
     let t = t0, nam = 0; while (t < nguong) { t += Math.floor(t / 10); nam++; } assert.equal(+inRa(ma), nam, "tính lại bằng JS"); return nam; } },
@@ -531,11 +533,11 @@ const CHECKS = [
   { id: "ti1", has: "Chương trình cần in ra giá thấp nhất", right: (q) => { const ma = maCua(q), nho = inRa(dong(ma, 0) + "\nprint(min(" + /^(\w+) =/.exec(ma)[1] + "))");
     return motLuaChon(q, (o) => chayPy(ma.replace("dieu_kien", o)).out === nho); } },
   { id: "ti1", has: "Xét các lệnh làm việc với danh sách trong hình", right: (q) => { const ma = maCua(q), d = ma.split("\n");
-    return yTheo(q, ["Sau dòng thứ hai", "B.insert(2, 5) chèn số 2", "del B[0] xoá", "in ra [8, 5, 6, 8, 1] 5"], [
+    return yTheo(q, ["Sau dòng thứ hai", "B.insert(3, 4) chèn số 3", "del B[0] xoá", "in ra [8, 6, 4, 8, 1] 5"], [
       inRa(d.slice(0, 2).join("\n") + "\nprint(len(B))") === "5",
-      inRa(d.slice(0, 2).join("\n") + "\nC = list(B)\nB.insert(2, 5)\nC.insert(5, 2)\nprint(B == C)") === "True",
+      inRa(d.slice(0, 2).join("\n") + "\nC = list(B)\nB.insert(3, 4)\nC.insert(4, 3)\nprint(B == C)") === "True",
       inRa(d.slice(0, 3).join("\n") + "\nprint(0 in B)") === "True",
-      inRa(ma) === "[8, 5, 6, 8, 1] 5"]); } },
+      inRa(ma) === "[8, 6, 4, 8, 1] 5"]); } },
   { id: "ti1", has: 'Cho s = "Hoa sen"', right: () => inRa('s = "Hoa sen"\nprint(s[5])') },
   { id: "ti1", has: "trả về giá trị nào khi xâu s không chứa xâu t", right: () => inRa('print("abc".find("x"), "Hoa sen".find("ha"))').split(" ")[0] },
   { id: "ti1", has: 'tìm xâu "cam" trong s', right: (q) => inRa(maCua(q)) },
@@ -550,7 +552,7 @@ const CHECKS = [
       chayPy(ma.replace("A[1]", "A[3]")).out === "3 mùa thu"]); } },
   // giá trị truyền vào khi gọi hàm là đối số, tên trong ngoặc ở dòng def là tham số (Bài 27, tr. 131–132)
   { id: "ti1", has: "Khi gọi hàm f(3, 5)", right: () => { assert.equal(inRa("def f(a, b):\n    return a, b\nprint(f(3, 5))"), "(3, 5)"); return "Đối số"; } },
-  { id: "ti1", has: "def tong(a, b, c):", right: (q) => motLuaChon(q, (o) => !baoLoi("def tong(a, b, c):\n    return a + b + c\nprint(" + o + ")")) },
+  { id: "ti1", has: "def dien_tich(dai, rong):", right: (q) => motLuaChon(q, (o) => !baoLoi("def dien_tich(dai, rong):\n    return dai * rong\nprint(" + o + ")")) },
   { id: "ti1", has: "Hàm doi trong hình", right: (q) => inRa(maCua(q)) },
   { id: "ti1", has: "Hàm ghep trong hình", right: (q) => inRa(maCua(q)) },
   { id: "ti1", has: "Hàm tien_thue trong hình", essay: (q) => { const ma = maCua(q);
@@ -577,23 +579,24 @@ const CHECKS = [
   { id: "ti2", has: "dùng vòng lặp while thay đổi danh sách A", right: (q) => +inRa(maCua(q)) },
   { id: "ti2", has: "tạo danh sách B và đếm bằng biến d", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Danh sách diem được thay đổi", right: (q) => { const ma = maCua(q), d = ma.split("\n");
-    return yTheo(q, ["remove(4) xoá phần tử có chỉ số 4", "remove(5)", "append(10)", "in ra [6, 7, 9, 8, 10]"], [
-      inRa(d.slice(0, 2).join("\n") + "\nB = list(diem)\ndiem.remove(4)\ndel B[4]\nprint(diem == B)") === "True",
+    assert.ok(d[2] === "diem.remove(4)" && d[3] === "diem.insert(1, 7)", "dòng 3, 4 của khung mã là hai lệnh được đổi chỗ");
+    return yTheo(q, ["Nếu đổi chỗ hai dòng diem.remove(4) và diem.insert(1, 7)", "remove(5)", "append(10)", "in ra [6, 7, 9, 8, 10]"], [
+      inRa([d[0], d[1], d[3], d[2], d[4]].join("\n")) !== inRa(ma),
       chayPy(ma.replace("remove(4)", "remove(5)")).err === undefined,
       inRa(d.slice(0, 2).join("\n") + "\nprint(len(diem))") === "5",
       inRa(ma) === "[6, 7, 9, 8, 10]"]); } },
-  { id: "ti2", has: 'Với s = "mèo", lệnh nào khi chạy sẽ báo lỗi?', right: (q) => motLuaChon(q, (o) => baoLoi('s = "mèo"\n' + o)) },
+  { id: "ti2", has: 'bạn Hưng muốn đổi thành "10A2"', right: (q) => { const goc = /đang lưu xâu "([^"]*)"/.exec(q.q)[1];
+    return motLuaChon(q, (o) => baoLoi("ma_lop = " + JSON.stringify(goc) + "\n" + o)); } },
   { id: "ti2", has: 'Python coi một kí tự như "A" là dữ liệu gì?', right: () => { assert.equal(inRa('print(type("Anh"[0]).__name__, len("A"))'), "str 1"); return "Xâu có độ dài 1"; } },
   { id: "ti1", has: "tách xâu s rồi cộng hai phần tử của A", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Lệnh nào dưới đây in ra True?", right: (q) => motLuaChon(q, (o) => chayPy(o).out === "True") },
   { id: "ti2", has: "ghi điểm thi đua của ba tổ", right: (q) => { const ma = maCua(q), tong = inRa(dong(ma, 0) + "\nprint(sum(int(x) for x in s.split()))");
     return motLuaChon(q, (o) => chayPy(ma.replace("bieu_thuc", o)).out === tong); } },
   { id: "ti2", has: "tìm các xâu con trong s", right: (q) => { const ma = maCua(q), d = ma.split("\n");
-    return yTheo(q, ["Biến a nhận giá trị 1", "bắt đầu tìm từ vị trí có chỉ số 3", "Biến c nhận giá trị 3", "in ra 2 5 6"], [
-      inRa(d.slice(0, 2).join("\n") + "\nprint(a)") === "1",
-      inRa(d[0] + '\nprint(s.find("ca", 3) == s[3:].find("ca") + 3)') === "True",
-      inRa(d.slice(0, 4).join("\n") + "\nprint(c)") === "3",
-      inRa(ma) === "2 5 6"]); } },
+    // giá trị của i, j, k khi chạy tới dòng gán biến đó, so với số ghi trong ý
+    const gt = (dongCuoi, bien) => +inRa(d.slice(0, dongCuoi).join("\n") + "\nprint(" + bien + ")"), ghi = (y) => so(q.o[y], "giá trị #")[0];
+    return yTheo(q, ["Biến i nhận giá trị", "Biến j nhận giá trị", "Biến k nhận giá trị", "Chương trình in ra "], [
+      gt(2, "i") === ghi(0), gt(3, "j") === ghi(1), gt(4, "k") === ghi(2), inRa(ma) === /in ra (.+)\.$/.exec(q.o[3])[1]]); } },
   { id: "ti2", has: "Hàm có sẵn nào của Python chuyển một số thành xâu", right: (q) => motLuaChon(q, (o) => chayPy("print(type(" + o.replace("()", "(25)") + ").__name__)").out === "str") },
   { id: "ti2", has: "Biến a được truyền vào hàm tang", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "Hàm xep trong hình có hai lệnh return", right: (q) => inRa(maCua(q)) },

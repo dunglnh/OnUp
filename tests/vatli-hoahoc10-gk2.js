@@ -624,7 +624,7 @@ const CHECKS = [
   { id: "hh2", has: "tạo thành “khói trắng”", right: (q) => {
     const nt = ntDe(q), pt = ptCo(q, "NH₃", "NH₄Cl"), [dH] = so(q.q, "ΔrH°298 = # kJ"), [m] = so(q.q, "Khi # g NH₃"); assert.ok(gan(dH, dHr(pt)), "ΔrH đề cho khớp nhiệt tạo thành");
     return (m / KL("NH₃", nt) / heSo(pt, "NH₃")) * -dH; } },
-  { id: "hh2", has: "Vôi sống tác dụng với nước (tôi vôi)", right: (q) => { dHfDe(q.q); return dHr(ptCo(q, "CaO", "Ca(OH)₂")); } },
+  { id: "hh2", has: "Trên Trạm Vũ trụ Quốc tế, khí CO₂", right: (q) => { dHfDe(q.q); return dHr(ptCo(q, "CO₂", "CH₄")); } },
   { id: "hh2", has: "Biến thiên enthalpy của phản ứng đốt cháy ethylene", right: (q) => { ebDe(q.q); return dHrEb(ptCo(q, "C₂H₄", "CO₂")); } },
   { id: "hh2", has: "Đốt cháy khí H₂S", right: (q) => {
     const pt = ptCo(q, "H₂S", "SO₂"), [dH] = so(q.q, "ΔrH°298 = # kJ"); dHfDe(q.q); const [t, p] = tach(pt);
@@ -959,7 +959,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // người đạp xe), không nói gì về ma sát; hh1#7 (chất oxi hoá trong phản ứng Mg cháy trong CO₂), hh2#7 (chất khử trong phản ứng giữa H₂S và
 // SO₂): đáp án là công thức một chất có mặt trong phương trình của câu khác, câu kia không nói tới vai trò của chất đó trong phản ứng mà
 // câu này hỏi (ở hh1#9 số oxi hoá của sulfur trong H₂S không đổi).
-const DA_XEM = ["vl2#12 → vl1#21: của người đạp", "hh1#22 → hh1#7: co₂", "hh1#25 → hh1#7: co₂", "hh2#4 → hh1#7: co₂", "hh2#17 → hh1#7: co₂", "hh2#23 → hh1#7: co₂",
+const DA_XEM = ["vl2#12 → vl1#21: của người đạp", "hh1#22 → hh1#7: co₂", "hh1#25 → hh1#7: co₂", "hh2#4 → hh1#7: co₂", "hh2#17 → hh1#7: co₂", "hh2#22 → hh1#7: co₂", "hh2#23 → hh1#7: co₂",
   "hh1#9 → hh2#7: h₂s", "hh2#24 → hh2#7: h₂s"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));

@@ -626,7 +626,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   assert.deepEqual(thuLo([tim("Nuôi cấy 500 tế bào vi khuẩn"), gia(khac, "Thời gian thế hệ là 25 phút.")]), ["25 phút"]);
   assert.deepEqual(thuLo([tim("Nuôi cấy 500 tế bào vi khuẩn"), gia(khac, "Có 25 tế bào.")]), []);
   assert.deepEqual(thuLo([tim("có thể tạo nội bào tử"), gia(khac, "Nhờ đó vi khuẩn tồn tại qua lúc bất lợi.")]), ["vi khuẩn tồn", "khuẩn tồn tại", "tồn tại qua", "tại qua lúc", "qua lúc bất", "lúc bất lợi"]);
-  assert.deepEqual(thuLo([tim("Ông Hải là giám đốc"), gia(khacK, "Đây là tính quyền lực, bắt buộc chung.")]), ["tính quyền lực", "quyền lực bắt", "lực bắt buộc", "bắt buộc chung"]);
+  assert.deepEqual(thuLo([tim("Chị Trâm là một ca sĩ nổi tiếng"), gia(khacK, "Đây là tính quyền lực, bắt buộc chung.")]), ["tính quyền lực", "quyền lực bắt", "lực bắt buộc", "bắt buộc chung"]);
 }
 
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ----------

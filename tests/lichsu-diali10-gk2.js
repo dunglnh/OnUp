@@ -356,13 +356,14 @@ const CHECKS = [
     const c = docCot(q.svg, "Triệu tấn"), ns = Object.keys(c).map(Number).sort((a, b) => a - b), dau = ns[0], cuoi = ns[ns.length - 1];
     const K = (n) => c[n]["Khai thác"], N = (n) => c[n]["Nuôi trồng"], T = (n) => K(n) + N(n);
     const LUAT = [
-      [/^Sản lượng nuôi trồng tăng nhanh hơn so với khai thác$/, () => N(cuoi) / N(dau) > K(cuoi) / K(dau)],
+      // Phiên RS10: nhận xét đúng cũ (nuôi trồng tăng nhanh hơn khai thác) trùng diali12-ck2-de2 #6 → mức chênh tăng dần qua các năm
+      [/^Sản lượng nuôi trồng ngày càng vượt xa sản lượng khai thác$/, () => ns.every((n, i) => N(n) > K(n) && (!i || N(n) - K(n) > N(ns[i - 1]) - K(ns[i - 1])))],
       [/^Sản lượng khai thác luôn lớn hơn sản lượng nuôi trồng$/, () => ns.every((n) => K(n) > N(n))],
       [/^Tổng sản lượng năm (\d{4}) gấp hơn hai lần năm (\d{4})$/, (m) => T(+m[1]) > 2 * T(+m[2])],
       [/^Sản lượng nuôi trồng giảm trong giai đoạn (\d{4}) – (\d{4})$/, (m) => N(+m[2]) < N(+m[1])]
     ];
-    coX(q, `từ ${vn(K(dau))} lên ${vn(K(cuoi))} triệu tấn (gấp khoảng ${tl(K(cuoi) / K(dau))} lần)`, `từ ${vn(N(dau))} lên ${vn(N(cuoi))} triệu tấn (gấp khoảng ${tl(N(cuoi) / N(dau))} lần)`,
-      `từ ${vn(T(dau))} lên ${vn(T(cuoi))} triệu tấn`); return dungMot(q, LUAT); } },
+    coX(q, "mức chênh tăng dần: " + ns.map((n, i) => `${vn(N(n) - K(n), 1)}${i === ns.length - 1 ? " triệu tấn" : ""} (${n})`).join(", "),
+      `từ ${vn(N(ns[ns.length - 2]))} lên ${vn(N(cuoi))} triệu tấn`, `từ ${vn(T(dau))} lên ${vn(T(cuoi))} triệu tấn`); return dungMot(q, LUAT); } },
   { id: "dl1", has: "người dân đốt rừng để trồng sắn", essay: (q) => {
     coThang(q, "tác động, phụ thuộc nhau", "Đất:", "Nước:", "Sinh vật:", "Đề xuất"); coX(q, "xói mòn", "lũ quét", "trồng lại rừng"); } },
   // ---- Địa lí, Đề 2 ----
@@ -589,9 +590,10 @@ const CUM_CHUNG = new Set(["đông nam á", "trong khu vực", "của cư dân",
   "các thành phần", "quy luật địa", "phát triển của", "cơ cấu dân", "cấu dân số",
   "sự phát triển", "chăm pa có", "đại dương và", "các yếu tố"]);
 // đã xem (Phiên N10-gk2-lichsu-diali): chữ chung, câu kia không nói tới điều câu này hỏi. “nhiệt độ thấp” ở câu lúa mì (cây cần nhiệt độ thấp lúc
-// mới mọc) không cho biết vì sao Đà Lạt mát; “thường lớn hơn” ở ý tỉ suất nhập cư, xuất cư không nói gì về GDP, GNI.
+// mới mọc) không cho biết vì sao Đà Lạt mát. (Phiên RS10: ý tỉ suất nhập cư, xuất cư của dl1#11 viết lại thành tình huống, không còn
+// “thường lớn hơn”, nên bỏ cặp dl1#11 → dl2#19.)
 const DA_XEM = [
-  "dl1#20 → dl2#4: nhiệt độ thấp", "dl1#11 → dl2#19: thường lớn hơn"
+  "dl1#20 → dl2#4: nhiệt độ thấp"
 ];
 // tên riêng nhiều chữ (quốc gia, vương quốc, văn hoá khảo cổ, di tích, công trình, địa danh, tôn giáo, tác phẩm): mỗi tên tính là một từ khi
 // so với chữ của sách và của kho khác

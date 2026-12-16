@@ -333,7 +333,7 @@ const qhCho = (q, cau) => { const [a, b] = cau.split("___"), truoc = tuOf(a).pop
   assert.equal(d.length, 1, "đúng một đại từ quan hệ hợp chỗ trống: " + ten.get(q)); return d[0]; };
 const MUOT_SAU = /^(Then|Next|After that|Finally|Last)\b/;
 // Cloze: cụm từ cố định ở chỗ trống (1); từ nối: quan hệ ý và từ loại theo sau
-const CUM = { "career-day": ["will ___ place", "take"], "un-talk": ["has ___ an active role in", "played"], "code-course": ["so ___ up at", "sign"] };
+const CUM = { "career-day": ["will ___ place", "take"], "un-talk": ["have ___ an important role in", "played"], "code-course": ["so ___ up at", "sign"] };
 const NOI = { besides: ["bổ sung", "câu"], otherwise: ["nếu không", "câu"], "as a result": ["kết quả", "câu"], "in contrast": ["tương phản", "câu"],
   though: ["tương phản", "mệnh đề"], although: ["tương phản", "mệnh đề"], whenever: ["thời gian: bất cứ khi nào", "mệnh đề"],
   whether: ["có hay không", "mệnh đề"], unless: ["điều kiện phủ định", "mệnh đề"], until: ["thời gian: đến khi", "mệnh đề"], because: ["nguyên nhân", "mệnh đề"],
@@ -361,8 +361,8 @@ const CHECKS = [
     return `${m[4][0].toUpperCase()}${m[4].slice(1)} has the most ${m[3]} in ${m[2]}.`; } },
   { ng: 7, has: DUNG, tf4: "My new phone", right: (q) => q.o.map(ssDung) },
   { ng: 7, has: DUNG, tf4: "Minh is the most tallest", right: (q) => q.o.map(ssDung) },
-  { ng: 7, has: "", order: "Joining the WTO", right: (q) => { const c = q.o.join(" "); assert.ok(/ made it easier for our country to /.test(c) && HON.get("easier") === "easy", "make it + so sánh hơn + for + to-infinitive"); return null; } },
-  { has: "Would you like to come to the talk on UNICEF's work", right: (q) => {
+  { ng: 7, has: "", order: "Learning English", right: (q) => { const c = q.o.join(" "); assert.ok(/ made it easier for my sister to /.test(c) && HON.get("easier") === "easy", "make it + so sánh hơn + for + to-infinitive"); return null; } },
+  { has: "There's a food festival in the city park this Saturday", right: (q) => {
     assert.ok(/I'm going to my cousin's wedding that day/.test(q.q), "lời sau chỗ trống là lí do không đến được: từ chối");
     const d = q.o.filter((o) => TU_CHOI.test(o)); assert.equal(d.length, 1, "đúng một lời từ chối");
     q.o.filter((o) => o !== d[0]).forEach((o) => assert.ok(NHAN_LOI.test(o), "lựa chọn sai là lời nhận lời: " + o)); return d[0]; } },
@@ -376,12 +376,12 @@ const CHECKS = [
   { has: "closest in meaning to “focus”", right: (q) => { assert.ok(/to focus on the lesson/.test(q.q)); return NGHIA.focus; } },
   { ng: 8, has: "", order: "The laptop", right: (q) => { const c = q.o.join(" "); assert.ok(qhDung(c) && / that /.test(c) && !/,/.test(c), "mệnh đề xác định với that, không dấu phẩy"); return null; } },
   { has: "Good ___ (prepare)", right: (q) => DANG_TU.prepare[0] },
-  { has: "improve our ___ (communicate)", right: (q) => DANG_TU.communicate[0] },
-  { has: "how to hand in my homework on the school website", right: (q) => {
+  { has: "a good way to build ___ (communicate)", right: (q) => DANG_TU.communicate[0] },
+  { has: "How do I send it to Ms Lan on the school website?", right: (q) => {
     assert.ok(/___ Then /.test(q.q), "sau chỗ trống là bước Then: chỗ trống là bước đầu tiên");
     q.o.forEach((o) => assert.ok(/^(First|Finally|After that|Last),/.test(o), "mọi lựa chọn mở đầu bằng từ chỉ thứ tự: " + o));
     const d = q.o.filter((o) => /^First,/.test(o)); assert.equal(d.length, 1, "đúng một lựa chọn là bước đầu tiên"); return d[0]; } },
-  { has: "How do I record my speaking homework", right: (q) => {
+  { has: "How do I join the online maths class tonight?", right: (q) => {
     assert.ok(/First, [^“”]+\. Then [^“”]+\. ___”$/.test(q.q), "chỗ trống đứng sau bước First và bước Then: bước cuối");
     q.o.forEach((o) => assert.ok(/^(First|Then|Finally|Before that),/.test(o), "mọi lựa chọn mở đầu bằng từ chỉ thứ tự: " + o));
     const d = q.o.filter((o) => /^Finally,/.test(o)); assert.equal(d.length, 1, "đúng một lựa chọn là bước cuối"); return d[0]; } },
@@ -390,9 +390,9 @@ const CHECKS = [
   { has: "", p: "career-day", k: 2, right: (q) => { assert.ok(/should have ___ opportunities/.test(cauTrong(q)), "trước danh từ opportunities: tính từ"); q.o.forEach((o) => assert.ok(LOAI_TU[o], "chưa có từ loại của " + o)); const d = q.o.filter((o) => LOAI_TU[o] === "tính từ"); assert.equal(d.length, 1, "đúng một tính từ"); return d[0]; } },
   { has: "", p: "career-day", k: 3, right: (q) => { const d = q.o.filter((o) => bdDung(cauTrong(q).replace("___", o))); assert.equal(d.length, 1, "đúng một lựa chọn là modal + be + quá khứ phân từ"); return d[0]; } },
   { has: "", p: "career-day", k: 4, right: (q) => { assert.ok(/receive a book/.test(cauTrong(q)), "giải thưởng là thêm một điều hay của buổi"); return noi(q, "bổ sung"); } },
-  { has: "", p: "un-talk", k: 2, right: (q) => { assert.ok(/helps Viet Nam ___ its culture to the world/.test(cauTrong(q)), "làm cho thế giới biết đến văn hoá: promote (Unit 7, tr. 78)"); return "promote"; } },
-  { has: "", p: "un-talk", k: 3, right: (q) => { assert.ok(/^___ she is very busy, Ms Thao has agreed/.test(cauTrong(q)), "bận nhưng vẫn nhận lời: tương phản"); return noi(q, "tương phản", "mệnh đề"); } },
-  { has: "", p: "un-talk", k: 4, right: (q) => { assert.ok(/know ___ you can come or not/.test(cauTrong(q)), "… or not: có hay không"); return noi(q, "có hay không"); } },
+  { has: "", p: "un-talk", k: 2, right: (q) => { assert.ok(/want to ___ the work of UNICEF among students/.test(cauTrong(q)), "làm cho nhiều người biết đến việc của UNICEF: promote (Unit 7, tr. 78)"); return "promote"; } },
+  { has: "", p: "un-talk", k: 3, right: (q) => { assert.ok(/^___ she is very busy, my aunt has agreed/.test(cauTrong(q)), "bận nhưng vẫn nhận lời: tương phản"); return noi(q, "tương phản", "mệnh đề"); } },
+  { has: "", p: "un-talk", k: 4, right: (q) => { assert.ok(/know ___ you can join us or not/.test(cauTrong(q)), "… or not: có hay không"); return noi(q, "có hay không"); } },
   { has: "", p: "code-course", k: 2, right: (q) => { assert.ok(/as ___ as possible/.test(cauTrong(q)), "as … as: dạng thường"); const d = q.o.filter((o) => TINH_TU[o]); assert.equal(d.length, 1, "đúng một lựa chọn ở dạng thường"); return d[0]; } },
   { has: "", p: "code-course", k: 3, right: (q) => { assert.ok(/laptop ___ the library will lend you one/.test(cauTrong(q)), "thư viện cho mượn là lí do không cần máy riêng"); return noi(q, "nguyên nhân", "mệnh đề"); } },
   { has: "", p: "code-course", k: 4, right: (q) => { assert.ok(/^___ you have your card, you can borrow/.test(cauTrong(q)), "có thẻ rồi thì mượn được: thời gian"); return noi(q, "thời gian: khi"); } }
@@ -541,7 +541,7 @@ const DA_XEM = ["ta10-gk2-de1#16 → ta10-gk2-de2#15: whose"];
 assert.deepEqual(loDung.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = cauCua("there are too many ___, like my phone"), e = cauCua("In a ___ course, students watch video lessons");
+  const a = cauCua("the noise of the traffic is one of the ___"), e = cauCua("In a ___ course, students watch video lessons");
   const gia = Object.assign({}, e, { x: e.x + " Phones and games are distractions." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: distraction$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
   const c = cauCua("The student ___ project won first prize"), gia2 = Object.assign({}, e, { x: e.x + " The girl whose project was the best got a prize." });

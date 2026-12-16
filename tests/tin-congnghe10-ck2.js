@@ -294,8 +294,8 @@ const CHECKS = [
   { id: "ti1", has: "tính dần các số của dãy này", right: (q) => { const ma = maCua(q); let a = 1, b = 1; while (b <= 100) [a, b] = [b, a + b];
     assert.equal(+inRa(ma), b, "tính lại bằng JS"); return b; } },
   { id: "ti1", has: "Cho danh sách A = [5, 8, 2]", right: (q) => motLuaChon(q, (o) => chayPy("A = [5, 8, 2]\n" + o + "\nprint(A)").out === "[5, 9, 2]") },
-  { id: "ti1", has: "rồi in ra độ dài của A", right: (q) => { const ma = maCua(q); let d = 0; for (let k = 1; k < 20; k++) if (k % 3 === 2) d++;
-    assert.ok(ma.includes("range(1, 20)") && ma.includes("k % 3 == 2"), "mã khớp lời giải"); assert.equal(+inRa(ma), d, "đếm lại bằng JS"); return d; } },
+  { id: "ti1", has: "rồi in ra độ dài của A", right: (q) => { const ma = maCua(q); let d = 0; for (let k = 1; k < 30; k++) if (k % 5 === 3) d++;
+    assert.ok(ma.includes("range(1, 30)") && ma.includes("k % 5 == 3"), "mã khớp lời giải"); assert.equal(+inRa(ma), d, "đếm lại bằng JS"); return d; } },
   { id: "ti1", has: "duyệt từng kí tự của xâu s để tạo xâu t", right: (q) => inRa(maCua(q)) },
   { id: "ti1", has: "Với câu tục ngữ ghi ở xâu s", right: (q) => { const ma = maCua(q), s = /^s = "([^"]*)"/.exec(ma)[1];
     const d = s.split(" ").filter((w) => [...w.normalize("NFC")].length >= 4).length; assert.equal(+inRa(ma), d, "đếm lại bằng JS (chữ có dấu là một kí tự)"); return d; } },
@@ -314,7 +314,9 @@ const CHECKS = [
     assert.equal(inRa(thayDong(ma, "def bam():", "def bam():\n    global luot")), "3", "thêm global luot thì in ra 3");
     assert.equal(inRa("luot = 0\ndef bam(n):\n    return n + 1\nfor i in range(3):\n    luot = bam(luot)\nprint(luot)"), "3", "cách viết khác (tham số, giá trị trả lại) in ra 3");
     coThang(q, "dòng thứ ba", "global luot", "in ra 3", "def bam(n): return n + 1", "luot = bam(luot)"); } },
-  { id: "ti1", has: "thực hiện phép chia cho 0", right: () => { ["print(5 / 0)", "print(5 // 0)", "print(5 % 0)"].forEach((m) => assert.equal(tenLoi(loiCua(m)), "ZeroDivisionError")); return "ZeroDivisionError"; } },
+  { id: "ti1", has: "Khi so_ban bằng 0", right: (q) => { const lenh = /bằng lệnh (\w+ = \w+ \/\/ \w+)\./.exec(q.q)[1], r = loiCua("so_keo = 30\nso_ban = 0\n" + lenh);
+    assert.equal(r.dong, 3, "lệnh chia của đề bài báo lỗi");
+    ["print(5 / 0)", "print(5 // 0)", "print(5 % 0)"].forEach((m) => assert.equal(tenLoi(loiCua(m)), "ZeroDivisionError")); return tenLoi(r); } },
   { id: "ti1", has: "dừng lại và báo lỗi ở dòng thứ mấy", right: (q) => { const r = loiCua(maCua(q)); assert.equal(tenLoi(r), "TypeError"); assert.equal(r.out, "", "chưa in gì trước khi báo lỗi"); return r.dong; } },
   { id: "ti1", has: "kiểm thử dữ liệu ở vùng biên", right: (q) => { const [a, b] = so(q.q, "số nguyên từ # đến #"), [nguong] = so(q.q, "điểm từ # trở lên");
     const can = [a, nguong - 1, nguong, b].join(", "); return motLuaChon(q, (o) => o === can); } },
@@ -324,16 +326,16 @@ const CHECKS = [
       /gây ra lỗi/.test(q.o[0]) && r.err !== undefined && tenLoi(r) === "IndexError" && r.dong === 5 && chayPy(ma.replace("    tong = tong + diem[i]", "    if i == 3:\n        print(\"DEN 3\")\n        break\n    tong = tong + diem[i]")).out === "DEN 3\n22",
       r.out === "22", r.err !== undefined && tenLoi(r) !== "SyntaxError", inRa(sua) === "22"]); } },
   // Tin học, Đề 2
-  { id: "ti2", has: "các số chính phương nhỏ hơn 50", right: (q) => { const ma = maCua(q), can = so(q.q, "nhỏ hơn #: ")[0];
-    const day = []; for (let k = 1; k * k < can; k++) day.push(k * k); assert.ok(q.q.includes(day.join(" ")), "đề bài ghi đúng dãy số");
+  { id: "ti2", has: "lập phương của các số 1, 2, 3", right: (q) => { const ma = maCua(q), can = so(q.q, "nhỏ hơn #: ")[0];
+    const day = []; for (let k = 1; k * k * k < can; k++) day.push(k * k * k); assert.ok(q.q.includes(day.join(" ")), "đề bài ghi đúng dãy số");
     return motLuaChon(q, (o) => { const r = chayPy(ma.replace("dieu_kien", o)); return r.err === undefined && r.out.trim() === day.join(" "); }); } },
   { id: "ti2", has: "nhân đôi một vài phần tử của danh sách A", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: 'Với s = "Python"', right: () => inRa('s = "Python"\nprint(s[0] + s[len(s) - 1])') },
   { id: "ti2", has: "chỉ nhận mật khẩu dài từ 8 kí tự", right: (q) => { const ma = maCua(q), doi = (mk) => ma.replace(/^mk = "[^"]*"/, 'mk = "' + mk + '"');
     return yTheo(q, ["co_so có giá trị True", 'mk = "hoa20277"', "Chương trình in ra True.", 'mk = "hoatrang"'], [
       inRa(ma + "\nprint(co_so)").split("\n").pop() === "True", inRa(doi("hoa20277")) === "True", inRa(ma) === "True", inRa(doi("hoatrang")) === "True"]); } },
-  { id: "ti2", has: "Biểu thức nào cho số nguyên 52", right: (q) => { assert.ok(q.q.includes('s = "52"'));
-    return motLuaChon(q, (o) => chayPy('s = "52"\nx = ' + o + "\nprint(x, type(x) == int)").out === "52 True"); } },
+  { id: "ti2", has: "Biểu thức nào cho số nguyên 305", right: (q) => { assert.ok(q.q.includes('s = "305"'));
+    return motLuaChon(q, (o) => chayPy('s = "305"\nx = ' + o + "\nprint(x, type(x) == int)").out === "305 True"); } },
   { id: "ti2", has: "Hai hàm a và b trong hình", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "tham số của hàm dien_tich", right: (q) => { const ma = maCua(q); assert.equal(+inRa(ma), 5 * 5 * 3 + 2, "tính lại bằng JS"); return +inRa(ma); } },
   { id: "ti2", has: "Xét chương trình có hàm f trong hình", right: (q) => { const ma = maCua(q), r = chayPy(ma + "\nprint(m)");
@@ -351,7 +353,7 @@ const CHECKS = [
       [/^Đổi dòng cuối thành print\(moi\)$/, () => thayDong(ma, "print(tong)", "print(moi)")]];
     return motLuaChon(q, (o) => { const s = sua.find(([re]) => re.test(o)); assert.ok(s, "lựa chọn là một cách sửa đã biết: " + o); return chayPy(s[1]()).out === "15"; }); } },
   { id: "ti2", has: "lệnh sau lùi vào 6 dấu cách", right: () => { const r = loiCua("s = 0\nfor k in range(3):\n    s = s + k\n      print(k)"); assert.equal(r.dong, 4); return tenLoi(r); } },
-  { id: "ti2", has: "quên dấu “:” ở cuối dòng", right: () => { const r = loiCua("k = 0\nwhile k < 10\n    k = k + 1"); assert.equal(r.dong, 2); return tenLoi(r); } },
+  { id: "ti2", has: "gõ nhầm thành dòng lệnh if diem = 10:", right: () => { const r = loiCua("diem = 9\nif diem = 10:\n    print(diem)"); assert.equal(r.dong, 2); return tenLoi(r); } },
   { id: "ti2", has: "cộng các số ghi trong xâu s", right: (q) => { const r = loiCua(maCua(q)); assert.equal(r.dong, 4); return tenLoi(r); } },
   { id: "ti2", has: "Bạn Hoa viết hàm tb(a, b, c)", right: (q) => { const B = docBang(q.svg);
     assert.deepEqual(B.o[0], ["Bộ test", "Kết quả đúng", "Hàm trả lại"]);
@@ -361,13 +363,16 @@ const CHECKS = [
     assert.ok(dong_.some((d) => d.tra === d.dung) && dong_.some((d) => d.tra !== d.dung), "bảng có bộ test cho kết quả đúng và bộ cho kết quả sai");
     const GT = [[/chỉ c được chia cho 3/, (a, b, c) => a + b + c / 3], [/cho 2 thay vì/, (a, b, c) => (a + b + c) / 2], [/Quên cộng số a/, (a, b, c) => (b + c) / 3], [/chưa chia/, (a, b, c) => a + b + c]];
     return motLuaChon(q, (o) => { const g = GT.find(([re]) => re.test(o)); assert.ok(g, "lựa chọn là một giả thuyết đã biết: " + o); return dong_.every((d) => close(g[1](...d.v), d.tra)); }); } },
-  { id: "ti2", has: "tính tích 1 × 2 × 3 × 4 × 5", right: (q) => { const ma = maCua(q), r = chayPy(ma), sua = ma.replace("range(5)", "range(1, 6)");
-    return yTheo(q, ["dừng giữa chừng", "in ra 0", "k nhận giá trị 1", "range(1, 6)"], [
-      r.err !== undefined, r.out === "0", inRa(ma.replace("    p = p * k", "    print(k)\n    break")) === "1", inRa(sua) === String(1 * 2 * 3 * 4 * 5)]); } },
+  { id: "ti2", has: "tính tích 1 × 2 × 3 × 4 × 5", right: (q) => { const ma = maCua(q), r = chayPy(ma), sua = ma.replace("range(1, 5)", "range(1, 6)");
+    assert.ok(sua !== ma, "khung mã có range(1, 5)");
+    const p0 = ma.replace(/^p = 1$/m, "p = 0"); assert.ok(p0 !== ma, "dòng đầu là p = 1");
+    return yTheo(q, ["dừng giữa chừng", "Chương trình in ra ", "Nếu đổi dòng đầu thành p = 0 thì chương trình vẫn in ra", "range(1, 6)"], [
+      r.err !== undefined, r.out === String(so(q.o[1], "in ra #")[0]), inRa(p0) === String(so(q.o[2], "vẫn in ra #")[0]),
+      inRa(sua) === String(1 * 2 * 3 * 4 * 5)]); } },
   // Công nghệ, Đề 1
   { id: "cn1", has: "hộp đựng cơm giữ ấm", right: (q) => { assert.equal(QUY_TRINH.length, 7); return theoBuoc(q, VIEC_QUY_TRINH); } },
   { id: "cn1", has: "màu hổ phách", right: (q) => motLuaChon(q, (o) => MAU_AN_TOAN["hổ phách"].test(o)) },
-  { id: "cn1", has: "bóng đèn sợi đốt 60 W", right: (q) => { const [p1] = so(q.q, "sợi đốt # W"), [p2] = so(q.q, "LED # W"), [h] = so(q.q, "bật đèn # giờ"), [ngay] = so(q.q, "sau # ngày");
+  { id: "cn1", has: "bóng đèn sợi đốt 40 W", right: (q) => { const [p1] = so(q.q, "sợi đốt # W"), [p2] = so(q.q, "LED # W"), [h] = so(q.q, "bật đèn # giờ"), [ngay] = so(q.q, "sau # ngày");
     assert.ok(q.x.includes(vn((p1 - p2) * h * ngay)) && q.x.includes(vn((p1 - p2) * h * ngay / 1000)), "lời giải ghi đúng các bước"); return (p1 - p2) * h * ngay / 1000; } },
   { id: "cn1", has: "Reuse có nghĩa là gì", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(["Recycle", "Reduce", "Rethink"].some((k) => SAU_R[k].test(o)), "lựa chọn sai là nghĩa của chữ R khác: " + o));
     return motLuaChon(q, (o) => SAU_R.Reuse.test(o)); } },
@@ -375,10 +380,12 @@ const CHECKS = [
   { id: "cn1", has: "Nhóm bạn Hiếu lập hình bên", right: (q) => { const S = docSoDoTuDuy(q.svg); assert.ok(q.q.includes(S.chinh.toLowerCase()), "chủ đề chính đúng sản phẩm của đề");
     assert.ok(S.nhanh.length >= 4, "ít nhất bốn nhánh"); return "Sơ đồ tư duy (Mindmap)"; } },
   { id: "cn1", has: "Kĩ thuật đặt câu hỏi 5W1H", right: (q) => motLuaChon(q, (o) => { const c = o.split(", "); return c.length === W5H1.length && c.every((x, i) => x.toLowerCase() === W5H1[i].toLowerCase()); }) },
-  { id: "cn1", has: "nhắc học sinh uống nước", right: (q) => { const B = docBang(q.svg), ten_ = B.o[0].slice(1), yeu = B.o.find((r) => r[0] === "Điểm yếu"), manh = B.o.find((r) => r[0] === "Điểm mạnh");
+  { id: "cn1", has: "nhớ tắt quạt, tắt đèn khi ra về", right: (q) => { const B = docBang(q.svg), ten_ = B.o[0].slice(1), yeu = B.o.find((r) => r[0] === "Điểm yếu"), manh = B.o.find((r) => r[0] === "Điểm mạnh");
     assert.deepEqual(B.o.map((r) => r[0]), ["", "Điểm mạnh", "Điểm yếu", "Thú vị"], "bảng phân tích điểm mạnh, điểm yếu, tính thú vị");
-    assert.ok(/yên tĩnh/.test(q.q) && /đủ kinh phí/.test(q.q));
-    const bi = ten_.filter((t, i) => !/[Ồồ]n/.test(yeu[i + 1])); assert.equal(bi.length, 1, "chỉ một giải pháp không gây ồn");
+    assert.ok(/không ai nhớ/.test(q.q) && /đồng ý cho lắp điện/.test(q.q));
+    // loại giải pháp có điểm yếu là hay bị quên; giải pháp còn lại có điểm yếu là phải lắp điện, điều nhà trường đã đồng ý
+    const bi = ten_.filter((t, i) => !/quên/.test(yeu[i + 1])); assert.equal(bi.length, 1, "chỉ một giải pháp không phụ thuộc trí nhớ");
+    assert.ok(/lắp điện/.test(yeu[ten_.indexOf(bi[0]) + 1]), "điểm yếu của giải pháp được chọn là điều nhà trường đã đồng ý");
     const i = ten_.indexOf(bi[0]); return motLuaChon(q, (o) => o.startsWith(bi[0] + ",") && o.toLowerCase().includes(manh[i + 1].toLowerCase())); } },
   // Công nghệ, Đề 2
   { id: "cn2", has: "tay nắm cửa tủ", right: (q) => theoBuoc(q, LAP_BVCT) },
@@ -689,7 +696,7 @@ if (SACH.length) {
   const fibo = tim("tính dần các số của dãy này"), dem = tim("rồi in ra độ dài của A");
   assert.deepEqual(thuLo([fibo, gia(dem, "Số đó bằng " + fibo.ans + ".")]), [vn(fibo.ans) + " "]);
   assert.deepEqual(thuLo([fibo, gia(dem, "Có " + fibo.ans + " số.")]), []);
-  const led = tim("bóng đèn sợi đốt 60 W"), mau = tim("màu hổ phách");
+  const led = tim("bóng đèn sợi đốt 40 W"), mau = tim("màu hổ phách");
   assert.deepEqual(thuLo([led, gia(mau, "Tiết kiệm được " + vn(led.ans) + " kWh.")]), [vn(led.ans) + " kWh"]);
   const dt = tim("Kĩ thuật đặt câu hỏi 5W1H");
   assert.ok(thuLo([dt, gia(mau, "Hỏi: cái gì, ở đâu, khi nào?")]).includes("cái gì ở"));
