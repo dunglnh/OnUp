@@ -754,8 +754,8 @@ const TO_DA_XEM = [ // [chỗ, lí do]: hình có phần tô nhạt mà phần t
   ["lsdl4-ck2-de1 câu 2", "bảng lượng mưa: hàng “Tháng” tô nền, ô nào cũng có chữ, số"],
   ["congnghe9-ck1-de2 câu 8", "sơ đồ: hai ô có chữ tô nền, ba ô bị che ghi “?”"],
   ["khoahoc5-ck1-de1 câu 24", "sơ đồ vòng đời: ô “?” tô nền, ô nào cũng có chữ"],
-  ["tincn5-ck1-de1 câu 19", "sơ đồ các bước: ô “?” tô nền, ô nào cũng có chữ"],
-  ["tincn5-ck2-de1 câu 16", "sơ đồ các bước: ô “?” tô nền, ô nào cũng có chữ"]
+  ["congnghe5-ck1-de1 câu 6", "sơ đồ các bước: ô “?” tô nền, ô nào cũng có chữ (câu 19 của tincn5-ck1-de1 cũ, Phiên 9ad)"],
+  ["congnghe5-ck2-de1 câu 3", "sơ đồ các bước: ô “?” tô nền, ô nào cũng có chữ (câu 16 của tincn5-ck2-de1 cũ, Phiên 9ad)"]
 ];
 const daXem = new Map(TO_DA_XEM);
 phanTo.forEach((bao, at) => { if (!daXem.has(at)) bao.forEach((b) => err(at, b)); });

@@ -499,10 +499,12 @@
   const topicKey = (t) => String(t == null ? "" : t).normalize("NFC").replace(/\s+/g, " ").trim();
   const topicRef = (g, code, t) => ("chu-de:" + +g + ":" + code + ":" + topicKey(t)).slice(0, 80);
   const topicHref = (g, code, t) => `#/chu-de/${+g}/${code}/${encodeURIComponent(topicKey(t))}`;
-  // khối và mã môn của đề có sẵn mà một kết quả đến từ (đề cố định, đề ngẫu nhiên, đề "Ôn chủ đề"); đề tự soạn: null
+  // khối và mã môn của đề có sẵn mà một kết quả đến từ (đề cố định, đề ngẫu nhiên, đề "Ôn chủ đề"); đề tự soạn: null. Đề "Ôn chủ đề"
+  // chỉ khi khối đó còn đề có sẵn của mã môn đó (mã môn đã bỏ, như tincn của lớp 4, 5 từ Phiên 9ad, L58: null, chủ đề không có link
+  // tới trang "Không tìm thấy")
   const topicSrc = (r) => {
     const m = /^chu-de:(\d+):([a-z]+):/.exec(r.refId || "");
-    if (m) return { g: +m[1], code: m[2] };
+    if (m) return Store.banks(+m[1]).some((b) => b.seed && fileCode(b.file) === m[2]) ? { g: +m[1], code: m[2] } : null;
     const b = r.source === "bank" ? Store.bank(r.refId) : null;
     return b && b.seed ? { g: +b.grade, code: fileCode(b.file) } : null;
   };

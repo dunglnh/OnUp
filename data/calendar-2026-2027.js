@@ -35,7 +35,7 @@
 (function () {
   const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const MON_TH_GK = ["Toán", "Tiếng Việt"];
-  const MON_TH_CK = ["Toán", "Tiếng Việt", "Tiếng Anh", "Lịch sử và Địa lí", "Khoa học", "Tin học và Công nghệ"];
+  const MON_TH_CK = ["Toán", "Tiếng Việt", "Tiếng Anh", "Lịch sử và Địa lí", "Khoa học", "Tin học", "Công nghệ"];
   const MON_THCS = ["Toán", "Ngữ văn", "Tiếng Anh", "KHTN", "Lịch sử và Địa lí", "GDCD", "Tin học", "Công nghệ"];
   const MON_THPT = ["Toán", "Ngữ văn", "Tiếng Anh", "Lịch sử", "Vật lí", "Hóa học", "Sinh học", "Địa lí", "GDKT&PL", "Tin học", "Công nghệ"];
   const SO = "Sở GD&ĐT ra đề chung một số môn (Thông tư 89/2026/TT-BGDĐT, từ 1/12/2026); môn và ngày kiểm tra theo thông báo của Sở.";
@@ -134,16 +134,17 @@
     start: "2026-12-28", end: "2027-01-08", tentative: true,
     subjects: MON_TH_CK,
     scope: "Toàn bộ chương trình học kì I. Tiếng Anh: Unit 1–10.", modules: ["ioe-4"],
-    banks: ["toan4-ck1-de1", "toan4-ck1-de2", "toan4-ck1-de3", "tv4-ck1-de1", "tv4-ck1-de2", "khoahoc4-ck1-de1", "lsdl4-ck1-de1", "tincn4-ck1-de1",
-      "tincn4-ck1-de2", "ta4-ck1-de1", "ta4-ck1-de2", "khoahoc4-ck1-de2", "lsdl4-ck1-de2", "toan4-ck1-ngau-nhien", "tv4-ck1-ngau-nhien",
-      "ta4-ck1-ngau-nhien", "tincn4-ck1-ngau-nhien", "khoahoc4-ck1-ngau-nhien", "lsdl4-ck1-ngau-nhien"] },
+    banks: ["toan4-ck1-de1", "toan4-ck1-de2", "toan4-ck1-de3", "tv4-ck1-de1", "tv4-ck1-de2", "khoahoc4-ck1-de1", "lsdl4-ck1-de1", "tin4-ck1-de1",
+      "tin4-ck1-de2", "congnghe4-ck1-de1", "congnghe4-ck1-de2", "ta4-ck1-de1", "ta4-ck1-de2", "khoahoc4-ck1-de2", "lsdl4-ck1-de2",
+      "toan4-ck1-ngau-nhien", "tv4-ck1-ngau-nhien", "ta4-ck1-ngau-nhien", "tin4-ck1-ngau-nhien", "congnghe4-ck1-ngau-nhien",
+      "khoahoc4-ck1-ngau-nhien", "lsdl4-ck1-ngau-nhien"] },
   { id: "ck1-l5", title: "Kiểm tra cuối học kì I", kind: "dinh-ki", grades: [5],
     start: "2026-12-28", end: "2027-01-08", tentative: true, subjects: MON_TH_CK,
-    scope: "Toán: Bài 1–35. Tiếng Việt: Bài 1–32 (tuần 1–18). Tiếng Anh: Units 1–10. Lịch sử và Địa lí: Bài 1–11. Khoa học: Bài 1–17. Tin học và Công nghệ: Tin học Bài 1–9, Công nghệ Bài 1–6 (trường dạy theo thứ tự khác thì xem đề cương của trường).",
+    scope: "Toán: Bài 1–35. Tiếng Việt: Bài 1–32 (tuần 1–18). Tiếng Anh: Units 1–10. Lịch sử và Địa lí: Bài 1–11. Khoa học: Bài 1–17. Tin học: Bài 1–9. Công nghệ: Bài 1–6 (trường dạy theo thứ tự khác thì xem đề cương của trường).",
     note: SO, modules: [], banks: ["toan5-ck1-de1", "toan5-ck1-de2", "toan5-ck1-ngau-nhien", "tv5-ck1-de1", "tv5-ck1-de2", "tv5-ck1-ngau-nhien",
       "ta5-ck1-de1", "ta5-ck1-de2", "ta5-ck1-ngau-nhien", "khoahoc5-ck1-de1", "khoahoc5-ck1-de2", "khoahoc5-ck1-ngau-nhien",
       "lsdl5-ck1-de1", "lsdl5-ck1-de2", "lsdl5-ck1-ngau-nhien",
-      "tincn5-ck1-de1", "tincn5-ck1-de2", "tincn5-ck1-ngau-nhien"] },
+      "tin5-ck1-de1", "tin5-ck1-de2", "tin5-ck1-ngau-nhien", "congnghe5-ck1-de1", "congnghe5-ck1-de2", "congnghe5-ck1-ngau-nhien"] },
   { id: "ioe-xa", title: "IOE cấp xã/phường", kind: "ioe", grades: [4, 6],
     start: "2027-01-07", end: "2027-01-09", tentative: false,
     subjects: ["Tiếng Anh"], scope: "Lớp 4: Unit 1–10. Lớp 6: Unit 1–6.",
@@ -251,14 +252,15 @@
   { id: "ck2-l4", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [4],
     start: "2027-05-03", end: "2027-05-14", tentative: true,
     subjects: MON_TH_CK,
-    scope: "Toán: cả năm, trọng tâm học kì II (Bài 38–73). Tiếng Việt: tập 2, trọng tâm Bài 17–30. Tiếng Anh: Unit 11–20. Khoa học: Bài 19–31. Lịch sử và Địa lí: Bài 15–27. Tin học và Công nghệ: Tin học Bài 10–16, Công nghệ Bài 7–12.",
+    scope: "Toán: cả năm, trọng tâm học kì II (Bài 38–73). Tiếng Việt: tập 2, trọng tâm Bài 17–30. Tiếng Anh: Unit 11–20. Khoa học: Bài 19–31. Lịch sử và Địa lí: Bài 15–27. Tin học: Bài 10–16. Công nghệ: Bài 7–12.",
     modules: [], banks: ["toan4-ck2-de1", "toan4-ck2-de2", "toan4-ck2-ngau-nhien", "tv4-ck2-de1", "tv4-ck2-de2", "tv4-ck2-ngau-nhien",
       "ta4-ck2-de1", "ta4-ck2-de2", "ta4-ck2-ngau-nhien", "khoahoc4-ck2-de1", "khoahoc4-ck2-de2", "khoahoc4-ck2-ngau-nhien",
-      "lsdl4-ck2-de1", "lsdl4-ck2-de2", "lsdl4-ck2-ngau-nhien", "tincn4-ck2-de1", "tincn4-ck2-de2", "tincn4-ck2-ngau-nhien"] },
+      "lsdl4-ck2-de1", "lsdl4-ck2-de2", "lsdl4-ck2-ngau-nhien", "tin4-ck2-de1", "tin4-ck2-de2", "tin4-ck2-ngau-nhien",
+      "congnghe4-ck2-de1", "congnghe4-ck2-de2", "congnghe4-ck2-ngau-nhien"] },
   { id: "ck2-l5", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [5],
     start: "2027-05-03", end: "2027-05-14", tentative: true, subjects: MON_TH_CK,
-    scope: "Toán: cả năm, trọng tâm học kì II (Bài 36–75). Tiếng Việt: tập 2, trọng tâm Bài 17–30 (tuần 28–34). Tiếng Anh: Units 11–20. Lịch sử và Địa lí: Bài 12–27. Khoa học: Bài 18–29. Tin học và Công nghệ: Tin học Bài 10–16, Công nghệ Bài 7–9 (trường dạy theo thứ tự khác thì xem đề cương của trường).",
-    note: SO, modules: [], banks: ["toan5-ck2-de1", "toan5-ck2-de2", "toan5-ck2-ngau-nhien", "tv5-ck2-de1", "tv5-ck2-de2", "tv5-ck2-ngau-nhien", "ta5-ck2-de1", "ta5-ck2-de2", "ta5-ck2-ngau-nhien", "khoahoc5-ck2-de1", "khoahoc5-ck2-de2", "khoahoc5-ck2-ngau-nhien", "lsdl5-ck2-de1", "lsdl5-ck2-de2", "lsdl5-ck2-ngau-nhien", "tincn5-ck2-de1", "tincn5-ck2-de2", "tincn5-ck2-ngau-nhien"] },
+    scope: "Toán: cả năm, trọng tâm học kì II (Bài 36–75). Tiếng Việt: tập 2, trọng tâm Bài 17–30 (tuần 28–34). Tiếng Anh: Units 11–20. Lịch sử và Địa lí: Bài 12–27. Khoa học: Bài 18–29. Tin học: Bài 10–16. Công nghệ: Bài 7–9 (trường dạy theo thứ tự khác thì xem đề cương của trường).",
+    note: SO, modules: [], banks: ["toan5-ck2-de1", "toan5-ck2-de2", "toan5-ck2-ngau-nhien", "tv5-ck2-de1", "tv5-ck2-de2", "tv5-ck2-ngau-nhien", "ta5-ck2-de1", "ta5-ck2-de2", "ta5-ck2-ngau-nhien", "khoahoc5-ck2-de1", "khoahoc5-ck2-de2", "khoahoc5-ck2-ngau-nhien", "lsdl5-ck2-de1", "lsdl5-ck2-de2", "lsdl5-ck2-ngau-nhien", "tin5-ck2-de1", "tin5-ck2-de2", "tin5-ck2-ngau-nhien", "congnghe5-ck2-de1", "congnghe5-ck2-de2", "congnghe5-ck2-ngau-nhien"] },
   { id: "het-nam", title: "Kết thúc năm học (trước ngày này)", kind: "moc", grades: ALL,
     start: "2027-05-31", end: "2027-05-31", tentative: false, subjects: [], scope: "", modules: [], banks: [] },
 

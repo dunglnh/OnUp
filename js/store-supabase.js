@@ -272,7 +272,9 @@
     return true;
   }
   /* Như LocalStore: bộ có sẵn đã bỏ khỏi danh mục data/banks/index.js thì gỡ khỏi kì thi, ghi lại lên máy chủ. */
-  const RETIRED_SEED_BANKS = ["mau-toan4-ck1", "mau-toan6-ck1"];
+  const RETIRED_SEED_BANKS = ["mau-toan4-ck1", "mau-toan6-ck1",
+    "tincn4-ck1-de1", "tincn4-ck1-de2", "tincn4-ck1-ngau-nhien", "tincn4-ck2-de1", "tincn4-ck2-de2", "tincn4-ck2-ngau-nhien",
+    "tincn5-ck1-de1", "tincn5-ck1-de2", "tincn5-ck1-ngau-nhien", "tincn5-ck2-de1", "tincn5-ck2-de2", "tincn5-ck2-ngau-nhien"];
   function dropRetiredBanks() {
     const changedEv = [];
     db.events.forEach((e) => {

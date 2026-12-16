@@ -21,9 +21,9 @@
        của ô (tests/kiem-tra-de.js thử mọi thứ tự đoạn và nhắc khi app sẽ ghi chú). Câu không có đoạn vẫn rút theo ô như trên.
      Kho phải đủ câu cho từng chủ đề (tests/kiem-tra-de.js báo lỗi); thiếu ở một mức thì chỉ nhắc.
    Mã môn: toan, tv (Tiếng Việt), van (Ngữ văn), ta (Tiếng Anh), khoahoc, lsdl (Lịch sử và Địa lí), khtn, gdcd, tin,
-   congnghe, tincn (Tin học và Công nghệ), vatli (Vật lí), hoahoc (Hoá học), sinhhoc (Sinh học), ktpl (Giáo dục kinh tế và pháp
-   luật), lichsu (Lịch sử), diali (Địa lí), thunghiem (đề thử nghiệm). Môn mới thì đặt mã mới,
-   viết thường không dấu.
+   congnghe, vatli (Vật lí), hoahoc (Hoá học), sinhhoc (Sinh học), ktpl (Giáo dục kinh tế và pháp luật), lichsu (Lịch sử),
+   diali (Địa lí), thunghiem (đề thử nghiệm). Môn mới thì đặt mã mới, viết thường không dấu. Mã tincn (Tin học và Công nghệ lớp 4, 5)
+   đã bỏ ở Phiên 9ad (L58): lớp 4, 5 dùng tin, congnghe như lớp 6–12; không dùng lại mã này.
 
    File câu hỏi ghi vào window.ONTAP_SEED_QUESTIONS: "<mã đề>": { note, passages?, questions }. Dạng câu hỏi (js/quiz.js):
    { type: "mc",   q: "...", o: ["đáp án đúng", "sai", "sai", "sai"], x: "giải thích" }   // đáp án đúng luôn đứng đầu, app tự xáo
@@ -98,9 +98,12 @@ window.ONTAP_SEED_BANKS = [
   { id: "congnghe6-ck1-de1", title: "Công nghệ 6 · Cuối kì I · Đề 1", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js" },
   { id: "congnghe6-ck1-de2", title: "Công nghệ 6 · Cuối kì I · Đề 2", grade: 6, subject: "Công nghệ", minutes: 35, n: 25, file: "6-congnghe.js" },
 
-  /* Tin học và Công nghệ 4 · Kiểm tra cuối học kì I (Kết nối tri thức) */
-  { id: "tincn4-ck1-de1", title: "Tin học và Công nghệ 4 · Cuối kì I · Đề 1", grade: 4, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "4-tincn.js" },
-  { id: "tincn4-ck1-de2", title: "Tin học và Công nghệ 4 · Cuối kì I · Đề 2", grade: 4, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "4-tincn.js" },
+  /* Tin học 4, Công nghệ 4 · Kiểm tra cuối học kì I (Kết nối tri thức). Phiên 9ad (L58) tách mỗi đề Tin học và Công nghệ 4 cũ
+     (tincn4-ck1-de1, tincn4-ck1-de2; mã đã bỏ) thành hai đề: câu 1–13 là đề Tin học, câu 14–25 là đề Công nghệ; mỗi đề 20 phút. */
+  { id: "tin4-ck1-de1", title: "Tin học 4 · Cuối kì I · Đề 1", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js" },
+  { id: "tin4-ck1-de2", title: "Tin học 4 · Cuối kì I · Đề 2", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js" },
+  { id: "congnghe4-ck1-de1", title: "Công nghệ 4 · Cuối kì I · Đề 1", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js" },
+  { id: "congnghe4-ck1-de2", title: "Công nghệ 4 · Cuối kì I · Đề 2", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js" },
 
   /* Tiếng Anh 4 · Kiểm tra cuối học kì I (Global Success 4, Unit 1–10) */
   { id: "ta4-ck1-de1", title: "Tiếng Anh 4 · Cuối kì I · Đề 1", grade: 4, subject: "Tiếng Anh", minutes: 35, n: 25, file: "4-ta.js" },
@@ -204,16 +207,21 @@ window.ONTAP_SEED_BANKS = [
       "Unit 4 · My Birthday Party": [1, 1, 1], "Unit 5 · Things We Can Do": [1, 1, 0], "Unit 6 · Our School Facilities": [1, 1, 0],
       "Unit 7 · Our Timetables": [0, 1, 1], "Unit 8 · My Favourite Subjects": [1, 1, 0], "Unit 9 · Our Sports Day": [1, 0, 1],
       "Unit 10 · Our Summer Holidays": [1, 0, 1], "Reading": [1, 1, 1] } } },
-  /* Ngân hàng Tin học và Công nghệ 4 cuối kì I (Phiên N3b): kho câu = 50 câu của 2 đề cố định ở trên (không có câu riêng),
-     câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, 13 câu Tin học và 12 câu
-     Công nghệ như đề cố định; đề 2 chia đúng theo ma trận và bù câu Vận dụng đề 1 còn thiếu, nên ô nào cũng đủ câu. */
-  { id: "tincn4-ck1-ngau-nhien", title: "Tin học và Công nghệ 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "4-tincn.js",
-    pool: { from: ["tincn4-ck1-de1", "tincn4-ck1-de2"], matrix: {
-      "Tin học · Phần cứng và phần mềm": [1, 1, 0], "Tin học · Gõ bàn phím đúng cách": [1, 0, 1], "Tin học · Thông tin trên trang web": [1, 0, 1],
-      "Tin học · Tìm kiếm thông tin trên Internet": [0, 0, 1], "Tin học · Tệp và thư mục": [1, 1, 0], "Tin học · Dùng phần mềm khi được phép": [0, 1, 0],
-      "Tin học · Bài trình chiếu": [1, 1, 1], "Công nghệ · Lợi ích của hoa, cây cảnh": [1, 1, 0], "Công nghệ · Một số loại hoa, cây cảnh": [2, 0, 0],
-      "Công nghệ · Vật liệu và dụng cụ trồng cây trong chậu": [1, 0, 1], "Công nghệ · Gieo hạt hoa, cây cảnh trong chậu": [0, 1, 1],
-      "Công nghệ · Trồng hoa, cây cảnh trong chậu": [1, 1, 0], "Công nghệ · Chăm sóc hoa, cây cảnh trong chậu": [0, 1, 1] } } },
+  /* Ngân hàng Tin học 4 cuối kì I (Phiên N3b; Phiên 9ad tách khỏi Tin học và Công nghệ 4): kho câu = 26 câu của 2 đề cố định ở trên
+     (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 7 chủ đề, là phần Tin học của ma
+     trận 10 – 8 – 7 cũ (Thông tư 27/2020); đề 2 chia đúng theo ma trận và bù câu Vận dụng đề 1 còn thiếu, nên ô nào cũng đủ câu. */
+  { id: "tin4-ck1-ngau-nhien", title: "Tin học 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js",
+    pool: { from: ["tin4-ck1-de1", "tin4-ck1-de2"], matrix: {
+      "Phần cứng và phần mềm": [1, 1, 0], "Gõ bàn phím đúng cách": [1, 0, 1], "Thông tin trên trang web": [1, 0, 1],
+      "Tìm kiếm thông tin trên Internet": [0, 0, 1], "Tệp và thư mục": [1, 1, 0], "Dùng phần mềm khi được phép": [0, 1, 0],
+      "Bài trình chiếu": [1, 1, 1] } } },
+  /* Ngân hàng Công nghệ 4 cuối kì I (như trên): kho câu = 24 câu của 2 đề cố định ở trên (không có câu riêng). Ma trận 5 – 4 – 3 câu
+     trên 6 chủ đề, là phần Công nghệ của ma trận cũ. */
+  { id: "congnghe4-ck1-ngau-nhien", title: "Công nghệ 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js",
+    pool: { from: ["congnghe4-ck1-de1", "congnghe4-ck1-de2"], matrix: {
+      "Lợi ích của hoa, cây cảnh": [1, 1, 0], "Một số loại hoa, cây cảnh": [2, 0, 0],
+      "Vật liệu và dụng cụ trồng cây trong chậu": [1, 0, 1], "Gieo hạt hoa, cây cảnh trong chậu": [0, 1, 1],
+      "Trồng hoa, cây cảnh trong chậu": [1, 1, 0], "Chăm sóc hoa, cây cảnh trong chậu": [0, 1, 1] } } },
   /* Ngân hàng Khoa học 4 cuối kì I (Phiên N3): kho câu = 27 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào
      cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu; chủ đề Chất 12 câu (nước 7, không khí 3,
      gió và bão 2), Năng lượng 9 câu, Thực vật và động vật 4 câu; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. */
@@ -588,21 +596,26 @@ window.ONTAP_SEED_BANKS = [
       "Dân cư, sản xuất ở Nam Bộ": [0, 1, 1], "Văn hoá vùng Nam Bộ": [1, 0, 0], "Truyền thống yêu nước, cách mạng ở Nam Bộ": [0, 1, 1],
       "Thành phố Hồ Chí Minh": [1, 1, 0], "Địa đạo Củ Chi": [1, 0, 1] } } },
 
-  /* Tin học và Công nghệ 4 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học Bài 10–16, Công nghệ Bài 7–12; Phiên N17). Kho câu =
-     50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
-     10 – 8 – 7 câu, 13 câu Tin học (6 chủ đề) và 12 câu Công nghệ (mỗi bài 2 câu) như đề cố định. Hai đề cố định chia đúng ma trận,
-     mỗi ô (chủ đề, mức) rút 1 câu và có đúng 2 câu, một ở mỗi đề, nên học sinh đã làm một đề cố định thì đề ngẫu nhiên ra toàn câu
-     của đề kia (Rút ra N12). Không có câu tự luận. */
-  { id: "tincn4-ck2-de1", title: "Tin học và Công nghệ 4 · Cuối năm · Đề 1", grade: 4, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "4-tincn.js" },
-  { id: "tincn4-ck2-de2", title: "Tin học và Công nghệ 4 · Cuối năm · Đề 2", grade: 4, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "4-tincn.js" },
-  { id: "tincn4-ck2-ngau-nhien", title: "Tin học và Công nghệ 4 · Cuối năm · Đề ngẫu nhiên", grade: 4, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "4-tincn.js",
-    pool: { from: ["tincn4-ck2-de1", "tincn4-ck2-de2"], matrix: {
-      "Tin học · Soạn thảo văn bản": [1, 1, 0], "Tin học · Chỉnh sửa văn bản": [1, 1, 1],
-      "Tin học · Đa phương tiện và luyện gõ phím": [1, 0, 1], "Tin học · Chương trình máy tính": [1, 0, 0],
-      "Tin học · Lập trình trực quan": [1, 1, 1], "Tin học · Chương trình diễn tả ý tưởng": [0, 1, 1],
-      "Công nghệ · Bộ lắp ghép mô hình kĩ thuật": [1, 1, 0], "Công nghệ · Lắp ghép mô hình bập bênh": [0, 1, 1],
-      "Công nghệ · Lắp ghép mô hình rô-bốt": [1, 0, 1], "Công nghệ · Đồ chơi dân gian": [1, 1, 0],
-      "Công nghệ · Làm đèn lồng": [1, 0, 1], "Công nghệ · Làm chuồn chuồn thăng bằng": [1, 1, 0] } } },
+  /* Tin học 4 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 10–16; Phiên N17; Phiên 9ad tách khỏi Tin học và Công nghệ 4: Đề 1, Đề 2
+     là câu 1–13 của tincn4-ck2-de1, tincn4-ck2-de2 cũ). Kho câu = 26 câu của 2 đề cố định + 34 câu riêng trong file (Phiên BS4-tincn
+     thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 6
+     chủ đề. Hai đề cố định chia đúng ma trận: mỗi ô (chủ đề, mức) rút 1 câu và có đúng 2 câu ở hai đề, một ở mỗi đề; câu riêng chỉ ở
+     ô có rút. Không có câu tự luận. */
+  { id: "tin4-ck2-de1", title: "Tin học 4 · Cuối năm · Đề 1", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js" },
+  { id: "tin4-ck2-de2", title: "Tin học 4 · Cuối năm · Đề 2", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js" },
+  { id: "tin4-ck2-ngau-nhien", title: "Tin học 4 · Cuối năm · Đề ngẫu nhiên", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js",
+    pool: { from: ["tin4-ck2-de1", "tin4-ck2-de2"], matrix: {
+      "Soạn thảo văn bản": [1, 1, 0], "Chỉnh sửa văn bản": [1, 1, 1], "Đa phương tiện và luyện gõ phím": [1, 0, 1],
+      "Chương trình máy tính": [1, 0, 0], "Lập trình trực quan": [1, 1, 1], "Chương trình diễn tả ý tưởng": [0, 1, 1] } } },
+  /* Công nghệ 4 · Kiểm tra cuối năm học (Kết nối tri thức, Bài 7–12; như trên: Đề 1, Đề 2 là câu 14–25 của đề cũ). Kho câu = 24 câu
+     của 2 đề cố định + 36 câu riêng trong file (Phiên BS4-tincn). Ma trận 5 – 4 – 3 câu, mỗi bài 2 câu; hai đề cố định chia đúng ma
+     trận như Tin học 4. Không có câu tự luận. */
+  { id: "congnghe4-ck2-de1", title: "Công nghệ 4 · Cuối năm · Đề 1", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js" },
+  { id: "congnghe4-ck2-de2", title: "Công nghệ 4 · Cuối năm · Đề 2", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js" },
+  { id: "congnghe4-ck2-ngau-nhien", title: "Công nghệ 4 · Cuối năm · Đề ngẫu nhiên", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js",
+    pool: { from: ["congnghe4-ck2-de1", "congnghe4-ck2-de2"], matrix: {
+      "Bộ lắp ghép mô hình kĩ thuật": [1, 1, 0], "Lắp ghép mô hình bập bênh": [0, 1, 1], "Lắp ghép mô hình rô-bốt": [1, 0, 1],
+      "Đồ chơi dân gian": [1, 1, 0], "Làm đèn lồng": [1, 0, 1], "Làm chuồn chuồn thăng bằng": [1, 1, 0] } } },
 
   /* Toán 6 · Kiểm tra cuối năm học (Kết nối tri thức, học kì II, Bài 23–43: Chương VI Phân số, Chương VII Số thập phân, Chương VIII
      Những hình hình học cơ bản, Chương IX Dữ liệu và xác suất thực nghiệm; Phiên N18). Kho câu = 54 câu riêng trong file (Phiên BS6-nho
@@ -1740,36 +1753,46 @@ window.ONTAP_SEED_BANKS = [
       "Dân số và các chủng tộc chính trên thế giới": [0, 1, 1], "Văn minh Ai Cập": [1, 0, 0], "Văn minh Hy Lạp": [1, 0, 0],
       "Xây dựng thế giới xanh – sạch – đẹp": [0, 0, 1], "Xây dựng thế giới hoà bình": [0, 1, 0] } } },
 
-  /* Tin học và Công nghệ 5 · Kiểm tra cuối học kì I (Kết nối tri thức; Tin học 5 Bài 1–7 và Chủ đề 5 phần A, Bài 8A, 9A; Công nghệ 5 Bài 1–6;
-     Phiên N5-ck1-tincn). Khối 5 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu
-     riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, 13 câu Tin học (8 chủ đề) và 12 câu
-     Công nghệ (6 chủ đề) như kho Tin học và Công nghệ 4 cuối kì I; mỗi ô (chủ đề, mức) rút 1 câu và có 2 câu, một ở mỗi đề cố định. Không có
-     câu tự luận. */
-  { id: "tincn5-ck1-de1", title: "Tin học và Công nghệ 5 · Cuối kì I · Đề 1", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js" },
-  { id: "tincn5-ck1-de2", title: "Tin học và Công nghệ 5 · Cuối kì I · Đề 2", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js" },
-  { id: "tincn5-ck1-ngau-nhien", title: "Tin học và Công nghệ 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js",
-    pool: { from: ["tincn5-ck1-de1", "tincn5-ck1-de2"], matrix: {
-      "Tin học · Làm được gì với máy tính": [1, 0, 0], "Tin học · Tìm kiếm thông tin trên website": [1, 0, 1],
-      "Tin học · Tìm kiếm thông tin trong giải quyết vấn đề": [1, 1, 0], "Tin học · Cây thư mục": [0, 1, 1],
-      "Tin học · Bản quyền nội dung thông tin": [1, 1, 0], "Tin học · Định dạng kí tự và bố trí hình ảnh": [0, 1, 0],
-      "Tin học · Thực hành soạn thảo văn bản": [0, 0, 1], "Tin học · Phần mềm đồ hoạ": [1, 0, 1],
-      "Công nghệ · Vai trò của công nghệ": [1, 1, 0], "Công nghệ · Nhà sáng chế": [1, 1, 0], "Công nghệ · Tìm hiểu thiết kế": [1, 1, 0],
-      "Công nghệ · Thiết kế sản phẩm": [0, 0, 1], "Công nghệ · Sử dụng điện thoại": [1, 1, 1], "Công nghệ · Sử dụng tủ lạnh": [1, 0, 1] } } },
-  /* Tin học và Công nghệ 5 · Kiểm tra cuối năm học (Kết nối tri thức; Tin học 5 Chủ đề 6, Bài 10–16; Công nghệ 5 Phần hai, Bài 7–9;
-     Phiên N5-ck2-tincn). Kho câu = 50 câu của 2 đề cố định + 50 câu riêng trong file (Phiên BS5-tincn thêm để mỗi chủ đề có 10 câu cho đề
-     “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, 13 câu Tin học (7 chủ đề theo
-     tên Bài 10–16) và 12 câu Công nghệ (3 chủ đề theo tên Bài 7–9, mỗi chủ đề 4 câu) như kho cuối kì I. Ô (chủ đề, mức) của Tin học rút 1 câu
-     và có 2 câu ở hai đề cố định, một ở mỗi đề; Công nghệ chỉ có 3 bài nên có ô rút 2 câu, có 4 câu ở hai đề cố định, hai ở mỗi đề; câu riêng
-     chỉ ở ô có rút. Không có câu tự luận. */
-  { id: "tincn5-ck2-de1", title: "Tin học và Công nghệ 5 · Cuối năm · Đề 1", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js" },
-  { id: "tincn5-ck2-de2", title: "Tin học và Công nghệ 5 · Cuối năm · Đề 2", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js" },
-  { id: "tincn5-ck2-ngau-nhien", title: "Tin học và Công nghệ 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Tin học và Công nghệ", minutes: 35, n: 25, file: "5-tincn.js",
-    pool: { from: ["tincn5-ck2-de1", "tincn5-ck2-de2"], matrix: {
-      "Tin học · Cấu trúc tuần tự": [1, 1, 0], "Tin học · Cấu trúc lặp": [1, 1, 0], "Tin học · Thực hành sử dụng lệnh lặp": [0, 0, 1],
-      "Tin học · Cấu trúc rẽ nhánh": [1, 1, 0], "Tin học · Sử dụng biến trong chương trình": [1, 0, 1],
-      "Tin học · Sử dụng biểu thức trong chương trình": [0, 1, 1], "Tin học · Từ kịch bản đến chương trình": [1, 0, 1],
-      "Công nghệ · Lắp ráp mô hình xe điện chạy bằng pin": [2, 1, 1], "Công nghệ · Mô hình máy phát điện gió": [2, 1, 1],
-      "Công nghệ · Mô hình điện mặt trời": [1, 2, 1] } } },
+  /* Tin học 5 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–7 và Chủ đề 5 phần A, Bài 8A, 9A; Phiên N5-ck1-tincn; Phiên 9ad tách
+     khỏi Tin học và Công nghệ 5: Đề 1, Đề 2 là câu 1–13 của tincn5-ck1-de1, tincn5-ck1-de2 cũ). Kho câu = 26 câu của 2 đề cố định
+     (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 8 chủ đề; mỗi ô (chủ đề, mức) rút
+     1 câu và có 2 câu, một ở mỗi đề cố định. Không có câu tự luận. */
+  { id: "tin5-ck1-de1", title: "Tin học 5 · Cuối kì I · Đề 1", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js" },
+  { id: "tin5-ck1-de2", title: "Tin học 5 · Cuối kì I · Đề 2", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js" },
+  { id: "tin5-ck1-ngau-nhien", title: "Tin học 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js",
+    pool: { from: ["tin5-ck1-de1", "tin5-ck1-de2"], matrix: {
+      "Làm được gì với máy tính": [1, 0, 0], "Tìm kiếm thông tin trên website": [1, 0, 1],
+      "Tìm kiếm thông tin trong giải quyết vấn đề": [1, 1, 0], "Cây thư mục": [0, 1, 1], "Bản quyền nội dung thông tin": [1, 1, 0],
+      "Định dạng kí tự và bố trí hình ảnh": [0, 1, 0], "Thực hành soạn thảo văn bản": [0, 0, 1], "Phần mềm đồ hoạ": [1, 0, 1] } } },
+  /* Công nghệ 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Bài 1–6; như trên: Đề 1, Đề 2 là câu 14–25 của đề cũ). Kho câu = 24 câu
+     của 2 đề cố định (không có câu riêng). Ma trận 5 – 4 – 3 câu trên 6 chủ đề; mỗi ô (chủ đề, mức) rút 1 câu và có 2 câu, một ở mỗi
+     đề cố định. Không có câu tự luận. */
+  { id: "congnghe5-ck1-de1", title: "Công nghệ 5 · Cuối kì I · Đề 1", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js" },
+  { id: "congnghe5-ck1-de2", title: "Công nghệ 5 · Cuối kì I · Đề 2", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js" },
+  { id: "congnghe5-ck1-ngau-nhien", title: "Công nghệ 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js",
+    pool: { from: ["congnghe5-ck1-de1", "congnghe5-ck1-de2"], matrix: {
+      "Vai trò của công nghệ": [1, 1, 0], "Nhà sáng chế": [1, 1, 0], "Tìm hiểu thiết kế": [1, 1, 0], "Thiết kế sản phẩm": [0, 0, 1],
+      "Sử dụng điện thoại": [1, 1, 1], "Sử dụng tủ lạnh": [1, 0, 1] } } },
+  /* Tin học 5 · Kiểm tra cuối năm học (Kết nối tri thức; Chủ đề 6, Bài 10–16; Phiên N5-ck2-tincn; Phiên 9ad tách khỏi Tin học và
+     Công nghệ 5: Đề 1, Đề 2 là câu 1–13 của tincn5-ck2-de1, tincn5-ck2-de2 cũ). Kho câu = 26 câu của 2 đề cố định + 44 câu riêng
+     trong file (Phiên BS5-tincn thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     dụng] 5 – 4 – 4 câu trên 7 chủ đề theo tên Bài 10–16; ô (chủ đề, mức) rút 1 câu và có 2 câu ở hai đề cố định, một ở mỗi đề; câu
+     riêng chỉ ở ô có rút. Không có câu tự luận. */
+  { id: "tin5-ck2-de1", title: "Tin học 5 · Cuối năm · Đề 1", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js" },
+  { id: "tin5-ck2-de2", title: "Tin học 5 · Cuối năm · Đề 2", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js" },
+  { id: "tin5-ck2-ngau-nhien", title: "Tin học 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js",
+    pool: { from: ["tin5-ck2-de1", "tin5-ck2-de2"], matrix: {
+      "Cấu trúc tuần tự": [1, 1, 0], "Cấu trúc lặp": [1, 1, 0], "Thực hành sử dụng lệnh lặp": [0, 0, 1],
+      "Cấu trúc rẽ nhánh": [1, 1, 0], "Sử dụng biến trong chương trình": [1, 0, 1], "Sử dụng biểu thức trong chương trình": [0, 1, 1],
+      "Từ kịch bản đến chương trình": [1, 0, 1] } } },
+  /* Công nghệ 5 · Kiểm tra cuối năm học (Kết nối tri thức, Phần hai, Bài 7–9; như trên: Đề 1, Đề 2 là câu 14–25 của đề cũ). Kho câu
+     = 24 câu của 2 đề cố định + 6 câu riêng trong file (Phiên BS5-tincn). Ma trận 5 – 4 – 3 câu trên 3 chủ đề theo tên Bài 7–9, mỗi
+     chủ đề 4 câu: có ô rút 2 câu, có 4 câu ở hai đề cố định, hai ở mỗi đề. Không có câu tự luận. */
+  { id: "congnghe5-ck2-de1", title: "Công nghệ 5 · Cuối năm · Đề 1", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js" },
+  { id: "congnghe5-ck2-de2", title: "Công nghệ 5 · Cuối năm · Đề 2", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js" },
+  { id: "congnghe5-ck2-ngau-nhien", title: "Công nghệ 5 · Cuối năm · Đề ngẫu nhiên", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js",
+    pool: { from: ["congnghe5-ck2-de1", "congnghe5-ck2-de2"], matrix: {
+      "Lắp ráp mô hình xe điện chạy bằng pin": [2, 1, 1], "Mô hình máy phát điện gió": [2, 1, 1], "Mô hình điện mặt trời": [1, 2, 1] } } },
 
   /* Toán 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 12 tập hai, Bài 11–15: Chương IV Nguyên hàm và tích phân, Chương V Phương
      pháp toạ độ trong không gian đến Bài 15; trọng tâm Chương IV; không có chủ đề riêng cho Hoạt động thực hành trải nghiệm; Phiên
@@ -3269,6 +3292,13 @@ window.ONTAP_SEED_BANKS = [
    (Quiz.topicBank: bỏ tự luận, đề ngẫu nhiên chỉ góp câu riêng); mã các kì có câu của chủ đề (gk1, ck1, gk2, ck2, vao10, tn, lấy từ
    mã đề). Chủ đề toàn câu tự luận không có. tests/kiem-tra-de.js đếm lại và báo lỗi khi khối khác số đếm (tests/nap-de.js, chuDe). */
 window.ONTAP_SEED_TOPICS = {
+  "4-congnghe.js": [
+    ["Lợi ích của hoa, cây cảnh", 4, "ck1"], ["Một số loại hoa, cây cảnh", 4, "ck1"], ["Vật liệu và dụng cụ trồng cây trong chậu", 4, "ck1"],
+    ["Gieo hạt hoa, cây cảnh trong chậu", 4, "ck1"], ["Trồng hoa, cây cảnh trong chậu", 4, "ck1"],
+    ["Chăm sóc hoa, cây cảnh trong chậu", 4, "ck1"], ["Bộ lắp ghép mô hình kĩ thuật", 10, "ck2"], ["Lắp ghép mô hình bập bênh", 10, "ck2"],
+    ["Lắp ghép mô hình rô-bốt", 10, "ck2"], ["Đồ chơi dân gian", 10, "ck2"], ["Làm đèn lồng", 10, "ck2"],
+    ["Làm chuồn chuồn thăng bằng", 10, "ck2"]
+  ],
   "4-khoahoc.js": [
     ["Tính chất của nước", 7, "ck1"], ["Sự chuyển thể của nước", 10, "ck1"], ["Bảo vệ nguồn nước", 7, "ck1"], ["Không khí", 8, "ck1"],
     ["Ô nhiễm không khí", 3, "ck1"], ["Ánh sáng", 9, "ck1"], ["Âm thanh", 8, "ck1"], ["Nhiệt độ và sự truyền nhiệt", 8, "ck1"],
@@ -3299,19 +3329,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 16 · Weather", 10, "ck2"], ["Unit 17 · In the City", 10, "ck2"], ["Unit 18 · At the Shopping Centre", 10, "ck2"],
     ["Unit 19 · The Animal World", 10, "ck2"], ["Unit 20 · At Summer Camp", 10, "ck2"]
   ],
-  "4-tincn.js": [
-    ["Tin học · Phần cứng và phần mềm", 4, "ck1"], ["Tin học · Gõ bàn phím đúng cách", 4, "ck1"],
-    ["Tin học · Thông tin trên trang web", 4, "ck1"], ["Tin học · Tìm kiếm thông tin trên Internet", 2, "ck1"],
-    ["Tin học · Tệp và thư mục", 4, "ck1"], ["Tin học · Dùng phần mềm khi được phép", 2, "ck1"], ["Tin học · Bài trình chiếu", 6, "ck1"],
-    ["Công nghệ · Lợi ích của hoa, cây cảnh", 4, "ck1"], ["Công nghệ · Một số loại hoa, cây cảnh", 4, "ck1"],
-    ["Công nghệ · Vật liệu và dụng cụ trồng cây trong chậu", 4, "ck1"], ["Công nghệ · Gieo hạt hoa, cây cảnh trong chậu", 4, "ck1"],
-    ["Công nghệ · Trồng hoa, cây cảnh trong chậu", 4, "ck1"], ["Công nghệ · Chăm sóc hoa, cây cảnh trong chậu", 4, "ck1"],
-    ["Tin học · Soạn thảo văn bản", 10, "ck2"], ["Tin học · Chỉnh sửa văn bản", 10, "ck2"],
-    ["Tin học · Đa phương tiện và luyện gõ phím", 10, "ck2"], ["Tin học · Chương trình máy tính", 10, "ck2"],
-    ["Tin học · Lập trình trực quan", 10, "ck2"], ["Tin học · Chương trình diễn tả ý tưởng", 10, "ck2"],
-    ["Công nghệ · Bộ lắp ghép mô hình kĩ thuật", 10, "ck2"], ["Công nghệ · Lắp ghép mô hình bập bênh", 10, "ck2"],
-    ["Công nghệ · Lắp ghép mô hình rô-bốt", 10, "ck2"], ["Công nghệ · Đồ chơi dân gian", 10, "ck2"], ["Công nghệ · Làm đèn lồng", 10, "ck2"],
-    ["Công nghệ · Làm chuồn chuồn thăng bằng", 10, "ck2"]
+  "4-tin.js": [
+    ["Phần cứng và phần mềm", 4, "ck1"], ["Gõ bàn phím đúng cách", 4, "ck1"], ["Thông tin trên trang web", 4, "ck1"],
+    ["Tìm kiếm thông tin trên Internet", 2, "ck1"], ["Tệp và thư mục", 4, "ck1"], ["Dùng phần mềm khi được phép", 2, "ck1"],
+    ["Bài trình chiếu", 6, "ck1"], ["Soạn thảo văn bản", 10, "ck2"], ["Chỉnh sửa văn bản", 10, "ck2"],
+    ["Đa phương tiện và luyện gõ phím", 10, "ck2"], ["Chương trình máy tính", 10, "ck2"], ["Lập trình trực quan", 10, "ck2"],
+    ["Chương trình diễn tả ý tưởng", 10, "ck2"]
   ],
   "4-toan.js": [
     ["Số có nhiều chữ số", 51, "gk1 ck1 ck2"], ["Làm tròn số", 12, "gk1 ck1"], ["Số chẵn, số lẻ", 12, "gk1 ck1"],
@@ -3333,6 +3356,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Trạng ngữ chỉ thời gian, nơi chốn", 10, "gk2"], ["Trạng ngữ chỉ nguyên nhân, mục đích", 10, "gk2"], ["Mở rộng vốn từ", 10, "gk2"],
     ["Trạng ngữ chỉ phương tiện", 10, "ck2"], ["Dấu ngoặc kép", 10, "ck2"], ["Dấu ngoặc đơn", 10, "ck2"], ["Lựa chọn từ ngữ", 10, "ck2"],
     ["Dấu câu", 10, "ck2"]
+  ],
+  "5-congnghe.js": [
+    ["Vai trò của công nghệ", 4, "ck1"], ["Nhà sáng chế", 4, "ck1"], ["Tìm hiểu thiết kế", 4, "ck1"], ["Thiết kế sản phẩm", 2, "ck1"],
+    ["Sử dụng điện thoại", 6, "ck1"], ["Sử dụng tủ lạnh", 4, "ck1"], ["Lắp ráp mô hình xe điện chạy bằng pin", 10, "ck2"],
+    ["Mô hình máy phát điện gió", 10, "ck2"], ["Mô hình điện mặt trời", 10, "ck2"]
   ],
   "5-khoahoc.js": [
     ["Thành phần và vai trò của đất", 6, "ck1"], ["Ô nhiễm, xói mòn đất", 6, "ck1"], ["Hỗn hợp và dung dịch", 6, "ck1"],
@@ -3367,18 +3395,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 17 · Stories for Children", 10, "ck2"], ["Unit 18 · Means of Transport", 10, "ck2"], ["Unit 19 · Places of Interest", 10, "ck2"],
     ["Unit 20 · Our Summer Holidays", 10, "ck2"]
   ],
-  "5-tincn.js": [
-    ["Tin học · Làm được gì với máy tính", 2, "ck1"], ["Tin học · Tìm kiếm thông tin trên website", 4, "ck1"],
-    ["Tin học · Tìm kiếm thông tin trong giải quyết vấn đề", 4, "ck1"], ["Tin học · Cây thư mục", 4, "ck1"],
-    ["Tin học · Bản quyền nội dung thông tin", 4, "ck1"], ["Tin học · Định dạng kí tự và bố trí hình ảnh", 2, "ck1"],
-    ["Tin học · Thực hành soạn thảo văn bản", 2, "ck1"], ["Tin học · Phần mềm đồ hoạ", 4, "ck1"],
-    ["Công nghệ · Vai trò của công nghệ", 4, "ck1"], ["Công nghệ · Nhà sáng chế", 4, "ck1"], ["Công nghệ · Tìm hiểu thiết kế", 4, "ck1"],
-    ["Công nghệ · Thiết kế sản phẩm", 2, "ck1"], ["Công nghệ · Sử dụng điện thoại", 6, "ck1"], ["Công nghệ · Sử dụng tủ lạnh", 4, "ck1"],
-    ["Tin học · Cấu trúc tuần tự", 10, "ck2"], ["Tin học · Cấu trúc lặp", 10, "ck2"], ["Tin học · Thực hành sử dụng lệnh lặp", 10, "ck2"],
-    ["Tin học · Cấu trúc rẽ nhánh", 10, "ck2"], ["Tin học · Sử dụng biến trong chương trình", 10, "ck2"],
-    ["Tin học · Sử dụng biểu thức trong chương trình", 10, "ck2"], ["Tin học · Từ kịch bản đến chương trình", 10, "ck2"],
-    ["Công nghệ · Lắp ráp mô hình xe điện chạy bằng pin", 10, "ck2"], ["Công nghệ · Mô hình máy phát điện gió", 10, "ck2"],
-    ["Công nghệ · Mô hình điện mặt trời", 10, "ck2"]
+  "5-tin.js": [
+    ["Làm được gì với máy tính", 2, "ck1"], ["Tìm kiếm thông tin trên website", 4, "ck1"],
+    ["Tìm kiếm thông tin trong giải quyết vấn đề", 4, "ck1"], ["Cây thư mục", 4, "ck1"], ["Bản quyền nội dung thông tin", 4, "ck1"],
+    ["Định dạng kí tự và bố trí hình ảnh", 2, "ck1"], ["Thực hành soạn thảo văn bản", 2, "ck1"], ["Phần mềm đồ hoạ", 4, "ck1"],
+    ["Cấu trúc tuần tự", 10, "ck2"], ["Cấu trúc lặp", 10, "ck2"], ["Thực hành sử dụng lệnh lặp", 10, "ck2"], ["Cấu trúc rẽ nhánh", 10, "ck2"],
+    ["Sử dụng biến trong chương trình", 10, "ck2"], ["Sử dụng biểu thức trong chương trình", 10, "ck2"],
+    ["Từ kịch bản đến chương trình", 10, "ck2"]
   ],
   "5-toan.js": [
     ["Phân số thập phân", 8, "gk1 ck1"], ["Hỗn số", 16, "gk1 ck1"], ["Cộng, trừ phân số", 8, "gk1 ck1"], ["Số thập phân", 16, "gk1 ck1"],
