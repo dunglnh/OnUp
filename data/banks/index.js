@@ -3180,6 +3180,12 @@ window.ONTAP_SEED_BANKS = [
   { id: "sinhhoc10-gk2-ngau-nhien", title: "Sinh học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
     pool: { from: ["sinhhoc10-gk2-de1", "sinhhoc10-gk2-de2"], matrix: {
       "Chu kì tế bào và nguyên phân": [2, 2, 2], "Giảm phân": [2, 3, 1], "Công nghệ tế bào": [2, 1, 2], "Sinh học vi sinh vật": [4, 2, 2] } } },
+  { id: "sinhhoc10-ck2-de1", title: "Sinh học 10 · Cuối năm · Đề 1", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-ck2-de2", title: "Sinh học 10 · Cuối năm · Đề 2", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-ck2-ngau-nhien", title: "Sinh học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
+    pool: { from: ["sinhhoc10-ck2-de1", "sinhhoc10-ck2-de2"], matrix: {
+      "Chu kì tế bào và nguyên phân": [1, 0, 1], "Giảm phân": [1, 1, 1], "Công nghệ tế bào": [1, 0, 0], "Sinh học vi sinh vật": [2, 2, 2],
+      "Khái quát về virus": [3, 2, 1], "Một số bệnh do virus và thành tựu ứng dụng virus": [2, 3, 2] } } },
   { id: "ktpl10-gk2-de1", title: "GDKT&PL 10 · Giữa kì II · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
   { id: "ktpl10-gk2-de2", title: "GDKT&PL 10 · Giữa kì II · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
   { id: "ktpl10-gk2-ngau-nhien", title: "GDKT&PL 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
@@ -3744,7 +3750,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Văn minh Phù Nam", 12, "gk2"]
   ],
   "10-sinhhoc.js": [
-    ["Chu kì tế bào và nguyên phân", 12, "gk2"], ["Giảm phân", 11, "gk2"], ["Công nghệ tế bào", 10, "gk2"], ["Sinh học vi sinh vật", 16, "gk2"]
+    ["Chu kì tế bào và nguyên phân", 16, "gk2 ck2"], ["Giảm phân", 17, "gk2 ck2"], ["Công nghệ tế bào", 12, "gk2 ck2"],
+    ["Sinh học vi sinh vật", 28, "gk2 ck2"], ["Khái quát về virus", 11, "ck2"], ["Một số bệnh do virus và thành tựu ứng dụng virus", 14, "ck2"]
   ],
   "10-ta.js": [
     ["Pronunciation", 18, "gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
