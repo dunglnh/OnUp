@@ -3192,6 +3192,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ktpl10-gk2-de1", "ktpl10-gk2-de2"], matrix: {
       "Khái niệm, đặc điểm và vai trò của pháp luật": [2, 1, 2], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [3, 1, 2],
       "Thực hiện pháp luật": [3, 3, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [2, 3, 2] } } },
+  { id: "ktpl10-ck2-de1", title: "GDKT&PL 10 · Cuối năm · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-ck2-de2", title: "GDKT&PL 10 · Cuối năm · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-ck2-ngau-nhien", title: "GDKT&PL 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
+    pool: { from: ["ktpl10-ck2-de1", "ktpl10-ck2-de2"], matrix: {
+      "Khái niệm, đặc điểm và vai trò của pháp luật": [0, 1, 0], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [0, 0, 1],
+      "Thực hiện pháp luật": [0, 1, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [3, 2, 1],
+      "Đặc điểm, cấu trúc và nguyên tắc hoạt động của hệ thống chính trị": [2, 1, 2], "Quốc hội, Chủ tịch nước và Chính phủ": [3, 1, 1],
+      "Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân": [2, 2, 1] } } },
   { id: "lichsu10-gk2-de1", title: "Lịch sử 10 · Giữa kì II · Đề 1", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
   { id: "lichsu10-gk2-de2", title: "Lịch sử 10 · Giữa kì II · Đề 2", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
   { id: "lichsu10-gk2-ngau-nhien", title: "Lịch sử 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js",
@@ -3742,8 +3750,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Hydrogen halide. Muối halide", 12, "ck2"]
   ],
   "10-ktpl.js": [
-    ["Khái niệm, đặc điểm và vai trò của pháp luật", 10, "gk2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 12, "gk2"],
-    ["Thực hiện pháp luật", 13, "gk2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 14, "gk2"]
+    ["Khái niệm, đặc điểm và vai trò của pháp luật", 12, "gk2 ck2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 14, "gk2 ck2"],
+    ["Thực hiện pháp luật", 17, "gk2 ck2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 25, "gk2 ck2"],
+    ["Đặc điểm, cấu trúc và nguyên tắc hoạt động của hệ thống chính trị", 10, "ck2"], ["Quốc hội, Chủ tịch nước và Chính phủ", 10, "ck2"],
+    ["Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân", 10, "ck2"]
   ],
   "10-lichsu.js": [
     ["Văn minh Đông Nam Á thời cổ – trung đại", 14, "gk2"], ["Văn minh Văn Lang – Âu Lạc", 11, "gk2"], ["Văn minh Chăm-pa", 12, "gk2"],
