@@ -589,6 +589,22 @@ QC chạy mọi bộ kiểm thử trên `main` commit `d1ba7fe` (sau PR #378), P
   - Phiên sau sửa cách chấm câu điền không thấy chỗ khác ở 30% câu điền (phần này còn tăng), nhất là gõ sai mà được điểm: kiểm thử định kì chỉ thử đáp án đúng.
   - Lời giao việc B2 (mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md)) ghi “Câu hỏi của các đề còn lại chỉ nằm trong bảng paid_banks (supabase/banks-to-sql.js sinh SQL…)” và “Gỡ câu hỏi đề trả phí khỏi data/”, không nhắc đề ngẫu nhiên. Làm đúng như vậy thì mất 3 620 câu riêng: đề trộn chỉ còn câu của đề cố định; số chủ đề “Ôn chủ đề” đủ 10 câu giảm từ 669 còn 314 (QC đếm bằng `Quiz.topicBank`, bỏ câu riêng).
 
+### Nhóm Y · PO chốt ghi nhận nội dung ngày 16/12 (Phiên 9ac)
+
+Ngày 16/12/2026 chủ app giao PO chốt các điểm còn chờ: ghi nhận nội dung X86 của đợt UAT 11/12/2026 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) và hai hình Phiên 9y ghi “PO xem có cần mã lỗi mới” (PR #352). PO đếm trên `main` commit `3f2d108`. Lời giao việc Phiên 9ac ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), để lượt tự chạy làm theo thứ tự.
+
+**L56. Lời dặn của đề viết cho người làm đề, có thuật ngữ.**
+- Hiện tượng: 674 đề có lời dặn (`note`). 355 lời dặn còn “Có lời giải từng câu.” (UX24 chỉ bỏ ở 15 đề); 72 lời dặn tiếng Anh còn “Every question has an explanation.”; 242 lời dặn ghi số câu từng mức (“Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.”); “cấu trúc đề” ở 196, “ma trận” ở 55 lời dặn (ví dụ `tin12-ck1-de1`: “Phạm vi cuối học kì I theo ma trận đề tra được: Chủ đề 1 … 4 câu; …”); 49 lời dặn có chữ dặn người làm đề (ví dụ `toan7-ck1-de1`: “Chủ đề ghi theo tên bài; Bài 5, Bài 13 ghi gọn.”).
+- Hệ quả: lời dặn dài nằm trong `details#qNote` ở màn mở đề (UX17). Con, bố mẹ mở ra thì đọc thấy chữ của người làm đề, thuật ngữ và câu thừa (app đã hiện số câu, số phút, lời giải).
+- Nguyên nhân: Quy định chung của các phiên N chưa nói về lời dặn; các phiên chép phạm vi, ma trận của lời giao việc vào `note`.
+- PO quyết: thêm ý “Lời dặn” ở Quy định chung; Phiên 9ac sửa lời dặn đã có và thêm kiểm tra vào `tests/kiem-tra-de.js`.
+
+**L57. Hai hình mà màu là dữ kiện có tương phản thấp.**
+- `khtn6-ck2-de1` câu 18: Mặt Trăng, nửa sáng `fill="sun"`, nửa tối `fill="line"`; câu hỏi ghi “phần màu vàng là phần sáng”. Ở giao diện sáng hai nửa chỉ khác nhau 1,4:1 (Phiên 9y đo); thành phần cần để hiểu nội dung phải từ 3:1 (WCAG 2.2, tiêu chí 1.4.11).
+- `congnghe9-ck1-de1` câu 8: sơ đồ hệ thống giáo dục quốc dân, “màu của ô cho biết ô thuộc phần nào (xem chú thích)”; ba màu nhạt `acc-soft`, `ok-soft`, `sun-soft` gần cùng độ sáng, chỉ khác sắc màu (WCAG 2.2, tiêu chí 1.4.1: không dùng màu là cách duy nhất).
+- Nguyên nhân: kiểm tra phần tô của L51 chỉ xét hình chia phần; Phiên 9y ghi hai hình này để PO xem.
+- PO quyết: Phiên 9ac sửa hai hình; không thêm kiểm tra chung (hai hình riêng lẻ).
+
 ---
 
 ## 2. Cách sửa gợi ý và điều kiện xong
@@ -1431,8 +1447,15 @@ Chỉ sửa `data/banks/`, `tests/`, tài liệu. Không sửa `js/`, `css/`, `m
 - Lời giao việc B2 có ý về câu riêng; mục 5 của docs/THIET-KE-TAI-KHOAN.md ghi đúng phạm vi.
 - Pull Request ghi các lệnh đã chạy và kết quả.
 
+### Phiên 9ac
+
+**L56 · Lời dặn; L57 · Hai hình.** Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (nhóm “Trước 28/2/2027: lời dặn, hai hình, chủ đề học kì I của môn thi vào 10, tốt nghiệp”), để lượt tự chạy làm theo thứ tự của hàng đợi. Tóm tắt cách sửa:
+- Lời dặn viết lại theo ý “Lời dặn” ở Quy định chung của các phiên N; chỉ sửa `note`, không sửa câu hỏi, chủ đề, mã, tên đề.
+- `tests/kiem-tra-de.js` báo lỗi khi lời dặn có chữ của người làm đề, thuật ngữ, câu thừa; có phép tự thử.
+- Hai hình: các phần mang nghĩa khác nhau từ 3:1, hoặc không chỉ dựa vào màu; giữ chữ câu hỏi, các ô.
+
 ---
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394). Chưa có phiên chờ làm. Lỗi mới thì QC ghi mã (tiếp theo L56) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394). Phiên chờ làm: 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), làm theo thứ tự của hàng đợi (sau các phiên lớp 10, 11 có hạn 20/1/2027). Lỗi mới thì QC ghi mã (tiếp theo L58) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
