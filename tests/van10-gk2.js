@@ -7,7 +7,7 @@
 // – hai bài chiếu năm 1429: mỗi cụm của nguyên văn chữ Hán (chép từ Đại Việt sử ký toàn thư, HAN_CHIEU) có lời dịch tương ứng trong đoạn đọc;
 // – đoạn truyện: ngôi kể tính từ đại từ của người kể trong lời kể (bỏ lời nhân vật sau dấu gạch đầu dòng và chữ trong «»), câu hỏi người kể
 //   khớp ngôi kể ấy; lời nhân vật, ý nghĩ của nhân vật, lời bình luận tách theo dòng của đoạn đọc;
-// – tiếng Việt: từ Hán Việt và từ thuần Việt (HV_TU, THUAN), nghĩa yếu tố «nhân» (NHAN), nghĩa từ (NGHIA), cách dùng đúng, sai (DUNG_SAI);
+// – tiếng Việt: từ Hán Việt và từ thuần Việt (HV_TU, THUAN), nghĩa yếu tố «hữu» (HUU), nghĩa từ (NGHIA), cách dùng đúng, sai (DUNG_SAI);
 //   bộ phận chêm xen tìm bằng code (giữa hai dấu gạch ngang, trong ngoặc đơn, sau dấu gạch ngang ở cuối câu; dấu phẩy: bảng); chuỗi liệt kê
 //   (LK_BANG: các vế có trong câu, đúng thứ tự, ngăn bằng dấu phẩy hoặc «và»), vị trí của chuỗi, dấu ba chấm, vế không cùng loại;
 // rồi CHECKS tính lại đáp án từng câu (mỗi câu chấm tự động khớp đúng một mục). Kiểm tra ma trận (hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi
@@ -145,8 +145,8 @@ const HV_TU = new Set(["tận tuỵ", "sứ giả", "phụ mẫu", "huynh đệ"
   "nghịch tặc", "giang sơn", "giang hồ", "sơn cước", "hải ngoại", "liêm chính", "tri ân", "cao niên", "kính cẩn", "tưởng niệm", "tuân thủ", "hoài bão", "phụ thân"]);
 const THUAN = new Set(["lũ trẻ", "biết đọc", "trong xóm", "lên đường", "năm ấy", "láng giềng", "cha mẹ", "anh em", "vợ chồng", "trời đất", "sông núi", "cỏ cây",
   "nhà cửa", "ruộng vườn", "làng xóm", "ruộng đồng"]);
-// yếu tố «nhân»: người; lòng thương người; cái gây ra kết quả
-const NHAN = { "nhân chứng": "người", "nhân ái": "lòng thương người", "nhân từ": "lòng thương người", "nhân quả": "cái gây ra kết quả" };
+// yếu tố «hữu»: bạn; có; bên phải (RS10: thay câu yếu tố «nhân», vì Bài tập 4 trang 26 của sách hỏi từ có «nhân» nghĩa như trong «nhân nghĩa»)
+const HUU = { "bằng hữu": "bạn", "hữu tình": "có", "hữu hạn": "có", "hữu ngạn": "bên phải" };
 // nghĩa của từ Hán Việt (yếu tố: giang sông, sơn núi, hải biển, liêm trong sạch, chính ngay thẳng)
 const NGHIA = { "tuấn kiệt": "người tài giỏi xuất chúng", "tiểu nhân": "kẻ có nhân cách thấp hèn", "thứ dân": "dân thường", "nghịch tặc": "kẻ phản nghịch",
   "giang sơn": "sông núi: đất nước, non sông", "giang hồ": "sông hồ: cuộc sống phiêu bạt", "sơn cước": "chân núi: miền núi", "hải ngoại": "ngoài biển: nước ngoài" };
@@ -190,7 +190,7 @@ const CHECKS = [
       : /Tiếng chuông hoà cùng tiếng mưa/.test(o) ? /Hoà chung/.test(pa) : /ngủ ngon suốt đêm/.test(o) ? !/bất mị/.test(pa) : null)); } },
   { has: "nhà vua giao cho những ai việc tiến cử", right: (q) => coTrong("cau-hien", "các đại thần văn võ, công hầu, đại phu từ hàng tam phẩm trở lên") && motLuaChon(q, /^Đại thần văn võ, công hầu, đại phu từ tam phẩm trở lên$/) },
   { has: "Tiêu Hà tiến cử Tào Tham, Nguỵ Vô Tri tiến cử Trần Bình", right: (q) => coTrong("cau-hien", "Tiêu Hà tiến cử Tào Tham") && motLuaChon(q, /bằng chứng/) },
-  { has: "Nhìn bài chiếu như một áng văn nghị luận", right: (q) => q.o.map((o) => (/điển tích đời xưa/.test(o) ? /Mao Toại/.test(doan("cau-hien")) && /Ninh Thích/.test(doan("cau-hien"))
+  { has: "Nhìn bài chiếu như một áng văn nghị luận", right: (q) => q.o.map((o) => (/cách thưởng cụ thể/.test(o) ? doan("cau-hien").includes("thăng hai bậc tước") && doan("cau-hien").includes("ắt được trọng thưởng")
     : /không cho người tài tự đứng ra/.test(o) ? !doan("cau-hien").includes("đều cho tự tiến cử") : /bờ vực sâu/.test(o) ? doan("cau-hien").includes("sớm khuya kính sợ như đứng bên bờ vực sâu")
       : /coi trọng nhân tài/.test(o) ? /cầu người hiền tài/.test(PSG["cau-hien"].title) : null)) },
   { has: "cây chuối «tốt lại thêm» từ khi nào", right: (q) => { assert.ok(/^Tự bén hơi xuân tốt lại thêm/.test(thoNom("ba-tieu")[0]) && /tự: từ khi/.test(chuThich("ba-tieu"))); return motLuaChon(q, /^Từ khi bén hơi xuân$/); } },
@@ -236,7 +236,7 @@ const CHECKS = [
   // Từ Hán Việt
   { has: "Nhờ những thầy cô tận tuỵ", right: (q) => { q.o.forEach((o) => assert.ok(HV_TU.has(boNgoac(o)) || THUAN.has(boNgoac(o)), "từ chưa có trong bảng: " + o)); return motLuaChonF(q, (o) => HV_TU.has(boNgoac(o))); } },
   { has: "Nhóm nào dưới đây chỉ có những từ Hán Việt", right: (q) => { const nhom = (o) => o.split(", "); q.o.forEach((o) => assert.ok(nhom(o).every((w) => HV_TU.has(w)) || nhom(o).every((w) => THUAN.has(w)), "nhóm chưa có trong bảng: " + o)); return motLuaChonF(q, (o) => nhom(o).every((w) => HV_TU.has(w))); } },
-  { has: "yếu tố «nhân» mang nghĩa «người»", right: (q) => { q.o.forEach((o) => assert.ok(NHAN[boNgoac(o)], "từ chưa có trong bảng NHAN: " + o)); return motLuaChonF(q, (o) => NHAN[boNgoac(o)] === "người"); } },
+  { has: "yếu tố «hữu» mang nghĩa «bạn»", right: (q) => { q.o.forEach((o) => assert.ok(HUU[boNgoac(o)], "từ chưa có trong bảng HUU: " + o)); return motLuaChonF(q, (o) => HUU[boNgoac(o)] === "bạn"); } },
   { has: "lời dẫn cho buổi lễ mừng ngày 20 tháng 11", right: (q) => { const ok = motLuaChonF(q, (o) => !THAN_MAT.test(o)); assert.ok(HV_TU.has("tri ân") && /tri ân/.test(ok)); return ok; } },
   { has: "đoàn sứ giả lên đường", right: (q) => { q.o.forEach((o) => assert.ok(HV_TU.has(boNgoac(o)) || THUAN.has(boNgoac(o)), "từ chưa có trong bảng: " + o)); return motLuaChonF(q, (o) => HV_TU.has(boNgoac(o))); } },
   { has: "chỉ người tài giỏi, hơn hẳn người thường", right: (q) => { q.o.forEach((o) => assert.ok(NGHIA[boNgoac(o)], "từ chưa có trong bảng NGHIA: " + o)); return motLuaChonF(q, (o) => /tài giỏi/.test(NGHIA[boNgoac(o)])); } },
@@ -253,7 +253,7 @@ const CHECKS = [
   { has: "Đội em đã giành giải nhất hội thi", right: (q) => motLuaChonF(q, (o) => chemXen(o).some((c) => /!$/.test(c.t))) },
   { has: "dùng dấu ngoặc đơn để đánh dấu thành phần chêm xen", right: (q) => motLuaChonF(q, (o) => chemXen(o).some((c) => c.kieu === "ngoặc")) },
   { has: "Bác Tâm, người bán sách cũ", right: (q) => "«" + /^Bác Tâm, (.+?), đã cho tôi mượn /.exec(trongNgoac(q))[1] + "»" },
-  { has: "con đường đất lầy lội (mà cả xóm", right: (q) => { const c = chemXen(trongNgoac(q)); assert.ok(c.length === 1 && /mong/.test(c[0].t)); return motLuaChon(q, /mong mỏi/); } },
+  { has: "con đường đất lầy lội (cả xóm", right: (q) => { const c = chemXen(trongNgoac(q)); assert.ok(c.length === 1 && /mong/.test(c[0].t)); return motLuaChon(q, /mong mỏi/); } },
   { has: "«Ban Mai» là tên một nhóm nhạc", right: (q) => motLuaChonF(q, (o) => dungSau(o, "Ban Mai")) },
   { has: "bộ phận chêm xen đứng cuối câu", right: (q) => motLuaChonF(q, (o) => chemXen(o).some((c) => c.kieu === "cuối")) },
   { has: "Hằng năm, vào rằm tháng Bảy", right: (q) => { const c = chemXen(trongNgoac(q)); assert.equal(c.length, 1); return "«" + c[0].t + "»"; } },
@@ -265,8 +265,9 @@ const CHECKS = [
   { has: "Ông nội dạy tôi cách đan rổ", right: (q) => motLuaChon(q, /nhiều điều ông dạy/) },
   { has: "Vườn nhà bà trồng đủ loại cây", right: (q) => { assert.ok(LK_BANG[2].chuaHet && /,\.\.\.$/.test(LK_BANG[2].cau)); return motLuaChon(q, /chưa kể hết/); } },
   { has: "câu nào không kể ra một chuỗi yếu tố cùng loại", right: (q) => motLuaChonF(q, (o) => !coLK(o)) },
-  { has: "người viết thường đặt dấu câu nào ngay trước chuỗi ấy", right: (q) => {
-    // các câu của kho có chuỗi liệt kê ở cuối câu, đứng sau một dấu câu: dấu ấy là dấu hai chấm
+  { has: "Hộp dụng cụ của bố có bốn món ___", right: (q) => {
+    // chỗ trống đứng ngay trước chuỗi liệt kê (từ ba vế) ở cuối câu; các câu của kho có chuỗi liệt kê ở cuối câu, đứng sau một dấu câu: dấu ấy là dấu hai chấm
+    const m = /___ ([^.]+)\.$/.exec(trongNgoac(q)); assert.ok(m && m[1].split(", ").length >= 3, "chỗ trống đứng ngay trước chuỗi liệt kê ở cuối câu");
     const cuoi = kho.filter((x) => x.topic === "Biện pháp liệt kê").flatMap((x) => (x.o || []).concat([x.q])).filter((s) => /: [^:]+, [^:]+, [^:]+$/.test(s.replace(/»$|\.$|,\.\.\.»?$/g, "")));
     assert.ok(cuoi.length >= 3, "kho có ít nhất ba câu ví dụ chuỗi liệt kê cuối câu sau dấu hai chấm"); return motLuaChon(q, /^Dấu hai chấm$/); } },
   { has: "Người lính ấy đã đi qua bao nhiêu nơi", right: (q) => motLuaChon(q, /gian khổ/) },

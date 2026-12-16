@@ -314,7 +314,7 @@ const CHECKS = [
   { has: "Hai câu đầu cho biết cây đa sống ở đâu", right: (q) => coTrong("cay-da-gia", "Tìm được lâm tuyền chốn dưỡng thân") && /lâm tuyền: rừng và suối/.test(chuThich("cay-da-gia")) && motLuaChon(q, /^Nơi rừng suối$/) },
   { has: "Tuy đà chửa có tài lương đống, / Bóng cả", right: (q) => coTrong("cay-da-gia", "Tuy đà chửa có tài lương đống,\nBóng cả nhờ còn rợp đến dân.") && /lương đống: .*việc lớn/.test(chuThich("cay-da-gia")) && motLuaChon(q, /chưa gánh được việc lớn.*có ích cho dân/i) },
   { has: "Xem «Cây đa già» như lời nhà thơ tự nói về mình", right: (q) => tf(q, [[/bốn câu, câu nào cũng bảy tiếng/, () => thoNom("cay-da-gia").length === 4 && thoNom("cay-da-gia").every((l) => tieng(l).length === 7)],
-    [/sống ẩn mà lòng vẫn nghĩ đến dân/, () => /lâm tuyền/.test(doan("cay-da-gia")) && /nơi ở ẩn/.test(chuThich("cay-da-gia")) && /rợp đến dân/.test(doan("cay-da-gia"))],
+    [/từ Hán Việt như «lâm tuyền», «dưỡng thân», «lương đống»/, () => ["lâm tuyền", "dưỡng thân", "lương đống"].every((w) => HV_TU.has(w) && thoNom("cay-da-gia").join(" ").includes(w) && chuThich("cay-da-gia").includes(w + ": "))],
     [/đã khô héo/, () => /khô|héo/.test(doan("cay-da-gia")) || !/Một phen xuân tới một phen xuân/.test(doan("cay-da-gia"))], [/gỗ của nó quý nhất/, () => !/chửa có tài lương đống/.test(doan("cay-da-gia"))]]) },
   { has: "âm thanh nào vang khắp mặt sông", right: (q) => { assert.ok(/hưởng đông đinh/.test(phan("thon-xa", "Phiên âm")[0])); return coTrong("thon-xa", "tiếng chày nện vải") && motLuaChon(q, /^Tiếng chày nện vải$/); } },
   { has: "Nhất chủng Tiêu quan chinh phụ oán", right: (q) => coTrong("thon-xa", "oán than của người vợ có chồng ra trấn ải Tiêu quan") && motLuaChon(q, /thương cả nỗi chia lìa của người khác/) },
@@ -360,9 +360,9 @@ const CHECKS = [
   { has: "cách đọc nào được nhiều học sinh chọn nhất", right: (q) => { const bd = so("đoạn khao-sat-doc"), m = bd.reduce((a, b) => (b.v > a.v ? b : a)); assert.equal(m.ten, "Sách giấy"); coTrong("khao-sat-doc", "vẫn đông nhất"); return motLuaChon(q, /^Đọc sách giấy$/); } },
   { has: "Biểu đồ tròn đi kèm có tác dụng gì", right: (q) => coTrong("khao-sat-doc", "Kết quả được trình bày ở biểu đồ dưới đây") && motLuaChon(q, /^Minh hoạ trực quan tỉ lệ/) },
   { has: "Từ văn bản và biểu đồ, mỗi nhận định sau đúng hay sai", right: (q) => { const bd = Object.fromEntries(so("đoạn khao-sat-doc").map((x) => [x.ten, x.v]));
-    coTrong("khao-sat-doc", "400 học sinh", "cứ năm bạn thì có một bạn trả lời gần như không đọc");
-    return tf(q, [[/cứ năm bạn thì có một bạn/, () => 100 / 5 === bd["Sách điện tử"]], [/Có 60 học sinh chọn nghe sách nói/, () => (400 * bd["Sách nói"]) / 100 === 60],
-      [/đọc sách điện tử nhiều hơn số bạn gần như không đọc/, () => bd["Sách điện tử"] > bd["Gần như không đọc"]], [/dựa trên kết quả khảo sát/, () => /Từ kết quả này, câu lạc bộ dự định/.test(doan("khao-sat-doc"))]]); } },
+    coTrong("khao-sat-doc", "320 học sinh", "cứ năm bạn thì có một bạn trả lời gần như không đọc");
+    return tf(q, [[/cứ năm bạn thì có một bạn/, () => 100 / 5 === bd["Sách điện tử"]], [/Có 48 học sinh chọn nghe sách nói/, () => (320 * bd["Sách nói"]) / 100 === 48],
+      [/đọc sách điện tử nhiều hơn số bạn gần như không đọc/, () => bd["Sách điện tử"] > bd["Gần như không đọc"]], [/dựa trên kết quả khảo sát/, () => /Từ kết quả này, Đoàn trường dự định/.test(doan("khao-sat-doc"))]]); } },
   { has: "đồng hồ mặt trời không dùng được khi nào", right: (q) => coTrong("do-thoi-gian", "hôm trời âm u, chiếc đồng hồ ấy đành «nghỉ việc»") && motLuaChon(q, /^Khi trời âm u/) },
   { has: "Văn bản sắp xếp thông tin theo trình tự nào", right: (q) => { const t = doan("do-thoi-gian"), vt = ["Từ rất xa xưa", "Đồng hồ nước", "thế kỉ XVII", "thế kỉ XX", "Ngày nay"].map((s) => t.indexOf(s));
     assert.ok(vt.every((v, i) => v >= 0 && (!i || v > vt[i - 1])), "các mốc thời gian theo thứ tự trước sau"); return motLuaChon(q, /^Xưa trước, nay sau/); } },
@@ -374,7 +374,7 @@ const CHECKS = [
   { has: "Về văn bản «Đi tìm chính mình»", right: (q) => tf(q, [[/bối cảnh xã hội/, () => /\(2\) Ngày nay, chỉ cần mở điện thoại/.test(doan("tim-minh"))], [/con đường đang được nhiều người khen nhất/, () => !/vội chọn một con đường chỉ vì nó đang được nhiều người khen/.test(doan("tim-minh"))],
     [/chỉ cần biết điểm mạnh/, () => !/dám nhìn vào chỗ yếu/.test(doan("tim-minh"))], [/«tấm bản đồ về chính mình»/, () => /tấm bản đồ về chính mình, mà mỗi người phải tự vẽ/.test(doan("tim-minh"))]]) },
   { has: "con đường làng chia đôi ở đâu", right: (q) => coTrong("nga-ba", "Con đường làng chia đôi ở gốc gạo") && motLuaChon(q, /^Ở gốc gạo$/) },
-  { has: "Hình ảnh ngã ba trong bài thơ gợi điều gì", right: (q) => coTrong("nga-ba", "một lối ra thành phố, một lối về cánh đồng", "tôi chưa trả lời") && motLuaChon(q, /tự chọn hướng đi/) },
+  { has: "Hình ảnh ngã ba trong bài thơ gợi điều gì", right: (q) => coTrong("nga-ba", "một lối ra thành phố, một lối về cánh đồng", "tôi chưa trả lời") && motLuaChon(q, /đứng trước một lựa chọn lớn/) },
   { has: "bạn rút ra suy nghĩ nào hợp lí nhất", right: (q) => coTrong("nga-ba", "có những con đường không ai chọn hộ\nbước đầu tiên phải tự mình đi") && motLuaChon(q, /do mình tự quyết/) },
   { has: "vấp ngã chỉ trở thành bài học khi nào", right: (q) => coTrong("vap-nga", "Vấp ngã chỉ thành bài học khi ta chịu nhìn thẳng vào nó") && motLuaChon(q, /dám nhìn thẳng vào nó/) },
   { has: "Hình ảnh đứa trẻ tập đi ở đoạn (1)", right: (q) => coTrong("vap-nga", "Đứa trẻ tập đi ngã hàng trăm lần") && motLuaChon(q, /ngã là chuyện tự nhiên/) },
@@ -418,7 +418,7 @@ const CHECKS = [
   { has: "hướng dẫn cách mượn sách ở thư viện", right: (q) => { const h = so("hướng dẫn cách mượn sách ở thư viện"), d = duongDi(h.noi); assert.deepEqual(d.map((x) => h.so[x]), [1, 2, 3, 4], "số thứ tự theo chiều mũi tên"); return motLuaChon(q, /^Cho biết làm bước nào trước, bước nào sau$/); } },
 ];
 // bảng tiếng Việt: từ Hán Việt, từ thuần Việt, cặp nghĩa tương đương; bộ phận chêm xen; chuỗi liệt kê
-const HV_TU = new Set(["hải đăng", "quốc gia", "tổ quốc", "tình nguyện"]);
+const HV_TU = new Set(["hải đăng", "quốc gia", "tổ quốc", "tình nguyện", "lâm tuyền", "dưỡng thân", "lương đống"]);
 const THUAN = new Set(["đèn biển", "sông núi", "đồi núi", "cây cầu", "con đường", "mùa hè", "bản xa", "các em nhỏ"]);
 const NGHIA_TV = { "hải đăng": "đèn biển" };
 // bộ phận chêm xen: giữa hai dấu gạch ngang, trong ngoặc đơn, giữa hai dấu phẩy mà phần trước là một danh từ chỉ người, vật (bảng CX_PHAY)
