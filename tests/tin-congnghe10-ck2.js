@@ -265,13 +265,13 @@ const tenLoi = (r) => r.err.split(":")[0];
 const QUY_TRINH = ["Xác định vấn đề", "Tìm hiểu tổng quan", "Xác định yêu cầu", "Đề xuất, đánh giá, lựa chọn giải pháp", "Xây dựng nguyên mẫu cho giải pháp",
   "Kiểm chứng giải pháp", "Lập hồ sơ kĩ thuật"];
 const VIEC_QUY_TRINH = [/^Hỏi .*bất tiện/, /^Tìm hiểu .*đang bán/, /^Ghi yêu cầu/, /phương án.*chọn/, /mẫu để dùng thử/];
-// các bước lập bản vẽ chi tiết (Công nghệ 10, Bài 14, tr. 82–83): tìm hiểu công dụng, yêu cầu; chọn phương án biểu diễn; vẽ các hình biểu diễn; ghi
+// các bước lập bản vẽ chi tiết (Công nghệ 10, Bài 14, tr. 81–82; việc của tình huống ứng với từng bước): tìm hiểu công dụng, yêu cầu; chọn phương án biểu diễn; vẽ các hình biểu diễn; ghi
 // kích thước, yêu cầu kĩ thuật, khung tên
-const LAP_BVCT = [/công dụng/, /hình chiếu, hình cắt/, /^Vẽ mờ .*tô đậm/, /^Ghi kích thước/];
+const LAP_BVCT = [/dùng để làm gì/, /^Chọn hướng chiếu/, /^Vẽ mờ .*tô đậm/, /^Ghi kích thước/];
 // màu báo mức an toàn (Bài 19, tr. 111)
 const MAU_AN_TOAN = { "đỏ": /nguy hiểm/i, "hổ phách": /thận trọng/i, "xanh": /an toàn/i };
 // nguyên tắc 6R (Bài 20, tr. 117, Thông tin bổ sung): nghĩa của từng chữ (lựa chọn viết lại bằng lời khác sách)
-const SAU_R = { Recycle: /tái chế/, Reduce: /^Giảm bớt/, Rethink: /^Cân nhắc kĩ|^Nghĩ kĩ/, Repair: /sửa chữa/, Reuse: /^Dùng lại/, Refuse: /^Không chấp nhận/ };
+const SAU_R = { Recycle: /tái chế/, Reduce: /^Giảm bớt/, Rethink: /^Cân nhắc kĩ|^Nghĩ kĩ/, Repair: /sửa chữa/, Reuse: /^Dùng lại|^Tận dụng lại/, Refuse: /^Không chấp nhận/ };
 // định hướng thiết kế thân thiện với môi trường theo khâu (Bài 20, bảng ở tr. 117)
 const KHAU = ["Vật liệu", "Sản xuất", "Sử dụng", "Tái chế"];
 // SCAMPER (Bài 21, tr. 121): bảy phương diện (phương diện cuối gồm sắp xếp lại, đảo ngược)
@@ -289,9 +289,9 @@ const motLuaChon = (q, ok) => { const c = q.o.filter(ok); assert.equal(c.length,
 const thayDong = (ma, cu, moi) => { assert.ok(ma.split("\n").includes(cu), "mã có dòng “" + cu + "”"); return ma.split("\n").map((d) => (d === cu ? moi : d)).join("\n"); };
 const CHECKS = [
   // Tin học, Đề 1
-  { id: "ti1", has: "nên viết for k in range(9, 4): print(k)", right: (q) => { assert.equal(inRa("for k in range(9, 4): print(k)"), "", "vùng rỗng, không in ra gì");
-    assert.ok(/từ 9 lùi về 5/.test(q.q)); return "Không hiện số nào"; } },
-  { id: "ti1", has: "số đầu tiên của dãy lớn hơn 100", right: (q) => { const ma = maCua(q); let a = 1, b = 1; while (b <= 100) [a, b] = [b, a + b];
+  { id: "ti1", has: "Bạn Nam muốn in các số từ 9 lùi về 5", right: (q) => { const ma = maCua(q); assert.ok(ma.includes("range(9, 4)"));
+    assert.equal(inRa(ma), "", "vùng rỗng, không in ra gì"); return "Không hiện số nào"; } },
+  { id: "ti1", has: "tính dần các số của dãy này", right: (q) => { const ma = maCua(q); let a = 1, b = 1; while (b <= 100) [a, b] = [b, a + b];
     assert.equal(+inRa(ma), b, "tính lại bằng JS"); return b; } },
   { id: "ti1", has: "Cho danh sách A = [5, 8, 2]", right: (q) => motLuaChon(q, (o) => chayPy("A = [5, 8, 2]\n" + o + "\nprint(A)").out === "[5, 9, 2]") },
   { id: "ti1", has: "rồi in ra độ dài của A", right: (q) => { const ma = maCua(q); let d = 0; for (let k = 1; k < 20; k++) if (k % 3 === 2) d++;
@@ -301,13 +301,13 @@ const CHECKS = [
     const d = s.split(" ").filter((w) => [...w.normalize("NFC")].length >= 4).length; assert.equal(+inRa(ma), d, "đếm lại bằng JS (chữ có dấu là một kí tự)"); return d; } },
   { id: "ti1", has: "Hàm có sẵn type() của Python", right: (q) => { assert.equal(inRa('print(type(2.5) == float, type("2.5") == str)'), "True True"); assert.ok(/kiểu/.test(q.o[0])); return q.o[0]; } },
   { id: "ti1", has: "Biến so được gán giá trị cả ở chương trình chính", right: (q) => inRa(maCua(q)) },
-  { id: "ti1", has: "Hàm tien ở hình bên", right: (q) => { const ma = maCua(q), gia = so(ma, "gia = #")[0]; assert.ok(!/^    gia =/m.test(ma), "hàm không gán gia");
+  { id: "ti1", has: "gọi hàm tien trong vòng lặp", right: (q) => { const ma = maCua(q), gia = so(ma, "gia = #")[0]; assert.ok(!/^    gia =/m.test(ma), "hàm không gán gia");
     assert.equal(+inRa(ma), gia * (1 + 2 + 3), "tính lại bằng JS"); return gia * 6; } },
-  { id: "ti1", has: "Xét chương trình có hàm chu_vi trong hình", right: (q) => { const ma = maCua(q), bo = ma.split("\n").slice(0, -1).join("\n"), r = chayPy(ma);
+  { id: "ti1", has: "Xét chương trình có hàm chu_vi trong hình", right: (q) => { const ma = maCua(q), r = chayPy(ma);
     assert.ok(/^print\(p\)$/.test(ma.split("\n").pop()), "dòng cuối là print(p)");
-    return yTheo(q, ["print(c) in ra 14", "dùng được biến p", "print(p) làm chương trình dừng", "xoá dòng cuối"], [
-      r.out === "14", r.err === undefined, r.err !== undefined && tenLoi(r) === "NameError", inRa(bo) === "14\n14"]); } },
-  { id: "ti1", has: "Hàm dem_chan trong hình", right: (q) => inRa(maCua(q)) },
+    return yTheo(q, ["print(c) in ra 14", "dùng được biến p", "print(p) làm chương trình dừng", "p = 0 trước dòng def"], [
+      r.out === "14", r.err === undefined, r.err !== undefined && tenLoi(r) === "NameError", inRa(ma.replace(/^def /m, "p = 0\ndef ")).split("\n").pop() === "14"]); } },
+  { id: "ti1", has: "gọi hàm dem_chan hai lần", right: (q) => inRa(maCua(q)) },
   { id: "ti1", has: "cần đếm số lần gọi hàm bam()", essay: (q) => {
     const ma = maCua(q), r = loiCua(ma);
     assert.ok(r.err.startsWith("UnboundLocalError") && r.dong === 3, "mã gốc báo lỗi ở dòng thứ ba: " + r.err);
@@ -332,7 +332,8 @@ const CHECKS = [
   { id: "ti2", has: "chỉ nhận mật khẩu dài từ 8 kí tự", right: (q) => { const ma = maCua(q), doi = (mk) => ma.replace(/^mk = "[^"]*"/, 'mk = "' + mk + '"');
     return yTheo(q, ["co_so có giá trị True", 'mk = "hoa20277"', "Chương trình in ra True.", 'mk = "hoatrang"'], [
       inRa(ma + "\nprint(co_so)").split("\n").pop() === "True", inRa(doi("hoa20277")) === "True", inRa(ma) === "True", inRa(doi("hoatrang")) === "True"]); } },
-  { id: "ti2", has: "in ra giá trị tuyệt đối của số x", right: (q) => motLuaChon(q, (o) => chayPy("x = -7.5\n" + o).out === "7.5") },
+  { id: "ti2", has: "Biểu thức nào cho số nguyên 52", right: (q) => { assert.ok(q.q.includes('s = "52"'));
+    return motLuaChon(q, (o) => chayPy('s = "52"\nx = ' + o + "\nprint(x, type(x) == int)").out === "52 True"); } },
   { id: "ti2", has: "Hai hàm a và b trong hình", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "tham số của hàm dien_tich", right: (q) => { const ma = maCua(q); assert.equal(+inRa(ma), 5 * 5 * 3 + 2, "tính lại bằng JS"); return +inRa(ma); } },
   { id: "ti2", has: "Xét chương trình có hàm f trong hình", right: (q) => { const ma = maCua(q), r = chayPy(ma + "\nprint(m)");
@@ -342,10 +343,11 @@ const CHECKS = [
   { id: "ti2", has: "Hàm tien_lai trong hình", right: (q) => inRa(maCua(q)) },
   { id: "ti2", has: "cần cộng 7 rồi 8 vào biến tong", right: (q) => { const ma = maCua(q);
     assert.equal(inRa(ma), "0", "mã gốc in ra 0");
+    const D = ma.split("\n"); assert.ok(D[2] === "    moi = tong + d" && D[4] === "cong_diem(7)" && D[5] === "cong_diem(8)", "số dòng trong các lựa chọn khớp khung mã");
     const sua = [
-      [/^Viết tong = cong_diem\(7\), tong = cong_diem\(8\)$/, () => thayDong(thayDong(ma, "cong_diem(7)", "tong = cong_diem(7)"), "cong_diem(8)", "tong = cong_diem(8)")],
-      [/^Thêm dòng global tong vào đầu thân hàm$/, () => thayDong(ma, "def cong_diem(d):", "def cong_diem(d):\n    global tong")],
-      [/^Đổi dòng moi = tong \+ d thành tong = tong \+ d$/, () => thayDong(ma, "    moi = tong + d", "    tong = tong + d")],
+      [/^Thay dòng 5, 6 bằng tong = cong_diem\(7\) và tong = cong_diem\(8\)$/, () => thayDong(thayDong(ma, "cong_diem(7)", "tong = cong_diem(7)"), "cong_diem(8)", "tong = cong_diem(8)")],
+      [/^Thêm dòng global tong vào đầu thân hàm cong_diem$/, () => thayDong(ma, "def cong_diem(d):", "def cong_diem(d):\n    global tong")],
+      [/^Đổi dòng 3 thành tong = tong \+ d, giữ nguyên các dòng khác$/, () => thayDong(ma, "    moi = tong + d", "    tong = tong + d")],
       [/^Đổi dòng cuối thành print\(moi\)$/, () => thayDong(ma, "print(tong)", "print(moi)")]];
     return motLuaChon(q, (o) => { const s = sua.find(([re]) => re.test(o)); assert.ok(s, "lựa chọn là một cách sửa đã biết: " + o); return chayPy(s[1]()).out === "15"; }); } },
   { id: "ti2", has: "lệnh sau lùi vào 6 dấu cách", right: () => { const r = loiCua("s = 0\nfor k in range(3):\n    s = s + k\n      print(k)"); assert.equal(r.dong, 4); return tenLoi(r); } },
@@ -684,7 +686,7 @@ if (SACH.length) {
   const gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, TIN.M, CN.M), (q) => q.q.slice(0, 40)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
   // số ở vị trí kết quả của câu kia: lộ; số không ở vị trí kết quả: không lộ; đáp án bằng chữ có ở câu kia: in ra để xem
-  const fibo = tim("số đầu tiên của dãy lớn hơn 100"), dem = tim("rồi in ra độ dài của A");
+  const fibo = tim("tính dần các số của dãy này"), dem = tim("rồi in ra độ dài của A");
   assert.deepEqual(thuLo([fibo, gia(dem, "Số đó bằng " + fibo.ans + ".")]), [vn(fibo.ans) + " "]);
   assert.deepEqual(thuLo([fibo, gia(dem, "Có " + fibo.ans + " số.")]), []);
   const led = tim("bóng đèn sợi đốt 60 W"), mau = tim("màu hổ phách");
