@@ -358,14 +358,14 @@ const noi = (q, y, sau) => { q.o.forEach((o) => assert.ok(NOI[o.toLowerCase()], 
   assert.equal(d.length, 1, `đúng một từ nối chỉ quan hệ “${y}”` + (sau ? ` và đứng trước ${sau}` : "") + ": " + ten.get(q)); return d[0]; };
 const CHECKS = [
   // Unit 6: bị động với động từ khuyết thiếu (tìm lỗi, câu đồng nghĩa, sắp xếp)
-  { ng: 6, has: "Women should be give the same chances", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("be give", "be given"); assert.ok(!bdDung(c) && bdDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "be give"; } },
+  { ng: 6, has: "Fathers should be give time off work", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("be give", "be given"); assert.ok(!bdDung(c) && bdDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "be give"; } },
   { ng: 6, has: "Schools should teach both boys and girls how to cook", right: (q) => {
     const m = /^(Schools) (should) (teach) (both boys and girls) (how to cook)\.$/.exec(GAN.exec(q.q)[1]);
     const want = `${m[4][0].toUpperCase()}${m[4].slice(1)} ${m[2]} be ${PP[m[3]]} ${m[5]}.`; assert.ok(bdDung(want));
     q.o.filter((o) => o !== want).forEach((o) => assert.ok(!bdDung(o) || /^Schools should be taught/.test(o), "lựa chọn sai sai luật hay sai người nhận hành động: " + o)); return want; } },
   { ng: 6, has: "", order: "Both men and women", right: (q) => { const c = q.o.join(" "); assert.ok(bdDung(c) && / can be chosen /.test(c), "can + be + quá khứ phân từ"); return null; } },
   // Unit 7: so sánh hơn, so sánh nhất; nhận lời mời
-  { ng: 7, has: "its trade with other countries has become much ___ than before", right: (q) => motLuaChon(q, (o) => ssDung(q.q.replace("___", o))) },
+  { ng: 7, has: "tourism has become much ___ than it was ten years ago", right: (q) => motLuaChon(q, (o) => ssDung(q.q.replace("___", o))) },
   { ng: 7, has: "the charity concert was the ___ (successful)", right: (q) => { assert.ok(/^Of all /.test(q.q.replace(/^Write the correct form of the adjective in brackets\. /, "")), "of all: so sánh nhất"); return TINH_TU.successful[1].replace(/^the /, ""); } },
   { has: "Would you like to join us?", right: (q) => {
     assert.ok(/___ What should I prepare\?/.test(q.q), "lời sau chỗ trống hỏi cần chuẩn bị gì: nhận lời");
@@ -400,7 +400,7 @@ const CHECKS = [
   { ng: 10, has: "If the guide ___ (agree)", right: (q) => { const want = "agrees", c = q.q.replace(/^Write the correct form of the verb in brackets\. /, "").replace("___ (agree)", want); assert.ok(dkDung(c) && !dkDung(c.replace(want, "will agree")), "loại 1: If + hiện tại đơn (the guide: ngôi thứ ba số ít)"); return want; } },
   { ng: 10, has: DUNG, tf4: "If we use less plastic", right: (q) => q.o.map(dkDung) },
   { ng: 10, has: "", order: "If we", right: (q) => { const c = q.o.join(" "); assert.ok(dkDung(c) && / would /.test(c), "loại 2: If + quá khứ đơn, … would …"); return null; } },
-  { has: "What do you think I should bring?", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(!KHUYEN.test(o) && !HOI_KHUYEN.test(o), "lựa chọn sai không là lời khuyên: " + o)); return motLuaChon(q, (o) => KHUYEN.test(o)); } },
+  { has: "What time do you think I should get up?", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(!KHUYEN.test(o) && !HOI_KHUYEN.test(o), "lựa chọn sai không là lời khuyên: " + o)); return motLuaChon(q, (o) => KHUYEN.test(o)); } },
   { has: "She wants some advice from her teacher. What can she say?", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(!HOI_KHUYEN.test(o) && !KHUYEN.test(o), "lựa chọn sai không là lời hỏi, lời cho lời khuyên: " + o)); return motLuaChon(q, (o) => HOI_KHUYEN.test(o)); } },
   { has: "I'm worried that I'll feel sick.", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(!KHUYEN.test(o) && !HOI_KHUYEN.test(o), "lựa chọn sai không là lời khuyên: " + o)); return motLuaChon(q, (o) => KHUYEN.test(o)); } },
   // Cloze: chỗ trống (1) là cụm từ cố định; dạng của từ; ngữ pháp; từ nối
@@ -581,7 +581,7 @@ const DA_XEM_CHU_DE = [];
 assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án có ở câu cùng chủ đề của kho giữa kì II đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = cauCua("lost their ___ when the forest"), e = cauCua("This national park has rich ___");
+  const a = cauCua("lost their ___ when the forest"), e = cauCua("to see how rich its ___ is");
   const gia = Object.assign({}, e, { x: e.x + " Many animals live in this habitat." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: habitat$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
   const c = cauCua("If the island were bigger"), gia2 = Object.assign({}, e, { x: e.x + " The town would build a new school." });
