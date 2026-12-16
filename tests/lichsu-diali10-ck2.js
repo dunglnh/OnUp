@@ -5,9 +5,9 @@
 // Câu có phép tính, có hình, câu sắp xếp, câu tự luận nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id);
 // số liệu đọc từ chữ của đề hay từ hình, đáp án tính bằng code (so với ans, o[0], o của câu sắp xếp; câu tự luận so với thang chấm và bài
 // gợi ý).
-// Lịch sử (Bài 8–13, trọng tâm Bài 10–13): trục thời gian các thời kì của văn minh Đại Việt (vạch, nhãn thời kì ở giữa hai vạch, mốc ghi
-// dưới vạch; bảng THOI_KI theo bảng tóm tắt quá trình phát triển của văn minh Đại Việt, sách in năm 2026 tr. 74–75: mỗi lựa chọn nói đúng
-// một thời kì), trình tự sự kiện (hai câu sắp xếp, bảng SU_KIEN theo sách in năm 2026 tr. 76–83), số dân tộc của mỗi nhóm ngôn ngữ đọc lại
+// Lịch sử (Bài 8–13, trọng tâm Bài 10–13): trục thời gian năm thời kì của văn minh Đại Việt (vạch, nhãn thời kì ở giữa hai vạch, mốc
+// ghi dưới vạch; bảng THOI_KI theo bảng tóm tắt quá trình phát triển của văn minh Đại Việt, sách in năm 2026 tr. 74–75: mỗi lựa chọn nói
+// đúng một thời kì), trình tự sự kiện (hai câu sắp xếp, bảng SU_KIEN theo sách in năm 2026 tr. 76–83), số dân tộc của mỗi nhóm ngôn ngữ đọc lại
 // từ biểu đồ thanh ngang (bảng NGON_NGU theo Hình 2 của Bài 11, tr. 88: tám nhóm, 54 dân tộc), tỉ lệ dân tộc Kinh (làm tròn đến hàng đơn
 // vị).
 // Địa lí (Bài 17–40, trọng tâm Bài 23–40): tốc độ tăng trưởng GDP, sản lượng điện, lương thực bình quân đầu người, cự li vận chuyển trung
@@ -308,15 +308,16 @@ const dungMot = (q, LUAT) => {
 
 
 /* ---------- Lịch sử: bảng theo sách in năm 2026 ----------
-   THOI_KI: các thời kì trên trục thời gian của văn minh Đại Việt [mốc đầu, mốc cuối như chữ trên trục, triều đại, các nét nổi bật như bảng
-   tóm tắt quá trình phát triển của văn minh Đại Việt (Bài 10, tr. 74–75)]; mốc 1407 – 1428: nhà Minh đô hộ (1407 – 1427), nhà Lê sơ thành lập
-   năm 1428. SU_KIEN: [chữ nhận ra trong ô sắp xếp, năm (số âm là trước Công nguyên), cách ghi trong lời giải, trang in]; bốn dòng cuối là sự
+   THOI_KI: năm thời kì của văn minh Đại Việt như bảng tóm tắt quá trình phát triển (Bài 10, tr. 74–75) [mốc đầu, mốc cuối như chữ trên trục
+   thời gian, các triều đại, các nét nổi bật]: Ngô – Đinh – Tiền Lê; Lý – Trần – Hồ (năm 1010 dời đô ra Thăng Long; những năm nhà Minh đô hộ
+   1407 – 1427 nằm trong dòng này); Lê sơ (năm 1428); Mạc – Lê trung hưng (năm 1527); Tây Sơn – Nguyễn trước năm 1858 (sách ghi “cuối thế kỉ
+   XVIII, phong trào Tây Sơn bùng nổ”: mốc 1771 là năm khởi nghĩa Tây Sơn, sách Lịch sử và Địa lí 8, Lịch sử 11). SU_KIEN: [chữ nhận ra trong ô sắp xếp, năm (số âm là trước Công nguyên), cách ghi trong lời giải, trang in]; bốn dòng cuối là sự
    kiện của câu sắp xếp ở kho giữa kì II (như tests/lichsu-diali10-gk2.js), để dò năm với câu ôn cùng chủ đề. NGON_NGU: số dân tộc của tám nhóm
    ngôn ngữ (Hình 2 của Bài 11, tr. 88; cộng lại 54 dân tộc). */
-const THOI_KI = [[null, "1010", "Ngô – Đinh – Tiền Lê", ["độc lập dân tộc được khôi phục"]], ["1010", "1407", "Lý – Trần – Hồ", ["tam giáo đồng nguyên"]],
-  ["1407", "1428", "nhà Minh đô hộ", ["huỷ diệt văn hoá của nhà Minh"]], ["1428", "1527", "Lê sơ", ["độc tôn Nho giáo"]],
-  ["1527", "1802", "Mạc – Lê trung hưng – Tây Sơn", ["kinh tế hướng ngoại", "dân gian hoá", "tiếp xúc với phương Tây"]],
-  ["1802", "1858", "Nguyễn", ["tính thống nhất, khác biệt vùng miền giảm bớt"]]];
+const THOI_KI = [[null, "1010", "Ngô – Đinh – Tiền Lê", ["độc lập dân tộc được khôi phục"]],
+  ["1010", "1428", "Lý – Trần – Hồ", ["tam giáo đồng nguyên", "huỷ diệt văn hoá của nhà Minh"]], ["1428", "1527", "Lê sơ", ["độc tôn Nho giáo"]],
+  ["1527", "1771", "Mạc – Lê trung hưng", ["kinh tế hướng ngoại", "dân gian hoá", "tiếp xúc với phương Tây"]],
+  ["1771", "1858", "Tây Sơn – Nguyễn", ["tính thống nhất, khác biệt vùng miền giảm bớt"]]];
 // lựa chọn nói về đúng một thời kì: [thời kì của lựa chọn]
 const thoiKiCua = (o) => { const r = THOI_KI.filter((t) => t[3].some((d) => o.includes(d))); assert.equal(r.length, 1, "lựa chọn nói đúng một thời kì: " + o); return r[0]; };
 const SU_KIEN = [
@@ -346,7 +347,7 @@ const trucDaiViet = (q) => {
 };
 const CHECKS = [
   // ---- Lịch sử ----
-  { id: "ls1", has: "Các mốc trên trục thời gian dưới đây chia văn minh Đại Việt thành sáu thời kì", right: (q) => {
+  { id: "ls1", has: "Các mốc trên trục thời gian dưới đây chia văn minh Đại Việt thành năm thời kì", right: (q) => {
     const tk = trucDaiViet(q), [k] = /Ở thời kì (\(\d\)), văn minh Đại Việt\s*$/.exec(q.q).slice(1), g = tk[k];
     coX(q, `từ năm ${g[0]} đến năm ${g[1]}`); return dungMot(q, [[/^.+$/, (m) => thoiKiCua(m[0]) === g]]); } },
   { id: "ls2", has: "là đặc trưng nổi bật của văn minh Đại Việt ở thời kì nào", right: (q) => {
@@ -358,7 +359,7 @@ const CHECKS = [
     const c = docNgang(q.svg), v = Object.fromEntries(c.map((r) => [r.nhom, r.v])), co = (n_) => { assert.ok(n_ in v, "nhóm có trên hình: " + n_); return v[n_]; };
     assert.deepEqual(v, NGON_NGU, "số dân tộc của mỗi nhóm đúng bảng NGON_NGU");
     const LUAT = [
-      [/^Nhóm (?!nào)(.+) có số dân tộc lớn nhất$/, (m) => co(m[1]) === Math.max(...c.map((r) => r.v))],
+      [/^Nhóm (?!nào)(.+) có số dân tộc nhiều nhất$/, (m) => co(m[1]) === Math.max(...c.map((r) => r.v))],
       [/^Nhóm (?!nào)(.+) có ít dân tộc hơn nhóm (.+)$/, (m) => co(m[1]) < co(m[2])],
       [/^Nhóm nào cũng gồm từ năm dân tộc trở lên$/, () => c.every((r) => r.v >= 5)]
     ];
@@ -419,9 +420,9 @@ const CHECKS = [
     const c = docDuong(q.svg, "Tỉ kWh")["Sản lượng điện"], v = Object.fromEntries(c.map((p) => [p.nam, p.v])), ns = c.map((p) => p.nam), tang = ns.slice(1).map((n_, i) => v[n_] - v[ns[i]]);
     const dau = ns[0], cuoi = ns[ns.length - 1];
     const LUAT = [
-      [/^Từ (\d{4}) đến (\d{4}), lượng điện tăng khoảng (\d+,\d) lần$/, (m) => tl(v[m[2]] / v[m[1]]) === m[3]],
+      [/^Năm (\d{4}), lượng điện gấp khoảng (\d+,\d) lần năm (\d{4})$/, (m) => tl(v[m[1]] / v[m[3]]) === m[2]],
       [/^Lượng điện có lúc giảm xuống$/, () => tang.some((d) => d < 0)],
-      [/^Từ (\d{4}) đến (\d{4}), lượng điện tăng hơn (\d+) lần$/, (m) => v[m[2]] > +m[3] * v[m[1]]],
+      [/^Năm (\d{4}), lượng điện gấp hơn (\d+) lần năm (\d{4})$/, (m) => v[m[1]] > +m[2] * v[m[3]]],
       [/^Bốn năm cuối \((\d{4}) – (\d{4})\) tăng nhiều nhất$/, (m) => +m[2] === cuoi && +m[2] - +m[1] === 4 && ns.indexOf(+m[2]) === ns.indexOf(+m[1]) + 1 && v[m[2]] - v[m[1]] === Math.max(...tang)]
     ];
     const lon = tang.indexOf(Math.max(...tang));
@@ -892,12 +893,13 @@ if (SACH.length) {
   const hinh = (has) => tim(has).svg, sai = (f, svg, msg) => assert.throws(() => f(svg), undefined, msg);
   const cot = hinh("khách du lịch quốc tế đến quốc gia A"), tron = hinh("cơ cấu sản lượng điện theo nguồn của quốc gia B"), duong = hinh("lượng điện mà quốc gia C sản xuất được");
   const truc = hinh("Các mốc trên trục thời gian dưới đây chia văn minh Đại Việt"), thanh = hinh("số dân tộc thuộc mỗi nhóm ngôn ngữ");
+  assert.ok(truc.includes('<text x="150" y="28"') && truc.includes('<text x="120" y="72"'), "tự thử: hình trục thời gian có nhãn (3), mốc 1428 ở chỗ cũ");
   [[(s) => docCot(s, "Triệu lượt"), cot], [docTron, tron], [(s) => docDuong(s, "Tỉ kWh"), duong], [docTruc, truc], [docNgang, thanh]].forEach(([f, s]) => f(s)); // hình đúng đọc được
   sai((s) => docCot(s, "Triệu lượt"), cot.replace(">12,6<", ">13,6<"), "cột: số ghi lệch bề cao");
   sai(docTron, tron.replace(">44%<", ">46%<"), "tròn: số ghi lệch góc");
   sai((s) => docDuong(s, "Tỉ kWh"), duong.replace(">141<", ">151<"), "đường: số ghi lệch vị trí");
-  sai(docTruc, truc.replace('<text x="124" y="28"', '<text x="130" y="28"'), "trục thời gian: nhãn thời kì không ở giữa hai mốc");
-  sai(docTruc, truc.replace('<text x="148" y="72"', '<text x="140" y="72"'), "trục thời gian: mốc không ngay dưới vạch");
+  sai(docTruc, truc.replace('<text x="150" y="28"', '<text x="156" y="28"'), "trục thời gian: nhãn thời kì không ở giữa hai mốc");
+  sai(docTruc, truc.replace('<text x="120" y="72"', '<text x="112" y="72"'), "trục thời gian: mốc không ngay dưới vạch");
   sai(docNgang, thanh.replace(">21</text>", ">22</text>"), "thanh ngang: số ghi lệch bề dài thanh");
   sai(docNgang, thanh.replace('<text x="286" y="55"', '<text x="290" y="55"'), "thanh ngang: số không ngay sau đầu thanh");
   // trục có mốc khác bảng THOI_KI thì câu không qua
