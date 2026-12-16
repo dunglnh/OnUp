@@ -3206,6 +3206,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["lichsu10-gk2-de1", "lichsu10-gk2-de2"], matrix: {
       "Văn minh Đông Nam Á thời cổ – trung đại": [3, 2, 2], "Văn minh Văn Lang – Âu Lạc": [3, 2, 1], "Văn minh Chăm-pa": [2, 2, 2],
       "Văn minh Phù Nam": [2, 2, 2] } } },
+  { id: "lichsu10-ck2-de1", title: "Lịch sử 10 · Cuối năm · Đề 1", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
+  { id: "lichsu10-ck2-de2", title: "Lịch sử 10 · Cuối năm · Đề 2", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
+  { id: "lichsu10-ck2-ngau-nhien", title: "Lịch sử 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js",
+    pool: { from: ["lichsu10-ck2-de1", "lichsu10-ck2-de2"], matrix: {
+      "Văn minh Đông Nam Á thời cổ – trung đại": [1, 0, 0], "Văn minh Văn Lang – Âu Lạc": [1, 0, 1], "Văn minh Chăm-pa": [0, 1, 0],
+      "Văn minh Phù Nam": [0, 1, 0], "Văn minh Đại Việt": [3, 2, 3], "Các dân tộc Việt Nam. Đời sống vật chất và tinh thần": [3, 2, 1],
+      "Khối đại đoàn kết dân tộc trong lịch sử Việt Nam": [2, 2, 2] } } },
   { id: "diali10-gk2-de1", title: "Địa lí 10 · Giữa kì II · Đề 1", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
   { id: "diali10-gk2-de2", title: "Địa lí 10 · Giữa kì II · Đề 2", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
   { id: "diali10-gk2-ngau-nhien", title: "Địa lí 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
@@ -3756,8 +3763,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân", 10, "ck2"]
   ],
   "10-lichsu.js": [
-    ["Văn minh Đông Nam Á thời cổ – trung đại", 14, "gk2"], ["Văn minh Văn Lang – Âu Lạc", 11, "gk2"], ["Văn minh Chăm-pa", 12, "gk2"],
-    ["Văn minh Phù Nam", 12, "gk2"]
+    ["Văn minh Đông Nam Á thời cổ – trung đại", 16, "gk2 ck2"], ["Văn minh Văn Lang – Âu Lạc", 15, "gk2 ck2"],
+    ["Văn minh Chăm-pa", 14, "gk2 ck2"], ["Văn minh Phù Nam", 14, "gk2 ck2"], ["Văn minh Đại Việt", 16, "ck2"],
+    ["Các dân tộc Việt Nam. Đời sống vật chất và tinh thần", 11, "ck2"], ["Khối đại đoàn kết dân tộc trong lịch sử Việt Nam", 12, "ck2"]
   ],
   "10-sinhhoc.js": [
     ["Chu kì tế bào và nguyên phân", 16, "gk2 ck2"], ["Giảm phân", 17, "gk2 ck2"], ["Công nghệ tế bào", 12, "gk2 ck2"],
