@@ -3152,6 +3152,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["vatli10-gk2-de1", "vatli10-gk2-de2"], matrix: {
       "Moment lực. Cân bằng của vật rắn": [2, 2, 2], "Năng lượng. Công cơ học. Công suất": [3, 2, 2],
       "Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng": [2, 2, 2], "Hiệu suất": [3, 2, 1] } } },
+  /* Vật lí 10 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34: ôn moment lực, Chương IV; trọng tâm Chương V Động lượng, Chương VI Chuyển động tròn đều, Chương VII Biến dạng của vật rắn. Áp suất chất lỏng; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Vật lí 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Chương V 6 câu, Chương VI 6 câu, Chương VII 6 câu (chủ đề mới theo tên chương). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Động lượng): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "vatli10-ck2-de1", title: "Vật lí 10 · Cuối năm · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-ck2-de2", title: "Vật lí 10 · Cuối năm · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-ck2-ngau-nhien", title: "Vật lí 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
+    pool: { from: ["vatli10-ck2-de1", "vatli10-ck2-de2"], matrix: {
+      "Moment lực. Cân bằng của vật rắn": [1, 1, 0], "Năng lượng. Công cơ học. Công suất": [1, 0, 1],
+      "Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng": [1, 1, 0], "Hiệu suất": [0, 0, 1], "Động lượng": [2, 3, 1],
+      "Chuyển động tròn đều": [3, 1, 2], "Biến dạng của vật rắn. Áp suất chất lỏng": [2, 2, 2] } } },
   /* Hoá học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 10, Bài 15 Phản ứng oxi hoá – khử, Bài 17 Biến thiên enthalpy trong các phản ứng hoá học; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Hoá học 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương 6 (tốc độ phản ứng) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo đề mục của Bài 15, Bài 17 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tính biến thiên enthalpy của phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "hoahoc10-gk2-de1", title: "Hóa học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-gk2-de2", title: "Hóa học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
@@ -3159,6 +3167,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["hoahoc10-gk2-de1", "hoahoc10-gk2-de2"], matrix: {
       "Số oxi hoá": [3, 2, 1], "Phản ứng oxi hoá – khử": [2, 2, 3], "Phản ứng toả nhiệt, phản ứng thu nhiệt": [3, 1, 2],
       "Tính biến thiên enthalpy của phản ứng": [2, 3, 1] } } },
+  /* Hoá học 10 · Kiểm tra cuối năm (Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22: ôn phản ứng oxi hoá – khử, năng lượng hoá học; trọng tâm tốc độ phản ứng, nhóm halogen; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Hoá học 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 19, Bài 21, Bài 22 mỗi bài 6 câu (chủ đề mới theo tên bài; bài ôn tập chương không có chủ đề riêng). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tốc độ phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "hoahoc10-ck2-de1", title: "Hóa học 10 · Cuối năm · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-ck2-de2", title: "Hóa học 10 · Cuối năm · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-ck2-ngau-nhien", title: "Hóa học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
+    pool: { from: ["hoahoc10-ck2-de1", "hoahoc10-ck2-de2"], matrix: {
+      "Số oxi hoá": [1, 0, 0], "Phản ứng oxi hoá – khử": [1, 1, 0], "Phản ứng toả nhiệt, phản ứng thu nhiệt": [1, 1, 0],
+      "Tính biến thiên enthalpy của phản ứng": [0, 1, 1], "Tốc độ phản ứng": [2, 3, 1], "Nhóm halogen": [3, 1, 2],
+      "Hydrogen halide. Muối halide": [2, 1, 3] } } },
   { id: "sinhhoc10-gk2-de1", title: "Sinh học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
   { id: "sinhhoc10-gk2-de2", title: "Sinh học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
   { id: "sinhhoc10-gk2-ngau-nhien", title: "Sinh học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
@@ -3715,8 +3731,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 12, "gk2"], ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 12, "gk2"]
   ],
   "10-hoahoc.js": [
-    ["Số oxi hoá", 12, "gk2"], ["Phản ứng oxi hoá – khử", 14, "gk2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 12, "gk2"],
-    ["Tính biến thiên enthalpy của phản ứng", 11, "gk2"]
+    ["Số oxi hoá", 14, "gk2 ck2"], ["Phản ứng oxi hoá – khử", 18, "gk2 ck2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 16, "gk2 ck2"],
+    ["Tính biến thiên enthalpy của phản ứng", 15, "gk2 ck2"], ["Tốc độ phản ứng", 11, "ck2"], ["Nhóm halogen", 12, "ck2"],
+    ["Hydrogen halide. Muối halide", 12, "ck2"]
   ],
   "10-ktpl.js": [
     ["Khái niệm, đặc điểm và vai trò của pháp luật", 10, "gk2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 12, "gk2"],
@@ -3752,8 +3769,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Thế giới đa dạng của thông tin", 18, "ck2"], ["Hành trang cuộc sống", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 12, "ck2"]
   ],
   "10-vatli.js": [
-    ["Moment lực. Cân bằng của vật rắn", 12, "gk2"], ["Năng lượng. Công cơ học. Công suất", 14, "gk2"],
-    ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 12, "gk2"], ["Hiệu suất", 11, "gk2"]
+    ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
+    ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
+    ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],

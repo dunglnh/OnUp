@@ -245,7 +245,7 @@
   { id: "ck2-l10", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [10],
     start: "2027-04-26", end: "2027-05-14", tentative: true, subjects: MON_THPT,
     scope: "Toán: Bài 15–27, trọng tâm Bài 23–27. Ngữ văn: Bài 6–9, trọng tâm Bài 8–9. Tiếng Anh: Units 6–10, trọng tâm Units 9–10. Vật lí: Bài 21, 23–29, 31–34, trọng tâm Bài 28–34. Hoá học: Bài 15, 17, 19, 21–22, trọng tâm Bài 19, 21–22. Sinh học: Bài 16–17, 19–22, 24–25, trọng tâm Bài 24–25. Lịch sử: Bài 8–13, trọng tâm Bài 10–13. Địa lí: Bài 17–40, trọng tâm Bài 23–40. GDKT&PL: Bài 11–21, trọng tâm Bài 16–21. Tin học: Bài 20–30, 33–34, trọng tâm Bài 28–30, 33–34. Công nghệ: Thiết kế và công nghệ Bài 11–21, trọng tâm Bài 19–21.",
-    modules: [], banks: ["toan10-ck2-de1", "toan10-ck2-de2", "toan10-ck2-ngau-nhien", "van10-ck2-de1", "van10-ck2-de2", "van10-ck2-ngau-nhien", "ta10-ck2-de1", "ta10-ck2-de2", "ta10-ck2-ngau-nhien"] },
+    modules: [], banks: ["toan10-ck2-de1", "toan10-ck2-de2", "toan10-ck2-ngau-nhien", "van10-ck2-de1", "van10-ck2-de2", "van10-ck2-ngau-nhien", "ta10-ck2-de1", "ta10-ck2-de2", "ta10-ck2-ngau-nhien", "vatli10-ck2-de1", "vatli10-ck2-de2", "vatli10-ck2-ngau-nhien", "hoahoc10-ck2-de1", "hoahoc10-ck2-de2", "hoahoc10-ck2-ngau-nhien"] },
   { id: "ck2-l11", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [11],
     start: "2027-04-26", end: "2027-05-14", tentative: true, subjects: MON_THPT, scope: "Toàn bộ chương trình lớp 11.", modules: [], banks: [] },
   { id: "ck2-l4", title: "Kiểm tra cuối năm học", kind: "dinh-ki", grades: [4],
