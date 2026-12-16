@@ -3219,6 +3219,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["diali10-gk2-de1", "diali10-gk2-de2"], matrix: {
       "Một số quy luật của vỏ địa lí": [3, 2, 1], "Địa lí dân cư": [3, 2, 2],
       "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [2, 2, 2], "Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản": [2, 2, 2] } } },
+  { id: "diali10-ck2-de1", title: "Địa lí 10 · Cuối năm · Đề 1", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-ck2-de2", title: "Địa lí 10 · Cuối năm · Đề 2", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-ck2-ngau-nhien", title: "Địa lí 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
+    pool: { from: ["diali10-ck2-de1", "diali10-ck2-de2"], matrix: {
+      "Địa lí dân cư": [1, 1, 0], "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [0, 0, 1],
+      "Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản": [2, 1, 1], "Địa lí ngành công nghiệp": [2, 2, 2], "Địa lí ngành dịch vụ": [3, 2, 2],
+      "Phát triển bền vững và tăng trưởng xanh": [2, 2, 1] } } },
   /* Tin học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 10, Chủ đề 5 Bài 20–27: lệnh lặp, danh sách, xâu kí tự, hàm; Phiên N10-gk2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
   { id: "tin10-gk2-de1", title: "Tin học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
   { id: "tin10-gk2-de2", title: "Tin học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
@@ -3748,8 +3755,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật", 11, "gk2"]
   ],
   "10-diali.js": [
-    ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 14, "gk2"],
-    ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 12, "gk2"], ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 12, "gk2"]
+    ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 18, "gk2 ck2"],
+    ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 14, "gk2 ck2"],
+    ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 19, "gk2 ck2"], ["Địa lí ngành công nghiệp", 12, "ck2"],
+    ["Địa lí ngành dịch vụ", 14, "ck2"], ["Phát triển bền vững và tăng trưởng xanh", 10, "ck2"]
   ],
   "10-hoahoc.js": [
     ["Số oxi hoá", 14, "gk2 ck2"], ["Phản ứng oxi hoá – khử", 18, "gk2 ck2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 16, "gk2 ck2"],

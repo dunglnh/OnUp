@@ -623,7 +623,10 @@ const GOP = [
   "Thiều Dung", "Nghị định số 05/2011/NĐ-CP", "Hiến pháp năm 2013", "Tổng điều tra dân số và nhà ở năm 2019",
   // Địa lí, Bài 17–25
   "Bắc Mỹ", "Đại Tây Dương", "Nam Á", "Bắc Á", "Đông Á", "Tây Âu", "Trung Âu", "Châu Đại Dương", "Xa-ha-ra", "Xin-ga-po", "Đà Lạt", "Xích đạo",
-  "Ê-ti-ô-pi-a", "Ca-na-đa"
+  "Ê-ti-ô-pi-a", "Ca-na-đa",
+  // Địa lí, Bài 26–40
+  "Niu Oóc", "Luân Đôn", "Thượng Hải", "Tô-ky-ô", "Viêng Chăn", "Phnôm Pênh", "Y-an-gun", "Thim-phu", "Ca-i-rô", "La-gốt", "Na-i-rô-bi", "Ác-ra",
+  "Ha-va-na", "Ki-tô", "La Pa-xơ", "A-xun-xi-ôn", "Hoa Kỳ", "châu Âu", "châu Phi", "châu Mỹ"
 ];
 // cụm từ chung của môn: tên chủ đề, tên bài, tên chương, cách nói chuẩn của đề, thuật ngữ như sách (thay bằng dấu ngăn trước khi so)
 const TU_CHUNG = [...CHU_DE_LS, ...CHU_DE_DL, "Đông Nam Á thời cổ – trung đại", "mỗi ý sau đúng hay sai", "Ý nào đúng, ý nào sai", "Nhận xét nào sau đây đúng", "Cho biểu đồ", "Cho tháp dân số",
@@ -651,7 +654,20 @@ const TU_CHUNG = [...CHU_DE_LS, ...CHU_DE_DL, "Đông Nam Á thời cổ – tru
   "nguồn lực bên trong", "nguồn lực bên ngoài", "vị trí địa lí", "tự nhiên, kinh tế – xã hội", "kinh tế – xã hội", "khoa học – công nghệ", "tổng sản phẩm trong nước",
   "tổng thu nhập quốc gia", "GDP bình quân đầu người", "GNI bình quân đầu người", "cơ cấu theo ngành", "cơ cấu theo thành phần kinh tế", "cơ cấu theo lãnh thổ",
   "nông nghiệp, lâm nghiệp và thuỷ sản", "công nghiệp và xây dựng", "vốn đầu tư nước ngoài", "cây lương thực", "cây công nghiệp", "gia súc lớn", "gia súc nhỏ", "gia cầm",
-  "nuôi trồng thuỷ sản", "khai thác thuỷ sản", "đất trồng và mặt nước", "tư liệu sản xuất chủ yếu", "cây trồng, vật nuôi", "chu kì sinh trưởng dài", "thị trường tiêu thụ"];
+  "nuôi trồng thuỷ sản", "khai thác thuỷ sản", "đất trồng và mặt nước", "tư liệu sản xuất chủ yếu", "cây trồng, vật nuôi", "chu kì sinh trưởng dài", "thị trường tiêu thụ",
+  // Địa lí, Bài 26–40
+  "Tổ chức lãnh thổ nông nghiệp, một số vấn đề phát triển nông nghiệp hiện đại trên thế giới và định hướng phát triển nông nghiệp trong tương lai",
+  "Vai trò, đặc điểm, cơ cấu ngành công nghiệp, các nhân tố ảnh hưởng tới sự phát triển và phân bố công nghiệp", "Địa lí một số ngành công nghiệp",
+  "Tác động của công nghiệp đối với môi trường, phát triển năng lượng tái tạo, định hướng phát triển công nghiệp trong tương lai",
+  "Cơ cấu, vai trò, đặc điểm, các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ", "Địa lí ngành giao thông vận tải", "Địa lí ngành bưu chính viễn thông",
+  "Địa lí ngành du lịch", "Địa lí ngành thương mại và ngành tài chính ngân hàng", "Môi trường và tài nguyên thiên nhiên",
+  "tổ chức lãnh thổ nông nghiệp", "tổ chức lãnh thổ công nghiệp", "thể tổng hợp nông nghiệp", "vùng nông nghiệp", "nông nghiệp hiện đại", "cánh đồng lớn",
+  "khu công nghiệp", "điểm công nghiệp", "trung tâm công nghiệp", "công nghiệp khai thác", "công nghiệp chế biến", "công nghiệp điện lực", "điện tử, tin học",
+  "sản xuất hàng tiêu dùng", "công nghiệp thực phẩm", "năng lượng tái tạo", "nhiên liệu hoá thạch", "sản lượng điện bình quân đầu người",
+  "sản lượng lương thực bình quân đầu người", "dịch vụ kinh doanh", "dịch vụ tiêu dùng", "dịch vụ công", "giao thông vận tải", "khối lượng vận chuyển",
+  "khối lượng luân chuyển", "cự li vận chuyển trung bình", "bưu chính viễn thông", "chuyển phát nhanh", "khách du lịch quốc tế", "tài chính ngân hàng",
+  "nội thương", "ngoại thương", "xuất siêu", "nhập siêu", "cung – cầu", "môi trường tự nhiên", "môi trường xã hội", "môi trường nhân tạo",
+  "tài nguyên thiên nhiên", "phương thức sản xuất", "phát triển bền vững", "tăng trưởng xanh", "phát thải khí nhà kính", "tiêu dùng bền vững"];
 // câu trích nguyên văn: không tính là chép sách
 const TRICH = [];
 
