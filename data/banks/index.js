@@ -3289,6 +3289,14 @@ window.ONTAP_SEED_BANKS = [
       "Phương trình, bất phương trình mũ và lôgarit": [1, 2, 1], "Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng": [2, 1, 0],
       "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng": [1, 1, 1], "Hai mặt phẳng vuông góc": [1, 1, 1], "Khoảng cách": [1, 1, 1],
       "Thể tích": [1, 0, 1] } } },
+  /* Ngữ văn 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–7; Phiên N11-gk2-van). Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (hai chủ đề, mỗi chủ đề [3, 2, 1], 18 câu trong kho); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
+  { id: "van11-gk2-de1", title: "Ngữ văn 11 · Giữa kì II · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
+  { id: "van11-gk2-de2", title: "Ngữ văn 11 · Giữa kì II · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
+  { id: "van11-gk2-ngau-nhien", title: "Ngữ văn 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js",
+    pool: { from: ["van11-gk2-de1", "van11-gk2-de2"], matrix: {
+      "Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”": [2, 2, 2], "Ghi chép và tưởng tượng trong kí": [2, 2, 2],
+      "Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối": [3, 2, 1], "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [3, 2, 1],
+      "Viết": [0, 0, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3865,6 +3873,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Phương trình, bất phương trình mũ và lôgarit", 15, "gk2"], ["Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng", 12, "gk2"],
     ["Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", 12, "gk2"], ["Hai mặt phẳng vuông góc", 12, "gk2"], ["Khoảng cách", 11, "gk2"],
     ["Thể tích", 10, "gk2"]
+  ],
+  "11-van.js": [
+    ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 18, "gk2"], ["Ghi chép và tưởng tượng trong kí", 18, "gk2"],
+    ["Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối", 18, "gk2"],
+    ["Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường", 18, "gk2"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
