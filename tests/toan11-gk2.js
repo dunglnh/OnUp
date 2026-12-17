@@ -305,6 +305,13 @@ const kiemKhoi = (svg, P, faces, edges, them, ten) => {
   const ce = canhHinh(svg, D);
   assert.deepEqual([...ce.thay, ...ce.khuat].sort(), [...edges, ...them].map(ten2).sort(), ten + ": các cạnh, đoạn vẽ trong hình");
   assert.deepEqual(ce.khuat.sort(), [...khuat, ...themKhuat].sort(), ten + ": cạnh khuất phải vẽ nét đứt, cạnh thấy vẽ nét liền");
+  // phép chiếu không đặt một điểm lên (hay sát) đoạn vẽ không chứa nó trong không gian: hai cạnh chồng lên nhau, cạnh khuất chạy sát cạnh
+  // thấy thì hình khó đọc (hình hộp 2 × 4 chiếu với kx = 0,5 làm D rơi đúng phía trên B, cạnh khuất DD′ chồng lên cạnh BB′)
+  const kcDoan = (X, U, V) => { const d = [V[0] - U[0], V[1] - U[1]], t = Math.max(0, Math.min(1, ((X[0] - U[0]) * d[0] + (X[1] - U[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)));
+    return dist(X, [U[0] + t * d[0], U[1] + t * d[1]]); };
+  const tren3 = (X, U, V) => len3(cross3(v3(U, X), v3(U, V))) <= 1e-9 * len3(v3(U, V)) ** 2 && dot3(v3(X, U), v3(X, V)) <= 1e-12;
+  ks.forEach((k) => [...edges, ...them].forEach(([a, b]) => { if (k === a || k === b || tren3(P[k], P[a], P[b])) return;
+    assert.ok(kcDoan(D[k], D[a], D[b]) > 8, ten + ": điểm " + k + " nằm sát đoạn " + a + b + " trong hình (" + kcDoan(D[k], D[a], D[b]).toFixed(1) + " px): chọn phép chiếu khác"); }));
   return D;
 };
 // khối thường gặp: mặt và cạnh
@@ -764,6 +771,13 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
   assert.throws(() => kiemKhoi(qK.svg.replace(cu, cu.replace(' stroke-width="1.5" stroke-dasharray="5 4"', ' stroke-width="2"')), P, HOP8.f, HOP8.e, [["B", "C′"]], "thử"), /cạnh khuất/);
   assert.throws(() => kiemKhoi(qK.svg.replace(/(<circle cx=")([\d.]+)/, (m, a, x) => a + (+x + 6)), P, HOP8.f, HOP8.e, [["B", "C′"]], "thử"), /không khớp|nhãn|đoạn/);
   assert.throws(() => kiemKhoi(qK.svg, Object.assign(hop(3, 3, 3), { "C′": [3, 3.6, 3] }), HOP8.f, HOP8.e, [["B", "C′"]], "thử"), /không khớp|không phẳng/);
+  { // hình hộp 2 × 4 × 2√5 chiếu xiên với kx = 0,5: D rơi đúng phía trên B, cạnh khuất DD′ chồng lên cạnh BB′; kiểm tra phải báo
+    const Pb = hop(2, 4, 2 * Math.sqrt(5)), X = (p) => [40 + 34 * (p[0] + 0.5 * p[1]), 230 - 34 * (p[2] + 0.36 * p[1])], kh = (a, b) => a === "D" || b === "D";
+    const svgB = '<svg viewBox="0 0 230 260">' + HOP8.e.map(([a, b]) => { const [x1, y1] = X(Pb[a]), [x2, y2] = X(Pb[b]);
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${kh(a, b) ? 1.5 : 2}"${kh(a, b) ? ' stroke-dasharray="5 4"' : ""}/>`; }).join("")
+      + Object.keys(Pb).map((k) => { const [x, y] = X(Pb[k]); return `<circle cx="${x}" cy="${y}" r="2.5" fill="ink" stroke="none"/><text x="${x + 6}" y="${y - 6}" font-weight="700">${k}</text>`; }).join("") + "</svg>";
+    assert.throws(() => kiemKhoi(svgB, Pb, HOP8.f, HOP8.e, [], "thử"), /nằm sát đoạn BB′/);
+  }
 }
 
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn ở OnUp-Book (bỏ dấu, gộp nguyên âm), nếu có ----------
