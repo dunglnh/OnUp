@@ -208,7 +208,7 @@
   { id: "gk2-l11", title: "Kiểm tra giữa học kì II", kind: "dinh-ki", grades: [11],
     start: "2027-03-15", end: "2027-03-26", tentative: true, subjects: MON_THPT,
     scope: "Toán: Bài 18–27. Ngữ văn: Bài 6–7. Tiếng Anh: Units 6–8. Vật lí: Bài 16–21. Hoá học: Bài 15–17, 19. Sinh học: Bài 14–22. Lịch sử: Bài 5–8. Địa lí: Bài 15–21. GDKT&PL: Bài 9–14. Tin học: Bài 10–16. Công nghệ: Công nghệ cơ khí Bài 14–20.",
-    modules: [], banks: ["toan11-gk2-de1", "toan11-gk2-de2", "toan11-gk2-ngau-nhien", "van11-gk2-de1", "van11-gk2-de2", "van11-gk2-ngau-nhien", "ta11-gk2-de1", "ta11-gk2-de2", "ta11-gk2-ngau-nhien"] },
+    modules: [], banks: ["toan11-gk2-de1", "toan11-gk2-de2", "toan11-gk2-ngau-nhien", "van11-gk2-de1", "van11-gk2-de2", "van11-gk2-ngau-nhien", "ta11-gk2-de1", "ta11-gk2-de2", "ta11-gk2-ngau-nhien", "vatli11-gk2-de1", "vatli11-gk2-de2", "vatli11-gk2-ngau-nhien", "hoahoc11-gk2-de1", "hoahoc11-gk2-de2", "hoahoc11-gk2-ngau-nhien"] },
   { id: "ioe-qg", title: "IOE cấp quốc gia", kind: "ioe", grades: [4, 6],
     start: "2027-04-01", end: "2027-04-02", tentative: true,
     subjects: ["Tiếng Anh"], scope: "Học sinh đủ điều kiện sau vòng cấp tỉnh/thành phố; ban tổ chức sẽ công bố điều kiện và khối dự thi. Lớp 4: Unit 1–15. Lớp 6: Unit 1–10.",
