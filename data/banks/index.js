@@ -3280,6 +3280,15 @@ window.ONTAP_SEED_BANKS = [
       "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính": [1, 1, 0],
       "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật": [1, 0, 1], "Những yếu tố ảnh hưởng đến thiết kế kĩ thuật": [2, 2, 2],
       "Nguyên tắc thiết kế kĩ thuật": [3, 2, 1], "Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật": [2, 1, 2] } } },
+  /* Toán 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 11 tập hai, Bài 18–27; Phiên N11-gk2-toan). Kho đầu tiên của khối 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 52 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 8 chủ đề theo tên Bài 18–27 (Bài 18–19 và Bài 22–23 gộp): Chương VI 11 câu, Chương VII 14 câu. Mỗi đề cố định chia đúng ma trận, câu riêng ít nhất gấp đôi (chủ đề Thể tích thêm 2 câu), nên chủ đề nào cũng có ít nhất 10 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Phương trình, bất phương trình mũ và lôgarit ở Đề 1; Khoảng cách ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan11-gk2-de1", title: "Toán 11 · Giữa kì II · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-gk2-de2", title: "Toán 11 · Giữa kì II · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-gk2-ngau-nhien", title: "Toán 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
+    pool: { from: ["toan11-gk2-de1", "toan11-gk2-de2"], matrix: {
+      "Luỹ thừa với số mũ thực. Lôgarit": [2, 1, 1], "Hàm số mũ và hàm số lôgarit": [1, 1, 1],
+      "Phương trình, bất phương trình mũ và lôgarit": [1, 2, 1], "Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng": [2, 1, 0],
+      "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng": [1, 1, 1], "Hai mặt phẳng vuông góc": [1, 1, 1], "Khoảng cách": [1, 1, 1],
+      "Thể tích": [1, 0, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3850,6 +3859,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
     ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
     ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
+  ],
+  "11-toan.js": [
+    ["Luỹ thừa với số mũ thực. Lôgarit", 16, "gk2"], ["Hàm số mũ và hàm số lôgarit", 12, "gk2"],
+    ["Phương trình, bất phương trình mũ và lôgarit", 15, "gk2"], ["Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng", 12, "gk2"],
+    ["Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", 12, "gk2"], ["Hai mặt phẳng vuông góc", 12, "gk2"], ["Khoảng cách", 11, "gk2"],
+    ["Thể tích", 10, "gk2"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
