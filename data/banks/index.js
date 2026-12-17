@@ -3324,6 +3324,20 @@ window.ONTAP_SEED_BANKS = [
   { id: "hoahoc11-gk2-ngau-nhien", title: "Hóa học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
     pool: { from: ["hoahoc11-gk2-de1", "hoahoc11-gk2-de2"], matrix: {
       "Alkane": [3, 2, 1], "Hydrocarbon không no": [3, 2, 2], "Arene (Hydrocarbon thơm)": [2, 2, 2], "Dẫn xuất halogen": [2, 2, 2] } } },
+  /* Sinh học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 11, Chương 2 Cảm ứng ở sinh vật và Chương 3 Sinh trưởng và phát triển ở sinh vật, Bài 14–22; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 18 hay kiểm tra cả Chương 4 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14–15 theo tên hai bài, Bài 17, Bài 18 theo tên bài, Bài 19, 20, 22 theo tên Chương 3; bài thực hành không có chủ đề riêng): 5 – 7 – 5 – 8 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Cảm ứng ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "sinhhoc11-gk2-de1", title: "Sinh học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-gk2-de2", title: "Sinh học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-gk2-ngau-nhien", title: "Sinh học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
+    pool: { from: ["sinhhoc11-gk2-de1", "sinhhoc11-gk2-de2"], matrix: {
+      "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật": [2, 2, 1], "Cảm ứng ở động vật": [3, 3, 1], "Tập tính ở động vật": [2, 1, 2],
+      "Sinh trưởng và phát triển ở sinh vật": [3, 2, 3] } } },
+  /* GDKT&PL 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Phần hai, Bài 9–14; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của GDKT&PL 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại (bộ đề của hoatieu.vn: Bài 9–14; đề cương của VietJack: thêm Bài 15); trường chỉ kiểm tra đến Bài 12 hay kiểm tra cả Bài 15 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 9–10, Bài 11–12, Bài 13, Bài 14; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 7 – 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "ktpl11-gk2-de1", title: "GDKT&PL 11 · Giữa kì II · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-gk2-de2", title: "GDKT&PL 11 · Giữa kì II · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-gk2-ngau-nhien", title: "GDKT&PL 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
+    pool: { from: ["ktpl11-gk2-de1", "ktpl11-gk2-de2"], matrix: {
+      "Quyền bình đẳng trước pháp luật. Bình đẳng giới": [3, 2, 2], "Quyền bình đẳng giữa các dân tộc, tôn giáo": [2, 2, 3],
+      "Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội": [2, 2, 1], "Quyền và nghĩa vụ của công dân về bầu cử và ứng cử": [3, 2, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3897,6 +3911,14 @@ window.ONTAP_SEED_TOPICS = {
   ],
   "11-hoahoc.js": [
     ["Alkane", 11, "gk2"], ["Hydrocarbon không no", 14, "gk2"], ["Arene (Hydrocarbon thơm)", 12, "gk2"], ["Dẫn xuất halogen", 12, "gk2"]
+  ],
+  "11-ktpl.js": [
+    ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", 14, "gk2"], ["Quyền bình đẳng giữa các dân tộc, tôn giáo", 14, "gk2"],
+    ["Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", 10, "gk2"], ["Quyền và nghĩa vụ của công dân về bầu cử và ứng cử", 11, "gk2"]
+  ],
+  "11-sinhhoc.js": [
+    ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", 10, "gk2"], ["Cảm ứng ở động vật", 13, "gk2"], ["Tập tính ở động vật", 10, "gk2"],
+    ["Sinh trưởng và phát triển ở sinh vật", 16, "gk2"]
   ],
   "11-ta.js": [
     ["Pronunciation", 12, "gk2"], ["Unit 6 · Preserving Our Heritage", 12, "gk2"], ["Unit 7 · Education Options for School-leavers", 12, "gk2"],
