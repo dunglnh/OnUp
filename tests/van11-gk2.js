@@ -307,7 +307,7 @@ const CHECKS = [
   { has: "Người viết về quê vào lúc nào", right: (q) => coTrong("dong-sau-gat", "Tôi về quê đúng hôm làng gặt xong thửa ruộng cuối cùng") && motLuaChon(q, /gặt xong/) },
   { has: "quê không chỉ là một nơi, quê còn là một mùa", right: (q) => coTrong("dong-sau-gat", "quê không chỉ là một nơi, quê còn là một mùa") && motLuaChon(q, /suy ngẫm/i) },
   { has: "Xét những nét của tuỳ bút trong đoạn văn", right: (q) => { assert.equal(KI["dong-sau-gat"], "tuỳ bút"); const t = doan("dong-sau-gat");
-    return q.o.map((o) => (/cái cớ/.test(o) ? /Rơm phơi/.test(t) && /đá bóng/.test(t) && /Đi xa rồi tôi mới hiểu/.test(t) : /cốt truyện li kì/.test(o) ? false
+    return q.o.map((o) => (/điểm tựa/.test(o) ? /Rơm phơi/.test(t) && /đá bóng/.test(t) && /Đi xa rồi tôi mới hiểu/.test(t) : /cốt truyện li kì/.test(o) ? false
       : /Cái tôi của người viết/.test(o) ? /Tôi không nghĩ thế/.test(t) : /không xen một lời nhận xét/.test(o) ? !/Đất cũng biết mỏi/.test(t) : null)); } },
   { has: "ông Toàn đã cắt tóc dưới gốc sấu bao nhiêu năm", right: (q) => { const [sinh, batDau, gap] = nam("cat-toc"); assert.deepEqual([sinh, batDau, gap], [1950, 1979, 2023]);
     assert.equal(gap - batDau, 44); coTrong("cat-toc", "bốn mươi tư năm"); return motLuaChon(q, /^Bốn mươi tư năm$/); } },
@@ -328,7 +328,7 @@ const CHECKS = [
   { has: "người viết thấy gì ở phía xa", right: (q) => coTrong("san-thuong", "Phía xa, mấy chiếc cần cẩu đứng im") && motLuaChon(q, /cần cẩu/) },
   { has: "như có ai đang lần một tràng hạt dài", right: (q) => coTrong("san-thuong", "đèn đường bật lên từng chuỗi, như có ai đang lần một tràng hạt dài") && motLuaChon(q, /lần lượt sáng lên/) },
   { has: "Xét đoạn tuỳ bút «Chiều trên sân thượng»", right: (q) => { assert.equal(KI["san-thuong"], "tuỳ bút"); const t = doan("san-thuong");
-    return q.o.map((o) => (/cái cớ/.test(o) ? /Tôi hay tự hỏi/.test(t) : /của nhiều người/.test(o) ? /Ta sống sát vách nhau/.test(t) : /giàu liên tưởng/.test(o) ? /như một tấm bản đồ đang thở/.test(t) && /giống những con cò khổng lồ/.test(t)
+    return q.o.map((o) => (/mở đường cho những suy ngẫm/.test(o) ? /Tôi hay tự hỏi/.test(t) : /của nhiều người/.test(o) ? /Ta sống sát vách nhau/.test(t) : /giàu liên tưởng/.test(o) ? /như một tấm bản đồ đang thở/.test(t) && /giống những con cò khổng lồ/.test(t)
       : /cao trào/.test(o) ? false : null)); } },
   { has: "Bếp cơm của bà Mến ra đời vào năm nào", right: (q) => { const n = nam("bep-com"); assert.deepEqual(n, [1958, 2010]); coTrong("bep-com", "Con khỏi bệnh, bà cùng mấy người hàng xóm dựng một bếp cơm"); return motLuaChon(q, /^Năm 2010$/); } },
   { has: "Vì sao bà Mến dựng bếp cơm", right: (q) => coTrong("bep-com", "chỉ ăn bánh mì cầm hơi") && motLuaChon(q, /bánh mì/) },
