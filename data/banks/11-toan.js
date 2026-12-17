@@ -5,7 +5,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; Chương VI 11 câu, Chương VII 14 câu) và 52 câu riêng của đề ngẫu nhiên
      (ít nhất gấp đôi ma trận đó). Câu tự soạn; đáp án, hình tính lại bằng tests/toan11-gk2.js. */
   "toan11-gk2-de1": {
-    note: "Toán 11 tập hai, Bài 18–27: luỹ thừa, lôgarit, hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ, lôgarit; quan hệ vuông góc trong không gian, góc, khoảng cách, thể tích. Trường chỉ kiểm tra đến Bài 25 hay Bài 26 thì bỏ qua các câu về khoảng cách, thể tích chưa học; trường kiểm tra cả phần đầu Chương VIII (biến cố, xác suất) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
+    note: "Toán 11 tập hai, Bài 18–27: luỹ thừa, lôgarit, hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ, lôgarit; quan hệ vuông góc, góc, khoảng cách, thể tích. Trường chỉ kiểm tra đến Bài 25 hay Bài 26 thì bỏ qua các câu về khoảng cách, thể tích chưa học; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Luỹ thừa với số mũ thực. Lôgarit", type: "mc", q: "Cho a > 0. Biểu thức a^(3/4) · a^(1/2) bằng",
         o: ["a^(5/4)", "a^(3/8)", "a^(3/2)", "a^(1/4)"],
@@ -82,7 +82,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan11-gk2-de2": {
-    note: "Toán 11 tập hai, Bài 18–27: luỹ thừa, lôgarit, hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ, lôgarit; quan hệ vuông góc trong không gian, góc, khoảng cách, thể tích. Trường chỉ kiểm tra đến Bài 25 hay Bài 26 thì bỏ qua các câu về khoảng cách, thể tích chưa học; trường kiểm tra cả phần đầu Chương VIII (biến cố, xác suất) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
+    note: "Toán 11 tập hai, Bài 18–27: luỹ thừa, lôgarit, hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ, lôgarit; quan hệ vuông góc, góc, khoảng cách, thể tích. Trường chỉ kiểm tra đến Bài 25 hay Bài 26 thì bỏ qua các câu về khoảng cách, thể tích chưa học; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Luỹ thừa với số mũ thực. Lôgarit", type: "mc", q: "Với số thực a > 0, ∛(a²) bằng",
         o: ["a^(2/3)", "a^(3/2)", "a^(1/6)", "a^(2/5)"],
@@ -164,7 +164,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan11-gk2-ngau-nhien": {
-    note: "Toán 11 tập hai, Bài 18–27. Trường chỉ kiểm tra đến Bài 25 hay Bài 26 thì bỏ qua các câu về khoảng cách, thể tích chưa học. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 11 tập hai, Bài 18–27. Trường chỉ kiểm tra đến Bài 25 hay Bài 26 thì bỏ qua các câu về khoảng cách, thể tích chưa học; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Luỹ thừa với số mũ thực. Lôgarit", type: "mc", q: "Rút gọn biểu thức a^(5/6) : a^(1/3) (với a > 0) ta được",
         o: ["√a", "a^(5/18)", "a^(7/6)", "a^(5/2)"],
