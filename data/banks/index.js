@@ -3297,6 +3297,20 @@ window.ONTAP_SEED_BANKS = [
       "Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”": [2, 2, 2], "Ghi chép và tưởng tượng trong kí": [2, 2, 2],
       "Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối": [3, 2, 1], "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [3, 2, 1],
       "Viết": [0, 0, 1] } } },
+  /* Tiếng Anh 11 · Kiểm tra giữa học kì II (Global Success 11, Units 6–8, Review 3; Phiên N11-gk2-ta). Phạm vi Units 6–8 theo mặc định PO;
+     đề cương giữa kì II Tiếng Anh 11 Global Success của VietJack và đề số 7 của Loigiaihay cùng Units 6–8, một đề giữa kì II năm học
+     2023–2024 của một Sở có cả câu của Unit 5, nên note nhắc trường kiểm tra khác thì xem đề cương. Khối 11 chưa bật nên đề chưa hiện với
+     gia đình. Kho đầu của Tiếng Anh 11. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1
+     đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 4 (âm, chỗ trọng âm, từ
+     khác trọng âm, đuôi -ed/-s; phần ngữ âm của sách ở Units 6–8 là ngữ điệu, không hỏi bằng chữ), Unit 6, 7 mỗi Unit 4, Unit 8 5, Cloze 4
+     (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề,
+     mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  { id: "ta11-gk2-de1", title: "Tiếng Anh 11 · Giữa kì II · Đề 1", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
+  { id: "ta11-gk2-de2", title: "Tiếng Anh 11 · Giữa kì II · Đề 2", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
+  { id: "ta11-gk2-ngau-nhien", title: "Tiếng Anh 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js",
+    pool: { from: ["ta11-gk2-de1", "ta11-gk2-de2"], matrix: {
+      "Pronunciation": [2, 2, 0], "Unit 6 · Preserving Our Heritage": [2, 1, 1], "Unit 7 · Education Options for School-leavers": [2, 1, 1],
+      "Unit 8 · Becoming Independent": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3867,6 +3881,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
     ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
     ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
+  ],
+  "11-ta.js": [
+    ["Pronunciation", 12, "gk2"], ["Unit 6 · Preserving Our Heritage", 12, "gk2"], ["Unit 7 · Education Options for School-leavers", 12, "gk2"],
+    ["Unit 8 · Becoming Independent", 15, "gk2"], ["Cloze", 12, "gk2"], ["Reading", 12, "gk2"]
   ],
   "11-toan.js": [
     ["Luỹ thừa với số mũ thực. Lôgarit", 16, "gk2"], ["Hàm số mũ và hàm số lôgarit", 12, "gk2"],
