@@ -117,7 +117,7 @@ const y_ = (q, i, re) => assert.ok(re.test(q.o[i]), "ý " + "abcd"[i] + " khác 
 
 /* ---------- vật lí: điện tích, điện trường (toạ độ tính bằng mét) ---------- */
 const K = 9e9, CM = 0.01;
-const kDe = (q) => { const [k] = so(q.q, "Lấy k = # N.m²/C²"); assert.equal(k, K, "k = 9 · 10⁹ N.m²/C²"); return k; };
+const kDe = (q) => { const [k] = so(q.q, "Lấy k = # Nm²/C²"); assert.equal(k, K, "k = 9 · 10⁹ Nm²/C² (viết như sách)"); return k; };
 // vectơ cường độ điện trường do điện tích Q đặt ở P gây ra tại M
 const Ev = (Q, P, M) => { const d = [M[0] - P[0], M[1] - P[1]], r = Math.hypot(d[0], d[1]); return [(K * Q * d[0]) / r ** 3, (K * Q * d[1]) / r ** 3]; };
 const cong = (...v) => [sum(v.map((x) => x[0])), sum(v.map((x) => x[1]))];
@@ -499,9 +499,10 @@ const theVong = (nhanh, X) => {
   const dang = (v) => { let m = null; for (let r = 0; r < 6; r++) for (const d of [1, -1]) { const s = [...Array(6).keys()].map((k) => v[(r + d * k + 6) % 6]).join("|"); if (m === null || s < m) m = s; } return m; };
   return new Set(vong.map((t, k) => (t === "H" ? dang(vong.map((u, j) => (j === k ? X : u))) : null)).filter(Boolean)).size;
 };
-// nhiệt độ sôi (°C): alkane theo Bảng 15.2 của sách (tr. 85); chloroethane, 2-methylpentane, 2,2-dimethylbutane: số liệu chuẩn (Bài 19 không có
-// bảng số liệu, Bảng 15.2 chỉ có alkane không phân nhánh)
-const SOI = { "CH₃–CH₃": -88.6, "CH₃–CH₂–CH₃": -42.1, "CH₃–CH₂–CH₂–CH₃": -0.5, hexane: 68.7, "CH₃–CH₂–Cl": 12.3, "2-methylpentane": 60.3, "2,2-dimethylbutane": 49.7 };
+// nhiệt độ sôi (°C): alkane mạch không phân nhánh theo Bảng 15.2 của sách (tr. 85); chloroethane và hai đồng phân mạch nhánh của hexane
+// (2-methylpentane, 2,2-dimethylbutane): số liệu chuẩn (Bài 19 không có bảng số liệu, Bảng 15.2 chỉ có alkane không phân nhánh)
+const SOI = { "CH₃–CH₃": -88.6, "CH₃–CH₂–CH₃": -42.1, "CH₃–CH₂–CH₂–CH₃": -0.5, "CH₃–CH₂–CH₂–CH₂–CH₂–CH₃": 68.7, "CH₃–CH₂–Cl": 12.3,
+  "CH₃–CH(CH₃)–CH₂–CH₂–CH₃": 60.3, "CH₃–C(CH₃)₂–CH₂–CH₃": 49.7 };
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu (vl1, vl2, hh1, hh2: đề 1, đề 2 của môn); has: đoạn chữ của đề; right(q): đáp án tính bằng code (câu đúng/sai 4 ý:
@@ -537,7 +538,7 @@ const CHECKS = [
     y_(q, 3, /^Lực điện tác dụng lên một electron đặt tại M hướng về phía A\.$/);
     // lực tác dụng lên electron (điện tích âm) ngược hướng E; hướng về A là chiều âm của trục
     return [E1[0] > 0, yGan(q.o[1], "có độ lớn # V/m", doDai(E1)) && gan(doDai(E1), doDai(E2)), doDai(E) < 1e-9, -E[0] < 0]; } },
-  { id: "vl1", has: "Một hạt bụi khối lượng", right: (q) => {
+  { id: "vl1", has: "Một quả cầu nhỏ khối lượng", right: (q) => {
     const [d] = so(q.q, "cách nhau # cm"), [U] = so(q.q, "hiệu điện thế giữa hai bản là # V"), [m] = so(q.q, "khối lượng # g"), g = G(q), E = U / (d * CM);
     coX(q, "E = U/d = " + vn(U) + " : " + vn(d * CM) + " = " + vn(E)); return (((m / 1000) * g) / E) * 1e9; } },
   { id: "vl1", has: "dọc theo một đường sức, cùng chiều đường sức", right: (q) => {
@@ -546,7 +547,8 @@ const CHECKS = [
     const [VM] = so(q.q, "điện thế tại điểm M là # V"), [VN] = so(q.q, "tại điểm N là # V"), [e] = so(q.q, "electron là # C");
     // proton mang điện tích dương: lực điện cùng chiều điện trường, tức về phía điện thế giảm
     y_(q, 3, /^Một proton được thả không vận tốc đầu tại M, chỉ chịu tác dụng của lực điện, sẽ chuyển động về phía có điện thế thấp hơn\.$/);
-    return [yGan(q.o[0], "U_MN = # V", VM - VN), yGan(q.o[1], "U_NM = # V", VN - VM), yGan(q.o[2], "công của lực điện bằng # J", e * (VM - VN)), true]; } },
+    y_(q, 2, /^Khi một electron di chuyển từ M đến N, công của lực điện có độ lớn/);
+    return [yGan(q.o[0], "U_MN = # V", VM - VN), yGan(q.o[1], "U_NM = # V", VN - VM), yGan(q.o[2], "có độ lớn # J", Math.abs(e * (VM - VN))), true]; } },
   { id: "vl1", has: "hợp với chiều của đường sức điện một góc", right: (q) => {
     const [Q] = so(q.q, "q = # μC"), [s] = so(q.q, "MN dài # cm"), [E] = so(q.q, "có cường độ # V/m"), [a] = so(q.q, "một góc #°");
     return Q * 1e-6 * E * s * CM * Math.cos((a * Math.PI) / 180) * 1000; } },
@@ -591,12 +593,14 @@ const CHECKS = [
     assert.ok(h.quyDao.length === 0 && "M" in h.diem, "hình có hai bản và điểm M");
     assert.ok(gan((Math.abs(h.diem.M[1] - (h.dT < 0 ? h.yT : h.yD)) / h.d) * d, hM, 1e-6), "M vẽ đúng tỉ lệ khoảng cách tới bản âm");
     const E = U / (d * CM), VM = E * hM * CM;
-    y_(q, 3, /^Khi một electron đi từ M tới bản dương, lực điện thực hiện công âm\.$/);
-    return [yGan(q.o[0], "có độ lớn # V/m", E), yGan(q.o[1], "Điện thế tại M bằng # V", VM), yGan(q.o[2], "đặt tại M bằng # J", e * VM), e * (VM - U) < 0]; } },
+    // ý d: giữ hiệu điện thế, đổi khoảng cách giữa hai bản (E = U/d)
+    const [d2] = so(q.o[3], "khoảng cách giữa hai bản là # cm"), [U2] = so(q.o[3], "giữ hiệu điện thế # V"); assert.equal(U2, U); y_(q, 3, /cường độ điện trường giữa hai bản tăng gấp đôi\.$/);
+    return [yGan(q.o[0], "có độ lớn # V/m", E), yGan(q.o[1], "Điện thế tại M bằng # V", VM), yGan(q.o[2], "đặt tại M bằng # J", e * VM), gan(U2 / (d2 * CM) / E, 2)]; } },
   { id: "vl2", has: "Tổng công của lực điện trên cả quãng đường MNP", right: (q) => {
-    const [E] = so(q.q, "có cường độ # V/m"), [Q] = so(q.q, "q = # μC"), [s1] = so(q.q, "đoạn MN dài # cm");
-    assert.ok(/MN dài [^;]*, cùng chiều đường sức; đoạn NP dài [^,]*, vuông góc với đường sức/.test(q.q));
-    return Q * 1e-6 * E * s1 * CM * 1000; } },
+    const [E] = so(q.q, "có cường độ # V/m"), [Q] = so(q.q, "q = # μC"), [s1] = so(q.q, "đoạn MN dài # cm"), [s2] = so(q.q, "đoạn NP dài # cm"), [a] = so(q.q, "một góc #°");
+    assert.ok(/MN dài [^;]*, cùng chiều đường sức; đoạn NP dài [^,]*, hợp với chiều đường sức một góc/.test(q.q));
+    // công trên mỗi đoạn: A = qEd với d là độ dài đại số của hình chiếu đoạn đó lên một đường sức
+    return Q * 1e-6 * E * (s1 + s2 * Math.cos((a * Math.PI) / 180)) * CM * 1000; } },
   { id: "vl2", has: "điện dung 20 μF được tích điện", right: (q) => { const [C] = so(q.q, "điện dung # μF"), [U] = so(q.q, "hiệu điện thế # V"); return (C * 1e-6 * U ** 2) / 2; } },
   { id: "vl2", has: "C₁ = 3 μF, C₂ = 6 μF, C₃ = 2 μF chưa tích điện", right: (q) => {
     const C = dienDung(q.q), h = docBoTu(q.svg, "bộ tụ", C); assert.deepEqual(h.ten, Object.keys(C).sort(), "tụ trong hình khớp đề");
@@ -617,7 +621,7 @@ const CHECKS = [
     assert.equal(Vm, VM); const nCO2 = V / Vm, n = 2 / (m / nCO2 - 14); assert.ok(Number.isInteger(Math.round(n)) && gan(n, Math.round(n), 1e-9), "số carbon nguyên");
     const X = cauTao(Math.round(n), "ane").filter((p) => cacbon(p).some((u) => keCua(p, u).length > 2)); assert.equal(X.length, 1, "đúng một alkane mạch nhánh");
     const tenX = tenThayThe(X[0]), cl = theMot(X[0], "Cl"), ct = viet(ctPhanTu(X[0]));
-    coThang(q, vn(nCO2) + " mol", "n = " + Math.round(n), ct, tenX, "Có " + cl.length + " dẫn xuất monochloro");
+    coThang(q, vn(nCO2) + " mol", "n = " + Math.round(n), ct, tenX, "Có " + cl.length + " dẫn xuất monochlorine");
     const ctThang = q.rubric.flatMap((r) => ctTrong(r.c)).map((s) => docCT(s));
     assert.ok(ctThang.some((p) => cungChat(p, X[0])), "thang chấm có công thức cấu tạo của X");
     assert.equal(ctThang.filter((p) => cl.some((c) => cungChat(c, p))).length, cl.length, "thang chấm có công thức của mọi dẫn xuất monochloro");
@@ -629,9 +633,10 @@ const CHECKS = [
     const p = docCT(ctTrong(q.q)[0]), p2 = theoTen("but-2-yne"), don = (x) => tuKhung(x.at.map((_, u) => keCua(x, u).map((e) => e.v)));
     assert.equal(tenThayThe(p), "but-1-yne");
     y_(q, 0, /^But-1-yne tác dụng với dung dịch AgNO₃ trong NH₃ tạo kết tủa\.$/); y_(q, 1, /^But-1-yne và but-2-yne có cùng công thức phân tử, chỉ khác vị trí liên kết ba\.$/); y_(q, 2, /^But-1-yne có đồng phân hình học\.$/);
+    y_(q, 3, /^Đốt cháy hoàn toàn but-1-yne thu được CO₂ và H₂O có số mol bằng nhau\.$/); const chay = ptCo(q, viet(ctPhanTu(p)), "O₂");
     // tạo kết tủa với AgNO₃ trong NH₃: có nguyên tử H gắn vào carbon của liên kết ba
     const coHBa = p.lk.some((l) => l.k === 3 && (p.at[l.a].h > 0 || p.at[l.b].h > 0));
-    return [coHBa, viet(ctPhanTu(p)) === viet(ctPhanTu(p2)) && !cungChat(p, p2) && cungChat(don(p), don(p2)) && loaiHC(p2) === "yne", coHinhHoc(p), yGan(q.o[3], "cộng tối đa # mol Br₂", soPi(p))]; } },
+    return [coHBa, viet(ctPhanTu(p)) === viet(ctPhanTu(p2)) && !cungChat(p, p2) && cungChat(don(p), don(p2)) && loaiHC(p2) === "yne", coHinhHoc(p), heSo(chay, "CO₂") === heSo(chay, "H₂O")]; } },
   { id: "hh1", has: "Sục 0,15 mol khí propyne", right: (q) => {
     const nt = ntDe(q), pt = ptCo(q, "CH₃–C≡CH", "CH₃–C≡CAg"), [n] = so(q.q, "Sục # mol khí propyne"); assert.equal(tenThayThe(docCT("CH₃–C≡CH")), "propyne");
     return ((n * heSo(pt, "CH₃–C≡CAg")) / heSo(pt, "CH₃–C≡CH")) * KL("CH₃–C≡CAg", nt); } },
@@ -666,10 +671,13 @@ const CHECKS = [
   /* ----- Hoá học, Đề 2 ----- */
   { id: "hh2", has: "thuộc dãy đồng đẳng của alkane", right: (q) => {
     const ds = q.o.filter((o) => { const c = congThuc(o); return Object.keys(c).sort().join() === "C,H" && c.H === 2 * c.C + 2; }); assert.equal(ds.length, 1); return ds[0]; } },
-  { id: "hh2", has: "Chất có nhiệt độ sôi thấp nhất là", right: (q) => {
-    const ds = q.o.filter((o) => o in SOI); assert.equal(ds.length, 3); ds.forEach((t) => assert.equal(viet(ctPhanTu(theoTen(t))), "C₆H₁₄", t + " là C₆H₁₄"));
-    coX(q, "hexane (" + vn(SOI.hexane) + " °C)", "khoảng " + vn(Math.round(SOI["2-methylpentane"] / 10) * 10) + " °C", "khoảng " + vn(Math.round(SOI["2,2-dimethylbutane"] / 10) * 10) + " °C");
-    return ds.sort((a, b) => SOI[a] - SOI[b])[0]; } },
+  { id: "hh2", has: "Ba alkane sau là đồng phân của nhau (đều là C₆H₁₄)", right: (q) => {
+    const ba = [...q.q.matchAll(/\((\d)\) ([^;]+?)(?:;|\. )/g)].map((m) => ({ so: m[1], f: m[2] })); assert.equal(ba.length, 3, "đề ghi ba chất (1), (2), (3)");
+    ba.forEach((c) => { assert.equal(viet(ctPhanTu(docCT(c.f))), "C₆H₁₄", c.f + " là C₆H₁₄"); assert.ok(c.f in SOI, "có nhiệt độ sôi của " + c.f); });
+    assert.ok(ba.filter((c) => cacbon(docCT(c.f)).every((u) => keCua(docCT(c.f), u).length <= 2)).length === 1, "đúng một chất mạch không phân nhánh");
+    const cao = [...ba].sort((a, b) => SOI[b.f] - SOI[a.f]);
+    coX(q, "sôi ở " + vn(SOI[cao[0].f]) + " °C", "(" + cao[1].so + ") (khoảng " + vn(Math.round(SOI[cao[1].f] / 10) * 10) + " °C)", "(" + cao[2].so + ") (khoảng " + vn(Math.round(SOI[cao[2].f] / 10) * 10) + " °C)");
+    return "chất (" + cao[0].so + ")"; } },
   { id: "hh2", has: "Đốt cháy hoàn toàn 5 g heptane", right: (q) => {
     const nt = ntDe(q), pt = ptCo(q, "C₇H₁₆", "H₂O"), [m] = so(q.q, "hoàn toàn # g heptane"); assert.equal(ctTen("heptane"), "C₇H₁₆");
     return (((m / KL("C₇H₁₆", nt)) * heSo(pt, "H₂O")) / heSo(pt, "C₇H₁₆")) * KL("H₂O", nt); } },
@@ -678,7 +686,7 @@ const CHECKS = [
     assert.ok(/mỗi phân tử butane bị bẻ gãy mạch carbon thành một phân tử alkane và một phân tử alkene/.test(q.q)); return m / (2 * n); } },
   { id: "hh2", has: "Chất nào sau đây là alkene", right: (q) => { const ds = q.o.filter((o) => loaiHC(docCT(o)) === "ene"); assert.equal(ds.length, 1); return ds[0]; } },
   { id: "hh2", has: "Cho pent-1-ene tác dụng với HCl", right: (q) => chonCT(q, congHX(theoTen("pent-1-ene"), "Cl")) },
-  { id: "hh2", has: "Chất nào sau đây có đồng phân hình học", right: (q) => { const ds = q.o.filter((o) => coHinhHoc(docCT(o))); assert.equal(ds.length, 1); return ds[0]; } },
+  { id: "hh2", has: "Chất nào sau đây có đồng phân hình học", right: (q) => { assert.ok(q.o.every((o) => loaiHC(docCT(o)) === "ene"), "các lựa chọn đều là alkene (Bài 16)"); const ds = q.o.filter((o) => coHinhHoc(docCT(o))); assert.equal(ds.length, 1); return ds[0]; } },
   { id: "hh2", has: "gồm 0,1 mol ethylene và 0,1 mol acetylene", right: (q) => {
     const nt = ntDe(q), [a, b] = so(q.q, "gồm # mol ethylene và # mol acetylene");
     const br1 = ptCo(q, "C₂H₄", "Br₂"), br2 = ptCo(q, "C₂H₂", "Br₂"), h1 = ptCo(q, "C₂H₄", "H₂"), h2 = ptCo(q, "C₂H₂", "H₂"), ag = ptCo(q, "C₂H₂", "AgC≡CAg");
@@ -697,7 +705,7 @@ const CHECKS = [
   { id: "hh2", has: "toluene được sản xuất bằng cách reforming heptane", right: (q) => {
     const [M1] = so(q.q, "(C₇H₁₆, M = #)"), [M2] = so(q.q, "toluene (M = #)"), T = "C₇H₈"; assert.ok(M1 === KL("C₇H₁₆") && M2 === KL(T), "phân tử khối đúng");
     const [m1] = so(q.o[1], "Reforming # tấn heptane"), [m2] = so(q.o[1], "thu được # tấn toluene");
-    y_(q, 2, /^Toluene làm mất màu nước bromine ở nhiệt độ thường\.$/);
+    y_(q, 2, /^Toluene phản ứng với nước bromine ở nhiệt độ thường\.$/);
     // toluene không phản ứng với nước bromine ở nhiệt độ thường (Bài 17)
     return [yGan(q.o[0], "tạo ra # phân tử H₂", (congThuc("C₇H₁₆").H - congThuc(T).H) / 2), gan(m2, (m1 / M1) * M2), false, yGan(q.o[3], "cần # mol O₂", oxiCan(T))]; } },
   { id: "hh2", has: "Theo quy tắc Zaitsev, sản phẩm chính là", right: (q) => {
@@ -1025,11 +1033,11 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ----------
    Cụm từ chung của môn (TU_CHUNG_GOC: tên chủ đề, thuật ngữ, cách nói chuẩn khi cho số liệu) thay bằng dấu ngăn trước khi so; chuỗi so phải
    có ít nhất 5 từ có chữ. */
-const TU_CHUNG_GOC = [...CHU_DE_VL, ...CHU_DE_HH, "mỗi ý sau đúng hay sai", "trình bày lời giải", "lấy k = 9 · 10⁹ n.m²/c²", "bỏ qua tác dụng của trọng lực",
+const TU_CHUNG_GOC = [...CHU_DE_VL, ...CHU_DE_HH, "mỗi ý sau đúng hay sai", "trình bày lời giải", "lấy k = 9 · 10⁹ nm²/c²", "bỏ qua tác dụng của trọng lực",
   "khối lượng electron 9,1 · 10⁻³¹ kg", "lấy điện tích của electron là −1,6 · 10⁻¹⁹ c", "lấy |e| = 1,6 · 10⁻¹⁹ c", "vectơ cường độ điện trường", "cường độ điện trường tổng hợp",
   "cường độ điện trường", "lực điện tổng hợp", "điện trường đều", "hai bản kim loại phẳng", "hiệu điện thế", "điện tích điểm", "chưa tích điện", "đường sức điện",
   "thể tích mol khí ở điều kiện chuẩn là 24,79 l/mol", "ở điều kiện chuẩn", "dung dịch agno₃ trong nh₃", "theo danh pháp thay thế", "công thức cấu tạo", "công thức phân tử",
-  "dẫn xuất monochloro", "quy tắc markovnikov", "quy tắc zaitsev", "đồng phân hình học", "đồng phân cấu tạo", "vòng benzene", "nước bromine"];
+  "dẫn xuất monochlorine", "quy tắc markovnikov", "quy tắc zaitsev", "đồng phân hình học", "đồng phân cấu tạo", "vòng benzene", "nước bromine"];
 const TU_CHUNG = TU_CHUNG_GOC.map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
