@@ -1,36 +1,31 @@
-// Kiểm tra ngân hàng Sinh học 10 và GDKT&PL 10 giữa kì II của Phiên N10-gk2-sinhhoc-ktpl (data/banks/10-sinhhoc.js, data/banks/10-ktpl.js:
-// mỗi môn hai đề cố định 25 câu và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/sinhhoc-ktpl12-gk2.js (phần
-// chung), tests/vatli-hoahoc10-gk2.js (lời dặn, chủ đề của khối 10). Số đề, số câu lấy từ danh mục (không ghi cứng).
+// Kiểm tra ngân hàng Sinh học 11 và GDKT&PL 11 giữa kì II của Phiên N11-gk2-sinhhoc-ktpl (data/banks/11-sinhhoc.js, data/banks/11-ktpl.js:
+// mỗi môn hai đề cố định 25 câu và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/sinhhoc-ktpl10-gk2.js (phần
+// chung), tests/vatli-hoahoc11-gk2.js (lời dặn theo X86, mục lục của sách lớp 11). Số đề, số câu lấy từ danh mục (không ghi cứng).
 // Câu có phép tính, có hình hay có quy định cần đối chiếu nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id);
 // số liệu đọc từ chữ của đề, đáp án tính bằng code (so với ans, o[0] hoặc các ý tính được của câu đúng/sai 4 ý; câu tự luận so với thang chấm
-// và đáp số).
-// Sinh học (Bài 16–17, 19–22): số NST, số chromatid ở các kì của nguyên phân, giảm phân theo bảng KI (NST kép hay đơn, số NST theo 2n, xếp
-// một hàng hay hai hàng), số tế bào ở kì sau, thời gian các pha của chu kì tế bào, số trứng, thể cực, tinh trùng, NST trong giao tử, hợp tử
-// (câu tự luận), số tế bào sau n thế hệ N = N₀ · 2ⁿ, thời gian thế hệ, thời gian để quần thể đạt số tế bào cho trước; kiểu dinh dưỡng theo
-// nguồn năng lượng và nguồn carbon (bảng DINH_DUONG), nhóm vi sinh vật theo nhiệt độ (bảng NHIET), kiểu gene của cây con khi nuôi cấy mô và
-// nuôi cấy hạt phấn rồi lưỡng bội hoá. Hình đọc lại bằng code: tế bào đang phân bào (mỗi tâm động là một chấm tròn ink, mỗi chromatid một
-// đoạn acc gắn với đúng một tâm động; NST kép hai đoạn, NST đơn một đoạn; xếp một hàng trên mặt phẳng xích đạo, hai hàng theo cặp hai bên
-// mặt phẳng, hay đi về hai cực, đầu tự do hướng về mặt phẳng; NST nằm trong tế bào), đường cong sinh trưởng của quần thể vi khuẩn (bốn pha
-// theo các đường gióng, nhãn pha ở giữa mỗi pha; pha (I) gần như không tăng, pha (II) tăng nhanh nhất, pha (III) gần như không đổi ở mức
-// cao nhất, pha (IV) giảm).
-// GDKT&PL (Bài 11–15): tên văn bản, cơ quan ban hành, thứ bậc hiệu lực theo bảng VAN_BAN ghi theo sơ đồ hệ thống pháp luật của sách in năm 2026
-// (chính quyền địa phương cấp tỉnh, cấp xã), cấu trúc bên trong của hệ thống pháp luật (CAU_TRUC), số chương, số điều, Quốc ca, Quốc khánh, tỉ
-// lệ Quốc kì, số đại biểu tán thành để thông qua Hiến pháp, thứ tự các việc khi làm Hiến pháp (bảng HIEN_PHAP, LAM_HIEN_PHAP); hình đọc lại:
-// thang hiệu lực (các ô xếp từ trên xuống, mũi tên giữa hai ô liền nhau, ô (?) có đúng một lựa chọn hợp thứ bậc), ba ô lồng nhau (ô sau
-// nằm trọn trong ô trước, tên mỗi ô ở phần riêng của ô đó).
+// và bài gợi ý).
+// Sinh học (Bài 14–15, 17–20, 22): thời gian xung thần kinh đi trên sợi có và không có bao myelin, số synapse trên đường đi của xung, khối
+// lượng chất điều hoà sinh trưởng cần pha; bảng CUNG_PHAN_XA (năm bộ phận theo thứ tự), BIEN_THAI (có nhộng là biến thái hoàn toàn). Hình đọc
+// lại bằng code: hạt nảy mầm đặt nằm ngang (thân, rễ cong lên hay xuống so với mũi tên trọng lực, nhãn ở sát đầu mỗi đường), synapse hoá học
+// (đường chỉ của mỗi nhãn trỏ vào túi, màng trước, khe, thụ thể hay màng sau), đồ thị điện thế màng (thang đọc từ các vạch số; mỗi nhãn ở sát
+// một giai đoạn khử cực, đảo cực, tái phân cực như Hình 17.6 của sách), vòng gỗ (đếm vòng đậm cùng tâm), sơ đồ một cột (cung phản xạ, ô (?) nét
+// đứt), hai vòng đời đặt cạnh nhau.
+// GDKT&PL (Bài 9–14): tuổi bầu cử, ứng cử, biểu quyết khi trưng cầu ý dân (TUOI, cả mọi chỗ ghi tuổi trong kho), tỉ lệ phụ nữ tối thiểu trong
+// danh sách chính thức những người ứng cử, số phiếu khi bầu ba cơ quan cùng một ngày, các việc cử tri làm khi đi bầu (sơ đồ một cột).
 // Rồi: chữ (số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân; dấu thanh kiểu sách “hoá”, “thuỷ”, “uỷ”; Sinh học: thuật ngữ như sách
-// in năm 2026: DNA, gene, protein, chromatid, NST; GDKT&PL: “Hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025)”, không số điều luật, mức phạt,
-// không cấp huyện, tên cơ quan cũ; câu tình huống từ một nửa kho), lời dặn (phạm vi, trường học khác phạm vi; không có câu về đề chung của
-// Sở, không ghi “Có lời giải từng câu.”), môn, lịch thi và phạm vi của gk2-l10, mức độ và ma trận 10 – 8 – 7 (chủ đề theo tên bài như mục
-// lục trong README của cuốn, Chương 6 Sinh học và Chủ đề 8 GDKT&PL theo tên chương, chủ đề), mỗi chủ đề ít nhất 10 câu chấm tự động, dạng câu
-// theo khung Công văn 7991 (mỗi kho ít nhất 6 câu đúng/sai 4 ý không lặp kiểu Đ/S, Sinh học ít nhất 4 câu trả lời ngắn, 1–2 câu tự luận ở ô
-// Vận dụng rút 1 câu), đáp án đúng không dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba và không dưới
-// một phần sáu số câu nhiều lựa chọn, không là lựa chọn duy nhất có chữ của nhãn chủ đề, ba lựa chọn sai không cùng mở đầu bằng một chữ mà
-// đáp án đúng không có, rút thử (đúng ma trận; đã làm hết một đề cố định thì không gặp lại câu của đề đó), đề bài không trùng, dò lộ đáp án
-// giữa mọi cặp câu rút được cùng lúc (đã xem ghi ở DA_XEM), đề bài không gần trùng câu của 12-sinhhoc.js, 9-khtn.js, 12-ktpl.js, 9-gdcd.js
-// (cặp hai âm tiết chung). Có sách ở ../OnUp-Book thì so mọi trường chữ với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng; DO_SACH=1 in
-// chuỗi 6 từ) và với câu của mọi kho khác (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 6 từ).
-// Chạy: node tests/sinhhoc-ktpl10-gk2.js → in MATH OK.
+// in năm 2026: synapse, neuron, myelin, hormone, gibberellin…; GDKT&PL: “Hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025)”, không số điều luật,
+// mức phạt, năm của luật, không cấp huyện, quận, thị xã, tên cơ quan cũ; câu tình huống từ một nửa kho), lời dặn (X86: phạm vi, trường học
+// khác phạm vi, một đến ba câu; không ghi số câu, “Có lời giải từng câu.”, câu về đề chung của Sở), môn, lịch thi và phạm vi của gk2-l11, mức
+// độ và ma trận 10 – 8 – 7 (chủ đề theo tên bài như mục lục trong README của cuốn, Chương 3 Sinh học theo tên chương, tên rút gọn của GDKT&PL
+// có mọi chữ trong tên các bài), mỗi chủ đề ít nhất 10 câu chấm tự động, dạng câu theo khung Công văn 7991 (mỗi kho ít nhất 6 câu đúng/sai
+// 4 ý không lặp kiểu Đ/S, Sinh học ít nhất 4 câu trả lời ngắn, 1–2 câu tự luận ở ô Vận dụng rút 1 câu), đáp án đúng không dài hơn hẳn lựa
+// chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba và không dưới một phần sáu số câu nhiều lựa chọn, không là lựa chọn
+// duy nhất có chữ của nhãn chủ đề, ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có, rút thử (đúng ma trận; đã làm hết
+// một đề cố định thì không gặp lại câu của đề đó), đề bài không trùng, dò lộ đáp án giữa mọi cặp câu rút được cùng lúc (đã xem ghi ở
+// DA_XEM), đề bài không gần trùng câu của 7-khtn.js, 8-khtn.js, 12-sinhhoc.js, 12-ktpl.js, 10-ktpl.js, 8-gdcd.js (cặp hai âm tiết chung). Có
+// sách ở ../OnUp-Book thì so mọi trường chữ với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng; DO_SACH=1 in chuỗi 6 từ) và với câu của
+// mọi kho khác (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 6 từ).
+// Chạy: node tests/sinhhoc-ktpl11-gk2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
 const fs = require("fs");
@@ -46,8 +41,8 @@ const BOOK = path.join(__dirname, "../../OnUp-Book");
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
    CHU_DE_SH, CHU_DE_KT: chủ đề theo thứ tự của sách; BAI: chủ đề và các bài của chủ đề (tên các bài nối bằng “. ”, đối chiếu mục lục;
-   CHUONG: chủ đề lấy tên chương của sách); RUT_GON: tên rút gọn cho vừa mã đề “Ôn chủ đề” (tối đa 80 kí tự) và tên các bài đầy đủ trong
-   mục lục; KHONG: bài trong phạm vi không có chủ đề riêng (bài thực hành); NHAC: các ý lời dặn phải có (phạm vi, trường học khác phạm vi). */
+   phần tử thứ ba: chủ đề lấy tên chương của sách); RUT_GON: tên rút gọn cho vừa mã đề “Ôn chủ đề” (tối đa 80 kí tự) và tên các bài đầy đủ
+   trong mục lục; KHONG: bài trong phạm vi không có chủ đề riêng (bài thực hành); NHAC: các ý lời dặn phải có (phạm vi, trường học khác phạm vi). */
 const CHU_DE_SH = ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", "Cảm ứng ở động vật", "Tập tính ở động vật", "Sinh trưởng và phát triển ở sinh vật"];
 const CHU_DE_KT = ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", "Quyền bình đẳng giữa các dân tộc, tôn giáo",
   "Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", "Quyền và nghĩa vụ của công dân về bầu cử và ứng cử"];
@@ -120,35 +115,25 @@ const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const mu = (k) => String(k).split("").map((c) => SUP[+c]).join("");
 
 /* ---------- Sinh học: bảng theo sách ----------
-   KI: các kì của nguyên phân (NP), giảm phân I, II (GP1, GP2) với trạng thái NST (kép, đơn), số NST trong một tế bào theo 2n, số hàng khi
-   xếp ở mặt phẳng xích đạo (1, 2; 0 là NST đi về hai cực). Số chromatid = 2 · số NST kép. */
-const KI = {
-  "kì giữa của nguyên phân": { kep: true, so: (n2) => n2, hang: 1 },
-  "kì sau của nguyên phân": { kep: false, so: (n2) => 2 * n2, hang: 0 },
-  "kì giữa của giảm phân I": { kep: true, so: (n2) => n2, hang: 2 },
-  "kì giữa của giảm phân II": { kep: true, so: (n2) => n2 / 2, hang: 1 },
-  "kì sau của giảm phân II": { kep: false, so: (n2) => n2, hang: 0 },
-};
-const chromatid = (k, n2) => (KI[k].kep ? 2 * KI[k].so(n2) : 0);
-// kiểu dinh dưỡng theo nguồn năng lượng (ánh sáng → quang, chất hoá học → hoá) và nguồn carbon (CO₂ → tự dưỡng, chất hữu cơ → dị dưỡng)
-const DINH_DUONG = (nangLuong, carbon) => (nangLuong === "ánh sáng" ? "quang " : "hoá ") + (carbon === "CO₂" ? "tự dưỡng" : "dị dưỡng");
-// nhóm vi sinh vật theo nhiệt độ thích hợp (Bảng 21.1)
-const NHIET = { "ưa lạnh": [null, 15], "ưa ấm": [20, 40], "ưa nhiệt": [55, 65], "siêu ưa nhiệt": [75, 100] };
+   CUNG_PHAN_XA: năm bộ phận của cung phản xạ theo đường đi của xung thần kinh (Bài 17), mỗi bộ phận kèm các cách gọi dùng trong đề.
+   BIEN_THAI: kiểu phát triển theo các giai đoạn của vòng đời (Bài 22): có giai đoạn nhộng là biến thái hoàn toàn; con non (“… non”) lột xác
+   nhiều lần, không qua nhộng là biến thái không hoàn toàn. TEN_SYNAPSE: tên ngắn của các bộ phận synapse trong lời giải. */
+const CUNG_PHAN_XA = [["Thụ thể cảm giác", "Bộ phận tiếp nhận kích thích từ môi trường"], ["Đường dẫn truyền hướng tâm"], ["Bộ phận trung ương (não bộ, tuỷ sống)"],
+  ["Đường dẫn truyền li tâm"], ["Cơ quan đáp ứng (cơ, tuyến)", "Bộ phận đáp ứng (cơ, tuyến)"]];
+const BIEN_THAI = (cot) => { if (cot.includes("Nhộng")) return "biến thái hoàn toàn"; assert.ok(cot.some((t) => / non$/.test(t)), "vòng đời không nhộng phải có giai đoạn con non"); return "biến thái không hoàn toàn"; };
+const TEN_SYNAPSE = { "túi chứa chất chuyển giao thần kinh": "các túi", "màng trước synapse": "màng trước", "thụ thể ở màng sau synapse": "thụ thể" };
 
 /* ---------- GDKT&PL: bảng theo sách in năm 2026 ----------
-   VAN_BAN: các loại văn bản quy phạm pháp luật và cơ quan, người ban hành, xếp theo hiệu lực pháp lí giảm dần như sơ đồ Hệ thống pháp luật
-   Việt Nam (Bài 12); văn bản của chính quyền địa phương chỉ ở cấp tỉnh, cấp xã. LOAI: văn bản luật (do Quốc hội ban hành). CAU_TRUC: các bộ
-   phận của cấu trúc bên trong, từ lớn đến nhỏ. HIEN_PHAP, LAM_HIEN_PHAP: số chương, số điều, Quốc ca, Quốc khánh, tỉ lệ Quốc kì, tỉ lệ đại
-   biểu tán thành để thông qua, các việc khi làm Hiến pháp theo thứ tự (Bài 14–15). */
-const VAN_BAN = [["Hiến pháp", "Quốc hội"], ["Luật, bộ luật", "Quốc hội"], ["Pháp lệnh", "Uỷ ban thường vụ Quốc hội"], ["Lệnh, quyết định", "Chủ tịch nước"],
-  ["Nghị định", "Chính phủ"], ["Quyết định của Thủ tướng Chính phủ", "Thủ tướng Chính phủ"], ["Nghị quyết của Hội đồng Thẩm phán Toà án nhân dân tối cao", "Hội đồng Thẩm phán Toà án nhân dân tối cao"],
-  ["Thông tư", "Bộ trưởng"], ["Nghị quyết của Hội đồng nhân dân cấp tỉnh", "Hội đồng nhân dân cấp tỉnh"], ["Quyết định của Uỷ ban nhân dân cấp tỉnh", "Uỷ ban nhân dân cấp tỉnh"],
-  ["Nghị quyết của Hội đồng nhân dân cấp xã", "Hội đồng nhân dân cấp xã"], ["Quyết định của Uỷ ban nhân dân cấp xã", "Uỷ ban nhân dân cấp xã"]];
-const bac = (t) => { const k = VAN_BAN.findIndex((v) => v[0] === t); assert.ok(k >= 0, "văn bản “" + t + "” không có trong VAN_BAN"); return k; };
-const VAN_BAN_LUAT = ["Hiến pháp", "Bộ luật Dân sự", "Luật Giáo dục", "Luật Ban hành văn bản quy phạm pháp luật"];
-const CAU_TRUC = ["Ngành luật", "Chế định pháp luật", "Quy phạm pháp luật"];
-const HIEN_PHAP = { chuong: 11, dieu: 120, quocCa: "Tiến quân ca", quocKhanh: "Ngày Tuyên ngôn độc lập 2 tháng 9 năm 1945", coRong: [2, 3], thongQua: [2, 3] };
-const LAM_HIEN_PHAP = ["Quốc hội ra quyết định làm Hiến pháp", "Quốc hội thành lập Uỷ ban dự thảo Hiến pháp", "Uỷ ban dự thảo Hiến pháp soạn thảo, lấy ý kiến Nhân dân rồi trình Quốc hội dự thảo", "Quốc hội biểu quyết thông qua Hiến pháp"];
+   TUOI: tuổi để bầu cử, ứng cử (Hiến pháp), biểu quyết khi Nhà nước trưng cầu ý dân (Luật Trưng cầu ý dân), Bài 13–14. TI_LE_NU: phụ nữ ít
+   nhất 35% tổng số người trong danh sách chính thức những người ứng cử (Luật Bầu cử đại biểu Quốc hội và đại biểu Hội đồng nhân dân, Bài 10).
+   CO_QUAN_BAU: bầu cùng một ngày thì mỗi cử tri nhận một phiếu cho mỗi cơ quan (đại biểu Quốc hội, đại biểu Hội đồng nhân dân cấp tỉnh, cấp
+   xã: chính quyền địa phương hai cấp). BO_PHIEU: các việc cử tri tự làm khi đi bầu, theo thứ tự (Bài 14); VIEC_KHAC: việc của tổ chức phụ
+   trách bầu cử hay của người ứng cử. */
+const TUOI = { bauCu: 18, ungCu: 21, trungCau: 18 };
+const TI_LE_NU = 35;
+const CO_QUAN_BAU = ["đại biểu Quốc hội", "đại biểu Hội đồng nhân dân tỉnh", "đại biểu Hội đồng nhân dân xã"];
+const BO_PHIEU = ["Xem tên mình trong danh sách cử tri", "Đến nơi bỏ phiếu, xuất trình thẻ cử tri", "Nhận phiếu bầu, tự viết phiếu", "Bỏ phiếu vào hòm phiếu"];
+const VIEC_KHAC = ["Nộp đơn xin tự ứng cử", "Kiểm phiếu, công bố kết quả", "Niêm yết danh sách cử tri"];
 
 /* ---------- hình ---------- */
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -159,6 +144,8 @@ const diem = (s) => s.trim().split(/\s+/).map((p) => p.split(",").map(Number));
 // mọi chữ trong hình cỡ từ 13, nằm trọn trong khung, không đè lên nhau (ước bề rộng chữ như tests/toan12-ck1.js)
 const hopChu = (t) => { const w = (t.b ? 0.62 : 0.55) * t.fs * [...t.t].length, x0 = t.anchor === "middle" ? t.at[0] - w / 2 : t.anchor === "end" ? t.at[0] - w : t.at[0];
   return [x0, t.at[1] - 0.75 * t.fs, x0 + w, t.at[1] + 0.25 * t.fs]; };
+// khoảng cách từ một điểm tới khung chữ (0 khi điểm nằm trong khung)
+const kcChu = (h, p) => Math.hypot(Math.max(h[0] - p[0], 0, p[0] - h[2]), Math.max(h[1] - p[1], 0, p[1] - h[3]));
 const khung = (svg) => /viewBox="([^"]+)"/.exec(svg)[1].split(/\s+/).map(Number);
 const chuHinh = (svg, at) => {
   const v = khung(svg), T = texts(svg);
@@ -166,199 +153,221 @@ const chuHinh = (svg, at) => {
   T.forEach((t, i) => T.slice(i + 1).forEach((u) => { const a = hopChu(t), b = hopChu(u); assert.ok(!(a[0] < b[2] - 1 && b[0] < a[2] - 1 && a[1] < b[3] - 1 && b[1] < a[3] - 1), at + ": chữ “" + t.t + "” đè lên chữ “" + u.t + "”"); }));
 };
 const daDoc = new Set();
-const kcDoan = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2 || 1))); return Math.hypot(p[0] - a[0] - t * d[0], p[1] - a[1] - t * d[1]); };
-/* Tế bào đang phân bào: một ellipse (tế bào), một đường nét đứt thẳng đứng (mặt phẳng xích đạo); mỗi NST có một tâm động (circle fill ink)
-   và một (NST đơn) hay hai (NST kép, hai đoạn song song) đoạn acc gắn với tâm động đó (khoảng cách từ tâm động tới đoạn dưới 4), mọi đoạn
-   acc thuộc đúng một tâm động; mọi tâm động nằm trong tế bào. Cách xếp: “một hàng” (mọi tâm động trên mặt phẳng), “hai hàng” (hai bên mặt
-   phẳng, cách 6–30, mỗi tâm động bên trái có một tâm động bên phải cùng độ cao), “hai cực” (cách mặt phẳng trên 40, hai bên bằng nhau, đầu
-   tự do của đoạn hướng về mặt phẳng). */
-const docTeBao = (svg, at) => {
-  const E = tags(svg, "ellipse"); assert.equal(E.length, 1, at + ": một tế bào");
-  const [cx, cy, rx, ry] = ["cx", "cy", "rx", "ry"].map((k) => +E[0][k]);
-  const mp = tags(svg, "line").filter((l) => l["stroke-dasharray"] && l.x1 === l.x2); assert.equal(mp.length, 1, at + ": một mặt phẳng xích đạo");
-  const xMP = +mp[0].x1;
-  const tam = tags(svg, "circle").filter((c) => c.fill === "ink").map((c) => [+c.cx, +c.cy]);
-  const doan = tags(svg, "line").filter((l) => l.stroke === "acc").map((l) => [[+l.x1, +l.y1], [+l.x2, +l.y2]]);
-  assert.ok(tam.length >= 2, at + ": có NST");
-  const cua = doan.map((d) => { const g = tam.map((t, i) => [i, kcDoan(t, d[0], d[1])]).filter(([, k]) => k < 4); assert.equal(g.length, 1, at + ": mỗi chromatid gắn với đúng một tâm động"); return g[0][0]; });
-  const NST = tam.map((t, i) => ({ t, d: doan.filter((_, k) => cua[k] === i) }));
-  NST.forEach((n) => { assert.ok(n.d.length === 1 || n.d.length === 2, at + ": NST có một hay hai chromatid"); assert.ok(((n.t[0] - cx) / rx) ** 2 + ((n.t[1] - cy) / ry) ** 2 < 0.8, at + ": NST nằm trong tế bào"); });
-  const kep = NST.every((n) => n.d.length === 2), don = NST.every((n) => n.d.length === 1);
-  assert.ok(kep || don, at + ": các NST cùng trạng thái");
-  if (kep) NST.forEach((n) => { const [a, b] = n.d; assert.ok(a[0][0] === a[1][0] && b[0][0] === b[1][0] && a[0][1] === b[0][1] && a[1][1] === b[1][1], at + ": hai chromatid song song, bằng nhau"); });
-  const lech = NST.map((n) => n.t[0] - xMP);
-  let hang;
-  if (lech.every((d) => Math.abs(d) < 1)) hang = 1;
-  else if (lech.every((d) => Math.abs(d) >= 6 && Math.abs(d) <= 30)) {
-    const T_ = NST.filter((n) => n.t[0] < xMP), P_ = NST.filter((n) => n.t[0] > xMP);
-    assert.ok(T_.length === P_.length && T_.every((a) => P_.some((b) => b.t[1] === a.t[1])), at + ": hai hàng theo từng cặp cùng độ cao"); hang = 2;
-  } else {
-    assert.ok(lech.every((d) => Math.abs(d) > 40), at + ": NST ở gần mặt phẳng hoặc ở hai cực, không lẫn");
-    assert.equal(lech.filter((d) => d < 0).length, lech.filter((d) => d > 0).length, at + ": hai cực có số NST bằng nhau");
-    NST.forEach((n) => n.d.forEach((d) => { const tu = Math.hypot(d[0][0] - n.t[0], d[0][1] - n.t[1]) > Math.hypot(d[1][0] - n.t[0], d[1][1] - n.t[1]) ? d[0] : d[1];
-      assert.ok(Math.abs(tu[0] - xMP) < Math.abs(n.t[0] - xMP), at + ": đầu tự do của NST hướng về mặt phẳng xích đạo"); }));
-    hang = 0;
-  }
+/* Hạt nảy mầm đặt nằm ngang: hạt là một circle sun-soft; thân, rễ là hai polyline (stroke ok, sun) mọc ra từ mép hạt, đoạn đầu nằm ngang, về
+   hai phía của hạt; nhãn “thân”, “rễ” ở sát đầu cuối của đúng đường đó; mũi tên trọng lực (line ink thẳng đứng, đầu mũi tên polygon) có nhãn
+   “trọng lực”. Trả chiều cong ở đầu thân, đầu rễ (“lên”, “xuống”, “ngang” theo hình) và chiều của mũi tên trọng lực. */
+const docCayNgang = (svg, at) => {
+  const hat = tags(svg, "circle").filter((c) => c.fill === "sun-soft"); assert.equal(hat.length, 1, at + ": một hạt");
+  const [cx, cy, r] = ["cx", "cy", "r"].map((k) => +hat[0][k]), PL = tags(svg, "polyline"), T = texts(svg);
+  const nhanh = (stroke, ten_) => {
+    const p = PL.filter((l) => l.stroke === stroke); assert.equal(p.length, 1, at + ": một đường " + ten_);
+    const P = diem(p[0].points), cuoi = P[P.length - 1];
+    assert.ok(Math.abs(Math.hypot(P[0][0] - cx, P[0][1] - cy) - r) < 1 && P[1][1] === P[0][1], at + ": " + ten_ + " mọc ra từ mép hạt, đoạn đầu nằm ngang");
+    const t = T.filter((u) => u.t === ten_); assert.equal(t.length, 1, at + ": một nhãn “" + ten_ + "”");
+    const h = hopChu(t[0]); assert.ok(kcChu(h, cuoi) < 20 && PL.every((l) => diem(l.points).every((q) => (q[0] === cuoi[0] && q[1] === cuoi[1]) || kcChu(h, q) > kcChu(h, cuoi))), at + ": nhãn “" + ten_ + "” ở sát đầu " + ten_);
+    return { phia: Math.sign(P[1][0] - P[0][0]), cong: cuoi[1] < P[0][1] - 20 ? "lên" : cuoi[1] > P[0][1] + 20 ? "xuống" : "ngang" };
+  };
+  const than = nhanh("ok", "thân"), re = nhanh("sun", "rễ");
+  assert.equal(than.phia, -re.phia, at + ": thân và rễ mọc ra hai phía của hạt");
+  const L = tags(svg, "line").filter((l) => l.stroke === "ink"), dau = tags(svg, "polygon");
+  assert.ok(L.length === 1 && dau.length === 1 && L[0].x1 === L[0].x2, at + ": một mũi tên trọng lực thẳng đứng");
+  const D = diem(dau[0].points), y1 = Math.min(+L[0].y1, +L[0].y2), y2 = Math.max(+L[0].y1, +L[0].y2);
+  const mui = D.find((p) => p[1] > y2) ? "xuống" : D.find((p) => p[1] < y1) ? "lên" : null;
+  assert.ok(mui && D.some((p) => Math.abs(p[0] - +L[0].x1) < 0.5 && (p[1] > y2 || p[1] < y1)), at + ": đầu mũi tên ở một đầu của đoạn thẳng");
+  assert.ok(T.some((u) => u.t === "trọng lực"), at + ": có nhãn “trọng lực”");
   chuHinh(svg, at); daDoc.add(svg);
-  return { so: NST.length, kep, hang };
+  return { than: than.cong, re: re.cong, trongLuc: mui };
 };
-/* Đường cong sinh trưởng: trục ngang, trục đứng (ink); ba đường gióng nét đứt thẳng đứng chia đường cong (polyline acc) thành bốn pha; nhãn
-   (I)–(IV) căn giữa, mỗi nhãn ở giữa một pha, theo thứ tự từ trái sang phải. Mỗi pha: độ tăng (theo chiều lên của hình) từ đầu đến cuối pha
-   và độ dốc lớn nhất. */
-const docDuongCong = (svg, at) => {
-  const L = tags(svg, "line"), T = texts(svg);
-  const truc = L.filter((l) => l.stroke === "ink"); assert.equal(truc.length, 2, at + ": hai trục");
-  const gx = L.filter((l) => l["stroke-dasharray"] && l.x1 === l.x2).map((l) => +l.x1).sort((a, b) => a - b); assert.equal(gx.length, 3, at + ": ba đường gióng");
-  const dc = tags(svg, "polyline").filter((p) => p.stroke === "acc"); assert.equal(dc.length, 1, at + ": một đường cong");
-  const P = diem(dc[0].points); assert.ok(P.every((p, i) => i === 0 || p[0] > P[i - 1][0]), at + ": đường cong đi từ trái sang phải");
-  gx.forEach((x) => assert.ok(P.some((p) => p[0] === x), at + ": đường cong có điểm ở đường gióng x = " + x));
-  const bien = [P[0][0], ...gx, P[P.length - 1][0]];
-  const NHAN = ["(I)", "(II)", "(III)", "(IV)"];
-  const pha = NHAN.map((nh, k) => {
-    const t = T.filter((u) => u.t === nh); assert.equal(t.length, 1, at + ": một nhãn " + nh);
-    assert.ok(t[0].anchor === "middle" && t[0].at[0] > bien[k] && t[0].at[0] < bien[k + 1], at + ": nhãn " + nh + " ở giữa pha thứ " + (k + 1));
-    const Q = P.filter((p) => p[0] >= bien[k] && p[0] <= bien[k + 1]);
-    const doc = Q.slice(1).map((p, i) => (Q[i][1] - p[1]) / (p[0] - Q[i][0]));
-    return { tang: Q[0][1] - Q[Q.length - 1][1], docMax: Math.max(...doc), cao: Math.max(...Q.map((p) => -p[1])) };
+/* Synapse hoá học: chuỳ synapse, tế bào sau là hai rect surface (trái, phải); màng trước, màng sau là hai đoạn thẳng đứng đậm (stroke-width 4)
+   ở mép phải của chuỳ, mép trái của tế bào sau, cách nhau từ 16; các túi (circle sun-soft) nằm trong chuỳ; các thụ thể (rect acc) sát màng
+   sau, phía tế bào sau. Mỗi nhãn (n) có đúng một đường chỉ (line muted) đi từ sát nhãn tới một điểm: trong một túi, trên màng trước, trong khe
+   (giữa hai màng), trên một thụ thể hay trên màng sau; mỗi nhãn một bộ phận khác nhau. Trả { nhãn: tên bộ phận }. */
+const docSynapse = (svg, at) => {
+  const mang = tags(svg, "line").filter((l) => +l["stroke-width"] === 4 && l.x1 === l.x2).map((l) => ({ x: +l.x1, y: [+l.y1, +l.y2].sort((a, b) => a - b) })).sort((a, b) => a.x - b.x);
+  assert.equal(mang.length, 2, at + ": hai màng"); const [truoc, sau] = mang; assert.ok(sau.x - truoc.x >= 16, at + ": khe synapse đủ rộng để chỉ vào");
+  const RR = tags(svg, "rect").map((r) => ({ x: +r.x, y: +r.y, w: +r.width, h: +r.height, fill: r.fill }));
+  const tb = RR.filter((r) => r.fill === "surface").sort((a, b) => a.x - b.x); assert.equal(tb.length, 2, at + ": chuỳ synapse và tế bào sau");
+  assert.ok(Math.abs(tb[0].x + tb[0].w - truoc.x) < 0.5 && Math.abs(tb[1].x - sau.x) < 0.5, at + ": màng trước ở mép chuỳ, màng sau ở mép tế bào sau");
+  const tui = tags(svg, "circle").filter((c) => c.fill === "sun-soft").map((c) => ({ x: +c.cx, y: +c.cy, r: +c.r }));
+  assert.ok(tui.length >= 3 && tui.every((c) => c.x + c.r < truoc.x && c.x - c.r > tb[0].x), at + ": các túi nằm trong chuỳ");
+  const tt = RR.filter((r) => r.fill === "acc"); assert.ok(tt.length >= 2 && tt.every((r) => r.x >= sau.x && r.x <= sau.x + 4), at + ": thụ thể sát màng sau");
+  const boPhan = (p) => {
+    const ra = [];
+    if (tui.some((c) => Math.hypot(p[0] - c.x, p[1] - c.y) <= c.r + 1)) ra.push("túi chứa chất chuyển giao thần kinh");
+    if (Math.abs(p[0] - truoc.x) <= 2 && p[1] >= truoc.y[0] && p[1] <= truoc.y[1]) ra.push("màng trước synapse");
+    if (p[0] > truoc.x + 4 && p[0] < sau.x - 4 && p[1] >= sau.y[0] && p[1] <= sau.y[1]) ra.push("khe synapse");
+    if (tt.some((r) => p[0] >= r.x - 1 && p[0] <= r.x + r.w + 1 && p[1] >= r.y - 1 && p[1] <= r.y + r.h + 1)) ra.push("thụ thể ở màng sau synapse");
+    else if (Math.abs(p[0] - sau.x) <= 2 && p[1] >= sau.y[0] && p[1] <= sau.y[1]) ra.push("màng sau synapse");
+    assert.equal(ra.length, 1, at + ": đường chỉ trỏ vào đúng một bộ phận (điểm " + p + ")"); return ra[0];
+  };
+  const T = texts(svg).filter((t) => /^\(\d\)$/.test(t.t)), chi = tags(svg, "line").filter((l) => l.stroke === "muted").map((l) => [[+l.x1, +l.y1], [+l.x2, +l.y2]]);
+  assert.equal(chi.length, T.length, at + ": mỗi nhãn một đường chỉ");
+  const ra = {};
+  T.forEach((t) => {
+    const h = hopChu(t), d = chi.filter((l) => Math.min(kcChu(h, l[0]), kcChu(h, l[1])) < 6); assert.equal(d.length, 1, at + ": nhãn " + t.t + " có đúng một đường chỉ");
+    ra[t.t] = boPhan(kcChu(h, d[0][0]) < kcChu(h, d[0][1]) ? d[0][1] : d[0][0]);
+  });
+  assert.equal(new Set(Object.values(ra)).size, T.length, at + ": mỗi nhãn chỉ một bộ phận khác nhau");
+  chuHinh(svg, at); daDoc.add(svg);
+  return ra;
+};
+/* Đồ thị điện thế màng: trục đứng, trục ngang (line ink); vạch số bên trái trục đứng (chữ +45, 0, −65 căn phải, mức của vạch ở y − 5), trục
+   ngang ở mức 0, mọi vạch cùng một tỉ lệ; đường đồ thị (polyline acc) đi từ trái sang phải. Mỗi đoạn của đường xếp loại như Hình 17.6 của
+   sách: trước đỉnh, đi lên ở mức âm là khử cực, đi lên ở mức dương là đảo cực (đoạn đi lên không vắt qua mức 0); từ đỉnh đi xuống đến khi về
+   mức điện thế nghỉ là tái phân cực; còn lại (nằm ngang, sau khi về mức nghỉ) không là giai đoạn nào. Mỗi nhãn (n) cách đoạn gần nhất dưới 16
+   (đoạn đó là một giai đoạn), đoạn gần nhất thuộc loại khác cách xa hơn ít nhất 8. Trả điện thế nghỉ (mức của điểm đầu), đỉnh, giai đoạn
+   của mỗi nhãn. */
+const docDienThe = (svg, at) => {
+  const truc = tags(svg, "line").filter((l) => l.stroke === "ink"), T = texts(svg);
+  const dung = truc.filter((l) => l.x1 === l.x2), ngang = truc.filter((l) => l.y1 === l.y2); assert.ok(dung.length === 1 && ngang.length === 1, at + ": hai trục");
+  const vach = T.filter((t) => /^[+−]?\d+$/.test(t.t)).map((t) => ({ v: +t.t.replace("−", "-"), y: t.at[1] - 5, t }));
+  assert.ok(vach.length >= 3 && vach.every((v) => v.t.anchor === "end" && v.t.at[0] <= +dung[0].x1), at + ": vạch số ở bên trái trục đứng");
+  const z = vach.find((v) => v.v === 0), d1 = vach.find((v) => v.v > 0); assert.ok(z && d1 && Math.abs(z.y - +ngang[0].y1) < 0.5, at + ": trục ngang ở mức 0");
+  const k = (z.y - d1.y) / d1.v; vach.forEach((v) => assert.ok(Math.abs(z.y - k * v.v - v.y) < 0.6, at + ": các vạch số cùng một tỉ lệ"));
+  const muc = (y_) => Math.round(((z.y - y_) / k) * 10) / 10;
+  const P = diem(tags(svg, "polyline").find((p) => p.stroke === "acc").points);
+  assert.ok(P.every((p, i) => i === 0 || p[0] > P[i - 1][0]), at + ": đồ thị đi từ trái sang phải");
+  const nghi = muc(P[0][1]), iDinh = P.reduce((a, p, i) => (p[1] < P[a][1] ? i : a), 0);
+  let iVe = iDinh + 1; while (iVe < P.length - 1 && muc(P[iVe][1]) > nghi) iVe++;
+  const loai = P.slice(1).map((p, i) => {
+    const va = muc(P[i][1]), vb = muc(p[1]);
+    if (i < iDinh && vb > va) { assert.ok(va >= 0 || vb <= 0, at + ": đoạn đi lên không vắt qua mức 0"); return vb <= 0 ? "khử cực" : "đảo cực"; }
+    return i >= iDinh && i < iVe ? "tái phân cực" : "khác";
+  });
+  const ra = {};
+  T.filter((t) => /^\(\d\)$/.test(t.t)).forEach((t) => {
+    const h = hopChu(t), kc = (i) => { let m = Infinity; for (let s = 0; s <= 40; s++) m = Math.min(m, kcChu(h, [P[i][0] + ((P[i + 1][0] - P[i][0]) * s) / 40, P[i][1] + ((P[i + 1][1] - P[i][1]) * s) / 40])); return m; };
+    const d = loai.map((l, i) => ({ l, d: kc(i) })).sort((a, b) => a.d - b.d), khac = d.find((e) => e.l !== d[0].l);
+    assert.ok(d[0].d < 16 && d[0].l !== "khác", at + ": nhãn " + t.t + " ở sát một giai đoạn của đồ thị");
+    assert.ok(!khac || khac.d >= d[0].d + 8, at + ": nhãn " + t.t + " không lẫn sang đoạn khác loại");
+    ra[t.t] = d[0].l;
   });
   chuHinh(svg, at); daDoc.add(svg);
-  return pha;
+  return { nghi, dinh: muc(P[iDinh][1]), nhan: ra };
 };
-/* Thang hiệu lực: các ô (rect) cùng bề rộng xếp từ trên xuống, chữ căn giữa trong ô; giữa hai ô liền nhau có mũi tên đi xuống (đoạn thẳng
-   và đầu mũi tên). Trả các chữ theo thứ tự từ trên xuống. */
-const docThangBac = (svg, at) => {
-  const Rr = tags(svg, "rect").map((r) => ({ x: +r.x, y: +r.y, w: +r.width, h: +r.height })).sort((a, b) => a.y - b.y), T = texts(svg);
-  assert.ok(Rr.length >= 4 && Rr.every((r) => r.x === Rr[0].x && r.w === Rr[0].w), at + ": các ô thẳng hàng, cùng bề rộng");
+/* Mặt cắt thân cây gỗ: vỏ là circle stroke ink, lõi là circle fill sun; mỗi lớp gỗ đậm là một circle stroke acc cùng tâm, bán kính nằm giữa lõi
+   và vỏ, hai lớp liền nhau cách nhau từ 10 (đếm được bằng mắt ở bề rộng 320). Trả số lớp đậm. */
+const docVongGo = (svg, at) => {
+  const C = tags(svg, "circle").map((c) => ({ x: +c.cx, y: +c.cy, r: +c.r, c }));
+  const vo = C.filter((c) => c.c.stroke === "ink"), loi = C.filter((c) => c.c.fill === "sun"), vong = C.filter((c) => c.c.stroke === "acc").sort((a, b) => a.r - b.r);
+  assert.ok(vo.length === 1 && loi.length === 1 && loi[0].x === vo[0].x && loi[0].y === vo[0].y, at + ": một vỏ, một lõi cùng tâm");
+  assert.ok(vong.length >= 2 && vong.every((c) => c.x === vo[0].x && c.y === vo[0].y && c.r > loi[0].r + 6 && c.r < vo[0].r - 4), at + ": các vòng cùng tâm, nằm giữa lõi và vỏ");
+  vong.slice(1).forEach((c, i) => assert.ok(c.r - vong[i].r >= 10, at + ": hai vòng liền nhau cách nhau từ 10"));
+  chuHinh(svg, at); daDoc.add(svg);
+  return vong.length;
+};
+/* Thang (sơ đồ một cột): các ô (rect) cùng x, cùng bề rộng xếp từ trên xuống, chữ căn giữa trong ô; giữa hai ô liền nhau có mũi tên đi xuống
+   (đoạn thẳng đứng ở giữa cột và một đầu mũi tên). Trả các chữ theo thứ tự từ trên xuống. */
+const cot1 = (Rr, T, doan, at) => {
+  assert.ok(Rr.length >= 3 && Rr.every((r) => r.x === Rr[0].x && r.w === Rr[0].w), at + ": các ô thẳng hàng, cùng bề rộng");
+  const giua = Rr[0].x + Rr[0].w / 2;
   const chu_ = Rr.map((r) => { const t = T.filter((u) => u.at[1] > r.y && u.at[1] < r.y + r.h && u.at[0] > r.x && u.at[0] < r.x + r.w); assert.equal(t.length, 1, at + ": mỗi ô một dòng chữ");
-    assert.ok(t[0].anchor === "middle" && Math.abs(t[0].at[0] - (r.x + r.w / 2)) < 0.5, at + ": chữ căn giữa ô"); return t[0].t; });
-  const muiTen = tags(svg, "polygon").length, doan = tags(svg, "line").filter((l) => l.x1 === l.x2);
-  Rr.slice(1).forEach((r, i) => assert.ok(doan.some((l) => Math.min(+l.y1, +l.y2) >= Rr[i].y + Rr[i].h - 0.5 && Math.max(+l.y1, +l.y2) <= r.y + 0.5), at + ": có mũi tên giữa hai ô liền nhau"));
-  assert.equal(muiTen, Rr.length - 1, at + ": mỗi mũi tên một đầu mũi tên");
+    assert.ok(t[0].anchor === "middle" && Math.abs(t[0].at[0] - giua) < 0.5, at + ": chữ căn giữa ô"); return t[0].t; });
+  Rr.slice(1).forEach((r, i) => assert.ok(doan.some((l) => Math.abs(+l.x1 - giua) < 0.5 && Math.min(+l.y1, +l.y2) >= Rr[i].y + Rr[i].h - 0.5 && Math.max(+l.y1, +l.y2) <= r.y + 0.5), at + ": có mũi tên giữa hai ô liền nhau"));
+  return chu_;
+};
+const docThangBac = (svg, at) => {
+  const Rr = tags(svg, "rect").map((r) => ({ x: +r.x, y: +r.y, w: +r.width, h: +r.height, net: r["stroke-dasharray"] })).sort((a, b) => a.y - b.y);
+  const chu_ = cot1(Rr, texts(svg), tags(svg, "line").filter((l) => l.x1 === l.x2), at);
+  assert.equal(tags(svg, "polygon").length, Rr.length - 1, at + ": mỗi mũi tên một đầu mũi tên");
+  chu_.forEach((t, i) => assert.equal(Boolean(Rr[i].net), t === "(?)", at + ": chỉ ô (?) có viền nét đứt"));
   chuHinh(svg, at); daDoc.add(svg);
   return chu_;
 };
-/* Ba ô lồng nhau: các ô (rect) xếp theo diện tích giảm dần, ô sau nằm trọn trong ô trước; mỗi ô có đúng một dòng chữ nằm trong ô đó mà ngoài
-   ô nhỏ hơn kế tiếp. Trả các chữ từ ô ngoài vào ô trong. */
-const docLongNhau = (svg, at) => {
-  const Rr = tags(svg, "rect").map((r) => ({ x: +r.x, y: +r.y, w: +r.width, h: +r.height })).sort((a, b) => b.w * b.h - a.w * a.h), T = texts(svg);
-  const trong = (p, r) => p[0] > r.x && p[0] < r.x + r.w && p[1] > r.y && p[1] < r.y + r.h;
-  Rr.slice(1).forEach((r, i) => assert.ok(r.x > Rr[i].x && r.y > Rr[i].y && r.x + r.w < Rr[i].x + Rr[i].w && r.y + r.h < Rr[i].y + Rr[i].h, at + ": ô nhỏ nằm trọn trong ô lớn hơn"));
-  const chu_ = Rr.map((r, i) => { const t = T.filter((u) => trong(u.at, r) && !(Rr[i + 1] && trong(u.at, Rr[i + 1]))); assert.equal(t.length, 1, at + ": mỗi ô một tên ở phần riêng của ô"); return t[0].t; });
+/* Hai sơ đồ một cột đặt cạnh nhau (như docThangBac), nhãn của cột (“(1)”, “(2)”) căn giữa ở trên ô đầu. Trả { nhãn: [chữ các ô] }. */
+const docHaiCot = (svg, at) => {
+  const Rr = tags(svg, "rect").map((r) => ({ x: +r.x, y: +r.y, w: +r.width, h: +r.height })), T = texts(svg), doan = tags(svg, "line").filter((l) => l.x1 === l.x2);
+  const xs = [...new Set(Rr.map((r) => r.x))].sort((a, b) => a - b); assert.equal(xs.length, 2, at + ": hai cột");
+  const ra = {};
+  xs.forEach((x) => {
+    const cot = Rr.filter((r) => r.x === x).sort((a, b) => a.y - b.y), giua = x + cot[0].w / 2;
+    const nhan = T.filter((u) => /^\(\d\)$/.test(u.t) && u.anchor === "middle" && Math.abs(u.at[0] - giua) < 0.5 && u.at[1] < cot[0].y); assert.equal(nhan.length, 1, at + ": một nhãn trên mỗi cột");
+    ra[nhan[0].t] = cot1(cot, T, doan, at);
+  });
+  assert.equal(tags(svg, "polygon").length, Object.values(ra).reduce((s, c) => s + c.length - 1, 0), at + ": mỗi mũi tên một đầu mũi tên");
   chuHinh(svg, at); daDoc.add(svg);
-  return chu_;
+  return ra;
 };
 
 /* ---------- các câu cần tính, cần đối chiếu ----------
    id: sh1, sh2 (Sinh học Đề 1, 2), kt1, kt2 (GDKT&PL Đề 1, 2); has: đoạn chữ có trong đúng một câu. right(q) trả đáp án tính được (số, lựa
    chọn đúng, hoặc mảng 4 ý của câu đúng/sai, null ở ý không tính bằng code); essay(q) kiểm tra câu tự luận. */
+const SO_CHU = { một: 1, hai: 2, ba: 3, bốn: 4, năm: 5 };
 const CHECKS = [
   // ---- Sinh học, Đề 1 ----
-  { id: "sh1", has: "đang ở kì sau của nguyên phân; mỗi đoạn đậm", right: (q) => {
-    const h = docTeBao(q.svg, "kì sau của nguyên phân"); assert.ok(!h.kep && h.hang === 0, "hình vẽ NST đơn đi về hai cực");
-    const n2 = h.so / 2; assert.equal(KI["kì sau của nguyên phân"].so(n2), h.so);
-    coX(q, "Hình có " + h.so + " NST đơn (mỗi cực " + h.so / 2 + ")", "2n = " + h.so + " : 2 = " + n2); return n2; } },
-  { id: "sh1", has: "Một loài có 2n = 12. Người ta thấy", right: (q) => {
-    const [n2] = so(q.q, "Một loài có 2n = #."), [k] = so(q.q, "có # NST kép");
-    assert.ok(q.q.includes("xếp thành một hàng"), "đề cho NST xếp một hàng");
-    const hop = Object.keys(KI).filter((t) => KI[t].kep && KI[t].hang === 1 && KI[t].so(n2) === k);
-    assert.equal(hop.length, 1, "đúng một kì hợp số NST kép và cách xếp"); coX(q, "Ở kì giữa II, tế bào chỉ còn " + KI["kì giữa của giảm phân II"].so(n2) + " NST kép");
-    return q.o.find((o) => o.toLowerCase() === hop[0]) || "không có lựa chọn “" + hop[0] + "”"; } },
-  { id: "sh1", has: "pha G1 10 giờ, pha S 7 giờ", right: (q) => {
-    const [g1, s, g2, m] = so(q.q, "pha G1 # giờ, pha S # giờ, pha G2 # giờ, nguyên phân # giờ"), tong = g1 + s + g2 + m, tg = g1 + s + g2;
-    const [a, b, c, d] = q.o; const ta = val(y(a, /kéo dài ([\d ]+) giờ\.$/)[1]), tb = val(y(b, /chiếm hơn (\d+)% thời gian/)[1]);
-    assert.ok(/^Pha S là pha kéo dài nhất của kì trung gian\.$/.test(c) && /điểm kiểm soát G1\/S thì tế bào không bước vào nguyên phân\.$/.test(d), "các ý");
-    coX(q, g1 + " + " + s + " + " + g2 + " + " + m + " = " + tong + " (giờ)", g1 + " + " + s + " + " + g2 + " = " + tg + " (giờ)", tg + " : " + tong + " · 100% ≈ " + vn(Math.round((tg / tong) * 1000) / 10) + "%");
-    return [ta === tong, (tg / tong) * 100 > tb, s > g1 && s > g2, true]; } },
-  { id: "sh1", has: "Ở chuột nhắt, bộ NST lưỡng bội 2n = 40", essay: (q) => {
-    const [n2] = so(q.q, "2n = #."), [k] = so(q.q, "có # noãn sơ cấp"), [kd] = so(q.q, "Nếu có # tinh bào sơ cấp");
-    const trung = k, theCuc = 3 * k, n = n2 / 2, tinh = 4 * kd;
-    coThang(q, "Số tế bào trứng: " + trung + "; số thể cực: " + k + " · 3 = " + theCuc, "n = " + n + " NST", "2n = " + n2 + " NST", kd + " · 4 = " + tinh);
-    coX(q, "có " + trung + " tế bào trứng và " + k + " · 3 = " + theCuc + " thể cực", "n = " + n2 + " : 2 = " + n + " NST", "2n = " + n2 + " NST", kd + " · 4 = " + tinh + " tinh trùng");
-    assert.equal(dapSo(q), "a) " + trung + " tế bào trứng, " + theCuc + " thể cực; b) " + n + " NST, " + n2 + " NST; c) " + tinh + " tinh trùng"); } },
-  { id: "sh1", has: "lấy năng lượng từ việc oxy hoá H₂S", right: (q) => {
-    const kq = DINH_DUONG(/từ việc oxy hoá|chất vô cơ/.test(q.q) ? "chất hoá học" : "ánh sáng", /từ CO₂/.test(q.q) ? "CO₂" : "chất hữu cơ");
-    assert.ok(q.o.every((o) => /^(quang|hoá) (tự|dị) dưỡng$/.test(o)) && new Set(q.o).size === 4, "bốn kiểu dinh dưỡng"); return kq; } },
-  { id: "sh1", has: "thời gian thế hệ là 30 phút. Nuôi 200 tế bào", right: (q) => {
-    const [g] = so(q.q, "thời gian thế hệ là # phút"), [n0] = so(q.q, "Nuôi # tế bào"), [gio, phut] = so(q.q, "trong # giờ # phút"), t = gio * 60 + phut, n = t / g;
-    assert.ok(Number.isInteger(n)); const N = n0 * 2 ** n;
-    coX(q, "n = " + t + " : " + g + " = " + n, vn(n0) + " · 2" + mu(n) + " = " + vn(n0) + " · " + 2 ** n + " = " + vn(N)); return N; } },
-  { id: "sh1", has: "Nuôi cấy 500 tế bào vi khuẩn", right: (q) => {
-    const [n0] = so(q.q, "Nuôi cấy # tế bào"), [t] = so(q.q, "sau # phút"), [N] = so(q.q, "đếm được # tế bào"), r = N / n0, n = Math.log2(r);
-    assert.ok(Number.isInteger(n), "số tế bào tăng 2ⁿ lần"); coX(q, vn(N) + " : " + vn(n0) + " = " + r + " = 2" + mu(n), "g = " + t + " : " + n + " = " + t / n); return t / n; } },
+  { id: "sh1", has: "đặt nằm ngang trên bông ẩm trong hộp kín, tối", right: (q) => {
+    const h = docCayNgang(q.svg, "hạt nảy mầm nằm ngang"); assert.ok(h.than === "lên" && h.re === "xuống" && h.trongLuc === "xuống", "hình: thân cong lên, rễ cong xuống, trọng lực hướng xuống");
+    assert.ok(/^Rễ thể hiện hướng trọng lực dương\.$/.test(q.o[0]) && /ánh sáng/.test(q.o[1]) && /ứng động sinh trưởng/.test(q.o[3]), "bốn ý như đã kiểm");
+    // a) rễ cong cùng chiều trọng lực: hướng trọng lực dương; b) hộp tối, không có ánh sáng; d) tác nhân có hướng xác định: hướng động
+    coX(q, "hướng trọng lực âm", "hướng động"); return [h.re === h.trongLuc, /hộp kín, tối/.test(q.q) ? false : null, null, false]; } },
+  { id: "sh1", has: "Hình bên là sơ đồ một synapse hoá học", right: (q) => {
+    const nh = docSynapse(q.svg, "synapse"), so_ = /số (\(\d\))/.exec(q.q)[1];
+    q.o.slice(1).forEach((o) => assert.ok(Object.values(nh).includes(o) && o !== nh[so_], "lựa chọn sai là tên một bộ phận khác có trong hình: " + o));
+    Object.keys(nh).filter((k) => k !== so_).forEach((k) => coX(q, TEN_SYNAPSE[nh[k]] + " " + k)); coX(q, "Số " + so_ + " chỉ khoảng hẹp giữa màng trước");
+    return nh[so_]; } },
+  { id: "sh1", has: "Hình bên là đồ thị điện thế màng của một neuron", right: (q) => {
+    const d = docDienThe(q.svg, "điện thế màng"), [nghi] = so(q.o[0], "Điện thế nghỉ của neuron này là # mV.");
+    assert.ok(/^Ở đoạn \(2\), mặt trong màng mang điện dương so với mặt ngoài\.$/.test(q.o[1]) && /^Đoạn \(3\) là giai đoạn khử cực\.$/.test(q.o[2]) && /chưa bị kích thích, mặt trong màng mang điện dương/.test(q.o[3]), "bốn ý như đã kiểm");
+    assert.ok(d.dinh > 0 && d.nghi < 0, "đỉnh dương, điện thế nghỉ âm");
+    coX(q, "mức " + vn(d.nghi) + " mV", "đoạn (2) là giai đoạn " + d.nhan["(2)"], "(1) là " + d.nhan["(1)"], "(3) là " + d.nhan["(3)"]);
+    // ở giai đoạn đảo cực điện thế màng dương: mặt trong dương hơn mặt ngoài; khi nghỉ điện thế âm: mặt trong âm
+    return [gan(nghi, d.nghi), d.nhan["(2)"] === "đảo cực", d.nhan["(3)"] === "khử cực", d.nghi > 0]; } },
+  { id: "sh1", has: "Trên cùng quãng đường 0,9 m", right: (q) => {
+    const [v1] = so(q.q, "trên một sợi có bao myelin với tốc độ # m/s"), [v2] = so(q.q, "không có bao myelin với tốc độ # m/s"), [s] = so(q.q, "quãng đường # m");
+    assert.ok(v1 > v2, "sợi có bao myelin dẫn truyền nhanh hơn (sách)"); assert.equal(q.unit, "ms");
+    const t1 = (s / v1) * 1000, t2 = (s / v2) * 1000;
+    coX(q, vn(s) + " : " + vn(v1) + " = " + vn(s / v1) + " s = " + vn(t1) + " ms", vn(s) + " : " + vn(v2) + " = " + vn(s / v2) + " s = " + vn(t2) + " ms", vn(t2) + " − " + vn(t1) + " = " + vn(t2 - t1) + " ms");
+    return t2 - t1; } },
+  { id: "sh1", has: "Một trại nuôi cá muốn mỗi lần bật đèn xanh", essay: (q) => {
+    assert.ok(/^Bài gợi ý: a\) .+ b\) .+$/s.test(q.x), "bài gợi ý có hai ý a), b)");
+    coThang(q, "kích thích có điều kiện", "kích thích không điều kiện", "Lặp lại", "phản xạ có điều kiện", "không được củng cố");
+    coX(q, "nhiều lần", "phản xạ có điều kiện", "không di truyền", "củng cố"); } },
+  { id: "sh1", has: "mặt cắt ngang thân một cây gỗ", right: (q) => {
+    const k = docVongGo(q.svg, "vòng gỗ"); assert.ok(q.q.includes("mỗi lớp đậm được tạo ra vào mùa khô của một năm")); assert.equal(q.unit, "năm");
+    coX(q, "Đếm được " + k + " lớp đậm", k + " năm tuổi"); return k; } },
+  { id: "sh1", has: "ruồi đục quả (1) và rầy nâu hại lúa (2)", right: (q) => {
+    const c = docHaiCot(q.svg, "hai vòng đời"), bt = (k) => BIEN_THAI(c[k]);
+    assert.ok(/^Ở ruồi đục quả, giòi khác hẳn ruồi trưởng thành/.test(q.o[0]) && /^Rầy nâu phát triển qua biến thái hoàn toàn\.$/.test(q.o[1]) && /^Rầy nâu non lột xác nhiều lần/.test(q.o[2]), "bốn ý như đã kiểm");
+    assert.ok(c["(1)"].includes("Giòi") && c["(2)"].includes("Rầy non"), "hình có giòi, rầy non");
+    coX(q, "đó là " + bt("(2)"));
+    // biến thái hoàn toàn: ấu trùng khác hẳn con trưởng thành, phải qua nhộng; không hoàn toàn: con non lột xác nhiều lần, dần giống con trưởng thành
+    return [bt("(1)") === "biến thái hoàn toàn", bt("(2)") === "biến thái hoàn toàn", bt("(2)") === "biến thái không hoàn toàn", null]; } },
   // ---- Sinh học, Đề 2 ----
-  { id: "sh2", has: "Quan sát hình bên (loài có 2n = 4)", right: (q) => {
-    const h = docTeBao(q.svg, "kì giữa của nguyên phân"), [n2] = so(q.q, "loài có 2n = #)");
-    assert.ok(h.kep && h.hang === 1 && h.so === KI["kì giữa của nguyên phân"].so(n2), "hình là kì giữa của nguyên phân của loài 2n = " + n2);
-    coX(q, "Hình có " + h.so + " NST kép", h.so + " · 2 = " + 2 * h.so); return chromatid("kì giữa của nguyên phân", n2); } },
-  { id: "sh2", has: "Hình bên là sơ đồ một tế bào sinh dục", right: (q) => {
-    const h = docTeBao(q.svg, "kì giữa I"); assert.ok(h.kep && h.hang === 2, "hình là kì giữa I (NST kép xếp hai hàng theo cặp)");
-    const n2 = h.so, [a, b, c, d] = q.o;
-    assert.ok(/^Tế bào đang ở kì giữa của nguyên phân\.$/.test(a) && /^Ở kì tiếp theo, hai chromatid của mỗi NST kép sẽ tách nhau ra\.$/.test(c), "các ý");
-    const bb = val(y(b, /^Bộ NST lưỡng bội của loài là 2n = (\d+)\.$/)[1]), dd = val(y(d, /có tất cả (\d+) chromatid\.$/)[1]);
-    coX(q, "tế bào có " + h.so + " NST kép (" + h.so / 2 + " cặp), nên 2n = " + n2, h.so + " · 2 = " + 2 * h.so + " chromatid");
-    return [false, bb === n2, false, dd === chromatid("kì giữa của giảm phân I", n2)]; } },
-  { id: "sh2", has: "kì giữa của giảm phân II có 18 chromatid", right: (q) => {
-    const [c] = so(q.q, "có # chromatid"), n = c / 2, n2 = 2 * n; assert.equal(chromatid("kì giữa của giảm phân II", n2), c);
-    coX(q, "n = " + c + " : 2 = " + n, "2n = 2 · " + n + " = " + n2); return n2; } },
-  { id: "sh2", has: "cây mẹ có kiểu gene Aa", right: (q) => {
-    // nuôi cấy mô: nguyên phân, giữ kiểu gene; hạt phấn mang A hoặc a, lưỡng bội hoá → AA hoặc aa
-    const kq = "(1) đều là Aa; (2) là AA hoặc aa"; coX(q, "AA hoặc aa"); return kq; } },
-  { id: "sh2", has: "Nhóm vi sinh vật ưa nhiệt sinh trưởng tốt", right: (q) => {
-    const [a, b] = NHIET["ưa nhiệt"], kq = "Từ " + a + " °C đến " + b + " °C";
-    q.o.slice(1).forEach((o) => assert.ok(Object.entries(NHIET).some(([k, [u, v]]) => k !== "ưa nhiệt" && o === (u === null ? "Dưới " + v + " °C" : "Từ " + u + " °C đến " + v + " °C")), "lựa chọn sai là khoảng của nhóm khác: " + o));
-    return kq; } },
-  { id: "sh2", has: "đường cong sinh trưởng của một quần thể vi khuẩn nuôi cấy không liên tục", right: (q) => {
-    const p = docDuongCong(q.svg, "đường cong sinh trưởng"), H_ = Math.max(...p.map((x) => x.docMax)), cao = Math.max(...p.map((x) => x.cao));
-    assert.ok(Math.abs(p[0].tang) < 6 && p[1].tang > 40 && Math.abs(p[2].tang) < 6 && p[3].tang < -30 && p[2].cao === cao, "bốn pha: tiềm phát, luỹ thừa, cân bằng, suy vong");
-    const [a, b, c, d] = q.o;
-    assert.ok(/^Ở pha \(I\), các tế bào phân chia mạnh nhất/.test(a) && /^Ở pha \(II\), số tế bào trong quần thể tăng theo luỹ thừa\.$/.test(b)
-      && /^Ở pha \(III\), số tế bào sinh ra xấp xỉ bằng số tế bào chết đi\.$/.test(c) && /quần thể sẽ sớm bước vào pha \(IV\)\.$/.test(d), "các ý");
-    return [p[0].docMax === H_, p[1].docMax === H_ && p[1].tang > 0, Math.abs(p[2].tang) < 6, false]; } },
-  { id: "sh2", has: "Vi khuẩn Y phân chia 40 phút một lần", right: (q) => {
-    const [g] = so(q.q, "phân chia # phút một lần"), [n0] = so(q.q, "cấy # tế bào"), [N] = so(q.q, "số tế bào đạt #?"), r = N / n0, n = Math.log2(r);
-    assert.ok(Number.isInteger(n)); coX(q, vn(N) + " : " + n0 + " = " + r + " = 2" + mu(n), n + " · " + g + " = " + n * g); return n * g; } },
+  { id: "sh2", has: "sơ đồ các bộ phận của một cung phản xạ", right: (q) => {
+    const c = docThangBac(q.svg, "cung phản xạ"), k = c.indexOf("(?)"); assert.equal(c.length, CUNG_PHAN_XA.length, "đủ năm bộ phận");
+    c.forEach((t, i) => i === k || assert.ok(CUNG_PHAN_XA[i].includes(t), "ô " + (i + 1) + " đúng thứ tự của cung phản xạ: " + t));
+    const dung = q.o.filter((o) => CUNG_PHAN_XA[k].includes(o)); assert.equal(dung.length, 1, "đúng một lựa chọn hợp ô (?)");
+    return dung[0]; } },
+  { id: "sh2", has: "ba neuron trung gian nối tiếp nhau", right: (q) => {
+    const dem = (ten_) => { const m = new RegExp("(" + Object.keys(SO_CHU).join("|") + ") neuron " + ten_).exec(q.q); assert.ok(m, "đọc số neuron " + ten_); return SO_CHU[m[1]]; };
+    const a = dem("cảm giác"), b = dem("trung gian"), c = dem("vận động"), nc = /qua một synapse thần kinh – cơ/.test(q.q) ? 1 : 0, N = a + b + c;
+    coX(q, a + " + " + b + " + " + c + " = " + N + " neuron", N + " − 1 = " + (N - 1) + " synapse", (N - 1) + " + " + nc + " = " + (N - 1 + nc) + " synapse");
+    return N - 1 + nc; } },
+  { id: "sh2", has: "dung dịch gibberellin có nồng độ 40 mg/L", right: (q) => {
+    const [V] = so(q.q, "pha # L"), [c] = so(q.q, "nồng độ # mg/L"); assert.equal(q.unit, "mg");
+    coX(q, vn(c) + " · " + vn(V) + " = " + vn(c * V) + " (mg)"); return c * V; } },
   // ---- GDKT&PL, Đề 1 ----
-  { id: "kt1", has: "Văn bản nào sau đây là văn bản luật?", right: (q) => {
-    const dung = q.o.filter((o) => VAN_BAN_LUAT.includes(o)); assert.equal(dung.length, 1, "đúng một văn bản luật");
-    q.o.forEach((o) => { if (!VAN_BAN_LUAT.includes(o)) { const t = VAN_BAN.find(([v, c]) => o.startsWith(v) || o.includes("của " + c)); assert.ok(t && bac(t[0]) > 1, "lựa chọn sai là văn bản dưới luật: " + o); } });
-    return dung[0]; } },
-  { id: "kt1", has: "biểu diễn cấu trúc bên trong của hệ thống pháp luật", right: (q) => {
-    const c = docLongNhau(q.svg, "cấu trúc bên trong"), k = c.indexOf("(X)"); assert.ok(k >= 0, "có ô (X)");
-    c.forEach((t, i) => i === k || assert.equal(t, CAU_TRUC[i], "tên ô thứ " + (i + 1) + " theo CAU_TRUC"));
-    return q.o.find((o) => o.toLowerCase() === CAU_TRUC[k].toLowerCase()); } },
-  { id: "kt1", has: "theo thứ bậc, từ cao xuống thấp; ô (?) bị che", right: (q) => {
-    const c = docThangBac(q.svg, "thang hiệu lực"), k = c.indexOf("(?)"); assert.ok(k > 0 && k < c.length - 1, "ô (?) ở giữa thang");
-    const b = c.map((t, i) => (i === k ? null : bac(t))); b.forEach((v, i) => i === 0 || v === null || b[i - 1] === null || assert.ok(v > b[i - 1], "thang xếp đúng thứ bậc"));
-    const dung = q.o.filter((o) => { const v = bac(o); return v > b[k - 1] && v < b[k + 1]; }); assert.equal(dung.length, 1, "đúng một lựa chọn hợp ô (?)");
-    coX(q, VAN_BAN[bac(dung[0])][0] + " do " + VAN_BAN[bac(dung[0])][1] + " ban hành"); return dung[0]; } },
-  { id: "kt1", has: "Hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025) gồm bao nhiêu chương", right: (q) => {
-    q.o.forEach((o) => y(o, /^\d+ chương, \d+ điều$/)); return HIEN_PHAP.chuong + " chương, " + HIEN_PHAP.dieu + " điều"; } },
-  { id: "kt1", has: "Quốc ca nước Cộng hoà xã hội chủ nghĩa Việt Nam là nhạc và lời của bài hát nào", right: () => HIEN_PHAP.quocCa },
-  { id: "kt1", has: "may một lá cờ đúng quy định", right: (q) => {
-    const [dai] = so(q.q, "dài # m"), [a, b] = HIEN_PHAP.coRong; assert.ok(q.q.includes("bằng hai phần ba chiều dài"));
-    const r = (dai * a) / b; coX(q, vn(dai) + " · " + a + " : " + b + " = " + vn(r) + " (m)"); return r; } },
-  { id: "kt1", has: "Một lần làm Hiến pháp có các việc sau", right: (q) => {
-    const viec = Object.fromEntries([...q.q.matchAll(/\((\d)\) ([^;]+?)(?:;|\. Thứ tự)/g)].map((m) => [m[1], m[2]]));
-    assert.equal(Object.keys(viec).length, 4, "bốn việc");
-    const thu = LAM_HIEN_PHAP.map((v) => Object.keys(viec).find((k) => viec[k] === v)); assert.ok(thu.every(Boolean), "mỗi việc đúng chữ của LAM_HIEN_PHAP");
-    assert.ok(q.o.every((o) => /^\(\d\), \(\d\), \(\d\), \(\d\)$/.test(o) && new Set(o.match(/\d/g)).size === 4), "mỗi lựa chọn là một thứ tự");
-    return thu.map((k) => "(" + k + ")").join(", "); } },
-  { id: "kt1", has: "Nhóm bạn của Quang rủ Quang tải các bộ phim", essay: (q) => {
-    assert.ok(/^Bạn hãy đọc tình huống và trả lời câu hỏi\./.test(q.q) && /^Bài gợi ý: a\) .+ b\) .+$/s.test(q.x), "lời dặn, bài gợi ý có hai ý a), b)");
-    coThang(q, "vi phạm quyền tác giả", "pháp luật cấm việc đó", "từ chối tham gia", "nhờ thầy cô, cha mẹ");
-    coX(q, "Không đúng", "quyền tác giả", "từ chối tham gia", "nhờ thầy cô, cha mẹ"); } },
+  { id: "kt1", has: "danh sách chính thức những người ứng cử đại biểu Quốc hội có 870 người", right: (q) => {
+    const [n_] = so(q.q, "có # người"), k = Math.ceil((n_ * TI_LE_NU) / 100); assert.ok(q.q.includes("tỉ lệ tối thiểu") && q.q.includes("phụ nữ"));
+    coX(q, "ít nhất " + TI_LE_NU + "%", vn(n_) + " · " + TI_LE_NU + "% = " + vn((n_ * TI_LE_NU) / 100), "ít nhất là " + k + " người"); return k; } },
+  { id: "kt1", has: "Khi Nhà nước tổ chức trưng cầu ý dân, công dân phải đủ bao nhiêu tuổi", right: (q) => {
+    q.o.forEach((o) => y(o, /^Đủ \d+ tuổi$/)); coX(q, "đủ mười tám tuổi"); return "Đủ " + TUOI.trungCau + " tuổi"; } },
+  { id: "kt1", has: "Khu vực bỏ phiếu số 2 có 1 240 cử tri", right: (q) => {
+    const [n_] = so(q.q, "có # cử tri"), cq = CO_QUAN_BAU.filter((c) => q.q.includes(c)); assert.equal(cq.length, 3, "bầu ba cơ quan");
+    assert.ok(q.q.includes("trong cùng một ngày") && q.q.includes("mọi cử tri đều đi bầu"), "cùng một ngày, mọi cử tri đi bầu");
+    coX(q, vn(n_) + " · " + cq.length + " = " + vn(n_ * cq.length)); return n_ * cq.length; } },
+  { id: "kt1", has: "chú Toản biết một người trong danh sách đã khai sai năm sinh", essay: (q) => {
+    assert.ok(/^Bài gợi ý: a\) .+ b\) .+$/s.test(q.x), "bài gợi ý có hai ý a), b)");
+    coThang(q, "tố cáo", "trung thực, có căn cứ", "không bịa đặt", "kết quả bầu cử bị sai lệch", "kỉ luật, xử phạt hành chính hoặc truy cứu trách nhiệm hình sự");
+    coX(q, "tố cáo", "trung thực, có căn cứ", "kết quả bầu cử bị sai lệch", "truy cứu trách nhiệm hình sự"); } },
   // ---- GDKT&PL, Đề 2 ----
-  { id: "kt2", has: "Chủ tịch nước ban hành loại văn bản", right: (q) => {
-    const dung = VAN_BAN.filter((v) => v[1] === "Chủ tịch nước").map((v) => v[0]); assert.equal(dung.length, 1);
-    q.o.slice(1).forEach((o) => assert.ok(!o.split(", ").some((p) => VAN_BAN.some((v) => v[1] === "Chủ tịch nước" && v[0].toLowerCase().includes(p.toLowerCase()))), "lựa chọn sai không có văn bản của Chủ tịch nước: " + o));
-    return dung[0]; } },
-  { id: "kt2", has: "ban hành văn bản quy phạm pháp luật ở những cấp nào", right: (q) => {
-    const cap = [...new Set(VAN_BAN.map((v) => (/cấp (tỉnh|xã)$/.exec(v[1]) || [])[1]).filter(Boolean))]; assert.deepEqual(cap, ["tỉnh", "xã"]);
-    return "Cấp tỉnh và cấp xã"; } },
-  { id: "kt2", has: "Quốc khánh nước Cộng hoà xã hội chủ nghĩa Việt Nam là ngày nào", right: () => HIEN_PHAP.quocKhanh },
-  { id: "kt2", has: "Giả sử Quốc hội có tất cả 498 đại biểu", right: (q) => {
-    const [n] = so(q.q, "có tất cả # đại biểu"), [a, b] = HIEN_PHAP.thongQua, k = Math.ceil((n * a) / b);
-    assert.ok(q.q.includes("không dưới hai phần ba tổng số đại biểu")); coX(q, n + " · " + a + " : " + b + " = " + vn((n * a) / b), "ít nhất " + k + " đại biểu"); return k; } },
+  { id: "kt2", has: "công dân từ bao nhiêu tuổi trở lên có quyền ứng cử", right: (q) => {
+    q.o.forEach((o) => y(o, /^Đủ \d+ tuổi$/)); coX(q, "đủ hai mươi mốt tuổi"); return "Đủ " + TUOI.ungCu + " tuổi"; } },
+  { id: "kt2", has: "sơ đồ các việc một cử tri làm khi đi bầu cử", right: (q) => {
+    const c = docThangBac(q.svg, "các việc của cử tri"), k = c.indexOf("(?)"); assert.ok(k > 0 && k < c.length - 1, "ô (?) ở giữa");
+    c.forEach((t, i) => i === k || assert.equal(t, BO_PHIEU[i], "ô " + (i + 1) + " đúng thứ tự các việc"));
+    q.o.slice(1).forEach((o) => assert.ok(VIEC_KHAC.includes(o), "lựa chọn sai là việc của tổ chức phụ trách bầu cử hay người ứng cử: " + o));
+    return BO_PHIEU[k]; } },
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -393,18 +402,25 @@ MON.forEach((m) => m.kho.filter((q) => q.svg || q.type === "num" || q.type === "
 MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + ten.get(q))));
 // bộ đọc hình bắt được hình cố ý vẽ sai
 {
-  const hinh = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)).svg;
-  const tbSau = hinh("đang ở kì sau của nguyên phân; mỗi đoạn đậm"), tbGiua = hinh("Quan sát hình bên (loài có 2n = 4)"), tbI = hinh("Hình bên là sơ đồ một tế bào sinh dục");
-  const dcong = hinh("đường cong sinh trưởng"), thang_ = hinh("theo thứ bậc, từ cao xuống thấp"), long_ = hinh("biểu diễn cấu trúc bên trong");
-  assert.throws(() => docTeBao(tbSau.replace(/<circle cx="236"/, '<circle cx="250"'), "thử"), /tâm động|chromatid/);
-  assert.throws(() => docTeBao(tbGiua.replace(/(<line x1=")163\.5(" y1="[^"]*" x2=")163\.5(")/, "$1170$2170$3"), "thử"), /tâm động|song song/);
-  assert.throws(() => docTeBao(tbGiua.replace(/<line x1="163\.5"[^>]*>/, ""), "thử"), /cùng trạng thái/);
-  assert.throws(() => docTeBao(tbI.replace(/<circle cx="174" cy="([\d.]+)"/, '<circle cx="174" cy="999"'), "thử"), /tâm động|tế bào|cặp/);
-  assert.throws(() => docDuongCong(dcong.replace(">(II)</text>", ">(I)</text>"), "thử"), /nhãn/);
-  assert.equal(docDuongCong(dcong.replace("96,154 120,132 144,96 168,70", "96,154 120,150 144,150 168,148"), "thử")[1].tang < 40, true);
-  assert.throws(() => docThangBac(thang_.replace(/<polygon [^>]*>/, ""), "thử"), /mũi tên/);
-  assert.throws(() => docLongNhau(long_.replace('<rect x="84" y="96" width="152"', '<rect x="84" y="96" width="240"'), "thử"), /nằm trọn/);
-  assert.equal(docThangBac(thang_, "thử").join("|"), "Luật, bộ luật|(?)|Nghị định|Thông tư");
+  const hinh = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)).svg, doi = (s, a, b) => { assert.ok(s.includes(a), "hình thử không có “" + a + "”"); return s.replace(a, b); };
+  const cay = hinh("đặt nằm ngang trên bông ẩm"), syn = hinh("sơ đồ một synapse hoá học"), dt = hinh("đồ thị điện thế màng"), go = hinh("mặt cắt ngang thân một cây gỗ");
+  const hai = hinh("ruồi đục quả (1)"), cung = hinh("các bộ phận của một cung phản xạ"), bau = hinh("các việc một cử tri làm khi đi bầu cử");
+  assert.throws(() => docCayNgang(doi(cay, "88,108 72,120 64,138 62,160", "88,100 72,88 64,70 62,48"), "thử"), /nhãn “rễ”/);
+  assert.equal(docCayNgang(doi(doi(cay, "88,108 72,120 64,138 62,160", "88,100 72,88 64,70 62,48"), '<text x="70" y="176"', '<text x="70" y="40"'), "thử").re, "lên");
+  assert.equal(docCayNgang(doi(cay, "280,166 292,166 286,178", "280,122 292,122 286,110"), "thử").trongLuc, "lên");
+  assert.throws(() => docSynapse(doi(syn, 'x2="183" y2="140"', 'x2="170" y2="120"'), "thử"), /bộ phận khác nhau/);
+  assert.throws(() => docSynapse(doi(syn, 'x2="206" y2="102"', 'x2="250" y2="102"'), "thử"), /đúng một bộ phận/);
+  assert.equal(docSynapse(doi(syn, 'x2="183" y2="140"', 'x2="196" y2="140"'), "thử")["(3)"], "màng sau synapse");
+  assert.throws(() => docDienThe(doi(dt, '<text x="140" y="76" font-size="14" text-anchor="end">(2)</text>', '<text x="190" y="76" font-size="14">(2)</text>'), "thử"), /nhãn \(2\)/);
+  assert.throws(() => docDienThe(doi(dt, ">+45<", ">+50<"), "thử"), /tỉ lệ/);
+  assert.equal(docDienThe(doi(dt, '<text x="194" y="154" font-size="14">(3)</text>', '<text x="122" y="154" font-size="14" text-anchor="end">(3)</text>').replace('<text x="122" y="154" font-size="14" text-anchor="end">(1)</text>', ""), "thử").nhan["(3)"], "khử cực");
+  assert.equal(docVongGo(doi(go, '<circle cx="160" cy="150" r="49" fill="none" stroke="acc" stroke-width="4"/>', ""), "thử"), 8);
+  assert.throws(() => docVongGo(doi(go, "</svg>", '<circle cx="160" cy="150" r="54" fill="none" stroke="acc" stroke-width="4"/></svg>'), "thử"), /cách nhau/);
+  assert.throws(() => docHaiCot(doi(hai, '<line x1="240" y1="64" x2="240" y2="77" stroke="muted" stroke-width="1.5"/>', ""), "thử"), /mũi tên/);
+  assert.equal(BIEN_THAI(docHaiCot(hai, "thử")["(2)"]), "biến thái không hoàn toàn");
+  assert.throws(() => docThangBac(doi(cung, ' stroke-dasharray="5 4"', ""), "thử"), /nét đứt/);
+  assert.throws(() => docThangBac(bau.replace(/<polygon [^>]*>/, ""), "thử"), /mũi tên/);
+  assert.equal(docThangBac(bau, "thử").join("|"), BO_PHIEU.map((v, i) => (i === 2 ? "(?)" : v)).join("|"));
 }
 
 /* ---------- chữ ---------- */
@@ -419,30 +435,34 @@ MON.forEach((m) => m.kho.forEach((q) => {
   });
   if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 5, at + ": đơn vị ngắn");
 }));
-// Sinh học: thuật ngữ như sách in năm 2026 (DNA, gene, protein, amino acid, chromatid; “oxy hoá” như sách Sinh học)
+// Sinh học: thuật ngữ như sách in năm 2026 (synapse, neuron, myelin, hormone, gibberellin, abscisic acid, thyroxine…; không dùng cách viết cũ)
 SH.kho.forEach((q) => chu(q).forEach((s) => {
-  assert.ok(!/(?<![\p{L}])(?:gen|alen|ADN|ARN|axit amin|prôtêin|nuclêôtit|crômatit|cromatit|nhiễm sắc tử|vi khuẩn E\. coli|Dolly|hóa)(?![\p{L}])/iu.test(s), ten.get(q) + ": thuật ngữ khác sách hoặc bối cảnh của sách: " + s);
-  assert.ok(!/oxi hoá/.test(s), ten.get(q) + ": sách Sinh học 10 viết “oxy hoá”: " + s);
+  assert.ok(!/(?<![\p{L}])(?:xináp|xi náp|nơron|nơ-ron|miêlin|hoocmôn|hoóc-môn|gibêrelin|xitôkinin|êtilen|axit abxixic|tirôxin|testostêrôn|ơstrôgen|ecđixơn|juvenin|gen|ADN|axit amin|prôtêin|hóa)(?![\p{L}])/iu.test(s), ten.get(q) + ": thuật ngữ khác sách: " + s);
 }));
-// GDKT&PL: tên Hiến pháp như sách in năm 2026; không số điều, khoản, mức phạt; không cấp huyện, tên cơ quan cũ
+// GDKT&PL: tên Hiến pháp, tên luật như sách in năm 2026; không số điều, khoản, mức phạt; không cấp huyện, quận, tên cơ quan cũ
 KT.kho.forEach((q) => chu(q).forEach((s) => {
   const at = ten.get(q) + ": ";
   assert.ok(!/Hiến pháp năm/.test(s) || /Hiến pháp năm 2013 \(sửa đổi, bổ sung năm 2025\)/.test(s), at + "Hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025): " + s);
-  assert.ok(!/\b(?:Điều|khoản) \d|phạt (?:tiền )?(?:từ )?\d/.test(s), at + "không ghi số điều luật, mức phạt: " + s);
-  assert.ok(!/(?<![\p{L}])(?:huyện|quận)(?![\p{L}])|Lao động – Thương binh|Tổng cục|Chi cục|Sở Kế hoạch/iu.test(s), at + "đơn vị hành chính, tên cơ quan cũ: " + s);
+  assert.ok(!/(?<![\p{L}])(?:Điều|khoản) \d|phạt (?:tiền )?(?:từ )?\d|(?<![\p{L}])Luật [^,.;]*năm \d{4}/u.test(s), at + "không ghi số điều luật, mức phạt, năm của luật: " + s);
+  assert.ok(!/(?<![\p{L}])(?:huyện|quận|thị xã)(?![\p{L}])|Lao động – Thương binh|Tổng cục|Chi cục|Sở Kế hoạch/iu.test(s), at + "đơn vị hành chính, tên cơ quan cũ: " + s);
 }));
-// GDKT&PL: câu tình huống từ một nửa kho: đề bài kể việc của một người (anh K, chị Lan, bạn Tú…), một cơ quan, cơ sở, xã có tên
-const TINH_HUONG = [/(?:^|[\s(])(?:[Aa]nh|[Cc]hị|[Ôô]ng|[Bb]à|[Bb]ạn|[Cc]ụ) \p{Lu}/u, /(?:[Cc]ông ty|[Dd]oanh nghiệp|[Tt]ỉnh|[Xx]ã|[Pp]hường|Luật) [A-Z](?![\p{L}])/u, /^(?:Gia đình|Nhóm bạn) (?:của )?(?:chị |anh )?\p{Lu}/u,
-  /^Trước một trận bóng đá/, /^Bạn hãy đọc tình huống/];
+// GDKT&PL: câu tình huống từ một nửa kho: đề bài kể việc của một người (anh Khôi, chị Mai, ông Bảo, Vân 17 tuổi…), một gia đình, lớp,
+// công ty, trường, cơ sở, xã, phường, thôn có tên hay không tên
+const TINH_HUONG = [/(?:^|[\s(])(?:[Aa]nh|[Cc]hị|[Ôô]ng|[Bb]à|[Bb]ạn|[Cc]ụ|[Cc]hú|[Cc]ô) \p{Lu}/u, /(?:[Cc]ông ty(?: may)?|[Dd]oanh nghiệp|[Tt]ỉnh|[Xx]ã|[Pp]hường|[Tt]hôn) \p{Lu}/u,
+  /^(?:Gia đình|Nhóm bạn) (?:của )?(?:chị |anh )?\p{Lu}/u, /^Lớp \d+[A-Z]/, /^\p{Lu}\p{Ll}+ \d+ tuổi/u, /^(?:Một (?:trang|trường|cơ sở|nhóm người)|Trưởng thôn|Ở một khu vực)/u,
+  /^Bạn hãy đọc tình huống/];
 const soTH = KT.kho.filter((q) => TINH_HUONG.some((r) => r.test(q.q))).length;
 assert.ok(soTH * 2 >= KT.kho.length, "GDKT&PL: câu tình huống từ một nửa kho (" + soTH + "/" + KT.kho.length + ")");
-// GDKT&PL: mọi chỗ ghi “<văn bản> của <cơ quan>” đúng cặp trong VAN_BAN
-KT.kho.forEach((q) => chu(q).forEach((s) => [...s.matchAll(/(Pháp lệnh|Nghị định|Thông tư|Nghị quyết|Quyết định|Lệnh) của (Uỷ ban thường vụ Quốc hội|Chính phủ|Chủ tịch nước|Thủ tướng Chính phủ|Bộ trưởng|Hội đồng nhân dân cấp (?:tỉnh|xã)|Uỷ ban nhân dân cấp (?:tỉnh|xã))/g)].forEach((m) => {
-  assert.ok(VAN_BAN.some(([v, c]) => c === m[2] && (v === m[1] || v.startsWith(m[1] + " ") || v.split(", ").map((x) => x.toLowerCase()).includes(m[1].toLowerCase()))), ten.get(q) + ": cặp văn bản – cơ quan ban hành không có trong VAN_BAN: " + m[0]);
-})));
+// GDKT&PL: tuổi bầu cử, ứng cử, trưng cầu ý dân ghi ở mọi câu đúng như TUOI
+KT.kho.forEach((q) => chu(q).forEach((s) => {
+  [...s.matchAll(/(?:đủ|từ đủ) (\d+|mười tám|hai mươi mốt) tuổi(?: trở lên)?(?: (?:có quyền|thì có quyền|được)) ([^,.;]+)/g)].forEach((m) => {
+    const tuoi = { "mười tám": 18, "hai mươi mốt": 21 }[m[1]] || +m[1], viec = m[2];
+    if (/ứng cử/.test(viec) && !/bầu cử/.test(viec)) assert.equal(tuoi, TUOI.ungCu, ten.get(q) + ": tuổi ứng cử: " + m[0]);
+    else if (/bầu cử|bỏ phiếu|biểu quyết/.test(viec)) assert.equal(tuoi, /trưng cầu/.test(s) ? TUOI.trungCau : TUOI.bauCu, ten.get(q) + ": tuổi bầu cử, biểu quyết: " + m[0]);
+  });
+}));
 
 /* ---------- lời dặn, mức độ, ma trận ---------- */
-const khongDauTron = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 MON.forEach((m) => {
   const M = m.M, cells = Object.values(M), CHU_DE = m.BAI.map((b) => b[0]);
   assert.ok(m.kho.every((q) => [1, 2, 3].includes(q.lv)), m.ma + ": câu nào cũng cần lv");
@@ -450,7 +470,7 @@ MON.forEach((m) => {
   assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], m.ma + ": ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
   assert.equal(sum(cells.map(sum)), m.pool.n, m.ma + ": tổng ma trận bằng n");
   assert.deepEqual(Object.keys(M), CHU_DE, m.ma + ": chủ đề theo thứ tự của sách");
-  CHU_DE.forEach((t) => assert.ok(("chu-de:10:" + m.ma + ":" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
+  CHU_DE.forEach((t) => assert.ok(("chu-de:11:" + m.ma + ":" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
   // mỗi chủ đề có ít nhất 10 câu chấm tự động trong các đề có sẵn của khối, môn (đề “Ôn chủ đề”)
   const file = BANKS.filter((b) => b.file === m.file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id));
   CHU_DE.forEach((t) => assert.ok(file.filter((q) => q.topic === t && q.type !== "essay").length >= 10, m.ma + ": chủ đề dưới 10 câu chấm tự động: " + t));
@@ -458,18 +478,24 @@ MON.forEach((m) => {
     const qs = m.kho.filter((q) => q.src === id);
     assert.deepEqual([...new Set(qs.map((q) => q.topic))], CHU_DE, id + ": đủ chủ đề, đúng thứ tự");
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
-    // lời dặn: sách, phạm vi, trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì), không ghi “Có lời giải từng câu.” (UX24)
+    // lời dặn (X86): phạm vi, trường học khác phạm vi; không ghi số câu từng mức, chữ dặn người làm đề, “Có lời giải từng câu.”, câu về đề chung
+    // của Sở; một đến ba câu, cùng một lời dặn cho hai đề
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
-    assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.endsWith(qs.some((q) => q.type === "essay") ? m.CUOI + " Câu tự luận: tự chấm theo thang." : m.CUOI), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” (đề có tự luận thêm câu tự chấm)");
+    assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu|\d+ câu|Chủ đề ghi theo|ma trận|cấu trúc đề|Câu tự luận: tự chấm/.test(note), id + ": lời dặn theo X86");
+    assert.ok(note.endsWith(m.CUOI) && note.split(/(?<=\.) /).length <= 3, id + ": lời dặn một đến ba câu, kết thúc bằng “" + m.CUOI + "”");
+    assert.equal(note, bank(m.DE[0]).note, id + ": hai đề cùng một lời dặn");
   });
-  // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); chủ đề theo chương, chủ đề của sách có trong mục lục
-  const readme = path.join(BOOK, "lop-10", m.sach, "README.md");
+  // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book): tên các bài nối bằng “. ”, tên chương (Sinh học, Chương 3), hay tên rút
+  // gọn (RUT_GON) mà mọi chữ đều có trong tên các bài
+  const tuOf = (x) => new Set(String(x).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  Object.entries(m.RUT_GON).forEach(([t, day]) => assert.ok([...tuOf(t)].every((w) => tuOf(day).has(w)), m.ma + ": mọi chữ của tên rút gọn “" + t + "” có trong tên các bài"));
+  const readme = path.join(BOOK, "lop-11", m.sach, "README.md");
   if (fs.existsSync(readme)) {
-    const md = fs.readFileSync(readme, "utf8"), ml = Object.fromEntries([...md.matchAll(/Bài (\d+)[.:] ([^|*·]+?) \|/g)].map((x) => [+x[1], x[2].trim()]));
+    const md = fs.readFileSync(readme, "utf8"), ml = Object.fromEntries([...md.matchAll(/\| \d+ \| page-\d+ \| (?:[^|]*? · )?Bài (\d+)[.:] ([^|]+?) \|/g)].map((x) => [+x[1], x[2].trim()]));
     m.BAI.forEach(([t, b, chuong]) => {
-      if (chuong) { assert.ok(md.includes(chuong), m.ma + ": “" + chuong + "” có trong mục lục"); assert.ok(chuong.endsWith(t), m.ma + ": chủ đề “" + t + "” là tên chương, chủ đề của sách"); }
-      else assert.equal(t, b.map((k) => ml[k]).join(". "), m.ma + ": chủ đề là tên Bài " + b.join(", ") + " theo mục lục");
+      if (chuong) { assert.ok(md.includes("**" + chuong + "**"), m.ma + ": “" + chuong + "” có trong mục lục"); assert.ok(chuong.toLowerCase().endsWith(". " + t.toLowerCase()), m.ma + ": chủ đề “" + t + "” là tên chương của sách");
+        b.forEach((k) => assert.ok(md.indexOf("Bài " + k + ". ") > md.indexOf(chuong) && !/\*\*Chương \d+\./.test(md.slice(md.indexOf(chuong) + chuong.length, md.indexOf("Bài " + k + ". "))), m.ma + ": Bài " + k + " thuộc " + chuong)); }
+      else assert.equal(m.RUT_GON[t] || t, b.map((k) => ml[k]).join(". "), m.ma + ": chủ đề là tên Bài " + b.join(", ") + " theo mục lục");
     });
     const bai = m.BAI.flatMap((b) => b[1]), lo = Math.min(...bai), hi = Math.max(...bai);
     for (let b = lo; b <= hi; b++) if (!bai.includes(b)) assert.ok(m.KHONG[b] && m.KHONG[b].test(ml[b]), m.ma + ": Bài " + b + " (" + ml[b] + ") không có chủ đề riêng");
@@ -489,7 +515,7 @@ MON.forEach((m) => {
   // câu tự luận chỉ ở ô Vận dụng rút 1 câu, ô đó còn câu khác dạng: mỗi lần rút nhiều nhất 1 câu tự luận
   const oTL = [...new Set(m.kho.filter((q) => q.type === "essay").map((q) => q.topic + "|" + q.lv))];
   assert.ok(oTL.every((k) => { const [t, lv] = k.split("|"); return +lv === 3 && M[t][2] === 1 && m.kho.some((q) => q.topic === t && q.lv === 3 && q.type !== "essay"); }), m.ma + ": câu tự luận ở ô " + oTL);
-  m.kho.filter((q) => q.type === "essay").forEach((q) => assert.ok(m === SH ? /^Trình bày lời giải\./.test(q.q) : /^Bạn hãy đọc tình huống và trả lời câu hỏi\./.test(q.q), "câu tự luận mở đầu bằng lời dặn: " + ten.get(q)));
+  m.kho.filter((q) => q.type === "essay").forEach((q) => assert.ok(m === SH ? /^(?:Trình bày lời giải|Trả lời ngắn gọn)\./.test(q.q) : /^Bạn hãy đọc tình huống và trả lời câu hỏi\./.test(q.q), "câu tự luận mở đầu bằng lời dặn: " + ten.get(q)));
   // lời giải không nói “ý thứ hai”, “phương án A”: app xáo phương án
   m.kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn|đáp án) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), "lời giải nhắc vị trí của phương án: " + q.q.slice(0, 50)));
   // câu nhiều lựa chọn: đáp án đúng không dài hơn hẳn lựa chọn sai, các lựa chọn không trùng nhau, đáp án đúng không là lựa chọn duy nhất có
@@ -529,16 +555,18 @@ MON.forEach((m) => {
 
 /* ---------- đề bài không gần trùng câu của các kho cùng nội dung ----------
    Cặp hai âm tiết liền nhau (Rút ra N25; như tests/vatli-hoahoc10-gk2.js): đề bài cùng các lựa chọn có từ 4 cặp chung với một câu của
-   12-sinhhoc.js, 9-khtn.js (nguyên phân, giảm phân, vi sinh vật, công nghệ di truyền), 12-ktpl.js (cả câu “Lớp 10 · …” của đề thi thử), 9-gdcd.js
-   (vi phạm pháp luật) và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm
+   7-khtn.js (cảm ứng, tập tính, sinh trưởng và phát triển ở sinh vật), 8-khtn.js (hệ thần kinh, hormone), 12-sinhhoc.js (cả câu “Lớp 11 · …”
+   của đề thi thử), 12-ktpl.js (cả câu “Lớp 11 · …”), 10-ktpl.js (pháp luật, Hiến pháp), 8-gdcd.js (các dân tộc) và số cặp chung từ một nửa số
+   cặp của câu ít cặp hơn thì báo. Không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm
    chung của đề (CUM) và cặp có ở từ 3% số câu của các file đem so. */
 {
   const CUM = ["mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "trình bày lời giải", "bạn hãy đọc tình huống và trả lời câu hỏi", "theo quy định của pháp luật",
     "nước cộng hoà xã hội chủ nghĩa việt nam", "hình thức thực hiện pháp luật", "văn bản quy phạm pháp luật", "bao nhiêu", "sau đây",
-    "hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025)", "kì giữa của nguyên phân", "tế bào sinh dục", "tế bào sinh dưỡng"];
+    "hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025)", "hệ thần kinh", "xung thần kinh", "cảm ứng ở", "sinh trưởng và phát triển", "đại biểu quốc hội",
+    "hội đồng nhân dân", "danh sách cử tri", "bình đẳng giới", "dân tộc thiểu số"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
-  const FILE = ["12-sinhhoc.js", "9-khtn.js", "12-ktpl.js", "9-gdcd.js"];
+  const FILE = ["7-khtn.js", "8-khtn.js", "12-sinhhoc.js", "12-ktpl.js", "10-ktpl.js", "8-gdcd.js"];
   const ca = BANKS.filter((b) => FILE.includes(b.file)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ q, id: b.id }))), df = {};
   const tat = ca.map((x) => x.q).concat(MON.flatMap((m) => m.kho));
   tat.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
@@ -558,7 +586,7 @@ MON.forEach((m) => {
    các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án; bỏ chuỗi có ở từ hai lựa chọn sai của câu đó và chuỗi chung của
    môn CUM_CHUNG); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm của câu kia (chỉ có ở lựa chọn sai của câu kia thì không tính,
    Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
-const DON_VI = "(?:phút|giờ|NST|chromatid|tế bào|m|%)";
+const DON_VI = "(?:ms|s|m/s|m|mV|mg|mg/L|L|năm|người|phiếu|cử tri|%)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,⁰¹²³⁴⁵⁶⁷⁸⁹])(?!\\s*[·+−:×/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
 const tuCua = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
@@ -594,21 +622,26 @@ const doLo = (qs, M, tenCau) => {
 const lo = [], chuLo = [];
 MON.forEach((m) => { const r = doLo(m.kho, m.M, (q) => ten.get(q)); lo.push(...r.lo); chuLo.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-// Đã xem tay (15/12/2026): tên hình thức thực hiện pháp luật trong lời giải, ý đúng/sai hay đề bài định nghĩa của câu khác (chỉ gợi cách phân
-// loại, không cho biết tình huống của câu kia thuộc hình thức nào), tên văn bản và cơ quan ban hành ở lời giải câu khác (không nói thứ bậc).
-const DA_XEM = [];
+// Đã xem tay (17/12/2026): thuật ngữ của bài (khe synapse, tập tính bẩm sinh) ở lời giải, ý đúng/sai hay đề bài của câu khác chỉ gọi tên khái niệm,
+// không cho biết số nào trong hình hay tình huống của câu kia thuộc loại nào; còn lại là cụm chung (nhờ tế bào, các cơ quan như, là kích thích,
+// nơi công cộng, được tự do, bị sai lệch) không gợi đáp án.
+const DA_XEM = [
+  "sh2#9 → sh1#8: khe synapse", "sh2#4 → sh1#18: nhờ tế bào", "sh1#18 → sh2#1: các cơ quan", "sh1#18 → sh2#1: cơ quan như",
+  "sh1#12 → sh2#15: là kích thích", "sh1#13 → sh2#15: tập tính bẩm", "sh1#13 → sh2#15: tính bẩm sinh",
+  "kt2#11 → kt1#17: nơi công cộng", "kt1#9 → kt2#3: được tự do", "kt1#25 → kt2#19: bị sai lệch"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
-// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 6 400”, “là 25 phút”, cụm của đáp án bằng chữ
+// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 440 ms”, “là 200 mg”, “được 305 người”, cụm của đáp án bằng chữ
 {
   const tim = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, SH.M, KT.M), (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  const khac = tim("Nhóm nào sau đây gồm toàn vi sinh vật nhân sơ?"), khacK = tim("Pháp luật được bảo đảm thực hiện bằng");
-  assert.deepEqual(thuLo([tim("thời gian thế hệ là 30 phút. Nuôi 200 tế bào"), gia(khac, "Ví dụ: N = 6 400.")]), ["6 400 "]);
-  assert.deepEqual(thuLo([tim("Nuôi cấy 500 tế bào vi khuẩn"), gia(khac, "Thời gian thế hệ là 25 phút.")]), ["25 phút"]);
-  assert.deepEqual(thuLo([tim("Nuôi cấy 500 tế bào vi khuẩn"), gia(khac, "Có 25 tế bào.")]), []);
-  assert.deepEqual(thuLo([tim("có thể tạo nội bào tử"), gia(khac, "Nhờ đó vi khuẩn tồn tại qua lúc bất lợi.")]), ["vi khuẩn tồn", "khuẩn tồn tại", "tồn tại qua", "tại qua lúc", "qua lúc bất", "lúc bất lợi"]);
-  assert.deepEqual(thuLo([tim("Chị Trâm là một ca sĩ nổi tiếng"), gia(khacK, "Đây là tính quyền lực, bắt buộc chung.")]), ["tính quyền lực", "quyền lực bắt", "lực bắt buộc", "bắt buộc chung"]);
+  const khac = tim("Ở người, hormone nào kích thích tế bào phân chia"), khacK = tim("Bình đẳng giới là việc nam, nữ");
+  assert.deepEqual(thuLo([tim("Trên cùng quãng đường 0,9 m"), gia(khac, "Ví dụ: Δt = 440 ms.")]), ["440 ms"]);
+  assert.deepEqual(thuLo([tim("dung dịch gibberellin có nồng độ 40 mg/L"), gia(khac, "Khối lượng là 200 mg.")]), ["200 mg"]);
+  assert.deepEqual(thuLo([tim("dung dịch gibberellin có nồng độ 40 mg/L"), gia(khac, "Có 200 cây.")]), []);
+  assert.deepEqual(thuLo([tim("có 870 người"), gia(khacK, "Danh sách được 305 người.")]), ["305 người"]);
+  assert.deepEqual(thuLo([tim("Tua cuốn của cây chanh leo"), gia(khac, "Đây là hướng tiếp xúc.")]), ["hướng tiếp xúc"]);
+  assert.deepEqual(thuLo([tim("công dân từ bao nhiêu tuổi trở lên có quyền ứng cử"), gia(khacK, "Người ứng cử phải đủ 21 tuổi.")]), ["đủ 21 tuổi"]);
 }
 
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ----------
@@ -680,8 +713,8 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-MON.forEach((m) => console.log(`${m.ten} 10 giữa kì II: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
+MON.forEach((m) => console.log(`${m.ten} 11 giữa kì II: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
   `${m.kho.filter((q) => q.type === "tf4").length} câu đúng/sai 4 ý, ${m.kho.filter((q) => q.type === "num").length} câu trả lời ngắn, ${m.kho.filter((q) => q.type === "essay").length} câu tự luận, ${m.kho.filter((q) => q.svg).length} hình; đáp án đúng dài nhất hoặc ngắn nhất ở ${m.le} câu nhiều lựa chọn.`));
-console.log("GDKT&PL 10: " + soTH + "/" + KT.kho.length + " câu tình huống.");
+console.log("GDKT&PL 11: " + soTH + "/" + KT.kho.length + " câu tình huống.");
 console.log(n + " câu đã tính lại, đọc lại hình hoặc đối chiếu bảng.");
 console.log("MATH OK");
