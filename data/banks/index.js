@@ -3311,6 +3311,19 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta11-gk2-de1", "ta11-gk2-de2"], matrix: {
       "Pronunciation": [2, 2, 0], "Unit 6 · Preserving Our Heritage": [2, 1, 1], "Unit 7 · Education Options for School-leavers": [2, 1, 1],
       "Unit 8 · Becoming Independent": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
+  /* Vật lí 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 11, Chương III Điện trường, Bài 16–21; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Vật lí 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương IV hay học kì II bắt đầu từ Bài 13 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (tên là tên các bài, gộp Bài 17–18, Bài 19–20): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tụ điện): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "vatli11-gk2-de1", title: "Vật lí 11 · Giữa kì II · Đề 1", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
+  { id: "vatli11-gk2-de2", title: "Vật lí 11 · Giữa kì II · Đề 2", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
+  { id: "vatli11-gk2-ngau-nhien", title: "Vật lí 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js",
+    pool: { from: ["vatli11-gk2-de1", "vatli11-gk2-de2"], matrix: {
+      "Lực tương tác giữa các điện tích": [2, 2, 2], "Khái niệm điện trường. Điện trường đều": [3, 2, 2], "Thế năng điện. Điện thế": [2, 2, 2],
+      "Tụ điện": [3, 2, 1] } } },
+  /* Hoá học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 11, Bài 15–17, 19; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Hoá học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 17 hay kiểm tra cả Bài 20 (alcohol) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo tên Bài 15, 16, 17, 19 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Alkane): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "hoahoc11-gk2-de1", title: "Hóa học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
+  { id: "hoahoc11-gk2-de2", title: "Hóa học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
+  { id: "hoahoc11-gk2-ngau-nhien", title: "Hóa học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
+    pool: { from: ["hoahoc11-gk2-de1", "hoahoc11-gk2-de2"], matrix: {
+      "Alkane": [3, 2, 1], "Hydrocarbon không no": [3, 2, 2], "Arene (Hydrocarbon thơm)": [2, 2, 2], "Dẫn xuất halogen": [2, 2, 2] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3882,6 +3895,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
     ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
   ],
+  "11-hoahoc.js": [
+    ["Alkane", 11, "gk2"], ["Hydrocarbon không no", 14, "gk2"], ["Arene (Hydrocarbon thơm)", 12, "gk2"], ["Dẫn xuất halogen", 12, "gk2"]
+  ],
   "11-ta.js": [
     ["Pronunciation", 12, "gk2"], ["Unit 6 · Preserving Our Heritage", 12, "gk2"], ["Unit 7 · Education Options for School-leavers", 12, "gk2"],
     ["Unit 8 · Becoming Independent", 15, "gk2"], ["Cloze", 12, "gk2"], ["Reading", 12, "gk2"]
@@ -3896,6 +3912,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 18, "gk2"], ["Ghi chép và tưởng tượng trong kí", 18, "gk2"],
     ["Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối", 18, "gk2"],
     ["Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường", 18, "gk2"]
+  ],
+  "11-vatli.js": [
+    ["Lực tương tác giữa các điện tích", 12, "gk2"], ["Khái niệm điện trường. Điện trường đều", 14, "gk2"],
+    ["Thế năng điện. Điện thế", 12, "gk2"], ["Tụ điện", 11, "gk2"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
