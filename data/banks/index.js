@@ -241,15 +241,17 @@ window.ONTAP_SEED_BANKS = [
       "Đền Hùng và lễ giỗ Tổ Hùng Vương": [1, 0, 1], "Thiên nhiên Đồng bằng Bắc Bộ": [1, 1, 0],
       "Dân cư, sản xuất ở Đồng bằng Bắc Bộ": [0, 1, 1], "Văn hoá vùng Đồng bằng Bắc Bộ": [1, 1, 0],
       "Sông Hồng và văn minh sông Hồng": [1, 1, 1], "Thăng Long – Hà Nội": [1, 1, 1], "Văn Miếu – Quốc Tử Giám": [1, 1, 1] } } },
-  /* Ngân hàng Toán 6 cuối kì I (Phiên N4): kho câu = 58 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào cũng
-     có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991); mỗi
-     chủ đề số học 3 câu, Hình phẳng 2 câu Biết, Chu vi, diện tích 3 câu, Tính đối xứng 2 câu; ô (chủ đề, mức) nào cũng có ít nhất
-     gấp đôi số câu ô đó rút. Câu tự luận chỉ ở hai ô Vận dụng (ƯCLN và BCNN; Chu vi, diện tích): mỗi lần rút nhiều nhất 2 câu. */
+  /* Ngân hàng Toán 6 cuối kì I (Phiên N4; Phiên 9ae, L59): kho câu = 88 câu riêng trong file (30 câu của chủ đề Toán thực tế,
+     suy luận) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 9 – 8 – 8 câu, theo khung
+     đề định kì lớp 6 (Công văn 7991); mỗi chủ đề số học 3 câu (Tính chia hết, số nguyên tố 2 câu: Biết, Vận dụng), Hình phẳng 1
+     câu Biết, Chu vi, diện tích 3 câu, Tính đối xứng 2 câu, Toán thực tế, suy luận 2 câu (Hiểu, Vận dụng); ô (chủ đề, mức) nào
+     cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở hai ô Vận dụng (ƯCLN và BCNN; Chu vi, diện tích): mỗi lần rút
+     nhiều nhất 2 câu. */
   { id: "toan6-ck1-ngau-nhien", title: "Toán 6 · Cuối kì I · Đề ngẫu nhiên", grade: 6, subject: "Toán", minutes: 45, n: 25, file: "6-toan.js",
     pool: { from: ["toan6-ck1-de1", "toan6-ck1-de2"], matrix: {
-      "Tập hợp các số tự nhiên": [1, 1, 1], "Lũy thừa, thứ tự thực hiện phép tính": [1, 1, 1], "Tính chia hết, số nguyên tố": [1, 1, 1],
-      "ƯCLN và BCNN": [1, 1, 1], "Số nguyên": [1, 1, 1], "Nhân, chia số nguyên": [1, 1, 1], "Hình phẳng": [2, 0, 0],
-      "Chu vi, diện tích": [1, 1, 1], "Tính đối xứng": [1, 1, 0] } } },
+      "Tập hợp các số tự nhiên": [1, 1, 1], "Lũy thừa, thứ tự thực hiện phép tính": [1, 1, 1], "Tính chia hết, số nguyên tố": [1, 0, 1],
+      "ƯCLN và BCNN": [1, 1, 1], "Số nguyên": [1, 1, 1], "Nhân, chia số nguyên": [1, 1, 1], "Hình phẳng": [1, 0, 0], "Chu vi, diện tích": [1, 1, 1],
+      "Tính đối xứng": [1, 1, 0], "Toán thực tế, suy luận": [0, 1, 1] } } },
   /* Ngân hàng Ngữ văn 6 cuối kì I (Phiên N4b): kho câu = 33 câu riêng trong file (5 đoạn đọc, 5 câu Viết) + 50 câu của 2 đề cố
      định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%): năm bài đọc (Bài 1–5)
      mỗi bài một câu mỗi mức (câu của đoạn đọc tự viết cùng thể loại và câu của đề cố định), 9 câu Tiếng Việt (nhận ra biện pháp
@@ -3556,8 +3558,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Phân số bằng nhau", 14, "gk2 ck2"], ["So sánh phân số, hỗn số", 13, "gk2 ck2"], ["Cộng, trừ phân số", 16, "gk2 ck2"],
     ["Nhân, chia phân số", 12, "gk2 ck2"], ["Hai bài toán về phân số", 10, "gk2 ck2"], ["Số thập phân", 12, "gk2 ck2"],
     ["Tính toán với số thập phân", 13, "gk2 ck2"], ["Làm tròn và ước lượng", 12, "gk2 ck2"], ["Tỉ số, tỉ số phần trăm", 18, "gk2 ck2"],
-    ["Điểm, đường thẳng, tia", 19, "gk2 ck2"], ["Đoạn thẳng, trung điểm", 17, "gk2 ck2"], ["Góc, số đo góc", 16, "ck2"],
-    ["Dữ liệu, biểu đồ tranh", 10, "ck2"], ["Biểu đồ cột, biểu đồ cột kép", 10, "ck2"], ["Xác suất thực nghiệm", 12, "ck2"]
+    ["Điểm, đường thẳng, tia", 19, "gk2 ck2"], ["Đoạn thẳng, trung điểm", 17, "gk2 ck2"], ["Toán thực tế, suy luận", 30, "ck1"],
+    ["Góc, số đo góc", 16, "ck2"], ["Dữ liệu, biểu đồ tranh", 10, "ck2"], ["Biểu đồ cột, biểu đồ cột kép", 10, "ck2"],
+    ["Xác suất thực nghiệm", 12, "ck2"]
   ],
   "6-van.js": [
     ["Tôi và các bạn", 22, "gk1 ck1"], ["Dấu câu", 10, "gk1 ck1 gk2"], ["Từ đơn và từ phức", 24, "gk1 ck1 gk2 ck2"],
