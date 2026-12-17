@@ -1,10 +1,11 @@
 // Tính lại đáp án ngân hàng Toán 6 cuối kì I (data/banks/6-toan.js): hai đề cố định toan6-ck1-de1, toan6-ck1-de2 và các câu
-// riêng của đề ngẫu nhiên toan6-ck1-ngau-nhien (Phiên N4). Mỗi câu: kiểm tra đề có đúng số liệu (has) rồi so đáp án với kết quả
+// riêng của đề ngẫu nhiên toan6-ck1-ngau-nhien (Phiên N4; 30 câu cuối là chủ đề “Toán thực tế, suy luận” của Phiên 9ae, L59: bảng TT,
+// bảng dạng × mức, dò lộ đáp án trong chủ đề và với cả kho). Mỗi câu: kiểm tra đề có đúng số liệu (has) rồi so đáp án với kết quả
 // tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai a, đúng/sai 4 ý a (4 ý), trả lời bằng số ans, nối cột r[i] của
 // từng ô l[i], sắp xếp thứ tự o; tự luận: các số trong thang chấm và đáp án gợi ý. Câu có hình: đọc toạ độ trong hình (trục số,
 // tứ giác trên lưới ô vuông, cạnh song song, vuông góc, bằng nhau, diện tích, chu vi, trục và tâm đối xứng) rồi mới tính.
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv, mỗi ô (chủ đề, mức) có ít nhất gấp đôi số câu ô đó rút, rút thử nhiều lần
-// ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng, nhiều nhất 2 câu tự luận.
+// ra đúng 9 Biết, 8 Hiểu, 8 Vận dụng (Phiên 9ae; trước đó 10 – 8 – 7), nhiều nhất 2 câu tự luận.
 // Chạy: node tests/toan6-ck1.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -341,6 +342,147 @@ const own = [
     return tenHinh(q.svg, m[0]);
   } }
 ];
+/* ---------- chủ đề “Toán thực tế, suy luận” (Phiên 9ae, L59): 30 câu riêng cuối kho, ô [0, 1, 1] của ma trận ----------
+   Mỗi câu một dòng: số liệu của đề (d: đề phải có đúng các số đó, viết kiểu Việt Nam), đáp số tính lại từ số liệu, lựa chọn sai tính
+   từ lỗi hay gặp (câu nhiều lựa chọn), từng ý tính lại (đúng/sai 4 ý), bước cuối của lời giải khớp số liệu (buoc). dang: một trong sáu
+   dạng của lời giao việc (CD chia đều, góp tiền khi số người thay đổi; TT tính tiền nhiều bước, chọn cách mua có lợi; UB ƯCLN, BCNN
+   trong đời sống; SN số nguyên trong đời sống; CV chu vi, diện tích trong đời sống; SL suy luận); bảng dạng × mức kiểm tra ở dưới. */
+const TT_CHU_DE = "Toán thực tế, suy luận";
+const vnd = (v) => fmt(v) + " đồng";
+const coSo = (q, d) => Object.values(d).forEach((v) => assert.ok(q.q.includes(fmt(v)), "đề không có số liệu " + fmt(v)));
+const buoc = (q, ...s) => s.forEach((t) => assert.ok(q.x.includes(t), "lời giải thiếu “" + t + "”"));
+const THU = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const TT = [
+  { dang: "CD", has: "Lớp 6A có 45 bạn dự định đi dã ngoại", right: (q) => { // câu mẫu của chủ app
+    const d = { n: 45, vang: 5, them: 30000 }; coSo(q, d);
+    const phan = div((d.n - d.vang) * d.them, d.vang), tong = d.n * phan;
+    assert.deepEqual(q.o.slice(1), [vnd((d.n - d.vang) * d.them), vnd(d.n * d.them), vnd(phan + d.them)]); // nhiễu: chỉ phần của 5 bạn vắng; 45 · 30 000; số tiền mỗi bạn đi đóng
+    buoc(q, `${d.n} · ${fmt(phan)} = ${fmt(tong)}`); return vnd(tong); } },
+  { dang: "CD", has: "Đội bóng rổ của lớp 6B có 12 bạn", right: (q) => {
+    const d = { n: 12, di: 3, them: 5000 }; coSo(q, d);
+    const phan = div((d.n - d.di) * d.them, d.di); buoc(q, `${fmt((d.n - d.di) * d.them)} : ${d.di} = ${fmt(phan)}`); return phan; } },
+  { dang: "CD", has: "Một nhóm 6 bạn dự định góp đều tiền mua quà sinh nhật", right: (q) => {
+    const d = { n: 6, them: 3, bot: 8000 }; coSo(q, d);
+    const moi = div(d.n * d.bot, d.them), gia = (d.n + d.them) * moi;
+    assert.equal(div(gia, d.n) - div(gia, d.n + d.them), d.bot, "mỗi bạn góp ít hơn dự định đúng 8 000 đồng");
+    buoc(q, `${d.n + d.them} · ${fmt(moi)} = ${fmt(gia)}`); return gia; } },
+  { dang: "CD", has: "Câu lạc bộ bóng bàn của trường có 44 bạn", right: (q) => {
+    const d = { n: 44, phan: 30000, sau: 40000 }; coSo(q, d);
+    const den = div(d.n * d.phan, d.sau); buoc(q, `${d.n} − ${den} = ${d.n - den}`); return d.n - den; } },
+  { dang: "CD", has: "Tiền thuê xe cho chuyến tham quan của lớp 6C", right: (q) => {
+    const d = { tien: 3240000, n: 42, vang: 6 }; coSo(q, d);
+    const phan = div(d.tien, d.n - d.vang); buoc(q, `${fmt(d.tien)} : ${d.n - d.vang} = ${fmt(phan)}`); return phan; } },
+  { dang: "CD", has: "Năm bạn góp đều tiền mua chung một bộ truyện tranh", right: (q) => {
+    const d = { gop: 42000 }, n = 5; coSo(q, d);
+    const gia = n * d.gop, moi = div(gia, n + 1);
+    assert.deepEqual(q.o.slice(1), [vnd(d.gop), vnd(div(d.gop, n + 1)), vnd(gia)]); // nhiễu: giữ nguyên; 42 000 : 6; giá bộ truyện
+    buoc(q, `${fmt(gia)} : ${n + 1} = ${fmt(moi)}`); return vnd(moi); } },
+  { dang: "TT", has: "nước ép trái cây bán lẻ giá 14 000 đồng một hộp", right: (q) => {
+    const d = { le: 14000, k: 6, loc: 66000 }; coSo(q, d);
+    const mot = div(d.loc, d.k);
+    assert.deepEqual(q.o.slice(1), [vnd(d.k * d.le - d.loc), vnd(mot), vnd(d.loc - d.le)]); // nhiễu: rẻ hơn của cả lốc; giá mỗi hộp khi mua lốc; 66 000 − 14 000
+    buoc(q, `${fmt(d.le)} − ${fmt(mot)} = ${fmt(d.le - mot)}`); return vnd(d.le - mot); } },
+  { dang: "TT", has: "mua 3 gói bánh thì được tặng thêm 1 gói", right: (q) => {
+    const d = { mua: 3, tra: 66 }; coSo(q, d);
+    const tang = div(d.tra, d.mua); buoc(q, `${d.tra} + ${tang} = ${d.tra + tang}`); return d.tra + tang; } },
+  { dang: "TT", has: "mua một chiếc cặp sách giá 280 000 đồng", right: (q) => {
+    const d = { gia: 280000, co: 70000, tuan: 15000 }; coSo(q, d);
+    const t = range(0, 100).find((k) => d.co + k * d.tuan >= d.gia); buoc(q, `${fmt(d.gia - d.co)} : ${fmt(d.tuan)} = ${t}`); return t; } },
+  { dang: "TT", has: "Minh cần mua 22 quyển vở cùng loại", right: (q) => {
+    const d = { n: 22, a: 9000, b: 10000, moc: 10 }; coSo(q, d);
+    const tra = range(0, d.n).find((p) => p + Math.floor(p / d.moc) >= d.n), A = d.n * d.a, B = tra * d.b, cau = (ch, t) => `Cửa hàng ${ch}, ít hơn ${vnd(t)}`;
+    assert.ok(tra === 20 && A < B, "cửa hàng B: trả tiền 20 quyển là đủ 22 quyển");
+    assert.deepEqual(q.o.slice(1), [cau("B", B - A), cau("A", d.n * d.b - A), cau("B", d.n * d.b - B)]); // nhiễu: chọn nhầm cửa hàng; quên khuyến mãi; so B có và không có khuyến mãi
+    buoc(q, `${fmt(B)} − ${fmt(A)} = ${fmt(B - A)}`); return cau("A", B - A); } },
+  { dang: "TT", has: "Mẹ đưa Hằng tờ 200 000 đồng", right: (q) => {
+    const d = { dua: 200000, kg: 3, gia: 32000, thua: 46000 }; coSo(q, d);
+    const hoa = d.dua - d.thua - d.kg * d.gia; buoc(q, `${fmt(d.dua - d.thua)} − ${fmt(d.kg * d.gia)} = ${fmt(hoa)}`); return hoa; } },
+  { dang: "UB", has: "Cô giáo có 48 quyển vở và 36 chiếc bút bi", right: (q) => {
+    const d = { vo: 48, but: 36 }; coSo(q, d);
+    const g = gcd(d.vo, d.but), phan = (k, v, b) => `${k} phần, mỗi phần ${v} quyển vở và ${b} chiếc bút`;
+    assert.equal(q.o[1], phan(g, d.but / g, d.vo / g)); // nhiễu: đổi chỗ số vở và số bút
+    q.o.slice(2).forEach((o) => { const m = /^(\d+) phần, mỗi phần (\d+) quyển vở và (\d+) chiếc bút$/.exec(o); // nhiễu: chia hết được nhưng chưa nhiều phần nhất
+      assert.ok(m && +m[1] < g && d.vo % +m[1] === 0 && d.but % +m[1] === 0 && +m[2] === d.vo / +m[1] && +m[3] === d.but / +m[1], "nhiễu " + o); });
+    buoc(q, `ƯCLN(${d.vo}, ${d.but}) = ${g}`); return phan(g, d.vo / g, d.but / g); } },
+  { dang: "UB", has: "An chạy mỗi vòng hết 5 phút, Bình chạy mỗi vòng hết 7 phút", right: (q) => {
+    const L = lcm(5, 7); buoc(q, `BCNN(5, 7) = ${L}`, `${L} : 5 = ${L / 5}`); return L / 5; } },
+  { dang: "UB", has: "xếp thành hàng 10 hay hàng 14 đều vừa đủ", right: (q) => {
+    const m = range(100, 150).filter((x) => x % 10 === 0 && x % 14 === 0); assert.equal(m.length, 1);
+    q.o.slice(1).forEach((o) => assert.ok(!m.includes(val(o.split(" ")[0])), "nhiễu " + o)); // 70 là BCNN, ngoài khoảng; 130 chỉ là bội của 10; 126 chỉ là bội của 14
+    buoc(q, `BCNN(10, 14) = ${lcm(10, 14)}`); return m[0] + " bạn"; } },
+  { dang: "UB", has: "mỗi chồng 4 quyển, 6 quyển hay 9 quyển thì chồng cuối cùng đều thiếu 1 quyển", right: (q) => {
+    const m = range(120, 150).filter((x) => [4, 6, 9].every((k) => (x + 1) % k === 0)); assert.equal(m.length, 1);
+    buoc(q, `BCNN(4, 6, 9) = ${lcm(4, 6, 9)}`, `${m[0] + 1} − 1 = ${m[0]}`); return m[0]; } },
+  { dang: "UB", has: "cứ 6 ngày Nam thay nước bể cá một lần, cứ 9 ngày", right: (q) => {
+    const sau = (k) => THU[(1 + k) % 7]; // hôm nay thứ Hai
+    assert.deepEqual(q.o.slice(1), [sau(6 * 9), sau(6 + 9), sau(9)]); // nhiễu: lấy 6 · 9 ngày; 6 + 9 ngày; chỉ tính việc 9 ngày một lần
+    buoc(q, `BCNN(6, 9) = ${lcm(6, 9)}`); return sau(lcm(6, 9)); } },
+  { dang: "UB", has: "Bánh mì bán theo túi 10 chiếc", right: (q) => {
+    const d = { tui: 10, gia1: 20000, goi: 12, gia2: 45000 }; coSo(q, d);
+    const L = lcm(d.tui, d.goi), tien = (L / d.tui) * d.gia1 + (L / d.goi) * d.gia2;
+    buoc(q, `BCNN(${d.tui}, ${d.goi}) = ${L}`, `= ${fmt(tien)}`); return tien; } },
+  { dang: "SN", has: "Thang máy đang dừng ở tầng 4", right: (q) => q.o.map((o) => { // tầng trệt 0, tầng hầm âm
+    const tang = 4; let m;
+    if ((m = /^Thang máy đi (lên|xuống) (\d+) tầng thì dừng ở tầng (−?\d+)\.$/.exec(o))) return tang + (m[1] === "lên" ? 1 : -1) * +m[2] === val(m[3]);
+    if ((m = /^Đi từ tầng (−?\d+) xuống tầng (−?\d+), thang máy phải đi xuống (\d+) tầng\.$/.exec(o))) return val(m[1]) - val(m[2]) === +m[3];
+    if ((m = /^Thang máy đi lên (\d+) tầng rồi đi xuống (\d+) tầng thì dừng ở tầng (−?\d+)\.$/.exec(o))) return tang + +m[1] - +m[2] === val(m[3]);
+    return assert.fail("ý lạ: " + o); }) },
+  { dang: "SN", has: "Đầu tuần mực nước ghi −35 cm", right: (q) => {
+    assert.ok(q.q.includes("dâng lên 60 cm") && q.q.includes("hạ xuống 40 cm")); const v = -35 + 60 - 40;
+    buoc(q, `25 − 40 = ${fmt(v)}`); return v; } },
+  { dang: "SN", has: "Gian hàng của lớp 6A ở hội chợ xuân", right: (q) => {
+    const ngay = [-50, 180, -20], muc = 300; ["lỗ 50 nghìn", "lãi 180 nghìn", "lỗ 20 nghìn", "lãi tất cả 300 nghìn"].forEach((s) => assert.ok(q.q.includes(s), s));
+    const ba = sum(ngay); buoc(q, `= ${ba} (nghìn đồng)`, `${muc} − ${ba} = ${muc - ba}`); return muc - ba; } },
+  { dang: "SN", has: "Trò chơi đố vui gồm 30 câu", right: (q) => {
+    const d = { n: 30, dung: 3, sai: 1, diem: 78 }; coSo(q, d);
+    const m = range(0, d.n).filter((c) => c * d.dung - (d.n - c) * d.sai === d.diem); assert.equal(m.length, 1);
+    buoc(q, `${d.n} − ${d.n - m[0]} = ${m[0]}`); return m[0]; } },
+  { dang: "CV", has: "Bác Tư làm hàng rào cho khu vườn trồng rau", right: (q) => {
+    const d = { dai: 25, rong: 14 }; coSo(q, d); const r = d.dai + 2 * d.rong; // một cạnh dài giáp tường nhà
+    buoc(q, `${d.dai} + ${d.rong} · 2 = ${r}`); return r; } },
+  { dang: "CV", has: "sơn một bức tường hình chữ nhật dài 6 m, cao 4 m", right: (q) => {
+    const S = 6 * 4, cs = 1 * 1, son = S - cs, cong = 20000;
+    const m = [/^Diện tích cả bức tường \(kể cả cửa sổ\) là (\d+) m²\.$/, /^Diện tích cửa sổ là (\d+) m²\.$/, /^Diện tích phần tường cần sơn là (\d+) m²\.$/,
+      /^Nếu tiền công sơn là 20 000 đồng mỗi mét vuông thì tiền công sơn bức tường là ([\d ]+) đồng\.$/].map((re, i) => re.exec(q.o[i]));
+    assert.ok(m.every(Boolean), "chữ các ý: " + q.o);
+    assert.deepEqual([+m[0][1], +m[2][1]], [6 + 4, S + cs]); // ý sai: cộng hai cạnh; cộng thêm cửa sổ thay vì trừ
+    return [S === +m[0][1], cs === +m[1][1], son === +m[2][1], son * cong === val(m[3][1])]; } },
+  { dang: "CV", has: "Một mảnh ruộng có dạng hình bình hành", right: (q) => {
+    const d = { day: 40, cao: 25 }; coSo(q, d); const S = d.day * d.cao;
+    assert.deepEqual(q.o.slice(1), [fmt(S) + " m²", fmt(div(S, 2 * 4)) + " m²", fmt(2 * (d.day + d.cao)) + " m²"]); // nhiễu: chưa chia 4 phần; lấy một nửa như diện tích tam giác; 2 · (40 + 25)
+    buoc(q, `${fmt(S)} : 4 = ${div(S, 4)}`); return fmt(div(S, 4)) + " m²"; } },
+  { dang: "CV", has: "Một bức tranh hình chữ nhật dài 40 cm, rộng 30 cm", right: (q) => {
+    const d = { dai: 40, rong: 30, khung: 5 }; coSo(q, d);
+    const ngoai = (d.dai + 2 * d.khung) * (d.rong + 2 * d.khung), S = ngoai - d.dai * d.rong;
+    buoc(q, `${fmt(ngoai)} − ${fmt(d.dai * d.rong)} = ${fmt(S)}`); return S; } },
+  { dang: "CV", has: "Sân phơi nhà Lan hình chữ nhật dài 5 m, rộng 4 m", right: (q) => {
+    const vien = div(500, 50) * div(400, 50), thung = div(vien, 4), tien = thung * 120000;
+    const m = [/^Diện tích sân phơi là (\d+) m²\.$/, /^Cần (\d+) viên gạch để lát kín sân phơi\.$/, /^Cần mua (\d+) thùng gạch\.$/, /^Tiền mua gạch là ([\d ]+) đồng\.$/].map((re, i) => re.exec(q.o[i]));
+    assert.ok(m.every(Boolean), "chữ các ý: " + q.o);
+    assert.deepEqual([+m[0][1], val(m[3][1])], [2 * (5 + 4), vien * 120000]); // ý sai: chu vi; tính giá một thùng cho mỗi viên
+    return [5 * 4 === +m[0][1], vien === +m[1][1], thung === +m[2][1], tien === val(m[3][1])]; } },
+  { dang: "SL", has: "cưa một thanh gỗ dài thành 10 đoạn", right: (q) => {
+    const d = { doan: 10, phut: 6 }; coSo(q, d); buoc(q, `${d.doan} − 1 = ${d.doan - 1}`); return (d.doan - 1) * d.phut; } },
+  { dang: "SL", has: "Dọc một bên đường dài 150 m", right: (q) => {
+    const k = div(150, 6); assert.deepEqual(q.o.slice(1).map((o) => val(o.split(" ")[0])), [k, k - 1, k + 2]); // nhiễu: bằng số khoảng (quên cây ở một đầu); bớt, thêm nữa
+    return (k + 1) + " cây"; } },
+  { dang: "SL", has: "2 hạt đỏ, 3 hạt vàng, 1 hạt xanh", right: () => {
+    const nhom = ["đỏ", "đỏ", "vàng", "vàng", "vàng", "xanh"]; return range(0, 99).filter((i) => nhom[i % nhom.length] === "đỏ").length; } },
+  { dang: "SL", has: "ba ngày Chủ nhật là ngày chẵn", right: () => {
+    const kq = new Set(); // mọi tháng 28–31 ngày, mọi ngày Chủ nhật đầu tiên: tháng nào có đúng ba Chủ nhật là ngày chẵn thì ngày 20 là thứ mấy
+    for (let dai = 28; dai <= 31; dai++) for (let cn = 1; cn <= 7; cn++) if (range(cn, dai).filter((x) => (x - cn) % 7 === 0 && x % 2 === 0).length === 3) kq.add(THU[(20 - cn) % 7]);
+    assert.equal(kq.size, 1, "mọi tháng thoả đề cho cùng một đáp án"); return [...kq][0]; } }
+];
+own.push(...TT);
+// dòng dò lộ của tests/soat-nhap.js đã xem tay (Phiên 9ae): số một, hai chữ số trong lời giải, đề bài là đại lượng khác hẳn đáp án câu kia
+const DA_XEM = [
+  "ck1-ngau-nhien#84 → ck1-ngau-nhien#10: 8", "ck1-ngau-nhien#84 → ck1-ngau-nhien#39: 8", "ck1-ngau-nhien#75 → ck1-ngau-nhien#17: 6",
+  "ck1-ngau-nhien#76 → ck1-ngau-nhien#17: 6", "ck1-ngau-nhien#87 → ck1-ngau-nhien#17: 6", "ck1-ngau-nhien#87 → ck1-ngau-nhien#24: 16",
+  "ck1-ngau-nhien#70 → ck1-ngau-nhien#56: 4", "ck1-ngau-nhien#79 → ck1-ngau-nhien#56: 4", "ck1-ngau-nhien#1 → ck1-ngau-nhien#62: 11",
+  "ck1-ngau-nhien#10 → ck1-ngau-nhien#62: 11", "ck1-ngau-nhien#7 → ck1-ngau-nhien#71: 7", "ck1-ngau-nhien#29 → ck1-ngau-nhien#71: 7",
+  "ck1-ngau-nhien#37 → ck1-ngau-nhien#79: 27"
+];
+assert.ok(DA_XEM.length > 0);
 
 let n = 0;
 const run = (id, qs, checks) => {
@@ -365,13 +507,56 @@ for (const [id, checks] of [["toan6-ck1-de1", de1], ["toan6-ck1-de2", de2]]) {
 const pool = bank(POOL), mine = pool.questions.filter((q) => q.src === POOL);
 run(POOL, mine, own);
 
+/* ---------- chủ đề “Toán thực tế, suy luận”: số câu, dạng × mức, dạng câu, cách viết số, dò lộ ---------- */
+const ttQ = mine.slice(-TT.length);
+assert.ok(ttQ.every((q) => q.topic === TT_CHU_DE) && mine.filter((q) => q.topic === TT_CHU_DE).length === TT.length, "30 câu của chủ đề đứng cuối phần câu riêng");
+assert.equal(TT.length, 30);
+// lời giao việc: [Hiểu, Vận dụng] của sáu dạng, tổng 15 – 15, không câu Biết (ô Biết của chủ đề là 0)
+const BANG = { CD: [2, 4], TT: [3, 2], UB: [3, 3], SN: [2, 2], CV: [3, 2], SL: [2, 2] };
+Object.entries(BANG).forEach(([k, v]) => assert.deepEqual([2, 3].map((l) => TT.filter((c, i) => c.dang === k && ttQ[i].lv === l).length), v, "dạng " + k + ": số câu Hiểu, Vận dụng"));
+assert.equal(TT.filter((c) => !BANG[c.dang]).length, 0);
+const dang = (t) => ttQ.filter((q) => q.type === t).length;
+assert.ok(dang("num") >= 15 && dang("tf4") <= 4 && dang("num") + dang("mc") + dang("tf4") === 30, "dạng câu: ít nhất 15 câu trả lời bằng số, nhiều nhất 4 câu đúng/sai 4 ý, còn lại nhiều lựa chọn");
+ttQ.filter((q) => q.type === "num").forEach((q) => assert.ok(Number.isInteger(q.ans) && String(Math.abs(q.ans)).length <= 8 && q.unit && !q.tol, "đáp số nguyên, không quá 8 chữ số, có đơn vị: " + q.q.slice(0, 40)));
+ttQ.forEach((q) => [q.q, q.x].concat(q.o || []).forEach((t) => assert.ok(!/\d{4}/.test(t), "số từ 1 000 ngăn hàng nghìn bằng khoảng trắng: " + t.slice(0, 60))));
+/* Dò lộ: lượt “Ôn chủ đề” rút 10 trong 30 câu của chủ đề nên hai câu bất kì của chủ đề có thể cùng hiện; đề trộn rút 2 câu của chủ đề cùng
+   23 câu khác của kho. Đáp án là số (câu trả lời bằng số; lựa chọn đúng chỉ gồm số và đơn vị) tìm ở vị trí kết quả (sau “=”, “là”,
+   “bằng”, “được”; không đứng trước dấu phép tính) trong đề bài, lựa chọn, lời giải của câu kia; đáp án bằng chữ tìm nguyên cụm. Giữa hai
+   câu của chủ đề xét mọi đáp án; giữa câu của chủ đề và câu khác của kho chỉ xét đáp án từ 3 kí tự (mục 3.3 của docs/KE-HOACH-NOI-DUNG.md). */
+const gopSo = (s) => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, "$1").replace(/−/g, "-");
+const chuCua = (q) => gopSo([q.q].concat(q.o || [], q.l || [], q.r || [], [q.x || ""]).join(" ¦ "));
+const viTriKq = (t) => [...t.matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s*(-?\d+)(?!\d)(?!\s*[·:+×*\/^⁰¹²³⁴⁵⁶⁷⁸⁹-])/g)].map((m) => +m[1]);
+const LA_SO = /^-?\d+( (đồng|m²|cm²|cm|m|bạn|cây))?$/;
+const dapSo = (q) => (q.type === "num" ? [q.ans] : q.type === "fill" && /^-?\d+$/.test(gopSo(q.ans[0])) ? [+gopSo(q.ans[0])] : q.type === "mc" && LA_SO.test(gopSo(q.o[0])) ? [+gopSo(q.o[0]).split(" ")[0]] : []);
+const dapChu = (q) => (q.type === "mc" && !LA_SO.test(gopSo(q.o[0])) ? [gopSo(q.o[0]).toLowerCase()] : []);
+const lo = (A, B, tu3) => { // đáp án của câu A có trong chữ của câu B: các chỗ tìm thấy
+  const kq = viTriKq(chuCua(B));
+  return dapSo(A).filter((v) => (!tu3 || String(v).length >= 3) && kq.includes(v)).map(String)
+    .concat(tu3 ? [] : dapChu(A).filter((c) => chuCua(B).toLowerCase().includes(c)));
+};
+// bộ dò tự thử: lời giải có đáp án câu kia ở vị trí kết quả thì bắt được; số đứng trước dấu phép tính, số trong đề bài không phải kết quả thì không
+{
+  const A = { type: "num", ans: 345000 }, B = (x) => ({ type: "mc", q: "Mua 345 000 đồng hàng.", o: ["a", "b"], x });
+  assert.deepEqual(lo(A, B("Số tiền là 6 · 20 000 + 5 · 45 000 = 345 000 (đồng)."), false), ["345000"]);
+  assert.deepEqual(lo(A, B("Ta có 345 000 · 2 = 690 000 và 345 000 − 5 = 344 995."), false), []);
+  assert.deepEqual(lo({ type: "mc", o: ["Thứ Sáu", "Thứ Ba"] }, B("Thêm 4 ngày là thứ Sáu."), false), ["thứ sáu"]);
+  assert.deepEqual(lo({ type: "num", ans: 54 }, B("Vậy = 54 (phút)."), true), []); // với câu khác của kho chỉ xét đáp án từ 3 kí tự
+}
+const loLo = [];
+const xetLo = (A, B, tu3) => { if (A !== B) lo(A, B, tu3).forEach((v) => loLo.push(`${B.src}#${mine.indexOf(B) + 1 || "?"} → ${A.src}#${mine.indexOf(A) + 1 || "?"}: ${v}`)); };
+ttQ.forEach((A) => ttQ.forEach((B) => xetLo(A, B, false)));
+const khac = pool.questions.filter((q) => q.topic !== TT_CHU_DE);
+ttQ.forEach((A) => khac.forEach((B) => { xetLo(A, B, true); xetLo(B, A, true); }));
+assert.deepEqual(loLo, [], "đáp án lộ ở câu khác rút được cùng lúc");
+
 /* ---------- mức độ và ma trận ---------- */
 assert.ok(pool.questions.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz, M = pool.pool.matrix, cells = Object.values(M);
 assert.ok(cells.every(Array.isArray), "ma trận ghi theo [Biết, Hiểu, Vận dụng]");
-assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
+assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [9, 8, 8], "ma trận 9 Biết, 8 Hiểu, 8 Vận dụng");
+assert.deepEqual(M[TT_CHU_DE], [0, 1, 1], "mỗi đề trộn có 1 câu Hiểu, 1 câu Vận dụng của chủ đề Toán thực tế, suy luận");
 // mỗi ô có ít nhất gấp đôi số câu ô đó rút; câu riêng nào cũng nằm trong một ô có số câu của ma trận
 Object.entries(M).forEach(([t, v]) => v.forEach((k, i) => { const have = pool.questions.filter((q) => q.topic === t && q.lv === i + 1).length; assert.ok(have >= 2 * k, `ô (${t}, mức ${i + 1}) rút ${k} câu mà kho chỉ có ${have}`); }));
 mine.forEach((q, i) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${POOL}#${i + 1}: ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
@@ -384,11 +569,11 @@ for (let k = 0; k < 400; k++) {
   const d = Quiz.draw(pool);
   assert.equal(d.notes.length, 0, "rút thử có ghi chú: " + d.notes.join("; "));
   assert.equal(d.questions.length, 25);
-  assert.deepEqual([1, 2, 3].map((l) => d.questions.filter((q) => q.lv === l).length), [10, 8, 7]);
+  assert.deepEqual([1, 2, 3].map((l) => d.questions.filter((q) => q.lv === l).length), [9, 8, 8]);
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => d.questions.filter((q) => q.topic === t && q.lv === l).length), v, "rút đúng ma trận ở chủ đề " + t));
   const e = d.questions.filter((q) => q.type === "essay").length; assert.ok(e <= 2, "một lần rút có " + e + " câu tự luận"); essays += e;
   d.questions.forEach((q) => seen.add(Quiz.key(q)));
 }
 assert.ok(mine.every((q) => seen.has(Quiz.key(q))), "400 lần rút thử phải gặp đủ các câu riêng");
-console.log(n, "câu đã tính lại (50 câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + pool.questions.length + " câu; trung bình " + (essays / 400).toFixed(2) + " câu tự luận mỗi lần rút.");
+console.log(n, "câu đã tính lại (50 câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên, trong đó " + TT.length + " câu " + TT_CHU_DE + "); kho " + pool.questions.length + " câu; trung bình " + (essays / 400).toFixed(2) + " câu tự luận mỗi lần rút.");
 console.log("MATH OK");
