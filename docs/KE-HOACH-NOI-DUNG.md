@@ -17,7 +17,7 @@ Phần dự trù chi phí và giá bán nằm ở tài liệu riêng của chủ
 
 ## 1. Hiện trạng (kiểm kê ngày 16/12/2026)
 
-Kho đề trên `main` sau PR #473 và Phiên RS10 (PR #474), đếm bằng `node tests/kiem-tra-de.js` và theo mã đề; cần số mới thì chạy lại lệnh đó. Khối nào xong kì nào, phiên nào đang chờ: bảng “Tiến độ” ở mục 1 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). Ngày thi từng khối: mục 3 của [TINH-NANG.md](TINH-NANG.md).
+Kho đề trên `main` sau PR #473 và Phiên RS10 (PR #474), đếm bằng `node tests/kiem-tra-de.js` và theo mã đề (dòng lớp 6 tính cả 30 câu riêng của Phiên 9ae, PR #482); cần số mới thì chạy lại lệnh đó. Khối nào xong kì nào, phiên nào đang chờ: bảng “Tiến độ” ở mục 1 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). Ngày thi từng khối: mục 3 của [TINH-NANG.md](TINH-NANG.md).
 
 Cả kho: 560 đề cố định, 230 đề ngẫu nhiên, 18 671 câu (kể cả 15 câu của đề thử nghiệm `thunghiem6-dang-cau-moi`). Mỗi ô ghi số môn và số câu của kì (câu của đề cố định cộng câu riêng của đề ngẫu nhiên):
 
@@ -25,7 +25,7 @@ Cả kho: 560 đề cố định, 230 đề ngẫu nhiên, 18 671 câu (kể c�
 |---|---|---|---|---|---|---|---|
 | 4 | có | 2 môn · 203 câu | 7 môn · 491 | 2 môn · 233 | 7 môn · 686 | — | 1 613 |
 | 5 | có (PR #344) | 2 môn · 203 | 7 môn · 478 | 2 môn · 247 | 7 môn · 698 | — | 1 626 |
-| 6 | có | 8 môn · 581 | 8 môn · 553 | 8 môn · 634 | 8 môn · 646 | — | 2 414 |
+| 6 | có | 8 môn · 581 | 8 môn · 583 | 8 môn · 634 | 8 môn · 646 | — | 2 444 |
 | 7 | có (PR #414) | 8 môn · 529 | 8 môn · 575 | 8 môn · 592 | 8 môn · 564 | — | 2 260 |
 | 8 | có (PR #439) | 8 môn · 524 | 8 môn · 581 | 8 môn · 589 | 8 môn · 601 | — | 2 295 |
 | 9 | có (PR #258) | 8 môn · 524 | 8 môn · 525 | 8 môn · 607 | 8 môn · 654 | vào 10: Toán 10 đề, Ngữ văn 6 đề · 209 | 2 519 |
