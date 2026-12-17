@@ -22,7 +22,7 @@
 // chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba và không dưới một phần sáu số câu nhiều lựa chọn, không là lựa chọn
 // duy nhất có chữ của nhãn chủ đề, ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có, rút thử (đúng ma trận; đã làm hết
 // một đề cố định thì không gặp lại câu của đề đó), đề bài không trùng, dò lộ đáp án giữa mọi cặp câu rút được cùng lúc (đã xem ghi ở
-// DA_XEM), đề bài không gần trùng câu của 7-khtn.js, 8-khtn.js, 12-sinhhoc.js, 12-ktpl.js, 10-ktpl.js, 8-gdcd.js (cặp hai âm tiết chung). Có
+// DA_XEM), đề bài không gần trùng câu của 10-sinhhoc.js, 12-sinhhoc.js, 7-khtn.js, 8-khtn.js, 10-ktpl.js, 12-ktpl.js, 8-gdcd.js, 9-gdcd.js (cặp hai âm tiết chung). Có
 // sách ở ../OnUp-Book thì so mọi trường chữ với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng; DO_SACH=1 in chuỗi 6 từ) và với câu của
 // mọi kho khác (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 6 từ).
 // Chạy: node tests/sinhhoc-ktpl11-gk2.js → in MATH OK.
@@ -122,6 +122,23 @@ const CUNG_PHAN_XA = [["Thụ thể cảm giác", "Bộ phận tiếp nhận kí
   ["Đường dẫn truyền li tâm"], ["Cơ quan đáp ứng (cơ, tuyến)", "Bộ phận đáp ứng (cơ, tuyến)"]];
 const BIEN_THAI = (cot) => { if (cot.includes("Nhộng")) return "biến thái hoàn toàn"; assert.ok(cot.some((t) => / non$/.test(t)), "vòng đời không nhộng phải có giai đoạn con non"); return "biến thái không hoàn toàn"; };
 const TEN_SYNAPSE = { "túi chứa chất chuyển giao thần kinh": "các túi", "màng trước synapse": "màng trước", "thụ thể ở màng sau synapse": "thụ thể" };
+/* HUONG_DONG: các kiểu hướng động theo tác nhân (Bài 15) và dấu hiệu nhận ra tác nhân trong đề; mọc về phía tác nhân là hướng động dương, mọc
+   tránh xa là âm. UNG_DONG: hai kiểu ứng động theo sinh trưởng, hai kiểu theo tác nhân mà sách kể (quang ứng động, nhiệt ứng động). HORMONE: hormone thực vật (Bài 20: nhóm kích thích, nhóm ức chế sinh trưởng), hormone ở động vật
+   (Bài 22: động vật có xương sống, côn trùng), viết như sách; VAI_TRO: vai trò theo sách mà đề dùng. TAP_TINH: hai loại tập tính, các dạng tập
+   tính (tập tính xã hội gồm thứ bậc, hợp tác, vị tha), các hình thức học tập (Bài 18), mỗi hình thức kèm dấu hiệu nhận ra trong đề. */
+const HUONG_DONG = { sáng: /ánh sáng/, "trọng lực": /trọng lực/, nước: /nguồn nước|chỗ ẩm/, hoá: /muối|phân bón|chất khoáng|kim loại nặng/, "tiếp xúc": /chạm vào|đụng vào/ };
+const tacNhan = (s) => { const k = Object.keys(HUONG_DONG).filter((h) => HUONG_DONG[h].test(s)); assert.equal(k.length, 1, "đề cho đúng một tác nhân của hướng động"); return k[0]; };
+const UNG_DONG = ["ứng động sinh trưởng", "ứng động không sinh trưởng", "quang ứng động", "nhiệt ứng động"];
+const HORMONE = { "kích thích sinh trưởng": ["auxin", "gibberellin", "cytokinin"], "ức chế sinh trưởng": ["abscisic acid", "ethylene"],
+  "động vật có xương sống": ["GH", "thyroxine", "testosterone", "estrogen"], "côn trùng": ["ecdysone", "juvenile"] };
+const VAI_TRO = { auxin: ["ra rễ", "ưu thế ngọn", "ức chế chồi bên"], gibberellin: ["kéo dài thân", "tăng chiều dài lóng", "nảy mầm"], cytokinin: ["tạo chồi", "chồi bên phát triển"],
+  "abscisic acid": ["ngủ nghỉ", "đóng khí khổng"], ethylene: ["thể khí", "chín quả"],
+  GH: ["phân chia", "tăng kích thước", "xương dài"], thyroxine: ["chuyển hoá", "hệ thần kinh"], testosterone: ["dậy thì ở nam", "cơ bắp"], estrogen: ["dậy thì ở nữ"] };
+const TAP_TINH = { loai: ["bẩm sinh", "học được"], dang: ["kiếm ăn", "bảo vệ lãnh thổ", "di cư", "sinh sản", "xã hội", "thứ bậc", "hợp tác", "vị tha"],
+  hoc: { "quen nhờn": /thôi phản ứng|vô hại/, "in vết": /ngay sau khi (?:sinh|nở)|đi theo vật đầu tiên/, "học nhận biết không gian": /đường về|vị trí tổ/,
+    "điều kiện hoá đáp ứng": /chuông|bật đèn/, "điều kiện hoá hành động": /thưởng|khen/, "học xã hội": /quan sát [^.]*(?:mẹ|con khác|bầy)/, "giải quyết vấn đề": /chồng các thùng|lần đầu gặp/ } };
+const hinhThucHoc = (s) => { const k = Object.keys(TAP_TINH.hoc).filter((h) => TAP_TINH.hoc[h].test(s)); assert.equal(k.length, 1, "đề cho dấu hiệu của đúng một hình thức học tập"); return k[0]; };
+const hoa = (s) => s[0].toUpperCase() + s.slice(1);
 
 /* ---------- GDKT&PL: bảng theo sách in năm 2026 ----------
    TUOI: tuổi để bầu cử, ứng cử (Hiến pháp), biểu quyết khi Nhà nước trưng cầu ý dân (Luật Trưng cầu ý dân), Bài 13–14. TI_LE_NU: phụ nữ ít
@@ -134,6 +151,9 @@ const TI_LE_NU = 35;
 const CO_QUAN_BAU = ["đại biểu Quốc hội", "đại biểu Hội đồng nhân dân tỉnh", "đại biểu Hội đồng nhân dân xã"];
 const BO_PHIEU = ["Xem tên mình trong danh sách cử tri", "Đến nơi bỏ phiếu, xuất trình thẻ cử tri", "Nhận phiếu bầu, tự viết phiếu", "Bỏ phiếu vào hòm phiếu"];
 const VIEC_KHAC = ["Nộp đơn xin tự ứng cử", "Kiểm phiếu, công bố kết quả", "Niêm yết danh sách cử tri"];
+// LUAT, CO_QUAN: tên luật, cơ quan mà kho dùng, viết đúng như sách in năm 2026 (có OnUp-Book thì đối chiếu với chữ của cuốn)
+const LUAT = ["Hiến pháp", "Luật Bầu cử đại biểu Quốc hội và đại biểu Hội đồng nhân dân", "Luật Trưng cầu ý dân", "Luật Bình đẳng giới", "Luật Tín ngưỡng, tôn giáo"];
+const CO_QUAN = ["Quốc hội", "Hội đồng nhân dân", "Uỷ ban nhân dân", "Chính phủ", "Toà án nhân dân", "Uỷ ban bầu cử", "Mặt trận Tổ quốc Việt Nam"];
 
 /* ---------- hình ---------- */
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -332,7 +352,31 @@ const CHECKS = [
     coX(q, "đó là " + bt("(2)"));
     // biến thái hoàn toàn: ấu trùng khác hẳn con trưởng thành, phải qua nhộng; không hoàn toàn: con non lột xác nhiều lần, dần giống con trưởng thành
     return [bt("(1)") === "biến thái hoàn toàn", bt("(2)") === "biến thái hoàn toàn", bt("(2)") === "biến thái không hoàn toàn", null]; } },
+  { id: "sh1", has: "Tua cuốn của cây chanh leo", right: (q) => {
+    q.o.forEach((o) => assert.ok(Object.keys(HUONG_DONG).some((h) => o === "Hướng " + h) || UNG_DONG.includes(o.toLowerCase()), "lựa chọn là tên một kiểu hướng động, ứng động: " + o));
+    return "Hướng " + tacNhan(q.q); } },
+  { id: "sh1", has: "Ở người, hormone nào kích thích tế bào phân chia", right: (q) => {
+    assert.deepEqual(q.o.map((o) => o.toLowerCase()).sort(), HORMONE["động vật có xương sống"].map((h) => h.toLowerCase()).sort(), "lựa chọn là bốn hormone của Bài 22");
+    const hop = HORMONE["động vật có xương sống"].filter((h) => VAI_TRO[h].every((v) => q.q.includes(v)));
+    assert.equal(hop.length, 1, "đúng một hormone có mọi vai trò mà đề nêu"); return hoa(hop[0]); } },
+  { id: "sh1", has: "Bạn Ngân ghi vào sổ tay vài điều về hormone thực vật", right: (q) => {
+    const co = (h, v) => VAI_TRO[h].includes(v);
+    assert.ok(/^Abscisic acid tích luỹ nhiều ở hạt, chồi đang ngủ nghỉ\.$/.test(q.o[0]) && /^Ethylene là hormone thực vật tồn tại ở thể khí\.$/.test(q.o[1]) && /^Auxin kích thích chồi bên phát triển/.test(q.o[2]) && /^Cytokinin phối hợp với auxin/.test(q.o[3]), "bốn ý như đã kiểm");
+    return [co("abscisic acid", "ngủ nghỉ"), co("ethylene", "thể khí"), co("auxin", "chồi bên phát triển"), co("cytokinin", "tạo chồi")]; } },
+  { id: "sh1", has: "cành giâm hoa hồng nhanh ra rễ", right: (q) => {
+    const tv = [...HORMONE["kích thích sinh trưởng"], ...HORMONE["ức chế sinh trưởng"]], dung = tv.filter((h) => VAI_TRO[h].includes("ra rễ")); assert.equal(dung.length, 1);
+    q.o.forEach((o) => assert.equal(tv.filter((h) => o.includes(h)).length, 1, "mỗi lựa chọn dùng đúng một hormone thực vật: " + o));
+    return q.o.find((o) => o.includes(dung[0])); } },
+  { id: "sh1", has: "Khỉ con trong vườn thú quan sát khỉ mẹ", right: (q) => { q.o.forEach((o) => assert.ok(TAP_TINH.hoc[o.toLowerCase()], "lựa chọn là một hình thức học tập: " + o)); return hoa(hinhThucHoc(q.q)); } },
+  { id: "sh1", has: "con đực đầu đàn được ăn trước", right: (q) => {
+    q.o.forEach((o) => { const m = y(o, /^Tập tính (.+?)(?: \((.+)\))?$/); assert.ok(TAP_TINH.dang.some((d) => m[1].startsWith(d)) && (!m[2] || TAP_TINH.dang.includes(m[2])), "lựa chọn là một dạng tập tính: " + o); });
+    assert.ok(/đầu đàn/.test(q.q) && /nhường/.test(q.q), "tình huống có con đầu đàn, các con khác nhường"); return "Tập tính xã hội (thứ bậc)"; } },
   // ---- Sinh học, Đề 2 ----
+  { id: "sh2", has: "Rễ cây mọc tránh xa vùng đất có nồng độ muối", right: (q) => {
+    q.o.forEach((o) => assert.ok(/^hướng (?:sáng|trọng lực|nước|hoá|tiếp xúc) (?:dương|âm)$/.test(o) || UNG_DONG.includes(o), "lựa chọn là tên một kiểu hướng động, ứng động: " + o));
+    return "hướng " + tacNhan(q.q) + (/tránh xa/.test(q.q) ? " âm" : " dương"); } },
+  { id: "sh2", has: "giúp con vật thôi phản ứng với một kích thích vô hại", right: (q) => { q.o.forEach((o) => assert.ok(TAP_TINH.hoc[o.toLowerCase()], "lựa chọn là một hình thức học tập: " + o)); return hoa(hinhThucHoc(q.q)); } },
+  { id: "sh2", has: "Anh Lâm dạy chú chó con đi vệ sinh đúng chỗ", right: (q) => { q.o.forEach((o) => assert.ok(TAP_TINH.hoc[o.toLowerCase()], "lựa chọn là một hình thức học tập: " + o)); return hoa(hinhThucHoc(q.q)); } },
   { id: "sh2", has: "sơ đồ các bộ phận của một cung phản xạ", right: (q) => {
     const c = docThangBac(q.svg, "cung phản xạ"), k = c.indexOf("(?)"); assert.equal(c.length, CUNG_PHAN_XA.length, "đủ năm bộ phận");
     c.forEach((t, i) => i === k || assert.ok(CUNG_PHAN_XA[i].includes(t), "ô " + (i + 1) + " đúng thứ tự của cung phản xạ: " + t));
@@ -462,6 +506,33 @@ KT.kho.forEach((q) => chu(q).forEach((s) => {
   });
 }));
 
+// Sinh học: tên hướng động, ứng động, hormone, dạng tập tính, hình thức học tập theo bảng (không dùng tên của sách cũ: hướng đất, hướng quang,
+// ứng động sức trương, học ngầm, học khôn…; không nhắc hormone ngoài phạm vi)
+{
+  const HM = Object.values(HORMONE).flat().map((h) => h.toLowerCase()), CU = /(?<![\p{L}])(?:hướng đất|hướng địa|hướng quang|hướng thuỷ|hướng nhiệt|ứng động sức trương|ứng động tổn thương|học ngầm|học khôn|học liên hệ|florigen|kinetin|AIA|IAA|insulin|adrenaline|progesterone|FSH|LH|prolactin)(?![\p{L}])/iu;
+  SH.kho.forEach((q) => chu(q).forEach((s) => {
+    const at = ten.get(q) + ": ";
+    assert.ok(!CU.test(s), at + "tên khác sách in năm 2026 hoặc ngoài phạm vi: " + s);
+    [...s.matchAll(/(?<![\p{L}])hướng (\p{L}+(?: \p{L}+)?) (dương|âm)(?![\p{L}])/giu)].forEach((m) => assert.ok(Object.keys(HUONG_DONG).includes(m[1].toLowerCase()), at + "kiểu hướng động không có trong HUONG_DONG: " + m[0]));
+    [...s.matchAll(/(?<![\p{L}])ứng động (không sinh trưởng|sinh trưởng|\p{L}+ \p{L}+)/giu)].forEach((m) => assert.ok(/^(?:không sinh trưởng|sinh trưởng)$/.test(m[1]) || !/^(?:sức|tổn|nở|cụp|quấn)/.test(m[1]), at + "kiểu ứng động không có trong UNG_DONG: " + m[0]));
+    [...s.matchAll(/(?<![\p{L}])hormone ([A-Za-z]+(?: acid)?)(?![\p{L}])/gu)].forEach((m) => assert.ok(HM.includes(m[1].toLowerCase()) || /^(?:nào|này|đó|thực|sinh|ở|của|có|được|là|và|trong|ngoại|tổng|tác|ảnh|gây|kích|ức|giúp|làm|tăng)$/.test(m[1]), at + "hormone không có trong HORMONE: " + m[0]));
+    [...s.matchAll(/(?<![\p{L}])[Tt]ập tính (\p{L}+(?: \p{L}+){0,3})/gu)].forEach((m) => assert.ok([...TAP_TINH.loai, ...TAP_TINH.dang].some((d) => m[1].startsWith(d)) || /^(?:nào|này|đó|ở|của|là|giúp|có|được|động vật|thường|khác|mới|của)(?: |$)/.test(m[1]), at + "dạng tập tính không có trong TAP_TINH: " + m[0]));
+  }));
+}
+// GDKT&PL: tên luật, cơ quan theo bảng; có OnUp-Book thì mọi tên trong bảng có trong chữ của sách GDKT&PL 11
+{
+  const BK = path.join(BOOK, "lop-11", KT.sach, "chu.txt"), sach = fs.existsSync(BK) ? " " + fs.readFileSync(BK, "utf8").replace(/\s+/g, " ") + " " : null;
+  if (sach) [...LUAT, ...CO_QUAN].forEach((t) => assert.ok(sach.includes(t), "“" + t + "” không có trong chữ của sách GDKT&PL 11"));
+  KT.kho.forEach((q) => chu(q).forEach((s) => {
+    const at = ten.get(q) + ": ";
+    [...s.matchAll(/(?<![\p{L}])(?:Bộ luật|Luật) \p{Lu}[^,.;:?]*/gu)].forEach((m) => assert.ok(LUAT.some((l) => m[0].startsWith(l)), at + "tên luật không có trong LUAT: " + m[0]));
+    assert.ok(!/(?<![\p{L}])(?:UBND|HĐND|MTTQ|Ủy ban|Tòa án|Hội đồng bầu cử quốc gia|[Tt]ổ bầu cử|[Bb]an bầu cử)(?![\p{L}])/u.test(s), at + "tên cơ quan viết tắt hoặc sách không có: " + s);
+    [...s.matchAll(/(?<![\p{L}])(Uỷ ban|Hội đồng|Toà án|Ban|Tổ|Mặt trận) (\p{Lu}?\p{L}+(?: \p{L}+){0,3})/gu)].forEach((m) => {
+      if (/^(?:Uỷ ban|Hội đồng|Toà án)$/.test(m[1]) || /^(?:bầu cử)/.test(m[2])) assert.ok(CO_QUAN.some((c) => m[0].startsWith(c)) || /^Hội đồng Thẩm phán/.test(m[0]), at + "tên cơ quan không có trong CO_QUAN: " + m[0]);
+    });
+  }));
+}
+
 /* ---------- lời dặn, mức độ, ma trận ---------- */
 MON.forEach((m) => {
   const M = m.M, cells = Object.values(M), CHU_DE = m.BAI.map((b) => b[0]);
@@ -555,9 +626,9 @@ MON.forEach((m) => {
 
 /* ---------- đề bài không gần trùng câu của các kho cùng nội dung ----------
    Cặp hai âm tiết liền nhau (Rút ra N25; như tests/vatli-hoahoc10-gk2.js): đề bài cùng các lựa chọn có từ 4 cặp chung với một câu của
-   7-khtn.js (cảm ứng, tập tính, sinh trưởng và phát triển ở sinh vật), 8-khtn.js (hệ thần kinh, hormone), 12-sinhhoc.js (cả câu “Lớp 11 · …”
-   của đề thi thử), 12-ktpl.js (cả câu “Lớp 11 · …”), 10-ktpl.js (pháp luật, Hiến pháp), 8-gdcd.js (các dân tộc) và số cặp chung từ một nửa số
-   cặp của câu ít cặp hơn thì báo. Không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm
+   10-sinhhoc.js, 12-sinhhoc.js (cả câu “Lớp 11 · …” của đề thi thử), 7-khtn.js (cảm ứng, tập tính, sinh trưởng và phát triển ở sinh vật),
+   8-khtn.js (hệ thần kinh, hormone), 10-ktpl.js (pháp luật, Hiến pháp), 12-ktpl.js (cả câu “Lớp 11 · …”), 8-gdcd.js (các dân tộc), 9-gdcd.js
+   (vi phạm pháp luật) và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm
    chung của đề (CUM) và cặp có ở từ 3% số câu của các file đem so. */
 {
   const CUM = ["mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "trình bày lời giải", "bạn hãy đọc tình huống và trả lời câu hỏi", "theo quy định của pháp luật",
@@ -566,7 +637,7 @@ MON.forEach((m) => {
     "hội đồng nhân dân", "danh sách cử tri", "bình đẳng giới", "dân tộc thiểu số"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
-  const FILE = ["7-khtn.js", "8-khtn.js", "12-sinhhoc.js", "12-ktpl.js", "10-ktpl.js", "8-gdcd.js"];
+  const FILE = ["10-sinhhoc.js", "12-sinhhoc.js", "7-khtn.js", "8-khtn.js", "10-ktpl.js", "12-ktpl.js", "8-gdcd.js", "9-gdcd.js"];
   const ca = BANKS.filter((b) => FILE.includes(b.file)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ q, id: b.id }))), df = {};
   const tat = ca.map((x) => x.q).concat(MON.flatMap((m) => m.kho));
   tat.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
