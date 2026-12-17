@@ -1,4 +1,4 @@
-# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026; kiểm thử thiết kế UI3, Logo, khung Phiên UX29 và Phiên UI3b ngày 16/12/2026)
+# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026; kiểm thử thiết kế UI3, Logo, khung Phiên UX29 và Phiên UI3b ngày 16/12/2026; chủ app chốt đề mẫu “Thử nghiệm”, phạm vi UI3b ngày 17/12/2026)
 
 Bản 3.x đã làm xong UX9–UX15; UX13 không làm. Kiểm thử thiết kế ghi ở mục 6 của [CAI-TIEN-UX-3X.md](CAI-TIEN-UX-3X.md). Bản 4.x là kết quả đợt UAT định kì đầu tiên, chạy theo bộ persona ba cấp ở [PERSONA.md](PERSONA.md). Đợt này trả lời ba câu hỏi:
 - một giao diện có hợp cả con 9 tuổi lẫn con 17 tuổi không;
@@ -28,7 +28,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X96, n
 | **UX27** · Một tên cho mỗi thứ trong tài khoản gia đình | X83 | Mẹ Hạnh, chủ app | nhỏ | **chủ app chọn 11/12/2026**: vai ghi “Phụ huynh”, sau này có thể thêm “Giáo viên”; khung K1–K4; đã làm ở PR #431, kiểm thử thiết kế 12/12/2026: đạt (mục 6) |
 | **UX28** · Báo câu sai có người nhận, có hồi âm | X84 | con, bố mẹ, chủ app | vừa | **chủ app chọn 11/12/2026**, cả năm ý; khung M1–M6; đã làm ở PR #434, kiểm thử thiết kế 12/12/2026: đạt (mục 6); chủ app chạy `supabase/cap-nhat-ux28.sql` |
 | **UX29** · Chủ đề ít câu; một từ cho mỗi thứ | X85, X89; X95, X96 (từ kiểm thử UI3, Logo) | mọi cấp; An, Linh (đề thi thử) | vừa | **PO chọn 16/12/2026** (chủ app giao chốt các điểm còn chờ); PD vẽ khung H1–H4, viết lời giao việc ngày 16/12/2026 (mục 4 của KE-HOACH-PHAT-TRIEN-ONUP.md); chủ app mở phiên code sau Phiên 9ad, Merge trước 31/1/2027 |
-| **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); không gấp: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử) |
+| **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); sửa cả bốn bài ôn dạng trang (chủ app duyệt 17/12/2026); không gấp: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -1172,13 +1172,18 @@ Xong khi:
 - Các bước đang có của `tests/e2e.js` đếm chủ đề, ghi “bài ôn” cho bộ ôn, đọc dòng `#qzRecap` hay thẻ đã ôn sửa theo chữ, số mới; 360px sáng, tối `audit` sạch; `tests/supabase/cloud-e2e.js` in CLOUD E2E OK (báo cáo tuần, thẻ của con).
 - Chi tiết vào mục 9 của docs/TINH-NANG.md (9.7, 9.11, 9.15, 9.17, 9.22), bước kiểm thử vào mục 4 của tests/README.md; CLAUDE.md thêm `Quiz.TOPIC_MIN`, quy tắc “bộ ôn” (trỏ bảng từ ở mục 2 của file này), `nb()` giữ liền “Bài N” và khoảng số (kiểm thử đọc chữ bỏ U+2060).
 
-#### Phiên UI3b · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG (X92–X94; PD tìm ra khi kiểm thử thiết kế UI3, Logo, 16/12/2026)
+#### Phiên UI3b · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG (X92–X94; PD tìm ra khi kiểm thử thiết kế UI3, Logo, 16/12/2026; cả bốn bài ôn dạng trang, chủ app duyệt 17/12/2026)
 
-Đo trên `main` `ac4a71b` (mục 6). Ba chỗ có từ trước UI3 (màu cũ cũng khoảng 1,7–1,9:1 và 1,3:1), UI3 giữ nguyên; không gấp, làm trước khi mời gia đình dùng thử (tháng 3/2027).
+Đo trên `main` `ac4a71b` (mục 6). Ba chỗ có từ trước UI3 (màu cũ cũng khoảng 1,7–1,9:1 và 1,3:1), UI3 giữ nguyên; không gấp, làm trước khi mời gia đình dùng thử (tháng 3/2027). Ngày 17/12/2026 chủ app duyệt sửa cả bốn bài ôn dạng trang (`modules/`) trong phiên này (đoạn “Bốn bài ôn dạng trang” dưới X93).
 
 **X92. Viền focus vàng khó thấy ở giao diện sáng (Vừa; Linh, An dùng bàn phím trên máy tính; Mẹ Hạnh).** Viền `:focus-visible` 3px `--sun` #f2a900 trên nền giấy #f4f1ea là 1,78:1, trên thẻ trắng 2,01:1 (WCAG 2.2, tiêu chí 1.4.11, 2.4.13: từ 3:1). Trong thẻ chính nền `--brand` đạt 4,76:1; giao diện tối đạt 7,97–11,19:1. Đề xuất: token mới `--focus` cho màu viền: sáng `var(--ink)` (14,6:1 trên giấy, 16,5:1 trên thẻ trắng), tối `var(--sun)`; trong `.hero` ở cả hai giao diện `--focus: var(--sun)` (4,76:1 trên `--brand`, 7,97:1 trên `--brand-soft`). Giữ 3px, cách 2px. Chủ app muốn giữ màu vàng thì làm viền hai lớp: vàng 3px, ngoài thêm `box-shadow` 2px `--ink`.
 
 **X93. Viền ô nhập quá nhạt (Vừa; Mẹ Hạnh, Bố Tuấn: đọc ngoài nắng, mắt kém; Linh).** `input`, `select`, `textarea` viền 1px `--line`: sáng 1,37:1 trên thẻ trắng, tối 1,31:1 (cần từ 3:1 để thấy đâu là ô gõ, tiêu chí 1.4.11). Gặp ở đăng nhập, Tài khoản, Quản trị, ô tìm đề, hộp báo câu sai, trang admin. Đề xuất: token mới `--field` cho viền ô nhập: sáng #8a8377 (3,75:1 trên trắng, 3,33:1 trên giấy), tối #6b7876 (3,61:1 trên `--surface`, 4,01:1 trên `--bg`). `--line` giữ cho đường kẻ, viền thẻ, viền nút (trang trí, nút đã có chữ).
+
+**Bốn bài ôn dạng trang (X92, X93; chủ app duyệt 17/12/2026; đo trên `main` `5ea2aff`).** Mỗi bài có bộ màu riêng trong `<style>` (`:root`, hai khối tối), nên mỗi bài thêm hai token như app:
+- **Viền focus:** luật `:focus-visible` của `button`, `textarea`, `input` (l4, l6 thêm `summary`; ioe-6 thêm `select`; ioe thêm `label.btn:focus-within`) dùng 3px `--sun` #f5b700: giao diện sáng 1,65–1,67:1 trên nền, 1,80:1 trên thẻ trắng. Trong thẻ đầu `.hero` (nền màu của bài: `--sea` ở ioe-4, ioe-6; `--acc` theo môn đang chọn ở l4, l6) sáng 2,99–5,55:1 (thấp nhất ở môn Khoa học), tối 1,10–1,34:1, gần như không thấy vì thẻ đầu ở giao diện tối có nền sáng. Đề xuất: `--focus` sáng `var(--ink)` (13,0–16,5:1), tối `var(--sun)` (11,8–12,0:1); trong `.hero` `--focus` là màu chữ của thẻ ở cả hai giao diện, `var(--on-sea)` (ioe) hay `var(--on-acc)` (l4, l6): sáng 5,38–9,99:1, tối 8,87–10,80:1.
+- **Viền ô viết đoạn văn** (`textarea` của mục `writing`): `--line` 1,30–1,32:1 (sáng), 1,47–1,62:1 (tối). Đề xuất `--field` theo tông của từng bài (lấy từ `--muted` của bài), sáng / tối: ioe-4 #7b8f8e / #607774, ioe-6 #828ba0 / #647089, l4, l6 #838b95 / #666f78 (sáng từ 3,41:1 trên thẻ trắng, 3,15:1 trên nền; tối từ 3,21:1 trên thẻ, 3,59:1 trên nền). Ô điền `.blank` (viền dưới 3px `--pick`) giữ nguyên.
+- Chỉ đổi CSS: phần dữ liệu của bài giữ nguyên (`node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`).
 
 **X94. Manifest khai chữ ô là biểu tượng app (Nhẹ; gia đình cài app lên máy).** `manifest.webmanifest` có ba PNG (192, 512, maskable 512) và `icons/icon.svg` (`sizes: "any"`, `purpose: "any"`). Chữ ô là favicon, theo trang Branding chỉ dùng dưới 32px (khung 07); trình duyệt máy tính, Android có thể chọn SVG “any” làm biểu tượng khi cài, nên màn hình chính, danh sách ứng dụng có thể hiện chữ ô thay cho logo đầy đủ. Đề xuất: bỏ mục `icon.svg` khỏi `icons` của manifest. Favicon giữ qua `<link rel="icon">` trong `index.html`; file giữ trong `FILES` của `sw.js`, không phải tăng `VERSION` (manifest lấy theo nguồn của trang).
 
@@ -1187,7 +1192,8 @@ Xong khi:
 Xong khi:
 - Bước offline của `tests/e2e.js` (hoặc bước mới “focus ring and field borders (UI3b)”, mục 4 của tests/README.md) kiểm ở 360px sáng và tối: màu viền focus khi Tab tới nút, link, ô nhập có tương phản từ 3:1 với nền ngay sau nó (nền giấy, thẻ trắng, thẻ chính); viền của `input`, `select`, `textarea` từ 3:1 với nền thẻ; `manifest.webmanifest` chỉ có biểu tượng PNG.
 - Ảnh 360px sáng, tối: Tài khoản › Đổi mã PIN (ô đang focus), màn mở đề (thẻ cách làm đang focus); trang admin 1366 × 768 (ô tìm); `audit` sạch; `tests/supabase/cloud-e2e.js` in CLOUD E2E OK (trang admin dùng chung css/app.css).
-- Không sửa `modules/` (bốn bài ôn dạng trang có cùng hai chỗ: mục 5). CLAUDE.md (“Quy ước code”) ghi hai token mới; chi tiết vào mục 9.22 của docs/TINH-NANG.md.
+- Bốn bài ôn dạng trang, mở trong khung của app ở 360px sáng và tối: viền focus của nút trong thẻ đầu `.hero` (mọi màu môn của l4, l6), nút ngoài thẻ và ô viết đoạn văn từ 3:1 với nền ngay sau nó; viền ô viết từ 3:1; `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`; các bước của bài ôn (mục 4.11, 4.12, 4.19–4.21 của tests/README.md) vẫn OK.
+- CLAUDE.md ghi hai token mới ở “Quy ước code” và quy tắc viền của bài ôn ở “Hợp đồng giữa bài ôn và app”; chi tiết vào mục 9.22, 9.4 của docs/TINH-NANG.md.
 
 ## 5. Ghi nhận khác, chưa cần phiên
 
@@ -1201,8 +1207,8 @@ Xong khi:
 - **“Ai đang học?” với năm hồ sơ con** (trang thật, 9/12/2026): ở 360 × 740 ô Phụ huynh nằm dưới màn đầu; hồ sơ xếp theo lúc tạo (lớp 4, 6, 9, 12, 5), không theo khối. Gói Miễn phí cho tối đa 5 hồ sơ, nên chỉ gặp ở nhà đông con. Chờ ghi chép dùng thử.
 - **Chi tiết kì thi của con chưa ôn gì** (UX23c, 9/12/2026): không có dòng tiến độ; link “Ôn cho kì này →” là dòng cuối của hộp, dưới nút lịch điện thoại, môn và phạm vi, nên ở 360 × 740 nằm dưới màn đầu. Xem lại ở đợt UAT sau.
 - Hai ghi nhận cũ đã chuyển vào Phiên UX29 ngày 16/12/2026: đề tính điểm ở thẻ “Bạn đã ôn rồi” (ghi 8/12/2026; nay là X96) và khoảng số trong lời dặn ngắt sau gạch nối (ghi 9/12/2026; ý 7 của UX29).
-- **Đề mẫu “Thử nghiệm” hiện với con lớp 6** (kiểm thử 16/12/2026): đề `thunghiem6-dang-cau-moi` (“Đề thử nghiệm · Các dạng câu mới”, không gắn kì thi; CLAUDE.md gọi là đề mẫu đủ các dạng câu) nằm ở nhóm “Đề khác” bên đề và thành môn “Thử nghiệm” (7 chủ đề) ở nhóm “Chủ đề khác” của Na. Con có thể nghĩ đây là đề của trường. Lượt PO quyết: ẩn với học sinh (chỉ Quản trị, Phụ huynh xem thử) hay giữ làm bài làm quen các dạng câu.
-- **Viền focus, viền ô nhập của bốn bài ôn dạng trang** (X92, X93; kiểm thử 16/12/2026): cùng hai chỗ như app, viền focus `--sun` #f5b700 1,65–1,80:1 ở giao diện sáng, viền ô nhập 1,3:1. Sửa `modules/` cần chủ app duyệt (đoạn “Hợp đồng giữa bài ôn và app” ở CLAUDE.md): chủ app duyệt thì gộp vào UI3b, không thì để đợt gộp bài ôn dạng trang vào ngân hàng (trước năm học 2027–2028).
+- **Đề mẫu “Thử nghiệm” hiện với con lớp 6** (kiểm thử 16/12/2026): đề `thunghiem6-dang-cau-moi` (“Đề thử nghiệm · Các dạng câu mới”, không gắn kì thi; CLAUDE.md gọi là đề mẫu đủ các dạng câu) nằm ở nhóm “Đề khác” bên đề và thành môn “Thử nghiệm” (7 chủ đề) ở nhóm “Chủ đề khác” của Na. Con có thể nghĩ đây là đề của trường. Lượt PO quyết: ẩn với học sinh (chỉ Quản trị, Phụ huynh xem thử) hay giữ làm bài làm quen các dạng câu. **Chủ app chốt 17/12/2026: giữ** (bài làm quen các dạng câu); không thêm việc.
+- **Viền focus, viền ô nhập của bốn bài ôn dạng trang** (X92, X93; kiểm thử 16/12/2026): cùng hai chỗ như app, viền focus `--sun` #f5b700 1,65–1,80:1 ở giao diện sáng, viền ô nhập 1,3:1. **Chủ app duyệt 17/12/2026: gộp vào UI3b** (mục 4, đoạn “Bốn bài ôn dạng trang”).
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
