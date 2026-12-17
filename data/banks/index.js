@@ -3340,6 +3340,19 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ktpl11-gk2-de1", "ktpl11-gk2-de2"], matrix: {
       "Quyền bình đẳng trước pháp luật. Bình đẳng giới": [3, 2, 2], "Quyền bình đẳng giữa các dân tộc, tôn giáo": [2, 2, 3],
       "Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội": [2, 2, 1], "Quyền và nghĩa vụ của công dân về bầu cử và ứng cử": [3, 2, 1] } } },
+  { id: "lichsu11-gk2-de1", title: "Lịch sử 11 · Giữa kì II · Đề 1", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
+  { id: "lichsu11-gk2-de2", title: "Lịch sử 11 · Giữa kì II · Đề 2", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
+  { id: "lichsu11-gk2-ngau-nhien", title: "Lịch sử 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js",
+    pool: { from: ["lichsu11-gk2-de1", "lichsu11-gk2-de2"], matrix: {
+      "Quá trình xâm lược và cai trị của thực dân ở Đông Nam Á": [2, 2, 2], "Hành trình đi đến độc lập dân tộc ở Đông Nam Á": [2, 2, 2],
+      "Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam": [3, 2, 1],
+      "Khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam": [3, 2, 2] } } },
+  { id: "diali11-gk2-de1", title: "Địa lí 11 · Giữa kì II · Đề 1", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
+  { id: "diali11-gk2-de2", title: "Địa lí 11 · Giữa kì II · Đề 2", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
+  { id: "diali11-gk2-ngau-nhien", title: "Địa lí 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js",
+    pool: { from: ["diali11-gk2-de1", "diali11-gk2-de2"], matrix: {
+      "Khu vực Tây Nam Á": [3, 2, 2], "Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ": [2, 2, 2], "Kinh tế Hoa Kỳ": [2, 2, 2],
+      "Liên bang Nga": [3, 2, 1] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -3912,12 +3925,21 @@ window.ONTAP_SEED_TOPICS = {
     ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
     ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
   ],
+  "11-diali.js": [
+    ["Khu vực Tây Nam Á", 14, "gk2"], ["Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ", 12, "gk2"], ["Kinh tế Hoa Kỳ", 12, "gk2"],
+    ["Liên bang Nga", 11, "gk2"]
+  ],
   "11-hoahoc.js": [
     ["Alkane", 11, "gk2"], ["Hydrocarbon không no", 14, "gk2"], ["Arene (Hydrocarbon thơm)", 12, "gk2"], ["Dẫn xuất halogen", 12, "gk2"]
   ],
   "11-ktpl.js": [
     ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", 14, "gk2"], ["Quyền bình đẳng giữa các dân tộc, tôn giáo", 14, "gk2"],
     ["Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", 10, "gk2"], ["Quyền và nghĩa vụ của công dân về bầu cử và ứng cử", 11, "gk2"]
+  ],
+  "11-lichsu.js": [
+    ["Quá trình xâm lược và cai trị của thực dân ở Đông Nam Á", 12, "gk2"], ["Hành trình đi đến độc lập dân tộc ở Đông Nam Á", 12, "gk2"],
+    ["Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam", 11, "gk2"],
+    ["Khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam", 14, "gk2"]
   ],
   "11-sinhhoc.js": [
     ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", 10, "gk2"], ["Cảm ứng ở động vật", 13, "gk2"], ["Tập tính ở động vật", 10, "gk2"],
