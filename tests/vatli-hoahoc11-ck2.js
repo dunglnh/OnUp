@@ -656,22 +656,28 @@ const CHECKS = [
   /* ----- Vật lí, Đề 1 ----- */
   { id: "vl1", has: "một electron chuyển động cùng chiều đường sức với tốc độ ban đầu", right: (q) => {
     const [E] = so(q.q, "cường độ # V/m"), [v0] = so(q.q, "tốc độ ban đầu # m/s"), [e] = so(q.q, "điện tích # C"), [m] = so(q.q, "khối lượng # kg");
-    assert.ok(e < 0 && /electron chuyển động cùng chiều đường sức/.test(q.q), "electron đi cùng chiều đường sức nên bị hãm");
-    const a = (Math.abs(e) * E) / m; coX(q, sci(a, 2) + " (m/s²)"); return v0 ** 2 / (2 * a) / CM; } },
-  { id: "vl1", has: "tích được điện tích 20 μC. Nếu nối tụ đó", right: (q) => { const [U1] = so(q.q, "hiệu điện thế # V thì"), [Q1] = so(q.q, "điện tích # μC"); return vn(Q1 / U1) + " μF"; } },
-  { id: "vl1", has: "q = −0,5 μC dịch chuyển trong điện trường từ điểm M đến điểm N", right: (q) => {
-    const [qq] = so(q.q, "q = # μC"), [VM] = so(q.q, "tại M là # V"), [VN] = so(q.q, "tại N là # V"); return qq * (VM - VN); } },
+    assert.ok(e < 0 && /electron chuyển động cùng chiều đường sức/.test(q.q) && /Sau bao nhiêu nanôgiây \(ns\)/.test(q.q), "electron đi cùng chiều đường sức nên bị hãm; hỏi thời gian theo nanôgiây");
+    const a = (Math.abs(e) * E) / m; coX(q, sci(a, 2) + " (m/s²)"); return v0 / a / 1e-9; } },
+  { id: "vl1", has: "q = −0,4 μC dịch chuyển trong điện trường từ điểm M đến điểm N", right: (q) => {
+    // A_MN = q(V_M − V_N)
+    const [qq] = so(q.q, "q = # μC"), [A] = so(q.q, "lực điện là # μJ"), [VM] = so(q.q, "tại M là # V"); assert.ok(/Điện thế tại N/.test(q.q)); return VM - A / qq; } },
+  { id: "vl1", has: "tụ tích được điện tích 20 μC. Nếu hiệu điện thế", right: (q) => { const [U1] = so(q.q, "là # V thì tụ"), [Q1] = so(q.q, "điện tích # μC"); return vn(Q1 / U1) + " μF"; } },
   { id: "vl1", has: "Đèn chớp (flash)", right: (q) => {
-    const [C] = so(q.q, "một tụ # μF"), [U] = so(q.q, "nạp ở # V"), [t] = so(q.q, "trong # ms"), W = (C * 1e-6 * U * U) / 2;
+    const [C] = so(q.q, "một tụ # μF"), [U] = so(q.q, "với hiệu điện thế # V"), [t] = so(q.q, "trong # ms"), W = (C * 1e-6 * U * U) / 2;
     coX(q, "= " + vn(W) + " (J)"); return W / (t * 1e-3); } },
-  { id: "vl1", has: "Trong 2 phút có điện lượng 36 C", right: (q) => { const [ph] = so(q.q, "Trong # phút"), [dq] = so(q.q, "điện lượng # C"); return vn(dq / (ph * 60)) + " A"; } },
-  { id: "vl1", has: "Đặt lần lượt các hiệu điện thế 3 V, 6 V, 9 V", right: (q) => {
-    const U = so(q.q, "các hiệu điện thế # V, # V, # V"), I = so(q.q, "lần lượt là # A, # A, # A."), R = U.map((u, i) => u / I[i]);
-    assert.ok(R.every((r) => gan(r, R[0])), "tỉ số U/I không đổi"); const R0 = R[0];
-    y_(q, 1, /^Điện trở của dây kim loại này tăng khi tăng hiệu điện thế đặt vào hai đầu dây\.$/);
-    const [Uc] = so(q.o[2], "cùng hiệu điện thế # V"), [Ic] = so(q.o[2], "lớn hơn # A");
-    assert.ok(gan(Ic, Uc / R0) && /điện trở lớn hơn/.test(q.o[2]), "ý c so với cường độ dòng điện qua dây cũ ở cùng hiệu điện thế");
-    return [yGan(q.o[0], "là # Ω", R0), false, false, yGan(q.o[3], "chạy qua dây là # A", so(q.o[3], "hiệu điện thế # V")[0] / R0)]; } },
+  { id: "vl1", has: "Trong 2 phút có điện lượng 54 C", right: (q) => { const [ph] = so(q.q, "Trong # phút"), [dq] = so(q.q, "điện lượng # C"); return vn(dq / (ph * 60)) + " A"; } },
+  { id: "vl1", has: "dây tóc của một bóng đèn sợi đốt", right: (q) => {
+    // ba lần đo (U, I); điện trở dây tóc tăng theo U; mắc nối tiếp với điện trở: điểm làm việc là lần đo có U_đèn + R·I bằng hiệu điện thế đặt vào
+    const d = [...q.q.matchAll(new RegExp("U = (" + NUM + ") V thì I = (" + NUM + ") A", "gu"))].map((x) => [val(x[1]), val(x[2])]);
+    assert.equal(d.length, 3, "ba lần đo"); const Rd = d.map(([u, i]) => u / i);
+    assert.ok(Rd.every((r, k) => k === 0 || r > Rd[k - 1] + 1e-9), "điện trở dây tóc tăng theo U");
+    const Rk = (u) => { const x = d.find((p) => gan(p[0], u)); assert.ok(x, "có lần đo ở " + u + " V"); return x[0] / x[1]; };
+    y_(q, 1, /^Đường đặc trưng vôn – ampe của dây tóc bóng đèn này là một đoạn thẳng đi qua gốc toạ độ\.$/);
+    const [U0] = so(q.o[0], "Khi U = # V"), [Ua, k, Ub] = so(q.o[2], "Khi U = # V, điện trở của dây tóc lớn gấp # lần khi U = # V");
+    const [Rs] = so(q.o[3], "điện trở # Ω"), [Ut] = so(q.o[3], "không đổi # V"), [Ix] = so(q.o[3], "khoảng # A");
+    const lv = d.filter(([u, i]) => gan(u + Rs * i, Ut)); assert.equal(lv.length, 1, "đúng một lần đo cho tổng hiệu điện thế " + Ut + " V");
+    assert.ok(gan(Ix, Ut / (Rs + Rk(Ut)), 0.03), "ý d sai theo lỗi dùng điện trở dây tóc ở " + Ut + " V"); coX(q, "Thử I = " + vn(lv[0][1]) + " A");
+    return [yGan(q.o[0], "điện trở của dây tóc là # Ω", Rk(U0)), false, gan(k, Rk(Ua) / Rk(Ub)), gan(Ix, lv[0][1], 0.03)]; } },
   { id: "vl1", has: "Hai đoạn dây đồng có tiết diện thẳng", right: (q) => {
     const [S1, S2] = so(q.q, "tiết diện thẳng # mm² và # mm²"); assert.ok(/nối tiếp/.test(q.q) && /Trong đoạn dây nhỏ, .* lớn gấp bao nhiêu lần trong đoạn dây lớn/.test(q.q)); return S1 / S2; } },
   { id: "vl1", has: "Một pin có suất điện động 1,5 V và điện trở trong 0,5 Ω", right: (q) => {
@@ -679,47 +685,51 @@ const CHECKS = [
     coX(q, "= " + vn(I) + " (A)"); return E - I * r; } },
   { id: "vl1", has: "Một acquy có suất điện động 12 V", right: (q) => {
     const [E] = so(q.q, "suất điện động # V"), [qq] = so(q.o[0], "điện lượng # C"), [A] = so(q.o[0], "acquy là # J");
-    y_(q, 1, /^Khi mạch ngoài để hở, vôn kế có điện trở rất lớn mắc vào hai cực acquy chỉ khoảng 12 V\.$/);
-    const [I] = so(q.o[2], "dòng điện # A"), [ph] = so(q.o[2], "trong # phút"), [A2] = so(q.o[2], "là # J");
-    y_(q, 3, /đang cung cấp dòng điện cho mạch ngoài, hiệu điện thế giữa hai cực của nó lớn hơn 12 V\.$/);
-    coX(q, "= " + vn(E * I * ph * 60) + " (J)");
-    return [gan(A, qq * E), so(q.o[1], "chỉ khoảng # V")[0] === E, gan(A2, E * I * ph * 60), false]; } },
-  { id: "vl1", has: "ℰ = 36 V, điện trở trong r = 2 Ω", essay: (q) => {
+    const [I, ph] = so(q.o[1], "dòng điện # A trong # phút"), [dq] = so(q.o[1], "acquy là # C"), [I2, ph2] = so(q.o[2], "dòng điện # A trong # phút"), [A2] = so(q.o[2], "là # J");
+    const [Ak] = so(q.o[3], "là # kJ"), [qd] = so(q.o[3], "acquy là # C");
+    coX(q, "= " + vn(E * I2 * ph2 * 60) + " (J)", "= " + vn((Ak * 1000) / E) + " (C)");
+    return [gan(A, qq * E), gan(dq, I * ph * 60), gan(A2, E * I2 * ph2 * 60), gan(qd, (Ak * 1000) / E)]; } },
+  { id: "vl1", has: "ℰ = 15 V, điện trở trong r = 1 Ω", essay: (q) => {
     const gt = giaTri(q.q), m = docMach(q.svg, "mạch của câu tự luận", gt);
-    const R23 = 1 / (1 / gt["R₂"] + 1 / gt["R₃"]), R = gt["R₁"] + R23, I = gt["ℰ"] / (R + gt.r), U = gt["ℰ"] - I * gt.r;
-    assert.ok(gan(m.I("ℰ"), I) && gan(m.U("ℰ"), U) && gan(m.U("R₁") + m.U("R₂"), U) && gan(m.U("R₂"), m.U("R₃")), "mạch trong hình: R₁ nối tiếp với đoạn R₂ song song R₃");
-    const I2 = m.I("R₂"), I3 = m.I("R₃");
-    coThang(q, "= " + vn(R23) + " Ω", "= " + vn(R) + " Ω", "I = ℰ/(R + r) = " + vn(gt["ℰ"]) + " : (" + vn(R) + " + " + vn(gt.r) + ") = " + vn(I) + " A", "= " + vn(U) + " V",
-      "I₂ = " + vn(m.U("R₂")) + " : " + vn(gt["R₂"]) + " = " + vn(I2) + " A", "I₃ = " + vn(m.U("R₃")) + " : " + vn(gt["R₃"]) + " = " + vn(I3) + " A");
-    assert.equal(dapSo(q), "a) " + vn(R) + " Ω; b) " + vn(I) + " A, " + vn(U) + " V; c) " + vn(I2) + " A và " + vn(I3) + " A."); } },
-  { id: "vl1", has: "Một máy điều hoà (công suất 1 200 W)", right: (q) => { const [P] = so(q.q, "công suất # W"), [h] = so(q.q, "hoạt động # giờ"), [d] = so(q.q, "trong # ngày"); return (P / 1000) * h * d; } },
+    const R12 = gt["R₁"] + gt["R₂"], R = (R12 * gt["R₃"]) / (R12 + gt["R₃"]), I = gt["ℰ"] / (R + gt.r), U = gt["ℰ"] - I * gt.r, I12 = U / R12, U2 = I12 * gt["R₂"], I3 = U / gt["R₃"], P3 = U * I3;
+    assert.ok(gan(m.doc("A"), I) && gan(m.U("ℰ"), U) && gan(m.doc("V"), U2) && gan(m.I("R₃"), I3) && gan(m.U("R₁") + m.U("R₂"), m.U("R₃")),
+      "mạch trong hình: ampe kế ở mạch chính, R₁ nối tiếp R₂, đoạn đó song song với R₃, vôn kế ở hai đầu R₂");
+    coThang(q, "R₁₂ = R₁ + R₂ = " + vn(gt["R₁"]) + " + " + vn(gt["R₂"]) + " = " + vn(R12) + " Ω", "= " + vn(R) + " Ω", "I = ℰ/(R + r) = " + vn(gt["ℰ"]) + " : (" + vn(R) + " + " + vn(gt.r) + ") = " + vn(I) + " A",
+      "= " + vn(U) + " V", "U₂ = I₁₂R₂ = " + vn(I12) + " · " + vn(gt["R₂"]) + " = " + vn(U2) + " V", "P₃ = UI₃ = " + vn(U) + " · " + vn(I3) + " = " + vn(P3) + " W");
+    assert.equal(dapSo(q), "a) " + vn(R) + " Ω; b) " + vn(I) + " A, " + vn(U) + " V; c) " + vn(U2) + " V, " + vn(P3) + " W."); } },
+  { id: "vl1", has: "Một chiếc quạt sưởi 1 200 W", right: (q) => { const [P] = so(q.q, "quạt sưởi # W"), [ph] = so(q.q, "suốt # phút"); return (P / 1000) * (ph / 60); } },
   { id: "vl1", has: "R₂ = R₁/2 được mắc song song", right: (q) => { assert.ok(/song song vào một hiệu điện thế không đổi/.test(q.q)); const ty = 1 / 2; return { 0.5: "bằng một nửa", 2: "gấp đôi", 1: "bằng nhau", 4: "gấp bốn lần" }[ty]; } },
   { id: "vl1", has: "bóng đèn có ghi 12 V – 6 W được mắc nối tiếp với một biến trở", right: (q) => {
-    const [Ud, P] = so(q.q, "có ghi # V – # W"), [U] = so(q.q, "không đổi # V"), I = P / Ud, Rd = Ud ** 2 / P, Rb = (U - Ud) / I;
-    coX(q, "R_b = " + vn(U - Ud) + " : " + vn(I) + " = " + vn(Rb) + " (Ω)");
-    return [yGan(q.o[0], "là # A", I), yGan(q.o[1], "là # Ω", Rd), yGan(q.o[2], "là # Ω", Rb), yGan(q.o[3], "là # J", P * so(q.o[3], "trong # giờ")[0] * 3600)]; } },
+    const [Ud, P] = so(q.q, "có ghi # V – # W"), [U] = so(q.q, "không đổi # V"), I = P / Ud, Rd = Ud ** 2 / P, Rb = (U - Ud) / I, Pb = (U - Ud) * I;
+    coX(q, "= " + vn(Pb) + " (W)"); y_(q, 3, /^Nếu giảm giá trị của biến trở thì công suất tiêu thụ của đèn lớn hơn \d+ W\.$/);
+    assert.equal(so(q.o[3], "lớn hơn # W")[0], P, "ý d so với công suất ghi trên đèn");
+    return [yGan(q.o[0], "là # A", I), yGan(q.o[1], "là # Ω", Rd), yGan(q.o[2], "là # W", Pb), Rd * (U / (Rd + Rb / 2)) ** 2 > P]; } },
   { id: "vl1", has: "bếp điện có ghi 220 V – 1 100 W", right: (q) => { const [U, P] = so(q.q, "có ghi # V – # W"), [U2] = so(q.q, "giảm còn # V"), R = U ** 2 / P; coX(q, "= " + vn(R) + " (Ω)"); return U2 ** 2 / R; } },
   /* ----- Vật lí, Đề 2 ----- */
   { id: "vl2", has: "q = 4 · 10⁻⁹ C được đưa tới điểm M", right: (q) => {
     const k = kDe(q), [qq] = so(q.q, "q = # C"), [r] = so(q.q, "một khoảng # cm"), [F] = so(q.q, "một lực # N"), E = F / qq;
     coX(q, sci(E, 2) + " (V/m)"); return ((E * (r * CM) ** 2) / k) * 1e9; } },
-  { id: "vl2", has: "ba điểm M, N, P lần lượt nằm trên một đường sức", right: (q) => {
-    const [MN] = so(q.q, "MN = # cm"), [NP] = so(q.q, "NP = # cm"), [U] = so(q.q, "U_MN = # V"); assert.ok(/theo thứ tự đó, chiều đường sức từ M đến P/.test(q.q));
-    return (U / (MN * CM)) * (MN + NP) * CM; } },
+  { id: "vl2", has: "vectơ cường độ điện trường hướng thẳng đứng xuống dưới", right: (q) => {
+    const [E] = so(q.q, "độ lớn # V/m"), [VM] = so(q.q, "điện thế # V;"), [d] = so(q.q, "cách M # cm");
+    assert.ok(/điểm N ở ngay phía trên M/.test(q.q), "N ở phía trên M: đi ngược chiều đường sức, điện thế tăng"); return VM + E * d * CM; } },
   { id: "vl2", has: "Giữ nguyên điện dung của một tụ điện, tăng hiệu điện thế", right: (q) => { const k = { "gấp ba": 3 }[/lên (gấp ba)\./.exec(q.q)[1]]; return "tăng " + k * k + " lần"; } },
-  { id: "vl2", has: "trên vỏ mỗi tụ ghi 12 μF – 25 V", right: (q) => {
-    const [C, Umax] = so(q.q, "ghi # μF – # V"), [U] = so(q.q, "có hiệu điện thế # V"); assert.ok(/Ghép nối tiếp hai tụ/.test(q.q));
-    const Cb = C / 2, Um = U / 2; y_(q, 2, /^Nếu chỉ dùng một tụ nối vào nguồn 40 V thì tụ đó có thể bị hỏng\.$/);
-    return [yGan(q.o[0], "là # μF", Cb), yGan(q.o[1], "là # V", Um), U > Umax, yGan(q.o[3], "là # mJ", ((Cb * 1e-6 * U * U) / 2) * 1e3)]; } },
+  { id: "vl2", has: "trên vỏ tụ C₁ ghi 5 μF – 60 V", right: (q) => {
+    // ghép nối tiếp: cùng điện tích Q, U = Q/C; bộ chịu được tới khi một tụ đạt hiệu điện thế ghi trên vỏ
+    const [C1, U1m] = so(q.q, "tụ C₁ ghi # μF – # V"), [C2, U2m] = so(q.q, "tụ C₂ ghi # μF – # V"); assert.ok(/chưa tích điện/.test(q.q) && /ghép nối tiếp thành bộ/.test(q.q));
+    y_(q, 0, /^Khi nối bộ tụ với một nguồn điện, hai tụ tích được điện tích bằng nhau\.$/);
+    const k = { "gấp đôi": 2, "gấp ba": 3 }[/hiệu điện thế giữa hai bản tụ C₂ (gấp \S+) hiệu điện thế giữa hai bản tụ C₁/.exec(q.o[1])[1]];
+    const [Ut] = so(q.o[2], "hiệu điện thế # V"), U1 = (Ut * C2) / (C1 + C2), U2 = Ut - U1; y_(q, 2, /thì cả hai tụ đều không bị hỏng\.$/);
+    const Qm = Math.min(C1 * U1m, C2 * U2m), Um = Qm / C1 + Qm / C2;
+    coX(q, "= " + vn(Qm) + " (μC)", vn(Qm / C1) + " + " + vn(Qm / C2) + " = " + vn(Um) + " (V)");
+    return [true, gan(C1 / C2, k), U1 <= U1m && U2 <= U2m, yGan(q.o[3], "lớn nhất là # V", Um)]; } },
   { id: "vl2", has: "dung lượng 5 A.h", right: (q) => so(q.q, "dung lượng # A.h")[0] * 3600 },
-  { id: "vl2", has: "R₁ = 10 Ω, R₂ = 15 Ω; coi các dụng cụ đo", right: (q) => {
-    const gt = giaTri(q.q); assert.ok(/điện trở trong không đáng kể/.test(q.q) && !("r" in gt)); gt.r = 0;
-    const m = docMach(q.svg, "mạch có ampe kế, vôn kế", gt), A = m.doc("A"), V = m.doc("V");
-    assert.ok(gan(V, m.U("R₂")) && gan(A, m.I("R₁")), "vôn kế mắc vào hai đầu R₂, ampe kế ở mạch chính");
-    const [R3] = so(q.o[2], "R₃ = # Ω"); assert.equal(so(q.o[3], "R₃ = # Ω")[0], R3); assert.ok(/song song với R₂/.test(q.o[2]) && /song song với R₂/.test(q.o[3]));
-    const m2 = m.them("R₃", R3, "R₂");
-    coX(q, "= " + vn(A) + " (A)", "= " + vn(V) + " (V)");
-    return [yGan(q.o[0], "là # V", V), yGan(q.o[1], "là # A", A), gan(m2.doc("V"), V), m2.doc("A") > A + 1e-9]; } },
+  { id: "vl2", has: "Một dây đồng có tiết diện thẳng 0,5 mm²", right: (q) => {
+    // I = Snve; điện lượng, số electron qua tiết diện, thời gian electron dịch chuyển có hướng được 1 m
+    const [S] = so(q.q, "tiết diện thẳng # mm²"), [I] = so(q.q, "cường độ # A"), [n] = so(q.q, "trong đồng là # electron/m³"), [e] = so(q.q, "e = # C"), v = I / (S * 1e-6 * n * e);
+    const [ph] = so(q.o[0], "trong # phút"), [dq] = so(q.o[0], "là # C"), [N] = so(q.o[1], "khoảng # electron"), [L, ph3] = so(q.o[3], "được # m trong chưa đến # phút");
+    y_(q, 2, /^Nếu cường độ dòng điện trong dây tăng gấp đôi thì tốc độ của các electron tự do khi dịch chuyển có hướng cũng tăng gấp đôi\.$/);
+    coX(q, "= " + sci(v, 2) + " (m/s)", "= " + vn(L / v) + " (s)");
+    return [gan(dq, I * ph * 60), gan(N, I / e, 0.01), true, L / v < ph3 * 60]; } },
   { id: "vl2", has: "đường đặc trưng vôn – ampe của hai điện trở R₁ và R₂. Ghép", right: (q) => {
     const g = docLuoi(q.svg, "đường đặc trưng vôn – ampe"); assert.ok(g.x === "U (V)" && g.y === "I (A)" && g.duong.length === 2, "trục U (V), I (A), hai đường");
     const R = (t) => { const d = g.duong.find((x) => x.ten === t).net; assert.ok(gan(d[0][0], 0) && gan(d[0][1], 0) && d.length === 2, t + ": đường thẳng đi qua gốc toạ độ"); return d[1][0] / d[1][1]; };
@@ -737,12 +747,14 @@ const CHECKS = [
   { id: "vl2", has: "R₁ = 3 Ω thì cường độ dòng điện trong mạch là 3 A", right: (q) => {
     const [R1] = so(q.q, "R₁ = # Ω"), [I1] = so(q.q, "trong mạch là # A"), [R2] = so(q.q, "R₂ = # Ω"), [I2] = so(q.q, "cường độ dòng điện là # A"), r = (I2 * R2 - I1 * R1) / (I1 - I2);
     coX(q, "r = " + vn(r) + " Ω"); return I1 * (R1 + r); } },
-  { id: "vl2", has: "máy bơm nước hoạt động ở hiệu điện thế 220 V", right: (q) => { const [U] = so(q.q, "hiệu điện thế # V"), [I] = so(q.q, "qua máy là # A"), [h] = so(q.q, "trong # giờ"); return (U * I * h) / 1000; } },
+  { id: "vl2", has: "nồi chiên không dầu loại 220 V – 1 500 W", right: (q) => {
+    const [P] = so(q.q, "220 V – # W"), [ph] = so(q.q, "mỗi lần dùng # phút"), [lan] = so(q.q, "dùng nồi # lần"), [gia] = so(q.q, "giá điện # đồng");
+    const W = (P / 1000) * (ph / 60) * lan; coX(q, "= " + vn(W) + " (kW.h)"); return W * gia; } },
   { id: "vl2", has: "bóng đèn có ghi 220 V – 40 W", right: (q) => { const [U, P] = so(q.q, "có ghi # V – # W"); return vn((U * U) / P) + " Ω"; } },
-  { id: "vl2", has: "bình nóng lạnh có ghi 220 V – 2 000 W", right: (q) => {
-    const [U, P] = so(q.q, "có ghi # V – # W"), [m] = so(q.q, "đun # kg"), [t1, t2] = so(q.q, "từ # °C lên # °C"), [c] = so(q.q, "của nước là # J/(kg.K)"), [H] = so(q.q, "của bình là #%");
-    const Q = m * c * (t2 - t1), A = Q / (H / 100);
-    return [yGan(q.o[0], "là # J", Q), yGan(q.o[1], "là # J", A), yGan(q.o[2], "là # s", A / P), yGan(q.o[3], "khoảng # A", P / U, 0.01)]; } },
+  { id: "vl2", has: "Bộ phận đun nước của một máy giặt", right: (q) => {
+    const [P] = so(q.q, "220 V – # W"), [ph] = so(q.q, "Trong # phút"), [m] = so(q.q, "làm # kg"), [t1, t2] = so(q.q, "từ # °C đến # °C"), [c] = so(q.q, "của nước là # J/(kg.K)");
+    const A = P * ph * 60, Q = m * c * (t2 - t1); assert.ok(gan(so(q.o[0], "là # J")[0], P * ph), "ý a là lỗi quên đổi phút ra giây");
+    return [yGan(q.o[0], "là # J", A), yGan(q.o[1], "là # J", Q), yGan(q.o[2], "là #%", (Q / A) * 100), gan(so(q.o[3], "trong # phút")[0] * 60, Q / P)]; } },
   { id: "vl2", has: "hai dây điện trở R₁ và R₂. Dùng riêng R₁", right: (q) => {
     const [t1] = so(q.q, "ấm nước sau # phút, dùng"), [t2] = so(q.q, "nước đó sau # phút. Nếu"); assert.ok(/mắc song song/.test(q.q) && /bỏ qua sự hao phí nhiệt/.test(q.q)); return (t1 * t2) / (t1 + t2); } },
   /* ----- Hoá học ----- */
@@ -781,16 +793,16 @@ MON.forEach((m) => m.kho.filter((q) => q.svg || q.type === "num" || q.type === "
 // bộ đọc bắt được hình, công thức, phương trình cố ý viết sai (hình Hoá học lấy cả ở kho giữa kì II)
 {
   const tim = (has) => MON.flatMap((m) => m.kho.concat(m.cu)).find((q) => q.q.includes(has)), hinh = (has) => tim(has).svg;
-  const m1 = hinh("ℰ = 36 V, điện trở trong r = 2 Ω"), m2 = hinh("R₁ = 10 Ω, R₂ = 15 Ω; coi các dụng cụ đo"), luoi = hinh("đường đặc trưng vôn – ampe của hai điện trở R₁ và R₂");
-  const gt1 = { "ℰ": 36, r: 2, "R₁": 10, "R₂": 20, "R₃": 30 }, gt2 = { "ℰ": 30, r: 0, "R₁": 10, "R₂": 15 };
-  // mạch điện: đọc đúng; bỏ một dây, bỏ chấm rẽ nhánh, tên trùng, nguồn thiếu vạch thì báo; đổi giá trị thì kết quả đổi
-  const a1 = docMach(m1, "thử", gt1); assert.ok(gan(a1.I("ℰ"), 1.5) && gan(a1.I("R₂"), 0.9) && gan(a1.I("R₃"), 0.6) && gan(a1.U("ℰ"), 33));
-  assert.ok(gan(docMach(m1, "thử", Object.assign({}, gt1, { "R₃": 20 })).I("R₂"), ((36 / 22) * 10) / 20));
-  const a2 = docMach(m2, "thử", gt2); assert.ok(gan(a2.doc("A"), 1.2) && gan(a2.doc("V"), 18) && gan(a2.them("R₃", 15, "R₂").doc("V"), (30 * 7.5) / 17.5) && gan(a2.doc("A"), a2.I("R₂")));
-  assert.throws(() => docMach(m1.replace('<line x1="120" y1="150" x2="170" y2="150" stroke="ink" stroke-width="2"/>', ""), "thử", gt1), /để hở|chạm đầu một dây|không giải được|nối tắt|rẽ nhánh/);
-  assert.throws(() => docMach(m1.replace('<circle cx="170" cy="150" r="3" fill="ink"/>', ""), "thử", gt1), /có chấm/);
-  assert.throws(() => docMach(m2.replace(">R₂<", ">R₁<"), "thử", gt2), /đúng một hình/);
-  assert.throws(() => docMach(m2.replace('stroke-width="5"', 'stroke-width="2"'), "thử", gt2), /vạch cực âm/);
+  const m1 = hinh("ℰ = 15 V, điện trở trong r = 1 Ω"), luoi = hinh("đường đặc trưng vôn – ampe của hai điện trở R₁ và R₂");
+  const gt1 = { "ℰ": 15, r: 1, "R₁": 2, "R₂": 10, "R₃": 6 };
+  // mạch điện: đọc đúng; bỏ một dây, bỏ chấm rẽ nhánh, tên trùng, nguồn thiếu vạch thì báo; đổi giá trị, thêm điện trở thì kết quả đổi
+  const a1 = docMach(m1, "thử", gt1); assert.ok(gan(a1.doc("A"), 3) && gan(a1.I("ℰ"), 3) && gan(a1.U("ℰ"), 12) && gan(a1.doc("V"), 10) && gan(a1.I("R₃"), 2) && gan(a1.I("R₁"), 1));
+  assert.ok(gan(docMach(m1, "thử", Object.assign({}, gt1, { "R₃": 12 })).doc("V"), 75 / 7));
+  assert.ok(gan(a1.them("R₄", 6, "R₃").doc("A"), 15 / 3.4) && gan(a1.them("R₄", 6, "R₂").doc("V"), a1.them("R₄", 6, "R₂").U("R₂")));
+  assert.throws(() => docMach(m1.replace('<line x1="135" y1="110" x2="175" y2="110" stroke="ink" stroke-width="2"/>', ""), "thử", gt1), /để hở|chạm đầu một dây|không giải được|nối tắt|rẽ nhánh/);
+  assert.throws(() => docMach(m1.replace('<circle cx="60" cy="150" r="3" fill="ink"/>', ""), "thử", gt1), /có chấm/);
+  assert.throws(() => docMach(m1.replace(">R₂<", ">R₁<"), "thử", gt1), /đúng một hình/);
+  assert.throws(() => docMach(m1.replace('stroke-width="5"', 'stroke-width="2"'), "thử", gt1), /vạch cực âm/);
   assert.throws(() => docMach(m1.replace('<line x1="260" y1="150" x2="280" y2="150" stroke="ink" stroke-width="2"/>', '<line x1="215" y1="150" x2="280" y2="150" stroke="ink" stroke-width="2"/>'), "thử", gt1), /để hở|có chấm|rẽ nhánh/);
   const gm = giaiMach(2, [{ loai: "E", am: 0, duong: 1, E: 12, r: 1 }, { loai: "R", a: 1, b: 0, R: 10 }, { loai: "R", a: 1, b: 0, R: 10 }]); assert.ok(gan(gm.V[1], 10));
   // đồ thị: số trục sai; đọc giá trị trên đường
@@ -1007,7 +1019,7 @@ MON.forEach((m) => {
    “được”; không tính số đứng trước một phép tính) cùng đơn vị: không được có. Đáp án bằng chữ tách thành các chuỗi 3 từ liền nhau (đáp án
    từ 3 từ trở xuống thì lấy cả đáp án); chuỗi có trong đề bài, lựa chọn đúng, lời giải của câu kia (chỉ có ở lựa chọn sai của câu kia thì
    không tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
-const DON_VI = "(?:°C|°|g\\/mol|V\\/m|m\\/s²|m\\/s|kW\\.h|kW|A\\.h|μF|μC|μJ|nC|mC|mN|mJ|mol|tấn|phút|kg|cm|mL|Ω|V|N|J|L|A|W|g|m|C|F|s|%)";
+const DON_VI = "(?:°C|°|g\\/mol|V\\/m|m\\/s²|m\\/s|kW\\.h|kW|kJ|A\\.h|μF|μC|μJ|nC|mC|mN|mJ|mol|tấn|phút|đồng|kg|cm|mL|ns|Ω|V|N|J|L|A|W|g|m|C|F|s|%)";
 const soDV = new RegExp("^(" + NUM + ")(?: ?\\(?(" + DON_VI + ")\\)?)?$", "u");
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,⁰¹²³⁴⁵⁶⁷⁸⁹])(?!\\s*[·+−:×/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
@@ -1054,9 +1066,9 @@ MON.forEach((m) => {
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
 // đã xem (Phiên N11-ck2-vatli-hoahoc): vl1#2 (vì sao hai vật mang điện tác dụng lực lên nhau: nhờ điện trường mà từng vật tạo ra) chỉ chung
 // cụm “điện trường mà” với định nghĩa điện trường đều ở đề bài vlgk1#7, câu đó không nói gì về tương tác giữa hai vật; vl1#9 (1 C = 1 A.s)
-// chung cụm “1 C =”, “C = 1” với phép tính điện dung của bộ tụ ở lời giải vl2#7 (1/C = 1/12 + 1/12, C là điện dung) và cụm “= 1 A” với
-// cường độ dòng điện ở lời giải vl2#18, không nói gì về đơn vị culông.
-const DA_XEM = ["vlgk1#7 → vl1#2: điện trường mà", "vl2#7 → vl1#9: 1 c =", "vl2#7 → vl1#9: c = 1", "vl2#18 → vl1#9: = 1 a"];
+// chung cụm “= 1 A” với cường độ dòng điện qua nhánh R₁, R₂ ở lời giải câu tự luận vl1#19 và cường độ dòng điện ở lời giải vl2#18,
+// không nói gì về đơn vị culông.
+const DA_XEM = ["vlgk1#7 → vl1#2: điện trường mà", "vl1#19 → vl1#9: = 1 a", "vl2#18 → vl1#9: = 1 a"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 1 210 Ω”, “là 288 kW.h”, cụm của đáp án bằng chữ; khác đơn vị thì không tính
@@ -1066,7 +1078,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   const khac = tim("Số vôn ghi trên vỏ một chiếc pin");
   assert.deepEqual(thuLo([tim("bóng đèn có ghi 220 V – 40 W"), gia(khac, "Ví dụ R = 1 210 Ω.")]), ["1 210 Ω"]);
   assert.deepEqual(thuLo([tim("bóng đèn có ghi 220 V – 40 W"), gia(khac, "Ví dụ U = 1 210 V.")]), []);
-  assert.deepEqual(thuLo([tim("Một máy điều hoà (công suất 1 200 W)"), gia(khac, "Điện năng dùng là 288 kW.h.")]), ["288 kW.h"]);
+  assert.deepEqual(thuLo([tim("Một chiếc quạt sưởi 1 200 W"), gia(khac, "Điện năng dùng là 0,3 kW.h.")]), ["0,3 kW.h"]);
   assert.deepEqual(thuLo([tim("Bên trong nguồn điện, lực lạ có tác dụng"), gia(khac, "Lực lạ đưa điện tích từ cực âm sang cực dương.")]), ["từ cực âm", "cực âm sang", "âm sang cực", "sang cực dương"]);
 }
 
