@@ -3362,6 +3362,12 @@ window.ONTAP_SEED_BANKS = [
   { id: "hoahoc11-gk2-ngau-nhien", title: "Hóa học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
     pool: { from: ["hoahoc11-gk2-de1", "hoahoc11-gk2-de2"], matrix: {
       "Alkane": [3, 2, 1], "Hydrocarbon không no": [3, 2, 2], "Arene (Hydrocarbon thơm)": [2, 2, 2], "Dẫn xuất halogen": [2, 2, 2] } } },
+  { id: "hoahoc11-ck2-de1", title: "Hóa học 11 · Cuối năm · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
+  { id: "hoahoc11-ck2-de2", title: "Hóa học 11 · Cuối năm · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
+  { id: "hoahoc11-ck2-ngau-nhien", title: "Hóa học 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
+    pool: { from: ["hoahoc11-ck2-de1", "hoahoc11-ck2-de2"], matrix: {
+      "Alkane": [1, 0, 0], "Hydrocarbon không no": [1, 1, 0], "Arene (Hydrocarbon thơm)": [0, 1, 0], "Dẫn xuất halogen": [1, 0, 1],
+      "Alcohol": [2, 2, 1], "Phenol": [2, 1, 1], "Hợp chất carbonyl": [2, 1, 2], "Carboxylic acid": [1, 2, 2] } } },
   /* Sinh học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 11, Chương 2 Cảm ứng ở sinh vật và Chương 3 Sinh trưởng và phát triển ở sinh vật, Bài 14–22; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 18 hay kiểm tra cả Chương 4 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14–15 theo tên hai bài, Bài 17, Bài 18 theo tên bài, Bài 19, 20, 22 theo tên Chương 3; bài thực hành không có chủ đề riêng): 5 – 7 – 5 – 8 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Cảm ứng ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "sinhhoc11-gk2-de1", title: "Sinh học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
   { id: "sinhhoc11-gk2-de2", title: "Sinh học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
@@ -3984,7 +3990,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Liên bang Nga", 11, "gk2"]
   ],
   "11-hoahoc.js": [
-    ["Alkane", 11, "gk2"], ["Hydrocarbon không no", 14, "gk2"], ["Arene (Hydrocarbon thơm)", 12, "gk2"], ["Dẫn xuất halogen", 12, "gk2"]
+    ["Alkane", 13, "gk2 ck2"], ["Hydrocarbon không no", 18, "gk2 ck2"], ["Arene (Hydrocarbon thơm)", 14, "gk2 ck2"],
+    ["Dẫn xuất halogen", 16, "gk2 ck2"], ["Alcohol", 11, "ck2"], ["Phenol", 11, "ck2"], ["Hợp chất carbonyl", 10, "ck2"],
+    ["Carboxylic acid", 10, "ck2"]
   ],
   "11-ktpl.js": [
     ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", 14, "gk2"], ["Quyền bình đẳng giữa các dân tộc, tôn giáo", 14, "gk2"],
