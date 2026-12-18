@@ -3310,6 +3310,15 @@ window.ONTAP_SEED_BANKS = [
       "Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”": [2, 2, 2], "Ghi chép và tưởng tượng trong kí": [2, 2, 2],
       "Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối": [3, 2, 1], "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [3, 2, 1],
       "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 11 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N11-ck2-van). Phạm vi mặc định PO chọn; bốn nguồn tra lại ngày 18/12/2026 (đề cương ôn tập học kì 2 và đề học kì 2 số 1 Ngữ văn 11 Kết nối tri thức của Loigiaihay; đề học kì 2 số 1, đề minh hoạ của THPT Yên Hoà và đề của Sở Bắc Ninh năm học 2025–2026 trên VietJack) cùng phạm vi cả học kì II, ngữ liệu đọc hiểu ngoài sách; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn hai chủ đề của kho giữa kì II mỗi chủ đề một câu Biết, «Sử dụng phương tiện phi ngôn ngữ» và «Cách giải thích nghĩa của từ» mỗi chủ đề [1, 1, 0] (10 câu chấm tự động mỗi chủ đề trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào hai chủ đề đọc hiểu trọng tâm và hai chủ đề tiếng Việt mới (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
+  { id: "van11-ck2-de1", title: "Ngữ văn 11 · Cuối năm · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
+  { id: "van11-ck2-de2", title: "Ngữ văn 11 · Cuối năm · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
+  { id: "van11-ck2-ngau-nhien", title: "Ngữ văn 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js",
+    pool: { from: ["van11-ck2-de1", "van11-ck2-de2"], matrix: {
+      "Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”": [1, 1, 1], "Ghi chép và tưởng tượng trong kí": [1, 1, 1],
+      "Cấu trúc của văn bản thông tin": [2, 2, 2], "Lựa chọn và hành động": [2, 2, 2], "Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối": [1, 0, 0],
+      "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [1, 0, 0], "Sử dụng phương tiện phi ngôn ngữ": [1, 1, 0],
+      "Cách giải thích nghĩa của từ": [1, 1, 0], "Viết": [0, 0, 1] } } },
   /* Tiếng Anh 11 · Kiểm tra giữa học kì II (Global Success 11, Units 6–8, Review 3; Phiên N11-gk2-ta). Phạm vi Units 6–8 theo mặc định PO;
      đề cương giữa kì II Tiếng Anh 11 Global Success của VietJack và đề số 7 của Loigiaihay cùng Units 6–8, một đề giữa kì II năm học
      2023–2024 của một Sở có cả câu của Unit 5, nên note nhắc trường kiểm tra khác thì xem đề cương. Khối 11 chưa bật nên đề chưa hiện với
@@ -3992,9 +4001,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Định nghĩa và ý nghĩa của đạo hàm", 10, "ck2"], ["Các quy tắc tính đạo hàm", 12, "ck2"], ["Đạo hàm cấp hai", 10, "ck2"]
   ],
   "11-van.js": [
-    ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 18, "gk2"], ["Ghi chép và tưởng tượng trong kí", 18, "gk2"],
-    ["Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối", 18, "gk2"],
-    ["Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường", 18, "gk2"]
+    ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 24, "gk2 ck2"], ["Ghi chép và tưởng tượng trong kí", 24, "gk2 ck2"],
+    ["Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối", 20, "gk2 ck2"],
+    ["Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường", 20, "gk2 ck2"], ["Cấu trúc của văn bản thông tin", 18, "ck2"],
+    ["Lựa chọn và hành động", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 10, "ck2"], ["Cách giải thích nghĩa của từ", 10, "ck2"]
   ],
   "11-vatli.js": [
     ["Lực tương tác giữa các điện tích", 12, "gk2"], ["Khái niệm điện trường. Điện trường đều", 14, "gk2"],
