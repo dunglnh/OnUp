@@ -3291,6 +3291,17 @@ window.ONTAP_SEED_BANKS = [
       "Phương trình, bất phương trình mũ và lôgarit": [1, 2, 1], "Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng": [2, 1, 0],
       "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng": [1, 1, 1], "Hai mặt phẳng vuông góc": [1, 1, 1], "Khoảng cách": [1, 1, 1],
       "Thể tích": [1, 0, 1] } } },
+  /* Toán 11 · Kiểm tra cuối năm (Kết nối tri thức, Toán 11 tập hai, Bài 18–33; Phiên N11-ck2-toan). Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: 13 câu cho sáu chủ đề theo tên Bài 28–33 (chưa có ở kho nào khác: mỗi chủ đề đủ 10 câu chấm tự động ngay trong kho này), 12 câu ôn Bài 18–27 mang đúng tám chữ chủ đề của kho giữa kì II; câu tự luận ở ô Vận dụng rút 1 câu của hai chủ đề (xác suất có tình huống thực tế ở Đề 1, tiếp tuyến ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan11-ck2-de1", title: "Toán 11 · Cuối năm · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-ck2-de2", title: "Toán 11 · Cuối năm · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-ck2-ngau-nhien", title: "Toán 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
+    pool: { from: ["toan11-ck2-de1", "toan11-ck2-de2"], matrix: {
+      "Luỹ thừa với số mũ thực. Lôgarit": [1, 1, 0], "Hàm số mũ và hàm số lôgarit": [1, 0, 0],
+      "Phương trình, bất phương trình mũ và lôgarit": [0, 1, 1], "Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng": [1, 1, 0],
+      "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng": [0, 1, 0], "Hai mặt phẳng vuông góc": [1, 0, 0], "Khoảng cách": [0, 0, 1],
+      "Thể tích": [1, 0, 1], "Biến cố hợp, biến cố giao, biến cố độc lập": [1, 1, 0], "Công thức cộng xác suất": [1, 0, 1],
+      "Công thức nhân xác suất cho hai biến cố độc lập": [0, 1, 1], "Định nghĩa và ý nghĩa của đạo hàm": [1, 0, 1],
+      "Các quy tắc tính đạo hàm": [1, 1, 1], "Đạo hàm cấp hai": [1, 1, 0] } } },
   /* Ngữ văn 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–7; Phiên N11-gk2-van). Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (hai chủ đề, mỗi chủ đề [3, 2, 1], 18 câu trong kho); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
   { id: "van11-gk2-de1", title: "Ngữ văn 11 · Giữa kì II · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
   { id: "van11-gk2-de2", title: "Ngữ văn 11 · Giữa kì II · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
@@ -3972,10 +3983,13 @@ window.ONTAP_SEED_TOPICS = {
     ["SQL – ngôn ngữ truy vấn có cấu trúc", 14, "gk2"], ["Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu", 10, "gk2"]
   ],
   "11-toan.js": [
-    ["Luỹ thừa với số mũ thực. Lôgarit", 16, "gk2"], ["Hàm số mũ và hàm số lôgarit", 12, "gk2"],
-    ["Phương trình, bất phương trình mũ và lôgarit", 15, "gk2"], ["Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng", 12, "gk2"],
-    ["Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", 12, "gk2"], ["Hai mặt phẳng vuông góc", 12, "gk2"], ["Khoảng cách", 11, "gk2"],
-    ["Thể tích", 10, "gk2"]
+    ["Luỹ thừa với số mũ thực. Lôgarit", 22, "gk2 ck2"], ["Hàm số mũ và hàm số lôgarit", 15, "gk2 ck2"],
+    ["Phương trình, bất phương trình mũ và lôgarit", 21, "gk2 ck2"],
+    ["Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng", 18, "gk2 ck2"],
+    ["Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", 15, "gk2 ck2"], ["Hai mặt phẳng vuông góc", 15, "gk2 ck2"],
+    ["Khoảng cách", 14, "gk2 ck2"], ["Thể tích", 16, "gk2 ck2"], ["Biến cố hợp, biến cố giao, biến cố độc lập", 10, "ck2"],
+    ["Công thức cộng xác suất", 10, "ck2"], ["Công thức nhân xác suất cho hai biến cố độc lập", 10, "ck2"],
+    ["Định nghĩa và ý nghĩa của đạo hàm", 10, "ck2"], ["Các quy tắc tính đạo hàm", 12, "ck2"], ["Đạo hàm cấp hai", 10, "ck2"]
   ],
   "11-van.js": [
     ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 18, "gk2"], ["Ghi chép và tưởng tượng trong kí", 18, "gk2"],
