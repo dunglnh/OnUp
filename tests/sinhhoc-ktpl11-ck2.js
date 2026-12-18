@@ -170,10 +170,10 @@ const CAU_TRUC_SS = { "nang trứng": "lớn lên và chín", "thể vàng": "ph
 const TUOI = { bauCu: 18, ungCu: 21 };
 const TUOI_QS = { nhapNgu: [18, 25], hoanHoc: 27, danQuan: [18, 45] };
 const KHIEU_NAI = ["Gửi đơn tới người có thẩm quyền", "Nhận thông báo đơn được thụ lí", "Nhận quyết định giải quyết khiếu nại", "Khiếu nại lần hai hoặc khởi kiện"];
-const VIEC_KHAC_KN = ["Đăng sự việc lên mạng xã hội", "Tố cáo người đã ra quyết định", "Tự ý ngừng chấp hành quyết định"];
+const VIEC_KHAC_KN = ["Đăng nội dung khiếu nại lên mạng xã hội", "Tố cáo người đã ra quyết định", "Tự ý ngừng chấp hành quyết định"];
 const HANH_VI_CAM = [
   { nhan: "Tiết lộ bí mật cá nhân, bí mật gia đình", sach: "Tiết lộ thông tin thuộc danh mục bí mật nhà nước, bí mật cá nhân, bí mật gia đình", dau: /bệnh tình|đời tư|chuyện riêng/ },
-  { nhan: "Xuyên tạc lịch sử, phủ nhận thành tựu cách mạng", sach: "Xuyên tạc lịch sử, phủ nhận thành tựu cách mạng", dau: /lịch sử/ },
+  { nhan: "Xuyên tạc lịch sử dân tộc", sach: "Xuyên tạc lịch sử, phủ nhận thành tựu cách mạng", dau: /lịch sử/ },
   { nhan: "Gây chia rẽ giữa các tầng lớp nhân dân", sach: "Gây chia rẽ giữa các giai cấp, tầng lớp nhân dân", dau: /chia rẽ/ },
   { nhan: "Đăng tin chống Nhà nước", sach: "Đăng, phát thông tin chống Nhà nước", dau: /chống phá|chống Nhà nước/ }];
 const QUYEN_TU_DO = { "bất khả xâm phạm về": ["thân thể", "chỗ ở"], "tự do": ["ngôn luận", "báo chí", "tín ngưỡng", "kinh doanh", "cơ bản"] };
@@ -259,13 +259,13 @@ const CHECKS = [
   // ---- Sinh học, Đề 1 ----
   { id: "sh1", has: "Trong một bao phấn có 150 tế bào mẹ tiểu bào tử", right: (q) => {
     const [k] = so(q.q, "có # tế bào mẹ tiểu bào tử"); assert.ok(/giảm phân bình thường/.test(q.q)); assert.equal(q.unit, "hạt");
-    coX(q, "tạo " + BAO_TU + " bào tử đơn bội", vn(k) + " · " + BAO_TU + " = " + vn(k * BAO_TU)); return k * BAO_TU; } },
+    coX(q, "cho " + BAO_TU + " tiểu bào tử (n)", vn(k) + " · " + BAO_TU + " = " + vn(k * BAO_TU)); return k * BAO_TU; } },
   { id: "sh1", has: "Một quả dưa hấu có 360 hạt", right: (q) => {
     const [h] = so(q.q, "có # hạt"); assert.ok(/thụ tinh kép/.test(q.q));
     coX(q, "mỗi noãn cần hai tinh tử", vn(h) + " · " + TINH_TU + " = " + vn(h * TINH_TU)); return h * TINH_TU; } },
   { id: "sh1", has: "ong chúa và ong thợ có bộ nhiễm sắc thể", right: (q) => {
     const [n2] = so(q.q, "2n = #"); assert.ok(/trinh sinh/.test(q.q) && VO_TINH_DV["trinh sinh"].loai.includes("ong"), "ong sinh sản bằng trinh sinh (sách)");
-    coX(q, "trứng chưa thụ tinh", vn(n2) + " : 2 = " + vn(n2 / 2)); return n2 / 2; } },
+    coX(q, "trứng chưa thụ tinh", "đơn bội (n)", vn(n2) + " : 2 = " + vn(n2 / 2)); return n2 / 2; } },
   { id: "sh1", has: "tóm tắt các giai đoạn kế tiếp nhau của sinh sản hữu tính ở thực vật có hoa", right: (q) => {
     const c = docThangBac(q.svg, "sinh sản hữu tính ở thực vật"), k = c.indexOf("(?)"); assert.equal(c.length, GIAI_DOAN_TV.length);
     c.forEach((t, i) => i === k || assert.equal(t, GIAI_DOAN_TV[i], "ô " + (i + 1) + " đúng thứ tự các giai đoạn"));
@@ -284,12 +284,12 @@ const CHECKS = [
   { id: "sh1", has: "cơ thể có thể đứt thành nhiều đoạn", right: (q) => {
     q.o.forEach((o) => assert.ok(VO_TINH_DV[thuong(o)], "lựa chọn là một hình thức sinh sản vô tính ở động vật: " + o));
     const k = Object.keys(VO_TINH_DV).filter((h) => VO_TINH_DV[h].dau.test(q.q)); assert.equal(k.length, 1, "đề cho dấu hiệu của đúng một hình thức");
-    coX(q, VO_TINH_DV[k[0]].loai.join(", ")); return hoa(k[0]); } },
+    coX(q, ...VO_TINH_DV[k[0]].loai); return hoa(k[0]); } },
   { id: "sh1", has: "Ở động vật đẻ trứng thai", right: (q) => {
     const dung = q.o.filter((o) => o.includes(NUOI_PHOI["đẻ trứng thai"])); assert.equal(dung.length, 1);
     assert.ok(q.o.some((o) => o.includes(NUOI_PHOI["đẻ con"])), "có lựa chọn của hình thức đẻ con để so"); return dung[0]; } },
   { id: "sh1", has: "Khi sinh con, hormone nào", right: (q) => {
-    q.o.forEach((o) => assert.ok(HORMONE_SS[o] || HORMONE_SS[thuong(o)], "lựa chọn là một hormone sinh sản: " + o));
+    const tat = Object.values(HORMONE).flat().map(thuong); q.o.forEach((o) => assert.ok(tat.includes(thuong(o)), "lựa chọn là một hormone có trong HORMONE: " + o));
     const dung = Object.keys(HORMONE_SS).filter((h) => HORMONE_SS[h].vai && q.q.includes(HORMONE_SS[h].vai) && q.q.includes(HORMONE_SS[h].tiet)); assert.equal(dung.length, 1);
     return hoa(dung[0]); } },
   // ---- Sinh học, Đề 2 ----
@@ -437,7 +437,8 @@ KT.kho.filter((q) => /nhập ngũ|nghĩa vụ quân sự|dân quân/.test(chu(q)
   [...s.matchAll(/(\d+) tuổi/g)].forEach((m) => assert.ok(+m[1] >= lo && +m[1] <= hi, ten.get(q) + ": tuổi " + m[1] + " ngoài độ tuổi " + (dq ? "tham gia dân quân tự vệ" : "gọi nhập ngũ") + " (TUOI_QS)"));
 });
 // GDKT&PL: tên các quyền tự do theo QUYEN_TU_DO; hành vi bị nghiêm cấm, tên luật, cơ quan có trong chữ của sách GDKT&PL 11 (có OnUp-Book)
-KT.kho.forEach((q) => chu(q).forEach((s) => Object.entries(QUYEN_TU_DO).forEach(([dau, sau]) => [...s.matchAll(new RegExp("quyền " + dau + " (\\p{L}+(?: \\p{L}+)?)", "gu"))].forEach((m) =>
+// (đề bài, lời giải, đáp án đúng, thang chấm; lựa chọn sai, ý sai có thể nói tới một quyền không có thật)
+KT.kho.forEach((q) => [q.q, q.x].concat(q.type === "mc" ? [q.o[0]] : [], q.type === "tf4" ? q.o.filter((o, i) => q.a[i]) : [], (q.rubric || []).map((c) => c.c)).forEach((s) => Object.entries(QUYEN_TU_DO).forEach(([dau, sau]) => [...s.matchAll(new RegExp("quyền " + dau + " (\\p{L}+(?: \\p{L}+)?)", "gu"))].forEach((m) =>
   assert.ok(sau.some((x) => m[1].startsWith(x)), ten.get(q) + ": quyền không có trong QUYEN_TU_DO: " + m[0])))));
 // Sinh học: tên hướng động, ứng động, hormone, dạng tập tính, hình thức sinh sản theo bảng (không dùng tên của sách cũ: hướng đất, hướng quang,
 // ứng động sức trương, học ngầm, học khôn…; không nhắc hormone ngoài bảng)
@@ -448,7 +449,7 @@ KT.kho.forEach((q) => chu(q).forEach((s) => Object.entries(QUYEN_TU_DO).forEach(
     assert.ok(!CU.test(s), at + "tên khác sách in năm 2026 hoặc ngoài phạm vi: " + s);
     [...s.matchAll(/(?<![\p{L}])hướng (\p{L}+(?: \p{L}+)?) (dương|âm)(?![\p{L}])/giu)].forEach((m) => assert.ok(Object.keys(HUONG_DONG).includes(m[1].toLowerCase()), at + "kiểu hướng động không có trong HUONG_DONG: " + m[0]));
     [...s.matchAll(/(?<![\p{L}])ứng động (không sinh trưởng|sinh trưởng|\p{L}+ \p{L}+)/giu)].forEach((m) => assert.ok(/^(?:không sinh trưởng|sinh trưởng)$/.test(m[1]) || !/^(?:sức|tổn|nở|cụp|quấn)/.test(m[1]), at + "kiểu ứng động không có trong UNG_DONG: " + m[0]));
-    [...s.matchAll(/(?<![\p{L}])hormone ([A-Za-z]+(?: acid)?)(?![\p{L}])/gu)].forEach((m) => assert.ok(HM.includes(m[1].toLowerCase()) || /^(?:nào|này|đó|thực|sinh|ở|của|có|được|là|và|trong|ngoại|tổng|tác|ảnh|gây|kích|ức|giúp|làm|tăng)$/.test(m[1]), at + "hormone không có trong HORMONE: " + m[0]));
+    [...s.matchAll(/(?<![\p{L}])hormone ([A-Za-z]+(?: acid)?)(?![\p{L}])/gu)].forEach((m) => assert.ok(HM.includes(m[1].toLowerCase()) || /^(?:nào|này|đó|thực|sinh|ở|của|có|được|là|và|trong|ngoại|tổng|tác|ảnh|gây|kích|ức|giúp|làm|tăng|cho)$/.test(m[1]), at + "hormone không có trong HORMONE: " + m[0]));
     [...s.matchAll(/(?<![\p{L}])[Tt]ập tính (\p{L}+(?: \p{L}+){0,3})/gu)].forEach((m) => assert.ok([...TAP_TINH.loai, ...TAP_TINH.dang].some((d) => m[1].startsWith(d)) || /^(?:nào|này|đó|ở|của|là|giúp|có|được|động vật|thường|khác|mới|của)(?: |$)/.test(m[1]), at + "dạng tập tính không có trong TAP_TINH: " + m[0]));
     [...s.matchAll(/(?<![\p{L}])sinh sản bằng (?:cách |hình thức )?(\p{L}+ \p{L}+)/gu)].forEach((m) => assert.ok(VO_TINH_DV[m[1]] || /^(?:bào tử|hạt và|thân|lá|rễ)/.test(m[1]), at + "hình thức sinh sản không có trong VO_TINH_DV: " + m[0]));
   }));
@@ -508,7 +509,8 @@ MON.forEach((m) => {
       if (chuong) {
         const v = md.indexOf(chuong); assert.ok(v >= 0, m.ma + ": “" + chuong + "” có trong mục lục");
         assert.ok(chuong.replace(/\*/g, "").toLowerCase().endsWith(t.toLowerCase()), m.ma + ": chủ đề “" + t + "” là tên chương, chủ đề của sách");
-        b.forEach((k) => { const i = md.search(new RegExp("Bài " + k + "[.:] ")); assert.ok(i > v && !/\*\*Chương \d+\.|Chủ đề \d+:/.test(md.slice(v + chuong.length, i)), m.ma + ": Bài " + k + " thuộc " + chuong); });
+        // tìm tên bài từ chỗ tên chương, chủ đề trở đi (bảng cập nhật đầu README cũng nhắc số bài)
+        b.forEach((k) => { const i = v + md.slice(v).search(new RegExp("Bài " + k + "[.:] ")); assert.ok(i > v && !/\*\*Chương \d+\.|Chủ đề \d+:/.test(md.slice(v + chuong.length, i)), m.ma + ": Bài " + k + " thuộc " + chuong); });
       } else assert.equal(m.RUT_GON[t] || t, b.map((k) => ml[k]).join(". "), m.ma + ": chủ đề là tên Bài " + b.join(", ") + " theo mục lục");
     });
     const bai = m.BAI.flatMap((b) => b[1]), lo = Math.min(...bai), hi = Math.max(...bai);
@@ -616,7 +618,10 @@ const CUM_CHUNG = new Set(["của động vật", "ở động vật", "của th
   "hội đồng nhân", "đồng nhân dân", "uỷ ban nhân", "ban nhân dân", "đại biểu quốc", "biểu quốc hội", "nhân dân xã", "vi phạm pháp", "phạm pháp luật",
   "trái pháp luật", "đúng pháp luật", "bình đẳng giới", "các dân tộc", "dân tộc thiểu", "tộc thiểu số", "tín ngưỡng tôn", "ngưỡng tôn giáo",
   "chịu trách nhiệm", "của mỗi người", "xử lí theo", "thực hiện quyền", "bị xử lí", "của người khác", "người có thẩm", "bảo vệ tổ", "vệ tổ quốc",
-  "nghĩa vụ quân", "vụ quân sự", "của công dân", "quyền bất khả", "bất khả xâm", "khả xâm phạm", "xâm phạm quyền"]);
+  "nghĩa vụ quân", "vụ quân sự", "của công dân", "quyền bất khả", "bất khả xâm", "khả xâm phạm", "xâm phạm quyền", "phải chịu trách", "như mọi người",
+  "người vi phạm", "ở địa phương", "mọi công dân", "giữa các dân", "phục vụ trong", "thực hiện nghĩa", "hiện nghĩa vụ", "đủ điều kiện", "cũng có quyền",
+  "một cơ sở", "quyền của công", "tôn giáo của", "cung cấp thông", "cấp thông tin", "được cung cấp", "không được làm", "quyền tự do", "là nghĩa vụ",
+  "nhận quyết định", "người dân tộc", "bí mật thư", "mật thư tín", "ý kiến của", "có nghĩa vụ", "lấy ý kiến", "làm sai vì", "vì đó là"]);
 const doLo = (qs, M, tenCau, chap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && chap(p, q) && (p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
   qs.forEach((q) => {
@@ -644,7 +649,11 @@ MON.forEach((m) => {
   lo.push(...r.lo); chuLo.push(...r.chuLo);
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-const DA_XEM = [];
+// Đã xem tay (Phiên N11-ck2-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án:
+// “hữu cơ để” (trầu bà tạo chất hữu cơ để sinh trưởng; lợn phân giải chất hữu cơ để bù nhiệt), “di truyền của” (di truyền của mỗi giống vịt;
+// vật chất di truyền của mẹ khi sinh sản vô tính), “dự trữ trong” (chất dự trữ trong lá mầm; noãn hoàng của đẻ trứng thai), “chính trị”
+// (mất ổn định chính trị khi chống phá Nhà nước; lĩnh vực của quyền bình đẳng giữa các dân tộc ở Quốc hội).
+const DA_XEM = ["sh2#25 → sh1#9: hữu cơ để", "sh2#9 → sh1#11: di truyền của", "sh2#14 → sh1#18: dự trữ trong", "kt2#14 → kt1#3: chính trị"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 600 hạt”, “là 450 cây”, cụm của đáp án bằng chữ; khác đơn vị thì không tính
@@ -690,7 +699,7 @@ const khongDau = nhoChuoi((s) => String(s).normalize("NFD").replace(/[\u0300-\u0
 const TU_CHUNG = [...CU_SH, ...MOI_SH, ...CU_KT, ...MOI_KT, ...TEN_BAI_SH, ...TEN_BAI_KT, "mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "trình bày lời giải",
   "trả lời ngắn gọn", "bạn hãy đọc tình huống và trả lời câu hỏi", "theo quy định của pháp luật",
   // Sinh học: tên bài, thuật ngữ như sách in năm 2026
-  "Sinh học 11", "Cảm ứng ở thực vật", "Sinh trưởng và phát triển ở thực vật", "Sinh trưởng và phát triển ở động vật", "Khái quát về sinh sản ở sinh vật",
+  "Sinh học 11", "mối quan hệ giữa các quá trình sinh lí", "Cảm ứng ở thực vật", "Sinh trưởng và phát triển ở thực vật", "Sinh trưởng và phát triển ở động vật", "Khái quát về sinh sản ở sinh vật",
   "Sinh sản ở thực vật", "Sinh sản ở động vật", "hướng động dương", "hướng động âm", "ứng động sinh trưởng", "hệ thần kinh", "thần kinh trung ương", "chuỳ synapse",
   "tập tính bẩm sinh", "tập tính học được", "học cách nhận biết không gian", "điều kiện hoá đáp ứng", "quang chu kì", "thực vật trung tính", "thực vật đêm dài",
   "thực vật đêm ngắn", "xuân hoá", "ecdysone và juvenile", "sinh sản vô tính", "sinh sản hữu tính", "sinh sản sinh dưỡng", "sinh sản bằng bào tử",
@@ -709,7 +718,9 @@ const TU_CHUNG = [...CU_SH, ...MOI_SH, ...CU_KT, ...MOI_KT, ...TEN_BAI_SH, ...TE
   "ngạch dự bị", "nghĩa vụ quân sự", "dân quân tự vệ", "giáo dục quốc phòng và an ninh", "Phản bội Tổ quốc là tội nặng nhất", "phạm tội quả tang",
   "Toà án nhân dân", "Viện kiểm sát nhân dân", "bất khả xâm phạm về thân thể", "bất khả xâm phạm về chỗ ở", "bí mật thư tín, điện thoại, điện tín",
   "bí mật đời tư", "tự do ngôn luận, báo chí và tiếp cận thông tin", "tự do tín ngưỡng, tôn giáo", "theo hoặc không theo một tôn giáo nào",
-  "danh dự, nhân phẩm", "bí mật cá nhân, bí mật gia đình", "chấp hành hình phạt tù", "cha mẹ hoặc người giám hộ", "Bài 15–21", "Bài 18, Bài 19", "Bài 13"]
+  "danh dự, nhân phẩm", "bí mật cá nhân, bí mật gia đình", "chấp hành hình phạt tù", "cha mẹ hoặc người giám hộ", "Bài 15–21", "Bài 18, Bài 19", "Bài 13",
+  "tham gia quản lí nhà nước và xã hội", "nghĩa vụ của công dân về bầu cử và ứng cử", "bảo đảm an toàn và bí mật", "được pháp luật bảo hộ về tính mạng, sức khoẻ, danh dự, nhân phẩm",
+  "quyền và lợi ích hợp pháp", "an ninh quốc gia"]
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };

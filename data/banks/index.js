@@ -3371,6 +3371,14 @@ window.ONTAP_SEED_BANKS = [
   /* Sinh học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 11, Chương 2 Cảm ứng ở sinh vật và Chương 3 Sinh trưởng và phát triển ở sinh vật, Bài 14–22; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 18 hay kiểm tra cả Chương 4 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14–15 theo tên hai bài, Bài 17, Bài 18 theo tên bài, Bài 19, 20, 22 theo tên Chương 3; bài thực hành không có chủ đề riêng): 5 – 7 – 5 – 8 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Cảm ứng ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "sinhhoc11-gk2-de1", title: "Sinh học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
   { id: "sinhhoc11-gk2-de2", title: "Sinh học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  /* Sinh học 11 · Kiểm tra cuối năm (Kết nối tri thức, Sinh học 11, Bài 14–29: ôn Chương 2, 3; trọng tâm Chương 4 Sinh sản ở sinh vật và Chương 5, Bài 24–29; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 25 hay Bài 27, không có Chương 5: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (chủ đề Bài 28–29). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 10 câu, ba chủ đề mới (Bài 24–25, Bài 27, Bài 28–29; tên Bài 28–29 rút gọn cho vừa mã đề Ôn chủ đề) 6 – 6 – 3 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Sinh sản ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "sinhhoc11-ck2-de1", title: "Sinh học 11 · Cuối năm · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-ck2-de2", title: "Sinh học 11 · Cuối năm · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-ck2-ngau-nhien", title: "Sinh học 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
+    pool: { from: ["sinhhoc11-ck2-de1", "sinhhoc11-ck2-de2"], matrix: {
+      "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật": [1, 0, 0], "Cảm ứng ở động vật": [1, 1, 1], "Tập tính ở động vật": [1, 1, 1],
+      "Sinh trưởng và phát triển ở sinh vật": [1, 1, 1], "Khái quát về sinh sản ở sinh vật. Sinh sản ở thực vật": [2, 2, 2],
+      "Sinh sản ở động vật": [3, 2, 1], "Mối quan hệ giữa các quá trình sinh lí. Ngành nghề liên quan": [1, 1, 1] } } },
   { id: "sinhhoc11-gk2-ngau-nhien", title: "Sinh học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
     pool: { from: ["sinhhoc11-gk2-de1", "sinhhoc11-gk2-de2"], matrix: {
       "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật": [2, 2, 1], "Cảm ứng ở động vật": [3, 3, 1], "Tập tính ở động vật": [2, 1, 2],
@@ -3378,6 +3386,15 @@ window.ONTAP_SEED_BANKS = [
   /* GDKT&PL 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Phần hai, Bài 9–14; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của GDKT&PL 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại (bộ đề của hoatieu.vn: Bài 9–14; đề cương của VietJack: thêm Bài 15); trường chỉ kiểm tra đến Bài 12 hay kiểm tra cả Bài 15 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 9–10, Bài 11–12, Bài 13, Bài 14; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 7 – 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "ktpl11-gk2-de1", title: "GDKT&PL 11 · Giữa kì II · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
   { id: "ktpl11-gk2-de2", title: "GDKT&PL 11 · Giữa kì II · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  /* GDKT&PL 11 · Kiểm tra cuối năm (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Bài 9–21: ôn Bài 9–14; trọng tâm Bài 15–21; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của GDKT&PL 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 18, Bài 19 hay bắt đầu từ Bài 13: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 5 câu riêng (Bài 15, Bài 16). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 15, Bài 16 mỗi bài 4 câu, Chủ đề 9 (Bài 17–21, theo tên chủ đề của sách) 10 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "ktpl11-ck2-de1", title: "GDKT&PL 11 · Cuối năm · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-ck2-de2", title: "GDKT&PL 11 · Cuối năm · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-ck2-ngau-nhien", title: "GDKT&PL 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
+    pool: { from: ["ktpl11-ck2-de1", "ktpl11-ck2-de2"], matrix: {
+      "Quyền bình đẳng trước pháp luật. Bình đẳng giới": [1, 0, 1], "Quyền bình đẳng giữa các dân tộc, tôn giáo": [1, 1, 0],
+      "Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội": [0, 1, 1], "Quyền và nghĩa vụ của công dân về bầu cử và ứng cử": [1, 0, 0],
+      "Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo": [2, 1, 1], "Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc": [2, 1, 1],
+      "Một số quyền tự do cơ bản của công dân": [3, 4, 3] } } },
   { id: "ktpl11-gk2-ngau-nhien", title: "GDKT&PL 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
     pool: { from: ["ktpl11-gk2-de1", "ktpl11-gk2-de2"], matrix: {
       "Quyền bình đẳng trước pháp luật. Bình đẳng giới": [3, 2, 2], "Quyền bình đẳng giữa các dân tộc, tôn giáo": [2, 2, 3],
@@ -3995,8 +4012,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Carboxylic acid", 10, "ck2"]
   ],
   "11-ktpl.js": [
-    ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", 14, "gk2"], ["Quyền bình đẳng giữa các dân tộc, tôn giáo", 14, "gk2"],
-    ["Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", 10, "gk2"], ["Quyền và nghĩa vụ của công dân về bầu cử và ứng cử", 11, "gk2"]
+    ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", 18, "gk2 ck2"], ["Quyền bình đẳng giữa các dân tộc, tôn giáo", 18, "gk2 ck2"],
+    ["Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", 14, "gk2 ck2"],
+    ["Quyền và nghĩa vụ của công dân về bầu cử và ứng cử", 13, "gk2 ck2"], ["Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo", 10, "ck2"],
+    ["Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc", 10, "ck2"], ["Một số quyền tự do cơ bản của công dân", 20, "ck2"]
   ],
   "11-lichsu.js": [
     ["Quá trình xâm lược và cai trị của thực dân ở Đông Nam Á", 12, "gk2"], ["Hành trình đi đến độc lập dân tộc ở Đông Nam Á", 12, "gk2"],
@@ -4004,8 +4023,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam", 14, "gk2"]
   ],
   "11-sinhhoc.js": [
-    ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", 10, "gk2"], ["Cảm ứng ở động vật", 13, "gk2"], ["Tập tính ở động vật", 10, "gk2"],
-    ["Sinh trưởng và phát triển ở sinh vật", 16, "gk2"]
+    ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", 12, "gk2 ck2"], ["Cảm ứng ở động vật", 19, "gk2 ck2"],
+    ["Tập tính ở động vật", 16, "gk2 ck2"], ["Sinh trưởng và phát triển ở sinh vật", 22, "gk2 ck2"],
+    ["Khái quát về sinh sản ở sinh vật. Sinh sản ở thực vật", 12, "ck2"], ["Sinh sản ở động vật", 11, "ck2"],
+    ["Mối quan hệ giữa các quá trình sinh lí. Ngành nghề liên quan", 10, "ck2"]
   ],
   "11-ta.js": [
     ["Pronunciation", 18, "gk2 ck2"], ["Unit 6 · Preserving Our Heritage", 18, "gk2 ck2"],
