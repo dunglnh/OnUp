@@ -358,9 +358,9 @@ const duongDi = (noi) => {
 /* ---------- hình: số liệu đọc lại bằng code phải bằng bảng ghi ở đây ---------- */
 const HINH = [ // [chữ của đề bài, hay "đoạn <mã>"; hàm đọc; số liệu]
   ["Một làng nghề làm gốm ghi lại số lượt khách", docCot, { donVi: "nghìn lượt", cot: [{ ten: "2023", v: 35 }, { ten: "2024", v: 50 }, { ten: "2025", v: 65 }, { ten: "2026", v: 45 }] }],
-  ["so sánh việc học trực tiếp ở lớp với học trực tuyến", docVenn, { tenTrai: "Học trực tiếp", tenPhai: "Học trực tuyến", trai: ["Gặp bạn mỗi ngày", "Dùng bảng lớp"], giua: ["Thầy cô giảng", "Có bài tập"], phai: ["Cần mạng", "Học ở nhà"] }],
+  ["so sánh việc học trực tiếp ở lớp với học trực tuyến", docVenn, { tenTrai: "Học trực tiếp", tenPhai: "Học trực tuyến", trai: ["Gặp bạn bè", "Dùng bảng lớp"], giua: ["Có thầy cô", "Có bài tập"], phai: ["Cần mạng", "Học ở nhà"] }],
   ["Đội văn nghệ lớp 11A3 lập bảng lịch tập", docBang, [["Ngày", "Giờ tập", "Tiết mục"], ["Thứ Hai", "16–17 giờ", "Hát tốp ca"], ["Thứ Tư", "16–17 giờ", "Múa quạt"], ["Thứ Sáu", "17–18 giờ", "Kịch ngắn"]]],
-  ["số tiền tiết kiệm trong tháng của mình", docTron, [{ ten: "Mua sách", v: 40 }, { ten: "Ăn sáng", v: 30 }, { ten: "Để dành", v: 20 }, { ten: "Quà tặng", v: 10 }]],
+  ["số tiền tiết kiệm trong tháng của mình", docTron, [{ ten: "Mua sách", v: 35 }, { ten: "Ăn sáng", v: 30 }, { ten: "Để dành", v: 20 }, { ten: "Quà tặng", v: 15 }]],
   ["các bước làm giấy dó thủ công", docO, { o: ["Ngâm vỏ dó", "Nấu vỏ dó", "Giã thành bột", "Seo giấy", "Ép và phơi giấy"],
     noi: [["Ngâm vỏ dó", "Nấu vỏ dó"], ["Nấu vỏ dó", "Giã thành bột"], ["Giã thành bột", "Seo giấy"], ["Seo giấy", "Ép và phơi giấy"]] }],
   ["dự án lắp đèn đường dùng năng lượng mặt trời", docThoiGian, [[2019, "Khảo sát, lập kế hoạch"], [2021, "Lắp 50 cột đèn đầu tiên"], [2024, "Đèn sáng khắp đường làng"], [2026, "Thay bóng tiết kiệm hơn"]]],
@@ -528,8 +528,8 @@ const CHECKS = [
   // phương tiện phi ngôn ngữ
   { has: "Một làng nghề làm gốm ghi lại số lượt khách", right: (q) => { const c = so("Một làng nghề làm gốm ghi lại số lượt khách").cot, m = c.reduce((a, b) => (b.v > a.v ? b : a)); q.o.forEach((o) => assert.ok(c.some((x) => "Năm " + x.ten === o))); return motLuaChonF(q, (o) => o === "Năm " + m.ten); } },
   { has: "so sánh việc học trực tiếp ở lớp với học trực tuyến", right: (q) => { const h = so("so sánh việc học trực tiếp ở lớp với học trực tuyến");
-    assert.ok(h.giua.includes("Thầy cô giảng") && h.giua.includes("Có bài tập") && h.phai.includes("Cần mạng") && h.trai.includes("Gặp bạn mỗi ngày"));
-    return motLuaChon(q, /^Cả hai cách học đều có thầy cô giảng và có bài tập$/); } },
+    assert.ok(h.giua.includes("Có thầy cô") && h.giua.includes("Có bài tập") && h.phai.includes("Cần mạng") && h.trai.includes("Gặp bạn bè"));
+    return motLuaChon(q, /^Cả hai cách học đều có thầy cô và có bài tập$/); } },
   { has: "Theo bảng, tiết mục múa quạt được tập vào ngày nào", right: (q) => { const b = so("Đội văn nghệ lớp 11A3 lập bảng lịch tập"), j = b[0].indexOf("Tiết mục"), h = b.slice(1).filter((r) => r[j] === "Múa quạt"); assert.equal(h.length, 1); return motLuaChonF(q, (o) => o === h[0][b[0].indexOf("Ngày")]); } },
   { has: "Lan chọn biểu đồ tròn vì loại biểu đồ này", right: (q) => { const t = so("số tiền tiết kiệm trong tháng của mình"); assert.equal(sum(t.map((x) => x.v)), 100); return motLuaChon(q, /^Mỗi khoản chiếm bao nhiêu phần trong toàn bộ số tiền$/); } },
   { has: "các bước làm giấy dó thủ công", right: (q) => { const d = duongDi(so("các bước làm giấy dó thủ công").noi), i = d.indexOf("Nấu vỏ dó"); assert.ok(i >= 0 && i + 1 < d.length); return motLuaChonF(q, (o) => o === d[i + 1]); } },
