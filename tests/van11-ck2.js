@@ -116,7 +116,7 @@ const dichNghia = (id) => phan(id, "Dịch nghĩa").join(" ").split(/(?<=[.?!])\
 // Nguồn: bản trên vi.wikisource.org («Truyện Kiều» bản Nôm Chiêm Vân Thị; «Chí làm trai»; «Phong cảnh Hương Sơn»; «Văn tế Trương Định»), đối
 // chiếu thivien.net (Hồi 14 «Truyện Kiều»; «Chí làm trai»; «Hương Sơn phong cảnh ca»; «Văn tế Trương Định»). Chỗ hai nguồn khác, hoặc nguồn ghi
 // dị bản: «Truyện Kiều» câu 1518 «ngày/bữa/đêm này», 1521 «hồng/vương» (thivien.net ghi thêm dị bản; giữ chữ chung của hai nguồn); «Chí làm trai»:
-// Wikisource ghi dị bản ở 9 câu, giữ chữ ghi trước của Wikisource, trừ câu 9 «mưa dồn» (Wikisource gõ nhầm «mua dồn»; thivien.net «mưa dồn»);
+// Wikisource ghi dị bản ở 8 câu, giữ chữ ghi trước của Wikisource, trừ câu 9 «mưa dồn» (Wikisource gõ nhầm «mua dồn»; thivien.net «mưa dồn»);
 // thivien.net khác ở «vay giả, giả vay», «ai nhục với ai vinh», «dời núi», «tiếng anh hùng»; «Phong cảnh Hương Sơn»: giữ chữ ghi trước của
 // Wikisource, thivien.net thêm hai câu mưỡu ở đầu và khác ở «Chập chờn» (câu 14), «khéo ra tay xếp đặt» (câu 16); «Văn tế Trương Định»: hai nguồn
 // như nhau ở các câu trích. Câu hỏi không hỏi vào chỗ có dị bản.
