@@ -640,7 +640,7 @@ CHECKS.push(
     const CUM = { "Học sinh đó sinh vào tháng 1": (h) => h[0] === 1, "Học sinh đó sinh vào tháng 12": (h) => h[0] === 12, "Học sinh đó là nữ": (h) => h[1] === "nữ", "Học sinh đó đeo kính": (h) => h[2],
       "Học sinh đó cao trên 1,6 m": (h) => h[3], "Học sinh đó nặng trên 50 kg": (h) => h[4], "Học sinh đó thích Toán": (h) => h[5], "Học sinh đó thích Văn": (h) => h[6] };
     return theo(q, /^“(.+)” và “(.+)”$/, (k) => { assert.ok(CUM[k[1]] && CUM[k[2]], "cụm lạ"); return !hs.some(giao(CUM[k[1]], CUM[k[2]])); }); } },
-  { has: "Hai biến cố A, B xung khắc với nhau; biết P(A) = 0,2", right: (q) => { const [a, u] = ps2(q, /P\(A\) = ([\d,]+) và P\(A ∪ B\) = ([\d,]+)\./); return tru(u, a); } },
+  { has: "Hai biến cố A, B xung khắc với nhau; biết P(A) = 0,3", right: (q) => { const [a, u] = ps2(q, /P\(A\) = ([\d,]+) và P\(A ∪ B\) = ([\d,]+)\./); return tru(u, a); } },
   { has: "Biết P(A) = 0,72, P(B) = 0,46 và P(A ∪ B) = 0,89", right: (q) => { const [a, b, u] = ps2(q, /P\(A\) = ([\d,]+), P\(B\) = ([\d,]+) và P\(A ∪ B\) = ([\d,]+)\./), v = tru(cong(a, b), u);
     return theo(q, /^([\d,]+)$/, (k) => bang(ps(k[1]), v)); } },
   { has: "Bạn Hưng dùng máy tính cầm tay để lấy ngẫu nhiên một số nguyên", right: (q) => { const om = khoang(soD(q, /số nguyên từ (\d+) đến/), soD(q, /đến (\d+), mỗi số/)), [a, b] = lay(q, /chia hết cho (\d+) hoặc chia hết cho (\d+)\./).slice(1).map(Number);
@@ -666,7 +666,7 @@ CHECKS.push(
     lay(q, /đến trường muộn\.$/); return tru(MOT, nhan(kip.p, kip.con.find((x) => x.ten === "Không tắc").p)); } },
   { has: "Bạn Tú làm hai câu hỏi, mỗi câu có bốn lựa chọn", right: (q) => { const om = tich(khoang(1, 4), khoang(1, 4)); return xsE(om, (o) => o[0] === 1 && o[1] === 1); } },
   { has: "xác suất để Đà Lạt có mưa là 0,65", right: (q) => { const [a, b] = ps2(q, /Đà Lạt có mưa là ([\d,]+) và xác suất để Vũng Tàu có mưa là ([\d,]+);/); return pW(hai(a, b), (o) => o.a && !o.b); } },
-  { has: "Một trường hỏi ý kiến 200 học sinh", right: (q) => { const m = lay(q, /ý kiến (\d+) học sinh về hai sở thích: có (\d+) bạn thích đọc sách, (\d+) bạn thích bóng đá và (\d+) bạn thích cả hai/).slice(1).map(Number);
+  { has: "Một trường hỏi ý kiến 250 học sinh", right: (q) => { const m = lay(q, /ý kiến (\d+) học sinh về hai sở thích: có (\d+) bạn thích đọc sách, (\d+) bạn thích bóng đá và (\d+) bạn thích cả hai/).slice(1).map(Number);
     const om = khoang(1, m[0]).map((i) => ({ a: i <= m[1], b: i <= m[3] || (i > m[1] && i <= m[1] + m[2] - m[3]) })), A = (o) => o.a, B = (o) => o.b;
     assert.equal(om.filter(B).length, m[2]); assert.equal(om.filter(giao(A, B)).length, m[3]);
     return q.o.map((s) => { let n;
@@ -689,7 +689,7 @@ CHECKS.push(
       return [1e-6, -1e-6].every((h) => Math.abs(g({ x: c + h, c, u: f(c + h), v: f(c) }) - dung_) < 1e-4); }); } },
   { has: "Một xe điện chạy thử trên một đoạn đường thẳng", right: (q) => { const s = hamCua(q, /là s\(t\) = (.+) \(mét\)/, "t"), d = soD(q, /đã đi được (\d+) m\./), t = nghiemSo((x) => s(x) - d, 0, 100);
     assert.equal(t.length, 1); return snap(dh(s, t[0])); } },
-  { has: "Đồ thị (C) của hàm số y = x³ − 5x có tiếp tuyến", right: (q) => snap(dh(hamCua(q, /hàm số y = (.+) có tiếp tuyến/), soD(q, /hoành độ (\d+)\./))) },
+  { has: "Đồ thị (C) của hàm số y = 2x³ − 5x có tiếp tuyến", right: (q) => snap(dh(hamCua(q, /hàm số y = (.+) có tiếp tuyến/), soD(q, /hoành độ (\d+)\./))) },
   { has: "Cho hàm số y = x³ − 6x + 1 có đồ thị (C)", essay: (q) => { const f = hamCua(q, /hàm số y = (.+) có đồ thị/), x0 = soD(q, /hoành độ bằng (\d+)\. Lập/), k = snap(dh(f, x0)), b = snap(f(x0) - toNum(k) * x0);
     const S = F(Math.abs(toNum(b)) * Math.abs(toNum(b)) * 1000, Math.abs(toNum(k)) * 2 * 1000), pt = "y = " + fmtSo(k) + "x " + (toNum(b) < 0 ? "− " + fmtSo(-toNum(b)) : "+ " + fmtSo(b));
     essayCheck(q, ["y′(2) = " + fmtSo(k), pt, S.n + "/" + S.d], ["Đáp số: a) y′(2) = " + fmtSo(k) + "; b) " + pt + "; c) " + S.n + "/" + S.d + "."]); } },
@@ -933,6 +933,46 @@ const { lo: loDA, chuLo } = doLo(pool.questions, (q) => ten.get(q.q), NOTES);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
 // đã xem (Phiên N11-ck2-toan); có cả dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 kí hiệu của đáp án là biểu thức)
 const DA_XEM = [
+  // dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 kí hiệu của đáp án): số đếm nhỏ, số cho sẵn, số trong phép tính
+  // của lời giải, tên đỉnh, cạnh, mặt phẳng (AC, CD, (SAC)), kí hiệu ℝ, số mũ 3/4 của câu luỹ thừa ở kho giữa kì II, số 14 của sơ đồ Venn
+  // (de1#16, không cho biết số ngày ở de1#5), 90° của câu khác; cụm chung về quan hệ vuông góc (“hai đường thẳng”, “vuông góc với”, “góc
+  // với mặt”, dấu hiệu đường thẳng vuông góc với mặt phẳng nêu ở lời giải câu khác cùng chủ đề), về tính đơn điệu của hàm số mũ, lôgarit
+  // (“nghịch biến trên”, “y = log₀”: cơ số khác), “x + x”, “song song”; đã xem tay, không lộ
+  "ck2-de1#16 → ck2-de1#5: 14", "ck2-de1#4 → ck2-de1#20: 8", "ck2-de2#19 → ck2-de2#2: 6", "ck2-de2#20 → ck2-de2#2: 6",
+  "ck2-ngau-nhien#22 → ck2-ngau-nhien#1: 7", "ck2-ngau-nhien#17 → ck2-ngau-nhien#5: 15", "ck2-ngau-nhien#7 → ck2-ngau-nhien#6: hai đường thẳng",
+  "ck2-ngau-nhien#6 → ck2-ngau-nhien#9: vuông góc với", "ck2-ngau-nhien#6 → ck2-ngau-nhien#9: góc với mặt", "ck2-ngau-nhien#12 → ck2-ngau-nhien#17: 18",
+  "ck2-ngau-nhien#24 → ck2-ngau-nhien#18: 8", "ck2-ngau-nhien#10 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#15 → ck2-ngau-nhien#37: 1",
+  "ck2-ngau-nhien#23 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#25 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#28 → ck2-ngau-nhien#37: 1",
+  "ck2-ngau-nhien#30 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#39 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#40 → ck2-ngau-nhien#37: 1",
+  "ck2-ngau-nhien#45 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#48 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#49 → ck2-ngau-nhien#37: 1",
+  "ck2-ngau-nhien#49 → ck2-ngau-nhien#41: x + x", "ck2-ngau-nhien#24 → ck2-ngau-nhien#42: 24", "ck2-ngau-nhien#2 → ck2-ngau-nhien#43: 9",
+  "ck2-ngau-nhien#12 → ck2-ngau-nhien#43: 9", "ck2-ngau-nhien#46 → ck2-ngau-nhien#43: 9", "ck2-ngau-nhien#2 → ck2-ngau-nhien#46: 9",
+  "ck2-ngau-nhien#12 → ck2-ngau-nhien#46: 9", "ck2-ngau-nhien#43 → ck2-ngau-nhien#46: 9", "gk2-ngau-nhien#12 → ck2-de1#3: y = log₀",
+  "gk2-de2#8 → ck2-de1#4: x = 5", "ck2-de1#9 → gk2-de1#18: sac", "ck2-de1#10 → gk2-de1#21: 3", "gk2-de1#1 → ck2-de2#1: 3 4", "ck2-de2#1 → gk2-de1#2: 2",
+  "gk2-de2#4 → ck2-de2#1: 3 4", "ck2-de2#2 → gk2-de1#2: 2", "gk2-ngau-nhien#3 → ck2-de2#2: 6", "ck2-de2#3 → gk2-ngau-nhien#9: ℝ",
+  "ck2-de2#7 → gk2-de2#12: cd", "ck2-de2#8 → gk2-de1#15: ac", "gk2-de1#3 → ck2-ngau-nhien#1: 7", "gk2-ngau-nhien#8 → ck2-ngau-nhien#1: 7",
+  "gk2-de1#5 → ck2-ngau-nhien#3: biến trên ℝ", "gk2-de1#6 → ck2-ngau-nhien#3: hàm số nghịch", "gk2-de1#6 → ck2-ngau-nhien#3: số nghịch biến",
+  "gk2-de1#6 → ck2-ngau-nhien#3: nghịch biến trên", "ck2-ngau-nhien#3 → gk2-ngau-nhien#9: ℝ", "gk2-ngau-nhien#12 → ck2-ngau-nhien#3: hàm số nghịch",
+  "gk2-ngau-nhien#12 → ck2-ngau-nhien#3: số nghịch biến", "gk2-ngau-nhien#12 → ck2-ngau-nhien#3: nghịch biến trên",
+  "ck2-de1#3 → ck2-ngau-nhien#3: nghịch biến trên", "ck2-de2#3 → ck2-ngau-nhien#3: biến trên ℝ", "ck2-ngau-nhien#4 → gk2-de1#10: 6",
+  "gk2-de1#12 → ck2-ngau-nhien#6: hai đường thẳng", "gk2-de1#13 → ck2-ngau-nhien#6: hai đường thẳng", "ck2-ngau-nhien#6 → gk2-de1#13: song song",
+  "gk2-de2#12 → ck2-ngau-nhien#6: hai đường thẳng", "gk2-de2#14 → ck2-ngau-nhien#6: hai đường thẳng",
+  "gk2-ngau-nhien#23 → ck2-ngau-nhien#6: hai đường thẳng", "gk2-ngau-nhien#24 → ck2-ngau-nhien#6: góc với hai",
+  "gk2-ngau-nhien#24 → ck2-ngau-nhien#6: với hai đường", "gk2-ngau-nhien#24 → ck2-ngau-nhien#6: hai đường thẳng",
+  "gk2-ngau-nhien#24 → ck2-ngau-nhien#6: đường thẳng cắt", "gk2-ngau-nhien#24 → ck2-ngau-nhien#6: thẳng cắt nhau",
+  "gk2-ngau-nhien#27 → ck2-ngau-nhien#6: hai đường thẳng", "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: góc với hai",
+  "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: với hai đường", "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: hai đường thẳng",
+  "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: đường thẳng cắt", "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: thẳng cắt nhau",
+  "ck2-de2#7 → ck2-ngau-nhien#6: hai đường thẳng", "ck2-ngau-nhien#7 → gk2-ngau-nhien#26: 90°", "ck2-ngau-nhien#8 → gk2-de1#15: ac",
+  "gk2-de1#18 → ck2-ngau-nhien#9: vuông góc với", "gk2-de1#18 → ck2-ngau-nhien#9: góc với mặt", "gk2-de1#19 → ck2-ngau-nhien#9: vuông góc với",
+  "gk2-de1#19 → ck2-ngau-nhien#9: góc với mặt", "gk2-de1#20 → ck2-ngau-nhien#9: vuông góc với", "gk2-de2#18 → ck2-ngau-nhien#9: vuông góc với",
+  "gk2-de2#18 → ck2-ngau-nhien#9: góc với mặt", "gk2-de2#19 → ck2-ngau-nhien#9: vuông góc với", "gk2-de2#19 → ck2-ngau-nhien#9: góc với mặt",
+  "gk2-de2#20 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#35 → ck2-ngau-nhien#9: vuông góc với",
+  "gk2-ngau-nhien#36 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#36 → ck2-ngau-nhien#9: góc với mặt",
+  "gk2-ngau-nhien#37 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#37 → ck2-ngau-nhien#9: góc với mặt",
+  "gk2-ngau-nhien#38 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#40 → ck2-ngau-nhien#9: vuông góc với",
+  "ck2-de1#9 → ck2-ngau-nhien#9: vuông góc với", "ck2-de1#9 → ck2-ngau-nhien#9: góc với mặt", "ck2-de2#9 → ck2-ngau-nhien#9: vuông góc với",
+  "ck2-ngau-nhien#10 → gk2-de2#21: 4", "ck2-de2#14 → ck2-ngau-nhien#17: 18", "ck2-de1#25 → ck2-ngau-nhien#49: 5", "ck2-de2#24 → ck2-ngau-nhien#49: 5",
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
