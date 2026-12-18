@@ -414,8 +414,8 @@ const daoTuongThanh = (s) => { const t = thuong(s), w = TUONG_THANH.find((x) => 
 /* ---------- tiếng Việt: cách giải thích nghĩa của từ (Tri thức ngữ văn Bài 9) ---------- */
 // nghĩa các yếu tố Hán Việt (chỉ nghĩa có thật); nghĩa đúng của yếu tố trong từ đang xét
 const YEU_TO = { thiên: ["trời"], tai: ["tai hoạ"], thuỷ: ["nước"], sản: ["sản vật"], hải: ["biển"], cảng: ["bến lớn cho tàu thuyền"], sơn: ["núi"], hà: ["sông"],
-  hậu: ["sau", "dày", "vợ vua"], duệ: ["dòng dõi", "sắc bén"], bất: ["không"], tử: ["chết", "con", "màu tím"] };
-const DUNG_YT = { "hậu duệ": { hậu: "sau", duệ: "dòng dõi" }, "bất tử": { bất: "không", tử: "chết" } };
+  hậu: ["sau", "dày", "vợ vua"], duệ: ["dòng dõi", "sáng suốt"], bất: ["không"], tử: ["chết", "con", "màu tím"] };
+const DUNG_YT = { "hậu duệ": { hậu: "sau", duệ: "dòng dõi", nghia: "con cháu nối dõi về sau" }, "bất tử": { bất: "không", tử: "chết", nghia: "không bao giờ chết, sống mãi" } };
 const DONG = { "Nhanh nhẹn": ["nhanh", "hoạt bát"], "Ân cần": ["chu đáo", "tận tình"], "Lãnh đạm": ["thờ ơ", "lạnh nhạt"], "Kiên trì": ["bền bỉ", "nhẫn nại"] };
 const TRAI = { "Ồn ào": "yên tĩnh", "Hèn nhát": "dũng cảm", "Thành thật": "giả dối", "Lạc quan": "bi quan" };
 const LOAI = { "Đèn lồng": "đồ thắp sáng", "Áo dài": "trang phục", "Cối xay": "dụng cụ", "Ống nhòm": "dụng cụ quang học", "Đàn bầu": "một loại nhạc cụ" };
@@ -436,8 +436,15 @@ const cachGT = (o) => {
   assert.ok(LOAI[tu] && g.startsWith(LOAI[tu]), "loại chung của «" + tu + "»");
   return g.replace(/\.$/, "") === LOAI[tu] ? "chỉ loại chung" : "khái niệm";
 };
-// cách hiểu một từ theo nghĩa từng yếu tố: «x»: nghĩa (hay «x» là nghĩa)
-const dungYeuTo = (tu, o) => { const yt = [...o.matchAll(/«(\S+)»(?::| là) ([^;,:]+)/g)].map((x) => [x[1], x[2].trim()]); assert.equal(yt.length, 2, "hai yếu tố: " + o); return yt.every(([x, ng]) => DUNG_YT[tu][x] === ng); };
+// cách hiểu một từ theo nghĩa từng yếu tố: «x»: nghĩa (hay «x» là nghĩa), rồi nghĩa chung («… <từ> là …» hay sau dấu hai chấm cuối); lựa chọn sai cũng
+// chỉ dùng nghĩa có thật của yếu tố (YEU_TO); đúng khi nghĩa từng yếu tố và nghĩa chung đều đúng
+const dungYeuTo = (tu, o) => {
+  const yt = [...o.matchAll(/«(\S+)»(?::| là) ([^;,:]+)/g)].map((x) => [x[1], x[2].trim()]);
+  assert.equal(yt.length, 2, "hai yếu tố: " + o);
+  yt.forEach(([x, ng]) => assert.ok((YEU_TO[x] || []).includes(ng), `nghĩa của yếu tố «${x}» không có thật: ${ng}`));
+  const chung = o.includes(tu + " là ") ? o.split(tu + " là ").pop() : o.split(": ").pop();
+  return yt.every(([x, ng]) => DUNG_YT[tu][x] === ng) && chung === DUNG_YT[tu].nghia;
+};
 
 /* ---------- đáp án tính lại bằng code ---------- */
 const CHECKS = [
