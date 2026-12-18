@@ -381,7 +381,7 @@ const cleftCua = (plain, focus, thi) => {
 };
 const CLEFT_TF = [{ s: "It was my grandmother who taught me how to cook fish soup.", plain: "My grandmother taught me how to cook fish soup.", focus: "My grandmother", thi: "was" },
   { s: "It were my parents that let me travel alone for the first time.", plain: "My parents let me travel alone for the first time.", focus: "My parents", thi: "was" },
-  { s: "It is in the kitchen where my brother spends most of his free time.", plain: "My brother spends most of his free time in the kitchen.", focus: "in the kitchen", thi: "is" },
+  { s: "It is in the kitchen which my brother spends most of his free time.", plain: "My brother spends most of his free time in the kitchen.", focus: "in the kitchen", thi: "is" },
   { s: "It was by saving a little every week that I bought my first bike.", plain: "I bought my first bike by saving a little every week.", focus: "by saving a little every week", thi: "was" }];
 // Unit 9 (Remember! tr. 102): từ nối theo quan hệ ý và loại cụm theo sau (cả từ nối ngoài khung, dùng làm lựa chọn sai)
 const NOI = { "in spite of": ["tương phản", "cụm danh từ"], despite: ["tương phản", "cụm danh từ"], although: ["tương phản", "mệnh đề"], "even though": ["tương phản", "mệnh đề"],
