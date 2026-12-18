@@ -351,9 +351,10 @@ const HAL = { F: "fluoro", Cl: "chloro", Br: "bromo", I: "iodo" };
 const GOC = ["", "meth", "eth", "prop", "but", "pent", "hex", "hept", "oct"];
 const NHAN = ["", "", "di", "tri", "tetra"];
 const soDuoi = (s) => (s ? +[...s].map((c) => SUB.indexOf(c)).join("") : 1);
-const docCT = (s, kiem = true) => {
+const docCT = (s0, kiem = true) => {
+  const s = s0 === "HCHO" ? "H₂C=O" : s0;
   const at = [], lk = [], them = (el, h) => (at.push({ el, h }), at.length - 1), noi = (a, b, k) => lk.push({ a, b, k });
-  let i = 0;
+  let i = 0, noiSau = null;
   const nhanh = () => { // “(…)” rồi chỉ số: trả về mảng gốc của các nhánh (mỗi lần lặp là một nhánh mới)
     assert.equal(s[i], "("); let d = 0, j = i;
     for (; j < s.length; j++) { if (s[j] === "(") d++; if (s[j] === ")" && --d === 0) break; }
@@ -368,6 +369,7 @@ const docCT = (s, kiem = true) => {
     const truoc = []; while (s[i] === "(") truoc.push(...nhanh());
     let c, m = /^H([₀-₉]*)C(?![a-z₀-₉])/.exec(s.slice(i));
     if (m) { i += m[0].length; c = them("C", soDuoi(m[1])); }
+    else if (s.startsWith("C₂H₅", i) && !/^[A-Z(]/.test(s.slice(i + 4))) { i += 4; c = them("C", 2); noi(c, them("C", 3), 1); }
     else {
       m = /^([A-Z][a-z]?)(?:H([₀-₉]*))?/.exec(s.slice(i)); assert.ok(m && m[1] in HOA_TRI, "không đọc được nhóm ở “" + s.slice(i) + "” trong " + s);
       i += m[0].length; c = them(m[1], m[0].includes("H") ? soDuoi(m[2]) : 0);
@@ -376,15 +378,19 @@ const docCT = (s, kiem = true) => {
     if (at[c].el === "C") for (;;) {
       const x = /^(Cl|Br|F|I|OH)([₀-₉]*)/.exec(s.slice(i));
       if (x) { i += x[0].length; for (let k = 0; k < soDuoi(x[2]); k++) noi(c, x[1] === "OH" ? them("O", 1) : them(x[1], 0), 1); continue; }
+      // nhóm viết liền sau carbon: COOH, COO– (ester: mạch sau nối vào O), CHO, CO (=O)
+      if (s.startsWith("OOH", i)) { i += 3; noi(c, them("O", 0), 2); noi(c, them("O", 1), 1); continue; }
+      if (s.startsWith("OO–", i)) { i += 2; noi(c, them("O", 0), 2); noiSau = them("O", 0); noi(c, noiSau, 1); continue; }
+      if (s[i] === "O" && !/^O[HO₀-₉a-z]/.test(s.slice(i))) { i += 1; noi(c, them("O", 0), 2); continue; }
       if (s[i] === "(") { nhanh().forEach((g) => noi(c, g, 1)); continue; }
       break;
     }
     return c;
   };
-  let truoc = nhom();
+  let truoc = nhom(); if (noiSau !== null) { truoc = noiSau; noiSau = null; }
   while (i < s.length) {
     const k = { "–": 1, "=": 2, "≡": 3 }[s[i]]; assert.ok(k, "thiếu liên kết ở “" + s.slice(i) + "” trong " + s); i++;
-    const c = nhom(); noi(truoc, c, k); truoc = c;
+    const c = nhom(); noi(truoc, c, k); truoc = noiSau !== null ? noiSau : c; noiSau = null;
   }
   if (kiem) at.forEach((a, n) => { const v = a.h + lk.filter((l) => l.a === n || l.b === n).reduce((t, l) => t + l.k, 0); assert.equal(v, HOA_TRI[a.el], "hoá trị của " + a.el + " trong " + s); });
   return { at, lk };
@@ -558,41 +564,127 @@ const theVong = (nhanh, X) => {
 const SOI = { "CH₃–CH₃": -88.6, "CH₃–CH₂–CH₃": -42.1, "CH₃–CH₂–CH₂–CH₃": -0.5, "CH₃–CH₂–CH₂–CH₂–CH₂–CH₃": 68.7, "CH₃–CH₂–Cl": 12.3,
   "CH₃–CH(CH₃)–CH₂–CH₂–CH₃": 60.3, "CH₃–C(CH₃)₂–CH₂–CH₃": 49.7 };
 
+/* ---------- hoá hữu cơ: hợp chất có nhóm chức chứa oxygen (Bài 20, 23, 24) ----------
+   docCT đọc thêm nhóm viết liền sau carbon như sách: “CHO” (aldehyde), “CO” giữa mạch (ketone), “COOH” (carboxylic acid), “COO–” (ester:
+   mạch sau nối vào nguyên tử O). nhomChuc: các nhóm chức chứa oxygen của phân tử mạch hở. tenO: tên thay thế của alcohol (một hay nhiều
+   nhóm OH), aldehyde, ketone, carboxylic acid đơn chức, có nhánh methyl, ethyl và nhiều nhất một liên kết đôi C=C, theo cách gọi của sách
+   (Bài 20 mục 2, Bài 23 mục 2, Bài 24 mục 2): mạch chính dài nhất chứa nhóm chức (và liên kết đôi), đánh số từ nhóm –CHO, –COOH hay từ đầu
+   gần nhóm –OH, >C=O; ethanol, methanal, propanone, butanone (nhóm chức chỉ có một vị trí, mạch không nhánh) không ghi số chỉ vị trí. */
+const nhomChuc = (p) => {
+  const ds = [];
+  p.at.forEach((a, n) => {
+    if (a.el !== "O") return;
+    const ke = keCua(p, n);
+    if (ke.length === 1 && ke[0].k === 2) {
+      const c = ke[0].v, oh = keCua(p, c).some(({ v, k }) => v !== n && p.at[v].el === "O" && k === 1), soC = keCua(p, c).filter(({ v }) => p.at[v].el === "C").length;
+      assert.equal(p.at[c].el, "C", "nhóm =O gắn vào carbon");
+      ds.push({ loai: oh ? (keCua(p, c).some(({ v, k }) => v !== n && p.at[v].el === "O" && k === 1 && p.at[v].h === 1) ? "COOH" : "COO") : p.at[c].h >= 1 || soC <= 1 ? "CHO" : "CO", c, o: n });
+    } else if (ke.length === 1 && ke[0].k === 1 && a.h === 1) {
+      const c = ke[0].v; if (keCua(p, c).some(({ v, k }) => p.at[v].el === "O" && k === 2)) return; // nhóm OH của COOH
+      ds.push({ loai: "OH", c, o: n });
+    } else if (ke.length === 2 && a.h === 0) { if (!ke.some(({ v }) => keCua(p, v).some(({ v: w, k }) => w !== n && p.at[w].el === "O" && k === 2))) ds.push({ loai: "ether", o: n }); }
+    else assert.fail("nhóm chứa oxygen chưa đọc được");
+  });
+  return ds;
+};
+const TEN_OL = ["", "", "di", "tri"];
+const tenO = (p) => {
+  const nc = nhomChuc(p), loai = [...new Set(nc.map((x) => x.loai))];
+  assert.ok(loai.length === 1 && ["OH", "CHO", "CO", "COOH"].includes(loai[0]) && p.at.every((a) => a.el === "C" || a.el === "O"), "chỉ gọi tên chất có một loại nhóm chức: OH, CHO, CO hay COOH");
+  const L = loai[0], cg = nc.map((x) => x.c), boi = p.lk.filter((l) => l.k > 1 && p.at[l.a].el === "C" && p.at[l.b].el === "C");
+  assert.ok(boi.length <= 1 && boi.every((l) => l.k === 2) && (L === "OH" || nc.length === 1), "nhiều nhất một liên kết đôi C=C; aldehyde, ketone, acid đơn chức");
+  const nhoHon = (x, y) => { for (let k = 0; k < Math.max(x.length, y.length); k++) if (x[k] !== y[k]) return (x[k] === undefined ? -1 : x[k]) < (y[k] === undefined ? -1 : y[k]); return false; };
+  const C = cacbon(p); let tot = null;
+  C.forEach((a) => C.forEach((b) => {
+    const ch = duong(p, a, b); if (!ch || !cg.every((c) => ch.includes(c))) return;
+    if (boi.length && !(ch.includes(boi[0].a) && ch.includes(boi[0].b))) return;
+    if ((L === "CHO" || L === "COOH") && ch[0] !== cg[0]) return;
+    const nh = []; ch.forEach((u, k) => keCua(p, u).forEach(({ v }) => { if (ch.includes(v) || p.at[v].el !== "C") return; nh.push({ vt: k + 1, ten: tenGoc(p, v, u) }); }));
+    if (nh.some((x) => !x.ten)) return;
+    const vtNC = cg.map((c) => ch.indexOf(c) + 1).sort((x, y) => x - y), vtBoi = boi.length ? Math.min(ch.indexOf(boi[0].a), ch.indexOf(boi[0].b)) + 1 : 0;
+    const theoChu = [...nh].sort((x, y) => (x.ten < y.ten ? -1 : x.ten > y.ten ? 1 : x.vt - y.vt)).map((x) => x.vt);
+    const khoa = [-ch.length, -nh.length, ...vtNC, vtBoi, ...nh.map((x) => x.vt).sort((x, y) => x - y), ...theoChu];
+    if (!tot || nhoHon(khoa, tot.khoa)) tot = { khoa, ch, nh, vtNC, vtBoi };
+  }));
+  assert.ok(tot, "không tìm được mạch chính");
+  const nhom = {}; tot.nh.forEach((x) => (nhom[x.ten] = (nhom[x.ten] || []).concat(x.vt)));
+  const dau = Object.keys(nhom).sort().map((t) => nhom[t].sort((x, y) => x - y).join(",") + "-" + NHAN[nhom[t].length] + t).join("-");
+  const n = tot.ch.length, en = boi.length ? (n === 3 && (L === "CHO" || L === "COOH") ? "en" : "-" + tot.vtBoi + "-en") : "an";
+  if (L === "OH") return nc.length === 1 ? dau + GOC[n] + en + (n <= 2 && !boi.length ? "ol" : "-" + tot.vtNC[0] + "-ol") : dau + GOC[n] + (boi.length ? en : "ane") + "-" + tot.vtNC.join(",") + "-" + TEN_OL[nc.length] + "ol";
+  if (L === "CHO") return dau + GOC[n] + en + "al";
+  if (L === "COOH") return dau + GOC[n] + en + "oic acid";
+  return dau + GOC[n] + en + (n <= 4 && !boi.length && !tot.nh.length ? "one" : "-" + tot.vtNC[0] + "-one");
+};
+// bậc của alcohol: bậc của nguyên tử carbon gắn nhóm OH (số nguyên tử carbon liên kết với nó)
+const bacAlcohol = (p) => { const g = nhomChuc(p).filter((x) => x.loai === "OH"); assert.equal(g.length, 1, "alcohol đơn chức"); return Math.max(1, keCua(p, g[0].c).filter(({ v }) => p.at[v].el === "C").length); };
+const daoLk = (q, a, b, k) => { q.lk.find((l) => (l.a === a && l.b === b) || (l.a === b && l.b === a)).k = k; };
+// oxi hoá không hoàn toàn bằng CuO: alcohol bậc I → aldehyde, bậc II → ketone, bậc III không phản ứng (null)
+const oxiCuO = (p) => { const g = nhomChuc(p).filter((x) => x.loai === "OH"); assert.equal(g.length, 1); const { c, o } = g[0]; if (p.at[c].h === 0) return null; const q = sao(p); q.at[c].h--; q.at[o].h = 0; daoLk(q, c, o, 2); return q; };
+// khử hợp chất carbonyl bằng NaBH₄ ([H]): aldehyde → alcohol bậc I, ketone → alcohol bậc II
+const khuCO = (p) => { const g = nhomChuc(p).filter((x) => x.loai === "CHO" || x.loai === "CO"); assert.equal(g.length, 1); const { c, o } = g[0], q = sao(p); q.at[c].h++; q.at[o].h = 1; daoLk(q, c, o, 1); return q; };
+// tách nước tạo alkene (H₂SO₄ đặc, 180 °C): mọi sản phẩm, quy tắc Zaitsev chọn sản phẩm chính
+const tachNuoc = (p) => {
+  const g = nhomChuc(p).filter((x) => x.loai === "OH"); assert.equal(g.length, 1); const { c, o } = g[0], ra = new Map();
+  keCua(p, c).filter(({ v, k }) => p.at[v].el === "C" && p.at[v].h >= 1 && k === 1).forEach(({ v }) => { const q = sao(p); q.at[v].h--; daoLk(q, c, v, 2); const r = boNguyenTu(q, o); ra.set(chuan(r), r); });
+  return [...ra.values()];
+};
+// có nhóm CH₃ gắn vào carbon của nhóm >C=O (phản ứng iodoform)
+const coCH3CO = (p) => nhomChuc(p).some((g) => (g.loai === "CHO" || g.loai === "CO") && keCua(p, g.c).some(({ v }) => p.at[v].el === "C" && p.at[v].h === 3));
+// tên thông thường như sách (Bảng 20.2, mục tên thông thường của Bài 23, Bảng 24.1)
+const TEN_THUONG = { "methyl alcohol": "methanol", "ethyl alcohol": "ethanol", "propyl alcohol": "propan-1-ol", "isopropyl alcohol": "propan-2-ol", "ethylene glycol": "ethane-1,2-diol",
+  glycerol: "propane-1,2,3-triol", formaldehyde: "methanal", acetaldehyde: "ethanal", acetone: "propanone", "formic acid": "methanoic acid", "acetic acid": "ethanoic acid",
+  "propionic acid": "propanoic acid" };
+// chất theo tên (thay thế hay thông thường): mọi đồng phân mạch hở C₁–C₅ có một loại nhóm chức chứa oxygen (alcohol tới ba nhóm OH)
+const THEO_TEN_O = new Map();
+{
+  const themO = (p) => { const t = tenO(p); if (!THEO_TEN_O.has(t)) THEO_TEN_O.set(t, p); else assert.ok(cungChat(THEO_TEN_O.get(t), p), "hai chất khác nhau cùng tên " + t); };
+  for (let n = 1; n <= 5; n++) cauTao(n, "ane").forEach((g) => {
+    const Cs = cacbon(g);
+    // một nhóm OH (alcohol), =O (aldehyde ở đầu mạch, ketone giữa mạch), COOH (carbon có ít nhất 3 H, tức đầu mạch)
+    Cs.forEach((c) => { if (g.at[c].h >= 1) { const q = sao(g); q.at[c].h--; q.at.push({ el: "O", h: 1 }); q.lk.push({ a: c, b: q.at.length - 1, k: 1 }); themO(q); } });
+    Cs.forEach((c) => { if (g.at[c].h >= 2) { const q = sao(g); q.at[c].h -= 2; q.at.push({ el: "O", h: 0 }); q.lk.push({ a: c, b: q.at.length - 1, k: 2 }); themO(q); } });
+    Cs.forEach((c) => { if (g.at[c].h === 3 || (n === 1)) { const q = sao(g); q.at[c].h -= 3; q.at.push({ el: "O", h: 0 }, { el: "O", h: 1 }); q.lk.push({ a: c, b: q.at.length - 2, k: 2 }, { a: c, b: q.at.length - 1, k: 1 }); themO(q); } });
+  });
+  for (const t in TEN_THUONG) THEO_TEN_O.set(t, THEO_TEN_O.get(TEN_THUONG[t]) || docCT({ "ethane-1,2-diol": "CH₂OH–CH₂OH", "propane-1,2,3-triol": "CH₂OH–CH(OH)–CH₂OH" }[TEN_THUONG[t]]));
+}
+const theoTenO = (t) => { assert.ok(THEO_TEN_O.has(t), "chưa có chất tên " + t); return THEO_TEN_O.get(t); };
+
 /* ---------- các câu cần tính ----------
    id: đề chứa câu (vl1, vl2, hh1, hh2: đề 1, đề 2 của môn; hhr: câu riêng của đề ngẫu nhiên Hoá học); has: đoạn chữ của đề; right(q):
    đáp án tính bằng code (câu đúng/sai 4 ý: mảng 4 ý); essay(q): câu tự luận so với thang chấm và đáp số. */
 const CHECKS = [
   /* ----- Vật lí, Đề 1 ----- */
-  { id: "vl1", has: "bay vào vùng điện trường đều có cường độ 1 820 V/m", right: (q) => {
-    const [E] = so(q.q, "cường độ # V/m"), [v0] = so(q.q, "vận tốc # m/s"), [e] = so(q.q, "|e| = # C"), [m] = so(q.q, "khối lượng electron # kg");
-    assert.ok(/cùng chiều với đường sức điện/.test(q.q), "electron bay cùng chiều đường sức nên bị hãm");
-    const a = (e * E) / m; coX(q, sci(a, 2) + " (m/s²)"); return v0 ** 2 / (2 * a) / CM; } },
+  { id: "vl1", has: "một electron chuyển động cùng chiều đường sức với tốc độ ban đầu", right: (q) => {
+    const [E] = so(q.q, "cường độ # V/m"), [v0] = so(q.q, "tốc độ ban đầu # m/s"), [e] = so(q.q, "điện tích # C"), [m] = so(q.q, "khối lượng # kg");
+    assert.ok(e < 0 && /electron chuyển động cùng chiều đường sức/.test(q.q), "electron đi cùng chiều đường sức nên bị hãm");
+    const a = (Math.abs(e) * E) / m; coX(q, sci(a, 2) + " (m/s²)"); return v0 ** 2 / (2 * a) / CM; } },
+  { id: "vl1", has: "tích được điện tích 20 μC. Nếu nối tụ đó", right: (q) => { const [U1] = so(q.q, "hiệu điện thế # V thì"), [Q1] = so(q.q, "điện tích # μC"); return vn(Q1 / U1) + " μF"; } },
   { id: "vl1", has: "q = −0,5 μC dịch chuyển trong điện trường từ điểm M đến điểm N", right: (q) => {
     const [qq] = so(q.q, "q = # μC"), [VM] = so(q.q, "tại M là # V"), [VN] = so(q.q, "tại N là # V"); return qq * (VM - VN); } },
   { id: "vl1", has: "Đèn chớp (flash)", right: (q) => {
-    const [C] = so(q.q, "điện dung # μF"), [U] = so(q.q, "hiệu điện thế # V"), [t] = so(q.q, "trong # ms"), W = (C * 1e-6 * U * U) / 2;
+    const [C] = so(q.q, "một tụ # μF"), [U] = so(q.q, "nạp ở # V"), [t] = so(q.q, "trong # ms"), W = (C * 1e-6 * U * U) / 2;
     coX(q, "= " + vn(W) + " (J)"); return W / (t * 1e-3); } },
   { id: "vl1", has: "Trong 2 phút có điện lượng 36 C", right: (q) => { const [ph] = so(q.q, "Trong # phút"), [dq] = so(q.q, "điện lượng # C"); return vn(dq / (ph * 60)) + " A"; } },
   { id: "vl1", has: "Đặt lần lượt các hiệu điện thế 3 V, 6 V, 9 V", right: (q) => {
     const U = so(q.q, "các hiệu điện thế # V, # V, # V"), I = so(q.q, "lần lượt là # A, # A, # A."), R = U.map((u, i) => u / I[i]);
     assert.ok(R.every((r) => gan(r, R[0])), "tỉ số U/I không đổi"); const R0 = R[0];
-    y_(q, 1, /^Đường đặc trưng vôn – ampe của dây kim loại này là một đường cong\.$/);
+    y_(q, 1, /^Điện trở của dây kim loại này tăng khi tăng hiệu điện thế đặt vào hai đầu dây\.$/);
     const [Uc] = so(q.o[2], "cùng hiệu điện thế # V"), [Ic] = so(q.o[2], "lớn hơn # A");
     assert.ok(gan(Ic, Uc / R0) && /điện trở lớn hơn/.test(q.o[2]), "ý c so với cường độ dòng điện qua dây cũ ở cùng hiệu điện thế");
     return [yGan(q.o[0], "là # Ω", R0), false, false, yGan(q.o[3], "chạy qua dây là # A", so(q.o[3], "hiệu điện thế # V")[0] / R0)]; } },
   { id: "vl1", has: "Hai đoạn dây đồng có tiết diện thẳng", right: (q) => {
-    const [S1, S2] = so(q.q, "tiết diện thẳng # mm² và # mm²"); assert.ok(/nối tiếp/.test(q.q) && /đoạn dây nhỏ lớn gấp/.test(q.q)); return S1 / S2; } },
+    const [S1, S2] = so(q.q, "tiết diện thẳng # mm² và # mm²"); assert.ok(/nối tiếp/.test(q.q) && /Trong đoạn dây nhỏ, .* lớn gấp bao nhiêu lần trong đoạn dây lớn/.test(q.q)); return S1 / S2; } },
   { id: "vl1", has: "Một pin có suất điện động 1,5 V và điện trở trong 0,5 Ω", right: (q) => {
     const [E] = so(q.q, "suất điện động # V"), [r] = so(q.q, "điện trở trong # Ω"), [R] = so(q.q, "với một điện trở # Ω"), I = E / (R + r);
     coX(q, "= " + vn(I) + " (A)"); return E - I * r; } },
   { id: "vl1", has: "Một acquy có suất điện động 12 V", right: (q) => {
-    const [E] = so(q.q, "suất điện động # V"), [qq] = so(q.o[0], "điện tích dương # C"), [A] = so(q.o[0], "thực hiện công # J");
+    const [E] = so(q.q, "suất điện động # V"), [qq] = so(q.o[0], "điện lượng # C"), [A] = so(q.o[0], "acquy là # J");
     y_(q, 1, /^Khi mạch ngoài để hở, vôn kế có điện trở rất lớn mắc vào hai cực acquy chỉ khoảng 12 V\.$/);
     const [I] = so(q.o[2], "dòng điện # A"), [ph] = so(q.o[2], "trong # phút"), [A2] = so(q.o[2], "là # J");
     y_(q, 3, /đang cung cấp dòng điện cho mạch ngoài, hiệu điện thế giữa hai cực của nó lớn hơn 12 V\.$/);
     coX(q, "= " + vn(E * I * ph * 60) + " (J)");
     return [gan(A, qq * E), so(q.o[1], "chỉ khoảng # V")[0] === E, gan(A2, E * I * ph * 60), false]; } },
-  { id: "vl1", has: "ℰ = 18 V, điện trở trong r = 1 Ω", essay: (q) => {
+  { id: "vl1", has: "ℰ = 36 V, điện trở trong r = 2 Ω", essay: (q) => {
     const gt = giaTri(q.q), m = docMach(q.svg, "mạch của câu tự luận", gt);
     const R23 = 1 / (1 / gt["R₂"] + 1 / gt["R₃"]), R = gt["R₁"] + R23, I = gt["ℰ"] / (R + gt.r), U = gt["ℰ"] - I * gt.r;
     assert.ok(gan(m.I("ℰ"), I) && gan(m.U("ℰ"), U) && gan(m.U("R₁") + m.U("R₂"), U) && gan(m.U("R₂"), m.U("R₃")), "mạch trong hình: R₁ nối tiếp với đoạn R₂ song song R₃");
@@ -600,7 +692,7 @@ const CHECKS = [
     coThang(q, "= " + vn(R23) + " Ω", "= " + vn(R) + " Ω", "I = ℰ/(R + r) = " + vn(gt["ℰ"]) + " : (" + vn(R) + " + " + vn(gt.r) + ") = " + vn(I) + " A", "= " + vn(U) + " V",
       "I₂ = " + vn(m.U("R₂")) + " : " + vn(gt["R₂"]) + " = " + vn(I2) + " A", "I₃ = " + vn(m.U("R₃")) + " : " + vn(gt["R₃"]) + " = " + vn(I3) + " A");
     assert.equal(dapSo(q), "a) " + vn(R) + " Ω; b) " + vn(I) + " A, " + vn(U) + " V; c) " + vn(I2) + " A và " + vn(I3) + " A."); } },
-  { id: "vl1", has: "máy điều hoà nhiệt độ có công suất 1 200 W", right: (q) => { const [P] = so(q.q, "công suất # W"), [h] = so(q.q, "hoạt động # giờ"), [d] = so(q.q, "trong # ngày"); return (P / 1000) * h * d; } },
+  { id: "vl1", has: "Một máy điều hoà (công suất 1 200 W)", right: (q) => { const [P] = so(q.q, "công suất # W"), [h] = so(q.q, "hoạt động # giờ"), [d] = so(q.q, "trong # ngày"); return (P / 1000) * h * d; } },
   { id: "vl1", has: "R₂ = R₁/2 được mắc song song", right: (q) => { assert.ok(/song song vào một hiệu điện thế không đổi/.test(q.q)); const ty = 1 / 2; return { 0.5: "bằng một nửa", 2: "gấp đôi", 1: "bằng nhau", 4: "gấp bốn lần" }[ty]; } },
   { id: "vl1", has: "bóng đèn có ghi 12 V – 6 W được mắc nối tiếp với một biến trở", right: (q) => {
     const [Ud, P] = so(q.q, "có ghi # V – # W"), [U] = so(q.q, "không đổi # V"), I = P / Ud, Rd = Ud ** 2 / P, Rb = (U - Ud) / I;
@@ -608,18 +700,19 @@ const CHECKS = [
     return [yGan(q.o[0], "là # A", I), yGan(q.o[1], "là # Ω", Rd), yGan(q.o[2], "là # Ω", Rb), yGan(q.o[3], "là # J", P * so(q.o[3], "trong # giờ")[0] * 3600)]; } },
   { id: "vl1", has: "bếp điện có ghi 220 V – 1 100 W", right: (q) => { const [U, P] = so(q.q, "có ghi # V – # W"), [U2] = so(q.q, "giảm còn # V"), R = U ** 2 / P; coX(q, "= " + vn(R) + " (Ω)"); return U2 ** 2 / R; } },
   /* ----- Vật lí, Đề 2 ----- */
-  { id: "vl2", has: "q = 4 · 10⁻⁹ C tại điểm M cách điện tích điểm Q", right: (q) => {
-    const k = kDe(q), [qq] = so(q.q, "q = # C"), [r] = so(q.q, "một khoảng # cm"), [F] = so(q.q, "có độ lớn # N"), E = F / qq;
+  { id: "vl2", has: "q = 4 · 10⁻⁹ C được đưa tới điểm M", right: (q) => {
+    const k = kDe(q), [qq] = so(q.q, "q = # C"), [r] = so(q.q, "một khoảng # cm"), [F] = so(q.q, "một lực # N"), E = F / qq;
     coX(q, sci(E, 2) + " (V/m)"); return ((E * (r * CM) ** 2) / k) * 1e9; } },
-  { id: "vl2", has: "ba điểm M, N, P nằm trên cùng một đường sức", right: (q) => {
+  { id: "vl2", has: "ba điểm M, N, P lần lượt nằm trên một đường sức", right: (q) => {
     const [MN] = so(q.q, "MN = # cm"), [NP] = so(q.q, "NP = # cm"), [U] = so(q.q, "U_MN = # V"); assert.ok(/theo thứ tự đó, chiều đường sức từ M đến P/.test(q.q));
     return (U / (MN * CM)) * (MN + NP) * CM; } },
-  { id: "vl2", has: "trên vỏ mỗi tụ ghi 10 μF – 25 V", right: (q) => {
+  { id: "vl2", has: "Giữ nguyên điện dung của một tụ điện, tăng hiệu điện thế", right: (q) => { const k = { "gấp ba": 3 }[/lên (gấp ba)\./.exec(q.q)[1]]; return "tăng " + k * k + " lần"; } },
+  { id: "vl2", has: "trên vỏ mỗi tụ ghi 12 μF – 25 V", right: (q) => {
     const [C, Umax] = so(q.q, "ghi # μF – # V"), [U] = so(q.q, "có hiệu điện thế # V"); assert.ok(/Ghép nối tiếp hai tụ/.test(q.q));
     const Cb = C / 2, Um = U / 2; y_(q, 2, /^Nếu chỉ dùng một tụ nối vào nguồn 40 V thì tụ đó có thể bị hỏng\.$/);
     return [yGan(q.o[0], "là # μF", Cb), yGan(q.o[1], "là # V", Um), U > Umax, yGan(q.o[3], "là # mJ", ((Cb * 1e-6 * U * U) / 2) * 1e3)]; } },
   { id: "vl2", has: "dung lượng 5 A.h", right: (q) => so(q.q, "dung lượng # A.h")[0] * 3600 },
-  { id: "vl2", has: "R₁ = 10 Ω, R₂ = 15 Ω; ampe kế", right: (q) => {
+  { id: "vl2", has: "R₁ = 10 Ω, R₂ = 15 Ω; coi các dụng cụ đo", right: (q) => {
     const gt = giaTri(q.q); assert.ok(/điện trở trong không đáng kể/.test(q.q) && !("r" in gt)); gt.r = 0;
     const m = docMach(q.svg, "mạch có ampe kế, vôn kế", gt), A = m.doc("A"), V = m.doc("V");
     assert.ok(gan(V, m.U("R₂")) && gan(A, m.I("R₁")), "vôn kế mắc vào hai đầu R₂, ampe kế ở mạch chính");
@@ -627,21 +720,21 @@ const CHECKS = [
     const m2 = m.them("R₃", R3, "R₂");
     coX(q, "= " + vn(A) + " (A)", "= " + vn(V) + " (V)");
     return [yGan(q.o[0], "là # V", V), yGan(q.o[1], "là # A", A), gan(m2.doc("V"), V), m2.doc("A") > A + 1e-9]; } },
-  { id: "vl2", has: "đường đặc trưng vôn – ampe của hai điện trở R₁, R₂. Mắc nối tiếp", right: (q) => {
+  { id: "vl2", has: "đường đặc trưng vôn – ampe của hai điện trở R₁ và R₂. Ghép", right: (q) => {
     const g = docLuoi(q.svg, "đường đặc trưng vôn – ampe"); assert.ok(g.x === "U (V)" && g.y === "I (A)" && g.duong.length === 2, "trục U (V), I (A), hai đường");
     const R = (t) => { const d = g.duong.find((x) => x.ten === t).net; assert.ok(gan(d[0][0], 0) && gan(d[0][1], 0) && d.length === 2, t + ": đường thẳng đi qua gốc toạ độ"); return d[1][0] / d[1][1]; };
     // lời giải đọc hai điểm nằm trên đường, ở chỗ giao của hai vạch lưới
     const doc_ = [...q.x.matchAll(new RegExp("(R[₁₂]) ứng với U = (" + NUM + ") V", "gu"))], [Id] = so(q.x, "khi I = # A");
     assert.equal(doc_.length, 2, "lời giải đọc hai điểm"); doc_.forEach((x) => assert.ok(gan(tai(g.duong.find((d) => d.ten === x[1]).net, val(x[2])), Id), "điểm đọc nằm trên đường " + x[1]));
     const [U] = so(q.q, "hiệu điện thế # V"); return U / (R("R₁") + R("R₂")); } },
-  { id: "vl2", has: "Nếu hai cực của pin bị nối tắt", right: (q) => vn(so(q.q, "suất điện động # V")[0] / so(q.q, "điện trở trong # Ω")[0]) + " A" },
+  { id: "vl2", has: "Nếu hai cực của bộ pin bị nối tắt", right: (q) => vn(so(q.q, "suất điện động # V")[0] / so(q.q, "điện trở trong # Ω")[0]) + " A" },
   { id: "vl2", has: "khi mạch ngoài để hở thì vôn kế chỉ 3 V", right: (q) => {
     const [E] = so(q.q, "vôn kế chỉ # V. Nối"), [R] = so(q.q, "điện trở # Ω thì"), [U] = so(q.q, "thì vôn kế chỉ # V. Điện"); return vn((E - U) / (U / R)) + " Ω"; } },
-  { id: "vl2", has: "suất điện động 6 V, điện trở trong 0,5 Ω được mắc với một biến trở", right: (q) => {
+  { id: "vl2", has: "suất điện động 6 V, điện trở trong 0,5 Ω; mạch ngoài là một biến trở R", right: (q) => {
     const [E] = so(q.q, "suất điện động # V"), [r] = so(q.q, "điện trở trong # Ω"), I = (R) => E / (R + r), Rk = (i) => so(q.o[i], "Khi R = # Ω")[0];
-    y_(q, 0, /hiệu điện thế giữa hai cực của nguồn là/); y_(q, 1, /độ giảm thế ở bên trong nguồn là/);
-    return [yGan(q.o[0], "của nguồn là # V", E - I(Rk(0)) * r), yGan(q.o[1], "trong nguồn là # V", I(Rk(1)) * r), yGan(q.o[2], "trong mạch là # A", I(Rk(2))), yGan(q.o[3], "trong mạch là # A", I(Rk(3)))]; } },
-  { id: "vl2", has: "R₁ = 3 Ω thì cường độ dòng điện trong mạch là 2 A", right: (q) => {
+    y_(q, 0, /hiệu điện thế giữa hai cực của nguồn là/); y_(q, 1, /độ giảm thế trên điện trở trong của nguồn là/);
+    return [yGan(q.o[0], "của nguồn là # V", E - I(Rk(0)) * r), yGan(q.o[1], "trong của nguồn là # V", I(Rk(1)) * r), yGan(q.o[2], "trong mạch là # A", I(Rk(2))), yGan(q.o[3], "trong mạch là # A", I(Rk(3)))]; } },
+  { id: "vl2", has: "R₁ = 3 Ω thì cường độ dòng điện trong mạch là 3 A", right: (q) => {
     const [R1] = so(q.q, "R₁ = # Ω"), [I1] = so(q.q, "trong mạch là # A"), [R2] = so(q.q, "R₂ = # Ω"), [I2] = so(q.q, "cường độ dòng điện là # A"), r = (I2 * R2 - I1 * R1) / (I1 - I2);
     coX(q, "r = " + vn(r) + " Ω"); return I1 * (R1 + r); } },
   { id: "vl2", has: "máy bơm nước hoạt động ở hiệu điện thế 220 V", right: (q) => { const [U] = so(q.q, "hiệu điện thế # V"), [I] = so(q.q, "qua máy là # A"), [h] = so(q.q, "trong # giờ"); return (U * I * h) / 1000; } },
@@ -688,13 +781,13 @@ MON.forEach((m) => m.kho.filter((q) => q.svg || q.type === "num" || q.type === "
 // bộ đọc bắt được hình, công thức, phương trình cố ý viết sai (hình Hoá học lấy cả ở kho giữa kì II)
 {
   const tim = (has) => MON.flatMap((m) => m.kho.concat(m.cu)).find((q) => q.q.includes(has)), hinh = (has) => tim(has).svg;
-  const m1 = hinh("ℰ = 18 V, điện trở trong r = 1 Ω"), m2 = hinh("R₁ = 10 Ω, R₂ = 15 Ω; ampe kế"), luoi = hinh("đường đặc trưng vôn – ampe của hai điện trở R₁, R₂");
-  const gt1 = { "ℰ": 18, r: 1, "R₁": 5, "R₂": 20, "R₃": 30 }, gt2 = { "ℰ": 30, r: 0, "R₁": 10, "R₂": 15 };
+  const m1 = hinh("ℰ = 36 V, điện trở trong r = 2 Ω"), m2 = hinh("R₁ = 10 Ω, R₂ = 15 Ω; coi các dụng cụ đo"), luoi = hinh("đường đặc trưng vôn – ampe của hai điện trở R₁ và R₂");
+  const gt1 = { "ℰ": 36, r: 2, "R₁": 10, "R₂": 20, "R₃": 30 }, gt2 = { "ℰ": 30, r: 0, "R₁": 10, "R₂": 15 };
   // mạch điện: đọc đúng; bỏ một dây, bỏ chấm rẽ nhánh, tên trùng, nguồn thiếu vạch thì báo; đổi giá trị thì kết quả đổi
-  const a1 = docMach(m1, "thử", gt1); assert.ok(gan(a1.I("ℰ"), 1) && gan(a1.I("R₂"), 0.6) && gan(a1.I("R₃"), 0.4) && gan(a1.U("ℰ"), 17));
-  assert.ok(gan(docMach(m1, "thử", Object.assign({}, gt1, { "R₃": 20 })).I("R₂"), 0.5 * 18 / 16));
+  const a1 = docMach(m1, "thử", gt1); assert.ok(gan(a1.I("ℰ"), 1.5) && gan(a1.I("R₂"), 0.9) && gan(a1.I("R₃"), 0.6) && gan(a1.U("ℰ"), 33));
+  assert.ok(gan(docMach(m1, "thử", Object.assign({}, gt1, { "R₃": 20 })).I("R₂"), ((36 / 22) * 10) / 20));
   const a2 = docMach(m2, "thử", gt2); assert.ok(gan(a2.doc("A"), 1.2) && gan(a2.doc("V"), 18) && gan(a2.them("R₃", 15, "R₂").doc("V"), (30 * 7.5) / 17.5) && gan(a2.doc("A"), a2.I("R₂")));
-  assert.throws(() => docMach(m1.replace('<line x1="120" y1="150" x2="170" y2="150" stroke="ink" stroke-width="2"/>', ""), "thử", gt1), /để hở|chạm đầu một dây|không giải được|nối tắt/);
+  assert.throws(() => docMach(m1.replace('<line x1="120" y1="150" x2="170" y2="150" stroke="ink" stroke-width="2"/>', ""), "thử", gt1), /để hở|chạm đầu một dây|không giải được|nối tắt|rẽ nhánh/);
   assert.throws(() => docMach(m1.replace('<circle cx="170" cy="150" r="3" fill="ink"/>', ""), "thử", gt1), /có chấm/);
   assert.throws(() => docMach(m2.replace(">R₂<", ">R₁<"), "thử", gt2), /đúng một hình/);
   assert.throws(() => docMach(m2.replace('stroke-width="5"', 'stroke-width="2"'), "thử", gt2), /vạch cực âm/);
@@ -914,7 +1007,7 @@ MON.forEach((m) => {
    “được”; không tính số đứng trước một phép tính) cùng đơn vị: không được có. Đáp án bằng chữ tách thành các chuỗi 3 từ liền nhau (đáp án
    từ 3 từ trở xuống thì lấy cả đáp án); chuỗi có trong đề bài, lựa chọn đúng, lời giải của câu kia (chỉ có ở lựa chọn sai của câu kia thì
    không tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
-const DON_VI = "(?:°C|°|g\\/mol|V\\/m|m\\/s²|m\\/s|kW\\.h|A\\.h|μF|μC|μJ|nC|mC|mN|mJ|mol|tấn|phút|kg|cm|mL|Ω|V|N|J|L|A|W|g|m|C|F|s|%)";
+const DON_VI = "(?:°C|°|g\\/mol|V\\/m|m\\/s²|m\\/s|kW\\.h|kW|A\\.h|μF|μC|μJ|nC|mC|mN|mJ|mol|tấn|phút|kg|cm|mL|Ω|V|N|J|L|A|W|g|m|C|F|s|%)";
 const soDV = new RegExp("^(" + NUM + ")(?: ?\\(?(" + DON_VI + ")\\)?)?$", "u");
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,⁰¹²³⁴⁵⁶⁷⁸⁹])(?!\\s*[·+−:×/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
@@ -925,6 +1018,7 @@ const CUM_CHUNG = new Set(["có độ lớn", "độ lớn bằng", "cùng độ
   "cường độ điện", "độ điện trường", "của điện trường", "mang điện tích", "hai điện tích", "của điện tích", "ngược chiều nhau", "thế năng điện",
   "cường độ dòng", "độ dòng điện", "của dòng điện", "dòng điện chạy", "suất điện động", "điện động của", "của nguồn điện", "điện trở của", "của vật dẫn",
   "các điện tích", "điện tích dương", "electron tự do", "các electron tự", "năng lượng điện", "công suất điện", "của đoạn mạch", "trong đoạn mạch",
+  "của tụ điện", "hai bản tụ", "của hai quả", "hai quả cầu", "điện tích thử", "điện thế tại", "thế tại m", "giữa hai bản", "điện thế giữa", "thế giữa hai", "vectơ cường độ", "điện trường tại",
   "có liên kết", "một liên kết", "liên kết đôi", "liên kết đơn", "liên kết π"]);
 const laPT = (s) => { const m = String(s).match(PT); return m && m.length === 1 && m[0] === String(s).trim(); };
 const doLo = (qs, M, tenCau, chap = () => true) => {
@@ -958,7 +1052,11 @@ MON.forEach((m) => {
   lo.push(...r.lo); chuLo.push(...r.chuLo);
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-const DA_XEM = [];
+// đã xem (Phiên N11-ck2-vatli-hoahoc): vl1#2 (vì sao hai vật mang điện tác dụng lực lên nhau: nhờ điện trường mà từng vật tạo ra) chỉ chung
+// cụm “điện trường mà” với định nghĩa điện trường đều ở đề bài vlgk1#7, câu đó không nói gì về tương tác giữa hai vật; vl1#9 (1 C = 1 A.s)
+// chung cụm “1 C =”, “C = 1” với phép tính điện dung của bộ tụ ở lời giải vl2#7 (1/C = 1/12 + 1/12, C là điện dung) và cụm “= 1 A” với
+// cường độ dòng điện ở lời giải vl2#18, không nói gì về đơn vị culông.
+const DA_XEM = ["vlgk1#7 → vl1#2: điện trường mà", "vl2#7 → vl1#9: 1 c =", "vl2#7 → vl1#9: c = 1", "vl2#18 → vl1#9: = 1 a"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 1 210 Ω”, “là 288 kW.h”, cụm của đáp án bằng chữ; khác đơn vị thì không tính
@@ -968,7 +1066,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   const khac = tim("Số vôn ghi trên vỏ một chiếc pin");
   assert.deepEqual(thuLo([tim("bóng đèn có ghi 220 V – 40 W"), gia(khac, "Ví dụ R = 1 210 Ω.")]), ["1 210 Ω"]);
   assert.deepEqual(thuLo([tim("bóng đèn có ghi 220 V – 40 W"), gia(khac, "Ví dụ U = 1 210 V.")]), []);
-  assert.deepEqual(thuLo([tim("máy điều hoà nhiệt độ"), gia(khac, "Điện năng dùng là 288 kW.h.")]), ["288 kW.h"]);
+  assert.deepEqual(thuLo([tim("Một máy điều hoà (công suất 1 200 W)"), gia(khac, "Điện năng dùng là 288 kW.h.")]), ["288 kW.h"]);
   assert.deepEqual(thuLo([tim("Bên trong nguồn điện, lực lạ có tác dụng"), gia(khac, "Lực lạ đưa điện tích từ cực âm sang cực dương.")]), ["từ cực âm", "cực âm sang", "âm sang cực", "sang cực dương"]);
 }
 
