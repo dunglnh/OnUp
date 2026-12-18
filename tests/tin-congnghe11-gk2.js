@@ -293,8 +293,145 @@ const CHUC_NANG = { "Định nghĩa dữ liệu": ["khai báo cơ sở dữ li�
 const motLuaChon = (q, ok) => { const c = q.o.filter(ok); assert.equal(c.length, 1, "đúng một lựa chọn đáp ứng yêu cầu, có " + c.length + ": " + c.join(" | ")); return c[0]; };
 const giongNhau = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/* ---------- Công nghệ: bộ đọc hình, bảng theo sách (thêm ở phần dưới) ---------- */
-//__CONG_NGHE__
+/* ---------- Công nghệ: bộ đọc hình, bảng theo sách ----------
+   Công nghệ (Công nghệ cơ khí, Bài 14–20): sơ đồ khối xếp dọc của hệ thống cơ khí động lực đọc lại thành dãy khối, so với HE_CKDL (Bài 15); sơ đồ
+   cấu tạo động cơ một xi lanh (nắp máy, thành xi lanh, pít tông, thanh truyền, trục khuỷu nhận ra bằng hình học; số chỉ nhận ra bằng chấm ở đầu
+   đường dẫn) đọc lại thành bảng số → chi tiết; hình một kì của động cơ 4 kì (đĩa xu páp nằm ở lỗ của nắp máy là đóng, hạ vào trong xi lanh là mở;
+   mũi tên chỉ chiều pít tông) so với bảng KI_4 (Bài 18) để biết kì; hình xi lanh có ĐCT, ĐCD đọc ra D, S và kiểm tra hình vẽ đúng tỉ lệ. Câu có số
+   tính lại theo công thức của sách (Bài 18: V_s = πD²/4 × S, V_a = V_c + V_s, ε = V_a : V_c, S = 2R, η_e = N_e : Q_ct, g_e = G_nl : N_e; động cơ
+   2 kì một vòng quay một lần sinh công; Bài 19: trục cam quay chậm bằng nửa trục khuỷu); bảng theo sách in năm 2026: cách phân loại động cơ
+   (PHAN_LOAI, Bài 17), trạng thái van hằng nhiệt theo nhiệt độ nước (VAN_HANG_NHIET, Bài 20). */
+// hệ thống cơ khí động lực: nguồn động lực → hệ thống truyền lực → máy công tác (Bài 15, tr. 74)
+const HE_CKDL = ["Nguồn động lực", "Hệ thống truyền lực", "Máy công tác"];
+// động cơ 4 kì: trạng thái xu páp nạp, xu páp thải, chiều pít tông (Bài 18, tr. 89–90); kì nổ là kì duy nhất sinh công
+const KI_4 = { "Kì nạp": { nap: "mở", thai: "đóng", di: "xuống" }, "Kì nén": { nap: "đóng", thai: "đóng", di: "lên" },
+  "Kì nổ": { nap: "đóng", thai: "đóng", di: "xuống", sinhCong: true }, "Kì thải": { nap: "đóng", thai: "mở", di: "lên" } };
+// cách phân loại động cơ đốt trong (Bài 17, tr. 85)
+const PHAN_LOAI = { "nhiên liệu": ["xăng", "Diesel", "gas"], "số kì": ["4 kì", "2 kì"], "cách bố trí xi lanh": ["thẳng hàng", "chữ V", "hình sao"] };
+// van hằng nhiệt của hệ thống làm mát bằng nước tuần hoàn cưỡng bức (Bài 20, tr. 101–102): [nhiệt độ nước dưới, trạng thái]
+const VAN_HANG_NHIET = [[80, "Đóng đường tới két, cho nước chảy thẳng về bơm"], [90, "Mở cả hai đường, một phần nước đi qua két"], [Infinity, "Mở hoàn toàn đường tới két, đóng đường về bơm"]];
+// công thức của sách (Bài 18, tr. 87–88, 92; Bài 19, tr. 96): thể tích toàn phần, tỉ số nén, hành trình; động cơ 2 kì mỗi vòng quay một lần sinh
+// công, 4 kì hai vòng một lần; trục cam quay chậm bằng nửa trục khuỷu
+const VA = (vc, vs) => vc + vs, EPS = (vc, vs) => VA(vc, vs) / vc, HANH_TRINH = (R) => 2 * R, VS = (pi, D, S) => pi * D * D / 4 * S;
+const SINH_CONG_MOI_VONG = { "2 kì": 1, "4 kì": 1 / 2 }, CAM_MOI_VONG_KHUYU = 1 / 2;
+const chu1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const muiTenCua = (svg) => { // mũi tên: đoạn thẳng + tam giác đặc có đỉnh cách đầu đoạn 8; trả về [[gốc], [ngọn]]
+  const tg = tags(svg, "polygon").map(diem);
+  return tags(svg, "line").flatMap((l) => { const [a, b] = dau(l), t = tg.find((p) => p.length === 3 && Math.hypot(p[0][0] - b[0], p[0][1] - b[1]) <= 8.01 && Math.hypot(p[0][0] - b[0], p[0][1] - b[1]) >= 7.99);
+    return t ? [[a, t[0]]] : []; });
+};
+/* Sơ đồ khối xếp dọc: các khối là hình chữ nhật cùng x, cùng bề rộng, viền ink 1,5; mỗi khối một dòng chữ căn giữa nằm trong khối; mũi tên đi từ
+   giữa cạnh dưới khối trên tới giữa cạnh trên khối dưới. docSoDoDoc(svg) → chữ các khối từ trên xuống. */
+const docSoDoDoc = (svg) => {
+  daDoc.add(svg); LOAI_HINH.set(svg, "sơ đồ khối");
+  const K = tags(svg, "rect").map((r) => ({ x: num(r, "x"), y: num(r, "y"), w: num(r, "width"), h: num(r, "height"), r })).sort((a, b) => a.y - b.y), TX = texts(svg);
+  assert.ok(K.length >= 3 && K.every((k) => k.x === K[0].x && k.w === K[0].w && k.h === K[0].h && k.r.stroke === "ink" && k.r["stroke-width"] === "1.5"), "sơ đồ khối: các khối cùng cỡ, thẳng hàng");
+  kiemChu(svg, TX);
+  const chuKhoi = K.map((k) => { const t = TX.filter((t) => { const h = hop(t); return t["text-anchor"] === "middle" && close(+t.x, k.x + k.w / 2) && h[0] >= k.x + 4 && h[1] <= k.x + k.w - 4 && h[2] >= k.y && h[3] <= k.y + k.h; });
+    assert.equal(t.length, 1, "sơ đồ khối: mỗi khối đúng một dòng chữ ở giữa"); return t[0].t; });
+  assert.equal(TX.length, K.length, "sơ đồ khối: không có chữ ngoài khối");
+  const mt = muiTenCua(svg);
+  assert.equal(mt.length, K.length - 1, "sơ đồ khối: mỗi cặp khối liền nhau một mũi tên");
+  K.slice(1).forEach((k, i) => { const tren = K[i], cx = tren.x + tren.w / 2;
+    assert.ok(k.y > tren.y + tren.h && mt.some(([a, b]) => close(a[0], cx) && close(a[1], tren.y + tren.h) && close(b[0], cx) && close(b[1], k.y)), "sơ đồ khối: mũi tên từ khối “" + chuKhoi[i] + "” xuống khối “" + chuKhoi[i + 1] + "”"); });
+  return chuKhoi;
+};
+/* Sơ đồ cấu tạo động cơ một xi lanh: nắp máy là hình chữ nhật viền ink 2 nằm ngay trên hai thành xi lanh; hai thành xi lanh là hai đoạn thẳng
+   đứng nét 4 cùng đầu trên, cùng đầu dưới; pít tông là hình chữ nhật viền ink 2 nằm giữa hai thành; chốt pít tông chấm tròn r = 4 trong pít tông;
+   thanh truyền là đoạn nét 8 tô muted từ chốt pít tông tới chốt khuỷu (chấm r = 5); trục khuỷu là đường tròn không tô quanh tâm quay (chấm r = 4),
+   chốt khuỷu nằm trong đường tròn đó. Số chỉ: vòng tròn r = 10 có số ở giữa, đường dẫn từ mép vòng tròn tới chấm r = 2,5 nằm trên chi tiết.
+   docDongCo(svg) → { số: tên chi tiết }. */
+const docDongCo = (svg) => {
+  daDoc.add(svg); LOAI_HINH.set(svg, "cấu tạo động cơ");
+  const TX = texts(svg); kiemChu(svg, TX);
+  const rect = tags(svg, "rect").map((r) => ({ x: num(r, "x"), y: num(r, "y"), w: num(r, "width"), h: num(r, "height"), r })), L4 = tags(svg, "line").filter((l) => l["stroke-width"] === "4");
+  const C = tags(svg, "circle").map((c) => ({ x: num(c, "cx"), y: num(c, "cy"), r: num(c, "r"), c }));
+  assert.equal(L4.length, 2, "động cơ: hai thành xi lanh");
+  const [xl, xr] = L4.map((l) => num(l, "x1")).sort((a, b) => a - b), [yT, yB] = [num(L4[0], "y1"), num(L4[0], "y2")].sort((a, b) => a - b);
+  assert.ok(L4.every((l) => l.x1 === l.x2 && [+l.y1, +l.y2].sort((a, b) => a - b).join() === [yT, yB].join()), "động cơ: hai thành xi lanh thẳng đứng, bằng nhau");
+  const nap = rect.find((r) => close(r.y + r.h, yT)), pit = rect.find((r) => r.x > xl && r.x + r.w < xr && r.y > yT && r.y + r.h < yB);
+  assert.ok(nap && nap.x <= xl && nap.x + nap.w >= xr && rect.length === 2 && pit, "động cơ: nắp máy trên xi lanh, pít tông trong xi lanh");
+  const tt = tags(svg, "line").filter((l) => l.stroke === "muted" && l["stroke-width"] === "8"); assert.equal(tt.length, 1, "động cơ: một thanh truyền");
+  const [p1, p2] = dau(tt[0]), cham = (r) => C.filter((c) => c.r === r && c.c.fill === "ink"), trong = (p, r) => p[0] > r.x && p[0] < r.x + r.w && p[1] > r.y && p[1] < r.y + r.h;
+  const chotPit = cham(4).find((c) => close(c.x, p1[0]) && close(c.y, p1[1]) && trong(p1, pit)), chotKhuyu = cham(5).find((c) => close(c.x, p2[0]) && close(c.y, p2[1]));
+  const vong = C.find((c) => c.c.fill === "none" && c.r > 10), tam = vong && cham(4).find((c) => close(c.x, vong.x) && close(c.y, vong.y));
+  assert.ok(chotPit && chotKhuyu && vong && tam && Math.hypot(p2[0] - vong.x, p2[1] - vong.y) < vong.r && vong.y - vong.r > yB - 20, "động cơ: thanh truyền nối chốt pít tông với chốt khuỷu của trục khuỷu dưới xi lanh");
+  // chi tiết có chấm chỉ ở điểm p
+  const chiTiet = (p) => { const ra = [];
+    if (p[0] >= nap.x && p[0] <= nap.x + nap.w && p[1] >= nap.y && p[1] <= nap.y + nap.h) ra.push("nắp máy");
+    if ((close(p[0], xl, 2.01) || close(p[0], xr, 2.01)) && p[1] > yT && p[1] < yB && !(p[1] >= pit.y && p[1] <= pit.y + pit.h)) ra.push("xi lanh");
+    if (trong(p, pit)) ra.push("pít tông");
+    if (kcDoan(p, tt[0]) <= 4 && !trong(p, pit) && Math.hypot(p[0] - vong.x, p[1] - vong.y) > vong.r + 2) ra.push("thanh truyền");
+    if (Math.abs(Math.hypot(p[0] - vong.x, p[1] - vong.y) - vong.r) <= 1.01) ra.push("trục khuỷu");
+    assert.equal(ra.length, 1, "động cơ: chấm chỉ ở (" + p + ") phải nằm trên đúng một chi tiết: " + ra.join(", ")); return ra[0]; };
+  const so = {};
+  C.filter((c) => c.r === 10).forEach((v) => {
+    const t = TX.filter((t) => close(+t.x, v.x) && +t.y > v.y && +t.y < v.y + 10 && t["text-anchor"] === "middle"); assert.equal(t.length, 1, "động cơ: vòng số có đúng một số");
+    const dan = tags(svg, "line").filter((l) => l["stroke-width"] === "1" && dau(l).some((d) => Math.abs(Math.hypot(d[0] - v.x, d[1] - v.y) - 10) < 0.05)); assert.equal(dan.length, 1, "động cơ: vòng số " + t[0].t + " có một đường dẫn");
+    const cuoi = dau(dan[0]).find((d) => Math.abs(Math.hypot(d[0] - v.x, d[1] - v.y) - 10) >= 0.05), ch = cham(2.5).find((c) => close(c.x, cuoi[0]) && close(c.y, cuoi[1]));
+    assert.ok(ch, "động cơ: đường dẫn của số " + t[0].t + " kết thúc bằng chấm tròn");
+    assert.ok(!so[t[0].t], "động cơ: số trùng"); so[t[0].t] = chiTiet(cuoi);
+  });
+  assert.equal(new Set(Object.values(so)).size, Object.keys(so).length, "động cơ: mỗi chi tiết một số");
+  assert.equal(TX.length, Object.keys(so).length, "động cơ: chữ trong hình chỉ là các số chỉ");
+  return so;
+};
+/* Một kì của động cơ 4 kì: hai thành xi lanh nét 4; nắp máy là các đoạn nằm ngang nét 4 cùng y chừa hai lỗ; mỗi xu páp là thân thẳng đứng nét 2 và
+   đĩa nằm ngang nét 4 có giữa ở thân, chữ tên xu páp căn giữa ở trên thân; đĩa nằm trong lỗ của nắp máy (cùng y) là đóng, hạ xuống trong xi lanh,
+   trên đỉnh pít tông là mở; mũi tên thẳng đứng bên phải xi lanh chỉ chiều pít tông. docKi(svg) → { nap, thai, di }. */
+const docKi = (svg) => {
+  daDoc.add(svg); LOAI_HINH.set(svg, "kì của động cơ");
+  const TX = texts(svg); kiemChu(svg, TX);
+  const L = tags(svg, "line"), dung = L.filter((l) => l["stroke-width"] === "4" && l.x1 === l.x2), ngang = L.filter((l) => l["stroke-width"] === "4" && l.y1 === l.y2);
+  assert.equal(dung.length, 2, "kì: hai thành xi lanh");
+  const [xl, xr] = dung.map((l) => num(l, "x1")).sort((a, b) => a - b), yN = Math.min(...dung.map((l) => Math.min(num(l, "y1"), num(l, "y2")))), yDay = Math.max(...dung.map((l) => Math.max(num(l, "y1"), num(l, "y2"))));
+  const than = L.filter((l) => l["stroke-width"] === "2" && l.x1 === l.x2 && num(l, "x1") > xl && num(l, "x1") < xr); // thân xu páp (mũi tên ở ngoài xi lanh)
+  const diaCua = (t) => ngang.filter((l) => close(num(l, "y1"), Math.max(num(t, "y1"), num(t, "y2"))) && close((num(l, "x1") + num(l, "x2")) / 2, num(t, "x1")));
+  const napMay = ngang.filter((l) => close(num(l, "y1"), yN) && !than.some((t) => diaCua(t).includes(l)));
+  const doan = napMay.map((l) => [Math.min(num(l, "x1"), num(l, "x2")), Math.max(num(l, "x1"), num(l, "x2"))]).sort((a, b) => a[0] - b[0]);
+  assert.ok(doan.length >= 3 && doan[0][0] <= xl && doan[doan.length - 1][1] >= xr, "kì: nắp máy phủ hết miệng xi lanh, chừa lỗ cho xu páp");
+  const pit = tags(svg, "rect").map((r) => ({ x: num(r, "x"), y: num(r, "y"), w: num(r, "width"), h: num(r, "height") }));
+  assert.ok(pit.length === 1 && pit[0].x > xl && pit[0].x + pit[0].w < xr && pit[0].y > yN && pit[0].y + pit[0].h < yDay, "kì: pít tông nằm trong xi lanh");
+  const xp = {};
+  than.forEach((t) => {
+    const x = num(t, "x1"), yD = Math.max(num(t, "y1"), num(t, "y2")), dia = diaCua(t);
+    const ten_ = TX.filter((c) => close(+c.x, x) && +c.y < Math.min(num(t, "y1"), num(t, "y2")) && c["text-anchor"] === "middle");
+    assert.ok(dia.length === 1 && ten_.length === 1 && ["Nạp", "Thải"].includes(ten_[0].t), "kì: mỗi xu páp có thân, đĩa và tên");
+    const [a, b] = [num(dia[0], "x1"), num(dia[0], "x2")].sort((u, v) => u - v);
+    assert.ok(doan.some((d, i) => i + 1 < doan.length && d[1] <= a && doan[i + 1][0] >= b), "kì: xu páp " + ten_[0].t + " nằm ở một lỗ của nắp máy");
+    const mo = yD > yN; assert.ok(!mo || yD < pit[0].y, "kì: xu páp mở hạ vào trong xi lanh, trên đỉnh pít tông"); assert.ok(mo || close(yD, yN), "kì: xu páp đóng nằm đúng ở nắp máy");
+    assert.ok(!xp[ten_[0].t], "kì: tên xu páp trùng"); xp[ten_[0].t] = mo ? "mở" : "đóng";
+  });
+  assert.equal(Object.keys(xp).length, 2, "kì: hai xu páp nạp, thải");
+  const mt = muiTenCua(svg); assert.ok(mt.length === 1 && close(mt[0][0][0], mt[0][1][0]) && mt[0][0][0] > xr, "kì: một mũi tên thẳng đứng bên phải xi lanh");
+  assert.equal(TX.length, 2, "kì: chữ trong hình chỉ là tên hai xu páp");
+  return { nap: xp["Nạp"], thai: xp["Thải"], di: mt[0][1][1] > mt[0][0][1] ? "xuống" : "lên" };
+};
+const kiCua = (r) => { const k = Object.keys(KI_4).filter((t) => KI_4[t].nap === r.nap && KI_4[t].thai === r.thai && KI_4[t].di === r.di); assert.equal(k.length, 1, "trạng thái trong hình ứng với đúng một kì"); return k[0]; };
+/* Xi lanh có ĐCT, ĐCD: hai thành xi lanh thẳng đứng nét 3 cách nhau D theo tỉ lệ vẽ, nắp máy nét 3 nằm ngang ở đầu trên; hai đường nét đứt nằm
+   ngang ở ĐCT, ĐCD, chữ “ĐCT”, “ĐCD” căn phải ngay bên trái đường; pít tông vẽ ở ĐCD; đường ghi kích thước S thẳng đứng (mũi tên hai đầu chạm hai
+   đường nét đứt) có chữ “S = … mm”, đường ghi kích thước D nằm ngang dưới xi lanh (mũi tên hai đầu chạm hai đường dóng thẳng hàng với hai thành) có
+   chữ “D = … mm”; S và D vẽ cùng một tỉ lệ. docXiLanh(svg) → { D, S } (mm). */
+const docXiLanh = (svg) => {
+  daDoc.add(svg); LOAI_HINH.set(svg, "xi lanh");
+  const TX = texts(svg); kiemChu(svg, TX);
+  const L = tags(svg, "line"), thanh = L.filter((l) => l["stroke-width"] === "3" && l.x1 === l.x2), dut = L.filter((l) => l["stroke-dasharray"]).sort((a, b) => num(a, "y1") - num(b, "y1"));
+  assert.ok(thanh.length === 2 && dut.length === 2 && dut.every((l) => l.y1 === l.y2), "xi lanh: hai thành xi lanh, hai đường nét đứt nằm ngang");
+  const [xl, xr] = thanh.map((l) => num(l, "x1")).sort((a, b) => a - b), [yT, yD] = dut.map((l) => num(l, "y1"));
+  const nhan = (s) => { const t = TX.filter((c) => c.t === s); assert.equal(t.length, 1, "xi lanh: có chữ " + s); return t[0]; };
+  [["ĐCT", yT], ["ĐCD", yD]].forEach(([s, y]) => { const t = nhan(s); assert.ok(t["text-anchor"] === "end" && +t.x < xl && Math.abs(+t.y - 4.5 - y) < 0.01, "xi lanh: chữ " + s + " ngay bên trái đường nét đứt của nó"); });
+  const pit = tags(svg, "rect"); assert.ok(pit.length === 1 && close(num(pit[0], "y"), yD) && num(pit[0], "x") > xl && num(pit[0], "x") + num(pit[0], "width") < xr, "xi lanh: pít tông ở ĐCD, trong xi lanh");
+  const dinh = tags(svg, "polygon").map(diem).map((p) => p[0]), coDinh = (x, y) => dinh.some((d) => close(d[0], x) && close(d[1], y));
+  const cS = TX.filter((c) => /^S = /.test(c.t)), cD = TX.filter((c) => /^D = /.test(c.t)); assert.ok(cS.length === 1 && cD.length === 1, "xi lanh: có chữ S = …, D = …");
+  const [S] = so(cS[0].t, "S = # mm"), [D] = so(cD[0].t, "D = # mm");
+  const dS = L.find((l) => l.x1 === l.x2 && l["stroke-width"] === "1" && +l.x1 > xr), xs = num(dS, "x1");
+  assert.ok(coDinh(xs, yT) && coDinh(xs, yD) && +cS[0].x > xs, "xi lanh: mũi tên của S chạm ĐCT và ĐCD, chữ S bên phải");
+  const yk = L.filter((l) => l.y1 === l.y2 && l["stroke-width"] === "1" && !l["stroke-dasharray"]).map((l) => num(l, "y1")).find((y) => coDinh(xl, y) && coDinh(xr, y));
+  assert.ok(yk > yD && +cD[0].y > yk && close(+cD[0].x, (xl + xr) / 2), "xi lanh: mũi tên của D chạm hai đường dóng của thành xi lanh, chữ D ở dưới");
+  assert.ok(L.some((l) => close(num(l, "x1"), xl) && close(num(l, "x2"), xl) && Math.max(num(l, "y1"), num(l, "y2")) > yk) && L.some((l) => close(num(l, "x1"), xr) && close(num(l, "x2"), xr) && Math.max(num(l, "y1"), num(l, "y2")) > yk), "xi lanh: hai đường dóng");
+  assert.ok(close((yD - yT) / S, (xr - xl) / D, 1e-6), "xi lanh: S và D vẽ cùng tỉ lệ");
+  return { D, S };
+};
 
 /* ---------- các câu cần tính ----------
    Mỗi mục: id (ti1, ti2, cn1, cn2: môn, đề), has (đoạn chữ của đề bài), right (tính lại đáp án) hay essay (kiểm tra thang chấm). */
@@ -324,7 +461,7 @@ const CHECKS = [
     return q.o.find((o) => o.startsWith(k + " ")); } },
   { id: "ti1", has: "INSERT INTO caythuoc", right: (q) => { const b = [{ ten: "caythuoc", cot: ["Ma", "Ten", "SoLuong"], dong: [["C01", "Bạc hà", 15], ["C02", "Ngải cứu", 8]] }];
     const r = ketQua(b, cauTrongDe(q), "caythuoc"); assert.equal(r.xem.length, 3, "thêm đúng một dòng"); assert.deepEqual(r.xem[2], ["C07", "Sả", 20]);
-    return motLuaChon(q, (o) => /^Thêm vào bảng/.test(o)); } },
+    return motLuaChon(q, (o) => /^Có thêm một bản ghi/.test(o)); } },
   { id: "ti1", has: "tạo bảng donthuoc", right: (q) => { const cau = docKhungSql(q.svg), t = taoBang(cau), tr = Object.fromEntries(t.truong.map((x) => [x[0], x]));
     assert.equal(t.ten, "donthuoc"); assert.deepEqual(t.ngoai, [["MaBN", "benhnhan", "MaBN"]], "khoá ngoài MaBN tham chiếu bảng benhnhan");
     const [, n] = /^CHAR\((\d+)\)$/.exec(tr.MaDon[1]), [, m] = /^VARCHAR\((\d+)\)$/.exec(tr.TenThuoc[1]);
@@ -363,7 +500,34 @@ const CHECKS = [
   { id: "ti2", has: "Bảng sanpham trong hình", right: (q) => { const r = ketQua(docBangDL(q.svg), cauTrongDe(q), "sanpham"); return sum(r.xem.map((d) => d[2])); } },
   { id: "ti2", has: "Bảng phieumuon(MaPhieu, MaHS, SoNgay)", right: (q) => { const can = PHIEU[0].dong.filter((d) => d[2] >= 7).sort((a, b) => a[2] - b[2]).map((d) => [d[1]]);
     return motLuaChon(q, (o) => { const r = chaySql(PHIEU, o); return !r.loi && giongNhau(r.dong, can); }); } },
-  //__CHECKS_CN__
+  // Công nghệ, Đề 1
+  { id: "cn1", has: "Ô (?) là bộ phận nào", right: (q) => { const k = docSoDoDoc(q.svg), i = k.indexOf("(?)");
+    assert.deepEqual(k.filter((t) => t !== "(?)"), HE_CKDL.filter((_, j) => j !== i), "các khối khác đúng tên, đúng thứ tự của sách"); coX(q, "nguồn động lực, hệ thống truyền lực và máy công tác"); return HE_CKDL[i]; } },
+  { id: "cn1", has: "Chi tiết được đánh số (2)", right: (q) => { const so_ = docDongCo(q.svg), [, k] = /đánh số \((\d)\)/.exec(q.q);
+    Object.entries(so_).filter(([s]) => s !== k).forEach(([s, t]) => coX(q, "(" + s + ") là " + t)); return chu1(so_[k]); } },
+  { id: "cn1", has: "Theo cách bố trí xi lanh", right: (q) => motLuaChon(q, (o) => PHAN_LOAI["cách bố trí xi lanh"].every((t) => o.toLowerCase().includes(t.toLowerCase()))) },
+  { id: "cn1", has: "Một chiếc xe máy chạy bằng động cơ xăng 4 kì", right: (q) => yTheo(q, ["hai vòng quay của trục khuỷu", "Ở kì nén, xu páp nạp đóng còn xu páp thải mở", "Gần cuối kì nén, bugi", "chỉ có một hành trình sinh công"], [
+    Object.keys(KI_4).length * SINH_CONG_MOI_VONG["4 kì"] === 2, KI_4["Kì nén"].nap === "đóng" && KI_4["Kì nén"].thai === "mở", true, Object.values(KI_4).filter((k) => k.sinhCong).length === 1]) },
+  { id: "cn1", has: "hướng đi của pít tông (mũi tên) ở một kì", right: (q) => kiCua(docKi(q.svg)) },
+  { id: "cn1", has: "sơ đồ một xi lanh", right: (q) => { const { D, S } = docXiLanh(q.svg), [pi] = so(q.q, "Lấy π = #"), v = VS(pi, D / 10, S / 10); coX(q, vn(v, 2)); return Math.round(v); } },
+  { id: "cn1", has: "thể tích đó chỉ còn 40 cm³", right: (q) => { const [va] = so(q.q, "trên đỉnh pít tông là # cm³"), [vc] = so(q.q, "chỉ còn # cm³"); // ở ĐCD là V_a, ở ĐCT là V_c
+    coX(q, "V_a = " + vn(va) + " cm³", "V_c = " + vn(vc) + " cm³"); return EPS(vc, va - vc); } },
+  { id: "cn1", has: "5 400 vòng/phút", right: (q) => { const [v] = so(q.q, "chạy ở # vòng/phút"), [t] = so(q.q, "Trong # giây"), [, k] = /xăng (\d kì)/.exec(q.q); coX(q, vn(v / 60 * t) + " vòng"); return v / 60 * t * SINH_CONG_MOI_VONG[k]; } },
+  { id: "cn1", has: "quay được 2 400 vòng", right: (q) => so(q.q, "quay được # vòng")[0] * CAM_MOI_VONG_KHUYU },
+  { id: "cn1", has: "nước làm mát mới ở khoảng 60 °C", right: (q) => { const [t] = so(q.q, "khoảng # °C"); VAN_HANG_NHIET.forEach(([, s]) => assert.ok(q.o.includes(s), "lựa chọn có trạng thái “" + s + "”"));
+    return VAN_HANG_NHIET.find(([d]) => t < d)[1]; } },
+  { id: "cn1", has: "xưởng làm khung xe đạp", essay: (q) => { coThang(q, "yếu tố nguy hiểm", "biện pháp", "nguồn gây ô nhiễm"); coX(q, "Bài gợi ý", "buồng kín có lọc khí"); } },
+  // Công nghệ, Đề 2
+  { id: "cn2", has: "Theo nhiên liệu dùng", right: (q) => motLuaChon(q, (o) => PHAN_LOAI["nhiên liệu"].every((t) => o.toLowerCase().includes(t.toLowerCase()))) },
+  { id: "cn2", has: "Các ý sau nói về các thể tích của một xi lanh", right: (q) => { const vc = 50, vs = 400, R_ = 40; // số thử
+    return yTheo(q, ["Thể tích toàn phần bằng thể tích công tác trừ đi", "giữa hai điểm chết", "Tỉ số nén bằng thể tích công tác chia", "hai lần bán kính quay"], [
+      VA(vc, vs) === vs - vc, true, EPS(vc, vs) === vs / vc, HANH_TRINH(R_) === 2 * R_]); } },
+  { id: "cn2", has: "Động cơ xăng 4 kì này đang ở kì nào", right: (q) => kiCua(docKi(q.svg)) },
+  { id: "cn2", has: "Xi lanh trong hình có tỉ số nén bằng 9", right: (q) => { const { D, S } = docXiLanh(q.svg), [pi] = so(q.q, "Với π = #"), [e] = so(q.q, "tỉ số nén bằng #"), vs = VS(pi, D / 10, S / 10), vc = vs / (e - 1);
+    assert.ok(gan(EPS(vc, vs), e)); coX(q, vn(vs, 2), vn(vc, 2)); return Math.round(vc); } },
+  { id: "cn2", has: "2 000 g nhiên liệu", right: (q) => { const [N] = so(q.q, "công suất có ích # kW"), [G] = so(q.q, "tiêu thụ # g nhiên liệu mỗi giờ"); return G / N; } },
+  { id: "cn2", has: "150 kJ mỗi giây", right: (q) => { const [Q] = so(q.q, "nhiệt lượng # kJ mỗi giây"), [N] = so(q.q, "đo được là # kW"), h = N / Q * 100;
+    assert.ok(h >= 15 && h <= 50, "hiệu suất có ích trong khoảng 15 – 50% (Bài 18)"); coX(q, vn(N / Q)); return h; } },
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -403,7 +567,7 @@ MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has
 {
   const loai = (m, kind) => m.kho.filter((q) => q.svg && LOAI_HINH.get(q.svg) === kind).length;
   ["bảng dữ liệu", "lược đồ", "khung mã"].forEach((k) => assert.ok(loai(TIN, k) >= 1, "Tin học: có hình " + k));
-  //__LOAI_HINH_CN__
+  ["sơ đồ khối", "cấu tạo động cơ", "kì của động cơ", "xi lanh"].forEach((k) => assert.ok(loai(CN, k) >= 1, "Công nghệ: có hình " + k));
   MON.forEach((m) => m.DE.forEach((id) => assert.ok(m.kho.filter((q) => q.src === id && q.svg).length >= 2, id + ": ít nhất hai câu có hình")));
 }
 
@@ -572,7 +736,7 @@ const TRICH = [];
    các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án; bỏ chuỗi có ở từ hai lựa chọn sai của câu đó và chuỗi chung của môn
    CUM_CHUNG); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm, chữ trong hình của câu kia (chỉ có ở lựa chọn sai của câu kia thì không
    tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
-const DON_VI = "(?:dòng|ô|giờ|nghìn|cm³|mm|lần|vòng|%|g\\/kWh|kW)";
+const DON_VI = "(?:dòng|ô|giờ|nghìn|cm³|mm|lần|vòng|%|g\\/kW\\.h|kW)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được|đạt|còn))\\s+(" + NUM + ")(?![\\d,])(?!\\s*[·+−:×*/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
 const tuCua = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/\[\]]/g, " ").split(/\s+/).filter(Boolean);
@@ -671,7 +835,21 @@ if (SACH.length) {
   const ld = tim("lược đồ cơ sở dữ liệu của một phòng khám thú y").svg;
   sai(docLuocDo, ld.replace(/<line x1="124" y1="47" x2="[\d.]+" y2="47" stroke="ink" stroke-width="1"\/>/, ""), "lược đồ: khoá chính MaTC không gạch chân");
   sai(docLuocDo, ld.replace('points="116,', 'points="118,'), "lược đồ: đầu đường nối không nằm ở cạnh khung");
-  //__TU_THU_CN__
+  // Công nghệ: số ở vị trí kết quả cùng đơn vị lộ; đáp án bằng chữ có ở câu kia; hình cố ý vẽ sai
+  const cam = tim("quay được 2 400 vòng"), nen = tim("thể tích đó chỉ còn 40 cm³"), kiNap = tim("Động cơ xăng 4 kì này đang ở kì nào"), banhDa = tim("giúp động cơ quay đều hơn");
+  assert.deepEqual(thuLo([cam, nen]), [], "tự thử: hai câu gốc không lộ");
+  assert.deepEqual(thuLo([cam, gia(nen, "Khi đó trục cam quay được 1 200 vòng.")]), ["1 200 vòng"]);
+  assert.deepEqual(thuLo([kiNap, gia(banhDa, "Lúc pít tông ở kì nạp.")]), ["kì nạp"]);
+  const sd = tim("Ô (?) là bộ phận nào").svg;
+  sai(docSoDoDoc, sd.replace('<polygon points="120,67 116,59 124,59" fill="ink"/>', ""), "sơ đồ khối: thiếu mũi tên");
+  const dc = tim("Chi tiết được đánh số (2)").svg;
+  sai(docDongCo, dc.replace('x2="110" y2="226"', 'x2="118" y2="226"').replace('cx="110" cy="226" r="2.5"', 'cx="118" cy="226" r="2.5"'), "động cơ: chấm chỉ không nằm trên chi tiết nào");
+  assert.notDeepEqual(docDongCo(dc.replace(">1</text>", ">5</text>")), docDongCo(dc), "động cơ: đổi số thì đọc ra khác");
+  const kn = kiNap.svg;
+  assert.equal(kiCua(docKi(kn.replace('x1="94" y1="26" x2="94" y2="74"', 'x1="94" y1="26" x2="94" y2="60"').replace('x1="82" y1="74" x2="106" y2="74"', 'x1="82" y1="60" x2="106" y2="60"'))), "Kì nổ", "kì: đóng xu páp nạp thì thành kì nổ");
+  sai(docKi, kn.replace('x1="94" y1="26" x2="94"', 'x1="70" y1="26" x2="70"').replace('x1="82" y1="74" x2="106" y2="74"', 'x1="58" y1="74" x2="82" y2="74"').replace('x="94" y="18"', 'x="70" y="18"'), "kì: xu páp không nằm ở lỗ của nắp máy");
+  const xl_ = tim("sơ đồ một xi lanh").svg;
+  sai(docXiLanh, xl_.replace(">S = 80 mm<", ">S = 90 mm<"), "xi lanh: đổi số đo mà không vẽ lại");
 }
 
 MON.forEach((m) => console.log(`${m.ten} 11 giữa kì II: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
