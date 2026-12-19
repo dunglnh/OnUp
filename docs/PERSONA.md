@@ -1,6 +1,6 @@
 # Persona người dùng OnUp theo cấp học (11/11/2026)
 
-OnUp phục vụ con lớp 4 đến lớp 12 cùng bố mẹ, trên cùng một giao diện. Hôm nay app bật đủ chín khối từ lớp 4 đến lớp 12 (lớp 12 từ Phiên RS12, PR #334; lớp 5 từ Phiên RS5, PR #344; lớp 7 từ Phiên RS7, PR #414; lớp 8 từ Phiên RS8, PR #439; lớp 10 từ Phiên RS10, PR #474; lớp 11 từ Phiên RS11, PR #§PR§). Con 9 tuổi và con 17 tuổi dùng chung mọi màn, nên mỗi thay đổi giao diện cần được xét cho cả ba cấp.
+OnUp phục vụ con lớp 4 đến lớp 12 cùng bố mẹ, trên cùng một giao diện. Hôm nay app bật đủ chín khối từ lớp 4 đến lớp 12 (lớp 12 từ Phiên RS12, PR #334; lớp 5 từ Phiên RS5, PR #344; lớp 7 từ Phiên RS7, PR #414; lớp 8 từ Phiên RS8, PR #439; lớp 10 từ Phiên RS10, PR #474; lớp 11 từ Phiên RS11, PR #493). Con 9 tuổi và con 17 tuổi dùng chung mọi màn, nên mỗi thay đổi giao diện cần được xét cho cả ba cấp.
 
 File này đặt ra ba cặp persona, mỗi cấp một con và một bố mẹ. Chủ app, PO, QC, PD và các phiên giao diện dùng chung bộ persona này khi:
 - đề xuất một màn mới, ghi rõ persona nào được lợi và persona nào có thể bị thiệt;
