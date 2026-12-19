@@ -331,7 +331,8 @@ const TAY_SON = [[1773, "chiếm phủ thành Quy Nhơn"], [1774, "kiểm soát 
   [1786, "hạ thành Phú Xuân, lật đổ chính quyền họ Trịnh"], [1788, "Nguyễn Huệ lên ngôi hoàng đế, lấy niên hiệu là Quang Trung"],
   [1789, "đánh tan 29 vạn quân Thanh ở Ngọc Hồi – Đống Đa"]];
 const tayson = (nam) => { const r = TAY_SON.find((x) => x[0] === nam); assert.ok(r, "không có năm " + nam + " trong bảng TAY_SON"); return r[1]; };
-const LAM_SON = [["1418 – 1423", "ba lần rút lên vùng núi Chí Linh"], ["1423", "tạm hoà hoãn với quân Minh"], ["1424", "theo kế của Nguyễn Chích, chuyển hướng vào Nghệ An"],
+const LAM_SON = [["1418 – 1423", "căn cứ ở miền núi Thanh Hoá nhiều lần bị vây, ba lần rút lên vùng núi Chí Linh"], ["1423", "tạm hoà hoãn với quân Minh"],
+  ["1424", "theo kế của Nguyễn Chích, chuyển hướng vào Nghệ An"], ["1424 – 1425", "giải phóng vùng từ Thanh Hoá đến đèo Hải Vân"],
   ["11 – 1426", "thắng lớn ở Tốt Động – Chúc Động"], ["10 – 1427", "thắng ở Chi Lăng, Cần Trạm, Phố Cát, Xương Giang"], ["12 – 1427", "Hội thề Đông Quan, quân Minh rút về nước"]];
 const lamSon = (chu) => { const i = LAM_SON.findIndex((x) => x[1].includes(chu)); assert.ok(i >= 0, "không có “" + chu + "” trong bảng LAM_SON"); return i; };
 
@@ -366,11 +367,15 @@ const CHECKS = [
   { id: "ls1", has: "Bạn hãy chọn một cuộc kháng chiến không thành công", essay: (q) => {
     coThang(q, "cuộc kháng chiến đã chọn", "nguyên nhân chủ yếu", "bài học", "bảo vệ Tổ quốc hiện nay"); coX(q, "Gợi ý:", "(1858 – 1884)", "Bài học:", "Ngày nay");
     assert.ok(/chống quân Triệu, chống quân Minh của nhà Hồ, hoặc chống thực dân Pháp của triều Nguyễn/.test(q.q), "ba cuộc kháng chiến không thành công như Bài 7"); } },
-  { id: "ls1", has: "Xét diễn biến của khởi nghĩa Lam Sơn", right: (q) => {
+  { id: "ls1", has: "lập trục thời gian về khởi nghĩa Lam Sơn", right: (q) => {
+    // bốn ghi chú về thứ tự: vào Nghệ An sau thời kì ở miền núi Thanh Hoá; Tốt Động – Chúc Động sau khi giải phóng đến đèo Hải Vân; Chi Lăng,
+    // Xương Giang trước Tốt Động – Chúc Động (sai); những năm đầu chưa phải rút lui (sai: ba lần rút lên Chí Linh)
     const [a, b, c, d] = q.o;
-    assert.ok(/Chí Linh/.test(a) && /Nguyễn Chích/.test(b) && /Đông Quan/.test(c) && /Tốt Động – Chúc Động/.test(d), "bốn ý theo bảng LAM_SON");
-    return [lamSon("Chí Linh") === 0, lamSon("Nguyễn Chích") < lamSon("Tốt Động"), !/Hội thề/.test(c) ? false : null,
-      lamSon("Tốt Động") === LAM_SON.length - 1]; } },
+    assert.ok(/Nghệ An/.test(a) && /miền núi Thanh Hoá/.test(a) && /Tốt Động – Chúc Động/.test(b) && /đèo Hải Vân/.test(b) && /Chi Lăng, Xương Giang/.test(c) &&
+      /Tốt Động – Chúc Động/.test(c) && /những năm đầu/.test(d) && /chưa phải rút lui/.test(d), "bốn ý theo bảng LAM_SON");
+    coX(q, "tháng 11 – 1426", "tháng 10 – 1427", "ba lần rút lên núi Chí Linh");
+    return [lamSon("Nghệ An") > lamSon("miền núi Thanh Hoá"), lamSon("đèo Hải Vân") < lamSon("Tốt Động"), lamSon("Xương Giang") < lamSon("Tốt Động"),
+      !/rút lên/.test(LAM_SON[0][1])]; } },
   // ---- Lịch sử, Đề 2 ----
   { id: "ls2", has: "những vùng đất nay là Ma-lai-xi-a, Xin-ga-po", right: (q) => {
     const tdc = thucDanCua("Ma-lai-xi-a").filter((t) => thucDanCua("Xin-ga-po").includes(t)); assert.equal(tdc.length, 1);
@@ -688,11 +693,10 @@ const CUM_CHUNG = new Set(["đông nam á", "tây nam á", "liên bang nga", "c�
   "nghiệp và xây", "và xây dựng", "của quốc gia", "của dân tộc", "khoa học công", "học công nghệ", "sự phát triển", "phát triển của"]);
 // đã xem (Phiên N11-gk2-lichsu-diali): chữ chung, câu kia không nói tới điều câu này hỏi. “Thái Bình Dương” là tên đại dương ở câu Ha-oai, câu
 // vị trí giáp hai đại dương, câu trang trại cây ăn quả: không cho biết Vành đai Mặt Trời ở đâu, và ngược lại câu Vành đai Mặt Trời (công nghiệp)
-// không cho biết nơi hợp trồng cây ăn quả; “năng lượng tái tạo” ở câu Tây Nam Á không cho biết số đọc trên biểu đồ điện của Hoa Kỳ; “địa trung
-// hải” ở câu khí hậu A-la-xca là tên kiểu khí hậu, không nói kênh Xuy-ê nối biển nào.
+// không cho biết nơi hợp trồng cây ăn quả; “địa trung hải” ở câu khí hậu A-la-xca là tên kiểu khí hậu, không nói kênh Xuy-ê nối biển nào.
 const DA_XEM = [
   "dl1#8 → dl1#14: thái bình dương", "dl1#10 → dl1#14: thái bình dương", "dl2#13 → dl1#14: ven thái bình", "dl2#13 → dl1#14: thái bình dương",
-  "dl2#5 → dl1#19: năng lượng tái", "dl2#5 → dl1#19: lượng tái tạo", "dl1#9 → dl2#3: địa trung hải", "dl1#8 → dl2#13: thái bình dương",
+  "dl1#9 → dl2#3: địa trung hải", "dl1#8 → dl2#13: thái bình dương",
   "dl1#10 → dl2#13: thái bình dương", "dl1#14 → dl2#13: ven thái bình", "dl1#14 → dl2#13: thái bình dương"
 ];
 // tên riêng nhiều chữ (quốc gia, vùng đất, nhân vật, địa danh, trận đánh, hiệp ước, tôn giáo): mỗi tên tính là một từ khi so với chữ của sách

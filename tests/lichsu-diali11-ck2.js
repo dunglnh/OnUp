@@ -365,7 +365,7 @@ const CAI_CACH = [["Hồ Quý Ly", 1396, 1407], ["Lê Thánh Tông", 1460, 1497]
 const HO = { hanDien: 10, nhanKhau: 2, hoanTuc: 50, khoaThi: 2, nam: [1400, 1407], tienGiay: "1 quan 2 tiền giấy" };
 const LE_MINH = [[1466, "Cuộc cải cách hành chính năm 1466", "12 thừa tuyên và phủ Trung Đô"], [1483, "Năm 1483, dưới thời vua Lê Thánh Tông", "Quốc triều hình luật (Luật Hồng Đức)"],
   [1829, "Năm 1829, vua Minh Mạng lập Nội các", "Văn thư phòng"], [1834, "Năm 1834, vua Minh Mạng lập cơ quan nào", "Cơ mật viện"]];
-const BIEN = { dienTich: "3,5 triệu km²", tuyen: [5, 10], viDo: "Từ khoảng 3°N đến 26°B", tinhGiapBien: 21, tinh: 34, boBien: 3260, ca: 2.3, dacKhu: 13, daoLon: "Ba Bình" };
+const BIEN = { dienTich: "3,5 triệu km²", tuyen: [5, 10], viDo: "Từ khoảng 3°N đến 26°B", tinhGiapBien: 21, tinh: 34, phia: ["đông", "nam", "tây nam"], ca: 2.3, dau: 550, daoLon: "Ba Bình" };
 const QUAN_DAO = [["Hoàng Sa", 15 + 45 / 60, 17 + 15 / 60, 111, 113], ["Trường Sa", 6 + 30 / 60, 12, 111 + 30 / 60, 117 + 20 / 60]];
 const DIEM = { "Đà Nẵng": [16.05, 108.2], "Cam Ranh": [11.9, 109.2] };
 // Địa lí: vị trí ba thành phố lớn của Trung Quốc trên lược đồ đơn giản (toạ độ thật làm tròn 0,1 độ)
@@ -406,16 +406,24 @@ const CHECKS = [
   { id: "ls2", has: "Đảo nào rộng nhất trong quần đảo Trường Sa", right: (q) => { coX(q, "0,6 km²"); return BIEN.daoLon; } },
   { id: "ls2", has: "Biển Đông trải rộng trong khoảng vĩ độ nào", right: (q) => { coX(q, BIEN.viDo.replace(/^Từ/, "từ")); return BIEN.viDo; } },
   { id: "ls1", has: "số tỉnh, thành phố ven biển", right: (q) => { coX(q, "Trong " + BIEN.tinh + " tỉnh", BIEN.tinhGiapBien + " đơn vị giáp biển"); return String(BIEN.tinhGiapBien); } },
-  { id: "ls1", has: "Xét vị trí và tài nguyên của vùng biển Việt Nam", right: (q) => {
-    coX(q, vn(BIEN.ca) + " triệu tấn", vn(BIEN.boBien) + " km");
-    return [null, so(q.o[1], "dài chừng # km")[0] === BIEN.boBien, null, so(q.o[3], "khoảng # triệu tấn")[0] === BIEN.ca]; } },
-  { id: "ls2", has: "quần đảo Trường Sa trở thành đặc khu Trường Sa thuộc", right: (q) => { coX(q, BIEN.dacKhu + " đặc khu", "tỉnh Khánh Hoà có đặc khu Trường Sa"); return "tỉnh Khánh Hoà"; } },
-  { id: "ls2", has: "Xét các hoạt động của nhà nước Việt Nam ở Hoàng Sa, Trường Sa", right: (q) => {
-    // năm 1835 dựng miếu, trồng cây ở Hoàng Sa; khảo sát khoa học ở Hoàng Sa năm 1925, ở Trường Sa năm 1927 (Bài 13, tr. 85)
-    const MIEU = [1835, "Hoàng Sa"], KHAO_SAT = { "Hoàng Sa": 1925, "Trường Sa": 1927 };
-    const [nm] = soNam(q.o[2], "Năm #,"), [nk] = soNam(q.o[3], "Năm #,"), mieu = /quần đảo (Hoàng Sa|Trường Sa) dựng miếu/.exec(q.o[2]), ks = /quần đảo (Hoàng Sa|Trường Sa)\.$/.exec(q.o[3]);
-    assert.ok(mieu && ks, "nhận ra quần đảo trong ý c, d"); coX(q, "năm " + KHAO_SAT["Trường Sa"]);
-    return [null, null, nm === MIEU[0] && mieu[1] === MIEU[1], KHAO_SAT[ks[1]] === nk]; } },
+  { id: "ls1", has: "Một đoàn tàu đi dọc bờ biển nước ta", right: (q) => {
+    // ý c: biển chỉ ở phía đông (nước ta giáp Biển Đông ở ba phía); ý d: trữ lượng cá khai thác được hằng năm không đáng kể (khoảng 2,3 triệu tấn)
+    assert.ok(/chỉ nằm ở phía đông/.test(q.o[2]) && /trữ lượng cá có thể khai thác hằng năm không đáng kể/.test(q.o[3]), "ý c, d theo bảng BIEN");
+    coX(q, vn(BIEN.ca) + " triệu tấn", BIEN.phia.map((p) => "phía " + p).join(", ").replace(/, ([^,]+)$/, " và $1"), "dầu gần " + vn(BIEN.dau) + " triệu tấn");
+    return [null, null, BIEN.phia.length === 1, BIEN.ca < 1]; } },
+  { id: "ls2", has: "tàu Bê-lô-na bị đắm ở vùng biển Hoàng Sa", right: (q) => {
+    // tàu Bê-lô-na (Đức) đắm ở Hoàng Sa, công ti bảo hiểm Anh đòi Trung Quốc bồi thường, chính quyền Mãn Thanh từ chối (Bài 13, Em có biết, tr. 85);
+    // đề bài không nói tên nước của ngư dân, của công ti bảo hiểm
+    assert.ok(!/Trung Quốc|Anh|Đức/.test(q.q), "đề bài không lộ tên nước"); coX(q, "Bê-lô-na của Đức", "công ti bảo hiểm của Anh", "Mãn Thanh không chịu trả");
+    return "Chính quyền Mãn Thanh"; } },
+  { id: "ls2", has: "Một hướng dẫn viên giới thiệu với du khách về lịch sử hai quần đảo Hoàng Sa", right: (q) => {
+    // đội Hoàng Sa: từ thế kỉ XVII đến đầu thế kỉ XIX, mỗi năm đi từ tháng Hai đến tháng Tám (Tư liệu 1, tr. 84); cột hải đăng trên Hoàng Sa do người
+    // Pháp xây năm 1937 (Hình 7); khảo sát khoa học ở Hoàng Sa năm 1925, ở Trường Sa năm 1927 (Bài 13, tr. 85)
+    const DOI_HS = { tu: 1601, den: 1830, di: 2, ve: 8 }, HAI_DANG = 1937, KHAO_SAT = { "Hoàng Sa": 1925, "Trường Sa": 1927 };
+    const [a, , c, d] = q.o, ks = /khảo sát khoa học ở quần đảo (Hoàng Sa|Trường Sa) sớm hơn ở quần đảo (Hoàng Sa|Trường Sa)\.$/.exec(d);
+    assert.ok(/^Từ thế kỉ XVII/.test(a) && /khoảng nửa năm/.test(a) && /hải đăng/.test(c) && /từ thời đội Hoàng Sa/.test(c) && ks && ks[1] !== ks[2], "nhận ra bốn ý");
+    coX(q, "tháng Hai", "tháng Tám", "năm " + HAI_DANG, "đầu thế kỉ XIX", "năm " + KHAO_SAT["Hoàng Sa"], "năm " + KHAO_SAT["Trường Sa"]);
+    return [DOI_HS.tu <= 1700 && DOI_HS.ve - DOI_HS.di === 6, null, HAI_DANG <= DOI_HS.den, KHAO_SAT[ks[1]] < KHAO_SAT[ks[2]]]; } },
   { id: "ls1", has: "Sắp xếp các sự kiện sau liên quan tới hai quần đảo", right: (q) => {
     const sk = q.o.map(suKien); sk.forEach(([, , ghi]) => coX(q, ghi));
     assert.equal(new Set(sk.map((s) => s[1])).size, sk.length, "các sự kiện khác năm nhau");
@@ -482,11 +490,18 @@ const CHECKS = [
     assert.ok(xn.every(([a, b]) => a > b), "năm nào cũng xuất siêu, như thang chấm");
     coThang(q, "khoảng " + lanX + " lần", "khoảng " + lanN + " lần", "năm nào cũng xuất siêu", cc[0] + ", " + cc[1] + " rồi " + cc[2] + " tỉ USD");
     coX(q, "gấp khoảng " + lanX + " lần", "gấp khoảng " + lanN + " lần", cc[0] + " tỉ USD năm 1990", cc[1] + " tỉ USD năm 2005", cc[2] + " tỉ USD năm 2022"); } },
-  { id: "dl1", has: "Xét đặc điểm dân cư, xã hội của Nhật Bản năm 2020", right: (q) => {
+  { id: "dl1", has: "sang Nhật Bản du học năm 2020", right: (q) => {
+    // ý a: số dân giảm (tỉ lệ tăng âm); ý c: phần lớn sống ở thành phố (tỉ lệ dân thành thị trên 50%); ý d: nhiều người chưa có dịch vụ y tế,
+    // giáo dục cơ bản (sai khi HDI thuộc nhóm rất cao, từ 0,8)
+    assert.ok(/số dân cả nước đang giảm/.test(q.o[0]) && /Phần lớn người Nhật sống ở thành phố/.test(q.o[2]) && /chưa được chăm sóc sức khoẻ/.test(q.o[3]), "ý a, c, d");
     const [tg] = so(q.x, "tỉ lệ tăng dân số là #%"), [tt] = so(q.x, "tỉ lệ dân thành thị là #%"), [hdi] = so(q.x, "HDI đạt #");
-    return [tg < 0, null, tt > so(q.o[2], "Hơn #%")[0], hdi < 0.7]; } },
-  { id: "dl2", has: "Xét nền kinh tế Nhật Bản năm 2020", right: (q) => [so(q.x, "chỉ chiếm khoảng #% GDP")[0] === so(q.o[0], "chiếm khoảng #% GDP")[0],
-    so(q.x, "dịch vụ đóng góp khoảng #% GDP")[0] > 50, so(q.x, "đường bộ chở hơn #%")[0] < 50, null] }
+    return [tg < 0, null, tt > 50, !(hdi >= 0.8)]; } },
+  { id: "dl2", has: "Mỗi nhận định sau về nền kinh tế Nhật Bản năm 2020", right: (q) => {
+    // ý a: nông nghiệp, lâm nghiệp và thuỷ sản đóng góp vào GDP nhiều hơn công nghiệp; ý b: khoảng 7 trong 10 lao động làm dịch vụ; ý c: phần lớn hàng
+    // hoá trong nước chở bằng đường hàng không (sai khi đường bộ chiếm hơn một nửa)
+    assert.ok(/đóng góp vào GDP nhiều hơn công nghiệp/.test(q.o[0]) && /Cứ 10 người lao động thì có khoảng 7 người/.test(q.o[1]) && /đường hàng không/.test(q.o[2]), "ý a, b, c");
+    const [nn] = so(q.x, "chỉ chiếm khoảng #% GDP"), [cn] = so(q.x, "công nghiệp chiếm khoảng #% GDP"), [dv] = so(q.x, "khoảng #% người lao động"), [bo] = so(q.x, "đường bộ đảm nhận hơn #%");
+    return [nn > cn, Math.round(dv / 10) === 7, bo < 50, null]; } }
 ];
 let n = 0;
 const daKiem = new Set();
@@ -707,9 +722,9 @@ const CUM_CHUNG = new Set(["liên bang nga", "của nhật bản", "của trung 
   "phát triển kinh", "triển kinh tế", "nhóm từ 65", "từ 65 tuổi", "65 tuổi trở", "tuổi trở lên", "qua các năm", "ngày càng tăng"]);
 // đã xem (Phiên N11-ck2-lichsu-diali): chữ chung, câu kia không nói tới điều câu này hỏi. “quyền lực của” ở lời giải câu hạn nô (Triều Hồ củng
 // cố quyền lực của Nhà nước trung ương) không cho biết mục đích chính sách miền núi của Minh Mạng; “U-ran” ở câu vùng kinh tế của kho giữa kì II là tên vùng kinh tế, không nói dãy núi nào ngăn cách
-// phần châu Âu, châu Á của Liên bang Nga; “lạnh khắc nghiệt” ở câu tự nhiên Trung Quốc, “ở vùng núi” ở câu miền Tây Trung Quốc nói về khí hậu,
-// sông của Trung Quốc, không nói về khoáng sản của Liên bang Nga.
-const DA_XEM = ["ls1#8 → ls2#13: quyền lực của", "dlgk2#22 → dl1#1: u ran", "dl1#17 → dl2#2: lạnh khắc nghiệt", "dl1#19 → dl2#2: ở vùng núi"];
+// phần châu Âu, châu Á của Liên bang Nga; “ở vùng núi” ở câu miền Tây Trung Quốc nói về sông của Trung Quốc, không nói về khoáng sản của Liên
+// bang Nga.
+const DA_XEM = ["ls1#8 → ls2#13: quyền lực của", "dlgk2#22 → dl1#1: u ran", "dl1#19 → dl2#2: ở vùng núi"];
 // tên riêng nhiều chữ (quốc gia, vùng đất, nhân vật, địa danh, cơ quan, bộ luật, văn kiện): mỗi tên tính là một từ khi so với chữ của sách và
 // của kho khác
 const GOP = [
@@ -883,7 +898,7 @@ if (SACH.length) {
   const gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, LS.M, DL.M), (q) => q.q.slice(0, 40)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
   // số ở vị trí kết quả của câu kia, cùng đơn vị: lộ; số không ở vị trí kết quả: không lộ
-  const nangSuat = tim("Trung bình mỗi ha cho bao nhiêu tạ lúa gạo"), thep = tim("Xét một số ngành công nghiệp của Trung Quốc");
+  const nangSuat = tim("Trung bình mỗi ha cho bao nhiêu tạ lúa gạo"), thep = tim("Trung Quốc sản xuất khoảng 56,5% sản lượng thép");
   assert.deepEqual(thuLo([nangSuat, gia(thep, "Năng suất lúa năm đó đạt 66,4 tạ/ha.")]), ["66,4 tạ/ha"]);
   assert.deepEqual(thuLo([nangSuat, gia(thep, "Có 66,4 nghìn công nhân.")]), []);
   // đáp án bằng chữ có ở câu kia: in ra để xem
@@ -895,10 +910,10 @@ if (SACH.length) {
   assert.deepEqual(thuLo([x1, Object.assign({}, x1, { q: "Bản thử. " + x1.q, o: [x1.o[1], x1.o[2], x1.o[0], x1.o[3]] })]), [x1.o[1] + " → " + x1.o[2], x1.o[1] + " → " + x1.o[2]]);
   // thời điểm của sự kiện trong câu sắp xếp có ở câu kia (không phân biệt hoa thường); “năm 19390” không phải “năm 1939”
   const thuNgay = (qs) => loNgay(qs, LS.M, (q) => q.q.slice(0, 40)).map((s) => s.replace(/^.*: /, ""));
-  const dacKhu = tim("quần đảo Trường Sa trở thành đặc khu Trường Sa thuộc");
-  assert.deepEqual(thuNgay([x1, gia(dacKhu, "Từ năm 1939, có tranh chấp.")]), ["ngày Năm 1939"]);
-  assert.deepEqual(thuNgay([x1, gia(dacKhu, "Năm 19390, chưa có gì.")]), []);
-  assert.deepEqual(thuNgay([x1, gia(dacKhu, "Đến tháng 3 – 1988, có trận đánh.")]), ["ngày Tháng 3 – 1988"]);
+  const tauDam = tim("tàu Bê-lô-na bị đắm ở vùng biển Hoàng Sa");
+  assert.deepEqual(thuNgay([x1, gia(tauDam, "Từ năm 1939, có tranh chấp.")]), ["ngày Năm 1939"]);
+  assert.deepEqual(thuNgay([x1, gia(tauDam, "Năm 19390, chưa có gì.")]), []);
+  assert.deepEqual(thuNgay([x1, gia(tauDam, "Đến tháng 3 – 1988, có trận đánh.")]), ["ngày Tháng 3 – 1988"]);
   // bộ đọc hình bắt được số ghi lệch, mốc lệch, lưới lệch
   const hinh = (has) => tim(has).svg, sai = (f, svg, msg) => assert.throws(() => f(svg), undefined, msg);
   const cot = hinh("trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Nhật Bản"), tron = hinh("tỉ trọng các nhóm hàng trong giá trị xuất khẩu");
