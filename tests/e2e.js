@@ -8,9 +8,9 @@ const fs = require("fs");
 const OUT = __dirname + "/screenshots/"; fs.mkdirSync(OUT, { recursive: true });
 const ROOT = __dirname + "/../";
 const BASE = process.env.BASE_URL || "http://localhost:8000";
-/* Khối đang bật (active: true trong data/grades.js; lớp 9 bật ở Phiên RS9, lớp 12 ở Phiên RS12, lớp 5 ở Phiên RS5, lớp 7 ở Phiên RS7, lớp 8 ở Phiên RS8, lớp 10 ở Phiên RS10). Bật thêm khối thì thêm vào đây cùng lúc: bước "grades from
+/* Khối đang bật (active: true trong data/grades.js; lớp 9 bật ở Phiên RS9, lớp 12 ở Phiên RS12, lớp 5 ở Phiên RS5, lớp 7 ở Phiên RS7, lớp 8 ở Phiên RS8, lớp 10 ở Phiên RS10, lớp 11 ở Phiên RS11). Bật thêm khối thì thêm vào đây cùng lúc: bước "grades from
    data/grades.js" so danh sách này với data/grades.js; các bước về ô chọn khối, tab khối, lịch thi "Mọi khối" tính chữ mong đợi từ đây. */
-const ON = [4, 5, 6, 7, 8, 9, 10, 12];
+const ON = [4, 5, 6, 7, 8, 9, 10, 11, 12];
 const ALL_TAB = ON.length === 2 ? "Cả hai khối" : "Mọi khối"; // tab đầu của lịch thi (renderCalendar)
 /* Đây là kiểm thử bản lưu trên máy. js/config.js thật có thể đã điền Supabase (trang đang chạy bản đám mây), nên trả về
    bản để trống hai giá trị đó cho mọi request tới js/config.js. Bản đám mây kiểm thử riêng ở tests/supabase/. */
@@ -146,8 +146,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await page.click("button[type=submit]"); await page.waitForTimeout(300);
   await shot("02-admin-users");
   step("grades from data/grades.js");
-  // Khối lớp lấy từ data/grades.js: chỉ các khối active (ON: lớp 4, 5, 6, 7, 8, 9, 10, 12) hiện ở form học sinh, kì thi, ngân hàng đề, lịch thi.
-  // Kho từ chối khối chưa bật (lớp 11; trước Phiên RS5 thử với lớp 5, trước Phiên RS7 với lớp 7, trước Phiên RS8 với lớp 8, trước Phiên RS10 với lớp 10).
+  // Khối lớp lấy từ data/grades.js: chỉ các khối active (ON: lớp 4–12) hiện ở form học sinh, kì thi, ngân hàng đề, lịch thi.
+  // Kho từ chối khối chưa bật (lớp 3; trước Phiên RS5 thử với lớp 5, trước Phiên RS7 với lớp 7, trước Phiên RS8 với lớp 8, trước Phiên RS10 với lớp 10, trước Phiên RS11 với lớp 11).
   const opts = (sel) => page.$$eval(sel, (o) => o.map((x) => x.value + (x.tagName === "OPTION" ? ":" + x.textContent : x.checked ? "*" : "")).join());
   const gradeUI = {};
   await page.goto(BASE + "/#/admin/user/new?role=student"); await page.waitForTimeout(150); gradeUI.student = await opts("#uGrade option");
@@ -156,7 +156,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await page.goto(BASE + "/#/calendar"); await page.waitForTimeout(150); gradeUI.cal = await page.$$eval(".tabs button", (b) => b.map((x) => x.textContent).join());
   gradeUI.store = await page.evaluate(async () => {
     let msg = "";
-    try { await Store.createUser({ role: "student", name: "Lớp mười một", pin: "1234", grade: 11 }); } catch (e) { msg = e.message; }
+    try { await Store.createUser({ role: "student", name: "Lớp ba", pin: "1234", grade: 3 }); } catch (e) { msg = e.message; }
     return { msg, can: Store.can("addChild") && Store.can("bank:toan4-ck1-de1"), n: Store.users("student").length, all: window.ONTAP_GRADES.length,
       on: window.ONTAP_GRADES.filter((g) => g.active).map((g) => g.grade).join() };
   });
