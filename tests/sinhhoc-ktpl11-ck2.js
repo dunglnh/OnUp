@@ -264,9 +264,12 @@ const CHECKS = [
     // mỗi hạt từ một noãn; mỗi noãn nhận TINH_TU tinh tử của đúng một hạt phấn; mỗi tế bào mẹ tiểu bào tử cho BAO_TU hạt phấn
     const [h] = so(q.q, "có # hạt"); assert.ok(/thụ tinh kép/.test(q.q) && /hai tinh tử/.test(q.q) && TINH_TU === 2 && /đúng một hạt phấn/.test(q.q) && /tế bào mẹ tiểu bào tử/.test(q.q));
     coX(q, "cần " + vn(h) + " hạt phấn", vn(h) + " : " + BAO_TU + " = " + vn(h / BAO_TU)); return h / BAO_TU; } },
-  { id: "sh1", has: "ong chúa và ong thợ có bộ nhiễm sắc thể", right: (q) => {
-    const [n2] = so(q.q, "2n = #"); assert.ok(/trinh sinh/.test(q.q) && VO_TINH_DV["trinh sinh"].loai.includes("ong"), "ong sinh sản bằng trinh sinh (sách)");
-    coX(q, "trứng chưa thụ tinh", "đơn bội (n)", vn(n2) + " : 2 = " + vn(n2 / 2)); return n2 / 2; } },
+  { id: "sh1", has: "con đực sinh ra từ những trứng chưa được thụ tinh", right: (q) => {
+    // con đực sinh ra từ trứng chưa được thụ tinh (dấu hiệu của trinh sinh trong VO_TINH_DV; đề không gọi tên hình thức để không lộ ý c) của
+    // câu rận nước ở Đề 2); trứng tạo ra qua giảm phân là đơn bội nên mỗi tế bào con đực có n = 2n : 2
+    const [n2] = so(q.q, "2n = #"); assert.ok(VO_TINH_DV["trinh sinh"].dau.test(q.q) && !/trinh sinh/.test(q.q + " " + q.x), "đề cho dấu hiệu trinh sinh, đề và lời giải không gọi tên");
+    assert.equal(q.unit || "", "", "đáp án không có đơn vị");
+    coX(q, "trứng chưa được thụ tinh", "đơn bội (n)", vn(n2) + " : 2 = " + vn(n2 / 2)); return n2 / 2; } },
   { id: "sh1", has: "tóm tắt các giai đoạn kế tiếp nhau của sinh sản hữu tính ở thực vật có hoa", right: (q) => {
     const c = docThangBac(q.svg, "sinh sản hữu tính ở thực vật"), k = c.indexOf("(?)"); assert.equal(c.length, GIAI_DOAN_TV.length);
     c.forEach((t, i) => i === k || assert.equal(t, GIAI_DOAN_TV[i], "ô " + (i + 1) + " đúng thứ tự các giai đoạn"));
@@ -275,14 +278,17 @@ const CHECKS = [
   { id: "sh1", has: "sơ đồ điều hoà sinh tinh ở người", right: (q) => {
     const d = docDieuHoa(q.svg, "điều hoà sinh tinh"); assert.deepEqual(d.coQuan, ["Vùng dưới đồi", "Tuyến yên", "Tinh hoàn"]);
     Object.entries(d.muiTen).forEach(([k, hs]) => hs.forEach((h) => assert.ok(HORMONE_SS[h] && thuong(HORMONE_SS[h].tiet) === thuong(k.split("→")[0]), "hormone " + h + " do " + k.split("→")[0] + " tiết (HORMONE_SS)")));
-    assert.ok(/^GnRH do vùng dưới đồi tiết ra có tác dụng kích thích tuyến yên\.$/.test(q.o[0]) && /^Khi nồng độ testosterone trong máu tăng cao, tuyến yên tiết nhiều FSH và LH hơn\.$/.test(q.o[1]) &&
-      /^LH kích thích các tế bào kẽ trong tinh hoàn tiết testosterone\.$/.test(q.o[2]) && /^Tinh trùng được tạo ra trong các tế bào kẽ của tinh hoàn\.$/.test(q.o[3]), "bốn ý như đã kiểm");
-    const gnrh = d.muiTen["Vùng dưới đồi→Tuyến yên"] || [];
-    // a) mũi tên GnRH đi từ vùng dưới đồi tới tuyến yên; b) testosterone cao ức chế ngược tuyến yên; c) LH tác động lên tế bào kẽ, tế bào kẽ tiết
-    // testosterone; d) tinh trùng được tạo ra trong ống sinh tinh (CAU_TRUC_SS), không phải tế bào kẽ
-    const noiSinhTinh = Object.keys(CAU_TRUC_SS).filter((k) => CAU_TRUC_SS[k] === "sinh tinh trùng"); assert.deepEqual(noiSinhTinh, ["ống sinh tinh"]);
-    coX(q, "ức chế ngược", "tế bào kẽ tiết testosterone", "tạo ra trong ống sinh tinh");
-    return [gnrh.includes("GnRH"), !d.biUcChe.includes("Tuyến yên"), HORMONE_SS.LH.dich.includes("tế bào kẽ") && HORMONE_SS.testosterone.tiet === "tế bào kẽ", noiSinhTinh[0] === "tế bào kẽ"]; } },
+    assert.ok(/^Theo sơ đồ, tuyến yên vừa chịu tác động của GnRH từ vùng dưới đồi, vừa chịu tác động ngược của testosterone\.$/.test(q.o[0]) && /^Theo sơ đồ, FSH và LH do vùng dưới đồi tiết ra\.$/.test(q.o[1]) &&
+      /^Khi nồng độ testosterone trong máu giảm xuống, tác dụng ức chế yếu đi nên tuyến yên tiết FSH, LH tăng lên\.$/.test(q.o[2]) && /^Theo sơ đồ, GnRH đi thẳng tới tinh hoàn và trực tiếp làm tinh hoàn tạo ra tinh trùng\.$/.test(q.o[3]), "bốn ý như đã kiểm");
+    const duong = (h) => Object.keys(d.muiTen).filter((k) => d.muiTen[k].includes(h)).map((k) => k.split("→"));
+    // a) mũi tên GnRH đi vào tuyến yên và một nhánh nét đứt (ức chế ngược) trỏ vào tuyến yên; b) FSH, LH đi ra từ tuyến yên, không từ vùng dưới đồi
+    // (hình và HORMONE_SS); c) có liên hệ ngược lên tuyến yên: testosterone giảm thì sự ức chế yếu đi, tuyến yên tiết FSH, LH nhiều hơn; d) GnRH chỉ
+    // đi tới tuyến yên (hình và đích của GnRH trong HORMONE_SS), không tới tinh hoàn
+    coX(q, "ức chế ngược", "liên hệ ngược", "GnRH kích thích tuyến yên");
+    return [duong("GnRH").some(([, b]) => b === "Tuyến yên") && d.biUcChe.includes("Tuyến yên"),
+      ["FSH", "LH"].every((h) => duong(h).some(([a]) => a === "Vùng dưới đồi") || HORMONE_SS[h].tiet === "vùng dưới đồi"),
+      d.biUcChe.includes("Tuyến yên"),
+      duong("GnRH").some(([, b]) => b === "Tinh hoàn") || HORMONE_SS.GnRH.dich.includes("tinh hoàn")]; } },
   { id: "sh1", has: "cơ thể có thể đứt thành nhiều đoạn", right: (q) => {
     q.o.forEach((o) => assert.ok(VO_TINH_DV[thuong(o)], "lựa chọn là một hình thức sinh sản vô tính ở động vật: " + o));
     const k = Object.keys(VO_TINH_DV).filter((h) => VO_TINH_DV[h].dau.test(q.q)); assert.equal(k.length, 1, "đề cho dấu hiệu của đúng một hình thức");
@@ -290,7 +296,7 @@ const CHECKS = [
   { id: "sh1", has: "Ở động vật đẻ trứng thai", right: (q) => {
     const dung = q.o.filter((o) => o.includes(NUOI_PHOI["đẻ trứng thai"])); assert.equal(dung.length, 1);
     assert.ok(q.o.some((o) => o.includes(NUOI_PHOI["đẻ con"])), "có lựa chọn của hình thức đẻ con để so"); return dung[0]; } },
-  { id: "sh1", has: "Khi sinh con, hormone nào", right: (q) => {
+  { id: "sh1", has: "tử cung của sản phụ co bóp quá yếu", right: (q) => {
     const tat = Object.values(HORMONE).flat().map(thuong); q.o.forEach((o) => assert.ok(tat.includes(thuong(o)), "lựa chọn là một hormone có trong HORMONE: " + o));
     const dung = Object.keys(HORMONE_SS).filter((h) => HORMONE_SS[h].vai && q.q.includes(HORMONE_SS[h].vai) && q.q.includes(HORMONE_SS[h].tiet)); assert.equal(dung.length, 1);
     return hoa(dung[0]); } },
@@ -307,12 +313,15 @@ const CHECKS = [
     c.forEach((t, i) => i === k || assert.equal(t, GIAI_DOAN_NGUOI[i], "ô " + (i + 1) + " đúng thứ tự các giai đoạn"));
     q.o.slice(1).forEach((o) => assert.ok(!GIAI_DOAN_NGUOI.some((g) => thuong(g) === thuong(o)), "lựa chọn sai không là một giai đoạn: " + o));
     return thuong(GIAI_DOAN_NGUOI[k]); } },
-  { id: "sh2", has: "Xét các hình thức sinh sản vô tính ở động vật", right: (q) => {
-    assert.ok(/^Sinh sản vô tính gặp ở hầu hết các loài động vật có xương sống\.$/.test(q.o[0]) && /^Hải quỳ, san hô có thể sinh sản bằng cách phân đôi\.$/.test(q.o[1]) &&
-      /^Cá thể con sinh ra nhờ nảy chồi mang vật chất di truyền khác hẳn cá thể mẹ\.$/.test(q.o[2]) && /^Thuỷ tức có thể sinh sản bằng cách nảy chồi\.$/.test(q.o[3]), "bốn ý như đã kiểm");
-    // a) sinh sản vô tính gặp ở động vật có cơ thể đơn giản; c) con sinh ra nhờ nguyên phân nên giống mẹ
-    coX(q, "nguyên phân", "thuỷ tức");
-    return [false, ["hải quỳ", "san hô"].every((l) => VO_TINH_DV["phân đôi"].loai.includes(l)), false, VO_TINH_DV["nảy chồi"].loai.includes("thuỷ tức")]; } },
+  { id: "sh2", has: "Rận nước là một loài giáp xác nhỏ", right: (q) => {
+    assert.ok(/^Rận nước con nở ra từ trứng không thụ tinh mang vật chất di truyền tổ hợp từ cả bố và mẹ\.$/.test(q.o[0]) && /^Khi điều kiện sống thuận lợi, cách sinh sản không cần con đực /.test(q.o[1]) &&
+      /^Rận nước con nở ra từ trứng không thụ tinh là kết quả của hình thức nảy chồi\.$/.test(q.o[2]) && /^Khi môi trường bất lợi, sinh sản hữu tính tạo ra /.test(q.o[3]), "bốn ý như đã kiểm");
+    // đề kể con non nở từ trứng không thụ tinh: dấu hiệu của đúng một hình thức trong VO_TINH_DV là trinh sinh
+    const k = Object.keys(VO_TINH_DV).filter((h) => VO_TINH_DV[h].dau.test(q.q)); assert.deepEqual(k, ["trinh sinh"], "đề cho dấu hiệu của đúng một hình thức: trinh sinh");
+    // a) trinh sinh không có tinh trùng của bố: con non chỉ mang vật chất di truyền của mẹ; c) hình thức đó là trinh sinh, không phải nảy chồi;
+    // b), d) vai trò của sinh sản vô tính khi môi trường ổn định, của sinh sản hữu tính khi môi trường thay đổi (Bài 24), đối chiếu tay
+    coX(q, "trinh sinh", "chỉ mang vật chất di truyền của mẹ");
+    return [k[0] !== "trinh sinh", null, k[0] === "nảy chồi", null]; } },
   { id: "sh2", has: "trứng được thụ tinh trong cơ thể con cái, sau đó con cái đẻ trứng", right: (q) => {
     q.o.forEach((o) => assert.ok(LOAI_SS[thuong(o)], "loài có trong LOAI_SS: " + o));
     const dung = q.o.filter((o) => LOAI_SS[thuong(o)].join() === "thụ tinh trong,đẻ trứng"); assert.equal(dung.length, 1); return dung[0]; } },
@@ -331,9 +340,10 @@ const CHECKS = [
     q.o.forEach((o) => assert.ok(o.split(" và ").length === 2 && o.split(" và ").every((h) => tat.includes(thuong(h))), "lựa chọn là hai hormone có trong HORMONE: " + o));
     return HORMONE["côn trùng"].map((h, i) => (i ? h : hoa(h))).join(" và "); } },
   // ---- GDKT&PL, Đề 1 ----
-  { id: "kt1", has: "Chủ tịch Uỷ ban nhân dân xã ra quyết định buộc gia đình ông Toàn", essay: (q) => {
+  { id: "kt1", has: "Chị Hà nộp đủ hồ sơ xin cấp bản sao giấy khai sinh", essay: (q) => {
+    // công chức chậm giải quyết hồ sơ là hành vi hành chính; khiếu nại lần đầu gửi người quản lí trực tiếp công chức đó (Luật Khiếu nại)
     assert.ok(/^Bài gợi ý: a\) .+ b\) .+ c\) .+$/s.test(q.x), "bài gợi ý có ba ý a), b), c)");
-    coThang(q, "quyền khiếu nại", "người đã ra quyết định", "giấy tờ chứng minh", "khiếu nại lần hai hoặc khởi kiện vụ án hành chính");
+    coThang(q, "quyền khiếu nại hành vi hành chính", "người quản lí trực tiếp", "giấy hẹn", "khiếu nại lần hai hoặc khởi kiện vụ án hành chính");
     coX(q, "khiếu nại", "Chủ tịch Uỷ ban nhân dân xã", "khiếu nại lần hai hoặc khởi kiện vụ án hành chính tại Toà án"); } },
   { id: "kt1", has: "Một tờ báo điện tử đăng bài kèm ảnh", right: (q) => {
     q.o.forEach((o) => assert.ok(HANH_VI_CAM.some((h) => h.nhan === o), "lựa chọn là một hành vi bị nghiêm cấm trong HANH_VI_CAM: " + o));
@@ -652,10 +662,10 @@ MON.forEach((m) => {
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
 // Đã xem tay (Phiên N11-ck2-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án:
-// “hữu cơ để” (trầu bà tạo chất hữu cơ để sinh trưởng; lợn phân giải chất hữu cơ để bù nhiệt), “di truyền của” (di truyền của mỗi giống vịt;
-// vật chất di truyền của mẹ khi sinh sản vô tính), “dự trữ trong” (chất dự trữ trong lá mầm; noãn hoàng của đẻ trứng thai), “chính trị”
-// (mất ổn định chính trị khi chống phá Nhà nước; lĩnh vực của quyền bình đẳng giữa các dân tộc ở Quốc hội).
-const DA_XEM = ["sh2#25 → sh1#9: hữu cơ để", "sh2#9 → sh1#11: di truyền của", "sh2#14 → sh1#18: dự trữ trong", "kt2#14 → kt1#3: chính trị"];
+// “hữu cơ để” (trầu bà tạo chất hữu cơ để sinh trưởng; lợn phân giải chất hữu cơ để bù nhiệt), “dự trữ trong” (chất dự trữ trong lá mầm;
+// noãn hoàng của đẻ trứng thai), “chính trị” (mất ổn định chính trị khi chống phá Nhà nước; lĩnh vực của quyền bình đẳng giữa các dân tộc ở
+// Quốc hội).
+const DA_XEM = ["sh2#25 → sh1#9: hữu cơ để", "sh2#14 → sh1#18: dự trữ trong", "kt2#14 → kt1#3: chính trị"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 600 hạt”, “là 450 cây”, cụm của đáp án bằng chữ; khác đơn vị thì không tính
