@@ -612,10 +612,12 @@ const CHECKS = [
   { id: "hh1", has: "Alkane mạch không phân nhánh CH₃–CH₂–CH₂–CH₂–CH₃", right: (q) => tenThayThe(docCT(ctTrong(q.q)[0])) },
   { id: "hh1", has: "Mỗi ý sau về phản ứng của alkane đúng hay sai", right: (q) => {
     const crk = ptCo(q, "C₆H₁₄", "C₃H₈"), [, sp] = tach(crk), chay = ptCo(q, "C₆H₁₄", "O₂");
-    y_(q, 0, /^Cracking hexane có thể tạo ra propane và propene\.$/); y_(q, 1, /^Sau phản ứng reforming, số nguyên tử carbon trong mỗi phân tử thay đổi\.$/); y_(q, 3, /^Ở nhiệt độ thường, hexane làm mất màu dung dịch KMnO₄\.$/);
+    y_(q, 0, /^Cracking hexane có thể tạo ra propane và propene\.$/); y_(q, 1, /^Cracking hexane có thể tạo ra hai phân tử propane\.$/); y_(q, 3, /^Phản ứng cháy của hexane là phản ứng thu nhiệt\.$/);
     assert.ok(ctTen("hexane") === "C₆H₁₄" && gan(oxiCan("C₆H₁₄"), heSo(chay, "O₂") / heSo(chay, "C₆H₁₄")));
-    // reforming không làm thay đổi số nguyên tử carbon; alkane không phản ứng với dung dịch KMnO₄ ở điều kiện thường
-    return [canBang(crk) && sp.map((s) => s.f).sort().join() === [ctTen("propane"), ctTen("propene")].sort().join(), false, yGan(q.o[2], "cần # mol oxygen", oxiCan("C₆H₁₄")), false]; } },
+    // cracking giữ nguyên tổng số nguyên tử C, H: hai phân tử propane có tổng số nguyên tử H khác hexane; phản ứng cháy của alkane toả nhiệt
+    const ct = (t) => congThuc(ctTen(t)), [pr, he] = ["propane", "hexane"].map(ct);
+    return [canBang(crk) && sp.map((s) => s.f).sort().join() === [ctTen("propane"), ctTen("propene")].sort().join(), 2 * pr.C === he.C && 2 * pr.H === he.H,
+      yGan(q.o[2], "cần # mol oxygen", oxiCan("C₆H₁₄")), false]; } },
   { id: "hh1", has: "Đốt cháy hoàn toàn 2,9 g một alkane X", essay: (q) => {
     ntDe(q); const [m] = so(q.q, "Đốt cháy hoàn toàn # g"), [V] = so(q.q, "thu được # L CO₂"), [Vm] = so(q.q, "1 mol khí chiếm # L");
     assert.equal(Vm, VM); const nCO2 = V / Vm, n = 2 / (m / nCO2 - 14); assert.ok(Number.isInteger(Math.round(n)) && gan(n, Math.round(n), 1e-9), "số carbon nguyên");
@@ -644,6 +646,11 @@ const CHECKS = [
     const nt = ntDe(q), pt = ptCo(q, "CH₂=CH₂", "CH₃–CH₂OH"), [m] = so(q.q, "Từ # tấn ethylene"), [H] = so(q.q, "hiệu suất #%");
     return (((m / KL("CH₂=CH₂", nt)) * heSo(pt, "CH₃–CH₂OH")) / heSo(pt, "CH₂=CH₂")) * KL("CH₃–CH₂OH", nt) * (H / 100); } },
   { id: "hh1", has: "Arene X có công thức cấu tạo như hình bên. Tên thường gọi", right: (q) => tenArene(docBenzene(q.svg, "arene X").nhanh) },
+  { id: "hh1", has: "thuộc dãy đồng đẳng của benzene", right: (q) => {
+    const ds = q.o.filter((o) => { const c = congThuc(o); return Object.keys(c).sort().join() === "C,H" && c.C >= 6 && c.H === 2 * c.C - 6; }); assert.equal(ds.length, 1); coX(q, "CₙH₂ₙ₋₆"); return ds[0]; } },
+  { id: "hh1", has: "Cho propylbenzene (C₆H₅–CH₂–CH₂–CH₃) tác dụng với bromine", right: (q) => {
+    // nhóm alkyl gắn vào vòng: Br (xúc tác FeBr₃) thế H của vòng ở vị trí ortho, para so với nhóm alkyl
+    assert.ok(/xúc tác FeBr₃/.test(q.q) && /tỉ lệ mol 1 : 1/.test(q.q)); const R = "CH₃CH₂CH₂"; return "o-" + R + "C₆H₄Br và p-" + R + "C₆H₄Br"; } },
   { id: "hh1", has: "thu được 22,14 g nitrobenzene", right: (q) => {
     const nt = ntDe(q), pt = ptCo(q, "C₆H₆", "C₆H₅NO₂"), [m] = so(q.q, "Cho # g benzene"), [mt] = so(q.q, "thu được # g nitrobenzene");
     return (mt / (((m / KL("C₆H₆", nt)) * heSo(pt, "C₆H₅NO₂")) / heSo(pt, "C₆H₆") * KL("C₆H₅NO₂", nt))) * 100; } },
@@ -665,9 +672,11 @@ const CHECKS = [
     return (mt / ((((m / KL(A, nt)) * heSo(pt, B)) / heSo(pt, A)) * KL(B, nt))) * 100; } },
   { id: "hh1", has: "Cho dẫn xuất halogen X có công thức CH₃–CH₂–CHCl–CH₂–CH₃", right: (q) => {
     const p = docCT(ctTrong(q.q)[0]), sp = tachHX(p), ruou = ctTrong(q.x).map((s) => docCT(s)).filter((r) => r.at.some((a) => a.el === "O"));
-    y_(q, 0, /^Tên theo danh pháp thay thế của X là 3-chloropentane\.$/); y_(q, 1, /chỉ có pent-2-ene\.$/); y_(q, 2, /^Đun nóng X với dung dịch NaOH, sản phẩm hữu cơ thu được là một alkene\.$/); y_(q, 3, /có đồng phân hình học\.$/);
+    y_(q, 0, /^Tên theo danh pháp thay thế của X là 3-chloropentane\.$/); y_(q, 1, /^Tách một phân tử HCl từ X chỉ thu được alkene có công thức cấu tạo \S+\.$/);
+    y_(q, 2, /^Thay nguyên tử Cl trong X bằng nhóm –OH thu được \S+\.$/); y_(q, 3, /có đồng phân hình học\.$/);
     assert.ok(ruou.length >= 1 && ruou.every((r) => cungChat(r, thuyPhan(p))), "lời giải ghi đúng sản phẩm thế nhóm OH");
-    return [tenThayThe(p) === "3-chloropentane", sp.length === 1 && tenThayThe(sp[0]) === "pent-2-ene", loaiHC(thuyPhan(p)) === "ene", sp.length === 1 && coHinhHoc(sp[0])]; } },
+    const ctY = (i) => docCT(ctTrong(q.o[i])[0]);
+    return [tenThayThe(p) === "3-chloropentane", sp.length === 1 && cungChat(sp[0], ctY(1)), cungChat(thuyPhan(p), ctY(2)), sp.length === 1 && coHinhHoc(sp[0])]; } },
   /* ----- Hoá học, Đề 2 ----- */
   { id: "hh2", has: "thuộc dãy đồng đẳng của alkane", right: (q) => {
     const ds = q.o.filter((o) => { const c = congThuc(o); return Object.keys(c).sort().join() === "C,H" && c.H === 2 * c.C + 2; }); assert.equal(ds.length, 1); return ds[0]; } },
@@ -678,12 +687,12 @@ const CHECKS = [
     const cao = [...ba].sort((a, b) => SOI[b.f] - SOI[a.f]);
     coX(q, "sôi ở " + vn(SOI[cao[0].f]) + " °C", "(" + cao[1].so + ") (khoảng " + vn(Math.round(SOI[cao[1].f] / 10) * 10) + " °C)", "(" + cao[2].so + ") (khoảng " + vn(Math.round(SOI[cao[2].f] / 10) * 10) + " °C)");
     return "chất (" + cao[0].so + ")"; } },
-  { id: "hh2", has: "Đốt cháy hoàn toàn 5 g heptane", right: (q) => {
+  { id: "hh2", has: "Đốt cháy hoàn toàn 4 g heptane", right: (q) => {
     const nt = ntDe(q), pt = ptCo(q, "C₇H₁₆", "H₂O"), [m] = so(q.q, "hoàn toàn # g heptane"); assert.equal(ctTen("heptane"), "C₇H₁₆");
     return (((m / KL("C₇H₁₆", nt)) * heSo(pt, "H₂O")) / heSo(pt, "C₇H₁₆")) * KL("H₂O", nt); } },
   { id: "hh2", has: "Cracking hoàn toàn 5,8 g butane", right: (q) => {
     const nt = ntDe(q), [m] = so(q.q, "hoàn toàn # g butane"), n = m / KL(ctTen("butane"), nt);
-    assert.ok(/mỗi phân tử butane bị bẻ gãy mạch carbon thành một phân tử alkane và một phân tử alkene/.test(q.q)); return m / (2 * n); } },
+    assert.ok(/mỗi phân tử butane bị bẻ gãy mạch carbon thành hai phân tử nhỏ hơn/.test(q.q)); return m / (2 * n); } },
   { id: "hh2", has: "Chất nào sau đây là alkene", right: (q) => { const ds = q.o.filter((o) => loaiHC(docCT(o)) === "ene"); assert.equal(ds.length, 1); return ds[0]; } },
   { id: "hh2", has: "Cho pent-1-ene tác dụng với HCl", right: (q) => chonCT(q, congHX(theoTen("pent-1-ene"), "Cl")) },
   { id: "hh2", has: "Chất nào sau đây có đồng phân hình học", right: (q) => { assert.ok(q.o.every((o) => loaiHC(docCT(o)) === "ene"), "các lựa chọn đều là alkene (Bài 16)"); const ds = q.o.filter((o) => coHinhHoc(docCT(o))); assert.equal(ds.length, 1); return ds[0]; } },
@@ -702,12 +711,12 @@ const CHECKS = [
   { id: "hh2", has: "Hydrogen hoá 23,4 g benzene", right: (q) => {
     const nt = ntDe(q), pt = ptCo(q, "C₆H₆", "C₆H₁₂"), [m] = so(q.q, "Hydrogen hoá # g benzene"), [H] = so(q.q, "hiệu suất #%");
     return (((m / KL("C₆H₆", nt)) * heSo(pt, "C₆H₁₂")) / heSo(pt, "C₆H₆")) * KL("C₆H₁₂", nt) * (H / 100); } },
-  { id: "hh2", has: "toluene được sản xuất bằng cách reforming heptane", right: (q) => {
-    const [M1] = so(q.q, "(C₇H₁₆, M = #)"), [M2] = so(q.q, "toluene (M = #)"), T = "C₇H₈"; assert.ok(M1 === KL("C₇H₁₆") && M2 === KL(T), "phân tử khối đúng");
-    const [m1] = so(q.o[1], "Reforming # tấn heptane"), [m2] = so(q.o[1], "thu được # tấn toluene");
-    y_(q, 2, /^Toluene phản ứng với nước bromine ở nhiệt độ thường\.$/);
-    // toluene không phản ứng với nước bromine ở nhiệt độ thường (Bài 17)
-    return [yGan(q.o[0], "tạo ra # phân tử H₂", (congThuc("C₇H₁₆").H - congThuc(T).H) / 2), gan(m2, (m1 / M1) * M2), false, yGan(q.o[3], "cần # mol O₂", oxiCan(T))]; } },
+  { id: "hh2", has: "Đốt cháy hoàn toàn 5,3 g p-xylene", right: (q) => {
+    // p-xylene: vòng benzene gắn hai nhóm CH₃ ở vị trí para, C₈H₁₀; tính theo phương trình đốt cháy ghi ở lời giải
+    const nt = ntDe(q), X = "C₈H₁₀", pt = ptCo(q, X, "O₂"), [m] = so(q.q, "hoàn toàn # g p-xylene"), n = m / KL(X, nt) / heSo(pt, X);
+    assert.ok(/p-xylene \(C₈H₁₀\)/.test(q.q) && congThuc(X).C === 6 + 2 && congThuc(X).H === 4 + 2 * 3, "C₆H₄(CH₃)₂");
+    return [yGan(q.o[0], "thu được là # mol", n * heSo(pt, "CO₂")), yGan(q.o[1], "thu được là # g", n * heSo(pt, "H₂O") * KL("H₂O", nt)),
+      yGan(q.o[2], "p-xylene là #%", (congThuc(X).C * nt.C * 100) / KL(X, nt), 0.005), yGan(q.o[3], "Cần dùng # mol O₂", n * heSo(pt, "O₂"))]; } },
   { id: "hh2", has: "Theo quy tắc Zaitsev, sản phẩm chính là", right: (q) => {
     const p = docCauTao(q.svg, "dẫn xuất halogen X"), sp = tachHX(p); assert.ok(sp.length >= 2, "có nhiều hướng tách");
     assert.ok(q.o.slice(1).some((o) => o !== "pent-2-ene" && sp.some((s) => cungChat(s, theoTen(o)))), "có lựa chọn sai là sản phẩm phụ");
@@ -720,7 +729,7 @@ const CHECKS = [
   { id: "hh2", has: "có công thức phân tử C₃H₇Br", right: (q) => {
     const nt = ntDe(q), X = cauTao(3, "ane").flatMap((p) => theMot(p, "Br")), so_ = { một: 1, hai: 2, ba: 3, bốn: 4 };
     const m = /^X có (\S+) đồng phân cấu tạo\.$/.exec(q.o[0]); assert.ok(m && m[1] in so_);
-    y_(q, 1, /^Đun nóng mỗi đồng phân của X với NaOH trong ethanol đều thu được propene\.$/); y_(q, 3, /^Đun nóng mỗi đồng phân của X với dung dịch NaOH đều thu được cùng một sản phẩm hữu cơ\.$/);
+    y_(q, 1, /^Tách HBr từ mỗi đồng phân của X đều thu được propene\.$/); y_(q, 3, /^Thay nguyên tử Br trong mỗi đồng phân của X bằng nhóm –OH đều thu được cùng một chất\.$/);
     const pBr = (nt.Br / KL("C₃H₇Br", nt)) * 100, [ghi] = so(q.o[2], "khoảng #%");
     return [so_[m[1]] === X.length, X.every((p) => { const s = tachHX(p); return s.length === 1 && tenThayThe(s[0]) === "propene"; }), Math.abs(ghi - pBr) < 0.005,
       new Set(X.map((p) => chuan(thuyPhan(p)))).size === 1]; } }
@@ -1014,9 +1023,16 @@ MON.forEach((m) => { const r = doLo(m.kho, m.M, (q) => ten.get(q)); lo.push(...r
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
 // dòng dò lộ đã xem tay (không lộ thật): vl1#6 (điểm có lực tổng hợp bằng 0): ba lựa chọn cùng ghi “trên đoạn AB, cách A …”, vl2#5 chỉ ghi
 // chỗ đặt q₃ của bài khác; hh1#15 (tính chất của benzene): hh2#3 nói heptane không tan trong nước, không nói gì về benzene; hh2#17 (benzene
-// cộng chlorine): hh1#9 nói alkene tham gia phản ứng cộng, chỗ phân biệt các lựa chọn là sản phẩm C₆H₆Cl₆.
-const DA_XEM = ["vl2#5 → vl1#6: trên đoạn ab", "vl2#5 → vl1#6: đoạn ab cách", "vl2#5 → vl1#6: ab cách a", "hh2#3 → hh1#15: không tan trong",
-  "hh2#3 → hh1#15: tan trong nước", "hh1#9 → hh2#17: phản ứng cộng"];
+// cộng chlorine): hh1#9 nói alkene tham gia phản ứng cộng, chỗ phân biệt các lựa chọn là sản phẩm C₆H₆Cl₆. Phiên RS11: vl1#1 (hai quả cầu
+// đẩy nhau thì tích điện cùng dấu) và vl2#1 (khi nào coi vật tích điện là điện tích điểm) chỉ chung cụm “hai quả cầu”; vl1#8 (vectơ cường độ
+// điện trường tiếp tuyến với đường sức): vl2#10 chỉ ghi hạt bay vào “vuông góc với đường sức”; vl2#20 (điện dung cho biết điện tích mà tụ
+// tích được ứng với mỗi vôn): đề bài vl2#25 chỉ ghi “bộ tụ tích được điện tích…”, lời giải dùng C = Q/U như mọi câu tính; vl2#21 (năng
+// lượng của tụ nằm ở điện trường trong khoảng giữa hai bản): vl2#10 chỉ ghi hạt “bay vào khoảng giữa hai bản”, không nói về năng lượng;
+// hh2#7 (chất nào là alkene) và hh2#11 (chất nào có đồng phân hình học) chỉ chung đoạn “CH(CH₃)–CH₃” của hai công thức khác nhau.
+const DA_XEM = ["vl2#1 → vl1#1: hai quả cầu", "vl2#5 → vl1#6: trên đoạn ab", "vl2#5 → vl1#6: đoạn ab cách", "vl2#5 → vl1#6: ab cách a",
+  "vl2#10 → vl1#8: với đường sức", "vl1#1 → vl2#1: hai quả cầu", "vl2#25 → vl2#20: tụ tích được", "vl2#10 → vl2#21: khoảng giữa hai",
+  "hh2#3 → hh1#15: không tan trong", "hh2#3 → hh1#15: tan trong nước", "hh2#11 → hh2#7: ch ch₃ ch₃", "hh2#7 → hh2#11: ch ch₃ ch₃",
+  "hh1#9 → hh2#17: phản ứng cộng"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 564 μC”, cụm của đáp án bằng chữ

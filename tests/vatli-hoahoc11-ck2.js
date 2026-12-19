@@ -699,7 +699,7 @@ const CHECKS = [
     coThang(q, "R₁₂ = R₁ + R₂ = " + vn(gt["R₁"]) + " + " + vn(gt["R₂"]) + " = " + vn(R12) + " Ω", "= " + vn(R) + " Ω", "I = ℰ/(R + r) = " + vn(gt["ℰ"]) + " : (" + vn(R) + " + " + vn(gt.r) + ") = " + vn(I) + " A",
       "= " + vn(U) + " V", "U₂ = I₁₂R₂ = " + vn(I12) + " · " + vn(gt["R₂"]) + " = " + vn(U2) + " V", "P₃ = UI₃ = " + vn(U) + " · " + vn(I3) + " = " + vn(P3) + " W");
     assert.equal(dapSo(q), "a) " + vn(R) + " Ω; b) " + vn(I) + " A, " + vn(U) + " V; c) " + vn(U2) + " V, " + vn(P3) + " W."); } },
-  { id: "vl1", has: "Một chiếc quạt sưởi 1 200 W", right: (q) => { const [P] = so(q.q, "quạt sưởi # W"), [ph] = so(q.q, "suốt # phút"); return (P / 1000) * (ph / 60); } },
+  { id: "vl1", has: "Một chiếc quạt sưởi 1 600 W", right: (q) => { const [P] = so(q.q, "quạt sưởi # W"), [ph] = so(q.q, "suốt # phút"); return (P / 1000) * (ph / 60); } },
   { id: "vl1", has: "R₂ = R₁/2 được mắc song song", right: (q) => { assert.ok(/song song vào một hiệu điện thế không đổi/.test(q.q)); const ty = 1 / 2; return { 0.5: "bằng một nửa", 2: "gấp đôi", 1: "bằng nhau", 4: "gấp bốn lần" }[ty]; } },
   { id: "vl1", has: "bóng đèn có ghi 12 V – 6 W được mắc nối tiếp với một biến trở", right: (q) => {
     const [Ud, P] = so(q.q, "có ghi # V – # W"), [U] = so(q.q, "không đổi # V"), I = P / Ud, Rd = Ud ** 2 / P, Rb = (U - Ud) / I, Pb = (U - Ud) * I;
@@ -760,7 +760,7 @@ const CHECKS = [
   { id: "vl2", has: "hai dây điện trở R₁ và R₂. Dùng riêng R₁", right: (q) => {
     const [t1] = so(q.q, "ấm nước sau # phút, dùng"), [t2] = so(q.q, "nước đó sau # phút. Nếu"); assert.ok(/mắc song song/.test(q.q) && /bỏ qua sự hao phí nhiệt/.test(q.q)); return (t1 * t2) / (t1 + t2); } },
   /* ----- Hoá học, Đề 1 ----- */
-  { id: "hh1", has: "Sục khí pent-2-ene (CH₃–CH=CH–CH₂–CH₃)", right: (q) => {
+  { id: "hh1", has: "Cho pent-2-ene (CH₃–CH=CH–CH₂–CH₃) vào dung dịch KMnO₄", right: (q) => {
     // KMnO₄ oxi hoá liên kết đôi: mỗi carbon của liên kết đôi gắn thêm một nhóm OH
     const p = docCT(/\(([^()]*=[^()]*)\)/.exec(q.q)[1]), l = p.lk.find((x) => x.k === 2), r = sao(p); daoLk(r, l.a, l.b, 1);
     [l.a, l.b].forEach((c) => { r.at.push({ el: "O", h: 1 }); r.lk.push({ a: c, b: r.at.length - 1, k: 1 }); }); ptCo(q, "KMnO₄", "MnO₂"); return tenO(r); } },
@@ -796,8 +796,8 @@ const CHECKS = [
     return [so_ten(q.o[0], /^X là (.+)\.$/) === tenO(X), bacAlcohol(khuCO(X)) === 2, false, so_ten(q.o[3], /thu được (.+)\.$/) === tenO(ax)]; } },
   { id: "hh1", has: "Mỗi ý sau về acid CH₂=CH–COOH (gọi là X)", right: (q) => {
     const p = docCT("CH₂=CH–COOH"), coCC = p.lk.some((l) => l.k === 2 && p.at[l.a].el === "C" && p.at[l.b].el === "C"), coCOOH = nhomChuc(p).some((g) => g.loai === "COOH");
-    y_(q, 0, /^Phân tử X có cả liên kết đôi C=C và nhóm carboxyl\.$/); y_(q, 1, /^X làm mất màu nước bromine\.$/); y_(q, 2, /^X cùng dãy đồng đẳng với acetic acid\.$/); y_(q, 3, /^X không phản ứng với dung dịch NaOH\.$/);
-    ptCo(q, "CH₂=CH–COOH", "Br₂"); ptCo(q, "CH₂=CH–COOH", "NaOH"); return [coCC && coCOOH, coCC, !coCC, !coCOOH]; } },
+    y_(q, 0, /^Phân tử X có cả liên kết đôi C=C và nhóm carboxyl\.$/); y_(q, 1, /^X làm mất màu nước bromine\.$/); y_(q, 2, /^X cùng dãy đồng đẳng với acetic acid\.$/); y_(q, 3, /^X có hai dạng đồng phân cis- và trans-\.$/);
+    ptCo(q, "CH₂=CH–COOH", "Br₂"); return [coCC && coCOOH, coCC, !coCC, coHinhHoc(p)]; } },
   { id: "hh1", has: "Acetic acid (CH₃COOH), chất tạo nên vị chua", right: () => tenO(theoTenO("acetic acid")) },
   { id: "hh1", has: "Chất nào làm sủi bọt khí CO₂?", right: (q) => { const d = q.o.filter((o) => nhomChuc(docCT(o)).some((g) => g.loai === "COOH")); assert.equal(d.length, 1); return d[0]; } },
   { id: "hh1", has: "Đun 0,2 mol formic acid (HCOOH) với 0,15 mol butan-1-ol", right: (q) => {
@@ -813,6 +813,12 @@ const CHECKS = [
     const soSP = (p) => { const l = p.lk.find((x) => x.k === 2), r = new Set(); [[l.a, l.b], [l.b, l.a]].forEach(([u, w]) => { const s = sao(p); daoLk(s, u, w, 1); s.at[u].h++; s.at.push({ el: "Br", h: 0 }); s.lk.push({ a: w, b: s.at.length - 1, k: 1 }); r.add(chuan(s)); }); return r.size; };
     const d = q.o.filter((o) => soSP(docCT(o)) === 1); assert.equal(d.length, 1, "đúng một alkene cho một sản phẩm"); return d[0]; } },
   { id: "hh2", has: "Hợp chất CH₂Cl–CH(CH₃)–CH₃ có tên", right: (q) => tenThayThe(docCT(/^Hợp chất (\S+) có tên/.exec(q.q)[1])) },
+  { id: "hh2", has: "Cho but-2-yne (CH₃–C≡C–CH₃) cộng một phân tử nước", right: (q) => {
+    // cộng H₂O vào liên kết ba (xúc tác muối Hg(II)), sản phẩm chuyển thành hợp chất carbonyl: nhóm C=O ở carbon của liên kết ba có ít H hơn
+    // (quy tắc Markovnikov; but-2-yne đối xứng nên carbon nào cũng vậy), carbon kia nhận hai nguyên tử H
+    const p = docCT(ctTrong(q.q)[0]); assert.equal(tenThayThe(p), "but-2-yne"); const l = p.lk.find((x) => x.k === 3), s = sao(p);
+    const [c, d] = p.at[l.a].h <= p.at[l.b].h ? [l.a, l.b] : [l.b, l.a]; daoLk(s, c, d, 1); s.at[d].h += 2; s.at.push({ el: "O", h: 0 }); s.lk.push({ a: c, b: s.at.length - 1, k: 2 });
+    ptCo(q, "CH₃–C≡C–CH₃", "H₂O"); return chonCT(q, s); } },
   { id: "hh2", has: "Đun nóng 9,4 g 1,2-dibromoethane", right: (q) => {
     const nt = ntDe(q), [m] = so(q.q, "nóng # g"), [H] = so(q.q, "đạt #%"), p = docCT("CH₂Br–CH₂Br"); assert.equal(tenThayThe(p), "1,2-dibromoethane"); ptCo(q, "CH₂Br–CH₂Br", "NaOH");
     return (m / KL("C₂H₄Br₂", nt)) * (H / 100) * KL("C₂H₆O₂", nt); } },
@@ -844,10 +850,11 @@ const CHECKS = [
     const nt = ntDe(q), [m] = so(q.q, "từ # tấn butane"), [H] = so(q.q, "quá trình là #%"), pt = ptCo(q, "C₄H₁₀", "CH₃COOH");
     return ((m / KL("C₄H₁₀", nt)) * (heSo(pt, "CH₃COOH") / heSo(pt, "C₄H₁₀")) * KL("C₂H₄O₂", nt) * H) / 100; } },
   { id: "hh2", has: "Trộn 9 g acetic acid với 11,5 g ethanol", right: (q) => {
-    // ester tính theo chất hết; NaHCO₃ dư: mỗi mol acid cho một mol CO₂ (Na₂CO₃ dư thì chỉ tạo NaHCO₃, không có khí); acetic acid là acid yếu
+    // ester tính theo chất hết; đốt cháy: số mol CO₂ theo hai phương trình ghi ở lời giải; acetic acid, ethanol tan vô hạn trong nước (không tách lớp)
     const nt = ntDe(q), [ma] = so(q.q, "Trộn # g acetic"), [me] = so(q.q, "với # g ethanol"), a = ma / KL("C₂H₄O₂", nt), e = me / KL("C₂H₆O", nt), [H] = so(q.o[3], "là #%"), es = Math.min(a, e) * KL("C₄H₈O₂", nt);
-    y_(q, 1, /lượng dư dung dịch NaHCO₃/); y_(q, 2, /^Trong nước, acetic acid phân li hoàn toàn thành ion\.$/); ptCo(q, "CH₃COOH", "NaHCO₃");
-    return [yGan(q.o[0], "là # g", es), yGan(q.o[1], "thu được # mol CO₂", a), false, yGan(q.o[3], "thu được # g", (es * H) / 100)]; } },
+    y_(q, 1, /^Đốt cháy hết X, số mol CO₂ sinh ra là [\d,]+ mol\.$/); y_(q, 2, /^Thêm nước vào X rồi lắc đều, hỗn hợp tách thành hai lớp\.$/);
+    const c1 = ptCo(q, "CH₃COOH", "O₂"), c2 = ptCo(q, "C₂H₅OH", "O₂"), co2 = (a * heSo(c1, "CO₂")) / heSo(c1, "CH₃COOH") + (e * heSo(c2, "CO₂")) / heSo(c2, "C₂H₅OH");
+    return [yGan(q.o[0], "là # g", es), yGan(q.o[1], "sinh ra là # mol", co2), false, yGan(q.o[3], "thu được # g", (es * H) / 100)]; } },
   /* ----- Hoá học, câu riêng của đề ngẫu nhiên ----- */
   { id: "hhr", has: "thu được pentan-3-one", right: (q) => { const d = q.o.filter((o) => { const r = oxiCuO(theoTenO(o)); return r && tenO(r) === "pentan-3-one"; }); assert.equal(d.length, 1); return d[0]; } },
   { id: "hhr", has: "bromine thế vào vòng benzene của X theo cùng quy luật như ở phenol", right: (q) => {
@@ -1187,22 +1194,22 @@ MON.forEach((m) => {
   lo.push(...r.lo); chuLo.push(...r.chuLo);
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-// đã xem (Phiên N11-ck2-vatli-hoahoc): vl1#2 (vì sao hai vật mang điện tác dụng lực lên nhau: nhờ điện trường mà từng vật tạo ra) chỉ chung
-// cụm “điện trường mà” với định nghĩa điện trường đều ở đề bài vlgk1#7, câu đó không nói gì về tương tác giữa hai vật; vl1#9 (1 C = 1 A.s)
-// chung cụm “= 1 A” với cường độ dòng điện qua nhánh R₁, R₂ ở lời giải câu tự luận vl1#19 và cường độ dòng điện ở lời giải vl2#18,
-// không nói gì về đơn vị culông.
-const DA_XEM = ["vlgk1#7 → vl1#2: điện trường mà", "vl1#19 → vl1#9: = 1 a", "vl2#18 → vl1#9: = 1 a"];
+// đã xem (Phiên N11-ck2-vatli-hoahoc): vl1#9 (1 C = 1 A.s) chung cụm “= 1 A” với cường độ dòng điện qua nhánh R₁, R₂ ở lời giải câu tự
+// luận vl1#19 và cường độ dòng điện ở lời giải vl2#18, không nói gì về đơn vị culông. Phiên RS11: vlgk2#20 (điện dung cho biết điện tích
+// mà tụ tích được ứng với mỗi vôn) chung cụm “tụ tích được” với đề bài vl1#6, ý a của vl2#7 (cho số liệu, so điện tích hai tụ), lời giải
+// chỉ dùng C = Q/U như mọi câu tính, không nói điện dung cho biết điều gì.
+const DA_XEM = ["vl1#19 → vl1#9: = 1 a", "vl2#18 → vl1#9: = 1 a", "vl1#6 → vlgk2#20: tụ tích được", "vl2#7 → vlgk2#20: tụ tích được"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 1 210 Ω”, “là 288 kW.h”, cụm của đáp án bằng chữ; khác đơn vị thì không tính
 {
   const tim = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, VL.M, HH.M), (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  const khac = tim("Số vôn ghi trên vỏ một chiếc pin");
+  const khac = tim("Trên vỏ một chiếc pin có ghi 1,5 V");
   assert.deepEqual(thuLo([tim("bóng đèn có ghi 220 V – 40 W"), gia(khac, "Ví dụ R = 1 210 Ω.")]), ["1 210 Ω"]);
   assert.deepEqual(thuLo([tim("bóng đèn có ghi 220 V – 40 W"), gia(khac, "Ví dụ U = 1 210 V.")]), []);
-  assert.deepEqual(thuLo([tim("Một chiếc quạt sưởi 1 200 W"), gia(khac, "Điện năng dùng là 0,3 kW.h.")]), ["0,3 kW.h"]);
-  assert.deepEqual(thuLo([tim("Bên trong nguồn điện, lực lạ có tác dụng"), gia(khac, "Lực lạ đưa điện tích từ cực âm sang cực dương.")]), ["từ cực âm", "cực âm sang", "âm sang cực", "sang cực dương"]);
+  assert.deepEqual(thuLo([tim("Một chiếc quạt sưởi 1 600 W"), gia(khac, "Điện năng dùng là 1,2 kW.h.")]), ["1,2 kW.h"]);
+  assert.deepEqual(thuLo([tim("ở bên trong pin, lực lạ"), gia(khac, "Lực lạ đưa điện tích dương về cực dương.")]), ["tích dương về", "dương về cực", "về cực dương"]);
   // đáp án là công thức cấu tạo: tìm cùng chất (viết theo chiều nào cũng vậy), không tìm chuỗi chữ của công thức
   const io = tim("Chất nào sau đây có phản ứng tạo iodoform");
   assert.deepEqual(thuLo([io, gia(khac, "Ví dụ CH₃–CH₂–CH₂–CO–CH₃.")]), [io.o[0]]);
