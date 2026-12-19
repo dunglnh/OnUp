@@ -169,7 +169,7 @@ const CAU_TRUC_SS = { "nang trứng": "lớn lên và chín", "thể vàng": "ph
    quyền tự do của Chủ đề 9 gọi tên trong đề. */
 const TUOI = { bauCu: 18, ungCu: 21 };
 const TUOI_QS = { nhapNgu: [18, 25], hoanHoc: 27, danQuan: [18, 45] };
-const KHIEU_NAI = ["Gửi đơn tới người có thẩm quyền", "Nhận thông báo đơn được thụ lí", "Nhận quyết định giải quyết khiếu nại", "Khiếu nại lần hai hoặc khởi kiện"];
+const KHIEU_NAI = ["Gửi đơn tới người có thẩm quyền", "Nhận thông báo đơn được thụ lí", "Nhận quyết định giải quyết khiếu nại", "Chưa đồng ý: khiếu nại lần hai, khởi kiện"];
 const VIEC_KHAC_KN = ["Đăng nội dung khiếu nại lên mạng xã hội", "Tố cáo người đã ra quyết định", "Tự ý ngừng chấp hành quyết định"];
 const HANH_VI_CAM = [
   { nhan: "Tiết lộ bí mật cá nhân, bí mật gia đình", sach: "Tiết lộ thông tin thuộc danh mục bí mật nhà nước, bí mật cá nhân, bí mật gia đình", dau: /bệnh tình|đời tư|chuyện riêng/ },
@@ -261,8 +261,9 @@ const CHECKS = [
     const [k] = so(q.q, "có # tế bào mẹ tiểu bào tử"); assert.ok(/giảm phân bình thường/.test(q.q)); assert.equal(q.unit, "hạt");
     coX(q, "cho " + BAO_TU + " tiểu bào tử (n)", vn(k) + " · " + BAO_TU + " = " + vn(k * BAO_TU)); return k * BAO_TU; } },
   { id: "sh1", has: "Một quả dưa hấu có 360 hạt", right: (q) => {
-    const [h] = so(q.q, "có # hạt"); assert.ok(/thụ tinh kép/.test(q.q));
-    coX(q, "mỗi noãn cần hai tinh tử", vn(h) + " · " + TINH_TU + " = " + vn(h * TINH_TU)); return h * TINH_TU; } },
+    // mỗi hạt từ một noãn; mỗi noãn nhận TINH_TU tinh tử của đúng một hạt phấn; mỗi tế bào mẹ tiểu bào tử cho BAO_TU hạt phấn
+    const [h] = so(q.q, "có # hạt"); assert.ok(/thụ tinh kép/.test(q.q) && /hai tinh tử/.test(q.q) && TINH_TU === 2 && /đúng một hạt phấn/.test(q.q) && /tế bào mẹ tiểu bào tử/.test(q.q));
+    coX(q, "cần " + vn(h) + " hạt phấn", vn(h) + " : " + BAO_TU + " = " + vn(h / BAO_TU)); return h / BAO_TU; } },
   { id: "sh1", has: "ong chúa và ong thợ có bộ nhiễm sắc thể", right: (q) => {
     const [n2] = so(q.q, "2n = #"); assert.ok(/trinh sinh/.test(q.q) && VO_TINH_DV["trinh sinh"].loai.includes("ong"), "ong sinh sản bằng trinh sinh (sách)");
     coX(q, "trứng chưa thụ tinh", "đơn bội (n)", vn(n2) + " : 2 = " + vn(n2 / 2)); return n2 / 2; } },
@@ -275,12 +276,13 @@ const CHECKS = [
     const d = docDieuHoa(q.svg, "điều hoà sinh tinh"); assert.deepEqual(d.coQuan, ["Vùng dưới đồi", "Tuyến yên", "Tinh hoàn"]);
     Object.entries(d.muiTen).forEach(([k, hs]) => hs.forEach((h) => assert.ok(HORMONE_SS[h] && thuong(HORMONE_SS[h].tiet) === thuong(k.split("→")[0]), "hormone " + h + " do " + k.split("→")[0] + " tiết (HORMONE_SS)")));
     assert.ok(/^GnRH do vùng dưới đồi tiết ra có tác dụng kích thích tuyến yên\.$/.test(q.o[0]) && /^Khi nồng độ testosterone trong máu tăng cao, tuyến yên tiết nhiều FSH và LH hơn\.$/.test(q.o[1]) &&
-      /^LH kích thích các tế bào kẽ trong tinh hoàn tiết testosterone\.$/.test(q.o[2]) && /^Nếu vùng dưới đồi ngừng tiết GnRH thì tuyến yên vẫn tiết FSH và LH như bình thường\.$/.test(q.o[3]), "bốn ý như đã kiểm");
+      /^LH kích thích các tế bào kẽ trong tinh hoàn tiết testosterone\.$/.test(q.o[2]) && /^Tinh trùng được tạo ra trong các tế bào kẽ của tinh hoàn\.$/.test(q.o[3]), "bốn ý như đã kiểm");
     const gnrh = d.muiTen["Vùng dưới đồi→Tuyến yên"] || [];
     // a) mũi tên GnRH đi từ vùng dưới đồi tới tuyến yên; b) testosterone cao ức chế ngược tuyến yên; c) LH tác động lên tế bào kẽ, tế bào kẽ tiết
-    // testosterone; d) tuyến yên tiết FSH, LH khi có GnRH kích thích
-    coX(q, "ức chế ngược", "tế bào kẽ tiết testosterone");
-    return [gnrh.includes("GnRH"), !d.biUcChe.includes("Tuyến yên"), HORMONE_SS.LH.dich.includes("tế bào kẽ") && HORMONE_SS.testosterone.tiet === "tế bào kẽ", !gnrh.includes("GnRH")]; } },
+    // testosterone; d) tinh trùng được tạo ra trong ống sinh tinh (CAU_TRUC_SS), không phải tế bào kẽ
+    const noiSinhTinh = Object.keys(CAU_TRUC_SS).filter((k) => CAU_TRUC_SS[k] === "sinh tinh trùng"); assert.deepEqual(noiSinhTinh, ["ống sinh tinh"]);
+    coX(q, "ức chế ngược", "tế bào kẽ tiết testosterone", "tạo ra trong ống sinh tinh");
+    return [gnrh.includes("GnRH"), !d.biUcChe.includes("Tuyến yên"), HORMONE_SS.LH.dich.includes("tế bào kẽ") && HORMONE_SS.testosterone.tiet === "tế bào kẽ", noiSinhTinh[0] === "tế bào kẽ"]; } },
   { id: "sh1", has: "cơ thể có thể đứt thành nhiều đoạn", right: (q) => {
     q.o.forEach((o) => assert.ok(VO_TINH_DV[thuong(o)], "lựa chọn là một hình thức sinh sản vô tính ở động vật: " + o));
     const k = Object.keys(VO_TINH_DV).filter((h) => VO_TINH_DV[h].dau.test(q.q)); assert.equal(k.length, 1, "đề cho dấu hiệu của đúng một hình thức");
@@ -307,10 +309,10 @@ const CHECKS = [
     return thuong(GIAI_DOAN_NGUOI[k]); } },
   { id: "sh2", has: "Xét các hình thức sinh sản vô tính ở động vật", right: (q) => {
     assert.ok(/^Sinh sản vô tính gặp ở hầu hết các loài động vật có xương sống\.$/.test(q.o[0]) && /^Hải quỳ, san hô có thể sinh sản bằng cách phân đôi\.$/.test(q.o[1]) &&
-      /^Cá thể con sinh ra nhờ nảy chồi mang vật chất di truyền khác hẳn cá thể mẹ\.$/.test(q.o[2]) && /^Ở một số loài, cá thể mới có thể phát triển từ trứng chưa thụ tinh\.$/.test(q.o[3]), "bốn ý như đã kiểm");
+      /^Cá thể con sinh ra nhờ nảy chồi mang vật chất di truyền khác hẳn cá thể mẹ\.$/.test(q.o[2]) && /^Thuỷ tức có thể sinh sản bằng cách nảy chồi\.$/.test(q.o[3]), "bốn ý như đã kiểm");
     // a) sinh sản vô tính gặp ở động vật có cơ thể đơn giản; c) con sinh ra nhờ nguyên phân nên giống mẹ
-    coX(q, "nguyên phân", "trinh sinh");
-    return [false, ["hải quỳ", "san hô"].every((l) => VO_TINH_DV["phân đôi"].loai.includes(l)), false, VO_TINH_DV["trinh sinh"].dau.test(q.o[3])]; } },
+    coX(q, "nguyên phân", "thuỷ tức");
+    return [false, ["hải quỳ", "san hô"].every((l) => VO_TINH_DV["phân đôi"].loai.includes(l)), false, VO_TINH_DV["nảy chồi"].loai.includes("thuỷ tức")]; } },
   { id: "sh2", has: "trứng được thụ tinh trong cơ thể con cái, sau đó con cái đẻ trứng", right: (q) => {
     q.o.forEach((o) => assert.ok(LOAI_SS[thuong(o)], "loài có trong LOAI_SS: " + o));
     const dung = q.o.filter((o) => LOAI_SS[thuong(o)].join() === "thụ tinh trong,đẻ trứng"); assert.equal(dung.length, 1); return dung[0]; } },
@@ -333,12 +335,12 @@ const CHECKS = [
     assert.ok(/^Bài gợi ý: a\) .+ b\) .+ c\) .+$/s.test(q.x), "bài gợi ý có ba ý a), b), c)");
     coThang(q, "quyền khiếu nại", "người đã ra quyết định", "giấy tờ chứng minh", "khiếu nại lần hai hoặc khởi kiện vụ án hành chính");
     coX(q, "khiếu nại", "Chủ tịch Uỷ ban nhân dân xã", "khiếu nại lần hai hoặc khởi kiện vụ án hành chính tại Toà án"); } },
-  { id: "kt1", has: "Một trang tin điện tử đăng bài kèm ảnh", right: (q) => {
+  { id: "kt1", has: "Một tờ báo điện tử đăng bài kèm ảnh", right: (q) => {
     q.o.forEach((o) => assert.ok(HANH_VI_CAM.some((h) => h.nhan === o), "lựa chọn là một hành vi bị nghiêm cấm trong HANH_VI_CAM: " + o));
     const dung = HANH_VI_CAM.filter((h) => h.dau.test(q.q)); assert.equal(dung.length, 1, "tình huống ứng với đúng một hành vi"); return dung[0].nhan; } },
   { id: "kt1", has: "muốn bắt một người thì phải có quyết định", right: (q) => { coX(q, "phạm tội quả tang"); return q.o.find((o) => /phạm tội quả tang/.test(o)); } },
   // ---- GDKT&PL, Đề 2 ----
-  { id: "kt2", has: "trình tự giải quyết một khiếu nại", right: (q) => {
+  { id: "kt2", has: "các bước của người khiếu nại", right: (q) => {
     const c = docThangBac(q.svg, "giải quyết khiếu nại"), k = c.indexOf("(?)"); assert.ok(k > 0 && k < c.length - 1, "ô (?) ở giữa");
     c.forEach((t, i) => i === k || assert.equal(t, KHIEU_NAI[i], "ô " + (i + 1) + " đúng thứ tự các bước"));
     q.o.slice(1).forEach((o) => assert.ok(VIEC_KHAC_KN.includes(o), "lựa chọn sai là việc không thuộc trình tự giải quyết khiếu nại: " + o));
@@ -378,7 +380,7 @@ MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has
 // bộ đọc hình bắt được hình cố ý vẽ sai
 {
   const hinh = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)).svg, doi = (s, a, b) => { assert.ok(s.includes(a), "hình thử không có “" + a + "”"); return s.replace(a, b); };
-  const tv = hinh("sinh sản hữu tính ở thực vật có hoa"), dh = hinh("sơ đồ điều hoà sinh tinh"), kn = hinh("trình tự giải quyết một khiếu nại");
+  const tv = hinh("sinh sản hữu tính ở thực vật có hoa"), dh = hinh("sơ đồ điều hoà sinh tinh"), kn = hinh("các bước của người khiếu nại");
   assert.throws(() => docThangBac(doi(tv, ' stroke-dasharray="5 4"', ""), "thử"), /nét đứt/);
   assert.throws(() => docThangBac(kn.replace(/<polygon [^>]*>/, ""), "thử"), /mũi tên/);
   assert.equal(docThangBac(kn, "thử").join("|"), KHIEU_NAI.map((v, i) => (i === 2 ? "(?)" : v)).join("|"));
@@ -621,7 +623,7 @@ const CUM_CHUNG = new Set(["của động vật", "ở động vật", "của th
   "nghĩa vụ quân", "vụ quân sự", "của công dân", "quyền bất khả", "bất khả xâm", "khả xâm phạm", "xâm phạm quyền", "phải chịu trách", "như mọi người",
   "người vi phạm", "ở địa phương", "mọi công dân", "giữa các dân", "phục vụ trong", "thực hiện nghĩa", "hiện nghĩa vụ", "đủ điều kiện", "cũng có quyền",
   "một cơ sở", "quyền của công", "tôn giáo của", "cung cấp thông", "cấp thông tin", "được cung cấp", "không được làm", "quyền tự do", "là nghĩa vụ",
-  "nhận quyết định", "người dân tộc", "bí mật thư", "mật thư tín", "ý kiến của", "có nghĩa vụ", "lấy ý kiến", "làm sai vì", "vì đó là", "cũng không được"]);
+  "nhận quyết định", "người dân tộc", "bí mật thư", "mật thư tín", "ý kiến của", "có nghĩa vụ", "lấy ý kiến", "làm sai vì", "vì đó là", "cũng không được", "đều có quyền"]);
 const doLo = (qs, M, tenCau, chap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && chap(p, q) && (p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
   qs.forEach((q) => {
@@ -664,7 +666,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   assert.deepEqual(thuLo([tim("150 tế bào mẹ tiểu bào tử"), gia(khac, "Ví dụ: tổng = 600 hạt.")]), ["600 hạt"]);
   assert.deepEqual(thuLo([tim("hoa đồng tiền"), gia(khac, "Số cây con là 450 cây.")]), ["450 cây"]);
   assert.deepEqual(thuLo([tim("hoa đồng tiền"), gia(khac, "Có 450 hạt.")]), []);
-  assert.deepEqual(thuLo([tim("Một quả dưa hấu có 360 hạt"), gia(khac, "Số tinh tử là 720.")]), ["720 "]);
+  assert.deepEqual(thuLo([tim("Một quả dưa hấu có 360 hạt"), gia(khac, "Số tế bào là 90.")]), ["90 "]);
   assert.deepEqual(thuLo([tim("Theo Hiến pháp, tội nặng nhất là"), gia(khacK, "Phản bội Tổ quốc là tội nặng nhất.")]), ["phản bội tổ", "bội tổ quốc"]);
 }
 
