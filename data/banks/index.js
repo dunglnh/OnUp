@@ -3435,6 +3435,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin11-gk2-de1", "tin11-gk2-de2"], matrix: {
       "Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu": [3, 2, 2], "Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ": [3, 2, 1],
       "SQL – ngôn ngữ truy vấn có cấu trúc": [2, 2, 3], "Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu": [2, 2, 1] } } },
+  /* Tin học 11 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, Bài 10–16; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Tin học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo quyết định của PO (phần chung của sách dừng ở Bài 16 nên cùng phạm vi với kho giữa kì II; phần riêng của từng định hướng không ra đề), các nguồn tra lại ở Pull Request của phiên; trường kiểm tra cả phần riêng thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề đúng chữ của kho giữa kì II: 5 – 7 – 8 – 5 câu (nặng Bài 12–14). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15–16): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "tin11-ck2-de1", title: "Tin học 11 · Cuối năm · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-ck2-de2", title: "Tin học 11 · Cuối năm · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-ck2-ngau-nhien", title: "Tin học 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js",
+    pool: { from: ["tin11-ck2-de1", "tin11-ck2-de2"], matrix: {
+      "Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu": [2, 2, 1], "Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ": [3, 2, 2],
+      "SQL – ngôn ngữ truy vấn có cấu trúc": [3, 2, 3], "Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu": [2, 2, 1] } } },
   /* Công nghệ 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–20; Phiên N11-gk2-tin-congnghe). Kho đầu của Công nghệ 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại ở Pull Request của phiên; trường học sách Công nghệ chăn nuôi hay kiểm tra khác phạm vi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14, Chương V, Bài 17–18, Bài 19–20; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 6 – 5 – 8 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "congnghe11-gk2-de1", title: "Công nghệ 11 · Giữa kì II · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   { id: "congnghe11-gk2-de2", title: "Công nghệ 11 · Giữa kì II · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
@@ -3442,6 +3449,15 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["congnghe11-gk2-de1", "congnghe11-gk2-de2"], matrix: {
       "An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí": [3, 2, 1], "Giới thiệu chung về cơ khí động lực": [2, 2, 1],
       "Đại cương, nguyên lí làm việc của động cơ đốt trong": [3, 2, 3], "Các cơ cấu, các hệ thống trong động cơ đốt trong": [2, 2, 2] } } },
+  /* Công nghệ 11 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–25: ôn Bài 14–20; trọng tâm Chương VII Ô tô, Bài 21–25; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Công nghệ 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24, trường học sách Công nghệ chăn nuôi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng (Bài 23–24). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, ba chủ đề mới theo tên bài (Bài 21–22, Bài 23–24, Bài 25) 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 23–24): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  { id: "congnghe11-ck2-de1", title: "Công nghệ 11 · Cuối năm · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-ck2-de2", title: "Công nghệ 11 · Cuối năm · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-ck2-ngau-nhien", title: "Công nghệ 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js",
+    pool: { from: ["congnghe11-ck2-de1", "congnghe11-ck2-de2"], matrix: {
+      "An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí": [1, 0, 0], "Giới thiệu chung về cơ khí động lực": [1, 0, 0],
+      "Đại cương, nguyên lí làm việc của động cơ đốt trong": [1, 1, 1], "Các cơ cấu, các hệ thống trong động cơ đốt trong": [1, 1, 0],
+      "Khái quát chung về ô tô. Hệ thống truyền lực": [2, 2, 3], "Bánh xe và hệ thống treo. Hệ thống lái": [2, 2, 1],
+      "Hệ thống phanh và an toàn khi tham gia giao thông": [2, 2, 2] } } },
 
   /* Đề thử nghiệm các dạng câu mới (Phiên K2), không gắn kì thi: hiện ở nhóm "Đề khác" của lớp 6 */
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
@@ -4015,8 +4031,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
   ],
   "11-congnghe.js": [
-    ["An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", 11, "gk2"], ["Giới thiệu chung về cơ khí động lực", 10, "gk2"],
-    ["Đại cương, nguyên lí làm việc của động cơ đốt trong", 16, "gk2"], ["Các cơ cấu, các hệ thống trong động cơ đốt trong", 12, "gk2"]
+    ["An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", 13, "gk2 ck2"], ["Giới thiệu chung về cơ khí động lực", 12, "gk2 ck2"],
+    ["Đại cương, nguyên lí làm việc của động cơ đốt trong", 22, "gk2 ck2"], ["Các cơ cấu, các hệ thống trong động cơ đốt trong", 16, "gk2 ck2"],
+    ["Khái quát chung về ô tô. Hệ thống truyền lực", 14, "ck2"], ["Bánh xe và hệ thống treo. Hệ thống lái", 11, "ck2"],
+    ["Hệ thống phanh và an toàn khi tham gia giao thông", 12, "ck2"]
   ],
   "11-diali.js": [
     ["Khu vực Tây Nam Á", 14, "gk2"], ["Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ", 12, "gk2"], ["Kinh tế Hoa Kỳ", 12, "gk2"],
@@ -4054,8 +4072,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Cloze", 24, "gk2 ck2"], ["Reading", 24, "gk2 ck2"], ["Unit 9 · Social Issues", 12, "ck2"], ["Unit 10 · The Ecosystem", 15, "ck2"]
   ],
   "11-tin.js": [
-    ["Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu", 14, "gk2"], ["Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ", 11, "gk2"],
-    ["SQL – ngôn ngữ truy vấn có cấu trúc", 14, "gk2"], ["Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu", 10, "gk2"]
+    ["Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu", 24, "gk2 ck2"],
+    ["Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ", 25, "gk2 ck2"], ["SQL – ngôn ngữ truy vấn có cấu trúc", 30, "gk2 ck2"],
+    ["Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu", 19, "gk2 ck2"]
   ],
   "11-toan.js": [
     ["Luỹ thừa với số mũ thực. Lôgarit", 22, "gk2 ck2"], ["Hàm số mũ và hàm số lôgarit", 15, "gk2 ck2"],
