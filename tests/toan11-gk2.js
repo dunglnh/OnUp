@@ -415,7 +415,7 @@ const CHECKS = [
   { has: "thuốc trừ sâu còn tồn dư", right: (q) => f1(lay(q, /m\(t\) = (.+) \(miligam\)/)[1], "t")(soD(q, /Sau (\d+) ngày, trong mẫu đất/)) },
   // Bài 21. Phương trình, bất phương trình mũ và lôgarit
   ...["5ˣ⁺¹ = 1/125", "log₃(x − 2) = 2", "125ˣ = 25ˣ⁺¹"].map((pt) => ({ has: "phương trình " + pt + " là", right: (q) => { const r = nghiemPT(pt); assert.equal(r.length, 1, "phương trình cần đúng một nghiệm"); return theo(q, /^x = (.+)$/, (k) => gan(r[0], so1(k[1]))); } })),
-  { has: "Phương trình 3ˣ = 10 có nghiệm là", right: (q) => { const r = nghiemPT(lay(q, /Phương trình (.+) có nghiệm là$/)[1]); assert.equal(r.length, 1); return theo(q, /^x = (.+)$/, (k) => gan(r[0], so1(k[1]))); } },
+  { has: "Phương trình log₅ x = −2 có nghiệm là", right: (q) => { const r = nghiemPT(lay(q, /Phương trình (.+) có nghiệm là$/)[1]); assert.equal(r.length, 1); return theo(q, /^x = (.+)$/, (k) => gan(r[0], so1(k[1]))); } },
   ...[["Tập nghiệm của bất phương trình log₀,₅(x − 1) ≥ −2 là", /bất phương trình (.+) là$/], ["Tập nghiệm của phương trình log₂(x² − 2x) = 3 là", /phương trình (.+) là$/],
     ["Tập nghiệm của bất phương trình 5ˣ > 125 là", /bất phương trình (.+) là$/], ["Bất phương trình log₂(3x − 1) < 3 có tập nghiệm là", /^Bất phương trình (.+) có tập nghiệm là$/]]
     .map(([has, re]) => ({ has, right: (q) => { const src = lay(q, re)[1]; return theo(q, /^(.+)$/, (k) => dungTap(src, k[1])); } })),
@@ -490,7 +490,11 @@ CHECKS.push(
   { has: "SA = 2a. Đường thẳng SC tạo với mặt đáy một góc bằng", right: (q) => { const P = chopDay(chuNhat(gtA(lay(q, /AB = (a),/)[1]), gtA(lay(q, /AD = (a√3);/)[1])), [0, 0, gtA(lay(q, /SA = (2a)\./)[1])]);
     return theoGoc(q, gocDM(dt(P, "SC"), P.A, P.B, P.C)); } },
   { has: "Tính góc tạo bởi đường thẳng SB và mặt phẳng (SAC)", right: (q) => { const P = { A: [0, 0, 0], B: [soD(q, /AB = (\d+),/), 0, 0], C: [0, soD(q, /AC = (\d+)\./), 0], S: [0, 0, soD(q, /SA = (\d+) và/)] }; return gocDM(dt(P, "SB"), P.S, P.A, P.C); } },
-  { has: "Một cột cờ cao 10 m được dựng thẳng đứng tại một góc", right: (q) => { const h = soD(q, /cao (\d+) m/), m = lay(q, /dài (\d+) m, rộng (\d+) m/), P = hop(+m[1], +m[2], h); return gocDM(v3(P["A′"], P.C), P.A, P.B, P.C); } },
+  { has: "Một con đường thẳng trên sườn đồi tạo với chân đồi một góc", right: (q) => { // chân đồi là trục Ox, mặt phẳng nằm ngang là Oxy, sườn đồi chứa Ox
+    const a = soD(q, /tạo với mặt phẳng nằm ngang một góc (\d+)°/) / R2D, b = soD(q, /tạo với chân đồi một góc (\d+)°/) / R2D, O = [0, 0, 0], X = [1, 0, 0];
+    const doc_ = [0, Math.cos(a), Math.sin(a)], u = [Math.cos(b), Math.sin(b) * doc_[1], Math.sin(b) * doc_[2]]; // con đường nằm trên sườn đồi
+    assert.ok(Math.abs(nhiDien([0, 1, 0], O, X, doc_) - a * R2D) < 1e-9 && Math.abs(goc2(u, X) - b * R2D) < 1e-9 && Math.abs(dot3(u, cross3(X, doc_))) < 1e-12, "sườn đồi nghiêng đúng góc, con đường nằm trên sườn đồi");
+    return gocDM(u, O, X, [0, 1, 0]); } },
   { has: "Một bạn thả diều bằng sợi dây căng thẳng", right: (q) => { const L = soD(q, /dài (\d+) m\./), t = soD(q, /cách mặt đất ([\d,]+) m/), d = soD(q, /ở độ cao ([\d,]+) m/); const X = Math.sqrt(L * L - (d - t) ** 2);
     return gocDM(v3([0, 0, t], [X, 0, d]), [0, 0, 0], [1, 0, 0], [0, 1, 0]); } },
   // Bài 25. Hai mặt phẳng vuông góc
@@ -507,7 +511,11 @@ CHECKS.push(
       k = /^Số đo của góc nhị diện \[S, BC, A\] bằng (\d+)°$/.exec(s); assert.ok(k, "ý lạ: " + s); return Math.abs(nd - +k[1]) < 1e-9; }); } },
   { has: "Một tấm pin năng lượng mặt trời phẳng", right: (q) => Math.asin(soD(q, /cao hơn mặt đất ([\d,]+) m/) / soD(q, /là ([\d,]+) m\. Tính/)) * R2D },
   { has: "Số đo của góc nhị diện [B, AA′, C] bằng", right: (q) => { const P = hop(1, 1, 1); return theoGoc(q, nhiDien(P.B, P.A, P["A′"], P.C)); } },
-  { has: "Mặt phẳng (ABCD) vuông góc với mặt phẳng nào dưới đây?", right: (q) => { const P = hop(2, 3, 2.5); return theo(q, /^\(([A-Z′]+)\)$/, (k) => vgMM(P, "ABCD", k[1])); } },
+  { has: "Cho tứ diện ABCD có hai mặt phẳng (ABC) và (ABD) cùng vuông góc với mặt phẳng (BCD)", right: (q) => { // thử ba tứ diện; khẳng định đúng phải đúng ở cả ba, khẳng định sai phải sai ở cả ba
+    const mau = [[[3, 0, 0], [1, 2.4, 0], 2.2], [[2.5, 1, 0], [-1, 3, 0], 3.1], [[4, -1, 0], [2, 2, 0], 1.6]].map(([C, D, h]) => ({ B: [0, 0, 0], C, D, A: [0, 0, h] }));
+    mau.forEach((P) => assert.ok(vgMM(P, "ABC", "BCD") && vgMM(P, "ABD", "BCD"), "(ABC), (ABD) cùng vuông góc với (BCD)"));
+    const dung_ = (s) => { const m = /^\(([A-Z]+)\) ⊥ \(([A-Z]+)\)$/.exec(s), v = mau.map((P) => (m ? vgMM(P, m[1], m[2]) : menhVG(P, s))); assert.ok(v.every((x) => x === v[0]), "khẳng định đúng sai tuỳ hình: " + s); return v[0]; };
+    return theo(q, /^(.+)$/, (k) => dung_(k[1])); } },
   { has: "đáy ABC là tam giác đều cạnh 2, SA ⊥ (ABC) và SA = 1. Số đo của góc nhị diện [S, BC, A] bằng", right: (q) => { const P = chopDay(deuCanh(soD(q, /cạnh (\d+),/)), [0, 0, soD(q, /SA = (\d+)\. Số đo/)]); return theoGoc(q, nhiDien(P.S, P.B, P.C, P.A)); } },
   { has: "Tính số đo góc giữa hai mặt phẳng (A′BC) và (ABC)", right: (q) => { const P = lt3(deuCanh(soD(q, /tam giác đều cạnh (\d+)/)), soD(q, /AA′ = (\d+)\./)); return gocMM(mpP(P, "A′BC").n, mpP(P, "ABC").n); } },
   { has: "được gấp theo đường chéo AC rồi mở ra một phần", right: (q) => { const a = soD(q, /cạnh (\d+) cm/), d = soD(q, /B và D bằng (\d+) cm/), r = (a * Math.SQRT2) / 2;
@@ -523,21 +531,25 @@ CHECKS.push(
     return kcDD(M, [0, 0, 0], [1, 0, 0]); } },
   { has: "Khoảng cách giữa hai đường thẳng BB′ và AD bằng", right: (q) => { const a = soD(q, /cạnh bằng (\d+)/), P = hop(a, a, a); doc(q, kiemKhoi, P, HOP_F, HOP_E, [], "hình"); return theoSo(q, kcCheo(P.B, P["B′"], P.A, P.D)); } },
   { has: "Khoảng cách từ B đến mặt phẳng (SAC) bằng", right: (q) => { const P = chopDay(vuongCanh(soD(q, /hình vuông cạnh (\d+),/)), [0, 0, soD(q, /SA = (\d+)\. Khoảng/)]); return theoSo(q, kcDM(P.B, P.S, P.A, P.C)); } },
-  { has: "Gọi H là hình chiếu vuông góc của A trên SD (hình vẽ)", essay: (q) => { const P = chopDay(chuNhat(soD(q, /AB = (\d+),/), soD(q, /AD = (\d+);/)), [0, 0, soD(q, /SA = (\d+)\. Gọi/)]);
-    const t = dot3(v3(P.S, P.A), v3(P.S, P.D)) / dot3(v3(P.S, P.D), v3(P.S, P.D)); P.H = P.S.map((x, i) => x + t * v3(P.S, P.D)[i]);
-    doc(q, kiemKhoi, P, CHOP4.f, CHOP4.e, [["A", "H"]], "hình");
-    const d = kcDM(P.A, P.S, P.C, P.D); assert.ok(gan(d, doDai(P, "AH")) && vuong(dt(P, "AH"), dt(P, "SC")) && vgDM(P, "CD", "SAD"));
-    assert.ok(gan(doDai(P, "SD"), 3 * Math.SQRT2) && gan(d, (3 * Math.SQRT2) / 2));
-    essayCheck(q, ["CD ⊥ (SAD)", "AH ⊥ (SCD)", "SD = √(SA² + AD²) = 3√2", "AH = 3√2/2 ≈ " + fmtDec(d, 2)], ["Đáp số: b) 3√2/2 ≈ " + fmtDec(d, 2) + "."]); } },
+  { has: "Gọi H là hình chiếu vuông góc của A trên SC (hình vẽ)", essay: (q) => { // đáy hình thang vuông tại A, B: A gốc, AB theo Ox, AD theo Oy
+    const m = lay(q, /góc A và góc B vuông, AB = BC = (\d+), AD = (\d+); SA ⊥ \(ABCD\) và SA = (.+)\. Gọi H/), a = +m[1], P = { A: [0, 0, 0], B: [a, 0, 0], C: [a, a, 0], D: [0, +m[2], 0], S: [0, 0, so1(m[3])] };
+    const t = dot3(v3(P.S, P.A), v3(P.S, P.C)) / dot3(v3(P.S, P.C), v3(P.S, P.C)); P.H = P.S.map((x, i) => x + t * v3(P.S, P.C)[i]);
+    assert.ok(Math.abs(gocBa(P, "DAB") - 90) < 1e-9 && Math.abs(gocBa(P, "ABC") - 90) < 1e-9 && songSongV(dt(P, "AD"), dt(P, "BC")), "đáy là hình thang vuông tại A và B, AD ∥ BC");
+    doc(q, kiemKhoi, P, CHOP4.f, CHOP4.e, [["A", "C"], ["A", "H"]], "hình");
+    const d = kcDM(P.A, P.S, P.C, P.D); assert.ok(vgDD(P, "CD", "AC") && vgDM(P, "CD", "SAC") && vgDM(P, "AH", "SCD") && gan(d, doDai(P, "AH")));
+    assert.ok(gan(doDai(P, "AC"), 2 * Math.SQRT2) && gan(doDai(P, "CD"), 2 * Math.SQRT2) && gan(doDai(P, "SC"), 4) && gan(d, 2), "số trong thang chấm");
+    essayCheck(q, ["AC = √(AB² + BC²) = 2√2", "CD = √(CM² + MD²) = 2√2", "AC² + CD² = 8 + 8 = AD² nên CD ⊥ AC", "CD ⊥ (SAC)", "AH ⊥ (SCD)", "SC = √(SA² + AC²) = 4", "AH = SA · AC/SC = 8/4", "AH = " + fmtSo(d)],
+      ["SC = √(8 + 8) = 4", "AH = SA · AC/SC = 8/4 = " + fmtSo(d), "Đáp số: b) " + fmtSo(d) + "."]); } },
   { has: "có AA′ = 7. Khoảng cách giữa hai mặt phẳng (ABC) và (A′B′C′) bằng", right: (q) => { const P = lt3({ A: [0, 0, 0], B: [2, 0.5, 0], C: [0.6, 1.8, 0] }, soD(q, /AA′ = (\d+)\./)); return theoSo(q, kcDM(P.A, P["A′"], P["B′"], P["C′"])); } },
-  { has: "Khoảng cách từ C đến mặt phẳng (SAB) bằng", right: (q) => { const P = { A: [0, 0, 0], B: [soD(q, /AB = (\d+),/), 0, 0], S: [0, 0, soD(q, /SA = (\d+);/)] }; P.C = [P.B[0], soD(q, /BC = (\d+)\./), 0]; return theoSo(q, kcDM(P.C, P.S, P.A, P.B)); } },
+  { has: "Khoảng cách từ điểm A đến mặt phẳng (BCC′B′) bằng", right: (q) => { const m = lay(q, /vuông tại B với AB = (\d+), BC = (\d+) và cạnh bên AA′ = (\d+)\. Khoảng/), P = lt3({ B: [0, 0, 0], A: [+m[1], 0, 0], C: [0, +m[2], 0] }, +m[3]);
+    return theoSo(q, kcDM(P.A, P.B, P.C, P["C′"])); } },
   { has: "Tính khoảng cách giữa hai đường thẳng AA′ và BD", right: (q) => { const a = soD(q, /cạnh bằng (\d+)\./), P = hop(a, a, a); return kcCheo(P.A, P["A′"], P.B, P.D); } },
   { has: "Khoảng cách từ S đến đường thẳng BC bằng", right: (q) => { const P = { A: [0, 0, 0], B: [soD(q, /AB = (.+)\. Khoảng/), 0, 0], S: [0, 0, soD(q, /SA = (\d+);/)] }; P.C = [P.B[0], 4, 0]; return theoSo(q, kcDD(P.S, P.B, P.C)); } },
   { has: "nối thanh AC′ (đường chéo của khối lập phương) với thanh BB′", right: (q) => { const a = soD(q, /cạnh ([\d,]+) m/), P = hop(a, a, a); return kcCheo(P.A, P["C′"], P.B, P["B′"]); } },
   { has: "Hai đường dây điện được căng thẳng, nằm ngang", right: (q) => { const h1 = soD(q, /dây thứ nhất ở độ cao ([\d,]+) m/), h2 = soD(q, /dây thứ hai ở độ cao ([\d,]+) m/); return R(kcCheo([0, 0, h1], [1, 0, h1], [3, -2, h2], [3, 5, h2])); } },
   // Bài 27. Thể tích
   { has: "Một khối chóp có diện tích đáy bằng 21 cm²", right: (q) => (soD(q, /diện tích đáy bằng (\d+) cm²/) * soD(q, /chiều cao bằng (\d+) cm/)) / 3 },
-  { has: "đường thẳng SC tạo với mặt đáy (ABCD) một góc 45° (hình vẽ)", right: (q) => { const a = soD(q, /hình vuông cạnh (\d+),/), g = soD(q, /một góc (\d+)° \(hình vẽ\)/), SA = a * Math.SQRT2 * Math.tan(g / R2D);
+  { has: "đường thẳng SC hợp với mặt phẳng (ABCD) góc 40° (hình vẽ)", right: (q) => { const a = soD(q, /hình vuông cạnh (\d+),/), g = soD(q, /góc (\d+)° \(hình vẽ\)/), SA = a * Math.SQRT2 * Math.tan(g / R2D);
     const P = chopDay(vuongCanh(a), [0, 0, SA]); assert.ok(Math.abs(gocDM(dt(P, "SC"), P.A, P.B, P.C) - g) < 1e-9);
     doc(q, kiemKhoi, P, CHOP4.f, CHOP4.e, [["A", "C"]], "hình"); assert.ok(/<path d="M [^"]+ A /.test(q.svg), "hình có cung đánh dấu góc SCA"); return theTichChop(P.S, [P.A, P.B, P.C, P.D]); } },
   { has: "Khối lăng trụ đứng có chiều cao 8 cm, đáy là tam giác ABC vuông tại A", right: (q) => { const m = lay(q, /chiều cao (\d+) cm, .*AB = (\d+) cm, AC = (\d+) cm/); return theoSo(q, theTichLT([[0, 0, 0], [+m[2], 0, 0], [0, +m[3], 0]], +m[1])); } },
@@ -731,7 +743,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // đã xem (Phiên N11-gk2-toan)
 const DA_XEM = [
   // “B′C′” nằm trong tên lăng trụ “ABC.A′B′C′”, mặt phẳng “(A′B′C′)”, “(AB′C′)”: không cho biết AA′ vuông góc với đường nào
-  "own#30 lộ đáp án own#25: B′C′", "own#38 lộ đáp án own#25: B′C′", "own#41 lộ đáp án own#25: B′C′", "own#50 lộ đáp án own#25: B′C′",
+  "own#30 lộ đáp án own#25: B′C′", "own#38 lộ đáp án own#25: B′C′", "own#41 lộ đáp án own#25: B′C′", "own#42 lộ đáp án own#25: B′C′", "own#50 lộ đáp án own#25: B′C′",
   "de1#12 lộ đáp án own#25: B′C′", "de2#18 lộ đáp án own#25: B′C′",
   // (ACC′A′) ở lời giải câu khối lập phương là mặt phẳng song song với BB′, hình khác với lăng trụ vuông tại C của de1#12
   "own#45 lộ đáp án de1#12: (ACC′A′)",
@@ -739,8 +751,9 @@ const DA_XEM = [
   // không cho biết vị trí của hai cột đèn
   "own#34 lộ đáp án de1#13: song song", "own#40 lộ đáp án de1#13: song song", "own#41 lộ đáp án de1#13: song song",
   "own#45 lộ đáp án de1#13: song song", "de1#12 lộ đáp án de1#13: song song",
-  // (SAC) ở phương án sai, ở câu góc, khoảng cách tới (SAC): không nói (SAC) vuông góc với (ABCD)
-  "own#28 lộ đáp án de1#18: (SAC)", "own#32 lộ đáp án de1#18: (SAC)", "de2#22 lộ đáp án de1#18: (SAC)",
+  // (SAC) ở phương án sai, ở câu góc, khoảng cách tới (SAC), ở câu tự luận CD ⊥ (SAC) của hình chóp đáy hình thang (Phiên RS11): không nói
+  // (SAC) vuông góc với (ABCD)
+  "own#28 lộ đáp án de1#18: (SAC)", "own#32 lộ đáp án de1#18: (SAC)", "de2#22 lộ đáp án de1#18: (SAC)", "de2#23 lộ đáp án de1#18: (SAC)",
   // (ABB′A′) là phương án sai của de1#12 (đường thẳng BC vuông góc với mặt phẳng nào)
   "de1#12 lộ đáp án de2#18: (ABB′A′)",
 ];

@@ -548,20 +548,22 @@ CHECKS.push(
   // ôn Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
   { has: "tứ giác đều S.ABCD có cạnh đáy bằng 2 và cạnh bên bằng 3", right: (q) => { const a = soD(q, /cạnh đáy bằng (\d+)/), l = soD(q, /cạnh bên bằng (\d+)/), P = chopDeu4(a, Math.sqrt(l * l - (a * a) / 2));
     assert.ok(gan(doDai(P, "SA"), l)); return R(gocDM(dt(P, "SA"), P.A, P.B, P.C)); } },
-  { has: "Đường thẳng A′C tạo với mặt phẳng (ABCD) một góc φ", right: (q) => { const P = hop(1, 1, 1); return theoSo(q, Math.tan(gocDM(dt(P, "A′C"), P.A, P.B, P.C) / R2D)); } },
+  { has: "Đường thẳng AC′ tạo với mặt phẳng (ADD′A′) một góc φ", right: (q) => { const P = hop(1, 1, 1); // mặt bên (ADD′A′), không lặp hình chiếu A′C → AC của gk2-de2#16 (Phiên RS11)
+    assert.ok(vuong(dt(P, "C′D′"), dt(P, "A′D′")) && vuong(dt(P, "C′D′"), dt(P, "DD′")), "C′D′ ⊥ (ADD′A′)");
+    return theoSo(q, Math.tan(gocDM(dt(P, "AC′"), P.A, P.D, P["D′"]) / R2D)); } },
   { has: "AB = AC = 2, góc BAC = 90° và AA′ = 3. Tính số đo góc giữa đường thẳng B′C", right: (q) => { const a = soD(q, /AB = AC = (\d+)/), P = lt3({ A: [0, 0, 0], B: [a, 0, 0], C: [0, a, 0] }, soD(q, /AA′ = (\d+)\./));
     assert.ok(Math.abs(gocBa(P, "BAC") - 90) < 1e-9); return R(gocDM(dt(P, "B′C"), P.A, P.B, P.C)); } },
   // ôn Bài 25. Hai mặt phẳng vuông góc
   { has: "Mặt phẳng (SAB) vuông góc với mặt phẳng nào dưới đây?", right: (q) => { const P = chopDay(chuNhat(3, 2), [0, 0, 2.5]); return theo(q, /^\(([A-Z]+)\)$/, (k) => vgMM(P, "SAB", k[1])); } },
-  { has: "Hai mặt phẳng (P), (Q) vuông góc và cắt nhau theo giao tuyến Δ", right: (q) => { // thử với nhiều cặp mặt phẳng vuông góc: (Q) chứa Ox, Oy; (P) chứa Ox và hướng quay quanh Ox
-    const cap = [0, 1, 2, 3].map((k) => { const n = [0, Math.cos(k), Math.sin(k)], v = cross3(n, [1, 0, 0]); return { nP: n, nQ: v, a: { M: [2, 0, 0], u: cross3(n, [1, 0, 0]).map((t) => -t) } }; });
-    const KQ_ = { "a ⊥ (Q)": (c) => songSongV(c.a.u, c.nQ), "a ∥ (Q)": (c) => vuong(c.a.u, c.nQ) && Math.abs(dot3(c.nQ, c.a.M)) > 1e-9, "a nằm trong (Q)": (c) => vuong(c.a.u, c.nQ) && Math.abs(dot3(c.nQ, c.a.M)) < 1e-9, "a ∥ Δ": (c) => songSongV(c.a.u, [1, 0, 0]) };
-    cap.forEach((c) => assert.ok(vuong(c.nP, c.nQ) && vuong(c.a.u, c.nP) && vuong(c.a.u, [1, 0, 0]) && Math.abs(dot3(c.nP, c.a.M)) < 1e-9, "a nằm trong (P), vuông góc với Δ; (P) ⊥ (Q)"));
-    return theoCum(q, KQ_, (f) => cap.every(f)); } },
-  { has: "Một cánh cửa phẳng quay quanh trục bản lề thẳng đứng", right: (q) => { // sàn z = 0, bản lề là Oz, cánh cửa mở góc θ
-    const goc_ = [0, 25, 60, 90, 130].map((t) => (t * Math.PI) / 180), pt = (t) => cross3([0, 0, 1], [Math.cos(t), Math.sin(t), 0]), san = [0, 0, 1];
-    return theoCum(q, { "luôn vuông góc với mặt sàn": goc_.every((t) => vuong(pt(t), san)), "luôn song song với mặt sàn": goc_.every((t) => songSongV(pt(t), san)),
-      "chỉ vuông góc với mặt sàn khi cửa đóng": goc_.every((t) => vuong(pt(t), san) === (t === 0)), "tạo với mặt sàn góc bằng góc mở cửa": goc_.every((t) => Math.abs(gocMM(pt(t), san) - (t * R2D)) < 1e-9) }, (v) => v); } },
+  { has: "tam giác SAB vuông tại B và mặt phẳng (SAB) vuông góc với mặt phẳng (ABCD)", right: (q) => { // thử ba hình: đáy hình chữ nhật, tam giác SAB vuông tại B nằm trong mặt phẳng vuông góc với đáy
+    const mau = [[4, 3, 2.5], [3, 5, 1.7], [6, 2, 3.2]].map(([a, b, h]) => { const P = chuNhat(a, b); P.S = [P.B[0], P.B[1], h]; return P; });
+    mau.forEach((P) => assert.ok(Math.abs(gocBa(P, "SBA") - 90) < 1e-9 && vgMM(P, "SAB", "ABCD"), "tam giác SAB vuông tại B, (SAB) ⊥ (ABCD)"));
+    const dung_ = (s) => { const v = mau.map((P) => menhVG(P, s)); assert.ok(v.every((x) => x === v[0]), "khẳng định đúng sai tuỳ hình: " + s); return v[0]; };
+    return theo(q, /^(.+)$/, (k) => dung_(k[1])); } },
+  { has: "Tia Ox nằm trong (P), tia Oy nằm trong (Q), hai tia cùng vuông góc với d tại O", right: (q) => { // d là trục Ox của toạ độ; tia Ox của đề theo (0; 1; 0), tia Oy quay quanh d
+    const t = soD(q, /góc xOy = (\d+)°/) / R2D, O = [0, 0, 0], dD = [1, 0, 0], X = [0, 1, 0], Y = [0, Math.cos(t), Math.sin(t)];
+    assert.ok(vuong(X, dD) && vuong(Y, dD) && Math.abs(nhiDien(X, O, dD, Y) - t * R2D) < 1e-9, "góc xOy là góc phẳng của góc nhị diện cạnh d");
+    return theoGoc(q, gocMM(cross3(dD, X), cross3(dD, Y))); } },
   // ôn Bài 26. Khoảng cách
   { has: "SA ⊥ (ABC) và AB = BC = CA = 2√3. Tính khoảng cách từ A", right: (q) => { const P = chopDay(deuCanh(soD(q, /AB = BC = CA = (.+?)\. Tính/)), [0, 0, soD(q, /có SA = (\d+),/)]); return kcDM(P.A, P.S, P.B, P.C); } },
   { has: "Một chiếc lều cắm trại có dạng hình lăng trụ đứng", right: (q) => { const b = soD(q, /dài ([\d,]+) m và chiều cao/), h = soD(q, /chiều cao ([\d,]+) m\./); // lều dọc theo Oy, dài 3 m
@@ -599,10 +601,10 @@ CHECKS.push(
       if (s === "A và B không thể cùng xảy ra") return om.filter(giao(A, B)).length === 0;
       if ((m = /^Biến cố AB là: “(.+)”$/.exec(s))) return cungBienCo(om, va(m[1]), giao(A, B));
       m = /^A ∪ B không xảy ra khi và chỉ khi (.+)$/.exec(s); assert.ok(m, "mệnh đề lạ: " + s); return cungBienCo(om, va(m[1]), doi(hop2(A, B))); }); } },
-  { has: "Hai biến cố A và B độc lập với nhau. Khẳng định", right: (q) => { // mô hình: hai việc tách rời, A theo việc thứ nhất, B theo việc thứ hai
-    const om = tich(khoang(1, 4), khoang(1, 5)), A = (o) => o[0] === 1, B = (o) => o[1] <= 2; assert.ok(docLap(om, A, B));
-    return theoCum(q, { "Ā và B̄ cũng độc lập": docLap(om, doi(A), doi(B)), "A và Ā cũng độc lập": docLap(om, A, doi(A)), "A và B không thể cùng xảy ra": om.filter(giao(A, B)).length === 0,
-      "Biến cố AB trùng với biến cố A ∪ B": cungBienCo(om, giao(A, B), hop2(A, B)) }, (v) => v); } },
+  { has: "đi qua hai ngã tư có đèn tín hiệu giao thông hoạt động độc lập với nhau", right: (q) => { // mô hình: mỗi đèn xanh, vàng, đỏ như nhau, hai đèn độc lập (1 là đèn đỏ)
+    const om = tich(khoang(1, 3), khoang(1, 3)), A = (o) => o[0] === 1, B = (o) => o[1] === 1; assert.ok(docLap(om, A, B));
+    return theoCum(q, { "Ā và B̄ độc lập với nhau": docLap(om, doi(A), doi(B)), "A và B xung khắc với nhau": om.filter(giao(A, B)).length === 0,
+      "A và Ā độc lập với nhau": docLap(om, A, doi(A)), "AB là biến cố “Duy gặp đèn đỏ ở ít nhất một ngã tư”": cungBienCo(om, giao(A, B), hop2(A, B)) }, (v) => v); } },
   { has: "Câu lạc bộ tiếng Anh của một trường có 18 thành viên nam và 12 thành viên nữ", right: (q) => {
     const nam = soD(q, /có (\d+) thành viên nam/), nu = soD(q, /và (\d+) thành viên nữ/), om = tich(khoang(1, nam + nu), khoang(1, nam + nu)).filter((o) => o[0] !== o[1]);
     const A = (o) => o[0] <= nam, B = (o) => o[1] <= nam, dk = (E, G) => F(om.filter(giao(E, G)).length, om.filter(E).length); // xác suất của G khi E đã xảy ra: đếm trong số kết quả có E
@@ -684,17 +686,18 @@ const sv = (x) => "(" + x.toFixed(12).replace(".", ",") + ")"; // số viết ki
 // Chương IX: đạo hàm tính bằng sai phân (Richardson), so với biểu thức trong lựa chọn tại nhiều điểm; số đưa về phân số mẫu nhỏ
 CHECKS.push(
   // Bài 31. Định nghĩa và ý nghĩa của đạo hàm
-  { has: "Theo định nghĩa, đạo hàm của hàm số f(x) tại điểm x₀", right: (q) => { const f = (x) => x ** 3 + 2 * x, c = 1.3, dung_ = 3 * c * c + 2;
-    return theo(q, /^(.+)$/, (k) => { const g = bt(k[1].replace(/f\(x₀\)/g, "v").replace(/f\(x\)/g, "u").replace(/x₀/g, "c"));
-      return [1e-6, -1e-6].every((h) => Math.abs(g({ x: c + h, c, u: f(c + h), v: f(c) }) - dung_) < 1e-4); }); } },
+  { has: "thì tỉ số (f(x) − f(1))/(x − 1) dần tới 7. Hệ số góc của tiếp tuyến", right: (q) => { // thử với f(x) = x³ + 4x: tỉ số dần tới 7 khi x dần tới 1
+    const k = soD(q, /dần tới (\d+)\. Hệ số góc/), f = (x) => x ** 3 + 4 * x, ti = (x) => (f(x) - f(1)) / (x - 1);
+    assert.ok([1e-6, -1e-6].every((h) => Math.abs(ti(1 + h) - k) < 1e-4), "tỉ số dần tới số trong đề");
+    return theoSo(q, toNum(snap(dh(f, 1)))); } }, // hệ số góc tiếp tuyến tại điểm có hoành độ 1 là f′(1)
   { has: "Một xe điện chạy thử trên một đoạn đường thẳng", right: (q) => { const s = hamCua(q, /là s\(t\) = (.+) \(mét\)/, "t"), d = soD(q, /đã đi được (\d+) m\./), t = nghiemSo((x) => s(x) - d, 0, 100);
     assert.equal(t.length, 1); return snap(dh(s, t[0])); } },
   { has: "Đồ thị (C) của hàm số y = 2x³ − 5x có tiếp tuyến", right: (q) => snap(dh(hamCua(q, /hàm số y = (.+) có tiếp tuyến/), soD(q, /hoành độ (\d+)\./))) },
   { has: "Cho hàm số y = x³ − 6x + 1 có đồ thị (C)", essay: (q) => { const f = hamCua(q, /hàm số y = (.+) có đồ thị/), x0 = soD(q, /hoành độ bằng (\d+)\. Lập/), k = snap(dh(f, x0)), b = snap(f(x0) - toNum(k) * x0);
     const S = F(Math.abs(toNum(b)) * Math.abs(toNum(b)) * 1000, Math.abs(toNum(k)) * 2 * 1000), pt = "y = " + fmtSo(k) + "x " + (toNum(b) < 0 ? "− " + fmtSo(-toNum(b)) : "+ " + fmtSo(b));
     essayCheck(q, ["y′(2) = " + fmtSo(k), pt, S.n + "/" + S.d], ["Đáp số: a) y′(2) = " + fmtSo(k) + "; b) " + pt + "; c) " + S.n + "/" + S.d + "."]); } },
-  { has: "Quãng đường một vật đi được (theo một đường thẳng) sau t giây", right: (q) => { const s = (t) => t ** 3 + 2 * t, t0 = 1.5, v = dh(s, t0);
-    return theo(q, /^(.+)$/, (k) => Math.abs(so1(k[1].replace(/s′\(t₀\)/g, sv(dh(s, t0))).replace(/s′\(0\)/g, sv(dh(s, 0))).replace(/s\(t₀\)/g, sv(s(t0))).replace(/t₀/g, sv(t0))) - v) < 1e-6); } },
+  { has: "Vận tốc tức thời của quả cầu khi t = 2 bằng", right: (q) => { const s = hamCua(q, /là s\(t\) = (.+) \(s tính bằng mét\)/, "t"), t0 = soD(q, /cầu khi t = (\d+) bằng$/), v = dh(s, t0);
+    return theo(q, /^(\d+) m\/s$/, (k) => Math.abs(+k[1] - v) < 1e-6); } },
   { has: "Tính đạo hàm của hàm số f(x) = 3x² − x tại điểm", right: (q) => snap(dh(hamCua(q, /f\(x\) = (.+) tại điểm/), soD(q, /x₀ = (\d+)\./))) },
   { has: "Đồ thị hàm số y = x² − 5x + 3 đi qua điểm M(2; −3)", right: (q) => { const f = hamCua(q, /hàm số y = (.+) đi qua/), m = lay(q, /M\((.+); (.+)\)\./), x0 = so1(m[1]);
     assert.ok(gan(f(x0), so1(m[2])), "M thuộc đồ thị"); const k = dh(f, x0), g = (x) => k * (x - x0) + f(x0); return theo(q, /^y = (.+)$/, (kk) => cungHam(f1(kk[1]), g)); } },
@@ -736,8 +739,8 @@ CHECKS.push(
   { has: "Cho hàm số y = cos 6x. Khi đó y″ bằng", right: (q) => theoDH2(q, hamCua(q, /hàm số y = (.+)\. Khi đó/)) },
   { has: "Cho hàm số y = ln x. Khi đó y″ bằng", right: (q) => theoDH2(q, hamCua(q, /hàm số y = (.+)\. Khi đó/), DUONG) },
   { has: "Cho hàm số f(x) = e³ˣ. Tính f″(0)", right: (q) => snap(dh2(hamCua(q, /f\(x\) = (.+)\. Tính/), soD(q, /Tính f″\((\d+)\)/))) },
-  { has: "Vị trí của một vật trên một đường thẳng tại thời điểm t", right: (q) => { const f = (t) => t ** 3 + 2 * t * t - t, t0 = 1.2, a = dh((t) => dh(f, t), t0); // gia tốc là đạo hàm của vận tốc
-    return theo(q, /^(.+)$/, (k) => Math.abs(so1(k[1].replace(/f″\(t\)/g, sv(dh2(f, t0))).replace(/f′\(t\)/g, sv(dh(f, t0))).replace(/f\(t\)/g, sv(f(t0))).replace(/\bt\b/g, sv(t0))) - a) < 1e-5); } },
+  { has: "Gia tốc tức thời của vật khi t = 2 bằng", right: (q) => { const v = hamCua(q, /là v\(t\) = (.+) \(m\/s\)/, "t"), t0 = soD(q, /vật khi t = (\d+) bằng$/), a = dh(v, t0); // gia tốc là đạo hàm của vận tốc
+    return theo(q, /^(\d+) m\/s²$/, (k) => Math.abs(+k[1] - a) < 1e-6); } },
   { has: "Cho hàm số f(x) = x⁴ − 6x² + 1. Mỗi ý", right: (q) => { const f = hamCua(q, /f\(x\) = (.+)\. Mỗi ý/), f2 = (x) => dh2(f, x);
     return q.o.map((s) => { let m;
       if ((m = /^f″\(x\) = (.+)$/.exec(s))) return cungHam(f2, f1(m[1]));
@@ -934,13 +937,13 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // đã xem (Phiên N11-ck2-toan); có cả dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 kí hiệu của đáp án là biểu thức)
 const DA_XEM = [
   // dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 kí hiệu của đáp án): số đếm nhỏ, số cho sẵn, số trong phép tính
-  // của lời giải, tên đỉnh, cạnh, mặt phẳng (AC, CD, (SAC)), kí hiệu ℝ, số mũ 3/4 của câu luỹ thừa ở kho giữa kì II, số 14 của sơ đồ Venn
-  // (de1#16, không cho biết số ngày ở de1#5), 90° của câu khác; cụm chung về quan hệ vuông góc (“hai đường thẳng”, “vuông góc với”, “góc
-  // với mặt”, dấu hiệu đường thẳng vuông góc với mặt phẳng nêu ở lời giải câu khác cùng chủ đề), về tính đơn điệu của hàm số mũ, lôgarit
+  // của lời giải, tên đỉnh, cạnh, mặt phẳng (CD, (SAC)), kí hiệu ℝ, số mũ 3/4 của câu luỹ thừa ở kho giữa kì II, số 14 của sơ đồ Venn
+  // (de1#16, không cho biết số ngày ở de1#5), 90° của câu khác; cụm chung về quan hệ vuông góc (“hai đường thẳng”, dấu hiệu đường thẳng
+  // vuông góc với mặt phẳng nêu ở lời giải câu khác cùng chủ đề), về tính đơn điệu của hàm số mũ, lôgarit
   // (“nghịch biến trên”, “y = log₀”: cơ số khác), “x + x”, “song song”; đã xem tay, không lộ
   "ck2-de1#16 → ck2-de1#5: 14", "ck2-de1#4 → ck2-de1#20: 8", "ck2-de2#19 → ck2-de2#2: 6", "ck2-de2#20 → ck2-de2#2: 6",
   "ck2-ngau-nhien#22 → ck2-ngau-nhien#1: 7", "ck2-ngau-nhien#17 → ck2-ngau-nhien#5: 15", "ck2-ngau-nhien#7 → ck2-ngau-nhien#6: hai đường thẳng",
-  "ck2-ngau-nhien#6 → ck2-ngau-nhien#9: vuông góc với", "ck2-ngau-nhien#6 → ck2-ngau-nhien#9: góc với mặt", "ck2-ngau-nhien#12 → ck2-ngau-nhien#17: 18",
+  "ck2-ngau-nhien#12 → ck2-ngau-nhien#17: 18",
   "ck2-ngau-nhien#24 → ck2-ngau-nhien#18: 8", "ck2-ngau-nhien#10 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#15 → ck2-ngau-nhien#37: 1",
   "ck2-ngau-nhien#23 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#25 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#28 → ck2-ngau-nhien#37: 1",
   "ck2-ngau-nhien#30 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#39 → ck2-ngau-nhien#37: 1", "ck2-ngau-nhien#40 → ck2-ngau-nhien#37: 1",
@@ -950,7 +953,7 @@ const DA_XEM = [
   "ck2-ngau-nhien#12 → ck2-ngau-nhien#46: 9", "ck2-ngau-nhien#43 → ck2-ngau-nhien#46: 9", "gk2-ngau-nhien#12 → ck2-de1#3: y = log₀",
   "gk2-de2#8 → ck2-de1#4: x = 5", "ck2-de1#9 → gk2-de1#18: sac", "ck2-de1#10 → gk2-de1#21: 3", "gk2-de1#1 → ck2-de2#1: 3 4", "ck2-de2#1 → gk2-de1#2: 2",
   "gk2-de2#4 → ck2-de2#1: 3 4", "ck2-de2#2 → gk2-de1#2: 2", "gk2-ngau-nhien#3 → ck2-de2#2: 6", "ck2-de2#3 → gk2-ngau-nhien#9: ℝ",
-  "ck2-de2#7 → gk2-de2#12: cd", "ck2-de2#8 → gk2-de1#15: ac", "gk2-de1#3 → ck2-ngau-nhien#1: 7", "gk2-ngau-nhien#8 → ck2-ngau-nhien#1: 7",
+  "ck2-de2#7 → gk2-de2#12: cd", "gk2-de1#3 → ck2-ngau-nhien#1: 7", "gk2-ngau-nhien#8 → ck2-ngau-nhien#1: 7",
   "gk2-de1#5 → ck2-ngau-nhien#3: biến trên ℝ", "gk2-de1#6 → ck2-ngau-nhien#3: hàm số nghịch", "gk2-de1#6 → ck2-ngau-nhien#3: số nghịch biến",
   "gk2-de1#6 → ck2-ngau-nhien#3: nghịch biến trên", "ck2-ngau-nhien#3 → gk2-ngau-nhien#9: ℝ", "gk2-ngau-nhien#12 → ck2-ngau-nhien#3: hàm số nghịch",
   "gk2-ngau-nhien#12 → ck2-ngau-nhien#3: số nghịch biến", "gk2-ngau-nhien#12 → ck2-ngau-nhien#3: nghịch biến trên",
@@ -964,15 +967,12 @@ const DA_XEM = [
   "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: với hai đường", "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: hai đường thẳng",
   "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: đường thẳng cắt", "gk2-ngau-nhien#28 → ck2-ngau-nhien#6: thẳng cắt nhau",
   "ck2-de2#7 → ck2-ngau-nhien#6: hai đường thẳng", "ck2-ngau-nhien#7 → gk2-ngau-nhien#26: 90°", "ck2-ngau-nhien#8 → gk2-de1#15: ac",
-  "gk2-de1#18 → ck2-ngau-nhien#9: vuông góc với", "gk2-de1#18 → ck2-ngau-nhien#9: góc với mặt", "gk2-de1#19 → ck2-ngau-nhien#9: vuông góc với",
-  "gk2-de1#19 → ck2-ngau-nhien#9: góc với mặt", "gk2-de1#20 → ck2-ngau-nhien#9: vuông góc với", "gk2-de2#18 → ck2-ngau-nhien#9: vuông góc với",
-  "gk2-de2#18 → ck2-ngau-nhien#9: góc với mặt", "gk2-de2#19 → ck2-ngau-nhien#9: vuông góc với", "gk2-de2#19 → ck2-ngau-nhien#9: góc với mặt",
-  "gk2-de2#20 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#35 → ck2-ngau-nhien#9: vuông góc với",
-  "gk2-ngau-nhien#36 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#36 → ck2-ngau-nhien#9: góc với mặt",
-  "gk2-ngau-nhien#37 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#37 → ck2-ngau-nhien#9: góc với mặt",
-  "gk2-ngau-nhien#38 → ck2-ngau-nhien#9: vuông góc với", "gk2-ngau-nhien#40 → ck2-ngau-nhien#9: vuông góc với",
-  "ck2-de1#9 → ck2-ngau-nhien#9: vuông góc với", "ck2-de1#9 → ck2-ngau-nhien#9: góc với mặt", "ck2-de2#9 → ck2-ngau-nhien#9: vuông góc với",
   "ck2-ngau-nhien#10 → gk2-de2#21: 4", "ck2-de2#14 → ck2-ngau-nhien#17: 18", "ck2-de1#25 → ck2-ngau-nhien#49: 5", "ck2-de2#24 → ck2-ngau-nhien#49: 5",
+  // Phiên RS11 (dòng của tests/soat-nhap.js): “hai đường thẳng” ở lời giải câu góc giữa hai mặt phẳng; số 9 ở câu vận tốc tức thời; “độc lập
+  // với (nhau)” ở câu đĩa quay – hộp kẹo, câu tung đồng xu; “x = 1” trong (1/2)log₃ x; số 6 là AA′ của câu hình hộp: đã xem tay, không lộ
+  "ck2-ngau-nhien#9 → ck2-ngau-nhien#6: hai đường thẳng", "ck2-ngau-nhien#32 → ck2-ngau-nhien#43: 9", "ck2-ngau-nhien#32 → ck2-ngau-nhien#46: 9",
+  "ck2-de1#14 → ck2-de2#13: độc lập với", "ck2-de1#14 → ck2-de2#13: lập với nhau", "ck2-ngau-nhien#15 → ck2-de2#13: độc lập với",
+  "ck2-ngau-nhien#4 → gk2-ngau-nhien#16: x = 1", "ck2-ngau-nhien#10 → gk2-ngau-nhien#42: 6",
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
