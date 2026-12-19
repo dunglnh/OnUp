@@ -634,12 +634,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   // context mới không có phiên đăng nhập (sessionStorage không chép theo): đang ở màn chọn hồ sơ, vào bằng Bố Minh (quản trị)
   await cp.goto(BASE + "/#/"); await cp.waitForSelector(".tile");
   await cp.click(`.tile[data-u="${await cp.evaluate(() => Store.users("admin")[0].id)}"]`); await cp.fill("#pinIn", "1234"); await cp.waitForTimeout(400);
+  /* Từ Phiên RS11 (bật lớp 11) lịch mặc định không còn kì thi riêng của khối chưa bật (lớp 1–3 chỉ có trong mốc năm học): thêm một kì thi giả
+     của lớp 3 (sau ngày TODAY, chưa có học sinh lớp 3) để thử kì thi của khối chưa bật không hiện ở tab "Mọi khối" và danh sách kì thi của quản trị. */
+  await cp.evaluate(() => Store.upsertEvent({ id: "thu-l3", title: "Kiểm tra thử", kind: "thi-khac", grades: [3], start: "2027-03-10", end: "2027-03-10", tentative: true }));
   await cp.goto(BASE + "/#/calendar"); await cp.waitForSelector(".tabs [data-g]"); await cp.click('.tabs [data-g="0"]'); await cp.waitForTimeout(200);
   // "Lớp …" của khối chưa bật trên thẻ kì thi (ON: khối đang bật)
   const HIDDEN_GRADE = new RegExp(`Lớp (${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((g) => !ON.includes(g)).join("|")})(,|$)`);
   cal.ui = await cp.evaluate(([re, ON]) => { const evs = [...document.querySelectorAll("[data-ev]")], lbl = (id) => ((document.querySelector(`[data-ev="${id}"] .t b`) || {}).textContent || "").replace(/\s+/g, " ");
     return { tabs: [...document.querySelectorAll(".tabs button")].map((b) => b.textContent).join(), n: evs.length, shown: Store.events().filter((e) => e.grades.some((g) => ON.includes(g))).length, all: Store.events().length,
-      onlyOn: evs.every((b) => Store.event(b.dataset.ev).grades.some((g) => ON.includes(g))), kg: lbl("khai-giang"), tet: lbl("tet-2027"), hidden: evs.some((b) => new RegExp(re).test(b.querySelector(".t b").textContent)) }; }, [HIDDEN_GRADE.source, ON]);
+      onlyOn: evs.every((b) => Store.event(b.dataset.ev).grades.some((g) => ON.includes(g))), kg: lbl("khai-giang"), tet: lbl("tet-2027"), hidden: evs.some((b) => new RegExp(re).test(b.querySelector(".t b").textContent)),
+      fake: [!!Store.event("thu-l3"), !!document.querySelector('[data-ev="thu-l3"]')].join() }; }, [HIDDEN_GRADE.source, ON]);
   await cp.click('[data-ev="khai-giang"]'); await cp.waitForSelector("#evDetail");
   cal.ui.detail = (await cp.textContent("#evDetail p")).replace(/\s+/g, " ").trim();
   /* L50 (Phiên 9x): kì thi không phải mốc năm học mà khối không tăng dần (kì IOE như khi lịch mặc định sau này thêm khối 5: gộp lịch nối khối
@@ -650,7 +654,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     ics: await cp.$$eval("#evDetail [data-ics]", (b) => b.map((x) => x.dataset.ics + ":" + x.textContent.replace(/\s+/g, " ").trim()).join("|")),
     data: await cp.evaluate(() => ["khai-giang", "tet-2027", "ioe-xa"].map((id) => Store.event(id).grades.join()).join(" / ")) };
   await cp.goto(BASE + "/#/admin/events"); await cp.waitForSelector("#calLink");
-  cal.ui.adminList = await cp.evaluate((re) => ({ n: document.querySelectorAll("#view .list .item").length, hidden: [...document.querySelectorAll("#view .list .item b")].some((b) => new RegExp(re).test(b.textContent)) }), HIDDEN_GRADE.source);
+  cal.ui.adminList = await cp.evaluate((re) => ({ n: document.querySelectorAll("#view .list .item").length, hidden: [...document.querySelectorAll("#view .list .item b")].some((b) => new RegExp(re).test(b.textContent)),
+    fake: !!document.querySelector('#view .list a[href="#/admin/event/thu-l3"]') }), HIDDEN_GRADE.source);
   await cp.goto(BASE + "/#/admin/event/khai-giang"); await cp.waitForSelector("#eForm");
   cal.ui.form = await cp.$$eval("input[name=eg]", (o) => o.map((x) => x.value + (x.checked ? "*" : "")).join());
   await cp.click("#eForm [type=submit]"); await cp.waitForTimeout(200);
@@ -668,12 +673,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && cal.second.n === cal.first.n && cal.second.seen === cal.first.keys && cal.second.ids === cal.first.ids && cal.second.hk1 === cal.first.hk1 && cal.second.bseen === cal.first.bseen
     && cal.removed.n === cal.first.n - 1 && !cal.removed.vao10 && cal.removed.seen === cal.first.keys
     && cal.link.a && cal.link.b && cal.link.m && cal.link.c
-    && cal.ui.tabs === [ALL_TAB].concat(ON.map((g) => "Lớp " + g)).join() && cal.ui.n === cal.ui.shown && cal.ui.all > cal.ui.shown && cal.ui.onlyOn && !cal.ui.hidden
+    && cal.ui.tabs === [ALL_TAB].concat(ON.map((g) => "Lớp " + g)).join() && cal.ui.n === cal.ui.shown && cal.ui.all > cal.ui.shown && cal.ui.onlyOn && !cal.ui.hidden && cal.ui.fake === "true,false"
     && cal.ui.kg === "Khai giảng năm học 2026–2027 · Lớp " + ON.join(", ") && cal.ui.tet === "Tết Nguyên đán Đinh Mùi (mùng 1) · Lớp " + ON.filter((g) => g !== 6).join(", ")
     && cal.ui.detail.endsWith("· Lớp " + ON.join(", "))
     && cal.ui.ioe.detail.endsWith("· Lớp " + ioeWant.join(", ")) && cal.ui.ioe.ics === ioeWant.map((g) => g + ":Thêm vào lịch · Lớp " + g).join("|")
     && cal.ui.ioe.data === [cal.first.kg, cal.first.tet, "4,6,5"].join(" / ")
-    && cal.ui.adminList.n === cal.ui.shown && !cal.ui.adminList.hidden && cal.ui.form === ON.map((g) => g + "*").join()
+    && cal.ui.adminList.n === cal.ui.shown && !cal.ui.adminList.hidden && !cal.ui.adminList.fake && cal.ui.form === ON.map((g) => g + "*").join()
     && cal.ui.formSaved.split(",").map(Number).sort((a, b) => a - b).join() === cal.first.kg.split(",").map(Number).sort((a, b) => a - b).join() // cùng tập khối (lưu form xếp khối đang hiện trước khối ẩn)
     && cal.ui.form4 === ON.map((g) => g + (g === 4 ? "*" : "")).join();
 
