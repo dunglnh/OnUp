@@ -197,7 +197,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     note: "Công nghệ 11 – Công nghệ cơ khí, Bài 14–25: ôn an toàn lao động, cơ khí động lực, động cơ đốt trong; trọng tâm Chương VII Ô tô (truyền lực, bánh xe và treo, lái, phanh, an toàn giao thông). Nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24, trường học sách Công nghệ chăn nuôi thì ôn theo sách của mình: xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", type: "mc", q: "Bảo vệ môi trường trong sản xuất cơ khí nhằm mục đích chính nào?",
-        o: ["Môi trường trong lành, lao động an toàn hơn", "Tăng năng suất lao động của các máy móc", "Thải chất thải ra môi trường nhanh hơn", "Giảm giá mua nguyên vật liệu cho xưởng"],
+        o: ["Môi trường trong lành, điều kiện làm việc tốt", "Tăng năng suất lao động của các máy móc", "Thải chất thải ra môi trường nhanh hơn", "Giảm giá mua nguyên vật liệu cho xưởng"],
         x: "Bảo vệ môi trường trong sản xuất cơ khí là các hoạt động giữ cho môi trường sạch, trong lành, cải thiện điều kiện lao động, giữ vệ sinh công nghiệp để ngăn các yếu tố có hại phát sinh.", lv: 1 },
       { topic: "Giới thiệu chung về cơ khí động lực", type: "mc", q: "So với tàu thuỷ và máy bay, ô tô có ưu điểm nổi bật nào?",
         o: ["Cơ động được tới nhiều loại địa hình", "Chở được khối lượng hàng lớn nhất", "Có tốc độ di chuyển nhanh nhất", "Không cần tới đường sá, bến bãi"],
@@ -271,7 +271,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Hệ thống phanh và an toàn khi tham gia giao thông", type: "num", q: "Một ô tô chạy với tốc độ 72 km/h (20 m/s) thì người lái thấy vật cản phía trước. Từ lúc thấy đến lúc đạp phanh mất 1,5 giây, xe vẫn chạy với tốc độ đó; từ lúc phanh đến khi dừng hẳn, xe đi thêm 32 m. Từ lúc người lái thấy vật cản tới khi xe dừng, xe đi được bao nhiêu mét?", ans: 62, unit: "m",
         x: "Trong 1,5 giây trước khi phanh, xe đi 20 × 1,5 = 30 (m). Cộng quãng đường phanh 32 m: 30 + 32 = 62 (m).", lv: 3 },
       { topic: "Hệ thống phanh và an toàn khi tham gia giao thông", type: "mc", q: "Đang lái xe, chị Hà thấy đèn cảnh báo của hệ thống phanh chính bật sáng. Chị đạp thử thì bàn đạp nhẹ bất thường, xe phanh kém. Chị nên làm gì?",
-        o: ["Dừng xe ở chỗ an toàn và cho sửa chữa ngay", "Lái tiếp về nhà rồi mới kiểm tra", "Tắt đèn cảnh báo để khỏi bị phân tâm", "Chạy nhanh hơn để sớm tới được chỗ sửa xe gần nhất"],
+        o: ["Tấp xe vào lề, dừng hẳn và cho sửa chữa ngay", "Lái tiếp về nhà rồi mới kiểm tra", "Tắt đèn cảnh báo để khỏi bị phân tâm", "Chạy nhanh hơn để sớm tới được chỗ sửa xe gần nhất"],
         x: "Đèn cảnh báo sáng thì phải đạp thử phanh xem bàn đạp có nhẹ bất thường, phanh có ăn không. Bàn đạp nhẹ, phanh kém thì phải dừng xe và sửa chữa ngay; nếu vẫn bình thường thì đưa xe đi kiểm tra sớm nhất có thể.", lv: 3 }
     ]
   },
@@ -286,11 +286,11 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Mỗi máy cơ khí động lực gồm rất nhiều chi tiết, cụm chi tiết do các ngành cơ khí, vật liệu, điện và điện tử làm ra; các ngành hỗ trợ đó cũng lớn lên theo, góp phần tăng giá trị sản phẩm công nghiệp và tiềm lực an ninh, quốc phòng.", lv: 1 },
       { topic: "Đại cương, nguyên lí làm việc của động cơ đốt trong", type: "mc", q: "Mô men có ích M_e của động cơ đốt trong đặc trưng cho điều gì?",
         o: ["Khả năng chịu tải tức thời", "Lượng nhiên liệu động cơ tiêu thụ mỗi giờ", "Nhiệt lượng nhiên liệu cung cấp mỗi giây", "Thể tích công tác của mỗi xi lanh"],
-        x: "Mô men có ích là mô men xoắn làm quay trục khuỷu, cho biết khả năng chịu tải tức thời của động cơ. Lượng nhiên liệu mỗi giờ (G_nl), nhiệt lượng mỗi giây (Q) và thể tích công tác (V_s) là các đại lượng khác.", lv: 1 },
+        x: "Mô men có ích là mô men xoắn mà động cơ đưa ra ở trục khuỷu, cho biết khả năng chịu tải tức thời của động cơ. Lượng nhiên liệu mỗi giờ (G_nl), nhiệt lượng mỗi giây (Q) và thể tích công tác (V_s) là các đại lượng khác.", lv: 1 },
       { topic: "Đại cương, nguyên lí làm việc của động cơ đốt trong", type: "mc", q: "Một chiếc xe máy cổ chạy bằng động cơ xăng hai kì không có xu páp. Các cửa nạp, quét, thải trên thành xi lanh được đóng, mở nhờ đâu?",
         o: ["Pít tông khi chuyển động lên, xuống", "Trục cam và con đội đặt trong thân máy", "Bugi khi bật tia lửa điện", "Van hằng nhiệt của két nước"],
         x: "Ở động cơ 2 kì, pít tông chuyển động lên, xuống trong xi lanh lần lượt che hay để hở các cửa trên thành xi lanh, nên làm luôn việc đóng, mở các cửa; động cơ không cần xu páp, trục cam.", lv: 2 },
-      { topic: "Đại cương, nguyên lí làm việc của động cơ đốt trong", type: "num", q: "Mỗi xi lanh của một động cơ xăng có đường kính D = 86 mm, hành trình pít tông S = 86 mm. Thể tích công tác của động cơ là 1 998 cm³. Lấy π = 3,14, động cơ có bao nhiêu xi lanh?", ans: 4, unit: "xi lanh",
+      { topic: "Đại cương, nguyên lí làm việc của động cơ đốt trong", type: "num", q: "Động cơ xăng của một ô tô con có thể tích công tác (dung tích) 1 998 cm³, gồm các xi lanh giống nhau, mỗi xi lanh có đường kính D = 86 mm, hành trình pít tông S = 86 mm. Lấy π = 3,14, động cơ này có bao nhiêu xi lanh?", ans: 4, unit: "xi lanh",
         x: "Thể tích công tác một xi lanh V_s = (π × D² : 4) × S = (3,14 × 8,6² : 4) × 8,6 ≈ 499,3 (cm³). Số xi lanh i = 1 998 : 499,3 ≈ 4.", lv: 3 },
       { topic: "Các cơ cấu, các hệ thống trong động cơ đốt trong", type: "mc", q: "Đầu to của thanh truyền được lắp với chi tiết nào?",
         o: ["Chốt khuỷu của trục khuỷu", "Chốt pít tông ở thân pít tông", "Trục cam của cơ cấu phối khí", "Đỉnh pít tông"],
