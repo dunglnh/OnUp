@@ -376,7 +376,7 @@ const CHECKS = [
     q.o.forEach((o) => assert.ok(/^hướng (?:sáng|trọng lực|nước|hoá|tiếp xúc) (?:dương|âm)$/.test(o) || UNG_DONG.includes(o), "lựa chọn là tên một kiểu hướng động, ứng động: " + o));
     return "hướng " + tacNhan(q.q) + (/tránh xa/.test(q.q) ? " âm" : " dương"); } },
   { id: "sh2", has: "giúp con vật thôi phản ứng với một kích thích vô hại", right: (q) => { q.o.forEach((o) => assert.ok(TAP_TINH.hoc[o.toLowerCase()], "lựa chọn là một hình thức học tập: " + o)); return hoa(hinhThucHoc(q.q)); } },
-  { id: "sh2", has: "Anh Lâm dạy chú chó con đi vệ sinh đúng chỗ", right: (q) => { q.o.forEach((o) => assert.ok(TAP_TINH.hoc[o.toLowerCase()], "lựa chọn là một hình thức học tập: " + o)); return hoa(hinhThucHoc(q.q)); } },
+  { id: "sh2", has: "thưởng cho chú ngựa một miếng cà rốt", right: (q) => { q.o.forEach((o) => assert.ok(TAP_TINH.hoc[o.toLowerCase()], "lựa chọn là một hình thức học tập: " + o)); return hoa(hinhThucHoc(q.q)); } },
   { id: "sh2", has: "sơ đồ các bộ phận của một cung phản xạ", right: (q) => {
     const c = docThangBac(q.svg, "cung phản xạ"), k = c.indexOf("(?)"); assert.equal(c.length, CUNG_PHAN_XA.length, "đủ năm bộ phận");
     c.forEach((t, i) => i === k || assert.ok(CUNG_PHAN_XA[i].includes(t), "ô " + (i + 1) + " đúng thứ tự của cung phản xạ: " + t));

@@ -27,8 +27,8 @@ const BASE = process.env.BASE_URL || "http://localhost:8000";
 /* Dữ liệu của app nạp trong node (như run.sh): lịch mặc định và danh mục đề, cho kiểm tra "tài khoản cũ nhận lịch mới". */
 const loadData = (f) => { const c = { window: {} }; c.window.window = c.window; require("vm").runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8"), c); return c.window; };
 const SEED_EVENTS = loadData("data/calendar-2026-2027.js").ONTAP_SEED_EVENTS, SEED_BANK_IDS = loadData("data/banks/index.js").ONTAP_SEED_BANKS.map((b) => b.id);
-/* Khối đang bật (active: true trong data/grades.js; lớp 9 bật ở Phiên RS9, lớp 12 ở Phiên RS12, lớp 5 ở Phiên RS5, lớp 7 ở Phiên RS7, lớp 8 ở Phiên RS8, lớp 10 ở Phiên RS10). Bật thêm khối thì thêm vào đây cùng lúc (tests/e2e.js cũng có ON). */
-const ON = [4, 5, 6, 7, 8, 9, 10, 12];
+/* Khối đang bật (active: true trong data/grades.js; lớp 9 bật ở Phiên RS9, lớp 12 ở Phiên RS12, lớp 5 ở Phiên RS5, lớp 7 ở Phiên RS7, lớp 8 ở Phiên RS8, lớp 10 ở Phiên RS10, lớp 11 ở Phiên RS11). Bật thêm khối thì thêm vào đây cùng lúc (tests/e2e.js cũng có ON). */
+const ON = [4, 5, 6, 7, 8, 9, 10, 11, 12];
 const ALL_TAB = ON.length === 2 ? "Cả hai khối" : "Mọi khối"; // tab đầu của lịch thi khi có nhiều khối
 // chữ "Lớp …" của khối chưa bật: không được hiện ở đâu (Lịch các khối mới)
 const HIDDEN_GRADE = `Lớp (${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((g) => !ON.includes(g)).join("|")})(,|$)`;
@@ -1014,10 +1014,16 @@ async function run(browser, scheme) {
   await qo.evaluate(() => { Store.removeEvent("vao10-2027"); return Store.flush(); });
   await qo.reload(); await qo.waitForSelector("#kids"); await wait(qo, 500);
   c.lich.removed = { n: oldRows().length, vao10: !!oldRow("vao10-2027") };
+  /* Từ Phiên RS11 (bật lớp 11) lịch mặc định không còn kì thi riêng của khối chưa bật (lớp 1–3 chỉ có trong mốc năm học): thêm một kì thi giả
+     của lớp 3 (tài khoản không có hồ sơ con lớp 3) để thử tab Lịch thi không hiện kì thi của khối chưa bật, như bước “default calendar reaches
+     old data” của tests/e2e.js. Dòng này xóa cùng tài khoản khi xong. */
+  await qo.evaluate(() => { Store.upsertEvent({ id: "thu-l3", title: "Kiểm tra thử", kind: "thi-khac", grades: [3], start: "2027-03-10", end: "2027-03-10", tentative: true }); return Store.flush(); });
   await qo.goto(BASE + "/#/admin/events"); await qo.waitForSelector("#parentCal");
   c.lich.cal = await qo.evaluate(([re, ON]) => ({ tabs: [...document.querySelectorAll(".tabs")].map((t) => [...t.children].map((b) => b.textContent.replace(/\s+/g, " ") + (b.getAttribute("aria-pressed") === "true" ? "*" : "")).join()).join(" / "),
     n: document.querySelectorAll("[data-ev]").length, shown: Store.events().filter((e) => e.grades.some((g) => ON.includes(g))).length, all: Store.events().length,
-    hidden: [...document.querySelectorAll("[data-ev] .t b")].some((b) => new RegExp(re).test(b.textContent)) }), [HIDDEN_GRADE, ON]);
+    hidden: [...document.querySelectorAll("[data-ev] .t b")].some((b) => new RegExp(re).test(b.textContent)),
+    fake: [!!Store.event("thu-l3"), !!document.querySelector('[data-ev="thu-l3"]')].join() }), [HIDDEN_GRADE, ON]);
+  c.lich.cal.fakeServer = !!oldRow("thu-l3");
   await shot(qo, "c15b-lich-tai-khoan-cu");
   await oldDev.close();
   be.T.exam_events = be.T.exam_events.filter((x) => x.family_id !== oldFam.id); be.T.families = be.T.families.filter((f) => f.id !== oldFam.id); be.users.delete(oldUser.id);
@@ -1545,7 +1551,7 @@ async function run(browser, scheme) {
       && c.lich.synced && c.lich.keysN === SEED_EVENTS.reduce((a, e) => a + e.grades.length, 0) && c.lich.after.gk1 === "2026-11-04,2026-11-06,false" && !c.lich.after.ioeQg
       && c.lich.after.tet === "4,1,2,3,5,7,8,9,10,11,12" && c.lich.after.kg === "4,6,1,2,3,5,7,8,9,10,11,12" && c.lich.after.hk1 === "2027-01-18" && c.lich.after.vao10 && c.lich.after.l12
       && c.lich.after.inApp === SEED_EVENTS.length - 1 && c.lich.again.n === SEED_EVENTS.length - 1 && c.lich.again.seen === c.lich.keysN && c.lich.removed.n === SEED_EVENTS.length - 2 && !c.lich.removed.vao10
-      && c.lich.cal.tabs === "Các con,Lịch thi*,Cài đặt / " + [ALL_TAB + "*"].concat(ON.map((g) => "Lớp " + g)).join() && c.lich.cal.n === c.lich.cal.shown && c.lich.cal.all > c.lich.cal.shown && !c.lich.cal.hidden,
+      && c.lich.cal.tabs === "Các con,Lịch thi*,Cài đặt / " + [ALL_TAB + "*"].concat(ON.map((g) => "Lớp " + g)).join() && c.lich.cal.n === c.lich.cal.shown && c.lich.cal.all > c.lich.cal.shown && !c.lich.cal.hidden && c.lich.cal.fake === "true,false" && c.lich.cal.fakeServer,
     "UX20: con lớp 12 chọn môn ở trang Tài khoản (chạm là lưu lên máy chủ), Phụ huynh sửa, chọn môn ở form hồ sơ (sửa, thêm); máy chủ chưa chạy cap-nhat-ux20.sql thì không có thẻ Môn học, lời nhắc chọn môn, không báo lỗi":
       !!c.ux20.old && c.ux20.old.form === "không có" && !c.ux20.old.ready && c.ux20.old.row && !c.ux20.old.hint && !c.ux20.old.box && !/lỗi|chưa nhận|không lưu/i.test(c.ux20.old.toast)
       && c.ux20.ready && c.ux20.hint && c.ux20.toasts.length === 6 && c.ux20.toasts.every(Boolean) && c.ux20.server && !c.ux20.after.hint && c.ux20.after.more === "Môn khác · 3 môn"

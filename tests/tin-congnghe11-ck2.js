@@ -16,7 +16,7 @@
 // “(?)” là chi tiết khác của chính hệ thống ghi trên sơ đồ của sách, CT_THUY_LUC, CT_KHI_NEN, không có trên sơ đồ của câu); bảng số răng của
 // hộp số đọc lại, tỉ số truyền tính lại (i = n₁ : n₂ = Z₂ : Z₁; tay số thấp tỉ số truyền lớn); dung tích xi lanh (V_s = πD²/4 × S, V_H = V_s × i,
 // Bài 18), quãng đường dừng xe, quãng đường phanh tính lại; tên bộ phận, hệ thống tra bảng theo sách in năm 2026 (CAU_TAO_O_TO, NHIEM_VU_TL,
-// DAN_HOI, TREO, LAI, PHANH_LOAI, CO_CAU_PHANH, BANH_XE, DAO_LOP).
+// DAN_HOI, TREO, LAI, PHANH_LOAI, CO_CAU_PHANH, BANH_XE, LOAI_TREO).
 // Rồi: chữ (số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân ngoài mã SQL; dấu thanh kiểu sách; không đơn vị hành chính cũ), lời dặn (X86:
 // phạm vi, phần riêng của định hướng, trường học sách khác; một đến ba câu, hai đề cùng một lời dặn), môn, lịch thi và phạm vi của ck2-l11 (phạm vi,
 // trọng tâm ghi đúng số bài), mức độ và ma trận 10 – 8 – 7 (phần ôn đúng chữ chủ đề của kho giữa kì II; chủ đề mới là tên các bài nối bằng “. ” theo
@@ -334,9 +334,10 @@ const LI_HOP = { "đạp bàn đạp": "ngắt", "nhả bàn đạp": "nối" };
 const DAN_HOI = { "ô tô con": "Lò xo xoắn", "ô tô tải": "Nhíp lá", "ô tô khách": "Bóng khí nén" };
 const TREO = { "Bộ phận đàn hồi": "nối đàn hồi bánh xe với thân xe", "Bộ phận giảm chấn": "tạo lực cản, dập tắt nhanh dao động của bánh xe và thân xe",
   "Bộ phận liên kết": "các thanh đòn và khớp nối, truyền phản lực của mặt đường theo phương dọc, phương ngang lên thân xe" };
-// cấu tạo bánh xe (Bài 23, tr. 121–122); cách đảo lốp phổ biến nhất (Hình 23.8)
+// cấu tạo bánh xe (Bài 23, tr. 121–122)
 const BANH_XE = { "Vành": "liền đĩa, giữ lốp", "Lốp": "cao su nhiều lớp: lớp sợi mành, tanh lốp, lớp hoa lốp", "Van khí": "bơm khí nén vào không gian giữa lốp và vành" };
-const DAO_LOP = { "trước bên phải": "sau bên trái", "trước bên trái": "sau bên phải" };
+// hai loại hệ thống treo (Bài 23, tr. 123, Hình 23.5)
+const LOAI_TREO = { "độc lập": "mỗi bánh xe treo riêng vào thân xe, thường gặp trên ô tô con", "phụ thuộc": "hai bánh cùng gắn trên một dầm cầu, thường gặp trên ô tô tải" };
 // hệ thống lái: các bộ phận và vai trò (Bài 24, tr. 125–126)
 const LAI = { "Cơ cấu lái": "tạo ra tỉ số truyền chính của hệ thống lái", "Dẫn động lái": "vành lái, các trục nối bằng khớp các đăng, các thanh đòn",
   "Trợ lực lái": "giảm nhẹ lực người lái tác dụng lên vành lái" };
@@ -445,12 +446,14 @@ const CHECKS = [
     assert.deepEqual(r.dong, can, "đặt WHERE trước ORDER BY thì chạy đúng");
     return motLuaChon(q, (o) => o === "WHERE phải viết trước ORDER BY"); } },
   { id: "ti2", has: "công ti du lịch chạy để tạo bảng tour", right: (q) => { const [tao, them] = tachCau(docKhungSql(q.svg)), t = taoBang(tao), tr = Object.fromEntries(t.truong.map((x) => [x[0], x]));
-    const [, n] = /^VARCHAR\((\d+)\)$/.exec(tr.TenTour[1]), [dai] = so(q.o[0], "dài # kí tự"), [ngay] = so(q.o[1], "số ngày #"), [extra] = cacCau(q.o[3]), [, ma] = /VALUES \('(\w+)'/.exec(extra);
-    assert.ok(/không quá n/.test(KIEU_SQL["VARCHAR(n)"]) && tr.MaTour[2] > 0, "MaTour là khoá chính"); assert.equal(KIEU_SQL[tr.SoNgay[1]], "số nguyên", "SoNgay kiểu số nguyên");
+    const [ngay] = so(q.o[1], "số ngày #"), [extra] = cacCau(q.o[3]), [, ma] = /VALUES \('(\w+)'/.exec(extra), [, thuTu] = /thứ tự các trường ([\w, ]+)\./.exec(q.o[0]);
+    assert.ok(tr.MaTour[2] > 0, "MaTour là khoá chính"); assert.equal(KIEU_SQL[tr.SoNgay[1]], "số nguyên", "SoNgay kiểu số nguyên");
+    // ý a: thứ tự trường ghi ở ý a là thứ tự khai báo trong CREATE TABLE, mỗi bộ giá trị của câu INSERT có mã (xâu), tên (xâu), số ngày (số nguyên)
+    const bo = [...them.matchAll(/\('([^']*)', '([^']*)', (\d+)\)/g)], dungThuTu = thuTu.split(", ").join() === t.truong.map((x) => x[0]).join() && bo.length === 2;
     const r = ketQua([], [tao, them, "SELECT * FROM tour;"]), loi = chaySql([], [tao, them, extra]).loi;
     assert.ok(r.dong.some((d) => d[0] === ma), "mã " + ma + " đã có trong bảng");
-    return yTheo(q, ["TenTour lưu được tên tour dài", "SoNgay lưu được số ngày", "bảng tour có hai dòng", "trùng khoá chính"], [
-      dai <= +n, Number.isInteger(ngay), r.dong.length === 2, /UNIQUE/.test(loi || "")]); } },
+    return yTheo(q, ["theo đúng thứ tự các trường", "SoNgay lưu được số ngày", "bảng tour có hai dòng", "trùng khoá chính"], [
+      dungThuTu, Number.isInteger(ngay), r.dong.length === 2, /UNIQUE/.test(loi || "")]); } },
   { id: "ti2", has: "Bảng thamquan trong hình", right: (q) => { const bs = docBangDL(q.svg), cs = cacCau(q.q), r = ketQua(bs, cs, "thamquan");
     return r.xem.length; } },
   { id: "ti2", has: "Bảng baoduong(MaPhieu, BienSo, Ngay)", right: (q) => { const [, ngay] = /trước ngày (\d+)\/(\d+)\/(\d+)/.exec(q.q) && /trước ngày ([\d/]+)/.exec(q.q), [d, th, n] = ngay.split("/").map(Number);
@@ -489,14 +492,18 @@ const CHECKS = [
     const vs = VS(pi, D / 10, S / 10), i = Math.round(V / vs); assert.ok(Math.abs(V / vs - i) < 0.01, "dung tích chia hết cho thể tích một xi lanh"); coX(q, vn(vs, 1) + " (cm³)"); return i; } },
   { id: "cn2", has: "sơ đồ hệ thống truyền lực của một ô tô tải nhẹ", right: (q) => { const k = docSoDoDoc(q.svg), day = ["Động cơ", ...TRUYEN_LUC.map(chu1), "Bánh xe chủ động"];
     assert.deepEqual(k, day, "sơ đồ đúng thứ tự các bộ phận theo sách"); const vt = (s) => k.findIndex((x) => x.toLowerCase().startsWith(s));
-    return yTheo(q, ["Li hợp đứng đầu", "Các bán trục đưa mô men từ bộ vi sai", "Trục các đăng nhận mô men từ truyền lực chính", "Đạp hết bàn đạp li hợp"], [
-      vt("li hợp") === 1, vt("bán trục") === vt("truyền lực chính") + 1 && vt("bánh xe chủ động") === vt("bán trục") + 1,
-      vt("truyền lực chính") < vt("trục các đăng") && vt("trục các đăng") < vt("hộp số"), LI_HOP["đạp bàn đạp"] !== "ngắt"]); } },
+    const [, chuSo] = /chỉ phải đi qua (\S+) bộ phận/.exec(q.o[3]), soKhoi = ["hai", "ba", "bốn", "năm", "sáu"].indexOf(chuSo) + 2; // số khối nằm giữa động cơ và bánh xe chủ động trên sơ đồ
+    assert.ok(soKhoi >= 2, "đọc được số bộ phận ở ý d");
+    return yTheo(q, ["phải qua hộp số rồi mới tới trục các đăng", "Các bán trục đưa mô men từ bộ vi sai", "Truyền lực chính và bộ vi sai nằm giữa li hợp và hộp số", "chỉ phải đi qua"], [
+      vt("hộp số") < vt("trục các đăng"), vt("bán trục") === vt("truyền lực chính") + 1 && vt("bánh xe chủ động") === vt("bán trục") + 1,
+      vt("li hợp") < vt("truyền lực chính") && vt("truyền lực chính") < vt("hộp số"), k.length - 2 === soKhoi]); } },
   { id: "cn2", has: "tỉ số truyền của hộp số là 1,5", right: (q) => { const [i] = so(q.q, "tỉ số truyền của hộp số là #"), [z1] = so(q.q, "truyền lực chính có # răng"), [z2] = so(q.q, "bị động có # răng"), [n] = so(q.q, "Động cơ quay # vòng/phút");
     coX(q, "= " + vn(TI_SO(z1, z2)) + ".", vn(i * TI_SO(z1, z2))); return n / (i * TI_SO(z1, z2)); } },
-  { id: "cn2", has: "gồm các thanh đòn, khớp nối", right: (q) => motLuaChon(q, (o) => o in TREO && /thanh đòn/.test(TREO[o])) },
+  { id: "cn2", has: "theo phương dọc thân xe", right: (q) => motLuaChon(q, (o) => o in TREO && /phương dọc/.test(TREO[o])) },
   { id: "cn2", has: "Gần đây ô tô của chú Tâm", essay: (q) => { coThang(q, "hệ thống lái", "trợ lực lái", "góc đặt bánh xe", "áp suất lốp", "đảo lốp", "độ rơ lỏng"); coX(q, "Bài gợi ý", "góc đặt bánh xe"); } },
-  { id: "cn2", has: "Cơ cấu phanh thông dụng", right: () => chu1(CO_CAU_PHANH.join(" và ")) },
+  { id: "cn2", has: "tấm kim loại tròn, phẳng quay cùng bánh xe", right: (q) => { // má phanh kẹp hai mặt một đĩa quay cùng bánh xe: cơ cấu phanh đĩa
+    q.o.filter((o) => CO_CAU_PHANH.includes(o.toLowerCase())).length === 2 || assert.fail("lựa chọn có cả hai cơ cấu phanh thông dụng");
+    return chu1(CO_CAU_PHANH.find((c) => /đĩa/.test(c))); } },
   { id: "cn2", has: "từ bàn đạp tới cơ cấu phanh đĩa", right: (q) => { const k = docSoDoDoc(q.svg), r = oHoi(k, PHANH_THUY_LUC);
     // lựa chọn sai là chi tiết khác của chính hệ thống phanh thuỷ lực, đứng ở chỗ khác (không phải bộ phận của phanh khí nén ở câu kia)
     assert.ok(q.o.every((o) => CT_THUY_LUC.includes(o)) && q.o.slice(1).every((o) => !k.some((x) => x === o || x.startsWith(o + " ")) && !CT_KHI_NEN.includes(o)), "lựa chọn là chi tiết của phanh thuỷ lực, lựa chọn sai không có trên sơ đồ"); return r; } },
@@ -505,7 +512,8 @@ const CHECKS = [
   // Công nghệ, câu riêng của đề ngẫu nhiên
   { id: "cnr", has: "khoảng trống giữa lốp và vành", right: (q) => { q.o.filter((o) => o in BANH_XE).length >= 2 || assert.fail("lựa chọn có bộ phận của bánh xe");
     return motLuaChon(q, (o) => /bơm khí nén/.test(BANH_XE[o] || "")); } },
-  { id: "cnr", has: "đảo vị trí bốn lốp", right: (q) => { const [, vt] = /đang ở vị trí (.+?) được chuyển/.exec(q.q); return chu1(DAO_LOP[vt]); } },
+  { id: "cnr", has: "sập xuống ổ gà", right: (q) => { // bánh này lên xuống không kéo theo bánh kia: mỗi bánh treo riêng
+    coX(q, "treo riêng"); return motLuaChon(q, (o) => o === "Hệ thống treo " + Object.keys(LOAI_TREO).find((k) => /treo riêng/.test(LOAI_TREO[k]))); } },
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -700,9 +708,19 @@ const CUM_CHUNG = new Set(["cơ sở dữ", "sở dữ liệu", "hệ cơ sở",
 // liệu học bạ” (ti1#23), “… cho cơ sở dữ liệu” ở câu giữa kì II, không nói công việc nào của nhà quản trị là bảo đảm tài nguyên; “bộ điều khiển”:
 // bộ điều khiển phun của hệ thống phun xăng và bộ điều khiển điện tử của hộp số tự động là hai bộ phận khác nhau ở hai câu khác chủ đề; “bộ vi
 // sai”: tên một khối của sơ đồ truyền lực (cn2#10), không nói bộ phận nào cho hai bánh quay khác tốc độ, cả bốn lựa chọn của cn1#9 đều có trên sơ
-// đồ; “đĩa ma sát”: ý a, b của cn1#11 chỉ gọi tên đĩa ma sát của li hợp, không nói li hợp bị trượt khi đĩa mòn.
-const DA_XEM = ["ti1#23 → ti1#21: cho cơ sở", "gk2-ti2#21 → ti1#21: cho cơ sở", "cn2#8 → cn1#7: bộ điều khiển", "cn2#10 → cn1#9: bộ vi sai",
-  "cn1#7 → cn2#8: bộ điều khiển", "cn1#11 → cn2#14: đĩa ma sát"];
+// đồ.
+const DA_XEM = ["ti1#23 → ti1#21: cho cơ sở",
+  // tên thuộc tính “tính bảo mật và an toàn”: gk2-ti2#7 nói về chặn xem trái phép, ti2#2 về lấy lại dữ liệu khi có sự cố; câu này không nói ý của câu kia
+  "gk2-ti2#7 → ti2#2: tính bảo mật", "gk2-ti2#7 → ti2#2: bảo mật và", "gk2-ti2#7 → ti2#2: mật và an", "gk2-ti2#7 → ti2#2: và an toàn",
+  "ti2#2 → gk2-ti2#7: tính bảo mật", "ti2#2 → gk2-ti2#7: bảo mật và", "ti2#2 → gk2-ti2#7: mật và an", "ti2#2 → gk2-ti2#7: và an toàn",
+  "cn2#8 → cn1#7: bộ điều khiển", "cn2#10 → cn1#9: bộ vi sai",
+  // tên một khối của sơ đồ xe tải dẫn động bánh sau; sơ đồ không nói xe dẫn động cầu trước có hay không có trục các đăng (cn1#13, lượt rà RS11)
+  "cn2#10 → cn1#13: trục các đăng",
+  "cn1#7 → cn2#8: bộ điều khiển",
+  // tên cơ cấu phanh đĩa ở đề bài hai câu kia; cn2#20 hỏi nhận ra cơ cấu qua hình dạng (lượt rà RS11)
+  "cn1#22 → cn2#20: phanh đĩa", "cn2#22 → cn2#20: phanh đĩa",
+  // bugi nêu theo việc bật tia lửa, không nói chỗ lắp trên nắp máy (gk2-cn2#13)
+  "cn1#3 → gk2-cn2#13: bugi", "cn1#4 → gk2-cn2#13: bugi"];
 // tên riêng nhiều chữ: mỗi tên tính là một từ khi so với chữ của sách và của kho khác
 const GOP = ["Kết nối tri thức", "Khoa học máy tính", "Tin học ứng dụng", "Công nghệ cơ khí", "Công nghệ chăn nuôi", "Hệ thống thông tin", "Công nghệ phần mềm",
   "Sao Mai", "Hải Âu", "Phượng Đỏ", "Bạch Đằng", "Tài chính ngân hàng", "Hạ Long", "Sa Pa", "Kim Đồng", "Lê Lợi", "Lê Quý Đôn", "Chu Văn An", "Nguyễn Du",
