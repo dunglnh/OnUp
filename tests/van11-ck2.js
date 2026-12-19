@@ -16,7 +16,7 @@
 //   (trục số, chiều cao cột khớp số ở đỉnh cột), biểu đồ tròn (góc từng phần khớp số %), bảng (chữ của từng ô), sơ đồ Venn (chữ ở phần riêng
 //   hay phần chung), sơ đồ ô và mũi tên (đường đi theo chiều mũi tên), biểu đồ thời gian (các mốc cách nhau đúng theo số năm), sơ đồ cây;
 // – tiếng Việt: câu đối (DOI: hai vế cùng số tiếng, các cặp sóng đôi theo vị trí), câu thường (THUONG), khuôn lặp lại ở đầu các vế, cụm kết
-//   hợp bất thường (KET_HOP), đảo từ tượng thanh lên đầu câu (TUONG_THANH); cách giải thích nghĩa của từ theo bảng (YEU_TO, DUNG_YT: nghĩa
+//   hợp bất thường (KET_HOP; «hong» đi với vật bị ướt là cách nói thường: HONG_VAT); cách giải thích nghĩa của từ theo bảng (YEU_TO, DUNG_YT: nghĩa
 //   từng yếu tố; DONG, TRAI: từ đồng nghĩa, trái nghĩa; LOAI: loại chung của lời giải thích bằng khái niệm; DE_HIEU, VAN_CANH);
 // rồi CHECKS tính lại đáp án từng câu (mỗi câu chấm tự động khớp đúng một mục theo chữ của đề bài; câu đúng/sai 4 ý tính từng ý). Kiểm tra ma
 // trận (ôn Bài 6, 7 mỗi bài [1, 1, 1] đúng chữ chủ đề của kho giữa kì II; trọng tâm Bài 8, 9 mỗi bài [2, 2, 2]; mỗi đề cố định một đoạn 3 câu
@@ -175,7 +175,7 @@ const capDoi = (id) => { const dt = dongTho(id), ra = []; dt.forEach((l, i) => {
 }
 
 /* ---------- kí người soạn viết ---------- */
-const KI = { "gio-chuong": "tản văn", "day-boi": "truyện kí" };
+const KI = { "meo-tam-the": "tản văn", "day-boi": "truyện kí" };
 const DOAN_DINH = /Tôi không biết|như thể/;
 const nam = (id) => (doan(id).match(/\b(19|20)\d\d\b/g) || []).map(Number);
 Object.entries(KI).forEach(([id, the]) => {
@@ -207,7 +207,7 @@ assert.equal(deMuc("cuc-quang").length, 3, "cuc-quang: ba đề mục"); deMuc("
 // mốc năm của văn bản về xe đạp: «Ba năm sau, năm 1888» tính lại từ năm 1885
 { const y = namDauDoan("xe-dap"); assert.deepEqual(y, [1817, 1860, 1870, 1885, 1888], "xe-dap: các mốc"); assert.equal(1885 + 3, 1888); coTrong("xe-dap", "Ba năm sau, năm 1888"); }
 // văn bản nghị luận: luận đề sau «Theo tôi» ở đoạn đầu; các từ ngữ đánh dấu luận điểm theo thứ tự, mỗi từ mở đầu một đoạn
-const NL = { "de-mai-tinh": ["Trước hết", "Hơn nữa", "Tuy vậy"], "hanh-dong-nho": ["Trước hết", "Thứ hai", "Thứ ba", "Dĩ nhiên"], "tu-choi": ["Trước hết", "Mặt khác"] };
+const NL = { "de-mai-tinh": ["Trước hết", "Hơn nữa", "Tuy vậy"], "hanh-dong-nho": ["Trước hết", "Thứ hai", "Thứ ba", "Dĩ nhiên"], "dung-xem": ["Trước hết", "Bên cạnh đó"] };
 const luanDe = (id) => { const m = /Theo tôi, ([^.]+\.)/.exec(doanVan(id)[0]); assert.ok(m, id + ": đoạn đầu có «Theo tôi»"); return m[1].charAt(0).toUpperCase() + m[1].slice(1); };
 Object.entries(NL).forEach(([id, ds]) => {
   assert.ok(/\(người soạn viết\)$/.test(PSG[id].title), id + ": tên đoạn ghi người soạn viết");
@@ -407,9 +407,9 @@ const loaiCau = (s) => (cauDoi(s) ? "đối" : THUONG.includes(s) ? "thường" 
 const khuonDau = (s) => { const ve = s.replace(/[.!?]$/, "").split(", ").map((v) => tieng(v.toLowerCase())); assert.ok(ve.length >= 3, "câu lặp cấu trúc có từ ba vế"); let k = 0; while (ve.every((v) => v[k] && v[k] === ve[0][k])) k++; assert.ok(k >= 2, "các vế lặp chung một khuôn"); return ve[0].slice(0, k).join(" "); };
 // KET_HOP: cụm kết hợp bất thường trong câu (từ vốn nói về chất lỏng, chất bột dùng cho âm thanh)
 const KET_HOP = { "Tiếng ve đặc quánh cả buổi trưa hè.": { chu: "Tiếng ve", la: "đặc quánh" } };
-// đảo ngữ: từ tượng thanh đứng đầu dòng thơ, ngay sau là cụm danh từ mở đầu bằng «một», «mấy» (trật tự thường: cụm danh từ đứng trước)
-const TUONG_THANH = ["rì rào", "lao xao", "xào xạc"];
-const daoTuongThanh = (s) => { const t = thuong(s), w = TUONG_THANH.find((x) => t.startsWith(x + " ")); return !!w && /^(một|mấy) /.test(t.slice(w.length + 1)); };
+// «hong» (hơ cho khô bằng hơi nóng) đi với vật bị ướt là cách nói thường (HONG_VAT); đi với điều không cầm nắm được là kết hợp khác lẽ thường
+const HONG_VAT = ["đôi dép ướt"];
+const hongLa = (s) => { const m = /hong (?:lại|khô) (.+)\.$/.exec(s); return !!m && !HONG_VAT.includes(m[1]); };
 
 /* ---------- tiếng Việt: cách giải thích nghĩa của từ (Tri thức ngữ văn Bài 9) ---------- */
 // nghĩa các yếu tố Hán Việt (chỉ nghĩa có thật); nghĩa đúng của yếu tố trong từ đang xét
@@ -460,11 +460,13 @@ const CHECKS = [
     return tf(q, [[/Sự yên bình của nhà sư, của chim âu/, () => /ngủ yên/.test(dn[0]) && /chỉ có một người/.test(dn[1])], [/«Hắc dạ hà kì mê thất hiểu» có thể gợi/, () => pa[4] === "Hắc dạ hà kì mê thất hiểu," && /mãi chưa thấy sáng/.test(dn[2])],
       [/buồn rầu vì quần áo bị sương làm ướt/, () => !/Chẳng lo sương/.test(dn[3])], [/thất ngôn tứ tuyệt/, () => theTho(pa) === "Thất ngôn tứ tuyệt Đường luật"]]); } },
   // Bài 7: kí
-  { has: "dấu hiệu nào khiến bà của người viết biết", right: (q) => coTrong("gio-chuong", "hàng dừa ven kênh nghiêng hết về một phía", "lá khô kêu lạo xạo") && motLuaChon(q, /^Hàng dừa ven kênh nghiêng về một phía, lá khô kêu lạo xạo$/) },
-  { has: "Lời bà «Gió nó mượn nón con đi chơi Tết sớm đó.»", right: (q) => coTrong("gio-chuong", "«Gió nó mượn nón con đi chơi Tết sớm đó.»", "Câu nói ấy làm tôi nín ngay") && motLuaChon(q, /lời đùa hồn hậu, hóm hỉnh/) },
-  { has: "Những nhận định sau về chất tản văn của «Mùa gió chướng»", right: (q) => tf(q, [[/chiếc nón bị gió cuốn là chi tiết tự sự/, () => coTrong("gio-chuong", "gió giật mất chiếc nón lá của tôi")],
-    [/con số, số liệu khí tượng/, () => /\d/.test(doan("gio-chuong"))], [/Câu kết «Đó là lời nhắn từ một miền thương nhớ»/, () => cauCuoi("gio-chuong") === "Đó là lời nhắn từ một miền thương nhớ." && KI["gio-chuong"] === "tản văn"],
-    [/truyện hư cấu/, () => !KI["gio-chuong"]]]) },
+  { has: "buổi chiều con mèo thường ở đâu", right: (q) => coTrong("meo-tam-the", "Sáng, nó nằm trên bậu cửa sổ", "Trưa, nó chui xuống gầm bàn", "Chiều, nó ngồi trên nóc tủ, nhìn xuống cả nhà",
+    "Nó chẳng bao giờ chạy ra cổng mừng người") && motLuaChon(q, /^Ngồi trên nóc tủ, nhìn xuống cả nhà$/) },
+  { has: "Ý nghĩ «Tôi đoán trong mắt nó, tôi chỉ là một con mèo to xác", right: (q) => coTrong("meo-tam-the", "Tôi đoán trong mắt nó, tôi chỉ là một con mèo to xác, vụng về", "mang về cho người nó quý")
+    && motLuaChon(q, /^Người viết hóm hỉnh đặt mình vào chỗ con mèo/) },
+  { has: "Xét những nét riêng của tản văn trong «Con mèo tam thể»", right: (q) => tf(q, [[/^Chuyện con thạch sùng/, () => coTrong("meo-tam-the", "thấy ngay đầu giường một con thạch sùng nằm im")],
+    [/con số như cân nặng/, () => /\d/.test(doan("meo-tam-the"))], [/Câu kết «Sống với một con vật/, () => cauCuoi("meo-tam-the") === "Sống với một con vật, hoá ra, cũng là học cách đứng ở chỗ của kẻ khác mà nhìn." && KI["meo-tam-the"] === "tản văn"],
+    [/truyện hư cấu/, () => !KI["meo-tam-the"]]]) },
   { has: "khoảng bao nhiêu đứa trẻ biết bơi qua tay ông", right: (q) => coTrong("day-boi", "hơn tám trăm đứa trẻ đã biết bơi qua tay ông") && motLuaChon(q, /^Hơn tám trăm đứa trẻ$/) },
   { has: "Câu nói bỏ lửng «Hồi đó, giá có ai dạy nó bơi…»", right: (q) => coTrong("day-boi", "«Hồi đó, giá có ai dạy nó bơi…»", "đuối nước ngay ở khúc sông này") && motLuaChon(q, /^Nỗi đau mất em là lí do/) },
   { has: "Về cách viết đoạn truyện kí «Người dạy bơi ở bến sông»", right: (q) => { const dv = doanVan("day-boi");
@@ -495,7 +497,7 @@ const CHECKS = [
   { has: "vì sao cá heo không thể ngủ say như con người", right: (q) => coTrong("ca-heo", "mỗi lần hít vào, thở ra đều do chúng chủ động điều khiển") && motLuaChon(q, /^Vì chúng phải chủ động điều khiển/) },
   { has: "Ý chính của đoạn bắt đầu bằng «Vì thế, cá heo có một cách ngủ đặc biệt»", right: (q) => { const l = doanVan("ca-heo").find((x) => x.startsWith("Vì thế, cá heo có một cách ngủ đặc biệt")); assert.ok(/chỉ một nửa bộ não được nghỉ, nửa kia vẫn thức/.test(l) && /đổi phiên/.test(l)); return motLuaChon(q, /^Cá heo ngủ bằng cách cho từng nửa bộ não nghỉ luân phiên$/); } },
   { has: "Nhận xét nào đúng về cách tổ chức thông tin của văn bản viết về giấc ngủ", right: (q) => coTrong("ca-heo", "Vì sao?", "Vì thế,") && VBTT["ca-heo"] === "nhân quả" && motLuaChon(q, /^Nêu lí do trước/) },
-  { has: "các chuyên gia khuyên người ở tuổi 13 đến 18", right: (q) => coTrong("ngu-du-giac", "ở tuổi từ 13 đến 18, mỗi người nên ngủ khoảng 8 đến 10 giờ mỗi đêm") && motLuaChon(q, /^Khoảng 8 đến 10 giờ$/) },
+  { has: "ai đã thực hiện cuộc khảo sát về giờ ngủ", right: (q) => coTrong("ngu-du-giac", "câu lạc bộ Sức khoẻ học đường của Trường THPT Sông Mây hỏi 200 học sinh lớp 11") && motLuaChon(q, /^Câu lạc bộ Sức khoẻ học đường của trường$/) },
   { has: "Biểu đồ cột kèm theo văn bản có tác dụng gì", right: (q) => { assert.ok(PSG["ngu-du-giac"].svg && so("đoạn ngu-du-giac")); return motLuaChon(q, /^Giúp thấy ngay có bao nhiêu bạn ngủ chưa đủ giấc$/); } },
   { has: "Xét mục đích và quan điểm của người viết văn bản về giấc ngủ", right: (q) => tf(q, [[/nhằm thuyết phục học sinh ngủ đủ giấc/, () => coTrong("ngu-du-giac", "Câu lạc bộ đề nghị")], [/không hề bày tỏ quan điểm/, () => !coTrong("ngu-du-giac", "Ngủ đủ chẳng phải là lười")],
     [/Câu «Ngủ đủ chẳng phải là lười/, () => cauCuoi("ngu-du-giac") === "Ngủ đủ chẳng phải là lười; ngủ đủ là để học tốt hơn."], [/nêu cả nguyên nhân thiếu ngủ và cách khắc phục/, () => coTrong("ngu-du-giac", "Nguyên nhân thường gặp", "lập thời gian biểu")]]) },
@@ -524,14 +526,17 @@ const CHECKS = [
   { has: "Về chủ đề và hình thức của bài «Phong cảnh Hương Sơn»", right: (q) => { const n = soChu("huong-son");
     return tf(q, [[/Mọi câu trong bài đều dài bằng nhau, mỗi câu tám chữ/, () => n.every((x) => x === 8)], [/kể lại một trận chiến đấu/, () => /giặc|trận/.test(doan("huong-son"))],
       [/Chủ đề chính của bài là ca ngợi vẻ đẹp kì thú/, () => coTrong("huong-son", "Càng trông, phong cảnh càng yêu.")], [/Bên cạnh chủ đề chính, bài thơ còn gợi/, () => coTrong("huong-son", "Chừng giang sơn còn đợi ai đây?", "Nam vô Phật")]]); } },
-  { has: "Bằng chứng nào được dùng cho ý «từ chối giúp ta giữ thời gian", right: (q) => coTrong("tu-choi", "Một bạn nhận lời mọi lời rủ rê đi chơi trong tuần thi sẽ không còn đủ thời gian ôn bài.") && motLuaChon(q, /^Bạn nhận lời mọi cuộc rủ đi chơi trong tuần thi nên thiếu giờ ôn bài$/) },
-  { has: "chân thành đôi khi còn quý hơn một lời «có» miễn cưỡng.» có vai trò gì", right: (q) => cauCuoi("tu-choi") === "Một lời «không» chân thành đôi khi còn quý hơn một lời «có» miễn cưỡng." && motLuaChon(q, /^Khép lại bài bằng một nhận định cô đọng/) },
-  { has: "Đánh giá nào phù hợp nhất với cách lập luận của bài «Biết nói lời từ chối»", right: (q) => coTrong("tu-choi", "Từ chối không có nghĩa là lạnh lùng, ích kỉ.", "tuần thi", "rủ chép bài") && motLuaChon(q, /^Có lí lẽ, có tình huống gần gũi và lường trước cách hiểu sai$/) },
+  { has: "Bằng chứng nào được dùng cho ý «đứng xem còn khiến người gặp nạn thêm tủi hổ»", right: (q) => coTrong("dung-xem", "Bên cạnh đó, đứng xem còn khiến người gặp nạn thêm tủi hổ.",
+    "Bạn nhỏ hôm ấy về sau kể lại", "những ánh mắt nhìn mình như nhìn một trò lạ") && motLuaChon(q, /^Bạn nhỏ kể điều làm mình muốn khóc là bị nhìn như nhìn một trò lạ$/) },
+  { has: "nó nói rằng chuyện của người khác chẳng liên quan đến mình.» có vai trò gì", right: (q) => cauCuoi("dung-xem") === "Im lặng đứng xem cũng là một cách lên tiếng: nó nói rằng chuyện của người khác chẳng liên quan đến mình."
+    && /chỉ đứng xem/.test(luanDe("dung-xem")) && motLuaChon(q, /^Khép lại bài bằng một nghịch lí sắc gọn, khắc sâu luận đề$/) },
+  { has: "Đánh giá nào phù hợp nhất với cách lập luận của bài «Đừng chỉ đứng xem»", right: (q) => coTrong("dung-xem", "Giờ tan học, một bạn nhỏ ngã xe", "«hiệu ứng người ngoài cuộc»", "Cũng có người ngại: mình còn nhỏ, lỡ giúp sai thì sao?",
+    "giúp không nhất thiết là lao vào") && !/\d/.test(doan("dung-xem")) && motLuaChon(q, /^Mở bằng cảnh quen thuộc, có lí lẽ, bằng chứng/) },
   // tiếng Việt ôn: đối, lặp cấu trúc, phá vỡ quy tắc ngôn ngữ thông thường
   { has: "câu nào có hai vế đặt cân xứng, đối nhau từng cặp từ ngữ", right: (q) => motLuaChonF(q, (o) => loaiCau(o) === "đối") },
   { has: "bộ phận nào được nhắc lại ở đầu mỗi vế", right: (q) => { const k = khuonDau(trongNgoac(q)); return motLuaChonF(q, (o) => boNgoac(o) === k); } },
   { has: "Trong câu «Tiếng ve đặc quánh cả buổi trưa hè.»", right: (q) => { const kh = KET_HOP[trongNgoac(q)]; assert.ok(trongNgoac(q).startsWith(kh.chu + " " + kh.la)); return motLuaChonF(q, (o) => boNgoac(o) === kh.la); } },
-  { has: "Dòng thơ nào dưới đây cố ý đưa từ gợi âm thanh lên đầu câu", right: (q) => motLuaChonF(q, daoTuongThanh) },
+  { has: "cố ý ghép những từ ngữ vốn không đi với nhau", right: (q) => motLuaChonF(q, hongLa) },
   // phương tiện phi ngôn ngữ
   { has: "Một làng nghề làm gốm ghi lại số lượt khách", right: (q) => { const c = so("Một làng nghề làm gốm ghi lại số lượt khách").cot, m = c.reduce((a, b) => (b.v > a.v ? b : a)); q.o.forEach((o) => assert.ok(c.some((x) => "Năm " + x.ten === o))); return motLuaChonF(q, (o) => o === "Năm " + m.ten); } },
   { has: "so sánh việc học trực tiếp ở lớp với học trực tuyến", right: (q) => { const h = so("so sánh việc học trực tiếp ở lớp với học trực tuyến");

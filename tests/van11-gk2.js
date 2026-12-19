@@ -12,7 +12,8 @@
 // – tiếng Việt: lặp cấu trúc (LAP: các vế có trong câu, cùng khuôn; câu hỏi khuôn nào lặp lại: lựa chọn sai là phần chỉ có một lần trong
 //   câu), đối (DOI: hai vế cùng số tiếng, sóng đôi theo vị trí; vế đối của câu đối lặp chữ ở cùng vị trí như vế ra), câu không có hai biện
 //   pháp ấy (THUONG); phá vỡ quy tắc ngôn ngữ (PV: cụm kết hợp bất thường có trong câu;
-//   đảo ngữ: từ chỉ đặc điểm đứng đầu câu, trật tự thường tính lại được; nét nghĩa mới: «rất» đứng trước danh từ; dấu hai chấm không báo
+//   đảo ngữ: từ chỉ đặc điểm đứng đầu câu, trật tự thường tính lại được; nét nghĩa mới: «rất» đứng trước danh từ, từ chỉ hoạt động
+//   mang nghĩa mới trong câu (NGHIA_MOI: nghĩa vốn có là một lựa chọn sai); từ thường đi với từ ngữ chỉ gì (THUONG_DI); dấu hai chấm không báo
 //   hiệu lời dẫn, liệt kê; tách câu: dấu chấm tách một cụm ngắn ra thành câu riêng, ghép lại vẫn là một câu (TACH_CAU); lỗi kết hợp: hai nhận
 //   xét trái nghĩa về cùng một sự vật);
 // rồi CHECKS tính lại đáp án từng câu (mỗi câu chấm tự động khớp đúng một mục). Kiểm tra ma trận (hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi
@@ -253,7 +254,10 @@ const KET_HOP = { "Chiều nay, gió thổi xanh cả con đường làng.": "th
   "Cả xóm thơm lừng mùi lúa mới, thơm đến tận giấc ngủ của bọn trẻ.": "thơm đến tận giấc ngủ", "Tiếng ve rơi đầy sân trường.": "Tiếng ve rơi",
   "Nắng thắp vàng những mái ngói cũ.": "thắp vàng", "Cánh diều kéo cả bầu trời xuống thấp, sát những mái nhà.": "kéo cả bầu trời xuống thấp",
   "Chiều về, khói bếp vẽ những sợi nhớ lên mái nhà.": "vẽ những sợi nhớ", "Mùa thu đi qua, để lại trên cành một tiếng chim gầy.": "tiếng chim gầy",
-  "Nắng giòn tan trên những mái ngói đỏ.": "Nắng giòn tan", "Cánh đồng sau mưa xanh đến nao lòng người đi xa.": "xanh đến nao lòng" };
+  "Nắng giòn tan trên những mái ngói đỏ.": "Nắng giòn tan", "Cánh đồng sau mưa xanh đến nao lòng người đi xa.": "xanh đến nao lòng",
+  "Sáng sớm, bé ra vườn hái mấy tiếng chim về cho bà.": "hái mấy tiếng chim" };
+// cách kết hợp quen thuộc của từ đứng đầu cụm khác lẽ thường (câu hỏi «… thường đi với từ ngữ chỉ gì?»)
+const THUONG_DI = { "hái": "Hoa, quả, lá cây" };
 Object.entries(KET_HOP).forEach(([c, k]) => assert.ok(c.includes(k), `câu «${c}» có cụm «${k}»`));
 // câu nói theo lối thường (lựa chọn sai của các câu nhận ra cách nói khác lẽ thường, sáo mòn)
 const NOI_THUONG = ["Chiều nay, gió thổi mạnh trên con đường làng.", "Chiều nay, gió thổi bay mấy chiếc lá khô.", "Chiều nay, gió thổi từ cánh đồng vào làng.",
@@ -263,9 +267,11 @@ const NOI_THUONG = ["Chiều nay, gió thổi mạnh trên con đường làng."
 const DAC_DIEM = ["mênh mông", "xanh ngắt", "lặng lẽ"];
 const daoNgu = (s) => { const t = thuong(s); const d = DAC_DIEM.find((x) => t.startsWith(x + " ")); return d && /^(một|những) /.test(t.slice(d.length + 1)) ? d : null; };
 const tratTuThuong = (s) => { const d = daoNgu(s); const t = tieng(s), n = d.split(" ").length; return t.slice(n).join(" ").replace(/^./, (c) => c.toUpperCase()) + " " + t.slice(0, n).join(" ").toLowerCase(); };
-// nét nghĩa mới: «rất» đứng trước một danh từ (danh từ chung hay tên riêng) thay vì từ chỉ đặc điểm
-const DANH_TU = ["Tết", "Hà Nội"], TINH_TU = ["đông vui", "đông người"];
+// nét nghĩa mới: «rất» đứng trước một danh từ thay vì từ chỉ đặc điểm
+const DANH_TU = ["Tết"];
 const nghiaMoi = (s) => DANH_TU.find((d) => new RegExp("rất " + d + "([^\\p{L}]|$)", "u").test(s)) || null;
+// nét nghĩa mới của một từ chỉ hoạt động dùng cho sự vật khác lẽ thường: nghĩa vốn có (một lựa chọn sai) và nghĩa trong câu (đáp án)
+const NGHIA_MOI = { "Gió bấc mài mỏng những chiếc lá cuối mùa.": { tu: "mài", von: "Cọ xát vào đá cho sắc, cho nhẵn", moi: "Làm cho mỏng dần, khô dần đi theo ngày tháng" } };
 // dấu hai chấm: thường báo hiệu lời dẫn trực tiếp (sau từ nói năng), phần liệt kê (từ hai dấu phẩy), phần giải thích; dùng theo cách mới khi
 // không thuộc các trường hợp ấy
 const NOI_NANG = /(dặn|nói|hỏi|bảo|kể|rằng)$/;
@@ -376,7 +382,8 @@ const CHECKS = [
   { has: "Bà ngồi bên hiên, gom cả một buổi chiều", right: (q) => "«" + KET_HOP[trongNgoac(q)] + "»" },
   { has: "Câu thơ nào dưới đây dùng hình thức đảo ngữ", right: (q) => motLuaChonF(q, (o) => !!daoNgu(o)) },
   { has: "Tiếng chuông chùa ngân xa, mỏng như sương", right: (q) => { assert.equal(KET_HOP["Tiếng chuông chùa ngân xa, mỏng như sương."], "mỏng như sương"); return motLuaChon(q, /^Âm thanh nhẹ/); } },
-  { has: "Mẹ về: căn bếp sáng bừng", right: (q) => { assert.ok(haiChamMoi(trongNgoac(q))); return motLuaChon(q, /^Thay lời nối/); } },
+  { has: "Gió bấc mài mỏng những chiếc lá cuối mùa", right: (q) => { const c = trongNgoac(q), n = NGHIA_MOI[c]; assert.ok(n && c.includes(" " + n.tu + " ") && q.q.includes("«" + n.tu + "»"));
+    assert.ok(q.o.includes(n.von), "nghĩa vốn có của «" + n.tu + "» là một lựa chọn sai"); return n.moi; } },
   { has: "Bạn Lan muốn tả buổi sáng mùa đông", right: (q) => { q.o.forEach((o) => assert.ok(KET_HOP[o] || NOI_THUONG.includes(o), "câu chưa có trong bảng: " + o)); return motLuaChonF(q, (o) => !!KET_HOP[o]); } },
   { has: "dùng với nét nghĩa mới, khác nghĩa vốn có", right: (q) => motLuaChonF(q, (o) => !!nghiaMoi(o)) },
   { has: "dùng dấu câu với một chức năng mới", right: (q) => motLuaChonF(q, (o) => haiChamMoi(o)) },
@@ -386,7 +393,7 @@ const CHECKS = [
   { has: "lỗi kết hợp từ, không tạo ra giá trị biểu đạt", right: (q) => { q.o.forEach((o) => assert.ok(KET_HOP[o] || tuMauThuan(o), "câu chưa có trong bảng: " + o)); return motLuaChonF(q, (o) => tuMauThuan(o)); } },
   { has: "Chiều về, khói bếp vẽ những sợi nhớ", right: (q) => "«" + KET_HOP[trongNgoac(q)] + "»" },
   { has: "cố ý dùng dấu chấm tách một bộ phận ra thành câu riêng", right: (q) => motLuaChonF(q, (o) => tachCau(o)) },
-  { has: "có một từ được dùng theo cách mới, gây bất ngờ", right: (q) => motLuaChonF(q, (o) => !!nghiaMoi(o)) },
+  { has: "Theo cách nói quen thuộc, «hái» thường đi với", right: (q) => { const k = KET_HOP[trongNgoac(q)]; assert.ok(k && k.startsWith("hái "), "câu có cụm kết hợp khác lẽ thường với «hái»"); return THUONG_DI["hái"]; } },
   { has: "để lại trên cành một tiếng chim gầy", right: (q) => { const c = trongNgoac(q);
     return q.o.map((o) => (/«tiếng chim gầy» ghép từ chỉ âm thanh/.test(o) ? KET_HOP[c] === "tiếng chim gầy" : /mắc lỗi dùng từ/.test(o) ? tuMauThuan(c)
       : /hình thức đảo ngữ/.test(o) ? !!daoNgu(c) : /Mọi từ ngữ trong câu đều được dùng đúng/.test(o) ? !KET_HOP[c] : null)); } },
