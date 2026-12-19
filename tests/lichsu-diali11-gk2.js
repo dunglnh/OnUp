@@ -298,10 +298,13 @@ const dungMot = (q, LUAT) => {
 /* ---------- Lịch sử: bảng theo sách in năm 2026 (Lịch sử 11, Bài 5–8) ----------
    THUOC_DIA: nước thực dân → các nước, vùng đất ở Đông Nam Á bị chiếm (Bài 5, tr. 30–32). XIEM: cải cách ở Xiêm (Bài 5, tr. 34–35).
    KN_DNA: khởi nghĩa chống thực dân ở Đông Nam Á (Bài 6, tr. 38–39): [người lãnh đạo, nước, năm đầu, năm cuối]. DOC_LAP: năm tuyên bố, được trao
-   trả độc lập (Bài 6, tr. 39). GIAI_DOAN: ba giai đoạn đấu tranh giành độc lập (Hình 3, Bài 6, tr. 39): [mốc đầu, mốc cuối như chữ trên trục
-   thời gian, lựa chọn mô tả điểm mới của giai đoạn]. KHANG_CHIEN: Bảng 1, Bài 7 (tr. 45–46): [quân xâm lược, thời gian, người chỉ huy, trận quyết
-   chiến]. HIEP_UOC: các hiệp ước triều Nguyễn kí với Pháp (Bài 7, tr. 48). SU_KIEN: khởi nghĩa thời Bắc thuộc (Bảng 1, Bài 8, tr. 51): [chữ nhận
-   ra trong ô sắp xếp, thời điểm để so, cách ghi trong lời giải, trang in]. TAY_SON: Bảng 2, Bài 8 (tr. 56). LAM_SON: Hình 4, Bài 8 (tr. 54). */
+   trả độc lập (Bài 6, tr. 39). GIAI_DOAN: ba giai đoạn đấu tranh giành độc lập (Bài 6, tr. 39): [mốc đầu, mốc cuối như chữ trên trục thời
+   gian]; giai đoạn (1) bắt đầu từ cuối thế kỉ XIX (CUOI_XIX). SU_DNA: điều nói tới ở lựa chọn của câu “không đúng với giai đoạn (k)” → khoảng
+   năm diễn ra (khởi nghĩa ở Phi-líp-pin 1896 – 1898, tr. 39; thực dân đặt ách cai trị từ cuối thế kỉ XIX đến khi các nước giành độc lập; ASEAN
+   thành lập ngày 8 – 8 – 1967, Em có biết tr. 41). NOI_DAY: một số người lãnh đạo các cuộc nổi dậy chống Pháp (Bảng 2, Bài 7, tr. 48);
+   NGUOI_KHAC: người của thời kì khác có trong Bài 7 và việc của họ (tr. 46, 49, Bảng 1). KHANG_CHIEN: Bảng 1, Bài 7 (tr. 45–46): [quân xâm
+   lược, thời gian, người chỉ huy, trận quyết chiến]. HIEP_UOC: các hiệp ước triều Nguyễn kí với Pháp (Bài 7, tr. 48). SU_KIEN: khởi nghĩa
+   thời Bắc thuộc (Bảng 1, Bài 8, tr. 51): [chữ nhận ra trong ô sắp xếp, thời điểm để so, cách ghi trong lời giải, trang in]. TAY_SON: Bảng 2, Bài 8 (tr. 56). LAM_SON: Hình 4, Bài 8 (tr. 54). */
 const THUOC_DIA = { "Bồ Đào Nha": ["Ma-lắc-ca"], "Tây Ban Nha": ["Phi-líp-pin"], "Mỹ": ["Phi-líp-pin"], "Hà Lan": ["In-đô-nê-xi-a"],
   "Anh": ["Miến Điện", "Ma-lai-xi-a", "Xin-ga-po", "Bru-nây"], "Pháp": ["Việt Nam", "Lào", "Cam-pu-chia"] };
 const thucDanCua = (nuoc) => Object.keys(THUOC_DIA).filter((k) => THUOC_DIA[k].includes(nuoc));
@@ -313,8 +316,11 @@ const xiem = (nam) => { const r = XIEM.find((x) => x[0] === nam); assert.ok(r, "
 const KN_DNA = [["Đa-ga-hô", "Phi-líp-pin", 1744, 1829], ["Đi-pô-nê-gô-rô", "In-đô-nê-xi-a", 1825, 1830], ["Si-vô-tha", "Cam-pu-chia", 1861, 1892],
   ["A-cha Xoa", "Cam-pu-chia", 1863, 1866], ["Pu-côm-bô", "Cam-pu-chia", 1866, 1867]];
 const DOC_LAP = { "In-đô-nê-xi-a": 1945, "Việt Nam": 1945, "Lào": 1945, "Phi-líp-pin": 1946, "Miến Điện": 1948, "Bru-nây": 1984 };
-const GIAI_DOAN = [[null, "1920", "Khởi đầu cuộc đấu tranh giành độc lập"], ["1920", "1945", "Xuất hiện xu hướng vô sản"],
-  ["1945", "1975", "Các nước hoàn thành giành độc lập"]];
+const GIAI_DOAN = [[null, "1920"], ["1920", "1945"], ["1945", "1975"]], CUOI_XIX = 1880;
+const SU_DNA = [[/lập ra một tổ chức hợp tác/, 1967, 1967], [/Phi-líp-pin khởi nghĩa chống thực dân Tây Ban Nha \(1896 – 1898\)/, 1896, 1898],
+  [/đã bị thực dân phương Tây đặt ách cai trị/, CUOI_XIX, 1945], [/phải đối phó với nhiều cuộc nổi dậy/, CUOI_XIX, 1945]];
+const NOI_DAY = ["Trương Định", "Nguyễn Trung Trực", "Võ Duy Dương", "Nguyễn Hữu Huân"];
+const NGUOI_KHAC = { "Hồ Nguyên Trừng": "chống quân Minh (1406 – 1407)", "Giang Văn Minh": "đi sứ nhà Minh năm 1637", "Trần Thủ Độ": "chống quân Mông Cổ năm 1258" };
 const KHANG_CHIEN = [["Nam Hán", "938", ["Ngô Quyền"], ["Bạch Đằng"]], ["Tống", "981", ["Lê Hoàn"], ["Bạch Đằng"]],
   ["Tống", "1075 – 1077", ["Lý Thường Kiệt"], ["Như Nguyệt"]], ["Mông Cổ", "1258", ["Trần Thái Tông", "Trần Thủ Độ"], ["Bình Lệ Nguyên", "Đông Bộ Đầu"]],
   ["Nguyên", "1285", ["Trần Thánh Tông", "Trần Quốc Tuấn"], ["Tây Kết", "Hàm Tử", "Chương Dương", "Thăng Long"]],
@@ -346,10 +352,12 @@ const motTrong = (q, f) => { const d = q.o.filter(f); assert.equal(d.length, 1, 
 const CHECKS = [
   // ---- Lịch sử, Đề 1 ----
   { id: "ls1", has: "Trục thời gian dưới đây chia quá trình nhân dân các nước Đông Nam Á", right: (q) => {
-    const gd = docTruc(q.svg), k = /giai đoạn (\(\d\)), phong trào có điểm mới/.exec(q.q)[1], p = gd.find((t) => t.nhan === k);
-    assert.deepEqual(gd.map((t) => [t.tu, t.den]), GIAI_DOAN.map((g) => [g[0], g[1]]), "các mốc trên trục đúng bảng GIAI_DOAN");
-    const g = GIAI_DOAN.find((x) => x[0] === p.tu && x[1] === p.den); assert.ok(g, "giai đoạn " + k + " có trong bảng GIAI_DOAN");
-    coX(q, "năm " + g[0], "năm " + g[1]); return g[2]; } },
+    // lựa chọn đúng với giai đoạn (k) khi điều nó nói diễn ra (ít nhất một phần) trong giai đoạn; đáp án là lựa chọn duy nhất nằm ngoài giai đoạn
+    const gd = docTruc(q.svg), k = /không đúng với giai đoạn (\(\d\))\?$/.exec(q.q)[1], p = gd.find((t) => t.nhan === k);
+    assert.deepEqual(gd.map((t) => [t.tu, t.den]), GIAI_DOAN, "các mốc trên trục đúng bảng GIAI_DOAN");
+    const tu = p.tu === null ? CUOI_XIX : +p.tu, den = +p.den;
+    coX(q, "năm " + p.den, "1896 – 1898", "năm 1967");
+    return dungMot(q, SU_DNA.map(([re, a, b]) => [re, () => b < tu || a > den])); } },
   { id: "ls1", has: "cuộc khởi nghĩa nào kéo dài lâu nhất", right: (q) => {
     const [a, b] = soNam(q.q, "(# – #)"), nuoc = /chống thực dân (.+?) ở (.+?), cuộc/.exec(q.q), cung = KN_DNA.filter((k) => k[1] === nuoc[2]);
     assert.ok(thucDanCua(nuoc[2]).includes(nuoc[1]), nuoc[1] + " là thực dân ở " + nuoc[2]);
@@ -357,10 +365,11 @@ const CHECKS = [
     coX(q, String(b - a) + " năm"); q.o.slice(1).forEach((o) => assert.ok(KN_DNA.some((k) => o.endsWith(k[0]) && k[1] !== nuoc[2]), "lựa chọn sai là khởi nghĩa ở nước khác: " + o));
     return "Khởi nghĩa của " + dai[0]; } },
   { id: "ls1", has: "Năm 1984, quốc gia nào ở Đông Nam Á", right: (q) => { const r = Object.keys(DOC_LAP).filter((k) => DOC_LAP[k] === soNam(q.q, "Năm #,")[0]); assert.equal(r.length, 1); return r[0]; } },
-  { id: "ls1", has: "Năm 1258, quân dân Đại Việt đánh bại quân Mông Cổ", right: (q) => {
-    const k = khangChien("1258"); assert.ok(q.q.includes("quân " + k[0]) && k[3].every((t) => q.q.includes(t)), "quân xâm lược, trận quyết chiến như bảng");
-    q.o.slice(1).forEach((o) => assert.ok(!o.split(", ").every((t) => k[2].includes(t)), "lựa chọn sai không trùng người chỉ huy năm 1258"));
-    return k[2].join(", "); } },
+  { id: "ls1", has: "Người nào sau đây là thủ lĩnh của một trong những cuộc nổi dậy đó", right: (q) => {
+    assert.ok(/^Nửa sau thế kỉ XIX, khi thực dân Pháp đánh chiếm nước ta/.test(q.q) && !/18\d\d/.test(q.q), "kháng chiến chống thực dân Pháp, đề bài không ghi năm (câu hiệp ước Pa-tơ-nốt cùng đề)");
+    q.o.slice(1).forEach((o) => { assert.ok(!NOI_DAY.includes(o) && NGUOI_KHAC[o], "lựa chọn sai là người của thời kì khác: " + o); coX(q, o + " ", NGUOI_KHAC[o]); });
+    const d = q.o.filter((o) => NOI_DAY.includes(o)); assert.equal(d.length, 1, "đúng một thủ lĩnh nổi dậy chống Pháp");
+    coX(q, ...NOI_DAY); return d[0]; } },
   { id: "ls1", has: "Bản hiệp ước nào sau đây đánh dấu việc triều Nguyễn đầu hàng hoàn toàn", right: (q) => {
     q.o.forEach((o) => assert.ok(HIEP_UOC.some(([t, y]) => o === "Hiệp ước " + t + " (" + y + ")"), "hiệp ước, năm như bảng: " + o));
     coX(q, "năm " + HIEP_UOC[0][1]); const c = HIEP_UOC[HIEP_UOC.length - 1]; coX(q, "năm " + c[1]); return "Hiệp ước " + c[0] + " (" + c[1] + ")"; } },
