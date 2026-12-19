@@ -12,7 +12,8 @@
 // script (đúng một lựa chọn cho kết quả đề hỏi; lựa chọn sai cú pháp phải báo lỗi); khung mã SQL đọc lại thành các câu truy vấn, câu CREATE TABLE
 // đọc trường, kiểu, khoá bằng PRAGMA, chạy tiếp câu INSERT trùng khoá chính phải báo lỗi; lược đồ quan hệ đọc lại thành bảng, khoá, liên kết.
 // Công nghệ (Công nghệ cơ khí, Bài 14–25, trọng tâm Chương VII Ô tô, Bài 21–25): sơ đồ khối xếp dọc (hệ thống truyền lực, hệ thống phanh thuỷ lực,
-// phanh khí nén) đọc lại thành dãy khối, so với bảng thứ tự các bộ phận theo sách (TRUYEN_LUC, PHANH_THUY_LUC, PHANH_KHI_NEN); bảng số răng của
+// phanh khí nén) đọc lại thành dãy khối, so với bảng thứ tự các bộ phận theo sách (TRUYEN_LUC, PHANH_THUY_LUC, PHANH_KHI_NEN; lựa chọn sai của câu ô
+// “(?)” là chi tiết khác của chính hệ thống ghi trên sơ đồ của sách, CT_THUY_LUC, CT_KHI_NEN, không có trên sơ đồ của câu); bảng số răng của
 // hộp số đọc lại, tỉ số truyền tính lại (i = n₁ : n₂ = Z₂ : Z₁; tay số thấp tỉ số truyền lớn); dung tích xi lanh (V_s = πD²/4 × S, V_H = V_s × i,
 // Bài 18), quãng đường dừng xe, quãng đường phanh tính lại; tên bộ phận, hệ thống tra bảng theo sách in năm 2026 (CAU_TAO_O_TO, NHIEM_VU_TL,
 // DAN_HOI, TREO, LAI, PHANH_LOAI, CO_CAU_PHANH, BANH_XE, DAO_LOP).
