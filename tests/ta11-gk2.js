@@ -18,7 +18,10 @@
 //   English: hẹn gặp (tr. 83: từ chối và hẹn giờ khác).
 // - Unit 8 (Remember! tr. 88): câu chẻ It is/was … that/who … (cleftCua dựng mọi câu chẻ đúng từ câu thường và phần được nhấn: that,
 //   who chỉ với người, không lặp chủ ngữ); Everyday English: chúc và đáp lời chúc (tr. 93: CHUC_THI); hướng dẫn theo thứ tự (tr. 91).
-// - Cloze: cụm từ cố định ở chỗ trống (1) (CUM), ngữ pháp của Units 6–8, từ nối theo quan hệ ý và loại cụm theo sau (NOI).
+// - Cloze: cụm từ cố định ở chỗ trống (1) (CUM); chỗ trống khác hỏi điểm ngữ pháp không phải của Units 6–8 (câu Unit cùng đề đã hỏi
+//   to-infinitive clause, perfect gerund/participle, câu chẻ, lời giải câu này sẽ nêu luật giải câu kia; Phiên RS11): từ vựng (LAM_TU),
+//   câu điều kiện loại 2, so sánh kép, hiện tại hoàn thành với for, a few, tính từ -ing, động từ nối + tính từ (LOAI_TU, SO_SANH,
+//   LUONG_TU, QUA_KHU, QKPT), mỗi điểm một chỗ trống trong cả chủ đề Cloze của hai kho; từ nối theo quan hệ ý và loại cụm (NOI).
 // Câu từ vựng: đáp án là từ của Unit trong TU, mỗi từ đúng một câu. Ô Biết của Unit chỉ có câu từ vựng; đáp án một từ của các câu ngữ
 // pháp cùng Unit khác nhau (Rút ra N9-gk1-ta, N12-gk1-ta).
 // Rồi kiểm tra ma trận (hai đề cố định và câu riêng đều đúng ma trận, theo thứ tự chủ đề; mỗi chủ đề từ 10 câu chấm tự động; Cloze mỗi
@@ -191,14 +194,14 @@ kho.filter((q) => q.type === "fill").forEach((q) => {
 
 /* ---------- Pronunciation: tính lại đáp án theo âm, trọng âm, đuôi -ed, -s ---------- */
 // Âm tiết (|) và âm tiết mang trọng âm chính (số sau dấu hai chấm) của từng từ, theo cách đọc Anh – Anh (Cambridge, Oxford)
-const AT = { character: "char|ac|ter:1", attractive: "at|trac|tive:2", important: "im|por|tant:2", computer: "com|pu|ter:2",
+const AT = { character: "char|ac|ter:1", appointment: "ap|point|ment:2", important: "im|por|tant:2", computer: "com|pu|ter:2",
   introduction: "in|tro|duc|tion:3", imperial: "im|pe|ri|al:2", vocational: "vo|ca|tion|al:2", historical: "his|tor|i|cal:2",
   decision: "de|ci|sion:2", confidence: "con|fi|dence:1", customer: "cus|tom|er:1", festival: "fes|ti|val:1",
   volunteer: "vol|un|teer:3", department: "de|part|ment:2", musician: "mu|si|cian:2", position: "po|si|tion:2",
   bachelor: "bach|e|lor:1", achievement: "a|chieve|ment:2", assistant: "as|sist|ant:2", condition: "con|di|tion:2",
   situation: "sit|u|a|tion:3", ability: "a|bil|i|ty:2", photographer: "pho|tog|ra|pher:2", experiment: "ex|per|i|ment:2" };
 // phiên âm của từ điển CMU (cmusphinx/cmudict, cmudict.dict; Anh – Mỹ, ARPAbet), mọi cách đọc ngăn bằng “ | ”
-const CMU = { character: "K EH1 R IH0 K T ER0", attractive: "AH0 T R AE1 K T IH0 V", important: "IH2 M P AO1 R T AH0 N T", computer: "K AH0 M P Y UW1 T ER0",
+const CMU = { character: "K EH1 R IH0 K T ER0", appointment: "AH0 P OY1 N T M AH0 N T", important: "IH2 M P AO1 R T AH0 N T", computer: "K AH0 M P Y UW1 T ER0",
   introduction: "IH2 N T R AH0 D AH1 K SH AH0 N | IH2 N T R OW0 D AH1 K SH AH0 N", imperial: "IH2 M P IH1 R IY0 AH0 L", vocational: "V OW0 K EY1 SH AH0 N AH0 L",
   historical: "HH IH0 S T AO1 R IH0 K AH0 L", decision: "D IH0 S IH1 ZH AH0 N", confidence: "K AA1 N F AH0 D AH0 N S", customer: "K AH1 S T AH0 M ER0",
   festival: "F EH1 S T AH0 V AH0 L | F EH1 S T IH0 V AH0 L", volunteer: "V AA2 L AH0 N T IH1 R",
@@ -209,7 +212,7 @@ const CMU = { character: "K EH1 R IH0 K T ER0", attractive: "AH0 T R AE1 K T IH0
   // câu hỏi âm
   measure: "M EH1 ZH ER0", heritage: "HH EH1 R AH0 T AH0 JH | HH EH1 R IH0 T IH0 JH", mechanic: "M AH0 K AE1 N IH0 K | M IH0 K AE1 N IH0 K",
   professional: "P R AH0 F EH1 SH AH0 N AH0 L", folk: "F OW1 K", harsh: "HH AA1 R SH", valley: "V AE1 L IY0", landscape: "L AE1 N D S K EY2 P | L AE1 N S K EY2 P",
-  state: "S T EY1 T", pagoda: "P AH0 G OW1 D AH0", trending: "T R EH1 N D IH0 NG", temple: "T EH1 M P AH0 L",
+  state: "S T EY1 T", pagoda: "P AH0 G OW1 D AH0", trending: "T R EH1 N D IH0 NG", palace: "P AE1 L AH0 S",
   // câu đuôi -ed, -s: từ gốc và dạng có đuôi
   promote: "P R AH0 M OW1 T", promoted: "P R AH0 M OW1 T IH0 D", explain: "IH0 K S P L EY1 N", explained: "IH0 K S P L EY1 N D",
   remove: "R IY0 M UW1 V", removed: "R IY0 M UW1 V D", achieve: "AH0 CH IY1 V", achieved: "AH0 CH IY1 V D",
@@ -219,7 +222,7 @@ const CMU = { character: "K EH1 R IH0 K T ER0", attractive: "AH0 T R AE1 K T IH0
   skill: "S K IH1 L", skills: "S K IH1 L Z", habit: "HH AE1 B AH0 T", habits: "HH AE1 B AH0 T S" };
 // phiên âm Anh – Anh ghi trong lời giải câu hỏi âm; âm hỏi (IPA) ứng với âm vị của CMU
 const IPA = { measure: "/ˈmeʒə/", heritage: "/ˈherɪtɪdʒ/", mechanic: "/məˈkænɪk/", professional: "/prəˈfeʃənl/", folk: "/fəʊk/", harsh: "/hɑːʃ/",
-  valley: "/ˈvæli/", landscape: "/ˈlændskeɪp/", state: "/steɪt/", pagoda: "/pəˈɡəʊdə/", trending: "/ˈtrendɪŋ/", temple: "/ˈtempl/" };
+  valley: "/ˈvæli/", landscape: "/ˈlændskeɪp/", state: "/steɪt/", pagoda: "/pəˈɡəʊdə/", trending: "/ˈtrendɪŋ/", palace: "/ˈpæləs/" };
 const AM = { "ʒ": "ZH", "əʊ": "OW", "eɪ": "EY" };
 const coAm = (ipa, a) => (a === "ʒ" ? /(^|[^d])ʒ/.test(ipa) : ipa.includes(a));
 // từ có đuôi -ed, -s và từ gốc
@@ -373,6 +376,14 @@ const TU_CHOI_HEN = /^(I'm afraid I can't make it|Sorry, I've got another appoin
 const CHUC_THI = /^(Good luck|Best wishes|I wish you every success)/, CHUC_KHAC = /^(Get well soon|Happy New Year|Have a great|Thanks so much|Thank you|Same to you)/;
 const BUOC_DAU = ["First", "First of all", "Firstly", "To begin with"], BUOC_SAU = ["Second", "Secondly", "Then", "After that", "In addition", "Last but not least", "Finally"];
 // Cloze: cụm từ cố định ở chỗ trống (1); từ nối: quan hệ ý và loại cụm theo sau
+// Cloze: dạng của từ, so sánh, lượng từ, quá khứ đơn, quá khứ phân từ dùng ở các chỗ trống (2)–(4)
+const LOAI_TU = { beautiful: "tính từ", beautifully: "trạng từ", beauty: "danh từ", "more beautifully": "trạng từ",
+  interesting: "tính từ -ing", interested: "tính từ -ed", interest: "danh từ", interestingly: "trạng từ" };
+const SO_SANH = { better: "so sánh hơn", best: "so sánh nhất", "more good": "sai (good có dạng so sánh riêng)", well: "trạng từ" };
+const LUONG_TU = { "a few": "đếm được số nhiều, khẳng định", "a little": "không đếm được", much: "không đếm được", any: "câu phủ định, câu hỏi" };
+const QUA_KHU = { sit: "sat" }, QKPT = { run: "run" };
+// Cloze: việc làm ra một thứ từ chất liệu nào (quá khứ phân từ)
+const LAM_TU = { carved: "gỗ, đá", grown: "cây, rau", cooked: "thức ăn", planted: "cây, hạt" };
 const CUM = { "puppet-carver": ["___ in love with", "fall"], "phone-repair": ["___ his mind", "made up"], "boarding-house": ["get ___ of some bad habits", "rid"] };
 const NOI = { despite: ["tương phản", "cụm danh từ"], although: ["tương phản", "mệnh đề"], "because of": ["nguyên nhân", "cụm danh từ"], unless: ["điều kiện phủ định", "mệnh đề"],
   "on the other hand": ["tương phản", "câu"], "because of this": ["kết quả", "câu"], "for example": ["ví dụ", "câu"], "in other words": ["nói cách khác", "câu"] };
@@ -384,7 +395,7 @@ const CHECKS = [
   // Unit 6: to-infinitive clause (sau the last/first + danh từ; chỉ mục đích; bị động), chỉ đường
   { ng: 6, has: "Mr Tam is the last person in the village ___", right: (q) => motDung(q, (o) => toDung(q.q.replace("___", o)), "đúng luật to-infinitive") },
   { ng: 6, has: DUNG, tf4: "Tet is the best time", right: (q) => q.o.map(toDung) },
-  { has: "is the history museum near here?", right: (q) => {
+  { has: "how can I get to the city library?", right: (q) => {
     assert.ok(/___ It's opposite the post office\./.test(q.q), "sau chỗ trống là vị trí của bảo tàng: chỗ trống là lời chỉ đường");
     return motDung(q, (o) => CHI_DUONG.test(o), "là lời chỉ đường của sách (Go straight, Walk along, Turn left…)"); } },
   { ng: 6, has: "to opened a small museum", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("to opened", "to open"); assert.ok(!toDung(c) && toDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "to opened"; } },
@@ -400,7 +411,7 @@ const CHECKS = [
     q.o.filter((o) => !TU_CHOI_HEN.test(o)).forEach((o) => assert.ok(!new RegExp("free on " + ngay[1]).test(o), "lựa chọn sai không hẹn giờ Minh nhận: " + o));
     return motDung(q, (o) => TU_CHOI_HEN.test(o) && o.includes("Are you free on " + ngay[1].toLowerCase().replace(/^\w/, (c) => c.toUpperCase()) + "?"), "là lời từ chối và hẹn " + ngay[1]); } },
   { ng: 7, has: DUNG, tf4: "Having read the college website", right: (q) => q.o.map(perfDung) },
-  { has: "soon after her ___ (graduate)", right: (q) => { assert.ok(/her ___ \(graduate\) from/.test(q.q), "sau her cần danh từ"); return DANG_TU.graduate[0]; } },
+  { has: "my sister's ___ (graduate)", right: (q) => { assert.ok(/sister's ___ \(graduate\) from/.test(q.q), "sau sở hữu cách (my sister's) cần danh từ"); return DANG_TU.graduate[0]; } },
   { ng: 7, has: "", order: "Having", right: (q) => { const c = q.o.join(" "); assert.ok(perfDung(c) && /^Having \w+ [^,]+, /.test(c), "Having + quá khứ phân từ, rồi mệnh đề chính"); return null; } },
   // Unit 8: câu chẻ, chúc, hướng dẫn theo thứ tự
   { ng: 8, has: "emphasises the place where Mai learnt to cook", right: (q) => motDung(q, (o) => { const m = /^It (is|was) (.+?) (that|who) (.+)\.$/.exec(o); assert.ok(m, "lựa chọn là câu chẻ: " + o); return /^in /.test(m[2]); }, "nhấn nơi chốn") },
@@ -408,28 +419,34 @@ const CHECKS = [
     const c = GAN.exec(q.q)[1], m = /^It is (at weekends) that (my brother does his laundry)\.$/.exec(c), want = `M${m[2].slice(1)} ${m[1]}.`;
     assert.ok(cleftCua(want, m[1], "is").has(c), "câu chẻ dựng lại từ câu thường"); return want; } },
   { ng: 8, has: "", order: "It was", right: (q) => { const c = q.o.join(" "); assert.ok(cleftCua("My cousin planned the whole trip by herself.", "My cousin", "was").has(c) && / who /.test(c), "It was + người + who"); return null; } },
-  { has: "I'm taking my piano exam tomorrow morning", right: (q) => { q.o.forEach((o) => assert.ok(CHUC_THI.test(o) || CHUC_KHAC.test(o), "mọi lựa chọn là lời chúc, đáp lời chúc của sách: " + o)); return motDung(q, (o) => CHUC_THI.test(o), "là lời chúc thi tốt"); } },
+  { has: "I'm playing in the school badminton final", right: (q) => { q.o.forEach((o) => assert.ok(CHUC_THI.test(o) || CHUC_KHAC.test(o), "mọi lựa chọn là lời chúc, đáp lời chúc của sách: " + o)); return motDung(q, (o) => CHUC_THI.test(o), "là lời chúc thi tốt"); } },
   { has: "to take ___ (responsible)", right: (q) => { assert.ok(/take ___ \(responsible\) for/.test(q.q), "take + danh từ + for"); return DANG_TU.responsible[0]; } },
-  { ng: 8, has: "It was last year when my parents", right: (q) => {
-    const c = LOI.exec(q.q)[1], dung = c.replace(" when my parents", " that my parents"), dung2 = cleftCua("My parents first let me go to school by bus on my own last year.", "last year", "was");
-    assert.ok(!dung2.has(c) && dung2.has(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "when my parents"; } },
+  { ng: 8, has: "It was last year what my parents", right: (q) => {
+    const c = LOI.exec(q.q)[1], dung = c.replace(" what my parents", " that my parents"), dung2 = cleftCua("My parents first let me go to school by bus on my own last year.", "last year", "was");
+    assert.ok(!dung2.has(c) && dung2.has(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "what my parents"; } },
   { has: "Duy is explaining how to wash a bike", right: (q) => {
     assert.ok(/“___, [^“”]+\. Then [^“”]+\. Finally, /.test(q.q), "chỗ trống đứng trước bước đầu tiên, sau đó là Then, Finally");
     q.o.forEach((o) => assert.ok(BUOC_DAU.concat(BUOC_SAU).includes(o), "lựa chọn là từ chỉ thứ tự của sách: " + o));
     return motDung(q, (o) => BUOC_DAU.includes(o), "chỉ bước đầu tiên"); } },
   { ng: 8, has: DUNG, tf4: "It is on Sundays which", right: (q) => q.o.map((o) => { const c = CLEFT_TF.find((x) => x.s === o); assert.ok(c, "chưa có câu trong CLEFT_TF: " + o); return cleftCua(c.plain, c.focus, c.thi).has(o); }) },
   { ng: 8, has: "My older sister showed me how to save part of my pocket money every week", right: (q) => {
-    const cl = cleftCua(GAN.exec(q.q)[1], "My older sister", "was"); return motDung(q, (o) => cl.has(o), "là câu chẻ đúng"); } },
-  // Cloze: chỗ trống (1) là cụm từ cố định; ngữ pháp; từ nối
+    // mọi câu chẻ đúng (cùng nghĩa) dựng từ câu thường, nhấn từng phần; các lựa chọn sai đổi người làm, việc làm (không lặp lỗi của câu đúng/sai cùng Unit)
+    const goc = GAN.exec(q.q)[1], cl = new Set(["My older sister", "me", "every week", "how to save part of my pocket money"].flatMap((f) => [...cleftCua(goc, f, "was")]));
+    q.o.forEach((o) => assert.ok(/^It was .+ (that|who) .+\.$/.test(o), "lựa chọn là câu chẻ: " + o));
+    return motDung(q, (o) => cl.has(o), "là câu chẻ giữ nguyên nghĩa của câu thường"); } },
+  // Cloze: chỗ trống (1) là cụm từ cố định; chỗ trống khác hỏi điểm ngữ pháp không phải của Units 6–8 (câu Unit cùng đề đã hỏi
+  // to-infinitive clause, perfect gerund/participle, câu chẻ: lời giải câu này không nêu luật giải câu kia); từ nối
   ...Object.entries(CUM).map(([pp, [cum, dap]]) => ({ has: "", p: pp, k: 1, right: (q) => { assert.ok(cauTrong(q).includes(cum), `chỗ trống (1) của ${pp}: ${cum}`); return dap; } })),
-  { has: "", p: "puppet-carver", k: 2, right: (q) => { assert.ok(/the only person ___ puppets/.test(cauTrong(q))); return motDung(q, (o) => toDung(cauTrong(q).replace("___", o)), "đúng luật to-infinitive"); } },
+  { has: "", p: "puppet-carver", k: 2, right: (q) => { assert.ok(/the puppets are ___ by hand from light wood/.test(cauTrong(q)), "con rối gỗ được làm bằng tay từ gỗ nhẹ"); q.o.forEach((o) => assert.ok(LAM_TU[o], "chưa có từ trong LAM_TU: " + o)); return motDung(q, (o) => LAM_TU[o] === "gỗ, đá", "là việc làm ra đồ vật từ gỗ"); } },
   { has: "", p: "puppet-carver", k: 3, right: (q) => { assert.ok(/^___ his age, he still works/.test(cauTrong(q)), "tuổi cao mà vẫn làm việc: tương phản; his age là cụm danh từ"); return noi(q, "tương phản", "cụm danh từ"); } },
-  { has: "", p: "puppet-carver", k: 4, right: (q) => { assert.ok(/He regrets ___ his own children/.test(cauTrong(q)), "sau regret: perfect gerund, việc đã qua"); return motDung(q, (o) => /^not having (\w+)$/.test(o) && PP_SET.has(o.split(" ")[2]), "là not having + quá khứ phân từ"); } },
-  { has: "", p: "phone-repair", k: 2, right: (q) => { assert.ok(/^___ his final exam, he got a job/.test(cauTrong(q)), "thi xong rồi mới đi làm"); return motDung(q, (o) => /^Having (\w+)$/.test(o) && PP_SET.has(o.split(" ")[1]), "là Having + quá khứ phân từ"); } },
-  { has: "", p: "phone-repair", k: 3, right: (q) => { assert.ok(/the first person in his family ___ a business/.test(cauTrong(q))); return motDung(q, (o) => toDung(cauTrong(q).replace("___", o)), "đúng luật to-infinitive"); } },
-  { has: "", p: "phone-repair", k: 4, right: (q) => { assert.ok(/never regretted ___ this path/.test(cauTrong(q)), "sau regret: perfect gerund"); return motDung(q, (o) => perfDung(cauTrong(q).replace("___", o)) && /^having /.test(o), "là having + quá khứ phân từ"); } },
-  { has: "", p: "boarding-house", k: 2, right: (q) => { assert.ok(/^___ her advice for a few weeks, I began/.test(cauTrong(q)), "làm theo lời khuyên trước, rồi mới thấy làm chủ được"); return motDung(q, (o) => /^Having (\w+)$/.test(o) && PP_SET.has(o.split(" ")[1]), "là Having + quá khứ phân từ"); } },
-  { has: "", p: "boarding-house", k: 3, right: (q) => { assert.ok(/joined a cooking club ___ my cooking/.test(cauTrong(q)), "chỉ mục đích của việc vào câu lạc bộ"); return motDung(q, (o) => /^to (\w+)$/.test(o) && NGUYEN.has(o.split(" ")[1]), "là to + nguyên thể"); } },
+  { has: "", p: "puppet-carver", k: 4, right: (q) => { assert.ok(/his puppets still look ___\.$/.test(cauTrong(q)), "look tả con rối (động từ nối)"); q.o.forEach((o) => assert.ok(LOAI_TU[o], "chưa có từ trong LOAI_TU: " + o)); return motDung(q, (o) => LOAI_TU[o] === "tính từ", "sau động từ nối look là tính từ"); } },
+  { has: "", p: "phone-repair", k: 2, right: (q) => {
+    const m = /If I ___ in an office every day, I would feel bored/.exec(cauTrong(q)); assert.ok(m, "Duc không ngồi văn phòng (giả định), mệnh đề sau có would: câu điều kiện loại 2");
+    const goc = q.o.filter((o) => QUA_KHU[o]); assert.equal(goc.length, 1, "một lựa chọn là nguyên thể có trong QUA_KHU"); return motDung(q, (o) => o === QUA_KHU[goc[0]], "If + quá khứ đơn"); } },
+  { has: "", p: "phone-repair", k: 3, right: (q) => { assert.ok(/^The more phones he repaired, the ___ he became/.test(cauTrong(q)), "the more …, the + so sánh hơn"); q.o.forEach((o) => assert.ok(SO_SANH[o], "chưa có từ trong SO_SANH: " + o)); return motDung(q, (o) => SO_SANH[o] === "so sánh hơn", "là so sánh hơn đúng của good"); } },
+  { has: "", p: "phone-repair", k: 4, right: (q) => { assert.ok(/He ___ it for six years now/.test(cauTrong(q)), "for six years now: việc bắt đầu trong quá khứ, còn tiếp: hiện tại hoàn thành"); return motDung(q, (o) => o === "has " + QKPT.run, "là has + quá khứ phân từ"); } },
+  { has: "", p: "boarding-house", k: 2, right: (q) => { assert.ok(/after ___ weeks, I began/.test(cauTrong(q)), "weeks là danh từ đếm được số nhiều"); q.o.forEach((o) => assert.ok(LUONG_TU[o], "chưa có từ trong LUONG_TU: " + o)); return motDung(q, (o) => LUONG_TU[o] === "đếm được số nhiều, khẳng định", "đi với danh từ đếm được số nhiều trong câu khẳng định"); } },
+  { has: "", p: "boarding-house", k: 3, right: (q) => { assert.ok(/I find the lessons really ___\./.test(cauTrong(q)), "the lessons gây ra cảm xúc"); q.o.forEach((o) => assert.ok(LOAI_TU[o], "chưa có từ trong LOAI_TU: " + o)); return motDung(q, (o) => LOAI_TU[o] === "tính từ -ing", "là tính từ -ing (vật gây ra cảm xúc)"); } },
   { has: "", p: "boarding-house", k: 4, right: (q) => { assert.ok(/^___, I have made many new friends here/.test(cauTrong(q)), "nhớ nhà nhưng có bạn mới: tương phản giữa hai câu"); return noi(q, "tương phản", "câu"); } }
 ];
 const daTinh = new Set(), nguPhap = new Set();
@@ -577,7 +594,7 @@ const DA_XEM = [];
 assert.deepEqual(loDung.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = cauCua("Kien never needs anyone to remind him"), e = cauCua("Swimming, first aid and fixing a flat tyre");
+  const a = cauCua("Nobody makes Kien practise the guitar"), e = cauCua("Swimming, first aid and fixing a flat tyre");
   const gia = Object.assign({}, e, { x: e.x + " Self-motivated people need no reminders." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: self motivat$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
   const f = PRON.find((q) => q.o[0] === "character"), g = PRON.find((q) => q.o[0] === "decision");

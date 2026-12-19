@@ -16,7 +16,10 @@
 //   however, as a result, as a consequence + dấu phẩy + mệnh đề…); Everyday English: thất vọng và cảm thông (tr. 107: THAT_VONG, CAM_THONG).
 // - Unit 10 (Remember! tr. 112): danh từ ghép (GHEP: loại ghép; số nhiều thêm -s ở từ sau, trừ passers-by; danh từ đầu giữ số ít);
 //   Everyday English: thích và không thích (tr. 116–117: THICH, GHET).
-// - Cloze: cụm từ cố định ở chỗ trống (1) (CUM), danh từ ghép, dạng của từ (LOAI_TU), to-infinitive, perfect participle, từ nối (NOI).
+// - Cloze: cụm từ cố định ở chỗ trống (1) (CUM), dạng của từ (LOAI_TU); chỗ trống khác không hỏi điểm ngữ pháp của Units 6–10 (câu
+//   Unit cùng đề đã hỏi to-infinitive, perfect gerund/participle, câu chẻ, từ nối, danh từ ghép; Phiên RS11): quá khứ tiếp diễn, almost
+//   all, so many … that, much less, the whole, quá khứ đơn của động từ bất quy tắc, cụm động từ, đại từ phản thân (SO_SANH, KET_QUA,
+//   DONG_TU_BQT, CUM_DT, DAI_TU), mỗi điểm một chỗ trống trong cả chủ đề Cloze của hai kho.
 // Câu từ vựng: đáp án là từ của Unit trong TU, mỗi từ đúng một câu, chỉ ở ô Biết, không là lựa chọn sai của câu khác; đáp án một từ của các
 // câu ngữ pháp cùng Unit khác nhau (Rút ra N9-gk1-ta, N12-gk1-ta).
 // Rồi kiểm tra ma trận (hai đề cố định và câu riêng đều đúng ma trận, theo thứ tự chủ đề; mỗi Unit 9, 10 nhiều câu hơn mỗi Unit 6–8; Unit 9,
@@ -130,8 +133,8 @@ const dai9 = Math.max(...BANKS.filter((b) => /^ta9-/.test(b.id) && b.passages).f
   assert.deepEqual(qs.map((q) => q.lv), t === "Cloze" ? [1, 2, 3, 3] : [1, 2, 2, 3], `${id}: đoạn ${t} 4 câu mức ${t === "Cloze" ? "1-2-3-3" : "1-2-2-3"}`);
 }));
 const ID_KHAC = new Set(KHAC11.concat(BANKS.filter((b) => /^ta11-gk2-/.test(b.id))).filter((b) => b.passages).flatMap((b) => Object.keys(b.passages)));
-// đoạn của kho này viết về chủ đề Unit 9–10 (vấn đề xã hội của tuổi teen; hệ sinh thái, thiên nhiên)
-const VE_9 = /bully|campaign|unkind|rude|peer pressure|fit in|odd one out|body shaming/i, VE_10 = /forest|bees?\b|birds?\b|insects?|pond|wild|nature|crabs?\b|frogs?\b/i;
+// đoạn của kho này viết về chủ đề Unit 9–10 (vấn đề xã hội của tuổi teen, cả nghèo khó: Unit 9 tr. 102, 107; hệ sinh thái, thiên nhiên)
+const VE_9 = /bully|campaign|unkind|rude|peer pressure|fit in|odd one out|body shaming|could not pay/i, VE_10 = /forest|bees?\b|birds?\b|insects?|pond|wild|nature|crabs?\b|frogs?\b/i;
 Object.entries(PSG).forEach(([id, ps]) => {
   const qs = kho.filter((q) => q.p === id), w = soTu(ps.text);
   assert.ok(!ID_KHAC.has(id), "mã đoạn trùng mã đoạn của kho khác cùng file: " + id);
@@ -218,11 +221,11 @@ kho.filter((q) => q.type === "fill").forEach((q) => {
 /* ---------- Pronunciation: tính lại đáp án theo âm, trọng âm, đuôi -ed, -s ---------- */
 // Âm tiết (|) và âm tiết mang trọng âm chính (số sau dấu hai chấm) của từng từ, theo cách đọc Anh – Anh (Cambridge, Oxford)
 const AT = { tropical: "trop|i|cal:1", depression: "de|pres|sion:2", pollution: "pol|lu|tion:2", endangered: "en|dan|gered:2",
-  attack: "at|tack:2", wildlife: "wild|life:1", struggle: "strug|gle:1", habit: "hab|it:1" };
+  attack: "at|tack:2", wildlife: "wild|life:1", struggle: "strug|gle:1", species: "spe|cies:1" };
 // phiên âm của từ điển CMU (cmusphinx/cmudict, cmudict.dict; Anh – Mỹ, ARPAbet), mọi cách đọc ngăn bằng “ | ”
 const CMU = { tropical: "T R AA1 P IH0 K AH0 L", depression: "D IH0 P R EH1 SH AH0 N", pollution: "P AH0 L UW1 SH AH0 N",
   endangered: "EH0 N D EY1 N JH ER0 D | IH0 N D EY1 N JH ER0 D", attack: "AH0 T AE1 K", wildlife: "W AY1 L D L AY2 F", struggle: "S T R AH1 G AH0 L",
-  habit: "HH AE1 B AH0 T",
+  species: "S P IY1 SH IY0 Z | S P IY1 S IY0 Z",
   // câu hỏi âm
   violent: "V AY1 AH0 L AH0 N T | V AY1 L AH0 N T", physical: "F IH1 Z IH0 K AH0 L", obey: "OW0 B EY1", skip: "S K IH1 P",
   destroy: "D IH0 S T R OY1", coral: "K AO1 R AH0 L", ocean: "OW1 SH AH0 N", boarding: "B AO1 R D IH0 NG",
@@ -325,7 +328,7 @@ const mot = (s) => s.toLowerCase().replace(/[’]/g, "'");
 const tuOf = (s) => mot(s).replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean);
 const XAC_DINH = new Set(["the", "a", "an", "my", "our", "your", "his", "her", "their", "this", "that", "some"]);
 // quá khứ phân từ dùng trong kho
-const PP = { pay: "paid", study: "studied", spend: "spent", see: "seen", hear: "heard", open: "opened", give: "given", repair: "repaired", learn: "learnt" };
+const PP = { pay: "paid", study: "studied", train: "trained", see: "seen", hear: "heard", open: "opened", give: "given", repair: "repaired", learn: "learnt" };
 const PP_SET = new Set(Object.values(PP)), NGUYEN = new Set(Object.keys(PP).concat(["be", "perform", "buy", "sing", "write", "share", "plan", "help"]));
 // dạng không phải nguyên thể (sau to là sai; sau “the first/only/second … + danh từ” mà không có to là sai)
 const DANG_KHAC = new Set(Object.keys(PP).flatMap((v) => [v + "s", v.replace(/e$/, "") + "ing", PP[v]]).concat(["sang", "sings", "singing", "wrote", "writes", "writing",
@@ -381,7 +384,7 @@ const cleftCua = (plain, focus, thi) => {
 };
 const CLEFT_TF = [{ s: "It was my grandmother who taught me how to cook fish soup.", plain: "My grandmother taught me how to cook fish soup.", focus: "My grandmother", thi: "was" },
   { s: "It were my parents that let me travel alone for the first time.", plain: "My parents let me travel alone for the first time.", focus: "My parents", thi: "was" },
-  { s: "It is in the kitchen which my brother spends most of his free time.", plain: "My brother spends most of his free time in the kitchen.", focus: "in the kitchen", thi: "is" },
+  { s: "It is the school library that my brother spends most of his free time.", plain: "My brother spends most of his free time in the school library.", focus: "in the school library", thi: "is" },
   { s: "It was by saving a little every week that I bought my first bike.", plain: "I bought my first bike by saving a little every week.", focus: "by saving a little every week", thi: "was" }];
 // Unit 9 (Remember! tr. 102): từ nối theo quan hệ ý và loại cụm theo sau (cả từ nối ngoài khung, dùng làm lựa chọn sai)
 const NOI = { "in spite of": ["tương phản", "cụm danh từ"], despite: ["tương phản", "cụm danh từ"], although: ["tương phản", "mệnh đề"], "even though": ["tương phản", "mệnh đề"],
@@ -396,15 +399,22 @@ const THAT_VONG = /\b(What a (pity|shame)|It's a (pity|shame)|That's (so )?disap
 const CAM_THONG = /\b(I'm (so )?sorry|I (can )?sympathise|That's so sad|I know how it feels)\b/;
 const THICH = /\b(I love|I adore|I'm really into|I'm a (big )?fan of|I'm keen on|I'm into)\b/, GHET = /\b(I hate|I don't like|I can't (bear|stand)|I'm not really into|is not my favourite)\b/;
 // Unit 10 (Remember! tr. 112): danh từ ghép; số nhiều: thêm -s ở từ sau (danh từ đầu giữ số ít), trừ ngoại lệ của sách (passers-by)
-const GHEP = { "tree-planting": "danh từ + -ing", "passer-by": "danh từ + giới từ", "bike path": "danh từ + danh từ", "clean-up": "động từ + giới từ",
-  "recycling bin": "-ing + danh từ", "sea turtle": "danh từ + danh từ", "water bottle": "danh từ + danh từ", "bus stop": "danh từ + danh từ",
-  "drinking water": "-ing + danh từ", "fishing boat": "-ing + danh từ", "flower bed": "danh từ + danh từ" };
+const GHEP = { "passer-by": "danh từ + giới từ", "bike path": "danh từ + danh từ", "clean-up": "động từ + giới từ",
+  "recycling bin": "-ing + danh từ", "sea turtle": "danh từ + danh từ", "water bottle": "danh từ + danh từ", "fish pond": "danh từ + danh từ",
+  "drinking water": "-ing + danh từ", "fishing boat": "-ing + danh từ" };
 const NGOAI_LE = { "passer-by": "passers-by" };
 const soNhieu = (g) => { assert.ok(GHEP[g], "chưa có danh từ ghép trong GHEP: " + g); return NGOAI_LE[g] || g + "s"; };
-// Cloze: dạng của từ
-const LOAI_TU = { awareness: "danh từ", aware: "tính từ", awake: "tính từ", away: "trạng từ" };
+// Cloze: dạng của từ, từ chỉ lượng, so sánh, giới từ, cụm động từ, đại từ ở các chỗ trống (2)–(4)
+const LOAI_TU = { awareness: "danh từ", aware: "tính từ", awake: "tính từ", away: "trạng từ",
+  whole: "tính từ (the whole + danh từ số ít)", all: "từ chỉ lượng (all the + danh từ)", every: "từ chỉ lượng (every + danh từ, không có the)", totally: "trạng từ",
+  almost: "trạng từ (almost all)", most: "từ chỉ lượng (most + danh từ, không đứng trước all)", mostly: "trạng từ (không đứng trước all)", "the most": "so sánh nhất" };
+const SO_SANH = { "much less": "much + less (tính từ)", "much fewer": "fewer (danh từ số nhiều)", "very less": "very không đứng trước so sánh hơn", "many less": "many không đứng trước so sánh hơn" };
+const KET_QUA = { "so many": "so many + danh từ số nhiều + that (kết quả)", "such many": "sai: such không đứng trước many", "too many": "too many không đi với that chỉ kết quả", "very many": "very many không đi với that chỉ kết quả" };
+const DONG_TU_BQT = { dug: "quá khứ đơn", dig: "nguyên thể", digged: "sai: dig là động từ bất quy tắc", digging: "V-ing" };
+const CUM_DT = { "put up": "dựng, treo lên chỗ cao", "put off": "hoãn lại", "put on": "mặc vào", "put down": "đặt xuống" };
+const DAI_TU = { itself: "phản thân, số ít", it: "tân ngữ", its: "sở hữu", themselves: "phản thân, số nhiều" };
 // Cloze: cụm từ cố định ở chỗ trống (1)
-const CUM = { "mangrove-coast": ["to make ___ for shrimp farms", "space"], "kind-words": ["kept making ___ of his height", "fun"], "wild-corner": ["keep an ___ on it", "eye"] };
+const CUM = { "bamboo-hill": ["to make ___ for new rice fields", "space"], "kind-words": ["kept making ___ of his big ears", "fun"], "wild-corner": ["keep an ___ on it", "eye"] };
 const motDung = (q, f, at) => { const d = q.o.filter(f); assert.equal(d.length, 1, `đúng một lựa chọn ${at}: ` + ten.get(q) + " → " + d.join(", ")); return d[0]; };
 const CHECKS = [
   // Unit 6: to-infinitive clause (chỉ mục đích; sau the only/second/oldest + danh từ)
@@ -418,8 +428,8 @@ const CHECKS = [
   { ng: 7, has: "Because Ha had studied French for six years", right: (q) => {
     const m = /^Because (Ha) had (studied) (French for six years), she (applied for a job at a French company)\.$/.exec(GAN.exec(q.q)[1]);
     const want = `Having ${m[2]} ${m[3]}, ${m[1]} ${m[4]}.`; assert.ok(perfDung(want)); return want; } },
-  { ng: 7, has: "___ (spend) two years at a nursing school", right: (q) => {
-    const want = "Having " + PP.spend; assert.ok(/^Write the correct form of the verb in brackets\. ___ \(spend\) /.test(q.q) && perfDung(q.q.replace("___ (spend)", want)), "việc học xong trước: Having + quá khứ phân từ"); return want; } },
+  { ng: 7, has: "___ (train) for two years at a nursing school", right: (q) => {
+    const want = "Having " + PP.train; assert.ok(/^Write the correct form of the verb in brackets\. ___ \(train\) /.test(q.q) && perfDung(q.q.replace("___ (train)", want)), "việc học xong trước: Having + quá khứ phân từ"); return want; } },
   // Unit 8: câu chẻ
   { ng: 8, has: "It was during the summer holiday that Thu learnt", right: (q) => {
     const c = GAN.exec(q.q)[1], m = /^It was (during the summer holiday) that (Thu learnt to manage her own pocket money)\.$/.exec(c), want = `${m[2]} ${m[1]}.`;
@@ -432,46 +442,48 @@ const CHECKS = [
     const m = /^(Lan was afraid of the bullies)\. However, (she reported them to the head teacher)\.$/.exec(GAN.exec(q.q)[1]);
     assert.equal(NOI.however[0], NOI.although[0], "however và although cùng chỉ tương phản"); assert.equal(NOI.although[1], "mệnh đề");
     return `Although ${m[1]}, ${m[2]}.`; } },
-  { has: "I can't come to your birthday party on Saturday", right: (q) => {
-    assert.ok(/I can't come/.test(q.q) && /is in hospital/.test(q.q), "bạn không đến được (thất vọng) vì bà ốm (cảm thông)");
+  { has: "I didn't get a place in the school football team", right: (q) => {
+    assert.ok(/I practised for months, but I didn't get a place/.test(q.q), "Minh tập mấy tháng mà không được chọn: tỏ ra thất vọng và cảm thông");
     return motDung(q, (o) => THAT_VONG.test(o) && CAM_THONG.test(o), "vừa tỏ ra thất vọng vừa cảm thông"); } },
   { ng: 9, has: "Despite she felt nervous", right: (q) => {
     const c = LOI.exec(q.q)[1], dung = c.replace("Despite she", "Although she");
     assert.ok(NOI.despite[1] === "cụm danh từ" && /^Despite she felt /.test(c) && NOI.although[1] === "mệnh đề" && q.x.includes(dung), "despite + mệnh đề sai; sửa bằng although, có trong lời giải");
     return "Despite she"; } },
-  { ng: 9, has: "stay up late chatting online. ___,", right: (q) => { assert.ok(/\. ___, they often feel tired/.test(q.q), "đứng đầu câu, sau là dấu phẩy; mệt là kết quả của thức khuya"); return noi(q, "kết quả", "câu"); } },
+  { ng: 9, has: "stays up late chatting online. ___,", right: (q) => { assert.ok(/\. ___, he feels tired/.test(q.q), "đứng đầu câu, sau là dấu phẩy; mệt là kết quả của thức khuya"); return noi(q, "kết quả", "câu"); } },
   { ng: 9, has: "", order: "Although", right: (q) => { const c = q.o.join(" "); assert.ok(/^Although the campaign was short, it helped /.test(c) && NOI.although[1] === "mệnh đề", "Although + mệnh đề, mệnh đề chính"); return null; } },
   // Unit 10: danh từ ghép, thích và không thích
   { ng: 10, has: "two ___ (passer-by)", right: (q) => soNhieu("passer-by") },
-  { has: "Shall we go bird-watching at the lake", right: (q) => {
-    assert.ok(/I've just bought a new camera for taking photos of birds/.test(q.q), "Nam vừa mua máy ảnh để chụp chim: thích");
+  { has: "Shall we go camping by the lake", right: (q) => {
+    assert.ok(/I've just bought a new tent/.test(q.q), "Nam vừa mua lều: thích");
     return motDung(q, (o) => THICH.test(o) && !GHET.test(o), "là lời nói thích"); } },
   { ng: 10, has: "three new bikes paths along the river", right: (q) => {
     const c = LOI.exec(q.q)[1], dung = c.replace("bikes paths", soNhieu("bike path"));
     assert.ok(q.x.includes(dung), "câu sửa (danh từ đầu giữ số ít) có trong lời giải"); return "bikes paths"; } },
-  { ng: 10, has: "Our class joined a beach ___", right: (q) => motDung(q, (o) => GHEP[o] === "động từ + giới từ", "là danh từ ghép động từ + giới từ (số ít sau a)") },
-  { has: "Those people are giving biscuits to the monkeys", right: (q) => {
-    assert.ok(/make wild animals ill/.test(q.q), "Mai cho rằng việc đó có hại: không thích");
+  { ng: 10, has: "took part in a big ___", right: (q) => motDung(q, (o) => GHEP[o] === "động từ + giới từ", "là danh từ ghép động từ + giới từ (số ít sau a)") },
+  { has: "Those visitors are carving their names on the old trees", right: (q) => {
+    assert.ok(/It damages the trees/.test(q.q), "Thu cho rằng việc đó có hại: không thích");
     q.o.forEach((o) => assert.ok(THICH.test(o) || GHET.test(o), "mọi lựa chọn là lời nói thích, không thích của sách: " + o));
     return motDung(q, (o) => GHET.test(o), "là lời nói không thích"); } },
   { ng: 10, has: DUNG, tf4: "There are two recyclings bins", right: (q) => {
     const T = [["There are two recyclings bins outside our classroom.", "recycling bin", "recyclings bins"], ["We saw three sea turtles near the island.", "sea turtle", "sea turtles"],
-      ["Please bring two waters bottles for the trip.", "water bottle", "waters bottles"], ["The village has three new bus stops.", "bus stop", "bus stops"]];
+      ["Please bring two waters bottles for the trip.", "water bottle", "waters bottles"], ["The village has three new fish ponds.", "fish pond", "fish ponds"]];
     return q.o.map((o) => { const t = T.find((x) => x[0] === o); assert.ok(t && o.includes(t[2]), "chưa có câu trong bảng: " + o); return soNhieu(t[1]) === t[2]; }); } },
   { ng: 10, has: "now have clean ___", right: (q) => motDung(q, (o) => GHEP[o] === "-ing + danh từ", "là danh từ ghép -ing + danh từ (không đếm được)") },
-  { has: "What do you enjoy doing on field trips?", right: (q) => motDung(q, (o) => /I'm (keen on|really into|into|a (big )?fan of) [a-z]+ing\b/.test(q.q.replace("___", o)), "là lời nói thích, đúng dạng (+ V-ing)") },
+  { has: "What do you enjoy doing when you visit your grandparents' farm?", right: (q) => motDung(q, (o) => /I'm (keen on|really into|into|a (big )?fan of) [a-z]+ing\b/.test(q.q.replace("___", o)), "là lời nói thích, đúng dạng (+ V-ing)") },
   { ng: 10, has: "many ___ (fishing boat)", right: (q) => soNhieu("fishing boat") },
-  // Cloze: chỗ trống (1) là cụm từ cố định; danh từ ghép, dạng của từ, to-infinitive, perfect participle, từ nối
+  // Cloze: chỗ trống (1) là cụm từ cố định; chỗ trống khác hỏi điểm ngữ pháp không phải của Units 6–10 (xem đầu file)
   ...Object.entries(CUM).map(([pp, [cum, dap]]) => ({ has: "", p: pp, k: 1, right: (q) => { assert.ok(cauTrong(q).includes(cum), `chỗ trống (1) của ${pp}: ${cum}`); return dap; } })),
-  { has: "", p: "mangrove-coast", k: 2, right: (q) => { assert.ok(/started a ___ project/.test(cauTrong(q))); return motDung(q, (o) => GHEP[o] === "danh từ + -ing", "là danh từ ghép danh từ + -ing (danh từ đầu số ít)"); } },
-  { has: "", p: "mangrove-coast", k: 3, right: (q) => { assert.ok(/the first in the area ___ a small school/.test(cauTrong(q)), "sau the first: to-infinitive"); return motDung(q, (o) => /^to [a-z]+$/.test(o) && NGUYEN.has(o.split(" ")[1]), "là to + nguyên thể"); } },
-  { has: "", p: "mangrove-coast", k: 4, right: (q) => { assert.ok(/^___, many water birds have returned/.test(cauTrong(q)), "rễ cây che chở cá, cua nên chim quay về: kết quả"); return noi(q, "kết quả", "câu"); } },
+  { has: "", p: "bamboo-hill", k: 2, right: (q) => {
+    assert.ok(/^They ___ young bamboo along the river one spring morning when they saw the first bird come back/.test(cauTrong(q)), "việc đang làm (trồng tre) thì việc khác xảy ra (thấy con chim đầu tiên về): quá khứ tiếp diễn");
+    return motDung(q, (o) => /^(was|were) [a-z]+ing$/.test(o), "là was/were + V-ing (They: were)"); } },
+  { has: "", p: "bamboo-hill", k: 3, right: (q) => { assert.ok(/^Today, ___ all the farmers in the village have stopped/.test(cauTrong(q)), "chỗ trống đứng ngay trước all"); q.o.forEach((o) => assert.ok(LOAI_TU[o], "chưa có từ trong LOAI_TU: " + o)); return motDung(q, (o) => LOAI_TU[o] === "trạng từ (almost all)", "đứng trước all"); } },
+  { has: "", p: "bamboo-hill", k: 4, right: (q) => { assert.ok(/There are now ___ birds on the hill that visitors come/.test(cauTrong(q)), "nhiều chim đến mức có kết quả (that …), sau chỗ trống là danh từ số nhiều"); q.o.forEach((o) => assert.ok(KET_QUA[o], "chưa có cụm trong KET_QUA: " + o)); return motDung(q, (o) => /^so many \+/.test(KET_QUA[o]), "so many + danh từ số nhiều + that"); } },
   { has: "", p: "kind-words", k: 2, right: (q) => { assert.ok(/raise ___ of body shaming/.test(cauTrong(q)), "sau raise cần danh từ"); return motDung(q, (o) => LOAI_TU[o] === "danh từ", "là danh từ"); } },
-  { has: "", p: "kind-words", k: 3, right: (q) => { assert.ok(/^___ how unhappy the boy was, many students wrote/.test(cauTrong(q)), "thấy bạn buồn trước rồi mới viết thư"); return motDung(q, (o) => /^Having (\w+)$/.test(o) && PP_SET.has(o.split(" ")[1]), "là Having + quá khứ phân từ"); } },
-  { has: "", p: "kind-words", k: 4, right: (q) => { assert.ok(/^___ the notes, we made a short video/.test(cauTrong(q)), "làm thêm video ngoài những lá thư; the notes là cụm danh từ"); return noi(q, "thêm ý", "cụm danh từ"); } },
-  { has: "", p: "wild-corner", k: 2, right: (q) => { assert.ok(/made two ___ along the fence/.test(cauTrong(q)), "sau two cần số nhiều"); return motDung(q, (o) => o === soNhieu("flower bed"), "là số nhiều của danh từ ghép (danh từ đầu số ít)"); } },
-  { has: "", p: "wild-corner", k: 3, right: (q) => { assert.ok(/in an old tree ___ birds a safe place/.test(cauTrong(q)), "đặt hộp để chim có chỗ làm tổ: mục đích"); return motDung(q, (o) => /^to [a-z]+$/.test(o) && NGUYEN.has(o.split(" ")[1]), "là to + nguyên thể"); } },
-  { has: "", p: "wild-corner", k: 4, right: (q) => { assert.ok(/^___ about our garden, many students from other classes have joined/.test(cauTrong(q)), "nghe nói trước rồi mới vào câu lạc bộ"); return motDung(q, (o) => /^Having (\w+)$/.test(o) && PP_SET.has(o.split(" ")[1]), "là Having + quá khứ phân từ"); } },
+  { has: "", p: "kind-words", k: 3, right: (q) => { assert.ok(/made him feel ___ lonely\./.test(cauTrong(q)), "sau chỗ trống là tính từ lonely"); q.o.forEach((o) => assert.ok(SO_SANH[o], "chưa có cụm trong SO_SANH: " + o)); return motDung(q, (o) => SO_SANH[o] === "much + less (tính từ)", "much less + tính từ"); } },
+  { has: "", p: "kind-words", k: 4, right: (q) => { assert.ok(/and the ___ school watched it/.test(cauTrong(q)), "giữa the và danh từ số ít school"); q.o.forEach((o) => assert.ok(LOAI_TU[o], "chưa có từ trong LOAI_TU: " + o)); return motDung(q, (o) => /^tính từ \(the whole/.test(LOAI_TU[o]), "the whole + danh từ số ít"); } },
+  { has: "", p: "wild-corner", k: 2, right: (q) => { assert.ok(/^We ___ a small pond in the middle of the garden and planted/.test(cauTrong(q)) && /Two years ago, our biology club turned/.test(psgCua(q).text), "việc làm vườn hai năm trước (turned, planted): quá khứ đơn"); q.o.forEach((o) => assert.ok(DONG_TU_BQT[o], "chưa có dạng trong DONG_TU_BQT: " + o)); return motDung(q, (o) => DONG_TU_BQT[o] === "quá khứ đơn", "là quá khứ đơn của dig"); } },
+  { has: "", p: "wild-corner", k: 3, right: (q) => { assert.ok(/We also ___ a small wooden box in an old tree so that birds have a safe place/.test(cauTrong(q)), "treo hộp lên cây cho chim ngủ"); q.o.forEach((o) => assert.ok(CUM_DT[o], "chưa có cụm động từ trong CUM_DT: " + o)); return motDung(q, (o) => /chỗ cao/.test(CUM_DT[o]), "nghĩa là treo, dựng lên chỗ cao"); } },
+  { has: "", p: "wild-corner", k: 4, right: (q) => { assert.ok(/the garden can look after ___ most of the time/.test(cauTrong(q)), "khu vườn tự chăm mình: chủ ngữ và tân ngữ là một (số ít)"); q.o.forEach((o) => assert.ok(DAI_TU[o], "chưa có từ trong DAI_TU: " + o)); return motDung(q, (o) => DAI_TU[o] === "phản thân, số ít", "đại từ phản thân số ít"); } },
 ];
 const daTinh = new Set(), nguPhap = new Set();
 CHECKS.forEach((c) => {
@@ -641,7 +653,7 @@ const DA_XEM_CHU_DE = [];
 assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án có ở câu cùng chủ đề của kho giữa kì II đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = cauCua("The wetland is an important ___"), e = cauCua("Whales and dolphins live in the sea");
+  const a = cauCua("A dry desert is not a good ___"), e = cauCua("Whales and dolphins live in the sea");
   const gia = Object.assign({}, e, { x: e.x + " The sea is their habitat." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: habitat$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
   const c = cauCua("___ the heavy rain"), gia2 = Object.assign({}, e, { x: e.x + " In spite of the cold water, they swim far." });
@@ -742,8 +754,8 @@ if (SACH.length) {
   Object.entries(TU).forEach(([u, ws]) => { const c = chuUnit(+u); ws.forEach((t) => assert.ok(c.includes(GOC[t] || t), `từ “${GOC[t] || t}” không có trong trang của Unit ${u}`)); });
   // từ đã học: câu của Unit N chỉ dùng từ có trong sách Tiếng Anh 4–10 và các trang lớp 11 đến hết Unit N, cộng Glossary Units 1–5 và GLOSS
   // của Unit 6 đến Unit N; câu Pronunciation, Cloze, Reading đến hết Review 4. TEN: tên riêng; META: chữ lời giải dùng để gọi tên phần của câu.
-  const TEN = "thu lan vy duc linh hung phong thao ha hoa mai nam hanh khanh quan binh trang lien tuan minh alice mekong viet".split(" ");
-  const META = "clause clauses noun nouns verb verbs adjective adverb infinitive participle gerund gerunds cleft syllable syllables stressed stress voiced voiceless focus passive perfect past base compound preposition plural singular".split(" ");
+  const TEN = "thu lan linh hung phong thao ha hoa mai nam hanh khanh quan binh trang lien tuan minh hien mekong viet".split(" ");
+  const META = "clause clauses noun nouns verb verbs adjective adverb infinitive participle gerund gerunds cleft syllable syllables stressed stress voiced voiceless focus passive perfect past base compound preposition plural singular reflexive".split(" ");
   // (bỏ đuôi sở hữu 's: bachelor's degree của Glossary là từ bachelor)
   const tuSach = (s) => new Set(s.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' -]+/g, " ").split(/[\s-]+/).map((w) => w.replace(/^'+|'+$/g, "").replace(/'s$/, "")).filter(Boolean));
   const CU = SACH.filter((f) => /lop-([4-9]|10)[\\/]tieng-anh-/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join(" ");
