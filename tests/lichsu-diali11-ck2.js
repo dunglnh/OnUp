@@ -60,7 +60,7 @@ const MON = [
     BAI: [[CHU_DE_LS[0], [7], null, true], [CHU_DE_LS[1], [8], { gon: true }, true], [CHU_DE_LS[2], [9], null, false],
       [CHU_DE_LS[3], [10, 11], { gon: true, noi: "và" }, false], [CHU_DE_LS[4], [12], null, false], [CHU_DE_LS[5], [13], null, false]],
     KHONG: {},
-    NHAC: ["Lịch sử 11, Bài 7–13", "ôn chiến tranh bảo vệ Tổ quốc", "trọng tâm các cuộc cải cách", "Biển Đông", "Trường chỉ kiểm tra từ Bài 9 hay Bài 10",
+    NHAC: ["Lịch sử 11, Bài 7–13", "ôn chiến tranh bảo vệ Tổ quốc", "trọng tâm các cuộc cải cách", "Biển Đông", "trường chỉ kiểm tra từ Bài 9 hay Bài 10",
       "Bài 5–6 (Đông Nam Á)"],
     CUOI: "thì xem đề cương của trường." },
   { ma: "diali", ten: "Địa lí", sach: "dia-li-11", ki: "dl", PHAM_VI: "Địa lí: Bài 20–27, trọng tâm Bài 23–27.", RIENG: 0,
@@ -294,7 +294,7 @@ const docMien = (svg) => {
 };
 
 /* Lược đồ đơn giản (người soạn vẽ): lưới kinh tuyến (đường dọc nét đứt, “k°Đ” ngay dưới) và vĩ tuyến (đường ngang nét đứt, “v°B” ngay bên
-   trái), cách đều theo độ; mỗi vùng là một hình chữ nhật nét đứt có nhãn “(k)” ở giữa; mỗi địa điểm một chấm tròn, tên ngay bên trái.
+   trái), cách đều theo độ; mỗi vùng là một hình chữ nhật nét đứt có nhãn “(k)” ở giữa; mỗi địa điểm một chấm tròn, tên hay nhãn “(k)” ngay bên trái.
    Trả về { vung: { "(k)": { vi: [từ, đến], kinh: [từ, đến] } }, diem: { tên: { vi, kinh } } } (độ, đổi từ toạ độ theo lưới). */
 const docLuocDo = (svg) => {
   daDoc.add(svg); LOAI_HINH.set(svg, "lược đồ");
@@ -323,7 +323,7 @@ const docLuocDo = (svg) => {
     const t = tx.filter((t) => t["text-anchor"] === "end" && Math.abs(+t.x - (num(c, "cx") - 6)) < 0.051 && Math.abs(+t.y - (num(c, "cy") + 5)) < 0.051);
     assert.equal(t.length, 1, "chấm nào cũng có tên ngay bên trái"); diem[t[0].t] = { vi: lat(num(c, "cy")), kinh: lon(num(c, "cx")) };
   });
-  assert.ok(Object.keys(vung).length >= 2 && Object.keys(diem).length >= 1, "lược đồ có vùng và địa điểm");
+  assert.ok(Object.keys(vung).length + Object.keys(diem).length >= 3, "lược đồ có ít nhất ba vùng, địa điểm");
   return { vung, diem };
 };
 
@@ -368,6 +368,8 @@ const LE_MINH = [[1466, "Cuộc cải cách hành chính năm 1466", "12 thừa 
 const BIEN = { dienTich: "3,5 triệu km²", tuyen: [5, 10], viDo: "Từ khoảng 3°N đến 26°B", tinhGiapBien: 21, tinh: 34, boBien: 3260, ca: 2.3, dacKhu: 13, daoLon: "Ba Bình" };
 const QUAN_DAO = [["Hoàng Sa", 15 + 45 / 60, 17 + 15 / 60, 111, 113], ["Trường Sa", 6 + 30 / 60, 12, 111 + 30 / 60, 117 + 20 / 60]];
 const DIEM = { "Đà Nẵng": [16.05, 108.2], "Cam Ranh": [11.9, 109.2] };
+// Địa lí: vị trí ba thành phố lớn của Trung Quốc trên lược đồ đơn giản (toạ độ thật làm tròn 0,1 độ)
+const THANH_PHO_TQ = { "Bắc Kinh": [39.9, 116.4], "Thượng Hải": [31.2, 121.5], "Quảng Châu": [23.1, 113.3] };
 const BIEN_DAO = [["Nhật Bản tuyên bố chiếm", 1939, "Năm 1939"], ["Trung Hoa Dân quốc rút", 1946, "Năm 1946"], ["Quân đội Sài Gòn thất bại", 1974, "Tháng 1 – 1974"],
   ["Gạc Ma, Cô Lin, Len Đao", 1988, "Tháng 3 – 1988"]];
 const SU_KIEN = [["Hai Bà Trưng", 40, "năm 40"], ["Bà Triệu", 248, "năm 248"], ["Lý Bí", 542, "năm 542"], ["Phùng Hưng", 790, "cuối thế kỉ VIII"]];
@@ -398,7 +400,7 @@ const CHECKS = [
     coThang(q, tong + " tỉnh", "phủ Thừa Thiên", "Bắc Thành", "Gia Định Thành", "Tổng đốc", "Tuần phủ"); coX(q, "Năm 1831 và năm 1832");
   } },
   { id: "ls2", has: "ba chính sách cải cách của Hồ Quý Ly", essay: (q) => { coThang(q, "ba lĩnh vực", "táo bạo", "chưa triệt để"); coX(q, "hạn điền", "tiền giấy", "chữ Nôm", "thành luỹ"); } },
-  { id: "ls1", has: "Biển Đông rộng khoảng bao nhiêu", right: (q) => { coX(q, BIEN.dienTich); return BIEN.dienTich; } },
+  { id: "ls1", has: "Diện tích Biển Đông khoảng bao nhiêu", right: (q) => { coX(q, BIEN.dienTich); return BIEN.dienTich; } },
   { id: "ls1", has: "Thế giới có 10 tuyến vận tải biển", right: (q) => {
     assert.equal(so(q.q, "Thế giới có # tuyến")[0], BIEN.tuyen[1]); coX(q, BIEN.tuyen[0] + " trong " + BIEN.tuyen[1]); return BIEN.tuyen[0] + " tuyến"; } },
   { id: "ls2", has: "Đảo nào rộng nhất trong quần đảo Trường Sa", right: (q) => { coX(q, "0,6 km²"); return BIEN.daoLon; } },
@@ -429,12 +431,18 @@ const CHECKS = [
     assert.ok(v1.kinh[0] > dn.kinh && v1.vi[0] < dn.vi && dn.vi < v1.vi[1], "vùng (1) ở phía đông Đà Nẵng, như lời giải");
     return "(1) " + laQD("(1)") + ", (2) " + laQD("(2)"); } },
   // ---- Địa lí ----
+  { id: "dl1", has: "vị trí ba thành phố lớn của Trung Quốc", right: (q) => {
+    const { diem } = docLuocDo(q.svg), la = (k) => { const p = diem[k], r = Object.entries(THANH_PHO_TQ).filter(([, [v, kk]]) => Math.abs(p.vi - v) < 0.1 && Math.abs(p.kinh - kk) < 0.1);
+      assert.equal(r.length, 1, "điểm " + k + " khớp đúng một thành phố"); coX(q, ": " + (r[0][0] === "Bắc Kinh" ? "thủ đô " : "") + r[0][0]); return r[0][0]; };
+    assert.deepEqual(Object.keys(diem).sort(), ["(1)", "(2)", "(3)"], "ba điểm (1), (2), (3)");
+    return ["(1)", "(2)", "(3)"].map(la).join(", "); } },
   { id: "dl1", has: "Mật độ dân số trung bình của Liên bang Nga", right: (q) => { const [d, s] = so(q.q, "có # triệu dân và rộng khoảng # triệu km²"); return Math.round((d / s) * 10) / 10; } },
   { id: "dl1", has: "nhóm từ 65 tuổi trở lên chiếm", right: (q) => { const [d, p] = so(q.q, "có # triệu dân, trong đó nhóm từ 65 tuổi trở lên chiếm #%"); return Math.round((d * p) / 10) / 10; } },
   { id: "dl1", has: "Trung bình mỗi ha cho bao nhiêu tạ lúa gạo", right: (q) => { const [sl, dt] = so(q.q, "thu được # nghìn tấn lúa gạo trên # nghìn ha"); return Math.round((sl / dt) * 100) / 10; } },
   { id: "dl2", has: "Số dân thành thị của Liên bang Nga", right: (q) => { const [d, p] = so(q.q, "có # triệu dân, #% số dân sống ở thành thị"); return Math.round((d * p) / 10) / 10; } },
   { id: "dl2", has: "Trung Quốc rộng khoảng", right: (q) => { const [s, d] = so(q.q, "rộng khoảng # triệu km²; năm 2020, số dân là # triệu người"); return Math.round(d / s); } },
-  { id: "dl1", has: "xuất khẩu, nhập khẩu của Nhật Bản, tính cả hàng hoá và dịch vụ", right: (q) => {
+  { id: "dl1", has: "trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Nhật Bản", right: (q) => {
+    // số liệu của Hình 24.3 (Địa lí 11, sách in năm 2026, tr. 126), làm tròn đến tỉ USD
     const d = docCot(q.svg, "Tỉ USD"), nam = Object.keys(d).sort(), XK = nam.map((n) => d[n]["Xuất khẩu"]), NK = nam.map((n) => d[n]["Nhập khẩu"]), tong = XK.map((v, i) => v + NK[i]);
     coX(q, "xuất khẩu " + XK.map((v) => vn(v)).join(", "), "nhập khẩu " + NK.map((v) => vn(v)).join(", "), "(" + vn(Math.min(...tong)) + " tỉ USD)");
     return dungMot(q, [
@@ -442,21 +450,23 @@ const CHECKS = [
       [/^Xuất khẩu năm sau luôn cao hơn năm trước$/, () => tangLT(XK)],
       [/^Tổng xuất, nhập khẩu năm (\d{4}) thấp nhất$/, (m) => tong[nam.indexOf(m[1])] === Math.min(...tong)]]); } },
   { id: "dl1", has: "tỉ trọng ba nhóm tuổi trong dân số Trung Quốc", right: (q) => {
+    // số liệu của Bảng 26.1 (Địa lí 11, sách in năm 2026, tr. 136)
     const d = docMien(q.svg), D = "Dưới 15 tuổi", G = "Từ 15 đến 64 tuổi", C = "Từ 65 tuổi trở lên", nam = Object.keys(d[D]).sort(), day = (t) => nam.map((n) => d[t][n]);
-    coX(q, "dưới 15 tuổi " + day(D).map((v) => vn(v)).join(", "), "từ 15 đến 64 tuổi " + day(G).map((v) => vn(v)).join(", "), "từ 65 tuổi trở lên " + day(C).map((v) => vn(v)).join(", "));
+    assert.deepEqual([day(D), day(G), day(C)], [[28.6, 24.8, 18.7, 17.0], [65.8, 68.4, 73.2, 70.0], [5.6, 6.8, 8.1, 13.0]], "số liệu như Bảng 26.1 của sách");
+    coX(q, "dưới 15 tuổi " + day(D).map(vn1).join("; "), "từ 15 đến 64 tuổi " + day(G).map(vn1).join("; "), "từ 65 tuổi trở lên " + day(C).map(vn1).join("; "));
     return dungMot(q, [
-      [/^Tỉ trọng người cao tuổi tăng dần từ (\d{4}) đến (\d{4})$/, (m) => tangLT(nam.filter((n) => n >= m[1] && n <= m[2]).map((n) => d[C][n]))],
-      [/^Nhóm 15 – 64 tuổi đạt tỉ trọng cao nhất vào năm (\d{4})$/, (m) => d[G][m[1]] === Math.max(...day(G))],
+      [/^Tỉ trọng của nhóm từ 65 tuổi trở lên ngày càng tăng$/, () => tangLT(day(C))],
+      [/^Tỉ trọng nhóm 15 – 64 tuổi năm (\d{4}) cao hơn mọi năm trước$/, (m) => nam.filter((n) => n < m[1]).every((n) => d[G][m[1]] > d[G][n])],
       [/^Năm (\d{4}), trẻ dưới 15 tuổi chiếm hơn một phần ba$/, (m) => d[D][m[1]] * 3 > 100],
-      [/^Nhóm dưới 15 tuổi năm (\d{4}) chỉ bằng nửa năm (\d{4})$/, (m) => d[D][m[1]] * 2 <= d[D][m[2]]]]); } },
+      [/^Tỉ trọng nhóm dưới 15 tuổi năm (\d{4}) chỉ bằng một nửa năm (\d{4})$/, (m) => Math.abs(d[D][m[1]] * 2 - d[D][m[2]]) < 0.5]]); } },
   { id: "dl2", has: "thuỷ sản khai thác và thuỷ sản nuôi trồng ở Nhật Bản", right: (q) => {
     const d = docDuong(q.svg, "Triệu tấn"), nam = d["Khai thác"].map((p) => p.nam), KT = d["Khai thác"].map((p) => p.v), NT = d["Nuôi trồng"].map((p) => p.v), i = (n) => nam.indexOf(+n);
     assert.deepEqual(d["Nuôi trồng"].map((p) => p.nam), nam, "hai đường cùng các năm");
     coX(q, "khai thác " + KT.map(vn1).join("; "), "nuôi trồng " + NT.map(vn1).join("; "));
     return dungMot(q, [
-      [/^Sản lượng khai thác giảm qua từng năm$/, () => giamLT(KT)],
-      [/^Nuôi trồng luôn lớn hơn khai thác$/, () => NT.every((v, k) => v > KT[k])],
-      [/^Năm (\d{4}), khai thác gấp hơn bốn lần nuôi trồng$/, (m) => KT[i(m[1])] > 4 * NT[i(m[1])]],
+      [/^Sản lượng khai thác năm sau thấp hơn năm trước$/, () => giamLT(KT)],
+      [/^Có năm sản lượng nuôi trồng vượt khai thác$/, () => NT.some((v, k) => v > KT[k])],
+      [/^Năm (\d{4}), khai thác bằng khoảng năm lần nuôi trồng$/, (m) => Math.abs(KT[i(m[1])] / NT[i(m[1])] - 5) < 0.5],
       [/^Sản lượng nuôi trồng năm (\d{4}) cao hơn năm (\d{4})$/, (m) => NT[i(m[1])] > NT[i(m[2])]]]); } },
   { id: "dl2", has: "tỉ trọng các nhóm hàng trong giá trị xuất khẩu của Trung Quốc", right: (q) => {
     const d = docTron(q.svg), [a, b] = Object.keys(d).sort(), MM = "Máy móc, thiết bị", DM = "Hàng dệt may, giày dép", KH = "Hàng hoá khác";
@@ -466,11 +476,12 @@ const CHECKS = [
       [/^Tỉ trọng hàng dệt may, giày dép tăng lên$/, () => d[b][DM] > d[a][DM]],
       [/^Năm (\d{4}), hàng dệt may, giày dép chiếm tỉ trọng lớn nhất$/, (m) => d[m[1]][DM] === Math.max(...Object.values(d[m[1]]))],
       [/^Tỉ trọng nhóm hàng hoá khác giảm đi$/, () => d[b][KH] < d[a][KH]]]); } },
-  { id: "dl1", has: "xuất khẩu và nhập khẩu của Trung Quốc (hàng hoá và dịch vụ", essay: (q) => {
-    const [x78, n78] = so(q.q, "năm 1978, xuất khẩu # và nhập khẩu #"), [x00, n00] = so(q.q, "năm 2000, xuất khẩu # và nhập khẩu #"), [x20, n20] = so(q.q, "năm 2020, xuất khẩu # và nhập khẩu #");
-    const lanX = Math.round(x20 / x78 / 10) * 10, lanN = Math.round(n20 / n78 / 10) * 10, tp = (v) => vn(Math.round(v * 10) / 10);
-    coThang(q, "khoảng " + lanX + " lần", "khoảng " + lanN + " lần", "nhập siêu " + tp(n78 - x78), tp(x00 - n00) + " và " + tp(x20 - n20));
-    coX(q, "gấp khoảng " + lanX + " lần", "gấp khoảng " + lanN + " lần", "nhập siêu " + tp(n78 - x78), "xuất siêu " + tp(x00 - n00), "xuất siêu " + tp(x20 - n20)); } },
+  { id: "dl1", has: "xuất khẩu, nhập khẩu hàng hoá của Trung Quốc (số liệu tự đặt", essay: (q) => {
+    const xn = [1990, 2005, 2022].map((y) => so(q.q, "năm " + y + ", xuất khẩu # và nhập khẩu #")), [[x0, n0], , [x2, n2]] = xn;
+    const lanX = Math.round(x2 / x0), lanN = Math.round(n2 / n0), cc = xn.map(([a, b]) => vn(a - b));
+    assert.ok(xn.every(([a, b]) => a > b), "năm nào cũng xuất siêu, như thang chấm");
+    coThang(q, "khoảng " + lanX + " lần", "khoảng " + lanN + " lần", "năm nào cũng xuất siêu", cc[0] + ", " + cc[1] + " rồi " + cc[2] + " tỉ USD");
+    coX(q, "gấp khoảng " + lanX + " lần", "gấp khoảng " + lanN + " lần", cc[0] + " tỉ USD năm 1990", cc[1] + " tỉ USD năm 2005", cc[2] + " tỉ USD năm 2022"); } },
   { id: "dl1", has: "Xét đặc điểm dân cư, xã hội của Nhật Bản năm 2020", right: (q) => {
     const [tg] = so(q.x, "tỉ lệ tăng dân số là #%"), [tt] = so(q.x, "tỉ lệ dân thành thị là #%"), [hdi] = so(q.x, "HDI đạt #");
     return [tg < 0, null, tt > so(q.o[2], "Hơn #%")[0], hdi < 0.7]; } },
@@ -668,7 +679,8 @@ MON.forEach((m) => {
     "làm tròn kết quả đến hàng phần trăm", "làm tròn kết quả đến hàng đơn vị", "khởi nghĩa lam sơn", "phong trào tây sơn", "hồ quý ly", "triều hồ",
     "lê thánh tông", "minh mạng", "tỉ trọng", "sản lượng", "nông nghiệp, lâm nghiệp và thuỷ sản", "công nghiệp và xây dựng", "mật độ dân số", "xuất khẩu",
     "nhập khẩu", "khí hậu", "ôn đới", "cận nhiệt", "tỉ lệ dân thành thị", "số dân thành thị", "dân thành thị", "thành thị", "số dân", "diện tích",
-    "năng suất", "trữ lượng", "khoáng sản", "thuỷ sản", "nuôi trồng", "khai thác", "điện mặt trời", "điện gió", "điện hạt nhân", "thuỷ điện", "nhiệt điện", "nguồn điện"];
+    "năng suất", "trữ lượng", "khoáng sản", "thuỷ sản", "nuôi trồng", "khai thác", "điện mặt trời", "điện gió", "điện hạt nhân", "thuỷ điện", "nhiệt điện", "nguồn điện",
+    "cán cân xuất, nhập khẩu", "cán cân", "hàng hoá", "tỉ usd"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1"); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const FILE = ["4-lsdl.js", "5-lsdl.js", "6-lsdl.js", "7-lsdl.js", "8-lsdl.js", "9-lsdl.js", "10-lichsu.js", "10-diali.js", "12-lichsu.js", "12-diali.js"];
@@ -692,12 +704,12 @@ const CUM_CHUNG = new Set(["liên bang nga", "của nhật bản", "của trung 
   "và thuỷ sản", "công nghiệp và", "nghiệp và xây", "và xây dựng", "khoa học công", "học công nghệ", "sự phát triển", "phát triển của", "của biển đông",
   "quần đảo hoàng", "đảo hoàng sa", "quần đảo trường", "đảo trường sa", "hoàng sa trường", "sa trường sa", "chiến tranh bảo", "tranh bảo vệ", "bảo vệ tổ",
   "vệ tổ quốc", "khởi nghĩa lam", "nghĩa lam sơn", "của nhà nước", "của triều đình", "đảo quần đảo", "các đảo quần", "của việt nam", "việt nam và",
-  "phát triển kinh", "triển kinh tế"]);
+  "phát triển kinh", "triển kinh tế", "nhóm từ 65", "từ 65 tuổi", "65 tuổi trở", "tuổi trở lên", "qua các năm", "ngày càng tăng"]);
 // đã xem (Phiên N11-ck2-lichsu-diali): chữ chung, câu kia không nói tới điều câu này hỏi. “quyền lực của” ở lời giải câu hạn nô (Triều Hồ củng
-// cố quyền lực của Nhà nước trung ương) không cho biết mục đích chính sách miền núi của Minh Mạng; “Việt Nam đã có” ở đề câu luật biển không cho
-// biết tư liệu về Trường Sa khẳng định điều gì; “U-ran” ở câu vùng kinh tế của kho giữa kì II là tên vùng kinh tế, không nói dãy núi nào ngăn cách
-// phần châu Âu, châu Á của Liên bang Nga; “ở vùng núi” ở câu miền Tây Trung Quốc nói về sông, không nói về khoáng sản của Liên bang Nga.
-const DA_XEM = ["ls1#8 → ls2#13: quyền lực của", "ls2#25 → ls2#23: việt nam đã", "dlgk2#22 → dl1#1: u ran", "dl1#19 → dl2#2: ở vùng núi"];
+// cố quyền lực của Nhà nước trung ương) không cho biết mục đích chính sách miền núi của Minh Mạng; “U-ran” ở câu vùng kinh tế của kho giữa kì II là tên vùng kinh tế, không nói dãy núi nào ngăn cách
+// phần châu Âu, châu Á của Liên bang Nga; “lạnh khắc nghiệt” ở câu tự nhiên Trung Quốc, “ở vùng núi” ở câu miền Tây Trung Quốc nói về khí hậu,
+// sông của Trung Quốc, không nói về khoáng sản của Liên bang Nga.
+const DA_XEM = ["ls1#8 → ls2#13: quyền lực của", "dlgk2#22 → dl1#1: u ran", "dl1#17 → dl2#2: lạnh khắc nghiệt", "dl1#19 → dl2#2: ở vùng núi"];
 // tên riêng nhiều chữ (quốc gia, vùng đất, nhân vật, địa danh, cơ quan, bộ luật, văn kiện): mỗi tên tính là một từ khi so với chữ của sách và
 // của kho khác
 const GOP = [
@@ -734,7 +746,8 @@ const TU_CHUNG = [...CHU_DE_LS, ...CHU_DE_DL, "mỗi ý sau đúng hay sai", "M�
   "Chiến tranh bảo vệ Tổ quốc và chiến tranh giải phóng dân tộc trong lịch sử Việt Nam", "Một số cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam",
   "từ thế kỉ III trước Công nguyên đến cuối thế kỉ XIX", "trước Cách mạng tháng Tám năm 1945", "Một số cuộc cải cách lớn trong lịch sử Việt Nam (trước năm 1858)",
   "Cuộc cải cách của Lê Thánh Tông (thế kỉ XV)", "Cuộc cải cách của Minh Mạng (nửa đầu thế kỉ XIX)",
-  "Lịch sử bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông", "chiến tranh bảo vệ Tổ quốc", "chiến tranh giải phóng",
+  "Lịch sử bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông", "cải cách của Hồ Quý Ly và Triều Hồ",
+  "cải cách của vua Lê Thánh Tông", "cải cách của Lê Thánh Tông", "cải cách của vua Minh Mạng", "cải cách của Minh Mạng", "chiến tranh bảo vệ Tổ quốc", "chiến tranh giải phóng",
   "kháng chiến chống thực dân Pháp", "khởi nghĩa Lam Sơn", "phong trào Tây Sơn", "chủ quyền, quyền và lợi ích hợp pháp", "quyền và lợi ích hợp pháp",
   "an ninh, an toàn hàng hải", "Hội nghị Hoà bình",
   // Địa lí: tên bài, thuật ngữ như sách
@@ -888,17 +901,19 @@ if (SACH.length) {
   assert.deepEqual(thuNgay([x1, gia(dacKhu, "Đến tháng 3 – 1988, có trận đánh.")]), ["ngày Tháng 3 – 1988"]);
   // bộ đọc hình bắt được số ghi lệch, mốc lệch, lưới lệch
   const hinh = (has) => tim(has).svg, sai = (f, svg, msg) => assert.throws(() => f(svg), undefined, msg);
-  const cot = hinh("xuất khẩu, nhập khẩu của Nhật Bản, tính cả hàng hoá"), tron = hinh("tỉ trọng các nhóm hàng trong giá trị xuất khẩu");
+  const cot = hinh("trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Nhật Bản"), tron = hinh("tỉ trọng các nhóm hàng trong giá trị xuất khẩu");
   const duong = hinh("thuỷ sản khai thác và thuỷ sản nuôi trồng"), mien = hinh("tỉ trọng ba nhóm tuổi"), truc = hinh("Vua Lê Thánh Tông và vua Minh Mạng tiến hành cải cách");
   const ld = hinh("Hai quần đảo đó là");
-  sai((s) => docCot(s, "Tỉ USD"), cot.replace(">830<", ">870<"), "cột: số ghi lệch bề cao");
+  sai((s) => docCot(s, "Tỉ USD"), cot.replace(">859<", ">899<"), "cột: số ghi lệch bề cao");
   sai(docTron, tron.replace(">50%<", ">54%<"), "tròn: số ghi lệch góc");
   sai((s) => docDuong(s, "Triệu tấn"), duong.replace(">4,4<", ">4,8<"), "đường: số ghi lệch vị trí");
-  sai(docMien, mien.replace(">25<", ">21<"), "miền: số ghi lệch bề dày");
+  sai(docMien, mien.replace(">24,8<", ">20,8<"), "miền: số ghi lệch bề dày");
   sai(docTruc, truc.replace('x="155" y="40"', 'x="170" y="40"'), "trục thời gian: nhãn thời kì không ở giữa hai mốc");
   sai(docTruc, truc.replace('<text x="230" y="84"', '<text x="222" y="84"'), "trục thời gian: mốc không ngay dưới vạch");
   sai(docLuocDo, ld.replace(">116°Đ<", ">115°Đ<"), "lược đồ: lưới không cách đều");
   sai(docLuocDo, ld.replace(">(2)<", ">(1)<"), "lược đồ: hai vùng cùng một nhãn");
+  const ldTQ = hinh("vị trí ba thành phố lớn của Trung Quốc");
+  sai(docLuocDo, ldTQ.replace(">110°Đ<", ">112°Đ<"), "lược đồ: kinh tuyến không cách đều");
 }
 
 MON.forEach((m) => console.log(`${m.ten} 11 cuối năm: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.RIENG} câu riêng, ${m.pool.n} câu mỗi đề), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
