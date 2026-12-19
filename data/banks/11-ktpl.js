@@ -178,7 +178,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Kinh tế", "Chính trị", "Giáo dục và đào tạo", "Văn hoá, thông tin, thể thao"],
         x: "Ngân hàng xét hồ sơ của chị Lan và anh Bình như nhau, không ưu tiên hay gây khó cho ai vì là nam hay nữ. Vay vốn để sản xuất, kinh doanh thuộc lĩnh vực kinh tế.", lv: 1 },
       { topic: "Quyền bình đẳng trước pháp luật. Bình đẳng giới", type: "mc", q: "Quang 16 tuổi đi xe đạp điện mà không đội mũ bảo hiểm. Cảnh sát giao thông dừng xe, lập biên bản; Quang đòi được bỏ qua vì bố mình là cán bộ ở xã. Nhận xét nào sau đây đúng?",
-        o: ["Quang vẫn bị xử lí như bất kì ai mắc cùng lỗi vi phạm đó", "Quang được miễn xử lí vì bố là cán bộ của địa phương", "Quang chưa đủ 18 tuổi nên không phải chịu bất kì hình thức xử lí nào cả", "Chỉ bố Quang phải chịu trách nhiệm thay cho Quang"],
+        o: ["Quang vẫn bị xử lí, bố làm cán bộ cũng không được bỏ qua", "Quang được miễn xử lí vì bố là cán bộ của địa phương", "Quang chưa đủ 18 tuổi nên không phải chịu bất kì hình thức xử lí nào cả", "Chỉ bố Quang phải chịu trách nhiệm thay cho Quang"],
         x: "Trước pháp luật, con của ai hay gia đình làm nghề gì thì lỗi vi phạm cũng được xử lí theo cùng một quy định. Quang 16 tuổi vẫn phải chịu trách nhiệm theo mức pháp luật quy định cho người ở độ tuổi này.", lv: 3 },
       { topic: "Quyền bình đẳng giữa các dân tộc, tôn giáo", type: "mc", q: "Quốc hội nước ta có đại biểu thuộc nhiều dân tộc, kể cả các dân tộc rất ít người; các đại biểu cùng bàn và biểu quyết các việc hệ trọng của cả nước. Điều này thể hiện quyền bình đẳng giữa các dân tộc trong lĩnh vực nào?",
         o: ["Chính trị", "Kinh tế", "Văn hoá", "Giáo dục và đào tạo"],

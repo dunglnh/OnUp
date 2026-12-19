@@ -621,7 +621,7 @@ const CUM_CHUNG = new Set(["của động vật", "ở động vật", "của th
   "nghĩa vụ quân", "vụ quân sự", "của công dân", "quyền bất khả", "bất khả xâm", "khả xâm phạm", "xâm phạm quyền", "phải chịu trách", "như mọi người",
   "người vi phạm", "ở địa phương", "mọi công dân", "giữa các dân", "phục vụ trong", "thực hiện nghĩa", "hiện nghĩa vụ", "đủ điều kiện", "cũng có quyền",
   "một cơ sở", "quyền của công", "tôn giáo của", "cung cấp thông", "cấp thông tin", "được cung cấp", "không được làm", "quyền tự do", "là nghĩa vụ",
-  "nhận quyết định", "người dân tộc", "bí mật thư", "mật thư tín", "ý kiến của", "có nghĩa vụ", "lấy ý kiến", "làm sai vì", "vì đó là"]);
+  "nhận quyết định", "người dân tộc", "bí mật thư", "mật thư tín", "ý kiến của", "có nghĩa vụ", "lấy ý kiến", "làm sai vì", "vì đó là", "cũng không được"]);
 const doLo = (qs, M, tenCau, chap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && chap(p, q) && (p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
   qs.forEach((q) => {
