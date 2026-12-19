@@ -344,7 +344,11 @@ const LAI = { "Cơ cấu lái": "tạo ra tỉ số truyền chính của hệ t
 const PHANH_LOAI = { "Phanh thuỷ lực": "ô tô con", "Phanh khí nén": "ô tô tải lớn", "Phanh thuỷ lực – khí nén kết hợp": "ô tô tải lớn" };
 const CO_CAU_PHANH = ["phanh đĩa", "phanh tang trống"];
 const PHANH_THUY_LUC = ["Bàn đạp phanh", "Xi lanh chính", "Đường ống thuỷ lực", "Xi lanh công tác", "Má phanh"];
-const PHANH_KHI_NEN = ["Máy nén khí", "Bình chứa khí nén", "Van phân phối", "Bầu phanh", "Cam ép"];
+const PHANH_KHI_NEN = ["Máy nén khí", "Bình chứa khí nén", "Van phân phối", "Bầu phanh", "Cơ cấu phanh"];
+// các bộ phận, chi tiết ghi trên sơ đồ của sách: phanh thuỷ lực dùng cơ cấu phanh đĩa (Hình 25.3), phanh khí nén (Hình 25.4)
+const CT_THUY_LUC = ["Bàn đạp phanh", "Xi lanh chính", "Pít tông sơ cấp", "Pít tông thứ cấp", "Đường ống thuỷ lực", "Xi lanh công tác", "Pít tông xi lanh công tác", "Má phanh", "Đĩa phanh"];
+const CT_KHI_NEN = ["Máy nén khí", "Đường ống dẫn khí nén", "Bình chứa khí nén", "Van phân phối", "Bàn đạp phanh", "Cơ cấu phanh", "Bầu phanh", "Cam ép", "Guốc phanh", "Má phanh",
+  "Trống phanh", "Chốt quay"];
 // công thức của sách (Bài 18, tr. 87–88): thể tích công tác một xi lanh, dung tích (thể tích công tác) của động cơ có i xi lanh; tỉ số truyền của
 // một cặp bánh răng i = n₁ : n₂ = Z₂ : Z₁ (Bài 22: tay số thấp có tỉ số truyền lớn)
 const VS = (pi, D, S) => pi * D * D / 4 * S, VH = (vs, i) => vs * i, TI_SO = (z1, z2) => z2 / z1;
@@ -394,14 +398,14 @@ const HOMESTAY = [{ ten: "khach", cot: ["MaKhach", "HoTen"], dong: [["K1", "Tr�
   { ten: "luutru", cot: ["MaLT", "MaKhach", "SoDem"], dong: [["L1", "K1", 3], ["L2", "K2", 1], ["L3", "K3", 4], ["L4", "K2", 5], ["L5", "K1", 2]] }];
 const CHECKS = [
   // Tin học, Đề 1
-  { id: "ti1", has: "cửa hàng trực tuyến lưu 6 000 đơn hàng", right: (q) => { const [d, k] = so(q.q, "lưu # đơn hàng của # khách"), [c] = so(q.q, "trung bình # kí tự");
+  { id: "ti1", has: "cửa hàng trực tuyến lưu 6 000 đơn hàng", right: (q) => { const [d, k] = so(q.q, "lưu # đơn hàng của # khách"), [c] = so(q.q, "địa chỉ dài # kí tự");
     coX(q, vn(d * c) + " kí tự", vn(k * c) + " kí tự"); return (d - k) * c; } },
   { id: "ti1", has: "trung tâm năng khiếu", right: (q) => { const l = docLuocDo(q.svg), fk = l.noi.filter((n) => n[0] === "dangki");
     assert.equal(fk.length, 2, "bảng dangki có hai khoá ngoài"); const theo = (c) => { const n = fk.filter((x) => l.bang[x[2]].cot.includes(c)); assert.equal(n.length, 1, "đúng một bảng có " + c); return n[0]; };
     return [theo("HoTen"), theo("TenLop")].map((n) => n[1] + " với bảng " + n[2]).join(", "); } },
   { id: "ti1", has: "lớp 32 học sinh", right: (q) => { const [hs] = so(q.q, "một lớp # học sinh"), [k] = so(q.q, "tham gia đúng # trong"); coX(q, vn(hs) + " × " + vn(k)); return hs * k; } },
   { id: "ti1", has: "có tên giaichay", right: (q) => { const [, t] = /có tên (\w+)\?/.exec(q.q); assert.ok(THANH_PHAN_SQL.DDL.includes("CREATE DATABASE")); return "CREATE DATABASE " + t + ";"; } },
-  { id: "ti1", has: "Sau khi chạy câu truy vấn “DELETE FROM giohang;”", right: (q) => { const [cau] = cacCau(q.q), r = ketQua(GIO_HANG, cau, "giohang");
+  { id: "ti2", has: "Sau khi chạy câu truy vấn “DELETE FROM giohang;”", right: (q) => { const [cau] = cacCau(q.q), r = ketQua(GIO_HANG, cau, "giohang");
     assert.equal(r.xem.length, 0, "không có WHERE thì xoá mọi dòng");
     assert.equal(ketQua(GIO_HANG, [cau, "INSERT INTO giohang VALUES ('K3', 'S1', 1);"], "giohang").xem.length, 1, "bảng vẫn còn, thêm dòng được");
     return motLuaChon(q, (o) => /^Xoá hết các dòng, bảng giohang vẫn còn$/.test(o)); } },
@@ -430,20 +434,22 @@ const CHECKS = [
     return ketQua(bs, `SELECT diem.MaTran FROM diem INNER JOIN cauthu ON diem.MaCT = cauthu.MaCT INNER JOIN doi ON cauthu.MaDoi = doi.MaDoi WHERE doi.TenDoi = '${doi}' AND diem.Diem >= ${d};`).dong.length; } },
   { id: "ti2", has: "Bảng mon(MaMon, TenMon, Gia)", right: (q) => { const can = MON_AN[0].dong.map((d) => [d[1], d[2]]);
     return motLuaChon(q, (o) => { const r = chaySql(MON_AN, o); return !r.loi && giongNhau(r.dong, can); }); } },
-  { id: "ti2", has: "Bảng douong(MaDU, TenDU, Gia)", right: (q) => motLuaChon(q, (o) => { const r = chaySql(DO_UONG, o, "douong");
-    return !r.loi && r.xem.length === DO_UONG[0].dong.length + 2; }) },
-  { id: "ti2", has: "câu lạc bộ nhảy", right: (q) => { const [cau] = cacCau(q.q), sua = cau.replace(/ (ORDER BY \w+) (WHERE [^;]+);$/, " $2 $1;");
+  { id: "ti2", has: "Bảng douong(MaDU, TenDU, Gia)", right: (q) => { const [, ma] = /có mã (\w+) thêm/.exec(q.q), [them] = so(q.q, "thêm # (nghìn đồng)");
+    const can = DO_UONG[0].dong.map((d) => (d[0] === ma ? [d[0], d[1], d[2] + them] : d));
+    assert.ok(DO_UONG[0].dong.some((d) => d[0] === ma) && DO_UONG[0].dong.length >= 2, "dữ liệu mẫu có mã " + ma + " và dòng khác");
+    return motLuaChon(q, (o) => { const r = chaySql(DO_UONG, o, "douong"); return !r.loi && giongNhau(r.xem, can); }); } },
+  { id: "ti1", has: "câu lạc bộ nhảy", right: (q) => { const [cau] = cacCau(q.q), sua = cau.replace(/ (ORDER BY \w+) (WHERE [^;]+);$/, " $2 $1;");
     assert.ok(chaySql(THANH_VIEN, cau).loi, "câu của đề phải báo lỗi"); assert.notEqual(sua, cau);
     const r = ketQua(THANH_VIEN, sua), can = THANH_VIEN[0].dong.filter((d) => d[2] === "11A2").map((d) => [d[1]]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
     assert.deepEqual(r.dong, can, "đặt WHERE trước ORDER BY thì chạy đúng");
     return motLuaChon(q, (o) => o === "WHERE phải viết trước ORDER BY"); } },
   { id: "ti2", has: "công ti du lịch chạy để tạo bảng tour", right: (q) => { const [tao, them] = tachCau(docKhungSql(q.svg)), t = taoBang(tao), tr = Object.fromEntries(t.truong.map((x) => [x[0], x]));
-    const [, n] = /^VARCHAR\((\d+)\)$/.exec(tr.TenTour[1]), [dai] = so(q.o[0], "dài # kí tự"), [extra] = cacCau(q.o[3]), [, ma] = /VALUES \('(\w+)'/.exec(extra);
-    assert.ok(/không quá n/.test(KIEU_SQL["VARCHAR(n)"]) && tr.MaTour[2] > 0, "MaTour là khoá chính");
+    const [, n] = /^VARCHAR\((\d+)\)$/.exec(tr.TenTour[1]), [dai] = so(q.o[0], "dài # kí tự"), [ngay] = so(q.o[1], "số ngày #"), [extra] = cacCau(q.o[3]), [, ma] = /VALUES \('(\w+)'/.exec(extra);
+    assert.ok(/không quá n/.test(KIEU_SQL["VARCHAR(n)"]) && tr.MaTour[2] > 0, "MaTour là khoá chính"); assert.equal(KIEU_SQL[tr.SoNgay[1]], "số nguyên", "SoNgay kiểu số nguyên");
     const r = ketQua([], [tao, them, "SELECT * FROM tour;"]), loi = chaySql([], [tao, them, extra]).loi;
     assert.ok(r.dong.some((d) => d[0] === ma), "mã " + ma + " đã có trong bảng");
-    return yTheo(q, ["TenTour lưu được tên tour dài", "tách thành hai câu", "bảng tour có hai dòng", "trùng khoá chính"], [
-      dai <= +n, r.dong.length < 2, r.dong.length === 2, /UNIQUE/.test(loi || "")]); } },
+    return yTheo(q, ["TenTour lưu được tên tour dài", "SoNgay lưu được số ngày", "bảng tour có hai dòng", "trùng khoá chính"], [
+      dai <= +n, Number.isInteger(ngay), r.dong.length === 2, /UNIQUE/.test(loi || "")]); } },
   { id: "ti2", has: "Bảng thamquan trong hình", right: (q) => { const bs = docBangDL(q.svg), cs = cacCau(q.q), r = ketQua(bs, cs, "thamquan");
     return r.xem.length; } },
   { id: "ti2", has: "Bảng baoduong(MaPhieu, BienSo, Ngay)", right: (q) => { const [, ngay] = /trước ngày (\d+)\/(\d+)\/(\d+)/.exec(q.q) && /trước ngày ([\d/]+)/.exec(q.q), [d, th, n] = ngay.split("/").map(Number);
@@ -463,7 +469,7 @@ const CHECKS = [
   { id: "cn1", has: "hai bánh xe chủ động quay được với tốc độ khác nhau", right: (q) => { q.o.forEach((o) => assert.ok(o in NHIEM_VU_TL, "lựa chọn là bộ phận của hệ thống truyền lực: " + o));
     return motLuaChon(q, (o) => /vận tốc khác nhau/.test(NHIEM_VU_TL[o])); } },
   { id: "cn1", has: "bộ truyền lực chính có nhiệm vụ gì", right: (q) => motLuaChon(q, (o) => o.toLowerCase() === NHIEM_VU_TL["Truyền lực chính"]) },
-  { id: "cn1", has: "Bảng hopso trong hình", right: (q) => { const [b] = docBangDL(q.svg), j = (c) => b.cot.indexOf(c), [k] = so(q.q, "Ở tay số #"), [n1] = so(q.q, "sơ cấp quay # vòng/phút");
+  { id: "cn1", has: "ghi số răng Z₁ của bánh răng chủ động", right: (q) => { const [b] = docBangDL(q.svg), j = (c) => b.cot.indexOf(c), [k] = so(q.q, "Ở tay số #"), [n1] = so(q.q, "sơ cấp quay # vòng/phút");
     const i = b.dong.map((d) => TI_SO(d[j("Z chủ động")], d[j("Z bị động")]));
     assert.deepEqual(b.dong.map((d) => d[j("Tay số")]), b.dong.map((_, r) => r + 1), "bảng ghi các tay số theo thứ tự");
     i.forEach((x, r) => r && assert.ok(x < i[r - 1], "tay số thấp có tỉ số truyền lớn hơn tay số cao (Bài 22)"));
@@ -472,8 +478,9 @@ const CHECKS = [
     return DAN_HOI["ô tô con"]; } },
   { id: "cn1", has: "tạo ra tỉ số truyền chính", right: (q) => { assert.ok(/tỉ số truyền chính/.test(LAI["Cơ cấu lái"])); return motLuaChon(q, (o) => o in LAI && /tỉ số truyền chính/.test(LAI[o])); } },
   { id: "cn1", has: "Hệ thống phanh chính trên ô tô con", right: (q) => motLuaChon(q, (o) => PHANH_LOAI[o] === "ô tô con") },
-  { id: "cn1", has: "đường đi của khí nén", right: (q) => { const r = oHoi(docSoDoDoc(q.svg), PHANH_KHI_NEN);
-    assert.ok(q.o.slice(1).every((o) => !PHANH_KHI_NEN.includes(o)), "lựa chọn sai không là bộ phận của phanh khí nén"); return r; } },
+  { id: "cn1", has: "đường đi của khí nén", right: (q) => { const k = docSoDoDoc(q.svg), r = oHoi(k, PHANH_KHI_NEN);
+    // lựa chọn sai là chi tiết khác của chính hệ thống phanh khí nén, không ghi trên sơ đồ (chỉ biết tên hệ thống thì không loại được)
+    assert.ok(q.o.every((o) => CT_KHI_NEN.includes(o)) && q.o.slice(1).every((o) => !k.some((x) => x === o || x.startsWith(o + " "))), "lựa chọn là chi tiết của phanh khí nén, lựa chọn sai không có trên sơ đồ"); return r; } },
   { id: "cn1", has: "thấy vật cản phía trước", right: (q) => { const [kmh, v] = so(q.q, "tốc độ # km/h (# m/s)"), [t] = so(q.q, "mất # giây"), [s] = so(q.q, "xe đi thêm # m");
     assert.ok(gan(kmh / 3.6, v), "đổi km/h ra m/s"); coX(q, vn(v * t) + " (m)"); return v * t + s; } },
   // Công nghệ, Đề 2
@@ -489,8 +496,9 @@ const CHECKS = [
   { id: "cn2", has: "gồm các thanh đòn, khớp nối", right: (q) => motLuaChon(q, (o) => o in TREO && /thanh đòn/.test(TREO[o])) },
   { id: "cn2", has: "Gần đây ô tô của chú Tâm", essay: (q) => { coThang(q, "hệ thống lái", "trợ lực lái", "góc đặt bánh xe", "áp suất lốp", "đảo lốp", "độ rơ lỏng"); coX(q, "Bài gợi ý", "góc đặt bánh xe"); } },
   { id: "cn2", has: "Cơ cấu phanh thông dụng", right: () => chu1(CO_CAU_PHANH.join(" và ")) },
-  { id: "cn2", has: "từ bàn đạp tới cơ cấu phanh đĩa", right: (q) => { const r = oHoi(docSoDoDoc(q.svg), PHANH_THUY_LUC);
-    assert.ok(q.o.slice(1).every((o) => PHANH_KHI_NEN.includes(o)), "ba lựa chọn sai là bộ phận của phanh khí nén (như lời giải)"); coX(q, "phanh khí nén"); return r; } },
+  { id: "cn2", has: "từ bàn đạp tới cơ cấu phanh đĩa", right: (q) => { const k = docSoDoDoc(q.svg), r = oHoi(k, PHANH_THUY_LUC);
+    // lựa chọn sai là chi tiết khác của chính hệ thống phanh thuỷ lực, đứng ở chỗ khác (không phải bộ phận của phanh khí nén ở câu kia)
+    assert.ok(q.o.every((o) => CT_THUY_LUC.includes(o)) && q.o.slice(1).every((o) => !k.some((x) => x === o || x.startsWith(o + " ")) && !CT_KHI_NEN.includes(o)), "lựa chọn là chi tiết của phanh thuỷ lực, lựa chọn sai không có trên sơ đồ"); return r; } },
   { id: "cn2", has: "tỉ lệ với bình phương tốc độ", right: (q) => { const [v1] = so(q.q, "Ở tốc độ # km/h"), [s1] = so(q.q, "phanh hết # m"), [v2] = so(q.q, "xe chạy # km/h");
     coX(q, vn((v2 / v1) ** 2)); return s1 * (v2 / v1) ** 2; } },
   // Công nghệ, câu riêng của đề ngẫu nhiên
