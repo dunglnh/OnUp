@@ -184,7 +184,7 @@ const CHECKS = [
     return motLuaChonF(q, (o) => /năm từ mới/.test(o) && /gần hai nghìn từ/.test(o)); } },
   { has: "mang bình nước riêng thay cho chai nhựa", right: (q) => motLuaChonF(q, (o) => /hàng trăm chai nhựa/.test(o) && /bình riêng/.test(o) && !/thiếu ý thức|không cần|tự hiểu/.test(o)) },
   { has: "Bạn Minh viết một đoạn văn về việc học sinh góp sức giữ gìn môi trường", right: (q) => motLuaChon(q, /^Có người cho rằng/) },
-  { has: "Người ta sẵn sàng xếp hàng hàng giờ", right: (q) => { assert.ok(/\?» Câu hỏi ở cuối/.test(q.q), "đoạn văn kết bằng câu hỏi"); return motLuaChon(q, /^Khơi gợi suy nghĩ/); } },
+  { has: "Người ta sẵn sàng xếp hàng cả buổi", right: (q) => { assert.ok(/\?» Câu hỏi ở cuối/.test(q.q), "đoạn văn kết bằng câu hỏi"); return motLuaChon(q, /^Khơi gợi suy nghĩ/); } },
   { has: "bàn về lợi ích của cây xanh trong sân trường nhưng còn thiếu bằng chứng", right: (q) => motLuaChonF(q, (o) => /hai hàng phượng/.test(o) && /bóng mát/.test(o)) },
   { has: "Câu nào trong văn bản nêu rõ ý kiến của người viết về câu hỏi đặt ra", right: (q) => coTrong("cay-but", "Vậy chép tay có còn cần thiết?\nTheo tôi, chép tay vẫn là một thói quen đáng giữ.") && motLuaChon(q, /^Theo tôi/) },
   { has: "Câu chuyện người bạn chụp ba mươi trang bảng", right: (q) => coTrong("cay-but", "ta buộc phải chọn lọc", "ba mươi trang bảng", "chép tóm tắt mỗi bài") && motLuaChon(q, /^Làm bằng chứng cho lí lẽ/) },
