@@ -3144,6 +3144,14 @@ window.ONTAP_SEED_BANKS = [
   /* Ngữ văn 10 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N10-ck2-van). Phạm vi mặc định PO chọn; hai nguồn tra lại ngày 15/12/2026 (đề cương ôn tập học kì 2 và đề thi học kì 2 số 1 Ngữ văn 10 Kết nối tri thức của Loigiaihay) cùng Bài 6–9; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (6 đoạn đọc, 6 câu phương tiện phi ngôn ngữ, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn ba chủ đề của kho giữa kì II mỗi chủ đề một câu, «Sử dụng phương tiện phi ngôn ngữ» [2, 1, 0] (12 câu chấm tự động trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề đọc hiểu và chủ đề phương tiện phi ngôn ngữ (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
   { id: "van10-ck2-de1", title: "Ngữ văn 10 · Cuối năm · Đề 1", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
   { id: "van10-ck2-de2", title: "Ngữ văn 10 · Cuối năm · Đề 2", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  /* Ngữ văn 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 10 tập một, Bài 1–5, trọng tâm Bài 3–5; Phiên N10-ck1-van). Kì đã thi khi làm đề (dự kiến 21/12/2026–8/1/2027): đề dùng để ôn theo chủ đề học kì I và cho năm học 2027–2028. Phạm vi mặc định PO chọn; nguồn tra lại ngày 20/12/2026 (đề cương học kì 1 Văn 10 Kết nối tri thức của Loigiaihay, hoatieu.vn; đề học kì 1 số 16, 17 của Loigiaihay đọc hiểu một trích đoạn chèo, tuồng) cùng Bài 1–5. Kho câu = 26 câu riêng trong file (6 đoạn đọc, 4 câu lẻ đọc hiểu, 2 câu tiếng Việt, 2 câu Viết) + 50 câu của 2 đề cố định. Ma trận 10 – 8 – 7: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề [1, 1, 1]; hai chủ đề tiếng Việt [2, 2, 1], [3, 1, 0]; Viết [0, 0, 1]. Mỗi chủ đề có từ 10 câu chấm tự động ngay trong kho này; câu Viết đủ bốn kiểu bài của tập một. Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
+  { id: "van10-ck1-de1", title: "Ngữ văn 10 · Cuối kì I · Đề 1", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  { id: "van10-ck1-de2", title: "Ngữ văn 10 · Cuối kì I · Đề 2", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  { id: "van10-ck1-ngau-nhien", title: "Ngữ văn 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js",
+    pool: { from: ["van10-ck1-de1", "van10-ck1-de2"], matrix: {
+      "Sức hấp dẫn của truyện kể": [1, 1, 1], "Vẻ đẹp của thơ ca": [1, 1, 1], "Nghệ thuật thuyết phục trong văn nghị luận": [1, 1, 1],
+      "Sức sống của sử thi": [1, 1, 1], "Tích trò sân khấu dân gian": [1, 1, 1], "Từ Hán Việt. Lỗi dùng từ, lỗi về trật tự từ": [2, 2, 1],
+      "Mạch lạc và liên kết. Trích dẫn, cước chú, tỉnh lược": [3, 1, 0], "Viết": [0, 0, 1] } } },
   { id: "van10-ck2-ngau-nhien", title: "Ngữ văn 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js",
     pool: { from: ["van10-ck2-de1", "van10-ck2-de2"], matrix: {
       "Nguyễn Trãi – “Dành còn để trợ dân này”": [1, 1, 1], "Quyền năng của người kể chuyện": [1, 1, 1], "Thế giới đa dạng của thông tin": [2, 2, 2],
@@ -4035,7 +4043,10 @@ window.ONTAP_SEED_TOPICS = {
   "10-van.js": [
     ["Nguyễn Trãi – “Dành còn để trợ dân này”", 27, "gk2 ck2"], ["Quyền năng của người kể chuyện", 27, "gk2 ck2"],
     ["Từ Hán Việt", 14, "gk2 ck2"], ["Biện pháp chêm xen", 14, "gk2 ck2"], ["Biện pháp liệt kê", 14, "gk2 ck2"],
-    ["Thế giới đa dạng của thông tin", 18, "ck2"], ["Hành trang cuộc sống", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 12, "ck2"]
+    ["Thế giới đa dạng của thông tin", 18, "ck2"], ["Hành trang cuộc sống", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 12, "ck2"],
+    ["Sức hấp dẫn của truyện kể", 10, "ck1"], ["Vẻ đẹp của thơ ca", 10, "ck1"], ["Nghệ thuật thuyết phục trong văn nghị luận", 12, "ck1"],
+    ["Sức sống của sử thi", 10, "ck1"], ["Tích trò sân khấu dân gian", 10, "ck1"], ["Từ Hán Việt. Lỗi dùng từ, lỗi về trật tự từ", 10, "ck1"],
+    ["Mạch lạc và liên kết. Trích dẫn, cước chú, tỉnh lược", 10, "ck1"]
   ],
   "10-vatli.js": [
     ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
