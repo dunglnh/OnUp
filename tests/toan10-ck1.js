@@ -671,7 +671,7 @@ const CHECKS = [
   { has: "Một mẫu số liệu gồm 5 số có số trung bình bằng 10 và phương sai bằng 4", right: (q) => { const [n, m, v, x] = soTrongDe(q, /gồm (\d+) số có số trung bình bằng (\d+) và phương sai bằng (\d+)\. Thêm số (\d+)/);
     // tổng bình phương độ lệch so với số trung bình cũ; thêm x thì số trung bình mới m′, dùng Σ(xᵢ − m′)² = Σ(xᵢ − m)² + n(m − m′)²
     const n2 = add(n, F(1)), m2 = div(add(mul(m, n), x), n2), S = add(add(mul(v, n), mul(n, mul(sub(m, m2), sub(m, m2)))), mul(sub(x, m2), sub(x, m2))); return div(S, n2); } },
-  { has: "Một mẫu số liệu có các tứ phân vị Q₁ = 12, Q₂ = 15, Q₃ = 21", right: (q) => { const [q1, , q3] = soTrongDe(q, /Q₁ = (\d+), Q₂ = (\d+), Q₃ = (\d+)/); return theoSo(q, sub(q3, q1)); } },
+  { has: "Một mẫu số liệu có các tứ phân vị Q₁ = 13, Q₂ = 16, Q₃ = 21", right: (q) => { const [q1, , q3] = soTrongDe(q, /Q₁ = (\d+), Q₂ = (\d+), Q₃ = (\d+)/); return theoSo(q, sub(q3, q1)); } },
   { has: "Phương sai của mẫu số liệu 2; 4; 6; 8 bằng", right: (q) => { const xs = mau(/mẫu số liệu ([\d; ]+) bằng/.exec(q.q)[1]); assert.ok(q.o.some((o) => eq(ev(o), div(mul(phuongSai(xs), F(xs.length)), F(xs.length - 1)))), "có lựa chọn sai là phép chia cho n − 1"); return theoSo(q, phuongSai(xs)); } },
   { has: "Số bàn thắng của đội bóng trường em trong 5 trận", right: (q) => doLechChuan(mauDe(q)) },
   { has: "Số phút tập thể dục mỗi ngày của bạn Long trong 10 ngày", right: (q) => tuPhanViKhoang(mauDe(q)) },
@@ -767,7 +767,12 @@ hinh.forEach((q) => chuHinh(q.svg, q.q.slice(0, 40)));
 assert.ok(pool.questions.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz, M = pool.pool.matrix, cells = Object.values(M), CHU_DE = Object.keys(M);
+// kì thi ck1-l10 gắn đủ ba mã, phạm vi ghi từng môn (Toán: Bài 1–14, trọng tâm Bài 7–14)
+{ const ev = ctx.window.ONTAP_SEED_EVENTS.find((e) => e.id === "ck1-l10"); assert.ok(ev, "thiếu kì thi ck1-l10");
+  DE.concat(POOL).forEach((id) => assert.ok(ev.banks.includes(id), "ck1-l10 chưa gắn " + id));
+  assert.ok(ev.scope.startsWith("Toán: Bài 1–14, trọng tâm Bài 7–14. "), "phạm vi Toán của ck1-l10"); }
 assert.ok(cells.every(Array.isArray), "ma trận ghi theo [Biết, Hiểu, Vận dụng]");
 assert.deepEqual([0, 1, 2].map((k) => cells.reduce((s, v) => s + v[k], 0)), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 // tám chủ đề theo tên bài, chương của Toán 10 tập một (Bài 1–2; 3–4; 5–6; 7–8; 9; 10–11; 12–13; 14)
@@ -882,6 +887,37 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 const DA_XEM = [
   // tên vectơ (vectơ b, vectơ u) là đáp án câu đọc hình trên lưới, có mặt ở câu khác chỉ vì cùng cách đặt tên
   "own#34 lộ đáp án own#19: vectơ b", "de2#18 lộ đáp án own#19: vectơ b", "own#32 lộ đáp án de1#13: vectơ u", "de2#17 lộ đáp án de1#13: vectơ u",
+  // dòng của tests/soat-nhap.js (dò lộ chặt hơn: cả số dưới 10, chuỗi 3 kí hiệu của đáp án là tập hợp, toạ độ, đẳng thức vectơ): số cho sẵn,
+  // số trong phép tính của lời giải, khoảng (−1; 2] khác điểm (−1; 2), mảnh bất phương trình, đẳng thức vectơ khác, chữ chung của đề bài
+  // (“chia hết cho”, “độ lệch chuẩn”, “giá trị lớn”); đã xem tay, không lộ
+  "toan10-ck1-de1#14 → toan10-ck1-de1#7: -1", "toan10-ck1-de1#5 → toan10-ck1-de1#23: 9", "toan10-ck1-de1#24 → toan10-ck1-de1#23: 9", "toan10-ck1-de2#13 → toan10-ck1-de2#3: 6",
+  "toan10-ck1-de2#19 → toan10-ck1-de2#3: 6", "toan10-ck1-de2#22 → toan10-ck1-de2#3: 6", "toan10-ck1-de2#2 → toan10-ck1-de2#4: −1 2", "toan10-ck1-de2#16 → toan10-ck1-de2#4: −1 2",
+  "toan10-ck1-de2#14 → toan10-ck1-de2#10: vectơ ab =", "toan10-ck1-de2#14 → toan10-ck1-de2#10: = vectơ cb", "toan10-ck1-de2#15 → toan10-ck1-de2#10: vectơ ca +", "toan10-ck1-de2#15 → toan10-ck1-de2#10: ca + vectơ",
+  "toan10-ck1-de2#19 → toan10-ck1-de2#10: vectơ ab =", "toan10-ck1-de2#3 → toan10-ck1-de2#13: 6", "toan10-ck1-de2#19 → toan10-ck1-de2#13: 6", "toan10-ck1-de2#22 → toan10-ck1-de2#13: 6",
+  "toan10-ck1-de2#22 → toan10-ck1-de2#17: 7", "toan10-ck1-de2#8 → toan10-ck1-de2#21: 1", "toan10-ck1-de2#15 → toan10-ck1-de2#21: 1", "toan10-ck1-de2#19 → toan10-ck1-de2#21: 1",
+  "toan10-ck1-de2#20 → toan10-ck1-de2#21: 1", "toan10-ck1-ngau-nhien#5 → toan10-ck1-ngau-nhien#2: 1 2 3", "toan10-ck1-ngau-nhien#10 → toan10-ck1-ngau-nhien#2: 1 2 3", "toan10-ck1-ngau-nhien#6 → toan10-ck1-ngau-nhien#4: 6",
+  "toan10-ck1-ngau-nhien#7 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#10 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#11 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#4: 6",
+  "toan10-ck1-ngau-nhien#32 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#42 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#48 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#49 → toan10-ck1-ngau-nhien#4: 6",
+  "toan10-ck1-ngau-nhien#50 → toan10-ck1-ngau-nhien#4: 6", "toan10-ck1-ngau-nhien#8 → toan10-ck1-ngau-nhien#5: 4", "toan10-ck1-ngau-nhien#9 → toan10-ck1-ngau-nhien#5: 4", "toan10-ck1-ngau-nhien#24 → toan10-ck1-ngau-nhien#5: 4",
+  "toan10-ck1-ngau-nhien#30 → toan10-ck1-ngau-nhien#5: 4", "toan10-ck1-ngau-nhien#34 → toan10-ck1-ngau-nhien#5: 4", "toan10-ck1-ngau-nhien#34 → toan10-ck1-ngau-nhien#19: vectơ b", "toan10-ck1-ngau-nhien#28 → toan10-ck1-ngau-nhien#23: 5",
+  "toan10-ck1-ngau-nhien#34 → toan10-ck1-ngau-nhien#23: 5", "toan10-ck1-ngau-nhien#46 → toan10-ck1-ngau-nhien#23: 5", "toan10-ck1-ngau-nhien#32 → toan10-ck1-ngau-nhien#26: = −2 vectơ", "toan10-ck1-ngau-nhien#37 → toan10-ck1-ngau-nhien#34: -10",
+  "toan10-ck1-ngau-nhien#4 → toan10-ck1-ngau-nhien#35: 5 6", "toan10-ck1-ngau-nhien#8 → toan10-ck1-ngau-nhien#35: 5 6", "toan10-ck1-ngau-nhien#28 → toan10-ck1-ngau-nhien#35: 5 6", "toan10-ck1-ngau-nhien#39 → toan10-ck1-ngau-nhien#35: 5 6",
+  "toan10-ck1-ngau-nhien#42 → toan10-ck1-ngau-nhien#35: 5 6", "toan10-ck1-ngau-nhien#47 → toan10-ck1-ngau-nhien#35: 5 6", "toan10-ck1-ngau-nhien#22 → toan10-ck1-ngau-nhien#37: 2", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#37: 2",
+  "toan10-ck1-ngau-nhien#24 → toan10-ck1-ngau-nhien#37: 2", "toan10-ck1-ngau-nhien#25 → toan10-ck1-ngau-nhien#37: 2", "toan10-ck1-ngau-nhien#26 → toan10-ck1-ngau-nhien#37: 2", "toan10-ck1-ngau-nhien#28 → toan10-ck1-ngau-nhien#37: 2",
+  "toan10-ck1-ngau-nhien#29 → toan10-ck1-ngau-nhien#37: 2", "toan10-ck1-ngau-nhien#25 → toan10-ck1-ngau-nhien#39: 9", "toan10-ck1-ngau-nhien#6 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#7 → toan10-ck1-ngau-nhien#42: 6",
+  "toan10-ck1-ngau-nhien#10 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#11 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#32 → toan10-ck1-ngau-nhien#42: 6",
+  "toan10-ck1-ngau-nhien#48 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#49 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#50 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#43: 8",
+  "toan10-ck1-ngau-nhien#24 → toan10-ck1-ngau-nhien#43: 8", "toan10-ck1-ngau-nhien#45 → toan10-ck1-ngau-nhien#43: 8", "toan10-ck1-ngau-nhien#9 → toan10-ck1-ngau-nhien#44: giá trị lớn", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#45: 8",
+  "toan10-ck1-ngau-nhien#24 → toan10-ck1-ngau-nhien#45: 8", "toan10-ck1-ngau-nhien#43 → toan10-ck1-ngau-nhien#45: 8", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#46: 5", "toan10-ck1-ngau-nhien#28 → toan10-ck1-ngau-nhien#46: 5",
+  "toan10-ck1-ngau-nhien#34 → toan10-ck1-ngau-nhien#46: 5", "toan10-ck1-ngau-nhien#6 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#7 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#10 → toan10-ck1-ngau-nhien#48: 6",
+  "toan10-ck1-ngau-nhien#11 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#32 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#42 → toan10-ck1-ngau-nhien#48: 6",
+  "toan10-ck1-ngau-nhien#49 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#50 → toan10-ck1-ngau-nhien#48: 6", "toan10-ck1-ngau-nhien#14 → toan10-ck1-ngau-nhien#49: 33", "toan10-ck1-ngau-nhien#22 → toan10-ck1-ngau-nhien#50: 2",
+  "toan10-ck1-ngau-nhien#23 → toan10-ck1-ngau-nhien#50: 2", "toan10-ck1-ngau-nhien#24 → toan10-ck1-ngau-nhien#50: 2", "toan10-ck1-ngau-nhien#25 → toan10-ck1-ngau-nhien#50: 2", "toan10-ck1-ngau-nhien#26 → toan10-ck1-ngau-nhien#50: 2",
+  "toan10-ck1-ngau-nhien#28 → toan10-ck1-ngau-nhien#50: 2", "toan10-ck1-ngau-nhien#29 → toan10-ck1-ngau-nhien#50: 2", "toan10-ck1-ngau-nhien#37 → toan10-ck1-ngau-nhien#50: 2", "toan10-ck1-de2#23 → toan10-ck1-de1#25: độ lệch chuẩn",
+  "toan10-ck1-de2#24 → toan10-ck1-de1#25: độ lệch chuẩn", "toan10-ck1-ngau-nhien#47 → toan10-ck1-de1#25: độ lệch chuẩn", "toan10-ck1-ngau-nhien#6 → toan10-ck1-de2#3: 6", "toan10-ck1-ngau-nhien#8 → toan10-ck1-de2#5: − y ≤",
+  "toan10-ck1-de1#16 → toan10-ck1-de2#17: 7", "toan10-ck1-de1#2 → toan10-ck1-ngau-nhien#2: 1 2 3", "toan10-ck1-de1#1 → toan10-ck1-ngau-nhien#3: chia hết cho", "toan10-ck1-de2#3 → toan10-ck1-ngau-nhien#4: 6",
+  "toan10-ck1-de1#1 → toan10-ck1-ngau-nhien#5: 4", "toan10-ck1-de1#5 → toan10-ck1-ngau-nhien#7: + 2y ≤", "toan10-ck1-de2#6 → toan10-ck1-ngau-nhien#7: + 2y ≤", "toan10-ck1-de2#14 → toan10-ck1-ngau-nhien#26: = −2 vectơ",
+  "toan10-ck1-de2#22 → toan10-ck1-ngau-nhien#39: 9", "toan10-ck1-de2#22 → toan10-ck1-ngau-nhien#42: 6", "toan10-ck1-de2#24 → toan10-ck1-ngau-nhien#46: 5",
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
