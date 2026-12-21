@@ -373,8 +373,8 @@ const bdDung = (s) => { const w = tuOf(s); let co = false;
   if (w.some((x, i) => PP_SET.has(x) && chuTruoc(w, i) && !["am", "is", "are", "was", "were", "be"].includes(w[i - 1]))) return false;
   return co; };
 assert.ok(bdDung("Old newspapers are collected every month.") && !bdDung("Old newspapers are collect every month.") && !bdDung("Old newspapers collected every month.") && bdDung("The plastic bottles from our school will be sent next week."), "bdDung tự thử");
-// dựng câu bị động hiện tại đơn từ câu chủ động “<chủ ngữ> <động từ> <tân ngữ> <phần sau>.” (người làm không quan trọng: bỏ by …)
-const bdCua = (chu, v, tan, sau) => `${hoa(tan)} ${BE[CHU[mot(tan)]]} ${PP[v]} ${sau}.`;
+// dựng câu bị động hiện tại đơn từ câu chủ động “<chủ ngữ> <động từ> <tân ngữ> <phần sau>.”: tân ngữ thành chủ ngữ, người làm sau by
+const bdCua = (chu, v, tan, sau) => `${hoa(tan)} ${BE[CHU[mot(tan)]]} ${PP[v]} by ${mot(chu)} ${sau}.`;
 // hỏi và cho lời khuyên (Unit 2, khung tr. 25)
 const HOI_KHUYEN = /\b(What should I do|What do you advise me to do|Do you have any suggestions for me|What would you do if you were me|Can you give me some advice)\b/;
 const KHUYEN = /^(You should|I think you should|I advise you to|How about|If I were you, I would|If I were you, I'd|My advice would be to)\b/;
@@ -401,8 +401,8 @@ assert.ok(dtDung("They let us use it.") && !dtDung("They let us to use it.") && 
 // gợi ý và đáp lời gợi ý (Unit 3, khung tr. 34)
 const GOI_Y = /^(How about|Shall we|Let's|Why don't we|What about)\b/, DAP_GOI_Y = /^(Sounds great|That's a great idea|That's a good idea|I'd love to|Great idea)\b/;
 // Unit 4 (Remember! tr. 44): việc dài đang diễn ra ở quá khứ tiếp diễn, việc ngắn xen vào ở quá khứ đơn; while + việc dài, when + việc ngắn
-const QK_ING = new Set(["painting", "arriving", "cleaning", "waiting", "reading", "ringing", "practising"]);
-const QK_DON = new Set(["painted", "came", "started", "arrived", "rang", "hurt", "practised", "went"]);
+const QK_ING = new Set(["painting", "arriving", "cleaning", "waiting", "reading", "ringing", "practising", "breaking", "playing"]);
+const QK_DON = new Set(["painted", "came", "started", "arrived", "rang", "broke", "practised", "went"]);
 const thiQK = (c) => { const w = tuOf(c);
   for (let i = 0; i < w.length; i++) { if (["was", "were"].includes(w[i]) && QK_ING.has(w[i + 1])) return "tiếp diễn"; if (["was", "were"].includes(w[i]) && /^[a-z]+$/.test(w[i + 1] || "") && ["arrive", "come", "ring"].includes(w[i + 1])) return "sai"; }
   return w.some((x) => QK_DON.has(x)) ? "đơn" : null; };
@@ -446,7 +446,7 @@ const CHECKS = [
   { ng: 1, diem: "ht", has: "My parents ___ that everyone", right: (q) => { const want = chiaHT("my parents", "agree", "đơn"); assert.ok(TINH.has("agree") && htDung(q.q.replace("___", want))); q.o.filter((o) => o !== want).forEach((o) => assert.ok(!htDung(q.q.replace("___", o)), "lựa chọn sai sai luật: " + o)); return want; } },
   { ng: 1, diem: "ht", has: DUNG, tf4: "My father usually does the washing-up", right: (q) => q.o.map(htDung) },
   { has: "Do you think teenagers should learn to cook?", right: (q) => motLuaChon(q, (o) => Y_KIEN.test(o)) },
-  { ng: 1, diem: "ht", has: "My grandfather ___ (feed) the chickens", right: (q) => { assert.ok(THOI_QUEN.test(q.q)); const want = chiaHT("my grandfather", "feed", "đơn"); assert.ok(htDung(tron(q).replace("___ (feed)", want))); return want; } },
+  { ng: 1, diem: "ht", has: "and he ___ (feed) the chickens", right: (q) => { assert.ok(THOI_QUEN.test(q.q) && /\bloves\b/.test(q.q), "thói quen ở hiện tại (every evening; loves neo ở hiện tại, không đọc thành quá khứ)"); const want = chiaHT("he", "feed", "đơn"); assert.ok(htDung(tron(q).replace("___ (feed)", want))); return want; } },
   { ng: 1, diem: "ht", has: "", order: "My older brother", right: (q) => { const c = q.o.join(" "); assert.ok(htDung(c) && c.includes(chiaHT("my older brother", "teach", "tiếp diễn")), "hiện tại tiếp diễn với at the moment"); return null; } },
   // Unit 2: will, be going to; bị động; hỏi và cho lời khuyên
   { ng: 2, diem: "tl", has: "Look at all that litter on the beach!", right: (q) => { assert.equal(tlCan(q.q), "be going to"); return motLuaChon(q, (o) => o === `${BE[CHU["the volunteers"]]} going to`); } },
@@ -454,7 +454,7 @@ const CHECKS = [
     const m = /^(Students) (collect) (old newspapers) (in our school every month)\.$/.exec(GAN.exec(q.q)[1]), want = bdCua(m[1], m[2], m[3], m[4]);
     assert.ok(bdDung(want)); q.o.filter((o) => o !== want).forEach((o) => assert.ok(!bdDung(o), "lựa chọn sai sai luật: " + o)); return want; } },
   { has: "What should I do first?", right: (q) => { assert.ok(HOI_KHUYEN.test(q.q), "Nam hỏi lời khuyên bằng câu của khung tr. 25"); return motLuaChon(q, (o) => KHUYEN.test(o)); } },
-  { ng: 2, diem: "bd", has: "", order: "The plastic bottles", right: (q) => { const c = q.o.join(" "); assert.ok(bdDung(c) && / will be sent /.test(c) && /next week\.$/.test(c), "bị động với will: will + be + quá khứ phân từ"); return null; } },
+  { ng: 2, diem: "bd", has: "", order: "The plastic bottles from our school", right: (q) => { const c = q.o.join(" "); assert.ok(bdDung(c) && / will be sent /.test(c) && /next week\.$/.test(c), "bị động với will: will + be + quá khứ phân từ"); return null; } },
   { ng: 2, diem: "tl", has: "I've forgotten my pen.", right: (q) => { const c = /Nam: “([^”]+)”/.exec(q.q)[1]; assert.equal(tlCan(c), "will"); return motLuaChon(q, (o) => tlDung(c.replace("___", o)) && /^I'll /.test(o)); } },
   { ng: 2, diem: "bd", has: "more than 300 trees ___ (plant)", right: (q) => { const want = `${BE_QK[CHU["more than 300 trees"]]} ${PP.plant}`; assert.ok(bdDung(tron(q).replace("___ (plant)", want)) && !bdDung(tron(q).replace("___ (plant)", "are planted"))); return want; } },
   { ng: 2, diem: "bd", has: DUNG, tf4: "These shopping bags are made", right: (q) => q.o.map((o) => (/going to|will (?!be)/.test(o) ? tlDung(o) : bdDung(o))) },
@@ -462,8 +462,8 @@ const CHECKS = [
   { ng: 3, diem: "dt", has: "made the whole choir to practise", right: (q) => { const c = LOI.exec(q.q)[1], dung = c.replace("to practise", "practise"); assert.ok(!dtDung(c) && dtDung(dung) && q.x.includes(dung), "câu sửa đúng luật, có trong lời giải"); return "to practise"; } },
   { has: "The music festival in the park starts tomorrow evening.", right: (q) => { assert.ok(DAP_GOI_Y.test(/Mai: “([^”]+)”/.exec(q.q)[1]), "Mai đáp lời gợi ý bằng câu của khung tr. 34"); return motLuaChon(q, (o) => GOI_Y.test(o)); } },
   { ng: 3, diem: "ghep", has: "plays the violin very well, ___ she has never had", right: (q) => { q.o.forEach((o) => assert.ok(GHEP[o], "chưa có quan hệ ý của " + o)); return motLuaChon(q, (o) => GHEP[o] === "tương phản"); } },
-  { ng: 3, diem: "dt", has: "Our music teacher allowed us to use the drums", right: (q) => {
-    const c = GAN.exec(q.q)[1], want = c.replace("allowed us to use", "let us use"); assert.ok(dtDung(c) && dtDung(want), "allow + tân ngữ + to V; let + tân ngữ + V");
+  { ng: 3, diem: "dt", has: "Our music teacher said that we could use the drums", right: (q) => {
+    const c = GAN.exec(q.q)[1], want = c.replace("said that we could use", "let us use"); assert.ok(dtDung(want), "let + tân ngữ + V (nguyên thể không to)");
     q.o.filter((o) => o !== want).forEach((o) => assert.ok(!dtDung(o) || !/ let /.test(o), "lựa chọn sai sai luật hay khác nghĩa (made: bắt phải làm): " + o)); return want; } },
   { ng: 3, diem: "dt", has: "The singer promised ___", right: (q) => motLuaChon(q, (o) => dtDung(q.q.replace("___", o))) },
   { has: "Let's make a short music video", right: (q) => { assert.ok(GOI_Y.test(/Ann: “([^”]+)”/.exec(q.q)[1]), "Ann gợi ý bằng Let's (khung tr. 34)"); return motLuaChon(q, (o) => DAP_GOI_Y.test(o)); } },
