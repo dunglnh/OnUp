@@ -4081,7 +4081,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", 10, "ck1"],
     ["Độ dịch chuyển và quãng đường đi được. Tốc độ và vận tốc", 11, "ck1"], ["Chuyển động biến đổi. Sự rơi tự do. Chuyển động ném", 12, "ck1"],
     ["Tổng hợp và phân tích lực. Cân bằng lực. Ba định luật Newton", 12, "ck1"],
-    ["Trọng lực và lực căng. Lực ma sát. Lực cản và lực nâng", 14, "ck1"]
+    ["Trọng lực và lực căng. Lực ma sát. Lực cản và lực nâng", 15, "ck1"]
   ],
   "11-congnghe.js": [
     ["An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", 13, "gk2 ck2"], ["Giới thiệu chung về cơ khí động lực", 12, "gk2 ck2"],
