@@ -340,7 +340,7 @@ const CHAC = /\b(no doubt|completely sure|absolutely sure|can't be any doubt|eve
 const gerund = (v) => ({ speak: "speaking", learn: "learning", be: "being", meet: "meeting", wait: "waiting", take: "taking", eat: "eating" }[v]);
 const GER = new Set(["speaking", "learning", "being", "meeting", "waiting", "taking", "eating"]), V_GER = /\b(suggest|mind|enjoy|involves?)\b (to )?([a-z]+)/, GIOI_TU = /\b(about|of|for|in|at) ([a-z]+)\b/g, V_GOC = new Set(["speak", "learn", "be", "meet", "wait", "take", "eat"]);
 const gerDung = (s) => { const t = mot(s).replace(/[.?]$/, ""), w = tuOf(s);
-  if (V_GOC.has(w[0])) return false; // động từ nguyên thể đứng đầu câu kể
+  if (V_GOC.has(w[0]) || w[0] === "to" && /ing$/.test(w[1])) return false; // động từ nguyên thể, to + V-ing đứng đầu câu kể
   const g = V_GER.exec(t); if (g) return !g[2] && GER.has(g[3]);
   for (const m of t.matchAll(GIOI_TU)) if (V_GOC.has(m[2]) || m[2] === "to") return false;
   if (GER.has(w[0])) return !/\b(are|were)\b/.test(t.replace(/before you [a-z ]+? (is|are)\b/, "$1"));
@@ -349,8 +349,8 @@ assert.ok(!gerDung("Speak two languages makes it easier.") && gerDung("Speaking 
 // khen và đáp lời khen (khung tr. 49)
 const KHEN = /\b(excellent|Well done|You are a great)\b/, DAP_KHEN = /^(Thanks for saying that|I appreciate that|I'm (so )?pleased to hear that|Thank you)/;
 // Unit 5 (Remember! tr. 54): V-ing khi chủ ngữ vế chính làm hành động, quá khứ phân từ khi chủ ngữ vế chính chịu hành động, hai vế cùng chủ ngữ
-const DANG_PT = { standing: ["stand", "ing"], stands: ["stand", "khác"], influenced: ["influence", "pp"], influencing: ["influence", "ing"], living: ["live", "ing"], covered: ["cover", "pp"], knew: ["know", "khác"], knowing: ["know", "ing"], planted: ["plant", "pp"], built: ["build", "pp"] };
-const QUAN_HE = { "stand|my uncle": "chủ động", "influence|lan": "bị động", "live|the storm": "không hợp", "influence|plastic bags": "không hợp", "cover|the mountain": "bị động", "know|we": "chủ động", "plant|these trees": "bị động", "build|these houses": "bị động" };
+const DANG_PT = { standing: ["stand", "ing"], stands: ["stand", "khác"], influenced: ["influence", "pp"], influencing: ["influence", "ing"], living: ["live", "ing"], covered: ["cover", "pp"], knew: ["know", "khác"], knowing: ["know", "ing"], planted: ["plant", "pp"], recycled: ["recycle", "pp"] };
+const QUAN_HE = { "stand|my uncle": "chủ động", "influence|lan": "bị động", "live|the storm": "không hợp", "influence|plastic bags": "không hợp", "cover|the mountain": "bị động", "know|we": "chủ động", "plant|these trees": "bị động", "recycle|old glass": "bị động" };
 const ptDung = (s) => { const m = /^([a-z]+)\b[^,]*, (.+)$/.exec(mot(s)); if (!m || !DANG_PT[m[1]]) return false;
   const [v, dang] = DANG_PT[m[1]], k = Object.keys(QUAN_HE).find((x) => x.startsWith(v + "|") && m[2].startsWith(x.split("|")[1] + " ")); assert.ok(k, "chưa có quan hệ của động từ với chủ ngữ vế chính: " + s);
   return dang === "ing" ? QUAN_HE[k] === "chủ động" : dang === "pp" && QUAN_HE[k] === "bị động"; };
@@ -374,7 +374,7 @@ const CHECKS = [
   { ng: 1, diem: "thi", has: "You ___ (grow) so much", right: (q) => { const c = tron(q).split("Bin! ")[1], want = "have " + PP1.grow; assert.ok(u1Dung(c.replace("___ (grow)", want))); return want; } },
   { ng: 1, diem: "thi", has: "", order: "I lost", right: (q) => { assert.ok(u1Dung(q.o.join(" "))); return null; } },
   { has: "Old lady: “That's very kind of you, young man.", right: (q) => { assert.ok(DAP_DE_NGHI.nhận.test(/Old lady: “([^”]+)”/.exec(q.q)[1]), "bà cụ đáp lời đề nghị giúp"); return motLuaChon(q, (o) => DE_NGHI.test(o)); } },
-  { has: "There are only two cups left.", right: (q) => { assert.ok(DE_NGHI.test(/Mai: “([^”]+)”/.exec(q.q)[1]), "Mai đề nghị giúp"); return motLuaChon(q, (o) => DAP_DE_NGHI["từ chối"].test(o)); } },
+  { has: "There are only two cups left, so I can manage.", right: (q) => { assert.ok(DE_NGHI.test(/Mai: “([^”]+)”/.exec(q.q)[1]), "Mai đề nghị giúp"); return motLuaChon(q, (o) => DAP_DE_NGHI["từ chối"].test(o)); } },
   // Unit 2: must, have to, should; xin phép, cho phép, từ chối
   { ng: 2, diem: "dtkt", has: "My parents don't allow us to use our phones during meals.", right: (q) => { const m = /^My parents don't allow us to (.+)\.$/.exec(GAN.exec(q.q)[1]), want = `We mustn't ${m[1]}.`;
     assert.deepEqual(q.o.filter((o) => dtkt(o)[0] === "cấm"), [want], "đúng một câu nói điều bị cấm"); return want; } },
@@ -396,7 +396,7 @@ const CHECKS = [
   { ng: 4, diem: "ger", has: "Speak two languages makes it easier", right: (q) => { suaLoi(q, "Speak two", "Speaking two", gerDung); return "Speak two languages"; } },
   { ng: 4, diem: "ger", has: "Don't worry about ___ late", right: (q) => motLuaChon(q, (o) => gerDung(q.q.replace("___", o)) && o === gerund("be")) },
   { ng: 4, diem: "ger", has: "It is a good idea to learn a few words of Thai", right: (q) => { const m = /^It is a good idea to learn (.+)\.$/.exec(GAN.exec(q.q)[1]), want = `${hoa(gerund("learn"))} ${m[1]} is a good idea.`;
-    assert.ok(gerDung(want)); q.o.filter((o) => o !== want && !/^It is/.test(o)).forEach((o) => assert.ok(!gerDung(o), "lựa chọn sai sai luật: " + o)); assert.ok(q.o.filter((o) => /^It is/.test(o)).every((o) => /after you visit/.test(o)), "lựa chọn đúng luật còn lại khác nghĩa (after)"); return want; } },
+    assert.ok(gerDung(want)); q.o.filter((o) => o !== want).forEach((o) => assert.ok(!gerDung(o) || /\bafter you visit\b|\bnot necessary\b/.test(o), "lựa chọn sai sai luật hay khác nghĩa (after, not necessary): " + o)); return want; } },
   { ng: 4, diem: "ger", has: DUNG, tf4: "Taking photos are not allowed", right: (q) => q.o.map(gerDung) },
   { has: "Your talk about Cambodia was excellent, Nam!", right: (q) => { assert.ok(KHEN.test(/Ms Lan: “([^”]+)”/.exec(q.q)[1]), "cô Lan khen Nam"); return motLuaChon(q, (o) => DAP_KHEN.test(o)); } },
   // Unit 5: mệnh đề phân từ; cảnh báo
@@ -404,7 +404,7 @@ const CHECKS = [
   { ng: 5, diem: "pt", has: "Lan was influenced by a film about the oceans.", right: (q) => { const [s1, s2] = GOP_CAU.exec(q.q)[1].split(/(?<=\.) /), want = s1.replace(/^Lan was influenced/, "Influenced").replace(/\.$/, "") + ", " + s2.replace(/^She/, "Lan");
     assert.ok(ptDung(want)); q.o.filter((o) => o !== want).forEach((o) => assert.ok(!ptDung(o), "lựa chọn sai sai luật: " + o)); return want; } },
   { ng: 5, diem: "pt", has: DUNG, tf4: "Living near the sea", right: (q) => q.o.map(ptDung) },
-  { ng: 5, diem: "pt", has: "___ (build) on low land near the river", right: (q) => { assert.ok(ptDung(tron(q).replace("___ (build)", "Built"))); return "Built"; } },
+  { ng: 5, diem: "pt", has: "___ (recycle) in the right way", right: (q) => { assert.ok(ptDung(tron(q).replace("___ (recycle)", "Recycled"))); return "Recycled"; } },
   { has: "Bin: “Thanks for the warning.”", right: (q) => { assert.ok(/The floor is still wet, and you might fall\./.test(q.q), "có mối nguy hiểm"); return motLuaChon(q, (o) => CANH_BAO.test(o)); } },
   // Cloze: chỗ trống (1) là cụm từ cố định; (2) dạng của từ; (3) từ nối, câu bị động
   ...Object.entries(CUM).map(([pp, [cum, dap]]) => ({ has: "", p: pp, k: 1, right: (q) => { assert.ok(cauTrong(q).includes(cum), `chỗ trống (1) của ${pp}: ${cum}`); return dap; } })),
