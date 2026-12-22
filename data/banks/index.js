@@ -3418,6 +3418,8 @@ window.ONTAP_SEED_BANKS = [
   /* Tiếng Anh 11 · Kiểm tra cuối năm học (Global Success 11, Units 6–10, Review 3, 4, trọng tâm Units 9–10; Phiên N11-ck2-ta). Phạm vi Units 6–10 theo mặc định PO; các nguồn tra lại ngày 18/12/2026 cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 11 Global Success của Loigiaihay: Units 6–10, năm điểm ngữ pháp; đề học kì 2 số 1, số 6 của Loigiaihay và đề tham khảo học kì 2 của VietJack có câu của cả Units 6–10); đề cương học kì 2 của VietJack chỉ ghi chủ điểm Units 9–10, nên note nhắc trường chỉ kiểm tra một phần. Khối 11 chưa bật nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm, trọng âm từ, đuôi -ed/-s; phần ngữ âm của sách ở Units 6–10 là ngữ điệu, không hỏi bằng chữ), Unit 6, 7, 8 mỗi Unit 2 (phần ôn, chữ chủ đề như kho giữa kì II), Unit 9 4, Unit 10 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta11-ck2-de1", title: "Tiếng Anh 11 · Cuối năm · Đề 1", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
   { id: "ta11-ck2-de2", title: "Tiếng Anh 11 · Cuối năm · Đề 2", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
+  { id: "ta11-ck1-de1", title: "Tiếng Anh 11 · Cuối kì I · Đề 1", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
+  { id: "ta11-ck1-de2", title: "Tiếng Anh 11 · Cuối kì I · Đề 2", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
   { id: "ta11-ck2-ngau-nhien", title: "Tiếng Anh 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js",
     pool: { from: ["ta11-ck2-de1", "ta11-ck2-de2"], matrix: {
       "Pronunciation": [1, 1, 0], "Unit 6 · Preserving Our Heritage": [1, 0, 1], "Unit 7 · Education Options for School-leavers": [1, 1, 0],
@@ -3427,6 +3429,11 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta11-gk2-de1", "ta11-gk2-de2"], matrix: {
       "Pronunciation": [2, 2, 0], "Unit 6 · Preserving Our Heritage": [2, 1, 1], "Unit 7 · Education Options for School-leavers": [2, 1, 1],
       "Unit 8 · Becoming Independent": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
+  { id: "ta11-ck1-ngau-nhien", title: "Tiếng Anh 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js",
+    pool: { from: ["ta11-ck1-de1", "ta11-ck1-de2"], matrix: {
+      "Pronunciation": [1, 1, 0], "Unit 1 · A Long and Healthy Life": [1, 1, 1], "Unit 2 · The Generation Gap": [1, 1, 1],
+      "Unit 3 · Cities of the Future": [1, 1, 1], "Unit 4 · ASEAN and Viet Nam": [2, 1, 1], "Unit 5 · Global Warming": [2, 1, 1], "Cloze": [1, 1, 1],
+      "Reading": [1, 1, 1] } } },
   /* Vật lí 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 11, Chương III Điện trường, Bài 16–21; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Vật lí 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương IV hay học kì II bắt đầu từ Bài 13 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (tên là tên các bài, gộp Bài 17–18, Bài 19–20): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tụ điện): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli11-gk2-de1", title: "Vật lí 11 · Giữa kì II · Đề 1", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-gk2-de2", title: "Vật lí 11 · Giữa kì II · Đề 2", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
@@ -4179,9 +4186,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Mối quan hệ giữa các quá trình sinh lí. Ngành nghề liên quan", 10, "ck2"]
   ],
   "11-ta.js": [
-    ["Pronunciation", 18, "gk2 ck2"], ["Unit 6 · Preserving Our Heritage", 18, "gk2 ck2"],
+    ["Pronunciation", 25, "ck1 gk2 ck2"], ["Unit 6 · Preserving Our Heritage", 18, "gk2 ck2"],
     ["Unit 7 · Education Options for School-leavers", 18, "gk2 ck2"], ["Unit 8 · Becoming Independent", 21, "gk2 ck2"],
-    ["Cloze", 24, "gk2 ck2"], ["Reading", 24, "gk2 ck2"], ["Unit 9 · Social Issues", 12, "ck2"], ["Unit 10 · The Ecosystem", 15, "ck2"]
+    ["Cloze", 33, "ck1 gk2 ck2"], ["Reading", 33, "ck1 gk2 ck2"], ["Unit 9 · Social Issues", 12, "ck2"], ["Unit 10 · The Ecosystem", 15, "ck2"],
+    ["Unit 1 · A Long and Healthy Life", 10, "ck1"], ["Unit 2 · The Generation Gap", 10, "ck1"], ["Unit 3 · Cities of the Future", 10, "ck1"],
+    ["Unit 4 · ASEAN and Viet Nam", 10, "ck1"], ["Unit 5 · Global Warming", 10, "ck1"]
   ],
   "11-tin.js": [
     ["Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu", 24, "gk2 ck2"],
