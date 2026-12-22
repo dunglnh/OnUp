@@ -17,6 +17,7 @@
      cuối mà còn câu trống (chưa làm hoặc bỏ qua), hoặc làm như thi (cả khi đã làm hết), thì tới màn "Xem lại bài làm" #qzRecap (vẫn thuộc
      lượt: đồng hồ chạy, chế độ tập trung giữ nguyên): "Làm tiếp N câu" (#qzMore) mở vòng chỉ gồm các câu còn trống (nhãn "Câu còn trống
      2/3"), "Nộp bài"/"Xem kết quả" (#qzEnd) hỏi lại "Còn N câu chưa làm, sẽ tính là sai." (ôn luyện: ghi các câu đó như bỏ qua rồi chấm).
+     Làm như thi, dòng đầu màn đếm riêng câu tự luận còn trống như lời hỏi đó (Phiên UX29, X95; xem recap).
      Nút đi tiếp sau Kiểm tra ghi tên màn sẽ tới (X25). Cách chấm, cách lưu không đổi; answered() tính cả lựa chọn đã đủ đang chờ ghi.
      "Làm lại" dùng tiếp đối tượng này, nên app luôn dừng hoặc nộp đúng lượt đang làm. opts.redraw() → {questions} (đề
      ngẫu nhiên): nút thành "Làm đề khác", lượt sau dùng bộ câu mới.
@@ -87,7 +88,8 @@
      rút theo đoạn từ Phiên K4, xem draw).
    Quiz.topicBank(srcs, topic, meta): đề "Ôn chủ đề" (Phiên UX14, X48), kho câu của một chủ đề trong các đề có sẵn của một khối, một
      môn, rút Quiz.TOPIC_N (10) câu bằng Quiz.draw (xem topicBank). opts.topicHref(chủ đề) → địa chỉ đề đó: chủ đề cần ôn thêm ở màn kết
-     quả (#qzTopics) có nút "Ôn 10 câu: <chủ đề>".
+     quả (#qzTopics) có nút "Ôn 10 câu: <chủ đề>"; opts.topicN(chủ đề) → số câu của đề đó, để chủ đề ít câu ghi "Ôn 3 câu: …" (Phiên
+     UX29, X85). Quiz.TOPIC_MIN (5): từ bao nhiêu câu thì chủ đề có dòng riêng ở tab Bài ôn (js/app.js, topicsOf).
    Quiz.key(q): mã ổn định của một câu (băm nội dung), dùng để ghi nhớ câu đã làm; opts.onMarks nhận [[mã câu, điểm]].
    Báo câu sai (Phiên R1): có opts.onReport thì dưới lời giải khi ôn luyện (sau khi Kiểm tra, cả câu tự luận sau khi Xem gợi ý)
      và dưới từng câu ở màn kết quả (câu cần xem lại, câu tự luận tự chấm) có link nhỏ "Báo câu này sai"; bấm thì mở hộp
@@ -185,7 +187,7 @@
       sheet: "Bảng câu", sheetAria: "Bảng câu của lượt này", sheetTap: "Chạm vào số câu để xem lại câu đó.", peekClose: "Đóng",
       sheetSt: { ok: "đúng", bad: "chưa đúng", done: "tự chấm", blank: "chưa làm" }, sheetKey: { ok: "Đúng", bad: "Chưa đúng", done: "Tự chấm", blank: "Chưa làm" },
       topicsAll: (m) => `Đúng hết cả ${m} chủ đề!`, topicsOk: (k, m) => `Đúng hết ${k}/${m} chủ đề. Cần ôn thêm:`, topicsShow: (m) => `Xem cả ${m} chủ đề`,
-      topicGo: (t) => `Ôn 10 câu: ${t}`, // link ở chủ đề cần ôn thêm (Phiên UX14, X48): đề "Ôn chủ đề" của chủ đề đó
+      topicGo: (t, n) => `Ôn ${n} câu: ${t}`, // link ở chủ đề cần ôn thêm (Phiên UX14, X48): đề "Ôn chủ đề" của chủ đề đó; n: số câu của đề đó (Phiên UX29)
       essayHead: (n) => `Tự luận · tự chấm (${n} câu)`, essayExamNote: "Không tính vào điểm trung bình. Đọc gợi ý, chọn mức cho từng ý rồi bấm Lưu.",
       saveSelf: "Lưu điểm tự chấm", notMarked: "chưa chấm", selfSaved: (g, m) => `Đã lưu điểm tự chấm: ${g}/${m} điểm.`, selfNoAvg: "Không tính vào điểm trung bình.",
       selfNeed: "Chọn mức cho từng ý của ít nhất một câu rồi bấm Lưu nhé.",
@@ -241,10 +243,10 @@
       appLeaveEssay: (n) => `Bạn chấm ${n} câu tự luận ngay sau khi nộp.`,
       appLeavePractice: { ask: "Dừng ôn và rời trang?", note: "Kết quả các câu đã làm được lưu lại.", yes: "Dừng ôn", no: "Ôn tiếp" },
       appLeaveRetry: { ask: "Dừng ôn lại và rời trang?", note: "Lượt ôn lại câu sai không lưu điểm.", yes: "Dừng", no: "Ôn tiếp" },
-      appLoading: "Đang tải đề…", appOpening: "Đang mở bài ôn…", appLoadFail: "Chưa tải được đề này. Bạn kiểm tra mạng rồi bấm Thử lại nhé.",
+      appLoading: "Đang tải đề…", appOpening: "Đang mở bộ ôn…", appLoadFail: "Chưa tải được đề này. Bạn kiểm tra mạng rồi bấm Thử lại nhé.",
       appLoadTip: "Đề đã mở một lần khi có mạng thì lần sau mở được cả khi mất mạng.", appRetry: "Thử lại",
       appScoreSaved: ["Điểm được lưu", "Điểm mỗi lần làm xong được lưu vào hồ sơ của bạn."],
-      appLeavePlay: { ask: "Rời bài ôn?", note: "Bài đang làm dở sẽ không được lưu.", yes: "Rời bài", no: "Ở lại" },
+      appLeavePlay: { ask: "Rời bộ ôn?", note: "Bài đang làm dở sẽ không được lưu.", yes: "Rời bài", no: "Ở lại" },
       appSavedModule: (r, t) => `Đã lưu kết quả: ${r}/${t} câu đúng`
     },
     en: {
@@ -296,7 +298,7 @@
       sheet: "Answers", sheetAria: "Answers for this round", sheetTap: "Tap a number to review that question.", peekClose: "Close",
       sheetSt: { ok: "correct", bad: "not correct", done: "self-marked", blank: "not done" }, sheetKey: { ok: "Correct", bad: "Not correct", done: "Self-marked", blank: "Not done" },
       topicsAll: (m) => `All ${m} topics correct!`, topicsOk: (k, m) => `${k}/${m} topics fully correct. Needs more practice:`, topicsShow: (m) => `Show all ${m} topics`,
-      topicGo: (t) => `Practise 10 questions: ${t}`,
+      topicGo: (t, n) => `Practise ${n} ${n === 1 ? "question" : "questions"}: ${t}`,
       essayHead: (n) => `Writing · self-check (${n} ${n === 1 ? "question" : "questions"})`, essayExamNote: "Not counted in your average score. Read the guide, choose a level for each part, then tap Save.",
       saveSelf: "Save my score", notMarked: "not marked", selfSaved: (g, m, n) => `Self-check score saved: ${g}/${m} ${n === 1 ? "point" : "points"}.`, selfNoAvg: "Not counted in your average score.",
       selfNeed: "Choose a level for each part of at least one question, then tap Save.",
@@ -335,10 +337,10 @@
       appLeaveEssay: (n) => `You mark ${n} writing ${n === 1 ? "question" : "questions"} right after you finish.`,
       appLeavePractice: { ask: "End practice and leave?", note: "Your answers so far will be saved.", yes: "End practice", no: "Keep practising" },
       appLeaveRetry: { ask: "Stop reviewing and leave?", note: "Reviewing your mistakes is not scored.", yes: "Stop", no: "Keep going" },
-      appLoading: "Loading the test…", appOpening: "Opening the lesson…", appLoadFail: "Can't load this test. Check your internet and tap Try again.",
+      appLoading: "Loading the test…", appOpening: "Opening the practice set…", appLoadFail: "Can't load this test. Check your internet and tap Try again.",
       appLoadTip: "Once a test has been opened online, it also opens offline.", appRetry: "Try again",
       appScoreSaved: ["Score saved", "Your score is saved to your profile each time you finish."],
-      appLeavePlay: { ask: "Leave this practice?", note: "Your unfinished work won't be saved.", yes: "Leave", no: "Stay" },
+      appLeavePlay: { ask: "Leave this practice set?", note: "Your unfinished work won't be saved.", yes: "Leave", no: "Stay" },
       appSavedModule: (r, t) => `Result saved: ${r}/${t} correct`
     }
   };
@@ -378,8 +380,9 @@
   // khoảng trắng ngay trước " · " thành khoảng trắng không ngắt, để tên đề không xuống dòng bắt đầu bằng "·" (như nb của js/app.js, L26);
   // tên hiển thị "Đề N", "Đề trộn" (tiếng Anh "Test N", "Mixed test") không tách dòng (Phiên UX23a; title); bốn tên kì ngắn và bản tiếng
   // Anh (TERMS: "Cuối kì I", "End-of-term 1"…) giữ liền, gạch nối thành U+2011 (Phiên UX24, X74; bản giống hệt nb của js/app.js);
-  // "Unit N" của chủ đề Tiếng Anh giữ liền như "Đề N" (Phiên UX26, X87)
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011"));
+  // "Unit N" của chủ đề Tiếng Anh giữ liền như "Đề N" (Phiên UX26, X87); "Bài N", "Lớp N" và khoảng số "1–37" cũng giữ liền (U+2060, kí tự
+  // nối không có bề rộng, sau gạch nối đứng giữa hai số; Phiên UX29)
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
   /* Số trong dữ liệu ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt,
      để số không bị tách ra hai dòng ở màn hình hẹp. Dùng sau esc() cho chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời,
      lời giải, đoạn đọc, thang tự chấm, chủ đề); không dùng cho aria-label, hình. Dữ liệu, Quiz.key, Quiz.text giữ khoảng trắng thường;
@@ -598,8 +601,10 @@
      câu kèm src là mã đề gốc. Đề ngẫu nhiên trong srcs chỉ góp câu riêng của nó (câu của đề cố định trong from lấy ở chính đề đó); bỏ câu
      tự luận (ôn nhanh câu chấm tự động) và câu trùng (cùng key). Mã đoạn đọc thành "<mã đề gốc>/<mã đoạn>", vì hai đề có thể dùng cùng
      mã đoạn. meta: { id, title, grade, subject }. Trả về meta cộng topic, questions, passages?, n = min(TOPIC_N, số câu) và
-     pool.matrix một chủ đề { topic: n }; câu cùng đoạn đọc rút cả đoạn (K4). tests/kiem-tra-de.js thử mọi chủ đề có ít nhất 10 câu. */
-  const TOPIC_N = 10;
+     pool.matrix một chủ đề { topic: n }; câu cùng đoạn đọc rút cả đoạn (K4). tests/kiem-tra-de.js thử mọi chủ đề có ít nhất 10 câu.
+     TOPIC_MIN (Phiên UX29, X85): chủ đề có từ 5 câu chấm tự động (số thứ hai của mục ONTAP_SEED_TOPICS) mới có dòng riêng ở bên "Ôn theo
+     chủ đề" và được đếm, gợi ý (js/app.js: topicsOf, topicQueue); đề "Ôn chủ đề" của chủ đề ít hơn vẫn mở được bằng địa chỉ. */
+  const TOPIC_N = 10, TOPIC_MIN = 5;
   function topicBank(srcs, topic, meta) {
     const t = topicOf(topic), seen = new Set(), questions = [], passages = {};
     (srcs || []).forEach((b) => {
@@ -1282,17 +1287,20 @@
     }
     /* Màn "Xem lại bài làm" (#qzRecap, L38; X21: không dùng #qzReview, id của mục "Câu cần xem lại" ở màn kết quả) vẫn thuộc lượt đang
        làm: đồng hồ chạy tiếp, chế độ tập trung giữ nguyên, rời trang vẫn hỏi. Hiện khi đi qua câu cuối mà còn câu trống (làm như thi: cả
-       khi đã làm hết, trước khi nộp). Bảng số câu hiện sẵn, bấm ô thì tới câu đó (xong câu thì về lại đây). Nút cuối màn là lối ra duy
+       khi đã làm hết, trước khi nộp). Bảng số câu hiện sẵn, bấm ô thì tới câu đó (xong câu thì về lại đây). Dòng dưới tiêu đề: ôn luyện
+       "Bạn còn 5 câu chưa làm."; làm như thi đếm riêng câu tự luận như leftAsk (Phiên UX29, X95): "Bạn còn 3 câu chưa làm. 2 câu tự luận:
+       bạn chấm ngay sau khi nộp, …", chỉ còn câu tự luận thì chỉ có câu sau; "Làm tiếp N câu" vẫn là mọi câu còn trống. Nút cuối màn là lối ra duy
        nhất (X24): còn câu trống thì "Nộp bài"/"Xem kết quả" hỏi lại "Còn N câu chưa làm, sẽ tính là sai." (ôn luyện ghi các câu đó như
        câu bỏ qua rồi finish()); chưa trả lời câu nào thì hỏi "Thoát đề?" như confirmExit; làm như thi đã làm hết thì "Nộp bài" nộp ngay. */
     function recap() {
       S.recap = true; S.all = false; S.from = "recap";
-      const left = blanks(), n = left.length;
+      const left = blanks(), n = left.length, [a, e] = exam ? leftCount() : [n, 0];
+      const line = n ? [a ? L.recapLeft(a) : "", e ? L.essayLeft(e) : ""].filter(Boolean).join(" ") : L.recapAll(qs.length);
       el.innerHTML = `<div class="stack"${LANG}>
         ${S.limit ? `<div class="row between qz-top"><div class="row">${timerHtml()}</div></div>` : ""}
         <section class="panel qz-grid qz-recap" id="qzRecap">
           <h2>${L.recapHead}</h2>
-          <p>${n ? L.recapLeft(n) : L.recapAll(qs.length)}</p>
+          <p>${line}</p>
           ${cellsHtml(-1)}${keyHtml(-1)}
         </section>
         <div class="row between qz-nav">${n ? `<button class="btn ghost" id="qzEnd">${exam ? L.submit : L.seeResults}</button><button class="btn main" id="qzMore">${L.doLeft(n)}</button>` : `<button class="btn main" id="qzEnd">${L.submit}</button>`}</div>
@@ -1501,13 +1509,13 @@
       // theo chủ đề: chỉ hiện chủ đề cần ôn thêm, cả bảng thu gọn trong "Xem cả N chủ đề"
       const topicName = (k) => (k === "Chung" ? L.topicGeneral : k), topics = Object.entries(byTopic), need = topics.filter(([, [r, t]]) => r < t), full = topics.length - need.length;
       // chủ đề cần ôn thêm có nút "Ôn 10 câu: <chủ đề>" (Phiên UX14, X48): opts.topicHref(chủ đề) → địa chỉ đề "Ôn chủ đề" ("" thì không có
-      // nút: đề tự soạn, xem thử); tối đa 3 nút, chủ đề sai nhiều câu nhất trước
+      // nút: đề tự soạn, xem thử), opts.topicN(chủ đề) → số câu của đề đó (Phiên UX29: "Ôn 3 câu: …"); tối đa 3 nút, chủ đề sai nhiều câu nhất trước
       const goes = typeof opts.topicHref !== "function" ? [] : need.slice().sort((a, b) => (b[1][1] - b[1][0]) - (a[1][1] - a[1][0]))
         .map(([k]) => [k, k === "Chung" ? "" : opts.topicHref(k)]).filter(([, href]) => href).slice(0, 3);
       const topicPanel = topics.length < 2 ? "" : `<section class="panel" id="qzTopics"><div class="label">${L.byTopic}</div>
           ${full ? `<p class="small">${need.length ? L.topicsOk(full, topics.length) : L.topicsAll(topics.length)}</p>` : ""}
           ${need.length ? bars(Object.fromEntries(need), topicName) : ""}
-          ${goes.length ? `<div class="qz-go">${goes.map(([k, href]) => `<a class="btn sm" href="${esc(href)}">${nbNum(esc(L.topicGo(topicName(k))))}</a>`).join("")}</div>` : ""}
+          ${goes.length ? `<div class="qz-go">${goes.map(([k, href]) => `<a class="btn sm" href="${esc(href)}">${nbNum(esc(L.topicGo(topicName(k), opts.topicN(k))))}</a>`).join("")}</div>` : ""}
           ${full ? `<details class="small"><summary>${L.topicsShow(topics.length)}</summary>${bars(byTopic, topicName)}</details>` : ""}</section>`;
       /* Xem lại một câu ở màn kết quả (Phiên 9af, L64): revBody là thân chung của câu sai ở "Câu cần xem lại" (.rv-body) và hộp #qzPeek, để làm
          như thi xong vẫn đọc được trọn câu: đoạn đọc (details.psg đóng sẵn, có tên đoạn), hình, đáp án (ansHtml), lời giải, link báo câu sai;
@@ -1885,5 +1893,5 @@
     return { questions, passages, errors, issues };
   }
 
-  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, key, text, REASONS, LV, fmtN, nbNum, TXT, lang: langOf, title };
+  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, TXT, lang: langOf, title };
 })();
