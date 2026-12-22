@@ -27,7 +27,7 @@
 // (ít nhất 6 câu đúng/sai 4 ý không lặp kiểu Đ/S), lựa chọn (đáp án không dài hơn hẳn, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba và
 // cộng lại không dưới một phần sáu số câu nhiều lựa chọn, không là lựa chọn duy nhất có chữ của nhãn chủ đề), đề bài không trùng, rút thử (đúng ma trận,
 // trọn đoạn; đã làm hết một đề cố định thì không rút lại câu của đề đó), đề “Ôn chủ đề”, dò lộ đáp án giữa mọi cặp câu của kho, lời dặn và giữa câu cùng
-// chủ đề «phá vỡ quy tắc» của kho này với kho giữa kì II, cuối năm, so với kho Ngữ văn 9, 10, 12 và các kho Ngữ văn 11 khác (đề bài không gần trùng, đoạn
+// chủ đề của kho này với các kho Ngữ văn 11 khác, so với kho Ngữ văn 9, 10, 12 và các kho Ngữ văn 11 khác (đề bài không gần trùng, đoạn
 // đọc không dùng lại câu văn), có OnUp-Book thì so mọi trường chữ với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng; DO_SACH=1 in chuỗi 6 từ) và với
 // câu của mọi kho khác (DO_KHO=1 in chuỗi 5 từ). DO_LO=1 in dòng dò lộ.
 // Chạy: node tests/van11-ck1.js → in VAN11 CK1 OK.
@@ -402,7 +402,7 @@ assert.ok(viet.every((q) => q.type === "essay") && kho.filter((q) => q.type === 
 viet.forEach((q) => {
   assert.ok(q.rubric.length >= 4 && q.rubric.length <= 6, "câu Viết có 4–6 ý chấm: " + q.q.slice(0, 50));
   assert.equal(sum(q.rubric.map((r) => r.p)), 4, "câu Viết 4 điểm: " + q.q.slice(0, 50));
-  assert.ok(q.rubric.every((r) => Math.round(r.p * 4) === r.p * 4 && r.p > 0), "điểm từng ý chia hết cho 0,25");
+  assert.ok(q.rubric.every((r) => Math.round(r.p * 2) === r.p * 2 && r.p > 0), "điểm từng ý là bội của 0,5 để khi tự chấm có mức «Một phần» (levels của js/quiz.js): " + q.q.slice(0, 50));
   assert.ok(/khoảng 600 chữ/.test(q.q), "câu Viết ghi độ dài: " + q.q.slice(0, 50));
   assert.ok(/^Dàn ý gợi ý:/.test(q.x) && q.x.length > 400, "câu Viết có dàn ý gợi ý: " + q.q.slice(0, 50));
 });
@@ -524,7 +524,7 @@ TOPICS.filter((t) => t !== "Viết").forEach((t) => {
 
 /* ---------- dò lộ đáp án giữa hai câu hiện cùng lúc ----------
    Mọi cặp câu của kho (đề ngẫu nhiên rút chung câu khác chủ đề; đề “Ôn chủ đề” rút chung câu cùng chủ đề), lời dặn của ba đề, và mọi cặp câu cùng chủ đề
-   «phá vỡ quy tắc» của kho này với kho giữa kì II, cuối năm (đề “Ôn chủ đề” rút chung). Đáp án tách thành các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở
+   của kho này với các kho Ngữ văn 11 khác (đề “Ôn chủ đề” rút chung). Đáp án tách thành các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở
    xuống thì lấy cả đáp án; bỏ chuỗi có ở từ hai lựa chọn sai), như tests/soat-nhap.js; chuỗi có trong đề bài, lựa chọn, lời giải, đáp án, thang chấm hay
    đoạn đọc (khác đoạn của câu này) của câu kia thì in ra với DO_LO=1 để xem tay; đã xem ở DA_XEM. */
 const chu = (q) => [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c)).map(String);
@@ -536,6 +536,7 @@ const dapAn = (q) => {
   return [...new Set(cum(q.o[0]))].filter((c) => sai.filter((o) => o.includes(" " + c + " ")).length < 2);
 };
 const LOI_DAN = [d1, d2, p].map((b) => ({ ten: b.id.replace("van11-ck1-", "") + " lời dặn", loi: b.note }));
+const doanKhac = new Map(); // đoạn đọc của câu ở kho khác
 const doLo = (qs, tenCau, notes) => {
   const ra = [];
   qs.forEach((a) => {
@@ -543,18 +544,18 @@ const doLo = (qs, tenCau, notes) => {
     if (!C.length) return;
     qs.concat(notes || []).forEach((b) => {
       if (b === a) return;
-      const pb = b.p ? PSG[b.p] : null;
+      const pb = b.p ? doanKhac.get(b) || PSG[b.p] : null;
       const T = " " + (b.loi ? [b.loi] : chu(b).concat(pb && b.p !== a.p ? [pb.title + " " + pb.text] : [])).map((s) => tuDL(s).join(" ")).join(" | ") + " ";
       C.filter((c) => T.includes(" " + c + " ")).forEach((c) => ra.push(`${b.loi ? b.ten : tenCau(b)} → ${tenCau(a)}: ${c}`));
     });
   });
   return [...new Set(ra)];
 };
-// câu cùng chủ đề ở kho giữa kì II, cuối năm (không câu nào có đoạn đọc)
-const tenKhac = new Map(), cungPV = VAN11.filter((b) => !/^van11-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => { tenKhac.set(q, b.id + "#" + (i + 1)); return q; })).filter((q) => q.topic === PV);
-assert.ok(cungPV.length >= 20 && cungPV.every((q) => !q.p), "kho giữa kì II, cuối năm có câu cùng chủ đề «phá vỡ quy tắc», không câu nào có đoạn đọc");
-const tenAll = (q) => ten.get(q) || tenKhac.get(q);
-const lo = doLo(kho, tenAll, LOI_DAN).concat(doLo(kho.filter((q) => q.topic === PV).concat(cungPV), tenAll).filter((x) => /van11-(gk2|ck2)-/.test(x)));
+// câu cùng chủ đề ở các kho Ngữ văn 11 khác («phá vỡ quy tắc»: kho giữa kì II, cuối năm; kho làm sau dùng lại chữ chủ đề thì tự được dò)
+const tenKhac = new Map(), cauKhac = VAN11.filter((b) => !/^van11-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => { tenKhac.set(q, b.id + "#" + (i + 1)); if (q.p) doanKhac.set(q, b.passages[q.p]); return q; }));
+const CHUNG = TOPICS.filter((t) => t !== "Viết" && cauKhac.some((q) => q.topic === t)), tenAll = (q) => ten.get(q) || tenKhac.get(q);
+assert.ok(CHUNG.includes(PV) && cauKhac.filter((q) => q.topic === PV).length >= 20, "kho giữa kì II, cuối năm có câu cùng chủ đề «phá vỡ quy tắc»");
+const lo = doLo(kho, tenAll, LOI_DAN).concat(CHUNG.flatMap((t) => doLo(kho.concat(cauKhac).filter((q) => q.topic === t), tenAll).filter((x) => /van11-/.test(x))));
 if (process.env.DO_LO) console.log("Đáp án có ở câu hiện cùng lúc (xem tay):\n" + [...new Set(lo)].map((s) => "  " + JSON.stringify(s) + ",").join("\n"));
 // đã xem tay: chuỗi chung, câu kia không cho biết đáp án (lựa chọn sai, đoạn đọc khác nói chuyện khác)
 const DA_XEM = [];
