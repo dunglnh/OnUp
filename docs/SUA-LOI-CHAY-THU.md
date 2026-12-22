@@ -626,6 +626,51 @@ Tối 17/12/2026 chủ app yêu cầu gấp thêm dạng ôn bài toán suy lu�
 - Hiện tượng: kho Toán 6 cuối kì I (`toan6-ck1-de1`, `-de2` và 58 câu riêng của `toan6-ck1-ngau-nhien`) có 104 câu chấm tự động, chia theo 9 chủ đề theo bài (từ “Tập hợp các số tự nhiên” đến “Tính đối xứng”). Chỉ một số câu có bối cảnh đời sống (PO đếm thô khoảng 17 câu), rải ở các chủ đề, phần lớn một, hai bước. Bên “Ôn theo chủ đề” của tab Bài ôn không có dòng nào để con luyện riêng bài toán có lời văn cần suy luận như câu mẫu (tìm tổng từ phần chênh lệch).
 - PO quyết: Phiên 9ae thêm chủ đề mới “Toán thực tế, suy luận” (30 câu riêng của `toan6-ck1-ngau-nhien`) và đưa chủ đề vào ma trận đề trộn. Gấp: kì “Kiểm tra cuối học kì I” của lớp 6 trong lịch mặc định bắt đầu 21/12/2026.
 
+### Nhóm AB · Chạy thử mọi vai ngày 22/12 (Phiên 9af)
+
+Chủ app giao ngày 22/12/2026: “UAT App ở tất cả các role, ghi lỗi và điểm khó sử dụng”. PO chạy trên `main` commit `d425df7`, ngày giả lập 22/12/2026 19:30, điện thoại 360 × 740. Bản lưu trên máy: quản trị, phụ huynh, chín con lớp 4–12. Bản đám mây trên máy chủ giả: chủ app, Phụ huynh, con. Cách chạy, số đo và điểm khó dùng (X97–X104): đoạn “Đợt UAT 22/12/2026” ở mục 3, 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md). Lỗi nào cũng tái hiện ít nhất hai lần.
+
+![L60, L63, L64](hinh-ux-4x/uat-22-12-loi.jpg)
+
+**L60. Đề thi thử có tự luận: nộp bài rồi mà chưa bấm “Lưu điểm tự chấm” thì rời màn là mất. Nặng.**
+- Hiện tượng:
+  - An (lớp 9) làm như thi “Toán 9 · Thi thử vào 10 · Đề 1” (15 câu tự luận, làm ra giấy) hơn 100 phút, nộp bài, tự chấm tới “Bài 6 · 6/7 bài”, tổng tạm tính 6/10. Bấm Back, “Về trang chính”, logo, tải lại trang, hay đóng app rồi mở lại: app không hỏi gì. Tab Kết quả ghi “Chưa có bài nào”, Hôm nay không có “Làm tiếp”, chuỗi ngày và báo cáo của Phụ huynh không có buổi làm bài đó. Bản đám mây cũng vậy, máy chủ không nhận kết quả nào.
+  - “Ngữ văn 9 · Thi thử vào 10 · Đề 2”: phần app chấm đã lưu, phần tự chấm mất, không hỏi.
+  - Ảnh hưởng 21 đề (10 Toán vào 10, 6 Ngữ văn vào 10, 5 Ngữ văn tốt nghiệp) và 12 đề theo đề chung của Sở sắp làm (sau Phiên K6). Con cũng không để bài đó tối chấm cùng bố mẹ được.
+- Nguyên nhân (js/quiz.js, `finish()`): nộp bài thì `drop()` bỏ lượt dở và `S.done = true`. Đề không có câu app chấm (`total` = 0) thì `opts.onFinish` không chạy. Mức đã chọn chỉ nằm trong `S.self`, chỉ lưu khi bấm `#qzSelfSave` ở bài cuối. `h.busy()` đọc `!S.done` nên chốt rời trang của app không hỏi.
+
+**L61. Trang admin, tab “Câu bị báo”: các khối dính sát nhau. Nhẹ.**
+- Số liệu, ô lọc, nút “Chép cho phiên sửa đề”, danh sách, nút “Tải lại” cách nhau 0px, đo ở 360px và 1 366px. Các tab khác cách 14px.
+- Nguyên nhân (admin.html): phần thân vẽ vào `<div id="rpBody">` không có lớp `stack`.
+
+**L62. Kì thi chưa có bài ôn vẫn có link “Ôn cho kì này →”, mở ra bài của kì khác. Vừa.**
+- Duy (lớp 11) mở chi tiết “Kiểm tra cuối học kì I” (đang diễn ra, app chưa có đề kì này) rồi chạm link: tab Bài ôn mở nhóm “Kiểm tra giữa học kì II”, không có lời nào. Kì bố mẹ tự thêm mà không gắn bài (“Kiểm tra 15 phút Toán”) cũng vậy.
+- Nguyên nhân (js/app.js, `openEvent`): với học sinh, link luôn có, không xét kì có bài hay không. Phụ huynh, quản trị mở hộp này thì thấy “Chưa có bài ôn cho mục này.”
+
+**L63. Chi tiết kì thi: link “Ôn cho kì này →” nằm đúng sau thanh tab. Vừa.**
+- Ở 360 × 740, link nằm ở 679–723px mà thanh tab bắt đầu từ 677px: bị che hết, ở cả bốn kì đã thử (lớp 4, 10, 12). 390 × 844 cũng che cả bốn kì; 412 × 915 che ba, 768 × 1024 che hai. Con chỉ thấy nút “Thêm vào lịch điện thoại”.
+- Nguyên nhân (js/app.js, `openEvent`): `box.scrollIntoView({ block: "nearest" })` đưa đáy hộp `#evDetail` về mép dưới màn hình, chỗ có thanh tab cố định cao 63px. Đây là lí do của ghi nhận “link nằm dưới màn đầu” ngày 9/12/2026 (UX23c, mục 5 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)).
+
+**L64. Xem lại câu sai ở màn kết quả: thiếu hình, bốn ý, đoạn đọc; câu đúng một phần bị gạch cả dòng. Vừa.**
+- Làm như thi thì con chỉ xem đáp án, lời giải được ở màn này. Mở câu sai ở “Câu cần xem lại” (`#qzReview`):
+  - câu có hình thì không có hình, ví dụ `vatli10-ck1-de1`: “… đang đứng yên như hình bên. Lực căng của dây (1) có độ lớn bao nhiêu niutơn?”;
+  - câu đúng/sai 4 ý chỉ có “Mỗi ý sau đúng hay sai?” và “a) Sai; b) Đúng; c) Đúng; d) Đúng”, không có chữ của bốn ý;
+  - câu có đoạn đọc thì không có đoạn đọc;
+  - câu nối cột, đúng/sai 4 ý, sắp xếp mà đúng một phần: cả dòng “Bạn trả lời” bị gạch đỏ, kể cả cặp đúng, ý đúng. Con phải tự so hai dòng để biết sai ở đâu.
+- Hộp xem câu đúng (`#qzPeek`) có hình, nhưng cũng không có bốn ý, đoạn đọc.
+- Quy mô: 3 773 trong 14 947 câu app chấm của các đề cố định (25%; lớp 12: 30%) cần hình, đoạn đọc hoặc bốn ý mới hiểu.
+- Cách tránh tạm: “Ôn lại N câu sai” hiện đủ câu.
+- Nguyên nhân (js/quiz.js, `finish()`): `reviewPanel` chỉ vẽ câu hỏi, `givenText` (trong thẻ `<s>`), `correctText`, lời giải; `peekHtml` thêm hình.
+
+**L65. Bảy chỗ chữ trên màn không đúng sự việc. Vừa (ý a), còn lại nhẹ.**
+- a) Thẻ của con ở khu phụ huynh (cả hai bản): “Kiểm tra cuối học kì I đang diễn ra · chưa ôn Toán, Tiếng Anh, …”, trong khi An đã làm “Toán 9 · Cuối kì I · Đề 1” 8 ngày trước, đúng 18/25. `kidCard` đếm trong 7 ngày mà chữ không nói; báo cáo tuần ghi đúng “Tuần này chưa ôn …”.
+- b) Báo cáo tuần của con chưa làm bài nào từ trước tới nay: “Tuần sau bắt đầu lại nhẹ nhàng: mỗi ngày một đề ngắn 20–30 phút.” (`weekTips`). Con mới dùng thì chưa có gì để “lại”; phần lớn đề dài 35–120 phút, bài ngắn của app là chủ đề 10 câu.
+- c) “Không có câu sai nào được ghi theo chủ đề. Bài ôn IOE và ôn giữa kì I chỉ gửi về điểm tổng.” hiện cả ở báo cáo của con lớp 9, 12; bài ôn dạng trang chỉ có ở lớp 4, 6 (`renderReport`).
+- d) Quản trị › Tổng quan (bản lưu trên máy): “Sắp tới: Kiểm tra cuối học kì I · 14/12 – 2/1/2027” khi kì đang diễn ra.
+- e) Linh đã chọn môn: thẻ kì thi ở Lịch thi ghi “85 chủ đề · 16 đề” (đúng môn của con) nhưng vẫn liệt kê đủ 11 môn. Chi tiết kì thi thì chỉ ghi môn của con (`openEvent` lọc theo `studySet`, `eventRow` thì không).
+- f) Câu nối cột: “Đã nối đủ. Chạm một ô bên trái để đổi.”, “Bạn nối hết các ô bên trái” (`TXT`, cả hai cột chữ), mà hai nhóm ô xếp trên dưới ở mọi cỡ màn. 98 trong 359 câu nối cột ghi “ở cột trái … ở cột phải”, trên màn không có gì cho biết đâu là cột trái.
+- g) Hai chỗ của phần nhập đề (Cài đặt › Đề tự soạn, đầu trang Đề tự soạn): “Dán câu hỏi từ Word, Zalo, sách bài tập. App tự nhận dạng trắc nghiệm, …”. App chỉ nhận đề viết theo mẫu riêng (`*` trước đáp án đúng, `-` trước đáp án sai); dán đề kiểu “A. B. C. D. … Đáp án: B” thì nhận 0 câu, lời báo “Chưa nhận ra dạng câu” không nói cách sửa. Nhận luôn kiểu đề đó là X101.
+
 ---
 
 ## 2. Cách sửa gợi ý và điều kiện xong
@@ -1532,9 +1577,59 @@ Chỉ sửa `data/banks/`, `tests/`, tài liệu. Không sửa `js/`, `css/`, `m
 - `node tests/e2e.js` in `E2E OK`.
 - Pull Request (tiêu đề “Phiên 9ae: …”) ghi bảng 30 câu theo dạng × mức, ba câu ví dụ kèm lời giải, ảnh 360px dòng chủ đề mới ở tab Bài ôn của con lớp 6 và một câu của lượt “Ôn chủ đề”.
 
+### Phiên 9af
+
+Sáu lỗi của đợt chạy thử 22/12/2026, một Pull Request. Sửa `js/quiz.js`, `js/app.js`, `css/app.css`, `admin.html`, `tests/`, tài liệu. Không sửa `data/banks/`, `modules/`, `sw.js`, cách chấm, kết quả đã lưu, cột trên máy chủ. Chữ mới ở màn làm đề, màn kết quả ghi ở cả hai cột `TXT`.
+
+**L60 · Đang tự chấm thì giữ lại, lần sau chấm tiếp.** Đề tính điểm có câu tự luận, làm như thi (`marking` trong `finish()`):
+- Nộp bài: phần app chấm lưu như nay (`onFinish`, `onMarks`). Lượt dở không bỏ mà lưu lại thành lượt đang chấm: `onSave` nhận trạng thái như `snap()` thêm bài đang chấm (ví dụ `mark: 5`), kèm mức đã chọn (`self`) của mọi câu tự luận, cả câu không có chữ trong app (làm ra giấy). Lưu lại mỗi lần chọn mức, mỗi lần sang bài. Bấm “Lưu điểm tự chấm” xong thì mới `onSave(null)`.
+- Mở lại lượt đang chấm (`opts.resume` có `mark`): vẽ thẳng màn kết quả, khối `#qzMark` ở bài đang chấm, mức đã chọn còn nguyên. Không gọi lại `onFinish`, `onMarks` của lúc nộp, không chạy đồng hồ, không bật chế độ tập trung.
+- App: `Resume` giữ như lượt dở (trên máy, 7 ngày). Hôm nay (`resumePick`, thẻ `#today`): tên đề, dòng “Bạn đã nộp bài, còn 2/7 bài chưa chấm.”, nút chính `#todayResume` “Chấm tiếp”. Màn mở đề: thẻ `#qResume` “Chấm tiếp”; bấm “Ôn luyện”, “Làm như thi” thì hỏi như đang có lượt dở (`#qRestart`). Tab Bài ôn: nút đề có “◐” như đề làm dở.
+- Dòng nhỏ dưới nút của khối `#qzMark`: “Chấm sau cũng được: app giữ bài này 7 ngày trên máy này.” Vì không mất gì, rời màn không phải hỏi.
+- “Làm lại cả đề” khi chưa lưu điểm tự chấm: hỏi lại một lần (kiểu `.confirm`), đồng ý thì bỏ lượt đang chấm.
+- Kết quả tự chấm của đề không có câu app chấm (Toán vào 10) lưu `s` là số giây đã làm (nay là 0), để Phiên UX29 (X96) ghi được số phút. Đề có phần app chấm giữ `s: 0`, vì số giây đã ở kết quả `exam`.
+- Giữ như cũ: đề thường có câu tự luận (`#qzSelf`), ôn luyện, `saveSelf`, `mode: "self"`.
+
+**L61 · Trang admin.** `<div id="rpBody" class="stack">`; các khối của tab “Câu bị báo” cách nhau như tab khác.
+
+**L62, L63 · Chi tiết kì thi của học sinh** (`openEvent`):
+- Kì có bài cho con (`practiceFor`: bài ôn, đề, cả phần `ioe`, `other`) thì có link; không có thì dòng `p.small.muted#evNone` “Chưa có bài ôn cho kì này.”, không có link.
+- Dòng tiến độ `#evProg` và link `#evPractice` chuyển lên ngay dưới dòng ngày thi, trên nút lịch điện thoại, để con thấy việc cần làm trước.
+- Mở hộp: không phần nào của đầu hộp nằm dưới thanh trên, link không nằm dưới thanh tab. Hộp thấp hơn phần nhìn thấy thì hiện trọn (`scroll-margin` của `#evDetail` tính cả thanh trên và, khi `body.tabbed`, thanh tab); hộp cao hơn thì cuộn tới đầu hộp.
+- Phụ huynh, quản trị giữ danh sách bài như cũ.
+
+**L64 · Xem lại câu ở màn kết quả.** Một hàm vẽ chung cho thân `.rv` (câu sai) và `#qzPeek` (câu đúng):
+- Đoạn đọc: `details.psg` đóng sẵn, có tên đoạn. Hình: như màn làm bài (`fig`).
+- Đúng/sai 4 ý: bốn dòng, mỗi dòng có chữ của ý, “Đáp án: Đúng” hay “Sai”; ý con chọn khác thì có ✗ và “bạn chọn Sai”, ý đúng có ✓.
+- Nối cột: từng cặp đúng “trái → phải”; cặp con nối sai có ✗ và “bạn nối: …”. Sắp xếp: danh sách đánh số theo thứ tự đúng, dưới là thứ tự của bạn, ô sai chỗ có ✗.
+- Dạng khác giữ “Đáp án: …”. Lời giải, link báo câu sai như cũ.
+- Dòng tóm tắt (`summary`): ba dạng trên ghi “Đúng 2/4 ý · được 0,25/1 điểm · bấm để xem”, không chép và gạch cả câu trả lời (sắp xếp: “Chưa đúng thứ tự · bấm để xem”). Trắc nghiệm, điền, trả lời bằng số giữ như cũ.
+
+**L65 · Chữ đúng sự việc.**
+- a) “Kiểm tra cuối học kì I đang diễn ra · tuần này chưa ôn Toán, …”.
+- b) Con chưa có kết quả nào: “Tuần sau bắt đầu nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.” Đã từng làm: “Tuần sau bắt đầu lại nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.”
+- c) Câu “Bài ôn IOE và ôn giữa kì I …” chỉ hiện khi khối của con có bài ôn dạng trang (`MODULES`).
+- d) Kì đang diễn ra thì “Đang diễn ra: …”.
+- e) `eventRow` ghi môn như `openEvent` khi có học sinh (`studySet`): Lịch thi của con, hồ sơ của con.
+- f) Hai nhóm ô của câu nối cột có nhãn nhỏ “Cột trái”, “Cột phải” (tiếng Anh “Left column”, “Right column”); “Đã nối đủ. Chạm một ô ở cột trái để đổi.”, “Bạn nối hết các ô ở cột trái” (tiếng Anh “… in the left column”). Không sửa chữ của câu hỏi.
+- g) “Viết câu hỏi theo mẫu: dấu * trước đáp án đúng, dấu - trước đáp án sai. Bấm “Xem ví dụ” để xem đủ các dạng câu.” Câu chưa nhận ra dạng mà có các dòng bắt đầu bằng “A.”, “B.” (hay “a)”, “b)”) thì lời báo thêm: “Đổi A., B., C., D. thành dấu -, riêng đáp án đúng thành dấu *.”
+
+**Xong khi:**
+- Bước mới “UAT 22/12: marking kept, exam box, review shows figures (L60, L62–L65)” của `tests/e2e.js`, bản lưu trên máy, 360 × 740 sáng và tối:
+  - L60: An làm như thi `toan9-vao10-de1`, nộp, chấm 5 bài. Lần lượt Back, `#qzHome`, tải lại: Hôm nay có “Chấm tiếp”, còn 2/7 bài; mở lại thì ở “6/7 bài”, tổng tạm tính như trước. Chấm nốt, “Lưu điểm tự chấm”: một kết quả `self` (điểm nhân 4 như cũ, `t` là 40), `s` lớn hơn 0; không còn lượt dở; Hôm nay không còn “Chấm tiếp”. `van9-vao10-de2`: phần app chấm chỉ lưu một lần dù mở lại hai lần. “Làm lại cả đề” khi chưa lưu thì hỏi.
+  - L62: con lớp 4, kì tự thêm không gắn bài: có `#evNone`, không có `#evPractice`. L63: ở 360 × 740, 390 × 844, mở chi tiết của `ck1-l4`, `ck2-l4`, `ck1-l10`, `tn-thpt-2027`: `document.elementFromPoint` ở giữa link là chính link, đầu hộp ở dưới thanh trên.
+  - L64: đề có câu hình, 4 ý, nối cột, sắp xếp, đoạn đọc, làm sai một phần: thân `.rv` có `svg`, có chữ của bốn ý, có tên đoạn đọc, đánh dấu đúng ý sai, cặp sai; dòng tóm tắt không có thẻ `<s>` ở ba dạng đó; `#qzPeek` cũng vậy.
+  - L65: từng chữ a–g; màn làm đề Tiếng Anh không có chữ tiếng Việt.
+  - `audit` các màn của bước; không lỗi JavaScript.
+- `tests/supabase/cloud-e2e.js`: tab “Câu bị báo” có khoảng cách giữa các khối từ 10px; thẻ của con ghi “tuần này chưa ôn”; đóng trang khi đang tự chấm rồi mở lại, con “Chấm tiếp” được.
+- Các bước cũ đọc chữ, thứ tự đã đổi (UX18, UX23c, UX11, L46…) sửa theo. `node tests/e2e.js` in `E2E OK`; `node tests/supabase/cloud-e2e.js` in `CLOUD E2E OK`; `node tests/supabase/store-test.mjs`, `admin-test.mjs` in OK; `node tests/so-bo-cham.js` không có chỗ khác (không đổi cách chấm).
+- Chi tiết vào mục 9 của [TINH-NANG.md](TINH-NANG.md) (9.6, 9.11, 9.15, 9.21), bước kiểm thử vào mục 4 của tests/README.md. Pull Request có ảnh 360px: “Chấm tiếp” ở Hôm nay, chi tiết kì thi, một câu 4 ý và một câu có hình ở “Câu cần xem lại”.
+
 ---
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482; 9ad chờ chủ app Merge). Phiên chờ làm: 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), làm theo thứ tự của hàng đợi (sau các phiên lớp 10, 11 có hạn 20/1/2027). Lỗi mới thì QC ghi mã (tiếp theo L60) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482). Phiên chờ làm: 9af (L60–L65, gấp), lời giao việc bên dưới; 9af gấp từ 22/12/2026 (chạy thử mọi vai, PO chốt: L60 làm mất cả buổi làm đề thi thử): lượt tự chạy làm trước hàng đợi, lượt tự chạy tạm dừng thì chủ app mở phiên tay; phiên sửa `js/` nên chủ app Merge. 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), làm theo thứ tự của hàng đợi (sau các phiên lớp 10, 11 có hạn 20/1/2027). Lỗi mới thì QC ghi mã (tiếp theo L66) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
 
+**Phiên 9af · Tự chấm không mất bài; xem lại câu sai đủ hình, đủ ý; chi tiết kì thi; chữ đúng sự việc (L60–L65)** (gấp từ 22/12/2026: lượt tự chạy làm trước hàng đợi, lượt tự chạy tạm dừng thì chủ app mở phiên tay; sửa `js/quiz.js`, `js/app.js`, `css/app.css`, `admin.html` nên lượt tự chạy không tự gộp, chủ app Merge; không chạy cùng lúc với UX29, K6, UI3b)
+> Đọc CLAUDE.md (mục “Làm bài tập trung”, “Con biết mình đã ôn đến đâu”, “Đề tính điểm” ở “Đề có sẵn”, “Trang "Hôm nay" và thanh tab của học sinh”, “Quy ước code”, “Chạy và kiểm tra”), mục 9.11, 9.15 của docs/TINH-NANG.md và docs/SUA-LOI-CHAY-THU.md: L60–L65 ở nhóm AB của mục 1; cách sửa và "Xong khi" ở mục 2, "Phiên 9af". L60 (làm trước, quan trọng nhất): đề thi thử có tự luận, con nộp bài rồi đang tự chấm mà rời màn thì mất hết; giữ lượt đang chấm như lượt dở, có “Chấm tiếp” ở Hôm nay và màn mở đề. L61: khoảng cách ở tab “Câu bị báo” của admin.html. L62, L63: link “Ôn cho kì này →” ở chi tiết kì thi (kì chưa có bài; bị thanh tab che). L64: “Câu cần xem lại” và `#qzPeek` hiện hình, bốn ý, đoạn đọc, đánh dấu ý sai. L65: bảy chỗ chữ. Trước khi sửa, tái hiện từng lỗi trên `main`; lỗi nào không còn thì ghi vào Pull Request và bỏ qua. Không sửa `data/banks/`, `modules/`, cách chấm, kết quả đã lưu. Làm đủ "Xong khi". Mở Pull Request (tiêu đề “Phiên 9af: …”), ghi các lệnh đã chạy và kết quả, mở đầu bằng “Chưa tự gộp: sửa js/”. Làm xong thì cập nhật docs/KE-HOACH-PHAT-TRIEN-ONUP.md (bảng "Đã xong"; bỏ dòng 9af ở mục 3; dòng “Sửa lỗi” của bảng “Việc khác”); ở mục 3 của docs/SUA-LOI-CHAY-THU.md xóa lời giao việc này, “9af (L60–L65, gấp), lời giao việc bên dưới; ” và câu “9af gấp từ 22/12/2026…” ở câu "Phiên chờ làm"; ghi chi tiết vào mục 9 của docs/TINH-NANG.md, bước mới vào mục 4 của tests/README.md.
