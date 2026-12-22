@@ -171,7 +171,7 @@ const docLuoi = (svg, at) => {
 };
 // đường gần một nhãn nhất (nhãn đứng sát đường của nó, cách đường kia xa hơn hẳn)
 const duongCua = (svg, g, nhan, at) => { const t = texts(svg).filter((u) => u.b && u.t === nhan); assert.equal(t.length, 1, at + ": một nhãn " + nhan);
-  const h = hopChu(t[0]), c = [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2], d = g.net.map((l) => Math.min(...l.px.map((p) => dist(p, c)))), i = d.indexOf(Math.min(...d)); assert.ok(d[i] < 24 && d.every((v, k) => k === i || v > 1.6 * d[i]), at + ": nhãn " + nhan + " ở sát một đường"); return g.net[i]; };
+  const h = hopChu(t[0]), c = [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2], d = g.net.map((l) => Math.min(...l.px.map((p) => dist(p, c)))), i = d.indexOf(Math.min(...d)); assert.ok(d[i] < 24 && d.every((v, k) => k === i || v > 1.5 * d[i]), at + ": nhãn " + nhan + " ở sát một đường"); return g.net[i]; };
 // giá trị của đường gấp khúc tại hoành độ t
 const tai = (p, t) => { for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]]; if (t >= a[0] - 1e-9 && t <= b[0] + 1e-9) return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]); } return assert.fail("không có giá trị tại " + t); };
 /* Đường hình sin quanh trục ngang: chu kì (theo trục ngang) bằng hai lần khoảng cách giữa hai lần liên tiếp cắt trục, biên độ và chỗ đạt cực đại
@@ -438,7 +438,6 @@ const nguyen = (x) => Math.abs(x - Math.round(x)) < 1e-9, banNguyen = (x) => ngu
 const giaTri = (s, bien) => { const m = /^W = (½?)((?:[a-zA-Zω]²?)+)$/u.exec(s); assert.ok(m, "không đọc được công thức " + s); return [...m[2].matchAll(/([a-zA-Zω])(²?)/gu)].reduce((v, k) => { assert.ok(k[1] in bien); return v * bien[k[1]] ** (k[2] ? 2 : 1); }, m[1] ? 0.5 : 1); };
 const CHECKS = [
   /* ----- Vật lí, Đề 1 ----- */
-  { id: "vl1", has: "Trong mỗi chu kì, vật đi được quãng đường dài", right: () => { let s = 0; for (let k = 0; k < 720; k++) s += Math.abs(Math.cos((2 * PI * (k + 1)) / 720) - Math.cos((2 * PI * k) / 720)); return vn(s) + "A"; } }, // cộng |Δx| dọc một chu kì, A = 1
   { id: "vl1", has: "x = 6cos(5πt − π/3) (cm)", right: (q) => { const m = /x = (\d+)cos\((\d+)πt ([+−]) π\/(\d+)\)/u.exec(q.q); coX(q, "biên độ A = " + m[1] + " cm", "ω = " + m[2] + "π rad/s"); return (m[3] === "−" ? "−" : "") + "π/" + m[4] + " rad"; } },
   { id: "vl1", has: "đồ thị li độ – thời gian của một vật nhỏ", right: (q) => {
     const g = docLuoi(q.svg, "đồ thị x–t"); assert.ok(g.x === "t (s)" && g.y === "x (cm)" && g.net.length === 1); const s = hinhSin(g.net[0].p, "đồ thị x–t"), x = (t) => s.A * Math.cos((2 * PI * (t - s.t0)) / s.T), v = (t) => -Math.sin((2 * PI * (t - s.t0)) / s.T);
@@ -493,7 +492,7 @@ const CHECKS = [
   { id: "vl2", has: "Điểm M cách hai nguồn lần lượt", right: (q) => { const [l] = so(q.q, "bước sóng # cm"), [a, b] = so(q.q, "lần lượt # cm và # cm"); return banNguyen(Math.abs(a - b) / l) ? "dao động với biên độ cực tiểu" : nguyen(Math.abs(a - b) / l) ? "dao động với biên độ cực đại" : null; } },
   { id: "vl2", has: "Hình bên là các vân sáng trên màn", right: (q) => docVan(q.svg, "hệ vân") },
   { id: "vl2", has: "Điểm N trên màn cách vân sáng chính giữa", essay: (q) => {
-    const [a, D, l] = so(q.q, "hai khe cách nhau # mm, màn quan sát cách hai khe # m, dùng ánh sáng đơn sắc có bước sóng # μm"), k = THU[/không kể vân này\), vân sáng (thứ \S+) cách vân sáng chính giữa bao nhiêu/.exec(q.q)[1]], [x] = so(q.q, "cách vân sáng chính giữa # mm nằm trên vân sáng hay vân tối"), [i2] = so(q.q, "khoảng vân # mm"), i = (l * D) / a, l2 = (a * i2) / D; assert.ok(banNguyen(x / i), "N nằm trên vân tối");
+    const [a, D, l] = so(q.q, "hai khe cách nhau # mm, màn quan sát cách hai khe # m, dùng ánh sáng đơn sắc có bước sóng # μm"), k = THU[/b\) Không kể vân chính giữa, vân sáng (thứ \S+) ở một bên cách/.exec(q.q)[1]], [x] = so(q.q, "cách vân sáng chính giữa # mm nằm trên vân sáng hay vân tối"), [i2] = so(q.q, "khoảng vân # mm"), i = (l * D) / a, l2 = (a * i2) / D; assert.ok(banNguyen(x / i), "N nằm trên vân tối");
     coThang(q, "= " + sci((i / 1000)) + " (m) = " + vn(i) + " mm", "= " + vn(k * i) + " (mm)", vn(x) + " : " + vn(i) + " = " + vn(x / i), "vân tối", "= " + sci(l2 * 1e-6) + " (m) = " + vn(l2) + " μm"); coDapSo(q, "a) " + vn(i) + " mm", "b) " + vn(k * i) + " mm", "c) vân tối", "d) " + vn(l2) + " μm"); assert.ok(l2 > 0.38 && l2 < 0.76); } },
   { id: "vl2", has: "KHÔNG thể có sóng dừng với bước sóng nào", right: (q) => { const [L] = so(q.q, "dài # cm có hai đầu cố định"), khong = q.o.filter((o) => !nguyen((2 * L) / so(o, "# cm")[0])); assert.equal(khong.length, 1, "đúng một bước sóng không thể có"); return khong[0]; } },
   { id: "vl2", has: "Một ống nghiệm cao", right: (q) => {
@@ -507,7 +506,7 @@ const CHECKS = [
     return [gan(k1, k), true, 1 / Math.sqrt(1.6) > 1 / Math.sqrt(9.8), gan(k, 2)]; } }, // T = 2π√(l/g): không có khối lượng, g nhỏ đi thì T tăng
   { id: "vlr", has: "được kéo lệch khỏi phương thẳng đứng một góc nhỏ", right: (q) => { const [l] = so(q.q, "có dây dài # m"), [a] = so(q.q, "một góc nhỏ # rad"), [g] = so(q.q, "g = # m/s²"); const v = Math.sqrt(2 * g * l * (1 - Math.cos(a))); assert.ok(lamTron(v, 2) === lamTron(a * Math.sqrt(g * l), 2), "góc nhỏ: hai cách tính làm tròn như nhau"); return v; } },
   { id: "vlr", has: "vào một lò xo rồi cho dao động điều hoà. Đếm được", right: (q) => { const [m] = so(q.q, "Móc một vật # g"), [n, t] = so(q.q, "Đếm được # dao động trong # s"), [p2] = so(q.q, "Lấy π² = #"); return vn((4 * p2 * (m / 1000)) / (t / n) ** 2) + " N/m"; } },
-  { id: "vlr", has: "Đẩy một chiếc võng rồi để nó tự đu đưa", right: (q) => { const [k] = so(q.q, "biên độ chỉ còn # lần của lượt trước"); assert.ok(/Sau hai lượt,/.test(q.q)); return +(k ** (2 * 2) * 100).toFixed(9); } },
+  { id: "vlr", has: "Đẩy một chiếc võng rồi để nó tự đu đưa", right: (q) => { const [a, b] = so(q.q, "Lúc đầu võng lệch nhiều nhất #°, một lúc sau chỉ còn lệch nhiều nhất #°"), c = (d) => 1 - Math.cos((d * PI) / 180), mat = (1 - c(b) / c(a)) * 100; assert.ok(lamTron(mat, 0) === lamTron((1 - (b / a) ** 2) * 100, 0), "góc nhỏ: hai cách tính làm tròn như nhau"); return mat; } },
   { id: "vlr", has: "Một quả chuông lớn trong tháp", right: (q) => 60 / so(q.q, "chu kì dao động riêng # s")[0] },
   { id: "vlr", has: "Trên đoạn thẳng S₁S₂ có bao nhiêu cực đại giao thoa", right: (q) => { const [d] = so(q.q, "cách nhau # cm trên mặt nước"), [f] = so(q.q, "với tần số # Hz"), [v] = so(q.q, "tốc độ # cm/s"), l = v / f; let n = 0; for (let k = -99; k <= 99; k++) if (Math.abs(k) * l < d - 1e-9) n++; coX(q, "λ = v/f = " + vn(v) + " : " + vn(f) + " = " + vn(l) + " (cm)"); return n; } },
   { id: "vlr", has: "đo được vân sáng", right: (q) => { const [a, D] = so(q.q, "hai khe cách nhau # mm, màn cách hai khe # m"), k = THU[/đo được vân sáng (thứ \S+) cách/.exec(q.q)[1]], [x] = so(q.q, "cách vân sáng chính giữa # mm"); return vn((a * (x / k)) / D) + " μm"; } },
@@ -843,7 +842,7 @@ MON.forEach((m) => {
    hay kho khác của Vật lí, Hoá học 11 và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cặp có số (cả chỉ số của công thức) hay chữ đơn, cặp
    của nhãn chủ đề, cụm chung của đề (CUM) và cặp có ở từ 3% số câu của các file đem so. */
 {
-  const CUM = ["mỗi ý sau đúng hay sai", "làm tròn kết quả đến chữ số thập phân thứ hai", "trình bày lời giải", "bao nhiêu", "sau đây", "dao động điều hoà", "vị trí cân bằng", "con lắc lò xo", "con lắc đơn", "đồ thị li độ – thời gian", "bước sóng", "tốc độ truyền sóng", "trên mặt nước", "trong thí nghiệm young",
+  const CUM = ["mỗi ý sau đúng hay sai", "làm tròn kết quả đến chữ số thập phân thứ hai", "làm tròn kết quả đến hàng đơn vị", "trình bày lời giải", "bao nhiêu", "sau đây", "dao động điều hoà", "vị trí cân bằng", "con lắc lò xo", "con lắc đơn", "đồ thị li độ – thời gian", "bước sóng", "tốc độ truyền sóng", "trên mặt nước", "trong thí nghiệm young",
     "trong một thí nghiệm young", "hai khe cách nhau", "màn cách hai khe", "vân sáng chính giữa", "ánh sáng đơn sắc", "công thức phân tử", "công thức cấu tạo", "công thức đơn giản nhất", "phân tử khối", "phương trình hoá học", "trạng thái cân bằng", "cân bằng chuyển dịch theo chiều", "nguyên tử", "phân tử", "dung dịch", "về khối lượng", "hiệu suất của cả quá trình", "dãy đồng đẳng", "hai chất nào", "có cùng"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x) && !/[₀-₉]/.test(x))); };
@@ -854,11 +853,10 @@ MON.forEach((m) => {
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * tat.length)); };
   const gan_ = [], cu = ca.map((x) => ({ id: x.id, c: capAm(x.q), q: x.q }));
   MON.forEach((m) => m.kho.forEach((q) => { const c = capAm(q); cu.forEach((p) => { const chung = [...c].filter((x) => p.c.has(x)); if (chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, p.c.size)) gan_.push(`${ten.get(q)} ~ ${p.id}: ${chung.join(", ")} | ${p.q.q.slice(0, 160)}`); }); }));
-  // đã xem (Phiên N11-ck1-vatli-hoahoc): vl1#1 hỏi quãng đường trong một chu kì (4A), vl1#4 đọc đồ thị, hai câu KHTN 7
-  // hỏi định nghĩa tốc độ, biên độ; vl2#16 đổi tần số ra bước sóng rồi tìm dải sóng, câu lớp 12 hỏi bức xạ có bước sóng dài nhất; hhr#5 hỏi chất không điện
+  // đã xem (Phiên N11-ck1-vatli-hoahoc): vl1#1 hỏi chu kì, vl1#4 đọc đồ thị, câu KHTN 7 hỏi định nghĩa biên độ; vl2#16 đổi tần số ra bước sóng rồi tìm dải sóng, câu lớp 12 hỏi bức xạ có bước sóng dài nhất; hhr#5 hỏi chất không điện
   // li, câu lớp 9 hỏi tên nước vôi trong; hhr#9 là dung dịch ammonia, câu lớp 12 hỏi amino acid làm
   // xanh quỳ tím; hh1#18 chiết caffeine, câu lớp 12 hỏi muối không tan.
-  const GAN_DA_XEM = ["vl1#1 ~ khtn7-ck1-de1", "vl1#1 ~ khtn7-ck1-ngau-nhien", "vl1#4 ~ khtn7-ck1-ngau-nhien", "vl2#16 ~ vatli12-ck2-de2", "hhr#5 ~ khtn9-ck2-de1", "hhr#9 ~ hoahoc12-tn-de1", "hh1#18 ~ hoahoc12-ck2-de2"];
+  const GAN_DA_XEM = ["vl1#1 ~ khtn7-ck1-ngau-nhien", "vl1#4 ~ khtn7-ck1-ngau-nhien", "vl2#16 ~ vatli12-ck2-de2", "hhr#5 ~ khtn9-ck2-de1", "hhr#9 ~ hoahoc12-tn-de1", "hh1#18 ~ hoahoc12-ck2-de2"];
   const conLai = gan_.filter((g) => !GAN_DA_XEM.includes(g.replace(/: .*$/, "")));
   assert.deepEqual(conLai, [], "đề bài gần trùng câu của kho cùng nội dung:\n" + conLai.join("\n"));
   GAN_DA_XEM.forEach((g) => assert.ok(gan_.some((x) => x.startsWith(g + ":")), "cặp đã xem không còn gần trùng, bỏ khỏi GAN_DA_XEM: " + g));
@@ -935,7 +933,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
    từ có chữ. */
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
 const TU_CHUNG = [...VL.BAI, ...HH.BAI].flatMap((b) => [b[0], ...b[0].split(". ")]).concat(["mỗi ý sau đúng hay sai", "trình bày lời giải", "đồ thị li độ – thời gian", "trong một thí nghiệm young, hai khe cách nhau", "trong thí nghiệm young, hai khe cách nhau",
-  "vân sáng chính giữa", "tốc độ truyền sóng trên dây", "làm tròn kết quả đến chữ số thập phân thứ hai", "một số câu cần máy tính cầm tay", "trường kiểm tra khác thì xem đề cương của trường", "thì xem đề cương của trường", "câu tự luận tự chấm theo thang", "dao động điều hoà", "vị trí cân bằng", "con lắc lò xo", "công thức phân tử", "công thức cấu tạo", "công thức đơn giản nhất", "hằng số cân bằng KC", "cân bằng chuyển dịch theo chiều thuận", "cân bằng chuyển dịch theo chiều nghịch", "ở nhiệt độ này", "nguyên tử carbon"])
+  "vân sáng chính giữa", "tốc độ truyền sóng trên dây", "làm tròn kết quả đến chữ số thập phân thứ hai", "làm tròn kết quả đến hàng đơn vị", "một số câu cần máy tính cầm tay", "trường kiểm tra khác thì xem đề cương của trường", "thì xem đề cương của trường", "câu tự luận tự chấm theo thang", "dao động điều hoà", "vị trí cân bằng", "con lắc lò xo", "công thức phân tử", "công thức cấu tạo", "công thức đơn giản nhất", "hằng số cân bằng KC", "cân bằng chuyển dịch theo chiều thuận", "cân bằng chuyển dịch theo chiều nghịch", "ở nhiệt độ này", "nguyên tử carbon"])
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };

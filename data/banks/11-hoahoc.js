@@ -421,7 +421,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["CH₃COOH và HCOOCH₃", "CH₃CHO và CH₃CH₂OH", "CH₃OH và CH₃OCH₃", "CH₂=CH₂ và CH₃CH₃"],
         x: "CH₃COOH và HCOOCH₃ cùng là C₂H₄O₂, nhưng một chất là carboxylic acid, một chất là ester. Ba cặp còn lại khác nhau về công thức phân tử: C₂H₄O và C₂H₆O; CH₄O và C₂H₆O; C₂H₄ và C₂H₆.", lv: 2 },
       { topic: "Cấu tạo hoá học hợp chất hữu cơ", type: "num", q: "Có bao nhiêu công thức cấu tạo ứng với công thức phân tử C₄H₉Br?", ans: 4,
-        x: "Bốn nguyên tử C có thể nối thành mạch không nhánh hoặc mạch có một nhánh. Mạch không nhánh: Br gắn vào C ở đầu mạch hoặc C liền kề, được 2 chất. Mạch có nhánh: Br gắn vào C của một nhóm CH₃ hoặc C ở giữa, được 2 chất. Tổng cộng 2 + 2 = 4.", lv: 3 }
+        x: "Bốn nguyên tử C có thể nối thành mạch không phân nhánh hoặc mạch phân nhánh. Mạch không phân nhánh: Br gắn vào C ở đầu mạch hoặc C liền kề, được 2 chất. Mạch phân nhánh: Br gắn vào C của một nhóm CH₃ hoặc C ở giữa, được 2 chất. Tổng cộng 2 + 2 = 4.", lv: 3 }
     ]
   },
   "hoahoc11-ck1-de2": {
@@ -483,7 +483,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "a) Đúng: chất có nhiệt độ sôi thấp hơn bay hơi nhiều hơn nên ra trước. b) Đúng: nước lạnh chảy quanh ống lấy bớt nhiệt của hơi. c) Sai: 69 °C còn thấp hơn nhiều so với nhiệt độ sôi của octane, chất này chủ yếu còn ở trong bình cầu. d) Sai: nước vào ở đầu thấp, ra ở đầu cao thì mới đầy ống và làm lạnh tốt.", lv: 2 },
       { topic: "Hợp chất hữu cơ. Phương pháp tách biệt và tinh chế", type: "mc", q: "Tinh dầu sả là chất lỏng không tan trong nước, nhẹ hơn nước, sôi ở trên 200 °C nhưng dễ bay ra cùng với hơi nước. Cách nào sau đây phù hợp nhất để lấy tinh dầu từ lá sả?",
         o: ["Cho hơi nước đi qua lá sả, làm lạnh, rồi chiết lấy lớp dầu", "Ngâm lá sả trong nước lạnh, lọc bỏ lá rồi chờ tinh dầu kết tinh", "Sấy khô lá sả, nghiền thành bột rồi lọc lấy phần tinh dầu chảy ra", "Đun lá sả với nước, lọc lấy phần nước trong rồi để nguội"],
-        x: "Hơi nước nóng kéo theo tinh dầu. Làm lạnh hỗn hợp hơi thì được hai lớp chất lỏng, tinh dầu nhẹ hơn nên nổi ở trên, tách ra bằng phễu chiết. Tinh dầu không tan trong nước nên phần nước sau khi lọc gần như không có tinh dầu; nó là chất lỏng nên không kết tinh khi để lạnh. Sấy khô, nghiền lá thì tinh dầu bay bớt hoặc thấm trong bột, không chảy ra để lọc.", lv: 3 },
+        x: "Hơi nước nóng kéo theo tinh dầu. Làm lạnh hỗn hợp hơi thì được hai lớp chất lỏng, tinh dầu nhẹ hơn nên nổi ở trên, tách ra bằng phễu chiết. Tinh dầu không tan trong nước nên phần nước sau khi lọc gần như không có tinh dầu; tinh dầu là chất lỏng nên để lạnh không kết tinh. Sấy khô, nghiền lá thì tinh dầu bay bớt hoặc thấm trong bột, không chảy ra để lọc.", lv: 3 },
       { topic: "Công thức phân tử hợp chất hữu cơ", type: "mc", q: "Công thức CxHyNz (x, y, z chưa biết) của một hợp chất hữu cơ cho biết điều gì?",
         o: ["Phân tử chất đó có các nguyên tố C, H, N", "Số nguyên tử mỗi nguyên tố trong phân tử", "Tỉ lệ khối lượng của các nguyên tố C, H, N", "Cách các nguyên tử C, H, N nối với nhau"],
         x: "Khi x, y, z chưa biết, công thức này (công thức tổng quát) mới chỉ nêu thành phần nguyên tố. Tìm được x, y, z thì mới có công thức phân tử; muốn biết các nguyên tử nối với nhau thế nào thì cần công thức cấu tạo.", lv: 1 },
