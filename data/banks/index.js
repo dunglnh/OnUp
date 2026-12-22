@@ -3370,6 +3370,15 @@ window.ONTAP_SEED_BANKS = [
       "Thể tích": [1, 0, 1], "Biến cố hợp, biến cố giao, biến cố độc lập": [1, 1, 0], "Công thức cộng xác suất": [1, 0, 1],
       "Công thức nhân xác suất cho hai biến cố độc lập": [0, 1, 1], "Định nghĩa và ý nghĩa của đạo hàm": [1, 0, 1],
       "Các quy tắc tính đạo hàm": [1, 1, 1], "Đạo hàm cấp hai": [1, 1, 0] } } },
+  /* Toán 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 11 tập một, Bài 1–17; Phiên N11-ck1-toan). Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 9 chủ đề (Bài 1–2; 3–4; 5–7; 8–9; 10; 11–12; 13–14; 15–16; 17): Chương I–III 10 câu, trọng tâm Chương IV, V 15 câu. Chữ chủ đề của Chương I–III để kho giữa kì I lớp 11 dùng lại. */
+  { id: "toan11-ck1-de1", title: "Toán 11 · Cuối kì I · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-ck1-de2", title: "Toán 11 · Cuối kì I · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-ck1-ngau-nhien", title: "Toán 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
+    pool: { from: ["toan11-ck1-de1", "toan11-ck1-de2"], matrix: {
+      "Giá trị lượng giác của góc lượng giác. Công thức lượng giác": [1, 1, 0], "Hàm số lượng giác. Phương trình lượng giác cơ bản": [1, 1, 1],
+      "Dãy số. Cấp số cộng và cấp số nhân": [1, 1, 1], "Mẫu số liệu ghép nhóm. Các số đặc trưng đo xu thế trung tâm": [1, 0, 1],
+      "Đường thẳng và mặt phẳng trong không gian": [1, 1, 0], "Hai đường thẳng song song. Đường thẳng và mặt phẳng song song": [1, 1, 1],
+      "Hai mặt phẳng song song. Phép chiếu song song": [1, 1, 1], "Giới hạn của dãy số. Giới hạn của hàm số": [2, 1, 1], "Hàm số liên tục": [1, 1, 1] } } },
   /* Ngữ văn 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–7; Phiên N11-gk2-van). Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (hai chủ đề, mỗi chủ đề [3, 2, 1], 18 câu trong kho); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
   { id: "van11-gk2-de1", title: "Ngữ văn 11 · Giữa kì II · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
   { id: "van11-gk2-de2", title: "Ngữ văn 11 · Giữa kì II · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
@@ -4177,7 +4186,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", 15, "gk2 ck2"], ["Hai mặt phẳng vuông góc", 15, "gk2 ck2"],
     ["Khoảng cách", 14, "gk2 ck2"], ["Thể tích", 16, "gk2 ck2"], ["Biến cố hợp, biến cố giao, biến cố độc lập", 10, "ck2"],
     ["Công thức cộng xác suất", 10, "ck2"], ["Công thức nhân xác suất cho hai biến cố độc lập", 10, "ck2"],
-    ["Định nghĩa và ý nghĩa của đạo hàm", 10, "ck2"], ["Các quy tắc tính đạo hàm", 12, "ck2"], ["Đạo hàm cấp hai", 10, "ck2"]
+    ["Định nghĩa và ý nghĩa của đạo hàm", 10, "ck2"], ["Các quy tắc tính đạo hàm", 12, "ck2"], ["Đạo hàm cấp hai", 10, "ck2"],
+    ["Giá trị lượng giác của góc lượng giác. Công thức lượng giác", 10, "ck1"],
+    ["Hàm số lượng giác. Phương trình lượng giác cơ bản", 12, "ck1"], ["Dãy số. Cấp số cộng và cấp số nhân", 11, "ck1"],
+    ["Mẫu số liệu ghép nhóm. Các số đặc trưng đo xu thế trung tâm", 10, "ck1"], ["Đường thẳng và mặt phẳng trong không gian", 10, "ck1"],
+    ["Hai đường thẳng song song. Đường thẳng và mặt phẳng song song", 10, "ck1"], ["Hai mặt phẳng song song. Phép chiếu song song", 11, "ck1"],
+    ["Giới hạn của dãy số. Giới hạn của hàm số", 13, "ck1"], ["Hàm số liên tục", 11, "ck1"]
   ],
   "11-van.js": [
     ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 24, "gk2 ck2"], ["Ghi chép và tưởng tượng trong kí", 24, "gk2 ck2"],
