@@ -42,7 +42,7 @@ const CHU_KT = ["Nền kinh tế và các chủ thể của nền kinh tế", "T
   "Tín dụng và cách sử dụng các dịch vụ tín dụng trong đời sống", "Lập kế hoạch tài chính cá nhân"];
 const TEN_BAI_SH = ["Giới thiệu khái quát môn Sinh học", "Phương pháp nghiên cứu và học tập môn Sinh học", "Các cấp độ tổ chức của thế giới sống"];
 const MON = [
-  { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-10", ki: "sh", PHAM_VI: "Sinh học: Bài 1–14, trọng tâm Bài 10–14.", RIENG: 11, TRONG_TAM: [3, 4],
+  { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-10", ki: "sh", PHAM_VI: "Sinh học: Bài 1–14, trọng tâm Bài 10–14.", RIENG: 13, TRONG_TAM: [3, 4],
     BAI: [[CHU_SH[0], [1, 2, 3]], [CHU_SH[1], [4, 5], "**Chương 1. Thành phần hoá học của tế bào**"], [CHU_SH[2], [7, 8], "**Chương 2. Cấu trúc tế bào**"],
       [CHU_SH[3], [10, 12], "**Chương 3. Trao đổi chất qua màng và truyền tin tế bào**"], [CHU_SH[4], [13, 14], "**Chương 4. Chuyển hoá năng lượng trong tế bào**"]],
     RUT_GON: { [CHU_SH[0]]: TEN_BAI_SH.join(". ") }, KHONG: { 6: /^Thực hành/, 9: /^Thực hành/, 11: /^Thực hành/ },
@@ -114,34 +114,35 @@ const thuong = (s) => String(s).toLowerCase();
    Sinh học: LK số liên kết hydrogen của cặp A–T, G–C (Bài 5); DUONG_DOI hai đường đơn của mỗi đường đôi; THANH chất làm nên thành tế bào
    (Bài 7, 8); BAO_QUAN dấu hiệu chức năng của bào quan; MAU ba dấu hiệu (thành tế bào, màng nhân, lục lạp) của bốn loại tế bào; TRUYEN_TIN
    bốn kiểu truyền tin giữa các tế bào và dấu hiệu nhận ra trong đề (Bài 12); CAP các cấp độ tổ chức sống cơ bản theo thứ tự (Bài 3); NOI
-   nơi diễn ra các giai đoạn hô hấp (Bài 14). GDKT&PL: THUE trực thu, gián thu (Bài 6); MO_HINH các mô hình sản xuất kinh doanh (Bài 7: số
-   thành viên, trách nhiệm, được bán cổ phiếu hay không); HAN thời hạn của ba loại kế hoạch tài chính (Bài 10, tháng); TIN_DUNG dấu hiệu của
+   nơi diễn ra các giai đoạn hô hấp, TONG_HOP dấu hiệu của ba kiểu tổng hợp chất hữu cơ từ CO₂ (Bài 14). GDKT&PL: THUE trực thu, gián thu (Bài 6); MO_HINH các mô hình sản xuất kinh doanh (Bài 7: số
+   thành viên, trách nhiệm, được bán cổ phiếu hay không; caNhan: chủ phải là một cá nhân); HAN thời hạn của ba loại kế hoạch tài chính (Bài 10, tháng); TIN_DUNG dấu hiệu của
    các hình thức tín dụng (Bài 9); BUOC bốn bước lập kế hoạch; CHUC_NANG của thị trường, của giá cả thị trường (Bài 3, 4). Có OnUp-Book thì
    các cụm ở SACH_CO phải có trong chữ của cuốn. */
 const LK = { AT: 2, GC: 3 };
 const DUONG_DOI = { lactose: ["glucose", "galactose"], sucrose: ["glucose", "fructose"], maltose: ["glucose", "glucose"] };
 const THANH = { "vi khuẩn": "Peptidoglycan", nấm: "Chitin", "thực vật": "Cellulose" };
-const BAO_QUAN = { Lysosome: /enzyme thuỷ phân/, Peroxysome: /H₂O₂/, "Lưới nội chất trơn": /tạo ra nhiều loại lipid.*khử độc/, "Hạch nhân": /rRNA/, "Cầu sinh chất": /mô thực vật/ };
+const BAO_QUAN = { Lysosome: /Enzyme phân giải các tế bào/, Peroxysome: /H₂O₂/, "Lưới nội chất trơn": /tạo ra rất nhiều chất béo/, "Hạch nhân": /tạo rất nhiều ribosome/, "Cầu sinh chất": /mô thực vật/ };
 const MAU = { "vi khuẩn": "+−−", "nấm men": "++−", "lá rong": "+++", "niêm mạc miệng": "−+−" };
 const TRUYEN_TIN = { "qua synapse": /tế bào thần kinh/, "nội tiết": /hormone.*(?:vào )?máu/, "cận tiết": /tế bào (?:ở )?(?:gần|liền kề)/, "trực tiếp": /mối nối hở/ };
 const CAP = ["tế bào", "cơ thể", "quần thể", "quần xã", "hệ sinh thái"];
 const NOI = { "đường phân": "Tế bào chất", "chu trình Krebs": "Chất nền ti thể", "chuỗi truyền electron": "Màng trong ti thể" };
+const TONG_HOP = { "hoá tổng hợp": /oxy hoá một hợp chất.*không cần ánh sáng/, "quang hợp": /ánh sáng.*nước.*O₂/, "quang khử": /ánh sáng.*H₂S/ };
 const THUE = { "trực thu": ["thuế thu nhập doanh nghiệp", "thuế thu nhập cá nhân", "thuế sử dụng đất phi nông nghiệp"], "gián thu": ["thuế giá trị gia tăng", "thuế tiêu thụ đặc biệt", "thuế bảo vệ môi trường"] };
 const TN = "trách nhiệm hữu hạn";
-const MO_HINH = { "Doanh nghiệp tư nhân": { tv: [1, 1], voHan: true, coPhieu: false }, ["Công ty " + TN + " một thành viên"]: { tv: [1, 1], voHan: false, coPhieu: false },
+const MO_HINH = { "Doanh nghiệp tư nhân": { tv: [1, 1], voHan: true, coPhieu: false, caNhan: true }, ["Công ty " + TN + " một thành viên"]: { tv: [1, 1], voHan: false, coPhieu: false },
   ["Công ty " + TN + " hai thành viên trở lên"]: { tv: [2, 50], voHan: false, coPhieu: false }, "Công ty hợp danh": { tv: [2, Infinity], voHan: true, coPhieu: false },
   "Công ty cổ phần": { tv: [3, Infinity], voHan: false, coPhieu: true } };
 const TOI_THIEU = { "hợp tác xã": 5, "liên hiệp hợp tác xã": 3 };
 const HAN = { "ngắn hạn": [0, 3], "trung hạn": [3, 6.01], "dài hạn": [6, Infinity] };
-const TIN_DUNG = { "cho vay tín chấp": /không giữ giấy tờ tài sản/, "Tín dụng thương mại": /Công ty bán lẻ Q; hai bên thoả thuận 60 ngày sau/, "ngân hàng chính sách xã hội": /hộ nghèo.*không vì lợi nhuận/ };
+const TIN_DUNG = { "cho vay tín chấp": /không giữ giấy tờ nhà, đất/, "Tín dụng thương mại": /Công ty bán lẻ Q; hai bên thoả thuận 60 ngày sau/, "ngân hàng chính sách xã hội": /hộ nghèo.*lãi suất ưu đãi/ };
 const BUOC = ["Xác định mục tiêu tài chính và thời hạn thực hiện", "Theo dõi và kiểm soát thu chi cá nhân", "Thiết lập quy tắc thu chi cá nhân", "Tuân thủ kế hoạch tài chính cá nhân"];
 const CHUC_NANG = { "thị trường": ["thừa nhận", "thông tin", "điều tiết, kích thích hoặc hạn chế"], "giá cả thị trường": ["Cung cấp thông tin", "Phân bổ nguồn lực", "Là công cụ để Nhà nước"] };
 const SACH_CO = {
   "sinh-hoc-10": ["bằng 2 liên kết hydrogen", "bằng 3 liên kết hydrogen", "một phân tử glucose và một phân tử fructose", "một phân tử galactose thành đường lactose", "được cấu tạo bởi peptidoglycan", "được cấu tạo từ chitin",
     "Lưới nội chất trơn chứa các enzyme", "nhân con", "cầu sinh chất", "Đường phân xảy ra trong tế bào chất", "ở màng trong ti thể", "protein mang khi liên kết với chất cần vận chuyển", "màng thylakoid", "ức chế ngược", "LDL",
-    "Quần xã".toLowerCase(), "trung gian như nguyên tử, phân tử, bào quan, mô, cơ quan, hệ cơ quan", "được cấu tạo từ các vi ống", "2 phân tử ATP, ít hơn rất nhiều"],
+    "Quần xã".toLowerCase(), "trung gian như nguyên tử, phân tử, bào quan, mô, cơ quan, hệ cơ quan", "được cấu tạo từ các vi ống", "vi sợi và sợi trung gian", "hiện tượng này là bão hoà kênh", "Trung tâm hoạt động", "gọi là tính đặc hiệu", "gọi là hoá tổng hợp", "xuất bào", "2 phân tử ATP, ít hơn rất nhiều"],
   "giao-duc-kinh-te-va-phap-luat-10": ["thuế thu nhập doanh nghiệp, thuế thu nhập cá nhân, thuế sử dụng đất", "thuế tiêu thụ đặc biệt, thuế giá trị gia tăng, thuế bảo vệ môi trường", "nhất 5 thành viên chính thức", "ít nhất 3 hợp tác xã", "không vượt quá 50",
-    "nắm giữ trên 50% vốn điều lệ", "không được quyền phát hành cổ phần", "Hộ sản xuất kinh doanh", "chịu trách nhiệm vô hạn", "quyền biểu quyết ngang nhau", "dưới 3 tháng", "từ 3 đến 6 tháng", "từ 6 tháng trở lên", "Cho vay tín chấp", "Tín dụng thương mại", "Ngân hàng chính sách xã hội",
+    "nắm giữ trên 50% vốn điều lệ", "không được quyền phát hành cổ phần", "Hộ sản xuất kinh doanh", "chịu trách nhiệm vô hạn", "do một cá nhân làm chủ", "quyền biểu quyết ngang nhau", "dưới 3 tháng", "từ 3 đến 6 tháng", "từ 6 tháng trở lên", "Cho vay tín chấp", "Tín dụng thương mại", "Ngân hàng chính sách xã hội",
     "Quốc hội quyết định dự toán ngân sách nhà nước và phê chuẩn quyết toán", "không hoàn trả trực tiếp", "thị trường lao động", "thị trường quốc tế", "chủ thể trung gian", "Thẻ tín dụng"]
 };
 MON.forEach((m) => {
@@ -312,11 +313,11 @@ const soThang = (s) => { const m = /(?:trong|sau) (\d+|một|hai|ba|bốn|năm|s
 const loaiHan = (t) => (t < HAN["trung hạn"][0] ? "ngắn hạn" : t < HAN["dài hạn"][0] ? "trung hạn" : "dài hạn");
 const CHECKS = [
   // ---- Sinh học, Đề 1 ----
-  { id: "sh1", has: "tách được mẫu DNA dài 272 nm", right: (q) => { const [l] = so(q.q, "mẫu DNA dài # nm"), [a] = so(q.q, "A chiếm #% số nucleotide"), [d] = so(q.q, "mỗi cặp nucleotide chiếm # nm chiều dài"), cap = Math.round(l / d), A = 2 * cap * a / 100;
+  { id: "sh1", has: "tách được một đoạn DNA mạch kép dài 272 nm", right: (q) => { const [l] = so(q.q, "DNA mạch kép dài # nm"), [a] = so(q.q, "A chiếm #% số nucleotide"), [d] = so(q.q, "mỗi cặp nucleotide chiếm # nm chiều dài"), cap = Math.round(l / d), A = 2 * cap * a / 100;
     coX(q, vn(l) + " : " + vn(d) + " = " + vn(cap), "G = C = " + vn(cap) + " − " + vn(A) + " = " + vn(cap - A)); return LK.AT * A + LK.GC * (cap - A); } },
   { id: "sh1", has: "Bốn bộ phận của một vi khuẩn", right: (q) => { const n_ = docViKhuan(q.svg, "vi khuẩn"); assert.ok(/kháng thuốc kháng sinh/.test(q.q)); coX(q, "(1) là thành tế bào", "(2) là DNA ở vùng nhân", "(4) là roi");
     assert.deepEqual([n_["(1)"], n_["(2)"], n_["(4)"]], ["thành tế bào", "vùng nhân", "roi"]); return "Bộ phận " + Object.keys(n_).find((k) => n_[k] === "plasmid"); } },
-  { id: "sh1", has: "bào quan nào chứa nhiều enzyme thuỷ phân", right: (q) => tuBang(BAO_QUAN, q.q) },
+  { id: "sh1", has: "Khi nòng nọc lớn thành ếch", right: (q) => tuBang(BAO_QUAN, q.q) },
   { id: "sh1", has: "tiết enzyme tiêu hoá theo đường đi", right: (q) => { const n_ = docTiet(q.svg, "protein tiết"); assert.ok(/ribosome/.test(q.o[0]) && /đóng gói/.test(q.o[1]) && /ti thể/.test(q.o[2]) && /protein kênh ở \(4\)/.test(q.o[3])); coX(q, "(1) là " + n_["(1)"], "(2) là " + n_["(2)"], "(3) là " + n_["(3)"], n_["(4)"] + " (4)");
     return [n_["(1)"] === "lưới nội chất hạt", n_["(2)"] === "bộ máy Golgi", n_["(3)"] === "ti thể", false]; } },
   { id: "sh1", has: "Coi tế bào là hình lập phương", right: (q) => { const [a] = so(q.q, "vi khuẩn có cạnh # µm"), [b] = so(q.q, "động vật có cạnh # µm"), sv = (x) => 6 * x * x / x ** 3; coX(q, "6 : " + a + " = " + vn(sv(a)), "6 : " + b + " = " + vn(sv(b))); return sv(a) / sv(b); } },
@@ -334,7 +335,7 @@ const CHECKS = [
   { id: "sh2", has: "Ảnh chụp một tế bào qua kính hiển vi", right: (q) => { const [mm, um] = so(q.q, "dài # mm trên ảnh ứng với # µm"), [d] = so(q.q, "tế bào dài # mm"); return d * um / mm; } },
   { id: "sh2", has: "gồm hai chuỗi polypeptide có 118 và 96", right: (q) => { const [a, b] = so(q.q, "có # và # amino acid"); return a - 1 + (b - 1); } },
   { id: "sh2", has: "Khung cứng bao quanh tế bào", right: () => THANH["vi khuẩn"] },
-  { id: "sh2", has: "chứa các enzyme tạo ra nhiều loại lipid", right: (q) => tuBang(BAO_QUAN, q.q) },
+  { id: "sh2", has: "Tế bào tuyến bã nhờn ở da", right: (q) => tuBang(BAO_QUAN, q.q) },
   { id: "sh2", has: "Ở mô thực vật, cấu trúc nào có vai trò tương tự", right: (q) => tuBang(BAO_QUAN, q.q) },
   { id: "sh2", has: "quan sát bốn mẫu tế bào", right: (q) => { const B = docLuoi(q.svg, "bốn mẫu tế bào").map((r) => r.map((c) => c.join(" "))); assert.deepEqual(B.map((r) => r[0]), ["Mẫu", "Thành tế bào", "Màng nhân", "Lục lạp"]);
     const loai = Object.fromEntries(B[0].slice(1).map((m, j) => [m, Object.keys(MAU).find((k) => MAU[k] === B.slice(1).map((r) => r[j + 1]).join(""))])); assert.deepEqual(Object.values(loai).sort(), Object.keys(MAU).sort()); Object.keys(MAU).forEach((k) => assert.ok(q.q.includes(k)));
@@ -351,18 +352,24 @@ const CHECKS = [
   { id: "shr", has: "Màng sinh chất dày khoảng 8 nm", right: (q) => { const [d] = so(q.q, "dày khoảng # nm"), [p] = so(q.q, "từ khoảng # nm trở lên"); assert.ok(d < p); return q.o.find((o) => /^Kính hiển vi điện tử/.test(o)); } },
   { id: "shr", has: "Người thiếu enzyme lactase", right: (q) => { const c = (d) => (d[0] === d[1] ? "hai phân tử " + d[0] : d.join(" và ")); q.o.slice(1, 3).forEach((o, i) => assert.equal(thuong(o), c(DUONG_DOI[["sucrose", "maltose"][i]]))); return hoa(c(DUONG_DOI.lactose)); } },
   { id: "shr", has: "Bốn người cùng đi xét nghiệm máu", right: (q) => { const B = [...q.q.matchAll(new RegExp("((?:anh|chị|ông|bà) \\p{Lu}\\p{L}*) (" + NUM + ") và (" + NUM + ")", "gu"))].map((m) => [m[1], val(m[2]), val(m[3])]); assert.equal(B.length, 4);
-    const cao = B.reduce((a, b) => (b[1] > a[1] ? b : a)), thap = B.reduce((a, b) => (b[2] < a[2] ? b : a)); assert.equal(cao, thap, "người có LDL cao nhất cũng có HDL thấp nhất"); return hoa(cao[0]); } },
-  { id: "shr", has: "nơi tạo ra rRNA", right: (q) => tuBang(BAO_QUAN, q.q) },
+    const cao = B.reduce((a, b) => (b[1] > a[1] ? b : a)), thap = B.reduce((a, b) => (b[2] < a[2] ? b : a)); assert.equal(cao, thap, "người có LDL cao nhất cũng có HDL thấp nhất");
+    const tong = B.map((b) => [b[0], Math.round((b[1] + b[2]) * 10) / 10]), bang_ = tong.filter((t) => t[1] === tong.find((x) => x[0] === cao[0])[1]).map((t) => t[0]), it = tong.reduce((a, b) => (b[1] < a[1] ? b : a))[0], hdl = B.reduce((a, b) => (b[2] > a[2] ? b : a))[0]; // lựa chọn sai dựa trên số thật
+    assert.ok(bang_.length === 2 && q.o[2].startsWith(hoa(bang_[0]) + " và " + bang_[1] + " như nhau") && q.o[3].startsWith(hoa(it) + ", vì tổng") && q.o[1].startsWith(hoa(hdl) + ", vì HDL cao nhất")); return hoa(cao[0]) + ", vì LDL cao nhất mà HDL thấp nhất"; } },
+  { id: "shr", has: "đang tạo rất nhiều ribosome", right: (q) => tuBang(BAO_QUAN, q.q) },
+  { id: "shr", has: "vi khuẩn nitrate hoá lấy năng lượng", right: (q) => luaChon(q, tuBang(TONG_HOP, q.q)) },
+  { id: "shr", has: "Thêm enzyme sucrase vào dung dịch", right: (q) => { const c = Object.keys(DUONG_DOI).filter((d) => thuong(q.q).includes(d)); assert.deepEqual(c, ["lactose", "sucrose"], "hai loại đường trong đề đều là đường đôi"); return q.o.find((o) => /^Trung tâm hoạt động .* chỉ khớp với sucrose/.test(o)); } },
   // ---- GDKT&PL, Đề 1 ----
-  { id: "kt1", has: "những bên tham gia nền kinh tế", right: (q) => { const c = docChuThe(q.svg, "chủ thể"); assert.deepEqual(c, ["(?)→Người sản xuất", "(?)→Người tiêu dùng", "Nhà nước→(?)", "Nhà nước→Người sản xuất", "Nhà nước→Người tiêu dùng", "Người sản xuất→(?)", "Người tiêu dùng→(?)"].sort()); coX(q, "Ô (?) là chủ thể trung gian"); return q.o.find((o) => /mua gom .* bán lại/.test(o)); } },
+  { id: "kt1", has: "những bên tham gia nền kinh tế", right: (q) => { const c = docChuThe(q.svg, "chủ thể"); assert.deepEqual(c, ["(?)→Người sản xuất", "(?)→Người tiêu dùng", "Nhà nước→(?)", "Nhà nước→Người sản xuất", "Nhà nước→Người tiêu dùng", "Người sản xuất→(?)", "Người tiêu dùng→(?)"].sort()); coX(q, "Ô (?) là chủ thể trung gian"); return q.o.find((o) => /^Đại lí nhận trứng .* bán lại/.test(o)); } },
   { id: "kt1", has: "Công ty bán hoa khô của chị Mai", right: (q) => { assert.ok(/có lãi/.test(q.q)); return THUE["trực thu"].find((t) => /doanh nghiệp$/.test(t) && !/đất/.test(t)); } },
-  { id: "kt1", has: "một chiếc máy lọc không khí", right: (q) => { const [s] = so(q.q, "thuế suất thuế giá trị gia tăng là #%"), [g] = so(q.q, "giá chưa có thuế là # đồng"), t = g * s / 100; assert.ok(THUE["gián thu"].includes("thuế giá trị gia tăng")); const [tr] = so(q.o[0], "phải trả # đồng"), [gi] = so(q.o[2], "giảm đi # đồng"); assert.equal(gi, t); coX(q, vn(g) + " · " + s + "% = " + vn(t)); return [tr === g + t, true, false, true]; } },
+  { id: "kt1", has: "một chiếc máy lọc không khí", right: (q) => { const [s] = so(q.q, "thuế suất thuế giá trị gia tăng là #%"), [g] = so(q.q, "giá chưa có thuế là # đồng"), t = g * s / 100; assert.ok(THUE["gián thu"].includes("thuế giá trị gia tăng")); const [tr] = so(q.o[0], "phải trả # đồng"), [gi] = so(q.o[2], "giảm đi # đồng"), [s2, it] = so(q.o[3], "giảm còn #% thì khách trả ít đi # đồng"), t2 = g * s2 / 100; assert.equal(gi, t); coX(q, vn(g) + " · " + s + "% = " + vn(t), vn(g) + " · " + s2 + "% = " + vn(g + t2), "= " + vn(t - t2)); return [tr === g + t, true, false, t - t2 === it]; } },
   { id: "kt1", has: "thuế thu nhập cá nhân tính theo hai bậc", right: (q) => { const [m, a] = so(q.q, "đến # triệu đồng mỗi tháng chịu thuế suất #%"), [m2, b] = so(q.q, "phần vượt # triệu đồng chịu thuế suất #%"), [tn] = so(q.q, "được trả # triệu đồng"), [tr] = so(q.q, "trong đó # triệu đồng được trừ"); assert.equal(m, m2); const t = tn - tr; return Math.round((Math.min(t, m) * a + Math.max(0, t - m) * b)) / 100; } },
-  { id: "kt1", has: "Muốn thành lập một hợp tác xã", right: (q) => { q.o.forEach((o) => assert.ok(/^\d+ thành viên$/.test(o))); assert.ok(q.o.includes(TOI_THIEU["liên hiệp hợp tác xã"] + " thành viên")); return TOI_THIEU["hợp tác xã"] + " thành viên"; } },
-  { id: "kt1", has: "Công ty làm giày của chị Vân", right: (q) => { q.o.forEach((o) => assert.ok(MO_HINH[o], "loại hình có trong MO_HINH: " + o)); const d = q.o.filter((o) => MO_HINH[o].coPhieu); assert.equal(d.length, 1); return d[0]; } },
-  { id: "kt1", has: "Trong một hợp tác xã trồng dứa", right: (q) => q.o.find((o) => /sai, vì mỗi thành viên hợp tác xã có quyền biểu quyết như nhau/.test(o)) },
-  { id: "kt1", has: "Anh Tài cần 25 triệu đồng", right: (q) => luaChon(q, tuBang(TIN_DUNG, q.q)) },
-  { id: "kt1", has: "Xưởng nước mắm của ông Tám", right: (q) => luaChon(q, tuBang(TIN_DUNG, q.q)) },
+  { id: "kt1", has: "người trồng chè muốn cùng lập một hợp tác xã", right: (q) => { const co = SO_CHU[thuong(/^(\p{L}+) người/u.exec(q.q)[1])]; coX(q, TOI_THIEU["hợp tác xã"] + " − " + co + " = " + (TOI_THIEU["hợp tác xã"] - co)); return TOI_THIEU["hợp tác xã"] - co + " thành viên"; } },
+  { id: "kt1", has: "một công ty hợp danh chuyên tư vấn kế toán", right: (q) => { const [no, ts] = so(q.o[3], "nợ # triệu đồng mà tài sản chỉ còn # triệu đồng"); assert.ok(/Chị Hà và anh Nam là thành viên hợp danh, cô Tư là thành viên góp vốn/.test(q.q) && /cô Tư được thay mặt/.test(q.o[1]) && /cô Tư không được chia lợi nhuận/.test(q.o[2]) && /anh Nam phải đem cả tài sản riêng/.test(q.o[3])); coX(q, vn(no) + " − " + vn(ts) + " = " + vn(no - ts)); return [false, false, false, no > ts && MO_HINH["Công ty hợp danh"].voHan]; } },
+  { id: "kt1", has: "Công ty làm giày của chị Vân", right: (q) => { q.o.forEach((o) => assert.ok(MO_HINH[o], "loại hình có trong MO_HINH: " + o)); assert.ok(/không giới hạn số người/.test(q.q)); const d = q.o.filter((o) => MO_HINH[o].tv[1] === Infinity && !MO_HINH[o].voHan && MO_HINH[o].coPhieu); assert.equal(d.length, 1); return d[0]; } },
+  { id: "kt1", has: "Hợp tác xã trồng dứa có 9 thành viên", right: (q) => { const [n_] = so(q.q, "có # thành viên chính thức"), p = [...q.q.matchAll(new RegExp("(\\p{L}+) người góp tổng cộng (" + NUM + ") triệu đồng muốn bán cho ([^;.]+)", "giu"))].map((m) => ({ phieu: SO_CHU[thuong(m[1])], von: val(m[2]), noi: m[3] })).sort((a, b) => b.phieu - a.phieu);
+    assert.ok(p.length === 2 && p[0].phieu + p[1].phieu === n_ && p[0].phieu > p[1].phieu && p[0].von < p[1].von, "nhóm đông phiếu hơn lại góp ít vốn hơn"); return "Bán cho " + p[0].noi + ", vì được " + p[0].phieu + " phiếu so với " + p[1].phieu + " phiếu"; } },
+  { id: "kt1", has: "chị Hạnh vay ngân hàng ba lần", right: (q) => luaChon(q, tuBang(TIN_DUNG, q.q)) },
+  { id: "kt1", has: "Công ty nước mắm T giao", right: (q) => luaChon(q, tuBang(TIN_DUNG, q.q)) },
   { id: "kt1", has: "Chị Duyên vay ngân hàng 60 triệu đồng", right: (q) => { const [v, n_] = so(q.q, "vay ngân hàng # triệu đồng, trả góp trong # tháng"), [g] = so(q.q, "Mỗi tháng chị trả # triệu đồng tiền gốc"), [l] = so(q.q, "bằng #% số tiền gốc còn nợ"); assert.ok(g * n_ === v && /Tháng thứ ba/.test(q.q)); return g + (v - 2 * g) * l / 100; } },
   { id: "kt1", has: "Anh Đức cần vay 20 triệu đồng", right: (q) => { const [v, th] = so(q.q, "cần vay # triệu đồng trong # tháng"), B = docLuoi(q.svg, "ba nơi cho vay").map((r) => r.map((c) => c.join(" "))); assert.deepEqual(B.map((r) => r[0]), ["", "Lãi suất", "Phí hồ sơ", "Phí dịch vụ mỗi tháng"]);
     const tien = (s) => { const m = /^(\d+)(?: (nghìn|triệu))?$/.exec(s); assert.ok(m); return m[1] * (m[2] === "nghìn" ? 0.001 : 1); }, phi = {};
@@ -370,9 +377,9 @@ const CHECKS = [
     const re = Object.keys(phi).sort((a, b) => phi[a] - phi[b])[0]; Object.values(phi).forEach((p) => coX(q, "= " + vn(p))); return re + ", vì tổng tiền lãi và phí chỉ là " + vn(phi[re]) + " triệu đồng"; } },
   { id: "kt1", has: "Bạn Ngọc (lớp 10) lên kế hoạch", right: (q) => { q.o.slice(0, 3).forEach((o) => assert.ok(HAN[o])); return loaiHan(soThang(q.q)); } },
   { id: "kt1", has: "Bạn Sơn muốn lập kế hoạch", right: (q) => { assert.ok(/^Xác định mục tiêu tài chính và thời hạn/.test(BUOC[0])); return q.o.find((o) => /^Xác định mục tiêu và thời hạn/.test(o)); } },
-  { id: "kt1", has: "các khoản thu chi tháng 10 của bạn Trang", right: (q) => { const B = docBangThuChi(q.svg, "thu chi tháng 10"), thu = sum(Object.values(B.Thu)), chi = sum(Object.values(B.Chi)), [v] = so(q.o[0], "nhiều hơn thu # đồng"), ty = ["Ăn uống", "Tiền trọ", "Đi lại", "Sách vở, học tập"], tt = sum(ty.map((k) => B.Chi[k])), [m, d] = so(q.o[2], "chỉ còn # đồng, các khoản khác giữ nguyên, Trang để dành được # đồng");
+  { id: "kt1", has: "các khoản thu chi tháng 10 của bạn Trang", right: (q) => { const B = docBangThuChi(q.svg, "thu chi tháng 10"), thu = sum(Object.values(B.Thu)), chi = sum(Object.values(B.Chi)), [v] = so(q.o[0], "nhiều hơn thu # đồng"), ty = ["Ăn uống", "Tiền trọ", "Đi lại", "Sách vở, học tập"], tt = sum(ty.map((k) => B.Chi[k])), [m, d] = so(q.o[2], "chỉ còn # đồng, các khoản khác giữ nguyên thì tháng đó Trang dư # đồng");
     assert.deepEqual(Object.keys(B.Chi).filter((k) => !ty.includes(k)), ["Trà sữa, trò chơi"]); return [chi - thu === v / 1000, tt * 2 > chi, thu - tt - m / 1000 === d / 1000, false]; } },
-  { id: "kt1", has: "Đầu tháng 1, bạn Khải (lớp 10)", essay: (q) => { const [co, can] = so(q.q, "có # đồng tiền mừng tuổi và bắt đầu kế hoạch để dành # đồng"), [thu] = so(q.q, "cho Khải # đồng tiêu vặt"), [lay] = so(q.q, "lấy thêm # đồng"), thieu = can - (co - lay), mt = thieu / 4; assert.ok(/Từ tháng 2 đến hết tháng 5/.test(q.q) && mt < thu);
+  { id: "kt1", has: "Đầu tháng 1, bạn Khải (lớp 10)", essay: (q) => { const [co, can] = so(q.q, "có # đồng tiền để dành từ năm trước và lên kế hoạch có đủ # đồng"), [thu] = so(q.q, "cho Khải # đồng tiêu vặt"), [lay] = so(q.q, "lấy thêm # đồng"), thieu = can - (co - lay), mt = thieu / 4; assert.ok(/Từ tháng 2 đến hết tháng 5/.test(q.q) && mt < thu);
     coX(q, "= " + vn(co - lay), "= " + vn(thieu), vn(thieu) + " : 4 = " + vn(mt), vn(thu) + " − " + vn(mt) + " = " + vn(thu - mt)); coThang(q, "= " + vn(thieu), ": 4 = " + vn(mt), vn(thu - mt) + " đồng tiêu vặt"); } },
   // ---- GDKT&PL, Đề 2 ----
   { id: "kt2", has: "được xếp vào nhóm thuế trực thu", right: (q) => { const [, t] = /^(Thuế [^.]+?) được xếp/.exec(q.q); assert.ok(THUE["trực thu"].includes(thuong(t))); return q.o.find((o) => /Người nộp thuế cũng là người chịu thuế/.test(o)); } },
@@ -380,20 +387,20 @@ const CHECKS = [
     return [B.Thu["Thuế"] / thu * 100 === p, chi > thu, false, B.Chi["Thường xuyên"] - B.Chi["Đầu tư phát triển"] === d]; } },
   { id: "kt2", has: "được coi là doanh nghiệp nhà nước khi", right: () => "Trên 50%" },
   { id: "kt2", has: "Bà Liên góp 200 triệu đồng", right: (q) => { assert.ok(/thành viên góp vốn/.test(q.q)); return q.o.find((o) => /Trong phạm vi số vốn đã cam kết góp/.test(o)); } },
-  { id: "kt2", has: "Bạn Tâm đoán loại hình", right: (q) => { const [tv] = so(q.o[1], "có # thành viên góp vốn"), th = "Công ty " + TN + " hai thành viên trở lên", ht = /Do (\p{L}+) hợp tác xã/u.exec(q.o[3]); assert.ok(/hai anh em .* cùng đứng tên làm chủ”: đây là doanh nghiệp tư nhân/.test(q.o[0]) && /vợ chồng .* đăng kí/.test(q.o[2]) && /không được phát hành cổ phần/.test(q.o[1]));
-    return [MO_HINH["Doanh nghiệp tư nhân"].tv[1] >= 2, tv >= MO_HINH[th].tv[0] && tv <= MO_HINH[th].tv[1] && !MO_HINH[th].coPhieu, false, SO_CHU[ht[1]] >= TOI_THIEU["liên hiệp hợp tác xã"]]; } },
-  { id: "kt2", has: "Chị Thảo có 500 triệu đồng", right: (q) => { q.o.forEach((o) => assert.ok(MO_HINH[o], o)); assert.ok(/một mình làm chủ/.test(q.q) && /căn nhà của gia đình không bị ảnh hưởng/.test(q.q)); const d = q.o.filter((o) => MO_HINH[o].tv[1] === 1 && !MO_HINH[o].voHan); assert.equal(d.length, 1); return d[0]; } },
-  { id: "kt2", has: "Gia đình anh Páo thuộc diện hộ nghèo", right: (q) => luaChon(q, tuBang(TIN_DUNG, q.q)) },
+  { id: "kt2", has: "Bạn Tâm đoán loại hình", right: (q) => { const [tv] = so(q.o[1], "có # thành viên góp vốn"), th = "Công ty " + TN + " hai thành viên trở lên", ht = /Do (\p{L}+) hợp tác xã/u.exec(q.o[3]); assert.ok(q.o.every((o) => o.includes("”: đây có thể là ")) && /Công ty M .* chủ sở hữu duy nhất”.*doanh nghiệp tư nhân/.test(q.o[0]) && /một mình anh Tú làm chủ.*công ty hợp danh/.test(q.o[2]) && /không được phát hành cổ phần/.test(q.o[1]));
+    return [!MO_HINH["Doanh nghiệp tư nhân"].caNhan, tv >= MO_HINH[th].tv[0] && tv <= MO_HINH[th].tv[1] && !MO_HINH[th].coPhieu, 1 >= MO_HINH["Công ty hợp danh"].tv[0], SO_CHU[ht[1]] >= TOI_THIEU["liên hiệp hợp tác xã"]]; } },
+  { id: "kt2", has: "Hai chị em Thảo và Vy cùng góp", right: (q) => { q.o.forEach((o) => assert.ok(MO_HINH[o], o)); assert.ok(/Hai người muốn cùng làm chủ/.test(q.q) && /nhà riêng của mỗi người không bị ảnh hưởng/.test(q.q)); const d = q.o.filter((o) => MO_HINH[o].tv[0] <= 2 && MO_HINH[o].tv[1] >= 2 && !MO_HINH[o].voHan); assert.equal(d.length, 1); return d[0]; } },
+  { id: "kt2", has: "Gia đình anh Lực thuộc diện hộ nghèo", right: (q) => luaChon(q, tuBang(TIN_DUNG, q.q)) },
   { id: "kt2", has: "Thẻ tín dụng của anh Vinh", right: (q) => { const [h] = so(q.q, "hạn mức # triệu đồng"), [t] = so(q.q, "đã quẹt thẻ # triệu đồng"); assert.ok(q.o[0].startsWith(t + " triệu") && q.o[1].startsWith(h - t + " triệu")); return [false, false, true, true]; } },
   { id: "kt2", has: "Một chiếc xe đạp điện có giá", right: (q) => { const [g] = so(q.q, "có giá # triệu đồng"), [p] = so(q.q, "trả trước #%"), [n_, m] = so(q.q, "trả trong # tháng, mỗi tháng # đồng"); return (g * 1e6 * p / 100 + n_ * m - g * 1e6) / 1000; } },
   { id: "kt2", has: "Quang, 19 tuổi, cần 8 triệu đồng", right: (q) => { const [v] = so(q.q, "cần # triệu đồng"), [l] = so(q.q, "chỉ # đồng cho mỗi triệu đồng mỗi ngày"), nam = l / 1e6 * 365 * 100; assert.ok(q.o[1].includes(vn(v * l) + " đồng")); return q.o.find((o) => o.startsWith("Không vay: lãi khoảng " + vn(Math.round(nam)) + "% một năm")); } },
   { id: "kt2", has: "Tháng đầu đi làm, chị Hân", essay: (q) => { const [thu] = so(q.q, "lĩnh # đồng"), k = [...q.q.matchAll(new RegExp("(?:ăn uống|thuê phòng|đi lại|biếu bố mẹ|quần áo và mĩ phẩm) (" + NUM + ") đồng", "g"))].map((m) => val(m[1])), [th, can] = so(q.q, "sau # tháng nữa có # đồng"); assert.equal(k.length, 5);
     const chi = sum(k), khac = sum(k.slice(0, 4)), mt = can / th, con = thu - mt - khac; coX(q, "= " + vn(chi), "= " + vn(chi - thu), vn(can) + " : " + th + " = " + vn(mt), "= " + vn(khac), "= " + vn(con)); coThang(q, "= " + vn(chi), "= " + vn(chi - thu), "= " + vn(mt), "= " + vn(con)); const [sua] = so(q.q, "phải sửa hết # đồng"); coX(q, "bù đủ " + vn(sua)); } },
   // ---- GDKT&PL, câu riêng ----
-  { id: "ktr", has: "Kế hoạch tài chính cá nhân nào sau đây là kế hoạch ngắn hạn", right: (q) => { const d = q.o.filter((o) => loaiHan(soThang(o)) === "ngắn hạn"); assert.equal(d.length, 1); return d[0]; } },
+  { id: "ktr", has: "kế hoạch tài chính cá nhân nào sau đây là kế hoạch ngắn hạn", right: (q) => { const d = q.o.filter((o) => loaiHan(soThang(o)) === "ngắn hạn"); assert.equal(d.length, 1); return d[0]; } },
   { id: "ktr", has: "Cô Nhung gửi ngân hàng 50 triệu đồng", right: (q) => { const [g] = so(q.q, "gửi ngân hàng # triệu đồng"), [l] = so(q.q, "mỗi năm được trả lãi #%"); assert.ok(/cộng vào tiền gốc để tính lãi cho năm sau\. Sau hai năm/.test(q.q)); let t = g; for (let k = 0; k < 2; k++) t += t * l / 100; return Math.round(t * 100) / 100; } },
   { id: "ktr", has: "Mỗi tháng Bảo có 400 000 đồng", right: (q) => { const [m] = so(q.q, "có # đồng tiêu vặt"), [c] = so(q.q, "hai tháng nữa có # đồng"); assert.ok(2 * m < c); coX(q, "2 · " + vn(m) + " = " + vn(2 * m)); return q.o.find((o) => /vượt quá khả năng tài chính/.test(o)); } },
-  { id: "ktr", has: "Mỗi tháng anh Toàn có thu nhập", right: (q) => { const [t, p] = so(q.q, "thu nhập # triệu đồng, để dành #%"), [l] = so(q.q, "phải lấy # triệu đồng"), [c] = so(q.q, "có đủ # triệu đồng"), m = t * p / 100; let co = 0, k = 0; while (co < c - 1e-9) { k++; co += m; if (k === 4) { assert.ok(co >= l); co -= l; } } return k; } },
+  { id: "ktr", has: "Mỗi tháng anh Toàn có thu nhập", right: (q) => { const [t, p] = so(q.q, "thu nhập # triệu đồng, tiết kiệm #%"), [l] = so(q.q, "phải rút # triệu đồng"), [c] = so(q.q, "có đủ # triệu đồng"), m = t * p / 100; let co = 0, k = 0; while (co < c - 1e-9) { k++; co += m; if (k === 4) { assert.ok(co >= l); co -= l; } } return k; } },
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -665,12 +672,11 @@ const doLo = (qs, M, tenCau, chap = () => true) => {
 const lo = [], chuLo = [];
 MON.forEach((m) => { const r = doLo(m.kho, m.M, (q) => ten.get(q)); lo.push(...r.lo); chuLo.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-// Đã xem tay (Phiên N10-ck1-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án: “để tạo
-// đường”, “dùng để tạo” (CO₂, ATP dùng vào việc khác nhau), “liên kết hydrogen” (giữa hai mạch DNA; giữa các phân tử nước), “tế bào chất”, “tế bào
-// không”, “tế bào mất”, “cholesterol” (LDL chở cholesterol trong máu; chất có trong màng, tạo hormone), “người mua và”, “tài sản của” (thành viên hợp
-// danh; hộ sản xuất kinh doanh), “người chịu thuế” (thuế giá trị gia tăng; thuế thu nhập cá nhân), “công ty trách”, “ty trách nhiệm” (tên hai loại công ty),
-// “cho nhà nước”, “nhiều hơn số tiền” (bài gợi ý tự luận; quy tắc thu chi).
-const DA_XEM = ["sh2#20 → shr#10: để tạo đường", "sh2#24 → shr#10: dùng để tạo", "sh1#7 → sh1#5: liên kết hydrogen", "sh2#21 → sh1#16: tế bào không", "shr#9 → sh1#20: tế bào chất", "sh2#10 → sh1#20: tế bào chất", "sh2#12 → sh1#20: tế bào chất", "shr#8 → sh2#4: cholesterol", "sh1#16 → sh2#22: tế bào mất", "kt2#2 → ktr#5: người mua và", "kt2#6 → ktr#5: người mua và", "kt1#14 → kt1#12: tài sản của", "kt2#16 → kt1#12: cả tài sản", "kt1#9 → kt2#8: là người chịu", "kt1#9 → kt2#8: người chịu thuế", "kt2#15 → kt2#16: công ty trách", "kt2#15 → kt2#16: ty trách nhiệm", "ktr#2 → kt2#17: cho nhà nước", "kt1#9 → kt2#17: cho nhà nước", "kt1#25 → kt2#23: nhiều hơn số", "kt1#25 → kt2#23: hơn số tiền"];
+// Đã xem tay (Phiên N10-ck1-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án: “liên
+// kết hydrogen” (giữa hai mạch DNA; giữa các phân tử nước), “tế bào chất”, “tế bào không”, “tế bào mất”, “cholesterol” (LDL chở cholesterol trong
+// máu; chất có trong màng, tạo hormone), “người mua và”, “cả tài sản” (thành viên hợp danh; hộ sản xuất kinh doanh), “người chịu thuế” (thuế giá
+// trị gia tăng; thuế thu nhập cá nhân), “công ty trách nhiệm hữu hạn hai thành viên trở lên” (ý về số thành viên, cổ phần; câu về trách nhiệm trả nợ).
+const DA_XEM = ["sh1#7 → sh1#5: liên kết hydrogen", "sh2#21 → sh1#16: tế bào không", "shr#9 → sh1#20: tế bào chất", "sh2#10 → sh1#20: tế bào chất", "shr#8 → sh2#4: cholesterol", "sh1#16 → sh2#22: tế bào mất", "kt2#2 → ktr#5: người mua và", "kt2#6 → ktr#5: người mua và", "kt1#14 → kt1#12: cả tài sản", "kt2#16 → kt1#12: cả tài sản", "kt1#9 → kt2#8: là người chịu", "kt1#9 → kt2#8: người chịu thuế", "kt2#15 → kt2#16: công ty trách", "kt2#15 → kt2#16: ty trách nhiệm", "kt2#15 → kt2#16: hữu hạn hai", "kt2#15 → kt2#16: hạn hai thành", "kt2#15 → kt2#16: hai thành viên", "kt2#15 → kt2#16: thành viên trở", "kt2#15 → kt2#16: viên trở lên"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 450 phân tử”, “là 700 nghìn”, cụm của đáp án bằng chữ; khác đơn vị thì không tính

@@ -4060,7 +4060,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Sinh học vi sinh vật", 28, "gk2 ck2"], ["Khái quát về virus", 11, "ck2"], ["Một số bệnh do virus và thành tựu ứng dụng virus", 14, "ck2"],
     ["Sinh học và phương pháp nghiên cứu. Các cấp độ tổ chức sống", 11, "ck1"], ["Thành phần hoá học của tế bào", 11, "ck1"],
     ["Cấu trúc tế bào", 11, "ck1"], ["Trao đổi chất qua màng và truyền tin tế bào", 13, "ck1"],
-    ["Chuyển hoá năng lượng trong tế bào", 14, "ck1"]
+    ["Chuyển hoá năng lượng trong tế bào", 16, "ck1"]
   ],
   "10-ta.js": [
     ["Pronunciation", 25, "ck1 gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
