@@ -3307,6 +3307,13 @@ window.ONTAP_SEED_BANKS = [
       "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [2, 2, 2], "Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản": [2, 2, 2] } } },
   { id: "diali10-ck2-de1", title: "Địa lí 10 · Cuối năm · Đề 1", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
   { id: "diali10-ck2-de2", title: "Địa lí 10 · Cuối năm · Đề 2", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  /* Địa lí 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Bài 1–16) */
+  { id: "diali10-ck1-de1", title: "Địa lí 10 · Cuối kì I · Đề 1", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-ck1-de2", title: "Địa lí 10 · Cuối kì I · Đề 2", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-ck1-ngau-nhien", title: "Địa lí 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
+    pool: { from: ["diali10-ck1-de1", "diali10-ck1-de2"], matrix: {
+      "Môn Địa lí với định hướng nghề nghiệp. Sử dụng bản đồ": [1, 1, 1], "Trái Đất": [1, 1, 1], "Thạch quyển": [1, 1, 1], "Khí quyển": [2, 2, 2],
+      "Thuỷ quyển": [2, 2, 1], "Sinh quyển": [3, 1, 1] } } },
   { id: "diali10-ck2-ngau-nhien", title: "Địa lí 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
     pool: { from: ["diali10-ck2-de1", "diali10-ck2-de2"], matrix: {
       "Địa lí dân cư": [1, 1, 0], "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [0, 0, 1],
@@ -4039,7 +4046,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 18, "gk2 ck2"],
     ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 14, "gk2 ck2"],
     ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 19, "gk2 ck2"], ["Địa lí ngành công nghiệp", 12, "ck2"],
-    ["Địa lí ngành dịch vụ", 14, "ck2"], ["Phát triển bền vững và tăng trưởng xanh", 10, "ck2"]
+    ["Địa lí ngành dịch vụ", 14, "ck2"], ["Phát triển bền vững và tăng trưởng xanh", 10, "ck2"],
+    ["Môn Địa lí với định hướng nghề nghiệp. Sử dụng bản đồ", 10, "ck1"], ["Trái Đất", 10, "ck1"], ["Thạch quyển", 10, "ck1"],
+    ["Khí quyển", 12, "ck1"], ["Thuỷ quyển", 10, "ck1"], ["Sinh quyển", 10, "ck1"]
   ],
   "10-hoahoc.js": [
     ["Số oxi hoá", 14, "gk2 ck2"], ["Phản ứng oxi hoá – khử", 18, "gk2 ck2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 16, "gk2 ck2"],
