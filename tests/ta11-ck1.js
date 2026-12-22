@@ -1,0 +1,719 @@
+// Kiểm tra ngân hàng Tiếng Anh 11 cuối kì I của Phiên N11-ck1-ta (data/banks/11-ta.js, ta11-ck1-*), theo mẫu tests/ta10-ck1.js,
+// tests/ta11-gk2.js, tests/ta11-ck2.js và các ý chung của nhóm “Trước 31/12/2026: lớp 11, cuối kì I” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+// Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên. Số câu, số đề lấy từ danh mục (không ghi cứng). Ma trận [Biết, Hiểu, Vận dụng]
+// 10 – 8 – 7 trên Pronunciation, Unit 1–5 (tên theo Contents), Cloze, Reading; Unit 4–5 là trọng tâm (nhiều câu hơn mỗi Unit 1–3).
+// Hai đề cố định đúng ma trận; câu riêng chia theo RIENG để Unit nào cũng có từ 10 câu ngay trong kho (chưa kho nào có Units 1–5; chữ
+// chủ đề Unit 1–3 để kho giữa kì I lớp 11 dùng lại). Pronunciation, Cloze, Reading cùng chữ chủ đề với kho giữa kì II, cuối năm
+// (ta11-gk2-*, ta11-ck2-*): đề “Ôn chủ đề” rút chung.
+// Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho):
+// - Pronunciation (Book map tr. 4; mỗi điểm ngữ âm của Units 1–5 một câu, thêm một câu âm, một câu trọng âm từ): dạng mạnh, dạng yếu của
+//   trợ động từ (Unit 1, khung tr. 9: cuối câu trả lời ngắn là dạng mạnh, đầu câu hỏi Yes/No là dạng yếu; phiên âm ở MANH, YEU); dạng rút
+//   gọn (Unit 2: 's + quá khứ phân từ là has, 's + tính từ, cụm danh từ là is); nối phụ âm cuối với nguyên âm đầu (Unit 3: âm cuối của từ
+//   trước, âm đầu của từ sau theo CMU); lược nguyên âm yếu /ə/ trước /l/, /n/, /r/ (Unit 4: CMU có cả cách đọc đủ và cách đọc bớt một âm
+//   tiết; lựa chọn sai không có nguyên âm yếu nào); trọng âm trong câu (Unit 5: đáp án là mọi từ nội dung theo thứ tự, loại từ ở LOAI_ND);
+//   âm (/ʌ/: AH mang trọng âm trong CMU, đúng một lựa chọn) và trọng âm từ (âm tiết ở AT, so với CMU). Phiên âm CMU chép ở CMU, mỗi câu
+//   một bộ từ riêng, không dùng từ của bài luyện âm Units 1–5, Review 1–2 (SACH_AM), lựa chọn không trùng lựa chọn câu Pronunciation của
+//   kho giữa kì II, cuối năm, đáp án không trùng đáp án câu Pronunciation của kho nào khác.
+// - Unit 1 (Remember! tr. 10): quá khứ đơn, hiện tại hoàn thành theo dấu hiệu thời gian của từng mệnh đề (u1Dung); đề nghị giúp và đáp lời
+//   (khung tr. 15: DE_NGHI, DAP_DE_NGHI).
+// - Unit 2 (tr. 20): must, mustn't, have to, don't have to, had to, didn't have to, will have to, should: bảng DTKT (ý, thời gian), đúng một
+//   lựa chọn khớp; xin phép, cho phép, từ chối (khung tr. 25: XIN_PHEP, CHO_PHEP, TU_CHOI).
+// - Unit 3 (tr. 30): động từ trạng thái dùng ở thể tiếp diễn khi chỉ hành động (have lunch, think of), động từ nối + tính từ (u3Dung);
+//   chắc chắn, không chắc chắn (khung tr. 35: CHAC, KHONG_CHAC).
+// - Unit 4 (tr. 44): danh động từ làm chủ ngữ (động từ số ít), sau be, sau động từ suggest, mind, sau giới từ (gerDung); khen và đáp lời
+//   khen (khung tr. 49: KHEN, DAP_KHEN).
+// - Unit 5 (tr. 54): mệnh đề phân từ hiện tại (chủ động), quá khứ (bị động), hai vế cùng chủ ngữ (ptDung: quan hệ của động từ với chủ ngữ
+//   vế chính ở QUAN_HE); cảnh báo (khung tr. 59: CANH_BAO).
+// - Cloze: cụm từ cố định ở chỗ trống (1) (CUM), dạng của từ ở (2) (LOAI_TU, mỗi chỗ một loại cấu trúc), ở (3) từ nối theo quan hệ ý và loại
+//   cụm theo sau (NOI) hay câu bị động (đoạn của Đề 2); điểm ngữ pháp của chỗ trống không là điểm của câu Unit cùng đề (Rút ra RS11, DIEM).
+// Câu từ vựng: đáp án là từ của Unit trong TU (mỗi từ đúng một câu, chỉ ở ô Biết; có trong trang của đúng Unit cộng Glossary, GLOSS chép từ
+// ảnh page-126 đến page-129), ô rút 2 câu không lấy đáp án câu này làm lựa chọn sai của câu kia; đáp án các câu ngữ pháp cùng Unit khác nhau.
+// Rồi kiểm tra ma trận, đoạn điền (mỗi phần một đoạn 3 câu mức 1-2-3, 70–150 từ), bài đọc (mỗi phần một đoạn 3 câu mức 1-2-3: mc, tf4, mc;
+// dài hơn mọi bài đọc của các kho lớp 9, không quá 280 từ), dạng câu (ít nhất 6 câu đúng/sai 4 ý, kiểu Đ/S không lặp; 3 câu điền, 3 câu
+// sắp xếp, 3 câu tìm lỗi, 3 câu viết lại câu), độ dài đáp án, chữ của nhãn chủ đề như tests/ta10-ck1.js; note (X86: một đến ba câu) ghi
+// Units 1–5, nhiều câu Units 4–5, không câu nghe, nhắc trường chỉ kiểm tra một phần, không nói đề chung của Sở; ba mã gắn vào ck1-l11 và
+// phạm vi Tiếng Anh của kì thi là Units 1–5, trọng tâm Units 4–5; rút thử 400 lần và với lịch sử đã làm hết từng đề; dò lộ đáp án giữa mọi
+// cặp câu của kho (DA_XEM) và giữa câu cùng chủ đề của kho này với kho giữa kì II, cuối năm (đề “Ôn chủ đề”; Cloze, Reading dò cả đoạn
+// khác; DA_XEM_CHU_DE); bộ dò tự thử với câu cố ý viết sai. Câu chủ đề chung không trùng đáp án, chuỗi 6 từ của đề bài câu cùng chủ đề của
+// hai kho đó; đề bài không trùng, không gần trùng câu của 9-ta.js, 10-ta.js, 12-ta.js và các kho Tiếng Anh 11 khác. Có sách ở ../OnUp-Book
+// (repo riêng tư): tên Unit theo mục lục trong README của cuốn (ảnh page-N là trang in N − 2) và Contents; khung Remember!, Everyday English,
+// khung luyện âm có các điểm được hỏi; từ của câu từ vựng có trong trang của đúng Unit (cộng GLOSS); từ đã học (câu của Unit N chỉ dùng từ có
+// trong sách Tiếng Anh 4–10 và các trang lớp 11 đến hết Unit N, cộng GLOSS của Unit 1 đến Unit N; câu Pronunciation, Cloze, Reading đến hết
+// Review 2; DO_HOC=1 in hết từ chưa học); mọi trường chữ không có chuỗi 8 từ liền nhau trùng chữ OCR của mọi cuốn (DO_SACH=1 in chuỗi 6 từ)
+// hay câu của các kho khác (DO_KHO=1 in chuỗi 5 từ và câu gần trùng). DO_LO=1 in dòng dò lộ để xem tay.
+// Chạy: node tests/ta11-ck1.js → in TA11 CK1 OK.
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const BANKS = require("./nap-de.js").napDe();
+const bank = (id) => BANKS.find((b) => b.id === id);
+const ctx = vm.createContext({ window: {} });
+vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
+const Quiz = ctx.window.Quiz;
+const S = { de1: "ta11-ck1-de1", de2: "ta11-ck1-de2", pool: "ta11-ck1-ngau-nhien" };
+const sum = (a) => a.reduce((s, v) => s + v, 0);
+
+/* ---------- kho ---------- */
+const d1 = bank(S.de1), d2 = bank(S.de2), p = bank(S.pool);
+assert.ok(d1 && d2 && p && p.pool, "có đủ hai đề cố định và đề ngẫu nhiên");
+assert.deepEqual(p.pool.from, [S.de1, S.de2], "đề ngẫu nhiên lấy câu của hai đề cố định");
+[d1, d2, p].forEach((b) => {
+  assert.equal(b.minutes, 45, b.id + ": 45 phút"); assert.equal(b.grade, 11); assert.equal(b.subject, "Tiếng Anh"); assert.equal(b.file, "11-ta.js");
+  assert.ok(/No listening/.test(b.note), b.id + ": note ghi không có câu nghe");
+  assert.ok(/Units 1–5/.test(b.note), b.id + ": note ghi phạm vi Units 1–5");
+  assert.ok(/more questions on Units 4–5/.test(b.note), b.id + ": note ghi trọng tâm Units 4–5");
+  assert.ok(/covers only some of these units/.test(b.note), b.id + ": note nhắc trường chỉ kiểm tra một phần");
+  assert.ok(!/Department of Education/.test(b.note), b.id + ": lớp 11 không thuộc Thông tư 89/2026, note không nói đề chung của Sở");
+  assert.ok(!/Every question has an explanation|easy|medium|hard|\d+ questions/.test(b.note), b.id + ": lời dặn không ghi lời giải, số câu từng mức (UX24, X86)");
+  assert.ok(b.note.split(/(?<=\.)\s+/).length <= 3, b.id + ": lời dặn một đến ba câu (X86)");
+});
+assert.equal(d1.questions.length, d1.n); assert.equal(d2.questions.length, d2.n);
+const kho = p.questions, rieng = kho.filter((q) => q.src === S.pool);
+assert.equal(kho.length, d1.n + d2.n + rieng.length, "kho = hai đề cố định + câu riêng");
+const PSG = Object.assign({}, d1.passages, d2.passages, p.passages);
+const ten = new Map();
+[S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("ta11-ck1-", "") + "#" + (i + 1))));
+const cauCua = (has) => { const m = kho.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu trong kho, có ${m.length}`); return m[0]; };
+{
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
+  const ck1 = ctx.window.ONTAP_SEED_EVENTS.find((e) => e.id === "ck1-l11");
+  assert.ok(ck1 && ck1.grades.includes(11), "có kì thi ck1-l11 của khối 11");
+  Object.values(S).forEach((id) => assert.ok(ck1.banks.includes(id), "ck1-l11 gắn " + id));
+  assert.ok(/Tiếng Anh: Units 1–5, trọng tâm Units 4–5\./.test(ck1.scope), "phạm vi Tiếng Anh của ck1-l11: Units 1–5, trọng tâm Units 4–5");
+}
+// kho giữa kì II, cuối năm (làm trước, cùng file): chủ đề chung, đề “Ôn chủ đề” rút chung
+const TRUOC = BANKS.filter((b) => /^ta11-(gk2|ck2)-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ q, b })));
+assert.ok(TRUOC.length >= 150, "có kho Tiếng Anh 11 giữa kì II, cuối năm");
+const tenTruoc = new Map(), PSG_TRUOC = new Map();
+TRUOC.forEach(({ q, b }) => { tenTruoc.set(q, b.id + "#" + (b.questions.filter((x) => !b.pool || x.src === b.id).indexOf(q) + 1)); if (q.p) PSG_TRUOC.set(q, b.passages[q.p]); });
+// kho khác cùng file làm sau kho này (chưa có): so như hai kho đó
+const KHAC11 = BANKS.filter((b) => b.file === "11-ta.js" && !/^ta11-(gk2|ck2|ck1)-/.test(b.id));
+
+/* ---------- tên chủ đề theo Contents của sách, ma trận ---------- */
+const UNITS = { 1: "A Long and Healthy Life", 2: "The Generation Gap", 3: "Cities of the Future", 4: "ASEAN and Viet Nam", 5: "Global Warming" };
+const M = p.pool.matrix, cells = Object.values(M), TOPICS = Object.keys(M);
+assert.deepEqual(TOPICS, ["Pronunciation"].concat(Object.entries(UNITS).map(([u, t]) => `Unit ${u} · ${t}`), ["Cloze", "Reading"]), "chủ đề: Pronunciation, Unit 1–5 theo Contents, Cloze, Reading");
+const unitOf = (q) => { const m = /^Unit (\d+) · /.exec(q.topic); return m ? +m[1] : 0; };
+const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;
+assert.ok(kho.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
+assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
+assert.equal(sum(cells.map(sum)), p.n, "ma trận đủ số câu của đề");
+// trọng tâm Units 4–5: mỗi Unit 4, 5 nhiều câu hơn mỗi Unit 1–3
+{
+  const so = (u) => sum(M[`Unit ${u} · ${UNITS[u]}`]);
+  [4, 5].forEach((u) => [1, 2, 3].forEach((v) => assert.ok(so(u) > so(v), `Unit ${u} nhiều câu hơn Unit ${v} (trọng tâm)`)));
+}
+// hai đề cố định đúng ma trận; câu riêng: Unit 1–3 mỗi Unit 4 câu, Unit 4–5 mỗi Unit 2 câu (để Unit nào cũng có 10 câu), Pronunciation 3,
+// một đoạn điền, một bài đọc
+const RIENG = { Pronunciation: [1, 2, 0], [`Unit 1 · ${UNITS[1]}`]: [1, 2, 1], [`Unit 2 · ${UNITS[2]}`]: [1, 2, 1], [`Unit 3 · ${UNITS[3]}`]: [1, 2, 1],
+  [`Unit 4 · ${UNITS[4]}`]: [1, 0, 1], [`Unit 5 · ${UNITS[5]}`]: [1, 1, 0], Cloze: [1, 1, 1], Reading: [1, 1, 1] };
+const NGUON = [[kho.filter((q) => q.src === S.de1), "Đề 1", M], [kho.filter((q) => q.src === S.de2), "Đề 2", M], [rieng, "câu riêng", RIENG]];
+NGUON.forEach(([d, at, mt]) => {
+  assert.deepEqual([...new Set(d.map((q) => q.topic))], TOPICS, `${at}: đủ chủ đề, theo thứ tự của ma trận`);
+  Object.entries(mt).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${at}: đúng ${mt === M ? "ma trận" : "RIENG"} ở chủ đề ${t}`));
+});
+Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
+  const o = dem(kho, t, l);
+  assert.ok(v[l - 1] ? o >= 2 * v[l - 1] : o === 0, `ô (${t}, mức ${l}) rút ${v[l - 1]} câu, kho có ${o}`);
+}));
+// mỗi chủ đề có ít nhất 10 câu chấm tự động trong các đề có sẵn của khối (Quy định chung, ý “Chủ đề đủ câu”): Unit 1–5 ngay trong kho này
+TOPICS.forEach((t) => {
+  const c = kho.filter((q) => q.topic === t && q.type !== "essay").length + TRUOC.filter(({ q }) => q.topic === t && q.type !== "essay").length;
+  assert.ok(c >= 10, `chủ đề ${t}: ${c} câu chấm tự động, dưới 10`);
+});
+[1, 2, 3, 4, 5].forEach((u) => assert.ok(kho.filter((q) => unitOf(q) === u).length >= 10, `Unit ${u}: dưới 10 câu ngay trong kho (chưa kho nào có Unit này)`));
+
+/* ---------- đoạn điền (Cloze) và bài đọc (Reading) ---------- */
+const LD_CLOZE = "Read the text. Choose the best option for each numbered blank.", LD_READ = "Read the text. Then answer the questions.";
+const DOAN = ["Cloze", "Reading"];
+assert.ok(kho.filter((q) => DOAN.includes(q.topic)).every((q) => q.p) && kho.filter((q) => !DOAN.includes(q.topic)).every((q) => !q.p), "chỉ câu Cloze, Reading có đoạn đọc");
+const soTu = (s) => String(s).split(/\s+/).filter(Boolean).length;
+const dai9 = Math.max(...BANKS.filter((b) => /^ta9-/.test(b.id) && b.passages).flatMap((b) => Object.values(b.passages).map((ps) => soTu(ps.text))));
+[S.de1, S.de2, S.pool].forEach((id) => DOAN.forEach((t) => {
+  const qs = kho.filter((q) => q.topic === t && q.src === id), ps = [...new Set(qs.map((q) => q.p))];
+  assert.equal(ps.length, 1, `${id}: đúng một đoạn ${t}`);
+  assert.deepEqual(qs.map((q) => q.lv), [1, 2, 3], `${id}: đoạn ${t} 3 câu mức 1-2-3`);
+}));
+const ID_KHAC = new Set(KHAC11.concat(BANKS.filter((b) => /^ta11-(gk2|ck2)-/.test(b.id))).filter((b) => b.passages).flatMap((b) => Object.keys(b.passages)));
+Object.entries(PSG).forEach(([id, ps]) => {
+  const qs = kho.filter((q) => q.p === id), w = soTu(ps.text);
+  assert.ok(!ID_KHAC.has(id), "mã đoạn trùng mã đoạn của kho khác cùng file: " + id);
+  assert.equal(qs.length, 3, "đoạn " + id + " có 3 câu");
+  if (qs[0].topic === "Cloze") {
+    assert.equal(ps.title, LD_CLOZE, "lời dặn của đoạn điền " + id);
+    assert.deepEqual(ps.text.match(/\(\d\) ___/g), ["(1) ___", "(2) ___", "(3) ___"], `đoạn điền ${id}: chỗ trống (1)–(3) theo thứ tự`);
+    qs.forEach((q, i) => { assert.equal(q.q, `Choose the best option for blank (${i + 1}).`, `đoạn điền ${id}: câu ${i + 1} hỏi chỗ trống (${i + 1})`); assert.equal(q.type, "mc"); });
+    assert.ok(w >= 70 && w <= 150, `đoạn điền ${id}: ${w} từ (70–150)`);
+  } else {
+    assert.equal(ps.title, LD_READ, "lời dặn của bài đọc " + id);
+    assert.ok(!/___/.test(ps.text), "bài đọc không có chỗ trống: " + id);
+    assert.deepEqual(qs.map((q) => q.type), ["mc", "tf4", "mc"], `bài đọc ${id}: câu chi tiết, đúng/sai 4 ý, câu suy luận`);
+    assert.ok(w > dai9 && w <= 280, `bài đọc ${id}: ${w} từ, phải dài hơn mọi bài đọc của các kho lớp 9 (${dai9} từ) và không quá 280 từ`);
+  }
+});
+// đoạn đọc về chủ đề của Units 1–5 (sức khoẻ, các thế hệ, đô thị thông minh, ASEAN, nóng lên toàn cầu)
+Object.entries(PSG).forEach(([id, ps]) => assert.ok(/ten thousand steps|grandfather|Southeast Asia|smart|the city council|temperature|weather/i.test(ps.text), `đoạn ${id}: về chủ đề của Units 1–5`));
+// đoạn đọc của một câu (kho này hay hai kho trước), câu của chỗ trống (k): câu trong đoạn có “(k) ___”
+const psgCua = (q) => (ten.has(q) ? PSG[q.p] : PSG_TRUOC.get(q));
+const cauTrong = (q) => { const k = /\((\d)\)/.exec(q.q)[1]; return psgCua(q).text.split(/\n|(?<=[.!?'])\s+/).find((c) => c.includes(`(${k}) ___`)).replace(`(${k}) ___`, "___"); };
+
+/* ---------- dạng câu ---------- */
+const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
+assert.ok(tf4.length >= 6, "mỗi kho ít nhất 6 câu đúng/sai 4 ý (đoạn “Chung của các phiên lớp 11”)");
+tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai: " + ten.get(q)); });
+assert.ok(Math.max(...Object.values(kieu)) === 1, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + JSON.stringify(kieu));
+assert.ok(kho.every((q) => ["mc", "tf4", "fill", "order"].includes(q.type)), "chỉ dùng trắc nghiệm, đúng/sai 4 ý, điền, sắp xếp (không có câu nghe, câu tự luận)");
+assert.ok(kho.filter((q) => q.type === "fill").length >= 3, "có ít nhất 3 câu điền");
+assert.ok(kho.filter((q) => q.type === "order").length >= 3, "có ít nhất 3 câu sắp xếp");
+const LOI = /^Which part of the sentence is wrong\? “([^”]+)”$/, GAN = /^Choose the sentence closest in meaning: “([^”]+)”$/, GOP_CAU = /^Choose the sentence that best combines the two sentences: “([^”]+)”$/;
+const DUNG = "Is each sentence grammatically correct?";
+assert.ok(kho.filter((q) => LOI.test(q.q)).length >= 3, "có ít nhất 3 câu tìm lỗi sai");
+assert.ok(kho.filter((q) => GAN.test(q.q) || GOP_CAU.test(q.q)).length >= 3, "có ít nhất 3 câu chọn câu đồng nghĩa, câu nối hai câu (viết lại câu)");
+// lời giải không nói “option A”, “the second sentence”: app xáo phương án
+kho.forEach((q) => assert.ok(!/\b(option|answer|sentence|statement)s? [A-D]\b|\bthe (first|second|third|fourth|last) (option|answer|sentence|statement|one)\b/i.test(q.x), "lời giải nhắc vị trí: " + ten.get(q)));
+// đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2); các lựa chọn không trùng nhau; đúng một chỗ trống; đáp án đúng là lựa chọn
+// dài nhất hay ngắn nhất (kể cả bằng nhau) ở không quá một phần ba số câu nhiều lựa chọn; dài hơn hẳn mọi lựa chọn sai hay ngắn hơn hẳn
+// mọi lựa chọn sai ở từ một phần sáu số câu nhiều lựa chọn có lựa chọn khác độ dài (như tests/ta10-ck1.js, tests/soat-nhap.js)
+const mc = kho.filter((q) => q.type === "mc");
+mc.forEach((q) => {
+  const m = Math.max(...q.o.slice(1).map((o) => o.length));
+  assert.ok(q.o[0].length <= Math.max(1.2 * m, m + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + ten.get(q));
+  assert.equal(new Set(q.o).size, q.o.length, "lựa chọn trùng nhau: " + ten.get(q));
+  if (/___/.test(q.q)) assert.equal(q.q.split("___").length, 2, "đúng một chỗ trống: " + ten.get(q));
+});
+const dai = mc.filter((q) => q.o[0].length >= Math.max(...q.o.slice(1).map((o) => o.length))).length;
+const ngan = mc.filter((q) => q.o[0].length <= Math.min(...q.o.slice(1).map((o) => o.length))).length;
+assert.ok(3 * dai <= mc.length, `đáp án là lựa chọn dài nhất ở ${dai}/${mc.length} câu nhiều lựa chọn`);
+assert.ok(3 * ngan <= mc.length, `đáp án là lựa chọn ngắn nhất ở ${ngan}/${mc.length} câu nhiều lựa chọn`);
+{
+  const khacDai = mc.filter((q) => new Set(q.o.map((o) => o.length)).size > 1), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
+  const han = khacDai.filter((q) => hon(q, (a, x) => a > x) || hon(q, (a, x) => a < x)).length;
+  assert.ok(6 * han >= khacDai.length, `đáp án dài hơn hẳn hay ngắn hơn hẳn mọi lựa chọn sai chỉ ở ${han}/${khacDai.length} câu`);
+}
+// nhãn “môn · chủ đề” hiện trên câu: đáp án không là lựa chọn duy nhất có chữ của nhãn (Rút ra N6), như tests/soat-nhap.js
+const tuNhan = (t) => t.toLowerCase().replace(/^unit \d+ · /, "").split(/[^a-z]+/).filter((w) => w.length > 3).map((w) => w.replace(/(ies|s)$/, (m) => (m === "ies" ? "y" : "")));
+mc.forEach((q) => tuNhan(q.topic).forEach((w) => {
+  const co = q.o.map((o) => new RegExp("\\b" + w).test(o.toLowerCase()));
+  assert.ok(!(co[0] && !co.slice(1).some(Boolean)), `${ten.get(q)}: chỉ đáp án có chữ “${w}” của nhãn chủ đề`);
+}));
+// câu điền không có đáp án là chữ của nhãn chủ đề (nhãn hiện trên câu)
+kho.filter((q) => q.type === "fill").forEach((q) => tuNhan(q.topic).forEach((w) => assert.ok(!new RegExp("\\b" + w).test(q.ans[0].toLowerCase()), `${ten.get(q)}: đáp án câu điền có chữ “${w}” của nhãn chủ đề`)));
+// câu sắp xếp: lời dặn, ít nhất 6 mảnh, mảnh đầu viết hoa, mảnh cuối có dấu chấm, các mảnh khác viết thường (trừ đại từ I), lời giải ghi lại cả câu
+kho.filter((q) => q.type === "order").forEach((q) => {
+  assert.equal(q.q, "Put the words in the correct order.", "lời dặn câu sắp xếp: " + ten.get(q));
+  assert.ok(q.o.length >= 6, "câu sắp xếp có ít nhất 6 mảnh (Rút ra N8-gk1-ta): " + ten.get(q));
+  assert.ok(/^[A-Z]/.test(q.o[0]) && q.o.slice(1).every((o) => /^([a-z]|I\b)/.test(o)), "chỉ mảnh đầu viết hoa: " + ten.get(q));
+  assert.ok(/\.$/.test(q.o[q.o.length - 1]) && q.o.slice(0, -1).every((o) => !/[.?!]$/.test(o)), "chỉ mảnh cuối có dấu chấm: " + ten.get(q));
+  assert.ok(q.x.includes(q.o.join(" ")), "lời giải ghi lại cả câu: " + ten.get(q));
+});
+// câu tìm lỗi sai: các lựa chọn là các phần của câu trong ngoặc
+kho.filter((q) => LOI.test(q.q)).forEach((q) => { const c = LOI.exec(q.q)[1]; q.o.forEach((o) => assert.ok(c.includes(o), `“${o}” không phải phần của câu: ` + ten.get(q))); });
+// câu điền: lời dặn (dạng của từ, của động từ), từ trong ngoặc ngay sau chỗ trống
+kho.filter((q) => q.type === "fill").forEach((q) => {
+  assert.ok(/^Write the correct form of the (word|verb) in brackets\. /.test(q.q), "lời dặn câu điền: " + ten.get(q));
+  assert.ok(/___ \(([^)]+)\)/.test(q.q), "từ trong ngoặc ngay sau chỗ trống: " + ten.get(q));
+});
+
+/* ---------- hàm chung ---------- */
+const mot = (s) => s.toLowerCase().replace(/[’]/g, "'");
+const tuOf = (s) => mot(s).replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+const motLuaChon = (q, f) => { const d = q.o.filter(f); assert.equal(d.length, 1, "đúng một lựa chọn hợp: " + ten.get(q) + " → " + d.join(" | ")); return d[0]; };
+const hoa = (s) => s[0].toUpperCase() + s.slice(1);
+
+/* ---------- Pronunciation: năm điểm ngữ âm của Units 1–5 (Book map tr. 4), âm, trọng âm từ ---------- */
+let n = 0;
+const PRON = kho.filter((q) => q.topic === "Pronunciation");
+// phiên âm của từ điển CMU (cmusphinx/cmudict, cmudict.dict; Anh – Mỹ, ARPAbet), mọi cách đọc
+const CMU = { muscle: "M AH1 S AH0 L", fuel: "F Y UW1 AH0 L | F Y UW1 L", urban: "ER1 B AH0 N", pollutant: "P AH0 L UW1 T AH0 N T",
+  average: "AE1 V ER0 IH0 JH | AE1 V R AH0 JH | AE1 V R IH0 JH", workshop: "W ER1 K SH AA2 P", seafood: "S IY1 F UW2 D", teenage: "T IY1 N EY2 JH",
+  useful: "Y UW1 S F AH0 L", idea: "AY0 D IY1 AH0", modern: "M AA1 D ER0 N", university: "Y UW2 N AH0 V ER1 S AH0 T IY0",
+  busy: "B IH1 Z IY0", street: "S T R IY1 T", new: "N UW1 | N Y UW1", airport: "EH1 R P AO2 R T",
+  disaster: "D IH0 Z AE1 S T ER0", chemical: "K EH1 M AH0 K AH0 L | K EH1 M IH0 K AH0 L", energy: "EH1 N ER0 JH IY0", medicine: "M EH1 D AH0 S AH0 N" };
+const doc = (w) => { assert.ok(CMU[w], "chưa có phiên âm CMU của " + w); return CMU[w].split(" | ").map((c) => c.split(" ")); };
+const nguyenAm = (x) => /\d$/.test(x);
+// âm hỏi ở câu “Which word has the sound …”: kí hiệu IPA và âm CMU mang trọng âm
+const AM_CMU = { "ʌ": /^AH[12]$/ };
+const coAm = (w, am) => doc(w).some((c) => c.some((x) => AM_CMU[am].test(x)));
+// lược nguyên âm yếu (Unit 4, khung tr. 43): cách đọc đủ có nguyên âm yếu (AH0, IH0 hay ER0 = ə + r) trước L, N, R; cách đọc khác bớt đúng một âm tiết
+const soNA = (c) => c.filter(nguyenAm).length;
+const luocDuoc = (w) => { const d = doc(w), nhieu = Math.max(...d.map(soNA)), it = Math.min(...d.map(soNA)); return nhieu - it === 1 && d.filter((c) => soNA(c) === nhieu).some((c) => c.some((x, i) => x === "ER0" && nguyenAm(c[i + 1] || "") || ["AH0", "IH0"].includes(x) && ["L", "N", "R"].includes(c[i + 1]))); };
+const khongYeu = (w) => doc(w).every((c) => c.every((x) => !/^(AH0|ER0|IH0|UH0)$/.test(x)));
+// nối phụ âm cuối với nguyên âm đầu (Unit 3, khung tr. 29)
+const noiPN = (cum) => { const [a, b] = cum.split(" "); return doc(a).every((c) => !nguyenAm(c[c.length - 1])) && doc(b).every((c) => nguyenAm(c[0])); };
+// trọng âm trong câu (Unit 5, khung tr. 53): từ nội dung (danh từ, tính từ, động từ chính, trạng từ), từ ngữ pháp
+const LOAI_ND = { strong: "adjective", wind: "noun", damaged: "main verb", roof: "noun", school: "noun" }, TU_NP = new Set(["a", "has", "the", "of", "our"]);
+// dạng mạnh, dạng yếu của trợ động từ (Unit 1, khung tr. 9)
+const MANH = { can: "kæn" }, YEU = { can: "kən", does: "dəz", have: "həv" };
+const viTriTDT = (c) => { let m; if ((m = /^(Yes|No), .+ (can|does|have|do|was|were|could|has)\.$/.exec(c))) return ["cuối câu trả lời ngắn", m[2]]; if ((m = /^(Can|Does|Have|Do|Was|Were|Could|Has) .+\?$/.exec(c))) return ["đầu câu hỏi", m[1].toLowerCase()]; return assert.fail("chưa biết chỗ của trợ động từ: " + c); };
+// dạng rút gọn 's (Unit 2, khung tr. 19)
+const PP_S = new Set(["moved"]), SAU_IS = { proud: "adjective", time: "noun phrase", an: "noun phrase" };
+const rutGonS = (c) => { const m = /^\w+'s (\w+)/.exec(c); assert.ok(m, "câu có 's ngay sau chủ ngữ: " + c); return PP_S.has(m[1]) ? "has" : SAU_IS[m[1]] ? "is" : assert.fail("chưa biết loại từ sau 's: " + c); };
+// âm tiết (|) và âm tiết mang trọng âm chính (số sau dấu hai chấm)
+const AT = { disaster: "di|sas|ter:2", chemical: "chem|i|cal:1", energy: "en|er|gy:1", medicine: "med|i|cine:1" };
+const amTiet = (w) => { const [s, k] = AT[w].split(":"); return { parts: s.split("|"), k: +k }; };
+const danh = (w) => { const { parts, k } = amTiet(w); return parts.slice(0, k - 1).join("") + "ˈ" + parts.slice(k - 1).join(""); };
+Object.keys(AT).forEach((w) => {
+  const { parts, k } = amTiet(w);
+  assert.equal(parts.join(""), w, "âm tiết ghép lại thành từ: " + w);
+  doc(w).forEach((c) => { const v = c.filter(nguyenAm); assert.equal(v.length, parts.length, `số âm tiết của “${w}” khác từ điển CMU`); assert.equal(v.findIndex((x) => /1$/.test(x)) + 1, k, `trọng âm chính của “${w}” khác từ điển CMU`); });
+});
+// từ của bài luyện âm Units 1–5 (tr. 9, 19, 29, 43, 53), Looking back (tr. 16, 26, 36, 50, 60) và Review 1–2 (tr. 38, 62): không dùng lại
+const SACH_AM = ("exercise eating healthily vegetables working grandfather history different tonight correct police dictionary answer mobile library services rural areas family country bring class test paper bangkok " +
+  "participants probably excited palace believe members expressed opinions issue planet flooding burning coal health farming source greenhouse village destroyed floods gases released human activities " +
+  "temperature increased environmental disasters frequent forests helpful cooling plants store carbon roots branches leaves oceans remove atmosphere releasing rise earth warmer storms growth economic leaders digital cameras chocolate discussion").split(" ");
+const tuPhatAm = new Map(), dungTu = (q, w) => { assert.ok(!tuPhatAm.has(w), `từ “${w}” đã dùng ở ${tuPhatAm.get(w)}, ${ten.get(q)}: mỗi câu một bộ từ riêng`); tuPhatAm.set(w, ten.get(q)); assert.ok(!SACH_AM.includes(w), `“${w}” là từ của bài luyện âm của sách: ` + ten.get(q)); };
+// lựa chọn không trùng lựa chọn câu Pronunciation của kho giữa kì II, cuối năm; đáp án không trùng đáp án câu Pronunciation của kho nào khác
+const luaChonPron = new Map();
+TRUOC.filter(({ q }) => q.topic === "Pronunciation").forEach(({ q }) => q.o.forEach((o) => luaChonPron.set(o.toLowerCase(), tenTruoc.get(q))));
+const dapAnPron = new Map();
+BANKS.filter((b) => !/^ta11-ck1-/.test(b.id)).forEach((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.topic === "Pronunciation" && q.type === "mc").forEach((q) => dapAnPron.set(q.o[0].toLowerCase(), b.id)));
+const LOAI_PA = [
+  ["âm", /^Which word has the sound \/([^/]+)\/\?$/, (q, m) => {
+    assert.ok(AM_CMU[m[1]], "chưa có âm CMU của /" + m[1] + "/"); q.o.forEach((o) => { dungTu(q, o); assert.ok(new RegExp("\\b" + o + " /[^/]+/", "i").test(q.x), `lời giải ghi phiên âm của “${o}”: ` + ten.get(q)); });
+    return motLuaChon(q, (o) => coAm(o, m[1])); }],
+  ["trọng âm từ", /^Which word is stressed on the (first|second|third) syllable\?$/, (q, m) => {
+    const k = { first: 1, second: 2, third: 3 }[m[1]]; q.o.forEach((o) => { dungTu(q, o); assert.ok(AT[o] && q.x.includes(danh(o)), `lời giải ghi dấu trọng âm của “${o}”: ` + ten.get(q)); });
+    assert.equal(new Set(q.o.map((o) => amTiet(o).parts.length)).size, 1, "bốn từ cùng số âm tiết: " + ten.get(q));
+    return motLuaChon(q, (o) => amTiet(o).k === k); }],
+  ["lược nguyên âm", /^In which word can a weak vowel be left out when we speak naturally\?$/, (q) => {
+    q.o.forEach((o) => { dungTu(q, o); assert.ok(new RegExp("\\b" + o + " /[^/]+/", "i").test(q.x), `lời giải ghi phiên âm của “${o}”: ` + ten.get(q)); });
+    q.o.slice(1).forEach((o) => assert.ok(khongYeu(o), `lựa chọn sai “${o}” không có nguyên âm yếu nào (theo CMU)`)); return motLuaChon(q, luocDuoc); }],
+  ["nối âm", /^In which phrase do we link a final consonant sound to a vowel sound\?$/, (q) => { q.o.forEach((o) => o.split(" ").forEach((w) => dungTu(q, w))); return motLuaChon(q, noiPN); }],
+  ["trọng âm câu", /^Which words do we usually stress in this sentence\? “([^”]+)\.”$/, (q, m) => {
+    const w = m[1].toLowerCase().split(" "); w.forEach((x) => assert.ok(LOAI_ND[x] || TU_NP.has(x), `chưa có loại từ của “${x}”: ` + ten.get(q)));
+    q.o.slice(1).forEach((o) => assert.ok(o.split(", ").some((x) => TU_NP.has(x)) && o.split(", ").every((x) => w.includes(x)), "lựa chọn sai có ít nhất một từ ngữ pháp, chỉ dùng từ của câu: " + o));
+    Object.entries(LOAI_ND).filter(([x]) => w.includes(x)).forEach(([x, l]) => assert.ok(new RegExp(`\\b${l}s?\\b[^.;]*\\b${x}\\b|\\b${x}\\b[^.;]*\\b${l}s?\\b`, "i").test(q.x), `lời giải gọi loại từ (${l}) của “${x}”`));
+    return w.filter((x) => LOAI_ND[x]).join(", "); }],
+  ["dạng mạnh", /^Which sentence usually has the strong form of an auxiliary verb\?$/, (q) => {
+    const v = q.o.map(viTriTDT); v.forEach(([cho, t]) => assert.ok(q.x.includes(`${t} /${(cho === "đầu câu hỏi" ? YEU : MANH)[t]}/`) || q.x.includes(`/${MANH[t]}/`), `lời giải ghi phiên âm của ${t}`));
+    return motLuaChon(q, (o) => viTriTDT(o)[0] === "cuối câu trả lời ngắn"); }],
+  ["rút gọn", /^In which sentence is 's the short form of has\?$/, (q) => motLuaChon(q, (o) => rutGonS(o) === "has")],
+];
+const UNIT_PA = { "dạng mạnh": 1, "rút gọn": 2, "nối âm": 3, "lược nguyên âm": 4, "trọng âm câu": 5 }, loaiPA = new Map();
+PRON.forEach((q) => {
+  assert.equal(q.type, "mc", "câu Pronunciation là trắc nghiệm: " + ten.get(q));
+  assert.ok(!dapAnPron.has(q.o[0].toLowerCase()), `đáp án “${q.o[0]}” trùng đáp án câu Pronunciation của ${dapAnPron.get(q.o[0].toLowerCase())}: ` + ten.get(q));
+  q.o.forEach((o) => assert.ok(!luaChonPron.has(o.toLowerCase()), `lựa chọn “${o}” đã dùng ở ${luaChonPron.get(o.toLowerCase())}: ` + ten.get(q)));
+  const l = LOAI_PA.find(([, re]) => re.test(q.q)); assert.ok(l, "câu Pronunciation chưa có cách tính: " + ten.get(q));
+  assert.equal(q.o[0], l[2](q, l[1].exec(q.q)), "đáp án câu Pronunciation: " + ten.get(q));
+  loaiPA.set(q, l[0]); n++;
+});
+assert.equal(new Set(loaiPA.values()).size, PRON.length, "mỗi câu Pronunciation hỏi một điều khác nhau");
+assert.deepEqual([...loaiPA.values()].map((l) => UNIT_PA[l]).filter(Boolean).sort(), [1, 2, 3, 4, 5], "câu Pronunciation của kho có đủ phần ngữ âm của Units 1–5");
+{ // bộ tính tự thử
+  assert.ok(luocDuoc("average") && !luocDuoc("workshop") && noiPN("useful idea") && !noiPN("modern university") && !noiPN("new airport") && rutGonS("She's proud of us.") === "is" && viTriTDT("Can you swim?")[0] === "đầu câu hỏi", "bộ tính ngữ âm tự thử");
+}
+
+/* ---------- ngữ pháp, Everyday English, Cloze: tính lại đáp án ---------- */
+const tron = (q) => q.q.replace(/^Write the correct form of the (word|verb) in brackets\. /, "");
+// Unit 1 (Remember! tr. 10): thì theo dấu hiệu thời gian của mệnh đề: thời điểm đã qua → quá khứ đơn; từ quá khứ đến nay, vừa xong → hiện tại hoàn thành
+const PP1 = { join: "joined", work: "worked", go: "gone", have: "had", eat: "eaten", grow: "grown", buy: "bought", hurt: "hurt" };
+const QK1 = { join: "joined", start: "started", go: "went", lose: "lost", hurt: "hurt" };
+const PP1_SET = new Set(Object.values(PP1)), QK1_SET = new Set(Object.values(QK1)), NG1 = new Set(["hurt", "eat"]);
+const thiU1 = (c) => { const w = tuOf(c), i = w.findIndex((x) => ["have", "has", "haven't", "hasn't", "i've"].includes(x));
+  if (i >= 0) { const sau = w.slice(i + 1).filter((x) => !["you", "already", "just"].includes(x)); if (PP1_SET.has(sau[0])) return "hoàn thành"; }
+  const j = w.findIndex((x) => ["did", "didn't"].includes(x)); if (j >= 0) return NG1.has(w.slice(j + 1).filter((x) => x !== "you")[0]) ? "đơn" : null;
+  return w.includes("do") || w.includes("are") || i >= 0 ? null : w.some((x) => QK1_SET.has(x)) ? "đơn" : null; };
+const canU1 = (c) => (/\b(last (sunday|night|week)|ago|yesterday)\b/i.test(c) ? "đơn" : /\b(so far|since|already|for twenty years|how long)\b/i.test(c) ? "hoàn thành" : assert.fail("chưa thấy dấu hiệu thời gian: " + c));
+const u1Dung = (s) => s.replace(/[.?]$/, "").split(/, but /).every((c) => thiU1(c) === canU1(c));
+assert.ok(u1Dung("I lost my bag last week, but I've already bought a new one.") && !u1Dung("I have gone home last night.") && !u1Dung("When have you hurt your arm last Sunday?") && u1Dung("When did you hurt your arm last Sunday?"), "u1Dung tự thử");
+// đề nghị giúp và đáp lời (Unit 1, khung tr. 15)
+const DE_NGHI = /^(Can I help you with|Can I give you a hand|Let me help you)\b/, DAP_DE_NGHI = { nhận: /^(That's very (kind|nice) of you|Yes, please)/, "từ chối": /^Thanks, but I think I'm fine/ };
+// Unit 2 (Remember! tr. 20): ý và thời gian của động từ khuyết thiếu
+const DTKT = { must: ["cần", "hiện tại"], "have to": ["cần", "hiện tại"], "has to": ["cần", "hiện tại"], "mustn't": ["cấm", "hiện tại"], "don't have to": ["không cần", "hiện tại"], should: ["nên", "hiện tại"],
+  "had to": ["cần", "quá khứ"], "didn't have to": ["không cần", "quá khứ"], "will have to": ["cần", "tương lai"] };
+const DTKT_RE = /\b(didn't have to|don't have to|will have to|mustn't|must|should|had to|have to|has to)\b/;
+const dtkt = (s) => { const m = DTKT_RE.exec(mot(s)); assert.ok(m, "không có động từ khuyết thiếu: " + s); return DTKT[m[1]]; };
+const XIN_PHEP = /^(Is it OK if I|Can I (?!help|give)|Do you mind if I|Would you mind if I)\b/, CHO_PHEP = /\b(Of course you can|Sure|No problem|[Pp]lease feel free to)\b/, TU_CHOI = /^(I'm afraid you can't|I'm afraid not|I'm sorry, but that's not possible)/;
+// Unit 3 (Remember! tr. 30): động từ trạng thái không dùng ở thể tiếp diễn, trừ khi chỉ hành động (think of: dự định; have lunch: ăn); động từ nối + tính từ
+const TRANG_THAI = { understanding: "understand", belonging: "belong", thinking: "think", having: "have" }, HANH_DONG = /\b(thinking of|having (lunch|dinner|breakfast))\b/;
+const NOI_V = /\b(feels?|looks?|sounds?|becom(?:es?|ing)|seems?)\b ((?:(?:much|really|very|more and more|now) )*)([a-z]+)/, TT_NOI = new Set(["cleaner", "perfect", "attractive", "popular"]);
+const u3Dung = (s) => { const t = mot(s); const m = /\b(?:am|is|are|'m|'re|'s)(?: not)? ([a-z]+ing)\b/.exec(t);
+  if (m && TRANG_THAI[m[1]] && !HANH_DONG.test(t)) return false;
+  const k = NOI_V.exec(t); if (k) return TT_NOI.has(k[3]);
+  assert.ok(m && TRANG_THAI[m[1]], "chưa có điểm ngữ pháp của Unit 3: " + s); return true; };
+assert.ok(!u3Dung("I'm not understanding this.") && u3Dung("She is having lunch.") && !u3Dung("The plan sounds perfectly.") && u3Dung("The buses are becoming more and more popular."), "u3Dung tự thử");
+// chắc chắn, không chắc chắn (khung tr. 35)
+const CHAC = /\b(no doubt|completely sure|absolutely sure|can't be any doubt|everybody agrees)\b/i, KHONG_CHAC = /\b(not really sure|don't know for sure|some doubt|not certain|not sure)\b/i;
+// Unit 4 (Remember! tr. 44): danh động từ làm chủ ngữ (động từ số ít), bổ ngữ sau be, tân ngữ sau suggest, mind, involve, sau giới từ
+const gerund = (v) => ({ speak: "speaking", learn: "learning", be: "being", meet: "meeting", wait: "waiting", take: "taking", eat: "eating" }[v]);
+const GER = new Set(["speaking", "learning", "being", "meeting", "waiting", "taking", "eating"]), V_GER = /\b(suggest|mind|enjoy|involves?)\b (to )?([a-z]+)/, GIOI_TU = /\b(about|of|for|in|at) ([a-z]+)\b/g, V_GOC = new Set(["speak", "learn", "be", "meet", "wait", "take", "eat"]);
+const gerDung = (s) => { const t = mot(s).replace(/[.?]$/, ""), w = tuOf(s);
+  if (V_GOC.has(w[0])) return false; // động từ nguyên thể đứng đầu câu kể
+  const g = V_GER.exec(t); if (g) return !g[2] && GER.has(g[3]);
+  for (const m of t.matchAll(GIOI_TU)) if (V_GOC.has(m[2]) || m[2] === "to") return false;
+  if (GER.has(w[0])) return !/\b(are|were)\b/.test(t.replace(/before you [a-z ]+? (is|are)\b/, "$1"));
+  return /\b(was|is) [a-z]+ing\b/.test(t) || /\babout being\b/.test(t); };
+assert.ok(!gerDung("Speak two languages makes it easier.") && gerDung("Speaking two languages makes it easier.") && !gerDung("Taking photos are not allowed.") && !gerDung("I suggest to meet at seven.") && gerDung("I suggest meeting at seven.") && !gerDung("Don't worry about be late."), "gerDung tự thử");
+// khen và đáp lời khen (khung tr. 49)
+const KHEN = /\b(excellent|Well done|You are a great)\b/, DAP_KHEN = /^(Thanks for saying that|I appreciate that|I'm (so )?pleased to hear that|Thank you)/;
+// Unit 5 (Remember! tr. 54): V-ing khi chủ ngữ vế chính làm hành động, quá khứ phân từ khi chủ ngữ vế chính chịu hành động, hai vế cùng chủ ngữ
+const DANG_PT = { standing: ["stand", "ing"], stands: ["stand", "khác"], influenced: ["influence", "pp"], influencing: ["influence", "ing"], living: ["live", "ing"], covered: ["cover", "pp"], knew: ["know", "khác"], knowing: ["know", "ing"], planted: ["plant", "pp"], built: ["build", "pp"] };
+const QUAN_HE = { "stand|my uncle": "chủ động", "influence|lan": "bị động", "live|the storm": "không hợp", "influence|plastic bags": "không hợp", "cover|the mountain": "bị động", "know|we": "chủ động", "plant|these trees": "bị động", "build|these houses": "bị động" };
+const ptDung = (s) => { const m = /^([a-z]+)\b[^,]*, (.+)$/.exec(mot(s)); if (!m || !DANG_PT[m[1]]) return false;
+  const [v, dang] = DANG_PT[m[1]], k = Object.keys(QUAN_HE).find((x) => x.startsWith(v + "|") && m[2].startsWith(x.split("|")[1] + " ")); assert.ok(k, "chưa có quan hệ của động từ với chủ ngữ vế chính: " + s);
+  return dang === "ing" ? QUAN_HE[k] === "chủ động" : dang === "pp" && QUAN_HE[k] === "bị động"; };
+assert.ok(ptDung("Standing on the balcony, my uncle could see it.") && !ptDung("Living near the sea, the storm damaged our house.") && !ptDung("Influencing by a film, Lan stopped.") && ptDung("Influenced by a film, Lan stopped."), "ptDung tự thử");
+// cảnh báo (khung tr. 59)
+const CANH_BAO = /^(Watch out|Mind your|I must warn you|I wouldn't)\b/;
+// Cloze: cụm từ cố định ở chỗ trống (1); dạng của từ ở (2); từ nối ở (3): quan hệ ý và loại cụm theo sau
+const CUM = { "ten-thousand-steps": ["___ a walk around the lake", "go for"], "twelve-seconds": ["play an important ___ in the lives", "role"], "weather-notebooks": ["knows lots of old sayings about rain and storms by ___", "heart"] };
+const LOAI_TU = { happily: "trạng từ", happy: "tính từ", happiness: "danh từ", unhappy: "tính từ", safety: "danh từ", safe: "tính từ", safely: "trạng từ", unsafe: "tính từ",
+  researcher: "danh từ chỉ người", research: "danh từ, động từ", researched: "động từ", researching: "V-ing" };
+const NOI = { "rather than": ["thay thế", "V-ing"], "in order to": ["mục đích", "động từ nguyên thể"], "so that": ["mục đích", "mệnh đề"],
+  "according to": ["nguồn", "cụm danh từ"], "instead of": ["thay thế", "cụm danh từ"], "in addition to": ["thêm ý", "cụm danh từ"], "because of": ["nguyên nhân", "cụm danh từ"] };
+const noi = (q, y, sau) => { q.o.forEach((o) => assert.ok(NOI[o.toLowerCase()], `chưa có từ nối “${o}” trong NOI: ` + ten.get(q)));
+  return motLuaChon(q, (o) => NOI[o.toLowerCase()][0] === y && NOI[o.toLowerCase()][1] === sau); };
+const suaLoi = (q, a, b, f) => { const c = LOI.exec(q.q)[1], dung = c.replace(a, b); assert.ok(c !== dung && !f(c) && f(dung) && q.x.includes(dung), "câu trong đề sai luật, câu sửa đúng luật và có trong lời giải: " + dung); return dung; };
+const CHECKS = [
+  // Unit 1: quá khứ đơn, hiện tại hoàn thành; đề nghị giúp, đáp lời
+  { ng: 1, diem: "thi", has: "When ___ your arm?", right: (q) => { assert.ok(/“Last Sunday, /.test(q.q), "Phong trả lời bằng thời điểm đã qua"); return motLuaChon(q, (o) => u1Dung(`When ${o} your arm last Sunday?`)); } },
+  { ng: 1, diem: "thi", has: "Our running club started", right: (q) => { suaLoi(q, "joined it so far", "have joined it so far", u1Dung); return "joined it"; } },
+  { ng: 1, diem: "thi", has: DUNG, tf4: "My uncle has worked as a nurse", right: (q) => q.o.map(u1Dung) },
+  { ng: 1, diem: "thi", has: "You ___ (grow) so much", right: (q) => { const c = tron(q).split("Bin! ")[1], want = "have " + PP1.grow; assert.ok(u1Dung(c.replace("___ (grow)", want))); return want; } },
+  { ng: 1, diem: "thi", has: "", order: "I lost", right: (q) => { assert.ok(u1Dung(q.o.join(" "))); return null; } },
+  { has: "Old lady: “That's very kind of you, young man.", right: (q) => { assert.ok(DAP_DE_NGHI.nhận.test(/Old lady: “([^”]+)”/.exec(q.q)[1]), "bà cụ đáp lời đề nghị giúp"); return motLuaChon(q, (o) => DE_NGHI.test(o)); } },
+  { has: "There are only two cups left.", right: (q) => { assert.ok(DE_NGHI.test(/Mai: “([^”]+)”/.exec(q.q)[1]), "Mai đề nghị giúp"); return motLuaChon(q, (o) => DAP_DE_NGHI["từ chối"].test(o)); } },
+  // Unit 2: must, have to, should; xin phép, cho phép, từ chối
+  { ng: 2, diem: "dtkt", has: "My parents don't allow us to use our phones during meals.", right: (q) => { const m = /^My parents don't allow us to (.+)\.$/.exec(GAN.exec(q.q)[1]), want = `We mustn't ${m[1]}.`;
+    assert.deepEqual(q.o.filter((o) => dtkt(o)[0] === "cấm"), [want], "đúng một câu nói điều bị cấm"); return want; } },
+  { ng: 2, diem: "dtkt", has: "my grandparents ___ lock their doors at night", right: (q) => { assert.ok(/^Thirty years ago, /.test(q.q) && /because all the neighbours knew each other/.test(q.q), "chuyện quá khứ, không cần khoá cửa"); return motLuaChon(q, (o) => { const [y, t] = dtkt(o + " lock"); return y === "không cần" && t === "quá khứ"; }); } },
+  { ng: 2, diem: "dtkt", has: "my father must walk five kilometres", right: (q) => { const f = (c) => { assert.ok(/^In the 1980s, .* were no buses/.test(c)); return dtkt(c)[1] === "quá khứ"; }; suaLoi(q, "must walk", "had to walk", f); return "must walk"; } },
+  { ng: 2, diem: "dtkt", has: "we ___ (have) to walk home", right: (q) => { assert.ok(/^If we miss the last bus tonight, /.test(tron(q)), "việc của tối nay, chưa xảy ra"); const want = "will have"; assert.deepEqual(dtkt(`we ${want} to walk`), ["cần", "tương lai"]); return want; } },
+  { ng: 2, diem: "dtkt", has: "", order: "You", right: (q) => { assert.equal(dtkt(q.o.join(" "))[0], "không cần"); return null; } },
+  { has: "can I borrow your motorbike this evening?", right: (q) => { assert.ok(XIN_PHEP.test(/“Dad, (.+?)”/.exec(q.q)[1].replace(/^c/, "C")), "Phong xin phép"); assert.ok(/against the law/.test(q.q)); return motLuaChon(q, (o) => TU_CHOI.test(o)); } },
+  { has: "Library assistant: “Of course you can.", right: (q) => { assert.ok(CHO_PHEP.test(/Library assistant: “([^”]+)”/.exec(q.q)[1]), "cô thủ thư cho phép"); return motLuaChon(q, (o) => XIN_PHEP.test(o)); } },
+  // Unit 3: động từ trạng thái ở thể tiếp diễn, động từ nối; chắc chắn, không chắc chắn
+  { ng: 3, diem: "trang-thai", has: "You can't see the architect now.", right: (q) => { assert.ok(u3Dung("She is having lunch with the engineers.") && /\blunch\b/.test(q.q), "have lunch là hành động"); return motLuaChon(q, (o) => /^is [a-z]+ing$/.test(o)); } }, // đang diễn ra (now): hiện tại tiếp diễn
+  { ng: 3, diem: "trang-thai", has: DUNG, tf4: "I'm not understanding", right: (q) => q.o.map(u3Dung) },
+  { ng: 3, diem: "noi", has: "The plan for the new park sounds perfectly", right: (q) => { suaLoi(q, "sounds perfectly", "sounds perfect", u3Dung); return "sounds perfectly"; } },
+  { ng: 3, diem: "noi", has: "now look really ___ (attract)", right: (q) => { assert.ok(u3Dung(tron(q).replace("___ (attract)", "attractive").replace(/^.*?, /, ""))); return "attractive"; } },
+  { ng: 3, diem: "noi", has: "", order: "The new electric buses", right: (q) => { assert.ok(u3Dung(q.o.join(" "))); return null; } },
+  { has: "There isn't enough space for them to land.", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(CHAC.test(o), "lựa chọn sai tỏ ý chắc chắn: " + o)); return motLuaChon(q, (o) => KHONG_CHAC.test(o)); } },
+  { has: "It's faster and cheaper than driving.", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(KHONG_CHAC.test(o), "lựa chọn sai tỏ ý không chắc: " + o)); return motLuaChon(q, (o) => CHAC.test(o)); } },
+  // Unit 4: danh động từ; khen, đáp lời khen
+  { ng: 4, diem: "ger", has: "Speak two languages makes it easier", right: (q) => { suaLoi(q, "Speak two", "Speaking two", gerDung); return "Speak two languages"; } },
+  { ng: 4, diem: "ger", has: "Don't worry about ___ late", right: (q) => motLuaChon(q, (o) => gerDung(q.q.replace("___", o)) && o === gerund("be")) },
+  { ng: 4, diem: "ger", has: "It is a good idea to learn a few words of Thai", right: (q) => { const m = /^It is a good idea to learn (.+)\.$/.exec(GAN.exec(q.q)[1]), want = `${hoa(gerund("learn"))} ${m[1]} is a good idea.`;
+    assert.ok(gerDung(want)); q.o.filter((o) => o !== want && !/^It is/.test(o)).forEach((o) => assert.ok(!gerDung(o), "lựa chọn sai sai luật: " + o)); assert.ok(q.o.filter((o) => /^It is/.test(o)).every((o) => /after you visit/.test(o)), "lựa chọn đúng luật còn lại khác nghĩa (after)"); return want; } },
+  { ng: 4, diem: "ger", has: DUNG, tf4: "Taking photos are not allowed", right: (q) => q.o.map(gerDung) },
+  { has: "Your talk about Cambodia was excellent, Nam!", right: (q) => { assert.ok(KHEN.test(/Ms Lan: “([^”]+)”/.exec(q.q)[1]), "cô Lan khen Nam"); return motLuaChon(q, (o) => DAP_KHEN.test(o)); } },
+  // Unit 5: mệnh đề phân từ; cảnh báo
+  { ng: 5, diem: "pt", has: "___ on the balcony, my uncle", right: (q) => motLuaChon(q, (o) => /^[A-Z][a-z]+$/.test(o) && ptDung(q.q.replace("___", o))) },
+  { ng: 5, diem: "pt", has: "Lan was influenced by a film about the oceans.", right: (q) => { const [s1, s2] = GOP_CAU.exec(q.q)[1].split(/(?<=\.) /), want = s1.replace(/^Lan was influenced/, "Influenced").replace(/\.$/, "") + ", " + s2.replace(/^She/, "Lan");
+    assert.ok(ptDung(want)); q.o.filter((o) => o !== want).forEach((o) => assert.ok(!ptDung(o), "lựa chọn sai sai luật: " + o)); return want; } },
+  { ng: 5, diem: "pt", has: DUNG, tf4: "Living near the sea", right: (q) => q.o.map(ptDung) },
+  { ng: 5, diem: "pt", has: "___ (build) on low land near the river", right: (q) => { assert.ok(ptDung(tron(q).replace("___ (build)", "Built"))); return "Built"; } },
+  { has: "Bin: “Thanks for the warning.”", right: (q) => { assert.ok(/The floor is still wet, and you might fall\./.test(q.q), "có mối nguy hiểm"); return motLuaChon(q, (o) => CANH_BAO.test(o)); } },
+  // Cloze: chỗ trống (1) là cụm từ cố định; (2) dạng của từ; (3) từ nối, câu bị động
+  ...Object.entries(CUM).map(([pp, [cum, dap]]) => ({ has: "", p: pp, k: 1, right: (q) => { assert.ok(cauTrong(q).includes(cum), `chỗ trống (1) của ${pp}: ${cum}`); return dap; } })),
+  { diem: "trang-tu", has: "", p: "ten-thousand-steps", k: 2, right: (q) => { assert.ok(/\bhe ___ tells me stories\b/.test(cauTrong(q)), "giữa chủ ngữ và động từ tells: trạng từ"); return motLuaChon(q, (o) => LOAI_TU[o] === "trạng từ"); } },
+  { diem: "noi-thay-the", has: "", p: "ten-thousand-steps", k: 3, right: (q) => { assert.ok(/talking to each other ___ looking at two different screens/.test(cauTrong(q)), "nói chuyện thay cho nhìn màn hình; theo sau là V-ing"); return noi(q, "thay thế", "V-ing"); } },
+  { diem: "danh-tu", has: "", p: "twelve-seconds", k: 2, right: (q) => { assert.ok(/cross the road in ___\.$/.test(cauTrong(q)), "sau giới từ in, cuối câu: danh từ"); return motLuaChon(q, (o) => LOAI_TU[o] === "danh từ"); } },
+  { diem: "bi-dong", has: "", p: "twelve-seconds", k: 3, right: (q) => { assert.ok(/^The cards ___ to older people for free/.test(cauTrong(q)), "thẻ được phát: bị động, chủ ngữ số nhiều"); return motLuaChon(q, (o) => /^are [a-z]+(en|ed)$/.test(o)); } },
+  { diem: "danh-tu-nguoi", has: "", p: "weather-notebooks", k: 2, right: (q) => { assert.ok(/a ___ from the city university came to see/.test(cauTrong(q)), "sau a, là người đến xem sổ: danh từ chỉ người"); return motLuaChon(q, (o) => LOAI_TU[o] === "danh từ chỉ người"); } },
+  { diem: "noi-nguon", has: "", p: "weather-notebooks", k: 3, right: (q) => { assert.ok(/^___ these notes, there were only nine days/.test(cauTrong(q)), "số liệu lấy từ sổ; theo sau là cụm danh từ"); return noi(q, "nguồn", "cụm danh từ"); } },
+];
+const daTinh = new Set(), nguPhap = new Set(), diem = new Map();
+CHECKS.forEach((c) => {
+  let q;
+  if (c.order) { const m = kho.filter((x) => x.type === "order" && x.o[0] === c.order); assert.equal(m.length, 1, "câu sắp xếp mở đầu “" + c.order + "”"); q = m[0]; }
+  else if (c.tf4) { const m = kho.filter((x) => x.type === "tf4" && x.q === c.has && x.o[0].startsWith(c.tf4)); assert.equal(m.length, 1, "câu đúng/sai mở đầu “" + c.tf4 + "”"); q = m[0]; }
+  else if (c.p) { const m = kho.filter((x) => x.p === c.p && x.q === `Choose the best option for blank (${c.k}).`); assert.equal(m.length, 1, `chỗ trống (${c.k}) của ${c.p}`); q = m[0]; }
+  else q = cauCua(c.has);
+  const want = c.right(q), at = ten.get(q) + " (" + (c.has || c.order || c.p + " " + c.k) + ")";
+  assert.ok(!daTinh.has(q), "hai mục CHECKS cùng một câu: " + at);
+  daTinh.add(q); n++;
+  if (c.diem) diem.set(q, c.diem);
+  if (c.ng) { assert.equal(unitOf(q), c.ng, "câu ngữ pháp đúng chủ đề Unit " + c.ng + ": " + at); nguPhap.add(q); }
+  if (want === null) return;
+  const got = q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.a : q.o[0];
+  assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
+});
+// điểm ngữ pháp của chỗ trống đoạn điền không là điểm của câu Unit cùng đề, mỗi điểm chỉ hỏi một lần trong chủ đề Cloze của kho (Rút ra RS11)
+[S.de1, S.de2, S.pool].forEach((id) => {
+  const qs = kho.filter((q) => q.src === id), cl = qs.filter((q) => q.topic === "Cloze" && diem.has(q)).map((q) => diem.get(q));
+  cl.forEach((d) => assert.ok(!qs.some((q) => unitOf(q) && diem.get(q) === d), `${id}: đoạn điền hỏi điểm “${d}” mà câu Unit cùng đề cũng hỏi`));
+});
+{ const cl = kho.filter((q) => q.topic === "Cloze" && diem.has(q)).map((q) => diem.get(q)); assert.equal(new Set(cl).size, cl.length, "điểm ngữ pháp của các chỗ trống đoạn điền trùng nhau"); }
+// câu Everyday English đặt đúng Unit theo khung của sách
+[[DE_NGHI, 1], [DAP_DE_NGHI["từ chối"], 1], [XIN_PHEP, 2], [TU_CHOI, 2], [KHONG_CHAC, 3], [CHAC, 3], [DAP_KHEN, 4], [CANH_BAO, 5]].forEach(([re, u]) => kho.filter((q) => q.type === "mc" && re.test(q.o[0]) && !q.p).forEach((q) => assert.equal(unitOf(q), u, `câu Everyday English của Unit ${u}: ` + ten.get(q))));
+// câu nào cũng đã tính lại, trừ câu từ vựng (kiểm tra theo từ của sách ở dưới), câu Reading
+const TU = { 1: ["treatment", "nutrients", "suffer"], 2: ["footsteps", "cultural values", "curious"], 3: ["pedestrian", "roof garden", "sensors"],
+  4: ["represent", "cultural exchange", "contribution", "live-streamed", "proposed"], 5: ["deforestation", "consequences", "atmosphere", "leaflets", "fossil fuels"] };
+const GOC = { nutrients: "nutrient", "cultural values": "cultural value", sensors: "sensor", "live-streamed": "live-stream", proposed: "propose", consequences: "consequence", leaflets: "leaflet", "fossil fuels": "fossil fuel" }; // chữ tìm trong trang sách
+const tuVung = kho.filter((q) => unitOf(q) && !daTinh.has(q));
+tuVung.forEach((q) => {
+  assert.ok(q.type === "mc", "câu chưa tính lại đáp án (chỉ câu từ vựng trắc nghiệm được bỏ qua): " + ten.get(q));
+  assert.equal(TU[unitOf(q)].filter((t) => mot(q.o[0]) === t).length, 1, "đáp án câu từ vựng là từ của Unit trong TU: " + ten.get(q));
+});
+Object.entries(TU).forEach(([u, ws]) => ws.forEach((t) => assert.equal(tuVung.filter((q) => unitOf(q) === +u && mot(q.o[0]) === t).length, 1, `từ “${t}” của Unit ${u}: đúng một câu`)));
+// ô Biết của Unit chỉ có câu từ vựng; ô rút 2 câu không lấy đáp án câu này làm lựa chọn sai của câu kia; đáp án của các câu ngữ pháp cùng
+// Unit khác nhau (mỗi điểm ngữ pháp một đáp án riêng); đáp án câu từ vựng không là lựa chọn sai của câu nào khác trong kho
+Object.keys(UNITS).forEach((u) => {
+  const t = `Unit ${u} · ${UNITS[u]}`;
+  kho.filter((q) => q.topic === t && q.lv === 1).forEach((q) => assert.ok(tuVung.includes(q), `ô (${t}, Biết) chỉ đặt câu từ vựng: ${ten.get(q)}`));
+  kho.filter((q) => q.topic === t && q.lv > 1).forEach((q) => assert.ok(!tuVung.includes(q), `câu từ vựng chỉ ở ô Biết: ${ten.get(q)}`));
+  [1, 2, 3].filter((l) => M[t][l - 1] >= 2).forEach((l) => { const qs = kho.filter((q) => q.topic === t && q.lv === l && q.type === "mc");
+    qs.forEach((a) => qs.filter((b) => b !== a).forEach((b) => assert.ok(!b.o.slice(1).some((o) => mot(o) === mot(a.o[0])), `ô (${t}, mức ${l}) rút ${M[t][l - 1]} câu: đáp án của ${ten.get(a)} là lựa chọn sai của ${ten.get(b)}`))); });
+  const dap = kho.filter((q) => q.topic === t && nguPhap.has(q) && (q.type === "mc" || q.type === "fill")).map((q) => mot(q.type === "mc" ? q.o[0] : q.ans[0]));
+  assert.equal(new Set(dap).size, dap.length, `${t}: đáp án của câu ngữ pháp trùng nhau: ${dap.join(", ")}`);
+});
+tuVung.forEach((a) => kho.filter((b) => b !== a && b.type === "mc").forEach((b) => assert.ok(!b.o.slice(1).some((o) => mot(o) === mot(a.o[0])), `đáp án “${a.o[0]}” của ${ten.get(a)} là lựa chọn sai của ${ten.get(b)}`)));
+assert.equal(kho.filter((q) => q.topic === "Pronunciation" || q.topic === "Reading" || daTinh.has(q) || tuVung.includes(q)).length, kho.length);
+
+/* ---------- đề bài không trùng câu nào khác trong file (Rút ra N8) ---------- */
+const goc = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "");
+{
+  const khac = KHAC11.flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ at: b.id, k: goc(q.q + (q.o ? q.o.join("|") : "")) })));
+  const deBai = kho.map((q) => ({ at: ten.get(q), k: goc(q.q + (q.o ? q.o.join("|") : "")) })).concat(khac, TRUOC.map(({ q }) => ({ at: tenTruoc.get(q), k: goc(q.q + (q.o ? q.o.join("|") : "")) })));
+  kho.forEach((q) => { const k = goc(q.q + (q.o ? q.o.join("|") : "")), cung = deBai.filter((e) => e.k === k).map((e) => e.at); assert.deepEqual(cung, [ten.get(q)], "đề bài trùng: " + cung.join(", ")); });
+}
+
+/* ---------- rút thử ---------- */
+const seen = new Set();
+for (let k = 0; k < 400; k++) {
+  const d = Quiz.draw(p);
+  assert.equal(d.notes.length, 0, "rút thử có ghi chú: " + d.notes.join("; "));
+  assert.equal(d.questions.length, p.n);
+  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d.questions, t, l)), v, `rút đúng ma trận ở chủ đề ${t}`));
+  DOAN.forEach((t) => assert.equal(new Set(d.questions.filter((q) => q.topic === t).map((q) => q.p)).size, 1, t + ": rút trọn một đoạn"));
+  d.questions.forEach((q) => seen.add(Quiz.key(q)));
+}
+assert.equal(seen.size, kho.length, "400 lần rút thử phải gặp đủ câu của kho");
+// học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên không rút lại câu của đề đó (Rút ra N12)
+[S.de1, S.de2].forEach((lam) => {
+  const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null);
+  for (let k = 0; k < 30; k++) {
+    const d = Quiz.draw(p, hist);
+    assert.equal(d.notes.length, 0); assert.equal(d.questions.length, p.n);
+    assert.ok(d.questions.every((q) => q.src !== lam), `đã làm hết ${lam} thì không rút lại câu của đề đó`);
+  }
+});
+
+/* ---------- dò lộ đáp án giữa hai câu cùng hiện ----------
+   Như tests/ta10-ck1.js. Cùng hiện: mọi cặp câu của kho (đề ngẫu nhiên rút câu của mọi ô), trừ câu của hai đoạn đọc khác nhau (đáp án
+   Cloze, Reading chỉ dò ở câu cùng đoạn và câu không có đoạn đọc; đề “Ôn chủ đề” Reading, Cloze dò thêm cả đoạn khác cùng chủ đề), và mọi
+   cặp câu cùng chủ đề của kho này với kho giữa kì II, cuối năm (đề “Ôn chủ đề” rút chung Pronunciation, Cloze, Reading). Chữ cần dò của
+   đáp án (lựa chọn đúng, đáp án điền), so cả từ, bỏ đuôi -s, -ed, -ing (Rút ra N25b, N10): đáp án một từ ngữ pháp (NGU_PHAP) thì cụm gồm
+   đáp án và chữ ngay sau chỗ trống (Rút ra N9-ck1-ta); đáp án một từ khác thì từ đó; đáp án 2–3 từ thì cả cụm; đáp án là câu thì các
+   chuỗi 3 từ liền nhau không có ở lựa chọn sai nào; đáp án câu Pronunciation thì chỉ dò ở câu Pronunciation khác. Chữ của câu kia: đề
+   bài, đáp án, lời giải, các ý của câu đúng/sai, mảnh của câu sắp xếp, đoạn đọc (khác đoạn của câu này); lựa chọn sai của câu trắc
+   nghiệm không tính (Rút ra N25). Đáp án không lặp từ (trừ từ ngữ pháp) của chính đề bài câu có chỗ trống, không tính chữ trong ngoặc và
+   lời nói trực tiếp ‘…’ (Rút ra N12, N8-ck2-ta (6)). Lời dặn chuẩn (TU_CHUNG) cũng là chữ cùng hiện. */
+const NGU_PHAP = new Set(("a an the of to in on at for from with by about and or but so than as if when while because before after is are was were be been am have has had do does did will would can could should must might may not no i you he she it we they me " +
+  "him her us them my your his its our their this that these those there here what where who whose how which why yet since ago already ever never just very too more most all some any one every each other also up out down off around away into over like much many few little lot lots " +
+  "however therefore otherwise unless until whether despite although besides").split(" "));
+const tu = (s) => String(s).toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean).map((w) => w.replace(/'s$/, ""));
+const goc1 = (w) => { w = w.replace(/ies$/, "y"); const d = ["ing", "ed", "es", "s", "e"].find((x) => w.endsWith(x) && w.length - x.length >= 4 && !/ss$/.test(w)); return d ? w.slice(0, -d.length) : w; };
+const noiTu = (s) => " " + tu(s).map(goc1).join(" ") + " ";
+const XAC_DINH = new Set(["the", "a", "an", "my", "our", "your", "his", "her", "their"]);
+const chuCua = (q, coDoan) => [q.q, q.x].concat(q.type === "mc" ? [q.o[0]] : q.o || [], q.ans || [], coDoan && q.p ? [psgCua(q).text] : []);
+// lời dặn chuẩn, câu hỏi chung: không tính khi so chuỗi với sách, kho khác, câu gần trùng (sách và các kho khác cũng dùng)
+const TU_CHUNG = ["Read the text. Then answer the questions.", "Read the text. Choose the best option for each numbered blank.", "Read the text again. Is each sentence true or false?",
+  "Choose the best option for blank", "Which part of the sentence is wrong?", "Choose the sentence closest in meaning:", "Choose the sentence that best combines the two sentences:",
+  "Put the words in the correct order.", "Is each sentence grammatically correct?", "Write the correct form of the word in brackets.", "Write the correct form of the verb in brackets.",
+  "Which word has the sound", "Which word is stressed on the first syllable?", "Which word is stressed on the second syllable?"];
+// cungHien(a, b): hai câu có thể hiện cùng lúc; khacDoan: đáp án Cloze, Reading dò cả câu, đoạn đọc của đoạn khác (đề “Ôn chủ đề”)
+const doLo = (qs, tenCau, cungHien = () => true, khacDoan = false) => {
+  const ra = [];
+  qs.forEach((q) => {
+    if (q.type !== "mc" && q.type !== "fill") return;
+    const A = q.type === "mc" ? q.o[0] : q.ans[0], raw = tu(A), w = raw.map(goc1), sai = q.type === "mc" ? q.o.slice(1).map(noiTu) : [];
+    let can;
+    if (raw.length === 1 && NGU_PHAP.has(raw[0]) && /___/.test(q.q + (q.p ? psgCua(q).text : ""))) {
+      const cau = q.p && /blank \(\d\)/.test(q.q) ? cauTrong(q) : q.q;
+      const sauCho = tu(cau.split("___")[1] || ""), them = sauCho.slice(0, XAC_DINH.has(sauCho[0]) || ["you", "your"].includes(sauCho[0]) ? 2 : 1);
+      can = [w.concat(them.map(goc1)).join(" ")];
+    } else can = w.length >= 4 ? [...new Set(w.slice(0, -2).map((_, i) => w.slice(i, i + 3).join(" ")))].filter((c) => !sai.some((s) => s.includes(" " + c + " "))) : [w.join(" ")];
+    // (trừ câu hội thoại có chỗ trống là cả lời đáp: lời đáp nhắc lại chữ của câu hỏi, như các lựa chọn sai)
+    if (/___/.test(q.q) && !/“___/.test(q.q) && !DOAN.includes(q.topic) && q.topic !== "Pronunciation" && tenCau(q) && ten.has(q)) {
+      const de = new Set(tu(q.q.replace(/\([^)]*\)/g, " ").replace(/‘[^’]*’/g, " ")).map(goc1));
+      raw.filter((x) => !NGU_PHAP.has(x)).map(goc1).filter((x) => de.has(x)).forEach((x) => ra.push(`${tenCau(q)} (chính đề bài): ${x}`));
+    }
+    qs.forEach((p2) => {
+      if (p2 === q || !cungHien(q, p2)) return;
+      // đáp án Cloze dò ở câu không có đoạn đọc và câu cùng đoạn; đáp án Reading chỉ dò ở câu cùng đoạn (đề “Ôn chủ đề”: cả đoạn khác)
+      if (!khacDoan && ((q.p && p2.p && (q.p !== p2.p || psgCua(q) !== psgCua(p2))) || (q.topic === "Reading" && (p2.p !== q.p || psgCua(p2) !== psgCua(q))))) return;
+      if (q.topic === "Pronunciation") {
+        if (p2.topic === "Pronunciation") can.filter((c) => noiTu(chuCua(p2, false).join(" | ")).includes(" " + c + " ")).forEach((c) => ra.push(`${tenCau(p2)} → ${tenCau(q)}: ${c}`));
+        return;
+      }
+      const T = chuCua(p2, p2.p !== q.p || psgCua(p2) !== psgCua(q)).map(noiTu).join("|");
+      can.filter((c) => T.includes(" " + c + " ")).forEach((c) => ra.push(`${tenCau(p2)} → ${tenCau(q)}: ${c}`));
+    });
+    // lời dặn chuẩn hiện cùng mọi câu
+    const LD = noiTu(TU_CHUNG.join(" | "));
+    if (q.topic !== "Pronunciation") can.filter((c) => LD.includes(" " + c + " ")).forEach((c) => ra.push(`lời dặn → ${tenCau(q)}: ${c}`));
+  });
+  return [...new Set(ra)];
+};
+const lo = doLo(kho, (q) => ten.get(q)).concat(TOPICS.flatMap((t) => doLo(kho.filter((q) => q.topic === t), (q) => ten.get(q), () => true, DOAN.includes(t))));
+const loDung = [...new Set(lo)];
+if (process.env.DO_LO) console.log("Đáp án có ở câu cùng hiện (xem tay):\n" + loDung.join("\n"));
+// đã xem tay: không lộ thật; cả dòng của tests/soat-nhap.js (dò mọi từ của đáp án, cả lựa chọn sai của câu kia)
+const DA_XEM = [];
+assert.deepEqual(loDung.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
+// đề “Ôn chủ đề” Pronunciation, Cloze, Reading: câu cùng chủ đề của kho giữa kì II, cuối năm; không trùng đáp án, chuỗi 6 từ của đề bài; dò
+// lộ mọi cặp có ít nhất một câu của kho này
+const tenCD = (q) => ten.get(q) || tenTruoc.get(q);
+const CHU_DE_CHUNG = ["Pronunciation", "Cloze", "Reading"];
+const truocCD = TRUOC.map((x) => x.q).filter((q) => CHU_DE_CHUNG.includes(q.topic));
+assert.deepEqual([...new Set(truocCD.map((q) => q.topic))].sort(), CHU_DE_CHUNG.slice().sort(), "hai kho trước có đủ các chủ đề chung");
+const boChung = (s) => TU_CHUNG.reduce((a, l) => a.split(l).join(" | "), String(s));
+{
+  const daAn = (q) => (q.type === "mc" ? q.o[0] : q.type === "fill" ? q.ans[0] : null);
+  const cap6 = (s) => { const w = boChung(s).toLowerCase().replace(/[^a-z'|]+/g, " ").split(/\s+/).filter(Boolean), r = []; for (let i = 0; i + 6 <= w.length; i++) { const c = w.slice(i, i + 6); if (!c.includes("|")) r.push(c.join(" ")); } return r; };
+  kho.forEach((q) => {
+    const a = daAn(q), cung = truocCD.filter((o) => o.topic === q.topic);
+    if (a !== null) cung.forEach((o) => assert.ok(goc(daAn(o) || "") !== goc(a), `${ten.get(q)} trùng đáp án “${a}” với ${tenTruoc.get(o)} cùng chủ đề`));
+    if (DOAN.includes(q.topic)) return;
+    const c6 = new Set(cap6(q.q));
+    cung.forEach((o) => cap6(o.q).filter((c) => c6.has(c)).forEach((c) => assert.fail(`${ten.get(q)}: đề bài có chuỗi 6 từ “${c}” trùng đề bài ${tenTruoc.get(o)} cùng chủ đề`)));
+  });
+}
+const loCD = CHU_DE_CHUNG.flatMap((t) => doLo(kho.concat(truocCD).filter((q) => q.topic === t), tenCD, (a, b) => ten.has(a) || ten.has(b), DOAN.includes(t))).filter((s) => !lo.includes(s));
+if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề của kho giữa kì II, cuối năm (đề “Ôn chủ đề”, xem tay):\n" + loCD.join("\n"));
+const DA_XEM_CHU_DE = [];
+assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án có ở câu cùng chủ đề của hai kho trước đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
+// bộ dò bắt được chỗ lộ cố ý viết sai
+{
+  const a = cauCua("Because of ___, the hills behind our village"), e = cauCua("Floods, long dry seasons");
+  const gia = Object.assign({}, e, { x: e.x + " Deforestation makes them worse." });
+  assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: deforestation$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
+  const c = cauCua("When ___ your arm?"), gia2 = Object.assign({}, e, { x: e.x + " How did you hurt yourself?" });
+  assert.ok(doLo([c, gia2], (q) => q.topic).some((s) => /: did you hurt$/.test(s)), "bộ dò phải bắt được đáp án ba từ ở lời giải câu khác");
+  const r = kho.find((q) => q.p === "street-app" && q.lv === 1), tr = truocCD.find((q) => q.topic === "Reading" && q.type === "mc");
+  const gia4 = Object.assign({}, tr, { x: tr.x + " There was a broken light near the gate." });
+  PSG_TRUOC.set(gia4, PSG_TRUOC.get(tr));
+  assert.ok(doLo([r, gia4], tenCD, (x, y) => ten.has(x) || ten.has(y), true).some((s) => /: a broken light$/.test(s)), "bộ dò phải bắt được đáp án Reading ở câu của đoạn khác (đề “Ôn chủ đề”)");
+}
+
+/* ---------- không gần trùng câu của kho Tiếng Anh 9, 10, 12 (9-ta.js, 10-ta.js, 12-ta.js) và các kho Tiếng Anh 11 khác ----------
+   Đề bài cùng lựa chọn (mảnh sắp xếp, ý đúng/sai) có từ 4 cặp hai từ liền nhau chung với một câu của các kho đó và số cặp chung từ một
+   nửa số cặp của câu ít cặp hơn thì báo. Không tính lời dặn chuẩn (TU_CHUNG) và cặp có ở từ 3% số câu đem so. */
+{
+  const khac = BANKS.filter((b) => ["9-ta.js", "10-ta.js", "12-ta.js"].includes(b.file) || b.file === "11-ta.js" && !/^ta11-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, q })));
+  const cap2 = (s) => { const w = boChung(s).toLowerCase().replace(/[^a-z'|]+/g, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => !c.includes("|")); };
+  const chu = (q) => [q.q].concat(q.o || []).join(" | ");
+  const tatCa = kho.concat(khac.map((x) => x.q)), df = {};
+  tatCa.forEach((q) => new Set(cap2(chu(q))).forEach((c) => (df[c] = (df[c] || 0) + 1)));
+  const capCua = (q) => new Set(cap2(chu(q)).filter((c) => (df[c] || 0) < 0.03 * tatCa.length));
+  const gan = kho.flatMap((q) => { const c = capCua(q); return khac.map((o) => { const d = capCua(o.q), chung = [...c].filter((x) => d.has(x)); return chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) ? `${ten.get(q)} ~ ${o.id}: ${chung.join(", ")}` : null; }).filter(Boolean); });
+  if (process.env.DO_KHO) console.log("Câu gần trùng câu của 9-ta.js, 10-ta.js, 12-ta.js, các kho Tiếng Anh 11 khác:\n" + gan.join("\n"));
+  assert.deepEqual(gan, [], "đề bài gần trùng câu của kho Tiếng Anh 9, 10, 12 hay kho Tiếng Anh 11 khác");
+}
+
+/* ---------- sách: tên Unit, khung Remember!, Everyday English, luyện âm, từ của Unit, từ đã học, không chép sách, nếu có OnUp-Book ---------- */
+const BOOK = path.join(__dirname, "../../OnUp-Book");
+const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
+// nhớ kết quả của khongDau: mỗi chuỗi chỉ chuẩn hoá một lần
+const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(s); let v = m.get(k); if (v === undefined) { v = f(k); if (typeof v === "string") m.set(k, v); } return v; }; };
+// tra nhanh chuỗi k từ (như tests/ta10-ck1.js): băm mọi chuỗi k từ của chữ một lần, chỉ so thật khi băm có
+const traChu = (() => {
+  const bam = (w, k) => {
+    const A = new Uint32Array(w.length), B = new Uint32Array(w.length), n = Math.max(0, w.length - k + 1), H = new Float64Array(n);
+    for (let i = 0; i < w.length; i++) { let a = 0x811c9dc5, b = 0x1b873593; const t = w[i]; for (let j = 0; j < t.length; j++) { const x = t.charCodeAt(j); a = Math.imul(a ^ x, 0x01000193); b = Math.imul(b ^ x, 0x5bd1e995); } A[i] = a; B[i] = b; }
+    for (let i = 0; i < n; i++) { let a = 0x9e3779b9, b = 0x85ebca6b; for (let j = i; j < i + k; j++) { a = Math.imul(a ^ A[j], 0x01000193); b = Math.imul(b ^ B[j], 0x5bd1e995); } H[i] = (a >>> 0) * 2097152 + (b >>> 11); }
+    return H;
+  };
+  const co = (H, h) => { let l = 0, r = H.length - 1; while (l <= r) { const m = (l + r) >> 1; if (H[m] === h) return true; if (H[m] < h) l = m + 1; else r = m - 1; } return false; };
+  const chuMot = new Map(), chuDs = new WeakMap();
+  const bang = (m, k, tao) => { if (!m.has(k)) m.set(k, tao().sort()); return m.get(k); };
+  return {
+    co: (s, c) => { const w = c.split(" "); if (!chuMot.has(s)) chuMot.set(s, new Map()); return co(bang(chuMot.get(s), w.length, () => bam(s.split(" "), w.length)), bam(w, w.length)[0]) && s.includes(" " + c + " "); },
+    loc: (ds, c) => {
+      const w = c.split(" "), k = w.length;
+      if (!chuDs.has(ds)) chuDs.set(ds, new Map());
+      const H = bang(chuDs.get(ds), k, () => { const hs = ds.map((o) => bam(o.s.split(" "), k)), ra = new Float64Array(hs.reduce((a, h) => a + h.length, 0)); let i = 0; hs.forEach((h) => { ra.set(h, i); i += h.length; }); return ra; });
+      return co(H, bam(w, k)[0]) ? ds.filter((o) => o.s.includes(" " + c + " ")) : [];
+    },
+  };
+})();
+// lời dặn chuẩn, câu hỏi chung (TU_CHUNG) thay bằng “|” trước khi so chuỗi (sách và các kho khác cũng dùng)
+const TU_CHUNG_ = TU_CHUNG.map((c) => " " + c.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim() + " ").sort((a, b) => b.length - a.length);
+const khongDau = nhoChuoi((s) => {
+  let t = " " + String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim() + " ";
+  TU_CHUNG_.forEach((c) => { while (t.includes(c)) t = t.replace(c, " | "); });
+  return t.trim();
+});
+const chuoi = (s, k) => { const w = khongDau(s).split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|")) ra.push(c.join(" ")); } return ra; };
+const truong = (q) => [q.q, q.x].concat(q.o || [], q.ans || [], q.p && q === kho.find((x) => x.p === q.p) ? [PSG[q.p].text] : []);
+if (SACH.length) {
+  const f11 = SACH.find((f) => /lop-11[\\/]tieng-anh-11[\\/]/.test(f));
+  assert.ok(f11, "OnUp-Book có Tiếng Anh 11");
+  const raw = fs.readFileSync(f11, "utf8"), parts = raw.split(/=== page-\d+ · ([^=]+) ===/), trang = {};
+  for (let i = 1; i < parts.length; i += 2) { const m = /trang in (\d+)/.exec(parts[i]); if (m) trang[+m[1]] = (trang[+m[1]] || "") + parts[i + 1]; }
+  // trang của từng Unit (Contents: Unit 1 tr. 8, Unit 2 tr. 18, Unit 3 tr. 28, Review 1 tr. 38, Unit 4 tr. 42, Unit 5 tr. 52, Review 2 tr. 62,
+  // Unit 6 tr. 66); từ Glossary của Unit 1–5 (tr. 124–127, chữ OCR lẫn cột) chép từ ảnh page-126 đến page-129 ở GLOSS
+  const BAT_DAU = { 1: 8, 2: 18, 3: 28, 4: 42, 5: 52 }, HET = { 1: 18, 2: 28, 3: 38, 4: 52, 5: 62 }, HET_REVIEW2 = 66;
+  const GLOSS = { 1: "antibiotic bacteria balanced cut down on diameter disease energy examine fitness food poisoning germ give up illness infection ingredient life expectancy muscle nutrient organism press-up properly recipe regular spread star jump strength suffer treatment tuberculosis virus work out",
+    2: "adapt argument characteristic conflict curious digital native experience extended family freedom generation gap hire honesty individualism influence limit nuclear family screen time social media value view",
+    3: "article card reader city dweller cycle path efficiently high-rise infrastructure interact liveable neighbourhood operate pedestrian privacy roof garden sense of community sensor skyscraper smart city sustainable traffic jam urban centre",
+    4: "apply celebration community compliment contribution cultural exchange current development eye-opening honour issue leadership skills live-stream politics promote proposal propose qualify region relation represent representative strengthen support take part in volunteer youth",
+    5: "atmosphere balance carbon dioxide coal consequence cut down deforestation emission environment farming farmland fossil fuel global warming heat-trapping human activity impact leaflet methane pollutant release renewable sea level soil soot temperature waste" };
+  const mucLuc = fs.readFileSync(path.join(path.dirname(f11), "README.md"), "utf8");
+  const trangDen = (a, b) => { let s = ""; for (let t = a; t < b; t++) s += " " + (trang[t] || ""); return s; };
+  const GLOSS_TRANG = [124, 125, 126, 127].map((t) => trang[t] || "").join(" ");
+  Object.entries(UNITS).forEach(([u, t]) => {
+    assert.ok(mucLuc.includes(`| ${BAT_DAU[u]} | page-${String(BAT_DAU[u] + 2).padStart(3, "0")} | Unit ${u}: ${t} |`), `mục lục ghi Unit ${u}: ${t}, trang in ${BAT_DAU[u]}`);
+    assert.ok((trang[2] || "").replace(/\s+/g, "").toUpperCase().includes(t.replace(/\s+/g, "").toUpperCase()), `Contents ghi Unit ${u}: ${t}`);
+    GLOSS[u].split(" ").filter((w) => w.length > 3 && !/^(poisoning|native|family|dweller|garden|sense|skills|warming|activity|dioxide|media|smart)$/.test(w))
+      .forEach((w) => assert.ok(new RegExp(w.replace(/(e|y)$/, "").replace(/-/g, "\\W?"), "i").test(trangDen(BAT_DAU[u], HET[u]) + GLOSS_TRANG), `từ Glossary “${w}” có trong trang của Unit ${u} hay Glossary`));
+  });
+  assert.ok(mucLuc.includes("| 38 | page-040 | Review 1 |") && mucLuc.includes("| 62 | page-064 | Review 2 |") && mucLuc.includes("| 124 | page-126 | Glossary |"), "mục lục ghi Review 1, Review 2, Glossary");
+  const chuUnit = (u) => (trangDen(BAT_DAU[u], HET[u]) + " " + GLOSS[u]).toLowerCase().replace(/[’]/g, "'").replace(/\|/g, "i").replace(/\s+/g, " ");
+  // khung Remember!, Everyday English, khung luyện âm có các điểm được hỏi (chữ OCR; OCR đọc I thành |)
+  // (chữ OCR dính ở khung tr. 25: “Isit OKifI(go)”, “Ofcourse you can”)
+  const CO = { 1: ["strong and weak forms of", "do not receive stress and are", "at the end of short answers", "something that started and finished in", "often used with since, for", "often used with just or recently", "can i help you with", "that's very kind", "thanks, but"],
+    2: ["contracted forms", "say it is necessary to do something at present", "obligations in the past or in the future", "something we are not allowed to do", "that something is not necessary", "isit okifi(go)", "ofcourse you can", "i'm afraid you can't"],
+    3: ["linking final consonants to", "a word beginning with a vowel sound", "stative verbs describe a state", "used in the continuous form to describe", "a linking verb is used to link the subject with", "i'm not really sure about it", "have no doubt about it"],
+    4: ["elision of vowels", "weak vowels, such as the schwa sound", "functions as a noun", "the subject of a sentence", "a complement after the verb be", "or after prepositions", "thanks for saying that", "well done"],
+    5: ["sentence stress and rhythm", "content words", "present participle", "same subject and the action is done by the same", "passive meaning", "give the reason for an action", "watch out", "giving warnings"] };
+  Object.entries(CO).forEach(([u, cs]) => cs.forEach((c) => assert.ok(chuUnit(+u).includes(c), `trang Unit ${u} có “${c}”`)));
+  Object.entries(TU).forEach(([u, ws]) => { const c = chuUnit(+u); ws.forEach((t) => assert.ok(c.includes(GOC[t] || t), `từ “${GOC[t] || t}” không có trong trang của Unit ${u}`)); });
+  // từ đã học: câu của Unit N chỉ dùng từ có trong sách Tiếng Anh 4–10 và các trang lớp 11 đến hết Unit N, cộng GLOSS của Unit 1 đến Unit N;
+  // câu Pronunciation, Cloze, Reading đến hết Review 2. TEN: tên riêng; META: chữ lời giải dùng để gọi tên phần của câu.
+  const TEN = "phong nam mai linh lan nga bin minh hoa hanh quang tung thai asean".split(" ");
+  const META = "noun nouns verb verbs adjective adverb preposition gerund participle passive singular stative auxiliary clause subject syllable stressed stress consonant vowel perfect".split(" ");
+  const tuSach = (s) => new Set(s.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' -]+/g, " ").split(/[\s-]+/).map((w) => w.replace(/^'+|'+$/g, "")).filter(Boolean));
+  const CU = SACH.filter((f) => /lop-([456789]|10)[\\/]tieng-anh-/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join(" ");
+  const hocDen = (het, u) => { const s = tuSach(CU + " " + trangDen(1, het) + " " + [1, 2, 3, 4, 5].filter((x) => x <= u).map((x) => GLOSS[x]).join(" ")); TEN.concat(META).forEach((w) => s.add(w)); return s; };
+  const HOC = { 0: hocDen(HET_REVIEW2, 5) }; [1, 2, 3, 4, 5].forEach((u) => (HOC[u] = hocDen(HET[u], u)));
+  const BQT = { went: "go", made: "make", took: "take", came: "come", gave: "give", saw: "see", spoke: "speak", wrote: "write", got: "get", grew: "grow", taught: "teach",
+    said: "say", won: "win", thought: "think", felt: "feel", read: "read", given: "give", sent: "send", built: "build", broke: "break", broken: "break", chose: "choose", chosen: "choose",
+    told: "tell", lent: "lend", met: "meet", left: "leave", taken: "take", done: "do", kept: "keep", paid: "pay", brought: "bring", ran: "run", fed: "feed", drew: "draw", fell: "fall", rang: "ring", bought: "buy", shown: "show", wore: "wear", written: "write", fallen: "fall", forgot: "forget", forgotten: "forget", learnt: "learn", lost: "lose", spent: "spend", heard: "hear" };
+  const bien = (w) => { const r = [w];
+    if (/n't$/.test(w)) r.push(w === "can't" ? "can" : w === "won't" ? "will" : w.replace(/n't$/, ""), "not");
+    if (/'(s|m|re|d|ll|ve)$/.test(w)) r.push(w.replace(/'(s|m|re|d|ll|ve)$/, ""));
+    [["ies", "y"], ["ied", "y"], ["ier", "y"], ["iest", "y"], ["est", ""], ["est", "e"], ["es", ""], ["s", ""], ["ed", ""], ["d", ""], ["ing", ""], ["ing", "e"], ["ly", ""], ["er", ""], ["r", ""]].forEach(([d, t]) => { if (w.endsWith(d) && w.length - d.length >= 2) { const g = w.slice(0, -d.length) + t; r.push(g); if (/(.)\1$/.test(g)) r.push(g.slice(0, -1)); } });
+    r.slice().forEach((g) => { ["s", "es", "d", "ed", "ing"].forEach((d) => r.push(g + d)); if (/e$/.test(g)) r.push(g.slice(0, -1) + "ing"); if (/[^aeiou]y$/.test(g)) r.push(g.slice(0, -1) + "ies"); });
+    if (BQT[w]) r.push(BQT[w]);
+    return r; };
+  const chuaHoc = [];
+  kho.forEach((q) => {
+    const u = unitOf(q), hoc = HOC[u];
+    // chỉ cách viết đầu của đáp án câu điền, dấu ˈ và phiên âm bỏ trước khi tách từ
+    [...tuSach(boChung([q.q, q.x].concat(q.o || [], q.ans ? [q.ans[0]] : [], q.p && q === kho.find((x) => x.p === q.p) ? [PSG[q.p].text] : []).join(" | ")).replace(/ˈ/g, "").replace(/\/[^/\s]+\//g, " "))]
+      .filter((w) => w.length > 1 && !/^\d/.test(w) && !bien(w).some((b) => hoc.has(b))).forEach((w) => chuaHoc.push(`${ten.get(q)} (Unit ${u || q.topic}): ${w}`));
+  });
+  if (process.env.DO_HOC) console.log("Từ chưa học:\n" + chuaHoc.join("\n"));
+  assert.deepEqual(chuaHoc, [], "từ chưa học đến Unit của câu (DO_HOC=1 in hết)");
+  // không chép sách: chuỗi 8 từ liền nhau của mọi trường chữ không có trong chữ OCR của mọi cuốn
+  const sach = " " + SACH.map((f) => khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " "))).join(" | ") + " ";
+  const bao = (k) => kho.flatMap((q) => truong(q).flatMap((s) => chuoi(s, k).filter((c) => traChu.co(sach, c)).map((c) => `${ten.get(q)}: ${c}`)));
+  if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + [...new Set(bao(6))].join("\n"));
+  assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
+  console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book); tên Unit, khung Remember!, Everyday English, luyện âm, từ của đáp án câu từ vựng có trong trang của Unit, câu chỉ dùng từ đã học.");
+} else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
+/* ---------- trùng ý với các kho khác (Rút ra N21): chuỗi từ liền nhau trùng câu, đoạn đọc của kho khác, cả câu riêng của các đề ngẫu nhiên ---------- */
+{
+  const khac = BANKS.filter((b) => !/^ta11-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)
+    .map((q) => ({ id: b.id, s: " " + [q.q, q.x].concat(q.o || [], q.ans || [], q.p && b.passages && b.passages[q.p] ? [b.passages[q.p].text || ""] : []).map(khongDau).join(" | ") + " " })));
+  const bao = (k) => kho.flatMap((q) => [...new Set(truong(q).flatMap((s) => chuoi(s, k)))].flatMap((c) => traChu.loc(khac, c).map((o) => `${ten.get(q)} ~ ${o.id}: ${c}`)));
+  if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(5))].join("\n"));
+  assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
+}
+console.log(n, "câu đã tính lại bằng code; kho " + kho.length + " câu (" + rieng.length + " câu riêng), " + Object.keys(PSG).length + " đoạn đọc, " + tf4.length + " câu đúng/sai 4 ý, ma trận 10 – 8 – 7 trên " + TOPICS.length + " chủ đề; đáp án là lựa chọn dài nhất ở " + dai + "/" + mc.length + ", ngắn nhất ở " + ngan + "/" + mc.length + " câu nhiều lựa chọn.");
+console.log("TA11 CK1 OK");
