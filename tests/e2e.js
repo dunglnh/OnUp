@@ -2563,7 +2563,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
 
   step("parent area: child cards, report first (UX2)");
   /* Phụ huynh bản lưu trên máy (Mẹ Bin, có hai con): trang chủ là mục "Các con", mỗi con một thẻ (số bài hôm nay; điểm hôm nay, chưa làm
-     hôm nay thì điểm trung bình tuần; chuỗi ngày; kì thi gần nhất của khối con còn N ngày · chưa ôn môn nào trong 7 ngày, tối đa 3 môn),
+     hôm nay thì điểm trung bình tuần; chuỗi ngày; kì thi gần nhất của khối con còn N ngày · tuần này chưa ôn môn nào (7 ngày), tối đa 3 môn),
      không còn ba ô số liệu và các mục "Lịch thi lớp N" trùng ý; thanh trên không có nút Lịch thi, dưới thẻ có link "Lịch thi cả năm →".
      Bấm thẻ là mở báo cáo tuần (#/child/<mã>): có "← Các con", "Sửa hồ sơ", đầu trang chỉ hình, bên cạnh là tên con, dòng "Lớp 4 · 4A",
      dòng "Báo cáo <ngày> – <ngày>", link "Xem cả năm →" ở mục Kì thi sắp tới (#/calendar?g=4: chọn sẵn tab khối) và "Bài ôn của Bin →" cuối mục
@@ -2636,8 +2636,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   }
   console.log("UX2:", JSON.stringify(ux2.light), "dark:", JSON.stringify(ux2.dark), "problems:", ux2.problems);
   const ux2OK = !ux2.problems.length && ["light", "dark"].every((sc) => { const r = ux2[sc], bin = r.home.cards[0], na = r.home.cards[1];
-    return r.home.cards.length === 2 && bin.href === "#/child/" + ids.Bin && bin.h >= 44 && bin.stats === "2 bài hôm nay|8,5 điểm hôm nay|3 chuỗi ngày" && bin.ev.replace(/\s+/g, " ").trim() === "Kiểm tra giữa học kì I còn 12 ngày · chưa ôn Tiếng Việt"
-      && na.href === "#/child/" + ids.Na && na.stats === "0 bài hôm nay|6 điểm TB tuần|0 chuỗi ngày" && na.ev.replace(/\s+/g, " ").trim() === "Kiểm tra giữa học kì I còn 12 ngày · chưa ôn Ngữ văn, Tiếng Anh, KHTN và 4 môn khác"
+    return r.home.cards.length === 2 && bin.href === "#/child/" + ids.Bin && bin.h >= 44 && bin.stats === "2 bài hôm nay|8,5 điểm hôm nay|3 chuỗi ngày" && bin.ev.replace(/\s+/g, " ").trim() === "Kiểm tra giữa học kì I còn 12 ngày · tuần này chưa ôn Tiếng Việt"
+      && na.href === "#/child/" + ids.Na && na.stats === "0 bài hôm nay|6 điểm TB tuần|0 chuỗi ngày" && na.ev.replace(/\s+/g, " ").trim() === "Kiểm tra giữa học kì I còn 12 ngày · tuần này chưa ôn Ngữ văn, Tiếng Anh, KHTN và 4 môn khác"
       && !r.home.extraStats && r.home.h2 === "Chào Mẹ Bin,Các con" && /^Bấm vào thẻ của con để xem báo cáo tuần/.test(r.home.hint) && !r.home.topCal && r.home.calLink === "Lịch thi cả năm →=#/calendar" && !r.home.tabbar
       && r.report.hash === "#/child/" + ids.Bin && r.report.back === "← Các con" && r.report.edit && r.report.print && r.report.links === `Xem cả năm →=#/calendar?g=4,Bài ôn của Bin →=#/child/${ids.Bin}/practice` && r.report.head === "Bin | Lớp 4 · 4A" && r.report.wk === "Báo cáo 15/10 – 21/10/2026 7 ngày gần nhất"
       && r.report.count === "4" && r.report.topics === 2 && r.report.week === 4 && !r.report.older.open && /^Bài làm trước tuần này ?1 bài$/.test(r.report.older.head) && r.report.older.n === 1
@@ -4544,8 +4544,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Không có navigator.share: "Gửi báo cáo" chép tin nhắn vào clipboard, toast "Đã chép tin nhắn…"; "Chép tin nhắn" cũng vậy; chép
        không được (clipboard, execCommand đều lỗi) thì chữ trong khối xem trước được chọn sẵn, toast "Chưa chép được…".
      - In (emulateMedia print): không có khối tin nhắn, nút In; vẫn có nhãn OnUp · Báo cáo tuần.
-     - Na (lớp 6, cũng là con của Mẹ Bin trong bước này) chưa làm bài nào trong tuần: tin nhắn chỉ có dòng "Chưa làm bài nào", kì thi
-       gần nhất, gợi ý bắt đầu lại, gợi ý chủ đề chưa ôn của kì (UX23b); không có dòng điểm, chủ đề hay sai.
+     - Na (lớp 6, cũng là con của Mẹ Bin trong bước này) chưa có kết quả nào: tin nhắn chỉ có dòng "Chưa làm bài nào", kì thi gần nhất, gợi
+       ý "Tuần sau bắt đầu nhẹ nhàng: …" (không có chữ "lại": Phiên 9af, L65), gợi ý chủ đề chưa ôn của kì (UX23b); không có dòng điểm, chủ
+       đề hay sai.
      - X37 (Phiên UX7b): Bin có chủ đề hay sai có dấu phẩy (“Phép cộng, phép trừ”): gợi ý “Ôn lại chủ đề hay sai: …” ở mục Gợi ý ôn tuần
        sau ngăn tên chủ đề bằng “; ”, giống dòng “Chủ đề hay sai” của tin nhắn.
      Ảnh 360px sáng/tối ở tests/screenshots/ux8/ (bản ghép <tên>.jpg; chép sang docs/hinh-ux8/): bao-cao-tin-nhan, da-chep, ban-in.
@@ -4752,7 +4753,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.noShare.type === "undefined" && r.noShare.n === 3 && r.noShare.clip === g.msg && r.noShare.toast === COPIED && r.copy.clip === g.msg && r.copy.toast === COPIED
       && r.noCopy.inBox && flat(r.noCopy.sel) === flat(g.msg) && r.noCopy.toast === "Chưa chép được. Tin nhắn đã được chọn sẵn, bấm giữ để chép."
       && r.print.msg === "none" && r.print.send === 0 && r.print.printBtn === 0 && r.print.label !== "none"
-      && /^Báo cáo tuần của Na \(15\/10 – 21\/10\/2026\)\n• Chưa làm bài nào trong 7 ngày qua\.\n• Sắp tới: Kiểm tra giữa học kì I, \d+\/\d+ – \d+\/\d+\/2026 \(dự kiến, còn \d+ ngày\)\.\n• Gợi ý: Tuần sau bắt đầu lại nhẹ nhàng: mỗi ngày một đề ngắn 20–30 phút\.\n• Gợi ý: Chủ đề chưa ôn của Kiểm tra giữa học kì I: Toán · [^\n]+\.\nGửi từ OnUp\.$/.test(r.empty); });
+      && /^Báo cáo tuần của Na \(15\/10 – 21\/10\/2026\)\n• Chưa làm bài nào trong 7 ngày qua\.\n• Sắp tới: Kiểm tra giữa học kì I, \d+\/\d+ – \d+\/\d+\/2026 \(dự kiến, còn \d+ ngày\)\.\n• Gợi ý: Tuần sau bắt đầu nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu\.\n• Gợi ý: Chủ đề chưa ôn của Kiểm tra giữa học kì I: Toán · [^\n]+\.\nGửi từ OnUp\.$/.test(r.empty); });
 
   const brief12 = (r) => r && JSON.stringify(r, (k, v) => (k === "msg" ? v.split("\n").length + " dòng" : v));
   console.log("UX12:", brief12(ux12.light), "dark:", brief12(ux12.dark), "problems:", ux12.problems);
@@ -5437,7 +5438,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        kì I · Đề ngẫu nhiên, nút chính #todayExam ?cach=thi), lời "Kiểm tra giữa học kì I còn 1 ngày. Gần thi rồi: làm một đề như thi, 25 câu,
        45 phút. Câu bạn chưa gặp được hỏi trước.", cả khi Na chưa làm bài ôn Ôn giữa kì I · Lớp 6 (không lên thẻ) và khi đã làm (30/10); không
        phải IOE; không còn bài phụ. Nhóm Giữa kì I lớp 6 ở tab Bài ôn: dòng Ôn giữa kì I · Lớp 6 đầu, các môn theo ô Môn thi,
-       dòng IOE · Global Success 6 cuối. Thẻ của Na (Mẹ Bin xem): "chưa ôn Toán, Tiếng Anh, KHTN và 4 môn khác" (môn theo ô Môn thi);
+       dòng IOE · Global Success 6 cuối. Thẻ của Na (Mẹ Bin xem): "tuần này chưa ôn Toán, Tiếng Anh, KHTN và 4 môn khác" (môn theo ô Môn thi);
        báo cáo tuần của Na: "Chủ đề chưa ôn của Kiểm tra giữa học kì I: Toán · …; Ngữ văn · …; Tiếng Anh · … và N chủ đề khác." (môn theo ô
        Môn thi, UX23b; trước đó "Bài ôn chưa làm: …").
      - 14/11/2026 (IOE cấp trường còn 12 ngày; từ Phiên 9aa, L54, kì IOE là phần tự chọn, không là kì của bài chính; cuối kì I còn 37 ngày,
@@ -5579,7 +5580,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.ck1Done.h1 === "Toán · Đề trộn" && r.ck1Done.go === "#/quiz/toan6-ck1-ngau-nhien?cach=thi"
       && SUBJ6[1] === "Ngữ văn" && r.ck1Exam.h1 === "Ngữ văn · Đề trộn" && r.ck1Exam.go === "#/quiz/van6-ck1-ngau-nhien?cach=thi" && r.ck1Exam.why === near("cuối học kì I", 1, 45)
       && r.bin.h1 === "Toán · Đề trộn" && r.bin.go === "#/quiz/toan4-ck1-ngau-nhien?cach=thi" && r.bin.why === near("cuối học kì I", 8, 40)
-      && r.kid === "Kiểm tra giữa học kì I còn 1 ngày · chưa ôn Toán, Tiếng Anh, KHTN và 4 môn khác"
+      && r.kid === "Kiểm tra giữa học kì I còn 1 ngày · tuần này chưa ôn Toán, Tiếng Anh, KHTN và 4 môn khác"
       && /^Chủ đề chưa ôn của Kiểm tra giữa học kì I: Toán · [^;]+; Ngữ văn · [^;]+; Tiếng Anh · [^;]+ và \d+ chủ đề khác\.$/.test(r.tip); });
 
   step("today: choose a mode on the card, review names (UX22)");
@@ -7433,7 +7434,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - chưa chọn môn (như trước UX20): tab Bài ôn có #subjHint đầu trang "Bạn học 8 môn? Chọn môn để danh sách gọn hơn." (link "Chọn môn →"
        tới #/account?muc=mon, nút "Thôi"); nhóm cuối kì I đủ 11 môn ở cả hai bên, không có "Môn khác"; bên đề "Đã làm 1/22 đề"; nhóm thi tốt
        nghiệp 11 môn; Hôm nay: đề trộn Địa lí làm như thi (môn đầu tiên chưa làm như thi trong 14 ngày); huy hiệu "Ôn 0/T chủ đề hoặc làm 1/22
-       đề"; (lượt sáng) thẻ của Linh ở Các con "chưa ôn Địa lí, GDKT&PL, Tin học và 1 môn khác", gợi ý tuần "Tuần này chưa ôn Địa lí, GDKT&PL,
+       đề"; (lượt sáng) thẻ của Linh ở Các con "tuần này chưa ôn Địa lí, GDKT&PL, Tin học và 1 môn khác", gợi ý tuần "Tuần này chưa ôn Địa lí, GDKT&PL,
        Tin học, Công nghệ cho kì thi sắp tới.";
      - (lượt sáng) "Chọn môn →" mở Tài khoản, #subjBox ngay dưới thanh trên; "Thôi": #subjHint mất, tải lại vẫn không có
        (ontap_subj_hint_v1), con trỏ về nút đang bật của #pMode;
@@ -7446,7 +7447,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        GDKT&PL, Công nghệ") cuối nhóm, thu gọn; số chủ đề của nhóm là tổng của 8 môn; mở ra thì dòng thụt vào (28px, dòng chủ đề 42px); bên đề
        "· 16 đề", "Đã làm 1/16 đề"; nhóm thi tốt nghiệp: Toán, Ngữ văn, Vật lí, Hóa học và "Môn khác · 7 môn", "31 đề thi thử"; Hôm nay: đề
        trộn Tin học; huy hiệu "Ôn 0/T' chủ đề hoặc làm 1/16 đề"; chi tiết kì cuối kì I: "Môn: " 8 môn của Linh, #evProg "Đã làm 1/16 đề";
-       Mẹ Thu: thẻ của Linh "chưa ôn Tin học", gợi ý tuần "Tuần này chưa ôn Tin học cho kì thi sắp tới." và "Chủ đề chưa ôn của …" chỉ đếm
+       Mẹ Thu: thẻ của Linh "tuần này chưa ôn Tin học", gợi ý tuần "Tuần này chưa ôn Tin học cho kì thi sắp tới." và "Chủ đề chưa ôn của …" chỉ đếm
        chủ đề môn của Linh; "Bài ôn của Linh" cũng gom "Môn khác";
      - (lượt sáng) form hồ sơ của quản trị (Bố Minh): Linh có #subjBox với môn đã chọn, đổi Tin học thành Địa lí rồi Lưu thì kho đổi theo;
        form thêm học sinh: #subjBox ẩn với lớp 4, hiện với lớp 12 (có nhóm môn thi), ẩn lại với lớp 9; Bin lớp 4 không có #subjBox, #subjHint;
@@ -7634,7 +7635,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const t0 = r.side0["chu-de"], x0 = r.side0.thi, t1 = r.side1["chu-de"], x1 = r.side1.thi, TN4 = ["Toán", "Ngữ văn"].concat(LINH_TN);
     const T0 = T(t0.ck), T1 = T(t1.ck), nOf = (g, s) => g.nT[g.subs.indexOf(s)];
     const miss = (set) => { const l = not(only(w.ord, set), LINH_DID); return l.length > 3 ? l.slice(0, 3).join(", ") + ` và ${l.length - 3} môn khác` : l.join(", "); };
-    const kid = (s, set) => new RegExp(`^Kiểm tra cuối học kì I còn \\d+ ngày · chưa ôn ${miss(set)}$`).test(s);
+    const kid = (s, set) => new RegExp(`^Kiểm tra cuối học kì I còn \\d+ ngày · tuần này chưa ôn ${miss(set)}$`).test(s);
     const tips = (l, set, nT) => l.includes(`Tuần này chưa ôn ${not(only(w.ord, set), LINH_DID).join(", ")} cho kì thi sắp tới.`)
       && l.some((x) => x.startsWith("Chủ đề chưa ôn của Kiểm tra cuối học kì I: Toán · ") && x.endsWith(` và ${nT - 3} chủ đề khác.`));
     const OPT0 = "Vật lí|Hóa học|Sinh học|Địa lí|GDKT&PL|Tin học|Công nghệ", FULL4 = "Đã chọn đủ 4 môn. Bỏ một môn để chọn môn khác.", FULL2 = "Đã chọn đủ 2 môn. Bỏ một môn để chọn môn khác.";
@@ -7690,12 +7691,13 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        bấm #qExam: #qRestart "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ."; không chỗ nào có chữ "câu"; "Thôi" rồi về Hôm nay;
        #todayResume mở lại trang cả đề, đồng hồ chạy tiếp.
      - Nộp (khung W2): #qzSubmit hỏi "Nộp bài ngay? 15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý." (không có "sẽ tính
-       là sai"); #qzAllDone hỏi cùng câu. Nộp: không còn lượt dở; màn kết quả mở đầu bằng section.panel.qz-mark#qzMark (khung W3):
+       là sai"); #qzAllDone hỏi cùng câu. Nộp: lượt dở thành lượt đang chấm, còn giữ đến khi lưu điểm tự chấm (Phiên 9af, L60); màn kết quả mở đầu
+       bằng section.panel.qz-mark#qzMark (khung W3):
        h2#qzMarkHead "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", thanh 1/7, dòng nhắc, 2 ý có thang tự chấm, nút chính #qzMarkNext "Bài 2 →" (nút
        chính duy nhất của màn; "Làm lại cả đề" là nút viền); không có mục #qzSelf; ô điểm "Lượt này chỉ có câu tự luận…", "Tổng tạm tính:
        0/10 điểm, còn phần tự luận chưa tự chấm.". Chấm từng bài ("Đủ" mọi ý, riêng ý đầu của bài 1 mức giữa): tiêu đề 2/7 … 7/7, nút "Bài 3 →"
        … "Bài 7 →" (bài 6 "Bài 6. Toán thực tế" → "Bài 6 →"), focus ở tiêu đề sau mỗi lần sang bài; bài 7 có #qzSelfSave. Lưu: khối thu thành
-       "Đã chấm 7/7 bài" và "Đã lưu điểm tự chấm: 9,75/10 điểm."; điểm to là điểm cả đề "9,75/10", "Xuất sắc, An!", không còn #qzTotal;
+       "Đã chấm 7/7 bài" và "Đã lưu điểm tự chấm: 9,75/10 điểm.", không còn lượt đang chấm; điểm to là điểm cả đề "9,75/10", "Xuất sắc, An!", không còn #qzTotal;
        kết quả lưu như trước UX18 (một kết quả "self" 39/40 phần tư điểm).
      - "Ngữ văn 9 · Thi thử vào 10 · Đề 1" (6 câu chấm tự động, 4 câu tự luận): bắt đầu ở câu 1 (không mở trang cả đề); trả lời câu 1, bảng số
        câu có button.linkbtn#qzAll "Xem cả đề" cuối bảng (cao ≥ 44px); chạm: trang cả đề "2 bài, 10 điểm." (2 thẻ theo đoạn chung, có các
@@ -7744,9 +7746,11 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       ux18.shots.push(`${n}-${scheme}`);
     };
     const txt = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
-    // lượt dở của An cho một đề (ontap_resume_v1): cách làm, đang ở trang cả đề, câu đang mở, số câu có trả lời
+    // lượt dở của An cho một đề (ontap_resume_v1): cách làm, đang ở trang cả đề, câu đang mở, số câu có trả lời; lượt đang chấm (Phiên 9af,
+    // L60): cách làm, "mark", khối đang mở (từ 0), số khối đã chấm đủ/số khối
     const runOf = (id) => p.evaluate((id) => { try { const x = (JSON.parse(localStorage.getItem("ontap_resume_v1") || "{}")[Store.sessionUser().id] || {})[id];
-      return x ? [x.mode, x.all === true ? "all" : "-", x.idx, (x.ans || []).filter(Boolean).length].join("|") : ""; } catch (e) { return "bad"; } }, id);
+      return !x ? "" : x.mark != null ? [x.mode, "mark", x.mark, (x.marks || []).join("/")].join("|")
+        : [x.mode, x.all === true ? "all" : "-", x.idx, (x.ans || []).filter(Boolean).length].join("|"); } catch (e) { return "bad"; } }, id);
     const results = (id) => p.evaluate((id) => JSON.stringify(Store.resultsFor(Store.sessionUser().id).filter((y) => y.refId === id).map((y) => [y.r, y.t, y.mode])), id);
     const qsOf = (id) => p.evaluate(async (id) => { await Store.loadBank(id); return Store.bank(id).questions; }, id);
     // trang cả đề: hàng trên, đầu trang, tiêu đề các thẻ, số ý, điểm từng ý, số hình, phương án, ô trả lời, nút cuối trang
@@ -7818,7 +7822,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       }
     }
     r.last = { next: !!(await p.$("#qzMarkNext")), save: await txt("#qzMark #qzSelfSave") };
+    r.run3 = await runOf(UX18_PAPER);
     await p.click("#qzMark #qzSelfSave"); await p.waitForTimeout(250);
+    r.run4 = await runOf(UX18_PAPER);
     r.done = await p.evaluate(() => { const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), m = document.querySelector("#qzMark");
       return { b: f(m.querySelector(":scope > p b")), area: f(m.querySelector("#qzSelfArea")), rubrics: m.querySelectorAll(".rubric").length, first: document.querySelector("#view .stack").firstElementChild.id }; });
     r.score = await txt(".score"); r.praise = await txt(".praise"); r.how = await txt("#qzScore .stack b"); r.total = !!(await p.$("#qzTotal")); r.saved = await results(UX18_PAPER);
@@ -7857,7 +7863,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     v.ask = await ask();
     await check("Ngữ văn, hỏi khi nộp"); await snap("hoi-nop");
     await p.click("#qzYes"); await p.waitForSelector("#qzMark"); await p.waitForTimeout(150);
-    v.res = await resultOf();
+    v.res = await resultOf(); v.run3 = await runOf(UX18_MIX);
     v.want = { big: String(Math.round((3 - QV[7].pt) * 100) / 100).replace(".", ",") + "/3" };
     await check("Ngữ văn, chấm bài 1/2"); await snap("cham-van");
     await c.close();
@@ -7886,7 +7892,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.leave === "Nộp bài và rời trang?|Bạn chấm 15 câu tự luận ngay sau khi nộp." && mins(r.why) >= 119 && mins(r.why) <= 120 && r.resumeBtn === `Làm tiếp còn ${mins(r.why)} phút`
       && r.qResume === `Làm tiếp · còn ${mins(r.why)} phút|Bạn đang làm đề ra giấy, còn ${mins(r.why)} phút.` && r.restart === "Bắt đầu lại từ đầu? Lượt đang làm đề ra giấy sẽ bị bỏ."
       && ![r.why, r.resumeBtn, r.qResume, r.restart].some((x) => /câu/.test(x))
-      && r.askTop === "Nộp bài ngay? " + ESS && r.askEnd === r.askTop && !/sẽ tính là sai/.test(r.askTop) && r.run2 === ""
+      && r.askTop === "Nộp bài ngay? " + ESS && r.askEnd === r.askTop && !/sẽ tính là sai/.test(r.askTop) && r.run2 === "exam|mark|0|0/7" && r.run3 === "exam|mark|6|7/7" && r.run4 === ""
       && r.res.first === "qzMark" && r.res.second === "qzScore" && r.res.cls === "panel qz-mark" && r.res.head === HEADS[0] && r.res.bar === 14
       && r.res.hint === "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý." && r.res.items === 2 && r.res.rubrics === 2 && !r.res.psg
       && r.res.next === "btn main|Bài 2 →" && !r.res.save && !r.res.self && r.res.mains === 1 && r.res.again === "btn ghost|Làm lại cả đề" && !r.res.big
@@ -7901,7 +7907,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && v.leave === "Nộp bài và rời trang?|Câu chưa làm tính là sai."
       && v.recap === "Bạn còn 5 câu chưa làm." && v.ask === "Còn 1 câu chưa làm, sẽ tính là sai. 4 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý."
       && v.res.first === "qzMark" && v.res.head === "Chấm bài: Phần I. Đọc hiểu và viết đoạn văn (2,5 điểm) · 1/2 bài" && v.res.bar === 50 && v.res.psg && v.res.items === 2
-      && v.res.next === "btn main|Phần II →" && v.res.big === v.want.big && !v.res.self && v.res.mains === 1;
+      && v.res.next === "btn main|Phần II →" && v.res.big === v.want.big && !v.res.self && v.res.mains === 1 && v.run3 === "exam|mark|0|0/2";
     return paper && mix && !r.dialogs.length;
   });
   step("the big exam on Today and the child card (UX19)");
@@ -8518,6 +8524,301 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && mark(admin) && admin.label === "OnUp - Trang admin, về danh sách tài khoản" && !admin.tagline && admin.sub.shown && admin.subTxt === "Trang admin" && admin.line
       && adminAv.av && adminAv.sub.shown; });
 
+  step("UAT 22/12: marking kept, exam box, review shows figures (L60, L62–L65)");
+  /* Phiên 9af (docs/SUA-LOI-CHAY-THU.md, nhóm AB của mục 1 và mục 2): ngày giả lập thứ ba 22/12/2026 19:30, bản lưu trên máy, 360 × 740 sáng và
+     tối. Bin (lớp 4), Na (lớp 6) của các bước trước; bước tạo thêm An (lớp 9), Linh (lớp 10, chọn Vật lí, Hóa học, Sinh học, Tin học), Tú
+     (lớp 12), đều là con của Mẹ Bin; lịch mặc định và một kì tự thêm "Kiểm tra 15 phút Toán" của lớp 4, không gắn bài. Mong đợi:
+     - Bảng chữ (node): các khóa mới có ở hai cột, cột en không có chữ cái tiếng Việt; Quiz.parse với đề viết "A. B. C. D." báo thêm "Đổi A.,
+       B., C., D. thành dấu -, riêng đáp án đúng thành dấu *.", đề thiếu lựa chọn thì không.
+     - L60, "Toán 9 · Thi thử vào 10 · Đề 1" (15 câu tự luận, 7 bài), làm như thi 73 phút, nộp, chấm 5 bài: dưới nút của khối có dòng #qzMarkLater.
+       Lần lượt Back, "Về trang chính", tải lại: không hỏi gì, chưa có kết quả nào; Hôm nay "Toán · Đề thi thử 1", "Bạn đã nộp bài, còn
+       2/7 bài chưa chấm.", nút "Chấm tiếp còn 2 bài"; màn mở đề (sau khi tải lại) có thẻ #qResume "Chấm tiếp", bấm "Làm như thi" thì hỏi
+       "Bắt đầu lại từ đầu? Phần tự chấm chưa lưu sẽ bị bỏ.". Mở lại: "… 6/7 bài", tổng tạm tính, thời gian như trước khi rời, không bật chế độ
+       tập trung. Chấm đủ 7 bài mà chưa lưu: "Bạn đã chấm xong 7/7 bài, chưa lưu điểm tự chấm.". "Lưu điểm tự chấm": một kết quả "self" (điểm
+       nhân 4, t = 40, s là số giây lúc nộp), không còn lượt giữ, Hôm nay không còn "Chấm tiếp".
+     - "Ngữ văn 9 · Thi thử vào 10 · Đề 2" (có phần app chấm): mở lại hai lần vẫn một kết quả "exam"; "Làm lại cả đề" khi chưa lưu thì hỏi
+       (#qzAgainAsk), "Thôi" giữ lượt đang chấm, đồng ý thì sang lượt mới.
+     - L62: kì tự thêm có #evNone "Chưa có bài ôn cho kì này.", không có #evPractice. L63: ck1-l4, ck2-l4 (Bin), ck1-l10 (Linh), tn-thpt-2027
+       (Tú) ở 360 × 740 và 390 × 844: điểm giữa link #evPractice là chính link đó (không nằm dưới thanh tab, thanh trên), đầu hộp ở dưới
+       thanh trên, link đứng trên nút "Thêm vào lịch điện thoại".
+     - L64: "Đề thử nghiệm" lớp 6 (đủ dạng câu, đoạn đọc, hình) và "Tiếng Anh 4 · Cuối kì I · Đề 2", ôn luyện: mỗi dạng có câu sai một phần
+       (4 ý: b, d; nối cột: đổi hai cặp đầu; sắp xếp: đổi hai ô đầu; dạng khác: sai), câu đúng, câu bỏ qua. "Câu cần xem lại" và #qzPeek
+       có hình, tên đoạn đọc (đóng sẵn), chữ của bốn ý, từng cặp, thứ tự đúng; dấu ✓, ✗ đúng ý, "bạn chọn …", "bạn nối …" chỉ ở chỗ sai; dòng
+       tóm tắt của ba dạng đó ghi số ý đúng, không có thẻ <s>; câu bỏ trống không có dấu.
+     - L65: a) thẻ của con "… · tuần này chưa ôn …"; b) con chưa có kết quả nào "Tuần sau bắt đầu nhẹ nhàng: …", có rồi thì "bắt đầu lại";
+       c) câu về bài ôn IOE ở báo cáo chỉ khi khối có bài ôn đó (Bin có, An không); d) quản trị: "Đang diễn ra: …" khi kì đang thi; e) thẻ kì
+       thi, chi tiết kì của Linh chỉ có môn Linh học; f) câu nối cột có nhãn "Cột trái", "Cột phải" (tiếng Anh: "Left column", "Right column"),
+       lời nhắc theo tên đó; g) "Viết câu hỏi theo mẫu: …" ở Ngân hàng đề, dán đề "A. B. C. D." thì khung xem trước chỉ cách sửa.
+     Màn làm đề, màn kết quả của đề Tiếng Anh không có chữ tiếng Việt; audit ở mọi màn. Ảnh sáng/tối ở tests/screenshots/9af/ (phần màn hình
+     đang thấy; bản ghép <tên>.jpg), chép sang docs/hinh-9af/. */
+  const OUT9AF = OUT + "9af/"; fs.mkdirSync(OUT9AF, { recursive: true });
+  const uat = { problems: [], shots: [] }, UAT_SHOTS = ["cham-tiep", "mo-de", "cham-bai", "ki-thi", "ki-thi-chua-co-bai", "xem-lai-4-y", "xem-lai-hinh", "xem-lai-en", "noi-cot"];
+  const UAT_PAPER = "toan9-vao10-de1", UAT_MIX = "van9-vao10-de2", UAT_TYPES = "thunghiem6-dang-cau-moi", UAT_EN = "ta4-ck1-de2";
+  const ABCD_SRC = "Thủ đô của Việt Nam là gì?\nA. Huế\nB. Hà Nội\nC. Đà Nẵng\nD. Cần Thơ", ABCD_TIP = "Đổi A., B., C., D. thành dấu -, riêng đáp án đúng thành dấu *.";
+  // chữ trên màn làm đề, màn kết quả của hai thứ tiếng (câu 4 ý, nối cột, sắp xếp)
+  const SAY = {
+    vi: { ans: "Đáp án: ", tf: ["Sai", "Đúng"], chose: " · bạn chọn ", matched: "bạn nối: ", order: "Thứ tự đúng:", yours: "Thứ tự của bạn:", ok: "Bạn làm đúng", bad: "Bạn làm chưa đúng", cols: "Cột trái|Cột phải",
+      need: "Bạn nối hết các ô ở cột trái, hoặc bấm Bỏ qua nhé.", done: "Đã nối đủ. Chạm một ô ở cột trái để đổi.", ord: "Chưa đúng thứ tự · bấm để xem", blank: "Bạn trả lời: (bỏ trống) · bấm để xem",
+      tf4: "Đúng 2/4 ý · được 0,25/1 điểm · bấm để xem", match: (n) => `Nối đúng ${n - 2}/${n} cặp · được ${String(Math.round((n - 2) / n * 100) / 100).replace(".", ",")}/1 điểm · bấm để xem`, psg: "Mở ra|Thu gọn" },
+    en: { ans: "Answer: ", tf: ["False", "True"], chose: " · you chose ", matched: "you matched: ", order: "", yours: "", ok: "You got it right", bad: "You got it wrong", cols: "Left column|Right column",
+      need: "Match all the items in the left column, or tap Skip.", done: "All matched. Tap an item in the left column to change it.", ord: "Not in the right order · tap to see", blank: "Your answer: (no answer) · tap to see",
+      tf4: "2/4 correct · 0.25/1 point · tap to see", match: (n) => `${n - 2}/${n} matched · ${Math.round((n - 2) / n * 100) / 100}/1 point · tap to see`, psg: "" }
+  };
+  { // bảng chữ, cách đọc đề dán từ Word (node)
+    const vm = require("vm"), w = {}, cx = vm.createContext({ window: w });
+    vm.runInContext(fs.readFileSync(ROOT + "js/quiz.js", "utf8"), cx, { filename: "js/quiz.js" });
+    const { vi, en } = w.Quiz.TXT, KEYS = ["rvSee", "rvOrd", "rvMark", "rvPicked", "rvMatched", "mtCols", "mtDone", "needMatch", "markLater", "againAsk", "appMark", "appMarkNote"];
+    const words = (T) => KEYS.flatMap((k) => (typeof T[k] === "function" ? [T[k](1, 2), T[k](2, 2), T[k](1, 1)] : typeof T[k] === "string" ? [T[k]] : Object.values(T[k] || {}))).concat(T.appRestart.askMark);
+    const errsOf = (src) => w.Quiz.parse(src).errors.join(" ");
+    uat.txt = KEYS.every((k) => !!vi[k] && !!en[k] && typeof vi[k] === typeof en[k]) && words(en).every((x) => typeof x === "string" && x && !CHU_VIET.test(x))
+      && vi.appMark === "Chấm tiếp" && vi.appMarkNote(5, 7) === "Bạn đã nộp bài, còn 2/7 bài chưa chấm." && en.appMarkNote(5, 7) === "You have finished the test. 2 of 7 parts left to mark."
+      && errsOf(ABCD_SRC).endsWith(ABCD_TIP) && /chưa nhận ra dạng câu/.test(errsOf("Thủ đô của Việt Nam là gì?")) && !errsOf("Thủ đô của Việt Nam là gì?").includes("Đổi A.");
+  }
+  await Promise.all(["light", "dark"].map(async (scheme) => { // hai lượt độc lập, mỗi lượt một context: chạy cùng lúc cho nhanh
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror 9af: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console 9af: " + m.text()); });
+    const r = (uat[scheme] = { dialogs: 0 });
+    p.on("dialog", (d) => { r.dialogs++; d.accept().catch(() => {}); });
+    const check = async (label) => (await p.evaluate(audit)).forEach((x) => uat.problems.push(`9af · ${scheme} · ${label}: ${x}`));
+    const snap = async (n) => { // phần màn hình đang thấy, như trên điện thoại
+      await p.evaluate(() => { const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+      await p.screenshot({ path: `${OUT9AF}${n}-${scheme}.png` }); uat.shots.push(`${n}-${scheme}`);
+    };
+    const txt = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }, sel);
+    const has = async (sel) => !!(await p.$(sel));
+    const enter = async (id, hash, wait) => { await p.evaluate((id) => Store.setSession(id), id); await p.goto(BASE + "/" + hash); await p.reload(); await p.waitForSelector(wait); await p.waitForTimeout(150); };
+    // chờ trang cuộn xong (hộp kì thi, câu cần xem lại cuộn mượt): vị trí cuộn không đổi trong 200 ms
+    const still = async () => { for (let y = -1, n = 0; n < 4;) { const now = await p.evaluate(() => scrollY); n = now === y ? n + 1 : 0; y = now; await p.waitForTimeout(50); } };
+    // lượt máy này giữ của một đề: cách làm, bài đang chấm (đếm từ 0), đã chấm/số bài
+    const kept = (id) => p.evaluate((id) => { const x = (JSON.parse(localStorage.getItem("ontap_resume_v1") || "{}")[Store.sessionUser().id] || {})[id]; return x ? [x.mode, x.mark == null ? "-" : x.mark, (x.marks || []).join("/")].join("|") : ""; }, id);
+    const saved = (id) => p.evaluate((id) => Store.resultsFor(Store.sessionUser().id).filter((y) => y.refId === id).map((y) => [y.mode, y.r, y.t, y.s]), id);
+    // chấm bài đang hiện của #qzMark: mức cao nhất ở mọi ý, riêng ý đầu mức thấp nhất khi low; trả về tổng điểm vừa chọn
+    const markPart = (low) => p.$$eval("#qzMark .rb-b", (gs, low) => gs.reduce((a, g, i) => { const b = low && i === 0 ? g.firstElementChild : g.lastElementChild; b.click(); return a + +b.dataset.v; }, 0), !!low);
+
+    await p.clock.install({ time: new Date("2026-12-22T19:30:00") });
+    await p.goto(BASE + "/");
+    const kid = await p.evaluate(async ([mom, bin]) => {
+      const mk = async (name, grade, more) => (await Store.createUser(Object.assign({ role: "student", name, pin: "9999", grade, className: grade + "A", parentIds: [mom] }, more))).id;
+      const an = await mk("An", 9), linh = await mk("Linh", 10, { subjects: ["Vật lí", "Hóa học", "Sinh học", "Tin học"] }), tu = await mk("Tú", 12);
+      const d = JSON.parse(localStorage.getItem("ontap_db_v1"));
+      d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS)).concat({ id: "uat-15-phut", title: "Kiểm tra 15 phút Toán", kind: "dinh-ki", grades: [4], start: "2027-01-12", end: null, subjects: ["Toán"], modules: [], banks: [] });
+      d.users.find((x) => x.id === bin).parentIds = [mom];
+      const res = (userId, i, o) => Object.assign({ id: "uat-" + i, userId, source: "bank", mode: "exam", s: 1500, wrongTopics: [] }, o, { at: new Date(o.at).toISOString() });
+      d.results = d.results.filter((x) => x.userId !== bin).concat([
+        res(bin, 1, { refId: "toan4-ck1-de1", subject: "Toán", label: "Toán 4 · Cuối kì I · Đề 1", r: 25, t: 25, at: "2026-12-21T19:00:00" }),
+        res(an, 2, { refId: "toan9-ck1-de1", subject: "Toán", label: "Toán 9 · Cuối kì I · Đề 1", r: 25, t: 25, at: "2026-12-21T19:10:00" }),
+        res(tu, 3, { refId: "toan12-ck1-de1", subject: "Toán", label: "Toán 12 · Cuối kì I · Đề 1", r: 18, t: 25, at: "2026-12-10T19:00:00" })]);
+      localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+      ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1", "ontap_resume_v1"].forEach((k) => localStorage.removeItem(k));
+      return { bin, an, linh, tu };
+    }, [ids["Mẹ Bin"], ids.Bin]);
+    r.kid = kid;
+
+    // 1. L65 a–e, g: khu bố mẹ, quản trị, lịch thi của Linh
+    await enter(ids["Mẹ Bin"], "#/home", "#kids");
+    r.kids = await p.$$eval("a.kid", (as) => Object.fromEntries(as.map((a) => [a.dataset.child, a.querySelector(".kid-ev:not(.big)") ? a.querySelector(".kid-ev:not(.big)").textContent.replace(/\s+/g, " ").trim() : ""])));
+    await check("Mẹ Bin, thẻ của con");
+    r.report = {};
+    for (const k of ["bin", "an", "linh", "tu"]) {
+      await p.goto(BASE + "/#/child/" + kid[k]); await p.waitForFunction((id) => location.hash.endsWith(id) && !!document.querySelector("#rpWeek"), kid[k]); await p.waitForTimeout(100);
+      r.report[k] = [await txt("#rpTopics"), await txt("#rpTips")].join(" | "); await check("báo cáo tuần của " + k);
+    }
+    await enter(ids["Bố Minh"], "#/home", "button[data-child]");
+    r.admin = await p.$$eval("button[data-child]", (bs) => Object.fromEntries(bs.map((b) => [b.dataset.child, b.textContent.replace(/\s+/g, " ").trim()])));
+    await check("quản trị, Tổng quan");
+    await p.goto(BASE + "/#/admin/banks"); await p.waitForSelector("#myBanks, #seedBanks"); r.how = await p.$$eval("#view p", (xs) => xs.map((x) => x.textContent.replace(/\s+/g, " ").trim()).filter((x) => /câu hỏi/.test(x)).join(" | ")); await check("Ngân hàng đề");
+    await p.goto(BASE + "/#/admin/bank/new"); await p.waitForSelector("#bSrc"); await p.fill("#bSrc", ABCD_SRC); await p.click("#bCheck"); await p.waitForTimeout(100);
+    r.paste = [await txt("#bRes"), await txt("#bPrev")].join(" "); await check("nhập đề viết A., B., C., D.");
+    await p.fill("#bSrc", "");
+
+    // 2. L62, L63, L65e: chi tiết kì thi ở hai cỡ màn
+    r.box = {};
+    for (const [w, h] of [[390, 844], [360, 740]]) {
+      await p.setViewportSize({ width: w, height: h });
+      for (const [who, ev] of [["bin", "ck1-l4"], ["bin", "ck2-l4"], ["linh", "ck1-l10"], ["tu", "tn-thpt-2027"], ["bin", "uat-15-phut"]]) {
+        await enter(kid[who], "#/calendar", `.ev[data-ev="${ev}"]`);
+        const card = await txt(`.ev[data-ev="${ev}"]`);
+        await p.click(`.ev[data-ev="${ev}"]`); await p.waitForSelector("#evDetail"); await p.waitForTimeout(100); await still();
+        r.box[`${ev} ${w}`] = Object.assign({ card }, await p.evaluate(() => {
+          const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), box = document.querySelector("#evDetail"), a = box.querySelector("#evPractice"), b = a && a.getBoundingClientRect();
+          const hit = b && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2), ics = box.querySelector("#evIcs");
+          return { link: f(a), hit: !!hit && (hit === a || a.contains(hit)), head: box.getBoundingClientRect().top >= document.querySelector(".top").getBoundingClientRect().bottom, none: f(box.querySelector("#evNone")),
+            before: !!ics && !!(a || box.querySelector("#evNone")) && !!((a || box.querySelector("#evNone")).compareDocumentPosition(ics) & Node.DOCUMENT_POSITION_FOLLOWING), text: f(box) };
+        }));
+        if (w === 360) { await check("chi tiết kì " + ev); if (ev === "ck1-l4") await snap("ki-thi"); if (ev === "uat-15-phut") await snap("ki-thi-chua-co-bai"); }
+      }
+    }
+
+    // 3. L60: An làm như thi đề Toán vào 10 (làm ra giấy) 73 phút, nộp, chấm 5 bài; rời màn ba cách
+    await enter(kid.an, "#/home", "#today");
+    await p.goto(BASE + "/#/quiz/" + UAT_PAPER); await p.waitForSelector("#qExam"); await p.click("#qExam"); await p.waitForSelector("#qzAllDone");
+    await p.clock.setSystemTime(new Date((await nowIn(p)) + 73 * 60000)); await p.waitForFunction(() => /^Còn 4[67]:/.test(document.querySelector("#qzTimer").textContent.trim()), null, { timeout: 5000 }).catch(() => {});
+    await p.click("#qzAllDone"); await p.waitForSelector("#qzYes"); await p.click("#qzYes"); await p.waitForSelector("#qzMark");
+    r.kept0 = await kept(UAT_PAPER);
+    let got = 0;
+    for (let k = 0; k < 5; k++) { got += await markPart(k === 0); await p.click("#qzMarkNext"); await p.waitForTimeout(60); }
+    const screen = async () => [await txt("#qzMarkHead"), await txt("#qzTotal"), await txt("#qzScore p"), await has("body.quizzing")].join(" | ");
+    r.screen = await screen(); r.later = await txt("#qzMarkLater"); r.kept5 = await kept(UAT_PAPER);
+    await check("đang tự chấm bài 6/7"); await p.evaluate(() => document.querySelector("#qzMarkLater").scrollIntoView({ block: "end" })); await still(); await snap("cham-bai");
+    r.back = [];
+    for (const how of ["back", "home", "reload"]) {
+      if (how === "back") await p.goBack(); else if (how === "home") await p.click("#qzHome"); else await p.reload();
+      await p.waitForSelector(how === "reload" ? "#qResume" : "#today"); await p.waitForTimeout(150);
+      const o = { how, ask: await has("#leaveBox"), saved: (await saved(UAT_PAPER)).length };
+      if (how === "reload") {
+        r.open = [await txt("#qResume b"), await txt("#qResume .small")].join(" | "); await check("màn mở đề, Chấm tiếp"); await snap("mo-de");
+        await p.click("#qExam"); await p.waitForSelector("#qRestart"); r.restart = await txt("#qRestart > div:first-child"); await check("màn mở đề, hỏi khi bắt đầu lại"); await p.click("#qRestartNo");
+        await p.goto(BASE + "/#/home"); await p.waitForSelector("#today"); await p.waitForTimeout(150);
+      }
+      o.today = [await txt("#today h1"), await txt("#today h1 + p"), await txt("#todayResume")].join(" | ");
+      if (how === "back") { await check("Hôm nay, Chấm tiếp"); await snap("cham-tiep"); }
+      await p.click("#todayResume"); await p.waitForSelector("#qzMark"); await p.waitForTimeout(100);
+      o.screen = await screen(); o.kept = await kept(UAT_PAPER); r.back.push(o);
+    }
+    got += await markPart(); await p.click("#qzMarkNext"); await p.waitForTimeout(60); got += await markPart();
+    await p.click("#qzHome"); await p.waitForSelector("#today"); r.all = [await txt("#today h1 + p"), await txt("#todayResume")].join(" | ");
+    await p.click("#todayResume"); await p.waitForSelector("#qzSelfSave"); await p.click("#qzSelfSave"); await p.waitForTimeout(200);
+    r.saved = await saved(UAT_PAPER); r.want = [Math.round(got * 4), 40]; r.keptEnd = await kept(UAT_PAPER);
+    await p.click("#qzHome"); await p.waitForSelector("#today"); await p.waitForTimeout(100); r.todayEnd = await has("#todayResume");
+
+    // 4. L60: Văn vào 10, có phần app chấm: lưu một lần dù mở lại hai lần; "Làm lại cả đề" khi chưa lưu thì hỏi
+    const qsOf = (id) => p.evaluate(async (id) => { await Store.loadBank(id); return Store.bank(id).questions; }, id), v = (r.v = {});
+    const QM = await qsOf(UAT_MIX);
+    await p.goto(BASE + "/#/quiz/" + UAT_MIX); await p.waitForSelector("#qExam"); await p.click("#qExam"); await p.waitForSelector(".qcard");
+    v.answered = await answerOn(p, await currentOn(p, QM), true);
+    await p.click("#qzSubmit"); await p.waitForSelector("#qzYes"); await p.click("#qzYes"); await p.waitForSelector("#qzMark");
+    const big = await txt(".score"), one = JSON.stringify(await saved(UAT_MIX));
+    v.saved = [one]; v.same = [];
+    for (const from of ["#qResume", "#todayResume"]) {
+      await p.reload(); await p.waitForSelector("#qResume"); if (from === "#todayResume") { await p.goto(BASE + "/#/home"); await p.waitForSelector(from); }
+      await p.click(from); await p.waitForSelector("#qzMark"); await p.waitForTimeout(100);
+      v.same.push(!!big && (await txt(".score")) === big); v.saved.push(JSON.stringify(await saved(UAT_MIX)));
+    }
+    await p.click("#qzAgain"); await p.waitForSelector("#qzAgainAsk"); v.ask = await txt("#qzAgainAsk"); await check("hỏi khi làm lại cả đề");
+    await p.click("#qzAgainNo"); v.no = [await has("#qzAgainAsk"), await has("#qzMark"), await kept(UAT_MIX)].join("|");
+    await p.click("#qzAgain"); await p.waitForSelector("#qzAgainYes"); await p.click("#qzAgainYes"); await p.waitForSelector(".qcard"); v.yes = [await txt("#qzProg"), await kept(UAT_MIX)].join("|");
+    await p.click(".brand"); await p.waitForSelector("#leaveYes"); await p.click("#leaveYes"); await p.waitForSelector("#today");
+
+    /* 5. L64, L65f: đi hết một đề ở ôn luyện; mỗi dạng câu đếm từ cuối đề lên: câu đầu sai một phần, câu hai đúng, câu ba bỏ qua rồi lặp lại (theo dữ
+       liệu, không theo thứ tự app xáo, để lần nào chạy cũng như nhau). Màn kết quả: mở mọi câu ở
+       "Câu cần xem lại", chạm từng ô còn lại của bảng câu (#qzPeek); so với chữ dựng từ dữ liệu của đề. */
+    const playMixed = async (id, lang) => {
+      const S = SAY[lang], QS = await qsOf(id), P = await p.evaluate((id) => Store.bank(id).passages || {}, id), o = { plan: {}, vi: [], bad: [], mt: "" }, cnt = {}, hows = new Map();
+      QS.slice().reverse().forEach((q) => { const t = q.type || "mc", n = (cnt[t] = (cnt[t] || 0) + 1); hows.set(q, ["skip", "part", "right"][n % 3]); });
+      const noVi = async (label) => { if (lang !== "en") return; const m = (await txt("#view")).split(/\s+/).filter((x) => CHU_VIET.test(x)); if (m.length) o.vi.push(`${label}: ${m.slice(0, 5).join(" ")}`); };
+      await p.goto(BASE + "/#/quiz/" + id); await p.waitForSelector("#qPractice"); await p.click("#qPractice"); await p.waitForSelector(".qcard"); await p.waitForTimeout(100);
+      for (let i = 0; i < QS.length && (await has(".qcard")); i++) {
+        const q = await currentOn(p, QS), n = +(((await txt("#qzProg")).match(/\d+/) || [])[0]);
+        if (!q) { o.bad.push("không nhận ra câu " + n); break; }
+        const type = q.type || "mc", how = hows.get(q);
+        o.plan[n] = { q, how };
+        if (type === "match" && !o.mt) { // nhãn hai cột, lời nhắc khi nối chưa đủ
+          const m = await p.$$eval(".mt-l, .mt-r", (xs) => xs.map((x) => x.getAttribute("role") + ":" + document.getElementById(x.getAttribute("aria-labelledby")).textContent.trim()));
+          await p.click("#qzGo"); o.mt = m.join("|"); o.need = await txt("#qzFb"); await check(`${id}, câu nối cột`); if (lang === "vi") { await p.evaluate(() => document.querySelector(".qcard").scrollIntoView({ block: "start" })); await p.evaluate(() => scrollBy(0, -90)); await still(); await snap("noi-cot"); }
+        }
+        await noVi("câu " + n);
+        if (how === "skip") { await p.click("#qzSkip"); await p.waitForTimeout(20); continue; }
+        if (how === "part" && type === "tf4") { for (let k = 0; k < 4; k++) await p.click(`.tf4 .opt[data-i="${k}"][data-v="${(k % 2 ? !q.a[k] : q.a[k]) ? 1 : 0}"]`); await p.click("#qzGo"); }
+        else if (type === "match") {
+          for (let k = 0; k < q.l.length; k++) { await p.click(`.mt-li[data-i="${k}"]`); await p.click(`.mt-ri[data-r="${how === "part" && k < 2 ? 1 - k : k}"]`); }
+          if (!o.done) o.done = await txt("#qzHint"); await p.click("#qzGo");
+        } else if (how === "part" && type === "order") { for (let k = 0; k < q.o.length; k++) await p.click(`.ord-p[data-k="${k < 2 ? 1 - k : k}"]`); await p.click("#qzGo"); }
+        else if (how === "part" && type === "fill") { await p.fill("#qzFill", "xx"); await p.click("#qzGo"); } // không gõ chữ có dấu trong đề Tiếng Anh
+        else if (!(await answerOn(p, q, how === "right"))) { o.bad.push("không trả lời được câu " + n); break; }
+        await p.waitForTimeout(20); await noVi(`câu ${n}, sau Kiểm tra`);
+        if (await has("#qzGo")) { await p.click("#qzGo"); await p.waitForTimeout(20); }
+      }
+      await p.waitForSelector("#qzRecap, .score"); await noVi("xem lại bài làm"); await endRecap(p); await p.waitForSelector(".score"); await p.waitForTimeout(150);
+      o.shut = await p.$$eval("details.rv .psg[open]", (d) => d.length) === 0;
+      await p.$$eval("details.rv", (ds) => ds.forEach((d) => (d.open = true))); await p.waitForTimeout(100);
+      await noVi("màn kết quả"); await check(`${id}, màn kết quả, mở mọi câu`);
+      // chữ mong đợi của một câu: đoạn đọc, số hình, các dòng ✓/✗ (dấu + chữ), thứ tự đúng
+      const wantOf = ({ q, how }) => {
+        const type = q.type || "mc", miss = how === "skip", mk = (ok, s) => (miss ? "" : ok ? "✓" : "✗") + s, w = { psg: q.p ? P[q.p].title : "", fig: q.svg ? 1 : 0, rows: [], ol: [], s: /^(tf4|match|order)$/.test(type) ? 0 : 1 };
+        if (type === "tf4") w.rows = q.o.map((s, k) => { const ok = how === "right" || k % 2 === 0; return mk(ok, `${"abcd"[k]}) ${s}${S.ans}${S.tf[+q.a[k]]}${ok || miss ? "" : S.chose + S.tf[+!q.a[k]]}`); });
+        if (type === "match") w.rows = q.l.map((s, k) => { const ok = how === "right" || k > 1; return mk(ok, `${s} → ${q.r[k]}${ok || miss ? "" : S.matched + q.r[1 - k]}`); });
+        if (type === "order") { w.ol = q.o; if (how === "part") w.rows = q.o.map((_, k) => mk(k > 1, `${k + 1}. ${q.o[k < 2 ? 1 - k : k]}`)); }
+        w.line = type === "tf4" ? S.tf4 : type === "match" ? S.match(q.l.length) : type === "order" ? S.ord : null;
+        if (miss && w.line) w.line = S.blank;
+        return w;
+      };
+      const gotOf = (sel) => p.evaluate((sel) => { const e = document.querySelector(sel), f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), sm = e.querySelector("summary > .grow > .small");
+        return { psg: [...e.querySelectorAll(".psg summary b")].map(f).join("|"), fig: e.querySelectorAll(".qfig svg").length, rows: [...e.querySelectorAll(".rv-its li")].map(f), ol: [...e.querySelectorAll(".ord-ans li")].map(f), line: f(sm), s: e.querySelectorAll("summary s").length,
+          names: [...e.querySelectorAll(".rv-mk")].map((m) => m.textContent + m.getAttribute("aria-label")), text: f(e) }; }, sel);
+      const diff = (n, how, g, w) => {
+        const eq = (k, a, b) => { if (flatQ(JSON.stringify(a)) !== flatQ(JSON.stringify(b))) o.bad.push(`câu ${n} (${how}) ${k}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`); };
+        ["psg", "fig", "rows", "ol"].forEach((k) => eq(k, g[k], w[k]));
+        g.names.forEach((x) => { if (x !== "✓" + S.ok && x !== "✗" + S.bad) o.bad.push(`câu ${n}: tên đọc của dấu "${x}"`); });
+      };
+      o.rv = 0; o.peek = 0;
+      for (const [n, it] of Object.entries(o.plan)) {
+        if ((it.q.type || "mc") === "essay") continue;
+        const w = wantOf(it);
+        if (await has("#qzRv" + n)) {
+          const g = await gotOf("#qzRv" + n); o.rv++; diff(n, it.how, g, w);
+          if (it.how === "right") o.bad.push(`câu ${n} làm đúng mà ở "Câu cần xem lại"`);
+          if (w.line && g.line !== w.line) o.bad.push(`câu ${n} (${it.how}) dòng tóm tắt: "${g.line}" ≠ "${w.line}"`);
+          if (g.s !== w.s) o.bad.push(`câu ${n} (${it.how}): ${g.s} thẻ <s> ở dòng tóm tắt`);
+        } else {
+          await p.click(`#qzSheet .qz-cell[data-i="${n - 1}"]`); await p.waitForSelector("#qzPeek:not([hidden])"); await still();
+          diff(n, it.how, await gotOf("#qzPeek"), w); o.peek++;
+          if (/^(tf4|match)$/.test(it.q.type)) await check(`${id}, #qzPeek câu ${n}`);
+          await p.click("#qzPeekClose");
+        }
+      }
+      return o;
+    };
+    // đưa một câu ở "Câu cần xem lại" lên đầu phần nhìn thấy (dưới thanh trên) rồi chụp
+    const snapRv = async (n, name) => { await p.evaluate((n) => { document.querySelectorAll("details.rv").forEach((d) => (d.open = d.id === "qzRv" + n)); scrollTo(0, document.querySelector("#qzRv" + n).getBoundingClientRect().top + scrollY - 80); }, n); await still(); await snap(name); };
+    const firstOf = (o, f) => (Object.entries(o.plan).find(([, x]) => x.how === "part" && f(x.q)) || [])[0];
+    await enter(ids.Na, "#/home", "#today");
+    const mix = await playMixed(UAT_TYPES, "vi");
+    // đoạn đọc trong câu cần xem lại: đóng sẵn, bấm thì mở ra, chữ của nút đổi theo
+    const psg = "details.rv[open] .psg", toggle = [await txt(psg + " .psg-t")]; await p.click(psg + " > summary"); await p.waitForTimeout(100); toggle.push(await txt(psg + " .psg-t")); r.toggle = toggle.join("|");
+    r.psgText = (await txt(psg + "[open] .psg-text")).length > 100; await p.click(psg + " > summary");
+    await snapRv(firstOf(mix, (q) => q.type === "tf4"), "xem-lai-4-y"); await snapRv(firstOf(mix, (q) => !!q.svg && q.type !== "tf4"), "xem-lai-hinh");
+    await enter(kid.bin, "#/home", "#today");
+    const eng = await playMixed(UAT_EN, "en"); await snapRv(firstOf(eng, (q) => q.type === "tf4"), "xem-lai-en");
+    const brief = (o) => Object.assign({}, o, { plan: Object.entries(o.plan).map(([n, x]) => `${n}:${x.q.type || "mc"}:${x.how}`).join(" ") });
+    r.mix = brief(mix); r.eng = brief(eng);
+    await c.close();
+  }));
+  { // ghép ảnh sáng/tối cạnh nhau (tests/screenshots/9af/<tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of UAT_SHOTS) {
+      if (!uat.shots.includes(n + "-light") || !uat.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${OUT9AF}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${OUT9AF}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  }
+  const fix9afOK = !!uat.txt && !uat.problems.length && UAT_SHOTS.every((n) => uat.shots.includes(n + "-light") && uat.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
+    const r = uat[sc], v = r.v, K = r.kid, CK1 = "Kiểm tra cuối học kì I", LINH = "Toán, Ngữ văn, Tiếng Anh, Lịch sử, Vật lí, Hóa học, Sinh học, Tin học", NO_WRONG = "Không có câu sai nào được ghi theo chủ đề.";
+    const words = /^Kiểm tra cuối học kì I đang diễn ra · tuần này chưa ôn Toán, Ngữ văn, Tiếng Anh và \d môn khác$/.test(r.kids[K.linh]) && r.kids[K.bin].startsWith(`${CK1} còn 6 ngày · tuần này chưa ôn Tiếng Việt, `)
+      && r.report.linh.includes("Tuần sau bắt đầu nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.") && r.report.tu.includes("Tuần sau bắt đầu lại nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.")
+      && r.report.bin.includes(NO_WRONG + " Bài ôn IOE và ôn giữa kì I chỉ gửi về điểm tổng.") && r.report.an.includes(NO_WRONG) && !/IOE/.test(r.report.an)
+      && r.admin[K.linh].includes(`Đang diễn ra: ${CK1} · `) && r.admin[K.bin].includes(`Sắp tới: ${CK1} · `)
+      && r.how.includes("Viết câu hỏi theo mẫu: dấu * trước đáp án đúng, dấu - trước đáp án sai. Bấm “Nhập ngân hàng” rồi “Xem ví dụ” để xem đủ các dạng câu.") && !/Word|Zalo/.test(r.how) && r.paste.includes(ABCD_TIP);
+    const boxes = Object.entries(r.box), linh = ["390", "360"].map((w) => r.box["ck1-l10 " + w]);
+    const box = boxes.length === 10 && boxes.every(([k, b]) => b.head && b.before && (/^uat/.test(k) ? !b.link && b.none === "Chưa có bài ôn cho kì này." : b.hit && b.link === "Ôn cho kì này →" && !b.none))
+      && linh.every((b) => b.card.endsWith(" " + LINH) && b.text.includes(`Môn: ${LINH} Phạm vi: `));
+    const LEFT = "Bạn đã nộp bài, còn 2/7 bài chưa chấm.", one = JSON.parse(v.saved[0]);
+    const kept = r.kept0 === "exam|0|0/7" && r.kept5 === "exam|5|5/7" && r.screen.startsWith("Chấm bài: Bài 6. Toán thực tế (1 điểm) · 6/7 bài | Tổng tạm tính: ") && r.screen.endsWith(" | false") && r.later === "Chấm sau cũng được: app giữ bài này 7 ngày trên máy này."
+      && r.back.map((o) => o.how).join() === "back,home,reload" && r.back.every((o) => !o.ask && o.saved === 0 && o.today === `Toán · Đề thi thử 1 | ${LEFT} | Chấm tiếp còn 2 bài` && o.screen === r.screen && o.kept === r.kept5)
+      && r.open === `Chấm tiếp | ${LEFT}` && r.restart === "Bắt đầu lại từ đầu? Phần tự chấm chưa lưu sẽ bị bỏ." && r.all === "Bạn đã chấm xong 7/7 bài, chưa lưu điểm tự chấm. | Chấm tiếp chưa lưu điểm"
+      && r.saved.length === 1 && r.saved[0][0] === "self" && r.saved[0][1] === r.want[0] && r.want[0] < 40 && r.saved[0][2] === 40 && r.saved[0][3] >= 73 * 60 && r.saved[0][3] < 75 * 60 && r.keptEnd === "" && !r.todayEnd
+      && v.answered && one.length === 1 && one[0][0] === "exam" && v.saved.length === 3 && v.saved.every((x) => x === v.saved[0]) && v.same.length === 2 && v.same.every(Boolean)
+      && v.ask.startsWith("Làm lại cả đề? Phần tự chấm chưa lưu sẽ bị bỏ.") && v.no === "false|true|exam|0|0/2" && v.yes === "Câu 1/9|";
+    const seen = (o, lang) => !o.bad.length && !o.vi.length && o.shut && o.mt === SAY[lang].cols.split("|").map((x) => "group:" + x).join("|") && o.need === SAY[lang].need && o.done === SAY[lang].done
+      && ["tf4", "match", "order"].every((t) => new RegExp(`:${t}:part`).test(o.plan)) && o.rv >= 6;
+    const review = seen(r.mix, "vi") && seen(r.eng, "en") && ["tf4", "match", "order"].every((t) => r.mix.plan.includes(t + ":right")) && r.mix.peek >= 3 && r.toggle === "Mở ra|Thu gọn" && r.psgText;
+    uat[sc].ok = { words, box, kept, review, dialogs: !r.dialogs };
+    return words && box && kept && review && !r.dialogs;
+  });
+  console.log("9af:", JSON.stringify(uat.light), "dark:", JSON.stringify(uat.dark), "txt:", uat.txt, "problems:", uat.problems);
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -8651,7 +8952,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
