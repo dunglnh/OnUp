@@ -287,7 +287,7 @@ const chuHinh = (svg, ten) => {
 };
 const hinhDaDoc = new Set();
 const doc = (q, ham, ...a) => { hinhDaDoc.add(q.svg); return ham(q.svg, ...a); };
-const vungChu = (t) => { const [x0, y0, x1, y1] = hopChu(t); return (z) => z[0] > x0 + 1 && z[0] < x1 - 1 && z[1] > y0 + 1 && z[1] < y1 - 1; };
+const vungChu = (t) => { const [x0, y0, x1, y1] = hopChu(t); return (z) => z[0] > x0 - 2 && z[0] < x1 + 2 && z[1] > y0 && z[1] < y1 - 2; }; // nét vẽ cách chữ ít nhất 2 px
 // đường gấp khúc p không chạy qua chữ t
 const khongDe = (p, t, ten) => { const trong = vungChu(t); p.forEach((q, i) => { if (i) for (let k = 0; k <= 20; k++) assert.ok(!trong([p[i - 1][0] + ((q[0] - p[i - 1][0]) * k) / 20, p[i - 1][1] + ((q[1] - p[i - 1][1]) * k) / 20]), ten + ": đường cong đè lên “" + t.t + "”"); }); };
 
@@ -386,6 +386,9 @@ const kiemKG = (svg, P, faces, edges, them, ten = "hình") => {
   });
   phu.forEach((v, k) => { v.sort((x, y) => x[0] - y[0]); assert.ok(v.length && v[0][0] < 0.01 && v[v.length - 1][1] > 0.99 && v.every((x, i) => !i || Math.abs(x[0] - v[i - 1][1]) < 0.01), ten + ": đoạn " + k + " vẽ thiếu hay chồng"); });
   ks.forEach((k) => doan.forEach(([a, b]) => { if (k === a || k === b) return; const tr = len3(cross3(v3(P[a], P[k]), v3(P[a], P[b]))) < 1e-9 * Math.max(1, dot3(v3(P[a], P[b]), v3(P[a], P[b]))) && dot3(v3(P[k], P[a]), v3(P[k], P[b])) < 1e-9; if (!tr) assert.ok(kcDoan(D[k], D[a], D[b]) > 8, ten + ": điểm " + k + " nằm sát đoạn " + a + b + " (" + kcDoan(D[k], D[a], D[b]).toFixed(1) + " px)"); }));
+  // hai đoạn nối tiếp nhau ở một điểm (không cùng nằm trên một đường thẳng) không trông như một đoạn: lệch nhau từ 6° trở lên
+  doan.forEach(([a, b], i) => doan.slice(i + 1).forEach(([c, d]) => { const o = [a, b].find((k) => k === c || k === d); if (!o) return; const p = a === o ? b : a, r = c === o ? d : c; if (len3(cross3(v3(P[o], P[p]), v3(P[o], P[r]))) < 1e-9) return;
+    const u = [D[p][0] - D[o][0], D[p][1] - D[o][1]], w_ = [D[r][0] - D[o][0], D[r][1] - D[o][1]]; if (u[0] * w_[0] + u[1] * w_[1] > 0) return; const g = (Math.asin(Math.min(1, Math.abs(u[0] * w_[1] - u[1] * w_[0]) / (Math.hypot(...u) * Math.hypot(...w_)))) * 180) / Math.PI; assert.ok(g >= 6, ten + ": hai đoạn " + o + p + ", " + o + r + " gần thẳng hàng trên hình (" + g.toFixed(1) + "°)"); }));
   // chữ không đè nét: hộp chữ co lại 2 px không cắt đoạn vẽ nào
   texts(svg).forEach((t) => { const [x0, y0, x1, y1] = hopChu(t); ve.forEach((l) => { for (let k = 0; k <= 40; k++) { const z = [l.a[0] + ((l.b[0] - l.a[0]) * k) / 40, l.a[1] + ((l.b[1] - l.a[1]) * k) / 40]; assert.ok(!(z[0] > x0 + 2 && z[0] < x1 - 2 && z[1] > y0 + 2 && z[1] < y1 - 3), ten + ": nhãn " + t.t + " bị nét vẽ đè"); } }); });
   return D;
@@ -427,6 +430,9 @@ const dienTich = (A, B, C) => len3(cross3(v3(A, B), v3(A, C))) / 2;
 const laHBH = ([A, B, C, D]) => len3(v3(v3(A, B), v3(D, C))) < 1e-7;
 const LA = (P, vt, d) => (k) => vtDD(dt(P, d), dt(P, k[1])) === vt;
 const kg = (q, P, K, th, ten) => doc(q, kiemKG, P, K.f, K.e, th || [], ten || q.q.slice(0, 30));
+// đáp án là một số đặc trưng của mẫu số liệu ghép nhóm: không số đặc trưng nào khác (trung bình, tứ phân vị, mốt) gần bằng nó, để tính nhầm số
+// đặc trưng thì không được điểm
+const khacDacTrung = (B, v) => { const tinh = (f) => { try { return toNum(f(B)); } catch (e) { return null; } }, ds = [tbNhom, motNhom, (b) => tuPV(b, 1), (b) => tuPV(b, 2), (b) => tuPV(b, 3)].map(tinh).filter((x) => x !== null && Math.abs(x - toNum(v)) < 0.045); assert.equal(ds.length, 1, "hai số đặc trưng gần bằng nhau: " + ds); return v; };
 const CANH = { "tam giác": 3, "tứ giác": 4, "ngũ giác": 5, "lục giác": 6, "bảy": 7 };
 const khoangSo = (n, a, b) => Array.from({ length: n }, (_, k) => a + ((b - a) * (k + 0.5)) / n);
 
@@ -457,7 +463,7 @@ const CHECKS = [
       assert.ok(vtDD(dt(P, "MN"), dt(P, "AD")) === "song song" && gan(dai(P, "MN"), dai(P, "AD") / 2) && gan(dai(P, "MN"), dai(P, "BC")) && laHBH([P.B, P.C, P.M, P.N]), "BCMN là hình bình hành");
       assert.ok(vtDD(dt(P, "CM"), dt(P, "BN")) === "song song" && vtDM(dt(P, "BN"), mp(P, "(SAB)")) === "nằm trong" && vtDM(dt(P, "CM"), mp(P, "(SAB)")) === "song song", "CM ∥ (SAB)"); });
     essayCheck(q, ["S là điểm chung của (SAD) và (SBC)", "đường thẳng d đi qua S, song song với AD và BC", "N là trung điểm của SA: MN ∥ AD và MN = AD/2", "BCMN là hình bình hành, suy ra CM ∥ BN", "CM không nằm trong (SAB)"], ["đường thẳng d đi qua S và song song với AD, BC", "MN = AD/2 = BC", "tứ giác BCMN là hình bình hành và CM ∥ BN", "CM không nằm trong (SAB)"]); } },
-  { has: "đáy ABCD là hình thang với hai đáy AB và CD (hình vẽ). Hai mặt phẳng nào", right: (q) => { const r = tiSo(q.svg, "CD", "AB"); assert.ok(r > 0.4 && r < 0.8, "hình vẽ phải cho thấy AB và CD dài khác nhau"); const P1 = { A: [0, 0, 0], B: [1, 0, 0], D: [0, 1, 0], C: [r, 1, 0] }; for (const k of ["A", "B", "C", "D"]) P1[k + "′"] = [P1[k][0], P1[k][1], 1]; kg(q, P1, HOP8);
+  { has: "đáy là hình thang có hai đáy AB, CD và AB > CD. Hai mặt phẳng nào", right: (q) => { const r = tiSo(q.svg, "CD", "AB"); ltThang.forEach((P) => assert.ok(dai(P, "AB") > dai(P, "CD"))); assert.ok(r > 0.4 && r < 0.8, "hình vẽ phải cho thấy AB và CD dài khác nhau"); const P1 = { A: [0, 0, 0], B: [1, 0, 0], D: [0, 1, 0], C: [r, 1, 0] }; for (const k of ["A", "B", "C", "D"]) P1[k + "′"] = [P1[k][0], P1[k][1], 1]; kg(q, P1, HOP8);
     return moi(ltThang, (P) => theo(q, /^(\(\S+\)) và (\(\S+\))$/, (k) => vtMM(mp(P, k[1]), mp(P, k[2])) === "song song")); } },
   { has: "theo phương A′D biến điểm B′ thành điểm", right: (q) => { kg(q, HOP1(), HOP8, [["A′", "D"]]); return moi(hinhHop, (P) => { const X = giaoDM({ A: P["B′"], u: v3(P["A′"], P.D) }, mp(P, "(ABCD)")); return theo(q, /^([A-D])$/, (k) => giongD(X, P[k[1]])); }); } },
   { has: "có diện tích đáy bằng 63 cm²", right: (q) => { const [S, k] = soDe(q, /đáy bằng (\d+) cm²\. .+ SM = (\d+)MA\./); return phanSo(S * moiSo(chopTG, (P) => { const M = lerp(P.S, P.A, k / (k + 1)), m = { M, n: mp(P, "(ABC)").n }; return dienTich(M, catCanh(P, "SB", m), catCanh(P, "SC", m)) / dienTich(P.A, P.B, P.C); })); } },
@@ -467,7 +473,7 @@ const CHECKS = [
   { has: "Một chiếc xích đu được đẩy một lần", right: (q) => { const [a, p] = soDe(q, /cung dài (\S+) m, .+ bằng (\d+)% cung/), r = p / 100; assert.ok(r < 1); return phanSo(tongDay((k) => a * r ** (k - 1), 1000)); } },
   { has: "Hàm số gián đoạn tại điểm nào dưới đây?", right: (q) => { const K = doc(q, docKhuc); return theo(q, /^x = (−?\d+)$/, (k) => !K.lt(so1(k[1]))); } },
   { has: "Cho hàm số f(x) = x − 1 khi x ≤ 6 và f(x) = √(x + 3) khi x > 6", right: (q) => yTF(q, MAU_GH(hamKhuc(q.q))) },
-  { has: "f(x) = ax + 1 khi x ≤ 3 và f(x) = (√(x − 2) − 1)/(x − 3) khi x > 3. Tìm a", right: (q) => { const [x0] = soDe(q, /liên tục tại điểm x = (\d+)\.$/), f = (a) => hamKhuc(q.q, "f", { a }), a0 = phanSo(giaiBN((a) => f(a)(x0) - ghPhai(f(a), x0))); assert.ok(lienTucTai(f(toNum(a0)), x0)); return a0; } },
+  { has: "f(x) = ax + 1 khi x ≤ 3 và f(x) = (√(x − 2) − 1)/(x − 3) khi x > 3. Tìm a", right: (q) => { const [x0] = soDe(q, /liên tục tại điểm x = (\d+) \(viết/), f = (a) => hamKhuc(q.q, "f", { a }), a0 = phanSo(giaiBN((a) => f(a)(x0) - ghPhai(f(a), x0))); assert.ok(lienTucTai(f(toNum(a0)), x0)); return a0; } },
 
   /* ===== Đề 2 ===== */
   { has: "Điểm M trên đường tròn lượng giác (hình vẽ) biểu diễn góc", right: (q) => { const g = doc(q, docDuongTron).M; return theo(q, /^(\S+)$/, (k) => Math.hypot(Math.cos(so1(k[1])) - Math.cos(g), Math.sin(so1(k[1])) - Math.sin(g)) < 0.01); } },
@@ -482,8 +488,8 @@ const CHECKS = [
     assert.ok(gan(r, 0.92)); const u6 = fmtDec(u(6), 0), S = fmtDec(tongDay(u, N), 0), t = [c - 2, c - 1].map((k) => fmtDec(r ** k, 3)); assert.deepEqual([u6, S, c].concat(t), ["330", "3 952", 10, "0,513", "0,472"]);
     essayCheck(q, ["uₙ = 500 · 0,92ⁿ⁻¹", "u₆ = 500 · 0,92⁵ ≈ " + u6 + " (kg)", "S₁₂ = 500 · (1 − 0,92¹²)/(1 − 0,92)", "S₁₂ ≈ " + S + " (kg)", "0,92⁸ ≈ " + t[0], "0,92⁹ ≈ " + t[1], "từ tháng thứ " + TT[c]],
       ["≈ " + u6 + " (kg)", "≈ " + S + " (kg)", "0,92⁸ ≈ " + t[0] + " > 0,5", "0,92⁹ ≈ " + t[1] + " < 0,5", "từ tháng thứ " + TT[c]]); assert.ok(gan(tongDay(u, N), (a * (1 - r ** N)) / (1 - r))); } },
-  { has: "Lượng điện 60 hộ gia đình ở một tổ dân phố", right: (q) => { const B = bangDe(q, /điện (\d+) hộ gia đình/); assert.ok(B.length === 5 && /chia thành năm nhóm/.test(q.q)); return theo(q, /^(\[.+\))$/, (k) => k[1] === tenNhom(nhomQ(B, 2).g)); } },
-  { has: "thống kê số bước chân (đơn vị: nghìn bước)", right: (q) => tuPV(bangDe(q, /của (\d+) người dùng/), 2) },
+  { has: "Lượng điện 60 hộ gia đình ở một tổ dân phố", right: (q) => { const B = bangDe(q, /điện (\d+) hộ gia đình/); assert.ok(B.length === 5 && /chia thành năm nhóm/.test(q.q)); return theo(q, /^(\[.+\))$/, (k) => k[1] === tenNhom(nhomQ(B, 3).g)); } },
+  { has: "thống kê số bước chân (đơn vị: nghìn bước)", right: (q) => { const B = bangDe(q, /của (\d+) người dùng/); return khacDacTrung(B, tuPV(B, 2)); } },
   { has: "lấy điểm M thuộc cạnh SB (M khác S và khác B)", right: (q) => moi([0.2, 0.5, 0.8].flatMap((t) => them(chopBK, (P) => ({ M: lerp(P.S, P.B, t) }))), (P) => theo(q, /^(\(\S+\))$/, (k) => thuocMP(P.M, mp(P, k[1])))) },
   { has: "Đường thẳng AM cắt mặt phẳng (SBD) tại điểm là giao điểm của", right: (q) => { const f = (P) => { const O = trung(P.A, P.C); assert.ok(giongD(O, trung(P.B, P.D))); return { O, M: trung(P.S, P.C) }; }, P1 = HBH1(); kg(q, Object.assign(P1, f(P1)), CHOP4, [["A", "C"], ["B", "D"], ["S", "O"], ["A", "M"]]);
     return moi(them(chopHBH, f), (P) => { const X = giaoDM(dt(P, "AM"), mp(P, "(SBD)")); return theo(q, /^([A-Z]{2}) và ([A-Z]{2})$/, (k) => { const d = dt(P, k[1]), e = dt(P, k[2]); return vtDD(d, e) === "cắt" && giongD(giaoDD(d, e), X); }); }); } },
@@ -511,10 +517,10 @@ const CHECKS = [
   { has: "Góc lượng giác α thoả mãn 270° < α < 360°", right: (q) => { const [a, b] = soDe(q, /(\d+°) < α < (\d+°)/); return theo(q, /^(.+) và (.+)$/, (k) => khoangSo(50, a, b).every((α) => menhDe(k[1], { α }) && menhDe(k[2], { α }))); } },
   { has: "Trên đường tròn bán kính 15 cm, một cung có số đo 1,2 rad dài", right: (q) => { const [R, a] = soDe(q, /bán kính (\d+) cm, một cung có số đo (\S+) rad/); return theoSo(q, R * a, " cm"); } },
   { has: "Cánh của một chiếc quạt trần quay đều", right: (q) => phanSo((60 * soDe(q, /mỗi giây quay được một góc (\S+) rad/)[0]) / (2 * Math.PI)) },
-  { has: "Cho góc α có tan α = 2. Giá trị của biểu thức P", right: (q) => { const m = lay(q, /tan α = (\S+)\. .+ P = (.+) bằng$/), v = [0, 1, 2, -1].map((k) => so1(m[2], { α: Math.atan(so1(m[1])) + k * Math.PI })); assert.ok(v.every((x) => gan(x, v[0]))); return theoSo(q, v[0]); } },
+  { has: "Cho góc α có tan α = −2. Giá trị của biểu thức P", right: (q) => { const m = lay(q, /tan α = (\S+)\. .+ P = (.+) bằng$/), v = [0, 1, 2, -1].map((k) => so1(m[2], { α: Math.atan(so1(m[1])) + k * Math.PI })); assert.ok(v.every((x) => gan(x, v[0]))); return theoSo(q, v[0]); } },
   { has: "Rút gọn biểu thức (sin 5x + sin 3x)/(cos 5x + cos 3x)", right: (q) => { const f = f1(lay(q, /biểu thức (.+) \(với điều kiện/)[1]); return theo(q, /^(.+)$/, (k) => { const g = f1(k[1]); return khoangSo(200, -3.1, 3.3).filter((x) => Math.abs(f(x)) < 1e4 && Math.abs(g(x)) < 1e4).every((x) => Math.abs(f(x) - g(x)) < 1e-7 * Math.max(1, f(x) ** 2)); }); } },
   { has: "Trong bốn hàm số sau, hàm số lẻ là", right: (q) => theo(q, /^y = (.+)$/, (k) => { const f = f1(k[1]); assert.ok(xdR(f)); return hamLe(f); }) },
-  { has: "Hàm số y = tan(x/3) tuần hoàn với chu kì", right: (q) => { const f = f1(lay(q, /y = (\S+) tuần hoàn/)[1]); return theo(q, /^(.+)$/, (k) => chuKiNN(f, so1(k[1]))); } },
+  { has: "Hàm số nào dưới đây tuần hoàn với chu kì π?", right: (q) => theo(q, /^y = (.+)$/, (k) => chuKiNN(f1(k[1]), Math.PI)) },
   { has: "Hình vẽ là đồ thị của hàm số y = a · cos x trên đoạn [−2π; 2π]", right: (q) => { const g = docLuoi((hinhDaDoc.add(q.svg), q.svg), "đồ thị côsin", true), a = Math.round(g.cong[0].reduce((m, p) => (Math.abs(p[0]) < Math.abs(m[0]) ? p : m))[1] * 20) / 20, f = f1("a · cos x", "x", { a }); assert.ok(khopDoThi(g, f, -2 * Math.PI, 2 * Math.PI), "đường cong không phải y = a cos x");
     return yTF(q, [[/^a = (.+)$/, (k) => gan(so1(k[1]), a)], [/^Hàm số nghịch biến trên khoảng \((.+); (.+)\)$/, (k) => { const X = khoangSo(300, so1(k[1]), so1(k[2])); return X.every((x, i) => !i || f(x) < f(X[i - 1])); }], [/^Đồ thị nhận gốc toạ độ làm tâm đối xứng$/, () => hamLe(f)],
       [/^Phương trình (.+ = .+) có đúng (\d+) nghiệm thuộc đoạn \[(.+); (.+)\]$/, (k) => nghiemPT(k[1], so1(k[3]), so1(k[4]), { a }).length === +k[2]]]); } },
@@ -530,9 +536,9 @@ const CHECKS = [
   { has: "nhóm 10–19 được hiệu chỉnh thành", right: (q) => { const N = lay(q, /theo các nhóm (.+)\. Trước/)[1].split(", ").map((s) => s.split("–").map(Number)), [a, b] = lay(q, /nhóm (\d+)–(\d+) được/).slice(1).map(Number); assert.ok(N.every((g, i) => !i || g[0] === N[i - 1][1] + 1) && N.some((g) => g[0] === a && g[1] === b)); return theo(q, /^\[(.+); (.+)\)$/, (k) => gan(so1(k[1]), a - 0.5) && gan(so1(k[2]), b + 0.5)); } },
   { has: "Chia mẫu số liệu thành sáu nhóm có độ dài bằng nhau", right: (q) => { const [m, M_, a, b] = soDe(q, /nhỏ nhất là (\d+) và giá trị lớn nhất là (\d+)\. .+ nhóm đầu tiên là \[(\d+); (\d+)\)\./), h = b - a; assert.ok(a <= m && m < b && a + 5 * h <= M_ && M_ < a + 6 * h, "sáu nhóm chứa đủ mẫu số liệu, nhóm nào cũng cần"); return theo(q, /^\[(\d+); (\d+)\)$/, (k) => +k[1] === a + 5 * h && +k[2] === a + 6 * h); } },
   { has: "Có bao nhiêu đoạn phim dài dưới 8 phút?", right: (q) => { const B = bangDe(q), [t] = soDe(q, /dưới (\d+) phút/); assert.ok(B.some((g) => toNum(g.b) === t)); return theoSo(q, B.filter((g) => toNum(g.b) <= t).reduce((s, g) => s + g.m, 0)); } },
-  { has: "thống kê quãng đường của 60 cuốc xe", right: (q) => motNhom(bangDe(q, /của (\d+) cuốc xe/)) },
-  { has: "chia 80 đơn hàng trong ngày thành năm nhóm theo giá trị", right: (q) => { const B = bangDe(q, /chia (\d+) đơn hàng/); assert.ok(B.length === 5 && /khoảng 25% số đơn hàng có giá trị lớn nhất/.test(q.q)); return tuPV(B, 3); } },
-  { has: "khảo sát lượng nước mỗi bạn uống trong một ngày", right: (q) => theoSo(q, tbNhom(bangDe(q, /có (\d+) học sinh/)), " lít") },
+  { has: "thống kê quãng đường của 60 cuốc xe", right: (q) => { const B = bangDe(q, /của (\d+) cuốc xe/); return khacDacTrung(B, motNhom(B)); } },
+  { has: "chia 80 đơn hàng trong ngày thành năm nhóm theo giá trị", right: (q) => { const B = bangDe(q, /chia (\d+) đơn hàng/); assert.ok(B.length === 5 && /khoảng 25% số đơn hàng có giá trị lớn nhất/.test(q.q)); return khacDacTrung(B, tuPV(B, 3)); } },
+  { has: "khảo sát lượng nước mỗi bạn uống trong một ngày", right: (q) => { const B = bangDe(q, /có (\d+) học sinh/); return theoSo(q, khacDacTrung(B, tbNhom(B)), " lít"); } },
   { has: "Đường thẳng nào dưới đây nằm trong cả hai mặt phẳng (ABD) và (ADM)?", right: (q) => moi([0.3, 0.6].flatMap((t) => them(tuDien, (P) => ({ M: lerp(P.B, P.C, t) }))), (P) => theo(q, /^([A-Z]{2})$/, (k) => laGiaoTuyen(dt(P, k[1]), mp(P, "(ABD)"), mp(P, "(ADM)")))) },
   { has: "Hai mặt phẳng (P), (Q) khác nhau cùng chứa hai điểm phân biệt A, B", right: (q) => moi(tuDien, (P) => { const m = mp(P, "(ABC)"), n_ = mp(P, "(ABD)"), L = { "(P) cắt (Q) theo giao tuyến AB": laGiaoTuyen(dt(P, "AB"), m, n_), "(P) và (Q) chỉ có chung hai điểm A, B": ![0.3, 0.7, 2].some((t) => { const X = lerp(P.A, P.B, t); return thuocMP(X, m) && thuocMP(X, n_); }), "(P) trùng với (Q)": vtMM(m, n_) === "trùng", "(P) song song với (Q)": vtMM(m, n_) === "song song" }; return theo(q, /^(.+)$/, (k) => { assert.ok(k[1] in L); return L[k[1]]; }); }) },
   { has: "gọi M là trung điểm của AB và N là trung điểm của CD. Bốn điểm nào", right: (q) => moi(them(tuDien, (P) => ({ M: trung(P.A, P.B), N: trung(P.C, P.D) })), (P) => theo(q, /^(.+)$/, (k) => dongPhang(k[1].split(", ").map((t) => diemP(P, t))))) },
@@ -541,7 +547,7 @@ const CHECKS = [
   { has: "Số cạnh của một hình chóp nhiều hơn số mặt của nó", right: (q) => { const [c] = soDe(q, /tính cả mặt đáy\) là (\d+)\./); return nNhoNhat((k) => k >= 3 && 2 * k - (k + 1) === c); } },
   { has: "mỗi mặt phẳng chứa ít nhất ba đỉnh của hình chóp", right: () => moi(chopBK, (P) => { const D = ["S", "A", "B", "C", "D"], T = []; for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) for (let c = b + 1; c < 5; c++) { const m = mp(P, "(" + D[a] + D[b] + D[c] + ")"); if (!T.some((k) => vtMM(m, k) === "trùng")) T.push(m); } return T.length; }) },
   { has: "Mặt phẳng nào sau đây song song với đường thẳng BC?", right: (q) => moi(langTru, (P) => theo(q, /^(\(\S+\))$/, (k) => vtDM(dt(P, "BC"), mp(P, k[1])) === "song song")) },
-  { has: "Mặt phẳng (MBC) cắt hình chóp theo một tứ giác", right: (q) => moi([0.25, 0.5, 0.7].flatMap((t) => them(chopHBH, (P) => ({ M: lerp(P.S, P.A, t) }))), (P) => { const T = [P.B, P.C, catCanh(P, "SD", mp(P, "(MBC)")), P.M], c = [0, 1, 2, 3].map((i) => v3(T[i], T[(i + 1) % 4])), ss = [songSongV(c[0], c[2]), songSongV(c[1], c[3])], vuong = Math.abs(dot3(c[0], c[1])) < 1e-9, bang_ = Math.abs(len3(c[0]) - len3(c[1])) < 1e-9;
+  { has: "Mặt phẳng (MAB) cắt hình chóp theo một tứ giác", right: (q) => moi([0.25, 0.5, 0.7].flatMap((t) => them(chopHBH, (P) => ({ M: lerp(P.S, P.C, t) }))), (P) => { const T = [P.A, P.B, P.M, catCanh(P, "SD", mp(P, "(MAB)"))], c = [0, 1, 2, 3].map((i) => v3(T[i], T[(i + 1) % 4])), ss = [songSongV(c[0], c[2]), songSongV(c[1], c[3])], vuong = Math.abs(dot3(c[0], c[1])) < 1e-9, bang_ = Math.abs(len3(c[0]) - len3(c[1])) < 1e-9;
     const L = { "hình thang": ss.filter(Boolean).length === 1, "hình bình hành": ss[0] && ss[1], "hình chữ nhật": ss[0] && ss[1] && vuong, "hình thoi": ss[0] && ss[1] && bang_ }; return theo(q, /^(hình .+)$/, (k) => { assert.ok(k[1] in L); return L[k[1]]; }); }) },
   { has: "SM/SB = 2/5 và đường thẳng MN song song với mặt phẳng (ABC)", right: (q) => { const [a, r] = soDe(q, /BC = (\d+) cm\. .+ SM\/SB = (\S+) và/); return theoSo(q, a * moiSo(chopTG, (P) => { const M = lerp(P.S, P.B, r), N = catCanh(P, "SC", { M, n: mp(P, "(ABC)").n }), R_ = Object.assign({}, P, { M, N }); assert.equal(vtDM(dt(R_, "MN"), mp(P, "(ABC)")), "song song"); return len3(v3(M, N)) / dai(P, "BC"); }), " cm"); } },
   { has: "M là điểm thuộc cạnh SA và SC ∥ (MBD)", right: (q) => { const [k] = soDe(q, /AB = (\d+)CD/), f = (P) => { const I = giaoDD(dt(P, "AC"), dt(P, "BD")), M = giaoDD({ A: I, u: v3(P.S, P.C) }, dt(P, "SA")); assert.equal(vtDM(dt(P, "SC"), mp(Object.assign({}, P, { M }), "(MBD)")), "song song"); return { I, M }; }, P1 = { A: [0, 0, 0], B: [k, 0, 0], D: [0, 1, 0], C: [1, 1, 0], S: [0, 0, 1] };
@@ -549,7 +555,7 @@ const CHECKS = [
   { has: "Biết CDMN là hình bình hành, tính tỉ số SN/NB", right: (q) => { const [a, c] = soDe(q, /AB = (\d+) cm và CD = (\d+) cm\./); return phanSo(moiSo(chopThang("AB", "DC", a / c), (P) => { const cat = (t) => { const M = lerp(P.S, P.A, t); return { M, N: catCanh(P, "SB", mp(Object.assign({}, P, { M }), "(MCD)")) }; }; let lo = 1e-6, hi = 1 - 1e-6; for (let i = 0; i < 80; i++) { const g = (lo + hi) / 2, { M, N } = cat(g); if (len3(v3(M, N)) > dai(P, "CD")) hi = g; else lo = g; }
     const { M, N } = cat((lo + hi) / 2); assert.ok(laHBH([P.C, P.D, M, N]), "CDMN là hình bình hành"); return len3(v3(P.S, N)) / len3(v3(N, P.B)); })); } },
   { has: "đường thẳng a nằm trong (P), đường thẳng b nằm trong (Q). Số điểm chung", right: (q) => { const D = [[1, 0, 0], [0.4, 1, 0], [-1, 0.3, 0]], v = D.flatMap((u) => D.map((w) => vtDD({ A: [0.2, 0.1, 0], u }, { A: [1, -0.5, 1], u: w }))); assert.ok(v.includes("song song") && v.includes("chéo") && !v.includes("cắt") && !v.includes("trùng")); return theo(q, /^(.+)$/, (k) => k[1] === "0"); } },
-  { has: "Ba mặt phẳng đôi một song song cắt đường thẳng d lần lượt tại A, B, C", right: (q) => { const [a, b, c] = soDe(q, /AB = (\d+), BC = (\d+) và A′C′ = (\d+)\./); return theoSo(q, moiSo([[0.3, 0.5, 1], [1, -0.4, 0.7]], (u) => { const X = [0, a, a + b].map((z) => giaoDM({ A: [2, 1, 0.4], u }, { M: [0, 0, z], n: [0, 0, 1] })); return (c * len3(v3(X[1], X[2]))) / len3(v3(X[0], X[2])); })); } },
+  { has: "Ba mặt phẳng đôi một song song cắt đường thẳng d lần lượt tại A, B, C (B nằm giữa A và C)", right: (q) => { const [a, b, c] = soDe(q, /AB = (\d+), BC = (\d+) và A′B′ = (\d+)\./); return theoSo(q, moiSo([[0.3, 0.5, 1], [1, -0.4, 0.7]], (u) => { const X = [0, a, a + b].map((z) => giaoDM({ A: [2, 1, 0.4], u }, { M: [0, 0, z], n: [0, 0, 1] })); return (c * len3(v3(X[0], X[2]))) / len3(v3(X[0], X[1])); })); } },
   { has: "theo phương AD biến điểm G thành", right: (q) => moi(tuDien, (P) => { const G = tam3(P.A, P.B, P.C), X = giaoDM({ A: G, u: v3(P.A, P.D) }, mp(P, "(BCD)")), L = { "trọng tâm của tam giác BCD": tam3(P.B, P.C, P.D), "trung điểm của đoạn thẳng BC": trung(P.B, P.C), "trung điểm của đoạn thẳng BD": trung(P.B, P.D), "đỉnh D của tứ diện ABCD": P.D }; return theo(q, /^(.+)$/, (k) => giongD(X, diemP(L, k[1]))); }) },
   { has: "song song với mặt phẳng (ACC′A′) cắt hình lăng trụ theo một tứ giác", right: (q) => { const [a, h, k] = soDe(q, /AC = (\d+) cm và AA′ = (\d+) cm\. .+ BM = (\d+)MA\./); return phanSo(moiSo([[[1, 0.2, 0], [0.2, 0.3, 1], [2, 6, 0]], [[0.7, 1, 0], [-0.3, 0.1, 1], [-5, 3, 0]]], ([u, w, B]) => { const P = { A: [0, 0, 0], B, C: dv3(u).map((x) => x * a) }, H = dv3(w).map((x) => x * h); for (const t of ["A", "B", "C"]) P[t + "′"] = cong(P[t], H);
     const M = lerp(P.A, P.B, 1 / (k + 1)), m = { M, n: mp(P, "(ACC′A′)").n }, T = [M, catCanh(P, "BC", m), catCanh(P, "B′C′", m), catCanh(P, "A′B′", m)]; assert.ok(laHBH(T)); return chuVi(T); })); } },
@@ -819,7 +825,7 @@ const DA_XEM = [
   "de1#15 lộ đáp án own#32: hình thang", "de1#16 lộ đáp án own#32: hình thang", "own#39 lộ đáp án de1#13: CC′", "own#9 lộ đáp án de1#23: x = 1",
   "own#16 lộ đáp án de1#23: x = 1", "de1#1 lộ đáp án de2#1: 2π/3", "de1#4 lộ đáp án de2#1: 2π/3", "de2#4 lộ đáp án de2#1: 2π/3",
   "own#30 lộ đáp án de2#11: (SBD)", "de2#12 lộ đáp án de2#11: (SBD)", "de2#13 lộ đáp án de2#11: (SBD)", "own#30 lộ đáp án de2#13: (SCD)",
-  "de2#11 lộ đáp án de2#13: (SCD)", "de2#14 lộ đáp án de2#13: (SCD)",
+  "own#32 lộ đáp án de2#13: (SCD)", "de2#11 lộ đáp án de2#13: (SCD)", "de2#14 lộ đáp án de2#13: (SCD)",
   // dòng của tests/soat-nhap.js (cả số dưới 10, chuỗi 3 kí hiệu của đáp án): số cho sẵn hay số trong phép tính của lời giải, tên đường
   // thẳng, mặt phẳng, điểm (CD, AD, C, (SBD), (SCD)) ở hình khác, mảnh biểu thức (π/3, 3/4, y = sin…, cos α >), giới hạn −∞ của hàm số
   // khác, chữ chung (hình thang); đã xem tay, không lộ
@@ -830,25 +836,24 @@ const DA_XEM = [
   "ck1-de2#12 → ck1-de2#11: sbd", "ck1-de2#13 → ck1-de2#11: sbd", "ck1-de2#11 → ck1-de2#13: scd", "ck1-de2#14 → ck1-de2#13: scd",
   "ck1-de2#25 → ck1-de2#15: 8", "ck1-de2#2 → ck1-de2#19: = 3 4", "ck1-de2#2 → ck1-de2#20: 3", "ck1-de2#22 → ck1-de2#20: 3",
   "ck1-de2#1 → ck1-de2#24: 1 2", "ck1-de2#5 → ck1-de2#24: 1 2", "ck1-de2#6 → ck1-de2#24: 1 2", "ck1-ngau-nhien#8 → ck1-ngau-nhien#7: y = sin",
-  "ck1-ngau-nhien#5 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#7 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#13 → ck1-ngau-nhien#11: 5",
-  "ck1-ngau-nhien#15 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#16 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#17 → ck1-ngau-nhien#11: 5",
-  "ck1-ngau-nhien#20 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#41 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#50 → ck1-ngau-nhien#11: 5",
-  "ck1-ngau-nhien#15 → ck1-ngau-nhien#12: 7", "ck1-ngau-nhien#30 → ck1-ngau-nhien#12: 7", "ck1-ngau-nhien#35 → ck1-ngau-nhien#12: 7",
-  "ck1-ngau-nhien#50 → ck1-ngau-nhien#12: 7", "ck1-ngau-nhien#29 → ck1-ngau-nhien#17: 8", "ck1-ngau-nhien#39 → ck1-ngau-nhien#17: 8",
-  "ck1-ngau-nhien#32 → ck1-ngau-nhien#25: ad", "ck1-ngau-nhien#38 → ck1-ngau-nhien#25: ad", "ck1-ngau-nhien#35 → ck1-ngau-nhien#29: 9",
-  "ck1-ngau-nhien#37 → ck1-ngau-nhien#29: 9", "ck1-ngau-nhien#50 → ck1-ngau-nhien#29: 9", "ck1-ngau-nhien#15 → ck1-ngau-nhien#30: 7",
-  "ck1-ngau-nhien#35 → ck1-ngau-nhien#30: 7", "ck1-ngau-nhien#50 → ck1-ngau-nhien#30: 7", "ck1-ngau-nhien#34 → ck1-ngau-nhien#32: hình thang",
-  "ck1-ngau-nhien#35 → ck1-ngau-nhien#32: hình thang", "ck1-ngau-nhien#9 → ck1-ngau-nhien#36: 0", "ck1-ngau-nhien#46 → ck1-ngau-nhien#36: 0",
-  "ck1-ngau-nhien#48 → ck1-ngau-nhien#36: 0", "ck1-ngau-nhien#49 → ck1-ngau-nhien#36: 0", "ck1-ngau-nhien#29 → ck1-ngau-nhien#37: 9",
-  "ck1-ngau-nhien#35 → ck1-ngau-nhien#37: 9", "ck1-ngau-nhien#50 → ck1-ngau-nhien#37: 9", "ck1-ngau-nhien#46 → ck1-ngau-nhien#41: −∞",
-  "ck1-ngau-nhien#7 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#11 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#18 → ck1-ngau-nhien#49: 3",
-  "ck1-ngau-nhien#34 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#37 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#39 → ck1-ngau-nhien#49: 3",
-  "ck1-ngau-nhien#47 → ck1-ngau-nhien#49: 3", "ck1-de2#4 → ck1-de1#4: = π 3", "ck1-de2#13 → ck1-de1#14: cd", "ck1-de2#14 → ck1-de1#14: cd",
-  "ck1-de2#15 → ck1-de1#14: cd", "ck1-ngau-nhien#34 → ck1-de1#14: cd", "ck1-ngau-nhien#35 → ck1-de1#14: cd", "ck1-de2#17 → ck1-de1#17: c",
+  "ck1-ngau-nhien#13 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#15 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#16 → ck1-ngau-nhien#11: 5",
+  "ck1-ngau-nhien#17 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#20 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#37 → ck1-ngau-nhien#11: 5",
+  "ck1-ngau-nhien#41 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#50 → ck1-ngau-nhien#11: 5", "ck1-ngau-nhien#15 → ck1-ngau-nhien#12: 7",
+  "ck1-ngau-nhien#30 → ck1-ngau-nhien#12: 7", "ck1-ngau-nhien#35 → ck1-ngau-nhien#12: 7", "ck1-ngau-nhien#50 → ck1-ngau-nhien#12: 7",
+  "ck1-ngau-nhien#29 → ck1-ngau-nhien#17: 8", "ck1-ngau-nhien#37 → ck1-ngau-nhien#17: 8", "ck1-ngau-nhien#39 → ck1-ngau-nhien#17: 8",
+  "ck1-ngau-nhien#38 → ck1-ngau-nhien#25: ad", "ck1-ngau-nhien#35 → ck1-ngau-nhien#29: 9", "ck1-ngau-nhien#50 → ck1-ngau-nhien#29: 9",
+  "ck1-ngau-nhien#15 → ck1-ngau-nhien#30: 7", "ck1-ngau-nhien#35 → ck1-ngau-nhien#30: 7", "ck1-ngau-nhien#50 → ck1-ngau-nhien#30: 7",
+  "ck1-ngau-nhien#34 → ck1-ngau-nhien#32: hình thang", "ck1-ngau-nhien#35 → ck1-ngau-nhien#32: hình thang",
+  "ck1-ngau-nhien#9 → ck1-ngau-nhien#36: 0", "ck1-ngau-nhien#46 → ck1-ngau-nhien#36: 0", "ck1-ngau-nhien#48 → ck1-ngau-nhien#36: 0",
+  "ck1-ngau-nhien#49 → ck1-ngau-nhien#36: 0", "ck1-ngau-nhien#46 → ck1-ngau-nhien#41: −∞", "ck1-ngau-nhien#7 → ck1-ngau-nhien#49: 3",
+  "ck1-ngau-nhien#11 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#18 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#34 → ck1-ngau-nhien#49: 3",
+  "ck1-ngau-nhien#37 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#39 → ck1-ngau-nhien#49: 3", "ck1-ngau-nhien#47 → ck1-ngau-nhien#49: 3",
+  "ck1-de2#4 → ck1-de1#4: = π 3", "ck1-de2#13 → ck1-de1#14: cd", "ck1-de2#14 → ck1-de1#14: cd", "ck1-de2#15 → ck1-de1#14: cd",
+  "ck1-ngau-nhien#32 → ck1-de1#14: cd", "ck1-ngau-nhien#34 → ck1-de1#14: cd", "ck1-ngau-nhien#35 → ck1-de1#14: cd", "ck1-de2#17 → ck1-de1#17: c",
   "ck1-ngau-nhien#37 → ck1-de1#17: c", "ck1-ngau-nhien#38 → ck1-de1#17: c", "ck1-de2#20 → ck1-de1#19: 2", "ck1-ngau-nhien#45 → ck1-de1#21: 6",
-  "ck1-de1#1 → ck1-de2#1: 2π 3", "ck1-ngau-nhien#30 → ck1-de2#11: sbd", "ck1-de1#25 → ck1-de2#24: 1 2", "ck1-de1#2 → ck1-ngau-nhien#2: cos α >",
-  "ck1-de2#3 → ck1-ngau-nhien#7: y = sin", "ck1-de1#4 → ck1-ngau-nhien#10: x = 2π", "ck1-de2#5 → ck1-ngau-nhien#12: 7",
-  "ck1-de1#8 → ck1-ngau-nhien#17: 8", "ck1-de1#12 → ck1-ngau-nhien#25: ad", "ck1-de2#19 → ck1-ngau-nhien#41: −∞",
+  "ck1-de1#1 → ck1-de2#1: 2π 3", "ck1-ngau-nhien#30 → ck1-de2#11: sbd", "ck1-ngau-nhien#32 → ck1-de2#13: scd", "ck1-de1#25 → ck1-de2#24: 1 2",
+  "ck1-de1#2 → ck1-ngau-nhien#2: cos α >", "ck1-de2#3 → ck1-ngau-nhien#7: y = sin", "ck1-de1#4 → ck1-ngau-nhien#10: x = 2π",
+  "ck1-de2#5 → ck1-ngau-nhien#12: 7", "ck1-de1#8 → ck1-ngau-nhien#17: 8", "ck1-de1#12 → ck1-ngau-nhien#25: ad", "ck1-de2#19 → ck1-ngau-nhien#41: −∞",
   "ck1-de2#21 → ck1-ngau-nhien#41: −∞", "ck1-de1#23 → ck1-ngau-nhien#49: 3", "ck1-de1#24 → ck1-ngau-nhien#49: 3",
   "ck1-de1#25 → ck1-ngau-nhien#49: 3",
 ];
