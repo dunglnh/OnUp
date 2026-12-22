@@ -50,7 +50,7 @@ const MON = [
     BAI: [[CHU_DL[0], [1, 2, 3], ["Bài 1. Môn Địa lí với định hướng nghề nghiệp", "Chương 1. Sử dụng bản đồ"]], [CHU_DL[1], [4, 5], ["Chương 2. Trái Đất"]], [CHU_DL[2], [6, 7], ["Chương 3. Thạch quyển"]],
       [CHU_DL[3], [9], ["Chương 4. Khí quyển"]], [CHU_DL[4], [11, 12], ["Chương 5. Thuỷ quyển"]], [CHU_DL[5], [14, 15], ["Chương 6. Sinh quyển"]]],
     GON: {}, KHONG: { 8: /^Thực hành/, 10: /^Thực hành/, 13: /^Thực hành/, 16: /^Thực hành/ }, TACH: [9, 11],
-    NHAC: ["Địa lí 10, Bài 1–16 (trừ bài thực hành)", "Bài 9–16", "Một số câu cần máy tính cầm tay.", "vỏ địa lí (Bài 17–18)"] }
+    NHAC: ["Địa lí 10, Bài 1–16:", "Bài 9–16", "Một số câu cần máy tính cầm tay.", "vỏ địa lí (Bài 17–18)"] }
 ];
 const CUOI = "thì xem đề cương của trường.";
 const ten = new Map();
@@ -122,7 +122,7 @@ const NIEN_DAI = { "Ai Cập": [-3200, -30], "Lưỡng Hà": [-3200, -500], "Ấ
 const PI = { "Ai Cập": "3,16", "Ấn Độ": "3,1416", "Trung Hoa": "3,1415926" };
 const CMCN = [
   { tu: 1750, nhan: "Nửa sau thế kỉ XVIII", thoi: "cận đại", co: ["máy kéo sợi", "máy hơi nước", "luyện sắt"] },
-  { tu: 1850, nhan: "Nửa sau thế kỉ XIX", thoi: "cận đại", co: ["điện thoại", "động cơ điện", "xe hơi", "máy bay", "luyện thép bằng lò cao"] },
+  { tu: 1850, nhan: "Nửa sau thế kỉ XIX", thoi: "cận đại", co: ["điện thoại", "động cơ điện", "xe hơi", "máy bay", "luyện thép của Bê-sê-mơ"] },
   { tu: 1940, nhan: "Những năm 40 của thế kỉ XX", thoi: "hiện đại", co: ["máy tính điện tử", "internet", "rô-bốt"] },
   { tu: 2000, nhan: "Đầu thế kỉ XXI", thoi: "hiện đại", co: ["in 3D", "dữ liệu lớn", "internet vạn vật", "trí tuệ nhân tạo"] }
 ];
@@ -130,7 +130,7 @@ const NGUOI = { "Giêm Oát": /[Mm]áy hơi nước/, "Tim Béc-nơ Li": /World 
   "Ra-pha-en": /Trường học A-ten/, "Hô-me": /I-li-át/, "Người Phê-ni-xi": /dựa vào chữ viết Ai Cập để làm ra bảng chữ cái/, "Bà La Môn giáo": /Hin-đu giáo ở Ấn Độ hình thành/, "Chữ La-tinh": /La Mã xây dựng từ chữ viết Hy Lạp/ };
 const SU_KIEN = [
   ["Đại hội Ô-lim-píc", -776, "năm 776 TCN"], ["Đền Pác-tê-nông", -450, "thế kỉ V TCN"], ["Cơ Đốc giáo ra đời", 50, "thế kỉ I"], ["Thần khúc", 1310, "đầu thế kỉ XIV"],
-  ["luyện thép bằng lò cao", 1856, "năm 1856"], ["Điện thoại", 1876, "năm 1876"], ["Xe hơi chạy trên đường phố", 1886, "năm 1886"], ["Máy bay chạy bằng động cơ xăng", 1903, "năm 1903"]
+  ["luyện thép của Bê-sê-mơ", 1856, "năm 1856"], ["Điện thoại", 1876, "năm 1876"], ["Xe hơi của Các Ben", 1886, "năm 1886"], ["Máy bay chạy bằng động cơ xăng", 1903, "năm 1903"]
 ];
 const suKien = (s) => { const m = SU_KIEN.filter(([k]) => s.toLowerCase().includes(k.toLowerCase())); assert.equal(m.length, 1, "không nhận ra đúng một sự kiện: " + s); return m[0]; };
 const DI_SAN = { "phi vật thể": ["hát xoan", "nhã nhạc cung đình huế", "đờn ca tài tử"], "vật thể": ["thành nhà hồ", "phố cổ hội an", "khu đền tháp mỹ sơn"], "thiên nhiên": ["vịnh hạ long", "động phong nha"] };
@@ -144,7 +144,7 @@ const SACH_CO = {
   "lich-su-10": ["với 16 18 cọc suốt", "Giêm Oát", "Từ năm 776 TCN", "3,1416", "với giá trị 3,16", "Các Ben nhà phát minh người Đức tạo ra vào năm 1886", "đến năm 1903, hai anh em nhà Rai", "Hen ri Bê sê mơ, 1856", "Gra ham Beo, Mỹ, 1876",
     "người đầu tiên đặt chân lên Mặt Trăng (1969)", "World Wide Web", "khá muộn (khoảng năm 1830)", "dây chuyền lắp ráp hàng loạt", "Đến năm 1822, nhà ngôn ngữ học người Pháp", "máy tính điện tử đầu tiên", "chữ La tinh", "Hô me", "Trường học A ten"],
   "dia-li-10": ["Biển Đỏ có độ muối đạt tới 43", "Ban tích có độ muối chỉ dưới 10", "khi độ dày đạt trên 30 m", "Tầng chứa mùn", "Đá mẹ là nhân tố khởi đầu", "Ranh giới trên cao tiếp xúc với lớp ô dôn", "trong phạm vi nhiệt độ 0 40 C",
-    "nguồn thức ăn", "khối khí xích đạo (E) nóng", "phương pháp khoanh vùng", "phương pháp chấm điểm", "nội lực và ngoại lực", "lực li tâm của Trái Đất"]
+    "nguồn thức ăn", "khối khí xích đạo (E) nóng", "phương pháp khoanh vùng", "phương pháp chấm điểm", "nội lực và ngoại lực", "là sự dao động của nước biển theo chiều thẳng đứng", "Hoang mạc Xa ha ra", "biên độ nước dâng lớn, gọi là triều cường", "phạm vi của các đơn vị lãnh thổ đó"]
 };
 const gop1 = (x) => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim();
 MON.forEach((m) => {
@@ -194,14 +194,14 @@ const docNienDai = (svg, at) => {
   return xong(svg, at, ra);
 };
 /* Lược đồ: lưới kinh tuyến (nét đứt dọc, “k°Đ” ở dưới), vĩ tuyến (nét đứt ngang, “k°B” hay “0°” bên trái), sông là đường gấp khúc màu acc, mỗi vị trí
-   một chấm có nhãn “(k)” thẳng trên, dưới hay ngay bên trái. Trả về { "(k)": { kinh, vi, song: khoảng cách tới sông gần nhất, tính bằng độ } }. */
+   một chấm có nhãn “(k)” thẳng trên, dưới hay ngay bên cạnh. Trả về { "(k)": { kinh, vi, song: khoảng cách tới sông gần nhất, tính bằng độ } }. */
 const docLuocDo = (svg, at) => {
   const T = texts(svg), L = doan(svg, (l) => l.stroke === "line" && l["stroke-dasharray"]), doc = L.filter((l) => l.x1 === l.x2), ngang = L.filter((l) => l.y1 === l.y2);
   const X = thang(doc.map((l) => [l.x1, parseInt(mot(T.filter((t) => t.anchor === "middle" && Math.abs(t.x - l.x1) < 0.11 && t.y > l.y2 && /^\d+°Đ$/.test(t.t)), at + ": số độ của kinh tuyến").t, 10)]), at + ": kinh tuyến");
   const Y = thang(ngang.map((l) => [l.y1, parseInt(mot(T.filter((t) => t.anchor === "end" && Math.abs(t.y - 5 - l.y1) < 0.11 && t.x < l.x1 && /^(?:\d+°B|0°)$/.test(t.t)), at + ": số độ của vĩ tuyến").t, 10)]), at + ": vĩ tuyến");
   assert.ok(X(doc[1].x1) > X(doc[0].x1) && Y(10) > Y(100), at + ": kinh độ tăng sang phải, vĩ độ tăng lên trên");
   const song = tags(svg, "polyline").filter((p) => p.stroke === "acc").map((p) => diem(p.points).map(([x, y]) => [X(x), Y(y)])), ra = {};
-  tags(svg, "circle").forEach((c) => { const t = mot(T.filter((t) => /^\(\d\)$/.test(t.t) && (t.anchor === "end" ? Math.abs(+c.cx - 8 - t.x) < 0.11 && Math.abs(t.y - 5 - +c.cy) < 0.11 : Math.abs(t.x - +c.cx) < 0.11 && Math.abs(t.y - +c.cy) < 24)), at + ": nhãn của mỗi chấm"), p = [X(+c.cx), Y(+c.cy)];
+  tags(svg, "circle").forEach((c) => { const t = mot(T.filter((t) => /^\(\d\)$/.test(t.t) && (t.anchor !== "middle" ? Math.abs(+c.cx + (t.anchor === "end" ? -8 : 8) - t.x) < 0.11 && Math.abs(t.y - 5 - +c.cy) < 0.11 : Math.abs(t.x - +c.cx) < 0.11 && Math.abs(t.y - +c.cy) < 24)), at + ": nhãn của mỗi chấm"), p = [X(+c.cx), Y(+c.cy)];
     // nhãn không đè lên sông: mọi đoạn sông cách khung chữ
     const h = hopChu(t); tags(svg, "polyline").forEach((l) => { const P = diem(l.points); P.slice(1).forEach((q, i) => { for (let k = 0; k <= 20; k++) { const x = P[i][0] + (q[0] - P[i][0]) * k / 20, y = P[i][1] + (q[1] - P[i][1]) * k / 20; assert.ok(x < h[0] - 1 || x > h[2] + 1 || y < h[1] || y > h[3], at + ": nhãn " + t.t + " đè lên nét sông"); } }); });
     ra[t.t] = { kinh: p[0], vi: p[1], song: Math.min(...song.flatMap((s) => s.slice(1).map((q, i) => kcDoan(p, s[i], q)))) }; });
@@ -254,7 +254,8 @@ const docLatCat = (svg, at) => {
    bad nối bằng đường gấp khúc là nhiệt độ. Trả về { mua, nhiet } từ tháng 1 đến tháng 12. */
 const docNhietMua = (svg, at) => {
   const T = texts(svg), lu = doan(svg, (l) => l.stroke === "line"), day = Math.max(...lu.map((l) => l.y1)), so_ = (phia) => lu.map((l) => [l.y1, val(mot(T.filter((t) => Math.abs(t.y - 5 - l.y1) < 0.11 && (phia ? t.x > l.x2 : t.anchor === "end" && t.x < l.x1)), at + ": số ở đầu đường lưới").t)]);
-  const fm = thang(so_(0), at + ": trục lượng mưa"), ft = thang(so_(1), at + ": trục nhiệt độ"); assert.ok(fm(day) === 0 && ft(day) === 0 && T.some((t) => t.t === "Lượng mưa (mm)") && T.some((t) => t.t === "Nhiệt độ (°C)"), at + ": số 0 ở đáy, chú giải ghi đơn vị");
+  const fm = thang(so_(0), at + ": trục lượng mưa"), ft = thang(so_(1), at + ": trục nhiệt độ"); assert.ok(fm(day) === 0 && ft(day) === 0 && ["Lượng mưa (mm)", "Nhiệt độ (°C)"].every((c) => T.some((t) => t.t === c)), at + ": số 0 ở đáy, chú giải ghi đơn vị");
+  const dau = Math.min(...lu.map((l) => l.y1)); assert.ok(T.some((t) => t.t === "mm" && t.anchor === "end" && t.x < lu[0].x1 && t.y < dau) && T.some((t) => t.t === "°C" && t.x > lu[0].x2 && t.y < dau), at + ": đầu mỗi trục ghi đơn vị");
   const th = T.filter((t) => /^\d+$/.test(t.t) && t.anchor === "middle" && t.y > day); assert.deepEqual(th.map((t) => +t.t), Array.from({ length: 12 }, (_, i) => i + 1), at + ": tháng 1–12 dưới đáy");
   const cua = (x) => +mot(th.filter((t) => Math.abs(t.x - x) < 0.6), at + ": cột, chấm đứng thẳng trên số tháng").t - 1, mua = Array(12).fill(null), nhiet = Array(12).fill(null);
   tags(svg, "rect").filter((r) => Math.abs(+r.y + +r.height - day) < 0.11).forEach((r) => { mua[cua(+r.x + +r.width / 2)] = Math.round(fm(+r.y) * 100) / 100; });
@@ -317,18 +318,18 @@ const CHECKS = [
   { id: "ls1", has: "Cư dân nào đã dựa vào chữ viết Ai Cập", right: nguoi },
   { id: "ls1", has: "Hình vẽ thời gian tồn tại của bốn nền văn minh lớn", right: (q) => { const h = docNienDai(q.svg, "thanh niên đại"); assert.deepEqual(Object.keys(h).sort(), Object.keys(NIEN_DAI).sort());
     Object.entries(NIEN_DAI).forEach(([t, v]) => v.forEach((y, i) => assert.ok(Math.abs(h[t][i] - y) < 5, "thanh " + t + " từ " + v.join(" đến ") + ", đọc được " + h[t].map(Math.round)))); assert.ok(h["Ấn Độ"][1] > 1800 && h["Trung Hoa"][1] > 1800); coX(q, "thêm hơn 1 800 năm");
-    return xet(q, [[/^Ấn Độ, Trung Hoa còn phát triển nhiều thế kỉ sau Công nguyên$/, () => ["Ấn Độ", "Trung Hoa"].every((t) => h[t][1] > 300)], [/^Trung Hoa hình thành sớm hơn Ai Cập và Lưỡng Hà$/, () => ["Ai Cập", "Lưỡng Hà"].every((t) => h["Trung Hoa"][0] < h[t][0])],
+    return xet(q, [[/^Ấn Độ, Trung Hoa kéo dài nhiều thế kỉ sau mốc CN$/, () => ["Ấn Độ", "Trung Hoa"].every((t) => h[t][1] > 300)], [/^Trung Hoa hình thành sớm hơn Ai Cập và Lưỡng Hà$/, () => ["Ai Cập", "Lưỡng Hà"].every((t) => h["Trung Hoa"][0] < h[t][0])],
       [/^Ai Cập cổ đại tồn tại đến tận thế kỉ XIX$/, () => h["Ai Cập"][1] > 1800], [/^Lưỡng Hà cổ đại là nền văn minh kết thúc muộn nhất/, () => Object.values(h).every((v) => v[1] <= h["Lưỡng Hà"][1])]]); } },
   { id: "ls1", has: "Khi tính số π", right: (q) => { const [p] = so(q.q, "gần bằng #)"); assert.ok(Math.abs(p - Math.PI) < 1e-8); const xa = Object.entries(PI).map(([t, v]) => { assert.ok(q.q.includes(v + (t === "Trung Hoa" ? "." : ";")) && new RegExp("người " + t + "[^;.]*" + v).test(q.q), t + " tính được " + v); return [t, Math.abs(val(v) - Math.PI)]; }).sort((a, b) => a[1] - b[1]);
-    const lech = Object.fromEntries(xa); assert.ok(Math.abs(lech["Ai Cập"] - 0.02) < 0.005 && Math.abs(lech["Ấn Độ"] - 0.00001) < 0.000005 && lech["Trung Hoa"] < 1e-7); return luaChon(q, `Người ${xa[0][0]} tính sát nhất, rồi đến người ${xa[1][0]}`); } },
+    const lech = Object.fromEntries(xa); assert.ok(Math.abs(lech["Ai Cập"] - 0.02) < 0.005 && lech["Ấn Độ"] < 0.00001 && lech["Ấn Độ"] > 0.000005 && lech["Trung Hoa"] < 1e-7); return luaChon(q, `Người ${xa[0][0]} tính sát nhất, rồi đến người ${xa[1][0]}`); } },
   { id: "ls1", has: "Nam viết chú thích cho ba bức ảnh", right: (q) => { const c = [...q.q.matchAll(/\((\d)\) ([^,(.]+)/g)].map((m) => [m[1], mot(Object.keys(CONG_DUNG).filter((k) => m[2].includes(k)), "công trình")]), nhom = (d) => c.filter((x) => CONG_DUNG[x[1]] === d).map((x) => "(" + x[0] + ")").join(" và ");
     assert.equal(c.length, 3); return luaChon(q, nhom("là nơi an táng") + " là nơi an táng, " + nhom("để phòng thủ") + " để phòng thủ"); } },
   { id: "ls1", has: "Loại chữ nào do người La Mã xây dựng", right: nguoi },
   { id: "ls1", has: "Thầy thuốc Hy Lạp cổ đại nào", right: nguoi },
-  { id: "ls1", has: "Người La Mã tính được mỗi năm dài 365 ngày và 1/4 ngày", right: (q) => { const [n_] = so(q.q, "thì sau # năm"); assert.ok(/chỉ tính tròn 365 ngày/.test(q.q)); return n_ / 4; } },
+  { id: "ls1", has: "Theo cách tính của người La Mã, mỗi năm dài 365 và 1/4 ngày", right: (q) => { const [n_] = so(q.q, "thì sau # năm"); assert.ok(/chỉ tính tròn 365 ngày/.test(q.q)); return n_ / 4; } },
   { id: "ls1", has: "Máy hơi nước, nguồn động lực mới", right: nguoi },
   { id: "ls1", has: "biểu đồ sản lượng thép", right: (q) => { const h = docCot(q.svg, "Triệu tấn", "cột thép"), n8 = h[1880], n0 = h[1900], ten3 = Object.keys(n8), nhat = (g) => ten3.reduce((a, b) => (g[b] > g[a] ? b : a)), cuoi = (g) => ten3.reduce((a, b) => (g[b] < g[a] ? b : a)), tang = (t) => n0[t] / n8[t];
-    assert.deepEqual(h, THEP, "số liệu khớp bảng của sách"); coX(q, "Anh dẫn đầu với " + vn(n8["Anh"]), "Mỹ đạt " + vn(n0["Mỹ"]), "Đức (" + vn(n0["Đức"]) + ")", "Anh (" + vn(n0["Anh"]) + ")", "Anh tăng khoảng " + vn(tang("Anh"), 1) + " lần", "Mỹ tăng " + vn(tang("Mỹ"), 2) + " lần"); assert.ok(tang("Đức") > 9 && tang("Đức") < 9.5);
+    assert.deepEqual(h, THEP, "số liệu khớp bảng của sách"); coX(q, "Anh dẫn đầu với " + vn(n8["Anh"]), "Mỹ đạt " + vn(n0["Mỹ"]), "Đức (" + vn(n0["Đức"]) + ")", "Anh (" + vn(n0["Anh"]) + ")", "Anh gấp khoảng " + vn(tang("Anh"), 1) + " lần", "Mỹ gấp " + vn(tang("Mỹ"), 2) + " lần", "Đức gấp hơn 9 lần"); assert.ok(tang("Đức") > 9 && tang("Đức") < 9.5);
     return xet(q, [[/^Năm 1900, (Mỹ) sản xuất nhiều thép nhất trong ba nước$/, (m) => nhat(n0) === m[1]], [/^Cả hai năm, nước (Anh) đều đứng đầu ba nước$/, (m) => nhat(n8) === m[1] && nhat(n0) === m[1]], [/^Cả hai năm, nước (Đức) đều đứng cuối ba nước$/, (m) => cuoi(n8) === m[1] && cuoi(n0) === m[1]],
       [/^Từ năm 1880 đến năm 1900, thép của (Anh) tăng nhanh nhất$/, (m) => ten3.every((t) => tang(t) <= tang(m[1]))]]); } },
   { id: "ls1", has: "Đọc đoạn kể về một xưởng dệt ở Anh", right: (q) => { const [a, b] = so(q.q, "mở cửa từ # giờ sáng đến # giờ tối"), [k] = so(q.o[0], "Xưởng hoạt động # giờ mỗi ngày"); coX(q, `từ ${a} giờ đến ${b + 12} giờ là ${b + 12 - a} giờ`); return [k === b + 12 - a, null, null, null]; } },
@@ -337,9 +338,9 @@ const CHECKS = [
   { id: "ls1", has: "Máy móc càng thông minh thì con người càng thất nghiệp", essay: (q) => coThang(q, "a) ", "b) ", "c) ") },
   // ---- Lịch sử, Đề 2 ----
   { id: "ls2", has: "Nhóm nào sau đây gồm toàn di sản văn hoá phi vật thể", right: (q) => { const loai = (o) => o.toLowerCase().split(", ").map((t) => mot(Object.keys(DI_SAN).filter((k) => DI_SAN[k].includes(t)), "loại của " + t)); return mot(q.o.filter((o) => loai(o).every((l) => l === "phi vật thể")), "nhóm toàn di sản phi vật thể"); } },
-  { id: "ls2", has: "Một làng cổ đón", right: (q) => { const [l] = so(q.q, "đón # lượt khách"), [v] = so(q.q, "mỗi vé tham quan # đồng"), [p] = so(q.q, "Làng dành #% tiền vé"), T = l * v / 1e6, sua = T * p / 100;
-    coX(q, vn(l) + " × " + vn(v) + " = " + vn(l * v), "các hộ được " + vn(T - sua) + " triệu đồng"); return xet(q, [[/^Du lịch góp (\d+) triệu đồng cho việc tu sửa nhà cổ$/, (m) => +m[1] === sua], [/^Các hộ đón khách được chia (\d+) triệu đồng$/, (m) => +m[1] === T - sua], [/^Cả (\d+) triệu đồng đều dùng để tu sửa nhà cổ$/, (m) => +m[1] === sua], [/^Du lịch không đóng góp gì/, () => sua === 0]]); } },
-  { id: "ls2", has: "Lược đồ vẽ lưới kinh tuyến, vĩ tuyến", right: (q) => { const h = docLuocDo(q.svg, "lược đồ bốn nền văn minh"), VUNG = { "Ai Cập": [[25, 35], [22, 32]], "Lưỡng Hà": [[40, 50.5], [29, 37]], "Ấn Độ": [[67, 90], [20, 33]], "Trung Hoa": [[103, 121], [27, 41]] };
+  { id: "ls2", has: "Một làng cổ đón", right: (q) => { const [l] = so(q.q, "đón # lượt khách"), [v] = so(q.q, "mỗi lượt khách mua một vé # đồng"), [p] = so(q.q, "Làng dành #% tiền vé"), T = l * v / 1e6, sua = T * p / 100;
+    coX(q, vn(l) + " × " + vn(v) + " = " + vn(l * v), "các hộ được " + vn(T - sua) + " triệu đồng"); return xet(q, [[/^Du lịch góp (\d+) triệu đồng cho việc tu sửa nhà cổ$/, (m) => +m[1] === sua], [/^Các hộ đón khách được chia (\d+) triệu đồng$/, (m) => +m[1] === T - sua], [/^Toàn bộ tiền vé đều dùng để tu sửa nhà cổ$/, () => T === sua], [/^Du lịch không đóng góp gì/, () => sua === 0]]); } },
+  { id: "ls2", has: "Lược đồ vẽ lưới kinh tuyến, vĩ tuyến", right: (q) => { const h = docLuocDo(q.svg, "lược đồ bốn nền văn minh"), VUNG = { "Ai Cập": [[25, 35], [22, 32]], "Lưỡng Hà": [[42, 48], [30, 36]], "Ấn Độ": [[67, 90], [20, 33]], "Trung Hoa": [[103, 121], [27, 41]] };
     const la = Object.fromEntries(Object.entries(h).map(([k, p]) => { assert.ok(p.song < 6, k + " ở gần một con sông lớn: " + p.song); return [k, mot(Object.keys(VUNG).filter((t) => p.kinh >= VUNG[t][0][0] && p.kinh <= VUNG[t][0][1] && p.vi >= VUNG[t][1][0] && p.vi <= VUNG[t][1][1]), "nơi của " + k)]; }));
     assert.deepEqual(Object.keys(la), ["(1)", "(2)", "(3)", "(4)"]); assert.equal(new Set(Object.values(la)).size, 4); coX(q, "Vị trí (1) là " + la["(1)"], "(3) là " + la["(3)"], "(4) là " + la["(4)"]); return luaChon(q, la[/Vị trí (\(\d\)) là nền văn minh nào/.exec(q.q)[1]]); } },
   { id: "ls2", has: "bốn phát minh lớn về kĩ thuật của người Trung Hoa", right: (q) => { PHAT_MINH_TQ.forEach((p) => coX(q, p === "la bàn" ? "La bàn" : p)); return mot(q.o.filter((o) => PHAT_MINH_TQ.includes(o.toLowerCase())), "phát minh của người Trung Hoa"); } },
@@ -348,24 +349,24 @@ const CHECKS = [
   { id: "ls2", has: "Hãy xếp bốn sự kiện của văn minh phương Tây", right: theoThoiGian },
   { id: "ls2", has: "Chiếc điện thoại đầu tiên", right: nguoi },
   { id: "ls2", has: "Bốn thành tựu dưới đây đều ra đời trong Cách mạng công nghiệp lần thứ hai", right: (q) => { q.o.forEach((o) => assert.ok(suKien(o)[1] >= CMCN[1].tu && suKien(o)[1] < 1914, o + " thuộc cách mạng lần thứ hai")); return theoThoiGian(q); } },
-  { id: "ls2", has: "Máy kéo sợi Gien-ni có", right: (q) => { const [c] = so(q.q, "Gien-ni có # cọc suốt"), [s] = so(q.q, "kéo cùng lúc # sợi"); coX(q, vn(s) + " : " + vn(c) + " = " + vn(s / c)); assert.ok(Number.isInteger(s / c)); return s - s / c; } },
+  { id: "ls2", has: "Máy kéo sợi Gien-ni có", right: (q) => { const [c] = so(q.q, "Gien-ni có # cọc suốt, mỗi cọc kéo một sợi"), [s] = so(q.q, "kéo cùng lúc # sợi"); coX(q, vn(s) + " : " + vn(c) + " = " + vn(s / c)); assert.ok(Number.isInteger(s / c)); return s - s / c; } },
   { id: "ls2", has: "so sánh Cách mạng công nghiệp lần thứ nhất với Cách mạng công nghiệp lần thứ ba", essay: (q) => { coThang(q, "máy hơi nước", "máy tính điện tử", "internet"); assert.ok(CMCN[0].co.includes("máy hơi nước") && CMCN[2].co.includes("máy tính điện tử") && CMCN[2].co.includes("internet")); } },
   // ---- Lịch sử, câu riêng ----
   { id: "lsr", has: "Hin-đu giáo ở Ấn Độ hình thành", right: nguoi },
   { id: "lsr", has: "World Wide Web", right: nguoi },
   { id: "lsr", has: "Nhà du hành nào bước xuống bề mặt Mặt Trăng", right: nguoi },
-  { id: "lsr", has: "Một xưởng may lắp máy cắt vải tự động", right: (q) => { const [a, b] = so(q.q, "giảm từ # xuống còn # người"), [hoc] = so(q.q, "# người được học"), [k] = so(q.o[0], "gấp # lần trước"), [tim] = so(q.o[1], "Có # người phải tìm việc khác"); assert.ok(/sản lượng tăng gấp đôi/.test(q.q)); const g = 2 / (b / a); coX(q, "gấp " + vn(g) + " lần", `${a} − ${b} − ${hoc} = ${a - b - hoc}`); return [k === g, tim === a - b - hoc, null, null]; } },
+  { id: "lsr", has: "Một xưởng may lắp máy cắt vải tự động", right: (q) => { const [a, b] = so(q.q, "giảm từ # xuống còn # người"), [hoc] = so(q.q, "# người được học"), [k] = so(q.o[0], "gấp # lần trước"), [tim] = so(q.o[1], "Có # người phải tìm việc khác"); assert.ok(/lượng vải cắt được tăng gấp đôi/.test(q.q)); const g = 2 / (b / a); coX(q, "gấp " + vn(g) + " lần", `${a} − ${b} − ${hoc} = ${a - b - hoc}`); return [k === g, tim === a - b - hoc, null, null]; } },
   // ---- Địa lí, Đề 1 ----
   { id: "dl1", has: "đường mòn từ trạm kiểm lâm đến thác nước", right: (q) => { const [m] = so(q.q, "tỉ lệ 1 : #"), [d] = so(q.q, "dài # cm"), [v] = so(q.q, "tốc độ trung bình # km/h"), km = d * m / 1e5; coX(q, vn(d) + " × " + vn(m) + " = " + vn(d * m), "= " + vn(km) + " (km)"); return km / v * 60; } },
   { id: "dl1", has: "Ngày 22 – 6, ban ngày ở nơi nào sau đây dài nhất", right: (q) => q.o.reduce((a, b) => (doDaiNgay(viDo(b), 23.44) > doDaiNgay(viDo(a), 23.44) ? b : a)) },
   { id: "dl1", has: "Một máy bay rời Hà Nội", right: (q) => { const [z1, h] = so(q.q, "Hà Nội (múi giờ số #) lúc # giờ sáng"), [bay, z2] = so(q.q, "bay # giờ thì tới Pa-ri (múi giờ số #)"); const [g, ng] = gio(h + bay + z2 - z1); assert.equal(ng, 0, "cùng ngày"); coX(q, `${h} + ${bay} = ${h + bay}`, `${z1} − ${z2} = ${z1 - z2}`); return g; } },
   { id: "dl1", has: "Hình vẽ các đai khí áp ở bán cầu Bắc", right: (q) => { const h = docDaiKhiAp(q.svg, "đai khí áp"), k = /số (\(\d\)) là gió nào/.exec(q.q)[1], den = Object.values(h).map((g) => g.den); assert.deepEqual(Object.keys(h).sort(), ["(1)", "(2)", "(3)"]); assert.equal(den.filter((t) => t === "Áp thấp ôn đới").length, 2);
     return luaChon(q, mot(Object.keys(GIO).filter((g) => h[k].tu.toLowerCase().includes(GIO[g][0].replace("ở ", "").toLowerCase()) && h[k].den.toLowerCase().includes(GIO[g][1].toLowerCase())), "loại gió " + k)); } },
-  { id: "dl1", has: "Lát cắt địa hình cho biết độ cao của hai điểm A và B", right: (q) => { const h = docLatCat(q.svg, "lát cắt"), [t] = so(q.q, "ở A đang là #°C"), [m, g] = so(q.q, "Lên cao # m, nhiệt độ không khí giảm #°C"), d = h.B - h.A; coX(q, "A cao " + vn(h.A) + " m, B cao " + vn(h.B) + " m", vn(d) + " : " + vn(m) + " × " + vn(g) + " = " + vn(d / m * g)); return t - d / m * g; } },
+  { id: "dl1", has: "Lát cắt địa hình cho biết độ cao của điểm A ở sườn núi và điểm B ở đỉnh núi", right: (q) => { const h = docLatCat(q.svg, "lát cắt"), [t] = so(q.q, "ở A đang là #°C"), [m, g] = so(q.q, "Lên cao # m, nhiệt độ không khí giảm #°C"), d = h.B - h.A; coX(q, "A cao " + vn(h.A) + " m, B cao " + vn(h.B) + " m", vn(d) + " : " + vn(m) + " × " + vn(g) + " = " + vn(d / m * g)); return t - d / m * g; } },
   { id: "dl1", has: "K thuộc kiểu khí hậu nào", right: (q) => { const h = docNhietMua(q.svg, "biểu đồ K"), d = { min: Math.min(...h.nhiet), max: Math.max(...h.nhiet), mua: h.mua }; assert.deepEqual([...q.o].sort(), Object.keys(KIEU_KH).sort(), "mỗi lựa chọn là một kiểu khí hậu của bảng"); return luaChon(q, mot(Object.keys(KIEU_KH).filter((k) => KIEU_KH[k](d)), "kiểu khí hậu của K")); } },
-  { id: "dl1", has: "Mặt Trời, Mặt Trăng và Trái Đất ở vị trí như hình vẽ", right: (q) => { const h = docBaThienThe(q.svg, "ba thiên thể"); assert.ok(h.thang, "ba thiên thể thẳng hàng"); coX(q, "thẳng hàng", "triều cường"); return luaChon(q, h.thang ? "Nước dâng cao nhất trong tháng" : "Nước dâng thấp nhất trong tháng"); } },
+  { id: "dl1", has: "Mặt Trời, Mặt Trăng và Trái Đất ở vị trí như hình vẽ", right: (q) => { const h = docBaThienThe(q.svg, "ba thiên thể"); assert.ok(h.thang, "ba thiên thể thẳng hàng"); coX(q, "thẳng hàng", "triều cường"); return luaChon(q, h.thang ? "Mực nước lên, xuống chênh nhau nhiều" : "Mực nước lên, xuống chênh nhau rất ít"); } },
   { id: "dl1", has: "Một tỉnh ven biển có bãi tắm đẹp", essay: (q) => { ["bãi tắm đẹp", "nhiều cá tôm", "gió mạnh"].forEach((t) => { assert.ok(q.q.includes(t)); coThang(q, t[0].toUpperCase() + t.slice(1)); }); coThang(q, "du lịch", "điện gió", "có hạn"); } },
-  { id: "dl1", has: "Một giống hoa ưa đất chua", right: (q) => { const [p] = so(q.q, "pH dưới #"), [t1, t2] = so(q.q, "từ #°C đến #°C"), [r] = so(q.q, "lượng mưa trên # mm/năm"), [dau, ...h] = docBang(q.svg, "bảng bốn nơi"); assert.deepEqual(dau, ["Nơi", "pH của đất", "Nhiệt độ (°C)", "Lượng mưa (mm/năm)"]);
+  { id: "dl1", has: "Một giống hoa ưa đất chua", right: (q) => { const [p] = so(q.q, "pH dưới #"), [t1, t2] = so(q.q, "từ #°C đến #°C"), [r] = so(q.q, "lượng mưa trên # mm/năm"), [dau, ...h] = docBang(q.svg, "bảng bốn nơi"); assert.deepEqual(dau, ["Nơi", "pH của đất", "Nhiệt độ trung bình năm (°C)", "Lượng mưa (mm/năm)"]);
     const hop = h.map(([n_, a, b, c]) => ({ n_, ph: val(a), t: val(b), m: val(c) })), ok = (x) => [x.ph < p, x.t >= t1 && x.t <= t2, x.m > r]; hop.forEach((x) => assert.ok(ok(x).filter(Boolean).length >= 2, x.n_ + " hợp ít nhất hai điều kiện")); return luaChon(q, "Nơi " + mot(hop.filter((x) => ok(x).every(Boolean)), "nơi đủ ba điều kiện").n_); } },
   // ---- Địa lí, Đề 2 ----
   { id: "dl2", has: "Trên bản đồ dân cư của một tỉnh", right: (q) => { const [c] = so(q.q, "mỗi chấm ứng với # người"), [a] = so(q.q, "đồng bằng có # chấm"), [b] = so(q.q, "vùng núi có # chấm"); assert.ok(/bao nhiêu nghìn người/.test(q.q)); coX(q, vn(a - b) + " × " + vn(c) + " = " + vn((a - b) * c)); return (a - b) * c / 1000; } },
@@ -375,7 +376,7 @@ const CHECKS = [
   { id: "dl2", has: "Gió Mậu dịch thổi từ đâu đến đâu", right: (q) => mot(q.o.filter((o) => { const [a, b] = o.split(" về "); return a.includes(GIO["Gió Mậu dịch"][0]) && b === GIO["Gió Mậu dịch"][1]; }), "nơi đi, nơi đến của gió Mậu dịch") },
   { id: "dl2", has: "thuyền buồm thường ra khơi lúc gần sáng", right: (q) => { const theo = { "gió đất": "từ đất ra biển", "gió biển": "từ biển vào đất" }, luc = { dem: "gió đất", ngay: "gió biển" }; assert.ok(/ra khơi lúc gần sáng và về bến vào buổi chiều/.test(q.q) && theo[luc.dem] === "từ đất ra biển"); return luaChon(q, `Đi nhờ ${luc.dem}, về nhờ ${luc.ngay}`); } },
   { id: "dl2", has: "Lượng mưa trung bình (mm) của từng tháng ở trạm S", right: (q) => { const m = /là: ([\d, ]+) \(/.exec(q.q)[1].split(", ").map(Number), [a, b] = so(q.q, "từ tháng # đến hết tháng #"), mua = sum(m.slice(a - 1, b)), ca = sum(m); assert.equal(m.length, 12); coX(q, vn(ca) + " mm", "= " + vn(mua) + " (mm)", vn(mua) + " : " + vn(ca) + " × 100 = " + vn(mua / ca * 100)); return mua / ca * 100; } },
-  { id: "dl2", has: "Sông A và sông B dài gần bằng nhau", essay: (q) => coThang(q, "Sông A có lũ lên nhanh", "Độ dốc", "Rừng, hồ", "Phụ lưu") },
+  { id: "dl2", has: "Sông A và sông B dài gần bằng nhau", essay: (q) => coThang(q, "Sông A có lũ lên nhanh", "Độ dốc", "Rừng và hồ", "Phụ lưu") },
   { id: "dl2", has: "rừng lá kim bắt đầu mọc từ nơi có nhiệt độ trung bình năm", right: (q) => { const [t] = so(q.q, "nhiệt độ trung bình năm #°C"), [h] = so(q.q, "chân núi (độ cao # m)"), [t0, m, g] = so(q.q, "trung bình năm là #°C; lên cao # m, nhiệt độ giảm #°C"), d = (t0 - t) / g * m; coX(q, vn(t0) + " − " + vn(t) + " = " + vn(t0 - t), vn(h) + " + " + vn(d) + " = " + vn(h + d)); return h + d; } },
   // ---- Địa lí, câu riêng ----
   { id: "dlr", has: "Hai thành phố cách nhau 90 km theo đường chim bay", right: (q) => { const [k] = so(q.q, "cách nhau # km"), [c] = so(q.q, "chỉ cách nhau # cm"); return luaChon(q, "1 : " + vn(k * 1e5 / c)); } },
@@ -435,7 +436,7 @@ MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has
   assert.equal(docDaiKhiAp(doiNhan(kh, "(1)", "(2)"), "thử")["(1)"].den, "Áp thấp ôn đới"); assert.throws(() => docDaiKhiAp(doiNhan(kh, "Áp cao cực", "Áp thấp ôn đới"), "thử"), /xen kẽ|từ áp cao/);
   assert.equal(docLatCat(doiNhan(lc, "A", "B"), "thử").A, 2000); assert.throws(() => docNhietMua(doi(bd, ">150<", ">160<"), "thử"), /không đặt đúng vạch/);
   assert.throws(() => docHaiMang(doiNhan(hm, "Mảng 1", "Mảng 2"), "thử"), /hai bên/); assert.throws(() => docKhoi(kd.replace(/stroke="bad"/, 'stroke="ink"'), "thử"), /hai đường đứt gãy/);
-  assert.equal(docBaThienThe(tt.replace(/cy="62"( r="9")/, 'cy="30"$1'), "thử").thang, false); assert.equal(docBang(doi(bn, ">5,4<", ">7,4<"), "thử")[3][1], "7,4");
+  assert.equal(docBaThienThe(tt.replace(/cy="62"( r="9")/, 'cy="30"$1'), "thử").thang, false); assert.equal(docBang(doi(bn, ">5,4<", ">7,1<"), "thử")[3][1], "7,1");
   assert.throws(() => chuHinh(doi(bn, ">Nơi<", ">Nơi trồng hoa đang xét<"), "thử"), /tràn|đè/);
 }
 
@@ -490,7 +491,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     // thế kỉ viết bằng số La Mã; ngày viết “22 – 6” như sách
     assert.ok(!/thế kỉ \d|(?<![\d,])\d{1,2}\/\d{1,2}\/\d|\b\d{1,2}-\d{1,2}-\d{4}\b/.test(s) && !/\b(?:30|31|[12]\d|[1-9])-(?:1[0-2]|[1-9])\b/.test(s), at + ": thế kỉ, ngày viết như sách (thế kỉ VII, 22 – 6): " + s);
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 9, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 11, at + ": đơn vị ngắn");
 }));
 // Lịch sử: trước Công nguyên viết tắt “TCN” như sách, trừ câu có hình giải thích chữ viết tắt
 LS.kho.forEach((q) => assert.ok(!chu(q).some((s) => /trước Công nguyên/.test(s)) || /TCN: trước Công nguyên/.test(q.q), ten.get(q) + ": viết “TCN”"));
@@ -622,10 +623,10 @@ const CUM_CHUNG = new Set(["các công trình", "hy lạp cổ", "lạp cổ đ�
 // đã xem (Phiên N10-ck1-lichsu-diali): câu kia chỉ dùng cùng chữ, không cho biết đáp án: “còn ảnh hưởng” (Nho giáo; kiến trúc Hy Lạp), “máy tính điện
 // tử” (thang chấm nêu thành tựu; câu kia hỏi vị trí của ENIAC), “Lưỡng Hà” (tên ở thanh niên đại; vị trí trên lược đồ), “nhiều và rẻ” (xe hơi; sách),
 // “nông nghiệp” (tác động của cách mạng thời cận đại; Cách mạng xanh), “đá trầm tích” (ý sai về đá granit; nhóm của đá vôi), “nước ngầm” (nguồn bổ
-// sung, sụt lún; nguồn cấp nước ổn định cho sông), “vùng chí tuyến” (lượng mưa; độ muối), “lớp ô-dôn” (tầng khí quyển; giới hạn sinh quyển), “áp cao cận chí
-// tuyến” (gió số (2) đi về ôn đới; gió Mậu dịch đi về Xích đạo), “con người” (ô nhiễm biển; cây cao su).
+// sung, sụt lún; nguồn cấp nước ổn định cho sông), “vùng chí tuyến” (lượng mưa; độ muối), “lớp ô-dôn” (tầng khí quyển; giới hạn sinh quyển), “con người” (ô
+// nhiễm biển; cây cao su).
 const DA_XEM = ["ls1#9 → lsr#6: còn ảnh hưởng", "ls2#25 → ls1#22: máy tính điện", "ls2#25 → ls1#22: tính điện tử", "ls1#8 → ls2#6: lưỡng hà", "lsr#8 → ls2#10: nhiều và rẻ", "ls1#19 → ls2#22: nông nghiệp", "dl2#5 → dlr#5: đá trầm tích", "dl1#18 → dl1#16: nước ngầm",
-  "dl2#13 → dl1#17: vùng chí tuyến", "dl2#10 → dl1#22: lớp ô dôn", "dl1#11 → dl2#11: áp cao cận", "dl1#11 → dl2#11: cao cận chí", "dl1#11 → dl2#11: cận chí tuyến", "dl1#20 → dl2#23: con người"];
+  "dl2#13 → dl1#17: vùng chí tuyến", "dl2#10 → dl1#22: lớp ô dôn", "dl1#20 → dl2#23: con người"];
 // tên riêng nhiều chữ (người, nơi chốn, tôn giáo, công trình, tác phẩm, loại gió): mỗi tên tính là một từ khi so với chữ của sách và của kho khác
 const GOP = [
   // Lịch sử
@@ -655,7 +656,7 @@ const TU_CHUNG = [...CHU_LS, ...CHU_DL, "mỗi ý sau đúng hay sai", "ý nào 
    CUM_CHUNG; đáp án chỉ có số hay “(k)” thì bỏ); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm của câu kia (chỉ có ở lựa chọn sai của
    câu kia thì không tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. Câu sắp xếp: hai ô liền nhau đúng thứ tự ở câu
    sắp xếp kia, hay năm của sự kiện (cách ghi trong SU_KIEN) có ở câu kia. */
-const DON_VI = "(?:triệu m³|nghìn|triệu|tấn|kg|km|cm|mm|°C|người|phút|giờ|ngày|m|%)";
+const DON_VI = "(?:triệu m³|nghìn người|nghìn|triệu|tấn|kg|km|cm|mm|°C|người|phút|giờ|ngày|m|%)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,])(?!\\s*[+−×:/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
 const tuCua = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
@@ -696,7 +697,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, LS.M, DL.M), (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
   const ls = tim("Thầy thuốc Hy Lạp cổ đại nào"), dl = tim("Hồ Bai-can ở Liên bang Nga"), xep = tim("Bốn thành tựu dưới đây đều ra đời");
   assert.deepEqual(thuLo([tim("Máy kéo sợi Gien-ni có"), gia(ls, "Số thợ giảm được là 225 người.")]), ["225 người"]);
-  assert.deepEqual(thuLo([tim("Trên bản đồ dân cư của một tỉnh"), gia(dl, "Chênh lệch là 320 nghìn người.")]), ["320 nghìn"]);
+  assert.deepEqual(thuLo([tim("Trên bản đồ dân cư của một tỉnh"), gia(dl, "Chênh lệch là 320 nghìn người.")]), ["320 nghìn người"]);
   assert.deepEqual(thuLo([tim("Trên bản đồ dân cư của một tỉnh"), gia(dl, "Hồ dài là 320 km.")]), []);
   assert.deepEqual(thuLo([tim("Ngoại lực (gió, mưa, sóng"), gia(dl, "Nhờ bức xạ mặt trời, nước hồ ấm lên.")]), ["bức xạ mặt", "xạ mặt trời"]);
   assert.deepEqual(thuLo([xep, gia(ls, "Từ năm 1876, có điện thoại.")]), ["năm 1876"]);
