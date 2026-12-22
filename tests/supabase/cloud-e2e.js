@@ -313,7 +313,7 @@ async function run(browser, scheme) {
     tent: !!document.querySelector('[data-ev="gk1-l4"] .tag.warn'), edit: (document.querySelector('[data-ev="ioe-truong"] + .ev-act a') || {}).getAttribute("href"), months: document.querySelectorAll(".month").length,
     // Lịch các khối mới: chỉ kì thi của khối 4, 6 (khối của các con), không có kì thi hay chữ "Lớp …" của khối chưa bật; mốc năm học ghi chữ “Lớp …” của mọi khối đang bật (ON)
     only46: [...document.querySelectorAll("[data-ev]")].every((b) => Store.event(b.dataset.ev).grades.some((g) => g === 4 || g === 6)), n: document.querySelectorAll("[data-ev]").length,
-    shown: Store.events().filter((e) => e.grades.some((g) => g === 4 || g === 6)).length, all: Store.events().length, kg: document.querySelector('[data-ev="khai-giang"] .t b').textContent.replace(/\s+/g, " "),
+    shown: Store.events().filter((e) => e.grades.some((g) => g === 4 || g === 6)).length, all: Store.events().length, kg: document.querySelector('[data-ev="khai-giang"] .t b').textContent.replace(/\u2060/g, "").replace(/\s+/g, " "), // U+2060: nb() giữ liền "2026–2027" (UX29)
     hidden: [...document.querySelectorAll("[data-ev] .t b")].some((b) => new RegExp(re).test(b.textContent)) }), HIDDEN_GRADE);
   await shot(p, "c6b-lich-thi");
   c.ux27.year = await p.evaluate(() => ({ line: ([...document.querySelectorAll("#view p")].find((x) => /^Năm học/.test(x.textContent)) || {}).textContent, stored: Store.settings().schoolYear })); // UX27
@@ -389,7 +389,7 @@ async function run(browser, scheme) {
   c.ux7.reopen = (await ebChecked()) === ck1 && (await ebShown()).split(",").includes(toan6);
   await p.click(`#ePick input[value="${toan6}"]`); await p.click("#eForm [type=submit]"); await p.waitForSelector("#parentCal");
   c.ux7.restored = await until(p, () => (evRow("ck1-l4").banks || []).slice().sort().join() === ck0);
-  /* X34 (Phiên UX7b): nhóm môn theo lịch thi. Sửa kì thi giữa kì I lớp 4 (môn thi Toán, Tiếng Việt): Bài ôn dạng trang, Toán, Tiếng Việt
+  /* X34 (Phiên UX7b): nhóm môn theo lịch thi. Sửa kì thi giữa kì I lớp 4 (môn thi Toán, Tiếng Việt): Bộ ôn, Toán, Tiếng Việt
      đứng đầu, rồi các môn khác theo lịch thi lớp 4; nhóm Toán: đề giữa kì I trước đề cuối kì I, Đề trộn (đề ngẫu nhiên) cuối mỗi kì (UX22;
      tên hiển thị "Đề N", "Đề trộn" của Phiên UX23a). */
   await p.goto(BASE + "/#/admin/event/gk1-l4"); await p.waitForSelector("#ePick");
@@ -1390,7 +1390,7 @@ async function run(browser, scheme) {
     "con nhập PIN: sai thì báo, đúng 4 số là vào": /chưa đúng/.test(c.wrongPin),
     "kết quả làm bài lên máy chủ": c.result,
     "L15: con vào “Làm như thi”, rời khi chưa trả lời: hỏi “Thoát đề?”, không lưu điểm": /Thoát đề\?/.test(c.l15.ask) && c.l15.hash === "#/home" && c.l15.same,
-    "L16: bài ôn trong khung chỉ hỏi khi đang làm một lượt (#endBtn); IOE là bài Tiếng Anh nên hộp hỏi bằng tiếng Anh (TA2)": !c.l16.idleAsk && c.l16.runAsk && /Leave this practice\?/.test(c.l16.text) && c.l16.same,
+    "L16: bài ôn trong khung chỉ hỏi khi đang làm một lượt (#endBtn); IOE là bài Tiếng Anh nên hộp hỏi bằng tiếng Anh (TA2)": !c.l16.idleAsk && c.l16.runAsk && /Leave this practice set\?/.test(c.l16.text) && c.l16.same,
     "L18: nút đề ghi “Đề N” theo tên đề; K3: Đề trộn (đề ngẫu nhiên) cuối hàng (UX22, UX23a)": c.l18["Kiểm tra cuối học kì I"] === "Đề 1,Đề 2,Đề 3,Đề trộn" && c.l18["Kiểm tra giữa học kì II"] === "Đề 1,Đề 2,Đề trộn",
     "K3: đề ngẫu nhiên (Đề trộn) rút 25 câu từ kho 106 câu (31 câu riêng và 3 đề, N1), kết quả lên máy chủ với ref_id là mã pool, lịch sử câu trên máy (cả câu tự luận)": /Mỗi lần một đề khác: 25 câu rút từ 106 câu của các đề/.test(c.k3.intro) && c.k3.kho === "106/25/25"
       && c.k3.again === "Làm đề khác" && c.k3.server && c.k3.hist === 25,
@@ -1452,13 +1452,13 @@ async function run(browser, scheme) {
       && /^Trường đã báo lịch\? Sửa ngày cho đúng\. ?Kiểm tra giữa học kì I/.test(c.ux2.fixBox.text) && /Chọn ngày thi/.test(c.ux2.fixErr) && c.ux2.fixed.toast === "Đã lưu ngày thi" && !c.ux2.fixed.box && !c.ux2.fixed.tent
       && c.ux2.fixed.date === "4/11đến 6/11" && c.ux2.fixed.act === "Sửa ngày, bài ôn" && c.ux2.fixed.ev.start === "2026-11-04" && c.ux2.fixed.ev.end === "2026-11-06" && c.ux2.fixed.ev.tentative === false && c.ux2.fixServer,
     "UX7 (X11): Sửa kì thi lớp 4 chỉ hiện đề lớp 4 (bằng Store.banks(4)), “N đã chọn”; tìm “toan de 2” còn đúng đề Toán 4 có “Đề 2”, hiện cả khối khác thì thêm Toán 6; đề lớp 6 vừa chọn vẫn hiện khi ẩn khối khác; Lưu lên máy chủ đủ lựa chọn cũ cộng đề đó, mở lại vẫn đủ, bỏ đi thì về như cũ":
-      c.ux7.only4 && c.ux7.n === c.ux7.nWant && c.ux7.head === "Bài ôn và đề cho kì này" && c.ux7.find && c.ux7.findAll && c.ux7.sticky && c.ux7.saved && c.ux7.reopen && c.ux7.restored,
-    "UX7b (X33): Sửa kì thi cuối kì I lớp 4: dòng #ePickScope hiện, ghi “Đang hiện bài ôn và đề của Lớp 4…”, hiện cả khối khác thì “… của mọi khối.”, bỏ ô Lớp 4 thì “Chọn khối ở trên…”; ô Phạm vi kiến thức không bị ghi chữ vào, Lưu giữ nguyên; audit không báo id trùng":
-      c.ux7.scope.join(" | ") === "Đang hiện bài ôn và đề của Lớp 4, khối của kì thi này. | Đang hiện bài ôn và đề của mọi khối. | Chọn khối ở trên để thấy bài ôn và đề của khối đó. | Đang hiện bài ôn và đề của Lớp 4, khối của kì thi này."
+      c.ux7.only4 && c.ux7.n === c.ux7.nWant && c.ux7.head === "Bộ ôn và đề cho kì này" && c.ux7.find && c.ux7.findAll && c.ux7.sticky && c.ux7.saved && c.ux7.reopen && c.ux7.restored,
+    "UX7b (X33): Sửa kì thi cuối kì I lớp 4: dòng #ePickScope hiện, ghi “Đang hiện bộ ôn và đề của Lớp 4…”, hiện cả khối khác thì “… của mọi khối.”, bỏ ô Lớp 4 thì “Chọn khối ở trên…”; ô Phạm vi kiến thức không bị ghi chữ vào, Lưu giữ nguyên; audit không báo id trùng":
+      c.ux7.scope.join(" | ") === "Đang hiện bộ ôn và đề của Lớp 4, khối của kì thi này. | Đang hiện bộ ôn và đề của mọi khối. | Chọn khối ở trên để thấy bộ ôn và đề của khối đó. | Đang hiện bộ ôn và đề của Lớp 4, khối của kì thi này."
       && c.ux7.scopeIn === "INPUT|true|" && c.ux7.scopeSaved && !problems.some((x) => /id trùng/.test(x)),
-    "UX7b (X34): nhóm môn theo lịch thi: Sửa kì thi giữa kì I lớp 4 có Bài ôn dạng trang, Toán, Tiếng Việt đứng đầu; Đề tự soạn: Lớp 4 Toán, Tiếng Việt, Tiếng Anh, Lịch sử và Địa lí, Khoa học, Tin học, Công nghệ (hai môn từ Phiên 9ad), Lớp 6 theo lịch lớp 6 (Thử nghiệm cuối); nhóm Toán lớp 4: ba đề giữa kì I trước bốn đề cuối kì I, Đề trộn cuối mỗi kì, tên hiển thị “Đề N” (UX22, UX23a)": (() => {
+    "UX7b (X34): nhóm môn theo lịch thi: Sửa kì thi giữa kì I lớp 4 có Bộ ôn, Toán, Tiếng Việt đứng đầu; Đề tự soạn: Lớp 4 Toán, Tiếng Việt, Tiếng Anh, Lịch sử và Địa lí, Khoa học, Tin học, Công nghệ (hai môn từ Phiên 9ad), Lớp 6 theo lịch lớp 6 (Thử nghiệm cuối); nhóm Toán lớp 4: ba đề giữa kì I trước bốn đề cuối kì I, Đề trộn cuối mỗi kì, tên hiển thị “Đề N” (UX22, UX23a)": (() => {
       const S4 = "Toán,Tiếng Việt,Tiếng Anh,Lịch sử và Địa lí,Khoa học,Tin học,Công nghệ", T4 = "Toán 4 · Giữa kì I · Đề 1|Toán 4 · Giữa kì I · Đề 2|Toán 4 · Giữa kì I · Đề trộn|Toán 4 · Cuối kì I · Đề 1|Toán 4 · Cuối kì I · Đề 2|Toán 4 · Cuối kì I · Đề 3|Toán 4 · Cuối kì I · Đề trộn";
-      return c.ux7.order.subj === "Toán,Tiếng Việt" && c.ux7.order.groups === "Bài ôn dạng trang," + S4 && c.ux7.order.toan === T4
+      return c.ux7.order.subj === "Toán,Tiếng Việt" && c.ux7.order.groups === "Bộ ôn," + S4 && c.ux7.order.toan === T4
         && c.ux7.list.groups === S4 + " / Toán,Ngữ văn,Tiếng Anh,KHTN,Lịch sử và Địa lí,GDCD,Tin học,Công nghệ,Thử nghiệm" && c.ux7.list.toan4 === T4;
     })(),
     "UX7b (X35): trang Đề tự soạn: các thẻ môn của đề có sẵn cách nhau 10px như ở Sửa kì thi": c.ux7.list.gaps === "10",
@@ -1527,9 +1527,9 @@ async function run(browser, scheme) {
     "hồ sơ không PIN bấm là vào; con không vào được khu phụ huynh bằng địa chỉ": c.na && c.kidBlocked,
     "tab mới: nhớ hồ sơ chọn gần nhất, khu phụ huynh phải nhập lại mật khẩu": c.preselect === "Na" && /Mật khẩu chưa đúng/.test(c.wrongPw),
     "báo cáo tuần đọc kết quả từ máy chủ (Đề 1 và đề ngẫu nhiên)": c.report.n === 2 && c.report.subj === "Toán",
-    "UX8 (X14): báo cáo tuần có khối “Tin nhắn sẽ gửi” ngay dưới đầu trang: tin nhắn chữ thuần khớp các ô số liệu (số bài, ngày ôn, phút, điểm trung bình, tuần trước), có kì thi gần nhất, gợi ý, dòng cuối “Gửi từ OnUp.”, không có tên đăng nhập, tên gia đình, đường dẫn; giả lập navigator.share thì “Gửi báo cáo” truyền đúng { title, text }; không có thì chép vào clipboard và báo; “Chép tin nhắn” cũng chép; bản in không có khối này": (() => {
+    "UX8 (X14): báo cáo tuần có khối “Tin nhắn sẽ gửi” ngay dưới đầu trang: tin nhắn chữ thuần khớp các ô số liệu (số bài, ngày ôn, phút (0 phút thì không ghi, UX29), điểm trung bình, tuần trước), có kì thi gần nhất, gợi ý, dòng cuối “Gửi từ OnUp.”, không có tên đăng nhập, tên gia đình, đường dẫn; giả lập navigator.share thì “Gửi báo cáo” truyền đúng { title, text }; không có thì chép vào clipboard và báo; “Chép tin nhắn” cũng chép; bản in không có khối này": (() => {
       const u = c.ux8, L = u.msg.split("\n"), pv = u.pvAvg.replace(/^Tuần trước: /, "");
-      return u.after === "rpWeek>rpMsg" && L[0] === `Báo cáo tuần của Bin (${u.head.replace(/^Báo cáo /, "")})` && L[1] === `• Làm ${u.count} bài, ôn ${u.days} ngày, ${u.mins} phút.` && u.count === "2"
+      return u.after === "rpWeek>rpMsg" && L[0] === `Báo cáo tuần của Bin (${u.head.replace(/^Báo cáo /, "")})` && L[1] === `• Làm ${u.count} bài, ôn ${u.days} ngày${u.mins === "0" ? "" : `, ${u.mins} phút`}.` && u.count === "2"
         && L[2] === `• Điểm trung bình ${u.avg}/10 (tuần trước ${pv === "–" ? "chưa làm bài" : pv}).` && L.some((x) => /^• Sắp tới: Kiểm tra giữa học kì I, \d+\/\d+ – \d+\/\d+\/\d{4} \((dự kiến, )?còn \d+ ngày\)\.$/.test(x))
         && L.slice(3, -1).every((x) => /^• (Chủ đề hay sai|Sắp tới|Gợi ý): /.test(x)) && [1, 2].includes(L.filter((x) => /^• Gợi ý: /.test(x)).length) && L[L.length - 1] === "Gửi từ OnUp." && u.msg.length <= 600
         && u.user === "nha.bin" && u.family === "Nhà Bin" && !u.msg.includes(u.user) && !u.msg.includes(u.family) && !/https?:|#\/|www\./.test(u.msg)
