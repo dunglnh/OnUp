@@ -347,7 +347,8 @@ button.item{width:100%;text-align:left;background:transparent;border-left:0;bord
 .part-ic{display:inline-block;flex:none;box-sizing:border-box;width:.8em;height:.8em;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);overflow:hidden;white-space:nowrap;text-indent:2em}
 /* tab Bài ôn, bên "Ôn theo chủ đề" (Phiên UX23a; js/app.js, topicGroups): mỗi môn một details.tsub (summary cao ≥ 52px, chữ V xoay như
    .grp>summary), mỗi chủ đề một a.item.trow (cả dòng là link, lề trái 28px, cao ≥ 56px; ô bên phải 44px: ✓, "›" hay nút vàng nhỏ "Ôn");
-   dòng .t-note cuối nhóm cho môn không có chủ đề ("Toán chỉ có ở Làm đề như thi.") */
+   dòng .t-note cuối nhóm cho môn không có chủ đề ("Toán chỉ có ở Làm đề như thi."); dòng .t-few cuối môn cho chủ đề ít câu (Phiên UX29,
+   X85: "3 chủ đề ít câu, ôn trong đề: …"), lùi vào như dòng chủ đề */
 .tsub{border-top:1px solid var(--line);min-width:0}
 .list>.tsub:first-child{border-top:0}
 .tsub>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;cursor:pointer;list-style:none}
@@ -360,10 +361,11 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .trow .chev{color:var(--muted);font-size:1.25rem;line-height:1}
 .t-note{margin:0;padding:12px 14px;border-top:1px solid var(--line)}
 .list>.t-note:first-child{border-top:0}
+.t-few{margin:0;padding:10px 14px 12px 28px;border-top:1px solid var(--line)}
 /* "Môn khác" cuối nhóm kì (details.tsub.more, Phiên UX20, X59; js/app.js, moreHTML): môn con không học, thu gọn sẵn; bên trong lùi vào 28px
    như dòng chủ đề (dòng môn của bên đề, môn của bên chủ đề), dòng chủ đề lùi thêm */
 .more>.item,.more>.tsub>summary,.more>.t-note{padding-left:28px}
-.more>.tsub a.trow{padding-left:42px}
+.more>.tsub a.trow,.more>.tsub .t-few{padding-left:42px}
 
 /* lịch thi */
 .timeline{display:flex;flex-direction:column;gap:6px}
