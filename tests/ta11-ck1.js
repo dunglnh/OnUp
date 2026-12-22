@@ -441,7 +441,7 @@ CHECKS.forEach((c) => {
 [[DE_NGHI, 1], [DAP_DE_NGHI["từ chối"], 1], [XIN_PHEP, 2], [TU_CHOI, 2], [KHONG_CHAC, 3], [CHAC, 3], [DAP_KHEN, 4], [CANH_BAO, 5]].forEach(([re, u]) => kho.filter((q) => q.type === "mc" && re.test(q.o[0]) && !q.p).forEach((q) => assert.equal(unitOf(q), u, `câu Everyday English của Unit ${u}: ` + ten.get(q))));
 // câu nào cũng đã tính lại, trừ câu từ vựng (kiểm tra theo từ của sách ở dưới), câu Reading
 const TU = { 1: ["treatment", "nutrients", "suffer"], 2: ["footsteps", "cultural values", "curious"], 3: ["pedestrian", "roof garden", "sensors"],
-  4: ["represent", "cultural exchange", "contribution", "live-streamed", "proposed"], 5: ["deforestation", "consequences", "atmosphere", "leaflets", "fossil fuels"] };
+  4: ["represent", "cultural exchange", "contribution", "live-streamed", "proposed"], 5: ["farmland", "consequences", "atmosphere", "leaflets", "fossil fuels"] };
 const GOC = { nutrients: "nutrient", "cultural values": "cultural value", sensors: "sensor", "live-streamed": "live-stream", proposed: "propose", consequences: "consequence", leaflets: "leaflet", "fossil fuels": "fossil fuel" }; // chữ tìm trong trang sách
 const tuVung = kho.filter((q) => unitOf(q) && !daTinh.has(q));
 tuVung.forEach((q) => {
@@ -579,9 +579,9 @@ const DA_XEM_CHU_DE = [];
 assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án có ở câu cùng chủ đề của hai kho trước đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = cauCua("Because of ___, the hills behind our village"), e = cauCua("Floods, long dry seasons");
-  const gia = Object.assign({}, e, { x: e.x + " Deforestation makes them worse." });
-  assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: deforestation$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
+  const a = cauCua("When the sea level rises, salt water"), e = cauCua("Floods, long dry seasons");
+  const gia = Object.assign({}, e, { x: e.x + " Many people lose their farmland." });
+  assert.ok(doLo([a, gia], (q) => q.topic).some((s) => /: farmland$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
   const c = cauCua("When ___ your arm?"), gia2 = Object.assign({}, e, { x: e.x + " How did you hurt yourself?" });
   assert.ok(doLo([c, gia2], (q) => q.topic).some((s) => /: did you hurt$/.test(s)), "bộ dò phải bắt được đáp án ba từ ở lời giải câu khác");
   const r = kho.find((q) => q.p === "street-app" && q.lv === 1), tr = truocCD.find((q) => q.topic === "Reading" && q.type === "mc");
