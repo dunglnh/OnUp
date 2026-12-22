@@ -887,6 +887,7 @@ Sau K3, đơn vị làm việc là **ngân hàng câu của một môn trong m�
 | N12-dc1-toan | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Toán 12 cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM (12 + 4 + 6 câu, 90 phút) | 2 đề (44 câu) | `toan12-ck1-hn2026`, `toan12-ck1-hcm2026`; `tests/theoso-toan12-ck1.js` | không |
 | N12-dc1-van | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Ngữ văn 12 cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM (tự luận, 90 phút) | 2 đề (khoảng 13 câu) | `van12-ck1-hn2026`, `van12-ck1-hcm2026`; `tests/theoso-van12-ck1.js` | không |
 | N5-dc1-toan-tv | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Toán 5 (40, 35 phút), Tiếng Việt 5 (60, 70 phút) cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM | 4 đề (khoảng 50 câu) | `toan5-ck1-hn2026`, `-hcm2026`, `tv5-ck1-hn2026`, `-hcm2026`; `tests/theoso-toan-tv5-ck1.js` | không |
+| K7 | 28/2/2027 (sau các phiên trên; sửa `js/` nên chủ app Merge; chủ app chọn 22/12/2026) | Kĩ thuật: nhập đề dán từ Word (A, B, C, D, đáp án, bảng đáp án, đúng/sai 4 ý, tự luận); câu chưa có đáp án thì chạm để chọn (X101) | — | không | `tests/nhap-word.js` (mới); bước mới ở `tests/e2e.js`; bước UX7 đọc chữ cũ |
 
 **Quy định chung của các phiên N** (mỗi lời giao việc bên dưới trỏ về đây; sửa ở đây là áp dụng cho mọi phiên):
 > - Chỉ sửa data/banks/, data/calendar-2026-2027.js, script và kiểm thử trong tests/, tài liệu; không sửa js/, css/, modules/ (thấy lỗi app thì ghi vào Pull Request).
@@ -1445,6 +1446,20 @@ Chung của các phiên đề theo đề chung của Sở (năm khối N*-dc1-* 
 > - Script tests/theoso-toan-tv5-ck1.js theo mẫu tests/toan5-ck1.js, tests/tv5-ck1.js: khung bốn đề, tính lại đáp án Toán, các phép dò của đoạn chung.
 >
 > Còn lại như ý cuối của Phiên N9-dc1-toan.
+
+### Trước 28/2/2027: nhập đề dán từ Word
+
+Lượt PO ngày 22/12/2026 viết, sau đợt chạy thử mọi vai (X101); chủ app chọn cùng ngày. Đứng cuối hàng đợi vì sửa `js/` (chờ chủ app Merge) và không chặn phiên nào.
+
+**Phiên K7 · Nhập đề dán từ Word (X101)** (sửa `js/`, chủ app Merge)
+> Đọc CLAUDE.md (“Quản lí đề”, “Đề có sẵn”, “Quy ước code”, “Chạy và kiểm tra”), mục 9.12 của docs/TINH-NANG.md, mục “Phiên K7” ở mục 4 của docs/CAI-TIEN-UX-4X.md (X101; đoạn “PO chốt ngày 22/12/2026”: cách đọc, thẻ hỏi đáp án, bảng mẫu thử, “Xong khi”; ảnh `docs/hinh-ux-4x/k7-de-xuat.jpg`). Đã có nhánh hay Pull Request của Phiên K7, hoặc có nhánh, Pull Request khác đang sửa `js/app.js`, `js/quiz.js` (Phiên 9af, UX29, UX30, UI3b, K6) thì dừng, ghi lí do. Sửa `js/quiz.js` (bước đổi chữ kiểu Word trước `Quiz.parse`; trả thêm `asks`, thứ tự lựa chọn gốc, dòng bỏ qua), `js/app.js` (`renderBankForm`, `bankPreview`, chữ ở Cài đặt và trang Đề tự soạn), `css/app.css`, `tests/`; cả hai bản. Không đổi cách lưu đề, cách chấm, mẫu riêng của app; không sửa `data/banks/`, `modules/`.
+> - Viết `tests/nhap-word.js` trước (mọi mẫu ở bảng, mỗi mẫu ghi rõ câu, dạng, đáp án mong đợi; thêm so mẫu cũ với `main`), rồi mới viết bộ nhận dạng.
+> - Bộ nhận dạng không đoán đáp án: không thấy đáp án thì hỏi (`asks`); không thành câu thì ghi ở “Bỏ qua N dòng”, không bỏ im lặng.
+> - Mọi chữ dán vào đi qua `esc()` như cũ. Dán đề 200 câu, ô xem trước hiện dưới một giây ở máy kiểm thử.
+>
+> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K7 trong docs/CAI-TIEN-UX-4X.md. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên K7: …”, mở đầu bằng “Chưa tự gộp: sửa js/”), có ảnh 360px sáng, tối của bốn chỗ như ảnh đề xuất.
+>
+> Ghi chi tiết vào mục 9.12 của docs/TINH-NANG.md, bước kiểm thử vào mục 4 của tests/README.md; CLAUDE.md sát 80 KB: chỉ thêm một câu ở “Quản lí đề”, rút chữ khác cùng mục để file vẫn dưới 80 KB. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
 
 ### Cách viết lời giao việc mới
 

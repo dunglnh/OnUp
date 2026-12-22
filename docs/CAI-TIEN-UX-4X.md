@@ -1,4 +1,4 @@
-# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026; kiểm thử thiết kế UI3, Logo, khung Phiên UX29 và Phiên UI3b ngày 16/12/2026; chủ app chốt đề mẫu “Thử nghiệm”, phạm vi UI3b ngày 17/12/2026; đợt UAT mọi vai, đề xuất Phiên UX30, K7 ngày 22/12/2026)
+# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026; kiểm thử thiết kế UI3, Logo, khung Phiên UX29 và Phiên UI3b ngày 16/12/2026; chủ app chốt đề mẫu “Thử nghiệm”, phạm vi UI3b ngày 17/12/2026; đợt UAT mọi vai, Phiên UX30, K7 ngày 22/12/2026)
 
 Bản 3.x đã làm xong UX9–UX15; UX13 không làm. Kiểm thử thiết kế ghi ở mục 6 của [CAI-TIEN-UX-3X.md](CAI-TIEN-UX-3X.md). Bản 4.x là kết quả đợt UAT định kì đầu tiên, chạy theo bộ persona ba cấp ở [PERSONA.md](PERSONA.md). Đợt này trả lời ba câu hỏi:
 - một giao diện có hợp cả con 9 tuổi lẫn con 17 tuổi không;
@@ -29,8 +29,8 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, 
 | **UX28** · Báo câu sai có người nhận, có hồi âm | X84 | con, bố mẹ, chủ app | vừa | **chủ app chọn 11/12/2026**, cả năm ý; khung M1–M6; đã làm ở PR #434, kiểm thử thiết kế 12/12/2026: đạt (mục 6); chủ app chạy `supabase/cap-nhat-ux28.sql` |
 | **UX29** · Chủ đề ít câu; một từ cho mỗi thứ | X85, X89; X95, X96 (từ kiểm thử UI3, Logo) | mọi cấp; An, Linh (đề thi thử) | vừa | **PO chọn 16/12/2026** (chủ app giao chốt các điểm còn chờ); PD vẽ khung H1–H4, viết lời giao việc ngày 16/12/2026 (mục 4 của KE-HOACH-PHAT-TRIEN-ONUP.md); chủ app mở phiên code sau Phiên 9ad, Merge trước 31/1/2027 |
 | **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); sửa cả bốn bài ôn dạng trang (chủ app duyệt 17/12/2026); không gấp: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử) |
-| **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | PO đề xuất từ đợt UAT 22/12/2026, chờ chủ app chọn; sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử) |
-| **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | PO đề xuất từ đợt UAT 22/12/2026, chờ chủ app chọn; không gấp |
+| **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử); lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
+| **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -131,7 +131,7 @@ Lời dặn của đề (`note`), số chữ trung vị theo khối:
   - đọc 57 câu của 17 đề lớp 10 cuối kì I (mới gộp 20–22/12): không thấy câu sai;
   - axe-core (WCAG 2.1 A, AA; khoảng 80 màn sáng, tối): tương phản chỉ thiếu ở kì đã qua của Lịch thi Phụ huynh (X99); còn hai ghi nhận nhẹ ở mục 5;
   - `admin-test`, `store-test`, `cloud-e2e`, `run.sh`, `kiem-tra-de.js` in OK.
-- Lỗi: L60–L65, Phiên 9af ([SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md), nhóm AB). Chỗ khó dùng mới: X97–X104 (mục 4, “Đợt UAT 22/12/2026”), gom thành Phiên UX30 và Phiên K7, PO đề xuất, chờ chủ app chọn. X96 thêm phần khu phụ huynh, làm trong Phiên UX29.
+- Lỗi: L60–L65, Phiên 9af ([SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md), nhóm AB). Chỗ khó dùng mới: X97–X104 (mục 4, “Đợt UAT 22/12/2026”), gom thành Phiên UX30 và Phiên K7; chủ app chọn cả hai cùng ngày. X96 thêm phần khu phụ huynh, làm trong Phiên UX29.
 
 ## 4. Vấn đề và đề xuất theo phiên
 
@@ -1212,9 +1212,9 @@ Xong khi:
 - Bốn bài ôn dạng trang, mở trong khung của app ở 360px sáng và tối: viền focus của nút trong thẻ đầu `.hero` (mọi màu môn của l4, l6), nút ngoài thẻ và ô viết đoạn văn từ 3:1 với nền ngay sau nó; viền ô viết từ 3:1; `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`; các bước của bài ôn (mục 4.11, 4.12, 4.19–4.21 của tests/README.md) vẫn OK.
 - CLAUDE.md ghi hai token mới ở “Quy ước code” và quy tắc viền của bài ôn ở “Hợp đồng giữa bài ôn và app”; chi tiết vào mục 9.22, 9.4 của docs/TINH-NANG.md.
 
-### Đợt UAT 22/12/2026 · X97–X104 (Phiên UX30, K7; PO đề xuất, chờ chủ app chọn)
+### Đợt UAT 22/12/2026 · X97–X104 (Phiên UX30, K7; chủ app chọn cả hai 22/12/2026)
 
-Cách chạy ở mục 3 (đoạn “Đợt UAT 22/12/2026”). Chưa có khung Figma; phiên được chọn thì viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
+Cách chạy ở mục 3 (đoạn “Đợt UAT 22/12/2026”). Mỗi vấn đề có đề xuất ban đầu; cách làm đã chốt, ảnh đề xuất và “Xong khi” ở đoạn “PO chốt ngày 22/12/2026” cuối mỗi phiên. Không có khung Figma: ảnh đề xuất chụp từ bản nháp của PO, chữ và số đúng như phần chốt. Lời giao việc: UX30 ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md), K7 ở mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md).
 
 ![Phụ huynh: thẻ của con, tin nhắn tuần, lịch thi, nhập đề](hinh-ux-4x/uat-22-12-phu-huynh.jpg)
 
@@ -1222,7 +1222,7 @@ Cách chạy ở mục 3 (đoạn “Đợt UAT 22/12/2026”). Chưa có khung 
 
 #### Phiên UX30 · Phụ huynh đọc đúng lúc, con ôn liền mạch (X97–X100, X102–X104)
 
-Gợi ý: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử). Sửa `js/app.js`, `js/quiz.js`, `css/app.css`: chủ app mở tay và Merge.
+Hạn: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử). Sửa `js/app.js`, `js/quiz.js`, `css/app.css`: chủ app mở tay và Merge.
 
 **X97. Gợi ý của báo cáo tuần không theo lúc gần thi (Vừa; Mẹ Hạnh, Bố Tuấn).**
 - Ngày 22/12 kì cuối kì I của An đang diễn ra. Hôm nay của An ghi “Làm một đề như thi”. Tin nhắn gửi bố mẹ lại ghi “Chủ đề chưa ôn của Kiểm tra cuối học kì I: …; …; … và 97 chủ đề khác.” Bin còn 6 ngày: “… và 66 chủ đề khác”; Linh: 116.
@@ -1253,13 +1253,109 @@ Gợi ý: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng th�
 
 **X104. Form thêm hồ sơ con chọn sẵn “Lớp 4” (Nhẹ; Mẹ Hạnh).** Con lớp 9 mà quên đổi ô Khối thì hồ sơ thành lớp 4, con vào app thấy bài lớp 4. Đề xuất: ô Khối để “Chọn khối”; chưa chọn mà bấm “Tạo hồ sơ” thì nhắc.
 
+**PO chốt ngày 22/12/2026** (chủ app chọn phiên này; PO dựng thử trên một bản nháp ngoài repo để đo và chụp; chỗ nào khác đề xuất ở trên thì theo phần này):
+
+![Đề xuất UX30, phụ huynh: gợi ý lúc sắp thi, kì đã qua gom một dòng, ô Khối](hinh-ux-4x/ux30-de-xuat-phu-huynh.jpg)
+
+![Đề xuất UX30, con: ôn tiếp chủ đề kế tiếp, môn vừa ôn còn mở, đã ôn lại](hinh-ux-4x/ux30-de-xuat-con.jpg)
+
+1. **X97 · Gợi ý theo lúc** (`weekTips`; dùng cho tin nhắn và mục “Gợi ý ôn tuần sau”).
+   - Gần thi (`isNear` của kì gần nhất) và kì có đề làm như thi (`nearPick` khác null): một câu thay cho “Chủ đề chưa ôn của …”: “Sắp thi: mỗi môn làm ít nhất một đề như thi. Môn chưa làm: Toán, Tiếng Anh, Lịch sử và Địa lí, còn 3 môn nữa.” (kì đang diễn ra: “Đang thi: …”; `ms` với 3, 2, 1 tên môn). Môn chưa làm là môn chưa có lượt `exam` trong 14 ngày, đúng điều kiện, thứ tự của `nearPick`: tách phần tính theo môn của `nearPick` thành một hàm dùng chung.
+   - Môn nào cũng đã làm: “Sắp thi: môn nào cũng đã làm đề như thi. Làm thêm một đề Tiếng Anh, lần gần nhất đúng 64%.” (môn `nearPick` chọn).
+   - Đã có câu trên thì bỏ “Tuần này chưa ôn …”, “Sắp thi: làm ít nhất một đề ở chế độ …”; câu về ngày ôn bỏ số phút: “Cố gắng ôn ít nhất 5 ngày một tuần, thay vì làm dồn một buổi.”
+   - Xa thi: “Chủ đề nên ôn tiếp: Toán · Làm tròn số; Tiếng Anh · Unit 1 · My Friends; Khoa học · …”: ba chủ đề kế tiếp theo đúng cách chọn của Hôm nay (`topicQueue`, sau UX29), không ghi số chủ đề còn lại.
+   - Kì chỉ có đề thi thử (thi vào 10, thi tốt nghiệp) giữ như cũ.
+2. **X98 · Hay sai từ 2 câu** (`weakTopicsOf`, hằng `WEAK_MIN = 2`).
+   - Xét các câu sai của một chủ đề trong khoảng đang xem (30 ngày ở tab Kết quả, 7 ngày ở báo cáo). “Lượt đạt” là lượt “Ôn chủ đề” làm hết của chủ đề đó, đúng từ 80%, làm sau lần sai đầu tiên; lấy lượt gần nhất.
+   - Sau lượt đạt còn từ 2 câu sai (không có lượt đạt: có từ 2 câu sai): là chủ đề hay sai, ghi số câu đó.
+   - Không thì: trước lượt đạt có từ 2 câu sai và lượt đạt trong 7 ngày qua thì tab Kết quả xếp cuối, nhãn “Đã ôn lại ✓”. Còn lại không hiện.
+   - Báo cáo tuần (`#rpTopics`, gợi ý “Ôn lại chủ đề hay sai”) và tin nhắn dùng cùng danh sách, chỉ lấy chủ đề hay sai. Không có thì `#rpTopics` ghi “Không có chủ đề nào sai từ 2 câu trở lên.”, tin nhắn bỏ dòng đó. `#qzTopics` ở màn kết quả giữ như cũ.
+3. **X99 · Kì đã qua gom một dòng** (`parentCalendar`; `renderCalendar` của phụ huynh, quản trị bản lưu trên máy; danh sách ở tab Lịch thi của quản trị bản lưu trên máy).
+   - `details.grp#pastEv` đứng đầu, thu gọn: “Đã qua · 5 mục” (cả mốc năm học). Thẻ trong đó không có nhãn “Dự kiến”, không có “Trường đã báo lịch? Sửa ngày”; ở Khu phụ huynh dưới thẻ chỉ có link “Sửa”.
+   - Chữ của kì đã qua dùng `--muted`, không làm mờ cả thẻ (bỏ `opacity` của `.ev.past`), tương phản từ 4,5:1. Không có kì đã qua thì không có dòng này. Lịch thi của con giữ như cũ.
+4. **X100 · Ôn tiếp** (màn kết quả của lượt “Ôn chủ đề” làm hết, chỉ học sinh).
+   - App đưa cho `Quiz.run` hàm `opts.nextTopic()` → `{ href, t }` hoặc null, gọi sau khi đã lưu lượt vừa làm. Chủ đề kế tiếp: ở kì của bài chính Hôm nay nếu kì đó có chủ đề này (không thì kì chưa qua đầu tiên có nó), cùng môn: chủ đề chưa ôn đầu tiên đứng sau, hết thì quay lại từ đầu môn. Môn đã ôn hết thì đầu hàng `topicQueue`, tên kèm môn (“Toán · Làm tròn số”). Không còn chủ đề nào thì null, các nút như cũ.
+   - Đúng hết: nút chính `a#qzNext` “Ôn tiếp: Nguyên tử”, link `#qzAgain` “10 câu khác của chủ đề này” (kho chỉ có từng ấy câu: “Làm lại”). Có câu sai: nút chính `#qzRetry` “Ôn lại 2 câu sai”, nút phụ `#qzNext`, link `#qzAgain`. Lượt “Ôn lại câu sai” của chủ đề đó cũng vậy. Lượt dừng giữa chừng giữ nút như cũ.
+   - Tiếng Anh: “Next: Unit 2 · …”, “10 more questions on this topic”.
+   - `#qzNext` vào thẳng câu 1 và thay mục lịch sử (`location.replace`), nên Back về màn trước lượt đầu tiên (tab Bài ôn, Hôm nay).
+   - Tab Bài ôn nhớ nhóm kì và môn của dòng chủ đề vừa chạm (trong bộ nhớ, đến khi đóng app): môn đó mở sẵn, trang cuộn tới tên môn. Môn có nút vàng vẫn mở như cũ.
+5. **X102 · Giữ liền số và đơn vị** (`nbNum` của js/quiz.js; thêm ba việc, chạy sau `esc()`).
+   - Số và đơn vị ngay sau nó (cm, m², kg, giờ, phút, °C, V, Ω, N, J, W, Pa, Hz, mol, GB, đồng, %…): khoảng trắng không ngắt, khi sau đơn vị không còn chữ hay số.
+   - Khoảng, toạ độ trong ngoặc có dấu “;”, dài tới 16 kí tự: các khoảng trắng bên trong không ngắt.
+   - “F_ms”, “U_vào1”, “qV_M” hiện chữ nhỏ dưới dòng (`<sub>`, cỡ `max(13px, .75em)`, không làm cao dòng): một chữ cái Latinh hay Hi Lạp (có thể thêm một chữ hoa hoặc “đ”), gạch dưới, một đến năm chữ, số. Không đổi kiểu gen (“A_B_”, “A_bb”), tên biến (“so_ban”, “ma_lop”), chỗ trống `___`.
+   - Hai chỗ gán bằng `textContent` (`.mt-to` của câu nối cột) đổi sang `innerHTML` sau `esc()`. Dữ liệu, `Quiz.key`, `Quiz.text`, `aria-label`, cách chấm giữ nguyên. Hai bài ôn l4, l6 giữ biểu thức cũ (sửa câu “đổi biểu thức thì sửa cả ba chỗ” ở CLAUDE.md).
+6. **X103 · Một nút vàng.** `#rmAdd` “Thêm vào lịch điện thoại” là nút nền nhạt ở mọi chỗ; “+ Nhập đề” ở Cài đặt là `btn sm`.
+7. **X104 · Chọn khối.** Hồ sơ mới (cả hai bản): ô Khối mở ở “Chọn khối” (`required`, không chọn lại được). Sửa hồ sơ như cũ.
+
+Đo trên bản nháp: kì chưa qua đầu tiên của Lịch thi Phụ huynh nằm trong màn đầu (542px) ở cả ba ngày 22/12/2026, 10/3/2027, 20/5/2027; số tách khỏi đơn vị từ 542 chỗ còn 0, khoảng, toạ độ bị tách từ 124 chỗ còn 7 (dài hơn 16 kí tự); 15 348 câu ở 360px không câu nào tràn, đè chữ.
+
+**Xong khi:**
+- Bước mới “advice near exams, past exams folded, next topic (UX30)” của `tests/e2e.js`, bản lưu trên máy, 360 × 740 sáng và tối, ngày đặt bằng `setSystemTime`:
+  - X97: Bin lớp 4, ngày 22/12/2026, đã làm như thi Tiếng Việt: tin nhắn có đúng câu “Sắp thi: …” ở ý 1, không có “chủ đề khác”, “20–30 phút”; ngày 30/12: “Đang thi: …”; đủ bảy môn đã làm như thi: “Làm thêm một đề …”; ngày 20/1/2027: “Chủ đề nên ôn tiếp: …”, chủ đề đầu là chủ đề Hôm nay gợi ý; tin nhắn không quá 600 kí tự.
+  - X98: một lượt “Ôn chủ đề” 9/10 thì chủ đề không vào danh sách; 8/10 thì “2 câu sai”, không có nhãn; ôn lại 9/10 thì nhãn “Đã ôn lại ✓”, báo cáo không ghi; sai thêm 2 câu thì lại vào danh sách, hết nhãn.
+  - X99: phụ huynh, quản trị, ngày 10/3/2027: `#pastEv` thu gọn, kì chưa qua đầu tiên nằm trong 740px đầu; mở ra không có “Dự kiến”; tương phản chữ từ 4,5:1.
+  - X100: đúng 10/10 rồi `#qzNext` vào thẳng câu 1 của chủ đề kế tiếp; làm sai 2 câu: ba nút đúng vai; Back về `#/practice`, môn vừa ôn mở và nằm trong màn; lượt dừng giữa chừng không có `#qzNext`; đề Tiếng Anh ghi “Next: …”; ôn hết một môn thì sang môn khác, có tên môn.
+  - X102: các câu có “6 cm”, “(−∞; 2]”, “F_ms”, “U_vào1” không tách dòng ở 360px (đo bằng `getClientRects`), `<sub>` đúng chỗ; “A_B_”, “A_bb”, “so_ban”, `___` giữ nguyên; `Quiz.key`, `Quiz.text` của mọi câu có sẵn giống `main`.
+  - X103, X104: Cài đặt (bản đám mây) không có nút vàng, trang chính phụ huynh bản lưu trên máy chỉ có một; tạo hồ sơ mà chưa chọn khối thì không lưu.
+- `tests/supabase/cloud-e2e.js`: Lịch thi Khu phụ huynh có `#pastEv`, trong đó không có “Trường đã báo lịch?”, link “Sửa” mở form kì thi; sửa ngày một kì chưa qua vẫn như cũ.
+- Bước cũ đọc chữ đã đổi (UX8, UX12, UX14, UX22, UX23b, UX25: “và … chủ đề khác”, “Chủ đề chưa ôn của …”, chủ đề sai 1 câu, `#qzAgain`) sửa theo. `audit` sạch. `node tests/e2e.js` in E2E OK, `cloud-e2e.js` in CLOUD E2E OK, `node tests/so-bo-cham.js` không có chỗ khác.
+
 #### Phiên K7 · Nhập đề dán từ Word (X101)
 
 **X101. Dán đề kiểu “A. B. C. D.” thì app nhận 0 câu (Vừa; Mẹ Hạnh, thầy cô tự nhập đề).**
 - Thử năm kiểu hay gặp: “A. B. C. D.” kèm “Đáp án: B”; “a) b) c) d)” trên một dòng; bảng đáp án “1A, 2B” ở cuối đề; tự luận không có thang điểm; điền vào “……”. App không nhận câu nào. App chỉ đọc mẫu riêng (`*` trước đáp án đúng, `-` trước đáp án sai).
 - “Cách viết câu hỏi” có chữ kĩ thuật: `<svg viewBox="…">`, tên màu “ink, acc, ok, bad”.
 - Đề xuất: `Quiz.parse` nhận thêm lựa chọn “A.”, “a)” (mỗi lựa chọn một dòng hay bốn lựa chọn trên một dòng), đáp án ở dòng “Đáp án: B”, ở bảng cuối đề, hay ở lựa chọn có dấu `*`; bỏ “Câu 1.” ở đầu câu. Câu thiếu đáp án thì ở phần xem trước cho chạm chọn đáp án đúng. Hướng dẫn chỉ còn các dạng hay dùng, phần hình vẽ để riêng.
-- Sửa `js/quiz.js`, `js/app.js`: chủ app Merge. Không gấp; nên xong trước khi mở dùng thử nếu chủ app muốn gia đình tự nhập đề. Lời hứa “dán từ Word” trên màn sửa trước ở Phiên 9af (L65, ý g).
+- Sửa `js/quiz.js`, `js/app.js`: chủ app Merge. Hạn 28/2/2027, trước khi mở dùng thử. Lời hứa “dán từ Word” trên màn sửa trước ở Phiên 9af (L65, ý g), phiên này viết lại theo việc app đã làm được.
+
+**PO chốt ngày 22/12/2026** (chủ app chọn phiên này; PO viết thử bộ nhận dạng ngoài repo: 17 mẫu dưới đây đều đọc đúng, mẫu cũ của app cho kết quả giống hệt trước):
+
+![Đề xuất K7: dán từ Word, câu chưa có đáp án, chạm để chọn, đúng/sai 4 ý](hinh-ux-4x/k7-de-xuat.jpg)
+
+1. **Đọc chữ dán từ Word.** `Quiz.parse` thêm bước đầu (hàm riêng) đổi chữ kiểu Word sang mẫu của app, rồi đọc như cũ. Bước này chỉ chạy khi có dòng bắt đầu bằng “Câu N”, “Bài N”, “Question N”, hoặc có lựa chọn “A.”, “B.” ở đầu dòng, hoặc “a) … b) …” trên một dòng. Chữ viết theo mẫu của app, kể cả câu có “Câu 1.” ở đầu, đọc như trước.
+   - **Tách câu:** ở “Câu 1.”, “Câu 1:”, “Câu 1 (0,5 điểm)”, “Bài 2.”, “Question 3.”; không có chữ “Câu” thì ở “1.” khi trước số kế tiếp có ít nhất hai lựa chọn. Dòng trống bên trong không tách câu. Bỏ phần đánh số ở đầu câu; “(NB)”, “[TH]”, “(VD)” thành mức độ.
+   - **Lựa chọn:** nhãn liên tiếp A, B, C, D (tới H) hoặc a), b), c), d); mỗi lựa chọn một dòng hay nhiều lựa chọn trên một dòng (cách nhau bằng dấu cách, tab); chữ xuống dòng nối vào lựa chọn trước.
+   - **Đáp án:** “Đáp án: B”, “Đáp án đúng là B”, “Key: B”, “=> Chọn B” ở dòng riêng, cuối dòng hay trong lời giải; dấu `*` trước nhãn; bảng cuối đề (“1B 2C”, “1.B 2.C”, “Câu 1: B”, hoặc hai hàng số câu và chữ). Đề đánh số lại theo phần thì bảng cũng đọc theo phần.
+   - **Đúng/sai 4 ý:** bốn ý a, b, c, d mỗi ý một dòng, đáp án “Đ S Đ S” (hoặc Đúng, Sai).
+   - **Không có lựa chọn:** có “……” và đáp án thì là câu điền; đáp án là số (có thể kèm đơn vị) thì trả lời bằng số; đáp án là chữ thì câu điền, chỗ trống ở cuối câu. Phần tự luận, “Bài N”, hay câu ghi “(1,5 điểm)” mà không có đáp án ngắn thì là tự luận, một ý chấm đúng số điểm đó (không ghi thì 1 điểm).
+   - “Lời giải:”, “Giải thích:”, “Hướng dẫn giải:” thành lời giải. “Đọc đoạn văn sau …”, “Read the passage …” và các dòng sau nó thành đoạn đọc chung của các câu sau, đến phần kế tiếp.
+   - Dòng tên phần (“PHẦN I …”, “II. TỰ LUẬN …”) và các dòng trước câu đầu tiên (tên trường, họ tên, “Khoanh vào …”) không thành câu. App không bỏ im lặng: dưới dòng tóm tắt có `details` “Bỏ qua 6 dòng không phải câu hỏi”, mở ra xem được.
+2. **Chưa có đáp án thì chạm để chọn.** `parse` trả thêm `asks` (câu, loại, chỗ thêm dòng). Thẻ xem trước của câu đó có nhãn “Chưa có đáp án”:
+   - trắc nghiệm: “Chạm vào đáp án đúng.”, các lựa chọn là nút;
+   - đúng/sai 4 ý: “Chọn Đúng hay Sai cho từng ý.”, hai nút dưới chữ của mỗi ý;
+   - câu khác: ô “Đáp án”, nút “Thêm đáp án”, link “Đây là câu tự luận”.
+   Chọn xong, app thêm dòng “Đáp án: B” vào đúng câu đó trong ô chữ `#bSrc`, đọc lại, giữ chỗ đang xem. Nhờ vậy văn bản gốc (`src`) luôn khớp với câu đã lưu.
+3. **Xem trước** giữ thứ tự A, B, C, D của đề gốc, ✓ ở đáp án đúng (thứ tự trả riêng, không lưu vào đề). Dòng tóm tắt: “Nhận được 18 câu: 16 trắc nghiệm, 2 tự luận. 3 câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ.” Lưu khi còn câu như vậy thì hỏi lại như cũ.
+4. **Hướng dẫn.** “Cách viết câu hỏi” mở đầu bằng cách dán từ Word: một câu mẫu “Câu 1. … A. … B. … Đáp án: B”, và lời dặn “Chữ đậm, gạch chân, màu trong Word không dán theo được: ghi “Đáp án: B”, hoặc chạm để chọn.” Mẫu riêng của app, hình `<svg>` vào `details` “Các dạng khác”. “Xem ví dụ” cho ví dụ kiểu Word (trắc nghiệm, đúng/sai 4 ý, điền, tự luận); ví dụ đủ dạng cũ là link trong “Các dạng khác”.
+5. **Chữ hứa** ở Cài đặt › Đề tự soạn và đầu trang Đề tự soạn: “Dán đề từ Word: trắc nghiệm A, B, C, D, đúng/sai, điền, tự luận. Câu nào chưa có đáp án thì bạn chạm để chọn.”
+
+Mẫu thử (chữ tự soạn; phiên viết đủ trong script kiểm thử):
+
+| Mẫu | Kết quả |
+|---|---|
+| “Câu 1.”, “Câu 2:”, A–D mỗi dòng, “Đáp án: B” | 2 trắc nghiệm |
+| “PHẦN I”, A–D trên một dòng (tab, nhiều dấu cách), “BẢNG ĐÁP ÁN 1B 2C 3B” | 3 trắc nghiệm |
+| bảng hai hàng dán từ bảng Word | 2 trắc nghiệm |
+| a) b) c) d) một dòng, “Lời giải: … Chọn C” | 1 trắc nghiệm, có lời giải |
+| không có chữ “Câu”: “1.”, “2.” và “Key: B” | 2 trắc nghiệm |
+| bốn ý a–d, “Đáp án: Đ S Đ S” | 1 đúng/sai 4 ý |
+| “5 tấn 30 kg = …… kg”, “Đáp án: 40 cm²”, “Đáp án: Pa-ri” | điền, số có đơn vị, điền |
+| “II. TỰ LUẬN”, “Bài 1. (2 điểm) …”, “Bài 2 (1,5 điểm): …” có lời giải | 2 tự luận, 2 và 1,5 điểm |
+| “Câu 1 (NB).”, “Câu 2 [VD].”, dấu `*` trước nhãn đúng | 2 trắc nghiệm, mức Biết, Vận dụng |
+| không có đáp án: A–D; bốn ý; “……” | 3 câu hỏi đáp án |
+| mẫu của app; mẫu của app có “Câu 1.” | như trước phiên |
+| Phần I, II, III đánh số lại, bảng theo phần | 1 trắc nghiệm, 1 đúng/sai 4 ý, 1 số |
+| lựa chọn xuống dòng, dòng trống ở giữa, “Đáp án đúng là B. …” | 1 trắc nghiệm |
+| đầu đề có tên trường, họ tên, “Khoanh vào …” | 1 trắc nghiệm, 6 dòng bỏ qua |
+| “Đọc đoạn văn sau …”, hai câu, rồi “PHẦN II” | 2 câu đầu có đoạn đọc, câu ở Phần II không có |
+| “… D. 36 => Chọn B”, “… D. 36. Đáp án: C” | 2 trắc nghiệm |
+
+**Xong khi:**
+- `node tests/nhap-word.js` (mới, không cần trình duyệt; thêm vào danh sách của `tests/chay-mon.js`) in NHAP OK: mọi mẫu ở bảng đúng dạng, đáp án, lời giải, mức; `BANK_SAMPLE`, các mẫu nhập đề của `tests/e2e.js`, `tests/kiem-tra-de.js` cho kết quả giống hệt `main` trước phiên.
+- Bước mới “paste a test from Word (K7)” của `tests/e2e.js`, 360 × 740 sáng, tối: dán đề năm câu, thấy ba thẻ “Chưa có đáp án”; chạm B, chọn Đ S Đ S, gõ 205; ô chữ có đúng ba dòng “Đáp án: …” ở đúng câu; lưu; con làm đề, điểm chấm đúng; mở sửa lại thì đọc ra cùng năm câu. `audit` sạch, nút cao từ 44px.
+- `node tests/kiem-tra-de.js` in DE OK, `node tests/e2e.js` in E2E OK, `node tests/supabase/cloud-e2e.js` in CLOUD E2E OK.
+
+Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (sự kiện dán có HTML), hình, bảng, công thức Equation. Có gia đình hay thầy cô cần thì PO xét tiếp.
 
 ## 5. Ghi nhận khác, chưa cần phiên
 
