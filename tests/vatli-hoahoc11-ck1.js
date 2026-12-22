@@ -159,7 +159,7 @@ const docLuoi = (svg, at) => {
   const kx = val(kX[0].t) / (kX[0].at[0] - O[0]), ky = kY.length ? val(kY[0].t) / (O[1] - (kY[0].at[1] - 5)) : 1 / by;
   soX.forEach((t) => assert.ok(gan(val(t.t), kx * (t.at[0] - O[0]), 1e-6), at + ": số ở trục ngang tỉ lệ với khoảng cách tới gốc"));
   soY.forEach((t) => assert.ok(gan(val(t.t), ky * (O[1] - (t.at[1] - 5)), 1e-6), at + ": số ở trục đứng tỉ lệ với khoảng cách tới gốc"));
-  const T14 = T.filter((t) => t.fs === 14 && t.t !== "O" && !SO.test(t.t)), tenX = T14.filter((t) => t.anchor === "end" && dist(t.at, [X2, O[1]]) < 24), tenY = T14.filter((t) => t.anchor === "start" && dist(t.at, [O[0], Y2]) < 24);
+  const T14 = T.filter((t) => t.fs === 14 && t.t !== "O" && !SO.test(t.t)), tenX = T14.filter((t) => t.anchor === "end" && t.at[0] > X2 && t.at[1] > O[1] && dist(t.at, [X2, O[1]]) < 72), tenY = T14.filter((t) => t.anchor === "start" && dist(t.at, [O[0], Y2]) < 24);
   assert.ok(tenX.length === 1 && tenY.length === 1, at + ": tên trục ở đầu mỗi trục");
   const pl = tags(svg, "polyline"); assert.ok(pl.length && pl.every((p) => p["stroke-width"] === "2.5"), at + ": đường biểu diễn nét 2,5");
   const net = pl.map((l) => { const d = pts(l.points);
