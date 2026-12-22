@@ -8,7 +8,7 @@
 // thước tỉ lệ, số ATP, chu trình Calvin; đường đôi, thành tế bào, bào quan, kiểu truyền tin, cấp độ tổ chức sống, nơi diễn ra hô hấp theo
 // bảng. Hình đọc lại bằng code: vi khuẩn, đường đi của protein tiết, ba cách qua màng, đồ thị bão hoà, đồ thị enzyme theo nhiệt độ, bảng bốn
 // mẫu tế bào, co nguyên sinh, lát khoai tây trong dung dịch sucrose, chuỗi chuyển hoá có ức chế ngược.
-// GDKT&PL (Bài 1–10, trọng tâm Bài 6–10): thuế giá trị gia tăng, thuế thu nhập hai bậc, trả góp, tổng chi phí của các khoản vay, lãi theo
+// GDKT&PL (Bài 1–10, trọng tâm Bài 6–10): thuế giá trị gia tăng, thuế thu nhập hai bậc, trả góp, lãi nhập gốc, tổng chi phí của các khoản vay, lãi theo
 // ngày đổi ra năm, kế hoạch để dành; thuế trực thu và gián thu, mô hình sản xuất kinh doanh, hình thức tín dụng, thời hạn kế hoạch theo bảng.
 // Hình đọc lại: sơ đồ chủ thể, biểu đồ thu chi ngân sách, bảng khoản vay, bảng thu chi. Có OnUp-Book thì các cụm của bảng phải có trong chữ
 // của sách in năm 2026.
@@ -47,7 +47,7 @@ const MON = [
       [CHU_SH[3], [10, 12], "**Chương 3. Trao đổi chất qua màng và truyền tin tế bào**"], [CHU_SH[4], [13, 14], "**Chương 4. Chuyển hoá năng lượng trong tế bào**"]],
     RUT_GON: { [CHU_SH[0]]: TEN_BAI_SH.join(". ") }, KHONG: { 6: /^Thực hành/, 9: /^Thực hành/, 11: /^Thực hành/ },
     NHAC: ["Sinh học 10, Bài 1–14", "bài thực hành", "chỉ kiểm tra đến Bài 12 hoặc Bài 13"] },
-  { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-10", ki: "kt", PHAM_VI: "GDKT&PL: Bài 1–10, trọng tâm Bài 6–10.", RIENG: 12, TRONG_TAM: [2, 3, 4, 5],
+  { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-10", ki: "kt", PHAM_VI: "GDKT&PL: Bài 1–10, trọng tâm Bài 6–10.", RIENG: 13, TRONG_TAM: [2, 3, 4, 5],
     BAI: [[CHU_KT[0], [1, 2], "Chủ đề 1: " + CHU_KT[0]], [CHU_KT[1], [3, 4], "Chủ đề 2: " + CHU_KT[1]], [CHU_KT[2], [5, 6], "Chủ đề 3: " + CHU_KT[2]], [CHU_KT[3], [7], "Chủ đề 4: " + CHU_KT[3]],
       [CHU_KT[4], [8, 9], "Chủ đề 5: " + CHU_KT[4]], [CHU_KT[5], [10], "Chủ đề 6: " + CHU_KT[5]]],
     RUT_GON: {}, KHONG: {}, NHAC: ["Giáo dục kinh tế và pháp luật 10, Bài 1–10", "là số giả định", "cả phần pháp luật (Bài 11–13)"] }
@@ -141,7 +141,7 @@ const SACH_CO = {
     "Lưới nội chất trơn chứa các enzyme", "nhân con", "cầu sinh chất", "Đường phân xảy ra trong tế bào chất", "ở màng trong ti thể", "protein mang khi liên kết với chất cần vận chuyển", "màng thylakoid", "ức chế ngược", "LDL",
     "Quần xã".toLowerCase(), "trung gian như nguyên tử, phân tử, bào quan, mô, cơ quan, hệ cơ quan", "được cấu tạo từ các vi ống", "2 phân tử ATP, ít hơn rất nhiều"],
   "giao-duc-kinh-te-va-phap-luat-10": ["thuế thu nhập doanh nghiệp, thuế thu nhập cá nhân, thuế sử dụng đất", "thuế tiêu thụ đặc biệt, thuế giá trị gia tăng, thuế bảo vệ môi trường", "nhất 5 thành viên chính thức", "ít nhất 3 hợp tác xã", "không vượt quá 50",
-    "nắm giữ trên 50% vốn điều lệ", "không được quyền phát hành cổ phần", "chịu trách nhiệm vô hạn", "quyền biểu quyết ngang nhau", "dưới 3 tháng", "từ 3 đến 6 tháng", "từ 6 tháng trở lên", "Cho vay tín chấp", "Tín dụng thương mại", "Ngân hàng chính sách xã hội",
+    "nắm giữ trên 50% vốn điều lệ", "không được quyền phát hành cổ phần", "Hộ sản xuất kinh doanh", "chịu trách nhiệm vô hạn", "quyền biểu quyết ngang nhau", "dưới 3 tháng", "từ 3 đến 6 tháng", "từ 6 tháng trở lên", "Cho vay tín chấp", "Tín dụng thương mại", "Ngân hàng chính sách xã hội",
     "Quốc hội quyết định dự toán ngân sách nhà nước và phê chuẩn quyết toán", "không hoàn trả trực tiếp", "thị trường lao động", "thị trường quốc tế", "chủ thể trung gian", "Thẻ tín dụng"]
 };
 MON.forEach((m) => {
@@ -391,6 +391,7 @@ const CHECKS = [
     const chi = sum(k), khac = sum(k.slice(0, 4)), mt = can / th, con = thu - mt - khac; coX(q, "= " + vn(chi), "= " + vn(chi - thu), vn(can) + " : " + th + " = " + vn(mt), "= " + vn(khac), "= " + vn(con)); coThang(q, "= " + vn(chi), "= " + vn(chi - thu), "= " + vn(mt), "= " + vn(con)); const [sua] = so(q.q, "phải sửa hết # đồng"); coX(q, "bù đủ " + vn(sua)); } },
   // ---- GDKT&PL, câu riêng ----
   { id: "ktr", has: "Kế hoạch tài chính cá nhân nào sau đây là kế hoạch ngắn hạn", right: (q) => { const d = q.o.filter((o) => loaiHan(soThang(o)) === "ngắn hạn"); assert.equal(d.length, 1); return d[0]; } },
+  { id: "ktr", has: "Cô Nhung gửi ngân hàng 50 triệu đồng", right: (q) => { const [g] = so(q.q, "gửi ngân hàng # triệu đồng"), [l] = so(q.q, "mỗi năm được trả lãi #%"); assert.ok(/cộng vào tiền gốc để tính lãi cho năm sau\. Sau hai năm/.test(q.q)); let t = g; for (let k = 0; k < 2; k++) t += t * l / 100; return Math.round(t * 100) / 100; } },
   { id: "ktr", has: "Mỗi tháng Bảo có 400 000 đồng", right: (q) => { const [m] = so(q.q, "có # đồng tiêu vặt"), [c] = so(q.q, "hai tháng nữa có # đồng"); assert.ok(2 * m < c); coX(q, "2 · " + vn(m) + " = " + vn(2 * m)); return q.o.find((o) => /vượt quá khả năng tài chính/.test(o)); } },
   { id: "ktr", has: "Mỗi tháng anh Toàn có thu nhập", right: (q) => { const [t, p] = so(q.q, "thu nhập # triệu đồng, để dành #%"), [l] = so(q.q, "phải lấy # triệu đồng"), [c] = so(q.q, "có đủ # triệu đồng"), m = t * p / 100; let co = 0, k = 0; while (co < c - 1e-9) { k++; co += m; if (k === 4) { assert.ok(co >= l); co -= l; } } return k; } },
 ];
@@ -667,7 +668,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // Đã xem tay (Phiên N10-ck1-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án: “để tạo
 // đường”, “dùng để tạo” (CO₂, ATP dùng vào việc khác nhau), “liên kết hydrogen” (giữa hai mạch DNA; giữa các phân tử nước), “tế bào chất”, “tế bào
 // không”, “tế bào mất”, “cholesterol” (LDL chở cholesterol trong máu; chất có trong màng, tạo hormone), “người mua và”, “tài sản của” (thành viên hợp
-// danh; hộ kinh doanh), “người chịu thuế” (thuế giá trị gia tăng; thuế thu nhập cá nhân), “công ty trách”, “ty trách nhiệm” (tên hai loại công ty),
+// danh; hộ sản xuất kinh doanh), “người chịu thuế” (thuế giá trị gia tăng; thuế thu nhập cá nhân), “công ty trách”, “ty trách nhiệm” (tên hai loại công ty),
 // “cho nhà nước”, “nhiều hơn số tiền” (bài gợi ý tự luận; quy tắc thu chi).
 const DA_XEM = ["sh2#20 → shr#10: để tạo đường", "sh2#24 → shr#10: dùng để tạo", "sh1#7 → sh1#5: liên kết hydrogen", "sh2#21 → sh1#16: tế bào không", "shr#9 → sh1#20: tế bào chất", "sh2#10 → sh1#20: tế bào chất", "sh2#12 → sh1#20: tế bào chất", "shr#8 → sh2#4: cholesterol", "sh1#16 → sh2#22: tế bào mất", "kt2#2 → ktr#5: người mua và", "kt2#6 → ktr#5: người mua và", "kt1#14 → kt1#12: tài sản của", "kt2#16 → kt1#12: cả tài sản", "kt1#9 → kt2#8: là người chịu", "kt1#9 → kt2#8: người chịu thuế", "kt2#15 → kt2#16: công ty trách", "kt2#15 → kt2#16: ty trách nhiệm", "ktr#2 → kt2#17: cho nhà nước", "kt1#9 → kt2#17: cho nhà nước", "kt1#25 → kt2#23: nhiều hơn số", "kt1#25 → kt2#23: hơn số tiền"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");

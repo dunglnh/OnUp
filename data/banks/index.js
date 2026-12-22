@@ -4048,7 +4048,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân", 10, "ck2"], ["Nền kinh tế và các chủ thể của nền kinh tế", 10, "ck1"],
     ["Thị trường và cơ chế thị trường", 10, "ck1"], ["Ngân sách nhà nước và thuế", 10, "ck1"],
     ["Sản xuất kinh doanh và các mô hình sản xuất kinh doanh", 10, "ck1"],
-    ["Tín dụng và cách sử dụng các dịch vụ tín dụng trong đời sống", 10, "ck1"], ["Lập kế hoạch tài chính cá nhân", 10, "ck1"]
+    ["Tín dụng và cách sử dụng các dịch vụ tín dụng trong đời sống", 11, "ck1"], ["Lập kế hoạch tài chính cá nhân", 10, "ck1"]
   ],
   "10-lichsu.js": [
     ["Văn minh Đông Nam Á thời cổ – trung đại", 16, "gk2 ck2"], ["Văn minh Văn Lang – Âu Lạc", 15, "gk2 ck2"],
