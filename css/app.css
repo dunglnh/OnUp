@@ -162,6 +162,10 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .empty img{width:96px;height:96px}
 .empty h3{font-size:1.125rem}
 .empty .btn{margin-top:4px}
+/* chi tiết kì thi (openEvent): mở hộp thì cuộn tới, chừa thanh trên dính (cao 70px) và thanh tab cố định (cao 63px, thêm mép an toàn
+   dưới); js/app.js đọc hai số này để biết hộp có vừa phần nhìn thấy không (Phiên 9af, L63) */
+#evDetail{scroll-margin:80px 0 14px}
+.tabbed #evDetail{scroll-margin-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 /* lịch của điện thoại (Phiên UX10, X41): nút "Thêm vào lịch điện thoại" ở chi tiết kì thi (#evIcs), thẻ "Nhắc con ôn bài" (#studyRemind) */
 .cal-add{display:flex;flex-direction:column;gap:8px}
 .cal-add .btn,#studyRemind .btn{width:100%;min-height:48px}
@@ -451,12 +455,12 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .qz-key .qz-cell i{font-size:13px;min-height:0}
 .qz-key .qz-cell.cur{box-shadow:0 0 0 1px var(--surface),0 0 0 2px var(--ink)}
 /* bảng câu ở màn kết quả (#qzSheet, Phiên UX11, X42): lưới như bảng số câu; ô đang mở hộp #qzPeek có vòng ngoài như ô đang làm;
-   hộp #qzPeek kiểu .report-box ngay dưới lưới (câu hỏi, đáp án màu ok, lời giải, link báo câu sai) */
+   hộp #qzPeek kiểu .report-box ngay dưới lưới (câu hỏi, đoạn đọc, hình, đáp án, lời giải, link báo câu sai: thân chung với .rv-body);
+   hộp dài hơn màn hình thì cuộn tới đầu hộp, không nằm dưới thanh trên dính */
 .qz-sheet .qz-cell[aria-expanded="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
-.qz-peek{margin-top:0;overflow-wrap:anywhere}
+.qz-peek{margin-top:0;overflow-wrap:anywhere;scroll-margin:80px 0 14px}
 .qz-peek>.row{flex-wrap:nowrap}
 .qz-peek>.row>b{min-width:0}
-.qz-peek b.ans{color:var(--ok)}
 .qz-recap h2{font-size:1.25rem;margin:0}
 .qz-recap p{margin:0}
 /* đề thi thử làm ra giấy (Phiên UX18, X56): trang cả đề (renderAll; khung W1, W2): thẻ đầu trang, mỗi bài một .panel.all-part (tên bài,
@@ -528,7 +532,8 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 /* nút "Ôn 10 câu: <chủ đề>" ở chủ đề cần ôn thêm của màn kết quả (#qzTopics, Phiên UX14, X48): xuống dòng khi hẹp, chữ dài thì xuống dòng trong nút */
 .qz-go{display:flex;flex-wrap:wrap;gap:8px}
 .qz-go .btn{text-align:left;justify-content:flex-start;max-width:100%;overflow-wrap:anywhere}
-/* Câu cần xem lại thu gọn (UX1): dòng summary là câu hỏi và câu trả lời sai, bấm mới mở đáp án, lời giải, link báo câu sai. */
+/* Câu cần xem lại thu gọn (UX1): dòng summary là câu hỏi và câu trả lời sai (4 ý, nối cột: số ý đúng), bấm mới mở đoạn đọc, hình, đáp án,
+   lời giải, link báo câu sai. Đáp án (b.ans) màu ok; danh sách ý, cặp, thứ tự (.rv-its; Phiên 9af, L64): dấu ✓ ✗ (.rv-mk) một cột bên trái. */
 .review{display:flex;flex-direction:column;gap:12px}
 .rv{border-left:4px solid var(--bad);padding:0 0 0 12px;display:block;overflow-wrap:anywhere;scroll-margin-top:96px} /* bảng câu (X42) cuộn tới câu: không nằm dưới thanh trên dính */
 .rv>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
@@ -537,8 +542,17 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .rv>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .rv[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
 .rv-n{font-weight:700;color:var(--muted)}
-.rv-body{display:flex;flex-direction:column;gap:3px;padding:0 0 8px}
-.rv b{color:var(--ok)} .rv s{color:var(--bad)}
+.rv-body{display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px 0 8px}
+:is(.rv-body,.qz-peek)>.expl{margin-top:0}
+:is(.rv,.qz-peek) b.ans{color:var(--ok)}
+.rv s{color:var(--bad)}
+.rv-its{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rv-its li{display:flex;gap:8px;align-items:flex-start}
+.rv-its li>span{flex:1;min-width:0}
+.rv-its .small{display:block}
+.rv-mk{flex:none;width:1em;font-style:normal;font-weight:700;text-align:center}
+.rv-mk.ok{color:var(--ok)} .rv-mk.bad{color:var(--bad)}
+:is(.rv-body,.qz-peek)>.ord-ans{margin:0}
 /* dạng câu mới (js/quiz.js): đoạn đọc dùng chung (thu gọn được, dài thì cuộn trong khung), hình SVG, đúng/sai 4 ý,
    trả lời bằng số, nối cột, sắp xếp, tự luận tự chấm. Mọi thao tác là chạm, nút cao ít nhất 44px. */
 .psg{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:var(--r);min-width:0}

@@ -1093,6 +1093,45 @@ async function run(browser, scheme) {
   be.T.families = be.T.families.filter((f) => f.id !== subjFam.id); be.users.delete(subjUser.id);
   for (const [t, uid] of be.tokens) if (uid === subjUser.id) be.tokens.delete(t);
 
+  /* ---- con lớp 9 đang tự chấm thì đóng trang (Phiên 9af, L60). Tài khoản tạo thẳng trong máy chủ giả như tài khoản cũ ở trên, xóa khi xong. An
+     nộp "Toán 9 · Thi thử vào 10 · Đề 1" (đề làm ra giấy), chấm bài 1 rồi đóng trang: máy chủ chưa có kết quả nào. Mở trang mới (máy đã ghi nhớ
+     đăng nhập), chọn An: Hôm nay có "Chấm tiếp còn 6 bài"; mở ra là bài 2/7, tổng tạm tính như trước. Chấm nốt rồi lưu: máy chủ nhận đúng một
+     kết quả "self", t = 40, số giây lúc nộp; "Chấm tiếp" không còn. ---- */
+  const markUser = be.addUser("nha.an@" + LOGIN_DOMAIN, "mat-khau-an-2026");
+  const markFam = { id: nodeCrypto.randomUUID(), auth_user_id: markUser.id, username: "nha.an", display_name: "Nhà An", school_year: "2026–2027", seed_banks_seen: SEED_BANK_IDS.slice(), seed_events_seen: [],
+    plan: "free", plan_until: null, must_change_password: false, status: "active", created_at: new Date(Date.now() + be.clock).toISOString(), last_seen_at: null };
+  be.T.families.push(markFam);
+  const markDev = await device(); let qm = await markDev.newPage();
+  const anRows = () => { const an = be.T.profiles.find((x) => x.family_id === markFam.id && x.name === "An"); return an ? be.T.results.filter((x) => x.profile_id === an.id) : []; };
+  // chấm bài đang hiện: mức cao nhất ở mọi ý
+  const markPart = () => qm.$$eval("#qzMark .rb-b", (gs) => gs.forEach((g) => g.lastElementChild.click()));
+  await qm.goto(BASE + "/"); await qm.waitForSelector("#loginForm");
+  await qm.fill("#lUser", "nha.an"); await qm.fill("#lPass", "mat-khau-an-2026"); await qm.check("#lRemember"); await qm.click("#lGo"); await qm.waitForSelector("#kids"); await wait(qm, 300);
+  await qm.goto(BASE + "/#/admin/user/new?role=student"); await qm.waitForSelector("#uForm");
+  await qm.fill("#uName", "An"); await qm.selectOption("#uGrade", "9"); await qm.fill("#uClass", "9A2"); await qm.click("#uForm [type=submit]"); await qm.waitForSelector("#kids a.kid");
+  await until(qm, () => be.T.profiles.some((x) => x.family_id === markFam.id));
+  await qm.click("#letStudy"); await qm.waitForSelector(WHO); await tile(qm, "An"); await qm.waitForSelector("text=Chào An");
+  await qm.goto(BASE + "/#/quiz/toan9-vao10-de1"); await qm.waitForSelector("#qExam"); await qm.click("#qExam"); await qm.waitForSelector("#qzAllDone"); await wait(qm, 1200);
+  await qm.click("#qzAllDone"); await qm.waitForSelector("#qzYes"); await qm.click("#qzYes"); await qm.waitForSelector("#qzMark");
+  await markPart(); await qm.click("#qzMarkNext"); await wait(qm, 100);
+  c.l60 = { head: await text(qm, "#qzMarkHead"), total: await text(qm, "#qzTotal"), before: anRows().length };
+  await qm.close(); qm = await markDev.newPage();
+  await qm.goto(BASE + "/"); await qm.waitForSelector(WHO); await tile(qm, "An"); await qm.waitForSelector("#todayResume"); await wait(qm, 200);
+  c.l60.today = [await text(qm, "#today h1 + p"), await text(qm, "#todayResume")].join(" | ");
+  await shot(qm, "c15e-cham-tiep");
+  await qm.click("#todayResume"); await qm.waitForSelector("#qzMark"); await wait(qm, 100);
+  c.l60.again = [await text(qm, "#qzMarkHead"), await text(qm, "#qzTotal")].join(" | "); c.l60.none = anRows().length;
+  await shot(qm, "c15f-dang-cham");
+  for (let k = 1; k < 7; k++) { await markPart(); if (k < 6) { await qm.click("#qzMarkNext"); await wait(qm, 60); } }
+  await qm.click("#qzSelfSave");
+  c.l60.sent = await until(qm, () => anRows().length === 1); await wait(qm, 400);
+  c.l60.rows = anRows().map((x) => [x.ref_id, x.mode, +x.r, +x.t, x.s > 0].join());
+  await qm.click("#qzHome"); await qm.waitForSelector("text=Chào An"); await wait(qm, 100); c.l60.left = !!(await qm.$("#todayResume"));
+  await markDev.close();
+  be.T.results = be.T.results.filter((x) => x.family_id !== markFam.id); be.T.profiles = be.T.profiles.filter((x) => x.family_id !== markFam.id); be.T.exam_events = be.T.exam_events.filter((x) => x.family_id !== markFam.id);
+  be.T.families = be.T.families.filter((f) => f.id !== markFam.id); be.users.delete(markUser.id);
+  for (const [t, uid] of be.tokens) if (uid === markUser.id) be.tokens.delete(t);
+
   /* ---- service worker: đã cài và điều khiển trang; gọi Supabase, Cloudflare, CDN rồi tải lại trang ---- */
   await swControl(q, "#loginForm");
   await q.evaluate(() => Promise.all(["https://fake.supabase.co/rest/v1/families?select=*", "https://challenges.cloudflare.com/turnstile/v0/api.js",
@@ -1207,6 +1246,8 @@ async function run(browser, scheme) {
     banks: [...document.querySelectorAll("#rpBank option")].map((o) => o.textContent).join(), count: document.querySelector("#rpCount").textContent, file: /data\/banks\/4-toan\.js · toan4-ck1-de1 · mã câu/.test(document.querySelector("#rpList").textContent),
     reasons: /Đáp án sai · “Đáp án phải là 6 080/.test(document.querySelector("#rpList").textContent) && /Câu hỏi khó hiểu/.test(document.querySelector("#rpList").textContent) }));
   const st0 = await rpState();
+  // L61 (Phiên 9af): các khối của tab cách nhau như ở tab khác (trước đó dính liền nhau, 0px); khối rỗng không tính
+  ad.rpGaps = await a.evaluate(() => { const k = [...document.querySelector("#rpBody").children].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0); return k.slice(1).map((r, i) => Math.round(r.top - k[i].bottom)); });
   await shot(a, "c23-admin-cau-bi-bao");
   // UX28 (M5): nút chính “Chép cho phiên sửa đề” chép mọi câu Mới đang lọc: mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu
   ad.ux28 = { copyBtn: await a.$eval("#rpCopy", (b) => b.className + " | " + b.textContent + " | " + document.querySelector("#rpNew").textContent) };
@@ -1400,10 +1441,10 @@ async function run(browser, scheme) {
       /đăng nhập lại để gửi/.test(c.ux6.expiredBar.toast) && c.ux6.expiredBar.server && c.ux6.expiredBar.sent,
     "UX2: khu phụ huynh có ba mục Các con · Lịch thi · Cài đặt; thanh trên không có nút Lịch thi, #/calendar về tab Lịch thi; thêm hồ sơ xong về Các con": c.ux2.tabs === "Các con*,Lịch thi,Cài đặt" && !c.ux2.topCal
       && /^Bắt đầu trong 3 bước/.test(c.ux2.empty) && c.ux2.afterAdd === "#/admin/overview" && c.ux2.calRedirect === "#/admin/events",
-    "UX2: tab Các con: mỗi con một thẻ (chưa có bài: 0 bài · – · 0 (UX12, X44); kì thi gần nhất còn N ngày · chưa ôn …), không có ô số liệu trùng ý; thẻ có bài hôm nay ghi số bài, điểm hôm nay":
-      /^#\/child\/\S+ 0 bài hôm nay\|– điểm TB tuần\|0 chuỗi ngày Kiểm tra giữa học kì I còn \d+ ngày · chưa ôn Toán, Tiếng Việt; #\/child\/\S+ 0 bài hôm nay\|– điểm TB tuần\|0 chuỗi ngày Kiểm tra giữa học kì I còn \d+ ngày · chưa ôn Toán, Ngữ văn, Tiếng Anh và 5 môn khác$/.test(c.ux2.kids.cards)
+    "UX2: tab Các con: mỗi con một thẻ (chưa có bài: 0 bài · – · 0 (UX12, X44); kì thi gần nhất còn N ngày · tuần này chưa ôn …), không có ô số liệu trùng ý; thẻ có bài hôm nay ghi số bài, điểm hôm nay":
+      /^#\/child\/\S+ 0 bài hôm nay\|– điểm TB tuần\|0 chuỗi ngày Kiểm tra giữa học kì I còn \d+ ngày · tuần này chưa ôn Toán, Tiếng Việt; #\/child\/\S+ 0 bài hôm nay\|– điểm TB tuần\|0 chuỗi ngày Kiểm tra giữa học kì I còn \d+ ngày · tuần này chưa ôn Toán, Ngữ văn, Tiếng Anh và 5 môn khác$/.test(c.ux2.kids.cards)
       && !c.ux2.kids.extraStats && c.ux2.kids.h2 === "Khu phụ huynh" && c.ux2.kids.count === "2/5 hồ sơ" && c.ux2.kids.add && /^Bấm vào thẻ của con/.test(c.ux2.kids.hint)
-      && /^2 bài hôm nay\|\d+(,\d+)? điểm hôm nay\|1 chuỗi ngày Kiểm tra giữa học kì I còn \d+ ngày · chưa ôn Tiếng Việt$/.test(c.ux2.binCard),
+      && /^2 bài hôm nay\|\d+(,\d+)? điểm hôm nay\|1 chuỗi ngày Kiểm tra giữa học kì I còn \d+ ngày · tuần này chưa ôn Tiếng Việt$/.test(c.ux2.binCard),
     "UX2: tab Lịch thi: khối của các con (Lớp 4 · Bin, Lớp 6 · Na), gom theo tháng; kì thi dự kiến có nút “Trường đã báo lịch? Sửa ngày” (≥ 44px), kì khác có “Sửa ngày, bài ôn”":
       c.ux2.cal.tabs === "Các con,Lịch thi*,Cài đặt / Cả hai khối*,Lớp 4 · Bin,Lớp 6 · Na" && c.ux2.cal.fix === "Trường đã báo lịch? Sửa ngày" && c.ux2.cal.fixH >= 44 && c.ux2.cal.tent && c.ux2.cal.edit === "#/admin/event/ioe-truong"
       && c.ux2.cal.months >= 6 && c.ux2.cal.only46 && c.ux2.cal.n === c.ux2.cal.shown && c.ux2.cal.all > c.ux2.cal.shown && !c.ux2.cal.hidden && c.ux2.cal.kg === "Khai giảng năm học 2026–2027 · Lớp " + ON.join(", ") && c.ux2.calG6,
@@ -1523,6 +1564,7 @@ async function run(browser, scheme) {
     "admin: đặt lại mật khẩu, khóa, mở khóa, xóa (gõ đúng tên đăng nhập mới xóa được)": /8–72/.test(ad.shortPw) && ad.reset && ad.lock && ad.unlock && ad.delOff && ad.delOn && ad.deleted,
     "admin: nhật ký thao tác (mới nhất trước, ai làm) và nhật ký của từng tài khoản": ad.actor && ad.accLog === "Mở khóa,Khóa tài khoản,Tạo tài khoản"
       && ad.log === "Mở khóa · nha.bin | Xóa tài khoản · nha.tom | Khóa tài khoản · nha.tom | Đặt lại mật khẩu · nha.tom | Tạo tài khoản · nha.tom | Tạo tài khoản · nha.na | Khóa tài khoản · nha.bin | Tạo tài khoản · nha.bin",
+    "admin: tab Câu bị báo: các khối cách nhau từ 10px (L61)": ad.rpGaps.length >= 3 && ad.rpGaps.every((x) => x >= 10),
     "admin: tab Câu bị báo (gom theo câu, đếm số lần, lọc theo đề và trạng thái, Đã sửa… / Giữ nguyên / Mở lại)": ad.reports.st0.stats === "2 câu chưa xử lí | 2 câu bị báo | 2 lượt báo"
       && ad.reports.st0.rows.length === 2 && ad.reports.st0.rows.every((r) => /^Toán 4 · Cuối kì I · Đề 1 · Mới · Đã sửa…\/Giữ nguyên$/.test(r)) && ad.reports.st0.banks === "Mọi đề,Toán 4 · Cuối kì I · Đề 1"
       && ad.reports.st0.count === "2 câu" && ad.reports.st0.file && ad.reports.st0.reasons
@@ -1575,6 +1617,9 @@ async function run(browser, scheme) {
     "UX27 (X83): Lịch thi (khu phụ huynh, tab Lịch thi của con) ghi “Năm học 2026–2027” theo lịch mặc định, không theo năm học lưu trên máy chủ":
       !!c.ux27.year && /^Năm học 2026–2027\. Kì thi “Dự kiến”/.test(c.ux27.year.line) && c.ux27.year.stored === "2025–2026"
       && c.ux27.kidYear === "Lịch thi lớp 4 | Năm học 2026–2027. Ngày dự kiến sẽ đổi khi trường báo lịch.",
+    "L60: con lớp 9 đóng trang khi đang tự chấm đề thi thử, mở lại vẫn “Chấm tiếp” được; lưu xong máy chủ nhận đúng một kết quả":
+      c.l60.head === "Chấm bài: Bài 2 (1 điểm) · 2/7 bài" && c.l60.before === 0 && c.l60.today === "Bạn đã nộp bài, còn 6/7 bài chưa chấm. | Chấm tiếp còn 6 bài"
+      && c.l60.again === `${c.l60.head} | ${c.l60.total}` && c.l60.none === 0 && c.l60.sent && c.l60.rows.join("|") === "toan9-vao10-de1,self,40,40,true" && !c.l60.left,
     "U1: nút xem mật khẩu, mã PIN, mã mở nhanh (lPass, pwNew, pwNew2, pwIn, uPin, pwOld, qcNew, pinIn, outPw, adPass): hiện, ẩn, giữ giá trị và focus; gửi form, xóa hết ô thì ẩn lại": rv.length === 0,
     "hình hải cẩu (22/10/2026): chọn là lưu lên máy chủ (hai-cau-con); đầu trang, thanh trên, ô hồ sơ ở “Ai đang học?” vẽ hình; bộ chọn có 6 hải cẩu có tên đọc":
       !!c.art && c.art.head && c.art.top && c.art.seals === 6 && c.art.server && c.art.tile,

@@ -705,7 +705,7 @@
     fixOpen = null;
     view.innerHTML = `<div class="stack">${tabs("#/reports")}
       <div><h1>Câu bị báo</h1><p class="muted">Học sinh, phụ huynh bấm “Báo câu này sai” khi làm bài. Chép câu mới cho phiên sửa đề. Pull Request sửa câu đã gộp vào main thì bấm “Đã sửa” và ghi số PR; câu đúng rồi thì “Giữ nguyên”.</p></div>
-      <div id="rpBody"><p class="small muted">Đang tải…</p></div></div>`;
+      <div id="rpBody" class="stack"><p class="small muted">Đang tải…</p></div></div>`;
     wireGo();
     loadReports().then(drawReports, (e) => { if (!handled(e)) $("#rpBody").innerHTML = `<div class="fb bad" id="rpErr">${esc(e.message)}</div>`; });
   }
@@ -745,7 +745,7 @@
         <label class="field"><span>Trạng thái</span><select id="rpSt">${[["new", "Mới"], ["fixed", "Đã sửa"], ["rejected", "Giữ nguyên"], ["all", "Tất cả"]].map(([k, t]) => `<option value="${k}" ${rpFilter.st === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       </div>
       <div class="row"><button class="btn main" id="rpCopy"${fresh.length ? "" : " disabled"}>Chép cho phiên sửa đề</button><span class="small muted" id="rpNew">${fresh.length ? fresh.length + " câu mới" : "Không có câu mới"}</span></div>
-      <p class="small muted" id="rpCount" aria-live="polite">${reports.length ? (list.length === groups.length ? groups.length + " câu" : "Thấy " + list.length + "/" + groups.length + " câu") : ""}</p>
+      <p class="small muted" id="rpCount" aria-live="polite"${reports.length ? "" : " hidden"}>${reports.length ? (list.length === groups.length ? groups.length + " câu" : "Thấy " + list.length + "/" + groups.length + " câu") : ""}</p>
       ${!reports.length ? `<div class="panel muted">Chưa có câu nào bị báo.</div>` : list.length ? `<div class="list" id="rpList">${list.map(rpRow).join("")}</div>` : `<div class="panel muted">Không có câu nào khớp.</div>`}
       <div class="row"><button class="btn ghost sm" id="rpReload">Tải lại</button></div>`;
     $("#rpBank").onchange = () => { rpFilter.bank = $("#rpBank").value; fixOpen = null; drawReports(); };
