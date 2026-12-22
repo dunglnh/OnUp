@@ -8536,7 +8536,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        "Bắt đầu lại từ đầu? Phần tự chấm chưa lưu sẽ bị bỏ.". Mở lại: "… 6/7 bài", tổng tạm tính, thời gian như trước khi rời, không bật chế độ
        tập trung. Chấm đủ 7 bài mà chưa lưu: "Bạn đã chấm xong 7/7 bài, chưa lưu điểm tự chấm.". "Lưu điểm tự chấm": một kết quả "self" (điểm
        nhân 4, t = 40, s là số giây lúc nộp), không còn lượt giữ, Hôm nay không còn "Chấm tiếp".
-     - "Ngữ văn 9 · Thi thử vào 10 · Đề 2" (có phần app chấm): mở lại hai lần vẫn một kết quả "exam"; "Làm lại cả đề" khi chưa lưu thì hỏi
+     - "Ngữ văn 9 · Thi thử vào 10 · Đề 2" (có phần app chấm): mở lại hai lần vẫn một kết quả "exam"; bỏ qua bài 1, chấm bài 2 rồi về trang
+       chính: "còn 1/2 bài chưa chấm", mở lại thì ở bài 1 (khối chấm chỉ có nút sang bài sau); "Làm lại cả đề" khi chưa lưu thì hỏi
        (#qzAgainAsk), "Thôi" giữ lượt đang chấm, đồng ý thì sang lượt mới.
      - L62: kì tự thêm có #evNone "Chưa có bài ôn cho kì này.", không có #evPractice. L63: ck1-l4, ck2-l4 (Bin), ck1-l10 (Linh), tn-thpt-2027
        (Tú) ở 360 × 740 và 390 × 844: điểm giữa link #evPractice là chính link đó (không nằm dưới thanh tab, thanh trên), đầu hộp ở dưới
@@ -8695,6 +8696,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       await p.click(from); await p.waitForSelector("#qzMark"); await p.waitForTimeout(100);
       v.same.push(!!big && (await txt(".score")) === big); v.saved.push(JSON.stringify(await saved(UAT_MIX)));
     }
+    await p.click("#qzMarkNext"); await p.waitForTimeout(60); await markPart(); v.skip = [await txt("#qzMarkHead"), await kept(UAT_MIX)]; // bỏ qua bài 1, chấm bài 2
+    await p.click("#qzHome"); await p.waitForSelector("#todayResume"); v.skip.push(await txt("#today h1 + p"));
+    await p.click("#todayResume"); await p.waitForSelector("#qzMark"); await p.waitForTimeout(100); v.skip.push(await txt("#qzMarkHead"), await kept(UAT_MIX));
     await p.click("#qzAgain"); await p.waitForSelector("#qzAgainAsk"); v.ask = await txt("#qzAgainAsk"); await check("hỏi khi làm lại cả đề");
     await p.click("#qzAgainNo"); v.no = [await has("#qzAgainAsk"), await has("#qzMark"), await kept(UAT_MIX)].join("|");
     await p.click("#qzAgain"); await p.waitForSelector("#qzAgainYes"); await p.click("#qzAgainYes"); await p.waitForSelector(".qcard"); v.yes = [await txt("#qzProg"), await kept(UAT_MIX)].join("|");
@@ -8810,7 +8814,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.open === `Chấm tiếp | ${LEFT}` && r.restart === "Bắt đầu lại từ đầu? Phần tự chấm chưa lưu sẽ bị bỏ." && r.all === "Bạn đã chấm xong 7/7 bài, chưa lưu điểm tự chấm. | Chấm tiếp chưa lưu điểm"
       && r.saved.length === 1 && r.saved[0][0] === "self" && r.saved[0][1] === r.want[0] && r.want[0] < 40 && r.saved[0][2] === 40 && r.saved[0][3] >= 73 * 60 && r.saved[0][3] < 75 * 60 && r.keptEnd === "" && !r.todayEnd
       && v.answered && one.length === 1 && one[0][0] === "exam" && v.saved.length === 3 && v.saved.every((x) => x === v.saved[0]) && v.same.length === 2 && v.same.every(Boolean)
-      && v.ask.startsWith("Làm lại cả đề? Phần tự chấm chưa lưu sẽ bị bỏ.") && v.no === "false|true|exam|0|0/2" && v.yes === "Câu 1/9|";
+      && v.skip.length === 5 && v.skip[0].endsWith(" · 2/2 bài") && v.skip[3].endsWith(" · 1/2 bài") && [v.skip[1], v.skip[2], v.skip[4]].join(" ") === "exam|1|1/2 Bạn đã nộp bài, còn 1/2 bài chưa chấm. exam|0|1/2"
+      && v.ask.startsWith("Làm lại cả đề? Phần tự chấm chưa lưu sẽ bị bỏ.") && v.no === "false|true|exam|0|1/2" && v.yes === "Câu 1/9|";
     const seen = (o, lang) => !o.bad.length && !o.vi.length && o.shut && o.mt === SAY[lang].cols.split("|").map((x) => "group:" + x).join("|") && o.need === SAY[lang].need && o.done === SAY[lang].done
       && ["tf4", "match", "order"].every((t) => new RegExp(`:${t}:part`).test(o.plan)) && o.rv >= 6;
     const review = seen(r.mix, "vi") && seen(r.eng, "en") && ["tf4", "match", "order"].every((t) => r.mix.plan.includes(t + ":right")) && r.mix.peek >= 3 && r.toggle === "Mở ra|Thu gọn" && r.psgText;

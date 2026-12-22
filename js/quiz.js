@@ -1589,6 +1589,10 @@
       const groupDone = (g) => g.list.every((i) => selfSum(i));
       const markedN = () => groups.filter(groupDone).length;
       let mk = atMark ? Math.min(R.mark, groups.length - 1) : 0, mkSaved = null; // bài đang chấm; điểm tự chấm đã lưu ({got, max})
+      // mở lại mà từ bài đó trở đi đã chấm hết, chỉ còn bài bỏ qua ở trước: mở bài bỏ qua đầu tiên (khối này chỉ có nút sang bài sau), để
+      // "Chấm tiếp còn 2 bài" không mở ra một bài đã chấm rồi hết đường về hai bài đó
+      const skipped = groups.findIndex((g) => !groupDone(g));
+      if (atMark && skipped >= 0 && groups.slice(mk).every(groupDone)) mk = skipped;
       /* Giữ lượt đang chấm (Phiên 9af, L60): nộp bài rồi thì lượt dở thành lượt đang chấm: state như snap() (used: số giây lúc nộp) thêm mark
          (bài đang chấm, đếm từ 0), marks [số bài đã chấm đủ mọi ý, số bài] (cho thẻ "Chấm tiếp" của app, không phải tải câu hỏi), prev (lần
          trước cùng đề). Lưu khi vẽ mỗi bài (nộp bài, sang bài, mở lại) và mỗi lần chọn mức; "Lưu điểm tự chấm" xong thì bỏ (dropMark). Nên
