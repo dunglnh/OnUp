@@ -3203,6 +3203,14 @@ window.ONTAP_SEED_BANKS = [
   /* Vật lí 10 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34: ôn moment lực, Chương IV; trọng tâm Chương V Động lượng, Chương VI Chuyển động tròn đều, Chương VII Biến dạng của vật rắn. Áp suất chất lỏng; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Vật lí 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Chương V 6 câu, Chương VI 6 câu, Chương VII 6 câu (chủ đề mới theo tên chương). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Động lượng): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli10-ck2-de1", title: "Vật lí 10 · Cuối năm · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   { id: "vatli10-ck2-de2", title: "Vật lí 10 · Cuối năm · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  /* Vật lí, Hoá học 10 · Kiểm tra cuối học kì I (Kết nối tri thức; Vật lí Bài 1–20, Hoá học Bài 1–13) */
+  { id: "vatli10-ck1-de1", title: "Vật lí 10 · Cuối kì I · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-ck1-de2", title: "Vật lí 10 · Cuối kì I · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-ck1-ngau-nhien", title: "Vật lí 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
+    pool: { from: ["vatli10-ck1-de1", "vatli10-ck1-de2"], matrix: {
+      "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo": [1, 1, 1],
+      "Độ dịch chuyển và quãng đường đi được. Tốc độ và vận tốc": [2, 1, 1], "Chuyển động biến đổi. Sự rơi tự do. Chuyển động ném": [2, 1, 2],
+      "Tổng hợp và phân tích lực. Cân bằng lực. Ba định luật Newton": [3, 2, 1], "Trọng lực và lực căng. Lực ma sát. Lực cản và lực nâng": [2, 3, 2] } } },
   { id: "vatli10-ck2-ngau-nhien", title: "Vật lí 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
     pool: { from: ["vatli10-ck2-de1", "vatli10-ck2-de2"], matrix: {
       "Moment lực. Cân bằng của vật rắn": [1, 1, 0], "Năng lượng. Công cơ học. Công suất": [1, 0, 1],
@@ -3218,6 +3226,13 @@ window.ONTAP_SEED_BANKS = [
   /* Hoá học 10 · Kiểm tra cuối năm (Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22: ôn phản ứng oxi hoá – khử, năng lượng hoá học; trọng tâm tốc độ phản ứng, nhóm halogen; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Hoá học 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 19, Bài 21, Bài 22 mỗi bài 6 câu (chủ đề mới theo tên bài; bài ôn tập chương không có chủ đề riêng). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tốc độ phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "hoahoc10-ck2-de1", title: "Hóa học 10 · Cuối năm · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-ck2-de2", title: "Hóa học 10 · Cuối năm · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-ck1-de1", title: "Hóa học 10 · Cuối kì I · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-ck1-de2", title: "Hóa học 10 · Cuối kì I · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-ck1-ngau-nhien", title: "Hóa học 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
+    pool: { from: ["hoahoc10-ck1-de1", "hoahoc10-ck1-de2"], matrix: {
+      "Cấu tạo nguyên tử": [2, 1, 1], "Cấu tạo của bảng tuần hoàn các nguyên tố hoá học": [1, 1, 1],
+      "Xu hướng biến đổi tính chất. Định luật tuần hoàn": [1, 2, 1], "Quy tắc octet. Liên kết ion": [2, 2, 1], "Liên kết cộng hoá trị": [3, 1, 2],
+      "Liên kết hydrogen và tương tác van der Waals": [1, 1, 1] } } },
   { id: "hoahoc10-ck2-ngau-nhien", title: "Hóa học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
     pool: { from: ["hoahoc10-ck2-de1", "hoahoc10-ck2-de2"], matrix: {
       "Số oxi hoá": [1, 0, 0], "Phản ứng oxi hoá – khử": [1, 1, 0], "Phản ứng toả nhiệt, phản ứng thu nhiệt": [1, 1, 0],
@@ -4006,7 +4021,10 @@ window.ONTAP_SEED_TOPICS = {
   "10-hoahoc.js": [
     ["Số oxi hoá", 14, "gk2 ck2"], ["Phản ứng oxi hoá – khử", 18, "gk2 ck2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 16, "gk2 ck2"],
     ["Tính biến thiên enthalpy của phản ứng", 15, "gk2 ck2"], ["Tốc độ phản ứng", 11, "ck2"], ["Nhóm halogen", 12, "ck2"],
-    ["Hydrogen halide. Muối halide", 12, "ck2"]
+    ["Hydrogen halide. Muối halide", 12, "ck2"], ["Cấu tạo nguyên tử", 11, "ck1"],
+    ["Cấu tạo của bảng tuần hoàn các nguyên tố hoá học", 10, "ck1"], ["Xu hướng biến đổi tính chất. Định luật tuần hoàn", 11, "ck1"],
+    ["Quy tắc octet. Liên kết ion", 11, "ck1"], ["Liên kết cộng hoá trị", 12, "ck1"],
+    ["Liên kết hydrogen và tương tác van der Waals", 10, "ck1"]
   ],
   "10-ktpl.js": [
     ["Khái niệm, đặc điểm và vai trò của pháp luật", 12, "gk2 ck2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 14, "gk2 ck2"],
@@ -4059,7 +4077,11 @@ window.ONTAP_SEED_TOPICS = {
   "10-vatli.js": [
     ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
     ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
-    ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"]
+    ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"],
+    ["Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", 10, "ck1"],
+    ["Độ dịch chuyển và quãng đường đi được. Tốc độ và vận tốc", 11, "ck1"], ["Chuyển động biến đổi. Sự rơi tự do. Chuyển động ném", 12, "ck1"],
+    ["Tổng hợp và phân tích lực. Cân bằng lực. Ba định luật Newton", 12, "ck1"],
+    ["Trọng lực và lực căng. Lực ma sát. Lực cản và lực nâng", 15, "ck1"]
   ],
   "11-congnghe.js": [
     ["An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", 13, "gk2 ck2"], ["Giới thiệu chung về cơ khí động lực", 12, "gk2 ck2"],
