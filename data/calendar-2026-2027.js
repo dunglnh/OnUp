@@ -133,7 +133,7 @@
   { id: "ck1-l11", title: "Kiểm tra cuối học kì I", kind: "dinh-ki", grades: [11],
     start: "2026-12-21", end: "2027-01-08", tentative: true, subjects: MON_THPT,
     scope: "Toán: Bài 1–17, trọng tâm Bài 10–17. Ngữ văn: Bài 1–5, trọng tâm Bài 3–5. Tiếng Anh: Units 1–5, trọng tâm Units 4–5. Vật lí: Bài 1–14, trọng tâm Bài 8–14. Hoá học: Bài 1–13, trọng tâm Bài 10–13. Sinh học: Bài 1–13, trọng tâm Bài 8–13. GDKT&PL: Bài 1–8, trọng tâm Bài 5–8. Lịch sử, Địa lí, Tin học, Công nghệ: Học kì I, theo đề cương của trường.",
-    modules: [], banks: ["toan11-ck1-de1", "toan11-ck1-de2", "toan11-ck1-ngau-nhien"] },
+    modules: [], banks: ["toan11-ck1-de1", "toan11-ck1-de2", "toan11-ck1-ngau-nhien", "van11-ck1-de1", "van11-ck1-de2", "van11-ck1-ngau-nhien"] },
   { id: "ck1-l4", title: "Kiểm tra cuối học kì I", kind: "dinh-ki", grades: [4],
     start: "2026-12-28", end: "2027-01-08", tentative: true,
     subjects: MON_TH_CK,
