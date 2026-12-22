@@ -3245,6 +3245,13 @@ window.ONTAP_SEED_BANKS = [
       "Chu kì tế bào và nguyên phân": [2, 2, 2], "Giảm phân": [2, 3, 1], "Công nghệ tế bào": [2, 1, 2], "Sinh học vi sinh vật": [4, 2, 2] } } },
   { id: "sinhhoc10-ck2-de1", title: "Sinh học 10 · Cuối năm · Đề 1", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
   { id: "sinhhoc10-ck2-de2", title: "Sinh học 10 · Cuối năm · Đề 2", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  /* Sinh học 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Bài 1–14) */
+  { id: "sinhhoc10-ck1-de1", title: "Sinh học 10 · Cuối kì I · Đề 1", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-ck1-de2", title: "Sinh học 10 · Cuối kì I · Đề 2", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js" },
+  { id: "sinhhoc10-ck1-ngau-nhien", title: "Sinh học 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
+    pool: { from: ["sinhhoc10-ck1-de1", "sinhhoc10-ck1-de2"], matrix: {
+      "Sinh học và phương pháp nghiên cứu. Các cấp độ tổ chức sống": [1, 1, 1], "Thành phần hoá học của tế bào": [2, 1, 1],
+      "Cấu trúc tế bào": [2, 1, 1], "Trao đổi chất qua màng và truyền tin tế bào": [3, 2, 2], "Chuyển hoá năng lượng trong tế bào": [2, 3, 2] } } },
   { id: "sinhhoc10-ck2-ngau-nhien", title: "Sinh học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Sinh học", minutes: 45, n: 25, file: "10-sinhhoc.js",
     pool: { from: ["sinhhoc10-ck2-de1", "sinhhoc10-ck2-de2"], matrix: {
       "Chu kì tế bào và nguyên phân": [1, 0, 1], "Giảm phân": [1, 1, 1], "Công nghệ tế bào": [1, 0, 0], "Sinh học vi sinh vật": [2, 2, 2],
@@ -3257,6 +3264,14 @@ window.ONTAP_SEED_BANKS = [
       "Thực hiện pháp luật": [3, 3, 1], "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam": [2, 3, 2] } } },
   { id: "ktpl10-ck2-de1", title: "GDKT&PL 10 · Cuối năm · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
   { id: "ktpl10-ck2-de2", title: "GDKT&PL 10 · Cuối năm · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  /* GDKT&PL 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Bài 1–10) */
+  { id: "ktpl10-ck1-de1", title: "GDKT&PL 10 · Cuối kì I · Đề 1", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-ck1-de2", title: "GDKT&PL 10 · Cuối kì I · Đề 2", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js" },
+  { id: "ktpl10-ck1-ngau-nhien", title: "GDKT&PL 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
+    pool: { from: ["ktpl10-ck1-de1", "ktpl10-ck1-de2"], matrix: {
+      "Nền kinh tế và các chủ thể của nền kinh tế": [1, 1, 1], "Thị trường và cơ chế thị trường": [1, 1, 1], "Ngân sách nhà nước và thuế": [2, 2, 1],
+      "Sản xuất kinh doanh và các mô hình sản xuất kinh doanh": [2, 2, 1], "Tín dụng và cách sử dụng các dịch vụ tín dụng trong đời sống": [2, 1, 2],
+      "Lập kế hoạch tài chính cá nhân": [2, 1, 1] } } },
   { id: "ktpl10-ck2-ngau-nhien", title: "GDKT&PL 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "GDKT&PL", minutes: 45, n: 25, file: "10-ktpl.js",
     pool: { from: ["ktpl10-ck2-de1", "ktpl10-ck2-de2"], matrix: {
       "Khái niệm, đặc điểm và vai trò của pháp luật": [0, 1, 0], "Hệ thống pháp luật và văn bản pháp luật Việt Nam": [0, 0, 1],
@@ -4030,7 +4045,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Khái niệm, đặc điểm và vai trò của pháp luật", 12, "gk2 ck2"], ["Hệ thống pháp luật và văn bản pháp luật Việt Nam", 14, "gk2 ck2"],
     ["Thực hiện pháp luật", 17, "gk2 ck2"], ["Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 25, "gk2 ck2"],
     ["Đặc điểm, cấu trúc và nguyên tắc hoạt động của hệ thống chính trị", 10, "ck2"], ["Quốc hội, Chủ tịch nước và Chính phủ", 10, "ck2"],
-    ["Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân", 10, "ck2"]
+    ["Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân", 10, "ck2"], ["Nền kinh tế và các chủ thể của nền kinh tế", 10, "ck1"],
+    ["Thị trường và cơ chế thị trường", 10, "ck1"], ["Ngân sách nhà nước và thuế", 10, "ck1"],
+    ["Sản xuất kinh doanh và các mô hình sản xuất kinh doanh", 10, "ck1"],
+    ["Tín dụng và cách sử dụng các dịch vụ tín dụng trong đời sống", 11, "ck1"], ["Lập kế hoạch tài chính cá nhân", 10, "ck1"]
   ],
   "10-lichsu.js": [
     ["Văn minh Đông Nam Á thời cổ – trung đại", 16, "gk2 ck2"], ["Văn minh Văn Lang – Âu Lạc", 15, "gk2 ck2"],
@@ -4039,7 +4057,10 @@ window.ONTAP_SEED_TOPICS = {
   ],
   "10-sinhhoc.js": [
     ["Chu kì tế bào và nguyên phân", 16, "gk2 ck2"], ["Giảm phân", 17, "gk2 ck2"], ["Công nghệ tế bào", 12, "gk2 ck2"],
-    ["Sinh học vi sinh vật", 28, "gk2 ck2"], ["Khái quát về virus", 11, "ck2"], ["Một số bệnh do virus và thành tựu ứng dụng virus", 14, "ck2"]
+    ["Sinh học vi sinh vật", 28, "gk2 ck2"], ["Khái quát về virus", 11, "ck2"], ["Một số bệnh do virus và thành tựu ứng dụng virus", 14, "ck2"],
+    ["Sinh học và phương pháp nghiên cứu. Các cấp độ tổ chức sống", 11, "ck1"], ["Thành phần hoá học của tế bào", 11, "ck1"],
+    ["Cấu trúc tế bào", 11, "ck1"], ["Trao đổi chất qua màng và truyền tin tế bào", 13, "ck1"],
+    ["Chuyển hoá năng lượng trong tế bào", 16, "ck1"]
   ],
   "10-ta.js": [
     ["Pronunciation", 25, "ck1 gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
