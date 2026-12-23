@@ -2,16 +2,17 @@
 // mỗi môn hai đề cố định 25 câu và đề ngẫu nhiên lấy câu của hai đề đó cùng các câu riêng), theo mẫu tests/lichsu-diali11-ck1.js (phần chung, bảng
 // TRA có cụm chữ của sách, phép tính trong lời giải, đề bài gần trùng, dò lộ), tests/tin-congnghe11-ck2.js (sơ đồ khối xếp dọc) và
 // tests/tin-congnghe12-ck2.js (mạch cổng lôgic). Số đề, số câu lấy từ danh mục.
-// Câu có phép tính, có hình, câu sắp xếp, câu tự luận nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id); số liệu
-// đọc từ chữ của đề hay từ hình, đáp án tính bằng code (so với ans, o[0], o của câu sắp xếp hoặc các ý tính được của câu đúng/sai 4 ý; câu tự
-// luận so với thang chấm và bài gợi ý). Câu hỏi sự kiện, tên gọi, cách làm: tra bảng TRA (đáp án, cụm chữ của sách in năm 2026 làm căn cứ; có
-// OnUp-Book thì cụm đó phải có trong chữ của cuốn).
-// Tin học (phần chung của hai định hướng, Bài 1–9, trọng tâm Bài 6–9): phí phần mềm, bề rộng ảnh in theo dpi, thời gian tải tệp (byte, bit), số video
-// vừa chỗ còn trống, số thư chưa có nhãn, phép cộng nhị phân, thời gian in, mạch rơ le. Hình đọc lại bằng code: sơ đồ khối của máy tính, hai mạch
-// cổng lôgic (AND, OR, NOT, XOR như Hình 4.7) rồi xét mọi bộ giá trị đầu vào, cây thư mục, bảng thông số, bảng quyền riêng tư.
+// Câu nào của hai kho cũng khớp đúng một dòng của bảng TRA hay một mục CHECKS, nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng
+// đề ghi ở id). TRA: câu hỏi sự kiện, tên gọi, cách làm (đáp án, câu đúng/sai 4 ý thì ghi dãy Đ, S; cụm chữ của sách in năm 2026 làm căn cứ, có
+// OnUp-Book thì cụm đó phải có trong chữ của cuốn). CHECKS: câu có phép tính, có hình, câu sắp xếp, câu tự luận; số liệu đọc từ chữ của đề hay từ
+// hình, đáp án tính bằng code (so với ans, o[0], o của câu sắp xếp hoặc bốn ý của câu đúng/sai; câu tự luận so với thang chấm và bài gợi ý).
+// Tin học (phần chung của hai định hướng, Bài 1–9, trọng tâm Bài 6–9): phí phần mềm hai năm, bề rộng ảnh in theo dpi, thời gian tải tệp (byte, bit),
+// số video vừa chỗ còn trống, số thư không còn nhãn, phép cộng nhị phân, thời gian in, mạch rơ le. Hình đọc lại bằng code: sơ đồ khối của máy tính,
+// hai mạch cổng lôgic (AND, OR, NOT, XOR như Hình 4.7) rồi xét mọi bộ giá trị đầu vào, cây thư mục, bảng thông số, bảng quyền riêng tư.
 // Công nghệ (Công nghệ cơ khí, Bài 1–13 trừ dự án, trọng tâm Bài 11–13): thời gian khoan, khối lượng khi đổi vật liệu, chọn phôi, thời gian tiện, lượng
-// chạy dao chéo, số sản phẩm qua hai lần kiểm tra, nhịp dây chuyền, robot so với thợ, máy cam so với máy CNC, điện năng. Hình đọc lại: mặt cắt mối hàn,
-// trục bậc có kích thước, lưu đồ có khâu kiểm tra, sơ đồ khối xếp dọc (dây chuyền, quy trình, tỉ lệ loại), bảng thử vật liệu, bảng nhiệt độ.
+// chạy dao chéo, số sản phẩm qua hai lần kiểm tra, nhịp dây chuyền, robot so với thợ, hai máy có thời gian chuẩn bị khác nhau, điện năng. Hình đọc lại:
+// mặt cắt mối hàn, trục bậc có kích thước, lưu đồ có khâu kiểm tra, sơ đồ khối xếp dọc (dây chuyền, quy trình, tỉ lệ loại), bảng thử vật liệu, bảng
+// nhiệt độ.
 // Rồi: phép tính viết trong lời giải, chữ (số, dấu thanh kiểu sách, không cấp huyện), lời dặn (X86), môn, lịch thi và phạm vi của ck1-l11, mức độ và ma
 // trận 10 – 8 – 7 (chủ đề theo tên bài, tên chương của sách, tách được ở Bài 8/9 của Tin học, Bài 9/11 của Công nghệ cho kho giữa kì I), mỗi chủ
 // đề ít nhất 10 câu chấm tự động, câu riêng chỉ ở ô có rút, dạng câu theo khung Công văn 7991, kiểu Đ/S không lặp, độ dài đáp án đúng, rút thử, đề
@@ -515,7 +516,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
   const at = ten.get(q) + ": " + q.q.slice(0, 50);
   chu(q).map((s) => (/nhị phân/.test(q.q) ? s.replace(/\b[01]{4,}\b/g, "") : s)).forEach((s) => {
     // số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân (năm viết liền: 1969, 1991; số nhị phân viết liền)
-    assert.ok(!/(?<![,\d])\d{5,}/.test(s) && !/(?<![,\d])\d{4}(?![\d ])/.test(s.replace(/\b(?:1\d|20)\d{2}\b/g, "")) && !/\d\.\d/.test(s), at + ": số viết sai cách: " + s);
+    assert.ok(!/(?<![,\d])\d{5,}/.test(s) && !/(?<![,\d])\d{4}(?!\d)/.test(s.replace(/(?<=[Nn]ăm )(?:1\d|20)\d{2}\b/g, "")) && !/\d\.\d/.test(s), at + ": số viết sai cách: " + s);
     // dấu thanh kiểu sách: hoá, khoẻ, uỷ, tuỳ, khoá, xoá
     assert.ok(!/[òóỏõọ][ae](?![\p{L}])|[ùúủũụ]y(?![\p{L}])/iu.test(s), at + ": dấu thanh kiểu mới: " + s);
     // địa danh theo đơn vị hành chính hiện nay: không cấp huyện, không tỉnh đã nhập
