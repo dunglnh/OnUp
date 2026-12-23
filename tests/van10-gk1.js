@@ -17,9 +17,9 @@
 //   thoại Ma-ô-ri (Te Ara, Wikipedia); «Kiện ở Long cung» phỏng theo «Chuyện đối tụng ở Long cung», tập «Truyền kì mạn lục».
 // Đọc lại bằng code: thể ngũ ngôn bát cú của «Sơn cư thu minh» (số câu, số chữ, tiếng 2 và 4 đổi thanh, niêm, đối ở câu 3–4, 5–6 theo bảng DOI), thể thất
 // ngôn tuyệt cú của «Nguyệt»; số khổ, số chữ từng dòng của ba bài thơ mới; ba bài hai-cư mỗi bài ba dòng; bốn cặp câu thơ người soạn viết (bảy chữ, tiếng 2,
-// 4, 6 ngược thanh, nghĩa trái nhau theo bảng TRAI); thanh điệu của hai dòng thơ Bích Khê; ngôi kể của bốn đoạn truyện (NGOI).
+// 4, 6 ngược thanh, nghĩa trái nhau theo bảng TRAI); thanh điệu của hai dòng thơ Bích Khê; vần ở dòng 1, 2, 4 từng khổ «Chùa Hương» (VAN_THONG); ngôi kể của bốn đoạn truyện (NGOI).
 // Rồi CHECKS tính lại đáp án từng câu chấm tự động (mỗi câu khớp đúng một mục theo chữ của đề bài; câu đúng/sai 4 ý tính từng ý); câu tiếng Việt theo bảng
-// trong script: nghĩa của yếu tố Hán Việt cùng âm (YEU_TO), nghĩa từ (NGHIA), từ dùng sai và từ đúng (DUNG_SAI), từ đã có sẵn nghĩa «lại» (TAI), từ ngữ suồng sã
+// trong script: nghĩa của yếu tố Hán Việt cùng âm (YEU_TO), nghĩa từ (NGHIA), từ dùng sai và từ đúng (DUNG_SAI), từ dùng đúng bị sửa nhầm (DUNG_DUNG), từ đã có sẵn nghĩa «lại» (TAI), từ ngữ suồng sã
 // (SUONG_SA), thành ngữ (THANH_NGU), trật tự cụm danh từ (CUM_DT), thành phần câu (TP), câu sửa giữ đủ tiếng của câu gốc.
 // Kiểm tra ma trận (hai chủ đề đọc hiểu theo tên Bài 1, 2, mỗi chủ đề [2, 2, 2]; chủ đề tiếng Việt [6, 4, 2]: mỗi phần 6 câu từ Hán Việt, 6 câu lỗi dùng từ,
 // trật tự từ; Viết [0, 0, 1]); mỗi đề cố định đúng hai đoạn đọc 3 câu mức 1-2-3 (một đoạn truyện, một đoạn thơ) và ba câu lẻ mức 1-2-3 mỗi chủ đề đọc hiểu;
@@ -78,7 +78,7 @@ const trich = (s, k) => { const m = [...String(s).matchAll(/«([^»]+)»/g)].map
 const nguyenVan = (id) => doan(id).split("\n").filter((l) => !/^Chú thích/.test(l) && !/^\(/.test(l) && l.trim() !== "[…]").join("\n").replace(/\s*\[…\]/g, "").trim();
 const bam = (s) => crypto.createHash("sha256").update(String(s).normalize("NFC").replace(/\s+/g, " ").trim()).digest("hex").slice(0, 16);
 const vietXuan = motCau("XUÂN VỀ (Nguyễn Bính, 1937)");
-const XUAN_VE = vietXuan.q.slice(vietXuan.q.indexOf("1937)\n") + 6);
+const XUAN_VE = vietXuan.q.slice(vietXuan.q.indexOf("1937)\n") + 6).split("\n\nChú thích:")[0];
 const BAM = { "sach-bo-quen": "93bb6175d46d5ec6", "chua-huong": "c1e41a98490437e0", "da-lat-trang-mo": "b6e56151965f13a6", "xuan-ve": "1d5f997a237fedbd" };
 [["sach-bo-quen", nguyenVan("sach-bo-quen")], ["chua-huong", nguyenVan("chua-huong")], ["da-lat-trang-mo", nguyenVan("da-lat-trang-mo")], ["xuan-ve", XUAN_VE]].forEach(([id, s]) =>
   assert.equal(bam(s), BAM[id], `${id}: chữ đã đổi so với bản đối chiếu nguồn (đối chiếu lại rồi sửa BAM), mã nay là ${bam(s)}`));
@@ -99,7 +99,7 @@ const AM = { "空": "không", "山": "sơn", "新": "tân", "雨": "vũ", "後":
 const vietNguyet = motCau("Đọc bài thơ «Nguyệt» (Trăng) của Trần Nhân Tông");
 const khoi = (s, mo, ket) => { const a = s.indexOf(mo); assert.ok(a >= 0, "có phần " + mo); const b = ket ? s.indexOf(ket, a) : s.length; return s.slice(a + mo.length, b).split("\n").map((l) => l.trim()).filter(Boolean); };
 const PHIEN = { "son-cu-thu-minh": khoi(doan("son-cu-thu-minh"), "Phiên âm:", "Dịch nghĩa:"), "nguyet": khoi(vietNguyet.q, "Phiên âm:", "Dịch nghĩa") };
-const DICH = { "son-cu-thu-minh": khoi(doan("son-cu-thu-minh"), "Dịch nghĩa:", "Chú thích:"), "nguyet": khoi(vietNguyet.q, "Dịch nghĩa (người soạn):") };
+const DICH = { "son-cu-thu-minh": khoi(doan("son-cu-thu-minh"), "Dịch nghĩa:", "Chú thích:"), "nguyet": khoi(vietNguyet.q, "Dịch nghĩa (người soạn):", "Chú thích:") };
 Object.entries(HAN).forEach(([id, ls]) => {
   assert.equal(PHIEN[id].length, ls.length, id + ": số câu phiên âm");
   ls.forEach((l, i) => assert.deepEqual(tieng(PHIEN[id][i].toLowerCase()), [...l].map((c) => { assert.ok(AM[c], "chữ Hán chưa có âm: " + c); return AM[c]; }), `${id} câu ${i + 1}: phiên âm khớp nguyên văn`));
@@ -133,6 +133,11 @@ const kho4 = (s) => s.split(/\n\s*\n|\n\[…\]\n/).map((k) => k.split("\n").map(
 const haiCu = () => doan("ba-mua").split(/\n\d\.\n|^\d\.\n/).map((b) => b.split("\n").filter((l) => l.trim() && !/^\(|^Chú thích/.test(l))).filter((b) => b.length);
 assert.deepEqual(haiCu().map((b) => b.length), [3, 3, 3], "ba bài hai-cư, mỗi bài ba dòng");
 
+// vần của tiếng cuối hai dòng: bỏ dấu thanh, âm đầu; vần thông thường gặp ở thơ mới ghi ở VAN_THONG
+const VAN_THONG = [["ơi", "ôi", "ươi"], ["ương", "ông", "ong"], ["ung", "ông", "ong"]];
+const vanCua = (l) => tieng(l.toLowerCase()).pop().normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "").normalize("NFC").replace(/^(ngh|ng|nh|gh|gi|kh|ph|th|tr|ch|qu|[bcdđghklmnprstvx])/, "");
+const hiepVan = (a, b) => { const x = vanCua(a), y = vanCua(b); return x === y || VAN_THONG.some((v) => v.includes(x) && v.includes(y)); };
+
 /* ---------- đoạn truyện: ngôi kể theo đại từ của người kể ---------- */
 const loiKe = (s) => String(s).split("\n").filter((l) => !/^–/.test(l.trim())).join(" ").replace(/«[^»]*»/g, " ");
 const ngoi = (s) => (/(^|[^\p{L}])[Tt]ôi([^\p{L}]|$)/u.test(loiKe(s)) ? 1 : 3);
@@ -144,7 +149,7 @@ Object.entries(NGOI).forEach(([id, n]) => assert.equal(ngoi(doan(id)), n, `đo�
 const YEU_TO = {
   "cổ": { "cổ vũ": "cái trống", "cổ điển": "xưa", "cổ truyền": "xưa", "đồ cổ": "xưa" },
   "minh": { "liên minh": "lời thề", "bình minh": "sáng", "thông minh": "sáng", "minh mẫn": "sáng" },
-  "mục": { "mục kích": "mắt", "mục đồng": "chăn nuôi", "mục lục": "phần, khoản", "mục sư": "chăn nuôi" },
+  "mục": { "mục kích": "mắt", "mục đồng": "chăn nuôi", "hoà mục": "thuận hoà", "mục sư": "chăn nuôi" },
   "tân": { "lễ tân": "khách", "tân binh": "mới", "tân sinh viên": "mới" },
   "quan": { "quan sát": "xem", "hải quan": "cửa ải" },
   "viễn": { "viễn thị": "xa", "viễn dương": "xa", "viễn du": "xa" },
@@ -153,6 +158,7 @@ const NGHIA = { "trường kì": "Kéo dài nhiều năm", "hàn huyên": "Hỏi
 const GAN_NGHIA = { "độ lượng": "bao dung" };
 const LANH_DOI = { "ẩn dật": true, "ẩn dụ": false, "ẩn hiện": false, "ẩn ý": false };
 const DUNG_SAI = { "đề bạt": "đề xuất", "truyền tụng": "truyền thụ", "phản bội": "phản ánh", "sống sót": "sống động" };
+const DUNG_DUNG = ["khắc hoạ nhân vật"]; // từ kết hợp dùng đúng: khắc hoạ là vẽ nên cho rõ nét, khắc ghi là nhớ sâu
 const TAI = ["tái phát"]; // từ có yếu tố «tái» (một lần nữa): thêm «lại» là thừa
 const SUONG_SA = ["ngầu hết sảy", "mê tới đó", "siêu hay", "phê cực", "cày một mạch", "nha.", "là xong luôn"];
 const suongSa = (s) => SUONG_SA.some((x) => s.toLowerCase().includes(x));
@@ -177,7 +183,7 @@ const CHECKS = [
   // Bài 1: truyện
   { has: "điều Thành tự hỏi trong lòng", right: (q) => { q.o.forEach((o) => coTrong("sach-bo-quen", boNgoac(o))); return motLuaChonF(q, (o) => /\?»$/.test(o)); } },
   { has: "Cuốn sách nằm lại trên ghế có vai trò gì", right: (q) => coTrong("sach-bo-quen", "ngộ không phải là thiếu nữ bỏ quên chăng?", "một chút đầm ấm", "Những ý nghĩ ngờ vực đó") && motLuaChon(q, /hiểu được hai cách/) },
-  { has: "bốn nhận xét về phần kết truyện", right: (q) => tf(q, [[/chắc chắn thiếu nữ để sách lại/, () => !/Biết đâu nàng/.test(doan("sach-bo-quen"))],
+  { has: "bốn nhận xét về phần kết truyện", right: (q) => tf(q, [[/chẳng bận lòng đến việc bạn đọc/, () => !/như có mũi kim xuyên thẳng vào tim chàng/.test(doan("sach-bo-quen"))],
     [/^Tia nắng/, () => coTrong("sach-bo-quen", "trong trẻo và mong manh quá như sắp tắt", "cái vui trong lòng chàng cũng trong sáng và mong manh như thế")],
     [/chuyển biến trong lòng/, () => ["buồn nản", "đầm ấm", "ngờ vực", "mơ màng"].every((x) => doan("sach-bo-quen").includes(x))],
     [/đã chán ghét cuốn truyện/, () => !(/khe khẽ khép cuốn sách lại, và ngồi yên lặng như mơ màng/.test(doan("sach-bo-quen")))]]) },
@@ -187,22 +193,22 @@ const CHECKS = [
   { has: "Điều gì khiến A-ma-tê-ra-xư hé cửa hang", right: (q) => coTrong("hang-da-troi", "cười vang, rung cả thiên giới", "sao các vị lại vui cười?") && motLuaChon(q, /tiếng cười/) },
   { has: "Vị thần ấy thật ra là ai", right: (q) => coTrong("hang-da-troi", "một vị thần còn rực rỡ hơn nàng", "A-ma-tê-ra-xư thấy trong gương một gương mặt chói ngời") && motLuaChon(q, /^Chính nữ thần Mặt Trời/) },
   { has: "Truyện cho ta biết gì về cách người xưa nhìn thế giới", right: (q) => tf(q, [[/^Bờ ruộng, mương nước, nhà dệt/, () => coTrong("hang-da-troi", "phá bờ ruộng, lấp mương nước", "nhà dệt")],
-    [/lúa không trổ bông/, () => coTrong("hang-da-troi", "chìm trong bóng tối. Lúa không trổ bông")], [/khác hẳn con người/, () => !/Vừa giận vừa sợ|lấy làm lạ/.test(doan("hang-da-troi"))],
+    [/lúa không trổ bông/, () => coTrong("hang-da-troi", "chìm trong bóng tối. Lúa không trổ bông")], [/lúc nào cũng bình thản/, () => !/Vừa giận vừa sợ|lấy làm lạ/.test(doan("hang-da-troi"))],
     [/nhiều vị thần cùng góp sức/, () => ["Thần Trí Tuệ", "U-dư-mê", "Thần Sức Mạnh", "Một vị thần khác"].every((x) => doan("hang-da-troi").includes(x))]]) },
   { has: "Tập «Truyền kì mạn lục» của Nguyễn Dữ", right: (q) => motLuaChonF(q, (o) => /^Văn xuôi/.test(o) && /chữ Hán/.test(o)) },
   { has: "Sự việc nào tạo ra bước ngoặt", right: (q) => { const [a, b, c] = ["không nói với nhau", "cây mít già đổ", "uống chung một bát nước"].map((x) => q.q.indexOf(x)); assert.ok(a > 0 && a < b && b < c, "trước, sau cây mít đổ"); return motLuaChon(q, /^Cây mít già đổ/); } },
   { has: "nghe được giọng nói của hai bà cháu", right: (q) => motLuaChonF(q, (o) => dem(o, "– ") === 2 && /^– Bà ơi/.test(o)) },
-  { has: "Ông Trịnh mang theo những gì để làm chứng", right: (q) => coTrong("kien-long-cung", "Nàng mang chiếc trâm của ông Trịnh", "gửi lại một phong thư", "Ông Trịnh dâng cả hai vật ấy lên Long vương") && motLuaChonF(q, (o) => /trâm/.test(o) && /thư/.test(o)) },
+  { has: "Ông Trịnh mang theo những gì để làm chứng", right: (q) => coTrong("kien-long-cung", "Nàng mang chiếc trâm của ông Trịnh", "gửi trả chiếc trâm kèm một phong thư", "Ông Trịnh dâng cả hai vật ấy lên Long vương") && motLuaChonF(q, (o) => /trâm/.test(o) && /thư/.test(o)) },
   { has: "Lời viên quan tâu với Long vương", right: (q) => coTrong("kien-long-cung", "Đang cơn giận mà định án thì dễ quá tay", "chỉ giam thần Thuồng luồng vào ngục") && motLuaChon(q, /cơn giận/) },
   { has: "Từng ý sau bàn về truyện «Kiện ở Long cung»", right: (q) => tf(q, [[/ra tay đánh bại thần Thuồng luồng/, () => /Bạch Long hầu[^.]*(đánh|bắt)/.test(doan("kien-long-cung"))],
-    [/^Niên hiệu, tên đất có thật/, () => coTrong("kien-long-cung", "Đời Trần Minh Tông", "Hồng Châu")], [/không giống chút nào với xã hội/, () => !/kiện|định án|ngục/.test(doan("kien-long-cung"))],
+    [/^Đời vua, tên đất có thật/, () => coTrong("kien-long-cung", "Đời Trần Minh Tông", "Hồng Châu")], [/khác hẳn việc xử kiện của con người/, () => !/kiện|định án|ngục/.test(doan("kien-long-cung"))],
     [/^Cảnh đền đổ, bia gãy/, () => coTrong("kien-long-cung", "đền xưa đổ nát, rêu phủ bia gãy")]]) },
   { has: "mấy anh em Ma-u-i chỉ đi vào ban đêm", right: (q) => coTrong("ma-u-i", "ngày nghỉ, đêm đi, để Mặt Trời khỏi trông thấy") && motLuaChon(q, /không nhìn thấy họ/) },
   { has: "truyện Ma-u-i thuộc nhóm ấy", right: (q) => { coTrong("ma-u-i", "bện thành những sợi dây thật chắc", "giăng thòng lọng", "Từ nay hãy đi thong thả!"); assert.ok(!/cầu xin|lễ vật|sinh ra/.test(doan("ma-u-i"))); return motLuaChon(q, /^Con người bày mưu, chung sức/); } },
-  { has: "tiếp nối rõ nhất ước mơ gửi trong hình tượng Ma-u-i", right: (q) => coTrong("ma-u-i", "con người không đủ sáng mà sống", "ngày dài ra cho mọi người làm lụng") && motLuaChon(q, /đèn điện/) },
+  { has: "tiếp nối rõ nhất ước mơ gửi trong hình tượng Ma-u-i", right: (q) => coTrong("ma-u-i", "con người không đủ ánh sáng mà sống", "ngày dài ra cho mọi người làm lụng") && motLuaChon(q, /đèn điện/) },
   // Bài 2: thơ
-  { has: "Hai câu nào trong bài thơ đối nhau", right: (q) => motLuaChonF(q, (o) => { const c = boNgoac(o).split(" / "); if (c.length !== 2) return false; const i = PHIEN["son-cu-thu-minh"].indexOf(c[0]); assert.ok(i >= 0 && PHIEN["son-cu-thu-minh"][i + 1] === c[1], "hai câu liền nhau của bài: " + o); return doiSC(i); }) },
-  { has: "Ở câu 5 và câu 6, nhà thơ cho biết trong núi có người", right: (q) => { assert.ok(/^Khóm trúc xôn xao: .*các cô/.test(dongDich(4)) && /^Lá sen lay động: .*thuyền chài/.test(dongDich(5)), "dấu hiệu đứng trước, người đứng sau"); return motLuaChon(q, /^Gợi từ dấu hiệu/); } },
+  { has: "Cặp câu nào dưới đây đối nhau", right: (q) => motLuaChonF(q, (o) => { const c = boNgoac(o).split(" / "); if (c.length !== 2) return false; const i = PHIEN["son-cu-thu-minh"].indexOf(c[0]); assert.ok(i >= 0 && PHIEN["son-cu-thu-minh"][i + 1] === c[1], "hai câu liền nhau của bài: " + o); return doiSC(i); }) },
+  { has: "Ở câu 5 và câu 6, nhà thơ làm cách nào", right: (q) => { assert.ok(/^Khóm trúc xôn xao: .*các cô/.test(dongDich(4)) && /^Lá sen lay động: .*thuyền chài/.test(dongDich(5)), "dấu hiệu đứng trước, người đứng sau"); return motLuaChon(q, /^Gợi từ dấu hiệu/); } },
   { has: "Từng nhận định dưới đây về bài «Sơn cư thu minh»", right: (q) => tf(q, [[/trong trẻo, tươi mát/, () => /Trăng sáng/.test(dongDich(2)) && /Suối trong/.test(dongDich(3))],
     [/làm mất vẻ yên tĩnh/, () => !/^Núi vắng/.test(dongDich(0))], [/nóng lòng rời núi/, () => !/vẫn có thể ở lại/.test(dongDich(7))], [/hoà hợp với thiên nhiên/, () => /vẫn có thể ở lại nơi này/.test(dongDich(7))]]) },
   { has: "Đọc bài thơ hai-cư của Ít-sa", right: (q) => { assert.ok(/Tuyết tan rồi,\n.*\ntrẻ con!/.test(q.q)); return motLuaChonF(q, (o) => /trẻ/.test(o) && /mùa đông vừa qua/.test(o)); } },
@@ -210,7 +216,7 @@ const CHECKS = [
   { has: "So sánh hai bài thơ (người soạn dịch nghĩa)", right: (q) => { XUAN_HIEU.forEach((x) => assert.ok(q.q.includes(x), "«Xuân hiểu» có ý " + x)); assert.ok(/quả chuông chùa/.test(q.q) && /bướm/.test(q.q)); return motLuaChon(q, /phút giây nhỏ của thiên nhiên/); } },
   { has: "nhân vật trữ tình của bài thơ «Chùa Hương» là ai", right: (q) => coTrong("chua-huong", "Thiên ký sự của một cô bé ngày xưa", "Cùng thầy me em dậy") && motLuaChon(q, /^Một cô gái nhỏ/) },
   { has: "Bốn dòng thơ bắt đầu bằng «Em đi, chàng theo sau.»", right: (q) => coTrong("chua-huong", "Em đi, chàng theo sau.\nEm không dám đi mau,\nNgại chàng chê hấp tấp,") && motLuaChon(q, /^Đã để ý đến chàng/) },
-  { has: "Về giọng thơ và người nói trong đoạn trích «Chùa Hương»", right: (q) => tf(q, [[/chính là tác giả/, () => !/một cô bé ngày xưa/.test(doan("chua-huong"))], [/^Dòng thơ năm chữ/, () => kho4(doan("chua-huong")).every((k) => k.every((l) => tieng(l).length === 5))],
+  { has: "Về câu chữ và giọng điệu của đoạn trích «Chùa Hương»", right: (q) => tf(q, [[/^Các dòng thơ không có vần/, () => !kho4(doan("chua-huong")).every((k) => hiepVan(k[0], k[1]) && hiepVan(k[1], k[3]))], [/^Dòng thơ năm chữ/, () => kho4(doan("chua-huong")).every((k) => k.every((l) => tieng(l).length === 5))],
     [/^Khăn, yếm, áo the, nón quai thao/, () => coTrong("chua-huong", "Khăn nhỏ", "yếm đào", "áo the", "nón quai thao")], [/nhật kí/, () => coTrong("chua-huong", "Viết thế thôi!\nKẻo ai mà xem thấy")]]) },
   { has: "có bốn câu, mỗi câu bảy chữ thuộc thể nào", right: (q) => { const chu7 = { 5: "Ngũ ngôn", 7: "Thất ngôn" }, cau = { 4: "tuyệt cú", 8: "bát cú" }; const [c, l] = thePhien("nguyet"); assert.deepEqual([c, l], [7, 4]); return motLuaChonF(q, (o) => o.startsWith(chu7[c] + " " + cau[l])); } },
   { has: "là đối chọi, tức là hai câu trái ngược nhau về ý", right: (q) => { q.o.forEach((o) => assert.ok(doiThanh(capTho(o)), "cặp câu bảy chữ, tiếng 2, 4, 6 ngược thanh: " + o)); return motLuaChonF(q, (o) => doiChoi(capTho(o))); } },
@@ -218,7 +224,7 @@ const CHECKS = [
   { has: "Ba bài thơ lần lượt gợi ra những mùa nào", right: (q) => { const mua = haiCu().map((b) => { const s = b.join(" "); return /mùa hè/.test(s) ? "hạ" : /xuân/.test(s) ? "xuân" : /tuyết/.test(s) ? "đông" : "?"; }).join(", "); return motLuaChonF(q, (o) => o.toLowerCase() === mua); } },
   { has: "«áo tơi và ô» trò chuyện với nhau", right: (q) => coTrong("ba-mua", "áo tơi và ô\nvừa đi vừa trò chuyện.") && motLuaChon(q, /^Hai người thong thả sóng bước/) },
   { has: "Đọc lại ba bài thơ về ba mùa", right: (q) => tf(q, [[/giấc mơ đã mất của người xưa/, () => coTrong("ba-mua", "Cỏ mùa hè!\nGiấc mơ của bao chiến binh\nchỉ còn lại thế.")], [/ca ngợi một trận thắng/, () => !/chỉ còn lại thế/.test(doan("ba-mua"))],
-    [/hỏi đi hỏi lại/, () => coTrong("ba-mua", "Biết bao nhiêu lần\ntôi cứ hỏi tuyết ngoài kia")], [/vừa đi dạo ngoài trời tuyết/, () => !/phải nằm một chỗ/.test(doan("ba-mua"))]]) },
+    [/hỏi đi hỏi lại/, () => coTrong("ba-mua", "Biết bao nhiêu lần\ntôi cứ hỏi tuyết ngoài kia")], [/gọi thẳng tên cảm xúc/, () => haiCu().every((b) => /buồn|vui|nhớ|thương|sầu|mừng/.test(b.join(" ")))]]) },
   { has: "Hai dòng thơ nào mở đầu giống nhau", right: (q) => motLuaChonF(q, (o) => { const c = boNgoac(o).split(" / "); coTrong("da-lat-trang-mo", c.join("\n")); const [a, b] = c.map((l) => tieng(l.toLowerCase())); return a[0] === b[0] && a[1] === b[1]; }) },
   { has: "Ai hãy làm thinh chớ nói nhiều", right: (q) => coTrong("da-lat-trang-mo", "Ai hãy làm thinh chớ nói nhiều,\nĐể nghe") && motLuaChon(q, /^Mong manh, phải thật yên lặng/) },
   { has: "Nét độc đáo của câu thơ «Dẫu là tiếng vỡ của sao băng…»", right: (q) => coTrong("da-lat-trang-mo", "Không một tiếng gì nghe động chạm,\nDẫu là tiếng vỡ của sao băng…") && motLuaChonF(q, (o) => /âm thanh/.test(o) && /im lặng/.test(o)) },
@@ -240,21 +246,21 @@ const CHECKS = [
   { has: "ô «nguyên quán» yêu cầu bạn ghi điều gì", right: (q) => motLuaChonF(q, (o) => o === NGHIA["nguyên quán"]) },
   { has: "«Tân» trong «lễ tân» nghĩa là gì", right: (q) => { assert.equal(YEU_TO["tân"]["lễ tân"], "khách"); assert.equal(YEU_TO["tân"]["tân binh"], "mới"); return motLuaChon(q, /^Khách/); } },
   { has: "Bác Ba sống vị tha", right: (q) => motLuaChonF(q, (o) => o === NGHIA["vị tha"]) },
-  { has: "Dùng «xuất huyết» thay cho «chảy máu»", right: (q) => motLuaChonF(q, (o) => /y khoa/.test(o) && /giảm bớt cảm giác sợ hãi/.test(o)) },
-  { has: "Hai đội thi đấu bất phân thắng bại", right: (q) => { assert.ok(/thắng 3 – 0/.test(q.q)); return motLuaChonF(q, (o) => /3 – 0/.test(o) && /«bất phân thắng bại»/.test(o)); } },
+  { has: "Dùng «xuất huyết» thay cho «chảy máu»", right: (q) => motLuaChonF(q, (o) => /ngành y/.test(o) && /tránh gợi/.test(o)) },
+  { has: "Hai đội thi đấu bất phân thắng bại", right: (q) => { assert.ok(/thắng 3 – 0/.test(q.q)); return motLuaChonF(q, (o) => /thắng 3 – 0/.test(o) && !/bất phân thắng bại|không ai thắng ai/.test(o)); } },
   // Tiếng Việt: lỗi dùng từ, lỗi về trật tự từ
   { has: "bệnh cũ của ông không tái phát lại nữa", right: (q) => { assert.ok(TAI.some((t) => q.q.includes(t + " lại")), "từ có «tái» rồi lại thêm «lại»"); return motLuaChon(q, /^«lại»/); } },
   { has: "Câu nào dùng lời nói suồng sã", right: (q) => motLuaChonF(q, suongSa) },
   { has: "Cụm từ nào sắp xếp đúng trật tự thông thường", right: (q) => { q.o.forEach((o) => assert.ok(cungTieng(o, CUM_DT.join(" ")), "các cụm cùng một bộ tiếng: " + o)); return motLuaChonF(q, (o) => o === CUM_DT.join(" ")); } },
   { has: "Lớp tôi đề bạt ý kiến", right: (q) => { assert.ok(q.x.includes(`«${DUNG_SAI["đề bạt"]}»`)); return motLuaChon(q, /^«Đề bạt» dùng cho người được cử giữ chức cao hơn/); } },
   { has: "khen các bạn dọn vườn trường trong giờ chào cờ", right: (q) => motLuaChon(q, /^Các bạn dọn vườn đúng vào giờ chào cờ$/) },
-  { has: "Bạn Mai soát lỗi bốn câu", right: (q) => tf(q, [[/phản bội xã hội/, (o) => /dùng từ đúng/.test(o) && !DUNG_SAI["phản bội"]], [/Những cuốn sách hay ấy/, (o) => /sai trật tự/.test(o) && !/^những cuốn sách hay ấy /i.test(trich(o))],
+  { has: "Bạn Mai soát lỗi bốn câu", right: (q) => tf(q, [[/phản bội xã hội/, (o) => /dùng từ đúng/.test(o) && !DUNG_SAI["phản bội"]], [/khắc hoạ nhân vật/, (o) => { assert.ok(/thay «khắc hoạ» bằng «khắc ghi»\.$/.test(o)); return !DUNG_DUNG.includes("khắc hoạ nhân vật"); }],
     [/và truyện có cái kết/, (o) => /lặp từ/.test(o) && lapCum(trich(o, 0)).length > 0 && lapCum(trich(o, 1)).length === 0],
     [/giọng trìu mến lúa chín/, (o) => /đặt sai chỗ «lúa chín»/.test(o) && !/cánh đồng lúa chín/.test(trich(o)) && /cánh đồng lúa chín bằng giọng trìu mến/.test(q.x)]]) },
   { has: "Câu nào cố ý lặp từ để nhấn mạnh", right: (q) => { q.o.forEach((o) => assert.ok(lapCum(o).length > 0, "câu nào cũng có cụm lặp: " + o)); return motLuaChonF(q, (o) => lapCum(o).every((c) => DIEP.includes(c))); } },
   { has: "truyền tụng kiến thức cho từng học trò", right: (q) => motLuaChonF(q, (o) => DUNG_SAI[boNgoac(o)] !== undefined) },
-  { has: "Cùng một ý, câu nào dưới đây sai trật tự từ", right: (q) => motLuaChonF(q, (o) => !/bằng vài nét giản dị/i.test(o)) },
-  { has: "ngoài người nói ra, không ai biết chuyện", right: (q) => motLuaChon(q, /^Chỉ tôi /) },
+  { has: "Cùng một ý, câu nào dưới đây sai trật tự từ", right: (q) => { q.o.forEach((o) => assert.ok(cungTieng(o, q.o[1]), "các câu cùng một bộ tiếng: " + o)); return motLuaChonF(q, (o) => !/đã viết/.test(o)); } },
+  { has: "trừ người đang nói, không ai khác biết chuyện", right: (q) => motLuaChon(q, /^Chỉ tôi /) },
   { has: "Chiếc cầu được dựng bởi những người thợ bằng tre", right: (q) => motLuaChon(q, /như thợ làm bằng tre$/) },
   { has: "trở nên sống sót.» có một lỗi trật tự từ và một lỗi dùng từ", right: (q) => motLuaChonF(q, (o) => /bút pháp miêu tả tinh tế, nhà văn làm cho nhân vật/.test(o) && o.includes(DUNG_SAI["sống sót"])) },
   { has: "Muốn khỏi lặp «con đê»", right: (q) => motLuaChonF(q, (o) => / ra đó thả diều/.test(o)) },
@@ -378,7 +384,7 @@ tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k
 assert.equal(Math.max(...Object.values(kieu)), 1, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + JSON.stringify(kieu));
 assert.ok(new Set(tf4.map((q) => q.a.filter(Boolean).length)).size >= 2, "câu đúng/sai 4 ý không cùng số ý đúng");
 assert.ok(kho.every((q) => ["mc", "tf4", "essay"].includes(q.type)), "chỉ dùng dạng câu của khung Công văn 7991 và tự luận");
-kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn|câu) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), "lời giải nhắc vị trí của ý: " + ten.get(q)));
+kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn|câu) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b|(cách|lựa chọn|phương án) (đầu|cuối)([^\p{L}]|$)/u.test(q.x), "lời giải nhắc vị trí của ý: " + ten.get(q)));
 const mc = kho.filter((q) => q.type === "mc");
 mc.forEach((q) => {
   const m = Math.max(...q.o.slice(1).map((o) => o.length));
