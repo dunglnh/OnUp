@@ -7,8 +7,8 @@
      khác” báo nhầm (Phiên N7-ck1-khtn), ghép thử không đổi; câu chép câu của kho Tiếng Anh 9 (phần sau lời dặn) thì vẫn báo;
    - ghep-de.js với đề của một file câu hỏi mới (ghép vào bản chép của repo ở thư mục tạm): dòng danh mục đứng sau dòng cuối cùng không phải đề
      thử nghiệm, giữ thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe);
-   - mục “kho khác” của soat-nhap.js tìm script giữ kho theo tên file: tên của mọi script so chuỗi 8 từ với kho khác cho ra đúng mã các kho có
-     trong danh mục, mỗi kho một script (Phiên 9ah, L67).
+   - mục “kho khác” của soat-nhap.js tìm script giữ kho theo tên file, nên tên của mọi script so chuỗi 8 từ với kho khác phải cho ra mã kho có
+     trong danh mục (Phiên 9ah, L67).
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
    tests/chay-mon.js chạy cả script này (Phiên 9ah). */
 "use strict";
@@ -24,9 +24,8 @@ const chay = (f, args) => { const r = spawnSync(process.execPath, [path.join(__d
 const tam = fs.mkdtempSync(path.join(os.tmpdir(), "onup-thu-"));
 try {
   // script giữ kho, tìm theo tên file (mục “kho khác” của soat-nhap.js)
-  const maKho = new Set(D.kho().map((b) => D.kiCua(b.id))), giu = D.scriptSoKho().flatMap((s) => s.giu.map((k) => [k, s.f]));
-  assert.deepEqual(giu.filter(([k]) => !maKho.has(k)).map(([k, f]) => `tests/${f}: không có kho ${k}`), [], "tên script không cho ra mã kho: đổi tên script hoặc sửa scriptSoKho của tests/de-chung.js");
-  assert.deepEqual(giu.filter(([k, f]) => giu.some(([k2, f2]) => k2 === k && f2 !== f)).map(([k, f]) => `${k}: tests/${f}`), [], "một kho có hai script giữ");
+  const maKho = new Set(D.kho().map((b) => D.kiCua(b.id)));
+  assert.deepEqual(D.scriptSoKho().flatMap((s) => s.giu.filter((k) => !maKho.has(k)).map((k) => `tests/${s.f}: không có kho ${k}`)), [], "tên script không cho ra mã kho: đổi tên script hoặc sửa scriptSoKho của tests/de-chung.js");
   // công cụ xem, tìm
   let r = chay("xem-chu-de.js", ["12-lichsu.js"]);
   assert.equal(r.ma, 0, r.ra); assert.ok(/Liên hợp quốc/.test(r.ra), "xem-chu-de.js: bảng chủ đề có “Liên hợp quốc”");

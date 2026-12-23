@@ -254,7 +254,7 @@ tests/phu-sach.js       bài, trang của sách mà các đề dùng ít (độ 
 tests/tim.js            tìm cụm chữ trong mọi đề (đánh dấu câu cùng chủ đề) và trong chữ OCR của sách
 tests/soat-nhap.js      soát đề nháp trong vài giây: cấu trúc, lựa chọn, trùng kho, script môn khác sẽ báo, dò lộ đáp án, trùng sách
 tests/ghep-de.js        ghép nháp vào file câu hỏi, danh mục, lịch (thay tại chỗ, nạp lại để so với nháp); --xuat: đề có sẵn ra nháp
-tests/chay-mon.js       chạy song song mọi script kiểm tra đề (script lâu chạy trước), in bảng kết quả
+tests/chay-mon.js       chạy song song mọi script kiểm tra đề và thu-cong-cu.js (script lâu chạy trước), in bảng kết quả
 tests/thu-cong-cu.js    tự thử các công cụ trên (cài lỗi vào một đề nháp, soát phải báo đủ), in CONG CU OK
 tests/de-chung.js       phần dùng chung của các công cụ trên: nạp kho, chữ của câu, chuẩn hoá chữ, chuỗi k từ, sách ở OnUp-Book, đọc nháp
 tests/so-du-lieu-bai-on.js  so phần dữ liệu câu hỏi của 4 bài ôn dạng trang với một commit (phiên chỉ sửa phần làm bài, Phiên 9o)

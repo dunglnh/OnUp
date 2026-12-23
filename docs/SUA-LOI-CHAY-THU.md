@@ -1662,7 +1662,12 @@ Xong khi:
 
 ### Phiên 9ah
 
-**L67 · Kiểm thử hỏng, chập chờn.** Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (nhóm “Trước 31/12/2026: kiểm thử hỏng, chập chờn (L67)”), để lượt tự chạy làm theo thứ tự của hàng đợi. Chỉ sửa `tests/`.
+**L67 · Kiểm thử hỏng, chập chờn.** Chỉ sửa `tests/`, tài liệu. Lượt tự chạy ngày 23/12/2026 làm ở PR #SOPR:
+- a) `tests/soat-nhap.js` tìm script giữ kho chỉ theo tên file (`scriptSoKho` của `tests/de-chung.js`; tên của cả 173 script so chuỗi 8 từ đều cho ra đúng mã kho). Bỏ phép đoán theo mã đề có trong chữ của script: phép này đoán ra tám kho lớp 4, 6 và lần nào cũng sai script. Kho của chính script ở `--mon` thì bỏ qua. Lỗi thứ hai: “any” trong “We didn't ask for any money.” (câu 10 `ta7-ck1-de1`) là từ ngữ pháp của câu dẫn, đi với money; câu 18 hỏi “any bananas”. Không lộ đáp án, nên giữ câu và ghi vào `DA_XEM` của `tests/ta7-ck1.js`.
+- b) `tests/toan12-tn.js` ghi sẵn tên 18 chương Toán 10, 11 (`TEN_CHUONG`), có sách thì so lại với mục lục.
+- c) Bước UX24 đợi đồng hồ chạy khỏi “Còn 40:00” rồi mới rời đề. Dựng lại được lỗi cũ: rời đề trong nửa giây đầu thì số giây lưu là 0, làm tiếp vẫn thấy “Còn 40:00”.
+- d) Hàm `t.open` dùng chung của các bước UX29, UX30, UI3b, L66 mở trang trống rồi vào link. Dựng lại được lỗi cũ: tải lại chậm 0,4 giây sau khi mở link `?cach=on-luyen` thì chỉ còn màn mở đề.
+- `tests/chay-mon.js` chạy thêm `tests/thu-cong-cu.js` (196 script).
 
 ## 3. Các phiên Claude Code
 
