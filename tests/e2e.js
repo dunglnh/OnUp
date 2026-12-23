@@ -9421,25 +9421,38 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("UX30:", ux30.done.join(", "), JSON.stringify(ux30.nb), "problems:", ux30.problems);
 
   step("focus ring and field borders (UI3b)");
-  /* Phiên UI3b (docs/CAI-TIEN-UX-4X.md, mục UI3b; X92–X94): 360 × 740 sáng và tối, bản lưu trên máy. Đo bằng quetVien của tests/do-vien.js (cách
-     đo ghi ở đầu file đó): ở mỗi màn bấm Tab đi hết một vòng; viền focus liền 3px, cách 2px, từ 3:1 với nền ngay sau nó; viền ô nhập từ 3:1 với
-     nền ngoài ô và nền ô. Ba phần, mỗi phần sáng và tối là hai lượt độc lập:
-     - hocSinh3b, Bin: "Ai đang học?", nhập PIN, Hôm nay (thẻ chính nền đậm; thẻ "đã ôn xong" nền nhạt), Bài ôn hai bên, Lịch thi, Kết quả, Tài
-       khoản (đổi mã PIN), màn mở đề, câu trắc nghiệm, bảng số câu, hộp báo câu sai, câu điền, câu tự luận. Lượt sáng có đối chứng: đặt lại màu cũ
-       (--focus là --sun, --field là --line) ở trang Tài khoản thì phần đo phải báo cả viền focus lẫn viền ô nhập.
-     - nguoiLon3b: năm tab quản trị của Bố Minh, form tài khoản, kì thi, nhập đề, trang Tài khoản; trang chính, báo cáo tuần của Mẹ Bin; màn thiết lập.
+  /* Phiên UI3b, UI3c (docs/CAI-TIEN-UX-4X.md, mục UI3b, UI3c; X92–X94, X105): 360 × 740 sáng và tối, bản lưu trên máy. Đo bằng quetVien của
+     tests/do-vien.js (cách đo ghi ở đầu file đó): ở mỗi màn bấm Tab đi hết một vòng; viền focus liền 3px, cách 2px, dòng chạm mép khung có overflow
+     thì vẽ vào trong (cách -3px); thấy đủ bốn cạnh, không cạnh nào bị khung cắt, từ 3:1 với nền ngay sau nó; viền ô nhập từ 3:1 với nền ngoài ô và
+     nền ô. Ba phần, mỗi phần sáng và tối là hai lượt độc lập; màn có nhóm thu gọn thì mở mọi nhóm rồi đo lại:
+     - hocSinh3b, Bin, 21/10/2026: "Ai đang học?", nhập PIN, Hôm nay (thẻ chính nền đậm; thẻ "đã ôn xong" nền nhạt), Bài ôn hai bên, Lịch thi, Kết
+       quả, Tài khoản (đổi mã PIN), màn mở đề, câu trắc nghiệm, bảng số câu, hộp báo câu sai, câu điền, câu tự luận. Lượt sáng có hai đối chứng: đặt lại
+       màu cũ (--focus là --sun, --field là --line) ở trang Tài khoản thì phần đo phải báo cả viền focus lẫn viền ô nhập; đặt lại viền cách 2px cho mọi
+       dòng ở tab Bài ôn thì phải đếm được cả chỗ bị cắt bốn cạnh lẫn chỗ bị cắt một phần.
+     - nguoiLon3b, 23/12/2026 (Lịch thi có nhiều kì đã qua): năm tab quản trị, lịch cả năm của Bố Minh, form tài khoản, kì thi, nhập đề, trang Tài
+       khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập.
      - baiOn3b: bốn bài ôn dạng trang trong khung (Bố Minh xem thử): trang đầu ở mọi môn, màn có ô viết. Viền của nút trong thẻ đầu là màu chữ của thẻ.
-     Token (--focus: sáng --ink, tối --sun); mỗi cặp màu chính (viền trên giấy, thẻ trắng, thẻ chính, thẻ "đã ôn xong"; viền ô nhập trên thẻ, trên giấy)
-     có gặp và đúng điểm ảnh; tới được đủ sáu loại: link, nút, input, select, textarea, summary. manifest.webmanifest chỉ khai biểu tượng PNG, đúng cỡ
-     ảnh; favicon vẫn là icons/icon.svg. Audit sạch ở mọi màn (khung bài ôn: phần chữ). Ảnh: tests/screenshots/ui3b/, chép sang docs/hinh-ui3b/. */
+     Mọi loại dòng của danh sách, nhóm (DONG3B) đều gặp với viền vẽ vào trong. Token (--focus: sáng --ink, tối --sun); mỗi cặp màu chính (viền trên
+     giấy, thẻ trắng, thẻ chính, thẻ "đã ôn xong"; viền ô nhập trên thẻ, trên giấy) có gặp và đúng điểm ảnh; tới được đủ sáu loại: link, nút, input,
+     select, textarea, summary. manifest.webmanifest chỉ khai biểu tượng PNG, đúng cỡ ảnh; favicon vẫn là icons/icon.svg. Audit sạch ở mọi màn (khung
+     bài ôn: phần chữ). Ảnh: tests/screenshots/ui3b/, chép sang docs/hinh-ui3b/, docs/hinh-ui3c/. */
   const { quetVien, soVien, bangVien } = require("./do-vien.js");
   const OUTUI3B = OUT + "ui3b/"; fs.mkdirSync(OUTUI3B, { recursive: true });
-  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, icon: null }, UI3B_SHOTS = ["doi-pin", "mo-de"];
+  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, cat: null, icon: null }, UI3B_SHOTS = ["doi-pin", "mo-de"];
+  const DONG3B = ["summary trong details.grp", "summary trong details.tsub", "a.item.trow trong details.tsub", "a.item trong div.list", "button.item trong div.list", "button.lrow trong div.lessons", "button.lrow.plain trong div.lessons"];
   const run3b = kit(ui3b, OUTUI3B, "UI3b"), sc3b = (t) => (t.light ? "light" : "dark");
   const vien3b = (t, ten, khung) => quetVien(t.p, { khung, ten, so: ui3b.so[sc3b(t)], say: (x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${x}`) });
-  const man3b = async (t, ten, hash, wait) => { await t.open(hash, wait); await vien3b(t, ten); await t.check(ten); };
+  const man3b = async (t, ten, hash, wait, nhom) => { // nhom: đo xong thì mở mọi nhóm rồi đo lại
+    await t.open(hash, wait); await vien3b(t, ten); await t.check(ten); if (!nhom) return;
+    t.ok(ten + ": có nhóm để mở", await t.p.evaluate(() => { const l = document.querySelectorAll("#view details"); l.forEach((d) => (d.open = true)); return l.length > 0; }));
+    await vien3b(t, ten + ", mở mọi nhóm"); await t.check(ten + ", mở mọi nhóm");
+  };
   // bấm Tab tới phần tử khớp sel: viền focus hiện như với người dùng bàn phím
   const tab3b = async (t, sel, khung = t.p) => { for (let i = 0; i < 150; i++) { await t.p.keyboard.press("Tab"); if (await khung.evaluate((s) => !!document.activeElement && document.activeElement.matches(s), sel)) return; } t.ok("bấm Tab tới " + sel, false, "không tới được"); };
+
+  // chụp một phần tử (trong trang hay trong khung) kèm le px quanh nó, vì viền focus nằm ngoài phần tử; ngang: cả bề rộng màn hình
+  const chup3b = async (t, khung, sel, n, le = 10, ngang) => { const h = await khung.$(sel); await h.evaluate((e) => e.scrollIntoView({ block: "center" })); await t.p.waitForTimeout(60); const b = await h.boundingBox(), x = ngang ? 0 : Math.max(0, b.x - le), y = Math.max(0, b.y - le); await t.p.screenshot({ path: `${OUTUI3B}${n}-${sc3b(t)}.png`, clip: { x, y, width: ngang ? 360 : b.x + b.width + le - x, height: Math.min(740, b.y + b.height + le) - y } }); ui3b.shots.push(`${n}-${sc3b(t)}`); };
+  const dong3b = async (t, khung, sel, n) => { await tab3b(t, sel, khung); await chup3b(t, khung, sel, "vien-trong-" + n, 48, true); }; // một dòng đang focus và hai dòng cạnh nó
 
   const hocSinh3b = async (t) => {
     const { p } = t, B = (await t.kids([], () => [])).Bin;
@@ -9449,7 +9462,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await man3b(t, "Hôm nay", "#/home", "#today:not(.done)");
     await t.put([{ userId: B, refId: "toan4-ck1-de1", subject: "Toán", label: "Toán 4 · Cuối kì I · Đề 1", r: 20, t: 25, at: "2026-10-21T18:00:00" }]);
     await man3b(t, "Hôm nay, đã ôn xong", "#/home", "#today.done");
-    for (const [ten, hash, wait] of [["Bài ôn theo chủ đề", "#/practice?cach=chu-de", "a.trow"], ["Bài ôn làm đề", "#/practice?cach=thi", "#pMode"], ["Lịch thi", "#/calendar", ".ev"], ["Kết quả", "#/results", "#view > *"], ["Tài khoản", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait);
+    await t.open("#/practice?cach=thi", "#pMode"); await dong3b(t, p, "details.grp:not([open]) > summary", "nhom-gap");
+    await t.open("#/practice?cach=chu-de", "a.trow"); await dong3b(t, p, ".tsub[open] > a.trow:nth-child(4)", "dong-chu-de");
+    if (t.light) { const so = soVien(); await p.addStyleTag({ content: ":focus-visible{outline-offset:2px!important}" }); await quetVien(p, { ten: "viền cách 2px", so, say: () => {} }); ui3b.cat = [so.kin.length, so.phan.length]; }
+    for (const [ten, hash, wait, nhom] of [["Bài ôn theo chủ đề", "#/practice?cach=chu-de", "a.trow", true], ["Bài ôn làm đề", "#/practice?cach=thi", "#pMode", true], ["Lịch thi", "#/calendar", ".ev"], ["Kết quả", "#/results", "#view > *"], ["Tài khoản", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait, nhom);
     await tab3b(t, "#aForm input"); await t.snap("doi-pin");
     if (t.light) { const cu = []; await p.addStyleTag({ content: ":root{--focus:var(--sun);--field:var(--line)}" }); await quetVien(p, { ten: "màu cũ", say: (x) => cu.push(x) }); ui3b.cu = [cu.filter((x) => /viền focus của/.test(x)).length, cu.filter((x) => /viền ô nhập/.test(x)).length]; }
     await man3b(t, "màn mở đề", "#/quiz/toan4-ck1-de1", "#qPractice");
@@ -9466,17 +9482,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const nguoiLon3b = async (t) => {
     const { p } = t, B = (await t.kids([], () => [])).Bin, vao = (ten) => p.evaluate((id) => Store.setSession(id), ids[ten]);
     await vao("Bố Minh");
-    for (const [ten, hash, wait] of [["Tổng quan", "#/admin/overview"], ["Tài khoản trong nhà", "#/admin/users"], ["thêm học sinh", "#/admin/user/new?role=student", "#uName"], ["Lịch thi quản trị", "#/admin/events"], ["sửa kì thi", "#/admin/event/ck1-l4", "#ePick"],
-      ["Ngân hàng đề", "#/admin/banks", "#seedBanks"], ["nhập đề", "#/admin/bank/new", "#bSrc"], ["Dữ liệu", "#/admin/data"], ["Tài khoản của Bố Minh", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait || "#view > *");
-    await vao("Mẹ Bin"); await man3b(t, "trang chính của Mẹ Bin", "#/home", "#view > *"); await man3b(t, "báo cáo tuần", "#/child/" + B, "#rpMsg");
+    for (const [ten, hash, wait, nhom] of [["Tổng quan", "#/admin/overview"], ["Tài khoản trong nhà", "#/admin/users"], ["thêm học sinh", "#/admin/user/new?role=student", "#uName"], ["Lịch thi quản trị", "#/admin/events", "#pastEv", true], ["sửa kì thi", "#/admin/event/ck1-l4", "#ePick", true],
+      ["Ngân hàng đề", "#/admin/banks", "#seedBanks", true], ["nhập đề", "#/admin/bank/new", "#bSrc"], ["Dữ liệu", "#/admin/data"], ["lịch cả năm của Bố Minh", "#/calendar", "#pastEv", true], ["Tài khoản của Bố Minh", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait || "#view > *", nhom);
+    await vao("Mẹ Bin"); await man3b(t, "trang chính của Mẹ Bin", "#/home", "#view > *"); await man3b(t, "Lịch thi của Mẹ Bin", "#/calendar", "#pastEv", true); await man3b(t, "báo cáo tuần", "#/child/" + B, "#rpMsg");
+    await t.open("#/calendar", "#pastEv"); await dong3b(t, p, "#pastEv > summary", "da-qua");
     await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await man3b(t, "thiết lập", "#/", "#sName");
   };
 
   const BAI3B = [["l4-giua-ki-1", ["toan", "tv"], "tv"], ["l6-giua-ki-1", ["toan", "van", "khtn"], "van"], ["ioe-4", ["ta"], ""], ["ioe-6", ["ta"], ""]];
   const baiOn3b = async (t) => {
     const { p } = t; await t.kids([], () => []); await p.evaluate((id) => Store.setSession(id), ids["Bố Minh"]);
-    // chụp một phần tử trong khung kèm 10px quanh nó (viền focus nằm ngoài phần tử)
-    const chup = async (fr, sel, n) => { const h = await fr.$(sel); await h.evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(60); const b = await h.boundingBox(), x = Math.max(0, b.x - 10), y = Math.max(0, b.y - 10); await p.screenshot({ path: `${OUTUI3B}${n}-${sc3b(t)}.png`, clip: { x, y, width: b.x + b.width + 10 - x, height: Math.min(740, b.y + b.height + 10) - y } }); ui3b.shots.push(`${n}-${sc3b(t)}`); };
     for (const [m, mon, viet] of BAI3B) {
       await p.goto("about:blank"); await p.goto(BASE + "/#/play/" + m);
       let fr = null; for (let i = 0; i < 100 && !fr; i++) { const f = p.frames().find((x) => x.url().includes(`/modules/${m}/`)); if (f && (await f.$(".hero").catch(() => null))) fr = f; else await p.waitForTimeout(100); }
@@ -9486,17 +9501,17 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
         await vien3b(t, ten, fr); await chu(ten);
         const k = await fr.evaluate(() => { const s = getComputedStyle(document.querySelector(".hero")), hex = (v) => "#" + v.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join(""); return `${hex(s.color)} trên ${hex(s.backgroundColor)}`; }), c = ui3b.so[sc3b(t)].cap.get(k);
         t.ok(`${ten}: viền của nút trong thẻ đầu là ${k}, đúng điểm ảnh`, !!c && c.cr >= 3 && c.anh > 0, c || null);
-        await tab3b(t, ".hero .btn", fr); await chup(fr, ".hero", `the-dau-${m}-${s}`);
+        await tab3b(t, ".hero .btn", fr); await chup3b(t, fr, ".hero", `the-dau-${m}-${s}`); if (`${m}-${s}` === "l4-giua-ki-1-toan") await dong3b(t, fr, ".lessons > .lrow:nth-child(2)", "on-theo-bai");
       }
       if (viet) { await fr.click(`.stab[data-sid="${viet}"]`); await fr.click('.wrow[data-w="0"]'); } else await fr.click("#impBtn");
-      const o = viet ? "#draft" : "#src"; await fr.waitForSelector(o); await vien3b(t, m + " · ô viết", fr); await chu(m + " · ô viết"); await tab3b(t, o, fr); await chup(fr, o, "o-viet-" + m);
+      const o = viet ? "#draft" : "#src"; await fr.waitForSelector(o); await vien3b(t, m + " · ô viết", fr); await chu(m + " · ô viết"); await tab3b(t, o, fr); await chup3b(t, fr, o, "o-viet-" + m);
     }
   };
-  await Promise.all([["học sinh", hocSinh3b], ["người lớn", nguoiLon3b], ["bài ôn", baiOn3b]].flatMap(([name, flow]) => ["light", "dark"].map((sc) => run3b(sc, name, "2026-10-21T19:00:00", flow))));
+  await Promise.all([["học sinh", "2026-10-21T19:00:00", hocSinh3b], ["người lớn", "2026-12-23T19:30:00", nguoiLon3b], ["bài ôn", "2026-10-21T19:00:00", baiOn3b]].flatMap(([name, at, flow]) => ["light", "dark"].map((sc) => run3b(sc, name, at, flow))));
   await pairs(ui3b, OUTUI3B, UI3B_SHOTS);
-  { // hai bản ghép của bài ôn: thẻ đầu ở mọi màu môn, ô viết; mỗi hàng một giao diện
+  { // ba bản ghép: thẻ đầu của bài ôn ở mọi màu môn, ô viết, bốn loại dòng có viền vẽ vào trong; mỗi hàng một giao diện
     const gp = await browser.newPage({ viewport: { width: 1500, height: 400 }, deviceScaleFactor: 1 });
-    for (const [n, l, w] of [["the-dau", BAI3B.flatMap(([m, mon]) => mon.map((s) => `${m}-${s}`)), 200], ["o-viet", BAI3B.map(([m]) => m), 300]]) {
+    for (const [n, l, w] of [["the-dau", BAI3B.flatMap(([m, mon]) => mon.map((s) => `${m}-${s}`)), 200], ["o-viet", BAI3B.map(([m]) => m), 300], ["vien-trong", ["nhom-gap", "dong-chu-de", "da-qua", "on-theo-bai"], 360]]) {
       if (!l.every((x) => ["light", "dark"].every((sc) => ui3b.shots.includes(`${n}-${x}-${sc}`)))) continue;
       const hang = (sc) => l.map((x) => `<img src="data:image/png;base64,${fs.readFileSync(`${OUTUI3B}${n}-${x}-${sc}.png`).toString("base64")}" width="${w}">`).join("");
       await gp.setViewportSize({ width: l.length * (w + 8) + 8, height: 400 }); await gp.setContent(`<body style="margin:0;padding:8px;background:#888;display:grid;grid-template-columns:repeat(${l.length},${w}px);gap:8px;align-items:start">${hang("light")}${hang("dark")}</body>`);
@@ -9514,11 +9529,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     if (!k.focus || k.focus !== (sc === "light" ? k.ink : k.sun)) ui3b.problems.push(`UI3b · ${sc} · --focus là ${k.focus}`);
     if (thieu.length) ui3b.problems.push(`UI3b · ${sc} · cặp màu chưa gặp hoặc điểm ảnh khác màu tính: ${thieu.join("; ")}`);
     if (so.the.size !== 6) ui3b.problems.push(`UI3b · ${sc} · Tab chỉ tới ${[...so.the].join()}`);
-    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập; viền bị khung cắt hết: ${so.kin.length}\n  ` + bangVien(so).join("\n  "));
+    const dong = DONG3B.filter((k) => !so.trong.has(k)); if (dong.length) ui3b.problems.push(`UI3b · ${sc} · không gặp dòng có viền vẽ vào trong: ${dong.join("; ")}`);
+    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập, đọc điểm ảnh ${so.loai.size} loại phần tử; viền bị khung cắt cả bốn cạnh: ${so.kin.length}, một phần: ${so.phan.length}; bị khối khác che (đã biết): ${so.khuat.length}\n  viền vẽ vào trong: ${[...so.trong].map((x) => x.join(" ")).join(", ")}\n  ` + bangVien(so).join("\n  "));
   }
-  const ui3bOK = !ui3b.problems.length && ui3b.done.length === 6 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet"].every((n) => ui3b.shots.includes(n))
-    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
-  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, ui3b.icon, "problems:", ui3b.problems);
+  const ui3bOK = !ui3b.problems.length && ui3b.done.length === 6 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet", "vien-trong"].every((n) => ui3b.shots.includes(n))
+    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && !!ui3b.cat && ui3b.cat.every((n) => n > 0) && ["light", "dark"].every((sc) => !ui3b.so[sc].kin.length && !ui3b.so[sc].phan.length) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
+  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, "viền cách 2px [cắt hết, cắt một phần]:", ui3b.cat, ui3b.icon, "problems:", ui3b.problems);
 
   step("line breaks in question text (L66)");
   /* Phiên 9ag (docs/SUA-LOI-CHAY-THU.md, L66): 360 × 740 sáng và tối, bản lưu trên máy, Linh (lớp 10), An (lớp 9), ngày 23/12/2026. Đề bài có dấu

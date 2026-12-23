@@ -22,7 +22,7 @@ const nodeCrypto = require("crypto");
 const { pathToFileURL } = require("url");
 const { createBackend } = require("./fake-backend.js");
 const { createFakeSupabase } = require("./fake-client.js");
-const { quetVien, vienO, soVien } = require("../do-vien.js"); // viền focus, viền ô nhập từ 3:1 với nền (UI3b)
+const { quetVien, vienO, soVien } = require("../do-vien.js"); // viền focus, viền ô nhập từ 3:1 với nền (UI3b), viền không bị khung cắt (UI3c)
 
 const BASE = process.env.BASE_URL || "http://localhost:8000";
 /* Dữ liệu của app nạp trong node (như run.sh): lịch mặc định và danh mục đề, cho kiểm tra "tài khoản cũ nhận lịch mới". */
@@ -174,9 +174,11 @@ async function run(browser, scheme) {
     return ctx;
   }
   const wait = (page, ms) => page.waitForTimeout(ms || 250);
-  /* UI3b (X92, X93): viền ô nhập đo ở mọi ảnh (vienO trong shot); viền focus đo ở trang admin bằng cách bấm Tab đi hết trang (quetVien; các màn
-     của app: bước "focus ring and field borders (UI3b)" của tests/e2e.js). */
+  /* UI3b (X92, X93), UI3c (X105): viền ô nhập đo ở mọi ảnh (vienO trong shot). Viền focus đo bằng cách bấm Tab đi hết trang (quetVien): thấy đủ bốn
+     cạnh, không bị khung có overflow cắt, từ 3:1 với nền; ở Các con, Lịch thi, Cài đặt của Khu phụ huynh (vienP) và ở trang admin (vienAd). Các
+     màn của bản lưu trên máy: bước "focus ring and field borders (UI3b)" của tests/e2e.js. */
   const vien = { so: soVien(), sai: [], say: (x) => vien.sai.push("UI3b · " + x) };
+  const vienP = (page, ten) => quetVien(page, { ten: "Khu phụ huynh, " + ten, say: vien.say, so: vien.so });
   /* Kiểm tra 360px rồi chụp ảnh (cả trang, từ đầu trang; ẩn toast). Thanh tab dưới của con (#tabbar, UX1) cố định ở mép màn hình:
      chụp cả trang thì ghim tạm xuống cuối trang như pinTabs của tests/e2e.js. */
   async function shot(page, name) {
@@ -312,7 +314,7 @@ async function run(browser, scheme) {
   c.ux3b.settingsForm = await p.evaluate(() => ({ focus: document.activeElement.id, back: document.querySelector("#view .linkbtn[data-go]").dataset.go }));
   await p.check("#uNoPin"); await p.click("#uForm [type=submit]"); await p.waitForSelector("#kidsBox");
   c.ux3b.noPin = (await p.evaluate(() => location.hash)) + " | " + (await text(p, "#toast")) + " | " + (await until(p, () => !be.T.profiles.find((x) => x.id === naId).pin_hash));
-  await p.goto(BASE + "/#/admin/overview"); await p.waitForSelector("#start");
+  await p.goto(BASE + "/#/admin/overview"); await p.waitForSelector("#start"); await vienP(p, "Các con");
   // UX2: tab Lịch thi của khu phụ huynh: chỉ khối của các con ("Lớp 4 · Bin", "Lớp 6 · Na"), kì thi dự kiến có nút "Trường đã báo lịch? Sửa ngày",
   // hộp sửa ngày mở ngay dưới thẻ, Lưu thì bỏ cờ dự kiến và lên máy chủ; #/calendar của phụ huynh cũng về đây
   await p.goto(BASE + "/#/calendar"); await wait(p);
@@ -341,10 +343,10 @@ async function run(browser, scheme) {
   await p.goto(BASE + "/#/admin/settings"); await p.waitForSelector("#kidsBox"); await p.goto(BASE + "/#/admin/events"); await p.waitForSelector("#pastEv"); await wait(p); // không tải lại trang: mất danh sách ô CAPTCHA của bản giả lập
   c.ux30.past = await p.evaluate(() => { const b = document.querySelector("#pastEv"), all = [...document.querySelectorAll("#parentCal [data-ev]")], out = all.filter((x) => !b.contains(x));
     return { sum: b.querySelector("summary").textContent.replace(/\s+/g, " ").trim(), open: b.open, ids: all.filter((x) => b.contains(x)).map((x) => x.dataset.ev).join(), first: b.contains(all[0]), next: Math.round(out[0].querySelector("b").getBoundingClientRect().bottom) }; });
-  await shot(p, "c6d-lich-thi-da-qua-thu-gon");
+  await shot(p, "c6d-lich-thi-da-qua-thu-gon"); await vienP(p, "Lịch thi");
   await p.click("#pastEv > summary"); await wait(p);
   c.ux30.opened = await p.evaluate(() => { const b = document.querySelector("#pastEv"); return { text: /dự kiến|đã báo lịch/i.test(b.textContent), fix: b.querySelectorAll("[data-fix]").length, act: [...b.querySelectorAll(".ev-act")].map((x) => [...x.children].map((a) => a.textContent.trim() + "=" + a.getAttribute("href")).join("+")).join() }; });
-  await shot(p, "c6e-lich-thi-da-qua");
+  await shot(p, "c6e-lich-thi-da-qua"); await vienP(p, "Lịch thi, mở “Đã qua”");
   await p.click('#pastEv a[href="#/admin/event/ux30-qua"]'); await p.waitForSelector("#eForm"); c.ux30.form = await p.inputValue("#eTitle");
   await p.evaluate(() => { Store.removeEvent("ux30-qua"); return Store.flush(); }); await p.goto(BASE + "/#/admin/events"); await p.waitForSelector("#pastEv"); await wait(p);
   await p.click('.tabs [data-g="6"]'); await wait(p);
@@ -354,7 +356,7 @@ async function run(browser, scheme) {
   c.ux2.settings = await p.evaluate(() => ({ tabs: [...document.querySelectorAll(".tabs button")].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")).join(), h3: [...document.querySelectorAll("#view h3")].map((h) => h.textContent).join(),
     kids: document.querySelectorAll("#kidsBox .item").length, links: [...document.querySelectorAll("#banksBox a, #moreBox a")].map((a) => (a.querySelector("b") || a).textContent.trim() + "=" + a.getAttribute("href")).join(), info: !!document.querySelector("#infoBox, #dSchool, #dYear"), main: document.querySelectorAll("#view .btn.main").length, // nút vàng: không còn (UX30, X103)
     acct: (document.querySelector('#moreBox a[href="#/account"] .small') || {}).textContent, pin: [...document.querySelectorAll("#kidsBox p")].pop().textContent })); // UX27 (K4): không còn Thông tin chung
-  await shot(p, "c5-cai-dat");
+  await shot(p, "c5-cai-dat"); await vienP(p, "Cài đặt");
   // UX10 (X41): thẻ "Nhắc con ôn bài" ngay sau Hồ sơ con; bấm nút thì tải file nhắc ôn (mặc định T2–T6, 19:30)
   c.ux10 = await p.evaluate(() => { const b = document.querySelector("#studyRemind"); return b ? { after: b.previousElementSibling && b.previousElementSibling.id, h3: b.querySelector("h3").textContent,
     pressed: [...b.querySelectorAll(".day-pick button")].map((x) => (x.getAttribute("aria-pressed") === "true" ? 1 : 0)).join(""), time: b.querySelector("#rmTime").value } : null; });
@@ -1207,15 +1209,15 @@ async function run(browser, scheme) {
     return !!svg && Math.abs(b(svg).height - 40) < 0.5 && !!sub && b(sub).width > 0 && sub.textContent === "Trang admin" && !sub.classList.contains("tagline")
       && !!out && b(document.querySelector(".top a.brand")).right <= b(out).left; });
   await shot(a, "c18-admin-danh-sach");
-  /* UI3b: bốn tab và trang xem nhanh của trang admin (chung css/app.css) đo viền focus, viền ô nhập; tab Tài khoản ở máy tính 1366 × 768, ảnh
-     c18b-admin-1366: ô tìm đang giữ focus bằng bàn phím. */
+  /* UI3b, UI3c: bốn tab và trang xem nhanh của trang admin (chung css/app.css) đo viền focus, viền ô nhập ở 360px; tab Tài khoản đo thêm ở máy tính
+     1366 × 768, ảnh c18b-admin-1366: ô tìm đang giữ focus bằng bàn phím. */
   const vienAd = (ten) => quetVien(a, { ten: "trang admin, " + ten, say: vien.say, so: vien.so });
-  await a.setViewportSize({ width: 1366, height: 768 }); await vienAd("Tài khoản");
+  await a.setViewportSize({ width: 1366, height: 768 }); await vienAd("Tài khoản, máy tính");
   await a.evaluate(() => document.activeElement.blur());
   for (let i = 0; i < 40 && !(await a.evaluate(() => document.activeElement.id === "q")); i++) await a.keyboard.press("Tab");
   ad.vienQ = await a.evaluate(() => document.activeElement.matches("#q:focus-visible"));
   await a.screenshot({ path: path.join(OUT, `c18b-admin-1366-${scheme}.png`) });
-  await a.setViewportSize({ width: 360, height: 760 });
+  await a.setViewportSize({ width: 360, height: 760 }); await vienAd("Tài khoản");
   await a.fill("#q", "BIN"); ad.search = await rows();
   await a.fill("#q", "khong-co-ai"); ad.none = await text(a, "#accList");
   await a.fill("#q", ""); await a.selectOption("#st", "locked"); ad.lockedOnly = await rows();
@@ -1404,7 +1406,7 @@ async function run(browser, scheme) {
   const libOf = (f) => { const s = fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8"); return [(/src:\s*"(https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^"]+)"/.exec(s) || [])[1], (/integrity:\s*"([^"]+)"/.exec(s) || [])[1]].join(" "); };
   ad.lib = /supabase-js@[\d.]+\/.* sha384-/.test(libOf("admin.html")) && libOf("admin.html") === libOf("js/store-supabase.js");
 
-  console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv);
+  console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv, `viền focus: ${vien.so.n} điểm dừng, bị khung cắt cả bốn cạnh ${vien.so.kin.length}, một phần ${vien.so.phan.length}, vẽ vào trong:`, vien.so.trong, "bị khối khác che (đã biết):", vien.so.khuat);
   const checks = {
     "đăng nhập: dòng “Quên mật khẩu?” lấy chữ và đường liên hệ từ js/config.js": c.contact === CONTACT + " · Nhắn Zalo cho cô Lan",
     "S1: thẻ “Chưa có tài khoản?” dưới form, link từ signupText, signupUrl (để trống thì contactText, contactUrl)": /^Chưa có tài khoản\? OnUp đang dùng thử với các gia đình được mời/.test(c.signup.text)
@@ -1590,7 +1592,8 @@ async function run(browser, scheme) {
     "admin: tài khoản gia đình thấy “Không có quyền”; sai mật khẩu thì báo": /Không có quyền/.test(ad.noPerm) && /chưa đúng/.test(ad.wrong),
     "admin: phiên chỉ trong thẻ, riêng với trang học; tải lại vẫn đăng nhập": ad.session && ad.appSeparate,
     "Logo: trang admin có logo SVG cao 40px, dòng “Trang admin” luôn hiện, bên trái nút Đăng xuất": ad.brand,
-    "UI3b: viền ô nhập ở mọi màn, viền focus ở trang admin (bấm Tab đi hết trang) từ 3:1 với nền": ad.vienQ && !vien.sai.length && vien.so.n > 40 && vien.so.o > 40,
+    "UI3b, UI3c: viền ô nhập ở mọi màn từ 3:1 với nền; viền focus ở Khu phụ huynh (Các con, Lịch thi, Cài đặt), trang admin (bấm Tab đi hết trang) thấy đủ bốn cạnh, không bị khung cắt, từ 3:1 với nền; dòng của danh sách, “Đã qua” vẽ viền vào trong":
+      ad.vienQ && !vien.sai.length && !vien.so.kin.length && !vien.so.phan.length && vien.so.n > 100 && vien.so.o > 40 && ["a.item trong div.list", "summary trong details.grp"].every((k) => vien.so.trong.has(k)),
     "admin: số liệu nhanh (tài khoản, dùng trong 7 ngày, hồ sơ con theo khối)": ad.stats === "2 tài khoản | 1 dùng trong 7 ngày | 3 hồ sơ con" && /Lớp 4: 1/.test(ad.byGrade) && /Lớp 6: 2/.test(ad.byGrade),
     "admin: danh sách; tìm theo tên đăng nhập, tên (không dấu), ghi chú; lọc tài khoản đang khóa": ad.rows === "nha.na,nha.bin" && ad.search === "nha.bin" && /Không thấy/.test(ad.none)
       && ad.lockedOnly === "nha.bin" && ad.noteSearch === "nha.bin" && ad.foldSearch === "nha.bin",
