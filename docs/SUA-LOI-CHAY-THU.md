@@ -1658,6 +1658,7 @@ Sáu lỗi của đợt chạy thử 22/12/2026, một Pull Request. Sửa `js/q
 Xong khi:
 - Bước mới “line breaks in question text (L66)” của `tests/e2e.js`, 360px sáng và tối: `van10-ck1-de1` câu 6 có ba dòng thơ riêng; `toan10-ck1-de2` câu 15 các ý a, b ở dòng riêng, cả ở khối tự chấm; `audit` sạch.
 - `tests/e2e.js` in E2E OK, `tests/supabase/cloud-e2e.js` in CLOUD E2E OK.
+- Đã làm ở PR #518. Câu xem lại ở màn kết quả (dòng tóm tắt của “Câu cần xem lại”, hộp của bảng câu) cần bọc chữ đề bài trong một thẻ riêng `.q-txt` (`js/quiz.js`), vì phần tử cũ có cả số câu, nhãn mức độ. Hai chỗ rút gọn giữ như cũ: 60 chữ cái đầu của câu tự luận ở màn kết quả ôn luyện, danh sách câu đã báo.
 
 ### Phiên 9ah
 
@@ -1665,9 +1666,4 @@ Xong khi:
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505). Phiên chờ làm: 9ag (L66), chủ app mở tay, lời giao việc ngay dưới đây; 9ah (L67) và 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L68) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
-
-**Phiên 9ag · Đề bài giữ dấu xuống dòng (L66)** (sửa `css/`, chủ app mở tay và Merge; làm sớm vì lớp 10 đang thi cuối kì I đến 8/1/2027)
-> Đọc CLAUDE.md (“Quy ước code”, “Viết bước kiểm thử mới”); L66 ở mục 1, đoạn “Phiên 9ag” ở mục 2 của docs/SUA-LOI-CHAY-THU.md. Làm L66 theo đoạn đó. Sửa `css/app.css`, `tests/`, tài liệu; không sửa `data/banks/`, `modules/`; chỉ sửa `js/` khi cần bọc chữ đề bài trong một thẻ riêng.
->
-> Xong khi: đủ các ý “Xong khi” của đoạn “Phiên 9ag”. Ghi bước kiểm thử vào mục 4 của tests/README.md. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên 9ag: …”, không Merge), có ảnh 360px trước và sau của câu 6 `van10-ck1-de1`. Có số Pull Request thì cập nhật bảng “Đã xong”, dòng trạng thái của docs/KE-HOACH-PHAT-TRIEN-ONUP.md, câu “Phiên chờ làm” ở trên và xóa khối này.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518). Phiên chờ làm: 9ah (L67) và 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L68) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.

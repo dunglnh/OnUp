@@ -509,6 +509,10 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .note-more>summary .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .note-more>p{margin:0;padding:0 14px 14px;overflow-wrap:anywhere}
 .qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+/* đề bài giữ dấu xuống dòng trong dữ liệu (khổ thơ, lời thoại, ý a, b; Phiên 9ag, L66) ở mọi chỗ in ra: màn câu hỏi, trang cả đề, khối tự
+   chấm, ô xem trước, câu xem lại (.q-txt). Chỉ đặt cho phần tử chứa đúng chữ đề bài, không đặt cho khối bọc ngoài: xuống dòng của mẫu HTML
+   sẽ thành dòng trống. */
+.qtext,.all-q>p,.self-q>b,.pv-q,.q-txt{white-space:pre-line}
 .qtext{font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
 .qtext.long{font-size:1.02rem;font-weight:500;line-height:1.65}
 /* chỉ số dưới trong chữ của câu ("F_ms" → F<sub>ms</sub>, nbNum trong js/quiz.js; Phiên UX30, X102): nhỏ nhất 13px, không làm cao dòng */
