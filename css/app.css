@@ -60,8 +60,10 @@ button{cursor:pointer}
 a{color:var(--brand)}
 [hidden]{display:none!important}
 
-/* thanh trên */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;position:sticky;top:0;background:var(--bg);z-index:10}
+/* thanh trên: dính ở đầu trang, cao 65px. #view chừa 5px ở đầu, bằng viền focus (3px, cách 2px), để link, nút ở hàng đầu trang không bị
+   thanh trên che mất cạnh trên của viền (UI3c); bớt hay thêm ở một chỗ thì bù ở chỗ kia, không thì nội dung mọi màn dời theo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 5px;position:sticky;top:0;background:var(--bg);z-index:10}
+#view{padding-top:5px}
 /* Logo Khối ghép có mũ (chủ app chốt 14/12/2026; SVG trong index.html, admin.html): cao 40px, tô --brand, --sun (tối tự đổi theo token).
    Sau vạch là dòng nhỏ .brand-sub: khẩu hiệu .tagline (index.html) chỉ ở màn chưa chọn người học; admin.html luôn ghi "Trang admin". */
 .brand{display:flex;align-items:center;gap:12px;min-height:44px;background:none;border:0;padding:0;text-decoration:none;color:var(--brand)}
@@ -169,7 +171,7 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .empty img{width:96px;height:96px}
 .empty h3{font-size:1.125rem}
 .empty .btn{margin-top:4px}
-/* chi tiết kì thi (openEvent): mở hộp thì cuộn tới, chừa thanh trên dính (cao 70px) và thanh tab cố định (cao 63px, thêm mép an toàn
+/* chi tiết kì thi (openEvent): mở hộp thì cuộn tới, chừa thanh trên dính (cao 65px) và thanh tab cố định (cao 63px, thêm mép an toàn
    dưới); js/app.js đọc hai số này để biết hộp có vừa phần nhìn thấy không (Phiên 9af, L63) */
 #evDetail{scroll-margin:80px 0 14px}
 .tabbed #evDetail{scroll-margin-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
@@ -356,7 +358,7 @@ button.item{width:100%;text-align:left;background:transparent;border-left:0;bord
    .grp>summary), mỗi chủ đề một a.item.trow (cả dòng là link, lề trái 28px, cao ≥ 56px; ô bên phải 44px: ✓, "›" hay nút vàng nhỏ "Ôn");
    dòng .t-note cuối nhóm cho môn không có chủ đề ("Toán chỉ có ở Làm đề như thi."); dòng .t-few cuối môn cho chủ đề ít câu (Phiên UX29,
    X85: "3 chủ đề ít câu, ôn trong đề: …"), lùi vào như dòng chủ đề */
-.tsub{border-top:1px solid var(--line);min-width:0;scroll-margin-top:84px} /* thanh trên dính cao 70px (mở môn vừa ôn: practiceView, UX30) */
+.tsub{border-top:1px solid var(--line);min-width:0;scroll-margin-top:84px} /* thanh trên dính cao 65px (mở môn vừa ôn: practiceView, UX30) */
 .list>.tsub:first-child{border-top:0}
 .tsub>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;cursor:pointer;list-style:none}
 .tsub>summary::-webkit-details-marker{display:none}
@@ -773,6 +775,7 @@ body.playing{padding-bottom:0}
   .app{max-width:none}
   .top,.foot,.noprint,.toast,.tabbar{display:none!important}
   body.tabbed{padding-bottom:0}
+  #view{padding-top:0}
   .panel,.stat,.ev,.item,.rp-sub,.rp-days{break-inside:avoid}
   h1,h2,.label{break-after:avoid}
   .bar,.bar i,.rp-day,.tag,.av,.ev{-webkit-print-color-adjust:exact;print-color-adjust:exact}
