@@ -5,7 +5,7 @@
 // số liệu đọc từ chữ của đề hoặc từ hình, đáp án tính bằng code (so với ans, o[0] hoặc các ý tính được của câu đúng/sai 4 ý; câu tự luận so
 // với thang chấm và bài gợi ý).
 // Sinh học (Bài 1–13, trọng tâm Bài 8–13): lượng nước thoát qua khí khổng, glucose tích luỹ một ngày đêm, hệ số hô hấp, năng lượng khẩu phần,
-// lượng khí tới phế nang, lưu lượng tim, vận tốc máu trong mao mạch, phần dịch lọc trở lại máu, hiệu quả vaccine; phương thức trao đổi chất,
+// lượng khí tới phế nang, lưu lượng tim (theo chu kì tim, theo lượng O₂), phần dịch lọc trở lại máu, hiệu quả vaccine; phương thức trao đổi chất,
 // nguyên tố khoáng, enzyme khử nitrate, van tim, hệ dẫn truyền tim, cơ quan bài tiết theo bảng. Hình đọc lại bằng code: khí khổng, đồ thị hút
 // và thoát hơi nước, bảng ion, đồ thị quang hợp theo ánh sáng, sơ đồ hai pha, phiến mang, hai hệ tuần hoàn, chu kì tim, bảng ba phần hệ mạch,
 // đồ thị kháng thể, đồ thị glucose trong máu.
@@ -117,7 +117,7 @@ const thuong = (s) => String(s).toLowerCase();
    TRAO_KHI nơi trao đổi khí (Bài 9); DAN_TRUYEN thứ tự hệ dẫn truyền tim, VAN các van mở khi tâm thất co, VAN_GIUA mỗi van nằm giữa hai phần nào
    (Bài 10); HANG_RAO, MIEN_DICH dấu hiệu của enzyme, tế bào, bệnh (Bài 12); BAI_TIET chất thải của mỗi cơ quan, GLUCOSE mức bình thường trong
    máu (Bài 13). GDKT&PL: LAM_PHAT ngưỡng của ba mức (Bài 3, % mỗi năm); THAT_NGHIEP dấu hiệu của các loại, LI_DO nguyên nhân thất nghiệp (Bài 4);
-   VIEC_CAM việc pháp luật cấm (Bài 5); TIEU_CHI bốn tiêu chí đánh giá ý tưởng (Bài 6); PHAM_CHAT biểu hiện của đạo đức kinh doanh (Bài 7).
+   VIEC_CAM việc pháp luật cấm (Bài 5); TIEU_CHI bốn tiêu chí đánh giá ý tưởng, NANG_LUC bốn năng lực của người kinh doanh (Bài 6); PHAM_CHAT biểu hiện của đạo đức kinh doanh (Bài 7).
    Có OnUp-Book thì các cụm ở SACH_CO phải có trong chữ của cuốn. */
 const PHUONG_THUC = (nangLuong, carbon) => (/ánh sáng/.test(nangLuong) ? "quang" : "hoá") + (carbon === "CO₂" ? " tự dưỡng" : " dị dưỡng");
 const KHOANG = { Magnesium: /trong phân tử diệp lục/, Calcium: /trong thành tế bào/, Potassium: /đóng mở khí khổng/ };
@@ -140,13 +140,14 @@ const THAT_NGHIEP = { "Thất nghiệp tạm thời": /Vừa tốt nghiệp .* m
 const LI_DO = { "khách quan": /phá sản|đóng cửa/, "chủ quan": /tự xin nghỉ|bỏ ca|không chịu học/ };
 const VIEC_CAM = /ghi số đề|đánh bạc|buôn lậu/;
 const TIEU_CHI = { "trong, lợi": "điểm mạnh", "trong, bất lợi": "điểm yếu", "ngoài, lợi": "cơ hội", "ngoài, bất lợi": "thách thức" };
-const PHAM_CHAT = { "Trách nhiệm": /xử lí nước thải/, "Trung thực": /ghi “100% cotton”/, "Nguyên tắc": /chưa có phiếu xuất kho/, "Tôn trọng con người": /xin nghỉ để khám thai/, "Gắn kết các lợi ích": /cam kết mua hết cà phê/ };
+const NANG_LUC = { "Năng lực quản lí": /xếp việc hợp lí .* quan hệ tốt với nhà cung cấp/, "Năng lực học tập": /mày mò quay video/, "Năng lực lãnh đạo": /định hướng|chiến lược/, "Năng lực chuyên môn": /công thức làm bánh|tay nghề làm nón/ };
+const PHAM_CHAT = { "Trách nhiệm": /xử lí nước thải/, "Trung thực": /ghi “100% cotton”/, "Nguyên tắc": /chưa có phiếu xuất kho/, "Tôn trọng con người": /nghỉ để đi khám thai/, "Gắn kết các lợi ích": /cam kết mua hết cà phê/ };
 const SACH_CO = {
   "sinh-hoc-11": ["Hoá tự dưỡng là phương thức sinh vật sử dụng nguồn carbon", "Giai đoạn huy động năng lượng", "enzyme nitrate reductase và nitrite", "phân tử diệp lục a ở trung tâm phản ứng", "ăn lọc, ăn hút và ăn thức ăn rắn",
     "1 g protein cung cấp 4,1 kcal, 1 g lipid cung cấp 9,3 kcal", "nhỏ nhất là ống khí tận", "không có khí cặn", "xoang cơ thể", "nút xoang nhĩ", "bó His", "enzyme pepsin", "Các tương bào sản sinh ra các", "tế bào nhớ", "là dị nguyên", "Bệnh tự miễn", "bilirubin",
     "3,9-6,4mmol/L", "đai Caspary", "abscisic acid", "điểm bù ánh sáng", "điểm bão hoà ánh sáng", "lọc ở cầu thận, tái hấp thụ và tiết chất ở ống thận", "thụ thể áp lực"],
   "giao-duc-kinh-te-va-phap-luat-11": ["Lạm phát vừa phải", "Lạm phát phi mã", "Siêu lạm phát", "Thất nghiệp tạm thời", "Thất nghiệp cơ cấu", "Thất nghiệp chu kì", "Thất nghiệp tự nguyện", "Nguyên nhân chủ quan", "Nguyên nhân khách quan",
-    "điểm mạnh, điểm yếu, cơ hội", "Lợi thế nội tại", "Cơ hội bên ngoài", "tính bền vững", "Gắn kết các lợi ích", "giá cả sức lao động", "lao động giản đơn", "Người Việt Nam ưu tiên dùng hàng Việt Nam", "trân trọng kế thừa nét đẹp truyền", "Tiêu dùng xanh, tiêu dùng sạch", "Năng lực quản lí"]
+    "điểm mạnh, điểm yếu, cơ hội", "Lợi thế nội tại", "Cơ hội bên ngoài", "tính bền vững", "Gắn kết các lợi ích", "giá cả sức lao động", "lao động giản đơn", "Người Việt Nam ưu tiên dùng hàng Việt Nam", "trân trọng kế thừa nét đẹp truyền", "Tiêu dùng xanh, tiêu dùng sạch", "Năng lực lãnh đạo", "Năng lực quản lí", "Năng lực chuyên môn", "Năng lực học tập", "Thị trường việc làm là nơi", "các phiên giao dịch việc làm", "hoạt động lao động tạo ra thu nhập"]
 };
 MON.forEach((m) => {
   const f = path.join(BOOK, "lop-11", m.sach, "chu.txt"); if (!fs.existsSync(f)) return;
@@ -312,16 +313,16 @@ const CHECKS = [
   { id: "sh1", has: "hệ tuần hoàn của hai động vật X và Y", right: (q) => { const v = docVong(q.svg, "hai hệ tuần hoàn"), ve = (c) => c.filter((e) => e.endsWith("→Tim")).length; assert.deepEqual(v, { X: ["Cơ quan→Tim", "Mang→Cơ quan", "Tim→Mang"], Y: ["Cơ quan→Tim", "Phổi→Tim", "Tim→Cơ quan", "Tim→Phổi"] });
     cong4(q, /X có thể là sơ đồ của chim/, /Ở Y, máu trở về tim hai lần/, /Ở X, máu tới các cơ quan có áp lực cao hơn/, /Ở X, máu rời tim là máu nghèo O₂/); return [v.X.some((e) => /Phổi/.test(e)), ve(v.Y) === 2, v.X.includes("Tim→Cơ quan"), v.X.includes("Cơ quan→Tim") && v.X.includes("Tim→Mang")]; } },
   { id: "sh1", has: "Đúng lúc hai tâm thất đang co", right: () => hoa(VAN.mo.join(" và ")) },
-  { id: "sh1", has: "thời gian co (phần tô đậm)", right: (q) => { const c = docChuKi(q.svg, "chu kì tim"), nhi = c["Tâm nhĩ"], that = c["Tâm thất"], T0 = Math.round((nhi[1][0] - nhi[0][0]) * 100) / 100, [v] = so(q.q, "đẩy # mL máu"); assert.ok(gan(that[1][0] - that[0][0], T0, 0.01) && that.every((t, i) => gan(t[0], nhi[i][1], 0.05) && gan(t[1] - t[0], 0.3, 0.05)) && nhi.every((t) => gan(t[1] - t[0], 0.1, 0.05)), "tâm thất co ngay sau tâm nhĩ; co 0,1 giây và 0,3 giây như sách");
+  { id: "sh1", has: "thời gian co (phần tô đậm)", right: (q) => { const c = docChuKi(q.svg, "chu kì tim"), nhi = c["Tâm nhĩ"], that = c["Tâm thất"], T0 = Math.round((nhi[1][0] - nhi[0][0]) * 100) / 100, [v] = so(q.q, "đẩy đi # mL máu"); assert.ok(gan(that[1][0] - that[0][0], T0, 0.01) && that.every((t, i) => gan(t[0], nhi[i][1], 0.05) && gan(t[1] - t[0], 0.3, 0.05)) && nhi.every((t) => gan(t[1] - t[0], 0.1, 0.05)), "tâm thất co ngay sau tâm nhĩ; co 0,1 giây và 0,3 giây như sách");
     coX(q, "60 : " + vn(T0) + " = " + vn(60 / T0)); return Math.round(60 / T0) * v / 1000; } },
-  { id: "sh1", has: "van hai lá của ông Tám", right: (q) => { coX(q, VAN_GIUA["van hai lá"].join(" và ")); return luaChon(q, new RegExp("dội ngược lên " + VAN_GIUA["van hai lá"][0] + "$")); } },
+  { id: "sh2", has: "van hai lá của ông Tám", right: (q) => { coX(q, VAN_GIUA["van hai lá"].join(" và ")); return luaChon(q, new RegExp("dội ngược lên " + VAN_GIUA["van hai lá"][0] + "$")); } },
   { id: "sh1", has: "Bụi bay vào mắt", right: (q) => tuBang(HANG_RAO, q.q) },
   { id: "sh1", has: "Cứ đến mùa hoa bưởi", right: (q) => tuBang(MIEN_DICH, q.q) },
   { id: "sh1", has: "Khi virus đã chui vào trong tế bào phổi", right: (q) => tuBang(MIEN_DICH, q.q) },
   { id: "sh1", has: "Một con thỏ được tiêm kháng nguyên M", right: (q) => { const d = docDuong(q.svg, "hai loại kháng thể", ["X", "Y"], true), dinh = (D) => D.reduce((a, b) => (b[1] > a[1] ? b : a)), x = dinh(d.X), y = dinh(d.Y), cu = /tiêm kháng nguyên (\p{Lu}) ở ngày 0/u.exec(q.q)[1], moi = /một kháng nguyên mới là (\p{Lu})/u.exec(q.q)[1];
     assert.ok(cu !== moi && x[1] > 2 * y[1] && x[0] < y[0] - 2, "X nhiều hơn hẳn và sớm hơn Y"); coX(q, "đó là đường X", "ít hơn: đường Y"); return luaChon(q, new RegExp("^Y chống " + moi + ",")); } },
   { id: "sh1", has: "Khi hồng cầu già bị phá huỷ", right: (q) => { assert.deepEqual(q.o.slice().sort(), Object.keys(BAI_TIET).sort()); return tuBang(BAI_TIET, q.q); } },
-  { id: "sh1", has: "Sau hai giờ đá bóng dưới nắng", right: (q) => { cong4(q, /Áp suất thẩm thấu của máu tăng/, /tiết ít hormone ADH hơn/, /lấy lại ít nước hơn/, /nhiều và loãng hơn/); assert.ok(/ra nhiều mồ hôi mà chưa uống nước/.test(q.q)); const mat = true; return [mat, !mat, !mat, !mat]; } },
+  { id: "sh1", has: "Sau hai giờ đá bóng dưới nắng", right: (q) => { cong4(q, /Áp suất thẩm thấu của máu tăng/, /tiết nhiều hormone ADH hơn/, /lấy lại ít nước hơn/, /uống đủ nước, lượng ADH tiết ra càng tăng/); const mat = /ra nhiều mồ hôi mà chưa uống nước/.test(q.q); return [mat, mat, !mat, !mat]; } },
   { id: "sh1", has: "hai quả thận của một người lọc ra", right: (q) => { const [d] = so(q.q, "lọc ra # mL dịch lọc"), [u] = so(q.q, "chỉ thải ra # L nước tiểu"), t = d * 60 * 24 / 1000; coX(q, vn(d * 1440), vn(t) + " L dịch lọc"); return Math.round((t - u) / t * 1e4) / 100; } },
   // ---- Sinh học, Đề 2 ----
   { id: "sh2", has: "Một chậu cà chua có lá già vàng", right: (q) => tuBang(KHOANG, q.q) },
@@ -337,13 +338,13 @@ const CHECKS = [
   { id: "sh2", has: "Kết quả đo huyết áp của cô Thanh", right: (q) => { const [, a, b, c] = /(\d+)\/(\d+) mmHg\. Số (\d+)/.exec(q.q); return +c === Math.max(+a, +b) ? "Tâm thất co" : "Tâm thất dãn"; } },
   { id: "sh2", has: "P, Q, R trong bảng bên", right: (q) => { const B = docBang(q.svg, "ba phần hệ mạch"); assert.deepEqual(B[0], ["Phần", "Huyết áp (mmHg)", "Vận tốc máu (cm/s)", "Tổng tiết diện (cm²)"]); const D_ = B.slice(1).map((r) => ({ t: r[0], ha: val(r[1]), v: val(r[2]), s: val(r[3]) })), lon = (k) => Math.max(...D_.map((x) => x[k]));
     assert.deepEqual(D_.map((d) => d.t), ["P", "Q", "R"]); D_.forEach((d) => assert.ok(gan(d.v * d.s, D_[0].v * D_[0].s, 0.02), "vận tốc nhân tổng tiết diện như nhau ở mọi phần")); return hoa(D_.map((d) => (d.s === lon("s") ? "mao mạch" : d.ha === lon("ha") ? "động mạch chủ" : "tĩnh mạch chủ")).join(", ")); } },
-  { id: "sh2", has: "Trong hệ mạch, tổng tiết diện lớn lên", right: (q) => { const [s, v] = so(q.q, "tiết diện # cm², máu chảy # cm/s"), [t] = so(q.q, "có tổng tiết diện # cm²"); return Math.round(v * s / t * 10 * 1e4) / 1e4; } },
-  { id: "sh2", has: "một lỗ thông ở vách ngăn", right: (q) => { assert.ok(/tâm thất trái cao hơn hẳn tâm thất phải/.test(q.q)); return luaChon(q, /^Máu giàu O₂ lọt sang tâm thất phải/); } },
+  { id: "sh2", has: "cơ thể anh Quân dùng 260 mL O₂", right: (q) => { const [a, b] = so(q.q, "chở # mL O₂; lúc về lại tim, mỗi lít chỉ còn # mL O₂"), [d] = so(q.q, "dùng # mL O₂ mỗi phút"); return Math.round(d / (a - b) * 1e4) / 1e4; } },
+  { id: "sh1", has: "một lỗ thông ở vách ngăn", right: (q) => { assert.ok(/tâm thất trái cao hơn hẳn tâm thất phải/.test(q.q)); return luaChon(q, /^Máu giàu O₂ lọt sang tâm thất phải/); } },
   { id: "sh2", has: "loại tế bào nào làm nhiệm vụ sản xuất kháng thể", right: (q) => tuBang(MIEN_DICH, q.q) },
   { id: "sh2", has: "Ở người bị viêm khớp dạng thấp", right: (q) => tuBang(MIEN_DICH, q.q) },
   { id: "sh2", has: "Trong một vùng có dịch", right: (q) => { const [n1, a, n2, b] = so(q.q, "cứ # người chưa tiêm vaccine thì # người mắc bệnh, còn # người đã tiêm thì # người mắc"); assert.equal(n1, n2); return (a - b) / a * 100; } },
-  { id: "sh2", has: "cùng uống một cốc nước chứa 75 g glucose", essay: (q) => { const d = docDuong(q.svg, "glucose trong máu", ["Người A", "Người B"]), a = tai(d["Người A"], 120), b = tai(d["Người B"], 120), [thap, cao] = GLUCOSE; assert.ok(q.q.includes("mức bình thường: " + vn(thap) + "–" + vn(cao) + " mmol/L"));
-    assert.ok(Math.abs(a - 5) < 0.2 && Math.abs(b - 13) < 0.2 && a >= thap && a <= cao && b > 2 * cao, "sau 2 giờ: A " + a + ", B " + b); assert.ok(tags(q.svg, "circle").length === 14); coX(q, "A có khoảng 5 mmol/L", "B có khoảng 13 mmol/L, cao gấp đôi", "insulin", "glycogen", "đái tháo đường"); coThang(q, "5", "13", "insulin", "glycogen", "đái tháo đường"); } },
+  { id: "sh2", has: "mỗi người uống một cốc nước chứa 75 g glucose", essay: (q) => { const d = docDuong(q.svg, "glucose trong máu", ["Người A", "Người B"]), a = tai(d["Người A"], 120), b = tai(d["Người B"], 120), [thap, cao] = GLUCOSE; assert.ok(q.q.includes("mức bình thường: " + vn(thap) + "–" + vn(cao) + " mmol/L"));
+    assert.ok(Math.abs(a - 5) < 0.2 && Math.abs(b - 13) < 0.2 && a >= thap && a <= cao && b > 2 * cao, "sau 2 giờ: A " + a + ", B " + b); assert.ok(tags(q.svg, "circle").length === 14); coX(q, "A có khoảng 5 mmol/L", "B có khoảng 13 mmol/L, cao gấp đôi", "insulin", "glycogen", "đái tháo đường"); assert.ok(tai(d["Người B"], 0) > cao, "B cao cả lúc đói"); coThang(q, "5", "13", "insulin", "glycogen", "đái tháo đường"); } },
   // ---- Sinh học, câu riêng ----
   { id: "shr", has: "nồng độ ba ion trong dung dịch đất", right: (q) => { const B = docBang(q.svg, "ba ion"), I = Object.fromEntries(B.slice(1).map((r) => [r[0], [val(r[1]), val(r[2])]])), xuoi = (k) => I[k][0] > I[k][1]; assert.deepEqual(B[0], ["Ion", "Dung dịch đất (mmol/L)", "Lông hút (mmol/L)"]); cong4(q, /^K⁺ đi vào lông hút theo cơ chế thụ động/, /^Ca²⁺ có thể tự khuếch tán từ đất/, /thêm NO₃⁻, .* phải dùng năng lượng/, /^Thiếu O₂, rễ tạo ra ít ATP/);
     return [xuoi("K⁺"), xuoi("Ca²⁺"), !xuoi("NO₃⁻"), !xuoi("K⁺")]; } },
@@ -352,34 +353,35 @@ const CHECKS = [
   // ---- GDKT&PL, Đề 1 ----
   { id: "kt1", has: "lượng cung và lượng cầu về cam", right: (q) => { const B = docBang(q.svg, "cung cầu về cam"), D_ = B.slice(1).map((r) => r.map(val)), h = (g) => D_.find((d) => d[0] === g); assert.deepEqual(B[0], ["Giá (nghìn đồng/kg)", "Lượng cung (tấn)", "Lượng cầu (tấn)"]); const [a] = so(q.o[0], "mức giá # nghìn đồng"), [b, t] = so(q.o[1], "giá là # nghìn đồng, chợ sẽ thừa # tấn"), [c] = so(q.o[2], "mức giá # nghìn đồng");
     cong4(q, /vừa đủ nhu cầu/, /thừa/, /xu hướng phải hạ giá/, /càng cao thì người mua càng muốn mua nhiều/); coX(q, vn(h(b)[2]) + " − " + vn(h(b)[1]) + " = " + vn(h(b)[2] - h(b)[1])); return [h(a)[1] === h(a)[2], h(b)[1] - h(b)[2] === t, h(c)[1] > h(c)[2], D_.every((d, i) => i === 0 || d[2] > D_[i - 1][2])]; } },
-  { id: "kt1", has: "Ở một nước sau chiến tranh", right: (q) => mucLamPhat(so(q.q, "giá cả tăng tới #% trong một năm")[0]) },
+  { id: "kt1", has: "Ở một nước sau chiến tranh", right: (q) => { coX(q, "trên 1 000% một năm"); return mucLamPhat(so(q.q, "giá cả tăng tới #% trong một năm")[0]); } },
   { id: "kt1", has: "chị Linh mất hai tháng nộp hồ sơ", right: (q) => tuBang(THAT_NGHIEP, q.q) },
   { id: "kt1", has: "Bác Tân gửi 100 triệu đồng tiết kiệm", right: (q) => { const [g, l] = so(q.q, "gửi # triệu đồng tiết kiệm, lãi suất #% một năm"), [p] = so(q.q, "giá cả nói chung tăng #%"), co = g * (1 + l / 100), can = g * (1 + p / 100); coX(q, vn(co) + " triệu đồng", vn(can) + " triệu đồng"); return (co > g ? "Nhiều đồng hơn" : "Ít đồng hơn") + (co < can ? " nhưng mua được ít hàng hơn" : " và mua được nhiều hàng hơn"); } },
   { id: "kt1", has: "chỉ số giá tiêu dùng (CPI) của nước A", right: (q) => { const c = docDay(q.svg, "CPI", "acc"), lp = (n_) => (c[n_] - c[n_ - 1]) / c[n_ - 1] * 100; xong(q.svg, "CPI"); assert.ok(c[2021] === 100 && Object.keys(c).length === 5); const nam = (t) => [...t.matchAll(/năm (\d{4})/g)].map((x) => +x[1]), [a, b] = nam(q.o[0]), [y1, y2] = nam(q.o[2]), [z1, z2] = nam(q.o[3]);
-    cong4(q, /thấp hơn/, /^Năm 2023, nước A có lạm phát phi mã/, /năm 2021 có sức mua lớn hơn năm 2025/, /năm 2025 cao hơn của năm 2022/); coX(q, "= " + vn(lp(2023)) + "%", "≈ " + vn(lp(2025), 1) + "%", "= " + vn(lp(2022)) + "%"); return [c[a] < c[b], mucLamPhat(lp(2023)) === "Lạm phát phi mã", c[y1] < c[y2], lp(z1) > lp(z2)]; } },
+    cong4(q, /thấp hơn/, /^Năm 2023, nước A có lạm phát phi mã/, /năm 2021 có sức mua lớn hơn năm 2025/, /năm 2025 cao hơn của năm 2022/); coX(q, "= " + vn(lp(2023)) + "%", "từ " + LAM_PHAT["Lạm phát phi mã"][0] + "% đến 1 000%", "≈ " + vn(lp(2025), 1) + "%", "= " + vn(lp(2022)) + "%"); return [c[a] < c[b], mucLamPhat(lp(2023)) === "Lạm phát phi mã", c[y1] < c[y2], lp(z1) > lp(z2)]; } },
   { id: "kt1", has: "Dựa vào quy định của pháp luật về việc làm", right: (q) => { cong4(q, /trông trẻ/, /ghi số đề/, /đi bộ/, /dạy kèm/); return q.o.map((o) => /thu \d|được trả|có trả công/.test(o) && !VIEC_CAM.test(o)); } },
   { id: "kt1", has: "số người tìm việc và số chỗ cần tuyển ở bốn nghề", right: (q) => { const b = docNghe(q.svg, "bốn nghề"), [T_, C_] = ["Số người tìm việc", "Số chỗ cần tuyển"], k = Object.keys(b).sort((x, y) => b[y][C_] - b[y][T_] - b[x][C_] + b[x][T_])[0]; assert.deepEqual(Object.keys(b).sort(), q.o.slice().sort()); coX(q, vn(b[k][C_]) + " − " + vn(b[k][T_]) + " = " + vn(b[k][C_] - b[k][T_])); assert.ok(b["Kế toán"][T_] === 3 * b["Kế toán"][C_], "gấp ba lần"); return k; } },
   { id: "kt1", has: "Chị My định mở xưởng nến thơm", right: (q) => { cong4(q, /^Chị chưa từng quản lí/, /^Giá sáp nhập khẩu có thể tăng/, /^Chị đã tự làm nến ba năm/, /^Nhiều người thích quà tặng thủ công hơn trước/); return ["trong, bất lợi", "ngoài, bất lợi", "trong, lợi", "ngoài, lợi"].map((k, i) => q.o[i].endsWith("đây là " + TIEU_CHI[k] + ".")); } },
+  { id: "kt1", has: "Chị Loan, chủ tiệm bánh", right: (q) => { assert.deepEqual(q.o.slice().sort(), Object.keys(NANG_LUC).sort()); return tuBang(NANG_LUC, q.q); } },
   { id: "kt1", has: "Nhóm bạn của Tuấn định bán trà chanh", right: (q) => { const [t] = so(q.q, "trang trí là # nghìn đồng"), [n_, b] = so(q.q, "mỗi cốc tốn # nghìn đồng nguyên liệu và bán # nghìn đồng"); return Math.ceil(t / (b - n_)); } },
   { id: "kt1", has: "Xưởng nhuộm của ông Hai", right: (q) => tuBang(PHAM_CHAT, q.q) },
   { id: "kt1", has: "Công ty cà phê S cam kết", right: (q) => { assert.equal(tuBang(PHAM_CHAT, q.q), "Gắn kết các lợi ích"); return luaChon(q, /^Gắn lợi ích của mình với lợi ích của các bên/); } },
-  { id: "kt1", has: "Công ty may Q trừ lương", right: (q) => { assert.equal(tuBang(PHAM_CHAT, q.q), "Tôn trọng con người"); return luaChon(q, /quyền lợi, sức khoẻ của nhân viên/); } },
+  { id: "kt1", has: "Công ty may Q không cho", right: (q) => { assert.equal(tuBang(PHAM_CHAT, q.q), "Tôn trọng con người"); return luaChon(q, /quyền lợi, sức khoẻ của nhân viên/); } },
   { id: "kt1", has: "Hai quán cơm A và B", right: (q) => { const s = docQuan(q.svg, "hai quán cơm"), A = s["Quán A"], B = s["Quán B"], [t] = so(q.o[0], "Từ tháng #,"); cong4(q, /B bán được nhiều suất hơn quán A/, /bị ngộ độc/, /Gian dối giúp quán A có lợi lâu dài/, /nên im lặng/); assert.ok(A.length === 6 && B.length === 6 && A[1] > A[0] && A.slice(2).every((v, i) => v < A[i + 1]) && B.every((v, i) => i === 0 || v > B[i - 1]), "A đông thêm một tháng rồi giảm, B tăng dần");
     coX(q, "quán B bán " + B[t - 1] + " suất, quán A chỉ còn " + A[t - 1] + " suất", "từ " + A[1] + " xuống còn " + A[5] + " suất"); return [B.slice(t - 1).every((v, i) => v > A[t - 1 + i]), true, A[5] > A[0], false]; } },
   { id: "kt1", has: "Chị của An lương 8 triệu đồng", right: (q) => { const [l, v] = so(q.q, "lương # triệu đồng mỗi tháng, định vay # triệu đồng"); coX(q, v + " : " + l + " = " + v / l); assert.ok(v / l > 3, "khoản vay quá sức"); return luaChon(q, /^Chọn túi vừa với thu nhập/); } },
   { id: "kt1", has: "Nồi cơm điện loại A giá", right: (q) => { const [a, x, b, y] = so(q.q, "loại A giá # nghìn đồng, dùng được # năm; loại B giá # nghìn đồng, dùng được # năm"); assert.equal(y / x, 3, "sáu năm dùng ba nồi loại A hay một nồi loại B: bớt hai nồi bỏ đi"); return a / x - b / y; } },
   // ---- GDKT&PL, Đề 2 ----
   { id: "kt2", has: "cung và cầu về gạo nếp ở một chợ", right: (q) => { const c = docCungCau(q.svg, "gạo nếp"); coX(q, vn(c.luong) + " tấn và " + vn(c.gia) + " nghìn đồng"); return c.gia; } },
-  { id: "kt2", has: "mất việc do nguyên nhân khách quan", right: (q) => { const k = q.o.map((o) => tuBang(LI_DO, o)); assert.equal(k.filter((x) => x === "khách quan").length, 1); return q.o[k.indexOf("khách quan")]; } },
+  { id: "kt2", has: "thất nghiệp do nguyên nhân khách quan", right: (q) => { const k = q.o.map((o) => tuBang(LI_DO, o)); assert.equal(k.filter((x) => x === "khách quan").length, 1); return q.o[k.indexOf("khách quan")]; } },
   { id: "kt2", has: "Kinh tế thế giới suy thoái", right: (q) => tuBang(THAT_NGHIEP, q.q) },
   { id: "kt2", has: "Xã Y có 6 000 người", right: (q) => { const [t, c, k] = so(q.q, "Xã Y có # người từ 15 tuổi trở lên: # người đang có việc làm, # người chưa có việc và đang tìm việc"); assert.ok(c + k < t); return k / (c + k) * 100; } },
   { id: "kt2", has: "tin tuyển dụng ở tỉnh Q", right: (q) => { const [a1, a2] = so(q.q, "kĩ năng số tăng từ #% lên #%"), [b1, b2] = so(q.q, "ngoại ngữ tăng từ #% lên #%"), [p1, p2] = so(q.q, "phổ thông giảm từ #% xuống #%"); cong4(q, /^Kĩ năng số chỉ cần cho/, /không có tay nghề sẽ khó tìm việc hơn/, /đúng gấp đôi/, /nên theo dõi xu hướng/); assert.ok(a2 > a1 && a2 === 75 && p2 * 2 < p1, "ba phần tư; giảm hơn một nửa"); return [a2 < 50, p2 < p1, b2 === 2 * b1, true]; } },
   { id: "kt2", has: "Công ty N cần 120 công nhân", right: (q) => { const [c] = so(q.q, "cần # công nhân"), [l, n_] = so(q.q, "mức lương # triệu đồng mỗi tháng, chỉ có # người nộp đơn"), [t, m] = so(q.q, "tăng lương thêm # triệu đồng thì có thêm # người"), [d] = so(q.q, "có đúng # người nộp đơn"); assert.equal(c, d); return l + (c - n_) / m * t; } },
   { id: "kt2", has: "Thủ kho của Công ty B", right: (q) => { assert.equal(tuBang(PHAM_CHAT, q.q), "Nguyên tắc"); return luaChon(q, /đúng nguyên tắc$/); } },
-  { id: "kt2", has: "Cửa hàng của ông Nghĩa còn 500 tấm tôn", essay: (q) => { coX(q, "lợi dụng khó khăn của người khác để trục lợi", "lãi ít hơn và thu vốn chậm", "giữ được uy tín", "mỗi nhà mua đúng số tấm cần"); coThang(q, "thiếu tôn trọng khách hàng", "một điều thiệt trước mắt", "hai điều có lợi lâu dài", "Chọn giữ giá"); } },
+  { id: "kt2", has: "Cửa hàng của ông Nghĩa còn 500 tấm tôn", essay: (q) => { coX(q, "lợi dụng khó khăn của người khác để trục lợi", "lãi ít hơn và thu vốn chậm", "bán cho mỗi nhà đúng số tấm cần", "Nên ủng hộ cách của ông Nghĩa"); coThang(q, "thiếu tôn trọng khách hàng", "một điều thiệt trước mắt", "một cách bán công bằng", "Chọn giữ giá"); } },
   // ---- GDKT&PL, câu riêng ----
   { id: "ktr", has: "Tỉnh N đóng cửa mỏ đá", right: (q) => { const [a] = so(q.q, "môi trường, # thợ mỏ mất việc"), [b] = so(q.q, "trong tỉnh thiếu # công nhân"); assert.ok(b >= a, "số chỗ làm đủ cho thợ mỏ"); return luaChon(q, /^Mở lớp dạy lắp ráp điện tử/); } },
-  { id: "ktr", has: "Anh Kiên làm kĩ thuật viên tám giờ", right: (q) => { assert.ok(/tám giờ mỗi ngày/.test(q.q) && /dạy đàn hai giờ/.test(q.q)); return luaChon(q, /^việc làm bán thời gian$/); } },
+  { id: "ktr", has: "Đã 60 tuổi, bà Hiền", right: (q) => { assert.deepEqual(q.o.slice().sort(), Object.keys(NANG_LUC).sort()); return tuBang(NANG_LUC, q.q); } },
   { id: "ktr", has: "Chị Ngân bán quần áo qua mạng", right: (q) => { assert.equal(tuBang(PHAM_CHAT, q.q), "Trung thực"); return luaChon(q, /^Báo cho người mua, nhận đổi trả/); } },
 ];
 
@@ -630,7 +632,7 @@ const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x
 const tuCua = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
 const cum3 = (s) => { const w = tuCua(s); if (w.length <= 3) return w.length ? [w.join(" ")] : []; const r = []; for (let i = 0; i + 3 <= w.length; i++) r.push(w.slice(i, i + 3).join(" ")); return r; };
 // chuỗi 3 từ chung của môn (thuật ngữ, cách nói của bài học) không làm lộ đáp án nào: bỏ qua khi là một phần của đáp án dài hơn
-const CUM_CHUNG = new Set(["động mạch chủ", "động mạch phổi", "mạch chủ và", "tâm thất co", "chất hữu cơ", "của cơ thể", "trong máu", "tiêu dùng số"]);
+const CUM_CHUNG = new Set(["động mạch chủ", "động mạch phổi", "mạch chủ và", "tâm thất co", "chất hữu cơ", "của cơ thể", "trong máu", "tiêu dùng số", "ý tưởng kinh", "tưởng kinh doanh", "có ý tưởng"]);
 const doLo = (qs, M, tenCau, chap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && chap(p, q) && (p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
   qs.forEach((q) => {
@@ -652,14 +654,12 @@ const doLo = (qs, M, tenCau, chap = () => true) => {
 const lo = [], chuLo = [];
 MON.forEach((m) => { const r = doLo(m.kho, m.M, (q) => ten.get(q)); lo.push(...r.lo); chuLo.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-// Đã xem tay (Phiên N11-ck1-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án: “hấp
-// thụ rất ít” (dạ dày hấp thụ dinh dưỡng; diệp lục hấp thụ ánh sáng lục), “cơ thể có sẵn tế bào nhớ”, “nhiều nước hơn” (ống thận lấy lại nước;
-// thận cần nước để thải muối), “da” (hàng rào, nơi toả nhiệt, tuyến mồ hôi; nơi ếch lấy O₂), “nhiều O₂ hơn” (hạt có dầu hô hấp; nước cạnh phiến
-// mang), “tế bào T độc” (khi thiếu tế bào T hỗ trợ; tế bào diệt tế bào nhiễm virus), “tâm thất co” (lúc các van đóng, mở; số huyết áp lớn), “mở
-// lớp dạy” (trồng rau; nghề lắp ráp), “của địa phương”, “trách nhiệm”, “lợi ích của”, “mang lại lợi” (ích; nhuận).
-const DA_XEM = ["sh2#10 → shr#6: hấp thụ rất", "sh2#10 → shr#6: thụ rất ít", "sh2#22 → shr#9: thể có sẵn", "sh1#24 → shr#15: nhiều nước hơn", "shr#10 → sh1#9: da", "shr#13 → sh1#9: da", "sh1#23 → sh1#9: da", "sh2#23 → sh1#9: da", "sh2#6 → sh1#11: nhiều o₂ hơn",
-  "shr#10 → sh1#21: tế bào t", "shr#10 → sh1#21: bào t độc", "sh1#16 → sh2#13: tâm thất co", "sh1#18 → sh2#13: tâm thất co", "sh2#18 → sh2#13: tâm thất co", "kt2#15 → ktr#4: mở lớp dạy", "kt2#13 → ktr#11: của địa phương", "kt2#20 → kt1#17: trách nhiệm",
-  "kt2#20 → kt1#18: lợi ích của", "ktr#11 → kt2#14: mang lại lợi"];
+// Đã xem tay (Phiên N11-ck1-sinhhoc-ktpl): cụm chung ở lời giải, ý đúng/sai hay đáp án của câu khác chỉ dùng cùng chữ, không cho biết đáp án: “nhiều
+// nước hơn” (ống thận lấy lại nước; thận cần nước để thải muối), “da” (hàng rào, nơi toả nhiệt, tuyến mồ hôi; nơi ếch lấy O₂), “nhiều O₂ hơn” (hạt
+// có dầu hô hấp; nước cạnh phiến mang), “tế bào T độc” (khi thiếu tế bào T hỗ trợ; tế bào diệt tế bào nhiễm virus), “tâm thất co” (van mở, máu qua
+// lỗ thông, van hở; số huyết áp lớn), “trách nhiệm”, “lợi ích của” (bán tôn sau bão; xử lí nước thải, công ty cà phê).
+const DA_XEM = ["sh1#24 → shr#15: nhiều nước hơn", "shr#10 → sh1#9: da", "shr#13 → sh1#9: da", "sh1#23 → sh1#9: da", "sh2#23 → sh1#9: da", "sh2#6 → sh1#11: nhiều o₂ hơn", "shr#10 → sh1#21: tế bào t", "shr#10 → sh1#21: bào t độc", "sh1#16 → sh2#13: tâm thất co",
+  "sh1#18 → sh2#13: tâm thất co", "sh2#18 → sh2#13: tâm thất co", "kt2#20 → kt1#17: trách nhiệm", "kt2#20 → kt1#18: lợi ích của"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 1 764 g”, “là 90 cốc”, cụm của đáp án bằng chữ; khác đơn vị thì không tính
@@ -707,8 +707,7 @@ const TU_CHUNG = [...CHU_SH, ...CHU_KT, ...TEN_BAI_SH, "mỗi ý sau đúng hay 
   "Sinh học 11", "chuỗi truyền electron", "chu trình Krebs", "hô hấp hiếu khí", "vành đai Caspary", "nitrate reductase", "nitrite reductase", "nút xoang nhĩ", "nút nhĩ thất", "mạng lưới Purkinje", "điểm bù ánh sáng", "điểm bão hoà ánh sáng",
   "áp suất thẩm thấu", "tế bào T hỗ trợ", "tế bào T độc", "bệnh đái tháo đường", "trung khu điều hoà thân nhiệt", "hệ số hô hấp",
   // GDKT&PL: tên bài, thuật ngữ như sách in năm 2026; tên cuộc vận động
-  "Giáo dục kinh tế và pháp luật 11", "chỉ số giá tiêu dùng (CPI)", "thị trường lao động", "giá cả sức lao động", "lao động phi chính thức", "Người Việt Nam ưu tiên dùng hàng Việt Nam", "Toàn dân đoàn kết xây dựng đời sống văn hoá",
-  "Toàn dân rèn luyện thân thể theo gương Bác Hồ", "Cả nước chung tay vì người nghèo"]
+  "Giáo dục kinh tế và pháp luật 11", "chỉ số giá tiêu dùng (CPI)", "thị trường lao động", "giá cả sức lao động", "lao động phi chính thức", "Người Việt Nam ưu tiên dùng hàng Việt Nam"]
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
