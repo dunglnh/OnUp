@@ -964,6 +964,18 @@ Bước này đi qua, 360 × 740, sáng và tối là hai lượt độc lập:
 
 `tests/supabase/cloud-e2e.js`: “UI3b: …” đo viền ô nhập ở mọi ảnh (`vienO` trong `shot`), viền focus ở trang admin (tab Tài khoản ở 1366 × 768; Tạo tài khoản, xem nhanh, Câu bị báo, Nhật ký ở 360px). Ảnh `c18b-admin-1366`: ô tìm đang giữ focus.
 
+### 4.65 `line breaks in question text (L66)`
+
+Bước của `tests/e2e.js` chạy sau bước UI3b (mục 4.64), trước bước `offline (L13)`; chạy riêng khoảng 15 giây.
+
+Kiểm thử Phiên 9ag (`docs/SUA-LOI-CHAY-THU.md`, L66): 360 × 740, sáng và tối là hai lượt độc lập (`kit` của bước UX29), ngày 23/12/2026, Linh (lớp 10), An (lớp 9). Đề bài mong đợi đọc từ `data/banks/`. `dong66(tên, sel, đề bài)` đo vị trí từng chữ cái: đoạn sau mỗi dấu xuống dòng phải bắt đầu ở mép trái, ngay dòng dưới, không có dòng trống ở giữa. Mỗi lượt đo 8 chỗ:
+- `van10-ck1-de1` câu 6 (hai-cư), ôn luyện: màn câu hỏi (ba dòng thơ, mỗi dòng đúng một hàng); trả lời sai rồi thoát: dòng tóm tắt ở “Câu cần xem lại” (`.q-txt`).
+- `toan10-ck1-de2` câu 15 (ý a, b), làm như thi: màn câu hỏi, khối tự chấm (`.self-q > b`), hộp `#qzPeek` của bảng câu.
+- `toan9-vao10-de1`, đề bài câu 1 đổi trong bộ nhớ thành câu có xuống dòng: trang cả đề (`.all-q > p`), khối chấm từng bài (`#qzMark`).
+- Ô xem trước (`.pv-q`), gọi thẳng `Quiz.preview` (`Quiz.parse` nối các dòng của đề bài bằng khoảng trắng nên đề nhập tay không có dấu này).
+
+Ngoài ra: câu điền có xuống dòng thì ô trống nằm đúng trong dòng của nó; câu không có xuống dòng cao như khi đặt lại `white-space: normal`. `audit` ở mọi màn (cờ `l66OK`). Ảnh ở `tests/screenshots/9ag/`; ảnh trước, sau ở `docs/hinh-9ag/`.
+
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 
 Đến Phiên D1 (26/11/2026) đoạn dưới đây nằm trong CLAUDE.md (mục “Chạy và kiểm tra”); Phiên D1 chép nguyên văn sang đây. Thêm dạng câu mới, kiểm tra mới thì ghi vào đây.

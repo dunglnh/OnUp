@@ -9515,6 +9515,92 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
   console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, ui3b.icon, "problems:", ui3b.problems);
 
+  step("line breaks in question text (L66)");
+  /* Phiên 9ag (docs/SUA-LOI-CHAY-THU.md, L66): 360 × 740 sáng và tối, bản lưu trên máy, Linh (lớp 10), An (lớp 9), ngày 23/12/2026. Đề bài có dấu
+     xuống dòng trong dữ liệu ("\n") hiện đúng từng dòng. dong66 đo từng chữ cái trên màn: đoạn sau mỗi "\n" bắt đầu ở mép trái của khối chữ, ngay dòng dưới
+     đoạn trước (cách không quá 1,6 lần chiều cao dòng, tức không có dòng trống). Các màn:
+     - van10-ck1-de1 câu 6 (hai-cư): màn câu hỏi, ba dòng thơ mỗi dòng một hàng; trả lời sai rồi dừng: dòng tóm tắt ở "Câu cần xem lại".
+     - toan10-ck1-de2 câu 15 (ý a, b), làm như thi: màn câu hỏi, khối tự chấm (.self-q > b), hộp #qzPeek của bảng câu.
+     - toan9-vao10-de1, đề bài câu 1 đổi trong bộ nhớ thành câu có xuống dòng: trang cả đề (.all-q > p), khối chấm từng bài (#qzMark .self-q > b).
+     - Ô xem trước (.pv-q) qua Quiz.preview: Quiz.parse nối các dòng bằng khoảng trắng nên đề nhập tay không có dấu này. Câu điền tự nhập: ô trống
+       nằm trong dòng của nó.
+     - Câu không có xuống dòng: chiều cao .qtext như khi đặt lại white-space: normal.
+     Audit sạch ở mọi màn. Ảnh: tests/screenshots/9ag/; ảnh trước, sau ghép ở docs/hinh-9ag/. */
+  const OUT66 = OUT + "9ag/"; fs.mkdirSync(OUT66, { recursive: true });
+  const l66 = { problems: [], shots: [], done: [], n: 0 }, L66_SHOTS = ["hai-cu", "hai-cu-xem-lai", "y-a-b", "y-a-b-tu-cham", "y-a-b-o-cau", "ca-de"];
+  const Q66 = (f, id, i) => { const w = {}; require("vm").runInNewContext(fs.readFileSync(ROOT + "data/banks/" + f, "utf8"), { window: w }); return w.ONTAP_SEED_QUESTIONS[id].questions[i]; };
+  const HAIKU = Q66("10-van.js", "van10-ck1-de1", 5), YAB = Q66("10-toan.js", "toan10-ck1-de2", 14);
+  const run66 = kit(l66, OUT66, "L66");
+  const flow66 = async (t) => {
+    const { p } = t, chu = (s) => s.replace(/\s+/g, " ").trim();
+    // mỗi đoạn của q (tách ở "\n") phải bắt đầu một dòng mới trong phần tử sel; đoạn đầu thì không xét, vì có chỗ đứng sau chữ khác ("Câu 6 · …")
+    const dong66 = async (ten, sel, q) => {
+      l66.n++;
+      const loi = await p.evaluate(([sel, segs]) => {
+        const el = [...document.querySelectorAll(sel)].find((e) => e.textContent.replace(/\s+/g, " ").includes(segs[0])); if (!el) return "không thấy " + sel;
+        const cs = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange();
+        for (let n; (n = tw.nextNode());) for (let i = 0; i < n.data.length; i++) { if (/\s/.test(n.data[i])) continue; r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); cs.push({ c: n.data[i], x: b.left, y: b.top }); }
+        const all = cs.map((c) => c.c).join(""), left = Math.min(...cs.map((c) => c.x)), lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.6, out = [];
+        let at = all.indexOf(segs[0].replace(/\s/g, "")) + segs[0].replace(/\s/g, "").length;
+        for (const s of segs.slice(1)) {
+          const k = s.replace(/\s/g, ""), a = cs[at], b = cs[at - 1];
+          if (all.substr(at, k.length) !== k) return "không khớp chữ ở “" + s.slice(0, 20) + "”";
+          if (a.y - b.y < 5 || Math.abs(a.x - left) > 3) out.push("“" + s.slice(0, 20) + "” không ở đầu dòng"); else if (a.y - b.y > lh * 1.6) out.push("có dòng trống trước “" + s.slice(0, 20) + "”");
+          at += k.length;
+        }
+        return out.join("; ");
+      }, [sel, q.split("\n").map(chu)]);
+      if (loi) t.ok(`${ten} (${sel})`, false, loi);
+    };
+    const toi = async (q) => { // tới câu q bằng bảng số câu (thứ tự câu đã xáo)
+      const la = () => p.evaluate((s) => document.querySelector(".qtext").textContent.replace(/\s+/g, " ").includes(s), chu(q.q.split("\n")[0]));
+      const n = +(await p.textContent("#qzProg")).match(/\/\s*(\d+)/)[1];
+      for (let i = 0; i < n; i++) { if (await la()) return; if (!(await p.isVisible("#qzGrid"))) await p.click("#qzProg"); await p.click(`#qzGrid .qz-cell[data-i="${i}"]`); await p.waitForSelector(".qtext"); }
+      t.ok("tới câu", await la(), q.q.slice(0, 40));
+    };
+    const dongBang = async () => { if (await p.isVisible("#qzGrid")) await p.click("#qzProg"); };
+    const { Linh, An } = await t.kids([["Linh", 10], ["An", 9]], () => []);
+    // 1. hai-cư, ôn luyện
+    await t.enter(Linh, "#/quiz/van10-ck1-de1", "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(".qtext");
+    await toi(HAIKU); await dongBang(); await dong66("câu 6, màn câu hỏi", ".qtext", HAIKU.q);
+    const hang = await p.evaluate((ls) => { const e = document.querySelector(".qtext"), s = e.firstChild.data, r = document.createRange(); return ls.map((l) => { const i = s.indexOf(l); r.setStart(e.firstChild, i); r.setEnd(e.firstChild, i + l.length); return new Set([...r.getClientRects()].filter((b) => b.width > 1).map((b) => Math.round(b.top))).size; }); }, HAIKU.q.split("\n").slice(1, 4));
+    t.is("ba dòng thơ, mỗi dòng một hàng", hang, [1, 1, 1]);
+    await t.check("câu 6"); await t.snap("hai-cu");
+    await p.evaluate((o) => [...document.querySelectorAll(".opt")].find((b) => b.textContent.includes(o)).click(), HAIKU.o[2]); await p.click("#qzGo");
+    await p.click("#qzExit"); await p.click("#qzYes"); await p.waitForSelector("#qzReview");
+    await dong66("câu 6, câu cần xem lại", "#qzReview summary .q-txt", HAIKU.q); await t.check("câu 6, xem lại"); await t.snap("hai-cu-xem-lai", "#qzReview");
+    // 2. ý a, b: tự luận, làm như thi
+    await t.open("#/quiz/toan10-ck1-de2", "#qExam"); await p.click("#qExam"); await p.waitForSelector(".qtext");
+    // câu không có xuống dòng: cao như cũ
+    const cao = await p.evaluate(() => { const e = document.querySelector(".qtext"), a = e.offsetHeight; e.style.whiteSpace = "normal"; const b = e.offsetHeight; e.style.whiteSpace = ""; return [e.textContent.includes("\n"), a, b]; });
+    if (!cao[0]) t.is("câu không xuống dòng cao như cũ", cao[1], cao[2]);
+    await toi(YAB); await dongBang(); await dong66("câu 15, màn câu hỏi", ".qtext", YAB.q); await t.check("câu 15"); await t.snap("y-a-b");
+    await p.fill("#qzEssay", "a) AM + BN + CP = 0\nb) G là trọng tâm của MNP");
+    await p.click("#qzSubmit"); await p.click("#qzYes"); await p.waitForSelector("#qzSelf .self-q");
+    await dong66("câu 15, khối tự chấm", "#qzSelf .self-q > b", YAB.q); await t.check("câu 15, tự chấm"); await t.snap("y-a-b-tu-cham", "#qzSelf");
+    await p.click("#qzSheet .qz-cell.st-done"); await p.waitForSelector("#qzPeek:not([hidden])");
+    if (!chu(await p.textContent("#qzPeek")).includes(chu(YAB.q.split("\n")[0]))) for (const c of await p.$$("#qzSheet .qz-cell.st-done")) { await c.click(); if (chu(await p.textContent("#qzPeek")).includes(chu(YAB.q.split("\n")[0]))) break; }
+    await dong66("câu 15, hộp của bảng câu", "#qzPeek .q-txt", YAB.q); await t.check("câu 15, hộp của bảng câu"); await t.snap("y-a-b-o-cau", "#qzPeek");
+    // 3. câu điền tự nhập; đề tính điểm có sẵn đổi đề bài câu 1 (trong bộ nhớ): trang cả đề, khối chấm từng bài; ô xem trước
+    const TL = { type: "essay", q: "Cho hàm số y = 2x + 1.\na) Vẽ đồ thị.\nb) Tìm giao điểm với trục Oy.", rubric: [{ c: "Đúng cả hai ý", p: 1 }], x: "(0; 1)" };
+    const DIEN = { topic: "Thử", type: "fill", q: "Điền từ còn thiếu:\nTrăng ___ sáng tỏ\nsoi khắp sân nhà.", ans: ["rằm"], x: "rằm" };
+    await p.evaluate((b) => Store.upsertBank({ id: "l66-dien", title: "Xuống dòng, điền", grade: 10, subject: "Ngữ văn", minutes: 10, questions: [b] }), DIEN);
+    await t.open("#/quiz/l66-dien", "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(".qtext .blank");
+    t.is("câu điền: ba dòng, ô trống ở dòng hai", await p.evaluate(() => { const e = document.querySelector(".qtext"), r = document.createRange(), o = (n, s) => { const i = n.data.indexOf(s); r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); return (b.top + b.bottom) / 2; }, b = e.querySelector(".blank").getBoundingClientRect(), m = (b.top + b.bottom) / 2, [d, c] = [e.firstChild, e.lastChild]; return [o(d, "Đ") < m - 15, Math.abs(o(d, "T") - m) < 12, o(c, "s") <= m + 12, o(c, "soi") > m + 15]; }), [true, true, true, true]);
+    await t.check("câu điền");
+    await t.enter(An, "#/practice", "#pMode"); await p.evaluate((q) => Store.loadBank("toan9-vao10-de1").then(() => { Store.bank("toan9-vao10-de1").questions[0].q = q; location.hash = "#/quiz/toan9-vao10-de1"; }), TL.q);
+    await p.waitForSelector("#qExam"); await p.click("#qExam"); await p.waitForSelector(".all-q");
+    await dong66("trang cả đề", ".all-q > p", TL.q); await t.check("trang cả đề"); await t.snap("ca-de");
+    await p.click("#qzAllDone"); if (await p.$("#qzYes")) await p.click("#qzYes"); await p.waitForSelector("#qzMark .self-q");
+    await dong66("khối chấm từng bài", "#qzMark .self-q > b", TL.q); await t.check("khối chấm từng bài");
+    await p.evaluate((q) => { document.querySelector("#view").innerHTML = `<section class="panel">${Quiz.preview(q)}</section>`; }, TL);
+    await dong66("ô xem trước", ".pv-q", TL.q); await t.check("ô xem trước");
+  };
+  await Promise.all(["light", "dark"].map((sc) => run66(sc, "xuống dòng", "2026-12-23T19:00:00", flow66)));
+  await pairs(l66, OUT66, L66_SHOTS);
+  const l66OK = !l66.problems.length && l66.done.length === 2 && l66.n === 16 && L66_SHOTS.every((n) => l66.shots.includes(n + "-light") && l66.shots.includes(n + "-dark"));
+  console.log("L66:", l66.done.join(", "), l66.n, "chỗ đo", "problems:", l66.problems);
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -9648,7 +9734,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();
