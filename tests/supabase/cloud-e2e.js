@@ -1406,7 +1406,7 @@ async function run(browser, scheme) {
   const libOf = (f) => { const s = fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8"); return [(/src:\s*"(https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^"]+)"/.exec(s) || [])[1], (/integrity:\s*"([^"]+)"/.exec(s) || [])[1]].join(" "); };
   ad.lib = /supabase-js@[\d.]+\/.* sha384-/.test(libOf("admin.html")) && libOf("admin.html") === libOf("js/store-supabase.js");
 
-  console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv, `viền focus: ${vien.so.n} điểm dừng, bị khung cắt cả bốn cạnh ${vien.so.kin.length}, một phần ${vien.so.phan.length}, vẽ vào trong:`, vien.so.trong, "bị khối khác che (đã biết):", vien.so.khuat);
+  console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv, `viền focus: ${vien.so.n} điểm dừng, bị khung cắt cả bốn cạnh ${vien.so.kin.length}, một phần ${vien.so.phan.length}, vẽ vào trong:`, vien.so.trong, "bị khối khác che:", vien.so.khuat);
   const checks = {
     "đăng nhập: dòng “Quên mật khẩu?” lấy chữ và đường liên hệ từ js/config.js": c.contact === CONTACT + " · Nhắn Zalo cho cô Lan",
     "S1: thẻ “Chưa có tài khoản?” dưới form, link từ signupText, signupUrl (để trống thì contactText, contactUrl)": /^Chưa có tài khoản\? OnUp đang dùng thử với các gia đình được mời/.test(c.signup.text)

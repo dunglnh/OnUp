@@ -2,12 +2,13 @@
    2.4.7, 2.4.13: từ 3:1). Dùng chung cho tests/e2e.js (bước "focus ring and field borders (UI3b)") và tests/supabase/cloud-e2e.js.
    quetVien(p, { khung, ten, say, so }) bấm Tab đi hết một vòng các nút, link, ô nhập của trang p, hoặc của khung bài ôn (khung: Frame). Ở mỗi chỗ
    dừng, phần tử được cuộn vào giữa màn hình rồi mới đo, để không cạnh nào nằm dưới thanh trên, thanh tab hay ngoài màn hình:
-   - Viền focus: :focus-visible, nét liền 3px, cách 2px. Dòng chạm mép khung có overflow (viền cách 2px thì bị cắt) vẽ viền vào trong, cách -3px, và
-     nét đó không đè lên chữ, hình của dòng.
+   - Viền focus: :focus-visible, nét liền 3px, cách 2px. Dòng chạm mép khung có overflow (viền cách 2px thì bị cắt) vẽ viền vào trong, cách -3px. Logo
+     của bốn bài ôn (button.brand) có vùng bấm rộng hơn chữ 7px mỗi phía: viền cách -5px, tức là cách chữ 2px. Viền vẽ vào trong thì không đè lên
+     chữ, hình của phần tử.
    - Phải thấy đủ bốn cạnh. Cạnh bị khung cắt: có phần nào của nét nằm ngoài mép trong của khung (chừa 16px ở mỗi góc, vì khung bo góc). Cắt cả
      bốn cạnh ghi vào so.kin, một đến ba cạnh ghi vào so.phan; chỗ nào cũng là lỗi.
    - Mỗi cạnh đo ở năm chỗ, mỗi chỗ ba độ sâu của nét: ít nhất 2px của nét phải hiện và từ 3:1 với nền nằm ngay dưới nét, kể cả độ mờ của phần
-     tử, của khối chứa nó. Cạnh bị khối khác che, hay nằm trên khối khác mà không đủ 3:1, ghi vào so.khuat; cũng là lỗi, trừ chỗ đã biết (BIET).
+     tử, của khối chứa nó. Cạnh bị khối khác che, hay nằm trên khối khác mà không đủ 3:1, ghi vào so.khuat; cũng là lỗi.
    - Viền ô nhập (input có viền, select, textarea đang hiện; không tính ô đánh dấu, ô chọn file, #pinIn ẩn khỏi mắt): từ 3:1 với nền ngoài ô và với
      nền của chính ô. Ô điền .blank chỉ có viền dưới thì đo viền dưới.
    - Mỗi loại phần tử (thẻ, lớp, khối chứa, cặp màu) gặp lần đầu thì đọc điểm ảnh trên ảnh chụp ở cả bốn cạnh: viền phải có thật ở đó.
@@ -46,10 +47,12 @@ const trongTrang = (viec) => {
   e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
   const s = getComputedStyle(e), c = mau(s.outlineColor), w = parseFloat(s.outlineWidth), cach = parseFloat(s.outlineOffset), a = mo(e), ve = (n) => tron(c.c, c.a * a, n);
   const CANH = ["trên", "phải", "dưới", "trái"], CHO = [0, 0.25, 0.5, 0.75, 1], SAU = [w / 6, w / 2, (5 * w) / 6];
-  // điểm cách mép cạnh k của phần tử d px ra ngoài (âm: vào trong), ở phần f của cạnh, chừa góc; link xuống dòng: lấy dòng ngoài cùng về phía đó
+  // điểm cách mép cạnh k của phần tử d px ra ngoài (âm: vào trong), ở phần f của cạnh, chừa góc (nét cong theo góc bo: nút bo tròn hết thì hai cạnh
+  // bên chỉ còn điểm giữa); link xuống dòng: lấy dòng ngoài cùng về phía đó
+  const bo = Math.max(...["TopLeft", "TopRight", "BottomRight", "BottomLeft"].map((g) => parseFloat(s[`border${g}Radius`]) || 0));
   const diem = (k, d, f) => {
     const r = [...e.getClientRects()].reduce((m, x) => ([m.top - x.top, x.right - m.right, x.bottom - m.bottom, m.left - x.left][k] > 0 ? x : m));
-    const dai = k % 2 ? r.height : r.width, le = Math.min(16, dai / 4), u = (k % 2 ? r.top : r.left) + le + f * (dai - 2 * le);
+    const dai = k % 2 ? r.height : r.width, le = Math.max(Math.min(16, dai / 4), Math.min(bo, r.width / 2, r.height / 2)), u = (k % 2 ? r.top : r.left) + le + f * (dai - 2 * le);
     return [[u, r.top - d], [r.right + d, u], [u, r.bottom + d], [r.left - d, u]][k];
   };
   // phần tử trên cùng tại một điểm; elementsFromPoint xét cả ô 1px chứa điểm đó, nên bỏ phần tử mà điểm nằm ngoài hình của nó. null: ngoài màn hình
@@ -90,7 +93,7 @@ const trongTrang = (viec) => {
     if (X || Y) khung.push([Y ? b.top + v("Top") : -1e6, X ? b.right - v("Right") : 1e6, Y ? b.bottom - v("Bottom") : 1e6, X ? b.left + v("Left") : -1e6]);
   }
   const biCat = (o) => CANH.filter((_, k) => CHO.some((f) => SAU.some((t) => { const [x, y] = diem(k, o + t, f); return khung.some(([T, P, D, L]) => y < T || x > P || y > D || x < L); })));
-  const cat = biCat(cach), cat2 = biCat(2);
+  const cat = biCat(cach), muon = biCat(2).length ? -3 : e.matches("button.brand") ? -5 : 2;
   // viền vẽ vào trong: có chữ, hình, nút nào của dòng nằm dưới nét không
   let de = false;
   if (cach < 0) {
@@ -107,7 +110,7 @@ const trongTrang = (viec) => {
     const y = diem(k, cach + w / 2, f)[1]; if (!ghim && (y < 90 || y > innerHeight - 100)) scrollBy({ top: y - innerHeight / 2, behavior: "instant" });
     return SAU.map((t) => net(diem(k, cach + t, f))).sort((x, y) => y.cr - x.cr)[1];
   }).sort((x, y) => x.cr - y.cr)[0]));
-  return Object.assign(goi, { hien: e.matches(":focus-visible"), kieu: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineOffset}`, cach, cat, cat2, de, phia, o: oNhap(e) });
+  return Object.assign(goi, { hien: e.matches(":focus-visible"), kieu: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineOffset}`, muon: `solid 3px ${muon}px`, cach, cat, de, phia, o: oNhap(e) });
 };
 // điểm ảnh của ảnh chụp (PNG, base64) tại các toạ độ CSS, đọc bằng canvas trong trang
 const diemAnh = ({ png, pts, dpr }) => new Promise((ok) => { const img = new Image(); img.onload = () => { const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height; const g = cv.getContext("2d"); g.drawImage(img, 0, 0);
@@ -116,9 +119,6 @@ const kenh = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), gan =
 const soCr = (x) => x.toFixed(2).replace(".", ",");
 
 const soVien = () => ({ cap: new Map(), the: new Set(), n: 0, o: 0, kin: [], phan: [], khuat: [], trong: new Map(), loai: new Set() });
-// chỗ viền bị khối khác che, hay nằm trên khối khác, đã biết mà chưa sửa (mục 5 của docs/CAI-TIEN-UX-4X.md): chỉ ghi vào so.khuat, không báo lỗi.
-// Chỉ còn chỗ của bài ôn trong modules/ (thanh trên riêng của l4, l6; logo của ioe-6). Thanh trên của app che viền là lỗi (#view chừa 5px, UI3c)
-const BIET = [/^l[46]-giua-ki-1 · ô viết: <button #backBtn \.back> .* · cạnh trên bị <header \.top> che$/, /^ioe-6 .*<button #homeBtn \.brand> .* · cạnh dưới chỉ [\d,]+:1 trên <section \.hero>$/];
 const ghi = (so, k, cr) => { const x = so.cap.get(k) || so.cap.set(k, { cr, n: 0, anh: 0 }).get(k); x.n++; x.cr = Math.min(x.cr, cr); return x; };
 async function vienO(khung, { ten, say, so = soVien() }) {
   for (const x of await khung.evaluate(trongTrang, "o-nhap")) {
@@ -128,7 +128,8 @@ async function vienO(khung, { ten, say, so = soVien() }) {
   }
 }
 // đọc điểm ảnh quanh phần tử đang giữ focus trên ảnh chụp; trả về các cạnh mà ảnh không có viền ở đó. Bóng đổ của nút bên cạnh làm nét sẫm đi một chút
-// nên viền được lệch tới 24 mỗi kênh; cặp màu chỉ ghi anh khi có một cạnh mà cả viền lẫn nền đều đúng màu đã tính (lệch không quá 3)
+// nên viền được lệch tới 24 mỗi kênh; chữ đứng sát phần tử có khi nằm trên nét ở một chỗ (dấu chấm sau ô điền), nên mỗi cạnh được sai một trong năm
+// chỗ. Cặp màu chỉ ghi anh khi có một cạnh mà cả viền lẫn nền đều đúng màu đã tính (lệch không quá 3)
 async function docAnh(p, khung, so) {
   const l = (await khung.evaluate(trongTrang, "anh")) || [];
   // toạ độ trong khung bài ôn: cộng thêm chỗ của khung trên trang
@@ -138,7 +139,7 @@ async function docAnh(p, khung, so) {
   for (const canh of new Set(l.map((x) => x[4]))) {
     const i = l.map((x, i) => i).filter((i) => l[i][4] === canh);
     if (i.every((i) => gan(px[i], l[i][2]))) for (const k of new Set(i.map((i) => l[i][3]))) if (so.cap.has(k)) so.cap.get(k).anh++;
-    if (i.some((i) => l[i][5] && !gan(px[i], l[i][2], 24))) sai.push(canh);
+    if (i.filter((i) => l[i][5] && !gan(px[i], l[i][2], 24)).length > 1) sai.push(canh);
   }
   return l.length ? sai : ["nào"];
 }
@@ -156,13 +157,13 @@ async function quetVien(p, { khung = p, ten, say, so = soVien(), toiDa = 700 }) 
     dau = dau || r.id; truoc = r.id; lap = 0;
     if (r.an) continue; // #pinIn: ẩn khỏi mắt, hàng chấm và bàn phím thay cho nó
     n++; so.n++; so.the.add(r.the);
-    const la = `${ten}: viền focus của ${r.ten}`, muon = `solid 3px ${r.cat2.length ? -3 : 2}px`;
+    const la = `${ten}: viền focus của ${r.ten}`;
     if (r.cat.length) { (r.cat.length === 4 ? so.kin : so.phan).push(`${ten}: ${r.ten} · ${r.cat.join(", ")}`); say(`${la} bị khung cắt ${r.cat.length === 4 ? "cả bốn cạnh" : "cạnh " + r.cat.join(", ")}`); }
-    if (!r.hien || (r.kieu !== muon && !r.cat.length)) say(`${la} là "${r.kieu}"${r.kieu === muon ? "" : `, phải là "${muon}"`}${r.hien ? "" : ", không có :focus-visible"}`);
+    if (!r.hien || (r.kieu !== r.muon && !r.cat.length)) say(`${la} là "${r.kieu}"${r.kieu === r.muon ? "" : `, phải là "${r.muon}"`}${r.hien ? "" : ", không có :focus-visible"}`);
     if (r.cach < 0) so.trong.set(r.loai, (so.trong.get(r.loai) || 0) + 1);
-    if (r.de) say(`${la} vẽ vào trong, đè lên chữ hay hình của dòng`);
+    if (r.de) say(`${la} vẽ vào trong, đè lên chữ hay hình của phần tử`);
     for (const x of r.phia.filter((x) => !r.cat.includes(x.canh))) {
-      if (x.khac && x.cr < 3) { const k = `${ten}: ${r.ten} · cạnh ${x.canh} ${x.cr ? `chỉ ${soCr(x.cr)}:1 trên ${x.khac}` : `bị ${x.khac} che`}`; so.khuat.push(k); if (!BIET.some((b) => b.test(k))) say("viền focus của " + k); continue; }
+      if (x.khac && x.cr < 3) { const k = `${ten}: ${r.ten} · cạnh ${x.canh} ${x.cr ? `chỉ ${soCr(x.cr)}:1 trên ${x.khac}` : `bị ${x.khac} che`}`; so.khuat.push(k); say("viền focus của " + k); continue; }
       if (!x.cr) { say(`${la} không thấy cạnh ${x.canh}`); continue; }
       ghi(so, `${x.mau} trên ${x.nen}`, x.cr);
       if (x.cr < 3) say(`${la} ${x.mau} chỉ ${soCr(x.cr)}:1 với nền ${x.nen} ở cạnh ${x.canh}`);

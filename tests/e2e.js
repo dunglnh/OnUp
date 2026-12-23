@@ -9432,7 +9432,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        trang Tài khoản thì phải báo lỗi hai chỗ ở hàng đầu trang ("← Trang chính", "Đăng xuất") bị thanh trên che cạnh trên.
      - nguoiLon3b, 23/12/2026 (Lịch thi có nhiều kì đã qua): năm tab quản trị, lịch cả năm của Bố Minh, form tài khoản, kì thi, nhập đề, trang Tài
        khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập.
-     - baiOn3b: bốn bài ôn dạng trang trong khung (Bố Minh xem thử): trang đầu ở mọi môn, màn có ô viết. Viền của nút trong thẻ đầu là màu chữ của thẻ.
+     - baiOn3b: bốn bài ôn dạng trang trong khung (Bố Minh xem thử): trang đầu ở mọi môn, màn có ô viết, trang bài học (l4, l6), màn đang làm (l4, l6:
+       luyện một bài; IOE: đề có đồng hồ), nơi nút ở hàng đầu trang sát đáy thanh trên của bài. Viền của nút trong thẻ đầu là màu chữ của thẻ; viền
+       của logo nằm gọn trong thanh trên (cuộn thì không đè lên nội dung), vùng bấm cao từ 44px.
      Mọi loại dòng của danh sách, nhóm (DONG3B) đều gặp với viền vẽ vào trong. Token (--focus: sáng --ink, tối --sun); mỗi cặp màu chính (viền trên
      giấy, thẻ trắng, thẻ chính, thẻ "đã ôn xong"; viền ô nhập trên thẻ, trên giấy) có gặp và đúng điểm ảnh; tới được đủ sáu loại: link, nút, input,
      select, textarea, summary. manifest.webmanifest chỉ khai biểu tượng PNG, đúng cỡ ảnh; favicon vẫn là icons/icon.svg. Audit sạch ở mọi màn (khung
@@ -9509,6 +9511,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       }
       if (viet) { await fr.click(`.stab[data-sid="${viet}"]`); await fr.click('.wrow[data-w="0"]'); } else await fr.click("#impBtn");
       const o = viet ? "#draft" : "#src"; await fr.waitForSelector(o); await vien3b(t, m + " · ô viết", fr); await chu(m + " · ô viết"); await tab3b(t, o, fr); await chup3b(t, fr, o, "o-viet-" + m);
+      await fr.click("#homeBtn"); await fr.waitForSelector(".hero");
+      if (viet) { await fr.click('.stab[data-sid="toan"]'); await fr.click(".lessons .lrow"); await fr.waitForSelector("#backBtn"); await vien3b(t, m + " · bài học", fr); await chu(m + " · bài học"); await fr.click("#goBtn"); } else await fr.click("#heroBtn");
+      await fr.waitForSelector("#gridBtn"); await fr.waitForFunction(() => !document.querySelector(".qcard input") || document.activeElement.tagName === "INPUT"); // bài tự đưa con trỏ vào ô điền sau 50–60 ms
+      await vien3b(t, m + " · đang làm", fr); await chu(m + " · đang làm");
+      const lg = await fr.evaluate(() => { const a = document.querySelector(".top").getBoundingClientRect(), b = document.querySelector("#homeBtn").getBoundingClientRect(); return [b.top + 2 - a.top, a.bottom - (b.bottom - 2), b.height].map((x) => Math.round(x * 100) / 100); }); // mép ngoài của viền nằm trong vùng bấm 2px
+      t.ok(m + ": viền logo nằm gọn trong thanh trên, vùng bấm từ 44px", lg[0] >= 0 && lg[1] >= 0 && lg[2] >= 44, lg);
     }
   };
   await Promise.all([["học sinh", "2026-10-21T19:00:00", hocSinh3b], ["người lớn", "2026-12-23T19:30:00", nguoiLon3b], ["bài ôn", "2026-10-21T19:00:00", baiOn3b]].flatMap(([name, at, flow]) => ["light", "dark"].map((sc) => run3b(sc, name, at, flow))));
@@ -9534,7 +9542,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     if (thieu.length) ui3b.problems.push(`UI3b · ${sc} · cặp màu chưa gặp hoặc điểm ảnh khác màu tính: ${thieu.join("; ")}`);
     if (so.the.size !== 6) ui3b.problems.push(`UI3b · ${sc} · Tab chỉ tới ${[...so.the].join()}`);
     const dong = DONG3B.filter((k) => !so.trong.has(k)); if (dong.length) ui3b.problems.push(`UI3b · ${sc} · không gặp dòng có viền vẽ vào trong: ${dong.join("; ")}`);
-    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập, đọc điểm ảnh ${so.loai.size} loại phần tử; viền bị khung cắt cả bốn cạnh: ${so.kin.length}, một phần: ${so.phan.length}; bị khối khác che (đã biết): ${so.khuat.length}\n  viền vẽ vào trong: ${[...so.trong].map((x) => x.join(" ")).join(", ")}\n  ` + bangVien(so).join("\n  "));
+    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập, đọc điểm ảnh ${so.loai.size} loại phần tử; viền bị khung cắt cả bốn cạnh: ${so.kin.length}, một phần: ${so.phan.length}; bị khối khác che: ${so.khuat.length}\n  viền vẽ vào trong: ${[...so.trong].map((x) => x.join(" ")).join(", ")}\n  ` + bangVien(so).join("\n  "));
   }
   const ui3bOK = !ui3b.problems.length && ui3b.done.length === 6 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet", "vien-trong"].every((n) => ui3b.shots.includes(n))
     && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && !!ui3b.cat && ui3b.cat.every((n) => n > 0) && ui3b.che === 2 && ["light", "dark"].every((sc) => !ui3b.so[sc].kin.length && !ui3b.so[sc].phan.length) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;

@@ -950,21 +950,21 @@ Các bước cũ đổi theo: `grades from data/grades.js` (ô Khối có mục 
 
 ### 4.64 `focus ring and field borders (UI3b)`
 
-Bước của `tests/e2e.js` chạy sau bước UX30 (mục 4.63), trước bước `line breaks in question text (L66)` (mục 4.65); chạy riêng khoảng 30 giây.
+Bước của `tests/e2e.js` chạy sau bước UX30 (mục 4.63), trước bước `line breaks in question text (L66)` (mục 4.65); chạy riêng khoảng 35 giây.
 
 Kiểm thử Phiên UI3b, UI3c (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UI3b”, “Phiên UI3c”, X92–X94, X105; chi tiết `docs/TINH-NANG.md` mục 9.4, 9.5, 9.22). Phần đo nằm ở `tests/do-vien.js`, dùng chung với `tests/supabase/cloud-e2e.js`:
 - `quetVien(trang, { khung, ten, say, so })` bấm Tab đi hết một vòng các nút, link, ô nhập, `summary` của trang (hay của khung bài ôn). Mỗi chỗ dừng được cuộn vào giữa màn hình rồi đo:
-  - viền là nét liền 3px, cách 2px; dòng chạm mép khung có `overflow` (viền cách 2px thì bị cắt) phải vẽ viền vào trong, cách -3px, và nét đó không đè lên chữ, hình của dòng;
+  - viền là nét liền 3px, cách 2px; dòng chạm mép khung có `overflow` (viền cách 2px thì bị cắt) phải vẽ viền vào trong, cách -3px; logo của bốn bài ôn (`button.brand`, vùng bấm rộng hơn chữ 7px mỗi phía) cách -5px; viền vẽ vào trong không đè lên chữ, hình của phần tử;
   - không cạnh nào bị khung cắt: cắt cả bốn cạnh ghi vào `so.kin`, một đến ba cạnh ghi vào `so.phan`, chỗ nào cũng là lỗi (chừa 16px ở mỗi góc, vì khung bo góc);
-  - mỗi cạnh đo ở năm chỗ: ít nhất 2px của nét hiện ra và từ 3:1 với nền nằm ngay dưới viền (tính cả độ mờ). Cạnh bị khối khác che, hay nằm trên khối khác mà không đủ 3:1, ghi vào `so.khuat`, cũng là lỗi, trừ hai loại đã biết ở hằng `BIET` (nút quay lại ở màn ô viết của l4, l6; logo của ioe-6: mục 5 của `docs/CAI-TIEN-UX-4X.md`); sửa xong loại nào thì bỏ dòng đó khỏi `BIET`. Thanh trên của app che viền thì báo lỗi.
+  - mỗi cạnh đo ở năm chỗ: ít nhất 2px của nét hiện ra và từ 3:1 với nền nằm ngay dưới viền (tính cả độ mờ). Cạnh bị khối khác che, hay nằm trên khối khác mà không đủ 3:1, ghi vào `so.khuat`, cũng là lỗi: thanh trên của app, của bài ôn che viền thì báo lỗi.
 - Chỗ dừng được cuộn vào giữa nên `quetVien` không báo chỗ mà lúc bấm Tab nằm khuất sau thanh tab dưới (cũng ghi ở mục 5 đó).
 - `vienO(trang, { ten, say, so })` đo viền mọi ô nhập đang hiện: từ 3:1 với nền ngoài ô và với nền của chính ô. Không tính ô đánh dấu, ô chọn file, `#pinIn` (ẩn khỏi mắt).
-- Mỗi loại phần tử (thẻ, lớp, khối chứa, cặp màu) gặp lần đầu thì đọc điểm ảnh trên ảnh chụp ở cả bốn cạnh, để chắc viền có thật ở đó và màu tính ra là màu đã vẽ.
+- Mỗi loại phần tử (thẻ, lớp, khối chứa, cặp màu) gặp lần đầu thì đọc điểm ảnh trên ảnh chụp ở cả bốn cạnh, để chắc viền có thật ở đó và màu tính ra là màu đã vẽ. Điểm đo chừa góc bo (nút bo tròn hết thì hai cạnh bên chỉ còn điểm giữa); mỗi cạnh được sai một trong năm chỗ, vì chữ đứng sát phần tử có khi nằm trên nét (dấu chấm sau ô điền).
 
 Bước này đi qua, 360 × 740, sáng và tối là hai lượt độc lập; màn có nhóm thu gọn thì đo thêm một lượt sau khi mở mọi nhóm (`man3b`, tham số `nhom`):
 - **Bin** (`hocSinh3b`, 21/10/2026): “Ai đang học?”, nhập PIN, Hôm nay (thẻ chính nền đậm, thẻ “đã ôn xong” nền nhạt), Bài ôn hai bên, Lịch thi, Kết quả, Tài khoản (Đổi mã PIN), màn mở đề, câu trắc nghiệm, điền, tự luận, bảng số câu, hộp báo câu sai. Ba đối chứng (lượt sáng): đặt lại màu cũ (`--focus` là `--sun`, `--field` là `--line`) thì phần đo phải báo cả viền focus lẫn viền ô nhập; đặt lại viền cách 2px cho mọi dòng ở tab Bài ôn thì phải đếm được cả chỗ bị cắt bốn cạnh lẫn chỗ bị cắt một phần; đặt lại thanh trên cao 70px, `#view` không chừa 5px ở trang Tài khoản thì phải báo lỗi hai chỗ bị thanh trên che (“← Trang chính”, “Đăng xuất”).
 - **Người lớn** (`nguoiLon3b`, 23/12/2026, khi Lịch thi có “Đã qua · N mục”): năm tab quản trị và lịch cả năm của Bố Minh, form thêm học sinh, sửa kì thi, nhập đề, Tài khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập.
-- **Bốn bài ôn dạng trang trong khung** (`baiOn3b`): trang đầu ở mọi môn (viền của nút trong thẻ đầu đúng màu chữ của thẻ, đúng điểm ảnh), màn có ô viết.
+- **Bốn bài ôn dạng trang trong khung** (`baiOn3b`): trang đầu ở mọi môn (viền của nút trong thẻ đầu đúng màu chữ của thẻ, đúng điểm ảnh), màn có ô viết, trang bài học (l4, l6), màn đang làm (l4, l6: luyện bài đầu của môn Toán; IOE: đề có đồng hồ): nút ở hàng đầu trang sát đáy thanh trên của bài. Viền logo nằm gọn trong thanh trên, vùng bấm của nó cao từ 44px.
 - Mỗi giao diện phải gặp đủ các cặp chính (viền trên giấy, thẻ trắng, thẻ chính, thẻ “đã ôn xong”; ô nhập trên thẻ, trên giấy), tới được đủ sáu loại phần tử và gặp đủ các loại dòng có viền vẽ vào trong (`DONG3B`: nhóm, môn, dòng chủ đề, dòng của danh sách, dòng “Ôn theo bài” của l4, l6). `manifest.webmanifest` chỉ khai PNG, đúng cỡ ảnh ghi trong đầu file; favicon vẫn là `icons/icon.svg`.
 
 `audit` ở mọi màn (cờ `ui3bOK`; dòng `UI3b light:`, `UI3b dark:` của nhật ký ghi số chỗ dừng, số chỗ bị cắt, bị che, các loại dòng có viền vẽ vào trong và mọi cặp màu kèm tương phản, thấp nhất đứng đầu; dòng `UI3b:` ghi danh sách lỗi). Ảnh ở `tests/screenshots/ui3b/`: `doi-pin`, `mo-de`, `the-dau` (thẻ đầu ở mọi màu môn), `o-viet` (chép sang `docs/hinh-ui3b/`); `vien-trong` (nhóm đang gập, dòng chủ đề, “Đã qua · N mục”, dòng “Ôn theo bài” đang focus). Ảnh trước, sau của UI3c ở `docs/hinh-ui3c/`.

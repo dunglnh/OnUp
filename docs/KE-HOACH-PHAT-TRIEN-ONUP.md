@@ -486,7 +486,7 @@ Lời giao việc: lớp 10 giữa kì II, cuối năm, RS10 và lớp 11 giữa
 | #517 | Phiên N11-ck1-tin-congnghe: ngân hàng Tin học 11 (65 câu), Công nghệ 11 (68 câu) cuối kì I; tests/tin-congnghe11-ck1.js |
 | #518 | Phiên 9ag: đề bài giữ dấu xuống dòng ở mọi màn làm bài, xem lại (L66) |
 | #519 | Phiên 9ah: sửa kiểm thử hỏng, chập chờn; chay-mon.js chạy cả thu-cong-cu.js (L67) |
-| #520 | Phiên UI3c: viền focus của dòng trong danh sách, nhóm vẽ vào trong, cả hai bài ôn l4, l6 (X105); thanh trên của app không che viền ở hàng đầu trang |
+| #520 | Phiên UI3c: viền focus của dòng trong danh sách, nhóm vẽ vào trong, cả hai bài ôn l4, l6 (X105); thanh trên của app và của bốn bài ôn không che viền ở hàng đầu trang, viền logo của bài ôn nằm gọn trong thanh trên |
 
 </details>
 
