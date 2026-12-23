@@ -39,6 +39,7 @@ h1,h2,h3{line-height:1.35;margin:0;text-wrap:balance}
 h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lrow:focus-visible{outline-offset:-3px} /* dòng chạm mép khung .lessons (overflow:hidden): viền vẽ vào trong để không bị cắt */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
 .brand{font-weight:800;font-size:1.2rem;color:var(--acc);display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;margin:-7px 0;min-height:44px}
 .brand b{background:var(--sun);color:var(--sun-ink);border-radius:8px;padding:0 8px;font-size:1rem}

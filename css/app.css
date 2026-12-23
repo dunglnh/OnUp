@@ -55,6 +55,8 @@ p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* dòng chạm mép khung có overflow:hidden (.list, .grp; khung bo góc) vẽ viền vào trong: viền cách 2px nằm ngoài dòng nên bị khung cắt (UI3c, X105) */
+:is(.grp>summary,.tsub>summary,.list>.item,.trow):focus-visible{outline-offset:-3px}
 a{color:var(--brand)}
 [hidden]{display:none!important}
 
