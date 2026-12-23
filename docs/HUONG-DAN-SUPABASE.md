@@ -134,7 +134,7 @@ Hôm nay mọi tài khoản là gói `free`: dùng mọi nội dung, tối đa 5
 Bảng `plans`, `plan_log`, `paid_banks` đã có sẵn cho lúc bán gói (Phiên G1, B2). Khi đó:
 
 - Đổi hạn mức trong **SQL Editor** (số giữ chỗ, điền con số đã chốt): `update plans set max_children = <số hồ sơ>, all_banks = false where id = 'free';` và `update plans set max_children = <số hồ sơ>, price = <giá> where id = 'family';`
-- Chép đề vào máy chủ: trên máy có Node, chạy `node supabase/banks-to-sql.js > paid-banks.sql`, mở file, dán vào SQL Editor → **Run** (chạy lại được, không trùng). Đề số 1 mỗi môn mỗi kì là **đề thử**: tài khoản nào cũng đọc được; đề khác chỉ tài khoản có gói còn hạn mới đọc được.
+- Đề trả phí: Phiên B2 làm phần này, bạn không phải dán SQL (cách làm ở mục 9 của [THIET-KE-TAI-KHOAN.md](THIET-KE-TAI-KHOAN.md)). `node supabase/banks-to-sql.js > paid-banks.sql` vẫn sinh được SQL cho bảng `paid_banks`, nhưng file nay gần 14 MB, quá lớn cho SQL Editor; chỉ dùng khi Phiên B2 chọn cách dự phòng. Đề số 1 mỗi môn mỗi kì là **đề thử**: tài khoản nào cũng đọc được; đề khác chỉ tài khoản có gói còn hạn mới đọc được.
 
 ## Cập nhật máy chủ khi app có phiên bản mới
 
