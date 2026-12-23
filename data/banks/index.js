@@ -3578,6 +3578,14 @@ window.ONTAP_SEED_BANKS = [
   /* Tin học 11 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, Bài 10–16; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Tin học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo quyết định của PO (phần chung của sách dừng ở Bài 16 nên cùng phạm vi với kho giữa kì II; phần riêng của từng định hướng không ra đề), các nguồn tra lại ở Pull Request của phiên; trường kiểm tra cả phần riêng thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề đúng chữ của kho giữa kì II: 5 – 7 – 8 – 5 câu (nặng Bài 12–14). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15–16): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "tin11-ck2-de1", title: "Tin học 11 · Cuối năm · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
   { id: "tin11-ck2-de2", title: "Tin học 11 · Cuối năm · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  /* Tin học 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, bản in năm 2026, Bài 1–9 trừ Bài 2, trọng tâm Bài 6–9; Phiên N11-ck1-tin-congnghe) */
+  { id: "tin11-ck1-de1", title: "Tin học 11 · Cuối kì I · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-ck1-de2", title: "Tin học 11 · Cuối kì I · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-ck1-ngau-nhien", title: "Tin học 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js",
+    pool: { from: ["tin11-ck1-de1", "tin11-ck1-de2"], matrix: {
+      "Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet": [2, 2, 1],
+      "Bên trong máy tính. Kết nối máy tính với các thiết bị số": [2, 1, 2], "Lưu trữ và chia sẻ tệp tin trên Internet": [2, 1, 2],
+      "Tìm kiếm thông tin trên Internet. Thư điện tử và mạng xã hội": [2, 2, 1], "Giao tiếp an toàn trên Internet": [2, 2, 1] } } },
   { id: "tin11-ck2-ngau-nhien", title: "Tin học 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js",
     pool: { from: ["tin11-ck2-de1", "tin11-ck2-de2"], matrix: {
       "Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu": [2, 2, 1], "Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ": [3, 2, 2],
@@ -3592,6 +3600,14 @@ window.ONTAP_SEED_BANKS = [
   /* Công nghệ 11 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–25: ôn Bài 14–20; trọng tâm Chương VII Ô tô, Bài 21–25; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Công nghệ 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24, trường học sách Công nghệ chăn nuôi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng (Bài 23–24). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, ba chủ đề mới theo tên bài (Bài 21–22, Bài 23–24, Bài 25) 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 23–24): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "congnghe11-ck2-de1", title: "Công nghệ 11 · Cuối năm · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   { id: "congnghe11-ck2-de2", title: "Công nghệ 11 · Cuối năm · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  /* Công nghệ 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, bản in năm 2026, Bài 1–13 trừ dự án Bài 10, trọng tâm Bài 11–13; Phiên N11-ck1-tin-congnghe) */
+  { id: "congnghe11-ck1-de1", title: "Công nghệ 11 · Cuối kì I · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-ck1-de2", title: "Công nghệ 11 · Cuối kì I · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-ck1-ngau-nhien", title: "Công nghệ 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js",
+    pool: { from: ["congnghe11-ck1-de1", "congnghe11-ck1-de2"], matrix: {
+      "Giới thiệu chung về cơ khí chế tạo": [1, 1, 1], "Vật liệu cơ khí": [2, 1, 1], "Các phương pháp gia công cơ khí": [2, 1, 1],
+      "Quá trình sản xuất cơ khí": [2, 2, 1], "Dây chuyền sản xuất tự động với sự tham gia của robot": [2, 1, 1],
+      "Tự động hoá sản xuất. Cách mạng công nghiệp lần thứ 4": [1, 2, 2] } } },
   { id: "congnghe11-ck2-ngau-nhien", title: "Công nghệ 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js",
     pool: { from: ["congnghe11-ck2-de1", "congnghe11-ck2-de2"], matrix: {
       "An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí": [1, 0, 0], "Giới thiệu chung về cơ khí động lực": [1, 0, 0],
@@ -4200,7 +4216,9 @@ window.ONTAP_SEED_TOPICS = {
     ["An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", 13, "gk2 ck2"], ["Giới thiệu chung về cơ khí động lực", 12, "gk2 ck2"],
     ["Đại cương, nguyên lí làm việc của động cơ đốt trong", 22, "gk2 ck2"], ["Các cơ cấu, các hệ thống trong động cơ đốt trong", 16, "gk2 ck2"],
     ["Khái quát chung về ô tô. Hệ thống truyền lực", 14, "ck2"], ["Bánh xe và hệ thống treo. Hệ thống lái", 11, "ck2"],
-    ["Hệ thống phanh và an toàn khi tham gia giao thông", 12, "ck2"]
+    ["Hệ thống phanh và an toàn khi tham gia giao thông", 12, "ck2"], ["Giới thiệu chung về cơ khí chế tạo", 11, "ck1"],
+    ["Vật liệu cơ khí", 11, "ck1"], ["Các phương pháp gia công cơ khí", 12, "ck1"], ["Quá trình sản xuất cơ khí", 11, "ck1"],
+    ["Dây chuyền sản xuất tự động với sự tham gia của robot", 11, "ck1"], ["Tự động hoá sản xuất. Cách mạng công nghiệp lần thứ 4", 11, "ck1"]
   ],
   "11-diali.js": [
     ["Khu vực Tây Nam Á", 14, "gk2"], ["Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ", 12, "gk2"], ["Kinh tế Hoa Kỳ", 12, "gk2"],
@@ -4255,7 +4273,10 @@ window.ONTAP_SEED_TOPICS = {
   "11-tin.js": [
     ["Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu", 24, "gk2 ck2"],
     ["Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ", 25, "gk2 ck2"], ["SQL – ngôn ngữ truy vấn có cấu trúc", 30, "gk2 ck2"],
-    ["Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu", 19, "gk2 ck2"]
+    ["Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu", 19, "gk2 ck2"],
+    ["Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet", 12, "ck1"],
+    ["Bên trong máy tính. Kết nối máy tính với các thiết bị số", 14, "ck1"], ["Lưu trữ và chia sẻ tệp tin trên Internet", 12, "ck1"],
+    ["Tìm kiếm thông tin trên Internet. Thư điện tử và mạng xã hội", 13, "ck1"], ["Giao tiếp an toàn trên Internet", 12, "ck1"]
   ],
   "11-toan.js": [
     ["Luỹ thừa với số mũ thực. Lôgarit", 22, "gk2 ck2"], ["Hàm số mũ và hàm số lôgarit", 15, "gk2 ck2"],
