@@ -39,8 +39,13 @@ h1,h2,h3{line-height:1.35;margin:0;text-wrap:balance}
 h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
-.brand{font-weight:800;font-size:1.2rem;color:var(--acc);display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;margin:-7px 0;min-height:44px}
+.lrow:focus-visible{outline-offset:-3px} /* dòng chạm mép khung .lessons (overflow:hidden): viền vẽ vào trong để không bị cắt */
+/* thanh trên: dính ở đầu trang. Đáy chỉ 5px, #view chừa 5px ở đầu, bằng viền focus (3px, cách 2px), để nút ở hàng đầu trang không bị thanh
+   trên che mất cạnh trên của viền (UI3c, như css/app.css); bớt hay thêm ở một chỗ thì bù ở chỗ kia, không thì nội dung mọi màn dời theo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 5px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+#view{padding-top:5px}
+.brand{font-weight:800;font-size:1.2rem;color:var(--acc);display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px;margin:-7px;min-height:44px}
+.brand:focus-visible{outline-offset:-5px} /* vùng bấm rộng hơn chữ 7px mỗi phía (cao từ 44px): viền ôm chữ, cách 2px, nằm gọn trong thanh trên */
 .brand b{background:var(--sun);color:var(--sun-ink);border-radius:8px;padding:0 8px;font-size:1rem}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip.warn{border-color:var(--bad);color:var(--bad);font-weight:700}

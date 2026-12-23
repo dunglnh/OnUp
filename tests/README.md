@@ -859,8 +859,8 @@ Bước cũ đổi theo: R1 (lời cảm ơn), TA2 (lời cảm ơn tiếng Anh)
 Bước của `tests/e2e.js` chạy sau bước `seal loader` (mục 4.54), trước bước `offline (L13)`.
 
 Logo Khối ghép có mũ (chủ app chốt 14/12/2026; Figma file OnUp, trang “🎨 Branding · OnUp”, khung “08 · Dùng trong app”; chi tiết `docs/TINH-NANG.md` mục 9.18). Mỗi chế độ sáng, tối một context 360 × 740 từ dữ liệu của các bước trên (`state`):
-- “Ai đang học?” (chưa chọn người học): `a.brand` của thanh trên có `aria-label` “OnUp - Ôn luyện mỗi ngày, về trang chính”, cao ≥ 44px; `svg.logo` (`aria-hidden="true"`, `focusable="false"`) cao 40px, rộng 40 × 1044/580,5 ≈ 72px; phần `.lg-ink` tô `--brand`, phần `.lg-sun` tô `--sun` (màu token đọc trong trang bằng thẻ tạm, nên lượt tối so với #7ccbd6, #ffbf33 mà không cần quy tắc riêng); khẩu hiệu `.brand-sub.tagline` “Ôn luyện mỗi ngày” có vạch trái `1px solid` `--line`; cả hàng nằm trong màn hình, không cuộn ngang; thanh trên `.top` cao 70px; `<title>` “OnUp - Ôn luyện mỗi ngày”;
-- Bin nhập PIN, vào Hôm nay (`#who .av` có): chỉ còn logo (`.tagline` không hiện, CSS `.top:has(#who .av) .tagline`), thanh trên vẫn cao 70px;
+- “Ai đang học?” (chưa chọn người học): `a.brand` của thanh trên có `aria-label` “OnUp - Ôn luyện mỗi ngày, về trang chính”, cao ≥ 44px; `svg.logo` (`aria-hidden="true"`, `focusable="false"`) cao 40px, rộng 40 × 1044/580,5 ≈ 72px; phần `.lg-ink` tô `--brand`, phần `.lg-sun` tô `--sun` (màu token đọc trong trang bằng thẻ tạm, nên lượt tối so với #7ccbd6, #ffbf33 mà không cần quy tắc riêng); khẩu hiệu `.brand-sub.tagline` “Ôn luyện mỗi ngày” có vạch trái `1px solid` `--line`; cả hàng nằm trong màn hình, không cuộn ngang; thanh trên `.top` cao 65px (70px trước Phiên UI3c); `<title>` “OnUp - Ôn luyện mỗi ngày”;
+- Bin nhập PIN, vào Hôm nay (`#who .av` có): chỉ còn logo (`.tagline` không hiện, CSS `.top:has(#who .av) .tagline`), thanh trên vẫn cao 65px;
 - `admin.html` (bản lưu trên máy, chỉ báo `#noCloud`): logo như trên, `aria-label` “OnUp - Trang admin, về danh sách tài khoản”, `.brand-sub` “Trang admin” không có lớp `tagline`; gắn tạm một `.av` vào `#who` thì “Trang admin” vẫn hiện;
 - `audit` ở ba màn (cờ `logoOK`). Ảnh `tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png`; phần trên của sáu ảnh ghép thành `docs/hinh-logo/thanh-tren.jpg` (ảnh biểu tượng `docs/hinh-logo/bieu-tuong.jpg` ghép từ các file trong `icons/`).
 
@@ -950,22 +950,26 @@ Các bước cũ đổi theo: `grades from data/grades.js` (ô Khối có mục 
 
 ### 4.64 `focus ring and field borders (UI3b)`
 
-Bước của `tests/e2e.js` chạy sau bước UX30 (mục 4.63), trước bước `offline (L13)`; chạy riêng khoảng 15 giây.
+Bước của `tests/e2e.js` chạy sau bước UX30 (mục 4.63), trước bước `line breaks in question text (L66)` (mục 4.65); chạy riêng khoảng 35 giây.
 
-Kiểm thử Phiên UI3b (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UI3b”, X92–X94; chi tiết `docs/TINH-NANG.md` mục 9.4, 9.5, 9.22). Phần đo nằm ở `tests/do-vien.js`, dùng chung với `tests/supabase/cloud-e2e.js`:
-- `quetVien(trang, { khung, ten, say, so })` bấm Tab đi hết một vòng các nút, link, ô nhập, `summary` của trang (hay của khung bài ôn). Ở mỗi chỗ dừng: viền là nét liền 3px, cách 2px; màu viền từ 3:1 với nền ở bốn cạnh, tức nền của phần tử nằm ngay dưới viền (tính cả độ mờ). Cạnh bị khung `overflow` cắt, bị thanh dính che hay ra ngoài màn hình thì không tính; chỗ bị cắt cả bốn cạnh được đếm (`so.kin`), không báo lỗi.
+Kiểm thử Phiên UI3b, UI3c (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UI3b”, “Phiên UI3c”, X92–X94, X105; chi tiết `docs/TINH-NANG.md` mục 9.4, 9.5, 9.22). Phần đo nằm ở `tests/do-vien.js`, dùng chung với `tests/supabase/cloud-e2e.js`:
+- `quetVien(trang, { khung, ten, say, so })` bấm Tab đi hết một vòng các nút, link, ô nhập, `summary` của trang (hay của khung bài ôn). Mỗi chỗ dừng được cuộn vào giữa màn hình rồi đo:
+  - viền là nét liền 3px, cách 2px; dòng chạm mép khung có `overflow` (viền cách 2px thì bị cắt) phải vẽ viền vào trong, cách -3px; logo của bốn bài ôn (`button.brand`, vùng bấm rộng hơn chữ 7px mỗi phía) cách -5px; viền vẽ vào trong không đè lên chữ, hình của phần tử;
+  - không cạnh nào bị khung cắt: cắt cả bốn cạnh ghi vào `so.kin`, một đến ba cạnh ghi vào `so.phan`, chỗ nào cũng là lỗi (chừa 16px ở mỗi góc, vì khung bo góc);
+  - mỗi cạnh đo ở năm chỗ: ít nhất 2px của nét hiện ra và từ 3:1 với nền nằm ngay dưới viền (tính cả độ mờ). Cạnh bị khối khác che, hay nằm trên khối khác mà không đủ 3:1, ghi vào `so.khuat`, cũng là lỗi: thanh trên của app, của bài ôn che viền thì báo lỗi.
+- Chỗ dừng được cuộn vào giữa nên `quetVien` không báo chỗ mà lúc bấm Tab nằm khuất sau thanh tab dưới (cũng ghi ở mục 5 đó).
 - `vienO(trang, { ten, say, so })` đo viền mọi ô nhập đang hiện: từ 3:1 với nền ngoài ô và với nền của chính ô. Không tính ô đánh dấu, ô chọn file, `#pinIn` (ẩn khỏi mắt).
-- Mỗi cặp màu viền, màu nền gặp lần đầu thì đọc điểm ảnh trên ảnh chụp để chắc màu tính ra là màu đã vẽ.
+- Mỗi loại phần tử (thẻ, lớp, khối chứa, cặp màu) gặp lần đầu thì đọc điểm ảnh trên ảnh chụp ở cả bốn cạnh, để chắc viền có thật ở đó và màu tính ra là màu đã vẽ. Điểm đo chừa góc bo (nút bo tròn hết thì hai cạnh bên chỉ còn điểm giữa); mỗi cạnh được sai một trong năm chỗ, vì chữ đứng sát phần tử có khi nằm trên nét (dấu chấm sau ô điền).
 
-Bước này đi qua, 360 × 740, sáng và tối là hai lượt độc lập:
-- **Bin** (`hocSinh3b`): “Ai đang học?”, nhập PIN, Hôm nay (thẻ chính nền đậm, thẻ “đã ôn xong” nền nhạt), Bài ôn hai bên, Lịch thi, Kết quả, Tài khoản (Đổi mã PIN), màn mở đề, câu trắc nghiệm, điền, tự luận, bảng số câu, hộp báo câu sai. Đối chứng (lượt sáng): đặt lại màu cũ (`--focus` là `--sun`, `--field` là `--line`) thì phần đo phải báo cả viền focus lẫn viền ô nhập.
-- **Người lớn** (`nguoiLon3b`): năm tab quản trị của Bố Minh, form thêm học sinh, sửa kì thi, nhập đề, Tài khoản; trang chính, báo cáo tuần của Mẹ Bin; màn thiết lập.
-- **Bốn bài ôn dạng trang trong khung** (`baiOn3b`): trang đầu ở mọi môn (viền của nút trong thẻ đầu đúng màu chữ của thẻ, đúng điểm ảnh), màn có ô viết.
-- Mỗi giao diện phải gặp đủ các cặp chính (viền trên giấy, thẻ trắng, thẻ chính, thẻ “đã ôn xong”; ô nhập trên thẻ, trên giấy) và tới được đủ sáu loại phần tử. `manifest.webmanifest` chỉ khai PNG, đúng cỡ ảnh ghi trong đầu file; favicon vẫn là `icons/icon.svg`.
+Bước này đi qua, 360 × 740, sáng và tối là hai lượt độc lập; màn có nhóm thu gọn thì đo thêm một lượt sau khi mở mọi nhóm (`man3b`, tham số `nhom`):
+- **Bin** (`hocSinh3b`, 21/10/2026): “Ai đang học?”, nhập PIN, Hôm nay (thẻ chính nền đậm, thẻ “đã ôn xong” nền nhạt), Bài ôn hai bên, Lịch thi, Kết quả, Tài khoản (Đổi mã PIN), màn mở đề, câu trắc nghiệm, điền, tự luận, bảng số câu, hộp báo câu sai. Ba đối chứng (lượt sáng): đặt lại màu cũ (`--focus` là `--sun`, `--field` là `--line`) thì phần đo phải báo cả viền focus lẫn viền ô nhập; đặt lại viền cách 2px cho mọi dòng ở tab Bài ôn thì phải đếm được cả chỗ bị cắt bốn cạnh lẫn chỗ bị cắt một phần; đặt lại thanh trên cao 70px, `#view` không chừa 5px ở trang Tài khoản thì phải báo lỗi hai chỗ bị thanh trên che (“← Trang chính”, “Đăng xuất”).
+- **Người lớn** (`nguoiLon3b`, 23/12/2026, khi Lịch thi có “Đã qua · N mục”): năm tab quản trị và lịch cả năm của Bố Minh, form thêm học sinh, sửa kì thi, nhập đề, Tài khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập.
+- **Bốn bài ôn dạng trang trong khung** (`baiOn3b`): trang đầu ở mọi môn (viền của nút trong thẻ đầu đúng màu chữ của thẻ, đúng điểm ảnh), màn có ô viết, trang bài học (l4, l6), màn đang làm (l4, l6: luyện bài đầu của môn Toán; IOE: đề có đồng hồ): nút ở hàng đầu trang sát đáy thanh trên của bài. Viền logo nằm gọn trong thanh trên, vùng bấm của nó cao từ 44px.
+- Mỗi giao diện phải gặp đủ các cặp chính (viền trên giấy, thẻ trắng, thẻ chính, thẻ “đã ôn xong”; ô nhập trên thẻ, trên giấy), tới được đủ sáu loại phần tử và gặp đủ các loại dòng có viền vẽ vào trong (`DONG3B`: nhóm, môn, dòng chủ đề, dòng của danh sách, dòng “Ôn theo bài” của l4, l6). `manifest.webmanifest` chỉ khai PNG, đúng cỡ ảnh ghi trong đầu file; favicon vẫn là `icons/icon.svg`.
 
-`audit` ở mọi màn (cờ `ui3bOK`; dòng `UI3b light:`, `UI3b dark:` của nhật ký ghi số chỗ dừng và mọi cặp màu kèm tương phản, thấp nhất đứng đầu; dòng `UI3b:` ghi danh sách lỗi). Ảnh ở `tests/screenshots/ui3b/`: `doi-pin`, `mo-de`, `the-dau` (thẻ đầu ở mọi màu môn), `o-viet`; chép sang `docs/hinh-ui3b/`.
+`audit` ở mọi màn (cờ `ui3bOK`; dòng `UI3b light:`, `UI3b dark:` của nhật ký ghi số chỗ dừng, số chỗ bị cắt, bị che, các loại dòng có viền vẽ vào trong và mọi cặp màu kèm tương phản, thấp nhất đứng đầu; dòng `UI3b:` ghi danh sách lỗi). Ảnh ở `tests/screenshots/ui3b/`: `doi-pin`, `mo-de`, `the-dau` (thẻ đầu ở mọi màu môn), `o-viet` (chép sang `docs/hinh-ui3b/`); `vien-trong` (nhóm đang gập, dòng chủ đề, “Đã qua · N mục”, dòng “Ôn theo bài” đang focus). Ảnh trước, sau của UI3c ở `docs/hinh-ui3c/`.
 
-`tests/supabase/cloud-e2e.js`: “UI3b: …” đo viền ô nhập ở mọi ảnh (`vienO` trong `shot`), viền focus ở trang admin (tab Tài khoản ở 1366 × 768; Tạo tài khoản, xem nhanh, Câu bị báo, Nhật ký ở 360px). Ảnh `c18b-admin-1366`: ô tìm đang giữ focus.
+`tests/supabase/cloud-e2e.js`: “UI3b, UI3c: …” đo viền ô nhập ở mọi ảnh (`vienO` trong `shot`), viền focus ở Khu phụ huynh (`vienP`: Các con, Lịch thi khi “Đã qua” đóng và mở, Cài đặt) và ở trang admin (`vienAd`: tab Tài khoản ở 1366 × 768 và 360px; Tạo tài khoản, xem nhanh, Câu bị báo, Nhật ký ở 360px). Ảnh `c18b-admin-1366`: ô tìm đang giữ focus.
 
 ### 4.65 `line breaks in question text (L66)`
 

@@ -1375,6 +1375,8 @@ Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (
 - `tests/supabase/cloud-e2e.js`: Các con, Lịch thi, Cài đặt của Khu phụ huynh và các danh sách của trang admin như trên.
 - Hai bài ôn l4, l6: dòng “Ôn theo bài” thấy đủ bốn cạnh; `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`.
 - `audit` sạch; `node tests/e2e.js` in E2E OK, `cloud-e2e.js` in CLOUD E2E OK.
+- Chủ app thêm ngày 23/12/2026 (cùng Pull Request): thanh trên của app không che cạnh trên của viền ở link, nút hàng đầu trang. Thanh trên bớt 5px ở đáy (cao 65px), `#view` chừa 5px ở đầu; nội dung mọi màn giữ nguyên chỗ, bản in không đổi. Ảnh trước, sau: [thanh-tren.jpg](hinh-ui3c/thanh-tren.jpg).
+- Chủ app duyệt thêm ngày 23/12/2026 (cùng Pull Request): thanh trên của bốn bài ôn làm như vậy (nút số câu, nút quay lại đủ bốn cạnh), viền logo của bài nằm gọn trong thanh trên; nội dung giữ nguyên chỗ, phần dữ liệu không đổi. Ảnh trước, sau: [bai-on-thanh-tren.jpg](hinh-ui3c/bai-on-thanh-tren.jpg).
 
 ## 5. Ghi nhận khác, chưa cần phiên
 
@@ -1393,6 +1395,8 @@ Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (
 - **Kì đang thi mà app chưa có đề** (22/12/2026): Hôm nay của Duy lớp 11 ghi “Kiểm tra giữa học kì II còn 83 ngày”, không nhắc kì cuối kì I đang diễn ra, vì `practiceEvent` chỉ nhận kì có bài. Hết khi các phiên N11-ck1-* xong (hạn 20/1/2027); chưa thêm phiên.
 - **Tên đọc và tiêu đề trang** (axe-core, 22/12/2026): `aria-label` của dòng chủ đề (tab Bài ôn), của thẻ con khác chữ đang hiện (WCAG 2.5.3: người điều khiển bằng giọng nói đọc chữ trên màn thì không trúng); nhiều màn không có `h1` (tab Bài ôn, Kết quả, màn làm bài). Nhẹ, làm khi có phiên đụng tới các màn đó.
 - Ba ghi nhận ngày 22–23/12/2026 đã xử lí ở lượt kiểm thử thiết kế 23/12/2026 (mục 6): “Lớp N” tách dòng ở Lịch thi “Mọi khối” (UX29 đã sửa); viền focus bị khung `.list`, `.grp` cắt (X105, Phiên UI3c ở mục 4); ô số câu đang mở giống ô đang focus ở giao diện sáng (chấp nhận).
+- **Nút đang focus khuất sau thanh tab, thanh trên** (Phiên UI3c, 23/12/2026; có từ trước): nút đã nằm trong màn hình nhưng ở sau thanh dính thì bấm Tab tới, trình duyệt không cuộn. Tab Bài ôn, bên đề, 360 × 740, lúc mới mở: Bin 3/28 chỗ dừng khuất hẳn sau thanh tab, Linh 6/42 (mở mọi nhóm: 6/61, 42/221); đi lùi bằng Shift+Tab thì khuất hẳn sau thanh trên 4/28, 9/42. Bên chủ đề, thanh tab che cạnh dưới của viền ở 8–9/29 chỗ. WCAG 2.2, tiêu chí 2.4.11 (mức AA): phần tử đang focus không được khuất hẳn. Đã thử `html { scroll-padding: 73px 0 76px }`: hết khuất cả hai chiều; làm thì chỉnh lại các `scroll-margin` đang có trong css/app.css, vì hai số cộng vào nhau.
+- **Khung đoạn đọc còn viền focus mặc định của trình duyệt** (Phiên UI3c, 23/12/2026; có từ trước): đoạn đọc dài cuộn trong khung nên phím Tab dừng ở đó (`.psg-body` của đề ngân hàng, `.ptext` của l4, l6), mà luật viền chỉ kể nút, link, ô nhập, `summary`. Viền mặc định đủ bốn cạnh, thấy rõ ở sáng và tối, nhưng mảnh hơn, đen hoặc trắng, ở `.ptext` thì sát chữ. Bước UI3b chưa mở câu có đoạn đọc nên không đo chỗ này. Nhẹ, làm khi có phiên đụng tới màn làm bài; sửa `modules/` phải có chủ app duyệt.
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
