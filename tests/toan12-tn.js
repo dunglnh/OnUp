@@ -6,7 +6,7 @@
 // không quá 4 kí tự (dấu trừ, dấu phẩy tính một kí tự), câu dặn làm tròn có tol bằng nửa đơn vị làm tròn và lời giải ghi “≈ …”; mức độ (Phần I
 // Biết, Hiểu; Phần II Hiểu, mỗi câu gồm ý từ Biết đến Vận dụng; Phần III Vận dụng); phạm vi (mỗi đề 22 ý Toán 12, 11 ý Toán 11, 1 ý Toán 10
 // theo ma trận đề tham khảo năm 2025, mỗi câu Phần II tính 4 ý; chủ đề lớp 12 đúng chữ chủ đề của các kho Toán 12, chủ đề lớp 10, 11 là
-// “Lớp 10 · ”, “Lớp 11 · ” và tên chương trong mục lục ở README của sách ở OnUp-Book); lời dặn ghi đúng số câu, số điểm, số ý lớp 12.
+// “Lớp 10 · ”, “Lớp 11 · ” và tên chương ghi ở TEN_CHUONG, có ../OnUp-Book thì so với mục lục ở README của sách); lời dặn ghi đúng số câu, số điểm, số ý lớp 12.
 // Mỗi câu khớp đúng một mục kiểm (theo chữ has trong đề bài), mục đó đọc số liệu trong đề rồi tính lại đáp án bằng code: trắc nghiệm o[0] (đúng
 // một lựa chọn đúng), đúng/sai 4 ý a (từng ý tính lại), trả lời ngắn ans. Bộ đọc chép từ tests/toan12-ck2.js (số hữu tỉ, hàm số, tích phân, toạ
 // độ, mặt phẳng, đường thẳng, mặt cầu, xác suất, mặt cầu trong hệ trục Oxyz, sơ đồ hình cây) và tests/toan12-ck1.js (đa thức, phân thức: đạo
@@ -1572,8 +1572,16 @@ const KHUNG = [[P1, "mc", 12, 0.25], [P2, "tf4", 4, 1], [P3, "num", 6, 0.5]];
 // chủ đề lớp 12: đúng chữ chủ đề của các kho Toán 12 (cuối kì I, giữa kì II, cuối năm); lớp 10, 11: “Lớp 10 · ”, “Lớp 11 · ” và tên chương của sách
 const KHO12 = BANKS.filter((b) => b.file === "12-toan.js" && b.pool), CD12 = new Set(KHO12.flatMap((b) => Object.keys(b.pool.matrix)));
 const BOOK = path.join(__dirname, "../../OnUp-Book");
-const CHUONG = (() => { const r = new Set(); for (const [l, ts] of [["10", ["toan-10-tap-1", "toan-10-tap-2"]], ["11", ["toan-11-tap-1", "toan-11-tap-2"]]]) ts.forEach((t) => {
-  const f = path.join(BOOK, "lop-" + l, t, "README.md"); if (fs.existsSync(f)) for (const m of fs.readFileSync(f, "utf8").matchAll(/\*\*Chương [IVX]+\. (.+?)\*\*/g)) r.add("Lớp " + l + " · " + m[1]); }); return r; })();
+// tên chương Toán 10, 11 ghi sẵn ở đây (Phiên 9ah, L67): TU_CHUNG cần chúng cả khi máy không có ../OnUp-Book; có sách thì so lại với mục lục
+const TEN_CHUONG = {
+  10: ["Mệnh đề và tập hợp", "Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", "Hệ thức lượng trong tam giác", "Vectơ", "Các số đặc trưng của mẫu số liệu không ghép nhóm",
+    "Hàm số, đồ thị và ứng dụng", "Phương pháp toạ độ trong mặt phẳng", "Đại số tổ hợp", "Tính xác suất theo định nghĩa cổ điển"],
+  11: ["Hàm số lượng giác và phương trình lượng giác", "Dãy số. Cấp số cộng và cấp số nhân", "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm", "Quan hệ song song trong không gian",
+    "Giới hạn. Hàm số liên tục", "Hàm số mũ và hàm số lôgarit", "Quan hệ vuông góc trong không gian", "Các quy tắc tính xác suất", "Đạo hàm"],
+};
+if (fs.existsSync(BOOK)) Object.entries(TEN_CHUONG).forEach(([l, ten]) => assert.deepEqual(ten, ["1", "2"].flatMap((t) => [...fs.readFileSync(path.join(BOOK, "lop-" + l, `toan-${l}-tap-${t}`, "README.md"), "utf8")
+  .matchAll(/\*\*Chương [IVX]+\. (.+?)\*\*/g)].map((m) => m[1])), "TEN_CHUONG: tên chương Toán " + l + " đúng mục lục của sách ở OnUp-Book"));
+const CHUONG = new Set(Object.entries(TEN_CHUONG).flatMap(([l, ten]) => ten.map((t) => "Lớp " + l + " · " + t)));
 const lop = (t) => (CD12.has(t) ? 12 : /^Lớp 11 · /.test(t) ? 11 : /^Lớp 10 · /.test(t) ? 10 : 0);
 const soY = (q) => (q.type === "tf4" ? 4 : 1);
 const dinhDang = (a) => (a < 0 ? "−" : "") + String(Math.abs(a)).replace(".", ",");
@@ -1637,7 +1645,7 @@ DE.forEach((b) => {
   assert.ok(qs.slice(0, 12).every((q) => [1, 2].includes(q.lv)) && [1, 2].every((l) => qs.slice(0, 12).filter((q) => q.lv === l).length >= 3), at + ": Phần I có cả câu Biết và câu Hiểu");
   assert.ok(qs.slice(12, 16).every((q) => q.lv === 2) && qs.slice(16).every((q) => q.lv === 3), at + ": Phần II mức Hiểu, Phần III mức Vận dụng");
   // phạm vi: chủ đề lớp 12 đúng chữ kho Toán 12; lớp 10, 11 theo tên chương của sách; số ý mỗi lớp (22 – 11 – 1, mỗi câu Phần II 4 ý)
-  qs.forEach((q, i) => { assert.ok(lop(q.topic), at + "#" + (i + 1) + ": chủ đề lạ “" + q.topic + "”"); if (lop(q.topic) < 12 && CHUONG.size) assert.ok(CHUONG.has(q.topic), at + "#" + (i + 1) + ": chủ đề không đúng tên chương của sách: " + q.topic);
+  qs.forEach((q, i) => { assert.ok(lop(q.topic), at + "#" + (i + 1) + ": chủ đề lạ “" + q.topic + "”"); if (lop(q.topic) < 12) assert.ok(CHUONG.has(q.topic), at + "#" + (i + 1) + ": chủ đề không đúng tên chương của sách: " + q.topic);
     assert.ok(("chu-de:12:toan:" + q.topic).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + q.topic); });
   const yLop = (l, a = 0, b = 22) => qs.slice(a, b).filter((q) => lop(q.topic) === l).reduce((s, q) => s + soY(q), 0);
   assert.deepEqual([12, 11, 10].map((l) => yLop(l)), [22, 11, 1], at + ": số ý lớp 12, 11, 10");
@@ -1689,7 +1697,7 @@ const traChu = (() => {
   };
 })();
 const khongDau = nhoChuoi((s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
-const TU_CHUNG = [...CD12, ...[...CHUONG].map((t) => t.replace(/^Lớp 1[01] · /, "")), "mỗi ý sau đúng hay sai", "trong không gian oxyz", "trong mặt phẳng toạ độ oxy",
+const TU_CHUNG = [...CD12, ...Object.values(TEN_CHUONG).flat(), "mỗi ý sau đúng hay sai", "trong không gian oxyz", "trong mặt phẳng toạ độ oxy",
   "làm tròn kết quả đến hàng phần trăm", "làm tròn kết quả đến hàng phần mười", "làm tròn kết quả đến hàng đơn vị", "đơn vị trên các trục", "trên khoảng nào dưới đây",
   "đồ thị của hàm số", "đồ thị hàm số", "bảng biến thiên như hình vẽ", "có bảng biến thiên", "cho hàm số y", "vectơ pháp tuyến", "vectơ chỉ phương", "phương trình tham số", "mặt phẳng toạ độ",
   "mẫu số liệu ghép nhóm", "khoảng tứ phân vị", "tứ phân vị thứ ba", "độ lệch chuẩn", "theo công thức xác suất toàn phần", "theo công thức bayes", "công thức nhân xác suất", "sơ đồ hình cây",

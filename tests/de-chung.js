@@ -287,6 +287,13 @@ function docKhoi() { const ctx = require("vm").createContext({ window: {} }); ch
 function docLich() { const ctx = require("vm").createContext({ window: {} }); chayFile("data/calendar-2026-2027.js", ctx); return ctx.window.ONTAP_SEED_EVENTS || []; }
 // tiền tố chung của các đề cùng kì: "lichsu12-tn-de8" → "lichsu12-tn", "toan4-ck1-ngau-nhien" → "toan4-ck1"
 const kiCua = (id) => String(id).replace(/-(de\d+|ngau-nhien)$/, "");
+// các script môn có bước so chuỗi 8 từ của kho mình với câu của mọi kho khác: [{ f: tên file, src, giu: [tiền tố mã đề của các kho script giữ] }];
+// kho script giữ suy từ tên file: "lsdl-gdcd9-ck1.js" → "lsdl9-ck1", "gdcd9-ck1" (công cụ tests/soat-nhap.js không có đuôi khối, kì nên không tính)
+function scriptSoKho() {
+  return fs.readdirSync(__dirname).map((f) => ({ f, m: /^([a-z]+(?:-[a-z]+)*)(\d+)-([a-z0-9]+)\.js$/.exec(f) })).filter((s) => s.m)
+    .map(({ f, m }) => ({ f, src: fs.readFileSync(path.join(__dirname, f), "utf8"), giu: m[1].split("-").map((mon) => mon + m[2] + "-" + m[3]) }))
+    .filter((s) => /chuỗi 8 từ trùng (câu của kho|đề) khác/.test(s.src));
+}
 
 /* ---------- đề nháp (tests/soat-nhap.js, tests/ghep-de.js; cách viết ở tests/README.md, mục 2) ----------
    File nháp ghi module.exports = một đề hoặc mảng đề:
@@ -328,5 +335,5 @@ function docNhap(file) {
 module.exports = {
   ROOT, BOOK, DEM, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
   truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi,
-  coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, tongMaTran, docNhap,
+  coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, tongMaTran, docNhap,
 };

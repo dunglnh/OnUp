@@ -7108,7 +7108,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Để sau khi làm như thi (khung Q2): Toán 4 · Cuối kì I · Đề 1, trả lời 6 câu, chạm logo: #leaveBox "Nộp bài và rời trang? Câu chưa
        làm tính là sai. Nộp bài · Làm tiếp" và #leaveLater; chạm: tới chỗ vừa chạm (#/, Hôm nay), không có kết quả mới, lượt { exam, 6 câu,
        idx 6 }; 2 phút sau số giây đã làm (used)
-       không đổi; #todayResume tới #/quiz/toan4-ck1-de1?cach=tiep: "Câu 7/25", đồng hồ "Còn 39:…" (2 phút rời đề không tính).
+       không đổi; #todayResume tới #/quiz/toan4-ck1-de1?cach=tiep: "Câu 7/25", đồng hồ "Còn 39:…" (2 phút rời đề không tính; trước khi rời đề
+       đợi đồng hồ chạy khỏi "Còn 40:00", L67).
        "Nộp bài": hộp hỏi không có #qzLater; nộp: kết quả exam 6/25, lượt dở bị xóa. "Ôn lại câu sai", trả lời 1 câu: hộp "← Thoát" và hộp rời
        trang không có link "Để sau". Toán 4 · Cuối kì I · Đề 3 chưa trả lời câu nào: làm như thi, nút Back hỏi "Thoát đề?" không có #leaveLater,
        "Nộp bài" hỏi "Thoát đề? …" không có #qzLater; ôn luyện, "← Thoát": "Thoát đề? …" không có #qzLater.
@@ -7311,6 +7312,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const Q1 = await qsOf("toan4-ck1-de1");
     await open("#/quiz/toan4-ck1-de1", "#qExam"); await p.click("#qExam"); await p.waitForSelector("#qzTimer");
     await play(Q1, 6, true, "Đề 1");
+    // máy nhanh trả lời xong 6 câu khi đồng hồ còn "40:00": số giây đã làm lưu là 0, làm tiếp lại thấy "Còn 40:00" (L67). Đợi đồng hồ chạy rồi mới rời đề
+    await p.waitForFunction(() => /^Còn 39:\d\d$/.test(document.querySelector("#qzTimer").textContent.replace(/\s+/g, " ").trim()), null, { timeout: 5000 }).catch(() => ux24.problems.push(`UX24 · ${scheme}: đồng hồ không chạy khỏi 40:00`));
     r.b = { at: await txt("#qzProg") };
     await p.click(".brand"); await p.waitForSelector("#leaveBox");
     r.b.box = await boxOf("#leaveBox", "leaveLater");
@@ -8870,8 +8873,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const TERM29 = "Kiểm tra cuối học kì I", FEW29 = "Ô nhiễm không khí", KH29 = "3 chủ đề ít câu, ôn trong đề: Ô nhiễm không khí; Động vật cần gì để sống; Chăm sóc cây trồng, vật nuôi.",
     TIN29 = "6 chủ đề ít câu, ôn trong đề: Phần cứng và phần mềm; Gõ bàn phím đúng cách; Thông tin trên trang web và 3 chủ đề khác.";
   const flat29 = (s) => String(s == null ? "" : s).replace(/\u2060/g, "").replace(/\s+/g, " ").trim(); // chữ hiện ra: bỏ U+2060 của nb(), gộp khoảng trắng
-  /* Bộ dùng chung của bước UX29, UX30. kit(R, dir, tag) → run(scheme, tên phần, ngày, flow): mỗi lượt một context 360 × 740 từ dữ liệu state, đồng hồ
-     bắt đầu ở ngày đó; flow nhận t (các hàm bên dưới). R = { problems, shots, done }: chỗ ghi lỗi, ảnh, phần đã xong; dir: thư mục ảnh. */
+  /* Bộ dùng chung của bước UX29, UX30, UI3b, L66. kit(R, dir, tag) → run(scheme, tên phần, ngày, flow): mỗi lượt một context 360 × 740 từ dữ liệu state,
+     đồng hồ bắt đầu ở ngày đó; flow nhận t (các hàm bên dưới). R = { problems, shots, done }: chỗ ghi lỗi, ảnh, phần đã xong; dir: thư mục ảnh.
+     open mở trang trống rồi vào link, để app tải lại từ đầu; không goto rồi reload(): link có ?cach=on-luyen thì app bắt đầu lượt và bỏ ?cach=
+     khỏi địa chỉ, máy bận thì việc đó xong trước reload() nên trang tải lại chỉ có màn mở đề (L67). */
   const kit = (R, dir, tag) => async (scheme, name, date, flow) => {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
     await localConfig(c); watchOut(c);
@@ -8893,7 +8898,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       txt: async (sel) => flat29(await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent : ""; }, sel)),
       all: async (sel) => (await p.$$eval(sel, (xs) => xs.map((x) => x.textContent))).map(flat29),
       has: async (sel) => !!(await p.$(sel)),
-      open: async (hash, wait) => { await p.goto(BASE + "/" + hash); await p.reload(); await p.waitForSelector(wait); await p.waitForTimeout(150); },
+      open: async (hash, wait) => { await p.goto("about:blank"); await p.goto(BASE + "/" + hash); await p.waitForSelector(wait); await p.waitForTimeout(150); }, // tải lại từ trang trống (xem trên)
       enter: async (id, hash, wait) => { await p.evaluate((id) => Store.setSession(id), id); await t.open(hash, wait); },
       to: (at) => p.clock.setSystemTime(new Date(at)), // sang ngày khác, trước khi mở lại trang
       later: async (min) => { await p.clock.setSystemTime(new Date((await nowIn(p)) + min * 60000)); await p.waitForTimeout(1200); }, // tua giờ rồi chờ đồng hồ của lượt chạy
@@ -9452,7 +9457,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     // đề tự nhập một câu cho từng dạng ô: trắc nghiệm, điền, tự luận
     const DE = { chon: { type: "mc", q: "6 × 7 = ?", o: ["42", "48", "36", "54"], x: "6 × 7 = 42." }, dien: { type: "fill", q: "6 × 8 = ___", ans: ["48"], x: "6 × 8 = 48." }, viet: { type: "essay", q: "Nêu cách tính 25 × 4 × 7.", rubric: [{ c: "Nhân 25 với 4 trước", p: 0.5 }, { c: "Kết quả 700", p: 0.5 }], x: "25 × 4 × 7 = 100 × 7 = 700." } };
     await p.evaluate((DE) => Object.entries(DE).forEach(([k, q]) => Store.upsertBank({ id: "ui3b-" + k, title: "Viền ô " + k, grade: 4, subject: "Toán", minutes: 10, questions: [Object.assign({ topic: "Phép nhân" }, q)] })), DE);
-    const mo = async (k, wait) => { await p.goto("about:blank"); await t.open("#/quiz/ui3b-" + k, "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(wait); await vien3b(t, "câu " + k); await t.check("câu " + k); };
+    const mo = async (k, wait) => { await t.open("#/quiz/ui3b-" + k, "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(wait); await vien3b(t, "câu " + k); await t.check("câu " + k); };
     await mo("dien", ".blank"); await mo("viet", "#qzEssay"); await mo("chon", ".opt");
     await p.click("#qzProg"); await p.waitForSelector("#qzGrid .qz-cell"); await vien3b(t, "bảng số câu"); await t.check("bảng số câu"); await p.click("#qzProg");
     await p.click(".opt"); await p.click("#qzGo"); await p.click(".rp-link"); await p.waitForSelector(".report-box"); await vien3b(t, "hộp báo câu sai"); await t.check("hộp báo câu sai");
