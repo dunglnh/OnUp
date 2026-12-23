@@ -8501,8 +8501,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - “Ai đang học?” (chưa chọn người học): a.brand của thanh trên (aria-label “OnUp - Ôn luyện mỗi ngày, về trang chính”, cao ≥ 44px) có
        svg.logo (aria-hidden, không nhận focus) cao 40px, rộng 40 × 1044/580,5 ≈ 72px; phần .lg-ink tô --brand, phần .lg-sun tô --sun (đọc token
        trong trang: tối tự đổi, không có quy tắc riêng); sau đó khẩu hiệu .brand-sub.tagline “Ôn luyện mỗi ngày”, vạch trái 1px --line; cả hàng
-       nằm trong màn hình; thanh trên cao 70px; <title> “OnUp - Ôn luyện mỗi ngày”;
-     - Bin vào (Hôm nay, #who có hình đại diện .av): chỉ còn logo (.tagline không hiện), thanh trên vẫn cao 70px;
+       nằm trong màn hình; thanh trên cao 65px (70px trước Phiên UI3c); <title> “OnUp - Ôn luyện mỗi ngày”;
+     - Bin vào (Hôm nay, #who có hình đại diện .av): chỉ còn logo (.tagline không hiện), thanh trên vẫn cao 65px;
      - admin.html (bản lưu trên máy: chỉ báo #noCloud): logo như trên, .brand-sub “Trang admin” không có lớp tagline; gắn tạm một .av vào #who
        thì “Trang admin” vẫn hiện (luôn hiện, khác khẩu hiệu);
      - audit ở ba màn (cờ logoOK); ảnh tests/screenshots/360/logo-<sang|toi>-<dang-nhap|hom-nay|admin>.png (phần trên của sáu ảnh ghép thành docs/hinh-logo/thanh-tren.jpg). Bản đám mây: kiểm tra “Logo:” của
@@ -8538,7 +8538,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("logo:", JSON.stringify(logo));
   const logoOK = !logo.problems.length && ["light", "dark"].every((sc) => { const { login, home, admin, adminAv } = logo[sc];
     const mark = (x) => !!x.logo && x.logo.shown && Math.abs(x.logo.h - 40) < 0.5 && Math.abs(x.logo.w - 40 * 1044 / 580.5) < 0.5 && x.brand.h >= 44 && x.aria === "true,false"
-      && x.ink && x.sun && Math.round(x.top.h) === 70 && x.brand.right <= x.vw && x.sw <= x.vw;
+      && x.ink && x.sun && Math.round(x.top.h) === 65 && x.brand.right <= x.vw && x.sw <= x.vw;
     return mark(login) && login.label === "OnUp - Ôn luyện mỗi ngày, về trang chính" && login.title === "OnUp - Ôn luyện mỗi ngày" && !login.av
       && login.tagline && login.sub.shown && login.subTxt === "Ôn luyện mỗi ngày" && login.line
       && mark(home) && home.av && home.tagline && !home.sub.shown
@@ -9426,9 +9426,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      thì vẽ vào trong (cách -3px); thấy đủ bốn cạnh, không cạnh nào bị khung cắt, từ 3:1 với nền ngay sau nó; viền ô nhập từ 3:1 với nền ngoài ô và
      nền ô. Ba phần, mỗi phần sáng và tối là hai lượt độc lập; màn có nhóm thu gọn thì mở mọi nhóm rồi đo lại:
      - hocSinh3b, Bin, 21/10/2026: "Ai đang học?", nhập PIN, Hôm nay (thẻ chính nền đậm; thẻ "đã ôn xong" nền nhạt), Bài ôn hai bên, Lịch thi, Kết
-       quả, Tài khoản (đổi mã PIN), màn mở đề, câu trắc nghiệm, bảng số câu, hộp báo câu sai, câu điền, câu tự luận. Lượt sáng có hai đối chứng: đặt lại
+       quả, Tài khoản (đổi mã PIN), màn mở đề, câu trắc nghiệm, bảng số câu, hộp báo câu sai, câu điền, câu tự luận. Lượt sáng có ba đối chứng: đặt lại
        màu cũ (--focus là --sun, --field là --line) ở trang Tài khoản thì phần đo phải báo cả viền focus lẫn viền ô nhập; đặt lại viền cách 2px cho mọi
-       dòng ở tab Bài ôn thì phải đếm được cả chỗ bị cắt bốn cạnh lẫn chỗ bị cắt một phần.
+       dòng ở tab Bài ôn thì phải đếm được cả chỗ bị cắt bốn cạnh lẫn chỗ bị cắt một phần; đặt lại thanh trên cao 70px, #view không chừa 5px ở
+       trang Tài khoản thì phải báo lỗi hai chỗ ở hàng đầu trang ("← Trang chính", "Đăng xuất") bị thanh trên che cạnh trên.
      - nguoiLon3b, 23/12/2026 (Lịch thi có nhiều kì đã qua): năm tab quản trị, lịch cả năm của Bố Minh, form tài khoản, kì thi, nhập đề, trang Tài
        khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập.
      - baiOn3b: bốn bài ôn dạng trang trong khung (Bố Minh xem thử): trang đầu ở mọi môn, màn có ô viết. Viền của nút trong thẻ đầu là màu chữ của thẻ.
@@ -9438,7 +9439,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      bài ôn: phần chữ). Ảnh: tests/screenshots/ui3b/, chép sang docs/hinh-ui3b/, docs/hinh-ui3c/. */
   const { quetVien, soVien, bangVien } = require("./do-vien.js");
   const OUTUI3B = OUT + "ui3b/"; fs.mkdirSync(OUTUI3B, { recursive: true });
-  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, cat: null, icon: null }, UI3B_SHOTS = ["doi-pin", "mo-de"];
+  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, cat: null, che: 0, icon: null }, UI3B_SHOTS = ["doi-pin", "mo-de"];
   const DONG3B = ["summary trong details.grp", "summary trong details.tsub", "a.item.trow trong details.tsub", "a.item trong div.list", "button.item trong div.list", "button.lrow trong div.lessons", "button.lrow.plain trong div.lessons"];
   const run3b = kit(ui3b, OUTUI3B, "UI3b"), sc3b = (t) => (t.light ? "light" : "dark");
   const vien3b = (t, ten, khung) => quetVien(t.p, { khung, ten, so: ui3b.so[sc3b(t)], say: (x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${x}`) });
@@ -9467,13 +9468,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     if (t.light) { const so = soVien(); await p.addStyleTag({ content: ":focus-visible{outline-offset:2px!important}" }); await quetVien(p, { ten: "viền cách 2px", so, say: () => {} }); ui3b.cat = [so.kin.length, so.phan.length]; }
     for (const [ten, hash, wait, nhom] of [["Bài ôn theo chủ đề", "#/practice?cach=chu-de", "a.trow", true], ["Bài ôn làm đề", "#/practice?cach=thi", "#pMode", true], ["Lịch thi", "#/calendar", ".ev"], ["Kết quả", "#/results", "#view > *"], ["Tài khoản", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait, nhom);
     await tab3b(t, "#aForm input"); await t.snap("doi-pin");
+    if (t.light) { const l = [], st = await p.addStyleTag({ content: ".top{padding-bottom:10px}#view{padding-top:0}" }); await quetVien(p, { ten: "thanh trên cao 70px", say: (x) => l.push(x) }); ui3b.che = l.filter((x) => /· cạnh trên bị <header \.top> che$/.test(x)).length; await st.evaluate((e) => e.remove()); }
     if (t.light) { const cu = []; await p.addStyleTag({ content: ":root{--focus:var(--sun);--field:var(--line)}" }); await quetVien(p, { ten: "màu cũ", say: (x) => cu.push(x) }); ui3b.cu = [cu.filter((x) => /viền focus của/.test(x)).length, cu.filter((x) => /viền ô nhập/.test(x)).length]; }
     await man3b(t, "màn mở đề", "#/quiz/toan4-ck1-de1", "#qPractice");
     await tab3b(t, "#qPractice"); await t.snap("mo-de");
     // đề tự nhập một câu cho từng dạng ô: trắc nghiệm, điền, tự luận
     const DE = { chon: { type: "mc", q: "6 × 7 = ?", o: ["42", "48", "36", "54"], x: "6 × 7 = 42." }, dien: { type: "fill", q: "6 × 8 = ___", ans: ["48"], x: "6 × 8 = 48." }, viet: { type: "essay", q: "Nêu cách tính 25 × 4 × 7.", rubric: [{ c: "Nhân 25 với 4 trước", p: 0.5 }, { c: "Kết quả 700", p: 0.5 }], x: "25 × 4 × 7 = 100 × 7 = 700." } };
     await p.evaluate((DE) => Object.entries(DE).forEach(([k, q]) => Store.upsertBank({ id: "ui3b-" + k, title: "Viền ô " + k, grade: 4, subject: "Toán", minutes: 10, questions: [Object.assign({ topic: "Phép nhân" }, q)] })), DE);
-    const mo = async (k, wait) => { await t.open("#/quiz/ui3b-" + k, "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(wait); await vien3b(t, "câu " + k); await t.check("câu " + k); };
+    const mo = async (k, wait) => { await t.open("#/quiz/ui3b-" + k, "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(wait);
+      if (k === "dien") await p.waitForFunction(() => document.activeElement.matches(".blank")); // app đưa con trỏ vào ô sau 50 ms: đo trước lúc đó thì sót chỗ dừng
+      await vien3b(t, "câu " + k); await t.check("câu " + k); };
     await mo("dien", ".blank"); await mo("viet", "#qzEssay"); await mo("chon", ".opt");
     await p.click("#qzProg"); await p.waitForSelector("#qzGrid .qz-cell"); await vien3b(t, "bảng số câu"); await t.check("bảng số câu"); await p.click("#qzProg");
     await p.click(".opt"); await p.click("#qzGo"); await p.click(".rp-link"); await p.waitForSelector(".report-box"); await vien3b(t, "hộp báo câu sai"); await t.check("hộp báo câu sai");
@@ -9533,8 +9537,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập, đọc điểm ảnh ${so.loai.size} loại phần tử; viền bị khung cắt cả bốn cạnh: ${so.kin.length}, một phần: ${so.phan.length}; bị khối khác che (đã biết): ${so.khuat.length}\n  viền vẽ vào trong: ${[...so.trong].map((x) => x.join(" ")).join(", ")}\n  ` + bangVien(so).join("\n  "));
   }
   const ui3bOK = !ui3b.problems.length && ui3b.done.length === 6 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet", "vien-trong"].every((n) => ui3b.shots.includes(n))
-    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && !!ui3b.cat && ui3b.cat.every((n) => n > 0) && ["light", "dark"].every((sc) => !ui3b.so[sc].kin.length && !ui3b.so[sc].phan.length) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
-  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, "viền cách 2px [cắt hết, cắt một phần]:", ui3b.cat, ui3b.icon, "problems:", ui3b.problems);
+    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && !!ui3b.cat && ui3b.cat.every((n) => n > 0) && ui3b.che === 2 && ["light", "dark"].every((sc) => !ui3b.so[sc].kin.length && !ui3b.so[sc].phan.length) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
+  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, "viền cách 2px [cắt hết, cắt một phần]:", ui3b.cat, "thanh trên cao 70px [bị che]:", ui3b.che, ui3b.icon, "problems:", ui3b.problems);
 
   step("line breaks in question text (L66)");
   /* Phiên 9ag (docs/SUA-LOI-CHAY-THU.md, L66): 360 × 740 sáng và tối, bản lưu trên máy, Linh (lớp 10), An (lớp 9), ngày 23/12/2026. Đề bài có dấu

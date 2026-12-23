@@ -24,7 +24,9 @@ const trongTrang = (viec) => {
   const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const hex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
-  const nen = (el) => { const l = []; for (let e = el; e; e = e.parentElement) { const x = mau(getComputedStyle(e).backgroundColor); if (x && x.a > 0) { l.push(x); if (x.a === 1) break; } } return l.reverse().reduce((b, x) => tron(x.c, x.a, b), [255, 255, 255]); };
+  const chua = (d, [x, y]) => [...d.getClientRects()].some((r) => x >= r.left && x < r.right && y >= r.top && y < r.bottom);
+  // nền sau một phần tử; có điểm A thì chỉ tính khối phủ tới điểm đó (con có thể nằm lấn ra ngoài khối chứa nó). Nền của body phủ cả trang
+  const nen = (el, A) => { const l = []; for (let e = el; e; e = e.parentElement) { if (A && !/^(BODY|HTML)$/.test(e.tagName) && !chua(e, A)) continue; const x = mau(getComputedStyle(e).backgroundColor); if (x && x.a > 0) { l.push(x); if (x.a === 1) break; } } return l.reverse().reduce((b, x) => tron(x.c, x.a, b), [255, 255, 255]); };
   const mo = (el) => { let a = 1; for (let e = el; e; e = e.parentElement) a *= +getComputedStyle(e).opacity; return a; };
   const ten = (e) => `<${e.tagName.toLowerCase()}${e.id ? " #" + e.id : ""}${typeof e.className === "string" && e.className.trim() ? " ." + e.className.trim().split(/\s+/).join(".") : ""}> "${(e.getAttribute("aria-label") || e.textContent || e.placeholder || "").trim().replace(/\s+/g, " ").slice(0, 28)}"`;
   // viền của một ô nhập: các cạnh có viền, so với nền ngoài ô (ngoai) và nền của ô (trong); null: không phải ô nhập có viền
@@ -52,14 +54,14 @@ const trongTrang = (viec) => {
   };
   // phần tử trên cùng tại một điểm; elementsFromPoint xét cả ô 1px chứa điểm đó, nên bỏ phần tử mà điểm nằm ngoài hình của nó. null: ngoài màn hình
   const tai = ([x, y]) => (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight ? null
-    : document.elementsFromPoint(Math.floor(x), Math.floor(y)).find((d) => [...d.getClientRects()].some((r) => x >= r.left && x < r.right && y >= r.top && y < r.bottom)) || document.body);
+    : document.elementsFromPoint(Math.floor(x), Math.floor(y)).find((d) => chua(d, [x, y])) || document.body);
   const coNen = (x) => { const q = getComputedStyle(x), m = mau(q.backgroundColor); return (m && m.a > 0) || q.backgroundImage !== "none"; };
   // d có vẽ đè lên viền không. Viền nằm trên khối chứa phần tử và mọi khối thường; nằm dưới phần tử định vị (thanh dính, lớp phủ), và trong flex, grid
   // thì dưới cả phần tử đứng sau, vì mỗi phần tử con của flex, grid được vẽ trọn từng cái một
-  const che = (d) => {
+  const che = (d, A) => {
     if (d.contains(e)) return false;
     for (let p = d, dac = false; ; p = p.parentElement) {
-      dac = dac || coNen(p);
+      dac = dac || (coNen(p) && chua(p, A));
       if (dac && getComputedStyle(p).position !== "static") return true;
       if (p.parentElement.contains(e)) return dac && !e.contains(p) && /flex|grid/.test(getComputedStyle(p.parentElement).display) && !!(e.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING);
     }
@@ -67,16 +69,16 @@ const trongTrang = (viec) => {
   // nét viền tại một điểm: màu, nền ngay dưới nét, tương phản (0: không thấy); khac: khối khác nằm ở đó (không chứa phần tử, không thuộc phần tử)
   const net = (A) => {
     const d = tai(A); if (!d) return { cr: 0 };
-    let k = d; while (!coNen(k) && k.parentElement) k = k.parentElement;
+    let k = d; while (!(coNen(k) && chua(k, A)) && k.parentElement) k = k.parentElement;
     const khac = d.contains(e) || e.contains(d) || k.contains(e) ? "" : `<${k.tagName.toLowerCase()}${k.id ? " #" + k.id : ""}${k.classList.length ? " ." + [...k.classList].join(".") : ""}>`;
-    if (che(d)) return { cr: 0, khac };
-    const n = nen(d); return { cr: cr(ve(n), n), mau: hex(ve(n)), nen: hex(n), khac };
+    if (che(d, A)) return { cr: 0, khac };
+    const n = nen(d, A); return { cr: cr(ve(n), n), mau: hex(ve(n)), nen: hex(n), khac };
   };
   if (viec === "anh") { // [x, y, màu phải có, cặp màu, cạnh, là điểm trên viền]: viền ở năm chỗ mỗi cạnh, nền cạnh viền; ô nhập thêm viền trái của ô
     const l = [], r = e.getBoundingClientRect(), o = oNhap(e), b = parseFloat(s.borderLeftWidth);
     CANH.forEach((canh, k) => CHO.forEach((f) => {
       const A = diem(k, cach + w / 2, f), B = diem(k, cach < 0 ? cach - 1.5 : cach + w + 1.5, f), x = net(A), D = tai(B); if (!x.cr) return;
-      l.push([...A, x.mau, `${x.mau} trên ${x.nen}`, canh, true]); if (D && D.contains(e) && hex(nen(D)) === x.nen) l.push([...B, x.nen, `${x.mau} trên ${x.nen}`, canh]);
+      l.push([...A, x.mau, `${x.mau} trên ${x.nen}`, canh, true]); if (D && D.contains(e) && hex(nen(D, B)) === x.nen) l.push([...B, x.nen, `${x.mau} trên ${x.nen}`, canh]);
     }));
     if (o && b > 0) l.push([r.left + b / 2, Math.min(Math.max(r.top + r.height / 2, r.top + 14), innerHeight - 8), o.mau, `ô nhập ${o.mau} trên ${o.nen}`, "viền ô"]);
     return l;
@@ -114,8 +116,9 @@ const kenh = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), gan =
 const soCr = (x) => x.toFixed(2).replace(".", ",");
 
 const soVien = () => ({ cap: new Map(), the: new Set(), n: 0, o: 0, kin: [], phan: [], khuat: [], trong: new Map(), loai: new Set() });
-// chỗ viền bị khối khác che, hay nằm trên khối khác, đã biết mà chưa sửa (mục 5 của docs/CAI-TIEN-UX-4X.md): chỉ ghi vào so.khuat, không báo lỗi
-const BIET = [/ · cạnh trên bị <header \.top> che$/, /^ioe-6 .*<button #homeBtn \.brand> .* · cạnh dưới chỉ [\d,]+:1 trên <section \.hero>$/];
+// chỗ viền bị khối khác che, hay nằm trên khối khác, đã biết mà chưa sửa (mục 5 của docs/CAI-TIEN-UX-4X.md): chỉ ghi vào so.khuat, không báo lỗi.
+// Chỉ còn chỗ của bài ôn trong modules/ (thanh trên riêng của l4, l6; logo của ioe-6). Thanh trên của app che viền là lỗi (#view chừa 5px, UI3c)
+const BIET = [/^l[46]-giua-ki-1 · ô viết: <button #backBtn \.back> .* · cạnh trên bị <header \.top> che$/, /^ioe-6 .*<button #homeBtn \.brand> .* · cạnh dưới chỉ [\d,]+:1 trên <section \.hero>$/];
 const ghi = (so, k, cr) => { const x = so.cap.get(k) || so.cap.set(k, { cr, n: 0, anh: 0 }).get(k); x.n++; x.cr = Math.min(x.cr, cr); return x; };
 async function vienO(khung, { ten, say, so = soVien() }) {
   for (const x of await khung.evaluate(trongTrang, "o-nhap")) {
