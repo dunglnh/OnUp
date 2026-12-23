@@ -461,7 +461,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Năm năm sau, Diễn đàn Kinh tế thế giới chọn cuộc cách mạng này làm chủ đề, tên gọi từ đó quen thuộc ở khắp nơi.", lv: 1 },
       { topic: "Cách mạng công nghiệp. Ngành nghề kĩ thuật, công nghệ", type: "mc", q: "Cuối thế kỉ XVIII, phát minh nào thay cho sức người, sức trâu ngựa trong nhà máy?",
         o: ["Động cơ hơi nước", "Động cơ điện", "Động cơ đốt trong", "Robot công nghiệp"],
-        x: "Động cơ của James Watt làm chạy máy dệt, máy cán thép, sau này là đầu máy xe lửa. Động cơ điện, động cơ đốt trong đến thế kỉ XIX mới có.", lv: 1 },
+        x: "Động cơ của James Watt làm chạy máy dệt, máy cán thép; về sau xe lửa cũng chạy bằng máy hơi nước. Động cơ điện, động cơ đốt trong đến thế kỉ XIX mới có.", lv: 1 },
       { topic: "Cách mạng công nghiệp. Ngành nghề kĩ thuật, công nghệ", type: "mc", q: "Yêu cầu nào đúng với cả nghề cơ khí lẫn nghề điện, điện tử và viễn thông?",
         o: ["Giữ đúng mọi quy định về an toàn", "Vận hành thành thạo máy tiện, máy phay", "Quen làm việc ngoài trời, trên cao", "Đo, kiểm tra được mạch điện trong tủ điện"],
         x: "Nghề cơ khí dễ gặp tai nạn vì máy cắt, vật nặng; nghề điện dễ bị điện giật. Ba yêu cầu còn lại chỉ là của riêng một nghề.", lv: 1 },
