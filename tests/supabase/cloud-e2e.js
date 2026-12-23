@@ -271,8 +271,12 @@ async function run(browser, scheme) {
   /* ---- thêm hồ sơ con ---- */
   await p.click("a[href='#/admin/user/new?role=student']"); await p.waitForSelector("#uForm");
   c.grades = await p.$$eval("#uGrade option", (o) => o.map((x) => x.value).join());
+  /* UX30 (X104): ô Khối của hồ sơ mới mở ở "Chọn khối" (không chọn lại được), chưa chọn khối thì không lưu */
+  c.ux30 = { grade: await p.$eval("#uGrade", (s) => [s.value, s.selectedOptions[0].textContent, s.required, s.options[0].disabled].join("|")) };
   await shot(p, "c4-them-ho-so-con");
-  await p.fill("#uName", "Bin"); await p.selectOption("#uGrade", "4"); await p.fill("#uClass", "4A"); await p.fill("#uPin", "1357");
+  await p.fill("#uName", "Bin"); await p.click("#uForm [type=submit]"); await wait(p);
+  c.ux30.noGrade = !!(await p.$("#uForm")) && !be.T.profiles.length && (await p.$eval("#uGrade", (s) => s.matches(":invalid")));
+  await p.selectOption("#uGrade", "4"); await p.fill("#uClass", "4A"); await p.fill("#uPin", "1357");
   await revealTry(p, "#uPin", "mã PIN");
   await p.click("#uForm [type=submit]"); await p.waitForSelector("#kids a.kid"); // thêm xong về tab Các con, thấy thẻ của con
   c.ux2.afterAdd = await p.evaluate(() => location.hash);
@@ -326,12 +330,24 @@ async function run(browser, scheme) {
   c.ux2.fixed = await p.evaluate(() => ({ toast: document.querySelector("#toast").textContent, box: !!document.querySelector("#fixBox"), tent: !!document.querySelector('[data-ev="gk1-l4"] .tag.warn'), date: document.querySelector('[data-ev="gk1-l4"] .d').textContent.replace(/\s+/g, " "),
     act: document.querySelector('[data-ev="gk1-l4"] + .ev-act').textContent.trim(), ev: Store.event("gk1-l4") }));
   c.ux2.fixServer = await until(p, () => { const r = be.T.exam_events.find((x) => x.family_id === acc.id && x.id === "gk1-l4"); return !!r && r.start_date === "2026-11-04" && r.end_date === "2026-11-06" && r.tentative === false; });
+  /* UX30 (X99): kì đã qua gom ở #pastEv thu gọn, đứng đầu Lịch thi. Thêm một kì đã qua còn ghi là dự kiến: "Đã qua · 2 mục" (cả Khai giảng), tên
+     kì chưa qua đầu tiên nằm trong màn đầu; mở ra không có "Dự kiến", "Trường đã báo lịch?", dưới mỗi thẻ chỉ có link "Sửa", mở form kì thi. Rồi bỏ kì đó. */
+  await p.evaluate(() => { Store.upsertEvent({ id: "ux30-qua", title: "Kiểm tra tháng 9", kind: "dinh-ki", grades: [4], start: "2026-09-21", end: "2026-09-25", tentative: true }); return Store.flush(); });
+  await p.goto(BASE + "/#/admin/settings"); await p.waitForSelector("#kidsBox"); await p.goto(BASE + "/#/admin/events"); await p.waitForSelector("#pastEv"); await wait(p); // không tải lại trang: mất danh sách ô CAPTCHA của bản giả lập
+  c.ux30.past = await p.evaluate(() => { const b = document.querySelector("#pastEv"), all = [...document.querySelectorAll("#parentCal [data-ev]")], out = all.filter((x) => !b.contains(x));
+    return { sum: b.querySelector("summary").textContent.replace(/\s+/g, " ").trim(), open: b.open, ids: all.filter((x) => b.contains(x)).map((x) => x.dataset.ev).join(), first: b.contains(all[0]), next: Math.round(out[0].querySelector("b").getBoundingClientRect().bottom) }; });
+  await shot(p, "c6d-lich-thi-da-qua-thu-gon");
+  await p.click("#pastEv > summary"); await wait(p);
+  c.ux30.opened = await p.evaluate(() => { const b = document.querySelector("#pastEv"); return { text: /dự kiến|đã báo lịch/i.test(b.textContent), fix: b.querySelectorAll("[data-fix]").length, act: [...b.querySelectorAll(".ev-act")].map((x) => [...x.children].map((a) => a.textContent.trim() + "=" + a.getAttribute("href")).join("+")).join() }; });
+  await shot(p, "c6e-lich-thi-da-qua");
+  await p.click('#pastEv a[href="#/admin/event/ux30-qua"]'); await p.waitForSelector("#eForm"); c.ux30.form = await p.inputValue("#eTitle");
+  await p.evaluate(() => { Store.removeEvent("ux30-qua"); return Store.flush(); }); await p.goto(BASE + "/#/admin/events"); await p.waitForSelector("#pastEv"); await wait(p);
   await p.click('.tabs [data-g="6"]'); await wait(p);
   c.ux2.calG6 = await p.evaluate(() => [...document.querySelectorAll("[data-ev]")].every((b) => Store.event(b.dataset.ev).grades.includes(6)) && !!document.querySelector("[data-ev]"));
   // UX2: Cài đặt: hồ sơ con, đề tự soạn, thông tin chung, rồi "Chuyển dữ liệu và sao lưu" và "Tài khoản"; #/admin/users (địa chỉ cũ) về đây
   await p.goto(BASE + "/#/admin/users"); await p.waitForSelector("#kidsBox");
   c.ux2.settings = await p.evaluate(() => ({ tabs: [...document.querySelectorAll(".tabs button")].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")).join(), h3: [...document.querySelectorAll("#view h3")].map((h) => h.textContent).join(),
-    kids: document.querySelectorAll("#kidsBox .item").length, links: [...document.querySelectorAll("#banksBox a, #moreBox a")].map((a) => (a.querySelector("b") || a).textContent.trim() + "=" + a.getAttribute("href")).join(), info: !!document.querySelector("#infoBox, #dSchool, #dYear"),
+    kids: document.querySelectorAll("#kidsBox .item").length, links: [...document.querySelectorAll("#banksBox a, #moreBox a")].map((a) => (a.querySelector("b") || a).textContent.trim() + "=" + a.getAttribute("href")).join(), info: !!document.querySelector("#infoBox, #dSchool, #dYear"), main: document.querySelectorAll("#view .btn.main").length, // nút vàng: không còn (UX30, X103)
     acct: (document.querySelector('#moreBox a[href="#/account"] .small') || {}).textContent, pin: [...document.querySelectorAll("#kidsBox p")].pop().textContent })); // UX27 (K4): không còn Thông tin chung
   await shot(p, "c5-cai-dat");
   // UX10 (X41): thẻ "Nhắc con ôn bài" ngay sau Hồ sơ con; bấm nút thì tải file nhắc ôn (mặc định T2–T6, 19:30)
@@ -736,9 +752,10 @@ async function run(browser, scheme) {
   c.ux8.printCss = await p2.evaluate(() => getComputedStyle(document.querySelector("#rpMsg")).display + "," + document.querySelector("#rpPrint").getBoundingClientRect().height); // nút In nằm trong hàng .noprint
   await p2.emulateMedia({ media: "screen" });
   /* X37 (Phiên UX7b): chủ đề hay sai có dấu phẩy: gợi ý “Ôn lại chủ đề hay sai: …” ngăn tên chủ đề bằng “; ”, giống dòng của tin nhắn. Thêm
-     thẳng vào máy chủ giả một kết quả hôm nay của Bin có hai chủ đề có dấu phẩy (đứng đầu Chủ đề hay sai), tải lại, so, rồi bỏ đi. */
+     thẳng vào máy chủ giả một kết quả hôm nay của Bin sai nhiều câu ở ba chủ đề, hai chủ đề có dấu phẩy (chủ đề hay sai có từ 2 câu sai, UX30),
+     tải lại, so, rồi bỏ đi. */
   const x37 = { id: "x37-" + Date.now(), profile_id: binId, family_id: acc.id, source: "bank", ref_id: "toan4-ck1-de2", subject: "Toán", label: "Toán 4 · Cuối kì I · Đề 2", mode: "practice",
-    r: 20, t: 25, s: 600, wrong_topics: Array(30).fill("Phép cộng, phép trừ").concat(Array(25).fill("Số chẵn, số lẻ")), at: new Date(Date.now() + be.clock).toISOString(), import_key: null };
+    r: 20, t: 25, s: 600, wrong_topics: Array(30).fill("Phép cộng, phép trừ").concat(Array(25).fill("Số chẵn, số lẻ"), Array(20).fill("Góc và đo góc")), at: new Date(Date.now() + be.clock).toISOString(), import_key: null };
   be.T.results.push(x37);
   await p2.reload(); await p2.waitForSelector("#rpTips");
   c.x37 = await p2.evaluate(() => ({ tip: [...document.querySelectorAll("#rpTips li")].map((x) => x.textContent).filter((x) => /^Ôn lại chủ đề hay sai: /.test(x)).join("|"),
@@ -1384,7 +1401,8 @@ async function run(browser, scheme) {
     "sai mật khẩu: báo rõ": /Tên đăng nhập hoặc mật khẩu chưa đúng/.test(c.wrong),
     "mật khẩu tạm: bắt đặt mật khẩu mới (hai ô phải khớp), máy chủ bỏ cờ": /chưa khớp/.test(c.mismatch) && c.changed,
     "ghi nhớ trên máy này: phiên giữ trong localStorage": c.remembered,
-    "chưa có hồ sơ con: vào thẳng khu phụ huynh; form chỉ có các khối đang bật (data/grades.js, ON)": c.grades === ON.join(),
+    "chưa có hồ sơ con: vào thẳng khu phụ huynh; form chỉ có các khối đang bật (data/grades.js, ON), sau “Chọn khối” (UX30)": c.grades === "," + ON.join(),
+    "UX30 (X104): ô Khối của hồ sơ mới mở ở “Chọn khối”, chưa chọn khối thì không lưu": c.ux30.grade === "|Chọn khối|true|true" && c.ux30.noGrade,
     "thêm hai hồ sơ con, PIN 4 số băm trên máy, hồ sơ không PIN": c.profiles,
     "“Ai đang học?”: các con và Phụ huynh": c.tiles === "Bin,Na,Phụ huynh",
     "con nhập PIN: sai thì báo, đúng 4 số là vào": /chưa đúng/.test(c.wrongPin),
@@ -1448,6 +1466,9 @@ async function run(browser, scheme) {
     "UX2: tab Lịch thi: khối của các con (Lớp 4 · Bin, Lớp 6 · Na), gom theo tháng; kì thi dự kiến có nút “Trường đã báo lịch? Sửa ngày” (≥ 44px), kì khác có “Sửa ngày, bài ôn”":
       c.ux2.cal.tabs === "Các con,Lịch thi*,Cài đặt / Cả hai khối*,Lớp 4 · Bin,Lớp 6 · Na" && c.ux2.cal.fix === "Trường đã báo lịch? Sửa ngày" && c.ux2.cal.fixH >= 44 && c.ux2.cal.tent && c.ux2.cal.edit === "#/admin/event/ioe-truong"
       && c.ux2.cal.months >= 6 && c.ux2.cal.only46 && c.ux2.cal.n === c.ux2.cal.shown && c.ux2.cal.all > c.ux2.cal.shown && !c.ux2.cal.hidden && c.ux2.cal.kg === "Khai giảng năm học 2026–2027 · Lớp " + ON.join(", ") && c.ux2.calG6,
+    "UX30 (X99): Lịch thi của khu phụ huynh gom kì đã qua ở “Đã qua · 2 mục” thu gọn, đứng đầu, kì chưa qua đầu tiên trong màn đầu; mở ra không có “Dự kiến”, “Trường đã báo lịch?”, dưới thẻ chỉ có link “Sửa”, mở form kì thi":
+      c.ux30.past.sum === "Đã qua · 2 mục" && !c.ux30.past.open && c.ux30.past.ids === "khai-giang,ux30-qua" && c.ux30.past.first && c.ux30.past.next <= 740
+      && !c.ux30.opened.text && !c.ux30.opened.fix && c.ux30.opened.act === "Sửa=#/admin/event/khai-giang,Sửa=#/admin/event/ux30-qua" && c.ux30.form === "Kiểm tra tháng 9",
     "UX2: hộp sửa ngày mở ngay dưới kì thi, ô chọn “lịch chính thức” bật sẵn; thiếu ngày thì báo; Lưu thì bỏ cờ dự kiến, lên máy chủ, hộp đóng": c.ux2.fixBox.after && c.ux2.fixBox.start === "2026-11-02" && c.ux2.fixBox.end === "2026-11-13" && c.ux2.fixBox.official
       && /^Trường đã báo lịch\? Sửa ngày cho đúng\. ?Kiểm tra giữa học kì I/.test(c.ux2.fixBox.text) && /Chọn ngày thi/.test(c.ux2.fixErr) && c.ux2.fixed.toast === "Đã lưu ngày thi" && !c.ux2.fixed.box && !c.ux2.fixed.tent
       && c.ux2.fixed.date === "4/11đến 6/11" && c.ux2.fixed.act === "Sửa ngày, bài ôn" && c.ux2.fixed.ev.start === "2026-11-04" && c.ux2.fixed.ev.end === "2026-11-06" && c.ux2.fixed.ev.tentative === false && c.ux2.fixServer,
@@ -1465,7 +1486,7 @@ async function run(browser, scheme) {
     "UX7b (X36): nhập đề không có câu đúng/sai: dòng tóm tắt chỉ ghi dạng có câu, không có “0 đúng/sai”":
       c.ux7.res === "Nhận được 2 câu: 1 trắc nghiệm, 1 điền khuyết. Cần sửa: 1 câu sẽ không được lưu, 1 câu thiếu phần bị lỗi. Xem các thẻ viền đỏ bên dưới.",
     "UX7b (X37): báo cáo tuần có chủ đề hay sai có dấu phẩy: gợi ý “Ôn lại chủ đề hay sai: …” ngăn bằng “; ”, giống dòng “Chủ đề hay sai” của tin nhắn":
-      /^Ôn lại chủ đề hay sai: Phép cộng, phép trừ; Số chẵn, số lẻ; [^;]+\.$/.test(c.x37.tip) && c.x37.tip === "Ôn lại chủ đề hay sai: " + c.x37.line.slice("• Chủ đề hay sai: ".length) && c.x37.gone,
+      c.x37.tip === "Ôn lại chủ đề hay sai: Phép cộng, phép trừ; Số chẵn, số lẻ; Góc và đo góc." && c.x37.tip === "Ôn lại chủ đề hay sai: " + c.x37.line.slice("• Chủ đề hay sai: ".length) && c.x37.gone,
     "L47 (Phiên 9u): đề tính điểm có tự luận, đúng hết phần app chấm (lưu 3/10): báo cáo tuần ghi Ngữ văn 10/10, “1 đề tính điểm: 3/3 điểm phần app chấm”, dòng bài “phần app chấm” · “3/3 điểm”, không có gợi ý “Ngữ văn mới đúng”":
       c.l47.sub === "10/10 | 1 bài · 1 đề tính điểm: 3/3 điểm phần app chấm" && c.l47.row === "Ngữ văn · phần app chấm = 3/3 điểm" && !c.l47.weak,
     "UX7 (X12): Đề tự soạn đứng trước đề có sẵn; đề có sẵn theo tab khối (Lớp 4 · N đề chọn sẵn, Lớp 6 · N đề), tìm “toan de 2” còn đúng đề Toán 4 có “Đề 2”":
@@ -1477,8 +1498,8 @@ async function run(browser, scheme) {
     "UX10 (X41): Cài đặt có thẻ “Nhắc con ôn bài” ngay sau Hồ sơ con (mặc định T2–T6, 19:30); bấm nút thì tải file nhắc ôn lặp theo tuần (CRLF, 19:30, 20 phút), toast “Mở file vừa tải…”":
       !!c.ux10 && c.ux10.after === "kidsBox" && c.ux10.h3 === "Nhắc con ôn bài" && c.ux10.pressed === "1111100" && c.ux10.time === "19:30" && !!c.ux10.file && c.ux10.file.name === "onup-nhac-on-bai.ics" && c.ux10.file.crlf
       && c.ux10.file.rule === "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR" && c.ux10.file.at === "193000" && c.ux10.file.dur === "PT20M" && c.ux10.file.sum === "OnUp: ôn bài 20 phút" && c.ux10.file.toast === "Mở file vừa tải để thêm vào Lịch.",
-    "UX2: Cài đặt: Hồ sơ con (2/5), Nhắc con ôn bài (UX10), Đề tự soạn (không còn Thông tin chung, UX27), rồi Chuyển dữ liệu và sao lưu, Tài khoản; #/admin/users về đây; trang Đề tự soạn (đề có sẵn theo khối, các nhóm môn thu gọn; UX7), nhập đề, Dữ liệu, Tài khoản về Cài đặt":
-      c.ux2.settings.tabs === "Các con,Lịch thi,Cài đặt*" && c.ux2.settings.h3 === "Hồ sơ con (2/5),Nhắc con ôn bài,Đề tự soạn" && c.ux2.settings.kids === 2 && !c.ux2.settings.info
+    "UX2: Cài đặt: Hồ sơ con (2/5), Nhắc con ôn bài (UX10), Đề tự soạn (không còn Thông tin chung, UX27), rồi Chuyển dữ liệu và sao lưu, Tài khoản, không có nút vàng (UX30); #/admin/users về đây; trang Đề tự soạn (đề có sẵn theo khối, các nhóm môn thu gọn; UX7), nhập đề, Dữ liệu, Tài khoản về Cài đặt":
+      c.ux2.settings.tabs === "Các con,Lịch thi,Cài đặt*" && c.ux2.settings.h3 === "Hồ sơ con (2/5),Nhắc con ôn bài,Đề tự soạn" && c.ux2.settings.kids === 2 && !c.ux2.settings.info && c.ux2.settings.main === 0
       && c.ux2.settings.links === "Xem đề tự soạn=#/admin/banks,+ Nhập đề=#/admin/bank/new,Chuyển dữ liệu và sao lưu=#/admin/data,Tài khoản=#/account"
       && c.ux2.banks.tabs === "Cài đặt" && c.ux2.banks.back === "← Cài đặt" && c.ux2.banks.h2 === "Khu phụ huynh,Đề tự soạn,Đề có sẵn của app" && /^Chưa có đề tự soạn/.test(c.ux2.banks.mine) && !c.ux2.banks.seedOpen && c.ux2.banks.seedN === c.ux2.banks.seedAll && c.ux2.banks.seedN > 20 && c.ux2.banks.add === "+ Nhập đề"
       && c.ux2.bankForm === "Nhập đề | ← Đề tự soạn | Lưu đề" && c.ux2.data === "← Cài đặt | Chuyển dữ liệu và sao lưu | Các con,Lịch thi,Cài đặt* | true | true" && c.ux2.accountBack === "← Cài đặt",
