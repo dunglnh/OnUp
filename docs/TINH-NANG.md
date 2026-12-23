@@ -214,9 +214,9 @@ Trạng thái, thứ tự các phiên và lời giao việc chỉ ghi ở [KE-HO
 
 ## 9. Chi tiết cho người làm code
 
-Mục này giữ mô tả đầy đủ của từng tính năng cho người sửa code: hàm, id, khóa lưu, cách làm, và lịch sử (ai duyệt ngày nào, phiên nào làm gì, ảnh ở `docs/hinh-*`). Đến Phiên D1 (26/11/2026) phần này nằm trong CLAUDE.md; Phiên D1 chép nguyên văn sang đây, mỗi tính năng một mục con cùng tên với mục ở CLAUDE.md, rồi CLAUDE.md chỉ giữ quy tắc chung và dòng trỏ về mục con. Các bước kiểm thử của `tests/e2e.js`, `tests/supabase/cloud-e2e.js` (các đoạn “Kiểm thử: …” cũ) ở `tests/README.md`, mục 4; điều `tests/kiem-tra-de.js` kiểm tra ở mục 5 của file đó.
+Mục này giữ mô tả đầy đủ của từng tính năng cho người sửa code: hàm, id, khóa lưu, cách làm, và lịch sử (ai duyệt ngày nào, phiên nào làm gì, ảnh ở `docs/hinh-*`). Đến Phiên D1 (26/11/2026) phần này nằm trong CLAUDE.md; Phiên D1 chép nguyên văn sang đây, mỗi tính năng một mục con cùng tên với mục ở CLAUDE.md, rồi CLAUDE.md chỉ giữ quy tắc chung và dòng trỏ về mục con. Phiên D2 (23/12/2026) chuyển nguyên văn quy tắc giao diện, đám mây, bài ôn dạng trang của CLAUDE.md sang `.claude/rules/` (mục nào ở file nào: bảng ở đầu CLAUDE.md). Các bước kiểm thử của `tests/e2e.js`, `tests/supabase/cloud-e2e.js` (các đoạn “Kiểm thử: …” cũ) ở `tests/README.md`, mục 4; điều `tests/kiem-tra-de.js` kiểm tra ở mục 5 của file đó.
 
-Quy tắc: phiên thêm, sửa tính năng ghi mô tả chi tiết vào mục con ở đây (tính năng mới thì thêm mục con), các bước kiểm thử vào `tests/README.md`, mục 4; CLAUDE.md chỉ thêm quy tắc chung và dòng trỏ, giữ dưới 80 KB. Chữ ở đây và ở CLAUDE.md khác nhau thì CLAUDE.md (quy tắc đang áp dụng) và code là đúng; sửa chỗ sai ở đây trong cùng Pull Request. Tìm bằng `grep -n`, đọc theo số dòng, không in cả file.
+Quy tắc: phiên thêm, sửa tính năng ghi mô tả chi tiết vào mục con ở đây (tính năng mới thì thêm mục con), các bước kiểm thử vào `tests/README.md`, mục 4; CLAUDE.md và `.claude/rules/` chỉ thêm quy tắc chung và dòng trỏ, quy tắc của phần nào ghi ở file của phần đó; CLAUDE.md dưới 30 000 kí tự, mỗi file trong `.claude/rules/` dưới 40 000 kí tự. Chữ ở đây khác với CLAUDE.md, `.claude/rules/` thì hai nơi đó (quy tắc đang áp dụng) và code là đúng; sửa chỗ sai ở đây trong cùng Pull Request. Tìm bằng `grep -n`, đọc theo số dòng, không in cả file.
 
 ### 9.1 Kiến trúc
 
