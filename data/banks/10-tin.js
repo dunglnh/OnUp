@@ -458,7 +458,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Phải đúng cả hai điều nên nối bằng and. Viết giu <= 3 thì người đang giữ đủ 3 cuốn vẫn mượn thêm được. Một dấu = dùng để gán, đặt trong điều kiện thì Python báo lỗi.", lv: 2 },
       { topic: "Các lệnh vào ra đơn giản. Câu lệnh rẽ nhánh if", type: "essay", q: "Hiệu ảnh in 10 tấm đầu với giá 5 nghìn đồng mỗi tấm, từ tấm thứ 11 chỉ lấy 3 nghìn đồng mỗi tấm.\nBạn hãy viết chương trình Python nhập số tấm ảnh n (số nguyên, n ≥ 1) rồi in ra số tiền khách phải trả, tính bằng nghìn đồng. Với n = 8 và n = 15, chương trình in ra những số nào?",
         rubric: [{ c: "Nhập n và đổi sang số nguyên: n = int(input())", p: 0.5 }, { c: "Câu lệnh if đúng cú pháp, khối lệnh lùi vào, tách đúng hai trường hợp ở mốc 10 tấm (n <= 10, n > 10…; không dùng else mà kết quả đúng cũng được)", p: 0.5 }, { c: "Tính đúng hai trường hợp: n * 5 và 10 * 5 + (n - 10) * 3 (viết cách khác mà cùng kết quả cũng được)", p: 0.5 }, { c: "Có lệnh in ra số tiền", p: 0.25 }, { c: "n = 8 in ra 40, n = 15 in ra 65 (đúng cả hai số)", p: 0.25 }],
-        x: "Bài gợi ý:\nn = int(input())\nif n <= 10:\n    t = n * 5\nelse:\n    t = 10 * 5 + (n - 10) * 3\nprint(t)\nKhi n = 8: 8 × 5 = 40. Khi n = 15: 10 × 5 + 5 × 3 = 65.", lv: 3 }
+        x: "Một chương trình đúng:\nn = int(input())\nif n <= 10:\n    t = n * 5\nelse:\n    t = 10 * 5 + (n - 10) * 3\nprint(t)\nKhi n = 8: 8 × 5 = 40. Khi n = 15: 10 × 5 + 5 × 3 = 65.", lv: 3 }
     ]
   },
   "tin10-ck1-de2": {
@@ -540,7 +540,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "a) Đúng: 18 nhỏ hơn 20, và cũng chưa tới 35. b) Sai: in cả Nóng lẫn Dễ chịu, vì else đi với if thứ hai mà 38 không nhỏ hơn 20. c) Sai: 20 không nhỏ hơn 20 nên in ra Dễ chịu. d) Đúng: if thứ hai có else nên luôn in một trong hai dòng.", lv: 2 },
       { topic: "Các lệnh vào ra đơn giản. Câu lệnh rẽ nhánh if", type: "essay", q: "Vé xem phim giá 80 nghìn đồng, khách dưới 12 tuổi hoặc trên 64 tuổi được giảm một nửa.\nBạn hãy:\na) viết chương trình Python hỏi tuổi của khách (số nguyên) rồi in ra giá vé theo đơn vị nghìn đồng, trong điều kiện có dùng or hoặc and;\nb) viết lại chương trình đó, đổi or thành and (hoặc and thành or) mà kết quả vẫn như cũ.",
         rubric: [{ c: "a) Nhập tuổi và đổi sang số nguyên: tuoi = int(input())", p: 0.5 }, { c: "a) Viết đúng điều kiện, ví dụ tuoi < 12 or tuoi > 64", p: 0.5 }, { c: "a) Câu lệnh if đúng cú pháp (có else hay không đều được), in ra đúng 40 và 80", p: 0.5 }, { c: "b) Viết đúng điều kiện mới, ví dụ tuoi >= 12 and tuoi <= 64", p: 0.25 }, { c: "b) Hai lệnh in ở đúng nhánh với điều kiện mới (dùng not (…) thì không phải đổi chỗ)", p: 0.25 }],
-        x: "Bài gợi ý:\na) Chương trình thứ nhất:\ntuoi = int(input())\nif tuoi < 12 or tuoi > 64:\n    print(40)\nelse:\n    print(80)\nb) Khách phải trả đủ tiền khi tuổi từ 12 đến 64:\ntuoi = int(input())\nif tuoi >= 12 and tuoi <= 64:\n    print(80)\nelse:\n    print(40)", lv: 3 }
+        x: "a) Chương trình thứ nhất:\ntuoi = int(input())\nif tuoi < 12 or tuoi > 64:\n    print(40)\nelse:\n    print(80)\nb) Khách phải trả đủ tiền khi tuổi từ 12 đến 64:\ntuoi = int(input())\nif tuoi >= 12 and tuoi <= 64:\n    print(80)\nelse:\n    print(40)", lv: 3 }
     ]
   },
   "tin10-ck1-ngau-nhien": {

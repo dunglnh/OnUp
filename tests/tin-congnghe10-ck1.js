@@ -246,7 +246,7 @@ const kiemLenh = (ma, at) => { const k = ma.replace(/"[^"]*"/g, '""');
   [...k.matchAll(/([A-Za-z_]\w*)\(/g)].forEach((x) => assert.ok(LENH_SACH.has(x[1]) || /^(?:if|and|or|not)$/.test(x[1]), at + ": lệnh “" + x[1] + "” sách chưa dạy ở Bài 16–19"));
   assert.ok(!/\b(?:for|while|def|elif|import|lambda)\b|\[/.test(k), at + ": chỉ dùng cấu trúc của Bài 16–19: " + ma); };
 // mã trong bài gợi ý của câu tự luận: các dòng giữa hai dòng chữ (thụt lề bằng khoảng trắng không ngắt, mỗi bậc 4)
-const maGoiY = (x) => { const ra = []; let k = null; x.split("\n").forEach((d) => { const s = d.replace(/\u00a0/g, " "); if (/^(?:Bài gợi ý|[a-d]\)|Khi n = )/.test(s)) { k = null; return; } if (!k) ra.push(k = []); k.push(s); });
+const maGoiY = (x) => { const ra = []; let k = null; x.split("\n").forEach((d) => { const s = d.replace(/\u00a0/g, " "); if (/^(?:Một chương trình đúng|[a-d]\)|Khi n = )/.test(s)) { k = null; return; } if (!k) ra.push(k = []); k.push(s); });
   return ra.map((d) => { d.forEach((s) => assert.ok(/^ */.exec(s)[0].length % 4 === 0, "mã trong bài gợi ý lùi mỗi bậc 4: " + s)); return d.join("\n"); }); };
 
 /* ---------- hình ---------- */
@@ -599,7 +599,7 @@ CHECKS.forEach((c) => {
     if (q.type === "essay") {
       assert.ok(c.essay, "tự luận cần kiểm tra thang chấm"); c.essay(q);
       assert.ok(q.rubric.every((r) => r.p > 0 && Number.isInteger(r.p * 4)) && sum(q.rubric.map((r) => r.p)) === 2, "thang chấm 2 điểm, mỗi ý chia hết cho 0,25");
-      const y = [...q.q.matchAll(/^([a-d])\) /gm)].map((x) => x[1]); assert.ok(q.x.startsWith("Bài gợi ý:\n") && y.every((k) => new RegExp("^" + k + "\\) ", "m").test(q.x) && q.rubric.some((r) => r.c.startsWith(k + ") "))) && (!y.length || q.rubric.every((r) => y.includes(r.c[0]) && r.c[1] === ")")), "bài gợi ý, thang chấm đủ các ý " + y);
+      const y = [...q.q.matchAll(/^([a-d])\) /gm)].map((x) => x[1]); assert.ok(!/^\s*(?:bài )?gợi ý/i.test(q.x), "app đã ghi “Gợi ý:” trước lời giải câu tự luận, lời giải không mở đầu bằng chữ đó"); assert.ok(y.every((k) => new RegExp("^" + k + "\\) ", "m").test(q.x) && q.rubric.some((r) => r.c.startsWith(k + ") "))) && (!y.length || q.rubric.every((r) => y.includes(r.c[0]) && r.c[1] === ")")), "bài gợi ý, thang chấm đủ các ý " + y);
     } else {
       assert.ok(c.right, "câu chấm tự động cần right"); const want = c.right(q);
       if (q.type === "num") {
