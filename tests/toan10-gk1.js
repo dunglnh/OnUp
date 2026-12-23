@@ -407,9 +407,9 @@ const cungBPT = (h, k) => h.op === k.op && eq(h.a, k.a) && eq(h.b, k.b) && eq(h.
 const menhDeHe = (H) => (s) => { let m;
   if ((m = /^(?:Cặp số|Điểm) (\(.+?\)) (?:thoả mãn cả ba bất phương trình|thuộc miền nghiệm)$/.exec(s))) return thoaHe(H, diemXY(m[1]));
   if (s === "Gốc toạ độ O thuộc miền nghiệm") return thoaHe(H, P2(0, 0));
-  if ((m = /^Miền nghiệm là hình tam giác có diện tích bằng (\d+)$/.exec(s))) { const D = dinhMien(H); return biChan(H) && D.length === 3 && eq(dienTichDG(D), fr(m[1])); }
-  if ((m = /^(?:Trên miền nghiệm, |Giá trị lớn nhất của )F\(x; y\) = (.+?) (nhỏ nhất bằng|trên miền nghiệm bằng) (−?\d+)$/.exec(s))) { const f = bieuThuc1(m[1]); return eq(cucTriF(H, f.x, f.y, m[2] === "nhỏ nhất bằng" ? -1 : 1).v, fr(m[3])); }
-  if ((m = /^Cạnh nối hai đỉnh (\(.+?\)) và (\(.+?\)) nằm trên đường thẳng (.+) = (−?\d+)$/.exec(s))) { const D = dinhMien(H), P = [diemXY(m[1]), diemXY(m[2])], h = bpt(m[3] + " ≤ " + m[4]); assert.ok(P.every((p) => D.some((d) => eq(d[0], p[0]) && eq(d[1], p[1]))), "hai điểm phải là đỉnh của miền nghiệm"); return P.every((p) => giaTri(h, p).n === 0); }
+  if ((m = /^Miền nghiệm là miền tam giác có diện tích bằng (\d+)$/.exec(s))) { const D = dinhMien(H); return biChan(H) && D.length === 3 && eq(dienTichDG(D), fr(m[1])); }
+  if ((m = /^Giá trị (lớn nhất|nhỏ nhất) của F\(x; y\) = (.+?) trên miền nghiệm bằng (−?\d+)$/.exec(s))) { const f = bieuThuc1(m[2]); return eq(cucTriF(H, f.x, f.y, m[1] === "nhỏ nhất" ? -1 : 1).v, fr(m[3])); }
+  if ((m = /^Một cạnh của tam giác nằm trên đường thẳng (.+) = (−?\d+)$/.exec(s))) { const D = dinhMien(H), h = bpt(m[1] + " ≤ " + m[2]); assert.ok(biChan(H) && D.length === 3, "miền nghiệm là một tam giác"); return D.filter((p) => giaTri(h, p).n === 0).length === 2; }
   throw new Error("không đọc được " + s); };
 const isInt = (a) => isR(a) && a.d === 1;
 const viet = (P) => "(" + P.map((x) => fmtDec(x)).join("; ") + ")";
@@ -425,10 +425,10 @@ const cacSo = (s) => (String(s).match(/−?\d+(?:,\d+)?(?![\d°])/g) || []).map(
 const CHECKS = [
   /* Bài 1–2: mệnh đề, tập hợp */
   { has: "Câu nào sau đây là một mệnh đề?", right: (q) => theoF(q, (o) => { assert.ok(o in CAU, "chưa có trong bảng: " + o); assert.equal(CAU[o] === null, /[?!]$/.test(o), "câu hỏi, câu cảm thán không là mệnh đề"); return CAU[o] !== null && [true, false].includes(CAU[o]()); }) },
-  { has: "Phủ định câu “Mọi bạn trong đội bóng rổ", right: (q) => { const g = cauDoi(/câu (“.+”), ta được/.exec(q.q)[1]); return theoF(q, (o) => { const f = cauDoi(o); return DOI.every((d) => f(d) === !g(d)); }); } },
+  { has: "Phủ định của mệnh đề “Mọi bạn trong đội bóng rổ", right: (q) => { const g = cauDoi(/mệnh đề (“.+”) là mệnh đề nào/.exec(q.q)[1]); return theoF(q, (o) => { const f = cauDoi(o); return DOI.every((d) => f(d) === !g(d)); }); } },
   { has: "Viết tập hợp A = {x ∈ ℝ | −3 < x ≤ 5} bằng kí hiệu", right: (q) => { const A = tapDK(/A = (\{.+?\})/.exec(q.q)[1]); return theoF(q, (o) => bangTapR(A.thuoc, o.replace("A = ", ""), A.mut)); } },
   { has: "Các phần tử của hai tập hợp A và B được ghi trong biểu đồ Ven", right: (q) => { const v = doc(q, docVen, "Ven hai tập", ["A", "B"]); assert.ok(v.A && v.AB && v.B && !v[""], "có đủ ba phần, không có phần tử ở ngoài"); return theoF(q, (o) => cungTap(tapLK(o), v.A.map((x) => F(x)))); } },
-  { has: "Xét tính đúng sai của bốn mệnh đề kéo theo dưới đây", right: (q) => yTF(q, (s) => { assert.ok(KEO_THEO[s], "chưa có trong bảng: " + s); return KEO_THEO[s](); }) },
+  { has: "Cho bốn mệnh đề kéo theo dưới đây", right: (q) => yTF(q, (s) => { assert.ok(KEO_THEO[s], "chưa có trong bảng: " + s); return KEO_THEO[s](); }) },
   { has: "tập hợp các ước tự nhiên của 27. Tập hợp A có bao nhiêu tập con?", right: (q) => 2 ** uoc(+/ước tự nhiên của (\d+)/.exec(q.q)[1]).length },
   { has: "Câu lạc bộ cờ của trường có 45 bạn", right: (q) => { const [n, v, t, k] = soTrongDe(q, /có (\d+) bạn\. Có (\d+) bạn biết chơi cờ vua, (\d+) bạn biết chơi cờ tướng và (\d+) bạn mới vào/).map(toNum); const ca = v + t - (n - k); assert.ok(ca >= 0 && ca <= Math.min(v, t), "số liệu mâu thuẫn"); return v - ca + (t - ca); } },
   { has: "trong đó m là một số nguyên. Biết A ∩ B khác tập rỗng", right: (q) => { const [k, a, b] = soTrongDe(q, /A = \(−∞; (\d+)m − (\d+)\) và B = \[m \+ (\d+); \+∞\)/).map(toNum); const ds = Z(-300, 300).filter((m) => m + b < k * m - a); assert.ok(ds[0] > -300 && ds[ds.length - 1] === 300, "có giá trị nhỏ nhất"); return ds[0]; } },
@@ -454,7 +454,7 @@ const CHECKS = [
   { has: "Cho tập hợp A = {2; 4; 6}. Cách viết nào sau đây đúng?", right: (q) => { const A = tapLK(/A = (\{.+?\})/.exec(q.q)[1]); return theoF(q, (o) => { const m = /^(.+) (⊂|∈|∉) A$/.exec(o), tap = /^\{/.test(m[1]);
     if (m[2] === "⊂") return tap && tapLK(m[1]).every((x) => A.some((y) => eq(x, y))); const co = !tap && A.some((y) => eq(fr(m[1]), y)); return m[2] === "∈" ? co : !co; }); } },
   { has: "Gọi A là tập hợp các số tự nhiên chẵn nhỏ hơn 12, B là tập hợp", right: (q) => { const [a, k, b] = soTrongDe(q, /chẵn nhỏ hơn (\d+), B là tập hợp các số tự nhiên chia hết cho (\d+) và nhỏ hơn (\d+)\./).map(toNum); const T = { A: Z(0, a - 1).filter((n) => n % 2 === 0).map((n) => F(n)), B: Z(0, b - 1).filter((n) => n % k === 0).map((n) => F(n)) }; return yTF(q, (s) => menhDeTap(s, T)); } },
-  { has: "Học sinh lớp 10E tham gia ba câu lạc bộ", right: (q) => { const v = doc(q, docVen, "Ven ba tập", ["C", "N", "Đ"]), k = Object.keys(v); assert.ok(k.length === 7 && k.every((x) => v[x].length === 1), "mỗi phần một số, đủ bảy phần"); return k.filter((x) => x.length >= 2).reduce((s, x) => s + v[x][0], 0); } },
+  { has: "Học sinh lớp 10E tham gia các câu lạc bộ", right: (q) => { const v = doc(q, docVen, "Ven ba tập", ["C", "N", "Đ"]), k = Object.keys(v); assert.ok(k.length === 7 && k.every((x) => v[x].length === 1), "mỗi phần một số, đủ bảy phần"); return k.filter((x) => x.length >= 2).reduce((s, x) => s + v[x][0], 0); } },
   { has: "Giao của hai tập hợp A = [2m − 1; +∞) và B = (−∞; 9]", right: (q) => { const [k, a, b, d] = soTrongDe(q, /A = \[(\d+)m − (\d+); \+∞\) và B = \(−∞; (\d+)\] là một đoạn có độ dài bằng (\d+)/); const m = div(sub(add(b, a), d), k); assert.ok(eq(sub(b, sub(mul(k, m), a)), d)); return m; } },
   { has: "Khảo sát 52 học sinh về bữa sáng", right: (q) => { const [n, k, ca] = soTrongDe(q, /Khảo sát (\d+) học sinh về bữa sáng: (\d+) em không thích phở và cũng không thích bánh mì, (\d+) em thích cả phở và bánh mì/).map(toNum); const ds = Z(ca, n).filter((x) => 2 * x + x - ca === n - k && 2 * x >= ca); assert.equal(ds.length, 1); return 2 * ds[0]; } },
 
@@ -463,12 +463,12 @@ const CHECKS = [
   { has: "không thoả mãn bất phương trình 2x − 5y ≤ 10?", right: (q) => { const h = bpt(/bất phương trình (.+)\?$/.exec(q.q)[1]); return theoF(q, (o) => !thoaMan(h, diemXY(o))); } },
   { has: "Nửa mặt phẳng không bị gạch trong hình vẽ không kể bờ d", right: (q) => { const D = doc(q, docMien, "nửa mặt phẳng"); return theoF(q, (o) => khopMien(D, [bpt(o)])); } },
   { has: "Xét hệ bất phương trình {x − y ≥ −1; x + y ≤ 7; y ≥ 2}", right: (q) => yTF(q, menhDeHe(he(/(\{.+?\})\./.exec(q.q)[1]))) },
-  { has: "là tứ giác ABCD (kể cả các cạnh) với A(1; 5)", right: (q) => { const P = [...q.q.matchAll(/[A-D](\(−?\d+; −?\d+\))/g)].map((m) => diemXY(m[1])), f = bieuThuc1(/F\(x; y\) = (.+?) trên/.exec(q.q)[1]); assert.equal(P.length, 4);
+  { has: "là miền tứ giác ABCD (kể cả các cạnh) với A(1; 5)", right: (q) => { const P = [...q.q.matchAll(/[A-D](\(−?\d+; −?\d+\))/g)].map((m) => diemXY(m[1])), f = bieuThuc1(/F\(x; y\) = (.+?) trên/.exec(q.q)[1]); assert.equal(P.length, 4);
     const c = P.map((p, i) => { const [u, v] = [P[(i + 1) % 4], P[(i + 2) % 4]]; return toNum(sub(mul(sub(u[0], p[0]), sub(v[1], u[1])), mul(sub(u[1], p[1]), sub(v[0], u[0])))); }); assert.ok(c.every((x) => x > 0) || c.every((x) => x < 0), "ABCD là tứ giác lồi");
     return P.map((p) => add(mul(f.x, p[0]), mul(f.y, p[1]))).reduce((a, b) => (cmp(b, a) > 0 ? b : a)); } },
   { has: "gói hai loại túi quà tặng các em nhỏ", right: (q) => { const [s1, v1, s2, v2, S, V] = soTrongDe(q, /loại I có (\d+) hộp sữa và (\d+) quyển vở; mỗi túi loại II có (\d+) hộp sữa và (\d+) quyển vở\. Nhóm có (\d+) hộp sữa và (\d+) quyển vở/); return nguyenLon(cucTriF([...KHONG_AM, B0(s1, s2, neg(S), "<="), B0(v1, v2, neg(V), "<=")], F(1), F(1), 1)); } },
-  { has: "Một hợp tác xã trồng lạc và ngô", essay: (q) => { const [S, c1, l1, c2, l2, C] = soTrongDe(q, /không quá (\d+) ha đất\. Mỗi hecta lạc cần (\d+) ngày công và lãi (\d+) triệu đồng; mỗi hecta ngô cần (\d+) ngày công và lãi (\d+) triệu đồng\. Hợp tác xã chỉ có (\d+) ngày công/);
-    const H = [...KHONG_AM, B0(1, 1, neg(S), "<="), B0(c1, c2, neg(C), "<=")], r = cucTriF(H, l1, l2, 1), D = dinhMien(H), heDe = he("{x ≥ 0; y ≥ 0; x + y ≤ 8; 2x + y ≤ 13}"); assert.ok(eq(mul(heDe[3].a, F(10)), c1) && eq(mul(heDe[3].b, F(10)), c2) && eq(mul(heDe[3].c, F(-10)), C) && eq(neg(heDe[2].c), S), "hệ trong thang chấm khớp số liệu");
+  { has: "Một hợp tác xã trồng lạc và ngô", essay: (q) => { const [S, c1, l1, c2, l2, C] = soTrongDe(q, /không quá (\d+) ha đất\. Mỗi hecta lạc cần (\d+) ngày công và lãi (\d+) triệu đồng; mỗi hecta ngô cần (\d+) ngày công và lãi (\d+) triệu đồng\. Hợp tác xã chỉ có (\d \d{3}) ngày công/);
+    const H = [...KHONG_AM, B0(1, 1, neg(S), "<="), B0(c1, c2, neg(C), "<=")], r = cucTriF(H, l1, l2, 1), D = dinhMien(H), heDe = he("{x ≥ 0; y ≥ 0; x + y ≤ 8; 2x + y ≤ 13}"); assert.ok(eq(mul(heDe[3].a, F(100)), c1) && eq(mul(heDe[3].b, F(100)), c2) && eq(mul(heDe[3].c, F(-100)), C) && eq(neg(heDe[2].c), S), "hệ trong thang chấm khớp số liệu");
     assert.equal(D.length, 4); const f = (P) => toNum(add(mul(l1, P[0]), mul(l2, P[1])));
     essayCheck(q, ["{x ≥ 0; y ≥ 0; x + y ≤ 8; 2x + y ≤ 13}", ...D.map(viet), "F = " + toNum(l1) + "x + " + toNum(l2) + "y", "0; 195; 210; 160", toNum(r.P[0]) + " ha lạc và " + toNum(r.P[1]) + " ha ngô", toNum(r.v) + " triệu đồng"], [...D.map(viet), "Đáp số: " + toNum(r.P[0]) + " ha lạc và " + toNum(r.P[1]) + " ha ngô, lãi " + toNum(r.v) + " triệu đồng"]);
     assert.deepEqual(["(0; 0)", "(6,5; 0)", "(5; 3)", "(0; 8)"].map((s) => f(diemXY(s))), [0, 195, 210, 160]); } },
@@ -476,23 +476,23 @@ const CHECKS = [
   { has: "Miền nghiệm của bất phương trình nào sau đây chứa gốc toạ độ O?", right: (q) => theoF(q, (o) => thoaMan(bpt(o), P2(0, 0))) },
   { has: "Một thang máy chở được tối đa 630 kg", right: (q) => { const [M, a, b] = soTrongDe(q, /tối đa (\d+) kg\. Người ta ước tính mỗi người lớn nặng (\d+) kg, mỗi trẻ em nặng (\d+) kg/), h = B0(a, b, neg(M), "<="); return theoF(q, (o) => cungBPT(bpt(o), h)); } },
   { has: "Mỗi ô vuông có cạnh bằng 1. Tính diện tích", right: (q) => { const H = heTuHinh(doc(q, docMien, "miền nghiệm d₁, d₂, d₃"), "miền nghiệm d₁, d₂, d₃"), D = dinhMien(H); assert.equal(D.length, 4); D.forEach((P) => assert.ok(q.x.includes(viet(P)), "lời giải ghi đỉnh " + viet(P))); return dienTichDG(D); } },
-  { has: "bạn Nam dành không quá 60 phút để chạy bộ và đi bộ", right: (q) => { const [T, E, a, b] = soTrongDe(q, /không quá (\d+) phút.*ít nhất (\d+) kcal\. Mỗi phút chạy bộ tiêu hao (\d+) kcal, mỗi phút đi bộ tiêu hao (\d+) kcal/), H = [...KHONG_AM, B0(1, 1, neg(T), "<="), B0(a, b, neg(E), ">=")];
+  { has: "bạn Nam chạy bộ và đi bộ không quá 60 phút", right: (q) => { const [T, E, a, b] = soTrongDe(q, /không quá (\d+) phút.*ít nhất (\d+) kcal\. Mỗi phút chạy bộ tiêu hao (\d+) kcal, mỗi phút đi bộ tiêu hao (\d+) kcal/), H = [...KHONG_AM, B0(1, 1, neg(T), "<="), B0(a, b, neg(E), ">=")];
     return yTF(q, (s) => { let m; if ((m = /^Điều kiện về thời gian là (.+)$/.exec(s))) return cungBPT(bpt(m[1]), H[2]); if ((m = /^Điều kiện về năng lượng tiêu hao là (.+)$/.exec(s))) return cungBPT(bpt(m[1]), H[3]);
       if ((m = /^Chạy bộ (\d+) phút và đi bộ (\d+) phút thì Nam đạt mục tiêu$/.exec(s))) return thoaHe(H, [fr(m[1]), fr(m[2])]); if ((m = /^Để đạt mục tiêu, Nam phải chạy bộ ít nhất (\d+) phút$/.exec(s))) return eq(cucTriF(H, F(1), F(0), -1).v, fr(m[1])); throw new Error("không đọc được " + s); }); } },
   { has: "Một xưởng lắp ráp hai loại xe đạp điện", right: (q) => { const [g1, l1, g2, l2, G] = soTrongDe(q, /loại I cần (\d+) giờ lắp ráp và lãi (\d+) nghìn đồng; mỗi chiếc loại II cần (\d+) giờ lắp ráp và lãi (\d+) nghìn đồng\. Mỗi tuần xưởng lắp ráp nhiều nhất (\d+) giờ/); assert.ok(q.q.includes("số xe loại I không ít hơn số xe loại II và không quá hai lần số xe loại II"));
     return div(nguyenLon(cucTriF([...KHONG_AM, B0(g1, g2, neg(G), "<="), B0(1, -1, 0, ">="), B0(1, -2, 0, "<=")], l1, l2, 1)), F(1000)); } },
   { has: "Bạn Vy có 120 nghìn đồng để mua hoa hồng", right: (q) => { const [T, h, l] = soTrongDe(q, /có (\d+) nghìn đồng để mua hoa hồng giá (\d+) nghìn đồng một bông và hoa ly giá (\d+) nghìn đồng một cành/).map(toNum); assert.ok(q.q.includes("phải có cả hai loại hoa")); return dem2(60, (x, y) => x >= 1 && y >= 1 && h * x + l * y <= T); } },
   { has: "Miền nghiệm của bất phương trình 3x − 5y < −15 là nửa mặt phẳng bờ d", right: (q) => { const h = bpt(/bất phương trình (.+?) là nửa/.exec(q.q)[1]), O = thoaMan(h, P2(0, 0)); return theoF(q, (o) => o === (O ? "chứa gốc O, " : "không chứa gốc O, ") + (h.op.length === 2 ? "kể cả bờ d" : "không kể bờ d")); } },
-  { has: "Điểm M(2; −1) thuộc miền nghiệm của bất phương trình nào sau đây?", right: (q) => { const M_ = diemXY(/M(\(.+?\))/.exec(q.q)[1]); return theoF(q, (o) => thoaMan(bpt(o), M_)); } },
+  { has: "Điểm M(2; −1) thuộc miền nghiệm của hệ bất phương trình nào sau đây?", right: (q) => { const M_ = diemXY(/M(\(.+?\))/.exec(q.q)[1]); return theoF(q, (o) => thoaHe(he(o), M_)); } },
   { has: "Ba đường thẳng d₁, d₂, d₃ trong hình vẽ tạo thành một tam giác", right: (q) => { const D = doc(q, docMien, "tam giác d₁, d₂, d₃"); return theoF(q, (o) => khopMien(D, he(o))); } },
   { has: "Tìm số nguyên m lớn nhất sao cho cặp số (m; −2) thoả mãn", right: (q) => { const h = bpt(/bất phương trình (.+)\.$/.exec(q.q)[1]), y = fr(/\(m; (−?\d+)\)/.exec(q.q)[1]), ds = Z(-200, 200).filter((m) => thoaMan(h, [F(m), y])); assert.ok(ds[ds.length - 1] < 200); return ds[ds.length - 1]; } },
-  { has: "là tam giác không bị gạch ở hình vẽ, tính cả ba cạnh", right: (q) => { const H = heTuHinh(doc(q, docMien, "tam giác không bị gạch"), "tam giác không bị gạch"); assert.ok(dinhMien(H).length === 3 && H.every((h) => h.op.length === 2)); return yTF(q, menhDeHe(H)); } },
-  { has: "Câu lạc bộ in 3D của trường", right: (q) => { const [n1, t1, n2, t2, N, G, l1, l2] = soTrongDe(q, /móc khoá dùng (\d+) g nhựa và in trong (\d+) phút; mỗi chiếc giá để bút dùng (\d+) g nhựa và in trong (\d+) phút\. Câu lạc bộ có (\d \d{3}) g nhựa và được dùng máy in nhiều nhất (\d+) giờ\. Mỗi móc khoá lãi (\d+) nghìn đồng, mỗi giá để bút lãi (\d+) nghìn đồng/);
+  { has: "là miền tam giác không bị gạch ở hình vẽ, tính cả ba cạnh", right: (q) => { const H = heTuHinh(doc(q, docMien, "tam giác không bị gạch"), "tam giác không bị gạch"); assert.ok(dinhMien(H).length === 3 && H.every((h) => h.op.length === 2)); return yTF(q, menhDeHe(H)); } },
+  { has: "Câu lạc bộ in 3D của trường", right: (q) => { const [n1, t1, n2, t2, N, G, l1, l2] = soTrongDe(q, /móc khoá dùng (\d+) g nhựa và in trong (\d+) phút; mỗi chiếc ống đựng bút dùng (\d+) g nhựa và in trong (\d+) phút\. Câu lạc bộ có (\d \d{3}) g nhựa và được dùng máy in nhiều nhất (\d+) giờ\. Mỗi móc khoá lãi (\d+) nghìn đồng, mỗi ống đựng bút lãi (\d+) nghìn đồng/);
     return nguyenLon(cucTriF([...KHONG_AM, B0(n1, n2, neg(N), "<="), B0(t1, t2, neg(mul(G, F(60))), "<=")], l1, l2, 1)); } },
   { has: "Với m là số dương, miền nghiệm của hệ bất phương trình", right: (q) => { const [S] = soTrongDe(q, /có diện tích bằng (\d+)\./), H1 = he(/(\{.+?\})/.exec(q.q)[1].replace("≤ m", "≤ 1")), s1 = dienTichDG(dinhMien(H1)); return sqrt(div(S, s1)); } }, // diện tích tỉ lệ với m²
 
   /* Bài 5–6: giá trị lượng giác, hệ thức lượng trong tam giác */
-  { has: "Giá trị đúng của tan 120° là", right: (q) => theoLG(q, giaTriLG("tan 120°")) },
+  { has: "có tan α = −√3. Số đo của α là", right: (q) => { const v = evLG(/tan α = (.+?)\. Số đo/.exec(q.q)[1]); return theoF(q, (o) => gan(giaTriLG("tan " + o), v)); } },
   { has: "Điểm M nằm trên nửa đường tròn đơn vị như hình vẽ và góc xOM = α", right: (q) => { const h = doc(q, docDonVi, "đường tròn đơn vị, điểm M"), [x, y] = h.D.M, ps = (s) => { const t = h.T.find((v) => v.t === s); assert.ok(t, "hình thiếu số " + s); return t; };
     // số ghi dưới chân đường gióng là hoành độ, số ghi cạnh trục tung là tung độ của M
     const sx = h.T.find((t) => /^−\d\/\d$/.test(t.t) && t.at[1] > h.O[1]), sy = h.T.find((t) => /^\d\/\d$/.test(t.t)); assert.ok(Math.abs(toNum(fr(ps(sx.t).t)) - x) < 1e-3 && Math.abs(toNum(fr(ps(sy.t).t)) - y) < 1e-3, "số ghi khớp toạ độ của M"); assert.ok(Math.abs(sx.at[0] - (h.O[0] + x * h.r)) < 6 && Math.abs(sy.at[1] - (h.O[1] - y * h.r)) < 8);
@@ -505,7 +505,7 @@ const CHECKS = [
   { has: "Tam giác ABC ở hình vẽ có BC = 6, góc A bằng 30° và góc B bằng 45°", right: (q) => { const [a, A, B] = soTrongDe(q, /BC = (\d+), góc A bằng (\d+)° và góc B bằng (\d+)°/).map(toNum), P = polygons(q.svg).filter((p) => p.stroke === "ink"); assert.equal(P.length, 1);
     const h = doc(q, docGoc, "tam giác 30°, 45°", P[0].p); assert.deepEqual([h.goc, h.canh], [{ A, B }, { BC: a }], "số đo trong hình khớp đề bài"); const C = 180 - A - B, R2 = a / Math.sin(A * RAD), canh = { BC: a, AC: R2 * Math.sin(B * RAD), AB: R2 * Math.sin(C * RAD) };
     return yTF(q, (s) => { let m; if ((m = /^Góc C bằng (\d+)°$/.exec(s))) return C === +m[1]; if ((m = /^Đường tròn ngoại tiếp tam giác ABC có bán kính bằng (.+)$/.exec(s))) return gan(R2 / 2, ev(m[1])); if ((m = /^Cạnh AC dài (.+)$/.exec(s))) return gan(canh.AC, ev(m[1]));
-      if ((m = /^(AB|BC|AC) là cạnh dài nhất của tam giác ABC$/.exec(s))) return Object.keys(canh).every((k) => k === m[1] || canh[k] < canh[m[1]] - 1e-6); throw new Error("không đọc được " + s); }); } },
+      if ((m = /^(AB|BC|AC) = (.+)$/.exec(s))) return gan(canh[m[1]], evLG(m[2])); throw new Error("không đọc được " + s); }); } },
   { has: "Hai chòi canh lửa A và B", right: (q) => { const [c, A, B] = soTrongDe(q, /cách nhau (\d+) km.*góc CAB = (\d+)°, góc CBA = (\d+)°/).map(toNum); return (c * Math.sin(B * RAD)) / Math.sin((180 - A - B) * RAD); } },
   { has: "Kim giờ của một chiếc đồng hồ treo tường", right: (q) => { const [a, b, h] = soTrongDe(q, /Kim giờ .* dài (\d+) cm, kim phút dài (\d+) cm.*Lúc đúng (\d+) giờ/).map(toNum); assert.ok(h > 0 && h < 6); return goc0(canhCos(a, b, 30 * h)); } },
   { has: "một mảnh của chiếc đĩa gốm hình tròn", right: (q) => { const [c, a, b] = soTrongDe(q, /AB = (\d+) cm, BC = (\d+) cm, CA = (\d+) cm/).map(toNum), t = tamGiac3(a, b, c), S = Math.round(t.S); assert.ok(Math.abs(t.S - S) < 1e-9, "diện tích là số nguyên"); return F(a * b * c, 4 * S); } },
@@ -526,7 +526,7 @@ const CHECKS = [
     assert.ok(Math.abs(dist(BC.a, BC.b) / dist(AC.a, BC.a) - kq / n_) < 0.003, "hình đúng tỉ lệ"); const T = texts(q.svg).map((t) => t.t); assert.ok([d + "°", g + "°", n_ + " m", "A", "B", "C"].every((x) => T.includes(x)), "hình ghi đủ số đo, tên điểm");
     essayCheck(q, [g + "° − " + d + "° = " + (g - d) + "°", "90° − " + g + "° = " + (90 - g) + "°", "BC/sin " + (g - d) + "° = AB/sin " + (90 - g) + "°", "≈ " + s + " (m)"], ["BC = " + n_ + " · sin " + (g - d) + "°/sin " + (90 - g) + "° ≈ " + s + " (m)", "Đáp số: khoảng " + s + " m"]); } },
   { has: "Khung thành của sân bóng đá rộng 7,32 m", right: (q) => { const [w, a, b] = soTrongDe(q, /rộng ([\d,]+) m\..*lần lượt (\d+) m và (\d+) m/).map(toNum); return gocA(w, a, b); } },
-  { has: "Số nào sau đây là số dương?", right: (q) => theoF(q, (o) => giaTriLG(o) > 1e-9) },
+  { has: "Số nào sau đây là số âm?", right: (q) => theoF(q, (o) => giaTriLG(o) < -1e-9) },
   { has: "M và N là hai điểm của nửa đường tròn đơn vị", right: (q) => { const h = doc(q, docDonVi, "đường tròn đơn vị, hai điểm M, N"), g = +/góc xOM bằng (\d+)°/.exec(q.q)[1], goc_ = (P) => Math.atan2(P[1], P[0]) / RAD; assert.ok(h.goc.ten === g + "°" && Math.abs(h.goc.do - g) < 0.2 && Math.abs(goc_(h.D.M) - g) < 0.2, "góc xOM trong hình"); assert.ok(Math.abs(h.D.M[0] + h.D.N[0]) < 1e-3 && Math.abs(h.D.M[1] - h.D.N[1]) < 1e-3, "M, N đối xứng qua trục tung"); return Math.round(goc_(h.D.N)); } },
   { has: "Các cạnh của một tam giác dài 10, 10, 12", right: (q) => { const [a, b, c, S] = soTrongDe(q, /dài (\d+), (\d+), (\d+) và diện tích của nó bằng (\d+)/); assert.ok(gan(tamGiac3(a, b, c).S, S), "diện tích đúng với ba cạnh"); return div(mul(mul(a, b), c), mul(F(4), S)); } },
   { has: "Tam giác EFG có EF = 4, FG = 5, GE = 6", right: (q) => { const [g, e, f] = soTrongDe(q, /EF = (\d+), FG = (\d+), GE = (\d+)/); return theoSo(q, div(sub(add(mul(g, g), mul(e, e)), mul(f, f)), mul(F(2), mul(g, e)))); } },
@@ -604,7 +604,7 @@ hinh.forEach((q) => chuHinh(q.svg, q.q.slice(0, 40)));
 /* ---------- tự thử các bộ đọc với giá trị biết trước và với câu, hình cố ý viết sai ---------- */
 {
   assert.ok(gan(evLG("4² + 7² − 2 · 4 · 7 · cos 60°"), 37) && gan(evLG("10 · sin 90°/sin 30°"), 20) && gan(evLG("−√3/3"), -Math.sqrt(3) / 3) && gan(evLG("2 + 2 tan 45°"), 4) && gan(evLG("sin² 30° + cos² 30°"), 1));
-  assert.ok(laBPTBacNhatHaiAn("x ≥ 0") && !laBPTBacNhatHaiAn("x² + y < 4") && !laBPTBacNhatHaiAn("xy ≥ 6") && !laBPTBacNhatHaiAn("y³ > 1"));
+  assert.ok(laBPTBacNhatHaiAn("x ≥ 0") && !laBPTBacNhatHaiAn("x² + y < 4") && !laBPTBacNhatHaiAn("xy ≥ 6") && !laBPTBacNhatHaiAn("y³ > 1") && !laBPTBacNhatHaiAn("2x + y − z ≤ 1") && !laBPTBacNhatHaiAn("√x − y ≥ 6"));
   assert.ok(eq(cucTriF(he("{x ≥ 0; y ≥ 0; x + y ≤ 100; 2x + y ≤ 120}"), F(7, 2), F(2), 1).v, F(230)));
   assert.equal(phuDinh("∀n ∈ ℕ, n · 1 = n"), "∃n ∈ ℕ, n · 1 ≠ n");
   assert.ok(bangTapR(tapDK("{x ∈ ℝ | −1 ≤ x < 6}").thuoc, "[−1; 6)", []) && !bangTapR(tapDK("{x ∈ ℝ | −1 ≤ x < 6}").thuoc, "(−1; 6)", []) && !bangTapR(tapDK("{x ∈ ℝ | x > 2}").thuoc, "[2; +∞)", []));
@@ -719,8 +719,9 @@ const daAn = (q) => (q.type === "mc" ? q.o[0] : q.type === "num" ? hienSo(q) : n
 pool.questions.forEach((q) => { const a = daAn(q); if (a === null || /^\d$/.test(a)) return; kho1.filter((p) => p.topic === q.topic && daAn(p) === a).forEach((p) => assert.fail(`${ten.get(q.q)} trùng đáp án “${a}” với ${ten.get(p.q)}`)); });
 const loCD = CHU_DE.flatMap((t) => { const r = doLo(pool.questions.concat(kho1).filter((q) => q.topic === t), (q) => ten.get(q.q), (p, q) => ten.get(p.q).startsWith("ck1") !== ten.get(q.q).startsWith("ck1")); return r.lo.concat(r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề của kho cuối kì I (xem tay):\n" + loCD.join("\n"));
-// đã xem (Phiên N10-gk1-toan): đỉnh (−1; 2) của tam giác miền nghiệm trong hình trùng cặp số là nghiệm của một bất phương trình khác
-const DA_XEM = [], DA_XEM_CHU_DE = ["own#13 lộ đáp án ck1-de2#4: (−1; 2)"];
+// đã xem (Phiên N10-gk1-toan): góc 120° của hình bình hành, của hai kim đồng hồ, của tam giác PQR và cos 120° không cho biết góc nào có tang bằng −√3;
+// đỉnh (−1; 2) của tam giác miền nghiệm trong hình trùng cặp số là nghiệm của một bất phương trình khác
+const DA_XEM = ["own#21 lộ đáp án de1#16: 120°", "de1#24 lộ đáp án de1#16: 120°", "de2#16 lộ đáp án de1#16: 120°"], DA_XEM_CHU_DE = ["own#13 lộ đáp án ck1-de2#4: (−1; 2)", "ck1-de1#8 lộ đáp án de1#16: 120°"];
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loCD.filter((s_) => !DA_XEM_CHU_DE.includes(s_)), [], "đáp án có ở câu cùng chủ đề của kho cuối kì I đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
@@ -760,7 +761,7 @@ const traChu = (() => {
 const khongDau = nhoChuoi((s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
 const TU_CHUNG = [...CHU_DE, "mệnh đề", "tập hợp", "bất phương trình bậc nhất hai ẩn", "hệ bất phương trình bậc nhất hai ẩn", "giá trị lượng giác của một góc từ 0° đến 180°",
   "hệ thức lượng trong tam giác", "mỗi ý sau đúng hay sai", "trình bày lời giải", "khẳng định nào sau đây đúng", "phát biểu nào sau đây đúng", "nào sau đây",
-  "làm tròn kết quả đến hàng phần mười", "làm tròn kết quả đến hàng phần trăm", "làm tròn kết quả đến hàng đơn vị", "đơn vị: độ", "đơn vị: mét", "đơn vị: xăng-ti-mét", "đơn vị: triệu đồng", "đơn vị: nghìn đồng",
+  "làm tròn kết quả đến hàng phần mười", "làm tròn kết quả đến hàng phần trăm", "làm tròn kết quả đến hàng đơn vị", "đơn vị: độ", "đơn vị: mét", "đơn vị: centimét", "đơn vị: triệu đồng", "đơn vị: nghìn đồng",
   // tên gọi, thuật ngữ, cách hỏi chung của Bài 1–6 (như sách)
   "mệnh đề phủ định", "mệnh đề chứa biến", "mệnh đề đảo", "mệnh đề kéo theo", "điều kiện cần và đủ để có", "điều kiện cần để có", "điều kiện đủ để có", "phần bù của a trong", "biểu đồ ven", "khác tập rỗng",
   "là một nghiệm của hệ", "miền nghiệm của hệ bất phương trình", "miền nghiệm của bất phương trình", "miền nghiệm của hệ", "hệ bất phương trình", "thuộc miền nghiệm", "không bị gạch",
