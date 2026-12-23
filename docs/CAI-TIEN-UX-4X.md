@@ -31,7 +31,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, 
 | **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); sửa cả bốn bài ôn dạng trang (chủ app duyệt 17/12/2026); đã làm ở PR #513, kiểm thử thiết kế 23/12/2026: đạt (mục 6); viền focus bị khung cắt (có từ trước) thành X105, Phiên UI3c |
 | **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #511, kiểm thử thiết kế 23/12/2026: đạt (mục 6); PD vẽ khung G1, G2 theo code |
 | **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
-| **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chờ chủ app chọn**; phần hai bài ôn l4, l6 cần chủ app duyệt; không gấp: sau 9ag, trước 28/2/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
+| **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; không gấp: sau 9ag, trước 28/2/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -1358,7 +1358,7 @@ Mẫu thử (chữ tự soạn; phiên viết đủ trong script kiểm thử):
 
 Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (sự kiện dán có HTML), hình, bảng, công thức Equation. Có gia đình hay thầy cô cần thì PO xét tiếp.
 
-#### Phiên UI3c · Viền focus vẽ vào trong ở dòng của danh sách, nhóm (X105; PD tìm ra khi kiểm thử thiết kế UI3b, 23/12/2026)
+#### Phiên UI3c · Viền focus vẽ vào trong ở dòng của danh sách, nhóm (X105; PD tìm ra khi kiểm thử thiết kế UI3b, 23/12/2026; chủ app chọn cùng ngày, cả hai bài ôn l4, l6)
 
 **X105. Viền focus bị khung cắt (Nhẹ; Linh, An dùng bàn phím trên máy tính; Mẹ Hạnh, quản trị).** Phiên UI3b ghi ở mục 5; PD đo lại trên `main` `7062523`. Khung `.list`, `.grp` có `overflow: hidden` (để bo góc), còn viền focus (3px, cách 2px) nằm ngoài phần tử. Đi bằng phím Tab:
 - nhóm đang gập (`details.grp > summary`: nhóm kì thi ở tab Bài ôn, “Đã qua · N mục” của Lịch thi, nhóm môn ở Đề có sẵn): không thấy cạnh nào; nhóm đang mở chỉ thấy cạnh dưới;
@@ -1366,14 +1366,14 @@ Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (
 
 Đếm ở 360px, mở mọi nhóm: tab Bài ôn của Bin bên chủ đề 150 điểm dừng chỉ thấy một hay hai cạnh; Đề có sẵn của quản trị 62; Lịch thi của quản trị 47. Hôm nay, Kết quả, Lịch thi của con, Tài khoản, báo cáo tuần, màn làm đề không bị. Có từ trước UI3b (WCAG 2.2, tiêu chí 2.4.7, 2.4.13).
 
-Đề xuất: các dòng đó vẽ viền vào trong (`outline-offset: -3px`): viền nằm sát mép trong của dòng nên không bị cắt, màu và độ dày như cũ (sáng `--ink` 16,47:1 trên thẻ trắng, tối `--sun` 10,06:1). Nút `.btn` trong nhóm (nút đề, nút “Ôn”) giữ cách 2px, vì viền vào trong trùng nền nút vàng ở giao diện tối. Hai bài ôn l4, l6: dòng “Ôn theo bài” (`.lrow` trong `.lessons`, cũng `overflow: hidden`) như vậy (sửa `modules/`: chủ app duyệt).
+Đề xuất: các dòng đó vẽ viền vào trong (`outline-offset: -3px`): viền nằm sát mép trong của dòng nên không bị cắt, màu và độ dày như cũ (sáng `--ink` 16,47:1 trên thẻ trắng, tối `--sun` 10,06:1). Nút `.btn` trong nhóm (nút đề, nút “Ôn”) giữ cách 2px, vì viền vào trong trùng nền nút vàng ở giao diện tối. Hai bài ôn l4, l6: dòng “Ôn theo bài” (`.lrow` trong `.lessons`, cũng `overflow: hidden`) như vậy (sửa `modules/`: chủ app duyệt 23/12/2026).
 
 ![X105 hiện nay và đề xuất: nhóm gập, dòng chủ đề, “Đã qua” khi đang focus (chèn thử CSS, chưa sửa code)](hinh-ux-4x/ui3c-de-xuat.jpg)
 
 **Xong khi:**
 - Bước “focus ring and field borders (UI3b)” của `tests/e2e.js` đo thêm, 360px sáng và tối: tab Bài ôn (hai bên, mở mọi nhóm), Lịch thi của phụ huynh và của quản trị, các tab của Quản trị (bản lưu trên máy): mọi điểm dừng bằng Tab thấy đủ bốn cạnh của viền focus, không cạnh nào bị khung cắt, tương phản từ 3:1 với nền ngay sau nó. `tests/do-vien.js` đếm cả chỗ bị cắt một phần.
 - `tests/supabase/cloud-e2e.js`: Các con, Lịch thi, Cài đặt của Khu phụ huynh và các danh sách của trang admin như trên.
-- Hai bài ôn l4, l6 (nếu chủ app duyệt): dòng “Ôn theo bài” thấy đủ bốn cạnh; `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`.
+- Hai bài ôn l4, l6: dòng “Ôn theo bài” thấy đủ bốn cạnh; `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`.
 - `audit` sạch; `node tests/e2e.js` in E2E OK, `cloud-e2e.js` in CLOUD E2E OK.
 
 ## 5. Ghi nhận khác, chưa cần phiên
@@ -1453,7 +1453,7 @@ UX29, UX30, UI3b kiểm thử ngày 23/12/2026 trên `main` `7062523` (sau PR #5
 
 ### Chung cho ba phiên (23/12/2026)
 
-- Mã X mới: X105 thành Phiên UI3c (mục 4), chờ chủ app chọn. Mã X tiếp theo X106.
+- Mã X mới: X105 thành Phiên UI3c (mục 4); chủ app chọn cùng ngày, duyệt sửa cả hai bài ôn l4, l6. Mã X tiếp theo X106.
 - Lời giao việc của UX29, UX30, UI3b bỏ khỏi mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); mục 3, mục 4 của file đó có dòng và lời giao việc của Phiên UI3c.
 - Figma, bộ biến `OnUp/Color`: thêm `focus` (sáng = ink, tối = sun) và `field` (#8a8377 / #6b7876); component `.field`: viền ô gắn `field`, trạng thái focus là vòng 3px `focus`; viền focus của Z1 gắn `focus`.
 - Figma, trang 4.x: section UX29 có nhãn “Đã làm · PR #507 · kiểm thử 23/12/2026” và mục kiểm thử trong ghi chú; section UI3 thêm khung UI3e (viền focus trong thẻ chính, sáng, tối) và mục kiểm thử UI3b, cao thêm, các section dưới dời xuống; section UX30 mới ở cuối trang (G1, G2 sáng, tối; ghi chú). Nút “Chọn hồ sơ khác” ở Y2, K4, M2 đổi sang nút viền (`btn ghost sm`) như code.
