@@ -116,7 +116,7 @@ const soNam = (s, mau) => { const m = new RegExp(mau.split("#").map(escRe).join(
    SU_KIEN các sự kiện của câu sắp xếp [chữ nhận ra, năm, cách ghi trong lời giải]; GD_TBCN, GD_XHCN nét tiêu biểu của ba giai đoạn (Bài 2, 4);
    TI_LE_XHCN tỉ lệ (%) của các nước xã hội chủ nghĩa trong thế giới trước, sau Chiến tranh thế giới thứ hai (Bài 4, tr. 24). Địa lí: TUOI_MLT cơ cấu
    tuổi của Mỹ La tinh năm 2020 (Bảng 6.1); SIEU_DT siêu đô thị (triệu người, Bài 6); KT_2021 ba chỉ số của các trung tâm kinh tế (Bảng 9.2, tỉ
-   USD); EU_NAM số thành viên (Bảng 9.1); DNA_2020 dân số Đông Nam Á (Bảng 11.1); XNK_2020 (Bảng 12.3, tỉ USD); THU_DO toạ độ thủ đô (độ; bắc, đông
+   USD); EU_NAM số thành viên (Bảng 9.1); DNA_2020 dân số Đông Nam Á (Bảng 11.1); XNK_2020 (Bảng 12.3, tỉ USD); TANG_GDP tốc độ tăng GDP của Đông Nam Á, thế giới (Bảng 12.1, %); THU_DO toạ độ thủ đô (độ; bắc, đông
    dương). Có OnUp-Book thì các cụm ở TRA, SACH_CO phải có trong chữ của cuốn. */
 const TRA = [
   // ---- Lịch sử, Đề 1 ----
@@ -137,9 +137,9 @@ const TRA = [
   ["ls2", "thành viên của nhóm G7", "Ca-na-đa", ["la my ca na da anh"]],
   ["ls2", "từng là thuộc địa của Bồ Đào Nha", "Bra-xin", []],
   ["ls2", "chạy đua chiếm thuộc địa vì lí do chính nào", "Cần thêm nguyên liệu, nhân công và nơi đầu tư", ["nhu cau ngay cang cao ve nguyen lieu va nhan cong", "thi truong thu loi nhuan va dau tu tu ban o nuoc ngoai"]],
-  ["ls2", "Sau khi Lê-nin qua đời", "Xta-lin", ["xta lin tiep tuc lanh dao cong cuoc xay dung va bao ve dat nuoc lien xo"]],
+  ["ls2", "sau khi Lê-nin qua đời", "Xta-lin", ["xta lin tiep tuc lanh dao cong cuoc xay dung va bao ve dat nuoc lien xo"]],
   ["ls2", "những nước cộng hoà đầu tiên hợp thành Liên Xô", "Bê-lô-rút-xi-a", ["nga u crai na be lo rut xi a va ngoai cap ca do"]],
-  ["ls2", "Bức tường Béc-lin bị phá bỏ cuối năm 1989", "Nước Đức thống nhất", ["sap nhap cong hoa dan chu duc vao"]],
+  ["ls2", "Bức tường Béc-lin bị phá bỏ cuối năm 1989", "Nước Đức thống nhất trở lại", ["sap nhap cong hoa dan chu duc vao"]],
   ["ls2", "từ một làng chài nghèo", "Thâm Quyến", ["mot goc thanh pho tham quyen"]],
   ["ls2", "Miền Bắc Việt Nam đi lên chủ nghĩa xã hội", "Kháng chiến chống thực dân Pháp", ["dan phap thang loi nam 1954"]],
   ["ls2", "đóng góp ngày càng nhiều cho kinh tế Cu-ba", "Công nghệ sinh học", ["cong nghe sinh hoc khai thac dau khi"]],
@@ -151,14 +151,14 @@ const TRA = [
   ["lsr", "trở thành nhà nước dân chủ nhân dân ở Đông Âu", "Bun-ga-ri", ["cong hoa bun ga ri 1946"]],
   ["lsr", "quyền dân tộc tự quyết", "được tự chọn con đường phát triển của mình", ["su binh dang ve moi mat quyen dan toc tu quyet"]],
   // ---- Địa lí, Đề 1 ----
-  ["dl1", "Một nước cạn ngoại tệ", "Quỹ Tiền tệ Quốc tế (IMF)", ["ho tro tai chinh tam thoi cho cac nuoc thanh vien khi cac nuoc nay gap kho khan"]],
+  ["dl1", "không trả nổi nợ nước ngoài", "Quỹ Tiền tệ Quốc tế (IMF)", ["ho tro tai chinh tam thoi cho cac nuoc thanh vien khi cac nuoc nay gap kho khan"]],
   ["dl1", "thuộc về an ninh truyền thống", "Xung đột vũ trang ở biên giới", ["an ninh chinh tri va quan su nhu chien tranh xung dot vu trang"]],
   ["dl1", "Một mẫu điện thoại được thiết kế ở Hoa Kỳ", "Các công ty đa quốc gia chia khâu sản xuất cho nhiều nước", ["cac cong ty da quoc gia co vai tro quan trong"]],
   ["dl1", "Kênh đào Pa-na-ma", "Thái Bình Dương và Đại Tây Dương", ["ngan nhat noi thai binh duong va dai tay duong"]],
   ["dl1", "Ngày 1 – 11 – 1993, hiệp ước nào có hiệu lực", "Hiệp ước Ma-xtrích", ["hiep uoc ma xtrich co hieu luc"]],
   ["dl1", "gồm những người đứng đầu nhà nước, chính phủ", "Hội đồng châu Âu", ["hoi dong chau au la co quan quyen luc cao nhat cua eu gom 27 nguyen thu cac nuoc thanh vien"]],
   ["dl1", "Hồ nước ngọt rộng nhất Đông Nam Á", "Cam-pu-chia", ["ho ton le sap cam pu chia la ho nuoc ngot lon nhat khu vuc"]],
-  ["dl1", "Trên các đảo và quần đảo của Đông Nam Á", "Người Mã Lai", ["nguoi ma lai la nhom dan toc lon nhat o khu vuc dong nam a hai dao"]],
+  ["dl1", "trên các đảo và quần đảo của Đông Nam Á", "Người Mã Lai", ["nguoi ma lai la nhom dan toc lon nhat o khu vuc dong nam a hai dao"]],
   ["dl1", "bán nhiều gạo ra thị trường thế giới nhất", "Thái Lan và Việt Nam", ["thai lan va viet nam la hai nuoc xuat khau gao hang dau the gioi"]],
   ["dl1", "Vì sao ngành điện tử – tin học lớn nhanh", "Có lao động trẻ, lành nghề và vốn nước ngoài", ["nguon lao dong tre co trinh do ki thuat va thu hut dau tu nuoc ngoai"]],
   ["dl1", "Trụ sở của ASEAN", "Gia-các-ta", ["tru so cua asean tai gia cac ta"]],
@@ -172,14 +172,14 @@ const TRA = [
   ["dl2", "Vì sao văn hoá Mỹ La tinh đa dạng", "Văn hoá bản địa hoà trộn với văn hoá của người nhập cư", ["van hoa cua cac chung toc di dan toi my la tinh"]],
   ["dl2", "Tháng 1 – 2020, nước nào", "Vương quốc Anh", ["khoi eu vao thang 1 2020"]],
   ["dl2", "nằm ở Tây Nam Á mà vẫn là thành viên", "Cộng hoà Síp", ["vuc tay nam a nhung da gia nhap eu"]],
-  ["dl2", "Nhiều hãng thời trang ở Tây Âu", "Tiền công rẻ, hàng hoá qua lại không bị đánh thuế", ["cac nuoc dong au to chuc san xuat det may"]],
+  ["dl2", "Nhiều hãng thời trang ở Tây Âu", "Tiền công rẻ, hàng qua lại không chịu thuế nhập khẩu", ["cac nuoc dong au to chuc san xuat det may"]],
   ["dl2", "muốn in thêm tiền để trả nợ", "Quyền phát hành tiền thuộc về ngân hàng chung của khối", ["ngan hang chung dong tien chung"]],
   ["dl2", "Kim loại nào dùng để hàn mạch điện", "Thiếc", ["thiec dung dau the gioi"]],
   ["dl2", "là siêu đô thị của Đông Nam Á", "Ma-ni-la", ["cac sieu do thi cua khu vuc bao gom ma ni la"]],
   ["dl2", "chiếm nhiều đất trồng nhất ở Ma-lai-xi-a", "Cọ dầu", ["co dau duoc trong nhieu o in do ne xi a va ma lai xi a"]],
   ["dl2", "trồng được nhiều cao su, cà phê, hồ tiêu", "Khí hậu nóng ẩm, đất feralit rộng", ["dat chu yeu la dat feralit o mien doi nui"]],
   ["dl2", "Các nước ASEAN lập ra AFTA", "Giảm thuế để hàng hoá dễ bán sang nhau", ["bo cac hang rao thue quan"]],
-  ["dl2", "quyết định chính sách cao nhất của ASEAN", "Hội nghị Cấp cao", ["co quan hoach dinh chinh sach cao nhat cua asean"]],
+  ["dl2", "quyết định những vấn đề quan trọng nhất của cả khối", "Hội nghị Cấp cao", ["co quan hoach dinh chinh sach cao nhat cua asean"]],
   // ---- Địa lí, câu riêng ----
   ["dlr", "tiêu chuẩn Global GAP", "Cách sản xuất nông sản an toàn", ["thuc hanh san xuat nong nghiep tot global gap"]],
   ["dlr", "cả khối EU còn là thành viên của nhóm nào", "G20", ["la thanh vien va co dong gop quan trong trong wto asem"]],
@@ -202,12 +202,12 @@ const TUOI_MLT = { "Dưới 15": 23.9, "15 – 64": 67.2, "Từ 65": 8.9 };
 const SIEU_DT = { "Xao Pao-lô": 22, "Mê-hi-cô Xi-ti": 21.8, "Bu-ê-nốt Ai-rét": 15.2, "Ri-ô đê Gia-nê-rô": 13.5, "Bô-gô-ta": 11, "Li-ma": 10.7 };
 const KT_2021 = { EU: { gdp: 17177.4, dauTu: 687.1, xk: 8670.6 }, "Hoa Kỳ": { gdp: 23315.1, dauTu: 421.8, xk: 2539.6 }, "Trung Quốc": { gdp: 17734.1, dauTu: 128, xk: 3553.5 }, "Nhật Bản": { gdp: 4940.9, dauTu: 149.9, xk: 910.5 } }, THE_GIOI_2021 = { gdp: 96513.1, dauTu: 2120.2, xk: 27876.8 };
 const EU_NAM = { 1957: 6, 1995: 15, 2004: 25, 2013: 28, 2021: 27 };
-const DNA_2020 = { dan: 668.4, tang: 1.1 }, XNK_2020 = { xk: 1676.3, nk: 1526.6 };
+const DNA_2020 = { dan: 668.4, tang: 1.1 }, XNK_2020 = { xk: 1676.3, nk: 1526.6 }, TANG_GDP = { 2000: [7, 4.5], 2010: [7.8, 4.5], 2019: [4.5, 2.6], 2020: [-1.1, -3.3] };
 const THU_DO = { "Hà Nội": [21, 105.8], "Băng Cốc": [13.8, 100.5], "Gia-các-ta": [-6.2, 106.8], "Ma-ni-la": [14.6, 121] };
 const SACH_CO = {
   lichsu: ["gap 12 lan thuoc dia cua duc va 3 lan thuoc dia cua phap", "chiem khoang 17 dien tich 9 dan so va 7 san", "35 dan so va 30 gia tri", "da tang tu 367 9 ti nhan dan te", "len hon 114 nghin ti nhan dan te 2021", "nhom g7 duoc sang lap nam 1976",
     "thang 1 1924 ban hien phap dau tien cua lien xo duoc thong qua", "chong thu trong giac ngoai 1918 1921", "phong trao chiem lay pho uon 2011"],
-  diali: ["xao pao lo 22 0 trieu me hi co xi ti 21 8 trieu bu e not ai ret", "khoang 25 tong tri gia xuat nhap khau cua toan khu vuc", "thu hut khoang 10 tong luong khach du lich toan cau",
+  diali: ["xao pao lo 22 0 trieu me hi co xi ti 21 8 trieu bu e not ai ret", "khoang 25 tong tri gia xuat nhap khau cua toan khu vuc", "thu hut khoang 10 tong luong khach du lich toan cau", "500 ti usd len 630 ti usd",
     "hau het cac quoc gia trong khu vuc deu co tri gia xuat khau lon hon tri gia nhap khau xuat sieu"]
 };
 MON.forEach((m) => {
@@ -329,9 +329,9 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q,
   { id: "ls1", has: "Lớp bạn làm dự án “Đất nước đổi mới", essay: (q) => { const [, a] = /a\) (.*?) b\) /.exec(q.x); assert.equal(a.split("?").length - 1, 3, "ba câu hỏi phỏng vấn"); assert.ok(/Viết ba câu hỏi/.test(q.q) && a.includes("năm 1986") && /đổi mới/.test(a)); coThang(q, "mỗi câu 0,25 điểm", "mỗi loại 0,25 điểm"); assert.equal(q.rubric[0].p, 0.75); assert.equal(q.rubric[1].p, 0.5); } },
   // ---- Lịch sử, Đề 2 ----
   { id: "ls2", has: "Biểu đồ cho biết tỉ lệ của các nước xã hội chủ nghĩa", right: (q) => { const h = docCot(q.svg, "%", "biểu đồ tỉ lệ"); assert.deepEqual(h, TI_LE_XHCN); const lan = Object.fromEntries(Object.entries(h).map(([k, v]) => [k, v.Sau / v.Trước])); coX(q, ...Object.values(lan).map((x) => "khoảng " + vn(x, 1) + " lần"), ...Object.values(h).map((v) => `từ ${v.Trước}% lên ${v.Sau}%`));
-    return xet(q, [[/^Sản lượng công nghiệp là chỉ số tăng nhiều lần nhất$/, () => lonNhat(lan) === "Công nghiệp"], [/^Diện tích là chỉ số tăng nhiều lần nhất/, () => lonNhat(lan) === "Diện tích"], [/dân số chiếm chưa tới một phần tư$/, () => h["Dân số"].Sau < 25], [/^Cả ba chỉ số đều tăng đúng gấp đôi$/, () => Object.values(lan).every((x) => gan(x, 2))]]); } },
-  { id: "ls2", has: "khoảng 1% số xí nghiệp nắm hơn ba phần tư", right: (q) => { coX(q, "99% còn lại", "chưa đến một phần tư"); return luaChon(q, "Sản xuất dồn về tay một số ít hãng lớn"); } },
-  { id: "ls2", has: "Khoảng những năm 1980, cả Liên Xô, Trung Quốc và Việt Nam", essay: (q) => { coThang(q, "Liên Xô tan rã", "mỗi ý 0,25 điểm"); coX(q, "cuối năm 1991", "Đảng vẫn lãnh đạo"); } },
+    return xet(q, [[/^Sản lượng công nghiệp là chỉ số tăng gấp nhiều lần nhất$/, () => lonNhat(lan) === "Công nghiệp"], [/^Diện tích là chỉ số tăng gấp nhiều lần nhất/, () => lonNhat(lan) === "Diện tích"], [/dân số chiếm chưa tới một phần tư$/, () => h["Dân số"].Sau < 25], [/^Cả ba chỉ số đều tăng đúng gấp đôi$/, () => Object.values(lan).every((x) => gan(x, 2))]]); } },
+  { id: "ls2", has: "chỉ chiếm khoảng 1% số xí nghiệp", right: (q) => { coX(q, "99% còn lại", "chưa đến một phần tư"); return luaChon(q, "Sản xuất dồn về tay một số ít hãng lớn"); } },
+  { id: "ls2", has: "Liên Xô, Trung Quốc và Việt Nam đều gặp khó khăn về kinh tế", essay: (q) => { coThang(q, "Liên Xô tan rã", "mỗi ý 0,25 điểm"); coX(q, "cuối năm 1991", "Đảng vẫn lãnh đạo"); } },
   // ---- Lịch sử, câu riêng ----
   { id: "lsr", has: "Hãy xếp bốn sự kiện sau từ sớm nhất đến muộn nhất", right: theoThoiGian },
   { id: "lsr", has: "Trục thời gian từ năm 1917 chia lịch sử", right: (q) => { assert.deepEqual(docTruc(q.svg, "trục chủ nghĩa xã hội").map((g) => [g.k, g.tu, g.den]), [["(1)", null, "1945"], ["(2)", "1945", "1991"], ["(3)", "1991", "Nay"]]); return theoGiaiDoan(q, GD_XHCN); } },
@@ -341,7 +341,7 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q,
   { id: "dl1", has: "nói về dân cư và đô thị ở Mỹ La tinh", right: (q) => { assert.ok(gan(sum(Object.values(TUOI_MLT)), 100)); coX(q, `khoảng ${Math.round(TUOI_MLT["Dưới 15"])}%`, `khoảng ${Math.round(TUOI_MLT["Từ 65"])}%`, "hai phần ba số dân"); assert.ok(Math.abs(TUOI_MLT["15 – 64"] - 200 / 3) < 1); return [null, TUOI_MLT["Từ 65"] > TUOI_MLT["Dưới 15"], null, TUOI_MLT["15 – 64"] > 60]; } },
   { id: "dl1", has: "tốc độ tăng GDP của nước K ở Nam Mỹ", right: (q) => { const h = docDuong(q.svg, "%", "tốc độ tăng GDP"), nam = Object.keys(h).map(Number), G = {}; let g = 100; nam.forEach((n_) => { g *= 1 + h[n_] / 100; G[n_] = g; }); assert.equal(nam.length, 5); coX(q, `Năm 2014, tốc độ tăng là ${vn(h[2014])}%`);
     return xet(q, [[/^GDP năm (\d{4}) vẫn lớn hơn GDP năm (\d{4})$/, (m) => G[m[1]] > G[m[2]]], [/^GDP giảm liên tục từ năm (\d{4}) đến năm (\d{4})$/, (m) => nam.filter((n_) => n_ > +m[1] && n_ <= +m[2]).every((n_) => G[n_] < G[n_ - 1])], [/^GDP năm (\d{4}) nhỏ nhất trong cả năm năm$/, (m) => nam.every((n_) => G[n_] >= G[m[1]])],
-      [/^GDP năm (\d{4}) chỉ bằng GDP năm (\d{4})$/, (m) => Math.abs(G[m[1]] / G[m[2]] - 1) < 0.02]]); } },
+      [/^Đến năm (\d{4}), GDP mới bắt đầu tăng trở lại$/, (m) => nam.some((n_) => n_ < +m[1] && h[n_] <= 0)]]); } },
   { id: "dl1", has: "vị thế của EU trong kinh tế thế giới năm 2021", right: (q) => { const thu = (k) => Object.keys(KT_2021).sort((a, b) => KT_2021[b][k] - KT_2021[a][k]); coX(q, `khoảng ${Math.round((KT_2021.EU.xk / THE_GIOI_2021.xk) * 100)}%`, "EU đứng thứ ba"); assert.equal(thu("gdp").indexOf("EU"), 2, "GDP của EU đứng thứ ba"); assert.equal(thu("dauTu")[0], "EU", "EU đầu tư ra nước ngoài nhiều nhất");
     return [thu("xk")[0] === "EU", thu("gdp")[0] === "EU", thu("dauTu")[0] !== "EU", null]; } },
   { id: "dl1", has: "Thoả thuận Xanh đặt mục tiêu", right: (q) => { const [g] = so(q.q, "giảm ít nhất #%"), [t] = so(q.q, "các nước này thải # tỉ tấn"); assert.equal(g, 55, "mục tiêu theo sách, Bài 9"); return (t * (100 - g)) / 100; } },
@@ -349,7 +349,7 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q,
   { id: "dl1", has: "Biểu đồ cho biết cơ cấu GDP của một nước Đông Nam Á", right: (q) => { const h = docTron(q.svg, "cơ cấu GDP"), [d, c] = Object.keys(h).sort(), A = h[d], B = h[c], nn = "Nông, lâm, thuỷ sản"; coX(q, `từ ${A["Dịch vụ"]}% lên ${B["Dịch vụ"]}%`, `từ ${A[nn]}% xuống ${B[nn]}%`);
     // biểu đồ chỉ có tỉ trọng, không có giá trị: không rút ra được ngành nào làm ra nhiều hay ít của cải hơn trước
     return xet(q, [[/^Dịch vụ đã đóng góp hơn một nửa GDP$/, () => B["Dịch vụ"] > 50], [/^Nông nghiệp làm ra ít của cải hơn trước$/, () => false], [/^Công nghiệp luôn chiếm tỉ trọng lớn nhất$/, () => [A, B].every((x) => lonNhat(x) === "Công nghiệp, xây dựng")], [/^Ba ngành có tỉ trọng gần bằng nhau$/, () => [A, B].some((x) => Math.max(...Object.values(x)) - Math.min(...Object.values(x)) < 8)]]); } },
-  { id: "dl1", has: "năm 2015 đón 8 triệu lượt khách quốc tế", essay: (q) => { const [k1, t1] = so(q.q, "năm 2015 đón # triệu lượt khách quốc tế, thu được # tỉ USD"), [k2, t2] = so(q.q, "năm 2019 đón # triệu lượt, thu được # tỉ USD"), c1 = (t1 * 1000) / k1, c2 = (t2 * 1000) / k2; coThang(q, vn(c1) + " USD (năm 2015)", vn(c2) + " USD (năm 2019)", `tăng ${vn(k2 / k1)} lần`, `tăng ${vn(t2 / t1)} lần`, "doanh thu tăng nhanh hơn");
+  { id: "dl1", has: "năm 2015 đón 8 triệu lượt khách quốc tế", essay: (q) => { const [k1, t1] = so(q.q, "năm 2015 đón # triệu lượt khách quốc tế, thu được # tỉ USD"), [k2, t2] = so(q.q, "năm 2019 đón # triệu lượt, thu được # tỉ USD"), c1 = (t1 * 1000) / k1, c2 = (t2 * 1000) / k2; coThang(q, vn(c1) + " USD (năm 2015)", vn(c2) + " USD (năm 2019)", `tăng ${vn(k2 / k1)} lần`, `tăng ${vn(t2 / t1)} lần`, `${vn((k2 / k1 - 1) * 100)}% và ${vn((t2 / t1 - 1) * 100)}%`, "doanh thu tăng nhanh hơn");
     assert.ok(t2 / t1 > k2 / k1 && c2 > c1); coX(q, `${vn(t1 * 1000)} : ${k1} = ${vn(c1)}`, `${vn(t2 * 1000)} : ${k2} = ${vn(c2)}`, `${k2} : ${k1} = ${vn(k2 / k1)}`, `${vn(t2)} : ${vn(t1)} = ${vn(t2 / t1)}`, "Doanh thu tăng nhanh hơn"); } },
   // ---- Địa lí, Đề 2 ----
   { id: "dl2", has: "Năm 2021, nước M có GNI", right: (q) => { const [g, d] = so(q.q, "có GNI # tỉ USD và # triệu dân"), N = so(q.q, "đến # USD là thấp, trên # đến # USD là trung bình thấp, trên # đến # USD là trung bình cao, trên # USD là cao"), x = (g * 1000) / d; assert.deepEqual(N, [1085, 1085, 4255, 4255, 13205, 13205], "ngưỡng theo sách, Bài 1"); coX(q, `${vn(g * 1000)} : ${d} = ${vn(x)}`);
@@ -360,10 +360,11 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q,
   { id: "dl2", has: "Một cơn bão từ Thái Bình Dương đi thẳng sang phía tây", right: (q) => { const h = docLuocDo(q.svg, "lược đồ thủ đô"), [v] = so(q.q, "vĩ tuyến #°B"), tenCua = (k) => mot(Object.keys(THU_DO).filter((t) => kc(THU_DO[t], h[k]) < 0.05), "thủ đô ở điểm " + k); assert.equal(new Set(Object.keys(h).map(tenCua)).size, 4, "mỗi điểm một thủ đô");
     // bão đi từ đông sang tây: trong các điểm cách vĩ tuyến đó dưới 2 độ, gặp trước điểm có kinh độ lớn nhất
     const gan_ = Object.keys(h).filter((k) => Math.abs(h[k][0] - v) < 2).sort((a, b) => h[b][1] - h[a][1]); assert.ok(gan_.length === 2 && h[gan_[0]][1] - h[gan_[1]][1] > 10 && Object.values(h).every((p) => p[1] <= h[gan_[0]][1])); coX(q, `Điểm ${gan_[0]}`, tenCua(gan_[0]), `khoảng ${Math.round(h[gan_[0]][1])}°Đ`, `Điểm ${gan_[1]}, ${tenCua(gan_[1])}`); return luaChon(q, "Điểm " + gan_[0]); } },
-  { id: "dl2", has: "Mỗi ý sau về dịch vụ của Đông Nam Á", right: (q) => { coX(q, "hầu hết các nước xuất siêu", "cứ mười khách quốc tế thì khoảng một người"); return [XNK_2020.xk > XNK_2020.nk, null, 25 > 50, null]; } },
+  { id: "dl2", has: "Mỗi ý sau về dịch vụ của Đông Nam Á", right: (q) => { coX(q, "hầu hết các nước xuất siêu", "khoảng một phần tư", "cứ mười khách quốc tế thì khoảng một người"); return [XNK_2020.xk > XNK_2020.nk, null, 25 > 50, 10 > 40]; } },
+  { id: "dl2", has: "nói về thành tựu và thách thức của ASEAN", right: (q) => { const [a, b] = TANG_GDP[2019]; coX(q, `năm 2019 là ${vn(a)}% so với ${vn(b)}%`); return [null, Object.values(TANG_GDP).some(([x, y]) => x < y), null, null]; } },
   { id: "dl2", has: "nước M ở Đông Nam Á thu hoạch 54 triệu tấn lúa", essay: (q) => { const [a, b, c, d] = so(q.q, "thu hoạch # triệu tấn lúa, có # triệu dân; nước N thu hoạch # triệu tấn lúa, có # triệu dân"), m = (a * 1000) / b, n_ = Math.round((c * 1000) / d); assert.ok(a > c && m < n_ && /đến hàng đơn vị/.test(q.q)); coThang(q, vn(m) + " kg (nước M)", vn(n_) + " kg (nước N)", "mỗi số 0,25 điểm", "mỗi cách 0,25 điểm");
     coX(q, `${vn(a * 1000)} : ${b} = ${vn(m)}`, `${vn(c * 1000)} : ${d} ≈ ${vn(n_)}`, "gần gấp ba"); assert.ok(b / d > 2.6 && b / d < 3); } },
-  { id: "dl2", has: "Hàng hoá các nước ASEAN bán cho nhau", right: (q) => { const [a, b] = so(q.q, "năm 2010 trị giá # tỉ USD, năm 2020 trị giá # tỉ USD"); assert.deepEqual([a, b], [500, 630], "số liệu theo sách, Bài 12"); return ((b - a) / a) * 100; } },
+  { id: "dl2", has: "Buôn bán giữa các nước ASEAN với nhau", right: (q) => { const [a, b] = so(q.q, "năm 2010 trị giá # tỉ USD, năm 2020 trị giá # tỉ USD"); assert.deepEqual([a, b], [500, 630], "số liệu theo sách, Bài 12"); return ((b - a) / a) * 100; } },
   // ---- Địa lí, câu riêng ----
   { id: "dlr", has: "đô thị nào đông dân nhất Mỹ La tinh", right: (q) => { assert.ok(q.o.every((o) => SIEU_DT[o]), "lựa chọn nào cũng là siêu đô thị ở bảng"); coX(q, `khoảng ${SIEU_DT["Xao Pao-lô"]} triệu người`); return [...q.o].sort((a, b) => SIEU_DT[b] - SIEU_DT[a])[0]; } },
   { id: "dlr", has: "một nước Đông Nam Á gieo 7,5 triệu ha lúa", right: (q) => { const [s, n_] = so(q.q, "gieo # triệu ha lúa, năng suất # tấn/ha"), [s2] = so(q.q, "chỉ còn # triệu ha"); assert.ok(s2 < s); return Math.round(((s * n_) / s2) * 1e6) / 1e6; } },
@@ -590,7 +591,7 @@ const ngoai = (b) => !MON.some((m) => m.DE.includes(b.id) || m.pool === b);
 /* ---------- danh sách dùng khi dò lộ đáp án và so chữ với sách ---------- */
 // chuỗi 3 từ chung của môn (thuật ngữ, cách nói của bài học) không làm lộ đáp án nào: bỏ qua khi là một phần của đáp án dài hơn
 const CUM_CHUNG = new Set(["lập nhà nước", "nhà nước của", "nhà nước tư", "nước tư sản", "chọn con đường", "con đường phát", "đường phát triển", "phát triển của", "một số nước", "vào sản xuất", "giành độc lập", "thế kỉ xix", "những năm 70", "cho nhân dân", "lời kể của",
-  "cho nhiều nước", "không nước nào", "thái bình dương", "mi an ma"]);
+  "con đường này", "đổi chế độ", "làm kinh tế", "ở bắc mỹ", "hơn một nửa", "cho nhiều nước", "không nước nào", "thái bình dương", "mi an ma"]);
 // đã xem (Phiên N11-ck1-lichsu-diali): câu kia chỉ nhắc cùng tên, không cho biết đáp án: Xin-ga-po (thu nhập cao; mật độ dân số), Gia-các-ta (siêu đô thị; nơi
 // đặt trụ sở ASEAN), Nam Mỹ (kênh đào, dãy núi, nước K; khối MERCOSUR), Ma-ni-la (điểm (4) trên lược đồ; siêu đô thị).
 const DA_XEM = ["dl2#24 → dlr#6: xin ga po", "dl2#15 → dl1#22: gia các ta", "dl1#5 → dl2#1: nam mỹ", "dl1#6 → dl2#1: nam mỹ", "dl1#8 → dl2#1: nam mỹ", "dl2#17 → dl2#15: ma ni la"];
