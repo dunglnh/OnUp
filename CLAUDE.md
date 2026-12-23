@@ -265,7 +265,7 @@ Thử bài ôn trong khung qua http (file:// chặn localStorage).
 
 **Bắt buộc trước mỗi Pull Request:** `python3 -m http.server 8000 &` rồi `node tests/e2e.js` (cần `npm i -D playwright`, phiên bản khớp Chromium đã cài). Script luôn chạy bản lưu trên máy (trả về `js/config.js` đã xóa `supabaseUrl`, `supabaseAnonKey`) và phải in `E2E OK`; ảnh ở `tests/screenshots/` (360px sáng/tối ở `tests/screenshots/360/`).
 
-**Đề có sẵn:** Pull Request có thêm hoặc sửa đề chạy thêm `node tests/kiem-tra-de.js` (không cần trình duyệt, in `DE OK`) và `node tests/chay-mon.js` (mọi script kiểm tra đề, khoảng 4 phút). Thêm dạng câu mới thì thêm kiểm tra vào `kiem-tra-de.js`.
+**Đề có sẵn:** Pull Request có thêm hoặc sửa đề chạy thêm `node tests/kiem-tra-de.js` (không cần trình duyệt, in `DE OK`) và `node tests/chay-mon.js` (mọi script kiểm tra đề, 15–20 phút). Thêm dạng câu mới thì thêm kiểm tra vào `kiem-tra-de.js`.
 
 **Bản đám mây:** khi sửa `js/store-supabase.js`, `js/app.js` (phần đám mây), `admin.html`, `supabase/`, chạy thêm `node tests/supabase/admin-test.mjs` (in `ADMIN OK`), `node tests/supabase/store-test.mjs` (in `SUPABASE STORE OK`), `node tests/supabase/cloud-e2e.js` (in `CLOUD E2E OK`, ảnh ở `tests/screenshots/cloud/`), và nếu máy có PostgreSQL thì `sh tests/supabase/run.sh` (in `RLS OK`); máy không có PostgreSQL thì ghi rõ trong Pull Request là chưa chạy `run.sh`.
 
