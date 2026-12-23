@@ -3329,6 +3329,15 @@ window.ONTAP_SEED_BANKS = [
   /* Tin học 10 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 10, Bài 20–30, 33–34: ôn lệnh lặp, danh sách, xâu kí tự, hàm; trọng tâm phạm vi của biến, lỗi chương trình, kiểm thử và gỡ lỗi, hướng nghiệp với tin học; Phiên N10-ck2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
   { id: "tin10-ck2-de1", title: "Tin học 10 · Cuối năm · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
   { id: "tin10-ck2-de2", title: "Tin học 10 · Cuối năm · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  /* Tin học 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 10, bản in năm 2026, Bài 1–19 trừ bài thực hành (Bài 7, 10), trọng tâm Bài 12–19; Phiên N10-ck1-tin-congnghe) */
+  { id: "tin10-ck1-de1", title: "Tin học 10 · Cuối kì I · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  { id: "tin10-ck1-de2", title: "Tin học 10 · Cuối kì I · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
+  { id: "tin10-ck1-ngau-nhien", title: "Tin học 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js",
+    pool: { from: ["tin10-ck1-de1", "tin10-ck1-de2"], matrix: {
+      "Thông tin và xử lí thông tin. Thiết bị thông minh": [1, 1, 1], "Dữ liệu văn bản. Hệ nhị phân và dữ liệu số nguyên": [1, 1, 1],
+      "Dữ liệu lôgic. Dữ liệu âm thanh và hình ảnh": [1, 1, 1], "Mạng máy tính. An toàn trên không gian mạng. Tôn trọng bản quyền": [2, 1, 0],
+      "Phần mềm thiết kế đồ hoạ": [2, 1, 1], "Ngôn ngữ lập trình bậc cao và Python. Biến và lệnh gán": [1, 1, 2],
+      "Các lệnh vào ra đơn giản. Câu lệnh rẽ nhánh if": [2, 2, 1] } } },
   { id: "tin10-ck2-ngau-nhien", title: "Tin học 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js",
     pool: { from: ["tin10-ck2-de1", "tin10-ck2-de2"], matrix: {
       "Câu lệnh lặp for. Câu lệnh lặp while": [1, 0, 1], "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách": [1, 1, 0],
@@ -3344,6 +3353,14 @@ window.ONTAP_SEED_BANKS = [
   /* Công nghệ 10 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–21: ôn vẽ kĩ thuật, khái quát và quy trình thiết kế; trọng tâm yếu tố ảnh hưởng, nguyên tắc, phương pháp và phương tiện hỗ trợ thiết kế kĩ thuật; Phiên N10-ck2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng */
   { id: "congnghe10-ck2-de1", title: "Công nghệ 10 · Cuối năm · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
   { id: "congnghe10-ck2-de2", title: "Công nghệ 10 · Cuối năm · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  /* Công nghệ 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, bản in năm 2026, Bài 1–10, trọng tâm Bài 6–10; Phiên N10-ck1-tin-congnghe) */
+  { id: "congnghe10-ck1-de1", title: "Công nghệ 10 · Cuối kì I · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  { id: "congnghe10-ck1-de2", title: "Công nghệ 10 · Cuối kì I · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
+  { id: "congnghe10-ck1-ngau-nhien", title: "Công nghệ 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js",
+    pool: { from: ["congnghe10-ck1-de1", "congnghe10-ck1-de2"], matrix: {
+      "Công nghệ và đời sống. Hệ thống kĩ thuật": [1, 1, 1], "Công nghệ phổ biến": [1, 1, 1], "Một số công nghệ mới. Đánh giá công nghệ": [1, 1, 1],
+      "Cách mạng công nghiệp. Ngành nghề kĩ thuật, công nghệ": [3, 1, 1], "Bản vẽ kĩ thuật và tiêu chuẩn trình bày bản vẽ kĩ thuật": [2, 1, 2],
+      "Hình chiếu vuông góc. Hình cắt và mặt cắt": [2, 3, 1] } } },
   { id: "congnghe10-ck2-ngau-nhien", title: "Công nghệ 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js",
     pool: { from: ["congnghe10-ck2-de1", "congnghe10-ck2-de2"], matrix: {
       "Hình chiếu trục đo. Hình chiếu phối cảnh": [1, 1, 0], "Biểu diễn quy ước ren. Bản vẽ cơ khí": [0, 1, 1],
@@ -4128,7 +4145,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình chiếu trục đo. Hình chiếu phối cảnh", 18, "gk2 ck2"], ["Biểu diễn quy ước ren. Bản vẽ cơ khí", 16, "gk2 ck2"],
     ["Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính", 16, "gk2 ck2"],
     ["Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật", 15, "gk2 ck2"], ["Những yếu tố ảnh hưởng đến thiết kế kĩ thuật", 12, "ck2"],
-    ["Nguyên tắc thiết kế kĩ thuật", 11, "ck2"], ["Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật", 10, "ck2"]
+    ["Nguyên tắc thiết kế kĩ thuật", 11, "ck2"], ["Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật", 10, "ck2"],
+    ["Công nghệ và đời sống. Hệ thống kĩ thuật", 10, "ck1"], ["Công nghệ phổ biến", 10, "ck1"],
+    ["Một số công nghệ mới. Đánh giá công nghệ", 10, "ck1"], ["Cách mạng công nghiệp. Ngành nghề kĩ thuật, công nghệ", 10, "ck1"],
+    ["Bản vẽ kĩ thuật và tiêu chuẩn trình bày bản vẽ kĩ thuật", 10, "ck1"], ["Hình chiếu vuông góc. Hình cắt và mặt cắt", 12, "ck1"]
   ],
   "10-diali.js": [
     ["Một số quy luật của vỏ địa lí", 11, "gk2"], ["Địa lí dân cư", 18, "gk2 ck2"],
@@ -4182,7 +4202,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách", 16, "gk2 ck2"],
     ["Xâu kí tự. Một số lệnh làm việc với xâu kí tự", 16, "gk2 ck2"], ["Hàm trong Python. Tham số của hàm", 13, "gk2 ck2"],
     ["Phạm vi của biến", 11, "ck2"], ["Nhận biết lỗi chương trình. Kiểm thử và gỡ lỗi chương trình", 12, "ck2"],
-    ["Nghề thiết kế đồ hoạ máy tính. Nghề phát triển phần mềm", 12, "ck2"]
+    ["Nghề thiết kế đồ hoạ máy tính. Nghề phát triển phần mềm", 12, "ck2"], ["Thông tin và xử lí thông tin. Thiết bị thông minh", 10, "ck1"],
+    ["Dữ liệu văn bản. Hệ nhị phân và dữ liệu số nguyên", 10, "ck1"], ["Dữ liệu lôgic. Dữ liệu âm thanh và hình ảnh", 10, "ck1"],
+    ["Mạng máy tính. An toàn trên không gian mạng. Tôn trọng bản quyền", 10, "ck1"], ["Phần mềm thiết kế đồ hoạ", 10, "ck1"],
+    ["Ngôn ngữ lập trình bậc cao và Python. Biến và lệnh gán", 10, "ck1"], ["Các lệnh vào ra đơn giản. Câu lệnh rẽ nhánh if", 10, "ck1"]
   ],
   "10-toan.js": [
     ["Hàm số", 15, "gk2 ck2"], ["Hàm số bậc hai", 21, "gk2 ck2"], ["Dấu của tam thức bậc hai", 18, "gk2 ck2"],
