@@ -119,12 +119,12 @@ const TRA = [
   ["ti1", "Ở máy tính dùng hệ điều hành DOS", "Gõ một câu lệnh viết đúng cú pháp", ["nguoi dung phai go cac lenh", "dos thieu tinh truc quan doi hoi nguoi dung phai nho cu phap"]],
   ["ti1", "Năm 1991, Linus Torvalds viết LINUX", "UNIX", ["co nguon goc tu he dieu hanh unix", "do linus torvalds viet vao nam 1991", "duoc phat trien tu nam 1969"]],
   ["ti1", "Nồi cơm điện tử có bộ vi xử lí", "Nồi chỉ làm vài việc định sẵn, máy tính phải chạy nhiều ứng dụng", ["chi lam mot viec khong thich hop voi cac thiet bi da nang"]],
-  ["ti1", "Một trường chọn phần mềm quản lí thư viện", "ĐSĐS", ["kho kiem soat nhung gi duoc", "co the kiem soat duoc ma nguon", "duoc cong dong phat trien theo chuan chung khong phu thuoc vao rieng ai"]],
+  ["ti1", "Một trường chọn phần mềm quản lí thư viện", "ĐSĐS", ["co the duoc ho tro", "kho kiem soat nhung gi duoc", "duoc cong dong phat trien theo chuan chung khong phu thuoc vao rieng ai"]],
   ["ti1", "có ghi “3,6 GHz”", "Mỗi giây đồng hồ xung tạo ra 3,6 tỉ xung", ["ghz 1 ti xung mot giay"]],
   ["ti1", "mất hết khi tắt máy tính", "RAM", ["khi tat may du lieu trong ram se bi xoa"]],
   ["ti1", "là của hãng Apple", "iCloud", ["apple voi icloud"]],
   ["ti1", "Vừa đăng kí xong một dịch vụ lưu trữ", "Một vùng nhớ trên máy chủ để cất tệp", ["se duoc cap mot khong gian nho truc tuyen"]],
-  ["ti1", "Hà là chủ của tệp KeHoach", "SĐĐS", ["quyen chinh sua la quyen cao nhat", "nguoi dung co the huy bo viec chia se nay"]],
+  ["ti1", "Hà là chủ của tệp KeHoach", "SĐĐS", ["quyen chinh sua la quyen cao nhat", "chinh sua xoa tao moi doi ten", "thay doi che do chia se"]],
   ["ti1", "Mục Quyền riêng tư", "Chọn những ai xem được bài mình đăng", ["nhung nguoi co the xem cac bai viet cua minh"]],
   ["ti1", "mọi thư đang có dấu quan trọng", "is:important", ["is important trong gmail"]],
   ["ti1", "Phong gán cho một thư trong Gmail", "Thư biến mất ở cả hai nhãn và ở hộp thư đến", ["thu do se bi xoa khoi moi nhan dinh kem cung nhu trong hop thu den"]],
@@ -138,32 +138,32 @@ const TRA = [
   ["ti2", "sửa ảnh thay cho Photoshop", "GIMP", ["photoshop cua adobe system gimp"]],
   ["ti2", "muốn ghi bản nhạc ra ổ đĩa", "Chỉ cần gọi dịch vụ ghi tệp có sẵn", ["cac ung dung muon ghi du lieu vao tep khong tu dieu khien may tinh"]],
   ["ti2", "chỉ có ở dạng mã máy", "Sai, vì người dùng không nhận được mã nguồn", ["phan mem duoc cung cap ca ma nguon"]],
-  ["ti2", "cần phần mềm chia ca cho lái xe", "Đặt một công ti viết phần mềm riêng cho hãng", ["duoc thiet ke chinh xac theo yeu cau ma con duoc bao hanh theo hop dong"]],
+  ["ti2", "cần phần mềm chia ca cho lái xe", "Đặt công ti phần mềm viết theo yêu cầu", ["duoc thiet ke chinh xac theo yeu cau ma con duoc bao hanh theo hop dong"]],
   ["ti2", "có ghi “27 inch”", "Đường chéo màn hình", ["do bang do dai duong cheo man hinh tinh theo inch"]],
   ["ti2", "in hoá đơn nhiều liên", "Máy in kim", ["chua co phuong phap nao tot hon khi phai in hoa don co nhieu lien"]],
   ["ti2", "từ ổ đĩa trực tuyến về cất trong điện thoại", "Tải xuống", ["co cho phep tai len tai xuong hay chia se"]],
-  ["ti2", "vừa mời các bạn cùng xem một tệp", "Mỗi bạn nhận được một bức thư báo tin", ["deu nhan duoc thu dien tu thong bao"]],
-  ["ti2", "Đi trại hè ở vùng núi", "Phải có kết nối mạng mới dùng được", ["mien la co ket noi internet"]],
+  ["ti2", "vừa chia sẻ một tệp trên Google Drive cho từng bạn", "Mở Gmail rồi bấm vào tệp trong thư báo tin", ["deu nhan duoc thu dien tu thong bao"]],
+  ["ti2", "Đi trại hè ở vùng núi", "Nơi cắm trại không có kết nối Internet", ["mien la co ket noi internet"]],
   ["ti2", "Đội bóng rổ của trường muốn có một trang", "Một Fanpage", ["fanpage la trang web tren facebook giup cac to chuc"]],
-  ["ti2", "Gmail tự gắn dấu quan trọng", "Người gửi và thư bạn hay mở, hay trả lời", ["cac dau hieu nhu nguoi gui va tan suat gui cho", "mot nguoi thu dien tu duoc mo va tra loi"]],
+  ["ti2", "Gmail tự gắn dấu quan trọng", "Ai gửi và thư nào bạn hay mở, hay trả lời", ["cac dau hieu nhu nguoi gui va tan suat gui cho", "mot nguoi thu dien tu duoc mo va tra loi"]],
   ["ti2", "Tìm “hoa ban” trên máy tìm kiếm", "Chọn mục Hình ảnh ở trang kết quả", ["tim kiem thong tin dang hinh anh tin tuc hay video"]],
-  ["ti2", "Mai quản lí hộp thư Gmail và trang", "ĐĐSS", ["nhan label de sap xep phan loai thu trong hop thu den", "nhan khac voi thu muc"]],
+  ["ti2", "Mai lo việc cho câu lạc bộ sách", "ĐĐSS", ["nhap tu khoa can tim va bo sung cum tu filetype pdf", "de thay doi trang thai quan trong khong quan trong cua thu dien tu do", "ai se nhin thay noi dong nay", "cac lua chon nguoi duoc xem bai viet"]],
   ["ti2", "máy tính của bạn đang có lỗi nặng", "Giả làm người hỗ trợ kĩ thuật", ["lua dao ho tro ki thuat"]],
   ["ti2", "tài khoản mạng xã hội của mình đã bị người khác chiếm", "Báo cho người thân và nhà cung cấp dịch vụ", ["thong bao kip thoi cho co quan chuc nang"]],
   ["ti2", "Nhà không ai đặt hàng", "Không chuyển, hỏi cả nhà rồi xem lại ứng dụng mua hàng", ["khong voi thanh toan ma chua xac minh"]],
-  ["ti2", "Hưng thấy quảng cáo tai nghe", "SĐĐĐ", ["lua dao qua website gia mao cac trang thuong mai dien tu pho bien", "mat khau dang nhap ma so otp tu nhung doi tuong"]],
+  ["ti2", "Hưng thấy quảng cáo tai nghe", "SSĐĐ", ["lua dao qua website gia mao cac trang thuong mai dien tu pho bien", "nguyen tac thu nhat hay cham lai", "nguyen tac thu hai kiem tra ngay"]],
   // ---- Tin học, câu riêng ----
   ["tir", "Muốn mở Google Docs", "Tài khoản Google", ["can co tai khoan google"]],
   ["tir", "có giấy phép GNU GPL", "ĐĐSĐ", ["quyen yeu cau tra phi cho viec chuyen giao do nhung phai thong bao ro rang ve ban quyen goc", "chi ro cac thanh phan duoc thay doi", "cung phai la phan mem nguon mo theo gpl"]],
   ["tir", "lấy trước từ bộ nhớ trong", "Bộ nhớ đệm", ["bo nho dem la mot bo nho nho chua du lieu duoc nap truoc tu bo nho trong"]],
   ["tir", "Mua tai nghe bluetooth về", "Ghép đôi điện thoại với tai nghe", ["voi thiet bi do de trao", "doi tham so ket noi", "trong khoang cach gan duoi 10 m"]],
   ["tir", "Ngồi ở máy tính của thư viện", "Đăng nhập bằng tài khoản của mình", ["dang nhap bang tai khoan google"]],
-  ["tir", "Tú chuyển trường", "Gỡ Tú khỏi danh sách được mở tệp", ["nguoi dung co the huy bo viec chia se nay"]],
-  ["tir", "KHÔNG giúp tìm lại nhanh", "Đổi ảnh đại diện của tài khoản", ["giup em tiet kiem thoi gian khi tim kiem lai cac thu"]],
+  ["tir", "Tú chuyển trường", "Bỏ quyền xem, quyền sửa đã cấp cho Tú", ["nguoi dung co the huy bo viec chia se nay"]],
+  ["tir", "KHÔNG giúp tìm lại nhanh", "Đánh dấu tất cả thư là đã đọc", ["giup em tiet kiem thoi gian khi tim kiem lai cac thu"]],
   ["tir", "Nga tìm một quán cà phê sách", "“Góc Nhỏ” cà phê sách", ["dat tu khoa can tim trong dau nhay kep la mot trong nhung cach thong dung"]],
   ["tir", "dùng mạng xã hội đúng cách", "Hoa chia sẻ tin từ trang chính thức của tỉnh", ["chia se thong tin chinh thong"]],
   ["tir", "Trang đăng một câu nặng lời", "Có người đã kịp xem, chụp lại rồi gửi tiếp", ["moi tin nhan hinh anh va video dang tai len mang deu co the thu hoi"]],
-  ["tir", "Một người gọi video", "Chưa chuyển; gọi lại số quen của bạn; hỏi bố mẹ", ["hay tim kiem loi khuyen tu nguoi hieu biet"]],
+  ["tir", "Một người gọi video", "Chưa chuyển; tự bấm số Minh vẫn dùng; hỏi bố mẹ", ["hay tim kiem loi khuyen tu nguoi hieu biet"]],
   ["tir", "Bánh dở, bán làm gì", "Cảm ơn bạn. Bánh chưa ngon ở chỗ nào để nhóm sửa?", ["moi hanh vi moi bieu cam moi ngon tu khi dua len mang xa hoi"]],
   // ---- Công nghệ, Đề 1 ----
   ["cn1", "do ngành cơ khí chế tạo làm ra", "Trục và bánh răng của máy xay gạo", ["phan lon san pham cua nganh co khi che tao la cac chi tiet may"]],
@@ -219,7 +219,7 @@ const TRA = [
 const BUOC_TIM = [/^Mở trang máy tìm kiếm/, /biểu tượng micro/, /^Bà đọc/, /^Xem chữ vừa hiện/, /danh sách kết quả/];
 const BUOC_DUC = [/^Đặt mẫu vào hòm/, /^Rút mẫu/, /^Rót gang/, /^Đợi gang nguội/, /^Phá khuôn/];
 const BUOC_DL = [/^Cảm biến đo/, /lưu lại và phân tích/, /dự đoán/, /^Thợ thay/];
-const QUYEN = { "viết": "chỉnh sửa", "góp ý": "nhận xét", "đọc": "chỉ xem" };
+const QUYEN = { "tự sửa lỗi": "chỉnh sửa", "ghi góp ý": "nhận xét", "đọc": "chỉ xem" };
 const HO_TRO = [/đặt phôi/, /lấy chi tiết/], CHUC_NANG = [/sơn phủ/, /hàn/, /lắp ráp/];
 const SACH_CO = {
   tin: ["khoi dong cong cu tim kiem", "nhay chuot vao bieu tuong micro canh o nhap tu khoa", "tu khoa duoc tu dong dien sau khi doc", "quyen duoc nhan xet tuc la duoc xem va nhan xet",
@@ -353,37 +353,41 @@ const xetY = (q, luat) => q.o.map((o) => { const [r, f] = mot(luat.filter(([r]) 
 const theoBuoc = (q, B) => { assert.equal(q.o.length, B.length, "đủ các bước"); return B.map((r) => mot(q.o.filter((o) => r.test(o)), "ô của bước " + r)); };
 // thang chấm có “mỗi … 0,25 điểm”: số ý × 0,25 bằng điểm của dòng
 const moiY = (q, ...SO) => { const d = q.rubric.filter((r) => /mỗi [^()]*0,25 điểm/.test(r.c)); assert.equal(d.length, SO.length, "số dòng thang chấm chia theo ý"); d.forEach((r, i) => assert.equal(r.p, SO[i] * 0.25, "điểm của dòng “" + r.c.slice(0, 40) + "”")); };
-const BO_XU_LI = ["Bộ số học và lôgic", "Bộ điều khiển"], VIEC_KHOI = { "Bộ điều khiển": /^Điều phối các bộ phận/, "Bộ số học và lôgic": /^Cộng, trừ, so sánh/, "Bộ nhớ ngoài": /^Cất dữ liệu lâu dài/, "Thiết bị vào": /^Nhận dữ liệu từ bàn phím/ };
+const BO_XU_LI = ["Bộ số học và lôgic", "Bộ điều khiển"], VIEC_KHOI = { "Bộ điều khiển": /^Điều phối các bộ phận/, "Bộ số học và lôgic": /^Cộng, trừ, so sánh/, "Thiết bị ra": /^Đưa kết quả tính được ra màn hình/, "Thiết bị vào": /^Nhận dữ liệu từ bàn phím/ };
 const DUONG_DU_LIEU = ["Bộ nhớ ngoài → Bộ nhớ trong", "Bộ nhớ trong → Bộ nhớ ngoài", "Bộ nhớ trong → Bộ xử lí", "Bộ xử lí → Bộ nhớ trong", "Bộ xử lí → Thiết bị ra", "Thiết bị vào → Bộ xử lí"];
 // màu, thử đập búa, khối lượng riêng (g/cm³) của gang xám, đồng (Bài 4)
 const VAT_LIEU = { gang: { mau: "xám", dap: "vỡ", D: [6.8, 7.4] }, "đồng": { mau: "đỏ", dap: "bẹp", D: [8.7, 9] } }, GANG_C = 2.14;
 const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => (q.type === "tf4" ? [...dung].map((k) => k === "Đ") : luaChon(q, dung)) })).concat([
   // ---- Tin học, Đề 1 ----
-  { id: "ti1", has: "phần mềm văn phòng cho 40 máy tính", right: (q) => { const [n_] = so(q.q, "phần mềm văn phòng cho # máy tính"), [g] = so(q.q, "mỗi máy một giấy phép giá # triệu đồng"), [p] = so(q.q, "chỉ trả # triệu đồng phí chuyển giao"); assert.ok(/số liệu tự đặt/.test(q.q)); return n_ * g - p; } },
+  { id: "ti1", has: "phần mềm văn phòng cho 40 máy tính", right: (q) => { const [n_, k] = so(q.q, "phần mềm văn phòng cho # máy tính, năm sau thêm # máy nữa"), [g] = so(q.q, "mỗi máy một giấy phép giá # triệu đồng"), [p] = so(q.q, "cài đặt và hướng dẫn một lần hết # triệu đồng"); assert.ok(/số liệu tự đặt/.test(q.q) && /Tính cả hai năm/.test(q.q)); return (n_ + k) * g - p; } },
   { id: "ti1", has: "Hình vẽ sơ đồ khối của máy tính", right: (q) => { const { khoi, mui } = docKhoi(q.svg, "sơ đồ máy tính"), xl = mot(khoi.filter((k) => k.chua.length), "khối chứa khối khác"), con = xl.chua.map((k) => k.ten); assert.equal(xl.ten, "Bộ xử lí"); assert.deepEqual(mui.map((m) => m.tu + " → " + m.den).sort(), DUONG_DU_LIEU);
     const thieu = mot(BO_XU_LI.filter((t) => !con.includes(t)), "phần còn thiếu của bộ xử lí"); assert.deepEqual(con.sort(), ["(?)", ...BO_XU_LI.filter((t) => t !== thieu)]); coX(q, thieu.toLowerCase()); return xet(q, Object.keys(VIEC_KHOI).map((k) => [VIEC_KHOI[k], () => k === thieu])); } },
   { id: "ti1", has: "có ba đầu vào x, y, z", right: (q) => { const m = docMach(q.svg, "mạch lôgic ba đầu vào"), f = docBieuThuc(/R = (.*?)\. /.exec(q.x)[1]), B = boGiaTri(m.vao); assert.deepEqual([m.vao, m.cong], [["x", "y", "z"], ["AND", "NOT", "OR"]]); assert.ok(B.every((g) => f(g) === m.ham(g)), "biểu thức ở lời giải đúng với hình"); return B.filter((g) => m.ham(g)).length; } },
   { id: "ti1", has: "được in ở độ phân giải 300 dpi", right: (q) => { const [n_, d] = so(q.q, "rộng # điểm ảnh được in ở độ phân giải # dpi"), [i] = so(q.q, "1 inch = # cm"); assert.equal(i, 2.54); return (n_ / d) * i; } },
   { id: "ti1", has: "Video của nhóm nặng 900 MB", right: (q) => { const [m] = so(q.q, "nặng # MB"), [v] = so(q.q, "gửi đi được # megabit mỗi giây"), [b] = so(q.q, "1 byte = # bit"); assert.equal(b, 8); return (m * b) / v / 60; } },
-  { id: "ti1", has: "Hình vẽ cây thư mục của Bình", right: (q) => { const c = docCay(q.svg, "cây thư mục"), trong_ = (t) => (t === c.goc ? Object.values(c.con).flat() : c.con[t]).slice().sort().join(", "); assert.deepEqual([...q.o].sort(), [c.goc, ...Object.keys(c.con)].sort(), "mỗi lựa chọn là một thư mục trong hình");
-    const nop = Object.values(c.con).flat().filter((t) => /^BaiNop/.test(t)).sort(); assert.ok(nop.length === 2 && /hai bài đã nộp/.test(q.q)); return mot(q.o.filter((o) => trong_(o) === nop.join(", ")), "thư mục chỉ chứa hai bài đã nộp"); } },
-  { id: "ti1", has: "Hộp thư của Lan có 120 thư", right: (q) => { const [t] = so(q.q, "Hộp thư của Lan có # thư"), [a, b, c] = so(q.q, "nhãn “Học tập” cho # thư, nhãn “Gia đình” cho # thư, trong đó có # thư được gán cùng lúc hai nhãn"); assert.ok(c < Math.min(a, b) && /không dùng nhãn nào khác/.test(q.q)); return t - (a + b - c); } },
+  { id: "ti1", has: "Hình vẽ cây thư mục của Bình", right: (q) => { const c = docCay(q.svg, "cây thư mục"), nop = Object.values(c.con).flat().filter((t) => /^BaiNop/.test(t)).sort(); assert.ok(nop.length === 2 && /xem được hai bài đã nộp mà không thấy bản nháp và nhật kí/.test(q.q));
+    // làm theo từng lựa chọn (chuyển một tệp sang thư mục khác, rồi chia sẻ các thư mục) → các tệp cô giáo xem được
+    const xem = (o) => { const [, tep, den, cs] = /^(?:Chuyển (\S+) sang (\S+)|Không chuyển tệp nào), chia sẻ (.+)$/.exec(o), con = Object.fromEntries(Object.entries(c.con).map(([k, v]) => [k, v.filter((t) => t !== tep)])); if (tep) { assert.ok(con[den] && Object.values(c.con).flat().includes(tep), "tệp, thư mục có trong hình: " + o); con[den].push(tep); }
+      return cs.split(" và ").flatMap((t) => { assert.ok(t === c.goc || con[t], "thư mục có trong hình: " + t); return t === c.goc ? Object.values(con).flat() : con[t]; }).sort().join(", "); }; return mot(q.o.filter((o) => xem(o) === nop.join(", ")), "cách làm chỉ cho xem hai bài đã nộp"); } },
+  { id: "ti1", has: "Hộp thư của Lan có 130 thư", right: (q) => { const [t] = so(q.q, "Hộp thư của Lan có # thư"), [a, b, c] = so(q.q, "“Học tập” gán cho # thư, “Gia đình” gán cho # thư, trong đó có # thư mang cùng lúc hai nhãn"); assert.ok(c < Math.min(a, b) && /chỉ dùng hai nhãn/.test(q.q) && /xoá nhãn “Gia đình” \(chỉ xoá nhãn, thư vẫn còn\)/.test(q.q)); return t - (a + b - c) + (b - c); } },
   { id: "ti1", has: "Mẹ bạn nhận được tin nhắn", essay: (q) => { const [a] = so(q.q, "Chuyển trước # đồng phí vận chuyển"), [b] = so(q.q, "dù # đồng nhỏ hơn giá chiếc xe"), [c] = so(q.x, "chuyển xong là mất # đồng"), [d] = so(q.x, "rồi đòi chuyển # đồng"); assert.ok(a === b && a === c && a === d, "số tiền ghi giống nhau"); moiY(q, 2, 2, 2); assert.ok(/không tham gia/.test(q.x) && /nộp phí rồi mới giao/.test(q.x), "bài gợi ý nêu hai dấu hiệu"); } },
   // ---- Tin học, Đề 2 ----
   { id: "ti2", has: "Bảng trong hình ghi thông số của hai máy tính", right: (q) => { const C = theoCot(docBang(q.svg, "bảng hai máy tính")), M_ = (t) => { const m = C["Máy " + t], o = /^(HDD|SSD), (\d+) (GB|TB)$/.exec(m["Ổ lưu trữ"]); return { ghz: so(m["Bộ xử lí"], "# GHz")[0], loi: so(m["Bộ xử lí"], "GHz, # lõi")[0], ram: so(m.RAM, "# GB")[0], ssd: o[1] === "SSD", o: +o[2] * (o[3] === "TB" ? 1024 : 1) }; };
     assert.equal(M_("A").ghz, M_("B").ghz, "hai máy cùng tần số"); return xetY(q, [[/^Máy (\w) có nhiều đơn vị xử lí hơn máy (\w)\.$/, (m) => M_(m[1]).loi > M_(m[2]).loi], [/^Máy (\w) có bộ nhớ trong lớn hơn máy (\w)\.$/, (m) => M_(m[1]).ram > M_(m[2]).ram], [/^Máy (\w) đọc tệp trong ổ lưu trữ nhanh hơn máy (\w)\.$/, (m) => M_(m[1]).ssd && !M_(m[2]).ssd], [/^Máy (\w) cất được nhiều tệp lâu dài hơn máy (\w)\.$/, (m) => M_(m[1]).o > M_(m[2]).o]]); } },
   { id: "ti2", has: "Cộng hai số nhị phân", right: (q) => { const [, a, b] = /số nhị phân ([01]+) và ([01]+) rồi/.exec(q.q), t = parseInt(a, 2) + parseInt(b, 2); coX(q, "được " + t.toString(2) + ",", `= ${parseInt(a, 2)}, số ${b}`, `= ${parseInt(b, 2)}.`, `${parseInt(a, 2)} + ${parseInt(b, 2)}`); return t; } },
-  { id: "ti2", has: "có một cổng XOR và một cổng AND", right: (q) => { const m = docMach(q.svg, "mạch XOR, AND"), B = boGiaTri(m.vao); assert.deepEqual([m.vao, m.cong], [["a", "b", "c"], ["AND", "XOR"]]); return xet(q, [[/^a (khác|giống) b và c = ([01])$/, (k) => B.every((g) => m.ham(g) === +((k[1] === "khác") === (g.a !== g.b) && g.c === +k[2]))]]); } },
+  { id: "ti2", has: "Cho mạch lôgic như hình", right: (q) => { const m = docMach(q.svg, "mạch XOR, AND"), B = boGiaTri(m.vao); assert.deepEqual([m.vao, m.cong], [["a", "b", "c"], ["AND", "XOR"]]); return xet(q, [[/^a (khác|giống) b và c = ([01])$/, (k) => B.every((g) => m.ham(g) === +((k[1] === "khác") === (g.a !== g.b) && g.c === +k[2]))]]); } },
   { id: "ti2", has: "Ổ đĩa trực tuyến miễn phí của Mai", right: (q) => { const [t, d] = so(q.q, "có # GB, đã dùng # GB"), [v] = so(q.q, "mỗi video # MB"), [k] = so(q.q, "1 GB = # MB"), x = Math.round((t - d) * k * 1e6) / 1e6; assert.equal(k, 1024); coX(q, vn(x) + " (MB)", "≈ " + vn(x / v, 2)); return Math.floor(x / v); } },
-  { id: "ti2", has: "Nhóm trưởng để bài thuyết trình trên Google Drive", right: (q) => { const [, a, b, c] = /hai bạn cùng (viết) nội dung, cô giáo chỉ (góp ý), các lớp khác chỉ (đọc)\./.exec(q.q); return luaChon(q, `Hai bạn: ${QUYEN[a]}; cô giáo: ${QUYEN[b]}; lớp khác: ${QUYEN[c]}`); } },
+  { id: "ti2", has: "Nhóm trưởng để bài thuyết trình trên Google Drive", right: (q) => { const [, a, b, c] = /cô giáo (tự sửa lỗi) ngay trong bài, nhóm phản biện chỉ (ghi góp ý) bên lề, các lớp khác chỉ (đọc)\./.exec(q.q); return luaChon(q, `Cô giáo: ${QUYEN[a]}; phản biện: ${QUYEN[b]}; lớp khác: ${QUYEN[c]}`); } },
   { id: "ti2", has: "tìm cách nấu canh cua bằng giọng nói", right: (q) => theoBuoc(q, BUOC_TIM) },
   { id: "ti2", has: "Nhóm chat của lớp bạn vừa có hai bài đăng", essay: (q) => { moiY(q, 2, 2, 2); coThang(q, "lành mạnh", "trách nhiệm", "tôn trọng, tuân thủ pháp luật"); coX(q, "vi phạm quy tắc lành mạnh", "vi phạm quy tắc trách nhiệm"); assert.ok(q.q.includes("bốn quy tắc ứng xử: tôn trọng, tuân thủ pháp luật; lành mạnh; an toàn, bảo mật thông tin; trách nhiệm."), "bốn quy tắc đúng tên ở sách"); const c = / c\) (.*)$/.exec(q.x)[1].split(/(?<=[.!?]) /); assert.ok(c.length >= 2 && c.length <= 4, "lời nhắn gợi ý ngắn"); } },
   // ---- Tin học, câu riêng ----
   { id: "tir", has: "Máy in laser in được 20 trang mỗi phút", right: (q) => { const [v] = so(q.q, "in được # trang mỗi phút"), [n_, t] = so(q.q, "in đề cho # học sinh, mỗi đề gồm # tờ in hai mặt"); return (n_ * t * 2) / v; } },
   { id: "tir", has: "Đèn mắc nối tiếp với hai rơ le", right: (q) => { const loai = Object.fromEntries([...q.q.matchAll(/(K\d) loại (thường đóng|thường mở)/g)].map((m) => [m[1], m[2]])), sang = (g) => +Object.keys(loai).every((k) => (loai[k] === "thường đóng" ? g[k] === 0 : g[k] === 1)), B = boGiaTri(Object.keys(loai)), f = docBieuThuc(/Mạch này tính (.*?)\.$/.exec(q.x)[1]);
     assert.ok(/được cấp điện là 1, không được cấp điện là 0/.test(q.q) && B.length === 4 && B.every((g) => f(g) === sang(g)), "biểu thức ở lời giải đúng với mạch"); return xet(q, [[/^K1 = ([01]) và K2 = ([01])$/, (m) => sang({ K1: +m[1], K2: +m[2] }) === 1]]); } },
-  { id: "tir", has: "Bảng ghi cài đặt trang cá nhân của Khôi", right: (q) => { const C = theoCot(docBang(q.svg, "bảng quyền riêng tư"))["Ai được làm"], la = (viec) => { assert.ok(["Công khai", "Bạn bè", "Chỉ mình tôi"].includes(C[viec]), "mức của việc “" + viec + "”"); return C[viec] === "Công khai"; }; assert.ok(/người lạ, chưa kết bạn/.test(q.q));
-    return xet(q, [[/^Đọc những bài Khôi đăng sắp tới$/, () => la("Xem bài đăng sắp tới")], [/^Đăng bài lên trang cá nhân của Khôi$/, () => la("Đăng bài lên trang cá nhân")], [/^Nhắn tin làm quen với Khôi$/, () => la("Nhắn tin cho Khôi")], [/^Xem Khôi có những bạn bè nào$/, () => la("Xem danh sách bạn bè")]]); } },
+  { id: "tir", has: "Bảng ghi cài đặt trang cá nhân của Khôi", right: (q) => { const C = theoCot(docBang(q.svg, "bảng quyền riêng tư"))["Ai được làm"]; assert.ok(Object.values(C).every((m) => ["Công khai", "Bạn bè", "Chỉ mình tôi"].includes(m)), "mức của từng mục"); assert.ok(/người lạ cũng nhắn tin được cho mình, còn những bài sẽ đăng thì chỉ bạn bè xem được/.test(q.q));
+    // điều Khôi muốn → mức cần đặt; mục nào đang khác mức đó thì phải đổi
+    const CAN = { "Nhắn tin cho Khôi": "Công khai", "Xem bài sẽ đăng": "Bạn bè" }, MUC = { "xem bài": "Xem bài sẽ đăng", "nhắn tin": "Nhắn tin cho Khôi", "đăng bài": "Đăng bài lên trang cá nhân" }, doi = Object.keys(CAN).filter((k) => C[k] !== CAN[k]).sort().join(", ");
+    return mot(q.o.filter((o) => o.toLowerCase().replace(/^chỉ /, "").split(" và ").map((s) => { const m = MUC[s.replace(/^mục /, "")]; assert.ok(m in C, "mục có trong bảng: " + s); return m; }).sort().join(", ") === doi), "các mục phải đổi"); } },
   // ---- Công nghệ, Đề 1 ----
   { id: "cn1", has: "Khoan bằng khoan tay, mỗi tấm thép", right: (q) => { const [a] = so(q.q, "mỗi tấm thép mất # phút"), [b] = so(q.q, "mỗi tấm chỉ mất # giây"), [n_] = so(q.q, "Khoan # tấm bằng máy"); return (n_ * (a - b / 60)) / 60; } },
   { id: "cn1", has: "hợp kim nào là gang", right: (q) => { coX(q, vn(GANG_C) + "% carbon"); return xet(q, [[/^Loại có (\S+)% carbon$/, (m) => val(m[1]) > GANG_C]]); } },
@@ -457,13 +461,13 @@ MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has
 {
   const hinh = (has) => mot(MON.flatMap((m) => m.kho).filter((q) => q.q.includes(has)), has).svg, doi = (s, a, b) => { assert.ok(s.includes(a), "hình thử không có “" + a + "”"); return s.replace(a, b); };
   const doiNhan = (s, a, b) => doi(doi(doi(s, ">" + a + "<", ">§<"), ">" + b + "<", ">" + a + "<"), ">§<", ">" + b + "<");
-  const mt = hinh("Hình vẽ sơ đồ khối của máy tính"), m1 = hinh("có ba đầu vào x, y, z"), m2 = hinh("có một cổng XOR và một cổng AND"), ct = hinh("Hình vẽ cây thư mục của Bình"), hn = hinh("Hình vẽ mặt cắt hai tấm thép"), tb = hinh("Hình vẽ một trục bậc"), ld = hinh("Đường kính trục còn lớn hơn bản vẽ"), sd = hinh("tỉ lệ bị loại ở hai lần kiểm tra"), nd = hinh("Hệ thống giám sát ghi nhiệt độ");
+  const mt = hinh("Hình vẽ sơ đồ khối của máy tính"), m1 = hinh("có ba đầu vào x, y, z"), m2 = hinh("Cho mạch lôgic như hình"), ct = hinh("Hình vẽ cây thư mục của Bình"), hn = hinh("Hình vẽ mặt cắt hai tấm thép"), tb = hinh("Hình vẽ một trục bậc"), ld = hinh("Đường kính trục còn lớn hơn bản vẽ"), sd = hinh("tỉ lệ bị loại ở hai lần kiểm tra"), nd = hinh("Hệ thống giám sát ghi nhiệt độ");
   assert.ok(docKhoi(doiNhan(mt, "vào", "ra"), "thử").mui.some((m) => m.tu === "Thiết bị ra" && m.den === "Bộ xử lí")); assert.throws(() => docKhoi(doi(mt, 'x2="90" y2="66"', 'x2="84" y2="66"'), "thử"), /đường nối vào đầu mũi tên/); assert.throws(() => docKhoi(doi(mt, 'points="98,66 90,62 90,70"', 'points="98,66 90,58 90,74"') + '<line x1="0" y1="0" x2="1" y2="1" stroke="ink"/>', "thử"), /đường nối nào cũng có một đầu mũi tên/);
   assert.equal(docKhoi(doiNhan(ld, "(1)", "(2)"), "thử").mui.find((m) => m.nhan === "(1)").den, "Phế phẩm"); assert.throws(() => docKhoi(doi(ld, '<text x="110" y="94"', '<text x="40" y="60"'), "thử"), /đứng cạnh một mũi tên/);
   assert.deepEqual(docDoc(doiNhan(sd, "500 phôi", "Gia công tạo hình"), "thử").slice(0, 3), ["Gia công tạo hình", "Kiểm tra lần 1: loại 4%", "500 phôi"]); assert.throws(() => docDoc(doi(sd, '<rect x="10" y="51"', '<rect x="4" y="51"'), "thử"), /thẳng hàng|tràn|mũi tên/);
   assert.equal(docMach(m1, "thử").ham({ x: 0, y: 0, z: 1 }), 0); assert.equal(docMach(doiNhan(m1, "x", "z"), "thử").ham({ x: 0, y: 0, z: 1 }), 1); assert.throws(() => docMach(m1.replace(/<circle[^>]*>/, ""), "thử"), /vòng tròn của cổng NOT/); assert.throws(() => docMach(m2.replace(/<path d="M 92 [^>]*>/, ""), "thử"), /chân cổng có dây nối/); assert.throws(() => docMach(doi(m2, 'x2="184" y2="52.5"', 'x2="184" y2="50"'), "thử"), /dây nối|đầu dây|nối đủ/);
   assert.equal(docBieuThuc("(a XOR b) AND c")({ a: 1, b: 0, c: 1 }), 1); assert.equal(docBieuThuc("NOT a OR b")({ a: 1, b: 0 }), 0); assert.throws(() => docBieuThuc("(a AND b")({ a: 1, b: 1 }), /thiếu ngoặc/);
-  assert.deepEqual(docCay(doiNhan(ct, "Dot1", "Dot2"), "thử").con.Dot2, ["BaiNop1", "BaiNop2"]); assert.throws(() => docCay(doi(ct, 'x1="26" y1="58" x2="50"', 'x1="26" y1="58" x2="44"'), "thử"), /nhánh của thư mục con/);
+  assert.deepEqual(docCay(doiNhan(ct, "Thang9", "Rieng"), "thử").con.Rieng, ["BaiNop1"]); assert.throws(() => docCay(doi(ct, 'x1="26" y1="58" x2="50"', 'x1="26" y1="58" x2="44"'), "thử"), /nhánh của thư mục con/);
   assert.equal(docHan(doi(hn, 'x="50" y="104" width="200"', 'x="137" y="104" width="113"'), "thử"), "góc"); assert.equal(docHan(doi(hn, 'x="137" y="14" width="26" height="90"', 'x="137" y="78" width="160" height="26"'), "thử"), "chồng"); assert.throws(() => docHan(doi(hn, 'x="137" y="14" width="26" height="90"', 'x="137" y="14" width="26" height="80"'), "thử"), /đặt lên mặt tấm nằm/);
   assert.throws(() => docTrucBac(doi(tb, ">Ø40<", ">Ø45<"), "thử"), /khớp hình vẽ/); assert.throws(() => docTrucBac(doiNhan(tb, "30", "50"), "thử"), /khớp hình vẽ/);
   assert.equal(docBang(doi(nd, ">82<", ">62<"), "thử")[4][2], "62"); assert.throws(() => chuHinh(doi(nd, ">Máy 1<", ">Nhiệt độ ổ trục máy 1<"), "thử"), /tràn|đè/);
@@ -689,7 +693,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   const tim = (has) => mot(MON.flatMap((m) => m.kho).filter((q) => q.q.includes(has)), has), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, TI.M, CN.M), (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
   const ra = tim("mất hết khi tắt máy tính"), bt = tim("đưa chi tiết từ máy này sang máy kế tiếp"), xep = tim("nắp cống bằng gang trong khuôn cát");
-  assert.deepEqual(thuLo([tim("Hộp thư của Lan có 120 thư"), gia(ra, "Số thư còn lại là 57 thư.")]), ["57 thư"]);
+  assert.deepEqual(thuLo([tim("Hộp thư của Lan có 130 thư"), gia(ra, "Số thư còn lại là 85 thư.")]), ["85 thư"]);
   assert.deepEqual(thuLo([tim("Một giá đỡ có thể tích 500 cm³"), gia(bt, "Chi tiết nhẹ đi = 2,55 kg.")]), ["2,55 kg"]);
   assert.deepEqual(thuLo([tim("Một giá đỡ có thể tích 500 cm³"), gia(bt, "Băng tải dài = 2,55 mm.")]), []);
   assert.deepEqual(thuLo([tim("là của hãng Apple"), gia(ra, "Ảnh cất ở iCloud thì không mất.")]), ["icloud"]);
