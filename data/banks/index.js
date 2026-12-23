@@ -3483,6 +3483,14 @@ window.ONTAP_SEED_BANKS = [
   /* Sinh học 11 · Kiểm tra cuối năm (Kết nối tri thức, Sinh học 11, Bài 14–29: ôn Chương 2, 3; trọng tâm Chương 4 Sinh sản ở sinh vật và Chương 5, Bài 24–29; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 25 hay Bài 27, không có Chương 5: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (chủ đề Bài 28–29). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 10 câu, ba chủ đề mới (Bài 24–25, Bài 27, Bài 28–29; tên Bài 28–29 rút gọn cho vừa mã đề Ôn chủ đề) 6 – 6 – 3 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Sinh sản ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "sinhhoc11-ck2-de1", title: "Sinh học 11 · Cuối năm · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
   { id: "sinhhoc11-ck2-de2", title: "Sinh học 11 · Cuối năm · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  /* Sinh học, GDKT&PL 11 · Kiểm tra cuối học kì I (Kết nối tri thức; Sinh học Bài 1–13 trừ bài thực hành, GDKT&PL Bài 1–8; Phiên N11-ck1-sinhhoc-ktpl) */
+  { id: "sinhhoc11-ck1-de1", title: "Sinh học 11 · Cuối kì I · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-ck1-de2", title: "Sinh học 11 · Cuối kì I · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-ck1-ngau-nhien", title: "Sinh học 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
+    pool: { from: ["sinhhoc11-ck1-de1", "sinhhoc11-ck1-de2"], matrix: {
+      "Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật": [1, 1, 1], "Quang hợp ở thực vật. Hô hấp ở thực vật": [2, 1, 1],
+      "Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật": [2, 2, 1], "Tuần hoàn ở động vật": [2, 2, 2],
+      "Miễn dịch ở người và động vật": [2, 1, 1], "Bài tiết và cân bằng nội môi": [1, 1, 1] } } },
   { id: "sinhhoc11-ck2-ngau-nhien", title: "Sinh học 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
     pool: { from: ["sinhhoc11-ck2-de1", "sinhhoc11-ck2-de2"], matrix: {
       "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật": [1, 0, 0], "Cảm ứng ở động vật": [1, 1, 1], "Tập tính ở động vật": [1, 1, 1],
@@ -3498,6 +3506,13 @@ window.ONTAP_SEED_BANKS = [
   /* GDKT&PL 11 · Kiểm tra cuối năm (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Bài 9–21: ôn Bài 9–14; trọng tâm Bài 15–21; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của GDKT&PL 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 18, Bài 19 hay bắt đầu từ Bài 13: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 5 câu riêng (Bài 15, Bài 16). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 15, Bài 16 mỗi bài 4 câu, Chủ đề 9 (Bài 17–21, theo tên chủ đề của sách) 10 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "ktpl11-ck2-de1", title: "GDKT&PL 11 · Cuối năm · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
   { id: "ktpl11-ck2-de2", title: "GDKT&PL 11 · Cuối năm · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-ck1-de1", title: "GDKT&PL 11 · Cuối kì I · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-ck1-de2", title: "GDKT&PL 11 · Cuối kì I · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-ck1-ngau-nhien", title: "GDKT&PL 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
+    pool: { from: ["ktpl11-ck1-de1", "ktpl11-ck1-de2"], matrix: {
+      "Cạnh tranh, cung – cầu trong nền kinh tế thị trường": [2, 1, 1], "Lạm phát, thất nghiệp": [2, 1, 1],
+      "Thị trường lao động và việc làm": [1, 2, 1], "Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh": [2, 1, 1],
+      "Đạo đức kinh doanh": [1, 2, 1], "Văn hoá tiêu dùng": [2, 1, 2] } } },
   { id: "ktpl11-ck2-ngau-nhien", title: "GDKT&PL 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
     pool: { from: ["ktpl11-ck2-de1", "ktpl11-ck2-de2"], matrix: {
       "Quyền bình đẳng trước pháp luật. Bình đẳng giới": [1, 0, 1], "Quyền bình đẳng giữa các dân tộc, tôn giáo": [1, 1, 0],
@@ -4189,7 +4204,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Quyền bình đẳng trước pháp luật. Bình đẳng giới", 18, "gk2 ck2"], ["Quyền bình đẳng giữa các dân tộc, tôn giáo", 18, "gk2 ck2"],
     ["Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", 14, "gk2 ck2"],
     ["Quyền và nghĩa vụ của công dân về bầu cử và ứng cử", 13, "gk2 ck2"], ["Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo", 10, "ck2"],
-    ["Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc", 10, "ck2"], ["Một số quyền tự do cơ bản của công dân", 20, "ck2"]
+    ["Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc", 10, "ck2"], ["Một số quyền tự do cơ bản của công dân", 20, "ck2"],
+    ["Cạnh tranh, cung – cầu trong nền kinh tế thị trường", 10, "ck1"], ["Lạm phát, thất nghiệp", 10, "ck1"],
+    ["Thị trường lao động và việc làm", 10, "ck1"], ["Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh", 10, "ck1"],
+    ["Đạo đức kinh doanh", 10, "ck1"], ["Văn hoá tiêu dùng", 10, "ck1"]
   ],
   "11-lichsu.js": [
     ["Quá trình xâm lược và cai trị của thực dân ở Đông Nam Á", 12, "gk2"], ["Hành trình đi đến độc lập dân tộc ở Đông Nam Á", 12, "gk2"],
@@ -4202,7 +4220,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", 12, "gk2 ck2"], ["Cảm ứng ở động vật", 19, "gk2 ck2"],
     ["Tập tính ở động vật", 16, "gk2 ck2"], ["Sinh trưởng và phát triển ở sinh vật", 22, "gk2 ck2"],
     ["Khái quát về sinh sản ở sinh vật. Sinh sản ở thực vật", 12, "ck2"], ["Sinh sản ở động vật", 11, "ck2"],
-    ["Mối quan hệ giữa các quá trình sinh lí. Ngành nghề liên quan", 10, "ck2"]
+    ["Mối quan hệ giữa các quá trình sinh lí. Ngành nghề liên quan", 10, "ck2"],
+    ["Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật", 10, "ck1"], ["Quang hợp ở thực vật. Hô hấp ở thực vật", 11, "ck1"],
+    ["Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật", 10, "ck1"], ["Tuần hoàn ở động vật", 12, "ck1"],
+    ["Miễn dịch ở người và động vật", 11, "ck1"], ["Bài tiết và cân bằng nội môi", 10, "ck1"]
   ],
   "11-ta.js": [
     ["Pronunciation", 25, "ck1 gk2 ck2"], ["Unit 6 · Preserving Our Heritage", 18, "gk2 ck2"],
