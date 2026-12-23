@@ -234,7 +234,6 @@ const hopChu = (t) => { const w = rong(t), x0 = t.anchor === "middle" ? t.at[0] 
 const tamChu = (t) => { const h = hopChu(t); return [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2]; };
 const subv = (p, q) => [p[0] - q[0], p[1] - q[1]];
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
 const khoangDoan = (p, a, b) => { const v = subv(b, a), w = subv(p, a), L2 = v[0] ** 2 + v[1] ** 2, t = L2 ? Math.max(0, Math.min(1, (v[0] * w[0] + v[1] * w[1]) / L2)) : 0; return dist(p, [a[0] + t * v[0], a[1] + t * v[1]]); };
 // mọi chữ trong hình cỡ từ 13 trở lên, nằm trọn trong khung, không đè lên nhau
 const chuHinh = (svg, ten) => {
@@ -421,7 +420,6 @@ const dem2 = (n, f) => { let d = 0; for (let x = 0; x <= n; x++) for (let y = 0;
 /* ---------- kiểm tra từng câu ---------- */
 const hinhDaDoc = new Set();
 const doc = (q, ham, ...a) => { hinhDaDoc.add(q.svg); return ham(q.svg, ...a); };
-const cacSo = (s) => (String(s).match(/−?\d+(?:,\d+)?(?![\d°])/g) || []).map((x) => toNum(fr(x)));
 const CHECKS = [
   /* Bài 1–2: mệnh đề, tập hợp */
   { has: "Câu nào sau đây là một mệnh đề?", right: (q) => theoF(q, (o) => { assert.ok(o in CAU, "chưa có trong bảng: " + o); assert.equal(CAU[o] === null, /[?!]$/.test(o), "câu hỏi, câu cảm thán không là mệnh đề"); return CAU[o] !== null && [true, false].includes(CAU[o]()); }) },
@@ -513,7 +511,7 @@ const CHECKS = [
   { has: "có cos α = −0,25. Tìm số đo của α", right: (q) => Math.acos(toNum(so(q, /cos α = (−0,\d+)\./))) / RAD },
   { has: "Tam giác GHK có GH = 4, GK = 7 và góc G bằng 50°", right: (q) => { const [a, b, G] = soTrongDe(q, /GH = (\d+), GK = (\d+) và góc G bằng (\d+)°/); return theoLG(q, canhCos(a, b, G) ** 2); } },
   { has: "Tam giác UVW có sin V = 0,6 và đường tròn ngoại tiếp", right: (q) => { const [s, R] = soTrongDe(q, /sin V = (0,\d+) và đường tròn ngoại tiếp có bán kính bằng (\d+)\./); return mul(mul(F(2), R), s); } },
-  { has: "Hình bình hành ABCD có AB = 7, AD = 33 và góc A bằng 60°", right: (q) => { const [a, d, A] = soTrongDe(q, /AB = (\d+), AD = (\d+) và góc A bằng (\d+)°/).map(toNum); return goc0(Math.hypot(a + d * Math.cos(A * RAD), d * Math.sin(A * RAD))); } }, // toạ độ: A gốc, B trên Ox, C = B + D
+  { has: "Hình bình hành CDEF có CD = 7, CF = 33 và góc C bằng 60°", right: (q) => { const [a, d, A] = soTrongDe(q, /CD = (\d+), CF = (\d+) và góc C bằng (\d+)°/).map(toNum); return goc0(Math.hypot(a + d * Math.cos(A * RAD), d * Math.sin(A * RAD))); } }, // toạ độ: C gốc, D trên Ox, E = D + F
   { has: "Tam giác MNP có MN = 4, NP = 6, PM = 9", right: (q) => { const [p, m_, n_] = soTrongDe(q, /MN = (\d+), NP = (\d+), PM = (\d+)/).map(toNum), t = tamGiac3(m_, n_, p), g = { M: t.A, N: t.B, P: t.C }; // a = NP đối diện M, b = PM đối diện N, c = MN đối diện P
     return yTF(q, (s) => { let m; if ((m = /^Góc lớn nhất của tam giác MNP là góc ([MNP])$/.exec(s))) return Object.keys(g).every((k) => k === m[1] || g[k] < g[m[1]] - 1e-9); if (s === "Tam giác MNP là tam giác nhọn") return Object.values(g).every((x) => x < 90 - 1e-9);
       if ((m = /^2R · sin ([MNP]) = (\d+)$/.exec(s))) return gan(2 * t.R * Math.sin(g[m[1]] * RAD), fr(m[2])); if ((m = /^sin ([MNP]) < sin ([MNP])$/.exec(s))) return Math.sin(g[m[1]] * RAD) < Math.sin(g[m[2]] * RAD) - 1e-9; throw new Error("không đọc được " + s); }); } },
