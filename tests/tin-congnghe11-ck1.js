@@ -167,7 +167,7 @@ const TRA = [
   ["tir", "Bánh dở, bán làm gì", "Cảm ơn bạn. Bánh chưa ngon ở chỗ nào để nhóm sửa?", ["moi hanh vi moi bieu cam moi ngon tu khi dua len mang xa hoi"]],
   // ---- Công nghệ, Đề 1 ----
   ["cn1", "do ngành cơ khí chế tạo làm ra", "Trục và bánh răng của máy xay gạo", ["phan lon san pham cua nganh co khi che tao la cac chi tiet may"]],
-  ["cn1", "Ở một công ti cơ khí: chị An", "ĐSĐS", ["biet su dung cac phan mem phuc vu thiet ke", "ban ve lap san pham", "kiem tra kha nang lam viec cua thiet bi dinh ki thuong xuyen kiem tra may moc"]],
+  ["cn1", "Ở một công ti cơ khí: chị An", "ĐSĐS", ["biet su dung cac phan mem phuc vu thiet ke", "hoat dong cua may de phat hien cac loi hoac truc trac", "ban ve lap san pham", "kiem tra kha nang lam viec cua thiet bi dinh ki thuong xuyen kiem tra may moc"]],
   ["cn1", "Tay cầm của chiếc chảo", "Nhựa nhiệt rắn", ["nhua nhiet ran khong the nong chay hay hoa tan tro lai"]],
   ["cn1", "Van xả của động cơ", "Thép hợp kim vẫn bền khi bị nung nóng", ["giu duoc do ben cao hon thep carbon o nhiet do cao"]],
   ["cn1", "sau đây tạo ra phoi", "Bào", ["thuong la tien phay bao xoc khoan doa mai"]],
@@ -201,8 +201,8 @@ const TRA = [
   ["cn2", "Máy số 3 đột ngột hỏng", "Máy nào bận, máy nào rảnh và hạn giao từng đơn", ["trang thai may ban ranh su co"]],
   ["cn2", "bản sao ảo của máy chạy thử", "Sửa chương trình rồi cho bản ảo chạy thử lại", ["co the duoc su dung mo phong du doan ra quyet dinh"]],
   // ---- Công nghệ, câu riêng ----
-  ["cnr", "Thợ tiện biến một thanh thép thành chiếc trục", "Đối tượng lao động", ["doi tuong lao dong cua nganh co khi che tao la cac vat lieu co khi", "cong cu lao dong cua nganh co khi che tao la cac may cong cu"]],
-  ["cnr", "Chiếc máy công cụ điều khiển số (CNC) đầu tiên", "Giữa thế kỉ XX", ["nam 1952 chiec may cong cu cnc dau tien ra doi", "nam 1818 eli whitney phat minh may phay", "da phat minh may bao va may tien"]],
+  ["cnr", "Thợ tiện biến một thanh thép thành chiếc tay nắm cửa", "Đối tượng lao động", ["doi tuong lao dong cua nganh co khi che tao la cac vat lieu co khi", "cong cu lao dong cua nganh co khi che tao la cac may cong cu"]],
+  ["cnr", "Chiếc máy công cụ điều khiển số đầu tiên", "Giữa thế kỉ XX", ["nam 1952 chiec may cong cu cnc dau tien ra doi", "nam 1818 eli whitney phat minh may phay", "da phat minh may bao va may tien"]],
   ["cnr", "chỉ được sai lệch vài phần trăm mi-li-mét", "Để lắp vừa khít, trục quay êm và lâu mòn", ["do chinh xac kich thuoc"]],
   ["cnr", "Tin tuyển người ghi", "Bảo dưỡng, sửa chữa máy", ["ve nguyen li hoat dong cua cac thiet bi co khi", "ki nang giao tiep tot"]],
   ["cnr", "một bu lông chưa được siết", "Cho chạy thử rồi xem lại các mối ghép", ["san pham can phai duoc kiem tra ve cac dac tinh ki thuat truoc khi dua vao hoat dong"]],
@@ -387,7 +387,7 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => (q.type ==
   { id: "tir", has: "Bảng ghi cài đặt trang cá nhân của Khôi", right: (q) => { const C = theoCot(docBang(q.svg, "bảng quyền riêng tư"))["Ai được làm"]; assert.ok(Object.values(C).every((m) => ["Công khai", "Bạn bè", "Chỉ mình tôi"].includes(m)), "mức của từng mục"); assert.ok(/người lạ cũng nhắn tin được cho mình, còn những bài sẽ đăng thì chỉ bạn bè xem được/.test(q.q));
     // điều Khôi muốn → mức cần đặt; mục nào đang khác mức đó thì phải đổi
     const CAN = { "Nhắn tin cho Khôi": "Công khai", "Xem bài sẽ đăng": "Bạn bè" }, MUC = { "xem bài": "Xem bài sẽ đăng", "nhắn tin": "Nhắn tin cho Khôi", "đăng bài": "Đăng bài lên trang cá nhân" }, doi = Object.keys(CAN).filter((k) => C[k] !== CAN[k]).sort().join(", ");
-    return mot(q.o.filter((o) => o.toLowerCase().replace(/^chỉ /, "").split(" và ").map((s) => { const m = MUC[s.replace(/^mục /, "")]; assert.ok(m in C, "mục có trong bảng: " + s); return m; }).sort().join(", ") === doi), "các mục phải đổi"); } },
+    return mot(q.o.filter((o) => o.toLowerCase().replace(/^riêng /, "").split(" và ").map((s) => { const m = MUC[s.replace(/^mục /, "")]; assert.ok(m in C, "mục có trong bảng: " + s); return m; }).sort().join(", ") === doi), "các mục phải đổi"); } },
   // ---- Công nghệ, Đề 1 ----
   { id: "cn1", has: "Khoan bằng khoan tay, mỗi tấm thép", right: (q) => { const [a] = so(q.q, "mỗi tấm thép mất # phút"), [b] = so(q.q, "mỗi tấm chỉ mất # giây"), [n_] = so(q.q, "Khoan # tấm bằng máy"); return (n_ * (a - b / 60)) / 60; } },
   { id: "cn1", has: "hợp kim nào là gang", right: (q) => { coX(q, vn(GANG_C) + "% carbon"); return xet(q, [[/^Loại có (\S+)% carbon$/, (m) => val(m[1]) > GANG_C]]); } },
@@ -642,8 +642,8 @@ const ngoai = (b) => !MON.some((m) => m.DE.includes(b.id) || m.pool === b);
 /* ---------- danh sách dùng khi dò lộ đáp án và so chữ với sách ---------- */
 // chuỗi 3 từ chung của môn (thuật ngữ, cách nói của bài học) không làm lộ đáp án nào: bỏ qua khi là một phần của đáp án dài hơn
 const CUM_CHUNG = new Set(["bạn nhận được", "người hỗ trợ", "hỗ trợ kĩ", "trợ kĩ thuật", "nhà cung cấp", "cung cấp dịch", "cấp dịch vụ", "bản vẽ và", "điều khiển số", "kiểm tra máy", "bị nung nóng"]);
-// đã xem (Phiên N11-ck1-tin-congnghe): câu kia chỉ nhắc cùng tên, không cho biết đáp án
-const DA_XEM = [];
+// đã xem (Phiên N11-ck1-tin-congnghe): bảng thông số chỉ nói dung lượng RAM của hai máy, không nói dữ liệu trong RAM mất khi tắt máy
+const DA_XEM = ["ti2#8 → ti1#7: ram"];
 // tên riêng nhiều chữ: mỗi tên tính là một từ khi so với chữ của sách và của kho khác
 const GOP = ["Linus Torvalds", "Google Drive", "Google Docs", "Internet of Things"];
 // cụm từ chung của môn: tên chủ đề, tên bài, cách nói chuẩn của đề, thuật ngữ như sách (thay bằng dấu ngăn trước khi so)
