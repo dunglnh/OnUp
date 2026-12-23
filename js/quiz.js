@@ -1580,7 +1580,7 @@
         return `${q.type === "order" ? L.rvOrd : q.type === "tf4" ? L.tf4Part(hits(q, g), ...ptsOf(q, pts)) : L.mtPart(hits(q, g), q.l.length, ...ptsOf(q, pts))} · ${L.rvSee}`;
       };
       // câu cần xem lại, thu gọn: bấm mới xem đáp án và lời giải (UX1)
-      const reviewPanel = !wrong.length ? "" : `<section class="panel" id="qzReview"><div class="label">${L.review(wrong.length)}</div><div class="review">${wrong.map((a) => `<details class="rv" id="qzRv${a.n}"><summary><span class="grow"><span><span class="rv-n">${L.qN(a.n)}</span> · ${html(a.q.q).replace("___", "…")}${LV[a.q.lv] ? ` <span class="tag">${L.lv[a.q.lv]}</span>` : ""}</span><span class="small">${rvLine(a)}</span></span></summary>
+      const reviewPanel = !wrong.length ? "" : `<section class="panel" id="qzReview"><div class="label">${L.review(wrong.length)}</div><div class="review">${wrong.map((a) => `<details class="rv" id="qzRv${a.n}"><summary><span class="grow"><span><span class="rv-n">${L.qN(a.n)}</span> · <span class="q-txt">${html(a.q.q).replace("___", "…")}</span>${LV[a.q.lv] ? ` <span class="tag">${L.lv[a.q.lv]}</span>` : ""}</span><span class="small">${rvLine(a)}</span></span></summary>
           <div class="rv-body">${revBody(a.n - 1)}</div></details>`).join("")}</div></section>`;
       /* Bảng câu (Phiên UX11, X42): mỗi câu của lượt một ô như bảng số câu (9n; lượt "Ôn lại câu sai": các câu của lượt đó). Câu chấm tự
          động đúng hết điểm ✓ (st-ok), còn lại ✗ (st-bad: cả câu chưa làm của bài làm như thi, câu đúng/sai 4 ý đúng một phần), câu tự luận
@@ -1595,7 +1595,7 @@
           <p class="qz-key small muted">${["ok", "bad", "done", "blank"].filter((st) => stN[st]).map((st) => `<span><i class="qz-cell st-${st}" aria-hidden="true"><i>${MARK[st] || ""}</i></i>${L.sheetKey[st]} (${stN[st]})</span>`).join("")}</p>
           <p class="small muted">${L.sheetTap}</p></section>`;
       const peekHtml = (i) => `<div class="row between"><b>${nb(`${L.qN(i + 1)} · ${L.sheetKey[sts[i]]}`)}</b><button type="button" class="btn ghost sm" id="qzPeekClose">${L.peekClose}</button></div>
-          <div>${html(qs[i].q).replace("___", "…")}</div>${revBody(i)}`;
+          <div class="q-txt">${html(qs[i].q).replace("___", "…")}</div>${revBody(i)}`;
       const againAllTxt = h.opts0.redraw ? L.newTest : L.againAll;
       // chỗ trống để app ghi bài đã gửi cho bố mẹ chưa (bản đám mây, UX6); lượt không lưu điểm (ôn lại câu sai, xem thử) để trống
       const saved0 = `<p class="saved" id="qzSaved" hidden></p>`;
