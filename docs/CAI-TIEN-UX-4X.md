@@ -27,10 +27,11 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, 
 | **UX26** · Bớt vẻ “app dựng sẵn” | X80–X82, X87 | mọi cấp | vừa | **chủ app chọn 11/12/2026**, làm theo khung P1, P1b; đã làm ở PR #430, kiểm thử thiết kế 12/12/2026: đạt (mục 6) |
 | **UX27** · Một tên cho mỗi thứ trong tài khoản gia đình | X83 | Mẹ Hạnh, chủ app | nhỏ | **chủ app chọn 11/12/2026**: vai ghi “Phụ huynh”, sau này có thể thêm “Giáo viên”; khung K1–K4; đã làm ở PR #431, kiểm thử thiết kế 12/12/2026: đạt (mục 6) |
 | **UX28** · Báo câu sai có người nhận, có hồi âm | X84 | con, bố mẹ, chủ app | vừa | **chủ app chọn 11/12/2026**, cả năm ý; khung M1–M6; đã làm ở PR #434, kiểm thử thiết kế 12/12/2026: đạt (mục 6); chủ app chạy `supabase/cap-nhat-ux28.sql` |
-| **UX29** · Chủ đề ít câu; một từ cho mỗi thứ | X85, X89; X95, X96 (từ kiểm thử UI3, Logo) | mọi cấp; An, Linh (đề thi thử) | vừa | **PO chọn 16/12/2026** (chủ app giao chốt các điểm còn chờ); PD vẽ khung H1–H4, viết lời giao việc ngày 16/12/2026 (mục 4 của KE-HOACH-PHAT-TRIEN-ONUP.md); chủ app mở phiên code sau Phiên 9ad, Merge trước 31/1/2027 |
-| **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); sửa cả bốn bài ôn dạng trang (chủ app duyệt 17/12/2026); không gấp: sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử) |
-| **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; sau UX29, trước 28/2/2027 (trước khi mời gia đình dùng thử); lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
+| **UX29** · Chủ đề ít câu; một từ cho mỗi thứ | X85, X89; X95, X96 (từ kiểm thử UI3, Logo) | mọi cấp; An, Linh (đề thi thử) | vừa | **PO chọn 16/12/2026** (chủ app giao chốt các điểm còn chờ), làm theo khung H1–H4; đã làm ở PR #507, kiểm thử thiết kế 23/12/2026: đạt (mục 6) |
+| **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); sửa cả bốn bài ôn dạng trang (chủ app duyệt 17/12/2026); đã làm ở PR #513, kiểm thử thiết kế 23/12/2026: đạt (mục 6); viền focus bị khung cắt (có từ trước) thành X105, Phiên UI3c |
+| **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #511, kiểm thử thiết kế 23/12/2026: đạt (mục 6); PD vẽ khung G1, G2 theo code |
 | **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
+| **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; không gấp: sau 9ag, trước 28/2/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -1357,6 +1358,24 @@ Mẫu thử (chữ tự soạn; phiên viết đủ trong script kiểm thử):
 
 Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (sự kiện dán có HTML), hình, bảng, công thức Equation. Có gia đình hay thầy cô cần thì PO xét tiếp.
 
+#### Phiên UI3c · Viền focus vẽ vào trong ở dòng của danh sách, nhóm (X105; PD tìm ra khi kiểm thử thiết kế UI3b, 23/12/2026; chủ app chọn cùng ngày, cả hai bài ôn l4, l6)
+
+**X105. Viền focus bị khung cắt (Nhẹ; Linh, An dùng bàn phím trên máy tính; Mẹ Hạnh, quản trị).** Phiên UI3b ghi ở mục 5; PD đo lại trên `main` `7062523`. Khung `.list`, `.grp` có `overflow: hidden` (để bo góc), còn viền focus (3px, cách 2px) nằm ngoài phần tử. Đi bằng phím Tab:
+- nhóm đang gập (`details.grp > summary`: nhóm kì thi ở tab Bài ôn, “Đã qua · N mục” của Lịch thi, nhóm môn ở Đề có sẵn): không thấy cạnh nào; nhóm đang mở chỉ thấy cạnh dưới;
+- dòng trong danh sách (`.list > .item`, dòng chủ đề `a.trow`, dòng môn `details.tsub > summary`; Các con, Lịch thi, Đề, Tài khoản của quản trị bản lưu trên máy; Hồ sơ con của Khu phụ huynh): chỉ thấy nét trên và nét dưới, giống đường kẻ giữa hai dòng; dòng đầu, dòng cuối một nét; danh sách một dòng không thấy gì.
+
+Đếm ở 360px, mở mọi nhóm: tab Bài ôn của Bin bên chủ đề 150 điểm dừng chỉ thấy một hay hai cạnh; Đề có sẵn của quản trị 62; Lịch thi của quản trị 47. Hôm nay, Kết quả, Lịch thi của con, Tài khoản, báo cáo tuần, màn làm đề không bị. Có từ trước UI3b (WCAG 2.2, tiêu chí 2.4.7, 2.4.13).
+
+Đề xuất: các dòng đó vẽ viền vào trong (`outline-offset: -3px`): viền nằm sát mép trong của dòng nên không bị cắt, màu và độ dày như cũ (sáng `--ink` 16,47:1 trên thẻ trắng, tối `--sun` 10,06:1). Nút `.btn` trong nhóm (nút đề, nút “Ôn”) giữ cách 2px, vì viền vào trong trùng nền nút vàng ở giao diện tối. Hai bài ôn l4, l6: dòng “Ôn theo bài” (`.lrow` trong `.lessons`, cũng `overflow: hidden`) như vậy (sửa `modules/`: chủ app duyệt 23/12/2026).
+
+![X105 hiện nay và đề xuất: nhóm gập, dòng chủ đề, “Đã qua” khi đang focus (chèn thử CSS, chưa sửa code)](hinh-ux-4x/ui3c-de-xuat.jpg)
+
+**Xong khi:**
+- Bước “focus ring and field borders (UI3b)” của `tests/e2e.js` đo thêm, 360px sáng và tối: tab Bài ôn (hai bên, mở mọi nhóm), Lịch thi của phụ huynh và của quản trị, các tab của Quản trị (bản lưu trên máy): mọi điểm dừng bằng Tab thấy đủ bốn cạnh của viền focus, không cạnh nào bị khung cắt, tương phản từ 3:1 với nền ngay sau nó. `tests/do-vien.js` đếm cả chỗ bị cắt một phần.
+- `tests/supabase/cloud-e2e.js`: Các con, Lịch thi, Cài đặt của Khu phụ huynh và các danh sách của trang admin như trên.
+- Hai bài ôn l4, l6: dòng “Ôn theo bài” thấy đủ bốn cạnh; `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`.
+- `audit` sạch; `node tests/e2e.js` in E2E OK, `cloud-e2e.js` in CLOUD E2E OK.
+
 ## 5. Ghi nhận khác, chưa cần phiên
 
 - **Máy riêng của con lớn** (An, Linh): mỗi lần mở app phải chọn lại hồ sơ ở “Ai đang học?”, vì hồ sơ đang dùng giữ trong sessionStorage. Lựa chọn “Máy này của Linh” có thể bớt 1–5 chạm mỗi lần. Chờ ghi chép dùng thử.
@@ -1373,13 +1392,71 @@ Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (
 - **Viền focus, viền ô nhập của bốn bài ôn dạng trang** (X92, X93; kiểm thử 16/12/2026): cùng hai chỗ như app, viền focus `--sun` #f5b700 1,65–1,80:1 ở giao diện sáng, viền ô nhập 1,3:1. **Chủ app duyệt 17/12/2026: gộp vào UI3b** (mục 4, đoạn “Bốn bài ôn dạng trang”).
 - **Kì đang thi mà app chưa có đề** (22/12/2026): Hôm nay của Duy lớp 11 ghi “Kiểm tra giữa học kì II còn 83 ngày”, không nhắc kì cuối kì I đang diễn ra, vì `practiceEvent` chỉ nhận kì có bài. Hết khi các phiên N11-ck1-* xong (hạn 20/1/2027); chưa thêm phiên.
 - **Tên đọc và tiêu đề trang** (axe-core, 22/12/2026): `aria-label` của dòng chủ đề (tab Bài ôn), của thẻ con khác chữ đang hiện (WCAG 2.5.3: người điều khiển bằng giọng nói đọc chữ trên màn thì không trúng); nhiều màn không có `h1` (tab Bài ôn, Kết quả, màn làm bài). Nhẹ, làm khi có phiên đụng tới các màn đó.
-- **“Lớp 4” tách hai dòng** ở tên kì trong tab “Mọi khối” của Lịch thi (22/12/2026): `nb()` chưa giữ liền “Lớp N”. Làm cùng ý 7 của Phiên UX29.
-- **Viền focus bị khung cắt** (Phiên UI3b, 23/12/2026; có từ trước, sáng và tối như nhau): khung `.list`, `.grp` có `overflow: hidden` nên cắt viền nằm ngoài dòng. Đi bằng phím Tab tới một nhóm đang gập (nhóm kì thi ở tab Bài ôn, “Đã qua · N mục” của Lịch thi, nhóm môn ở Đề có sẵn của app) hay dòng duy nhất của một danh sách thì không thấy viền nào; dòng ở giữa danh sách, dòng chủ đề chỉ thấy hai nét trên, dưới. UI3b giữ “cách 2px” như lời giao việc nên chưa sửa. Đề xuất: các dòng đó vẽ viền vào trong (`outline-offset: -3px`), cả `.lrow` của l4, l6.
-- **Ô số câu đang mở trông giống ô đang focus ở giao diện sáng** (Phiên UI3b, 23/12/2026): ô đang mở của bảng số câu có sẵn vòng 2px `--ink`, nay viền focus cũng màu `--ink` (3px, cách 2px). Chỉ gặp khi đi bằng phím trong bảng số câu, giao diện sáng. PD xem khi kiểm thử thiết kế.
+- Ba ghi nhận ngày 22–23/12/2026 đã xử lí ở lượt kiểm thử thiết kế 23/12/2026 (mục 6): “Lớp N” tách dòng ở Lịch thi “Mọi khối” (UX29 đã sửa); viền focus bị khung `.list`, `.grp` cắt (X105, Phiên UI3c ở mục 4); ô số câu đang mở giống ô đang focus ở giao diện sáng (chấp nhận).
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
 Như mục 5 của [CAI-TIEN-UX-2X.md](CAI-TIEN-UX-2X.md). Kết quả của các phiên 4.x ghi vào mục này. Chỗ lệch thành mã X mới, nối tiếp mã lớn nhất, và một phiên sửa ngắn.
+
+UX29, UX30, UI3b kiểm thử ngày 23/12/2026 trên `main` `7062523` (sau PR #513), bản lưu trên máy, 360 × 740 sáng và tối; Khu phụ huynh bản đám mây, trang admin xem ở ảnh và số đo của `tests/supabase/cloud-e2e.js`. Gia đình mẫu “Nhà Hạnh”: Mẹ Hạnh phụ huynh, Quản trị; Bin lớp 4, Na lớp 6, Mai lớp 7, An lớp 9, Linh lớp 12; ngày giả lập 23/12/2026 19:30 (kì cuối kì I của lớp 4 còn 5 ngày, lớp 6–12 đang thi). Bin đã ôn ba chủ đề (9/10, 8/10, 10/10) và làm như thi một đề Toán; An làm ra giấy đề thi thử Toán 9, tự chấm 7,5/10 sau 115 phút. `node tests/kiem-tra-de.js` in DE OK, `node tests/e2e.js` in E2E OK (84 bước), `cloud-e2e.js` in CLOUD E2E OK.
+
+![Kiểm thử UX29 (23/12/2026): H1b app và Figma, H2 tự chấm, H3 tối, H4 ở 360px](hinh-ux-4x/kt-ux29-23-12.jpg)
+
+![Kiểm thử UX30 (23/12/2026): lịch thi của phụ huynh, gợi ý ôn tuần sau, chủ đề hay sai, Ôn tiếp, Chọn khối](hinh-ux-4x/kt-ux30-23-12.jpg)
+
+![Kiểm thử UI3b (23/12/2026): viền focus trong thẻ chính, ô PIN đang focus; sáng, tối](hinh-ux-4x/kt-ui3b-23-12.jpg)
+
+### UX29 · Chủ đề ít câu; một từ cho mỗi thứ · PR #507 · kiểm thử 23/12/2026
+
+**Kết luận:** đạt, sáng và tối. Khung H1–H4 khớp code; số trong khung là dữ liệu mẫu (đúng 77%, Linh lớp 12).
+
+| Yêu cầu | Kết quả | Ghi chú |
+|---|---|---|
+| H1 · đầu nhóm, môn chỉ đếm chủ đề từ 5 câu (X85) | Khớp | Bin: “Kiểm tra cuối học kì I · 28/12 – 8/1/2027 · 55 chủ đề”, “Đã ôn 3/55 chủ đề · đúng 90%”; giữa kì II 23, cuối năm 79 chủ đề; Toán 13 dòng, Tiếng Việt 10, Tiếng Anh 11, Lịch sử và Địa lí 11, Khoa học 9, Tin học 1; dòng giới thiệu “Mỗi chủ đề 5–10 câu, xem đáp án sau mỗi câu. Chủ đề màu vàng nên ôn trước.” |
+| H1b · chủ đề ít câu | Khớp | cuối Khoa học “3 chủ đề ít câu, ôn trong đề: Ô nhiễm không khí; Động vật cần gì để sống; Chăm sóc cây trồng, vật nuôi.”; Tin học “6 chủ đề ít câu, ôn trong đề: …; Thông tin trên trang web và 3 chủ đề khác.”; sau thẻ IOE “Công nghệ chỉ có ở Làm đề như thi.” |
+| Một từ cho mỗi thứ (X89) | Khớp | “Chủ đề khác · 1 bộ ôn”, ba nhóm IOE “Tự chọn · … · 1 bộ ôn”; thẻ kì thi ở Lịch thi “55 chủ đề · 15 đề”, “1 bộ ôn” |
+| Hôm nay, huy hiệu | Khớp | gần thi: “Tiếng Việt · Đề trộn”, nút chính “Làm như thi · 40 phút”, phụ “Ôn chủ đề · Toán · Số chẵn, số lẻ” (chủ đề 10 câu); huy hiệu “Ôn 3/55 chủ đề hoặc làm 1/15 đề” |
+| H2 · đề thi thử ở thẻ đã ôn (X96) | Khớp | An: “Hôm nay bạn đã ôn xong.”, “Hôm nay: 1 bài · 115 phút · đề thi thử 7,5/10 (tự chấm).”, “1 ngày liền”; tab Kết quả “1 bài trong 7 ngày”. H2 vẽ đề có phần app chấm (“6,5/10”, không có “(tự chấm)”), cùng mẫu chữ |
+| H3 · “Xem lại bài làm” đếm riêng tự luận (X95) | Khớp | Mai, Toán 7 · Đề trộn làm như thi, 2 câu tự luận: “Bạn còn 7 câu chưa làm. 2 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý.”, “Bỏ qua (9)”, nút chính “Làm tiếp 9 câu”, phụ “Nộp bài”; hộp nộp bài cùng số |
+| H4 · lời dặn | Khớp | 360px: “(Bài 1–37), sách Kết nối tri thức.” liền một dòng (U+2060 sau gạch nối) |
+| “Lớp N” liền một dòng (mục 5, 22/12) | Khớp | Lịch thi “Mọi khối” của Mẹ Hạnh, danh sách kì thi của quản trị: 46 chỗ “Lớp N” trong tên kì đều có khoảng trắng không ngắt, không chỗ nào tách dòng |
+
+### UX30 · Phụ huynh đọc đúng lúc, con ôn liền mạch · PR #511 · kiểm thử 23/12/2026
+
+**Kết luận:** đạt, sáng và tối, đúng phần PO chốt 22/12/2026. Phiên không có khung trước: PD vẽ G1 (Lịch thi Khu phụ huynh), G2 (kết quả Ôn chủ đề) theo code.
+
+| Yêu cầu | Kết quả | Ghi chú |
+|---|---|---|
+| X97 · gợi ý theo lúc | Khớp | báo cáo tuần của Bin (23/12): “Sắp thi: mỗi môn làm ít nhất một đề như thi. Môn chưa làm: Tiếng Việt, Tiếng Anh, Lịch sử và Địa lí, còn 3 môn nữa.”; câu ngày ôn không ghi số phút; không còn “… chủ đề khác”; tin nhắn 444 kí tự |
+| X98 · hay sai từ 2 câu | Khớp | “Làm tròn số” (8/10) vào tab Kết quả “Toán · 2 câu sai · Ôn 10 câu”, `#rpTopics`, tin nhắn; “Số có nhiều chữ số” (9/10) không vào; nhãn “Đã ôn lại ✓” ở bước của e2e |
+| X99 · kì đã qua gom một dòng | Khớp | Mẹ Hạnh (chín khối): `#pastEv` “Đã qua · 11 mục” thu gọn dưới tab khối, kì đang thi đầu tiên cách đầu trang 523px (màn đầu); mở ra: không “Dự kiến”, chữ `--muted`, thẻ không mờ; quản trị: nhóm đứng đầu danh sách; Khu phụ huynh (ảnh cloud-e2e): “Đã qua · 2 mục”, dưới thẻ chỉ có link “Sửa” |
+| X100 · Ôn tiếp | Khớp | ảnh của e2e (KHTN 6): đúng 10/10 thì nút chính “Ôn tiếp: An toàn trong phòng thực hành”, link “10 câu khác của chủ đề này”; sai 2 câu: chính “Ôn lại 2 câu sai”, phụ “Ôn tiếp: Kính lúp, kính hiển vi”; về tab Bài ôn: KHTN mở sẵn |
+| X102 · giữ liền số, đơn vị | Khớp | ảnh của e2e: “2 cm + 4 cm”, “F<sub>ms</sub> max” không tách dòng; chữ có thẻ HTML hiện nguyên (`esc()` trước) |
+| X103 · một nút vàng | Khớp | trang chính của Mẹ Hạnh và của quản trị (bản lưu trên máy): một nút vàng “Tải file sao lưu”; Cài đặt Khu phụ huynh (ảnh cloud-e2e): không có nút vàng |
+| X104 · Chọn khối | Khớp | Thêm học sinh: ô Khối “Chọn khối”, `required`; bản đám mây ở cloud-e2e |
+
+### UI3b · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG · PR #513 · kiểm thử 23/12/2026
+
+**Kết luận:** đạt, sáng và tối. Hai ghi nhận của phiên (mục 5): viền focus bị khung `.list`, `.grp` cắt (có từ trước) thành X105, Phiên UI3c (mục 4); ô số câu đang mở giống ô đang focus ở giao diện sáng: chấp nhận (dưới).
+
+| Yêu cầu | Kết quả | Ghi chú |
+|---|---|---|
+| X92 · viền focus | Khớp | 3px, cách 2px. Sáng `--ink`: 14,60:1 trên giấy, 16,47:1 trên thẻ; tối `--sun`: 11,19:1, 10,06:1; trong thẻ chính `--sun`: 4,76:1 (sáng), 7,97:1 (tối). 74 điểm dừng ở Tài khoản, Hôm nay, Thêm học sinh |
+| X93 · viền ô nhập | Khớp | `--field` #8a8377 trên thẻ trắng 3,75:1; tối #6b7876 trên #182021 3,61:1 |
+| X94 · manifest | Khớp | chỉ `icon-192`, `icon-512` (any), `icon-maskable-512` (maskable) |
+| Bốn bài ôn dạng trang | Khớp | ảnh của e2e: viền focus trong `.hero` là màu chữ của thẻ, ở mọi màu môn; ô viết đoạn văn viền theo tông của bài |
+| Trang admin 1366 × 768 | Khớp | ảnh, số đo của cloud-e2e (dùng chung css/app.css) |
+
+**Lệch có từ trước:** viền focus bị khung cắt: nhóm đang gập không thấy viền, dòng giữa danh sách chỉ thấy nét trên, dưới (X105, Phiên UI3c, mục 4).
+
+**Khác nhưng chấp nhận:** ô số câu đang mở (vòng 2px `--ink`, cách 2px) và ô đang focus (viền 3px `--ink`, cách 2px) giống nhau ở giao diện sáng; ở tối khác màu (`--ink` sáng và `--sun`). Chỉ gặp khi đi bằng phím trong bảng số câu; viền focus dày hơn và đi theo phím Tab, ô đang mở đứng yên ở câu đang làm. Đổi dấu ô đang mở thì phải đổi chú thích “Đang làm”, các khung và bốn bài ôn. Xem lại khi ghi chép dùng thử có người dùng bàn phím nhầm.
+
+### Chung cho ba phiên (23/12/2026)
+
+- Mã X mới: X105 thành Phiên UI3c (mục 4); chủ app chọn cùng ngày, duyệt sửa cả hai bài ôn l4, l6. Mã X tiếp theo X106.
+- Lời giao việc của UX29, UX30, UI3b bỏ khỏi mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); mục 3, mục 4 của file đó có dòng và lời giao việc của Phiên UI3c.
+- Figma, bộ biến `OnUp/Color`: thêm `focus` (sáng = ink, tối = sun) và `field` (#8a8377 / #6b7876); component `.field`: viền ô gắn `field`, trạng thái focus là vòng 3px `focus`; viền focus của Z1 gắn `focus`.
+- Figma, trang 4.x: section UX29 có nhãn “Đã làm · PR #507 · kiểm thử 23/12/2026” và mục kiểm thử trong ghi chú; section UI3 thêm khung UI3e (viền focus trong thẻ chính, sáng, tối) và mục kiểm thử UI3b, cao thêm, các section dưới dời xuống; section UX30 mới ở cuối trang (G1, G2 sáng, tối; ghi chú). Nút “Chọn hồ sơ khác” ở Y2, K4, M2 đổi sang nút viền (`btn ghost sm`) như code.
 
 UI3, Logo kiểm thử ngày 16/12/2026 trên `main` `ac4a71b` (sau PR #469), bản lưu trên máy, 360 × 740 ở Sáng, Tối, “Theo máy” (máy sáng và máy tối), thêm máy để tối mà chưa chọn giao diện; trang admin thêm 1366 × 768. Gia đình mẫu “Nhà Hạnh”: Mẹ Hạnh phụ huynh; Bin lớp 4, Na lớp 6, Mai lớp 7, An lớp 9, Linh lớp 12; ngày giả lập 16/12/2026. 32 màn mỗi giao diện, của ba vai: thiết lập lần đầu, “Ai đang học?”, nhập PIN; Hôm nay, Bài ôn hai bên, Lịch thi, Kết quả; mở đề, làm đề, bảng số câu, “Xem lại bài làm”, kết quả, Ôn chủ đề, trang cả đề của đề làm ra giấy (UX18); 4 bài ôn dạng trang; Khu phụ huynh, Tài khoản › Giao diện, báo cáo tuần và bản in; màn chờ hải cẩu. Bản đám mây: `tests/supabase/cloud-e2e.js` trên cùng commit in CLOUD E2E OK (có kiểm tra “Logo: trang admin có logo SVG cao 40px”, sáng, tối); trang admin (đăng nhập, danh sách, xem nhanh, Câu bị báo) chạy thêm trên máy chủ giả ở 1366 × 768. `tests/e2e.js` in E2E OK. Mọi màn `audit` sạch, không lỗi JavaScript. So với Figma: trang “🎨 Branding · OnUp” (khung 07, 08, 10), khung UI3a–d và các khung 4.x. Script để trong thư mục nháp của PD, không vào repo.
 
