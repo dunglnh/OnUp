@@ -9,6 +9,9 @@
   --ok:#167a3a; --ok-soft:#e2f4e8; --bad:#b23a0b; --bad-soft:#fde9df;
   --brand:#094c5b; --brand-soft:#dbeced; --on-brand:#ffffff;
   --acc:#094c5b; --acc-soft:#dbeced; --on-acc:#ffffff; --scrim:rgb(23 33 32 / .55);
+  /* viền thấy rõ, từ 3:1 với nền ngay sau nó (Phiên UI3b): --focus viền :focus-visible (tối, và trong .hero nền đậm: --sun; X92),
+     --field viền input, select, textarea (X93). --line chỉ cho đường kẻ, viền thẻ, viền nút. */
+  --focus:var(--ink); --field:#8a8377;
   /* thẻ chính .hero (Phiên UX26, X82): sáng nền --brand chữ trắng, không viền; tối (hai khối dưới) nền --brand-soft, viền 1px --brand,
      chữ --ink, nhãn, link, biểu tượng nút, viền nút viền --brand. --hero-dim: độ mờ của nhãn. */
   --hero-bg:var(--brand); --hero-ink:var(--on-brand); --hero-line:transparent; --hero-accent:var(--on-brand); --hero-dim:.85;
@@ -29,6 +32,7 @@
   --ok:#4ade80; --ok-soft:#123323; --bad:#fb923c; --bad-soft:#3a1d10;
   --brand:#7ccbd6; --brand-soft:#14353a; --on-brand:#0f1516;
   --acc:#7ccbd6; --acc-soft:#14353a; --on-acc:#0f1516; --scrim:rgb(0 0 0 / .65);
+  --focus:var(--sun); --field:#6b7876;
   --hero-bg:var(--brand-soft); --hero-ink:var(--ink); --hero-line:var(--brand); --hero-accent:var(--brand); --hero-dim:1;
   --ioe:#9fbaff; --ioe-soft:#1c2a4c; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -37,6 +41,7 @@
   --ok:#4ade80; --ok-soft:#123323; --bad:#fb923c; --bad-soft:#3a1d10;
   --brand:#7ccbd6; --brand-soft:#14353a; --on-brand:#0f1516;
   --acc:#7ccbd6; --acc-soft:#14353a; --on-acc:#0f1516; --scrim:rgb(0 0 0 / .65);
+  --focus:var(--sun); --field:#6b7876;
   --hero-bg:var(--brand-soft); --hero-ink:var(--ink); --hero-line:var(--brand); --hero-accent:var(--brand); --hero-dim:1;
   --ioe:#9fbaff; --ioe-soft:#1c2a4c; --moc:#c3b5ef; --moc-soft:#2a2440; color-scheme:dark}
 *{box-sizing:border-box}
@@ -49,7 +54,7 @@ h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+:is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 a{color:var(--brand)}
 [hidden]{display:none!important}
 
@@ -86,7 +91,7 @@ a{color:var(--brand)}
    viết hoa, không giãn chữ. Lớp .label.as-is (UX17: nhãn có tên đề, môn, chủ đề) còn trong code nhưng không còn kiểu riêng. */
 .muted{color:var(--muted)} .small{font-size:.875rem}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.hero{background:var(--hero-bg);color:var(--hero-ink);box-shadow:inset 0 0 0 1px var(--hero-line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hero{--focus:var(--sun);background:var(--hero-bg);color:var(--hero-ink);box-shadow:inset 0 0 0 1px var(--hero-line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .hero .label{color:var(--hero-accent);opacity:var(--hero-dim)}
 .hero .btn.ghost{border-color:var(--hero-accent);color:inherit}
 .hero .btn.ghost>svg{color:var(--hero-accent)}
@@ -134,7 +139,7 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .btn.lg{padding:14px 24px;font-size:1.1rem;width:100%;min-height:52px} /* "Mở đề thi thử", "Vào ôn" (Hôm nay), "Cho con học" (thẻ Bắt đầu của khu phụ huynh, UX3) */
 .hero .linkbtn{color:var(--hero-accent);text-decoration:underline;font-weight:600;align-self:flex-start}
 /* hôm nay đã ôn (Phiên UX9, X40; UX22; UX16, X61): thẻ đầu trang nền ok-soft, hình đại diện của chính con 64px (.av.lg), nút viền nền surface (Ôn luyện; đề thi thử, bài ôn dạng trang: #todayGo) */
-.hero.done{background:var(--ok-soft);color:var(--ink);box-shadow:none}
+.hero.done{--focus:inherit;background:var(--ok-soft);color:var(--ink);box-shadow:none} /* --focus như ngoài thẻ: nền này nhạt ở giao diện sáng */
 .hero.done .label{color:var(--ok);opacity:1}
 .done-head{display:flex;gap:14px;align-items:center}
 .done-tip{color:var(--muted)}
@@ -264,7 +269,7 @@ a.kid{color:inherit;text-decoration:none;gap:12px}
 /* biểu mẫu */
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field>span:not(.reveal){font-size:.85rem;font-weight:600;color:var(--muted)}
-input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],input[type=search],input[type=time],input:not([type]),select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);min-width:0}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],input[type=search],input[type=time],input:not([type]),select,textarea{width:100%;border:1px solid var(--field);border-radius:10px;padding:10px 12px;background:var(--surface);min-width:0}
 textarea{min-height:200px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg)}
 .checks{display:flex;flex-wrap:wrap;gap:8px 16px}
 .checks label{display:flex;gap:6px;align-items:center}

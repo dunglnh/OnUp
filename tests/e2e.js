@@ -9415,6 +9415,106 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && !ux30.nb.mau.length && ux30.nb.cau > 20000 && ux30.nb.khac === 0 && ux30.nb.doi;
   console.log("UX30:", ux30.done.join(", "), JSON.stringify(ux30.nb), "problems:", ux30.problems);
 
+  step("focus ring and field borders (UI3b)");
+  /* Phiên UI3b (docs/CAI-TIEN-UX-4X.md, mục UI3b; X92–X94): 360 × 740 sáng và tối, bản lưu trên máy. Đo bằng quetVien của tests/do-vien.js (cách
+     đo ghi ở đầu file đó): ở mỗi màn bấm Tab đi hết một vòng; viền focus liền 3px, cách 2px, từ 3:1 với nền ngay sau nó; viền ô nhập từ 3:1 với
+     nền ngoài ô và nền ô. Ba phần, mỗi phần sáng và tối là hai lượt độc lập:
+     - hocSinh3b, Bin: "Ai đang học?", nhập PIN, Hôm nay (thẻ chính nền đậm; thẻ "đã ôn xong" nền nhạt), Bài ôn hai bên, Lịch thi, Kết quả, Tài
+       khoản (đổi mã PIN), màn mở đề, câu trắc nghiệm, bảng số câu, hộp báo câu sai, câu điền, câu tự luận. Lượt sáng có đối chứng: đặt lại màu cũ
+       (--focus là --sun, --field là --line) ở trang Tài khoản thì phần đo phải báo cả viền focus lẫn viền ô nhập.
+     - nguoiLon3b: năm tab quản trị của Bố Minh, form tài khoản, kì thi, nhập đề, trang Tài khoản; trang chính, báo cáo tuần của Mẹ Bin; màn thiết lập.
+     - baiOn3b: bốn bài ôn dạng trang trong khung (Bố Minh xem thử): trang đầu ở mọi môn, màn có ô viết. Viền của nút trong thẻ đầu là màu chữ của thẻ.
+     Token (--focus: sáng --ink, tối --sun); mỗi cặp màu chính (viền trên giấy, thẻ trắng, thẻ chính, thẻ "đã ôn xong"; viền ô nhập trên thẻ, trên giấy)
+     có gặp và đúng điểm ảnh; tới được đủ sáu loại: link, nút, input, select, textarea, summary. manifest.webmanifest chỉ khai biểu tượng PNG, đúng cỡ
+     ảnh; favicon vẫn là icons/icon.svg. Audit sạch ở mọi màn (khung bài ôn: phần chữ). Ảnh: tests/screenshots/ui3b/, chép sang docs/hinh-ui3b/. */
+  const { quetVien, soVien, bangVien } = require("./do-vien.js");
+  const OUTUI3B = OUT + "ui3b/"; fs.mkdirSync(OUTUI3B, { recursive: true });
+  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, icon: null }, UI3B_SHOTS = ["doi-pin", "mo-de"];
+  const run3b = kit(ui3b, OUTUI3B, "UI3b"), sc3b = (t) => (t.light ? "light" : "dark");
+  const vien3b = (t, ten, khung) => quetVien(t.p, { khung, ten, so: ui3b.so[sc3b(t)], say: (x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${x}`) });
+  const man3b = async (t, ten, hash, wait) => { await t.open(hash, wait); await vien3b(t, ten); await t.check(ten); };
+  // bấm Tab tới phần tử khớp sel: viền focus hiện như với người dùng bàn phím
+  const tab3b = async (t, sel, khung = t.p) => { for (let i = 0; i < 150; i++) { await t.p.keyboard.press("Tab"); if (await khung.evaluate((s) => !!document.activeElement && document.activeElement.matches(s), sel)) return; } t.ok("bấm Tab tới " + sel, false, "không tới được"); };
+
+  const hocSinh3b = async (t) => {
+    const { p } = t, B = (await t.kids([], () => [])).Bin;
+    await man3b(t, "Ai đang học?", "#/", ".tile"); await man3b(t, "nhập PIN", "#/vao/" + B, "#pinBox");
+    await p.evaluate((id) => Store.setSession(id), B);
+    ui3b.token[sc3b(t)] = await p.evaluate(() => { const s = getComputedStyle(document.documentElement); return Object.fromEntries(["focus", "field", "ink", "sun", "bg", "surface", "hero-bg", "ok-soft"].map((k) => [k, s.getPropertyValue("--" + k).trim()])); });
+    await man3b(t, "Hôm nay", "#/home", "#today:not(.done)");
+    await t.put([{ userId: B, refId: "toan4-ck1-de1", subject: "Toán", label: "Toán 4 · Cuối kì I · Đề 1", r: 20, t: 25, at: "2026-10-21T18:00:00" }]);
+    await man3b(t, "Hôm nay, đã ôn xong", "#/home", "#today.done");
+    for (const [ten, hash, wait] of [["Bài ôn theo chủ đề", "#/practice?cach=chu-de", "a.trow"], ["Bài ôn làm đề", "#/practice?cach=thi", "#pMode"], ["Lịch thi", "#/calendar", ".ev"], ["Kết quả", "#/results", "#view > *"], ["Tài khoản", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait);
+    await tab3b(t, "#aForm input"); await t.snap("doi-pin");
+    if (t.light) { const cu = []; await p.addStyleTag({ content: ":root{--focus:var(--sun);--field:var(--line)}" }); await quetVien(p, { ten: "màu cũ", say: (x) => cu.push(x) }); ui3b.cu = [cu.filter((x) => /viền focus của/.test(x)).length, cu.filter((x) => /viền ô nhập/.test(x)).length]; }
+    await man3b(t, "màn mở đề", "#/quiz/toan4-ck1-de1", "#qPractice");
+    await tab3b(t, "#qPractice"); await t.snap("mo-de");
+    // đề tự nhập một câu cho từng dạng ô: trắc nghiệm, điền, tự luận
+    const DE = { chon: { type: "mc", q: "6 × 7 = ?", o: ["42", "48", "36", "54"], x: "6 × 7 = 42." }, dien: { type: "fill", q: "6 × 8 = ___", ans: ["48"], x: "6 × 8 = 48." }, viet: { type: "essay", q: "Nêu cách tính 25 × 4 × 7.", rubric: [{ c: "Nhân 25 với 4 trước", p: 0.5 }, { c: "Kết quả 700", p: 0.5 }], x: "25 × 4 × 7 = 100 × 7 = 700." } };
+    await p.evaluate((DE) => Object.entries(DE).forEach(([k, q]) => Store.upsertBank({ id: "ui3b-" + k, title: "Viền ô " + k, grade: 4, subject: "Toán", minutes: 10, questions: [Object.assign({ topic: "Phép nhân" }, q)] })), DE);
+    const mo = async (k, wait) => { await p.goto("about:blank"); await t.open("#/quiz/ui3b-" + k, "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(wait); await vien3b(t, "câu " + k); await t.check("câu " + k); };
+    await mo("dien", ".blank"); await mo("viet", "#qzEssay"); await mo("chon", ".opt");
+    await p.click("#qzProg"); await p.waitForSelector("#qzGrid .qz-cell"); await vien3b(t, "bảng số câu"); await t.check("bảng số câu"); await p.click("#qzProg");
+    await p.click(".opt"); await p.click("#qzGo"); await p.click(".rp-link"); await p.waitForSelector(".report-box"); await vien3b(t, "hộp báo câu sai"); await t.check("hộp báo câu sai");
+  };
+
+  const nguoiLon3b = async (t) => {
+    const { p } = t, B = (await t.kids([], () => [])).Bin, vao = (ten) => p.evaluate((id) => Store.setSession(id), ids[ten]);
+    await vao("Bố Minh");
+    for (const [ten, hash, wait] of [["Tổng quan", "#/admin/overview"], ["Tài khoản trong nhà", "#/admin/users"], ["thêm học sinh", "#/admin/user/new?role=student", "#uName"], ["Lịch thi quản trị", "#/admin/events"], ["sửa kì thi", "#/admin/event/ck1-l4", "#ePick"],
+      ["Ngân hàng đề", "#/admin/banks", "#seedBanks"], ["nhập đề", "#/admin/bank/new", "#bSrc"], ["Dữ liệu", "#/admin/data"], ["Tài khoản của Bố Minh", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait || "#view > *");
+    await vao("Mẹ Bin"); await man3b(t, "trang chính của Mẹ Bin", "#/home", "#view > *"); await man3b(t, "báo cáo tuần", "#/child/" + B, "#rpMsg");
+    await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await man3b(t, "thiết lập", "#/", "#sName");
+  };
+
+  const BAI3B = [["l4-giua-ki-1", ["toan", "tv"], "tv"], ["l6-giua-ki-1", ["toan", "van", "khtn"], "van"], ["ioe-4", ["ta"], ""], ["ioe-6", ["ta"], ""]];
+  const baiOn3b = async (t) => {
+    const { p } = t; await t.kids([], () => []); await p.evaluate((id) => Store.setSession(id), ids["Bố Minh"]);
+    // chụp một phần tử trong khung kèm 10px quanh nó (viền focus nằm ngoài phần tử)
+    const chup = async (fr, sel, n) => { const h = await fr.$(sel); await h.evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(60); const b = await h.boundingBox(), x = Math.max(0, b.x - 10), y = Math.max(0, b.y - 10); await p.screenshot({ path: `${OUTUI3B}${n}-${sc3b(t)}.png`, clip: { x, y, width: b.x + b.width + 10 - x, height: Math.min(740, b.y + b.height + 10) - y } }); ui3b.shots.push(`${n}-${sc3b(t)}`); };
+    for (const [m, mon, viet] of BAI3B) {
+      await p.goto("about:blank"); await p.goto(BASE + "/#/play/" + m);
+      let fr = null; for (let i = 0; i < 100 && !fr; i++) { const f = p.frames().find((x) => x.url().includes(`/modules/${m}/`)); if (f && (await f.$(".hero").catch(() => null))) fr = f; else await p.waitForTimeout(100); }
+      const chu = async (ten) => (await fr.evaluate(audit, "chữ")).forEach((x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${ten}: ${x}`));
+      for (const s of mon) {
+        const ten = `${m} · ${s}`; if (viet) { await fr.click(`.stab[data-sid="${s}"]`); await fr.waitForSelector(`.stab[data-sid="${s}"][aria-pressed="true"]`); }
+        await vien3b(t, ten, fr); await chu(ten);
+        const k = await fr.evaluate(() => { const s = getComputedStyle(document.querySelector(".hero")), hex = (v) => "#" + v.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join(""); return `${hex(s.color)} trên ${hex(s.backgroundColor)}`; }), c = ui3b.so[sc3b(t)].cap.get(k);
+        t.ok(`${ten}: viền của nút trong thẻ đầu là ${k}, đúng điểm ảnh`, !!c && c.cr >= 3 && c.anh > 0, c || null);
+        await tab3b(t, ".hero .btn", fr); await chup(fr, ".hero", `the-dau-${m}-${s}`);
+      }
+      if (viet) { await fr.click(`.stab[data-sid="${viet}"]`); await fr.click('.wrow[data-w="0"]'); } else await fr.click("#impBtn");
+      const o = viet ? "#draft" : "#src"; await fr.waitForSelector(o); await vien3b(t, m + " · ô viết", fr); await chu(m + " · ô viết"); await tab3b(t, o, fr); await chup(fr, o, "o-viet-" + m);
+    }
+  };
+  await Promise.all([["học sinh", hocSinh3b], ["người lớn", nguoiLon3b], ["bài ôn", baiOn3b]].flatMap(([name, flow]) => ["light", "dark"].map((sc) => run3b(sc, name, "2026-10-21T19:00:00", flow))));
+  await pairs(ui3b, OUTUI3B, UI3B_SHOTS);
+  { // hai bản ghép của bài ôn: thẻ đầu ở mọi màu môn, ô viết; mỗi hàng một giao diện
+    const gp = await browser.newPage({ viewport: { width: 1500, height: 400 }, deviceScaleFactor: 1 });
+    for (const [n, l, w] of [["the-dau", BAI3B.flatMap(([m, mon]) => mon.map((s) => `${m}-${s}`)), 200], ["o-viet", BAI3B.map(([m]) => m), 300]]) {
+      if (!l.every((x) => ["light", "dark"].every((sc) => ui3b.shots.includes(`${n}-${x}-${sc}`)))) continue;
+      const hang = (sc) => l.map((x) => `<img src="data:image/png;base64,${fs.readFileSync(`${OUTUI3B}${n}-${x}-${sc}.png`).toString("base64")}" width="${w}">`).join("");
+      await gp.setViewportSize({ width: l.length * (w + 8) + 8, height: 400 }); await gp.setContent(`<body style="margin:0;padding:8px;background:#888;display:grid;grid-template-columns:repeat(${l.length},${w}px);gap:8px;align-items:start">${hang("light")}${hang("dark")}</body>`);
+      await gp.screenshot({ path: `${OUTUI3B}${n}.jpg`, fullPage: true, type: "jpeg", quality: 75 }); ui3b.shots.push(n);
+    }
+    await gp.close();
+  }
+  { // X94: manifest chỉ khai PNG, đúng cỡ của ảnh (đọc đầu file); favicon giữ icons/icon.svg (FILES của sw.js: bước offline)
+    const co = (f) => { const b = fs.readFileSync(ROOT + f); return b.toString("latin1", 1, 4) === "PNG" ? `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}` : "không phải PNG"; };
+    const ic = JSON.parse(fs.readFileSync(ROOT + "manifest.webmanifest", "utf8")).icons;
+    ui3b.icon = { co: ic.map((i) => `${i.purpose} ${i.sizes}`).join(", "), sai: ic.filter((i) => i.type !== "image/png" || !/\.png$/.test(i.src) || co(i.src) !== i.sizes).map((i) => i.src), favicon: /<link rel="icon" href="icons\/icon\.svg" type="image\/svg\+xml">/.test(fs.readFileSync(ROOT + "index.html", "utf8")) };
+  }
+  for (const sc of ["light", "dark"]) {
+    const k = ui3b.token[sc] || {}, so = ui3b.so[sc], thieu = [`${k.focus} trên ${k.bg}`, `${k.focus} trên ${k.surface}`, `${k.sun} trên ${k["hero-bg"]}`, `${k.focus} trên ${k["ok-soft"]}`, `ô nhập ${k.field} trên ${k.surface}`, `ô nhập ${k.field} trên ${k.bg}`].filter((x) => !(so.cap.get(x) || {}).anh);
+    if (!k.focus || k.focus !== (sc === "light" ? k.ink : k.sun)) ui3b.problems.push(`UI3b · ${sc} · --focus là ${k.focus}`);
+    if (thieu.length) ui3b.problems.push(`UI3b · ${sc} · cặp màu chưa gặp hoặc điểm ảnh khác màu tính: ${thieu.join("; ")}`);
+    if (so.the.size !== 6) ui3b.problems.push(`UI3b · ${sc} · Tab chỉ tới ${[...so.the].join()}`);
+    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập; viền bị khung cắt hết: ${so.kin.length}\n  ` + bangVien(so).join("\n  "));
+  }
+  const ui3bOK = !ui3b.problems.length && ui3b.done.length === 6 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet"].every((n) => ui3b.shots.includes(n))
+    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
+  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, ui3b.icon, "problems:", ui3b.problems);
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -9548,7 +9648,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

@@ -943,6 +943,25 @@ Các bước cũ đổi theo: `grades from data/grades.js` (ô Khối có mục 
 
 `tests/supabase/cloud-e2e.js`: “UX30 (X104)” (form hồ sơ đầu tiên mở ở “Chọn khối”, chưa chọn thì không lưu), “UX30 (X99)” (thêm một kì đã qua còn ghi dự kiến: “Đã qua · 2 mục” đứng đầu, thu gọn, tên kì chưa qua đầu tiên trong màn đầu; mở ra không có “Dự kiến”, “Trường đã báo lịch?”, dưới thẻ chỉ có link “Sửa”, mở form kì thi; rồi bỏ kì đó, không tải lại trang vì sẽ mất danh sách ô CAPTCHA của bản giả lập); Cài đặt không có nút vàng (“UX2: Cài đặt …”); “UX7b (X37)” có ba chủ đề, mỗi chủ đề từ 2 câu sai. Ảnh `c6d-lich-thi-da-qua-thu-gon`, `c6e-lich-thi-da-qua`.
 
+### 4.64 `focus ring and field borders (UI3b)`
+
+Bước của `tests/e2e.js` chạy sau bước UX30 (mục 4.63), trước bước `offline (L13)`; chạy riêng khoảng 15 giây.
+
+Kiểm thử Phiên UI3b (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UI3b”, X92–X94; chi tiết `docs/TINH-NANG.md` mục 9.4, 9.5, 9.22). Phần đo nằm ở `tests/do-vien.js`, dùng chung với `tests/supabase/cloud-e2e.js`:
+- `quetVien(trang, { khung, ten, say, so })` bấm Tab đi hết một vòng các nút, link, ô nhập, `summary` của trang (hay của khung bài ôn). Ở mỗi chỗ dừng: viền là nét liền 3px, cách 2px; màu viền từ 3:1 với nền ở bốn cạnh, tức nền của phần tử nằm ngay dưới viền (tính cả độ mờ). Cạnh bị khung `overflow` cắt, bị thanh dính che hay ra ngoài màn hình thì không tính; chỗ bị cắt cả bốn cạnh được đếm (`so.kin`), không báo lỗi.
+- `vienO(trang, { ten, say, so })` đo viền mọi ô nhập đang hiện: từ 3:1 với nền ngoài ô và với nền của chính ô. Không tính ô đánh dấu, ô chọn file, `#pinIn` (ẩn khỏi mắt).
+- Mỗi cặp màu viền, màu nền gặp lần đầu thì đọc điểm ảnh trên ảnh chụp để chắc màu tính ra là màu đã vẽ.
+
+Bước này đi qua, 360 × 740, sáng và tối là hai lượt độc lập:
+- **Bin** (`hocSinh3b`): “Ai đang học?”, nhập PIN, Hôm nay (thẻ chính nền đậm, thẻ “đã ôn xong” nền nhạt), Bài ôn hai bên, Lịch thi, Kết quả, Tài khoản (Đổi mã PIN), màn mở đề, câu trắc nghiệm, điền, tự luận, bảng số câu, hộp báo câu sai. Đối chứng (lượt sáng): đặt lại màu cũ (`--focus` là `--sun`, `--field` là `--line`) thì phần đo phải báo cả viền focus lẫn viền ô nhập.
+- **Người lớn** (`nguoiLon3b`): năm tab quản trị của Bố Minh, form thêm học sinh, sửa kì thi, nhập đề, Tài khoản; trang chính, báo cáo tuần của Mẹ Bin; màn thiết lập.
+- **Bốn bài ôn dạng trang trong khung** (`baiOn3b`): trang đầu ở mọi môn (viền của nút trong thẻ đầu đúng màu chữ của thẻ, đúng điểm ảnh), màn có ô viết.
+- Mỗi giao diện phải gặp đủ các cặp chính (viền trên giấy, thẻ trắng, thẻ chính, thẻ “đã ôn xong”; ô nhập trên thẻ, trên giấy) và tới được đủ sáu loại phần tử. `manifest.webmanifest` chỉ khai PNG, đúng cỡ ảnh ghi trong đầu file; favicon vẫn là `icons/icon.svg`.
+
+`audit` ở mọi màn (cờ `ui3bOK`; dòng `UI3b light:`, `UI3b dark:` của nhật ký ghi số chỗ dừng và mọi cặp màu kèm tương phản, thấp nhất đứng đầu; dòng `UI3b:` ghi danh sách lỗi). Ảnh ở `tests/screenshots/ui3b/`: `doi-pin`, `mo-de`, `the-dau` (thẻ đầu ở mọi màu môn), `o-viet`; chép sang `docs/hinh-ui3b/`.
+
+`tests/supabase/cloud-e2e.js`: “UI3b: …” đo viền ô nhập ở mọi ảnh (`vienO` trong `shot`), viền focus ở trang admin (tab Tài khoản ở 1366 × 768; Tạo tài khoản, xem nhanh, Câu bị báo, Nhật ký ở 360px). Ảnh `c18b-admin-1366`: ô tìm đang giữ focus.
+
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 
 Đến Phiên D1 (26/11/2026) đoạn dưới đây nằm trong CLAUDE.md (mục “Chạy và kiểm tra”); Phiên D1 chép nguyên văn sang đây. Thêm dạng câu mới, kiểm tra mới thì ghi vào đây.

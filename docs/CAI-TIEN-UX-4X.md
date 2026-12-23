@@ -1374,6 +1374,8 @@ Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (
 - **Kì đang thi mà app chưa có đề** (22/12/2026): Hôm nay của Duy lớp 11 ghi “Kiểm tra giữa học kì II còn 83 ngày”, không nhắc kì cuối kì I đang diễn ra, vì `practiceEvent` chỉ nhận kì có bài. Hết khi các phiên N11-ck1-* xong (hạn 20/1/2027); chưa thêm phiên.
 - **Tên đọc và tiêu đề trang** (axe-core, 22/12/2026): `aria-label` của dòng chủ đề (tab Bài ôn), của thẻ con khác chữ đang hiện (WCAG 2.5.3: người điều khiển bằng giọng nói đọc chữ trên màn thì không trúng); nhiều màn không có `h1` (tab Bài ôn, Kết quả, màn làm bài). Nhẹ, làm khi có phiên đụng tới các màn đó.
 - **“Lớp 4” tách hai dòng** ở tên kì trong tab “Mọi khối” của Lịch thi (22/12/2026): `nb()` chưa giữ liền “Lớp N”. Làm cùng ý 7 của Phiên UX29.
+- **Viền focus bị khung cắt** (Phiên UI3b, 23/12/2026; có từ trước, sáng và tối như nhau): khung `.list`, `.grp` có `overflow: hidden` nên cắt viền nằm ngoài dòng. Đi bằng phím Tab tới một nhóm đang gập (nhóm kì thi ở tab Bài ôn, “Đã qua · N mục” của Lịch thi, nhóm môn ở Đề có sẵn của app) hay dòng duy nhất của một danh sách thì không thấy viền nào; dòng ở giữa danh sách, dòng chủ đề chỉ thấy hai nét trên, dưới. UI3b giữ “cách 2px” như lời giao việc nên chưa sửa. Đề xuất: các dòng đó vẽ viền vào trong (`outline-offset: -3px`), cả `.lrow` của l4, l6.
+- **Ô số câu đang mở trông giống ô đang focus ở giao diện sáng** (Phiên UI3b, 23/12/2026): ô đang mở của bảng số câu có sẵn vòng 2px `--ink`, nay viền focus cũng màu `--ink` (3px, cách 2px). Chỉ gặp khi đi bằng phím trong bảng số câu, giao diện sáng. PD xem khi kiểm thử thiết kế.
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
