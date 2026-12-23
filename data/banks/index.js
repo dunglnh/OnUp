@@ -3161,6 +3161,13 @@ window.ONTAP_SEED_BANKS = [
       "Sức hấp dẫn của truyện kể": [1, 1, 1], "Vẻ đẹp của thơ ca": [1, 1, 1], "Nghệ thuật thuyết phục trong văn nghị luận": [1, 1, 1],
       "Sức sống của sử thi": [1, 1, 1], "Tích trò sân khấu dân gian": [1, 1, 1], "Từ Hán Việt. Lỗi dùng từ, lỗi về trật tự từ": [2, 2, 1],
       "Mạch lạc và liên kết. Trích dẫn, cước chú, tỉnh lược": [3, 1, 0], "Viết": [0, 0, 1] } } },
+  { id: "van10-gk1-de1", title: "Ngữ văn 10 · Giữa kì I · Đề 1", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  { id: "van10-gk1-de2", title: "Ngữ văn 10 · Giữa kì I · Đề 2", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
+  /* Ngữ văn 10 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 10 tập một, Bài 1–2; Phiên N10-gk1-van). Kì đã thi khi làm đề (2–13/11/2026): đề dùng để ôn theo chủ đề học kì I và cho năm học 2027–2028. Phạm vi mặc định PO chọn, khớp nguồn tra lại ngày 24/12/2026 (đề cương, ngân hàng câu hỏi giữa kì 1 của hoatieu.vn; 13 đề giữa kì 1 Ngữ văn 10 Kết nối tri thức của Loigiaihay: thần thoại 5 đề, thơ 5 đề, sử thi 2 đề, văn nghị luận 1 đề); trường kiểm tra cả Bài 3 thì note nhắc ôn đề cuối kì I. Dùng đúng chữ chủ đề của kho cuối kì I. Kho câu = 25 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt, 1 câu Viết) + 50 câu của 2 đề cố định. Ma trận 10 – 8 – 7: hai chủ đề đọc hiểu theo tên Bài 1, 2, mỗi chủ đề [2, 2, 2]; chủ đề tiếng Việt gộp hai mục Thực hành tiếng Việt của Bài 1–2 [6, 4, 2]; Viết [0, 0, 1]. Hai đề cố định và phần câu riêng đều đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút. Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
+  { id: "van10-gk1-ngau-nhien", title: "Ngữ văn 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js",
+    pool: { from: ["van10-gk1-de1", "van10-gk1-de2"], matrix: {
+      "Sức hấp dẫn của truyện kể": [2, 2, 2], "Vẻ đẹp của thơ ca": [2, 2, 2], "Từ Hán Việt. Lỗi dùng từ, lỗi về trật tự từ": [6, 4, 2],
+      "Viết": [0, 0, 1] } } },
   { id: "van10-ck2-ngau-nhien", title: "Ngữ văn 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js",
     pool: { from: ["van10-ck2-de1", "van10-ck2-de2"], matrix: {
       "Nguyễn Trãi – “Dành còn để trợ dân này”": [1, 1, 1], "Quyền năng của người kể chuyện": [1, 1, 1], "Thế giới đa dạng của thông tin": [2, 2, 2],
@@ -4231,9 +4238,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Nguyễn Trãi – “Dành còn để trợ dân này”", 27, "gk2 ck2"], ["Quyền năng của người kể chuyện", 27, "gk2 ck2"],
     ["Từ Hán Việt", 14, "gk2 ck2"], ["Biện pháp chêm xen", 14, "gk2 ck2"], ["Biện pháp liệt kê", 14, "gk2 ck2"],
     ["Thế giới đa dạng của thông tin", 18, "ck2"], ["Hành trang cuộc sống", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 12, "ck2"],
-    ["Sức hấp dẫn của truyện kể", 10, "ck1"], ["Vẻ đẹp của thơ ca", 10, "ck1"], ["Nghệ thuật thuyết phục trong văn nghị luận", 12, "ck1"],
-    ["Sức sống của sử thi", 10, "ck1"], ["Tích trò sân khấu dân gian", 10, "ck1"], ["Từ Hán Việt. Lỗi dùng từ, lỗi về trật tự từ", 10, "ck1"],
-    ["Mạch lạc và liên kết. Trích dẫn, cước chú, tỉnh lược", 10, "ck1"]
+    ["Sức hấp dẫn của truyện kể", 28, "gk1 ck1"], ["Vẻ đẹp của thơ ca", 28, "gk1 ck1"],
+    ["Nghệ thuật thuyết phục trong văn nghị luận", 12, "ck1"], ["Sức sống của sử thi", 10, "ck1"], ["Tích trò sân khấu dân gian", 10, "ck1"],
+    ["Từ Hán Việt. Lỗi dùng từ, lỗi về trật tự từ", 46, "gk1 ck1"], ["Mạch lạc và liên kết. Trích dẫn, cước chú, tỉnh lược", 10, "ck1"]
   ],
   "10-vatli.js": [
     ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
