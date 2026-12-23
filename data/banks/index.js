@@ -3528,6 +3528,14 @@ window.ONTAP_SEED_BANKS = [
   /* Lịch sử 11 · Kiểm tra cuối năm (Kết nối tri thức, Lịch sử 11, bản in năm 2026, Bài 7–13: ôn Bài 7–8; trọng tâm các cuộc cải cách và Biển Đông, Bài 9–13; Phiên N11-ck2-lichsu-diali). Kho thứ hai của Lịch sử 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo nguồn đa số (đề thật không có Bài 5–6; mặc định PO là Bài 5–13): xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 6 chủ đề: ôn 2 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 5 câu, bốn chủ đề mới (Bài 9; Bài 10–11 ghi gọn; Bài 12; Bài 13) 20 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Bài 9, Bài 10–11): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "lichsu11-ck2-de1", title: "Lịch sử 11 · Cuối năm · Đề 1", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
   { id: "lichsu11-ck2-de2", title: "Lịch sử 11 · Cuối năm · Đề 2", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
+  /* Lịch sử 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Lịch sử 11, bản in năm 2026, Bài 1–4, trọng tâm Bài 3–4; Phiên N11-ck1-lichsu-diali) */
+  { id: "lichsu11-ck1-de1", title: "Lịch sử 11 · Cuối kì I · Đề 1", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
+  { id: "lichsu11-ck1-de2", title: "Lịch sử 11 · Cuối kì I · Đề 2", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
+  { id: "lichsu11-ck1-ngau-nhien", title: "Lịch sử 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js",
+    pool: { from: ["lichsu11-ck1-de1", "lichsu11-ck1-de2"], matrix: {
+      "Một số vấn đề chung về cách mạng tư sản": [2, 2, 2], "Sự xác lập và phát triển của chủ nghĩa tư bản": [2, 2, 2],
+      "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết": [2, 1, 2],
+      "Chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay": [4, 3, 1] } } },
   { id: "lichsu11-ck2-ngau-nhien", title: "Lịch sử 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js",
     pool: { from: ["lichsu11-ck2-de1", "lichsu11-ck2-de2"], matrix: {
       "Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam": [1, 1, 0],
@@ -3544,6 +3552,14 @@ window.ONTAP_SEED_BANKS = [
   /* Địa lí 11 · Kiểm tra cuối năm (Kết nối tri thức, Địa lí 11, Bài 20–27: ôn Liên bang Nga; trọng tâm Nhật Bản, Trung Quốc, Bài 23–27; Phiên N11-ck2-lichsu-diali). Kho thứ hai của Địa lí 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo nguồn đa số (đề thật không có Tây Nam Á, Hoa Kỳ trừ vài câu, không có Cộng hoà Nam Phi; mặc định PO là Bài 15–31): xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 5 chủ đề: ôn Liên bang Nga (chữ chủ đề giữ nguyên) 3 câu, bốn chủ đề mới theo tên Bài 23, 24, 26, 27 là 22 câu. Hai đề cố định chia đúng ma trận, nên mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Kinh tế Trung Quốc): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "diali11-ck2-de1", title: "Địa lí 11 · Cuối năm · Đề 1", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
   { id: "diali11-ck2-de2", title: "Địa lí 11 · Cuối năm · Đề 2", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
+  /* Địa lí 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Địa lí 11, bản in năm 2026, Bài 1–13 trừ bài thực hành, trọng tâm Bài 9–13; Phiên N11-ck1-lichsu-diali) */
+  { id: "diali11-ck1-de1", title: "Địa lí 11 · Cuối kì I · Đề 1", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
+  { id: "diali11-ck1-de2", title: "Địa lí 11 · Cuối kì I · Đề 2", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
+  { id: "diali11-ck1-ngau-nhien", title: "Địa lí 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js",
+    pool: { from: ["diali11-ck1-de1", "diali11-ck1-de2"], matrix: {
+      "Một số vấn đề về kinh tế – xã hội thế giới": [2, 1, 1], "Khu vực Mỹ La tinh": [1, 2, 1], "Liên minh châu Âu (EU)": [2, 1, 2],
+      "Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Đông Nam Á": [2, 1, 1], "Kinh tế khu vực Đông Nam Á": [1, 2, 1],
+      "Hiệp hội các quốc gia Đông Nam Á (ASEAN)": [2, 1, 1] } } },
   { id: "diali11-ck2-ngau-nhien", title: "Địa lí 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js",
     pool: { from: ["diali11-ck2-de1", "diali11-ck2-de2"], matrix: {
       "Liên bang Nga": [1, 1, 1], "Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản": [2, 2, 1], "Kinh tế Nhật Bản": [2, 1, 2],
@@ -4190,7 +4206,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Khu vực Tây Nam Á", 14, "gk2"], ["Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ", 12, "gk2"], ["Kinh tế Hoa Kỳ", 12, "gk2"],
     ["Liên bang Nga", 17, "gk2 ck2"], ["Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản", 10, "ck2"],
     ["Kinh tế Nhật Bản", 10, "ck2"], ["Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc", 12, "ck2"],
-    ["Kinh tế Trung Quốc", 11, "ck2"]
+    ["Kinh tế Trung Quốc", 11, "ck2"], ["Một số vấn đề về kinh tế – xã hội thế giới", 10, "ck1"], ["Khu vực Mỹ La tinh", 10, "ck1"],
+    ["Liên minh châu Âu (EU)", 11, "ck1"], ["Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Đông Nam Á", 11, "ck1"],
+    ["Kinh tế khu vực Đông Nam Á", 10, "ck1"], ["Hiệp hội các quốc gia Đông Nam Á (ASEAN)", 11, "ck1"]
   ],
   "11-hoahoc.js": [
     ["Khái niệm về cân bằng hoá học", 10, "ck1"], ["Cân bằng trong dung dịch nước", 10, "ck1"],
@@ -4214,7 +4232,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam", 15, "gk2 ck2"],
     ["Khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam", 20, "gk2 ck2"], ["Cuộc cải cách của Hồ Quý Ly và Triều Hồ", 10, "ck2"],
     ["Cuộc cải cách của Lê Thánh Tông và Minh Mạng", 10, "ck2"], ["Vị trí và tầm quan trọng của Biển Đông", 10, "ck2"],
-    ["Việt Nam và Biển Đông", 10, "ck2"]
+    ["Việt Nam và Biển Đông", 10, "ck2"], ["Một số vấn đề chung về cách mạng tư sản", 14, "ck1"],
+    ["Sự xác lập và phát triển của chủ nghĩa tư bản", 15, "ck1"], ["Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết", 12, "ck1"],
+    ["Chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay", 20, "ck1"]
   ],
   "11-sinhhoc.js": [
     ["Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật", 12, "gk2 ck2"], ["Cảm ứng ở động vật", 19, "gk2 ck2"],
