@@ -1,6 +1,6 @@
 # Sửa lỗi cơ bản sau khi dùng thử (16/10/2026)
 
-Bốn phiên sửa đầu (9a, 9b, 9c: L1–L14, PR #21, #22, #23; 9d: L15–L19, lỗi phát sinh khi rà soát lại ngày 17/10, PR #29) đã gộp vào `main`; ảnh 360px sau Phiên 9b: [hinh-360/](hinh-360/). Lần rà soát thứ ba (18/10/2026, sau Phiên K3) tìm thêm L20–L26 (nhóm E, Phiên 9e, TA1, TA2); trong đó L21 là yêu cầu của chủ app: **đề môn Tiếng Anh của mọi khối phải 100% tiếng Anh**. Góp ý chạy thử ngày 19/10/2026: L27 (nhóm F, Phiên 9f). Rà lời giao việc N2–N12 cùng ngày: L28 (kiểm thử hỏng theo ngày chạy), L29–L31 (ô nhập số trên điện thoại) (nhóm G, Phiên 9g, 9h). Kiểm thử định kì ngày 20/10/2026, sau Phiên 9g, 9h: L32 (gõ phân số, hỗn số có khoảng trắng), L33 (câu điền về số âm lộ dấu của đáp án) (nhóm H, Phiên 9i; L33 sửa trong Phiên N4). Chủ app báo ngày 21/10/2026, sau Phiên 9i: L34 (câu điền đáp án phân số, gõ kèm đơn vị bị chấm sai) (nhóm I, Phiên 9j); sau Phiên 9j: L35 (câu điền đáp án phân số âm viết bằng dấu trừ chữ in) (nhóm J, Phiên 9k); bài ôn KHTN giữa kì I lớp 6 đánh số bài theo bộ sách khác: L36 (nhóm K, Phiên 9l). Phiên N24b ghi ngày 21/10/2026 (PO ghi mã): đề và bài ôn Ngữ văn 6 còn câu về hai văn bản sách in năm 2026 đã thay: L37 (nhóm L, Phiên 9m). Phiên DS1 dò bài ôn giữa kì I lớp 4, 6 với sách in năm 2026 ngày 23/10/2026: L40, L41 (bài ôn lớp 4), L42 (phần Toán của bài ôn lớp 6) (nhóm N, Phiên 9p, 9q). Trạng thái và việc còn chờ (bố mẹ thử L17 và L29–L31 trên iPhone thật) chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). File này giữ phần mô tả lỗi, cách sửa và lời giao việc (mục 3).
+Bốn phiên sửa đầu (9a, 9b, 9c: L1–L14, PR #21, #22, #23; 9d: L15–L19, lỗi phát sinh khi rà soát lại ngày 17/10, PR #29) đã gộp vào `main`; ảnh 360px sau Phiên 9b: [hinh-360/](hinh-360/). Lần rà soát thứ ba (18/10/2026, sau Phiên K3) tìm thêm L20–L26 (nhóm E, Phiên 9e, TA1, TA2); trong đó L21 là yêu cầu của chủ app: **đề môn Tiếng Anh của mọi khối phải 100% tiếng Anh**. Góp ý chạy thử ngày 19/10/2026: L27 (nhóm F, Phiên 9f). Rà lời giao việc N2–N12 cùng ngày: L28 (kiểm thử hỏng theo ngày chạy), L29–L31 (ô nhập số trên điện thoại) (nhóm G, Phiên 9g, 9h). Kiểm thử định kì ngày 20/10/2026, sau Phiên 9g, 9h: L32 (gõ phân số, hỗn số có khoảng trắng), L33 (câu điền về số âm lộ dấu của đáp án) (nhóm H, Phiên 9i; L33 sửa trong Phiên N4). Chủ app báo ngày 21/10/2026, sau Phiên 9i: L34 (câu điền đáp án phân số, gõ kèm đơn vị bị chấm sai) (nhóm I, Phiên 9j); sau Phiên 9j: L35 (câu điền đáp án phân số âm viết bằng dấu trừ chữ in) (nhóm J, Phiên 9k); bài ôn KHTN giữa kì I lớp 6 đánh số bài theo bộ sách khác: L36 (nhóm K, Phiên 9l). Phiên N24b ghi ngày 21/10/2026 (PO ghi mã): đề và bài ôn Ngữ văn 6 còn câu về hai văn bản sách in năm 2026 đã thay: L37 (nhóm L, Phiên 9m). Phiên DS1 dò bài ôn giữa kì I lớp 4, 6 với sách in năm 2026 ngày 23/10/2026: L40, L41 (bài ôn lớp 4), L42 (phần Toán của bài ôn lớp 6) (nhóm N, Phiên 9p, 9q). Các nhóm sau (O đến AC) ở mục 1. Trạng thái và việc còn chờ (bố mẹ thử L17 và L29–L31 trên iPhone thật) chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). File này giữ phần mô tả lỗi, cách sửa và lời giao việc (mục 3).
 
 **Cách đã thử:** chạy mã nhánh `main` (commit `5866b72`, giống bản đang đăng trên GitHub Pages) bằng Chromium tự động, màn hình điện thoại 360×740, rồi thêm chế độ tối và màn hình 1280px. Đi hết các luồng:
 - thiết lập lần đầu và các tab quản trị;
@@ -670,6 +670,27 @@ Chủ app giao ngày 22/12/2026: “UAT App ở tất cả các role, ghi lỗi 
 - e) Linh đã chọn môn: thẻ kì thi ở Lịch thi ghi “85 chủ đề · 16 đề” (đúng môn của con) nhưng vẫn liệt kê đủ 11 môn. Chi tiết kì thi thì chỉ ghi môn của con (`openEvent` lọc theo `studySet`, `eventRow` thì không).
 - f) Câu nối cột: “Đã nối đủ. Chạm một ô bên trái để đổi.”, “Bạn nối hết các ô bên trái” (`TXT`, cả hai cột chữ), mà hai nhóm ô xếp trên dưới ở mọi cỡ màn. 98 trong 359 câu nối cột ghi “ở cột trái … ở cột phải”, trên màn không có gì cho biết đâu là cột trái.
 - g) Hai chỗ của phần nhập đề (Cài đặt › Đề tự soạn, đầu trang Đề tự soạn): “Dán câu hỏi từ Word, Zalo, sách bài tập. App tự nhận dạng trắc nghiệm, …”. App chỉ nhận đề viết theo mẫu riêng (`*` trước đáp án đúng, `-` trước đáp án sai); dán đề kiểu “A. B. C. D. … Đáp án: B” thì nhận 0 câu, lời báo “Chưa nhận ra dạng câu” không nói cách sửa. Nhận luôn kiểu đề đó là X101.
+
+### Nhóm AC · PO rà lời giao việc ngày 23/12 (Phiên 9ag, 9ah)
+
+Ngày 23/12/2026 chủ app giao PO rà các lời giao việc, xem kĩ các phiên code. PO đọc lại mô tả Pull Request của các phiên gần đây, chạy trên `main` commit `33aa9d1` và thấy hai lỗi các phiên đã ghi mà chưa có mã.
+
+**L66. Đề bài mất dấu xuống dòng. Vừa.**
+- Hiện tượng: 20 câu của kho lớp 10 cuối kì I có dấu xuống dòng trong đề bài: Ngữ văn 15 câu (`van10-ck1-*`), Vật lí 2, Hoá học 2, Toán 1. App dồn thành một đoạn: khổ thơ, lời thoại, các ý a, b, c dính liền. Ví dụ `van10-ck1-de1` câu 6: bài hai-cư ba dòng hiện thành một dòng rồi nối luôn vào câu hỏi. Lớp 10 đang thi kì này đến 8/1/2027.
+- Nguyên nhân: `.qtext` ở css/app.css không có `white-space: pre-line`; đoạn đọc (`.psg-text`) và báo cáo (`.rp-q`) thì có. Phiên N11-ck1-van ghi ở Pull Request (PR #508).
+- PO đo ở 360px, thêm `white-space: pre-line` cho `.qtext`: trong 21 178 câu chỉ 20 câu này đổi chiều cao hay cách ngắt dòng.
+
+**L67. Kiểm thử hỏng, chập chờn. Nhẹ (không ảnh hưởng người dùng).**
+- a) `node tests/thu-cong-cu.js` không in CONG CU OK (có từ trước PR #473). Lỗi thứ nhất: hàm `chuScript` của tests/soat-nhap.js không thấy script giữ kho `lichsu12-tn`, vì script đang soát (`--mon`) bị loại khỏi danh sách; nó lấy nhầm tests/lichsu-diali10-ck2.js (file đó có chữ `lichsu12-tn-de4` ở `GAN_DA_XEM`) rồi báo 6 lỗi “kho khác” giả. PO sửa thử chỗ này thì lộ lỗi thứ hai: `ta7-ck1-de1` câu 10 có đáp án “any” của câu 18.
+- b) `node tests/toan12-tn.js` báo lỗi trên máy không có `../OnUp-Book` (192 script kia của `tests/chay-mon.js` vẫn OK): danh sách cụm bỏ qua `TU_CHUNG` lấy tên chương từ README của sách. PO thử thêm cụm “đạo hàm” thì in MATH OK.
+- c) Bước UX24 của tests/e2e.js: điều kiện `/^Còn 39:\d\d$/` hỏng khi lượt thi rời đề ngay trong giây đầu, đồng hồ còn “40:00” (PR #480).
+- d) Bước UX30 của tests/e2e.js: mở link có `?cach=on-luyen` rồi `reload()` ngay; app có lúc đã bỏ `?cach=` khỏi địa chỉ nên trang tải lại chỉ có màn mở đề (PR #513).
+
+**Ghi nhận khác của các phiên, chưa lập mã** (PO gom từ mô tả Pull Request, xét ở lượt sau; viền focus bị khung cắt của PR #513 đã ghi ở mục 5 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)):
+- PR #511: tuần con chưa làm bài nào mà sắp thi, báo cáo có hai câu khuyên hai việc khác nhau (“Tuần sau bắt đầu nhẹ nhàng: …” và “Sắp thi: …”).
+- PR #507: Tiếng Anh 4 cuối kì I mỗi Unit chỉ 6–8 câu nên Hôm nay luôn gợi ý môn khác trước; ở 360px, link “Ôn chủ đề: … →” có tên dài thì mũi tên rơi xuống một dòng riêng.
+- PR #505: khối tự chấm không có nút về bài trước, bỏ qua một bài là không chấm lại được; file lịch điện thoại (`.ics`) ghi mọi môn của kì, cả khi con lớp 10–12 đã chọn môn.
+- PR #473: câu bị báo trước Phiên 9ad hiện mã đề thô “tincn4-ck1-de1”; kho Tin học, Công nghệ 4 cuối kì I có 7 cặp câu lộ đáp án (`LO_CHU_CU` của tests/tin-congnghe4-ck1.js).
 
 ---
 
@@ -1628,6 +1649,25 @@ Sáu lỗi của đợt chạy thử 22/12/2026, một Pull Request. Sửa `js/q
 
 ---
 
+### Phiên 9ag
+
+**L66 · Đề bài giữ dấu xuống dòng.** Sửa `css/app.css`, `tests/`, tài liệu. Không sửa chữ câu trong `data/banks/`: đổi chữ là đổi mã câu, con mất lịch sử “Ôn câu sai”.
+- Thêm `white-space: pre-line` cho `.qtext`. Làm cùng cách ở các chỗ khác in đề bài: khối tự chấm (`.self-q > b`), trang cả đề (`.all-q > p`), ô xem trước (`.pv-q`), câu xem lại ở màn kết quả. Chỉ đặt cho phần tử chứa đúng chữ đề bài, để dấu xuống dòng của mẫu HTML không thành dòng trống.
+- Câu không có dấu xuống dòng hiện y như cũ.
+
+Xong khi:
+- Bước mới “line breaks in question text (L66)” của `tests/e2e.js`, 360px sáng và tối: `van10-ck1-de1` câu 6 có ba dòng thơ riêng; `toan10-ck1-de2` câu 15 các ý a, b ở dòng riêng, cả ở khối tự chấm; `audit` sạch.
+- `tests/e2e.js` in E2E OK, `tests/supabase/cloud-e2e.js` in CLOUD E2E OK.
+
+### Phiên 9ah
+
+**L67 · Kiểm thử hỏng, chập chờn.** Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (nhóm “Trước 31/12/2026: kiểm thử hỏng, chập chờn (L67)”), để lượt tự chạy làm theo thứ tự của hàng đợi. Chỉ sửa `tests/`.
+
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505). Phiên chờ làm: 9ac (L56, L57); lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), sau các phiên lớp 10, 11 có hạn 20/1/2027. Lỗi mới thì QC ghi mã (tiếp theo L66) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505). Phiên chờ làm: 9ag (L66), chủ app mở tay, lời giao việc ngay dưới đây; 9ah (L67) và 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L68) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+
+**Phiên 9ag · Đề bài giữ dấu xuống dòng (L66)** (sửa `css/`, chủ app mở tay và Merge; làm sớm vì lớp 10 đang thi cuối kì I đến 8/1/2027)
+> Đọc CLAUDE.md (“Quy ước code”, “Viết bước kiểm thử mới”); L66 ở mục 1, đoạn “Phiên 9ag” ở mục 2 của docs/SUA-LOI-CHAY-THU.md. Làm L66 theo đoạn đó. Sửa `css/app.css`, `tests/`, tài liệu; không sửa `data/banks/`, `modules/`; chỉ sửa `js/` khi cần bọc chữ đề bài trong một thẻ riêng.
+>
+> Xong khi: đủ các ý “Xong khi” của đoạn “Phiên 9ag”. Ghi bước kiểm thử vào mục 4 của tests/README.md. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên 9ag: …”, không Merge), có ảnh 360px trước và sau của câu 6 `van10-ck1-de1`. Có số Pull Request thì cập nhật bảng “Đã xong”, dòng trạng thái của docs/KE-HOACH-PHAT-TRIEN-ONUP.md, câu “Phiên chờ làm” ở trên và xóa khối này.
