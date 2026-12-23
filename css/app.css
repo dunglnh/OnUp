@@ -349,7 +349,7 @@ button.item{width:100%;text-align:left;background:transparent;border-left:0;bord
    .grp>summary), mỗi chủ đề một a.item.trow (cả dòng là link, lề trái 28px, cao ≥ 56px; ô bên phải 44px: ✓, "›" hay nút vàng nhỏ "Ôn");
    dòng .t-note cuối nhóm cho môn không có chủ đề ("Toán chỉ có ở Làm đề như thi."); dòng .t-few cuối môn cho chủ đề ít câu (Phiên UX29,
    X85: "3 chủ đề ít câu, ôn trong đề: …"), lùi vào như dòng chủ đề */
-.tsub{border-top:1px solid var(--line);min-width:0}
+.tsub{border-top:1px solid var(--line);min-width:0;scroll-margin-top:84px} /* thanh trên dính cao 70px (mở môn vừa ôn: practiceView, UX30) */
 .list>.tsub:first-child{border-top:0}
 .tsub>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;cursor:pointer;list-style:none}
 .tsub>summary::-webkit-details-marker{display:none}
@@ -372,7 +372,9 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .month{font-weight:700;color:var(--muted);margin-top:10px;font-size:1rem}
 .ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
 .ev.ioe{border-left-color:var(--ioe)} .ev.moc{border-left-color:var(--moc);background:transparent} .ev.thi-khac{border-left-color:var(--sun)}
-.ev.past{opacity:.6}
+/* kì đã qua (details.grp#pastEv, pastBox trong js/app.js; Phiên UX30, X99): chữ màu muted, đủ tương phản, không làm mờ cả thẻ; nhãn giữ màu */
+.ev.past,#pastEv>.list{color:var(--muted)}
+.past-ev{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
 .ev.now{border-color:var(--sun);border-left-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
 .ev .d{font-weight:700;line-height:1.1}
 .ev .d small{display:block;font-family:var(--body);font-weight:500;font-size:.8125rem;color:var(--muted)}
@@ -504,6 +506,8 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
 .qtext{font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
 .qtext.long{font-size:1.02rem;font-weight:500;line-height:1.65}
+/* chỉ số dưới trong chữ của câu ("F_ms" → F<sub>ms</sub>, nbNum trong js/quiz.js; Phiên UX30, X102): nhỏ nhất 13px, không làm cao dòng */
+sub{font-size:max(13px,.75em);line-height:0;position:relative;top:.3em;vertical-align:baseline}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts.wide{grid-template-columns:1fr}
 @media (max-width:420px){.opts{grid-template-columns:1fr}}
@@ -761,6 +765,5 @@ body.playing{padding-bottom:0}
   .panel,.stat,.ev,.item,.rp-sub,.rp-days{break-inside:avoid}
   h1,h2,.label{break-after:avoid}
   .bar,.bar i,.rp-day,.tag,.av,.ev{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ev.past{opacity:1}
   a{color:inherit;text-decoration:none}
 }

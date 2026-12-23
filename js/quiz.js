@@ -89,7 +89,9 @@
    Quiz.topicBank(srcs, topic, meta): đề "Ôn chủ đề" (Phiên UX14, X48), kho câu của một chủ đề trong các đề có sẵn của một khối, một
      môn, rút Quiz.TOPIC_N (10) câu bằng Quiz.draw (xem topicBank). opts.topicHref(chủ đề) → địa chỉ đề đó: chủ đề cần ôn thêm ở màn kết
      quả (#qzTopics) có nút "Ôn 10 câu: <chủ đề>"; opts.topicN(chủ đề) → số câu của đề đó, để chủ đề ít câu ghi "Ôn 3 câu: …" (Phiên
-     UX29, X85). Quiz.TOPIC_MIN (5): từ bao nhiêu câu thì chủ đề có dòng riêng ở tab Bài ôn (js/app.js, topicsOf).
+     UX29, X85). Quiz.TOPIC_MIN (5): từ bao nhiêu câu thì chủ đề có dòng riêng ở tab Bài ôn (js/app.js, topicsOf). opts.nextTopic() →
+     { href, t, lang? } hoặc null (Phiên UX30, X100): chủ đề kế tiếp sau một lượt "Ôn chủ đề" làm hết, cho nút "Ôn tiếp: <chủ đề>" (#qzNext) ở
+     màn kết quả; gọi sau onFinish. lang: ngôn ngữ của tên chủ đề.
    Quiz.key(q): mã ổn định của một câu (băm nội dung), dùng để ghi nhớ câu đã làm; opts.onMarks nhận [[mã câu, điểm]].
    Báo câu sai (Phiên R1): có opts.onReport thì dưới lời giải khi ôn luyện (sau khi Kiểm tra, cả câu tự luận sau khi Xem gợi ý)
      và dưới từng câu ở màn kết quả (câu cần xem lại, câu tự luận tự chấm) có link nhỏ "Báo câu này sai"; bấm thì mở hộp
@@ -179,6 +181,8 @@
       praise: (d, nm) => (d >= 9 ? `Xuất sắc${nm}!` : d >= 8 ? `Giỏi lắm${nm}!` : d >= 6.5 ? `Khá tốt${nm}! Cố thêm chút nữa nhé.` : d >= 5 ? `Được rồi${nm}! Ôn thêm là lên điểm thôi.` : `Chưa sao${nm}. Xem lại lời giải rồi thử lại nhé.`),
       cmpMore: (n, p) => `Hơn lần trước ${n} câu (${p})`, cmpLess: (n, p) => `Kém lần trước ${n} câu (${p})`, cmpSame: (p) => `Bằng lần trước (${p})`, cmpPrev: (p) => `Lần trước: ${p}`,
       retry: (n) => `Ôn lại ${n} câu sai`, againAll: "Làm lại cả đề", retryHead: "Ôn lại câu sai", retryNote: "Lượt ôn lại câu sai không lưu điểm.",
+      // lượt "Ôn chủ đề" làm hết (Phiên UX30, X100): nút sang chủ đề kế tiếp (t: tên chủ đề, HTML đã esc), link làm bộ câu khác của chủ đề này
+      nextTopic: (t) => `Ôn tiếp: ${t}`, moreTopic: (n) => `${n} câu khác của chủ đề này`,
       qN: (n) => `Câu ${n}`, rvTap: "bấm để xem đáp án, lời giải",
       // xem lại câu đúng/sai 4 ý, nối cột, sắp xếp (Phiên 9af, L64): dòng tóm tắt ghi số ý đúng (tf4Part, mtPart), "Chưa đúng thứ tự", rồi rvSee;
       // rvMark: tên đọc của dấu ✓, ✗ trước mỗi ý; rvPicked, rvMatched: phần con trả lời ở ý sai (v: Đúng, Sai; s: chữ của ô đã nối)
@@ -293,6 +297,7 @@
       praise: (d, nm) => (d >= 9 ? `Excellent${nm}!` : d >= 8 ? `Great job${nm}!` : d >= 6.5 ? `Good work${nm}! Keep it up.` : d >= 5 ? `Nice try${nm}! A bit more practice and you'll get there.` : `Don't worry${nm}. Read the guides and try again.`),
       cmpMore: (n, p) => `${n} more than last time (${p})`, cmpLess: (n, p) => `${n} fewer than last time (${p})`, cmpSame: (p) => `Same as last time (${p})`, cmpPrev: (p) => `Last time: ${p}`,
       retry: (n) => `Review ${n} ${n === 1 ? "mistake" : "mistakes"}`, againAll: "Try the whole test again", retryHead: "Reviewing mistakes", retryNote: "Reviewing your mistakes is not scored.",
+      nextTopic: (t) => `Next: ${t}`, moreTopic: (n) => `${n} more ${n === 1 ? "question" : "questions"} on this topic`,
       qN: (n) => `Question ${n}`, rvTap: "tap to see the answer and guide",
       rvSee: "tap to see", rvOrd: "Not in the right order", rvMark: { ok: "You got it right", bad: "You got it wrong" }, rvPicked: (v) => `you chose ${v}`, rvMatched: (s) => `you matched: ${s}`,
       sheet: "Answers", sheetAria: "Answers for this round", sheetTap: "Tap a number to review that question.", peekClose: "Close",
@@ -383,11 +388,34 @@
   // "Unit N" của chủ đề Tiếng Anh giữ liền như "Đề N" (Phiên UX26, X87); "Bài N", "Lớp N" và khoảng số "1–37" cũng giữ liền (U+2060, kí tự
   // nối không có bề rộng, sau gạch nối đứng giữa hai số; Phiên UX29)
   const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
-  /* Số trong dữ liệu ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt,
-     để số không bị tách ra hai dòng ở màn hình hẹp. Dùng sau esc() cho chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời,
-     lời giải, đoạn đọc, thang tự chấm, chủ đề); không dùng cho aria-label, hình. Dữ liệu, Quiz.key, Quiz.text giữ khoảng trắng thường;
-     cách chấm không đổi (fillRight, numVals coi U+00A0 như khoảng trắng thường). Quiz.nbNum cho js/app.js. */
-  const nbNum = (s) => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0");
+  /* Chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời, lời giải, đoạn đọc, thang tự chấm, chủ đề), dùng sau esc():
+     1. số ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt, để số không
+        bị tách ra hai dòng ở màn hình hẹp;
+     2. số và đơn vị ngay sau nó ("6 cm", "20 °C", "= 42 (cm²)", "5 người/km²"; Phiên UX30, X102): khoảng trắng không ngắt. UNITS là các đơn vị
+        đo; dạng "chữ/chữ" luôn là đơn vị. Sau đơn vị còn chữ hay số thì không phải ("5 mặt"). Không có "ngày", "tháng", "năm": "ngày 2 tháng
+        9 năm 1945" không được dính "9 năm";
+     3. khoảng, toạ độ trong ngoặc tròn, ngoặc vuông có dấu ";" ("(−∞; 2]", "M(1; −2; 3)"), trong ngoặc tối đa 16 kí tự: các khoảng trắng bên
+        trong không ngắt; dài hơn thì để ngắt như thường, cho khỏi tràn khung;
+     4. chỉ số dưới viết bằng "_": "F_ms", "U_vào1", "qV_M" hiện chữ nhỏ dưới dòng (<sub>, css/app.css): một chữ cái Latinh hay Hi Lạp (có thể
+        thêm một chữ hoa hoặc "đ"), "_", một đến năm chữ, số. Giữ nguyên kiểu gen ("A_B_", "A_bb", "aaB_"; isGene), tên biến ("so_ban",
+        "ma_lop"), chỗ trống "___". "U_bI" là U_b nhân I: chữ hoa cuối đứng sau chữ thường là đại lượng kế tiếp.
+     Kết quả là HTML (có <sub>): gán bằng innerHTML, không textContent; đặt trong một <span> khi ô chứa là khung flex (.opt, .grow), không thì
+     <sub> thành một mục riêng, tách khỏi chữ; không dùng cho aria-label, hình. Dữ liệu, Quiz.key, Quiz.text giữ
+     khoảng trắng thường và "_"; cách chấm không đổi (fillRight, numVals coi U+00A0 như khoảng trắng thường). Quiz.nbNum cho js/app.js. Hai bài
+     ôn l4-giua-ki-1, l6-giua-ki-1 có bản riêng, chỉ có ý 1. Không dùng lookbehind trong biểu thức: Safari trước 16.4 không đọc được cả file. */
+  const UNITS = ("km hm dam m dm cm mm μm µm nm pm Å inch px pt ha tấn tạ yến kg hg dag g mg μg µg lít L dL mL l dl ml giờ phút giây h min s ms μs µs ns "
+    + "°C °F ° độ K cal kcal Kcal J mJ μJ µJ kJ MJ Wh kWh MWh eV keV MeV W mW kW MW GW HP V mV kV A mA μA µA C mC μC µC nC Ω kΩ MΩ Ωm F mF μF µF nF pF "
+    + "H mH μH µH T mT μT µT Wb mWb N mN kN Nm Pa hPa kPa MPa atm bar mmHg Hz kHz MHz GHz rad dB lm lx cd mol mmol μmol µmol nmol kmol M amu u AU Bq kBq MBq Ci "
+    + "bit byte B KB kB MB GB TB đồng đ nghìn triệu tỉ tỷ USD % ‰ mét ki-lô-mét ki-lô-gam héc-ta "
+    + "metre metres kilometre kilometres centimetres kilograms grams litres second seconds minute minutes hour hours dong thousand million billion").split(" ");
+  const UNIT_RE = new RegExp("([\\d⁰¹²³⁴-⁹½¼¾]) (?=\\(?(?:" + UNITS.join("|") + "|\\p{L}+/\\p{L}+)(?:⁻?[¹²³⁴-⁹])*(?![\\p{L}\\p{N}]))", "gu");
+  const SUB_RE = /(^|[^\p{L}\p{N}_])(\d*[A-Za-zΑ-Ωα-ω][A-Zđ]?)_([\p{L}\p{N}]{1,5})(?![\p{L}\p{N}_])/gu;
+  // sau "_" là các cặp chữ giống nhau ("bb", "Bb", "bbdd"): kiểu gen; trừ nguồn điện "V_CC", "U_DD"
+  const isGene = (a, b) => /^(?:(\p{L})\1)+$/iu.test(b) && !(/[UV]$/.test(a) && b === b.toUpperCase());
+  const subTxt = (m, pre, a, b) => { const x = /^(\p{Ll}+)(\p{Lu})$/u.exec(b) || [b, b, ""]; return isGene(a, b) ? m : `${pre}${a}<sub>${x[1]}</sub>${x[2]}`; };
+  // cả cụm trong ngoặc, kể hai dấu ngoặc, tối đa 18 kí tự ("&lt;" của esc() là một kí tự, dấu ";" của nó không phải dấu ngăn)
+  const pairTxt = (g) => { const t = g.replace(/&\w+;/g, "&"); return t.includes(";") && t.length <= 18 ? g.replace(/ /g, "\u00a0") : g; };
+  const nbNum = (s) => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(UNIT_RE, "$1\u00a0").replace(/[([][^()[\]]*;[^()[\]]*[)\]]/g, pairTxt).replace(SUB_RE, subTxt);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const range = (n) => [...Array(n).keys()];
   // xáo đến khi khác thứ tự gốc (để câu nối cột, sắp xếp không có sẵn đáp án)
@@ -1014,12 +1042,12 @@
           return `${stem}
             <div class="mt-l" role="group" aria-labelledby="qzColL"><div class="small muted" id="qzColL">${L.mtCols[0]}</div>${q.l.map((s, i) => `<button type="button" class="mt-li" data-i="${i}"><span class="k">${i + 1}</span><span class="grow"><span>${nbNum(esc(s))}</span><span class="mt-to small"></span></span></button>`).join("")}</div>
             <div class="label" id="qzHint" aria-live="polite"></div>
-            <div class="mt-r" role="group" aria-labelledby="qzColR"><div class="small muted" id="qzColR">${L.mtCols[1]}</div>${q.rOrder.map((ri, k) => `<button type="button" class="opt mt-ri" data-r="${ri}"><span class="k">${LET[k]}</span><span class="grow">${nbNum(esc(q.r[ri]))}</span><span class="mt-n"></span></button>`).join("")}</div>`;
+            <div class="mt-r" role="group" aria-labelledby="qzColR"><div class="small muted" id="qzColR">${L.mtCols[1]}</div>${q.rOrder.map((ri, k) => `<button type="button" class="opt mt-ri" data-r="${ri}"><span class="k">${LET[k]}</span><span class="grow"><span>${nbNum(esc(q.r[ri]))}</span></span><span class="mt-n"></span></button>`).join("")}</div>`;
         case "order":
           return `${stem}
             <div class="label">${L.orderYours}</div><ol class="ord-seq" id="qzSeq"></ol>
             <div class="label" id="qzHint" aria-live="polite"></div>
-            <div class="ord-pool">${q.pOrder.map((k) => `<button type="button" class="opt ord-p" data-k="${k}">${nbNum(esc(q.o[k]))}</button>`).join("")}</div>`;
+            <div class="ord-pool">${q.pOrder.map((k) => `<button type="button" class="opt ord-p" data-k="${k}"><span>${nbNum(esc(q.o[k]))}</span></button>`).join("")}</div>`;
         case "essay":
           return `${stem}
             <textarea class="essay-in" id="qzEssay" aria-label="${L.essayAria}" placeholder="${L.essayPh}"></textarea>
@@ -1200,7 +1228,7 @@
         $$(".mt-li").forEach((b) => {
           const i = +b.dataset.i, ri = S.cur[i], k = ri == null ? -1 : q.rOrder.indexOf(ri);
           b.classList.toggle("on", i === act && !S.checked); b.setAttribute("aria-pressed", i === act && !S.checked);
-          if (!S.checked) b.querySelector(".mt-to").textContent = k < 0 ? L.mtNone : `→ ${LET[k]}. ${nbNum(q.r[ri])}`;
+          if (!S.checked) b.querySelector(".mt-to").innerHTML = k < 0 ? L.mtNone : `→ ${LET[k]}. ${nbNum(esc(q.r[ri]))}`;
         });
         $$(".mt-ri").forEach((b) => { const i = S.cur.indexOf(+b.dataset.r); b.classList.toggle("sel", i >= 0); b.querySelector(".mt-n").textContent = i >= 0 ? L.mtItem(i + 1) : ""; });
         if (!S.checked) $("#qzHint").textContent = act == null ? L.mtDone : L.mtPick(act + 1);
@@ -1218,7 +1246,7 @@
       }
       /* Sắp xếp: chạm lần lượt các ô bên dưới theo thứ tự đúng; chạm một ô đã xếp thì ô đó trở lại bên dưới. */
       const paintOrder = () => {
-        $("#qzSeq").innerHTML = S.cur.map((k, n) => `<li><button type="button" class="opt ord-s" data-k="${k}"${S.checked ? " disabled" : ` aria-label="${L.ordRemove(n + 1, esc(q.o[k]))}"`}><span class="k">${n + 1}</span><span class="grow">${nbNum(esc(q.o[k]))}</span>${S.checked ? "" : `<span aria-hidden="true">✕</span>`}</button></li>`).join("")
+        $("#qzSeq").innerHTML = S.cur.map((k, n) => `<li><button type="button" class="opt ord-s" data-k="${k}"${S.checked ? " disabled" : ` aria-label="${L.ordRemove(n + 1, esc(q.o[k]))}"`}><span class="k">${n + 1}</span><span class="grow"><span>${nbNum(esc(q.o[k]))}</span></span>${S.checked ? "" : `<span aria-hidden="true">✕</span>`}</button></li>`).join("")
           + (S.cur.length < q.o.length ? `<li class="ord-empty">${S.cur.length + 1}</li>` : "");
         $$(".ord-p").forEach((b) => (b.hidden = S.cur.includes(+b.dataset.k)));
         $("#qzHint").textContent = S.cur.length < q.o.length ? L.ordTap(S.cur.length + 1) : L.ordDone;
@@ -1259,7 +1287,7 @@
         if (q.type === "match") {
           paintMatch();
           $$(".mt-li").forEach((b) => { const i = +b.dataset.i, ok = g[i] === i; b.classList.add(ok ? "right" : "wrong"); b.disabled = true;
-            b.querySelector(".mt-to").textContent = nbNum((ok ? "→ " : L.mtWrong(q.r[g[i]])) + q.r[i]); });
+            b.querySelector(".mt-to").innerHTML = nbNum(esc((ok ? "→ " : L.mtWrong(q.r[g[i]])) + q.r[i])); });
           $$(".mt-ri").forEach((b) => (b.disabled = true));
           $("#qzHint").textContent = "";
           const k = hits(q, g);
@@ -1644,13 +1672,23 @@
           ${saved0}
           ${h.retry ? `<p class="small muted">${L.retryNote}</p>` : ""}
           ${part ? `<p class="small muted">${L.partNote}</p>` : ""}` : `<p>${L.onlyEssay} ${L.time}${fmtTime(secs)}</p>${totalLine()}${saved0}`}`;
-      // khối chấm từng bài có nút chính của màn (UX18): "Ôn lại N câu sai" thành nút thường, "Làm lại cả đề" nút viền
+      /* Hàng nút dưới ô điểm (btns). Khối chấm từng bài có nút chính của màn (UX18): "Ôn lại N câu sai" thành nút thường, "Làm lại cả đề" nút viền.
+         Lượt "Ôn chủ đề" làm hết của học sinh (Phiên UX30, X100; opts.nextTopic() → { href, t, lang? }: chủ đề kế tiếp, gọi sau khi đã lưu lượt
+         vừa làm): đúng hết thì nút chính a#qzNext "Ôn tiếp: Nguyên tử", link #qzAgain "10 câu khác của chủ đề này" (kho chỉ có từng ấy câu: "Làm
+         lại"); có câu sai thì nút chính #qzRetry, nút phụ #qzNext, link #qzAgain. Lượt "Ôn lại câu sai" của lượt đó cũng vậy (h.whole: số câu
+         của lượt gốc đã làm hết). Lượt dừng giữa chừng, đề khác, không còn chủ đề nào (null): các nút như trước. */
+      if (!h.retry) h.whole = stopped ? 0 : qs.length;
+      const nt = h.whole && !stopped && !marking && typeof opts.nextTopic === "function" ? opts.nextTopic() : null, bad = wrong.length;
+      const ntName = !nt ? "" : nt.lang && nt.lang !== L.lang ? `<span lang="${nt.lang}">${nb(nbNum(esc(nt.t)))}</span>` : nb(nbNum(esc(nt.t)));
+      const btns = (bad ? `<button class="btn${marking ? "" : " main"}" id="qzRetry">${L.retry(bad)}</button>` : "")
+        + (nt ? `<a class="btn${bad ? "" : " main"}" id="qzNext" href="${esc(nt.href)}"><span>${L.nextTopic(ntName)}</span></a><button class="linkbtn" id="qzAgain">${h.opts0.redraw ? L.moreTopic(h.whole) : L.again}</button>`
+          : `<button class="btn ${bad || marking ? "ghost" : "main"}" id="qzAgain">${bad || h.retry || marking ? againAllTxt : againTxt}</button>`);
       el.innerHTML = `<div class="stack"${LANG}>
         ${marking ? `<section class="panel qz-mark" id="qzMark"></section>` : ""}
         <section class="panel" id="qzScore">
           ${scoreInner(null)}
         </section>
-        <div class="row">${wrong.length ? `<button class="btn${marking ? "" : " main"}" id="qzRetry">${L.retry(wrong.length)}</button>` : ""}<button class="btn ${wrong.length || marking ? "ghost" : "main"}" id="qzAgain">${wrong.length || h.retry || marking ? againAllTxt : againTxt}</button></div>
+        <div class="row">${btns}</div>
         ${sheetPanel}
         ${partsPanel}
         ${reviewPanel}
@@ -1660,7 +1698,9 @@
         <div class="row"><button class="btn ghost" id="qzHome">${L.home}</button></div>
       </div>`;
       el.querySelector("#qzAgain").onclick = goAgain;
-      if (wrong.length) el.querySelector("#qzRetry").onclick = retryWith(wrong);
+      if (bad) el.querySelector("#qzRetry").onclick = retryWith(wrong);
+      // sang chủ đề kế tiếp thì thay mục lịch sử: Back về màn trước lượt đầu tiên (tab Bài ôn, Hôm nay), không về màn mở đề của chủ đề vừa làm
+      if (nt) el.querySelector("#qzNext").onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); location.replace(nt.href); };
       el.querySelector("#qzHome").onclick = () => opts.onExit && opts.onExit();
       wireReport(el); wirePsg(el);
       // bảng câu (X42): ô câu sai mở câu đó ở "Câu cần xem lại", ô khác mở hộp #qzPeek ngay dưới lưới
