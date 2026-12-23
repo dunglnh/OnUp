@@ -357,29 +357,20 @@ function nguonKho(tu, ds) {
    Mỗi script kiểm tra đề có bước “chuỗi 8 từ trùng câu của kho khác” so câu của kho mình với câu của mọi kho khác, bằng GOP, TU_CHUNG của
    chính script đó; câu mới có chuỗi 8 từ chung với câu của kho kia làm script kia báo lỗi dù script của môn mình không báo (tên riêng, cụm
    chung mỗi script gộp một khác; Rút ra từ việc làm công cụ làm đề ở mục 3.5 của docs/KE-HOACH-NOI-DUNG.md). Tìm cặp (trường nháp, câu kho) có chuỗi 8 từ chung theo cách chuẩn hoá trơn (bỏ dấu,
-   gộp nguyên âm, không gộp tên), rồi xét lại cặp đó bằng danh sách của từng script giữ kho kia (theo tên script: lsdl-gdcd9-ck1.js giữ
-   lsdl9-ck1-…, gdcd9-ck1-…; không đoán được theo tên thì script có ghi tiền tố mã đề đó). tests/lsdl4-ck2.js ghi lời báo khác (“chuỗi 8 từ
-   trùng đề khác”) nên trước Phiên N8-gk2-lsdl-gdcd không được xét: câu Lịch sử 8 trùng chuỗi 8 từ với kho đó chỉ chay-mon.js bắt được. */
+   gộp nguyên âm, không gộp tên), rồi xét lại cặp đó bằng danh sách của từng script giữ kho kia, tìm theo tên script (lsdl-gdcd9-ck1.js giữ
+   lsdl9-ck1-…, gdcd9-ck1-…). Kho của chính script đang soát (--mon) thì bỏ qua (bước 3 đã so bằng cách chuẩn hoá của script đó); script chỉ
+   nhắc mã đề (dòng đã xem, cặp gần trùng đã xem) không phải script giữ kho (Phiên 9ah, L67: trước đó tests/lichsu-diali10-ck2.js bị coi là
+   giữ lichsu12-tn-…). Script so chuỗi 8 từ mà tên không cho ra mã kho nào thì không xét được: tests/thu-cong-cu.js báo. tests/lsdl4-ck2.js
+   ghi lời báo khác (“chuỗi 8 từ trùng đề khác”) nên trước Phiên N8-gk2-lsdl-gdcd không được xét: câu Lịch sử 8 trùng chuỗi 8 từ với kho đó
+   chỉ chay-mon.js bắt được. */
 let soScript = 0;
 {
   const THU = path.join(D.ROOT, "tests"), monTen = opt.mon ? path.basename(opt.mon) : null;
-  const SC = fs.readdirSync(THU).filter((f) => f.endsWith(".js") && f !== monTen).map((f) => ({ f, src: fs.readFileSync(path.join(THU, f), "utf8") }))
-    .filter((s) => s.src.includes("chuỗi 8 từ trùng câu của kho khác") || s.src.includes("chuỗi 8 từ trùng đề khác"));
+  const SC = D.scriptSoKho().filter((s) => s.f !== monTen);
   soScript = SC.length;
-  SC.forEach((s) => {
-    const m = /^([a-z]+(?:-[a-z]+)*?)(\d+)-([a-z0-9]+)\.js$/.exec(s.f);
-    s.tien = m ? m[1].split("-").map((p) => p + m[2] + "-" + m[3]) : [];
-    // script chỉ so với kho của file khác (BANKS.filter((b) => … !MON.some((m) => m.file === b.file) …), b.file !== FILE)
-    s.boFile = /BANKS\.filter\(\(b\) => [^\n;]*(!MON\.some\(\(m\) => m\.file === b\.file\)|b\.file !== (FILE|"))/.test(s.src);
-  });
-  const chuCua = new Map();
-  const chuScript = (id) => {
-    if (!chuCua.has(id)) {
-      const ki = D.kiCua(id), theoTen = SC.filter((s) => s.tien.includes(ki));
-      chuCua.set(id, theoTen.length ? theoTen : SC.filter((s) => s.src.includes(ki + "-") || s.src.includes(ki + "\"")));
-    }
-    return chuCua.get(id);
-  };
+  // script chỉ so với kho của file khác (BANKS.filter((b) => … !MON.some((m) => m.file === b.file) …), b.file !== FILE)
+  SC.forEach((s) => { s.boFile = /BANKS\.filter\(\(b\) => [^\n;]*(!MON\.some\(\(m\) => m\.file === b\.file\)|b\.file !== (FILE|"))/.test(s.src); });
+  const chuScript = D.ghiNho((id) => SC.filter((s) => s.giu.includes(D.kiCua(id)))); // script giữ kho của đề id
   const cachCua = new Map();
   const cachScript = (s) => {
     if (!cachCua.has(s.f)) {

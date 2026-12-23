@@ -424,7 +424,10 @@ const DA_XEM = ["de1#6 → de1#14: like", "de2#14 → de1#14: like", "de2#15 →
   "ck1-ngau-nhien#41 → ck1-de1#21: in november", "ck1-de1#14 → ck1-de2#14: different from", "ck1-de1#18 → ck1-de2#18: some", "ck1-de1#6 → ck1-ngau-nhien#9: does",
   // dòng tests/soat-nhap.js báo khi soát kho này (tests/thu-cong-cu.js) từ khi có kho giữa kì I cùng chữ chủ đề (Phiên N7-gk1-ta): “feel
   // active” chỉ là lựa chọn sai của câu put on weight, không chỉ ra đáp án active của câu ta7-gk1-de1#16 (xem tay; script này không báo)
-  "ta7-ck1-ngau-nhien#13 → ta7-gk1-de1#16: active"];
+  "ta7-ck1-ngau-nhien#13 → ta7-gk1-de1#16: active",
+  // như dòng trên, từ khi Phiên RS7 thêm câu “We didn't ask for any money.” vào câu donated (Phiên 9ah, L67; xem tay): any là từ ngữ pháp
+  // của câu dẫn, đi với money, không có cụm any bananas mà câu 18 hỏi (đáp án từ ngữ pháp thì dò cả chữ ngay sau chỗ trống), nên giữ câu
+  "ta7-ck1-de1#10 → ta7-ck1-de1#18: any"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu cùng hiện đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
