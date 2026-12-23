@@ -9,7 +9,7 @@ Có lịch thi năm học 2026–2027, đề luyện giữa kì, cuối kì, đ�
 - Cải tiến giao diện: bản 2.x (X1–X37; UX1–UX8, UI1, UI2, 9n, 9o): [docs/CAI-TIEN-UX-2X.md](docs/CAI-TIEN-UX-2X.md); bản 3.x (X38–X51; UX9–UX15): [docs/CAI-TIEN-UX-3X.md](docs/CAI-TIEN-UX-3X.md); bản 4.x (X52–X70; UX16–UX23c): [docs/CAI-TIEN-UX-4X.md](docs/CAI-TIEN-UX-4X.md); persona theo cấp học: [docs/PERSONA.md](docs/PERSONA.md)
 - Lỗi tìm được khi dùng thử (L1–L55) và lời giao việc các phiên sửa lỗi chưa làm: [docs/SUA-LOI-CHAY-THU.md](docs/SUA-LOI-CHAY-THU.md)
 - Thiết kế khung tài khoản, trang admin và hướng đi bản trả phí: [docs/THIET-KE-TAI-KHOAN.md](docs/THIET-KE-TAI-KHOAN.md)
-- Hướng dẫn cho Claude khi sửa code: [CLAUDE.md](CLAUDE.md)
+- Hướng dẫn cho Claude khi sửa code: [CLAUDE.md](CLAUDE.md); quy tắc của từng phần code (giao diện, đám mây, bài ôn dạng trang): [.claude/rules/](.claude/rules/)
 - Cài bản đám mây (Supabase), từng bước: [docs/HUONG-DAN-SUPABASE.md](docs/HUONG-DAN-SUPABASE.md)
 
 ## Dùng ngay
