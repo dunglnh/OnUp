@@ -140,7 +140,7 @@ const THAT_NGHIEP = { "Thất nghiệp tạm thời": /Vừa tốt nghiệp .* m
 const LI_DO = { "khách quan": /phá sản|đóng cửa/, "chủ quan": /tự xin nghỉ|bỏ ca|không chịu học/ };
 const VIEC_CAM = /ghi số đề|đánh bạc|buôn lậu/;
 const TIEU_CHI = { "trong, lợi": "điểm mạnh", "trong, bất lợi": "điểm yếu", "ngoài, lợi": "cơ hội", "ngoài, bất lợi": "thách thức" };
-const NANG_LUC = { "Năng lực quản lí": /xếp việc hợp lí .* quan hệ tốt với nhà cung cấp/, "Năng lực học tập": /mày mò quay video/, "Năng lực lãnh đạo": /định hướng|chiến lược/, "Năng lực chuyên môn": /công thức làm bánh|tay nghề làm nón/ };
+const NANG_LUC = { "Năng lực quản lí": /xếp việc hợp lí .* quan hệ tốt với nhà cung cấp/, "Năng lực học tập": /nhờ cháu chỉ cách quay video, tập đi tập lại/, "Năng lực lãnh đạo": /định hướng|chiến lược/, "Năng lực chuyên môn": /công thức làm bánh|tay nghề làm nón/ };
 const PHAM_CHAT = { "Trách nhiệm": /xử lí nước thải/, "Trung thực": /ghi “100% cotton”/, "Nguyên tắc": /chưa có phiếu xuất kho/, "Tôn trọng con người": /nghỉ để đi khám thai/, "Gắn kết các lợi ích": /cam kết mua hết cà phê/ };
 const SACH_CO = {
   "sinh-hoc-11": ["Hoá tự dưỡng là phương thức sinh vật sử dụng nguồn carbon", "Giai đoạn huy động năng lượng", "enzyme nitrate reductase và nitrite", "phân tử diệp lục a ở trung tâm phản ứng", "ăn lọc, ăn hút và ăn thức ăn rắn",
