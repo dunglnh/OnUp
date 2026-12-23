@@ -485,7 +485,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Mỗi lần cắt đôi thì được khổ liền sau, từ A1 đến A4 phải cắt ba lần nên một tờ A1 được 2 × 2 × 2 = 8 (tờ A4). 8 tờ A1 mới được 8 × 8 = 64 (tờ A4), chưa đủ 70, nên phải mua thêm một tờ nữa.", lv: 3 },
       { topic: "Bản vẽ kĩ thuật và tiêu chuẩn trình bày bản vẽ kĩ thuật", type: "num", q: "Nét liền đậm của bản vẽ rộng 0,5 mm. Nét đứt gồm các gạch dài 12d, cách nhau 3d, với d là bề rộng nét đậm. Một đường khuất dài 81 mm có gạch ở cả hai đầu. Đường này gồm bao nhiêu gạch?", ans: 11, unit: "gạch",
         x: "Mỗi gạch dài 12 × 0,5 = 6 (mm), mỗi khe dài 3 × 0,5 = 1,5 (mm), một gạch kèm một khe dài 7,5 mm. Thêm một khe vào cuối đường thì được 81 + 1,5 = 82,5 (mm), chia ra 82,5 : 7,5 = 11 (gạch).", lv: 3 },
-      { topic: "Hình chiếu vuông góc. Hình cắt và mặt cắt", type: "mc", q: "Trên bản vẽ, vị trí của mặt phẳng cắt được vẽ bằng nét nào?",
+      { topic: "Hình chiếu vuông góc. Hình cắt và mặt cắt", type: "mc", q: "Muốn chỉ chỗ đặt mặt phẳng cắt trên hình chiếu, người vẽ dùng loại nét nào?",
         o: ["Nét gạch dài chấm đậm", "Nét gạch dài chấm mảnh", "Nét đứt mảnh", "Nét liền mảnh"],
         x: "Nét này gọi là nét cắt, bên cạnh có chữ hoa đặt tên. Nếu vẽ mảnh thì dễ nhầm với đường tâm, đường trục.", lv: 1 },
       { topic: "Hình chiếu vuông góc. Hình cắt và mặt cắt", type: "mc", q: "Trên hình chiếu của một thanh tay vịn dài, người vẽ đặt luôn mặt cắt của thanh ngay tại chỗ cắt. Đó là loại nào?",
@@ -512,9 +512,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "congnghe10-ck1-ngau-nhien": {
     note: "Công nghệ 10 – Thiết kế và công nghệ, Bài 1–10: công nghệ và đời sống, hệ thống kĩ thuật, công nghệ phổ biến, công nghệ mới, đánh giá công nghệ; trọng tâm là cách mạng công nghiệp, ngành nghề, tiêu chuẩn bản vẽ, hình chiếu vuông góc, hình cắt, mặt cắt (Bài 6–10). Câu tự luận cần giấy, bút chì và thước để vẽ. Trường kiểm tra cả hình chiếu trục đo (Bài 11) thì ôn thêm đề giữa kì II, trường học sách Công nghệ trồng trọt thì ôn theo sách của mình; xem đề cương của trường.",
     questions: [
-      { topic: "Công nghệ và đời sống. Hệ thống kĩ thuật", type: "mc", q: "Ở máy giặt, quần áo đã sạch và nước bẩn xả đi thuộc thành phần nào của hệ thống?",
-        o: ["Đầu ra", "Đầu vào", "Bộ phận xử lí", "Tín hiệu phản hồi"],
-        x: "Quần áo bẩn, nước sạch, bột giặt và điện là những thứ đưa vào. Động cơ và mâm giặt biến đổi chúng thành những thứ lấy ra.", lv: 1 },
+      { topic: "Công nghệ và đời sống. Hệ thống kĩ thuật", type: "mc", q: "Coi máy giặt là một hệ thống kĩ thuật. Đâu là đầu ra của nó?",
+        o: ["Quần áo sạch và nước bẩn", "Quần áo bẩn và bột giặt", "Động cơ và mâm giặt", "Nước sạch, điện và bột giặt"],
+        x: "Đầu ra là những thứ máy đã xử lí xong. Những thứ đưa vào để giặt là đầu vào, còn động cơ và mâm giặt làm việc biến đổi nên thuộc bộ phận xử lí.", lv: 1 },
       { topic: "Công nghệ và đời sống. Hệ thống kĩ thuật", type: "mc", q: "Máy hút cát công suất lớn giúp khai thác cát sông rất nhanh, nhưng nhiều đoạn bờ sông bị sạt lở. Ví dụ này nói lên điều gì?",
         o: ["Công nghệ có ích nhưng dùng quá mức thì hại tự nhiên", "Công nghệ nào cũng có hại nên con người phải ngừng dùng ngay", "Công nghệ không có ảnh hưởng gì tới tự nhiên", "Thiên tai làm cho công nghệ kém hiệu quả hơn"],
         x: "Cái lợi là khai thác nhanh, cái hại là lòng sông bị khoét sâu, bờ mất chân. Vì vậy phải quy định chỗ được hút và lượng cát được lấy.", lv: 2 },
