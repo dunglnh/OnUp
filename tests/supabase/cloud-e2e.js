@@ -22,6 +22,7 @@ const nodeCrypto = require("crypto");
 const { pathToFileURL } = require("url");
 const { createBackend } = require("./fake-backend.js");
 const { createFakeSupabase } = require("./fake-client.js");
+const { quetVien, vienO, soVien } = require("../do-vien.js"); // viền focus, viền ô nhập từ 3:1 với nền (UI3b)
 
 const BASE = process.env.BASE_URL || "http://localhost:8000";
 /* Dữ liệu của app nạp trong node (như run.sh): lịch mặc định và danh mục đề, cho kiểm tra "tài khoản cũ nhận lịch mới". */
@@ -173,11 +174,15 @@ async function run(browser, scheme) {
     return ctx;
   }
   const wait = (page, ms) => page.waitForTimeout(ms || 250);
+  /* UI3b (X92, X93): viền ô nhập đo ở mọi ảnh (vienO trong shot); viền focus đo ở trang admin bằng cách bấm Tab đi hết trang (quetVien; các màn
+     của app: bước "focus ring and field borders (UI3b)" của tests/e2e.js). */
+  const vien = { so: soVien(), sai: [], say: (x) => vien.sai.push("UI3b · " + x) };
   /* Kiểm tra 360px rồi chụp ảnh (cả trang, từ đầu trang; ẩn toast). Thanh tab dưới của con (#tabbar, UX1) cố định ở mép màn hình:
      chụp cả trang thì ghim tạm xuống cuối trang như pinTabs của tests/e2e.js. */
   async function shot(page, name) {
     await page.evaluate(() => { window.scrollTo(0, 0); const t = document.getElementById("toast"); if (t) t.hidden = true; });
     (await page.evaluate(audit)).forEach((x) => problems.push(`${name}: ${x}`));
+    await vienO(page, { ten: name, say: vien.say, so: vien.so });
     const pin = (on) => page.evaluate((on) => { const b = document.querySelector("#tabbar"); if (!b) return; b.style.position = on ? "absolute" : ""; b.style.top = on ? document.documentElement.scrollHeight - b.offsetHeight + "px" : ""; }, on);
     await pin(true); await page.screenshot({ path: path.join(OUT, `${name}-${scheme}.png`), fullPage: true }); await pin(false);
   }
@@ -1202,6 +1207,15 @@ async function run(browser, scheme) {
     return !!svg && Math.abs(b(svg).height - 40) < 0.5 && !!sub && b(sub).width > 0 && sub.textContent === "Trang admin" && !sub.classList.contains("tagline")
       && !!out && b(document.querySelector(".top a.brand")).right <= b(out).left; });
   await shot(a, "c18-admin-danh-sach");
+  /* UI3b: bốn tab và trang xem nhanh của trang admin (chung css/app.css) đo viền focus, viền ô nhập; tab Tài khoản ở máy tính 1366 × 768, ảnh
+     c18b-admin-1366: ô tìm đang giữ focus bằng bàn phím. */
+  const vienAd = (ten) => quetVien(a, { ten: "trang admin, " + ten, say: vien.say, so: vien.so });
+  await a.setViewportSize({ width: 1366, height: 768 }); await vienAd("Tài khoản");
+  await a.evaluate(() => document.activeElement.blur());
+  for (let i = 0; i < 40 && !(await a.evaluate(() => document.activeElement.id === "q")); i++) await a.keyboard.press("Tab");
+  ad.vienQ = await a.evaluate(() => document.activeElement.matches("#q:focus-visible"));
+  await a.screenshot({ path: path.join(OUT, `c18b-admin-1366-${scheme}.png`) });
+  await a.setViewportSize({ width: 360, height: 760 });
   await a.fill("#q", "BIN"); ad.search = await rows();
   await a.fill("#q", "khong-co-ai"); ad.none = await text(a, "#accList");
   await a.fill("#q", ""); await a.selectOption("#st", "locked"); ad.lockedOnly = await rows();
@@ -1211,7 +1225,7 @@ async function run(browser, scheme) {
   const sug = await a.inputValue("#cPass"); await a.click("#cPassSug"); const sug2 = await a.inputValue("#cPass");
   ad.suggest = /^[a-hj-km-np-z2-9]{10}$/.test(sug) && /^[a-hj-km-np-z2-9]{10}$/.test(sug2) && sug !== sug2;
   await a.fill("#cUser", "Nha.Tom"); await a.fill("#cName", "Nhà Tôm"); await a.fill("#cNote", "Bố Tôm, Zalo 0901 234 567");
-  await shot(a, "c19-admin-tao-tai-khoan");
+  await shot(a, "c19-admin-tao-tai-khoan"); await vienAd("Tạo tài khoản");
   await a.fill("#cUser", "Ab"); await a.click("#cGo"); ad.badUser = await text(a, "#cErr");
   await a.fill("#cUser", "nha.bin"); await a.click("#cGo"); await a.waitForSelector("#cErr .fb"); ad.taken = await text(a, "#cErr");
   await a.fill("#cUser", "Nha.Tom"); await a.click("#cGo"); await a.waitForSelector("#creds");
@@ -1251,7 +1265,7 @@ async function run(browser, scheme) {
   ad.unlock = famOf("nha.bin").status === "active" && !userOf("nha.bin").banned_until;
   await a.waitForSelector("#accLog .item");
   ad.accLog = await a.$$eval("#accLog .item b", (b) => b.map((x) => x.textContent).join());
-  await shot(a, "c21-admin-xem-nhanh");
+  await shot(a, "c21-admin-xem-nhanh"); await vienAd("xem nhanh");
   await a.click('.linkbtn[data-go="#/"]'); await a.waitForSelector("#accList .list");
   await a.fill("#q", "0987"); ad.noteSearch = await rows();
   await a.fill("#q", "nha bin"); ad.foldSearch = await rows(); // tên hiển thị “Nhà Bin”: tìm không dấu
@@ -1265,7 +1279,7 @@ async function run(browser, scheme) {
   const st0 = await rpState();
   // L61 (Phiên 9af): các khối của tab cách nhau như ở tab khác (trước đó dính liền nhau, 0px); khối rỗng không tính
   ad.rpGaps = await a.evaluate(() => { const k = [...document.querySelector("#rpBody").children].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0); return k.slice(1).map((r, i) => Math.round(r.top - k[i].bottom)); });
-  await shot(a, "c23-admin-cau-bi-bao");
+  await shot(a, "c23-admin-cau-bi-bao"); await vienAd("Câu bị báo");
   // UX28 (M5): nút chính “Chép cho phiên sửa đề” chép mọi câu Mới đang lọc: mã đề, file, mã câu, số lượt báo, lí do, ghi chú, chữ câu
   ad.ux28 = { copyBtn: await a.$eval("#rpCopy", (b) => b.className + " | " + b.textContent + " | " + document.querySelector("#rpNew").textContent) };
   await a.evaluate(() => navigator.clipboard.writeText("trước")); await a.click("#rpCopy"); await a.waitForFunction(() => /Đã chép/.test((document.querySelector("#toast") || {}).textContent || ""));
@@ -1322,7 +1336,7 @@ async function run(browser, scheme) {
   ad.appSeparate = true;
   ad.log = await a.$$eval("#logList .item b", (b) => b.map((x) => x.textContent).join(" | "));
   ad.actor = await a.$$eval("#logList .item .muted", (s) => s.length > 0 && s.every((x) => /· Bạn$/.test(x.textContent.trim())));
-  await shot(a, "c22-admin-nhat-ky");
+  await shot(a, "c22-admin-nhat-ky"); await vienAd("Nhật ký");
   const swUrls = await a.evaluate(async () => { const out = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) out.push(r.url); return out; });
   ad.swAdmin = swUrls.filter((u) => /admin\.html/.test(u));
   ad.swSkip = swUrls.length > 0 && !ad.swAdmin.length;
@@ -1576,6 +1590,7 @@ async function run(browser, scheme) {
     "admin: tài khoản gia đình thấy “Không có quyền”; sai mật khẩu thì báo": /Không có quyền/.test(ad.noPerm) && /chưa đúng/.test(ad.wrong),
     "admin: phiên chỉ trong thẻ, riêng với trang học; tải lại vẫn đăng nhập": ad.session && ad.appSeparate,
     "Logo: trang admin có logo SVG cao 40px, dòng “Trang admin” luôn hiện, bên trái nút Đăng xuất": ad.brand,
+    "UI3b: viền ô nhập ở mọi màn, viền focus ở trang admin (bấm Tab đi hết trang) từ 3:1 với nền": ad.vienQ && !vien.sai.length && vien.so.n > 40 && vien.so.o > 40,
     "admin: số liệu nhanh (tài khoản, dùng trong 7 ngày, hồ sơ con theo khối)": ad.stats === "2 tài khoản | 1 dùng trong 7 ngày | 3 hồ sơ con" && /Lớp 4: 1/.test(ad.byGrade) && /Lớp 6: 2/.test(ad.byGrade),
     "admin: danh sách; tìm theo tên đăng nhập, tên (không dấu), ghi chú; lọc tài khoản đang khóa": ad.rows === "nha.na,nha.bin" && ad.search === "nha.bin" && /Không thấy/.test(ad.none)
       && ad.lockedOnly === "nha.bin" && ad.noteSearch === "nha.bin" && ad.foldSearch === "nha.bin",
@@ -1647,7 +1662,7 @@ async function run(browser, scheme) {
     "360px: không cuộn ngang, nút cao ≥ 44px, chữ ≥ 13px, chữ không đè lên nhau": problems.length === 0,
     "không lỗi trên trang": errs.length === 0
   };
-  return { checks, errs: errs.concat(problems, swOut) };
+  return { checks, errs: errs.concat(problems, vien.sai, swOut) };
 }
 
 (async () => {
@@ -1662,8 +1677,8 @@ async function run(browser, scheme) {
   const page = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
   const names = [...new Set(fs.readdirSync(OUT).filter((f) => /-light\.png$/.test(f)).map((f) => f.replace("-light.png", "")))].sort();
   for (const n of names) {
-    const img = (s) => "data:image/png;base64," + fs.readFileSync(path.join(OUT, `${n}-${s}.png`)).toString("base64");
-    await page.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+    const img = (s) => "data:image/png;base64," + fs.readFileSync(path.join(OUT, `${n}-${s}.png`)).toString("base64"), may = /-1366$/.test(n); // ảnh máy tính: sáng trên, tối dưới
+    await page.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start;flex-direction:${may ? "column" : "row"}"><img src="${img("light")}" width="${may ? 736 : 360}"><img src="${img("dark")}" width="${may ? 736 : 360}"></body>`);
     await page.screenshot({ path: path.join(OUT, `${n}.jpg`), fullPage: true, type: "jpeg", quality: 70 });
   }
   await browser.close();
