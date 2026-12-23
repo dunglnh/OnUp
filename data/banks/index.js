@@ -3121,6 +3121,15 @@ window.ONTAP_SEED_BANKS = [
       "Hệ thức lượng trong tam giác": [1, 1, 1], "Các khái niệm mở đầu. Tổng và hiệu của hai vectơ": [1, 1, 1],
       "Tích của một vectơ với một số": [1, 1, 1], "Vectơ trong mặt phẳng toạ độ. Tích vô hướng của hai vectơ": [2, 1, 1],
       "Số gần đúng và sai số. Các số đặc trưng đo xu thế trung tâm": [2, 1, 0], "Các số đặc trưng đo độ phân tán": [1, 1, 1] } } },
+  /* Toán 10 · Kiểm tra giữa học kì I (Kết nối tri thức, Toán 10 tập một, Bài 1–6; Phiên N10-gk1-toan). Kho câu = 25 câu riêng trong file
+     + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề của Chương I–III, đúng chữ
+     ba chủ đề đầu của kho cuối kì I (đề “Ôn chủ đề” rút chung câu hai kho). Hai đề cố định và câu riêng đều chia đúng ma trận, nên mỗi ô có
+     gấp ba số câu ô rút. Hai câu tự luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "toan10-gk1-de1", title: "Toán 10 · Giữa kì I · Đề 1", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
+  { id: "toan10-gk1-de2", title: "Toán 10 · Giữa kì I · Đề 2", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
+  { id: "toan10-gk1-ngau-nhien", title: "Toán 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js",
+    pool: { from: ["toan10-gk1-de1", "toan10-gk1-de2"], matrix: {
+      "Mệnh đề và tập hợp": [4, 2, 2], "Bất phương trình và hệ bất phương trình bậc nhất hai ẩn": [2, 3, 2], "Hệ thức lượng trong tam giác": [4, 3, 3] } } },
   { id: "toan10-ck2-ngau-nhien", title: "Toán 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js",
     pool: { from: ["toan10-ck2-de1", "toan10-ck2-de2"], matrix: {
       "Hàm số": [1, 0, 0], "Hàm số bậc hai": [1, 0, 1], "Dấu của tam thức bậc hai": [1, 1, 0], "Phương trình quy về phương trình bậc hai": [0, 1, 0],
@@ -4213,8 +4222,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách", 15, "gk2 ck2"], ["Đường tròn trong mặt phẳng toạ độ", 17, "gk2 ck2"],
     ["Ba đường conic", 18, "gk2 ck2"], ["Quy tắc đếm", 12, "ck2"], ["Hoán vị, chỉnh hợp và tổ hợp", 12, "ck2"], ["Nhị thức Newton", 12, "ck2"],
     ["Biến cố và định nghĩa cổ điển của xác suất", 12, "ck2"], ["Thực hành tính xác suất theo định nghĩa cổ điển", 12, "ck2"],
-    ["Mệnh đề và tập hợp", 12, "ck1"], ["Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", 11, "ck1"],
-    ["Hệ thức lượng trong tam giác", 12, "ck1"], ["Các khái niệm mở đầu. Tổng và hiệu của hai vectơ", 12, "ck1"],
+    ["Mệnh đề và tập hợp", 36, "gk1 ck1"], ["Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", 31, "gk1 ck1"],
+    ["Hệ thức lượng trong tam giác", 41, "gk1 ck1"], ["Các khái niệm mở đầu. Tổng và hiệu của hai vectơ", 12, "ck1"],
     ["Tích của một vectơ với một số", 11, "ck1"], ["Vectơ trong mặt phẳng toạ độ. Tích vô hướng của hai vectơ", 16, "ck1"],
     ["Số gần đúng và sai số. Các số đặc trưng đo xu thế trung tâm", 12, "ck1"], ["Các số đặc trưng đo độ phân tán", 12, "ck1"]
   ],
