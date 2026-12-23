@@ -1662,7 +1662,7 @@ Xong khi:
 
 ### Phiên 9ah
 
-**L67 · Kiểm thử hỏng, chập chờn.** Chỉ sửa `tests/`, tài liệu. Lượt tự chạy ngày 23/12/2026 làm ở PR #SOPR:
+**L67 · Kiểm thử hỏng, chập chờn.** Chỉ sửa `tests/`, tài liệu. Lượt tự chạy ngày 23/12/2026 làm ở PR #519:
 - a) `tests/soat-nhap.js` tìm script giữ kho chỉ theo tên file (`scriptSoKho` của `tests/de-chung.js`; tên của cả 173 script so chuỗi 8 từ đều cho ra đúng mã kho). Bỏ phép đoán theo mã đề có trong chữ của script: phép này đoán ra tám kho lớp 4, 6 và lần nào cũng sai script. Kho của chính script ở `--mon` thì bỏ qua. Lỗi thứ hai: “any” trong “We didn't ask for any money.” (câu 10 `ta7-ck1-de1`) là từ ngữ pháp của câu dẫn, đi với money; câu 18 hỏi “any bananas”. Không lộ đáp án, nên giữ câu và ghi vào `DA_XEM` của `tests/ta7-ck1.js`.
 - b) `tests/toan12-tn.js` ghi sẵn tên 18 chương Toán 10, 11 (`TEN_CHUONG`), có sách thì so lại với mục lục.
 - c) Bước UX24 đợi đồng hồ chạy khỏi “Còn 40:00” rồi mới rời đề. Dựng lại được lỗi cũ: rời đề trong nửa giây đầu thì số giây lưu là 0, làm tiếp vẫn thấy “Còn 40:00”.
@@ -1671,4 +1671,4 @@ Xong khi:
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518). Phiên chờ làm: 9ah (L67) và 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L68) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519). Phiên chờ làm: 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L68) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
