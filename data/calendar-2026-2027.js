@@ -85,7 +85,7 @@
   { id: "gk1-l10", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [10],
     start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THPT,
     scope: "Toán: Bài 1–6. Ngữ văn: Bài 1–2. Tiếng Anh: Units 1–3. Vật lí: Bài 1–12 (trường chỉ kiểm tra đến Bài 9 thì xem đề cương của trường). Hoá học: Bài 1–8. Sinh học: Bài 1–8. Lịch sử: Bài 1–4 (trường kiểm tra cả Bài 5 thì xem đề cương của trường). Địa lí: Bài 1–9. GDKT&PL: Bài 1–6. Tin học: Bài 1–11. Công nghệ: Thiết kế và công nghệ Bài 1–5.",
-    modules: [], banks: ["toan10-gk1-de1", "toan10-gk1-de2", "toan10-gk1-ngau-nhien", "van10-gk1-de1", "van10-gk1-de2", "van10-gk1-ngau-nhien"] },
+    modules: [], banks: ["toan10-gk1-de1", "toan10-gk1-de2", "toan10-gk1-ngau-nhien", "van10-gk1-de1", "van10-gk1-de2", "van10-gk1-ngau-nhien", "ta10-gk1-de1", "ta10-gk1-de2", "ta10-gk1-ngau-nhien"] },
   { id: "gk1-l11", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [11],
     start: "2026-11-02", end: "2026-11-13", tentative: true, subjects: MON_THPT, scope: "Nửa đầu học kì I.", modules: [], banks: [] },
   { id: "gk1-l12", title: "Kiểm tra giữa học kì I", kind: "dinh-ki", grades: [12],

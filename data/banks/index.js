@@ -3204,6 +3204,13 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta10-ck1-de1", "ta10-ck1-de2"], matrix: {
       "Pronunciation": [1, 1, 0], "Unit 1 · Family Life": [1, 1, 1], "Unit 2 · Humans and the Environment": [1, 1, 1], "Unit 3 · Music": [1, 1, 1],
       "Unit 4 · For a Better Community": [2, 1, 1], "Unit 5 · Inventions": [2, 1, 1], "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 10 · Kiểm tra giữa học kì I (Global Success 10, Units 1–3, Review 1; Phiên N10-gk1-ta). Kì đã thi khi làm đề (2–13/11/2026): đề dùng để ôn theo chủ đề học kì I và cho năm học 2027–2028. Phạm vi mặc định PO chọn, khớp nguồn tra lại ngày 24/12/2026 (đề cương giữa kì 1 của VietJack, bộ đề Form 2025 của hoatieu.vn: Units 1–3; đề giữa kì 1 của VietJack hỏi từ vựng, ngữ pháp của ba Unit này). Dùng đúng chữ chủ đề của kho cuối kì I. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (cụm phụ âm của Units 1–2, trọng âm từ hai âm tiết của Unit 3), Unit 1 5 câu (một điểm ngữ pháp), Unit 2, 3 mỗi Unit 6 câu (hai điểm ngữ pháp), Cloze 3 (một đoạn 3 câu mức 1-2-3), Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  { id: "ta10-gk1-de1", title: "Tiếng Anh 10 · Giữa kì I · Đề 1", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js" },
+  { id: "ta10-gk1-de2", title: "Tiếng Anh 10 · Giữa kì I · Đề 2", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js" },
+  { id: "ta10-gk1-ngau-nhien", title: "Tiếng Anh 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js",
+    pool: { from: ["ta10-gk1-de1", "ta10-gk1-de2"], matrix: {
+      "Pronunciation": [1, 1, 0], "Unit 1 · Family Life": [3, 1, 1], "Unit 2 · Humans and the Environment": [2, 2, 2], "Unit 3 · Music": [2, 2, 2],
+      "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
   { id: "ta10-ck2-ngau-nhien", title: "Tiếng Anh 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Tiếng Anh", minutes: 45, n: 25, file: "10-ta.js",
     pool: { from: ["ta10-ck2-de1", "ta10-ck2-de2"], matrix: {
       "Pronunciation": [1, 1, 0], "Unit 6 · Gender Equality": [1, 0, 1], "Unit 7 · Viet Nam and International Organisations": [1, 1, 0],
@@ -4207,11 +4214,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Chuyển hoá năng lượng trong tế bào", 16, "ck1"]
   ],
   "10-ta.js": [
-    ["Pronunciation", 25, "ck1 gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
+    ["Pronunciation", 31, "gk1 ck1 gk2 ck2"], ["Unit 6 · Gender Equality", 18, "gk2 ck2"],
     ["Unit 7 · Viet Nam and International Organisations", 18, "gk2 ck2"], ["Unit 8 · New Ways to Learn", 21, "gk2 ck2"],
-    ["Cloze", 33, "ck1 gk2 ck2"], ["Reading", 33, "ck1 gk2 ck2"], ["Unit 9 · Protecting the Environment", 12, "ck2"],
-    ["Unit 10 · Ecotourism", 15, "ck2"], ["Unit 1 · Family Life", 10, "ck1"], ["Unit 2 · Humans and the Environment", 10, "ck1"],
-    ["Unit 3 · Music", 10, "ck1"], ["Unit 4 · For a Better Community", 10, "ck1"], ["Unit 5 · Inventions", 10, "ck1"]
+    ["Cloze", 42, "gk1 ck1 gk2 ck2"], ["Reading", 42, "gk1 ck1 gk2 ck2"], ["Unit 9 · Protecting the Environment", 12, "ck2"],
+    ["Unit 10 · Ecotourism", 15, "ck2"], ["Unit 1 · Family Life", 25, "gk1 ck1"], ["Unit 2 · Humans and the Environment", 28, "gk1 ck1"],
+    ["Unit 3 · Music", 28, "gk1 ck1"], ["Unit 4 · For a Better Community", 10, "ck1"], ["Unit 5 · Inventions", 10, "ck1"]
   ],
   "10-tin.js": [
     ["Câu lệnh lặp for. Câu lệnh lặp while", 18, "gk2 ck2"],
