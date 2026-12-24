@@ -692,6 +692,19 @@ Ngày 23/12/2026 chủ app giao PO rà các lời giao việc, xem kĩ các phi�
 - PR #505: khối tự chấm không có nút về bài trước, bỏ qua một bài là không chấm lại được; file lịch điện thoại (`.ics`) ghi mọi môn của kì, cả khi con lớp 10–12 đã chọn môn.
 - PR #473: câu bị báo trước Phiên 9ad hiện mã đề thô “tincn4-ck1-de1”; kho Tin học, Công nghệ 4 cuối kì I có 7 cặp câu lộ đáp án (`LO_CHU_CU` của tests/tin-congnghe4-ck1.js).
 
+### Nhóm AD · Lượt PO tự chạy ngày 24/12 đọc Pull Request #515–#524 (Phiên 9ai, 9aj)
+
+Lượt PO tự chạy ngày 24/12/2026 đọc “Chỗ chủ app nên xem” của các Pull Request gộp từ lượt PO trước (#515–#524), chạy lại trên `main` commit `e2c0bd5`.
+
+**L68. Lời giải tự luận lặp nhãn “Gợi ý:”. Nhẹ.**
+- Hiện tượng: ở màn làm bài, màn xem lại và khối tự chấm, app luôn in nhãn “Gợi ý:” trước lời giải câu tự luận (`L.guide` ở `js/quiz.js`, ba chỗ: phản hồi sau câu, câu xem lại, khối tự chấm). Lời giải của nhiều câu cũ cũng mở đầu bằng nhãn, nên con đọc “Gợi ý: Gợi ý: …”. PO đếm trên `e2c0bd5` (câu tự luận của đề có sẵn, mỗi câu một lần): mở đầu bằng “Dàn ý gợi ý:” 108 câu, “Bài gợi ý:” 57, “Gợi ý:” 47, “Bài tóm tắt gợi ý:” 1, “Bài hướng dẫn cần:” 1. Không ảnh hưởng điểm.
+- Màn xem trước của quản trị đã bỏ nhãn khi lời giải tự ghi “Gợi ý:”, “Lời giải:”, “Giải:” (`js/quiz.js`, dòng 819). Phiên N10-ck1-tin-congnghe ghi ở Pull Request (PR #522).
+
+**L69. Công cụ làm đề báo thiếu, chạy chậm. Nhẹ (không ảnh hưởng người dùng).**
+- a) `node tests/tim.js "<cụm chữ>" --kho <tên>`: tên không khớp kho nào vẫn in “Kho: 0 chỗ”, như đã tìm mà không thấy (PR #523). PO thử `--kho khongco.js`: in “Kho: 0 chỗ”.
+- b) `tests/soat-nhap.js` không báo khi một dòng của đoạn đọc mới trùng đoạn đọc của kho khác cùng môn; chỉ script của môn (`tests/van10-ck1.js`) báo, nên phải chạy hết `tests/chay-mon.js` mới biết (PR #524).
+- c) `tests/chay-mon.js` chậm dần theo số đề: năm script `tests/tin-congnghe10-gk2.js`, `tests/tin-congnghe10-ck2.js`, `tests/tin-congnghe11-gk2.js`, `tests/tin-congnghe11-ck2.js`, `tests/toan7-ck1.js` còn tra từng chuỗi 8 từ bằng `includes` trên mọi câu của kho khác, mỗi script khoảng 2 phút (PR #519; mục 3 của tests/README.md dặn dùng `traChu` hay `timChuoi`).
+
 ---
 
 ## 2. Cách sửa gợi ý và điều kiện xong
@@ -1669,6 +1682,14 @@ Xong khi:
 - d) Hàm `t.open` dùng chung của các bước UX29, UX30, UI3b, L66 mở trang trống rồi vào link. Dựng lại được lỗi cũ: tải lại chậm 0,4 giây sau khi mở link `?cach=on-luyen` thì chỉ còn màn mở đề.
 - `tests/chay-mon.js` chạy thêm `tests/thu-cong-cu.js` (196 script).
 
+### Phiên 9ai
+
+**L68 · Lời giải tự luận không lặp nhãn.** Sửa `js/quiz.js`, `tests/`, tài liệu; chủ app Merge. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng ngay trước K6). Tóm tắt: lời giải đã tự mở đầu bằng nhãn (“Gợi ý:”, “Bài gợi ý:”, “Dàn ý gợi ý:”…) thì app không thêm “Gợi ý:” ở ba chỗ còn lại, dùng chung một hàm với màn xem trước; không sửa chữ lời giải trong `data/banks/`.
+
+### Phiên 9aj
+
+**L69 · Công cụ làm đề.** Chỉ sửa `tests/`, tài liệu. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng trước 9ac); lượt tự chạy làm và tự gộp như phiên làm đề.
+
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519). Phiên chờ làm: 9ac (L56, L57), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L68) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519). Phiên chờ làm: 9aj (L69), 9ac (L56, L57), 9ai (L68), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L70) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
