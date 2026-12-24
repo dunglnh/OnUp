@@ -144,8 +144,8 @@ const TRA = [
   ["ls2", "người Việt biết đến thời Hùng Vương chủ yếu qua đâu", "Truyền thuyết và ngày giỗ Tổ", ["thông qua các truyền thuyết dân gian"]],
   ["ls2", "so sánh kinh thành Thăng Long thời Lý", "Đồng đại", ["trong các mối liên hệ lịch đại và đồng đại"]],
   ["ls2", "“Thái Bình hưng bảo”", "Nhà nước Đại Cồ Việt đã tự đúc tiền", ["Hình ảnh một tờ tiền của Việt Nam"]],
-  ["ls2", "ngày khởi công một ngôi trường xây năm 1935", "Sổ ghi việc xây trường, lập năm 1935", ["xác định tính xác thực, độ tin cậy"]],
-  ["ls2", "Một xã ven biển có bến thuyền cổ", "Mời nghệ nhân kể chuyện nghề, cho khách làm thử", ["Nhu cầu tham quan, tìm hiểu, trải nghiệm của du khách"]],
+  ["ls2", "ngày khởi công một ngôi trường xây năm 1935", "Sổ chấm công của đội thợ xây trường", ["xác định tính xác thực, độ tin cậy"]],
+  ["ls2", "Một xã ven biển có bến thuyền cổ", "Cho khách xem và làm thử nghề cùng nghệ nhân", ["Nhu cầu tham quan, tìm hiểu, trải nghiệm của du khách"]],
   ["ls2", "Cựu binh của hai nước từng đánh nhau", "Biết khoan dung, cùng hàn gắn vết thương cũ", ["lòng khoan dung, nhân ái"]],
   ["ls2", "Cây cột sắt ở Đê-li", "Họ luyện kim giỏi, biết chống ăn mòn kim loại", ["cách để bảo vệ kim loại không bị ăn mòn"]],
   ["ls2", "sớm quan sát bầu trời và làm ra lịch", "Để biết trước mùa nước sông Nin dâng", ["làm lịch dựa trên chu kì vận động của Mặt Trời"]],
@@ -163,7 +163,7 @@ const TRA = [
   ["dl2", "So với bản đồ giấy, bản đồ số", "Dễ lưu trữ, chỉnh sửa và cập nhật", ["Bản đồ số rất thuận lợi trong sử dụng, lưu trữ và chỉnh sửa"]],
   ["dl2", "rộng gấp ba mũi tên", "Người từ M đến N đông hơn người từ M đến P", ["thông qua màu sắc, độ rộng và hướng của mũi tên"]],
   ["dl2", "để thể hiện dân cư ở nông thôn", "Dân cư sống rải rác, chỗ dày, chỗ thưa", ["các đối tượng phân tán nhỏ lẻ trên lãnh thổ"]],
-  ["dl2", "Nhờ đâu mà các mảng kiến tạo xê dịch được", "Trượt trên lớp quánh dẻo của manti", ["mà dịch chuyển trên lớp quánh dẻo của manti"]],
+  ["dl2", "Các mảng kiến tạo dịch chuyển bằng cách nào", "Trượt trên lớp quánh dẻo của manti", ["mà dịch chuyển trên lớp quánh dẻo của manti"]],
   ["dl2", "Những tảng đá, hòn cuội to", "Lăn dọc theo đáy sông", ["có kích thước lớn thì lăn theo đáy sông"]],
   ["dl2", "Nhà bác Tư trồng chè", "Trồng chè theo hàng ngang sườn dốc, giữ cỏ giữa hàng", ["quá trình xâm thực (do nước chảy)"]],
   ["dl2", "Dải hội tụ nhiệt đới hình thành ở nơi tiếp xúc", "Chí tuyến và xích đạo", ["và khối khí xích đạo khi tiếp xúc với nhau"]],
@@ -173,7 +173,7 @@ const TRA = [
 const THANH_TUU = {
   "Ai Cập": ["chữ tượng hình", "kim tự tháp", "ướp xác", "nê-phéc-ti-ti", "tu-tan-kha-mun", "nhân sư"],
   "Ấn Độ": ["chữ kha-rốt-thi", "bra-mi", "phạn", "ma-ha-bha-ra-ta", "ra-ma-y-a-na", "vê-đa", "sơ-kun-tơ-la", "ta-giơ ma-han", "thuyết nguyên tử", "trái đất hút mọi vật", "mổ lấy sỏi thận"],
-  "Trung Hoa": ["giáp cốt", "kim văn", "thuốc súng", "kĩ thuật in", "châm cứu", "di hoà viên", "tam quốc diễn nghĩa", "thuỷ hử", "tần thuỷ hoàng"],
+  "Trung Hoa": ["giáp cốt", "kim văn", "bàn tính", "châm cứu", "di hoà viên", "tam quốc diễn nghĩa", "thuỷ hử", "tần thuỷ hoàng"],
   "phương Tây": ["i-li-át", "ô-đi-xê", "mi-lô", "mi-ken-lăng-giơ"]
 };
 const SU_THI = ["Ma-ha-bha-ra-ta", "Ra-ma-y-a-na", "I-li-át", "Ô-đi-xê"];
@@ -184,14 +184,14 @@ const THOI_KI = ["Mông muội", "Dã man", "Văn minh"];
 const PHAM_VI_SU = [[/^Cuộc đời vua /, "Một cá nhân"], [/^Phường đúc đồng /, "Một cộng đồng nghề"], [/^Nước Đại Việt /, "Một quốc gia"], [/^Các vương quốc cổ Đông Nam Á$/, "Một khu vực"]];
 const PHUONG_PHAP = { "kí hiệu": [/nhà ga, bến cảng/i], "đường chuyển động": [/đường đi của cơn bão/i], "khoanh vùng": [/^vùng trồng/i], "bản đồ – biểu đồ": [/sản lượng .* mỗi tỉnh/i] };
 const MANG = { "Hi-ma-lay-a": ["Ấn Độ – Ô-xtrây-li-a", "Âu – Á"], "An-đét": ["Na-xca", "Nam Mỹ"] };
-const NHOM_DA = { "macma": /dung nham đã nguội/, "biến chất": /vốn là một loại đá khác, bị nóng và ép mạnh/ };
+const NHOM_DA = { "macma": /dung nham đã nguội/, "biến chất": /vốn là một loại đá khác, bị nung nóng và ép mạnh/ };
 const BOC_MON = { "Thổi mòn": /bóc mòn do gió/, "Mài mòn": /bóc mòn do sóng biển/, "Xâm thực": /bóc mòn do nước chảy/ };
 const PHONG_HOA = { "Phong hoá hoá học": /Nước mưa có khí các-bo-nic .* hoà tan dần đá/, "Phong hoá vật lí": /nứt vỡ/, "Phong hoá sinh học": /rễ cây/ };
 const KHONG_KHI = { "ni-tơ": 78.1, "o-xy": 20.9, "ác-gông": 0.93, "hơi nước": 0.8, "các-bo-nic": 0.04 };
 const LOP = ["vỏ", "manti", "nhân"];
 const XICH_VI = { "21 – 3": 0, "22 – 6": 23.44, "23 – 9": 0, "22 – 12": -23.44 };
 const SACH_CO = {
-  "lich-su-10": ["thời kì mông muội", "kì dã man và thời đại văn minh", "tượng bán thân của", "nắp quan tài bằng vàng của pha", "các tác phẩm của Ca", "xuất hiện chữ Kha", "đã nêu ra thuyết nguyên tử", "thuật in, thuốc súng và la bàn", "lấy sỏi thận", "châm cứu, giải phẫu",
+  "lich-su-10": ["thời kì mông muội", "kì dã man và thời đại văn minh", "tượng bán thân của", "nắp quan tài bằng vàng của pha", "các tác phẩm của Ca", "xuất hiện chữ Kha", "đã nêu ra thuyết nguyên tử", "phát minh ra bàn tính", "lấy sỏi thận", "châm cứu, giải phẫu",
     "trên đồ đồng (kim văn)", "xương thú", "Lý Bạch, Đỗ Phủ và Bạch Cư Dị", "Hoa Đà", "Tử Cấm Thành, Di Hoà Viên", "Phật giáo hình thành từ giữa thiên niên", "Chữ Hán ngày nay", "một cá nhân, một nhóm người", "Tượng binh sĩ bằng đất nung", "Bảng chữ số của người Ai Cập cổ đại",
     "về lực hấp dẫn của Trái Đất", "Loại hình di sản văn hoá phi vật thể", "Hoàng Hà và Trường Giang"],
   "dia-li-10": ["dùng để thể hiện sự di chuyển của các đối tượng", "chủ yếu là ni tơ (78,1%), o xy (20,9%)", "ngoài cùng là vỏ Trái Đất, tiếp đến là manti", "gọi là mặt Mô hô", "trừ hai ngày 21 3 và 23 9", "Riêng ở hai cực có sáu tháng ngày", "mỗi múi rộng 15 độ kinh tuyến", "quá trình ngưng kết (nguội lạnh)", "sâu sắc do tác động của nhiệt, áp suất",
@@ -345,10 +345,10 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q,
   { id: "ls1", has: "Làng của bạn Thư có ngôi đình", essay: (q) => { coThang(q, "Không đồng ý", "phá đi thì không làm lại được", "đình bê tông mới không có giá trị ấy", "Một việc để cứu đình", "Một việc để khách hiểu đình"); coX(q, "không đồng ý", "không cách nào làm lại được", "mời người có chuyên môn", "đặt bảng giới thiệu"); } },
   { id: "ls1", has: "Hai bộ sử thi lớn của Ấn Độ cổ đại", right: (q) => motLuaChon(q, (o) => o.split(" và ").every((x) => SU_THI.includes(x) && nen(x) === "Ấn Độ")) },
   { id: "ls1", has: "Chữ cổ được khắc trên đồ đồng", right: (q) => { const c = tuBang(KHAC_TREN, q.q); assert.equal(nen(c), "Trung Hoa"); assert.ok(q.o.slice(2).every((o) => nen(o) === "Ấn Độ")); return luaChon(q, c); } },
-  { id: "ls1", has: "Về thành tựu khoa học, kĩ thuật của phương Đông", right: (q) => y4(q, [/^Thuốc súng, kĩ thuật in là phát minh của người Ấn Độ/, nen("thuốc súng") === "Ấn Độ" && nen("kĩ thuật in") === "Ấn Độ"], [/^Xây được kim tự tháp chứng tỏ người Ai Cập/, nen("kim tự tháp") === "Ai Cập"], [/^Người Ấn Độ từ sớm đã cho rằng Trái Đất hút mọi vật về phía mình/, nen("Trái Đất hút mọi vật") === "Ấn Độ"], [/^Người Ai Cập cổ đại là tác giả của thuyết nguyên tử/, nen("thuyết nguyên tử") === "Ai Cập"]) },
-  { id: "ls1", has: "Người Ai Cập cổ đại ghi số bằng cách vẽ lặp lại", right: (q) => { const h = docSoAiCap(q.svg, "số Ai Cập"), d = h.dem; assert.deepEqual(h.gia, { vạch: 1, vòm: 10, cuộn: 100 }); assert.ok(Object.values(d).every((x) => x > 0 && x < 10)); coX(q, `có ${d.cuộn} cuộn dây, ${d.vòm} vòm, ${d.vạch} vạch`, `${d.cuộn} × 100 + ${d.vòm} × 10 + ${d.vạch}`); const s = sum(Object.keys(d).map((k) => d[k] * h.gia[k])), doi = [...String(2 * s)].map(Number); assert.ok(/gấp đôi số đó/.test(q.q)); coX(q, `= ${s}. Số gấp đôi là ${s} × 2 = ${2 * s}`, `${doi.join(" + ")} = ${sum(doi)}`); return sum(doi); } },
+  { id: "ls1", has: "Về thành tựu khoa học, kĩ thuật của phương Đông", right: (q) => y4(q, [/^Bàn tính là phát minh của người Ấn Độ/, nen("bàn tính") === "Ấn Độ"], [/^Xây được kim tự tháp chứng tỏ người Ai Cập/, nen("kim tự tháp") === "Ai Cập"], [/^Người Ấn Độ từ sớm đã cho rằng Trái Đất hút mọi vật về phía mình/, nen("Trái Đất hút mọi vật") === "Ấn Độ"], [/^Người Ai Cập cổ đại là tác giả của thuyết nguyên tử/, nen("thuyết nguyên tử") === "Ai Cập"]) },
+  { id: "ls1", has: "Người Ai Cập cổ đại ghi số bằng cách vẽ lặp lại", right: (q) => { const h = docSoAiCap(q.svg, "số Ai Cập"), d = h.dem; assert.deepEqual(h.gia, { vạch: 1, vòm: 10, cuộn: 100 }); assert.ok(Object.values(d).every((x) => x > 0 && x < 10)); coX(q, `có ${d.cuộn} cuộn dây, ${d.vòm} vòm, ${d.vạch} vạch`, `${d.cuộn} × 100 + ${d.vòm} × 10 + ${d.vạch}`); const s = sum(Object.keys(d).map((k) => d[k] * h.gia[k])), [bot] = so(q.q, "kém số đó # đơn vị"), cs = [...String(s - bot)].map(Number); coX(q, `= ${s}. Số cần ghi là ${s} − ${bot} = ${s - bot}`, `${cs.join(" + ")} = ${sum(cs)}`); return sum(cs); } },
   { id: "ls1", has: "Bạn Minh lập bảng thành tựu", right: (q) => { const B = docBang(q.svg, "bảng thành tựu"), cot = B[0].slice(1), sai = B.slice(1).flatMap((r) => r.slice(1).map((o, j) => ({ hang: r[0], o, dung: nen(o), ghi: cot[j] }))).filter((x) => x.dung !== x.ghi); assert.ok(sai.length === 2 && sai[0].hang === sai[1].hang && sai[0].dung === sai[1].ghi && sai[1].dung === sai[0].ghi, "đúng hai ô ghi nhầm cho nhau trong một hàng");
-    coX(q, sai[1].o + " là của người " + sai[1].dung, thuong(sai[0].o).replace("trung", "Trung") + " là của người " + sai[0].dung); return luaChon(q, `${sai[0].hang}: ô ${sai[0].ghi}, ô ${sai[1].ghi}`); } },
+    coX(q, sai[0].o + " là cách chữa bệnh của người " + sai[0].dung, thuong(sai[1].o) + " là việc thầy thuốc " + sai[1].dung); return luaChon(q, `${sai[0].hang}: ô ${sai[0].ghi}, ô ${sai[1].ghi}`); } },
   { id: "ls1", has: "Lịch của người Ai Cập cổ đại có 12 tháng", right: (q) => { const [t, n_, c] = so(q.q, "có # tháng, mỗi tháng # ngày, cuối năm thêm # ngày"), [mt] = so(q.q, "dài khoảng # ngày"), [l] = so(q.q, "thì lịch này lệch # ngày"), nam = t * n_ + c; coX(q, `${t} × ${n_} + ${c} = ${nam}`, vn(mt) + " − " + nam + " = " + vn(mt - nam), l + " : " + vn(mt - nam)); return l / (mt - nam); } },
   // ---- Lịch sử, Đề 2 ----
   { id: "ls2", has: "Nối mỗi công trình nghiên cứu", right: (q) => q.l.map((l) => mot(PHAM_VI_SU.filter(([r]) => r.test(l)), "phạm vi của “" + l + "”")[1]) },
@@ -360,7 +360,7 @@ const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q,
   { id: "ls2", has: "từng là cung điện, nơi hoàng đế sống và làm việc", right: (q) => motLuaChon(q, (o) => CONG_DUNG[o] === "cung điện") },
   { id: "ls2", has: "Phật giáo ra đời ở Ấn Độ vào khoảng giữa thiên niên kỉ I TCN", right: (q) => { const h = docTruc(q.svg, "trục thời gian"), giua = -500, gan_ = Object.keys(h).sort((a, b) => Math.abs(h[a] - giua) - Math.abs(h[b] - giua)); assert.ok(Math.abs(h[gan_[0]] - giua) < 20 && Math.abs(h[gan_[1]] - giua) > 900, "chỉ một mốc ở gần năm 500 TCN"); coX(q, "quanh năm 500 TCN, ứng với mốc " + gan_[0]); return luaChon(q, "Mốc " + gan_[0]); } },
   { id: "ls2", has: "ảnh hưởng của văn minh Ấn Độ và Trung Hoa ra bên ngoài", right: (q) => y4(q, [/^Người Nhật Bản, người Việt từng dựa vào chữ Hán để tạo chữ viết riêng/, true], [/^Truyện trong sử thi Ấn Độ được diễn thành kịch, múa ở nhiều nước Đông Nam Á/, true], [/đọc từng chữ y như người Trung Hoa/, false], [/^Nhà sư, thương nhân góp phần đưa các thành tựu đi xa/, true]) },
-  { id: "ls2", has: "mấy nông dân Thiểm Tây đào giếng", right: (q) => { ["đào giếng thì gặp những mảnh tượng", "Các nhà khảo cổ khai quật tiếp", "to như người thật", "mỗi pho một nét mặt", "cạnh lăng Tần Thuỷ Hoàng"].forEach((c) => assert.ok(q.q.includes(c), "tư liệu có “" + c + "”")); assert.equal(nen("Tượng binh sĩ ở lăng Tần Thuỷ Hoàng"), "Trung Hoa"); return y4(q, [/^Những mảnh tượng đầu tiên được tìm thấy nhờ một cuộc khai quật có kế hoạch/, false], [/^Pho tượng là sử liệu cho biết quân lính nhà Tần/, true], [/chỉ dùng một khuôn mặt cho cả đội quân/, false], [/^Chỉ cần đội tượng này là đủ biết đời sống của nông dân thời Tần/, false]); } },
+  { id: "ls2", has: "mấy nông dân Thiểm Tây đào giếng", right: (q) => { ["đào giếng thì gặp những mảnh tượng", "Các nhà khảo cổ khai quật tiếp", "to như người thật", "mỗi pho một nét mặt", "cạnh lăng Tần Thuỷ Hoàng"].forEach((c) => assert.ok(q.q.includes(c), "tư liệu có “" + c + "”")); assert.equal(nen("Tượng binh sĩ ở lăng Tần Thuỷ Hoàng"), "Trung Hoa"); return y4(q, [/^Những mảnh tượng đầu tiên được tìm thấy nhờ một cuộc khai quật có kế hoạch/, false], [/^Pho tượng là sử liệu cho biết quân lính nhà Tần/, true], [/chỉ dùng một khuôn mặt cho cả đội quân/, false], [/^Chỉ cần những pho tượng này là đủ biết đời sống của nông dân thời Tần/, false]); } },
   { id: "ls2", has: "Muốn ghi số 999, người Ai Cập", right: (q) => { const [s, k] = so(q.q, "ghi số #, người Ai Cập cổ đại phải vẽ # kí hiệu"), cs = [...String(s)].map(Number); assert.equal(sum(cs), k, "số kí hiệu bằng tổng các chữ số"); assert.ok(q.q.includes("chỉ cần viết " + ["", "một", "hai", "ba"][cs.length] + " chữ số")); coX(q, cs.join(" + ") + " = " + k); return luaChon(q, "Giá trị của chữ số thay đổi theo vị trí"); } },
   { id: "ls2", has: "Hạnh thấy văn minh Ai Cập nằm bên sông Nin", essay: (q) => { coThang(q, "phù sa làm đất màu mỡ", "có nước ăn uống, tưới ruộng", "lũ lụt vào mùa nước lên", "đắp đê, đào kênh", "không vứt rác xuống sông"); coX(q, "phù sa", "tưới ruộng", "lũ có thể cuốn trôi", "cùng đắp đê, đào kênh", "không vứt rác"); } },
   // ---- Địa lí, Đề 1 ----
