@@ -33,6 +33,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,label.btn:focus-
 /* thanh trên: dính ở đầu trang. Đáy chỉ 5px, #view chừa 5px ở đầu, bằng viền focus (3px, cách 2px), để nút ở hàng đầu trang không bị thanh
    trên che mất cạnh trên của viền (UI3c, như css/app.css); bớt hay thêm ở một chỗ thì bù ở chỗ kia, không thì nội dung mọi màn dời theo */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 5px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+/* chỗ đang focus không khuất sau thanh trên (cao 53–54px) khi bấm Tab, Shift+Tab: trình duyệt cuộn nó ra ngoài phần chừa này, thêm 8px
+   cho viền focus (UI3d, như css/app.css); thắng html{scroll-padding-top} ở dòng 1 */
+html{scroll-padding:calc(62px + env(safe-area-inset-top,0px)) 0 calc(8px + env(safe-area-inset-bottom,0px))}
 #view{padding-top:5px}
 .brand{font-weight:800;font-size:1.25rem;color:var(--sea);display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px;margin:-7px;min-height:44px}
 .brand:focus-visible{outline-offset:-5px} /* vùng bấm rộng hơn chữ 7px mỗi phía (cao từ 44px): viền ôm chữ, cách 2px, nằm gọn trong thanh trên */

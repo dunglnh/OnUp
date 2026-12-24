@@ -22,7 +22,7 @@ const nodeCrypto = require("crypto");
 const { pathToFileURL } = require("url");
 const { createBackend } = require("./fake-backend.js");
 const { createFakeSupabase } = require("./fake-client.js");
-const { quetVien, vienO, soVien } = require("../do-vien.js"); // viền focus, viền ô nhập từ 3:1 với nền (UI3b), viền không bị khung cắt (UI3c)
+const { quetVien, quetChe, vienO, soVien } = require("../do-vien.js"); // viền focus, viền ô nhập từ 3:1 với nền (UI3b), viền không bị khung cắt (UI3c), chỗ đang focus không khuất sau thanh dính (UI3d)
 
 const BASE = process.env.BASE_URL || "http://localhost:8000";
 /* Dữ liệu của app nạp trong node (như run.sh): lịch mặc định và danh mục đề, cho kiểm tra "tài khoản cũ nhận lịch mới". */
@@ -175,10 +175,11 @@ async function run(browser, scheme) {
   }
   const wait = (page, ms) => page.waitForTimeout(ms || 250);
   /* UI3b (X92, X93), UI3c (X105): viền ô nhập đo ở mọi ảnh (vienO trong shot). Viền focus đo bằng cách bấm Tab đi hết trang (quetVien): thấy đủ bốn
-     cạnh, không bị khung có overflow cắt, từ 3:1 với nền; ở Các con, Lịch thi, Cài đặt của Khu phụ huynh (vienP) và ở trang admin (vienAd). Các
+     cạnh, không bị khung có overflow cắt, từ 3:1 với nền; ở Các con, Lịch thi, Cài đặt của Khu phụ huynh (vienP) và ở trang admin (vienAd). UI3d
+     (X106): cũng ở các màn đó, đi bằng Tab, Shift+Tab mà để trình duyệt tự cuộn thì không chỗ dừng nào khuất sau thanh trên (quetChe). Các
      màn của bản lưu trên máy: bước "focus ring and field borders (UI3b)" của tests/e2e.js. */
   const vien = { so: soVien(), sai: [], say: (x) => vien.sai.push("UI3b · " + x) };
-  const vienP = (page, ten) => quetVien(page, { ten: "Khu phụ huynh, " + ten, say: vien.say, so: vien.so });
+  const vienTab = async (page, ten) => { const o = { ten, say: vien.say, so: vien.so }; await quetVien(page, o); await quetChe(page, o); }, vienP = (page, ten) => vienTab(page, "Khu phụ huynh, " + ten);
   /* Kiểm tra 360px rồi chụp ảnh (cả trang, từ đầu trang; ẩn toast). Thanh tab dưới của con (#tabbar, UX1) cố định ở mép màn hình:
      chụp cả trang thì ghim tạm xuống cuối trang như pinTabs của tests/e2e.js. */
   async function shot(page, name) {
@@ -1211,7 +1212,7 @@ async function run(browser, scheme) {
   await shot(a, "c18-admin-danh-sach");
   /* UI3b, UI3c: bốn tab và trang xem nhanh của trang admin (chung css/app.css) đo viền focus, viền ô nhập ở 360px; tab Tài khoản đo thêm ở máy tính
      1366 × 768, ảnh c18b-admin-1366: ô tìm đang giữ focus bằng bàn phím. */
-  const vienAd = (ten) => quetVien(a, { ten: "trang admin, " + ten, say: vien.say, so: vien.so });
+  const vienAd = (ten) => vienTab(a, "trang admin, " + ten);
   await a.setViewportSize({ width: 1366, height: 768 }); await vienAd("Tài khoản, máy tính");
   await a.evaluate(() => document.activeElement.blur());
   for (let i = 0; i < 40 && !(await a.evaluate(() => document.activeElement.id === "q")); i++) await a.keyboard.press("Tab");
@@ -1406,7 +1407,7 @@ async function run(browser, scheme) {
   const libOf = (f) => { const s = fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8"); return [(/src:\s*"(https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^"]+)"/.exec(s) || [])[1], (/integrity:\s*"([^"]+)"/.exec(s) || [])[1]].join(" "); };
   ad.lib = /supabase-js@[\d.]+\/.* sha384-/.test(libOf("admin.html")) && libOf("admin.html") === libOf("js/store-supabase.js");
 
-  console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv, `viền focus: ${vien.so.n} điểm dừng, bị khung cắt cả bốn cạnh ${vien.so.kin.length}, một phần ${vien.so.phan.length}, vẽ vào trong:`, vien.so.trong, "bị khối khác che:", vien.so.khuat);
+  console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv, `viền focus: ${vien.so.n} điểm dừng, bị khung cắt cả bốn cạnh ${vien.so.kin.length}, một phần ${vien.so.phan.length}, vẽ vào trong:`, vien.so.trong, "bị khối khác che:", vien.so.khuat, "Tab, Shift+Tab [chỗ dừng, khuất hẳn, khuất một phần sau thanh dính]:", Object.values(vien.so.che).join());
   const checks = {
     "đăng nhập: dòng “Quên mật khẩu?” lấy chữ và đường liên hệ từ js/config.js": c.contact === CONTACT + " · Nhắn Zalo cho cô Lan",
     "S1: thẻ “Chưa có tài khoản?” dưới form, link từ signupText, signupUrl (để trống thì contactText, contactUrl)": /^Chưa có tài khoản\? OnUp đang dùng thử với các gia đình được mời/.test(c.signup.text)
@@ -1592,8 +1593,8 @@ async function run(browser, scheme) {
     "admin: tài khoản gia đình thấy “Không có quyền”; sai mật khẩu thì báo": /Không có quyền/.test(ad.noPerm) && /chưa đúng/.test(ad.wrong),
     "admin: phiên chỉ trong thẻ, riêng với trang học; tải lại vẫn đăng nhập": ad.session && ad.appSeparate,
     "Logo: trang admin có logo SVG cao 40px, dòng “Trang admin” luôn hiện, bên trái nút Đăng xuất": ad.brand,
-    "UI3b, UI3c: viền ô nhập ở mọi màn từ 3:1 với nền; viền focus ở Khu phụ huynh (Các con, Lịch thi, Cài đặt), trang admin (bấm Tab đi hết trang) thấy đủ bốn cạnh, không bị khung cắt, từ 3:1 với nền; dòng của danh sách, “Đã qua” vẽ viền vào trong":
-      ad.vienQ && !vien.sai.length && !vien.so.kin.length && !vien.so.phan.length && vien.so.n > 100 && vien.so.o > 40 && ["a.item trong div.list", "summary trong details.grp"].every((k) => vien.so.trong.has(k)),
+    "UI3b, UI3c, UI3d: viền ô nhập ở mọi màn từ 3:1 với nền; viền focus ở Khu phụ huynh (Các con, Lịch thi, Cài đặt), trang admin (bấm Tab đi hết trang) thấy đủ bốn cạnh, không bị khung cắt, từ 3:1 với nền; dòng của danh sách, “Đã qua” vẽ viền vào trong; bấm Tab, Shift+Tab thì không chỗ dừng nào khuất sau thanh trên":
+      ad.vienQ && vien.so.che.n > 200 && !vien.so.che.kin && !vien.so.che.phan && !vien.sai.length && !vien.so.kin.length && !vien.so.phan.length && vien.so.n > 100 && vien.so.o > 40 && ["a.item trong div.list", "summary trong details.grp"].every((k) => vien.so.trong.has(k)),
     "admin: số liệu nhanh (tài khoản, dùng trong 7 ngày, hồ sơ con theo khối)": ad.stats === "2 tài khoản | 1 dùng trong 7 ngày | 3 hồ sơ con" && /Lớp 4: 1/.test(ad.byGrade) && /Lớp 6: 2/.test(ad.byGrade),
     "admin: danh sách; tìm theo tên đăng nhập, tên (không dấu), ghi chú; lọc tài khoản đang khóa": ad.rows === "nha.na,nha.bin" && ad.search === "nha.bin" && /Không thấy/.test(ad.none)
       && ad.lockedOnly === "nha.bin" && ad.noteSearch === "nha.bin" && ad.foldSearch === "nha.bin",
