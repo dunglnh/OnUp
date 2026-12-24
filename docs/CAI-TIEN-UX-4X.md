@@ -32,7 +32,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, 
 | **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #511, kiểm thử thiết kế 23/12/2026: đạt (mục 6); PD vẽ khung G1, G2 theo code |
 | **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
 | **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; đã làm ở PR #520, kiểm thử thiết kế 24/12/2026: đạt (mục 6); hai ghi nhận của phiên thành X106, X107, Phiên UI3d |
-| **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; không gấp: trước 28/2/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
+| **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; đã làm ở PR #530, chờ kiểm thử thiết kế |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -1402,6 +1402,13 @@ WCAG 2.2, tiêu chí 2.4.11 (mức AA): chỗ đang focus không được khuấ
 - Câu có đoạn đọc (đề ngân hàng có `passages`, bài ôn lớp 4, lớp 6): khung đoạn đọc đang focus có viền 3px `--focus`, cách 2px, đủ bốn cạnh, từ 3:1 với nền.
 - Các chỗ cuộn tới đang có (mở môn vừa ôn, bảng câu tới câu sai, chi tiết kì thi, thẻ Môn học) dừng đúng chỗ như trước (so ảnh trước, sau).
 - Bốn bài ôn: `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`; `audit` sạch; `node tests/e2e.js` in E2E OK, `cloud-e2e.js` in CLOUD E2E OK.
+
+**Khác đề xuất** (PR #530):
+- Cuối trang khi có thanh tab chừa 71px, không phải 76px: thanh tab cao 63px, thêm 8px. Chỗ đếm ở trên vẫn về 0.
+- Khung đoạn đọc và dòng tiêu đề của thẻ (`.psg-body`, `.psg > summary`) lùi 5px ở bên trái, chữ giữ nguyên chỗ: để như cũ thì cạnh trái của viền nằm trên vạch màu của thẻ, chỉ 1,72:1 (sáng), 1,12:1 (tối). Dòng tiêu đề bị như vậy từ trước.
+- Ô ngày, ô giờ cần thêm một luật: trình duyệt chỉ cuộn ô con (ngày, tháng, năm, nút lịch) ra khỏi thanh trên, nên bấm Shift+Tab thì mép trên của ô còn khuất 10px. Ô con chừa thêm 15px thì thấy trọn cả ô.
+- Chỗ cuộn tới chưa từng chừa thanh trên nay hiện trọn: tiêu đề thẻ tự chấm khi bấm sang bài kế tiếp, câu có lỗi đầu tiên ở bản xem trước khi nhập đề. Các chỗ cuộn tới khác dừng đúng như trước.
+- Ảnh trước, sau: [nút đề ở tab Bài ôn](hinh-ui3d/nut-de.jpg), [nút đề, nút môn của bài ôn lớp 6](hinh-ui3d/bai-on-lop-6.jpg), [khung đoạn đọc của đề ngân hàng](hinh-ui3d/doan-doc.jpg), [của bài ôn lớp 4](hinh-ui3d/doan-doc-lop-4.jpg), [chấm bài kế tiếp](hinh-ui3d/cham-bai.jpg).
 
 ## 5. Ghi nhận khác, chưa cần phiên
 

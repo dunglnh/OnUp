@@ -9421,30 +9421,49 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("UX30:", ux30.done.join(", "), JSON.stringify(ux30.nb), "problems:", ux30.problems);
 
   step("focus ring and field borders (UI3b)");
-  /* Phiên UI3b, UI3c (docs/CAI-TIEN-UX-4X.md, mục UI3b, UI3c; X92–X94, X105): 360 × 740 sáng và tối, bản lưu trên máy. Đo bằng quetVien của
-     tests/do-vien.js (cách đo ghi ở đầu file đó): ở mỗi màn bấm Tab đi hết một vòng; viền focus liền 3px, cách 2px, dòng chạm mép khung có overflow
-     thì vẽ vào trong (cách -3px); thấy đủ bốn cạnh, không cạnh nào bị khung cắt, từ 3:1 với nền ngay sau nó; viền ô nhập từ 3:1 với nền ngoài ô và
-     nền ô. Ba phần, mỗi phần sáng và tối là hai lượt độc lập; màn có nhóm thu gọn thì mở mọi nhóm rồi đo lại:
+  /* Phiên UI3b, UI3c, UI3d (docs/CAI-TIEN-UX-4X.md, mục UI3b, UI3c, UI3d; X92–X94, X105–X107): 360 × 740 sáng và tối, bản lưu trên máy. Đo bằng
+     tests/do-vien.js (cách đo ghi ở đầu file đó). Ở mỗi màn: quetVien bấm Tab đi hết một vòng; viền focus liền 3px, cách 2px, dòng chạm mép khung
+     có overflow thì vẽ vào trong (cách -3px); thấy đủ bốn cạnh, không cạnh nào bị khung cắt, từ 3:1 với nền ngay sau nó; viền ô nhập từ 3:1 với nền
+     ngoài ô và nền ô. Rồi quetChe đi bằng Tab từ đầu trang, Shift+Tab từ cuối trang, để trình duyệt tự cuộn: không chỗ dừng nào khuất hẳn hay khuất
+     một phần sau thanh trên, thanh tab (bài ôn: thanh trên của bài, trong khung của app). Bốn phần, mỗi phần sáng và tối là hai lượt độc lập; màn có
+     nhóm thu gọn thì mở mọi nhóm rồi đo lại:
      - hocSinh3b, Bin, 21/10/2026: "Ai đang học?", nhập PIN, Hôm nay (thẻ chính nền đậm; thẻ "đã ôn xong" nền nhạt), Bài ôn hai bên, Lịch thi, Kết
        quả, Tài khoản (đổi mã PIN), màn mở đề, câu trắc nghiệm, bảng số câu, hộp báo câu sai, câu điền, câu tự luận. Lượt sáng có ba đối chứng: đặt lại
        màu cũ (--focus là --sun, --field là --line) ở trang Tài khoản thì phần đo phải báo cả viền focus lẫn viền ô nhập; đặt lại viền cách 2px cho mọi
        dòng ở tab Bài ôn thì phải đếm được cả chỗ bị cắt bốn cạnh lẫn chỗ bị cắt một phần; đặt lại thanh trên cao 70px, #view không chừa 5px ở
        trang Tài khoản thì phải báo lỗi hai chỗ ở hàng đầu trang ("← Trang chính", "Đăng xuất") bị thanh trên che cạnh trên.
+     - linh3b, 23/12/2026 (đang thi cuối kì I): Bài ôn hai bên, Lịch thi của Bin (lớp 4), của Linh (lớp 12). Linh làm một đề: câu có đoạn đọc dài
+       (khung .psg-body cuộn được nên Tab dừng ở đó), màn kết quả, mở mọi câu cần xem lại. Các chỗ app tự cuộn tới dừng đúng chỗ như khi chưa có
+       scroll-padding (cuon3b): thẻ Môn học, nhóm kì (?ki=), môn vừa ôn, chi tiết kì thi cao hơn màn hình, ô câu sai và ô câu đúng của bảng câu;
+       ở hocSinh3b: chi tiết kì thi vừa màn hình. An (lớp 9) tự chấm đề Toán thi thử vào 10, sang bài kế tiếp: tiêu đề thẻ chấm giữ focus
+       và không nằm sau thanh trên (trước UI3d thì có). Lượt sáng có hai đối chứng: bỏ scroll-padding ở tab Bài ôn bên đề thì phải đếm được cả chỗ khuất hẳn lẫn chỗ khuất một
+       phần; khung đoạn đọc dùng viền mặc định của trình duyệt, hay đứng sát vạch màu của thẻ, thì phần đo phải báo.
      - nguoiLon3b, 23/12/2026 (Lịch thi có nhiều kì đã qua): năm tab quản trị, lịch cả năm của Bố Minh, form tài khoản, kì thi, nhập đề, trang Tài
-       khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập.
+       khoản; trang chính, Lịch thi, báo cáo tuần của Mẹ Bin; màn thiết lập. Ô ngày của form kì thi nằm nửa dưới thanh trên: bấm Shift+Tab thì cả ô
+       hiện ra (đối chứng: ô con không có scroll-margin thì mép trên khuất).
      - baiOn3b: bốn bài ôn dạng trang trong khung (Bố Minh xem thử): trang đầu ở mọi môn, màn có ô viết, trang bài học (l4, l6), màn đang làm (l4, l6:
-       luyện một bài; IOE: đề có đồng hồ), nơi nút ở hàng đầu trang sát đáy thanh trên của bài. Viền của nút trong thẻ đầu là màu chữ của thẻ; viền
-       của logo nằm gọn trong thanh trên (cuộn thì không đè lên nội dung), vùng bấm cao từ 44px.
+       luyện một bài, rồi một bài đọc hiểu có khung đoạn đọc .ptext; IOE: đề có đồng hồ), nơi nút ở hàng đầu trang sát đáy thanh trên của bài. Viền
+       của nút trong thẻ đầu là màu chữ của thẻ; viền của logo nằm gọn trong thanh trên (cuộn thì không đè lên nội dung), vùng bấm cao từ 44px. Đối
+       chứng (lượt sáng): bỏ scroll-padding của bài lớp 6 thì trang đầu môn Ngữ văn phải có chỗ khuất hẳn.
      Mọi loại dòng của danh sách, nhóm (DONG3B) đều gặp với viền vẽ vào trong. Token (--focus: sáng --ink, tối --sun); mỗi cặp màu chính (viền trên
-     giấy, thẻ trắng, thẻ chính, thẻ "đã ôn xong"; viền ô nhập trên thẻ, trên giấy) có gặp và đúng điểm ảnh; tới được đủ sáu loại: link, nút, input,
-     select, textarea, summary. manifest.webmanifest chỉ khai biểu tượng PNG, đúng cỡ ảnh; favicon vẫn là icons/icon.svg. Audit sạch ở mọi màn (khung
-     bài ôn: phần chữ). Ảnh: tests/screenshots/ui3b/, chép sang docs/hinh-ui3b/, docs/hinh-ui3c/. */
-  const { quetVien, soVien, bangVien } = require("./do-vien.js");
+     giấy, thẻ trắng, thẻ chính, thẻ "đã ôn xong"; viền ô nhập trên thẻ, trên giấy) có gặp và đúng điểm ảnh; tới được đủ bảy loại: link, nút, input,
+     select, textarea, summary, khung đoạn đọc (hai khung ở DOC3B, viền như mọi chỗ). manifest.webmanifest chỉ khai biểu tượng PNG, đúng cỡ ảnh;
+     favicon vẫn là icons/icon.svg. Audit sạch ở mọi màn (khung bài ôn: phần chữ). Ảnh: tests/screenshots/ui3b/, chép sang docs/hinh-ui3b/,
+     docs/hinh-ui3c/, docs/hinh-ui3d/. */
+  const { quetVien, quetChe, soVien, bangVien } = require("./do-vien.js");
   const OUTUI3B = OUT + "ui3b/"; fs.mkdirSync(OUTUI3B, { recursive: true });
-  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, cat: null, che: 0, icon: null }, UI3B_SHOTS = ["doi-pin", "mo-de"];
-  const DONG3B = ["summary trong details.grp", "summary trong details.tsub", "a.item.trow trong details.tsub", "a.item trong div.list", "button.item trong div.list", "button.lrow trong div.lessons", "button.lrow.plain trong div.lessons"];
+  const ui3b = { problems: [], shots: [], done: [], so: { light: soVien(), dark: soVien() }, token: {}, cu: null, cat: null, che: 0, icon: null, khong: {}, doc: null, cuon: [] }, UI3B_SHOTS = ["doi-pin", "mo-de", "doan-doc", "doan-doc-l4", "doan-doc-l6"];
+  const DONG3B = ["summary trong details.grp", "summary trong details.tsub", "a.item.trow trong details.tsub", "a.item trong div.list", "button.item trong div.list", "button.lrow trong div.lessons", "button.lrow.plain trong div.lessons"], DOC3B = ["div.psg-body trong details.psg", "div.ptext trong details.passage"];
   const run3b = kit(ui3b, OUTUI3B, "UI3b"), sc3b = (t) => (t.light ? "light" : "dark");
-  const vien3b = (t, ten, khung) => quetVien(t.p, { khung, ten, so: ui3b.so[sc3b(t)], say: (x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${x}`) });
+  const vien3b = async (t, ten, khung) => { const o = { khung, ten, so: ui3b.so[sc3b(t)], say: (x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${x}`) }; await quetVien(t.p, o); await quetChe(t.p, o); };
+  // đối chứng của quetChe: bỏ scroll-padding của trang (hay của bài ôn trong khung) rồi đếm [khuất hẳn, khuất một phần], cả hai lượt đi
+  const khong3b = async (t, khung = t.p) => { const st = await khung.addStyleTag({ content: "html{scroll-padding:0!important}" }), so = soVien(); await quetChe(t.p, { khung, ten: "không có scroll-padding", so, say: () => {} }); await st.evaluate((e) => e.remove()); return [so.che.kin, so.che.phan]; };
+  // chỗ app tự cuộn tới: chờ trang đứng yên, mép k ("top", "bottom") của khối sel phải cách đầu màn hình px (đo trên bản chưa có scroll-padding)
+  const cuon3b = async (t, ten, sel, k, px) => {
+    for (let y = -1, n = 0; n < 4;) { const now = await t.p.evaluate(() => scrollY); n = now === y ? n + 1 : 0; y = now; await t.p.waitForTimeout(50); }
+    const co = await t.p.evaluate(([s, k]) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect()[k] * 10) / 10 : null; }, [sel, k]);
+    t.ok(`${ten}: cuộn tới ${sel}, mép ${k} cách đầu màn hình ${px}px`, co != null && Math.abs(co - px) <= 1, co); ui3b.cuon.push(ten);
+  };
   const man3b = async (t, ten, hash, wait, nhom) => { // nhom: đo xong thì mở mọi nhóm rồi đo lại
     await t.open(hash, wait); await vien3b(t, ten); await t.check(ten); if (!nhom) return;
     t.ok(ten + ": có nhóm để mở", await t.p.evaluate(() => { const l = document.querySelectorAll("#view details"); l.forEach((d) => (d.open = true)); return l.length > 0; }));
@@ -9469,7 +9488,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await t.open("#/practice?cach=chu-de", "a.trow"); await dong3b(t, p, ".tsub[open] > a.trow:nth-child(4)", "dong-chu-de");
     if (t.light) { const so = soVien(); await p.addStyleTag({ content: ":focus-visible{outline-offset:2px!important}" }); await quetVien(p, { ten: "viền cách 2px", so, say: () => {} }); ui3b.cat = [so.kin.length, so.phan.length]; }
     for (const [ten, hash, wait, nhom] of [["Bài ôn theo chủ đề", "#/practice?cach=chu-de", "a.trow", true], ["Bài ôn làm đề", "#/practice?cach=thi", "#pMode", true], ["Lịch thi", "#/calendar", ".ev"], ["Kết quả", "#/results", "#view > *"], ["Tài khoản", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait, nhom);
-    await tab3b(t, "#aForm input"); await t.snap("doi-pin");
+    await t.open("#/calendar", '.ev[data-ev="gk1-l4"]'); await p.click('.ev[data-ev="gk1-l4"]'); await cuon3b(t, "chi tiết kì thi vừa màn hình", "#evDetail", "bottom", 666);
+    await t.open("#/account", "#aForm"); await tab3b(t, "#aForm input"); await t.snap("doi-pin");
     if (t.light) { const l = [], st = await p.addStyleTag({ content: ".top{padding-bottom:10px}#view{padding-top:0}" }); await quetVien(p, { ten: "thanh trên cao 70px", say: (x) => l.push(x) }); ui3b.che = l.filter((x) => /· cạnh trên bị <header \.top> che$/.test(x)).length; await st.evaluate((e) => e.remove()); }
     if (t.light) { const cu = []; await p.addStyleTag({ content: ":root{--focus:var(--sun);--field:var(--line)}" }); await quetVien(p, { ten: "màu cũ", say: (x) => cu.push(x) }); ui3b.cu = [cu.filter((x) => /viền focus của/.test(x)).length, cu.filter((x) => /viền ô nhập/.test(x)).length]; }
     await man3b(t, "màn mở đề", "#/quiz/toan4-ck1-de1", "#qPractice");
@@ -9485,26 +9505,69 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click(".opt"); await p.click("#qzGo"); await p.click(".rp-link"); await p.waitForSelector(".report-box"); await vien3b(t, "hộp báo câu sai"); await t.check("hộp báo câu sai");
   };
 
+  const linh3b = async (t) => {
+    const { p } = t, K = await t.kids([["Linh", 12], ["An", 9]], () => []);
+    for (const ai of ["Bin", "Linh"]) {
+      await p.evaluate((id) => Store.setSession(id), K[ai]); await t.open("#/practice?cach=thi", "#pMode"); if (t.light && ai === "Linh") ui3b.khong.app = await khong3b(t);
+      for (const [ten, hash, wait, nhom] of [["Bài ôn làm đề", "#/practice?cach=thi", "#pMode", true], ["Bài ôn theo chủ đề", "#/practice?cach=chu-de", "a.trow", true], ["Lịch thi", "#/calendar", ".ev"]]) await man3b(t, `${ai}, đang thi cuối kì I, ${ten}`, hash, wait, nhom);
+    }
+    // các chỗ app tự cuộn tới
+    await p.click('.ev[data-ev="ck1-l12"]'); await cuon3b(t, "chi tiết kì thi cao hơn màn hình", "#evDetail", "top", 80);
+    await t.open("#/account?muc=mon", "#subjBox"); await cuon3b(t, "thẻ Môn học", "#subjBox", "top", 96);
+    await t.open("#/practice?ki=ck1-l12", "#allPractice"); await cuon3b(t, "nhóm kì", '#allPractice [data-grp="ck1-l12"]', "top", 96);
+    await t.open("#/practice?cach=chu-de", "a.trow"); await p.evaluate(() => { const d = document.querySelectorAll("#allPractice .tsub")[1]; d.open = true; d.querySelector("a.trow").click(); }); await p.waitForSelector(".qcard");
+    await p.goBack(); await p.waitForSelector("#allPractice"); await p.evaluate(() => { document.querySelectorAll("#allPractice .tsub")[1].id = "ui3bMon"; }); await cuon3b(t, "môn vừa ôn, bấm Back", "#ui3bMon[open]", "top", 84);
+    // câu có đoạn đọc dài: khung .psg-body cuộn được nên Tab dừng ở đó
+    await p.evaluate(() => Store.upsertBank({ id: "ui3b-doc", title: "Khung đoạn đọc", grade: 12, subject: "Ngữ văn", minutes: 10, passages: { cho: { title: "Buổi sáng ở chợ", text: Array(12).fill("Trời vừa hửng sáng, chợ đã đông. Người mua, kẻ bán chào hỏi nhau rôm rả.").join("\n") } },
+      questions: Array.from({ length: 10 }, (_, i) => Object.assign({ topic: "Đọc hiểu", type: "fill", q: `${i + 2} × 7 = ___`, ans: [String((i + 2) * 7)], x: `${i + 2} × 7 = ${(i + 2) * 7}.` }, i ? {} : { p: "cho" })) }));
+    await t.open("#/quiz/ui3b-doc", "#qPractice"); await p.click("#qPractice");
+    for (let i = 0; i < 10; i++) {
+      await p.waitForFunction((n) => document.activeElement.matches(".blank") && document.querySelector("#qzProg").textContent.includes(`${n}/10`), i + 1);
+      if (await t.has(".psg-body")) {
+        await vien3b(t, "câu có đoạn đọc"); await t.check("câu có đoạn đọc"); await tab3b(t, ".psg-body"); await chup3b(t, p, ".psg", "doan-doc", 14);
+        if (t.light) { const dem = async (css, re) => { const l = [], st = await p.addStyleTag({ content: css }); await quetVien(p, { ten: "khung đoạn đọc", say: (x) => l.push(x) }); await st.evaluate((e) => e.remove()); return l.filter((x) => re.test(x)).length; };
+          ui3b.doc = [await dem(".psg-body:focus-visible{outline:auto 1px;outline-offset:0}", /\.psg-body>.* là "auto 1px 0px"/), await dem(".psg-body{margin-left:0;padding-left:14px}", /\.psg-body>.* chỉ .*:1 .*cạnh trái/)]; }
+      }
+      const n = await p.evaluate(() => 7 * parseInt(document.querySelector(".qtext").textContent, 10)); await p.fill(".blank", String(i % 2 ? n : n + 1)); await p.click("#qzGo"); await p.click("#qzGo");
+    }
+    // màn kết quả; bảng câu: ô câu sai mở câu đó, ô câu đúng mở hộp ngay dưới lưới
+    await p.waitForSelector("#qzSheet"); await p.evaluate(() => { const x = document.querySelector("#toast"); if (x) x.hidden = true; }); await vien3b(t, "màn kết quả"); await t.check("màn kết quả");
+    const o = (lop) => p.evaluate((lop) => { scrollTo({ top: 0, behavior: "instant" }); const b = document.querySelector(`#qzSheet .qz-cell.${lop}`); b.click(); return +b.dataset.i + 1; }, lop);
+    await cuon3b(t, "bảng câu, câu sai", "#qzRv" + (await o("st-bad")), "top", 96); await o("st-ok"); await cuon3b(t, "bảng câu, câu đúng", "#qzPeek", "bottom", 726);
+    await p.evaluate(() => document.querySelectorAll("#view details").forEach((d) => (d.open = true))); await vien3b(t, "màn kết quả, mở mọi câu"); await t.check("màn kết quả, mở mọi câu");
+    // An tự chấm đề tự luận: bấm sang bài kế tiếp thì tiêu đề thẻ chấm, đang giữ focus, hiện dưới thanh trên (trước UI3d: nằm sau thanh đó)
+    await p.evaluate((id) => Store.setSession(id), K.An); await t.open("#/quiz/toan9-vao10-de1", "#qExam"); await p.click("#qExam"); await p.click("#qzAllDone"); await p.click("#qzYes"); await p.waitForSelector("#qzMark");
+    await p.$$eval("#qzMark .rb-b", (l) => l.forEach((g) => g.lastElementChild.click())); await p.click("#qzMarkNext"); await cuon3b(t, "chấm bài kế tiếp", "#qzMark", "top", 70);
+    t.is("chấm bài kế tiếp: focus ở tiêu đề", await p.evaluate(() => document.activeElement.id), "qzMarkHead");
+  };
+
   const nguoiLon3b = async (t) => {
     const { p } = t, B = (await t.kids([], () => [])).Bin, vao = (ten) => p.evaluate((id) => Store.setSession(id), ids[ten]);
     await vao("Bố Minh");
     for (const [ten, hash, wait, nhom] of [["Tổng quan", "#/admin/overview"], ["Tài khoản trong nhà", "#/admin/users"], ["thêm học sinh", "#/admin/user/new?role=student", "#uName"], ["Lịch thi quản trị", "#/admin/events", "#pastEv", true], ["sửa kì thi", "#/admin/event/ck1-l4", "#ePick", true],
       ["Ngân hàng đề", "#/admin/banks", "#seedBanks", true], ["nhập đề", "#/admin/bank/new", "#bSrc"], ["Dữ liệu", "#/admin/data"], ["lịch cả năm của Bố Minh", "#/calendar", "#pastEv", true], ["Tài khoản của Bố Minh", "#/account", "#aForm"]]) await man3b(t, ten, hash, wait || "#view > *", nhom);
+    // ô ngày: đặt ô nằm nửa dưới thanh trên rồi bấm Shift+Tab từ ô kế sau. Trình duyệt chỉ cuộn ô con (nút lịch), nhưng cả ô phải hiện ra; ô con không có scroll-margin thì mép trên của ô khuất
+    await t.open("#/admin/event/ck1-l4", "#ePick"); const ho = []; // khoảng hở giữa thanh trên và viền focus của ô: có scroll-margin, rồi không có
+    for (const css of ["/* như thật */", "::-webkit-calendar-picker-indicator{scroll-margin:0!important}"]) {
+      const st = await p.addStyleTag({ content: css }); await p.evaluate(() => { document.querySelector("#eTent").focus({ preventScroll: true }); scrollBy({ top: document.querySelector("#eEnd").getBoundingClientRect().top - 45, behavior: "instant" }); });
+      await p.keyboard.press("Shift+Tab"); ho.push(await p.evaluate(() => { const e = document.activeElement; return e.id === "eEnd" ? Math.round(e.getBoundingClientRect().top - 5 - document.querySelector(".top").getBoundingClientRect().bottom) : null; })); await st.evaluate((e) => e.remove());
+    }
+    t.ok("ô ngày, Shift+Tab: thấy trọn cả ô; bỏ scroll-margin của ô con thì khuất", ho[0] != null && ho[0] >= 0 && ho[1] != null && ho[1] < 0, ho);
     await vao("Mẹ Bin"); await man3b(t, "trang chính của Mẹ Bin", "#/home", "#view > *"); await man3b(t, "Lịch thi của Mẹ Bin", "#/calendar", "#pastEv", true); await man3b(t, "báo cáo tuần", "#/child/" + B, "#rpMsg");
     await t.open("#/calendar", "#pastEv"); await dong3b(t, p, "#pastEv > summary", "da-qua");
     await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await man3b(t, "thiết lập", "#/", "#sName");
   };
 
-  const BAI3B = [["l4-giua-ki-1", ["toan", "tv"], "tv"], ["l6-giua-ki-1", ["toan", "van", "khtn"], "van"], ["ioe-4", ["ta"], ""], ["ioe-6", ["ta"], ""]];
+  const BAI3B = [["l4-giua-ki-1", ["toan", "tv"], "tv", "d1"], ["l6-giua-ki-1", ["toan", "van", "khtn"], "van", "d"], ["ioe-4", ["ta"], ""], ["ioe-6", ["ta"], ""]]; // mã bài, các môn, môn có phần viết, bài đọc hiểu của môn đó
   const baiOn3b = async (t) => {
     const { p } = t; await t.kids([], () => []); await p.evaluate((id) => Store.setSession(id), ids["Bố Minh"]);
-    for (const [m, mon, viet] of BAI3B) {
+    for (const [m, mon, viet, doc] of BAI3B) {
       await p.goto("about:blank"); await p.goto(BASE + "/#/play/" + m);
       let fr = null; for (let i = 0; i < 100 && !fr; i++) { const f = p.frames().find((x) => x.url().includes(`/modules/${m}/`)); if (f && (await f.$(".hero").catch(() => null))) fr = f; else await p.waitForTimeout(100); }
       const chu = async (ten) => (await fr.evaluate(audit, "chữ")).forEach((x) => ui3b.problems.push(`UI3b · ${sc3b(t)} · ${ten}: ${x}`));
       for (const s of mon) {
         const ten = `${m} · ${s}`; if (viet) { await fr.click(`.stab[data-sid="${s}"]`); await fr.waitForSelector(`.stab[data-sid="${s}"][aria-pressed="true"]`); }
-        await vien3b(t, ten, fr); await chu(ten);
+        await vien3b(t, ten, fr); await chu(ten); if (t.light && ten === "l6-giua-ki-1 · van") ui3b.khong.bai = await khong3b(t, fr);
         const k = await fr.evaluate(() => { const s = getComputedStyle(document.querySelector(".hero")), hex = (v) => "#" + v.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join(""); return `${hex(s.color)} trên ${hex(s.backgroundColor)}`; }), c = ui3b.so[sc3b(t)].cap.get(k);
         t.ok(`${ten}: viền của nút trong thẻ đầu là ${k}, đúng điểm ảnh`, !!c && c.cr >= 3 && c.anh > 0, c || null);
         await tab3b(t, ".hero .btn", fr); await chup3b(t, fr, ".hero", `the-dau-${m}-${s}`); if (`${m}-${s}` === "l4-giua-ki-1-toan") await dong3b(t, fr, ".lessons > .lrow:nth-child(2)", "on-theo-bai");
@@ -9517,9 +9580,14 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       await vien3b(t, m + " · đang làm", fr); await chu(m + " · đang làm");
       const lg = await fr.evaluate(() => { const a = document.querySelector(".top").getBoundingClientRect(), b = document.querySelector("#homeBtn").getBoundingClientRect(); return [b.top + 2 - a.top, a.bottom - (b.bottom - 2), b.height].map((x) => Math.round(x * 100) / 100); }); // mép ngoài của viền nằm trong vùng bấm 2px
       t.ok(m + ": viền logo nằm gọn trong thanh trên, vùng bấm từ 44px", lg[0] >= 0 && lg[1] >= 0 && lg[2] >= 44, lg);
+      if (doc) { // bài đọc hiểu: đoạn dài cuộn trong khung .ptext nên Tab dừng ở đó
+        await fr.click("#endBtn"); if (await fr.$("#yesEnd")) await fr.click("#yesEnd"); await fr.click("#homeBtn"); await fr.click(`.stab[data-sid="${viet}"]`); await fr.click(`.lrow[data-l="${doc}"]`); await fr.click("#goBtn"); await fr.waitForSelector(".ptext");
+        for (let i = 0; i < 20 && !(await fr.evaluate(() => { const x = document.querySelector(".ptext"); return !!x && x.scrollHeight > x.clientHeight; })); i++) await fr.click("#skipBtn"); // câu xáo thứ tự: bỏ qua tới câu có đoạn dài
+        await p.waitForTimeout(120); await vien3b(t, m + " · đọc hiểu", fr); await chu(m + " · đọc hiểu"); await tab3b(t, ".ptext", fr); await chup3b(t, fr, ".passage", "doan-doc-" + m.slice(0, 2), 14);
+      }
     }
   };
-  await Promise.all([["học sinh", "2026-10-21T19:00:00", hocSinh3b], ["người lớn", "2026-12-23T19:30:00", nguoiLon3b], ["bài ôn", "2026-10-21T19:00:00", baiOn3b]].flatMap(([name, at, flow]) => ["light", "dark"].map((sc) => run3b(sc, name, at, flow))));
+  await Promise.all([["học sinh", "2026-10-21T19:00:00", hocSinh3b], ["Linh", "2026-12-23T19:30:00", linh3b], ["người lớn", "2026-12-23T19:30:00", nguoiLon3b], ["bài ôn", "2026-10-21T19:00:00", baiOn3b]].flatMap(([name, at, flow]) => ["light", "dark"].map((sc) => run3b(sc, name, at, flow))));
   await pairs(ui3b, OUTUI3B, UI3B_SHOTS);
   { // ba bản ghép: thẻ đầu của bài ôn ở mọi màu môn, ô viết, bốn loại dòng có viền vẽ vào trong; mỗi hàng một giao diện
     const gp = await browser.newPage({ viewport: { width: 1500, height: 400 }, deviceScaleFactor: 1 });
@@ -9540,13 +9608,15 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const k = ui3b.token[sc] || {}, so = ui3b.so[sc], thieu = [`${k.focus} trên ${k.bg}`, `${k.focus} trên ${k.surface}`, `${k.sun} trên ${k["hero-bg"]}`, `${k.focus} trên ${k["ok-soft"]}`, `ô nhập ${k.field} trên ${k.surface}`, `ô nhập ${k.field} trên ${k.bg}`].filter((x) => !(so.cap.get(x) || {}).anh);
     if (!k.focus || k.focus !== (sc === "light" ? k.ink : k.sun)) ui3b.problems.push(`UI3b · ${sc} · --focus là ${k.focus}`);
     if (thieu.length) ui3b.problems.push(`UI3b · ${sc} · cặp màu chưa gặp hoặc điểm ảnh khác màu tính: ${thieu.join("; ")}`);
-    if (so.the.size !== 6) ui3b.problems.push(`UI3b · ${sc} · Tab chỉ tới ${[...so.the].join()}`);
+    if (so.the.size !== 7) ui3b.problems.push(`UI3b · ${sc} · Tab chỉ tới ${[...so.the].join()}`);
     const dong = DONG3B.filter((k) => !so.trong.has(k)); if (dong.length) ui3b.problems.push(`UI3b · ${sc} · không gặp dòng có viền vẽ vào trong: ${dong.join("; ")}`);
-    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập, đọc điểm ảnh ${so.loai.size} loại phần tử; viền bị khung cắt cả bốn cạnh: ${so.kin.length}, một phần: ${so.phan.length}; bị khối khác che: ${so.khuat.length}\n  viền vẽ vào trong: ${[...so.trong].map((x) => x.join(" ")).join(", ")}\n  ` + bangVien(so).join("\n  "));
+    const doc = DOC3B.filter((k) => ![...so.loai].some((x) => x.startsWith(k + "|solid 3px 2px|"))); if (doc.length) ui3b.problems.push(`UI3b · ${sc} · không gặp khung đoạn đọc có viền focus: ${doc.join("; ")}`);
+    console.log(`UI3b ${sc}: ${so.n} điểm dừng, ${so.o} ô nhập, đọc điểm ảnh ${so.loai.size} loại phần tử; viền bị khung cắt cả bốn cạnh: ${so.kin.length}, một phần: ${so.phan.length}; bị khối khác che: ${so.khuat.length}; đi bằng Tab, Shift+Tab: ${so.che.n} chỗ dừng, khuất hẳn sau thanh dính ${so.che.kin}, khuất một phần ${so.che.phan}\n  viền vẽ vào trong: ${[...so.trong].map((x) => x.join(" ")).join(", ")}\n  ` + bangVien(so).join("\n  "));
   }
-  const ui3bOK = !ui3b.problems.length && ui3b.done.length === 6 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet", "vien-trong"].every((n) => ui3b.shots.includes(n))
-    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && !!ui3b.cat && ui3b.cat.every((n) => n > 0) && ui3b.che === 2 && ["light", "dark"].every((sc) => !ui3b.so[sc].kin.length && !ui3b.so[sc].phan.length) && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
-  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, "viền cách 2px [cắt hết, cắt một phần]:", ui3b.cat, "thanh trên cao 70px [bị che]:", ui3b.che, ui3b.icon, "problems:", ui3b.problems);
+  const ui3bOK = !ui3b.problems.length && ui3b.done.length === 8 && UI3B_SHOTS.every((n) => ui3b.shots.includes(n + "-light") && ui3b.shots.includes(n + "-dark")) && ["the-dau", "o-viet", "vien-trong"].every((n) => ui3b.shots.includes(n))
+    && !!ui3b.cu && ui3b.cu.every((n) => n > 0) && !!ui3b.cat && ui3b.cat.every((n) => n > 0) && ui3b.che === 2 && ["light", "dark"].every((sc) => !ui3b.so[sc].kin.length && !ui3b.so[sc].phan.length && ui3b.so[sc].che.n > 2500 && !ui3b.so[sc].che.kin && !ui3b.so[sc].che.phan)
+    && (ui3b.khong.app || [0]).every((n) => n > 0) && (ui3b.khong.bai || [0])[0] > 0 && !!ui3b.doc && ui3b.doc.every((n) => n > 0) && ui3b.cuon.length === 16 && ui3b.icon.co === "any 192x192, any 512x512, maskable 512x512" && !ui3b.icon.sai.length && ui3b.icon.favicon;
+  console.log("UI3b:", ui3b.done.join(", "), "màu cũ [focus, ô nhập]:", ui3b.cu, "viền cách 2px [cắt hết, cắt một phần]:", ui3b.cat, "thanh trên cao 70px [bị che]:", ui3b.che, "không có scroll-padding [khuất hẳn, một phần]: app", ui3b.khong.app, "bài lớp 6", ui3b.khong.bai, "khung đoạn đọc [viền mặc định, sát vạch màu]:", ui3b.doc, "chỗ cuộn tới:", ui3b.cuon.length, ui3b.icon, "problems:", ui3b.problems);
 
   step("line breaks in question text (L66)");
   /* Phiên 9ag (docs/SUA-LOI-CHAY-THU.md, L66): 360 × 740 sáng và tối, bản lưu trên máy, Linh (lớp 10), An (lớp 9), ngày 23/12/2026. Đề bài có dấu
