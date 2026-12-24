@@ -386,7 +386,7 @@ const CHECKS = [
   { id: "vl2", has: "Nước nhỏ giọt từ mái hiên", right: (q) => { const [h] = so(q.q, "mái hiên cao # m"); assert.ok(/giọt thứ nhất vừa chạm đất thì giọt thứ năm vừa rời mái/.test(q.q) && /từ giọt thứ hai xuống tới đất/.test(q.q)); return h - h * ((5 - 2) / (5 - 1)) ** 2; } },
   { id: "vl2", has: "Một xe buýt chạy trên đường thẳng giữa hai trạm", essay: (q) => {
     const [t1, v, t2, t3] = so(q.q, "nhanh dần đều trong # s và đạt vận tốc # m/s, giữ nguyên vận tốc này trong # s rồi chậm dần đều, dừng lại ở trạm thứ hai sau # s nữa"), a1 = v / t1, a2 = -v / t3, s = [(v * t1) / 2, v * t2, (v * t3) / 2], S = sum(s), T = t1 + t2 + t3;
-    coThang(q, `= ${vn(a1)} m/s²`, `= ${vn(a2)} m/s²`, `(0; 0), (${t1}; ${v}), (${t1 + t2}; ${v}), (${T}; 0)`, `= ${vn(S)} m`, `${vn(S)}/${T} = ${vn(S / T)} m/s`); coX(q, `${vn(s[0])} m của lúc tăng tốc, ${vn(s[1])} m của lúc chạy đều, ${vn(s[2])} m của lúc hãm phanh`); coDapSo(q, `a) ${vn(a1)} m/s²; ${vn(a2)} m/s²`, `c) ${vn(S)} m`, `d) ${vn(S / T)} m/s`); } },
+    coThang(q, `= ${vn(a1)} m/s²`, `= ${vn(a2)} m/s²`, `chỉ ghi độ lớn ${vn(-a2)} m/s²`, `(0; 0), (${t1}; ${v}), (${t1 + t2}; ${v}), (${T}; 0)`, `= ${vn(S)} m`, `${vn(S)}/${T} = ${vn(S / T)} m/s`); coX(q, `${vn(s[0])} m của lúc tăng tốc, ${vn(s[1])} m của lúc chạy đều, ${vn(s[2])} m của lúc hãm phanh`); coDapSo(q, `a) ${vn(a1)} m/s²; ${vn(a2)} m/s²`, `c) ${vn(S)} m`, `d) ${vn(S / T)} m/s`); } },
 
   /* ----- Hoá học, Đề 1 ----- */
   { id: "hh1", has: "(lớp M) có tất cả bao nhiêu orbital", right: (q) => { assert.ok(/^Lớp electron thứ ba/.test(q.q)); coX(q, "3s có 1 orbital, 3p có 3 orbital, 3d có 5 orbital"); return soOrbital(3); } },
