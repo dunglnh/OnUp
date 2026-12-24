@@ -3229,6 +3229,15 @@ window.ONTAP_SEED_BANKS = [
   /* Vật lí, Hoá học 10 · Kiểm tra cuối học kì I (Kết nối tri thức; Vật lí Bài 1–20, Hoá học Bài 1–13) */
   { id: "vatli10-ck1-de1", title: "Vật lí 10 · Cuối kì I · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   { id: "vatli10-ck1-de2", title: "Vật lí 10 · Cuối kì I · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  /* Vật lí 10 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1–12; Phiên N10-gk1-vatli-hoahoc). Kho câu = 50 câu của 2 đề cố định, không có
+     câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I (đề “Ôn chủ đề” rút
+     chung câu hai kho). Hai câu tự luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "vatli10-gk1-de1", title: "Vật lí 10 · Giữa kì I · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-gk1-de2", title: "Vật lí 10 · Giữa kì I · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
+  { id: "vatli10-gk1-ngau-nhien", title: "Vật lí 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
+    pool: { from: ["vatli10-gk1-de1", "vatli10-gk1-de2"], matrix: {
+      "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo": [3, 3, 1],
+      "Độ dịch chuyển và quãng đường đi được. Tốc độ và vận tốc": [3, 2, 3], "Chuyển động biến đổi. Sự rơi tự do. Chuyển động ném": [4, 3, 3] } } },
   { id: "vatli10-ck1-ngau-nhien", title: "Vật lí 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
     pool: { from: ["vatli10-ck1-de1", "vatli10-ck1-de2"], matrix: {
       "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo": [1, 1, 1],
@@ -3251,6 +3260,15 @@ window.ONTAP_SEED_BANKS = [
   { id: "hoahoc10-ck2-de2", title: "Hóa học 10 · Cuối năm · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-ck1-de1", title: "Hóa học 10 · Cuối kì I · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-ck1-de2", title: "Hóa học 10 · Cuối kì I · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  /* Hoá học 10 · Kiểm tra giữa học kì I (Kết nối tri thức, Mở đầu và Bài 1–8; Phiên N10-gk1-vatli-hoahoc). Kho câu = 50 câu của 2 đề cố
+     định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I. Hai câu
+     tự luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "hoahoc10-gk1-de1", title: "Hóa học 10 · Giữa kì I · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-gk1-de2", title: "Hóa học 10 · Giữa kì I · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
+  { id: "hoahoc10-gk1-ngau-nhien", title: "Hóa học 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
+    pool: { from: ["hoahoc10-gk1-de1", "hoahoc10-gk1-de2"], matrix: {
+      "Cấu tạo nguyên tử": [5, 4, 3], "Cấu tạo của bảng tuần hoàn các nguyên tố hoá học": [3, 2, 2],
+      "Xu hướng biến đổi tính chất. Định luật tuần hoàn": [2, 2, 2] } } },
   { id: "hoahoc10-ck1-ngau-nhien", title: "Hóa học 10 · Cuối kì I · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
     pool: { from: ["hoahoc10-ck1-de1", "hoahoc10-ck1-de2"], matrix: {
       "Cấu tạo nguyên tử": [2, 1, 1], "Cấu tạo của bảng tuần hoàn các nguyên tố hoá học": [1, 1, 1],
@@ -4184,8 +4202,8 @@ window.ONTAP_SEED_TOPICS = {
   "10-hoahoc.js": [
     ["Số oxi hoá", 14, "gk2 ck2"], ["Phản ứng oxi hoá – khử", 18, "gk2 ck2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 16, "gk2 ck2"],
     ["Tính biến thiên enthalpy của phản ứng", 15, "gk2 ck2"], ["Tốc độ phản ứng", 11, "ck2"], ["Nhóm halogen", 12, "ck2"],
-    ["Hydrogen halide. Muối halide", 12, "ck2"], ["Cấu tạo nguyên tử", 11, "ck1"],
-    ["Cấu tạo của bảng tuần hoàn các nguyên tố hoá học", 10, "ck1"], ["Xu hướng biến đổi tính chất. Định luật tuần hoàn", 11, "ck1"],
+    ["Hydrogen halide. Muối halide", 12, "ck2"], ["Cấu tạo nguyên tử", 34, "gk1 ck1"],
+    ["Cấu tạo của bảng tuần hoàn các nguyên tố hoá học", 24, "gk1 ck1"], ["Xu hướng biến đổi tính chất. Định luật tuần hoàn", 22, "gk1 ck1"],
     ["Quy tắc octet. Liên kết ion", 11, "ck1"], ["Liên kết cộng hoá trị", 12, "ck1"],
     ["Liên kết hydrogen và tương tác van der Waals", 10, "ck1"]
   ],
@@ -4253,8 +4271,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Moment lực. Cân bằng của vật rắn", 16, "gk2 ck2"], ["Năng lượng. Công cơ học. Công suất", 18, "gk2 ck2"],
     ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", 16, "gk2 ck2"], ["Hiệu suất", 13, "gk2 ck2"], ["Động lượng", 11, "ck2"],
     ["Chuyển động tròn đều", 12, "ck2"], ["Biến dạng của vật rắn. Áp suất chất lỏng", 12, "ck2"],
-    ["Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", 10, "ck1"],
-    ["Độ dịch chuyển và quãng đường đi được. Tốc độ và vận tốc", 11, "ck1"], ["Chuyển động biến đổi. Sự rơi tự do. Chuyển động ném", 12, "ck1"],
+    ["Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", 23, "gk1 ck1"],
+    ["Độ dịch chuyển và quãng đường đi được. Tốc độ và vận tốc", 27, "gk1 ck1"],
+    ["Chuyển động biến đổi. Sự rơi tự do. Chuyển động ném", 31, "gk1 ck1"],
     ["Tổng hợp và phân tích lực. Cân bằng lực. Ba định luật Newton", 12, "ck1"],
     ["Trọng lực và lực căng. Lực ma sát. Lực cản và lực nâng", 15, "ck1"]
   ],
