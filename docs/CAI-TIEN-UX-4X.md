@@ -32,7 +32,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, 
 | **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #511, kiểm thử thiết kế 23/12/2026: đạt (mục 6); PD vẽ khung G1, G2 theo code |
 | **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
 | **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; đã làm ở PR #520, kiểm thử thiết kế 24/12/2026: đạt (mục 6); hai ghi nhận của phiên thành X106, X107, Phiên UI3d |
-| **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chờ chủ app chọn**; sửa bốn bài ôn dạng trang cần chủ app duyệt; không gấp: trước 28/2/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
+| **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; không gấp: trước 28/2/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -1379,25 +1379,26 @@ Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (
 - Chủ app thêm ngày 23/12/2026 (cùng Pull Request): thanh trên của app không che cạnh trên của viền ở link, nút hàng đầu trang. Thanh trên bớt 5px ở đáy (cao 65px), `#view` chừa 5px ở đầu; nội dung mọi màn giữ nguyên chỗ, bản in không đổi. Ảnh trước, sau: [thanh-tren.jpg](hinh-ui3c/thanh-tren.jpg).
 - Chủ app duyệt thêm ngày 23/12/2026 (cùng Pull Request): thanh trên của bốn bài ôn làm như vậy (nút số câu, nút quay lại đủ bốn cạnh), viền logo của bài nằm gọn trong thanh trên; nội dung giữ nguyên chỗ, phần dữ liệu không đổi. Ảnh trước, sau: [bai-on-thanh-tren.jpg](hinh-ui3c/bai-on-thanh-tren.jpg).
 
-#### Phiên UI3d · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus như mọi chỗ (X106, X107; PD tìm ra khi kiểm thử thiết kế UI3c, 24/12/2026)
+#### Phiên UI3d · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus như mọi chỗ (X106, X107; PD tìm ra khi kiểm thử thiết kế UI3c, 24/12/2026; chủ app chọn cùng ngày, cả bốn bài ôn dạng trang)
 
 **X106. Nút đang focus khuất sau thanh dính (Vừa; Linh, An dùng bàn phím trên máy tính; Mẹ Hạnh, quản trị).** Phiên UI3c ghi ở mục 5; PD đo lại trên `main` `4497bea`, 360 × 740, sáng và tối như nhau. Trang cuộn dưới thanh trên dính (app 65px; bài ôn dạng trang có thanh trên riêng) và thanh tab dưới (học sinh). Bấm Tab tới một nút đã nằm trong màn hình nhưng ở sau thanh dính thì trình duyệt không cuộn, nên không thấy chỗ đang focus; bấm Shift+Tab thì trình duyệt cuộn nút lên sát mép trên, vào ngay sau thanh trên. Số chỗ dừng khuất hẳn khi đi tới · khi đi lùi (khuất một phần trong ngoặc):
 - Tab Bài ôn bên đề, lúc mới mở: Bin 6 · 4 trên 28 chỗ dừng; Linh 6 (4) · 9 trên 42. Bên chủ đề: Bin 0 (9) · 1 (7) trên 29.
 - Lịch thi của Bin: 0 (3) · 0 (2). Lịch thi của Mẹ Hạnh, đi lùi: 1 (15) trên 47 (“← Trang chính” khuất sau thanh trên). Đề có sẵn của quản trị, đi lùi: 2 (1) trên 23.
 - Bài ôn dạng trang (mở riêng), trang đầu, đi lùi: IOE lớp 6 21 (11) trên 107, IOE lớp 4 8 (10) trên 63, lớp 4 1 (3), lớp 6 0 (5); trang bài học có đoạn đọc: khung đoạn đọc khuất một phần.
+- Bài ôn dạng trang trong khung của app, là cách con dùng (màn 360 × 740 thì khung 328 × 612; đo thêm sáng 24/12/2026), trang đầu, đi lùi: IOE lớp 6 0 (32) trên 107, IOE lớp 4 0 (22) trên 63, lớp 4 0 (7) trên 32, lớp 6 1 (3) trên 28. Số đổi theo chỗ đang cuộn lúc bắt đầu: bài lớp 6 đi lùi từ cuối trang thì 10 trên 28 khuất hẳn (sáu nút đề, “Làm Đề 1”, ba nút môn).
 
 WCAG 2.2, tiêu chí 2.4.11 (mức AA): chỗ đang focus không được khuất hẳn sau nội dung của trang.
 
 **X107. Khung đoạn đọc còn viền focus mặc định của trình duyệt (Nhẹ).** Đoạn đọc dài cuộn trong khung (`.psg-body` của đề ngân hàng, `.ptext` của bài ôn lớp 4, lớp 6), nên Chrome cho phím Tab dừng ở khung để cuộn bằng phím mũi tên. Luật viền focus chỉ kể nút, link, ô nhập, `summary`, nên khung dùng viền mặc định: 1px, đen ở giao diện sáng, xám nhạt ở tối, cách 0 (ở `.ptext` sát chữ). Đủ bốn cạnh nhưng mảnh, khác mọi chỗ còn lại. Hai bài IOE không có khung đoạn đọc.
 
 Đề xuất (chèn thử CSS, chưa sửa code):
-- X106: `scroll-padding` cho trang: đầu bằng thanh trên + 8px (73px), cuối bằng thanh tab + 8px (76px) khi có thanh tab, 8px khi không có; tính cả `env(safe-area-inset-*)` như hai thanh. Bài ôn dạng trang: đầu theo thanh trên của bài. Trình duyệt cuộn chỗ đang focus ra khỏi phần bị thanh che, cả khi đi tới lẫn đi lùi: mọi chỗ đếm ở trên còn 0. Các `scroll-margin` đang có (`#evDetail`, `.grp`, `.tsub`, `.rv`, `.qz-peek`, `#subjBox`) cộng vào `scroll-padding` khi cuộn tới: bớt phần trùng để chỗ cuộn tới không lệch so với hiện nay.
+- X106: `scroll-padding` cho trang: đầu bằng thanh trên + 8px (73px), cuối bằng thanh tab + 8px (76px) khi có thanh tab, 8px khi không có; tính cả `env(safe-area-inset-*)` như hai thanh. Bài ôn dạng trang (chủ app duyệt sửa cả bốn bài 24/12/2026): thanh trên của bài cao 53–54px ở mọi bề rộng, nên đầu 62px, cuối 8px, cộng `env(safe-area-inset-*)`. Trình duyệt cuộn chỗ đang focus ra khỏi phần bị thanh che, cả khi đi tới lẫn đi lùi: mọi chỗ đếm ở trên còn 0, kể cả bốn bài ôn trong khung của app. Các `scroll-margin` đang có (`#evDetail`, `.grp`, `.tsub`, `.rv`, `.qz-peek`, `#subjBox`) cộng vào `scroll-padding` khi cuộn tới: bớt phần trùng để chỗ cuộn tới không lệch so với hiện nay.
 - X107: `:is(.psg-body, .ptext):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }` (bài ôn dùng `--focus` của bài): đủ bốn cạnh, không bị khung cắt, từ 3:1 với nền như các viền khác.
 
 ![X106, X107 hiện nay và đề xuất (chèn thử CSS, chưa sửa code)](hinh-ux-4x/ui3d-de-xuat.jpg)
 
 **Xong khi:**
-- Bước “focus ring and field borders (UI3b)” của `tests/e2e.js` đi bằng Tab và Shift+Tab, để trình duyệt tự cuộn (không cuộn từng nút vào giữa màn hình), ở tab Bài ôn (hai bên, Bin và Linh), Lịch thi của con, của phụ huynh, của quản trị, Đề có sẵn, trang đầu và trang bài học của bốn bài ôn dạng trang, 360 × 740 sáng và tối: không chỗ dừng nào khuất hẳn hay khuất một phần sau thanh trên, thanh tab. `tests/supabase/cloud-e2e.js`: Các con, Lịch thi, Cài đặt của Khu phụ huynh như vậy.
+- Bước “focus ring and field borders (UI3b)” của `tests/e2e.js` đi bằng Tab và Shift+Tab, để trình duyệt tự cuộn (không cuộn từng nút vào giữa màn hình), ở tab Bài ôn (hai bên, Bin và Linh), Lịch thi của con, của phụ huynh, của quản trị, Đề có sẵn, trang đầu và trang bài học của bốn bài ôn dạng trang trong khung của app (đi lùi thì bắt đầu từ cuối trang), 360 × 740 sáng và tối: không chỗ dừng nào khuất hẳn hay khuất một phần sau thanh trên, thanh tab. `tests/supabase/cloud-e2e.js`: Các con, Lịch thi, Cài đặt của Khu phụ huynh như vậy.
 - Câu có đoạn đọc (đề ngân hàng có `passages`, bài ôn lớp 4, lớp 6): khung đoạn đọc đang focus có viền 3px `--focus`, cách 2px, đủ bốn cạnh, từ 3:1 với nền.
 - Các chỗ cuộn tới đang có (mở môn vừa ôn, bảng câu tới câu sai, chi tiết kì thi, thẻ Môn học) dừng đúng chỗ như trước (so ảnh trước, sau).
 - Bốn bài ôn: `node tests/so-du-lieu-bai-on.js` in `DU LIEU BAI ON OK`; `audit` sạch; `node tests/e2e.js` in E2E OK, `cloud-e2e.js` in CLOUD E2E OK.
@@ -1419,7 +1420,7 @@ WCAG 2.2, tiêu chí 2.4.11 (mức AA): chỗ đang focus không được khuấ
 - **Kì đang thi mà app chưa có đề** (22/12/2026): Hôm nay của Duy lớp 11 ghi “Kiểm tra giữa học kì II còn 83 ngày”, không nhắc kì cuối kì I đang diễn ra, vì `practiceEvent` chỉ nhận kì có bài. Hết khi các phiên N11-ck1-* xong (hạn 20/1/2027); chưa thêm phiên.
 - **Tên đọc và tiêu đề trang** (axe-core, 22/12/2026): `aria-label` của dòng chủ đề (tab Bài ôn), của thẻ con khác chữ đang hiện (WCAG 2.5.3: người điều khiển bằng giọng nói đọc chữ trên màn thì không trúng); nhiều màn không có `h1` (tab Bài ôn, Kết quả, màn làm bài). Nhẹ, làm khi có phiên đụng tới các màn đó.
 - Ba ghi nhận ngày 22–23/12/2026 đã xử lí ở lượt kiểm thử thiết kế 23/12/2026 (mục 6): “Lớp N” tách dòng ở Lịch thi “Mọi khối” (UX29 đã sửa); viền focus bị khung `.list`, `.grp` cắt (X105, Phiên UI3c ở mục 4); ô số câu đang mở giống ô đang focus ở giao diện sáng (chấp nhận).
-- Hai ghi nhận của Phiên UI3c (23/12/2026) đã xử lí ở lượt kiểm thử thiết kế 24/12/2026 (mục 6): nút đang focus khuất sau thanh dính (X106), khung đoạn đọc còn viền focus mặc định (X107); cả hai thành Phiên UI3d (mục 4), chờ chủ app chọn.
+- Hai ghi nhận của Phiên UI3c (23/12/2026) đã xử lí ở lượt kiểm thử thiết kế 24/12/2026 (mục 6): nút đang focus khuất sau thanh dính (X106), khung đoạn đọc còn viền focus mặc định (X107); cả hai thành Phiên UI3d (mục 4); chủ app chọn cùng ngày, duyệt sửa cả bốn bài ôn dạng trang.
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
@@ -1449,7 +1450,7 @@ UI3c kiểm thử ngày 24/12/2026 trên `main` `4497bea` (sau PR #520 và các 
 
 ### Chung (24/12/2026)
 
-- Mã X mới: X106, X107 thành Phiên UI3d (mục 4), chờ chủ app chọn; sửa bốn bài ôn dạng trang cần chủ app duyệt. Mã X tiếp theo X108.
+- Mã X mới: X106, X107 thành Phiên UI3d (mục 4): chủ app chọn cùng ngày, duyệt sửa cả bốn bài ôn dạng trang. Mã X tiếp theo X108.
 - Lời giao việc của UI3c bỏ khỏi mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); mục 3, mục 4 của file đó có dòng và lời giao việc của Phiên UI3d.
 - Figma: phiên chỉ đổi CSS, không vẽ khung mới; ghi chú section UI3 thêm mục kiểm thử UI3c; section UX19→UX21, UX21→UI3 cách lại 200px, các section dưới dời xuống.
 
