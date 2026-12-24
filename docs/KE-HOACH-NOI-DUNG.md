@@ -36,7 +36,7 @@ Cả kho: 604 đề cố định, 252 đề ngẫu nhiên, 20 021 câu (kể c�
 - Mỗi môn, mỗi kì có 2 đề cố định 25 câu và một đề ngẫu nhiên rút theo ma trận từ kho của kì (mục 3.1). Khác: Toán 4 cuối kì I có 3 đề; Toán 6 giữa kì I có 4 đề (Đề 3, Đề 4 cho trường dạy song song số và hình). Môn: lớp 4, 5 giữa kì Toán, Tiếng Việt, cuối kì thêm Tiếng Anh, Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ (hai môn từ Phiên 9ad, L58: đề Tin học 13 câu, đề Công nghệ 12 câu, chia lại câu của đề “Tin học và Công nghệ” 25 câu, nên số câu của kì không đổi); lớp 6–9 Toán, Ngữ văn, Tiếng Anh, KHTN, Lịch sử và Địa lí, GDCD, Tin học, Công nghệ; lớp 10–12 Toán, Ngữ văn, Tiếng Anh, Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí, GDKT&PL, Tin học, Công nghệ.
 - Đề thi thử là đề tính điểm, chỉ có đề cố định (mục 3.1, đoạn “Đề tính điểm”). Đề thi thử vào 10 Tiếng Anh: ba phiên ở bảng “Hàng đợi” từ 24/12/2026 (mục 7).
 - Dạng câu cả kho: 13 732 trắc nghiệm, 2 246 trả lời bằng số, 2 027 đúng/sai 4 ý, 607 điền khuyết, 516 tự luận, 322 đúng/sai, 328 sắp xếp, 243 nối cột. Đề Tiếng Anh: 94 đề, 2 734 câu, toàn tiếng Anh.
-- Ôn chủ đề (từ 27/11/2026, mỗi lượt 10 câu chấm tự động): ở năm khối đang bật, mọi chủ đề của học kì II đã đủ 10 câu (479/479 chủ đề, sau 16 phiên BS xong 4/12/2026); học kì I có 225/453 chủ đề đủ, phần thiếu bù dần bằng các phiên BS (mục 7, đoạn “Chốt ngày 24/12/2026”). Lớp 7 (bật ở Phiên RS7): học kì II 73/73, học kì I 62/99 (sau các phiên N7-gk1-*). Lớp 8 (bật ở Phiên RS8): học kì II 81/81, học kì I 63/99 (sau các phiên N8-gk1-*). Lớp 10 (bật ở Phiên RS10): học kì II 84/84; chưa có kho học kì I (các phiên N10-ck1-*, N10-gk1-*). Lớp 11 (bật ở Phiên RS11): học kì II 86/86; chưa có kho học kì I (các phiên N11-ck1-*, N11-gk1-*). Đếm từng file bằng `node tests/xem-chu-de.js <file>`.
+- Ôn chủ đề (từ 27/11/2026, mỗi lượt 10 câu chấm tự động): ở năm khối đang bật, mọi chủ đề của học kì II đã đủ 10 câu (479/479 chủ đề, sau 16 phiên BS xong 4/12/2026); học kì I có 225/453 chủ đề đủ. PO đếm lại ngày 24/12/2026: học kì I của khối 4–9 có 251/533 chủ đề đủ; 22 phiên BS*-hk1-* ở hàng đợi bù 282 chủ đề còn lại (nhóm “Trước 28/2/2027: bổ sung câu cho chủ đề học kì I, lớp 4–9”, mục 7). Lớp 7 (bật ở Phiên RS7): học kì II 73/73, học kì I 62/99 (sau các phiên N7-gk1-*). Lớp 8 (bật ở Phiên RS8): học kì II 81/81, học kì I 63/99 (sau các phiên N8-gk1-*). Lớp 10 (bật ở Phiên RS10): học kì II 84/84; chưa có kho học kì I (các phiên N10-ck1-*, N10-gk1-*). Lớp 11 (bật ở Phiên RS11): học kì II 86/86; chưa có kho học kì I (các phiên N11-ck1-*, N11-gk1-*). Đếm từng file bằng `node tests/xem-chu-de.js <file>`.
 - Bốn bài ôn dạng trang: `l4-giua-ki-1`, `l6-giua-ki-1`, `ioe-4` (cấp trường, xã, tỉnh, quốc gia), `ioe-6` (cấp trường, xã, thành phố, quốc gia). IOE là phần tự chọn; năm học 2026–2027 không thêm bài ôn IOE cho khối khác.
 - Mọi đề có sẵn và bốn bài ôn dạng trang đã đối chiếu sách in năm 2026: lúc làm đề (đọc ở OnUp-Book, có sách lớp 4–12 từ 1/11/2026) hoặc ở các phiên dò sách DS1–DS12c, DS-IOE (xong 25–26/10/2026; ghi chú ở mục 3.4).
 - Môn và kì kiểm tra theo quy định đánh giá hiện hành: lớp 4–5 Toán, Tiếng Việt kiểm tra 4 lần (giữa kì I, cuối kì I, giữa kì II, cuối năm), Tiếng Anh, Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ 2 lần (cuối kì I, cuối năm; Tin học, Công nghệ là hai bài kiểm tra riêng như học bạ, Quyết định 2904/QĐ-BGDĐT); THCS, THPT mọi môn đánh giá bằng điểm số có giữa kì và cuối kì mỗi học kì.
@@ -121,7 +121,7 @@ Năm 2027 (tra ngày 24/12/2026): Thông tư 113/2026/TT-BGDĐT ngày 22/12/2026
 | 12 | 178 | 4 450 | 4 631 | đủ | 1 (Ngữ văn thi thử tốt nghiệp, Đề 6–7) |
 | **Tổng** | **836** | **20 900** | **21 985** | **đủ** | **13** |
 
-Ngoài phiên làm đề còn (24/12/2026): 3 phiên bổ sung câu cho chủ đề ít câu của học kì I (BS9-hk1-toan, BS9-hk1-van, BS12-hk1; PO viết tiếp cho các khối khác), 11 phiên đề theo đề chung của Sở (K6, năm phiên N*-dc1-*, năm phiên N*-dc2-*; chưa tính vào bảng trên), Lịch 2027–2028, gộp bài ôn dạng trang vào ngân hàng và 6 phiên chuẩn bị dùng thử và bán (G0a, G0b, B1, B2, B4, G1; mục 5). Cộng lại khoảng 35 phiên. Số này chưa tính phiên giao diện, phiên sửa lỗi và phiên rà đề theo sách chỉnh sửa (mục 4, đoạn “Sách”). Thứ tự, mốc và nhịp ở mục 4.
+Ngoài phiên làm đề còn (24/12/2026): 23 phiên bổ sung câu cho chủ đề ít câu của học kì I (BS*-hk1-*: ba phiên của môn thi vào 10, tốt nghiệp, hai mươi phiên của khối 4–9), 11 phiên đề theo đề chung của Sở (K6, năm phiên N*-dc1-*, năm phiên N*-dc2-*; chưa tính vào bảng trên), Lịch 2027–2028, gộp bài ôn dạng trang vào ngân hàng và 6 phiên chuẩn bị dùng thử và bán (G0a, G0b, B1, B2, B4, G1; mục 5). Cộng lại khoảng 55 phiên. Số này chưa tính phiên giao diện, phiên sửa lỗi và phiên rà đề theo sách chỉnh sửa (mục 4, đoạn “Sách”). Thứ tự, mốc và nhịp ở mục 4.
 
 ---
 
@@ -671,6 +671,7 @@ Nguyên tắc:
 | 6 · Lớp 7, 8 · Đã xong | lớp 7 (24), lớp 8 (24); rà soát RS7, RS8 | 50 | 50 | 215 | xong 14/12/2026 (hạn 31/12/2026) |
 | 7 · Lớp 10, 11 | lớp 10 (28), lớp 11 (28); rà soát RS10, RS11. Đã xong: giữa kì II, cuối năm lớp 10, 11; RS10, RS11 | 58 | 30 | 273 | 20/1/2027 |
 | Bổ sung · Đề thi thử thêm | N12-tn-van-d (Ngữ văn tốt nghiệp, Đề 6–7), ba phiên N9-vao10-ta (Tiếng Anh vào 10, Đề 1–6); chủ app yêu cầu làm sớm ngày 24/12/2026 | 4 | 0 | | 30/4/2027 |
+| Bổ sung · Chủ đề học kì I ít câu | 23 phiên BS*-hk1-*: Toán 9, Ngữ văn 9, lớp 12 (3 phiên, 143 câu, PO chốt 16/12/2026); khối 4–9 (20 phiên, 1 239 câu, chủ app đồng ý viết luôn ngày 24/12/2026) | 23 | 0 | | 28/2/2027 |
 | Bổ sung · Đề theo đề chung của Sở | K6 và năm phiên N*-dc1-* (cuối kì I năm 2026 của Hà Nội, TP.HCM; lớp 5, 9, 12), năm phiên N*-dc2-* (cuối năm, cùng khung) (thêm vào kế hoạch ngày 22/12/2026) | 11 | 0 | | 28/2/2027 (cuối kì I); 6/4/2027 (cuối năm) |
 | Dự phòng | sửa lỗi các phiên rà soát tìm ra; ngày chậm, nghỉ Tết (Tết Nguyên đán khoảng 6/2/2027) | | | | 28/2/2027: đủ đề lớp 4–12, rà xong (mốc chủ app) |
 | 8a · Chuẩn bị dùng thử | G0a, G0b, B1 (mục 5) | 3 | 0 | 276 | 28/2/2027; mở dùng thử đầu tháng 3/2027 |
@@ -690,7 +691,7 @@ Nguyên tắc:
   - Tin đã có: sáng 24/12/2026 Bộ nói trong năm 2027 rà soát, chỉnh sửa bộ sách thống nhất để dùng từ năm học 2027–2028, chỉ sửa chỗ thật sự bất cập ([Giáo dục Việt Nam](https://giaoduc.net.vn/nam-2027-tiep-tuc-hoan-thien-che-do-tien-luong-phu-cap-thu-hut-giu-chan-nha-giao-post264957.gd)); cùng ngày Phó Thủ tướng yêu cầu đủ sách đến trường trước 15/8/2027, dùng thống nhất bộ sách từ năm học 2028–2029 ([Phụ nữ Việt Nam](https://baomoi.com/pho-thu-tuong-le-tien-chau-hoan-thien-sach-giao-khoa-bao-dam-cung-ung-du-den-cac-truong-c56837559.epi)). Chương trình sửa đổi và bộ sách theo chương trình đó: dự kiến từ năm học 2028–2029 ([VOV, tháng 10/2026](https://vov.vn/xa-hoi/ra-soat-chuong-trinh-giao-duc-pho-thong-giam-tai-thuc-chat-tu-nam-hoc-2028-2029-post1343637.vov)). Chưa có danh mục cuốn nào sửa.
   - Đề cho các kì thi năm học 2026–2027 theo bản đang dùng năm nay.
   - Chưa lập phiên rà đề nào khi chưa có danh mục. Lượt PO tra tin mỗi tuần, chủ app không phải theo dõi. Có danh mục (lần trước: quyết định ngày 26/12/2025, bản PDF khoảng tháng 5/2026) thì PO lập danh sách kho bị ảnh hưởng (so mục lục mới với `note`, chữ chủ đề) và viết lời giao việc các phiên rà đề, xong trước 31/8/2027, vì khách mua từ tháng 6/2027 dùng đề cho năm học đó. Dự trù khoảng 15 phiên trong tháng 6–8/2027; số thật theo danh mục.
-  - Đề, câu học kì I (dùng cho năm học 2027–2028) làm tiếp ngay, không chờ danh mục: Bộ chỉ sửa chỗ bất cập, sửa lại vài câu nhẹ hơn để hàng đợi trống. Riêng phiên bổ sung câu của môn hay bị sửa (Lịch sử và Địa lí, Lịch sử, Địa lí, GDCD, GDKT&PL) thì đợi danh mục.
+  - Đề, câu học kì I (dùng cho năm học 2027–2028) làm tiếp ngay, không chờ danh mục: Bộ chỉ sửa chỗ bất cập, sửa lại vài câu nhẹ hơn để hàng đợi trống. Phiên bổ sung câu của môn hay bị sửa (Lịch sử và Địa lí, GDCD) đứng sau cùng trong nhóm; có danh mục trước khi phiên chạy thì theo danh mục.
   - Bộ sách năm học 2028–2029: PO xem lại khi Bộ ban hành chương trình sửa đổi, lập kế hoạch riêng.
 
 **Sách đã tải sẵn: repo riêng tư `dunglnh/OnUp-Book`** (từ 24/10/2026; có sách lớp 4–12, 108 cuốn, từ 1/11/2026). Mỗi cuốn có ảnh từng trang (`anh/page-NNN.jpg`), chữ máy nhận dạng cả cuốn (`chu.txt`, mỗi trang mở đầu bằng dòng `=== page-NNN · trang in N ===`) và `README.md` (mã sách, độ lệch số ảnh với số trang in, mục lục có cột ảnh, chỗ nhà xuất bản cập nhật năm 2026, trang còn thiếu). Cuốn có ở đó thì phiên đọc ở đó, không vào taphuan.nxbgd.vn: từ thư mục repo OnUp chạy `git clone --depth 1 --filter=blob:none --sparse https://github.com/dunglnh/OnUp-Book.git ../OnUp-Book` rồi `git -C ../OnUp-Book sparse-checkout set lop-<lớp>/<tên cuốn>` (chỉ tải cuốn đó, khoảng 25–30 MB); tìm trang bằng `grep` trong `chu.txt` (máy đọc có thể sai dấu, sai số), đọc câu chữ, số liệu, hình ở ảnh. Số trang in và độ lệch lấy theo README của cuốn (ảnh ở đó khác ảnh của trang đọc sách). Không chép tệp, ảnh, chữ của sách từ repo đó sang repo này (repo công khai). Không tải được repo đó, hoặc bài cần đọc nằm ở phần cuốn còn thiếu, thì mở trang sách như đoạn trên và ghi vào Pull Request. Cuốn chưa có trong OnUp-Book thì ghi tên cuốn vào Pull Request, để chủ app tải, PO đưa lên.
@@ -903,6 +904,26 @@ Sau K3, đơn vị làm việc là **ngân hàng câu của một môn trong m�
 | N9-vao10-ta | 30/4/2027 (chủ app yêu cầu làm sớm 24/12/2026) | Đề thi thử vào 10 Tiếng Anh, Đề 1–2 (40 câu, 90 phút, khung đề TP.HCM năm 2026); phiên đầu của môn | 2 đề (80 câu) | `ta9-vao10-de1`, `-de2`; `tests/ta9-vao10.js` | không |
 | N9-vao10-ta-b | 30/4/2027 | Đề thi thử vào 10 Tiếng Anh, Đề 3–4 | 2 đề (80 câu) | `ta9-vao10-de3`, `-de4`; mở rộng `tests/ta9-vao10.js` | không |
 | N9-vao10-ta-c | 30/4/2027 | Đề thi thử vào 10 Tiếng Anh, Đề 5–6 (phiên cuối của môn) | 2 đề (80 câu) | `ta9-vao10-de5`, `-de6`; mở rộng `tests/ta9-vao10.js` | không |
+| BS4-5-hk1-toan-tv | 28/2/2027 (sau các phiên đề thi thử; chủ app đồng ý viết luôn 24/12/2026) | Bổ sung câu cho 17 chủ đề dưới 10 câu: Toán 4, Tiếng Việt 4, Toán 5, Tiếng Việt 5 (học kì I) | +51 | không (câu riêng của 5 đề ngẫu nhiên) | hàm `deLop4Cu` cho bước L58, UX23a, b, c, UX29, UX30 của `tests/e2e.js`; số câu kho Toán 4 ở `tests/supabase/store-test.mjs`, `cloud-e2e.js` |
+| BS6-8-hk1-toan | 28/2/2027 | Bổ sung câu cho 15 chủ đề dưới 10 câu: Toán 6, Toán 7, Toán 8 (học kì I) | +76 | không (câu riêng của 3 đề ngẫu nhiên) | không |
+| BS6-8-hk1-van | 28/2/2027 | Bổ sung câu cho 19 chủ đề dưới 10 câu: Ngữ văn 6, Ngữ văn 7, Ngữ văn 8 (học kì I) | +60 | không (câu riêng của 3 đề ngẫu nhiên) | không |
+| BS4-9-hk1-ta | 28/2/2027 | Bổ sung câu cho 24 chủ đề dưới 10 câu: Tiếng Anh 4, Tiếng Anh 5, Tiếng Anh 6, Tiếng Anh 9 (học kì I) | +74 | không (câu riêng của 4 đề ngẫu nhiên) | không |
+| BS9-hk1-khtn-a | 28/2/2027 | Bổ sung câu cho 17 chủ đề dưới 10 câu: KHTN 9: Vật lí, Sinh học, kho giữa kì I (học kì I) | +62 | không (câu riêng của 2 đề ngẫu nhiên) | không |
+| BS9-hk1-khtn-b | 28/2/2027 | Bổ sung câu cho 6 chủ đề dưới 10 câu: KHTN 9: Hoá học hữu cơ (học kì I) | +42 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS8-hk1-khtn | 28/2/2027 | Bổ sung câu cho 9 chủ đề dưới 10 câu: KHTN 8 (học kì I) | +54 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS6-7-hk1-khtn | 28/2/2027 | Bổ sung câu cho 8 chủ đề dưới 10 câu: KHTN 6, KHTN 7 (học kì I) | +47 | không (câu riêng của 2 đề ngẫu nhiên) | không |
+| BS4-hk1-khoahoc | 28/2/2027 | Bổ sung câu cho 11 chủ đề dưới 10 câu: Khoa học 4 (học kì I) | +43 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS4-hk1-tin-congnghe | 28/2/2027 | Bổ sung câu cho 13 chủ đề dưới 10 câu: Tin học 4, Công nghệ 4 (học kì I) | +80 | không (câu riêng của 2 đề ngẫu nhiên) | không |
+| BS5-hk1-khoahoc | 28/2/2027 | Bổ sung câu cho 14 chủ đề dưới 10 câu: Khoa học 5 (học kì I) | +65 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS5-hk1-tin-congnghe | 28/2/2027 | Bổ sung câu cho 14 chủ đề dưới 10 câu: Tin học 5, Công nghệ 5 (học kì I) | +90 | không (câu riêng của 2 đề ngẫu nhiên) | không |
+| BS6-9-hk1-tin-congnghe | 28/2/2027 | Bổ sung câu cho 15 chủ đề dưới 10 câu: Tin học 6, 7, 8 và Công nghệ 6, 7, 8, 9 (học kì I) | +55 | không (câu riêng của 7 đề ngẫu nhiên) | không |
+| BS9-hk1-lsdl-a | 28/2/2027 | Bổ sung câu cho 12 chủ đề dưới 10 câu: Lịch sử và Địa lí 9, kho giữa kì I (học kì I) | +54 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS9-hk1-lsdl-b | 28/2/2027 | Bổ sung câu cho 6 chủ đề dưới 10 câu: Lịch sử và Địa lí 9, kho cuối kì I (học kì I) | +46 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS8-hk1-lsdl | 28/2/2027 | Bổ sung câu cho 9 chủ đề dưới 10 câu: Lịch sử và Địa lí 8 (học kì I) | +62 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS7-hk1-lsdl | 28/2/2027 | Bổ sung câu cho 10 chủ đề dưới 10 câu: Lịch sử và Địa lí 7 (học kì I) | +72 | không (câu riêng của 1 đề ngẫu nhiên) | không |
+| BS6-hk1-lsdl-a | 28/2/2027 | Bổ sung câu cho 13 chủ đề dưới 10 câu: Lịch sử 6, GDCD 6, GDCD 9 (học kì I) | +65 | không (câu riêng của 4 đề ngẫu nhiên) | không |
+| BS6-hk1-lsdl-b | 28/2/2027 | Bổ sung câu cho 13 chủ đề dưới 10 câu: Địa lí 6 (học kì I) | +84 | không (câu riêng của 2 đề ngẫu nhiên) | không |
+| BS4-5-hk1-lsdl | 28/2/2027 | Bổ sung câu cho 20 chủ đề dưới 10 câu: Lịch sử và Địa lí 4, Lịch sử và Địa lí 5 (học kì I) | +57 | không (câu riêng của 2 đề ngẫu nhiên) | không |
 | 9ai | 28/2/2027 (sau các phiên trên; sửa `js/` nên chủ app Merge) | Lời giải tự luận không lặp nhãn “Gợi ý:” (L68); link liên hệ ở “Quên mật khẩu?” (L72) | — | không | bước mới, `LOCAL_CONFIG` ở `tests/e2e.js` |
 | K6 | 28/2/2027 (sau các phiên trên; sửa `js/` nên chủ app Merge) | Kĩ thuật: tên, nút, dòng riêng cho đề soạn theo đề chung của Sở (“Theo đề Hà Nội 2026”) | — | không (mở dạng tên, mã mới) | bước mới ở `tests/e2e.js`; tự thử của `tests/kiem-tra-de.js`, kiểm tên của `tests/soat-nhap.js` |
 | N9-dc1-toan | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Toán 9 cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM (tự luận, 90 phút) | 2 đề (khoảng 21 ý) | `toan9-ck1-hn2026`, `toan9-ck1-hcm2026`; `tests/theoso-toan9-ck1.js` | không |
@@ -1241,7 +1262,7 @@ Lượt PO ngày 22/12/2026 viết. Giữa kì I lớp 11 (`gk1-l11`, đã thi 2
 
 ### Trước 28/2/2027: lời dặn, hai hình, chủ đề học kì I của môn thi vào 10, tốt nghiệp
 
-Lượt PO ngày 16/12/2026 viết, khi chủ app giao PO chốt các điểm còn chờ (đoạn “Chốt ngày 16/12/2026” ở “Quyết định còn hiệu lực khi viết lời giao việc”). Bốn phiên đứng sau các phiên lớp 10, 11 có hạn 20/1/2027; lượt tự chạy làm và tự gộp như phiên làm đề. Phiên 9ac làm trước ba phiên BS, để lời dặn mới của các đề ngẫu nhiên viết theo ý “Lời dặn” của Quy định chung. Ba phiên BS làm theo đoạn chung của nhóm “Bổ sung câu cho chủ đề ít câu: đã xong 4/12/2026” (cách thêm, không đổi, mức, nội dung, script, danh mục chủ đề, xong khi), trừ ý cuối về dòng 3b (dòng đó đã xóa ngày 4/12/2026). “Có” là số câu chấm tự động PO đếm trên `main` `3f2d108`; “ô ck1” là ô trong đề ngẫu nhiên cuối kì I cùng môn. Mục đích: học kì I là phần lớn kiến thức con ôn thi vào 10 (Toán, Ngữ văn) và thi tốt nghiệp, nên các chủ đề này cần đủ 10 câu cho lượt “Ôn chủ đề”; các chủ đề học kì I khác: các phiên BS PO viết sau (đoạn “Chốt ngày 24/12/2026”).
+Lượt PO ngày 16/12/2026 viết, khi chủ app giao PO chốt các điểm còn chờ (đoạn “Chốt ngày 16/12/2026” ở “Quyết định còn hiệu lực khi viết lời giao việc”). Bốn phiên đứng sau các phiên lớp 10, 11 có hạn 20/1/2027; lượt tự chạy làm và tự gộp như phiên làm đề. Phiên 9ac làm trước ba phiên BS, để lời dặn mới của các đề ngẫu nhiên viết theo ý “Lời dặn” của Quy định chung. Ba phiên BS làm theo đoạn chung của nhóm “Bổ sung câu cho chủ đề ít câu: đã xong 4/12/2026” (cách thêm, không đổi, mức, nội dung, script, danh mục chủ đề, xong khi), trừ ý cuối về dòng 3b (dòng đó đã xóa ngày 4/12/2026). “Có” là số câu chấm tự động PO đếm trên `main` `3f2d108`; “ô ck1” là ô trong đề ngẫu nhiên cuối kì I cùng môn. Mục đích: học kì I là phần lớn kiến thức con ôn thi vào 10 (Toán, Ngữ văn) và thi tốt nghiệp, nên các chủ đề này cần đủ 10 câu cho lượt “Ôn chủ đề”; các chủ đề học kì I khác của khối 4–9: nhóm “Trước 28/2/2027: bổ sung câu cho chủ đề học kì I, lớp 4–9”.
 
 Lượt PO tự chạy ngày 24/12/2026 thêm Phiên 9aj (L69) trước 9ac: công cụ làm đề báo thiếu và chạy chậm làm mỗi phiên làm đề sau tốn thêm lượt, nên sửa trước các phiên còn lại của hàng đợi.
 
@@ -1338,6 +1359,218 @@ PO viết bốn phiên đề thi thử dưới đây ngày 24/12/2026: chủ app
 > - Sửa mục tiêu, số đề ở mục 1, 2, 4 của docs/KE-HOACH-NOI-DUNG.md, cột “Đề thi thử” của lớp 9 ở bảng “Tiến độ” của docs/KE-HOACH-PHAT-TRIEN-ONUP.md, đoạn đầu nhóm “Lớp 9, đề thi thử vào 10”.
 >
 > Còn lại như ý cuối của Phiên N12-tn-van-d.
+
+### Trước 28/2/2027: bổ sung câu cho chủ đề học kì I, lớp 4–9
+
+PO viết ngày 24/12/2026: chủ app đồng ý viết luôn, để lượt tự chạy có việc trong lúc chờ Merge 9ai, K6. PO đếm trên `main` `30bb282` như `Quiz.topicBank`: học kì I (giữa kì I, cuối kì I) của khối 4–9 có 533 chủ đề, 282 chủ đề dưới 10 câu chấm tự động (131 dưới 5 câu, không có dòng riêng ở “Ôn theo chủ đề”), thiếu 1 320 câu. Phiên BS9-hk1-toan, BS9-hk1-van (nhóm trên) lo 81 câu; hai mươi phiên dưới đây lo 1 239 câu của 265 chủ đề. Môn thi chung và môn ít bị sửa sách làm trước (mười ba phiên đầu, 799 câu); Lịch sử và Địa lí, GDCD sau cùng (bảy phiên, 440 câu). Câu dùng cho học kì I năm học 2027–2028.
+
+Chung của các phiên BS học kì I (hai mươi khối dưới đây trỏ về đây): làm theo đoạn chung của nhóm “Bổ sung câu cho chủ đề ít câu: đã xong 4/12/2026” (cách thêm, không đổi, mức, nội dung, script, danh mục chủ đề, xong khi), trừ ý cuối về dòng 3b, và thêm các điều sau:
+- **Đọc trước:** mục 3.1–3.3; mục 3.4, đoạn của môn, lớp mình; các dòng Rút ra mà khối nêu tên (mục 3.5); đoạn chung của nhóm “Bổ sung câu cho chủ đề ít câu: đã xong 4/12/2026”; Quy định chung của các phiên N.
+- **Số trong khối:** “có”, “thêm”, “ô” như nhóm đó; “ô ck1” là ô trong đề ngẫu nhiên cuối kì I cùng môn. Chủ đề có ở cả hai kho thì câu mới vào đề ngẫu nhiên giữa kì I. Đếm lại trước khi viết; khác thì theo `main`.
+- **Mười câu ra cùng lúc:** chủ đề vừa đủ 10 câu thì một lượt “Ôn chủ đề” rút cả mười. Trước khi viết, đọc mọi câu cũ của chủ đề, cả lựa chọn sai và lời giải (`node tests/xem-chu-de.js <file> "<chủ đề>" --day --giai`), liệt kê ý của bài chưa hỏi (`tests/phu-sach.js`), rồi chia ý cho các câu mới. Dò lộ, trùng ý mọi cặp câu của chủ đề ở mọi kì.
+- **Dạng câu:** chủ đề thêm từ 4 câu có ít nhất hai dạng câu hợp môn (mục 3.2), không viết toàn trắc nghiệm.
+- **Script:** phần lớn script của các kho này đòi đề ngẫu nhiên “không có câu riêng” hoặc “câu riêng chia đúng ma trận” (PO thử bằng câu giả ngày 24/12/2026). Giữ kiểm tra đó cho câu riêng cũ, thêm bảng `THEM` (chủ đề|mức → số câu) cho câu mới, như `tests/khtn9-ck2.js` (kho đã có câu riêng), `tests/lsdl-gdcd9-ck2.js` (kho chưa có). Câu mới cũng được tính lại, đọc lại hình, dò lộ như câu cũ.
+- **Kiểm thử dựa vào số câu:** PO thử trên bản nháp có câu giả cho mọi chủ đề đủ 10 câu (24/12/2026): ngoài script của môn, chỉ sáu bước dùng lớp 4 của `tests/e2e.js` và số câu kho Toán 4 ở `tests/supabase/` hỏng; phiên đầu của nhóm (BS4-5-hk1-toan-tv) gỡ hết, PO đã thử cách gỡ. Phiên sau còn gặp bước nào hỏng vì số câu thì tính số từ danh mục, không ghi cứng số mới.
+- **Sách chỉnh sửa năm 2027:** Bộ công bố danh mục trước khi phiên chạy thì xem cuốn của phiên có bị sửa không; bài bị sửa thì theo bản mới, ghi trong Pull Request (mục 4, đoạn “Sách”).
+- **Ghi trạng thái:** không có ô khối × kì nào đổi; sửa số phiên đã xong ở dòng “Chủ đề học kì I ít câu” của bảng “Việc khác” (mục 1 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md). Phiên cuối của nhóm sửa dòng “Ôn chủ đề” ở mục 1 của file này.
+
+**Phiên BS4-5-hk1-toan-tv · Bổ sung câu Toán 4, Tiếng Việt 4, Toán 5, Tiếng Việt 5 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS4-toan-tv, BS5-toan-tv). Thêm 51 câu riêng cho 17 chủ đề dưới 10 câu chấm tự động:
+> - `toan4-ck1-ngau-nhien` (data/banks/4-toan.js, 31 câu riêng): Tính chất phép cộng (có 5, thêm 5; ô 0–1–0); Tổng và hiệu (có 7, thêm 3; ô 0–1–1)
+> - `tv4-ck1-ngau-nhien` (data/banks/4-tv.js, 54 câu riêng): Biện pháp nhân hoá (có 8, thêm 2; ô 0–1–1); Dấu gạch ngang (có 7, thêm 3; ô 1–1–0)
+> - `toan5-ck1-ngau-nhien` (data/banks/5-toan.js, 50 câu riêng): Cộng, trừ số thập phân (có 8, thêm 2; ô 1–0–1); Nhân số thập phân (có 4, thêm 6; ô 0–1–0); Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001 (có 4, thêm 6; ô 1–0–0); Hình tam giác (có 8, thêm 2; ô 1–0–1)
+> - `tv5-ck1-ngau-nhien` (data/banks/5-tv.js, 53 câu riêng): Sử dụng từ điển (có 8, thêm 2; ô 1–1–0); Biện pháp điệp từ, điệp ngữ (có 8, thêm 2; ô 0–1–1)
+> - `toan5-gk1-ngau-nhien` (data/banks/5-toan.js, 50 câu riêng): Phân số thập phân (có 8, thêm 2; ô 1–0–0; ô ck1 1–0–0); Cộng, trừ phân số (có 8, thêm 2; ô 0–0–1; ô ck1 0–0–1); Ôn tập số tự nhiên (có 8, thêm 2; ô 1–1–0); Ôn tập các phép tính với số tự nhiên (có 8, thêm 2; ô 0–1–1); Ôn tập phân số (có 8, thêm 2; ô 1–1–0); Ôn tập các phép tính với phân số (có 8, thêm 2; ô 0–1–1); Ôn tập hình học và đo lường (có 4, thêm 6; ô 1–0–0)
+> - **Làm trước khi thêm câu: gỡ kiểm thử khỏi số câu lớp 4.** Sáu bước của tests/e2e.js (L58, UX23a, UX23b, UX23c, UX29, UX30) dựa vào việc cuối kì I lớp 4 còn chủ đề ít câu (“55 chủ đề”, “Tính chất phép cộng” 5 câu, ba chủ đề Khoa học 3 câu, Công nghệ không có chủ đề đủ 5 câu). Thêm hàm dùng chung `deLop4Cu(c)` cạnh `localConfig`, gọi ngay sau `localConfig(c)` ở bốn bước L58, UX23a, b, c và trong `kit()` (UX29, UX30): `route` trả đúng file `data/banks/index.js`, `data/banks/4-*.js` trên đĩa, thêm đoạn cắt ở cuối để mỗi đề ngẫu nhiên cuối kì I lớp 4 chỉ còn số câu riêng của ngày 24/12/2026 (Toán 31, Tiếng Việt 54, Tiếng Anh 26, Khoa học 27, Lịch sử và Địa lí 28; Tin học, Công nghệ 0 thì xóa cả mục) và phần lớp 4 của `ONTAP_SEED_TOPICS` đếm lại bằng `chuDe` của tests/nap-de.js trên kho đã cắt. Chữ mong đợi của sáu bước giữ nguyên. PO đã thử cách này ngày 24/12/2026 trên bản nháp có câu giả để mọi chủ đề học kì I của khối 4–9 đủ 10 câu: tests/e2e.js in E2E OK, tests/supabase/cloud-e2e.js in CLOUD E2E OK. Tả hàm này ở mục 4.1 của tests/README.md.
+> - Script: tests/toan4-ck1.js, tests/toan5-gk1.js, tests/toan5-ck1.js (tính lại đáp án bằng số hữu tỉ chính xác), tests/tv5-ck1.js (bảng từ của Luyện từ và câu). Tiếng Việt 4 cuối kì I chưa có script.
+> - Kiểm thử ghi cứng số câu của `toan4-ck1-ngau-nhien` (31 câu riêng, kho 106 câu): sửa ở đoạn “Đề ngẫu nhiên (K3)” của tests/supabase/store-test.mjs, đoạn K3 của tests/supabase/cloud-e2e.js (chú thích, tên bước và hai chỗ của điều kiện: chữ “rút từ 106 câu” và `kho`), chạy hai kiểm thử này (in SUPABASE STORE OK, CLOUD E2E OK).
+> - Toán 5: tám chủ đề đã có 8 câu chỉ thiếu 2, viết dạng chưa có ở chủ đề (đúng/sai 4 ý, nối cột, sắp xếp). Hình tam giác, hình ở “Ôn tập hình học và đo lường” đúng tỉ lệ, nhãn qua bước L48 của tests/e2e.js.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS6-8-hk1-toan · Bổ sung câu Toán 6, Toán 7, Toán 8 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS5-toan-tv, 9ae, N7-ck1-toan, N8-ck1-toan). Thêm 76 câu riêng cho 15 chủ đề dưới 10 câu chấm tự động:
+> - `toan6-ck1-ngau-nhien` (data/banks/6-toan.js, 88 câu riêng): Tính đối xứng (có 8, thêm 2; ô 1–1–0)
+> - `toan7-ck1-ngau-nhien` (data/banks/7-toan.js, 50 câu riêng): Tổng các góc trong một tam giác (có 8, thêm 2; ô 1–1–0); Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất (có 4, thêm 6; ô 1–0–0); Trường hợp bằng nhau thứ hai và thứ ba của tam giác (có 5, thêm 5; ô 0–1–1); Tam giác cân. Đường trung trực của đoạn thẳng (có 8, thêm 2; ô 1–1–0); Thu thập và phân loại dữ liệu (có 4, thêm 6; ô 1–0–0); Biểu đồ hình quạt tròn (có 4, thêm 6; ô 0–0–1); Biểu đồ đoạn thẳng (có 4, thêm 6; ô 0–1–0); Các trường hợp bằng nhau của tam giác vuông (có 1, thêm 9; ô 0–0–1)
+> - `toan8-ck1-ngau-nhien` (data/banks/8-toan.js, 56 câu riêng): Định lí Thalès trong tam giác (có 8, thêm 2; ô 1–0–1); Đường trung bình của tam giác (có 4, thêm 6; ô 0–1–0); Tính chất đường phân giác của tam giác (có 4, thêm 6; ô 0–0–1); Thu thập và phân loại dữ liệu (có 4, thêm 6; ô 1–0–0); Biểu diễn dữ liệu bằng bảng, biểu đồ (có 4, thêm 6; ô 0–1–0); Phân tích số liệu thống kê dựa vào biểu đồ (có 4, thêm 6; ô 0–0–1)
+> - Script: tests/toan6-ck1.js, tests/toan7-ck1.js, tests/toan8-ck1.js. Số đo góc, độ dài, tỉ số tính lại bằng code từ toạ độ của hình; hình đủ dấu cạnh bằng nhau, góc vuông, tên điểm, qua bước L48 của tests/e2e.js.
+> - “Các trường hợp bằng nhau của tam giác vuông” (Toán 7) có 1 câu chấm tự động và 3 câu tự luận chứng minh: chín câu mới ở mức Vận dụng hỏi điều kiện còn thiếu, số đo suy ra từ hai tam giác bằng nhau, bước sai của một lời giải, đúng/sai 4 ý.
+> - Biểu đồ hình quạt tròn, đoạn thẳng, cột: màu theo đoạn “Màu của biểu đồ nhiều phần” ở mục 3.2, số đọc trên hình kiểm lại bằng script. “Thu thập và phân loại dữ liệu” có ở cả Toán 7 và Toán 8: bối cảnh hai lớp khác nhau, câu Toán 8 theo điều Toán 8 thêm.
+> - `toan6-ck1-ngau-nhien` giữ nguyên các câu tự luận (bước K3 của tests/e2e.js).
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS6-8-hk1-van · Bổ sung câu Ngữ văn 6, Ngữ văn 7, Ngữ văn 8 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-nho, BS12, N7-ck1-van, N8-ck1-van). Thêm 60 câu riêng cho 19 chủ đề dưới 10 câu chấm tự động:
+> - `van6-ck1-ngau-nhien` (data/banks/6-van.js, 33 câu riêng): Quê hương yêu dấu (có 9, thêm 1; ô 1–1–1); Từ đồng âm và từ đa nghĩa (có 4, thêm 6; ô 0–1–0); Những nẻo đường xứ sở (có 8, thêm 2; ô 1–1–1)
+> - `van7-ck1-ngau-nhien` (data/banks/7-van.js, 50 câu riêng): Cội nguồn yêu thương (có 9, thêm 1; ô 1–1–1); Giai điệu đất nước (có 9, thêm 1; ô 1–1–1); Màu sắc trăm miền (có 9, thêm 1; ô 1–1–1); Biện pháp tu từ (có 6, thêm 4; ô 0–1–0); Số từ (có 5, thêm 5; ô 1–0–0); Phó từ (có 5, thêm 5; ô 1–0–0); Dấu câu (có 6, thêm 4; ô 0–1–0); Từ ngữ địa phương (có 5, thêm 5; ô 1–0–0)
+> - `van8-ck1-ngau-nhien` (data/banks/8-van.js, 50 câu riêng): Lời sông núi (có 9, thêm 1; ô 1–1–1); Tiếng cười trào phúng trong thơ (có 9, thêm 1; ô 1–1–1); Những câu chuyện hài (có 9, thêm 1; ô 1–1–1); Đoạn văn diễn dịch, quy nạp, song song, phối hợp (có 6, thêm 4; ô 0–1–0); Từ, thành ngữ Hán Việt (có 5, thêm 5; ô 1–0–0); Sắc thái nghĩa của từ ngữ (có 6, thêm 4; ô 0–0–1); Câu hỏi tu từ (có 5, thêm 5; ô 1–0–0); Nghĩa tường minh và nghĩa hàm ẩn (có 6, thêm 4; ô 0–1–0)
+> - Script: tests/van7-ck1.js, tests/van8-ck1.js. Ngữ văn 6 cuối kì I chưa có script.
+> - Tám chủ đề đọc hiểu mang tên bài học (“Quê hương yêu dấu”, “Những nẻo đường xứ sở”, “Cội nguồn yêu thương”, “Giai điệu đất nước”, “Màu sắc trăm miền”, “Lời sông núi”, “Tiếng cười trào phúng trong thơ”, “Những câu chuyện hài”) thiếu 1–2 câu: gắn câu mới vào đoạn đọc riêng đã có của chủ đề (không đổi chữ đoạn), hoặc câu lẻ tự mang ngữ liệu ngắn, hỏi điều của thể loại.
+> - Câu tiếng Việt: ngữ liệu tự soạn, không chép văn bản, câu hỏi của sách. Từ địa phương, từ Hán Việt, nghĩa của từ đối chiếu với sách và từ điển; câu hỏi chỉ có một cách hiểu.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS4-9-hk1-ta · Bổ sung câu Tiếng Anh 4, Tiếng Anh 5, Tiếng Anh 6, Tiếng Anh 9 (học kì I) (Merge Phiên BS4-5-hk1-toan-tv trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS4-5-ta, N5-ck1-ta). Thêm 74 câu riêng cho 24 chủ đề dưới 10 câu chấm tự động:
+> - `ta4-ck1-ngau-nhien` (data/banks/4-ta.js, 26 câu riêng): Unit 1 · My Friends (có 6, thêm 4; ô 1–1–0); Unit 2 · Time and Daily Routines (có 8, thêm 2; ô 1–1–1); Unit 3 · My Week (có 6, thêm 4; ô 1–0–1); Unit 4 · My Birthday Party (có 8, thêm 2; ô 1–1–1); Unit 5 · Things We Can Do (có 6, thêm 4; ô 1–1–0); Unit 6 · Our School Facilities (có 6, thêm 4; ô 1–1–0); Unit 7 · Our Timetables (có 6, thêm 4; ô 0–1–1); Unit 8 · My Favourite Subjects (có 6, thêm 4; ô 1–1–0); Unit 9 · Our Sports Day (có 6, thêm 4; ô 1–0–1); Unit 10 · Our Summer Holidays (có 6, thêm 4; ô 1–0–1)
+> - `ta6-ck1-ngau-nhien` (data/banks/6-ta.js, 26 câu riêng): Unit 4 · My Neighbourhood (có 9, thêm 1; ô 1–1–1); Unit 5 · Natural Wonders of Viet Nam (có 9, thêm 1; ô 1–1–1); Unit 6 · Our Tet Holiday (có 9, thêm 1; ô 1–1–1)
+> - `ta9-ck1-ngau-nhien` (data/banks/9-ta.js, 25 câu riêng): Unit 6 · Vietnamese Lifestyle: Then and Now (có 9, thêm 1; ô 1–1–1)
+> - `ta5-ck1-ngau-nhien` (data/banks/5-ta.js, 25 câu riêng): Unit 1 · All About Me! (có 6, thêm 4; ô 1–1–0); Unit 2 · Our Homes (có 6, thêm 4; ô 1–0–1); Unit 3 · My Foreign Friends (có 6, thêm 4; ô 1–1–0); Unit 4 · Our Free-Time Activities (có 9, thêm 1; ô 1–1–1); Unit 5 · My Future Job (có 6, thêm 4; ô 1–1–0); Unit 6 · Our School Rooms (có 6, thêm 4; ô 1–0–1); Unit 7 · Our Favourite School Activities (có 6, thêm 4; ô 0–1–1); Unit 8 · In Our Classroom (có 6, thêm 4; ô 1–1–0); Unit 9 · Our Outdoor Activities (có 9, thêm 1; ô 1–1–1); Unit 10 · Our School Trip (có 6, thêm 4; ô 1–0–1)
+> - Đề 100% tiếng Anh (lời dặn, lựa chọn, lời giải). Tiếng Anh 4, 5: Global Success tập một, Units 1–10, không câu nghe, câu phát âm.
+> - Script: tests/ta5-ck1.js, tests/ta9-ck1.js. Tiếng Anh 4, 6 cuối kì I chưa có script: dò lộ cả kho và kiểm tra “từ đã học” theo cách ở dòng Rút ra BS4-5-ta, với sách của đúng lớp.
+> - Phần lớn Unit lớp 4, 5 thiếu 4 câu: chia từ vựng, mẫu câu, đọc ngắn, sắp xếp từ thành câu; không trùng ý với bài ôn IOE 4, IOE 6 (`modules/`).
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS9-hk1-khtn-a · Bổ sung câu KHTN 9: Vật lí, Sinh học, kho giữa kì I (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-khtn, N9-ck1-khtn, N9-gk1-khtn). Thêm 62 câu riêng cho 17 chủ đề dưới 10 câu chấm tự động:
+> - `khtn9-gk1-ngau-nhien` (data/banks/9-khtn.js, 25 câu riêng): Nhận biết một số dụng cụ, hoá chất (có 6, thêm 4; ô 2–0–0); Cơ năng (có 9, thêm 1; ô 0–1–1; ô ck1 0–1–0); Công và công suất (có 9, thêm 1; ô 1–0–1; ô ck1 0–1–0); Khúc xạ ánh sáng (có 9, thêm 1; ô 1–1–0; ô ck1 0–1–0); Giới thiệu về hợp chất hữu cơ (có 9, thêm 1; ô 1–1–0; ô ck1 1–0–0); Alkane (có 9, thêm 1; ô 1–0–1; ô ck1 0–0–1); Alkene (có 9, thêm 1; ô 0–1–1; ô ck1 0–1–0); Nguồn nhiên liệu (có 9, thêm 1; ô 1–1–0; ô ck1 1–0–0); Khái quát về di truyền học (có 9, thêm 1; ô 1–1–0; ô ck1 1–0–0); Nucleic acid và gene (có 9, thêm 1; ô 1–0–1; ô ck1 0–1–0)
+> - `khtn9-ck1-ngau-nhien` (data/banks/9-khtn.js, 25 câu riêng): Phản xạ toàn phần (có 3, thêm 7; ô 1–0–0); Lăng kính (có 3, thêm 7; ô 1–0–0); Thấu kính (có 3, thêm 7; ô 1–0–0); Kính lúp. Bài tập thấu kính (có 3, thêm 7; ô 0–0–1); Tái bản DNA và phiên mã tạo RNA (có 3, thêm 7; ô 0–0–1); Dịch mã và mối quan hệ từ gene đến tính trạng (có 3, thêm 7; ô 0–1–0); Đột biến gene (có 3, thêm 7; ô 1–0–0)
+> - Script: tests/khtn9-gk1.js, tests/khtn9-ck1.js. Chín chủ đề giữa kì I chỉ thiếu 1 câu: chọn mức có ở cả ô giữa kì I và ô cuối kì I nếu được.
+> - Quang học: đường truyền tia sáng, ảnh qua thấu kính, kính lúp tính lại bằng code từ toạ độ của hình (chỉ hỏi cách tính sách có dạy); hình đủ tên điểm, qua bước L48 của tests/e2e.js.
+> - “Tái bản DNA và phiên mã tạo RNA” chỉ ở mức Vận dụng: trình tự nucleotide, số nucleotide từng loại, chiều dài tính lại bằng code; “Đột biến gene” chỉ ở mức Biết.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS9-hk1-khtn-b · Bổ sung câu KHTN 9: Hoá học hữu cơ (học kì I) (Merge Phiên BS9-hk1-khtn-a trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-khtn, N9-ck1-khtn, BS9-hk1-khtn-a (nếu có)). Thêm 42 câu riêng cho 6 chủ đề dưới 10 câu chấm tự động:
+> - `khtn9-ck1-ngau-nhien` (data/banks/9-khtn.js, 25 câu riêng): Ethylic alcohol (có 3, thêm 7; ô 0–0–1); Acetic acid (có 3, thêm 7; ô 0–0–1); Lipid (có 3, thêm 7; ô 1–0–0); Carbohydrate (có 3, thêm 7; ô 0–1–0); Protein (có 3, thêm 7; ô 1–0–0); Polymer (có 3, thêm 7; ô 0–1–0)
+> - Script: tests/khtn9-ck1.js, bảng `THEM` nối tiếp phiên trước. Phương trình hoá học, độ cồn, khối lượng, thể tích, hiệu suất tính lại bằng code; số liệu cho đáp án gọn.
+> - “Ethylic alcohol”, “Acetic acid” chỉ ở mức Vận dụng (ba câu cũ gần như đều là bài tính): câu mới có cả chọn cách nhận biết, giải thích hiện tượng, đúng/sai 4 ý. Câu về rượu bia chỉ hỏi tác hại và cách phòng tránh.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS8-hk1-khtn · Bổ sung câu KHTN 8 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-khtn, N8-ck1-khtn). Thêm 54 câu riêng cho 9 chủ đề dưới 10 câu chấm tự động:
+> - `khtn8-ck1-ngau-nhien` (data/banks/8-khtn.js, 25 câu riêng): Oxide (có 3, thêm 7; ô 0–1–0); Muối (có 3, thêm 7; ô 0–0–1); Phân bón hoá học (có 3, thêm 7; ô 1–0–0); Khối lượng riêng (có 6, thêm 4; ô 1–0–1); Áp suất trên một bề mặt (có 3, thêm 7; ô 0–1–0); Áp suất chất lỏng. Áp suất khí quyển (có 6, thêm 4; ô 1–0–1); Lực đẩy Archimedes (có 3, thêm 7; ô 0–1–0); Tác dụng làm quay của lực. Moment lực (có 3, thêm 7; ô 1–0–0); Đòn bẩy và ứng dụng (có 6, thêm 4; ô 0–1–1)
+> - Script: tests/khtn8-ck1.js (khối lượng, nồng độ, khối lượng riêng, áp suất, lực đẩy, moment lực, đòn bẩy tính lại bằng code). Hình đòn bẩy, vật trong chất lỏng đúng tỉ lệ lực, qua bước L48 của tests/e2e.js.
+> - “Muối” chỉ ở mức Vận dụng, “Phân bón hoá học”, “Tác dụng làm quay của lực. Moment lực” chỉ ở mức Biết: bảy câu mới của mỗi chủ đề chia cho các ý khác nhau của bài, không đổi số của cùng một câu.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS6-7-hk1-khtn · Bổ sung câu KHTN 6, KHTN 7 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS6-khtn, N7-ck1-khtn). Thêm 47 câu riêng cho 8 chủ đề dưới 10 câu chấm tự động:
+> - `khtn6-ck1-ngau-nhien` (data/banks/6-khtn.js, 26 câu riêng): Tế bào (có 9, thêm 1; ô 1–1–1); Từ tế bào đến cơ thể (có 3, thêm 7; ô 0–1–0)
+> - `khtn7-ck1-ngau-nhien` (data/banks/7-khtn.js, 25 câu riêng): Sóng âm (có 3, thêm 7; ô 1–0–0); Độ to và độ cao của âm (có 6, thêm 4; ô 1–1–0); Phản xạ âm, chống ô nhiễm tiếng ồn (có 3, thêm 7; ô 1–0–0); Năng lượng ánh sáng. Tia sáng, vùng tối (có 3, thêm 7; ô 1–0–0); Sự phản xạ ánh sáng (có 3, thêm 7; ô 0–1–0); Ảnh của vật qua gương phẳng (có 3, thêm 7; ô 0–0–1)
+> - Script: tests/khtn6-ck1.js, tests/khtn7-ck1.js. Góc tới, góc phản xạ, ảnh qua gương phẳng, tần số, biên độ đọc lại từ hình bằng code; hình qua bước L48 của tests/e2e.js.
+> - Script Vật lí 10, 11 (tests/vatli-hoahoc10-gk1.js, tests/vatli-hoahoc11-ck1.js) so gần trùng với kho KHTN 7: câu mới làm hai script này báo lỗi thì xem cặp bị báo, đổi câu mới.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS4-hk1-khoahoc · Bổ sung câu Khoa học 4 (học kì I) (Merge Phiên BS4-5-hk1-toan-tv trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS4-5-khoahoc, BS6-nho). Thêm 43 câu riêng cho 11 chủ đề dưới 10 câu chấm tự động:
+> - `khoahoc4-ck1-ngau-nhien` (data/banks/4-khoahoc.js, 27 câu riêng): Tính chất của nước (có 7, thêm 3; ô 1–1–0); Bảo vệ nguồn nước (có 7, thêm 3; ô 1–0–1); Không khí (có 8, thêm 2; ô 1–1–0); Ô nhiễm không khí (có 3, thêm 7; ô 1–0–0); Ánh sáng (có 9, thêm 1; ô 1–1–1); Âm thanh (có 8, thêm 2; ô 1–1–1); Nhiệt độ và sự truyền nhiệt (có 8, thêm 2; ô 1–1–1); Thực vật cần gì để sống (có 5, thêm 5; ô 1–1–0); Động vật cần gì để sống (có 3, thêm 7; ô 0–1–0); Chăm sóc cây trồng, vật nuôi (có 3, thêm 7; ô 0–0–1); Gió, bão và phòng chống bão (có 6, thêm 4; ô 1–0–1)
+> - Khoa học 4 cuối kì I chưa có script: dò lộ, trùng ý bằng `soat-nhap.js` và cách “đề giả” ở dòng Rút ra BS6-nho.
+> - Ba chủ đề mới có 3 câu, một mức (“Ô nhiễm không khí”, “Động vật cần gì để sống”, “Chăm sóc cây trồng, vật nuôi”): bảy câu mới lấy các nguyên nhân, việc làm, con vật, cây trồng khác nhau của bài. Hình sơ đồ, nhiệt kế có nhãn qua bước L48 của tests/e2e.js.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS4-hk1-tin-congnghe · Bổ sung câu Tin học 4, Công nghệ 4 (học kì I) (Merge Phiên BS4-5-hk1-toan-tv trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS4-tincn). Thêm 80 câu riêng cho 13 chủ đề dưới 10 câu chấm tự động:
+> - `tin4-ck1-ngau-nhien` (data/banks/4-tin.js, 0 câu riêng): Phần cứng và phần mềm (có 4, thêm 6; ô 1–1–0); Gõ bàn phím đúng cách (có 4, thêm 6; ô 1–0–1); Thông tin trên trang web (có 4, thêm 6; ô 1–0–1); Tìm kiếm thông tin trên Internet (có 2, thêm 8; ô 0–0–1); Tệp và thư mục (có 4, thêm 6; ô 1–1–0); Dùng phần mềm khi được phép (có 2, thêm 8; ô 0–1–0); Bài trình chiếu (có 6, thêm 4; ô 1–1–1)
+> - `congnghe4-ck1-ngau-nhien` (data/banks/4-congnghe.js, 0 câu riêng): Lợi ích của hoa, cây cảnh (có 4, thêm 6; ô 1–1–0); Một số loại hoa, cây cảnh (có 4, thêm 6; ô 2–0–0); Vật liệu và dụng cụ trồng cây trong chậu (có 4, thêm 6; ô 1–0–1); Gieo hạt hoa, cây cảnh trong chậu (có 4, thêm 6; ô 0–1–1); Trồng hoa, cây cảnh trong chậu (có 4, thêm 6; ô 1–1–0); Chăm sóc hoa, cây cảnh trong chậu (có 4, thêm 6; ô 0–1–1)
+> - Script: tests/tin-congnghe4-ck1.js (hai kho nay có câu riêng: đổi điều kiện “đề ngẫu nhiên không có câu riêng” thành bảng `THEM`).
+> - Tin học: tên lệnh, biểu tượng, phần mềm theo hình của sách. “Tìm kiếm thông tin trên Internet”, “Dùng phần mềm khi được phép” mới có 2 câu, một mức: tám câu mới lấy các tình huống khác nhau. Công nghệ: các bước, vật liệu, an toàn khi làm như sách.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS5-hk1-khoahoc · Bổ sung câu Khoa học 5 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS4-5-khoahoc, N5-ck1-khoahoc). Thêm 65 câu riêng cho 14 chủ đề dưới 10 câu chấm tự động:
+> - `khoahoc5-ck1-ngau-nhien` (data/banks/5-khoahoc.js, 25 câu riêng): Thành phần và vai trò của đất (có 6, thêm 4; ô 1–1–0); Ô nhiễm, xói mòn đất (có 6, thêm 4; ô 1–0–1); Hỗn hợp và dung dịch (có 6, thêm 4; ô 1–1–0); Chất ở trạng thái rắn, lỏng, khí (có 6, thêm 4; ô 1–0–1); Sự biến đổi hoá học (có 3, thêm 7; ô 0–1–0); Vai trò của năng lượng (có 3, thêm 7; ô 1–0–0); Sử dụng năng lượng điện (có 6, thêm 4; ô 0–1–1); Mạch điện, vật dẫn điện và vật cách điện (có 9, thêm 1; ô 1–1–1); Năng lượng chất đốt (có 6, thêm 4; ô 1–0–1); Năng lượng mặt trời, gió, nước chảy (có 3, thêm 7; ô 0–1–0); Sinh sản của thực vật có hoa (có 6, thêm 4; ô 1–1–0); Sự phát triển của cây con (có 6, thêm 4; ô 1–0–1); Sinh sản của động vật (có 3, thêm 7; ô 1–0–0); Vòng đời của động vật (có 6, thêm 4; ô 0–1–1)
+> - Script: tests/khoahoc5-ck1.js (mạch điện trong hình đọc lại bằng code). Hình hoa, hạt nảy mầm, vòng đời có nhãn qua bước L48 của tests/e2e.js.
+> - Câu về điện, chất đốt: chỉ hỏi cách dùng an toàn, tiết kiệm như sách, không tả cách làm nguy hiểm.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS5-hk1-tin-congnghe · Bổ sung câu Tin học 5, Công nghệ 5 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS5-tincn, N5-ck1-tincn). Thêm 90 câu riêng cho 14 chủ đề dưới 10 câu chấm tự động:
+> - `tin5-ck1-ngau-nhien` (data/banks/5-tin.js, 0 câu riêng): Làm được gì với máy tính (có 2, thêm 8; ô 1–0–0); Tìm kiếm thông tin trên website (có 4, thêm 6; ô 1–0–1); Tìm kiếm thông tin trong giải quyết vấn đề (có 4, thêm 6; ô 1–1–0); Cây thư mục (có 4, thêm 6; ô 0–1–1); Bản quyền nội dung thông tin (có 4, thêm 6; ô 1–1–0); Định dạng kí tự và bố trí hình ảnh (có 2, thêm 8; ô 0–1–0); Thực hành soạn thảo văn bản (có 2, thêm 8; ô 0–0–1); Phần mềm đồ hoạ (có 4, thêm 6; ô 1–0–1)
+> - `congnghe5-ck1-ngau-nhien` (data/banks/5-congnghe.js, 0 câu riêng): Vai trò của công nghệ (có 4, thêm 6; ô 1–1–0); Nhà sáng chế (có 4, thêm 6; ô 1–1–0); Tìm hiểu thiết kế (có 4, thêm 6; ô 1–1–0); Thiết kế sản phẩm (có 2, thêm 8; ô 0–0–1); Sử dụng điện thoại (có 6, thêm 4; ô 1–1–1); Sử dụng tủ lạnh (có 4, thêm 6; ô 1–0–1)
+> - Script: tests/tin-congnghe5-ck1.js (hai kho nay có câu riêng: đổi điều kiện “không có câu riêng” thành bảng `THEM`; cây thư mục đọc lại bằng code).
+> - Ba chủ đề Tin học mới có 2 câu, một mức (“Làm được gì với máy tính”, “Định dạng kí tự và bố trí hình ảnh”, “Thực hành soạn thảo văn bản”) và “Thiết kế sản phẩm” của Công nghệ: tám câu mới lấy các việc, các bước khác nhau của bài; xem câu của Tin học 4, Tin học 6 để không trùng ý.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS6-9-hk1-tin-congnghe · Bổ sung câu Tin học 6, 7, 8 và Công nghệ 6, 7, 8, 9 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS6-nho, BS9-nho). Thêm 55 câu riêng cho 15 chủ đề dưới 10 câu chấm tự động:
+> - `tin6-ck1-ngau-nhien` (data/banks/6-tin.js, 0 câu riêng): Mạng thông tin toàn cầu (có 5, thêm 5; ô 2–0–1); Tìm kiếm thông tin trên Internet (có 4, thêm 6; ô 0–0–2); Thư điện tử (có 7, thêm 3; ô 1–2–1)
+> - `congnghe6-ck1-ngau-nhien` (data/banks/6-congnghe.js, 0 câu riêng): Thực phẩm và dinh dưỡng (có 9, thêm 1; ô 1–2–1); Bữa ăn kết nối yêu thương (có 4, thêm 6; ô 0–1–2)
+> - `congnghe9-ck1-ngau-nhien` (data/banks/9-congnghe.js, 0 câu riêng): Tự đánh giá mức độ phù hợp với nghề (có 6, thêm 4; ô 1–1–1)
+> - `tin7-ck1-ngau-nhien` (data/banks/7-tin.js, 0 câu riêng): Làm quen với phần mềm bảng tính (có 8, thêm 2; ô 2–1–1); Tính toán tự động trên bảng tính (có 8, thêm 2; ô 1–2–1)
+> - `congnghe7-ck1-ngau-nhien` (data/banks/7-congnghe.js, 0 câu riêng): Nhân giống vô tính cây trồng (có 8, thêm 2; ô 1–2–1); Giới thiệu về rừng (có 6, thêm 4; ô 1–1–1); Trồng, chăm sóc và bảo vệ rừng (có 8, thêm 2; ô 2–1–1)
+> - `tin8-ck1-ngau-nhien` (data/banks/8-tin.js, 0 câu riêng): Sắp xếp và lọc dữ liệu (có 8, thêm 2; ô 2–1–1); Trình bày dữ liệu bằng biểu đồ (có 8, thêm 2; ô 2–1–1)
+> - `congnghe8-ck1-ngau-nhien` (data/banks/8-congnghe.js, 0 câu riêng): Gia công cơ khí bằng tay (có 4, thêm 6; ô 1–1–0); Ngành nghề trong lĩnh vực cơ khí (có 2, thêm 8; ô 1–0–0)
+> - Script: tests/lsdl-tin6-ck1.js (Tin học 6, Công nghệ 6), tests/tin-congnghe7-ck1.js, tests/tin-congnghe8-ck1.js, tests/tin-congnghe9-ck1.js. Bảy kho này chưa có câu riêng.
+> - Tin học 7, 8: bảng tính, công thức, biểu đồ đọc lại từ hình bằng code; biểu đồ theo đoạn “Màu của biểu đồ nhiều phần” ở mục 3.2. Công nghệ 9 là cuốn Định hướng nghề nghiệp.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS9-hk1-lsdl-a · Bổ sung câu Lịch sử và Địa lí 9, kho giữa kì I (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-lsdl, N9-gk1-lsdl-gdcd). Thêm 54 câu riêng cho 12 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl9-gk1-ngau-nhien` (data/banks/9-lsdl.js, 0 câu riêng): Nước Nga và Liên Xô (1918 – 1945) (có 4, thêm 6; ô 1–0–0; ô ck1 1–0–0); Châu Âu và nước Mỹ (1918 – 1945) (có 4, thêm 6; ô 0–1–0; ô ck1 0–1–0); Châu Á (1918 – 1945) (có 4, thêm 6; ô 1–0–0; ô ck1 1–0–0); Chiến tranh thế giới thứ hai (có 6, thêm 4; ô 1–0–1; ô ck1 0–0–1); Phong trào dân tộc dân chủ (1918 – 1930) (có 6, thêm 4; ô 1–1–0; ô ck1 1–0–0); Nguyễn Ái Quốc và sự thành lập Đảng (có 4, thêm 6; ô 0–1–0; ô ck1 0–1–0); Phong trào cách mạng (1930 – 1939) (có 6, thêm 4; ô 1–0–1; ô ck1 0–1–0); Dân tộc và dân số (có 6, thêm 4; ô 1–0–1; ô ck1 0–0–1); Phân bố dân cư và quần cư (có 6, thêm 4; ô 1–1–0; ô ck1 0–0–1); Lao động và việc làm (có 6, thêm 4; ô 0–1–1; ô ck1 0–1–0); Lâm nghiệp và thuỷ sản (có 6, thêm 4; ô 1–0–1; ô ck1 1–0–0); Công nghiệp (có 8, thêm 2; ô 1–1–0; ô ck1 1–1–0)
+> - Script: tests/lsdl-gdcd9-gk1.js; tests/lsdl-gdcd9-ck1.js so chung các chủ đề này với kho cuối kì I.
+> - “Phong trào cách mạng (1930 – 1939)”, “Phân bố dân cư và quần cư” có một mức chỉ ở ô cuối kì I: câu ở mức đó ghi vào `lsdl9-ck1-ngau-nhien`. Chủ đề khác chọn mức có ở cả hai ô nếu được.
+> - Số liệu dân số, lao động, sản lượng chỉ lấy theo sách; bảng, biểu đồ đọc lại bằng code.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS9-hk1-lsdl-b · Bổ sung câu Lịch sử và Địa lí 9, kho cuối kì I (học kì I) (Merge Phiên BS9-hk1-lsdl-a trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-lsdl, N9-ck1-lsdl-gdcd). Thêm 46 câu riêng cho 6 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl9-ck1-ngau-nhien` (data/banks/9-lsdl.js, 0 câu riêng): Chiến tranh lạnh (có 2, thêm 8; ô 1–0–0); Liên Xô và Đông Âu (1945 – 1991) (có 2, thêm 8; ô 0–1–0); Nước Mỹ và Tây Âu (1945 – 1991) (có 2, thêm 8; ô 1–0–0); Mỹ La-tinh và châu Á (1945 – 1991) (có 2, thêm 8; ô 0–0–1); Dịch vụ (có 2, thêm 8; ô 1–0–0); Vùng Trung du và miền núi phía Bắc (có 4, thêm 6; ô 1–1–0)
+> - Script: tests/lsdl-gdcd9-ck1.js.
+> - Năm chủ đề mới có 2 câu, một mức (“Chiến tranh lạnh”, “Liên Xô và Đông Âu (1945 – 1991)”, “Nước Mỹ và Tây Âu (1945 – 1991)”, “Mỹ La-tinh và châu Á (1945 – 1991)”, “Dịch vụ”): liệt kê ý của bài trước rồi chia cho tám câu. “Vùng Trung du và miền núi phía Bắc” không dựa vào tên, số tỉnh trước khi sắp xếp năm 2025.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS8-hk1-lsdl · Bổ sung câu Lịch sử và Địa lí 8 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-lsdl, N8-ck1-lsdl-gdcd). Thêm 62 câu riêng cho 9 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl8-ck1-ngau-nhien` (data/banks/8-lsdl.js, 0 câu riêng): Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII (có 2, thêm 8; ô 0–1–0); Phong trào Tây Sơn (có 4, thêm 6; ô 1–0–1); Kinh tế, văn hoá, tôn giáo thế kỉ XVI – XVIII (có 2, thêm 8; ô 1–0–0); Sự hình thành chủ nghĩa đế quốc (có 2, thêm 8; ô 0–1–0); Phong trào công nhân và chủ nghĩa xã hội khoa học (có 4, thêm 6; ô 1–0–1); Khí hậu Việt Nam (có 6, thêm 4; ô 1–1–1); Thuỷ văn Việt Nam (có 4, thêm 6; ô 0–1–1); Vai trò của tài nguyên khí hậu và tài nguyên nước (có 2, thêm 8; ô 0–1–0); Tác động của biến đổi khí hậu (có 2, thêm 8; ô 0–0–1)
+> - Script: tests/lsdl-gdcd8-ck1.js. Bảng số liệu, biểu đồ khí hậu, lưu lượng nước đọc lại bằng code; hình qua bước L48 của tests/e2e.js.
+> - “Phong trào Tây Sơn”: trận đánh, địa danh, năm theo sách; câu lược đồ chỉ hỏi điều sách có vẽ.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS7-hk1-lsdl · Bổ sung câu Lịch sử và Địa lí 7 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS9-lsdl, N7-ck1-lsdl-gdcd). Thêm 72 câu riêng cho 10 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl7-ck1-ngau-nhien` (data/banks/7-lsdl.js, 0 câu riêng): Các vương quốc phong kiến Đông Nam Á (có 2, thêm 8; ô 1–0–0); Vương quốc Lào (có 2, thêm 8; ô 0–1–0); Vương quốc Cam-pu-chia (có 2, thêm 8; ô 0–0–1); Đất nước buổi đầu độc lập (939 – 967) (có 4, thêm 6; ô 1–1–0); Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009) (có 4, thêm 6; ô 1–0–1); Dân cư, xã hội châu Á (có 2, thêm 8; ô 0–0–1); Các khu vực của châu Á (có 4, thêm 6; ô 1–0–1); Vị trí địa lí, tự nhiên châu Phi (có 4, thêm 6; ô 1–1–0); Dân cư, xã hội châu Phi (có 2, thêm 8; ô 0–1–0); Con người khai thác thiên nhiên châu Phi (có 2, thêm 8; ô 0–0–1)
+> - Script: tests/lsdl-gdcd7-ck1.js. Số dân, mật độ, tỉ lệ dân thành thị chỉ lấy theo sách, tính lại bằng code.
+> - Tên nước, tên người, tên sông viết như sách. Sáu chủ đề mới có 2 câu, một mức: chia đủ các ý của bài trước khi viết.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS6-hk1-lsdl-a · Bổ sung câu Lịch sử 6, GDCD 6, GDCD 9 (học kì I)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS6-lsdl-a, BS6-lsdl-b). Thêm 65 câu riêng cho 13 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl6-ck1-ngau-nhien` (data/banks/6-lsdl.js, 10 câu riêng): Thời kì nguyên thủy (có 4, thêm 6; ô 1–1–0); Ai Cập và Lưỡng Hà cổ đại (có 4, thêm 6; ô 1–1–0); Ấn Độ cổ đại (có 3, thêm 7; ô 1–0–0); Trung Quốc cổ đại (có 3, thêm 7; ô 1–0–0); Hy Lạp và La Mã cổ đại (có 4, thêm 6; ô 1–0–1)
+> - `gdcd6-ck1-ngau-nhien` (data/banks/6-gdcd.js, 0 câu riêng): Tự lập (có 8, thêm 2; ô 2–1–1); Tự nhận thức bản thân (có 9, thêm 1; ô 1–2–2)
+> - `lsdl6-gk1-ngau-nhien` (data/banks/6-lsdl.js, 0 câu riêng): Lịch sử và cuộc sống (có 4, thêm 6; ô 1–1–0); Nguồn gốc loài người (có 4, thêm 6; ô 1–0–1); Xã hội nguyên thủy (có 4, thêm 6; ô 1–0–1); Chuyển biến của xã hội nguyên thủy (có 2, thêm 8; ô 0–1–0)
+> - `gdcd9-ck1-ngau-nhien` (data/banks/9-gdcd.js, 0 câu riêng): Khách quan và công bằng (có 8, thêm 2; ô 1–2–1); Bảo vệ hoà bình (có 8, thêm 2; ô 2–1–1)
+> - Script: tests/ta-lsdl-tin6-gk1.js, tests/lsdl-tin6-ck1.js (năm, thế kỉ trước và sau Công nguyên tính lại bằng code), tests/lsdl-gdcd9-ck1.js.
+> - Hai kho Lịch sử 6 hỏi chung vài bài (“Nguồn gốc loài người”, “Xã hội nguyên thủy”, “Chuyển biến của xã hội nguyên thủy” của giữa kì I với “Thời kì nguyên thủy” của cuối kì I): soát trùng ý, dò lộ cả bốn chủ đề cùng nhau.
+> - GDCD: tình huống gần với học sinh, không nêu tên người thật.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS6-hk1-lsdl-b · Bổ sung câu Địa lí 6 (học kì I) (Merge Phiên BS6-hk1-lsdl-a trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS6-lsdl-a, BS6-lsdl-b). Thêm 84 câu riêng cho 13 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl6-ck1-ngau-nhien` (data/banks/6-lsdl.js, 10 câu riêng): Bản đồ (có 3, thêm 7; ô 0–0–1); Chuyển động của Trái Đất (có 6, thêm 4; ô 0–1–1); Cấu tạo của Trái Đất (có 3, thêm 7; ô 1–0–0); Nội sinh và ngoại sinh (có 2, thêm 8; ô 0–1–0); Núi lửa và động đất (có 2, thêm 8; ô 0–0–1); Địa hình và khoáng sản (có 5, thêm 5; ô 1–0–1); Lược đồ địa hình, lát cắt (có 2, thêm 8; ô 0–0–1); Lớp vỏ khí, khí áp và gió (có 3, thêm 7; ô 0–1–0)
+> - `lsdl6-gk1-ngau-nhien` (data/banks/6-lsdl.js, 0 câu riêng): Trái Đất trong hệ Mặt Trời (có 6, thêm 4; ô 2–0–0; ô ck1 1–0–0); Kí hiệu và chú giải bản đồ (có 2, thêm 8; ô 0–1–0); Phương hướng và tỉ lệ bản đồ (có 6, thêm 4; ô 1–1–1); Lược đồ trí nhớ (có 2, thêm 8; ô 0–1–0); Chuyển động tự quay của Trái Đất (có 4, thêm 6; ô 1–0–1)
+> - Script: tests/ta-lsdl-tin6-gk1.js, tests/lsdl-tin6-ck1.js (tỉ lệ bản đồ, giờ, độ cao, khí áp tính lại bằng code), bảng `THEM` nối tiếp phiên trước.
+> - Lược đồ, đường đồng mức, lát cắt, cấu tạo Trái Đất, đai khí áp cần hình SVG: nhãn qua bước L48 của tests/e2e.js, số đọc trên hình kiểm lại bằng script; không vẽ lại lược đồ của sách.
+> - Hai kho hỏi chung vài bài (“Bản đồ” với “Kí hiệu và chú giải bản đồ”, “Phương hướng và tỉ lệ bản đồ”; “Chuyển động của Trái Đất” với “Chuyển động tự quay của Trái Đất”): soát trùng ý, dò lộ theo cặp chủ đề đó. Phiên lớn: đẩy commit sau mỗi đề ngẫu nhiên.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên BS4-5-hk1-lsdl · Bổ sung câu Lịch sử và Địa lí 4, Lịch sử và Địa lí 5 (học kì I) (Merge Phiên BS4-5-hk1-toan-tv trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 7, đoạn “Chung của các phiên BS học kì I”, ở đó ghi các đoạn phải đọc; mục 3.5: dòng Rút ra BS4-lsdl, BS5-lsdl). Thêm 57 câu riêng cho 20 chủ đề dưới 10 câu chấm tự động:
+> - `lsdl4-ck1-ngau-nhien` (data/banks/4-lsdl.js, 28 câu riêng): Phương tiện học tập (có 6, thêm 4; ô 1–0–1); Thiên nhiên Trung du và miền núi phía Bắc (có 6, thêm 4; ô 1–1–0); Dân cư, sản xuất ở Trung du và miền núi phía Bắc (có 6, thêm 4; ô 1–1–0); Đền Hùng và lễ giỗ Tổ Hùng Vương (có 8, thêm 2; ô 1–0–1); Thiên nhiên Đồng bằng Bắc Bộ (có 6, thêm 4; ô 1–1–0); Dân cư, sản xuất ở Đồng bằng Bắc Bộ (có 7, thêm 3; ô 0–1–1); Sông Hồng và văn minh sông Hồng (có 9, thêm 1; ô 1–1–1); Thăng Long – Hà Nội (có 9, thêm 1; ô 1–1–1); Văn hoá vùng Trung du và miền núi phía Bắc (có 6, thêm 4; ô 1–0–1); Văn hoá vùng Đồng bằng Bắc Bộ (có 5, thêm 5; ô 1–1–0)
+> - `lsdl5-ck1-ngau-nhien` (data/banks/5-lsdl.js, 25 câu riêng): Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca (có 9, thêm 1; ô 1–1–1); Thiên nhiên Việt Nam (có 9, thêm 1; ô 1–1–1); Biển, đảo Việt Nam (có 6, thêm 4; ô 1–0–1); Dân cư và dân tộc ở Việt Nam (có 9, thêm 1; ô 1–1–1); Nhà nước Văn Lang, Nhà nước Âu Lạc (có 6, thêm 4; ô 1–1–0); Vương quốc Phù Nam (có 6, thêm 4; ô 1–1–0); Vương quốc Chăm-pa (có 6, thêm 4; ô 1–1–0); Đấu tranh giành độc lập thời kì Bắc thuộc (có 9, thêm 1; ô 1–1–1); Triều Lý và việc định đô ở Thăng Long (có 6, thêm 4; ô 1–0–1); Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên (có 9, thêm 1; ô 1–1–1)
+> - Script: tests/lsdl5-ck1.js. Lịch sử và Địa lí 4 cuối kì I chưa có script: dò lộ cả kho theo cách ở dòng Rút ra BS4-lsdl.
+> - Hai cuốn là bản chỉnh sửa năm 2026: đọc sách ở OnUp-Book; không hỏi số tỉnh, tên tỉnh, cấp huyện cũ; số liệu dân số, diện tích chỉ lấy theo sách.
+>
+> Còn lại theo đoạn “Chung của các phiên BS học kì I” và Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+### Trước 28/2/2027: lời giải tự luận, link liên hệ (Phiên 9ai, chủ app Merge)
 
 Lượt PO tự chạy ngày 24/12/2026 thêm Phiên 9ai (L68) ngay trước K6: phiên sửa `js/` nên lượt tự chạy mở Pull Request rồi chờ chủ app Merge; đứng cạnh K6 để hai lần chờ Merge liền nhau.
 
@@ -1576,7 +1809,7 @@ Chủ app chốt hoặc PO chọn, còn dùng khi viết lời giao việc mới
   - **Viết sớm:** Phiên N12-tn-van-d và năm phiên N*-dc2-* (hạn viết cũ 31/1 và 15/2/2027) vào hàng đợi ngay.
   - **Đề thi thử vào 10 Tiếng Anh hết hoãn:** quy chế chính thức (Thông tư 113/2026, ngày 22/12/2026) giữ ba môn cho năm 2027 và TP.HCM đề xuất tiếp tục Ngoại ngữ (mục 2, đoạn “Thi vào 10”). Ba phiên N9-vao10-ta, sáu đề thay vì mười, vì từ năm 2028 cả nước chỉ còn thi Toán, Ngữ văn. TP.HCM chọn môn khác thì vẫn làm: nhiều tỉnh thi Tiếng Anh.
   - **Thứ tự hàng đợi:** phiên tự gộp được đứng trước ba phiên sửa `js/` (9ai, K6, K7).
-  - **Chủ đề học kì I ít câu của khối 4–9** không chờ đợt rà sách 2027. Lượt PO kế tiếp viết các phiên BS (đếm lại bằng `ONTAP_SEED_TOPICS`), đặt ngay trước 9ai, để lượt tự chạy còn việc trong lúc chờ Merge. Làm trước: Toán, Ngữ văn, Tiếng Việt, Tiếng Anh, KHTN, Khoa học, Tin học, Công nghệ; môn hay bị sửa sách thì đợi danh mục (mục 4, đoạn “Sách”). Chủ đề của đề thi thử tốt nghiệp: xét sau khi bù xong học kì I.
+  - **Chủ đề học kì I ít câu của khối 4–9** không chờ đợt rà sách 2027. Chủ app đồng ý viết luôn (16:04 cùng ngày): hai mươi phiên BS*-hk1-* (1 239 câu, 265 chủ đề) đứng ngay trước 9ai, để lượt tự chạy còn việc trong lúc chờ Merge. Lịch sử và Địa lí, GDCD cũng làm luôn nhưng đứng sau cùng (thay ý “đợi danh mục” viết lúc 15:29: Bộ chỉ sửa chỗ bất cập, câu tự soạn không dựa vào đơn vị hành chính, số liệu cũ nên ít câu phải sửa lại). Chủ đề của đề thi thử tốt nghiệp: xét sau khi bù xong học kì I.
   - **Biểu đồ nhiều phần:** bộ màu ở mục 3.2 (L70, Phiên 9ak).
   - **`contactUrl`:** Phiên 9ai điền, chủ app không phải điền (L72).
 
