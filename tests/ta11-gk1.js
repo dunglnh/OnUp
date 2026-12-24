@@ -7,10 +7,10 @@
 // Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho):
 // - Pronunciation (Book map tr. 4), mỗi câu một điều khác nhau (LOAI_PA): âm (AM_CMU), từ nhấn âm tiết thứ ba (AT), số âm tiết của dạng rút
 //   gọn (Unit 2), vần của dạng rút gọn (Unit 2: phần từ nguyên âm mang trọng âm đến hết), nối phụ âm cuối với nguyên âm đầu trong một câu
-//   (Unit 3: xét mọi cặp từ liền nhau của câu, đúng một cặp nối được), dạng mạnh, dạng yếu của trợ động từ trong một đoạn hội thoại (Unit 1, khung
-//   tr. 9: đầu câu hỏi Yes/No là dạng yếu, cuối câu trả lời ngắn là dạng mạnh; YEU, MANH). Phiên âm CMU chép ở CMU; phiên âm IPA ở lời giải khớp nguyên âm của CMU
-//   (ipaKhop); mỗi câu một bộ từ riêng, không dùng từ của bài luyện âm Units 1–3 (SACH_AM; dạng rút gọn thì được), lựa chọn không trùng lựa
-//   chọn câu Pronunciation của ba kho trước, đáp án không trùng đáp án câu Pronunciation của kho nào khác.
+//   (Unit 3: xét mọi cặp từ liền nhau của câu, đúng một cặp nối được), dạng mạnh, dạng yếu của trợ động từ trong một đoạn hội thoại (Unit
+//   1, khung tr. 9: đầu câu hỏi Yes/No là dạng yếu, cuối câu trả lời ngắn là dạng mạnh; YEU, MANH). Phiên âm CMU chép ở CMU; phiên âm IPA
+//   ở lời giải khớp nguyên âm của CMU (ipaKhop); mỗi câu một bộ từ riêng, không dùng từ của bài luyện âm Units 1–3 (SACH_AM; dạng rút gọn
+//   thì được), lựa chọn không trùng lựa chọn câu Pronunciation của ba kho trước, đáp án không trùng đáp án câu Pronunciation của kho khác.
 // - Unit 1 (Remember! tr. 10): quá khứ đơn, hiện tại hoàn thành theo dấu hiệu thời gian của từng mệnh đề (u1Dung; sau since là quá khứ đơn),
 //   for + khoảng thời gian (u1Nghia: việc còn tiếp diễn hay đã hết); đề nghị giúp (khung tr. 15: DE_NGHI).
 // - Unit 2 (tr. 20): động từ khuyết thiếu theo ý và thời gian (DTKT), đúng dạng theo chủ ngữ (dtktDung: must không thêm to, -s; don't,
@@ -240,8 +240,8 @@ Object.keys(AT).forEach((w) => {
   const { parts, k } = amTiet(w); assert.equal(parts.join(""), w, "âm tiết ghép lại thành từ: " + w);
   doc(w).forEach((c) => { const v = c.filter(nguyenAm); assert.equal(v.length, parts.length, `số âm tiết của “${w}” khác từ điển CMU`); assert.equal(v.findIndex((x) => /1$/.test(x)) + 1, k, `trọng âm chính của “${w}” khác từ điển CMU`); });
 });
-// dạng mạnh, dạng yếu của trợ động từ (Unit 1, khung tr. 9: has /həz/ ở đầu câu hỏi, /hæz/ ở cuối câu trả lời ngắn); be phải là trợ động từ (có V-ing)
-const YEU = { has: "həz" }, MANH = { has: "hæz" };
+// dạng mạnh, dạng yếu của trợ động từ (Unit 1, khung tr. 9: could /kəd/ ở đầu câu hỏi, /kʊd/ ở cuối câu trả lời ngắn); be phải là trợ động từ (có V-ing)
+const YEU = { could: "kəd" }, MANH = { could: "kʊd" };
 const viTriTDT = (c) => { let m; if ((m = /^(Can|Does|Have|Do|Was|Were|Could|Has) .+\?$/.exec(c))) { assert.ok(!/^(Was|Were) /.test(c) || /ing\?$/.test(c), "be là trợ động từ: " + c); return ["đầu câu hỏi", m[1].toLowerCase()]; }
   if ((m = /^(?:Yes,|No, but|Of course) (?:it|I|she|he|they|we) (can|does|have|do|was|were|could|has)\.$/.exec(c))) return ["cuối câu trả lời ngắn", m[1]]; return assert.fail("chưa biết chỗ của trợ động từ: " + c); };
 // từ của bài luyện âm Units 1–3 (tr. 9, 19, 29), Looking back (tr. 16, 26, 36), Review 1 (tr. 38): không dùng lại (trừ dạng rút gọn, my)
@@ -313,8 +313,8 @@ const u1Nghia = (s) => (/\bfor [a-z]+ years ago\b|\bsince [a-z]+ years\b/.test(s
 const DE_NGHI = /^(Is there anything else I can do|Can I help you|Let me help you|Can I give you a hand)\b/; // khung tr. 15
 // Unit 2 (Remember! tr. 20): ý và thời gian của động từ khuyết thiếu; đúng dạng theo chủ ngữ (3: ngôi thứ ba số ít, n: I, we, you, they, số nhiều)
 const DTKT = { must: ["cần", "hiện tại"], "needs to": ["cần", "hiện tại"], "have to": ["cần", "hiện tại"], "has to": ["cần", "hiện tại"], "mustn't": ["cấm", "hiện tại"], "don't have to": ["không cần", "hiện tại"], "doesn't have to": ["không cần", "hiện tại"],
-  should: ["nên", "hiện tại"], "shouldn't": ["không nên", "hiện tại"], "had to": ["cần", "quá khứ"] };
-const DTKT_RE = /\b(doesn't have to|don't have to|mustn't|must|shouldn't|should|needs to|had to|have to|has to)\b/;
+  should: ["nên", "hiện tại"], "shouldn't": ["không nên", "hiện tại"], "had to": ["cần", "quá khứ"], "wanted to": ["muốn", "quá khứ"] };
+const DTKT_RE = /\b(doesn't have to|don't have to|mustn't|must|shouldn't|should|needs to|had to|have to|has to|wanted to)\b/;
 const dtkt = (s) => { const m = DTKT_RE.exec(mot(s)); assert.ok(m, "không có động từ khuyết thiếu: " + s); return DTKT[m[1]]; };
 const CHU2 = { "my father": "3", "my brother": "3", "my sister": "3", "my grandmother": "3", i: "n", we: "n", "my cousins": "n", "your parents": "n", you: "n", teenagers: "n" };
 const GOC2 = new Set(["cook", "work", "be", "finish", "tell", "try", "take", "call"]);
@@ -341,7 +341,7 @@ assert.ok(!u3Dung("We are owning a flat, but we are looking for a house.") && u3
 // chắc chắn, không chắc chắn (khung tr. 35); ý của câu nói về một việc sẽ xảy ra; lí do ủng hộ hay phản đối: ý “không ai còn dùng tiền giấy”, việc mượn tấm bản đồ
 const CHAC = /\b(absolutely sure|completely sure|everyone knows that|it is certain that)\b/i, KHONG_CHAC = /\b(not sure (this|that)|don't know for sure|some doubt in my mind)\b/i;
 const yChac = (s) => (KHONG_CHAC.test(s) || /^I think that\b.*\bmay not\b/.test(s) ? "không chắc" : /\bsure that\b.*\bwon't\b/.test(s) ? "chắc là không" : CHAC.test(s) ? "chắc là có" : /^I know when\b/.test(s) ? "biết rõ" : assert.fail("chưa biết ý của câu: " + s));
-const LI_DO = { "pay for everything in cash": "phản đối", "take bank cards": "ủng hộ", "hasn't used any notes or coins": "ủng hộ", "quick and easy": "ủng hộ",
+const LI_DO = { "pay for everything in cash": "phản đối", "take bank cards": "ủng hộ", "hasn't needed any cash": "ủng hộ", "quick and easy": "ủng hộ",
   "the only copy": "phản đối", "bring it back": "ủng hộ", "two more of them": "ủng hộ", "a bag to keep it dry": "ủng hộ" };
 const liDo = (o) => { const k = Object.keys(LI_DO).filter((x) => o.includes(x)); assert.equal(k.length, 1, "chưa có lí do trong LI_DO: " + o); return LI_DO[k[0]]; };
 // Cloze: cụm từ ở chỗ trống (1); loại từ ở (2); ở (3): as + tính từ + as, neither of us (hai người, động từ số ít, ý phủ định), such a + danh từ + that
@@ -364,7 +364,7 @@ const CHECKS = [
   // Unit 2: must, have to, should; xin phép, cho phép, từ chối; dạng của từ
   { ng: 2, diem: "dtkt", has: "I haven't phoned Grandma for two weeks", right: (q) => { assert.ok(/^I haven't .+, and I really miss her\. I ___ her tonight\.$/.test(q.q), "người nói tự thấy cần gọi, tối nay"); q.o.forEach((o) => assert.ok(dtktDung(`I ${o} her tonight.`), "lựa chọn nào cũng đúng dạng: " + o)); return motLuaChon(q, (o) => dtkt(o).join() === "cần,hiện tại"); } },
   { has: "Linh: “___ your umbrella?", right: (q) => { assert.ok(/Nam: “No problem\./.test(q.q), "Nam cho phép"); return motLuaChon(q, (o) => XIN_PHEP.test(o)); } },
-  { ng: 2, diem: "dtkt", has: "it was necessary for Grandpa to cross the river by boat", right: (q) => { const m = /^Before the bridge was built, it was necessary for (Grandpa) to (cross the river by boat)\.$/.exec(GAN.exec(q.q)[1]), want = `${m[1]} had to ${m[2]} before the bridge was built.`;
+  { ng: 2, diem: "dtkt", has: "It was necessary for all of us to help Grandma", right: (q) => { const m = /^It was necessary for all of us to (help .+)\.$/.exec(GAN.exec(q.q)[1]), want = `We all had to ${m[1]}.`;
     assert.deepEqual(q.o.filter((o) => dtkt(o).join() === "cần,quá khứ"), [want], "đúng một câu nói việc cần làm trong quá khứ"); return want; } },
   { ng: 2, diem: "dtkt", has: "", order: "Teenagers", right: (q) => { const c = q.o.join(" "); assert.ok(dtktDung(c) && dtkt(c)[0] === "nên"); return null; } },
   { ng: 2, diem: "dtkt", has: "It isn't her choice: it's Grandpa's rule.", right: (q) => { assert.ok(/\bevery evening\./.test(q.q), "việc hiện nay"); q.o.forEach((o) => assert.ok(dtktDung(`My sister ${o} her drum practice.`), "lựa chọn nào cũng đúng dạng: " + o)); return motLuaChon(q, (o) => dtkt(o).join() === "cần,hiện tại"); } },
@@ -382,7 +382,7 @@ const CHECKS = [
   { ng: 3, diem: "noi", has: "Your new flat looks like very modern", right: (q) => suaLoi(q, "looks like", "looks", u3Dung) },
   { ng: 3, diem: "trang-thai", has: "My aunt is thinking of opening a café on her roof.", right: (q) => { assert.ok(u3Dung(GAN.exec(q.q)[1]), "think of + V-ing: đang có ý định"); return motLuaChon(q, (o) => /\bmight open\b.*\bhasn't decided yet\b/.test(o)); } },
   { ng: 3, diem: "noi", has: "Something in this lift ___ (smell)", right: (q) => { const c = tron(q).split(/(?<=\.) /)[0], want = "smells"; assert.ok(u3Dung(c.replace("___ (smell)", want)) && !u3Dung(c.replace("___ (smell)", "is smelling"))); return want; } },
-  { has: "There's some doubt in my mind that the new tram will open in May.", right: (q) => { const y = yChac(GAN.exec(q.q)[1]); assert.equal(y, "không chắc"); return motLuaChon(q, (o) => yChac(o) === y); } },
+  { has: "There's some doubt in my mind that the new tram line will open in June.", right: (q) => { const y = yChac(GAN.exec(q.q)[1]); assert.equal(y, "không chắc"); return motLuaChon(q, (o) => yChac(o) === y); } },
   { ng: 3, diem: "noi", has: "", order: "Life near a noisy airport", right: (q) => { assert.ok(u3Dung(q.o.join(" "))); return null; } },
   { ng: 3, diem: "trang-thai", has: "My parents are knowing all our neighbours", right: (q) => suaLoi(q, "are knowing", "know", u3Dung) },
   { ng: 3, diem: "noi", has: "Guide: “It ___ a popular place for young artists.”", right: (q) => { assert.ok(/“How has your town changed\?”/.test(q.q), "hỏi bằng hiện tại hoàn thành"); return "has " + "become"; } }, // become – became – become
