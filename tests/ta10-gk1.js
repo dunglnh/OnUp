@@ -142,7 +142,7 @@ Object.entries(PSG).forEach(([id, ps]) => {
   }
 });
 // ba bài đọc, ba đoạn điền: mỗi loại đủ ba chủ đề gia đình, môi trường, âm nhạc; đoạn điền và bài đọc cùng đề khác chủ đề
-const CHU_DE_DOAN = { "garden-concert": 3, "dad-cooks": 1, "fridge-list": 1, "banner-bags": 2, "bike-library": 2, "station-piano": 3 };
+const CHU_DE_DOAN = { "garden-concert": 3, "dad-cooks": 1, "friday-walk": 1, "banner-bags": 2, "bike-library": 2, "station-piano": 3 };
 const DAU_CHU_DE = { 1: /family/i, 2: /plastic|rubbish|air/i, 3: /music|song|piano/i };
 Object.entries(PSG).forEach(([id, ps]) => { assert.ok(CHU_DE_DOAN[id], "đoạn chưa có trong CHU_DE_DOAN: " + id); assert.ok(DAU_CHU_DE[CHU_DE_DOAN[id]].test(ps.text), `đoạn ${id}: về chủ đề của Unit ${CHU_DE_DOAN[id]}`); });
 DOAN.forEach((t) => assert.deepEqual([...new Set(kho.filter((q) => q.topic === t).map((q) => CHU_DE_DOAN[q.p]))].sort(), [1, 2, 3], t + ": ba đoạn về ba Unit"));
@@ -296,25 +296,25 @@ const motLuaChon = (q, f) => { const d = q.o.filter(f); assert.equal(d.length, 1
 const hoa = (s) => s[0].toUpperCase() + s.slice(1), thuong = (s) => s[0].toLowerCase() + s.slice(1);
 const tron = (q) => q.q.replace(/^Write the correct form of the (word|verb) in brackets\. /, "");
 // chủ ngữ: ngôi thứ ba số ít (3), số nhiều hay you, we, they (n), I (1)
-const CHU = { i: "1", we: "n", you: "n", they: "n", he: "3", she: "3", it: "3", dad: "3", grandpa: "3", "my aunt": "3", "my uncle": "3", "my grandparents": "n",
-  "a green fair": "3", "the gate and the playground": "n", "the young trees along our street": "n", "the water in the river": "3", "the new rubbish bins": "n",
-  "the playground": "3", "the lights": "n" };
+const CHU = { i: "1", we: "n", you: "n", they: "n", he: "3", she: "3", it: "3", dad: "3", grandpa: "3", "my uncle": "3", "my cousins": "n", "your sister": "3", "this old sofa": "3",
+  "a green fair": "3", "the gate and the playground": "n", "fresh vegetables from our school garden": "n", "our science club": "3", "the winners of the poster contest": "n",
+  "this wall": "3", "the lights": "n" };
 const chuNgu = (c) => { const t = mot(c), k = Object.keys(CHU).filter((x) => t.startsWith(x + " ")).sort((a, b) => b.length - a.length)[0]; return k ? { so: CHU[k], con: t.slice(k.length + 1) } : null; };
 const BE = { "1": "am", "3": "is", n: "are" }, BE_QK = { "1": "was", "3": "was", n: "were" }, RUT = { "'m": "am", "'re": "are", "'s": "is" };
 // Unit 1 (Remember! tr. 10): dấu hiệu đang diễn ra, thói quen hay nghề nghiệp; động từ trạng thái; dạng -s, -ing của các động từ dùng trong kho
-const TINH = new Set(["like", "love", "need", "want", "know", "agree", "understand"]);
-const HT = { work: ["works", "working"], take: ["takes", "taking"], love: ["loves", "loving"], help: ["helps", "helping"], repair: ["repairs", "repairing"],
+const TINH = new Set(["like", "love", "need", "want", "know", "agree", "understand", "belong"]);
+const HT = { stay: ["stays", "staying"], take: ["takes", "taking"], share: ["shares", "sharing"], belong: ["belongs", "belonging"], repair: ["repairs", "repairing"],
   understand: ["understands", "understanding"], walk: ["walks", "walking"] };
 const HT_S = new Map(Object.entries(HT).map(([v, [s]]) => [s, v])), HT_ING = new Map(Object.entries(HT).map(([v, [, i]]) => [i, v]));
 const CANH = /^(Don't open the bathroom door!|Can you hear that noise\?) /; // cảnh cho biết việc đang diễn ra
-const DANG_DIEN = /\b(now|right now|at the moment|today|this morning)\b/i, THOI_QUEN = /\b(usually|every (day|morning|evening)|at a hospital)\b/i;
+const DANG_DIEN = /\b(now|right now|at the moment|today|this (morning|week))\b/i, THOI_QUEN = /\b(usually|every (day|morning|evening))\b/i;
 const chiaHT = (so, v, thi, phu) => (thi === "tiếp diễn" ? `${BE[so]}${phu ? "n't" : ""} ${HT[v][1]}` : phu ? `${so === "3" ? "doesn't" : "don't"} ${v}` : so === "3" ? HT[v][0] : v);
 // một mệnh đề đúng luật: chia đúng theo chủ ngữ; đang diễn ra → tiếp diễn (trừ động từ trạng thái), thói quen → hiện tại đơn; null: không có động từ của HT
 const htMenhDe = (c, canh) => {
   const dang = canh || DANG_DIEN.test(c), quen = THOI_QUEN.test(c);
-  let m = /^(Do|Does) (you|he|she|they) (?:usually )?(\w+)/.exec(c);
+  let m = /^(Do|Does) (you|he|she|they|your sister) (?:usually )?(\w+)/.exec(c);
   if (m) return HT[m[3]] ? (m[1] === "Does") === (CHU[m[2]] === "3") && !(dang && !TINH.has(m[3])) : null;
-  if ((m = /^(Are|Is) (you|he|she|they) (?:usually )?(\w+ing)\b/.exec(c))) return HT_ING.has(m[3]) ? !quen && !TINH.has(HT_ING.get(m[3])) : null;
+  if ((m = /^(Are|Is) (you|he|she|they|your sister) (?:usually )?(\w+ing)\b/.exec(c))) return HT_ING.has(m[3]) ? !quen && !TINH.has(HT_ING.get(m[3])) : null;
   const r = chuNgu(c); if (!r) return null;
   if ((m = /^(am|is|are|'m|'s|'re)(n't| not)? (\w+ing)\b/.exec(r.con))) { const v = HT_ING.get(m[3]); return v ? (RUT[m[1]] || m[1]) === BE[r.so] && !TINH.has(v) && !(quen && !dang) : null; }
   if ((m = /^(doesn't|don't) (\w+)\b/.exec(r.con))) return HT[m[2]] ? (m[1] === "doesn't") === (r.so === "3") && !(dang && !TINH.has(m[2])) : null;
@@ -324,43 +324,47 @@ const htDung = (s) => {
   const canh = CANH.test(s), md = s.replace(CANH, "").replace(/[.?]$/, "").split(/, (?:but|and|so) |[.?] /).map((c) => htMenhDe(c, canh)).filter((x) => x !== null);
   assert.ok(md.length, "không đọc được động từ của câu: " + s);
   return md.every(Boolean); };
-assert.ok(htDung("My aunt works at a hospital.") && !htDung("My aunt is working at a hospital every day.") && !htDung("Dad works now.") && htDung("Dad is working now.") && !htDung("My grandparents is working now.")
-  && !htDung("Dad is loving it.") && htDung("Do you usually help Dad?") && !htDung("Dad don't understand it.") && !htDung("Dad isn't understanding it.") && !htDung("Can you hear that noise? Grandpa repairs the fan."), "htDung tự thử");
+assert.ok(htDung("My uncle walks to work.") && !htDung("My uncle is walking to work every day.") && !htDung("Dad repairs it now.") && htDung("Dad is repairing it now.") && !htDung("My cousins is staying here now.")
+  && !htDung("It is belonging to Dad.") && htDung("Do you usually share it?") && !htDung("Do your sister share it?".replace("your sister", "she")) && !htDung("Dad don't understand it.") && !htDung("Dad isn't understanding it.") && !htDung("Can you hear that noise? Grandpa repairs the fan."), "htDung tự thử");
 // không đồng ý nhẹ nhàng (Unit 1, khung Everyday English tr. 15: I'm not sure about that)
 const KHONG_CHAC = /^I'm not sure about that\b/, DONG_TINH = /\b(just what I think|You're right|no doubt)\b/;
 // Unit 2 (tr. 20): be going to cho dự định có trước lúc nói; will cho quyết định lúc nói, điều người nói tin
-const CO_TRUOC = /\bplanned it last week\b|\bas we planned\b|\bHe asked me last week\b|\bWe've chosen a date\b|\bI've bought some paint\b/;
-const tlCan = (s) => (CO_TRUOC.test(s) ? "be going to" : /^I'm sure\b|^“?These boxes are heavy\./.test(s) ? "will" : assert.fail("chưa biết dùng will hay be going to: " + s));
-const GOC_TL = new Set(["turn", "join", "help", "clean", "paint", "plant", "carry"]);
+const TL_Y = [["dự định có trước", "be going to", /\bplanned it last week\b|\bas we planned\b|\bHe asked me last week\b/], ["thấy sắp xảy ra", "be going to", /^Be careful!/],
+  ["quyết định lúc nói", "will", /^“?These boxes are heavy\./], ["điều người nói tin", "will", /^I'm sure\b|^“?Don't worry about the weather\./]];
+const tlY = (s) => { const d = TL_Y.filter((x) => x[2].test(s)); assert.equal(d.length, 1, "chưa biết dùng will hay be going to: " + s); return d[0]; };
+const tlCan = (s) => tlY(s)[1];
+const GOC_TL = new Set(["turn", "join", "help", "clean", "stop", "drop", "carry"]);
 const tlDang = (s) => { const t = mot(s); let m;
   if ((m = /\b(i|we|they|you|he|she)( am| is| are|'m|'re|'s) going to (\w+)\b/.exec(t))) return BE[CHU[m[1]]] === (RUT[m[2]] || m[2].trim()) && GOC_TL.has(m[3]) ? "be going to" : "sai";
-  if ((m = /(?:\bwill|'ll) (\w+)\b/.exec(t))) return GOC_TL.has(m[1]) ? "will" : "sai";
+  if ((m = /(?:\bwill|'ll) (?:soon )?(\w+)\b/.exec(t))) return GOC_TL.has(m[1]) ? "will" : "sai";
   return "khác"; };
 const tlDung = (s) => tlDang(s) === tlCan(s);
 assert.ok(tlDung("I'm sure they will join us.") && !tlDung("I'm sure they will joining us.") && !tlDung("I am going to turning it. We planned it last week.") && !tlDung("I will turn it. We planned it last week."), "tlDung tự thử");
 // bị động (tr. 21): be (theo số của chủ ngữ và thời gian) + quá khứ phân từ
-const PP = { hold: "held", damage: "damaged", water: "watered", test: "tested", put: "put", clean: "cleaned", leave: "left" };
-const thoiGian = (s) => (/\bis going to\b/.test(s) ? "dự định" : /\bevery (day|morning|month)\b/.test(s) ? "hiện tại" : /\b(last|yesterday)\b/.test(s) ? "quá khứ" : /\b(tomorrow|next)\b/.test(s) ? "tương lai" : assert.fail("chưa biết thời gian của câu: " + s));
+const PP = { hold: "held", damage: "damaged", sell: "sold", choose: "chosen", paint: "painted", leave: "left" };
+const thoiGian = (s) => (/\bis going to\b/.test(s) ? "dự định" : /\bevery (day|Friday|month)\b/.test(s) ? "hiện tại" : /\b(last|yesterday)\b/.test(s) ? "quá khứ" : /\b(tomorrow|next)\b/.test(s) ? "tương lai" : assert.fail("chưa biết thời gian của câu: " + s));
 const biDong = (chu, v, tg) => { const so = CHU[mot(chu)]; assert.ok(so && PP[v], `chưa có “${chu}” trong CHU hay “${v}” trong PP`);
   return (tg === "hiện tại" ? BE[so] : tg === "quá khứ" ? BE_QK[so] : tg === "tương lai" ? "will be" : `${BE[so]} going to be`) + " " + PP[v]; };
 // câu (hay câu hỏi) bị động của chủ ngữ chu với động từ v đúng dạng
+// câu chủ động: chủ ngữ (người làm) + động từ chia theo thời gian + vật nhận hành động
+const cdDung = (s, chu, v, tan) => { assert.equal(thoiGian(s), "hiện tại"); return new RegExp(`^${chu} ${v}${CHU[mot(chu)] === "3" ? "s" : ""} ${tan}\\b`, "i").test(s); };
 const bdDung = (s, chu, v) => { const want = biDong(chu, v, thoiGian(s)), [be, ...sau] = want.split(" "); return new RegExp(`^${chu} ${want}\\b`, "i").test(s) || new RegExp(`^${be} ${chu} ${sau.join(" ")}\\b.*\\?$`, "i").test(s); };
 assert.ok(bdDung("The lights were left on last night.", "the lights", "leave") && !bdDung("The lights left on last night.", "the lights", "leave") && !bdDung("The lights was left on last night.", "the lights", "leave") && bdDung("Were the lights left on last night?", "the lights", "leave"), "bdDung tự thử");
 // hỏi và cho lời khuyên (Unit 2, khung tr. 25)
 const HOI_KHUYEN = /\b(What should I do|What do you advise me to do|Do you have any suggestions for me|What would you do if you were me|Can you give me some advice)\b/;
 const KHUYEN = /^(You should|I think you should|I advise you to|How about|If I were you, I would|If I were you, I'd|My advice would be to)\b/;
 const GOC_KHUYEN = new Set(["take", "walk", "buy", "ask", "plant"]);
-// cách đi học trong câu khuyên: đi được 15 km mỗi ngày không, có xanh hơn xe máy, ô tô riêng không
-const CACH_DI = { "take the school bus": [true, true], "walk there every day": [false, true], "buy a new motorbike": [true, false], "ask Dad to drive me": [true, false] };
+// cách đi học trong câu khuyên: đi được 15 km mỗi ngày không, có xanh hơn taxi, ô tô riêng không
+const CACH_DI = { "take the school bus": [true, true], "walk there every day": [false, true], "take a taxi every day": [true, false], "ask Dad to drive me": [true, false] };
 // dạng của từ: từ gốc, hậu tố, loại từ cần ở chỗ trống
 const DANG_TU = { aware: ["awareness", "ness"], perform: ["performance", "ance"] };
 // Unit 3 (tr. 30): câu ghép nối hai mệnh đề độc lập bằng and, but, or, so
 const GHEP = { and: "thêm ý", but: "tương phản", or: "lựa chọn", so: "kết quả", because: "nguyên nhân", when: "thời gian" };
 // to-infinitive, bare infinitive (tr. 30): động từ đứng trước; TAN: cụm tân ngữ có thể đứng giữa (bắt buộc với ask, make, let, hear, notice)
 const TO_V = new Set(["decide", "expect", "plan", "want", "promise", "agree", "hope", "hesitate", "ask"]), BARE = new Set(["make", "let", "hear", "notice"]);
-const DT = { asked: "ask", expect: "expect", noticed: "notice", hesitated: "hesitate", agreed: "agree", let: "let", decided: "decide", heard: "hear", hope: "hope" };
+const DT = { asked: "ask", expect: "expect", noticed: "notice", hesitated: "hesitate", agreed: "agree", let: "let", decided: "decide", heard: "hear", hope: "hope", want: "want" };
 const TAN = ["her fans", "him", "her", "me", "nam", "mai"], CAN_TAN = new Set(["ask", "make", "let", "hear", "notice"]);
-const NGUYEN = new Set(["turn", "sell", "smile", "enter", "help", "stay", "write", "sing", "see"]);
+const NGUYEN = new Set(["turn", "welcome", "smile", "enter", "help", "stay", "join", "write", "sing", "see"]);
 const dtDung = (s) => { const w = tuOf(s); let co = false;
   for (let i = 0; i < w.length; i++) {
     const v = DT[w[i]]; if (!v) continue;
@@ -374,7 +378,7 @@ assert.ok(dtDung("She asked him to help.") && !dtDung("She asked him help.") && 
 // gợi ý (Unit 3, khung tr. 34), nhận lời, từ chối lời gợi ý
 const GOI_Y = /^(How about|Shall we|Let's|Why don't we|What about)\b/, TU_CHOI = /^(I'm afraid I can't|I'd love to, but)\b/, NHAN_LOI = /^(Sounds great|That's a great idea|Good idea|I'd love to\b(?!, but)|Sure)\b/;
 // Cloze: cụm từ cố định ở chỗ trống (1); loại từ ở (2); cụm nối ở (3): quan hệ với câu trước
-const CUM = { "garden-concert": [/the whole crowd ___ along\b/, "sang"], "fridge-list": [/nobody has to ___ the whole weekend cleaning\b/, "spend"], "bike-library": [/fewer traffic ___ at the school gate/, "jams"] };
+const CUM = { "garden-concert": [/the whole crowd ___ along\b/, "sang"], "friday-walk": [/\bwe ___ most of that time talking\b/, "spend"], "bike-library": [/fewer traffic ___ at the school gate/, "jams"] };
 const LOAI_TU = { musicians: "danh từ chỉ người", music: "danh từ", musical: "tính từ", musically: "trạng từ", honestly: "trạng từ", honest: "tính từ", honesty: "danh từ", "more honest": "tính từ so sánh hơn",
   cleaner: "tính từ so sánh hơn", clean: "tính từ", cleanest: "tính từ so sánh nhất", cleanly: "trạng từ" };
 const NOI = { "in other words": "nhắc lại ý", "for example": "ví dụ", "after that": "thời gian", "in contrast": "tương phản" };
@@ -383,7 +387,7 @@ const cauDung = (q, dung, sai) => { assert.ok(q.x.includes(dung), "lời giải 
 const CHECKS = [
   // Unit 1: hiện tại đơn, hiện tại tiếp diễn; không đồng ý nhẹ nhàng
   { ng: 1, diem: "ht", has: "Grandpa ___ (repair) the old fan", right: (q) => { const c = tron(q), want = chiaHT("3", "repair", "tiếp diễn"); assert.ok(CANH.test(c), "tiếng động đang nghe thấy: việc đang diễn ra"); const s = c.replace("___ (repair)", want); assert.ok(htDung(s) && !htDung(c.replace("___ (repair)", "repairs"))); assert.deepEqual(q.ans, [want, "'s repairing"], "nhận cả dạng rút gọn"); return want; } },
-  { ng: 1, diem: "ht", has: DUNG, tf4: "My aunt works at a hospital", right: (q) => q.o.map(htDung) },
+  { ng: 1, diem: "ht", has: DUNG, tf4: "My cousins are staying with us", right: (q) => q.o.map(htDung) },
   { has: "it's fine to look at our phones during family meals", right: (q) => { q.o.slice(1).forEach((o) => assert.ok(DONG_TINH.test(o), "lựa chọn sai tán thành Phong: " + o)); return motLuaChon(q, (o) => KHONG_CHAC.test(o)); } },
   { ng: 1, diem: "ht", has: "Mr Son is a taxi driver. Right now, he is having lunch", right: (q) => { // nghề: lái taxi (hiện tại đơn); lúc này: ăn trưa (hiện tại tiếp diễn)
     const that = (c) => (/^he drives a taxi$/.test(c) ? true : /^he is driving (a taxi|it now)$/.test(c) ? false : /^he isn't driving it now$/.test(c) ? true : /^he isn't having lunch$/.test(c) ? false : /^he is having lunch$/.test(c) ? true : /^he isn't a driver$/.test(c) ? false : assert.fail("chưa biết mệnh đề: " + c));
@@ -398,10 +402,10 @@ const CHECKS = [
     q.o.filter((o) => o !== want).forEach((o) => assert.ok(/\bwas held\b/.test(o) || !bdDung(o, "a green fair", "hold"), "lựa chọn sai đổi thời gian hay sai luật bị động: " + o)); return want; } },
   { ng: 2, diem: "bd", has: "because the gate and the playground damaged by a storm", right: (q) => { const c = LOI.exec(q.q)[1], ve = c.split(" because ")[1], dung = c.replace("playground damaged", `playground ${biDong("the gate and the playground", "damage", "quá khứ")}`);
     assert.ok(/\bby a storm\b/.test(ve) && !/\b(was|were)\b/.test(ve), "cơn bão làm hỏng: thiếu be của câu bị động"); return cauDung(q, dung, "damaged"); } },
-  { ng: 2, diem: "bd", has: "The young trees along our street ___ (water)", right: (q) => { const c = tron(q), want = biDong("the young trees along our street", "water", thoiGian(c)); assert.ok(/\bby the people\b/.test(c) && bdDung(c.replace("___ (water)", want), "the young trees along our street", "water")); return want; } },
+  { ng: 2, diem: "bd", has: "Fresh vegetables from our school garden ___ (sell)", right: (q) => { const c = tron(q), want = biDong("fresh vegetables from our school garden", "sell", thoiGian(c)); assert.ok(/\bby members of the Green Club\b/.test(c) && bdDung(c.replace("___ (sell)", want), "fresh vegetables from our school garden", "sell")); return want; } },
   { ng: 2, diem: "tl", has: "more students ___ our Green Club next year", right: (q) => { assert.equal(tlCan(q.q), "will"); return motLuaChon(q, (o) => tlDung(q.q.replace("___", o))); } },
-  { ng: 2, diem: "bd", has: DUNG, tf4: "The water in the river is tested", right: (q) => [bdDung(q.o[0], "the water in the river", "test"), bdDung(q.o[1], "the new rubbish bins", "put"), tlDung(q.o[2]), bdDung(q.o[3], "the playground", "clean")] },
-  { ng: 2, diem: "tl", has: "In which reply does Nam make a decision while he is speaking?", right: (q) => { q.o.forEach((o) => assert.ok(tlDung(o), "câu nào cũng dùng đúng will hay be going to: " + o)); return motLuaChon(q, (o) => tlCan(o) === "will"); } },
+  { ng: 2, diem: "bd", has: DUNG, tf4: "Our science club tests the water", right: (q) => [cdDung(q.o[0], "our science club", "test", "the water in the river"), bdDung(q.o[1], "the winners of the poster contest", "choose"), tlDung(q.o[2]), bdDung(q.o[3], "this wall", "paint")] },
+  { ng: 2, diem: "tl", has: "Which reply shows that Nam has only just decided to do something?", right: (q) => { q.o.forEach((o) => assert.ok(tlDung(o), "câu nào cũng dùng đúng will hay be going to: " + o)); assert.equal(q.o.filter((o) => tlCan(o) === "will").length, 2, "hai lời đáp dùng will, không chọn được chỉ nhờ hình thức"); return motLuaChon(q, (o) => tlY(o)[0] === "quyết định lúc nói"); } },
   { has: "my school is fifteen kilometres from home", right: (q) => { assert.ok(HOI_KHUYEN.test(q.q)); q.o.forEach((o) => assert.ok(KHUYEN.test(o), "lựa chọn nào cũng là lời khuyên: " + o));
     return motLuaChon(q, (o) => { const c = CACH_DI[o.replace(/^If I were you, I'd /, "").replace(/\.$/, "")]; assert.ok(c, "chưa có cách đi trong CACH_DI: " + o); return c[0] && c[1]; }); } },
   { ng: 2, diem: "dang-tu", has: "raised people's ___ (aware)", right: (q) => { assert.ok(/\braised people's ___ \(aware\) of\b/.test(q.q) && q.x.includes("-" + DANG_TU.aware[1]), "sau people's: danh từ; aware + -ness"); return DANG_TU.aware[0]; } },
@@ -418,14 +422,14 @@ const CHECKS = [
   { ng: 3, diem: "ghep", has: "The hall was full because the tickets were free.", right: (q) => { const [kq, nn] = GAN.exec(q.q)[1].replace(/\.$/, "").split(" because "), want = `${hoa(nn)}, so ${thuong(kq)}.`; assert.equal(GHEP.so, "kết quả"); return want; } },
   { ng: 3, diem: "dt", has: "", order: "The organisers", right: (q) => { assert.ok(dtDung(q.o.join(" ")), "expect + to-infinitive"); return null; } },
   { has: "Let's go to the piano concert on Friday evening.", right: (q) => { assert.ok(GOI_Y.test(/Ann: “([^”]+)”/.exec(q.q)[1]) && /Oh, that's a pity/.test(q.q), "Ann gợi ý rồi tiếc: Mai từ chối"); q.o.slice(1).forEach((o) => assert.ok(NHAN_LOI.test(o), "lựa chọn sai nhận lời: " + o)); return motLuaChon(q, (o) => TU_CHOI.test(o)); } },
-  { ng: 3, diem: "dt", has: DUNG, tf4: "My parents never let me stay up late", right: (q) => q.o.map(dtDung) },
+  { ng: 3, diem: "dt", has: DUNG, tf4: "My parents want me to join", right: (q) => q.o.map(dtDung) },
   { ng: 3, diem: "dt", has: "Can you help me carry the drums?", right: (q) => { const m = /^(\w+) asked, ‘Can you help me ([^’]+)\?’ ‘Yes, of course,’ said (\w+)\.$/.exec(GAN.exec(q.q)[1]), want = `${m[3]} agreed to help ${m[1]} ${m[2]}.`; assert.ok(dtDung(want)); return want; } },
   // Cloze: chỗ trống (1) là cụm từ cố định; (2) dạng của từ; (3) cụm nối, used to, don't have to
   ...Object.entries(CUM).map(([pp, [cum, dap]]) => ({ has: "", p: pp, k: 1, right: (q) => { assert.ok(cum.test(cauTrong(q)), `chỗ trống (1) của ${pp}: ${cum}`); return dap; } })),
   { diem: "dang-tu-nguoi", has: "", p: "garden-concert", k: 2, right: (q) => { assert.ok(/\bgive young ___ a chance\b/.test(cauTrong(q)), "sau tính từ young, trước a chance: danh từ chỉ người"); return loaiTu(q, "danh từ chỉ người"); } },
   { diem: "nhac-lai", has: "", p: "garden-concert", k: 3, right: (q) => { assert.ok(/^You don't need to be a star\b/.test(quanh(q).truoc) && /^___, if you love music\b/.test(cauTrong(q)), "câu sau nhắc lại ý câu trước: chỉ cần yêu nhạc"); q.o.forEach((o) => assert.ok(NOI[o.toLowerCase()], `chưa có “${o}” trong NOI`)); return motLuaChon(q, (o) => NOI[o.toLowerCase()] === "nhắc lại ý"); } },
-  { diem: "trang-tu", has: "", p: "fridge-list", k: 2, right: (q) => { assert.ok(/\bwe can also talk ___ about\b/.test(cauTrong(q)), "sau động từ talk: trạng từ"); return loaiTu(q, "trạng từ"); } },
-  { diem: "used-to", has: "", p: "fridge-list", k: 3, right: (q) => { assert.ok(/^We ___ argue\b/.test(cauTrong(q)) && /^Now the list is on the fridge\b/.test(quanh(q).sau), "việc hay làm trước đây, nay không còn: used to + động từ nguyên thể"); return motLuaChon(q, (o) => o === "used to"); } },
+  { diem: "trang-tu", has: "", p: "friday-walk", k: 2, right: (q) => { assert.ok(/\bto speak ___ away from\b/.test(cauTrong(q)), "sau động từ speak: trạng từ"); return loaiTu(q, "trạng từ"); } },
+  { diem: "used-to", has: "", p: "friday-walk", k: 3, right: (q) => { assert.ok(/^A year ago, things were very different\.$/.test(quanh(q).truoc) && /^We ___ argue\b/.test(cauTrong(q)) && /^Now we keep that subject for our walk\b/.test(quanh(q).sau), "việc hay làm trước đây, nay không còn: used to + động từ nguyên thể"); return motLuaChon(q, (o) => o === "used to"); } },
   { diem: "so-sanh", has: "", p: "bike-library", k: 2, right: (q) => { assert.ok(/\bis much ___ than before\b/.test(cauTrong(q)), "much … than: so sánh hơn"); return loaiTu(q, "tính từ so sánh hơn"); } },
   { diem: "khong-can", has: "", p: "bike-library", k: 3, right: (q) => { assert.ok(/^Riders ___ pay any money for their bikes, but they must\b/.test(cauTrong(q)), "không cần trả tiền, nhưng phải …: don't have to"); return motLuaChon(q, (o) => o === "don't have to"); } }
 ];
@@ -479,17 +483,31 @@ Object.keys(UNITS).forEach((u) => {
 });
 tuVung.forEach((a) => kho.concat(TRUOC.map((x) => x.q).filter((q) => q.topic === a.topic)).filter((b) => b !== a && b.type === "mc").forEach((b) => assert.ok(!b.o.slice(1).some((o) => mot(o) === mot(a.o[0])), `đáp án “${a.o[0]}” của ${ten.get(a)} là lựa chọn sai của ${ten.get(b) || tenTruoc.get(b)}`)));
 
-/* ---------- Reading: câu trong bài đọc làm căn cứ cho đáp án (câu Biết, câu Vận dụng: một hay hai chỗ; câu đúng/sai: mỗi ý một chỗ) ---------- */
+/* ---------- Reading: câu trong bài đọc làm căn cứ cho đáp án (câu Biết, câu Vận dụng: đáp án rồi các chỗ căn cứ; câu đúng/sai: ý, đúng hay sai,
+   chỗ căn cứ) ---------- */
 const CAN_CU = {
-  "dad-cooks": [["three evenings a week she had to work until midnight"], ["He burnt the fish, forgot to put any salt in the soup", "he called his mother in the countryside and wrote down her recipes", "he asked his children to give each dish a score", "Mr Long cooks even on the evenings when his wife is at home"], ["I never asked how the food got to the table. Now I know, and I say thank you after every meal that my wife cooks"]],
-  "banner-bags": [["the shop owners were happy to give them away"], ["None of them had ever used a sewing machine", "one of them broke when Khanh put two books in it", "no two bags are the same", "they have bought raincoats for the children of a small school in the mountains"], ["see rubbish", "see a bag, a hat or a raincoat. It is just waiting for a new job"]],
-  "station-piano": [["He hoped that music would make long waits feel a little shorter"], ["found it at a market two years ago", "when all the trains were late", "she learnt to play from videos on the Internet", "now he teaches Thu online every Saturday for free"], ["stopped to listen to her for so long that he missed his train", "I found a star instead"]],
+  "dad-cooks": [["His wife had to work some evenings.", "three evenings a week she had to work until midnight"],
+    [["Mr Long's first dinner was a success.", false, "He burnt the fish, forgot to put any salt in the soup"], ["His mother helped him with her recipes.", true, "he called his mother in the countryside and wrote down her recipes"],
+      ["His children gave scores to his dishes.", true, "he asked his children to give each dish a score"], ["He never cooks when his wife is at home.", false, "Mr Long cooks even on the evenings when his wife is at home"]],
+    ["He now values the work his wife does at home.", "I never asked how the food got to the table. Now I know, and I say thank you after every meal that my wife cooks"]],
+  "banner-bags": [["Shop owners gave them the banners.", "the shop owners were happy to give them away"],
+    [["All four students were good at sewing from the start.", false, "None of them had ever used a sewing machine"], ["The first bags were not strong enough.", true, "one of them broke when Khanh put two books in it"],
+      ["Every bag looks different from the others.", true, "no two bags are the same"], ["Some children in the mountains got new raincoats.", true, "they have bought new raincoats and given them to the children of a small school in the mountains"]],
+    ["Old things can still be useful.", "see rubbish", "see a bag, a hat or a kite. It is just waiting for a new job"]],
+  "station-piano": [["Make the time pass more quickly.", "He hoped that music would make long waits feel a little shorter"],
+    [["Mr Quang got the piano from a famous artist.", false, "found it at a market two years ago"], ["On the rainy evening, the trains were on time.", false, "when all the trains were late"],
+      ["Thu learnt the piano by watching videos.", true, "she learnt to play from videos on the Internet"], ["The man who missed his train now teaches Thu.", true, "now he teaches Thu online every Saturday for free"]],
+    ["He met someone with a great talent.", "stopped to listen to her for so long that he missed his train", "I found a star instead"]],
 };
 [...new Set(kho.filter((q) => q.topic === "Reading").map((q) => q.p))].forEach((id) => {
   const qs = kho.filter((q) => q.p === id), cc = CAN_CU[id]; assert.ok(cc && cc.length === qs.length, "chưa ghi căn cứ cho bài đọc " + id);
-  qs.forEach((q, i) => { cc[i].forEach((c) => assert.equal(PSG[id].text.split(c).length, 2, `${ten.get(q)}: căn cứ “${c}” có đúng một chỗ trong bài đọc`)); if (q.type === "tf4") assert.equal(cc[i].length, 4, ten.get(q) + ": mỗi ý một căn cứ");
+  const co = (q, c) => assert.equal(PSG[id].text.split(c).length, 2, `${ten.get(q)}: căn cứ “${c}” có đúng một chỗ trong bài đọc`);
+  qs.forEach((q, i) => {
+    if (q.type === "tf4") { assert.deepEqual(q.o.map((o, k) => [o, q.a[k]]), cc[i].map(([y, d]) => [y, d]), ten.get(q) + ": các ý, đúng hay sai như CAN_CU"); cc[i].forEach((y) => co(q, y[2])); return; }
+    assert.equal(q.o[0], cc[i][0], ten.get(q) + ": đáp án như CAN_CU"); cc[i].slice(1).forEach((c) => co(q, c));
     // đáp án câu nhiều lựa chọn không chép nguyên câu của bài đọc
-    if (q.type === "mc") assert.ok(!mot(PSG[id].text).includes(mot(q.o[0]).replace(/\.$/, "")), ten.get(q) + ": đáp án chép nguyên chữ của bài đọc"); });
+    assert.ok(!mot(PSG[id].text).includes(mot(q.o[0]).replace(/\.$/, "")), ten.get(q) + ": đáp án chép nguyên chữ của bài đọc");
+  });
 });
 assert.equal(kho.filter((q) => q.topic === "Pronunciation" || q.topic === "Reading" || daTinh.has(q) || tuVung.includes(q)).length, kho.length, "câu nào cũng có cách kiểm tra");
 
@@ -612,12 +630,12 @@ assert.deepEqual(loCD.filter((s) => !DA_XEM_CHU_DE.includes(s)), [], "đáp án 
 {
   const a = cauCua("does the ___: he puts our dirty clothes"), e = cauCua("The fruit on this farm is ___"), sua = (q, them) => { const r = Object.assign({}, q, { x: q.x + them }); if (q.p) PSG_TRUOC.set(r, psgCua(q)); return r; };
   assert.ok(doLo([a, sua(e, " My sister does the laundry.")], (q) => q.topic).some((s) => /: laundry$/.test(s)), "bộ dò phải bắt được đáp án từ vựng ở lời giải câu khác");
-  const c = cauCua("The young trees along our street ___");
-  assert.ok(doLo([c, sua(e, " The plants are watered at night.")], (q) => q.topic).some((s) => /: are water$/.test(s)), "bộ dò phải bắt được đáp án câu điền ở lời giải câu khác");
-  const cl = kho.find((q) => q.p === "fridge-list" && q.lv === 3), rd = kho.find((q) => q.p === "banner-bags" && q.lv === 1);
+  const c = cauCua("Fresh vegetables from our school garden ___");
+  assert.ok(doLo([c, sua(e, " The apples are sold in the town.")], (q) => q.topic).some((s) => /: are sold$/.test(s)), "bộ dò phải bắt được đáp án câu điền ở lời giải câu khác");
+  const cl = kho.find((q) => q.p === "friday-walk" && q.lv === 3), rd = kho.find((q) => q.p === "banner-bags" && q.lv === 1);
   assert.ok(doLo([cl, sua(rd, " The students used to buy bags.")], (q) => q.topic).some((s) => /: used to$/.test(s)), "bộ dò phải bắt được đáp án Cloze ở câu của bài đọc cùng đề");
-  const r = kho.find((q) => q.p === "station-piano" && q.lv === 1), tr = truocCD.find((q) => q.topic === "Reading" && q.type === "mc"), gia = sua(tr, " It made waiting for trains more fun.");
-  assert.ok(doLo([r, gia], tenCD, (x, y) => ten.has(x) || ten.has(y), true).some((s) => /: wait for train$/.test(s)), "bộ dò phải bắt được đáp án Reading ở câu của đoạn khác (đề “Ôn chủ đề”)");
+  const r = kho.find((q) => q.p === "station-piano" && q.lv === 1), tr = truocCD.find((q) => q.topic === "Reading" && q.type === "mc"), gia = sua(tr, " The music made the time pass quickly.");
+  assert.ok(doLo([r, gia], tenCD, (x, y) => ten.has(x) || ten.has(y), true).some((s) => /: the time pas/.test(s)), "bộ dò phải bắt được đáp án Reading ở câu của đoạn khác (đề “Ôn chủ đề”)");
 }
 
 /* ---------- không gần trùng câu của kho Tiếng Anh 9, 11, 12 (9-ta.js, 11-ta.js, 12-ta.js) và các kho Tiếng Anh 10 khác ----------
