@@ -3499,6 +3499,14 @@ window.ONTAP_SEED_BANKS = [
       "Cấu trúc của văn bản nghị luận": [1, 1, 1], "Tự sự trong truyện thơ dân gian và trong thơ trữ tình": [1, 1, 1],
       "Nhân vật và xung đột trong bi kịch": [1, 1, 1], "Đặc điểm cơ bản của ngôn ngữ nói và ngôn ngữ viết": [2, 1, 0],
       "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [1, 1, 0], "Lỗi về thành phần câu và cách sửa": [2, 1, 1], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 11 tập một, Bài 1–2; Phiên N11-gk1-van). Kì đã thi khi làm đề (2–13/11/2026): đề dùng để ôn theo chủ đề học kì I và cho năm học 2027–2028. Phạm vi mặc định PO chọn, khớp nguồn tra lại ngày 25/12/2026 (nội dung ôn tập giữa kì I năm học 2025–2026 của một trường; đề mẫu của VietJack; mười đề của trường, tám đề của Loigiaihay: thơ, truyện nhiều nhất, một số đề văn nghị luận, tản văn); trường kiểm tra cả Bài 3 hay ra đề văn nghị luận thì note nhắc. Dùng đúng chữ chủ đề của kho cuối kì I. Kho câu = 25 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt, 1 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 2 đoạn đọc, 1 câu Viết). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7: hai chủ đề đọc hiểu theo tên Bài 1, 2, mỗi chủ đề [2, 2, 2]; hai chủ đề tiếng Việt của Bài 1, 2, mỗi chủ đề [3, 2, 1]; Viết [0, 0, 1]. Hai đề cố định và phần câu riêng đều đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút. Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. «Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường» cũng là chủ đề của kho giữa kì II, cuối năm. */
+  { id: "van11-gk1-de1", title: "Ngữ văn 11 · Giữa kì I · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
+  { id: "van11-gk1-de2", title: "Ngữ văn 11 · Giữa kì I · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
+  { id: "van11-gk1-ngau-nhien", title: "Ngữ văn 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js",
+    pool: { from: ["van11-gk1-de1", "van11-gk1-de2"], matrix: {
+      "Câu chuyện và điểm nhìn trong truyện kể": [2, 2, 2], "Cấu tứ và hình ảnh trong thơ trữ tình": [2, 2, 2],
+      "Đặc điểm cơ bản của ngôn ngữ nói và ngôn ngữ viết": [3, 2, 1], "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [3, 2, 1],
+      "Viết": [0, 0, 1] } } },
   { id: "van11-ck2-ngau-nhien", title: "Ngữ văn 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js",
     pool: { from: ["van11-ck2-de1", "van11-ck2-de2"], matrix: {
       "Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”": [1, 1, 1], "Ghi chép và tưởng tượng trong kí": [1, 1, 1],
@@ -4403,11 +4411,11 @@ window.ONTAP_SEED_TOPICS = {
   "11-van.js": [
     ["Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”", 24, "gk2 ck2"], ["Ghi chép và tưởng tượng trong kí", 24, "gk2 ck2"],
     ["Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối", 20, "gk2 ck2"],
-    ["Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường", 30, "ck1 gk2 ck2"], ["Cấu trúc của văn bản thông tin", 18, "ck2"],
+    ["Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường", 48, "gk1 ck1 gk2 ck2"], ["Cấu trúc của văn bản thông tin", 18, "ck2"],
     ["Lựa chọn và hành động", 18, "ck2"], ["Sử dụng phương tiện phi ngôn ngữ", 10, "ck2"], ["Cách giải thích nghĩa của từ", 10, "ck2"],
-    ["Câu chuyện và điểm nhìn trong truyện kể", 10, "ck1"], ["Cấu tứ và hình ảnh trong thơ trữ tình", 10, "ck1"],
+    ["Câu chuyện và điểm nhìn trong truyện kể", 28, "gk1 ck1"], ["Cấu tứ và hình ảnh trong thơ trữ tình", 28, "gk1 ck1"],
     ["Cấu trúc của văn bản nghị luận", 10, "ck1"], ["Tự sự trong truyện thơ dân gian và trong thơ trữ tình", 10, "ck1"],
-    ["Nhân vật và xung đột trong bi kịch", 12, "ck1"], ["Đặc điểm cơ bản của ngôn ngữ nói và ngôn ngữ viết", 10, "ck1"],
+    ["Nhân vật và xung đột trong bi kịch", 12, "ck1"], ["Đặc điểm cơ bản của ngôn ngữ nói và ngôn ngữ viết", 28, "gk1 ck1"],
     ["Lỗi về thành phần câu và cách sửa", 10, "ck1"]
   ],
   "11-vatli.js": [
