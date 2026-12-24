@@ -5,8 +5,8 @@
 // một câu trong kho, đúng đề ghi ở id); số liệu đọc từ chữ của đề hoặc từ hình, đáp án tính bằng code (so với ans, o[0] hoặc 4 ý; câu tự
 // luận so với thang chấm và bài gợi ý).
 // Sinh học (Bài 1–8 trừ bài thực hành 6): số nucleotide loại A của cả đoạn DNA, phần trăm G, số cặp G–C từ số liên kết hydrogen, số amino acid
-// từ khối lượng, năng lượng của mỡ và carbohydrate, chiều dài tế bào trong vùng nhìn thấy của kính, số phân tử protein các ribosome tạo ra,
-// tỉ lệ thể tích hai tế bào, số hạt cần gieo; nguyên tố đa lượng, vi lượng, chức năng của bào quan, thứ tự cấp độ tổ chức, màu khi nhuộm
+// từ khối lượng, năng lượng của mỡ và carbohydrate, bề rộng tế bào trong vùng nhìn thấy của kính, số phân tử protein các ribosome tạo ra,
+// tỉ lệ thể tích tế bào và nhân, số hạt cần gieo; nguyên tố đa lượng, vi lượng, chức năng của bào quan, thứ tự cấp độ tổ chức, màu khi nhuộm
 // Gram, vitamin tan trong dầu mỡ, cặp amino acid bù nhau, mẫu DNA một mạch theo bảng. Hình đọc lại bằng code: hai phân tử nước, bảng, tế bào
 // lá, biểu đồ cột, đoạn DNA năm cặp base, ti thể và lục lạp.
 // GDKT&PL (Bài 1–6): chia kết quả sản xuất, giá làm cung bằng cầu khi cầu tăng, tiền bán hàng khi giá tăng mà lượng giảm, phần trăm chi vượt
