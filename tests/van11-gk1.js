@@ -14,8 +14,8 @@
 // Đọc lại bằng code: số khổ, số dòng, số chữ của ba bài thơ; thể thất ngôn bát cú của «Cuốc kêu cảm hứng» (vần bằng ở câu 1, 2, 4, 6, 8, đối ở câu 3–4, 5–6);
 // chỗ khác nhau giữa hai khổ «Gió thu»; ngôi kể của bốn truyện (NGOI); trật tự kể và trật tự thời gian của «Chiếc ghế nhựa xanh», truyện ông Bảy.
 // Rồi CHECKS tính lại đáp án từng câu chấm tự động (mỗi câu khớp đúng một mục theo chữ của đề bài; câu đúng/sai 4 ý tính từng ý); câu tiếng Việt theo bảng
-// trong script: tiếng của lời nói hằng ngày (KHAU_NGU), tiếng thừa (THUA), từ ngữ chỉ rõ nghĩa tại chỗ (CHI_TRO), giọng của từng kiểu người (GIONG), từ vốn dùng cho
-// người (CUA_NGUOI), từ khuôn thường đứng liền nhau (LIEN), từ chỉ ý nghĩ trong đầu (BEN_TRONG).
+// trong script: tiếng của lời nói hằng ngày (KHAU_NGU, KHEN_MIENG), tiếng thừa (THUA), từ ngữ chỉ rõ nghĩa tại chỗ (CHI_TRO), giọng của từng kiểu người (GIONG), từ vốn dùng cho
+// người (CUA_NGUOI), hai phần đứng liền nhau trong câu nói xuôi mà bị tách ra ở dòng thơ (lienNhau), những thứ người ta vẫn ủ (U_THAT), từ chỉ ý nghĩ trong đầu (BEN_TRONG).
 // Kiểm tra ma trận (hai chủ đề đọc hiểu theo tên Bài 1, 2, mỗi chủ đề [2, 2, 2]; hai chủ đề tiếng Việt theo mục Thực hành tiếng Việt của Bài 1, 2, mỗi chủ đề
 // [3, 2, 1]; Viết [0, 0, 1]); mỗi đề cố định đúng hai đoạn đọc 3 câu mức 1-2-3 (một truyện, một bài thơ) và ba câu lẻ mức 1-2-3 mỗi chủ đề đọc hiểu; phần câu
 // riêng bốn đoạn; Viết chỉ có tự luận, đủ hai kiểu bài Viết của Bài 1–2), ngữ liệu (không dùng văn bản đọc, thực hành đọc, bài viết tham khảo của sách; tác giả đã
@@ -95,7 +95,7 @@ kho.filter((q) => q.type !== "essay").forEach((q) => DI_BAN.forEach((x) => asser
 /* ---------- lời dịch của người soạn: cụm của nguyên văn và chữ phải có trong lời dịch ---------- */
 const DICH = {
   "con-bao": [["Sein Blick", "Ánh mắt nó"], ["vom Vorübergehn der Stäbe", "những chấn song cứ lướt qua"], ["so müd geworden, daß er nichts mehr hält", "đã mỏi đến mức chẳng giữ lại được gì"], ["als ob es tausend Stäbe gäbe", "như có cả nghìn chấn song"],
-    ["hinter tausend Stäben keine Welt", "sau nghìn chấn song, không còn thế giới"], ["im allerkleinsten Kreise dreht", "xoay trong một vòng tròn bé nhất"], ["ein Tanz von Kraft um eine Mitte", "điệu múa của sức lực quanh một tâm điểm"],
+    ["hinter tausend Stäben keine Welt", "sau nghìn chấn song, không còn thế giới"], ["im allerkleinsten Kreise dreht", "xoay trong vòng tròn bé nhất"], ["ein Tanz von Kraft um eine Mitte", "điệu múa của sức lực quanh một tâm điểm"],
     ["betäubt ein großer Wille steht", "một ý chí lớn đứng sững, tê dại"], ["Nur manchmal schiebt der Vorhang der Pupille", "Chỉ đôi khi, bức màn của con ngươi"], ["Dann geht ein Bild hinein", "Khi ấy một hình ảnh đi vào"], ["der Glieder angespannte Stille", "sự im lìm căng cứng của tứ chi"],
     ["hört im Herzen auf zu sein", "tắt hẳn trong tim"]],
   "ca-stan-ca": [["на две очень неравные части: на хозяев и на заказчиков", "hai phần rất không đều nhau: chủ và khách hàng"], ["первые имели право бить её", "loại thứ nhất có quyền đánh nó"], ["вторых она сама имела право хватать за икры", "chính nó có quyền đớp vào bắp chân"],
@@ -169,15 +169,15 @@ const CHECKS = [
   { has: "Muốn chỉ kể điều nhìn thấy được", right: (q) => motLuaChonF(q, (o) => !BEN_TRONG.some((w) => o.includes(w))) },
   { has: "Theo cách Ca-stan-ca chia loài người", right: (q) => coTrong("ca-stan-ca", "loại thứ nhất có quyền đánh nó, còn loại thứ hai thì chính nó có quyền đớp vào bắp chân") && motLuaChon(q, /đớp vào bắp chân họ$/) },
   { has: "chê là «nghèo nàn, xấu xí»", right: (q) => coTrong("ca-stan-ca", "nào ghế bào, nào đống vỏ bào", "Nhà người lạ chẳng có mùi gì") && motLuaChon(q, /theo mắt mũi con chó/) },
-  { has: "bạn Hiếu tả siêu thị qua cái nhìn của một con mèo", right: (q) => motLuaChonF(q, (o) => /cá/.test(o) && /chuột/.test(o) && !/[Mm]èo/.test(o)) },
-  { has: "Câu chuyện tối sinh nhật được kể qua lời của những ai", right: (q) => { assert.ok(/^TRANG THỨ NHẤT – nhật kí của Nhím/.test(NHIM) && /^TRANG THỨ HAI – .*chữ của bố/.test(BO)); return motLuaChon(q, /^Con gái kể trước, bố kể sau$/); } },
+  { has: "tả siêu thị đúng như một con mèo đi lạc cảm nhận", right: (q) => motLuaChonF(q, (o) => /cá/.test(o) && /chuột/.test(o) && !/[Mm]èo/.test(o)) },
+  { has: "Ai kể câu chuyện tối sinh nhật, và kể theo thứ tự nào", right: (q) => { assert.ok(/^TRANG THỨ NHẤT – nhật kí của Nhím/.test(NHIM) && /^TRANG THỨ HAI – .*chữ của bố/.test(BO)); return motLuaChon(q, /^Con gái kể trước, bố kể sau$/); } },
   { has: "ta biết thêm điều gì mà lúc tắt đèn Nhím chưa biết", right: (q) => { assert.ok(/Định nói với nó một câu/.test(BO) && /khăn len mua từ thứ Hai/.test(BO)); return motLuaChon(q, /^Bố nhớ ngày sinh/); } },
   { has: "Bàn về cách kể bằng hai trang viết", right: (q) => tf(q, [[/^Đổi cho bố kể trước/, () => !/khăn len mua từ thứ Hai/.test(BO)], [/mới biết Nhím còn thức mà vờ ngủ/, () => /Nó vờ ngủ/.test(BO) && !/vờ|còn thức/.test(NHIM) && /Thôi, tắt đèn\.$/.test(NHIM.trim())], [/^Bỏ trang thứ hai đi/, () => /Chắc bố quên/.test(NHIM) && !/khăn/.test(NHIM)],
     [/đều giấu điều mình đang nghĩ/, () => /Nó vờ ngủ\. Mình cũng vờ không biết\.$/.test(BO.trim())]]) },
   // Bài 2: thơ
   { has: "Dòng mở đầu và dòng khép lại bài «Vọng hải đài»", right: (q) => { assert.ok([VHD_DAU, VHD_CUOI].every((l) => /^Chẳng biết .*\?$/.test(l) && !/khách|hoa|gió/.test(l))); return motLuaChon(q, /«Chẳng biết»$/); } },
   { has: "Đầu bài nói «trong lòng», cuối bài nói «xa lòng»", right: (q) => { assert.ok(VHD_DAU.includes("trong lòng") && VHD_CUOI.includes("xa lòng") && coTrong("vong-hai-dai", "Đưa tay ta vẫy ngoài vô tận")); return motLuaChon(q, /^Từ nỗi trống vắng trong mình/); } },
-  { has: "Bàn về bài thơ «Vọng hải đài»", right: (q) => tf(q, [[/^Thay toà đài bằng một con thuyền ra khơi/, () => !coTrong("vong-hai-dai", "Giây phút dừng chân vọng hải đài", "Trống trải trên đài du khách qua")], [/^Đài đón hết lượt khách/, () => coTrong("vong-hai-dai", "Người chỉ là du khách", "Trống trải trên đài du khách qua")],
+  { has: "Bàn về bài thơ «Vọng hải đài»", right: (q) => tf(q, [[/^Một con thuyền đang ra khơi cũng chở được trọn ý thơ/, () => !coTrong("vong-hai-dai", "Giây phút dừng chân vọng hải đài", "Trống trải trên đài du khách qua")], [/^Đài đón hết lượt khách/, () => coTrong("vong-hai-dai", "Người chỉ là du khách", "Trống trải trên đài du khách qua")],
     [/đã thôi chờ đợi/, () => !/Đưa tay ta vẫy ngoài vô tận/.test(doan("vong-hai-dai"))], [/«tương tư», «lòng xiêu xiêu»/, () => coTrong("vong-hai-dai", "đi rước tương tư lại", "Lòng xiêu xiêu")]]) },
   { has: "trộn cảm nhận của hai giác quan", right: (q) => { assert.ok(q.o.every((o) => giacQuan(o).size >= 1), "lựa chọn nào cũng gợi ít nhất một giác quan"); return motLuaChonF(q, (o) => giacQuan(o).size === 2); } },
   { has: "Bài «Gió thu» của Tản Đà", right: (q) => { const [a, b] = GIO_THU; assert.ok(/năm già nửa/.test(a[2]) && /năm hồ hết/.test(b[2]) && /vẫn đứng không!$/.test(b[3]) && a[0].replace("vàng", "hồng") === b[0]); return motLuaChon(q, /^Thời gian cạn dần/); } },
@@ -185,7 +185,7 @@ const CHECKS = [
   { has: "Nhìn vào cách trình bày, bài «Sương rơi»", right: (q) => { assert.ok(khoTho("suong-roi").flat().every((l) => tieng(l).length === 2)); return motLuaChon(q, /chỉ có hai chữ$/); } },
   { has: "Khổ đầu mở ra với hạt sương trên cành liễu", right: (q) => { const k = khoTho("suong-roi")[0].join(" "); assert.ok(thuTu(k, "Sương rơi", "Trên cành Dương liễu", "Gió bấc", "Thấm vào", "Trong lòng", "Vết thương")); return motLuaChon(q, /hoá thành nỗi đau$/); } },
   { has: "chép lại bài thơ thành ba dòng thật dài", right: (q) => { assert.ok(/giữ nguyên mọi chữ, mọi dấu câu/.test(q.q)); const t = doan("suong-roi").toLowerCase(); ["sương", "liễu", "gió bấc", "mồ", "nặng trĩu", "điêu tàn"].forEach((x) => assert.ok(t.includes(x), "chữ vẫn còn trong bản chép: " + x)); assert.ok(t.split("em ơi").length - 1 === 3, "«Em ơi» ba lần"); return motLuaChon(q, /^Nhịp rơi từng giọt/); } },
-  { has: "Những gì đã hoá thành trăng", right: (q) => { assert.ok(/Không gian dày đặc toàn trăng cả/.test(q.q)); return motLuaChonF(q, (o) => /không gian/.test(o) && /«tôi»/.test(o) && /«nàng»/.test(o)); } },
+  { has: "Qua hai dòng ấy, người và trăng hiện ra thế nào", right: (q) => { assert.ok(/Không gian dày đặc toàn trăng cả/.test(q.q) && /Tôi cũng trăng mà nàng cũng trăng/.test(q.q)); return motLuaChon(q, /^Hoà làm một/); } },
   { has: "Ta-go có câu thơ", right: (q) => { assert.ok(/khóc vì lỡ mất mặt trời, bạn sẽ lỡ luôn cả những vì sao/.test(q.q)); return motLuaChon(q, /^Điều đẹp đã đi qua/); } },
   { has: "Vì sao đoạn (2) có tứ thơ rõ hơn", right: (q) => { const [, a, b] = /\(1\) ([^(]+)\n\n\(2\) ([^?]+)\n\n/.exec(q.q), l1 = a.split("\n"), l2 = b.split("\n"); assert.ok(l1.length === 4 && l1.every((l) => /^Áo \S+ màu \S+$/.test(l)), "đoạn (1): bốn dòng cùng một khuôn, đổi chỗ được");
     assert.ok(l2.length === 4 && thuTu(b, "rộng quá", "chóng vừa", "vừa vai, cha không còn nữa", "khoác cha")); assert.ok(new Set(l2.map((l) => van(tieng(l).pop()))).size === 4, "đoạn (2) không gieo vần đều"); return motLuaChon(q, /^Vì dòng nào cũng đẩy một ý đi tới/); } },
@@ -194,11 +194,11 @@ const CHECKS = [
   { has: "Nếu xem con báo là hình ảnh tượng trưng", right: (q) => coTrong("con-bao", "một ý chí lớn đứng sững, tê dại") && motLuaChonF(q, (o) => /phải ngồi/.test(o) && /quên cảm giác/.test(o)) },
   { has: "Tiếng cuốc trong bài thơ vang lên giữa khung cảnh nào", right: (q) => { assert.ok(/đêm hè vắng/.test(CUOC[2]) && /bóng nguyệt mờ/.test(CUOC[3])); return motLuaChonF(q, (o) => /^Đêm hè/.test(o) && /trăng mờ/.test(o)); } },
   { has: "Nhà thơ hỏi con cuốc", right: (q) => { assert.ok(q.q.includes(CUOC[4] + " / " + CUOC[5])); return motLuaChon(q, /nỗi lòng của chính mình$/); } },
-  { has: "Có thể đọc tiếng cuốc trong bài như một hình ảnh tượng trưng", right: (q) => tf(q, [[/vừa là một con chim có thật/, () => coTrong("cuoc-keu", "đêm hè vắng", "mất ngôi, mất nước")], [/^Thay con cuốc bằng con sáo/, () => !/mất nước, chết hoá thành chim đỗ quyên/.test(doan("cuoc-keu"))], [/^«Năm canh», «sáu khắc» nối đêm với ngày/, () => /^Năm canh/.test(CUOC[2]) && /^Sáu khắc/.test(CUOC[3]) && coTrong("cuoc-keu", "năm canh, sáu khắc: suốt đêm, suốt ngày")],
-    [/đi dần từ tiếng chim ngoài kia đến lòng người/, () => /giọng/.test(CUOC[0]) && /khách giang hồ dạ ngẩn ngơ/.test(CUOC[7])]]) },
+  { has: "Có thể đọc tiếng cuốc trong bài như một hình ảnh tượng trưng", right: (q) => tf(q, [[/vừa là một con chim có thật/, () => coTrong("cuoc-keu", "đêm hè vắng", "mất ngôi, mất nước")], [/^Thay con cuốc bằng con sáo.*không còn/, () => /mất nước, chết hoá thành chim đỗ quyên/.test(doan("cuoc-keu"))], [/^«Năm canh», «sáu khắc», «thâu đêm» nối nhau/, () => /^Năm canh/.test(CUOC[2]) && /^Sáu khắc/.test(CUOC[3]) && /^Thâu đêm ròng rã/.test(CUOC[6])],
+    [/đi dần từ lòng người đang nghe ra tới tiếng chim/, () => !(/giọng/.test(CUOC[0]) && /khách giang hồ dạ ngẩn ngơ/.test(CUOC[7]))]]) },
   // ngôn ngữ nói, ngôn ngữ viết
   { has: "anh mõ (người rao tin) phải đi khắp các ngõ", right: (q) => motLuaChon(q, /chỉ tới tai những người ở đủ gần$/) },
-  { has: "Vì sao lời nói lúc chuyện trò thường ít được trau chuốt", right: (q) => motLuaChon(q, /^Vì phải đáp lời ngay/) },
+  { has: "Vì sao lời nói lúc chuyện trò thường không trau chuốt bằng", right: (q) => motLuaChon(q, /^Vì phải đáp lời ngay/) },
   { has: "câu nào giống câu trong bài báo", right: (q) => motLuaChonF(q, (o) => khauNgu(o).length === 0) },
   { has: "Giữa bữa cơm, Khoa nói", right: (q) => { assert.ok(TRANG_TRONG.every((w) => coTu(q.q, w))); return motLuaChon(q, /^Khoa đem lối nói của đơn từ, hội họp/); } },
   { has: "Loa của tổ dân phố đọc giờ họp hai lần", right: (q) => motLuaChonF(q, (o) => /nghe xong là mất/.test(o) && /xem lại được/.test(o)) },
@@ -206,8 +206,8 @@ const CHECKS = [
   { has: "Người khiếm thị đọc sách chữ nổi", right: (q) => motLuaChonF(q, (o) => /ghi lời bằng kí hiệu chữ$/.test(o)) },
   { has: "Những tiếng nào chỉ để đưa đẩy", right: (q) => { const c = trongNgoac(q.q)[0]; DUA_DAY.forEach((w) => assert.ok(coTu(c, w), "lời đáp có " + w)); return motLuaChonF(q, (o) => trongNgoac(o).every((w) => DUA_DAY.includes(w))); } },
   { has: "bị bom ba đơn liền", right: (q) => motLuaChon(q, /^Biệt ngữ/) },
-  { has: "Có hai cách giới thiệu cùng một chiếc áo", right: (q) => { const [moi, bien] = trongNgoac(q.q); assert.ok(khauNgu(moi).length >= 1 && khauNgu(bien).length === 0); return tf(q, [[/mời «sờ thử» được/, () => /em ơi/.test(moi) && /[Ss]ờ thử/.test(moi)], [/vẫn có ích lúc cô bán hàng đi vắng/, () => /Áo vải lanh/.test(bien) && /Giá: 250 000 đồng/.test(bien)],
-    [/lược bớt chữ mà người mua vẫn hiểu/, () => /Ba trăm/.test(moi) && /hai trăm rưởi/.test(moi) && !/nghìn|đồng/.test(moi) && /250 000 đồng/.test(bien)], [/chỉ cần chép nguyên lời mời/, () => /áo/i.test(moi)]]); } },
+  { has: "Có hai cách giới thiệu cùng một chiếc áo", right: (q) => { const [moi, bien] = trongNgoac(q.q); assert.ok(khauNgu(moi).length >= 1 && khauNgu(bien).length === 0); return tf(q, [[/mời «sờ thử» được/, () => /em ơi/.test(moi) && /[Ss]ờ thử/.test(moi)], [/vẫn có ích lúc cô bán hàng đi vắng/, () => /Áo vải lanh/.test(bien) && /Giá: 300 000 đồng/.test(bien)],
+    [/lược bớt chữ mà người mua vẫn hiểu/, () => /Ba trăm/.test(moi) && /hai trăm rưởi/.test(moi) && !/nghìn|đồng/.test(moi) && /300 000 đồng/.test(bien)], [/chỉ cần chép nguyên lời mời/, () => /áo/i.test(moi)]]); } },
   { has: "Khi in lời chào này vào kỉ yếu của trường", right: (q) => { const g = /\(([^)]+)\)/.exec(q.q)[1]; assert.ok(!/[«»]/.test(g) && trongNgoac(q.q)[0].includes("(" + g + ")"), "ghi chú nằm trong ngoặc đơn"); return motLuaChonF(q, (o) => trongNgoac(o)[0] === g); } },
   { has: "Tâm định gửi thư điện tử hỏi cô chủ nhiệm", right: (q) => motLuaChonF(q, (o) => /^Thưa cô/.test(o) && /em là Tâm/.test(o) && /hạn nộp/.test(o)) },
   { has: "mặt đối mặt mà không có ở một bức thư tay", right: (q) => motLuaChon(q, /hỏi lại được ngay$/) },
@@ -230,11 +230,11 @@ const CHECKS = [
   { has: "Đường về ngoại dài đúng bằng một bài hát của ba", right: (q) => motLuaChon(q, /^Vui quá nên thấy đường ngắn/) },
   { has: "Bốn bạn bình về bốn câu văn", right: (q) => tf(q, [[/^«Mưa to nên sân trường khô ráo\.» \(bản tin của lớp\)/, (o) => !/bản tin hay hơn/.test(o)], [/^«Chiếc cặp cũ còn thở mùi phấn trắng\.»/, (o) => /vẫn sống/.test(o)], [/^«Im\. Chỉ còn tiếng lá\.»/, (o) => tieng(trongNgoac(o)[0].split(".")[0]).length === 1 && /quãng lặng/.test(o)],
     [/^«Ngoài sân, nắng đã lên\.»/, (o) => !/là sai trật tự/.test(o)]]) },
-  { has: "Trăng nằm sóng soải trên cành liễu", right: (q) => motLuaChon(q, /của con người$/) },
+  { has: "Trăng nằm sóng soải trên cành liễu", right: (q) => motLuaChon(q, /^Một con người nằm duỗi dài$/) },
   { has: "ba câu có chỗ ghép từ khác lạ", right: (q) => { GHEP_LA.forEach((re) => assert.equal(q.o.filter((o) => re.test(o)).length, 1)); return motLuaChonF(q, (o) => !GHEP_LA.some((re) => re.test(o))); } },
   { has: "dùng «ủ» theo một nét nghĩa mới", right: (q) => { assert.ok(q.o.every((o) => coTu(o, "ủ"))); return motLuaChonF(q, (o) => !U_THAT.some((w) => o.includes("ủ " + w) || o.includes("ủ mẻ " + w))); } },
   { has: "Gầy lắm, đôi vai mẹ", right: (q) => { assert.ok(cungTieng(trongNgoac(q.q)[0], trongNgoac(q.x)[0]) && /^Gầy lắm, đôi vai mẹ\.$/.test(trongNgoac(q.q)[0])); return motLuaChon(q, /^Vẻ gầy bật ra trước/); } },
-  { has: "Bữa cơm tất niên đủ mặt cả nhà", right: (q) => { assert.ok(/\(chỉ chiếc ghế của ông để trống\)/.test(q.q)); return motLuaChon(q, /^Nói thật khẽ nỗi vắng ông/); } },
+  { has: "Bữa cơm tất niên đủ mặt cả nhà", right: (q) => { assert.ok(/\(chỉ chiếc ghế của ông để trống\)/.test(q.q)); return motLuaChon(q, /^Nhắc thật khẽ rằng nhà thiếu ông/); } },
   { has: "Bà đi rồi vườn vẫn xanh", right: (q) => { q.o.forEach((o) => assert.ok(cungTieng(o.replace(/\//g, " "), "bà đi rồi vườn vẫn xanh"), "cùng sáu tiếng: " + o)); return motLuaChonF(q, (o) => /rồi\. \/ /.test(o) && o.split(" / ").length === 3); } },
 ];
 
@@ -318,11 +318,11 @@ viet.forEach((q) => {
 });
 const KIEU = [[S.de1, /CHIẾC GHẾ NHỰA XANH \(người soạn viết\)/], [S.de2, /CÁI CÂN CỦA MẸ \(người soạn viết\)/], [S.pool, /chọn một bài thơ ngắn chưa học trên lớp/]];
 assert.equal(viet.length, KIEU.length, "ba câu Viết"); KIEU.forEach(([id, re]) => assert.ok(re.test(viet.find((q) => q.src === id).q), `câu Viết của ${id}: ${re}`));
-// «Chiếc ghế nhựa xanh»: truyện mở và kết ở «sáng nay», chuyện ba năm trước ở giữa; dàn ý, thang chấm nói đúng trật tự ấy và chữ trích có trong truyện
+// «Chiếc ghế nhựa xanh»: truyện mở và kết ở «sáng nay», chuyện năm năm trước ở giữa; dàn ý, thang chấm nói đúng trật tự ấy và chữ trích có trong truyện
 {
   const g = viet.find((q) => q.src === S.de1), t = g.q.slice(g.q.indexOf("CHIẾC GHẾ")), c = viet.find((q) => q.src === S.de2), th = c.q.slice(c.q.indexOf("CÁI CÂN"));
-  assert.ok(/^Sáng nay/m.test(t) && thuTu(t, "Sáng nay người ta mang", "Ba năm trước", "Từ đó chiếc ghế ở lại bến", "Sáng nay, hai người thợ"), "trật tự kể của truyện");
-  assert.ok(/bắt đầu từ hiện tại, ngược về ba năm trước rồi quay lại/.test(g.rubric.map((r) => r.c).join(" ")));
+  assert.ok(/^Sáng nay/m.test(t) && thuTu(t, "Sáng nay người ta mang", "Năm năm trước", "Từ đó chiếc ghế ở lại bến", "Sáng nay, hai người thợ"), "trật tự kể của truyện");
+  assert.ok(/bắt đầu từ hiện tại, ngược về năm năm trước rồi quay lại/.test(g.rubric.map((r) => r.c).join(" ")));
   [[g, t], [c, th]].forEach(([q, vb]) => trongNgoac([q.x].concat(q.rubric.map((r) => r.c)).join(" ")).filter((x) => tieng(x).length > 1 && !/^chiếc ghế$/.test(x)).forEach((x) => x.split(" / ").forEach((y) => assert.ok(vb.toLowerCase().replace(/\n/g, " ").includes(y.toLowerCase().trim()), `${ten.get(q)}: chữ trích «${y}» không có trong văn bản`))));
 }
 // note (X86, 16/12/2026): phạm vi, nhắc trường kiểm tra cả Bài 3 và trường kiểm tra khác; không số câu từng mức, không «Có lời giải từng câu», không câu về đề chung của Sở
