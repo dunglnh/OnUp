@@ -3467,6 +3467,12 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 11 tập một, Bài 1–17; Phiên N11-ck1-toan). Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 9 chủ đề (Bài 1–2; 3–4; 5–7; 8–9; 10; 11–12; 13–14; 15–16; 17): Chương I–III 10 câu, trọng tâm Chương IV, V 15 câu. Chữ chủ đề của Chương I–III để kho giữa kì I lớp 11 dùng lại. */
   { id: "toan11-ck1-de1", title: "Toán 11 · Cuối kì I · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
   { id: "toan11-ck1-de2", title: "Toán 11 · Cuối kì I · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-gk1-de1", title: "Toán 11 · Giữa kì I · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-gk1-de2", title: "Toán 11 · Giữa kì I · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
+  { id: "toan11-gk1-ngau-nhien", title: "Toán 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
+    pool: { from: ["toan11-gk1-de1", "toan11-gk1-de2"], matrix: {
+      "Giá trị lượng giác của góc lượng giác. Công thức lượng giác": [2, 2, 1], "Hàm số lượng giác. Phương trình lượng giác cơ bản": [3, 2, 2],
+      "Dãy số. Cấp số cộng và cấp số nhân": [3, 2, 3], "Mẫu số liệu ghép nhóm. Các số đặc trưng đo xu thế trung tâm": [2, 2, 1] } } },
   { id: "toan11-ck1-ngau-nhien", title: "Toán 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
     pool: { from: ["toan11-ck1-de1", "toan11-ck1-de2"], matrix: {
       "Giá trị lượng giác của góc lượng giác. Công thức lượng giác": [1, 1, 0], "Hàm số lượng giác. Phương trình lượng giác cơ bản": [1, 1, 1],
@@ -4388,9 +4394,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Khoảng cách", 14, "gk2 ck2"], ["Thể tích", 16, "gk2 ck2"], ["Biến cố hợp, biến cố giao, biến cố độc lập", 10, "ck2"],
     ["Công thức cộng xác suất", 10, "ck2"], ["Công thức nhân xác suất cho hai biến cố độc lập", 10, "ck2"],
     ["Định nghĩa và ý nghĩa của đạo hàm", 10, "ck2"], ["Các quy tắc tính đạo hàm", 12, "ck2"], ["Đạo hàm cấp hai", 10, "ck2"],
-    ["Giá trị lượng giác của góc lượng giác. Công thức lượng giác", 10, "ck1"],
-    ["Hàm số lượng giác. Phương trình lượng giác cơ bản", 12, "ck1"], ["Dãy số. Cấp số cộng và cấp số nhân", 11, "ck1"],
-    ["Mẫu số liệu ghép nhóm. Các số đặc trưng đo xu thế trung tâm", 10, "ck1"], ["Đường thẳng và mặt phẳng trong không gian", 10, "ck1"],
+    ["Giá trị lượng giác của góc lượng giác. Công thức lượng giác", 25, "gk1 ck1"],
+    ["Hàm số lượng giác. Phương trình lượng giác cơ bản", 32, "gk1 ck1"], ["Dãy số. Cấp số cộng và cấp số nhân", 34, "gk1 ck1"],
+    ["Mẫu số liệu ghép nhóm. Các số đặc trưng đo xu thế trung tâm", 25, "gk1 ck1"], ["Đường thẳng và mặt phẳng trong không gian", 10, "ck1"],
     ["Hai đường thẳng song song. Đường thẳng và mặt phẳng song song", 10, "ck1"], ["Hai mặt phẳng song song. Phép chiếu song song", 11, "ck1"],
     ["Giới hạn của dãy số. Giới hạn của hàm số", 13, "ck1"], ["Hàm số liên tục", 11, "ck1"]
   ],
