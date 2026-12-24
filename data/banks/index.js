@@ -3348,6 +3348,12 @@ window.ONTAP_SEED_BANKS = [
       "Lịch sử và Sử học. Vai trò của Sử học": [2, 2, 1], "Một số nền văn minh phương Đông thời cổ – trung đại": [2, 2, 2],
       "Một số nền văn minh phương Tây thời cổ – trung đại": [2, 2, 1], "Các cuộc cách mạng công nghiệp thời cận đại": [2, 1, 2],
       "Các cuộc cách mạng công nghiệp thời hiện đại": [2, 1, 1] } } },
+  /* Lịch sử 10 · Kiểm tra giữa học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 1–4) */
+  { id: "lichsu10-gk1-de1", title: "Lịch sử 10 · Giữa kì I · Đề 1", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
+  { id: "lichsu10-gk1-de2", title: "Lịch sử 10 · Giữa kì I · Đề 2", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js" },
+  { id: "lichsu10-gk1-ngau-nhien", title: "Lịch sử 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js",
+    pool: { from: ["lichsu10-gk1-de1", "lichsu10-gk1-de2"], matrix: {
+      "Lịch sử và Sử học. Vai trò của Sử học": [6, 4, 4], "Một số nền văn minh phương Đông thời cổ – trung đại": [4, 4, 3] } } },
   { id: "lichsu10-ck2-ngau-nhien", title: "Lịch sử 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Lịch sử", minutes: 45, n: 25, file: "10-lichsu.js",
     pool: { from: ["lichsu10-ck2-de1", "lichsu10-ck2-de2"], matrix: {
       "Văn minh Đông Nam Á thời cổ – trung đại": [1, 0, 0], "Văn minh Văn Lang – Âu Lạc": [1, 0, 1], "Văn minh Chăm-pa": [0, 1, 0],
@@ -3368,6 +3374,12 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["diali10-ck1-de1", "diali10-ck1-de2"], matrix: {
       "Môn Địa lí với định hướng nghề nghiệp. Sử dụng bản đồ": [1, 1, 1], "Trái Đất": [1, 1, 1], "Thạch quyển": [1, 1, 1], "Khí quyển": [2, 2, 2],
       "Thuỷ quyển": [2, 2, 1], "Sinh quyển": [3, 1, 1] } } },
+  /* Địa lí 10 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1–9 trừ bài thực hành) */
+  { id: "diali10-gk1-de1", title: "Địa lí 10 · Giữa kì I · Đề 1", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-gk1-de2", title: "Địa lí 10 · Giữa kì I · Đề 2", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js" },
+  { id: "diali10-gk1-ngau-nhien", title: "Địa lí 10 · Giữa kì I · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
+    pool: { from: ["diali10-gk1-de1", "diali10-gk1-de2"], matrix: {
+      "Môn Địa lí với định hướng nghề nghiệp. Sử dụng bản đồ": [3, 2, 1], "Trái Đất": [2, 2, 3], "Thạch quyển": [3, 2, 1], "Khí quyển": [2, 2, 2] } } },
   { id: "diali10-ck2-ngau-nhien", title: "Địa lí 10 · Cuối năm · Đề ngẫu nhiên", grade: 10, subject: "Địa lí", minutes: 45, n: 25, file: "10-diali.js",
     pool: { from: ["diali10-ck2-de1", "diali10-ck2-de2"], matrix: {
       "Địa lí dân cư": [1, 1, 0], "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [0, 0, 1],
@@ -4209,8 +4221,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", 14, "gk2 ck2"],
     ["Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", 19, "gk2 ck2"], ["Địa lí ngành công nghiệp", 12, "ck2"],
     ["Địa lí ngành dịch vụ", 14, "ck2"], ["Phát triển bền vững và tăng trưởng xanh", 10, "ck2"],
-    ["Môn Địa lí với định hướng nghề nghiệp. Sử dụng bản đồ", 10, "ck1"], ["Trái Đất", 10, "ck1"], ["Thạch quyển", 10, "ck1"],
-    ["Khí quyển", 12, "ck1"], ["Thuỷ quyển", 10, "ck1"], ["Sinh quyển", 10, "ck1"]
+    ["Môn Địa lí với định hướng nghề nghiệp. Sử dụng bản đồ", 22, "gk1 ck1"], ["Trái Đất", 23, "gk1 ck1"], ["Thạch quyển", 22, "gk1 ck1"],
+    ["Khí quyển", 23, "gk1 ck1"], ["Thuỷ quyển", 10, "ck1"], ["Sinh quyển", 10, "ck1"]
   ],
   "10-hoahoc.js": [
     ["Số oxi hoá", 14, "gk2 ck2"], ["Phản ứng oxi hoá – khử", 18, "gk2 ck2"], ["Phản ứng toả nhiệt, phản ứng thu nhiệt", 16, "gk2 ck2"],
@@ -4233,7 +4245,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Văn minh Đông Nam Á thời cổ – trung đại", 16, "gk2 ck2"], ["Văn minh Văn Lang – Âu Lạc", 15, "gk2 ck2"],
     ["Văn minh Chăm-pa", 14, "gk2 ck2"], ["Văn minh Phù Nam", 14, "gk2 ck2"], ["Văn minh Đại Việt", 16, "ck2"],
     ["Các dân tộc Việt Nam. Đời sống vật chất và tinh thần", 11, "ck2"], ["Khối đại đoàn kết dân tộc trong lịch sử Việt Nam", 12, "ck2"],
-    ["Lịch sử và Sử học. Vai trò của Sử học", 13, "ck1"], ["Một số nền văn minh phương Đông thời cổ – trung đại", 14, "ck1"],
+    ["Lịch sử và Sử học. Vai trò của Sử học", 40, "gk1 ck1"], ["Một số nền văn minh phương Đông thời cổ – trung đại", 35, "gk1 ck1"],
     ["Một số nền văn minh phương Tây thời cổ – trung đại", 12, "ck1"], ["Các cuộc cách mạng công nghiệp thời cận đại", 12, "ck1"],
     ["Các cuộc cách mạng công nghiệp thời hiện đại", 11, "ck1"]
   ],
