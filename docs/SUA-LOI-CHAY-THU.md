@@ -1,6 +1,6 @@
 # Sửa lỗi cơ bản sau khi dùng thử (16/10/2026)
 
-Bốn phiên sửa đầu (9a, 9b, 9c: L1–L14, PR #21, #22, #23; 9d: L15–L19, lỗi phát sinh khi rà soát lại ngày 17/10, PR #29) đã gộp vào `main`; ảnh 360px sau Phiên 9b: [hinh-360/](hinh-360/). Lần rà soát thứ ba (18/10/2026, sau Phiên K3) tìm thêm L20–L26 (nhóm E, Phiên 9e, TA1, TA2); trong đó L21 là yêu cầu của chủ app: **đề môn Tiếng Anh của mọi khối phải 100% tiếng Anh**. Góp ý chạy thử ngày 19/10/2026: L27 (nhóm F, Phiên 9f). Rà lời giao việc N2–N12 cùng ngày: L28 (kiểm thử hỏng theo ngày chạy), L29–L31 (ô nhập số trên điện thoại) (nhóm G, Phiên 9g, 9h). Kiểm thử định kì ngày 20/10/2026, sau Phiên 9g, 9h: L32 (gõ phân số, hỗn số có khoảng trắng), L33 (câu điền về số âm lộ dấu của đáp án) (nhóm H, Phiên 9i; L33 sửa trong Phiên N4). Chủ app báo ngày 21/10/2026, sau Phiên 9i: L34 (câu điền đáp án phân số, gõ kèm đơn vị bị chấm sai) (nhóm I, Phiên 9j); sau Phiên 9j: L35 (câu điền đáp án phân số âm viết bằng dấu trừ chữ in) (nhóm J, Phiên 9k); bài ôn KHTN giữa kì I lớp 6 đánh số bài theo bộ sách khác: L36 (nhóm K, Phiên 9l). Phiên N24b ghi ngày 21/10/2026 (PO ghi mã): đề và bài ôn Ngữ văn 6 còn câu về hai văn bản sách in năm 2026 đã thay: L37 (nhóm L, Phiên 9m). Phiên DS1 dò bài ôn giữa kì I lớp 4, 6 với sách in năm 2026 ngày 23/10/2026: L40, L41 (bài ôn lớp 4), L42 (phần Toán của bài ôn lớp 6) (nhóm N, Phiên 9p, 9q). Các nhóm sau (O đến AC) ở mục 1. Trạng thái và việc còn chờ (bố mẹ thử L17 và L29–L31 trên iPhone thật) chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). File này giữ phần mô tả lỗi, cách sửa và lời giao việc (mục 3).
+Bốn phiên sửa đầu (9a, 9b, 9c: L1–L14, PR #21, #22, #23; 9d: L15–L19, lỗi phát sinh khi rà soát lại ngày 17/10, PR #29) đã gộp vào `main`; ảnh 360px sau Phiên 9b: [hinh-360/](hinh-360/). Lần rà soát thứ ba (18/10/2026, sau Phiên K3) tìm thêm L20–L26 (nhóm E, Phiên 9e, TA1, TA2); trong đó L21 là yêu cầu của chủ app: **đề môn Tiếng Anh của mọi khối phải 100% tiếng Anh**. Góp ý chạy thử ngày 19/10/2026: L27 (nhóm F, Phiên 9f). Rà lời giao việc N2–N12 cùng ngày: L28 (kiểm thử hỏng theo ngày chạy), L29–L31 (ô nhập số trên điện thoại) (nhóm G, Phiên 9g, 9h). Kiểm thử định kì ngày 20/10/2026, sau Phiên 9g, 9h: L32 (gõ phân số, hỗn số có khoảng trắng), L33 (câu điền về số âm lộ dấu của đáp án) (nhóm H, Phiên 9i; L33 sửa trong Phiên N4). Chủ app báo ngày 21/10/2026, sau Phiên 9i: L34 (câu điền đáp án phân số, gõ kèm đơn vị bị chấm sai) (nhóm I, Phiên 9j); sau Phiên 9j: L35 (câu điền đáp án phân số âm viết bằng dấu trừ chữ in) (nhóm J, Phiên 9k); bài ôn KHTN giữa kì I lớp 6 đánh số bài theo bộ sách khác: L36 (nhóm K, Phiên 9l). Phiên N24b ghi ngày 21/10/2026 (PO ghi mã): đề và bài ôn Ngữ văn 6 còn câu về hai văn bản sách in năm 2026 đã thay: L37 (nhóm L, Phiên 9m). Phiên DS1 dò bài ôn giữa kì I lớp 4, 6 với sách in năm 2026 ngày 23/10/2026: L40, L41 (bài ôn lớp 4), L42 (phần Toán của bài ôn lớp 6) (nhóm N, Phiên 9p, 9q). Các nhóm sau (O đến AE) ở mục 1. Trạng thái và việc còn chờ (bố mẹ thử L17 và L29–L31 trên iPhone thật) chỉ ghi ở [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). File này giữ phần mô tả lỗi, cách sửa và lời giao việc (mục 3).
 
 **Cách đã thử:** chạy mã nhánh `main` (commit `5866b72`, giống bản đang đăng trên GitHub Pages) bằng Chromium tự động, màn hình điện thoại 360×740, rồi thêm chế độ tối và màn hình 1280px. Đi hết các luồng:
 - thiết lập lần đầu và các tab quản trị;
@@ -704,6 +704,26 @@ Lượt PO tự chạy ngày 24/12/2026 đọc “Chỗ chủ app nên xem” c�
 - a) `node tests/tim.js "<cụm chữ>" --kho <tên>`: tên không khớp kho nào vẫn in “Kho: 0 chỗ”, như đã tìm mà không thấy (PR #523). PO thử `--kho khongco.js`: in “Kho: 0 chỗ”.
 - b) `tests/soat-nhap.js` không báo khi một dòng của đoạn đọc mới trùng đoạn đọc của kho khác cùng môn; chỉ script của môn (`tests/van10-ck1.js`) báo, nên phải chạy hết `tests/chay-mon.js` mới biết (PR #524).
 - c) `tests/chay-mon.js` chậm dần theo số đề: năm script `tests/tin-congnghe10-gk2.js`, `tests/tin-congnghe10-ck2.js`, `tests/tin-congnghe11-gk2.js`, `tests/tin-congnghe11-ck2.js`, `tests/toan7-ck1.js` còn tra từng chuỗi 8 từ bằng `includes` trên mọi câu của kho khác, mỗi script khoảng 2 phút (PR #519; mục 3 của tests/README.md dặn dùng `traChu` hay `timChuoi`).
+
+### Nhóm AE · Chủ app giao ngày 24/12 (Phiên 9ak, 9ai)
+
+Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đồ tròn tô hai màu gần trùng) và giao PO ghi lỗi; cùng ngày hỏi vì sao cứ bị nhắc điền `contactUrl`. PO vẽ lại cả 1 472 hình của đề có sẵn trên `main` commit `7c73e63`, đo màu bằng code (ΔE là độ khác nhau của hai màu, CIE76: số càng nhỏ càng giống) và xem ảnh ở hai giao diện.
+
+**L70. Biểu đồ nhiều phần tô màu gần như trùng nhau. Vừa.**
+- Hiện tượng: 48 biểu đồ có hai phần khó phân biệt bằng mắt. Phần nào của ai chỉ biết qua màu ở chú giải, mà câu hỏi hỏi đúng điều đó, nên con đoán. Gồm 34 biểu đồ tròn (lớp 5: 12, lớp 7: 5, lớp 8: 2, lớp 9: 8, lớp 12: 7) và 14 biểu đồ cột, miền Địa lí 10, 12. PR #474 đếm 33 biểu đồ tròn, thiếu `toan9-vao10-de9` câu 7.
+- Đo ở giao diện sáng: `acc-soft` cạnh `ok-soft` (44 hình) ΔE 7,1, tương phản 1,06:1; `ok-soft` cạnh `bad-soft` 13,8 (2 hình); `ok-soft` cạnh `sun-soft` 17,9 (1 hình). Ở giao diện tối: `bad-soft` cạnh `sun-soft` 13,8 (1 hình).
+- Mắt mù màu đỏ – lục: 5 biểu đồ tròn lớp 10, 11 tô `ok` với `bad` (bộ màu RS10) chỉ còn ΔE 6,7.
+- Nguyên nhân: Phiên UI3 đổi màu chính sang Cổ vịt, `acc-soft` từ xanh lam nhạt thành xanh cổ vịt nhạt, gần xanh lá của `ok-soft` (ΔE từ 15,7 xuống 7,1). Kiểm tra phần tô của L51 chỉ xét hình chia phần, không xét biểu đồ.
+
+**L71. Hai biểu đồ cột có cột đè lên nhau, che số. Vừa.**
+- `diali12-gk1-de2` câu 21: cột của năm sau che một phần số 105, 140, 176 của năm trước. `diali12-gk1-de1` câu 25: cột đè nhau, số 372, 445, 520 nằm trên cột khác.
+- Nguyên nhân: mỗi nhóm hai cột rộng 72 đơn vị, mà hai nhóm chỉ cách nhau 63. Bước L48 của `tests/e2e.js` chỉ dò chữ đè chữ. PO dò cả kho: chỉ hai hình này (`tin7-gk2-de1` câu 22 che chữ là chủ ý của câu hỏi).
+
+**L72. Dòng “Quên mật khẩu?” không có chỗ bấm để liên hệ. Vừa.**
+- Hiện tượng: ở màn đăng nhập của trang thật, dòng “Quên mật khẩu?”, “Cần mở khóa?” chỉ có chữ “Liên hệ người cấp tài khoản.”, không bấm được, không nói liên hệ ở đâu.
+- Nguyên nhân: `js/config.js` có hai ô liên hệ. `signupUrl` (thẻ “Chưa có tài khoản?”) đã có link Telegram. `contactUrl` (hai dòng trên và nút “Chép để gửi” câu bị báo) còn trống. Thẻ “Chưa có tài khoản?” thiếu link thì lấy `contactUrl`, chiều ngược lại thì không.
+- Vì sao chủ app chưa tự điền được: điền vào thì `tests/e2e.js` báo lỗi, vì bước R1 đòi `js/config.js` thật không có `contactUrl`.
+- PO chọn: Phiên 9ai điền đúng link Telegram đã công khai ở `signupUrl` và sửa kiểm thử. Chủ app không phải điền; muốn dùng Zalo hay số điện thoại thì nhắn PO trước khi Merge.
 
 ---
 
@@ -1686,10 +1706,25 @@ Xong khi:
 
 **L68 · Lời giải tự luận không lặp nhãn.** Sửa `js/quiz.js`, `tests/`, tài liệu; chủ app Merge. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng ngay trước K6). Tóm tắt: lời giải đã tự mở đầu bằng nhãn (“Gợi ý:”, “Bài gợi ý:”, “Dàn ý gợi ý:”…) thì app không thêm “Gợi ý:” ở ba chỗ còn lại, dùng chung một hàm với màn xem trước; không sửa chữ lời giải trong `data/banks/`.
 
+**L72 · Link liên hệ.** Làm cùng phiên vì cũng sửa `js/`: điền `contactText`, `contactUrl` trong `js/config.js`; `LOCAL_CONFIG` của `tests/e2e.js` đặt hai khóa đó về giá trị cố định, để kiểm thử không phụ thuộc cấu hình thật.
+
 ### Phiên 9aj
 
 **L69 · Công cụ làm đề.** Chỉ sửa `tests/`, tài liệu. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng trước 9ac); lượt tự chạy làm và tự gộp như phiên làm đề.
 
+### Phiên 9ak
+
+Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng sau 9ac); lượt tự chạy làm và tự gộp như phiên làm đề.
+
+**L70 · Màu của biểu đồ.** Bộ màu chung ở mục 3.2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Màu của biểu đồ nhiều phần”. PO đã thử trên tám hình: hai phần bất kì khác nhau ΔE từ 22 (mắt thường), từ 18 (giả lập mù màu đỏ – lục), chữ số trên phần tô từ 4,5:1, ở cả hai giao diện.
+- Đổi ở cả phần vẽ và ô chú giải: `ok-soft` thành `ok` với `fill-opacity="0.45"`; `moc-soft` thành `moc` với `fill-opacity="0.45"`; `bad-soft` thành `moc` 0,45, hình không có `ok` thì thành `ok` 0,45. `acc-soft`, `sun-soft` giữ nguyên, nên script đọc cột `acc-soft` không phải sửa.
+- 48 hình: `toan5-ck2-de1` câu 21–23; `toan5-ck2-de2` câu 21–23; `toan5-ck2-ngau-nhien` câu riêng 41–46; `toan7-ck1-de1` câu 24; `toan7-ck1-de2` câu 24; `toan7-ck1-ngau-nhien` câu riêng 47, 48; `lsdl7-ck1-de2` câu 14; `toan8-ck1-de2` câu 24; `lsdl8-gk2-de1` câu 20; `toan9-ck2-de1` câu 9; `toan9-ck2-de2` câu 7; `toan9-ck2-ngau-nhien` câu riêng 17; `toan9-vao10-de4` đoạn `bai3`; `toan9-vao10-de9` câu 7; `lsdl9-gk1-de1` câu 25; `lsdl9-ck1-de1` câu 15; `lsdl9-gk2-de1` câu 24; `diali10-gk2-de1` câu 25; `diali12-gk1-de1` câu 21, 25; `diali12-gk1-de2` câu 21; `diali12-ck1-de1` câu 9, 12, 15; `diali12-gk2-de1` câu 17, 25; `diali12-gk2-de2` câu 13; `diali12-ck2-de2` câu 15, 21; `diali12-tn-de1` câu 17; `diali12-tn-de2` câu 17, 22; `diali12-tn-de4` câu 16, 17, 22; `diali12-tn-de6` câu 17; `diali12-tn-de8` câu 17, 20. Không câu nào nhắc tên màu.
+- 5 hình đổi `bad` thành `moc`: `van10-ck2-de1` câu 22; `van10-ck2-ngau-nhien` đoạn `khao-sat-doc` và câu riêng 22; `van11-ck2-de2` câu 22; `van11-ck2-ngau-nhien` câu riêng 15.
+
+**L71 · Cột không đè nhau.** Cột rộng 26, hai cột của một nhóm cách nhau 2, hai nhóm cách nhau từ 8 đơn vị; số ở đỉnh cột nằm trọn trên cột của nó.
+
+**Kiểm tra mới.** `tests/kiem-tra-de.js`: trong một hình, các màu của ô chú giải và của hình quạt cùng tâm khác nhau từng đôi ΔE từ 18 (mắt thường), từ 14 (giả lập mù màu đỏ, mù màu lục), ở cả hai giao diện. Bước L48 của `tests/e2e.js`: thêm chữ bị khung tô vẽ sau che, cột cùng chân đè nhau.
+
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519). Phiên chờ làm: 9aj (L69), 9ac (L56, L57), 9ai (L68), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L70) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519). Phiên chờ làm: 9aj (L69), 9ac (L56, L57), 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
