@@ -166,6 +166,29 @@ function chonDe(chon, ds) {
   return theoFile.length ? theoFile : ds.filter((b) => b.id.startsWith(chon));
 }
 const fileCauHoi = () => fs.readdirSync(path.join(ROOT, "data/banks")).filter((f) => f !== "index.js" && f.endsWith(".js"));
+// tên gõ sai: vài tên gần đúng nhất. ds: [[tên, cách gọi khác của tên đó, …], …]; độ giống là phần chung của các cặp hai kí tự liền nhau (bỏ dấu,
+// bỏ ngăn cách, mảnh chữ đứng trước mảnh số), lấy cách gọi giống nhất, nên “su12”, “lich-su-12”, “lichsu12.js” đều gần “12-lichsu.js”
+const capKiTu = (s) => {
+  const m = boDau(String(s).replace(/\.js$/, "")).match(/[a-z]+|\d+/g) || [], so = (x) => /\d/.test(x), t = m.filter((x) => !so(x)).concat(m.filter(so)).join(""), r = [];
+  for (let i = 1; i < t.length; i++) r.push(t[i - 1] + t[i]);
+  return r;
+};
+function tenGan(ten, ds, n) {
+  const a = capKiTu(ten), diem = new Map();
+  const giong = (t) => { const b = capKiTu(t), con = b.slice(); let chung = 0; a.forEach((c) => { const i = con.indexOf(c); if (i >= 0) { con.splice(i, 1); chung++; } }); return (2 * chung) / Math.max(1, a.length + b.length); };
+  const so = (t) => String(t).match(/\d+/g) || [], cungSo = (t) => so(ten).some((x) => so(t).includes(x)); // cùng số khối thì xếp trước
+  ds.forEach((cach) => { if (!diem.has(cach[0])) diem.set(cach[0], Math.max(...cach.map(giong)) + (cungSo(cach[0]) ? 0.1 : 0)); });
+  const nhat = Math.max(0, ...diem.values());
+  return [...diem].filter(([, d]) => d >= 0.5 && d > nhat - 0.25).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, n || 5).map(([t]) => t);
+}
+// lời báo khi tên kho không khớp đề nào, tên cuốn sách không khớp cuốn nào (chonDe, cacCuon trả về rỗng), kèm vài tên gần đúng: công cụ tìm phải
+// báo rõ rồi dừng, không in “0 chỗ” như đã tìm mà không thấy (Phiên 9aj, L69)
+const ganDung = (ds) => (ds.length ? " Gần đúng: " + ds.join(", ") + "." : "");
+const baoKho = (ten) => `Không có kho nào tên “${ten}” (tên file trong data/banks/ hay tiền tố mã đề).` + ganDung(tenGan(ten, kho().flatMap((b) => {
+  const mon = b.subject + " " + b.grade, ki = kiCua(b.id);
+  return [[b.file, mon], [ki, mon + " " + ki.split("-").pop()]];
+})));
+const baoCuon = (ten) => `Không có cuốn sách nào tên “${ten}” (một phần đường dẫn trong OnUp-Book).` + ganDung(tenGan(ten, cacCuon().map((c) => [c.id, c.id.split("/")[1]])));
 
 /* ---------- sách ---------- */
 const coSach = () => fs.existsSync(BOOK);
@@ -287,12 +310,48 @@ function docKhoi() { const ctx = require("vm").createContext({ window: {} }); ch
 function docLich() { const ctx = require("vm").createContext({ window: {} }); chayFile("data/calendar-2026-2027.js", ctx); return ctx.window.ONTAP_SEED_EVENTS || []; }
 // tiền tố chung của các đề cùng kì: "lichsu12-tn-de8" → "lichsu12-tn", "toan4-ck1-ngau-nhien" → "toan4-ck1"
 const kiCua = (id) => String(id).replace(/-(de\d+|ngau-nhien)$/, "");
-// các script môn có bước so chuỗi 8 từ của kho mình với câu của mọi kho khác: [{ f: tên file, src, giu: [tiền tố mã đề của các kho script giữ] }];
-// kho script giữ suy từ tên file: "lsdl-gdcd9-ck1.js" → "lsdl9-ck1", "gdcd9-ck1" (công cụ tests/soat-nhap.js không có đuôi khối, kì nên không tính)
+/* Bước “đoạn đọc dùng lại câu văn” của script Ngữ văn 7–12, Tiếng Anh 9 giữa kì I: ngoài chuỗi 8 từ, script cắt đoạn đọc của kho mình thành từng
+   dòng, từng câu văn rồi báo khi dòng đó có nguyên ở kho khác, dù dòng ngắn hơn 8 từ (như dòng ghi tên, năm sinh, năm mất của tác giả: PR #524,
+   L69). Cách cắt, chuẩn hoá, độ dài tối thiểu của dòng và kho nào đem so đọc ngay trong chữ của script, có hai cách viết:
+   - const cau = (t) => t.split(…).map(goc).filter((s) => s.length >= 12): so với từng dòng của đoạn đọc kho kia;
+   - String(ps.text).split(…).map(chuThuong).filter((c) => c.split(" ").length >= 5): tìm trong tên, chữ của đoạn đọc và chữ các câu của kho kia.
+   Kho kia là hàm lọc ở BANKS.filter(…) của bước đó; script lấy kho kia bằng mã đề (PSG1, PSG2) thì là các kì khác mà script ghi mã đề.
+   docSoDoan(src, giu) → null (script không có bước này), { loi } (có mà không đọc được: tests/thu-cong-cu.js báo) hoặc
+   { dong(chữ) → [dòng đã chuẩn hoá], chuan(chữ), caCau: tìm cả trong câu, khac(đề) → kho đó có đem so không }. */
+function docSoDoan(src, giu) {
+  const m = /assert[^\n]*đoạn[^\n"`]*dùng lại câu/.exec(src);
+  if (!m) return null;
+  const truoc = src.slice(0, src.indexOf("\n", m.index)), cuoi = (re) => [...truoc.matchAll(re)].pop(), tinh = (bieuThuc) => new Function("return " + bieuThuc)();
+  const loc = (i) => { let j = i, sau = 1; for (; j < src.length && sau; j++) sau += src[j] === "(" ? 1 : src[j] === ")" ? -1 : 0; return tinh(src.slice(i, j - 1)); }; // hàm trong BANKS.filter(…), bắt đầu ở vị trí i
+  const locCua = (ten) => { const x = cuoi(new RegExp("\\n\\s*const " + ten + " = BANKS\\.filter\\(", "g")); return loc(x.index + x[0].length); };
+  try {
+    const cau = cuoi(/\n\s*const cau = (\(t\) => [^\n]+);\n/g);
+    if (cau) {
+      const goc = tinh(cuoi(/\nconst goc = (\(s\) => [^\n]+);\n/g)[1]), cu = cuoi(/\n\s*const cu = new Set\(([^\n]*)/g), i = cu[0].indexOf("BANKS.filter("), ten = /^(\w+)\.flatMap/.exec(cu[1]);
+      const ki = [...src.matchAll(/"([a-z]+\d+-(?:gk1|ck1|gk2|ck2|vao10|tn))-(?:de\d+|ngau-nhien)"/g)].map((x) => x[1]).filter((k) => !giu.includes(k));
+      return { dong: new Function("goc", "return " + cau[1])(goc), chuan: goc, caCau: false,
+        khac: i >= 0 ? loc(cu.index + i + "BANKS.filter(".length) : ten ? locCua(ten[1]) : (b) => ki.includes(kiCua(b.id)) };
+    }
+    const cat = cuoi(/String\(ps\.text\)(\.split\([^\n]*?\.length >= \d+\))/g)[1], chuan = tinh(cuoi(/\nconst chuThuong = (\(s\) => [^\n]+);\n/g)[1]);
+    return { dong: new Function("chuThuong", "return (t) => String(t)" + cat)(chuan), chuan, caCau: true,
+      khac: locCua(cuoi(/\n\s*const \w+ = " " \+ (\w+)\.flatMap\(\(b\) => Object\.values\(b\.passages/g)[1]) };
+  } catch (e) { return { loi: String(e.message || e) }; }
+}
+// dòng của các đoạn đọc cac [{ text, … }] có nguyên trong các trường chữ truong [{ s, doan: trường này là chữ của một đoạn đọc, … }], so như
+// script (sd: kết quả của docSoDoan) → [{ dong: dòng đã chuẩn hoá, cua: đoạn đọc, o: trường có dòng đó }]
+function dongTrung(sd, cac, truong) {
+  if (!cac.length || !truong.length) return [];
+  const co = new Map(), T = sd.caCau ? truong.map((x) => " " + sd.chuan(x.s) + " ") : [];
+  if (!sd.caCau) truong.filter((x) => x.doan).forEach((x) => new Set(sd.dong(x.s)).forEach((l) => { if (!co.has(l)) co.set(l, []); co.get(l).push(x); }));
+  return cac.flatMap((d) => [...new Set(sd.dong(d.text))].flatMap((l) => (sd.caCau ? truong.filter((x, i) => T[i].includes(" " + l + " ")) : co.get(l) || []).map((x) => ({ dong: l, cua: d, o: x }))));
+}
+// các script môn có bước so chuỗi 8 từ của kho mình với câu của mọi kho khác: [{ f: tên file, src, giu: [tiền tố mã đề của các kho script giữ],
+// doan: bước so từng dòng của đoạn đọc (docSoDoan) }]; kho script giữ suy từ tên file: "lsdl-gdcd9-ck1.js" → "lsdl9-ck1", "gdcd9-ck1" (công cụ
+// tests/soat-nhap.js không có đuôi khối, kì nên không tính)
 function scriptSoKho() {
   return fs.readdirSync(__dirname).map((f) => ({ f, m: /^([a-z]+(?:-[a-z]+)*)(\d+)-([a-z0-9]+)\.js$/.exec(f) })).filter((s) => s.m)
     .map(({ f, m }) => ({ f, src: fs.readFileSync(path.join(__dirname, f), "utf8"), giu: m[1].split("-").map((mon) => mon + m[2] + "-" + m[3]) }))
-    .filter((s) => /chuỗi 8 từ trùng (câu của kho|đề) khác/.test(s.src));
+    .filter((s) => /chuỗi 8 từ trùng (câu của kho|đề) khác/.test(s.src)).map((s) => Object.assign(s, { doan: docSoDoan(s.src, s.giu) }));
 }
 
 /* ---------- đề nháp (tests/soat-nhap.js, tests/ghep-de.js; cách viết ở tests/README.md, mục 2) ----------
@@ -334,6 +393,6 @@ function docNhap(file) {
 
 module.exports = {
   ROOT, BOOK, DEM, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
-  truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi,
-  coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, tongMaTran, docNhap,
+  truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
+  coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, dongTrung, tongMaTran, docNhap,
 };

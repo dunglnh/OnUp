@@ -1,4 +1,4 @@
-/* Soát nhanh đề nháp trước khi ghép vào data/banks/ (tests/README.md, mục 1, 2). Chạy khoảng 5 giây, nên viết nháp, soát, sửa nhiều lượt
+/* Soát nhanh đề nháp trước khi ghép vào data/banks/ (tests/README.md, mục 1, 2). Chạy 8–10 giây, nên viết nháp, soát, sửa nhiều lượt
    rồi mới ghép (tests/ghep-de.js) và chạy script kiểm tra của môn (mất một đến vài phút mỗi lần).
    node tests/soat-nhap.js <nháp.js> [<nháp khác.js> …] [--mon tests/<script của môn>.js] [--sach <phần đường dẫn cuốn>]… [--khong-sach]
                            [--giu-nguyen-am] [--sach6] [--in-da-xem] [--het]
@@ -20,7 +20,8 @@
    3. Trùng kho: đáp án trùng câu cùng chủ đề, chuỗi 6 từ của đề bài trùng câu cùng file, chuỗi 8 từ trùng câu của mọi kho; Xem: cặp hai
       âm tiết chung với câu của kì khác cùng file.
    4. Kho khác: chuỗi 8 từ chung với câu của kho khác theo cách chuẩn hoá của script giữ kho đó (script đó sẽ báo lỗi; cụm bỏ qua và lời dặn
-      chuẩn của script đó không tính, tên đoạn đọc và chữ của đoạn là hai trường).
+      chuẩn của script đó không tính, tên đoạn đọc và chữ của đoạn là hai trường); một dòng, một câu văn của đoạn đọc trùng nguyên dòng với đoạn đọc (lớp
+      7, 8: cả câu) của kho khác, dù ngắn hơn 8 từ, khi script Ngữ văn 7–12, Tiếng Anh 9 giữa kì I có bước đó.
    5. Dò lộ đáp án: đáp án (chuỗi 3 từ, số) của mỗi câu có ở câu khác cùng đề (cả đoạn đọc, lời dặn) và ở câu cùng chủ đề trong cùng file
       (đề “Ôn chủ đề” rút chung), cả chiều ngược lại.
    6. Sách: chuỗi 8 từ trùng chữ OCR của sách ở ../OnUp-Book.
@@ -40,6 +41,8 @@ if (!dsNhap.length) {
   console.log("Cách dùng: node tests/soat-nhap.js <nháp.js> … [--mon tests/<script môn>.js] [--sach <cuốn>] [--khong-sach] [--giu-nguyen-am] [--sach6] [--het]");
   process.exit(0);
 }
+const sachSai = D.coSach() ? opt.sach.filter((x) => !D.cacCuon(x).length) : []; // tên cuốn sai thì dừng, không bỏ qua bước so với sách
+if (sachSai.length) { console.error(sachSai.map((x) => D.baoCuon(x)).join("\n")); process.exit(1); }
 const t0 = Date.now(), MAX = opt.het ? Infinity : 15;
 const NHAP = dsNhap.flatMap((f) => D.docNhap(f));
 const MA = new Set(NHAP.map((d) => d.muc.id));
@@ -152,7 +155,8 @@ DE_NHAP.forEach((b) => {
   Object.keys(ps).forEach((k) => {
     if (!dung.has(k)) L(`đoạn đọc “${k}” không có câu nào dùng`);
     if (!ps[k] || !(coChu(ps[k].text) || coChu(ps[k].svg))) L(`đoạn đọc “${k}” thiếu text`);
-    KHO.forEach((x) => { if (x.passages && x.passages[k] && x.file === b.file) L(`mã đoạn đọc “${k}” trùng đoạn của ${x.id}`); });
+    // đề ngẫu nhiên có sẵn gộp đoạn đọc của các đề trong from: soát riêng một đề cố định của kho thì không tính bản gộp đó
+    KHO.forEach((x) => { if (x.passages && x.passages[k] && x.file === b.file && !(x.pool && (x.pool.from || []).includes(b.id))) L(`mã đoạn đọc “${k}” trùng đoạn của ${x.id}`); });
   });
   // đề tính điểm (như soatDiem của tests/kiem-tra-de.js)
   if (b.pts) {
@@ -364,9 +368,10 @@ function nguonKho(tu, ds) {
    ghi lời báo khác (“chuỗi 8 từ trùng đề khác”) nên trước Phiên N8-gk2-lsdl-gdcd không được xét: câu Lịch sử 8 trùng chuỗi 8 từ với kho đó
    chỉ chay-mon.js bắt được. */
 let soScript = 0;
+const SCRIPT = D.scriptSoKho(), monTen = opt.mon ? path.basename(opt.mon) : null;
 {
-  const THU = path.join(D.ROOT, "tests"), monTen = opt.mon ? path.basename(opt.mon) : null;
-  const SC = D.scriptSoKho().filter((s) => s.f !== monTen);
+  const THU = path.join(D.ROOT, "tests");
+  const SC = SCRIPT.filter((s) => s.f !== monTen);
   soScript = SC.length;
   // script chỉ so với kho của file khác (BANKS.filter((b) => … !MON.some((m) => m.file === b.file) …), b.file !== FILE)
   SC.forEach((s) => { s.boFile = /BANKS\.filter\(\(b\) => [^\n;]*(!MON\.some\(\(m\) => m\.file === b\.file\)|b\.file !== (FILE|"))/.test(s.src); });
@@ -398,6 +403,32 @@ let soScript = 0;
     });
   }));
   bao.forEach(({ r, s, ds, c }) => loi(r.id, "kho khác", `${r.ma} ${r.tr}: tests/${s.f} sẽ báo chuỗi 8 từ trùng ${dsNguon([...ds])}: “${c}” (theo cách chuẩn hoá của script đó)`));
+}
+/* Dòng của đoạn đọc (Phiên 9aj, L69): script Ngữ văn 7–12, Tiếng Anh 9 giữa kì I còn cắt đoạn đọc của kho mình thành từng dòng, từng câu văn, báo khi dòng
+   đó có nguyên ở đoạn đọc (lớp 7, 8: cả ở câu) của kho khác, dù dòng ngắn hơn 8 từ. Trước đó mục này chỉ so chuỗi 8 từ, nên dòng “(Bu-sôn – Buson,
+   1716 – 1784)” của đoạn thơ hai-cư mới lọt qua, chỉ tests/van10-ck1.js báo (PR #524). So đúng cách của từng script (doan của scriptSoKho,
+   tests/de-chung.js), cả hai chiều: dòng của đoạn đọc cũ có trong nháp (script giữ kho cũ báo), dòng của đoạn đọc nháp có ở kho khác (script giữ kho
+   của đề nháp, hay script ở --mon, báo). */
+const KHONG_DOC = SCRIPT.filter((s) => s.doan && s.doan.loi).map((s) => "tests/" + s.f); // có bước đó mà công cụ không đọc được (tests/thu-cong-cu.js báo)
+{
+  const doan = [], xong = new Set(), them = (b, p, d, nhap) => doan.push({ b, id: b.id, ma: `${b.id} đoạn ${p}`, text: d.text || "", s: (d.title || "") + " | " + (d.text || ""), doan: true, nhap });
+  CAU_KHO.forEach((e) => { const d = D.doanCua(e.b, e.q), k = e.b.id + "/" + e.q.p; if (d && !xong.has(k)) { xong.add(k); them(e.b, e.q.p, d, false); } });
+  DE_NHAP.forEach((b) => Object.entries(b.passages || {}).forEach(([p, d]) => them(b, p, d, true)));
+  // chữ các câu, như chu(q) của các script đó: đề bài, lời giải, lựa chọn, đáp án, thang chấm
+  const truong = (cau, nhap) => cau.flatMap((e) => D.truongCau(e.q).filter(([k]) => !/^[lr]\[/.test(k)).map(([k, s]) => ({ b: e.b, id: e.b.id, ma: `${e.ma} ${k}`, s, nhap })));
+  const cau = truong(CAU_KHO, false).concat(truong(CAU_NHAP, true)), bao = new Map();
+  SCRIPT.filter((s) => s.doan && !s.doan.loi).forEach((s) => {
+    const cua = doan.filter((d) => s.giu.includes(D.kiCua(d.id)) || (d.nhap && s.f === monTen)); // đoạn đọc của kho script giữ
+    const kia = doan.map((d) => (s.doan.caCau ? d : Object.assign({}, d, { s: d.text }))).concat(s.doan.caCau ? cau : []).filter((x) => s.doan.khac(x.b)); // chữ của kho đem so
+    D.dongTrung(s.doan, cua.filter((d) => d.nhap), kia).concat(D.dongTrung(s.doan, cua.filter((d) => !d.nhap), kia.filter((x) => x.nhap)))
+      .filter((x) => D.kiCua(x.cua.id) !== D.kiCua(x.o.id)).forEach(({ dong, cua, o }) => {
+        const [noi, tu] = o.nhap ? [o, cua] : [cua, o], k = noi.ma + "|" + s.f; // noi: chỗ trong nháp, tu: chỗ trùng
+        if (!bao.has(k)) bao.set(k, { noi, s, nguon: new Set(), dong: new Set() });
+        const goc = noi.s.split(/\n|(?<=[.!?…»])\s+/).find((x) => s.doan.chuan(x).includes(dong)); // dòng viết như trong nháp
+        bao.get(k).nguon.add(tu.ma); bao.get(k).dong.add("“" + cat(goc || dong) + "”");
+      });
+  });
+  bao.forEach(({ noi, s, nguon, dong }) => loi(noi.id, "kho khác", `${noi.ma}: tests/${s.f} sẽ báo trùng nguyên dòng, nguyên câu văn với ${dsNguon([...nguon])}: ${dsNguon([...dong])}`));
 }
 function cauCua(ma) { return CA.find((e) => e.ma === ma).q; }
 function nguonGoc(id) { const [de, p] = id.split(" đoạn "), b = KHO.find((x) => x.id === de); return b.passages[p]; }
@@ -514,10 +545,10 @@ DE_NHAP.forEach((b) => {
   if (r.loi.length) coLoi = true;
 });
 console.log(`\nĐã so với ${KHO.length} đề có sẵn` + (soCuon ? `, chữ OCR của ${soCuon} cuốn sách` : opt["khong-sach"] ? " (không so với sách)" : " (không có ../OnUp-Book)")
-  + `, cách chuẩn hoá của ${soScript} script môn khác`
+  + `, cách chuẩn hoá của ${soScript} script môn khác` + (KHONG_DOC.length ? ` (không đọc được bước so từng dòng của đoạn đọc ở ${KHONG_DOC.join(", ")})` : "")
   + (opt.mon ? `; từ ${opt.mon} đọc ${MON_CACH.gop.length} tên riêng, ${MON_CACH.bo.length} cụm bỏ qua, CUM_CHUNG ${CUM_CHUNG.size}, DA_XEM ${DA_XEM.size}${NGUYEN_AM ? "" : ", không gộp nguyên âm"}`
     : "; chưa ghi --mon (GOP, TU_CHUNG, CUM_CHUNG, DA_XEM của script môn)")
   + ` · ${((Date.now() - t0) / 1000).toFixed(1)} giây.`);
 if (opt["in-da-xem"] && DONG_LO.length) console.log("\nCác dòng dò lộ (chép dòng đã xem tay vào daXem của nháp, DA_XEM của script môn khi ghép):\n" + [...new Set(DONG_LO)].map((s) => "  " + JSON.stringify(s) + ",").join("\n"));
 else if (DONG_LO.length) console.log("Dò lộ “B → A”: chữ của câu B có chuỗi của đáp án câu A. Thật sự lộ thì sửa; không lộ thì --in-da-xem in từng dòng để chép vào daXem.");
-process.exit(coLoi ? 1 : 0);
+process.exitCode = coLoi ? 1 : 0; // không gọi process.exit: chữ in ra dài qua ống dẫn (| grep, | tail) bị cắt ở 64 KB, mất lỗi của đề cuối (Phiên 9aj)

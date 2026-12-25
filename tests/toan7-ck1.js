@@ -29,6 +29,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const BANKS = require("./nap-de.js").napDe();
+const { timChuoi } = require("./de-chung.js");
 const bank = (id) => BANKS.find((b) => b.id === id);
 const POOL = "toan7-ck1-ngau-nhien";
 
@@ -993,10 +994,10 @@ const chuoi = (s_, k) => { let t = " " + khongDau(s_) + " "; TU_CHUNG.forEach((p
 const chuCau = (q) => chu(q).concat(q.svg ? [texts(q.svg).map((t) => t.t).join(" ")] : []);
 if (SACH.length) {
   assert.ok(SACH.some((f) => /toan-7-tap-1/.test(f)), "OnUp-Book có Toán 7 tập một");
-  const sach = " " + SACH.map((f) => khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " "))).join(" | ") + " ";
-  // mọi trường chữ của câu, cả chữ trong hình, và lời dặn của đề
-  const bao = (k) => kho.flatMap((q) => chuCau(q).flatMap((s_) => chuoi(s_, k).filter((c) => sach.includes(" " + c + " ")).map((c) => `${ten.get(q.q)}: ${c}`)))
-    .concat(LOI_DAN.flatMap((n) => chuoi(n.q, k).filter((c) => sach.includes(" " + c + " ")).map((c) => `${n.ten}: ${c}`)));
+  // mọi trường chữ của câu, cả chữ trong hình, và lời dặn của đề: [[câu, chuỗi], …]; tra trong sách, mỗi cuốn đi một lượt (timChuoi; Phiên 9aj, L69)
+  const chuoiCua = (k) => kho.flatMap((q) => chuCau(q).flatMap((s_) => chuoi(s_, k).map((c) => [ten.get(q.q), c]))).concat(LOI_DAN.flatMap((n) => chuoi(n.q, k).map((c) => [n.ten, c])));
+  const sach = SACH.map((f) => ({ id: f, w: khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")).split(" ") }));
+  const bao = (k) => { const cs = chuoiCua(k), co = timChuoi(sach, k, new Map(cs.map(([, c]) => [c, true]))); return cs.filter(([, c]) => co.has(c)).map(([t, c]) => `${t}: ${c}`); };
   if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
   // số liệu riêng của từng câu so với từng trang của Toán 7 tập một
@@ -1017,7 +1018,12 @@ if (SACH.length) {
 {
   const khac = BANKS.filter((b) => !b.pool && b.file !== "7-toan.js").flatMap((b) => b.questions.map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })))
     .concat(BANKS.filter((b) => b.pool && b.file !== "7-toan.js").flatMap((b) => b.questions.filter((q) => q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " }))));
-  const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s_) => chuoi(s_, k)))].flatMap((c) => khac.filter((o) => o.s.includes(" " + c + " ")).map((o) => `${ten.get(q.q)} ~ ${o.id}: ${c}`)));
+  // tra mọi chuỗi của kho trong mọi câu của kho khác, đi một lượt (timChuoi; Phiên 9aj, L69: trước đó mỗi chuỗi quét lại mọi câu); id là số thứ tự ở khac
+  const nguon = khac.map((o, i) => ({ id: i, w: o.s.split(" ") }));
+  const bao = (k) => {
+    const cs = kho.map((q) => [...new Set(chu(q).flatMap((s_) => chuoi(s_, k)))]), co = timChuoi(nguon, k, new Map(cs.flat().map((c) => [c, true])));
+    return kho.flatMap((q, j) => cs[j].flatMap((c) => [...(co.get(c) || [])].map((i) => `${ten.get(q.q)} ~ ${khac[i].id}: ${c}`)));
+  };
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }

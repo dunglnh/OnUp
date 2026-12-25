@@ -39,6 +39,7 @@ const path = require("path");
 const vm = require("vm");
 const { execFileSync } = require("child_process");
 const BANKS = require("./nap-de.js").napDe();
+const { timChuoi } = require("./de-chung.js");
 const bank = (id) => BANKS.find((b) => b.id === id);
 const qctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), qctx);
@@ -913,9 +914,10 @@ const tatCa = MON.flatMap((m) => m.kho);
 const chuMoi = (q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : [], MON.find((m) => m.kho.includes(q)).DE.map((id) => bank(id).note).filter((nt, i, a) => a.indexOf(nt) === i && bank(q.src).note === nt && q === MON.flatMap((m) => m.kho).find((x) => x.src === q.src)));
 if (SACH.length) {
   MON.forEach((m) => assert.ok(SACH.some((f) => f.includes(path.join("lop-10", m.sach))), "OnUp-Book có " + m.sach));
-  const sach = new Set(), them = (t, k) => { const w = t.split(" ").filter(Boolean); for (let i = 0; i + k <= w.length; i++) sach.add(k + ":" + w.slice(i, i + k).join(" ")); };
-  SACH.forEach((f) => { const t = khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")); them(t, 8); if (process.env.DO_SACH) them(t, 6); });
-  const bao = (k) => tatCa.flatMap((q) => chuMoi(q).flatMap((s) => chuoi(s, k).filter((c) => sach.has(k + ":" + c)).map((c) => `${ten.get(q)}: ${c}`)));
+  // tra mọi chuỗi k từ của hai kho trong từng cuốn, mỗi cuốn đi một lượt (timChuoi; Phiên 9aj, L69: trước đó gom mọi chuỗi 8 từ của 108 cuốn)
+  const sach = new Map((process.env.DO_SACH ? [8, 6] : [8]).map((k) => [k, { can: new Map(tatCa.flatMap((q) => chuMoi(q).flatMap((s) => chuoi(s, k))).map((c) => [c, true])), co: new Set() }]));
+  SACH.forEach((f) => { const w = khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")).split(" "); sach.forEach(({ can, co }, k) => timChuoi([{ id: f, w }], k, can).forEach((_, c) => co.add(c))); });
+  const bao = (k) => tatCa.flatMap((q) => chuMoi(q).flatMap((s) => chuoi(s, k).filter((c) => sach.get(k).co.has(c)).map((c) => `${ten.get(q)}: ${c}`)));
   if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
   console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
@@ -926,7 +928,12 @@ if (SACH.length) {
   const ngoai = (b) => !MON.some((m) => m.DE.includes(b.id) || m.pool === b);
   const khac = BANKS.filter((b) => !b.pool && ngoai(b)).flatMap((b) => b.questions.map((q) => cua(b, q)))
     .concat(BANKS.filter((b) => b.pool && ngoai(b)).flatMap((b) => b.questions.filter((q) => q.src === b.id).map((q) => cua(b, q))));
-  const bao = (k) => tatCa.flatMap((q) => [...new Set(chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).flatMap((s) => chuoi(s, k)))].flatMap((c) => khac.filter((o) => o.s.includes(" " + c + " ")).map((o) => `${ten.get(q)} ~ ${o.id}: ${c}`)));
+  // tra mọi chuỗi của hai kho trong mọi câu của kho khác, đi một lượt (timChuoi; Phiên 9aj, L69: trước đó mỗi chuỗi quét lại mọi câu); id là số thứ tự ở khac
+  const nguon = khac.map((o, i) => ({ id: i, w: o.s.split(" ") }));
+  const bao = (k) => {
+    const cs = tatCa.map((q) => [...new Set(chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).flatMap((s) => chuoi(s, k)))]), co = timChuoi(nguon, k, new Map(cs.flat().map((c) => [c, true])));
+    return tatCa.flatMap((q, j) => cs[j].flatMap((c) => [...(co.get(c) || [])].map((i) => `${ten.get(q)} ~ ${khac[i].id}: ${c}`)));
+  };
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }

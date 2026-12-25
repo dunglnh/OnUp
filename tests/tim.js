@@ -5,6 +5,7 @@
      --kho: chỉ tìm trong các đề đó (mặc định mọi đề); --sach: chỉ tìm trong các cuốn có chữ đó trong đường dẫn (vd lich-su-12, lop-9/);
      --chu-de: đánh dấu ⚠ chỗ tìm thấy ở câu cùng chủ đề (đề “Ôn chủ đề” rút chung câu cùng chủ đề nên dễ lộ đáp án);
      --het: in hết chỗ tìm thấy (mặc định mỗi cụm 25 chỗ trong kho, 25 trang sách).
+     Tên ở --kho, --sach không khớp đề nào, cuốn nào: báo “Không có kho nào tên …” kèm vài tên gần đúng, thoát với mã 1.
    Ví dụ: node tests/tim.js "Tuần lễ vàng" "Quỹ Độc lập" --kho 12-lichsu.js --sach lich-su-12 --chu-de "Hồ Chí Minh" */
 "use strict";
 const D = require("./de-chung.js");
@@ -20,14 +21,18 @@ if (!cum.length) { console.log("Cách dùng: node tests/tim.js \"<cụm chữ>\"
 const MAX = opt.het ? Infinity : 25, cd = opt["chu-de"] ? D.boDau(opt["chu-de"]) : null;
 const gon = (s) => s.replace(/\s+/g, " ");
 
+// tên kho, tên cuốn không khớp gì: báo rồi dừng, không in “0 chỗ” như đã tìm mà không thấy (Phiên 9aj, L69)
+const dung = (s) => { console.error(s); process.exit(1); };
 let cau = [], noteDe = [];
 if (!opt["chi-sach"]) {
   const de = D.chonDe(opt.kho);
+  if (!de.length) dung(D.baoKho(opt.kho));
   cau = D.cacCau(de);
   noteDe = de.filter((b) => b.note).map((b) => ({ ma: b.id, chu: b.note }));
 }
 const cuon = opt["chi-kho"] ? [] : D.cacCuon(opt.sach);
 if (!opt["chi-kho"] && !D.coSach()) console.log("(Không có ../OnUp-Book: chỉ tìm trong kho.)");
+else if (!opt["chi-kho"] && !cuon.length) dung(D.baoCuon(opt.sach));
 
 cum.forEach((c) => {
   const n = D.boDau(c), nn = " " + n + " ";

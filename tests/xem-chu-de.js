@@ -16,7 +16,7 @@ if (!tham.length) {
   process.exit(0);
 }
 const de = D.chonDe(tham[0]);
-if (!de.length) { console.error("Không có đề nào theo “" + tham[0] + "” (tên file trong data/banks/ hoặc tiền tố mã đề)."); process.exit(1); }
+if (!de.length) { console.error(D.baoKho(tham[0])); process.exit(1); }
 const cau = D.cacCau(de), cat = (s) => (co("--day") || s.length <= 200 ? s : s.slice(0, 197) + "…");
 const MUC = { 1: "B", 2: "H", 3: "V" };
 
