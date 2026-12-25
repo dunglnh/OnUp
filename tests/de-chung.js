@@ -340,6 +340,7 @@ function docSoDoan(src, giu) {
 // dòng của các đoạn đọc cac [{ text, … }] có nguyên trong các trường chữ truong [{ s, doan: trường này là chữ của một đoạn đọc, … }], so như
 // script (sd: kết quả của docSoDoan) → [{ dong: dòng đã chuẩn hoá, cua: đoạn đọc, o: trường có dòng đó }]
 function dongTrung(sd, cac, truong) {
+  if (!cac.length || !truong.length) return [];
   const co = new Map(), T = sd.caCau ? truong.map((x) => " " + sd.chuan(x.s) + " ") : [];
   if (!sd.caCau) truong.filter((x) => x.doan).forEach((x) => new Set(sd.dong(x.s)).forEach((l) => { if (!co.has(l)) co.set(l, []); co.get(l).push(x); }));
   return cac.flatMap((d) => [...new Set(sd.dong(d.text))].flatMap((l) => (sd.caCau ? truong.filter((x, i) => T[i].includes(" " + l + " ")) : co.get(l) || []).map((x) => ({ dong: l, cua: d, o: x }))));
