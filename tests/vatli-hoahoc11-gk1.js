@@ -318,65 +318,69 @@ const soLan = (f, c, a, b, n = 29989) => { let dem = 0, tr = f(a) - c; for (let 
 const CHECKS = [
   /* ----- Vật lí, Đề 1 ----- */
   { id: "vl1", has: "tim của một vận động viên chạy đường dài", right: (q) => 60 / so(q.q, "đập đều # nhịp mỗi phút")[0] },
-  { id: "vl1", has: "Khi máy cưa chạy", right: (q) => { const [d] = so(q.q, "hai vị trí biên của mũi cưa cách nhau # mm"); coX(q, "2A = " + vn(d) + " mm"); return vn(d / 2) + " mm"; } },
+  { id: "vl1", has: "Lưỡi của một máy cưa gỗ", right: (q) => { const [d] = so(q.q, "hai vị trí biên của lưỡi cưa cách nhau # mm"); coX(q, "2A = " + vn(d) + " mm"); return vn(d / 2) + " mm"; } },
   { id: "vl1", has: "đạt giá trị lớn nhất (mang dấu dương) khi vật", right: (q) => { // pha của từng trạng thái; vận tốc tỉ lệ với −sin(pha)
-    const P = { "qua vị trí cân bằng, đang đi về phía dương": -PI / 2, "qua vị trí cân bằng, đang đi về phía âm": PI / 2, "dừng lại ở biên phía dương để đổi chiều": 0, "dừng lại ở biên phía âm để đổi chiều": PI }, v = q.o.map((o) => { assert.ok(o in P, o); return -Math.sin(P[o]); }); return q.o[v.indexOf(Math.max(...v))]; } },
+    const P = { "qua vị trí cân bằng, đang đi về phía dương": -PI / 2, "qua vị trí cân bằng, đang đi về phía âm": PI / 2, "tới vị trí biên phía dương": 0, "tới vị trí biên phía âm": PI }, v = q.o.map((o) => { assert.ok(o in P, o); return -Math.sin(P[o]); }); return q.o[v.indexOf(Math.max(...v))]; } },
   { id: "vl1", has: "theo phương trình x = Acos(ωt + φ). Vận tốc", right: (q) => { // thử bằng số: đạo hàm của x tại vài thời điểm
     const A = 3, w = 2, phi = 0.4, x = (t) => A * Math.cos(w * t + phi), gt = (o, t) => { const m = /^v = −(ω²|ω)?A(sin|cos)\(ωt \+ φ\)$/u.exec(o); assert.ok(m, o); return -(m[1] === "ω²" ? w * w : m[1] ? w : 1) * A * Math[m[2]](w * t + phi); };
     return mot(q.o.filter((o) => [0.1, 0.7, 1.9].every((t) => Math.abs((x(t + 1e-6) - x(t - 1e-6)) / 2e-6 - gt(o, t)) < 1e-4)), "là đạo hàm của x"); } },
   { id: "vl1", has: "x = 14cos(πt + π/3)", right: (q) => { const d = docXT(q.q), [t] = so(q.q, "Lúc t = # s, li độ"); return gon(liDo(d, t)); } },
-  { id: "vl1", has: "x = 5cos(4πt + π/2)", right: (q) => {
-    const d = docXT(q.q), f = d.w / (2 * PI), [n] = so(q.o[0], "Mỗi giây vật thực hiện được # dao động"), [s] = so(q.o[1], "Trong một chu kì, vật đi được quãng đường # cm"), [v] = so(q.o[3], "Vật không bao giờ đạt tới tốc độ # cm/s"); coY(q, 2, /^Lúc t = 0, vật đi qua vị trí cân bằng theo chiều dương\.$/);
-    coX(q, "≈ " + vn(d.w * d.A, 0) + " (cm/s)"); return [gan(n, f), gan(s, 4 * d.A), Math.abs(liDo(d, 0)) < 1e-9 && vanToc(d, 0) > 0, v > d.w * d.A]; } },
-  { id: "vl1", has: "Lúc t = 0, vật có li độ −4 cm", right: (q) => { const [A] = so(q.q, "với biên độ # cm"), [x] = so(q.q, "vật có li độ # cm"); assert.ok(/đang chuyển động theo chiều âm/.test(q.q)); return mot(q.o.filter((o) => { const p = goc(o.replace(" rad", "")); return gan(A * Math.cos(p), x, 1e-9) && -Math.sin(p) < 0; }), "đúng li độ, chiều chuyển động"); } },
+  { id: "vl1", has: "x = 12cos(3πt + π/2)", right: (q) => {
+    const d = docXT(q.q), f = d.w / (2 * PI), [t0, n] = so(q.o[0], "Trong # s, vật thực hiện được # dao động"), [s] = so(q.o[1], "Trong một chu kì, vật đi được quãng đường # cm"), [v] = so(q.o[3], "Vật không bao giờ đạt tới tốc độ # cm/s"); coY(q, 2, /^Lúc t = 0, vật đi qua vị trí cân bằng theo chiều dương\.$/);
+    coX(q, "≈ " + vn(d.w * d.A, 0) + " (cm/s)"); return [gan(n, f * t0), gan(s, 4 * d.A), Math.abs(liDo(d, 0)) < 1e-9 && vanToc(d, 0) > 0, v > d.w * d.A]; } },
+  { id: "vl1", has: "Lúc t = 0, vật có li độ −4 cm", right: (q) => { const [A] = so(q.q, "x = #cos(ωt + φ) (cm)"), [x] = so(q.q, "vật có li độ # cm"); assert.ok(/đang chuyển động theo chiều âm/.test(q.q)); return mot(q.o.filter((o) => { const p = goc(o.replace(" rad", "")); return gan(A * Math.cos(p), x, 1e-9) && -Math.sin(p) < 0; }), "đúng li độ, chiều chuyển động"); } },
   { id: "vl1", has: "thay đổi theo thời gian như đồ thị ở hình bên", right: (q) => {
     const g = docLuoi(q.svg, "đồ thị v–t"); assert.ok(g.x === "t (s)" && g.y === "v (cm/s)" && g.net.length === 1); const s = hinhSin(g.net[0].p, "đồ thị v–t"), v = (t) => Math.cos((2 * PI * (t - s.t0)) / s.T);
     const bien = (t) => (Math.abs(v(t)) > 1e-6 ? null : v(t - 0.01) > 0 ? "dương" : "âm"), t = q.o.map((o) => so(o, "# s")[0]); assert.equal(mot(t.filter((x) => bien(x) === "âm"), "ở biên phía âm"), so(q.x, "Lúc # s vật dừng ở biên phía âm")[0]); return vn(mot(t.filter((x) => bien(x) === "dương"), "ở biên phía dương")) + " s"; } },
   { id: "vl1", has: "tầng trên cùng của một toà tháp", right: (q) => { const [T] = so(q.q, "với chu kì # s"), [a] = so(q.q, "gia tốc lớn nhất của sàn đạt # m/s²"); assert.ok(/Lấy π² = 10\./.test(q.q)); return (a / ((4 * 10) / T ** 2)) * 100; } },
-  { id: "vl1", has: "Lúc cách vị trí cân bằng 8 cm", right: (q) => { const [x1, v1] = so(q.q, "Lúc cách vị trí cân bằng # cm, vật có tốc độ # cm/s"), [x2, v2] = so(q.q, "lúc cách vị trí cân bằng # cm, vật có tốc độ # cm/s"), w2 = (v1 ** 2 - v2 ** 2) / (x2 ** 2 - x1 ** 2); assert.ok(w2 > 0); return Math.sqrt(x1 ** 2 + v1 ** 2 / w2); } },
-  { id: "vl1", has: "đồ thị gia tốc a theo li độ x", right: (q) => {
+  { id: "vl1", has: "Lúc cách vị trí cân bằng 8 cm", right: (q) => { const [x1, v1] = so(q.q, "Lúc cách vị trí cân bằng # cm, vật có tốc độ # cm/s"), [x2, v2] = so(q.q, "lúc cách vị trí cân bằng # cm, vật có tốc độ # cm/s"), w2 = (v1 ** 2 - v2 ** 2) / (x2 ** 2 - x1 ** 2); assert.ok(w2 > 0); coX(q, vn(v1 ** 2) + " = ω²(A² − " + vn(x1 ** 2) + ")", vn(v2 ** 2) + " = ω²(A² − " + vn(x2 ** 2) + ")", vn(v1 ** 2 - v2 ** 2) + " = " + vn(x2 ** 2 - x1 ** 2) + "ω²"); return Math.sqrt(x1 ** 2 + v1 ** 2 / w2); } },
+  { id: "vl1", has: "cho biết gia tốc a ứng với từng li độ x", right: (q) => {
     const g = docLuoi(q.svg, "đồ thị a–x"), p = g.net[0].p; assert.ok(g.x === "x (cm)" && g.y === "a (m/s²)" && g.net.length === 1 && p.length === 2 && gan(p[0][0], -p[1][0], 1e-6) && gan(p[0][1], -p[1][1], 1e-6)); const A = gon(p[1][0], 3) / 100, w = Math.sqrt(-p[1][1] / (p[1][0] / 100));
-    const [d] = so(q.o[0], "Vật dao động trên một đoạn thẳng dài # cm"), [w0] = so(q.o[1], "Tần số góc của dao động bằng # rad/s"), [v] = so(q.o[2], "Tốc độ lớn nhất của vật bằng # m/s"), [x] = so(q.o[3], "Lúc vật có li độ # cm, gia tốc của vật hướng theo chiều dương"), ax = tai(p, x); coX(q, "a = " + vn(ax, 3) + " m/s²");
+    const [d] = so(q.o[0], "Vật dao động trên một đoạn thẳng dài # cm"), [w0] = so(q.o[1], "Tần số góc của dao động bằng # rad/s"), [v] = so(q.o[2], "Khi qua vị trí cân bằng, vật có tốc độ # m/s"), [x] = so(q.o[3], "Ở li độ # cm, gia tốc hướng theo chiều dương"), ax = tai(p, x); coX(q, "a = " + vn(ax, 3) + " m/s²");
     return [gan(d, 200 * A), gan(w0, w, 1e-6), gan(v, w * A, 1e-6), ax > 0]; } },
-  { id: "vl1", has: "Dây treo của một con lắc đơn dài", right: (q) => { const [l] = so(q.q, "con lắc đơn dài # m"), [a] = so(q.q, "góc # rad"); return gon(l * a * 100); } },
-  { id: "vl1", has: "con lắc lò xo nằm ngang dao động điều hoà với cơ năng 0,6 J", right: (q) => so(q.q, "với cơ năng # J")[0] - so(q.q, "thế năng của lò xo bằng # J")[0] },
+  { id: "vl1", has: "Dây treo của một con lắc đơn dài", right: (q) => { const [l] = so(q.q, "con lắc đơn dài # m"), [a] = so(q.q, "góc # rad"); return gon(l * a); } },
+  { id: "vl1", has: "Có lúc thế năng đo được là", right: (q) => so(q.q, "với cơ năng # J")[0] - so(q.q, "thế năng đo được là # J")[0] },
   { id: "vl1", has: "một đoạn bằng 1/5 biên độ", right: (q) => { const m = /một đoạn bằng (\d)\/(\d) biên độ/.exec(q.q); return gon(100 * (1 - (m[1] / m[2]) ** 2)); } },
-  { id: "vl1", has: "giữa hai vị trí P và Q; K là vị trí thấp nhất", right: (q) => {
+  { id: "vl1", has: "giữa P và Q; K là vị trí thấp nhất", right: (q) => {
     const c = docConLac(q.svg, "con lắc đơn"), [g] = so(q.q, "lấy g = # m/s²"), [v] = so(q.o[2], "Qua K, quả nặng có tốc độ # m/s"), vK = Math.sqrt(2 * g * (c.P - c.K) / 100); assert.ok(gan(c.P, c.Q) && c.K === 0); coY(q, 0, /^Ở Q, động năng của quả nặng bằng 0\.$/); coY(q, 1, /^Từ K lên Q, thế năng của quả nặng giảm dần còn động năng tăng dần\.$/); coY(q, 3, /^Thay quả nặng bằng quả khác nặng gấp đôi, vẫn thả từ P thì tốc độ khi qua K gấp đôi trước\.$/);
     coX(q, "√(2 · " + vn(g) + " · " + vn(c.P / 100) + ")"); return [true, c.Q < c.K, gan(v, vK), false]; } }, // v = √(2gh) không chứa khối lượng
-  { id: "vl1", has: "chu kì dao động của một con lắc đơn dài gấp 1,5 lần", right: (q) => "gấp " + vn(so(q.q, "dài gấp # lần lúc đầu")[0] ** 2) + " lần lúc đầu" },
+  { id: "vl1", has: "có độ cứng lớn gấp 9 lần", right: (q) => "giảm " + vn(Math.sqrt(so(q.q, "độ cứng lớn gấp # lần")[0])) + " lần" },
   { id: "vl1", has: "Trên trạm vũ trụ", right: (q) => { const [k] = so(q.q, "độ cứng # N/m"), [T0, T] = so(q.q, "ghế trống là # s, có một nhà du hành ngồi vào ghế là # s"); assert.ok(/Lấy π² = 10\./.test(q.q)); return gon((k * (T ** 2 - T0 ** 2)) / 40); } },
   { id: "vl1", has: "Cứ cách 0,05 s", right: (q) => { // số lần động năng bằng thế năng trong một chu kì T = 1: cos²(2πt) = ½
-    const n = soLan((t) => Math.cos(2 * PI * t) ** 2, 0.5, 0.01, 1.01); assert.equal(n, 4); return so(q.q, "Cứ cách # s")[0] * n; } },
+    const n = soLan((t) => Math.cos(2 * PI * t) ** 2, 0.5, 0.01, 1.01); assert.equal(n, 4); [1, 3, 5, 7].forEach((k) => assert.ok(gan(Math.cos((k * PI) / 4) ** 2, 0.5) && q.x.includes((k > 1 ? k : "") + "π/4"), "pha lúc động năng bằng thế năng")); return so(q.q, "Cứ cách # s")[0] * n; } },
   { id: "vl1", has: "đo gia tốc rơi tự do ở sân trường", essay: (q) => {
     const [l] = so(q.q, "đến tâm quả nặng được # cm"), [t, n] = so(q.q, "bấm đồng hồ được # s cho # dao động"), T = t / n, g = (4 * PI ** 2 * l) / 100 / T ** 2; assert.ok(Math.abs(g - 9.8) < 0.15, "g gần với giá trị thật");
-    coThang(q, "T = " + vn(t) + " : " + vn(n) + " = " + vn(T) + " s", "l = " + vn(l / 100) + " m", "≈ " + vn(g, 2) + " m/s²", "kết quả nhỏ hơn"); coX(q, "≈ " + vn(g, 2) + " (m/s²)", "chia cho " + vn(n)); coDapSo(q, "b) " + vn(T) + " s", "c) " + vn(g, 2) + " m/s²", "d) nhỏ hơn"); } },
-  { id: "vl1", has: "đạp xe trên vỉa hè lát gạch", right: (q) => { const [d] = so(q.q, "cứ đi # m xe lại bị xóc"), [v] = so(q.q, "với tốc độ # m/s"); return gon(v / d); } },
+    coThang(q, "T = " + vn(t) + " : " + vn(n) + " = " + vn(T) + " s", "l = " + vn(l) + " cm = " + vn(l / 100) + " m", "≈ " + vn(g, 2) + " m/s²", "lấy π = 3,14 được " + vn((g * 3.14 ** 2) / PI ** 2, 2) + " m/s²", "kết quả nhỏ hơn"); coX(q, "≈ " + vn(g, 2) + " (m/s²)", "chia cho " + vn(n)); coDapSo(q, "b) " + vn(T) + " s", "c) " + vn(g, 2) + " m/s²", "d) nhỏ hơn"); } },
+  { id: "vl1", has: "đạp xe trên con đường làng lát gạch", right: (q) => { const [d] = so(q.q, "cứ đi # m xe lại bị xóc"), [v] = so(q.q, "với tốc độ # m/s"); return gon(v / d); } },
 
   /* ----- Vật lí, Đề 2 ----- */
   { id: "vl2", has: "Trong bốn đồ thị li độ – thời gian ở hình bên", right: (q) => { const d = docBonXT(q.svg, "bốn đồ thị"); assert.deepEqual(d, { 1: "gấp khúc", 2: "hình sin", 3: "nhỏ dần", 4: "một phía" }); return "Đồ thị (" + mot(Object.keys(d).filter((k) => d[k] === "hình sin"), "là hình sin") + ")"; } },
   { id: "vl2", has: "Dao động thứ nhất sớm pha hơn dao động thứ hai", right: (q) => { const [a, b] = q.q.split(" và x₂"), p = docXT(a), r = docXT("x₂" + b); assert.equal(p.w, r.w); return mot(q.o.filter((o) => gan(goc(o.replace(" rad", "")), p.phi - r.phi, 1e-9)), "bằng độ lệch pha"); } },
-  { id: "vl2", has: "Cảm biến vẽ lại li độ", right: (q) => { const g = docLuoi(q.svg, "đồ thị x–t"), s = hinhSin(g.net[0].p, "đồ thị x–t"); assert.ok(g.x === "t (s)" && g.net.length === 1); coX(q, "lần đầu lúc " + vn(s.t0) + " s, lần tiếp theo lúc " + vn(s.t0 + s.T) + " s"); return s.T; } },
-  { id: "vl2", has: "có giá trị đúng bằng +ω²A khi vật ở", right: (q) => { const X = { "vị trí biên phía âm": -1, "vị trí biên phía dương": 1, "vị trí cân bằng": 0, "li độ bằng nửa biên độ": 0.5 }; return mot(q.o.filter((o) => { assert.ok(o in X); return -X[o] === 1; }), "có a = ω²A"); } },
+  { id: "vl2", has: "chỉ cần biết tần số góc ω là tính được", right: (q) => { // đổi A, φ mà giữ ω: đại lượng không đổi là đại lượng chỉ cần ω
+    const D = { "số dao động mà vật thực hiện trong một phút": (d) => (60 * d.w) / (2 * PI), "vị trí và chiều chuyển động của vật lúc t = 0": (d) => liDo(d, 0) + 100 * Math.sign(vanToc(d, 0)), "quãng đường vật đi được trong một dao động": (d) => 4 * d.A, "li độ lớn nhất mà vật có thể đạt tới": (d) => d.A };
+    return mot(q.o.filter((o) => { assert.ok(o in D, o); return gan(D[o]({ A: 3, w: 2, phi: 0.4 }), D[o]({ A: 5, w: 2, phi: -1 })); }), "chỉ phụ thuộc ω"); } },
+  { id: "vl2", has: "cảm biến khoảng cách vẽ li độ", right: (q) => { const g = docLuoi(q.svg, "đồ thị x–t"), s = hinhSin(g.net[0].p, "đồ thị x–t"); assert.ok(g.x === "t (s)" && g.net.length === 1); coX(q, "lần đầu lúc " + vn(s.t0) + " s, lần tiếp theo lúc " + vn(s.t0 + s.T) + " s"); return s.T; } },
+  { id: "vl2", has: "có gia tốc mang dấu dương và lớn nhất khi vật ở", right: (q) => { const X = { "vị trí biên phía âm": -1, "vị trí biên phía dương": 1, "vị trí cân bằng": 0, "li độ bằng nửa biên độ": 0.5 }; const a = q.o.map((o) => { assert.ok(o in X); return -X[o]; }); assert.ok(Math.max(...a) > 0); return q.o[a.indexOf(Math.max(...a))]; } },
   { id: "vl2", has: "x = 4cos(10t)", right: (q) => { const d = docXT(q.q); return "a = −" + vn(d.w ** 2 * d.A) + "cos(" + vn(d.w) + "t) (cm/s²)"; } },
   { id: "vl2", has: "lại đổi chiều chuyển động một lần", right: (q) => 2 * so(q.q, "cứ cách # s lại đổi chiều")[0] },
   { id: "vl2", has: "Một chiếc đu quay bán kính", right: (q) => { const [r] = so(q.q, "đu quay bán kính # m"), [w] = so(q.q, "với tốc độ góc # rad/s"); return gon(r * w); } },
-  { id: "vl2", has: "Hai quả nặng P và Q treo cạnh nhau", right: (q) => {
-    const [A, T] = so(q.q, "cùng biên độ # cm, cùng chu kì # s"), P = { A, w: (2 * PI) / T, phi: 0 }, Q = { A, w: (2 * PI) / T, phi: -PI / 2 }, [t2, s] = so(q.o[2], "Trong # s đầu tiên, mỗi quả nặng đi được # cm"); coY(q, 0, /^Hai quả nặng luôn chuyển động ngược chiều nhau\.$/); coY(q, 1, /^Sau một phần tư chu kì, P qua vị trí cân bằng còn Q ở vị trí cao nhất\.$/); coY(q, 3, /^Sau nửa chu kì, hai quả nặng lại ở ngang nhau\.$/);
+  { id: "vl2", has: "Hai quả nặng P và Q treo dưới hai lò xo cạnh nhau", right: (q) => {
+    const [A, T] = so(q.q, "cùng biên độ # cm, cùng chu kì # s"), P = { A, w: (2 * PI) / T, phi: 0 }, Q = { A, w: (2 * PI) / T, phi: -PI / 2 }, [t2, s] = so(q.o[2], "Trong # s đầu tiên, mỗi quả nặng đi được # cm"); coY(q, 0, /^Hai quả nặng luôn chuyển động ngược chiều nhau\.$/); coY(q, 1, /^Sau một phần tư chu kì, P qua vị trí cân bằng còn Q ở vị trí cao nhất\.$/); coY(q, 3, /^Sau nửa chu kì, hai quả nặng ở ngang nhau\.$/);
     assert.ok(/P ở vị trí cao nhất, còn Q qua vị trí cân bằng và đang đi lên/.test(q.q) && gan(liDo(P, 0), A) && Math.abs(liDo(Q, 0)) < 1e-9 && vanToc(Q, 0) > 0); const giua = 0.375 * T; coX(q, "trong phần tư chu kì thứ hai, cả hai cùng đi xuống"); assert.ok(vanToc(P, giua) < 0 && vanToc(Q, giua) < 0);
     return [false, Math.abs(liDo(P, T / 4)) < 1e-9 && gan(liDo(Q, T / 4), A), gan(s, (4 * A * t2) / T), Math.abs(liDo(P, T / 2) - liDo(Q, T / 2)) < 1e-9]; } },
   { id: "vl2", has: "x = 8cos(5πt)", right: (q) => { const d = docXT(q.q), [t] = so(q.q, "đến lúc t = # s"), [x] = so(q.q, "vị trí có li độ # cm bao nhiêu lần"); return soLan((u) => liDo(d, u), x, 0, t); } },
   { id: "vl2", has: "Trong một động cơ xe máy, pit-tông", right: (q) => { const [d, n] = so(q.q, "cách nhau # mm; mỗi phút pit-tông thực hiện # dao động"); return (2 * PI * n * (d / 2000)) / 60; } },
   { id: "vl2", has: "một chiếc phao trên mặt biển", essay: (q) => {
-    const [d, t] = so(q.q, "cách nhau # cm; phao đi từ vị trí cao nhất xuống vị trí thấp nhất hết # s"), A = d / 2, T = 2 * t, w = (2 * PI) / T, [t1] = so(q.q, "lúc t = # s"), x = A * Math.cos(w * t1), g = (w * w * A) / 100; assert.ok(/chiều dương hướng lên, t = 0 là lúc phao ở vị trí cao nhất/.test(q.q));
+    const [d, t] = so(q.q, "cách nhau # cm; cứ # s phao lại lên tới vị trí cao nhất một lần"), A = d / 2, T = t, w = (2 * PI) / T, [t1] = so(q.q, "lúc t = # s"), x = A * Math.cos(w * t1), g = (w * w * A) / 100; assert.ok(/chiều dương hướng lên, t = 0 là lúc phao ở vị trí cao nhất/.test(q.q));
     const pt = "x = " + vn(A) + "cos(2πt/" + vn(T) + ") (cm)"; coThang(q, "= " + vn(A) + " cm", "= " + vn(T) + " s", "ω = 2π/" + vn(T) + " rad/s", pt, "= " + vn(gon(x)) + " cm", "ω²A = (2π/" + vn(T) + ")² · " + vn(A / 100) + " ≈ " + vn(g, 1) + " m/s²"); coX(q, pt, "≈ " + vn(g, 1) + " (m/s²)"); coDapSo(q, "a) A = " + vn(A) + " cm, T = " + vn(T) + " s, ω = 2π/" + vn(T) + " rad/s", "b) " + pt, "c) " + vn(gon(x)) + " cm", "ở vị trí cao nhất và vị trí thấp nhất, " + vn(g, 1) + " m/s²"); } },
-  { id: "vl2", has: "với biên độ 5 cm và cơ năng 0,1 J", right: (q) => { const [A, W] = so(q.q, "với biên độ # cm và cơ năng # J"); return gon((2 * W) / (A / 100) ** 2); } },
+  { id: "vl2", has: "ra cách vị trí cân bằng 3 cm rồi thả nhẹ", right: (q) => { const [a, T, b] = so(q.q, "cách vị trí cân bằng # cm rồi thả nhẹ, vật dao động điều hoà với chu kì # s. Nếu kéo vật ra cách vị trí cân bằng # cm rồi thả nhẹ"); assert.ok(b === 2 * a && q.o.includes(vn(2 * T) + " s")); coX(q, "vẫn là " + vn(T) + " s"); return vn(T) + " s"; } }, // T = 2π√(m/k) không có biên độ
+  { id: "vl2", has: "Một chiếc xe nhỏ gắn vào đầu lò xo", right: (q) => { const [A, W] = so(q.q, "Xe ra xa vị trí cân bằng nhất là # cm; cơ năng là # J"); return gon((2 * W) / (A / 100) ** 2); } },
   { id: "vl2", has: "Hình bên ghi lại động năng Wđ", right: (q) => {
-    const g = docLuoi(q.svg, "đồ thị năng lượng"), d = duongCua(q.svg, g, "Wđ", "đồ thị năng lượng"), t = duongCua(q.svg, g, "Wt", "đồ thị năng lượng"); assert.ok(g.x === "t (s)" && g.y === "Năng lượng (mJ)" && !d.dut && t.dut && /Wđ \(nét liền\) và thế năng Wt \(nét đứt\)/.test(q.q));
-    const W = gon(d.p[0][1] + t.p[0][1], 2); d.p.forEach((p, i) => assert.ok(Math.abs(p[1] + t.p[i][1] - W) < 0.02, "tổng động năng và thế năng không đổi")); const dinh = d.p.filter((p, i) => i && i < d.p.length - 1 && p[1] > d.p[i - 1][1] && p[1] > d.p[i + 1][1]).map((p) => p[0]), T = gon(2 * (dinh[1] - dinh[0]), 3); d.p.forEach((p) => assert.ok(Math.abs(p[1] - W * Math.sin((2 * PI * p[0]) / T) ** 2) < 0.02 * W, "động năng biến thiên theo bình phương hàm sin")); assert.ok(dinh.length === 2);
-    const [W0] = so(q.o[1], "Cơ năng của con lắc bằng # mJ"), [T0] = so(q.o[2], "Chu kì dao động của vật bằng # s"), [t1] = so(q.o[3], "Lúc t = # s, động năng bằng thế năng"); coY(q, 0, /^Lúc t = 0, vật đi qua vị trí cân bằng\.$/); coX(q, "= " + vn(T) + " (s)", "mức " + vn(W / 2) + " mJ");
-    return [gan(d.p[0][1], W, 1e-3), gan(W0, W, 1e-3), gan(T0, T, 1e-3), Math.abs(tai(d.p, t1) - tai(t.p, t1)) < 0.05]; } },
-  { id: "vl2", has: "có độ cứng lớn gấp 9 lần", right: (q) => "giảm " + vn(Math.sqrt(so(q.q, "độ cứng lớn gấp # lần")[0])) + " lần" },
+    const g = docLuoi(q.svg, "đồ thị động năng"), d = g.net[0]; assert.ok(g.x === "t (s)" && g.y === "Wđ (mJ)" && g.net.length === 1);
+    const W = gon(Math.max(...d.p.map((p) => p[1])), 2), dinh = d.p.filter((p, i) => i && i < d.p.length - 1 && p[1] > d.p[i - 1][1] && p[1] > d.p[i + 1][1]).map((p) => p[0]), T = gon(2 * (dinh[1] - dinh[0]), 3); d.p.forEach((p) => assert.ok(Math.abs(p[1] - W * Math.sin((2 * PI * p[0]) / T) ** 2) < 0.02 * W, "động năng biến thiên theo bình phương hàm sin")); assert.ok(dinh.length === 2);
+    const [W0] = so(q.o[1], "Cơ năng của con lắc bằng # mJ"), [T0] = so(q.o[2], "Chu kì dao động của vật bằng # s"), [t1] = so(q.o[3], "Lúc t = # s, động năng bằng thế năng"); coY(q, 0, /^Lúc t = 0, vật đi qua vị trí cân bằng\.$/); coX(q, "= " + vn(T) + " (s)", "bằng " + vn(W) + " mJ", "= " + vn(W / 2) + " (mJ)");
+    return [gan(d.p[0][1], W, 1e-3), gan(W0, W, 1e-3), gan(T0, T, 1e-3), Math.abs(tai(d.p, t1) - W / 2) < 0.05]; } },
+  { id: "vl2", has: "chu kì dao động của một con lắc đơn tăng lên gấp 1,5 lần", right: (q) => "gấp " + vn(so(q.q, "tăng lên gấp # lần")[0] ** 2) + " lần dây cũ" },
   { id: "vl2", has: "Vật nặng khối lượng 100 g", right: (q) => { const g = docLuoi(q.svg, "đồ thị x–t"), s = hinhSin(g.net[0].p, "đồ thị x–t"), [m] = so(q.q, "khối lượng # g"); assert.ok(g.y === "x (cm)" && /Lấy π² = 10\./.test(q.q)); coX(q, "A = " + vn(s.A) + " cm", "T = " + vn(s.T) + " s"); return gon(0.5 * (m / 1000) * (40 / s.T ** 2) * (s.A / 100) ** 2 * 1000); } },
   { id: "vl2", has: "Khi vật nằm yên, lò xo dãn 9 cm", right: (q) => { const [d] = so(q.q, "lò xo dãn # cm"), [g] = so(q.q, "Lấy g = # m/s², π² = 10"); return gon(2 * Math.sqrt((10 * d) / 100 / g)); } },
   { id: "vl2", has: "bằng 3/4 độ cao lớn nhất", right: (q) => { const [v] = so(q.q, "có tốc độ # m/s khi qua vị trí thấp nhất"), m = /bằng (\d)\/(\d) độ cao lớn nhất/.exec(q.q); return v * Math.sqrt(1 - m[1] / m[2]); } },
@@ -391,7 +395,7 @@ const CHECKS = [
   { id: "hh1", has: "Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺", right: (q) => {
     const pt = ptCua(q.q), kt = ptCua(q.x); assert.ok(canBang(pt) && canBang(kt) && heSo(kt, "Fe³⁺") === 1 && heSo(kt, "OH⁻") === 3); coY(q, 0, /FeCl₃ đậm đặc thì màu đỏ của dung dịch đậm lên\.$/); coY(q, 1, /KSCN thì màu đỏ của dung dịch nhạt đi\.$/); coY(q, 2, /NaOH vào thì màu đỏ của dung dịch nhạt đi\.$/); coY(q, 3, /^Cho thêm FeCl₃ thì hằng số cân bằng KC lớn lên\.$/);
     return [chuyenDich(pt, null, "thêm Fe³⁺") === 1, chuyenDich(pt, null, "thêm SCN⁻") === -1, chuyenDich(pt, null, "bớt Fe³⁺") === -1, false]; } }, // KC chỉ phụ thuộc nhiệt độ
-  { id: "hh1", has: "Trong bình phản ứng 2 L", right: (q) => { const [V, a, b] = so(q.q, "Trong bình phản ứng # L lúc đầu có # mol SO₂ và # mol O₂"), [c] = so(q.q, "lúc đó có # mol SO₃"), pt = ptCua(q.q), k = c / heSo(pt, "SO₃"); assert.ok(canBang(pt)); return gon(tinhKC(pt, { "SO₃": c / V, "SO₂": (a - k * heSo(pt, "SO₂")) / V, "O₂": (b - k * heSo(pt, "O₂")) / V })); } },
+  { id: "hh1", has: "vào một thiết bị kín thể tích 5 L", right: (q) => { const [a, b, V] = so(q.q, "Nạp # mol SO₂ và # mol O₂ vào một thiết bị kín thể tích # L"), [c] = so(q.q, "lúc này có # mol SO₃"), pt = ptCua(q.q), k = c / heSo(pt, "SO₃"); assert.ok(canBang(pt)); return gon(tinhKC(pt, { "SO₃": c / V, "SO₂": (a - k * heSo(pt, "SO₂")) / V, "O₂": (b - k * heSo(pt, "O₂")) / V })); } },
   { id: "hh1", has: "Men răng có thành phần chính", right: (q) => { const pt = ptCua(q.q), th = ptCua(q.x); assert.ok(canBang(pt) && canBang(th) && heSo(th, "H⁺") === 1 && heSo(th, "OH⁻") === 1); return "giảm nồng độ OH⁻, cân bằng chuyển dịch theo " + CHIEU[chuyenDich(pt.replace(/\(aq\)|\(s\)/g, ""), null, "bớt OH⁻")]; } },
   { id: "hh1", has: "ion nào sau đây vừa có thể cho, vừa có thể nhận proton", right: (q) => mot(q.o.filter(luongTinh), "lưỡng tính") },
   { id: "hh1", has: "Ở 25 °C, dung dịch nào sau đây có môi trường base", right: (q) => mot(q.o.filter((o) => { const m = /^Dung dịch có \[(H⁺|OH⁻)\] = (\S+) mol\/L$/.exec(o); assert.ok(m, o); const h = m[1] === "H⁺" ? val(m[2]) : 1e-14 / val(m[2]); return h < 0.99e-7; }), "có môi trường base") },
@@ -404,8 +408,8 @@ const CHECKS = [
     const [v0, v1] = so(q.q, "người ta lấy # mL nước thông cống, thêm nước cất cho đủ # mL"), [va] = so(q.q, "Mỗi lần lấy # mL dung dịch A"), [c] = so(q.q, "dung dịch HCl # mol/L"), v = so(q.q, "dùng hết # mL; # mL; # mL dung dịch HCl"), tb = gon(sum(v) / 3), cA = gon((c * tb) / va), c0 = gon((cA * v1) / v0); assert.ok(canBang(ptCua(q.x)));
     coThang(q, "/3 = " + vn(tb) + " mL", "= " + vn(cA) + " mol/L", vn(v1) + " : " + vn(v0) + " = " + vn(v1 / v0) + " lần", "= " + vn(c0) + " mol/L", "màu hồng thì mất màu"); coX(q, "= " + vn(cA) + " (mol/L)", "= " + vn(c0) + " (mol/L)"); coDapSo(q, "b) " + vn(cA) + " mol/L", "c) " + vn(c0) + " mol/L"); } },
   { id: "hh1", has: "người ta trộn một ít bột khai", right: (q) => { const pt = ptCua(q.x); assert.ok(canBang(pt) && ["NH₃", "CO₂", "H₂O"].every((f) => heSo(pt, f) === 1)); const m = mot(q.o.filter((f) => congThuc(f).C), "chứa carbon"); assert.ok(tach(pt)[0][0].f === m); return m; } },
-  { id: "hh1", has: "nitrogen đóng vai trò chất khử", right: (q) => mot(q.o.filter((pt) => { assert.ok(canBang(pt)); const sp = tach(pt)[1].find((c) => c.nt.N); return soOxi(sp.f, "N") > soOxi("N₂", "N"); }), "làm tăng số oxi hoá của nitrogen") },
-  { id: "hh1", has: "Hình bên vẽ ba cách thu khí", right: (q) => { const h = docThuKhi(q.svg, "thu khí"); assert.deepEqual(h, { 1: "úp", 2: "ngửa", 3: "qua nước" }); assert.ok(KL("NH₃") < 29); return "Chỉ cách (" + mot(Object.keys(h).filter((k) => h[k] === "úp"), "úp miệng bình") + ")"; } }, // nhẹ hơn không khí, tan nhiều trong nước
+  { id: "hh1", has: "N₂ là chất khử trong phản ứng nào", right: (q) => mot(q.o.filter((pt) => { assert.ok(canBang(pt)); const sp = tach(pt)[1].find((c) => c.nt.N); return soOxi(sp.f, "N") > soOxi("N₂", "N"); }), "làm tăng số oxi hoá của nitrogen") },
+  { id: "hh1", has: "Hình bên vẽ ba cách thu khí", right: (q) => { const h = docThuKhi(q.svg, "thu khí"); assert.deepEqual(h, { 1: "úp", 2: "ngửa", 3: "qua nước" }); assert.ok(KL("NH₃") < 29); assert.ok(q.o.includes("Cách (1) hoặc cách (3)")); return "Chỉ cách (" + mot(Object.keys(h).filter((k) => h[k] === "úp"), "úp miệng bình") + ")"; } }, // nhẹ hơn không khí, tan nhiều trong nước
   { id: "hh1", has: "Trộn N₂ và H₂ theo tỉ lệ 1 : 3", right: (q) => {
     const g = docLuoi(q.svg, "đồ thị NH₃"), a = duongCua(q.svg, g, "(1)", "đồ thị NH₃").p, b = duongCua(q.svg, g, "(2)", "đồ thị NH₃").p, pt = ptCua(q.q), H = deltaH(q.q); assert.ok(g.x === "p (bar)" && g.y === "NH₃ (%)" && canBang(pt) && heSo(pt, "H₂") === 3);
     [a, b].forEach((p) => assert.ok(p.every((v, i) => !i || v[1] > p[i - 1][1]), "đường đi lên")); assert.ok(a.every((v) => v[0] === 0 || v[1] > tai(b, v[0])) && chuyenDich(pt, H, "tăng áp suất") === 1); // đường (1) nằm trên: nhiệt độ thấp hơn vì phản ứng toả nhiệt
@@ -413,23 +417,24 @@ const CHECKS = [
     return [true, T === nhietDo, chuyenDich(pt, H, "xúc tác") !== 0, Math.abs(tai(a, p) / tai(b, p) - d) < 0.2]; } },
   { id: "hh1", has: "Dẫn 7,437 L khí NH₃", right: (q) => { const [V] = so(q.q, "Dẫn # L khí NH₃"), pt = ptCua(q.x); duNT(q, "NH₄NO₃"); assert.ok(canBang(pt) && so(q.q, "chiếm # L")[0] === V_MOL); return gon((V / V_MOL) * heSo(pt, "NH₄NO₃") * KL("NH₄NO₃")); } },
   { id: "hh1", has: "qua tháp tổng hợp ammonia", right: (q) => { const [a, b] = so(q.q, "Dẫn # L khí N₂ và # L khí H₂"), [c] = so(q.q, "có thể tích # L"), pt = ptCua(q.x); assert.ok(canBang(pt) && gan(b / a, heSo(pt, "H₂") / heSo(pt, "N₂"))); return (100 * (a + b - c)) / (heSo(pt, "N₂") + heSo(pt, "H₂") - heSo(pt, "NH₃")) / a; } },
-  { id: "hh1", has: "Nhiều xe tải chạy dầu", right: (q) => { const [c] = so(q.q, "dung dịch urea #%"), [m] = so(q.q, "Để khử hết # g NO"), a = ptCua(q.q), b = ptCua(q.q, 1); duNT(q, "(NH₂)₂CO"); assert.ok(canBang(a) && canBang(b)); return gon((((m / KL("NO")) * heSo(b, "NH₃")) / heSo(b, "NO") / heSo(a, "NH₃")) * KL("(NH₂)₂CO") / (c / 100)); } },
-  { id: "hh1", has: "Đất của một thửa ruộng đã chua", right: (q) => mot(q.o.filter((f) => !/NH₄/.test(f)), "không có ion ammonium") },
+  { id: "hh1", has: "Nhiều xe tải chạy dầu", right: (q) => { const [c] = so(q.q, "dung dịch urea #%"), [V] = so(q.q, "Để khử hết # L khí NO"), a = ptCua(q.q), b = ptCua(q.q, 1); duNT(q, "(NH₂)₂CO"); assert.ok(canBang(a) && canBang(b) && so(q.q, "chiếm # L")[0] === V_MOL); return gon((((V / V_MOL) * heSo(b, "NH₃")) / heSo(b, "NO") / heSo(a, "NH₃")) * KL("(NH₂)₂CO") / (c / 100)); } },
+  { id: "hh1", has: "Đất của một vườn rau đã chua", right: (q) => mot(q.o.filter((f) => !/NH₄/.test(f)), "không có ion ammonium") },
 
   /* ----- Hoá học, Đề 2 ----- */
-  { id: "hh2", has: "có hằng số cân bằng KC ở 25 °C ghi bên cạnh", right: (q) => { const k = q.o.map((o) => { assert.ok(canBang(ptCua(o))); return so(o, "KC = #")[0]; }), M = Math.max(...k); assert.ok(k.filter((v) => v !== M).every((v) => v < 0.01)); return q.o[k.indexOf(M)]; } },
+  { id: "hh2", has: "hằng số cân bằng KC của chúng ở 25 °C", right: (q) => { const k = q.o.map((o) => { assert.ok(canBang(ptCua(o))); return so(o, "KC = #")[0]; }), M = Math.max(...k); assert.ok(k.filter((v) => v !== M).every((v) => v < 0.01)); return q.o[k.indexOf(M)]; } },
   { id: "hh2", has: "phản ứng nghịch là phản ứng", right: (q) => { const [a, b] = tach(ptCua(q.q)).map((v) => v.map((c) => c.f)); return "phân huỷ " + b.join(" và ") + " thành " + a.join(" và "); } },
   { id: "hh2", has: "Đẩy pit-tông cho thể tích hỗn hợp còn một nửa", right: (q) => { const pt = ptCua(q.q), k = chuyenDich(pt, null, "tăng áp suất"); assert.ok(canBang(pt)); coY(q, 0, /^Màu tím của hỗn hợp đậm hơn trước\.$/); coY(q, 1, /^Nồng độ của mỗi chất trong xi lanh tăng gấp đôi\.$/); coY(q, 2, /^Cân bằng chuyển dịch theo chiều thuận\.$/); coY(q, 3, /^Số mol I₂ trong xi lanh không thay đổi\.$/); return [true, k === 0 || Object.is(k, -0), k === 1, k === 0 || Object.is(k, -0)]; } },
   { id: "hh2", has: "COCl₂(g) ⇌ CO(g) + Cl₂(g) có KC", right: (q) => { const pt = ptCua(q.q), [K] = so(q.q, "có KC = #"), [c] = so(q.q, "đều có nồng độ # mol/L"); assert.ok(canBang(pt)); const x = gon((c * c) / K); assert.ok(gan(tinhKC(pt, { CO: c, "Cl₂": c, "COCl₂": x }), K)); return x; } },
   { id: "hh2", has: "tạo thành ester CH₃COOC₂H₅", right: (q) => { // nghiệm của x² = KC(a − x)(b − x) trong khoảng (0; a), tìm bằng chia đôi
-    const [K] = so(q.q, "có KC = #"), [a, b] = so(q.q, "Trộn # mol CH₃COOH với # mol C₂H₅OH"); assert.ok(canBang("CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O")); let l = 0, r = Math.min(a, b); for (let i = 0; i < 80; i++) { const m = (l + r) / 2; if (m * m < K * (a - m) * (b - m)) l = m; else r = m; } return gon(l); } },
+    const [K] = so(q.q, "có KC = #"), [a, b] = so(q.q, "Trộn # mol CH₃COOH với # mol C₂H₅OH"); assert.ok(canBang("CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O")); let l = 0, r = Math.min(a, b); for (let i = 0; i < 80; i++) { const m = (l + r) / 2; if (m * m < K * (a - m) * (b - m)) l = m; else r = m; } coX(q, vn(K - 1) + "x² − " + vn(K * (a + b)) + "x + " + vn(K * a * b) + " = 0"); return gon(l); } },
   { id: "hh2", has: "Một người hoảng sợ, thở gấp", right: (q) => { const pt = ptCua(q.q).replace(/\(aq\)|\(l\)/g, ""), k = chuyenDich(pt, null, "bớt CO₂"); assert.ok(canBang(pt)); return "cân bằng chuyển dịch theo " + CHIEU[k] + ", pH của máu " + (k === -1 ? "tăng" : "giảm"); } }, // chiều nghịch lấy bớt H⁺ nên pH tăng
   { id: "hh2", has: "Phương trình điện li nào sau đây viết đúng", right: (q) => mot(q.o.filter((o) => { assert.ok(canBang(o)); return /→/.test(o) === dienLiManh(tach(o)[0][0].f); }), "dùng đúng loại mũi tên") },
-  { id: "hh2", has: "Trong phản ứng HNO₂ + H₂O", right: (q) => { const [a, b] = tach(ptCua(q.q)).map((v) => v.map((c) => c.ten)); assert.ok(canBang(ptCua(q.q)) && a.includes("H₂O") && b.includes("H₃O⁺") && CAP.some((c) => c[0] === "H₃O⁺" && c[1] === "H₂O")); return "base, vì nhận proton"; } },
+  { id: "hh2", has: "HNO₂ tan trong nước thì có cân bằng", right: (q) => { const [a, b] = tach(ptCua(q.q)).map((v) => v.map((c) => c.ten)); assert.ok(canBang(ptCua(q.q)) && a.includes("H₂O") && b.includes("H₃O⁺") && CAP.some((c) => c[0] === "H₃O⁺" && c[1] === "H₂O")); return "base, vì nhận proton"; } },
   { id: "hh2", has: "Dung dịch của chất nào dẫn điện tốt nhất", right: (q) => { const n = q.o.map(soIon), M = Math.max(...n); return mot(q.o.filter((_, i) => n[i] === M), "nhiều ion nhất"); } },
   { id: "hh2", has: "Trên thang pH ở hình bên", right: (q) => {
-    const d = docThangPH(q.svg, "thang pH"); assert.deepEqual(Object.keys(d).sort(), ["Dầu gội", "Giấm", "Nước biển", "Nước vôi"].sort()); const [c] = so(q.o[1], "nồng độ ion OH⁻ là # mol/L"), [k] = so(q.o[3], "Nồng độ ion H⁺ trong giấm gấp # lần trong dầu gội"); coY(q, 0, /^Dầu gội này có môi trường base\.$/); coY(q, 2, /thì chắc chắn được dung dịch có pH = 7,5\.$/); assert.ok(gan((d["Giấm"] + d["Nước vôi"]) / 2, 7.5));
-    coX(q, "pH = " + d["Dầu gội"] + " là môi trường acid yếu", "pH = " + d["Giấm"] + " và pH = " + d["Dầu gội"]); return [d["Dầu gội"] > 7, gan(c, 10 ** (d["Nước vôi"] - 14), 1e-6), false, gan(k, 10 ** (d["Dầu gội"] - d["Giấm"]), 1e-6)]; } },
+    const d = docThangPH(q.svg, "thang pH"); assert.deepEqual(Object.keys(d).sort(), ["Dầu gội", "Giấm", "Nước biển", "Nước vôi trong"].sort()); const [c] = so(q.o[1], "nồng độ ion OH⁻ là # mol/L"), [k] = so(q.o[3], "Nồng độ ion H⁺ trong giấm gấp # lần trong dầu gội"); coY(q, 0, /^Nhúng giấy quỳ tím vào mẫu nước biển thì giấy hoá đỏ\.$/); coY(q, 2, /^Trộn hai thể tích bằng nhau của giấm và nước vôi trong thì pH của dung dịch bằng trung bình cộng pH của hai mẫu\.$/);
+    // giấm pH = 3 là acetic acid khoảng 0,06 mol/L, nhiều hơn OH⁻ của nước vôi trong nên sau khi trộn vẫn có môi trường acid
+    const h = 10 ** -d["Giấm"]; assert.ok((h * h) / 1.75e-5 > 10 ** (d["Nước vôi trong"] - 14)); coX(q, "nước biển có pH = " + d["Nước biển"], "pH = " + d["Giấm"] + " và pH = " + d["Dầu gội"]); return [d["Nước biển"] <= 6, gan(c, 10 ** (d["Nước vôi trong"] - 14), 1e-6), false, gan(k, 10 ** (d["Dầu gội"] - d["Giấm"]), 1e-6)]; } },
   { id: "hh2", has: "Cho 0,46 g sodium vào nước", right: (q) => { const [m] = so(q.q, "Cho # g sodium"), [V] = so(q.q, "thu được # mL dung dịch"), pt = ptCua(q.x); duNT(q, "Na"); assert.ok(canBang(pt)); return gon(14 + Math.log10(((m / KL("Na")) * heSo(pt, "NaOH")) / heSo(pt, "Na") / (V / 1000)), 6); } },
   { id: "hh2", has: "Dung dịch của một acid yếu HX", right: (q) => { const [c, p] = so(q.q, "có nồng độ # mol/L và pH = #"); return gon((100 * 10 ** -p) / c); } },
   { id: "hh2", has: "Nạp đầy khí NH₃ khô vào bình cầu", right: (q) => { // khí tan nhiều trong nước (NH₃, HCl) thì áp suất trong bình giảm mạnh; N₂ tan rất ít
@@ -438,8 +443,8 @@ const CHECKS = [
   { id: "hh2", has: "HNO₃ chỉ thể hiện tính acid", right: (q) => mot(q.o.filter((pt) => { assert.ok(canBang(pt)); const [a, b] = tach(pt), KL_ = { Cu: 2, Fe: 3 }; assert.ok(a.some((c) => c.f === "HNO₃")); return b.filter((c) => c.nt.N).every((c) => soOxi(c.f, "N", KL_) === soOxi("HNO₃", "N")); }), "giữ nguyên số oxi hoá của nitrogen") },
   { id: "hh2", has: "qua ống đựng CuO dư nung nóng", right: (q) => { const [m] = so(q.q, "Dẫn # g khí NH₃"), pt = ptCua(q.q); duNT(q, "NH₃", "Cu"); assert.ok(canBang(pt)); return gon(((m / KL("NH₃")) * heSo(pt, "Cu") * KL("Cu")) / heSo(pt, "NH₃")); } },
   { id: "hh2", has: "Phân đạm ammonium sulfate được sản xuất từ ammonia", essay: (q) => {
-    const pt = ptCua(q.q), f = "(NH₄)₂SO₄", [m] = so(q.q, "để sản xuất # tấn (NH₄)₂SO₄"), [h] = so(q.q, "hiệu suất phản ứng là #%"), [b] = so(q.q, "cần bón # kg nitrogen"); duNT(q, f); assert.ok(canBang(pt)); const n = (m * 1000) / KL(f), a = (n * heSo(pt, "NH₃") * KL("NH₃")) / (h / 100), N = 2 * NTK.N, p = (100 * N) / KL(f), kq = (b * KL(f)) / N;
-    coThang(q, "= " + vn(n) + " kmol, cần " + vn(n * heSo(pt, "NH₃")) + " kmol NH₃", "= " + vn(a) + " kg", "≈ " + vn(p, 1) + "%", "= " + vn(kq) + " kg"); coX(q, "= " + vn(a) + " (kg)", "≈ " + vn(p, 1) + "%", "= " + vn(kq) + " (kg)"); coDapSo(q, "b) " + vn(a) + " kg", "c) " + vn(p, 1) + "%", "d) " + vn(kq) + " kg"); } },
+    const pt = ptCua(q.q), f = "(NH₄)₂SO₄", [m] = so(q.q, "để sản xuất # tấn (NH₄)₂SO₄"), [h] = so(q.q, "hiệu suất phản ứng là #%"), [b] = so(q.q, "cần bón # kg nitrogen"); duNT(q, f); assert.ok(canBang(pt) && soOxi("NH₃", "N") === -3 && soOxi("NH₄Cl", "N", { Cl: -1 }) === -3 && soOxi("H₂SO₄", "S") === 6 && soOxi("Na₂SO₄", "S") === 6); coThang(q, "của N (−3) và của S (+6) không đổi", "nên là base"); const n = (m * 1000) / KL(f), a = (n * heSo(pt, "NH₃") * KL("NH₃")) / (h / 100), N = 2 * NTK.N, p = (100 * N) / KL(f), kq = (b * KL(f)) / N;
+    coThang(q, "= " + vn(n) + " kmol, cần " + vn(n * heSo(pt, "NH₃")) + " kmol NH₃", "= " + vn(a) + " kg", "≈ " + vn(p, 1) + "%", "= " + vn(kq) + " kg", "dùng " + vn(p, 1) + "% được khoảng " + vn((100 * b) / +p.toFixed(1), 1) + " kg"); coX(q, "= " + vn(a) + " (kg)", "≈ " + vn(p, 1) + "%", "= " + vn(kq) + " (kg)"); coDapSo(q, "b) " + vn(a) + " kg", "c) " + vn(p, 1) + "%", "d) " + vn(kq) + " kg"); } },
   { id: "hh2", has: "1 L nước (nặng 1 000 g) hoà tan được nhiều nhất", right: (q) => { const [m0] = so(q.q, "1 L nước (nặng # g)"), [V] = so(q.q, "khoảng # L khí NH₃"); duNT(q, "NH₃"); assert.ok(so(q.q, "chiếm # L")[0] === V_MOL); const m = (V / V_MOL) * KL("NH₃"); coX(q, "≈ " + vn(m, 0) + " (g)"); return (100 * m) / (m0 + m); } },
   { id: "hh2", has: "xe cộ của một thành phố thải ra", right: (q) => { const [m] = so(q.q, "thải ra # tấn NO₂"), [p] = so(q.q, "Giả sử #% lượng khí này"), a = ptCua(q.q), b = ptCua(q.x); duNT(q, "CaCO₃", "HNO₃"); assert.ok(canBang(a) && canBang(b)); return gon((((((m / KL("NO₂")) * p) / 100) * heSo(a, "HNO₃")) / heSo(a, "NO₂") / heSo(b, "HNO₃")) * KL("CaCO₃")); } }
 ];
@@ -477,17 +482,19 @@ CHECKS.forEach((c) => {
   daKiem.add(q); n++;
 });
 // câu trả lời bằng số, câu có hình, câu tự luận, câu đúng/sai 4 ý nào cũng phải được tính lại, đọc lại ở trên
+// câu trả lời bằng số: lời giải viết ra đúng đáp án ở vị trí kết quả
+MON.forEach((m) => m.kho.filter((q) => q.type === "num").forEach((q) => assert.ok(new RegExp("(?:=|≈|là)\\s+" + escRe(vn(q.ans)) + "(?![\\d,])", "u").test(q.x), ten.get(q) + ": lời giải chưa viết ra đáp án " + vn(q.ans))));
 // bộ đọc hình, hàm hoá học bắt được chỗ cố ý viết sai
 {
   const cau = (has) => { const d = MON.flatMap((m) => m.kho).filter((q) => q.q.includes(has)); assert.equal(d.length, 1, has); return d[0]; }, hinh = (has) => cau(has).svg, sai = (has, doi) => { const c = CHECKS.find((x) => x.has === has); return c.right(Object.assign({}, cau(has), doi)); };
-  const vt = hinh("như đồ thị ở hình bên"), xt = hinh("Cảm biến vẽ lại li độ"), td = hinh("của một con lắc dao động tắt dần"), b4 = hinh("bốn đồ thị li độ"), cl = hinh("giữa hai vị trí P và Q"), tk = hinh("ba cách thu khí"), ph = hinh("Trên thang pH"), dp = hinh("Nạp đầy khí NH₃"), nh = hinh("Trộn N₂ và H₂"), nl = hinh("ghi lại động năng Wđ");
+  const vt = hinh("như đồ thị ở hình bên"), xt = hinh("cảm biến khoảng cách vẽ li độ"), td = hinh("của một con lắc dao động tắt dần"), b4 = hinh("bốn đồ thị li độ"), cl = hinh("giữa P và Q; K là"), tk = hinh("ba cách thu khí"), ph = hinh("Trên thang pH"), dp = hinh("Nạp đầy khí NH₃"), nh = hinh("Trộn N₂ và H₂"), nl = hinh("ghi lại động năng Wđ");
   assert.deepEqual(hinhSin(docLuoi(vt, "thử").net[0].p, "thử"), { A: 40, T: 2, t0: 0.5 }); assert.deepEqual(hinhSin(docLuoi(xt, "thử").net[0].p, "thử"), { A: 5, T: 1.6, t0: 0.4 }); assert.throws(() => docLuoi(vt.replace(">1,5</text>", ">1,4</text>"), "thử"), /tỉ lệ/); assert.throws(() => docLuoi(xt.replace(">−5</text>", ">−4</text>"), "thử"), /tỉ lệ/);
   const t0 = docTatDan(docLuoi(td, "thử").net[0].p, "thử"); assert.ok(t0.T === 2 && [8, 4, 2, 1].every((v, i) => Math.abs(t0.bien[i] - v) < 0.03)); assert.throws(() => docTatDan(docLuoi(xt, "thử").net[0].p, "thử"), /tỉ số|cách đều|khớp|tắt dần/);
   assert.equal(docBonXT(b4.replace(">(1)<", ">(k)<").replace(">(2)<", ">(1)<").replace(">(k)<", ">(2)<"), "thử")[1], "hình sin"); assert.throws(() => docBonXT(b4.replace(/<polyline [^>]*>/, ""), "thử"), /bốn đồ thị/);
   assert.deepEqual(docConLac(cl, "thử"), { P: 1.25, K: 0, Q: 1.25 }); assert.equal(docConLac(cl.replace(">1,25 cm<", ">2 cm<"), "thử").Q, 2); assert.throws(() => docConLac(cl.replace(">K<", ">P<"), "thử"), /một tên/);
   assert.equal(docThuKhi(tk.replace(">(1)<", ">(k)<").replace(">(3)<", ">(1)<"), "thử")[1], "qua nước"); assert.throws(() => docThuKhi(tk.replace(/<rect [^>]*>/g, ""), "thử"), /chậu nước/);
-  assert.equal(docThangPH(ph, "thử")["Nước vôi"], 12); assert.throws(() => docThangPH(ph.replace(">9</text>", ">19</text>"), "thử"), /dưới vạch/); assert.equal(docDaiPhun(dp.replace("khí NH₃ khô", "khí HCl khô"), "thử"), "HCl"); assert.throws(() => docDaiPhun(dp.replace(/<circle [^>]*>/, ""), "thử"), /một bình cầu/);
-  assert.throws(() => duongCua(nh, docLuoi(nh, "thử"), "(3)", "thử"), /một nhãn/); assert.throws(() => sai("Hình bên ghi lại động năng Wđ", { svg: nl.replace(/ stroke-dasharray="7 5"/, "") }), /nét liền/);
+  assert.equal(docThangPH(ph, "thử")["Nước vôi trong"], 12); assert.throws(() => docThangPH(ph.replace(">9</text>", ">19</text>"), "thử"), /dưới vạch/); assert.equal(docDaiPhun(dp.replace("khí NH₃ khô", "khí HCl khô"), "thử"), "HCl"); assert.throws(() => docDaiPhun(dp.replace(/<circle [^>]*>/, ""), "thử"), /một bình cầu/);
+  assert.throws(() => duongCua(nh, docLuoi(nh, "thử"), "(3)", "thử"), /một nhãn/); assert.throws(() => sai("Hình bên ghi lại động năng Wđ", { svg: nl.replace(">Wđ (mJ)<", ">Wt (mJ)<") })); assert.deepEqual(sai("Hình bên ghi lại động năng Wđ", { svg: nl.replace(/>(\d)0<\/text>/g, (m, d) => ">" + 2 * d + "0</text>") , x: cau("Hình bên ghi lại động năng Wđ").x.replace("bằng 40 mJ", "bằng 80 mJ").replace("= 20 (mJ)", "= 40 (mJ)") }), [false, false, false, true]);
   // công thức, phương trình, cân bằng
   assert.ok(KL("(NH₄)₂SO₄") === 132 && KL("(NH₂)₂CO") === 60 && KL("NH₄NO₃") === 80 && canBang("Ca₅(PO₄)₃OH(s) ⇌ 5Ca²⁺(aq) + 3PO₄³⁻(aq) + OH⁻(aq)") && canBang("Al³⁺ + H₂O ⇌ Al(OH)²⁺ + H⁺") && !canBang("Fe³⁺ + SCN⁻ ⇌ FeSCN⁺") && !canBang("N₂ + H₂ ⇌ 2NH₃"));
   const nh3 = "N₂(g) + 3H₂(g) ⇌ 2NH₃(g)"; assert.deepEqual(["tăng áp suất", "tăng nhiệt độ", "bớt NH₃", "thêm NH₃", "xúc tác"].map((t) => chuyenDich(nh3, -1, t)), [1, -1, 1, -1, 0]); assert.equal(Math.abs(chuyenDich("H₂(g) + I₂(g) ⇌ 2HI(g)", null, "tăng áp suất")), 0);
@@ -496,7 +503,45 @@ CHECKS.forEach((c) => {
   assert.ok(gan(goc("−2π/3"), (-2 * PI) / 3) && gan(goc("π"), PI) && docXT("x₂ = 7cos(10t + π/3) (cm)").w === 10 && soLan((t) => Math.cos(2 * PI * t), 0.5, 0, 2) === 4);
   // đổi số liệu của đề thì đáp án tính được đổi theo
   const doi = (has, a, b) => { const q = cau(has); assert.ok(q.q.includes(a), a); return sai(has, { q: q.q.replace(a, b) }); };
-  assert.ok(gan(doi("Trên trạm vũ trụ", "750 N/m", "600 N/m"), 48) && gan(doi("Khi vật nằm yên, lò xo dãn 9 cm", "dãn 9 cm", "dãn 4 cm"), 0.4) && gan(doi("mililít nước cất vào 20 mL dung dịch HCl", "vào 20 mL", "vào 50 mL"), 450) && gan(doi("tạo thành ester CH₃COOC₂H₅", "với 1,6 mol", "với 1 mol"), 2 / 3, 1e-6) && gan(doi("Trong bình phản ứng 2 L", "bình phản ứng 2 L", "bình phản ứng 1 L"), 30));
+  assert.ok(gan(doi("Trên trạm vũ trụ", "750 N/m", "600 N/m"), 48) && gan(doi("Khi vật nằm yên, lò xo dãn 9 cm", "dãn 9 cm", "dãn 4 cm"), 0.4) && gan(doi("mililít nước cất vào 20 mL dung dịch HCl", "vào 20 mL", "vào 50 mL"), 450) && gan(doi("Dung dịch của một acid yếu HX", "nồng độ 0,05 mol/L", "nồng độ 0,1 mol/L"), 1) && gan(doi("vào một thiết bị kín thể tích 5 L", "thể tích 5 L", "thể tích 2,5 L"), 45));
+}
+
+/* ---------- câu khái niệm nhiều lựa chọn (không có phép tính, không có hình) ----------
+   [nguồn, đoạn chữ của đề, đáp án đúng, cụm chữ của sách in năm 2026 làm căn cứ]. Câu nào của hai kho cũng khớp đúng một mục CHECKS hoặc đúng
+   một dòng ở bảng này; có OnUp-Book thì mọi cụm chữ phải có trong chữ OCR của đúng cuốn (so bỏ dấu, ở phần so sách bên dưới). Câu suy luận
+   thì cụm chữ là ý của sách dùng để suy ra đáp án. */
+const KHAI_NIEM = [
+  ["vl1", "Dao động nào sau đây là dao động tuần hoàn?", "Dao động của màng loa khi loa phát ra một nốt nhạc ngân dài", ["vật trở lại vị trí cũ theo hướng cũ thì dao động của vật đó là tuần hoàn"]],
+  ["vl1", "thế năng của con lắc lò xo nằm ngang và của con lắc đơn", "thế năng đàn hồi, thế năng trọng trường", ["Thế năng của con lắc đơn là thế năng trọng trường", "với k là độ cứng của lò xo"]],
+  ["vl1", "Thiết bị nào sau đây ứng dụng dao động tắt dần?", "Tay co thuỷ lực giữ cho cánh cửa khép lại êm", ["ứng dụng của dao động tắt dần", "giảm xóc để làm tắt nhanh dao động"]],
+  ["vl1", "Dao động nào sau đây là dao động cưỡng bức?", "Mặt bàn rung theo khi điện thoại đặt trên bàn rung báo cuộc gọi", ["dao động xảy ra dưới tác dụng của ngoại lực tuần hoàn"]],
+  ["vl1", "trước chiếc li thuỷ tinh mỏng", "tần số của âm càng gần tần số riêng của li", ["độ chênh lệch giữa tần số của ngoại lực và tần số riêng của hệ dao động"]],
+  ["vl2", "Dao động của con lắc đơn được coi là dao động điều hoà khi", "dây luôn lệch rất ít, không quá khoảng 10°", ["Người ta tạo ra dao động điều hoà của một con lắc đơn với biên độ dao động nhỏ", "gần như"]],
+  ["vl2", "động năng lớn nhất của nó", "bằng thế năng lớn nhất", ["Theo định luật bảo toàn năng lượng nếu bỏ qua ma sát thì động năng của vật không mất đi"]],
+  ["vl2", "Lò vi sóng làm nóng thức ăn", "Nước", ["tần số dao động riêng của các phân tử nước trong thực phẩm"]],
+  ["vl2", "Sau một thời gian đủ dài, dao động của con lắc có biên độ", "không đổi theo thời gian", ["Dao động cưỡng bức có biên độ không đổi"]],
+  ["hh1", "trường hợp nào dưới đây là phản ứng một chiều?", "Đốt dây magnesium trong khí oxygen", ["các chất sản phẩm không phản ứng được với nhau để tạo thành các chất đầu"]],
+  ["hh1", "Theo nguyên lí Le Chatelier", "làm giảm tác động đó", ["theo chiều làm giảm tác động bên ngoài đó"]],
+  ["hh1", "Khi chuẩn độ, dụng cụ nào", "Burette", ["Mở khoá burette nhỏ từng giọt"]],
+  ["hh1", "Diêm tiêu Chile", "NaNO₃", ["sodium nitrate thường gọi là diêm tiêu Chile"]],
+  ["hh1", "Chất xúc tác của phản ứng này là", "Pt", ["900 °C với xúc tác Pt"]],
+  ["hh1", "Phần gọi là “NO_x nhiệt” sinh ra khi", "nhiệt độ rất cao làm N₂ của không khí hoá hợp với O₂", ["Nhiệt độ rất cao trên 3 000 °C"]],
+  ["hh2", "kí hiệu [NH₃] chỉ", "nồng độ mol của NH₃ lúc cân bằng", ["là nồng độ mol của các chất"]],
+  ["hh2", "pH của một mẫu nước hồ", "máy đo pH", ["Khi cần xác định giá trị pH chính xác hơn, người ta sử dụng máy đo pH"]],
+  ["hh2", "Phân tử NH₃ có dạng hình học nào", "Chóp tam giác", ["dạng hình học là chóp tam giác"]],
+  ["hh2", "Ở những hồ bị phú dưỡng", "thiếu oxygen hoà tan", ["gây thiếu nguồn oxygen trầm trọng cho các loài khác"]],
+  ["hh2", "có chứa ion NH₄⁺ hay không", "dung dịch NaOH", ["với dung dịch kiềm, sinh ra khí ammonia có mùi khai"]],
+  ["hh2", "có khí N₂O. Khí này có tên là", "dinitrogen oxide", ["Dinitrogen oxide | Nitrogen monoxide | Nitrogen dioxide Dinitrogen tetroxide"]],
+  ["hh2", "Ammonia hoá lỏng ở −33 °C", "giữa các phân tử NH₃ có liên kết hydrogen", ["khả năng tạo liên kết hydrogen mạnh với nhau", "Ammonia dễ hoá lỏng"]]
+];
+{
+  const dem = new Map(KHAI_NIEM.map((k) => [k, 0]));
+  MON.flatMap((m) => m.kho).forEach((q) => {
+    const at = ten.get(q) + ": " + q.q.slice(0, 50), d = KHAI_NIEM.filter((k) => ten.get(q).startsWith(k[0] + "#") && q.q.includes(k[1])); d.forEach((k) => dem.set(k, dem.get(k) + 1));
+    assert.equal(d.length, daKiem.has(q) ? 0 : 1, at + ": câu cần đúng một mục CHECKS hoặc một dòng KHAI_NIEM"); if (!d.length) return;
+    assert.equal(q.type, "mc", at); assert.strictEqual(q.o[0], d[0][2], at + ": đáp án khác bảng KHAI_NIEM");
+  });
+  dem.forEach((v, k) => assert.equal(v, 1, "dòng KHAI_NIEM khớp đúng một câu: " + k[1]));
 }
 
 /* ---------- phép tính viết trong lời giải, thang chấm ----------
@@ -764,12 +809,15 @@ MON.forEach((m) => {
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n") + "\nĐáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I (xem tay):\n" + chuLoCD.join("\n") + "\nĐáp án bằng số:\n" + lo.concat(loCD).join("\n"));
 // đã xem (Phiên N11-gk1-vatli-hoahoc), không câu nào cho biết đáp án của câu kia. Vật lí: 2π/3 ở vl2#12 là tần số góc của phao, ở vl1#8 là pha ban
-// đầu; vl2#7 nói con lắc đổi chiều, vl1#9, vl2#10 nhắc biên phía âm mà không nói đến gia tốc; các câu nhắc cơ năng tính độ lớn hoặc tỉ số, không
-// nói đại lượng nào giữ nguyên. Hoá học: NO₃⁻ ở hh1#25 là ion của phân bón; Ca(NO₃)₂, phản ứng của HNO₃ ở hh2#25 là của đá vôi; hh1#5 dùng NaOH
-// làm kết tủa Fe³⁺; công thức NH₃ có ở gần như mọi câu của chủ đề nhưng không câu nào kèm mùi khai (dấu hiệu chính của khí X ở ck1-hh1#7).
-const DA_XEM = ["vl2#12 → vl1#8: 2π 3 rad", "vl2#7 → vl2#2: chiều chuyển động", "vl1#9 → vl2#5: trí biên phía", "vl1#9 → vl2#5: biên phía âm", "vl2#10 → vl2#5: biên phía âm", "vl1#9 → vl2#23: đổi theo thời", "hh1#25 → hh1#12: nước tạo ra",
-  "hh2#18 → hh1#18: hợp với o₂", "hh2#25 → hh1#25: ca no₃ ₂", "hh1#21 → hh2#2: nh₃ lúc cân", "hh1#5 → hh2#17: dung dịch naoh", "hh1#25 → hh2#18: no₃⁻", "hh2#15 → hh2#20: tử nh₃ có", "hh2#25 → hh2#21: + 2hno₃ →", "hh2#25 → hh2#21: no₃ ₂ +"];
-const DA_XEM_CHU_DE = ["ck1-vl2#7 → vl2#15: năng lớn nhất", "vl2#10 → ck1-vl1#1: khoảng thời gian", "vl1#15 → ck1-vl1#6: cơ năng", "vl1#16 → ck1-vl1#6: cơ năng", "vl2#16 → ck1-vl1#6: cơ năng", "vl2#17 → ck1-vl1#6: cơ năng", "vl2#19 → ck1-vl1#6: cơ năng", "vl2#21 → ck1-vl1#6: cơ năng",
+// đầu; vl1#21, vl1#25 có chữ “dao động mà”, “tần số dao động” của việc khác; vl1#9, vl2#10 nhắc biên phía âm mà không nói đến gia tốc; vl2#17 nói
+// động năng lớn nhất bằng cơ năng, không so với thế năng lớn nhất; các câu nhắc cơ năng tính độ lớn hoặc tỉ số, không nói đại lượng nào giữ nguyên;
+// ck1-vl2#6 nói thế năng của lò xo, vl1#14 còn phải chọn thế năng của con lắc đơn. Hoá học: hh1#25 là ion H⁺ do rễ cây nhả ra; Ca(NO₃)₂, phản ứng
+// của HNO₃ ở hh2#25 là của đá vôi; hh1#5 dùng NaOH làm kết tủa Fe³⁺; công thức NH₃ có ở gần như mọi câu của chủ đề nhưng không câu nào kèm mùi khai
+// (dấu hiệu chính của khí X ở ck1-hh1#7).
+const DA_XEM = ["vl2#12 → vl1#8: 2π 3 rad", "vl1#21 → vl2#2: dao động mà", "vl1#25 → vl2#2: số dao động", "vl1#9 → vl2#5: trí biên phía", "vl1#9 → vl2#5: biên phía âm", "vl2#10 → vl2#5: biên phía âm", "vl2#17 → vl2#15: năng lớn nhất",
+  "vl1#9 → vl2#23: đổi theo thời", "hh1#25 → hh1#12: ra ion h⁺", "hh2#25 → hh1#25: ca no₃ ₂", "hh1#21 → hh2#2: nh₃ lúc cân", "hh1#5 → hh2#17: dung dịch naoh", "hh2#15 → hh2#20: tử nh₃ có", "hh2#25 → hh2#21: + 2hno₃ →", "hh2#25 → hh2#21: no₃ ₂ +"];
+const DA_XEM_CHU_DE = ["ck1-vl2#6 → vl1#14: thế năng đàn", "ck1-vl2#6 → vl1#14: năng đàn hồi", "ck1-vl1#1 → vl2#2: số dao động", "ck1-vl2#7 → vl2#15: năng lớn nhất", "vl1#24 → ck1-vlr#7: đổi tần số", "vl2#10 → ck1-vl1#1: khoảng thời gian",
+  ...["vl1#15", "vl1#16", "vl2#16", "vl2#17", "vl2#19", "vl2#21"].map((c) => c + " → ck1-vl1#6: cơ năng"),
   "ck1-hh2#5 → hh1#12: nước tạo ra", ...["hh1#17", "hh1#21", "hh1#22", "hh1#23", "hh1#24", "hh2#15", "hh2#17", "hh2#19", "hh2#20", "hh2#22", "hh2#24"].map((c) => c + " → ck1-hh1#7: nh₃")];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(chuLoCD, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
@@ -783,7 +831,7 @@ assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của h
   assert.deepEqual(thuLo([tim("vận động viên chạy đường dài"), gia(khac, "Ví dụ T = 1,2 s.")]), ["1,2 s"]);
   assert.deepEqual(thuLo([tim("vận động viên chạy đường dài"), gia(khac, "Ví dụ d = 1,2 m.")]), []);
   assert.deepEqual(thuLo([tim("Dẫn 7,437 L khí NH₃"), gia(khacH, "Khối lượng muối là 24 g.")]), ["24 g"]);
-  assert.ok(thuLo([tim("Bệnh viện bảo quản mẫu máu"), gia(khacH, "Nitrogen lỏng có nhiệt độ rất thấp nên bỏng lạnh.")]).includes("độ rất thấp"));
+  assert.ok(thuLo([tim("Ở những hồ bị phú dưỡng"), gia(khacH, "Nước hồ thiếu oxygen hoà tan.")]).includes("thiếu oxygen hoà"));
 }
 
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ----------
@@ -793,6 +841,8 @@ const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$
 const tatCa = MON.flatMap((m) => m.kho);
 if (SACH.length) {
   MON.forEach((m) => assert.ok(SACH.some((f) => f.includes(m.sach)), "OnUp-Book có " + m.sach));
+  // căn cứ của câu khái niệm (KHAI_NIEM): cụm chữ có trong đúng cuốn của môn
+  MON.forEach((m) => { const cuon = " " + khongDau(fs.readFileSync(SACH.find((f) => f.includes(m.sach)), "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")) + " "; KHAI_NIEM.filter((k) => m.kho.some((q) => ten.get(q).startsWith(k[0] + "#"))).forEach((k) => k[3].forEach((s) => assert.ok(cuon.includes(" " + khongDau(s) + " "), "sách không có “" + s + "” (câu “" + k[1] + "”)"))); });
   const sach = " " + SACH.map((f) => khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " "))).join(" | ") + " ";
   const muc = tatCa.map((q) => [ten.get(q), chu(q)]).concat(MON.flatMap((m) => m.DE.map((id) => ["lời dặn " + id, [bank(id).note]])));
   const bao = (k) => muc.flatMap(([t, ds]) => ds.flatMap((s) => chuoi(s, k).filter((c) => traChu.co(sach, c)).map((c) => `${t}: ${c}`)));

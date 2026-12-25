@@ -3572,6 +3572,9 @@ window.ONTAP_SEED_BANKS = [
       "Dao động điều hoà. Vận tốc, gia tốc trong dao động điều hoà": [2, 1, 2], "Sự chuyển hoá năng lượng trong dao động điều hoà": [1, 1, 1],
       "Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng": [1, 1, 1], "Mô tả sóng. Sóng ngang. Sóng dọc. Sóng điện từ": [3, 2, 1],
       "Giao thoa sóng": [1, 2, 1], "Sóng dừng": [2, 1, 1] } } },
+  /* Vật lí 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1–7, Chương I Dao động; Phiên N11-gk1-vatli-hoahoc). Kho câu = 50 câu của 2 đề cố
+     định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I (đề “Ôn
+     chủ đề” rút chung câu hai kho). Hai câu tự luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "vatli11-gk1-de1", title: "Vật lí 11 · Giữa kì I · Đề 1", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-gk1-de2", title: "Vật lí 11 · Giữa kì I · Đề 2", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-gk1-ngau-nhien", title: "Vật lí 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js",
@@ -3586,6 +3589,9 @@ window.ONTAP_SEED_BANKS = [
       "Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen": [2, 1, 1], "Sulfur và sulfur dioxide. Sulfuric acid và muối sulfate": [2, 1, 1],
       "Hợp chất hữu cơ. Phương pháp tách biệt và tinh chế": [2, 2, 1], "Công thức phân tử hợp chất hữu cơ": [1, 1, 1],
       "Cấu tạo hoá học hợp chất hữu cơ": [1, 1, 1] } } },
+  /* Hoá học 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1, 2, 4–6; Phiên N11-gk1-vatli-hoahoc). Kho câu = 50 câu của 2 đề cố định,
+     không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I. Hai câu tự
+     luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "hoahoc11-gk1-de1", title: "Hóa học 11 · Giữa kì I · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-gk1-de2", title: "Hóa học 11 · Giữa kì I · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-gk1-ngau-nhien", title: "Hóa học 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
