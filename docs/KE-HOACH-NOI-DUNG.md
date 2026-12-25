@@ -1181,7 +1181,7 @@ Lượt PO ngày 16/12/2026 viết, khi chủ app giao PO chốt các điểm c�
 
 Phiên 9aj (công cụ làm đề báo thiếu, chạy chậm; L69), lượt PO tự chạy ngày 24/12/2026 thêm trước 9ac, đã xong ngày 25/12/2026 (PR #543).
 
-Phiên 9ak (màu của biểu đồ nhiều phần, hai biểu đồ cột đè nhau; L70, L71), PO thêm ngày 24/12/2026 khi chủ app giao ghi lỗi, đã xong ngày 25/12/2026 (PR #SOPR). Biểu đồ mới tô theo đoạn “Màu của biểu đồ nhiều phần” ở mục 3.2.
+Phiên 9ak (màu của biểu đồ nhiều phần, hai biểu đồ cột đè nhau; L70, L71), PO thêm ngày 24/12/2026 khi chủ app giao ghi lỗi, đã xong ngày 25/12/2026 (PR #545). Biểu đồ mới tô theo đoạn “Màu của biểu đồ nhiều phần” ở mục 3.2.
 
 **Phiên BS9-hk1-toan · Bổ sung câu Toán 9 (học kì I)**
 > Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 3; đoạn chung của nhóm “Bổ sung câu cho chủ đề ít câu: đã xong 4/12/2026”; đoạn đầu nhóm “Trước 28/2/2027: lời dặn, hai hình, chủ đề học kì I của môn thi vào 10, tốt nghiệp”). Thêm 44 câu riêng cho 9 chủ đề dưới 10 câu chấm tự động:

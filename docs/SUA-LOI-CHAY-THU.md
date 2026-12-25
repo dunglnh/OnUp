@@ -707,7 +707,7 @@ Lượt PO tự chạy ngày 24/12/2026 đọc “Chỗ chủ app nên xem” c�
 
 ### Nhóm AE · Chủ app giao ngày 24/12 (Phiên 9ak, 9ai)
 
-Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đồ tròn tô hai màu gần trùng) và giao PO ghi lỗi; cùng ngày hỏi vì sao cứ bị nhắc điền `contactUrl`. PO vẽ lại cả 1 472 hình của đề có sẵn trên `main` commit `7c73e63`, đo màu bằng code (ΔE là độ khác nhau của hai màu, CIE76: số càng nhỏ càng giống) và xem ảnh ở hai giao diện. Phiên 9ak đã sửa L70, L71 ngày 25/12/2026 (PR #SOPR; cách sửa ở mục 2).
+Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đồ tròn tô hai màu gần trùng) và giao PO ghi lỗi; cùng ngày hỏi vì sao cứ bị nhắc điền `contactUrl`. PO vẽ lại cả 1 472 hình của đề có sẵn trên `main` commit `7c73e63`, đo màu bằng code (ΔE là độ khác nhau của hai màu, CIE76: số càng nhỏ càng giống) và xem ảnh ở hai giao diện. Phiên 9ak đã sửa L70, L71 ngày 25/12/2026 (PR #545; cách sửa ở mục 2).
 
 **L70. Biểu đồ nhiều phần tô màu gần như trùng nhau. Vừa.**
 - Hiện tượng: 48 biểu đồ có hai phần khó phân biệt bằng mắt. Phần nào của ai chỉ biết qua màu ở chú giải, mà câu hỏi hỏi đúng điều đó, nên con đoán. Gồm 34 biểu đồ tròn (lớp 5: 12, lớp 7: 5, lớp 8: 2, lớp 9: 8, lớp 12: 7) và 14 biểu đồ cột, miền Địa lí 10, 12. PR #474 đếm 33 biểu đồ tròn, thiếu `toan9-vao10-de9` câu 7.
@@ -1724,7 +1724,7 @@ Xong khi:
 
 ### Phiên 9ak
 
-Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #SOPR; ảnh trước, sau ở [hinh-9ak/](hinh-9ak/).
+Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #545; ảnh trước, sau ở [hinh-9ak/](hinh-9ak/).
 
 **L70 · Màu của biểu đồ.** Bộ màu chung ở mục 3.2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Màu của biểu đồ nhiều phần”. PO đã thử trên tám hình: hai phần bất kì khác nhau ΔE từ 22 (mắt thường), từ 18 (giả lập mù màu đỏ – lục), chữ số trên phần tô từ 4,5:1, ở cả hai giao diện.
 - Đổi ở cả phần vẽ và ô chú giải: `ok-soft` thành `ok` với `fill-opacity="0.45"`; `moc-soft` thành `moc` với `fill-opacity="0.45"`; `bad-soft` thành `moc` 0,45, hình không có `ok` thì thành `ok` 0,45. `acc-soft`, `sun-soft` giữ nguyên, nên script đọc cột `acc-soft` không phải sửa. Viền giữ nguyên, nên cột “Nhập khẩu” của hai hình (`diali12-gk2-de2` câu 13, `diali12-tn-de2` câu 17) tô tím nhạt mà viền vẫn cam.
@@ -1738,4 +1738,4 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạ
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #SOPR). Phiên chờ làm: 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545). Phiên chờ làm: 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
