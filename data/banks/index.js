@@ -973,6 +973,11 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 7 · Natural Wonders of the World": [1, 1, 1], "Unit 8 · Tourism": [1, 1, 1],
       "Unit 9 · World Englishes": [1, 1, 1], "Unit 10 · Planet Earth": [2, 1, 1], "Unit 11 · Electronic Devices": [1, 1, 1],
       "Unit 12 · Career Choices": [2, 1, 1], "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 9 · Thi thử vào 10 (đề tính điểm, Phiên K5; Phiên N9-vao10-ta). Khung đề theo cấu trúc Sở GD&ĐT TP.HCM công bố cho
+     năm 2026: 90 phút, 40 câu, mỗi câu 0,25 điểm; Part 1 ngữ âm 4 câu, Part 2 từ vựng, ngữ pháp, giao tiếp 12 câu (hai câu cuối là biển
+     báo, thông báo có hình), Part 3 đọc 12 câu (đoạn điền từ, bài đọc), Part 4 viết 12 câu (dạng của từ, cụm từ trong mục từ điển, viết
+     lại câu). Mức độ 16 Biết, 14 Hiểu, 10 Vận dụng. Mọi câu app chấm được nên không ghi auto; không có câu nghe, không có đề ngẫu nhiên
+     (pts không đi với pool). Đề 1: điền vào một email, bài đọc là thông báo; Đề 2: điền vào một bài báo ngắn, bài đọc là bài giới thiệu. */
   { id: "ta9-vao10-de1", title: "Tiếng Anh 9 · Thi thử vào 10 · Đề 1", grade: 9, subject: "Tiếng Anh", minutes: 90, n: 40, file: "9-ta.js", pts: 10 },
   { id: "ta9-vao10-de2", title: "Tiếng Anh 9 · Thi thử vào 10 · Đề 2", grade: 9, subject: "Tiếng Anh", minutes: 90, n: 40, file: "9-ta.js", pts: 10 },
 

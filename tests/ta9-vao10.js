@@ -182,7 +182,7 @@ const kieuMi = (s) => s.replace(/\bcentre\b/g, "center"); // cách viết của 
 /* ---------- câu 37–40: mỗi cấu trúc một hàm dựng { goc: câu gốc, hai: câu thứ hai, ans: mọi cách viết đúng } từ các phần của câu ---------- */
 const mao = (w) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
 const SAU_WISH = ["were", "was", "could be"]; // sau wish, nói về hiện tại: were (mọi ngôi), was (I, he, she, it), could + động từ
-const SO = { two: "2" }, DONG_NGHIA = { difficult: ["hard"] };
+const SO = { two: "2" }, DONG_NGHIA = { difficult: ["hard", "tough"] };
 const CAU_TRUC = {
   "không bằng": (x) => ({ goc: `${x.A} was ${SS_HON[x.adj]} than ${x.b}.`, hai: `${x.B} isn't ___ ${x.a}.`, ans: ["as", "so"].map((t) => `${t} ${x.adj} as`).concat(`as ${x.adj} ${mao(x.vat)} as`) }),
   "wish": (x) => ({ goc: `I'm not ${x.adj} enough to ${x.vp}. What a pity!`, hai: `I wish I ___ enough to ${x.vp}.`, ans: SAU_WISH.map((b) => `${b} ${x.adj}`) }),
@@ -321,7 +321,7 @@ function kiem(b, ev) {
   }
   // câu 35–36: cụm trong mục từ điển
   const W = TU_DIEN[N], muc = T.tudien.text.split("\n"), cums = muc.slice(1).map((l) => (/^• ([a-z' ]+?)(?: \([^)]*\))?: /.exec(l) || [])[1]);
-  assert.ok(muc[0].startsWith(W.muc + " (noun") && cums.length >= 2 && cums.every((c) => c && c.includes(W.muc)), b.id + ": mục từ điển có nghĩa và từ hai cụm chứa từ đó");
+  assert.ok(muc[0].startsWith(W.muc + " (noun") && cums.length >= 3 && cums.every((c) => c && c.includes(W.muc)), b.id + ": mục từ điển có nghĩa và từ ba cụm chứa từ đó (nhiều cụm hơn số chỗ trống)");
   [35, 36].forEach((k) => {
     const q = qs[k - 1], c = W[k], dung = doiDang(c.cum, c.doi);
     assert.ok(cums.includes(c.cum), `${at(k)}: cụm “${c.cum}” có trong mục từ điển`); assert.ok(q.q.startsWith(LD_CUM) && q.q.includes(`${c.truoc}___${c.sau === "." ? "" : " "}${c.sau}`), at(k) + ": lời dặn, chữ hai bên chỗ trống");
@@ -468,8 +468,8 @@ if (SACH.length) {
   const CT_SACH = { "không bằng": /\bas \w+ as\b/, wish: /wish \+ past simple/, "such … that": /\bsuch an? \w+ [\w ]+ that\b/, "the … the": /double comparatives/, "it takes": /\bit (takes|took)\b/, "tường thuật": /reported speech \(statements\)/,
     "mệnh đề quan hệ": /defining relative clauses/, "advise that": /suggest \/ advise \/ recommend/ };
   Object.values(VIET_LAI).flatMap((v) => Object.values(v).map((c) => c.ct)).forEach((c) => { assert.ok(CT_SACH[c], `thêm cấu trúc “${c}” vào CT_SACH`); assert.ok(CT_SACH[c].test(S69), `cấu trúc “${c}” có trong sách Tiếng Anh 6–9`); });
-  // từ ngoài sách Tiếng Anh 4–9
-  const ngoai = new Set(DE.flatMap((b) => [...tuSach([b.note].concat(b.questions.flatMap((q) => [q.q, q.x].concat(q.o || [], q.ans || [], chuSvg(q))), Object.values(b.passages).map((p) => p.text)).join(" | "))].filter((w) => !bien(w).some((x) => hoc.has(x)))));
+  // từ ngoài sách Tiếng Anh 4–9 (câu gõ đáp án: chỉ cách viết đầu, cách con thấy ở lời chữa)
+  const ngoai = new Set(DE.flatMap((b) => [...tuSach([b.note].concat(b.questions.flatMap((q) => [q.q, q.x].concat(q.o || [], q.ans ? [q.ans[0]] : [], chuSvg(q))), Object.values(b.passages).map((p) => p.text)).join(" | "))].filter((w) => !bien(w).some((x) => hoc.has(x)))));
   if (process.env.DO_HOC) console.log("Từ ngoài sách Tiếng Anh 4–9: " + [...ngoai].join(", "));
   [...ngoai].forEach((w) => assert.ok(NGOAI_SACH[w], `từ “${w}” không có trong sách Tiếng Anh 4–9 (đổi từ khác, hoặc ghi lí do ở NGOAI_SACH)`));
   Object.keys(NGOAI_SACH).forEach((w) => assert.ok(ngoai.has(w), `NGOAI_SACH ghi thừa “${w}”`));
