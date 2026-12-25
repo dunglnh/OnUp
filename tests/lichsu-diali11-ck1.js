@@ -43,7 +43,7 @@ const MON = [
   { ma: "lichsu", ten: "Lịch sử", sach: "lich-su-11", ki: "ls", PHAM_VI: "Lịch sử: Bài 1–4, trọng tâm Bài 3–4.", RIENG: 13, TRONG_TAM: [2, 3],
     BAI: [[CHU_LS[0], [1], "Bài 1. " + CHU_LS[0]], [CHU_LS[1], [2], "Bài 2. " + CHU_LS[1]], [CHU_LS[2], [3], "Bài 3. " + CHU_LS[2]],
       [CHU_LS[3], [4], "Bài 4. Sự phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay"]],
-    KHONG: {}, TACH: [2, 3], NHAC: ["Lịch sử 11, Bài 1–4", "(Bài 3–4)", "Đông Nam Á, Bài 5–6", "đề giữa kì II"] },
+    KHONG: {}, TACH: [3, 4], NHAC: ["Lịch sử 11, Bài 1–4", "(Bài 3–4)", "Đông Nam Á, Bài 5–6", "đề giữa kì II"] },
   { ma: "diali", ten: "Địa lí", sach: "dia-li-11", ki: "dl", PHAM_VI: "Địa lí: Bài 1–13, trọng tâm Bài 9–13.", RIENG: 15, TRONG_TAM: [2, 3, 4, 5],
     BAI: [[CHU_DL[0], [1, 2, 4], "PHẦN MỘT. MỘT SỐ VẤN ĐỀ VỀ KINH TẾ – XÃ HỘI THẾ GIỚI"], [CHU_DL[1], [6, 7], CHU_DL[1]], [CHU_DL[2], [9], CHU_DL[2]],
       [CHU_DL[3], [11], "Bài 11. Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội khu vực Đông Nam Á"], [CHU_DL[4], [12], "Bài 12. " + CHU_DL[4]], [CHU_DL[5], [13], "Bài 13. " + CHU_DL[5]]],
@@ -91,7 +91,7 @@ const [LS, DL] = MON;
     assert.deepEqual(bai.concat(Object.keys(m.KHONG).map(Number)).sort((a, b) => a - b), Array.from({ length: +den - +tu + 1 }, (_, i) => +tu + i), m.ma + ": các bài đúng phạm vi ghi ở ck1-l11");
     assert.ok(tt.every((b) => b >= +tu2 && b <= +den2) && bai.filter((b) => b >= +tu2).every((b) => tt.includes(b)), m.ma + ": các bài trọng tâm thuộc chủ đề trọng tâm");
     assert.ok(sum(m.TRONG_TAM.map((k) => sum(m.M[m.BAI[k][0]]))) * 2 > m.pool.n, m.ma + ": phần trọng tâm quá nửa số câu mỗi đề");
-    // kho giữa kì I (Lịch sử Bài 1–2, Địa lí Bài 1–7) dùng lại chữ chủ đề: không chủ đề nào có bài ở cả hai bên chỗ tách
+    // kho giữa kì I (Lịch sử Bài 1–3, Địa lí Bài 1–7) dùng lại chữ chủ đề: không chủ đề nào có bài ở cả hai bên chỗ tách
     assert.ok(m.BAI.every((b) => b[1].every((k) => k <= m.TACH[0]) || b[1].every((k) => k >= m.TACH[1])), m.ma + ": chủ đề tách được giữa Bài " + m.TACH.join(" và Bài "));
   });
 }
