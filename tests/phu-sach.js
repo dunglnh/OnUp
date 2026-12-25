@@ -33,6 +33,8 @@ if (opt.doc) {
 }
 
 // chữ của các đề đã chọn
+const sai = tham.slice(1).filter((t) => !D.chonDe(t).length);
+if (sai.length) { console.error(sai.map((t) => D.baoKho(t)).join("\n")); process.exit(1); }
 const de = tham.length > 1 ? [...new Set(tham.slice(1).flatMap((t) => D.chonDe(t)))] : D.kho();
 const kd = new Set(), doanXong = new Set();
 const them = (s) => D.chuoiTu(D.tuChuan(s), K, 2).forEach((c) => kd.add(c));

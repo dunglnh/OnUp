@@ -8,7 +8,10 @@
    - ghep-de.js với đề của một file câu hỏi mới (ghép vào bản chép của repo ở thư mục tạm): dòng danh mục đứng sau dòng cuối cùng không phải đề
      thử nghiệm, giữ thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe);
    - mục “kho khác” của soat-nhap.js tìm script giữ kho theo tên file, nên tên của mọi script so chuỗi 8 từ với kho khác phải cho ra mã kho có
-     trong danh mục (Phiên 9ah, L67).
+     trong danh mục (Phiên 9ah, L67);
+   - tên kho, tên cuốn gõ sai: tim.js, xem-chu-de.js, phu-sach.js báo rõ, gợi ý tên gần đúng, thoát mã khác 0 (Phiên 9aj, L69);
+   - dòng của đoạn đọc trùng nguyên dòng với kho khác (dòng ghi tên, năm sinh, năm mất của tác giả ở PR #524; câu văn ngắn ở câu mới): soat-nhap.js báo đúng
+     script sẽ báo; script nào có bước đó thì công cụ đọc được cách cắt dòng, kho đem so (Phiên 9aj, L69).
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
    tests/chay-mon.js chạy cả script này (Phiên 9ah). */
 "use strict";
@@ -33,7 +36,16 @@ try {
   assert.equal(r.ma, 0, r.ra); assert.ok(/lichsu12-tn-de\d+#\d+/.test(r.ra) && /\n {4}x: /.test(r.ra), "xem-chu-de.js: câu của chủ đề kèm lời giải");
   r = chay("tim.js", ["Tuần lễ vàng", "--kho", "12-lichsu.js", "--chi-kho"]);
   assert.equal(r.ma, 0, r.ra); assert.ok(r.ra.includes(MA + "#23"), "tim.js: thấy “Tuần lễ vàng” ở câu 23 Đề 8");
+  // tên kho gõ sai: báo rõ, kèm tên gần đúng, thoát mã khác 0, không in “Kho: 0 chỗ” như đã tìm mà không thấy (Phiên 9aj, L69)
+  r = chay("tim.js", ["Tuần lễ vàng", "--kho", "khongco.js", "--chi-kho"]);
+  assert.ok(r.ma !== 0 && r.ra.includes("Không có kho nào tên “khongco.js”") && !/\d chỗ/.test(r.ra), "tim.js: --kho không khớp kho nào thì báo rõ, thoát mã khác 0:\n" + r.ra);
+  ["tim.js", "xem-chu-de.js"].forEach((f) => { r = chay(f, f === "tim.js" ? ["Tuần lễ vàng", "--kho", "lichsu12.js"] : ["lichsu12.js"]);
+    assert.ok(r.ma !== 0 && /Không có kho nào tên “lichsu12\.js”[^\n]*Gần đúng: 12-lichsu\.js/.test(r.ra), f + ": gõ lichsu12.js thì gợi ý 12-lichsu.js:\n" + r.ra); });
   if (D.coSach()) {
+    r = chay("tim.js", ["Tuần lễ vàng", "--sach", "lichsu12"]);
+    assert.ok(r.ma !== 0 && /Không có cuốn sách nào tên “lichsu12”[^\n]*Gần đúng: lop-12\/lich-su-12/.test(r.ra), "tim.js: --sach không khớp cuốn nào thì báo rõ:\n" + r.ra);
+    r = chay("phu-sach.js", ["lop-12/lich-su-12", "khongco.js"]);
+    assert.ok(r.ma !== 0 && r.ra.includes("Không có kho nào tên “khongco.js”"), "phu-sach.js: tên kho sai thì báo rõ, không in độ phủ 0%:\n" + r.ra);
     r = chay("tim.js", ["Tuần lễ vàng", "--sach", "lich-su-12", "--chi-sach"]);
     assert.equal(r.ma, 0, r.ra); assert.ok(/lop-12\/lich-su-12 · trang in \d+/.test(r.ra), "tim.js: thấy “Tuần lễ vàng” trong Lịch sử 12");
     r = chay("phu-sach.js", ["lop-12/lich-su-12", "12-lichsu.js", "--it", "3"]);
@@ -115,6 +127,35 @@ try {
   fs.writeFileSync(taHong, "module.exports = " + JSON.stringify(dt) + ";\n");
   r = chay("soat-nhap.js", [taHong, "--mon", MON_TA]);
   assert.ok(/\[kho khác\] ta7-ck1-de1#1 q: tests\/ta9-ck1\.js sẽ báo/.test(r.ra), "câu chép câu Tiếng Anh 9 phải được báo “kho khác”:\n" + r.ra);
+
+  // dòng của đoạn đọc (Phiên 9aj, L69): script nào có bước “đoạn … dùng lại câu văn” thì công cụ đọc được cách cắt dòng và kho đem so
+  const SD = D.scriptSoKho().filter((s) => s.doan);
+  ["van10-ck1.js", "van12-ck2.js", "van7-ck1.js", "ta9-gk1.js"].forEach((f) => assert.ok(SD.some((s) => s.f === f), "tests/" + f + " có bước so từng dòng của đoạn đọc"));
+  SD.forEach((s) => {
+    assert.ok(!s.doan.loi, `tests/${s.f}: không đọc được bước “đoạn … dùng lại câu văn” (${s.doan.loi}): viết như tests/van10-ck1.js hay sửa docSoDoan của tests/de-chung.js`);
+    const cua = kho.filter((b) => s.giu.includes(D.kiCua(b.id))), kia = kho.filter(s.doan.khac), doan = cua.flatMap((b) => Object.values(b.passages || {}));
+    assert.ok(kia.length && !kia.some((b) => cua.includes(b)) && doan.flatMap((d) => s.doan.dong(d.text)).length > 20, `tests/${s.f}: kho đem so (${kia.length} đề), dòng của đoạn đọc`);
+  });
+  // dựng lại trường hợp của PR #524: đoạn đọc mới có dòng ghi tên, năm sinh, năm mất của một tác giả như đoạn đọc của kho Ngữ văn 10 cuối kì I (dưới
+  // 8 từ, chỉ tests/van10-ck1.js báo); một câu của kho Ngữ văn 7 có câu văn ngắn của đoạn đọc kho Ngữ văn 8 (tests/van8-ck1.js so cả với câu); đề
+  // không sửa thì không bị báo
+  const dongCua = (ki, re) => { for (const b of kho.filter((x) => D.kiCua(x.id) === ki)) for (const d of Object.values(b.passages || {})) { const x = String(d.text).split(/\n|(?<=[.!?…»])\s+/).find((l) => re.test(l) && D.boDau(l).split(" ").length < 8); if (x) return x; } return null; };
+  const tacGia = dongCua("van10-ck1", /^\([^()]+ – [^()]+, \d{4} – \d{4}\)$/), cauNgan = dongCua("van8-ck1", /^\p{Lu}[^«»“”]*( [^ «»“”]+){4,}\.$/u);
+  assert.ok(tacGia && cauNgan, "có dòng ghi tác giả ở đoạn đọc kho Ngữ văn 10 cuối kì I, câu văn ngắn ở đoạn đọc kho Ngữ văn 8 cuối kì I");
+  r = chay("ghep-de.js", ["--xuat", "van10-gk1-ngau-nhien", "van7-gk1-de1", "van11-gk1-de1"]);
+  assert.equal(r.ma, 0, r.ra);
+  const van = path.join(tam, "van.js");
+  fs.writeFileSync(van, r.ra);
+  const dv = JSON.parse(JSON.stringify(require(van))), pv = Object.keys(dv[0].passages)[0];
+  dv[0].passages[pv].text += "\n" + tacGia;
+  dv[1].questions[0].x += " " + cauNgan;
+  fs.writeFileSync(van, "module.exports = " + JSON.stringify(dv) + ";\n");
+  r = chay("soat-nhap.js", [van, "--khong-sach", "--het"]);
+  assert.equal(r.ma, 1, r.ra);
+  const nguyenDong = r.ra.split("\n").filter((l) => l.includes("[kho khác]") && l.includes("nguyên dòng"));
+  assert.ok(nguyenDong.some((l) => l.includes(`van10-gk1-ngau-nhien đoạn ${pv}: tests/van10-ck1.js sẽ báo`) && l.includes("“" + tacGia + "”")), "dòng ghi tác giả của đoạn đọc trùng kho khác phải được báo (PR #524):\n" + r.ra);
+  assert.ok(nguyenDong.some((l) => l.includes("van7-gk1-de1#1 x: tests/van8-ck1.js sẽ báo")), "câu văn của đoạn đọc kho Ngữ văn 8 có ở câu mới phải được báo:\n" + r.ra);
+  assert.ok(!nguyenDong.some((l) => l.includes("van11-gk1-de1")), "đề không sửa không bị báo:\n" + nguyenDong.join("\n"));
 
   // file câu hỏi mới: ghép hai đề (chép từ nháp của đề Lịch sử 12, đổi mã, tên, file) vào bản chép của repo ở thư mục tạm; dòng danh mục đứng
   // sau dòng cuối cùng không phải đề thử nghiệm, theo thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe)

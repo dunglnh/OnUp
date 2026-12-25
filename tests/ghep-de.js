@@ -153,7 +153,7 @@ if (opt.xuat) {
   console.log(`/* Nháp xuất từ data/banks/ ngày ${PHIEN} (node tests/ghep-de.js --xuat ${ds.join(" ")}). Sửa, soát bằng tests/soat-nhap.js, ghép lại bằng
    node tests/ghep-de.js <file này>: đề cùng mã được thay tại chỗ. Cách viết nháp: tests/README.md, mục 2. */
 module.exports = ${ra.length === 1 ? ra[0] : "[\n" + ra.join(",\n") + "\n]"};`);
-  process.exit(0);
+  return; // không gọi process.exit: nháp dài qua ống dẫn bị cắt ở 64 KB (Phiên 9aj)
 }
 
 /* ---------- ghép ---------- */
