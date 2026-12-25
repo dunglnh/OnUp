@@ -495,7 +495,7 @@ const CHECKS = [
     const tr = Object.keys(D).filter((K) => K !== "O" && dist(D[K], D.O) < C.r - 12); assert.equal(tr.length, 1); ["E", "F"].forEach((K) => assert.ok(dist(D[K], D.O) > C.r + 12, K + " nằm hẳn ngoài đường tròn")); return "Điểm " + tr[0]; } },
   { has: "Kí hiệu (K; 2,4 cm) chỉ hình nào dưới đây?", right: (q) => { const [, tam, bk] = /Kí hiệu \((.); (.+?)\)/.exec(q.q); return `Đường tròn tâm ${tam}, bán kính ${bk}`; } },
   { has: "điểm D đối xứng với C qua tâm O", right: (q) => mul(F(2), soTrongDe(q, /\(O; (\d+,\d+) cm\)/)[0]) },
-  { has: "Bộ phát wifi đặt tại điểm O phủ sóng", right: (q) => { const [r] = soTrongDe(q, /bán kính (\d+) m/), d = /lần lượt là (.+)\. Có/.exec(q.q)[1].split("; ").map((s) => fr(s.replace(/ m$/, ""))); assert.equal(d.length, 5); return d.filter((v) => cmp(v, r) <= 0).length; } },
+  { has: "Bộ phát wifi đặt tại điểm O có tầm phủ sóng", right: (q) => { const [r] = soTrongDe(q, /tầm phủ sóng (\d+) m/), d = /lần lượt là (.+)\. Có/.exec(q.q)[1].split("; ").map((s) => fr(s.replace(/ m$/, ""))); assert.equal(d.length, 5); return d.filter((v) => cmp(v, r) <= 0).length; } },
   { has: "Đường thẳng d đi qua tâm của đường tròn (O)", right: (q) => { const kc = [10, 77, 200, 311].flatMap((a) => [0, 35, 128].map((b) => Math.hypot(Math.cos((2 * b - a) * RAD), Math.sin((2 * b - a) * RAD)))); // ảnh của điểm ở góc a qua đường thẳng góc b
     assert.ok(kc.every((v) => Math.abs(v - 1) < 1e-9)); return theo(q, /^luôn (thuộc|nằm trong|nằm ngoài|nằm trên) /, (k) => k[1] === "thuộc"); } },
   { has: "Đường tròn (O; 10) có tâm O là gốc của mặt phẳng toạ độ Oxy", right: (q) => theo(q, /^[M-Q](\(.+\))$/, (k) => { const p = cap(k[1]); return eq(add(mul(p.x, p.x), mul(p.y, p.y)), F(100)); }) },
