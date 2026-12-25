@@ -193,16 +193,16 @@ const CHECKS = [
     const AM = { gh: "g", ngh: "ng", k: "c", qu: "c" }, r = q.o.filter((o) => { const [a, b] = [...o.matchAll(/«([^»]+)»/g)].map((m) => dau(m[1])); return a !== b && (AM[a] || a) === (AM[b] || b); });
     assert.equal(r.length, 1, "đúng một cặp cùng âm đầu, khác cách viết"); return r[0];
   } },
-  { id: S.pool, has: "một trí thức người Việt có nhiều công sức", right: () => "Trương Vĩnh Ký" },
+  { id: S.pool, has: "một trí thức người Việt có nhiều công đưa", right: () => "Trương Vĩnh Ký" },
   { id: S.pool, has: "rất quý các văn bản chữ Nôm", right: (q) => q.o.find((o) => /từ ngữ|từ cổ/.test(o)) },
   { id: S.pool, has: "«Quốc âm thi tập»", right: (q) => q.o.find((o) => /^Tiếng/.test(o) && /nước mình/.test(o)) },
   { id: S.pool, has: "Mỗi nhận xét sau về chữ Nôm và chữ quốc ngữ", right: (q) => {
-    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/chỉ có truyện thơ/, false], [/cùng ghi một thứ tiếng/, true]];
+    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/thôi sáng tác bằng chữ Nôm/, false], [/biết ghép vần là đọc được chữ quốc ngữ/, true]];
     return q.o.map((o) => { const f = y.filter(([re]) => re.test(o)); assert.equal(f.length, 1, "ý chưa có cách tính: " + o); return f[0][1]; });
   } }
 ];
 // chỗ dựa ở sách in năm 2026 (Ngữ văn 9 tập một) của các câu Phiên BS9-hk1-van: trang có các cụm này (chữ OCR)
-const SACH_BS = { 48: ["bằng - bằng - trắc"], 65: ["Trương Vĩnh Ký", "Cao Bá Quát", "Nguyễn Công Trứ", "Phạm Thái", "thế kỉ X", "được chỉnh lí", "ghi âm tiếng Việt", "ngâm khúc", "hát nói"], 70: ["tiếng Việt cổ xưa"], 75: ["những con chữ khác nhau"], 149: ["quốc âm"] };
+const SACH_BS = { 48: ["bằng - bằng - trắc"], 65: ["Trương Vĩnh Ký", "Cao Bá Quát", "Nguyễn Công Trứ", "Phạm Thái", "thế kỉ X", "được chỉnh lí", "Hồ Xuân Hương", "Nguyễn Khuyến", "khuyết danh"], 70: ["tiếng Việt cổ xưa", "bìa, bầy, bề"], 75: ["những con chữ khác nhau"], 149: ["quốc âm"] };
 let n = 0;
 CHECKS.forEach((c) => {
   const m = kho.filter((q) => q.q.includes(c.has));
