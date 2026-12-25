@@ -83,6 +83,7 @@ try {
   qs[14].lv = 4;                                                                            // #15 mức sai
   const gd = cau.find((e) => /^Việc làm nào sau đây của học sinh thể hiện thái độ phản đối chiến tranh phi nghĩa/.test(e.q.q));
   qs[16].q = gd.q.q;                                                                        // #17 cách hỏi trùng câu của kho GDCD 9
+  delete d.noteTu; d.note = "Đề theo ma trận đề tham khảo. Có lời giải từng câu.";                // lời dặn kiểu cũ (Phiên 9ac, L56)
   let sach = null;
   if (D.coSach()) {
     const tr = D.trangCua(D.cacCuon("lop-12/lich-su-12")[0]).find((p) => p.trang === "101");
@@ -103,6 +104,7 @@ try {
     [/\[cấu trúc\] #7: trùng câu lichsu12-gk2-de1#\d+/, "câu trùng kho"],
     [/\[lựa chọn\] #10: nhắc vị trí của phương án/, "nhắc vị trí phương án"],
     [/\[cấu trúc\] #15: mức độ lv = 4/, "mức độ"],
+    [/\[cấu trúc\] lời dặn có “ma trận”/, "thuật ngữ ở lời dặn"], [/\[cấu trúc\] lời dặn có “Có lời giải từng câu”/, "câu thừa ở lời dặn"],
     [/\[kho khác\] lichsu12-tn-de8#17 q: tests\/lsdl-gdcd9-ck1\.js sẽ báo/, "cách hỏi chung làm script của môn khác báo lỗi"],
   ].concat(sach ? [[/\[sách\] lichsu12-tn-de8 đoạn [^:]+: chuỗi 8 từ trùng [^\n]*lop-12\/lich-su-12 trang in/, "chép sách"]] : []);
   const thieu = can.filter(([re]) => !re.test(r.ra)).map(([, t]) => t);

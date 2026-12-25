@@ -14,7 +14,8 @@
    data/banks/ không tính khi so, nên soát lại được sau khi ghép.
    Soát (Lỗi: script của môn, tests/kiem-tra-de.js hay script của môn khác sẽ báo, thoát với mã 1; Xem: nên đọc lại):
    1. Cấu trúc: mã, tên đề đúng quy ước, khối, file, kì thi, dạng câu và trường của từng dạng, mức độ, lời giải, đoạn đọc, câu trùng câu của
-      mọi đề, đề tính điểm (pt, part), câu điền về số âm, đề Tiếng Anh không có chữ cái tiếng Việt; khung (phần, dạng, mức) so với đề cùng kì.
+      mọi đề, đề tính điểm (pt, part), câu điền về số âm, đề Tiếng Anh không có chữ cái tiếng Việt, lời dặn (soatLoiDan: thuật ngữ, câu
+      thừa, quá ba câu); khung (phần, dạng, mức) so với đề cùng kì.
    2. Lựa chọn: đáp án đúng dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở quá một phần ba (Xem: dưới một phần sáu) số
       câu, là lựa chọn duy nhất có chữ của nhãn chủ đề, ba lựa chọn sai cùng mở đầu một chữ, nhắc vị trí phương án, kiểu Đ/S lặp.
    3. Trùng kho: đáp án trùng câu cùng chủ đề, chuỗi 6 từ của đề bài trùng câu cùng file, chuỗi 8 từ trùng câu của mọi kho; Xem: cặp hai

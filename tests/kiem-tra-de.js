@@ -857,6 +857,7 @@ catalog.forEach((b) => {
   });
   ["", "Toán 7 tập một, Bài 1–19. Trường dạy Chương V ở học kì II thì bỏ qua các câu đó.", "Tin học 6, Bài 15–17: thuật toán, các cấu trúc điều khiển. Mỗi đề 12 câu Lịch sử, 13 câu Địa lí.",
     "Sinh học 11, Bài 1–9. Trường chỉ kiểm tra đến Bài 6 thì bỏ qua các câu thuộc chủ đề “Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật”; xem đề cương. Một số câu cần máy tính cầm tay.",
+    "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 24 câu nhiều lựa chọn (6 điểm), Phần II 4 câu đúng/sai (4 điểm). Phạm vi chủ yếu là Lịch sử 12, có 6 câu Lịch sử 11 ở Phần I.",
     "The exam has four parts. No listening; the hardest texts come last."].forEach((note) => { const got = soatLoiDan(note); if (got.length) err(at, `lời dặn đúng “${note.slice(0, 60)}…” bị báo: ${JSON.stringify(got)}`); });
 }
 

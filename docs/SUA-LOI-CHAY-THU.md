@@ -591,7 +591,7 @@ QC chạy mọi bộ kiểm thử trên `main` commit `d1ba7fe` (sau PR #378), P
 
 ### Nhóm Y · PO chốt ghi nhận nội dung ngày 16/12 (Phiên 9ac)
 
-Ngày 16/12/2026 chủ app giao PO chốt các điểm còn chờ: ghi nhận nội dung X86 của đợt UAT 11/12/2026 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) và hai hình Phiên 9y ghi “PO xem có cần mã lỗi mới” (PR #352). PO đếm trên `main` commit `3f2d108`. Lời giao việc Phiên 9ac ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), để lượt tự chạy làm theo thứ tự.
+Ngày 16/12/2026 chủ app giao PO chốt các điểm còn chờ: ghi nhận nội dung X86 của đợt UAT 11/12/2026 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) và hai hình Phiên 9y ghi “PO xem có cần mã lỗi mới” (PR #352). PO đếm trên `main` commit `3f2d108`. Phiên 9ac đã sửa ngày 25/12/2026 (PR #SOPR; cách sửa ở mục 2).
 
 **L56. Lời dặn của đề viết cho người làm đề, có thuật ngữ.**
 - Hiện tượng: 674 đề có lời dặn (`note`). 355 lời dặn còn “Có lời giải từng câu.” (UX24 chỉ bỏ ở 15 đề); 72 lời dặn tiếng Anh còn “Every question has an explanation.”; 242 lời dặn ghi số câu từng mức (“Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.”); “cấu trúc đề” ở 196, “ma trận” ở 55 lời dặn (ví dụ `tin12-ck1-de1`: “Phạm vi cuối học kì I theo ma trận đề tra được: Chủ đề 1 … 4 câu; …”); 49 lời dặn có chữ dặn người làm đề (ví dụ `toan7-ck1-de1`: “Chủ đề ghi theo tên bài; Bài 5, Bài 13 ghi gọn.”).
@@ -1569,10 +1569,16 @@ Chỉ sửa `data/banks/`, `tests/`, tài liệu. Không sửa `js/`, `css/`, `m
 
 ### Phiên 9ac
 
-**L56 · Lời dặn; L57 · Hai hình.** Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (nhóm “Trước 28/2/2027: lời dặn, hai hình, chủ đề học kì I của môn thi vào 10, tốt nghiệp”), để lượt tự chạy làm theo thứ tự của hàng đợi. Tóm tắt cách sửa:
-- Lời dặn viết lại theo ý “Lời dặn” ở Quy định chung của các phiên N; chỉ sửa `note`, không sửa câu hỏi, chủ đề, mã, tên đề.
-- `tests/kiem-tra-de.js` báo lỗi khi lời dặn có chữ của người làm đề, thuật ngữ, câu thừa; có phép tự thử.
-- Hai hình: các phần mang nghĩa khác nhau từ 3:1, hoặc không chỉ dựa vào màu; giữ chữ câu hỏi, các ô.
+Chỉ sửa `note` và hai `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #SOPR.
+
+**L56 · Lời dặn.** Lúc làm có 859 đề có lời dặn; kiểm tra mới báo 637 lời dặn: “Có lời giải từng câu.” 344, “Every question has an explanation.” 72, số câu từng mức 259, “cấu trúc đề” 192, “ma trận” 55, chữ dặn người làm đề 47, dài hơn ba câu 541 (một lời dặn có thể phạm nhiều điều).
+- Viết lại 675 lời dặn theo ý “Lời dặn” ở Quy định chung: 637 lời dặn trên và 38 lời dặn cùng kì, cùng môn cho thống nhất. Tổng chữ của mọi lời dặn từ 394 000 còn 239 000 kí tự. Không sửa câu hỏi, chủ đề, mã, tên đề.
+- `soatLoiDan` ở `tests/de-chung.js` báo lỗi thuật ngữ, chữ dặn người làm đề, câu thừa, số câu từng mức; thêm một điều ngoài lời giao việc: dài hơn ba câu (đúng ý “một đến ba câu”). `tests/kiem-tra-de.js` xét mọi đề, có phép tự thử; `tests/soat-nhap.js` xét đề nháp.
+- 82 script của môn so nguyên văn lời dặn cũ: sửa theo, giữ các phép kiểm tra phạm vi, câu nhắc trường kiểm tra khác, câu về đề chung của Sở, các phần của đề thi thử.
+
+**L57 · Hai hình.** Chữ câu hỏi, ô, lựa chọn giữ nguyên.
+- `khtn6-ck2-de1` câu 18: nửa sáng `sun`; nửa tối nền `line`, thêm gạch chéo `muted`. Không màu nào của hình đạt 3:1 với `sun` ở cả hai giao diện (sáng, tối: `line` 1,47 và 7,67; `muted` 3,06 và 1,50; `ink` 8,20 và 1,39), nên ở giao diện sáng nét gạch khác nửa sáng 3,06:1, ở giao diện tối nền khác 7,67:1; gạch chéo còn cho biết nửa tối mà không cần màu.
+- `congnghe9-ck1-de1` câu 8: ba phần đổi từ ba màu nhạt sang nền trắng, `acc` với `fill-opacity="0.6"`, `ink`; hai phần bất kì khác nhau từ 3,3:1 ở cả hai giao diện. Mỗi ô và chú giải thêm kí hiệu ●, ▲, ■.
 
 ### Phiên 9ad
 
@@ -1718,7 +1724,7 @@ Xong khi:
 
 ### Phiên 9ak
 
-Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng sau 9ac); lượt tự chạy làm và tự gộp như phiên làm đề.
+Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); lượt tự chạy làm và tự gộp như phiên làm đề.
 
 **L70 · Màu của biểu đồ.** Bộ màu chung ở mục 3.2 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), đoạn “Màu của biểu đồ nhiều phần”. PO đã thử trên tám hình: hai phần bất kì khác nhau ΔE từ 22 (mắt thường), từ 18 (giả lập mù màu đỏ – lục), chữ số trên phần tô từ 4,5:1, ở cả hai giao diện.
 - Đổi ở cả phần vẽ và ô chú giải: `ok-soft` thành `ok` với `fill-opacity="0.45"`; `moc-soft` thành `moc` với `fill-opacity="0.45"`; `bad-soft` thành `moc` 0,45, hình không có `ok` thì thành `ok` 0,45. `acc-soft`, `sun-soft` giữ nguyên, nên script đọc cột `acc-soft` không phải sửa.
@@ -1731,4 +1737,4 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lời giao việc 
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543). Phiên chờ làm: 9ac (L56, L57), 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #SOPR). Phiên chờ làm: 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
