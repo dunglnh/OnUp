@@ -1,6 +1,8 @@
 // Kiểm tra ngân hàng Sinh học 12 và GDKT&PL 12 cuối kì I của Phiên N12-ck1-sinhhoc-ktpl (data/banks/12-sinhhoc.js, data/banks/12-ktpl.js:
-// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/vatli-hoahoc12-ck1.js (phần chung),
+// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó), theo mẫu tests/vatli-hoahoc12-ck1.js (phần chung),
 // tests/khtn9-gk2.js (phần Sinh học), tests/lsdl-gdcd9-ck1.js (phần GDCD). Số đề, số câu lấy từ danh mục (không ghi cứng).
+// Phiên BS12-hk1 thêm 7 câu riêng cho đề ngẫu nhiên Sinh học (Bài 15, 16) để hai chủ đề đó có 10 câu cho đề “Ôn chủ đề”, đúng ô ở THEM:
+// đọc lại đồ thị năng suất của ba giống lúa (docDoThi: trục số, điểm, đường, tên giống) rồi xét từng ý; sáu câu còn lại khoá đáp án ở KHOA.
 // Câu có phép tính hoặc có hình nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng đề ghi ở id); số liệu đọc từ chữ
 // của đề, đáp án tính bằng code (so với ans, o[0] hoặc các ý tính được của câu đúng/sai 4 ý; câu tự luận so với thang chấm và đáp số).
 // Sinh học: phiên mã (mạch khuôn 3' → 5', mRNA bổ sung, ngược chiều), dịch mã theo bảng mã di truyền chuẩn (bộ ba kết thúc, số amino
@@ -63,6 +65,7 @@ const MON = [
     RUT_GON: {} }
 ];
 const ten = new Map();
+const THEM = { sinhhoc: { "Di truyền gene ngoài nhân|1": 4, "Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống|2": 3 }, ktpl: {} };
 MON.forEach((m) => {
   const pool = BANKS.find((b) => b.pool && b.id === m.ma + "12-ck1-ngau-nhien");
   assert.ok(pool, "thiếu đề ngẫu nhiên " + m.ma + "12-ck1-ngau-nhien");
@@ -70,7 +73,12 @@ MON.forEach((m) => {
   assert.equal(m.file, "12-" + m.ma + ".js", "file câu hỏi theo mã môn");
   assert.equal(m.DE.length, 2, m.ma + ": đề ngẫu nhiên lấy câu của hai đề cố định");
   assert.deepEqual(BANKS.filter((b) => b.id.startsWith(m.ma + "12-ck1-")).map((b) => b.id).sort(), [...m.DE, pool.id].sort(), m.ma + ": kho gồm hai đề cố định và đề ngẫu nhiên");
-  assert.equal(m.kho.filter((q) => q.src === pool.id).length, 0, m.ma + ": đề ngẫu nhiên không có câu riêng");
+  // câu riêng của đề ngẫu nhiên (Phiên BS12-hk1): chủ đề|mức → số câu, chỉ ở ô có rút
+  m.THEM = THEM[m.ma]; m.rieng = m.kho.filter((q) => q.src === pool.id);
+  { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
+  Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+  m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
+  if (m.rieng.length) assert.ok(pool.note.startsWith(m.DAU.replace(/: $/, "")) && pool.note.includes("xem đề cương của trường") && pool.note.endsWith("ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở."), m.ma + ": lời dặn của đề ngẫu nhiên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
     assert.ok(b.file === m.file && b.subject === m.ten && b.grade === 12 && b.minutes === pool.minutes && b.n === pool.n, id + ": cùng file, môn, khối, số phút, số câu với đề ngẫu nhiên");
@@ -78,7 +86,9 @@ MON.forEach((m) => {
     assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
     m.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, m.ki + (k + 1) + "#" + (i + 1)));
   });
-  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)), m.ma + ": kho = câu của hai đề cố định");
+  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)) + m.rieng.length, m.ma + ": kho = câu của hai đề cố định và câu riêng");
+  // đề “Ôn chủ đề” rút chung mọi kho của khối, môn: chủ đề nào cũng đủ 10 câu chấm tự động
+  m.BAI.forEach(([t]) => { const tb = Quiz.topicBank(BANKS.filter((b) => b.file === m.file), t, { id: "chu-de", title: t }); assert.equal(tb.n, Quiz.TOPIC_N, `Ôn chủ đề «${t}» cần đủ ${Quiz.TOPIC_N} câu, có ${tb.n}`); });
 });
 const [SH, KT] = MON;
 // môn đúng chữ của lịch thi (MON_THPT), sáu mã đề gắn vào kì thi cuối kì I lớp 12, phạm vi của kì thi ghi đúng số bài
@@ -411,6 +421,46 @@ CHECKS.push({ id: "kt2", has: "Chị Hà định mở tiệm giặt sấy", righ
   assert.ok(may === 4 && muc > 2 * toiDa && /chạy liên tục cả ngày/.test(q.q), "mục tiêu vượt xa khả năng phục vụ");
   return "Đặt lại mục tiêu cho vừa với số máy của tiệm và nhu cầu thực tế của khách."; } });
 
+/* ---------- câu riêng của Phiên BS12-hk1 (Sinh học Bài 15, 16) ---------- */
+// đồ thị đường: vạch ngang nào cũng có số bên trái, cách đều; mỗi giống một đường gấp khúc qua ba điểm đứng trên ba tên mức phân bón, tên
+// giống cạnh điểm cuối. Trả về { giống: [năng suất ở từng mức] }, mức theo thứ tự trái → phải
+const docDoThi = (svg, at) => {
+  const T = texts(svg), so_ = T.filter((x) => x["text-anchor"] === "end").map((x) => ({ v: +x.t, y: +x.y - 5 })), ngang = tags(svg, "line").filter((l) => l.y1 === l.y2);
+  assert.ok(so_.length >= 5 && ngang.length === so_.length && so_.every((s) => ngang.some((l) => +l.y1 === s.y)), at + ": vạch ngang nào cũng có số");
+  const a = so_[0], b = so_[so_.length - 1], gt = (y) => a.v + ((b.v - a.v) * (y - a.y)) / (b.y - a.y);
+  so_.forEach((s) => assert.ok(gan(gt(s.y), s.v), at + ": số " + s.v + " đặt sai chỗ"));
+  const muc = T.filter((x) => x["text-anchor"] === "middle").map((x) => ({ t: x.t, x: +x.x })), cham = tags(svg, "circle"), ra = {};
+  const duong = tags(svg, "polyline").map((p) => p.points.split(" ").map((s) => s.split(",").map(Number)));
+  duong.forEach((d) => {
+    assert.deepEqual(d.map((p) => p[0]), muc.map((m) => m.x), at + ": điểm đứng trên tên mức phân bón");
+    d.forEach(([x, y]) => assert.ok(cham.some((c) => +c.cx === x && +c.cy === y), at + ": thiếu chấm ở điểm " + x + "," + y));
+    const cuoi = d[d.length - 1], g = T.filter((x) => /^[A-Z]$/.test(x.t) && +x.y === cuoi[1] + 5 && +x.x > cuoi[0]); assert.equal(g.length, 1, at + ": tên giống cạnh điểm cuối");
+    ra[g[0].t] = d.map((p) => Math.round(gt(p[1]) * 100) / 100);
+  });
+  assert.ok(Object.keys(ra).length === duong.length && cham.length === duong.length * muc.length, at + ": mỗi đường một giống, không chấm thừa");
+  chuHinh(svg, at); daDoc.add(svg);
+  return { muc: muc.map((m) => m.t), ns: ra };
+};
+CHECKS.push({ id: "shr", has: "Ba giống lúa P, Q, R", right: (q) => {
+  const { muc, ns } = docDoThi(q.svg, "đồ thị năng suất"); assert.deepEqual(muc, ["Bón ít", "Bón vừa", "Bón nhiều"]); assert.deepEqual(Object.keys(ns).sort(), ["P", "Q", "R"]);
+  const dau = (i) => { const m = Math.max(...Object.values(ns).map((v) => v[i])), g = Object.keys(ns).filter((k) => ns[k][i] === m); assert.equal(g.length, 1); return g[0]; }, rong = (g) => Math.max(...ns[g]) - Math.min(...ns[g]);
+  coX(q, "Q đạt " + ns.Q[0] + " tấn/ha, R đạt " + ns.R[0] + ", P chỉ đạt " + ns.P[0], "từ " + ns.R[0] + " lên " + ns.R[1] + " rồi tụt còn " + ns.R[2], "Q chỉ xê dịch " + rong("Q") + " tấn/ha (từ " + Math.min(...ns.Q) + " đến " + Math.max(...ns.Q) + "), R xê dịch " + rong("R") + ", P xê dịch " + rong("P"), "với " + ns.P[2] + " tấn/ha");
+  return q.o.map((o) => { let m;
+    if ((m = /^Khi bón ít phân, giống ([PQR]) cho năng suất cao nhất\.$/.exec(o))) return dau(0) === m[1];
+    if (/^Bón càng nhiều phân thì cả ba giống cho năng suất càng cao\.$/.test(o)) return Object.values(ns).every((v) => v[0] < v[1] && v[1] < v[2]);
+    if ((m = /^Giống ([PQR]) có mức phản ứng hẹp nhất trong ba giống\.$/.exec(o))) return Object.keys(ns).every((g) => g === m[1] || rong(g) > rong(m[1]));
+    if ((m = /^Giống ([PQR]) chỉ dẫn đầu khi được bón nhiều phân\.$/.exec(o))) return [0, 1, 2].every((i) => (dau(i) === m[1]) === (i === 2));
+    throw new Error("ý chưa có cách tính: " + o); }); } });
+// câu không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
+[
+  ["thí nghiệm năm 1909 của Correns", [false, false, true, false]], // tr. 78, 79
+  ["có thể bắt nguồn từ DNA ti thể bị đột biến", "Hội chứng Leigh (thoái hoá thần kinh)"], // tr. 80
+  ["Ti thể của một phụ nữ mang gene đột biến", "Đưa nhân trứng người mẹ vào trứng bỏ nhân của người hiến"], // tr. 80, Hình 15.3
+  ["mẫu vật của các nạn nhân", "Nhận ra từng nạn nhân là người thân của ai"], // tr. 81
+  ["thiếu enzyme G6PD", "Kiểu gene gây bệnh có biểu hiện ra hay không còn tuỳ môi trường"], // tr. 84
+  ["ảnh hưởng đến chiều cao của người nhiều hay ít", "Sinh đôi cùng trứng, mỗi người lớn lên ở một gia đình"] // tr. 84
+].forEach(([has, da]) => CHECKS.push({ id: "shr", has, right: () => da }));
+
 /* ---------- chạy kiểm tra ---------- */
 let n = 0;
 const daKiem = new Set();
@@ -419,7 +469,7 @@ CHECKS.forEach((c) => {
   assert.equal(cau.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${cau.length}`);
   const q = cau[0], at = ten.get(q) + ": " + c.has;
   try {
-    assert.equal(q.src, m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
+    assert.equal(q.src, c.id.slice(2) === "r" ? m.pool.id : m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
     if (q.type === "essay") {
       assert.ok(c.essay, "tự luận cần kiểm tra thang chấm"); c.essay(q);
       assert.ok(q.rubric.every((r) => r.p > 0 && Number.isInteger(r.p * 4)) && sum(q.rubric.map((r) => r.p)) === 2, "thang chấm 2 điểm, mỗi ý chia hết cho 0,25");
@@ -442,11 +492,14 @@ CHECKS.forEach((c) => {
 // câu trả lời bằng số, câu có hình, câu tự luận nào cũng phải được tính lại, đọc lại ở trên
 MON.forEach((m) => m.kho.filter((q) => q.svg || q.type === "num" || q.type === "essay").forEach((q) => assert.ok(daKiem.has(q), "chưa có kiểm tra cho câu " + ten.get(q) + ": " + q.q.slice(0, 60))));
 MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + ten.get(q))));
+MON.forEach((m) => m.rieng.forEach((q) => assert.ok(daKiem.has(q), "câu riêng chưa có cách tính lại hoặc khoá đáp án: " + ten.get(q))));
 // bảng mã di truyền đề cho ở mọi câu Sinh học đúng bảng chuẩn
 SH.kho.forEach((q) => [...[q.q, q.x].concat(q.o || []).join(" ").matchAll(/\b([AUGC]{3}) – ([a-z ]+) \(([A-Z][a-z]{2})\)/g)].forEach((m) => assert.equal(MA[m[1]], TEN_AA[m[2]], "bảng mã: " + m[0])));
 // bộ đọc, bộ tính bắt được hình, phép lai cố ý viết sai
 {
   const hinh = (has) => SH.kho.find((q) => q.q.includes(has)).svg;
+  const dt = hinh("Ba giống lúa P, Q, R");
+  assert.throws(() => docDoThi(dt.replace(/<circle [^>]*>/, ""), "thử"), /thiếu chấm/); assert.throws(() => docDoThi(dt.replace(">8<", ">7<"), "thử"), /đặt sai chỗ/);
   const ph = hinh("Sơ đồ phả hệ ở hình bên"), bd = hinh("một đoạn bản đồ di truyền"), cd = hinh("hai NST không tương đồng trước đột biến");
   // tô đậm thêm bố số 1: phả hệ hợp với cả trội trên NST thường, trội trên NST X (con trai số 7 của mẹ bệnh lành nên không là lặn trên X)
   assert.deepEqual(kieuDiTruyen(docPhaHe(ph.replace('<rect x="58" y="24" width="24" height="24" fill="surface"', '<rect x="58" y="24" width="24" height="24" fill="ink"'), "thử")), ["lặn, NST thường", "trội, NST thường", "trội, NST X"]);
@@ -694,7 +747,7 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-MON.forEach((m) => console.log(`${m.ten} 12: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
+MON.forEach((m) => console.log(`${m.ten} 12: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề, ${m.rieng.length} câu riêng), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
   `${m.kho.filter((q) => q.type === "tf4").length} câu đúng/sai 4 ý, ${m.kho.filter((q) => q.type === "num").length} câu trả lời ngắn, ${m.kho.filter((q) => q.type === "essay").length} câu tự luận; đáp án đúng dài nhất hoặc ngắn nhất ở ${m.le} câu nhiều lựa chọn.`));
 console.log("GDKT&PL 12: " + soTH + "/" + KT.kho.length + " câu tình huống.");
 console.log(n + " câu đã tính lại hoặc đọc lại hình.");
