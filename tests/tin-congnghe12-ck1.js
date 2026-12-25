@@ -560,7 +560,7 @@ const CHECKS = [
   { id: "thr", has: "để lại một lời nhắc trong tệp HTML", right: (q) => { const la = /^<!-- ([^<>]+) -->$/, c = q.o.filter((o) => la.test(o)); assert.equal(c.length, 1);
     q.o.filter((o) => !la.test(o)).forEach((o) => assert.deepEqual(chuHien(docHtml(o)), [la.exec(c[0])[1]], "phần tử hiện đúng lời nhắc: " + o)); return c[0]; } },
   // Bài 10: chỉ đường dẫn có giao thức, tên miền mới gắn cứng với tên miền cũ
-  { id: "thr", has: "dời sang một tên miền mới", right: (q) => { const c = q.o.filter((o) => /^https?:\/\/[^/]+\//.test(docHtml(o).kids[0].at.href)); assert.equal(c.length, 1); return c[0]; } },
+  { id: "thr", has: "dời sang một tên miền mới", right: (q) => { assert.ok(/liên kết có href nào/.test(q.q)); const c = q.o.filter((o) => /^https?:\/\/[^/]+\//.test(o)); assert.equal(c.length, 1); return c[0]; } },
   // Bài 11: định dạng ảnh trình duyệt hỗ trợ (sách: PNG, JPEG, GIF, thêm JPEG-XR, WebP); ảnh méo khi width, height khác tỉ lệ ảnh gốc
   { id: "thr", has: "phần lớn trình duyệt không hiện được", right: (q) => { const HO_TRO = ["png", "jpg", "jpeg", "gif", "webp"], c = q.o.filter((o) => !HO_TRO.includes(o.split(".").pop())); assert.equal(c.length, 1);
     assert.equal(new Set(q.o.map((o) => o.split(".")[0])).size, 1, "bốn tệp cùng một ảnh"); return c[0]; } },
