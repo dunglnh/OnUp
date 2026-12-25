@@ -9,7 +9,8 @@
 // đứt đúng các tiệm cận), hình hộp, hình lập phương, tứ diện (điểm có nhãn, đủ cạnh, cạnh khuất nét đứt, các vectơ cạnh song song bằng
 // nhau trên hình), hình trong hệ trục Oxyz (đỉnh nằm trên trục), bảng tần số ghép nhóm (đường kẻ, chữ giữa ô, vừa ô). Mẫu số liệu ghép
 // nhóm: khoảng biến thiên, tứ phân vị (công thức của sách), phương sai chia cho n, độ lệch chuẩn. Vectơ: toạ độ hữu tỉ, tích vô hướng,
-// góc. Cuối cùng: mức độ, ma trận (hai đề cố định và câu riêng đều chia đúng ma trận; rút thử, đã làm hết một đề cố định thì không gặp
+// góc. Phiên BS12-hk1 thêm hai câu riêng (THEM: Bài 7, Bài 8) sau 25 câu riêng cũ, để mười chủ đề đều có 10 câu cho đề “Ôn chủ đề”.
+// Cuối cùng: mức độ, ma trận (hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận; rút thử, đã làm hết một đề cố định thì không gặp
 // lại câu của đề đó), câu tự luận chỉ ở ô Vận dụng rút 1 câu, đúng/sai 4 ý không lặp kiểu Đ/S, đáp án đúng không dài hơn hẳn lựa chọn
 // sai và không hay là lựa chọn dài nhất hay ngắn nhất, không lặp chữ của nhãn chủ đề, chữ trong hình vừa khung và không đè nhau, dò lộ
 // đáp án giữa các câu rút được cùng lúc (Rút ra N5, N24, N8) và, nếu có ../OnUp-Book, so mọi trường chữ với chữ OCR của mọi cuốn
@@ -710,6 +711,12 @@ const CHECKS = [
     const A = toaDo(/A(\(.+?\))/.exec(q.q)[1]), A1 = [A[0], F(0), F(0)], A2 = [F(0), A[1], A[2]]; assert.ok(/trên trục Ox và trên mặt phẳng \(Oyz\)/.test(q.q));
     return theo(q, /^(\(.+\))$/, (k) => vEq(toaDo(k[1]), vSub(A2, A1))); } },
   // Bài 8. Biểu thức toạ độ của các phép toán vectơ
+  // Phiên BS12-hk1: điểm đối xứng qua trục Oy (H là hình chiếu trên trục, M′ = 2H − M); điểm thứ ba trên đường thẳng AB biết tung độ
+  { has: "gọi M′ là điểm đối xứng của M", right: (q) => { const M = toaDo(/M(\(.+?\))/.exec(q.q)[1]), i = { Ox: 0, Oy: 1, Oz: 2 }[/qua trục (O[xyz])/.exec(q.q)[1]], H = M.map((v, k) => (k === i ? v : F(0)));
+    return theo(q, /^(\(.+\))$/, (k) => vEq(toaDo(k[1]), vSub(vScale(H, F(2)), M))); } },
+  { has: "Bóng đèn C trên dây có tung độ bằng", right: (q) => { const [A, B] = ["A", "B"].map((n) => toaDo(new RegExp("điểm " + n + "(\\(.+?\\))").exec(q.q)[1])), y = fr(/có tung độ bằng (\d+)\./.exec(q.q)[1]);
+    assert.ok(/nền sân là mặt phẳng \(Oxy\)/.test(q.q)); const AB = vSub(B, A), k = div(sub(y, A[1]), AB[1]), C = vAdd(A, vScale(AB, k)); assert.ok(eq(C[1], y) && toNum(k) > 1 && toNum(C[2]) > 0, "C nằm quá B, còn ở trên nền sân");
+    assert.ok(q.x.includes("suy ra k = " + toNum(k)), "lời giải ghi k"); return C[2]; } },
   { has: "Toạ độ của vectơ 2a − b là", right: (q) => { const a = toaDo(/vectơ a = (\(.+?\))/.exec(q.q)[1]), b = toaDo(/vectơ b = (\(.+?\))/.exec(q.q)[1]); return theo(q, /^(\(.+\))$/, (k) => vEq(toaDo(k[1]), vSub(vScale(a, F(2)), b))); } },
   { has: "Toạ độ trung điểm I của đoạn thẳng AB là", right: (q) => { const A = toaDo(/A(\(.+?\))/.exec(q.q)[1]), B = toaDo(/B(\(.+?\))/.exec(q.q)[1]); return theo(q, /^(\(.+\))$/, (k) => vEq(toaDo(k[1]), vScale(vAdd(A, B), F(1, 2)))); } },
   { has: "Điểm nào dưới đây là trọng tâm của tam giác ABC?", right: (q) => { const [A, B, C] = ["A", "B", "C"].map((n) => toaDo(new RegExp(n + "(\\(.+?\\))").exec(q.q)[1])); return theo(q, /^(\(.+\))$/, (k) => vEq(toaDo(k[1]), vScale(vAdd(vAdd(A, B), C), F(1, 3)))); } },
@@ -840,8 +847,13 @@ assert.equal(CHU_DE.length, 10, "10 chủ đề, mỗi bài một chủ đề");
 const nhomCD = (ts) => ts.reduce((s, t) => s + M[t].reduce((a, b) => a + b, 0), 0);
 assert.deepEqual([nhomCD(CHU_DE.slice(0, 5)), nhomCD(CHU_DE.slice(5, 8)), nhomCD(CHU_DE.slice(8))], [13, 7, 5], "Chương I 13 câu, Chương II 7 câu, Chương III 5 câu");
 CHU_DE.forEach((t) => assert.ok(("chu-de:12:toan:" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
-// hai đề cố định và phần câu riêng đều chia đúng ma trận
-[...pool.pool.from.map((id) => [id, bank(id).questions]), [POOL, mine]].forEach(([id, qs]) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " không đúng ma trận ở chủ đề " + t)));
+// câu riêng thêm sau (Phiên BS12-hk1): chủ đề|mức → số câu, chỉ ở ô có rút; mười chủ đề đều đủ 10 câu chấm tự động cho đề “Ôn chủ đề”
+const THEM = { "Hệ trục toạ độ trong không gian|2": 1, "Biểu thức toạ độ của các phép toán vectơ|3": 1 }, cu = mine.slice(0, 25), them = mine.slice(25);
+{ const dem = {}; them.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng thêm sau đúng ô ở THEM"); }
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+CHU_DE.forEach((t) => { const tb = Quiz.topicBank(BANKS.filter((b) => b.file === "12-toan.js"), t, { id: "chu-de", title: t }); assert.equal(tb.n, Quiz.TOPIC_N, `Ôn chủ đề «${t}» cần đủ ${Quiz.TOPIC_N} câu, có ${tb.n}`); });
+// hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận
+[...pool.pool.from.map((id) => [id, bank(id).questions]), [POOL, cu]].forEach(([id, qs]) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " không đúng ma trận ở chủ đề " + t)));
 assert.ok(pool.questions.every((q) => M[q.topic]), "mọi câu đều có chủ đề trong ma trận");
 // mỗi ô có ít nhất gấp đôi số câu ô đó rút; ngoài mỗi đề cố định vẫn đủ
 Object.entries(M).forEach(([t, v]) => v.forEach((k, i) => {

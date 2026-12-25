@@ -5,8 +5,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      và Định hướng Khoa học máy tính, Bài 1–12; Phiên N12-ck1-tin-congnghe) ----------
      Phạm vi theo ma trận cuối kì I tra được (Bài 1, 3, 4, 6, 7–12; ở đây thêm Bài 2 và bài thực hành Bài 5), trọng tâm Bài 7–12 (HTML). Hai
      đề cố định 25 câu (Bài 1–6 11 câu, Bài 7–12 14 câu), chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 12 chủ đề theo tên bài của sách
-     (ma trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "tin12-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này),
-     nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút; mỗi ô một ý riêng, để câu cùng chủ đề (đề "Ôn chủ đề" rút chung) không lộ
+     (ma trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên "tin12-ck1-ngau-nhien" (cùng 6 câu riêng ở cuối file: Phiên
+     BS12-hk1 thêm để bốn chủ đề Bài 7, 10, 11, 12 có 10 câu cho đề “Ôn chủ đề”), nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô
+     đó rút; mỗi ô một ý riêng, để câu cùng chủ đề (đề "Ôn chủ đề" rút chung) không lộ
      đáp án của nhau. Câu hỏi tên thẻ chỉ hỏi thẻ không có trong mã của câu khác (hr, del, dd, caption, iframe, textarea; thuộc tính controls,
      kiểu password). Dạng câu theo khung Công văn 7991 và đề thi tốt nghiệp môn Tin học: nhiều lựa chọn, đúng/sai 4 ý (mỗi đề 3 câu, kiểu Đ/S
      không lặp), trả lời ngắn bằng số, 2 câu tự luận tự chấm (Đề 1: tin nhắn ứng xử trong nhóm học tập trực tuyến; Đề 2: viết mã HTML một
@@ -1000,6 +1001,29 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Dữ liệu có khối lượng lớn, được tạo ra liên tục và gồm nhiều dạng khác nhau là những đặc trưng của dữ liệu lớn.", "Vẽ bản đồ tô màu theo số hành khách lên xe ở từng điểm dừng trong mỗi giờ là việc trực quan hoá dữ liệu.", "Chỉ cần giỏi lập trình là đủ để phân tích dữ liệu này, không cần hiểu biết gì về giao thông của thành phố.", "Số liệu sai do máy đọc thẻ bị hỏng cần được phát hiện và loại bỏ trước khi phân tích."],
         a: [true, true, false, true],
         x: "a) Đúng: khối lượng lớn (Volume), tốc độ tạo ra dữ liệu (Velocity) và sự đa dạng (Variety) là ba trong năm đặc trưng “5V” của dữ liệu lớn. b) Đúng: biểu diễn dữ liệu bằng bản đồ, biểu đồ để dễ nhìn ra xu hướng là trực quan hoá dữ liệu. c) Sai: muốn hiểu đúng dữ liệu cần cả hiểu biết về giao thông của thành phố, không chỉ kĩ năng lập trình; Khoa học dữ liệu dựa trên toán học, thống kê, tin học và tri thức của lĩnh vực có dữ liệu. d) Đúng: dữ liệu lớn thường có nhiễu, sai số; cần bảo đảm tính xác thực (Veracity) của dữ liệu thì kết quả phân tích mới đáng tin.", lv: 2, pt: 1 }
+    ]
+  },
+  "tin12-ck1-ngau-nhien": {
+    note: "Tin học 12, phần chung của hai định hướng, Bài 1–12, trọng tâm tạo trang web bằng HTML (Bài 7–12). Trường kiểm tra cả CSS (Bài 13) thì ôn thêm đề giữa kì II và xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    questions: [
+      { topic: "HTML và cấu trúc trang web", type: "mc", q: "Bạn Ngân muốn để lại một lời nhắc trong tệp HTML cho người sửa trang sau này, nhưng không muốn lời nhắc hiện ra ở bất cứ đâu khi mở trang. Ngân nên viết dòng nào?",
+        o: ["<!-- Nhớ thay ảnh bìa -->", "<em>Nhớ thay ảnh bìa</em>", "<p>Nhớ thay ảnh bìa</p>", "<small>Nhớ thay ảnh bìa</small>"],
+        x: "Chữ nằm giữa <!-- và --> là chú thích: trình duyệt bỏ qua, chỉ ai mở mã nguồn mới đọc được. Chữ đặt trong cặp thẻ p, em, small đều hiện ra trang, chỉ khác nhau ở kiểu chữ.", lv: 1 },
+      { topic: "Tạo liên kết", type: "mc", q: "Tệp .txt soạn bằng Notepad không phải là siêu văn bản. Nó thiếu khả năng nào mà siêu văn bản phải có?",
+        o: ["Nháy vào một chỗ là sang được tài liệu khác", "Lưu được chữ tiếng Việt có dấu", "Chép được sang một máy tính khác để đọc", "Mở ra sửa được bao nhiêu lần tuỳ ý"],
+        x: "Siêu văn bản có thể chứa nhiều dạng dữ liệu, nhưng đặc điểm quan trọng nhất là các siêu liên kết: người đọc nhảy từ chỗ này sang chỗ khác, không phải đọc lần lượt. Ba việc còn lại thì tệp .txt cũng làm được.", lv: 1 },
+      { topic: "Tạo liên kết", type: "mc", q: "Website của lớp dời sang một tên miền mới, giữ nguyên mọi tệp và thư mục; tên miền cũ bị bỏ hẳn. Liên kết nào ở trang chủ sẽ hỏng, phải sửa lại?",
+        o: ["<a href=\"https://12a2.example.com/anh.html\">Ảnh</a>", "<a href=\"tin-tuc/thang-11/hoi-trai.html\">Hội trại</a>", "<a href=\"thoi-khoa-bieu.html\">Thời khoá biểu</a>", "<a href=\"#lien-he-ban-can-su\">Ban cán sự</a>"],
+        x: "Ba địa chỉ không ghi tên miền được tính từ chính trang đang mở, nên trang dời đi đâu thì chúng đi theo đó. Địa chỉ ghi đủ https:// và tên miền cũ thì vẫn tìm về nơi cũ, giờ không còn nữa.", lv: 3 },
+      { topic: "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", type: "mc", q: "Bốn tệp dưới đây là cùng một bức ảnh. Tệp nào phần lớn trình duyệt không hiện được, nên đổi sang định dạng khác trước khi đưa lên trang web?",
+        o: ["canh-dong.tiff", "canh-dong.png", "canh-dong.jpeg", "canh-dong.gif"],
+        x: "Trình duyệt nào cũng hiện được ảnh PNG, JPEG, GIF. TIFF (và EPS) là định dạng hay dùng khi in ấn, tệp nặng, phần lớn trình duyệt không hỗ trợ: đổi sang PNG hoặc JPEG rồi mới chèn.", lv: 1 },
+      { topic: "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", type: "mc", q: "Tệp ảnh la-co.png rộng 600 pixel, cao 400 pixel. Cách chèn nào làm lá cờ trông bị méo?",
+        o: ["<img src=\"la-co.png\" width=\"300\" height=\"300\">", "<img src=\"la-co.png\" width=\"300\" height=\"200\">", "<img src=\"la-co.png\" width=\"450\" height=\"300\">", "<img src=\"la-co.png\" width=\"300\">"],
+        x: "Ảnh gốc có tỉ lệ rộng : cao là 600 : 400 = 3 : 2. Ghi 300 × 300 là ép thành hình vuông nên lá cờ bị bóp ngang. 300 × 200 và 450 × 300 vẫn đúng 3 : 2; chỉ ghi chiều rộng thì trình duyệt tự tính chiều cao theo ảnh gốc.", lv: 2 },
+      { topic: "Tạo biểu mẫu", type: "mc", q: "Trang mượn sách có đoạn mã “<select name=\"tang\"><option value=\"t1\">Tầng 1</option><option value=\"t2\">Tầng 2</option></select>”. Một bạn chọn dòng Tầng 2 rồi nháy nút gửi. Máy chủ nhận được giá trị nào cho tang?",
+        o: ["t2", "Tầng 2", "2", "option"],
+        x: "Chữ nằm giữa hai thẻ option chỉ để người dùng đọc. Khi gửi, tên của dữ liệu lấy ở name (tang), giá trị lấy ở value của dòng được chọn, nên máy chủ nhận tang có giá trị t2.", lv: 3 }
     ]
   }
 });

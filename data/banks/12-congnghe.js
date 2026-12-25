@@ -6,8 +6,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Phạm vi theo ma trận cuối kì I tra được (Bài 1–12; một đề học kì I và kế hoạch dạy học tra được cũng dừng ở Phần một), trọng tâm
      Chương II–IV. Hai đề cố định 25 câu (Chương I 4 câu, Chương II 11 câu, Chương III 6 câu, Chương IV 4 câu), chia đúng ma trận 10 Biết,
      8 Hiểu, 7 Vận dụng trên 12 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js). Hai đề là kho của đề ngẫu nhiên
-     "congnghe12-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó
-     rút; mỗi ô một ý riêng, để câu cùng chủ đề (đề "Ôn chủ đề" rút chung) không lộ đáp án của nhau. Dạng câu theo khung Công văn 7991 và
+     "congnghe12-ck1-ngau-nhien" (cùng 17 câu riêng ở cuối file: Phiên BS12-hk1 thêm để năm chủ đề Bài 8–12 có 10 câu cho đề “Ôn chủ
+     đề”), nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; mỗi ô một ý riêng, để câu cùng chủ đề (đề "Ôn chủ đề" rút chung) không lộ đáp án của nhau. Dạng câu theo khung Công văn 7991 và
      đề thi tốt nghiệp môn Công nghệ: nhiều lựa chọn, đúng/sai 4 ý (mỗi đề 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số cho các câu
      tính, câu sắp xếp, 1 câu tự luận tự chấm ở ô Vận dụng của Bài 10 (Đề 1). Công thức theo sách: Bài 3 (Ud = √3 Up, Id = Ip khi nối hình
      sao; Ud = Up, Id = √3 Ip khi nối hình tam giác), Bài 9 (I = P : (U × cosφ); S = I : J; dòng điện định mức của aptomat = I × hệ số an
@@ -988,6 +988,61 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Bo mạch lập trình vi điều khiển", type: "mc", q: "Một bo mạch lập trình chạy lặp mãi đoạn lệnh «digitalWrite(13, HIGH); delay(200); digitalWrite(13, LOW); delay(800);». Biết LED nối với chân 13 sáng khi chân ở mức HIGH, lệnh delay(t) cho chương trình chờ t mili giây. Nhận xét nào đúng về LED?",
         o: ["LED sáng 0,2 giây rồi tắt 0,8 giây, mỗi giây nháy một lần", "LED sáng 0,8 giây rồi tắt 0,2 giây, mỗi giây nháy một lần", "LED sáng 200 giây rồi tắt 800 giây, rồi lặp lại", "LED sáng liên tục vì đoạn lệnh được lặp lại mãi"],
         x: "Ghi HIGH ra chân 13 thì LED sáng, chờ 200 ms = 0,2 giây; ghi LOW thì LED tắt, chờ 800 ms = 0,8 giây. Một lượt lặp mất 0,2 + 0,8 = 1 giây, nên LED nháy mỗi giây một lần, thời gian sáng ngắn hơn thời gian tắt.", lv: 3 }
+    ]
+  },
+  "congnghe12-ck1-ngau-nhien": {
+    note: "Công nghệ 12 – Công nghệ điện – điện tử, Bài 1–12. Câu tính cần máy tính cầm tay; trường học sách Lâm nghiệp – Thuỷ sản hoặc đã học sang Bài 13 (Công nghệ điện tử) thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    questions: [
+      { topic: "Hệ thống điện trong gia đình", type: "order", q: "Chú Bảy cần lập sơ đồ nguyên lí cho mạch điện của căn bếp mới. Hãy xếp các việc của chú theo trình tự hợp lí.",
+        o: ["Hỏi chủ nhà bếp sẽ dùng những đồ điện nào", "Chọn công tắc, ổ cắm, aptomat cho các đồ điện ấy", "Xét xem thứ nào phải nối với thứ nào", "Vẽ các kí hiệu và đường nối lên giấy"],
+        x: "Biết bếp cần gì thì mới chọn được thiết bị; có thiết bị rồi mới xét chúng nối với nhau ra sao; hiểu cách nối thì mới vẽ thành sơ đồ. Vẽ ngay từ đầu dễ sót thiết bị, phải vẽ lại.", lv: 1 },
+      { topic: "Hệ thống điện trong gia đình", type: "mc", q: "Công tơ điện của mỗi nhà thường treo ngoài trời, đứng trước mọi tủ điện trong nhà. Cách đặt này có lợi gì?",
+        o: ["Đo đủ điện các phòng, người ghi số không phải vào nhà", "Điện áp vào nhà ổn định, không lên xuống theo giờ", "Công tơ được gió làm mát nên quay nhanh hơn", "Nhà nào mất điện thì công tơ của nhà đó tự cấp điện bù"],
+        x: "Điện phải đi qua công tơ rồi mới chia cho các tủ điện, nên không đồ dùng nào nằm ngoài phép đo; treo ngoài trời thì tiện ghi số, kiểm tra. Công tơ chỉ đo, không giữ ổn định điện áp và không phát ra điện.", lv: 2 },
+      { topic: "Hệ thống điện trong gia đình", type: "mc", q: "Phòng của Hà có đèn trần và mấy ổ cắm, cùng nhận điện từ một aptomat nhánh. Tối nay đèn không sáng nhưng quạt cắm ở ổ vẫn quay. Nên xem lại chỗ nào trước?",
+        o: ["Bóng và công tắc của đèn", "Aptomat nhánh của phòng", "Aptomat tổng của cả nhà", "Đường dây điện từ cột vào nhà"],
+        x: "Quạt còn quay nghĩa là điện vẫn về tới phòng: đường dây vào nhà, aptomat tổng, aptomat nhánh đều đang thông. Chỗ hỏng chỉ còn có thể ở đoạn riêng của đèn: bóng cháy, công tắc hỏng hoặc dây tới đèn bị đứt.", lv: 2 },
+      { topic: "Thiết bị điện trong hệ thống điện gia đình", type: "mc", q: "Cầu dao có lắp dây chảy. Khi dòng điện qua cầu dao vượt quá dòng định mức, mạch được ngắt nhờ đâu?",
+        o: ["Dây chảy nóng lên rồi đứt", "Lưỡi dao tự bật ra khỏi ngàm", "Tay cầm nhựa mềm ra vì nóng", "Vỏ cầu dao hút hết dòng điện thừa"],
+        x: "Cầu dao chỉ đóng, cắt bằng tay, không tự bật ra. Dây chảy là chỗ yếu cố ý đặt trong mạch: dòng tăng quá mức làm nó nóng chảy và đứt trước, mạch hở, các thiết bị phía sau không bị cháy.", lv: 1 },
+      { topic: "Thiết bị điện trong hệ thống điện gia đình", type: "mc", q: "Trên vỏ một cuộn dây điện có in “Cu/PVC 1 × 4,0 mm²”. Con số 4,0 mm² là gì?",
+        o: ["Diện tích mặt cắt của lõi dẫn điện", "Đường kính của cả sợi dây, tính cả vỏ", "Độ dày của lớp nhựa bọc ngoài lõi", "Khối lượng đồng trong mỗi mét dây"],
+        x: "Milimét vuông là đơn vị diện tích, nên con số chỉ diện tích mặt cắt của lõi đồng (Cu). Số này càng lớn, dây chịu được dòng điện càng lớn. PVC là loại nhựa làm vỏ cách điện.", lv: 1 },
+      { topic: "Thiết bị điện trong hệ thống điện gia đình", type: "mc", q: "Một ổ cắm kéo dài ghi “250 V – 10 A, Pmax 2 500 W”. Trên ổ đang cắm nồi cơm điện 800 W và ấm siêu tốc 1 500 W, cả hai cùng chạy. Cắm thêm thứ nào thì ổ vẫn chưa quá tải?",
+        o: ["Máy xay sinh tố 180 W", "Máy xay thịt 300 W", "Máy sấy tóc 800 W", "Bàn là hơi nước 1 000 W"],
+        x: "Đang dùng 800 + 1 500 = 2 300 (W), còn được thêm nhiều nhất 2 500 − 2 300 = 200 (W). Chỉ máy xay sinh tố có công suất không quá 200 W. Dùng quá mức ghi trên ổ thì ổ cắm quá nhiệt, dễ cháy.", lv: 3 },
+      { topic: "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình", type: "order", q: "Nhà bạn Quân làm mạch đèn cổng, bật và tắt được ở hai chỗ. Đã có sơ đồ và đủ vật tư. Hãy xếp các việc theo trình tự an toàn, hợp lí.",
+        o: ["Đánh dấu lên tường vị trí công tắc, đèn, tuyến dây", "Bắt hai công tắc lên bảng điện", "Đi dây giữa công tắc và đèn, luồn dây vào máng gen", "Soát từng mối nối, dò xem có chỗ chập không", "Đấu mạch với nguồn rồi bật thử ở cả hai chỗ"],
+        x: "Đánh dấu xong mới biết bắt công tắc ở đâu; có công tắc, đèn ở đúng chỗ mới nối dây được; mạch nối xong mới có cái để soát. Đấu nguồn luôn để cuối cùng, khi chắc chắn mạch đúng và không hở điện.", lv: 2 },
+      { topic: "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình", type: "mc", q: "Muốn bật, tắt một đèn ở hai chỗ, có bạn định dùng hai công tắc hai cực mắc nối tiếp thay cho hai công tắc ba cực. Vì sao cách này không ổn?",
+        o: ["Tắt ở chỗ này thì chỗ kia không bật lại được đèn", "Hai công tắc hai cực mắc nối tiếp sẽ gây chập mạch", "Đèn chỉ sáng được một nửa vì điện áp bị chia đôi", "Công tắc hai cực không chịu được điện áp 220 V"],
+        x: "Mắc nối tiếp thì cả hai công tắc phải cùng đóng đèn mới sáng. Ai đó tắt ở đầu này, người ở đầu kia không bật lại được. Công tắc ba cực thì khác: lưỡi gạt lúc nào cũng nối sang một trong hai dây, nên chỗ nào cũng đổi được trạng thái của đèn.", lv: 2 },
+      { topic: "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình", type: "mc", q: "Lắp xong mạch đèn nhưng chưa vặn bóng, bạn Vy dò thấy dây pha và dây trung tính của mạch thông thẳng với nhau. Nếu cứ đấu vào nguồn thì sao?",
+        o: ["Dòng điện tăng vọt, có thể gây cháy dây", "Không sao cả, vì mạch chưa có bóng đèn", "Đèn vẫn dùng được, chỉ sáng yếu hơn", "Đèn sáng mãi, gạt công tắc cũng không tắt được"],
+        x: "Dây pha chạm dây trung tính mà không qua đèn là ngắn mạch: gần như không có gì cản trở dòng điện. May mắn thì aptomat kịp cắt, không thì cháy dây. Vì vậy phải dò và gỡ chỗ chạm trước khi đấu nguồn.", lv: 2 },
+      { topic: "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình", type: "mc", q: "Hành lang có công tắc K1 ở đầu, K2 ở cuối, đều là loại ba cực, cùng điều khiển một đèn. Mạch mắc đúng, lúc đầu đèn tắt. Mẹ gạt K1 một lần, bố gạt K2 hai lần, sau đó mẹ gạt K1 thêm hai lần nữa. Cuối cùng đèn thế nào?",
+        o: ["Sáng, vì cả thảy có năm lần gạt", "Tắt, vì cả thảy có năm lần gạt", "Tắt, vì bố gạt K2 số chẵn lần", "Sáng, vì người gạt cuối cùng là mẹ"],
+        x: "Ở mạch này, gạt công tắc nào cũng làm đèn đổi trạng thái một lần. Tổng số lần gạt là 1 + 2 + 2 = 5, số lẻ, nên từ tắt đèn thành sáng. Nếu tổng là số chẵn thì đèn trở về như lúc đầu.", lv: 3 },
+      { topic: "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình", type: "num", q: "Mạch đèn hành lang nhà bác Tư dùng hai công tắc ba cực cách nhau 9 m, giữa chúng có hai dây nối song song. Từ công tắc thứ hai tới đèn là một dây dài 4 m. Dây trung tính từ hộp nối (đặt cạnh công tắc thứ nhất) tới đèn dài 6 m. Không tính hao hụt và đoạn từ nguồn tới hộp nối, cần mua bao nhiêu mét dây đơn?", ans: 28, unit: "m",
+        x: "Hai dây nối giữa hai công tắc: 2 × 9 = 18 (m). Thêm dây từ công tắc thứ hai tới đèn 4 m và dây trung tính 6 m: 18 + 4 + 6 = 28 (m). Hay quên nhất là đoạn giữa hai công tắc phải tính hai dây.", lv: 3 },
+      { topic: "An toàn điện", type: "mc", q: "Đi dây trong nhà, thợ thường dùng vỏ khác màu cho dây pha, dây trung tính và dây tiếp đất. Làm vậy để làm gì?",
+        o: ["Dễ nhận ra từng dây lúc sửa chữa về sau", "Cho đường dây trong nhà trông vui mắt hơn", "Giảm bớt điện hao phí khi dẫn đi xa", "Giúp dây chịu được dòng điện lớn hơn"],
+        x: "Nhầm dây pha với dây trung tính hay dây tiếp đất rất nguy hiểm: vỏ thiết bị có thể mang điện. Mỗi loại dây một màu thì người sửa sau này nhìn là biết. Màu vỏ không làm thay đổi khả năng dẫn điện của lõi.", lv: 1 },
+      { topic: "An toàn điện", type: "mc", q: "Aptomat chống giật của nhà tắm cứ bật lên là nhảy ngay, dù chỉ bật mỗi quạt thông gió. Nên hiểu và xử lí thế nào?",
+        o: ["Có chỗ đang rò điện: ngừng dùng, gọi thợ tới tìm", "Aptomat quá nhạy: thay loại thường cho khỏi nhảy", "Điện áp đang yếu: chờ tới khuya rồi bật lại", "Cần gạt bị lỏng: buộc chặt nó ở vị trí bật"],
+        x: "Aptomat loại này nhảy khi có dòng điện rò, tức là nó đang làm đúng việc của mình. Bỏ nó đi hay giữ chặt cần gạt thì chỗ rò vẫn còn, người tắm có thể bị giật.", lv: 2 },
+      { topic: "An toàn điện", type: "tf4", q: "Khi kiểm tra và sửa chữa đồ điện trong nhà, mỗi việc làm sau có đúng không?",
+        o: ["Dây quạt bị nứt vỏ, quấn tạm bằng giấy báo rồi dùng tiếp.", "Thay bóng đèn cháy thì cắt điện trước, dù chỉ làm trong một phút.", "Tháo ổ cắm bằng tua vít có cán bọc nhựa thay vì cán sắt.", "Thấy phích cắm nóng bất thường thì ngừng dùng để xem lại."],
+        a: [false, true, true, true],
+        x: "a) Sai: giấy không cách điện tốt, lại dễ cháy; phải quấn băng cách điện hoặc thay dây. b) Đúng: điện giật chỉ cần một tích tắc. c) Đúng: cán nhựa ngăn dòng điện truyền tới tay. d) Đúng: nóng là dấu hiệu tiếp xúc kém hoặc dùng quá mức, để lâu dễ cháy.", lv: 1 },
+      { topic: "Tiết kiệm điện năng", type: "mc", q: "Bớt dùng điện chưa hẳn là tiết kiệm. Việc nào sau đây không nên gọi là tiết kiệm điện?",
+        o: ["Tắt bớt đèn khiến góc học bài tối om", "Tắt quạt khi cả nhà ra khỏi phòng", "Giặt một mẻ đầy thay vì hai mẻ vơi", "Rút sạc điện thoại ra khỏi ổ khi pin đã đầy"],
+        x: "Tiết kiệm là bớt phần lãng phí mà nhu cầu học tập, sinh hoạt vẫn được đáp ứng. Học trong chỗ tối thì hại mắt: nhu cầu đã bị cắt chứ không phải lãng phí được bớt. Ba việc kia bỏ đúng phần điện dùng vô ích.", lv: 1 },
+      { topic: "Tiết kiệm điện năng", type: "mc", q: "Vì sao ngành điện khuyên các gia đình tránh bật cùng lúc điều hoà, bếp từ, máy giặt vào giờ cao điểm?",
+        o: ["Lưới điện lúc đó phải tải nhiều, dễ quá tải", "Công tơ lúc đó đo sai nhiều hơn bình thường", "Tần số của lưới điện lúc đó tăng gấp đôi", "Đồ điện lúc đó chạy quá công suất ghi trên nhãn"],
+        x: "Giờ cao điểm là lúc nhà nào cũng dùng điện, trạm biến áp và đường dây phải tải nhiều nhất. Dời các máy công suất lớn sang giờ khác giúp lưới đỡ căng, bớt sự cố; nơi tính giá điện theo giờ thì còn giảm được tiền.", lv: 1 },
+      { topic: "Tiết kiệm điện năng", type: "num", q: "Nhà bạn Đạt có 5 thiết bị luôn cắm điện ở chế độ chờ, mỗi thiết bị tiêu thụ 3 W, trung bình mỗi ngày chờ 22 giờ. Điện năng tính ra kWh bằng cách lấy công suất (kW) nhân số giờ. Nếu rút phích cắm những lúc không dùng, sau 30 ngày nhà Đạt tiết kiệm bao nhiêu kWh?", ans: 9.9, unit: "kWh",
+        x: "Cả 5 thiết bị tiêu thụ 5 × 3 = 15 (W) = 0,015 (kW). Số giờ chờ trong 30 ngày: 22 × 30 = 660 (giờ). Điện năng bớt được: 0,015 × 660 = 9,9 (kWh).", lv: 3 }
     ]
   }
 });

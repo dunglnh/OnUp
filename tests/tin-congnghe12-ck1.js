@@ -1,6 +1,9 @@
 // Kiểm tra ngân hàng Tin học 12 và Công nghệ 12 cuối kì I của Phiên N12-ck1-tin-congnghe (data/banks/12-tin.js, data/banks/12-congnghe.js:
-// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó, không có câu riêng), theo mẫu tests/tin-congnghe9-gk2.js (sơ đồ mạch điện
+// mỗi môn hai đề cố định và đề ngẫu nhiên lấy câu của hai đề đó), theo mẫu tests/tin-congnghe9-gk2.js (sơ đồ mạch điện
 // đọc lại bằng code, câu có phép tính) và tests/lichsu-diali12-ck1.js (phần chung của các kho lớp 12). Số đề, số câu lấy từ danh mục.
+// Phiên BS12-hk1 thêm câu riêng cho đề ngẫu nhiên (Tin học Bài 7, 10, 11, 12; Công nghệ Bài 8–12) để mỗi chủ đề đó có 10 câu cho đề “Ôn
+// chủ đề”, đúng ô ở THEM. Câu mới cũng tính lại từ chữ của đề (chú thích HTML, định dạng ảnh, tỉ lệ ảnh, giá trị option, đường dẫn đi theo
+// website; tải của ổ cắm, số lần gạt công tắc, mét dây, điện năng ở chế độ chờ, trình tự việc làm); câu không tính được khoá đáp án ở KHOA.
 // Câu có phép tính, có hình, có đoạn mã HTML, câu sắp xếp, câu tự luận nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong kho, đúng
 // đề ghi ở id); đáp án tính bằng code (so với ans, o[0], o của câu sắp xếp, cặp nối, hoặc các ý tính được của câu đúng/sai 4 ý; câu tự luận
 // so với thang chấm và bài gợi ý).
@@ -60,6 +63,13 @@ const MON = [
       ["An toàn điện", 11], ["Tiết kiệm điện năng", 12]] }
 ];
 const ten = new Map();
+const THEM = {
+  tin: { "HTML và cấu trúc trang web|1": 1, "Tạo liên kết|1": 1, "Tạo liên kết|3": 1, "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web|1": 1,
+    "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web|2": 1, "Tạo biểu mẫu|3": 1 },
+  congnghe: { "Hệ thống điện trong gia đình|1": 1, "Hệ thống điện trong gia đình|2": 2, "Thiết bị điện trong hệ thống điện gia đình|1": 2,
+    "Thiết bị điện trong hệ thống điện gia đình|3": 1, "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình|2": 3,
+    "Thiết kế và lắp đặt mạch điện điều khiển trong gia đình|3": 2, "An toàn điện|1": 2, "An toàn điện|2": 1, "Tiết kiệm điện năng|1": 2, "Tiết kiệm điện năng|3": 1 }
+};
 MON.forEach((m) => {
   const pool = BANKS.find((b) => b.pool && b.id === m.ma + "12-ck1-ngau-nhien");
   assert.ok(pool, "thiếu đề ngẫu nhiên " + m.ma + "12-ck1-ngau-nhien");
@@ -67,7 +77,12 @@ MON.forEach((m) => {
   assert.equal(m.file, "12-" + m.ma + ".js", "file câu hỏi theo mã môn");
   assert.equal(m.DE.length, 2, m.ma + ": đề ngẫu nhiên lấy câu của hai đề cố định");
   assert.deepEqual(BANKS.filter((b) => b.id.startsWith(m.ma + "12-ck1-")).map((b) => b.id).sort(), [...m.DE, pool.id].sort(), m.ma + ": kho gồm hai đề cố định và đề ngẫu nhiên");
-  assert.equal(m.kho.filter((q) => q.src === pool.id).length, 0, m.ma + ": đề ngẫu nhiên không có câu riêng");
+  // câu riêng của đề ngẫu nhiên (Phiên BS12-hk1): chủ đề|mức → số câu, chỉ ở ô có rút
+  m.THEM = THEM[m.ma]; m.rieng = m.kho.filter((q) => q.src === pool.id);
+  { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
+  Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
+  m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
+  assert.ok(pool.note.startsWith(m.dau.replace(/: $/, "")) && pool.note.includes("xem đề cương của trường") && pool.note.endsWith("ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở."), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.subject === m.ten && pool.grade === 12 && pool.minutes === 45 && pool.title === m.ten + " 12 · Cuối kì I · Đề ngẫu nhiên", pool.id + ": môn, khối, số phút, tên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -77,7 +92,9 @@ MON.forEach((m) => {
     assert.equal(b.questions.length, b.n, id + ": số câu bằng n của danh mục");
     m.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, m.ki + (k + 1) + "#" + (i + 1)));
   });
-  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)), m.ma + ": kho = câu của hai đề cố định");
+  assert.equal(m.kho.length, sum(m.DE.map((id) => bank(id).n)) + m.rieng.length, m.ma + ": kho = câu của hai đề cố định và câu riêng");
+  // đề “Ôn chủ đề” rút chung mọi kho của khối, môn: chủ đề nào cũng đủ 10 câu chấm tự động
+  m.BAI.forEach(([t]) => { const tb = Quiz.topicBank(BANKS.filter((b) => b.file === m.file), t, { id: "chu-de", title: t }); assert.equal(tb.n, Quiz.TOPIC_N, `Ôn chủ đề «${t}» cần đủ ${Quiz.TOPIC_N} câu, có ${tb.n}`); });
 });
 const [TH, CN] = MON;
 // môn đúng chữ của lịch thi (MON_THPT), sáu mã đề gắn vào kì thi cuối kì I lớp 12, phạm vi của kì thi ghi đúng số bài
@@ -537,8 +554,55 @@ const CHECKS = [
       return null; }); } },
   // Bài 12: tiền điện giảm khi chuyển giờ chạy máy (giá giả định, đề ghi sẵn cách tính)
   { id: "cn2", has: "máy sấy 15 kW", right: (q) => { const [P, h] = so(q.q, "máy sấy # kW, mỗi ngày chạy # giờ"), [g1, g2] = so(q.q, "cao điểm là # đồng/kWh, giờ thấp điểm là # đồng/kWh"), [d] = so(q.q, "Trong # ngày");
-    assert.ok(q.q.includes("Giả định giá điện") && DIEN_NANG.test(q.q), "đề ghi sẵn giá điện giả định, cách tính điện năng"); return P * h * d * (g1 - g2); } }
+    assert.ok(q.q.includes("Giả định giá điện") && DIEN_NANG.test(q.q), "đề ghi sẵn giá điện giả định, cách tính điện năng"); return P * h * d * (g1 - g2); } },
+  /* ===== câu riêng của Phiên BS12-hk1 ===== */
+  // Bài 7: chú thích <!-- … --> không hiện ra trang; các lựa chọn khác là phần tử có chữ hiện ra
+  { id: "thr", has: "để lại một lời nhắc trong tệp HTML", right: (q) => { const la = /^<!-- ([^<>]+) -->$/, c = q.o.filter((o) => la.test(o)); assert.equal(c.length, 1);
+    q.o.filter((o) => !la.test(o)).forEach((o) => assert.deepEqual(chuHien(docHtml(o)), [la.exec(c[0])[1]], "phần tử hiện đúng lời nhắc: " + o)); return c[0]; } },
+  // Bài 10: chỉ đường dẫn có giao thức, tên miền mới gắn cứng với tên miền cũ
+  { id: "thr", has: "dời sang một tên miền mới", right: (q) => { const c = q.o.filter((o) => /^https?:\/\/[^/]+\//.test(docHtml(o).kids[0].at.href)); assert.equal(c.length, 1); return c[0]; } },
+  // Bài 11: định dạng ảnh trình duyệt hỗ trợ (sách: PNG, JPEG, GIF, thêm JPEG-XR, WebP); ảnh méo khi width, height khác tỉ lệ ảnh gốc
+  { id: "thr", has: "phần lớn trình duyệt không hiện được", right: (q) => { const HO_TRO = ["png", "jpg", "jpeg", "gif", "webp"], c = q.o.filter((o) => !HO_TRO.includes(o.split(".").pop())); assert.equal(c.length, 1);
+    assert.equal(new Set(q.o.map((o) => o.split(".")[0])).size, 1, "bốn tệp cùng một ảnh"); return c[0]; } },
+  { id: "thr", has: "trông bị méo", right: (q) => { const [W, H] = so(q.q, "rộng # pixel, cao # pixel"), at = (o) => docHtml(o).kids[0].at;
+    const c = q.o.filter((o) => { const a = at(o); return a.width && a.height && +a.width * H !== +a.height * W; }); assert.equal(c.length, 1); return c[0]; } },
+  // Bài 12: dữ liệu gửi đi của select: tên ở name, giá trị ở value của option được chọn
+  { id: "thr", has: "Trang mượn sách có đoạn mã", right: (q) => { const s = tim(docHtml(maTrong(q.q)[0]), "select")[0], chon = /chọn dòng (Tầng \d)/.exec(q.q)[1], hoi = /giá trị nào cho ([a-z]+)\?/.exec(q.q)[1];
+    assert.equal(s.at.name, hoi, "hỏi đúng tên dữ liệu"); const op = tim(s, "option").filter((o) => chuCuaNut(o) === chon); assert.equal(op.length, 1); return op[0].at.value; } },
+  // Bài 8, Bài 10: trình tự việc làm
+  { id: "cnr", has: "cần lập sơ đồ nguyên lí cho mạch điện của căn bếp", right: (q) => xepTheo(q.o, ["hỏi chủ nhà", "chọn công tắc", "nối với thứ nào", "vẽ các kí hiệu"]) },
+  { id: "cnr", has: "mạch đèn cổng", right: (q) => xepTheo(q.o, ["đánh dấu", "bắt hai công tắc", "đi dây", "soát từng mối nối", "đấu mạch với nguồn"]) },
+  // Bài 9: phần công suất còn lại của ổ cắm kéo dài
+  { id: "cnr", has: "Một ổ cắm kéo dài ghi", right: (q) => { const [U, I, P] = so(q.q, "“# V – # A, Pmax # W”"), [a] = so(q.q, "nồi cơm điện # W"), [b] = so(q.q, "ấm siêu tốc # W");
+    assert.ok(P <= U * I && a + b < P, "ổ đang dùng chưa quá tải"); const c = q.o.filter((o) => a + b + +y(o, / (\d{1,3}(?: \d{3})*) W$/)[1].replace(/ /g, "") <= P); assert.equal(c.length, 1);
+    coX(q, vn(P) + " − " + vn(a + b).replace(/^(\d)(\d{3})$/, "$1 $2") + " = " + vn(P - a - b) + " (W)"); return c[0]; } },
+  // Bài 10: mỗi lần gạt một công tắc ba cực thì đèn đổi trạng thái (như docHaiCongTac với mạch đúng)
+  { id: "cnr", has: "cùng điều khiển một đèn", right: (q) => { const DEM = { một: 1, hai: 2, ba: 3, bốn: 4 }, gat = [...q.q.matchAll(/gạt K[12] (?:thêm )?(một|hai|ba|bốn) lần/g)].map((m) => DEM[m[1]]);
+    assert.equal(gat.length, 3, "ba lượt gạt"); const n = sum(gat), dau = /lúc đầu đèn (tắt|sáng)/.exec(q.q)[1] === "sáng"; coX(q, gat.join(" + ") + " = " + n);
+    const c = q.o.filter((o) => o.startsWith((n % 2 ? !dau : dau) ? "Sáng" : "Tắt") && o.includes(["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy"][n] + " lần gạt")); assert.equal(c.length, 1); return c[0]; } },
+  // Bài 10: mét dây = 2 dây nối giữa hai công tắc + dây tới đèn + dây trung tính
+  { id: "cnr", has: "Mạch đèn hành lang nhà bác Tư", right: (q) => { const [d] = so(q.q, "cách nhau # m"), [e] = so(q.q, "một dây dài # m"), [f] = so(q.q, "tới đèn dài # m"); assert.ok(/có hai dây nối/.test(q.q));
+    coX(q, "2 × " + d + " = " + 2 * d, 2 * d + " + " + e + " + " + f + " = " + (2 * d + e + f)); return 2 * d + e + f; } },
+  // Bài 12: điện năng ở chế độ chờ
+  { id: "cnr", has: "cắm điện ở chế độ chờ", right: (q) => { const [n0] = so(q.q, "có # thiết bị"), [w] = so(q.q, "tiêu thụ # W"), [h] = so(q.q, "mỗi ngày chờ # giờ"), [d] = so(q.q, "sau # ngày");
+    assert.ok(/lấy công suất \(kW\) nhân số giờ/.test(q.q), "đề ghi sẵn cách tính điện năng"); return lam((n0 * w * h * d) / 1000, 2); } }
 ];
+// câu của Phiên BS12-hk1 không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
+const KHOA = [
+  ["thr", "Tệp .txt soạn bằng Notepad", "Nháy vào một chỗ là sang được tài liệu khác"], // tr. 57: siêu liên kết
+  ["cnr", "đứng trước mọi tủ điện trong nhà", "Đo đủ điện các phòng, người ghi số không phải vào nhà"], // tr. 39: công tơ ở tủ điện ngoài trời, trước tủ điện tổng
+  ["cnr", "Tối nay đèn không sáng", "Bóng và công tắc của đèn"], // tr. 40: tủ điện nhánh cấp điện cho đèn, ổ cắm
+  ["cnr", "Cầu dao có lắp dây chảy", "Dây chảy nóng lên rồi đứt"], // tr. 44
+  ["cnr", "Trên vỏ một cuộn dây điện", "Diện tích mặt cắt của lõi dẫn điện"], // tr. 46
+  ["cnr", "hai công tắc hai cực mắc nối tiếp", "Tắt ở chỗ này thì chỗ kia không bật lại được đèn"], // tr. 50
+  ["cnr", "chưa vặn bóng", "Dòng điện tăng vọt, có thể gây cháy dây"], // tr. 52: mạch không đoản mạch
+  ["cnr", "vỏ khác màu cho dây pha", "Dễ nhận ra từng dây lúc sửa chữa về sau"], // tr. 56
+  ["cnr", "Aptomat chống giật của nhà tắm", "Có chỗ đang rò điện: ngừng dùng, gọi thợ tới tìm"], // tr. 56
+  ["cnr", "Khi kiểm tra và sửa chữa đồ điện", [false, true, true, true]], // tr. 57
+  ["cnr", "Bớt dùng điện chưa hẳn là tiết kiệm", "Tắt bớt đèn khiến góc học bài tối om"], // tr. 59
+  ["cnr", "vào giờ cao điểm?", "Lưới điện lúc đó phải tải nhiều, dễ quá tải"] // tr. 61
+];
+KHOA.forEach(([id, has, da]) => CHECKS.push({ id, has, khoa: true, right: () => da }));
 // lựa chọn sai cố ý viết sai cú pháp (câu tìm chỗ viết sai); hiện kho không có câu như vậy
 const SAI_CU_PHAP = new Set([]);
 // tên nhân vật của sách Tin học 12 (Bài 5, Bài 9); sách Công nghệ 12 không đặt tên nhân vật
@@ -552,7 +616,7 @@ CHECKS.forEach((c) => {
   assert.equal(cau.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${cau.length}`);
   const q = cau[0], at = ten.get(q) + ": " + c.has;
   try {
-    assert.equal(q.src, m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
+    assert.equal(q.src, c.id.slice(2) === "r" ? m.pool.id : m.DE[+c.id.slice(2) - 1], "câu nằm ở đề " + q.src);
     if (q.type === "essay") {
       assert.ok(c.essay, "tự luận cần kiểm tra thang chấm"); c.essay(q);
       assert.ok(q.rubric.every((r) => r.p > 0 && Number.isInteger(r.p * 4)) && sum(q.rubric.map((r) => r.p)) === 2, "thang chấm 2 điểm, mỗi ý chia hết cho 0,25");
@@ -564,7 +628,7 @@ CHECKS.forEach((c) => {
         assert.ok(q.tol === undefined, "đáp án chính xác (đề dặn cách làm tròn), không cần sai số");
       } else if (q.type === "tf4") {
         assert.ok(Array.isArray(want) && want.length === 4, "câu đúng/sai 4 ý: right trả mảng 4 ý");
-        assert.ok(want.filter((w) => w !== null).length >= 2, "câu đúng/sai 4 ý: tính lại ít nhất hai ý");
+        assert.ok(c.khoa || want.filter((w) => w !== null).length >= 2, "câu đúng/sai 4 ý: tính lại ít nhất hai ý");
         want.forEach((w, i) => w === null || assert.strictEqual(q.a[i], w, "ý " + "abcd"[i] + ": đáp án " + q.a[i] + ", tính được " + w));
       } else if (q.type === "order") {
         assert.deepEqual(q.o, want, "thứ tự " + JSON.stringify(q.o) + ", tính được " + JSON.stringify(want));
@@ -581,6 +645,7 @@ CHECKS.forEach((c) => {
 // câu Tin học (trong ngoặc kép “…”, hoặc lựa chọn là một đoạn mã) đúng cú pháp, trừ lựa chọn sai của câu tìm chỗ viết sai (SAI_CU_PHAP)
 MON.forEach((m) => m.kho.filter((q) => q.svg || ["num", "essay", "order", "match"].includes(q.type)).forEach((q) => assert.ok(daKiem.has(q), "chưa có kiểm tra cho câu " + ten.get(q) + ": " + q.q.slice(0, 60))));
 MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + ten.get(q))));
+MON.forEach((m) => m.rieng.forEach((q) => assert.ok(daKiem.has(q), "câu riêng chưa có cách tính lại hoặc khoá đáp án: " + ten.get(q))));
 {
   let dem = 0;
   TH.kho.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], (q.rubric || []).map((c) => c.c)).forEach((s) => maTrong(s).forEach((ma) => {
@@ -699,11 +764,14 @@ const DA_XEM = [
   // Tin học: ý “ra quyết định” của hệ chuyên gia, không phải ý thiếu minh bạch
   "th2#2 → th1#4: cách ra quyết",
   "th2#2 → th1#4: ra quyết định",
+  // Tin học (Phiên BS12-hk1): câu của Tuấn chỉ hỏi định dạng dữ liệu, có sẵn chữ “siêu văn bản” ở tên HTML, không nói cặp thẻ nào tạo siêu liên kết
+  "thr#2 → th1#12: siêu văn bản",
   // Công nghệ: tên nhóm nghề, thuật ngữ (lưới điện, đường dây 500 kV, nối hình sao, lưỡi gạt) ở câu khác ý; không câu nào nêu ý của đáp án
   "cn2#4 → cn1#3: vận hành điện",
   "cn1#3 → cn1#4: kĩ thuật viên",
   "cn1#3 → cn1#4: lắp đặt điện",
   "cn2#3 → cn1#4: lắp đặt điện",
+  "cnr#16 → cn1#8: lưới điện",
   "cn1#9 → cn1#8: lưới điện",
   "cn1#10 → cn1#8: lưới điện",
   "cn1#16 → cn1#8: lưới điện",
@@ -878,7 +946,7 @@ if (SACH.length) {
   assert.equal(doLo([a, b], { A: [0, 0, 1], B: [1, 0, 0] }, (q) => q.topic).lo.length, 1, "tự thử: bộ dò lộ số");
   assert.equal(doLo([a, c], { A: [0, 0, 1], B: [0, 1, 0] }, (q) => q.topic).lo.length, 0, "tự thử: số đứng trước phép tính không tính");
 }
-MON.forEach((m) => console.log(`${m.ten} 12: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
+MON.forEach((m) => console.log(`${m.ten} 12: kho ${m.kho.length} câu (${m.DE.length} đề cố định, ${m.pool.n} câu mỗi đề, ${m.rieng.length} câu riêng), ma trận 10 – 8 – 7 trên ${Object.keys(m.M).length} chủ đề; ` +
   `${m.kho.filter((q) => q.type === "tf4").length} câu đúng/sai 4 ý, ${m.kho.filter((q) => q.type === "num").length} câu trả lời ngắn, ${m.kho.filter((q) => q.type === "match").length} câu nối, ${m.kho.filter((q) => q.type === "order").length} câu sắp xếp, ${m.kho.filter((q) => q.type === "essay").length} câu tự luận, ${m.kho.filter((q) => q.svg).length} câu có hình; đáp án đúng dài nhất hoặc ngắn nhất ở ${m.le} câu nhiều lựa chọn.`));
 console.log(n + " câu, ý, đoạn mã đã tính lại hoặc đọc lại.");
 console.log("MATH OK");
