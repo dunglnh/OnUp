@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Địa lí 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Địa lí 10, Bài 17–25; Phiên N10-gk2-lichsu-diali) */
   "diali10-gk2-de1": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Địa lí 10, Bài 17–25): các quy luật của vỏ địa lí; quy mô, gia tăng và cơ cấu của dân số thế giới, sự phân bố dân cư, đô thị hoá; nguồn lực, cơ cấu kinh tế, GDP và GNI; nông nghiệp, lâm nghiệp, thuỷ sản (vai trò, đặc điểm, nhân tố ảnh hưởng, các ngành). Chủ đề ghi theo tên Chương 7–10. Trường bắt đầu học kì II từ Bài 19, chỉ kiểm tra đến Bài 22 hay kiểm tra cả Bài 26–29 thì phụ huynh đối chiếu với đề cương của trường. Số liệu trong các câu có biểu đồ là số liệu tự đặt. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Địa lí 10, Bài 17–25: các quy luật của vỏ địa lí; dân số, phân bố dân cư, đô thị hoá; nguồn lực, cơ cấu kinh tế, GDP và GNI; nông nghiệp, lâm nghiệp, thuỷ sản. Trường bắt đầu học kì II từ Bài 19, chỉ kiểm tra đến Bài 22 hay kiểm tra cả Bài 26–29 thì xem đề cương của trường. Số liệu trong biểu đồ là số giả định; một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Một số quy luật của vỏ địa lí", type: "mc", q: "Vỏ địa lí của Trái Đất dày khoảng bao nhiêu?",
         o: ["30 – 35 km", "5 – 10 km", "100 – 150 km", "500 – 600 km"],
@@ -87,7 +87,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "diali10-gk2-de2": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Địa lí 10, Bài 17–25): các quy luật của vỏ địa lí; quy mô, gia tăng và cơ cấu của dân số thế giới, sự phân bố dân cư, đô thị hoá; nguồn lực, cơ cấu kinh tế, GDP và GNI; nông nghiệp, lâm nghiệp, thuỷ sản (vai trò, đặc điểm, nhân tố ảnh hưởng, các ngành). Chủ đề ghi theo tên Chương 7–10. Trường bắt đầu học kì II từ Bài 19, chỉ kiểm tra đến Bài 22 hay kiểm tra cả Bài 26–29 thì phụ huynh đối chiếu với đề cương của trường. Số liệu trong các câu có biểu đồ là số liệu tự đặt. Một số câu cần máy tính cầm tay.",
+    note: "Địa lí 10, Bài 17–25: các quy luật của vỏ địa lí; dân số, phân bố dân cư, đô thị hoá; nguồn lực, cơ cấu kinh tế, GDP và GNI; nông nghiệp, lâm nghiệp, thuỷ sản. Trường bắt đầu học kì II từ Bài 19, chỉ kiểm tra đến Bài 22 hay kiểm tra cả Bài 26–29 thì xem đề cương của trường. Số liệu trong biểu đồ là số giả định; một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Một số quy luật của vỏ địa lí", type: "mc", q: "Những lớp vỏ thành phần nào cùng tạo nên vỏ địa lí?",
         o: ["Khí quyển, thạch quyển, thuỷ quyển và sinh quyển", "Nhân Trái Đất, lớp man-ti và lớp vỏ Trái Đất", "Tầng đối lưu và tầng bình lưu của lớp vỏ khí quyển", "Lớp đất, lớp đá gốc và lớp nước ngầm"],
@@ -170,7 +170,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "diali10-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Địa lí 10, Bài 17–40): ôn dân cư và các nguồn lực phát triển kinh tế; trọng tâm là Chương 10–13: nông nghiệp (nhất là Bài 26: tổ chức lãnh thổ, nông nghiệp hiện đại và định hướng tương lai), công nghiệp, dịch vụ, môi trường và tài nguyên, phát triển bền vững và tăng trưởng xanh. Chủ đề ghi theo tên Chương 8–13, phần ôn như đề giữa kì II; Bài 17–18 (quy luật của vỏ địa lí) đã có ở đề giữa kì II nên không có câu ở đây; các bài thực hành không có câu riêng. Trường chỉ kiểm tra từ Bài 28 thì phụ huynh đối chiếu với đề cương của trường. Số liệu trong các câu có biểu đồ là số liệu tự đặt. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Địa lí 10, Bài 19–40 (trừ bài thực hành): ôn dân cư, các nguồn lực phát triển kinh tế; trọng tâm nông nghiệp (nhất là Bài 26), công nghiệp, dịch vụ, môi trường và tài nguyên, phát triển bền vững và tăng trưởng xanh. Trường chỉ kiểm tra từ Bài 28 thì xem đề cương của trường. Số liệu trong biểu đồ là số giả định; một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Địa lí dân cư", type: "mc", q: "Biểu hiện nào sau đây không phải là biểu hiện của đô thị hoá?",
         o: ["Phần đông dân đô thị sống bằng nghề trồng lúa", "Số đô thị và quy mô của chúng tăng nhanh", "Dân cư dồn về các thành phố, nhất là thành phố lớn", "Lối sống thành thị lan rộng ra nhiều nơi"],
@@ -253,7 +253,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "diali10-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Địa lí 10, Bài 17–40): ôn dân cư và các nguồn lực phát triển kinh tế; trọng tâm là Chương 10–13: nông nghiệp (nhất là Bài 26: tổ chức lãnh thổ, nông nghiệp hiện đại và định hướng tương lai), công nghiệp, dịch vụ, môi trường và tài nguyên, phát triển bền vững và tăng trưởng xanh. Chủ đề ghi theo tên Chương 8–13, phần ôn như đề giữa kì II; Bài 17–18 (quy luật của vỏ địa lí) đã có ở đề giữa kì II nên không có câu ở đây; các bài thực hành không có câu riêng. Trường chỉ kiểm tra từ Bài 28 thì phụ huynh đối chiếu với đề cương của trường. Số liệu trong các câu có biểu đồ là số liệu tự đặt. Một số câu cần máy tính cầm tay.",
+    note: "Địa lí 10, Bài 19–40 (trừ bài thực hành): ôn dân cư, các nguồn lực phát triển kinh tế; trọng tâm nông nghiệp (nhất là Bài 26), công nghiệp, dịch vụ, môi trường và tài nguyên, phát triển bền vững và tăng trưởng xanh. Trường chỉ kiểm tra từ Bài 28 thì xem đề cương của trường. Số liệu trong biểu đồ là số giả định; một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Địa lí dân cư", type: "mc", q: "Nhìn chung, những khu vực được con người khai thác từ lâu đời có dân cư như thế nào so với những khu vực mới khai thác?",
         o: ["Thường đông đúc hơn", "Thường thưa thớt hơn", "Gần như bằng nhau về số dân", "Hầu như không có người ở"],

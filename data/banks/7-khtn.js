@@ -18,7 +18,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, kí hiệu, tên gọi là Biết; đọc hình, giải thích, áp dụng một quy tắc hay một công thức là
      Hiểu; tính toán nhiều bước, lập công thức rồi tính, xử lí tình huống là Vận dụng. */
   "khtn7-ck1-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi cuối học kì I: Bài 1 (phương pháp và kĩ năng học tập) 2 câu; Chương I, II (Bài 2–7: nguyên tử, nguyên tố hoá học, bảng tuần hoàn, phân tử, liên kết hoá học, hoá trị và công thức hoá học) 10 câu; Chương III–V (Bài 8–17: tốc độ, âm thanh, ánh sáng) 13 câu. Trường dạy song song ba phân môn (đã học Chương VI Từ hay phần trao đổi chất ở sinh vật) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7, Bài 1–17: nguyên tử, nguyên tố hoá học, bảng tuần hoàn, phân tử, liên kết hoá học; tốc độ, âm thanh, ánh sáng. Trường dạy song song ba phân môn (đã học Chương VI Từ hay phần trao đổi chất ở sinh vật) thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", type: "mc", q: "Từ bảng ghi thời gian một cốc nước đá tan hết khi đặt ở các phòng có nhiệt độ khác nhau, bạn Hưng rút ra: “Phòng càng nóng thì nước đá tan càng nhanh.” Tìm ra mối quan hệ này từ các số liệu đã có là kĩ năng nào?",
         o: ["Kĩ năng liên kết", "Kĩ năng quan sát", "Kĩ năng đo", "Kĩ năng thuyết trình"],
@@ -103,7 +103,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N7-ck1-khtn): cùng phạm vi, đủ 17 chủ đề, chia đúng ma trận như Đề 1; các câu hỏi điều khác Đề 1. */
   "khtn7-ck1-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi cuối học kì I: Bài 1 (phương pháp và kĩ năng học tập) 2 câu; Chương I, II (Bài 2–7: nguyên tử, nguyên tố hoá học, bảng tuần hoàn, phân tử, liên kết hoá học, hoá trị và công thức hoá học) 10 câu; Chương III–V (Bài 8–17: tốc độ, âm thanh, ánh sáng) 13 câu. Trường dạy song song ba phân môn (đã học Chương VI Từ hay phần trao đổi chất ở sinh vật) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7, Bài 1–17: nguyên tử, nguyên tố hoá học, bảng tuần hoàn, phân tử, liên kết hoá học; tốc độ, âm thanh, ánh sáng. Trường dạy song song ba phân môn (đã học Chương VI Từ hay phần trao đổi chất ở sinh vật) thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", type: "mc", q: "Dựa vào số dân của một thành phố trong nhiều năm liền, các nhà khoa học dùng mô hình tính toán để đưa ra con số dân số dự kiến của thành phố năm 2035. Việc làm này thể hiện kĩ năng nào?",
         o: ["Kĩ năng dự báo", "Kĩ năng quan sát", "Kĩ năng đo", "Kĩ năng viết báo cáo"],
@@ -189,7 +189,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Câu riêng chia đúng ma trận như hai đề cố định, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút và học sinh đã làm hết
      một đề cố định vẫn rút được 25 câu chưa làm. */
   "khtn7-ck1-ngau-nhien": {
-    note: "Cuối học kì I, sách Kết nối tri thức: Bài 1, Chương I, II (Bài 2–7), Chương III–V (Bài 8–17); mỗi lần rút 2 câu Bài 1, 10 câu Chương I, II, 13 câu Chương III–V. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7, Bài 1–17. Trường dạy song song ba phân môn thì xem đề cương của trường.",
     questions: [
       { topic: "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", type: "mc", q: "Kĩ năng nào được dùng khi bạn xếp các vật: thìa nhôm, đũa tre, đinh sắt, cốc thuỷ tinh, dây đồng thành hai nhóm “làm bằng kim loại” và “không làm bằng kim loại”?",
         o: ["Kĩ năng phân loại", "Kĩ năng quan sát", "Kĩ năng đo", "Kĩ năng thuyết trình"],
@@ -282,7 +282,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (tests/khtn7-gk2.js dò). Cách xếp mức như kho cuối kì I: nhận biết khái niệm, tên gọi là Biết; đọc hình, giải thích, áp dụng
      một quy tắc là Hiểu; tính toán, xử lí tình huống là Vận dụng. */
   "khtn7-gk2-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi giữa học kì II: Chương VI (Bài 18–20: nam châm, từ trường, nam châm điện) 8 câu; Chương VII (Bài 21–31: trao đổi chất và chuyển hoá năng lượng, quang hợp, hô hấp tế bào, trao đổi khí, nước và chất dinh dưỡng) 17 câu. Trường dạy song song ba phân môn (đến giữa học kì II đã học âm thanh, ánh sáng hay cảm ứng, sinh trưởng ở sinh vật) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7, Chương VI, VII (Bài 18–31): nam châm, từ trường; trao đổi chất và chuyển hoá năng lượng ở sinh vật (quang hợp, hô hấp tế bào, trao đổi khí, nước và chất dinh dưỡng). Trường dạy song song ba phân môn (đã học âm thanh, ánh sáng hay cảm ứng, sinh trưởng ở sinh vật) thì ôn thêm đề cuối kì I, đề cuối năm và xem đề cương của trường.",
     questions: [
       { topic: "Nam châm", type: "mc", q: "Để dễ phân biệt hai cực của một thanh nam châm, người ta thường sơn hai cực bằng hai màu khác nhau và ghi chữ. Cách đánh dấu nào sau đây đúng?",
         o: ["Cực Bắc màu đỏ, ghi chữ N", "Cực Bắc màu xanh, ghi chữ N", "Cực Bắc màu đỏ, ghi chữ S", "Cực Nam màu đỏ, ghi chữ S"],
@@ -369,7 +369,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N7-gk2-khtn): cùng phạm vi, đủ 8 chủ đề, chia đúng ma trận như Đề 1; các câu hỏi điều khác Đề 1. */
   "khtn7-gk2-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi giữa học kì II: Chương VI (Bài 18–20: nam châm, từ trường, nam châm điện) 8 câu; Chương VII (Bài 21–31: trao đổi chất và chuyển hoá năng lượng, quang hợp, hô hấp tế bào, trao đổi khí, nước và chất dinh dưỡng) 17 câu. Trường dạy song song ba phân môn (đến giữa học kì II đã học âm thanh, ánh sáng hay cảm ứng, sinh trưởng ở sinh vật) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7, Chương VI, VII (Bài 18–31): nam châm, từ trường; trao đổi chất và chuyển hoá năng lượng ở sinh vật (quang hợp, hô hấp tế bào, trao đổi khí, nước và chất dinh dưỡng). Trường dạy song song ba phân môn (đã học âm thanh, ánh sáng hay cảm ứng, sinh trưởng ở sinh vật) thì ôn thêm đề cuối kì I, đề cuối năm và xem đề cương của trường.",
     questions: [
       { topic: "Nam châm", type: "mc", q: "Treo một thanh nam châm thẳng bằng một sợi chỉ buộc ở giữa thanh, để xa các nam châm khác và các vật bằng sắt. Khi đã đứng yên, thanh nam châm nằm dọc theo hướng nào?",
         o: ["Bắc – nam", "Đông – tây", "Hướng mặt trời mọc", "Tuỳ theo hướng lúc mới treo"],
@@ -456,7 +456,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (mọi câu có lv). Câu riêng chỉ ở các ô có trong ma trận, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút, và
      học sinh đã làm hết một đề cố định vẫn rút được 25 câu chưa làm. */
   "khtn7-gk2-ngau-nhien": {
-    note: "Giữa học kì II, sách Kết nối tri thức: Chương VI (Bài 18–20), Chương VII (Bài 21–31); mỗi lần rút 8 câu Chương VI, 17 câu Chương VII. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7, Chương VI, VII (Bài 18–31). Trường dạy song song ba phân môn thì xem đề cương của trường.",
     questions: [
       { topic: "Nam châm", type: "mc", q: "Một kim nam châm đặt trên mũi nhọn, đang đứng yên ở xa các nam châm khác. Bạn Hoa đẩy nhẹ cho kim quay lệch đi một góc rồi buông tay. Khi kim đứng yên trở lại thì",
         o: ["kim lại chỉ đúng hướng như trước khi bị đẩy", "kim đứng yên ở đúng vị trí mới vừa bị đẩy tới", "kim quay ngược lại so với lúc đầu", "kim quay mãi không dừng"],
@@ -573,7 +573,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nhận biết khái niệm, tên gọi, ví dụ là Biết; đọc hình, giải thích, áp dụng một quy tắc là Hiểu; tính toán, xử lí tình huống là
      Vận dụng. */
   "khtn7-ck2-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi cuối năm học: ôn Chương VI, VII (Bài 18–31: nam châm, từ trường, quang hợp, hô hấp tế bào, trao đổi khí, trao đổi nước và chất dinh dưỡng) 6 câu; trọng tâm Chương VIII (Bài 33–34: cảm ứng, tập tính) 5 câu, Chương IX (Bài 36–37: sinh trưởng và phát triển) 5 câu, Chương X (Bài 39–42: các hình thức sinh sản, điều khiển sinh sản, cơ thể là một thể thống nhất) 9 câu. Trường dạy song song ba phân môn (học kì II còn có các bài về liên kết trong phân tử, hoá trị, ảnh qua gương phẳng) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7: ôn Chương VI, VII (Bài 18–31: từ trường, trao đổi chất ở sinh vật), trọng tâm Chương VIII–X (Bài 33–42: cảm ứng, sinh trưởng và phát triển, sinh sản). Trường dạy song song ba phân môn (học kì II còn có các bài về liên kết trong phân tử, hoá trị, ảnh qua gương phẳng) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Nam châm", type: "mc", q: "Trong một số nhà máy chế biến thực phẩm, người ta đặt những thanh nam châm trên đường đi của nguyên liệu. Việc này nhằm mục đích nào sau đây?",
         o: ["Giữ lại những mảnh sắt nhỏ lẫn trong bột, đường", "Giữ lại những hạt sạn đá lẫn trong gạo, ngô", "Giữ lại những mẩu nhôm nhỏ lẫn trong đường", "Giữ lại những vụn giấy nhỏ lẫn trong bột mì"],
@@ -655,7 +655,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn7-ck2-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi cuối năm học: ôn Chương VI, VII (Bài 18–31: nam châm, từ trường, quang hợp, hô hấp tế bào, trao đổi khí, trao đổi nước và chất dinh dưỡng) 6 câu; trọng tâm Chương VIII (Bài 33–34: cảm ứng, tập tính) 5 câu, Chương IX (Bài 36–37: sinh trưởng và phát triển) 5 câu, Chương X (Bài 39–42: các hình thức sinh sản, điều khiển sinh sản, cơ thể là một thể thống nhất) 9 câu. Trường dạy song song ba phân môn (học kì II còn có các bài về liên kết trong phân tử, hoá trị, ảnh qua gương phẳng) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 7: ôn Chương VI, VII (Bài 18–31: từ trường, trao đổi chất ở sinh vật), trọng tâm Chương VIII–X (Bài 33–42: cảm ứng, sinh trưởng và phát triển, sinh sản). Trường dạy song song ba phân môn (học kì II còn có các bài về liên kết trong phân tử, hoá trị, ảnh qua gương phẳng) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Nam châm", type: "mc", q: "Đưa một thanh nam châm lại gần bốn vật nhỏ dưới đây. Vật nào bị nam châm hút?",
         o: ["Chiếc vòng làm bằng nickel", "Chiếc nhẫn làm bằng vàng", "Chiếc thìa làm bằng bạc", "Viên bi làm bằng thuỷ tinh"],
@@ -737,7 +737,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn7-ck2-ngau-nhien": {
-    note: "Cuối năm học, sách Kết nối tri thức: ôn Chương VI, VII (Bài 18–31), trọng tâm Chương VIII–X (Bài 33–42); mỗi lần rút 6 câu ôn, 5 câu Chương VIII, 5 câu Chương IX, 9 câu Chương X. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Khoa học tự nhiên 7: ôn Chương VI, VII (Bài 18–31), trọng tâm Chương VIII–X (Bài 33–42). Trường dạy song song ba phân môn thì xem đề cương của trường.",
     questions: [
       { topic: "Trao đổi khí ở sinh vật", type: "mc", q: "Khi chạy nhanh, bạn thấy mình thở nhanh và sâu hơn lúc ngồi nghỉ. Vì sao?",
         o: ["Các cơ đang làm việc mạnh nên cần thêm oxygen", "Phổi cần được nghỉ ngơi nhiều hơn lúc ngồi", "Cơ thể cần thải bớt nước qua đường thở", "Không khí lúc chạy chứa ít oxygen hơn lúc ngồi nghỉ"],
@@ -807,7 +807,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* KHTN 7 · Kiểm tra giữa học kì I (Phiên N7-gk1-khtn): hai đề cố định 25 câu chia đúng ma trận 10 – 8 – 7 trên 11 chủ đề (đúng chữ chủ đề của kho cuối kì I) và 25 câu riêng của đề ngẫu nhiên. Câu tự soạn, không chép sách; đáp án tính lại, hình đọc lại bằng tests/khtn7-gk1.js. Câu ở các chủ đề khác nhau có thể cùng ra một đề, câu cùng chủ đề của hai kho cùng ra đề “Ôn chủ đề”, nên đề bài, lựa chọn, lời giải không ghi sẵn đáp án của câu khác. */
   "khtn7-gk1-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi giữa học kì I: Bài 1 (phương pháp và kĩ năng học tập) 2 câu; Chương I, II (Bài 2–7: nguyên tử, nguyên tố hoá học, bảng tuần hoàn, phân tử, liên kết hoá học, hoá trị và công thức hoá học) 13 câu; Chương III (Bài 8–11: tốc độ, đo tốc độ, đồ thị quãng đường – thời gian, tốc độ và an toàn giao thông) 10 câu. Trường dạy song song ba phân môn (đến giữa học kì I đã học trao đổi chất, quang hợp, hô hấp ở sinh vật) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm Bài 21–26 trong đề giữa kì II; trường chưa kiểm tra đến Chương III thì con bỏ qua các câu về tốc độ.",
+    note: "Khoa học tự nhiên 7, Bài 1–11: phương pháp và kĩ năng học tập; nguyên tử, bảng tuần hoàn, phân tử, liên kết hoá học, hoá trị; tốc độ, đồ thị quãng đường – thời gian. Trường chưa kiểm tra đến Chương III thì bỏ qua các câu về tốc độ; trường dạy song song ba phân môn (đã học trao đổi chất, quang hợp, hô hấp) thì ôn thêm Bài 21–26 trong đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", type: "mc", q: "Bạn Khoa cần đo chiều dài sân trường. Theo các bước của kĩ năng đo, việc Khoa cần làm đầu tiên là gì?",
         o: ["Ước lượng chiều dài sân để chọn thước đo phù hợp", "Ghi số đo vào bảng rồi tính giá trị trung bình", "Thảo luận kết quả đo với các bạn trong nhóm", "Đọc số chỉ trên thước sau khi đặt thước dọc sân"],
@@ -886,7 +886,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn7-gk1-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 7. Phạm vi giữa học kì I: Bài 1 (phương pháp và kĩ năng học tập) 2 câu; Chương I, II (Bài 2–7: nguyên tử, nguyên tố hoá học, bảng tuần hoàn, phân tử, liên kết hoá học, hoá trị và công thức hoá học) 13 câu; Chương III (Bài 8–11: tốc độ, đo tốc độ, đồ thị quãng đường – thời gian, tốc độ và an toàn giao thông) 10 câu. Trường dạy song song ba phân môn (đến giữa học kì I đã học trao đổi chất, quang hợp, hô hấp ở sinh vật) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm Bài 21–26 trong đề giữa kì II; trường chưa kiểm tra đến Chương III thì con bỏ qua các câu về tốc độ.",
+    note: "Khoa học tự nhiên 7, Bài 1–11: phương pháp và kĩ năng học tập; nguyên tử, bảng tuần hoàn, phân tử, liên kết hoá học, hoá trị; tốc độ, đồ thị quãng đường – thời gian. Trường chưa kiểm tra đến Chương III thì bỏ qua các câu về tốc độ; trường dạy song song ba phân môn (đã học trao đổi chất, quang hợp, hô hấp) thì ôn thêm Bài 21–26 trong đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", type: "mc", q: "Trước mỗi lần đo, muốn số chỉ trên mặt đồng hồ đo thời gian hiện số trở về 0, cần bấm nút nào?",
         o: ["RESET", "MODE", "THANG ĐO", "Công tắc điện"],
@@ -967,7 +967,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề ngẫu nhiên KHTN 7 giữa kì I (Phiên N7-gk1-khtn): kho câu = 25 câu riêng dưới đây + 50 câu của hai đề cố định ở trên (mọi câu có lv). Câu riêng chỉ ở các ô có trong ma trận, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút, và học sinh đã làm hết một đề cố định vẫn rút được 25 câu chưa làm. */
   "khtn7-gk1-ngau-nhien": {
-    note: "Giữa học kì I, sách Kết nối tri thức: Bài 1, Chương I, II (Bài 2–7), Chương III (Bài 8–11); mỗi lần rút 2 câu Bài 1, 13 câu Chương I, II, 10 câu Chương III. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm Bài 21–26 trong đề giữa kì II.",
+    note: "Khoa học tự nhiên 7, Bài 1–11. Trường dạy song song ba phân môn thì ôn thêm Bài 21–26 trong đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên", type: "mc", q: "Cổng quang điện dùng cùng đồng hồ đo thời gian hiện số gồm những bộ phận chính nào?",
         o: ["Bộ phận phát, thu tia hồng ngoại và dây cáp nối", "Pin, bóng đèn nhỏ và dây dẫn nối với đồng hồ", "Lò xo, kim chỉ thị và mặt có chia vạch đo", "Ống kính, gương phẳng và màn chắn ánh sáng"],

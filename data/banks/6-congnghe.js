@@ -11,7 +11,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nhóm thực phẩm là Biết; phân loại, giải thích, đánh giá một nhận định, sắp xếp các bước bảo quản theo quy trình đã học là
      Hiểu; xử lí tình huống trong gia đình, chọn cách làm, tính chi phí và lượng thực phẩm, sắp xếp các bước làm một món ăn là Vận dụng. */
   "congnghe6-ck1-de1": {
-    note: "Sách Kết nối tri thức, học kì I: Chương I Nhà ở (Bài 1 Khái quát về nhà ở, Bài 2 Xây dựng nhà ở, Bài 3 Ngôi nhà thông minh); Chương II Bảo quản và chế biến thực phẩm (Bài 4 Thực phẩm và dinh dưỡng, Bài 5 Phương pháp bảo quản và chế biến thực phẩm, Bài 6 Dự án Bữa ăn kết nối yêu thương). Trường nào học thêm Chương III Trang phục và thời trang trong học kì I thì cần ôn thêm phần đó. Có lời giải từng câu.",
+    note: "Công nghệ 6, Bài 1–6: khái quát về nhà ở, xây dựng nhà ở, ngôi nhà thông minh; thực phẩm và dinh dưỡng, bảo quản và chế biến thực phẩm, dự án Bữa ăn kết nối yêu thương. Trường học thêm Chương III (Trang phục và thời trang) trong học kì I thì ôn thêm phần đó trong sách.",
     questions: [
       { topic: "Khái quát về nhà ở", type: "mc", q: "Vai trò của nhà ở đối với con người là:", o: ["Là nơi ở, bảo vệ con người trước thiên nhiên và đáp ứng nhu cầu sinh hoạt", "Chỉ là nơi cất giữ đồ đạc, tài sản quý giá của các thành viên trong gia đình", "Là nơi làm việc của các cơ quan nhà nước", "Chỉ để thể hiện sự giàu có của chủ nhà"], x: "Nhà ở là nơi ở, bảo vệ con người trước nắng, mưa, gió, bão… và đáp ứng nhu cầu sinh hoạt hằng ngày như ăn, ngủ, nghỉ ngơi, học tập.", lv: 1 },
       { topic: "Khái quát về nhà ở", type: "mc", q: "Bộ phận nào của ngôi nhà nằm dưới mặt đất, đỡ toàn bộ ngôi nhà?", o: ["Móng nhà", "Mái nhà", "Tường nhà", "Cửa sổ"], x: "Móng nhà nằm sâu dưới đất, chịu toàn bộ sức nặng của ngôi nhà. Mái nhà che mưa nắng; tường bao quanh nhà và ngăn chia các phòng.", lv: 1 },
@@ -47,7 +47,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      lựa chọn, đúng/sai 4 ý, trả lời ngắn bằng số, nối cột (khu vực trong nhà – hoạt động, nhóm thực phẩm – chất dinh
      dưỡng chính), sắp xếp các bước bảo quản, chế biến. */
   "congnghe6-ck1-de2": {
-    note: "Sách Kết nối tri thức, học kì I: Chương I Nhà ở (Bài 1 Khái quát về nhà ở, Bài 2 Xây dựng nhà ở, Bài 3 Ngôi nhà thông minh); Chương II Bảo quản và chế biến thực phẩm (Bài 4 Thực phẩm và dinh dưỡng, Bài 5 Phương pháp bảo quản và chế biến thực phẩm, Bài 6 Dự án Bữa ăn kết nối yêu thương). Trường nào học thêm Chương III Trang phục và thời trang trong học kì I thì cần ôn thêm phần đó. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Công nghệ 6, Bài 1–6: khái quát về nhà ở, xây dựng nhà ở, ngôi nhà thông minh; thực phẩm và dinh dưỡng, bảo quản và chế biến thực phẩm, dự án Bữa ăn kết nối yêu thương. Trường học thêm Chương III (Trang phục và thời trang) trong học kì I thì ôn thêm phần đó trong sách.",
     questions: [
       { topic: "Khái quát về nhà ở", type: "match", q: "Nối mỗi khu vực trong nhà ở với hoạt động chính diễn ra ở đó.", l: ["Phòng khách", "Phòng ngủ", "Nhà bếp", "Nhà tắm, nhà vệ sinh"], r: ["Sinh hoạt chung, tiếp khách", "Nghỉ ngơi", "Nấu ăn", "Tắm giặt, vệ sinh cá nhân", "Thờ cúng tổ tiên"], x: "Nhà ở thường chia thành các khu vực: sinh hoạt chung (phòng khách), nghỉ ngơi (phòng ngủ), nấu ăn (nhà bếp), vệ sinh (nhà tắm, nhà vệ sinh); nhiều nhà còn có khu vực thờ cúng.", lv: 1 },
       { topic: "Khái quát về nhà ở", type: "mc", q: "Ở nhà ở nông thôn truyền thống, khu vực nào thường được xây tách biệt với khu nhà chính?", o: ["Nhà bếp, nhà kho", "Phòng khách", "Gian thờ tổ tiên", "Chỗ ngủ của ông bà"], x: "Nhà ở nông thôn truyền thống thường xây nhà bếp, nhà kho tách biệt với khu nhà chính; khu nhà chính có ba gian hoặc năm gian.", lv: 1 },
@@ -84,7 +84,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      thích, nhận ra chức năng của hệ thống trong tình huống là Hiểu; xử lí tình huống, chọn cách làm, tính toán là Vận dụng).
      Hai đề là kho của đề ngẫu nhiên "congnghe6-gk1-ngau-nhien" (ma trận ở data/banks/index.js). */
   "congnghe6-gk1-de1": {
-    note: "Sách Kết nối tri thức, Chương I Nhà ở: Bài 1 Khái quát về nhà ở, Bài 2 Xây dựng nhà ở, Bài 3 Ngôi nhà thông minh. Trường nào kiểm tra cả Bài 4 Thực phẩm và dinh dưỡng thì ôn thêm phần đó ở đề cuối kì I. Có lời giải từng câu.",
+    note: "Công nghệ 6, Chương I Nhà ở (Bài 1–3): khái quát về nhà ở, xây dựng nhà ở, ngôi nhà thông minh. Trường kiểm tra cả Bài 4 (Thực phẩm và dinh dưỡng) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Khái quát về nhà ở", type: "mc", q: "Điều nào sau đây KHÔNG phải là vai trò của nhà ở?", o: ["Là nơi sản xuất của nhà máy, xí nghiệp", "Bảo vệ con người trước mưa, nắng, gió, bão", "Là nơi các thành viên trong gia đình ăn uống, ngủ nghỉ", "Là nơi cả gia đình quây quần, gắn bó với nhau"], x: "Nhà ở là nơi ở, bảo vệ con người trước những tác động xấu của thiên nhiên và xã hội, đáp ứng nhu cầu sinh hoạt hằng ngày và gắn kết các thành viên trong gia đình. Nhà máy, xí nghiệp là nơi sản xuất, không phải nhà ở.", lv: 1 },
       { topic: "Khái quát về nhà ở", type: "fill", q: "Bộ phận bao quanh ngôi nhà, ngăn không gian bên trong với bên ngoài và chia bên trong thành các phòng là ___ nhà.", ans: ["tường"], x: "Tường nhà bao che ngôi nhà, ngăn không gian bên trong với bên ngoài và chia bên trong thành các phòng.", lv: 1 },
@@ -121,7 +121,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      được rút cùng câu của đề 2: đề 2 không hỏi lại điều mà đề bài, lựa chọn hay lời giải của đề 1 đã nêu (các phần của nhà, kiểu
      nhà theo vùng, ba bước xây nhà, vật liệu tự nhiên và nhân tạo, bốn hệ thống và ba đặc điểm của ngôi nhà thông minh). */
   "congnghe6-gk1-de2": {
-    note: "Sách Kết nối tri thức, Chương I Nhà ở: Bài 1 Khái quát về nhà ở, Bài 2 Xây dựng nhà ở, Bài 3 Ngôi nhà thông minh. Trường nào kiểm tra cả Bài 4 Thực phẩm và dinh dưỡng thì ôn thêm phần đó ở đề cuối kì I. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Công nghệ 6, Chương I Nhà ở (Bài 1–3): khái quát về nhà ở, xây dựng nhà ở, ngôi nhà thông minh. Trường kiểm tra cả Bài 4 (Thực phẩm và dinh dưỡng) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Khái quát về nhà ở", type: "mc", q: "Bộ phận nào của ngôi nhà có tác dụng lấy ánh sáng và không khí vào trong nhà?", o: ["Cửa sổ", "Móng nhà", "Sàn nhà", "Cột nhà"], x: "Cửa sổ, cửa đi giúp lấy ánh sáng, thông gió cho ngôi nhà. Móng, sàn, cột là các bộ phận chịu lực.", lv: 1 },
       { topic: "Khái quát về nhà ở", type: "mc", q: "Nhà chung cư là kiểu nhà:", o: ["Có nhiều tầng, nhiều gia đình ở trong cùng một tòa nhà", "Chỉ có một tầng và một gia đình ở", "Dựng trên các cột cao, sàn cách mặt đất", "Làm trên mặt nước, có thể di chuyển được"], x: "Nhà chung cư được xây để phục vụ nhiều gia đình: mỗi gia đình có không gian riêng, cùng dùng chung khu để xe, khu mua bán, khu sinh hoạt cộng đồng…", lv: 1 },
@@ -160,7 +160,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      hai ô khác nhau, cả hai câu của một ô, có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời giải không ghi sẵn đáp
      án của câu khác: mỗi phong cách thời trang chỉ được nhận ra ở một câu trong cả kho, mỗi kí hiệu bảo quản chỉ hỏi ở một câu. */
   "congnghe6-gk2-de1": {
-    note: "Sách Kết nối tri thức, nửa đầu học kì II: Chương III Trang phục và thời trang (Bài 7 Trang phục trong đời sống, Bài 8 Sử dụng và bảo quản trang phục, Bài 9 Thời trang); Chương IV Đồ dùng điện trong gia đình (Bài 10 Khái quát về đồ dùng điện trong gia đình). Có trường học Bài 7 từ cuối học kì I, có trường chỉ kiểm tra đến Bài 9; phụ huynh đối chiếu với đề cương của trường. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Công nghệ 6, Bài 7–10: trang phục trong đời sống, sử dụng và bảo quản trang phục, thời trang; khái quát về đồ dùng điện trong gia đình. Có trường học Bài 7 từ cuối học kì I, có trường chỉ kiểm tra đến Bài 9: xem đề cương của trường.",
     questions: [
       { topic: "Trang phục trong đời sống", type: "mc", q: "Sáng thứ Hai, Nam mặc áo sơ mi, quần âu, đeo khăn quàng đỏ, đi giày và đội mũ. Những thứ nào là trang phục của Nam?", o: ["Cả áo, quần, khăn quàng, giày và mũ", "Chỉ có áo và quần", "Chỉ có giày và mũ", "Chỉ có khăn quàng đỏ"], x: "Trang phục gồm quần áo và các vật dụng đi kèm như giày, thắt lưng, tất, khăn quàng, mũ…; trong đó quần áo là quan trọng nhất.", lv: 1 },
       { topic: "Trang phục trong đời sống", type: "mc", q: "Vải sợi thiên nhiên được dệt từ:", o: ["Sợi bông, sợi tơ tằm, sợi len", "Sợi nhựa tái chế", "Sợi nylon, sợi polyester", "Sợi kim loại"], x: "Vải sợi thiên nhiên được dệt bằng các sợi có nguồn gốc từ thiên nhiên như sợi bông (cotton), sợi tơ tằm, sợi len. Nylon, polyester là sợi tổng hợp.", lv: 1 },
@@ -190,7 +190,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe6-gk2-de2": {
-    note: "Sách Kết nối tri thức, nửa đầu học kì II: Chương III Trang phục và thời trang (Bài 7 Trang phục trong đời sống, Bài 8 Sử dụng và bảo quản trang phục, Bài 9 Thời trang); Chương IV Đồ dùng điện trong gia đình (Bài 10 Khái quát về đồ dùng điện trong gia đình). Có trường học Bài 7 từ cuối học kì I, có trường chỉ kiểm tra đến Bài 9; phụ huynh đối chiếu với đề cương của trường. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Công nghệ 6, Bài 7–10: trang phục trong đời sống, sử dụng và bảo quản trang phục, thời trang; khái quát về đồ dùng điện trong gia đình. Có trường học Bài 7 từ cuối học kì I, có trường chỉ kiểm tra đến Bài 9: xem đề cương của trường.",
     questions: [
       { topic: "Trang phục trong đời sống", type: "mc", q: "Vải sợi tổng hợp (như nylon, polyester) được tạo ra từ:", o: ["Than đá, dầu mỏ", "Sợi bông", "Tơ tằm", "Lông cừu"], x: "Sợi tổng hợp được tổng hợp từ than đá, dầu mỏ, thuộc nhóm vải sợi hóa học.", lv: 1 },
       { topic: "Trang phục trong đời sống", type: "mc", q: "Vải sợi nhân tạo (như vải viscose) được làm từ:", o: ["Gỗ, tre, nứa", "Dầu mỏ", "Lông cừu", "Sợi bông"], x: "Sợi nhân tạo được chế biến từ chất xơ của gỗ, tre, nứa; vải sợi nhân tạo thuộc nhóm vải sợi hóa học.", lv: 1 },
@@ -236,7 +236,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      của bài. Câu ở hai ô khác nhau, cả hai câu của một ô, có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời giải không
      ghi sẵn đáp án của câu khác. */
   "congnghe6-ck2-de1": {
-    note: "Sách Kết nối tri thức, học kì II: Chương IV Đồ dùng điện trong gia đình (Bài 10 Khái quát về đồ dùng điện trong gia đình, Bài 11 Đèn điện, Bài 12 Nồi cơm điện, Bài 13 Bếp hồng ngoại, Bài 14 Dự án: An toàn và tiết kiệm điện năng trong gia đình); ôn Chương III Trang phục và thời trang (Bài 7–9). Có trường dạy các chương theo thứ tự khác, phụ huynh đối chiếu với đề cương của trường. Câu tính điện năng có ghi sẵn cách tính. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Công nghệ 6, Bài 10–14: đồ dùng điện trong gia đình, đèn điện, nồi cơm điện, bếp hồng ngoại, an toàn và tiết kiệm điện năng; ôn Bài 7–9 về trang phục. Câu tính điện năng có ghi sẵn cách tính. Có trường dạy các chương theo thứ tự khác: xem đề cương của trường.",
     questions: [
       { topic: "Đồ dùng điện trong gia đình", type: "mc", q: "Công việc nào dưới đây thuộc nghề điện dân dụng?", o: ["Đi dây điện cho nhà mới, thay ổ cắm hỏng", "Vận hành máy phát ở nhà máy thuỷ điện", "Kéo đường dây điện cao thế giữa các tỉnh", "Lắp điện cho dây chuyền máy trong nhà máy may"], x: "Thợ điện dân dụng làm việc với điện trong nhà: đi dây, lắp và thay ổ cắm, công tắc, sửa đồ dùng điện của gia đình. Vận hành nhà máy thuỷ điện, kéo đường dây cao thế, lắp điện cho máy móc trong nhà máy cũng là việc về điện nhưng không phải điện trong nhà.", lv: 1 },
       { topic: "Đồ dùng điện trong gia đình", type: "mc", q: "Dụng cụ nào dưới đây dùng để kiểm tra xem ổ cắm, dây dẫn có điện hay không?", o: ["Bút thử điện", "Tua vít dẹt", "Băng dính cách điện", "Kìm cắt dây điện"], x: "Bút thử điện dùng để kiểm tra chỗ có điện: chạm đầu bút vào chỗ cần thử, nếu đèn trong bút sáng thì chỗ đó có điện. Thường xuyên kiểm tra giúp phát hiện sớm chỗ hở điện.", lv: 1 },
@@ -266,7 +266,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe6-ck2-de2": {
-    note: "Sách Kết nối tri thức, học kì II: Chương IV Đồ dùng điện trong gia đình (Bài 10 Khái quát về đồ dùng điện trong gia đình, Bài 11 Đèn điện, Bài 12 Nồi cơm điện, Bài 13 Bếp hồng ngoại, Bài 14 Dự án: An toàn và tiết kiệm điện năng trong gia đình); ôn Chương III Trang phục và thời trang (Bài 7–9). Có trường dạy các chương theo thứ tự khác, phụ huynh đối chiếu với đề cương của trường. Câu tính điện năng có ghi sẵn cách tính. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Công nghệ 6, Bài 10–14: đồ dùng điện trong gia đình, đèn điện, nồi cơm điện, bếp hồng ngoại, an toàn và tiết kiệm điện năng; ôn Bài 7–9 về trang phục. Câu tính điện năng có ghi sẵn cách tính. Có trường dạy các chương theo thứ tự khác: xem đề cương của trường.",
     questions: [
       { topic: "Đồ dùng điện trong gia đình", type: "mc", q: "Việc làm nào dưới đây giữ an toàn cho người khi sử dụng đồ dùng điện?", o: ["Không chạm vào dao máy xay khi máy đang chạy", "Thò ngón tay vào lỗ ổ cắm xem có điện không", "Kéo mạnh dây điện để rút phích ra khỏi ổ cắm", "Dùng tay ướt rút phích cắm của nồi cơm điện"], x: "Không chạm vào bộ phận đang chuyển động của đồ dùng điện, như dao của máy xay đang chạy. Thò tay vào ổ cắm, kéo dây điện, cầm phích cắm khi tay ướt đều dễ gây điện giật, hỏng dây.", lv: 1 },
       { topic: "Đồ dùng điện trong gia đình", type: "mc", q: "Bố đang sửa ổ điện ở phòng khách và đã ngắt cầu dao. Việc làm nào giúp người khác không vô tình bật lại cầu dao?", o: ["Treo biển báo ở cầu dao hoặc nhờ người trông", "Đeo găng tay cao su trong lúc sửa ổ điện", "Tắt hết các đồ dùng điện ở phòng khác", "Báo cho hàng xóm biết nhà đang sửa điện"], x: "Sửa điện trong nhà thì phải cắt điện trước, dùng dụng cụ an toàn; treo biển báo ở cầu dao hoặc nhờ một người đứng trông để không ai bật điện lại. Đeo găng tay, tắt đồ dùng điện, báo hàng xóm không ngăn được người khác bật cầu dao.", lv: 1 },
@@ -296,7 +296,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe6-ck2-ngau-nhien": {
-    note: "Cuối năm, sách Kết nối tri thức, Công nghệ 6: Bài 10–14 về đồ dùng điện trong gia đình, ôn Bài 7–9 về trang phục. Câu tính điện năng có ghi sẵn cách tính.",
+    note: "Công nghệ 6, Bài 10–14 về đồ dùng điện trong gia đình, ôn Bài 7–9 về trang phục. Câu tính điện năng có ghi sẵn cách tính.",
     questions: [
       { topic: "Nồi cơm điện", type: "mc", q: "Bộ phận sinh nhiệt (mâm nhiệt) của nồi cơm điện có dạng gì và thường được đặt ở đâu?",
         o: ["Hình đĩa, đặt ở đáy, phía trong thân nồi", "Hình trụ, gắn bên trong nắp nồi", "Hình vuông, gắn ở mặt ngoài thân nồi", "Hình que dài, nằm ngay trong van thoát hơi"],

@@ -86,7 +86,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      thơ có yếu tố tự sự và miêu tả; cảm xúc về một bài thơ lục bát; tả cảnh sinh hoạt), thang tự chấm 4 điểm, đoạn văn tham
      khảo; hai câu viết về bài thơ ở phần đọc hiểu (p) nên tự đủ, không cần nhớ bài trong sách. Câu tự soạn. */
   "van6-ck1-ngau-nhien": {
-    note: "Học kì I (Bài 1–5), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết đoạn văn tự chấm theo gợi ý. Đoạn văn, bài thơ tự soạn. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập một, Bài 1–5: đọc hiểu, tiếng Việt, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "soc-do": {
         title: "Sóc Đỏ và Nhím Con",
@@ -159,7 +159,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ở phần đọc hiểu, đứng sau các câu của bài thơ; đề 2: kể lại một trải nghiệm); đoạn văn tham khảo không nêu đáp án câu đọc hiểu.
      Câu tự soạn. */
   "van6-gk1-de1": {
-    note: "Giữa học kì I (Bài 1–3), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu ba văn bản tự soạn (truyện đồng thoại, bài thơ, truyện), 12 câu tiếng Việt và một câu Viết đoạn văn tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập một, Bài 1–3: đọc hiểu truyện và thơ, tiếng Việt, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "kien-cang": {
         title: "Kiến Càng",
@@ -203,7 +203,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van6-gk1-de2": {
-    note: "Giữa học kì I (Bài 1–3), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu ba văn bản tự soạn (truyện, bài thơ, truyện), 12 câu tiếng Việt và một câu Viết đoạn văn tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập một, Bài 1–3: đọc hiểu truyện và thơ, tiếng Việt, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "ban-it-noi": {
         title: "Người bạn ít nói",
@@ -257,7 +257,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ngày đầu vào lớp 6; kể lại một lần mắc lỗi với người thân và biết nhận lỗi), thang tự chấm 4 điểm, đoạn văn tham khảo. Câu tự
      soạn. */
   "van6-gk1-ngau-nhien": {
-    note: "Giữa học kì I (Bài 1–3), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết đoạn văn tự chấm theo gợi ý. Đoạn văn, bài thơ tự soạn. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập một, Bài 1–3: đọc hiểu truyện và thơ, tiếng Việt, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "cun-vang": {
         title: "Cún Vàng làm quen",
@@ -316,7 +316,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      là Biết; nghĩa của từ theo ngữ cảnh, thành ngữ, tác dụng của biện pháp tu từ, công dụng dấu chấm phẩy là Hiểu). 1 câu Viết tự
      chấm theo kiểu bài của Bài 6, 7. Câu tự soạn. */
   "van6-gk2-de1": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyền thuyết và một truyện cổ tích kể lại ngoài sách, câu hỏi về thể loại và văn bản đã học, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập hai, Bài 6–7: đọc hiểu truyền thuyết, truyện cổ tích, văn bản thông tin thuật lại sự kiện; văn bản đã học; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "ho-guom": {
         title: "Sự tích Hồ Gươm (truyền thuyết, kể lại)",
@@ -356,7 +356,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van6-gk2-de2": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một văn bản thông tin thuật lại hội làng và một truyện cổ tích thế giới kể lại, câu hỏi về thể loại và văn bản đã học, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập hai, Bài 6–7: đọc hiểu truyền thuyết, truyện cổ tích, văn bản thông tin thuật lại sự kiện; văn bản đã học; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "hoi-lang": {
         title: "Hội làng tôi (bài viết của một học sinh)",
@@ -406,7 +406,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      khai giảng theo trình tự thời gian; đóng vai công chúa trong «Vua chích choè»; mở bài đóng vai nhân vật một truyện cổ tích tự chọn),
      thang tự chấm 4 điểm, bài tham khảo. Câu tự soạn. */
   "van6-gk2-ngau-nhien": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết tự chấm theo gợi ý. Đoạn đọc ngoài sách, kể lại bằng lời người soạn. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập hai, Bài 6–7: đọc hiểu truyền thuyết, truyện cổ tích, văn bản thông tin thuật lại sự kiện; văn bản đã học; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "yet-kieu": {
         title: "Yết Kiêu (truyền thuyết, kể lại)",
@@ -470,7 +470,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      văn là Biết; trạng ngữ nêu thông tin gì, trạng ngữ liên kết câu, cách viết và cách dùng từ mượn, nghĩa của thành ngữ, chọn từ
      ngữ, cấu trúc câu hợp ý là Hiểu. Hai đề cùng các câu riêng của "van6-ck2-ngau-nhien" là kho của đề ngẫu nhiên. */
   "van6-ck2-de1": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một bài nghị luận ngắn, một văn bản thông tin, một truyền thuyết và một truyện cổ tích kể lại ngoài sách, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập hai, Bài 6–9, trọng tâm Bài 8–9: đọc hiểu văn bản nghị luận, văn bản thông tin, truyền thuyết, truyện cổ tích; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "phung-hieu": {
         title: "Lê Phụng Hiểu (truyền thuyết, kể lại)",
@@ -518,7 +518,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van6-ck2-de2": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một bài nghị luận ngắn, một văn bản thông tin, một truyền thuyết và một truyện cổ tích kể lại ngoài sách, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 6 tập hai, Bài 6–9, trọng tâm Bài 8–9: đọc hiểu văn bản nghị luận, văn bản thông tin, truyền thuyết, truyện cổ tích; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "ba-trieu": {
         title: "Bà Triệu (truyền thuyết, kể lại)",

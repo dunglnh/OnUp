@@ -17,7 +17,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      lại các số, so trình tự thời gian với bảng năm của sách, đọc lại bốn hình (trục thời gian, sơ đồ vị trí tiếp giáp của châu Phi, của châu Á,
      biểu đồ tròn cơ cấu dân số theo nhóm tuổi). */
   "lsdl7-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối học kì I. Lịch sử: Bài 1–10 (Tây Âu thời trung đại; Trung Quốc, Ấn Độ thời trung đại; các vương quốc phong kiến Đông Nam Á, Lào, Cam-pu-chia; thời Ngô – Đinh – Tiền Lê). Địa lí: Bài 1–12 (châu Âu, châu Á, châu Phi). Mỗi đề 12 câu Lịch sử, 13 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: nhiều trường chỉ kiểm tra phần học sau giữa kì (Lào, Cam-pu-chia, thời Ngô – Đinh – Tiền Lê; châu Á, châu Phi), phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–10 (Tây Âu, Trung Quốc, Ấn Độ, Đông Nam Á thời trung đại; thời Ngô – Đinh – Tiền Lê), Địa lí Bài 1–12 (châu Âu, châu Á, châu Phi). Mỗi đề 12 câu Lịch sử, 13 câu Địa lí. Nhiều trường chỉ kiểm tra phần học sau giữa kì I: xem đề cương của trường.",
     questions: [
       { topic: "Chế độ phong kiến ở Tây Âu", type: "mc", q: "Quá trình phong kiến hoá ở Vương quốc Phơ-răng đã làm hình thành hai giai cấp mới nào?",
         o: ["Lãnh chúa và nông nô", "Chủ nô và nô lệ", "Tư sản và công nhân", "Địa chủ và nông dân tá điền"],
@@ -99,7 +99,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl7-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối học kì I. Lịch sử: Bài 1–10 (Tây Âu thời trung đại; Trung Quốc, Ấn Độ thời trung đại; các vương quốc phong kiến Đông Nam Á, Lào, Cam-pu-chia; thời Ngô – Đinh – Tiền Lê). Địa lí: Bài 1–12 (châu Âu, châu Á, châu Phi). Mỗi đề 12 câu Lịch sử, 13 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: nhiều trường chỉ kiểm tra phần học sau giữa kì (Lào, Cam-pu-chia, thời Ngô – Đinh – Tiền Lê; châu Á, châu Phi), phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–10 (Tây Âu, Trung Quốc, Ấn Độ, Đông Nam Á thời trung đại; thời Ngô – Đinh – Tiền Lê), Địa lí Bài 1–12 (châu Âu, châu Á, châu Phi). Mỗi đề 12 câu Lịch sử, 13 câu Địa lí. Nhiều trường chỉ kiểm tra phần học sau giữa kì I: xem đề cương của trường.",
     questions: [
       { topic: "Chế độ phong kiến ở Tây Âu", type: "mc", q: "Cư dân sống trong các thành thị trung đại ở Tây Âu chủ yếu là những ai?",
         o: ["Thương nhân và thợ thủ công", "Chủ nô và nô lệ", "Quan lại và binh lính", "Các giáo sĩ và các hiệp sĩ của lãnh chúa"],
@@ -191,7 +191,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Bài 11–15, Bài 13–17). Câu tự soạn, không dùng bài tập, bảng số liệu, biểu đồ, lược đồ của sách; số liệu của câu tính số người nhập cư và
      hai biểu đồ tròn là số liệu giả định. Hai đề là kho của đề ngẫu nhiên lsdl7-gk2-ngau-nhien, chia đúng theo ma trận. */
   "lsdl7-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì II. Lịch sử: Bài 11–13 (thời Lý, kháng chiến chống Tống 1075 – 1077, thời Trần). Địa lí: Bài 13–15 (vị trí, phạm vi châu Mỹ; tự nhiên, dân cư, xã hội Bắc Mỹ). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường kiểm tra cả các bài cuối học kì I (Lào, Cam-pu-chia, thời Ngô – Đinh – Tiền Lê; châu Phi) thì ôn thêm đề cuối kì I; trường kiểm tra cả kháng chiến chống Mông – Nguyên, nhà Hồ (Lịch sử Bài 14–15) hay Trung và Nam Mỹ (Địa lí Bài 16–17) thì ôn thêm trong sách. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 11–13 (thời Lý, kháng chiến chống Tống 1075 – 1077, thời Trần), Địa lí Bài 13–15 (vị trí châu Mỹ, Bắc Mỹ). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường kiểm tra cả các bài cuối học kì I thì ôn thêm đề cuối kì I; trường đã học kháng chiến chống Mông – Nguyên, nhà Hồ (Lịch sử Bài 14–15) hay Trung và Nam Mỹ (Địa lí Bài 16–17) thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Đại Việt thời Lý (1009 – 1225)", type: "mc", q: "Quân đội thời Lý gồm hai bộ phận là cấm quân và quân địa phương. Cấm quân có nhiệm vụ gì?",
         o: ["Bảo vệ nhà vua và kinh thành", "Giữ yên các lộ, phủ ở xa kinh thành", "Canh giữ các bến cảng buôn bán với nước ngoài", "Thay nhà vua đi sứ sang nước láng giềng"],
@@ -272,7 +272,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl7-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì II. Lịch sử: Bài 11–13 (thời Lý, kháng chiến chống Tống 1075 – 1077, thời Trần). Địa lí: Bài 13–15 (vị trí, phạm vi châu Mỹ; tự nhiên, dân cư, xã hội Bắc Mỹ). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường kiểm tra cả các bài cuối học kì I (Lào, Cam-pu-chia, thời Ngô – Đinh – Tiền Lê; châu Phi) thì ôn thêm đề cuối kì I; trường kiểm tra cả kháng chiến chống Mông – Nguyên, nhà Hồ (Lịch sử Bài 14–15) hay Trung và Nam Mỹ (Địa lí Bài 16–17) thì ôn thêm trong sách. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 11–13 (thời Lý, kháng chiến chống Tống 1075 – 1077, thời Trần), Địa lí Bài 13–15 (vị trí châu Mỹ, Bắc Mỹ). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường kiểm tra cả các bài cuối học kì I thì ôn thêm đề cuối kì I; trường đã học kháng chiến chống Mông – Nguyên, nhà Hồ (Lịch sử Bài 14–15) hay Trung và Nam Mỹ (Địa lí Bài 16–17) thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Đại Việt thời Lý (1009 – 1225)", type: "mc", q: "Trong xã hội thời Lý, tầng lớp nào có địa vị thấp kém nhất?",
         o: ["Nô tì", "Nông dân", "Thợ thủ công", "Thương nhân"],
@@ -364,7 +364,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      riêng nên không ghi vào file này; ma trận ở data/banks/index.js). Mỗi đề 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng: 13 câu Lịch sử,
      12 câu Địa lí. */
   "lsdl7-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối năm học. Lịch sử: Bài 11–18, ôn thời Lý, thời Trần; trọng tâm ba lần kháng chiến chống Mông – Nguyên, nhà Hồ, khởi nghĩa Lam Sơn, Đại Việt thời Lê sơ, Chăm-pa và vùng đất Nam Bộ. Địa lí: Bài 13–19, ôn vị trí châu Mỹ, tự nhiên Bắc Mỹ; trọng tâm Trung và Nam Mỹ, châu Đại Dương, châu Nam Cực. Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường kiểm tra cả dân cư, xã hội Bắc Mỹ (Địa lí Bài 15) thì ôn thêm đề giữa kì II; trường kiểm tra cả hai chủ đề chung (Các cuộc đại phát kiến địa lí; Đô thị: Lịch sử và hiện tại) thì ôn thêm trong sách. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 11–18 (trọng tâm chống Mông – Nguyên, nhà Hồ, khởi nghĩa Lam Sơn, thời Lê sơ, Chăm-pa, vùng đất Nam Bộ), Địa lí Bài 13–19 (trọng tâm Trung và Nam Mỹ, châu Đại Dương, châu Nam Cực). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường kiểm tra cả dân cư, xã hội Bắc Mỹ (Địa lí Bài 15) thì ôn thêm đề giữa kì II; kiểm tra cả hai chủ đề chung thì ôn thêm trong sách.",
     questions: [
       { topic: "Đại Việt thời Lý (1009 – 1225)", type: "mc", q: "Nhà Lý gả công chúa cho các tù trưởng miền núi, có khi lấy con gái tù trưởng làm phi. Chính sách đó giúp nhà Lý điều gì?",
         o: ["Gắn bó vùng biên viễn với triều đình, giữ yên bờ cõi", "Bắt các tù trưởng nộp thêm thuế cho nhà nước", "Mở rộng buôn bán với thương nhân nước ngoài", "Đưa quân sĩ lên miền núi khai khẩn đất hoang"],
@@ -448,7 +448,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl7-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối năm học. Lịch sử: Bài 11–18, ôn thời Lý, thời Trần; trọng tâm ba lần kháng chiến chống Mông – Nguyên, nhà Hồ, khởi nghĩa Lam Sơn, Đại Việt thời Lê sơ, Chăm-pa và vùng đất Nam Bộ. Địa lí: Bài 13–19, ôn vị trí châu Mỹ, tự nhiên Bắc Mỹ; trọng tâm Trung và Nam Mỹ, châu Đại Dương, châu Nam Cực. Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường kiểm tra cả dân cư, xã hội Bắc Mỹ (Địa lí Bài 15) thì ôn thêm đề giữa kì II; trường kiểm tra cả hai chủ đề chung (Các cuộc đại phát kiến địa lí; Đô thị: Lịch sử và hiện tại) thì ôn thêm trong sách. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 11–18 (trọng tâm chống Mông – Nguyên, nhà Hồ, khởi nghĩa Lam Sơn, thời Lê sơ, Chăm-pa, vùng đất Nam Bộ), Địa lí Bài 13–19 (trọng tâm Trung và Nam Mỹ, châu Đại Dương, châu Nam Cực). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường kiểm tra cả dân cư, xã hội Bắc Mỹ (Địa lí Bài 15) thì ôn thêm đề giữa kì II; kiểm tra cả hai chủ đề chung thì ôn thêm trong sách.",
     questions: [
       { topic: "Đại Việt thời Lý (1009 – 1225)", type: "mc", q: "Nhà Lý có nhiều biện pháp bảo vệ trâu, bò của nhân dân. Các biện pháp đó có tác dụng gì?",
         o: ["Giữ sức kéo, phục vụ việc cày cấy", "Lấy thịt để nuôi quân sĩ trong kinh thành", "Có nhiều trâu, bò để nộp thuế cho triều đình", "Dùng trâu, bò kéo đá xây cung điện"],
@@ -538,7 +538,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      rút) bù cho chủ đề nào cũng có từ 10 câu chấm tự động khi gộp với kho cuối kì I. Năm, số liệu theo sách in năm 2026; hình tự vẽ (trục
      thời gian, sơ đồ vị trí, biểu đồ cột). tests/lsdl-gdcd7-gk1.js tính lại đáp án, đọc lại hình, kiểm tra ma trận, dò lộ đáp án. */
   "lsdl7-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì I. Lịch sử: Bài 1–5 (Tây Âu thời trung đại; Trung Quốc, Ấn Độ thời trung đại). Địa lí: Bài 1–5 (châu Âu; vị trí và tự nhiên châu Á). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra Lịch sử đến Bài 3 (Tây Âu) và Địa lí phần châu Âu (Bài 1–4) thì con bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á; trường kiểm tra cả các vương quốc phong kiến Đông Nam Á (Lịch sử Bài 6) hay dân cư, xã hội châu Á (Địa lí Bài 6) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–5 (Tây Âu, Trung Quốc, Ấn Độ thời trung đại), Địa lí Bài 1–5 (châu Âu; vị trí và tự nhiên châu Á). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 3 và Địa lí phần châu Âu thì bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á; trường kiểm tra cả Bài 6 của Lịch sử hay của Địa lí thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Chế độ phong kiến ở Tây Âu", type: "mc", q: "Vào nửa sau thế kỉ V, những tộc người nào từ phương Bắc tràn vào chiếm đất, làm đế quốc La Mã sụp đổ?",
         o: ["Người Giéc-man", "Người Ả Rập", "Người Mông Cổ", "Người Thổ Nhĩ Kỳ"],
@@ -622,7 +622,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl7-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì I. Lịch sử: Bài 1–5 (Tây Âu thời trung đại; Trung Quốc, Ấn Độ thời trung đại). Địa lí: Bài 1–5 (châu Âu; vị trí và tự nhiên châu Á). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra Lịch sử đến Bài 3 (Tây Âu) và Địa lí phần châu Âu (Bài 1–4) thì con bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á; trường kiểm tra cả các vương quốc phong kiến Đông Nam Á (Lịch sử Bài 6) hay dân cư, xã hội châu Á (Địa lí Bài 6) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–5 (Tây Âu, Trung Quốc, Ấn Độ thời trung đại), Địa lí Bài 1–5 (châu Âu; vị trí và tự nhiên châu Á). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 3 và Địa lí phần châu Âu thì bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á; trường kiểm tra cả Bài 6 của Lịch sử hay của Địa lí thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Chế độ phong kiến ở Tây Âu", type: "mc", q: "Thiên Chúa giáo ra đời vào thời gian nào, ở đâu?",
         o: ["Đầu Công nguyên, ở vùng Giê-ru-sa-lem", "Cuối thế kỉ V, ở Vương quốc Phơ-răng", "Cuối thế kỉ XI, ở thành phố Phi-ren-xê", "Thế kỉ IX, ở đế quốc của Sác-lơ-ma-nhơ"],
@@ -705,7 +705,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl7-gk1-ngau-nhien": {
-    note: "Giữa học kì I, sách Kết nối tri thức (bản chỉnh sửa năm 2026): Lịch sử Bài 1–5, Địa lí Bài 1–5; mỗi lần rút 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 3 và Địa lí phần châu Âu thì con bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á.",
+    note: "Lịch sử và Địa lí 7 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–5, Địa lí Bài 1–5. Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 3 và Địa lí phần châu Âu thì bỏ qua các câu về Trung Quốc, Ấn Độ và châu Á.",
     questions: [
       { topic: "Chế độ phong kiến ở Tây Âu", type: "mc", q: "Lúc mới ra đời, Thiên Chúa giáo chủ yếu có những người nghèo khổ, bị áp bức theo. Về sau, vai trò của tôn giáo này thay đổi ra sao?",
         o: ["Trở thành công cụ cai trị về tinh thần của giai cấp thống trị", "Trở thành tôn giáo bị cấm ở khắp các nước Tây Âu thời đó", "Chỉ còn được người nô lệ ở La Mã tin theo", "Tách hẳn khỏi mọi hoạt động chính trị, kinh tế của xã hội Tây Âu"],

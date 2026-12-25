@@ -13,7 +13,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đề cố định, một câu riêng). Câu và đoạn văn tự soạn, khác câu, bài đọc, bài hát của sách và câu của kho Tiếng Anh 4. Mã đoạn đọc
      không trùng nhau trong cả kho. */
   "ta5-ck1-de1": {
-    note: "Global Success 5, Units 1–10 (Review 1, 2): All About Me!, Our Homes, My Foreign Friends, Our Free-Time Activities, My Future Job, Our School Rooms, Our Favourite School Activities, In Our Classroom, Our Outdoor Activities, Our School Trip. School test format: multiple choice, odd one out, fill in the blank, word order, matching, reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 5 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 5, Units 1–10 (Review 1, 2): All About Me!, Our Homes, My Foreign Friends, Our Free-Time Activities, My Future Job, Our School Rooms, Our Favourite School Activities, In Our Classroom, Our Outdoor Activities, Our School Trip. No listening. Some Grade 5 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "khoa": {
         title: "Read the text. Then answer the questions.",
@@ -51,7 +51,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
 
   /* Đề 2 (Phiên N5-ck1-ta): cùng phạm vi, cùng ma trận như đề 1 (10 Biết, 8 Hiểu, 7 Vận dụng); mỗi câu hỏi một điều đề 1 không hỏi. */
   "ta5-ck1-de2": {
-    note: "Global Success 5, Units 1–10 (Review 1, 2): All About Me!, Our Homes, My Foreign Friends, Our Free-Time Activities, My Future Job, Our School Rooms, Our Favourite School Activities, In Our Classroom, Our Outdoor Activities, Our School Trip. School test format: multiple choice, odd one out, fill in the blank, word order, matching, reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 5 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 5, Units 1–10 (Review 1, 2): All About Me!, Our Homes, My Foreign Friends, Our Free-Time Activities, My Future Job, Our School Rooms, Our Favourite School Activities, In Our Classroom, Our Outdoor Activities, Our School Trip. No listening. Some Grade 5 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "lop5c": {
         title: "Read the text. Then answer the questions.",
@@ -92,7 +92,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      trận (mỗi Unit 2–3 câu, Reading 3 câu một đoạn đọc mức 1-2-3), nên mỗi ô có 3 câu và học sinh đã làm một đề cố định vẫn gặp
      câu mới. Câu và đoạn văn tự soạn. */
   "ta5-ck1-ngau-nhien": {
-    note: "Global Success 5, Units 1–10, like Test 1 and Test 2. Each time you get 25 questions: 2–3 for each unit and 3 reading questions, 10 Know, 8 Understand and 7 Apply. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 5 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 5, Units 1–10, like Test 1 and Test 2. No listening. Some Grade 5 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "vy": {
         title: "Read the text. Then answer the questions.",
@@ -137,7 +137,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      có 3 câu (một câu ở mỗi đề cố định, một câu riêng). Câu và đoạn văn tự soạn, khác câu, bài đọc, bài hát của sách và câu của kho
      Tiếng Anh 4, kho cuối kì I. Mã đoạn đọc không trùng nhau trong cả file. */
   "ta5-ck2-de1": {
-    note: "Global Success 5, Units 11–20 (Review 3, 4): Family Time, Our Tet Holiday, Our Special Days, Staying Healthy, Our Health, Seasons and the Weather, Stories for Children, Means of Transport, Places of Interest, Our Summer Holidays. School test format: multiple choice, odd one out, fill in the blank, word order, matching, reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 5 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 5, Units 11–20 (Review 3, 4): Family Time, Our Tet Holiday, Our Special Days, Staying Healthy, Our Health, Seasons and the Weather, Stories for Children, Means of Transport, Places of Interest, Our Summer Holidays. No listening. Some Grade 5 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "elephant": { title: "Read the text. Then answer the questions.", text: "Many years ago, an elephant and a little bird lived near a river. The elephant was big and strong, but the bird was very small. One day, the bird fell into the river. She couldn't fly. The elephant came and helped her out of the water. The bird was very happy. After that, she sang a song for the elephant every morning. They were good friends for a long time." }
     },
@@ -221,7 +221,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta5-ck2-de2": {
-    note: "Global Success 5, Units 11–20 (Review 3, 4): Family Time, Our Tet Holiday, Our Special Days, Staying Healthy, Our Health, Seasons and the Weather, Stories for Children, Means of Transport, Places of Interest, Our Summer Holidays. School test format: multiple choice, odd one out, fill in the blank, word order, matching, reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 5 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 5, Units 11–20 (Review 3, 4): Family Time, Our Tet Holiday, Our Special Days, Staying Healthy, Our Health, Seasons and the Weather, Stories for Children, Means of Transport, Places of Interest, Our Summer Holidays. No listening. Some Grade 5 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "sportsday": { title: "Read the text. Then answer the questions.", text: "Next Friday is Sports Day at Lan's school. All the pupils will play games in the school playground. In the morning, Lan will play basketball with her class, and then she will run in a race. In the afternoon, the boys will play football, and the girls will play volleyball. Lan's grandparents will come to the school and watch the games. At the end of the day, every class will have a small party with cakes and fruit juice." }
     },
@@ -310,7 +310,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta5-ck2-ngau-nhien": {
-    note: "Global Success 5, Units 11–20, like Test 1 and Test 2. Each time you get 25 questions: 2–3 for each unit and 3 reading questions, 10 Know, 8 Understand and 7 Apply. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 5 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 5, Units 11–20, like Test 1 and Test 2. No listening. Some Grade 5 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "hue": { title: "Read the text. Then answer the questions.", text: "Dear Mia, I'm in Hue with my family. We came here by train. The trip was long, but it was fun. Yesterday, we visited Thien Mu Pagoda. I think it's very beautiful. We walked to the pagoda because it's near our hotel. Today, we're going to have lunch at a restaurant near the river and buy some cakes for my friends. Tomorrow, we're going to take a boat trip on Huong River. See you soon, Nhi" }
     },

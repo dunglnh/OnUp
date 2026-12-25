@@ -15,7 +15,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nêu vai trò, đặc điểm, yêu cầu, cách làm như sách là Biết; nhận ra phương thức, phương pháp, biện pháp trong một tình huống,
      giải thích, đọc sơ đồ các bước là Hiểu; chọn cách làm cho một tình huống mới, tìm nguyên nhân, tính số liệu là Vận dụng. */
   "congnghe7-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, cuối học kì I: Chương I Trồng trọt (Bài 1 Giới thiệu về trồng trọt; Bài 2 Làm đất trồng cây; Bài 3 Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng; Bài 4 Thu hoạch sản phẩm trồng trọt; Bài 5 Nhân giống vô tính cây trồng; Bài 6 Dự án trồng rau an toàn) và Chương II Lâm nghiệp (Bài 7 Giới thiệu về rừng; Bài 8 Trồng, chăm sóc và bảo vệ rừng). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; câu về dự án trồng rau an toàn nằm ở phần gieo trồng, chăm sóc. Trường dạy sang Chương III (chăn nuôi) ở học kì I thì phụ huynh đối chiếu đề cương của trường. Có lời giải từng câu.",
+    note: "Công nghệ 7, Bài 1–8: trồng trọt (làm đất, gieo trồng, chăm sóc, phòng trừ sâu, bệnh, thu hoạch, nhân giống vô tính, dự án trồng rau an toàn) và lâm nghiệp (rừng; trồng, chăm sóc, bảo vệ rừng). Trường dạy sang Chương III (chăn nuôi) ở học kì I thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Giới thiệu về trồng trọt", type: "mc", q: "Cà phê, chè, cao su được xếp vào nhóm cây trồng nào khi chia theo mục đích sử dụng?",
         o: ["Cây công nghiệp", "Cây lương thực", "Cây ăn quả", "Cây thuốc, cây gia vị"],
@@ -99,7 +99,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe7-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, cuối học kì I: Chương I Trồng trọt (Bài 1 Giới thiệu về trồng trọt; Bài 2 Làm đất trồng cây; Bài 3 Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng; Bài 4 Thu hoạch sản phẩm trồng trọt; Bài 5 Nhân giống vô tính cây trồng; Bài 6 Dự án trồng rau an toàn) và Chương II Lâm nghiệp (Bài 7 Giới thiệu về rừng; Bài 8 Trồng, chăm sóc và bảo vệ rừng). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; câu về dự án trồng rau an toàn nằm ở phần gieo trồng, chăm sóc. Trường dạy sang Chương III (chăn nuôi) ở học kì I thì phụ huynh đối chiếu đề cương của trường. Có lời giải từng câu.",
+    note: "Công nghệ 7, Bài 1–8: trồng trọt (làm đất, gieo trồng, chăm sóc, phòng trừ sâu, bệnh, thu hoạch, nhân giống vô tính, dự án trồng rau an toàn) và lâm nghiệp (rừng; trồng, chăm sóc, bảo vệ rừng). Trường dạy sang Chương III (chăn nuôi) ở học kì I thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Giới thiệu về trồng trọt", type: "mc", q: "Đặc điểm nào dưới đây là của trồng trọt công nghệ cao?",
         o: ["Đất trồng dần được thay bằng giá thể hoặc dung dịch dinh dưỡng", "Chỉ dùng những giống cây cổ truyền có thời gian sinh trưởng dài", "Mọi việc đều làm bằng tay, không dùng máy móc, thiết bị", "Mỗi khâu do một nơi làm riêng, không có quy trình khép kín"],
@@ -194,7 +194,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nêu vai trò, đặc điểm, khái niệm, biện pháp như sách là Biết; nhận ra trong tình huống, giải thích vì sao, phân loại là Hiểu;
      chọn cách xử lí cho một tình huống cụ thể, tính số liệu chăn nuôi là Vận dụng. */
   "congnghe7-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, giữa học kì II: Chương III Chăn nuôi, Bài 9 Giới thiệu về chăn nuôi; Bài 10 Nuôi dưỡng và chăm sóc vật nuôi; Bài 11 Phòng và trị bệnh cho vật nuôi. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; nhiều câu xử lí tình huống khi nuôi vật nuôi. Nhiều trường kiểm tra cả Bài 8 Trồng, chăm sóc và bảo vệ rừng: ôn thêm đề cuối kì I; trường đã học Bài 12 Chăn nuôi gà thịt trong nông hộ thì phụ huynh cho con đọc thêm bài đó trong sách. Có lời giải từng câu.",
+    note: "Công nghệ 7, Bài 9–11: giới thiệu về chăn nuôi; nuôi dưỡng, chăm sóc vật nuôi; phòng và trị bệnh cho vật nuôi. Nhiều trường kiểm tra cả Bài 8 (Trồng, chăm sóc và bảo vệ rừng): ôn thêm đề cuối kì I. Trường đã học Bài 12 (Chăn nuôi gà thịt trong nông hộ) thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Giới thiệu về chăn nuôi", type: "mc", q: "Chú Hải học ngành Thú y. Hằng ngày chú tiêm phòng, khám và chữa bệnh cho chó, mèo, lợn, gà của bà con trong xã. Chú Hải làm nghề gì?",
         o: ["Bác sĩ thú y", "Kĩ sư trồng trọt", "Kĩ sư lâm nghiệp", "Nhân viên kiểm lâm"],
@@ -276,7 +276,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe7-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, giữa học kì II: Chương III Chăn nuôi, Bài 9 Giới thiệu về chăn nuôi; Bài 10 Nuôi dưỡng và chăm sóc vật nuôi; Bài 11 Phòng và trị bệnh cho vật nuôi. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; nhiều câu xử lí tình huống khi nuôi vật nuôi. Nhiều trường kiểm tra cả Bài 8 Trồng, chăm sóc và bảo vệ rừng: ôn thêm đề cuối kì I; trường đã học Bài 12 Chăn nuôi gà thịt trong nông hộ thì phụ huynh cho con đọc thêm bài đó trong sách. Có lời giải từng câu.",
+    note: "Công nghệ 7, Bài 9–11: giới thiệu về chăn nuôi; nuôi dưỡng, chăm sóc vật nuôi; phòng và trị bệnh cho vật nuôi. Nhiều trường kiểm tra cả Bài 8 (Trồng, chăm sóc và bảo vệ rừng): ôn thêm đề cuối kì I. Trường đã học Bài 12 (Chăn nuôi gà thịt trong nông hộ) thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Giới thiệu về chăn nuôi", type: "mc", q: "Theo sách, vật nuôi phổ biến ở nước ta là những vật nuôi như thế nào?",
         o: ["Nuôi ở gần như mọi vùng miền nước ta", "Chỉ được nuôi ở các vùng núi phía Bắc", "Được nhập từ nước ngoài về để nuôi thử", "Chỉ nuôi trong các trang trại lớn"],
@@ -369,7 +369,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nêu vai trò, cách làm, số liệu như sách là Biết; giải thích vì sao, đọc sơ đồ các bước là Hiểu; xử lí tình huống, tính lượng
      vôi, thức ăn, số cá, độ trong là Vận dụng. */
   "congnghe7-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, cuối năm học. Ôn Chương III Chăn nuôi (8 câu): Bài 9 Giới thiệu về chăn nuôi; Bài 10 Nuôi dưỡng và chăm sóc vật nuôi; Bài 11 Phòng và trị bệnh cho vật nuôi; Bài 12 Chăn nuôi gà thịt trong nông hộ. Trọng tâm Chương IV Thuỷ sản (17 câu): Bài 14 Giới thiệu về thuỷ sản; Bài 15 Nuôi cá ao. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; nhiều câu xử lí tình huống, tính lượng vôi, thức ăn, số cá thả khi nuôi cá ao. Bài 13, Bài 16 (thực hành lập kế hoạch) không có câu riêng; trường kiểm tra cả Chương II Lâm nghiệp thì ôn thêm đề cuối kì I. Có lời giải từng câu.",
+    note: "Công nghệ 7 (trừ bài thực hành): ôn chăn nuôi (Bài 9–12), trọng tâm thuỷ sản (Bài 14–15: giới thiệu về thuỷ sản, nuôi cá ao). Có câu tính lượng vôi, thức ăn, số cá thả khi nuôi cá ao. Trường kiểm tra cả lâm nghiệp (Chương II) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Giới thiệu về chăn nuôi", type: "mc", q: "Mỗi năm, ở Mộc Châu (Sơn La) có cuộc thi “Hoa hậu bò sữa”. Cuộc thi này nhằm mục đích chính nào?",
         o: ["Tôn vinh người nuôi bò sữa, quảng bá giống bò", "Chọn ra con bò kéo cày khoẻ nhất của vùng", "Tìm giống bò lớn nhanh để nuôi lấy thịt", "Thi xem đội nào vắt sữa bò nhanh nhất"],
@@ -449,7 +449,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe7-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, cuối năm học. Ôn Chương III Chăn nuôi (8 câu): Bài 9 Giới thiệu về chăn nuôi; Bài 10 Nuôi dưỡng và chăm sóc vật nuôi; Bài 11 Phòng và trị bệnh cho vật nuôi; Bài 12 Chăn nuôi gà thịt trong nông hộ. Trọng tâm Chương IV Thuỷ sản (17 câu): Bài 14 Giới thiệu về thuỷ sản; Bài 15 Nuôi cá ao. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; nhiều câu xử lí tình huống, tính lượng vôi, thức ăn, số cá thả khi nuôi cá ao. Bài 13, Bài 16 (thực hành lập kế hoạch) không có câu riêng; trường kiểm tra cả Chương II Lâm nghiệp thì ôn thêm đề cuối kì I. Có lời giải từng câu.",
+    note: "Công nghệ 7 (trừ bài thực hành): ôn chăn nuôi (Bài 9–12), trọng tâm thuỷ sản (Bài 14–15: giới thiệu về thuỷ sản, nuôi cá ao). Có câu tính lượng vôi, thức ăn, số cá thả khi nuôi cá ao. Trường kiểm tra cả lâm nghiệp (Chương II) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Giới thiệu về chăn nuôi", type: "mc", q: "Theo sách, người làm nghề khám, chữa bệnh và tiêm phòng cho vật nuôi cần có những phẩm chất nào?",
         o: ["Yêu thương con vật, cẩn thận, tỉ mỉ, khéo tay", "Thích ở một mình, ít nói chuyện với ai", "Chỉ cần sức khoẻ tốt, không cần cẩn thận", "Thích buôn bán, giỏi tính tiền thật nhanh"],
@@ -539,7 +539,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tests/tin-congnghe7-gk1.js đọc lại hình, tính lại đáp án. Cách xếp mức: nêu vai trò, nhóm cây, yêu cầu kĩ thuật, cách làm như sách là
      Biết; nhận ra trong ví dụ, giải thích là Hiểu; xử lí tình huống, tính số luống, số cây, lượng phân, lượng thuốc, chọn tháng gieo là Vận dụng. */
   "congnghe7-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, giữa học kì I: Chương I Trồng trọt, Bài 1 Giới thiệu về trồng trọt; Bài 2 Làm đất trồng cây; Bài 3 Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng; Bài 4 Thu hoạch sản phẩm trồng trọt. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; Bài 3 có 12 câu, nhiều câu xử lí tình huống, tính số cây, lượng thuốc, lượng phân. Trường kiểm tra cả Bài 5 (Nhân giống vô tính cây trồng) thì ôn thêm đề cuối kì I.",
+    note: "Công nghệ 7, Bài 1–4: giới thiệu về trồng trọt; làm đất; gieo trồng, chăm sóc và phòng trừ sâu, bệnh; thu hoạch sản phẩm trồng trọt. Có câu tính số cây, lượng thuốc, lượng phân. Trường kiểm tra cả Bài 5 (Nhân giống vô tính cây trồng) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Giới thiệu về trồng trọt", type: "mc", q: "Ở nhiều địa phương, người ta trồng ngô, sắn, cỏ voi để làm thức ăn cho lợn, gà, bò. Đây là ví dụ về vai trò nào của trồng trọt?",
         o: ["Giúp ngành chăn nuôi phát triển", "Làm đẹp cảnh quan cho các thành phố", "Giữ nước, chống lũ lụt cho đồng bằng", "Tạo chỗ ở cho các loài thú hoang dã"],
@@ -621,7 +621,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe7-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 7, giữa học kì I: Chương I Trồng trọt, Bài 1 Giới thiệu về trồng trọt; Bài 2 Làm đất trồng cây; Bài 3 Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng; Bài 4 Thu hoạch sản phẩm trồng trọt. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; Bài 3 có 12 câu, nhiều câu xử lí tình huống, tính số cây, lượng thuốc, lượng phân. Trường kiểm tra cả Bài 5 (Nhân giống vô tính cây trồng) thì ôn thêm đề cuối kì I.",
+    note: "Công nghệ 7, Bài 1–4: giới thiệu về trồng trọt; làm đất; gieo trồng, chăm sóc và phòng trừ sâu, bệnh; thu hoạch sản phẩm trồng trọt. Có câu tính số cây, lượng thuốc, lượng phân. Trường kiểm tra cả Bài 5 (Nhân giống vô tính cây trồng) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Giới thiệu về trồng trọt", type: "mc", q: "Kĩ sư chọn giống cây trồng làm công việc chính nào?",
         o: ["Giữ gìn giống cũ, tạo ra giống mới tốt hơn", "Phun thuốc trừ sâu cho cả cánh đồng", "Sửa chữa máy cày, máy gặt cho nông dân", "Thu mua thóc, ngô của bà con nông dân"],

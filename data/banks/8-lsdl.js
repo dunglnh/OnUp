@@ -17,7 +17,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tính lại các số, so trình tự thời gian với bảng năm của sách, đọc lại bốn hình (trục thời gian, sơ đồ vị trí tiếp giáp của phần đất liền,
      hai biểu đồ nhiệt độ và lượng mưa). */
   "lsdl8-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối học kì I. Lịch sử: Bài 1–11 (cách mạng tư sản Anh, Pháp, chiến tranh giành độc lập ở Bắc Mỹ, cách mạng công nghiệp; Đông Nam Á; Việt Nam thế kỉ XVI – XVIII, phong trào Tây Sơn; chủ nghĩa đế quốc, phong trào công nhân). Địa lí: Bài 1–8 (vị trí địa lí và lãnh thổ, địa hình và khoáng sản; khí hậu và sông ngòi, biến đổi khí hậu). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có trường học cả Bài 12 Lịch sử (Chiến tranh thế giới thứ nhất, Cách mạng tháng Mười Nga) hay Chương 3 Địa lí (thổ nhưỡng, sinh vật) ở học kì I: phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–11 (cách mạng tư sản, cách mạng công nghiệp; Đông Nam Á; Việt Nam thế kỉ XVI – XVIII; chủ nghĩa đế quốc), Địa lí Bài 1–8 (vị trí, địa hình, khoáng sản, khí hậu, sông ngòi). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường học cả Bài 12 Lịch sử hay Chương 3 Địa lí (thổ nhưỡng, sinh vật) ở học kì I thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", type: "mc", q: "Cách mạng tư sản Anh thế kỉ XVII diễn ra dưới hình thức nào và đưa nước Anh tới chế độ chính trị gì?",
         o: ["Nội chiến; chế độ quân chủ lập hiến", "Chiến tranh giải phóng; chế độ cộng hoà tổng thống", "Khởi nghĩa nông dân; chế độ quân chủ chuyên chế", "Đảo chính trong cung đình; chế độ quân chủ chuyên chế"],
@@ -101,7 +101,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl8-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối học kì I. Lịch sử: Bài 1–11 (cách mạng tư sản Anh, Pháp, chiến tranh giành độc lập ở Bắc Mỹ, cách mạng công nghiệp; Đông Nam Á; Việt Nam thế kỉ XVI – XVIII, phong trào Tây Sơn; chủ nghĩa đế quốc, phong trào công nhân). Địa lí: Bài 1–8 (vị trí địa lí và lãnh thổ, địa hình và khoáng sản; khí hậu và sông ngòi, biến đổi khí hậu). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có trường học cả Bài 12 Lịch sử (Chiến tranh thế giới thứ nhất, Cách mạng tháng Mười Nga) hay Chương 3 Địa lí (thổ nhưỡng, sinh vật) ở học kì I: phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–11 (cách mạng tư sản, cách mạng công nghiệp; Đông Nam Á; Việt Nam thế kỉ XVI – XVIII; chủ nghĩa đế quốc), Địa lí Bài 1–8 (vị trí, địa hình, khoáng sản, khí hậu, sông ngòi). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường học cả Bài 12 Lịch sử hay Chương 3 Địa lí (thổ nhưỡng, sinh vật) ở học kì I thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", type: "mc", q: "Ở Bắc Mỹ, cuộc chiến tranh của 13 thuộc địa nhằm thoát khỏi ách cai trị của thực dân Anh do những lực lượng nào lãnh đạo?",
         o: ["Chủ nô và tư sản", "Quý tộc mới và tư sản", "Công nhân và nông dân", "Vua và quý tộc phong kiến"],
@@ -198,7 +198,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ở data/banks/index.js). tests/lsdl-gdcd8-gk2.js tính lại năm, thế kỉ, trình tự sự kiện, đọc lại bốn hình (trục thời gian, hai biểu đồ
      tròn, biểu đồ cột, lát cắt địa hình). */
   "lsdl8-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì II. Lịch sử: Bài 12–16 (Chiến tranh thế giới thứ nhất, Cách mạng tháng Mười Nga; thành tựu khoa học, văn hoá thế kỉ XVIII – XIX; Trung Quốc, Nhật Bản, Ấn Độ, Đông Nam Á từ giữa thế kỉ XIX; Việt Nam thời Nguyễn). Địa lí: Bài 9–10 (thổ nhưỡng, sinh vật Việt Nam). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra đến Bài 15 thì bỏ qua câu về thời Nguyễn; trường kiểm tra cả khí hậu, sông ngòi, biến đổi khí hậu (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 12–16 (Chiến tranh thế giới thứ nhất, Cách mạng tháng Mười Nga; khoa học, văn hoá; châu Á từ giữa thế kỉ XIX; Việt Nam thời Nguyễn), Địa lí Bài 9–10 (thổ nhưỡng, sinh vật). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra đến Bài 15 thì bỏ qua câu về thời Nguyễn; trường kiểm tra cả khí hậu, sông ngòi (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", type: "mc", q: "Sự kiện nào đã trở thành cái cớ để Áo – Hung tuyên chiến với Xéc-bi, mở đầu cuộc Chiến tranh thế giới thứ nhất?",
         o: ["Thái tử Áo – Hung bị một người Xéc-bi ám sát", "Quân đội Đức tấn công và chiếm đóng Ba Lan", "Mỹ tuyên bố tham chiến cùng khối Hiệp ước", "Quân đội Xéc-bi bất ngờ tấn công lãnh thổ Áo – Hung"],
@@ -282,7 +282,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl8-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì II. Lịch sử: Bài 12–16 (Chiến tranh thế giới thứ nhất, Cách mạng tháng Mười Nga; thành tựu khoa học, văn hoá thế kỉ XVIII – XIX; Trung Quốc, Nhật Bản, Ấn Độ, Đông Nam Á từ giữa thế kỉ XIX; Việt Nam thời Nguyễn). Địa lí: Bài 9–10 (thổ nhưỡng, sinh vật Việt Nam). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra đến Bài 15 thì bỏ qua câu về thời Nguyễn; trường kiểm tra cả khí hậu, sông ngòi, biến đổi khí hậu (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 12–16 (Chiến tranh thế giới thứ nhất, Cách mạng tháng Mười Nga; khoa học, văn hoá; châu Á từ giữa thế kỉ XIX; Việt Nam thời Nguyễn), Địa lí Bài 9–10 (thổ nhưỡng, sinh vật). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra đến Bài 15 thì bỏ qua câu về thời Nguyễn; trường kiểm tra cả khí hậu, sông ngòi (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", type: "mc", q: "Sau Cách mạng tháng Hai năm 1917 ở Nga, những chính quyền nào cùng tồn tại song song?",
         o: ["Chính phủ tư sản lâm thời và các xô viết công nhân, binh lính", "Chính quyền của Nga hoàng và Quốc hội của giai cấp tư sản Nga", "Chính phủ của Đảng Bôn-sê-vích và chính quyền của địa chủ", "Hội đồng bộ trưởng của Nga hoàng và các công xã ở nông thôn"],
@@ -377,7 +377,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tests/lsdl-gdcd8-ck2.js tính lại năm, thế kỉ, trình tự sự kiện, phép tính, đọc lại bốn hình (trục thời gian, sơ đồ các vùng biển, lược đồ, biểu
      đồ cột). */
   "lsdl8-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối năm học. Lịch sử: Bài 12–19, ôn Bài 12–16; trọng tâm Bài 17–19 (kháng chiến chống thực dân Pháp từ năm 1858 đến năm 1884; các cuộc khởi nghĩa Cần vương, khởi nghĩa Yên Thế; phong trào yêu nước đầu thế kỉ XX). Địa lí: Bài 9–12, ôn thổ nhưỡng, sinh vật; trọng tâm Chương 4 Biển đảo Việt Nam (Bài 11–12). Có thêm câu về hai Chủ đề chung cuối sách (châu thổ sông Hồng, sông Cửu Long; chủ quyền biển đảo ở Biển Đông). Mỗi đề 12 câu Lịch sử, 11 câu Địa lí, 2 câu Chủ đề chung; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường không kiểm tra hai Chủ đề chung thì bỏ qua các câu đó; trường kiểm tra cả khí hậu, sông ngòi (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 12–19 (trọng tâm Bài 17–19: chống thực dân Pháp, phong trào yêu nước đầu thế kỉ XX), Địa lí Bài 9–12 (trọng tâm Biển đảo Việt Nam). Mỗi đề 12 câu Lịch sử, 11 câu Địa lí, 2 câu Chủ đề chung. Trường không kiểm tra hai Chủ đề chung thì bỏ qua các câu đó; trường kiểm tra cả khí hậu, sông ngòi (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", type: "mc", q: "Chiến tranh thế giới thứ nhất có 38 nước tham gia, khoảng 10 triệu người chết, 20 triệu người bị thương, thiệt hại về kinh tế khoảng 85 tỉ đô la Mỹ. Các con số đó cho thấy điều gì?",
         o: ["Chiến tranh gây ra thảm hoạ rất nặng nề cho nhân loại", "Chiến tranh chỉ diễn ra trong phạm vi một vài nước châu Âu", "Thiệt hại về người trong chiến tranh không đáng kể", "Sau chiến tranh, mọi nước tham chiến đều giàu lên nhanh"],
@@ -461,7 +461,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl8-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), cuối năm học. Lịch sử: Bài 12–19, ôn Bài 12–16; trọng tâm Bài 17–19 (kháng chiến chống thực dân Pháp từ năm 1858 đến năm 1884; các cuộc khởi nghĩa Cần vương, khởi nghĩa Yên Thế; phong trào yêu nước đầu thế kỉ XX). Địa lí: Bài 9–12, ôn thổ nhưỡng, sinh vật; trọng tâm Chương 4 Biển đảo Việt Nam (Bài 11–12). Có thêm câu về hai Chủ đề chung cuối sách (châu thổ sông Hồng, sông Cửu Long; chủ quyền biển đảo ở Biển Đông). Mỗi đề 12 câu Lịch sử, 11 câu Địa lí, 2 câu Chủ đề chung; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường không kiểm tra hai Chủ đề chung thì bỏ qua các câu đó; trường kiểm tra cả khí hậu, sông ngòi (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 12–19 (trọng tâm Bài 17–19: chống thực dân Pháp, phong trào yêu nước đầu thế kỉ XX), Địa lí Bài 9–12 (trọng tâm Biển đảo Việt Nam). Mỗi đề 12 câu Lịch sử, 11 câu Địa lí, 2 câu Chủ đề chung. Trường không kiểm tra hai Chủ đề chung thì bỏ qua các câu đó; trường kiểm tra cả khí hậu, sông ngòi (Địa lí Bài 4–8) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", type: "mc", q: "Vì sao những phát minh về điện được xem là một bước tiến lớn của kĩ thuật thế kỉ XIX?",
         o: ["Tạo nền tảng cho điện thoại, vô tuyến điện, động cơ điện", "Giúp con người lần đầu tiên chế tạo được máy hơi nước", "Làm cho tàu thuỷ, xe lửa không cần dùng đến nhiên liệu", "Chỉ có ích cho việc thắp đèn sáng trong các cung điện lớn"],
@@ -547,7 +547,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Lịch sử và Địa lí 8 · Cuối năm · câu riêng của đề ngẫu nhiên (Phiên N8-ck2-lsdl-gdcd): 22 câu bù cho các chủ đề mới (Bài 17, 18, 19, 11, 12 và
      hai Chủ đề chung) đủ 10 câu chấm tự động, ở các ô có rút. */
   "lsdl8-ck2-ngau-nhien": {
-    note: "Cuối năm học, sách Kết nối tri thức (bản chỉnh sửa năm 2026): mỗi lần rút 3 câu ôn Lịch sử Bài 12–16, 9 câu Bài 17–19, 3 câu ôn Địa lí Bài 9–10, 8 câu Bài 11–12 và 2 câu Chủ đề chung.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 12–19, trọng tâm Bài 17–19; Địa lí Bài 9–12, trọng tâm Bài 11–12. Mỗi đề 12 câu Lịch sử, 11 câu Địa lí, 2 câu Chủ đề chung. Trường không kiểm tra hai Chủ đề chung thì bỏ qua các câu đó.",
     questions: [
       { topic: "Kháng chiến chống Pháp (1858 – 1884)", type: "mc", q: "Cuối năm 1873, quân ta phục kích ở Cầu Giấy, giết tên chỉ huy Pháp Ph. Gác-ni-ê. Chiến thắng này có tác động gì?",
         o: ["Cổ vũ quân dân ta, khiến quân Pháp rất hoang mang", "Buộc thực dân Pháp phải rút toàn bộ quân về nước", "Khiến triều đình Nguyễn quyết tâm đánh Pháp đến cùng", "Giúp triều đình thu hồi được cả sáu tỉnh Nam Kì"],
@@ -625,7 +625,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      với kho cuối kì I. Năm, số liệu theo sách in năm 2026; hình tự vẽ (hai trục thời gian, lát cắt địa hình, biểu đồ cột số liệu giả định).
      tests/lsdl-gdcd8-gk1.js tính lại đáp án, đọc lại hình, kiểm tra ma trận, dò lộ đáp án. */
   "lsdl8-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì I. Lịch sử: Bài 1–6 (các cuộc cách mạng ở Anh, ở Pháp và cuộc chiến của 13 thuộc địa ở Bắc Mỹ; cách mạng công nghiệp; Đông Nam Á bị phương Tây xâm nhập; Việt Nam thế kỉ XVI – XVIII đến việc mở rộng lãnh thổ về phía Nam). Địa lí: Bài 1–3 (vị trí và lãnh thổ, địa hình, khoáng sản của nước ta). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra Lịch sử đến Bài 4 thì bỏ qua các câu về Việt Nam thế kỉ XVI – XVIII; trường kiểm tra cả khởi nghĩa nông dân ở Đàng Ngoài (Lịch sử Bài 7) hay khí hậu (Địa lí Bài 4) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–6 (cách mạng ở Anh, Pháp, Bắc Mỹ; cách mạng công nghiệp; Đông Nam Á; Việt Nam thế kỉ XVI – XVIII), Địa lí Bài 1–3 (vị trí, địa hình, khoáng sản). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 4 thì bỏ qua các câu về Việt Nam thế kỉ XVI – XVIII; trường kiểm tra cả Lịch sử Bài 7 hay Địa lí Bài 4 thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", type: "mc", q: "Vì sao vua Sác-lơ I buộc phải triệu tập Quốc hội?",
         o: ["Nhà vua cần thêm thuế để có tiền đàn áp người Xcốt-len", "Nhà vua muốn nhường ngôi cho một người được Quốc hội bầu ra", "Nhà vua định chia ruộng đất cho nông dân bị mất đất", "Nhà vua cần thêm quân để đánh chiếm đất ở châu Mỹ"],
@@ -709,7 +709,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl8-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản chỉnh sửa năm 2026), giữa học kì I. Lịch sử: Bài 1–6 (các cuộc cách mạng ở Anh, ở Pháp và cuộc chiến của 13 thuộc địa ở Bắc Mỹ; cách mạng công nghiệp; Đông Nam Á bị phương Tây xâm nhập; Việt Nam thế kỉ XVI – XVIII đến việc mở rộng lãnh thổ về phía Nam). Địa lí: Bài 1–3 (vị trí và lãnh thổ, địa hình, khoáng sản của nước ta). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Phạm vi của trường có thể khác: trường chỉ kiểm tra Lịch sử đến Bài 4 thì bỏ qua các câu về Việt Nam thế kỉ XVI – XVIII; trường kiểm tra cả khởi nghĩa nông dân ở Đàng Ngoài (Lịch sử Bài 7) hay khí hậu (Địa lí Bài 4) thì ôn thêm đề cuối kì I.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–6 (cách mạng ở Anh, Pháp, Bắc Mỹ; cách mạng công nghiệp; Đông Nam Á; Việt Nam thế kỉ XVI – XVIII), Địa lí Bài 1–3 (vị trí, địa hình, khoáng sản). Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 4 thì bỏ qua các câu về Việt Nam thế kỉ XVI – XVIII; trường kiểm tra cả Lịch sử Bài 7 hay Địa lí Bài 4 thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", type: "mc", q: "Người dân cảng Bô-xtơn tấn công ba con tàu chở chè của Anh. Hành động đó nhằm mục đích gì?",
         o: ["Phản đối các thứ thuế vô lí mà chính quốc áp đặt", "Lấy chè đem bán lại cho các thương nhân ở châu Âu", "Giúp quân Anh giữ trật tự ở các bến cảng", "Đòi nước Anh xây thêm nhiều bến cảng ở Bắc Mỹ"],
@@ -792,7 +792,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lsdl8-gk1-ngau-nhien": {
-    note: "Giữa học kì I, sách Kết nối tri thức (bản chỉnh sửa năm 2026): Lịch sử Bài 1–6, Địa lí Bài 1–3; mỗi lần rút 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 4 thì bỏ qua các câu về Việt Nam thế kỉ XVI – XVIII.",
+    note: "Lịch sử và Địa lí 8 (bản chỉnh sửa năm 2026): Lịch sử Bài 1–6, Địa lí Bài 1–3. Mỗi đề 13 câu Lịch sử, 12 câu Địa lí. Trường chỉ kiểm tra Lịch sử đến Bài 4 thì bỏ qua các câu về Việt Nam thế kỉ XVI – XVIII.",
     questions: [
       { topic: "Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", type: "mc", q: "Đầu thế kỉ XVII, nhiều quý tộc Anh đuổi tá điền, rào ruộng lại làm đồng cỏ. Lí do chính khiến họ làm vậy là gì?",
         o: ["Nuôi cừu lấy lông bán cho ngành len dạ đem lại lãi lớn", "Nhà vua ra lệnh dành đất cho quân đội luyện tập", "Đất trồng trọt bị lũ lụt phá hỏng nên không thể cày cấy được nữa", "Họ muốn giữ đất để làm nơi săn bắn, vui chơi"],

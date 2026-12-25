@@ -19,7 +19,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      chiều quay, giải thích cách chọn vật liệu, dụng cụ là Hiểu; tính tỉ lệ, diện tích, tốc độ quay, tỉ số truyền, đọc bản vẽ trong hình, nhận ra
      khối từ ba hình chiếu, chọn vật liệu, cơ cấu cho một tình huống là Vận dụng. */
   "congnghe8-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, cuối học kì I: Chương I Vẽ kĩ thuật (Bài 1 Một số tiêu chuẩn trình bày bản vẽ kĩ thuật; Bài 2 Hình chiếu vuông góc; Bài 3 Bản vẽ chi tiết; Bài 4 Bản vẽ lắp; Bài 5 Bản vẽ nhà) và Chương II Cơ khí (Bài 6 Vật liệu cơ khí; Bài 7 Truyền và biến đổi chuyển động; Bài 8 Gia công cơ khí bằng tay; Bài 9 Ngành nghề trong lĩnh vực cơ khí; Bài 10 là dự án). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 15 câu Chương I, 10 câu Chương II, nhiều câu đọc hình vẽ. Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường dạy Chương III (An toàn điện) ở học kì I thì phụ huynh đối chiếu đề cương của trường. Có lời giải từng câu.",
+    note: "Công nghệ 8, Bài 1–9: vẽ kĩ thuật (tiêu chuẩn trình bày, hình chiếu vuông góc, bản vẽ chi tiết, bản vẽ lắp, bản vẽ nhà) và cơ khí (vật liệu, truyền và biến đổi chuyển động, gia công bằng tay, ngành nghề). Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường dạy Chương III (An toàn điện) ở học kì I thì ôn thêm đề giữa kì II.",
     questions: [
       { topic: "Tiêu chuẩn trình bày bản vẽ kĩ thuật", type: "match", q: "Nối mỗi loại nét vẽ với việc nó được dùng để vẽ trên bản vẽ kĩ thuật.",
         l: ["Nét liền đậm", "Nét liền mảnh", "Nét đứt mảnh", "Nét gạch dài - chấm - mảnh"],
@@ -104,7 +104,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe8-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, cuối học kì I: Chương I Vẽ kĩ thuật (Bài 1 Một số tiêu chuẩn trình bày bản vẽ kĩ thuật; Bài 2 Hình chiếu vuông góc; Bài 3 Bản vẽ chi tiết; Bài 4 Bản vẽ lắp; Bài 5 Bản vẽ nhà) và Chương II Cơ khí (Bài 6 Vật liệu cơ khí; Bài 7 Truyền và biến đổi chuyển động; Bài 8 Gia công cơ khí bằng tay; Bài 9 Ngành nghề trong lĩnh vực cơ khí; Bài 10 là dự án). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 15 câu Chương I, 10 câu Chương II, nhiều câu đọc hình vẽ. Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường dạy Chương III (An toàn điện) ở học kì I thì phụ huynh đối chiếu đề cương của trường. Có lời giải từng câu.",
+    note: "Công nghệ 8, Bài 1–9: vẽ kĩ thuật (tiêu chuẩn trình bày, hình chiếu vuông góc, bản vẽ chi tiết, bản vẽ lắp, bản vẽ nhà) và cơ khí (vật liệu, truyền và biến đổi chuyển động, gia công bằng tay, ngành nghề). Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường dạy Chương III (An toàn điện) ở học kì I thì ôn thêm đề giữa kì II.",
     questions: [
       { topic: "Tiêu chuẩn trình bày bản vẽ kĩ thuật", type: "mc", q: "Khổ giấy A4 dùng cho bản vẽ kĩ thuật có kích thước bao nhiêu?",
         o: ["297 mm × 210 mm", "420 mm × 297 mm", "594 mm × 420 mm", "841 mm × 594 mm"],
@@ -196,7 +196,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ngẫu nhiên "congnghe8-gk2-ngau-nhien" (không có câu riêng nên không ghi vào file này). tests/tin-congnghe8-gk2.js đọc lại từng sơ đồ
      mạch rồi tính đèn nào sáng, tính lại số lần xoa bóp tim, thổi ngạt, dò lộ đáp án và so với chữ của sách. */
   "congnghe8-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, giữa học kì II: Chương III An toàn điện (Bài 11 Tai nạn điện; Bài 12 Biện pháp an toàn điện; Bài 13 Sơ cứu người bị tai nạn điện) và Bài 14 Khái quát về mạch điện (Chương IV). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 18 câu Chương III, 7 câu Bài 14, nhiều câu đọc sơ đồ mạch điện. Trường kiểm tra cả Bài 8, Bài 9 (gia công cơ khí bằng tay, ngành nghề trong lĩnh vực cơ khí) thì ôn thêm đề cuối kì I; trường kiểm tra cả Bài 15 thì phụ huynh cho con đọc thêm bài đó trong sách.",
+    note: "Công nghệ 8, Bài 11–14: tai nạn điện, biện pháp an toàn điện, sơ cứu người bị tai nạn điện, khái quát về mạch điện; có nhiều câu đọc sơ đồ mạch điện. Trường kiểm tra cả Bài 8, Bài 9 (gia công cơ khí, ngành nghề cơ khí) thì ôn thêm đề cuối kì I; trường kiểm tra cả Bài 15 thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Tai nạn điện", type: "mc", q: "Theo bài học, tai nạn điện là gì?",
         o: ["Sự cố do dòng điện gây hại cho sức khoẻ, tính mạng con người", "Sự cố đồ dùng điện bị hỏng hẳn vì đã dùng liên tục quá nhiều năm", "Sự cố mất điện kéo dài khi đường dây bị đứt sau mưa bão", "Sự cố cháy nổ khi để xăng dầu ở quá gần bếp đang đun"],
@@ -281,7 +281,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe8-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, giữa học kì II: Chương III An toàn điện (Bài 11 Tai nạn điện; Bài 12 Biện pháp an toàn điện; Bài 13 Sơ cứu người bị tai nạn điện) và Bài 14 Khái quát về mạch điện (Chương IV). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 18 câu Chương III, 7 câu Bài 14, nhiều câu đọc sơ đồ mạch điện. Trường kiểm tra cả Bài 8, Bài 9 (gia công cơ khí bằng tay, ngành nghề trong lĩnh vực cơ khí) thì ôn thêm đề cuối kì I; trường kiểm tra cả Bài 15 thì phụ huynh cho con đọc thêm bài đó trong sách.",
+    note: "Công nghệ 8, Bài 11–14: tai nạn điện, biện pháp an toàn điện, sơ cứu người bị tai nạn điện, khái quát về mạch điện; có nhiều câu đọc sơ đồ mạch điện. Trường kiểm tra cả Bài 8, Bài 9 (gia công cơ khí, ngành nghề cơ khí) thì ôn thêm đề cuối kì I; trường kiểm tra cả Bài 15 thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Tai nạn điện", type: "mc", q: "Theo bài học, khi người đến quá gần lưới điện cao áp, hiện tượng nào có thể xảy ra và gây tai nạn điện dù người đó chưa chạm vào dây?",
         o: ["Phóng điện trong không khí sang người", "Dây điện tự nóng chảy rồi rơi xuống người", "Cả khu phố bị mất điện cùng một lúc", "Cột điện bị nghiêng rồi đổ về phía người"],
@@ -367,7 +367,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Công nghệ 8 · Cuối năm (Kết nối tri thức, Công nghệ 8, Bài 12–19; Phiên N8-ck2-tin-congnghe) */
   "congnghe8-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, cuối năm học: Chương IV Kĩ thuật điện (Bài 15 Cảm biến và mô đun cảm biến; Bài 16 Mạch điện điều khiển sử dụng mô đun cảm biến; Bài 17 Ngành nghề trong lĩnh vực kĩ thuật điện) và Chương V Thiết kế kĩ thuật (Bài 18 Giới thiệu về thiết kế kĩ thuật; Bài 19 Các bước cơ bản trong thiết kế kĩ thuật). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; trọng tâm là 21 câu Bài 15–19 (có câu đọc sơ đồ khối, sơ đồ các bước); 4 câu ôn Bài 12–14 (ôn thêm đề giữa kì II). Bài 20 là dự án nên đề không có câu riêng: trường kiểm tra cả dự án thì phụ huynh cho con đọc lại Bài 20 trong sách; trường chỉ kiểm tra Bài 15–19 thì con bỏ qua các câu ôn.",
+    note: "Công nghệ 8: ôn Bài 12–14 (an toàn điện, mạch điện), trọng tâm Bài 15–19 (cảm biến, mạch điện điều khiển, ngành nghề kĩ thuật điện, thiết kế kĩ thuật). Trường chỉ kiểm tra Bài 15–19 thì bỏ qua các câu ôn. Đề không có câu về dự án Bài 20: trường kiểm tra cả dự án thì đọc lại bài đó trong sách.",
     questions: [
       { topic: "Biện pháp an toàn điện", type: "mc", q: "Theo bài học, khi sử dụng điện, nên dùng loại thiết bị đóng, cắt nào để bảo đảm an toàn?",
         o: ["Loại tự ngắt khi quá tải hay khi rò điện", "Loại có vỏ màu sặc sỡ, nhìn thấy từ xa", "Loại không có nắp che, bật tắt cho nhanh", "Loại cũ đã dùng lâu năm, giá rẻ hơn"],
@@ -448,7 +448,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe8-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, cuối năm học: Chương IV Kĩ thuật điện (Bài 15 Cảm biến và mô đun cảm biến; Bài 16 Mạch điện điều khiển sử dụng mô đun cảm biến; Bài 17 Ngành nghề trong lĩnh vực kĩ thuật điện) và Chương V Thiết kế kĩ thuật (Bài 18 Giới thiệu về thiết kế kĩ thuật; Bài 19 Các bước cơ bản trong thiết kế kĩ thuật). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; trọng tâm là 21 câu Bài 15–19 (có câu đọc sơ đồ khối, sơ đồ các bước); 4 câu ôn Bài 12–14 (ôn thêm đề giữa kì II). Bài 20 là dự án nên đề không có câu riêng: trường kiểm tra cả dự án thì phụ huynh cho con đọc lại Bài 20 trong sách; trường chỉ kiểm tra Bài 15–19 thì con bỏ qua các câu ôn.",
+    note: "Công nghệ 8: ôn Bài 12–14 (an toàn điện, mạch điện), trọng tâm Bài 15–19 (cảm biến, mạch điện điều khiển, ngành nghề kĩ thuật điện, thiết kế kĩ thuật). Trường chỉ kiểm tra Bài 15–19 thì bỏ qua các câu ôn. Đề không có câu về dự án Bài 20: trường kiểm tra cả dự án thì đọc lại bài đó trong sách.",
     questions: [
       { topic: "Biện pháp an toàn điện", type: "mc", q: "Gần nhà bạn Lâm có một trạm biến áp. Theo bài học, để an toàn điện, cả nhà Lâm cần làm theo điều nào dưới đây?",
         o: ["Không trèo rào, không lại gần trạm biến áp", "Thả diều ở bãi đất trống ngay cạnh trạm cho thoáng", "Phơi quần áo lên hàng rào của trạm biến áp", "Cho trẻ nhỏ vào sân của trạm chơi cho mát"],
@@ -532,7 +532,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe8-ck2-ngau-nhien": {
-    note: "Cuối năm học, sách Kết nối tri thức (bản in năm 2026): mỗi lần rút 4 câu ôn Bài 12–14 và 21 câu Bài 15–19 (mỗi bài 4–5 câu).",
+    note: "Công nghệ 8: ôn Bài 12–14, trọng tâm Bài 15–19. Trường chỉ kiểm tra Bài 15–19 thì bỏ qua các câu ôn.",
     questions: [
       { topic: "Cảm biến và mô đun cảm biến", type: "mc", q: "Đèn đường tự bật lúc trời tối nhờ một mô đun cảm biến ánh sáng. Theo bài học, mô đun này biến đổi ánh sáng thành gì?",
         o: ["Tín hiệu điều khiển", "Nhiệt làm nóng mạch", "Âm thanh báo hiệu", "Dòng nước chảy"],
@@ -562,7 +562,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Công nghệ 8 · Kiểm tra giữa học kì I (Phiên N8-gk1-tin-congnghe). Sách Kết nối tri thức bản in năm 2026, Chương I Bài 1–5, Chương II Bài 6–7 (OnUp-Book lop-8/cong-nghe-8; mục lục ở README của cuốn); phạm vi là mặc định PO chọn (đề giữa kì I Kết nối tri thức của hoatieu.vn: Chương I, vật liệu cơ khí, truyền động đai, bánh răng, tay quay – thanh lắc; ba đề của VietJack: Chương I; tra lại ngày 14/12/2026 cùng phạm vi). Bảy chủ đề đúng chữ chủ đề của kho cuối kì I, mỗi đề 3 – 5 – 3 – 3 – 3 – 4 – 4 câu. Hai đề là kho của đề ngẫu nhiên "congnghe8-gk1-ngau-nhien" (không có câu riêng nên không ghi vào file này); mỗi đề chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng (ma trận ở data/banks/index.js), nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự soạn, không dùng hình, ví dụ, bài tập của sách (gối đỡ, ống lót, bộ bản lề, nhà một tầng…). Đề bài, lựa chọn, lời giải của câu này không nêu đáp án của câu khác trong kho và của câu cùng chủ đề ở kho cuối kì I. 10 câu có hình (khổ giấy có khung bản vẽ, ba hình chiếu, bản vẽ chi tiết, bảng kê, mặt bằng, bánh răng, bánh đai); tests/tin-congnghe8-gk1.js đọc lại hình, tính lại đáp án. Tỉ số truyền theo sách in năm 2026: i = n1/n2 = D2/D1 = Z2/Z1. Cách xếp mức: nêu quy định, tên gọi, công dụng như sách là Biết; giải thích, nhận ra trên hình, trong tình huống là Hiểu; tính kích thước, tốc độ quay, đọc bản vẽ để kết luận, chọn vật liệu là Vận dụng. */
   "congnghe8-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, giữa học kì I: Chương I Vẽ kĩ thuật (Bài 1 Một số tiêu chuẩn trình bày bản vẽ kĩ thuật; Bài 2 Hình chiếu vuông góc; Bài 3 Bản vẽ chi tiết; Bài 4 Bản vẽ lắp; Bài 5 Bản vẽ nhà) và Chương II Cơ khí (Bài 6 Vật liệu cơ khí; Bài 7 Truyền và biến đổi chuyển động). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 17 câu Chương I, 8 câu Bài 6–7, nhiều câu đọc hình vẽ. Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường chỉ kiểm tra Chương I thì bỏ qua các câu Bài 6–7.",
+    note: "Công nghệ 8, Bài 1–7: vẽ kĩ thuật (tiêu chuẩn trình bày, hình chiếu vuông góc, bản vẽ chi tiết, bản vẽ lắp, bản vẽ nhà), vật liệu cơ khí, truyền và biến đổi chuyển động. Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường chỉ kiểm tra Chương I thì bỏ qua các câu Bài 6–7.",
     questions: [
       { topic: "Tiêu chuẩn trình bày bản vẽ kĩ thuật", type: "mc", q: "Theo tiêu chuẩn, khung tên của bản vẽ kĩ thuật được đặt ở vị trí nào?",
         o: ["Ở góc phải phía dưới bản vẽ", "Ở góc trái phía trên bản vẽ", "Ở chính giữa của bản vẽ", "Ở góc trái phía dưới bản vẽ"],
@@ -642,7 +642,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe8-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Công nghệ 8, giữa học kì I: Chương I Vẽ kĩ thuật (Bài 1 Một số tiêu chuẩn trình bày bản vẽ kĩ thuật; Bài 2 Hình chiếu vuông góc; Bài 3 Bản vẽ chi tiết; Bài 4 Bản vẽ lắp; Bài 5 Bản vẽ nhà) và Chương II Cơ khí (Bài 6 Vật liệu cơ khí; Bài 7 Truyền và biến đổi chuyển động). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 17 câu Chương I, 8 câu Bài 6–7, nhiều câu đọc hình vẽ. Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường chỉ kiểm tra Chương I thì bỏ qua các câu Bài 6–7.",
+    note: "Công nghệ 8, Bài 1–7: vẽ kĩ thuật (tiêu chuẩn trình bày, hình chiếu vuông góc, bản vẽ chi tiết, bản vẽ lắp, bản vẽ nhà), vật liệu cơ khí, truyền và biến đổi chuyển động. Tỉ số truyền tính theo công thức của sách: i = n1 : n2 (tốc độ quay của bánh dẫn chia cho tốc độ quay của bánh bị dẫn). Trường chỉ kiểm tra Chương I thì bỏ qua các câu Bài 6–7.",
     questions: [
       { topic: "Tiêu chuẩn trình bày bản vẽ kĩ thuật", type: "mc", q: "Để mọi người đọc bản vẽ kĩ thuật hiểu như nhau, cách trình bày bản vẽ phải theo quy định nào?",
         o: ["Tiêu chuẩn Việt Nam (TCVN)", "Tiêu chuẩn riêng của từng nhà máy", "Tiêu chuẩn do mỗi người vẽ tự đặt ra", "Tiêu chuẩn riêng của từng trường học"],

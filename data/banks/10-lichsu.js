@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Lịch sử 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–9; Phiên N10-gk2-lichsu-diali) */
   "lichsu10-gk2-de1": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–9): hành trình phát triển và thành tựu của văn minh Đông Nam Á thời cổ – trung đại; cơ sở hình thành và thành tựu của văn minh Văn Lang – Âu Lạc, văn minh Chăm-pa, văn minh Phù Nam. Chủ đề ghi theo tên Chủ đề 5 (Bài 8) và ba mục lớn của Bài 9. Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại) hay Bài 10 (văn minh Đại Việt) thì phụ huynh đối chiếu với đề cương của trường. Câu tự luận: tự chấm theo thang.",
+    note: "Lịch sử 10 (bản chỉnh sửa năm 2026), Bài 8–9: văn minh Đông Nam Á thời cổ – trung đại; văn minh Văn Lang – Âu Lạc, văn minh Chăm-pa, văn minh Phù Nam. Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại) hay Bài 10 (văn minh Đại Việt) thì xem đề cương của trường.",
     questions: [
       { topic: "Văn minh Đông Nam Á thời cổ – trung đại", type: "mc", q: "Trục thời gian dưới đây chia hành trình phát triển của văn minh Đông Nam Á thời cổ – trung đại thành ba thời kì (1), (2), (3). Ở thời kì (2), văn minh Đông Nam Á",
         svg: "<svg viewBox=\"0 0 320 124\" width=\"320\"><title>Trục thời gian: ba thời kì (1), (2), (3) của văn minh Đông Nam Á thời cổ – trung đại</title><line x1=\"12\" y1=\"56\" x2=\"300\" y2=\"56\" stroke=\"ink\" stroke-width=\"2\"/><polygon points=\"300,50 312,56 300,62\" fill=\"ink\"/><line x1=\"104\" y1=\"48\" x2=\"104\" y2=\"64\" stroke=\"ink\" stroke-width=\"2\"/><line x1=\"208\" y1=\"48\" x2=\"208\" y2=\"64\" stroke=\"ink\" stroke-width=\"2\"/><line x1=\"296\" y1=\"48\" x2=\"296\" y2=\"64\" stroke=\"ink\" stroke-width=\"2\"/><text x=\"58\" y=\"40\" text-anchor=\"middle\" font-size=\"15\">(1)</text><text x=\"156\" y=\"40\" text-anchor=\"middle\" font-size=\"15\">(2)</text><text x=\"252\" y=\"40\" text-anchor=\"middle\" font-size=\"15\">(3)</text><text x=\"104\" y=\"84\" text-anchor=\"middle\" font-size=\"15\">Thế kỉ VII</text><text x=\"208\" y=\"84\" text-anchor=\"middle\" font-size=\"15\">Cuối thế kỉ XV</text><text x=\"296\" y=\"108\" text-anchor=\"end\" font-size=\"15\">Thế kỉ XIX</text></svg>",
@@ -89,7 +89,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lichsu10-gk2-de2": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–9): hành trình phát triển và thành tựu của văn minh Đông Nam Á thời cổ – trung đại; cơ sở hình thành và thành tựu của văn minh Văn Lang – Âu Lạc, văn minh Chăm-pa, văn minh Phù Nam. Chủ đề ghi theo tên Chủ đề 5 (Bài 8) và ba mục lớn của Bài 9. Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại) hay Bài 10 (văn minh Đại Việt) thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Lịch sử 10 (bản chỉnh sửa năm 2026), Bài 8–9: văn minh Đông Nam Á thời cổ – trung đại; văn minh Văn Lang – Âu Lạc, văn minh Chăm-pa, văn minh Phù Nam. Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại) hay Bài 10 (văn minh Đại Việt) thì xem đề cương của trường.",
     questions: [
       { topic: "Văn minh Đông Nam Á thời cổ – trung đại", type: "mc", q: "Đông Nam Á thời cổ – trung đại được ví như một “ngã tư đường” của các nền văn minh lớn, chủ yếu là vì khu vực này",
         o: ["nằm trên tuyến hàng hải giữa Ấn Độ Dương và Thái Bình Dương", "là nơi ra đời của các nền văn minh lớn nhất thế giới", "có nhiều con sông lớn chảy qua lãnh thổ nhiều quốc gia", "nằm trọn vẹn trên một bán đảo rộng lớn ở giữa lục địa châu Á"],
@@ -173,7 +173,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lichsu10-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–13): ôn văn minh Đông Nam Á thời cổ – trung đại và các nền văn minh cổ trên đất nước Việt Nam (Bài 8–9); trọng tâm là văn minh Đại Việt (Bài 10) và cộng đồng các dân tộc Việt Nam (Bài 11–13). Chủ đề ôn như đề giữa kì II; Bài 11–12 ghi gọn là “Các dân tộc Việt Nam. Đời sống vật chất và tinh thần”. Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại), không kiểm tra Bài 13 hay chỉ kiểm tra Bài 10–13 thì phụ huynh đối chiếu với đề cương của trường. Câu tự luận: tự chấm theo thang.",
+    note: "Lịch sử 10 (bản chỉnh sửa năm 2026), Bài 8–13: ôn văn minh Đông Nam Á thời cổ – trung đại, các nền văn minh cổ trên đất nước Việt Nam; trọng tâm văn minh Đại Việt (Bài 10), cộng đồng các dân tộc Việt Nam (Bài 11–13). Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại), không kiểm tra Bài 13 hay chỉ kiểm tra Bài 10–13 thì xem đề cương của trường.",
     questions: [
       { topic: "Văn minh Đông Nam Á thời cổ – trung đại", type: "mc", q: "Từ rất sớm, khi các tôn giáo lớn chưa du nhập, cư dân Đông Nam Á đã thể hiện khả năng tạo hình độc đáo chủ yếu qua",
         o: ["hoa văn chạm khắc trên đồ gốm, đồ đồng", "các đền tháp thờ thần Si-va bằng gạch nung", "những ngôi chùa tháp thờ Phật bằng đá", "các nhà thờ Hồi giáo có mái vòm lớn"],
@@ -258,7 +258,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "lichsu10-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–13): ôn văn minh Đông Nam Á thời cổ – trung đại và các nền văn minh cổ trên đất nước Việt Nam (Bài 8–9); trọng tâm là văn minh Đại Việt (Bài 10) và cộng đồng các dân tộc Việt Nam (Bài 11–13). Chủ đề ôn như đề giữa kì II; Bài 11–12 ghi gọn là “Các dân tộc Việt Nam. Đời sống vật chất và tinh thần”. Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại), không kiểm tra Bài 13 hay chỉ kiểm tra Bài 10–13 thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Lịch sử 10 (bản chỉnh sửa năm 2026), Bài 8–13: ôn văn minh Đông Nam Á thời cổ – trung đại, các nền văn minh cổ trên đất nước Việt Nam; trọng tâm văn minh Đại Việt (Bài 10), cộng đồng các dân tộc Việt Nam (Bài 11–13). Trường kiểm tra cả Bài 7 (cách mạng công nghiệp thời hiện đại), không kiểm tra Bài 13 hay chỉ kiểm tra Bài 10–13 thì xem đề cương của trường.",
     questions: [
       { topic: "Văn minh Đông Nam Á thời cổ – trung đại", type: "mc", q: "Ở Đông Nam Á thời cổ – trung đại, Phật giáo có vai trò lớn đối với cư dân những nước nào?",
         o: ["Thái Lan, Lào, Cam-pu-chia", "Ma-lai-xi-a, Bru-nây", "Phi-líp-pin, Đông Ti-mo", "Ma-lai-xi-a, Bru-nây, Phi-líp-pin"],

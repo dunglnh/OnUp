@@ -5,8 +5,9 @@
      n đúng bằng số câu trong file; số câu, số phút hợp lí (GIOI_HAN);
    - tên, môn (danh mục) và ghi chú (file câu hỏi) không dài quá giới hạn cột của bảng paid_banks (GIOI_HAN_COT: 200, 60, 2 000 kí tự,
      đếm theo kí tự như CSDL UTF8 của Supabase; Phiên 9w, L49); tự thử ghi chú 2 001 kí tự (bị báo), 2 000 chữ có dấu (không bị báo);
-   - lời dặn ngắn (không thu gọn: longNote của js/app.js) của đề cố định, không tính điểm, mọi câu có lời giải không ghi "Có lời giải
-     từng câu." (dòng tóm tắt ngay trên đã ghi; Phiên UX24, X75); tự thử với lời dặn ngắn, đúng ngưỡng, dài, đề thiếu lời giải;
+   - lời dặn (note) viết cho con và bố mẹ (Phiên 9ac, L56; soatLoiDan của tests/de-chung.js): một đến ba câu; không có "ma trận", "cấu trúc
+     đề", "ghi gọn", "ghi theo tên bài", "Có lời giải từng câu", "Every question has an explanation", câu đếm số câu từng mức; tự thử với
+     lời dặn cũ của vài đề, bốn câu (bị báo), lời dặn đúng (không bị báo);
    - file câu hỏi data/banks/<khối>-<mã môn>.js: tên đúng khối của đề, mỗi file một môn, mỗi môn một mã;
      file chứa đúng các đề danh mục ghi cho nó, chỉ ghi vào window.ONTAP_SEED_QUESTIONS; không có file thừa;
    - từng câu: dạng có trong TRUONG_CAU, không có trường lạ; có câu hỏi, chủ đề, lời giải (tự luận: đáp án gợi ý);
@@ -70,6 +71,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { soatLoiDan } = require("./de-chung.js");
 
 const ROOT = path.join(__dirname, "..");
 const GIOI_HAN = { cau: [10, 60], phut: [10, 120], giayMoiCau: [30, 300] };
@@ -115,16 +117,6 @@ const soatTen = (b) => {
 const soatDoDai = (b, note) => [["title", b.title, "tên"], ["subject", b.subject, "môn"], ["note", note, "ghi chú"]]
   .filter(([k, v]) => typeof v === "string" && [...v].length > GIOI_HAN_COT[k])
   .map(([k, v, what]) => `${what} dài ${[...v].length} kí tự, quá giới hạn ${GIOI_HAN_COT[k]} kí tự của cột ${k} trong bảng paid_banks (supabase/schema.sql)`);
-/* Lời dặn ngắn không nhắc lại dòng tóm tắt của màn mở đề (Phiên UX24, X75). Đề cố định, không tính điểm, mọi câu có lời giải (x): dòng
-   tóm tắt (.hero của quizScreen trong js/app.js) đã ghi "có lời giải từng câu" (appSol của js/quiz.js), lời dặn ngắn hiện ngay bên dưới
-   nên không ghi lại "Có lời giải từng câu."; lời dặn dài thu gọn trong #qNote thì được. Ngắn, dài theo đúng longNote của js/app.js:
-   script chạy chính hai dòng NOTE_WORDS, longNote của file đó. Trả về lời báo lỗi hoặc "". */
-const APP_NOTE = read("js/app.js").split("\n").filter((l) => /^\s*const (NOTE_WORDS|longNote) /.test(l));
-const [NOTE_WORDS, NOTE_CHARS, longNote] = APP_NOTE.length === 2 ? vm.runInNewContext(APP_NOTE.join("\n") + "\n[NOTE_WORDS, NOTE_CHARS, longNote]") : [];
-if (typeof longNote !== "function") err("js/app.js", "không tìm thấy hai dòng const NOTE_WORDS, const longNote (lời dặn dài của màn mở đề): sửa chỗ đọc ở tests/kiem-tra-de.js (APP_NOTE)");
-const soatLapLoiGiai = (b, note, qs) => typeof longNote === "function" && !b.pool && !(b.pts > 0) && qs.length && qs.every((q) => q && text(q.x))
-  && !longNote(note) && /lời giải từng câu/iu.test(String(note || "").normalize("NFC"))
-  ? 'lời dặn ngắn hiện ngay dưới dòng tóm tắt "… · có lời giải từng câu" của màn mở đề: bỏ câu "Có lời giải từng câu." khỏi note (Phiên UX24, X75)' : "";
 const norm = (s) => String(s).normalize("NFC").replace(/[\p{P}\s]+/gu, "");
 const opt = (s) => String(s).normalize("NFC").replace(/\s+/g, " ").trim();
 
@@ -340,7 +332,7 @@ catalog.forEach((b) => {
   if (!Array.isArray(v.questions)) err(b.id, "questions phải là mảng");
   if (b.pool) { if (!qs.length) err(b.id, "đề ngẫu nhiên có trong file thì phải có câu riêng; không có thì bỏ khỏi file"); }
   else if (qs.length !== b.n) err(b.id, `danh mục ghi n = ${b.n} nhưng file có ${qs.length} câu`);
-  { const m = soatLapLoiGiai(b, v.note, qs); if (m) err(b.id, m); } // lời dặn ngắn không nhắc lại "có lời giải từng câu" (Phiên UX24, X75)
+  soatLoiDan(v.note).forEach((m) => err(b.id, m)); // lời dặn viết cho con và bố mẹ (Phiên 9ac, L56)
   const psg = v.passages === undefined ? {} : v.passages;
   if (!psg || typeof psg !== "object" || Array.isArray(psg)) err(b.id, "passages phải là đối tượng { mã: { title, text, svg } }");
   else Object.entries(psg).forEach(([pid, p]) => {
@@ -849,21 +841,23 @@ catalog.forEach((b) => {
   if (soatDoDai({ title: "Ố".repeat(GIOI_HAN_COT.title), subject: "Ữ".repeat(GIOI_HAN_COT.subject) }, "a".repeat(GIOI_HAN_COT.note)).length) err(at, "tên, môn, ghi chú đúng giới hạn bị báo");
 }
 
-// tự thử lời dặn ngắn nhắc lại lời giải (Phiên UX24, X75): lời dặn ngắn có "Có lời giải từng câu." bị báo (cả đúng NOTE_CHARS kí tự);
-// lời dặn dài (quá NOTE_WORDS chữ hoặc NOTE_CHARS kí tự), đề có câu thiếu lời giải, đề ngẫu nhiên, đề tính điểm thì không
+// tự thử lời dặn (Phiên 9ac, L56): lời dặn cũ của vài đề bị báo đúng từng điều; lời dặn viết cho con và bố mẹ thì không
 {
-  const at = "kiểm tra lời dặn (X75)", q = { type: "mc", x: "Vì 2 + 2 = 4." }, qs = [q, q], cau = "Có lời giải từng câu.";
-  if (typeof longNote === "function") {
-    const ngan = "Bài 1–19, sách Kết nối tri thức. " + cau, vuaDu = "a".repeat(NOTE_CHARS - cau.length - 1) + " " + cau;
-    if (!soatLapLoiGiai({}, ngan, qs)) err(at, "lời dặn ngắn có câu lời giải không bị báo");
-    if (!soatLapLoiGiai({}, "có LỜI GIẢI TỪNG CÂU", qs)) err(at, "chữ hoa, chữ thường khác nhau thì không bị báo");
-    if (vuaDu.length !== NOTE_CHARS || !soatLapLoiGiai({}, vuaDu, qs)) err(at, `lời dặn đúng ${NOTE_CHARS} kí tự không bị báo`);
-    if (soatLapLoiGiai({}, "a" + vuaDu, qs)) err(at, `lời dặn ${NOTE_CHARS + 1} kí tự (thu gọn trong #qNote) bị báo`);
-    if (soatLapLoiGiai({}, "chữ ".repeat(NOTE_WORDS) + cau, qs)) err(at, `lời dặn hơn ${NOTE_WORDS} chữ (thu gọn trong #qNote) bị báo`);
-    if (soatLapLoiGiai({}, ngan, [q, { type: "mc", x: " " }])) err(at, "đề có câu thiếu lời giải bị báo");
-    if (soatLapLoiGiai({ pool: {} }, ngan, qs) || soatLapLoiGiai({ pts: 10 }, ngan, qs)) err(at, "đề ngẫu nhiên, đề tính điểm bị báo");
-    if (soatLapLoiGiai({}, "Bài 1–19, sách Kết nối tri thức.", qs)) err(at, "lời dặn không nhắc lời giải bị báo");
-  }
+  const at = "kiểm tra lời dặn (L56)";
+  [ // [lời dặn mẫu, các cụm phải bị báo theo thứ tự LOI_DAN_CAM, số câu bị báo nếu hơn ba]
+    ["Học kì I (Toán 7 tập một, Bài 1–19). Chủ đề ghi theo tên bài; Bài 5, Bài 13 ghi gọn. Có lời giải từng câu.", ["ghi theo tên bài", "Có lời giải từng câu"]],
+    ["Phạm vi cuối học kì I theo ma trận đề tra được: Chủ đề 1. Xem thông báo của Sở về môn và cấu trúc đề.", ["ma trận", "cấu trúc đề"]],
+    ["Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.", ["câu mức Biết"]], ["Mỗi đề 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng.", ["10 câu Biết"]],
+    ["Mỗi lần rút 25 câu: 10 Biết, 8 Hiểu, 7 Vận dụng.", ["10 Biết, 8 Hiểu"]], ["Đọc hiểu gồm hai câu Biết, hai câu Hiểu, một câu Vận dụng.", ["hai câu Biết"]],
+    ["Global Success 6, Units 1–3. Each time you get 25 questions: 10 easy, 8 medium, 7 hard. Every question has an explanation.", ["Every question has an explanation", "10 easy"]],
+    ["Bài 1–9: số hữu tỉ. Đề có hình. Trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.", [], 4],
+  ].forEach(([note, cum, cau]) => {
+    const want = cum.map((c) => `lời dặn có “${c}”`).concat(cau ? [`lời dặn có ${cau} câu`] : []), got = soatLoiDan(note);
+    if (got.length !== want.length || want.some((w, i) => !got[i].startsWith(w))) err(at, `“${note.slice(0, 60)}…” bị báo: ${JSON.stringify(got)}, cần ${JSON.stringify(want)}`);
+  });
+  ["", "Toán 7 tập một, Bài 1–19. Trường dạy Chương V ở học kì II thì bỏ qua các câu đó.", "Tin học 6, Bài 15–17: thuật toán, các cấu trúc điều khiển. Mỗi đề 12 câu Lịch sử, 13 câu Địa lí.",
+    "Sinh học 11, Bài 1–9. Trường chỉ kiểm tra đến Bài 6 thì bỏ qua các câu thuộc chủ đề “Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật”; xem đề cương. Một số câu cần máy tính cầm tay.",
+    "The exam has four parts. No listening; the hardest texts come last."].forEach((note) => { const got = soatLoiDan(note); if (got.length) err(at, `lời dặn đúng “${note.slice(0, 60)}…” bị báo: ${JSON.stringify(got)}`); });
 }
 
 // tên hiển thị (Phiên UX23a; Phiên UX22, X65 gọi "Bài ôn N", "Ôn tổng hợp"; Quiz.title): ở kì kiểm tra định kì "Đề N" giữ "Đề N", "Đề ngẫu

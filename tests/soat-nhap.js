@@ -112,6 +112,7 @@ DE_NHAP.forEach((b) => {
   if (!d.ki.length) X("chưa gắn kì thi nào (ki)");
   if (d.sau && !KHO.some((x) => x.id === d.sau) && !MA.has(d.sau)) L(`sau: “${d.sau}” không có trong danh mục`);
   if (!coChu(b.note)) X("đề chưa có lời dặn (note hoặc noteTu)");
+  D.soatLoiDan(b.note).forEach(L); // lời dặn viết cho con và bố mẹ (Phiên 9ac, L56): như tests/kiem-tra-de.js
 
   const qs = b.questions, ps = b.passages || {}, dung = new Set(), khoa = new Map();
   qs.forEach((q, i) => {

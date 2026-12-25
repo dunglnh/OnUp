@@ -11,7 +11,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      khái niệm, biểu hiện, quy định là Biết; giải thích ý nghĩa, nhận xét việc làm là Hiểu; chọn cách xử lí tình huống là Vận dụng.
      tests/lsdl-gdcd7-ck1.js kiểm tra ma trận, câu tình huống, dò lộ đáp án và so với chữ của sách. */
   "gdcd7-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối học kì I: Bài 1–6 (truyền thống quê hương; quan tâm, cảm thông, chia sẻ; học tập tự giác, tích cực; chữ tín; di sản văn hoá; tâm lí căng thẳng). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Nhiều trường chỉ kiểm tra Bài 3–6 hoặc Bài 4–6, phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Giáo dục công dân 7, Bài 1–6: truyền thống quê hương; quan tâm, cảm thông, chia sẻ; học tập tự giác, tích cực; chữ tín; di sản văn hoá; tâm lí căng thẳng. Có nhiều câu tình huống. Nhiều trường chỉ kiểm tra Bài 3–6 hoặc Bài 4–6: xem đề cương của trường.",
     questions: [
       { topic: "Tự hào về truyền thống quê hương", type: "mc", q: "Bà của Nhật kể về làng: xưa làng có nghề đúc đồng, có lễ hội rước nước đầu xuân, và nhiều người con của làng đã lên đường đánh giặc giữ quê. Điều nào trong lời bà kể thuộc truyền thống yêu nước?",
         o: ["Người con của làng đi đánh giặc giữ quê", "Nghề đúc đồng có từ lâu đời của làng", "Lễ hội rước nước vào dịp đầu xuân", "Món bánh truyền thống trong những ngày Tết của làng"],
@@ -93,7 +93,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd7-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối học kì I: Bài 1–6 (truyền thống quê hương; quan tâm, cảm thông, chia sẻ; học tập tự giác, tích cực; chữ tín; di sản văn hoá; tâm lí căng thẳng). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Nhiều trường chỉ kiểm tra Bài 3–6 hoặc Bài 4–6, phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Giáo dục công dân 7, Bài 1–6: truyền thống quê hương; quan tâm, cảm thông, chia sẻ; học tập tự giác, tích cực; chữ tín; di sản văn hoá; tâm lí căng thẳng. Có nhiều câu tình huống. Nhiều trường chỉ kiểm tra Bài 3–6 hoặc Bài 4–6: xem đề cương của trường.",
     questions: [
       { topic: "Tự hào về truyền thống quê hương", type: "mc", q: "Trong buổi sinh hoạt lớp, Toàn, Hà Vy, Tường và Nguyên mỗi bạn kể một điều về quê mình. Bạn nào kể về một truyền thống tốt đẹp của quê hương?",
         o: ["Toàn: làng em có nghề dệt thổ cẩm được truyền qua nhiều đời", "Hà Vy: đầu xóm em vừa mở thêm một cửa hàng tiện lợi rất to", "Tường: tuần trước nhà em mới mua một chiếc ti vi màn hình lớn", "Nguyên: bạn em vừa đổi kiểu tóc mới"],
@@ -181,7 +181,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      2025). Phạm vi mặc định PO chọn, nguồn đa số cũng có Bài 7–9 (nguồn ở Pull Request của phiên); nhiều đề còn hỏi Bài 6, đã có ở kho cuối kì I.
      Câu tự soạn, tình huống không dùng lại tình huống của sách. Hai đề là kho của đề ngẫu nhiên gdcd7-gk2-ngau-nhien, chia đúng theo ma trận. */
   "gdcd7-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì II: Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Nhiều trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng): ôn thêm đề cuối kì I. Có lời giải từng câu.",
+    note: "Giáo dục công dân 7, Bài 7–9: bạo lực học đường, quản lí tiền, tệ nạn xã hội. Có nhiều câu tình huống. Nhiều trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng): ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Phòng, chống bạo lực học đường", type: "mc", q: "Mấy tuần nay, Kha rủ cả nhóm không nói chuyện, không cho Lộc ngồi cùng bàn trong giờ ăn bán trú. Việc làm của Kha là biểu hiện của hành vi nào?",
         o: ["Cô lập bạn, một kiểu bạo lực tinh thần", "Đánh đập bạn, một kiểu bạo lực thể chất", "Quyền tự do chọn bạn để chơi của mỗi người", "Trò đùa vui vô hại giữa bạn bè cùng lớp"],
@@ -262,7 +262,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd7-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì II: Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Nhiều trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng): ôn thêm đề cuối kì I. Có lời giải từng câu.",
+    note: "Giáo dục công dân 7, Bài 7–9: bạo lực học đường, quản lí tiền, tệ nạn xã hội. Có nhiều câu tình huống. Nhiều trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng): ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Phòng, chống bạo lực học đường", type: "mc", q: "Nhóm bạn của Thành làm những việc sau trên mạng. Việc làm nào là bạo lực học đường?",
         o: ["Lập trang để bịa chuyện, nhạo báng một bạn lớp bên", "Lập nhóm nhắn tin để cùng nhau trao đổi bài tập", "Chia sẻ ảnh buổi dã ngoại của lớp sau khi hỏi ý các bạn", "Đăng lời chúc mừng sinh nhật cô giáo chủ nhiệm"],
@@ -349,7 +349,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      huống; tình huống tự soạn, không dùng trường hợp, bài tập của sách. Hai đề là kho của đề ngẫu nhiên "gdcd7-ck2-ngau-nhien" (không có câu riêng
      nên không ghi vào file này; ma trận ở data/banks/index.js). Mỗi đề 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng. */
   "gdcd7-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối năm học: ôn Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội) 11 câu; trọng tâm Bài 10 (quyền và nghĩa vụ của công dân trong gia đình) 14 câu. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng) thì ôn thêm đề cuối kì I. Có lời giải từng câu.",
+    note: "Giáo dục công dân 7: ôn Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội), trọng tâm Bài 10 (quyền và nghĩa vụ của công dân trong gia đình). Có nhiều câu tình huống. Trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Phòng, chống bạo lực học đường", type: "mc", q: "Trong các việc dưới đây, việc nào KHÔNG phải là bạo lực học đường?",
         o: ["Tổ trưởng góp ý thẳng thắn khi bạn quên trực nhật", "Cả nhóm cố ý không chơi với một bạn suốt nhiều tuần", "Lan truyền ảnh chế giễu một bạn lên nhóm trò chuyện của lớp", "Doạ đánh bạn nếu bạn không cho chép bài kiểm tra"],
@@ -430,7 +430,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd7-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối năm học: ôn Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội) 11 câu; trọng tâm Bài 10 (quyền và nghĩa vụ của công dân trong gia đình) 14 câu. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng) thì ôn thêm đề cuối kì I. Có lời giải từng câu.",
+    note: "Giáo dục công dân 7: ôn Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội), trọng tâm Bài 10 (quyền và nghĩa vụ của công dân trong gia đình). Có nhiều câu tình huống. Trường kiểm tra cả Bài 6 (Ứng phó với tâm lí căng thẳng) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Phòng, chống bạo lực học đường", type: "mc", q: "Ai có trách nhiệm ngăn chặn bạo lực học đường?",
         o: ["Nhà trường, gia đình, học sinh và cả xã hội", "Các thầy cô giáo trong nhà trường mà thôi", "Lực lượng công an ở địa phương", "Những học sinh từng bị bạn bè bắt nạt"],
@@ -518,7 +518,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng: Bài 1, Bài 2 mỗi bài 8 câu, Bài 3 9 câu; từ một nửa kho là câu tình huống.
      tests/lsdl-gdcd7-gk1.js kiểm tra ma trận, câu tình huống, dò lộ đáp án và so với chữ của sách. */
   "gdcd7-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì I: Bài 1 (truyền thống quê hương) 8 câu, Bài 2 (quan tâm, cảm thông, chia sẻ) 8 câu, Bài 3 (học tập tự giác, tích cực) 9 câu. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường kiểm tra cả Bài 4 (Giữ chữ tín) thì ôn thêm đề cuối kì I.",
+    note: "Giáo dục công dân 7, Bài 1–3: truyền thống quê hương; quan tâm, cảm thông, chia sẻ; học tập tự giác, tích cực. Có nhiều câu tình huống. Trường kiểm tra cả Bài 4 (Giữ chữ tín) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tự hào về truyền thống quê hương", type: "mc", q: "Truyền thống quê hương là gì?",
         o: ["Giá trị tốt đẹp do người dân quê hương tạo ra, trao lại cho con cháu", "Những thứ mới mẻ vừa xuất hiện ở quê hương trong vài năm trở lại đây", "Phong tục cũ cần xoá bỏ hết để quê hương phát triển nhanh hơn", "Các công trình hiện đại được xây dựng ở quê hương sau này"],
@@ -601,7 +601,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd7-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì I: Bài 1 (truyền thống quê hương) 8 câu, Bài 2 (quan tâm, cảm thông, chia sẻ) 8 câu, Bài 3 (học tập tự giác, tích cực) 9 câu. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường kiểm tra cả Bài 4 (Giữ chữ tín) thì ôn thêm đề cuối kì I.",
+    note: "Giáo dục công dân 7, Bài 1–3: truyền thống quê hương; quan tâm, cảm thông, chia sẻ; học tập tự giác, tích cực. Có nhiều câu tình huống. Trường kiểm tra cả Bài 4 (Giữ chữ tín) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tự hào về truyền thống quê hương", type: "mc", q: "Câu tục ngữ nào nhắc con cháu ghi nhớ công lao của ông cha?",
         o: ["Ăn quả nhớ kẻ trồng cây", "Học ăn, học nói, học gói, học mở", "Ăn chọn nơi, chơi chọn bạn", "Tốt gỗ hơn tốt nước sơn"],

@@ -18,7 +18,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, dụng cụ, tên gọi, hiện tượng là Biết; đọc hình, phân loại, giải thích, áp dụng một công thức là
      Hiểu; tính toán nhiều bước, đổi đơn vị rồi tính, xử lí tình huống là Vận dụng. */
   "khtn8-ck1-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi cuối học kì I: Bài 1 (hoá chất, thiết bị trong phòng thí nghiệm) 2 câu; Chương I (Bài 2–7: phản ứng hoá học, mol và tỉ khối chất khí, dung dịch và nồng độ, định luật bảo toàn khối lượng, phương trình hoá học, tốc độ phản ứng) 9 câu; Chương II (Bài 8–12: acid, base và thang pH, oxide, muối, phân bón hoá học) 5 câu; Chương III, IV (Bài 13–19: khối lượng riêng, áp suất, lực đẩy Archimedes, moment lực, đòn bẩy) 9 câu. Trường dạy song song ba phân môn (đã học Chương V Điện hay Chương VII Sinh học cơ thể người) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 8, Bài 1–19: hoá chất, thiết bị trong phòng thí nghiệm; phản ứng hoá học, mol, dung dịch, tốc độ phản ứng; acid, base, oxide, muối, phân bón hoá học; khối lượng riêng, áp suất, lực đẩy Archimedes, moment lực, đòn bẩy. Trường dạy song song ba phân môn (đã học Chương V Điện hay Chương VII Sinh học cơ thể người) thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", type: "mc", q: "Trong phòng thí nghiệm, muốn biết hiệu điện thế giữa hai cực một viên pin là bao nhiêu thì đo bằng thiết bị nào sau đây?",
         o: ["Vôn kế", "Ampe kế", "Joulemeter", "Biến trở"],
@@ -99,7 +99,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-ck1-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi cuối học kì I: Bài 1 (hoá chất, thiết bị trong phòng thí nghiệm) 2 câu; Chương I (Bài 2–7: phản ứng hoá học, mol và tỉ khối chất khí, dung dịch và nồng độ, định luật bảo toàn khối lượng, phương trình hoá học, tốc độ phản ứng) 9 câu; Chương II (Bài 8–12: acid, base và thang pH, oxide, muối, phân bón hoá học) 5 câu; Chương III, IV (Bài 13–19: khối lượng riêng, áp suất, lực đẩy Archimedes, moment lực, đòn bẩy) 9 câu. Trường dạy song song ba phân môn (đã học Chương V Điện hay Chương VII Sinh học cơ thể người) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 8, Bài 1–19: hoá chất, thiết bị trong phòng thí nghiệm; phản ứng hoá học, mol, dung dịch, tốc độ phản ứng; acid, base, oxide, muối, phân bón hoá học; khối lượng riêng, áp suất, lực đẩy Archimedes, moment lực, đòn bẩy. Trường dạy song song ba phân môn (đã học Chương V Điện hay Chương VII Sinh học cơ thể người) thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", type: "mc", q: "Bạn An cần lấy khoảng 2 g bột copper(II) oxide từ lọ hoá chất để làm thí nghiệm. An nên dùng dụng cụ nào để lấy bột?",
         o: ["Thìa thuỷ tinh", "Ống hút nhỏ giọt", "Phễu lọc", "Đầu ngón tay sạch"],
@@ -178,7 +178,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-ck1-ngau-nhien": {
-    note: "Cuối học kì I, sách Kết nối tri thức: Bài 1, Chương I (Bài 2–7), Chương II (Bài 8–12), Chương III, IV (Bài 13–19); mỗi lần rút 2 câu Bài 1, 9 câu Chương I, 5 câu Chương II, 9 câu Chương III, IV. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Khoa học tự nhiên 8, Bài 1–19. Trường dạy song song ba phân môn thì xem đề cương của trường.",
     questions: [
       { topic: "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", type: "mc", q: "Khi nối dây vào đầu ra một chiều (DC) của biến áp nguồn trong phòng thí nghiệm, chốt màu đen là",
         o: ["cực âm", "cực dương", "chốt chọn điện áp", "chốt nối đất"],
@@ -273,7 +273,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, kí hiệu, bộ phận, tên gọi là Biết; đọc hình, giải thích hiện tượng, phân loại là Hiểu; tính toán, đọc số chỉ
      theo độ chia, xử lí tình huống là Vận dụng. */
   "khtn8-gk2-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi giữa học kì II: Chương V (Bài 20–24: nhiễm điện do cọ xát, dòng điện, nguồn điện, mạch điện, tác dụng của dòng điện, cường độ dòng điện và hiệu điện thế) 9 câu; Chương VI (Bài 26–29: năng lượng nhiệt và nội năng, sự truyền nhiệt, sự nở vì nhiệt) 5 câu; Chương VII (Bài 30–35: khái quát về cơ thể người, hệ vận động, dinh dưỡng và tiêu hoá, máu và tuần hoàn, hô hấp, bài tiết) 11 câu. Trường dạy song song ba phân môn (đến giữa học kì II đã học lực đẩy Archimedes, base, oxide hay hệ nội tiết, sinh vật và môi trường) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I; trường chỉ kiểm tra đến Bài 33 thì con bỏ qua các câu về hô hấp, bài tiết.",
+    note: "Khoa học tự nhiên 8: Chương V (Bài 20–24: dòng điện, mạch điện, cường độ dòng điện, hiệu điện thế), Chương VI (Bài 26–29: năng lượng nhiệt, sự truyền nhiệt, sự nở vì nhiệt), Chương VII (Bài 30–35: vận động, tiêu hoá, tuần hoàn, hô hấp, bài tiết ở người). Trường chỉ kiểm tra đến Bài 33 thì bỏ qua các câu về hô hấp, bài tiết; trường dạy song song ba phân môn thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", type: "mc", q: "Thiết bị nào sau đây là một nguồn điện?",
         o: ["Acquy của xe máy", "Bóng đèn bàn học", "Quạt điện trần", "Công tắc ở tường"],
@@ -358,7 +358,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-gk2-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi giữa học kì II: Chương V (Bài 20–24: nhiễm điện do cọ xát, dòng điện, nguồn điện, mạch điện, tác dụng của dòng điện, cường độ dòng điện và hiệu điện thế) 9 câu; Chương VI (Bài 26–29: năng lượng nhiệt và nội năng, sự truyền nhiệt, sự nở vì nhiệt) 5 câu; Chương VII (Bài 30–35: khái quát về cơ thể người, hệ vận động, dinh dưỡng và tiêu hoá, máu và tuần hoàn, hô hấp, bài tiết) 11 câu. Trường dạy song song ba phân môn (đến giữa học kì II đã học lực đẩy Archimedes, base, oxide hay hệ nội tiết, sinh vật và môi trường) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I; trường chỉ kiểm tra đến Bài 33 thì con bỏ qua các câu về hô hấp, bài tiết.",
+    note: "Khoa học tự nhiên 8: Chương V (Bài 20–24: dòng điện, mạch điện, cường độ dòng điện, hiệu điện thế), Chương VI (Bài 26–29: năng lượng nhiệt, sự truyền nhiệt, sự nở vì nhiệt), Chương VII (Bài 30–35: vận động, tiêu hoá, tuần hoàn, hô hấp, bài tiết ở người). Trường chỉ kiểm tra đến Bài 33 thì bỏ qua các câu về hô hấp, bài tiết; trường dạy song song ba phân môn thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", type: "mc", q: "Dòng điện là",
         o: ["dòng các hạt mang điện dịch chuyển có hướng", "dòng các hạt mang điện đứng yên ở hai đầu dây", "dòng các phân tử nước chảy trong ống dẫn", "dòng ánh sáng truyền thẳng theo dây dẫn"],
@@ -443,7 +443,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-gk2-ngau-nhien": {
-    note: "Giữa học kì II, sách Kết nối tri thức: Chương V (Bài 20–24), Chương VI (Bài 26–29), Chương VII (Bài 30–35); mỗi lần rút 9 câu Chương V, 5 câu Chương VI, 11 câu Chương VII. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Khoa học tự nhiên 8: Chương V (Bài 20–24), Chương VI (Bài 26–29), Chương VII (Bài 30–35). Trường dạy song song ba phân môn thì xem đề cương của trường.",
     questions: [
       { topic: "Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", type: "mc", q: "Vật nào sau đây là vật dẫn điện?",
         o: ["Chiếc thìa bằng nhôm", "Chiếc đĩa bằng sứ", "Chiếc cốc thuỷ tinh", "Thanh gỗ phơi khô"],
@@ -563,7 +563,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, bộ phận, tên gọi, vị trí là Biết; đọc hình, giải thích hiện tượng, phân loại là Hiểu; tính toán, xử lí tình
      huống, chọn cách làm là Vận dụng. */
   "khtn8-ck2-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi cuối năm học: ôn Bài 20–35 (điện, nhiệt, dinh dưỡng và tiêu hoá, máu và tuần hoàn, hô hấp, bài tiết) 7 câu; trọng tâm Chương VII (Bài 36–40: điều hoà môi trường trong, các giác quan và hệ thần kinh, nội tiết, da và thân nhiệt, sinh sản) 8 câu, Chương VIII (Bài 41–47: môi trường và các nhân tố sinh thái, quần thể, quần xã, hệ sinh thái, sinh quyển, cân bằng tự nhiên, bảo vệ môi trường) 10 câu. Trường dạy song song ba phân môn (học kì II còn có các bài về acid, base, oxide, muối, phân bón hay moment lực, đòn bẩy) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I.",
+    note: "Khoa học tự nhiên 8: ôn Bài 20–35 (điện, nhiệt, cơ thể người), trọng tâm Chương VII (Bài 36–40: môi trường trong, hệ thần kinh, nội tiết, da, sinh sản), Chương VIII (Bài 41–47: môi trường, quần thể, quần xã, hệ sinh thái). Trường dạy song song ba phân môn (học kì II còn học acid, base, oxide, muối, phân bón hay moment lực, đòn bẩy) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", type: "mc", q: "Cọ xát một chiếc thước nhựa vào chiếc khăn len khô. Theo quy ước, điện tích trên thước nhựa sau khi cọ xát là loại nào?",
         o: ["Điện tích âm", "Điện tích dương", "Cả điện tích âm và điện tích dương", "Không có điện tích, thước chỉ nóng lên"],
@@ -647,7 +647,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-ck2-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi cuối năm học: ôn Bài 20–35 (điện, nhiệt, dinh dưỡng và tiêu hoá, máu và tuần hoàn, hô hấp, bài tiết) 7 câu; trọng tâm Chương VII (Bài 36–40: điều hoà môi trường trong, các giác quan và hệ thần kinh, nội tiết, da và thân nhiệt, sinh sản) 8 câu, Chương VIII (Bài 41–47: môi trường và các nhân tố sinh thái, quần thể, quần xã, hệ sinh thái, sinh quyển, cân bằng tự nhiên, bảo vệ môi trường) 10 câu. Trường dạy song song ba phân môn (học kì II còn có các bài về acid, base, oxide, muối, phân bón hay moment lực, đòn bẩy) thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong sách và trong đề cuối kì I.",
+    note: "Khoa học tự nhiên 8: ôn Bài 20–35 (điện, nhiệt, cơ thể người), trọng tâm Chương VII (Bài 36–40: môi trường trong, hệ thần kinh, nội tiết, da, sinh sản), Chương VIII (Bài 41–47: môi trường, quần thể, quần xã, hệ sinh thái). Trường dạy song song ba phân môn (học kì II còn học acid, base, oxide, muối, phân bón hay moment lực, đòn bẩy) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", type: "mc", q: "Trong cơn mưa dông, ngay sau tia chớp thường có tiếng nổ lớn gọi là sấm. Tiếng sấm có được là do",
         o: ["không khí quanh tia sét bị đốt nóng, dãn nở rất đột ngột", "hai đám mây va mạnh vào nhau rồi vỡ ra thành những hạt mưa", "những hạt mưa đá rơi xuống, va vào mái nhà, cây cối", "gió thổi rất mạnh qua các khe núi và các toà nhà cao"],
@@ -730,7 +730,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-ck2-ngau-nhien": {
-    note: "Cuối năm học, sách Kết nối tri thức: ôn Bài 20–35, trọng tâm Chương VII (Bài 36–40), Chương VIII (Bài 41–47); mỗi lần rút 7 câu ôn, 8 câu Chương VII, 10 câu Chương VIII. Trường dạy song song ba phân môn thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Khoa học tự nhiên 8: ôn Bài 20–35, trọng tâm Chương VII (Bài 36–40), Chương VIII (Bài 41–47). Trường dạy song song ba phân môn thì xem đề cương của trường.",
     questions: [
       { topic: "Điều hoà môi trường trong. Hệ thần kinh và các giác quan ở người", type: "mc", q: "Ông của bạn Vy năm nay 78 tuổi, gần đây hay bị run tay, đi lại khó khăn và dễ mất thăng bằng. Ông có nhiều khả năng mắc bệnh nào về hệ thần kinh?",
         o: ["Bệnh Parkinson", "Bệnh động kinh", "Bệnh đau mắt đỏ", "Bệnh ù tai"],
@@ -809,7 +809,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* KHTN 8 · Kiểm tra giữa học kì I (Phiên N8-gk1-khtn): hai đề cố định 25 câu chia đúng ma trận 10 – 8 – 7 trên 9 chủ đề (đúng chữ chủ đề của kho cuối kì I) và 25 câu riêng của đề ngẫu nhiên. Câu tự soạn, không chép sách; đáp án tính lại, hình đọc lại bằng tests/khtn8-gk1.js. Câu ở các chủ đề khác nhau có thể cùng ra một đề, câu cùng chủ đề của hai kho cùng ra đề “Ôn chủ đề”, nên đề bài, lựa chọn, lời giải không ghi sẵn đáp án của câu khác. */
   "khtn8-gk1-de1": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi giữa học kì I: Bài 1 (hoá chất, thiết bị trong phòng thí nghiệm) 2 câu; Chương I (Bài 2–7: phản ứng hoá học, mol và tỉ khối chất khí, dung dịch và nồng độ, định luật bảo toàn khối lượng, phương trình hoá học, tốc độ phản ứng) 17 câu; Chương II (Bài 8–9: acid, base và thang pH) 6 câu. Trường dạy song song ba phân môn (đến giữa học kì I đã học khối lượng riêng, áp suất của Chương III) hay đã học đến Bài 10 Oxide, Bài 11 Muối thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong đề cuối kì I.",
+    note: "Khoa học tự nhiên 8, Bài 1–9: hoá chất, thiết bị trong phòng thí nghiệm; phản ứng hoá học, mol, nồng độ dung dịch, phương trình hoá học, tốc độ phản ứng; acid, base, thang pH. Trường đã học đến Bài 10–11 (oxide, muối) hay dạy song song ba phân môn (đã học khối lượng riêng, áp suất) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", type: "mc", q: "Để đưa một đoạn dây magnesium ra khỏi lọ đựng hoá chất, bạn Lan nên dùng",
         o: ["Panh (kẹp gắp)", "Ống hút nhỏ giọt", "Ống đong", "Cốc thuỷ tinh"],
@@ -888,7 +888,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-gk1-de2": {
-    note: "Sách Kết nối tri thức, Khoa học tự nhiên 8. Phạm vi giữa học kì I: Bài 1 (hoá chất, thiết bị trong phòng thí nghiệm) 2 câu; Chương I (Bài 2–7: phản ứng hoá học, mol và tỉ khối chất khí, dung dịch và nồng độ, định luật bảo toàn khối lượng, phương trình hoá học, tốc độ phản ứng) 17 câu; Chương II (Bài 8–9: acid, base và thang pH) 6 câu. Trường dạy song song ba phân môn (đến giữa học kì I đã học khối lượng riêng, áp suất của Chương III) hay đã học đến Bài 10 Oxide, Bài 11 Muối thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm các bài đó trong đề cuối kì I.",
+    note: "Khoa học tự nhiên 8, Bài 1–9: hoá chất, thiết bị trong phòng thí nghiệm; phản ứng hoá học, mol, nồng độ dung dịch, phương trình hoá học, tốc độ phản ứng; acid, base, thang pH. Trường đã học đến Bài 10–11 (oxide, muối) hay dạy song song ba phân môn (đã học khối lượng riêng, áp suất) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", type: "mc", q: "Hình bên vẽ một dụng cụ thí nghiệm thông dụng. Tên của dụng cụ này là",
         svg: "<svg viewBox=\"0 0 200 190\" width=\"200\"><title>Hình vẽ một dụng cụ thuỷ tinh: phần cổ hẹp, thẳng đứng; phần thân loe rộng dần xuống phía dưới; đáy phẳng và rộng; bên trong có một ít chất lỏng</title><polygon points=\"57.6,120 142.4,120 166,170 34,170\" fill=\"acc-soft\" stroke=\"none\"/><polyline points=\"84,20 84,64 34,170 166,170 116,64 116,20\" fill=\"none\" stroke=\"ink\" stroke-width=\"2\"/><line x1=\"78\" y1=\"20\" x2=\"84\" y2=\"20\" stroke=\"ink\" stroke-width=\"2\"/><line x1=\"116\" y1=\"20\" x2=\"122\" y2=\"20\" stroke=\"ink\" stroke-width=\"2\"/></svg>",
@@ -968,7 +968,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khtn8-gk1-ngau-nhien": {
-    note: "Giữa học kì I, sách Kết nối tri thức: Bài 1, Chương I (Bài 2–7), Chương II (Bài 8–9); mỗi lần rút 2 câu Bài 1, 17 câu Chương I, 6 câu Chương II. Trường dạy song song ba phân môn hay đã học đến Bài 11 Muối thì phụ huynh đối chiếu với đề cương của trường và cho con ôn thêm đề cuối kì I.",
+    note: "Khoa học tự nhiên 8, Bài 1–9. Trường dạy song song ba phân môn hay đã học đến Bài 11 (Muối) thì ôn thêm đề cuối kì I và xem đề cương của trường.",
     questions: [
       { topic: "Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", type: "mc", q: "Ngoài tên hoá chất, thông tin nào sau đây thường được ghi trên nhãn của một lọ hoá chất trong phòng thí nghiệm?",
         o: ["Công thức của chất, kí hiệu cảnh báo", "Tên học sinh đã mượn lọ hoá chất này", "Ngày học sinh làm thí nghiệm gần nhất", "Giá bán của lọ hoá chất ở cửa hàng"],

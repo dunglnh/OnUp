@@ -23,7 +23,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      cải biến – sáng tạo) cùng ba câu Viết riêng của "van12-ck1-ngau-nhien" (so sánh, đánh giá hai truyện, hai bài thơ; báo cáo nghiên
      cứu) là kho của đề ngẫu nhiên. */
   "van12-ck1-de1": {
-    note: "Cuối học kì I (Bài 1–5), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một đoạn văn theo lối tiểu thuyết, một bài thơ, một văn bản nghị luận, một truyện có yếu tố kì ảo và một cảnh hài kịch ngoài sách giáo khoa, 9 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Trường chưa học hết Bài 5 thì bỏ qua ba câu của chủ đề «Tiếng cười của hài kịch». Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 12 tập một, Bài 1–5: đọc hiểu tiểu thuyết, thơ, văn bản nghị luận, truyện có yếu tố kì ảo, hài kịch; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý; trường chưa học hết Bài 5 thì bỏ qua các câu về hài kịch. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     passages: {
       "cho-cuoi-nam": {
         title: "Phiên chợ cuối năm (đoạn văn người soạn viết theo lối tiểu thuyết)",
@@ -101,7 +101,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-ck1-de2": {
-    note: "Cuối học kì I (Bài 1–5), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một đoạn văn theo lối tiểu thuyết, một bài thơ tự do, một văn bản nghị luận, một truyện hiện đại có yếu tố kì ảo và một cảnh hài kịch ngoài sách giáo khoa, 9 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Trường chưa học hết Bài 5 thì bỏ qua ba câu của chủ đề «Tiếng cười của hài kịch». Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 12 tập một, Bài 1–5: đọc hiểu tiểu thuyết, thơ, văn bản nghị luận, truyện có yếu tố kì ảo, hài kịch; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý; trường chưa học hết Bài 5 thì bỏ qua các câu về hài kịch. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     passages: {
       "khu-tap-the": {
         title: "Khu tập thể sắp dỡ (đoạn văn người soạn viết theo lối tiểu thuyết)",
@@ -181,7 +181,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Câu riêng của đề ngẫu nhiên: ba câu Viết (so sánh, đánh giá hai truyện, hai bài thơ; báo cáo nghiên cứu), để chủ đề Viết của kho
      đủ năm kiểu bài Viết của Bài 1–5. Đọc hiểu, tiếng Việt chỉ có câu của hai đề cố định. */
   "van12-ck1-ngau-nhien": {
-    note: "Cuối học kì I (Bài 1–5), sách Kết nối tri thức. Có lời giải từng câu. Trường chưa học hết Bài 5 thì bỏ qua câu của chủ đề «Tiếng cười của hài kịch» và câu Viết báo cáo nghiên cứu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 12 tập một, Bài 1–5. Trường chưa học hết Bài 5 thì bỏ qua câu của chủ đề «Tiếng cười của hài kịch» và câu Viết báo cáo nghiên cứu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Viết", type: "essay", q: "Viết bài văn nghị luận (khoảng 600 chữ) so sánh, đánh giá hai truyện ngắn «Chiếc lược ngà» (Nguyễn Quang Sáng) và «Những ngôi sao xa xôi» (Lê Minh Khuê) trên hai phương diện: người kể chuyện và hình ảnh con người trong chiến tranh.",
         rubric: [{ c: "Nêu mục đích, cơ sở so sánh (hai truyện cùng viết về con người trong cuộc kháng chiến chống Mỹ), giới thiệu ngắn gọn hai truyện", p: 0.5 }, { c: "Làm rõ điểm tương đồng: vẻ đẹp tâm hồn, tình cảm của con người giữa chiến tranh (tình cha con của ông Sáu và bé Thu; tình đồng đội, lòng dũng cảm của ba cô gái trinh sát mặt đường)", p: 1 }, { c: "Làm rõ điểm khác biệt: người kể chuyện (bác Ba – người bạn chứng kiến, kể lại chuyện của ông Sáu; Phương Định tự kể về mình và đồng đội), điểm nhìn, giọng điệu; không gian, tình huống truyện", p: 1.25 }, { c: "Rút ra nhận xét, đánh giá: giá trị riêng của mỗi truyện và ý nghĩa của việc so sánh", p: 0.75 }, { c: "Bố cục rõ, dẫn chứng chính xác, diễn đạt mạch lạc, đúng chính tả", p: 0.5 }],
@@ -210,7 +210,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      của đề thi tốt nghiệp; hai đề cố định có hai kiểu bài Viết của Bài 1 (Đề 1) và Bài 2 (Đề 2), nên đề ngẫu nhiên không có câu
      riêng. */
   "van12-gk1-de1": {
-    note: "Giữa học kì I (Bài 1–2), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu hai đoạn văn theo lối tiểu thuyết và hai bài thơ ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Trường kiểm tra cả Bài 3 (văn bản nghị luận, lỗi logic, lỗi câu mơ hồ) thì ôn thêm đề cuối kì I.",
+    note: "Ngữ văn 12 tập một, Bài 1–2: đọc hiểu tiểu thuyết, thơ; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường kiểm tra cả Bài 3 (văn bản nghị luận, lỗi logic, lỗi câu mơ hồ) thì ôn thêm đề cuối kì I.",
     passages: {
       "ca-dem": { title: "Ca đêm (người soạn viết theo lối tiểu thuyết)", text: "Ba giờ sáng, xưởng may vẫn sáng trưng dưới mấy dãy đèn ống. Huệ cúi sát chiếc máy, mũi kim chạy đều theo mép vải xanh. Từ đầu ca đến giờ đã có hơn một trăm chiếc cổ áo qua tay chị. Chuông báo nghỉ giữa ca vừa reo, chị lôi chiếc điện thoại nứt một góc màn hình ra, gọi về quê. Đầu bên kia, con bé Na nheo mắt vì ánh đèn, tóc rối bù, giọng còn ngái ngủ:\n– Mẹ ơi, con được mười điểm Toán. Cô bảo con tiến bộ nhất lớp.\n– Giỏi quá. Bà đâu con?\n– Bà ngủ rồi. Mẹ ơi, chủ nhật này sinh nhật con, mẹ có về không?\nHuệ nhìn sang bảng tin, nơi tờ thông báo tăng ca chủ nhật vừa dán chiều qua, dòng chữ «hưởng lương gấp đôi» kẻ bằng bút đỏ. Chị nghĩ đến khoản vay sửa lại gian bếp dột, đến tiền thuốc tháng này của bà.\n– Về chứ. Mẹ về sớm, mua cho con đôi giày mới.\nNói xong chị mới giật mình: chị vừa hứa một điều chưa chắc làm được. Con bé reo lên rồi tắt máy. Chị ngồi im, nghe tiếng quạt thông gió quay ù ù trên mái tôn. Chuông vào ca. Chị đặt tấm vải vào chân vịt, đạp máy. Được nửa chừng, đường may lệch hẳn sang một bên. Huệ lấy chiếc kéo nhỏ, tháo từng mũi chỉ, rồi may lại từ đầu, chậm hơn, kĩ hơn, như thể chỉ cần đường may thẳng thì những chuyện khác rồi cũng sẽ thẳng ra." },
       "trao-qua": { title: "Buổi trao quà (người soạn viết theo lối tiểu thuyết)", text: "Đúng tám giờ sáng, hai mươi em học sinh đã được xếp hàng ngay ngắn trước cổng trường, dưới tấm phông đỏ rộng gần bằng dãy lớp học: «Hành trình yêu thương – Công ty Quý Lộc đến với các em». Các em đứng đó, đầu trần, mồ hôi chảy thành dòng, vì đoàn của ông Quý Lộc còn bận dùng điểm tâm ở nhà hàng bên kia đồi. Gần mười giờ, ba chiếc xe bóng loáng mới đỗ xịch trước cổng. Ông Quý Lộc bước xuống, chiếc sơ mi trắng tinh như chưa từng quen biết bụi đường. Theo sau ông là bốn người cầm máy quay và một cô gái chuyên lo việc… nhắc mọi người cười. Người dẫn chương trình đọc lời chào: «Tấm lòng vàng của doanh nhân Quý Lộc đã vượt núi cao, vượt suối sâu để đến với các em!». Thật ra ông chỉ vượt một con dốc trải nhựa, nhưng một tấm lòng vàng thì ai lại đi đếm cây số. Mỗi em nhận một chiếc cặp sách và một thùng mì. Việc trao quà phải làm lại ba lần: lần đầu ông Quý Lộc chưa kịp cười, lần sau thì nắng loá vào ống kính. Phát biểu xong, ông nói với phóng viên rằng ông làm việc thiện không cần ai biết đến, rồi quay sang hỏi nhỏ cô trợ lí xem buổi phát trực tiếp đã được bao nhiêu lượt xem. Khi đoàn xe đã khuất, một cậu bé lớp ba ôm thùng quà, ngước lên hỏi cô giáo:\n– Cô ơi, chụp ảnh xong rồi, chúng con về được chưa ạ?" },
@@ -298,7 +298,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-gk1-de2": {
-    note: "Giữa học kì I (Bài 1–2), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu hai đoạn văn theo lối tiểu thuyết và hai bài thơ ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Trường kiểm tra cả Bài 3 (văn bản nghị luận, lỗi logic, lỗi câu mơ hồ) thì ôn thêm đề cuối kì I.",
+    note: "Ngữ văn 12 tập một, Bài 1–2: đọc hiểu tiểu thuyết, thơ; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường kiểm tra cả Bài 3 (văn bản nghị luận, lỗi logic, lỗi câu mơ hồ) thì ôn thêm đề cuối kì I.",
     passages: {
       "bua-com-thu-bay": { title: "Bữa cơm chiều thứ bảy (người soạn viết theo lối tiểu thuyết)", text: "Anh Tuấn báo tin đúng lúc mẹ vừa bưng nồi canh cua lên mâm: anh đã nộp đơn nghỉ việc ở ngân hàng, tháng sau về quê thuê lại hai sào ruộng của ông Cả để trồng nấm. Bố tôi đặt bát xuống, chậm rãi:\n– Nhất nghệ tinh, nhất thân vinh. Anh học bốn năm kinh tế để về làm nấm à?\n– Bố ơi, con đã lo đủ cả. Đầu ra con kết nối được với hai chuỗi cửa hàng rau sạch, vốn ban đầu con tính rồi, năm thứ hai là hoà vốn.\nChú Thành, em bố, đang gắp miếng chả, bật cười:\n– «Kết nối», «đầu ra», nghe như đọc báo! Ăn nói thế, người làng lại bảo nhà này nuôi con thành ông trên tỉnh về.\nMẹ không nói gì, chỉ gắp thêm cho anh miếng cá. Đến lần thứ ba thì tôi thấy tay mẹ run. Tôi mười bốn tuổi, ngồi giữa bố và anh, hiểu được chừng một nửa những gì người lớn nói. Tôi chỉ biết từ hôm anh đi làm ngân hàng, tối nào anh cũng về muộn, mắt đỏ quạch, có hôm ngồi ăn mà ngủ gục bên mâm. Còn bố, bố dạy học ba mươi năm, đôi giày da đã dán lại đế bốn lần. Bố hay nói: «Cái nghề nó nuôi cái nết.»\nCơm xong, bố ra hiên pha trà, ấm này nguội lại pha ấm khác. Anh tôi rửa bát, rửa rất lâu. Còn tôi nằm trên gác, nghe dưới nhà hai người đàn ông cùng im lặng, và không biết mình nên đứng về phía ai." },
       "hieu-cam-do": { title: "Hiệu cầm đồ sau mùa lũ (người soạn viết theo lối tiểu thuyết)", text: "Nước rút được ba hôm thì hiệu cầm đồ Phúc Thịnh ở đầu phố chợ đông khách hơn cả ngày phiên. Người ta mang đến đủ thứ: chiếc nồi đồng, đôi hoa tai bạc, cái áo the đã sờn cổ. Ông Phúc ngồi sau quầy gỗ có song sắt, cặp kính trễ xuống mũi, tay lật cuốn sổ ghi bằng mực tím. Gần trưa, một bà cụ ôm cái bọc vải đứng nép ở cửa rất lâu mới dám bước vào. Trong bọc là một chiếc chăn bông cũ, vá mười mấy miếng, góc nào cũng thâm vết bùn.\n– Ông cho tôi cầm năm hào, ra Giêng tôi chuộc. Lũ cuốn mất cả thóc giống, nhà tôi còn ba đứa cháu…\nÔng Phúc giũ chiếc chăn ra, nghe mùi ẩm mốc xộc lên. Ông chợt nhớ đến mẹ mình, cũng từng ôm một bọc vải như thế đi khắp các phố chợ trong năm đói nào. Ông đã định nói «thôi thì năm hào». Nhưng mắt ông lại rơi xuống cuốn sổ: tháng này hiệu đã cho cầm quá nhiều, mà chăn bông qua mùa lũ thì bán lại chẳng ai mua.\n– Ba hào. Lấy thì lấy, không thì thôi, cụ ạ.\nBà cụ đứng lặng một lúc rồi gật đầu. Ông Phúc đếm ba đồng hào, xếp thành một hàng ngay ngắn trên mặt quầy, như thể sự ngay ngắn ấy làm cho món tiền bớt ít đi. Bà cụ đi rồi, ông ghi vào sổ: «Chăn bông cũ, rách, ẩm: ba hào.» Chữ ông vẫn đẹp như mọi ngày. Chỉ có điều suốt buổi chiều hôm ấy, ông cứ ngồi nhìn mãi ra cửa, chỗ lúc trưa bà cụ đã đứng." },
@@ -404,7 +404,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      hai đề cố định có hai kiểu bài Viết của Bài 7 (Đề 1) và Bài 6 (Đề 2), nên đề ngẫu nhiên không có câu Viết riêng. Đề ngẫu nhiên có 2
      câu riêng ở cuối file (Phiên BS12 thêm để chủ đề «Biện pháp làm tăng tính phủ định» có 10 câu cho đề “Ôn chủ đề”). */
   "van12-gk2-de1": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một bài thơ chữ Hán của Hồ Chí Minh, một văn bản nghị luận, một bài viết theo lối phóng sự và một đoạn hồi kí ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Trường đã học Bài 8 (Dữ liệu trong văn bản thông tin) trước khi kiểm tra thì đối chiếu đề cương của trường.",
+    note: "Ngữ văn 12 tập hai, Bài 6–7: đọc hiểu thơ văn Hồ Chí Minh, văn bản nghị luận, phóng sự, hồi kí; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường đã học Bài 8 (Dữ liệu trong văn bản thông tin) thì xem đề cương của trường.",
     passages: {
       "tau-lo": {
         title: "Tẩu lộ (Đi đường) – thơ chữ Hán của Hồ Chí Minh, tập «Nhật kí trong tù» (dịch nghĩa: người soạn; dịch thơ: Nam Trân)",
@@ -511,7 +511,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-gk2-de2": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một bài thơ chữ Hán của Hồ Chí Minh, một văn bản nghị luận, một bài viết theo lối phóng sự và một đoạn hồi kí ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Trường đã học Bài 8 (Dữ liệu trong văn bản thông tin) trước khi kiểm tra thì đối chiếu đề cương của trường.",
+    note: "Ngữ văn 12 tập hai, Bài 6–7: đọc hiểu thơ văn Hồ Chí Minh, văn bản nghị luận, phóng sự, hồi kí; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường đã học Bài 8 (Dữ liệu trong văn bản thông tin) thì xem đề cương của trường.",
     passages: {
       "tao-giai": {
         title: "Tảo giải (Giải đi sớm) – thơ chữ Hán của Hồ Chí Minh, tập «Nhật kí trong tù» (dịch nghĩa: người soạn)",
@@ -639,7 +639,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đã làm hết các đoạn), 4 câu Tôn trọng và bảo vệ quyền sở hữu trí tuệ (cách nhìn việc mượn ý thời trung đại, cước chú, lúc phát
      sinh quyền tác giả theo bảng giải thích thuật ngữ tr. 134, ghi nguồn ảnh), 2 câu Giữ gìn và phát triển tiếng Việt. */
   "van12-ck2-de1": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một văn bản nghị luận, một bài viết theo lối phóng sự, một văn bản thông tin có số liệu và một bài thơ ngoài sách giáo khoa, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9: đọc hiểu văn bản nghị luận, phóng sự, hồi kí, văn bản thông tin có số liệu, thơ, kịch; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     passages: {
       "tieng-cuoi-pa-ri": {
         title: "Tiếng cười từ Pa-ri (văn bản nghị luận người soạn viết)",
@@ -747,7 +747,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-ck2-de2": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một văn bản nghị luận, một đoạn hồi kí, một văn bản thông tin có số liệu và một cảnh kịch ngoài sách giáo khoa, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9: đọc hiểu văn bản nghị luận, phóng sự, hồi kí, văn bản thông tin có số liệu, thơ, kịch; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     passages: {
       "ngon-duoc": {
         title: "Ngọn đuốc và con đường (văn bản nghị luận người soạn viết)",
@@ -854,7 +854,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-ck2-ngau-nhien": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. Có lời giải từng câu. Câu Viết rút từ bốn kiểu bài Viết của Bài 6–9. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Viết", type: "essay", q: "Nhóm học tập của bạn đã làm xong một bài tập dự án: tìm hiểu những con đường, ngôi trường ở địa phương được đặt theo tên danh nhân (họ là ai, có công lao gì, vì sao được chọn để đặt tên). Hãy trình bày kết quả dự án ấy thành một bản báo cáo (khoảng 600 chữ), có bảng hoặc sơ đồ tổng hợp, ảnh minh hoạ và danh mục tài liệu tham khảo.",
         rubric: [
@@ -938,7 +938,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      trữ tình (Ngữ văn 11, Bài 7: tự sự và trữ tình trong tuỳ bút, tản văn). Thuật ngữ về kí theo sách: kí là văn xuôi phi hư cấu;
      tản văn kết hợp tự sự, trữ tình, có thể cả nghị luận, miêu tả (Ngữ văn 11, Bài 7; Ngữ văn 12, Bài 7). Kiểm tra: tests/van12-tn.js. */
   "van12-tn-de1": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình Ngữ văn THPT, trọng tâm lớp 12; văn bản đọc hiểu không có trong sách giáo khoa. Đề làm trong 120 phút. Phần I (4 điểm): đọc hiểu một truyện ngắn. Phần II (6 điểm): viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). Ở đề thật, phần đọc hiểu gồm 5 câu tự luận (hai câu Biết, hai câu Hiểu, một câu Vận dụng, như đề năm 2025, 2026); ở đây app chấm tự động các câu trắc nghiệm, câu điền (3 điểm), còn ba câu tự luận (7 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I (4 điểm) đọc hiểu một truyện ngắn; Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). App chấm câu trắc nghiệm, câu điền (3 điểm), bạn tự chấm ba câu tự luận (7 điểm); ở đề thật, phần đọc hiểu gồm 5 câu tự luận.",
     passages: {
       "lua-nguoi": {
         title: "Đợi lửa nguội (truyện người soạn viết)",
@@ -973,7 +973,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-tn-de2": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình Ngữ văn THPT, trọng tâm lớp 12; văn bản đọc hiểu không có trong sách giáo khoa. Đề làm trong 120 phút. Phần I (4 điểm): đọc hiểu một văn bản nghị luận. Phần II (6 điểm): viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). Ở đề thật, phần đọc hiểu gồm 5 câu tự luận (hai câu Biết, hai câu Hiểu, một câu Vận dụng, như đề năm 2025, 2026); ở đây app chấm tự động các câu trắc nghiệm, câu điền (3 điểm), còn ba câu tự luận (7 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I (4 điểm) đọc hiểu một văn bản nghị luận; Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). App chấm câu trắc nghiệm, câu điền (3 điểm), bạn tự chấm ba câu tự luận (7 điểm); ở đề thật, phần đọc hiểu gồm 5 câu tự luận.",
     passages: {
       "dau-chan": {
         title: "Dấu chân trên xi măng ướt (văn bản người soạn viết)",
@@ -1008,7 +1008,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-tn-de3": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình Ngữ văn THPT, trọng tâm lớp 12; văn bản đọc hiểu không có trong sách giáo khoa. Đề làm trong 120 phút. Phần I (4 điểm): đọc hiểu một bài thơ. Phần II (6 điểm): viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). Ở đề thật, phần đọc hiểu gồm 5 câu tự luận (hai câu Biết, hai câu Hiểu, một câu Vận dụng, như đề năm 2025, 2026); ở đây app chấm tự động các câu trắc nghiệm, câu điền (3 điểm), còn ba câu tự luận (7 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I (4 điểm) đọc hiểu một bài thơ; Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). App chấm câu trắc nghiệm, câu điền (3 điểm), bạn tự chấm ba câu tự luận (7 điểm); ở đề thật, phần đọc hiểu gồm 5 câu tự luận.",
     passages: {
       "hoc-tro": {
         title: "Học trò bảy mươi (thơ người soạn viết)",
@@ -1043,7 +1043,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-tn-de4": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình Ngữ văn THPT, trọng tâm lớp 12; văn bản đọc hiểu không có trong sách giáo khoa. Đề làm trong 120 phút. Phần I (4 điểm): đọc hiểu một văn bản thông tin. Phần II (6 điểm): viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). Ở đề thật, phần đọc hiểu gồm 5 câu tự luận (hai câu Biết, hai câu Hiểu, một câu Vận dụng, như đề năm 2025, 2026); ở đây app chấm tự động các câu trắc nghiệm, câu điền (3 điểm), còn ba câu tự luận (7 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I (4 điểm) đọc hiểu một văn bản thông tin; Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). App chấm câu trắc nghiệm, câu điền (3 điểm), bạn tự chấm ba câu tự luận (7 điểm); ở đề thật, phần đọc hiểu gồm 5 câu tự luận.",
     passages: {
       "sua-do": {
         title: "Sửa thay vì vứt (văn bản người soạn viết; nhân vật, số liệu là hư cấu)",
@@ -1078,7 +1078,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-tn-de5": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình Ngữ văn THPT, trọng tâm lớp 12; văn bản đọc hiểu không có trong sách giáo khoa. Đề làm trong 120 phút. Phần I (4 điểm): đọc hiểu một bài kí (tản văn). Phần II (6 điểm): viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). Ở đề thật, phần đọc hiểu gồm 5 câu tự luận (hai câu Biết, hai câu Hiểu, một câu Vận dụng, như đề năm 2025, 2026); ở đây phần đọc hiểu cũng có 5 câu, điểm từng câu như đề thật: app chấm tự động câu điền, câu trắc nghiệm và hai câu đúng/sai (3 điểm), còn ba câu tự luận (7 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I (4 điểm) đọc hiểu một bài kí (tản văn); Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm). App chấm câu trắc nghiệm, câu điền, câu đúng/sai (3 điểm), bạn tự chấm ba câu tự luận (7 điểm); ở đề thật, phần đọc hiểu gồm 5 câu tự luận.",
     passages: {
       "rua-bat": {
         title: "Mùa hè rửa bát (kí người soạn viết)",
@@ -1111,7 +1111,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van12-gk2-ngau-nhien": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. Có lời giải từng câu. Trường đã học sang Bài 8 thì đối chiếu đề cương của trường.",
+    note: "Ngữ văn 12 tập hai, Bài 6–7. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường đã học sang Bài 8 thì xem đề cương của trường.",
     questions: [
       { topic: "Biện pháp làm tăng tính phủ định", type: "mc", q: "Trong câu «Sự giàu có về vật chất chưa từng bảo đảm cho ai một cuộc sống hạnh phúc.», từ ngữ nào mang nghĩa phủ định, làm cho lời bác bỏ thêm dứt khoát?",
         o: ["«chưa từng»", "«giàu có»", "«bảo đảm»", "«hạnh phúc»"],

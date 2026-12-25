@@ -5,7 +5,8 @@
      (gopTen, một lượt từ trái sang phải, chọn tên dài nhất), gộp nguyên âm (chữ OCR hay đọc sai dấu, sai nguyên âm);
    - chuỗi k từ và tra nhanh một tập chuỗi trong nhiều nguồn (lọc theo hai từ đầu);
    - sách ở ../OnUp-Book: danh sách cuốn, mục lục trong README (trang in → bài), trang của chữ OCR; chữ đã bỏ dấu của từng trang
-     lưu đệm ở thư mục tạm của máy, nên lần chạy sau đọc lại trong vài giây.
+     lưu đệm ở thư mục tạm của máy, nên lần chạy sau đọc lại trong vài giây;
+   - soát lời dặn (note) của đề: soatLoiDan, dùng ở tests/kiem-tra-de.js và tests/soat-nhap.js.
    Chỉ dùng node, không cần trình duyệt. */
 "use strict";
 const fs = require("fs");
@@ -391,8 +392,32 @@ function docNhap(file) {
   });
 }
 
+/* ---------- lời dặn (note) ----------
+   Lời dặn viết cho con và bố mẹ (Phiên 9ac, L56; ý “Lời dặn” ở Quy định chung, mục 7 của docs/KE-HOACH-NOI-DUNG.md): một đến ba câu về phạm
+   vi và điều cần biết. soatLoiDan(note) → danh sách lời báo lỗi: thuật ngữ, chữ dặn người làm đề, câu app đã hiện ở dòng tóm tắt của màn mở
+   đề, câu đếm số câu từng mức (số viết bằng chữ số hay bằng chữ; “10 câu mức Biết”, “hai câu Hiểu”, “10 Biết, 8 Hiểu”, “10 easy”), hơn ba
+   câu. Chữ trong ngoặc “…” không tính khi đếm câu (tên chủ đề có thể có dấu chấm). Lời dặn trống thì không báo. */
+const LOI_DAN_CAM = [
+  [/ma trận/iu, "thuật ngữ"],
+  [/cấu trúc đề/iu, "thuật ngữ (viết “Đề gồm …”)"],
+  [/ghi gọn|ghi theo tên (?:bài|chương|chủ đề)/iu, "chữ dặn người làm đề"],
+  [/có lời giải từng câu|every question has an explanation/iu, "câu app đã hiện ở dòng tóm tắt"],
+  [/(?:\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười) câu (?:Nhận biết|Biết|Thông hiểu|Hiểu|Vận dụng)(?!\p{L})/u, "số câu từng mức"],
+  [/câu (?:ở )?mức (?:độ )?(?:nhận biết|biết|thông hiểu|hiểu|vận dụng)/iu, "số câu từng mức"],
+  [/\d+ Biết, \d+ Hiểu/u, "số câu từng mức"],
+  [/\d+ (?:easy|medium|hard|know|understand|apply)\b/iu, "số câu từng mức"],
+];
+function soatLoiDan(note) {
+  const s = String(note == null ? "" : note).normalize("NFC").replace(/\s+/g, " ").trim();
+  if (!s) return [];
+  const ra = LOI_DAN_CAM.map(([re, ten]) => [re.exec(s), ten]).filter(([m]) => m).map(([m, ten]) => `lời dặn có “${m[0]}”: ${ten}`);
+  const cau = s.replace(/“[^”]*”/g, "“”").split(/(?<=[.!?]) /).length;
+  if (cau > 3) ra.push(`lời dặn có ${cau} câu, cần một đến ba câu`);
+  return ra;
+}
+
 module.exports = {
-  ROOT, BOOK, DEM, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
+  ROOT, BOOK, DEM, soatLoiDan, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
   truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
   coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, dongTrung, tongMaTran, docNhap,
 };

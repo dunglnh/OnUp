@@ -13,7 +13,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tiêu, lập kế hoạch vào một trường hợp là Vận dụng. tests/lsdl-gdcd8-ck1.js kiểm tra ma trận, câu tình huống, dò lộ đáp án và so với chữ
      của sách. */
   "gdcd8-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối học kì I: Bài 1–6 (truyền thống dân tộc; các dân tộc và nền văn hoá trên thế giới; lao động cần cù, sáng tạo; lẽ phải; môi trường và tài nguyên; mục tiêu cá nhân), nhiều câu hơn ở Bài 4–6. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường dạy cả Bài 7 (Phòng, chống bạo lực gia đình) ở học kì I thì đề của trường có thêm bài đó, phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Giáo dục công dân 8, Bài 1–6: truyền thống dân tộc; đa dạng dân tộc; lao động cần cù, sáng tạo; bảo vệ lẽ phải; bảo vệ môi trường và tài nguyên; xác định mục tiêu cá nhân. Có nhiều câu tình huống. Trường dạy cả Bài 7 (Phòng, chống bạo lực gia đình) ở học kì I thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Tự hào về truyền thống dân tộc Việt Nam", type: "mc", q: "Câu tục ngữ nào dưới đây nói về truyền thống tôn sư trọng đạo của dân tộc ta?",
         o: ["Không thầy đố mày làm nên", "Đói cho sạch, rách cho thơm", "Thương người như thể thương thân", "Tốt gỗ hơn tốt nước sơn"],
@@ -96,7 +96,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd8-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối học kì I: Bài 1–6 (truyền thống dân tộc; các dân tộc và nền văn hoá trên thế giới; lao động cần cù, sáng tạo; lẽ phải; môi trường và tài nguyên; mục tiêu cá nhân), nhiều câu hơn ở Bài 4–6. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường dạy cả Bài 7 (Phòng, chống bạo lực gia đình) ở học kì I thì đề của trường có thêm bài đó, phụ huynh đối chiếu với đề cương của trường. Có lời giải từng câu.",
+    note: "Giáo dục công dân 8, Bài 1–6: truyền thống dân tộc; đa dạng dân tộc; lao động cần cù, sáng tạo; bảo vệ lẽ phải; bảo vệ môi trường và tài nguyên; xác định mục tiêu cá nhân. Có nhiều câu tình huống. Trường dạy cả Bài 7 (Phòng, chống bạo lực gia đình) ở học kì I thì ôn thêm đề giữa kì II và xem đề cương của trường.",
     questions: [
       { topic: "Tự hào về truyền thống dân tộc Việt Nam", type: "mc", q: "Lớp 8A tổ chức tuần lễ “Quê hương em”. Việc làm của bạn nào dưới đây thể hiện sự trân trọng truyền thống quê hương?",
         o: ["Phong sưu tầm dân ca quê mình rồi giới thiệu với cả lớp", "Thu Trang cho rằng đồ dùng chỉ đẹp khi là hàng ngoại nhập", "Minh Tâm ngáp dài, bỏ đi khi ông kể chuyện làng ngày xưa", "Gia Hân ngại mặc áo dài vì sợ các bạn chê là lỗi thời"],
@@ -188,7 +188,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      hơn một nửa kho. tests/lsdl-gdcd8-gk2.js kiểm tra ma trận, tính lại số tiền, các bước lập kế hoạch chi tiêu, câu tình huống, tên luật,
      dò lộ đáp án và so với chữ của sách. */
   "gdcd8-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì II: Bài 7 (Phòng, chống bạo lực gia đình) và Bài 8 (Lập kế hoạch chi tiêu). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống; câu về luật ghi theo Luật Phòng, chống bạo lực gia đình năm 2022. Trường kiểm tra cả Bài 9 (phòng ngừa tai nạn do vũ khí, cháy nổ, chất độc hại) thì ôn thêm trong sách, phụ huynh đối chiếu với đề cương của trường.",
+    note: "Giáo dục công dân 8, Bài 7 (Phòng, chống bạo lực gia đình) và Bài 8 (Lập kế hoạch chi tiêu). Có nhiều câu tình huống; câu về luật theo Luật Phòng, chống bạo lực gia đình năm 2022. Trường kiểm tra cả Bài 9 (phòng ngừa tai nạn do vũ khí, cháy, nổ, chất độc hại) thì ôn thêm đề cuối năm và xem đề cương của trường.",
     questions: [
       { topic: "Phòng, chống bạo lực gia đình", type: "mc", q: "Mỗi lần thua lỗ trong việc làm ăn, chú Tùng lại trút giận bằng cách đánh đập vợ con. Hành vi của chú Tùng thuộc hình thức bạo lực gia đình nào?",
         o: ["Bạo lực về thể chất", "Bạo lực về kinh tế", "Bạo lực về tình dục", "Bạo lực học đường"],
@@ -269,7 +269,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd8-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì II: Bài 7 (Phòng, chống bạo lực gia đình) và Bài 8 (Lập kế hoạch chi tiêu). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống; câu về luật ghi theo Luật Phòng, chống bạo lực gia đình năm 2022. Trường kiểm tra cả Bài 9 (phòng ngừa tai nạn do vũ khí, cháy nổ, chất độc hại) thì ôn thêm trong sách, phụ huynh đối chiếu với đề cương của trường.",
+    note: "Giáo dục công dân 8, Bài 7 (Phòng, chống bạo lực gia đình) và Bài 8 (Lập kế hoạch chi tiêu). Có nhiều câu tình huống; câu về luật theo Luật Phòng, chống bạo lực gia đình năm 2022. Trường kiểm tra cả Bài 9 (phòng ngừa tai nạn do vũ khí, cháy, nổ, chất độc hại) thì ôn thêm đề cuối năm và xem đề cương của trường.",
     questions: [
       { topic: "Phòng, chống bạo lực gia đình", type: "mc", q: "Trong các trường hợp sau, trường hợp nào là bạo lực về kinh tế trong gia đình?",
         o: ["Ép vợ nghỉ việc rồi giữ hết tiền, không cho vợ chi tiêu", "Cùng vợ bàn bạc trước khi mua sắm đồ dùng đắt tiền", "Nhờ con trông giúp cửa hàng của gia đình vào những ngày cuối tuần", "Gửi tiền tiết kiệm của gia đình vào ngân hàng"],
@@ -359,7 +359,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      gấp đôi số câu ô đó rút. Câu tình huống (kể việc làm, lời nói của một người cụ thể) chiếm hơn một nửa kho. tests/lsdl-gdcd8-ck2.js kiểm tra ma
      trận, tính lại giờ làm việc, số tiền, câu tình huống, tên luật, dò lộ đáp án và so với chữ của sách. */
   "gdcd8-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối năm học: ôn Bài 7 (bạo lực gia đình), Bài 8 (kế hoạch chi tiêu); trọng tâm Bài 9 (tai nạn do vũ khí, cháy, nổ, chất độc hại) và Bài 10 (quyền, nghĩa vụ lao động). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Tên luật ghi như sách in năm 2026 (Bài 9: các luật năm 2024, 2025; Bài 10: Bộ luật Lao động năm 2019, Hiến pháp năm 2013 sửa đổi, bổ sung năm 2025). Phạm vi của trường có thể khác, phụ huynh đối chiếu với đề cương của trường.",
+    note: "Giáo dục công dân 8: ôn Bài 7–8 (bạo lực gia đình, kế hoạch chi tiêu), trọng tâm Bài 9 (tai nạn do vũ khí, cháy, nổ, chất độc hại) và Bài 10 (quyền, nghĩa vụ lao động). Câu về luật theo sách in năm 2026: các luật năm 2024, 2025, Bộ luật Lao động năm 2019, Hiến pháp năm 2013 sửa đổi, bổ sung năm 2025. Trường kiểm tra khác thì xem đề cương của trường.",
     questions: [
       { topic: "Phòng, chống bạo lực gia đình", type: "mc", q: "Giận vợ, chú Thắng đập vỡ chiếc điện thoại riêng mà vợ mới mua. Theo Luật Phòng, chống bạo lực gia đình năm 2022, việc làm của chú Thắng có bị coi là bạo lực gia đình không?",
         o: ["Có, vì chú đã huỷ hoại tài sản riêng của vợ", "Không, vì chú không hề đánh đập hay chửi mắng vợ", "Không, vì đó chỉ là chuyện riêng của hai vợ chồng", "Có, nhưng chỉ khi chiếc điện thoại có giá rất đắt"],
@@ -441,7 +441,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd8-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), cuối năm học: ôn Bài 7 (bạo lực gia đình), Bài 8 (kế hoạch chi tiêu); trọng tâm Bài 9 (tai nạn do vũ khí, cháy, nổ, chất độc hại) và Bài 10 (quyền, nghĩa vụ lao động). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Tên luật ghi như sách in năm 2026 (Bài 9: các luật năm 2024, 2025; Bài 10: Bộ luật Lao động năm 2019, Hiến pháp năm 2013 sửa đổi, bổ sung năm 2025). Phạm vi của trường có thể khác, phụ huynh đối chiếu với đề cương của trường.",
+    note: "Giáo dục công dân 8: ôn Bài 7–8 (bạo lực gia đình, kế hoạch chi tiêu), trọng tâm Bài 9 (tai nạn do vũ khí, cháy, nổ, chất độc hại) và Bài 10 (quyền, nghĩa vụ lao động). Câu về luật theo sách in năm 2026: các luật năm 2024, 2025, Bộ luật Lao động năm 2019, Hiến pháp năm 2013 sửa đổi, bổ sung năm 2025. Trường kiểm tra khác thì xem đề cương của trường.",
     questions: [
       { topic: "Phòng, chống bạo lực gia đình", type: "mc", q: "Trong các việc bà Tư làm với đứa cháu nội dưới đây, việc nào là bạo lực gia đình?",
         o: ["Bắt cháu nhịn ăn, đứng ngoài nắng vì làm vỡ bát", "Nhắc cháu rửa tay thật sạch trước khi ăn cơm", "Dạy cháu cách gấp quần áo sao cho gọn gàng", "Hướng dẫn cháu tưới rau ngoài vườn vào mỗi chiều"],
@@ -528,7 +528,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nên không ghi vào file này; ma trận ở data/banks/index.js). Mỗi đề 25 câu: Bài 1, Bài 2 mỗi bài 8 câu, Bài 3 9 câu; 10 câu Biết, 8 câu
      Hiểu, 7 câu Vận dụng; từ một nửa kho là câu tình huống. Chữ chủ đề như kho cuối kì I. tests/lsdl-gdcd8-gk1.js kiểm tra. */
   "gdcd8-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì I: Bài 1 (truyền thống dân tộc) 8 câu, Bài 2 (đa dạng dân tộc) 8 câu, Bài 3 (cần cù, sáng tạo) 9 câu. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường kiểm tra cả Bài 4 (Bảo vệ lẽ phải) thì ôn thêm đề cuối kì I.",
+    note: "Giáo dục công dân 8, Bài 1–3: truyền thống dân tộc; đa dạng dân tộc; lao động cần cù, sáng tạo. Có nhiều câu tình huống. Trường kiểm tra cả Bài 4 (Bảo vệ lẽ phải) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tự hào về truyền thống dân tộc Việt Nam", type: "mc", q: "Truyền thống dân tộc được hiểu là gì?",
         o: ["Điều tốt đẹp hình thành qua lịch sử, lưu truyền qua bao đời", "Những thói quen mới xuất hiện trong vài năm gần đây", "Đồ vật cổ được cất giữ cẩn thận trong viện bảo tàng", "Quy định mới do chính quyền đặt ra trong năm vừa qua"],
@@ -610,7 +610,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "gdcd8-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), giữa học kì I: Bài 1 (truyền thống dân tộc) 8 câu, Bài 2 (đa dạng dân tộc) 8 câu, Bài 3 (cần cù, sáng tạo) 9 câu. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, nhiều câu xử lí tình huống. Trường kiểm tra cả Bài 4 (Bảo vệ lẽ phải) thì ôn thêm đề cuối kì I.",
+    note: "Giáo dục công dân 8, Bài 1–3: truyền thống dân tộc; đa dạng dân tộc; lao động cần cù, sáng tạo. Có nhiều câu tình huống. Trường kiểm tra cả Bài 4 (Bảo vệ lẽ phải) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tự hào về truyền thống dân tộc Việt Nam", type: "mc", q: "Những truyền thống tốt đẹp mà cha ông để lại có giá trị gì với mỗi người?",
         o: ["Là chỗ dựa tinh thần, tiếp thêm nghị lực cho con người", "Chỉ là chuyện của người xưa, không còn hợp với ngày hôm nay", "Khiến mỗi người ngại tiếp thu những điều mới mẻ", "Chỉ cần thiết với những người sống ở nông thôn"],

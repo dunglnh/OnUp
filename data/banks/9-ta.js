@@ -17,7 +17,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tests/ta9-gk1.js). Kho cuối kì I (ta9-ck1-*) có cùng chủ đề, nên đề “Ôn chủ đề” rút chung câu của hai kho: đáp án không trùng đáp án
      câu cùng chủ đề của kho đó (từ để hỏi what, how, where; động từ khuyết thiếu should, can, might; cụm động từ, từ vựng của kho đó). */
   "ta9-gk1-de1": {
-    note: "Global Success 9, Units 1–3 (Review 1): Local Community, City Life, Healthy Living for Teens. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation.",
+    note: "Global Success 9, Units 1–3 (Review 1): Local Community, City Life, Healthy Living for Teens. No listening: the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "repair-corner": {
         title: "Read the text. Then answer the questions.",
@@ -53,7 +53,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta9-gk1-de2": {
-    note: "Global Success 9, Units 1–3 (Review 1): Local Community, City Life, Healthy Living for Teens. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation.",
+    note: "Global Success 9, Units 1–3 (Review 1): Local Community, City Life, Healthy Living for Teens. No listening: the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "new-metro": {
         title: "Read the text. Then answer the questions.",
@@ -89,7 +89,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta9-gk1-ngau-nhien": {
-    note: "Global Success 9, Units 1–3, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. No listening. Every question has an explanation.",
+    note: "Global Success 9, Units 1–3, like Test 1 and Test 2. No listening.",
     passages: {
       "phone-free-week": {
         title: "Read the text. Then answer the questions.",
@@ -146,7 +146,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      động từ và câu Vận dụng cùng thì nhưng khác động từ, Unit 6 (chỉ có một điểm ngữ pháp) câu Hiểu và câu Vận dụng cùng là dạng
      động từ sau một động từ nhưng khác động từ (enjoy / suggest, hope / decide, avoid / agree). */
   "ta9-ck1-de1": {
-    note: "Global Success 9, Units 1–6 (Review 1, 2): Local Community, City Life, Healthy Living for Teens, Remembering the Past, Our Experiences, Vietnamese Lifestyle: Then and Now. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 9, Units 1–6 (Review 1, 2): Local Community, City Life, Healthy Living for Teens, Remembering the Past, Our Experiences, Vietnamese Lifestyle: Then and Now. No listening: the questions cover pronunciation, vocabulary, grammar and reading. Some Grade 9 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "street-library": {
         title: "Read the text. Then answer the questions.",
@@ -183,7 +183,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N9-ck1-ta): cùng Units 1–6, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta9-ck1-de2": {
-    note: "Global Success 9, Units 1–6 (Review 1, 2): Local Community, City Life, Healthy Living for Teens, Remembering the Past, Our Experiences, Vietnamese Lifestyle: Then and Now. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 9, Units 1–6 (Review 1, 2): Local Community, City Life, Healthy Living for Teens, Remembering the Past, Our Experiences, Vietnamese Lifestyle: Then and Now. No listening: the questions cover pronunciation, vocabulary, grammar and reading. Some Grade 9 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "homestay": {
         title: "Read the text. Then answer the questions.",
@@ -219,7 +219,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta9-ck1-ngau-nhien": {
-    note: "Global Success 9, Units 1–6, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 9, Units 1–6, like Test 1 and Test 2. No listening. Some Grade 9 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "car-free": {
         title: "Read the text. Then answer the questions.",
@@ -272,7 +272,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      pháp là Vận dụng. Unit 8 chỉ hỏi ngữ pháp ở ô Biết (đáp án là một từ who, which, whose), các câu khác của Unit 8 không có ba từ đó
      để không ghi sẵn đáp án; mệnh đề quan hệ của Unit 9 ở ô Hiểu, Vận dụng, đáp án là câu hay phần câu, không có whose. */
   "ta9-gk2-de1": {
-    note: "Global Success 9, Units 7–9 (Review 3): Natural Wonders of the World, Tourism, World Englishes, with two questions reviewing Units 1–6. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation.",
+    note: "Global Success 9, Units 7–9 (Review 3): Natural Wonders of the World, Tourism, World Englishes, with two questions reviewing Units 1–6. No listening: the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "giants-causeway": {
         title: "Read the text. Then answer the questions.",
@@ -309,7 +309,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N9-gk2-ta): cùng Units 7–9, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta9-gk2-de2": {
-    note: "Global Success 9, Units 7–9 (Review 3): Natural Wonders of the World, Tourism, World Englishes, with two questions reviewing Units 1–6. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation.",
+    note: "Global Success 9, Units 7–9 (Review 3): Natural Wonders of the World, Tourism, World Englishes, with two questions reviewing Units 1–6. No listening: the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "science-camp": {
         title: "Read the text. Then answer the questions.",
@@ -345,7 +345,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta9-gk2-ngau-nhien": {
-    note: "Global Success 9, Units 7–9, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. No listening. Every question has an explanation.",
+    note: "Global Success 9, Units 7–9, like Test 1 and Test 2. No listening.",
     passages: {
       "food-tour": {
         title: "Read the text. Then answer the questions.",
@@ -414,7 +414,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      12 rút 2 câu nên chỉ có từ vựng, các câu khác của Unit 12 không có so, such. Unit 7–9 viết khác kho giữa kì II (từ khác, bối cảnh
      khác; Unit 8 chỉ hỏi từ vựng). */
   "ta9-ck2-de1": {
-    note: "Global Success 9, Units 7–12 (Review 3, 4): Natural Wonders of the World, Tourism, World Englishes, Planet Earth, Electronic Devices, Career Choices, with more questions on Units 10–12. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 9, Units 7–12 (Review 3, 4): Natural Wonders of the World, Tourism, World Englishes, Planet Earth, Electronic Devices, Career Choices, with more questions on Units 10–12. No listening: the questions cover pronunciation, vocabulary, grammar and reading. Some Grade 9 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "mangrove-trip": {
         title: "Read the text. Then answer the questions.",
@@ -451,7 +451,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N9-ck2-ta): cùng Units 7–12, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta9-ck2-de2": {
-    note: "Global Success 9, Units 7–12 (Review 3, 4): Natural Wonders of the World, Tourism, World Englishes, Planet Earth, Electronic Devices, Career Choices, with more questions on Units 10–12. Pronunciation, vocabulary, grammar and reading. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 9, Units 7–12 (Review 3, 4): Natural Wonders of the World, Tourism, World Englishes, Planet Earth, Electronic Devices, Career Choices, with more questions on Units 10–12. No listening: the questions cover pronunciation, vocabulary, grammar and reading. Some Grade 9 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "tuan-electrician": {
         title: "Read the text. Then answer the questions.",
@@ -489,7 +489,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Đề ngẫu nhiên (Phiên N9-ck2-ta): 25 câu riêng chia như một đề thứ ba (1 đoạn đọc), cùng hai đề cố định làm kho 75 câu; Phiên
      BS9-nho thêm 1 câu Unit 11 cuối (kho 76 câu) để chủ đề có 10 câu cho đề “Ôn chủ đề”. */
   "ta9-ck2-ngau-nhien": {
-    note: "Global Success 9, Units 7–12, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 9 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 9, Units 7–12, like Test 1 and Test 2, with more questions on Units 10–12. No listening. Some Grade 9 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "old-phones": {
         title: "Read the text. Then answer the questions.",

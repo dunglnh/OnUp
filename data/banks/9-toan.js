@@ -5,7 +5,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; đại số 17 câu, hình học 8 câu) và 50 câu riêng của đề ngẫu nhiên.
      Câu tự soạn; đáp án tính lại bằng tests/toan9-gk1.js. */
   "toan9-gk1-de1": {
-    note: "Nửa đầu học kì I (sách Kết nối tri thức, Toán 9 tập một): phương trình và hệ hai phương trình bậc nhất hai ẩn, giải bài toán bằng cách lập hệ phương trình (Bài 1–3); phương trình quy về phương trình bậc nhất một ẩn, bất đẳng thức, bất phương trình bậc nhất một ẩn (Bài 4–6); tỉ số lượng giác của góc nhọn, hệ thức giữa cạnh và góc trong tam giác vuông (Bài 11–12). Đây là phạm vi của trường dạy song song đại số và hình học; trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Toán 9 tập một, Bài 1–6 và Bài 11–12: hệ hai phương trình bậc nhất hai ẩn, giải bài toán bằng cách lập hệ phương trình; phương trình, bất phương trình bậc nhất một ẩn; tỉ số lượng giác của góc nhọn, hệ thức giữa cạnh và góc trong tam giác vuông. Trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Phương trình và hệ hai phương trình bậc nhất hai ẩn", type: "tf4", q: "Xét các hệ phương trình trong từng ý dưới đây. Mỗi ý sau đúng hay sai?", o: ["Hệ {x − 3y = 2; 0x + 5y = 1} là hệ hai phương trình bậc nhất hai ẩn", "Hệ {x² + y = 2; x − y = 1} là hệ hai phương trình bậc nhất hai ẩn", "Hệ {2x + y = 3; 0x + 0y = 4} là hệ hai phương trình bậc nhất hai ẩn", "Hệ {4x = 1; 3x + 2y = 0} là hệ hai phương trình bậc nhất hai ẩn"], a: [true, false, false, true],
         x: "Mỗi phương trình của hệ phải có dạng ax + by = c với a, b không đồng thời bằng 0. Hệ thứ nhất đúng (0x + 5y = 1 có hệ số của y là 5). Hệ thứ hai có hạng tử x² nên không phải. Hệ thứ ba có 0x + 0y = 4, hai hệ số của ẩn đều bằng 0, nên không phải. Hệ thứ tư đúng: 4x = 1 chính là 4x + 0y = 1.", lv: 1 },
@@ -64,7 +64,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ],
   },
   "toan9-gk1-de2": {
-    note: "Nửa đầu học kì I (sách Kết nối tri thức, Toán 9 tập một): phương trình và hệ hai phương trình bậc nhất hai ẩn, giải bài toán bằng cách lập hệ phương trình (Bài 1–3); phương trình quy về phương trình bậc nhất một ẩn, bất đẳng thức, bất phương trình bậc nhất một ẩn (Bài 4–6); tỉ số lượng giác của góc nhọn, hệ thức giữa cạnh và góc trong tam giác vuông (Bài 11–12). Đây là phạm vi của trường dạy song song đại số và hình học; trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Toán 9 tập một, Bài 1–6 và Bài 11–12: hệ hai phương trình bậc nhất hai ẩn, giải bài toán bằng cách lập hệ phương trình; phương trình, bất phương trình bậc nhất một ẩn; tỉ số lượng giác của góc nhọn, hệ thức giữa cạnh và góc trong tam giác vuông. Trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Phương trình và hệ hai phương trình bậc nhất hai ẩn", type: "tf4", q: "Cho phương trình 3x − 2y = 6. Mỗi ý sau đúng hay sai?", o: ["Hệ số của y trong phương trình là 2", "Cặp số (2; 0) là một nghiệm của phương trình", "Cặp số (0; 3) là một nghiệm của phương trình", "Điểm (4; 3) thuộc đường thẳng 3x − 2y = 6"], a: [false, true, false, true],
         x: "Phương trình có dạng ax + by = c với a = 3, b = −2, c = 6, nên hệ số của y là −2. Thay (2; 0): 3 · 2 − 2 · 0 = 6, đúng. Thay (0; 3): vế trái là 3 · 0 − 2 · 3, một số âm, nên khác 6. Thay (4; 3): 3 · 4 − 2 · 3 = 6, nên điểm (4; 3) thuộc đường thẳng 3x − 2y = 6.", lv: 1 },
@@ -121,7 +121,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ],
   },
   "toan9-gk1-ngau-nhien": {
-    note: "Bài 1–6 và Bài 11–12 (sách Kết nối tri thức, Toán 9 tập một). Trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Toán 9 tập một, Bài 1–6 và Bài 11–12. Trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Phương trình và hệ hai phương trình bậc nhất hai ẩn", type: "mc", q: "Trong các cặp số dưới đây, cặp nào là nghiệm của hệ phương trình {2x + y = 7; x − y = −1}?", o: ["(2; 3)", "(3; 1)", "(1; 2)", "(3; 2)"],
         x: "Thay (2; 3): 2 · 2 + 3 = 7 và 2 − 3 = −1, cả hai phương trình đều được khẳng định đúng. Cặp (3; 1) chỉ thoả mãn phương trình thứ nhất (3 − 1 = 2 ≠ −1), cặp (1; 2) chỉ thoả mãn phương trình thứ hai (2 · 1 + 2 = 4 ≠ 7), cặp (3; 2) không thoả mãn phương trình nào.", lv: 1 },
@@ -233,7 +233,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; đại số 14 câu, hình học 11 câu) và 50 câu riêng của đề ngẫu nhiên.
      Câu tự soạn; đáp án tính lại bằng tests/toan9-ck1.js. */
   "toan9-ck1-de1": {
-    note: "Học kì I (Bài 1–17, sách Kết nối tri thức, Toán 9 tập một): hệ hai phương trình bậc nhất hai ẩn; phương trình quy về phương trình bậc nhất một ẩn, bất đẳng thức, bất phương trình bậc nhất một ẩn; căn bậc hai, căn bậc ba; tỉ số lượng giác, hệ thức giữa cạnh và góc trong tam giác vuông; đường tròn, tiếp tuyến, vị trí tương đối của hai đường tròn. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 9 tập một, Bài 1–17: hệ hai phương trình bậc nhất hai ẩn; phương trình, bất phương trình bậc nhất một ẩn; căn bậc hai, căn bậc ba; tỉ số lượng giác của góc nhọn; đường tròn, tiếp tuyến. Một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
       { topic: "Phương trình và hệ hai phương trình bậc nhất hai ẩn", type: "mc", q: "Hệ thức nào dưới đây là phương trình bậc nhất hai ẩn?", o: ["5x − 2y = 4", "x² − y = 4", "0x + 0y = 4", "xy + y = 4"],
         x: "Hệ thức 5x − 2y = 4 có dạng ax + by = c với a = 5, b = −2 (không đồng thời bằng 0). Hai hệ thức x² − y = 4 và xy + y = 4 có hạng tử bậc hai; hệ thức 0x + 0y = 4 có cả hai hệ số a, b bằng 0.", lv: 1 },
@@ -292,7 +292,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-ck1-de2": {
-    note: "Học kì I (Bài 1–17, sách Kết nối tri thức, Toán 9 tập một): hệ hai phương trình bậc nhất hai ẩn; phương trình quy về phương trình bậc nhất một ẩn, bất đẳng thức, bất phương trình bậc nhất một ẩn; căn bậc hai, căn bậc ba; tỉ số lượng giác, hệ thức giữa cạnh và góc trong tam giác vuông; đường tròn, tiếp tuyến, vị trí tương đối của hai đường tròn. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 9 tập một, Bài 1–17: hệ hai phương trình bậc nhất hai ẩn; phương trình, bất phương trình bậc nhất một ẩn; căn bậc hai, căn bậc ba; tỉ số lượng giác của góc nhọn; đường tròn, tiếp tuyến. Một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
       { topic: "Phương trình và hệ hai phương trình bậc nhất hai ẩn", type: "mc", q: "Cặp số nào dưới đây là một nghiệm của phương trình 3x − 2y = 8?", o: ["(4; 2)", "(2; 4)", "(3; 1)", "(0; 4)"],
         x: "Thay x = 4, y = 2 vào vế trái: 3 · 4 − 2 · 2 = 12 − 4 = 8, đúng bằng vế phải. Với (2; 4): 6 − 8 = −2; với (3; 1): 9 − 2 = 7; với (0; 4): 0 − 8 = −8, đều khác 8.", lv: 1 },
@@ -349,7 +349,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-ck1-ngau-nhien": {
-    note: "Học kì I (Bài 1–17, sách Kết nối tri thức). Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 9 tập một, Bài 1–17. Một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
       { topic: "Phương trình và hệ hai phương trình bậc nhất hai ẩn", type: "tf4", q: "Cho hệ phương trình {x + 2y = 6; 3x − y = 11}. Mỗi ý sau đúng hay sai?", o: ["Cặp số (4; 1) là một nghiệm của hệ", "Cặp số (2; 2) là một nghiệm của phương trình x + 2y = 6", "Cặp số (2; 2) là một nghiệm của hệ", "Cặp số (3; −2) là một nghiệm của phương trình 3x − y = 11"], a: [true, true, false, true],
         x: "(4; 1): 4 + 2 = 6 và 12 − 1 = 11, thoả mãn cả hai phương trình nên là nghiệm của hệ (đúng). (2; 2): 2 + 4 = 6 (đúng), nhưng 3 · 2 − 2 = 4 ≠ 11 nên (2; 2) không là nghiệm của hệ (sai). (3; −2): 3 · 3 − (−2) = 11 (đúng).", lv: 1 },
@@ -461,7 +461,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; đại số 14 câu, hình học 11 câu) và 50 câu riêng của đề ngẫu nhiên.
      Câu tự soạn; đáp án tính lại, hình đọc lại bằng tests/toan9-gk2.js. */
   "toan9-gk2-de1": {
-    note: "Nửa đầu học kì II (sách Kết nối tri thức, Toán 9 tập hai): hàm số y = ax² (a ≠ 0), phương trình bậc hai một ẩn, định lí Viète, giải bài toán bằng cách lập phương trình (Bài 18–21); góc nội tiếp, đường tròn ngoại tiếp và đường tròn nội tiếp của tam giác, tứ giác nội tiếp, đa giác đều (Bài 27–30). Đây là phạm vi của nhiều đề giữa kì II; trường dạy Chương VII, VIII (tần số, xác suất) trước Chương IX thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Toán 9 tập hai, Bài 18–21 và Bài 27–30: hàm số y = ax² (a ≠ 0), phương trình bậc hai một ẩn, định lí Viète, giải bài toán bằng cách lập phương trình; góc nội tiếp, tứ giác nội tiếp, đa giác đều. Trường dạy Chương VII, VIII (tần số, xác suất) trước Chương IX thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số y = ax² (a ≠ 0)", type: "mc", q: "Hàm số nào dưới đây có dạng y = ax² (a ≠ 0)?", o: ["y = −0,7x²", "y = −0,7x + 2", "y = 0,7x³", "y = 7/x"],
         x: "Hàm số y = −0,7x² có dạng y = ax² với a = −0,7 ≠ 0. Hàm số y = −0,7x + 2 là hàm số bậc nhất, hàm số y = 0,7x³ có x³, còn hàm số y = 7/x có biến ở mẫu, nên ba hàm số này không có dạng y = ax².", lv: 1 },
@@ -516,7 +516,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-gk2-de2": {
-    note: "Nửa đầu học kì II (sách Kết nối tri thức, Toán 9 tập hai): hàm số y = ax² (a ≠ 0), phương trình bậc hai một ẩn, định lí Viète, giải bài toán bằng cách lập phương trình (Bài 18–21); góc nội tiếp, đường tròn ngoại tiếp và đường tròn nội tiếp của tam giác, tứ giác nội tiếp, đa giác đều (Bài 27–30). Đây là phạm vi của nhiều đề giữa kì II; trường dạy Chương VII, VIII (tần số, xác suất) trước Chương IX thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Toán 9 tập hai, Bài 18–21 và Bài 27–30: hàm số y = ax² (a ≠ 0), phương trình bậc hai một ẩn, định lí Viète, giải bài toán bằng cách lập phương trình; góc nội tiếp, tứ giác nội tiếp, đa giác đều. Trường dạy Chương VII, VIII (tần số, xác suất) trước Chương IX thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số y = ax² (a ≠ 0)", type: "mc", q: "Khẳng định nào dưới đây về đồ thị của hàm số y = −0,8x² là đúng?", o: ["Đồ thị nằm phía dưới trục hoành", "Đồ thị nằm phía trên trục hoành", "Đồ thị đi qua điểm (1; 0,8)", "Đồ thị đi qua điểm (−1; 0,8)"],
         x: "Hệ số a = −0,8 < 0 nên đồ thị nằm phía dưới trục hoành. Với x = 1 hay x = −1 ta đều có y = −0,8, nên hai điểm (1; 0,8) và (−1; 0,8) không thuộc đồ thị.", lv: 1 },
@@ -571,7 +571,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-gk2-ngau-nhien": {
-    note: "Bài 18–21 và Bài 27–30 (sách Kết nối tri thức, Toán 9 tập hai). Trường dạy Chương VII, VIII trước Chương IX thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Toán 9 tập hai, Bài 18–21 và Bài 27–30. Trường dạy Chương VII, VIII trước Chương IX thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số y = ax² (a ≠ 0)", type: "mc", q: "Đồ thị của hàm số y = 5x² có đỉnh là điểm nào dưới đây?", o: ["(0; 0)", "(0; 5)", "(1; 5)", "(5; 0)"],
         x: "Đồ thị của hàm số y = ax² (a ≠ 0) là một parabol nhận gốc toạ độ O(0; 0) làm đỉnh. Điểm (1; 5) thuộc đồ thị nhưng không phải là đỉnh; các điểm (0; 5) và (5; 0) không thuộc đồ thị.", lv: 1 },
@@ -681,7 +681,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ngẫu nhiên (Phiên BS9-nho thêm 8 câu cuối để bốn chủ đề Bài 22, 23, 25, 32 có 10 câu cho đề “Ôn chủ đề”). Câu tự soạn; đáp án tính
      lại, hình đọc lại bằng tests/toan9-ck2.js. */
   "toan9-ck2-de1": {
-    note: "Học kì II (Bài 18–32, sách Kết nối tri thức, Toán 9 tập hai), trọng tâm phần sau giữa kì II: bảng tần số, tần số tương đối, bảng ghép nhóm và biểu đồ (Bài 22–24); phép thử ngẫu nhiên, không gian mẫu, xác suất (Bài 25–26); hình trụ, hình nón, hình cầu (Bài 31–32). Có câu ôn hàm số y = ax², phương trình bậc hai, định lí Viète, giải bài toán bằng cách lập phương trình (Bài 18–21) và góc nội tiếp, đường tròn ngoại tiếp, nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 27–30); không có câu của học kì I. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 9 tập hai, Bài 18–32, trọng tâm bảng tần số và biểu đồ, xác suất (Bài 22–26), hình trụ, hình nón, hình cầu (Bài 31–32); ôn hàm số y = ax², phương trình bậc hai, góc nội tiếp, tứ giác nội tiếp. Đề không có câu của học kì I; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
       { topic: "Hàm số y = ax² (a ≠ 0)", type: "mc", q: "Điểm M(3; −6) thuộc đồ thị của hàm số y = ax² (a ≠ 0). Điểm nào dưới đây cũng thuộc đồ thị của hàm số đó?", o: ["(−3; −6)", "(3; 6)", "(−3; 6)", "(−6; 3)"],
         x: "Trục tung là trục đối xứng của parabol y = ax² (a ≠ 0), nên điểm đối xứng với M(3; −6) qua trục tung là (−3; −6) cũng thuộc đồ thị. Kiểm tra lại: từ −6 = a · 3² ta có a = −2/3, và (−2/3) · (−3)² = −6.", lv: 1 },
@@ -742,7 +742,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-ck2-de2": {
-    note: "Học kì II (Bài 18–32, sách Kết nối tri thức, Toán 9 tập hai), trọng tâm phần sau giữa kì II: bảng tần số, tần số tương đối, bảng ghép nhóm và biểu đồ (Bài 22–24); phép thử ngẫu nhiên, không gian mẫu, xác suất (Bài 25–26); hình trụ, hình nón, hình cầu (Bài 31–32). Có câu ôn hàm số y = ax², phương trình bậc hai, định lí Viète, giải bài toán bằng cách lập phương trình (Bài 18–21) và góc nội tiếp, đường tròn ngoại tiếp, nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 27–30); không có câu của học kì I. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 9 tập hai, Bài 18–32, trọng tâm bảng tần số và biểu đồ, xác suất (Bài 22–26), hình trụ, hình nón, hình cầu (Bài 31–32); ôn hàm số y = ax², phương trình bậc hai, góc nội tiếp, tứ giác nội tiếp. Đề không có câu của học kì I; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
       { topic: "Hàm số y = ax² (a ≠ 0)", type: "mc", q: "Bạn Lan lập bảng giá trị của hàm số y = −0,5x² như hình vẽ. Lan đã ghi sai giá trị của y tại", o: ["x = 4", "x = −4", "x = 2", "x = −2"],
         x: "Với y = −0,5x²: tại x = −4 và x = 4 thì y = −0,5 · 16 = −8; tại x = −2 và x = 2 thì y = −0,5 · 4 = −2; tại x = 0 thì y = 0. Lan ghi y = 8 tại x = 4 là sai, giá trị đúng là −8.",
@@ -804,7 +804,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-ck2-ngau-nhien": {
-    note: "Học kì II (Bài 18–32, sách Kết nối tri thức), trọng tâm Bài 22–26 và Bài 31–32. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 9 tập hai, Bài 18–32, trọng tâm Bài 22–26 và Bài 31–32. Một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
       { topic: "Hàm số y = ax² (a ≠ 0)", type: "mc", q: "Bốn đường cong (P₁), (P₂), (P₃), (P₄) trong hình vẽ là đồ thị của bốn hàm số y = 2x², y = 0,5x², y = −x², y = −0,25x² (chưa biết đường nào ứng với hàm số nào). Đồ thị của hàm số y = 0,5x² là đường nào?", o: ["Đường (P₂)", "Đường (P₁)", "Đường (P₃)", "Đường (P₄)"],
         x: "Đồ thị của hàm số y = 0,5x² đi qua điểm (2; 2) và điểm (4; 8), nằm phía trên trục hoành. Trên hình, chỉ đường (P₂) đi qua hai điểm này. Đường (P₁) đi qua (2; 8) nên là đồ thị của y = 2x²; (P₃), (P₄) nằm phía dưới trục hoành.",
@@ -970,7 +970,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Đề 9: hàm số y = 0,75x²; phương trình x² − 2(m + 1)x + m² + 3 = 0 (tham số m); bảng tần số ghép nhóm thời gian tự học và trò chơi quay tấm bìa rồi gieo xúc xắc (hình tấm bìa ở ý c); rào mảnh đất sát bức tường (phương trình bậc hai, điều kiện của ẩn); đoạn đường sắt cong (độ dài cung tròn); đi bộ và đạp xe đến trường (hệ phương trình); tam giác vuông, đường cao AH và đường tròn đường kính AH.
      Đề 10 (đề chạy nước rút, khó hơn một chút ở Bài 6, Bài 7c): hàm số y = −0,4x² (tung độ nhỏ hơn hoành độ 5 đơn vị); phương trình x² − 12x + 4 = 0 (biểu thức √x₁ + √x₂); biểu đồ cột kép xếp loại thể lực của hai lớp và chọn ngẫu nhiên phương án cho hai câu trắc nghiệm; bóng đèn LED và bóng đèn sợi đốt (bất phương trình); băng chuyền hai trục lăn (độ dài đường tròn); mua hạt giống và chậu trồng (hệ phương trình rồi bất phương trình); tia phân giác của góc BAC cắt đường tròn ngoại tiếp tại D (góc BAC = 120°). */
   "toan9-vao10-de1": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = 0,25x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 6x + 4 = 0." },
@@ -1031,7 +1031,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de2": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = −0,5x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình 2x² − 7x + 2 = 0." },
@@ -1092,7 +1092,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de3": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 5, Bài 7 ở ngay trên đề bài; dãy số liệu của Bài 3 ở đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = −0,25x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 4x + m − 1 = 0, với m là tham số." },
@@ -1152,7 +1152,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de4": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = 0,5x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình 3x² − 4x − 2 = 0." },
@@ -1213,7 +1213,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de5": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = 2x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình 2x² − 5x − 1 = 0." },
@@ -1274,7 +1274,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de6": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = −x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 2x + m + 3 = 0, với m là tham số." },
@@ -1335,7 +1335,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de7": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 7x + 5 = 0." },
@@ -1396,7 +1396,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de8": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = −2x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 5x + 2 = 0." },
@@ -1457,7 +1457,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de9": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = 0,75x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 2(m + 1)x + m² + 3 = 0, với m là tham số." },
@@ -1519,7 +1519,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan9-vao10-de10": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đây là đề chạy nước rút, khó hơn các đề trước một chút ở Bài 6 (bài toán hai bước) và Bài 7c. Đề gồm 7 bài tự luận, 10 điểm, làm trong 120 phút; hình Bài 3, Bài 5, Bài 7 ở ngay trên đề bài. Mỗi ý (a, b, c) là một câu: bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm theo thang của ý đó (ôn luyện: sau khi xem gợi ý; làm như thi: sau khi nộp bài). App không chấm tự động đề này: cả 15 ý (10 điểm) bạn tự chấm, điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm 7 bài tự luận (15 ý, 10 điểm), làm trong 120 phút; Bài 6 và Bài 7c khó hơn các đề trước một chút. Bạn làm ra giấy, trình bày đủ các bước, rồi tự chấm từng ý theo thang; điểm tự chấm được lưu riêng, không tính vào điểm trung bình.",
     passages: {
       "bai1": { title: "Bài 1 (1,5 điểm)", text: "Cho hàm số y = −0,4x² có đồ thị là parabol (P)." },
       "bai2": { title: "Bài 2 (1 điểm)", text: "Cho phương trình x² − 12x + 4 = 0." },

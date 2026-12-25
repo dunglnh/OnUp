@@ -18,7 +18,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      giải thích tính chất, so sánh, dự đoán phản ứng, tính theo một bước là Hiểu; tính nhiều bước theo phương trình, hiệu suất, dung
      dịch, ghép pin là Vận dụng. */
   "hoahoc12-ck1-de1": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi cuối học kì I: Chương 1 Ester – Lipid, Chương 2 Carbohydrate (Bài 1–7) 9 câu; Chương 3 Hợp chất chứa nitrogen, Chương 4 Polymer (Bài 8–14) 12 câu; Bài 15 Thế điện cực và nguồn điện hoá học 4 câu. Trường đã học thêm Bài 16 (Điện phân) trước khi kiểm tra thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Hoá học 12, Bài 1–15: ester – lipid, carbohydrate, hợp chất chứa nitrogen, polymer, thế điện cực và nguồn điện hoá học. Trường đã học thêm Bài 16 (Điện phân) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Ester – Lipid", type: "mc", q: "Công thức cấu tạo của một ester được vẽ ở hình bên. Ester này có tên là", o: ["methyl propanoate", "propyl methanoate", "ethyl acetate", "methyl acetate"],
         x: "Nguyên tử carbon của nhóm C=O nối với –CH₂–CH₃ ở bên trái, nên gốc acid có 3 nguyên tử carbon (gốc propanoate); nguyên tử oxygen bên phải nối với –CH₃ (gốc methyl). Ester là CH₃CH₂COOCH₃: methyl propanoate (methyl propionate). Ethyl acetate CH₃COOC₂H₅ là đồng phân của ester này: công thức phân tử như nhau, cấu tạo khác.",
@@ -80,7 +80,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
 
   /* Đề 2 (Phiên N12-ck1-vatli-hoahoc): cùng phạm vi, cùng phân bố chủ đề và mức như Đề 1; các câu hỏi điều khác Đề 1. */
   "hoahoc12-ck1-de2": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi cuối học kì I: Chương 1 Ester – Lipid, Chương 2 Carbohydrate (Bài 1–7) 9 câu; Chương 3 Hợp chất chứa nitrogen, Chương 4 Polymer (Bài 8–14) 12 câu; Bài 15 Thế điện cực và nguồn điện hoá học 4 câu. Trường đã học thêm Bài 16 (Điện phân) trước khi kiểm tra thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Hoá học 12, Bài 1–15: ester – lipid, carbohydrate, hợp chất chứa nitrogen, polymer, thế điện cực và nguồn điện hoá học. Trường đã học thêm Bài 16 (Điện phân) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Ester – Lipid", type: "mc", q: "Ở điều kiện thường, các ester có phân tử khối nhỏ như methyl formate, ethyl acetate thường", o: ["là chất lỏng, khó tan trong nước và nổi trên mặt nước", "là chất rắn kết tinh, tan tốt trong nước và có vị ngọt", "là chất khí, không có mùi", "là chất lỏng, tan tốt trong nước và chìm xuống đáy"],
         x: "Các ester có phân tử khối nhỏ và trung bình thường ở thể lỏng ở nhiệt độ phòng, khó tan trong nước và nhẹ hơn nước nên nổi lên trên; nhiều ester có mùi thơm dễ chịu như mùi hoa, mùi quả chín.", lv: 1 },
@@ -150,7 +150,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Tinh bột và cellulose), nên mỗi lần rút nhiều nhất 2 câu tự luận. Tên chất theo IUPAC như sách; tests/vatli-hoahoc12-gk1.js tính lại
      mọi đáp án và cân bằng mọi phương trình. */
   "hoahoc12-gk1-de1": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi giữa học kì I: Chương 1 Ester – Lipid, Chương 2 Carbohydrate (Bài 1–7) 18 câu; Chương 3 Hợp chất chứa nitrogen (Bài 8–11) 7 câu. Trường chỉ kiểm tra Chương 1–2 thì bỏ qua các câu Bài 8–10. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Hoá học 12, Bài 1–11: Chương 1 Ester – Lipid, Chương 2 Carbohydrate, Chương 3 Hợp chất chứa nitrogen. Trường chỉ kiểm tra Chương 1–2 thì bỏ qua các câu Bài 8–10. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Ester – Lipid", type: "mc", q: "Hầu hết các acid béo có mạch carbon không phân nhánh, số nguyên tử carbon trong phân tử thường",
         o: ["từ 12 đến 24", "từ 2 đến 6", "từ 6 đến 10", "từ 40 đến 60"],
@@ -227,7 +227,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-gk1-de2": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi giữa học kì I: Chương 1 Ester – Lipid, Chương 2 Carbohydrate (Bài 1–7) 18 câu; Chương 3 Hợp chất chứa nitrogen (Bài 8–11) 7 câu. Trường chỉ kiểm tra Chương 1–2 thì bỏ qua các câu Bài 8–10. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Hoá học 12, Bài 1–11: Chương 1 Ester – Lipid, Chương 2 Carbohydrate, Chương 3 Hợp chất chứa nitrogen. Trường chỉ kiểm tra Chương 1–2 thì bỏ qua các câu Bài 8–10. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Ester – Lipid", type: "mc", q: "Công thức cấu tạo của isopropyl acetate là",
         o: ["CH₃COOCH(CH₃)₂", "CH₃COOCH₂CH₂CH₃", "HCOOCH(CH₃)₂", "(CH₃)₂CHCOOCH₃"],
@@ -315,7 +315,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      thế điện cực chuẩn đề cho như sách (Bảng 15.1); phương trình hoá học cân bằng; tests/vatli-hoahoc12-gk2.js tính lại mọi câu có số.
      Câu tự soạn, đối chiếu với sách in năm 2026; không dùng bối cảnh, số liệu của ví dụ, bài tập, thí nghiệm trong sách. */
   "hoahoc12-gk2-de1": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi giữa học kì II: Bài 16 Điện phân 4 câu; Chương 6 Đại cương về kim loại (Bài 18–23) 17 câu; Bài 24 Nguyên tố nhóm IA 4 câu. Trường đã kiểm tra Bài 16 ở cuối học kì I thì bỏ qua các câu Bài 16; trường mới học đến hết Chương 6 thì bỏ qua các câu Bài 24; trường đã học thêm Bài 25 (Nguyên tố nhóm IIA) thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Hoá học 12, Bài 16 (Điện phân), Chương 6 Đại cương về kim loại (Bài 18–23), Bài 24 (Nguyên tố nhóm IA). Trường đã kiểm tra Bài 16 ở cuối học kì I thì bỏ qua các câu Bài 16, trường mới học đến hết Chương 6 thì bỏ qua các câu Bài 24; trường đã học Bài 25 (Nguyên tố nhóm IIA) thì ôn thêm đề cuối năm. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Điện phân", type: "mc", q: "Để thực hiện quá trình điện phân một chất điện li (nóng chảy hoặc trong dung dịch), cần cho đi qua chất điện li đó", o: ["dòng điện một chiều có hiệu điện thế đủ lớn", "dòng điện xoay chiều có tần số đủ lớn", "một luồng ánh sáng mặt trời mạnh", "một luồng khí oxygen nóng"],
         x: "Phải dùng nguồn điện một chiều, hiệu điện thế đủ lớn. Mỗi điện cực giữ nguyên một vai trò (một cực luôn là anode, một cực luôn là cathode). Dòng điện xoay chiều luôn đổi chiều nên không dùng để điện phân.", lv: 1 },
@@ -374,7 +374,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-gk2-de2": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi giữa học kì II: Bài 16 Điện phân 4 câu; Chương 6 Đại cương về kim loại (Bài 18–23) 17 câu; Bài 24 Nguyên tố nhóm IA 4 câu. Trường đã kiểm tra Bài 16 ở cuối học kì I thì bỏ qua các câu Bài 16; trường mới học đến hết Chương 6 thì bỏ qua các câu Bài 24; trường đã học thêm Bài 25 (Nguyên tố nhóm IIA) thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Hoá học 12, Bài 16 (Điện phân), Chương 6 Đại cương về kim loại (Bài 18–23), Bài 24 (Nguyên tố nhóm IA). Trường đã kiểm tra Bài 16 ở cuối học kì I thì bỏ qua các câu Bài 16, trường mới học đến hết Chương 6 thì bỏ qua các câu Bài 24; trường đã học Bài 25 (Nguyên tố nhóm IIA) thì ôn thêm đề cuối năm. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Điện phân", type: "mc", q: "Điện phân với điện cực trơ một dung dịch chứa đồng thời KCl, KBr và KI. Thứ tự các anion bị oxi hoá ở anode là", o: ["I⁻, rồi Br⁻, rồi Cl⁻", "Cl⁻, rồi Br⁻, rồi I⁻", "Br⁻, rồi I⁻, rồi Cl⁻", "Cl⁻, rồi I⁻, rồi Br⁻"],
         x: "Chất có tính khử mạnh nhất nhường electron ở anode trước. Tính khử của các anion giảm theo thứ tự I⁻ > Br⁻ > Cl⁻, nên I⁻ bị oxi hoá trước, rồi đến Br⁻, sau cùng là Cl⁻.", lv: 1 },
@@ -446,7 +446,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nghiệm trong sách (chuẩn độ 5 mL FeSO₄ bằng KMnO₄ 0,02 M, các phức chất của ví dụ, phản ứng [PtCl₄]²⁻ + 2NH₃). Sách dùng “số lượng
      phối tử”, không dùng “số phối trí”. Cách xếp mức như kho cuối kì I. */
   "hoahoc12-ck2-de1": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi cuối năm học: Chương 6–8 (Bài 18–30), trọng tâm Chương 8. Chương 6 Đại cương về kim loại (Bài 18–22) và Bài 24 Nguyên tố nhóm IA (ôn) 8 câu; Bài 25 Nguyên tố nhóm IIA 5 câu; Chương 8 Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất (Bài 27–29) 12 câu. Trường kiểm tra cả Bài 15–16 (pin điện, điện phân) thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Hoá học 12, Bài 18–30: ôn đại cương về kim loại, nguyên tố nhóm IA; trọng tâm nguyên tố nhóm IIA (Bài 25), kim loại chuyển tiếp dãy thứ nhất và phức chất (Bài 27–29). Trường kiểm tra cả Bài 15–16 (pin điện, điện phân) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Cấu tạo và liên kết trong tinh thể kim loại", type: "mc", q: "Ở nhiệt độ phòng, đơn chất kim loại nào sau đây tồn tại ở thể lỏng?", o: ["Thuỷ ngân (Hg)", "Sodium (Na)", "Thiếc (Sn)", "Chì (Pb)"],
         x: "Trừ thuỷ ngân là chất lỏng, các kim loại khác đều là chất rắn có cấu tạo tinh thể ở nhiệt độ phòng.", lv: 1 },
@@ -505,7 +505,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-ck2-de2": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Phạm vi cuối năm học: Chương 6–8 (Bài 18–30), trọng tâm Chương 8. Chương 6 Đại cương về kim loại (Bài 18–22) và Bài 24 Nguyên tố nhóm IA (ôn) 8 câu; Bài 25 Nguyên tố nhóm IIA 5 câu; Chương 8 Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất (Bài 27–29) 12 câu. Trường kiểm tra cả Bài 15–16 (pin điện, điện phân) thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Hoá học 12, Bài 18–30: ôn đại cương về kim loại, nguyên tố nhóm IA; trọng tâm nguyên tố nhóm IIA (Bài 25), kim loại chuyển tiếp dãy thứ nhất và phức chất (Bài 27–29). Trường kiểm tra cả Bài 15–16 (pin điện, điện phân) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Cấu tạo và liên kết trong tinh thể kim loại", type: "mc", q: "Nguyên tử gallium (Z = 31) có 3 electron ở lớp ngoài cùng (4s²4p¹). Trong tinh thể gallium, mỗi nguyên tử đã nhường hết các electron lớp ngoài cùng. Ion tạo thành là", o: ["Ga³⁺", "Ga⁺", "Ga³⁻", "Ga⁵⁺"],
         x: "Nguyên tử kim loại dễ nhường các electron lớp ngoài cùng để tạo ion dương. Gallium nhường 3 electron lớp ngoài cùng: Ga → Ga³⁺ + 3e.", lv: 1 },
@@ -574,7 +574,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      chung câu của các kho đó); câu lớp 10, 11 ghi “Lớp 10 · ”, “Lớp 11 · ” và tên chương của sách. Câu tự soạn, không dùng bối cảnh,
      số liệu của ví dụ, bài tập, thí nghiệm trong sách; đáp án tính lại, phương trình hoá học kiểm tra cân bằng bằng tests/hoahoc12-tn.js. */
   "hoahoc12-tn-de1": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     passages: {
       "tn1-pin": { title: "Bốn cặp oxi hoá – khử", text: "Cho thế điện cực chuẩn của bốn cặp oxi hoá – khử: E°(Mg²⁺/Mg) = −2,356 V; E°(Fe²⁺/Fe) = −0,440 V; E°(Cu²⁺/Cu) = +0,340 V; E°(Ag⁺/Ag) = +0,799 V." }
     },
@@ -638,7 +638,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de2": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Đun nóng ester nào sau đây với dung dịch acid loãng thì một trong các sản phẩm thu được là methanol (CH₃OH)?", o: ["CH₃COOCH₃", "HCOOC₂H₅", "HCOOC₃H₇", "C₂H₅COOC₂H₅"],
         x: "Ester RCOOR′ bị thuỷ phân thành acid RCOOH và alcohol R′OH. Chỉ CH₃COOCH₃ có gốc R′ là –CH₃ nên tạo methanol: CH₃COOCH₃ + H₂O ⇌ CH₃COOH + CH₃OH. Ba ester còn lại có gốc R′ là –C₂H₅ hoặc –C₃H₇, khi thuỷ phân cho ethanol hoặc propan-1-ol.", lv: 1, pt: 0.25 },
@@ -699,7 +699,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de3": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Công thức nào sau đây là công thức của một chất béo?", o: ["(C₁₇H₃₁COO)₃C₃H₅", "(CH₃COO)₃C₃H₅", "C₁₇H₃₁COOC₂H₅", "(C₁₇H₃₁COO)₂C₂H₄"],
         x: "Mỗi phân tử chất béo là một triester, tạo từ glycerol và acid béo (carboxylic acid đơn chức, mạch carbon dài). (C₁₇H₃₁COO)₃C₃H₅ tạo từ glycerol và linoleic acid (C₁₇H₃₁COOH), một acid béo. (CH₃COO)₃C₃H₅ có gốc acid quá ngắn; C₁₇H₃₁COOC₂H₅ là ester của ethanol; (C₁₇H₃₁COO)₂C₂H₄ là ester của ethylene glycol.", lv: 1, pt: 0.25 },
@@ -760,7 +760,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de4": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Ester nào sau đây có mùi chuối chín, thường được dùng làm chất tạo hương cho bánh kẹo, nước giải khát?", o: ["Isoamyl acetate", "Ethyl propanoate", "Methyl formate", "Tristearin"],
         x: "Isoamyl acetate (CH₃COOCH₂CH₂CH(CH₃)₂) có mùi chuối chín, còn gọi là dầu chuối. Nhiều ester có mùi thơm của hoa, quả nên được dùng làm hương liệu. Tristearin là một chất béo, không có mùi thơm của quả chín.", lv: 1, pt: 0.25 },
@@ -821,7 +821,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de5": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Benzyl acetate là ester có mùi hoa nhài, hay được thêm vào nước hoa, xà phòng thơm. Công thức cấu tạo thu gọn của benzyl acetate là", o: ["CH₃COOCH₂C₆H₅", "C₆H₅COOCH₂CH₃", "CH₃COOC₆H₅", "C₆H₅CH₂COOCH₃"],
         x: "Benzyl acetate là ester của acetic acid (CH₃COOH) với benzyl alcohol (C₆H₅CH₂OH): phần gốc acid là CH₃COO–, phần gốc alcohol là –CH₂C₆H₅, nên công thức là CH₃COOCH₂C₆H₅. C₆H₅COOCH₂CH₃ là ethyl benzoate, CH₃COOC₆H₅ là phenyl acetate, còn C₆H₅CH₂COOCH₃ là ester của methanol.", lv: 1, pt: 0.25 },
@@ -882,7 +882,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de6": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Ester có công thức cấu tạo CH₃COOCH₂CH₂CH₃ có tên gọi là", o: ["propyl acetate", "ethyl propanoate", "methyl butanoate", "butyl formate"],
         x: "Phần gốc acid CH₃COO– là gốc acetate, phần gốc alcohol –CH₂CH₂CH₃ là gốc propyl; tên ester gồm tên gốc alcohol đứng trước, tên gốc acid đứng sau: propyl acetate. Ba tên còn lại ứng với C₂H₅COOC₂H₅, C₃H₇COOCH₃ và HCOOCH₂CH₂CH₂CH₃.", lv: 1, pt: 0.25 },
@@ -943,7 +943,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de7": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Trong các acid béo sau, acid nào có gốc hydrocarbon no?", o: ["C₁₅H₃₁COOH", "C₁₇H₃₃COOH", "C₁₇H₃₁COOH", "C₁₇H₂₉COOH"],
         x: "Gốc hydrocarbon no, mạch hở CₙH₂ₙ₊₁– có số nguyên tử H bằng 2n + 1. Gốc C₁₅H₃₁– có 31 = 2 · 15 + 1 nên là gốc no (palmitic acid). Các gốc C₁₇H₃₃–, C₁₇H₃₁–, C₁₇H₂₉– có ít hơn 35 nguyên tử H nên chứa nối đôi C=C.", lv: 1, pt: 0.25 },
@@ -1004,7 +1004,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-tn-de8": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Hoá học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (2 câu thuộc lớp 10, 2 câu thuộc lớp 11, còn lại thuộc lớp 12), đề có 24 câu Hoá học 12, 2 câu Hoá học 11 và 2 câu Hoá học 10. Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Nguyên tử khối và các số liệu cần dùng được cho ngay trong câu. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Hoá học 12, có 2 câu Hoá học 11 và 2 câu Hoá học 10. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn; nguyên tử khối cho sẵn trong câu.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Ester – Lipid", type: "mc", q: "Chất nào sau đây không thuộc loại lipid?", o: ["Saccharose", "Chất béo", "Sáp ong", "Phospholipid"],
         x: "Lipid gồm chất béo, sáp, steroid, phospholipid,… Saccharose là một carbohydrate (disaccharide), không thuộc loại lipid.", lv: 1, pt: 0.25 },
@@ -1065,7 +1065,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc12-gk2-ngau-nhien": {
-    note: "Sách Kết nối tri thức, Hoá học 12. Giữa học kì II (Bài 16, Chương 6 Bài 18–23, Bài 24): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường học khác phạm vi thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Hoá học 12, Bài 16, Chương 6 (Bài 18–23) và Bài 24. Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo và liên kết trong tinh thể kim loại", type: "mc", q: "Các nguyên tố thuộc khối nào sau đây đều là kim loại?",
         o: ["Khối d", "Khối s", "Khối p", "Nhóm VIIIA"],

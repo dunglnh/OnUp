@@ -14,7 +14,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tests/toan5-ck1.js. Câu tự soạn, đã dò với sách bản in năm 2026 (G1HH5T003h26): không dùng bối cảnh, số liệu của bài tập, ví
      dụ trong sách. */
   "toan5-ck1-de1": {
-    note: "Học kì I (Bài 1–35, sách Kết nối tri thức, Toán 5 tập một): phân số thập phân, hỗn số, cộng, trừ hai phân số khác mẫu số; số thập phân, so sánh, viết số đo đại lượng dưới dạng số thập phân, làm tròn số thập phân; ki-lô-mét vuông, héc-ta, các đơn vị đo diện tích; cộng, trừ, nhân, chia số thập phân; hình tam giác, hình thang, đường tròn, chu vi và diện tích hình tròn. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 5 tập một, Bài 1–35: phân số thập phân, hỗn số; số thập phân và bốn phép tính với số thập phân; ki-lô-mét vuông, héc-ta; hình tam giác, hình thang, hình tròn. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Phân số thập phân", type: "mc", q: "Phân số nào dưới đây là phân số thập phân?", o: ["11/100", "11/20", "100/11", "11/25"], x: "Phân số 11/100 có mẫu số thuộc dãy 10; 100; 1 000;… nên là phân số thập phân. Ba phân số còn lại có mẫu số 20, 11, 25, không thuộc dãy đó.", lv: 1 },
       { topic: "Hỗn số", type: "mc", q: "Hỗn số 4 3/7 đọc là:", o: ["bốn và ba phần bảy", "bốn và bảy phần ba", "ba phần bảy và bốn", "bốn ba phần bảy"], x: "Hỗn số 4 3/7 có phần nguyên là 4 và phần phân số là 3/7. Đọc phần nguyên, rồi chữ “và”, rồi phần phân số: bốn và ba phần bảy.", lv: 1 },
@@ -49,7 +49,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-ck1-de2": {
-    note: "Học kì I (Bài 1–35, sách Kết nối tri thức, Toán 5 tập một): phân số thập phân, hỗn số, cộng, trừ hai phân số khác mẫu số; số thập phân, so sánh, viết số đo đại lượng dưới dạng số thập phân, làm tròn số thập phân; ki-lô-mét vuông, héc-ta, các đơn vị đo diện tích; cộng, trừ, nhân, chia số thập phân; hình tam giác, hình thang, đường tròn, chu vi và diện tích hình tròn. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 5 tập một, Bài 1–35: phân số thập phân, hỗn số; số thập phân và bốn phép tính với số thập phân; ki-lô-mét vuông, héc-ta; hình tam giác, hình thang, hình tròn. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Phân số thập phân", type: "mc", q: "Phân số 4/5 viết thành phân số thập phân là:", o: ["8/10", "4/10", "5/10", "45/100"], x: "Nhân cả tử số và mẫu số với 2 để có mẫu số 10: 4/5 = (4 × 2)/(5 × 2) = 8/10.", lv: 1 },
       { topic: "Hỗn số", type: "mc", q: "Hỗn số 6 5/9 có phần phân số là:", o: ["5/9", "6", "6/9", "9/5"], x: "Hỗn số 6 5/9 gồm phần nguyên 6 và phần phân số 5/9 (phần phân số bé hơn 1).", lv: 1 },
@@ -85,7 +85,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Toán 5 · Đề ngẫu nhiên cuối học kì I: câu riêng của ngân hàng (Phiên N5-ck1-toan) ----------
      Hai câu mỗi ô (chủ đề, mức) của ma trận, theo thứ tự các chủ đề trong data/banks/index.js. */
   "toan5-ck1-ngau-nhien": {
-    note: "Học kì I (Bài 1–35, sách Kết nối tri thức). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 5 tập một, Bài 1–35. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Phân số thập phân", type: "mc", q: "Phân số thập phân “ba mươi bảy phần nghìn” viết là:", o: ["37/1000", "37/100", "1000/37", "307/1000"], x: "“Phần nghìn” cho biết mẫu số là 1 000; tử số là 37. Ta viết 37/1000.", lv: 1 },
       { topic: "Phân số thập phân", type: "mc", q: "Số thích hợp điền vào chỗ chấm: 13/25 = …/100", o: ["52", "13", "75", "65"], x: "100 : 25 = 4, nên nhân cả tử số và mẫu số với 4: 13/25 = (13 × 4)/(25 × 4) = 52/100.", lv: 1 },
@@ -157,7 +157,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      phím máy tính cầm tay. Đáp án tính lại, hình đọc lại bằng tests/toan5-gk2.js. Câu tự soạn, đã dò với sách bản in năm 2026
      (G1HH5T004h26): không dùng bối cảnh, số liệu của bài tập, ví dụ trong sách. */
   "toan5-gk2-de1": {
-    note: "Nửa đầu học kì II (Bài 36–55, sách Kết nối tri thức, Toán 5 tập hai): tỉ số, tỉ số phần trăm, tỉ lệ bản đồ; bài toán tìm hai số theo tổng (hoặc hiệu) và tỉ số; tính tỉ số phần trăm, giá trị phần trăm; máy tính cầm tay; thể tích và các đơn vị đo thể tích; hình khai triển; diện tích và thể tích của hình hộp chữ nhật, hình lập phương. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Trường đã học số đo thời gian, vận tốc (Chủ đề 10) trước khi kiểm tra thì ôn thêm phần đó trong sách.",
+    note: "Toán 5 tập hai, Bài 36–55: tỉ số, tỉ số phần trăm, tỉ lệ bản đồ; tìm hai số khi biết tổng (hiệu) và tỉ số; máy tính cầm tay; thể tích, hình hộp chữ nhật, hình lập phương. Trường đã học số đo thời gian, vận tốc (Chủ đề 10) thì ôn thêm phần đó trong sách.",
     questions: [
       { topic: "Tỉ số, tỉ số phần trăm", type: "mc", q: "Trong vườn nhà bác Tư có 5 cây bưởi và 8 cây cam. Tỉ số của số cây bưởi và số cây cam là:",
         o: ["5 : 8", "8 : 5", "5 : 13", "8 : 13"],
@@ -230,7 +230,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-gk2-de2": {
-    note: "Nửa đầu học kì II (Bài 36–55, sách Kết nối tri thức, Toán 5 tập hai): tỉ số, tỉ số phần trăm, tỉ lệ bản đồ; bài toán tìm hai số theo tổng (hoặc hiệu) và tỉ số; tính tỉ số phần trăm, giá trị phần trăm; máy tính cầm tay; thể tích và các đơn vị đo thể tích; hình khai triển; diện tích và thể tích của hình hộp chữ nhật, hình lập phương. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Trường đã học số đo thời gian, vận tốc (Chủ đề 10) trước khi kiểm tra thì ôn thêm phần đó trong sách.",
+    note: "Toán 5 tập hai, Bài 36–55: tỉ số, tỉ số phần trăm, tỉ lệ bản đồ; tìm hai số khi biết tổng (hiệu) và tỉ số; máy tính cầm tay; thể tích, hình hộp chữ nhật, hình lập phương. Trường đã học số đo thời gian, vận tốc (Chủ đề 10) thì ôn thêm phần đó trong sách.",
     questions: [
       { topic: "Tỉ số, tỉ số phần trăm", type: "mc", q: "Tỉ số phần trăm 27% viết dưới dạng phân số là:",
         o: ["27/100", "27/10", "27/1000", "100/27"],
@@ -309,7 +309,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-gk2-ngau-nhien": {
-    note: "Nửa đầu học kì II (Bài 36–55, sách Kết nối tri thức). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Trường đã học số đo thời gian, vận tốc thì ôn thêm phần đó trong sách.",
+    note: "Toán 5 tập hai, Bài 36–55. Trường đã học số đo thời gian, vận tốc thì ôn thêm phần đó trong sách.",
     questions: [
       { topic: "Tỉ số, tỉ số phần trăm", type: "mc", q: "Tỉ số phần trăm 45% đọc là:",
         o: ["bốn mươi lăm phần trăm", "bốn mươi lăm phần mười", "bốn mươi năm phần trăm", "bốn lăm phần nghìn"],
@@ -562,7 +562,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      quãng đường của hai xe, hai người đi ngược chiều (vị trí các điểm đúng tỉ lệ). Đáp án tính lại, hình đọc lại bằng tests/toan5-ck2.js.
      Câu tự soạn, đã dò với sách bản in năm 2026 (G1HH5T004h26): không dùng bối cảnh, số liệu của bài tập, ví dụ trong sách. */
   "toan5-ck2-de1": {
-    note: "Cả năm học, trọng tâm học kì II (Bài 36–75, sách Kết nối tri thức, Toán 5 tập hai): các đơn vị đo thời gian; cộng, trừ, nhân, chia số đo thời gian; các bài toán chuyển động đều (vận tốc, quãng đường, thời gian); thu thập, phân loại, sắp xếp số liệu, biểu đồ hình quạt tròn, tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện; ôn tỉ số phần trăm, bài toán tổng – tỉ, mét khối, diện tích và thể tích hình hộp chữ nhật; ôn chia số thập phân, hình thang, hình tròn (học kì I). 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 5, cả năm học, trọng tâm học kì II (Bài 36–75): số đo thời gian, vận tốc, quãng đường, thời gian; biểu đồ hình quạt tròn; ôn tỉ số phần trăm, thể tích, số thập phân, hình thang, hình tròn. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Chia số thập phân", type: "mc", q: "Kết quả của phép chia 47,6 : 4 là:",
         o: ["11,9", "1,19", "119", "10,9"],
@@ -632,7 +632,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-ck2-de2": {
-    note: "Cả năm học, trọng tâm học kì II (Bài 36–75, sách Kết nối tri thức, Toán 5 tập hai): các đơn vị đo thời gian; cộng, trừ, nhân, chia số đo thời gian; các bài toán chuyển động đều (vận tốc, quãng đường, thời gian); thu thập, phân loại, sắp xếp số liệu, biểu đồ hình quạt tròn, tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện; ôn tỉ số phần trăm, bài toán tổng – tỉ, mét khối, diện tích và thể tích hình hộp chữ nhật; ôn chia số thập phân, hình thang, hình tròn (học kì I). 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 5, cả năm học, trọng tâm học kì II (Bài 36–75): số đo thời gian, vận tốc, quãng đường, thời gian; biểu đồ hình quạt tròn; ôn tỉ số phần trăm, thể tích, số thập phân, hình thang, hình tròn. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Chia số thập phân", type: "fill", q: "8,45 : 5 = ___", ans: ["1,69"],
         x: "Đặt tính rồi chia như chia số tự nhiên, viết dấu phẩy ở thương trước khi chia chữ số hàng phần mười: 8,45 : 5 = 1,69. Thử lại: 1,69 × 5 = 8,45.", lv: 1 },
@@ -705,7 +705,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-ck2-ngau-nhien": {
-    note: "Cả năm học, trọng tâm học kì II (Bài 36–75, sách Kết nối tri thức). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Toán 5, cả năm học, trọng tâm học kì II (Bài 36–75). Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Chia số thập phân", type: "tf", q: "36,9 : 9 = 4,1", a: true,
         x: "36 chia 9 được 4; viết dấu phẩy rồi chia 9 cho 9 được 1. Vậy 36,9 : 9 = 4,1.", lv: 1 },
@@ -901,7 +901,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      góc, hình vuông, hình chữ nhật có số đo đúng tỉ lệ, bảng đơn vị đo diện tích. Đáp án tính lại bằng tests/toan5-gk1.js. Câu tự
      soạn, đã dò với sách bản in năm 2026 (G1HH5T003h26): không dùng bối cảnh, số liệu của bài tập, ví dụ trong sách. */
   "toan5-gk1-de1": {
-    note: "Nửa đầu học kì I (Bài 1–18, sách Kết nối tri thức, Toán 5 tập một): ôn tập số tự nhiên, phân số, các phép tính với số tự nhiên và phân số, hình học và đo lường; phân số thập phân, cộng, trừ hai phân số khác mẫu số, hỗn số; số thập phân, so sánh, viết số đo đại lượng dưới dạng số thập phân, làm tròn số thập phân; ki-lô-mét vuông, héc-ta, các đơn vị đo diện tích. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Trường chỉ kiểm tra đến Bài 14 thì bỏ qua 3 câu về các đơn vị đo diện tích.",
+    note: "Toán 5 tập một, Bài 1–18: ôn số tự nhiên, phân số, hình học, đo lường; phân số thập phân, hỗn số; số thập phân; ki-lô-mét vuông, héc-ta. Trường chỉ kiểm tra đến Bài 14 thì bỏ qua các câu về đơn vị đo diện tích.",
     questions: [
       { topic: "Ôn tập số tự nhiên", type: "fill", q: "Số gồm 7 triệu, 4 trăm nghìn, 5 nghìn và 6 đơn vị viết là ___", ans: ["7 405 006"],
         x: "Số đó bằng 7 000 000 + 400 000 + 5 000 + 6. Các hàng chục nghìn, trăm, chục không có đơn vị nào nên ghi chữ số 0 ở các hàng đó: 7 405 006.", lv: 1 },
@@ -977,7 +977,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-gk1-de2": {
-    note: "Nửa đầu học kì I (Bài 1–18, sách Kết nối tri thức, Toán 5 tập một): ôn tập số tự nhiên, phân số, các phép tính với số tự nhiên và phân số, hình học và đo lường; phân số thập phân, cộng, trừ hai phân số khác mẫu số, hỗn số; số thập phân, so sánh, viết số đo đại lượng dưới dạng số thập phân, làm tròn số thập phân; ki-lô-mét vuông, héc-ta, các đơn vị đo diện tích. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Trường chỉ kiểm tra đến Bài 14 thì bỏ qua 3 câu về các đơn vị đo diện tích.",
+    note: "Toán 5 tập một, Bài 1–18: ôn số tự nhiên, phân số, hình học, đo lường; phân số thập phân, hỗn số; số thập phân; ki-lô-mét vuông, héc-ta. Trường chỉ kiểm tra đến Bài 14 thì bỏ qua các câu về đơn vị đo diện tích.",
     questions: [
       { topic: "Ôn tập số tự nhiên", type: "mc", q: "Số thích hợp điền vào chỗ chấm: 6 208 075 = 6 000 000 + 200 000 + … + 70 + 5",
         o: ["8 000", "800", "80 000", "8"],
@@ -1052,7 +1052,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan5-gk1-ngau-nhien": {
-    note: "Nửa đầu học kì I (Bài 1–18, sách Kết nối tri thức). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu. Trường chỉ kiểm tra đến Bài 14 thì bỏ qua 3 câu về các đơn vị đo diện tích.",
+    note: "Toán 5 tập một, Bài 1–18. Trường chỉ kiểm tra đến Bài 14 thì bỏ qua các câu về đơn vị đo diện tích.",
     questions: [
       { topic: "Ôn tập số tự nhiên", type: "mc", q: "Giá trị của chữ số 9 trong số 59 360 412 là:",
         o: ["9 000 000", "900 000", "90 000 000", "9 000"],

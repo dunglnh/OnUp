@@ -357,7 +357,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "congnghe11-ck2-ngau-nhien": {
-    note: "Đề ngẫu nhiên lấy câu của hai đề cố định và 2 câu riêng của Bài 23–24. Nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24: xem đề cương của trường.",
+    note: "Công nghệ 11 – Công nghệ cơ khí, Bài 14–25, trọng tâm Chương VII Ô tô. Nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24: xem đề cương của trường.",
     questions: [
       { topic: "Bánh xe và hệ thống treo. Hệ thống lái", type: "mc", q: "Không khí được bơm vào khoảng trống giữa lốp và vành của bánh xe ô tô qua bộ phận nào?",
         o: ["Van khí", "Vành", "Tanh lốp", "Lớp hoa lốp"],
