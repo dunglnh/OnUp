@@ -3624,6 +3624,16 @@ window.ONTAP_SEED_BANKS = [
       "Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật": [1, 1, 1], "Quang hợp ở thực vật. Hô hấp ở thực vật": [2, 1, 1],
       "Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật": [2, 2, 1], "Tuần hoàn ở động vật": [2, 2, 2],
       "Miễn dịch ở người và động vật": [2, 1, 1], "Bài tiết và cân bằng nội môi": [1, 1, 1] } } },
+  /* Sinh học 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1–9 trừ bài thực hành; Phiên N11-gk1-sinhhoc-ktpl). Kho câu = 50 câu của 2
+     đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I
+     (đề “Ôn chủ đề” rút chung câu hai kho). Nhiều trường chỉ kiểm tra đến Bài 6 nên chủ đề Bài 8–9 chỉ có 4 câu mỗi đề. Hai câu tự luận
+     ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "sinhhoc11-gk1-de1", title: "Sinh học 11 · Giữa kì I · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-gk1-de2", title: "Sinh học 11 · Giữa kì I · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
+  { id: "sinhhoc11-gk1-ngau-nhien", title: "Sinh học 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
+    pool: { from: ["sinhhoc11-gk1-de1", "sinhhoc11-gk1-de2"], matrix: {
+      "Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật": [4, 4, 3], "Quang hợp ở thực vật. Hô hấp ở thực vật": [4, 3, 3],
+      "Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật": [2, 1, 1] } } },
   { id: "sinhhoc11-ck2-ngau-nhien", title: "Sinh học 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js",
     pool: { from: ["sinhhoc11-ck2-de1", "sinhhoc11-ck2-de2"], matrix: {
       "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật": [1, 0, 0], "Cảm ứng ở động vật": [1, 1, 1], "Tập tính ở động vật": [1, 1, 1],
@@ -3646,6 +3656,15 @@ window.ONTAP_SEED_BANKS = [
       "Cạnh tranh, cung – cầu trong nền kinh tế thị trường": [2, 1, 1], "Lạm phát, thất nghiệp": [2, 1, 1],
       "Thị trường lao động và việc làm": [1, 2, 1], "Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh": [2, 1, 1],
       "Đạo đức kinh doanh": [1, 2, 1], "Văn hoá tiêu dùng": [2, 1, 2] } } },
+  /* GDKT&PL 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1–6; Phiên N11-gk1-sinhhoc-ktpl). Kho câu = 50 câu của 2 đề cố định, không
+     có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên bốn chủ đề, đúng chữ bốn chủ đề đầu của kho cuối kì I. Nhiều trường chỉ
+     kiểm tra đến Bài 5 nên chủ đề Bài 6 chỉ có 3 câu mỗi đề. Hai câu tự luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu. */
+  { id: "ktpl11-gk1-de1", title: "GDKT&PL 11 · Giữa kì I · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-gk1-de2", title: "GDKT&PL 11 · Giữa kì I · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
+  { id: "ktpl11-gk1-ngau-nhien", title: "GDKT&PL 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
+    pool: { from: ["ktpl11-gk1-de1", "ktpl11-gk1-de2"], matrix: {
+      "Cạnh tranh, cung – cầu trong nền kinh tế thị trường": [4, 3, 2], "Lạm phát, thất nghiệp": [3, 2, 2],
+      "Thị trường lao động và việc làm": [2, 2, 2], "Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh": [1, 1, 1] } } },
   { id: "ktpl11-ck2-ngau-nhien", title: "GDKT&PL 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js",
     pool: { from: ["ktpl11-ck2-de1", "ktpl11-ck2-de2"], matrix: {
       "Quyền bình đẳng trước pháp luật. Bình đẳng giới": [1, 0, 1], "Quyền bình đẳng giữa các dân tộc, tôn giáo": [1, 1, 0],
@@ -4382,8 +4401,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội", 14, "gk2 ck2"],
     ["Quyền và nghĩa vụ của công dân về bầu cử và ứng cử", 13, "gk2 ck2"], ["Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo", 10, "ck2"],
     ["Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc", 10, "ck2"], ["Một số quyền tự do cơ bản của công dân", 20, "ck2"],
-    ["Cạnh tranh, cung – cầu trong nền kinh tế thị trường", 10, "ck1"], ["Lạm phát, thất nghiệp", 10, "ck1"],
-    ["Thị trường lao động và việc làm", 10, "ck1"], ["Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh", 10, "ck1"],
+    ["Cạnh tranh, cung – cầu trong nền kinh tế thị trường", 27, "gk1 ck1"], ["Lạm phát, thất nghiệp", 23, "gk1 ck1"],
+    ["Thị trường lao động và việc làm", 22, "gk1 ck1"], ["Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh", 16, "gk1 ck1"],
     ["Đạo đức kinh doanh", 10, "ck1"], ["Văn hoá tiêu dùng", 10, "ck1"]
   ],
   "11-lichsu.js": [
@@ -4400,9 +4419,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Tập tính ở động vật", 16, "gk2 ck2"], ["Sinh trưởng và phát triển ở sinh vật", 22, "gk2 ck2"],
     ["Khái quát về sinh sản ở sinh vật. Sinh sản ở thực vật", 12, "ck2"], ["Sinh sản ở động vật", 11, "ck2"],
     ["Mối quan hệ giữa các quá trình sinh lí. Ngành nghề liên quan", 10, "ck2"],
-    ["Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật", 10, "ck1"], ["Quang hợp ở thực vật. Hô hấp ở thực vật", 11, "ck1"],
-    ["Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật", 10, "ck1"], ["Tuần hoàn ở động vật", 12, "ck1"],
-    ["Miễn dịch ở người và động vật", 11, "ck1"], ["Bài tiết và cân bằng nội môi", 10, "ck1"]
+    ["Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật", 31, "gk1 ck1"],
+    ["Quang hợp ở thực vật. Hô hấp ở thực vật", 30, "gk1 ck1"], ["Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật", 18, "gk1 ck1"],
+    ["Tuần hoàn ở động vật", 12, "ck1"], ["Miễn dịch ở người và động vật", 11, "ck1"], ["Bài tiết và cân bằng nội môi", 10, "ck1"]
   ],
   "11-ta.js": [
     ["Pronunciation", 31, "gk1 ck1 gk2 ck2"], ["Unit 6 · Preserving Our Heritage", 18, "gk2 ck2"],
