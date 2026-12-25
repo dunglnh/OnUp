@@ -317,7 +317,7 @@ const soatPhanTo = (src) => {
   return { bao, chia };
 };
 /* màu của biểu đồ nhiều phần (Phiên 9ak, L70): xem đoạn "màu của biểu đồ nhiều phần" ở dưới. */
-const CHE_MO = { "mắt thường": [18], // [ΔE nhỏ nhất, ma trận giả lập trên RGB tuyến tính (Machado, Oliveira, Fernandes 2009, mức 1)]
+const MAT = { "mắt thường": [18], // [ΔE nhỏ nhất, ma trận giả lập trên RGB tuyến tính (Machado, Oliveira, Fernandes 2009, mức 1)]
   "mắt mù màu đỏ": [14, [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]]],
   "mắt mù màu lục": [14, [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]]] };
 const nhanMT = (M, v) => M.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
@@ -355,7 +355,7 @@ const soatMau = (src) => {
     }
     nhieu = true;
     if (gan.has(khoa)) { o.add(ten); return; }
-    const thap = Object.entries(CHE_MO).map(([mat, [can, M]]) => {
+    const thap = Object.entries(MAT).map(([mat, [can, M]]) => {
       let min = Infinity, che = "";
       Object.entries(TOKEN).forEach(([ch, T]) => ["surface", "bg"].forEach((nen) => {
         const N = rgb(T[nen]), [x, y] = [a, b].map((h) => (T[h.fill] ? tron(rgb(T[h.fill]), h.mo, N) : N)), d = deltaE(x, y, M);
@@ -853,8 +853,11 @@ mauXem.forEach((ly, at) => { if (!mauGan.has(at)) err("MAU_DA_XEM", `${at}: khô
   // hình của toan5-ck2-de1 câu 21 trước Phiên 9ak: bốn token -soft
   const MAU_CU = '<svg viewBox="0 0 320 184" width="320"><title>Biểu đồ hình quạt tròn: tỉ số phần trăm số cây mỗi loại trong vườn trường</title><path d="M 92 92 L 92 12 A 80 80 0 0 1 156.7 139 Z" fill="acc-soft" stroke="ink" stroke-width="1.5"/><text x="133.3" y="75.9" text-anchor="middle" font-size="15">35%</text><path d="M 92 92 L 156.7 139 A 80 80 0 0 1 82 171.4 Z" fill="sun-soft" stroke="ink" stroke-width="1.5"/><text x="110.4" y="139.6" text-anchor="middle" font-size="15">17%</text><path d="M 92 92 L 82 171.4 A 80 80 0 0 1 27.3 45 Z" fill="ok-soft" stroke="ink" stroke-width="1.5"/><text x="49.4" y="115.4" text-anchor="middle" font-size="15">33%</text><path d="M 92 92 L 27.3 45 A 80 80 0 0 1 92 12 Z" fill="moc-soft" stroke="ink" stroke-width="1.5"/><text x="70.9" y="55.7" text-anchor="middle" font-size="15">15%</text><rect x="190" y="30" width="16" height="16" fill="acc-soft" stroke="ink" stroke-width="1"/><text x="214" y="43" font-size="15">Phượng</text><rect x="190" y="60" width="16" height="16" fill="sun-soft" stroke="ink" stroke-width="1"/><text x="214" y="73" font-size="15">Bàng</text><rect x="190" y="90" width="16" height="16" fill="ok-soft" stroke="ink" stroke-width="1"/><text x="214" y="103" font-size="15">Xà cừ</text><rect x="190" y="120" width="16" height="16" fill="moc-soft" stroke="ink" stroke-width="1"/><text x="214" y="133" font-size="15">Sấu</text></svg>';
   const BO_MAU = ["sun-soft", "acc-soft", "ok 0.45", "moc 0.45", "sun 0.45"], to = (m) => { const [f, mo] = m.split(" "); return `fill="${f}"${mo ? ` fill-opacity="${mo}"` : ""}`; };
-  // biểu đồ mẫu: mỗi màu một hình quạt 40° quanh tâm (60; 60) và một ô chú giải
-  const quatMau = (ds, viet) => ds.map((m, i) => { const [A, B] = [i, i + 1].map((k) => [60 + 50 * Math.cos((k * 2 * Math.PI) / 9), 60 + 50 * Math.sin((k * 2 * Math.PI) / 9)].map((v) => v.toFixed(1)).join(" ")); return `<path d="${viet ? `M ${A} A 50 50 0 0 1 ${B} L 60 60 Z` : `M 60 60 L ${A} A 50 50 0 0 1 ${B} Z`}" ${to(m)}/>`; }).join("");
+  // biểu đồ mẫu: mỗi màu một hình quạt 40° quanh tâm (x; 60), viết từ tâm hay (nguoc) từ cung về tâm; mỗi màu một ô chú giải
+  const quatMau = (ds, x = 60, nguoc) => ds.map((m, i) => {
+    const [A, B] = [i, i + 1].map((k) => [x + 50 * Math.cos((k * 2 * Math.PI) / 9), 60 + 50 * Math.sin((k * 2 * Math.PI) / 9)].map((v) => v.toFixed(1)).join(" "));
+    return `<path d="${nguoc ? `M ${A} A 50 50 0 0 1 ${B} L ${x} 60 Z` : `M ${x} 60 L ${A} A 50 50 0 0 1 ${B} Z`}" ${to(m)}/>`;
+  }).join("");
   const oMau = (ds) => ds.map((m, i) => `<rect x="130" y="${10 + 26 * i}" width="16" height="16" ${to(m)}/><text x="154" y="${23 + 26 * i}">Phần ${i + 1}</text>`).join("");
   const khung = (s) => `<svg viewBox="0 0 320 160">${s}</svg>`;
   [
@@ -862,13 +865,14 @@ mauXem.forEach((ly, at) => { if (!mauGan.has(at)) err("MAU_DA_XEM", `${at}: khô
     ["hình cũ tô bộ màu mới", MAU_CU.replace(/fill="(ok|moc)-soft"/g, 'fill="$1" fill-opacity="0.45"')],
     ["bộ màu mới, đủ năm phần", khung(quatMau(BO_MAU) + oMau(BO_MAU))],
     ["ok cạnh bad: mắt mù màu đỏ không phân biệt được", khung(quatMau(["sun-soft", "acc-soft", "ok 0.45", "bad 0.45"])), "ở hình quạt cùng tâm: ok độ mờ 0,45 và bad độ mờ 0,45 ΔE 6,6 với mắt mù màu đỏ (sáng);"],
-    ["chỉ gần nhau ở giao diện tối", khung(quatMau(["bad-soft", "sun-soft"], true)), "bad-soft và sun-soft ΔE 13,8 với mắt thường (tối)"],
+    ["chỉ gần nhau ở giao diện tối", khung(quatMau(["bad-soft", "sun-soft"], 60, true)), "bad-soft và sun-soft ΔE 13,8 với mắt thường (tối)"],
     ["chỉ ô chú giải (biểu đồ cột)", khung(oMau(["ok-soft", "bad-soft"])), "ở ô chú giải: ok-soft và bad-soft ΔE 13,7 với mắt thường (sáng)"],
     ["hai ô chú giải cùng màu", khung(oMau(["sun-soft", "acc-soft", "sun-soft"])), "ở ô chú giải: hai ô cùng màu sun-soft;"],
     ["độ mờ ở thẻ g", khung(`<g fill-opacity="0.45">${oMau(["ok", "bad"])}</g>`), "ok độ mờ 0,45 và bad độ mờ 0,45 ΔE 6,6"],
     ["thanh ngang ngắn cùng màu, số ở đầu thanh", khung(oMau(["acc-soft", "acc-soft"]))],
     ["ô vuông không có chữ bên phải", khung(oMau(["acc-soft", "ok-soft"]).replace(/<text x="154"/g, '<text x="124" text-anchor="end"'))],
-    ["hình quạt khác tâm", khung(quatMau(["acc-soft"]) + quatMau(["ok-soft"]).replace("M 60 60 L", "M 200 60 L").replace(/L 110\.0 60\.0 A 50 50 0 0 1 98\.3 92\.1/, "L 250 60 A 50 50 0 0 1 238.3 92.1"))],
+    ["hai hình quạt cùng tâm, viết riêng", khung(quatMau(["acc-soft"]) + quatMau(["ok-soft"])), "ở hình quạt cùng tâm: acc-soft và ok-soft ΔE 7,1"],
+    ["hai hình quạt khác tâm", khung(quatMau(["acc-soft"]) + quatMau(["ok-soft"], 200))],
     ["hình chia phần: hình quạt cùng màu", khung(quatMau(["acc 0.6", "acc 0.6", "none"]))]
   ].forEach(([ten, src, ...chu]) => {
     const at = "màu của biểu đồ nhiều phần, tự thử " + ten, { bao } = soatMau(src), hinh = Quiz.svg(src);
