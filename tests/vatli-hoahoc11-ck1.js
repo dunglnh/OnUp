@@ -853,10 +853,10 @@ MON.forEach((m) => {
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * tat.length)); };
   const gan_ = [], cu = ca.map((x) => ({ id: x.id, c: capAm(x.q), q: x.q }));
   MON.forEach((m) => m.kho.forEach((q) => { const c = capAm(q); cu.forEach((p) => { const chung = [...c].filter((x) => p.c.has(x)); if (chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, p.c.size)) gan_.push(`${ten.get(q)} ~ ${p.id}: ${chung.join(", ")} | ${p.q.q.slice(0, 160)}`); }); }));
-  // đã xem (Phiên N11-ck1-vatli-hoahoc): vl1#1 hỏi chu kì, vl1#4 đọc đồ thị, câu KHTN 7 hỏi định nghĩa biên độ; vl2#16 đổi tần số ra bước sóng rồi tìm dải sóng, câu lớp 12 hỏi bức xạ có bước sóng dài nhất; hhr#5 hỏi chất không điện
+  // đã xem (Phiên N11-ck1-vatli-hoahoc): vl1#1 hỏi chu kì, câu KHTN 7 hỏi định nghĩa biên độ; vl2#16 đổi tần số ra bước sóng rồi tìm dải sóng, câu lớp 12 hỏi bức xạ có bước sóng dài nhất; hhr#5 hỏi chất không điện
   // li, câu lớp 9 hỏi tên nước vôi trong; hhr#9 là dung dịch ammonia, câu lớp 12 hỏi amino acid làm
   // xanh quỳ tím; hh1#18 chiết caffeine, câu lớp 12 hỏi muối không tan.
-  const GAN_DA_XEM = ["vl1#1 ~ khtn7-ck1-ngau-nhien", "vl1#4 ~ khtn7-ck1-ngau-nhien", "vl2#16 ~ vatli12-ck2-de2", "hhr#5 ~ khtn9-ck2-de1", "hhr#9 ~ hoahoc12-tn-de1", "hh1#18 ~ hoahoc12-ck2-de2"];
+  const GAN_DA_XEM = ["vl1#1 ~ khtn7-ck1-ngau-nhien", "vl2#16 ~ vatli12-ck2-de2", "hhr#5 ~ khtn9-ck2-de1", "hhr#9 ~ hoahoc12-tn-de1", "hh1#18 ~ hoahoc12-ck2-de2"];
   const conLai = gan_.filter((g) => !GAN_DA_XEM.includes(g.replace(/: .*$/, "")));
   assert.deepEqual(conLai, [], "đề bài gần trùng câu của kho cùng nội dung:\n" + conLai.join("\n"));
   GAN_DA_XEM.forEach((g) => assert.ok(gan_.some((x) => x.startsWith(g + ":")), "cặp đã xem không còn gần trùng, bỏ khỏi GAN_DA_XEM: " + g));

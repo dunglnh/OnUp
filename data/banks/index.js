@@ -3572,6 +3572,15 @@ window.ONTAP_SEED_BANKS = [
       "Dao động điều hoà. Vận tốc, gia tốc trong dao động điều hoà": [2, 1, 2], "Sự chuyển hoá năng lượng trong dao động điều hoà": [1, 1, 1],
       "Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng": [1, 1, 1], "Mô tả sóng. Sóng ngang. Sóng dọc. Sóng điện từ": [3, 2, 1],
       "Giao thoa sóng": [1, 2, 1], "Sóng dừng": [2, 1, 1] } } },
+  /* Vật lí 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1–7, Chương I Dao động; Phiên N11-gk1-vatli-hoahoc). Kho câu = 50 câu của 2 đề cố
+     định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I (đề “Ôn
+     chủ đề” rút chung câu hai kho). Hai câu tự luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "vatli11-gk1-de1", title: "Vật lí 11 · Giữa kì I · Đề 1", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
+  { id: "vatli11-gk1-de2", title: "Vật lí 11 · Giữa kì I · Đề 2", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
+  { id: "vatli11-gk1-ngau-nhien", title: "Vật lí 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js",
+    pool: { from: ["vatli11-gk1-de1", "vatli11-gk1-de2"], matrix: {
+      "Dao động điều hoà. Vận tốc, gia tốc trong dao động điều hoà": [5, 4, 3], "Sự chuyển hoá năng lượng trong dao động điều hoà": [3, 3, 3],
+      "Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng": [2, 1, 1] } } },
   { id: "hoahoc11-ck1-de1", title: "Hóa học 11 · Cuối kì I · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-ck1-de2", title: "Hóa học 11 · Cuối kì I · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-ck1-ngau-nhien", title: "Hóa học 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
@@ -3580,6 +3589,15 @@ window.ONTAP_SEED_BANKS = [
       "Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen": [2, 1, 1], "Sulfur và sulfur dioxide. Sulfuric acid và muối sulfate": [2, 1, 1],
       "Hợp chất hữu cơ. Phương pháp tách biệt và tinh chế": [2, 2, 1], "Công thức phân tử hợp chất hữu cơ": [1, 1, 1],
       "Cấu tạo hoá học hợp chất hữu cơ": [1, 1, 1] } } },
+  /* Hoá học 11 · Kiểm tra giữa học kì I (Kết nối tri thức, Bài 1, 2, 4–6; Phiên N11-gk1-vatli-hoahoc). Kho câu = 50 câu của 2 đề cố định,
+     không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên ba chủ đề, đúng chữ ba chủ đề đầu của kho cuối kì I. Hai câu tự
+     luận ở hai ô Vận dụng khác nhau: mỗi lần rút nhiều nhất 2 câu tự luận. */
+  { id: "hoahoc11-gk1-de1", title: "Hóa học 11 · Giữa kì I · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
+  { id: "hoahoc11-gk1-de2", title: "Hóa học 11 · Giữa kì I · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
+  { id: "hoahoc11-gk1-ngau-nhien", title: "Hóa học 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
+    pool: { from: ["hoahoc11-gk1-de1", "hoahoc11-gk1-de2"], matrix: {
+      "Khái niệm về cân bằng hoá học": [3, 2, 2], "Cân bằng trong dung dịch nước": [3, 2, 2],
+      "Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen": [4, 4, 3] } } },
   /* Hoá học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 11, Bài 15–17, 19; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Hoá học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 17 hay kiểm tra cả Bài 20 (alcohol) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo tên Bài 15, 16, 17, 19 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Alkane): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "hoahoc11-gk2-de1", title: "Hóa học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-gk2-de2", title: "Hóa học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
@@ -4352,8 +4370,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Kinh tế khu vực Đông Nam Á", 10, "ck1"], ["Hiệp hội các quốc gia Đông Nam Á (ASEAN)", 11, "ck1"]
   ],
   "11-hoahoc.js": [
-    ["Khái niệm về cân bằng hoá học", 10, "ck1"], ["Cân bằng trong dung dịch nước", 10, "ck1"],
-    ["Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen", 10, "ck1"],
+    ["Khái niệm về cân bằng hoá học", 24, "gk1 ck1"], ["Cân bằng trong dung dịch nước", 23, "gk1 ck1"],
+    ["Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen", 31, "gk1 ck1"],
     ["Sulfur và sulfur dioxide. Sulfuric acid và muối sulfate", 10, "ck1"], ["Hợp chất hữu cơ. Phương pháp tách biệt và tinh chế", 10, "ck1"],
     ["Công thức phân tử hợp chất hữu cơ", 10, "ck1"], ["Cấu tạo hoá học hợp chất hữu cơ", 10, "ck1"], ["Alkane", 13, "gk2 ck2"],
     ["Hydrocarbon không no", 18, "gk2 ck2"], ["Arene (Hydrocarbon thơm)", 14, "gk2 ck2"], ["Dẫn xuất halogen", 16, "gk2 ck2"],
@@ -4429,9 +4447,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Lực tương tác giữa các điện tích", 14, "gk2 ck2"], ["Khái niệm điện trường. Điện trường đều", 18, "gk2 ck2"],
     ["Thế năng điện. Điện thế", 16, "gk2 ck2"], ["Tụ điện", 15, "gk2 ck2"], ["Cường độ dòng điện. Điện trở. Định luật Ohm", 12, "ck2"],
     ["Nguồn điện", 11, "ck2"], ["Năng lượng và công suất điện", 12, "ck2"],
-    ["Dao động điều hoà. Vận tốc, gia tốc trong dao động điều hoà", 10, "ck1"], ["Sự chuyển hoá năng lượng trong dao động điều hoà", 10, "ck1"],
-    ["Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng", 10, "ck1"], ["Mô tả sóng. Sóng ngang. Sóng dọc. Sóng điện từ", 12, "ck1"],
-    ["Giao thoa sóng", 10, "ck1"], ["Sóng dừng", 10, "ck1"]
+    ["Dao động điều hoà. Vận tốc, gia tốc trong dao động điều hoà", 33, "gk1 ck1"],
+    ["Sự chuyển hoá năng lượng trong dao động điều hoà", 27, "gk1 ck1"],
+    ["Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng", 18, "gk1 ck1"],
+    ["Mô tả sóng. Sóng ngang. Sóng dọc. Sóng điện từ", 12, "ck1"], ["Giao thoa sóng", 10, "ck1"], ["Sóng dừng", 10, "ck1"]
   ],
   "12-congnghe.js": [
     ["Giới thiệu tổng quan về kĩ thuật điện", 12, "gk1 ck1 tn"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 12, "gk1 ck1 tn"],
