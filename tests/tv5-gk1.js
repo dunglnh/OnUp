@@ -47,7 +47,7 @@ assert.deepEqual(p.pool.from, DE, "đề ngẫu nhiên lấy câu của hai đ�
   assert.equal(b.minutes, 40, b.id + ": 40 phút (có câu Viết tự chấm, như các kho Tiếng Việt 5 trước)");
   assert.equal(b.grade, 5); assert.equal(b.subject, "Tiếng Việt"); assert.equal(b.file, "5-tv.js");
   assert.ok(!/Sở GD&ĐT/.test(b.note), b.id + ": đề giữa kì không có câu về đề chung của Sở (Thông tư 89/2026 chỉ áp dụng cuối kì)");
-  assert.ok(/^Nửa đầu học kì I \(tuần 1–8, Bài 1–16/.test(b.note), b.id + ": lời dặn ghi phạm vi tuần 1–8, Bài 1–16");
+  assert.ok(/^Tiếng Việt 5 tập một, Bài 1–16[.:]/.test(b.note), b.id + ": lời dặn ghi phạm vi Bài 1–16");
 });
 assert.equal(d1.questions.length, d1.n); assert.equal(d2.questions.length, d2.n);
 const kho = p.questions, rieng = kho.filter((q) => q.src === S.pool);

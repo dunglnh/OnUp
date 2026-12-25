@@ -42,19 +42,19 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   DAU: phần đầu của lời dặn (sách, phạm vi cuối năm học); PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); SAU: câu lời dặn
-   nhắc trường học khác phạm vi; CUOI: câu ngay trước câu về đề chung của Sở; PHAM_VI: phạm vi của môn ghi ở ck2-l12 (“Bài a–b, trọng tâm
+   DAU: phần đầu của lời dặn (môn, phạm vi bài); PHAN: các phần của phạm vi (chia hết số câu của ma trận); SAU: câu lời dặn
+   nhắc trường học khác phạm vi; PHAM_VI: phạm vi của môn ghi ở ck2-l12 (“Bài a–b, trọng tâm
    Bài c–d”); ON: các bài ôn (chủ đề đúng chữ của kho giữa kì II); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục lục;
    bài thực hành không ra chủ đề riêng); RUT_GON: tên bài rút gọn cho vừa mã đề "Ôn chủ đề" (tối đa 80 kí tự) → tên trong mục lục. */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const MON = [
   { ma: "lichsu", ten: "Lịch sử", sach: "lich-su-12", ki: "ls",
-    DAU: "Sách Kết nối tri thức, Lịch sử 12. Phạm vi cuối năm học: Bài 10–17, trọng tâm Bài 14–17. ",
+    DAU: "Lịch sử 12, Bài 10–17: ",
     PHAN: [["Chủ đề 4 Công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay (Bài 10–11; ôn)", 10, 11],
       ["Chủ đề 5 Lịch sử đối ngoại của Việt Nam thời cận – hiện đại (Bài 12–13 ôn; Bài 14)", 12, 14],
       ["Chủ đề 6 Hồ Chí Minh trong lịch sử Việt Nam (Bài 15–17)", 15, 17]],
-    SAU: ["Trường chỉ kiểm tra Chủ đề 6 thì bỏ qua các câu Bài 10–14; trường kiểm tra cả Bài 9 (bảo vệ Tổ quốc từ sau tháng 4 – 1975) thì phụ huynh đối chiếu với đề cương của trường."],
-    CUOI: "Có lời giải từng câu.", PHAM_VI: "Lịch sử: Bài 10–17, trọng tâm Bài 14–17.", ON: [10, 13],
+    SAU: ["trọng tâm Bài 14", "(Bài 15–17)", "Trường chỉ kiểm tra Chủ đề 6 thì bỏ qua các câu Bài 10–14; trường kiểm tra cả Bài 9 thì xem đề cương của trường."],
+    PHAM_VI: "Lịch sử: Bài 10–17, trọng tâm Bài 14–17.", ON: [10, 13],
     BAI: [["Khái quát về công cuộc Đổi mới từ năm 1986 đến nay", 10], ["Thành tựu cơ bản và bài học của công cuộc Đổi mới", 11],
       ["Hoạt động đối ngoại trong đấu tranh giành độc lập dân tộc", 12], ["Hoạt động đối ngoại trong kháng chiến chống Pháp và chống Mỹ", 13],
       ["Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay", 14], ["Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh", 15],
@@ -63,13 +63,12 @@ const MON = [
       "Hoạt động đối ngoại trong đấu tranh giành độc lập dân tộc": "Hoạt động đối ngoại của Việt Nam trong đấu tranh giành độc lập dân tộc (từ đầu thế kỉ XX đến Cách mạng tháng Tám năm 1945)",
       "Hoạt động đối ngoại trong kháng chiến chống Pháp và chống Mỹ": "Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Pháp (1945 – 1954) và kháng chiến chống Mỹ (1954 – 1975)" } },
   { ma: "diali", ten: "Địa lí", sach: "dia-li-12", ki: "dl",
-    DAU: "Sách Kết nối tri thức, Địa lí 12 (bản chỉnh sửa năm 2026). Phạm vi cuối năm học: Bài 20–35, trọng tâm Bài 28–33. ",
+    DAU: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 20–35 (trừ bài thực hành): ",
     PHAN: [["Phần 3 Địa lí các ngành kinh tế, các ngành dịch vụ (Bài 20–23; ôn)", 20, 23],
       ["Phần 4 Địa lí các vùng kinh tế – xã hội, Bài 24–27 (ôn: Trung du và miền núi phía Bắc, Đồng bằng sông Hồng, Bắc Trung Bộ)", 24, 27],
       ["Phần 4 Địa lí các vùng kinh tế – xã hội, Bài 28–34 (Duyên hải Nam Trung Bộ và Tây Nguyên, Đông Nam Bộ, Đồng bằng sông Cửu Long, Biển Đông và các đảo, quần đảo)", 28, 34]],
-    SAU: ["Bài 23, 26, 29, 32, 34, 35 là bài thực hành nên không có câu riêng.", "Trường chỉ kiểm tra Bài 28–33 thì bỏ qua các câu ôn Bài 20–27.",
-      "Số liệu trong các câu có biểu đồ, bảng là số liệu tự đặt."],
-    CUOI: "Một số câu cần máy tính cầm tay. Có lời giải từng câu.", PHAM_VI: "Địa lí: Bài 20–35, trọng tâm Bài 28–33.", ON: [20, 27],
+    SAU: ["(Bài 28–33)", "Trường chỉ kiểm tra Bài 28–33 thì bỏ qua các câu ôn", "số liệu trong biểu đồ, bảng là số giả định"],
+    PHAM_VI: "Địa lí: Bài 20–35, trọng tâm Bài 28–33.", ON: [20, 27],
     BAI: [["Vai trò, các nhân tố ảnh hưởng đến các ngành dịch vụ", 20], ["Giao thông vận tải và bưu chính viễn thông", 21], ["Thương mại và du lịch", 22],
       ["Khai thác thế mạnh ở Trung du và miền núi phía Bắc", 24], ["Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng", 25], ["Phát triển kinh tế – xã hội ở Bắc Trung Bộ", 27],
       ["Phát triển kinh tế – xã hội ở Nam Trung Bộ", 28], ["Phát triển kinh tế – xã hội ở Đông Nam Bộ", 30], ["Sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long", 31],
@@ -120,8 +119,8 @@ const [LS, DL] = MON;
     [...m.DE, m.pool.id].forEach((id) => assert.ok(ev.banks.includes(id), id + " gắn vào ck2-l12"));
     assert.ok(ev.scope.includes(m.PHAM_VI), "phạm vi của ck2-l12 ghi " + m.PHAM_VI);
     const [tu, den, t1, t2] = /Bài (\d+)–(\d+), trọng tâm Bài (\d+)–(\d+)\.$/.exec(m.PHAM_VI).slice(1).map(Number);
-    assert.ok(m.DAU.includes(`Bài ${tu}–${den}, trọng tâm Bài ${t1}–${t2}.`), m.ma + ": lời dặn ghi phạm vi như lịch thi");
-    assert.ok(m.PHAN[0][1] === tu && m.PHAN[m.PHAN.length - 1][2] >= t2, m.ma + ": các phần của lời dặn đi từ bài đầu của phạm vi đến hết phần trọng tâm");
+    assert.ok(m.DAU.includes(`Bài ${tu}–${den}`), m.ma + ": lời dặn ghi phạm vi như lịch thi");
+    assert.ok(m.PHAN[0][1] === tu && m.PHAN[m.PHAN.length - 1][2] >= t2, m.ma + ": các phần (PHAN) đi từ bài đầu của phạm vi đến hết phần trọng tâm");
     assert.ok(m.ON[0] === tu && m.ON[1] < t1, m.ma + ": phần ôn đứng trước phần trọng tâm");
   });
 }
@@ -568,11 +567,10 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi; số câu mỗi phần (tính từ ma trận); trường học khác phạm vi; câu cuối rồi câu về đề chung của Sở
     const note = bank(id).note;
-    assert.ok(note.startsWith(m.DAU + m.PHAN[0][0]), id + ": lời dặn mở đầu bằng sách, phạm vi");
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     m.SAU.forEach((x) => assert.ok(note.includes(x), id + ": lời dặn có “" + x + "”"));
-    assert.ok(note.endsWith(m.CUOI + " " + SO), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” rồi câu về đề chung của Sở");
+    assert.ok(note.endsWith(" " + SO), id + ": lời dặn kết thúc bằng câu về đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chủ đề, phần của lời dặn đúng mục lục
   const readme = path.join(BOOK, "lop-12", m.sach, "README.md");

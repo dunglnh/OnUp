@@ -492,14 +492,12 @@ assert.ok(Object.entries(M).filter(([t]) => t !== CHU_DE[0][0]).every(([, v]) =>
 // số câu Bài 1 và mỗi phân môn đúng như lời dặn của đề
 const theoMon = ["Vật lí", "Hoá học", "Sinh học"].map((m) => [m, sum(Object.entries(M).filter(([t]) => monCua(t) === m).map(([, v]) => sum(v)))]);
 const soBai1 = sum(M[CHU_DE[0][0]]);
-[S.de1, S.de2].forEach((id) => {
-  assert.ok(new RegExp(`Bài 1 \\([^)]*\\) ${soBai1} câu`).test(bank(id).note), id + ": lời dặn ghi Bài 1 " + soBai1 + " câu");
-  theoMon.forEach(([m, k]) => assert.ok(new RegExp(`${m} ${PHAM_VI[m]} \\([^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + m + " " + k + " câu"));
+[S.de1, S.de2, S.own].forEach((id) => {
+  assert.ok(bank(id).note.includes(`Mỗi đề ${soBai1} câu Bài 1, ` + theoMon.map(([m, k]) => k + " câu " + m).join(", ")), id + ": lời dặn ghi số câu mỗi phân môn");
+  theoMon.forEach(([m]) => assert.ok(bank(id).note.includes(`${m} ${PHAM_VI[m]}`), id + ": lời dặn ghi phạm vi " + m));
 });
-assert.ok(bank(S.own).note.includes(`mỗi lần rút ${soBai1} câu Bài 1, ` + theoMon.map(([m, k]) => k + " câu " + m).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu mỗi phân môn");
-theoMon.forEach(([m]) => assert.ok(bank(S.own).note.includes(`${m} ${PHAM_VI[m]}`), "lời dặn của đề ngẫu nhiên ghi phạm vi " + m));
-// đề giữa kì: lời dặn nhắc đối chiếu đề cương của trường, không có câu về đề chung của Sở; ba đề gắn vào gk1-l9, phạm vi KHTN khớp lời dặn
-[S.de1, S.de2, S.own].forEach((id) => assert.ok(/đối chiếu với đề cương của trường/.test(bank(id).note) && !/Sở GD&ĐT/.test(bank(id).note), id + ": lời dặn nhắc đề cương của trường, không nói đề chung của Sở"));
+// đề giữa kì: lời dặn nhắc xem đề cương của trường, không có câu về đề chung của Sở; ba đề gắn vào gk1-l9, phạm vi KHTN khớp lời dặn
+[S.de1, S.de2, S.own].forEach((id) => assert.ok(/xem đề cương của trường/.test(bank(id).note) && !/Sở GD&ĐT/.test(bank(id).note), id + ": lời dặn nhắc đề cương của trường, không nói đề chung của Sở"));
 {
   const ctxL = vm.createContext({ window: {} }); vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctxL);
   const e = ctxL.window.ONTAP_SEED_EVENTS.find((x) => x.id === "gk1-l9");

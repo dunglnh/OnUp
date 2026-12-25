@@ -531,7 +531,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Hoá học 10 · Kiểm tra giữa học kì I (sách Kết nối tri thức, bản in năm 2026, Mở đầu và Bài 1–8 trừ bài ôn tập). Kiểm tra: tests/vatli-hoahoc10-gk1.js */
   "hoahoc10-gk1-de1": {
-    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu về xu hướng biến đổi tính chất, định luật tuần hoàn (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
+    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu thuộc chủ đề “Xu hướng biến đổi tính chất. Định luật tuần hoàn” (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "Trong bốn công việc sau, đâu là việc của nhà hoá học?",
         o: ["Tìm cách tổng hợp một loại thuốc nhuộm bền màu", "Tính trước thời điểm xảy ra nhật thực toàn phần", "Khảo sát đường bay tránh rét của đàn chim én", "Thiết kế một cây cầu chịu được gió bão"],
@@ -609,7 +609,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc10-gk1-de2": {
-    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu về xu hướng biến đổi tính chất, định luật tuần hoàn (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
+    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu thuộc chủ đề “Xu hướng biến đổi tính chất. Định luật tuần hoàn” (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "Cho phóng điện trong ống chứa khí rất loãng, J. J. Thomson thấy từ cực âm phát ra một chùm hạt; chùm hạt này lệch về phía bản kim loại tích điện dương. Đó là chùm hạt gì?",
         o: ["Chùm hạt electron", "Chùm hạt proton", "Chùm hạt neutron", "Chùm hạt α"],

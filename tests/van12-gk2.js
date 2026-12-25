@@ -209,11 +209,10 @@ assert.deepEqual([S.de1, S.de2].map((id) => KIEU.find(([, re]) => re.test(viet.f
 // từ khoá vấn đề nghị luận xã hội của các đề thi thử vào 10 (VAN_DE ở tests/van9-vao10.js) không có ở đề bài câu Viết
 ["so sánh bản thân", "nghệ thuật truyền thống", "nhận lỗi", "khuyết tật", "giữ lời hứa", "thức khuya"].forEach((k) => viet.forEach((q) => assert.ok(!q.q.toLowerCase().includes(k), "đề Viết trùng vấn đề của đề thi thử vào 10: " + k)));
 // note của đề ngẫu nhiên (Phiên BS12): phạm vi, nhắc trường đã học sang Bài 8, không có câu về đề chung của Sở
-assert.ok(/^Giữa học kì II \(Bài 6–7\)/.test(p.note) && /đã học sang Bài 8/.test(p.note) && !/Sở GD&ĐT/.test(p.note), p.id + ": note ghi phạm vi, nhắc Bài 8");
+assert.ok(/^Ngữ văn 12 tập hai, Bài 6–7\./.test(p.note) && /đã học sang Bài 8 thì xem đề cương của trường/.test(p.note) && !/Sở GD&ĐT/.test(p.note), p.id + ": note ghi phạm vi, nhắc Bài 8");
 [d1, d2].forEach((b) => {
-  assert.ok(/Trường đã học Bài 8 \(Dữ liệu trong văn bản thông tin\) trước khi kiểm tra thì đối chiếu đề cương của trường/.test(b.note), b.id + ": note nhắc trường đã học Bài 8");
-  assert.ok(/10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": note ghi ma trận");
-  assert.ok(/Giữa học kì II \(Bài 6–7\)/.test(b.note), b.id + ": note ghi phạm vi");
+  assert.ok(/Trường đã học Bài 8 \(Dữ liệu trong văn bản thông tin\) thì xem đề cương của trường/.test(b.note), b.id + ": note nhắc trường đã học Bài 8");
+  assert.ok(/^Ngữ văn 12 tập hai, Bài 6–7: /.test(b.note), b.id + ": note ghi phạm vi");
   assert.ok(!/Sở GD&ĐT/.test(b.note), b.id + ": giữa kì II không có câu về đề chung của Sở (Thông tư 89/2026 chỉ ở cuối kì)");
 });
 {

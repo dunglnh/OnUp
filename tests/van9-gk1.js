@@ -78,11 +78,11 @@ assert.ok(rieng.length >= d1.n * 0.8, "đề ngẫu nhiên có khoảng 25 câu 
 const PSG = Object.assign({}, d1.passages, d2.passages, p.passages);
 const ten = new Map();
 [S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("van9-gk1-", "") + "#" + (i + 1))));
-// lời dặn: đề giữa kì I tra được ghi “tuần 1 đến tuần 9”; trường thi đến Bài 2 hoặc Bài 4 thì đối chiếu đề cương; đề giữa kì không có
+// lời dặn: đề giữa kì I tra được ghi “tuần 1 đến tuần 9”; trường thi đến Bài 2 hoặc Bài 4 thì xem đề cương; đề giữa kì không có
 // câu về đề chung của Sở (chỉ đề cuối kì của lớp 9)
 [d1, d2].forEach((b) => assert.ok(/Bài 1–3/.test(b.note) && /tuần 1 đến tuần 9/.test(b.note), b.id + ": lời dặn ghi Bài 1–3, tuần 1 đến tuần 9"));
 [d1, d2, p].forEach((b) => {
-  assert.ok(/Bài 2 hoặc đến Bài 4/.test(b.note) && /đối chiếu đề cương/.test(b.note), b.id + ": lời dặn nhắc đối chiếu đề cương");
+  assert.ok(/Bài 2 hoặc đến Bài 4 thì xem đề cương/.test(b.note), b.id + ": lời dặn nhắc xem đề cương");
   assert.ok(!/Sở|đề chung/.test(b.note), b.id + ": đề giữa kì không nói về đề chung của Sở");
 });
 {

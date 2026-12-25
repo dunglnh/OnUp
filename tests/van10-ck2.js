@@ -536,11 +536,10 @@ assert.ok(viet.filter((q) => q.src === S.pool).every((q) => [6, 7].includes(kieu
 // vấn đề nghị luận xã hội, đề tài Viết không trùng các đề Viết của kho giữa kì II, của Ôn tập học kì II trong sách
 ["hoạt động vì cộng đồng", "Tình thế lựa chọn khó khăn", "không gian sinh hoạt cộng đồng", "trưởng ban truyền thông"].forEach((k) => viet.forEach((q) => assert.ok(!q.q.includes(k), "đề Viết trùng đề tài: " + k)));
 // note: phạm vi, nhắc trường chỉ kiểm tra Bài 8–9; lớp 10 không thuộc Thông tư 89/2026 nên không có câu về đề chung của Sở
-assert.ok(/^Cuối năm học \(Bài 6–9, trọng tâm Bài 8–9\)/.test(p.note) && /Trường chỉ kiểm tra Bài 8–9 thì đối chiếu đề cương của trường/.test(p.note) && !/Sở GD&ĐT/.test(p.note), p.id + ": note ghi phạm vi, nhắc trường chỉ kiểm tra Bài 8–9");
-[d1, d2].forEach((b) => {
-  assert.ok(/^Cuối năm học \(Bài 6–9, trọng tâm Bài 8–9\)/.test(b.note) && /10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": note ghi phạm vi, ma trận");
-  assert.ok(/Trường chỉ kiểm tra Bài 8–9 thì đối chiếu đề cương của trường/.test(b.note), b.id + ": note nhắc trường chỉ kiểm tra Bài 8–9");
-  assert.ok(!/Sở GD&ĐT/.test(b.note) && !/Có lời giải từng câu/.test(b.note), b.id + ": không có câu về đề chung của Sở, không ghi «Có lời giải từng câu» (UX24)");
+[d1, d2, p].forEach((b) => {
+  assert.ok(b.note.startsWith("Ngữ văn 10 tập hai, Bài 6–9, trọng tâm Bài 8–9"), b.id + ": note ghi phạm vi");
+  assert.ok(/Trường chỉ kiểm tra Bài 8–9 thì xem đề cương của trường/.test(b.note), b.id + ": note nhắc trường chỉ kiểm tra Bài 8–9");
+  assert.ok(!/Sở GD&ĐT/.test(b.note), b.id + ": không có câu về đề chung của Sở");
 });
 {
   const ctx2 = vm.createContext({ window: {} });

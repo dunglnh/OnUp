@@ -14,7 +14,7 @@
 // tim và thổi ngạt, bảng khoảng cách bảo vệ an toàn lưới điện cao áp theo bảng ghi trong script (Công nghệ 8, tr. 61–62, 64–69). Câu trả lời bằng
 // số, câu có hình, câu sắp xếp, câu nối nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “kĩ”, “lí”; số từ 1 000 ngăn hàng nghìn bằng khoảng trắng; dấu phẩy thập phân, trừ “Scratch 3.0”;
-// không đơn vị hành chính cũ; không tên nhân vật của sách Tin học 8; không số đo khoảng cách an toàn của Bảng 11.1), lời dặn (các bài theo mục lục,
+// không đơn vị hành chính cũ; không tên nhân vật của sách Tin học 8; không số đo khoảng cách an toàn của Bảng 11.1), lời dặn (phạm vi bài,
 // nhắc phần trường có thể dạy khác: Tin học Chủ đề 4 phần lựa chọn, trường chỉ kiểm tra đến Bài 12; Công nghệ Bài 8, 9, Bài 15; số câu mỗi bài;
 // không nói đề chung của Sở), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý, kiểu Đ/S không lặp quá một phần ba; mỗi đề cố định có câu đúng/sai
 // 4 ý, câu trả lời ngắn, câu có hình; câu nối một ô thừa, cặp nối không có chữ chung), mức độ và ma trận (chủ đề theo thứ tự bài, 10 – 8 – 7, hai đề
@@ -606,17 +606,15 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
   assert.ok(!/(?:phương án|lựa chọn) [A-D]\b|câu [A-D]\b/.test(s), at + ": không nhắc vị trí của phương án");
   if (C.kho.includes(q)) assert.ok(!/(?<![\p{L}\d,])\d+(?:,\d+)? m(?![\p{L}])/u.test(s), at + ": không hỏi số đo khoảng cách an toàn của Bảng 11.1 (quy định có thể đã đổi)");
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, nhắc phần trường có thể dạy khác; không có câu về đề chung của Sở (lớp 8 không thuộc Thông tư 89/2026)
+// lời dặn: phạm vi bài, nhắc phần trường có thể dạy khác; không có câu về đề chung của Sở (lớp 8 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: ["Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính", "Bài 12 Từ thuật toán đến chương trình", "Bài 13 Biểu diễn dữ liệu", "Bài 14 Cấu trúc điều khiển",
-    "7 câu Bài 12, 8 câu Bài 13, 10 câu Bài 14", "Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b)", "chỉ kiểm tra đến Bài 12"],
-  [C.m]: ["Chương III An toàn điện", "Bài 11 Tai nạn điện", "Bài 12 Biện pháp an toàn điện", "Bài 13 Sơ cứu người bị tai nạn điện", "Bài 14 Khái quát về mạch điện",
-    "18 câu Chương III, 7 câu Bài 14", "Bài 8, Bài 9", "Bài 15"]
+  [T.m]: ["Tin học 8, Bài 12–14:", "Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b)", "chỉ kiểm tra đến Bài 12"],
+  [C.m]: ["Công nghệ 8, Bài 11–14:", "Bài 8, Bài 9", "Bài 15"]
 };
 MON.forEach((s) => s.from.forEach((id) => {
   const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note) && !/Có lời giải từng câu/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
 }));
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */
@@ -636,7 +634,7 @@ const SO_CAU = { [T.m]: [7, 8, 10], [C.m]: [6, 7, 5, 7] };
 MON.forEach((s) => {
   const p = bank(s.pool), M = p.pool.matrix, cells = Object.values(M), K = s.kho, N = p.n, de = s.from.map((id) => bank(id).questions);
   assert.deepEqual(Object.keys(M), CHU_DE[s.m], s.pool + ": chủ đề của ma trận theo thứ tự bài");
-  assert.deepEqual(cells.map(sum), SO_CAU[s.m], s.pool + ": số câu mỗi bài như lời dặn");
+  assert.deepEqual(cells.map(sum), SO_CAU[s.m], s.pool + ": số câu mỗi bài theo SO_CAU");
   assert.ok(K.every((q) => [1, 2, 3].includes(q.lv)), s.pool + ": câu nào trong kho cũng cần lv");
   assert.ok(cells.every(Array.isArray), s.pool + ": ma trận ghi theo [Biết, Hiểu, Vận dụng]");
   const b = Math.round(0.4 * N), h = Math.round(0.32 * N);

@@ -19,8 +19,8 @@
 // cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “kĩ”, “lí”; số từ 1 000 ngăn hàng nghìn bằng khoảng trắng, trừ năm ở câu Lịch sử công cụ tính toán;
 // dấu phẩy thập phân; số trong công thức dưới 1 000; không đơn vị hành chính cũ; không tên nhân vật của sách Tin học 8; Công nghệ không có chữ của
-// công thức tỉ số truyền kiểu sách cũ, không “khoan”, “thanh răng” mà sách in năm 2026 không dạy), lời dặn (các bài theo mục lục, nhắc phần trường có
-// thể dạy khác, số câu về bảng tính, số câu mỗi chương, công thức tỉ số truyền; không nói đề chung của Sở), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4
+// công thức tỉ số truyền kiểu sách cũ, không “khoan”, “thanh răng” mà sách in năm 2026 không dạy), lời dặn (phạm vi bài, nhắc phần trường có
+// thể dạy khác, công thức tỉ số truyền; không nói đề chung của Sở), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4
 // ý, kiểu Đ/S không lặp quá một phần ba; mỗi đề cố định có câu đúng/sai 4 ý, câu trả lời ngắn, câu có hình; câu nối một ô thừa, cặp nối không có chữ
 // chung), mức độ và ma trận (chủ đề theo thứ tự bài, 10 – 8 – 7, hai đề chia đúng), đáp án đúng không dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất
 // hay ngắn nhất ở không quá một phần ba (và cả hai không dưới một phần sáu) số câu nhiều lựa chọn của mỗi đề, không là lựa chọn duy nhất có chữ của
@@ -736,18 +736,15 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
     assert.ok(!/i\s*=\s*n2|i\s*=\s*Z1\s*[:/]|i\s*=\s*D1\s*[:/]|Z1\s*:\s*Z2\s*=\s*i/.test(s), at + ": tỉ số truyền theo công thức của sách in năm 2026 (i = n1/n2 = Z2/Z1)");
   }
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, nhắc phần trường có thể dạy khác; không có câu về đề chung của Sở (lớp 8 không thuộc Thông tư 89/2026)
+// lời dặn: phạm vi bài, công thức tỉ số truyền, nhắc phần trường có thể dạy khác; không có câu về đề chung của Sở (lớp 8 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: ["Bài 1 Lược sử công cụ tính toán", "Bài 2 Thông tin trong môi trường số", "Bài 3 Thực hành: Khai thác thông tin số", "Bài 4 Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số",
-    "Bài 5 Sử dụng bảng tính giải quyết bài toán thực tế", "Bài 6 Sắp xếp và lọc dữ liệu", "Bài 7 Trình bày dữ liệu bằng biểu đồ", "Bài 8a", "Bài 8b", "13 câu về bảng tính (Bài 5–7)"],
-  [C.m]: ["Chương I Vẽ kĩ thuật", "Bài 1 Một số tiêu chuẩn trình bày bản vẽ kĩ thuật", "Bài 2 Hình chiếu vuông góc", "Bài 3 Bản vẽ chi tiết", "Bài 4 Bản vẽ lắp", "Bài 5 Bản vẽ nhà",
-    "Chương II Cơ khí", "Bài 6 Vật liệu cơ khí", "Bài 7 Truyền và biến đổi chuyển động", "Bài 8 Gia công cơ khí bằng tay", "Bài 9 Ngành nghề trong lĩnh vực cơ khí", "Bài 10",
-    "Chương III", "15 câu Chương I, 10 câu Chương II", "i = n1 : n2"]
+  [T.m]: ["Tin học 8, Bài 1–7:", "bảng tính (Bài 5–7)", "Bài 8a", "Bài 8b"],
+  [C.m]: ["Công nghệ 8, Bài 1–9:", "i = n1 : n2", "Chương III (An toàn điện)"]
 };
 MON.forEach((s) => s.from.forEach((id) => {
   const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
 }));
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */
@@ -777,8 +774,8 @@ MON.forEach((s) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `Đề ${i + 1} của ${s.pool} đúng ma trận ở chủ đề ${t}`));
     assert.ok(d.some((q) => q.type === "tf4") && d.some((q) => q.type === "num" || q.type === "fill"), `${s.pool}: Đề ${i + 1} có câu đúng/sai 4 ý và câu trả lời ngắn`);
     assert.ok(d.every((q) => ["mc", "tf4", "num", "fill", "match", "order"].includes(q.type)), `${s.pool}: Đề ${i + 1} chỉ có dạng câu của khung Công văn 7991 (không tự luận)`);
-    if (s === T) assert.equal(d.filter((q) => BANG_TINH.includes(q.topic)).length, 13, "Tin học: mỗi đề 13 câu về bảng tính (Bài 5–7), như lời dặn");
-    else assert.equal(d.filter((q) => CHUONG_I.includes(q.topic)).length, 15, "Công nghệ: mỗi đề 15 câu Chương I, như lời dặn");
+    if (s === T) assert.equal(d.filter((q) => BANG_TINH.includes(q.topic)).length, 13, "Tin học: mỗi đề 13 câu về bảng tính (Bài 5–7)");
+    else assert.equal(d.filter((q) => CHUONG_I.includes(q.topic)).length, 15, "Công nghệ: mỗi đề 15 câu Chương I");
     // đáp án đúng là lựa chọn dài nhất hay ngắn nhất: mỗi kiểu không quá một phần ba, cả hai không dưới một phần sáu số câu nhiều lựa chọn của đề
     const mcs = d.filter((q) => q.type === "mc"), hon = (q, f) => q.o.slice(1).every((o) => f([...q.o[0]].length, [...o].length));
     const dai = mcs.filter((q) => hon(q, (a, x) => a > x)).length, ngan = mcs.filter((q) => hon(q, (a, x) => a < x)).length;

@@ -567,7 +567,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, loại, ví dụ là Biết; giải thích, phân biệt, đọc hình một bước là Hiểu; đọc lưới thức ăn, tính
      nhiều bước, chọn biện pháp cho một tình huống là Vận dụng. */
   "sinhhoc12-ck2-de1": {
-    note: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ôn môi trường và sinh thái học quần thể; trọng tâm sinh thái học quần xã (Bài 26–32), sinh thái học phục hồi, bảo tồn và phát triển bền vững (Bài 33–35). Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    note: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ôn môi trường và sinh thái học quần thể; trọng tâm sinh thái học quần xã (Bài 26–32), phục hồi hệ sinh thái, bảo tồn, phát triển bền vững (Bài 33–35). Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Môi trường và các nhân tố sinh thái", type: "mc", q: "Nhóm sinh vật nào sau đây gồm toàn sinh vật biến nhiệt?",
         o: ["Thằn lằn, cá rô, giun đất", "Thằn lằn, chim sẻ, cá rô", "Cá rô, dơi, giun đất", "Chuột đồng, thằn lằn, giun đất"],
@@ -656,7 +656,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-ck2-de2": {
-    note: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ôn môi trường và sinh thái học quần thể; trọng tâm sinh thái học quần xã (Bài 26–32), sinh thái học phục hồi, bảo tồn và phát triển bền vững (Bài 33–35). Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    note: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ôn môi trường và sinh thái học quần thể; trọng tâm sinh thái học quần xã (Bài 26–32), phục hồi hệ sinh thái, bảo tồn, phát triển bền vững (Bài 33–35). Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Môi trường và các nhân tố sinh thái", type: "mc", q: "Nhóm cây nào sau đây gồm toàn cây ưa bóng?",
         o: ["Lá lốt, vạn niên thanh, trầu không", "Lúa, ngô, thanh long", "Phi lao, bạch đàn, cây hoa hướng dương", "Xương rồng, cây thông, cỏ tranh"],

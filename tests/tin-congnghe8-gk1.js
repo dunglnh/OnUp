@@ -16,7 +16,7 @@
 // có hình, câu sắp xếp nào cũng phải có kiểm tra ở đây; phạm vi Tin học (Bài 1–4), Công nghệ (Bài 1–7) của kì thi gk1-l8.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “kĩ”, “lí”; số từ 1 000 ngăn hàng nghìn bằng khoảng trắng, trừ năm và tên máy IBM 7090 ở câu Tin
 // học; dấu phẩy thập phân; không đơn vị hành chính cũ; không tên nhân vật của sách Tin học 8; Công nghệ không có công thức tỉ số truyền kiểu sách
-// cũ, không “khoan”, “thanh răng”), lời dặn (các bài theo mục lục, số câu mỗi bài, mỗi chương đúng như hai đề, nhắc phần trường có thể kiểm tra
+// cũ, không “khoan”, “thanh răng”), lời dặn (phạm vi bài, nhắc phần trường có thể kiểm tra
 // khác: Tin học Bài 5, Công nghệ chỉ Chương I; công thức tỉ số truyền; không nói đề chung của Sở), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý,
 // kiểu Đ/S không lặp quá một phần ba; mỗi đề cố định có câu đúng/sai 4 ý, câu trả lời ngắn và câu có hình), mức độ và ma trận (chủ đề đúng chữ, đúng
 // thứ tự các chủ đề đầu của kho cuối kì I, 10 – 8 – 7, hai đề chia đúng; chủ đề nào cũng có từ 10 câu chấm tự động trong các đề có sẵn của khối,
@@ -567,27 +567,18 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
     assert.ok(!/i\s*=\s*n2|i\s*=\s*Z1\s*[:/]|i\s*=\s*D1\s*[:/]|Z1\s*:\s*Z2\s*=\s*i/.test(s), at + ": tỉ số truyền theo công thức của sách in năm 2026 (i = n1/n2 = Z2/Z1)");
   }
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, số câu mỗi bài, mỗi chương đúng như hai đề, nhắc phần trường có thể kiểm tra khác (Tin học Bài 5,
+// lời dặn: phạm vi bài, nhắc phần trường có thể kiểm tra khác (Tin học Bài 5,
 // Công nghệ chỉ Chương I), công thức tỉ số truyền; không có câu về đề chung của Sở (lớp 8 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: ["Bài 1 Lược sử công cụ tính toán", "Bài 2 Thông tin trong môi trường số", "Bài 3 Thực hành: Khai thác thông tin số", "Bài 4 Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số",
-    "Bài 5 (bảng tính)"],
-  [C.m]: ["Chương I Vẽ kĩ thuật", "Bài 1 Một số tiêu chuẩn trình bày bản vẽ kĩ thuật", "Bài 2 Hình chiếu vuông góc", "Bài 3 Bản vẽ chi tiết", "Bài 4 Bản vẽ lắp", "Bài 5 Bản vẽ nhà",
-    "Chương II Cơ khí", "Bài 6 Vật liệu cơ khí", "Bài 7 Truyền và biến đổi chuyển động", "i = n1 : n2"]
+  [T.m]: ["Tin học 8, Bài 1–4:", "Bài 5 (bảng tính)"],
+  [C.m]: ["Công nghệ 8, Bài 1–7:", "i = n1 : n2"]
 };
 MON.forEach((s) => s.from.forEach((id) => {
   const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
-  assert.ok(new RegExp(`Mỗi đề ${bank(id).n} câu`).test(note), id + ": lời dặn ghi số câu của đề");
-  const dem1 = (t) => bank(id).questions.filter((q) => q.topic === t).length, TT = Object.keys(bank(s.pool).pool.matrix);
-  if (s === T) {
-    assert.ok(/thì ôn thêm đề cuối kì I\.$/.test(note), id + ": lời dặn nhắc ôn đề cuối kì I khi trường kiểm tra cả Bài 5");
-    assert.ok(note.includes(`Bài 1 có ${dem1(TT[0])} câu, Bài 2 và Bài 3 có chung ${dem1(TT[1])} câu, Bài 4 có ${dem1(TT[2])} câu`), id + ": lời dặn ghi đúng số câu mỗi bài");
-  } else {
-    const c1 = sum(TT.slice(0, 5).map(dem1)), c2 = sum(TT.slice(5).map(dem1));
-    assert.ok(note.includes(`${c1} câu Chương I, ${c2} câu Bài 6–7`) && /thì bỏ qua các câu Bài 6–7\.$/.test(note), id + ": lời dặn ghi số câu mỗi chương, nhắc bỏ Bài 6–7 khi trường chỉ kiểm tra Chương I");
-  }
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
+  if (s === T) assert.ok(/thì ôn thêm đề cuối kì I\.$/.test(note), id + ": lời dặn nhắc ôn đề cuối kì I khi trường kiểm tra cả Bài 5");
+  else assert.ok(/thì bỏ qua các câu Bài 6–7\.$/.test(note), id + ": lời dặn nhắc bỏ Bài 6–7 khi trường chỉ kiểm tra Chương I");
 }));
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */

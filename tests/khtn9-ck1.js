@@ -439,10 +439,10 @@ assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo th�
 [S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => kho.filter((q) => q.src === id && q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
 // số câu mỗi phân môn đúng như lời dặn của đề
 const theoMon = Object.keys(PHAN_MON).map((m) => [m, sum(Object.entries(M).filter(([t]) => monCua(t) === m).map(([, v]) => sum(v)))]);
-[S.de1, S.de2].forEach((id) => theoMon.forEach(([m, k]) => assert.ok(new RegExp(`${m} Bài ${PHAN_MON[m][0]}–${PHAN_MON[m][1]} \\([^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + m + " " + k + " câu")));
-assert.ok(bank(S.own).note.includes("mỗi lần rút " + theoMon.map(([m, k]) => k + " câu " + m).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu mỗi phân môn");
-theoMon.forEach(([m]) => assert.ok(bank(S.own).note.includes(`${m} Bài ${PHAN_MON[m][0]}–${PHAN_MON[m][1]}`), "lời dặn của đề ngẫu nhiên ghi phạm vi " + m));
-
+[S.de1, S.de2, S.own].forEach((id) => {
+  assert.ok(bank(id).note.includes("Mỗi đề " + theoMon.map(([m, k]) => k + " câu " + m).join(", ")), id + ": lời dặn ghi số câu mỗi phân môn");
+  theoMon.forEach(([m]) => assert.ok(bank(id).note.includes(`${m} Bài ${PHAN_MON[m][0]}–${PHAN_MON[m][1]}`), id + ": lời dặn ghi phạm vi " + m));
+});
 /* ---------- dạng câu ---------- */
 assert.ok(kho.every((q) => ["mc", "tf4", "num", "fill"].includes(q.type)), "chỉ dùng dạng câu của khung Công văn 7991, không có tự luận");
 [S.de1, S.de2].forEach((id) => {

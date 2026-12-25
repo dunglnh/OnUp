@@ -10,7 +10,7 @@
 // 12 đủ tám chương; câu lớp 12 mang đúng chữ chủ đề của ba kho Sinh học 12 (cuối kì I, giữa kì II, cuối năm), câu lớp 11 ghi “Lớp 11 · ” và
 // tên chương của sách (đối chiếu mục lục trong README của cuốn ở OnUp-Book); trong mỗi phần, câu lớp 12 theo thứ tự bài; Phần II có câu
 // về thí nghiệm, bảng số liệu, phép lai hoặc phả hệ; đoạn thông tin dùng chung (nếu có) chỉ ở Phần I, nhiều nhất một cặp câu liền nhau;
-// lời dặn ghi đúng số câu, số điểm, số câu mỗi lớp tính từ dữ liệu.
+// lời dặn ghi đúng các phần của đề, số câu lớp 11 (tính từ dữ liệu).
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài), mục đó đọc số liệu trong đề bài hoặc đoạn thông tin rồi tính lại
 // đáp án bằng code (phép lai các cặp gene phân li độc lập, gene trên NST X, liên kết và hoán vị gene, Hardy – Weinberg, bảng mã di truyền
 // chuẩn, số NST, năng lượng qua các bậc dinh dưỡng; phân số chính xác), đọc lại hình (phả hệ: thử cả bốn kiểu di truyền, xác suất tính bằng
@@ -883,11 +883,9 @@ DE.forEach((b) => {
   ps.forEach((p) => { const idx = qs.map((q, i) => (q.p === p ? i : -1)).filter((i) => i >= 0); assert.ok(idx.length === 2 && idx[1] === idx[0] + 1 && idx[1] < 18, at + ": đoạn " + p + " dùng cho đúng hai câu liền nhau ở Phần I");
     assert.ok(b.passages[p].title && b.passages[p].text && !/câu \d/i.test(b.passages[p].title + b.passages[p].text), at + ": đoạn " + p + " có tên, có chữ, không ghi số câu (đề “Ôn chủ đề” rút câu với số khác)"); });
   assert.ok(ps.length <= 1 && qs.every((q) => !q.p || ps.includes(q.p)), at + ": nhiều nhất một đoạn thông tin dùng chung");
-  // lời dặn: số câu, số điểm, số câu mỗi lớp tính từ dữ liệu
-  const c12 = dem(0, 28, (q) => lop(q.topic) === 12), c11 = dem(0, 28, (q) => lop(q.topic) === 11);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `đề có ${c12} câu Sinh học 12 và ${c11} câu Sinh học 11 (${lenh11} trong 40 lệnh hỏi)`, "không có câu lớp 10",
-    `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm)", "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-    "Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm)", "không quá 4 kí tự", "Đề không có câu tự chấm", "đề tham khảo năm 2025 và đề chính thức năm 2026"]
+  // lời dặn: các phần của đề, phạm vi (số câu lớp 11 tính từ dữ liệu)
+  const c11 = dem(0, 28, (q) => lop(q.topic) === 11);
+  ["Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 18 câu nhiều lựa chọn (4,5 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ", "Phần III 6 câu trả lời ngắn (1,5 điểm)", "không quá 4 kí tự", `có ${c11} câu Sinh học 11`]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));
@@ -942,9 +940,8 @@ const TU_CHUNG = [...CD12, ...CHUONG.map((c) => c[0]), ...CHUONG_11, "mỗi ý s
   "làm tròn kết quả đến hàng đơn vị", "theo lí thuyết", "thuyết tiến hoá tổng hợp hiện đại", "ở một loài thực vật", "ở một loài cây", "do một gene có hai allele quy định",
   "bộ nst lưỡng bội 2n", "trội hoàn toàn so với allele", "trội hoàn toàn so với", "nằm trên hai cặp nst khác nhau", "thuộc hai cặp nst khác nhau", "nằm trên vùng không tương đồng của nst giới tính x",
   "nằm trên vùng không tương đồng của nst x", "đang ở trạng thái cân bằng di truyền", "là bao nhiêu", "bằng bao nhiêu", "nào sau đây", "có bao nhiêu", "chiếm tỉ lệ bao nhiêu",
-  "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025",
   "hình bên là phả hệ của một gia đình có người mắc bệnh", "kí hiệu: nam là hình vuông, nữ là hình tròn, người mắc bệnh tô màu đậm", "biết không phát sinh đột biến mới",
-  "một phân tử dna mạch kép", "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy"]
+  "một phân tử dna mạch kép"]
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 const chuoi = (s, k) => { let t = " " + khongDau(s) + " "; TU_CHUNG.forEach((p) => { while (t.includes(p)) t = t.replace(p, " | "); });
   const w = t.split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
@@ -1031,7 +1028,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác (x
 // nucleotide” ở câu đột biến thay thế không nói đột biến mất một cặp làm đổi mọi bộ ba phía sau; “ổ sinh thái” ở lời giải câu hai loài chim
 // chích (kho) chỉ dùng tên, không nói ổ sinh thái là gì; “phân bố theo nhóm”, “hỗ trợ nhau” là lựa chọn sai của câu tổ chim biển, không nói
 // cây sim mọc thành đám vì sao, quần thể dưới kích thước tối thiểu suy vong vì sao.
-// Đề 2: “không có cơ (hoành)”, “đủ điều kiện” (lời dặn), “bộ phận đáp ứng của” trùng chữ tình cờ; “loài đặc trưng”, “loài chủ chốt”, “loài
+// Đề 2: “không có cơ (hoành)”, “bộ phận đáp ứng của” trùng chữ tình cờ; “loài đặc trưng”, “loài chủ chốt”, “loài
 // ưu thế” là lựa chọn sai của câu kia; “chất hữu cơ đơn giản từ các chất vô cơ” là lựa chọn sai của câu tiến hoá tiền sinh học (kho), không
 // nói thí nghiệm Miller – Urey ủng hộ điều gì; “có thể tạo” trùng chữ tình cờ; “chọn lọc tự nhiên” ở đề bài câu chọn lọc tác động lên kiểu
 // hình không nói học thuyết tổng hợp kết nối những gì; lựa chọn sai “số cá thể ít nhất mà quần thể cần có…” (kích thước tối thiểu) không
@@ -1051,7 +1048,7 @@ const DA_XEM = [
   "ck1-de1#18 → tn-de1#7: lặp đoạn", "ck1-de2#18 → tn-de1#7: lặp đoạn", "tn-de1#7 → ck1-de1#18: đảo đoạn", "tn-de1#3 → ck1-de1#6: một cặp nucleotide",
   "ck2-de2#8 → tn-de1#15: ổ sinh thái",
   "tn-de1#14 → gk2-de1#22: phân bố theo", "tn-de1#14 → gk2-de1#22: bố theo nhóm", "tn-de1#14 → gk2-de2#21: hỗ trợ nhau",
-  "tn-de2#17 → tn-de2#3: không có cơ", "tn-de2-note → tn-de2#13: đủ điều kiện", "tn-de2#22 → tn-de2#16: đáp ứng của",
+  "tn-de2#17 → tn-de2#3: không có cơ", "tn-de2#22 → tn-de2#16: đáp ứng của",
   "ck2-de1#6 → tn-de2#14: loài đặc trưng", "tn-de2#14 → ck2-de1#6: loài chủ chốt", "tn-de2#14 → ck2-de2#6: loài ưu thế",
   "gk2-de2#13 → tn-de2#11: hữu cơ đơn", "gk2-de2#13 → tn-de2#11: cơ đơn giản", "gk2-de2#13 → tn-de2#11: chất vô cơ", "gk2-de1#15 → tn-de2#11: có thể tạo",
   "tn-de2#10 → gk2-de1#7: chọn lọc tự", "tn-de2#10 → gk2-de1#7: lọc tự nhiên", "tn-de2#13 → gk2-de2#21: cá thể ít",

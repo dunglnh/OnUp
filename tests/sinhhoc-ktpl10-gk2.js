@@ -54,13 +54,13 @@ const MON = [
   { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-10", ki: "sh", PHAM_VI: "Sinh học: Bài 16–22.",
     BAI: [[CHU_DE_SH[0], [16]], [CHU_DE_SH[1], [17]], [CHU_DE_SH[2], [19]], [CHU_DE_SH[3], [20, 21, 22], "Chương 6. Sinh học vi sinh vật"]],
     KHONG: { 18: /^Thực hành/, 23: /^Thực hành/ },
-    NHAC: ["Giữa học kì II (sách Kết nối tri thức, Sinh học 10, Bài 16–17, 19–22)", "Bài 18, 23 là bài thực hành", "Bài 12 hay Bài 14", "Chương 7 (virus)"],
+    NHAC: ["Sinh học 10, Bài 16–17, 19–22 (trừ bài thực hành)", "Bài 12 hay Bài 14", "Chương 7 (virus)"],
     CUOI: "Một số câu cần máy tính cầm tay." },
   { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-10", ki: "kt", PHAM_VI: "GDKT&PL: Bài 11–15.",
     BAI: [[CHU_DE_KT[0], [11]], [CHU_DE_KT[1], [12]], [CHU_DE_KT[2], [13]], [CHU_DE_KT[3], [14, 15], "Chủ đề 8: Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam"]],
     KHONG: {},
-    NHAC: ["Giữa học kì II (sách Kết nối tri thức, Giáo dục kinh tế và pháp luật 10, Phần hai Giáo dục pháp luật, Bài 11–15)", "Phần lớn là câu tình huống", "chỉ kiểm tra đến Bài 13", "Bài 16–21"],
-    CUOI: "phụ huynh đối chiếu với đề cương của trường." }
+    NHAC: ["Giáo dục kinh tế và pháp luật 10, Bài 11–15", "Phần lớn là câu tình huống", "chỉ kiểm tra đến Bài 13", "Bài 16–21"],
+    CUOI: "thì xem đề cương của trường." }
 ];
 const ten = new Map();
 MON.forEach((m) => {
@@ -458,7 +458,7 @@ MON.forEach((m) => {
     // lời dặn: sách, phạm vi, trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì), không ghi “Có lời giải từng câu.” (UX24)
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.endsWith(qs.some((q) => q.type === "essay") ? m.CUOI + " Câu tự luận: tự chấm theo thang." : m.CUOI), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” (đề có tự luận thêm câu tự chấm)");
+    assert.ok(note.endsWith(m.CUOI) && note === bank(m.DE[0]).note, id + ": lời dặn kết thúc bằng “" + m.CUOI + "”, hai đề cùng một lời dặn");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); chủ đề theo chương, chủ đề của sách có trong mục lục
   const readme = path.join(BOOK, "lop-10", m.sach, "README.md");

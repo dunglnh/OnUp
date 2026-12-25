@@ -179,8 +179,8 @@ const KIEU = [[1, /so sánh, đánh giá hai truyện ngắn/], [2, /so sánh, �
 KIEU.forEach(([b, re]) => assert.equal(viet.filter((q) => re.test(q.q)).length, 1, `kiểu bài Viết của Bài ${b}: ${re}`));
 assert.deepEqual([S.de1, S.de2].map((id) => KIEU.find(([, re]) => re.test(viet.find((q) => q.src === id).q))[0]), [3, 4], "câu Viết của hai đề cố định: Bài 3, Bài 4");
 [d1, d2].forEach((b) => {
-  assert.ok(/Trường chưa học hết Bài 5 thì bỏ qua ba câu của chủ đề «Tiếng cười của hài kịch»/.test(b.note), b.id + ": note nhắc trường chưa học hết Bài 5");
-  assert.ok(/10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": note ghi ma trận");
+  assert.ok(/trường chưa học hết Bài 5 thì bỏ qua các câu về hài kịch/.test(b.note), b.id + ": note nhắc trường chưa học hết Bài 5");
+  assert.ok(/^Ngữ văn 12 tập một, Bài 1–5: /.test(b.note), b.id + ": note ghi phạm vi");
 });
 [d1, d2, p].forEach((b) => assert.ok(/Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12/.test(b.note), b.id + ": note nhắc đề chung của Sở"));
 assert.ok(/câu Viết báo cáo nghiên cứu/.test(p.note), "note của đề ngẫu nhiên nhắc câu Viết của Bài 5");

@@ -1095,7 +1095,7 @@ const ON = Object.keys(gk2.pool.matrix), MOI = ["Quy tắc đếm", "Hoán vị,
 assert.deepEqual(CHU_DE, ON.concat(MOI), "13 chủ đề: tám chủ đề ôn của kho giữa kì II rồi năm chủ đề Bài 23–27");
 const nhomCD = (ts) => ts.reduce((s, t) => s + M[t].reduce((a, b) => a + b, 0), 0);
 assert.deepEqual([nhomCD(MOI), nhomCD(ON)], [13, 12], "13 câu phần sau giữa kì II, 12 câu ôn");
-DE.concat(POOL).forEach((id) => assert.ok(bank(id).note.includes("13 câu phần sau giữa kì II (Bài 23–27") && bank(id).note.includes("12 câu ôn Bài 15–22"), id + ": lời dặn ghi số câu hai phần"));
+DE.concat(POOL).forEach((id) => assert.ok(/^Toán 10 tập hai, Bài 15–27.*trọng tâm .*Bài 23–27/.test(bank(id).note) && bank(id).note.includes("Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn."), id + ": lời dặn ghi phạm vi, phần trọng tâm, phần ôn"));
 CHU_DE.forEach((t) => assert.ok(("chu-de:10:toan:" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
 // hai đề cố định chia đúng ma trận; câu riêng: mỗi ô ôn thêm đúng số câu ô đó rút, chủ đề trọng tâm thêm nhiều hơn
 pool.pool.from.forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => bank(id).questions.filter((q) => q.topic === t && q.lv === l).length), v, id + " không đúng ma trận ở chủ đề " + t)));

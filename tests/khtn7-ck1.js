@@ -555,12 +555,11 @@ assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo th�
   assert.deepEqual([...new Set(cauCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự");
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
 });
-// số câu mỗi phần đúng như lời dặn của đề; lớp 7 không có đề chung của Sở
+// số câu mỗi phần của đề (in ở dòng kết quả)
 const PHAN = [["Bài 1", 1, 1], ["Chương I, II", 2, 7], ["Chương III–V", 8, 17]];
 const theoPhan = PHAN.map(([ten, a, b]) => [ten, a, b, sum(CHU_DE.filter(([, k]) => k >= a && k <= b).map(([t]) => sum(M[t])))]);
-[S.de1, S.de2].forEach((id) => theoPhan.forEach(([ten, a, b, k]) => assert.ok(new RegExp(`${ten} \\(${a === b ? "" : `Bài ${a}–${b}: `}[^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + ten + " " + k + " câu")));
-assert.ok(bank(S.own).note.includes("mỗi lần rút " + theoPhan.map(([ten, , , k]) => k + " câu " + ten).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu mỗi phần");
-assert.ok(bank(S.own).note.includes(theoPhan.map(([ten, a, b]) => ten + (a === b ? "" : ` (Bài ${a}–${b})`)).join(", ")), "lời dặn của đề ngẫu nhiên ghi phạm vi từng phần");
+// lời dặn ghi phạm vi, nhắc đề cương của trường, không ghi số câu (Phiên 9ac); lớp 7 không có đề chung của Sở
+[S.de1, S.de2, S.own].forEach((id) => assert.ok(bank(id).note.startsWith("Khoa học tự nhiên 7, Bài 1–17") && /đề cương của trường/.test(bank(id).note), id + ": lời dặn ghi phạm vi, nhắc đề cương của trường"));
 [S.de1, S.de2, S.own].forEach((id) => assert.ok(!/Sở|Thông tư/.test(bank(id).note), id + ": lời dặn không nói tới đề chung của Sở (không có ở lớp 7)"));
 
 /* ---------- dạng câu ---------- */

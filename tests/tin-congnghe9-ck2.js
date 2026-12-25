@@ -15,7 +15,7 @@
 // của ampe kìm, điểm và xếp loại tự đánh giá theo Bảng 7.1 (4, 3, 2, 1 điểm; 14–24, 25–35, 36–46, 47–56); mạch đèn cầu thang đổi trạng thái
 // mỗi lần gạt một công tắc. Câu trả lời bằng số và câu có hình nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu cũ như sách; số ngăn hàng nghìn bằng khoảng trắng; không nhắc vị trí của phương án; không dùng tên nhân vật của
-// sách Tin học 9), lời dặn (các bài theo mục lục, phần a và phần b, mô đun khác, câu về đề chung của Sở), dạng câu (khung Công văn 7991;
+// sách Tin học 9), lời dặn (phần ôn và trọng tâm, phần làm video, mô đun khác, câu về đề chung của Sở), dạng câu (khung Công văn 7991;
 // mỗi đề có câu đúng/sai 4 ý và câu trả lời ngắn; đúng/sai 4 ý không lặp kiểu Đ/S), mức độ, ma trận (chủ đề theo thứ tự bài; phần trọng tâm
 // nhiều câu hơn hẳn phần ôn), đáp án đúng không dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu
 // nhiều lựa chọn, không là lựa chọn duy nhất có chữ của nhãn chủ đề; rút thử nhiều lần (đúng ma trận, gặp đủ câu; đã làm hết một đề cố định
@@ -910,20 +910,18 @@ kho.forEach((q) => chu(q).forEach((s) => {
   assert.ok(!/(?<![A-Z\d)])-\d/.test(s.replace(/=[^ ]*/g, "")), at + "số âm viết bằng dấu “−”: " + s);
 }));
 assert.deepEqual(GO_SO.o.slice().sort(), ["1 5", "1,5", "1.5", "15"].sort(), "câu gõ số thập phân: lựa chọn chỉ khác cách ngăn phần thập phân");
-const SO_DE_CHUNG = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO_DE_CHUNG = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.";
 MON.forEach((S) => {
   const nt = bank(S.de1).note;
   assert.equal(bank(S.de2).note, nt, S.m + ": hai đề cùng lời dặn");
-  assert.ok(nt.startsWith(`Sách Kết nối tri thức, ${S.ten} 9`) && nt.endsWith(SO_DE_CHUNG + " Có lời giải từng câu."), S.m + ": lời dặn ghi sách; cuối lời dặn là câu về đề chung của Sở và “Có lời giải từng câu.”");
-  S.chuDe.forEach(([, n, ten]) => assert.ok(nt.includes(`Bài ${n} ${ten}`), S.m + ": lời dặn ghi Bài " + n + " " + ten));
-  assert.ok(/không có phần thực hành trên máy/.test(nt) && /đối chiếu đề cương của trường/.test(nt), S.m + ": lời dặn ghi hỏi qua tình huống, nhắc đối chiếu đề cương");
+  assert.ok(nt.startsWith(S === T ? "Tin học 9: ôn bảng tính (Bài 9a–13a), trọng tâm " : "Công nghệ 9 – Lắp đặt mạng điện trong nhà: ôn Bài 1–4, trọng tâm Bài 5–7") && nt.endsWith(SO_DE_CHUNG), S.m + ": lời dặn ghi phần ôn, trọng tâm; cuối lời dặn là câu về đề chung của Sở");
+  assert.ok(/xem đề cương của trường/.test(nt), S.m + ": lời dặn nhắc xem đề cương");
 });
-assert.ok(/ôn Chủ đề 4 phần a\. Sử dụng bảng tính điện tử nâng cao/.test(bank(T.de1).note) && /trọng tâm Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính/.test(bank(T.de1).note)
-  && /Chủ đề 6 Hướng nghiệp với tin học/.test(bank(T.de1).note) && /phần b\. Làm quen với phần mềm làm video \(Bài 9b–13b\)/.test(bank(T.de1).note), "Tin học: lời dặn ghi phần a, chủ đề 5, 6, nhắc phần b");
+assert.ok(/\(Bài 14–17\)/.test(bank(T.de1).note) && /không có phần thực hành trên máy/.test(bank(T.de1).note) && /phần làm video \(Bài 9b–13b\)/.test(bank(T.de1).note), "Tin học: lời dặn ghi Bài 14–17, không có phần thực hành trên máy, nhắc phần làm video");
 {
   const on = C.chuDe.filter(([t]) => C.cu.some((id) => /ck1/.test(id) && bank(id).questions.some((q) => q.topic === t))).map(([t]) => t), n = bank(C.de1).questions.filter((q) => on.includes(q.topic)).length;
   assert.ok(on.length && bank(C.de2).questions.filter((q) => on.includes(q.topic)).length === n, "Công nghệ: hai đề cùng số câu ôn Định hướng nghề nghiệp");
-  assert.ok(new RegExp(`Có ${n} câu ôn Công nghệ 9 – Định hướng nghề nghiệp`).test(bank(C.de1).note) && /mô đun Lắp đặt mạng điện trong nhà/.test(bank(C.de1).note)
+  assert.ok(new RegExp(`có ${n} câu ôn Định hướng nghề nghiệp`).test(bank(C.de1).note)
     && /mô đun khác/.test(bank(C.de1).note) && /Định hướng nghề nghiệp ở học kì II/.test(bank(C.de1).note), "Công nghệ: lời dặn ghi mô đun, số câu ôn Định hướng nghề nghiệp, nhắc mô đun khác");
 }
 

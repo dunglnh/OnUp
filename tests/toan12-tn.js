@@ -6,7 +6,7 @@
 // không quá 4 kí tự (dấu trừ, dấu phẩy tính một kí tự), câu dặn làm tròn có tol bằng nửa đơn vị làm tròn và lời giải ghi “≈ …”; mức độ (Phần I
 // Biết, Hiểu; Phần II Hiểu, mỗi câu gồm ý từ Biết đến Vận dụng; Phần III Vận dụng); phạm vi (mỗi đề 22 ý Toán 12, 11 ý Toán 11, 1 ý Toán 10
 // theo ma trận đề tham khảo năm 2025, mỗi câu Phần II tính 4 ý; chủ đề lớp 12 đúng chữ chủ đề của các kho Toán 12, chủ đề lớp 10, 11 là
-// “Lớp 10 · ”, “Lớp 11 · ” và tên chương ghi ở TEN_CHUONG, có ../OnUp-Book thì so với mục lục ở README của sách); lời dặn ghi đúng số câu, số điểm, số ý lớp 12.
+// “Lớp 10 · ”, “Lớp 11 · ” và tên chương ghi ở TEN_CHUONG, có ../OnUp-Book thì so với mục lục ở README của sách); lời dặn ghi đúng các phần của đề, phạm vi.
 // Mỗi câu khớp đúng một mục kiểm (theo chữ has trong đề bài), mục đó đọc số liệu trong đề rồi tính lại đáp án bằng code: trắc nghiệm o[0] (đúng
 // một lựa chọn đúng), đúng/sai 4 ý a (từng ý tính lại), trả lời ngắn ans. Bộ đọc chép từ tests/toan12-ck2.js (số hữu tỉ, hàm số, tích phân, toạ
 // độ, mặt phẳng, đường thẳng, mặt cầu, xác suất, mặt cầu trong hệ trục Oxyz, sơ đồ hình cây) và tests/toan12-ck1.js (đa thức, phân thức: đạo
@@ -1650,8 +1650,9 @@ DE.forEach((b) => {
   const yLop = (l, a = 0, b = 22) => qs.slice(a, b).filter((q) => lop(q.topic) === l).reduce((s, q) => s + soY(q), 0);
   assert.deepEqual([12, 11, 10].map((l) => yLop(l)), [22, 11, 1], at + ": số ý lớp 12, 11, 10");
   assert.deepEqual([[12, 0, 12], [11, 0, 12], [10, 0, 12], [12, 12, 16], [11, 12, 16], [12, 16, 22], [11, 16, 22]].map(([l, a, c]) => yLop(l, a, c)), [6, 5, 1, 12, 4, 4, 2], at + ": phân bố lớp 12, 11, 10 trong từng phần");
-  const y12 = yLop(12), yAll = qs.reduce((s, q) => s + soY(q), 0);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `${y12} trong ${yAll} ý`, `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, `Phần I gồm 12 câu nhiều lựa chọn (3 điểm`, `Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)`, `Phần III gồm 6 câu trả lời ngắn (3 điểm`, "không quá 4 kí tự", "Đề không có câu tự chấm"]
+  // lời dặn: các phần của đề, phạm vi (một câu Toán 10: số ý lớp 10 ở trên)
+  ["Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 12 câu nhiều lựa chọn (3 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ", "Phần III 6 câu trả lời ngắn (3 điểm)", "không quá 4 kí tự",
+    "chủ yếu là Toán 12, có câu Toán 11 và một câu Toán 10"]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));

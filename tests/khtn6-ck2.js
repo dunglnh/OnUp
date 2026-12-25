@@ -125,17 +125,22 @@ const docNangLuong = (svg) => {
   ra.forEach((q) => assert.ok(gan(q) !== mVao, "chữ ghi gần ngọn mũi tên ra không phải chữ của năng lượng vào"));
   return { vao: mVao, ra: muc.filter((m) => m !== mVao) };
 };
-/* Mặt Trăng: hai nửa hình tròn vẽ bằng path “M x,y A r,r 0 0 s x,y Z”; nửa tô màu sun là phần sáng. Trả về "phải" hoặc "trái". */
+/* Mặt Trăng: hai nửa hình tròn vẽ bằng path “M x,y A r,r 0 0 s x,y Z”; nửa tô màu sun là phần sáng, nửa kia có gạch chéo (path không tô) để
+   khác nhau rõ ở cả hai giao diện, không chỉ nhờ màu (L57). Trả về "phải" hoặc "trái". */
 const docMatTrang = (svg) => {
-  const nua = tags(svg, "path").map((p) => {
+  let giua = 0, r = 0, tam = 0;
+  const nua = tags(svg, "path").filter((p) => p.fill !== "none").map((p) => {
     const m = /^M([\d.]+),([\d.]+) A([\d.]+),([\d.]+) 0 0 ([01]) ([\d.]+),([\d.]+) Z$/.exec(p.d);
     assert.ok(m, "nửa hình tròn vẽ bằng một cung");
     const [x1, y1, , , s, x2, y2] = m.slice(1).map(Number);
     assert.ok(close(x1, x2), "hai đầu cung nằm trên một đường thẳng đứng");
+    giua = x1; r = Math.abs(y2 - y1) / 2; tam = (y1 + y2) / 2;
     return { fill: p.fill, ben: (s === 1) === (y2 > y1) ? "phải" : "trái" };
   });
   const sang = nua.filter((n) => n.fill === "sun"), toi = nua.filter((n) => n.fill !== "sun");
   assert.ok(sang.length === 1 && toi.length === 1 && sang[0].ben !== toi[0].ben, "một nửa sáng, một nửa tối");
+  const gach = tags(svg, "path").filter((p) => p.fill === "none"), diem = gach.flatMap((p) => p.d.match(/[ML][\d.]+,[\d.]+/g).map((s) => s.slice(1).split(",").map(Number)));
+  assert.ok(gach.length === 1 && diem.length >= 20 && diem.every(([x, y]) => (toi[0].ben === "trái" ? x <= giua : x >= giua) && Math.hypot(x - giua, y - tam) <= r), "gạch chéo nằm trọn trong nửa tối");
   return sang[0].ben;
 };
 /* Hệ Mặt Trời: Mặt Trời là hình tròn màu sun, hành tinh là hình tròn màu acc-soft, số ghi ngay trên từng hành tinh. Trả về các số

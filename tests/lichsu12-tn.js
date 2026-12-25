@@ -10,7 +10,7 @@
 // tập); câu lớp 12 mang đúng chữ chủ đề của ba kho Lịch sử 12 (cuối kì I, giữa kì II, cuối năm), riêng Bài 9 (không có ở kho nào) mang tên bài
 // rút gọn; câu lớp 11 ghi “Lớp 11 · ” và tên chủ đề của sách (rút gọn cho vừa mã đề “Ôn chủ đề”), đối chiếu mục lục trong README của cuốn ở
 // OnUp-Book; trong mỗi phần, câu lớp 12 theo thứ tự bài; mỗi câu Phần II có một đoạn tư liệu riêng (người soạn viết, ghi ở tên đoạn), không
-// dùng cho câu khác; lời dặn ghi đúng số câu, số điểm, số câu mỗi lớp tính từ dữ liệu.
+// dùng cho câu khác; lời dặn ghi đúng các phần của đề, số câu lớp 11 (tính từ dữ liệu).
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài): câu nhiều lựa chọn so với bảng sự kiện, ngày tháng theo sách
 // (SU_KIEN: Lịch sử 11, 12 in năm 2026, ghi trang in) hay với chữ khoá của đáp án theo bài của sách (đúng một lựa chọn có chữ đó); câu sắp xếp
 // trình tự thời gian (đề bài liệt kê sự kiện 1–4, lựa chọn là thứ tự) tính lại bằng bảng ngày tháng; số năm tính lại; ý “A diễn ra trước B”,
@@ -525,12 +525,9 @@ DE.forEach((b) => {
   ps.forEach((p) => { const d = b.passages[p];
     assert.ok(d.title && d.text && / \(tư liệu người soạn viết\)$/.test(d.title) && !/câu \d/i.test(d.title + d.text), at + ": đoạn " + p + " có tên ghi “(tư liệu người soạn viết)”, có chữ, không ghi số câu");
     const w = d.text.split(/\s+/).length; assert.ok(w >= 60 && w <= 170, at + ": đoạn " + p + " dài " + w + " chữ (60–170)"); });
-  // lời dặn: số câu, số điểm, số câu mỗi lớp tính từ dữ liệu
-  const c12 = dem(0, 28, (q) => lop(q.topic) === 12), c11_ = dem(0, 28, (q) => lop(q.topic) === 11);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `đề có ${c12} câu Lịch sử 12 và ${c11_} câu Lịch sử 11 (${lenh11} trong 40 lệnh hỏi), câu lớp 11 đều ở Phần I`,
-    "không có câu lớp 10", `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 24 câu nhiều lựa chọn (6 điểm, mỗi câu 0,25 điểm)",
-    "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)", "đề Lịch sử không có Phần III", "đoạn tư liệu do người soạn đề viết", "Đề không có câu tự chấm",
-    "ma trận đề tham khảo năm 2025", "đề chính thức năm 2026"]
+  // lời dặn: các phần của đề, phạm vi (số câu lớp 11 tính từ dữ liệu)
+  const c11_ = dem(0, 28, (q) => lop(q.topic) === 11);
+  ["Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 24 câu nhiều lựa chọn (6 điểm)", "Phần II 4 câu đúng/sai theo đoạn tư liệu (4 điểm; ", `có ${c11_} câu Lịch sử 11 ở Phần I`]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));
@@ -602,7 +599,6 @@ const GOP = ["Đại hội Chiến sĩ thi đua và cán bộ gương mẫu toà
 // cụm từ chung của môn: tên bài, tên chủ đề, cách nói chuẩn của đề (thay bằng dấu ngăn trước khi so)
 const TU_CHUNG = [...BAI, ...Object.values(RUT_GON), ...Object.keys(CHU_DE_11), ...Object.values(CHU_DE_11), ...CHU_DE_12.map((c) => c[0]),
   "mỗi ý sau đúng hay sai", "sắp xếp các sự kiện sau theo trình tự thời gian", "đọc đoạn tư liệu", "tư liệu người soạn viết", "nào sau đây",
-  "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025", "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy",
   "cuối thế kỉ XIX – đầu thế kỉ XX", "từ thế kỉ XVII đến đầu thế kỉ XIX", "đầu những năm 70 của thế kỉ XX", "nửa đầu thế kỉ XIX",
   "cuộc cải cách của Lê Thánh Tông (thế kỉ XV)", "cuộc cải cách của Minh Mạng (nửa đầu thế kỉ XIX)", "cuộc cải cách của Hồ Quý Ly và Triều Hồ", "chính trị – an ninh, kinh tế, văn hoá – xã hội", "đa phương hoá, đa dạng hoá quan hệ đối ngoại", "kết hợp sức mạnh dân tộc với sức mạnh thời đại", "những năm 80 của thế kỉ XX", "học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh",];
 const boDau = (s) => String(s).normalize("NFC").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

@@ -61,16 +61,14 @@ const MON = [
     BAI: [[CHU_DE_TIN[0], [20, 21], true], [CHU_DE_TIN[1], [22, 23], true], [CHU_DE_TIN[2], [24, 25], true], [CHU_DE_TIN[3], [26, 27], true],
       [CHU_DE_TIN[4], [28], false], [CHU_DE_TIN[5], [29, 30], false], [CHU_DE_TIN[6], [33, 34], false]],
     KHONG: { 31: /^Thực hành/, 32: /^Ôn tập/ },
-    NHAC: ["Cuối năm (sách Kết nối tri thức, Tin học 10, Bài 20–30, 33–34)", "trọng tâm là phạm vi của biến (Bài 28)", "Phần ôn giữ tên chủ đề của đề giữa kì II",
-      "Bài 31, 32 là thực hành, ôn tập", "Trường chỉ kiểm tra từ Bài 21"],
-    CUOI: "phụ huynh đối chiếu với đề cương của trường." },
+    NHAC: ["Tin học 10, Bài 20–30, 33–34", "trọng tâm phạm vi của biến (Bài 28)", "Chương trình viết bằng Python", "chỉ kiểm tra từ Bài 21"],
+    CUOI: "thì xem đề cương của trường." },
   { ma: "congnghe", ten: "Công nghệ", sach: "cong-nghe-10-thiet-ke-va-cong-nghe", ki: "cn", PHAM_VI: "Công nghệ: Thiết kế và công nghệ Bài 11–21, trọng tâm Bài 19–21.",
     BAI: [[CHU_DE_CN[0], [11, 12], true], [CHU_DE_CN[1], [13, 14], true], [CHU_DE_CN[2], [15, 16], true], [CHU_DE_CN[3], [17, 18], true],
       [CHU_DE_CN[4], [19], false], [CHU_DE_CN[5], [20], false], [CHU_DE_CN[6], [21], false]],
     KHONG: {},
-    NHAC: ["Cuối năm (sách Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–21)", "trọng tâm là những yếu tố ảnh hưởng đến thiết kế kĩ thuật (Bài 19)",
-      "Phần ôn giữ tên chủ đề của đề giữa kì II", "Trường học sách Công nghệ 10 – Công nghệ trồng trọt", "chỉ kiểm tra Chương III"],
-    CUOI: "phụ huynh đối chiếu với đề cương của trường." }
+    NHAC: ["Công nghệ 10 – Thiết kế và công nghệ, Bài 11–21", "(Bài 19–21)", "Công nghệ trồng trọt", "chỉ kiểm tra Chương III"],
+    CUOI: "thì xem đề cương của trường." }
 ];
 const ten = new Map();
 MON.forEach((m) => {
@@ -485,7 +483,7 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.endsWith(qs.some((q) => q.type === "essay") ? m.CUOI + " Câu tự luận: tự chấm theo thang." : m.CUOI), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” (đề có tự luận thêm câu tự chấm)");
+    assert.ok(note.endsWith(m.CUOI) && note === bank(m.DE[0]).note, id + ": lời dặn kết thúc bằng “" + m.CUOI + "”, hai đề cùng một lời dặn");
   });
   // chủ đề là tên các bài liền nhau, đúng như mục lục trong README của cuốn ở OnUp-Book; bài nằm giữa phạm vi mà không có chủ đề: KHONG
   const readme = path.join(BOOK, "lop-10", m.sach, "README.md");

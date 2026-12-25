@@ -3,7 +3,7 @@
 // thuật), theo mẫu tests/tin-congnghe8-gk2.js (bộ đọc chương trình Scratch, sơ đồ mạch điện, sơ đồ các bước) và tests/tin-congnghe7-ck2.js
 // (chủ đề ôn đúng chữ chủ đề của kho giữa kì II, câu ôn không trùng câu cùng chủ đề của kho đó, dò lộ với kho đó). Mỗi ngân hàng = hai đề cố
 // định trong from của đề ngẫu nhiên (cùng chia đúng ma trận) + câu riêng của đề ngẫu nhiên (chỉ kho Công nghệ: chủ đề trọng tâm thiếu câu); mã
-// đề, số câu, số đề lấy từ danh mục, số câu mỗi phần trong lời dặn tính từ ma trận (không ghi cứng).
+// đề, số câu, số đề lấy từ danh mục, số câu mỗi phần tính từ ma trận (không ghi cứng).
 // Câu có phép tính, có hình, câu sắp xếp, câu nối và một số câu đúng/sai 4 ý được nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong hai
 // kho, đúng đề ghi ở id); đáp án tính bằng code (so với ans, o[0], a, o của câu sắp xếp, r theo l của câu nối). Tin học: đọc lại chương trình
 // Scratch trong hình (tên khối như sách Tin học 8; màu theo nhóm lệnh; khối lặp, khối nếu có thân chữ C và thanh đóng) rồi chạy thử với các số
@@ -15,7 +15,7 @@
 // theo bảng ghi trong script; nhiệt độ giới hạn của mô đun cảm biến nhiệt độ; chọn giải pháp theo tiêu chí và điều kiện (số liệu đọc từ đề).
 // Câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu sách; số từ 1 000 ngăn hàng nghìn bằng khoảng trắng; dấu phẩy thập phân, trừ “Scratch 3.0” và số bảng, số hình của sách; không đơn vị hành chính
-// cũ; không tên nhân vật của sách Tin học 8; Công nghệ không có số đo khoảng cách theo mét), lời dặn (các bài theo mục lục, số câu mỗi phần theo
+// cũ; không tên nhân vật của sách Tin học 8; Công nghệ không có số đo khoảng cách theo mét), lời dặn (phần ôn và trọng tâm theo
 // ma trận, nhắc phần trường có thể dạy khác: Tin học Chủ đề 4 phần lựa chọn, trường không kiểm tra Bài 16; Công nghệ Bài 20 dự án, trường chỉ
 // kiểm tra Bài 15–19; không nói đề chung của Sở), dạng câu và ma trận (chủ đề theo thứ tự bài, 10 – 8 – 7, hai đề chia đúng, chủ đề ôn có ở kho
 // giữa kì II đúng chữ, chủ đề mới thì không, phần trọng tâm từ gấp đôi phần ôn, câu riêng ở chủ đề trọng tâm và ô có rút, chủ đề nào cũng từ 10
@@ -636,25 +636,21 @@ const ON = { [T.m]: ["Từ thuật toán đến chương trình", "Biểu diễn
 const TT = { [T.m]: ["Gỡ lỗi", "Tin học với nghề nghiệp"], [C.m]: ["Cảm biến và mô đun cảm biến", "Mạch điện điều khiển sử dụng mô đun cảm biến",
   "Ngành nghề trong lĩnh vực kĩ thuật điện", "Giới thiệu về thiết kế kĩ thuật", "Các bước cơ bản trong thiết kế kĩ thuật"] };
 const soCau = (s, ds) => sum(ds.map((t) => sum(bank(s.pool).pool.matrix[t] || [0])));
-// lời dặn: các bài theo mục lục sách in năm 2026, số câu mỗi phần theo ma trận, nhắc phần trường có thể dạy khác; không có câu về đề chung của Sở
+// lời dặn: phần ôn và trọng tâm, nhắc phần trường có thể dạy khác; không có câu về đề chung của Sở
 // (lớp 8 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: () => ["Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính", "Bài 12 Từ thuật toán đến chương trình", "Bài 13 Biểu diễn dữ liệu", "Bài 14 Cấu trúc điều khiển",
-    "Bài 15 Gỡ lỗi", "Chủ đề 6 Hướng nghiệp với Tin học", "Bài 16 Tin học với nghề nghiệp", `${soCau(T, ["Gỡ lỗi"])} câu Bài 15`, `${soCau(T, ["Tin học với nghề nghiệp"])} câu Bài 16`,
-    `${soCau(T, ON[T.m])} câu ôn Bài 12–14`, "Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b)", "không kiểm tra Bài 16"],
-  [C.m]: () => ["Chương IV Kĩ thuật điện", "Bài 15 Cảm biến và mô đun cảm biến", "Bài 16 Mạch điện điều khiển sử dụng mô đun cảm biến", "Bài 17 Ngành nghề trong lĩnh vực kĩ thuật điện",
-    "Chương V Thiết kế kĩ thuật", "Bài 18 Giới thiệu về thiết kế kĩ thuật", "Bài 19 Các bước cơ bản trong thiết kế kĩ thuật", `${soCau(C, TT[C.m])} câu Bài 15–19`,
-    `${soCau(C, ON[C.m])} câu ôn Bài 12–14`, "Bài 20", "chỉ kiểm tra Bài 15–19"],
+  [T.m]: ["ôn Bài 12–14", "trọng tâm Bài 15", "Bài 16 (Tin học với nghề nghiệp)", "Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b)", "không kiểm tra Bài 16"],
+  [C.m]: ["ôn Bài 12–14", "trọng tâm Bài 15–19", "Bài 20", "chỉ kiểm tra Bài 15–19"]
 };
 MON.forEach((s) => {
   s.from.forEach((id) => {
     const note = bank(id).note;
-    BAI[s.m]().forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-    assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note) && !/Có lời giải từng câu/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
+    BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
+    assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
   });
-  // đề ngẫu nhiên có câu riêng thì có lời dặn riêng, ghi số câu ôn và số câu trọng tâm mỗi lần rút
+  // đề ngẫu nhiên có câu riêng thì có lời dặn riêng, ghi phần ôn và trọng tâm
   const p = bank(s.pool);
-  if (s.rieng) assert.ok(p.note && p.note.includes(`${soCau(s, ON[s.m])} câu ôn Bài 12–14`) && p.note.includes(`${soCau(s, TT[s.m])} câu Bài 15–19`), s.pool + ": lời dặn ghi số câu mỗi phần");
+  if (s.rieng) assert.ok(p.note && p.note.includes("ôn Bài 12–14, trọng tâm Bài 15–19"), s.pool + ": lời dặn ghi phần ôn, trọng tâm");
 });
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */

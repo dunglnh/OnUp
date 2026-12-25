@@ -49,13 +49,13 @@ const MON = [
     BAI: [["Moment lực. Cân bằng của vật rắn", [21]], ["Năng lượng. Công cơ học. Công suất", [23, 24]],
       ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", [25, 26]], ["Hiệu suất", [27]]],
     KHONG: { 22: /^Thực hành/ },
-    NHAC: ["Giữa học kì II (sách Kết nối tri thức, Vật lí 10, Bài 21, 23–27)", "Chương V (động lượng, Bài 28–29)", "học kì II bắt đầu từ Bài 17"] },
+    NHAC: ["Vật lí 10, Bài 21, 23–27", "Chương V (động lượng, Bài 28–29)", "học kì II bắt đầu từ Bài 17"] },
   { ma: "hoahoc", ten: "Hóa học", sach: "hoa-hoc-10", ki: "hh", PHAM_VI: "Hoá học: Bài 15, 17.",
     BAI: [["Số oxi hoá", [15], "so oxi hoa"], ["Phản ứng oxi hoá – khử", [15], "phan ung oxi hoa khu"],
       ["Phản ứng toả nhiệt, phản ứng thu nhiệt", [17], "phan ung toa nhiet phan ung thu nhiet"],
       ["Tính biến thiên enthalpy của phản ứng", [17], "bien thien enthalpy cua phan ung theo nhiet tao thanh"]],
     KHONG: { 16: /^Ôn tập/, 18: /^Ôn tập/ },
-    NHAC: ["Giữa học kì II (sách Kết nối tri thức, Hoá học 10, Bài 15, 17)", "Chương 6 (tốc độ phản ứng, Bài 19)"] }
+    NHAC: ["Hoá học 10, Bài 15, 17", "Chương 6 (tốc độ phản ứng, Bài 19)"] }
 ];
 const ten = new Map(), monCua = new Map();
 MON.forEach((m) => {
@@ -813,7 +813,7 @@ MON.forEach((m) => {
     // lời dặn: sách, phạm vi, trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì), không ghi “Có lời giải từng câu.” (UX24)
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.includes("Một số câu cần máy tính cầm tay.") && note.endsWith(qs.some((q) => q.type === "essay") ? " Câu tự luận: tự chấm theo thang." : "Một số câu cần máy tính cầm tay."), id + ": lời dặn kết thúc như kho Toán 10");
+    assert.ok(note.endsWith(" Một số câu cần máy tính cầm tay.") && note === bank(m.DE[0]).note, id + ": lời dặn kết thúc như kho Toán 10, hai đề cùng một lời dặn");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); Hoá học: đề mục có trong các trang của bài
   const readme = path.join(BOOK, "lop-10", m.sach, "README.md");

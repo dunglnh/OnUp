@@ -52,14 +52,14 @@ const CHU_DE_DL = ["Một số quy luật của vỏ địa lí", "Địa lí d�
 const MON = [
   { ma: "lichsu", ten: "Lịch sử", sach: "lich-su-10", ki: "ls", PHAM_VI: "Lịch sử: Bài 8–9.",
     BAI: [[CHU_DE_LS[0], [8], "Chủ đề 5. VĂN MINH ĐÔNG NAM Á THỜI CỔ – TRUNG ĐẠI"], [CHU_DE_LS[1], [9], 1], [CHU_DE_LS[2], [9], 2], [CHU_DE_LS[3], [9], 3]],
-    NHAC: ["Giữa học kì II (sách Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–9)", "Bài 7 (cách mạng công nghiệp thời hiện đại)", "Bài 10 (văn minh Đại Việt)"],
-    CUOI: "phụ huynh đối chiếu với đề cương của trường." },
+    NHAC: ["Lịch sử 10 (bản chỉnh sửa năm 2026), Bài 8–9", "Bài 7 (cách mạng công nghiệp thời hiện đại)", "Bài 10 (văn minh Đại Việt)"],
+    CUOI: "thì xem đề cương của trường." },
   { ma: "diali", ten: "Địa lí", sach: "dia-li-10", ki: "dl", PHAM_VI: "Địa lí: Bài 17–25.",
     BAI: [[CHU_DE_DL[0], [17, 18], "Chương 7. Một số quy luật của vỏ địa lí"], [CHU_DE_DL[1], [19, 20], "Chương 8. Địa lí dân cư"],
       [CHU_DE_DL[2], [21, 22], "Chương 9. Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế"],
       [CHU_DE_DL[3], [23, 24, 25], "Chương 10. Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản"]],
-    NHAC: ["Giữa học kì II (sách Kết nối tri thức, Địa lí 10, Bài 17–25)", "Trường bắt đầu học kì II từ Bài 19", "Bài 26–29", "Số liệu trong các câu có biểu đồ là số liệu tự đặt."],
-    CUOI: "Một số câu cần máy tính cầm tay." }
+    NHAC: ["Địa lí 10, Bài 17–25", "Trường bắt đầu học kì II từ Bài 19", "Bài 26–29", "Số liệu trong biểu đồ là số giả định"],
+    CUOI: "một số câu cần máy tính cầm tay." }
 ];
 const ten = new Map();
 MON.forEach((m) => {
@@ -486,7 +486,7 @@ MON.forEach((m) => {
     // lời dặn: sách, phạm vi, trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì), không ghi “Có lời giải từng câu.” (UX24)
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.endsWith(qs.some((q) => q.type === "essay") ? m.CUOI + " Câu tự luận: tự chấm theo thang." : m.CUOI), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” (đề có tự luận thêm câu tự chấm)");
+    assert.ok(note.endsWith(m.CUOI) && note === bank(m.DE[0]).note, id + ": lời dặn kết thúc bằng “" + m.CUOI + "”, hai đề cùng một lời dặn");
   });
   // chủ đề đúng tên trong mục lục (README của cuốn ở OnUp-Book) hay đúng đề mục của bài trong chữ OCR
   const readme = path.join(BOOK, "lop-10", m.sach, "README.md"), ocr = path.join(BOOK, "lop-10", m.sach, "chu.txt");

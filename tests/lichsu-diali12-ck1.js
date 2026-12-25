@@ -37,10 +37,11 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
+   PHAN: các phần của phạm vi (chia hết số câu của ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
    lục; bài thực hành không ra chủ đề riêng); RUT_GON: tên bài rút gọn cho vừa mã đề "Ôn chủ đề" (tối đa 80 kí tự) → tên trong mục lục. */
 const MON = [
   { ma: "lichsu", ten: "Lịch sử", sach: "lich-su-12", ki: "ls", pham: "Lịch sử: Bài 1–8",
+    DAU: "Lịch sử 12, Bài 1–8: ",
     PHAN: [["Chủ đề 1 Thế giới trong và sau Chiến tranh lạnh (Bài 1–3)", 1, 3], ["Chủ đề 2 ASEAN: những chặng đường lịch sử (Bài 4–5)", 4, 5],
       ["Chủ đề 3, Bài 6–8 (Cách mạng tháng Tám năm 1945; kháng chiến chống thực dân Pháp; kháng chiến chống Mỹ, cứu nước)", 6, 8]],
     sau: "Trường đã học sang Bài 9",
@@ -49,8 +50,9 @@ const MON = [
       ["Cách mạng tháng Tám năm 1945", 6], ["Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)", 7], ["Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)", 8]],
     RUT_GON: { "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á": "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)" } },
   { ma: "diali", ten: "Địa lí", sach: "dia-li-12", ki: "dl", pham: "Địa lí: Bài 1–19",
+    DAU: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–19: ",
     PHAN: [["Phần 1 Địa lí tự nhiên (Bài 1–6)", 1, 6], ["Phần 2 Địa lí dân cư (Bài 7–10)", 7, 10], ["Phần 3 Địa lí các ngành kinh tế, đến hết công nghiệp (Bài 11–19)", 11, 19]],
-    sau: "Trường đã học sang Bài 20",
+    sau: "trường đã học sang Bài 20",
     BAI: [["Vị trí địa lí và phạm vi lãnh thổ", 1], ["Thiên nhiên nhiệt đới ẩm gió mùa", 2], ["Sự phân hoá đa dạng của thiên nhiên", 3],
       ["Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường", 5], ["Dân số Việt Nam", 7], ["Lao động và việc làm", 8], ["Đô thị hoá", 9],
       ["Chuyển dịch cơ cấu kinh tế", 11], ["Vấn đề phát triển ngành nông nghiệp", 12], ["Vấn đề phát triển ngành lâm nghiệp và thuỷ sản", 13],
@@ -89,7 +91,7 @@ const [LS, DL] = MON;
   MON.forEach((m) => {
     [...m.DE, m.pool.id].forEach((id) => assert.ok(ev.banks.includes(id), id + " gắn vào ck1-l12"));
     assert.ok(ev.scope.includes(m.pham + "."), "phạm vi của ck1-l12 ghi " + m.pham);
-    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)$/.exec(m.pham)[1], m.ma + ": phần cuối của lời dặn đến đúng bài cuối của phạm vi");
+    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)$/.exec(m.pham)[1], m.ma + ": phần cuối của phạm vi (PHAN) đến đúng bài cuối của phạm vi");
   });
 }
 
@@ -538,7 +540,7 @@ LS.kho.forEach((q) => chu(q).forEach((s) => assert.ok(!/\d{1,2}\/\d{1,2}(?:\/\d{
 DL.kho.forEach((q) => chu(q).forEach((s) => assert.ok(!/vùng (?:kinh tế – xã hội )?(?:Tây Nguyên|Duyên hải Nam Trung Bộ(?! và Tây Nguyên))/.test(s) && !/(?:7|bảy) vùng kinh tế/.test(s), ten.get(q) + ": tên vùng theo 6 vùng kinh tế – xã hội: " + s)));
 
 /* ---------- lời dặn, mức độ, ma trận ---------- */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 MON.forEach((m) => {
   const M = m.M, cells = Object.values(M), CHU_DE = m.BAI.map((b) => b[0]), soBai = Object.fromEntries(m.BAI);
@@ -555,9 +557,9 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: phạm vi, số câu mỗi phần (tính từ ma trận), bài học tiếp theo, câu về đề chung của Sở
     const note = bank(id).note;
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
-    assert.ok(note.includes(m.sau) && note.includes("đối chiếu với đề cương của trường") && note.endsWith(SO), id + ": lời dặn nhắc bài học tiếp theo, đề cương của trường và đề chung của Sở");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
+    assert.ok(note.includes(m.sau) && note.includes("xem đề cương của trường") && note.endsWith(SO), id + ": lời dặn nhắc bài học tiếp theo, đề cương của trường và đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chủ đề, phần của lời dặn đúng mục lục
   const readme = path.join(BOOK, "lop-12", m.sach, "README.md");

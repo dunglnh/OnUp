@@ -18,7 +18,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      phân bố là Biết; giải thích, đọc biểu đồ, nhận xét số liệu, chọn dạng biểu đồ là Hiểu; tính toán từ số liệu, vận dụng vào tình
      huống là Vận dụng. */
   "diali12-ck1-de1": {
-    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–19: địa lí tự nhiên, địa lí dân cư; trọng tâm các ngành kinh tế đến hết công nghiệp (Bài 11–19). Số liệu trong biểu đồ, bảng là số giả định, một số câu cần máy tính cầm tay; trường đã học sang Bài 20 hoặc dừng ở Bài 10 thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–19: địa lí tự nhiên và dân cư; trọng tâm các ngành kinh tế đến hết công nghiệp (Bài 11–19). Số liệu trong biểu đồ, bảng là số giả định, một số câu cần máy tính cầm tay; trường đã học sang Bài 20 hoặc dừng ở Bài 10 thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Vị trí địa lí và phạm vi lãnh thổ", type: "mc", q: "Vùng biển nằm ngay ngoài đường cơ sở, rộng 12 hải lí, có ranh giới phía ngoài là biên giới quốc gia trên biển, được gọi là",
         o: ["lãnh hải", "nội thuỷ", "vùng tiếp giáp lãnh hải", "vùng đặc quyền kinh tế"],
@@ -95,7 +95,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "diali12-ck1-de2": {
-    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–19: địa lí tự nhiên, địa lí dân cư; trọng tâm các ngành kinh tế đến hết công nghiệp (Bài 11–19). Số liệu trong biểu đồ, bảng là số giả định, một số câu cần máy tính cầm tay; trường đã học sang Bài 20 hoặc dừng ở Bài 10 thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–19: địa lí tự nhiên và dân cư; trọng tâm các ngành kinh tế đến hết công nghiệp (Bài 11–19). Số liệu trong biểu đồ, bảng là số giả định, một số câu cần máy tính cầm tay; trường đã học sang Bài 20 hoặc dừng ở Bài 10 thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Vị trí địa lí và phạm vi lãnh thổ", type: "mc", q: "Điểm cực Bắc trên đất liền của nước ta (vĩ độ 23°23'B) ở xã Lũng Cú, nay thuộc tỉnh nào?",
         o: ["Tuyên Quang", "Lào Cai", "Cao Bằng", "Thái Nguyên"],
@@ -172,7 +172,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "diali12-gk1-de1": {
-    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–9 (trừ bài thực hành): địa lí tự nhiên, địa lí dân cư. Trường chỉ kiểm tra đến Bài 5 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 10–11 thì ôn thêm đề cuối kì I. Số liệu trong biểu đồ, bảng là số giả định; một số câu cần máy tính cầm tay.",
+    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–9 (trừ bài thực hành): địa lí tự nhiên và dân cư. Trường chỉ kiểm tra đến Bài 5 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 10–11 thì ôn thêm đề cuối kì I. Số liệu trong biểu đồ, bảng là số giả định; một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Vị trí địa lí và phạm vi lãnh thổ", type: "mc", q: "Năm nào Quốc hội nước ta thông qua Luật Biển Việt Nam?",
         o: ["Năm 2012", "Năm 1982", "Năm 2002", "Năm 2022"],
@@ -255,7 +255,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "diali12-gk1-de2": {
-    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–9 (trừ bài thực hành): địa lí tự nhiên, địa lí dân cư. Trường chỉ kiểm tra đến Bài 5 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 10–11 thì ôn thêm đề cuối kì I. Số liệu trong biểu đồ, bảng là số giả định; một số câu cần máy tính cầm tay.",
+    note: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–9 (trừ bài thực hành): địa lí tự nhiên và dân cư. Trường chỉ kiểm tra đến Bài 5 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 10–11 thì ôn thêm đề cuối kì I. Số liệu trong biểu đồ, bảng là số giả định; một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Vị trí địa lí và phạm vi lãnh thổ", type: "mc", q: "Vùng biển nước ta tiếp giáp với vùng biển của bao nhiêu quốc gia?",
         o: ["Bảy quốc gia", "Ba quốc gia", "Năm quốc gia", "Mười quốc gia"],

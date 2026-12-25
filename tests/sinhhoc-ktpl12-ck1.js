@@ -39,13 +39,14 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
+   PHAN: các phần của phạm vi (chia hết số câu của ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
    lục); RUT_GON: tên bài rút gọn cho vừa mã đề "Ôn chủ đề" (tối đa 80 kí tự); CHUONG: tên chương in hoa trong mục lục của cuốn. */
 const MON = [
   { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-12", ki: "sh", pham: "Sinh học: Bài 1–18",
+    DAU: "Sinh học 12, Bài 1–18 (trừ bài thực hành): ",
     PHAN: [["Chương 1 Di truyền phân tử (Bài 1–6)", 1, 6], ["Chương 2 Di truyền nhiễm sắc thể (Bài 7–14)", 7, 14],
       ["Chương 3 Mở rộng học thuyết di truyền nhiễm sắc thể (Bài 15–17)", 15, 17], ["Chương 4 Di truyền quần thể (Bài 18)", 18, 18]],
-    sau: "Trường đã học sang Phần năm Tiến hoá (Bài 19)",
+    sau: "Trường đã học sang phần Tiến hoá (Bài 19)",
     BAI: [["DNA và cơ chế tái bản DNA", 1], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 2], ["Điều hoà biểu hiện gene", 3],
       ["Đột biến gene", 4], ["Công nghệ gene", 5], ["Cấu trúc và chức năng của nhiễm sắc thể", 7], ["Học thuyết di truyền Mendel", 8],
       ["Mở rộng học thuyết Mendel", 9], ["Di truyền giới tính và di truyền liên kết với giới tính", 10], ["Liên kết gene và hoán vị gene", 11],
@@ -53,9 +54,10 @@ const MON = [
       ["Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống", 16], ["Di truyền học quần thể", 18]],
     RUT_GON: { "Tương tác giữa kiểu gene với môi trường, thành tựu chọn giống": "Tương tác giữa kiểu gene với môi trường và thành tựu chọn giống" } },
   { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-12", ki: "kt", pham: "GDKT&PL: Bài 1–7",
+    DAU: "Giáo dục kinh tế và pháp luật 12, Bài 1–7: ",
     PHAN: [["Bài 1–3 (Tăng trưởng và phát triển kinh tế; Hội nhập kinh tế quốc tế; Bảo hiểm)", 1, 3],
       ["Bài 4–7 (An sinh xã hội; Lập kế hoạch kinh doanh; Trách nhiệm xã hội của doanh nghiệp; Quản lí thu, chi trong gia đình)", 4, 7]],
-    sau: "Trường đã học sang Phần hai Giáo dục pháp luật (Bài 8)",
+    sau: "trường kiểm tra khác thì xem đề cương của trường",
     BAI: [["Tăng trưởng và phát triển kinh tế", 1], ["Hội nhập kinh tế quốc tế", 2], ["Bảo hiểm", 3], ["An sinh xã hội", 4],
       ["Lập kế hoạch kinh doanh", 5], ["Trách nhiệm xã hội của doanh nghiệp", 6], ["Quản lí thu, chi trong gia đình", 7]],
     RUT_GON: {} }
@@ -90,7 +92,7 @@ const [SH, KT] = MON;
   MON.forEach((m) => {
     [...m.DE, m.pool.id].forEach((id) => assert.ok(ev.banks.includes(id), id + " gắn vào ck1-l12"));
     assert.ok(ev.scope.includes(m.pham + "."), "phạm vi của ck1-l12 ghi " + m.pham);
-    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)$/.exec(m.pham)[1], m.ma + ": phần cuối của lời dặn đến đúng bài cuối của phạm vi");
+    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)$/.exec(m.pham)[1], m.ma + ": phần cuối của phạm vi (PHAN) đến đúng bài cuối của phạm vi");
   });
 }
 
@@ -487,7 +489,7 @@ const soTH = KT.kho.filter((q) => TINH_HUONG.some((r) => r.test(q.q))).length;
 assert.ok(soTH * 3 >= KT.kho.length * 2, "GDKT&PL: câu tình huống là chính (" + soTH + "/" + KT.kho.length + ")");
 
 /* ---------- lời dặn, mức độ, ma trận ---------- */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 MON.forEach((m) => {
   const M = m.M, cells = Object.values(M), CHU_DE = m.BAI.map((b) => b[0]), soBai = Object.fromEntries(m.BAI);
@@ -504,9 +506,9 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: phạm vi, số câu mỗi phần (tính từ ma trận), bài học tiếp theo, câu về đề chung của Sở
     const note = bank(id).note;
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
-    assert.ok(note.includes(m.sau) && note.includes("đối chiếu với đề cương của trường") && note.endsWith(SO), id + ": lời dặn nhắc bài học tiếp theo, đề cương của trường và đề chung của Sở");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
+    assert.ok(note.includes(m.sau) && note.includes("xem đề cương của trường") && note.endsWith(SO), id + ": lời dặn nhắc bài học tiếp theo, đề cương của trường và đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chương của lời dặn Sinh học đúng mục lục
   const readme = path.join(BOOK, "lop-12", m.sach, "README.md");

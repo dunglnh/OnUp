@@ -60,19 +60,16 @@ const MON = [
     BAI: [[CHU_DE_LS[0], [8], "Chủ đề 5. VĂN MINH ĐÔNG NAM Á THỜI CỔ – TRUNG ĐẠI", true], [CHU_DE_LS[1], [9], 1, true], [CHU_DE_LS[2], [9], 2, true],
       [CHU_DE_LS[3], [9], 3, true], [CHU_DE_LS[4], [10], null, false], [CHU_DE_LS[5], [11, 12], { gon: true }, false], [CHU_DE_LS[6], [13], null, false]],
     KHONG: {}, OCHU: {},
-    NHAC: ["Cuối năm (sách Kết nối tri thức, Lịch sử 10, bản chỉnh sửa năm 2026, Bài 8–13)", "trọng tâm là văn minh Đại Việt (Bài 10) và cộng đồng các dân tộc Việt Nam (Bài 11–13)",
-      "Chủ đề ôn như đề giữa kì II", "Bài 11–12 ghi gọn là “" + CHU_DE_LS[5] + "”", "Trường kiểm tra cả Bài 7", "không kiểm tra Bài 13 hay chỉ kiểm tra Bài 10–13"],
-    CUOI: "phụ huynh đối chiếu với đề cương của trường." },
+    NHAC: ["Lịch sử 10 (bản chỉnh sửa năm 2026), Bài 8–13", "trọng tâm văn minh Đại Việt (Bài 10), cộng đồng các dân tộc Việt Nam (Bài 11–13)", "không kiểm tra Bài 13"],
+    CUOI: "thì xem đề cương của trường." },
   { ma: "diali", ten: "Địa lí", sach: "dia-li-10", ki: "dl", PHAM_VI: "Địa lí: Bài 17–40, trọng tâm Bài 23–40.",
     BAI: [[CHU_DE_DL[1], [19, 20], "Chương 8. Địa lí dân cư", true], [CHU_DE_DL[2], [21, 22], "Chương 9. Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế", true],
       [CHU_DE_DL[3], [23, 24, 25, 26], "Chương 10. Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản", true], [CHU_DE_DL[4], [28, 29, 30, 31], "Chương 11. Địa lí ngành công nghiệp", false],
       [CHU_DE_DL[5], [33, 34, 35, 36, 37], "Chương 12. Địa lí ngành dịch vụ", false], [CHU_DE_DL[6], [39, 40], "Chương 13. Phát triển bền vững và tăng trưởng xanh", false]],
     // Bài 17–18 (Chương 7) đã có ở kho giữa kì II; Bài 27, 32, 38 là bài thực hành
     KHONG: { 17: /quy luật/, 18: /^Quy luật/, 27: /^Thực hành/, 32: /^Thực hành/, 38: /^Thực hành/ }, OCHU: { 17: CHU_DE_DL[0], 18: CHU_DE_DL[0] },
-    NHAC: ["Cuối năm (sách Kết nối tri thức, Địa lí 10, Bài 17–40)", "trọng tâm là Chương 10–13", "Bài 26", "Chủ đề ghi theo tên Chương 8–13, phần ôn như đề giữa kì II",
-      "Bài 17–18 (quy luật của vỏ địa lí) đã có ở đề giữa kì II nên không có câu ở đây", "các bài thực hành không có câu riêng", "Trường chỉ kiểm tra từ Bài 28",
-      "Số liệu trong các câu có biểu đồ là số liệu tự đặt."],
-    CUOI: "Một số câu cần máy tính cầm tay." }
+    NHAC: ["Địa lí 10, Bài 19–40 (trừ bài thực hành)", "trọng tâm nông nghiệp (nhất là Bài 26)", "chỉ kiểm tra từ Bài 28", "Số liệu trong biểu đồ là số giả định"],
+    CUOI: "một số câu cần máy tính cầm tay." }
 ];
 const ten = new Map();
 MON.forEach((m) => {
@@ -540,7 +537,7 @@ MON.forEach((m) => {
     // “Có lời giải từng câu.” (UX24)
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.endsWith(qs.some((q) => q.type === "essay") ? m.CUOI + " Câu tự luận: tự chấm theo thang." : m.CUOI), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” (đề có tự luận thêm câu tự chấm)");
+    assert.ok(note.endsWith(m.CUOI) && note === bank(m.DE[0]).note, id + ": lời dặn kết thúc bằng “" + m.CUOI + "”, hai đề cùng một lời dặn");
   });
   // chủ đề đúng tên bài, tên chương, chủ đề của sách trong mục lục (README của cuốn ở OnUp-Book), đúng đề mục của bài trong chữ OCR, hay
   // ghi gọn (mọi từ của chủ đề có trong tên các bài, theo thứ tự); bài nằm giữa phạm vi mà không có chủ đề: đúng KHONG

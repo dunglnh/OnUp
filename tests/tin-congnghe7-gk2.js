@@ -12,7 +12,7 @@
 // lọ vaccine, lượng thức ăn theo số con, số ngày. Câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “luỹ”, “kĩ”, “lí”; số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân, trừ câu nói rõ phần
 // mềm bảng tính dùng dấu chấm thập phân; số trong công thức nhỏ hơn 1 000; không đơn vị hành chính cũ; không dùng tên nhân vật của sách Tin học
-// 6, 7, Công nghệ 6), lời dặn (các bài theo mục lục, nhắc phần trường có thể dạy khác: Tin học Bài 13, Bài 8; Công nghệ Bài 8, Bài 12; không nói
+// 6, 7, Công nghệ 6), lời dặn (phạm vi bài, nhắc phần trường có thể dạy khác: Tin học Bài 13, Bài 8; Công nghệ Bài 8, Bài 12; không nói
 // đề chung của Sở), phạm vi Tin học, Công nghệ của kì thi gk2-l7, dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý, kiểu Đ/S không lặp quá một
 // phần ba; mỗi đề cố định có câu đúng/sai 4 ý và câu trả lời ngắn; câu nối một ô thừa, cặp nối không có chữ chung), mức độ và ma trận (chủ đề
 // theo thứ tự bài, 10 – 8 – 7, hai đề chia đúng), chủ đề nào cũng có từ 10 câu chấm tự động trong các đề có sẵn của khối, môn; đáp án đúng
@@ -434,18 +434,16 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
   assert.ok(!/\d\.\d/.test(s) || q.q.includes("dùng dấu chấm thập phân"), at + ": dấu phẩy thập phân (chỉ câu nói rõ phần mềm bảng tính dùng dấu chấm thập phân mới ghi kiểu 7.456)");
   assert.ok(!/(?:phương án|lựa chọn) [A-D]\b|câu [A-D]\b/.test(s), at + ": không nhắc vị trí của phương án");
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở (lớp 7 không thuộc Thông tư 89/2026)
+// lời dặn: phạm vi bài, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở (lớp 7 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: ["Bài 9 Trình bày bảng tính", "Bài 10 Hoàn thiện bảng tính", "Bài 11 Tạo bài trình chiếu", "Bài 12 Định dạng đối tượng trên trang chiếu", "Bài 13 (hiệu ứng động)", "Bài 8"],
-  [C.m]: ["Chương III Chăn nuôi", "Bài 9 Giới thiệu về chăn nuôi", "Bài 10 Nuôi dưỡng và chăm sóc vật nuôi", "Bài 11 Phòng và trị bệnh cho vật nuôi",
-    "Bài 8 Trồng, chăm sóc và bảo vệ rừng", "Bài 12 Chăn nuôi gà thịt trong nông hộ"]
+  [T.m]: ["Tin học 7, Bài 9–12:", "Bài 13 (hiệu ứng động)", "Bài 8"],
+  [C.m]: ["Công nghệ 7, Bài 9–11:", "Bài 8 (Trồng, chăm sóc và bảo vệ rừng)", "Bài 12 (Chăn nuôi gà thịt trong nông hộ)"]
 };
 MON.forEach((s) => s.from.forEach((id) => {
   const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
 }));
-T.from.forEach((id) => assert.ok(bank(id).note.includes("13 câu về bảng tính (Bài 9–10), 12 câu về bài trình chiếu (Bài 11–12)"), id + ": lời dặn Tin học ghi số câu về bảng tính, bài trình chiếu"));
 T.from.forEach((id) => { const d = bank(id).questions, bt = d.filter((q) => /bảng tính/.test(q.topic)).length; assert.equal(bt, 13, id + ": 13 câu về bảng tính"); });
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */

@@ -557,7 +557,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết quyền, nghĩa vụ, nguyên tắc, bộ phận là Biết; nhận xét một tình huống, phân biệt là Hiểu; chọn cách ứng xử, xét
      nhiều ý của một tình huống là Vận dụng. */
   "ktpl12-ck2-de1": {
-    note: "Giáo dục kinh tế và pháp luật 12, Bài 10–16: ôn quyền và nghĩa vụ trong hôn nhân và gia đình, trong học tập; trọng tâm an sinh xã hội, di sản văn hoá, môi trường, pháp luật quốc tế, hợp đồng thương mại quốc tế (Bài 12–16). Phần lớn là câu tình huống; trường kiểm tra cả Bài 8–9 thì ôn thêm đề giữa kì II. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    note: "Giáo dục kinh tế và pháp luật 12, Bài 10–16: ôn quyền và nghĩa vụ trong hôn nhân và gia đình, trong học tập; trọng tâm an sinh xã hội, di sản văn hoá, môi trường, pháp luật quốc tế, WTO và hợp đồng thương mại (Bài 12–16). Phần lớn là câu tình huống; trường kiểm tra cả Bài 8–9 thì ôn thêm đề giữa kì II. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình", type: "mc", q: "Chị Nhung (24 tuổi) và anh Tuấn (27 tuổi) yêu nhau và muốn làm thủ tục kết hôn, nhưng bố chị Nhung cất giấu giấy tờ tuỳ thân của chị để hai người không làm được thủ tục. Việc làm của bố chị Nhung là",
         o: ["hành vi cản trở kết hôn", "hành vi cưỡng ép kết hôn", "thực hiện quyền của cha mẹ đối với con", "hành vi tảo hôn"],
@@ -641,7 +641,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ktpl12-ck2-de2": {
-    note: "Giáo dục kinh tế và pháp luật 12, Bài 10–16: ôn quyền và nghĩa vụ trong hôn nhân và gia đình, trong học tập; trọng tâm an sinh xã hội, di sản văn hoá, môi trường, pháp luật quốc tế, hợp đồng thương mại quốc tế (Bài 12–16). Phần lớn là câu tình huống; trường kiểm tra cả Bài 8–9 thì ôn thêm đề giữa kì II. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
+    note: "Giáo dục kinh tế và pháp luật 12, Bài 10–16: ôn quyền và nghĩa vụ trong hôn nhân và gia đình, trong học tập; trọng tâm an sinh xã hội, di sản văn hoá, môi trường, pháp luật quốc tế, WTO và hợp đồng thương mại (Bài 12–16). Phần lớn là câu tình huống; trường kiểm tra cả Bài 8–9 thì ôn thêm đề giữa kì II. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình", type: "mc", q: "Bố mẹ chị Ngân đòi nhà trai phải đưa 200 triệu đồng và 3 cây vàng thì mới đồng ý cho chị Ngân và anh Hoà kết hôn. Việc làm của bố mẹ chị Ngân",
         o: ["là yêu sách của cải trong kết hôn, trái pháp luật", "là phong tục cưới hỏi nên được pháp luật bảo vệ", "là quyền của cha mẹ khi gả con gái đi lấy chồng", "chỉ trái đạo đức, không trái quy định của pháp luật"],

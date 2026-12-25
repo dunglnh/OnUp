@@ -446,12 +446,11 @@ const soOn = sum(Object.entries(M).filter(([t]) => onCua(t)).map(([, v]) => sum(
 assert.ok(soOn * 4 <= pool.n && soOn >= 3, "phần ôn khoảng một phần năm số câu, phần sau giữa kì II là trọng tâm: " + soOn + " câu ôn");
 // số câu mỗi phân môn đúng như lời dặn của đề
 const theoMon = Object.keys(PHAM_VI).map((m) => [m, sum(Object.entries(M).filter(([t]) => monCua(t) === m).map(([, v]) => sum(v)))]);
-[S.de1, S.de2].forEach((id) => {
-  theoMon.forEach(([m, k]) => assert.ok(new RegExp(`${m} ${PHAM_VI[m]} \\([^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + m + " " + k + " câu"));
-  assert.ok(bank(id).note.includes(`${pool.n - soOn} câu phần sau giữa kì II, ${soOn} câu ôn phần giữa kì II (Bài ${CHU_DE.filter((c) => c[3]).map((c) => c[1]).join(", ")})`), id + ": lời dặn ghi số câu ôn và các bài ôn");
+[S.de1, S.de2, S.own].forEach((id) => {
+  assert.ok(bank(id).note.includes("Mỗi đề " + theoMon.map(([m, k]) => k + " câu " + m).join(", ")), id + ": lời dặn ghi số câu mỗi phân môn");
+  theoMon.forEach(([m]) => assert.ok(bank(id).note.includes(`${m} ${PHAM_VI[m]}`), id + ": lời dặn ghi phạm vi " + m));
 });
-assert.ok(bank(S.own).note.includes("mỗi lần rút " + theoMon.map(([m, k]) => k + " câu " + m).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu mỗi phân môn");
-theoMon.forEach(([m]) => assert.ok(bank(S.own).note.includes(`${m} ${PHAM_VI[m]}`), "lời dặn của đề ngẫu nhiên ghi phạm vi " + m));
+[S.de1, S.de2, S.own].forEach((id) => assert.ok(/trọng tâm phần sau giữa kì II/.test(bank(id).note), id + ": lời dặn ghi trọng tâm phần sau giữa kì II"));
 // đề cuối năm lớp 9: lời dặn nhắc đề chung của Sở (Thông tư 89/2026); phạm vi KHTN của kì thi khớp lời dặn
 [S.de1, S.de2, S.own].forEach((id) => assert.ok(/Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9/.test(bank(id).note), id + ": lời dặn nhắc đề chung của Sở"));
 {

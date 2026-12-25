@@ -15,7 +15,7 @@
 // áp), dòng điện định mức khoảng 130% (chọn loại lớn hơn và gần nhất), thang đo lớn hơn nhưng gần giá trị cần đo nhất. Câu trả lời bằng số
 // và câu có hình nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu cũ như sách: “hoá”, “khoẻ”, “tuỳ”, “thoả”, “kĩ”, “lí”; số ngăn hàng nghìn bằng khoảng trắng, số trong công thức
-// nhỏ hơn 1 000; không nhắc vị trí của phương án; không dùng tên nhân vật của sách Tin học 9), lời dặn của đề (các bài theo mục lục, Tin học
+// nhỏ hơn 1 000; không nhắc vị trí của phương án; không dùng tên nhân vật của sách Tin học 9), lời dặn của đề (phạm vi bài, Tin học
 // nhắc phần b, Công nghệ nhắc mô đun khác; đề giữa kì không có câu về đề chung của Sở), dạng câu (khung Công văn 7991: mỗi kho ít nhất 4 câu
 // đúng/sai 4 ý, không lặp kiểu Đ/S; mỗi đề cố định có câu đúng/sai 4 ý và câu trả lời ngắn; câu nối có ô thừa), mức độ và ma trận (chủ đề
 // theo thứ tự bài), đáp án đúng không dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa
@@ -647,13 +647,12 @@ kho.forEach((q) => chu(q).forEach((s) => {
 MON.forEach((S) => {
   const nt = bank(S.de1).note;
   assert.equal(bank(S.de2).note, nt, S.m + ": hai đề cùng lời dặn");
-  assert.ok(nt.startsWith(`Sách Kết nối tri thức, ${S.ten} 9`) && nt.endsWith("Có lời giải từng câu."), S.m + ": lời dặn ghi sách, cuối lời dặn là “Có lời giải từng câu.”");
-  S.chuDe.forEach(([, n, ten]) => assert.ok(nt.includes(`Bài ${n} ${ten}`), S.m + ": lời dặn ghi Bài " + n + " " + ten));
+  assert.ok(nt.startsWith(S === T ? "Tin học 9, Bài 9a–13a về bảng tính:" : "Công nghệ 9 – Lắp đặt mạng điện trong nhà, Bài 1–4:"), S.m + ": lời dặn ghi phạm vi");
   assert.ok(!/Sở GD|Sở Giáo dục|đề chung/.test(nt), S.m + ": đề giữa kì không có câu về đề chung của Sở");
-  assert.ok(/đối chiếu đề cương của trường/.test(nt), S.m + ": lời dặn nhắc đối chiếu đề cương của trường");
+  assert.ok(/xem đề cương của trường/.test(nt), S.m + ": lời dặn nhắc xem đề cương của trường");
 });
-assert.ok(/Chủ đề 4 phần a\. Sử dụng bảng tính điện tử nâng cao/.test(bank(T.de1).note) && /phần b\. Làm quen với phần mềm làm video \(Bài 9b–13b\)/.test(bank(T.de1).note) && /không có phần thực hành trên máy/.test(bank(T.de1).note), "Tin học: lời dặn ghi phần a, nhắc phần b, hỏi qua tình huống");
-assert.ok(/mô đun Lắp đặt mạng điện trong nhà/.test(bank(C.de1).note) && /mô đun khác/.test(bank(C.de1).note) && /Định hướng nghề nghiệp ở học kì II/.test(bank(C.de1).note), "Công nghệ: lời dặn ghi mô đun, nhắc mô đun khác và Định hướng nghề nghiệp");
+assert.ok(/phần làm video \(Bài 9b–13b\)/.test(bank(T.de1).note) && /không có phần thực hành trên máy/.test(bank(T.de1).note), "Tin học: lời dặn nhắc phần làm video, không có phần thực hành trên máy");
+assert.ok(/mô đun khác/.test(bank(C.de1).note) && /Định hướng nghề nghiệp ở học kì II/.test(bank(C.de1).note), "Công nghệ: lời dặn nhắc mô đun khác và Định hướng nghề nghiệp");
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;

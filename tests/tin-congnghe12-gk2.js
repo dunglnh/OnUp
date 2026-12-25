@@ -45,20 +45,20 @@ const sum = (a) => a.reduce((s, v) => s + v, 0);
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận; tên chủ đề, chương theo mục lục); BAI: chủ đề theo tên bài của sách (số
+   PHAN: các phần của phạm vi (chia hết số câu của ma trận; tên chủ đề, chương theo mục lục); BAI: chủ đề theo tên bài của sách (số
    bài để chia phần, đối chiếu mục lục của mọi cuốn ở sachCo). */
 const MON = [
   { ma: "tin", ten: "Tin học", sachCo: ["tin-hoc-12-tin-hoc-ung-dung", "tin-hoc-12-khoa-hoc-may-tinh"], ki: "th", pham: "Tin học: Bài 13–20",
-    dau: "Sách Kết nối tri thức, Tin học 12, phần chung của hai sách Định hướng Tin học ứng dụng và Định hướng Khoa học máy tính.",
+    dau: "Tin học 12, phần chung của hai định hướng, Bài 13–20: ",
     PHAN: [["Chủ đề 4 Giải quyết vấn đề với sự trợ giúp của máy tính (Bài 13–18)", 13, 18], ["Chủ đề 5 Hướng nghiệp với tin học (Bài 19–20)", 19, 20]],
-    sau: ["Trường chỉ kiểm tra phần CSS (Bài 13–18)", "Bài 21"],
+    sau: ["Trường chỉ kiểm tra phần CSS", "Bài 21"],
     BAI: [["Khái niệm, vai trò của CSS", 13], ["Định dạng văn bản bằng CSS", 14], ["Tạo màu cho chữ và nền", 15], ["Định dạng khung", 16],
       ["Các mức ưu tiên của bộ chọn", 17], ["Dịch vụ sửa chữa và bảo trì máy tính", 19], ["Nhóm nghề quản trị trong ngành Công nghệ thông tin", 20]] },
   { ma: "congnghe", ten: "Công nghệ", sachCo: ["cong-nghe-12-cong-nghe-dien-dien-tu"], ki: "cn", pham: "Công nghệ: Công nghệ điện – điện tử Bài 13–20",
-    dau: "Sách Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần hai Công nghệ điện tử.",
+    dau: "Công nghệ 12 – Công nghệ điện – điện tử, Bài 13–20: ",
     PHAN: [["Chương V Giới thiệu chung về kĩ thuật điện tử (Bài 13–14)", 13, 14], ["Chương VI Linh kiện điện tử (Bài 15–17)", 15, 17],
       ["Chương VII Điện tử tương tự (Bài 18–20)", 18, 20]],
-    sau: ["Trường học sách Công nghệ 12 – Lâm nghiệp – Thuỷ sản", "chỉ kiểm tra đến Chương VI"],
+    sau: ["Trường học sách Lâm nghiệp – Thuỷ sản", "chỉ kiểm tra đến Bài 17"],
     BAI: [["Khái quát về kĩ thuật điện tử", 13], ["Ngành nghề và dịch vụ trong lĩnh vực kĩ thuật điện tử", 14], ["Điện trở, tụ điện và cuộn cảm", 15],
       ["Diode, transistor và mạch tích hợp IC", 16], ["Giới thiệu về điện tử tương tự", 18], ["Khuếch đại thuật toán", 19]] }
 ];
@@ -99,7 +99,7 @@ const [TH, CN] = MON;
   MON.forEach((m) => {
     [...m.DE, m.pool.id].forEach((id) => assert.ok(ev.banks.includes(id), id + " gắn vào gk2-l12"));
     assert.ok(ev.scope.includes(m.pham), "phạm vi của gk2-l12 ghi " + m.pham);
-    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)$/.exec(m.pham)[1], m.ma + ": phần cuối của lời dặn đến đúng bài cuối của phạm vi");
+    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)$/.exec(m.pham)[1], m.ma + ": phần cuối của phạm vi (PHAN) đến đúng bài cuối của phạm vi");
   });
 }
 
@@ -770,11 +770,9 @@ MON.forEach((m) => {
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), bài học khác phạm vi, đề cương của trường; không có câu về đề chung của Sở
     const note = bank(id).note;
     assert.equal(note, bank(m.DE[0]).note, id + ": hai đề cùng lời dặn");
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
-    assert.ok(note.startsWith(m.dau + " Phạm vi giữa học kì II") && m.sau.every((s) => note.includes(s)) && note.includes("đối chiếu với đề cương của trường"), id + ": lời dặn ghi sách, phạm vi, bài học khác phạm vi, đề cương của trường");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
+    assert.ok(note.startsWith(m.dau) && m.sau.every((s) => note.includes(s)) && note.includes("xem đề cương của trường"), id + ": lời dặn ghi phạm vi, bài học khác phạm vi, đề cương của trường");
     assert.ok(!/Sở GD&ĐT|đề chung/.test(note), id + ": đề giữa kì không có câu về đề chung của Sở");
-    assert.ok(note.endsWith("Có lời giải từng câu."), id + ": lời dặn kết thúc như kho cuối kì I");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chủ đề, chương của lời dặn đúng mục lục
   m.sachCo.forEach((sach) => {

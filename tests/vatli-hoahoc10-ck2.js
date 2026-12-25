@@ -52,8 +52,7 @@ const MON = [
       ["Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng", [25, 26], null, true], ["Hiệu suất", [27], null, true],
       ["Động lượng", [28, 29], "V", false], ["Chuyển động tròn đều", [31, 32], "VI", false], ["Biến dạng của vật rắn. Áp suất chất lỏng", [33, 34], "VII", false]],
     KHONG: { 22: /^Thực hành/, 30: /^Thực hành/ },
-    NHAC: ["Cuối năm (sách Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34)", "động lượng (Bài 28–29)", "chuyển động tròn đều (Bài 31–32)",
-      "Trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34"] },
+    NHAC: ["Vật lí 10, Bài 21, 23–29, 31–34", "động lượng (Bài 28–29)", "chuyển động tròn đều (Bài 31–32)", "áp suất chất lỏng (Bài 33–34)", "chỉ kiểm tra Chương V–VII"] },
   { ma: "hoahoc", ten: "Hóa học", sach: "hoa-hoc-10", ki: "hh", PHAM_VI: "Hoá học: Bài 15, 17, 19, 21–22, trọng tâm Bài 19, 21–22.",
     BAI: [["Số oxi hoá", [15], "so oxi hoa", true], ["Phản ứng oxi hoá – khử", [15], "phan ung oxi hoa khu", true],
       ["Phản ứng toả nhiệt, phản ứng thu nhiệt", [17], "phan ung toa nhiet phan ung thu nhiet", true],
@@ -61,8 +60,7 @@ const MON = [
       ["Tốc độ phản ứng", [19], "toc do phan ung", false], ["Nhóm halogen", [21], "nhom halogen", false],
       ["Hydrogen halide. Muối halide", [22], "hydrogen halide muoi halide", false]],
     KHONG: { 16: /^Ôn tập/, 18: /^Ôn tập/, 20: /^Ôn tập/ },
-    NHAC: ["Cuối năm (sách Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22)", "tốc độ phản ứng (Bài 19)", "khoảng ba phần tư số câu",
-      "Các bài ôn tập chương không có chủ đề riêng"] }
+    NHAC: ["Hoá học 10, Bài 15, 17, 19, 21, 22", "tốc độ phản ứng (Bài 19)", "nhóm halogen (Bài 21)", "khoảng ba phần tư số câu"] }
 ];
 const ten = new Map(), monCua = new Map();
 MON.forEach((m) => {
@@ -801,7 +799,7 @@ MON.forEach((m) => {
     // lời dặn: sách, phạm vi, trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì), không ghi “Có lời giải từng câu.” (UX24)
     const note = bank(id).note; m.NHAC.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu/.test(note), id + ": lời dặn không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.includes("Một số câu cần máy tính cầm tay.") && note.endsWith(qs.some((q) => q.type === "essay") ? " Câu tự luận: tự chấm theo thang." : "Một số câu cần máy tính cầm tay."), id + ": lời dặn kết thúc như kho Toán 10");
+    assert.ok(note.endsWith(" Một số câu cần máy tính cầm tay.") && note === bank(m.DE[0]).note, id + ": lời dặn kết thúc như kho Toán 10, hai đề cùng một lời dặn");
   });
   // chủ đề đúng tên bài, tên chương trong mục lục (README của cuốn ở OnUp-Book); Hoá học: đề mục, tên bài có trong các trang của bài
   const readme = path.join(BOOK, "lop-10", m.sach, "README.md");

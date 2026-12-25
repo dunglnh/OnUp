@@ -14,7 +14,7 @@
 // Câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “luỹ”, “kĩ”, “lí”; số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân, trừ câu về dấu
 // thập phân của phần mềm bảng tính; số trong công thức nhỏ hơn 1 000; không đơn vị hành chính cũ; không dùng tên nhân vật của sách Tin học 6,
-// 7, Công nghệ 6), lời dặn của đề (các bài theo mục lục, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở), dạng câu (mỗi kho
+// 7, Công nghệ 6), lời dặn của đề (phạm vi bài, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở), dạng câu (mỗi kho
 // ít nhất 4 câu đúng/sai 4 ý, kiểu Đ/S không lặp quá một phần ba; mỗi đề cố định có câu đúng/sai 4 ý và câu trả lời ngắn; câu nối có một ô
 // thừa, cặp nối không có chữ chung), mức độ và ma trận (chủ đề theo thứ tự bài, 10 – 8 – 7, hai đề chia đúng), đáp án đúng không dài hơn hẳn
 // lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không là lựa chọn duy nhất có chữ của nhãn
@@ -383,20 +383,16 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
   assert.ok(!/\d\.\d/.test(s) || q.q.includes("mười hai phẩy năm"), at + ": dấu phẩy thập phân (chỉ câu về dấu thập phân của phần mềm bảng tính ghi 12.5)");
   assert.ok(!/(?:phương án|lựa chọn) [A-D]\b|câu [A-D]\b/.test(s), at + ": không nhắc vị trí của phương án");
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở (lớp 7 không thuộc Thông tư 89/2026)
+// lời dặn: phạm vi bài, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở (lớp 7 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: ["Bài 1 Thiết bị vào – ra", "Bài 2 Phần mềm máy tính", "Bài 3 Quản lí dữ liệu trong máy tính", "Bài 4 Mạng xã hội và một số kênh trao đổi thông tin trên Internet",
-    "Bài 5 Ứng xử trên mạng", "Bài 6 Làm quen với phần mềm bảng tính", "Bài 7 Tính toán tự động trên bảng tính", "Bài 8 Công cụ hỗ trợ tính toán", "Bài 9–10", "Chủ đề 5"],
-  [C.m]: ["Chương I Trồng trọt", "Bài 1 Giới thiệu về trồng trọt", "Bài 2 Làm đất trồng cây", "Bài 3 Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng",
-    "Bài 4 Thu hoạch sản phẩm trồng trọt", "Bài 5 Nhân giống vô tính cây trồng", "Bài 6 Dự án trồng rau an toàn", "Chương II Lâm nghiệp", "Bài 7 Giới thiệu về rừng",
-    "Bài 8 Trồng, chăm sóc và bảo vệ rừng", "Chương III"]
+  [T.m]: ["Tin học 7, Bài 1–8:", "bảng tính (Bài 6–8)", "Bài 9–10", "Chủ đề 5"],
+  [C.m]: ["Công nghệ 7, Bài 1–8:", "Chương III (chăn nuôi)"]
 };
 MON.forEach((s) => s.from.forEach((id) => {
   const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
 }));
-assert.ok(bank(T.de1).note.includes("13 câu về bảng tính (Bài 6–8)"), "lời dặn Tin học ghi số câu về bảng tính");
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;

@@ -14,7 +14,7 @@
 // đi từ cạnh ô này tới cạnh ô kia, không cắt ô nào. Câu trả lời bằng số và câu có hình nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu cũ như sách “hoá”, “khoẻ”, “tuỳ”; “kĩ”, “lí”; số ngăn hàng nghìn bằng khoảng trắng; Tin học không ghi số hiệu,
 // năm ban hành của luật, nghị định; Công nghệ không có tên cơ quan mà sách in năm 2026 đã bỏ; không dùng tên nhân vật của sách Tin học 9),
-// lời dặn của đề (các bài theo mục lục, không có câu về đề chung của Sở vì là đề giữa kì), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý,
+// lời dặn của đề (phạm vi bài, không có câu về đề chung của Sở vì là đề giữa kì), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý,
 // không lặp kiểu Đ/S; mỗi đề cố định có câu đúng/sai 4 ý và câu trả lời ngắn; câu nối có một ô thừa, cặp nối không có chữ chung), mức độ
 // và ma trận (chủ đề theo thứ tự bài, đúng chữ chủ đề của kho cuối kì I: đề “Ôn chủ đề” rút chung câu các kho), đáp án đúng không dài
 // hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không là lựa chọn duy nhất có
@@ -427,12 +427,11 @@ kho.forEach((q) => chu(q).forEach((s) => {
 MON.forEach((S) => {
   const nt = bank(S.de1).note;
   assert.equal(bank(S.de2).note, nt, S.m + ": hai đề cùng lời dặn");
-  assert.ok(nt.startsWith(`Sách Kết nối tri thức, ${S.ten} 9`) && /giữa học kì I:/.test(nt) && nt.endsWith("Có lời giải từng câu."), S.m + ": lời dặn ghi sách, kì, lời giải");
+  assert.ok(nt.startsWith(S === T ? "Tin học 9, Bài 1–4:" : "Công nghệ 9 – Định hướng nghề nghiệp, Bài 1–3:"), S.m + ": lời dặn ghi phạm vi");
   assert.ok(!/Sở GD&ĐT|đề chung/.test(nt), S.m + ": đề giữa kì không có câu về đề chung của Sở");
-  S.chuDe.forEach(([, n, ten]) => assert.ok(nt.includes(`Bài ${n} ${ten}`), S.m + ": lời dặn ghi Bài " + n + " " + ten));
-  assert.ok(nt.includes("10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng") && /đối chiếu (với )?đề cương của trường/.test(nt), S.m + ": lời dặn ghi số câu từng mức, nhắc đề cương");
+  assert.ok(/xem đề cương của trường/.test(nt), S.m + ": lời dặn nhắc xem đề cương");
 });
-assert.ok(/Bài 3 Thực hành: Đánh giá chất lượng thông tin/.test(bank(T.de1).note) && /không có phần thực hành trên máy/.test(bank(T.de1).note) && !/Bài 5/.test(bank(T.de1).note), "Tin học: lời dặn ghi bài thực hành, dừng ở Bài 4");
+assert.ok(/không có phần thực hành trên máy/.test(bank(T.de1).note) && !/Bài 5/.test(bank(T.de1).note), "Tin học: lời dặn ghi không có phần thực hành trên máy, dừng ở Bài 4");
 assert.ok(/mô đun tự chọn/.test(bank(C.de1).note) && !/Bài 4/.test(bank(C.de1).note), "Công nghệ: lời dặn nhắc mô đun tự chọn, dừng ở Bài 3");
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */

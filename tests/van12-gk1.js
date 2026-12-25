@@ -310,10 +310,9 @@ assert.deepEqual([S.de1, S.de2].map((id) => KIEU.find(([, re]) => re.test(viet.f
 }
 // từ khoá vấn đề nghị luận xã hội của các đề thi thử vào 10 (VAN_DE ở tests/van9-vao10.js) không có ở đề bài câu Viết
 ["so sánh bản thân", "nghệ thuật truyền thống", "nhận lỗi", "khuyết tật", "giữ lời hứa", "thức khuya"].forEach((k) => viet.forEach((q) => assert.ok(!q.q.toLowerCase().includes(k), "đề Viết trùng vấn đề của đề thi thử vào 10: " + k)));
-// note: phạm vi, ma trận, nhắc trường kiểm tra cả Bài 3; không có câu về đề chung của Sở (Thông tư 89/2026 chỉ ở cuối kì)
+// note: phạm vi, nhắc trường kiểm tra cả Bài 3; không có câu về đề chung của Sở (Thông tư 89/2026 chỉ ở cuối kì)
 [d1, d2].forEach((b) => {
-  assert.ok(/^Giữa học kì I \(Bài 1–2\), sách Kết nối tri thức\./.test(b.note), b.id + ": note ghi phạm vi");
-  assert.ok(/10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": note ghi ma trận");
+  assert.ok(/^Ngữ văn 12 tập một, Bài 1–2: /.test(b.note), b.id + ": note ghi phạm vi");
   assert.ok(/Trường kiểm tra cả Bài 3 .* thì ôn thêm đề cuối kì I\./.test(b.note), b.id + ": note nhắc trường kiểm tra cả Bài 3");
   assert.ok(!/Sở GD&ĐT/.test(b.note), b.id + ": giữa kì I không có câu về đề chung của Sở");
 });
