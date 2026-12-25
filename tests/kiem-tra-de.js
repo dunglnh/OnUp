@@ -55,6 +55,10 @@
      tương phản từ 3:1 với phần không tô ở cả sáng và tối, nền surface và bg (token của css/app.css; tính cả fill-opacity, opacity, màu kế
      thừa từ thẻ cha); phần tô dùng fill="acc" fill-opacity="0.6" (acc-soft chỉ 1,1–1,4:1); hình có phần tô nhạt mà phần tô không phải dữ
      kiện ghi ở TO_DA_XEM kèm lí do; tự thử hình cũ của toan5-ck1-ngau-nhien câu riêng 3 (bị báo), hình đã sửa (không) và vài hình mẫu.
+   - màu của biểu đồ nhiều phần (Phiên 9ak, L70): trong một hình, các màu của ô chú giải (ô vuông có chữ ngay bên phải) và của hình quạt
+     cùng tâm khác nhau từng đôi ΔE từ 18 (CIE76, mắt thường), từ 14 (giả lập mù màu đỏ, mù màu lục) ở cả sáng và tối; bộ màu ở mục 3.2
+     của docs/KE-HOACH-NOI-DUNG.md; hình mà màu không phải dữ kiện ghi ở MAU_DA_XEM kèm lí do; tự thử hình cũ của toan5-ck2-de1 câu 21
+     (bị báo), bộ màu mới (không) và vài hình mẫu.
    - đề Tiếng Anh 100% tiếng Anh (Phiên TA1): đề có môn Tiếng Anh (mọi khối) và câu có topic bắt đầu bằng "English" trong đề
      khác (kèm đoạn đọc câu đó dùng): mọi trường chữ (note, tên và chữ đoạn đọc, topic, q, o, ans, l, r, x, rubric[].c, unit)
      không có chữ cái tiếng Việt (nguyên âm có dấu, ă, â, ê, ô, ơ, ư, đ); vài từ tiếng Anh có dấu được phép (TU_CO_DAU);
@@ -241,19 +245,21 @@ const TOKEN = (() => {
 })();
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const tron = (c, a, nen) => c.map((v, i) => a * v + (1 - a) * nen[i]); // màu c độ mờ a vẽ lên nền (như trình duyệt, trong sRGB)
-const sang = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const tuyenTinh = (c) => c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); // sRGB 0–255 → RGB tuyến tính 0–1
+const sang = (c) => { const [r, g, b] = tuyenTinh(c); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const tuongPhan = (a, b) => { const [x, y] = [sang(a), sang(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const HINH_CON = ["rect", "circle", "ellipse", "polygon", "polyline", "path"], KHONG_TO = ["none", "surface", "bg"];
 // mọi hình con của một hình: tên thẻ, thuộc tính, màu tô (kế thừa từ thẻ cha; không ghi là none) và độ mờ (fill-opacity × opacity của thẻ, thẻ cha)
-const hinhCon = (src) => {
+const hinhCon = (src, chu) => { // chu (nếu có): mảng nhận toạ độ, neo (text-anchor) của mỗi thẻ text
   // thẻ, thuộc tính đọc như Quiz.svg (giá trị có hay không có dấu ngoặc kép); bỏ chú thích
-  const out = [], st = [{ fill: "none", fop: 1, op: 1 }], re = /<\/\s*[^\s>]+\s*>|<([a-zA-Z][\w:.-]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/g;
+  const out = [], st = [{ fill: "none", fop: 1, op: 1, neo: "start" }], re = /<\/\s*[^\s>]+\s*>|<([a-zA-Z][\w:.-]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/g;
   const s2 = String(src).replace(/<!--[\s\S]*?-->/g, "");
   let m;
   while ((m = re.exec(s2))) {
     if (!m[1]) { st.pop(); continue; }
     const a = {}; (m[2] || "").replace(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g, (_, k, v1, v2, v3) => { a[k] = (v1 != null ? v1 : v2 != null ? v2 : v3 != null ? v3 : "").trim(); });
-    const cha = st[st.length - 1], me = { fill: a.fill != null ? (a.fill === "currentColor" ? "ink" : a.fill) : cha.fill, fop: a["fill-opacity"] != null ? +a["fill-opacity"] : cha.fop, op: cha.op * (a.opacity != null ? +a.opacity : 1) };
+    const cha = st[st.length - 1], me = { fill: a.fill != null ? (a.fill === "currentColor" ? "ink" : a.fill) : cha.fill, fop: a["fill-opacity"] != null ? +a["fill-opacity"] : cha.fop, op: cha.op * (a.opacity != null ? +a.opacity : 1), neo: a["text-anchor"] || cha.neo };
+    if (chu && m[1] === "text") chu.push({ x: +a.x || 0, y: +a.y || 0, neo: me.neo });
     if (HINH_CON.includes(m[1])) out.push({ ten: m[1], a, fill: me.fill, mo: Math.max(0, Math.min(1, me.fop * me.op)) });
     if (!m[3]) st.push(me);
   }
@@ -261,8 +267,8 @@ const hinhCon = (src) => {
 };
 // cỡ của một hình con, làm tròn 0,5: rect rộng × cao; circle r; ellipse rx × ry; polygon, polyline, path: độ dài các cạnh (xếp tăng) và bán kính cung
 const n05 = (x) => String(Math.round(+x * 2) / 2).replace(".", ","); // viết dấu phẩy thập phân (lời báo)
-const dinhPath = (d) => { // đỉnh (điểm cuối mỗi đoạn) và bán kính các cung của một path
-  const t = String(d || "").match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/gi) || [], p = [], cung = [];
+const dinhPath = (d) => { // đỉnh (điểm cuối mỗi đoạn), bán kính các cung (chữ, để ghi cỡ) và [đầu, cuối, bán kính] của từng cung trong một path
+  const t = String(d || "").match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/gi) || [], p = [], cung = [], dau2 = [];
   let i = 0, lenh = "", cur = [0, 0], dau = [0, 0];
   const so = () => +t[i++], toi = (x, y, rel) => { cur = rel ? [cur[0] + x, cur[1] + y] : [x, y]; p.push(cur); };
   while (i < t.length) {
@@ -273,12 +279,12 @@ const dinhPath = (d) => { // đỉnh (điểm cuối mỗi đoạn) và bán kí
     else if (L === "L" || L === "T") toi(so(), so(), rel);
     else if (L === "H") { const x = so(); cur = [rel ? cur[0] + x : x, cur[1]]; p.push(cur); }
     else if (L === "V") { const y = so(); cur = [cur[0], rel ? cur[1] + y : y]; p.push(cur); }
-    else if (L === "A") { const rx = so(), ry = so(); so(); so(); so(); cung.push(n05(rx) + "/" + n05(ry)); toi(so(), so(), rel); }
+    else if (L === "A") { const rx = so(), ry = so(); so(); so(); so(); cung.push(n05(rx) + "/" + n05(ry)); const tu = cur; toi(so(), so(), rel); dau2.push([tu, cur, rx]); }
     else if (L === "Q" || L === "S") { so(); so(); toi(so(), so(), rel); }
     else if (L === "C") { so(); so(); so(); so(); toi(so(), so(), rel); }
     else i++;
   }
-  return { p, cung };
+  return { p, cung, dau2 };
 };
 const coHinh = (h) => {
   const a = h.a;
@@ -310,6 +316,58 @@ const soatPhanTo = (src) => {
   });
   return { bao, chia };
 };
+/* màu của biểu đồ nhiều phần (Phiên 9ak, L70): xem đoạn "màu của biểu đồ nhiều phần" ở dưới. */
+const MAT = { "mắt thường": [18], // [ΔE nhỏ nhất, ma trận giả lập trên RGB tuyến tính (Machado, Oliveira, Fernandes 2009, mức 1)]
+  "mắt mù màu đỏ": [14, [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]]],
+  "mắt mù màu lục": [14, [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]]] };
+const nhanMT = (M, v) => M.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+const lab = (c, M) => { // màu sRGB → CIE L*a*b* (trắng D65); có M thì giả lập mù màu trước
+  const l = tuyenTinh(c), XYZ = nhanMT([[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]],
+    M ? nhanMT(M, l).map((v) => Math.max(0, Math.min(1, v))) : l);
+  const [x, y, z] = [XYZ[0] / 0.95047, XYZ[1], XYZ[2] / 1.08883].map((t) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116));
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+};
+const deltaE = (a, b, M) => { const [p, q] = [lab(a, M), lab(b, M)]; return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+// ô chú giải: rect vuông cạnh 9–24 có chữ (neo ở đầu chữ) bắt đầu cách mép phải không quá 16, chân chữ ngang ô
+const laOChuGiai = (h, chu) => {
+  if (h.ten !== "rect") return false;
+  const [x, y, w, c] = ["x", "y", "width", "height"].map((k) => +h.a[k] || 0);
+  return Math.abs(w - c) <= 1 && w >= 9 && w <= 24 && chu.some((t) => t.neo === "start" && t.x >= x + w && t.x <= x + w + 16 && t.y > y && t.y <= y + c + 4);
+};
+// tâm của hình quạt (path có cung, một đỉnh cách hai đầu cung đúng bán kính), không phải hình quạt thì ""
+const tamQuat = (h) => {
+  const { p, dau2 } = h.ten === "path" ? dinhPath(h.a.d) : { p: [], dau2: [] };
+  const C = dau2.length && p.find((A) => dau2.every(([B, D, r]) => [B, D].every((E) => Math.abs(Math.hypot(A[0] - E[0], A[1] - E[1]) - r) <= 0.8)));
+  return C ? C.map(Math.round).join(";") : "";
+};
+const tenMau = (h) => h.fill + (h.mo < 1 ? " độ mờ " + String(h.mo).replace(".", ",") : "");
+// → { bao: lời báo (rỗng khi không có), nhieu: hình có từ hai màu cần phân biệt }
+const soatMau = (src) => {
+  const chu = [], con = hinhCon(src, chu), quat = new Map(), o = new Set(), gan = new Map(); // o: loại hình con bị báo; gan: cặp màu → chữ
+  con.forEach((h) => { const t = tamQuat(h); if (t) quat.set(t, (quat.get(t) || []).concat([h])); });
+  let nhieu = false;
+  [["ô chú giải", con.filter((h) => laOChuGiai(h, chu))], ...[...quat.values()].map((g) => ["hình quạt cùng tâm", g])].forEach(([ten, g]) => g.forEach((a, i) => g.slice(i + 1).forEach((b) => {
+    const ta = tenMau(a), tb = tenMau(b), khoa = [ta, tb].sort().join(" và ");
+    if (ta === tb) {
+      // hình quạt cùng màu (hình chia phần), ô vuông không tô, mọi ô một màu (thanh ngang ngắn có số bên phải): không phải hai màu
+      if (ten !== "ô chú giải" || KHONG_TO.includes(a.fill) || a.mo <= 0 || g.every((h) => tenMau(h) === ta)) return;
+      o.add(ten); gan.set(khoa, `hai ô cùng màu ${ta}`); return;
+    }
+    nhieu = true;
+    if (gan.has(khoa)) { o.add(ten); return; }
+    const thap = Object.entries(MAT).map(([mat, [can, M]]) => {
+      let min = Infinity, che = "";
+      Object.entries(TOKEN).forEach(([ch, T]) => ["surface", "bg"].forEach((nen) => {
+        const N = rgb(T[nen]), [x, y] = [a, b].map((h) => (T[h.fill] ? tron(rgb(T[h.fill]), h.mo, N) : N)), d = deltaE(x, y, M);
+        if (d < min) { min = d; che = ch; }
+      }));
+      return { mat, can, min, che };
+    }).find((t) => t.min < t.can);
+    if (thap) { o.add(ten); gan.set(khoa, `${ta} và ${tb} ΔE ${so1(thap.min)} với ${thap.mat} (${thap.che})`); }
+  })));
+  return { bao: gan.size ? `màu khó phân biệt ở ${[...o].join(", ")}: ${[...gan.values()].join("; ")}; cần ΔE từ 18 với mắt thường, từ 14 với mắt mù màu: tô theo bộ màu ở mục 3.2 của docs/KE-HOACH-NOI-DUNG.md (L70)` : "", nhieu };
+};
+const mauGan = new Map(), soMau = { dat: 0 }; // chỗ → lời báo màu khó phân biệt (so với MAU_DA_XEM ở đoạn "màu của biểu đồ nhiều phần"); số biểu đồ đạt
 const phanTo = new Map(), soTo = { dat: 0 }; // chỗ → lời báo phần tô nhạt (so với TO_DA_XEM ở đoạn "phần tô của hình chia phần"); số hình chia phần đạt 3:1
 const svgOK = (at, src) => {
   if (typeof src !== "string") { err(at, "hình (svg) phải là chuỗi"); return; }
@@ -317,6 +375,8 @@ const svgOK = (at, src) => {
   if (!c.svg || c.problems.length) err(at, "hình chưa đúng: " + c.problems.join("; "));
   const { bao, chia } = soatPhanTo(src);
   if (bao.length) phanTo.set(at, bao); else if (chia) soTo.dat++;
+  const m = soatMau(src);
+  if (m.bao) mauGan.set(at, m.bao); else if (m.nhieu) soMau.dat++;
 };
 const distinct = (at, arr, what) => {
   if (!Array.isArray(arr) || !arr.every(text)) { err(at, what + " phải là danh sách chữ, không ô trống"); return false; }
@@ -775,6 +835,53 @@ const toMoi = ((questions["toan5-ck1-ngau-nhien"] || {}).questions || [])[2];
 });
 if (!TOKEN.sáng.acc || !TOKEN.tối.acc || !TOKEN.sáng.bg || !TOKEN.tối.surface) err("phần tô của hình chia phần", "không đọc được token màu của css/app.css");
 
+/* ---------- màu của biểu đồ nhiều phần (Phiên 9ak, L70) ----------
+   Biểu đồ tròn, miền, cột nhiều dãy phân biệt các phần bằng màu ở chú giải, nên hai màu gần nhau thì con đoán phần nào của ai. Trong một
+   hình, xét từng đôi màu tô của (a) các ô chú giải: rect vuông cạnh 9–24 có chữ ngay bên phải; (b) các hình quạt cùng tâm: path có cung,
+   một đỉnh cách hai đầu cung đúng bán kính. Độ khác nhau của hai màu đã vẽ (màu tô trộn lên nền surface, bg theo độ mờ; token của
+   css/app.css) là ΔE CIE76, tức khoảng cách trong CIE L*a*b*: từ 18 với mắt thường, từ 14 khi giả lập mù màu đỏ, mù màu lục (ma trận
+   Machado 2009 mức 1, nhân trên RGB tuyến tính), ở cả sáng và tối; số trong lời báo làm tròn xuống. Chú giải có từ hai màu mà hai ô cùng
+   một màu cũng báo; hình quạt cùng màu thì không (hình chia phần). Bộ màu ở mục 3.2 của docs/KE-HOACH-NOI-DUNG.md đạt từ 22 và từ 18.
+   Hình mà màu không phải dữ kiện (phần nào cũng ghi tên ngay trên nó) xem tay rồi ghi ở MAU_DA_XEM kèm lí do; chỗ ghi ở đó mà không còn
+   bị báo cũng là lỗi (bỏ dòng). */
+const MAU_DA_XEM = [ // [chỗ, lí do]: hình có hai màu khó phân biệt mà màu không phải dữ kiện của câu hỏi; hiện chưa có hình nào
+];
+const mauXem = new Map(MAU_DA_XEM);
+mauGan.forEach((bao, at) => { if (!mauXem.has(at)) err(at, bao); });
+mauXem.forEach((ly, at) => { if (!mauGan.has(at)) err("MAU_DA_XEM", `${at}: không còn màu khó phân biệt (hay không có chỗ này), bỏ dòng này`); });
+{
+  // hình của toan5-ck2-de1 câu 21 trước Phiên 9ak: bốn token -soft
+  const MAU_CU = '<svg viewBox="0 0 320 184" width="320"><title>Biểu đồ hình quạt tròn: tỉ số phần trăm số cây mỗi loại trong vườn trường</title><path d="M 92 92 L 92 12 A 80 80 0 0 1 156.7 139 Z" fill="acc-soft" stroke="ink" stroke-width="1.5"/><text x="133.3" y="75.9" text-anchor="middle" font-size="15">35%</text><path d="M 92 92 L 156.7 139 A 80 80 0 0 1 82 171.4 Z" fill="sun-soft" stroke="ink" stroke-width="1.5"/><text x="110.4" y="139.6" text-anchor="middle" font-size="15">17%</text><path d="M 92 92 L 82 171.4 A 80 80 0 0 1 27.3 45 Z" fill="ok-soft" stroke="ink" stroke-width="1.5"/><text x="49.4" y="115.4" text-anchor="middle" font-size="15">33%</text><path d="M 92 92 L 27.3 45 A 80 80 0 0 1 92 12 Z" fill="moc-soft" stroke="ink" stroke-width="1.5"/><text x="70.9" y="55.7" text-anchor="middle" font-size="15">15%</text><rect x="190" y="30" width="16" height="16" fill="acc-soft" stroke="ink" stroke-width="1"/><text x="214" y="43" font-size="15">Phượng</text><rect x="190" y="60" width="16" height="16" fill="sun-soft" stroke="ink" stroke-width="1"/><text x="214" y="73" font-size="15">Bàng</text><rect x="190" y="90" width="16" height="16" fill="ok-soft" stroke="ink" stroke-width="1"/><text x="214" y="103" font-size="15">Xà cừ</text><rect x="190" y="120" width="16" height="16" fill="moc-soft" stroke="ink" stroke-width="1"/><text x="214" y="133" font-size="15">Sấu</text></svg>';
+  const BO_MAU = ["sun-soft", "acc-soft", "ok 0.45", "moc 0.45", "sun 0.45"], to = (m) => { const [f, mo] = m.split(" "); return `fill="${f}"${mo ? ` fill-opacity="${mo}"` : ""}`; };
+  // biểu đồ mẫu: mỗi màu một hình quạt 40° quanh tâm (x; 60), viết từ tâm hay (nguoc) từ cung về tâm; mỗi màu một ô chú giải
+  const quatMau = (ds, x = 60, nguoc) => ds.map((m, i) => {
+    const [A, B] = [i, i + 1].map((k) => [x + 50 * Math.cos((k * 2 * Math.PI) / 9), 60 + 50 * Math.sin((k * 2 * Math.PI) / 9)].map((v) => v.toFixed(1)).join(" "));
+    return `<path d="${nguoc ? `M ${A} A 50 50 0 0 1 ${B} L ${x} 60 Z` : `M ${x} 60 L ${A} A 50 50 0 0 1 ${B} Z`}" ${to(m)}/>`;
+  }).join("");
+  const oMau = (ds) => ds.map((m, i) => `<rect x="130" y="${10 + 26 * i}" width="16" height="16" ${to(m)}/><text x="154" y="${23 + 26 * i}">Phần ${i + 1}</text>`).join("");
+  const khung = (s) => `<svg viewBox="0 0 320 160">${s}</svg>`;
+  [
+    ["hình cũ của toan5-ck2-de1 câu 21", MAU_CU, "màu khó phân biệt ở ô chú giải, hình quạt cùng tâm: acc-soft và ok-soft ΔE 7,1 với mắt thường (sáng)", "acc-soft và moc-soft ΔE 10,0", "sun-soft và ok-soft ΔE 17,9", "ok-soft và moc-soft ΔE 15,7"],
+    ["hình cũ tô bộ màu mới", MAU_CU.replace(/fill="(ok|moc)-soft"/g, 'fill="$1" fill-opacity="0.45"')],
+    ["bộ màu mới, đủ năm phần", khung(quatMau(BO_MAU) + oMau(BO_MAU))],
+    ["ok cạnh bad: mắt mù màu đỏ không phân biệt được", khung(quatMau(["sun-soft", "acc-soft", "ok 0.45", "bad 0.45"])), "ở hình quạt cùng tâm: ok độ mờ 0,45 và bad độ mờ 0,45 ΔE 6,6 với mắt mù màu đỏ (sáng);"],
+    ["chỉ gần nhau ở giao diện tối", khung(quatMau(["bad-soft", "sun-soft"], 60, true)), "bad-soft và sun-soft ΔE 13,8 với mắt thường (tối)"],
+    ["chỉ ô chú giải (biểu đồ cột)", khung(oMau(["ok-soft", "bad-soft"])), "ở ô chú giải: ok-soft và bad-soft ΔE 13,7 với mắt thường (sáng)"],
+    ["hai ô chú giải cùng màu", khung(oMau(["sun-soft", "acc-soft", "sun-soft"])), "ở ô chú giải: hai ô cùng màu sun-soft;"],
+    ["độ mờ ở thẻ g", khung(`<g fill-opacity="0.45">${oMau(["ok", "bad"])}</g>`), "ok độ mờ 0,45 và bad độ mờ 0,45 ΔE 6,6"],
+    ["thanh ngang ngắn cùng màu, số ở đầu thanh", khung(oMau(["acc-soft", "acc-soft"]))],
+    ["ô vuông không có chữ bên phải", khung(oMau(["acc-soft", "ok-soft"]).replace(/<text x="154"/g, '<text x="124" text-anchor="end"'))],
+    ["hai hình quạt cùng tâm, viết riêng", khung(quatMau(["acc-soft"]) + quatMau(["ok-soft"])), "ở hình quạt cùng tâm: acc-soft và ok-soft ΔE 7,1"],
+    ["hai hình quạt khác tâm", khung(quatMau(["acc-soft"]) + quatMau(["ok-soft"], 200))],
+    ["hình chia phần: hình quạt cùng màu", khung(quatMau(["acc 0.6", "acc 0.6", "none"]))]
+  ].forEach(([ten, src, ...chu]) => {
+    const at = "màu của biểu đồ nhiều phần, tự thử " + ten, { bao } = soatMau(src), hinh = Quiz.svg(src);
+    if (!hinh.svg || hinh.problems.length) err(at, "hình mẫu chưa đúng: " + hinh.problems.join("; "));
+    if (!chu.length && bao) err(at, "báo nhầm: " + bao);
+    chu.filter((c) => !bao.includes(c)).forEach((c) => err(at, `không báo “${c}”` + (bao ? ": " + bao : "")));
+  });
+}
+
 /* ---------- đề Tiếng Anh: 100% tiếng Anh (Phiên TA1) ----------
    Đề có môn Tiếng Anh: mọi trường chữ của đề (note), đoạn đọc và từng câu. Đề môn khác: câu có topic bắt đầu bằng "English"
    và đoạn đọc câu đó dùng. Chữ cái tiếng Việt: nguyên âm có dấu thanh, ă, â, ê, ô, ơ, ư, đ (cả chữ hoa). Từ tiếng Anh có dấu
@@ -1036,6 +1143,7 @@ console.log(`Đề Tiếng Anh 100% tiếng Anh: ${soTA.de} đề, ${soTA.cau} c
 console.log(`Đề "Ôn chủ đề": ${soOnCD.chuDe} chủ đề có ít nhất ${Quiz.TOPIC_N} câu, rút thử ${soOnCD.rut} lần.`);
 console.log(`Danh mục chủ đề (ONTAP_SEED_TOPICS): ${soChuDeMoi.file} file, ${soChuDeMoi.chuDe} chủ đề, khớp số đếm lại.`);
 console.log(`Phần tô của hình chia phần (L51): ${soTo.dat} hình tương phản từ 3:1; ${daXem.size} hình phần tô nhạt đã xem, không phải dữ kiện (TO_DA_XEM).`);
+console.log(`Màu của biểu đồ nhiều phần (L70): ${soMau.dat} hình có ô chú giải, hình quạt khác nhau từng đôi ΔE từ 18 (mắt thường), từ 14 (mù màu đỏ, lục); ${mauXem.size} hình đã xem, màu không phải dữ kiện (MAU_DA_XEM).`);
 if (warn.length) console.log("Nhắc:\n" + warn.join("\n"));
 if (loose.length) console.log("Đề chưa gắn kì thi nào (vẫn hiện ở nhóm “Đề khác” của tab Bài ôn): " + loose.join(", "));
 if (bad.length) { console.error(bad.join("\n")); console.error(`DE FAILED: ${bad.length} lỗi`); process.exitCode = 1; } else console.log("DE OK");
