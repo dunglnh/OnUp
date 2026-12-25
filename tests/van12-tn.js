@@ -1,5 +1,5 @@
 // Kiểm tra các đề Ngữ văn thi thử tốt nghiệp THPT (data/banks/12-van.js, van12-tn-de<N>; Phiên N12-tn-van: Đề 1–2; Phiên N12-tn-van-b:
-// Đề 3–4; Phiên N12-tn-van-c: Đề 5; phiên thêm đề thì mở rộng script này). Đề tính điểm (Phiên K5), khung đề tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT; docs/KE-HOACH-NOI-DUNG.md,
+// Đề 3–4; Phiên N12-tn-van-c: Đề 5; Phiên N12-tn-van-d: Đề 6–7; phiên thêm đề thì mở rộng script này). Đề tính điểm (Phiên K5), khung đề tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT; docs/KE-HOACH-NOI-DUNG.md,
 // mục 2 và mục 7, nhóm “Trước 10/12/2026: lớp 12, đề thi thử tốt nghiệp”). Số đề, số câu lấy từ danh mục (không ghi cứng).
 // Kiểm tra từng đề: danh mục (tên, khối, môn, file, 120 phút, pts 10, gắn vào tn-thpt-2027); hai phần đúng tên, đúng thứ tự; Phần I đọc
 // hiểu 4 điểm, mọi câu dùng một đoạn đọc (văn bản người soạn viết, khoảng 350–1 100 tiếng; bài thơ 120–450 tiếng): câu chấm tự động pt
@@ -12,7 +12,13 @@
 // hoặc bội của 0,5 để chấm được “Một phần”), x là dàn ý; note (câu chung về khung đề, đề thật đọc hiểu là 5 câu tự luận, số điểm chấm tự
 // động, số câu, số điểm tự chấm tính từ dữ liệu, thể loại văn bản); Quiz.grade (Phần I 4 điểm, Phần II 6 điểm); gọi người làm bài là
 // “bạn”.
-// Giữa các đề: mỗi cặp đề (1–2, 3–4) có một văn bản văn học và một văn bản nghị luận hoặc thông tin; năm đề phủ ít nhất bốn loại văn bản
+// Hai cách của Phần II: Đề 1–5 theo đề thi năm 2025 (đoạn văn về văn bản đọc hiểu, bài văn nghị luận xã hội); từ Đề 6 (TU_2026) theo đề
+// thi năm 2026: câu 1 là đoạn văn nghị luận xã hội về vấn đề gợi từ văn bản đọc hiểu (VAN_DE ở câu này), câu 2 là bài văn nghị luận văn
+// học về thơ (phân tích một bài thơ, hoặc so sánh, đánh giá hai đoạn thơ), thơ in ở một đoạn đọc riêng chỉ câu 2 dùng (THO_VIET: tên bài,
+// tác giả mất trên 50 năm, số tiếng từng dòng, số dòng từng khổ đọc lại từ dữ liệu; không phải bài thơ của đề thi đã ra; không dòng nào
+// có trong sách Ngữ văn 6–12); câu trích, số lần lặp chữ, số tiếng, chữ hiệp vần mà dàn ý của câu 2 nêu tính lại từ bài thơ (loiTho, có
+// tự thử bằng bài thơ thiếu chữ, dàn ý đếm sai).
+// Giữa các đề: mỗi cặp đề (1–2, 3–4, 5–6) có một văn bản văn học và một văn bản nghị luận hoặc thông tin; năm đề phủ ít nhất bốn loại văn bản
 // (truyện, thơ, kí, kịch, văn bản nghị luận, văn bản thông tin); thể loại cụ thể (LOAI; thể thơ tính từ số tiếng các dòng) không lặp;
 // vấn đề nghị luận xã hội của mỗi đề ghi ở VAN_DE (cụm chữ trong đề bài và từ khoá), không lặp, từ khoá không có ở đề bài câu Viết nào
 // của các kho Ngữ văn 12, đề thi thử vào 10 và câu tự luận nghị luận, nêu ý kiến nào của các kho Ngữ văn, Tiếng Việt khác; đúng/sai 4 ý
@@ -52,27 +58,45 @@ const P1 = "Phần I. Đọc hiểu", P2 = "Phần II. Viết";
 const DOC = { truyện: "Đọc hiểu truyện", thơ: "Đọc hiểu thơ", kí: "Đọc hiểu kí", kịch: "Đọc hiểu kịch" };
 const DOC_VB = { "văn bản nghị luận": "Đọc hiểu văn bản nghị luận", "văn bản thông tin": "Đọc hiểu văn bản thông tin" };
 const VIET1 = "Viết đoạn văn nghị luận", VIET2 = "Viết bài văn nghị luận xã hội";
+// từ Đề 6: Phần II theo cách của đề thi năm 2026 (câu 1 nghị luận xã hội, câu 2 nghị luận văn học về thơ in riêng)
+const TU_2026 = 6, VIET2_THO = "Viết bài văn nghị luận văn học";
+const NOTE_2026 = " Phần Viết như đề thi năm 2026: đoạn văn về một vấn đề xã hội, bài văn về thơ.";
 // thang chấm câu viết theo sáu tiêu chí của đáp án thi tốt nghiệp (hình thức; vấn đề; hệ thống ý; triển khai bằng lí lẽ, dẫn chứng;
 // diễn đạt; sáng tạo)
 const DOAN = [0.25, 0.25, 0.5, 0.5, 0.25, 0.25], BAI = [0.25, 0.5, 1, 1.5, 0.25, 0.5];
 // điểm đọc hiểu theo mức như đề thật năm 2025, 2026: hai câu Biết 0,5 điểm, hai câu Hiểu 1 điểm, một câu Vận dụng 1 điểm
 const MUC = { 1: 1, 2: 2, 3: 1 };
 const NOTE0 = "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: ";
-// vấn đề nghị luận xã hội của từng đề: [cụm chữ có trong đề bài câu viết bài văn, từ khoá của vấn đề…]; các đề không lặp vấn đề.
-// Từ khoá có trong đề bài câu viết bài văn của đề và không có ở đề bài câu Viết, câu tự luận nghị luận của các kho khác (dò ở dưới; đề
+// vấn đề nghị luận xã hội của từng đề: [cụm chữ có trong đề bài câu nghị luận xã hội, từ khoá của vấn đề…]; các đề không lặp vấn đề.
+// Từ khoá có trong đề bài câu nghị luận xã hội của đề (Đề 1–5: bài văn; từ Đề 6: đoạn văn) và không có ở đề bài câu Viết, câu tự luận nghị luận của các kho khác (dò ở dưới; đề
 // mới chọn vấn đề chưa có rồi thêm vào đây).
 const VAN_DE = {
   "van12-tn-de1": ["sự kiên nhẫn của người trẻ", "kiên nhẫn"],
   "van12-tn-de2": ["văn hoá ứng xử trên mạng xã hội của người trẻ", "ứng xử trên mạng"],
   "van12-tn-de3": ["tinh thần học tập suốt đời", "học tập suốt đời"],
   "van12-tn-de4": ["thói quen «dùng rồi bỏ» của người trẻ", "dùng rồi bỏ"],
-  "van12-tn-de5": ["việc người trẻ đi làm thêm khi còn đang đi học", "làm thêm"]
+  "van12-tn-de5": ["việc người trẻ đi làm thêm khi còn đang đi học", "làm thêm"],
+  "van12-tn-de6": ["rèn được thói quen làm việc tận tâm", "tận tâm"],
+  "van12-tn-de7": ["người trẻ tìm hiểu và lưu giữ kí ức gia đình", "kí ức gia đình"]
 };
+// vấn đề nghị luận xã hội, bài thơ của đề thi tốt nghiệp đã ra (năm 2025: “Vùng trời quê hương nào cũng là bầu trời Tổ quốc”; đề tham khảo
+// năm 2025: trí tuệ nhân tạo; năm 2026: “Làm thế nào để có những «Steve Jobs» Việt Nam?”, bài «Những chiếc lá» của Nguyễn Đình Thi)
+const DE_THI = { vanDe: ["bầu trời Tổ quốc", "trí tuệ nhân tạo", "Steve Jobs"], tho: ["Những chiếc lá"] };
 // bài thơ người soạn viết: mã đoạn → [số tiếng mỗi dòng, kiểu vần chân của mọi khổ bốn dòng]; thơ tự do: [0, "tu-do"]
 const THO = { "hoc-tro": [8, "lien"] };
 const THE = { 5: "Thơ năm chữ", 6: "Thơ sáu chữ", 7: "Thơ bảy chữ", 8: "Thơ tám chữ" };
+// thơ của câu 2 Phần II (từ Đề 6): mã đoạn → các bài, đoạn thơ theo thứ tự in: tên bài, tác giả, năm mất (trên 50 năm; nguồn ghi khác nhau
+// thì lấy năm muộn nhất), số dòng từng khổ, số tiếng mỗi dòng (một số: dòng nào cũng vậy; thơ tự do: số tiếng của từng dòng)
+const THO_VIET = {
+  "long-me": [{ ten: "Lòng mẹ", tacGia: "Nguyễn Bính", mat: 1966, kho: [4, 4, 4, 4, 4], tieng: 7 }],
+  "nguoi-linh": [{ ten: "Nhớ", tacGia: "Hồng Nguyên", mat: 1954, kho: [11], tieng: [3, 4, 6, 6, 4, 4, 6, 4, 4, 4, 4] },
+    { ten: "Lên Cấm Sơn", tacGia: "Thôi Hữu", mat: 1950, kho: [8], tieng: 7 }]
+};
+// tên tác phẩm khác nhắc tới trong dàn ý của câu 2 (không phải câu trích từ thơ của đề)
+const TAC_PHAM_KHAC = ["Đồng chí"];
 // thể loại cụ thể của văn bản Phần I (thể thơ thì tính từ THO): các đề không lặp thể loại cụ thể
-const LOAI = { "lua-nguoi": "truyện ngắn", "dau-chan": "văn bản nghị luận xã hội", "sua-do": "văn bản thông tin", "rua-bat": "tản văn" };
+const LOAI = { "lua-nguoi": "truyện ngắn", "dau-chan": "văn bản nghị luận xã hội", "sua-do": "văn bản thông tin", "rua-bat": "tản văn",
+  "mat-trong": "văn bản nghị luận về cách làm việc", "cuu-anh": "văn bản thông tin thuyết minh quy trình" };
 const LOAI_CUA = { truyện: /^truyện /, kí: /^(du kí|hồi kí|bút kí|tuỳ bút|tản văn|phóng sự)$/, kịch: /^(bi kịch|hài kịch|chính kịch)$/, "văn bản": /^văn bản (nghị luận|thông tin)( |$)/ };
 // câu trích trong «» ở đề bài không lấy từ văn bản đọc hiểu (thành ngữ đem so sánh ở câu Vận dụng; đoạn thơ người soạn viết đem so sánh
 // ở câu viết đoạn văn so sánh, đánh giá của Đề 3, các dòng ngăn bằng “/”)
@@ -88,10 +112,12 @@ DE.forEach((b) => b.questions.forEach((q, i) => { ten.set(q, "de" + so(b) + "#" 
 const ALL = DE.flatMap((b) => b.questions);
 const doan = (b, p) => { assert.ok(b.passages && b.passages[p], `${b.id}: không có đoạn ${p}`); return b.passages[p]; };
 const maDoc = (b) => b.questions.find((q) => q.part === P1).p; // văn bản đọc hiểu của đề
+const cach2026 = (b) => so(b) >= TU_2026;
+const cauXaHoi = (b) => b.questions.find((q) => q.part === P2 && q.topic === (cach2026(b) ? VIET1 : VIET2)); // câu nghị luận xã hội của đề
 // tên đoạn đọc ghi thể loại và «người soạn viết», có thể thêm ghi chú sau dấu chấm phẩy («nhân vật, số liệu là hư cấu»)
 const theLoai = (ps) => { const m = /\((truyện|thơ|kí|kịch|văn bản) người soạn viết(; [^()]+)?\)$/.exec(ps.title); return m && m[1]; };
 const tenVanBan = (ps) => ps.title.replace(/\s*\([^()]*\)$/, "");
-// văn bản đọc hiểu của câu: câu Phần II không gắn đoạn đọc nhưng viết về văn bản của Phần I
+// văn bản của câu: câu Phần II không gắn đoạn đọc thì viết về văn bản của Phần I (câu 2 từ Đề 6 gắn đoạn thơ riêng)
 const vanBanCua = (q) => doan(deOf.get(q), q.p || maDoc(deOf.get(q)));
 
 /* ---------- tiếng, thanh, vần (như tests/van9-vao10.js) ---------- */
@@ -128,7 +154,7 @@ DE.forEach((b) => {
   assert.deepEqual([...new Set(qs.map((q) => q.part))], [P1, P2], at + ": hai phần, đúng tên, đúng thứ tự");
   assert.ok(qs.every((q) => ["mc", "tf4", "fill", "essay"].includes(q.type)), at + ": chỉ dùng trắc nghiệm, đúng/sai 4 ý, điền, tự luận");
   assert.ok(qs.every((q) => [1, 2, 3].includes(q.lv)), at + ": câu nào cũng có lv");
-  assert.equal(Object.keys(b.passages || {}).length, 1, at + ": một văn bản đọc hiểu (đoạn đọc)");
+  assert.equal(Object.keys(b.passages || {}).length, cach2026(b) ? 2 : 1, at + ": một văn bản đọc hiểu (từ Đề 6 thêm một đoạn thơ của câu 2)");
   // Phần I: đọc hiểu 4 điểm
   const doc = qs.filter((q) => q.part === P1), ps = [...new Set(doc.map((q) => q.p))];
   assert.equal(ps.length, 1, at + ": mọi câu Phần I dùng một đoạn đọc");
@@ -161,11 +187,20 @@ DE.forEach((b) => {
   assert.equal(viet.length, 2, at + ": Phần II hai câu viết");
   viet.forEach((q, k) => {
     assert.equal(q.type, "essay", at + ": câu viết là tự luận");
-    assert.ok(!q.p, at + ": câu viết không gắn đoạn đọc (câu cùng đoạn đọc phải cùng phần)");
-    assert.equal(q.topic, k ? VIET2 : VIET1, at + ": chủ đề câu viết");
+    const tho = cach2026(b) && k === 1; // từ Đề 6, câu 2 về thơ in ở đoạn đọc riêng
+    if (!tho) assert.ok(!q.p, at + ": câu viết không gắn đoạn đọc (câu cùng đoạn đọc phải cùng phần)");
+    assert.equal(q.topic, k ? (tho ? VIET2_THO : VIET2) : VIET1, at + ": chủ đề câu viết");
     assert.equal(q.pt, k ? 4 : 2, at + ": điểm câu viết");
     assert.ok(k ? /bài văn nghị luận \(khoảng 600 chữ\)/.test(q.q) : /^Viết đoạn văn nghị luận \(khoảng 200 chữ\)/.test(q.q), at + ": dung lượng câu viết");
-    assert.ok(q.q.includes("«" + tenVanBan(psg) + "»"), at + ": câu viết ghi tên văn bản đọc hiểu");
+    if (!tho) assert.ok(q.q.includes("«" + tenVanBan(psg) + "»"), at + ": câu viết ghi tên văn bản đọc hiểu");
+    else {
+      const bai = THO_VIET[q.p];
+      assert.ok(bai && q.p !== ps[0] && b.passages[q.p] && !qs.some((x) => x !== q && x.p === q.p), at + ": câu 2 có đoạn thơ riêng (THO_VIET), chỉ câu này dùng");
+      assert.ok(!q.q.includes(tenVanBan(psg)), at + ": câu 2 không hỏi về văn bản đọc hiểu");
+      assert.ok(bai.length === 1 ? /^Phân tích bài thơ /.test(q.q) : /^So sánh, đánh giá hai đoạn thơ /.test(q.q), at + ": câu 2 phân tích một bài thơ hoặc so sánh, đánh giá hai đoạn thơ");
+      bai.forEach((x) => assert.ok(q.q.includes("«" + x.ten + "»") && q.q.includes(x.tacGia) && b.passages[q.p].title.includes("thơ " + x.tacGia), `${at}: đề bài ghi tên bài, tác giả, tên đoạn thơ ghi tác giả («${x.ten}», ${x.tacGia})`));
+      assert.ok(/; chú thích: người soạn\)$/.test(b.passages[q.p].title), at + ": tên đoạn thơ ghi chú thích của người soạn");
+    }
     assert.deepEqual(q.rubric.map((r) => r.p), k ? BAI : DOAN, at + ": thang chấm sáu tiêu chí của đáp án thi");
     assert.ok(/^Dàn ý gợi ý:\n/.test(q.x) && q.x.length > 600, at + ": câu viết có dàn ý gợi ý");
   });
@@ -182,14 +217,15 @@ DE.forEach((b) => {
   assert.deepEqual([m[1], m[2], m[3]], [diem(G.auto), SOCHU[ess.length], diem(sum(ess.map((q) => q.pt)))], at + ": số điểm, số câu trong note khớp dữ liệu");
   const lvb = loaiVanBan(b);
   assert.ok(b.note.includes("Phần I (4 điểm) đọc hiểu " + (lvb === "truyện" ? "một truyện" : lvb === "thơ" ? "một bài thơ" : lvb === "kí" ? "một bài kí" : lvb === "kịch" ? "một đoạn kịch" : "một " + lvb)), at + ": note ghi thể loại văn bản đọc hiểu");
-  assert.ok(b.note.includes("Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm)"), at + ": note ghi Phần II");
+  assert.ok(b.note.includes(`Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận ${cach2026(b) ? "văn học" : "xã hội"} khoảng 600 chữ (4 điểm).${cach2026(b) ? NOTE_2026 : ""}`), at + ": note ghi Phần II");
+  assert.equal(b.note.includes(NOTE_2026), cach2026(b), at + ": note nói phần Viết như đề thi năm 2026 (từ Đề 6)");
   // chấm như đề thi (Quiz.grade): làm đúng hết câu chấm tự động thì được đủ phần chấm tự động; Phần I 4 điểm, Phần II 6 điểm
   const dung = qs.map((q) => (q.type === "mc" ? 0 : q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.a.slice() : null));
   const H = Quiz.grade(qs, dung);
   assert.equal(H.max, 10); assert.equal(H.got, H.auto); assert.equal(G.got, 0);
   assert.deepEqual(H.parts.map((x) => [x.part, x.max]), [[P1, 4], [P2, 6]], at + ": Phần I 4 điểm, Phần II 6 điểm");
   // vấn đề nghị luận xã hội
-  assert.ok(VAN_DE[b.id] && VAN_DE[b.id].length >= 2 && qs[qs.length - 1].q.includes(VAN_DE[b.id][0]), at + ": vấn đề nghị luận xã hội ghi ở VAN_DE và có trong đề bài");
+  assert.ok(VAN_DE[b.id] && VAN_DE[b.id].length >= 2 && cauXaHoi(b).q.includes(VAN_DE[b.id][0]), at + ": vấn đề nghị luận xã hội ghi ở VAN_DE và có trong đề bài");
   // gọi người làm bài là “bạn”
   qs.forEach((q) => assert.ok(!/anh\/chị|anh, chị|các em|(^|[^\p{L}])em (hãy|có|nêu|cho)(?![\p{L}])|của em(?![\p{L}])/u.test(q.q), `${ten.get(q)}: gọi người làm bài là «bạn»`));
 });
@@ -203,7 +239,7 @@ soSanh.forEach((b) => {
   const q = b.questions.find((x) => x.topic === VIET1), m = /\(người soạn viết\): «([^»]+)»$/.exec(q.q);
   assert.ok(m && NGOAI.includes(m[1]), b.id + ": văn bản đem so sánh người soạn viết, chép trong đề bài, ghi ở NGOAI");
 });
-// từng cặp đề (1–2, 3–4): một văn bản văn học, một văn bản nghị luận hoặc thông tin
+// từng cặp đề (1–2, 3–4, 5–6): một văn bản văn học, một văn bản nghị luận hoặc thông tin
 for (let i = 0; i + 1 < DE.length; i += 2) {
   const vb = [DE[i], DE[i + 1]].map((b) => /^văn bản /.test(loaiVanBan(b)));
   assert.equal(vb.filter(Boolean).length, 1, `${DE[i].id}, ${DE[i + 1].id}: một văn bản văn học, một văn bản nghị luận hoặc thông tin`);
@@ -219,7 +255,7 @@ const loaiCuThe = DE.map((b) => {
 });
 assert.equal(new Set(loaiCuThe).size, loaiCuThe.length, "thể loại cụ thể của văn bản đọc hiểu lặp giữa các đề: " + loaiCuThe.join(", "));
 Object.keys(LOAI).forEach((id) => assert.ok(DE.some((b) => b.passages[id]), "LOAI ghi đoạn không có: " + id));
-// vấn đề nghị luận xã hội: từ khoá có trong đề bài câu viết bài văn của đề, không có ở đề bài câu Viết nào của các kho Ngữ văn 12 và đề
+// vấn đề nghị luận xã hội: từ khoá có trong đề bài câu nghị luận xã hội của đề, không có ở đề bài câu Viết nào của các kho Ngữ văn 12 và đề
 // thi thử vào 10, ở đề bài câu tự luận nghị luận, nêu ý kiến (có «nghị luận», «ý kiến», «bàn về», «suy nghĩ») của các kho Ngữ văn,
 // Tiếng Việt khác và của các đề thi thử tốt nghiệp khác.
 const boDau = (s) => " " + String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
@@ -229,11 +265,12 @@ const deBaiTuLuan = BANKS.filter((b) => b.subject === "Ngữ văn" || b.subject 
 assert.ok(deBaiTuLuan.length > 30, "đọc được đề bài câu Viết, câu tự luận nghị luận của các kho Ngữ văn, Tiếng Việt");
 let nKhoa = 0;
 DE.forEach((b) => VAN_DE[b.id].slice(1).forEach((k) => {
-  assert.ok(boDau(b.questions[b.questions.length - 1].q).includes(boDau(k)), `${b.id}: từ khoá «${k}» có trong đề bài câu viết bài văn`);
+  assert.ok(boDau(cauXaHoi(b).q).includes(boDau(k)), `${b.id}: từ khoá «${k}» có trong đề bài câu nghị luận xã hội`);
   const trung = [...new Set(deBaiTuLuan.filter(([id, q]) => id !== b.id && q.includes(boDau(k))).map(([id]) => id))];
   assert.deepEqual(trung, [], `${b.id}: từ khoá «${k}» của vấn đề nghị luận xã hội đã có ở đề bài câu tự luận của kho khác`);
   nKhoa++;
 }));
+DE.forEach((b) => DE_THI.vanDe.forEach((k) => assert.ok(!boDau(cauXaHoi(b).q).includes(boDau(k)), `${b.id}: vấn đề nghị luận xã hội trùng đề thi đã ra («${k}»)`)));
 
 /* ---------- thơ: số tiếng, khổ, vần (như tests/van9-vao10.js) ---------- */
 DE.forEach((b) => Object.entries(b.passages).forEach(([id, ps]) => {
@@ -254,6 +291,65 @@ DE.forEach((b) => Object.entries(b.passages).forEach(([id, ps]) => {
   });
 }));
 Object.keys(THO).forEach((id) => assert.ok(DE.some((b) => b.passages[id]), "THO ghi đoạn không có: " + id));
+
+/* ---------- thơ của câu 2 Phần II (từ Đề 6): số dòng, số tiếng, chữ dẫn trong dàn ý ----------
+   Đoạn thơ in kèm dòng số đoạn «Đoạn (1)», dòng nguồn và dòng chú thích để trong ngoặc đơn: không phải dòng thơ. */
+const dongTho = (k) => k.split("\n").map((l) => l.trim()).filter((l) => l && !/^\(/.test(l) && !/^Đoạn \(\d\)$/.test(l));
+const khoViet = (ps) => ps.text.split(/\n\s*\n/).map(dongTho).filter((k) => k.length);
+const chuGon = (s) => " " + tieng(s).join(" ").toLowerCase() + " ";
+const SO_CHU = (s) => ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"].indexOf(s);
+// lỗi của một đoạn thơ và của dàn ý, thang chấm viết về nó: số khổ, số dòng, số tiếng khác THO_VIET; dàn ý trích sai chữ của bài, đếm sai
+// số lần lặp chữ («… lặp lại bốn lần»), ghi sai số tiếng («thơ bảy chữ», «từ ba đến sáu tiếng»), kể sai chữ hiệp vần
+const loiTho = (ps, bai, x, thang = []) => {
+  const K = khoViet(ps), ra = [], can = bai.flatMap((b) => b.kho);
+  if (K.map((k) => k.length).join() !== can.join()) return [`số dòng từng khổ là ${K.map((k) => k.length).join()}, cần ${can.join()}`];
+  let i = 0;
+  const doan = bai.map((b) => { const d = K.slice(i, i + b.kho.length); i += b.kho.length; return d; });
+  doan.forEach((d, j) => d.flat().forEach((l, n) => {
+    const want = Array.isArray(bai[j].tieng) ? bai[j].tieng[n] : bai[j].tieng;
+    if (tieng(l).length !== want) ra.push(`«${bai[j].ten}», dòng ${n + 1} có ${tieng(l).length} tiếng, cần ${want}: «${l}»`);
+  }));
+  const ca = chuGon(K.flat().join(" ")), biet = bai.map((b) => b.ten).concat(TAC_PHAM_KHAC).map(chuGon);
+  [x].concat(thang).forEach((s) => [...s.matchAll(/«([^»]+)»/g)].forEach((m) => { if (!ca.includes(chuGon(m[1])) && !biet.includes(chuGon(m[1]))) ra.push("chữ dẫn không có trong bài thơ: «" + m[1] + "»"); }));
+  const TEN_KHO = { "Khổ một": 0, "Khổ hai": 1, "Khổ ba": 2, "Khổ bốn": 3, "Khổ cuối": K.length - 1 };
+  x.split("\n").forEach((l) => [...l.matchAll(/«([^»]+)» (?:lặp|nhắc) lại (\p{L}+) lần/gu)].forEach((m) => {
+    const nhan = (/^– (Khổ \p{L}+): /u.exec(l) || [])[1], k = nhan in TEN_KHO ? K[TEN_KHO[nhan]] : K.flat();
+    const n = chuGon(k.join(" ")).split(chuGon(m[1]).trim().replace(/^|$/g, " ")).length - 1;
+    if (n !== SO_CHU(m[2])) ra.push(`dàn ý ghi «${m[1]}» lặp ${m[2]} lần, trong bài có ${n}`);
+  }));
+  const rieng = (j) => (bai.length === 1 ? x : [...x.matchAll(new RegExp("đoạn \\(" + (j + 1) + "\\) là thơ [^;]+", "g"))].map((m) => m[0]).join(" "));
+  doan.forEach((d, j) => {
+    const dem = d.flat().map((l) => tieng(l).length), chu = [...new Set(dem)], s = rieng(j);
+    if (chu.length === 1 && !s.includes("thơ " + THE[chu[0]].slice(4))) ra.push(`dàn ý chưa ghi «${bai[j].ten}» là ${THE[chu[0]].toLowerCase()}`);
+    if (chu.length > 1) {
+      const m = /từ (\p{L}+) đến (\p{L}+) tiếng/u.exec(s);
+      if (!s.includes("thơ tự do") || !m || SO_CHU(m[1]) !== Math.min(...dem) || SO_CHU(m[2]) !== Math.max(...dem)) ra.push(`dàn ý phải ghi «${bai[j].ten}» là thơ tự do, dòng từ ${Math.min(...dem)} đến ${Math.max(...dem)} tiếng`);
+    }
+    const v = /vần ((?:«\p{L}+»(?:, )?)+)/u.exec(s);
+    if (v) { const ghi = [...v[1].matchAll(/«(\p{L}+)»/gu)].map((m) => m[1]), co = d.flat().filter((_, n) => n % 2).map((l) => cuoi(l)); if (ghi.join() !== co.join()) ra.push(`dàn ý ghi vần ${ghi.join()}, cuối các dòng chẵn là ${co.join()}`); }
+  });
+  return ra;
+};
+DE.filter(cach2026).forEach((b) => {
+  const q = b.questions.find((x) => x.topic === VIET2_THO), ps = doan(b, q.p), bai = THO_VIET[q.p];
+  assert.deepEqual(loiTho(ps, bai, q.x, q.rubric.map((r) => r.c)), [], `${b.id}: thơ của câu 2, dàn ý`);
+  bai.forEach((x) => {
+    assert.ok(2026 - x.mat > 50, `${b.id}: tác giả ${x.tacGia} mất chưa quá 50 năm`);
+    assert.ok(!DE_THI.tho.some((n) => boDau(n) === boDau(x.ten)), `${b.id}: «${x.ten}» là thơ của đề thi đã ra`);
+  });
+});
+Object.keys(THO_VIET).forEach((id) => assert.ok(DE.some((b) => b.passages[id]), "THO_VIET ghi đoạn không có: " + id));
+{ // tự thử: thơ thiếu một chữ, dàn ý đếm sai, trích sai, ghi sai số tiếng, kể sai chữ hiệp vần thì loiTho phải báo
+  const lay = (id) => { const b = DE.find((d) => d.passages[id]), q = b.questions.find((x) => x.p === id); return [b.passages[id], THO_VIET[id], q.x]; };
+  const thu = (id, doiTho, doiX, mong) => { const [ps, bai, x] = lay(id), y = doiX(x), p2 = { text: doiTho(ps.text) }; assert.ok(y !== x || p2.text !== ps.text, "tự thử phải đổi chữ: " + mong); assert.ok(loiTho(p2, bai, y).some((s) => mong.test(s)), "loiTho phải báo " + mong); };
+  const nguyen = (s) => s;
+  thu("long-me", (s) => s.replace("dâu tôi hái", "dâu hái"), nguyen, /có 6 tiếng, cần 7/);
+  thu("long-me", (s) => s.replace("Can gì mà khóc, nín đi không!\n", ""), nguyen, /số dòng từng khổ/);
+  thu("long-me", nguyen, (x) => x.replace("«này» lặp lại bốn lần", "«này» lặp lại năm lần"), /lặp năm lần, trong bài có 4/);
+  thu("long-me", nguyen, (x) => x.replace("«Tôi còn mạnh chán!»", "«Tôi còn khoẻ chán!»"), /chữ dẫn không có trong bài thơ/);
+  thu("nguoi-linh", nguyen, (x) => x.replace("từ ba đến sáu tiếng", "từ ba đến bảy tiếng"), /dòng từ 3 đến 6 tiếng/);
+  thu("nguoi-linh", nguyen, (x) => x.replace("«nhoà», «hà»", "«nhoà», «máu»"), /cuối các dòng chẵn là da,hoa,nhoà,hà/);
+}
 
 /* ---------- đáp án tính lại từ chữ của văn bản đọc hiểu ---------- */
 const motCau = (has) => { const m = ALL.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu, có ${m.length}`); return m[0]; };
@@ -434,7 +530,68 @@ const CHECKS = [
     assert.ok(d && (d.match(/Tôi biết/g) || []).length >= 3, "đoạn suy ngẫm có những câu «Tôi biết…» (dàn ý dẫn ra)");
     assert.ok(co(q, "mặt nóng bừng") && co(q, "lòng mình dịu xuống"), "dàn ý dẫn những chữ có trong văn bản");
     return null; } },
-  { has: "hãy bàn về việc người trẻ đi làm thêm", right: (q) => { co(q, "tôi xin vào làm ở quán phở"); return null; } }
+  { has: "hãy bàn về việc người trẻ đi làm thêm", right: (q) => { co(q, "tôi xin vào làm ở quán phở"); return null; } },
+  // Đề 6: văn bản nghị luận «Mặt trong chiếc áo»
+  { has: "bà ngoại xem một chiếc áo khác với nhiều người ở điểm nào", right: (q) => {
+    assert.ok(co(q, "lộn trái chiếc áo ra") && co(q, "xem xong mặt trong mới ngó tới mặt ngoài") && co(q, "người ta thường đợi bà khen màu vải"), "bà xem mặt trong trước, mặt ngoài sau; người khác để ý màu vải, cổ áo, hàng khuy");
+    assert.ok(["mặc thử", "tên người thợ", "hỏi tên"].every((x) => khongCo(q, x)), "văn bản không kể bà mặc thử hay hỏi tên người thợ");
+    return motLuaChon(q, /^Bà xem kĩ phía trong trước/); } },
+  { has: "nó bục ra từ một ___ khâu vội", right: (q) => {
+    const m = [...chuDoan(q).matchAll(/nó bục ra từ một ([\p{L} ]+?) khâu vội/gu)];
+    assert.equal(m.length, 1, "văn bản nói một lần về chỗ chiếc áo bục ra");
+    return m[0][1]; } },
+  { has: "Nên hiểu câu nói ấy thế nào", right: (q) => {
+    assert.ok(co(q, "«Mặt ngoài là may cho người ta ngắm. Mặt trong mới cho biết người thợ là ai.»") && co(q, "chính cách ta làm phần khuất ấy") && khongCo(q, "thêu"), "mặt trong là phần khuất, cho biết ta là người thế nào; văn bản không nói tới thêu tên");
+    return motLuaChon(q, /^Phần khuất mới làm lộ tay nghề/); } },
+  { has: "Xét cách mở đầu, triển khai và khép lại của văn bản", right: (q) => {
+    const d = doanVan(q), het = d[d.length - 1], coNguoi = d.find((x) => x.startsWith("Có người sẽ bảo"));
+    assert.ok(coNguoi, "có đoạn mở đầu bằng «Có người sẽ bảo»");
+    return tf(q, [
+      [/kể một kỉ niệm trước/, /^Bà ngoại tôi/.test(d[0]) && d[0].includes("Hồi nhỏ, tôi từng hỏi") && !d[0].includes("tôi tin rằng") && d[1].includes("tôi tin rằng chính cách ta làm phần khuất ấy")],
+      [/kết quả một cuộc khảo sát/, !khongCo(q, "khảo sát") || /\d|%/.test(chuDoan(q))],
+      [/gợi lại hình ảnh mà người viết đã dùng để mở đầu/, d[0].includes("lộn trái chiếc áo ra") && het.includes("Chiếc áo bà may cho tôi") && het.includes("lộn mặt trong ra")],
+      [/có những việc chỉ cần làm vừa đủ/, coNguoi.includes("Tôi cũng không nghĩ việc gì cũng phải làm đến mức hoàn hảo") && coNguoi.includes("biết chỗ nào chỉ cần vừa đủ là một chuyện")]]); } },
+  { has: "Người viết nhắc tới thang máy, viên thuốc, chuyến xe sớm", right: (q) => {
+    const d = doanVan(q).find((x) => x.includes("thang máy"));
+    assert.ok(d && d.startsWith("Hơn thế") && ["viên thuốc", "chuyến xe sớm"].every((x) => d.includes(x)) && d.includes("nhờ tin vào những mặt trong mà mình không có cách nào kiểm tra"), "ba bằng chứng cùng làm rõ một luận điểm: phải tin vào phần việc khuất của người khác");
+    assert.equal((d.match(/ta tin /g) || []).length, 3, "ba bằng chứng, ba lần «ta tin»");
+    return motLuaChon(q, /^Ai cũng đang trông cậy vào sự cẩn thận/); } },
+  { has: "«Làm dối một lần thì dễ;", right: (q) => { co(q, "lúc nào cũng có một người nhìn thấy: chính ta"); return null; } },
+  { has: "Làm thế nào để người trẻ rèn được thói quen làm việc tận tâm", right: (q) => { co(q, "phần không ai nhìn thấy, không ai chấm điểm, cũng chẳng ai khen"); return null; } },
+  { has: "Phân tích bài thơ «Lòng mẹ»", right: (q) => {
+    const K = khoViet(vanBanCua(q)), xungHo = K.map((k) => [/(^| )tôi( |$)/, /(^| )mẹ( |$)/].map((re) => re.test(chuGon(k.join(" ")))));
+    assert.deepEqual(xungHo.map(([toi, me]) => (toi ? "tôi" : "") + (me ? "mẹ" : "")), ["tôi", "tôi", "tôi", "tôi", "mẹ"], "bốn khổ đầu người mẹ xưng «tôi», khổ cuối xưng «mẹ» (dàn ý dẫn ra)");
+    return null; } },
+  // Đề 7: văn bản thông tin «Cứu một bức ảnh cũ» (thuyết minh quy trình, khác kiểu Đề 4: không có bảng số liệu)
+  { has: "Các phần chính của văn bản «Cứu một bức ảnh cũ»", right: (q) => {
+    const buoc = doanVan(q).map((d) => /^Bước (\d+)\. /.exec(d)).filter(Boolean).map((m) => +m[1]);
+    assert.ok(buoc.length >= 3 && buoc.every((n, i) => n === i + 1), "các đề mục đánh số bước liền nhau từ Bước 1");
+    assert.ok(!doanVan(q).some((d) => /^– .*\d/.test(d)), "không có bảng số liệu như văn bản của Đề 4");
+    return motLuaChon(q, /^Thời gian: /); } },
+  { has: "anh Quân đeo găng và chỉ cầm ở ___", right: (q) => {
+    const m = [...chuDoan(q).matchAll(/đeo găng, chỉ cầm ở ([\p{L} ]+?), dùng chổi/gu)];
+    assert.equal(m.length, 1, "văn bản nói một lần về chỗ cầm ảnh");
+    return m[0][1]; } },
+  { has: "Nguyên tắc «phục chế là trả lại, không phải vẽ thêm»", right: (q) => {
+    const d = doanVan(q).find((x) => x.includes("phục chế là trả lại, không phải vẽ thêm"));
+    assert.ok(d && d.includes("Chỗ nào không có căn cứ, anh để mờ và báo lại cho gia đình"), "nguyên tắc nằm cùng đoạn với việc để mờ chỗ không có căn cứ");
+    assert.ok(co(q, "độ phân giải cao") && co(q, "chổi lông mềm") && co(q, "giấy tốt"), "ba lựa chọn sai là việc có trong văn bản nhưng thuộc kĩ thuật quét, làm sạch, in ảnh");
+    return motLuaChon(q, /^Để mờ chi tiết không có căn cứ/); } },
+  { has: "hãy cho biết từng ý dưới đây đúng hay sai", right: (q) => tf(q, [
+    [/vá nền trời, bức tường khó hơn vá gương mặt/, !(co(q, "Nền trời, bức tường, vạt áo đều làm khá nhanh. Gương mặt thì khác") && co(q, "người trong ảnh đã thành người lạ"))],
+    [/được dẫn nguyên văn/, (chuDoan(q).match(/», anh (Quân )?nói\./gu) || []).length >= 2],
+    [/biết chính xác người trong ảnh mặc áo màu gì/, !co(q, "màu áo, màu da chỉ là phỏng đoán")],
+    [/không cần giữ tấm ảnh gốc/, !co(q, "Tấm ảnh gốc trở về với gia đình, nằm trong túi giấy không chứa a-xít")]]) },
+  { has: "Chuyện bức ảnh năm người đứng dưới gốc đa", right: (q) => {
+    assert.ok(co(q, "Ảnh sáng rõ trở lại, từng nếp áo cũng hiện ra, nhưng cả nhà không còn ai biết hai người đứng bên trái là ai") && co(q, "«Còn cái tên thì chỉ người trong nhà mới trả lại được, mà phải hỏi khi ông bà còn kể được.»"), "ảnh rõ lại mà không ai nhớ tên người trong ảnh");
+    assert.ok(["trong nhà khó", "đông người", "từ chối", "giấu"].every((x) => khongCo(q, x)), "văn bản không nói các ý của lựa chọn sai");
+    return motLuaChon(q, /^Có những điều kĩ thuật không khôi phục được/); } },
+  { has: "đã sửa ảnh cũ thì nên thêm vào những thứ cho đẹp", right: (q) => { co(q, "Nguyên tắc của nghề gói trong một câu"); return null; } },
+  { has: "tìm hiểu và lưu giữ kí ức gia đình", right: (q) => { co(q, "ảnh cưới của ông bà"); return null; } },
+  { has: "So sánh, đánh giá hai đoạn thơ viết về người lính", right: (q) => {
+    const [nho, camSon] = khoViet(vanBanCua(q)).map((k) => chuGon(k.join(" ")));
+    assert.ok(nho.includes(" chúng tôi ") && !camSon.includes(" chúng tôi ") && camSon.includes(" lòng tôi ") && camSon.includes(" những anh tôi "), "đoạn (1) xưng «chúng tôi», đoạn (2) xưng «tôi», gọi «những anh tôi» (dàn ý dẫn ra)");
+    return null; } }
 ];
 let nCheck = 0;
 CHECKS.forEach((c) => {
@@ -588,7 +745,16 @@ if (SACH.length) {
   // bốn chữ mà gộp nguyên âm thì khớp nhầm nhiều câu của sách («Đợi lửa nguội» thành «da la nga»).
   const vanSach = SACH.filter((f) => /lop-([6-9]|1[0-2])\/ngu-van-/.test(f)).map((f) => boDau(fs.readFileSync(f, "utf8")));
   assert.ok(vanSach.length >= 14, "OnUp-Book có sách Ngữ văn 6–12");
-  DE.forEach((b) => Object.values(b.passages).forEach((ps) => assert.ok(!vanSach.some((t) => t.includes(boDau(tenVanBan(ps)))), `${b.id}: «${tenVanBan(ps)}» có trong sách Ngữ văn 6–12`)));
+  DE.forEach((b) => { const ps = b.passages[maDoc(b)]; assert.ok(!vanSach.some((t) => t.includes(boDau(tenVanBan(ps)))), `${b.id}: «${tenVanBan(ps)}» có trong sách Ngữ văn 6–12`); });
+  // thơ của câu 2: không dòng nào (từ sáu tiếng; dòng ngắn thì ghép với dòng sau) có trong sách Ngữ văn 6–12. Tên bài thơ là chữ thường gặp
+  // («Lòng mẹ», «Nhớ») nên không so tên.
+  let nDong = 0;
+  DE.filter(cach2026).forEach((b) => khoViet(b.passages[b.questions.find((q) => q.topic === VIET2_THO).p]).forEach((k) => k.forEach((l, i) => {
+    const s = tieng(l).length >= 6 ? l : k[i + 1] ? l + " " + k[i + 1] : k[i - 1] + " " + l;
+    assert.ok(!vanSach.some((t) => t.includes(boDau(s))), `${b.id}: dòng thơ «${s}» có trong sách Ngữ văn 6–12`);
+    nDong++;
+  })));
+  console.log("Thơ của câu 2 (từ Đề " + TU_2026 + "): " + nDong + " dòng, không dòng nào có trong " + vanSach.length + " cuốn Ngữ văn 6–12.");
   console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
 } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
 
