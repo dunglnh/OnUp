@@ -1,5 +1,5 @@
 // Kiểm tra ngân hàng Ngữ văn 12 cuối kì I của Phiên N12-ck1-van (data/banks/12-van.js, van12-ck1-*), theo mẫu tests/van9-ck1.js.
-// Kho = Đề 1 + Đề 2 + ba câu Viết riêng của đề ngẫu nhiên. Số câu, số đề lấy từ danh mục (không ghi cứng); ma trận 10 – 8 – 7 như mọi
+// Kho = Đề 1 + Đề 2 + câu riêng của đề ngẫu nhiên (ba câu Viết, rồi 30 câu của Phiên BS12-hk1). Số câu, số đề lấy từ danh mục (không ghi cứng); ma trận 10 – 8 – 7 như mọi
 // kho lớp 12 (đoạn “Chung của các phiên lớp 12” của docs/KE-HOACH-NOI-DUNG.md).
 // Đọc lại luật thơ bằng code: bài bảy chữ bốn câu người soạn viết (bảy tiếng mỗi câu; tiếng 2, 4, 6 theo luật bằng của thơ Đường, niêm;
 // vần bằng ở cuối câu 1, 2, 4, câu 3 tận cùng thanh trắc), các câu lục bát người soạn viết trong câu Tiếng Việt (tiếng 2, 4, 6, 8 bằng
@@ -7,11 +7,11 @@
 // hoa, không dấu câu), rồi tính lại đáp án các câu hỏi về thể thơ, mốc tuổi, cách trình bày và các câu hỏi chi tiết (CHECKS: nhận ra câu
 // bằng một đoạn chữ của đề, đúng một câu trong kho; đáp án phải khớp chữ của đoạn đọc).
 // Rồi kiểm tra ma trận, đoạn đọc (mỗi chủ đề đọc hiểu một đoạn mỗi đề cố định, đoạn 3 câu mức 1-2-3), câu Viết (chỉ tự luận, 4–6 ý
-// chấm, tổng 4 điểm như câu bài văn của đề tốt nghiệp, đủ năm kiểu bài Viết của Bài 1–5; câu riêng của đề ngẫu nhiên chỉ là câu Viết),
+// chấm, tổng 4 điểm như câu bài văn của đề tốt nghiệp, đủ năm kiểu bài Viết của Bài 1–5; ba câu riêng đầu của đề ngẫu nhiên là câu Viết),
 // note (nhắc trường chưa học hết Bài 5, đề chung của Sở), dạng câu (ít nhất 6 câu đúng/sai 4 ý không lặp kiểu Đ/S, có câu trả lời
 // ngắn), đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn,
 // không là lựa chọn duy nhất có chữ của nhãn chủ đề, đề bài không trùng, rút thử nhiều lần (đúng ma trận, trọn đoạn, gặp đủ kho; đã làm
-// hết một đề cố định thì không rút lại câu của đề đó), đề “Ôn chủ đề” lấy hết câu của chủ đề (chủ đề nào cũng dưới 10 câu), và dò lộ đáp
+// hết một đề cố định thì không rút lại câu của đề đó), đề “Ôn chủ đề” lấy hết câu của chủ đề (chủ đề nào cũng không quá 10 câu), và dò lộ đáp
 // án giữa các câu rút được cùng lúc (Rút ra N19: chuỗi 3 từ liền nhau của đáp án; đáp án ngắn thì cả đáp án) ở đề bài, lựa chọn, lời
 // giải, đáp án, đoạn đọc của câu kia. Đề “Ôn chủ đề” rút chung cả chủ đề, nên mọi cặp câu đều tính là rút cùng lúc, trừ hai câu Viết
 // (Rút ra N12-ck1-toan); DO_LO=1 in ra để xem tay, danh sách đã xem ở DA_XEM.
@@ -149,47 +149,47 @@ const DEM = { một: 1, hai: 2, ba: 3, bốn: 4 };
 // tên khách ngăn bằng dấu phẩy, “và”: “Hương, Thu và Mai” → 3 người; “Hương Thu và Mai” → 2 người (tên hai tiếng)
 const soKhach = (o) => { const m = /mời ((?:bạn )?[A-ZĐ][^,.]*?(?:, [A-ZĐ][^,.]*?)*?(?: và (?:bạn )?[A-ZĐ]\S+)?)(?: đến dự|\.)/u.exec(o); assert.ok(m, "không đọc được khách mời: " + o); return m[1].split(/, | và /).length; };
 // câu Kiều dẫn làm ngữ liệu: đúng chữ bản Kiều đã đối chiếu, dòng 6 và dòng 8 đúng luật bằng trắc
-const KIEU_TRICH = ["Rằng: Nghe nổi tiếng cầm đài, / Nước non luống những lắng tai Chung Kì.", "Dám nhờ cốt nhục tử sinh, / Còn nhiều kết cỏ ngậm vành về sau!", "Dù khi lá thắm chỉ hồng, / Nên chăng thì cũng tại lòng mẹ cha."];
+const KIEU_TRICH = ["Rằng: Nghe nổi tiếng cầm đài, / Nước non luống những lắng tai Chung Kỳ.", "Dám nhờ cốt nhục tử sinh, / Còn nhiều kết cỏ ngậm vành về sau!", "Dù khi lá thắm chỉ hồng, / Nên chăng thì cũng tại lòng mẹ cha."];
 const cauKieu = (q) => { const c = KIEU_TRICH.filter((x) => q.q.includes("«" + x + "»")); assert.equal(c.length, 1, "câu Kiều đúng chữ ở KIEU_TRICH"); const w = c[0].split(" / ").map(tieng);
   assert.deepEqual(w.map((l) => l.length), [6, 8]); assert.equal([1, 3, 5].map((k) => thanh(w[0][k])).join("") + [1, 3, 5, 7].map((k) => thanh(w[1][k])).join(""), "BTBBTBB", "bằng trắc của câu Kiều"); return w; };
 const CHECKS_BS = [
   // Bài 3: đoạn nghị luận «Tra được thì cần gì nhớ?»
   { has: "Bằng chứng ở đoạn (3) được lấy từ đâu", right: (q) => { coDu(doanSo("tra-cuu", 3), "Người thợ mộc", "Bác sĩ cấp cứu"); return chiMot(q, (o) => /thợ mộc/.test(o) && /bác sĩ cấp cứu/.test(o), "hai công việc ở đoạn (3)"); } },
-  { has: "chia điều cần nhớ thành hai loại", right: (q) => { coDu(doanSo("tra-cuu", 2), "có hai loại", "cứ để máy giữ hộ", "Thiếu loại này, ta không có gì để nghĩ"); return "Tách bạch: phần nào giao cho máy, phần nào mình phải tự có"; } },
-  { has: "đánh dấu đúng hoặc sai cho mỗi nhận xét", right: () => { coDu(doanSo("tra-cuu", 2), "Những thứ ấy cứ để máy giữ hộ"); coDu(doanSo("tra-cuu", 1), "thì cần gì nhớ? Tôi nghĩ ngược lại"); coDu(doanSo("tra-cuu", 4), "Đúng, nếu ta hỏi đúng"); coDu(doanSo("tra-cuu", 5), "cho trí nhớ nghỉ hưu"); return [false, true, false, true]; } },
-  { has: "Muốn ý kiến ở đoạn (4) vững hơn", right: (q) => { coDu(doanSo("tra-cuu", 4), "khó nhận ra câu trả lời sai"); return chiMot(q, (o) => /sai/.test(o) && /không biết/.test(o), "chuyện không nhận ra chỗ sai"); } },
+  { has: "chia những điều ta vẫn cố nhớ thành hai loại", right: (q) => { coDu(doanSo("tra-cuu", 2), "Những điều ta vẫn cố nhớ có hai loại", "cứ để máy giữ hộ", "Thiếu loại này, ta không có gì để nghĩ"); return "Tách bạch: phần nào giao cho máy, phần nào mình phải tự có"; } },
+  { has: "đánh dấu đúng hoặc sai cho mỗi nhận xét", right: () => { coDu(doanSo("tra-cuu", 1), "thì cần gì nhớ? Tôi nghĩ ngược lại", "càng cần một vốn hiểu biết nằm sẵn trong đầu"); coDu(doanSo("tra-cuu", 4), "Đúng, nếu ta hỏi đúng"); coDu(doanSo("tra-cuu", 5), "Hãy nhớ những điều giúp mình nghĩ", "cho trí nhớ nghỉ hưu"); return [false, true, false, true]; } },
+  { has: "Muốn ý kiến của người viết ở đoạn (4) vững hơn", right: (q) => { coDu(doanSo("tra-cuu", 4), "khó nhận ra câu trả lời sai"); return chiMot(q, (o) => /sai/.test(o) && /không biết/.test(o), "chuyện không nhận ra chỗ sai"); } },
   // Bài 4: truyện «Ông khách áo xanh»
   { has: "Chi tiết nào trong truyện là chi tiết kì ảo", right: (q) => { coDu(doan("ao-xanh"), "hạ lệnh đốn cả rừng lim làm cột", "viết một mạch đến canh ba", "Tháng tám, nước lũ từ trên nguồn đổ về", "hàng trăm người áo xanh đứng kín sân"); return chiMot(q, (o) => /hàng trăm người áo xanh/.test(o), "việc không thể có trong đời thực"); } },
-  { has: "Họ Mộc, râu dài như rễ cây", right: () => { coDu(doan("ao-xanh"), "xưng họ Mộc", "râu dài như rễ cây", "ở ven suối đã hơn ba trăm năm", "chỉ còn mấy chiếc lá lim"); return "Hồn của rừng lim, hiện thành người để kêu oan"; } },
-  { has: "Bụt hiện lên giúp Tấm", right: () => { coDu(doan("ao-xanh"), "tính ngay thẳng", "xin thầy viết giúp tờ đơn", "Đúng nét chữ thầy đồ"); return "Người ngay thẳng, bằng ngòi bút của mình, cũng che chở được lẽ phải"; } },
-  { has: "Xét từng ý sau về truyện «Ông khách áo xanh»", right: () => { coDu(doan("ao-xanh"), "quan đuổi về", "lũ gặp rừng lim thì chậm lại, rẽ sang hai bên", "dân làng coi rừng lim như người nhà"); return [false, true, true, false]; } },
+  { has: "Họ Mộc, râu dài như rễ cây", right: () => { coDu(doan("ao-xanh"), "xưng họ Mộc", "râu dài như rễ cây", "ở ven suối đã hơn ba trăm năm", "ven con suối lớn, có rừng lim cổ thụ", "chỉ còn mấy chiếc lá lim"); return "Hồn của rừng lim, hiện thành người để kêu cứu"; } },
+  { has: "Bụt hiện lên giúp Tấm", right: () => { coDu(doan("ao-xanh"), "tính ngay thẳng", "xin thầy viết giúp tờ đơn", "Lời đơn câu nào cũng đúng lẽ"); return "Người ngay thẳng, bằng ngòi bút của mình, cũng bênh vực được lẽ phải"; } },
+  { has: "Xét từng ý sau về truyện «Ông khách áo xanh»", right: () => { coDu(doan("ao-xanh"), "lặng lẽ chìa ra một tờ đơn", "Thầy đồ nghe chuyện bất bình, chong đèn viết một mạch", "lũ gặp rừng lim thì chậm lại, nhà cửa còn nguyên"); return [false, true, true, false]; } },
   // Bài 5: cảnh hài kịch «Ông phiên dịch»
   { has: "câu tiếng Anh của vị khách trẻ có nghĩa là gì", right: () => { const h = /cháu chỉ hỏi (nhà vệ sinh ở đâu)/.exec(doan("phien-dich"))[1]; return h[0].toUpperCase() + h.slice(1); } },
-  { has: "Bà Sen đọc to tên quyển từ điển", right: () => { coDu(doan("phien-dich"), "BÀ SEN (đọc to): «Từ điển Hán – Việt»!", "Tiếng Anh tôi nói như tiếng mẹ đẻ"); return "Phơi nốt lời khoe: cả quyển sách làm oai cũng nhầm"; } },
-  { has: "Anh ấy khen thêm lần nữa", right: () => { coDu(doan("phien-dich"), "hỏi lại đúng câu ấy", "Anh ấy khen thêm lần nữa!"); return "Tình huống lặp lại, chuyện bịa càng lộ rõ"; } },
-  { has: "Bốn bạn nhận xét cảnh «Ông phiên dịch»", right: () => { coDu(doan("phien-dich"), "mồ hôi ròng ròng", "bỗng nói tiếng Việt, rất sõi", "Đường ra nhà vệ sinh thì tôi rành thật!"); return [false, false, true, true]; } },
+  { has: "Bà Sen đọc to tên quyển từ điển", right: () => { coDu(doan("phien-dich"), "BÀ SEN (đọc to): «Từ điển Hán – Việt»!", "Tiếng Anh tôi nói như tiếng mẹ đẻ"); return "Lật tẩy nốt lời khoe: cuốn sách làm oai cũng nhầm"; } },
+  { has: "người xem bật cười chủ yếu nhờ đâu", right: (q) => { coDu(doan("phien-dich"), "hỏi lại đúng câu ấy", /«(.+?)»/.exec(q.q)[1]); return "Tình huống lặp lại, chuyện bịa càng lộ rõ"; } },
+  { has: "Bốn bạn nhận xét cảnh «Ông phiên dịch»", right: () => { coDu(doan("phien-dich"), "mồ hôi ròng ròng", "khen cả tôi nói tiếng Anh giỏi!\n(Bà con vỗ tay rào rào.", "bỗng nói tiếng Việt, rất sõi", "Đường ra nhà vệ sinh thì tôi rành thật!"); return [false, false, true, true]; } },
   // Bài 3: lỗi logic
   { has: "nêu một nguyên nhân không thể dẫn tới kết quả", right: (q) => { assert.ok(q.o.every((o) => /^Vì .+ nên .+\.$/.test(o)), "bốn câu cùng khuôn “Vì … nên …”"); return chiMot(q, (o) => /tóc dài/.test(o) && /giải Toán/.test(o), "lí do không liên quan"); } },
   { has: "Ba trong bốn câu dưới đây vô lí", right: (q) => { const CHUNG = { "tiếng Nhật": "ngoại ngữ", "tiếng Anh": "ngoại ngữ" };
     const voLi = (o) => { let m; if ((m = /^Ngoài (.+?), Hân còn học thêm (.+?)\.$/.exec(o))) return CHUNG[m[1]] === m[2]; if ((m = /ba thứ tiếng là (.+)\.$/.exec(o))) return m[1].split(/, | và /).length !== 3; if (/chưa từng học .+ đã quên/.test(o)) return true; throw new Error("chưa có cách tính: " + o); };
     return chiMot(q, (o) => !voLi(o), "câu hợp lí"); } },
   { has: "Bốn cửa hàng treo bốn tấm biển", right: (q) => chiMot(q, (o) => /suốt 24 giờ/.test(o) && /nghỉ/.test(o), "mở suốt 24 giờ mà vẫn nghỉ") },
-  { has: "một trong những cơ hội duy nhất", right: () => "«Một trong những» là nhiều, «duy nhất» là một" },
+  { has: "một trong những cơ hội duy nhất", right: () => "«Một trong những»: có nhiều; «duy nhất»: chỉ một" },
   { has: "không những thông minh mà còn rất lười học", right: () => "Cặp từ nối đòi hai ý cùng chiều, ở đây một khen, một chê" },
   { has: "Nói về câu mắc lỗi logic", right: () => [true, false, false, true] },
   // Bài 3: lỗi câu mơ hồ
-  { has: "ở Huế có một hay hai người đang học", right: (q) => chiMot(q, (o) => /^Chị gái của Minh và Tuấn /.test(o), "“và” nối được với hai chỗ") },
-  { has: "Ba trong bốn câu dưới đây hiểu được nhiều cách", right: (q) => { const MO_HO = { "Tôi gặp em của bạn học cùng lớp.": 1, "Không ai được nghỉ như Hằng.": 1, "Đây là cửa hàng bán quần áo trẻ em cũ.": 1 }; return chiMot(q, (o) => !MO_HO[o], "câu một nghĩa"); } },
+  { has: "người đang học ở Huế là một hay hai", right: (q) => chiMot(q, (o) => /^Chị gái của Minh và Tuấn /.test(o), "“và” nối được với hai chỗ") },
+  { has: "Ba trong bốn câu dưới đây hiểu được nhiều cách", right: (q) => { const MO_HO = { "Tôi gặp em của bạn học cùng lớp.": 1, "Hằng quý Mai hơn Lan.": 1, "Đây là cửa hàng bán quần áo trẻ em cũ.": 1 }; return chiMot(q, (o) => !MO_HO[o], "câu một nghĩa"); } },
   { has: "Mỗi ý sau về câu mơ hồ", right: () => [false, true, false, false] },
   { has: "không rõ Lan mời mấy người", right: (q) => { const n = DEM[/Lan mời (hai|ba|bốn) bạn/.exec(q.q)[1]]; return chiMot(q, (o) => soKhach(o) === n, n + " khách mời"); } },
-  { has: "để không ai đến nhầm ngày", right: (q) => chiMot(q, (o) => /^Tuần sau, .+ thứ Hai và thứ Tư\.$/.test(o), "“tuần sau” đi với cả hai buổi") },
-  { has: "Bức chân dung của hoạ sĩ Hải rất đẹp", right: (q) => chiMot(q, (o) => /vẽ hoạ sĩ Hải/.test(o), "ông Hải là người được vẽ") },
+  { has: "để không ai đến nhầm ngày", right: (q) => chiMot(q, (o) => /thứ Hai tuần sau/.test(o) && /thứ Tư tuần sau/.test(o), "“tuần sau” đi với từng buổi") },
+  { has: "Bức chân dung của hoạ sĩ Hải rất đẹp", right: (q) => { assert.ok(/ông là người trong tranh/.test(q.q)); return chiMot(q, (o) => /vẽ hoạ sĩ Hải/.test(o), "ông Hải là người được vẽ"); } },
   // Bài 4: điển cố
-  { has: "lắng tai Chung Kì", right: (q) => { const w = cauKieu(q); const v = van(w[1][5]); assert.equal(v, van(w[0][5])); return w[1].slice(6).join(" "); } },
-  { has: "không mượn nhân vật nào của chuyện xưa", right: (q) => { const DIEN = ["Lí Thông", "Hoa Đà", "A-sin"]; return chiMot(q, (o) => !DIEN.some((d) => o.includes(d)), "tên người thường"); } },
+  { has: "lắng tai Chung Kỳ", right: (q) => { const w = cauKieu(q); const v = van(w[1][5]); assert.equal(v, van(w[0][5])); return w[1].slice(6).join(" "); } },
+  { has: "mượn một nhân vật trong truyện cổ tích của nước ta", right: (q) => { const DIEN = { "Lý Thông": "cổ tích Việt Nam", "Hoa Đà": "sử Trung Quốc", "A-sin": "thần thoại Hy Lạp" }; const c = q.o.map((o) => Object.keys(DIEN).filter((d) => o.includes(d))); assert.equal(c.flat().length, 3, "ba lựa chọn mượn ba nhân vật"); return chiMot(q, (o) => Object.keys(DIEN).some((d) => o.includes(d) && DIEN[d] === "cổ tích Việt Nam"), "nhân vật truyện cổ tích Việt Nam"); } },
   { has: "Mỗi ý sau về điển cố trong thơ văn", right: () => [false, false, true, false] },
   { has: "kết cỏ ngậm vành về sau", right: (q) => { cauKieu(q); return "Hứa sẽ nhớ và đền đáp ơn cứu giúp"; } },
-  { has: "một con ngựa thành Troa", right: () => "Coi chừng mối nguy giấu trong thứ trông tốt đẹp" },
+  { has: "con ngựa gỗ thành Tơ-roa", right: () => "Món quà trông đẹp nhưng có thể giấu mối nguy hại" },
   { has: "Dù khi lá thắm chỉ hồng", right: (q) => { cauKieu(q); return "Nghĩa vẫn còn nhưng kém kín đáo, trang nhã"; } }
 ];
 assert.equal(CHECKS_BS.length, them.length, "câu nào của Phiên BS12-hk1 cũng có cách tính lại hoặc khoá đáp án");

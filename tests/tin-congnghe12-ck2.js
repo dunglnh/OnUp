@@ -1109,7 +1109,10 @@ const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\
   const CUM = ["mỗi ý sau đúng hay sai", "nhận xét nào sau đây đúng", "phát biểu nào sau đây đúng", "làm tròn kết quả đến hàng đơn vị", "cho đoạn mã trong hình",
     "hình bên là kí hiệu của", "cho mạch logic trong hình", "em hãy",
     // tên mạch của sách (Bài 19, 20): kho giữa kì I thêm 50 câu vào file làm ngưỡng 3% cao lên, cặp của tên này thành cặp hiếm (Phiên N12-gk1-tin-congnghe)
-    "mạch khuếch đại đảo dùng khuếch đại thuật toán"];
+    "mạch khuếch đại đảo dùng khuếch đại thuật toán",
+    // thuật ngữ CSS của sách, có ở 6 câu của file: 6 câu của Phiên BS12-hk1 đưa ngưỡng 3% từ 6,00 lên 6,18 nên cặp “trọng số” thành cặp hiếm, hai câu cũ
+    // cùng hỏi trọng số của hai bộ chọn khác nhau (Đề 1 câu 14, giữa kì II Đề 1 câu 17) bị báo gần trùng: trùng giả
+    "trọng số"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const gan_ = [], trungOn = [];

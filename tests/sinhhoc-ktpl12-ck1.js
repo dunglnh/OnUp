@@ -447,14 +447,14 @@ CHECKS.push({ id: "shr", has: "Ba giống lúa P, Q, R", right: (q) => {
   coX(q, "Q đạt " + ns.Q[0] + " tấn/ha, R đạt " + ns.R[0] + ", P chỉ đạt " + ns.P[0], "từ " + ns.R[0] + " lên " + ns.R[1] + " rồi tụt còn " + ns.R[2], "Q chỉ xê dịch " + rong("Q") + " tấn/ha (từ " + Math.min(...ns.Q) + " đến " + Math.max(...ns.Q) + "), R xê dịch " + rong("R") + ", P xê dịch " + rong("P"), "với " + ns.P[2] + " tấn/ha");
   return q.o.map((o) => { let m;
     if ((m = /^Khi bón ít phân, giống ([PQR]) cho năng suất cao nhất\.$/.exec(o))) return dau(0) === m[1];
-    if (/^Bón càng nhiều phân thì cả ba giống cho thu hoạch càng cao\.$/.test(o)) return Object.values(ns).every((v) => v[0] < v[1] && v[1] < v[2]);
+    if (/^Bón càng nhiều phân thì cả ba giống cho năng suất càng cao\.$/.test(o)) return Object.values(ns).every((v) => v[0] < v[1] && v[1] < v[2]);
     if ((m = /^Giống ([PQR]) có mức phản ứng hẹp nhất trong ba giống\.$/.exec(o))) return Object.keys(ns).every((g) => g === m[1] || rong(g) > rong(m[1]));
     if ((m = /^Giống ([PQR]) chỉ dẫn đầu khi được bón nhiều phân\.$/.exec(o))) return [0, 1, 2].every((i) => (dau(i) === m[1]) === (i === 2));
     throw new Error("ý chưa có cách tính: " + o); }); } });
 // câu không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
 [
-  ["thí nghiệm của Correns", [false, false, true, false]], // tr. 78, 79
-  ["có nguyên nhân là gene hỏng nằm trong ti thể", "Hội chứng Leigh (thoái hoá thần kinh)"], // tr. 80
+  ["thí nghiệm năm 1909 của Correns", [false, false, true, false]], // tr. 78, 79
+  ["có thể bắt nguồn từ DNA ti thể bị đột biến", "Hội chứng Leigh (thoái hoá thần kinh)"], // tr. 80
   ["Ti thể của một phụ nữ mang gene đột biến", "Đưa nhân trứng người mẹ vào trứng bỏ nhân của người hiến"], // tr. 80, Hình 15.3
   ["mẫu vật của các nạn nhân", "Nhận ra từng nạn nhân là người thân của ai"], // tr. 81
   ["thiếu enzyme G6PD", "Kiểu gene gây bệnh có biểu hiện ra hay không còn tuỳ môi trường"], // tr. 84

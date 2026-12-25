@@ -1012,7 +1012,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Tạo liên kết", type: "mc", q: "Tệp .txt soạn bằng Notepad không phải là siêu văn bản. Nó thiếu khả năng nào mà siêu văn bản phải có?",
         o: ["Nháy vào một chỗ là sang được tài liệu khác", "Lưu được chữ tiếng Việt có dấu", "Chép được sang một máy tính khác để đọc", "Mở ra sửa được bao nhiêu lần tuỳ ý"],
         x: "Siêu văn bản có thể chứa nhiều dạng dữ liệu, nhưng đặc điểm quan trọng nhất là các siêu liên kết: người đọc nhảy từ chỗ này sang chỗ khác, không phải đọc lần lượt. Ba việc còn lại thì tệp .txt cũng làm được.", lv: 1 },
-      { topic: "Tạo liên kết", type: "mc", q: "Website của lớp dời sang một tên miền mới, giữ nguyên mọi tệp và thư mục; tên miền cũ bị bỏ hẳn. Liên kết nào ở trang chủ sẽ hỏng, phải sửa lại?",
+      { topic: "Tạo liên kết", type: "mc", q: "Website của lớp 12A2 dời sang một tên miền mới, giữ nguyên mọi tệp và thư mục; tên miền cũ bị bỏ hẳn. Liên kết nào ở trang chủ sẽ hỏng, phải sửa lại?",
         o: ["<a href=\"https://12a2.example.com/anh.html\">Ảnh</a>", "<a href=\"tin-tuc/thang-11/hoi-trai.html\">Hội trại</a>", "<a href=\"thoi-khoa-bieu.html\">Thời khoá biểu</a>", "<a href=\"#lien-he-ban-can-su\">Ban cán sự</a>"],
         x: "Ba địa chỉ không ghi tên miền được tính từ chính trang đang mở, nên trang dời đi đâu thì chúng đi theo đó. Địa chỉ ghi đủ https:// và tên miền cũ thì vẫn tìm về nơi cũ, giờ không còn nữa.", lv: 3 },
       { topic: "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", type: "mc", q: "Bốn tệp dưới đây là cùng một bức ảnh. Tệp nào phần lớn trình duyệt không hiện được, nên đổi sang định dạng khác trước khi đưa lên trang web?",
@@ -1022,7 +1022,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["<img src=\"la-co.png\" width=\"300\" height=\"300\">", "<img src=\"la-co.png\" width=\"300\" height=\"200\">", "<img src=\"la-co.png\" width=\"450\" height=\"300\">", "<img src=\"la-co.png\" width=\"300\">"],
         x: "Ảnh gốc có tỉ lệ rộng : cao là 600 : 400 = 3 : 2. Ghi 300 × 300 là ép thành hình vuông nên lá cờ bị bóp ngang. 300 × 200 và 450 × 300 vẫn đúng 3 : 2; chỉ ghi chiều rộng thì trình duyệt tự tính chiều cao theo ảnh gốc.", lv: 2 },
       { topic: "Tạo biểu mẫu", type: "mc", q: "Trang mượn sách có đoạn mã “<select name=\"tang\"><option value=\"t1\">Tầng 1</option><option value=\"t2\">Tầng 2</option></select>”. Một bạn chọn dòng Tầng 2 rồi nháy nút gửi. Máy chủ nhận được giá trị nào cho tang?",
-        o: ["t2", "Tầng 2", "2", "option"],
+        o: ["t2", "Tầng 2", "2", "t1"],
         x: "Chữ nằm giữa hai thẻ option chỉ để người dùng đọc. Khi gửi, tên của dữ liệu lấy ở name (tang), giá trị lấy ở value của dòng được chọn, nên máy chủ nhận tang có giá trị t2.", lv: 3 }
     ]
   }

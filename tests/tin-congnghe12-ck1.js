@@ -570,21 +570,21 @@ const CHECKS = [
   { id: "thr", has: "Trang mượn sách có đoạn mã", right: (q) => { const s = tim(docHtml(maTrong(q.q)[0]), "select")[0], chon = /chọn dòng (Tầng \d)/.exec(q.q)[1], hoi = /giá trị nào cho ([a-z]+)\?/.exec(q.q)[1];
     assert.equal(s.at.name, hoi, "hỏi đúng tên dữ liệu"); const op = tim(s, "option").filter((o) => chuCuaNut(o) === chon); assert.equal(op.length, 1); return op[0].at.value; } },
   // Bài 8, Bài 10: trình tự việc làm
-  { id: "cnr", has: "cần lập sơ đồ nguyên lí cho mạch điện của căn bếp", right: (q) => xepTheo(q.o, ["hỏi chủ nhà", "chọn công tắc", "nối với thứ nào", "vẽ các kí hiệu"]) },
-  { id: "cnr", has: "mạch đèn cổng", right: (q) => xepTheo(q.o, ["đánh dấu", "bắt hai công tắc", "đi dây", "soát từng mối nối", "đấu mạch với nguồn"]) },
-  // Bài 9: phần công suất còn lại của ổ cắm kéo dài
-  { id: "cnr", has: "Một ổ cắm kéo dài ghi", right: (q) => { const [U, I, P] = so(q.q, "“# V – # A, Pmax # W”"), [a] = so(q.q, "nồi cơm điện # W"), [b] = so(q.q, "ấm siêu tốc # W");
-    assert.ok(P <= U * I && a + b < P, "ổ đang dùng chưa quá tải"); const c = q.o.filter((o) => a + b + +y(o, / (\d{1,3}(?: \d{3})*) W$/)[1].replace(/ /g, "") <= P); assert.equal(c.length, 1);
-    coX(q, vn(P) + " − " + vn(a + b).replace(/^(\d)(\d{3})$/, "$1 $2") + " = " + vn(P - a - b) + " (W)"); return c[0]; } },
+  { id: "cnr", has: "cần lập sơ đồ nguyên lí cho mạch điện của căn bếp", right: (q) => xepTheo(q.o, ["hỏi chủ nhà", "liệt kê công tắc", "vừa liệt kê nối", "vẽ các kí hiệu"]) },
+  { id: "cnr", has: "mạch đèn cổng", right: (q) => xepTheo(q.o, ["đánh dấu lên tường", "gắn hai bảng điện", "nối dây từ công tắc", "soát từng mối nối", "đấu mạch với nguồn"]) },
+  // Bài 9: công suất ứng với dòng điện định mức của ổ cắm kéo dài ở điện áp lưới (P = U × I, cosφ = 1), phần còn lại được dùng thêm
+  { id: "cnr", has: "Một ổ cắm kéo dài ghi", right: (q) => { const [Uo, I] = so(q.q, "“# V – # A”"), [U] = so(q.q, "ở lưới điện # V"), [Im] = so(q.q, "vẫn không quá # A"), P = U * I, [a] = so(q.q, "nồi cơm điện # W"), [b] = so(q.q, "ấm siêu tốc # W");
+    assert.ok(/cosφ = 1\)/.test(q.q) && Im === I && U <= Uo && a + b < P, "ổ đang dùng chưa quá dòng điện định mức"); const c = q.o.filter((o) => a + b + +y(o, / (\d{1,3}(?: \d{3})*) W$/)[1].replace(/ /g, "") <= P); assert.equal(c.length, 1);
+    coX(q, U + " × " + I + " = " + vn(P) + " (W)", vn(P) + " − " + vn(a + b) + " = " + vn(P - a - b) + " (W)"); return c[0]; } },
   // Bài 10: mỗi lần gạt một công tắc ba cực thì đèn đổi trạng thái (như docHaiCongTac với mạch đúng)
   { id: "cnr", has: "cùng điều khiển một đèn", right: (q) => { const DEM = { một: 1, hai: 2, ba: 3, bốn: 4 }, gat = [...q.q.matchAll(/gạt K[12] (?:thêm )?(một|hai|ba|bốn) lần/g)].map((m) => DEM[m[1]]);
     assert.equal(gat.length, 3, "ba lượt gạt"); const n = sum(gat), dau = /lúc đầu đèn (tắt|sáng)/.exec(q.q)[1] === "sáng"; coX(q, gat.join(" + ") + " = " + n);
     const c = q.o.filter((o) => o.startsWith((n % 2 ? !dau : dau) ? "Sáng" : "Tắt") && o.includes(["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy"][n] + " lần gạt")); assert.equal(c.length, 1); return c[0]; } },
   // Bài 10: mét dây = 2 dây nối giữa hai công tắc + dây tới đèn + dây trung tính
-  { id: "cnr", has: "Mạch đèn hành lang nhà bác Tư", right: (q) => { const [d] = so(q.q, "cách nhau # m"), [e] = so(q.q, "một dây dài # m"), [f] = so(q.q, "tới đèn dài # m"); assert.ok(/có hai dây nối/.test(q.q));
+  { id: "cnr", has: "Mạch đèn hành lang nhà bác Tư", right: (q) => { const [d] = so(q.q, "cách nhau # m"), [e] = so(q.q, "một dây dài # m"), [f] = so(q.q, "tới đèn dài # m"); assert.ok(/hai công tắc ba cực/.test(q.q) && /Dây pha qua công tắc thứ nhất, sang công tắc thứ hai/.test(q.q));
     coX(q, "2 × " + d + " = " + 2 * d, 2 * d + " + " + e + " + " + f + " = " + (2 * d + e + f)); return 2 * d + e + f; } },
   // Bài 12: điện năng ở chế độ chờ
-  { id: "cnr", has: "cắm điện ở chế độ chờ", right: (q) => { const [n0] = so(q.q, "có # thiết bị"), [w] = so(q.q, "tiêu thụ # W"), [h] = so(q.q, "mỗi ngày chờ # giờ"), [d] = so(q.q, "sau # ngày");
+  { id: "cnr", has: "lúc nào cũng cắm điện", right: (q) => { const [n0] = so(q.q, "có # thiết bị"), [w] = so(q.q, "tiêu thụ # W"), [h] = so(q.q, "trung bình # giờ mỗi ngày"), [d] = so(q.q, "sau # ngày");
     assert.ok(/lấy công suất \(kW\) nhân số giờ/.test(q.q), "đề ghi sẵn cách tính điện năng"); return lam((n0 * w * h * d) / 1000, 2); } }
 ];
 // câu của Phiên BS12-hk1 không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
@@ -592,12 +592,12 @@ const KHOA = [
   ["thr", "Tệp .txt soạn bằng Notepad", "Nháy vào một chỗ là sang được tài liệu khác"], // tr. 57: siêu liên kết
   ["cnr", "đứng trước mọi tủ điện trong nhà", "Đo đủ điện các phòng, người ghi số không phải vào nhà"], // tr. 39: công tơ ở tủ điện ngoài trời, trước tủ điện tổng
   ["cnr", "Tối nay đèn không sáng", "Bóng và công tắc của đèn"], // tr. 40: tủ điện nhánh cấp điện cho đèn, ổ cắm
-  ["cnr", "Cầu dao có lắp dây chảy", "Dây chảy nóng lên rồi đứt"], // tr. 44
-  ["cnr", "Trên vỏ một cuộn dây điện", "Diện tích mặt cắt của lõi dẫn điện"], // tr. 46
+  ["cnr", "Cầu dao có lắp dây chảy", "Dây chảy nóng lên rồi đứt, làm hở mạch"], // tr. 44
+  ["cnr", "Hai cuộn dây điện lõi đồng", "Lõi to hơn, dùng được cho đồ điện mạnh hơn"], // tr. 46
   ["cnr", "hai công tắc hai cực mắc nối tiếp", "Tắt ở chỗ này thì chỗ kia không bật lại được đèn"], // tr. 50
   ["cnr", "chưa vặn bóng", "Dòng điện tăng vọt, có thể gây cháy dây"], // tr. 52: mạch không đoản mạch
   ["cnr", "vỏ khác màu cho dây pha", "Dễ nhận ra từng dây lúc sửa chữa về sau"], // tr. 56
-  ["cnr", "Aptomat chống giật của nhà tắm", "Có chỗ đang rò điện: ngừng dùng, gọi thợ tới tìm"], // tr. 56
+  ["cnr", "Aptomat của nhà tắm", "Mạch đang rò hoặc chập: ngừng dùng, gọi thợ tới tìm"], // tr. 56
   ["cnr", "Khi kiểm tra và sửa chữa đồ điện", [false, true, true, true]], // tr. 57
   ["cnr", "Bớt dùng điện chưa hẳn là tiết kiệm", "Tắt bớt đèn khiến góc học bài tối om"], // tr. 59
   ["cnr", "vào giờ cao điểm?", "Lưới điện lúc đó phải tải nhiều, dễ quá tải"] // tr. 61
@@ -771,6 +771,7 @@ const DA_XEM = [
   "cn1#3 → cn1#4: kĩ thuật viên",
   "cn1#3 → cn1#4: lắp đặt điện",
   "cn2#3 → cn1#4: lắp đặt điện",
+  "cnr#6 → cn1#8: lưới điện",
   "cnr#16 → cn1#8: lưới điện",
   "cn1#9 → cn1#8: lưới điện",
   "cn1#10 → cn1#8: lưới điện",
