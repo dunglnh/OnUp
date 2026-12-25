@@ -642,7 +642,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     questions: [
       { topic: "Một số vấn đề về kinh tế – xã hội thế giới", type: "mc", q: "Tổ chức nào sau đây là kết quả của khu vực hoá, không phải tổ chức kinh tế toàn cầu?",
         o: ["ASEAN", "WB", "WTO", "IMF"],
-        x: "ASEAN chỉ gồm các nước ở gần nhau trong một vùng của châu Á. Ba tổ chức còn lại có thành viên ở mọi châu lục và lo những việc chung như cho vay, buôn bán, tiền tệ.", lv: 1 },
+        x: "ASEAN chỉ gồm các nước Đông Nam Á. Ba tổ chức còn lại có thành viên ở mọi châu lục.", lv: 1 },
       { topic: "Một số vấn đề về kinh tế – xã hội thế giới", type: "mc", q: "Năm 2007, Việt Nam trở thành thành viên thứ 150 của tổ chức kinh tế toàn cầu nào?",
         o: ["Tổ chức Thương mại Thế giới (WTO)", "Ngân hàng Thế giới (WB)", "Nhóm G20", "Tổ chức Hợp tác và Phát triển Kinh tế (OECD)"],
         x: "Nhờ đó, hàng Việt Nam được đối xử công bằng hơn khi bán sang các nước thành viên, đổi lại nước ta cũng phải mở cửa thị trường. Việt Nam đã vào Ngân hàng Thế giới từ năm 1976, còn G20 và OECD thì nước ta chưa phải thành viên.", lv: 1 },

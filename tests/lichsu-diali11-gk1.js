@@ -155,7 +155,7 @@ const TRA = [
   ["ls2", "Cách mạng Tân Hợi (1911) ở Trung Quốc", "chưa đụng đến ruộng đất của giai cấp địa chủ", ["không thực sự thủ tiêu giai cấp địa chủ"]],
   ["ls2", "Năm 2008, một ngân hàng lớn ở Mỹ phá sản", "Khủng hoảng kinh tế dễ lan ra toàn cầu", ["cuộc khủng hoảng kinh tế, tài chính mang tính toàn cầu"]],
   ["ls2", "cần kiểu người thợ khác với thời máy hơi nước", "Máy móc hiện đại đòi hỏi người thợ hiểu biết kĩ thuật", ["lao động đáp ứng sự phát triển nhảy vọt của nền sản xuất"]],
-  ["ls2", "tách thành 34 công ty riêng", "Hãng quá lớn, lấn át đối thủ nên nhà nước phải can thiệp", ["tư bản độc quyền đã chi phối sự"]],
+  ["ls2", "tách thành hơn 30 công ty riêng", "Hãng quá lớn, lấn át đối thủ nên nhà nước phải can thiệp", ["tư bản độc quyền đã chi phối sự"]],
   ["ls2", "Đại hội nào họp cuối năm 1922", "Đại hội lần thứ nhất các Xô viết toàn Liên bang", ["thứ nhất các Xô viết toàn Liên bang"]],
   ["ls2", "Hiến pháp năm 1924 của Liên Xô giải quyết", "Bình đẳng và hữu nghị", ["nguyên tắc bình đẳng và tình hữu nghị giữa các dân tộc"]],
   ["ls2", "một nam công nhân cầm búa và một nữ nông dân cầm liềm", "dựa vào khối liên minh của hai lực lượng này", ["Tượng Liên minh công nông"]],
@@ -317,13 +317,13 @@ const namTrong = (n, [a, b]) => n >= a && n <= b;
 const namXacLap = (o) => o.split(" và ").map((x) => (assert.ok((x === "Mỹ" ? "Bắc Mỹ" : x) in CACH_MANG, "có năm của " + x), CACH_MANG[x === "Mỹ" ? "Bắc Mỹ" : x][1]));
 // số nước giành độc lập từ năm a đến năm b theo bảng DOC_LAP
 const demNuoc = (a, b) => Object.values(DOC_LAP).filter((n) => namTrong(n, [a, b])).length;
-const TIEN_DE = { "kinh tế": /thuê thợ, làm hàng đem bán/, "chính trị": /Nhà vua lập toà án riêng/, "tư tưởng": /sách phê phán vua và Giáo hội/, "xã hội": /bị quý tộc coi thường, hai bên ngày càng mâu thuẫn/ };
+const TIEN_DE = { "kinh tế": /thuê thợ, làm hàng đem bán/, "chính trị": /Nhà vua lập toà án riêng/, "tư tưởng": /quán cà phê thành nơi người dân bàn chuyện tự do, bình đẳng/, "xã hội": /bị quý tộc coi thường, hai bên ngày càng mâu thuẫn/ };
 const CHECKS = TRA.map(([id, has, dung]) => ({ id, has, right: (q) => luaChon(q, dung) })).concat([
   // ---- Lịch sử, Đề 1 ----
   { id: "ls1", has: "bốn nhóm tiền đề của cách mạng tư sản", right: (q) => q.o.map((o) => { const n = /: tiền đề (.+)\.$/.exec(o)[1]; return mot(Object.keys(TIEN_DE).filter((k) => TIEN_DE[k].test(o)), "chi tiết thuộc một nhóm") === n; }) },
   { id: "ls1", has: "các nhà buôn ở Bô-xtơn năm 1765", right: (q) => { assert.ok(/cấm dựng thêm lò/.test(q.q) && /tàu nước khác không được vào cảng/.test(q.q) && /Một chủ đồn điền từ miền Nam ra mua hàng cũng bực bội/.test(q.q));
     return y4(q, [/^Nghề rèn ở thuộc địa đã khá phát triển/, /không thua gì hàng Luân Đôn/.test(q.q)], [/để thuộc địa tự do buôn bán với các nước khác/, false], [/^Chủ đồn điền ở miền Nam hài lòng với luật của nước Anh/, false], [/phải thoát khỏi sự trói buộc của chính quốc/, true]); } },
-  { id: "ls1", has: "ghi nỗi bất bình và mong muốn vào những cuốn sổ", essay: (q) => { assert.ok(/đóng vai một nông dân Pháp/.test(q.q) && /^Bài gợi ý: a\) Nhà tôi /.test(q.x)); coThang(q, "nhiều thứ tô, thuế cho lãnh chúa", "làm việc không công cho nhà nước, đóng góp cho nhà thờ", "bình đẳng trước pháp luật", "Quốc hội do dân bầu"); coX(q, "cho lãnh chúa", "cho nhà thờ", "những ngày làm không công", "Quốc hội do dân bầu ra"); } },
+  { id: "ls1", has: "ghi nỗi bất bình và mong muốn vào những cuốn sổ", essay: (q) => { assert.ok(/đóng vai một nông dân Pháp/.test(q.q) && /^Bài gợi ý: a\) Nhà tôi /.test(q.x)); coThang(q, "nhiều thứ tô, thuế cho lãnh chúa", "làm việc không công cho lãnh chúa, đóng góp cho nhà thờ", "bình đẳng trước pháp luật", "Quốc hội do dân bầu"); coX(q, "cho lãnh chúa", "cho nhà thờ", "làm không công cho lãnh chúa", "Quốc hội do dân bầu ra"); } },
   { id: "ls1", has: "Đến nửa sau thế kỉ XVII, chủ nghĩa tư bản đã được xác lập", right: (q) => motLuaChon(q, (o) => namXacLap(o).every((n) => n <= 1700)) },
   { id: "ls1", has: "giành được độc lập sớm nhất, vào năm 1804", right: (q) => { const nam = (o) => (o === "Cu-ba" ? 1898 : DOC_LAP[o]); assert.ok(q.o.every(nam)); coX(q, "Mê-hi-cô, Pê-ru giành độc lập năm " + DOC_LAP["Mê-hi-cô"]); assert.equal(DOC_LAP["Mê-hi-cô"], DOC_LAP["Pê-ru"]); assert.equal(Math.min(...Object.values(DOC_LAP)), 1804);
     return motLuaChon(q, (o) => nam(o) === Math.min(...q.o.map(nam))); } },
