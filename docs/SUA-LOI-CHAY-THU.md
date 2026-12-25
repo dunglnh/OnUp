@@ -591,7 +591,7 @@ QC chạy mọi bộ kiểm thử trên `main` commit `d1ba7fe` (sau PR #378), P
 
 ### Nhóm Y · PO chốt ghi nhận nội dung ngày 16/12 (Phiên 9ac)
 
-Ngày 16/12/2026 chủ app giao PO chốt các điểm còn chờ: ghi nhận nội dung X86 của đợt UAT 11/12/2026 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) và hai hình Phiên 9y ghi “PO xem có cần mã lỗi mới” (PR #352). PO đếm trên `main` commit `3f2d108`. Phiên 9ac đã sửa ngày 25/12/2026 (PR #SOPR; cách sửa ở mục 2).
+Ngày 16/12/2026 chủ app giao PO chốt các điểm còn chờ: ghi nhận nội dung X86 của đợt UAT 11/12/2026 (mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)) và hai hình Phiên 9y ghi “PO xem có cần mã lỗi mới” (PR #352). PO đếm trên `main` commit `3f2d108`. Phiên 9ac đã sửa ngày 25/12/2026 (PR #544; cách sửa ở mục 2).
 
 **L56. Lời dặn của đề viết cho người làm đề, có thuật ngữ.**
 - Hiện tượng: 674 đề có lời dặn (`note`). 355 lời dặn còn “Có lời giải từng câu.” (UX24 chỉ bỏ ở 15 đề); 72 lời dặn tiếng Anh còn “Every question has an explanation.”; 242 lời dặn ghi số câu từng mức (“Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.”); “cấu trúc đề” ở 196, “ma trận” ở 55 lời dặn (ví dụ `tin12-ck1-de1`: “Phạm vi cuối học kì I theo ma trận đề tra được: Chủ đề 1 … 4 câu; …”); 49 lời dặn có chữ dặn người làm đề (ví dụ `toan7-ck1-de1`: “Chủ đề ghi theo tên bài; Bài 5, Bài 13 ghi gọn.”).
@@ -1569,7 +1569,7 @@ Chỉ sửa `data/banks/`, `tests/`, tài liệu. Không sửa `js/`, `css/`, `m
 
 ### Phiên 9ac
 
-Chỉ sửa `note` và hai `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #SOPR.
+Chỉ sửa `note` và hai `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #544.
 
 **L56 · Lời dặn.** Lúc làm có 859 đề có lời dặn; kiểm tra mới báo 637 lời dặn: “Có lời giải từng câu.” 344, “Every question has an explanation.” 72, số câu từng mức 259, “cấu trúc đề” 192, “ma trận” 55, chữ dặn người làm đề 47, dài hơn ba câu 541 (một lời dặn có thể phạm nhiều điều).
 - Viết lại 675 lời dặn theo ý “Lời dặn” ở Quy định chung: 637 lời dặn trên và 38 lời dặn cùng kì, cùng môn cho thống nhất. Tổng chữ của mọi lời dặn từ 394 000 còn 239 000 kí tự. Không sửa câu hỏi, chủ đề, mã, tên đề.
@@ -1737,4 +1737,4 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lời giao việc 
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #SOPR). Phiên chờ làm: 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544). Phiên chờ làm: 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
