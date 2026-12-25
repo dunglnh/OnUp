@@ -158,6 +158,7 @@ try {
   assert.ok(nguyenDong.some((l) => l.includes(`van10-gk1-ngau-nhien đoạn ${pv}: tests/van10-ck1.js sẽ báo`) && l.includes("“" + tacGia + "”")), "dòng ghi tác giả của đoạn đọc trùng kho khác phải được báo (PR #524):\n" + r.ra);
   assert.ok(nguyenDong.some((l) => l.includes("van7-gk1-de1#1 x: tests/van8-ck1.js sẽ báo")), "câu văn của đoạn đọc kho Ngữ văn 8 có ở câu mới phải được báo:\n" + r.ra);
   assert.ok(!nguyenDong.some((l) => l.includes("van11-gk1-de1")), "đề không sửa không bị báo:\n" + nguyenDong.join("\n"));
+  assert.ok(!/mã đoạn đọc “[^”]+” trùng đoạn của/.test(r.ra), "soát riêng một đề cố định: đoạn đọc đề ngẫu nhiên gộp từ chính đề đó không phải mã trùng:\n" + r.ra);
 
   // file câu hỏi mới: ghép hai đề (chép từ nháp của đề Lịch sử 12, đổi mã, tên, file) vào bản chép của repo ở thư mục tạm; dòng danh mục đứng
   // sau dòng cuối cùng không phải đề thử nghiệm, theo thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe)

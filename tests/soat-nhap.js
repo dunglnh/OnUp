@@ -155,7 +155,8 @@ DE_NHAP.forEach((b) => {
   Object.keys(ps).forEach((k) => {
     if (!dung.has(k)) L(`đoạn đọc “${k}” không có câu nào dùng`);
     if (!ps[k] || !(coChu(ps[k].text) || coChu(ps[k].svg))) L(`đoạn đọc “${k}” thiếu text`);
-    KHO.forEach((x) => { if (x.passages && x.passages[k] && x.file === b.file) L(`mã đoạn đọc “${k}” trùng đoạn của ${x.id}`); });
+    // đề ngẫu nhiên có sẵn gộp đoạn đọc của các đề trong from: soát riêng một đề cố định của kho thì không tính bản gộp đó
+    KHO.forEach((x) => { if (x.passages && x.passages[k] && x.file === b.file && !(x.pool && (x.pool.from || []).includes(b.id))) L(`mã đoạn đọc “${k}” trùng đoạn của ${x.id}`); });
   });
   // đề tính điểm (như soatDiem của tests/kiem-tra-de.js)
   if (b.pts) {

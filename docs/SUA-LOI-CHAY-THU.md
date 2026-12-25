@@ -1712,9 +1712,9 @@ Xong khi:
 
 **L69 · Công cụ làm đề.** Chỉ sửa `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #SOPR:
 - a) `tests/tim.js`: tên ở `--kho`, `--sach` không khớp gì thì báo “Không có kho nào tên …” kèm vài tên gần đúng, thoát với mã 1. `tests/phu-sach.js` cũng im lặng khi tên kho sai (in độ phủ 0% với “0 đề”): sửa cùng cách.
-- b) `tests/soat-nhap.js`: dòng của PR #524 lọt qua vì mục “Kho khác” chỉ so chuỗi 8 từ, còn `tests/van10-ck1.js` báo ở một bước khác: một dòng của đoạn đọc trùng nguyên dòng với đoạn đọc của kho khác, dòng từ 12 kí tự là đủ. 21 script có bước này (Ngữ văn 7–12, Tiếng Anh 9 giữa kì I), viết theo hai cách. Công cụ nay đọc bước đó ngay trong từng script, so cả hai chiều. Đã cài thử 89 dòng vào kho rồi chạy cả script thật lẫn công cụ: hai bên khớp nhau.
-- c) Năm script tra chuỗi bằng `timChuoi` của `tests/de-chung.js`: mỗi script từ 106–137 giây còn THOIGIAN giây, chữ in ra như cũ.
-- Tìm thêm khi thử: `soat-nhap.js` và `ghep-de.js --xuat` gọi `process.exit` ngay sau khi in, nên chữ dài qua ống dẫn (`| grep`, `| tail`) bị cắt ở 64 KB, có lúc mất lỗi của đề cuối. Đã sửa.
+- b) `tests/soat-nhap.js`: dòng của PR #524 lọt qua vì mục “Kho khác” chỉ so chuỗi 8 từ, còn `tests/van10-ck1.js` báo ở một bước khác: một dòng của đoạn đọc trùng nguyên dòng với đoạn đọc của kho khác, dòng từ 12 kí tự là đủ. 21 script có bước này (Ngữ văn 7–12, Tiếng Anh 9 giữa kì I), viết theo hai cách. Công cụ nay đọc bước đó ngay trong từng script, so cả hai chiều. Đã cài thử 89 dòng vào kho trong bộ nhớ rồi chạy cả script thật lẫn công cụ: 79 dòng hai bên khớp nhau, 10 dòng script thật dừng sớm hơn ở một bước khác nên không so được.
+- c) Năm script tra chuỗi bằng `timChuoi` của `tests/de-chung.js`: mỗi script từ 106–137 giây còn 4–13 giây, chữ in ra như cũ.
+- Tìm thêm khi thử: `soat-nhap.js` và `ghep-de.js --xuat` gọi `process.exit` ngay sau khi in, nên chữ dài qua ống dẫn (`| grep`, `| tail`) bị cắt ở 64 KB, có lúc mất lỗi của đề cuối; `soat-nhap.js` soát riêng một đề cố định thì báo nhầm mã đoạn đọc trùng bản gộp ở đề ngẫu nhiên của chính kho đó; `--sach` gõ sai tên cuốn thì bỏ qua bước so với sách mà không báo. Đã sửa cả ba.
 
 ### Phiên 9ak
 
