@@ -18,6 +18,9 @@
 // Có sách ở ../OnUp-Book (repo riêng tư) thì so mọi trường chữ (cả đoạn đọc, thang chấm) với chữ OCR của mọi cuốn sau khi bỏ dấu, gộp
 // nguyên âm: không có chuỗi 8 từ liền nhau trùng sách (câu thơ của tác phẩm cổ trích nguyên văn ở TRICH không tính); DO_SACH=1 in cả
 // chuỗi 6 từ. So thêm với mọi câu của các kho khác, cả câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng; DO_KHO=1 in chuỗi 5 từ.
+// Phiên BS9-hk1-van thêm 6 câu riêng (sau 24 câu riêng cũ; đúng ô ở THEM) để hai chủ đề «Điệp thanh, điệp vần», «Chữ Nôm và chữ quốc ngữ»
+// đủ 10 câu chấm tự động cho đề “Ôn chủ đề”: trật tự thanh của từng nhóm ba tiếng, âm đầu của từng tiếng (g – gh, c – k – q, ng – ngh) tính
+// lại bằng code; câu về chữ Nôm, chữ quốc ngữ khoá đáp án, có OnUp-Book thì trang sách ghi kèm phải có các cụm làm chỗ dựa (SACH_BS).
 // Chạy: node tests/van9-gk1.js → in VAN9 GK1 OK.
 "use strict";
 const assert = require("assert");
@@ -75,6 +78,9 @@ assert.equal(d1.questions.length, d1.n); assert.equal(d2.questions.length, d2.n)
 const kho = p.questions, rieng = kho.filter((q) => q.src === S.pool);
 assert.equal(kho.length, d1.n + d2.n + rieng.length, "kho = hai đề cố định + câu riêng");
 assert.ok(rieng.length >= d1.n * 0.8, "đề ngẫu nhiên có khoảng 25 câu riêng");
+// 24 câu riêng đầu của Phiên N9-gk1-van; câu riêng sau đó do Phiên BS9-hk1-van thêm (chủ đề|mức → số câu)
+const them = rieng.slice(24), THEM = { "Điệp thanh, điệp vần|1": 1, "Chữ Nôm và chữ quốc ngữ|1": 5 };
+{ const dem = {}; them.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng của Phiên BS9-hk1-van đúng chủ đề, mức ghi ở THEM"); }
 const PSG = Object.assign({}, d1.passages, d2.passages, p.passages);
 const ten = new Map();
 [S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("van9-gk1-", "") + "#" + (i + 1))));
@@ -173,8 +179,30 @@ const CHECKS = [
   { id: S.pool, has: "là bí mật, không được bật mí", right: (q) => {
     const [a, b] = ["bí", "mật"], lai = dau(a) + vanThanh(b) + " " + dau(b) + vanThanh(a);
     assert.equal(lai, "bật mí", "đổi phần vần, thanh của «bí mật» được «bật mí»"); assert.ok(q.q.includes("«" + "Chuyện này là bí mật")); return "Nói lái";
+  } },
+  /* ---- câu riêng thêm ở Phiên BS9-hk1-van ---- */
+  { id: S.pool, has: "hai nhóm ba tiếng cùng một trật tự thanh: bằng – bằng – trắc", right: (q) => {
+    const mau = q.o.map((o) => o.split(", ").map((g) => tieng(g).map(thanh).join("")));
+    assert.ok(mau.every((m) => m.length === 2 && m.every((x) => x.length === 3)), "dòng nào cũng gồm hai nhóm ba tiếng");
+    const lap = q.o.filter((o, i) => mau[i][0] === mau[i][1]); // lời giải: hai dòng lặp một trật tự, hai dòng kia không lặp
+    assert.deepEqual(lap.map((o) => mau[q.o.indexOf(o)][0]).sort(), ["BBT", "TBB"], "một dòng lặp bằng – bằng – trắc, một dòng lặp trắc – bằng – bằng");
+    assert.ok(q.x.includes("«" + lap.find((o) => mau[q.o.indexOf(o)][0] === "TBB") + "» cũng lặp"), "lời giải nêu đúng dòng lặp trắc – bằng – bằng");
+    return lap.find((o) => mau[q.o.indexOf(o)][0] === "BBT");
+  } },
+  { id: S.pool, has: "đôi khi cùng một âm đầu lại có hai cách viết", right: (q) => {
+    const AM = { gh: "g", ngh: "ng", k: "c", qu: "c" }, r = q.o.filter((o) => { const [a, b] = [...o.matchAll(/«([^»]+)»/g)].map((m) => dau(m[1])); return a !== b && (AM[a] || a) === (AM[b] || b); });
+    assert.equal(r.length, 1, "đúng một cặp cùng âm đầu, khác cách viết"); return r[0];
+  } },
+  { id: S.pool, has: "một trí thức người Việt có nhiều công đưa", right: () => "Trương Vĩnh Ký" },
+  { id: S.pool, has: "rất quý các văn bản chữ Nôm", right: (q) => q.o.find((o) => /từ ngữ|từ cổ/.test(o)) },
+  { id: S.pool, has: "«Quốc âm thi tập»", right: (q) => q.o.find((o) => /^Tiếng/.test(o) && /nước mình/.test(o)) },
+  { id: S.pool, has: "Mỗi nhận xét sau về chữ Nôm và chữ quốc ngữ", right: (q) => {
+    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/thôi sáng tác bằng chữ Nôm/, false], [/biết ghép vần là đọc được chữ quốc ngữ/, true]];
+    return q.o.map((o) => { const f = y.filter(([re]) => re.test(o)); assert.equal(f.length, 1, "ý chưa có cách tính: " + o); return f[0][1]; });
   } }
 ];
+// chỗ dựa ở sách in năm 2026 (Ngữ văn 9 tập một) của các câu Phiên BS9-hk1-van: trang có các cụm này (chữ OCR)
+const SACH_BS = { 48: ["bằng - bằng - trắc"], 65: ["Trương Vĩnh Ký", "Cao Bá Quát", "Nguyễn Công Trứ", "Phạm Thái", "thế kỉ X", "được chỉnh lí", "Hồ Xuân Hương", "Nguyễn Khuyến", "khuyết danh"], 70: ["tiếng Việt cổ xưa", "bìa, bầy, bề"], 75: ["những con chữ khác nhau"], 149: ["quốc âm"] };
 let n = 0;
 CHECKS.forEach((c) => {
   const m = kho.filter((q) => q.q.includes(c.has));
@@ -192,6 +220,9 @@ kho.filter((q) => q.topic === "Điệp thanh, điệp vần").forEach((q) => {
   const w = tieng([q.q].concat(q.o || []).join(" ")).map((t) => t.toLowerCase());
   [...q.x.matchAll(/«([^»\s]+)»/g)].map((m) => m[1].toLowerCase()).filter((t) => dau(t)).forEach((t) => assert.ok(w.includes(t), `${ten.get(q)}: lời giải nhắc «${t}» không có trong câu`));
 });
+
+// câu nào của Phiên BS9-hk1-van cũng có một mục ở CHECKS
+them.forEach((q) => assert.equal(CHECKS.filter((c) => q.q.includes(c.has)).length, 1, ten.get(q) + ": chưa có mục ở CHECKS"));
 
 /* ---------- ma trận, đoạn đọc, câu Viết ---------- */
 const M = p.pool.matrix, cells = Object.values(M), TOPICS = Object.keys(M);
@@ -365,6 +396,11 @@ const tenCD = (q) => ten.get(q) || ten1.get(q);
 const loCD = CHUNG.flatMap((t) => doLo(kho.concat(kho1).filter((q) => q.topic === t && q.type !== "essay"), tenCD,
   (a, b) => a !== b && (ten.has(a) || ten.has(b)), (q) => (ten.has(q) ? PSG[q.p] : PSG1[q.p]))).filter((s) => !TU_CHUNG.has(s.split(": ").pop()) && !lo.includes(s));
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề rút chung ở đề “Ôn chủ đề” (xem tay):\n" + loCD.join("\n"));
+// mỗi chủ đề của ma trận (trừ Viết) có từ 10 câu chấm tự động trong các đề có sẵn của môn cho đề “Ôn chủ đề” (câu trùng tính một lần)
+{
+  const tuDong = BANKS.filter((b) => b.file === "9-van.js").flatMap((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.type !== "essay"));
+  CHUNG.forEach((t) => { const k = new Set(tuDong.filter((q) => q.topic === t).map((q) => Quiz.key(q))).size; assert.ok(k >= 10, `chủ đề “${t}” chỉ có ${k} câu chấm tự động`); });
+}
 const DA_XEM_CHU_DE = [];
 assert.deepEqual(loCD, DA_XEM_CHU_DE, "đáp án có ở câu cùng chủ đề đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 // gần trùng (Rút ra N25; như tests/toan9-gk1.js): đề bài cùng lựa chọn có từ 4 cặp hai âm tiết liền nhau chung với một câu của kho cuối
@@ -408,6 +444,9 @@ if (SACH.length) {
   const bao = (k) => { const set = boChuoi(texts, k); return kho.flatMap((q) => truong(q).flatMap((s) => chuoi(s, k).filter((c) => set.has(c)).map((c) => `${ten.get(q)}: ${c}`))); };
   if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
+  { const v9 = fs.readFileSync(SACH.find((f) => /ngu-van-9-tap-1/.test(f)), "utf8").split(/=== page-\d+ · trang in ([^=]*) ===/), trang = {};
+    v9.forEach((x, i) => { if (i % 2) trang[x.trim()] = v9[i + 1].replace(/\s+/g, " "); });
+    Object.entries(SACH_BS).forEach(([t, ds]) => ds.forEach((c) => assert.ok((trang[t] || "").includes(c), `Ngữ văn 9 tập một, trang ${t} không có “${c}”`))); }
   console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
 } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
 /* ---------- trùng ý với các kho khác (Rút ra N21): chuỗi từ liền nhau trùng câu, đoạn đọc của kho khác, cả câu riêng của các đề ngẫu nhiên ---------- */
