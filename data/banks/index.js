@@ -762,10 +762,11 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 9 tập một, Bài 1–17: Chương I Phương trình và hệ hai phương trình bậc
      nhất hai ẩn, Chương II Phương trình và bất phương trình bậc nhất một ẩn, Chương III Căn bậc hai và căn bậc ba, Chương IV Hệ thức
      lượng trong tam giác vuông, Chương V Đường tròn; Phiên N9-ck1-toan). Khối 9 chưa bật (data/grades.js) nên đề chưa hiện với gia
-     đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
+     đình. Kho câu = 94 câu riêng trong file (Phiên BS9-hk1-toan thêm 44 câu cuối để chín chủ đề Bài 7–10, 13–17 có 10 câu chấm tự
+     động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 17 chủ đề theo bài (chữ chủ đề theo tên bài của sách, vài tên rút gọn): đại số (Chương I–III) 14 câu, hình
-     học (Chương IV–V) 11 câu, gần khung đề cuối kì I theo Công văn 7991. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng
-     gấp đôi số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu
+     học (Chương IV–V) 11 câu, gần khung đề cuối kì I theo Công văn 7991. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng từ
+     gấp đôi số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có từ gấp bốn số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu
      mới. Ba câu tự luận chỉ ở ba ô Vận dụng rút 1 câu (Giải bài toán bằng cách lập hệ phương trình; Biến đổi, rút gọn biểu thức
      chứa căn; Vị trí tương đối của đường thẳng và đường tròn): mỗi lần rút nhiều nhất 3 câu tự luận. */
   { id: "toan9-ck1-de1", title: "Toán 9 · Cuối kì I · Đề 1", grade: 9, subject: "Toán", minutes: 45, n: 25, file: "9-toan.js" },
@@ -4276,10 +4277,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Giải bài toán bằng cách lập hệ phương trình", 13, "gk1 ck1"], ["Phương trình quy về phương trình bậc nhất một ẩn", 16, "gk1 ck1"],
     ["Bất đẳng thức và tính chất", 16, "gk1 ck1"], ["Bất phương trình bậc nhất một ẩn", 20, "gk1 ck1"],
     ["Tỉ số lượng giác của góc nhọn", 24, "gk1 ck1"], ["Hệ thức giữa cạnh và góc trong tam giác vuông", 23, "gk1 ck1"],
-    ["Căn bậc hai và căn thức bậc hai", 4, "ck1"], ["Khai căn bậc hai với phép nhân và phép chia", 4, "ck1"],
-    ["Biến đổi, rút gọn biểu thức chứa căn", 7, "ck1"], ["Căn bậc ba và căn thức bậc ba", 4, "ck1"], ["Mở đầu về đường tròn", 4, "ck1"],
-    ["Cung và dây của một đường tròn", 4, "ck1"], ["Độ dài cung tròn, diện tích hình quạt tròn", 8, "ck1"],
-    ["Vị trí tương đối của đường thẳng và đường tròn", 7, "ck1"], ["Vị trí tương đối của hai đường tròn", 4, "ck1"],
+    ["Căn bậc hai và căn thức bậc hai", 10, "ck1"], ["Khai căn bậc hai với phép nhân và phép chia", 10, "ck1"],
+    ["Biến đổi, rút gọn biểu thức chứa căn", 10, "ck1"], ["Căn bậc ba và căn thức bậc ba", 10, "ck1"], ["Mở đầu về đường tròn", 10, "ck1"],
+    ["Cung và dây của một đường tròn", 10, "ck1"], ["Độ dài cung tròn, diện tích hình quạt tròn", 10, "ck1"],
+    ["Vị trí tương đối của đường thẳng và đường tròn", 10, "ck1"], ["Vị trí tương đối của hai đường tròn", 10, "ck1"],
     ["Hàm số y = ax² (a ≠ 0)", 20, "gk2 ck2"], ["Phương trình bậc hai một ẩn", 20, "gk2 ck2"], ["Định lí Viète và ứng dụng", 19, "gk2 ck2"],
     ["Giải bài toán bằng cách lập phương trình", 11, "gk2 ck2"], ["Góc nội tiếp", 16, "gk2 ck2"],
     ["Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác", 16, "gk2 ck2"], ["Tứ giác nội tiếp", 14, "gk2 ck2"],
