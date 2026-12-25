@@ -7,7 +7,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Đa thức viết như sách: luỹ thừa bằng chữ số mũ (x²), dấu nhân “·”; không dùng điều tập một chưa dạy (phân thức, phương trình,
      định lí Pythagore, tam giác đồng dạng). */
   "toan8-ck1-de1": {
-    note: "Học kì I (sách Kết nối tri thức, Toán 8 tập một, Bài 1–20): Chương I (Bài 1–5) đa thức; Chương II (Bài 6–9) hằng đẳng thức đáng nhớ và ứng dụng; Chương III (Bài 10–14) tứ giác; Chương IV (Bài 15–17) định lí Thalès; Chương V (Bài 18–20) dữ liệu và biểu đồ. Chủ đề ghi theo tên bài. Trường dạy Chương V ở học kì II thì bỏ qua các câu về dữ liệu, biểu đồ. Hai câu tự luận (phân tích đa thức thành nhân tử, chứng minh tứ giác là hình bình hành): tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 8 tập một, Bài 1–20: đa thức, hằng đẳng thức đáng nhớ; tứ giác, định lí Thalès; dữ liệu và biểu đồ. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",
     questions: [
       { topic: "Đơn thức", type: "mc", q: "Biểu thức nào dưới đây là đơn thức?",
         o: ["−7x²y³z", "2x − y²z", "x² + y²", "7(x + y)"],
@@ -84,7 +84,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-ck1-de2": {
-    note: "Học kì I (sách Kết nối tri thức, Toán 8 tập một, Bài 1–20): Chương I (Bài 1–5) đa thức; Chương II (Bài 6–9) hằng đẳng thức đáng nhớ và ứng dụng; Chương III (Bài 10–14) tứ giác; Chương IV (Bài 15–17) định lí Thalès; Chương V (Bài 18–20) dữ liệu và biểu đồ. Chủ đề ghi theo tên bài. Trường dạy Chương V ở học kì II thì bỏ qua các câu về dữ liệu, biểu đồ. Hai câu tự luận (phân tích đa thức thành nhân tử, chứng minh tứ giác là hình bình hành): tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 8 tập một, Bài 1–20: đa thức, hằng đẳng thức đáng nhớ; tứ giác, định lí Thalès; dữ liệu và biểu đồ. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",
     questions: [
       { topic: "Đơn thức", type: "mc", q: "Bậc của đơn thức −4x³y²z là",
         o: ["6", "5", "3", "−4"],
@@ -163,7 +163,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-ck1-ngau-nhien": {
-    note: "Toán 8 tập một, Bài 1–20. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 8 tập một, Bài 1–20. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",
     questions: [
       { topic: "Đơn thức", type: "tf4", q: "Mỗi ý sau về đơn thức đúng hay sai?",
         o: ["Đơn thức 2x · (−5)x²y thu gọn là −10x³y", "Hệ số của đơn thức −x²y⁵ là 1", "Hai đơn thức 3xy² và −xy² đồng dạng", "Đơn thức 6 có bậc là 1"],
@@ -343,7 +343,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      và Chương IX, không đề nào có Bài 27–29 (mặc định PO: Bài 21–29). Ma trận 10 – 8 – 7 trên 11 chủ đề theo tên bài; mỗi chủ đề 10 câu chấm
      tự động; câu tự luận ở ô Vận dụng của Bài 24, Bài 26. */
   "toan8-gk2-de1": {
-    note: "Giữa kì II (sách Kết nối tri thức, Toán 8 tập hai): Chương VI (Bài 21–24) phân thức đại số; Bài 25–26 của Chương VII (phương trình bậc nhất một ẩn, giải bài toán bằng cách lập phương trình); Chương IX (Bài 33–37) tam giác đồng dạng, định lí Pythagore, hình đồng dạng, vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài. Trường chưa học Chương IX thì bỏ qua các câu về tam giác, hình đồng dạng; trường đã học Bài 27–29 (hàm số bậc nhất) hay Chương VIII (xác suất) thì ôn thêm trong sách. Câu tự luận (rút gọn biểu thức rồi tính giá trị): tự chấm theo thang.",
+    note: "Toán 8 tập hai, Bài 21–26 và Bài 33–37: phân thức đại số, phương trình bậc nhất một ẩn, giải bài toán bằng cách lập phương trình; tam giác đồng dạng, định lí Pythagore, hình đồng dạng. Trường chưa học Chương IX thì bỏ qua các câu về tam giác, hình đồng dạng; trường đã học Bài 27–29 (hàm số bậc nhất) hay Chương VIII (xác suất) thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Phân thức đại số", type: "mc", q: "Biểu thức nào dưới đây không phải là phân thức đại số?",
         o: ["(x + 5)/0", "0/(x + 5)", "x + 5", "5/(x² + 5)"],
@@ -419,7 +419,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-gk2-de2": {
-    note: "Giữa kì II (sách Kết nối tri thức, Toán 8 tập hai): Chương VI (Bài 21–24) phân thức đại số; Bài 25–26 của Chương VII (phương trình bậc nhất một ẩn, giải bài toán bằng cách lập phương trình); Chương IX (Bài 33–37) tam giác đồng dạng, định lí Pythagore, hình đồng dạng, vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài. Trường chưa học Chương IX thì bỏ qua các câu về tam giác, hình đồng dạng; trường đã học Bài 27–29 (hàm số bậc nhất) hay Chương VIII (xác suất) thì ôn thêm trong sách. Câu tự luận (giải bài toán bằng cách lập phương trình): tự chấm theo thang.",
+    note: "Toán 8 tập hai, Bài 21–26 và Bài 33–37: phân thức đại số, phương trình bậc nhất một ẩn, giải bài toán bằng cách lập phương trình; tam giác đồng dạng, định lí Pythagore, hình đồng dạng. Trường chưa học Chương IX thì bỏ qua các câu về tam giác, hình đồng dạng; trường đã học Bài 27–29 (hàm số bậc nhất) hay Chương VIII (xác suất) thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Phân thức đại số", type: "mc", q: "Mẫu thức của phân thức (4x − 9)/(x² + 2x) là",
         o: ["x² + 2x", "4x − 9", "x² + 6x − 9", "x(x + 2)(4x − 9)"],
@@ -496,7 +496,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-gk2-ngau-nhien": {
-    note: "Toán 8 tập hai, Bài 21–26 và Bài 33–37. Trường chưa học Chương IX thì bỏ qua các câu về tam giác, hình đồng dạng; trường đã học Bài 27–29 hay Chương VIII thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 8 tập hai, Bài 21–26 và Bài 33–37. Trường chưa học Chương IX thì bỏ qua các câu về tam giác, hình đồng dạng; trường đã học Bài 27–29 hay Chương VIII thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Phân thức đại số", type: "mc", q: "Điều kiện xác định của phân thức (3x + 2)/(x − 8) là",
         o: ["x ≠ 8", "x ≠ −8", "x ≠ −2/3", "x ≠ 0"],
@@ -667,7 +667,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Toán 8 tập hai, Bài 21–39): ôn Chương VI (Bài 21–24) phân thức đại số và Chương VII (Bài 25–29) phương trình bậc nhất, hàm số bậc nhất; trọng tâm Chương VIII (Bài 30–32) xác suất của biến cố, Chương IX (Bài 33–37) tam giác đồng dạng, định lí Pythagore, hình đồng dạng và Chương X (Bài 38–39) hình chóp tam giác đều, hình chóp tứ giác đều. Chủ đề ghi theo tên bài. Trường không kiểm tra Chương X thì bỏ qua các câu về hình chóp. Câu tự luận (chứng minh hai tam giác đồng dạng): tự chấm theo thang.",
+    note: "Toán 8 tập hai, Bài 21–39: ôn phân thức đại số, phương trình bậc nhất, hàm số bậc nhất; trọng tâm xác suất, tam giác đồng dạng, định lí Pythagore, hình chóp tam giác đều, hình chóp tứ giác đều (Bài 30–39). Trường không kiểm tra Chương X thì bỏ qua các câu về hình chóp.",
     questions: [
       { topic: "Phân thức đại số", type: "mc", q: "Phân thức nào dưới đây xác định tại x = 2?",
         o: ["(x − 2)/(x + 2)", "1/(x − 2)", "3/(x² − 4)", "x/(2x − 4)"],
@@ -743,7 +743,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Toán 8 tập hai, Bài 21–39): ôn Chương VI (Bài 21–24) phân thức đại số và Chương VII (Bài 25–29) phương trình bậc nhất, hàm số bậc nhất; trọng tâm Chương VIII (Bài 30–32) xác suất của biến cố, Chương IX (Bài 33–37) tam giác đồng dạng, định lí Pythagore, hình đồng dạng và Chương X (Bài 38–39) hình chóp tam giác đều, hình chóp tứ giác đều. Chủ đề ghi theo tên bài. Trường không kiểm tra Chương X thì bỏ qua các câu về hình chóp. Câu tự luận (tính độ cao bằng tam giác đồng dạng): tự chấm theo thang.",
+    note: "Toán 8 tập hai, Bài 21–39: ôn phân thức đại số, phương trình bậc nhất, hàm số bậc nhất; trọng tâm xác suất, tam giác đồng dạng, định lí Pythagore, hình chóp tam giác đều, hình chóp tứ giác đều (Bài 30–39). Trường không kiểm tra Chương X thì bỏ qua các câu về hình chóp.",
     questions: [
       { topic: "Phân thức đại số", type: "mc", q: "Khẳng định nào sau đây đúng?",
         o: ["Đa thức 2x − 5 cũng là một phân thức", "Số 3 không phải là một phân thức", "Phân thức 4/(x + 3) có tử thức là x + 3", "Phân thức (x + 1)/x xác định tại x = 0"],
@@ -817,7 +817,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-ck2-ngau-nhien": {
-    note: "Toán 8 tập hai, Bài 21–39; trọng tâm Bài 30–39. Trường không kiểm tra Chương X thì bỏ qua các câu về hình chóp. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 8 tập hai, Bài 21–39; trọng tâm Bài 30–39. Trường không kiểm tra Chương X thì bỏ qua các câu về hình chóp.",
     questions: [
       { topic: "Khái niệm hàm số và đồ thị của hàm số", type: "tf4", q: "Cho hàm số y = f(x) = x² − 2x. Mỗi ý sau đúng hay sai?",
         o: ["f(0) = 0", "f(3) = 3", "f(−1) = −1", "f(2) = f(0)"],
@@ -961,7 +961,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-gk1-de1": {
-    note: "Giữa kì I (sách Kết nối tri thức, Toán 8 tập một, Bài 1–14): Chương I (Bài 1–5) đa thức; Chương II (Bài 6–9) hằng đẳng thức đáng nhớ và ứng dụng; Chương III (Bài 10–14) tứ giác. Chủ đề ghi theo tên bài. Trường kiểm tra cả định lí Thalès (Bài 15) thì ôn thêm đề cuối kì I. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 8 tập một, Bài 1–14: đa thức, hằng đẳng thức đáng nhớ và ứng dụng, tứ giác. Trường kiểm tra cả định lí Thalès (Bài 15) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Đơn thức", type: "mc", q: "Trong các đơn thức dưới đây, đơn thức nào là đơn thức thu gọn?",
         o: ["4x³yz²", "2x · 3xy", "x²y · xy", "−5xyx"],
@@ -1036,7 +1036,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-gk1-de2": {
-    note: "Giữa kì I (sách Kết nối tri thức, Toán 8 tập một, Bài 1–14): Chương I (Bài 1–5) đa thức; Chương II (Bài 6–9) hằng đẳng thức đáng nhớ và ứng dụng; Chương III (Bài 10–14) tứ giác. Chủ đề ghi theo tên bài. Trường kiểm tra cả định lí Thalès (Bài 15) thì ôn thêm đề cuối kì I. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 8 tập một, Bài 1–14: đa thức, hằng đẳng thức đáng nhớ và ứng dụng, tứ giác. Trường kiểm tra cả định lí Thalès (Bài 15) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Đơn thức", type: "mc", q: "Đơn thức −5x²y³ đồng dạng với đơn thức nào dưới đây?",
         o: ["7x²y³", "−5x³y²", "x²y³z", "5x²y"],
@@ -1112,7 +1112,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan8-gk1-ngau-nhien": {
-    note: "Toán 8 tập một, Bài 1–14. Trường kiểm tra cả định lí Thalès (Bài 15) thì ôn thêm đề cuối kì I. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 8 tập một, Bài 1–14. Trường kiểm tra cả định lí Thalès (Bài 15) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Đơn thức", type: "num", q: "Cộng ba đơn thức 3x²y, (−8)x²y và x²y, ta được một đơn thức. Đơn thức nhận được có hệ số bằng bao nhiêu?", ans: -4,
         x: "Ba đơn thức đồng dạng, nên cộng các hệ số và giữ nguyên phần biến: [3 + (−8) + 1]x²y = −4x²y. Hệ số là −4.", lv: 1 },

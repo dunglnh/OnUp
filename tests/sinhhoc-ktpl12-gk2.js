@@ -46,24 +46,24 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   DAU: phần đầu của lời dặn (sách, phạm vi); PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); SAU: câu lời dặn nhắc trường học
+   DAU: phần đầu của lời dặn (môn, phạm vi bài); PHAN: các phần của phạm vi (chia hết số câu của ma trận); SAU: câu lời dặn nhắc trường học
    khác phạm vi; CUOI: câu cuối của lời dặn; PHAM_VI: phạm vi của môn ghi ở gk2-l12; BAI: chủ đề theo tên bài của sách (số bài để chia phần,
    đối chiếu mục lục); RUT_GON: tên bài rút gọn cho vừa mã đề "Ôn chủ đề" (tối đa 80 kí tự) và tên đầy đủ trong mục lục. */
 const MON = [
   { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-12", ki: "sh",
-    DAU: "Sách Kết nối tri thức, Sinh học 12. Phạm vi giữa học kì II theo ma trận tra được: ",
+    DAU: "Sinh học 12, Bài 19–25 (trừ bài thực hành): ",
     PHAN: [["Chương 5 Bằng chứng và các học thuyết tiến hoá (Bài 19–22)", 19, 22], ["Chương 6 Môi trường và sinh thái học quần thể (Bài 23–25)", 23, 25]],
-    SAU: ["Bài 25 là bài thực hành nên không có câu riêng.", "Trường chỉ kiểm tra đến Bài 23, hoặc kiểm tra cả Bài 18 (Di truyền học quần thể), thì phụ huynh đối chiếu với đề cương của trường."],
-    CUOI: "Một số câu cần máy tính cầm tay. Có lời giải từng câu.", PHAM_VI: "Sinh học: Bài 19–24.",
+    SAU: ["Trường chỉ kiểm tra đến Bài 23, hoặc kiểm tra cả Bài 18 (Di truyền học quần thể), thì xem đề cương của trường."],
+    CUOI: "Một số câu cần máy tính cầm tay.", PHAM_VI: "Sinh học: Bài 19–24.",
     BAI: [["Các bằng chứng tiến hoá", 19], ["Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài", 20], ["Học thuyết tiến hoá tổng hợp hiện đại", 21],
       ["Tiến hoá lớn và quá trình phát sinh chủng loại", 22], ["Môi trường và các nhân tố sinh thái", 23], ["Sinh thái học quần thể", 24]],
     RUT_GON: {} },
   { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-12", ki: "kt",
-    DAU: "Sách Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần hai Giáo dục pháp luật. Phạm vi giữa học kì II: ",
+    DAU: "Giáo dục kinh tế và pháp luật 12, Bài 8–11: ",
     PHAN: [["Bài 8–9 (Quyền và nghĩa vụ của công dân về kinh doanh và nộp thuế; về sở hữu tài sản và tôn trọng tài sản của người khác)", 8, 9],
       ["Bài 10–11 (Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình; trong học tập)", 10, 11]],
-    SAU: ["Trường kiểm tra cả Bài 12–14 thì phụ huynh đối chiếu với đề cương của trường."],
-    CUOI: "Phần lớn là câu tình huống. Có lời giải từng câu.", PHAM_VI: "GDKT&PL: Bài 8–11.",
+    SAU: ["Phần lớn là câu tình huống.", "Trường kiểm tra cả Bài 12–14 thì ôn thêm đề cuối năm"],
+    CUOI: "xem đề cương của trường.", PHAM_VI: "GDKT&PL: Bài 8–11.",
     BAI: [["Quyền và nghĩa vụ của công dân về kinh doanh và nộp thuế", 8], ["Quyền và nghĩa vụ về sở hữu tài sản, tôn trọng tài sản người khác", 9],
       ["Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình", 10], ["Quyền và nghĩa vụ của công dân trong học tập", 11]],
     RUT_GON: { "Quyền và nghĩa vụ về sở hữu tài sản, tôn trọng tài sản người khác": "Quyền và nghĩa vụ của công dân về sở hữu tài sản và nghĩa vụ tôn trọng tài sản của người khác" } }
@@ -82,7 +82,7 @@ MON.forEach((m) => {
   { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
   Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
   m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
-  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, /.test(pool.note) && /mỗi lần rút 25 câu theo ma trận như hai đề cố định/.test(pool.note) && !/Sở GD&ĐT|đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
+  if (m.rieng.length) assert.ok(pool.note.startsWith(m.DAU.split(" (trừ")[0]) && !/Sở GD&ĐT|đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.title === m.ten + " 12 · Giữa kì II · Đề ngẫu nhiên" && pool.grade === 12 && pool.subject === m.ten, m.ma + ": tên, khối, môn của đề ngẫu nhiên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -540,9 +540,8 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì)
     const note = bank(id).note;
-    assert.ok(note.startsWith(m.DAU + m.PHAN[0][0]), id + ": lời dặn mở đầu bằng sách, phạm vi");
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     m.SAU.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung/.test(note), id + ": đề giữa kì không có câu về đề chung của Sở");
     assert.ok(note.endsWith(m.CUOI), id + ": lời dặn kết thúc bằng “" + m.CUOI + "”");
@@ -553,7 +552,6 @@ MON.forEach((m) => {
     const md = fs.readFileSync(readme, "utf8"), ml = Object.fromEntries([...md.matchAll(/Bài (\d+)[.:] ([^|*·]+?) \|/g)].map((x) => [+x[1], x[2].trim()]));
     m.BAI.forEach(([t, b]) => assert.equal(m.RUT_GON[t] || t, ml[b], m.ma + ": tên Bài " + b + " theo mục lục"));
     m.PHAN.forEach(([p]) => { const c = /^Chương (\d+) (.+) \(Bài/.exec(p); if (c) assert.ok(md.includes("Chương " + c[1] + ". " + c[2].toUpperCase()), m.ma + ": tên chương " + c[1] + " theo mục lục"); });
-    const ph = /Phần (hai|năm|sáu) ([^.]+)\. Phạm vi/.exec(m.DAU); if (ph) assert.ok(md.includes("Phần " + ph[1] + ": " + ph[2]), m.ma + ": tên phần theo mục lục");
     // bài thực hành (Bài 25 Sinh học) không ra chủ đề riêng
     Object.entries(ml).filter(([b, t]) => /^Thực hành/.test(t) && +b >= Math.min(...m.BAI.map((x) => x[1])) && +b <= Math.max(...m.PHAN.map((x) => x[2]))).forEach(([b]) => assert.ok(!m.BAI.some((x) => x[1] === +b), m.ma + ": bài thực hành " + b + " không ra chủ đề riêng"));
   }

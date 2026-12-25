@@ -21,7 +21,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      kĩ thuật là Biết; giải thích cơ chế, suy ra kết quả một bước, đọc hình, tính tần số allele là Hiểu; phép lai nhiều cặp gene,
      tính theo hoán vị gene, Hardy – Weinberg, xác suất ở người là Vận dụng. */
   "sinhhoc12-ck1-de1": {
-    note: "Sách Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học. Phạm vi cuối học kì I theo ma trận tra được: Chương 1 Di truyền phân tử (Bài 1–6) 7 câu; Chương 2 Di truyền nhiễm sắc thể (Bài 7–14) 14 câu; Chương 3 Mở rộng học thuyết di truyền nhiễm sắc thể (Bài 15–17) 2 câu; Chương 4 Di truyền quần thể (Bài 18) 2 câu; các bài thực hành không có câu riêng. Trường đã học sang Phần năm Tiến hoá (Bài 19) hoặc dừng trước Bài 18 thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Sinh học 12, Bài 1–18 (trừ bài thực hành): di truyền phân tử, di truyền nhiễm sắc thể (trọng tâm, Bài 7–14), mở rộng học thuyết di truyền nhiễm sắc thể, di truyền quần thể. Trường đã học sang phần Tiến hoá (Bài 19) hoặc dừng trước Bài 18 thì xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Một phân tử DNA có cả hai mạch chứa nucleotide đánh dấu phóng xạ được cho tái bản một lần trong môi trường chỉ có nucleotide không phóng xạ. Hai phân tử DNA con tạo ra có đặc điểm nào sau đây?",
         o: ["Mỗi phân tử con có một mạch mang dấu phóng xạ và một mạch không mang dấu.", "Một phân tử con mang dấu ở cả hai mạch, phân tử kia không mang dấu ở mạch nào.", "Cả hai phân tử con đều không còn mạch nào mang dấu phóng xạ.", "Mỗi mạch của cả hai phân tử con đều có đoạn mang dấu xen kẽ đoạn không mang dấu."],
@@ -101,7 +101,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-ck1-de2": {
-    note: "Sách Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học. Phạm vi cuối học kì I theo ma trận tra được: Chương 1 Di truyền phân tử (Bài 1–6) 7 câu; Chương 2 Di truyền nhiễm sắc thể (Bài 7–14) 14 câu; Chương 3 Mở rộng học thuyết di truyền nhiễm sắc thể (Bài 15–17) 2 câu; Chương 4 Di truyền quần thể (Bài 18) 2 câu; các bài thực hành không có câu riêng. Trường đã học sang Phần năm Tiến hoá (Bài 19) hoặc dừng trước Bài 18 thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Sinh học 12, Bài 1–18 (trừ bài thực hành): di truyền phân tử, di truyền nhiễm sắc thể (trọng tâm, Bài 7–14), mở rộng học thuyết di truyền nhiễm sắc thể, di truyền quần thể. Trường đã học sang phần Tiến hoá (Bài 19) hoặc dừng trước Bài 18 thì xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Trước khi DNA polymerase tổng hợp mạch mới, trên mạch khuôn cần có một đoạn RNA ngắn gọi là đoạn mồi. Đoạn mồi có vai trò",
         o: ["tạo đầu 3' để DNA polymerase gắn tiếp nucleotide", "tháo xoắn và tách hai mạch của phân tử DNA mẹ ra", "nối các đoạn Okazaki lại thành một mạch liền nhau", "báo hiệu vị trí kết thúc của mỗi đơn vị tái bản"],
@@ -192,7 +192,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      câu tự luận tự chấm (Đề 1) ở ô Vận dụng rút 1 câu của “Mở rộng học thuyết Mendel”. tests/sinhhoc-ktpl12-gk1.js tính lại mọi đáp án
      cần tính. */
   "sinhhoc12-gk1-de1": {
-    note: "Sách Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học. Phạm vi giữa học kì I: Chương 1 Di truyền phân tử (Bài 1–6) 17 câu; Chương 2 Di truyền nhiễm sắc thể (Bài 7–9) 8 câu; bài thực hành không có câu riêng. Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–12 thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Sinh học 12, Bài 1–9 (trừ bài thực hành): di truyền phân tử (trọng tâm, Bài 1–6), phần đầu di truyền nhiễm sắc thể (Bài 7–9). Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–12 thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Ở vi khuẩn, sự nhân đôi của phân tử DNA vùng nhân luôn khởi đầu tại một vị trí xác định. Vị trí đó được gọi là",
         o: ["điểm khởi đầu sao chép (Ori)", "vùng điều hoà chứa trình tự promoter", "đoạn RNA mồi bám trên mạch khuôn", "vùng đầu mút của phân tử DNA"],
@@ -272,7 +272,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-gk1-de2": {
-    note: "Sách Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học. Phạm vi giữa học kì I: Chương 1 Di truyền phân tử (Bài 1–6) 17 câu; Chương 2 Di truyền nhiễm sắc thể (Bài 7–9) 8 câu; bài thực hành không có câu riêng. Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–12 thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Sinh học 12, Bài 1–9 (trừ bài thực hành): di truyền phân tử (trọng tâm, Bài 1–6), phần đầu di truyền nhiễm sắc thể (Bài 7–9). Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–12 thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Phân tử DNA trong tế bào có chức năng nào sau đây?",
         o: ["Chứa, giữ gìn và truyền lại thông tin di truyền", "Vận chuyển amino acid tới ribosome để tổng hợp protein", "Xúc tác các phản ứng hoá học diễn ra trong tế bào", "Cấu tạo nên lớp màng bao bọc bên ngoài khối tế bào chất"],
@@ -369,7 +369,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, bằng chứng, nhân tố, giai đoạn là Biết; giải thích cơ chế, phân biệt, đọc hình, tính một
      bước là Hiểu; suy luận từ số liệu, tính nhiều bước, chọn cách kiểm chứng giả thuyết là Vận dụng. */
   "sinhhoc12-gk2-de1": {
-    note: "Sách Kết nối tri thức, Sinh học 12. Phạm vi giữa học kì II theo ma trận tra được: Chương 5 Bằng chứng và các học thuyết tiến hoá (Bài 19–22) 16 câu; Chương 6 Môi trường và sinh thái học quần thể (Bài 23–25) 9 câu; Bài 25 là bài thực hành nên không có câu riêng. Trường chỉ kiểm tra đến Bài 23, hoặc kiểm tra cả Bài 18 (Di truyền học quần thể), thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Sinh học 12, Bài 19–25 (trừ bài thực hành): bằng chứng và các học thuyết tiến hoá; môi trường và sinh thái học quần thể. Trường chỉ kiểm tra đến Bài 23, hoặc kiểm tra cả Bài 18 (Di truyền học quần thể), thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Các bằng chứng tiến hoá", type: "mc", q: "Bằng chứng nào sau đây cho thấy một cách trực tiếp các loài sinh vật đã từng sống và biến đổi qua các thời kì địa chất?",
         o: ["Di tích, dấu vết của sinh vật cổ còn giữ lại trong các lớp đá", "Protein của phần lớn các loài đều gồm khoảng 20 loại amino acid", "Chi trước của ếch và chi trước của thằn lằn có xương xếp cùng một kiểu", "Màng sinh chất và tế bào chất có ở tế bào của mọi loài sinh vật"],
@@ -458,7 +458,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-gk2-de2": {
-    note: "Sách Kết nối tri thức, Sinh học 12. Phạm vi giữa học kì II theo ma trận tra được: Chương 5 Bằng chứng và các học thuyết tiến hoá (Bài 19–22) 16 câu; Chương 6 Môi trường và sinh thái học quần thể (Bài 23–25) 9 câu; Bài 25 là bài thực hành nên không có câu riêng. Trường chỉ kiểm tra đến Bài 23, hoặc kiểm tra cả Bài 18 (Di truyền học quần thể), thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Sinh học 12, Bài 19–25 (trừ bài thực hành): bằng chứng và các học thuyết tiến hoá; môi trường và sinh thái học quần thể. Trường chỉ kiểm tra đến Bài 23, hoặc kiểm tra cả Bài 18 (Di truyền học quần thể), thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Các bằng chứng tiến hoá", type: "mc", q: "Trường hợp nào sau đây là ví dụ về cơ quan thoái hoá?",
         o: ["Cơ cử động vành tai ở người kém phát triển, gần như không còn tác dụng", "Gai của cây hoa hồng và gai của cây hoàng liên cùng giúp cây chống bị ăn", "Lá biến thành gai ở cây xương rồng giúp cây giảm thoát hơi nước", "Cánh của chim sẻ và cánh của bướm cùng giúp con vật bay được"],
@@ -567,7 +567,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức: nhận biết khái niệm, loại, ví dụ là Biết; giải thích, phân biệt, đọc hình một bước là Hiểu; đọc lưới thức ăn, tính
      nhiều bước, chọn biện pháp cho một tình huống là Vận dụng. */
   "sinhhoc12-ck2-de1": {
-    note: "Sách Kết nối tri thức, Sinh học 12. Phạm vi cuối năm học: Chương 6–8 (Bài 23–35), trọng tâm Chương 7–8. Chương 6 Môi trường và sinh thái học quần thể (Bài 23–25; ôn) 5 câu; Chương 7 Sinh thái học quần xã (Bài 26–32) 16 câu; Chương 8 Sinh thái học phục hồi, bảo tồn và phát triển bền vững (Bài 33–35) 4 câu. Bài 25, 27, 32 là bài thực hành, Bài 35 là bài dự án nên không có câu riêng. Trường kiểm tra cả Phần năm Tiến hoá (Bài 19–22) thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ôn môi trường và sinh thái học quần thể; trọng tâm sinh thái học quần xã (Bài 26–32), phục hồi hệ sinh thái, bảo tồn, phát triển bền vững (Bài 33–35). Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Môi trường và các nhân tố sinh thái", type: "mc", q: "Nhóm sinh vật nào sau đây gồm toàn sinh vật biến nhiệt?",
         o: ["Thằn lằn, cá rô, giun đất", "Thằn lằn, chim sẻ, cá rô", "Cá rô, dơi, giun đất", "Chuột đồng, thằn lằn, giun đất"],
@@ -656,7 +656,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-ck2-de2": {
-    note: "Sách Kết nối tri thức, Sinh học 12. Phạm vi cuối năm học: Chương 6–8 (Bài 23–35), trọng tâm Chương 7–8. Chương 6 Môi trường và sinh thái học quần thể (Bài 23–25; ôn) 5 câu; Chương 7 Sinh thái học quần xã (Bài 26–32) 16 câu; Chương 8 Sinh thái học phục hồi, bảo tồn và phát triển bền vững (Bài 33–35) 4 câu. Bài 25, 27, 32 là bài thực hành, Bài 35 là bài dự án nên không có câu riêng. Trường kiểm tra cả Phần năm Tiến hoá (Bài 19–22) thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ôn môi trường và sinh thái học quần thể; trọng tâm sinh thái học quần xã (Bài 26–32), phục hồi hệ sinh thái, bảo tồn, phát triển bền vững (Bài 33–35). Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Môi trường và các nhân tố sinh thái", type: "mc", q: "Nhóm cây nào sau đây gồm toàn cây ưa bóng?",
         o: ["Lá lốt, vạn niên thanh, trầu không", "Lúa, ngô, thanh long", "Phi lao, bạch đàn, cây hoa hướng dương", "Xương rồng, cây thông, cỏ tranh"],
@@ -753,7 +753,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      12 (đề “Ôn chủ đề” rút chung câu của các kho đó), trong mỗi phần theo thứ tự bài của sách; câu lớp 11 ghi “Lớp 11 · ” và tên chương
      của sách. Câu tự soạn, không dùng bối cảnh, số liệu của ví dụ, bài tập, thí nghiệm trong sách; đáp án tính lại bằng tests/sinhhoc12-tn.js. */
   "sinhhoc12-tn-de1": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Trong phân tử DNA mạch kép, nucleotide loại A ở mạch này luôn kết cặp với nucleotide loại nào ở mạch kia, bằng bao nhiêu liên kết hydrogen?",
         o: ["Loại T, bằng 2 liên kết hydrogen", "Loại T, bằng 3 liên kết hydrogen", "Loại G, bằng 3 liên kết hydrogen", "Loại U, bằng 2 liên kết hydrogen"],
@@ -837,7 +837,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de2": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Gene, hệ gene và quá trình truyền đạt thông tin di truyền", type: "mc", q: "Vật chất di truyền của virus HIV là RNA. Sau khi virus xâm nhập tế bào bạch cầu của người, RNA của virus làm khuôn cho việc tổng hợp DNA. Quá trình tổng hợp DNA từ khuôn RNA như vậy được gọi là",
         o: ["phiên mã ngược", "tái bản DNA", "phiên mã", "dịch mã"],
@@ -920,7 +920,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de3": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Trong tái bản DNA, một mạch mới được tổng hợp gián đoạn thành nhiều đoạn ngắn (đoạn Okazaki). Enzyme nối các đoạn ngắn này thành mạch liền là",
         o: ["ligase", "DNA polymerase", "RNA polymerase", "helicase"],
@@ -1008,7 +1008,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de4": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Ở sinh vật nhân thực, quá trình tái bản bắt đầu cùng lúc tại nhiều vị trí trên một phân tử DNA. Đặc điểm này giúp",
         o: ["rút ngắn thời gian tái bản toàn bộ phân tử DNA", "tăng số phân tử DNA con tạo ra sau mỗi lần tái bản", "giảm số đoạn Okazaki cần được tổng hợp", "tránh hoàn toàn các sai sót khi tái bản"],
@@ -1096,7 +1096,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de5": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Phân tử DNA gồm hai mạch polynucleotide liên kết với nhau theo nguyên tắc bổ sung. Chiều của hai mạch này được sắp xếp như thế nào?",
         o: ["Ngược chiều nhau: đầu 5' của mạch này nằm đối diện đầu 3' của mạch kia", "Cùng chiều nhau: đầu 5' của hai mạch nằm ở cùng một phía", "Không có chiều xác định vì hai đầu của mỗi mạch giống hệt nhau", "Lúc cùng chiều, lúc ngược chiều, tuỳ từng đoạn của phân tử"],
@@ -1184,7 +1184,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de6": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Gene, hệ gene và quá trình truyền đạt thông tin di truyền", type: "mc", q: "Trong tế bào, loại RNA nào sau đây kết hợp với protein tạo nên ribosome, nơi diễn ra quá trình dịch mã?",
         o: ["rRNA", "mRNA", "tRNA", "Cả mRNA và tRNA"],
@@ -1271,7 +1271,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de7": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "Gene, hệ gene và quá trình truyền đạt thông tin di truyền", type: "mc", q: "Trong tế bào, trên một phân tử mRNA thường có nhiều ribosome cùng tham gia dịch mã (polyribosome). Hiện tượng này giúp tế bào",
         o: ["tạo được nhiều phân tử protein cùng loại trong thời gian ngắn", "tổng hợp được nhiều loại protein khác nhau từ một mRNA", "nhân đôi phân tử mRNA trước khi dịch mã", "rút ngắn chiều dài của chuỗi polypeptide được tạo ra"],
@@ -1359,7 +1359,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-tn-de8": {
-    note: "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy. Phạm vi: chương trình THPT, chủ yếu Sinh học 12 (sách Kết nối tri thức, cả năm học). Như đề tham khảo năm 2025 và đề chính thức năm 2026 (khoảng 85% số lệnh hỏi thuộc lớp 12, 15% thuộc lớp 11, không có câu lớp 10), đề có 25 câu Sinh học 12 và 3 câu Sinh học 11 (6 trong 40 lệnh hỏi). Đề có 28 câu, làm trong 50 phút: Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm), Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm), Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm). App chấm tự động cả ba phần như đề thật: ở Phần II, đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm; ở Phần III, bạn ghi đáp số (không quá 4 kí tự), câu nào dặn làm tròn thì làm tròn đúng như dặn. Đề không có câu tự chấm, nên điểm lưu ở mục Kết quả là điểm của cả đề.",
+    note: "Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), Phần III 6 câu trả lời ngắn (1,5 điểm). Phạm vi chủ yếu là Sinh học 12, có 3 câu Sinh học 11. Phần III ghi đáp số không quá 4 kí tự, làm tròn đúng như câu hỏi dặn.",
     questions: [
       { part: "Phần I. Trắc nghiệm nhiều lựa chọn", topic: "DNA và cơ chế tái bản DNA", type: "mc", q: "Nhờ nguyên tắc bổ sung trong quá trình tái bản, hai DNA con được tổng hợp từ một DNA mẹ",
         o: ["có trình tự nucleotide giống hệt DNA mẹ", "có trình tự nucleotide bổ sung với nhau", "mang một nửa số gene của DNA mẹ", "đều dài gấp đôi phân tử DNA mẹ"],
@@ -1446,7 +1446,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-gk2-ngau-nhien": {
-    note: "Sách Kết nối tri thức, Sinh học 12. Giữa học kì II (Chương 5 Bài 19–22, Chương 6 Bài 23–25): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường học khác phạm vi thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Có lời giải từng câu.",
+    note: "Sinh học 12, Bài 19–25 (Chương 5, Chương 6). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Các bằng chứng tiến hoá", type: "mc", q: "Chuột nhắt có cổ rất ngắn, lạc đà có cổ dài, nhưng cả hai đều có 7 đốt sống cổ như phần lớn động vật có vú. Vì sao lại có sự giống nhau này?",
         o: ["Cả hai cùng thừa hưởng đặc điểm ấy từ những loài thú cổ xưa", "Cổ dài hay ngắn đều cần đúng 7 đốt thì mới cử động được", "Lạc đà và chuột nhắt luôn sống trong cùng một môi trường", "Mỗi loài tự tạo ra đúng 7 đốt sống cổ để thích nghi với nơi sống"],
@@ -1457,7 +1457,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "sinhhoc12-ck2-ngau-nhien": {
-    note: "Sách Kết nối tri thức, Sinh học 12. Cuối năm học (Chương 6–8, Bài 23–35, trọng tâm Chương 7–8): mỗi lần rút 25 câu theo ma trận như hai đề cố định. Trường kiểm tra cả Phần năm Tiến hoá thì ôn thêm các đề giữa kì II. Một số câu cần máy tính cầm tay. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Sinh học 12, Bài 23–35, trọng tâm Chương 7–8. Trường kiểm tra cả phần Tiến hoá thì ôn thêm đề giữa kì II; một số câu cần máy tính cầm tay. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.",
     questions: [
       { topic: "Hệ sinh thái", type: "mc", q: "Các thành phần không sống của một hệ sinh thái được chia thành ba nhóm: khí hậu, chất vô cơ, chất hữu cơ. Yếu tố nào sau đây thuộc nhóm khí hậu?",
         o: ["Lượng mưa hằng năm", "Muối khoáng tan trong nước", "Xác sinh vật, lá cây rụng", "Khí carbon dioxide (CO₂)"],

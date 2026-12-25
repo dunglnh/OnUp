@@ -9,7 +9,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nhựa, gỗ, cao su, thuỷ tinh). Hình (mạch điện, hoa cắt dọc, hai hoa đơn tính, vòng đời của tằm) đọc lại bằng code; bảng hỗn hợp
      hay dung dịch, biến đổi hoá học hay không, vật dẫn điện hay cách điện, giai đoạn vòng đời: tests/khoahoc5-ck1.js. */
   "khoahoc5-ck1-de1": {
-    note: "Học kì I (Bài 1–17, sách Kết nối tri thức): Chất (đất, ô nhiễm và xói mòn đất, hỗn hợp và dung dịch, trạng thái của chất, sự biến đổi hoá học), Năng lượng (vai trò của năng lượng, năng lượng điện, mạch điện, chất đốt, năng lượng mặt trời, gió, nước chảy), Thực vật và động vật (sinh sản, sự phát triển của cây con, vòng đời của động vật). 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường chưa học hết chủ đề Thực vật và động vật thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Khoa học 5, Bài 1–17: Chất (đất, hỗn hợp và dung dịch, sự biến đổi của chất), Năng lượng (năng lượng điện, chất đốt, năng lượng mặt trời, gió, nước chảy), Thực vật và động vật (sinh sản, sự phát triển, vòng đời). Trường chưa học hết chủ đề Thực vật và động vật thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Thành phần và vai trò của đất", type: "mc", q: "Mùn trong đất được tạo thành chủ yếu từ:", o: ["Xác cây, xác con vật phân huỷ", "Cát mịn do gió thổi từ biển vào", "Hạt cát nhỏ trộn lẫn với hạt sét", "Phân bón hoá học rắc lên mặt ruộng"], x: "Lá rụng, rễ cây, xác các con vật bị những sinh vật nhỏ trong đất phân huỷ dần, tạo thành mùn.", lv: 1 },
       { topic: "Thành phần và vai trò của đất", type: "tf4", q: "Ngân nhổ một khóm cỏ dại ở bãi đất ven đường, thấy rễ cỏ dài, bám đầy đất ẩm. Mỗi ý sau đúng hay sai?", o: ["Đất giúp khóm cỏ đứng vững.", "Trong đất có không khí giúp rễ cỏ sống được.", "Đất bám ở rễ cỏ có chứa nước.", "Đặt khóm cỏ lên mặt đá khô, cỏ vẫn xanh tốt lâu dài."], a: [true,  true,  true,  false], x: "Đất giữ cho cây đứng vững; trong đất có nước, chất khoáng, không khí nuôi rễ cây. Rời khỏi đất, rễ không lấy được nước, chất khoáng nên cỏ sẽ héo.", lv: 2 },
@@ -43,7 +43,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khoahoc5-ck1-de2": {
-    note: "Học kì I (Bài 1–17, sách Kết nối tri thức): Chất (đất, ô nhiễm và xói mòn đất, hỗn hợp và dung dịch, trạng thái của chất, sự biến đổi hoá học), Năng lượng (vai trò của năng lượng, năng lượng điện, mạch điện, chất đốt, năng lượng mặt trời, gió, nước chảy), Thực vật và động vật (sinh sản, sự phát triển của cây con, vòng đời của động vật). 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường chưa học hết chủ đề Thực vật và động vật thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Khoa học 5, Bài 1–17: Chất (đất, hỗn hợp và dung dịch, sự biến đổi của chất), Năng lượng (năng lượng điện, chất đốt, năng lượng mặt trời, gió, nước chảy), Thực vật và động vật (sinh sản, sự phát triển, vòng đời). Trường chưa học hết chủ đề Thực vật và động vật thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Thành phần và vai trò của đất", type: "mc", q: "Đất trồng được hình thành như thế nào?", o: ["Đá bị phá vỡ, vụn dần qua thời gian rất dài", "Người ta trộn cát với nước rồi phơi khô", "Người ta nghiền nhỏ gạch, ngói cũ", "Nước mưa đọng lại lâu ngày rồi hoá thành đất"], x: "Nắng, mưa, gió… làm đá nứt vỡ, vụn dần qua thời gian rất dài, tạo thành đất.", lv: 1 },
       { topic: "Thành phần và vai trò của đất", type: "mc", q: "Duy trồng rau cải vào hai chậu giống nhau, tưới nước như nhau và để cùng một chỗ. Chậu A đựng đất trộn phân hữu cơ hoai mục, chậu B đựng đất cát bạc màu. Ba tuần sau, rau ở chậu A xanh tốt hơn hẳn. Vì sao?", o: ["Đất chậu A có nhiều chất dinh dưỡng hơn", "Đất chậu A có nhiều hạt cát to hơn hẳn", "Rễ rau ở chậu B mọc dài nhanh hơn", "Đất chậu B giữ được nhiều mùn hơn"], x: "Hai chậu chỉ khác nhau ở đất. Phân hữu cơ hoai mục làm đất giàu chất dinh dưỡng cho rau; đất cát bạc màu nghèo chất dinh dưỡng.", lv: 2 },
@@ -78,7 +78,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Câu riêng của đề ngẫu nhiên Khoa học 5 cuối kì I: mỗi ô (chủ đề, mức) có rút thêm một câu, cùng 50 câu của hai đề cố định ở trên
      thành kho 75 câu. */
   "khoahoc5-ck1-ngau-nhien": {
-    note: "Học kì I (Bài 1–17, sách Kết nối tri thức). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường chưa học hết chủ đề Thực vật và động vật thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Khoa học 5, Bài 1–17. Trường chưa học hết chủ đề Thực vật và động vật thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Thành phần và vai trò của đất", type: "mc", q: "Người ta chia đất thành đất cát, đất thịt, đất sét là dựa vào:", o: ["Tỉ lệ hạt cát, hạt sét có trong đất", "Màu lá của những cây cối mọc trên đất", "Số giun đất sống trong một luống rau", "Đất nằm ở gần biển hay ở xa biển"], x: "Đất có nhiều hạt cát gọi là đất cát, có nhiều hạt sét gọi là đất sét; đất thịt có hạt cát, hạt sét ở mức vừa phải.", lv: 1 },
       { topic: "Thành phần và vai trò của đất", type: "mc", q: "Sau những trận mưa lớn, đất quanh gốc cây cam nhà Kiên bị nén chặt. Bố Kiên xới nhẹ cho đất tơi xốp. Việc làm này giúp:", o: ["Đất có thêm không khí, rễ cây dễ phát triển", "Cây cam ra thêm thật nhiều hoa ngay trong hôm đó", "Đất không còn giữ lại được chút nước nào", "Lá cam không còn bị sâu đục, cắn phá"], x: "Đất tơi xốp có nhiều khe hở chứa không khí; rễ cây dễ len lỏi, lớn lên và hút nước, chất khoáng.", lv: 2 },
@@ -118,7 +118,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      người, sơ đồ các giai đoạn phát triển) đọc lại bằng code; bảng giai đoạn và độ tuổi, vi khuẩn có ích hay gây bệnh, bệnh và đường lây,
      nhiệt độ ủ: tests/khoahoc5-ck2.js. */
   "khoahoc5-ck2-de1": {
-    note: "Học kì II (Bài 18–29, sách Kết nối tri thức): Vi khuẩn (vi khuẩn xung quanh chúng ta, vi khuẩn có ích trong chế biến thực phẩm, vi khuẩn gây bệnh và cách phòng tránh), Con người và sức khoẻ (sự hình thành cơ thể người, các giai đoạn phát triển, nam và nữ, chăm sóc sức khoẻ tuổi dậy thì, phòng tránh bị xâm hại), Sinh vật và môi trường (chức năng của môi trường, tác động của con người và bảo vệ môi trường). 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường kiểm tra cả năm học thì ôn thêm đề Khoa học 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Khoa học 5, Bài 18–29: Vi khuẩn (có ích, gây bệnh), Con người và sức khoẻ (sự hình thành cơ thể, các giai đoạn phát triển, tuổi dậy thì, phòng tránh bị xâm hại), Sinh vật và môi trường. Trường kiểm tra cả năm học thì ôn thêm đề Khoa học 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Vi khuẩn xung quanh chúng ta", type: "mc", q: "Câu nào dưới đây nói đúng về kích thước của vi khuẩn?",
         o: ["Rất nhỏ, mắt thường không nhìn thấy được", "To bằng hạt gạo, nhìn kĩ là thấy", "To bằng con kiến, soi đèn là thấy rõ", "Chỉ nhỏ hơn hạt cát một chút"],
@@ -200,7 +200,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khoahoc5-ck2-de2": {
-    note: "Học kì II (Bài 18–29, sách Kết nối tri thức): Vi khuẩn (vi khuẩn xung quanh chúng ta, vi khuẩn có ích trong chế biến thực phẩm, vi khuẩn gây bệnh và cách phòng tránh), Con người và sức khoẻ (sự hình thành cơ thể người, các giai đoạn phát triển, nam và nữ, chăm sóc sức khoẻ tuổi dậy thì, phòng tránh bị xâm hại), Sinh vật và môi trường (chức năng của môi trường, tác động của con người và bảo vệ môi trường). 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường kiểm tra cả năm học thì ôn thêm đề Khoa học 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Khoa học 5, Bài 18–29: Vi khuẩn (có ích, gây bệnh), Con người và sức khoẻ (sự hình thành cơ thể, các giai đoạn phát triển, tuổi dậy thì, phòng tránh bị xâm hại), Sinh vật và môi trường. Trường kiểm tra cả năm học thì ôn thêm đề Khoa học 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Vi khuẩn xung quanh chúng ta", type: "mc", q: "Vi khuẩn có thể sống ở những nơi nào?",
         o: ["Ở khắp nơi, cả trên đồ dùng hằng ngày", "Chỉ ở trong rác thải và cống rãnh", "Trên người đang ốm, không có ở người khoẻ", "Trong nước ao hồ, không có trong không khí"],
@@ -283,7 +283,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khoahoc5-ck2-ngau-nhien": {
-    note: "Học kì II (Bài 18–29, sách Kết nối tri thức). Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Trường kiểm tra cả năm học thì ôn thêm đề Khoa học 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Khoa học 5, Bài 18–29. Trường kiểm tra cả năm học thì ôn thêm đề Khoa học 5 cuối kì I; trường dạy theo thứ tự khác thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
       { topic: "Vi khuẩn xung quanh chúng ta", type: "fill", q: "Muốn quan sát vi khuẩn, các nhà khoa học phải dùng kính ___ có độ phóng đại lớn, phóng to vật lên hàng nghìn lần.", ans: ["hiển vi"],
         x: "Kính hiển vi phóng to vật lên hàng nghìn lần, giúp các nhà khoa học quan sát, chụp ảnh và nghiên cứu vi khuẩn.", lv: 1 },

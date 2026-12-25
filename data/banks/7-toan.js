@@ -6,7 +6,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      cố định và hai câu riêng. Câu tự soạn; đáp án tính lại, hình đọc lại bằng tests/toan7-ck1.js. Góc ở giao điểm của hai đường thẳng
      với một cát tuyến đánh số như Hình 3.18 của sách: 1 dưới phải, 2 dưới trái, 3 trên trái, 4 trên phải. */
   "toan7-ck1-de1": {
-    note: "Học kì I (sách Kết nối tri thức, Toán 7 tập một, Bài 1–19): Chương I (Bài 1–4) số hữu tỉ; Chương II (Bài 5–7) số thực; Chương III (Bài 8–11) góc, đường thẳng song song; Chương IV (Bài 12–16) tam giác bằng nhau; Chương V (Bài 17–19) thu thập, biểu diễn dữ liệu. Chủ đề ghi theo tên bài; Bài 5, Bài 13 ghi gọn. Trường dạy Chương V ở học kì II thì bỏ qua các câu về dữ liệu, biểu đồ. Câu tự luận chứng minh hai tam giác bằng nhau: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 7 tập một, Bài 1–19: số hữu tỉ, số thực; góc và đường thẳng song song; tam giác bằng nhau; thu thập và biểu diễn dữ liệu. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",
     questions: [
       { topic: "Tập hợp các số hữu tỉ", type: "tf4", q: "Mỗi ý sau về số hữu tỉ đúng hay sai?", o: ["−1,6 = −8/5","Số đối của −0,7 là −7/10","Số 0 là số hữu tỉ dương","−9/3 vừa là số hữu tỉ, vừa là số nguyên"], a: [true,false,false,true],
         x: "−1,6 = −16/10 = −8/5: đúng. Số đối của −0,7 là 0,7 = 7/10, không phải −7/10. Số 0 không lớn hơn 0 nên không phải số hữu tỉ dương. −9/3 = −3 là số nguyên, cũng là số hữu tỉ: đúng.", lv: 1 },
@@ -68,7 +68,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ],
   },
   "toan7-ck1-de2": {
-    note: "Học kì I (sách Kết nối tri thức, Toán 7 tập một, Bài 1–19): Chương I (Bài 1–4) số hữu tỉ; Chương II (Bài 5–7) số thực; Chương III (Bài 8–11) góc, đường thẳng song song; Chương IV (Bài 12–16) tam giác bằng nhau; Chương V (Bài 17–19) thu thập, biểu diễn dữ liệu. Chủ đề ghi theo tên bài; Bài 5, Bài 13 ghi gọn. Trường dạy Chương V ở học kì II thì bỏ qua các câu về dữ liệu, biểu đồ. Câu tự luận chứng minh hai tam giác bằng nhau: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 7 tập một, Bài 1–19: số hữu tỉ, số thực; góc và đường thẳng song song; tam giác bằng nhau; thu thập và biểu diễn dữ liệu. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",
     questions: [
       { topic: "Tập hợp các số hữu tỉ", type: "mc", q: "Trên trục số trong hình vẽ, mỗi đoạn thẳng đơn vị được chia thành 3 phần bằng nhau. Điểm A ứng với số hữu tỉ nào?", o: ["−5/3","−4/3","5/3","−2/3"],
         svg: '<svg viewBox="0 0 320 110" width="320"><title>Trục số, mỗi đơn vị chia 3 phần, điểm A</title><line x1="20" y1="70" x2="302" y2="70" stroke-width="1.5"/><polyline points="296,65 303,70 296,75" fill="none" stroke-width="1.5"/><line x1="34" y1="63" x2="34" y2="77" stroke-width="1.5"/><text x="34" y="97.8" text-anchor="middle" font-size="15">−2</text><line x1="55" y1="66" x2="55" y2="74" stroke-width="1"/><line x1="76" y1="66" x2="76" y2="74" stroke-width="1"/><line x1="97" y1="63" x2="97" y2="77" stroke-width="1.5"/><text x="97" y="97.8" text-anchor="middle" font-size="15">−1</text><line x1="118" y1="66" x2="118" y2="74" stroke-width="1"/><line x1="139" y1="66" x2="139" y2="74" stroke-width="1"/><line x1="160" y1="63" x2="160" y2="77" stroke-width="1.5"/><text x="160" y="97.8" text-anchor="middle" font-size="15">0</text><line x1="181" y1="66" x2="181" y2="74" stroke-width="1"/><line x1="202" y1="66" x2="202" y2="74" stroke-width="1"/><line x1="223" y1="63" x2="223" y2="77" stroke-width="1.5"/><text x="223" y="97.8" text-anchor="middle" font-size="15">1</text><line x1="244" y1="66" x2="244" y2="74" stroke-width="1"/><line x1="265" y1="66" x2="265" y2="74" stroke-width="1"/><line x1="286" y1="63" x2="286" y2="77" stroke-width="1.5"/><text x="286" y="97.8" text-anchor="middle" font-size="15">2</text><circle cx="55" cy="70" r="3.5" fill="ink" stroke="none"/><text x="55" y="53.8" text-anchor="middle" font-weight="700">A</text></svg>',
@@ -131,7 +131,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ],
   },
   "toan7-ck1-ngau-nhien": {
-    note: "Toán 7 tập một, Bài 1–19. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó. Câu tự luận chứng minh: tự chấm theo thang.",
+    note: "Toán 7 tập một, Bài 1–19. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",
     questions: [
       { topic: "Tập hợp các số hữu tỉ", type: "mc", q: "Số đối của số hữu tỉ −5/8 là", o: ["5/8","−5/8","8/5","−8/5"],
         x: "Số đối của −5/8 là số cộng với −5/8 được 0. Vì −5/8 + 5/8 = 0 nên số đối của −5/8 là 5/8.", lv: 1 },
@@ -253,7 +253,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ở mỗi đề cố định, câu riêng thêm vào để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự soạn; đáp án tính lại bằng
      tests/toan7-gk2.js. Không có hình: bảng giá trị của hai đại lượng viết bằng chữ, tam giác cho bằng số đo. */
   "toan7-gk2-de1": {
-    note: "Giữa kì II (sách Kết nối tri thức, Toán 7 tập hai): Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ; Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; Bài 31–34 của Chương IX (quan hệ giữa các yếu tố trong một tam giác), vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34 ghi gọn. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII (biến cố, xác suất) hay Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 7 tập hai, Bài 20–28 và Bài 31–34: tỉ lệ thức, đại lượng tỉ lệ; biểu thức đại số, đa thức một biến; quan hệ giữa các yếu tố trong một tam giác. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII (biến cố, xác suất) hay Bài 35 thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "mc", q: "Từ đẳng thức 3 · 28 = 7 · 12, ta lập được tỉ lệ thức nào dưới đây?",
         o: ["3/7 = 12/28", "3/12 = 28/7", "7/3 = 12/28", "3/28 = 7/12"],
@@ -325,7 +325,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-gk2-de2": {
-    note: "Giữa kì II (sách Kết nối tri thức, Toán 7 tập hai): Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ; Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; Bài 31–34 của Chương IX (quan hệ giữa các yếu tố trong một tam giác), vì nhiều trường dạy song song đại số và hình học. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34 ghi gọn. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII (biến cố, xác suất) hay Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 7 tập hai, Bài 20–28 và Bài 31–34: tỉ lệ thức, đại lượng tỉ lệ; biểu thức đại số, đa thức một biến; quan hệ giữa các yếu tố trong một tam giác. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII (biến cố, xác suất) hay Bài 35 thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "mc", q: "Cặp tỉ số nào dưới đây lập thành một tỉ lệ thức?",
         o: ["1,2 : 3 và 2 : 5", "4 : 9 và 2 : 3", "0,5 : 2 và 3 : 4", "6 : 8 và 9 : 15"],
@@ -399,7 +399,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-gk2-ngau-nhien": {
-    note: "Toán 7 tập hai, Bài 20–28 và Bài 31–34. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII hay Bài 35 thì ôn thêm trong sách. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 7 tập hai, Bài 20–28 và Bài 31–34. Trường chưa học Chương IX thì bỏ qua các câu về tam giác; trường đã học Chương VIII hay Bài 35 thì ôn thêm đề cuối năm.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "mc", q: "Cho a/3 = b/4 (các tỉ số đều có nghĩa). Tỉ số nào dưới đây bằng (a + b)/7?",
         o: ["a/3", "a/4", "b/7", "(a − b)/7"],
@@ -572,7 +572,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Bài 31–34 mang đúng chữ chủ đề của kho giữa kì II. Câu tự soạn; đáp án tính lại, hình đọc lại bằng tests/toan7-ck2.js. Hình hộp,
      hình lăng trụ vẽ theo phép chiếu xiên: cạnh chạy vào trong vẽ bằng nửa độ dài, theo hướng (0,8; −0,6). */
   "toan7-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Toán 7 tập hai, Bài 20–37): ôn Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ và Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; trọng tâm Chương VIII (Bài 29–30) biến cố, xác suất, Chương IX (Bài 31–35) quan hệ giữa các yếu tố trong một tam giác và Chương X (Bài 36–37) hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34, Bài 35 ghi gọn. Trường không kiểm tra Chương X thì bỏ qua các câu về hình khối. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 7 tập hai, Bài 20–37: ôn tỉ lệ thức, đại lượng tỉ lệ, biểu thức đại số, đa thức một biến; trọng tâm biến cố, xác suất, quan hệ giữa các yếu tố trong một tam giác, hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng (Bài 29–37). Trường không kiểm tra Chương X thì bỏ qua các câu về hình khối.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "num", q: "Tìm x, biết (x + 2)/5 = (x − 1)/2.", ans: 3,
         x: "Từ tỉ lệ thức suy ra 2(x + 2) = 5(x − 1) (tích chéo bằng nhau), tức là 2x + 4 = 5x − 5. Do đó 3x = 9 và x = 3.", lv: 2 },
@@ -649,7 +649,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Toán 7 tập hai, Bài 20–37): ôn Chương VI (Bài 20–23) tỉ lệ thức, đại lượng tỉ lệ và Chương VII (Bài 24–28) biểu thức đại số, đa thức một biến; trọng tâm Chương VIII (Bài 29–30) biến cố, xác suất, Chương IX (Bài 31–35) quan hệ giữa các yếu tố trong một tam giác và Chương X (Bài 36–37) hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng. Chủ đề ghi theo tên bài; Bài 20 và 21, Bài 27 và 28 gộp làm một chủ đề, Bài 34, Bài 35 ghi gọn. Trường không kiểm tra Chương X thì bỏ qua các câu về hình khối. Câu tự luận: tự chấm theo thang. Có lời giải từng câu.",
+    note: "Toán 7 tập hai, Bài 20–37: ôn tỉ lệ thức, đại lượng tỉ lệ, biểu thức đại số, đa thức một biến; trọng tâm biến cố, xác suất, quan hệ giữa các yếu tố trong một tam giác, hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng (Bài 29–37). Trường không kiểm tra Chương X thì bỏ qua các câu về hình khối.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "tf4", q: "Cho ba số x, y, z thoả mãn x/4 = y/6 = z/9 và x + y + z = 38. Mỗi ý dưới đây đúng hay sai?",
         o: ["x = 6", "y = 12", "z − y = 6", "x + z = 24"],
@@ -724,7 +724,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-ck2-ngau-nhien": {
-    note: "Toán 7 tập hai, Bài 20–37; trọng tâm Bài 29–37. Trường không kiểm tra Chương X thì bỏ qua các câu về hình khối. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 7 tập hai, Bài 20–37; trọng tâm Bài 29–37. Trường không kiểm tra Chương X thì bỏ qua các câu về hình khối.",
     questions: [
       { topic: "Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", type: "num", q: "Tìm hai số x, y, biết 3x = 5y và x − y = 10. Giá trị của x bằng bao nhiêu?", ans: 25,
         x: "Từ 3x = 5y suy ra x/5 = y/3. Theo tính chất của dãy tỉ số bằng nhau: x/5 = y/3 = (x − y)/(5 − 3) = 10/2 = 5. Do đó x = 5 · 5 = 25.", lv: 2 },
@@ -877,7 +877,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (đề “Ôn chủ đề” rút chung câu hai kho); mỗi ô (chủ đề, mức) có một câu ở mỗi đề cố định và hai câu riêng. Câu tự soạn; đáp án tính lại,
      hình đọc lại bằng tests/toan7-gk1.js. Góc ở giao điểm của một đường thẳng với cát tuyến đánh số như Hình 3.18 của sách. */
   "toan7-gk1-de1": {
-    note: "Giữa kì I (sách Kết nối tri thức, Toán 7 tập một, Bài 1–11): Chương I (Bài 1–4) số hữu tỉ; Chương II (Bài 5–7) số thực; Chương III (Bài 8–11) góc và đường thẳng song song, định lí. Chủ đề ghi theo tên bài; Bài 5 ghi gọn. Trường kiểm tra cả Bài 12 (tổng ba góc trong tam giác) thì ôn thêm đề cuối kì I. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 7 tập một, Bài 1–11: số hữu tỉ, số thực; góc và đường thẳng song song, định lí. Trường kiểm tra cả Bài 12 (tổng ba góc trong tam giác) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tập hợp các số hữu tỉ", type: "mc", q: "Trong bốn cách viết sau, cách viết nào đúng?",
         o: ["−4/7 ∈ ℚ", "−3 ∈ ℕ", "1,5 ∉ ℚ", "0 ∉ ℤ"],
@@ -956,7 +956,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-gk1-de2": {
-    note: "Giữa kì I (sách Kết nối tri thức, Toán 7 tập một, Bài 1–11): Chương I (Bài 1–4) số hữu tỉ; Chương II (Bài 5–7) số thực; Chương III (Bài 8–11) góc và đường thẳng song song, định lí. Chủ đề ghi theo tên bài; Bài 5 ghi gọn. Trường kiểm tra cả Bài 12 (tổng ba góc trong tam giác) thì ôn thêm đề cuối kì I. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 7 tập một, Bài 1–11: số hữu tỉ, số thực; góc và đường thẳng song song, định lí. Trường kiểm tra cả Bài 12 (tổng ba góc trong tam giác) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tập hợp các số hữu tỉ", type: "mc", q: "Hình vẽ là một trục số, đoạn từ 0 đến 1 được chia thành 4 phần bằng nhau. Điểm nào trên hình biểu diễn số −5/4?",
         o: ["Điểm B", "Điểm A", "Điểm C", "Điểm D"],
@@ -1040,7 +1040,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan7-gk1-ngau-nhien": {
-    note: "Toán 7 tập một, Bài 1–11. Trường kiểm tra cả Bài 12 (tổng ba góc trong tam giác) thì ôn thêm đề cuối kì I. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 7 tập một, Bài 1–11. Trường kiểm tra cả Bài 12 (tổng ba góc trong tam giác) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Tập hợp các số hữu tỉ", type: "mc", q: "Phân số nào dưới đây biểu diễn số hữu tỉ −0,4?",
         o: ["−6/15", "−4/100", "6/15", "−15/6"],

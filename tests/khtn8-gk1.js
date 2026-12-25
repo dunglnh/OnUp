@@ -511,12 +511,11 @@ const cauKhtn8 = BANKS.filter((b) => b.file === "8-khtn.js").flatMap((b) => b.qu
 const soCau = CHU_DE.map(([t]) => [t, new Set(cauKhtn8.filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))).size]);
 soCau.forEach(([t, k]) => assert.ok(k >= 10, `chủ đề “${t}” có ${k} câu chấm tự động, cần ít nhất 10 cho đề Ôn chủ đề`));
 CHU_DE.forEach(([t, b]) => { const moi = kho.filter((q) => q.topic === t).length; assert.ok(moi >= (b <= 4 ? 4 : 7), `chủ đề “${t}” có ${moi} câu mới, lời giao việc cần ít nhất ${b <= 4 ? 4 : 7}`); });
-// số câu mỗi phần đúng như lời dặn của đề; lớp 8 không có đề chung của Sở
+// số câu mỗi phần của đề (in ở dòng kết quả)
 const PHAN = [["Bài 1", 1, 1], ["Chương I", 2, 7], ["Chương II", 8, 9]];
 const theoPhan = PHAN.map(([ten, a, b]) => [ten, a, b, sum(CHU_DE.filter(([, k]) => k >= a && k <= b).map(([t]) => sum(M[t])))]);
-[S.de1, S.de2].forEach((id) => theoPhan.forEach(([ten, a, b, k]) => assert.ok(new RegExp(`${ten} \\(${a === b ? "" : `Bài ${a}–${b}: `}[^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + ten + " " + k + " câu")));
-assert.ok(bank(S.own).note.includes("mỗi lần rút " + theoPhan.map(([ten, , , k]) => k + " câu " + ten).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu mỗi phần");
-assert.ok(bank(S.own).note.includes(theoPhan.map(([ten, a, b]) => ten + (a === b ? "" : ` (Bài ${a}–${b})`)).join(", ")), "lời dặn của đề ngẫu nhiên ghi phạm vi từng phần");
+// lời dặn ghi phạm vi, nhắc đề cương của trường, không ghi số câu (Phiên 9ac); lớp 8 không có đề chung của Sở
+[S.de1, S.de2, S.own].forEach((id) => assert.ok(bank(id).note.startsWith("Khoa học tự nhiên 8, Bài 1–9") && /đề cương của trường/.test(bank(id).note), id + ": lời dặn ghi phạm vi, nhắc đề cương của trường"));
 [S.de1, S.de2, S.own].forEach((id) => assert.ok(!/Sở|Thông tư/.test(bank(id).note), id + ": lời dặn không nói tới đề chung của Sở (không có ở lớp 8)"));
 // ba mã gắn vào kì thi giữa học kì I lớp 8; phạm vi KHTN của kì thi ghi Bài 1–9
 { vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);

@@ -45,16 +45,16 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo tên bài của sách; ON: các bài ôn (chủ đề đúng chữ kho giữa
+   PHAN: các phần của phạm vi (chia hết số câu của ma trận); BAI: chủ đề theo tên bài của sách; ON: các bài ôn (chủ đề đúng chữ kho giữa
    kì II); TAM: các bài trọng tâm; KHONG: bài tập, ôn tập trong phạm vi (không có chủ đề riêng); PHAM_VI: phạm vi của môn ghi ở ck2-l12;
    SAU: câu lời dặn nhắc trường học khác phạm vi. */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const MON = [
   { ma: "vatli", ten: "Vật lí", sach: "vat-li-12", ki: "vl",
     PHAN: [["Bài 14–19 (ôn từ trường, cảm ứng điện từ)", 14, 19], ["Bài 21–24 (cấu trúc hạt nhân, phản ứng hạt nhân, phóng xạ, công nghiệp hạt nhân)", 21, 24]],
-    DAU: "Phạm vi cuối năm học: Chương III Từ trường (Bài 14–20) và Chương IV Vật lí hạt nhân (Bài 21–25), trọng tâm Chương IV.",
+    DAU: "Vật lí 12, Bài 14–25: ",
     PHAM_VI: "Vật lí: Bài 14–25 (từ trường, vật lí hạt nhân), trọng tâm Bài 21–24.",
-    SAU: ["Trường chỉ kiểm tra Chương IV thì bỏ qua các câu Bài 14–19", "trường kiểm tra cả học kì I thì phụ huynh đối chiếu với đề cương của trường"],
+    SAU: ["trọng tâm Chương IV Vật lí hạt nhân", "Trường chỉ kiểm tra Chương IV thì bỏ qua các câu Bài 14–19", "trường kiểm tra cả học kì I thì xem đề cương"],
     TU: 14, DEN: 25, ON: [14, 19], TAM: [21, 24], KHONG: [20, 25],
     BAI: [["Từ trường", 14], ["Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ", 15], ["Từ thông. Hiện tượng cảm ứng điện từ", 16],
       ["Máy phát điện xoay chiều", 17], ["Ứng dụng hiện tượng cảm ứng điện từ", 18], ["Điện từ trường. Mô hình sóng điện từ", 19],
@@ -62,9 +62,9 @@ const MON = [
   { ma: "hoahoc", ten: "Hóa học", sach: "hoa-hoc-12", ki: "hh",
     PHAN: [["Chương 6 Đại cương về kim loại (Bài 18–22) và Bài 24 Nguyên tố nhóm IA (ôn)", 18, 24], ["Bài 25 Nguyên tố nhóm IIA", 25, 25],
       ["Chương 8 Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất (Bài 27–29)", 27, 29]],
-    DAU: "Phạm vi cuối năm học: Chương 6–8 (Bài 18–30), trọng tâm Chương 8.",
+    DAU: "Hoá học 12, Bài 18–30: ",
     PHAM_VI: "Hóa học: Chương 6–8 (Bài 18–30), trọng tâm Bài 27–29.",
-    SAU: ["Trường kiểm tra cả Bài 15–16 (pin điện, điện phân) thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường"],
+    SAU: ["(Bài 27–29)", "Trường kiểm tra cả Bài 15–16 (pin điện, điện phân) thì ôn thêm đề giữa kì II và xem đề cương của trường"],
     TU: 18, DEN: 30, ON: [18, 24], TAM: [27, 29], KHONG: [23, 26, 30],
     BAI: [["Cấu tạo và liên kết trong tinh thể kim loại", 18], ["Tính chất vật lí và tính chất hoá học của kim loại", 19],
       ["Kim loại trong tự nhiên và phương pháp tách kim loại", 20], ["Hợp kim", 21], ["Sự ăn mòn kim loại", 22], ["Nguyên tố nhóm IA", 24],
@@ -674,11 +674,10 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), trường học khác phạm vi, câu về đề chung của Sở
     const note = bank(id).note;
-    assert.ok(note.startsWith("Sách Kết nối tri thức, " + (m.ma === "hoahoc" ? "Hoá học" : m.ten) + " 12. " + m.DAU), id + ": lời dặn mở đầu bằng sách, phạm vi");
-    m.PHAN.forEach(([p, tu, den]) => { const k = dem_([tu, den]); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => dem_([tu, den]))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => dem_([tu, den]))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     m.SAU.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
-    assert.ok(note.endsWith("Một số câu cần máy tính cầm tay. Có lời giải từng câu. " + SO), id + ": lời dặn kết thúc bằng câu về đề chung của Sở");
+    assert.ok(note.endsWith("ột số câu cần máy tính cầm tay. " + SO), id + ": lời dặn kết thúc bằng câu về đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); bài không có chủ đề riêng là bài tập, ôn tập
   const readme = path.join(BOOK, "lop-12", m.sach, "README.md");

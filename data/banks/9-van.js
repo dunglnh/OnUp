@@ -20,7 +20,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      điểm thể loại thể hiện ở văn bản, áp dụng luật thơ, đặt đoạn trích vào cốt truyện, chọn nhan đề, liên hệ bài học là Vận dụng.
      Hai đề cùng các câu riêng của "van9-gk1-ngau-nhien" là kho của đề ngẫu nhiên. */
   "van9-gk1-de1": {
-    note: "Giữa học kì I (Bài 1–3), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyện truyền kì kể lại, một bài thơ song thất lục bát và một đoạn trích truyện thơ Nôm ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Đề theo phạm vi tuần 1 đến tuần 9; trường thi đến Bài 2 hoặc đến Bài 4 thì đối chiếu đề cương của trường.",
+    note: "Ngữ văn 9 tập một, Bài 1–3 (tuần 1 đến tuần 9): đọc hiểu truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường thi đến Bài 2 hoặc đến Bài 4 thì xem đề cương của trường.",
     passages: {
       "nguoi-ban-le": {
         title: "Người bán lê (người soạn kể lại theo truyện «Trồng lê» của Bồ Tùng Linh, tập «Liêu Trai chí dị»)",
@@ -89,7 +89,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-gk1-de2": {
-    note: "Giữa học kì I (Bài 1–3), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyện truyền kì kể lại, một bài thơ song thất lục bát và một đoạn trích truyện thơ Nôm ngoài sách giáo khoa, 12 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Đề theo phạm vi tuần 1 đến tuần 9; trường thi đến Bài 2 hoặc đến Bài 4 thì đối chiếu đề cương của trường.",
+    note: "Ngữ văn 9 tập một, Bài 1–3 (tuần 1 đến tuần 9): đọc hiểu truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường thi đến Bài 2 hoặc đến Bài 4 thì xem đề cương của trường.",
     passages: {
       "pham-tu-hu": {
         title: "Phạm Tử Hư lên chơi thiên tào (người soạn kể lại theo truyện cùng tên của Nguyễn Dữ, tập «Truyền kì mạn lục»)",
@@ -158,7 +158,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-gk1-ngau-nhien": {
-    note: "Giữa học kì I (Bài 1–3), sách Kết nối tri thức. Có lời giải từng câu. Trường thi đến Bài 2 hoặc đến Bài 4 thì đối chiếu đề cương của trường.",
+    note: "Ngữ văn 9 tập một, Bài 1–3. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Trường thi đến Bài 2 hoặc đến Bài 4 thì xem đề cương của trường.",
     passages: {
       "vuong-luc-lang": {
         title: "Vương Lục Lang (người soạn kể lại theo truyện cùng tên của Bồ Tùng Linh, tập «Liêu Trai chí dị»)",
@@ -241,7 +241,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đặc biệt là Hiểu; đánh giá một ý kiến về văn bản, áp dụng luật thơ, chuyển cách dẫn, đặt cảnh kịch vào chuỗi sự việc, chọn cách
      diễn, chọn câu viết thêm cho đoạn là Vận dụng. Hai đề cùng các câu riêng của "van9-ck1-ngau-nhien" là kho của đề ngẫu nhiên. */
   "van9-ck1-de1": {
-    note: "Cuối học kì I (Bài 1–5), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyện truyền kì kể lại, một đoạn thơ song thất lục bát, một đoạn trích truyện thơ Nôm, một bài nghị luận văn học ngắn và một cảnh bi kịch ngoài sách giáo khoa, 9 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 9 tập một, Bài 1–5: đọc hiểu truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm, nghị luận văn học, bi kịch; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     passages: {
       "tan-vien": {
         title: "Ngô Tử Văn đốt đền (phỏng theo «Chuyện chức phán sự đền Tản Viên» của Nguyễn Dữ, người soạn kể lại)",
@@ -318,7 +318,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-ck1-de2": {
-    note: "Cuối học kì I (Bài 1–5), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyện truyền kì kể lại, một bài thơ song thất lục bát, một đoạn trích truyện thơ Nôm, một bài nghị luận văn học ngắn và một cảnh bi kịch ngoài sách giáo khoa, 9 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 9 tập một, Bài 1–5: đọc hiểu truyện truyền kì, thơ song thất lục bát, truyện thơ Nôm, nghị luận văn học, bi kịch; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     passages: {
       "tu-thuc": {
         title: "Từ Thức gặp tiên (phỏng theo «Từ Thức lấy vợ tiên» của Nguyễn Dữ, người soạn kể lại)",
@@ -395,7 +395,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-ck1-ngau-nhien": {
-    note: "Cuối học kì I (Bài 1–5), sách Kết nối tri thức. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 9 tập một, Bài 1–5. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     passages: {
       "lao-son": {
         title: "Học phép ở núi Lao (phỏng theo «Đạo sĩ núi Lao» trong «Liêu Trai chí dị» của Bồ Tùng Linh, người soạn kể lại)",
@@ -487,7 +487,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      câu đơn thành câu ghép, chọn câu đơn hay câu ghép theo mục đích là Vận dụng. Hai đề cùng các câu riêng của
      "van9-gk2-ngau-nhien" là kho của đề ngẫu nhiên. */
   "van9-gk2-de1": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu hai truyện trinh thám ngắn và hai bài thơ (sáu chữ, tám chữ) ngoài sách giáo khoa, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 9 tập hai, Bài 6–7: đọc hiểu truyện trinh thám, thơ; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "cup-bac": {
         title: "Mười lăm phút trước giờ chào cờ (truyện người soạn viết)",
@@ -560,7 +560,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-gk2-de2": {
-    note: "Giữa học kì II (Bài 6–7), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu hai truyện trinh thám ngắn và hai bài thơ ngoài sách giáo khoa, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu.",
+    note: "Ngữ văn 9 tập hai, Bài 6–7: đọc hiểu truyện trinh thám, thơ; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "hieu-sach": {
         title: "Cuốn sách trong ngày mưa (truyện người soạn viết)",
@@ -633,7 +633,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-gk2-ngau-nhien": {
-    note: "Bài 6–7 (sách Kết nối tri thức, Ngữ văn 9 tập hai). Có lời giải từng câu.",
+    note: "Ngữ văn 9 tập hai, Bài 6–7. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "chiec-nhan": {
         title: "Chiếc nhẫn cưới của bà Liên (truyện người soạn viết)",
@@ -784,7 +784,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nói sai, đúng/sai 4 ý, chọn nhan đề, phương tiện phi ngôn ngữ, thông tin cần nêu, cách làm theo tinh thần văn bản là Vận dụng. Hai
      đề cùng các câu riêng của "van9-ck2-ngau-nhien" là kho của đề ngẫu nhiên. */
   "van9-ck2-de1": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyện trinh thám, một bài thơ, một văn bản nghị luận và một văn bản thông tin ngoài sách giáo khoa, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 9 tập hai, Bài 6–9, trọng tâm Bài 8–9: đọc hiểu truyện trinh thám, thơ, văn bản nghị luận, văn bản thông tin; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     passages: {
       "bong-cot-co": {
         title: "Cái bóng của cột cờ (truyện người soạn viết)",
@@ -857,7 +857,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-ck2-de2": {
-    note: "Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng: đọc hiểu một truyện trinh thám, một bài thơ, một văn bản nghị luận và một văn bản thông tin ngoài sách giáo khoa, 10 câu tiếng Việt và một câu Viết tự chấm theo gợi ý. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 9 tập hai, Bài 6–9, trọng tâm Bài 8–9: đọc hiểu truyện trinh thám, thơ, văn bản nghị luận, văn bản thông tin; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     passages: {
       "coc-chanh": {
         title: "Cốc nước chanh còn nguyên đá (truyện người soạn viết)",
@@ -930,7 +930,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-ck2-ngau-nhien": {
-    note: "Bài 6–9 (sách Kết nối tri thức, Ngữ văn 9 tập hai), trọng tâm Bài 8–9. Có lời giải từng câu. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.",
+    note: "Ngữ văn 9 tập hai, Bài 6–9, trọng tâm Bài 8–9. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     passages: {
       "tuoi-cay": {
         title: "Người tưới cây bí mật (truyện người soạn viết)",
@@ -1060,7 +1060,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Đề 1: truyện ngắn và văn bản nghị luận (vấn đề: thói quen so sánh bản thân với người khác). Đề 2: bài thơ tám chữ và văn bản
      thông tin về đờn ca tài tử Nam Bộ (vấn đề: người trẻ với việc gìn giữ nghệ thuật truyền thống). Kiểm tra: tests/van9-vao10.js. */
   "van9-vao10-de1": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Phần I (5 điểm): đọc hiểu một truyện ngắn, viết đoạn văn nghị luận văn học khoảng 200 chữ. Phần II (5 điểm): đọc hiểu một văn bản nghị luận, viết bài văn nghị luận xã hội khoảng 500–600 chữ. Ở đề thật, câu đọc hiểu là câu tự luận; ở đây app chấm tự động các câu trắc nghiệm, câu điền (3 điểm), còn bốn câu tự luận (7 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm Phần I (5 điểm): đọc hiểu một truyện ngắn, viết đoạn văn nghị luận văn học khoảng 200 chữ; Phần II (5 điểm): đọc hiểu một văn bản nghị luận, viết bài văn nghị luận xã hội 500–600 chữ. App chấm câu trắc nghiệm, câu điền (3 điểm), bạn tự chấm bốn câu tự luận (7 điểm); ở đề thật, câu đọc hiểu là câu tự luận.",
     passages: {
       "binh-nuoc": {
         title: "Bình nước đầu hẻm (truyện người soạn viết)",
@@ -1105,7 +1105,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-vao10-de2": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Phần I (5 điểm): đọc hiểu một bài thơ, viết đoạn văn nghị luận văn học khoảng 200 chữ. Phần II (5 điểm): đọc hiểu một văn bản thông tin, viết bài văn nghị luận xã hội khoảng 500–600 chữ. Ở đề thật, câu đọc hiểu là câu tự luận; ở đây app chấm tự động các câu trắc nghiệm, câu điền (3,5 điểm), còn ba câu tự luận (6,5 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm Phần I (5 điểm): đọc hiểu một bài thơ, viết đoạn văn nghị luận văn học khoảng 200 chữ; Phần II (5 điểm): đọc hiểu một văn bản thông tin, viết bài văn nghị luận xã hội 500–600 chữ. App chấm câu trắc nghiệm, câu điền (3,5 điểm), bạn tự chấm ba câu tự luận (6,5 điểm); ở đề thật, câu đọc hiểu là câu tự luận.",
     passages: {
       "cuoc-goi": {
         title: "Cuộc gọi lúc mười giờ đêm (thơ người soạn viết)",
@@ -1152,7 +1152,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đạo) và một văn bản thông tin về chữ nổi của Lu-i Brai (vấn đề: sự quan tâm, sẻ chia với người khuyết tật). Thể loại cụ thể của
      văn bản Phần I (truyện ngắn, thơ tám chữ, du kí, thơ tự do) và vấn đề nghị luận xã hội của các đề không lặp: tests/van9-vao10.js. */
   "van9-vao10-de3": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Phần I (5 điểm): đọc hiểu một bài kí, viết đoạn văn nghị luận văn học khoảng 200 chữ. Phần II (5 điểm): đọc hiểu một văn bản nghị luận, viết bài văn nghị luận xã hội khoảng 500–600 chữ. Ở đề thật, câu đọc hiểu là câu tự luận; ở đây app chấm tự động các câu trắc nghiệm, câu điền (3,5 điểm), còn ba câu tự luận (6,5 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm Phần I (5 điểm): đọc hiểu một bài kí, viết đoạn văn nghị luận văn học khoảng 200 chữ; Phần II (5 điểm): đọc hiểu một văn bản nghị luận, viết bài văn nghị luận xã hội 500–600 chữ. App chấm câu trắc nghiệm, câu điền (3,5 điểm), bạn tự chấm ba câu tự luận (6,5 điểm); ở đề thật, câu đọc hiểu là câu tự luận.",
     passages: {
       "tau-ra-hue": {
         title: "Chuyến tàu ra Huế (kí người soạn viết)",
@@ -1196,7 +1196,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-vao10-de4": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Phần I (5 điểm): đọc hiểu một bài thơ, viết đoạn văn nghị luận văn học khoảng 200 chữ. Phần II (5 điểm): đọc hiểu một văn bản thông tin, viết bài văn nghị luận xã hội khoảng 500–600 chữ. Ở đề thật, câu đọc hiểu là câu tự luận; ở đây app chấm tự động các câu trắc nghiệm, câu điền (3,5 điểm), còn ba câu tự luận (6,5 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm Phần I (5 điểm): đọc hiểu một bài thơ, viết đoạn văn nghị luận văn học khoảng 200 chữ; Phần II (5 điểm): đọc hiểu một văn bản thông tin, viết bài văn nghị luận xã hội 500–600 chữ. App chấm câu trắc nghiệm, câu điền (3,5 điểm), bạn tự chấm ba câu tự luận (6,5 điểm); ở đề thật, câu đọc hiểu là câu tự luận.",
     passages: {
       "ve-phia-lua": {
         title: "Người đi về phía lửa (thơ người soạn viết)",
@@ -1248,7 +1248,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      thông tin. Số liệu khoa học trong hai văn bản ghi ở tests/van9-vao10.js (độ trễ tín hiệu giữa Sao Hoả và Trái Đất, trọng lực của
      Sao Hoả, số giờ ngủ nên có của lứa tuổi 13–18). */
   "van9-vao10-de5": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Phần I (5 điểm): đọc hiểu một truyện khoa học viễn tưởng, viết đoạn văn nghị luận văn học khoảng 200 chữ. Phần II (5 điểm): đọc hiểu một văn bản nghị luận, viết bài văn nghị luận xã hội khoảng 500–600 chữ. Ở đề thật, câu đọc hiểu là câu tự luận; ở đây app chấm tự động các câu trắc nghiệm, câu điền (3,5 điểm), còn ba câu tự luận (6,5 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm Phần I (5 điểm): đọc hiểu một truyện khoa học viễn tưởng, viết đoạn văn nghị luận văn học khoảng 200 chữ; Phần II (5 điểm): đọc hiểu một văn bản nghị luận, viết bài văn nghị luận xã hội 500–600 chữ. App chấm câu trắc nghiệm, câu điền (3,5 điểm), bạn tự chấm ba câu tự luận (6,5 điểm); ở đề thật, câu đọc hiểu là câu tự luận.",
     passages: {
       "mua-dau": {
         title: "Cơn mưa đầu tiên của Mây (truyện người soạn viết)",
@@ -1292,7 +1292,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "van9-vao10-de6": {
-    note: "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Phần I (5 điểm): đọc hiểu một bài kí (tuỳ bút), viết đoạn văn nghị luận văn học khoảng 200 chữ. Phần II (5 điểm): đọc hiểu một văn bản thông tin, viết bài văn nghị luận xã hội khoảng 500–600 chữ. Ở đề thật, câu đọc hiểu là câu tự luận; ở đây app chấm tự động các câu trắc nghiệm, câu điền (3,5 điểm), còn ba câu tự luận (6,5 điểm) bạn tự chấm theo thang sau khi nộp bài. Điểm lưu ở mục Kết quả chỉ gồm phần app chấm.",
+    note: "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở. Đề gồm Phần I (5 điểm): đọc hiểu một bài kí (tuỳ bút), viết đoạn văn nghị luận văn học khoảng 200 chữ; Phần II (5 điểm): đọc hiểu một văn bản thông tin, viết bài văn nghị luận xã hội 500–600 chữ. App chấm câu trắc nghiệm, câu điền (3,5 điểm), bạn tự chấm ba câu tự luận (6,5 điểm); ở đề thật, câu đọc hiểu là câu tự luận.",
     passages: {
       "hoa-sua": {
         title: "Mùa hoa sữa (kí người soạn viết)",

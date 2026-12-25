@@ -13,8 +13,8 @@
 // rộng vườn, số cây con theo khoảng cách, lượng phân bón lót, bón thúc, lượng thuốc pha; nhóm cây, bộ phận dùng theo bảng.
 // Câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào cũng phải có kiểm tra ở đây; phạm vi Tin học, Công nghệ của kì thi gk1-l7.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “luỹ”, “kĩ”, “lí”; số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân; không đơn vị
-// hành chính cũ; không dùng tên nhân vật của sách Tin học 6, 7, Công nghệ 6), lời dặn của đề (các bài theo mục lục, số câu mỗi bài đúng như
-// đề, nhắc ôn đề cuối kì I khi trường kiểm tra cả bài sau, không có câu về đề chung của Sở), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý,
+// hành chính cũ; không dùng tên nhân vật của sách Tin học 6, 7, Công nghệ 6), lời dặn của đề (phạm vi bài,
+// nhắc ôn đề cuối kì I khi trường kiểm tra cả bài sau, không có câu về đề chung của Sở), dạng câu (mỗi kho ít nhất 4 câu đúng/sai 4 ý,
 // kiểu Đ/S không lặp quá một phần ba; mỗi đề cố định có câu đúng/sai 4 ý, câu trả lời ngắn và câu có hình; câu nối có một ô thừa, cặp nối
 // không có chữ chung), mức độ và ma trận (chủ đề đúng chữ, đúng thứ tự các chủ đề đầu của kho cuối kì I, 10 – 8 – 7, hai đề chia đúng; chủ đề
 // nào cũng có từ 10 câu chấm tự động trong các đề có sẵn của khối, môn), đáp án đúng không dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay
@@ -395,27 +395,18 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
   assert.ok(!/\d\.\d/.test(s), at + ": dấu phẩy thập phân");
   assert.ok(!/(?:phương án|lựa chọn) [A-D]\b|câu [A-D]\b/.test(s), at + ": không nhắc vị trí của phương án");
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, số câu mỗi bài đúng như đề, nhắc ôn đề cuối kì I khi trường kiểm tra cả bài sau (Tin học
+// lời dặn: phạm vi bài, nhắc ôn đề cuối kì I khi trường kiểm tra cả bài sau (Tin học
 // Bài 6, Công nghệ Bài 5), không có câu về đề chung của Sở (lớp 7 không thuộc Thông tư 89/2026)
 const BAI = {
-  [T.m]: ["Bài 1 Thiết bị vào – ra", "Bài 2 Phần mềm máy tính", "Bài 3 Quản lí dữ liệu trong máy tính", "Bài 4 Mạng xã hội và một số kênh trao đổi thông tin trên Internet",
-    "Bài 5 Ứng xử trên mạng", "Bài 6 (bảng tính)"],
-  [C.m]: ["Chương I Trồng trọt", "Bài 1 Giới thiệu về trồng trọt", "Bài 2 Làm đất trồng cây", "Bài 3 Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng",
-    "Bài 4 Thu hoạch sản phẩm trồng trọt", "Bài 5 (Nhân giống vô tính cây trồng)"]
+  [T.m]: ["Tin học 7, Bài 1–5:", "Bài 6 (bảng tính)"],
+  [C.m]: ["Công nghệ 7, Bài 1–4:", "Bài 5 (Nhân giống vô tính cây trồng)"]
 };
 MON.forEach((s) => s.from.forEach((id) => {
   const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
   assert.ok(/thì ôn thêm đề cuối kì I\.$/.test(note), id + ": lời dặn nhắc ôn đề cuối kì I khi trường kiểm tra cả bài sau");
-  assert.ok(new RegExp(`Mỗi đề ${bank(id).n} câu`).test(note), id + ": lời dặn ghi số câu của đề");
 }));
-{ // số câu mỗi bài ghi ở lời dặn đúng như hai đề
-  const soBai = (id) => Object.keys(bank(id === T.de1 || id === T.de2 ? T.pool : C.pool).pool.matrix).map((t) => bank(id).questions.filter((q) => q.topic === t).length);
-  T.from.forEach((id) => { const d = soBai(id), con = [d[0], d[1], d[3]];
-    assert.ok(d[2] === d[4] && bank(id).note.includes(`Bài 3 và Bài 5 mỗi bài ${d[2]} câu, ba bài còn lại ${Math.min(...con)}–${Math.max(...con)} câu`), id + ": lời dặn ghi đúng số câu mỗi bài: " + d.join(", ")); });
-  C.from.forEach((id) => { const d = soBai(id); assert.ok(bank(id).note.includes(`Bài 3 có ${d[2]} câu`) && d[2] === Math.max(...d), id + ": lời dặn ghi đúng số câu Bài 3: " + d.join(", ")); });
-}
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;

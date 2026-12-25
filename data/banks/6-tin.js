@@ -9,7 +9,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (thông tin – vật mang tin, thiết bị đầu cuối – thiết bị kết nối), so sánh dung lượng, giải thích, đánh giá một nhận định là
      Hiểu; tính và đổi đơn vị dung lượng, chọn từ khóa, sắp xếp các bước làm, xử lí tình huống trên mạng là Vận dụng. */
   "tin6-ck1-de1": {
-    note: "Sách Kết nối tri thức, học kì I (Bài 1–9): thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet; mạng thông tin toàn cầu, tìm kiếm thông tin trên Internet, thư điện tử; an toàn thông tin trên Internet. Đề không có phần thực hành trên máy. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 1–9: thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet, tìm kiếm thông tin, thư điện tử; an toàn thông tin. Đề không có phần thực hành trên máy. Có trường dạy Bài 9 ở học kì II: xem đề cương của trường.",
     questions: [
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Nghe loa phát thanh ở sân trường, Hùng biết chiều nay lớp được nghỉ học thêm. Điều Hùng biết được là:", o: ["Thông tin", "Dữ liệu", "Vật mang tin", "Thiết bị ra"], x: "Tiếng nói phát ra từ loa là dữ liệu dạng âm thanh. Hiểu biết Hùng có được từ dữ liệu đó (chiều nay được nghỉ học thêm) là thông tin.", lv: 1 },
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Vật nào dưới đây là vật mang tin?", o: ["Chiếc USB", "Nội dung bản tin thời tiết", "Tiếng chuông báo hết giờ", "Kết quả của một phép tính"], x: "Vật mang tin là phương tiện dùng để lưu trữ và truyền tải thông tin, như USB, đĩa CD, giấy, sách vở. Nội dung bản tin, tiếng chuông, kết quả phép tính là thông tin, dữ liệu chứ không phải vật mang tin.", lv: 2 },
@@ -44,7 +44,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      các bước tìm kiếm thông tin và gửi thư điện tử, chọn nguồn tin, xử lí tin nhắn lừa đảo). Dạng câu theo khung Công văn 7991:
      nhiều lựa chọn, đúng/sai 4 ý, trả lời ngắn bằng số, nối cột (thiết bị – chức năng, dịch vụ – công dụng), sắp xếp. */
   "tin6-ck1-de2": {
-    note: "Sách Kết nối tri thức, học kì I (Bài 1–9): thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet; mạng thông tin toàn cầu, tìm kiếm thông tin trên Internet, thư điện tử; an toàn thông tin trên Internet. Có trường dạy Bài 9 ở học kì II, phụ huynh đối chiếu với đề cương của trường. Đề không có phần thực hành trên máy. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 1–9: thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet, tìm kiếm thông tin, thư điện tử; an toàn thông tin. Đề không có phần thực hành trên máy. Có trường dạy Bài 9 ở học kì II: xem đề cương của trường.",
     questions: [
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Thông tin có vai trò như thế nào đối với con người?", o: ["Đem lại hiểu biết, giúp con người lựa chọn đúng đắn", "Thay thế hoàn toàn việc học tập của con người", "Giúp máy tính tự suy nghĩ thay con người", "Chỉ dùng để giải trí lúc rảnh rỗi"], x: "Thông tin đem lại hiểu biết cho con người, giúp con người có những lựa chọn tốt và đưa ra quyết định đúng đắn.", lv: 1 },
       { topic: "Thông tin và dữ liệu", type: "tf4", q: "Mỗi ý sau về vật mang tin đúng hay sai?", o: ["Tờ lịch treo tường là một vật mang tin.", "Cuốn sổ ghi chép bài học là một vật mang tin.", "Tiếng còi xe cứu thương là một vật mang tin.", "Đĩa CD ghi các bài hát là một vật mang tin."], a: [true, true, false, true], x: "a), b), d) Đúng: tờ lịch, cuốn sổ, đĩa CD đều lưu giữ thông tin, nên là vật mang tin. c) Sai: tiếng còi vang lên rồi mất, không phải một vật lưu giữ thông tin.", lv: 2 },
@@ -79,7 +79,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      như đề cuối kì I ở đầu file). Hai đề là kho của đề ngẫu nhiên "tin6-gk1-ngau-nhien" (không có câu riêng nên không ghi vào
      file này; ma trận ở data/banks/index.js). */
   "tin6-gk1-de1": {
-    note: "Sách Kết nối tri thức, nửa đầu học kì I (Bài 1–5): thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet. Trường nào kiểm tra đến Bài 6 thì ôn thêm phần đó ở đề cuối kì I. Đề không có phần thực hành trên máy. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 1–5: thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet. Đề không có phần thực hành trên máy. Trường kiểm tra đến Bài 6 thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Đến đầu ngõ, Hoa thấy biển báo “Đường đang sửa, mời đi lối khác”, nên Hoa đạp xe theo đường vòng và vẫn đến lớp đúng giờ. Ví dụ này cho thấy thông tin giúp con người:", o: ["Có những lựa chọn tốt, đưa ra quyết định đúng đắn", "Thay đổi được con đường theo ý muốn", "Làm việc mà không cần suy nghĩ", "Không cần quan sát đường đi nữa"], x: "Thông tin đúng giúp con người có những lựa chọn tốt, giúp việc làm đạt hiệu quả. Biết đường đang sửa, Hoa chọn lối khác nên không bị kẹt lại, đến lớp đúng giờ.", lv: 2 },
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Hết giờ ra chơi, tiếng trống trường vang lên. Thông tin học sinh nhận được từ tiếng trống là:", o: ["Đã hết giờ ra chơi, cần vào lớp", "Chiếc trống được làm bằng gỗ và da", "Bác bảo vệ là người đánh trống", "Trường có bao nhiêu chiếc trống"], x: "Tiếng trống là dữ liệu dạng âm thanh. Học sinh hiểu ý nghĩa của nó: đã hết giờ ra chơi, phải vào lớp. Hiểu biết đó là thông tin.", lv: 2 },
@@ -115,7 +115,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      của đề 1 liệt kê vai trò bốn thành phần của máy tính, ví dụ thiết bị vào, ra, thiết bị đầu cuối, kết nối, lợi ích của mạng,
      nên Đề 2 không hỏi lại các điều đó (Rút ra N25). Cách xếp mức như đề cuối kì I (đầu file). */
   "tin6-gk1-de2": {
-    note: "Sách Kết nối tri thức, nửa đầu học kì I (Bài 1–5): thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet. Trường nào kiểm tra đến Bài 6 thì ôn thêm phần đó ở đề cuối kì I. Đề không có phần thực hành trên máy. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 1–5: thông tin và dữ liệu, xử lí thông tin, thông tin trong máy tính; mạng máy tính, Internet. Đề không có phần thực hành trên máy. Trường kiểm tra đến Bài 6 thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Con người thu nhận thông tin từ thế giới xung quanh chủ yếu nhờ:", o: ["Các giác quan: mắt nhìn, tai nghe, mũi ngửi, lưỡi nếm, da sờ", "Chỉ nhờ đôi mắt", "Chỉ nhờ máy tính", "Chỉ nhờ sách vở"], x: "Con người thu nhận thông tin qua các giác quan: nhìn, nghe, ngửi, nếm, sờ. Máy tính, sách vở chỉ là phương tiện mang thông tin đến cho các giác quan.", lv: 1 },
       { topic: "Thông tin và dữ liệu", type: "mc", q: "Vật nào dưới đây KHÔNG phải là vật mang tin?", o: ["Chiếc bút chì", "Tấm bản đồ", "Đĩa CD", "Tờ báo"], x: "Tấm bản đồ, đĩa CD, tờ báo đều chứa thông tin để người khác đọc, nghe được. Bút chì chỉ là dụng cụ để viết, không chứa thông tin.", lv: 1 },
@@ -158,7 +158,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nhánh là hình chữ nhật tô acc-soft nối với chủ đề chính bằng đường kẻ, chi tiết là chữ nhỏ cạnh nhánh; hình bảng vẽ bằng
      đường kẻ dọc, ngang (tests/tin-congnghe6-gk2.js đọc lại hai hình). */
   "tin6-gk2-de1": {
-    note: "Sách Kết nối tri thức, nửa đầu học kì II: Bài 9 An toàn thông tin trên Internet; Bài 10 Sơ đồ tư duy; Bài 11 Định dạng văn bản; Bài 12 Trình bày thông tin ở dạng bảng; Bài 13 Thực hành: Tìm kiếm và thay thế. Có trường dạy Bài 9 ở học kì I, phụ huynh đối chiếu với đề cương của trường. Đề không có phần thực hành trên máy. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 9–13: an toàn thông tin trên Internet, sơ đồ tư duy, định dạng văn bản, trình bày thông tin ở dạng bảng, tìm kiếm và thay thế. Đề không có phần thực hành trên máy. Có trường dạy Bài 9 ở học kì I: xem đề cương của trường.",
     questions: [
       { topic: "An toàn thông tin trên Internet", type: "mc", q: "Phần mềm độc hại (mã độc) dễ xâm nhập vào máy tính khi em:", o: ["Mở tệp đính kèm hoặc đường link lạ nhận được trên mạng", "Tắt máy tính đúng cách sau khi dùng", "Chỉ truy cập các trang web của trường và của nhà xuất bản", "Cập nhật phần mềm diệt virus"], x: "Tệp đính kèm, đường link lạ (trong thư, tin nhắn, quảng cáo) thường chứa mã độc. Không mở chúng, chỉ vào trang web tin cậy và cập nhật phần mềm diệt virus giúp máy tính an toàn hơn.", lv: 1 },
       { topic: "An toàn thông tin trên Internet", type: "tf4", q: "Mỗi ý sau về nguy cơ khi dùng Internet đúng hay sai?", o: ["Dùng Internet quá nhiều có thể gây nghiện, ảnh hưởng đến việc học và sức khỏe.", "Mọi thông tin trên Internet đều đúng vì đã được kiểm duyệt trước khi đăng.", "Người lạ trên mạng có thể giả làm bạn cùng tuổi để làm quen và lừa gạt.", "Máy tính không nối mạng vẫn có thể bị lây mã độc qua USB."], a: [true, false, true, true], x: "a), c), d) Đúng: nghiện Internet, bị lừa gạt, nhiễm mã độc (kể cả qua USB) là những nguy cơ thường gặp. b) Sai: ai cũng có thể đăng thông tin lên Internet, nên có nhiều tin sai, tin giả; cần kiểm tra ở nguồn tin cậy.", lv: 2 },
@@ -188,7 +188,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin6-gk2-de2": {
-    note: "Sách Kết nối tri thức, nửa đầu học kì II: Bài 9 An toàn thông tin trên Internet; Bài 10 Sơ đồ tư duy; Bài 11 Định dạng văn bản; Bài 12 Trình bày thông tin ở dạng bảng; Bài 13 Thực hành: Tìm kiếm và thay thế. Có trường dạy Bài 9 ở học kì I, phụ huynh đối chiếu với đề cương của trường. Đề không có phần thực hành trên máy. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 9–13: an toàn thông tin trên Internet, sơ đồ tư duy, định dạng văn bản, trình bày thông tin ở dạng bảng, tìm kiếm và thay thế. Đề không có phần thực hành trên máy. Có trường dạy Bài 9 ở học kì I: xem đề cương của trường.",
     questions: [
       { topic: "An toàn thông tin trên Internet", type: "mc", q: "Để bảo vệ tài khoản của mình trên mạng, em nên:", o: ["Đặt mật khẩu khó đoán và không cho người khác biết", "Dùng tên của mình làm mật khẩu cho dễ nhớ", "Ghi mật khẩu lên trang bìa vở để khỏi quên", "Cho bạn thân mượn tài khoản để cùng dùng"], x: "Mật khẩu khó đoán và chỉ mình biết giúp người khác không vào được tài khoản. Mật khẩu là tên mình, ghi ở chỗ ai cũng thấy hay đưa cho người khác đều dễ bị lộ.", lv: 1 },
       { topic: "An toàn thông tin trên Internet", type: "mc", q: "Vì sao không nên đi gặp riêng một người mà em chỉ quen qua mạng?", o: ["Vì người đó có thể không giống như họ tự giới thiệu và có thể gây nguy hiểm cho em", "Vì gặp mặt sẽ làm tốn tiền đi lại", "Vì luật không cho phép học sinh ra khỏi nhà", "Vì người quen qua mạng không biết nói chuyện"], x: "Trên mạng, ai cũng có thể khai tên, tuổi, hình ảnh giả. Người lạ có thể lợi dụng, lừa gạt, làm hại em khi gặp riêng. Muốn gặp thì phải nói với bố mẹ và có người lớn đi cùng.", lv: 2 },
@@ -235,7 +235,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      dùng cho bước nào. Câu ở hai ô khác nhau, cả hai câu của một ô, có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời
      giải không ghi sẵn đáp án của câu khác; mỗi khối lệnh, nhóm lệnh, nút lệnh chỉ được hỏi ở một câu trong cả kho. */
   "tin6-ck2-de1": {
-    note: "Sách Kết nối tri thức, học kì II: Chủ đề 6 Giải quyết vấn đề với sự trợ giúp của máy tính (Bài 15 Thuật toán, Bài 16 Các cấu trúc điều khiển, Bài 17 Chương trình máy tính); ôn Bài 9–13 (an toàn thông tin trên Internet, sơ đồ tư duy, định dạng văn bản, trình bày thông tin ở dạng bảng, tìm kiếm và thay thế). Đề không có phần thực hành trên máy. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 15–17: thuật toán, các cấu trúc điều khiển, chương trình máy tính; ôn Bài 9–13. Đề không có phần thực hành trên máy.",
     questions: [
       { topic: "Thuật toán", type: "mc", q: "Trường hợp nào dưới đây là một thuật toán?", o: ["Các bước đánh số để đặt giờ báo thức trên điện thoại", "Danh sách đồ dùng cần mang theo khi đi học mỗi ngày", "Bảng ghi giờ thức dậy của từng người trong nhà", "Lời mẹ dặn: “Con nhớ ngủ sớm nhé!”"], x: "Thuật toán gồm các bước làm được nêu rõ, xếp theo đúng thứ tự để làm xong một việc. Các bước đánh số để đặt giờ báo thức là một thuật toán; danh sách đồ dùng, bảng ghi giờ, lời dặn không nêu các bước làm.", lv: 1 },
       { topic: "Thuật toán", type: "mc", q: "Thuật toán tính tuổi của Lan vào năm 2030. Dữ liệu nào là đầu vào của thuật toán?", o: ["Năm sinh của Lan", "Tuổi của Lan vào năm 2030", "Tên trường Lan đang học", "Số bạn trong lớp của Lan"], x: "Muốn biết Lan bao nhiêu tuổi vào năm 2030 thì cần biết năm sinh của Lan: đó là dữ liệu đưa vào thuật toán (đầu vào).", lv: 1 },
@@ -265,7 +265,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin6-ck2-de2": {
-    note: "Sách Kết nối tri thức, học kì II: Chủ đề 6 Giải quyết vấn đề với sự trợ giúp của máy tính (Bài 15 Thuật toán, Bài 16 Các cấu trúc điều khiển, Bài 17 Chương trình máy tính); ôn Bài 9–13 (an toàn thông tin trên Internet, sơ đồ tư duy, định dạng văn bản, trình bày thông tin ở dạng bảng, tìm kiếm và thay thế). Đề không có phần thực hành trên máy. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng. Có lời giải từng câu.",
+    note: "Tin học 6, Bài 15–17: thuật toán, các cấu trúc điều khiển, chương trình máy tính; ôn Bài 9–13. Đề không có phần thực hành trên máy.",
     questions: [
       { topic: "Thuật toán", type: "mc", q: "Thuật toán đếm số bạn nữ trong danh sách lớp 6A. Đầu ra của thuật toán là:", o: ["Số bạn nữ của lớp 6A", "Danh sách học sinh lớp 6A", "Tên bạn lớp trưởng lớp 6A", "Số bàn học của lớp 6A"], x: "Đầu ra là kết quả thuật toán tạo ra khi làm xong các bước: ở đây là số bạn nữ của lớp 6A.", lv: 1 },
       { topic: "Thuật toán", type: "mc", q: "Để mô tả cùng một cách làm, Lan viết các bước 1, 2, 3 bằng lời, còn Hùng vẽ các hình nối với nhau bằng mũi tên. Nhận xét đúng là:", o: ["Cả hai đều mô tả thuật toán, theo hai cách", "Chỉ cách của Lan là mô tả thuật toán", "Chỉ cách của Hùng là mô tả thuật toán", "Cả hai cách đều không mô tả thuật toán"], x: "Có hai cách mô tả thuật toán: liệt kê các bước bằng ngôn ngữ tự nhiên (như Lan) và vẽ sơ đồ khối (như Hùng).", lv: 1 },
@@ -295,7 +295,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin6-gk2-ngau-nhien": {
-    note: "Giữa học kì II, sách Kết nối tri thức, Tin học 6: Bài 9–13. Có trường dạy Bài 9 ở học kì I, phụ huynh đối chiếu với đề cương của trường.",
+    note: "Tin học 6, Bài 9–13. Đề không có phần thực hành trên máy. Có trường dạy Bài 9 ở học kì I: xem đề cương của trường.",
     questions: [
       { topic: "Tìm kiếm và thay thế", type: "mc", q: "Trong truyện Lan viết, nhân vật chính tên là “Nam”; ở vài chỗ khác có cụm từ “Việt Nam”. Lan cho máy đổi tất cả chữ “Nam” trong truyện thành “Hùng” trong một lần. Sau khi đổi, cụm từ “Việt Nam” trong truyện sẽ thành:",
         o: ["Việt Hùng", "Việt Nam (giữ nguyên)", "Hùng", "Việt Nam Hùng"],

@@ -7,14 +7,14 @@
 // vừa đăng trong năm hỏi; lựa chọn chỉ ghi số bài). Công nghệ: tuổi học xong cao đẳng (số lớp của ba cấp phổ thông, thời gian học
 // cao đẳng ngắn nhất như sách), biểu đồ cột số chỗ làm (số ở đỉnh cột khớp chiều cao theo trục), mức độ phù hợp theo thang điểm của
 // Bài 5 và bảng đánh giá (đếm dấu × ở cột Khớp; đề không ghi sẵn cách tính điểm, thang xếp loại), hai sơ đồ khung
-// cơ cấu hệ thống giáo dục quốc dân: ô có tên, số hoặc “?” (ô bị che), màu ô theo chú thích (phần của hệ thống), mũi tên chỉ hướng
+// cơ cấu hệ thống giáo dục quốc dân: ô có tên, số hoặc “?” (ô bị che), màu và kí hiệu ô theo chú thích (phần của hệ thống; L57), mũi tên chỉ hướng
 // học tiếp (đoạn thẳng đi từ cạnh ô nguồn, đỉnh mũi tên chạm cạnh ô đích, không cắt ô khác); thử mọi cách điền tên vào các ô có số
-// hoặc bị che: chỉ một cách khớp màu và mọi mũi tên khớp hướng học tiếp theo khung (GD, như Bài 2 của sách), và cách đó đúng bằng
+// hoặc bị che: chỉ một cách khớp phần và mọi mũi tên khớp hướng học tiếp theo khung (GD, như Bài 2 của sách), và cách đó đúng bằng
 // cặp nối, thứ tự của câu. Bảng: đường kẻ ngang cách đều, chữ nằm trong một ô (giữa ô hoặc sát lề trái) và không tràn khỏi ô (ước
 // bề rộng chữ). Câu trả lời bằng số và câu có hình nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu cũ như hai cuốn sách “hoá”, “khoẻ”, “tuỳ”; “kĩ”, “lí”; số ngăn hàng nghìn bằng khoảng trắng; Tin học
 // không ghi số hiệu, năm ban hành của luật, nghị định; Công nghệ không có tên cơ quan mà sách in năm 2026 đã bỏ), lời dặn của đề
-// (các bài theo mục lục, câu về đề chung của Sở, Công nghệ nhắc mô đun tự chọn), dạng câu (khung Công văn 7991: mỗi kho ít nhất 4
+// (phạm vi bài, câu về đề chung của Sở, Công nghệ nhắc mô đun tự chọn), dạng câu (khung Công văn 7991: mỗi kho ít nhất 4
 // câu đúng/sai 4 ý, không lặp kiểu Đ/S; mỗi đề cố định có câu đúng/sai 4 ý và câu trả lời ngắn; câu nối có ô thừa), mức độ và ma
 // trận (chủ đề theo thứ tự bài), đáp án đúng không dài hơn hẳn lựa chọn sai, không là lựa chọn duy nhất có chữ của nhãn chủ đề, ba
 // lựa chọn sai không cùng mở đầu một chữ; rút thử nhiều lần (đúng ma trận, gặp đủ câu của kho; đã làm hết một đề cố định thì rút
@@ -130,29 +130,39 @@ const GD = {
 const SO_LOP = { "tiểu học": 5, "trung học cơ sở": 4, "trung học phổ thông": 3 };
 const CAO_DANG = [2, 3]; // số năm học cao đẳng của người tốt nghiệp trung học phổ thông (ít nhất, nhiều nhất)
 const THANG_BAI5 = [[1, 3, "không phù hợp"], [4, 6, "phù hợp một phần"], [7, 10, "phù hợp hoàn toàn"]];
-const MAU = { "sun-soft": "Giáo dục phổ thông", "ok-soft": "Giáo dục nghề nghiệp", "acc-soft": "Giáo dục đại học" };
+// màu ô của mỗi phần: MAU ở sơ đồ của Đề 1 (có chú thích: ba màu cách nhau từ 3:1 và kí hiệu ● ▲ ■, L57), MAU2 ở sơ đồ của Đề 2 (màu không phải dữ kiện)
+const MAU = { surface: "Giáo dục phổ thông", "acc 0.6": "Giáo dục nghề nghiệp", ink: "Giáo dục đại học" }, KI_HIEU = { surface: "●", "acc 0.6": "▲", ink: "■" };
+const MAU2 = { "sun-soft": "Giáo dục phổ thông", "ok-soft": "Giáo dục nghề nghiệp", "acc-soft": "Giáo dục đại học" };
 const hoc = (a, b) => GD[a][1].includes(b);
 
 /* Sơ đồ khung: ô là rect có rx, một dòng chữ ở giữa (tên, số của ô, hoặc “?” khi bị che); mũi tên là đoạn thẳng đi từ cạnh ô nguồn
    và đầu mũi tên (polygon tô ink: đỉnh trước, hai góc đáy sau, trung điểm đáy là đầu đoạn thẳng) có đỉnh chạm cạnh ô đích, không cắt
-   ô nào khác; chú thích (nếu có) là ô vuông nhỏ không rx với dòng chữ ngay bên phải. Trả về { o: [{ t, fill, h }], canh: [[nguồn,
-   đích]] (chỉ số trong o), chuThich: { màu: tên phần } }. */
+   ô nào khác; chú thích (nếu có) là ô vuông nhỏ không rx với dòng chữ ngay bên phải. Màu ghi kèm fill-opacity (“acc 0.6”); kí hiệu của ô là
+   hình tròn r 5 (●), tam giác (▲) hay hình vuông (■) vẽ bằng path trong ô. Trả về { o: [{ t, fill, kh, h }], canh: [[nguồn, đích]] (chỉ số
+   trong o), chuThich: { màu: tên phần }, khChuThich: { màu: kí hiệu } }. */
 const docKhung = (svg) => {
   daDoc.add(svg);
   const R = tags(svg, "rect"), TX = texts(svg), L = tags(svg, "line"), P = tags(svg, "polygon");
   TX.forEach(coChu);
   const hop = (r) => [num(r, "x"), num(r, "y"), num(r, "x") + num(r, "width"), num(r, "y") + num(r, "height")];
-  const chuThich = {};
+  const mauO = (r) => r.fill + (r["fill-opacity"] ? " " + r["fill-opacity"] : "");
+  const KH = tags(svg, "circle").filter((c) => c.r === "5").map((c) => ["●", num(c, "cx"), num(c, "cy")]).concat(tags(svg, "path").map((p) => {
+    const m = /^M([\d.]+),([\d.]+)(L[\d.]+,[\d.]+L[\d.]+,[\d.]+|h10v10h-10)Z$/.exec(p.d);
+    assert.ok(m, "kí hiệu là tam giác hay hình vuông: " + p.d);
+    return m[3] === "h10v10h-10" ? ["■", +m[1] + 5, +m[2] + 5] : ["▲", +m[1], +m[2] + 6];
+  }));
+  const kiHieu = (h) => { const k = KH.filter(([, x, y]) => x > h[0] && x < h[2] && y > h[1] && y < h[3]); assert.ok(k.length <= 1, "mỗi ô nhiều nhất một kí hiệu"); return k.length ? k[0][0] : ""; };
+  const chuThich = {}, khChuThich = {};
   R.filter((r) => !r.rx).forEach((r) => {
     const [, y0, x1, y1] = hop(r), t = TX.filter((t) => !t["text-anchor"] && +t.x > x1 && +t.x <= x1 + 10 && +t.y > y0 && +t.y <= y1);
     assert.equal(t.length, 1, "mỗi ô chú thích một dòng chữ ngay bên phải");
-    assert.ok(!(r.fill in chuThich), "mỗi màu một chú thích"); chuThich[r.fill] = t[0].t;
+    assert.ok(!(mauO(r) in chuThich), "mỗi màu một chú thích"); chuThich[mauO(r)] = t[0].t; khChuThich[mauO(r)] = kiHieu(hop(r));
   });
   const o = R.filter((r) => r.rx).map((r) => {
     const h = hop(r), t = TX.filter((t) => t["text-anchor"] === "middle" && close(+t.x, (h[0] + h[2]) / 2) && +t.y > h[1] && +t.y < h[3]);
     assert.equal(t.length, 1, "mỗi ô một dòng chữ ở giữa");
     assert.ok(rong(t[0]) <= h[2] - h[0] - 8, "chữ vừa ô: " + t[0].t);
-    return { t: t[0].t, fill: r.fill, h };
+    return { t: t[0].t, fill: mauO(r), kh: kiHieu(h), h };
   });
   assert.equal(TX.length, o.length + Object.keys(chuThich).length, "mọi chữ là chữ trong ô hoặc chú thích");
   const cat = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -171,7 +181,7 @@ const docKhung = (svg) => {
     for (let k = 1; k < 60; k++) { const s = [a[0] + ((d[0] - a[0]) * k) / 60, a[1] + ((d[1] - a[1]) * k) / 60]; assert.ok(!o.some((x) => trong(s, x.h)), "mũi tên không cắt ô nào"); }
     return [nguon[0], dich[0]];
   });
-  return { o, canh, chuThich };
+  return { o, canh, chuThich, khChuThich };
 };
 
 /* Biểu đồ cột: đường lưới ngang tô line, nhãn trục bên trái mỗi đường (text-anchor end); cột tô acc đứng trên đường 0, số ở đỉnh cột
@@ -243,6 +253,8 @@ const CHECKS = [
   { id: C.de1, has: "Nối mỗi ô được đánh số", right: (q) => {
     const s = docKhung(q.svg);
     assert.deepEqual(s.chuThich, MAU, "chú thích màu: phổ thông, nghề nghiệp, đại học");
+    assert.deepEqual(s.khChuThich, KI_HIEU, "chú thích có kí hiệu riêng của mỗi phần: màu không phải cách duy nhất (L57)");
+    s.o.forEach((x) => assert.equal(x.kh, KI_HIEU[x.fill], "ô có kí hiệu của phần như chú thích: " + x.t));
     s.o.filter((x) => !/^\d+$/.test(x.t)).forEach((x) => assert.equal(MAU[x.fill], GD[x.t][0], "ô có tên đúng màu của phần: " + x.t));
     const so = q.l.map((l) => { const i = s.o.findIndex((x) => "Ô số " + x.t === l); assert.ok(i >= 0, "cột trái là các ô có số của hình: " + l); return i; });
     assert.equal(so.length, s.o.filter((x) => /^\d+$/.test(x.t)).length, "cột trái có mọi ô có số");
@@ -275,7 +287,7 @@ const CHECKS = [
     const s = docKhung(q.svg);
     assert.deepEqual(s.chuThich, {}, "sơ đồ không có chú thích");
     s.o.filter((x) => x.t === "?").forEach((x) => assert.equal(x.fill, "surface", "ô bị che không tô màu của phần nào"));
-    s.o.filter((x) => x.t !== "?").forEach((x) => assert.equal(MAU[x.fill], GD[x.t][0], "ô có tên đúng màu của phần (như chú thích của sơ đồ kia): " + x.t));
+    s.o.filter((x) => x.t !== "?").forEach((x) => assert.equal(MAU2[x.fill], GD[x.t][0], "ô có tên đúng màu của phần: " + x.t));
     const dau = s.o.map((x, i) => i).filter((i) => !s.canh.some(([, v]) => v === i));
     assert.equal(dau.length, 1, "một ô đầu đường đi");
     const duong = [dau[0]];
@@ -331,16 +343,15 @@ kho.forEach((q) => chu(q).forEach((s) => {
   // nhân vật của sách Tin học 9 (An, Minh, Khoa) không dùng làm tên trong đề
   assert.ok(!/(?<![\p{L}])(?:An|Minh|Khoa)(?![\p{L}])(?! học)/u.test(s), at + "tên nhân vật của sách: " + s);
 }));
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.";
 MON.forEach((S) => {
   const nt = bank(S.de1).note;
   assert.equal(bank(S.de2).note, nt, S.m + ": hai đề cùng lời dặn");
-  assert.ok(nt.startsWith(`Sách Kết nối tri thức, ${S.ten} 9`) && nt.endsWith(SO), S.m + ": lời dặn ghi sách và câu về đề chung của Sở");
-  S.chuDe.forEach(([, n, ten]) => assert.ok(nt.includes(`Bài ${n} ${ten}`), S.m + ": lời dặn ghi Bài " + n + " " + ten));
+  assert.ok(nt.startsWith(S === T ? "Tin học 9, Bài 1–8:" : "Công nghệ 9 – Định hướng nghề nghiệp, Bài 1–5:") && nt.endsWith(SO), S.m + ": lời dặn ghi phạm vi và câu về đề chung của Sở");
   assert.ok(!/Thương binh và Xã hội|Tổng cục/.test(nt), S.m + ": lời dặn không có tên cơ quan cũ");
 });
-assert.ok(/Bài 3 Thực hành: Đánh giá chất lượng thông tin/.test(bank(T.de1).note) && /Bài 6 Thực hành: Khai thác phần mềm mô phỏng/.test(bank(T.de1).note) && /Bài 8 Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tác/.test(bank(T.de1).note) && /không có phần thực hành trên máy/.test(bank(T.de1).note), "Tin học: lời dặn ghi ba bài thực hành, hỏi qua tình huống");
-assert.ok(/mô đun tự chọn/.test(bank(C.de1).note) && /đối chiếu đề cương của trường/.test(bank(C.de1).note), "Công nghệ: lời dặn nhắc trường dạy mô đun tự chọn ở học kì I thì đối chiếu đề cương");
+assert.ok(/không có phần thực hành trên máy/.test(bank(T.de1).note), "Tin học: lời dặn ghi không có phần thực hành trên máy");
+assert.ok(/mô đun tự chọn/.test(bank(C.de1).note) && /xem đề cương của trường/.test(bank(C.de1).note), "Công nghệ: lời dặn nhắc trường dạy mô đun tự chọn ở học kì I thì xem đề cương");
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;

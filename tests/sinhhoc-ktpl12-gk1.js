@@ -38,7 +38,7 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   SACH_TEN: chữ của lời dặn sau “Sách Kết nối tri thức, ”; PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo
+   DAU: phần đầu của lời dặn (môn, phạm vi bài); PHAN: các phần của phạm vi (chia hết số câu của ma trận); BAI: chủ đề theo
    tên bài của sách (số bài để chia phần, đối chiếu mục lục); sau: câu của lời dặn nhắc trường kiểm tra hẹp hơn hay rộng hơn; PHAM_VI: chữ
    của môn trong phạm vi kì thi gk1-l12. */
 const BAI_SH = [["DNA và cơ chế tái bản DNA", 1], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 2], ["Điều hoà biểu hiện gene", 3],
@@ -46,12 +46,12 @@ const BAI_SH = [["DNA và cơ chế tái bản DNA", 1], ["Gene, hệ gene và q
   ["Mở rộng học thuyết Mendel", 9]];
 const BAI_KT = [["Tăng trưởng và phát triển kinh tế", 1], ["Hội nhập kinh tế quốc tế", 2], ["Bảo hiểm", 3], ["An sinh xã hội", 4]];
 const MON = [
-  { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-12", ki: "sh", SACH_TEN: "Sinh học 12, Phần bốn Di truyền học",
+  { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-12", ki: "sh", DAU: "Sinh học 12, Bài 1–9 (trừ bài thực hành): ",
     PHAN: [["Chương 1 Di truyền phân tử (Bài 1–6)", 1, 6], ["Chương 2 Di truyền nhiễm sắc thể (Bài 7–9)", 7, 9]],
     sau: "Trường chỉ kiểm tra đến Bài 7 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra đến Bài 10–12 thì ôn thêm đề cuối kì I.",
     PHAM_VI: "Sinh học: Bài 1–9 (trường kiểm tra đến Bài 12 thì xem đề cương của trường).",
     BAI: BAI_SH },
-  { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-12", ki: "kt", SACH_TEN: "Giáo dục kinh tế và pháp luật 12, Phần một Giáo dục kinh tế",
+  { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-12", ki: "kt", DAU: "Giáo dục kinh tế và pháp luật 12, Bài 1–4: ",
     PHAN: [["Bài 1–3 (Tăng trưởng và phát triển kinh tế; Hội nhập kinh tế quốc tế; Bảo hiểm)", 1, 3], ["Bài 4 (An sinh xã hội)", 4, 4]],
     sau: "Trường chỉ kiểm tra Bài 1–3 thì bỏ qua các câu Bài 4.",
     PHAM_VI: "GDKT&PL: Bài 1–4.",
@@ -94,7 +94,7 @@ const [SH, KT] = MON;
   MON.forEach((m) => {
     [...m.DE, m.pool.id].forEach((id) => assert.ok(ev.banks.includes(id), id + " gắn vào gk1-l12"));
     assert.ok(ev.scope.includes(m.PHAM_VI), "phạm vi của gk1-l12 ghi “" + m.PHAM_VI + "”");
-    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)/.exec(m.PHAM_VI)[1], m.ma + ": phần cuối của lời dặn đến đúng bài cuối của phạm vi");
+    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/–(\d+)/.exec(m.PHAM_VI)[1], m.ma + ": phần cuối của phạm vi (PHAN) đến đúng bài cuối của phạm vi");
   });
 }
 
@@ -338,10 +338,9 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), câu nhắc trường kiểm tra hẹp hơn hay rộng hơn; không có câu về đề chung của Sở
     const note = bank(id).note;
-    assert.ok(note.startsWith("Sách Kết nối tri thức, " + m.SACH_TEN + ". Phạm vi giữa học kì I: "), id + ": lời dặn mở đầu bằng sách và phạm vi");
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
-    assert.ok(note.includes(m.sau) && note.endsWith("Có lời giải từng câu.") && !/Sở GD&ĐT/.test(note), id + ": lời dặn nhắc trường kiểm tra hẹp hơn, rộng hơn, không nói đề chung của Sở");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
+    assert.ok(note.includes(m.sau) && !/Sở GD&ĐT/.test(note), id + ": lời dặn nhắc trường kiểm tra hẹp hơn, rộng hơn, không nói đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chương của lời dặn Sinh học đúng mục lục
   const readme = path.join(BOOK, "lop-12", m.sach, "README.md");

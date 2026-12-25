@@ -348,7 +348,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Hoá học 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Bài 1–13). Kiểm tra: tests/vatli-hoahoc11-ck1.js */
   "hoahoc11-ck1-de1": {
-    note: "Hoá học 11, Bài 1–13 (trừ bài ôn tập): ôn cân bằng hoá học, nitrogen – sulfur; trọng tâm đại cương về hoá học hữu cơ (Bài 10–13). Trường kiểm tra khác (ví dụ có thêm alkane) thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 11, Bài 1–13 (trừ bài ôn tập): ôn cân bằng hoá học, nitrogen – sulfur; trọng tâm đại cương về hoá học hữu cơ (Bài 10–13). Trường kiểm tra khác (ví dụ có thêm alkane) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Khái niệm về cân bằng hoá học", type: "mc", q: "Một phản ứng thuận nghịch trong bình kín đã đạt tới trạng thái cân bằng. Khi đó",
         o: ["phản ứng vẫn diễn ra theo cả hai chiều", "phản ứng đã dừng hẳn theo cả hai chiều", "nồng độ mọi chất trong bình bằng nhau", "các chất ban đầu đã phản ứng hết"],
@@ -425,7 +425,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc11-ck1-de2": {
-    note: "Hoá học 11, Bài 1–13 (trừ bài ôn tập): ôn cân bằng hoá học, nitrogen – sulfur; trọng tâm đại cương về hoá học hữu cơ (Bài 10–13). Trường kiểm tra khác (ví dụ có thêm alkane) thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 11, Bài 1–13 (trừ bài ôn tập): ôn cân bằng hoá học, nitrogen – sulfur; trọng tâm đại cương về hoá học hữu cơ (Bài 10–13). Trường kiểm tra khác (ví dụ có thêm alkane) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Khái niệm về cân bằng hoá học", type: "mc", q: "Trong phương trình hoá học, kí hiệu ⇌ cho biết phản ứng",
         o: ["xảy ra theo hai chiều ngược nhau", "chỉ xảy ra khi được đun nóng", "cần có chất xúc tác mới xảy ra", "xảy ra hoàn toàn theo một chiều"],
@@ -506,7 +506,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc11-ck1-ngau-nhien": {
-    note: "Hoá học 11, Bài 1–13, trọng tâm đại cương về hoá học hữu cơ (Bài 10–13). Trường kiểm tra khác (ví dụ có thêm alkane) thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 11, Bài 1–13, trọng tâm đại cương về hoá học hữu cơ (Bài 10–13). Trường kiểm tra khác (ví dụ có thêm alkane) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Khái niệm về cân bằng hoá học", type: "mc", q: "Một phản ứng thuận nghịch được thực hiện trong bình kín. Hình bên cho biết tốc độ phản ứng thuận (1) và tốc độ phản ứng nghịch (2) theo thời gian. Hệ mất bao lâu để đạt tới trạng thái cân bằng?",
         o: ["30 phút", "10 phút", "20 phút", "40 phút"],
@@ -577,7 +577,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Hoá học 11 · Kiểm tra giữa học kì I (sách Kết nối tri thức, bản in năm 2026, Bài 1–6 trừ bài ôn tập chương 3). Kiểm tra: tests/vatli-hoahoc11-gk1.js */
   "hoahoc11-gk1-de1": {
-    note: "Hoá học 11, Bài 1–6 (trừ bài ôn tập chương): cân bằng hoá học, cân bằng trong dung dịch nước, nitrogen, ammonia, muối ammonium, oxide của nitrogen, nitric acid, hiện tượng phú dưỡng. Trường kiểm tra cả Bài 7, 8 (sulfur, sulfuric acid) thì ôn thêm đề cuối kì I; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 11, Bài 1–6 (trừ bài ôn tập chương): cân bằng hoá học, cân bằng trong dung dịch nước, nitrogen, ammonia, muối ammonium, oxide của nitrogen, nitric acid, hiện tượng phú dưỡng. Trường kiểm tra cả Bài 7, 8 (sulfur, sulfuric acid) thì ôn thêm đề cuối kì I; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Khái niệm về cân bằng hoá học", type: "mc", q: "Phản ứng xảy ra trong trường hợp nào dưới đây là phản ứng một chiều?",
         o: ["Đốt dây magnesium trong khí oxygen", "Sục khí chlorine vào nước", "Nung đá vôi (CaCO₃) trong bình kín", "Cho hơi nước đi qua than nóng đỏ"],
@@ -657,7 +657,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc11-gk1-de2": {
-    note: "Hoá học 11, Bài 1–6 (trừ bài ôn tập chương): cân bằng hoá học, cân bằng trong dung dịch nước, nitrogen, ammonia, muối ammonium, oxide của nitrogen, nitric acid, hiện tượng phú dưỡng. Trường kiểm tra cả Bài 7, 8 (sulfur, sulfuric acid) thì ôn thêm đề cuối kì I; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 11, Bài 1–6 (trừ bài ôn tập chương): cân bằng hoá học, cân bằng trong dung dịch nước, nitrogen, ammonia, muối ammonium, oxide của nitrogen, nitric acid, hiện tượng phú dưỡng. Trường kiểm tra cả Bài 7, 8 (sulfur, sulfuric acid) thì ôn thêm đề cuối kì I; trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Khái niệm về cân bằng hoá học", type: "mc", q: "Dưới đây là bốn phản ứng và hằng số cân bằng KC của chúng ở 25 °C. Phản ứng nào xảy ra gần như hoàn toàn?",
         o: ["H₂(g) + Br₂(g) ⇌ 2HBr(g), KC = 2 · 10¹⁹", "N₂(g) + O₂(g) ⇌ 2NO(g), KC = 5 · 10⁻³¹", "2HI(g) ⇌ H₂(g) + I₂(g), KC = 1,3 · 10⁻³", "N₂O₄(g) ⇌ 2NO₂(g), KC = 4,6 · 10⁻³"],

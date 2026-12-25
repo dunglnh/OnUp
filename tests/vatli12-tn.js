@@ -8,7 +8,7 @@
 // 2 Vận dụng); phạm vi: mọi câu thuộc Vật lí 12, chủ đề đúng chữ chủ đề của ba kho Vật lí 12 (cuối kì I, giữa kì II, cuối năm), mỗi đề 40 ý
 // (mỗi câu Phần II tính 4 ý): Vật lí nhiệt 8, Khí lí tưởng 9, Từ trường 13, Vật lí hạt nhân 10 (tỉ lệ 20 – 22,5 – 32,5 – 25% của đề tham
 // khảo năm 2025), Phần I 3 – 4 – 7 – 4 câu, Phần II mỗi chương một câu, Phần III 1 – 1 – 2 – 2 câu; đoạn thông tin dùng chung (passages):
-// Phần III ba cặp câu liền nhau, mỗi cặp một đoạn; Phần I nhiều nhất một cặp; lời dặn ghi đúng số câu, số điểm, số ý mỗi chương (tính từ dữ liệu).
+// Phần III ba cặp câu liền nhau, mỗi cặp một đoạn; Phần I nhiều nhất một cặp; lời dặn ghi đúng các phần của đề, phạm vi.
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài), mục đó đọc số liệu trong đề bài hoặc đoạn thông tin rồi tính
 // lại đáp án bằng code: nhiệt lượng (Q = mcΔt, Q = λm, Q = Lm, cân bằng nhiệt, cả nước đá tan rồi nóng lên), định luật I (ΔU = A + Q, công
 // của khí đẩy pit-tông A = pSd, nén đẳng nhiệt khí lí tưởng thì ΔU = 0), thang Kelvin, định luật Boyle (cả bọt khí ở đáy hồ p = p₀ + ρgh),
@@ -903,11 +903,9 @@ DE.forEach((b) => {
     assert.ok(b.passages[p].title && b.passages[p].text && !/câu \d/i.test(b.passages[p].title + b.passages[p].text), at + ": đoạn " + p + " có tên, có chữ, không ghi số câu (đề “Ôn chủ đề” rút câu với số khác)"); });
   const capI = dem(0, 18, (q) => q.p);
   assert.ok(qs.slice(22).every((q) => q.p) && qs.slice(18, 22).every((q) => !q.p) && (capI === 0 || capI === 2) && ps.length === 3 + capI / 2, at + ": Phần III ba cặp, Phần I nhiều nhất một cặp câu dùng chung đoạn thông tin");
-  // lời dặn: số câu, số điểm, số ý mỗi chương tính từ dữ liệu
-  const [y1, y2, y3, y4] = yCh(0, 28);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `trong ${sum([y1, y2, y3, y4])} ý của đề (mỗi câu Phần II tính 4 ý) có ${y1} ý Vật lí nhiệt, ${y2} ý Khí lí tưởng, ${y3} ý Từ trường, ${y4} ý Vật lí hạt nhân`,
-    `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm)", "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-    "Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm)", "không quá 4 kí tự", "Đề không có câu tự chấm", "đề tham khảo năm 2025 và đề chính thức năm 2026"]
+  // lời dặn: các phần của đề, phạm vi
+  ["Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 18 câu nhiều lựa chọn (4,5 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ", "Phần III 6 câu trả lời ngắn (1,5 điểm)", "không quá 4 kí tự",
+    "Mọi câu thuộc Vật lí 12: vật lí nhiệt, khí lí tưởng, từ trường, vật lí hạt nhân."]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));
@@ -970,7 +968,6 @@ const TU_CHUNG = [...CD12, ...CHUONG.map((c) => c[0]), "mỗi ý sau đúng hay 
   "nhiệt dung riêng của nước", "nhiệt nóng chảy riêng của nước đá", "nhiệt hoá hơi riêng của nước", "coi tốc độ của sóng điện từ trong không khí là", "mặt phẳng khung vuông góc với các đường sức từ",
   "động năng tịnh tiến trung bình của phân tử khí", "tốc độ căn quân phương", 
   "điện áp hiệu dụng giữa hai đầu cuộn thứ cấp", "cuộn sơ cấp", "cuộn thứ cấp", "máy biến áp lí tưởng", "dòng điện foucault",
-  "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025", "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy",
   // cách hỏi, cách cho số liệu chung của đề Vật lí (không phải nội dung riêng của một câu)
   "giá trị của x là bao nhiêu", "lực từ tác dụng lên", "vuông góc với các đường sức", "hiện tượng cảm ứng điện từ", "thiết bị nào sau đây hoạt động", "một ấm điện có công suất",
   "năng lượng toả ra của mỗi phản ứng", "nhiệt độ tuyệt đối của khí", "áp suất của khí trong bình", "nhiệt độ của nước trong cốc",

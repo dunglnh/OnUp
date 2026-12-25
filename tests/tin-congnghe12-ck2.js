@@ -50,19 +50,18 @@ const sum = (a) => a.reduce((s, v) => s + v, 0);
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   DAU: câu phạm vi của lời dặn; PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); CHUONG: tên chủ đề, chương của sách nhắc
-   trong lời dặn (đối chiếu mục lục); SAU: các câu khác lời dặn phải có; BAI: chủ đề theo tên bài của sách; TU, DEN: bài đầu, bài cuối của
+   DAU: phần đầu của lời dặn (môn, phạm vi bài); PHAN: các phần của phạm vi (chia hết số câu của ma trận); CHUONG: tên chủ đề, chương của
+   sách trong phạm vi (đối chiếu mục lục); SAU: các câu khác lời dặn phải có; BAI: chủ đề theo tên bài của sách; TU, DEN: bài đầu, bài cuối của
    phạm vi; ON: các bài ôn, TAM: các bài trọng tâm (để so số câu); KHONG: bài thực hành, hội thảo trong phạm vi (không có chủ đề riêng);
    CU: chủ đề có ở kho giữa kì II (phải đúng chữ của kho đó); PHAM_VI: phạm vi của môn ghi ở ck2-l12. */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const MON = [
   { ma: "tin", ten: "Tin học", sachCo: ["tin-hoc-12-tin-hoc-ung-dung", "tin-hoc-12-khoa-hoc-may-tinh"], ki: "th",
-    dau: "Sách Kết nối tri thức, Tin học 12, phần chung của hai sách Định hướng Tin học ứng dụng và Định hướng Khoa học máy tính.",
-    DAU: "Phạm vi cuối năm học: phần CSS của Chủ đề 4 Giải quyết vấn đề với sự trợ giúp của máy tính (Bài 13–18) và Chủ đề 5 Hướng nghiệp với tin học (Bài 19–21), trọng tâm Bài 17, 19–20.",
+    DAU: "Tin học 12, phần chung của hai định hướng, Bài 13–20: ôn CSS (Bài 13–16), trọng tâm ",
     CHUONG: ["Chủ đề 4 Giải quyết vấn đề với sự trợ giúp của máy tính (", "Chủ đề 5 Hướng nghiệp với tin học ("],
     PHAN: [["Bài 13–16 (khái niệm CSS, định dạng văn bản, màu, khung)", 13, 16], ["Bài 17, 19–20 (các mức ưu tiên của bộ chọn, hướng nghiệp)", 17, 20]],
-    SAU: ["Bài 18 thực hành tổng hợp, Bài 21 hội thảo hướng nghiệp không có câu riêng",
-      "Trường kiểm tra cả phần riêng của định hướng Khoa học máy tính (Bài 22–30) hoặc Tin học ứng dụng (Bài 22–28) thì phụ huynh đối chiếu với đề cương của trường"],
+    SAU: ["(Bài 17), hướng nghiệp với tin học (Bài 19–20)",
+      "Trường kiểm tra cả phần riêng của định hướng Khoa học máy tính (Bài 22–30) hoặc Tin học ứng dụng (Bài 22–28) thì xem đề cương của trường"],
     PHAM_VI: "Tin học: phần chung Bài 13–21 (CSS, hướng nghiệp), trọng tâm Bài 17, 19–20",
     TU: 13, DEN: 21, ON: [13, 16], TAM: [17, 20], KHONG: [18, 21],
     // phần riêng của hai định hướng: bài cuối của sách (lời dặn ghi Bài 22–30, Bài 22–28)
@@ -70,13 +69,12 @@ const MON = [
     BAI: [["Khái niệm, vai trò của CSS", 13], ["Định dạng văn bản bằng CSS", 14], ["Tạo màu cho chữ và nền", 15], ["Định dạng khung", 16],
       ["Các mức ưu tiên của bộ chọn", 17], ["Dịch vụ sửa chữa và bảo trì máy tính", 19], ["Nhóm nghề quản trị trong ngành Công nghệ thông tin", 20]] },
   { ma: "congnghe", ten: "Công nghệ", sachCo: ["cong-nghe-12-cong-nghe-dien-dien-tu"], ki: "cn",
-    dau: "Sách Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần hai Công nghệ điện tử.",
-    DAU: "Phạm vi cuối năm học: Chương V–IX (Bài 13–26), trọng tâm Chương VIII–IX.",
+    DAU: "Công nghệ 12 – Công nghệ điện – điện tử, Bài 13–26 (trừ bài thực hành): ",
     CHUONG: ["Chương V Giới thiệu chung về kĩ thuật điện tử (", "Chương VI Linh kiện điện tử (", "Chương VII Điện tử tương tự (", "Chương VIII Điện tử số (", "Chương IX Vi điều khiển ("],
     PHAN: [["Chương V Giới thiệu chung về kĩ thuật điện tử (Bài 13–14)", 13, 14], ["Chương VI Linh kiện điện tử (Bài 15–17)", 15, 17],
       ["Chương VII Điện tử tương tự (Bài 18–20)", 18, 20], ["Chương VIII Điện tử số (Bài 21–23)", 21, 23], ["Chương IX Vi điều khiển (Bài 24–26)", 24, 26]],
-    SAU: ["Các bài thực hành (Bài 17, 20, 23, 26) không có câu riêng", "Trường chỉ kiểm tra Chương VIII–IX thì bỏ qua các câu Chương V–VII",
-      "Trường học sách Công nghệ 12 – Lâm nghiệp – Thuỷ sản thì phụ huynh đối chiếu với đề cương của trường"],
+    SAU: ["trọng tâm điện tử số, vi điều khiển (Chương VIII–IX)", "Trường chỉ kiểm tra Chương VIII–IX thì bỏ qua các câu Chương V–VII",
+      "trường học sách Lâm nghiệp – Thuỷ sản thì xem đề cương của trường"],
     PHAM_VI: "Công nghệ: Công nghệ điện – điện tử Bài 13–26, trọng tâm Chương VIII–IX",
     TU: 13, DEN: 26, ON: [13, 19], TAM: [21, 25], KHONG: [17, 20, 23, 26], RIENG: [],
     BAI: [["Khái quát về kĩ thuật điện tử", 13], ["Ngành nghề và dịch vụ trong lĩnh vực kĩ thuật điện tử", 14], ["Điện trở, tụ điện và cuộn cảm", 15],
@@ -98,7 +96,7 @@ MON.forEach((m) => {
   { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
   Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
   m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
-  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, /.test(pool.note) && /mỗi lần rút 25 câu theo ma trận như hai đề cố định/.test(pool.note) && /Sở GD&ĐT ra đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
+  if (m.rieng.length) assert.ok(pool.note.startsWith(m.DAU.split(" (trừ")[0]) && pool.note.endsWith(" " + SO), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.subject === m.ten && pool.grade === 12 && pool.minutes === 45 && pool.title === m.ten + " 12 · Cuối năm · Đề ngẫu nhiên", pool.id + ": môn, khối, số phút, tên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -891,25 +889,23 @@ MON.forEach((m) => {
     const qs = m.kho.filter((q) => q.src === id);
     assert.deepEqual([...new Set(qs.map((q) => q.topic))], CHU_DE, id + ": đủ chủ đề, đúng thứ tự");
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
-    // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), bài không có câu riêng, trường học khác phạm vi, câu về đề chung của Sở
+    // lời dặn: phạm vi, trường học khác phạm vi, câu về đề chung của Sở
     const note = bank(id).note;
     assert.equal(note, bank(m.DE[0]).note, id + ": hai đề cùng lời dặn");
-    assert.ok(note.startsWith(m.dau + " " + m.DAU), id + ": lời dặn mở đầu bằng sách, phạm vi");
-    m.CHUONG.forEach((c) => assert.ok(note.includes(c), id + ": lời dặn ghi " + c));
-    m.PHAN.forEach(([p, tu, den]) => { const k = dem_([tu, den]); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => dem_([tu, den]))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU), id + ": lời dặn mở đầu bằng phạm vi");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => dem_([tu, den]))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     m.SAU.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
-    assert.ok(note.endsWith("Có lời giải từng câu. " + SO), id + ": lời dặn kết thúc bằng câu về đề chung của Sở");
+    assert.ok(note.endsWith(" " + SO), id + ": lời dặn kết thúc bằng câu về đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); bài không có chủ đề riêng là bài thực hành, hội thảo; tên chủ đề, chương
-  // của lời dặn đúng mục lục; bài cuối phần riêng của hai định hướng Tin học đúng như lời dặn ghi
+  // trong phạm vi đúng mục lục; bài cuối phần riêng của hai định hướng Tin học đúng như lời dặn ghi
   m.sachCo.forEach((sach) => {
     const readme = path.join(BOOK, "lop-12", sach, "README.md");
     if (!fs.existsSync(readme)) return;
     const md = fs.readFileSync(readme, "utf8"), ml = Object.fromEntries([...md.matchAll(/Bài (\d+)[.:] ([^|*·]+?) \|/g)].map((x) => [+x[1], x[2].trim()]));
     m.BAI.forEach(([t, b]) => assert.equal(t, ml[b], m.ma + ": tên Bài " + b + " theo mục lục của " + sach));
     m.KHONG.forEach((b) => assert.ok(/^(?:Thực hành|Hội thảo)/.test(ml[b]), m.ma + ": Bài " + b + " (" + ml[b] + ") không có chủ đề riêng"));
-    m.CHUONG.forEach((p) => { const c = /^(Chủ đề|Chương) (\d+|[IVX]+) (.+?) \($/.exec(p); assert.ok(c, "tên trong lời dặn: " + p);
+    m.CHUONG.forEach((p) => { const c = /^(Chủ đề|Chương) (\d+|[IVX]+) (.+?) \($/.exec(p); assert.ok(c, "tên chủ đề, chương: " + p);
       assert.ok(md.includes("**" + c[1] + " " + c[2] + ". " + c[3] + "**") || md.includes("**" + c[1] + " " + c[2] + ". " + c[3].toUpperCase() + "**"), m.ma + ": tên " + c[1] + " " + c[2] + " theo mục lục của " + sach); });
     const r = m.RIENG.find((x) => x[0] === sach);
     if (r) assert.ok(ml[r[1]] && !ml[r[1] + 1], m.ma + ": " + sach + " kết thúc ở Bài " + r[1]);
@@ -1018,10 +1014,10 @@ MON.forEach((m) => {
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n") + "\nĐáp án bằng chữ có ở câu cùng chủ đề của kho giữa kì II (xem tay):\n" + chuLoCD.join("\n"));
 // đã xem (Phiên N12-ck2-tin-congnghe): tên màu, tên cổng logic, tên chương, kĩ năng mềm chung của mọi nghề; câu kia không nói tới điều câu
 // này hỏi. “cam”: màu chữ của mẫu ở câu khác (CSS ngoài, viền của khung thông báo, :hover ở phần tử cha), không nói mẫu nào thắng khi liên kết
-// vừa :visited vừa :hover; “giải quyết vấn đề”: tên Chủ đề 4 trong lời dặn, không nói kĩ năng của nghề sửa chữa; “quản lí thời gian”: bài tự
+// vừa :visited vừa :hover; “quản lí thời gian”: bài tự
 // luận về tin tuyển kĩ thuật viên sửa máy (Bài 19) xếp kĩ năng mềm của nghề đó, không nói về nhóm nghề quản trị; “cổng NOR”, “cổng NAND”: câu
 // đúng/sai 4 ý tính lối ra của các cổng, câu tự luận chọn cổng NAND, không nói kí hiệu của cổng.
-const DA_XEM = ["th1#18 → th2#14: cam", "th2#7 → th2#14: cam", "th2#19 → th2#14: cam", "lời dặn tin → th2#20: giải quyết vấn", "lời dặn tin → th2#20: quyết vấn đề",
+const DA_XEM = ["th1#18 → th2#14: cam", "th2#7 → th2#14: cam", "th2#19 → th2#14: cam",
   "th1#22 → th2#23: quản lí thời", "th1#22 → th2#23: lí thời gian", "cn2#12 → cn1#10: cổng nor", "cn2#12 → cn2#10: cổng nand", "cn2#14 → cn2#10: cổng nand"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));

@@ -46,31 +46,30 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   DAU: phần đầu của lời dặn (sách, phạm vi); PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); SAU: câu lời dặn nhắc trường học
-   khác phạm vi; CUOI: câu ngay trước câu về đề chung của Sở; PHAM_VI: phạm vi của môn ghi ở ck2-l12; BAI: chủ đề theo tên bài của sách (số
+   DAU: phần đầu của lời dặn (môn, phạm vi bài); PHAN: các phần của phạm vi (chia hết số câu của ma trận); SAU: câu lời dặn nhắc trường học
+   khác phạm vi; PHAM_VI: phạm vi của môn ghi ở ck2-l12; BAI: chủ đề theo tên bài của sách (số
    bài để chia phần, đối chiếu mục lục); ON: các bài ôn (chủ đề đúng chữ kho giữa kì II); TAM: các bài trọng tâm; KHONG: bài thực hành, dự án
    trong phạm vi (không có chủ đề riêng); RUT_GON: tên bài rút gọn cho vừa mã đề "Ôn chủ đề" (tối đa 80 kí tự) và tên đầy đủ trong mục lục. */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const MON = [
   { ma: "sinhhoc", ten: "Sinh học", sach: "sinh-hoc-12", ki: "sh",
-    DAU: "Sách Kết nối tri thức, Sinh học 12. Phạm vi cuối năm học: Chương 6–8 (Bài 23–35), trọng tâm Chương 7–8. ",
+    DAU: "Sinh học 12, Bài 23–35 (trừ bài thực hành): ",
     PHAN: [["Chương 6 Môi trường và sinh thái học quần thể (Bài 23–25; ôn)", 23, 25], ["Chương 7 Sinh thái học quần xã (Bài 26–32)", 26, 32],
       ["Chương 8 Sinh thái học phục hồi, bảo tồn và phát triển bền vững (Bài 33–35)", 33, 35]],
-    SAU: ["Bài 25, 27, 32 là bài thực hành, Bài 35 là bài dự án nên không có câu riêng.",
-      "Trường kiểm tra cả Phần năm Tiến hoá (Bài 19–22) thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường."],
-    CUOI: "Một số câu cần máy tính cầm tay. Có lời giải từng câu.", PHAM_VI: "Sinh học: Bài 23–35, trọng tâm Bài 26–34",
+    SAU: ["trọng tâm sinh thái học quần xã (Bài 26–32)", "Trường kiểm tra cả phần Tiến hoá (Bài 19–22) thì ôn thêm đề giữa kì II và xem đề cương của trường", "một số câu cần máy tính cầm tay"],
+    PHAM_VI: "Sinh học: Bài 23–35, trọng tâm Bài 26–34",
     ON: [23, 24], TAM: [26, 34], KHONG: [25, 27, 32, 35],
     BAI: [["Môi trường và các nhân tố sinh thái", 23], ["Sinh thái học quần thể", 24], ["Quần xã sinh vật", 26], ["Hệ sinh thái", 28],
       ["Trao đổi vật chất và chuyển hoá năng lượng trong hệ sinh thái", 29], ["Diễn thế sinh thái", 30], ["Sinh quyển, khu sinh học và chu trình sinh – địa – hoá", 31],
       ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 33], ["Phát triển bền vững", 34]],
     RUT_GON: {} },
   { ma: "ktpl", ten: "GDKT&PL", sach: "giao-duc-kinh-te-va-phap-luat-12", ki: "kt",
-    DAU: "Sách Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần hai Giáo dục pháp luật. Phạm vi cuối năm học: Bài 10–16, trọng tâm Bài 12–16. ",
+    DAU: "Giáo dục kinh tế và pháp luật 12, Bài 10–16: ",
     PHAN: [["Bài 10–11 (ôn: hôn nhân và gia đình; học tập)", 10, 11],
       ["Bài 12–13 (chăm sóc sức khoẻ, an sinh xã hội; di sản văn hoá, môi trường, tài nguyên thiên nhiên)", 12, 13],
       ["Bài 14–16 (pháp luật quốc tế; dân cư, lãnh thổ, chủ quyền quốc gia; WTO và hợp đồng thương mại quốc tế)", 14, 16]],
-    SAU: ["Trường kiểm tra cả Bài 8–9 thì ôn thêm các đề giữa kì II và phụ huynh đối chiếu với đề cương của trường."],
-    CUOI: "Phần lớn là câu tình huống. Có lời giải từng câu.", PHAM_VI: "GDKT&PL: Bài 10–16, trọng tâm Bài 12–16",
+    SAU: ["(Bài 12–16)", "Phần lớn là câu tình huống", "trường kiểm tra cả Bài 8–9 thì ôn thêm đề giữa kì II"],
+    PHAM_VI: "GDKT&PL: Bài 10–16, trọng tâm Bài 12–16",
     ON: [10, 11], TAM: [12, 16], KHONG: [],
     BAI: [["Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình", 10], ["Quyền và nghĩa vụ của công dân trong học tập", 11],
       ["Quyền và nghĩa vụ về chăm sóc sức khoẻ, bảo đảm an sinh xã hội", 12], ["Quyền và nghĩa vụ về di sản văn hoá, môi trường, tài nguyên", 13],
@@ -94,7 +93,7 @@ MON.forEach((m) => {
   { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
   Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
   m.rieng.forEach((q, i) => ten.set(q, m.ki + "r#" + (i + 1)));
-  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, /.test(pool.note) && /mỗi lần rút 25 câu theo ma trận như hai đề cố định/.test(pool.note) && /Sở GD&ĐT ra đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
+  if (m.rieng.length) assert.ok(pool.note.startsWith(m.DAU.split(" (trừ")[0] + ", trọng tâm Chương 7–8.") && /Sở GD&ĐT ra đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.title === m.ten + " 12 · Cuối năm · Đề ngẫu nhiên" && pool.grade === 12 && pool.subject === m.ten && pool.minutes === 45, m.ma + ": tên, khối, môn, số phút của đề ngẫu nhiên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -480,11 +479,10 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), trường học khác phạm vi, câu về đề chung của Sở
     const note = bank(id).note;
-    assert.ok(note.startsWith(m.DAU + m.PHAN[0][0]), id + ": lời dặn mở đầu bằng sách, phạm vi");
-    m.PHAN.forEach(([p, a, b]) => assert.ok(note.includes(p + " " + dem_([a, b]) + " câu"), id + ": lời dặn ghi “" + p + " " + dem_([a, b]) + " câu”"));
-    assert.equal(sum(m.PHAN.map(([, a, b]) => dem_([a, b]))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, a, b]) => dem_([a, b]))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     m.SAU.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
-    assert.ok(note.endsWith(m.CUOI + " " + SO), id + ": lời dặn kết thúc bằng “" + m.CUOI + "” và câu về đề chung của Sở");
+    assert.ok(note.endsWith(" " + SO), id + ": lời dặn kết thúc bằng câu về đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chương, phần của lời dặn đúng mục lục; bài không có chủ đề riêng là
   // bài thực hành, dự án
@@ -494,7 +492,6 @@ MON.forEach((m) => {
     m.BAI.forEach(([t, b]) => assert.equal(m.RUT_GON[t] || t, ml[b], m.ma + ": tên Bài " + b + " theo mục lục"));
     m.KHONG.forEach((b) => assert.ok(/^(?:Thực hành|Dự án)/.test(ml[b]), m.ma + ": Bài " + b + " (" + ml[b] + ") không có chủ đề riêng"));
     m.PHAN.forEach(([p]) => { const c = /^Chương (\d+) (.+) \(Bài/.exec(p); if (c) assert.ok(md.includes("Chương " + c[1] + ". " + c[2].toUpperCase()), m.ma + ": tên chương " + c[1] + " theo mục lục"); });
-    const ph = /Phần (hai|năm|sáu) ([^.]+)\. Phạm vi/.exec(m.DAU); if (ph) assert.ok(md.includes("Phần " + ph[1] + ": " + ph[2]), m.ma + ": tên phần theo mục lục");
   }
   // dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý, trả lời ngắn (số), tự luận tự chấm
   assert.ok(m.kho.every((q) => ["mc", "tf4", "num", "essay"].includes(q.type)), m.ma + ": dạng câu");

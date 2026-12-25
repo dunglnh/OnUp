@@ -45,7 +45,7 @@ const P1 = "Phần I. Đọc hiểu và viết đoạn văn", P2 = "Phần II. �
 const DOC1 = { truyện: "Đọc hiểu truyện", thơ: "Đọc hiểu thơ", kí: "Đọc hiểu kí" }; // thể loại ghi ở tên đoạn đọc → chủ đề
 const DOC2 = ["Đọc hiểu văn bản nghị luận", "Đọc hiểu văn bản thông tin"];
 const VIET1 = "Viết đoạn văn nghị luận văn học", VIET2 = "Viết bài văn nghị luận xã hội";
-const NOTE0 = "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở.";
+const NOTE0 = "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở.";
 // vấn đề nghị luận xã hội của từng đề: [cụm chữ có trong đề bài câu viết bài văn, từ khoá của vấn đề…]; sáu đề không lặp vấn đề.
 // Từ khoá có trong đề bài câu viết bài văn của đề và không có ở đề bài câu tự luận nghị luận, nêu ý kiến nào của các kho Ngữ văn,
 // Tiếng Việt khác, của các đề thi thử khác (dò ở dưới; đề mới chọn vấn đề chưa có rồi thêm vào đây).
@@ -142,8 +142,8 @@ DE.forEach((b) => {
   // note: câu chung, đề thật đọc hiểu là tự luận, điểm chấm tự động và câu tự luận tính từ dữ liệu, thể loại hai văn bản
   const G = Quiz.grade(qs, []), ess = qs.filter((q) => q.type === "essay");
   assert.ok(b.note.startsWith(NOTE0), at + ": note mở đầu bằng câu chung về khung đề TP.HCM");
-  assert.ok(/Ở đề thật, câu đọc hiểu là câu tự luận/.test(b.note), at + ": note ghi đề thật đọc hiểu là câu tự luận");
-  const m = /app chấm tự động [^(]*\(([\d,]+) điểm\), còn (\S+) câu tự luận \(([\d,]+) điểm\)/.exec(b.note);
+  assert.ok(/ở đề thật, câu đọc hiểu là câu tự luận/.test(b.note), at + ": note ghi đề thật đọc hiểu là câu tự luận");
+  const m = /App chấm [^(]*\(([\d,]+) điểm\), bạn tự chấm (\S+) câu tự luận \(([\d,]+) điểm\)/.exec(b.note);
   assert.ok(m, at + ": note ghi phần chấm tự động và phần tự chấm");
   assert.deepEqual([m[1], m[2], m[3]], [diem(G.auto), SOCHU[ess.length], diem(sum(ess.map((q) => q.pt)))], at + ": số điểm, số câu trong note khớp dữ liệu");
   const t1 = qs.find((q) => q.part === P1).topic, t2 = qs.find((q) => q.part === P2).topic;

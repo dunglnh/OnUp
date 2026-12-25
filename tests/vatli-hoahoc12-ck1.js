@@ -40,10 +40,11 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
+   PHAN: các phần của phạm vi (chia hết số câu của ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
    lục); RUT_GON: tên bài rút gọn cho vừa nhãn trên câu và mã đề "Ôn chủ đề" (tối đa 80 kí tự). */
 const MON = [
   { ma: "vatli", ten: "Vật lí", sach: "vat-li-12", ki: "vl",
+    DAU: "Vật lí 12, Bài 1–13: ",
     PHAN: [["Chương I Vật lí nhiệt (Bài 1–7)", 1, 7], ["Chương II Khí lí tưởng (Bài 8–13)", 8, 13]],
     sau: "Trường đã học thêm Bài 14–15 (Từ trường)",
     BAI: [["Cấu trúc của chất. Sự chuyển thể", 1], ["Nội năng. Định luật I của nhiệt động lực học", 2], ["Nhiệt độ. Thang nhiệt độ – nhiệt kế", 3],
@@ -51,6 +52,7 @@ const MON = [
       ["Định luật Charles", 10], ["Phương trình trạng thái của khí lí tưởng", 11], ["Áp suất khí. Động năng phân tử và nhiệt độ", 12]],
     RUT_GON: { "Áp suất khí. Động năng phân tử và nhiệt độ": "Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ" } },
   { ma: "hoahoc", ten: "Hóa học", sach: "hoa-hoc-12", ki: "hh",
+    DAU: "Hoá học 12, Bài 1–15: ",
     PHAN: [["Chương 1 Ester – Lipid, Chương 2 Carbohydrate (Bài 1–7)", 1, 7], ["Chương 3 Hợp chất chứa nitrogen, Chương 4 Polymer (Bài 8–14)", 8, 14],
       ["Bài 15 Thế điện cực và nguồn điện hoá học", 15, 15]],
     sau: "Trường đã học thêm Bài 16 (Điện phân)",
@@ -509,7 +511,7 @@ assert.ok(soPT > 0, "có phương trình hoá học");
 HH.kho.forEach((q) => chu(q).forEach((s) => e0De(s)));
 
 /* ---------- lời dặn, mức độ, ma trận ---------- */
-const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 MON.forEach((m) => {
   const M = m.M, cells = Object.values(M), CHU_DE = m.BAI.map((b) => b[0]), soBai = Object.fromEntries(m.BAI);
@@ -525,8 +527,8 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: phạm vi, số câu mỗi phần (tính từ ma trận), bài học tiếp theo, câu về đề chung của Sở
     const note = bank(id).note;
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     assert.ok(note.includes(m.sau) && note.endsWith(SO), id + ": lời dặn nhắc bài học tiếp theo và đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book)

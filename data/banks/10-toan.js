@@ -5,7 +5,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; Chương VI 13 câu, Chương VII 12 câu) và 50 câu riêng của đề ngẫu nhiên
      chia gấp đôi ma trận đó. Câu tự soạn; đáp án, hình tính lại bằng tests/toan10-gk2.js. */
   "toan10-gk2-de1": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Toán 10 tập hai, Bài 15–22): hàm số, hàm số bậc hai, dấu của tam thức bậc hai, phương trình quy về phương trình bậc hai; phương trình đường thẳng, vị trí tương đối giữa hai đường thẳng, góc và khoảng cách, đường tròn trong mặt phẳng toạ độ, ba đường conic. Chủ đề ghi theo tên bài. Trường chỉ kiểm tra đến Bài 21 thì bỏ qua các câu về elip, hypebol, parabol (Bài 22). Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 10 tập hai, Bài 15–22: hàm số, hàm số bậc hai, dấu của tam thức bậc hai, phương trình quy về phương trình bậc hai; phương trình đường thẳng, đường tròn, ba đường conic trong mặt phẳng toạ độ. Trường chỉ kiểm tra đến Bài 21 thì bỏ qua các câu về elip, hypebol, parabol (Bài 22). Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số", type: "mc", q: "Cho hàm số y = f(x) xác định trên đoạn [−3; 4] và có đồ thị là đường gấp khúc như hình vẽ. Hàm số đồng biến trên khoảng nào dưới đây?",
         svg: "<svg viewBox=\"0 0 286 234\" width=\"286\"><title>Đồ thị của hàm số y = f(x) là một đường gấp khúc trên lưới ô vuông</title><line x1=\"26\" y1=\"28\" x2=\"26\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"52\" y1=\"28\" x2=\"52\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"78\" y1=\"28\" x2=\"78\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"104\" y1=\"28\" x2=\"104\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"130\" y1=\"28\" x2=\"130\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"156\" y1=\"28\" x2=\"156\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"182\" y1=\"28\" x2=\"182\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"208\" y1=\"28\" x2=\"208\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"234\" y1=\"28\" x2=\"234\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"260\" y1=\"28\" x2=\"260\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"210\" x2=\"260\" y2=\"210\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"184\" x2=\"260\" y2=\"184\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"158\" x2=\"260\" y2=\"158\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"132\" x2=\"260\" y2=\"132\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"106\" x2=\"260\" y2=\"106\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"80\" x2=\"260\" y2=\"80\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"54\" x2=\"260\" y2=\"54\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"26\" y1=\"28\" x2=\"260\" y2=\"28\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"22\" y1=\"132\" x2=\"272\" y2=\"132\" stroke-width=\"1.5\"/><polygon points=\"279,132 270,128 270,136\" fill=\"ink\" stroke=\"none\"/><line x1=\"130\" y1=\"214\" x2=\"130\" y2=\"16\" stroke-width=\"1.5\"/><polygon points=\"130,9 126,18 134,18\" fill=\"ink\" stroke=\"none\"/><polyline points=\"52,80 104,184 182,54 234,106\" stroke=\"acc\" stroke-width=\"2\" fill=\"none\"/><text x=\"49\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"101\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"156\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"182\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"234\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"125\" y=\"188.5\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"125\" y=\"110.5\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"125\" y=\"84.5\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"125\" y=\"58.5\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"276\" y=\"149\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"142\" y=\"15\" text-anchor=\"middle\" font-style=\"italic\">y</text><text x=\"122\" y=\"148\" text-anchor=\"middle\" font-style=\"italic\">O</text></svg>",
@@ -88,7 +88,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan10-gk2-de2": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Toán 10 tập hai, Bài 15–22): hàm số, hàm số bậc hai, dấu của tam thức bậc hai, phương trình quy về phương trình bậc hai; phương trình đường thẳng, vị trí tương đối giữa hai đường thẳng, góc và khoảng cách, đường tròn trong mặt phẳng toạ độ, ba đường conic. Chủ đề ghi theo tên bài. Trường chỉ kiểm tra đến Bài 21 thì bỏ qua các câu về elip, hypebol, parabol (Bài 22). Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 10 tập hai, Bài 15–22: hàm số, hàm số bậc hai, dấu của tam thức bậc hai, phương trình quy về phương trình bậc hai; phương trình đường thẳng, đường tròn, ba đường conic trong mặt phẳng toạ độ. Trường chỉ kiểm tra đến Bài 21 thì bỏ qua các câu về elip, hypebol, parabol (Bài 22). Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số", type: "mc", q: "Đồ thị của hàm số y = (2x + 3)/(x − 1) đi qua điểm nào dưới đây?",
         o: ["(2; 7)", "(0; 3)", "(−1; 1/2)", "(4; 3)"],
@@ -168,7 +168,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan10-gk2-ngau-nhien": {
-    note: "Toán 10 tập hai, Bài 15–22. Trường chỉ kiểm tra đến Bài 21 thì bỏ qua các câu về elip, hypebol, parabol. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 10 tập hai, Bài 15–22. Trường chỉ kiểm tra đến Bài 21 thì bỏ qua các câu về elip, hypebol, parabol. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số", type: "num", q: "Cho hàm số f(x) = x² − 3x nếu x ≥ 0 và f(x) = 2x + 5 nếu x < 0. Tính f(−2) + f(4).", ans: 5,
         x: "Vì −2 < 0 nên f(−2) = 2 · (−2) + 5 = 1. Vì 4 ≥ 0 nên f(4) = 4² − 3 · 4 = 4. Cộng lại: f(−2) + f(4) = 1 + 4.", lv: 1 },
@@ -320,7 +320,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng; 13 câu Bài 23–27, 12 câu ôn Bài 15–22) và 48 câu riêng của đề ngẫu nhiên.
      Câu tự soạn; đáp án, hình tính lại bằng tests/toan10-ck2.js. */
   "toan10-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Toán 10 tập hai, Bài 15–27): 13 câu phần sau giữa kì II (Bài 23–27: quy tắc đếm; hoán vị, chỉnh hợp và tổ hợp; nhị thức Newton; biến cố và định nghĩa cổ điển của xác suất; thực hành tính xác suất theo định nghĩa cổ điển) và 12 câu ôn Bài 15–22 (hàm số và đồ thị, phương pháp toạ độ trong mặt phẳng). Chủ đề ghi theo tên bài. Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 10 tập hai, Bài 15–27: trọng tâm quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp, nhị thức Newton, xác suất (Bài 23–27); ôn hàm số và đồ thị, phương pháp toạ độ trong mặt phẳng. Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số", type: "mc", q: "Tập xác định của hàm số y = (x + 1)/(x² − 4) là",
         o: ["ℝ \\ {−2; 2}", "ℝ \\ {2}", "ℝ \\ {−1}", "(−2; 2)"],
@@ -394,7 +394,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan10-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Toán 10 tập hai, Bài 15–27): 13 câu phần sau giữa kì II (Bài 23–27: quy tắc đếm; hoán vị, chỉnh hợp và tổ hợp; nhị thức Newton; biến cố và định nghĩa cổ điển của xác suất; thực hành tính xác suất theo định nghĩa cổ điển) và 12 câu ôn Bài 15–22 (hàm số và đồ thị, phương pháp toạ độ trong mặt phẳng). Chủ đề ghi theo tên bài. Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 10 tập hai, Bài 15–27: trọng tâm quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp, nhị thức Newton, xác suất (Bài 23–27); ôn hàm số và đồ thị, phương pháp toạ độ trong mặt phẳng. Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số", type: "mc", q: "Một bồn chứa đang có 300 lít nước. Một máy bơm bơm thêm nước vào bồn với lưu lượng 25 lít mỗi phút (bồn chưa đầy). Kí hiệu V(t) là số lít nước có trong bồn sau t phút bơm. Hàm số V(t) có công thức là",
         o: ["V(t) = 300 + 25t", "V(t) = 25 + 300t", "V(t) = 300 − 25t", "V(t) = 325t"],
@@ -472,7 +472,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan10-ck2-ngau-nhien": {
-    note: "Mỗi đề 25 câu theo ma trận: 13 câu phần sau giữa kì II (Bài 23–27), 12 câu ôn Bài 15–22. Chủ đề ghi theo tên bài. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Toán 10 tập hai, Bài 15–27, trọng tâm Bài 23–27. Trường chỉ kiểm tra phần sau giữa kì II thì bỏ qua các câu ôn. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Hàm số", type: "mc", q: "Điểm nào dưới đây thuộc đồ thị của hàm số y = √(5 − x) + 1?",
         o: ["(1; 3)", "(4; 1)", "(−4; 3)", "(6; 1)"],

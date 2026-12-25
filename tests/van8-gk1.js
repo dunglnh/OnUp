@@ -85,12 +85,10 @@ const TU_CHUNG = ["người soạn viết", "mỗi ý sau đúng hay sai", "từ
   [S.de1, S.de2, S.pool].forEach((id) => assert.ok(e.banks.includes(id), "gk1-l8 gắn " + id));
   assert.ok(/Ngữ văn: Bài 1–2\./.test(e.scope), "phạm vi của gk1-l8 ghi Ngữ văn Bài 1–2");
 }
-// lời dặn: phạm vi, ma trận, nhắc trường kiểm tra cả Bài 3
+// lời dặn: phạm vi, nhắc trường kiểm tra cả Bài 3
 [d1, d2].forEach((b) => {
-  assert.ok(/^Giữa học kì I \(Bài 1–2\), sách Kết nối tri thức, Ngữ văn 8 tập một\./.test(b.note), b.id + ": lời dặn ghi phạm vi");
-  assert.ok(/10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": lời dặn ghi ma trận");
+  assert.ok(/^Ngữ văn 8 tập một, Bài 1–2: /.test(b.note), b.id + ": lời dặn ghi phạm vi");
   assert.ok(/Trường kiểm tra cả Bài 3 .* thì ôn thêm đề cuối kì I\./.test(b.note), b.id + ": lời dặn nhắc trường kiểm tra cả Bài 3");
-  assert.ok(!/Có lời giải từng câu/.test(b.note), b.id + ": lời dặn ngắn không ghi “Có lời giải từng câu.” (UX24)");
 });
 // không hỏi văn bản của sách (Ngữ văn 8 tập một: văn bản đọc, Thực hành đọc, bài viết tham khảo của Bài 1–2); so tên có phân biệt hoa thường
 // (Rút ra N8-gk2-van)

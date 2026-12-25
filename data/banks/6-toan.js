@@ -405,7 +405,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Toán 6 · Đề ngẫu nhiên giữa học kì I: câu riêng của ngân hàng (Phiên N24) ----------
      Mỗi chủ đề có câu ở cả ba mức; Chương III (Số nguyên; Nhân, chia số nguyên) chỉ có ở Đề 2 và các câu dưới đây. */
   "toan6-gk1-ngau-nhien": {
-    note: "Chương I–III (Bài 1–17), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Lớp chưa học số nguyên (Chương III) thì làm Đề 1. Có lời giải từng câu.",
+    note: "Chương I–III (Bài 1–17), sách Kết nối tri thức. Lớp chưa học số nguyên (Chương III) thì làm Đề 1.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "match", q: "Nối mỗi tính chất ở cột trái với đẳng thức tương ứng ở cột phải (a, b, c là các số tự nhiên).", l: ["Tính chất giao hoán của phép cộng", "Tính chất kết hợp của phép nhân", "Tính chất phân phối của phép nhân đối với phép cộng", "Cộng với số 0"], r: ["a + b = b + a", "(a · b) · c = a · (b · c)", "a · (b + c) = a · b + a · c", "a + 0 = a", "a · 1 = a"],
         x: "Giao hoán: đổi chỗ các số hạng thì tổng không đổi, a + b = b + a. Kết hợp của phép nhân: (a · b) · c = a · (b · c). Phân phối của phép nhân đối với phép cộng: a · (b + c) = a · b + a · c. Cộng với số 0: a + 0 = a. Đẳng thức a · 1 = a là tính chất nhân với số 1.", lv: 1 },
@@ -524,7 +524,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      cuối kì I, 10 Biết – 8 Hiểu – 7 Vận dụng, 3 câu tự luận tự chấm. Không nằm trong kho của đề ngẫu nhiên giữa kì I (Chương I–III).
      Câu tự soạn; đáp án tính lại bằng tests/toan6-gk1.js. */
   "toan6-gk1-de3": {
-    note: "Chương I, II và IV (Bài 1–12, Bài 18–20), sách Kết nối tri thức, cho trường dạy song song số và hình (giữa kì I thi Chương IV thay cho Chương III). Đề không có câu về số nguyên. Có lời giải từng câu.",
+    note: "Chương I, II và IV (Bài 1–12, Bài 18–20), sách Kết nối tri thức, cho trường dạy song song số và hình (giữa kì I thi Chương IV thay cho Chương III). Đề không có câu về số nguyên.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Cho tập hợp M = {2; 5; 8; 11}. Cách viết nào dưới đây đúng?", o: ["8 ∈ M", "5 ∉ M", "3 ∈ M", "11 ∉ M"],
         x: "Số 8 là một phần tử của tập hợp M, nên viết 8 ∈ M (đọc là 8 thuộc M). Hai số 5 và 11 cũng là phần tử của M, nên viết 5 ∉ M, 11 ∉ M là sai. Số 3 không là phần tử của M, phải viết 3 ∉ M.", lv: 1 },
@@ -586,7 +586,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan6-gk1-de4": {
-    note: "Chương I, II và IV (Bài 1–12, Bài 18–20), sách Kết nối tri thức, cho trường dạy song song số và hình (giữa kì I thi Chương IV thay cho Chương III). Đề không có câu về số nguyên. Có lời giải từng câu.",
+    note: "Chương I, II và IV (Bài 1–12, Bài 18–20), sách Kết nối tri thức, cho trường dạy song song số và hình (giữa kì I thi Chương IV thay cho Chương III). Đề không có câu về số nguyên.",
     questions: [
       { topic: "Tập hợp các số tự nhiên", type: "mc", q: "Một cuốn truyện đánh số các chương bằng số La Mã. Chương 27 của cuốn truyện được ghi là:", o: ["XXVII", "XXIII", "XVII", "XXII"],
         x: "27 = 10 + 10 + 5 + 1 + 1. Viết 10 là X, 5 là V, 1 là I, nên 27 viết là XXVII (giá trị là tổng giá trị các thành phần X, X, V, I, I). XXIII là 23, XVII là 17, XXII là 22.", lv: 1 },
@@ -776,7 +776,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      phân số; Đoạn thẳng, trung điểm), nên mỗi lần rút có nhiều nhất 2 câu tự luận. Câu có số âm dùng câu trả lời bằng số hoặc
      trắc nghiệm (L33). Đáp án tính lại bằng tests/toan6-gk2.js. Câu tự soạn. */
   "toan6-gk2-ngau-nhien": {
-    note: "Nửa đầu học kì II (Bài 23–35, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Nửa đầu học kì II (Bài 23–35, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm.",
     questions: [
       { topic: "Phân số bằng nhau", type: "tf4", q: "Cho các phân số 2/5; −6/15; 4/10; −8/−20. Mỗi ý sau đúng hay sai?", o: ["2/5 = 4/10", "−6/15 = −2/5", "−8/−20 = 2/5", "2/5 = −6/15"], a: [true, true, true, false],
         x: "2 · 10 = 5 · 4 = 20 nên 2/5 = 4/10. Chia cả tử và mẫu của −6/15 cho 3 được −2/5. Chia cả tử và mẫu của −8/−20 cho −4 được 2/5. 2 · 15 = 30 còn 5 · (−6) = −30, hai tích khác nhau nên 2/5 ≠ −6/15.", lv: 1 },
@@ -910,7 +910,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 54 câu riêng của đề ngẫu nhiên (Phiên BS6-nho thêm 4 câu cuối về dữ liệu,
      biểu đồ). Câu tự soạn. */
   "toan6-ck2-de1": {
-    note: "Học kì II (Bài 23–43, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm, góc; dữ liệu, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép, xác suất thực nghiệm. Có lời giải từng câu.",
+    note: "Học kì II (Bài 23–43, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm, góc; dữ liệu, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép, xác suất thực nghiệm.",
     questions: [
       { topic: "Phân số bằng nhau", type: "mc", q: "Phân số nào dưới đây bằng phân số 4/−6?", o: ["−2/3", "2/3", "−6/4", "−4/9"],
         x: "Chia cả tử và mẫu của 4/−6 cho −2 (một ước chung của 4 và −6): 4/−6 = (4 : (−2))/((−6) : (−2)) = −2/3. Phân số 2/3 dương nên không bằng 4/−6; −6/4 = −3/2 khác −2/3; −4/9 khác −2/3 vì (−4) · 3 = −12 còn 9 · (−2) = −18.", lv: 1 },
@@ -970,7 +970,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan6-ck2-de2": {
-    note: "Học kì II (Bài 23–43, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm, góc; dữ liệu, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép, xác suất thực nghiệm. Có lời giải từng câu.",
+    note: "Học kì II (Bài 23–43, sách Kết nối tri thức): phân số, số thập phân, tỉ số phần trăm; điểm, đường thẳng, tia, đoạn thẳng, trung điểm, góc; dữ liệu, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép, xác suất thực nghiệm.",
     questions: [
       { topic: "Phân số bằng nhau", type: "fill", q: "Điền số thích hợp vào chỗ trống: 3/5 = ___/45", ans: ["27"],
         x: "Mẫu 45 = 5 · 9, nên nhân cả tử và mẫu của 3/5 với 9: 3/5 = (3 · 9)/(5 · 9) = 27/45.", lv: 1 },
@@ -1029,7 +1029,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan6-ck2-ngau-nhien": {
-    note: "Học kì II (Bài 23–43, sách Kết nối tri thức). Có lời giải từng câu.",
+    note: "Học kì II (Bài 23–43, sách Kết nối tri thức).",
     questions: [
       { topic: "Phân số bằng nhau", type: "mc", q: "Rút gọn phân số −15/25 đến tối giản ta được:", o: ["−3/5", "3/5", "−5/3", "−1/5"],
         x: "ƯCLN(15, 25) = 5. Chia cả tử và mẫu cho 5: −15/25 = (−15 : 5)/(25 : 5) = −3/5. Tử và mẫu của −3/5 không còn ước chung nào khác 1 và −1 nên đó là phân số tối giản.", lv: 1 },

@@ -11,7 +11,7 @@
 // đối chiếu mục lục trong README của cuốn ở OnUp-Book; trong Phần I câu lớp 10, rồi lớp 11 theo thứ tự chủ đề, rồi lớp 12 theo thứ tự bài;
 // Đề 1–3 phủ đủ 9 chủ đề của GDKT&PL 10 và 9 chủ đề của GDKT&PL 11, không bài nào ở Phần II hai lần; Đề 1–5 phủ đủ 16 bài của GDKT&PL 12
 // ở Phần II, mỗi bài nhiều nhất hai lần; mỗi câu Phần II một đoạn thông tin hoặc tình huống riêng (người soạn đề viết, 60–170 chữ); từ hai
-// phần ba số câu mỗi đề là câu tình huống; lời dặn ghi số câu, số điểm, số câu mỗi lớp tính từ dữ liệu.
+// phần ba số câu mỗi đề là câu tình huống; lời dặn ghi đúng các phần của đề, số câu lớp 10, 11 (tính từ dữ liệu).
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài): câu nhiều lựa chọn so với chữ khoá của đáp án (đúng một lựa chọn
 // có chữ đó) hoặc tính lại bằng code (để dành theo tỉ lệ của tổng thu nhập và loại mục tiêu tài chính theo thời gian, khoản để dành mỗi
 // tháng của kế hoạch tài chính cá nhân, tỉ lệ lạm phát từ chỉ số giá tiêu dùng và loại lạm phát, tốc độ tăng trưởng GDP, GNI bình quân đầu
@@ -390,12 +390,10 @@ DE.forEach((b) => {
   // câu tình huống là chính: từ hai phần ba số câu
   const th = qs.filter((q) => laTH(b, q)).length; b._th = th;
   assert.ok(th * 3 >= qs.length * 2, at + ": câu tình huống là chính (" + th + "/" + qs.length + ")");
-  // lời dặn: số câu, số điểm, số câu mỗi lớp tính từ dữ liệu
+  // lời dặn: các phần của đề, phạm vi (số câu lớp 10, 11 tính từ dữ liệu)
   const c = (l) => dem(0, 28, (q) => lop(q.topic) === l);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `đề có ${c(12)} câu GDKT&PL 12 (mỗi bài một câu), ${c(11)} câu GDKT&PL 11 và ${c(10)} câu GDKT&PL 10 (${lenh(10) + lenh(11)} trong 40 lệnh hỏi), câu lớp 10, 11 đều ở Phần I`,
-    "khoảng 70% số lệnh hỏi thuộc lớp 12, 20% thuộc lớp 11, 10% thuộc lớp 10", `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 24 câu nhiều lựa chọn (6 điểm, mỗi câu 0,25 điểm)",
-    "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)", "đề GDKT&PL không có Phần III", "do người soạn đề viết", "Phần lớn là câu tình huống", "Đề không có câu tự chấm",
-    "ma trận đề tham khảo năm 2025", "đề chính thức năm 2026", "Bài 1–16"]
+  ["Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 24 câu nhiều lựa chọn (6 điểm)", "Phần II 4 câu đúng/sai theo đoạn thông tin, tình huống (4 điểm; ",
+    `GDKT&PL 12 (Bài 1–16), có ${c(11)} câu GDKT&PL 11 và ${c(10)} câu GDKT&PL 10 ở Phần I`]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));
@@ -490,7 +488,6 @@ const GOP = ["Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Th�
 // cụm từ chung của môn: tên bài, tên chủ đề, tên quyền, nguyên tắc, chính sách, loại bảo hiểm như sách, cách hỏi chung của đề (thay bằng dấu ngăn trước khi so)
 const TU_CHUNG = [...BAI, ...Object.values(RUT_GON), ...T10, ...Object.values(CHU_DE_10), ...T11, ...Object.values(CHU_DE_11), ...CHU_DE_12.map((c) => c[0]),
   "mỗi ý sau đúng hay sai", "người soạn đề viết", "nào sau đây", "nhận xét nào sau đây đúng",
-  "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025", "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy",
   "cơ quan nhà nước có thẩm quyền", "theo quy định của pháp luật", "quyền bất khả xâm phạm về chỗ ở", "quyền được bảo đảm an toàn và bí mật thư tín, điện thoại, điện tín",
   "bí mật thư tín, điện thoại, điện tín", "bình đẳng về trách nhiệm pháp lí", "bình đẳng về quyền và nghĩa vụ", "tính xác định chặt chẽ về hình thức",
   "tính quy phạm phổ biến", "tính quyền lực, bắt buộc chung", "chính sách hỗ trợ việc làm", "chính sách trợ giúp xã hội", "chính sách bảo đảm các dịch vụ xã hội cơ bản",

@@ -51,9 +51,8 @@ assert.deepEqual(p.pool.from, [S.de1, S.de2], "đề ngẫu nhiên lấy câu c�
 [d1, d2, p].forEach((b) => {
   assert.equal(b.minutes, 45, b.id + ": 45 phút"); assert.equal(b.grade, 7); assert.equal(b.subject, "Ngữ văn"); assert.equal(b.file, "7-van.js");
   assert.ok(!/Sở|đề chung/.test(b.note), b.id + ": lớp 7 không thuộc Thông tư 89/2026, lời dặn không nói đề chung của Sở");
-  assert.ok(/Bài 6–9/.test(b.note) && /Bài 10.*ôn thêm/.test(b.note), b.id + ": lời dặn ghi Bài 6–9, nhắc trường kiểm tra cả kiểu bài Viết của Bài 10 thì ôn thêm");
+  assert.ok(/^Ngữ văn 7 tập hai, Bài 6–9, trọng tâm Bài 8–9/.test(b.note) && /kiểu bài Viết của Bài 6–7 hay của Bài 10 thì ôn thêm/.test(b.note), b.id + ": lời dặn ghi Bài 6–9, trọng tâm Bài 8–9, nhắc trường kiểm tra cả kiểu bài Viết của Bài 6–7, Bài 10 thì ôn thêm");
 });
-[d1, d2].forEach((b) => assert.ok(/trọng tâm Bài 8–9/.test(b.note) && /Bài 6–7 hay của Bài 10/.test(b.note), b.id + ": lời dặn ghi trọng tâm Bài 8–9, nhắc kiểu bài Viết của Bài 6–7, Bài 10"));
 assert.equal(d1.questions.length, d1.n); assert.equal(d2.questions.length, d2.n);
 const kho = p.questions, rieng = kho.filter((q) => q.src === S.pool);
 assert.equal(kho.length, d1.n + d2.n + rieng.length, "kho = hai đề cố định + câu riêng");

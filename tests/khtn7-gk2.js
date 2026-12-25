@@ -466,12 +466,11 @@ mine.forEach((q) => assert.ok(M[q.topic][q.lv - 1] > 0, "câu riêng ở ô khô
 // chủ đề nào cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 7 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
 const soCau = CHU_DE.map(([t]) => [t, new Set(BANKS.filter((b) => b.file === "7-khtn.js").flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))).size]);
 soCau.forEach(([t, k]) => assert.ok(k >= 10, `chủ đề “${t}” có ${k} câu chấm tự động, cần ít nhất 10 cho đề Ôn chủ đề`));
-// số câu mỗi chương đúng như lời dặn của đề; lớp 7 không có đề chung của Sở
+// số câu mỗi phần của đề (in ở dòng kết quả)
 const PHAN = [["Chương VI", 18, 20], ["Chương VII", 21, 31]];
 const theoPhan = PHAN.map(([ten, a, b]) => [ten, a, b, sum(CHU_DE.filter(([, bai]) => bai[0] >= a && bai[0] <= b).map(([t]) => sum(M[t])))]);
-[S.de1, S.de2].forEach((id) => theoPhan.forEach(([ten, a, b, k]) => assert.ok(new RegExp(`${ten} \\(Bài ${a}–${b}: [^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + ten + " " + k + " câu")));
-assert.ok(bank(S.own).note.includes("mỗi lần rút " + theoPhan.map(([ten, , , k]) => k + " câu " + ten).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu mỗi chương");
-assert.ok(bank(S.own).note.includes(theoPhan.map(([ten, a, b]) => `${ten} (Bài ${a}–${b})`).join(", ")), "lời dặn của đề ngẫu nhiên ghi phạm vi từng chương");
+// lời dặn ghi phạm vi, nhắc đề cương của trường, không ghi số câu (Phiên 9ac); lớp 7 không có đề chung của Sở
+[S.de1, S.de2, S.own].forEach((id) => assert.ok(bank(id).note.startsWith("Khoa học tự nhiên 7, Chương VI, VII (Bài 18–31)") && /đề cương của trường/.test(bank(id).note), id + ": lời dặn ghi phạm vi, nhắc đề cương của trường"));
 [S.de1, S.de2, S.own].forEach((id) => assert.ok(!/Sở|Thông tư/.test(bank(id).note), id + ": lời dặn không nói tới đề chung của Sở (không có ở lớp 7)"));
 
 /* ---------- dạng câu ---------- */

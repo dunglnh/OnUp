@@ -449,13 +449,12 @@ const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2(
   });
 });
 // Lịch sử và Địa lí: số câu Lịch sử, Địa lí của mỗi đề ghi đúng ở note (chủ đề Lịch sử đứng trước chủ đề Địa lí đầu tiên), mỗi lần rút của
-// đề ngẫu nhiên cũng vậy; GDCD: số câu mỗi bài ghi đúng ở note
+// đề ngẫu nhiên cũng vậy; GDCD: note ghi Bài 1–3, nhắc Bài 4
 {
   const M = bank(L.pool).pool.matrix, T = Object.keys(M), dau = T.indexOf("Vị trí địa lí, tự nhiên châu Âu"); assert.ok(dau > 0);
   L.from.forEach((id) => { const d = bank(id), ls = d.questions.filter((q) => T.indexOf(q.topic) < dau).length; assert.ok(d.note.includes(`${ls} câu Lịch sử, ${d.n - ls} câu Địa lí`), id + ": note ghi số câu Lịch sử, Địa lí"); });
-  const lsP = sum(T.slice(0, dau).map((t) => sum(M[t]))); assert.ok(bank(L.pool).note.includes(`mỗi lần rút ${lsP} câu Lịch sử, ${bank(L.pool).n - lsP} câu Địa lí`), L.pool + ": note ghi số câu mỗi lần rút");
-  const MG = bank(G.pool).pool.matrix;
-  G.from.forEach((id) => { const d = bank(id); Object.keys(MG).forEach((t, i) => { const c = d.questions.filter((q) => q.topic === t).length; assert.ok(new RegExp(`Bài ${i + 1}(?: \\([^)]*\\))? ${c} câu`).test(d.note), id + ": note ghi số câu Bài " + (i + 1)); }); });
+  const lsP = sum(T.slice(0, dau).map((t) => sum(M[t]))); assert.ok(bank(L.pool).note.includes(`Mỗi đề ${lsP} câu Lịch sử, ${bank(L.pool).n - lsP} câu Địa lí`), L.pool + ": note ghi số câu mỗi lần rút");
+  G.from.forEach((id) => assert.ok(/^Giáo dục công dân 7, Bài 1–3: /.test(bank(id).note) && /Bài 4 \(Giữ chữ tín\)/.test(bank(id).note), id + ": note ghi Bài 1–3, nhắc Bài 4"));
 }
 // GDCD: câu tình huống là chính (Rút ra N9-ck1-lsdl-gdcd): đề bài (câu đúng/sai 4 ý: cả các ý) kể việc làm, lời nói của một người cụ thể
 // (tên riêng, “Anh”, “Chú”, “Ông”…) hay của một nơi, một nhóm cụ thể (“Lớp”, “Xóm”, “Gia đình”, “Nhà”); từ một nửa kho

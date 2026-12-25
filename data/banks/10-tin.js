@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* Tin học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 10, Chủ đề 5, Bài 20–27; Phiên N10-gk2-tin-congnghe) */
   "tin10-gk2-de1": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Tin học 10, Chủ đề 5, Bài 20–27): câu lệnh lặp; kiểu dữ liệu danh sách và các lệnh làm việc với danh sách; xâu kí tự và các lệnh làm việc với xâu; hàm trong Python và tham số của hàm. Chủ đề ghi theo tên hai bài liền nhau. Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra. Trường kiểm tra cả Bài 16–19 (ngôn ngữ lập trình Python, biến, lệnh vào ra, câu lệnh rẽ nhánh if) hay chỉ kiểm tra đến Bài 25 thì phụ huynh đối chiếu với đề cương của trường. Câu tự luận: tự chấm theo thang.",
+    note: "Tin học 10, Bài 20–27: câu lệnh lặp, kiểu dữ liệu danh sách, xâu kí tự, hàm trong Python. Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra. Trường kiểm tra cả Bài 16–19 (biến, lệnh vào ra, câu lệnh rẽ nhánh if) hay chỉ kiểm tra đến Bài 25 thì xem đề cương của trường.",
     questions: [
       { topic: "Câu lệnh lặp for. Câu lệnh lặp while", type: "mc", q: "Vòng lặp bắt đầu bằng dòng “for k in range(2, 9):” thực hiện khối lệnh lặp bao nhiêu lần?",
         o: ["7 lần", "9 lần", "8 lần", "6 lần"],
@@ -97,7 +97,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin10-gk2-de2": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Tin học 10, Chủ đề 5, Bài 20–27): câu lệnh lặp; kiểu dữ liệu danh sách và các lệnh làm việc với danh sách; xâu kí tự và các lệnh làm việc với xâu; hàm trong Python và tham số của hàm. Chủ đề ghi theo tên hai bài liền nhau. Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra. Trường kiểm tra cả Bài 16–19 (ngôn ngữ lập trình Python, biến, lệnh vào ra, câu lệnh rẽ nhánh if) hay chỉ kiểm tra đến Bài 25 thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Tin học 10, Bài 20–27: câu lệnh lặp, kiểu dữ liệu danh sách, xâu kí tự, hàm trong Python. Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra. Trường kiểm tra cả Bài 16–19 (biến, lệnh vào ra, câu lệnh rẽ nhánh if) hay chỉ kiểm tra đến Bài 25 thì xem đề cương của trường.",
     questions: [
       { topic: "Câu lệnh lặp for. Câu lệnh lặp while", type: "mc", q: "Trong câu lệnh for, các lệnh thuộc khối lệnh lặp được viết như thế nào?",
         o: ["Lùi vào đầu dòng và thẳng hàng nhau", "Viết sát lề trái như dòng for", "Đặt giữa cặp ngoặc nhọn { }", "Viết trước từ end cuối vòng lặp"],
@@ -193,7 +193,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Tin học 10 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 10, Bài 20–30, 33–34; Phiên N10-ck2-tin-congnghe). Sách in năm 2026 (OnUp-Book lop-10/tin-hoc-10; cuốn này không có file cập nhật năm 2026). Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi (Pull Request của phiên): phần học kì II của sách, không có câu riêng của Bài 31 (thực hành), Bài 32 (ôn tập). Hai đề cố định 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 7 chủ đề (ma trận ở data/banks/index.js): ôn Bài 20–27 7 câu (chữ chủ đề như kho giữa kì II); Bài 28 Phạm vi của biến 6 câu; Bài 29–30 lỗi chương trình, kiểm thử 6 câu; Bài 33–34 hướng nghiệp 6 câu. Hai đề là kho của đề ngẫu nhiên "tin10-ck2-ngau-nhien" (không có câu riêng nên không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (kiểu Đ/S không lặp trong kho), trả lời ngắn bằng số, một câu tự luận tự chấm ở ô Vận dụng rút 1 câu (Phạm vi của biến, Đề 1). Chương trình Python đặt trong hình khung mã; tests/tin-congnghe10-ck2.js đọc lại khung mã, chạy bằng python3 và so với đáp án. Câu tự soạn, đối chiếu với sách in năm 2026; không dùng bối cảnh, số liệu của ví dụ, bài tập trong sách. */
   "tin10-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Tin học 10, Bài 20–30, 33–34): ôn câu lệnh lặp, danh sách, xâu kí tự, hàm (Bài 20–27); trọng tâm là phạm vi của biến (Bài 28), lỗi chương trình, kiểm thử và gỡ lỗi (Bài 29–30), hướng nghiệp với tin học (Bài 33–34). Phần ôn giữ tên chủ đề của đề giữa kì II; chủ đề mới ghi theo tên bài. Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra hay số thứ tự của dòng lệnh. Bài 31, 32 là thực hành, ôn tập nên không có chủ đề riêng. Trường chỉ kiểm tra từ Bài 21, hay không kiểm tra Bài 33–34, thì phụ huynh đối chiếu với đề cương của trường. Câu tự luận: tự chấm theo thang.",
+    note: "Tin học 10, Bài 20–30, 33–34: ôn câu lệnh lặp, danh sách, xâu kí tự, hàm; trọng tâm phạm vi của biến (Bài 28), lỗi chương trình, kiểm thử và gỡ lỗi (Bài 29–30), hướng nghiệp với tin học (Bài 33–34). Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra hay số thứ tự của dòng lệnh. Trường chỉ kiểm tra từ Bài 21, hay không kiểm tra Bài 33–34, thì xem đề cương của trường.",
     questions: [
       { topic: "Câu lệnh lặp for. Câu lệnh lặp while", type: "mc", q: "Bạn Nam muốn in các số từ 9 lùi về 5 nên viết chương trình ở hình bên. Khi chạy, màn hình hiện những số nào?",
         svg: "<svg viewBox=\"0 0 320 62\"><rect x=\"1\" y=\"1\" width=\"318\" height=\"60\" rx=\"8\" fill=\"bg\" stroke=\"line\"/><text x=\"12\" y=\"26\" font-size=\"14\">for k in range(9, 4):</text><text x=\"28\" y=\"46\" font-size=\"14\">print(k)</text></svg>",
@@ -283,7 +283,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin10-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Tin học 10, Bài 20–30, 33–34): ôn câu lệnh lặp, danh sách, xâu kí tự, hàm (Bài 20–27); trọng tâm là phạm vi của biến (Bài 28), lỗi chương trình, kiểm thử và gỡ lỗi (Bài 29–30), hướng nghiệp với tin học (Bài 33–34). Phần ôn giữ tên chủ đề của đề giữa kì II; chủ đề mới ghi theo tên bài. Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra hay số thứ tự của dòng lệnh. Bài 31, 32 là thực hành, ôn tập nên không có chủ đề riêng. Trường chỉ kiểm tra từ Bài 21, hay không kiểm tra Bài 33–34, thì phụ huynh đối chiếu với đề cương của trường.",
+    note: "Tin học 10, Bài 20–30, 33–34: ôn câu lệnh lặp, danh sách, xâu kí tự, hàm; trọng tâm phạm vi của biến (Bài 28), lỗi chương trình, kiểm thử và gỡ lỗi (Bài 29–30), hướng nghiệp với tin học (Bài 33–34). Chương trình viết bằng Python, đặt trong hình; câu trả lời ngắn ghi số chương trình in ra hay số thứ tự của dòng lệnh. Trường chỉ kiểm tra từ Bài 21, hay không kiểm tra Bài 33–34, thì xem đề cương của trường.",
     questions: [
       { topic: "Câu lệnh lặp for. Câu lệnh lặp while", type: "mc", q: "Theo bài học, câu lệnh lặp while dùng cho trường hợp nào?",
         o: ["Lặp với số lần không biết trước", "Lặp với số lần ghi sẵn trong lệnh", "Chỉ dùng để duyệt một danh sách", "Lặp khi khối lệnh chỉ có một dòng"],

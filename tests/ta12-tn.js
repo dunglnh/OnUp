@@ -12,8 +12,8 @@
 // tự, mỗi câu hỏi đúng chỗ trống của nó; năm bộ (13)–(17): hai lời thoại (bộ 13 ba dòng a–c, bộ 14 năm dòng, hai người nói), một thư
 // (lời chào Dear …, lời kết và tên), hai đoạn văn (mỗi dòng một câu); bài đọc 1 khoảng 300 từ, bài đọc 2 khoảng 400 từ có đủ [I]–[IV]
 // trong đoạn mà câu chọn vị trí hỏi; các dạng câu đọc hiểu như đề tham khảo năm 2025 (DANG_DOC); mức độ 9 Biết, 15 Hiểu, 16 Vận dụng,
-// phần nào cũng đủ ba mức; Quiz.grade (đúng hết: 3 – 1,25 – 1,25 – 4,5, tổng 10; sai hết: 0); note (khung đề, số câu, số phút, điểm
-// mỗi câu, các phần với số câu tính từ dữ liệu, không câu nghe, phát âm, viết, app chấm cả đề).
+// phần nào cũng đủ ba mức; Quiz.grade (đúng hết: 3 – 1,25 – 1,25 – 4,5, tổng 10; sai hết: 0); note (các phần của đề, điểm mỗi
+// câu, phạm vi, không câu nghe, phát âm, viết).
 // Tính lại đáp án bằng code (RIENG: mỗi câu một mục kiểm tra): thứ tự tính từ (ADJ), giới từ đi sau tính từ (GT), dạng của từ (HO_TU, từ loại chỗ trống cần), rút gọn
 // mệnh đề quan hệ (PHAN_TU; to-infinitive sau the first, the last, the only), đại từ quan hệ theo danh từ trước chỗ trống (DT_QH; nơi chốn: where, sau chỗ trống là mệnh đề đủ chủ ngữ, động từ), cụm từ cố định (CUM, từ đứng sau chỗ trống), động từ + to-infinitive hay -ing (MAU), từ hạn định với danh
 // từ đếm được số ít, số nhiều, không đếm được (DANH, LUONG), cụm động từ theo nghĩa (PV, tín hiệu trong đoạn), từ nối theo quan hệ ý và
@@ -170,11 +170,9 @@ DE.forEach((b) => {
   assert.equal(G.got, 10); assert.equal(G.max, 10); assert.equal(G.auto, 10); assert.equal(H.got, 0);
   assert.deepEqual(G.parts.map((x) => [x.part, x.max]), P.map((p, i) => [p, r2(0.25 * sum(NHOM.filter((x) => x.part === i).map((x) => x.n)))]), at + ": điểm từng phần");
   // note
-  const nt = b.note, phan = (i) => { const k = NHOM.map((x, j) => (x.part === i ? j : -1)).filter((j) => j >= 0); return `questions ${dauNhom(k[0])}–${dauNhom(k[k.length - 1]) + NHOM[k[k.length - 1]].n - 1}`; };
-  ["the national high school graduation exam used since 2025", "Decision 764 of the Ministry of Education and Training", "In 2027, some places will pilot the exam on computers; the questions are the same as on paper.",
-    "Global Success 10–12", "mainly Grade 12", "All texts are new and are not taken from the textbooks.", `${qs.length} multiple-choice questions`, `takes ${b.minutes} minutes`,
-    "each question is worth 0.25 points", `Part I, cloze texts: ${b.passages[ps[0]].title === LD.tb ? "an announcement" : "an advertisement"} and a leaflet (${phan(0)})`, `Part II, arrangement (${phan(1)})`, `Part III, text completion (${phan(2)})`,
-    `Part IV, reading comprehension: two texts (${phan(3)})`, "no listening, no pronunciation and no writing", "The app marks every question"].forEach((c) => assert.ok(nt.includes(c), `${at}: note có “${c}”`));
+  ["The exam has four parts, like the national high school graduation exam since 2025", `two cloze texts (${b.passages[ps[0]].title === LD.tb ? "an announcement" : "an advertisement"} and a leaflet)`,
+    "arrangement, text completion and two reading texts", "each question is worth 0.25 points", "Global Success 10–12, mainly Grade 12", "all texts are new",
+    "no listening, no pronunciation and no writing"].forEach((c) => assert.ok(b.note.includes(c), `${at}: note có “${c}”`));
 });
 
 /* ---------- bộ sắp xếp: đọc đoạn (13)–(17) ---------- */

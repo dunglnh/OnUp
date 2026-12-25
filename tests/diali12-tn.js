@@ -10,8 +10,8 @@
 // mang đúng chữ chủ đề của ba kho Địa lí 12 (cuối kì I, giữa kì II, cuối năm); 3 câu Địa lí 11 (hai câu ở Phần I, một câu ở Phần III) và 1
 // câu Địa lí 10 (Phần I), đều là câu kĩ năng (bảng số liệu, biểu đồ, tính toán), chủ đề “Lớp 11 · ”, “Lớp 10 · ” và tên phần, chương của
 // sách (đối chiếu mục lục trong README của cuốn ở OnUp-Book); trong mỗi phần, câu lớp 12 theo thứ tự bài, câu lớp 10, 11 đứng sau; Phần II
-// có câu đoạn thông tin, câu bảng số liệu, câu biểu đồ; mỗi đề ít nhất hai biểu đồ, các đề có đủ năm loại biểu đồ; lời dặn ghi đúng số câu,
-// số điểm, số câu mỗi lớp tính từ dữ liệu.
+// có câu đoạn thông tin, câu bảng số liệu, câu biểu đồ; mỗi đề ít nhất hai biểu đồ, các đề có đủ năm loại biểu đồ; lời dặn ghi đúng các
+// phần của đề, số câu lớp 10, 11 (tính từ dữ liệu).
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài), mục đó đọc số liệu trong đề bài hoặc hình rồi tính lại đáp án
 // bằng code (tỉ trọng, tốc độ tăng trưởng, mật độ dân số, năng suất, bình quân đầu người, cán cân xuất nhập khẩu, tỉ lệ, cự li vận chuyển
 // trung bình…; câu đọc biểu đồ, bảng: mỗi lựa chọn, mỗi ý xét lại bằng một luật trên số liệu), hoặc so với bảng ghi trong script (câu kiến
@@ -937,12 +937,10 @@ DE.forEach((b) => {
   const hinh = qs.filter((q) => q.svg); assert.ok(hinh.length >= 2, at + ": đề có ít nhất hai biểu đồ");
   hinh.forEach((q) => LOAI_DE.add(LOAI_HINH.get(q.svg) + (LOAI_HINH.get(q.svg) === "cột" && !/<rect [^>]*y="2[3-9]\d/.test(q.svg) ? " một dãy" : "")));
   assert.ok(!b.passages, at + ": đề không có đoạn thông tin dùng chung (thông tin ghi ở đề bài từng câu)");
-  // lời dặn: số câu, số điểm, số câu mỗi lớp tính từ dữ liệu
-  const c12 = dem(0, 28, (q) => lop(q.topic) === 12), c11 = dem(0, 28, (q) => lop(q.topic) === 11), c10 = dem(0, 28, (q) => lop(q.topic) === 10);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `đề có ${c12} câu Địa lí 12, ${c11} câu Địa lí 11 và ${c10} câu Địa lí 10 (${lenh12} trong 40 lệnh hỏi thuộc Địa lí 12)`,
-    `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm)", "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-    "Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm)", "không quá 4 kí tự", "Đề không có câu tự chấm", "đề tham khảo năm 2025 và đề chính thức năm 2026",
-    "không được dùng Atlat", "số liệu tự đặt", "bản chỉnh sửa năm 2026"]
+  // lời dặn: các phần của đề, phạm vi (số câu lớp 10, 11 tính từ dữ liệu)
+  const c11 = dem(0, 28, (q) => lop(q.topic) === 11), c10 = dem(0, 28, (q) => lop(q.topic) === 10);
+  ["Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 18 câu nhiều lựa chọn (4,5 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ", "Phần III 6 câu trả lời ngắn (1,5 điểm)", "không quá 4 kí tự",
+    `có ${c11} câu Địa lí 11 và ${c10} câu Địa lí 10`, "bản chỉnh sửa năm 2026", "không có câu dùng Atlat"]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));

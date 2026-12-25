@@ -5,7 +5,7 @@
 // bài 1,5 – 1 – 1,5 – 1 – 1 – 1 – 3, Bài 6 một câu, Bài 7 ba ý a, b, c mỗi ý 1 điểm, các bài khác ghi ý a), b), c) theo thứ tự; mọi câu là
 // tự luận, thang chấm (ý 0,25 hoặc bội của 0,5 để có mức “Một phần”, tổng bằng pt), chủ đề là tên bài của sách có trong kho Toán 9, mức
 // độ; đề bài chung của mỗi bài nhiều ý ở passages (“Bài N (… điểm)”), mọi ý của bài dùng đoạn đó; câu hỏi tính toán có dòng “Đáp số:”;
-// note (câu chung về khung TP.HCM, số ý, số điểm tự chấm, các bài có hình tính từ dữ liệu); Quiz.grade (điểm tối đa từng phần).
+// note (câu chung về khung TP.HCM, số ý, số điểm, số phút tính từ dữ liệu); Quiz.grade (điểm tối đa từng phần).
 // Tính lại đáp án bằng code (số hữu tỉ chính xác; căn, π so theo giá trị; làm tròn theo quy tắc của sách): Bài 1 bảng giá trị, hình dạng
 // đồ thị, điểm thuộc (P) thoả điều kiện đọc từ đề (thử mọi hoành độ hữu tỉ mẫu nhỏ), đáp án không có sẵn trong bảng giá trị của ý a;
 // Bài 2 Δ, Δ′ hoặc a · c, giá trị biểu thức của hai nghiệm (thay hai nghiệm thật vào biểu thức đọc từ đề), điều kiện của tham số m (thử
@@ -407,7 +407,7 @@ const dtDaGiac = (...P) => Math.abs(P.reduce((s, p, i) => s + cross(p, P[(i + 1)
 /* ---------- khung đề (docs/KE-HOACH-NOI-DUNG.md, mục 7, “Khung đề Toán”) ---------- */
 const BAI = [["Bài 1. Hàm số y = ax²", 1.5], ["Bài 2. Phương trình bậc hai", 1], ["Bài 3. Thống kê và xác suất", 1.5], ["Bài 4. Lập biểu thức", 1],
   ["Bài 5. Đo lường thực tế", 1], ["Bài 6. Toán thực tế", 1], ["Bài 7. Hình học phẳng", 3]];
-const NOTE0 = "Đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của TP.HCM năm 2026. Tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở.";
+const NOTE0 = "Đề theo dạng đề thi vào 10 của TP.HCM năm 2026; tỉnh, thành khác có thể ra đề khác: xem thông báo của Sở.";
 const diemVN = (x) => String(x).replace(".", ",");
 // chủ đề: tên bài của sách Toán 8–9 có trong kho Toán 9 (đề “Ôn chủ đề” không rút câu tự luận, nhưng chủ đề vẫn gom “chủ đề hay sai”)
 const CHU_DE = new Set(BANKS.filter((b) => b.file === "9-toan.js" && !/-vao10-/.test(b.id)).flatMap((b) => b.questions.map((q) => q.topic)));
@@ -458,12 +458,9 @@ DE.forEach((b) => {
     assert.ok(!/^Gợi ý/.test(q.x), t + ": lời giải không mở đầu bằng “Gợi ý” (app tự ghi)");
     if (tinhToan(q)) dapSo(q);
   });
-  // note: câu chung, số ý, số điểm tự chấm, các bài có hình (tính từ dữ liệu)
+  // note: câu chung, số ý, số điểm, số phút (tính từ dữ liệu)
   assert.ok(b.note.startsWith(NOTE0), at + ": note mở đầu bằng câu chung về khung TP.HCM");
-  assert.ok(b.note.includes(`cả ${b.questions.length} ý (${diemVN(b.pts)} điểm) bạn tự chấm`) && b.note.includes("120 phút") && b.note.includes("7 bài tự luận"), at + ": note ghi số ý, số điểm tự chấm, 7 bài, 120 phút");
-  const coHinh = Object.entries(b.passages).filter(([, ps]) => ps.svg).map(([k]) => "Bài " + k.slice(3));
-  const m = /hình ((?:Bài \d(?:, )?)+) ở ngay trên đề bài/.exec(b.note);
-  assert.ok(m && m[1].split(", ").join() === coHinh.join(), at + ": note ghi đúng các bài có hình: " + coHinh.join(", "));
+  assert.ok(b.note.includes(`Đề gồm 7 bài tự luận (${b.questions.length} ý, ${diemVN(b.pts)} điểm), làm trong ${b.minutes} phút`) && /tự chấm từng ý theo thang/.test(b.note), at + ": note ghi 7 bài, số ý, số điểm, số phút, tự chấm");
   // Quiz.grade: đề toàn tự luận, điểm tối đa từng phần đúng như khung
   const G = Quiz.grade(b.questions, b.questions.map(() => null));
   assert.ok(G.max === 10 && G.auto === 0 && G.got === 0, at + ": Quiz.grade: tối đa 10, không có phần chấm tự động");
@@ -1287,7 +1284,7 @@ const traChu = (() => {
   };
 })();
 const khongDau = nhoChuoi((s) => String(s).normalize("NFC").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
-const CUM_CHUNG = ["đề thi thử theo cấu trúc đề tuyển sinh lớp 10 của tp hcm năm 2026", "tỉnh thành khác có thể ra đề khác xem thông báo của sở",
+const CUM_CHUNG = ["đề theo dạng đề thi vào 10 của tp hcm năm 2026", "tỉnh thành khác có thể ra đề khác xem thông báo của sở",
   "lập đúng bảng giá trị với ít nhất 5 điểm", "vẽ đúng parabol đi qua các điểm đó", "nhận trục oy làm trục đối xứng", "có trục toạ độ gốc o đơn vị trên trục",
   "trên mặt phẳng toạ độ oxy đánh dấu các điểm", "rồi nối chúng bằng một đường cong trơn", "đồ thị p là một parabol có đỉnh là gốc toạ độ o",
   "nằm phía trên trục hoành", "nằm phía dưới trục hoành", "là điểm thấp nhất của đồ thị", "là điểm cao nhất của đồ thị", "có đồ thị là parabol p",

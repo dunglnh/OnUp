@@ -18,7 +18,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tin đồn, việc làm vi phạm), đọc kết quả một công thức, sao chép công thức, đọc biểu đồ là Hiểu; chọn nguồn tin, xử lí tình huống trên mạng,
      tính với địa chỉ tuyệt đối, sắp xếp, lọc dữ liệu trong hình, chọn vùng vẽ biểu đồ, tính từ biểu đồ là Vận dụng. */
   "tin8-ck1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, cuối học kì I: Bài 1 Lược sử công cụ tính toán; Bài 2 Thông tin trong môi trường số; Bài 3 Thực hành: Khai thác thông tin số; Bài 4 Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số; Bài 5 Sử dụng bảng tính giải quyết bài toán thực tế; Bài 6 Sắp xếp và lọc dữ liệu; Bài 7 Trình bày dữ liệu bằng biểu đồ. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 13 câu về bảng tính (Bài 5–7), nhiều câu đọc trang tính, biểu đồ trong hình. Phần thực hành trên máy được hỏi qua tình huống. Trường dạy Bài 8a hoặc Bài 8b ở học kì I thì phụ huynh đối chiếu đề cương của trường (đề không hỏi hai bài này). Có lời giải từng câu.",
+    note: "Tin học 8, Bài 1–7: lược sử công cụ tính toán, thông tin trong môi trường số, đạo đức và văn hoá khi dùng công nghệ số; trọng tâm bảng tính (Bài 5–7), nhiều câu đọc trang tính, biểu đồ trong hình. Đề không có phần thực hành trên máy. Trường dạy Bài 8a hoặc Bài 8b ở học kì I thì xem đề cương của trường (đề không hỏi hai bài này).",
     questions: [
       { topic: "Lược sử công cụ tính toán", type: "mc", q: "Năm 1642, Blaise Pascal làm ra một chiếc máy giúp việc tính toán bớt vất vả. Chiếc máy đó thuộc loại nào?",
         o: ["Máy tính cơ học, làm việc nhờ các bánh răng", "Máy tính điện tử, dùng đèn điện tử chân không", "Máy vi tính, chạy nhờ một bộ vi xử lí", "Máy tính bỏ túi, chạy bằng pin mặt trời"],
@@ -106,7 +106,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin8-ck1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, cuối học kì I: Bài 1 Lược sử công cụ tính toán; Bài 2 Thông tin trong môi trường số; Bài 3 Thực hành: Khai thác thông tin số; Bài 4 Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số; Bài 5 Sử dụng bảng tính giải quyết bài toán thực tế; Bài 6 Sắp xếp và lọc dữ liệu; Bài 7 Trình bày dữ liệu bằng biểu đồ. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 13 câu về bảng tính (Bài 5–7), nhiều câu đọc trang tính, biểu đồ trong hình. Phần thực hành trên máy được hỏi qua tình huống. Trường dạy Bài 8a hoặc Bài 8b ở học kì I thì phụ huynh đối chiếu đề cương của trường (đề không hỏi hai bài này). Có lời giải từng câu.",
+    note: "Tin học 8, Bài 1–7: lược sử công cụ tính toán, thông tin trong môi trường số, đạo đức và văn hoá khi dùng công nghệ số; trọng tâm bảng tính (Bài 5–7), nhiều câu đọc trang tính, biểu đồ trong hình. Đề không có phần thực hành trên máy. Trường dạy Bài 8a hoặc Bài 8b ở học kì I thì xem đề cương của trường (đề không hỏi hai bài này).",
     questions: [
       { topic: "Lược sử công cụ tính toán", type: "mc", q: "Cỗ máy tính toán Charles Babbage thiết kế năm 1833 không được hoàn thành, nhưng ông vẫn được xem như người cha của công nghệ máy tính. Vì sao?",
         o: ["Ý tưởng máy của ông giống máy tính ngày nay: tự động, đa năng", "Ông là người đầu tiên làm phép nhân bằng một chiếc bàn tính", "Chiếc máy tính điện tử đầu tiên trên đời là do ông chế tạo", "Cách ghi số thập phân bằng mười chữ số là do ông nghĩ ra"],
@@ -201,7 +201,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      của sách (An, Minh, Khoa). Hai đề là kho của đề ngẫu nhiên "tin8-gk2-ngau-nhien" (không có câu riêng nên không ghi vào file này).
      tests/tin-congnghe8-gk2.js đọc lại từng chương trình trong hình rồi chạy thử, tính lại đáp án, dò lộ đáp án và so với chữ của sách. */
   "tin8-gk2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, giữa học kì II: Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính, Bài 12 Từ thuật toán đến chương trình; Bài 13 Biểu diễn dữ liệu; Bài 14 Cấu trúc điều khiển. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 7 câu Bài 12, 8 câu Bài 13, 10 câu Bài 14, nhiều câu đọc chương trình Scratch trong hình. Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b) vì mỗi trường học một phần: trường kiểm tra phần này thì phụ huynh đối chiếu đề cương của trường và cho con ôn trong sách; trường chỉ kiểm tra đến Bài 12 thì con bỏ qua các câu về Bài 13, Bài 14.",
+    note: "Tin học 8, Bài 12–14: từ thuật toán đến chương trình, biểu diễn dữ liệu, cấu trúc điều khiển; nhiều câu đọc chương trình Scratch trong hình. Trường chỉ kiểm tra đến Bài 12 thì bỏ qua các câu về Bài 13, Bài 14. Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b): trường kiểm tra phần này thì ôn trong sách và xem đề cương của trường.",
     questions: [
       { topic: "Từ thuật toán đến chương trình", type: "mc", q: "Một bước trong thuật toán điều khiển nhân vật ghi: «Quay trái 30 độ». Khi viết chương trình Scratch, bước này được thực hiện bằng lệnh nào?",
         o: ["xoay ↺ 30 độ", "xoay ↻ 30 độ", "di chuyển 30 bước", "đợi 30 giây"],
@@ -284,7 +284,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin8-gk2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, giữa học kì II: Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính, Bài 12 Từ thuật toán đến chương trình; Bài 13 Biểu diễn dữ liệu; Bài 14 Cấu trúc điều khiển. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; 7 câu Bài 12, 8 câu Bài 13, 10 câu Bài 14, nhiều câu đọc chương trình Scratch trong hình. Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b) vì mỗi trường học một phần: trường kiểm tra phần này thì phụ huynh đối chiếu đề cương của trường và cho con ôn trong sách; trường chỉ kiểm tra đến Bài 12 thì con bỏ qua các câu về Bài 13, Bài 14.",
+    note: "Tin học 8, Bài 12–14: từ thuật toán đến chương trình, biểu diễn dữ liệu, cấu trúc điều khiển; nhiều câu đọc chương trình Scratch trong hình. Trường chỉ kiểm tra đến Bài 12 thì bỏ qua các câu về Bài 13, Bài 14. Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b): trường kiểm tra phần này thì ôn trong sách và xem đề cương của trường.",
     questions: [
       { topic: "Từ thuật toán đến chương trình", type: "mc", q: "Bạn Thu viết ra giấy các bước để chú cá bơi từ mép trái sang mép phải sân khấu, rồi ghép các khối lệnh Scratch làm đúng các bước đó. Theo bài học, phần nào là chương trình?",
         o: ["Các khối lệnh Scratch Thu đã ghép", "Các bước Thu viết ra giấy", "Chú cá và sân khấu trong dự án Scratch", "Đường bơi của chú cá trên sân khấu"],
@@ -371,7 +371,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Tin học 8 · Cuối năm (Kết nối tri thức, Tin học 8, Bài 12–16; Phiên N8-ck2-tin-congnghe) */
   "tin8-ck2-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, cuối năm học: Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính (Bài 12 Từ thuật toán đến chương trình; Bài 13 Biểu diễn dữ liệu; Bài 14 Cấu trúc điều khiển; Bài 15 Gỡ lỗi) và Chủ đề 6 Hướng nghiệp với Tin học (Bài 16 Tin học với nghề nghiệp). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; trọng tâm là 11 câu Bài 15 (nhiều câu đọc chương trình Scratch có lỗi trong hình) và 6 câu Bài 16; 8 câu ôn Bài 12–14 (ôn thêm đề giữa kì II). Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b) vì mỗi trường học một phần: trường kiểm tra cả phần này thì phụ huynh đối chiếu đề cương của trường và cho con ôn trong sách; trường không kiểm tra Bài 16 thì con bỏ qua các câu về bài này.",
+    note: "Tin học 8: ôn Bài 12–14, trọng tâm Bài 15 (Gỡ lỗi; nhiều câu đọc chương trình Scratch có lỗi trong hình) và Bài 16 (Tin học với nghề nghiệp). Trường không kiểm tra Bài 16 thì bỏ qua các câu về bài này. Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b): trường kiểm tra phần này thì ôn trong sách và xem đề cương của trường.",
     questions: [
       { topic: "Từ thuật toán đến chương trình", type: "mc", q: "Chương trình Scratch của bạn bắt đầu bằng khối «khi bấm vào» có hình lá cờ xanh. Khối này cho biết điều gì?",
         o: ["Chương trình chạy khi bạn nháy chuột vào nút lá cờ xanh", "Chương trình được lưu lại khi bạn nháy vào nút lá cờ xanh", "Nhân vật biến thành lá cờ xanh khi chương trình chạy", "Lá cờ xanh hiện ra trên sân khấu khi chương trình chạy xong"],
@@ -458,7 +458,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin8-ck2-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, cuối năm học: Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính (Bài 12 Từ thuật toán đến chương trình; Bài 13 Biểu diễn dữ liệu; Bài 14 Cấu trúc điều khiển; Bài 15 Gỡ lỗi) và Chủ đề 6 Hướng nghiệp với Tin học (Bài 16 Tin học với nghề nghiệp). Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; trọng tâm là 11 câu Bài 15 (nhiều câu đọc chương trình Scratch có lỗi trong hình) và 6 câu Bài 16; 8 câu ôn Bài 12–14 (ôn thêm đề giữa kì II). Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b) vì mỗi trường học một phần: trường kiểm tra cả phần này thì phụ huynh đối chiếu đề cương của trường và cho con ôn trong sách; trường không kiểm tra Bài 16 thì con bỏ qua các câu về bài này.",
+    note: "Tin học 8: ôn Bài 12–14, trọng tâm Bài 15 (Gỡ lỗi; nhiều câu đọc chương trình Scratch có lỗi trong hình) và Bài 16 (Tin học với nghề nghiệp). Trường không kiểm tra Bài 16 thì bỏ qua các câu về bài này. Đề không hỏi phần lựa chọn của Chủ đề 4 (Bài 8a–11a hoặc Bài 8b–11b): trường kiểm tra phần này thì ôn trong sách và xem đề cương của trường.",
     questions: [
       { topic: "Từ thuật toán đến chương trình", type: "mc", q: "Khi viết thuật toán thành chương trình Scratch, các khối lệnh thể hiện cấu trúc rẽ nhánh và cấu trúc lặp nằm ở nhóm lệnh nào?",
         o: ["Nhóm Điều khiển", "Nhóm Sự kiện", "Nhóm Hiển thị", "Nhóm Âm thanh"],
@@ -549,7 +549,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Tin học 8 · Kiểm tra giữa học kì I (Phiên N8-gk1-tin-congnghe). Sách Kết nối tri thức bản in năm 2026, Bài 1–4 (OnUp-Book lop-8/tin-hoc-8; mục lục ở README của cuốn); phạm vi là mặc định PO chọn (ba đề giữa kì I Kết nối tri thức của hoatieu.vn: Bài 1–5, Bài 1–4, Bài 1–3; tra lại ngày 14/12/2026 cùng phạm vi). Ba chủ đề đúng chữ chủ đề của kho cuối kì I (Bài 3 thực hành mang chữ chủ đề của Bài 2), mỗi đề 8 – 9 – 8 câu. Hai đề là kho của đề ngẫu nhiên "tin8-gk1-ngau-nhien" (không có câu riêng nên không ghi vào file này); mỗi đề chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng (ma trận ở data/banks/index.js), nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự soạn, không dùng hoạt động, ví dụ, bài tập của sách (ảnh ruộng bậc thang, bài trình chiếu năng lượng tái tạo, máy ảnh mới, đội bóng châu Phi…). Đề bài, lựa chọn, lời giải của câu này không nêu đáp án của câu khác trong kho và của câu cùng chủ đề ở kho cuối kì I. 2 câu có hình (trục thời gian năm thế hệ máy tính, bảng kết quả tìm kiếm); tests/tin-congnghe8-gk1.js đọc lại hình, tính lại đáp án. Cách xếp mức: nêu sự kiện, đặc điểm, việc nên làm như sách là Biết; nhận ra trong tình huống, giải thích là Hiểu; đọc trục thời gian, tính thời gian, so sánh tốc độ, chọn nguồn tin, cách chia sẻ, cách làm sản phẩm số là Vận dụng. */
   "tin8-gk1-de1": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, giữa học kì I: Bài 1 Lược sử công cụ tính toán; Bài 2 Thông tin trong môi trường số; Bài 3 Thực hành: Khai thác thông tin số; Bài 4 Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; Bài 1 có 8 câu, Bài 2 và Bài 3 có chung 9 câu, Bài 4 có 8 câu. Phần thực hành trên máy được hỏi qua tình huống. Trường kiểm tra cả Bài 5 (bảng tính) thì ôn thêm đề cuối kì I.",
+    note: "Tin học 8, Bài 1–4: lược sử công cụ tính toán, thông tin trong môi trường số, khai thác thông tin số, đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số. Đề không có phần thực hành trên máy. Trường kiểm tra cả Bài 5 (bảng tính) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Lược sử công cụ tính toán", type: "mc", q: "Công cụ nào dưới đây đã được con người dùng để tính toán từ thời rất xa xưa, trước cả Công nguyên?",
         o: ["Bàn tính", "Máy tính bỏ túi", "Máy tính điện tử ENIAC", "Điện thoại thông minh"],
@@ -631,7 +631,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tin8-gk1-de2": {
-    note: "Sách Kết nối tri thức (bản in năm 2026), Tin học 8, giữa học kì I: Bài 1 Lược sử công cụ tính toán; Bài 2 Thông tin trong môi trường số; Bài 3 Thực hành: Khai thác thông tin số; Bài 4 Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số. Mỗi đề 25 câu: 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng; Bài 1 có 8 câu, Bài 2 và Bài 3 có chung 9 câu, Bài 4 có 8 câu. Phần thực hành trên máy được hỏi qua tình huống. Trường kiểm tra cả Bài 5 (bảng tính) thì ôn thêm đề cuối kì I.",
+    note: "Tin học 8, Bài 1–4: lược sử công cụ tính toán, thông tin trong môi trường số, khai thác thông tin số, đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số. Đề không có phần thực hành trên máy. Trường kiểm tra cả Bài 5 (bảng tính) thì ôn thêm đề cuối kì I.",
     questions: [
       { topic: "Lược sử công cụ tính toán", type: "mc", q: "Kiến trúc Von Neumann có bộ xử lí, bộ nhớ và các cổng nối với thiết bị vào – ra. Ngoài ba phần đó, kiến trúc này còn có gì?",
         o: ["Đường truyền giữa các phần đó", "Bàn phím có đủ các chữ cái tiếng Việt", "Màn hình cảm ứng nhiều màu", "Chiếc loa để phát âm thanh"],

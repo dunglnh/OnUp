@@ -735,8 +735,8 @@ CHU_DE.forEach((t) => assert.ok(("chu-de:12:toan:" + t).length <= 80, "chữ ch�
 const gk2 = bank("toan12-gk2-ngau-nhien"), ck1 = bank("toan12-ck1-ngau-nhien"); assert.ok(gk2 && ck1, "thiếu kho giữa kì II hoặc cuối kì I");
 ON.forEach((t) => assert.ok(gk2.pool.matrix[t], "chủ đề ôn phải đúng chữ chủ đề của kho giữa kì II: " + t));
 MOI.forEach((t) => assert.ok(!gk2.pool.matrix[t] && !ck1.pool.matrix[t], "chủ đề mới trùng chủ đề của kho khác: " + t));
-// lời dặn ghi đúng số câu của hai phần
-DE.concat(POOL).forEach((id) => assert.ok(bank(id).note.includes(`${nhomCD(MOI)} câu phần sau giữa kì II (Bài 16–19`) && bank(id).note.includes(`${nhomCD(ON)} câu ôn Bài 11–15`), id + ": lời dặn ghi số câu hai phần"));
+// lời dặn ghi phạm vi, phần trọng tâm, phần ôn
+DE.concat(POOL).forEach((id) => assert.ok(/^Toán 12 tập hai, Bài 11–19: trọng tâm .*\(Bài 16–19\); ôn /.test(bank(id).note) && bank(id).note.includes("thì ôn thêm đề giữa kì II"), id + ": lời dặn ghi phạm vi, phần trọng tâm, phần ôn"));
 // hai đề cố định và phần câu riêng đều chia đúng ma trận
 [...pool.pool.from.map((id) => [id, bank(id).questions]), [POOL, mine]].forEach(([id, qs]) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " không đúng ma trận ở chủ đề " + t)));
 assert.ok(pool.questions.every((q) => M[q.topic]), "mọi câu đều có chủ đề trong ma trận");

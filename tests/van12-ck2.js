@@ -342,15 +342,14 @@ assert.deepEqual(riengViet.map(kieuCua), [6, 7], "câu Viết riêng của đề
 // từ khoá vấn đề nghị luận xã hội của các đề thi thử vào 10 (VAN_DE ở tests/van9-vao10.js) và vấn đề, dự án của câu Viết kho giữa kì II
 // không có ở đề bài câu Viết
 ["so sánh bản thân", "nghệ thuật truyền thống", "nhận lỗi", "khuyết tật", "giữ lời hứa", "thức khuya", "kí ức quê nhà", "khác với cha mẹ", "người cao tuổi ở địa phương về đời sống"].forEach((k) => viet.forEach((q) => assert.ok(!q.q.toLowerCase().includes(k), "đề Viết trùng vấn đề của kho khác: " + k)));
-const SO_GD = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12; xem thông báo của Sở về môn và cấu trúc đề.";
+const SO_GD = "Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 12: xem thông báo của Sở.";
 [d1, d2, p].forEach((b) => {
-  assert.ok(b.note.startsWith("Cuối năm học (Bài 6–9, trọng tâm Bài 8–9), sách Kết nối tri thức."), b.id + ": note ghi phạm vi");
+  assert.ok(b.note.startsWith("Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9"), b.id + ": note ghi phạm vi");
   assert.ok(b.note.endsWith(SO_GD), b.id + ": note có câu về đề chung của Sở (Thông tư 89/2026 áp dụng cả cuối kì II lớp 12)");
 });
-[d1, d2].forEach((b) => assert.ok(/10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng/.test(b.note), b.id + ": note ghi ma trận"));
 {
-  const nt = (b) => { const t = b.questions.filter((q) => q.p).map((q) => loai(q.p)); return { "nghị luận": "một văn bản nghị luận", "phóng sự": "một bài viết theo lối phóng sự", "hồi kí": "một đoạn hồi kí", "thông tin": "một văn bản thông tin có số liệu", "thơ": "một bài thơ", "kịch": "một cảnh kịch" }; };
-  [d1, d2].forEach((b) => { const ten2 = nt(b); [...new Set(b.questions.filter((q) => q.p).map((q) => loai(q.p)))].forEach((l) => assert.ok(b.note.includes(ten2[l]), b.id + ": note nhắc " + ten2[l])); });
+  const TEN_LOAI = { "nghị luận": "văn bản nghị luận", "phóng sự": "phóng sự", "hồi kí": "hồi kí", "thông tin": "văn bản thông tin có số liệu", "thơ": "thơ", "kịch": "kịch" };
+  [d1, d2].forEach((b) => [...new Set(b.questions.filter((q) => q.p).map((q) => loai(q.p)))].forEach((l) => assert.ok(TEN_LOAI[l] && b.note.includes(TEN_LOAI[l]), b.id + ": note nhắc loại văn bản " + l)));
 }
 {
   // lịch thi mặc định: đọc file như tests/van9-vao10.js

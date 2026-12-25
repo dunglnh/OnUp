@@ -20,7 +20,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đoạn là Vận dụng. Ô rút 2 câu (Biết của Unit 4, 5) chỉ có từ vựng; mỗi điểm ngữ pháp của Unit 4 ở một ô (so sánh kép ở Hiểu, hiện
      tại hoàn thành ở Vận dụng). Địa danh theo sách in năm 2026: không ghi tỉnh đã sáp nhập, không ghi quận, huyện. */
   "ta12-ck1-de1": {
-    note: "Global Success 12, Units 1–5 (Review 1, 2): Life Stories We Admire, A Multicultural World, Green Living, Urbanisation, The World of Work, with more questions on Units 4–5. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 12, Units 1–5 (Review 1, 2): Life Stories We Admire, A Multicultural World, Green Living, Urbanisation, The World of Work, with more questions on Units 4–5. No listening: the questions cover pronunciation, vocabulary, grammar, a cloze text and a reading text. Some Grade 12 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "green-swap": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -61,7 +61,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N12-ck1-ta): cùng Units 1–5, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta12-ck1-de2": {
-    note: "Global Success 12, Units 1–5 (Review 1, 2): Life Stories We Admire, A Multicultural World, Green Living, Urbanisation, The World of Work, with more questions on Units 4–5. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 12, Units 1–5 (Review 1, 2): Life Stories We Admire, A Multicultural World, Green Living, Urbanisation, The World of Work, with more questions on Units 4–5. No listening: the questions cover pronunciation, vocabulary, grammar, a cloze text and a reading text. Some Grade 12 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "summer-jobs": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -102,7 +102,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Câu riêng của đề ngẫu nhiên (Phiên N12-ck1-ta): chia như một đề thứ ba (25 câu đúng ma trận, một đoạn điền, một bài đọc). */
   "ta12-ck1-ngau-nhien": {
-    note: "Global Success 12, Units 1–5, like Test 1 and Test 2, with more questions on Units 4–5. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one cloze text and one reading text. No listening. Every question has an explanation. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 12, Units 1–5, like Test 1 and Test 2, with more questions on Units 4–5. No listening. Some Grade 12 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "riverside-park": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -155,7 +155,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      câu khác (Everyday English, nghĩa của từ, dạng của từ, sắp xếp câu thành đoạn văn, thư), mỗi câu ngữ pháp một đáp án riêng (Rút
      ra N9-gk1-ta). Địa danh theo sách in năm 2026: không ghi tỉnh đã sáp nhập, không ghi quận, huyện. */
   "ta12-gk1-de1": {
-    note: "Global Success 12, Units 1–3 (Review 1): Life Stories We Admire, A Multicultural World, Green Living. Pronunciation, vocabulary, grammar, everyday English, a cloze text and a reading text. No listening. Every question has an explanation.",
+    note: "Global Success 12, Units 1–3 (Review 1): Life Stories We Admire, A Multicultural World, Green Living. No listening: the questions cover pronunciation, vocabulary, grammar, everyday English, a cloze text and a reading text.",
     passages: {
       "story-contest": { title: "Read the text. Choose the best option for each numbered blank.", text: "LIFE STORY COMPETITION\nIs there someone in your family or neighbourhood with a life story worth telling? Write a short (1) ___ of that person and share it with us! Last year's winner wrote about her grandmother, who (2) ___ at a village school when a terrible storm hit the coast in 1985. That night, she kept forty children safe in the school until their parents came. Your hero does not have to be famous. (3) ___, you could write about a teacher who changed your life or a neighbour who is always ready to help others. Stories must be in English and no longer than 400 words. Please email them to the school library by 30 November.\nEnglish Club, Class 12A3" },
       "zero-waste": { title: "Read the text. Then answer the questions.", text: "Last March, the Pham family in Hue decided to try something new: for one month, they would send no rubbish at all to the city's waste site. The idea came from twelve-year-old Bao, who had watched a video about plastic in the ocean at school.\nThe first week was the hardest. Mrs Pham realised that almost everything in the supermarket came in plastic, from rice to toothbrushes. So she started shopping at the local market with cloth bags and glass jars. Mr Pham made a wooden box in the yard to turn vegetable peel into compost, and Bao's older sister learnt to make shampoo from soapberries, a fruit that her grandmother had used decades ago.\nThere were difficult moments, too. When Bao's friends came round for his birthday, his parents could not buy the usual cake in a plastic box, so the whole family baked one together at home. “It was not perfect, but everyone said it was the best cake ever,” Bao remembers.\nAt the end of the month, all the rubbish that the family could not reuse or recycle fitted into one small jar. Mrs Pham admits that they have not kept every new habit. “We still buy some things in plastic,” she says. “But now we always ask ourselves first: do we really need it?”" }
@@ -241,7 +241,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N12-gk1-ta): cùng Units 1–3, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta12-gk1-de2": {
-    note: "Global Success 12, Units 1–3 (Review 1): Life Stories We Admire, A Multicultural World, Green Living. Pronunciation, vocabulary, grammar, everyday English, a cloze text and a reading text. No listening. Every question has an explanation.",
+    note: "Global Success 12, Units 1–3 (Review 1): Life Stories We Admire, A Multicultural World, Green Living. No listening: the questions cover pronunciation, vocabulary, grammar, everyday English, a cloze text and a reading text.",
     passages: {
       "friendship-club": { title: "Read the text. Choose the best option for each numbered blank.", text: "INTERNATIONAL FRIENDSHIP CLUB\nWould you like to make friends with young people from other countries? Our club meets every Saturday afternoon at the City Culture House. Members come from Japan, Brazil, France and Viet Nam, and at each meeting they share songs, games and (1) ___ dishes from home. When a reporter from our school magazine visited last week, the members (2) ___ a Japanese folk song together. Many members were shy when they first joined. (3) ___ the club, they now have friends on three continents. New members are welcome: just come along and say hello!\nInternational Friendship Club, City Culture House" },
       "village-inventor": { title: "Read the text. Then answer the questions.", text: "Dang Van Phuc grew up in a farming village in the north of Viet Nam. His family was poor, so at the age of fourteen he had to leave school and help a mechanic in a nearby town. There, he learnt how engines worked by taking old motorbikes apart and putting them back together.\nHis first invention came in 1998. While he was cutting rice by hand one hot afternoon, he hurt his back badly. During the weeks he spent in bed, he drew plans for a small cutting machine that could work with an old motorbike engine. The neighbours laughed at him at first, but the machine cut a whole field in a single morning. Soon, farmers from other villages were coming to his house to ask him to make one for them.\nOver the next twenty years, Phuc made more than thirty machines, from a peanut peeler to a pump that uses the river to water the crops. He has never sold the plans of his machines. He shares them online, and anyone can copy them for free.\n“I never went to university,” he says, “but every problem in the village was my teacher. When a farmer finishes work earlier because of one of my machines, I feel like the richest man in the world.”" }
@@ -327,7 +327,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Câu riêng của đề ngẫu nhiên (Phiên N12-gk1-ta): chia như một đề thứ ba (25 câu đúng ma trận, một đoạn điền, một bài đọc). */
   "ta12-gk1-ngau-nhien": {
-    note: "Global Success 12, Units 1–3, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one cloze text and one reading text. No listening. Every question has an explanation.",
+    note: "Global Success 12, Units 1–3, like Test 1 and Test 2. No listening.",
     passages: {
       "repair-cafe": { title: "Read the text. Choose the best option for each numbered blank.", text: "REPAIR CAFÉ: DON'T BIN IT, FIX IT!\nDoes your desk lamp no longer work? Does your favourite jacket have a hole in it? Don't throw it away! On the first Sunday of every month, our repair team meets at the Bamboo Lane Community Centre. Bring your (1) ___ things, and our volunteers will show you how to fix them yourself. Our oldest member, Mr Tung, learnt to repair radios while he (2) ___ in a factory in the 1980s. Last year, we fixed more than 600 lamps, fans, bikes and clothes. (3) ___ much less rubbish from our ward went to the waste site. Entry and tea are free!\nBamboo Lane Repair Café" },
       "host-family": { title: "Read the text. Then answer the questions.", text: "When Anna, a sixteen-year-old exchange student from Finland, came to live with the Le family in Da Nang last September, everyone in the house felt nervous. Nga, the family's daughter, had studied English for years, but she had never spoken to a foreigner for more than a few minutes. Anna knew almost nothing about Viet Nam except that the food was supposed to be delicious.\nThe first weeks were full of surprises. Anna could not understand why everyone took off their shoes before entering the house, or why the family ate dinner together at exactly the same time every evening. In Finland, she explained, people often eat at different times and nobody minds. Nga, on the other hand, was shocked when Anna called her parents by their first names during a video call.\nSlowly, the two girls began to discuss these differences rather than just noticing them. Anna learnt to cook spring rolls and to greet Nga's grandparents in the Vietnamese way. Nga taught her a Tet song, and Anna taught the family a Finnish board game.\nWhen Anna left in June, the whole family went with her to the airport. “I came here to learn about Viet Nam,” she said, “but I also learnt a lot about Finland, because I had to explain it every day.”" }
@@ -432,7 +432,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (sau 25 câu chia đúng ma trận; respond to, the most … have ever, which thay cho cả câu trước, câu ghép với so) để chủ đề có 10 câu
      chấm tự động cho đề “Ôn chủ đề”. */
   "ta12-gk2-de1": {
-    note: "Global Success 12, Units 6–7: Artificial Intelligence, The World of Mass Media, with two questions reviewing Units 1–5. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
+    note: "Global Success 12, Units 6–7: Artificial Intelligence, The World of Mass Media, with two questions reviewing Units 1–5. No listening: the questions cover pronunciation, vocabulary, grammar, a cloze text and a reading text. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
     passages: {
       "photo-day": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -473,7 +473,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
 
   "ta12-gk2-de2": {
-    note: "Global Success 12, Units 6–7: Artificial Intelligence, The World of Mass Media, with two questions reviewing Units 1–5. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
+    note: "Global Success 12, Units 6–7: Artificial Intelligence, The World of Mass Media, with two questions reviewing Units 1–5. No listening: the questions cover pronunciation, vocabulary, grammar, a cloze text and a reading text. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
     passages: {
       "podcast-contest": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -514,7 +514,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
 
   "ta12-gk2-ngau-nhien": {
-    note: "Global Success 12, Units 6–7, like Test 1 and Test 2, with two questions reviewing Units 1–5. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one cloze text and one reading text. No listening. Every question has an explanation. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
+    note: "Global Success 12, Units 6–7, like Test 1 and Test 2, with two questions reviewing Units 1–5. No listening. If your school studied Unit 8 (Wildlife Conservation) before the test, check your school's revision guide.",
     passages: {
       "max-robot": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -591,7 +591,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      1 câu riêng Unit 10 (sau 25 câu chia đúng ma trận; tường thuật lời đề nghị lịch sự bằng ask + tân ngữ + to-infinitive, ô Vận dụng)
      để chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. */
   "ta12-ck2-de1": {
-    note: "Global Success 12, Units 6–10 (Review 3, 4): Artificial Intelligence, The World of Mass Media, Wildlife Conservation, Career Paths, Lifelong Learning, with more questions on Units 8–10. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. If your school's test covers only some of these units, check your school's revision guide. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 12, Units 6–10 (Review 3, 4): Artificial Intelligence, The World of Mass Media, Wildlife Conservation, Career Paths, Lifelong Learning, with more questions on Units 8–10. No listening; if your school's test covers only some of these units, check your school's revision guide. Some Grade 12 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "bird-count": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -631,7 +631,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-ck2-de2": {
-    note: "Global Success 12, Units 6–10 (Review 3, 4): Artificial Intelligence, The World of Mass Media, Wildlife Conservation, Career Paths, Lifelong Learning, with more questions on Units 8–10. Pronunciation, vocabulary, grammar, a cloze text and a reading text. No listening. Every question has an explanation. If your school's test covers only some of these units, check your school's revision guide. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 12, Units 6–10 (Review 3, 4): Artificial Intelligence, The World of Mass Media, Wildlife Conservation, Career Paths, Lifelong Learning, with more questions on Units 8–10. No listening; if your school's test covers only some of these units, check your school's revision guide. Some Grade 12 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "job-shadowing": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -672,7 +672,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
 
   "ta12-ck2-ngau-nhien": {
-    note: "Global Success 12, Units 6–10, like Test 1 and Test 2, with more questions on Units 8–10. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one cloze text and one reading text. No listening. Every question has an explanation. If your school's test covers only some of these units, check your school's revision guide. From the 2026–2027 school year, the Department of Education of each province gives a common end-of-term test in some Grade 12 subjects; check the Department's notice for the subjects and the test format.",
+    note: "Global Success 12, Units 6–10, like Test 1 and Test 2, with more questions on Units 8–10. No listening; if your school's test covers only some of these units, check your school's revision guide. Some Grade 12 subjects now have a common end-of-term test set by your province's Department of Education: check its notice.",
     passages: {
       "evening-classes": {
         title: "Read the text. Choose the best option for each numbered blank.",
@@ -736,7 +736,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (Phiên N12-tn-ta-e viết lại một bài tiểu sử, một bộ (16), một bài phát biểu vì gần ý bài đọc kho cuối kì I, giữa kì II, cuối năm); đáp án
      tính lại bằng tests/ta12-tn.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
   "ta12-tn-de1": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an advertisement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an advertisement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn1-lodge": {
         title: "Read the advertisement. Choose the best option for each numbered blank.",
@@ -808,7 +808,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N12-tn-ta): cùng khung, sáu nhóm câu như Đề 1; bối cảnh, loại văn bản khác Đề 1. */
   "ta12-tn-de2": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an advertisement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an advertisement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn2-app": {
         title: "Read the advertisement. Choose the best option for each numbered blank.",
@@ -880,7 +880,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 3 (Phiên N12-tn-ta-b): cùng khung; câu 1–6 điền vào một thông báo (Đề 1–2 là quảng cáo); chủ điểm, thư, bài báo khác Đề 1–2. */
   "ta12-tn-de3": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an announcement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an announcement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn3-music": {
         title: "Read the announcement. Choose the best option for each numbered blank.",
@@ -952,7 +952,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 4 (Phiên N12-tn-ta-b): cùng khung; câu 1–6 điền vào một thông báo; chủ điểm, thư, bài báo khác Đề 1–3. */
   "ta12-tn-de4": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an announcement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an announcement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn4-carfree": {
         title: "Read the announcement. Choose the best option for each numbered blank.",
@@ -1023,7 +1023,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-tn-de5": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an advertisement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an advertisement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn5-swim": {
         title: "Read the advertisement. Choose the best option for each numbered blank.",
@@ -1094,7 +1094,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-tn-de6": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an announcement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an announcement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn6-library": {
         title: "Read the announcement. Choose the best option for each numbered blank.",
@@ -1165,7 +1165,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-tn-de7": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an advertisement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an advertisement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn7-camp": {
         title: "Read the advertisement. Choose the best option for each numbered blank.",
@@ -1236,7 +1236,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-tn-de8": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an announcement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an announcement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn8-asean": {
         title: "Read the announcement. Choose the best option for each numbered blank.",
@@ -1307,7 +1307,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-tn-de9": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an advertisement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an advertisement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn9-college": {
         title: "Read the advertisement. Choose the best option for each numbered blank.",
@@ -1378,7 +1378,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "ta12-tn-de10": {
-    note: "A mock exam in the format of the national high school graduation exam used since 2025 (Decision 764 of the Ministry of Education and Training, 2024). In 2027, some places will pilot the exam on computers; the questions are the same as on paper. Scope: the high school English programme (Global Success 10–12), mainly Grade 12. All texts are new and are not taken from the textbooks. The exam has 40 multiple-choice questions and takes 50 minutes; each question is worth 0.25 points. Part I, cloze texts: an announcement and a leaflet (questions 1–12). Part II, arrangement (questions 13–17). Part III, text completion (questions 18–22). Part IV, reading comprehension: two texts (questions 23–40). As in the real exam, there is no listening, no pronunciation and no writing. The app marks every question, so the score saved in your results is your score for the whole exam.",
+    note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an announcement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
       "tn10-earth": {
         title: "Read the announcement. Choose the best option for each numbered blank.",

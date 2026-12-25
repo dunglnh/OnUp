@@ -57,7 +57,7 @@ const VIET1 = "Viết đoạn văn nghị luận", VIET2 = "Viết bài văn ngh
 const DOAN = [0.25, 0.25, 0.5, 0.5, 0.25, 0.25], BAI = [0.25, 0.5, 1, 1.5, 0.25, 0.5];
 // điểm đọc hiểu theo mức như đề thật năm 2025, 2026: hai câu Biết 0,5 điểm, hai câu Hiểu 1 điểm, một câu Vận dụng 1 điểm
 const MUC = { 1: 1, 2: 2, 3: 1 };
-const NOTE0 = "Đề thi thử theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT). Năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy.";
+const NOTE0 = "Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025: ";
 // vấn đề nghị luận xã hội của từng đề: [cụm chữ có trong đề bài câu viết bài văn, từ khoá của vấn đề…]; các đề không lặp vấn đề.
 // Từ khoá có trong đề bài câu viết bài văn của đề và không có ở đề bài câu Viết, câu tự luận nghị luận của các kho khác (dò ở dưới; đề
 // mới chọn vấn đề chưa có rồi thêm vào đây).
@@ -176,14 +176,13 @@ DE.forEach((b) => {
   // note: câu chung, đề thật đọc hiểu là 5 câu tự luận, điểm chấm tự động và câu tự luận tính từ dữ liệu, thể loại văn bản
   const G = Quiz.grade(qs, []), ess = qs.filter((q) => q.type === "essay");
   assert.ok(b.note.startsWith(NOTE0), at + ": note mở đầu bằng câu chung về khung đề tốt nghiệp THPT");
-  assert.ok(/Ở đề thật, phần đọc hiểu gồm 5 câu tự luận/.test(b.note), at + ": note ghi đề thật đọc hiểu là câu tự luận");
-  assert.ok(/Đề làm trong 120 phút/.test(b.note) && /trọng tâm lớp 12/.test(b.note), at + ": note ghi số phút, phạm vi");
-  const m = /app chấm tự động [^(]*\(([\d,]+) điểm\), còn (\S+) câu tự luận \(([\d,]+) điểm\)/.exec(b.note);
+  assert.ok(/ở đề thật, phần đọc hiểu gồm 5 câu tự luận/.test(b.note), at + ": note ghi đề thật đọc hiểu là câu tự luận");
+  const m = /App chấm [^(]*\(([\d,]+) điểm\), bạn tự chấm (\S+) câu tự luận \(([\d,]+) điểm\)/.exec(b.note);
   assert.ok(m, at + ": note ghi phần chấm tự động và phần tự chấm");
   assert.deepEqual([m[1], m[2], m[3]], [diem(G.auto), SOCHU[ess.length], diem(sum(ess.map((q) => q.pt)))], at + ": số điểm, số câu trong note khớp dữ liệu");
   const lvb = loaiVanBan(b);
-  assert.ok(b.note.includes("Phần I (4 điểm): đọc hiểu " + (lvb === "truyện" ? "một truyện" : lvb === "thơ" ? "một bài thơ" : lvb === "kí" ? "một bài kí" : lvb === "kịch" ? "một đoạn kịch" : "một " + lvb)), at + ": note ghi thể loại văn bản đọc hiểu");
-  assert.ok(b.note.includes("Phần II (6 điểm): viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm)"), at + ": note ghi Phần II");
+  assert.ok(b.note.includes("Phần I (4 điểm) đọc hiểu " + (lvb === "truyện" ? "một truyện" : lvb === "thơ" ? "một bài thơ" : lvb === "kí" ? "một bài kí" : lvb === "kịch" ? "một đoạn kịch" : "một " + lvb)), at + ": note ghi thể loại văn bản đọc hiểu");
+  assert.ok(b.note.includes("Phần II (6 điểm) viết đoạn văn nghị luận khoảng 200 chữ (2 điểm) và bài văn nghị luận xã hội khoảng 600 chữ (4 điểm)"), at + ": note ghi Phần II");
   // chấm như đề thi (Quiz.grade): làm đúng hết câu chấm tự động thì được đủ phần chấm tự động; Phần I 4 điểm, Phần II 6 điểm
   const dung = qs.map((q) => (q.type === "mc" ? 0 : q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.a.slice() : null));
   const H = Quiz.grade(qs, dung);

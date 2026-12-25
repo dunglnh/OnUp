@@ -18,7 +18,7 @@
 // bị ao (CHUAN_BI_AO), sơ đồ quy trình nuôi cá (QUY_TRINH), sơ đồ ao (cống nối với kênh cấp nước, mương thoát nước). Câu trả lời bằng số, câu
 // có hình, câu sắp xếp, câu nối nào cũng phải có kiểm tra ở đây.
 // Rồi: chữ (dấu thanh kiểu sách; số ngăn hàng nghìn bằng khoảng trắng, dấu phẩy thập phân; số trong công thức nhỏ hơn 1 000; không đơn vị
-// hành chính cũ; không dùng tên nhân vật của sách Tin học 6, 7, Công nghệ 6), lời dặn (các bài theo mục lục, số câu ôn và trọng tâm, nhắc Bài
+// hành chính cũ; không dùng tên nhân vật của sách Tin học 6, 7, Công nghệ 6), lời dặn (phần ôn và trọng tâm, nhắc Bài
 // 13 của Tin học, Chương II của Công nghệ; không nói đề chung của Sở), phạm vi Tin học, Công nghệ của kì thi ck2-l7, dạng câu (mỗi kho ít nhất
 // 4 câu đúng/sai 4 ý, kiểu Đ/S không lặp quá một phần ba; mỗi đề cố định có câu đúng/sai 4 ý và câu trả lời ngắn), mức độ và ma trận (chủ đề
 // theo thứ tự bài, 10 – 8 – 7, hai đề chia đúng; chủ đề ôn đúng chữ của kho giữa kì II, chủ đề mới không trùng; phần trọng tâm nhiều câu hơn
@@ -649,13 +649,10 @@ kho.forEach((q) => chu(q).concat(q.svg ? [chuHinh(q.svg)] : []).forEach((s) => {
   assert.ok(!/\d\.\d/.test(s), at + ": dấu phẩy thập phân");
   assert.ok(!/(?:phương án|lựa chọn) [A-D]\b|câu [A-D]\b/.test(s), at + ": không nhắc vị trí của phương án");
 }));
-// lời dặn: các bài theo mục lục sách in năm 2026, số câu ôn và trọng tâm, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở
+// lời dặn: phần ôn và trọng tâm, nhắc phần trường có thể dạy khác, không có câu về đề chung của Sở
 const BAI = {
-  [T.m]: ["Bài 9 Trình bày bảng tính", "Bài 10 Hoàn thiện bảng tính", "Bài 11 Tạo bài trình chiếu", "Bài 12 Định dạng đối tượng trên trang chiếu",
-    "Chủ đề 5 Giải quyết vấn đề với sự trợ giúp của máy tính", "Bài 14 Thuật toán tìm kiếm tuần tự", "Bài 15 Thuật toán tìm kiếm nhị phân", "Bài 16 Thuật toán sắp xếp",
-    "Bài 13 (hiệu ứng động)", "Ôn 5 câu", "Trọng tâm 20 câu"],
-  [C.m]: ["Chương III Chăn nuôi (8 câu)", "Bài 9 Giới thiệu về chăn nuôi", "Bài 10 Nuôi dưỡng và chăm sóc vật nuôi", "Bài 11 Phòng và trị bệnh cho vật nuôi",
-    "Bài 12 Chăn nuôi gà thịt trong nông hộ", "Chương IV Thuỷ sản (17 câu)", "Bài 14 Giới thiệu về thuỷ sản", "Bài 15 Nuôi cá ao", "Chương II Lâm nghiệp", "Bài 13, Bài 16"]
+  [T.m]: ["ôn Bài 9–12", "trọng tâm Bài 14–16", "Bài 13 (hiệu ứng động)"],
+  [C.m]: ["ôn chăn nuôi (Bài 9–12)", "trọng tâm thuỷ sản (Bài 14–15", "Chương II"]
 };
 // chủ đề theo thứ tự bài của sách (mục lục trong README của cuốn ở OnUp-Book); ON: chủ đề ôn, đúng chữ của kho giữa kì II cùng môn; TT: chủ đề
 // trọng tâm (Tin học Bài 14–16, Công nghệ Chương IV). Tin học Bài 13 (thực hành tổng hợp), Công nghệ Bài 13, Bài 16 (thực hành) không có chủ đề riêng.
@@ -666,11 +663,9 @@ const CHU_DE = {
 const ON = { [T.m]: CHU_DE[T.m].slice(0, 4), [C.m]: CHU_DE[C.m].slice(0, 3) };
 const TT = { [T.m]: CHU_DE[T.m].slice(4), [C.m]: CHU_DE[C.m].slice(4) };
 MON.forEach((s) => s.from.forEach((id) => {
-  const note = bank(id).note, d = bank(id).questions;
+  const note = bank(id).note;
   BAI[s.m].forEach((b) => assert.ok(note.includes(b), id + ": lời dặn ghi " + b));
-  assert.ok(/10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng/.test(note) && !/đề chung/.test(note), id + ": lời dặn ghi ma trận, không nói đề chung của Sở");
-  const tt = d.filter((q) => TT[s.m].includes(q.topic)).length;
-  assert.ok(note.includes(s.m === T.m ? `Ôn ${d.length - tt} câu` : `(${d.length - tt} câu)`) && note.includes(s.m === T.m ? `Trọng tâm ${tt} câu` : `Thuỷ sản (${tt} câu)`), id + ": lời dặn ghi đúng số câu ôn, số câu trọng tâm");
+  assert.ok(!/đề chung/.test(note), id + ": lời dặn không nói đề chung của Sở");
 }));
 
 /* ---------- dạng câu, mức độ, ma trận, rút thử ---------- */

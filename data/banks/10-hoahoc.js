@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Hoá học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 10, Bài 15, 17; Phiên N10-gk2-vatli-hoahoc) ---------- Sách in năm 2026 (OnUp-Book lop-10/hoa-hoc-10; cuốn này không có file cập nhật năm 2026). Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi (Pull Request của phiên): Chương 4 Phản ứng oxi hoá – khử (Bài 15) và Chương 5 Năng lượng hoá học (Bài 17); bài ôn tập chương (Bài 16, 18) không có chủ đề riêng. Kì chỉ có hai bài nên chia 4 chủ đề theo đề mục của sách: Số oxi hoá (Bài 15 mục I); Phản ứng oxi hoá – khử (Bài 15 mục II–IV: chất oxi hoá, chất khử, lập phương trình theo phương pháp thăng bằng electron, phản ứng oxi hoá – khử trong thực tiễn); Phản ứng toả nhiệt, phản ứng thu nhiệt (Bài 17 mục I–II: biến thiên enthalpy, điều kiện chuẩn, phương trình nhiệt hoá học); Tính biến thiên enthalpy của phản ứng (Bài 17 mục III–IV: theo nhiệt tạo thành, theo năng lượng liên kết). Hai đề cố định 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng (ma trận ở data/banks/index.js): 6 – 7 – 6 – 6 câu. Hai đề là kho của đề ngẫu nhiên "hoahoc10-gk2-ngau-nhien" (không có câu riêng nên không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (kiểu Đ/S không lặp), trả lời ngắn bằng số, một câu tự luận tự chấm ở ô Vận dụng rút 1 câu (Tính biến thiên enthalpy của phản ứng, Đề 1). 2 hình: sơ đồ biến thiên enthalpy của một phản ứng thu nhiệt, một phản ứng toả nhiệt, vẽ đúng tỉ lệ; tests/vatli-hoahoc10-gk2.js đọc lại hình, tính lại số oxi hoá, cân bằng lại mọi phương trình và tính lại mọi câu có số (nhiệt tạo thành theo Bảng 17.1, năng lượng liên kết theo Bảng 12.2 của sách). Câu tự soạn, đối chiếu với sách in năm 2026; không chép ví dụ, bài tập của sách (phản ứng sách có nhắc như tôi vôi, đốt acetylene chỉ dùng với câu hỏi, số liệu khác). Cách xếp mức: nhận biết khái niệm, xác định số oxi hoá, chất oxi hoá, chất khử trong một phản ứng là Biết; so sánh, đọc sơ đồ, tính một bước là Hiểu; lập phương trình, tính theo phương trình nhiều bước là Vận dụng. */
   "hoahoc10-gk2-de1": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Hoá học 10, Bài 15, 17): số oxi hoá; chất oxi hoá, chất khử, cân bằng phương trình theo phương pháp thăng bằng electron; phản ứng toả nhiệt, thu nhiệt; biến thiên enthalpy tính theo nhiệt tạo thành và theo năng lượng liên kết. Chủ đề ghi theo đề mục của sách. Trường kiểm tra cả Chương 6 (tốc độ phản ứng, Bài 19) thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Bài 15, 17: số oxi hoá, chất oxi hoá, chất khử, cân bằng phương trình theo phương pháp thăng bằng electron; phản ứng toả nhiệt, thu nhiệt, biến thiên enthalpy. Trường kiểm tra cả Chương 6 (tốc độ phản ứng, Bài 19) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Số oxi hoá", type: "mc", q: "Potassium dichromate (K₂Cr₂O₇) được dùng trong một số dụng cụ kiểm tra nồng độ cồn. Số oxi hoá của chromium trong K₂Cr₂O₇ là",
         o: ["+6", "+7", "+12", "+3"],
@@ -81,7 +81,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc10-gk2-de2": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Hoá học 10, Bài 15, 17): số oxi hoá; chất oxi hoá, chất khử, cân bằng phương trình theo phương pháp thăng bằng electron; phản ứng toả nhiệt, thu nhiệt; biến thiên enthalpy tính theo nhiệt tạo thành và theo năng lượng liên kết. Chủ đề ghi theo đề mục của sách. Trường kiểm tra cả Chương 6 (tốc độ phản ứng, Bài 19) thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay.",
+    note: "Hoá học 10, Bài 15, 17: số oxi hoá, chất oxi hoá, chất khử, cân bằng phương trình theo phương pháp thăng bằng electron; phản ứng toả nhiệt, thu nhiệt, biến thiên enthalpy. Trường kiểm tra cả Chương 6 (tốc độ phản ứng, Bài 19) thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Số oxi hoá", type: "mc", q: "Ion permanganate MnO₄⁻ có trong dung dịch thuốc tím. Số oxi hoá của manganese trong ion MnO₄⁻ là",
         o: ["+7", "+8", "+6", "−1"],
@@ -158,7 +158,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* ---------- Hoá học 10 · Kiểm tra cuối năm (Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22; Phiên N10-ck2-vatli-hoahoc) ---------- Sách in năm 2026 (OnUp-Book lop-10/hoa-hoc-10; cuốn này không có file cập nhật năm 2026). Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi (Pull Request của phiên). Hai đề cố định 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 7 chủ đề (ma trận ở data/banks/index.js): ôn Bài 15, 17 7 câu (chữ chủ đề như kho giữa kì II); Bài 19 Tốc độ phản ứng 6 câu; Bài 21 Nhóm halogen 6 câu; Bài 22 Hydrogen halide. Muối halide 6 câu (phần trọng tâm 18/25 câu). Hai đề là kho của đề ngẫu nhiên "hoahoc10-ck2-ngau-nhien" (không có câu riêng nên không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi đề 3 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số, một câu tự luận tự chấm ở ô Vận dụng rút 1 câu (Tốc độ phản ứng, Đề 2). 1 hình: đồ thị nồng độ – thời gian; tests/vatli-hoahoc10-ck2.js đọc lại hình, cân bằng lại mọi phương trình và tính lại mọi câu có số. Câu tự soạn, đối chiếu với sách in năm 2026; không dùng bối cảnh, số liệu của ví dụ, bài tập trong sách. Cách xếp mức như kho giữa kì II. */
   "hoahoc10-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22): ôn số oxi hoá, phản ứng oxi hoá – khử, phản ứng toả nhiệt, thu nhiệt và cách tính biến thiên enthalpy; trọng tâm là tốc độ phản ứng (Bài 19), nhóm halogen (Bài 21), hydrogen halide và muối halide (Bài 22), khoảng ba phần tư số câu. Chủ đề ghi theo tên bài, đề mục của bài. Các bài ôn tập chương không có chủ đề riêng. Trường có tỉ lệ giữa phần trước và sau giữa kì II khác thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay.",
+    note: "Hoá học 10, Bài 15, 17, 19, 21, 22: ôn phản ứng oxi hoá – khử, biến thiên enthalpy; trọng tâm tốc độ phản ứng (Bài 19), nhóm halogen (Bài 21), hydrogen halide và muối halide (Bài 22), khoảng ba phần tư số câu. Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Số oxi hoá", type: "mc", q: "Muối phosphate có trong nhiều loại phân bón. Trong ion phosphate PO₄³⁻, phosphorus có số oxi hoá là",
         o: ["+5", "+3", "−3", "+4"],
@@ -232,7 +232,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc10-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22): ôn số oxi hoá, phản ứng oxi hoá – khử, phản ứng toả nhiệt, thu nhiệt và cách tính biến thiên enthalpy; trọng tâm là tốc độ phản ứng (Bài 19), nhóm halogen (Bài 21), hydrogen halide và muối halide (Bài 22), khoảng ba phần tư số câu. Chủ đề ghi theo tên bài, đề mục của bài. Các bài ôn tập chương không có chủ đề riêng. Trường có tỉ lệ giữa phần trước và sau giữa kì II khác thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Bài 15, 17, 19, 21, 22: ôn phản ứng oxi hoá – khử, biến thiên enthalpy; trọng tâm tốc độ phản ứng (Bài 19), nhóm halogen (Bài 21), hydrogen halide và muối halide (Bài 22), khoảng ba phần tư số câu. Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Số oxi hoá", type: "mc", q: "Dung dịch sodium thiosulfate (Na₂S₂O₃) thường được dùng trong các thí nghiệm khảo sát tốc độ phản ứng. Trong Na₂S₂O₃, sulfur có số oxi hoá là",
         o: ["+2", "+4", "−2", "0"],
@@ -310,7 +310,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Hoá học 10 · Kiểm tra cuối học kì I (sách Kết nối tri thức, bản in năm 2026, Mở đầu và Bài 1–13 trừ bài ôn tập, trọng tâm Chương 3 Bài 10–13). Kiểm tra: tests/vatli-hoahoc10-ck1.js */
   "hoahoc10-ck1-de1": {
-    note: "Hoá học 10, Mở đầu và Bài 1–13 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn và định luật tuần hoàn; trọng tâm là các loại liên kết hoá học (Bài 10–13). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Mở đầu và Bài 1–13 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn và định luật tuần hoàn; trọng tâm là các loại liên kết hoá học (Bài 10–13). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "So với hạt proton, hạt neutron có",
         o: ["khối lượng xấp xỉ bằng và không mang điện", "khối lượng nhỏ hơn nhiều và mang điện âm", "khối lượng xấp xỉ bằng và mang điện dương", "khối lượng lớn gấp đôi và không mang điện"],
@@ -393,7 +393,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc10-ck1-de2": {
-    note: "Hoá học 10, Mở đầu và Bài 1–13 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn và định luật tuần hoàn; trọng tâm là các loại liên kết hoá học (Bài 10–13). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Mở đầu và Bài 1–13 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn và định luật tuần hoàn; trọng tâm là các loại liên kết hoá học (Bài 10–13). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "Hai nguyên tử ¹²C và ¹⁴C là đồng vị của nhau vì chúng có",
         o: ["cùng số proton, khác số neutron", "cùng số neutron, khác số proton", "cùng số khối, khác số proton", "cùng số khối, khác số neutron"],
@@ -476,7 +476,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc10-ck1-ngau-nhien": {
-    note: "Hoá học 10, Mở đầu và Bài 1–13, trọng tâm liên kết hoá học (Bài 10–13). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Mở đầu và Bài 1–13, trọng tâm liên kết hoá học (Bài 10–13). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "Một nguyên tử có cấu hình electron viết gọn là [Ne]3s²3p³. Ở lớp ngoài cùng của nó có bao nhiêu electron?",
         o: ["5", "3", "2", "6"],
@@ -531,7 +531,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Hoá học 10 · Kiểm tra giữa học kì I (sách Kết nối tri thức, bản in năm 2026, Mở đầu và Bài 1–8 trừ bài ôn tập). Kiểm tra: tests/vatli-hoahoc10-gk1.js */
   "hoahoc10-gk1-de1": {
-    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu thuộc chủ đề “Xu hướng biến đổi tính chất. Định luật tuần hoàn” (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu thuộc chủ đề “Xu hướng biến đổi tính chất. Định luật tuần hoàn” (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "Trong bốn công việc sau, đâu là việc của nhà hoá học?",
         o: ["Tìm cách tổng hợp một loại thuốc nhuộm bền màu", "Tính trước thời điểm xảy ra nhật thực toàn phần", "Khảo sát đường bay tránh rét của đàn chim én", "Thiết kế một cây cầu chịu được gió bão"],
@@ -609,7 +609,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "hoahoc10-gk1-de2": {
-    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu thuộc chủ đề “Xu hướng biến đổi tính chất. Định luật tuần hoàn” (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Hoá học 10, Mở đầu và Bài 1–8 (trừ bài ôn tập): cấu tạo nguyên tử, bảng tuần hoàn, xu hướng biến đổi tính chất, định luật tuần hoàn. Trường chỉ kiểm tra đến Bài 5 thì bỏ qua các câu thuộc chủ đề “Xu hướng biến đổi tính chất. Định luật tuần hoàn” (Bài 6–8); trường kiểm tra cả Bài 10 (quy tắc octet) thì ôn thêm đề cuối kì I. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Cấu tạo nguyên tử", type: "mc", q: "Cho phóng điện trong ống chứa khí rất loãng, J. J. Thomson thấy từ cực âm phát ra một chùm hạt; chùm hạt này lệch về phía bản kim loại tích điện dương. Đó là chùm hạt gì?",
         o: ["Chùm hạt electron", "Chùm hạt proton", "Chùm hạt neutron", "Chùm hạt α"],

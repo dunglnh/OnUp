@@ -7,7 +7,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Không có câu nghe. Câu tự soạn. Hai đề cùng các câu riêng của "ta6-ck1-ngau-nhien" bên dưới là kho của đề ngẫu nhiên
      (Phiên N5); mã đoạn đọc không trùng nhau trong cả kho. */
   "ta6-ck1-de1": {
-    note: "Global Success 6, Units 1–6: My New School, My House, My Friends, My Neighbourhood, Natural Wonders of Viet Nam, Our Tet Holiday. Pronunciation, vocabulary, grammar and reading. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 1–6: My New School, My House, My Friends, My Neighbourhood, Natural Wonders of Viet Nam, Our Tet Holiday. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "nam": {
         title: "Read the text. Then answer the questions.",
@@ -47,7 +47,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      nhiên: 10 Biết, 8 Hiểu, 7 Vận dụng (đề 1 có 10 – 12 – 3, nên đề 2 có câu Vận dụng ở mọi Unit và Reading: sắp xếp câu, chia
      động từ, so sánh hơn, must/mustn't, should/shouldn't, suy luận từ đoạn đọc). */
   "ta6-ck1-de2": {
-    note: "Global Success 6, Units 1–6: My New School, My House, My Friends, My Neighbourhood, Natural Wonders of Viet Nam, Our Tet Holiday. Pronunciation, vocabulary, grammar and reading: 10 Know, 8 Understand and 7 Apply questions. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 1–6: My New School, My House, My Friends, My Neighbourhood, Natural Wonders of Viet Nam, Our Tet Holiday. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "phuong": {
         title: "Read the text. Then answer the questions.",
@@ -91,7 +91,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Câu ở hai ô khác nhau có thể cùng được rút vào một đề, nên đề bài, đoạn đọc, lời giải không ghi sẵn đáp án của câu khác trong
      kho. Câu và đoạn văn tự soạn. */
   "ta6-ck1-ngau-nhien": {
-    note: "Global Success 6, Units 1–6. Each test has 2 pronunciation questions, 3–4 questions for each unit and 3 reading questions: 10 Know, 8 Understand and 7 Apply. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 1–6, like Test 1 and Test 2. No listening (practise listening in IOE 6).",
     passages: {
       "tom": {
         title: "Read the text. Then answer the questions.",
@@ -136,7 +136,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Phạm vi ghi ở note. Không có câu nghe. Câu và đoạn văn tự soạn. Đề 1 có mức độ từ Phiên TA1 (12 – 10 – 3); hai đề cùng các
      câu riêng của "ta6-gk1-ngau-nhien" bên dưới là kho của đề ngẫu nhiên (Phiên N25b); mã đoạn đọc không trùng nhau trong cả kho. */
   "ta6-gk1-de1": {
-    note: "Global Success 6, Units 1–3: My New School, My House, My Friends. Pronunciation, vocabulary, grammar and reading. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 1–3: My New School, My House, My Friends. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "linh": {
         title: "Read the text. Then answer the questions.",
@@ -179,7 +179,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      hỏi – đáp, nghĩa của từ là Hiểu; sắp xếp từ thành câu, tìm lỗi, chọn hiện tại đơn hay hiện tại tiếp diễn, câu đúng theo tình
      huống, suy luận từ bài đọc là Vận dụng. */
   "ta6-gk1-de2": {
-    note: "Global Success 6, Units 1–3: My New School, My House, My Friends. Pronunciation, vocabulary, grammar and reading. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 1–3: My New School, My House, My Friends. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "duc": {
         title: "Read the text. Then answer the questions.",
@@ -221,7 +221,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      quang, hoa) đều 4 câu mức 1-2-2-3 đúng ô [1, 2, 1], nên lần rút nào cũng lấy trọn một đoạn; mã đoạn đọc không trùng nhau
      trong cả kho. */
   "ta6-gk1-ngau-nhien": {
-    note: "Global Success 6, Units 1–3, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. Every question has an explanation.",
+    note: "Global Success 6, Units 1–3, like Test 1 and Test 2. No listening (practise listening in IOE 6).",
     passages: {
       "quang": {
         title: "Read the text. Then answer the questions.",
@@ -276,7 +276,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đoạn đọc không ghi sẵn đáp án của câu khác trong kho (đoạn đọc không dùng because, so; không nêu nghĩa của từ là đáp án
      câu khác); mỗi câu phát âm dùng một bộ từ riêng, không từ nào lặp lại ở câu phát âm khác của kho. */
   "ta6-gk2-de1": {
-    note: "Global Success 6, Units 7–9: Television, Sports and Games, Cities of the World (Review 3). Pronunciation, vocabulary, grammar and reading. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 7–9 (Review 3): Television, Sports and Games, Cities of the World. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "ngoc": {
         title: "Read the text. Then answer the questions.",
@@ -313,7 +313,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N10): cùng Unit 7–9, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta6-gk2-de2": {
-    note: "Global Success 6, Units 7–9: Television, Sports and Games, Cities of the World (Review 3). Pronunciation, vocabulary, grammar and reading: 10 Know, 8 Understand and 7 Apply questions. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 7–9 (Review 3): Television, Sports and Games, Cities of the World. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading.",
     passages: {
       "khang": {
         title: "Read the text. Then answer the questions.",
@@ -355,7 +355,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Vận dụng). Reading rút theo đoạn (K4): bốn đoạn của kho (ngoc, khang, london, sydney) đều 4 câu mức 1-2-2-3 đúng ô [1, 2, 1],
      nên lần rút nào cũng lấy trọn một đoạn; mã đoạn đọc không trùng nhau trong cả kho. */
   "ta6-gk2-ngau-nhien": {
-    note: "Global Success 6, Units 7–9, like Test 1 and Test 2. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. Every question has an explanation.",
+    note: "Global Success 6, Units 7–9, like Test 1 and Test 2. No listening (practise listening in IOE 6).",
     passages: {
       "london": {
         title: "Read the text. Then answer the questions.",
@@ -405,7 +405,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      data/banks/index.js). Cách xếp mức như kho giữa kì II. Câu ở hai ô khác nhau có thể cùng ra một đề, nên đề bài, các lựa
      chọn, lời giải, đoạn đọc không ghi sẵn đáp án của câu khác trong kho; mỗi câu phát âm dùng một bộ từ riêng. */
   "ta6-ck2-de1": {
-    note: "Global Success 6, Units 7–12 (Review 3, 4), with more questions on Units 10–12: Our Houses in the Future, Our Greener World, Robots. Some schools only test up to Unit 11. Pronunciation, vocabulary, grammar and reading. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 7–12 (Review 3, 4), with more questions on Units 10–12: Our Houses in the Future, Our Greener World, Robots. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading. Some schools only test up to Unit 11.",
     passages: {
       "lan-house": {
         title: "Read the text. Then answer the questions.",
@@ -442,7 +442,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Đề 2 (Phiên N20): cùng Unit 7–12, cấu trúc như Đề 1 và chia đúng ma trận. */
   "ta6-ck2-de2": {
-    note: "Global Success 6, Units 7–12 (Review 3, 4), with more questions on Units 10–12: Our Houses in the Future, Our Greener World, Robots. Some schools only test up to Unit 11. Pronunciation, vocabulary, grammar and reading: 10 Know, 8 Understand and 7 Apply questions. No listening (practise listening in IOE 6). Every question has an explanation.",
+    note: "Global Success 6, Units 7–12 (Review 3, 4), with more questions on Units 10–12: Our Houses in the Future, Our Greener World, Robots. No listening (practise listening in IOE 6): the questions cover pronunciation, vocabulary, grammar and reading. Some schools only test up to Unit 11.",
     passages: {
       "thu-club": {
         title: "Read the text. Then answer the questions.",
@@ -483,7 +483,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      (K4): bốn đoạn của kho (lan-house, thu-club, vy-robots, long-family) đều 3 câu mức 1-2-3, đúng ô [1, 1, 1], nên lần rút nào
      cũng lấy trọn một đoạn. */
   "ta6-ck2-ngau-nhien": {
-    note: "Global Success 6, Units 7–12, like Test 1 and Test 2. Some schools only test up to Unit 11. Each time you get 25 questions: 10 easy, 8 medium, 7 hard, with one reading text. Every question has an explanation.",
+    note: "Global Success 6, Units 7–12, like Test 1 and Test 2. No listening (practise listening in IOE 6). Some schools only test up to Unit 11.",
     passages: {
       "vy-robots": {
         title: "Read the text. Then answer the questions.",

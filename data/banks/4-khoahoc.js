@@ -6,7 +6,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      ghi ở Phiên N3 (nội dung, chủ đề giữ nguyên); đề 1, đề 2 cùng các câu riêng của "khoahoc4-ck1-ngau-nhien" bên dưới là
      kho của đề ngẫu nhiên. */
   "khoahoc4-ck1-de1": {
-    note: "Học kì I, sách Kết nối tri thức: Chủ đề Chất (nước, không khí), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật.",
+    note: "Khoa học 4, Bài 1–17: Chất (nước, không khí, gió và bão), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật.",
     questions: [
       { topic: "Tính chất của nước", type: "mc", q: "Nước tinh khiết có đặc điểm nào sau đây?", o: ["Không màu, không mùi, không vị", "Màu trắng đục, không mùi", "Không màu, có vị ngọt nhẹ", "Không màu, có mùi thơm"], x: "Nước tinh khiết trong suốt, không màu, không mùi, không vị.", lv: 1 },
       { topic: "Tính chất của nước", type: "tf", q: "Nước có thể tự chảy từ chỗ thấp lên chỗ cao.", a: false, x: "Nước chảy từ chỗ cao xuống chỗ thấp và lan ra khắp mọi phía.", lv: 1 },
@@ -42,7 +42,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đồ vật – vật liệu dẫn nhiệt), sắp xếp (vòng tuần hoàn của nước, các bước làm sạch nước, thí nghiệm với trống), đúng/sai 4 ý,
      điền; một câu có hình (bóng của cây). */
   "khoahoc4-ck1-de2": {
-    note: "Học kì I, sách Kết nối tri thức, Bài 1–17: Chất (nước, không khí, gió và bão), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Khoa học 4, Bài 1–17: Chất (nước, không khí, gió và bão), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật.",
     questions: [
       { topic: "Tính chất của nước", type: "mc", q: "Dùng nước để tưới cho lúa và rau màu là vai trò của nước đối với:", o: ["Sản xuất nông nghiệp", "Giao thông đường thủy", "Sản xuất công nghiệp", "Vui chơi, giải trí"], x: "Nước tưới cho cây trồng là vai trò của nước trong sản xuất nông nghiệp. Nước còn dùng trong sinh hoạt (ăn uống, tắm giặt), trong công nghiệp (làm mát máy móc), trong giao thông đường thủy (tàu thuyền đi lại) và trong vui chơi, giải trí (bơi lội).", lv: 1 },
       { topic: "Tính chất của nước", type: "match", q: "Nối mỗi việc làm với tính chất của nước được dùng trong việc làm đó.", l: ["Xây rãnh thoát nước dốc dần về phía cống", "Dùng giấy thấm hút nước đổ trên bàn", "Pha bột giặt vào nước để giặt quần áo", "May áo mưa bằng vải ni lông"], r: ["Nước chảy từ cao xuống thấp", "Nước thấm qua một số vật", "Nước hòa tan một số chất", "Nước không thấm qua một số vật", "Nước có hình dạng nhất định"], x: "Rãnh dốc để nước chảy từ cao xuống thấp, không đọng lại. Giấy thấm hút được nước vì nước thấm qua giấy. Bột giặt tan trong nước. Nước không thấm qua ni lông nên áo mưa giữ cho người khô ráo. Nước không có hình dạng nhất định mà có hình dạng của vật chứa nó.", lv: 2 },
@@ -79,7 +79,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      gấp đôi số câu ô đó rút. Câu riêng chỉ nằm ở ô ma trận có rút câu, phần nhiều là câu Vận dụng và câu của Bài 6 (gió, bão);
      có hình: vòng tuần hoàn của nước, ánh sáng qua lỗ của ba tấm bìa, bóng của quả bóng trên màn, nhiệt kế. Câu tự soạn. */
   "khoahoc4-ck1-ngau-nhien": {
-    note: "Học kì I, sách Kết nối tri thức, Bài 1–17. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Khoa học 4, Bài 1–17: Chất (nước, không khí, gió và bão), Năng lượng (ánh sáng, âm thanh, nhiệt), Thực vật và động vật.",
     questions: [
       { topic: "Tính chất của nước", type: "tf", q: "Nước chỉ cần cho con người, không cần cho cây cối và các con vật.", a: false, x: "Con người, động vật và thực vật đều cần nước để sống. Thiếu nước, cây cối héo khô, con vật và con người không sống được.", lv: 1 },
       { topic: "Tính chất của nước", type: "mc", q: "Mẹ pha nước chanh: cho đường vào cốc nước rồi khuấy đều. Một lúc sau không nhìn thấy đường nữa mà nước có vị ngọt. Điều này cho thấy:", o: ["Nước hòa tan được đường", "Nước chảy từ cao xuống thấp", "Nước thấm qua được cốc", "Nước không có hình dạng nhất định"], x: "Đường tan trong nước nên không nhìn thấy nữa nhưng nước có vị ngọt: nước hòa tan được một số chất như đường, muối. Cát, sỏi, dầu ăn thì không tan.", lv: 2 },
@@ -119,7 +119,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      câu riêng sau đó (đúng ô có rút của ma trận) để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Hình đọc lại bằng code:
      tests/khoahoc4-ck2.js. */
   "khoahoc4-ck2-de1": {
-    note: "Cuối năm học, sách Kết nối tri thức, Bài 19–31: Nấm (đặc điểm, nấm ăn, nấm men, nấm gây hỏng thực phẩm, nấm độc), Con người và sức khoẻ (chất dinh dưỡng, ăn uống cân bằng, bệnh liên quan đến dinh dưỡng, thực phẩm an toàn, phòng tránh đuối nước), Sinh vật và môi trường (chuỗi thức ăn, vai trò của thực vật). Có lời giải từng câu.",
+    note: "Khoa học 4, Bài 19–31: Nấm (nấm ăn, nấm men, nấm gây hỏng thực phẩm, nấm độc), Con người và sức khoẻ (chất dinh dưỡng, ăn uống cân bằng, thực phẩm an toàn, phòng tránh đuối nước), Sinh vật và môi trường (chuỗi thức ăn, vai trò của thực vật).",
     questions: [
       { topic: "Đặc điểm chung của nấm", type: "mc", q: "Hình dưới đây vẽ một cây nấm mũ. Bộ phận được đánh số 2 là:", o: ["Thân nấm", "Mũ nấm", "Chân nấm", "Rễ nấm"], x: "Cây nấm mũ thường có mũ nấm, thân nấm và chân nấm: số 1 là mũ nấm (phần trên cùng, xoè rộng), số 2 là thân nấm (phần ở giữa, đỡ mũ nấm), số 3 là chân nấm (phần dưới cùng, sát mặt đất).", lv: 1,
         svg: '<svg viewBox="0 0 320 190" width="320"><title>Cây nấm mũ có ba bộ phận được đánh số 1, 2, 3 từ trên xuống</title><line x1="20" y1="172" x2="210" y2="172" stroke="muted" stroke-width="2"/><rect x="94" y="92" width="32" height="58" fill="surface" stroke="ink" stroke-width="2"/><ellipse cx="110" cy="158" rx="28" ry="14" fill="surface" stroke="ink" stroke-width="2"/><path d="M30 92 Q30 28 110 28 Q190 28 190 92 Z" fill="sun-soft" stroke="ink" stroke-width="2"/><line x1="160" y1="58" x2="238" y2="58" stroke="ink" stroke-width="1.5"/><circle cx="252" cy="58" r="13" fill="bg" stroke="ink" stroke-width="1.5"/><text x="252" y="63" text-anchor="middle">1</text><line x1="126" y1="120" x2="238" y2="120" stroke="ink" stroke-width="1.5"/><circle cx="252" cy="120" r="13" fill="bg" stroke="ink" stroke-width="1.5"/><text x="252" y="125" text-anchor="middle">2</text><line x1="136" y1="160" x2="238" y2="160" stroke="ink" stroke-width="1.5"/><circle cx="252" cy="160" r="13" fill="bg" stroke="ink" stroke-width="1.5"/><text x="252" y="165" text-anchor="middle">3</text></svg>' },
@@ -151,7 +151,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khoahoc4-ck2-de2": {
-    note: "Cuối năm học, sách Kết nối tri thức, Bài 19–31: Nấm (đặc điểm, nấm ăn, nấm men, nấm gây hỏng thực phẩm, nấm độc), Con người và sức khoẻ (chất dinh dưỡng, ăn uống cân bằng, bệnh liên quan đến dinh dưỡng, thực phẩm an toàn, phòng tránh đuối nước), Sinh vật và môi trường (chuỗi thức ăn, vai trò của thực vật). Có lời giải từng câu.",
+    note: "Khoa học 4, Bài 19–31: Nấm (nấm ăn, nấm men, nấm gây hỏng thực phẩm, nấm độc), Con người và sức khoẻ (chất dinh dưỡng, ăn uống cân bằng, thực phẩm an toàn, phòng tránh đuối nước), Sinh vật và môi trường (chuỗi thức ăn, vai trò của thực vật).",
     questions: [
       { topic: "Đặc điểm chung của nấm", type: "tf", q: "Đôi giày da cất lâu ngày trong tủ cũng có thể bị nấm mọc.", a: true, x: "Đúng. Nấm mọc được ở nhiều chỗ: trên đất, gỗ mục, thức ăn, cả trên đồ dùng cất lâu ngày như giày da, thớt gỗ. Lớp mốc trên giày cũng là nấm.", lv: 1 },
       { topic: "Đặc điểm chung của nấm", type: "mc", q: "Trong rừng, lá rụng và xác những con vật chết lâu ngày sẽ mục rữa dần rồi lẫn vào đất. Nấm có vai trò gì trong việc đó?", o: ["Góp phần phân huỷ lá rụng, xác con vật", "Làm cho lá rụng xanh tươi trở lại", "Giữ cho xác con vật không bị mục rữa", "Che kín lá rụng để lá không bị ướt"], x: "Nấm mọc trên lá rụng, xác con vật và làm chúng mục rữa dần, trả lại cho đất. Nhờ vậy rừng không bị chất đầy lá khô, xác con vật.", lv: 2 },
@@ -184,7 +184,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "khoahoc4-ck2-ngau-nhien": {
-    note: "Cuối năm học, sách Kết nối tri thức, Bài 19–31. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Khoa học 4, Bài 19–31: Nấm (nấm ăn, nấm men, nấm gây hỏng thực phẩm, nấm độc), Con người và sức khoẻ (chất dinh dưỡng, ăn uống cân bằng, thực phẩm an toàn, phòng tránh đuối nước), Sinh vật và môi trường (chuỗi thức ăn, vai trò của thực vật).",
     questions: [
       { topic: "Đặc điểm chung của nấm", type: "tf", q: "Các loại nấm đều to gần bằng nhau, cỡ quả trứng gà.", a: false, x: "Sai. Các loại nấm có kích thước rất khác nhau: có loại nhỏ li ti, phải nhìn kĩ mới thấy; có loại to bằng cái đĩa hoặc to hơn.", lv: 1 },
       { topic: "Đặc điểm chung của nấm", type: "tf", q: "Khôi nói: “Thứ gì không có cái mũ tròn thì chắc chắn không phải là nấm.” Khôi nói đúng.", a: false, x: "Sai. Nấm có hình dạng rất khác nhau: nấm mỡ có mũ tròn, còn nấm linh chi hình như cái quạt, mọc bám trên thân cây. Linh chi không có mũ tròn mà vẫn là nấm.", lv: 2 },

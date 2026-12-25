@@ -105,7 +105,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tự luận tự chấm) và hình vẽ (góc, thước đo góc, vuông góc, song song, hình thoi trên lưới ô vuông, hình bình hành).
      Đáp án tính lại bằng tests/toan4-ck1.js. Câu tự soạn. */
   "toan4-ck1-ngau-nhien": {
-    note: "Toàn bộ chương trình học kì I (Bài 1–37), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Toàn bộ chương trình học kì I (Bài 1–37), sách Kết nối tri thức.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "tf4", q: "Cho số 84 506 237. Mỗi ý sau đúng hay sai?", o: ["Số này có tám chữ số.", "Chữ số 5 thuộc hàng trăm nghìn, lớp nghìn.", "Chữ số 3 có giá trị là 300.", "Số này đọc là: Tám mươi tư triệu năm trăm linh sáu nghìn hai trăm ba mươi bảy."], a: [true, true, false, true], x: "Tách lớp: 84 | 506 | 237. a) Đúng: số có 2 + 3 + 3 = 8 chữ số. b) Đúng: lớp nghìn gồm các chữ số 5, 0, 6; chữ số 5 ở hàng trăm nghìn. c) Sai: chữ số 3 ở hàng chục nên có giá trị 30. d) Đúng: đọc lần lượt từng lớp từ trái sang phải: tám mươi tư triệu, năm trăm linh sáu nghìn, hai trăm ba mươi bảy.", lv: 2 },
       { topic: "Số có nhiều chữ số", type: "order", q: "Sắp xếp các số sau theo thứ tự từ bé đến lớn.", o: ["987 650", "1 020 304", "1 020 340", "1 203 040"], x: "987 650 có sáu chữ số nên bé nhất. Ba số còn lại cùng có bảy chữ số và cùng chữ số hàng triệu là 1. Hàng trăm nghìn: 2 > 0 nên 1 203 040 lớn nhất. 1 020 304 và 1 020 340 khác nhau ở hàng chục: 0 < 4. Vậy 987 650 < 1 020 304 < 1 020 340 < 1 203 040.", lv: 2 },
@@ -161,7 +161,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      “Phép chia”, “Số trung bình cộng”, “Rút về đơn vị”. Đáp án tính lại bằng tests/toan4-gk2.js. Câu tự soạn, dò với sách bản in
      năm 2026 (mã G1HH4T002h26). */
   "toan4-gk2-de1": {
-    note: "Nửa đầu học kì II (Bài 38–59), sách Kết nối tri thức: nhân, chia, tính chất phép nhân, số trung bình cộng, rút về đơn vị, dãy số liệu và biểu đồ cột, phân số đến so sánh phân số. Có lời giải từng câu.",
+    note: "Nửa đầu học kì II (Bài 38–59), sách Kết nối tri thức: nhân, chia, tính chất phép nhân, số trung bình cộng, rút về đơn vị, dãy số liệu và biểu đồ cột, phân số đến so sánh phân số.",
     questions: [
       { topic: "Phép nhân", type: "fill", q: "21 436 × 4 = ___", ans: ["85 744"], x: "Nhân từ phải sang trái: 6 × 4 = 24, viết 4 nhớ 2; 3 × 4 = 12, thêm 2 là 14, viết 4 nhớ 1; 4 × 4 = 16, thêm 1 là 17, viết 7 nhớ 1; 1 × 4 = 4, thêm 1 là 5; 2 × 4 = 8. Kết quả 85 744.", lv: 1 },
       { topic: "Phép chia", type: "fill", q: "57 168 : 6 = ___", ans: ["9 528"], x: "57 : 6 = 9 (dư 3); hạ 1 được 31, 31 : 6 = 5 (dư 1); hạ 6 được 16, 16 : 6 = 2 (dư 4); hạ 8 được 48, 48 : 6 = 8. Kết quả 9 528. Thử lại: 9 528 × 6 = 57 168.", lv: 1 },
@@ -191,7 +191,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-gk2-de2": {
-    note: "Nửa đầu học kì II (Bài 38–59), sách Kết nối tri thức: nhân, chia, tính chất phép nhân, số trung bình cộng, rút về đơn vị, dãy số liệu và biểu đồ cột, phân số đến so sánh phân số. Có lời giải từng câu.",
+    note: "Nửa đầu học kì II (Bài 38–59), sách Kết nối tri thức: nhân, chia, tính chất phép nhân, số trung bình cộng, rút về đơn vị, dãy số liệu và biểu đồ cột, phân số đến so sánh phân số.",
     questions: [
       { topic: "Phép nhân", type: "fill", q: "13 708 × 7 = ___", ans: ["95 956"], x: "Nhân từ phải sang trái: 8 × 7 = 56, viết 6 nhớ 5; 0 × 7 = 0, thêm 5 là 5; 7 × 7 = 49, viết 9 nhớ 4; 3 × 7 = 21, thêm 4 là 25, viết 5 nhớ 2; 1 × 7 = 7, thêm 2 là 9. Kết quả 95 956.", lv: 1 },
       { topic: "Phép chia", type: "fill", q: "40 236 : 4 = ___", ans: ["10 059"], x: "4 : 4 = 1; hạ 0, 0 : 4 = 0; hạ 2, 2 : 4 = 0 (dư 2); hạ 3 được 23, 23 : 4 = 5 (dư 3); hạ 6 được 36, 36 : 4 = 9. Kết quả 10 059. Chú ý viết đủ hai chữ số 0 ở thương.", lv: 1 },
@@ -221,7 +221,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-gk2-ngau-nhien": {
-    note: "Nửa đầu học kì II (Bài 38–59), sách Kết nối tri thức: nhân, chia với số có một, hai chữ số; tính chất phép nhân; nhân, chia với 10, 100, 1 000; ước lượng; số trung bình cộng; rút về đơn vị; dãy số liệu, biểu đồ cột; số lần xuất hiện của sự kiện; phân số, rút gọn, quy đồng mẫu số, so sánh phân số. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Nửa đầu học kì II (Bài 38–59), sách Kết nối tri thức: nhân, chia, tính chất phép nhân, số trung bình cộng, rút về đơn vị, dãy số liệu và biểu đồ cột, phân số đến so sánh phân số.",
     questions: [
       { topic: "Phép nhân", type: "fill", q: "32 015 × 3 = ___", ans: ["96 045"], x: "Nhân từ phải sang trái: 5 × 3 = 15, viết 5 nhớ 1; 1 × 3 = 3, thêm 1 là 4; 0 × 3 = 0; 2 × 3 = 6; 3 × 3 = 9. Kết quả 96 045.", lv: 1 },
       { topic: "Phép nhân", type: "mc", q: "Kết quả của phép nhân 2 406 × 5 là:", o: ["12 030", "10 030", "12 300", "12 003"], x: "6 × 5 = 30, viết 0 nhớ 3; 0 × 5 = 0, thêm 3 là 3; 4 × 5 = 20, viết 0 nhớ 2; 2 × 5 = 10, thêm 2 là 12. Kết quả 12 030. Chú ý nhớ 3 ở hàng chục và nhớ 2 ở hàng nghìn.", lv: 1 },
@@ -358,7 +358,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tính”. Đáp án tính lại bằng tests/toan4-gk1.js. Câu tự soạn, đã dò với sách bản in năm 2026: không câu nào theo khung câu,
      hình của sách. */
   "toan4-gk1-de1": {
-    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.",
+    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số 45 207 đọc là:", o: ["Bốn mươi lăm nghìn hai trăm linh bảy", "Bốn mươi lăm nghìn hai trăm bảy mươi", "Bốn trăm năm mươi nghìn hai trăm linh bảy", "Bốn mươi lăm nghìn không trăm hai mươi bảy"],
         x: "Tách lớp: 45 | 207. Đọc lớp nghìn: bốn mươi lăm nghìn; đọc lớp đơn vị: hai trăm linh bảy (chữ số hàng chục là 0 nên đọc “linh”).", lv: 1 },
@@ -414,7 +414,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-gk1-de2": {
-    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng.",
+    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số “Sáu triệu không trăm bốn mươi nghìn năm trăm” viết là:", o: ["6 040 500", "6 400 500", "6 040 050", "604 500"],
         x: "Sáu triệu: lớp triệu là 6. Không trăm bốn mươi nghìn: lớp nghìn là 040. Năm trăm: lớp đơn vị là 500. Viết liền: 6 040 500.", lv: 1 },
@@ -472,7 +472,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Toán 4 · Đề ngẫu nhiên giữa học kì I: câu riêng của ngân hàng (Phiên N23) ----------
      Mỗi ô (chủ đề, mức) có ít nhất gấp đôi số câu ô đó rút, nên học sinh đã làm hai đề cố định vẫn gặp toàn câu mới. */
   "toan4-gk1-ngau-nhien": {
-    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Bài 1–19 (từ ôn tập các số đến 100 000 đến giây, thế kỉ), sách Kết nối tri thức.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Bảng dưới đây ghi các chữ số của một số theo hàng và lớp. Số đó là:", o: ["507 046", "570 046", "507 460", "57 046"],
         x: "Lớp nghìn có các chữ số 5 (hàng trăm nghìn), 0 (hàng chục nghìn), 7 (hàng nghìn); lớp đơn vị có các chữ số 0 (hàng trăm), 4 (hàng chục), 6 (hàng đơn vị). Viết liền: 507 046, đọc là năm trăm linh bảy nghìn không trăm bốn mươi sáu.", lv: 1,
@@ -603,7 +603,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      bằng tests/toan4-ck2.js. Câu tự soạn, đã dò với sách bản in năm 2026 (tập hai G1HH4T002h26, tập một G1HH4T001h26): không dùng
      bối cảnh, số liệu của bài tập, ví dụ trong sách. */
   "toan4-ck2-de1": {
-    note: "Cả năm học, trọng tâm học kì II (Bài 38–73), sách Kết nối tri thức: nhân, chia với số có hai chữ số, tính chất phép nhân, số trung bình cộng, rút về đơn vị; dãy số liệu, biểu đồ cột, số lần xuất hiện của sự kiện; phân số, cộng, trừ, nhân, chia phân số, tìm phân số của một số; ôn số có nhiều chữ số, đơn vị đo, đường thẳng vuông góc, song song, hình bình hành, hình thoi. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Cả năm học, trọng tâm học kì II (Bài 38–73), sách Kết nối tri thức: nhân, chia, số trung bình cộng, rút về đơn vị; biểu đồ cột; phân số và bốn phép tính với phân số; ôn số có nhiều chữ số, đơn vị đo, hình học.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số 6 030 405 gồm:", o: ["6 triệu, 3 chục nghìn, 4 trăm và 5 đơn vị", "6 triệu, 3 trăm nghìn, 4 trăm và 5 đơn vị", "6 triệu, 3 chục nghìn, 4 chục và 5 đơn vị", "6 triệu, 3 nghìn, 4 trăm và 5 đơn vị"], x: "Xét từng chữ số của 6 030 405 theo hàng: chữ số 6 ở hàng triệu, chữ số 3 ở hàng chục nghìn, chữ số 4 ở hàng trăm, chữ số 5 ở hàng đơn vị. Vậy 6 030 405 = 6 000 000 + 30 000 + 400 + 5.", lv: 1 },
       { topic: "Số có nhiều chữ số", type: "order", q: "Số lượt khách đến bốn khu vui chơi trong một năm là: 1 503 200; 1 350 200; 1 530 020; 1 503 020. Sắp xếp các số đó theo thứ tự từ bé đến lớn.", o: ["1 350 200", "1 503 020", "1 503 200", "1 530 020"], x: "Các số đều có bảy chữ số và cùng có chữ số 1 ở hàng triệu. So sánh hàng trăm nghìn: 3 < 5 nên 1 350 200 bé nhất. Ba số còn lại cùng có chữ số 5 ở hàng trăm nghìn; so sánh hàng chục nghìn: 3 > 0 nên 1 530 020 lớn nhất. So sánh 1 503 020 với 1 503 200 ở hàng trăm: 0 < 2.", lv: 2 },
@@ -637,7 +637,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-ck2-de2": {
-    note: "Cả năm học, trọng tâm học kì II (Bài 38–73), sách Kết nối tri thức: nhân, chia với số có hai chữ số, tính chất phép nhân, số trung bình cộng, rút về đơn vị; dãy số liệu, biểu đồ cột, số lần xuất hiện của sự kiện; phân số, cộng, trừ, nhân, chia phân số, tìm phân số của một số; ôn số có nhiều chữ số, đơn vị đo, đường thẳng vuông góc, song song, hình bình hành, hình thoi. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Cả năm học, trọng tâm học kì II (Bài 38–73), sách Kết nối tri thức: nhân, chia, số trung bình cộng, rút về đơn vị; biểu đồ cột; phân số và bốn phép tính với phân số; ôn số có nhiều chữ số, đơn vị đo, hình học.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số “một tỉ” viết là:", o: ["1 000 000 000", "100 000 000", "10 000 000 000", "1 000 000"], x: "Số một tỉ viết là 1 000 000 000: chữ số 1 và chín chữ số 0 ở bên phải (1 000 000 000 = 999 999 999 + 1). Còn 100 000 000 là một trăm triệu, 1 000 000 là một triệu.", lv: 1 },
       { topic: "Số có nhiều chữ số", type: "mc", q: "Trong số 7 777 777, giá trị của chữ số 7 ở hàng triệu gấp mấy lần giá trị của chữ số 7 ở hàng nghìn?", o: ["1 000 lần", "100 lần", "10 lần", "10 000 lần"], x: "Chữ số 7 ở hàng triệu có giá trị 7 000 000, chữ số 7 ở hàng nghìn có giá trị 7 000. 7 000 000 : 7 000 = 1 000. Vậy gấp 1 000 lần.", lv: 2 },
@@ -671,7 +671,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "toan4-ck2-ngau-nhien": {
-    note: "Cả năm học, trọng tâm học kì II (Bài 38–73), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng. Có lời giải từng câu.",
+    note: "Cả năm học, trọng tâm học kì II (Bài 38–73), sách Kết nối tri thức: nhân, chia, số trung bình cộng, rút về đơn vị; biểu đồ cột; phân số và bốn phép tính với phân số; ôn số có nhiều chữ số, đơn vị đo, hình học.",
     questions: [
       { topic: "Số có nhiều chữ số", type: "mc", q: "Số nào dưới đây có tám chữ số?", o: ["10 200 300", "1 020 300", "102 003 000", "102 030"], x: "10 200 300 có tám chữ số (lớp triệu có hai chữ số 1 và 0). 1 020 300 có bảy chữ số, 102 003 000 có chín chữ số, 102 030 có sáu chữ số.", lv: 1 },
       { topic: "Số có nhiều chữ số", type: "tf", q: "Số 70 080 000 đọc là: Bảy mươi triệu không trăm tám mươi nghìn.", a: true, x: "Đúng. Tách số thành các lớp: 70 | 080 | 000. Lớp triệu đọc là bảy mươi triệu, lớp nghìn đọc là không trăm tám mươi nghìn, lớp đơn vị gồm ba chữ số 0 nên không đọc.", lv: 1 },

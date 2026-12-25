@@ -9,7 +9,7 @@
 // lớp 11 (Phần I), 24 câu lớp 12 đủ tám chương; câu lớp 12 mang đúng chữ chủ đề của ba kho Hoá học 12 (cuối kì I, giữa kì II, cuối năm), câu
 // lớp 10, 11 ghi “Lớp 10 · ”, “Lớp 11 · ” và tên chương của sách (đối chiếu mục lục trong README của cuốn ở OnUp-Book); trong mỗi phần, câu lớp
 // 12 theo thứ tự chương; Phần II có ít nhất một câu về thí nghiệm; đoạn thông tin dùng chung chỉ ở Phần I, nhiều nhất một cặp câu liền nhau;
-// lời dặn ghi đúng số câu, số điểm, số câu mỗi lớp tính từ dữ liệu.
+// lời dặn ghi đúng các phần của đề, số câu lớp 10, 11 (tính từ dữ liệu).
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài), mục đó đọc số liệu trong đề bài hoặc đoạn thông tin rồi tính lại
 // đáp án bằng code (nguyên tử khối đề cho phải đúng bảng; hệ số đọc từ phương trình trong đề hoặc lời giải; thể tích mol khí 24,79 L/mol;
 // thế điện cực chuẩn đúng Bảng 15.1 của sách), hoặc so với bảng ghi trong script (câu khái niệm, câu đếm chất theo tính chất). Mọi phương
@@ -819,11 +819,10 @@ DE.forEach((b) => {
   ps.forEach((p) => { const idx = qs.map((q, i) => (q.p === p ? i : -1)).filter((i) => i >= 0); assert.ok(idx.length === 2 && idx[1] === idx[0] + 1 && idx[1] < 18, at + ": đoạn " + p + " dùng cho đúng hai câu liền nhau ở Phần I");
     assert.ok(b.passages[p].title && b.passages[p].text && !/câu \d/i.test(b.passages[p].title + b.passages[p].text), at + ": đoạn " + p + " có tên, có chữ, không ghi số câu (đề “Ôn chủ đề” rút câu với số khác)"); });
   assert.ok(ps.length <= 1 && qs.every((q) => !q.p || ps.includes(q.p)), at + ": nhiều nhất một đoạn thông tin dùng chung");
-  // lời dặn: số câu, số điểm, số câu mỗi lớp tính từ dữ liệu
-  const c12 = dem(0, 28, (q) => lop(q.topic) === 12), c11 = dem(0, 28, (q) => lop(q.topic) === 11), c10 = dem(0, 28, (q) => lop(q.topic) === 10);
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", `đề có ${c12} câu Hoá học 12, ${c11} câu Hoá học 11 và ${c10} câu Hoá học 10`,
-    `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 18 câu nhiều lựa chọn (4,5 điểm, mỗi câu 0,25 điểm)", "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-    "Phần III gồm 6 câu trả lời ngắn (1,5 điểm, mỗi câu 0,25 điểm)", "không quá 4 kí tự", "Đề không có câu tự chấm", "đề tham khảo năm 2025 và đề chính thức năm 2026"]
+  // lời dặn: các phần của đề, phạm vi (số câu lớp 10, 11 tính từ dữ liệu)
+  const c11 = dem(0, 28, (q) => lop(q.topic) === 11), c10 = dem(0, 28, (q) => lop(q.topic) === 10);
+  ["Đề gồm ba phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 18 câu nhiều lựa chọn (4,5 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ", "Phần III 6 câu trả lời ngắn (1,5 điểm)", "không quá 4 kí tự",
+    `có ${c11} câu Hoá học 11 và ${c10} câu Hoá học 10`]
     .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đúng/sai 4 ý: trong một đề không lặp kiểu Đ/S
   const kieu = qs.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));
@@ -884,8 +883,7 @@ const nhoChuoi = (f) => { const m = new Map(); return (s) => { const k = String(
 const khongDau = nhoChuoi((s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim());
 const TU_CHUNG = [...CD12, ...CHUONG.map((c) => c[0]), ...CHUONG_10, ...CHUONG_11, "mỗi ý sau đúng hay sai", "làm tròn kết quả đến hàng phần trăm", "làm tròn kết quả đến hàng phần mười",
   "làm tròn kết quả đến hàng đơn vị", "hiện tượng quan sát được là", "bằng bao nhiêu", "là bao nhiêu", "nào sau đây", "sau khi các phản ứng xảy ra hoàn toàn", "sau khi phản ứng xảy ra hoàn toàn", "cho thế điện cực chuẩn", "thế điện cực chuẩn của",
-  "thể tích mol khí ở điều kiện chuẩn", "một mol khí chiếm", "thể tích của một mol khí là", "ở điều kiện chuẩn", "nguyên tử khối", "có bao nhiêu", "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025",
-  "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy"]
+  "thể tích mol khí ở điều kiện chuẩn", "một mol khí chiếm", "thể tích của một mol khí là", "ở điều kiện chuẩn", "nguyên tử khối", "có bao nhiêu"]
   .map((p) => " " + khongDau(p) + " ").sort((a, b) => b.length - a.length);
 // công thức hoá học (từ có chữ số dưới dòng như “C₅H₁₀O₂”, “CH₃CH₂–”) không phải câu chữ: tách chuỗi ở đó (chữ OCR đọc công thức thành “ch ch ch”)
 const boCT = (s) => String(s).split(/(\s+)/).map((w) => (/[₀-₉ₙ]/.test(w) ? " | " : w)).join("");

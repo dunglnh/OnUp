@@ -7,7 +7,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Đoạn văn và câu hỏi tự soạn. Mức độ lv ghi ở Phiên N2 (nội dung, chủ đề giữ nguyên); hai đề cùng các câu riêng của
      "tv4-ck1-ngau-nhien" bên dưới là kho của đề ngẫu nhiên. */
   "tv4-ck1-de1": {
-    note: "Đọc hiểu và Luyện từ và câu học kì I, sách Kết nối tri thức tập 1. Đoạn văn tự soạn.",
+    note: "Tiếng Việt 4 tập một, Bài 1–32: đọc hiểu, luyện từ và câu. Đoạn đọc lấy ngoài sách giáo khoa.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Lớp 4A có hai bạn rất khác nhau. Lan thích ngồi đọc truyện dưới gốc bàng. Còn Hùng thì mê đá cầu, giờ ra chơi nào cũng rủ các bạn ra sân. Một hôm, cô giáo giao cho hai bạn cùng làm tờ báo tường. Lan viết bài, Hùng vẽ tranh, và tờ báo của lớp được cả trường khen.” Lan thích làm gì?", o: ["Ngồi đọc truyện dưới gốc bàng", "Đá cầu ngoài sân", "Vẽ tranh trong lớp", "Rủ các bạn ra sân chơi"], x: "Câu thứ hai của đoạn văn viết: “Lan thích ngồi đọc truyện dưới gốc bàng.” Đá cầu và rủ bạn ra sân là sở thích của Hùng.", lv: 1 },
       { topic: "Đọc hiểu", type: "fill", q: "Đọc đoạn văn: “Lớp 4A có hai bạn rất khác nhau. Lan thích ngồi đọc truyện dưới gốc bàng. Còn Hùng thì mê đá cầu, giờ ra chơi nào cũng rủ các bạn ra sân. Một hôm, cô giáo giao cho hai bạn cùng làm tờ báo tường. Lan viết bài, Hùng vẽ tranh, và tờ báo của lớp được cả trường khen.” Khi làm báo tường, Lan viết bài, còn Hùng ___ tranh.", ans: ["vẽ"], x: "Đoạn văn viết: “Lan viết bài, Hùng vẽ tranh.” Hai bạn chia nhau phần việc để cùng làm tờ báo tường.", lv: 1 },
@@ -37,7 +37,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tv4-ck1-de2": {
-    note: "Đọc hiểu và Luyện từ và câu học kì I, sách Kết nối tri thức tập 1. Đoạn văn tự soạn.",
+    note: "Tiếng Việt 4 tập một, Bài 1–32: đọc hiểu, luyện từ và câu. Đoạn đọc lấy ngoài sách giáo khoa.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Mai gom những vỏ chai nhựa bỏ đi ở góc bếp. Em rửa sạch, cắt đôi rồi sơn màu vàng, màu đỏ. Mấy hôm sau, trên bậu cửa sổ đã có một hàng chậu hoa nhỏ xinh. Bà nhìn những chậu hoa, cười khen cháu khéo tay. Mai vui lắm vì đã biến đồ bỏ đi thành đồ có ích.” Mai đã làm gì với những vỏ chai nhựa?", o: ["Làm thành những chậu hoa nhỏ", "Đem bán cho người thu mua", "Làm thành ô tô đồ chơi", "Bỏ vào thùng rác"], x: "Mai rửa sạch, cắt đôi, sơn màu vỏ chai, rồi trên bậu cửa sổ có “một hàng chậu hoa nhỏ xinh”.", lv: 1 },
       { topic: "Đọc hiểu", type: "fill", q: "Đọc đoạn văn: “Mai gom những vỏ chai nhựa bỏ đi ở góc bếp. Em rửa sạch, cắt đôi rồi sơn màu vàng, màu đỏ. Mấy hôm sau, trên bậu cửa sổ đã có một hàng chậu hoa nhỏ xinh. Bà nhìn những chậu hoa, cười khen cháu khéo tay. Mai vui lắm vì đã biến đồ bỏ đi thành đồ có ích.” Bà khen Mai là cháu khéo ___", ans: ["tay"], x: "Đoạn văn viết: “Bà nhìn những chậu hoa, cười khen cháu khéo tay.”", lv: 1 },
@@ -75,7 +75,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      việc, kể lại một câu chuyện, đoạn văn tưởng tượng, hướng dẫn thực hiện một công việc, miêu tả con vật), có thang tự chấm
      và đoạn văn gợi ý. Đoạn đọc và câu hỏi tự soạn. */
   "tv4-ck1-ngau-nhien": {
-    note: "Học kì I (tập 1, Bài 1–32), sách Kết nối tri thức. Mỗi đề có 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết đoạn văn tự chấm theo gợi ý. Đoạn văn, bài thơ tự soạn. Có lời giải từng câu.",
+    note: "Tiếng Việt 4 tập một, Bài 1–32: đọc hiểu, luyện từ và câu, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "tieng-sao": {
         title: "Tiếng sáo của Khoa",
@@ -168,7 +168,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      7 câu Đọc hiểu (hai đoạn đọc ở passages, đoạn 4 câu mức 1-1-2-3 và đoạn 3 câu mức 1-2-3), 17 câu Luyện từ và câu, Chính tả,
      1 câu Viết tự chấm. Đoạn văn, bài thơ và câu hỏi tự soạn. */
   "tv4-gk1-de1": {
-    note: "Giữa học kì I (tập 1, Bài 1–16, tuần 1–8), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết đoạn văn tự chấm theo gợi ý. Đoạn văn, bài thơ tự soạn. Có lời giải từng câu.",
+    note: "Tiếng Việt 4 tập một, Bài 1–16 (tuần 1–8): đọc hiểu, luyện từ và câu, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "so-la-cay": {
         title: "Cuốn sổ lá cây của Nhím",
@@ -208,7 +208,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tv4-gk1-de2": {
-    note: "Giữa học kì I (tập 1, Bài 1–16, tuần 1–8), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết bài văn tự chấm theo gợi ý. Đoạn văn, bài thơ tự soạn. Có lời giải từng câu.",
+    note: "Tiếng Việt 4 tập một, Bài 1–16 (tuần 1–8): đọc hiểu, luyện từ và câu, viết bài văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "binh-tuoi": {
         title: "Chiếc bình tưới của Tùng",
@@ -254,7 +254,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      đoạn đọc (2 truyện, 1 đoạn văn về trải nghiệm, 1 bài thơ), mỗi đoạn 3–4 câu đủ ba mức. Luyện từ và câu: mỗi ô (chủ đề,
      mức) gấp đôi số câu ô đó rút. 4 câu Viết theo các kiểu bài của tám tuần đầu. */
   "tv4-gk1-ngau-nhien": {
-    note: "Giữa học kì I (tập 1, Bài 1–16), sách Kết nối tri thức. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, có một câu Viết tự chấm. Đoạn văn, bài thơ tự soạn.",
+    note: "Tiếng Việt 4 tập một, Bài 1–16 (tuần 1–8): đọc hiểu, luyện từ và câu, viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "dieu-cua-khanh": {
         title: "Con diều của Khánh",
@@ -337,7 +337,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      trong câu, nhận ra câu, nhắc lại quy tắc là Biết; cho biết chủ ngữ, vị ngữ, trạng ngữ chỉ gì, tìm câu có bộ phận loại cho
      trước, nghĩa của tục ngữ là Hiểu; chọn hoặc thêm bộ phận cho câu, sửa câu, chọn từ ngữ hợp văn cảnh là Vận dụng. */
   "tv4-gk2-de1": {
-    note: "Đọc hiểu và Luyện từ và câu nửa đầu học kì II, sách Kết nối tri thức tập 2 (Bài 1–16). Đoạn văn tự soạn.",
+    note: "Tiếng Việt 4 tập hai, Bài 1–16: đọc hiểu, luyện từ và câu. Đoạn đọc lấy ngoài sách giáo khoa.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Bà nội của Minh đã già, mắt bà không còn nhìn rõ nữa. Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe. Hôm bà bị cảm, Minh rót nước ấm mời bà uống, rồi lấy khăn lau mặt cho bà. Bà xoa đầu cháu, bảo có cháu ở bên, bà thấy khoẻ hẳn ra. Minh mỉm cười, lòng ấm áp lạ thường.” Tối nào, Minh cũng làm gì?", o: ["Ngồi bên bà, đọc truyện cho bà nghe", "Ngồi học bài đến khuya", "Xem ti vi cùng bà", "Đưa bà đi dạo quanh xóm"], x: "Câu thứ hai của đoạn văn viết: “Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe.”", lv: 1 },
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Bà nội của Minh đã già, mắt bà không còn nhìn rõ nữa. Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe. Hôm bà bị cảm, Minh rót nước ấm mời bà uống, rồi lấy khăn lau mặt cho bà. Bà xoa đầu cháu, bảo có cháu ở bên, bà thấy khoẻ hẳn ra. Minh mỉm cười, lòng ấm áp lạ thường.” Vì sao Minh đọc truyện cho bà nghe?", o: ["Vì mắt bà không còn nhìn rõ nữa", "Vì bà muốn Minh luyện đọc to", "Vì bà bị cảm", "Vì Minh muốn được bà khen"], x: "Câu đầu tiên cho biết bà đã già, mắt không còn nhìn rõ nữa, nên bà khó tự đọc. Minh đọc truyện để bà được nghe. Tối nào Minh cũng đọc, không phải chỉ hôm bà bị cảm.", lv: 2 },
@@ -367,7 +367,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tv4-gk2-de2": {
-    note: "Đọc hiểu và Luyện từ và câu nửa đầu học kì II, sách Kết nối tri thức tập 2 (Bài 1–16). Đoạn văn tự soạn.",
+    note: "Tiếng Việt 4 tập hai, Bài 1–16: đọc hiểu, luyện từ và câu. Đoạn đọc lấy ngoài sách giáo khoa.",
     questions: [
       { topic: "Đọc hiểu", type: "mc", q: "Đọc đoạn văn: “Trận lũ cuối thu cuốn trôi nhiều sách vở của các bạn học sinh vùng cao. Nghe tin ấy, lớp 4C rủ nhau quyên góp được hai thùng sách và một trăm quyển vở mới. Hoa còn viết một lá thư nhỏ, chúc các bạn sớm được trở lại trường. Cô giáo khen cả lớp đã biết sẻ chia với các bạn gặp khó khăn.” Vì sao các bạn học sinh vùng cao bị mất nhiều sách vở?", o: ["Vì trận lũ cuối thu cuốn trôi", "Vì các bạn để quên ở trường", "Vì đường đến trường quá xa", "Vì trời rét đậm kéo dài"], x: "Câu đầu tiên viết: “Trận lũ cuối thu cuốn trôi nhiều sách vở của các bạn học sinh vùng cao.”", lv: 1 },
       { topic: "Đọc hiểu", type: "fill", q: "Đọc đoạn văn: “Trận lũ cuối thu cuốn trôi nhiều sách vở của các bạn học sinh vùng cao. Nghe tin ấy, lớp 4C rủ nhau quyên góp được hai thùng sách và một trăm quyển vở mới. Hoa còn viết một lá thư nhỏ, chúc các bạn sớm được trở lại trường. Cô giáo khen cả lớp đã biết sẻ chia với các bạn gặp khó khăn.” Lớp 4C quyên góp được hai thùng sách và một trăm quyển ___ mới.", ans: ["vở"], x: "Đoạn văn viết: “…quyên góp được hai thùng sách và một trăm quyển vở mới.”", lv: 1 },
@@ -406,7 +406,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      vật lịch sử; đoạn văn nêu ý kiến; bài văn thuật lại một sự việc thể hiện lòng biết ơn). Đoạn văn, bài thơ và câu hỏi tự soạn,
      không dùng ví dụ, bài tập, đoạn đọc của sách (cả đề tham khảo trang 75–78). */
   "tv4-gk2-ngau-nhien": {
-    note: "Giữa học kì II (tập 2, Bài 1–16), sách Kết nối tri thức. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, có một câu Viết tự chấm. Đoạn văn, bài thơ tự soạn.",
+    note: "Tiếng Việt 4 tập hai, Bài 1–16: đọc hiểu, luyện từ và câu, viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "them-chiec-bat": {
         title: "Thêm một chiếc bát",
@@ -516,7 +516,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Đoạn văn, bài thơ và câu hỏi tự soạn, không dùng ví dụ, bài tập, bài đọc của sách (cả Ôn tập và đề tham khảo cuối năm,
      tr. 134–141). Hai đề cùng các câu riêng của "tv4-ck2-ngau-nhien" bên dưới là kho của đề ngẫu nhiên. */
   "tv4-ck2-de1": {
-    note: "Cuối năm học (tập 2, trọng tâm Bài 17–30), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết đoạn văn tự chấm theo gợi ý. Đoạn văn, bài thơ tự soạn. Có lời giải từng câu.",
+    note: "Tiếng Việt 4 tập hai, trọng tâm Bài 17–30: đọc hiểu, luyện từ và câu, viết đoạn văn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "cay-xoai": {
         title: "Cây xoài đầu ngõ",
@@ -556,7 +556,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "tv4-ck2-de2": {
-    note: "Cuối năm học (tập 2, trọng tâm Bài 17–30), sách Kết nối tri thức. 10 câu mức Biết, 8 câu mức Hiểu, 7 câu mức Vận dụng, trong đó có một câu Viết bài văn ngắn tự chấm theo gợi ý. Đoạn văn tự soạn. Có lời giải từng câu.",
+    note: "Tiếng Việt 4 tập hai, trọng tâm Bài 17–30: đọc hiểu, luyện từ và câu, viết bài văn ngắn. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "rua-bien": {
         title: "Rùa biển về Côn Đảo",
@@ -601,7 +601,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      rút của ma trận thêm 2 câu) và 4 câu Viết (mở bài gián tiếp, kết bài mở rộng cho bài văn tả cây; đoạn văn tả cây cảnh ngày Tết;
      đoạn văn tưởng tượng đóng vai nhân vật; thư điện tử). Ma trận ở data/banks/index.js. */
   "tv4-ck2-ngau-nhien": {
-    note: "Cuối năm học (tập 2, trọng tâm Bài 17–30), sách Kết nối tri thức. 10 câu Biết, 8 câu Hiểu, 7 câu Vận dụng, có một câu Viết tự chấm. Đoạn văn, bài thơ tự soạn.",
+    note: "Tiếng Việt 4 tập hai, trọng tâm Bài 17–30: đọc hiểu, luyện từ và câu, viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
       "long-tong": {
         title: "Lễ hội Lồng Tồng",

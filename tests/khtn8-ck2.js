@@ -448,16 +448,11 @@ CHU_DE.filter((c) => !c[3]).forEach(([t]) => assert.ok(mine.some((q) => q.topic 
 // chủ đề nào cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 8 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
 const soCau = CHU_DE.map(([t]) => [t, new Set(BANKS.filter((b) => b.file === "8-khtn.js").flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))).size]);
 soCau.forEach(([t, k]) => assert.ok(k >= 10, `chủ đề “${t}” có ${k} câu chấm tự động, cần ít nhất 10 cho đề Ôn chủ đề`));
-// số câu ôn, số câu mỗi chương đúng như lời dặn của đề; lớp 8 không có đề chung của Sở
+// phần ôn và hai chương trọng tâm; lời dặn ghi phạm vi, không ghi số câu (Phiên 9ac); lớp 8 không có đề chung của Sở
 const PHAN = [["Chương VII", 36, 40], ["Chương VIII", 41, 47]];
 const theoPhan = PHAN.map(([ten, a, b]) => [ten, a, b, sum(CHU_DE.filter(([, bai, , on]) => !on && bai[0] >= a && bai[0] <= b).map(([t]) => sum(M[t])))]);
 assert.equal(soOn + sum(theoPhan.map((p) => p[3])), pool.n, "phần ôn và hai chương trọng tâm đủ số câu của đề");
-[S.de1, S.de2].forEach((id) => {
-  assert.ok(new RegExp(`ôn Bài 20–35 \\([^)]*\\) ${soOn} câu`).test(bank(id).note), id + ": lời dặn ghi số câu ôn Bài 20–35");
-  theoPhan.forEach(([ten, a, b, k]) => assert.ok(new RegExp(`${ten} \\(Bài ${a}–${b}: [^)]*\\) ${k} câu`).test(bank(id).note), id + ": lời dặn ghi " + ten + " " + k + " câu"));
-});
-assert.ok(bank(S.own).note.includes(`mỗi lần rút ${soOn} câu ôn, ` + theoPhan.map(([ten, , , k]) => k + " câu " + ten).join(", ")), "lời dặn của đề ngẫu nhiên ghi số câu ôn và số câu mỗi chương");
-assert.ok(bank(S.own).note.includes("ôn Bài 20–35, trọng tâm " + theoPhan.map(([ten, a, b]) => `${ten} (Bài ${a}–${b})`).join(", ")), "lời dặn của đề ngẫu nhiên ghi phạm vi");
+[S.de1, S.de2, S.own].forEach((id) => assert.ok(/ôn Bài 20–35/.test(bank(id).note) && theoPhan.every(([ten, a, b]) => new RegExp(`${ten} \\(Bài ${a}–${b}[:)]`).test(bank(id).note)), id + ": lời dặn ghi phần ôn, phần trọng tâm"));
 [S.de1, S.de2, S.own].forEach((id) => assert.ok(!/Sở|Thông tư/.test(bank(id).note), id + ": lời dặn không nói tới đề chung của Sở (không có ở lớp 8)"));
 [S.de1, S.de2, S.own].forEach((id) => assert.ok(/song song ba phân môn/.test(bank(id).note), id + ": lời dặn nhắc trường dạy song song ba phân môn"));
 

@@ -46,20 +46,19 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
+   PHAN: các phần của phạm vi (chia hết số câu của ma trận); BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục
    lục); PHAM_VI: phạm vi của môn ghi ở gk2-l12; SAU: câu lời dặn nhắc trường học khác phạm vi. */
 const MON = [
   { ma: "vatli", ten: "Vật lí", sach: "vat-li-12", ki: "vl",
     PHAN: [["Bài 14–15 (từ trường, lực từ)", 14, 15], ["Bài 16–19 (cảm ứng điện từ, máy phát điện xoay chiều, ứng dụng, sóng điện từ)", 16, 19]],
-    DAU: "Phạm vi giữa học kì II: Chương III Từ trường (Bài 14–20).", PHAM_VI: "Vật lí: Bài 14–20 (từ trường).",
-    SAU: ["Trường đã học sang Chương IV (Vật lí hạt nhân) trước khi kiểm tra thì phụ huynh đối chiếu với đề cương của trường."],
+    DAU: "Vật lí 12, Chương III Từ trường (Bài 14–20): ", PHAM_VI: "Vật lí: Bài 14–20 (từ trường).",
+    SAU: ["Trường đã học sang Chương IV (Vật lí hạt nhân) thì ôn thêm đề cuối năm và xem đề cương của trường."],
     BAI: [["Từ trường", 14], ["Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ", 15], ["Từ thông. Hiện tượng cảm ứng điện từ", 16],
       ["Máy phát điện xoay chiều", 17], ["Ứng dụng hiện tượng cảm ứng điện từ", 18], ["Điện từ trường. Mô hình sóng điện từ", 19]] },
   { ma: "hoahoc", ten: "Hóa học", sach: "hoa-hoc-12", ki: "hh",
     PHAN: [["Bài 16 Điện phân", 16, 16], ["Chương 6 Đại cương về kim loại (Bài 18–23)", 18, 23], ["Bài 24 Nguyên tố nhóm IA", 24, 24]],
-    DAU: "Phạm vi giữa học kì II:", PHAM_VI: "Hóa học: Bài 16, Bài 18–24 (",
-    SAU: ["Trường đã kiểm tra Bài 16 ở cuối học kì I thì bỏ qua các câu Bài 16", "trường mới học đến hết Chương 6 thì bỏ qua các câu Bài 24",
-      "trường đã học thêm Bài 25 (Nguyên tố nhóm IIA) thì phụ huynh đối chiếu với đề cương của trường"],
+    DAU: "Hoá học 12, Bài 16 (Điện phân), Chương 6 Đại cương về kim loại (Bài 18–23), Bài 24 (Nguyên tố nhóm IA).", PHAM_VI: "Hóa học: Bài 16, Bài 18–24 (",
+    SAU: ["Trường đã kiểm tra Bài 16 ở cuối học kì I thì bỏ qua các câu Bài 16", "trường mới học đến hết Chương 6 thì bỏ qua các câu Bài 24", "trường đã học Bài 25 (Nguyên tố nhóm IIA) thì ôn thêm đề cuối năm"],
     BAI: [["Điện phân", 16], ["Cấu tạo và liên kết trong tinh thể kim loại", 18], ["Tính chất vật lí và tính chất hoá học của kim loại", 19],
       ["Kim loại trong tự nhiên và phương pháp tách kim loại", 20], ["Hợp kim", 21], ["Sự ăn mòn kim loại", 22], ["Nguyên tố nhóm IA", 24]] }
 ];
@@ -77,7 +76,7 @@ MON.forEach((m) => {
   { const dem = {}; m.rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, m.THEM, m.ma + ": câu riêng của đề ngẫu nhiên đúng ô ở THEM"); }
   Object.keys(m.THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(m.M[t] && m.M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
   m.rieng.forEach((q, i) => { ten.set(q, m.ki + "r#" + (i + 1)); monCua.set(q, m); });
-  if (m.rieng.length) assert.ok(/^Sách Kết nối tri thức, Hoá học 12\. Giữa học kì II/.test(pool.note) && !/Sở GD&ĐT|đề chung/.test(pool.note) && pool.note.endsWith("Có lời giải từng câu."), m.ma + ": lời dặn của đề ngẫu nhiên");
+  if (m.rieng.length) assert.ok(/^Hoá học 12, Bài 16, Chương 6 \(Bài 18–23\) và Bài 24\./.test(pool.note) && !/Sở GD&ĐT|đề chung/.test(pool.note), m.ma + ": lời dặn của đề ngẫu nhiên");
   assert.ok(pool.title === m.ten + " 12 · Giữa kì II · Đề ngẫu nhiên" && pool.grade === 12 && pool.subject === m.ten, m.ma + ": tên, khối, môn của đề ngẫu nhiên");
   m.DE.forEach((id, k) => {
     const b = bank(id);
@@ -644,12 +643,11 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), trường học khác phạm vi; không có câu về đề chung của Sở (chỉ cuối kì)
     const note = bank(id).note;
-    assert.ok(note.startsWith("Sách Kết nối tri thức, " + (m.ma === "hoahoc" ? "Hoá học" : m.ten) + " 12. " + m.DAU), id + ": lời dặn mở đầu bằng sách, phạm vi");
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
     m.SAU.forEach((s) => assert.ok(note.includes(s), id + ": lời dặn có “" + s + "”"));
     assert.ok(!/Sở GD&ĐT|đề chung/.test(note), id + ": đề giữa kì không có câu về đề chung của Sở");
-    assert.ok(note.endsWith("Một số câu cần máy tính cầm tay. Có lời giải từng câu."), id + ": lời dặn kết thúc như kho cuối kì I");
+    assert.ok(note.endsWith("Một số câu cần máy tính cầm tay."), id + ": lời dặn kết thúc như kho cuối kì I");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book)
   const readme = path.join(BOOK, "lop-12", m.sach, "README.md");

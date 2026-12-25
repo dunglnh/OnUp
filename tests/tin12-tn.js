@@ -831,15 +831,11 @@ DE.forEach((b) => {
   const kh = (q) => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3][lop(q.topic)] * 100 + thuTuCD(q.topic);
   p1.map(kh).forEach((x, i, v) => i && assert.ok(x >= v[i - 1], at + ": thứ tự câu trong Phần I (câu " + (i + 1) + ")"));
   assert.ok(kh(p2[0]) <= kh(p2[1]), at + ": thứ tự hai câu chung của Phần II");
-  // lời dặn: định hướng của phần riêng, đề của định hướng kia, số câu mỗi lớp tính từ dữ liệu
-  const c = (l) => p1.filter((q) => lop(q.topic) === l).length;
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", "Như đề chính thức năm 2025, 2026, cả 24 câu Phần I là phần chung",
-    "Phần II còn 2 câu riêng cho định hướng Khoa học máy tính và 2 câu riêng cho định hướng Tin học ứng dụng",
-    `ở đề này Phần I có ${c(10)} câu Tin học 10, ${c(11)} câu phần chung Tin học 11 (Bài 1–16) và ${c(12)} câu phần chung Tin học 12 (Bài 1–21)`,
-    `đề này có sẵn phần riêng của định hướng ${dh} (câu 3, 4 của Phần II); học định hướng ${KHAC[dh]} thì làm Đề `,
-    `câu 3, 4 thuộc phần riêng của định hướng ${dh}`, `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`,
-    "Phần I gồm 24 câu nhiều lựa chọn (6 điểm, mỗi câu 0,25 điểm)", "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)", "đề Tin học không có Phần III",
-    "Đề không có câu tự chấm"].forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
+  // lời dặn: các phần của đề, định hướng của phần riêng, đề của định hướng kia, phạm vi
+  assert.ok([10, 11].every((l) => p1.some((q) => lop(q.topic) === l)) && p2.slice(0, 2).every((q) => lop(q.topic) === 12), at + ": câu lớp 10, câu phần chung lớp 11 đều ở Phần I (lời dặn ghi vậy)");
+  ["Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 24 câu nhiều lựa chọn (6 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ",
+    `Câu 3, câu 4 của Phần II là phần riêng của định hướng ${dh} (`, `); học định hướng ${KHAC[dh]} thì làm Đề `, "chủ yếu là Tin học 12, có câu Tin học 10, Tin học 11 ở Phần I"]
+    .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đề của định hướng kia: “thì làm Đề 1 hoặc Đề 3”, “thì làm Đề 2, Đề 4 hoặc Đề 5”
   const chi = [...b.note.matchAll(/(?:thì làm|hoặc|,) Đề (\d+)/g)].map((m) => +m[1]);
   assert.ok(chi.length && chi.every((x) => DINH_HUONG[x] === KHAC[dh] && DE.some((d) => soDe(d.id) === x)), at + ": lời dặn chỉ sang đề có phần riêng của định hướng kia: " + chi);
@@ -910,10 +906,6 @@ const GOP = ["Google Sites", "Google Forms", "Google Drive", "Google Maps", "Mic
 // cụm từ chung của môn: tên bài, tên chủ đề, thuật ngữ, tên mục cài đặt, cách nói chung của đề (thay bằng dấu ngăn trước khi so)
 const TU_CHUNG = [...BAI_12, ...CHU_DE_10, ...CHU_DE_11, ...Object.values(RIENG_11).flat(), ...Object.values(RIENG_12).flat(),
   "mỗi ý sau đúng hay sai", "nào sau đây", "nào dưới đây", "đoạn mã trong hình", "chương trình python trong hình", "trong hình",
-  "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025", "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy",
-  "phần i gồm 24 câu nhiều lựa chọn (6 điểm, mỗi câu 0,25 điểm)", "phần ii gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-  "app chấm tự động cả hai phần như đề thật", "đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm",
-  "đề không có câu tự chấm, nên điểm lưu ở mục kết quả là điểm của cả đề",
   "trí tuệ nhân tạo", "cơ sở dữ liệu", "hệ quản trị cơ sở dữ liệu", "mạng máy tính", "mạng cục bộ", "trình duyệt web", "trang web", "khung nội tuyến",
   "danh sách không có thứ tự", "danh sách có thứ tự", "danh sách lồng nhau", "học có giám sát", "học không giám sát", "sắp xếp nổi bọt", "phần mềm nguồn mở",
   "điện toán đám mây", "kết nối vạn vật", "thiết bị thông minh", "độ sâu màu", "bộ chia tín hiệu", "bộ chuyển mạch", "bộ định tuyến", "địa chỉ ip", "địa chỉ mac",

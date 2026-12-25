@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Vật lí 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 10, Bài 21, 23–27; Phiên N10-gk2-vatli-hoahoc) ---------- Sách in năm 2026 (OnUp-Book lop-10/vat-li-10; cuốn này không có file cập nhật năm 2026). Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi (Pull Request của phiên): Bài 21 Moment lực. Cân bằng của vật rắn và Chương IV Năng lượng, công, công suất (Bài 23–27); không có câu của bài thực hành (Bài 22). Hai đề cố định 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 4 chủ đề (ma trận ở data/banks/index.js): Bài 21 6 câu; Bài 23–24 7 câu; Bài 25–26 6 câu; Bài 27 6 câu. Hai đề là kho của đề ngẫu nhiên "vatli10-gk2-ngau-nhien" (không có câu riêng nên không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi đề 3 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số, một câu tự luận tự chấm ở ô Vận dụng rút 1 câu (Hiệu suất, Đề 1). 5 hình: thanh có trục quay với lực và cánh tay đòn, hai đòn bẩy, đồ thị lực – quãng đường, đồ thị động năng – thế năng theo độ cao; tests/vatli-hoahoc10-gk2.js đọc lại hình và tính lại mọi câu có số. Câu tự soạn, đối chiếu với sách in năm 2026; không dùng bối cảnh, số liệu của ví dụ, bài tập trong sách. Cách xếp mức: nhận biết khái niệm, đơn vị, dạng năng lượng là Biết; áp dụng trực tiếp một công thức (kể cả đổi đơn vị), đọc hình là Hiểu; tính nhiều bước, kết hợp hai điều kiện hay hai đại lượng là Vận dụng. */
   "vatli10-gk2-de1": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Vật lí 10, Bài 21, 23–27): moment lực, cân bằng của vật rắn; năng lượng, công cơ học, công suất; động năng, thế năng, cơ năng và định luật bảo toàn cơ năng; hiệu suất. Chủ đề ghi theo tên bài. Trường kiểm tra cả Chương V (động lượng, Bài 28–29) hay học kì II bắt đầu từ Bài 17 thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 21, 23–27: moment lực, cân bằng của vật rắn; năng lượng, công cơ học, công suất; động năng, thế năng, cơ năng; hiệu suất. Trường kiểm tra cả Chương V (động lượng, Bài 28–29) hay học kì II bắt đầu từ Bài 17 thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Moment lực. Cân bằng của vật rắn", type: "mc", q: "Moment của một lực đối với một trục quay cho biết điều gì?",
         o: ["Lực đó làm vật quay mạnh hay yếu quanh trục", "Lực đó làm vật chuyển động thẳng nhanh hay chậm", "Vật bị lực đó làm biến dạng nhiều hay ít", "Lực đó đẩy vật ra xa trục quay hay kéo lại gần"],
@@ -81,7 +81,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "vatli10-gk2-de2": {
-    note: "Giữa học kì II (sách Kết nối tri thức, Vật lí 10, Bài 21, 23–27): moment lực, cân bằng của vật rắn; năng lượng, công cơ học, công suất; động năng, thế năng, cơ năng và định luật bảo toàn cơ năng; hiệu suất. Chủ đề ghi theo tên bài. Trường kiểm tra cả Chương V (động lượng, Bài 28–29) hay học kì II bắt đầu từ Bài 17 thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay.",
+    note: "Vật lí 10, Bài 21, 23–27: moment lực, cân bằng của vật rắn; năng lượng, công cơ học, công suất; động năng, thế năng, cơ năng; hiệu suất. Trường kiểm tra cả Chương V (động lượng, Bài 28–29) hay học kì II bắt đầu từ Bài 17 thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Moment lực. Cân bằng của vật rắn", type: "mc", q: "Khi vặn chìa khoá trong ổ khoá, hai ngón tay tác dụng lên chìa khoá một ngẫu lực. Ngẫu lực này làm chìa khoá",
         o: ["quay quanh trục của nó mà không chuyển động tịnh tiến", "chuyển động tịnh tiến vào sâu trong ổ khoá", "vừa quay vừa chuyển động tịnh tiến ra ngoài", "đứng yên vì hai lực triệt tiêu nhau hoàn toàn"],
@@ -159,7 +159,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* ---------- Vật lí 10 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34; Phiên N10-ck2-vatli-hoahoc) ---------- Sách in năm 2026 (OnUp-Book lop-10/vat-li-10; cuốn này không có file cập nhật năm 2026). Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi (Pull Request của phiên): phần học kì II của sách, không có câu của bài thực hành (Bài 22, 30). Hai đề cố định 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 7 chủ đề (ma trận ở data/banks/index.js): ôn Bài 21, 23–27 7 câu (chữ chủ đề như kho giữa kì II); Chương V Động lượng 6 câu; Chương VI Chuyển động tròn đều 6 câu; Chương VII Biến dạng của vật rắn. Áp suất chất lỏng 6 câu. Hai đề là kho của đề ngẫu nhiên "vatli10-ck2-ngau-nhien" (không có câu riêng nên không ghi vào file này), nên ô (chủ đề, mức) nào cũng có đúng gấp đôi số câu ô đó rút; mỗi chủ đề của ba chương trọng tâm có ít nhất 11 câu chấm tự động. Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi đề 3 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số, một câu tự luận tự chấm ở ô Vận dụng rút 1 câu (Động lượng, Đề 1). 5 hình: hai xe lăn va chạm (hai hình), quỹ đạo tròn với vectơ vận tốc và gia tốc, đồ thị lực đàn hồi theo độ biến dạng, bể nước với độ sâu của hai điểm; tests/vatli-hoahoc10-ck2.js đọc lại hình và tính lại mọi câu có số. Câu tự soạn, đối chiếu với sách in năm 2026; không dùng bối cảnh, số liệu của ví dụ, bài tập trong sách. Cách xếp mức như kho giữa kì II: nhận biết khái niệm, đơn vị, hiện tượng là Biết; áp dụng trực tiếp một công thức (kể cả đổi đơn vị), đọc hình là Hiểu; tính nhiều bước, kết hợp hai điều kiện hay hai đại lượng là Vận dụng. */
   "vatli10-ck2-de1": {
-    note: "Cuối năm (sách Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34): ôn moment lực, cân bằng của vật rắn; năng lượng, công, công suất; cơ năng; hiệu suất; trọng tâm là động lượng (Bài 28–29), chuyển động tròn đều (Bài 31–32), biến dạng của vật rắn và áp suất chất lỏng (Bài 33–34). Chủ đề ghi theo tên bài, tên chương. Trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 21, 23–29, 31–34: ôn moment lực, năng lượng, công, công suất, cơ năng, hiệu suất; trọng tâm động lượng (Bài 28–29), chuyển động tròn đều (Bài 31–32), biến dạng của vật rắn, áp suất chất lỏng (Bài 33–34). Trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Moment lực. Cân bằng của vật rắn", type: "mc", q: "Một bánh xe quay được quanh một trục cố định. Lực F₁ có moment 5 N.m, có tác dụng làm bánh xe quay theo chiều kim đồng hồ; lực F₂ có tác dụng làm bánh xe quay ngược chiều kim đồng hồ. Bánh xe đứng cân bằng khi lực F₂ có moment",
         o: ["bằng 5 N.m", "bằng 0 N.m", "bằng 10 N.m", "bằng 2,5 N.m"],
@@ -235,7 +235,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "vatli10-ck2-de2": {
-    note: "Cuối năm (sách Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34): ôn moment lực, cân bằng của vật rắn; năng lượng, công, công suất; cơ năng; hiệu suất; trọng tâm là động lượng (Bài 28–29), chuyển động tròn đều (Bài 31–32), biến dạng của vật rắn và áp suất chất lỏng (Bài 33–34). Chủ đề ghi theo tên bài, tên chương. Trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì phụ huynh đối chiếu với đề cương của trường. Một số câu cần máy tính cầm tay.",
+    note: "Vật lí 10, Bài 21, 23–29, 31–34: ôn moment lực, năng lượng, công, công suất, cơ năng, hiệu suất; trọng tâm động lượng (Bài 28–29), chuyển động tròn đều (Bài 31–32), biến dạng của vật rắn, áp suất chất lỏng (Bài 33–34). Trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Moment lực. Cân bằng của vật rắn", type: "mc", q: "Một tấm biển quảng cáo được treo bằng hai sợi dây, không gắn với trục quay nào. Tấm biển đứng yên cân bằng khi",
         o: ["hợp lực bằng 0 và tổng các moment lực bằng 0", "chỉ cần các lực đặt vào tấm biển có hợp lực bằng 0", "chỉ cần tổng các moment lực đặt vào tấm biển bằng 0", "các lực tác dụng lên vật có độ lớn bằng nhau và cùng phương"],
@@ -310,7 +310,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Vật lí 10 · Kiểm tra cuối học kì I (sách Kết nối tri thức, bản in năm 2026, Bài 1–20 trừ bài thực hành đo, trọng tâm Chương III Bài 13–20). Kiểm tra: tests/vatli-hoahoc10-ck1.js */
   "vatli10-ck1-de1": {
-    note: "Vật lí 10, Bài 1–20 (trừ bài thực hành đo): mở đầu, động học; trọng tâm động lực học (Bài 13–20: tổng hợp và phân tích lực, ba định luật Newton, trọng lực, lực căng, lực ma sát, lực cản). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 1–20 (trừ bài thực hành đo): mở đầu, động học; trọng tâm động lực học (Bài 13–20: tổng hợp và phân tích lực, ba định luật Newton, trọng lực, lực căng, lực ma sát, lực cản). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", type: "mc", q: "Để dự báo đường đi của một cơn bão, các nhà khoa học viết các phương trình mô tả chuyển động của không khí rồi cho máy tính giải. Hệ phương trình đó thuộc loại mô hình nào?",
         o: ["Mô hình toán học", "Mô hình vật chất", "Mô hình lí thuyết", "Mô hình thu nhỏ"],
@@ -392,7 +392,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "vatli10-ck1-de2": {
-    note: "Vật lí 10, Bài 1–20 (trừ bài thực hành đo): mở đầu, động học; trọng tâm động lực học (Bài 13–20: tổng hợp và phân tích lực, ba định luật Newton, trọng lực, lực căng, lực ma sát, lực cản). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 1–20 (trừ bài thực hành đo): mở đầu, động học; trọng tâm động lực học (Bài 13–20: tổng hợp và phân tích lực, ba định luật Newton, trọng lực, lực căng, lực ma sát, lực cản). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", type: "mc", q: "Kết quả nào sau đây là của một phép đo gián tiếp?",
         o: ["Diện tích mặt bàn tính từ chiều dài, chiều rộng", "Nhiệt độ của cốc nước đọc trên nhiệt kế", "Khối lượng hộp bút đọc trên cân điện tử", "Thời gian chạy đọc trên đồng hồ bấm giây"],
@@ -468,7 +468,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "vatli10-ck1-ngau-nhien": {
-    note: "Vật lí 10, Bài 1–20, trọng tâm động lực học (Bài 13–20). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 1–20, trọng tâm động lực học (Bài 13–20). Trường kiểm tra khác thì xem đề cương của trường. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", type: "mc", q: "Thành tựu nghiên cứu nào của Vật lí mở đường cho việc chế tạo chip trong máy tính, điện thoại?",
         o: ["Nghiên cứu về chất bán dẫn", "Nghiên cứu về cảm ứng điện từ", "Nghiên cứu về nhiệt", "Nghiên cứu về sóng âm"],
@@ -509,7 +509,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   /* Vật lí 10 · Kiểm tra giữa học kì I (sách Kết nối tri thức, bản in năm 2026, Bài 1–12 trừ bài thực hành đo 6, 11). Kiểm tra: tests/vatli-hoahoc10-gk1.js */
   "vatli10-gk1-de1": {
-    note: "Vật lí 10, Bài 1–12 (trừ bài thực hành đo): mở đầu, tính sai số; độ dịch chuyển, tốc độ, vận tốc; chuyển động biến đổi đều, rơi tự do, chuyển động ném. Trường chỉ kiểm tra đến Bài 9 thì bỏ qua các câu rơi tự do, chuyển động ném (Bài 10, 12); trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 1–12 (trừ bài thực hành đo): mở đầu, tính sai số; độ dịch chuyển, tốc độ, vận tốc; chuyển động biến đổi đều, rơi tự do, chuyển động ném. Trường chỉ kiểm tra đến Bài 9 thì bỏ qua các câu rơi tự do, chuyển động ném (Bài 10, 12); trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", type: "mc", q: "Câu hỏi nào sau đây thuộc phạm vi nghiên cứu của Vật lí?",
         o: ["Vì sao cầu vồng hiện ra với nhiều màu?", "Vì sao lá cây thiếu đạm ngả màu vàng?", "Vì sao giấm ăn có vị chua, còn mật ong lại ngọt?", "Vì sao cư dân cổ sống gần các con sông lớn?"],
@@ -587,7 +587,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
   "vatli10-gk1-de2": {
-    note: "Vật lí 10, Bài 1–12 (trừ bài thực hành đo): mở đầu, tính sai số; độ dịch chuyển, tốc độ, vận tốc; chuyển động biến đổi đều, rơi tự do, chuyển động ném. Trường chỉ kiểm tra đến Bài 9 thì bỏ qua các câu rơi tự do, chuyển động ném (Bài 10, 12); trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang.",
+    note: "Vật lí 10, Bài 1–12 (trừ bài thực hành đo): mở đầu, tính sai số; độ dịch chuyển, tốc độ, vận tốc; chuyển động biến đổi đều, rơi tự do, chuyển động ném. Trường chỉ kiểm tra đến Bài 9 thì bỏ qua các câu rơi tự do, chuyển động ném (Bài 10, 12); trường kiểm tra khác thì xem đề cương. Một số câu cần máy tính cầm tay.",
     questions: [
       { topic: "Làm quen với Vật lí. Quy tắc an toàn. Tính sai số trong phép đo", type: "mc", q: "Trước khi có phương pháp thực nghiệm, các nhà triết học thời xưa tìm hiểu thế giới tự nhiên chủ yếu dựa vào",
         o: ["điều mắt thấy và suy luận của riêng mình", "kết quả của những phép đo lặp lại nhiều lần", "các thí nghiệm do họ và học trò thực hiện", "những định luật do Newton đã tìm ra"],

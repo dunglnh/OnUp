@@ -18,8 +18,8 @@
 //   Chủ đề: câu Công nghệ 12 là “Lâm nghiệp – Thuỷ sản · <tên bài>” (app chưa có kho Lâm nghiệp – Thuỷ sản; tên bài rút gọn cho vừa mã đề
 //   “Ôn chủ đề”, bảng BAI_12N); câu lớp 10, 11 ghi “Lớp 10 · ”, “Lớp 11 · ” và tên chương của sách Công nghệ 10 – Công nghệ trồng trọt, Công
 //   nghệ 11 – Công nghệ chăn nuôi. Đề 4–5 phủ đủ 8 chương lớp 10, 6 chương lớp 11 và 27 bài của Công nghệ 12.
-// Đối chiếu mục lục trong README của các cuốn ở OnUp-Book. Lời dặn ghi định hướng của đề, chỉ sang mọi đề của định hướng kia, số câu, số
-// điểm, số câu mỗi lớp, mỗi phần tính từ dữ liệu.
+// Đối chiếu mục lục trong README của các cuốn ở OnUp-Book. Lời dặn ghi các phần của đề, định hướng của đề, chỉ sang
+// mọi đề của định hướng kia.
 // Mỗi câu khớp đúng một mục kiểm tra của đề đó (theo chữ has trong đề bài): câu nhiều lựa chọn so với chữ khoá của đáp án (đúng một lựa chọn
 // có chữ đó) hoặc tính lại bằng code theo công thức, bảng của sách: tỉ lệ bản vẽ (số kích thước là số đo thật), hình chiếu trục đo xiên góc
 // cân (q = 0,5), tỉ số nén, thể tích công tác của động cơ nhiều xi lanh, cách nối tải ba pha (sao, tam giác), dòng điện dây, tổng trở một
@@ -683,7 +683,6 @@ const MUC_NHOM = { "Công nghiệp": { "10": [2, 1, 1], "11": [2, 1, 1], "điệ
   "Nông nghiệp": { "10": [3, 1, 0], "11": [2, 2, 0], "lâm nghiệp": [2, 2, 2], "thuỷ sản": [5, 3, 2] } };
 // nhóm của bốn câu Phần II
 const P2_NHOM = { "Công nghiệp": ["điện", "điện", "điện tử", "điện tử"], "Nông nghiệp": ["lâm nghiệp", "thuỷ sản", "thuỷ sản", "thuỷ sản"] };
-const TEN_PHAN = { "điện": "phần Công nghệ điện", "điện tử": "phần Công nghệ điện tử", "lâm nghiệp": "phần Lâm nghiệp", "thuỷ sản": "phần Thuỷ sản" };
 const SACH_DH = { "Công nghiệp": "Công nghệ 10 – Thiết kế và công nghệ, Công nghệ 11 – Công nghệ cơ khí, Công nghệ 12 – Công nghệ điện – điện tử",
   "Nông nghiệp": "Công nghệ 10 – Công nghệ trồng trọt, Công nghệ 11 – Công nghệ chăn nuôi, Công nghệ 12 – Lâm nghiệp – Thuỷ sản" };
 DE.forEach((b) => {
@@ -712,14 +711,10 @@ DE.forEach((b) => {
   // thứ tự Phần I: theo mức, trong mỗi mức lớp 10, lớp 11, phần điện, phần điện tử, rồi chương, bài
   const kh = (q) => q.lv * 10000 + NHOM[dh].indexOf(nhom(q.topic)) * 100 + thuTuCD(q.topic);
   p1.map(kh).forEach((x, i, v) => i && assert.ok(x >= v[i - 1], at + ": thứ tự câu trong Phần I (câu " + (i + 1) + ")"));
-  // lời dặn: định hướng của đề, đề của định hướng kia, số câu mỗi lớp, mỗi phần tính từ dữ liệu
-  const c = (ds, g) => ds.filter((q) => nhom(q.topic) === g).length;
-  ["Quyết định 764/QĐ-BGDĐT", "thí điểm thi trên máy tính", "Môn Công nghệ có hai đề thi riêng: đề định hướng Công nghiệp và đề định hướng Nông nghiệp",
-    `Đây là đề định hướng ${dh} (${SACH_DH[dh]}); học định hướng ${KHAC[dh]} thì làm Đề `,
-    `ở đề này Phần I có ${c(p1, "10")} câu Công nghệ 10, ${c(p1, "11")} câu Công nghệ 11 và ${c(p1, g3) + c(p1, g4)} câu Công nghệ 12 (${c(p1, g3)} câu ${TEN_PHAN[g3]}, ${c(p1, g4)} câu ${TEN_PHAN[g4]})`,
-    `${p2.length} câu của Phần II đều thuộc Công nghệ 12 (${c(p2, g3)} câu ${TEN_PHAN[g3]}, ${c(p2, g4)} câu ${TEN_PHAN[g4]})`,
-    `Đề có ${qs.length} câu, làm trong ${b.minutes} phút`, "Phần I gồm 24 câu nhiều lựa chọn (6 điểm, mỗi câu 0,25 điểm)", "Phần II gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-    "đề Công nghệ không có Phần III", "Đề không có câu tự chấm"].forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
+  // lời dặn: các phần của đề, định hướng của đề, đề của định hướng kia, phạm vi
+  ["Đề gồm hai phần như đề thi tốt nghiệp THPT từ năm 2025", "Phần I 24 câu nhiều lựa chọn (6 điểm)", "Phần II 4 câu đúng/sai (4 điểm; ",
+    `Đây là đề định hướng ${dh} (${SACH_DH[dh]}); học định hướng ${KHAC[dh]} thì làm Đề `, "Phạm vi chủ yếu là Công nghệ 12."]
+    .forEach((s) => assert.ok(b.note.includes(s), at + ": lời dặn thiếu “" + s + "”"));
   // đề của định hướng kia: “thì làm Đề 4 hoặc Đề 5”, “thì làm Đề 1, Đề 2 hoặc Đề 3”: mọi đề của định hướng kia có trong danh mục
   const chi = [...b.note.matchAll(/(?:thì làm|hoặc|,) Đề (\d+)/g)].map((m) => +m[1]);
   assert.deepEqual(chi.sort((x, y) => x - y), DE.map((d) => soDe(d.id)).filter((x) => DINH_HUONG[x] === KHAC[dh]), at + ": lời dặn chỉ sang mọi đề của định hướng " + KHAC[dh]);
@@ -790,10 +785,6 @@ const GOP = ["Michael Faraday", "John Ambrose Fleming", "George Boole", "Arduino
 const TU_CHUNG = [...CHUONG_10, ...CHUONG_11, ...BAI_10, ...BAI_11, ...BAI_12.map((b) => b[0]),
   ...CHUONG_10N, ...CHUONG_11N, ...BAI_10N, ...BAI_11N, ...BAI_12N.flatMap((b) => [b[0], b[1]]),
   "mỗi ý sau đúng hay sai", "nào sau đây", "nào dưới đây", "trong hình",
-  "đề thi thử theo cấu trúc đề thi tốt nghiệp thpt từ năm 2025", "năm 2027 thí điểm thi trên máy tính ở nơi đủ điều kiện, đề như thi giấy",
-  "phần i gồm 24 câu nhiều lựa chọn (6 điểm, mỗi câu 0,25 điểm)", "phần ii gồm 4 câu đúng/sai, mỗi câu 4 ý (4 điểm)",
-  "app chấm tự động cả hai phần như đề thật", "đúng 1, 2, 3 hay cả 4 ý của một câu thì câu đó được 0,1; 0,25; 0,5 hay 1 điểm",
-  "đề không có câu tự chấm, nên điểm lưu ở mục kết quả là điểm của cả đề",
   // tên sách, định hướng
   "Công nghệ 10 – Thiết kế và công nghệ", "Công nghệ 11 – Công nghệ cơ khí", "Công nghệ 12 – Công nghệ điện – điện tử", "Công nghệ 12 – Lâm nghiệp – Thuỷ sản",
   "định hướng Công nghiệp", "định hướng Nông nghiệp", "phần Công nghệ điện tử", "phần Công nghệ điện",

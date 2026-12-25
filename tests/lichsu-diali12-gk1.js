@@ -42,8 +42,8 @@ const Quiz = qctx.window.Quiz;
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- hai kho: số đề, số câu lấy từ danh mục ----------
-   SACH_TEN: chữ của lời dặn sau “Sách Kết nối tri thức, ”; PHAN: các phần của lời dặn (số câu mỗi phần tính từ ma trận); SAU: các câu của
-   lời dặn sau phần phạm vi (bài thực hành, trường kiểm tra hẹp hơn hay rộng hơn, số liệu tự đặt); CUOI: câu cuối của lời dặn; PHAM_VI: chữ
+   DAU: phần đầu của lời dặn (môn, phạm vi bài); PHAN: các phần của phạm vi (chia hết số câu của ma trận); SAU: các câu của
+   lời dặn sau phần phạm vi (trường kiểm tra hẹp hơn hay rộng hơn, số liệu giả định); CUOI: câu cuối của lời dặn; PHAM_VI: chữ
    của môn trong phạm vi kì thi gk1-l12; BAI: chủ đề theo tên bài của sách (số bài để chia phần, đối chiếu mục lục; bài thực hành không ra
    chủ đề riêng); RUT_GON: tên bài rút gọn cho vừa mã đề "Ôn chủ đề" (tối đa 80 kí tự) → tên trong mục lục. */
 const BAI_LS = [["Liên hợp quốc", 1], ["Trật tự thế giới trong Chiến tranh lạnh", 2], ["Trật tự thế giới sau Chiến tranh lạnh", 3],
@@ -51,16 +51,15 @@ const BAI_LS = [["Liên hợp quốc", 1], ["Trật tự thế giới trong Chi�
 const BAI_DL = [["Vị trí địa lí và phạm vi lãnh thổ", 1], ["Thiên nhiên nhiệt đới ẩm gió mùa", 2], ["Sự phân hoá đa dạng của thiên nhiên", 3],
   ["Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường", 5], ["Dân số Việt Nam", 7], ["Lao động và việc làm", 8], ["Đô thị hoá", 9]];
 const MON = [
-  { ma: "lichsu", ten: "Lịch sử", sach: "lich-su-12", ki: "ls", SACH_TEN: "Lịch sử 12",
+  { ma: "lichsu", ten: "Lịch sử", sach: "lich-su-12", ki: "ls", DAU: "Lịch sử 12, Bài 1–5: ",
     PHAN: [["Chủ đề 1 Thế giới trong và sau Chiến tranh lạnh (Bài 1–3)", 1, 3], ["Chủ đề 2 ASEAN: những chặng đường lịch sử (Bài 4–5)", 4, 5]],
     SAU: ["Trường chỉ kiểm tra đến Bài 3 hoặc Bài 4 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 6 (Cách mạng tháng Tám năm 1945) thì ôn thêm đề cuối kì I."],
-    CUOI: "Có lời giải từng câu.", PHAM_VI: "Lịch sử: Bài 1–5 (trường kiểm tra cả Bài 6 thì xem đề cương của trường).",
+    CUOI: "thì ôn thêm đề cuối kì I.", PHAM_VI: "Lịch sử: Bài 1–5 (trường kiểm tra cả Bài 6 thì xem đề cương của trường).",
     BAI: BAI_LS, RUT_GON: { "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á": "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)" } },
-  { ma: "diali", ten: "Địa lí", sach: "dia-li-12", ki: "dl", SACH_TEN: "Địa lí 12 (bản chỉnh sửa năm 2026)",
+  { ma: "diali", ten: "Địa lí", sach: "dia-li-12", ki: "dl", DAU: "Địa lí 12 (bản chỉnh sửa năm 2026), Bài 1–9 (trừ bài thực hành): ",
     PHAN: [["Phần 1 Địa lí tự nhiên (Bài 1–6)", 1, 6], ["Phần 2 Địa lí dân cư (Bài 7–9)", 7, 9]],
-    SAU: ["Bài 4, 6 là bài thực hành nên không có câu riêng.", "Trường chỉ kiểm tra đến Bài 5 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 10–11 thì ôn thêm đề cuối kì I.",
-      "Số liệu trong các câu có biểu đồ, bảng là số liệu tự đặt."],
-    CUOI: "Một số câu cần máy tính cầm tay. Có lời giải từng câu.", PHAM_VI: "Địa lí: Bài 1–9.",
+    SAU: ["Trường chỉ kiểm tra đến Bài 5 hoặc Bài 8 thì bỏ qua các câu của bài chưa học; trường kiểm tra cả Bài 10–11 thì ôn thêm đề cuối kì I.", "Số liệu trong biểu đồ, bảng là số giả định; một số câu cần máy tính cầm tay."],
+    CUOI: "một số câu cần máy tính cầm tay.", PHAM_VI: "Địa lí: Bài 1–9.",
     BAI: BAI_DL, RUT_GON: { "Sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường": "Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường" } }
 ];
 const ten = new Map();
@@ -105,7 +104,7 @@ const [LS, DL] = MON;
   MON.forEach((m) => {
     [...m.DE, m.pool.id].forEach((id) => assert.ok(ev.banks.includes(id), id + " gắn vào gk1-l12"));
     assert.ok(ev.scope.includes(m.PHAM_VI), "phạm vi của gk1-l12 ghi “" + m.PHAM_VI + "”");
-    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/Bài \d+–(\d+)/.exec(m.PHAM_VI)[1], m.ma + ": phần cuối của lời dặn đến đúng bài cuối của phạm vi");
+    assert.equal(m.PHAN[m.PHAN.length - 1][2], +/Bài \d+–(\d+)/.exec(m.PHAM_VI)[1], m.ma + ": phần cuối của phạm vi (PHAN) đến đúng bài cuối của phạm vi");
   });
 }
 
@@ -541,11 +540,9 @@ MON.forEach((m) => {
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => qs.filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
     // lời dặn: sách, phạm vi, số câu mỗi phần (tính từ ma trận), các câu sau phạm vi; không có câu về đề chung của Sở
     const note = bank(id).note;
-    assert.ok(note.startsWith("Sách Kết nối tri thức, " + m.SACH_TEN + ". Phạm vi giữa học kì I: "), id + ": lời dặn mở đầu bằng sách và phạm vi");
-    m.PHAN.forEach(([p, tu, den]) => { const k = sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))); assert.ok(note.includes(p + " " + k + " câu"), id + ": lời dặn ghi “" + p + " " + k + " câu”"); });
-    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của lời dặn phủ hết ma trận");
-    const phamVi = m.PHAN.map(([p, tu, den]) => p + " " + sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))) + " câu").join("; ") + ".";
-    assert.equal(note, "Sách Kết nối tri thức, " + m.SACH_TEN + ". Phạm vi giữa học kì I: " + phamVi + " " + m.SAU.join(" ") + " " + m.CUOI, id + ": lời dặn đúng mẫu (phạm vi, các câu sau phạm vi, câu cuối)");
+    assert.ok(note.startsWith(m.DAU) && note === bank(m.DE[0]).note, id + ": lời dặn mở đầu bằng phạm vi, hai đề cùng một lời dặn");
+    assert.equal(sum(m.PHAN.map(([, tu, den]) => sum(CHU_DE.filter((t) => soBai[t] >= tu && soBai[t] <= den).map((t) => sum(M[t]))))), m.pool.n, m.ma + ": các phần của phạm vi phủ hết ma trận");
+    assert.ok(m.SAU.every((s) => note.includes(s)) && note.endsWith(m.CUOI), id + ": lời dặn nhắc trường kiểm tra hẹp hơn, rộng hơn");
     assert.ok(!/Sở GD&ĐT/.test(note), id + ": lời dặn không nói đề chung của Sở");
   });
   // chủ đề đúng tên bài trong mục lục (README của cuốn ở OnUp-Book); tên chủ đề, phần của lời dặn đúng mục lục

@@ -777,7 +777,7 @@ MON.forEach((m) => {
   });
   [...m.DE, m.pool.id].forEach((id) => { const note = bank(id).note;
     assert.ok(!/Sở GD&ĐT|đề chung|Có lời giải từng câu|\d+ câu/.test(note) && note.length <= 400, id + ": lời dặn ngắn, không có câu về đề chung của Sở, không ghi “Có lời giải từng câu.”");
-    assert.ok(note.endsWith(" Một số câu cần máy tính cầm tay. Câu tự luận: tự chấm theo thang."), id + ": lời dặn kết thúc như kho Toán 10"); });
+    assert.ok(note.endsWith(" Một số câu cần máy tính cầm tay."), id + ": lời dặn kết thúc như kho Toán 10"); });
   // chủ đề theo mục lục (README của cuốn ở OnUp-Book): mỗi phần của chủ đề là một phần tên bài của chủ đề đó, tên chương, hay chỗ rút gọn
   // ghi ở RUT_GON; các bài nằm giữa phạm vi mà không có chủ đề riêng là bài thực hành, ôn tập
   const readme = path.join(BOOK, "lop-11", m.sach, "README.md");

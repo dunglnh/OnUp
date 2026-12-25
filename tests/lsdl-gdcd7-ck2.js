@@ -486,12 +486,12 @@ const ON = { [L.pool]: ["Đại Việt thời Lý (1009 – 1225)", "Đại Vi�
     }
   });
 });
-// Lịch sử và Địa lí: số câu Lịch sử, Địa lí của mỗi đề ghi đúng ở note (chủ đề Lịch sử đứng trước chủ đề Địa lí đầu tiên); GDCD: số câu ôn,
-// số câu trọng tâm ghi đúng ở note
+// Lịch sử và Địa lí: số câu Lịch sử, Địa lí của mỗi đề ghi đúng ở note (chủ đề Lịch sử đứng trước chủ đề Địa lí đầu tiên); GDCD: phần ôn,
+// trọng tâm ghi ở note
 {
   const T = Object.keys(bank(L.pool).pool.matrix), dau = T.indexOf("Vị trí, phạm vi châu Mỹ. Tự nhiên Bắc Mỹ"); assert.ok(dau > 0);
   L.from.forEach((id) => { const d = bank(id), ls = d.questions.filter((q) => T.indexOf(q.topic) < dau).length; assert.ok(d.note.includes(`${ls} câu Lịch sử, ${d.n - ls} câu Địa lí`), id + ": note ghi số câu Lịch sử, Địa lí"); });
-  G.from.forEach((id) => { const d = bank(id), on = d.questions.filter((q) => ON[G.pool].includes(q.topic)).length; assert.ok(d.note.includes(`ôn Bài 7–9 (bạo lực học đường, quản lí tiền, tệ nạn xã hội) ${on} câu; trọng tâm Bài 10`) && d.note.includes(`gia đình) ${d.n - on} câu`), id + ": note ghi số câu ôn, số câu trọng tâm"); });
+  G.from.forEach((id) => assert.ok(/ôn Bài 7–9 \(bạo lực học đường, quản lí tiền, tệ nạn xã hội\), trọng tâm Bài 10/.test(bank(id).note), id + ": note ghi phần ôn, trọng tâm"));
 }
 // GDCD: câu tình huống là chính (Rút ra N9-ck1-lsdl-gdcd): đề bài (câu đúng/sai 4 ý: cả các ý) kể việc làm, lời nói của một người cụ thể
 // (tên riêng, “Anh”, “Chú”, “Ông”…) hay của một nơi, một nhóm cụ thể (“Lớp”, “Xóm”, “Gia đình”, “Nhà”); từ một nửa kho
