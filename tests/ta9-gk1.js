@@ -443,18 +443,19 @@ assert.deepEqual(lo, DA_XEM, "đáp án có ở câu rút được cùng lúc đ
 }
 
 /* ---------- đề “Ôn chủ đề”: câu cùng chủ đề của các kho Tiếng Anh 9 khác ----------
-   Đề “Ôn chủ đề” (Phiên UX14) rút 10 câu của một chủ đề từ mọi đề Tiếng Anh 9 có sẵn: Unit 1–3 chung với kho cuối kì I; Pronunciation,
-   Reading chung với cả bốn kho (đoạn đọc nào cũng có thể rút cùng nhau). Đáp án không trùng đáp án câu cùng chủ đề của kho cuối kì I; dò lộ
+   Đề “Ôn chủ đề” (Phiên UX14) rút 10 câu của một chủ đề từ mọi đề Tiếng Anh 9 có sẵn: Unit 1–3 chung với kho cuối kì I và các đề thi thử
+   vào 10 (ta9-vao10-*, từ Phiên N9-vao10-ta); Pronunciation, Reading chung với cả bốn kho và các đề đó (đoạn đọc nào cũng có thể rút cùng
+   nhau). Đáp án không trùng đáp án câu cùng chủ đề của kho cuối kì I, của các đề thi thử vào 10; dò lộ
    như trên giữa mọi cặp câu cùng chủ đề có ít nhất một câu của kho này (cả câu của các đoạn khác nhau); chỗ đã xem ghi ở DA_XEM_CHU_DE.
    Đề bài không gần trùng câu cùng chủ đề của các kho đó. */
 const khoKhac = BANKS.filter((b) => b.file === "9-ta.js" && !/^ta9-gk1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ q, b })));
 const ten1 = new Map(), PSG_KHAC = new Map();
 khoKhac.forEach(({ q, b }) => { ten1.set(q, b.id.replace("ta9-", "") + "#" + (b.questions.filter((x) => !b.pool || x.src === b.id).indexOf(q) + 1)); if (q.p) PSG_KHAC.set(q, b.passages[q.p]); });
 const cungCD = khoKhac.map((x) => x.q).filter((q) => TOPICS.includes(q.topic));
-TOPICS.filter((t) => /^Unit /.test(t)).forEach((t) => assert.ok(cungCD.filter((q) => q.topic === t).every((q) => ten1.get(q).startsWith("ck1-")), `chủ đề ${t} chỉ chung với kho cuối kì I`));
+TOPICS.filter((t) => /^Unit /.test(t)).forEach((t) => assert.ok(cungCD.filter((q) => q.topic === t).every((q) => /^(ck1|vao10)-/.test(ten1.get(q))), `chủ đề ${t} chỉ chung với kho cuối kì I và các đề thi thử vào 10`));
 {
   const daAn = (q) => (q.type === "mc" ? q.o[0] : q.type === "fill" ? q.ans[0] : null);
-  kho.forEach((q) => { const a = daAn(q); if (a === null) return; cungCD.filter((o) => o.topic === q.topic && ten1.get(o).startsWith("ck1-") && goc(daAn(o) || "") === goc(a)).forEach((o) => assert.fail(`${ten.get(q)} trùng đáp án “${a}” với ${ten1.get(o)}`)); });
+  kho.forEach((q) => { const a = daAn(q); if (a === null) return; cungCD.filter((o) => o.topic === q.topic && /^(ck1|vao10)-/.test(ten1.get(o)) && goc(daAn(o) || "") === goc(a)).forEach((o) => assert.fail(`${ten.get(q)} trùng đáp án “${a}” với ${ten1.get(o)}`)); });
 }
 const tenCD = (q) => ten.get(q) || ten1.get(q);
 const loCD = TOPICS.flatMap((t) => doLo(kho.concat(cungCD).filter((q) => q.topic === t), tenCD, (a, b) => a !== b && (ten.has(a) || ten.has(b)),
