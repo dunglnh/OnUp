@@ -3746,6 +3746,13 @@ window.ONTAP_SEED_BANKS = [
   /* Tin học 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, bản in năm 2026, Bài 1–9 trừ Bài 2, trọng tâm Bài 6–9; Phiên N11-ck1-tin-congnghe) */
   { id: "tin11-ck1-de1", title: "Tin học 11 · Cuối kì I · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
   { id: "tin11-ck1-de2", title: "Tin học 11 · Cuối kì I · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-gk1-de1", title: "Tin học 11 · Giữa kì I · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-gk1-de2", title: "Tin học 11 · Giữa kì I · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
+  { id: "tin11-gk1-ngau-nhien", title: "Tin học 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js",
+    pool: { from: ["tin11-gk1-de1", "tin11-gk1-de2"], matrix: {
+      "Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet": [3, 3, 1],
+      "Bên trong máy tính. Kết nối máy tính với các thiết bị số": [4, 2, 3], "Lưu trữ và chia sẻ tệp tin trên Internet": [1, 1, 2],
+      "Tìm kiếm thông tin trên Internet. Thư điện tử và mạng xã hội": [2, 2, 1] } } },
   { id: "tin11-ck1-ngau-nhien", title: "Tin học 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js",
     pool: { from: ["tin11-ck1-de1", "tin11-ck1-de2"], matrix: {
       "Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet": [2, 2, 1],
@@ -3768,6 +3775,11 @@ window.ONTAP_SEED_BANKS = [
   /* Công nghệ 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, bản in năm 2026, Bài 1–13 trừ dự án Bài 10, trọng tâm Bài 11–13; Phiên N11-ck1-tin-congnghe) */
   { id: "congnghe11-ck1-de1", title: "Công nghệ 11 · Cuối kì I · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   { id: "congnghe11-ck1-de2", title: "Công nghệ 11 · Cuối kì I · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-gk1-de1", title: "Công nghệ 11 · Giữa kì I · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-gk1-de2", title: "Công nghệ 11 · Giữa kì I · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
+  { id: "congnghe11-gk1-ngau-nhien", title: "Công nghệ 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js",
+    pool: { from: ["congnghe11-gk1-de1", "congnghe11-gk1-de2"], matrix: {
+      "Giới thiệu chung về cơ khí chế tạo": [4, 3, 1], "Vật liệu cơ khí": [3, 3, 3], "Các phương pháp gia công cơ khí": [3, 2, 3] } } },
   { id: "congnghe11-ck1-ngau-nhien", title: "Công nghệ 11 · Cuối kì I · Đề ngẫu nhiên", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js",
     pool: { from: ["congnghe11-ck1-de1", "congnghe11-ck1-de2"], matrix: {
       "Giới thiệu chung về cơ khí chế tạo": [1, 1, 1], "Vật liệu cơ khí": [2, 1, 1], "Các phương pháp gia công cơ khí": [2, 1, 1],
@@ -4389,8 +4401,8 @@ window.ONTAP_SEED_TOPICS = {
     ["An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", 13, "gk2 ck2"], ["Giới thiệu chung về cơ khí động lực", 12, "gk2 ck2"],
     ["Đại cương, nguyên lí làm việc của động cơ đốt trong", 22, "gk2 ck2"], ["Các cơ cấu, các hệ thống trong động cơ đốt trong", 16, "gk2 ck2"],
     ["Khái quát chung về ô tô. Hệ thống truyền lực", 14, "ck2"], ["Bánh xe và hệ thống treo. Hệ thống lái", 11, "ck2"],
-    ["Hệ thống phanh và an toàn khi tham gia giao thông", 12, "ck2"], ["Giới thiệu chung về cơ khí chế tạo", 11, "ck1"],
-    ["Vật liệu cơ khí", 11, "ck1"], ["Các phương pháp gia công cơ khí", 12, "ck1"], ["Quá trình sản xuất cơ khí", 11, "ck1"],
+    ["Hệ thống phanh và an toàn khi tham gia giao thông", 12, "ck2"], ["Giới thiệu chung về cơ khí chế tạo", 27, "gk1 ck1"],
+    ["Vật liệu cơ khí", 28, "gk1 ck1"], ["Các phương pháp gia công cơ khí", 27, "gk1 ck1"], ["Quá trình sản xuất cơ khí", 11, "ck1"],
     ["Dây chuyền sản xuất tự động với sự tham gia của robot", 11, "ck1"], ["Tự động hoá sản xuất. Cách mạng công nghiệp lần thứ 4", 11, "ck1"]
   ],
   "11-diali.js": [
@@ -4448,9 +4460,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu", 24, "gk2 ck2"],
     ["Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ", 25, "gk2 ck2"], ["SQL – ngôn ngữ truy vấn có cấu trúc", 30, "gk2 ck2"],
     ["Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu", 19, "gk2 ck2"],
-    ["Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet", 12, "ck1"],
-    ["Bên trong máy tính. Kết nối máy tính với các thiết bị số", 14, "ck1"], ["Lưu trữ và chia sẻ tệp tin trên Internet", 12, "ck1"],
-    ["Tìm kiếm thông tin trên Internet. Thư điện tử và mạng xã hội", 13, "ck1"], ["Giao tiếp an toàn trên Internet", 12, "ck1"]
+    ["Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet", 25, "gk1 ck1"],
+    ["Bên trong máy tính. Kết nối máy tính với các thiết bị số", 32, "gk1 ck1"], ["Lưu trữ và chia sẻ tệp tin trên Internet", 20, "gk1 ck1"],
+    ["Tìm kiếm thông tin trên Internet. Thư điện tử và mạng xã hội", 22, "gk1 ck1"], ["Giao tiếp an toàn trên Internet", 12, "ck1"]
   ],
   "11-toan.js": [
     ["Luỹ thừa với số mũ thực. Lôgarit", 22, "gk2 ck2"], ["Hàm số mũ và hàm số lôgarit", 15, "gk2 ck2"],
