@@ -649,7 +649,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Cổ vũ người dân thuộc địa đấu tranh giành độc lập", "Hợp với lợi ích chung của người dân các nước cộng hoà", "Mở ra cách giải quyết vấn đề dân tộc trong nước", "Giúp việc điều hành đất nước rộng lớn được thống nhất"],
         x: "Thành công của nhà nước mới khiến các dân tộc đang bị đô hộ tin rằng họ cũng tự giải phóng được mình. Ba ý còn lại nói về lợi ích trong phạm vi đất nước Xô viết.", lv: 2 },
       { topic: "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết", type: "mc", q: "Có người nói: “Nước Nga đông dân nhất nên đã ép các nước nhỏ hơn nhập vào Liên Xô.” Chi tiết nào hợp nhất để phản bác ý kiến này?",
-        o: ["Văn bản thành lập ghi rõ các nước tự nguyện tham gia", "Đại hội thành lập họp tại Mát-xcơ-va", "Tên gọi Liên Xô là cách nói gọn của một cái tên dài", "Về sau, Liên Xô có thêm nhiều nước cộng hoà nữa tham gia"],
+        o: ["Văn bản thành lập ghi rõ các nước tự nguyện tham gia", "Đại hội thành lập họp tại Mát-xcơ-va", "Tên gọi Liên Xô là cách nói gọn của một cái tên dài", "Về sau, có thêm nhiều nước khác cùng tham gia"],
         x: "Muốn bác ý kiến về sự ép buộc thì phải đưa ra bằng chứng về sự tự nguyện: điều này được ghi ngay trong hiệp ước và luật cao nhất của liên bang. Nơi họp, tên gọi hay số thành viên về sau không cho biết các nước vào liên bang bằng cách nào.", lv: 3 }
     ]
   },
@@ -731,7 +731,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["dựa vào khối liên minh của hai lực lượng này", "do hai dân tộc đông nhất cùng lập ra", "chia đất nước thành hai vùng công nghiệp, nông nghiệp", "giao mọi việc nước cho quân đội quyết định"],
         x: "Họ đông đảo nhất và cùng nhau làm nên cuộc cách mạng năm 1917. Hai người giơ cao công cụ, sải bước bên nhau là hình ảnh của sự gắn bó ấy.", lv: 2 },
       { topic: "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết", type: "tf4", q: "Các ý sau nói về sự ra đời của Liên Xô. Ý nào đúng, ý nào sai?",
-        o: ["Khi Liên Xô mới ra đời, các nước tư bản lớn đều ủng hộ.", "Những nước đầu tiên vào Liên Xô đều đã có chính quyền Xô viết từ trước.", "Ngay khi mới lập, Liên Xô đã gồm cả Hung-ga-ri và Tiệp Khắc.", "Khi vào Liên Xô, các nước cộng hoà phải giải tán chính quyền riêng của mình."],
+        o: ["Khi Liên Xô mới ra đời, các nước tư bản lớn đều ủng hộ.", "Những nước đầu tiên vào Liên Xô đều đã có chính quyền Xô viết từ trước.", "Ngay từ đầu, Liên Xô đã gồm cả Hung-ga-ri và Tiệp Khắc.", "Khi vào Liên Xô, các nước cộng hoà phải giải tán chính quyền riêng của mình."],
         a: [false, true, false, false],
         x: "a) Sai: nhiều nước không công nhận nhà nước này; nước Mỹ đến tận năm 1933 mới đặt quan hệ ngoại giao. b) Đúng: chế độ cũ ở những nước này đã bị lật đổ trong mấy năm sau Cách mạng tháng Mười. c) Sai: đó là hai nước riêng, chưa bao giờ thuộc Liên Xô. d) Sai: liên bang chỉ lo những việc chung, mỗi nước vẫn có chính quyền để lo việc của mình.", lv: 2 },
       { topic: "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết", type: "mc", q: "Một áp phích ở nước Nga năm 1920 vẽ Lê-nin đứng trên Trái Đất, cầm chổi quét vua chúa, giáo sĩ và nhà tư bản ra ngoài. Người vẽ muốn nói điều gì?",
