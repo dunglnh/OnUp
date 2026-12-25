@@ -5657,8 +5657,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Tab Bài ôn, bên "Làm đề như thi" (Phiên UX23a): dòng #pModeTxt "Mỗi đề tính giờ, chấm điểm khi nộp bài như đề thi thật."; bài chính
        là chủ đề (UX23b) nên bên này không có nút vàng; mọi hàng "Đề 1", "Đề 2", "Đề trộn" (cuối hàng; tên hiển thị của Phiên UX23a); Đề 1 của Toán là nút viền có ✓; nhóm
        không có chữ "Đề ngẫu nhiên", "Bài ôn 1", "Ôn tổng hợp"; dòng môn "Mỗi đề 25 câu, 45 phút" (Giáo dục công dân, Tin học, Công nghệ: 35
-       phút), Toán "Đã làm 1/2 đề · mỗi đề 25 câu, 45 phút"; ở 360px nút đầu hàng căn trái dưới tên môn; nhóm thi vào 10 ghi "16 đề thi thử",
-       nút "Đề 1", "Đề 2"…; nhóm "Đề khác" ghi "Giữa kì I · Đề 1", "Giữa kì I · Đề trộn" (cuối hàng). Chi tiết kì thi mở từ Lịch thi của An
+       phút), Toán "Đã làm 1/2 đề · mỗi đề 25 câu, 45 phút"; ở 360px nút đầu hàng căn trái dưới tên môn; nhóm thi vào 10 ghi "<số đề> đề
+       thi thử", mỗi môn một dòng "Mỗi đề 120 phút" (số đề, số phút tính từ danh mục), nút "Đề 1", "Đề 2"…; nhóm "Đề khác" ghi "Giữa kì I · Đề 1", "Giữa kì I · Đề trộn" (cuối hàng). Chi tiết kì thi mở từ Lịch thi của An
        không có nút vàng (Phiên UX23a: dòng tiến độ và nút "Ôn cho kì này" thay danh sách đề).
      - Tab Kết quả và báo cáo tuần của Mẹ Bin ghi "Toán 9 · Cuối kì I · Đề 1", "Toán 9 · Giữa kì I · Đề trộn", "Tiếng Anh 9 · Giữa
        kì I · Đề 2"; "Đề N", "Đề trộn" không tách dòng ở 360px; gợi ý "Chủ đề nên ôn tiếp: Toán · <chủ đề>; …; …." (ba tên, chủ đề đầu như Hôm nay: UX30);
@@ -5778,9 +5778,11 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       const mock = document.querySelector('#allPractice details.grp[data-grp="vao10-2027"]'), other = document.querySelector("#allPractice details.grp:not([data-grp])");
       return { head: f(document.querySelector("#pModeTxt")), grp: g.dataset.grp, main: [...g.querySelectorAll(".btn.main")].map((a) => a.getAttribute("href") + "|" + a.getAttribute("aria-label")),
         mains: document.querySelectorAll("#allPractice .btn.main").length, rows, old: /Đề ngẫu nhiên|Bài ôn \d|Ôn tổng hợp/.test(f(g)), mock: f(mock.querySelector("summary")), mockBtns: [...mock.querySelectorAll(".des a")].map(f).slice(0, 3),
-        mockInfo: [...mock.querySelectorAll(".item.subj .grow .small")].map(f), other: other ? [...other.querySelectorAll(".item.subj")].map((row) => btns(row).map((b) => b.t)) : [],
-        // số đề thi thử của kì thi vào 10 trong lịch mặc định (đề cố định lớp 9), để thêm đề không phải sửa bước này
-        mockN: window.ONTAP_SEED_EVENTS.find((e) => e.id === "vao10-2027").banks.filter((id) => { const b = window.ONTAP_SEED_BANKS.find((x) => x.id === id); return b && b.grade === 9 && !b.pool; }).length };
+        mockInfo: [...mock.querySelectorAll(".item.subj")].map((row) => f(row.querySelector(".grow > b")) + ": " + f(row.querySelector(".grow .small"))), other: other ? [...other.querySelectorAll(".item.subj")].map((row) => btns(row).map((b) => b.t)) : [],
+        // số đề thi thử, dòng của từng môn (số phút của các đề) của kì thi vào 10 trong lịch mặc định (đề cố định lớp 9), để thêm đề không phải sửa bước này
+        ...(() => { const ev = window.ONTAP_SEED_EVENTS.find((e) => e.id === "vao10-2027"), B = ev.banks.map((id) => window.ONTAP_SEED_BANKS.find((x) => x.id === id)).filter((b) => b && b.grade === 9 && !b.pool);
+          const dong = (mon) => { const m = B.filter((b) => b.subject === mon).map((b) => b.minutes), a = Math.min(...m), z = Math.max(...m); return m.length ? [`${mon}: Mỗi đề ${a === z ? a : a + "–" + z} phút`] : []; };
+          return { mockN: B.length, mockWant: ev.subjects.flatMap(dong) }; })() };
     });
     await check22("tab Bài ôn");
     await p.evaluate(() => document.querySelectorAll("#allPractice details.grp").forEach((d, i) => (d.open = i === 0)));
@@ -5841,7 +5843,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && sum(toan.btns) === "Đề 1=btn done sm✓,Đề 2=btn sm,Đề trộn=btn rnd sm" && toan.info === "Đã làm 1/2 đề · mỗi đề 25 câu, 45 phút"
       && pr.rows.filter((x) => x.name !== "Toán").every((x) => /^Mỗi đề 25 câu, (35|45) phút$/.test(x.info) && sum(x.btns) === "Đề 1=btn sm,Đề 2=btn sm,Đề trộn=btn rnd sm")
       && pr.rows.every((x) => x.left === 0 && x.below)
-      && pr.mockN > 0 && pr.mock.endsWith(` · ${pr.mockN} đề thi thử`) && pr.mockBtns.join() === "Đề 1,Đề 2,Đề 3" && pr.mockInfo.every((x) => x === "Mỗi đề 120 phút")
+      && pr.mockN > 0 && pr.mock.endsWith(` · ${pr.mockN} đề thi thử`) && pr.mockBtns.join() === "Đề 1,Đề 2,Đề 3" && pr.mockWant.length > 0 && pr.mockInfo.join() === pr.mockWant.join()
       && pr.other.length > 0 && pr.other.every((b) => b.every((x) => /^Giữa kì I · (Đề \d+|Đề trộn)$/.test(x)) && b[b.length - 1] === "Giữa kì I · Đề trộn")
       && r.ev.ck1.join() === "evPractice:#/practice?ki=ck1-l9" && r.ev.gk2.join() === "evPractice:#/practice?ki=gk2-l9"
       && ["Toán 9 · Cuối kì I · Đề 1", "Toán 9 · Giữa kì I · Đề trộn", "Tiếng Anh 9 · Giữa kì I · Đề 2", "Ngữ văn 9 · Giữa kì I · Đề 1"].every((x) => r.res.names.includes(x))
@@ -6568,7 +6570,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - Mẹ Bin, Lịch thi tab Lớp 4 (#/calendar?g=4): thẻ ck1-l4 cùng nhãn "55 chủ đề · 15 đề"; tab "Mọi khối" (không chọn khối): ck1-l4 (kì
        chỉ của lớp 4) vẫn "55 chủ đề · 15 đề", ioe-xa (chung lớp 4, 6: không biết khối) "2 bài ôn" như trước; chi tiết kì của bố mẹ vẫn có danh
        sách bài ôn, không có #evPractice;
-     - An ngày 20/5/2027: thẻ vao10-2027 "5 chủ đề · 16 đề thi thử", mọi thẻ khớp tab Bài ôn như trên;
+     - An ngày 20/5/2027: thẻ vao10-2027 "<số chủ đề> chủ đề · <số đề> đề thi thử" (tính từ danh mục: chủ đề có mã kì vao10, từ
+       Quiz.TOPIC_MIN câu; đề cố định lớp 9 gắn vào kì), mọi thẻ khớp tab Bài ôn như trên;
      audit ở mọi màn. Ảnh 360px sáng/tối ở tests/screenshots/ux23c/ (bản ghép <tên>.jpg), chép sang docs/hinh-ux23c/. */
   const OUTUX23C = OUT + "ux23c/"; fs.mkdirSync(OUTUX23C, { recursive: true });
   const ux23c = { problems: [], shots: [] }, UX23C_SHOTS = ["lich-thi", "chi-tiet", "bo-me", "vao10"];
@@ -6649,12 +6652,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click('.ev[data-ev="ck1-l4"]'); await p.waitForSelector("#evDetail");
     r.mom.detail = { list: !!(await p.$("#evDetail .list")), practice: !!(await p.$("#evPractice")) };
     await check("Lịch thi của Mẹ Bin, Mọi khối, chi tiết kì");
-    // An ngày 20/5/2027: kì thi vào 10 chỉ có đề thi thử và chủ đề Ngữ văn
+    // An ngày 20/5/2027: kì thi vào 10 chỉ có đề thi thử và chủ đề của môn có câu chấm tự động (Ngữ văn, Tiếng Anh)
     await p.clock.setSystemTime(new Date("2027-05-20T19:30:00"));
     await login(an, "9999");
     await calendar();
     r.an = { cards: await cards() };
     await check("Lịch thi của An, thi vào 10"); await snap("vao10");
+    // nhãn mong đợi tính từ danh mục, để thêm đề thi thử không phải sửa bước này
+    r.an.want = await p.evaluate(() => { const B = window.ONTAP_SEED_EVENTS.find((e) => e.id === "vao10-2027").banks.map((id) => window.ONTAP_SEED_BANKS.find((x) => x.id === id)).filter((b) => b && b.grade === 9 && !b.pool);
+      const cd = [...new Set(B.map((b) => b.file))].flatMap((f) => (window.ONTAP_SEED_TOPICS[f] || []).filter(([, n, ki]) => n >= Quiz.TOPIC_MIN && ki.split(" ").includes("vao10")));
+      return cd.length && B.length ? `${cd.length} chủ đề · ${B.length} đề thi thử` : "danh mục không có chủ đề, đề thi thử vào 10"; });
     r.an.diff = await vsTab(r.an.cards);
     await c.close();
   }
@@ -6677,7 +6684,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.ev.soft.join() === "evIcs:Thêm vào lịch điện thoại" && !r.ev.main
       && (sc !== "light" || (!!r.go && r.go.hash === "#/practice?ki=ck1-l4" && r.go.open))
       && r.mom.l4 === "55 chủ đề · 15 đề" && r.mom.all === "55 chủ đề · 15 đề" && r.mom.ioe === "2 bài ôn" && r.mom.detail.list && !r.mom.detail.practice
-      && card(r.an, "vao10-2027").cnt === "5 chủ đề · 16 đề thi thử" && !r.an.diff.length;
+      && card(r.an, "vao10-2027").cnt === r.an.want && !r.an.diff.length;
   });
   step("quiz open screen: one summary line, long notes folded; labels keep the data's case (UX17, X54, X55)");
   /* Phiên UX17 (docs/CAI-TIEN-UX-4X.md, mục UX17; X54, X55): 360 × 740 sáng và tối, bản lưu trên máy. Mỗi khối đang bật một học sinh tạo trong
