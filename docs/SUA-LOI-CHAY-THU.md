@@ -1710,7 +1710,7 @@ Xong khi:
 
 ### Phiên 9aj
 
-**L69 · Công cụ làm đề.** Chỉ sửa `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #SOPR:
+**L69 · Công cụ làm đề.** Chỉ sửa `tests/`, tài liệu. Lượt tự chạy ngày 25/12/2026 làm ở PR #543:
 - a) `tests/tim.js`: tên ở `--kho`, `--sach` không khớp gì thì báo “Không có kho nào tên …” kèm vài tên gần đúng, thoát với mã 1. `tests/phu-sach.js` cũng im lặng khi tên kho sai (in độ phủ 0% với “0 đề”): sửa cùng cách.
 - b) `tests/soat-nhap.js`: dòng của PR #524 lọt qua vì mục “Kho khác” chỉ so chuỗi 8 từ, còn `tests/van10-ck1.js` báo ở một bước khác: một dòng của đoạn đọc trùng nguyên dòng với đoạn đọc của kho khác, dòng từ 12 kí tự là đủ. 21 script có bước này (Ngữ văn 7–12, Tiếng Anh 9 giữa kì I), viết theo hai cách. Công cụ nay đọc bước đó ngay trong từng script, so cả hai chiều. Đã cài thử 89 dòng vào kho trong bộ nhớ rồi chạy cả script thật lẫn công cụ: 79 dòng hai bên khớp nhau, 10 dòng script thật dừng sớm hơn ở một bước khác nên không so được.
 - c) Năm script tra chuỗi bằng `timChuoi` của `tests/de-chung.js`: mỗi script từ 106–137 giây còn 4–13 giây, chữ in ra như cũ.
@@ -1731,4 +1731,4 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lời giao việc 
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #SOPR). Phiên chờ làm: 9ac (L56, L57), 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543). Phiên chờ làm: 9ac (L56, L57), 9ak (L70, L71), 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
