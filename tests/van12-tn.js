@@ -293,37 +293,38 @@ DE.forEach((b) => Object.entries(b.passages).forEach(([id, ps]) => {
 Object.keys(THO).forEach((id) => assert.ok(DE.some((b) => b.passages[id]), "THO ghi đoạn không có: " + id));
 
 /* ---------- thơ của câu 2 Phần II (từ Đề 6): số dòng, số tiếng, chữ dẫn trong dàn ý ----------
-   Đoạn thơ in kèm dòng số đoạn «Đoạn (1)», dòng nguồn và dòng chú thích để trong ngoặc đơn: không phải dòng thơ. */
-const dongTho = (k) => k.split("\n").map((l) => l.trim()).filter((l) => l && !/^\(/.test(l) && !/^Đoạn \(\d\)$/.test(l));
+   Hai đoạn thơ thì mỗi đoạn mở đầu bằng dòng «Đoạn (1): «tên bài», tác giả, năm»; chú thích để trong ngoặc đơn: không phải dòng thơ. */
+const TEN_DOAN = /^Đoạn \((\d)\): /;
+const dongTho = (k) => k.split("\n").map((l) => l.trim()).filter((l) => l && !/^\(/.test(l) && !TEN_DOAN.test(l));
 const khoViet = (ps) => ps.text.split(/\n\s*\n/).map(dongTho).filter((k) => k.length);
 const chuGon = (s) => " " + tieng(s).join(" ").toLowerCase() + " ";
-const SO_CHU = (s) => ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"].indexOf(s);
+const demCum = (s, cum) => { const w = tieng(s.toLowerCase()), c = tieng(cum.toLowerCase()); return w.filter((_, i) => c.every((x, j) => w[i + j] === x)).length; };
 // lỗi của một đoạn thơ và của dàn ý, thang chấm viết về nó: số khổ, số dòng, số tiếng khác THO_VIET; dàn ý trích sai chữ của bài, đếm sai
 // số lần lặp chữ («… lặp lại bốn lần»), ghi sai số tiếng («thơ bảy chữ», «từ ba đến sáu tiếng»), kể sai chữ hiệp vần
 const loiTho = (ps, bai, x, thang = []) => {
   const K = khoViet(ps), ra = [], can = bai.flatMap((b) => b.kho);
   if (K.map((k) => k.length).join() !== can.join()) return [`số dòng từng khổ là ${K.map((k) => k.length).join()}, cần ${can.join()}`];
   let i = 0;
-  const doan = bai.map((b) => { const d = K.slice(i, i + b.kho.length); i += b.kho.length; return d; });
-  doan.forEach((d, j) => d.flat().forEach((l, n) => {
+  const phan = bai.map((b) => { const d = K.slice(i, i + b.kho.length); i += b.kho.length; return d; }); // các khổ của từng bài, từng đoạn
+  phan.forEach((d, j) => d.flat().forEach((l, n) => {
     const want = Array.isArray(bai[j].tieng) ? bai[j].tieng[n] : bai[j].tieng;
     if (tieng(l).length !== want) ra.push(`«${bai[j].ten}», dòng ${n + 1} có ${tieng(l).length} tiếng, cần ${want}: «${l}»`);
   }));
   const ca = chuGon(K.flat().join(" ")), biet = bai.map((b) => b.ten).concat(TAC_PHAM_KHAC).map(chuGon);
   [x].concat(thang).forEach((s) => [...s.matchAll(/«([^»]+)»/g)].forEach((m) => { if (!ca.includes(chuGon(m[1])) && !biet.includes(chuGon(m[1]))) ra.push("chữ dẫn không có trong bài thơ: «" + m[1] + "»"); }));
-  const TEN_KHO = { "Khổ một": 0, "Khổ hai": 1, "Khổ ba": 2, "Khổ bốn": 3, "Khổ cuối": K.length - 1 };
+  // dòng dàn ý «– Khổ ba: …», «– Khổ cuối: …» nói về khổ đó, dòng khác nói về cả bài
   x.split("\n").forEach((l) => [...l.matchAll(/«([^»]+)» (?:lặp|nhắc) lại (\p{L}+) lần/gu)].forEach((m) => {
-    const nhan = (/^– (Khổ \p{L}+): /u.exec(l) || [])[1], k = nhan in TEN_KHO ? K[TEN_KHO[nhan]] : K.flat();
-    const n = chuGon(k.join(" ")).split(chuGon(m[1]).trim().replace(/^|$/g, " ")).length - 1;
-    if (n !== SO_CHU(m[2])) ra.push(`dàn ý ghi «${m[1]}» lặp ${m[2]} lần, trong bài có ${n}`);
+    const nhan = (/^– Khổ (\p{L}+): /u.exec(l) || [])[1], k = !nhan ? K.flat() : nhan === "cuối" ? K[K.length - 1] : K[SOCHU.indexOf(nhan) - 1];
+    const n = demCum(k.join(" "), m[1]);
+    if (n !== SOCHU.indexOf(m[2])) ra.push(`dàn ý ghi «${m[1]}» lặp ${m[2]} lần, trong bài có ${n}`);
   }));
   const rieng = (j) => (bai.length === 1 ? x : [...x.matchAll(new RegExp("đoạn \\(" + (j + 1) + "\\) là thơ [^;]+", "g"))].map((m) => m[0]).join(" "));
-  doan.forEach((d, j) => {
+  phan.forEach((d, j) => {
     const dem = d.flat().map((l) => tieng(l).length), chu = [...new Set(dem)], s = rieng(j);
     if (chu.length === 1 && !s.includes("thơ " + THE[chu[0]].slice(4))) ra.push(`dàn ý chưa ghi «${bai[j].ten}» là ${THE[chu[0]].toLowerCase()}`);
     if (chu.length > 1) {
       const m = /từ (\p{L}+) đến (\p{L}+) tiếng/u.exec(s);
-      if (!s.includes("thơ tự do") || !m || SO_CHU(m[1]) !== Math.min(...dem) || SO_CHU(m[2]) !== Math.max(...dem)) ra.push(`dàn ý phải ghi «${bai[j].ten}» là thơ tự do, dòng từ ${Math.min(...dem)} đến ${Math.max(...dem)} tiếng`);
+      if (!s.includes("thơ tự do") || !m || SOCHU.indexOf(m[1]) !== Math.min(...dem) || SOCHU.indexOf(m[2]) !== Math.max(...dem)) ra.push(`dàn ý phải ghi «${bai[j].ten}» là thơ tự do, dòng từ ${Math.min(...dem)} đến ${Math.max(...dem)} tiếng`);
     }
     const v = /vần ((?:«\p{L}+»(?:, )?)+)/u.exec(s);
     if (v) { const ghi = [...v[1].matchAll(/«(\p{L}+)»/gu)].map((m) => m[1]), co = d.flat().filter((_, n) => n % 2).map((l) => cuoi(l)); if (ghi.join() !== co.join()) ra.push(`dàn ý ghi vần ${ghi.join()}, cuối các dòng chẵn là ${co.join()}`); }
@@ -333,6 +334,9 @@ const loiTho = (ps, bai, x, thang = []) => {
 DE.filter(cach2026).forEach((b) => {
   const q = b.questions.find((x) => x.topic === VIET2_THO), ps = doan(b, q.p), bai = THO_VIET[q.p];
   assert.deepEqual(loiTho(ps, bai, q.x, q.rubric.map((r) => r.c)), [], `${b.id}: thơ của câu 2, dàn ý`);
+  const tenDoan = ps.text.split("\n").filter((l) => TEN_DOAN.test(l));
+  assert.equal(tenDoan.length, bai.length > 1 ? bai.length : 0, `${b.id}: hai đoạn thơ thì đoạn nào cũng có dòng số đoạn, tên bài, tác giả`);
+  tenDoan.forEach((l, j) => assert.ok(l.startsWith(`Đoạn (${j + 1}): «${bai[j].ten}», ${bai[j].tacGia}, `), `${b.id}: dòng «${l}» ghi đúng tên bài, tác giả`));
   bai.forEach((x) => {
     assert.ok(2026 - x.mat > 50, `${b.id}: tác giả ${x.tacGia} mất chưa quá 50 năm`);
     assert.ok(!DE_THI.tho.some((n) => boDau(n) === boDau(x.ten)), `${b.id}: «${x.ten}» là thơ của đề thi đã ra`);
@@ -532,7 +536,7 @@ const CHECKS = [
     return null; } },
   { has: "hãy bàn về việc người trẻ đi làm thêm", right: (q) => { co(q, "tôi xin vào làm ở quán phở"); return null; } },
   // Đề 6: văn bản nghị luận «Mặt trong chiếc áo»
-  { has: "bà ngoại xem một chiếc áo khác với nhiều người ở điểm nào", right: (q) => {
+  { has: "bà ngoại xem áo theo trình tự nào", right: (q) => {
     assert.ok(co(q, "lộn trái chiếc áo ra") && co(q, "xem xong mặt trong mới ngó tới mặt ngoài") && co(q, "người ta thường đợi bà khen màu vải"), "bà xem mặt trong trước, mặt ngoài sau; người khác để ý màu vải, cổ áo, hàng khuy");
     assert.ok(["mặc thử", "tên người thợ", "hỏi tên"].every((x) => khongCo(q, x)), "văn bản không kể bà mặc thử hay hỏi tên người thợ");
     return motLuaChon(q, /^Bà xem kĩ phía trong trước/); } },
@@ -559,8 +563,8 @@ const CHECKS = [
   { has: "«Làm dối một lần thì dễ;", right: (q) => { co(q, "lúc nào cũng có một người nhìn thấy: chính ta"); return null; } },
   { has: "Làm thế nào để người trẻ rèn được thói quen làm việc tận tâm", right: (q) => { co(q, "phần không ai nhìn thấy, không ai chấm điểm, cũng chẳng ai khen"); return null; } },
   { has: "Phân tích bài thơ «Lòng mẹ»", right: (q) => {
-    const K = khoViet(vanBanCua(q)), xungHo = K.map((k) => [/(^| )tôi( |$)/, /(^| )mẹ( |$)/].map((re) => re.test(chuGon(k.join(" ")))));
-    assert.deepEqual(xungHo.map(([toi, me]) => (toi ? "tôi" : "") + (me ? "mẹ" : "")), ["tôi", "tôi", "tôi", "tôi", "mẹ"], "bốn khổ đầu người mẹ xưng «tôi», khổ cuối xưng «mẹ» (dàn ý dẫn ra)");
+    const K = khoViet(vanBanCua(q)), xungHo = K.map((k) => { const s = chuGon(k.join(" ")); return ["con tôi", "tôi", "cô", "mẹ", "con"].filter((x) => s.includes(` ${x} `) && !((x === "tôi" || x === "con") && s.includes(" con tôi "))); });
+    assert.deepEqual(xungHo.map((c) => c.join(" ")), ["con tôi", "tôi cô", "tôi cô", "tôi cô", "mẹ con"], "khổ một nói «con tôi», khổ hai đến khổ bốn gọi con là «cô», khổ cuối chỉ còn «mẹ», «con» (dàn ý dẫn ra)");
     return null; } },
   // Đề 7: văn bản thông tin «Cứu một bức ảnh cũ» (thuyết minh quy trình, khác kiểu Đề 4: không có bảng số liệu)
   { has: "Các phần chính của văn bản «Cứu một bức ảnh cũ»", right: (q) => {
@@ -579,14 +583,14 @@ const CHECKS = [
     return motLuaChon(q, /^Để mờ chi tiết không có căn cứ/); } },
   { has: "hãy cho biết từng ý dưới đây đúng hay sai", right: (q) => tf(q, [
     [/vá nền trời, bức tường khó hơn vá gương mặt/, !(co(q, "Nền trời, bức tường, vạt áo đều làm khá nhanh. Gương mặt thì khác") && co(q, "người trong ảnh đã thành người lạ"))],
-    [/được dẫn nguyên văn/, (chuDoan(q).match(/», anh (Quân )?nói\./gu) || []).length >= 2],
+    [/dẫn trực tiếp lời anh Quân/, (chuDoan(q).match(/», anh (Quân )?nói\./gu) || []).length >= 2],
     [/biết chính xác người trong ảnh mặc áo màu gì/, !co(q, "màu áo, màu da chỉ là phỏng đoán")],
     [/không cần giữ tấm ảnh gốc/, !co(q, "Tấm ảnh gốc trở về với gia đình, nằm trong túi giấy không chứa a-xít")]]) },
   { has: "Chuyện bức ảnh năm người đứng dưới gốc đa", right: (q) => {
     assert.ok(co(q, "Ảnh sáng rõ trở lại, từng nếp áo cũng hiện ra, nhưng cả nhà không còn ai biết hai người đứng bên trái là ai") && co(q, "«Còn cái tên thì chỉ người trong nhà mới trả lại được, mà phải hỏi khi ông bà còn kể được.»"), "ảnh rõ lại mà không ai nhớ tên người trong ảnh");
-    assert.ok(["trong nhà khó", "đông người", "từ chối", "giấu"].every((x) => khongCo(q, x)), "văn bản không nói các ý của lựa chọn sai");
+    assert.ok(["ngoài trời", "đông người", "từ chối"].every((x) => khongCo(q, x)), "văn bản không so ảnh ngoài trời với ảnh trong nhà, không khuyên từ chối ảnh đông người; ảnh rõ mà không ai nhận ra nên ảnh rõ chưa chắc dễ nhận ra");
     return motLuaChon(q, /^Có những điều kĩ thuật không khôi phục được/); } },
-  { has: "đã sửa ảnh cũ thì nên thêm vào những thứ cho đẹp", right: (q) => { co(q, "Nguyên tắc của nghề gói trong một câu"); return null; } },
+  { has: "đã sửa ảnh cũ thì nên thêm vào những thứ cho đẹp", right: (q) => { co(q, "Nguyên tắc của nghề gói trong một câu: phục chế là trả lại, không phải vẽ thêm."); return null; } },
   { has: "tìm hiểu và lưu giữ kí ức gia đình", right: (q) => { co(q, "ảnh cưới của ông bà"); return null; } },
   { has: "So sánh, đánh giá hai đoạn thơ viết về người lính", right: (q) => {
     const [nho, camSon] = khoViet(vanBanCua(q)).map((k) => chuGon(k.join(" ")));
