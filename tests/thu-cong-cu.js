@@ -9,7 +9,7 @@
      thử nghiệm, giữ thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe);
    - mục “kho khác” của soat-nhap.js tìm script giữ kho theo tên file, nên tên của mọi script so chuỗi 8 từ với kho khác phải cho ra mã kho có
      trong danh mục (Phiên 9ah, L67);
-   - tên kho, tên cuốn gõ sai: tim.js, xem-chu-de.js, phu-sach.js báo rõ, gợi ý tên gần đúng, thoát mã khác 0 (Phiên 9aj, L69);
+   - tên kho, tên cuốn gõ sai: tim.js, xem-chu-de.js, phu-sach.js, soat-nhap.js báo rõ, gợi ý tên gần đúng, thoát mã khác 0 (Phiên 9aj, L69);
    - dòng của đoạn đọc trùng nguyên dòng với kho khác (dòng ghi tên, năm sinh, năm mất của tác giả ở PR #524; câu văn ngắn ở câu mới): soat-nhap.js báo đúng
      script sẽ báo; script nào có bước đó thì công cụ đọc được cách cắt dòng, kho đem so (Phiên 9aj, L69).
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
@@ -44,6 +44,8 @@ try {
   if (D.coSach()) {
     r = chay("tim.js", ["Tuần lễ vàng", "--sach", "lichsu12"]);
     assert.ok(r.ma !== 0 && /Không có cuốn sách nào tên “lichsu12”[^\n]*Gần đúng: lop-12\/lich-su-12/.test(r.ra), "tim.js: --sach không khớp cuốn nào thì báo rõ:\n" + r.ra);
+    r = chay("soat-nhap.js", ["nhap.js", "--sach", "lichsu12"]);
+    assert.ok(r.ma !== 0 && r.ra.includes("Không có cuốn sách nào tên “lichsu12”"), "soat-nhap.js: --sach không khớp cuốn nào thì dừng, không bỏ qua bước so với sách:\n" + r.ra);
     r = chay("phu-sach.js", ["lop-12/lich-su-12", "khongco.js"]);
     assert.ok(r.ma !== 0 && r.ra.includes("Không có kho nào tên “khongco.js”"), "phu-sach.js: tên kho sai thì báo rõ, không in độ phủ 0%:\n" + r.ra);
     r = chay("tim.js", ["Tuần lễ vàng", "--sach", "lich-su-12", "--chi-sach"]);

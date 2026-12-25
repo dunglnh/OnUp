@@ -1,4 +1,4 @@
-/* Soát nhanh đề nháp trước khi ghép vào data/banks/ (tests/README.md, mục 1, 2). Chạy khoảng 5 giây, nên viết nháp, soát, sửa nhiều lượt
+/* Soát nhanh đề nháp trước khi ghép vào data/banks/ (tests/README.md, mục 1, 2). Chạy 8–10 giây, nên viết nháp, soát, sửa nhiều lượt
    rồi mới ghép (tests/ghep-de.js) và chạy script kiểm tra của môn (mất một đến vài phút mỗi lần).
    node tests/soat-nhap.js <nháp.js> [<nháp khác.js> …] [--mon tests/<script của môn>.js] [--sach <phần đường dẫn cuốn>]… [--khong-sach]
                            [--giu-nguyen-am] [--sach6] [--in-da-xem] [--het]
@@ -41,6 +41,8 @@ if (!dsNhap.length) {
   console.log("Cách dùng: node tests/soat-nhap.js <nháp.js> … [--mon tests/<script môn>.js] [--sach <cuốn>] [--khong-sach] [--giu-nguyen-am] [--sach6] [--het]");
   process.exit(0);
 }
+const sachSai = D.coSach() ? opt.sach.filter((x) => !D.cacCuon(x).length) : []; // tên cuốn sai thì dừng, không bỏ qua bước so với sách
+if (sachSai.length) { console.error(sachSai.map((x) => D.baoCuon(x)).join("\n")); process.exit(1); }
 const t0 = Date.now(), MAX = opt.het ? Infinity : 15;
 const NHAP = dsNhap.flatMap((f) => D.docNhap(f));
 const MA = new Set(NHAP.map((d) => d.muc.id));
