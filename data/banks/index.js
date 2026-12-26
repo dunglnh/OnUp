@@ -222,8 +222,8 @@ window.ONTAP_SEED_BANKS = [
       "Lợi ích của hoa, cây cảnh": [1, 1, 0], "Một số loại hoa, cây cảnh": [2, 0, 0],
       "Vật liệu và dụng cụ trồng cây trong chậu": [1, 0, 1], "Gieo hạt hoa, cây cảnh trong chậu": [0, 1, 1],
       "Trồng hoa, cây cảnh trong chậu": [1, 1, 0], "Chăm sóc hoa, cây cảnh trong chậu": [0, 1, 1] } } },
-  /* Ngân hàng Khoa học 4 cuối kì I (Phiên N3): kho câu = 27 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào
-     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu; chủ đề Chất 12 câu (nước 7, không khí 3,
+  /* Ngân hàng Khoa học 4 cuối kì I (Phiên N3; Phiên BS4-hk1-khoahoc thêm 43 câu riêng cuối để mỗi chủ đề có 10 câu chấm tự động
+     cho đề “Ôn chủ đề”): kho câu = 70 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu; chủ đề Chất 12 câu (nước 7, không khí 3,
      gió và bão 2), Năng lượng 9 câu, Thực vật và động vật 4 câu; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. */
   { id: "khoahoc4-ck1-ngau-nhien", title: "Khoa học 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Khoa học", minutes: 35, n: 25, file: "4-khoahoc.js",
     pool: { from: ["khoahoc4-ck1-de1", "khoahoc4-ck1-de2"], matrix: {
@@ -3843,10 +3843,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Làm chuồn chuồn thăng bằng", 10, "ck2"]
   ],
   "4-khoahoc.js": [
-    ["Tính chất của nước", 7, "ck1"], ["Sự chuyển thể của nước", 10, "ck1"], ["Bảo vệ nguồn nước", 7, "ck1"], ["Không khí", 8, "ck1"],
-    ["Ô nhiễm không khí", 3, "ck1"], ["Ánh sáng", 9, "ck1"], ["Âm thanh", 8, "ck1"], ["Nhiệt độ và sự truyền nhiệt", 8, "ck1"],
-    ["Thực vật cần gì để sống", 5, "ck1"], ["Động vật cần gì để sống", 3, "ck1"], ["Chăm sóc cây trồng, vật nuôi", 3, "ck1"],
-    ["Gió, bão và phòng chống bão", 6, "ck1"], ["Đặc điểm chung của nấm", 10, "ck2"], ["Nấm ăn, nấm trong chế biến thực phẩm", 10, "ck2"],
+    ["Tính chất của nước", 10, "ck1"], ["Sự chuyển thể của nước", 10, "ck1"], ["Bảo vệ nguồn nước", 10, "ck1"], ["Không khí", 10, "ck1"],
+    ["Ô nhiễm không khí", 10, "ck1"], ["Ánh sáng", 10, "ck1"], ["Âm thanh", 10, "ck1"], ["Nhiệt độ và sự truyền nhiệt", 10, "ck1"],
+    ["Thực vật cần gì để sống", 10, "ck1"], ["Động vật cần gì để sống", 10, "ck1"], ["Chăm sóc cây trồng, vật nuôi", 10, "ck1"],
+    ["Gió, bão và phòng chống bão", 10, "ck1"], ["Đặc điểm chung của nấm", 10, "ck2"], ["Nấm ăn, nấm trong chế biến thực phẩm", 10, "ck2"],
     ["Nấm gây hỏng thực phẩm, nấm độc", 10, "ck2"], ["Chất dinh dưỡng", 10, "ck2"], ["Chế độ ăn uống cân bằng", 10, "ck2"],
     ["Bệnh liên quan đến dinh dưỡng", 10, "ck2"], ["Thực phẩm an toàn", 10, "ck2"], ["Phòng tránh đuối nước", 10, "ck2"],
     ["Chuỗi thức ăn", 10, "ck2"], ["Vai trò của thực vật trong chuỗi thức ăn", 10, "ck2"]
