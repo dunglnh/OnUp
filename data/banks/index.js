@@ -272,8 +272,9 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [2, 0, 0], "Unit 1 · My New School": [1, 1, 1], "Unit 2 · My House": [2, 1, 1], "Unit 3 · My Friends": [1, 2, 1],
       "Unit 4 · My Neighbourhood": [1, 1, 1], "Unit 5 · Natural Wonders of Viet Nam": [1, 1, 1], "Unit 6 · Our Tet Holiday": [1, 1, 1],
       "Reading": [1, 1, 1] } } },
-  /* Ngân hàng KHTN 6 cuối kì I (Phiên N5): kho câu = 26 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): đủ 11 chủ
+  /* Ngân hàng KHTN 6 cuối kì I (Phiên N5): kho câu = 34 câu riêng trong file (26 câu đầu; 8 câu của Phiên BS6-7-hk1-khtn cho hai chủ đề
+     Tế bào, Từ tế bào đến cơ thể, để chủ đề nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định ở trên, câu
+     nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): đủ 11 chủ
      đề như đề 1, mỗi chủ đề 1–3 câu; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. */
   { id: "khtn6-ck1-ngau-nhien", title: "KHTN 6 · Cuối kì I · Đề ngẫu nhiên", grade: 6, subject: "KHTN", minutes: 45, n: 25, file: "6-khtn.js",
     pool: { from: ["khtn6-ck1-de1", "khtn6-ck1-de2"], matrix: {
@@ -2485,9 +2486,10 @@ window.ONTAP_SEED_BANKS = [
   /* KHTN 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck1-khtn). Khối 7 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi mặc định PO chọn theo đề học kì 1 của Loigiaihay, đối chiếu đề cương học kì 1 của Loigiaihay, VietJack
      (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Bài 1 2 câu, Chương I, II (Bài 2–7) 10 câu, Chương III–V (Bài 8–17) 13 câu; trường dạy song song ba phân môn thì xem đề cương của
-     trường (note của đề có ghi). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+     trường (note của đề có ghi). Kho câu = 64 câu riêng trong file (25 câu đầu; 39 câu của Phiên BS6-7-hk1-khtn cho sáu chủ đề Bài 12–17,
+     để chủ đề nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7 câu trên 17 chủ đề theo tên bài của sách (Bài 11 ghi gọn), ô nào cũng rút 1 câu. Hai đề cố định và 25
-     câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu tự luận. */
+     câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn7-ck1-de1", title: "KHTN 7 · Cuối kì I · Đề 1", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
   { id: "khtn7-ck1-de2", title: "KHTN 7 · Cuối kì I · Đề 2", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
   { id: "khtn7-ck1-ngau-nhien", title: "KHTN 7 · Cuối kì I · Đề ngẫu nhiên", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js",

@@ -94,7 +94,8 @@ const docTeBao = (svg) => {
 };
 
 /* Bốn hình nhỏ, mỗi hình một khung (rect stroke line), chữ “Hình N” ở dưới: tế bào là hình (rect, ellipse) tô bad-soft, mỗi tế bào một nhân (chấm
-   moc) ở trong. Trả về số tế bào của từng hình; tế bào của hình có nhiều tế bào phải cùng cỡ và xếp liền nhau, không chồng nhau. */
+   moc) ở trong. Trả về số tế bào của từng hình (hình không vẽ tế bào: “trùng giày”, “con cá”); tế bào của hình có nhiều tế bào phải cùng cỡ và xếp
+   liền nhau, không chồng nhau. */
 const docBonHinh = (svg) => {
   const R = tags(svg, "rect"), khung = R.filter((r) => r.stroke === "line"), hop = (e) => ("rx" in e && "cx" in e ? { x: num(e, "cx") - num(e, "rx"), y: num(e, "cy") - num(e, "ry"), w: 2 * num(e, "rx"), h: 2 * num(e, "ry") } : { x: num(e, "x"), y: num(e, "y"), w: num(e, "width"), h: num(e, "height") });
   const bao = R.concat(tags(svg, "ellipse")).filter((e) => e.fill === "bad-soft").map(hop), nhan = tags(svg, "circle").filter((c) => c.fill === "moc"), T = texts(svg);
@@ -105,7 +106,9 @@ const docBonHinh = (svg) => {
     const tb = bao.filter((b) => b.x >= k.x && b.y >= k.y && b.x + b.w <= k.x + k.w && b.y + b.h <= k.y + k.h);
     tb.forEach((b) => assert.equal(nhan.filter((c) => num(c, "cx") > b.x && num(c, "cx") < b.x + b.w && num(c, "cy") > b.y && num(c, "cy") < b.y + b.h).length, 1, "mỗi tế bào một nhân"));
     tb.forEach((b) => { assert.ok(close(b.w, tb[0].w) && close(b.h, tb[0].h), "các tế bào giống nhau"); if (tb.length > 1) assert.ok(tb.some((c) => c !== b && ((close(c.y, b.y) && close(Math.abs(c.x - b.x), b.w)) || (close(c.x, b.x) && close(Math.abs(c.y - b.y), b.h)))), "các tế bào xếp liền nhau"); });
-    out[ten[0].t] = tb.length;
+    // trùng giày: thân là đa giác acc-soft; con cá: thân bầu dục sun-soft, đuôi và vây là hai đa giác sun-soft
+    const trong = (p) => p[0] > k.x && p[0] < k.x + k.w && p[1] > k.y && p[1] < k.y + k.h, da = tags(svg, "polygon").filter((p) => trong(p.points.split(" ")[0].split(",").map(Number))), ca = tags(svg, "ellipse").filter((e) => e.fill === "sun-soft" && trong([num(e, "cx"), num(e, "cy")])).length;
+    out[ten[0].t] = tb.length || (da.some((p) => p.fill === "acc-soft") ? "trùng giày" : ca === 1 && da.filter((p) => p.fill === "sun-soft").length === 2 ? "con cá" : "?");
   });
   return out;
 };
@@ -147,7 +150,7 @@ const CHECKS = [
   { id: MOI, has: "Có bao nhiêu sinh vật mà cơ thể chỉ gồm một tế bào?", right: (q) => { const ds = /Cho các sinh vật: ([^.]+)\./.exec(q.q)[1].split(", "); ds.forEach((s) => assert.ok(s in DON_BAO, "chưa phân loại: " + s));
     const mot = ds.filter((s) => DON_BAO[s]); mot.concat(ds).forEach((s) => assert.ok(q.x.toLowerCase().includes(s.replace(/^(con|cây) /, "")), "lời giải nhắc tới " + s)); assert.ok(q.x.includes(`Vậy có ${mot.length} sinh vật`)); return mot.length; } },
   { id: MOI, has: "Nối mỗi hiện tượng với quá trình sống", right: (q) => { q.l.forEach((s) => assert.ok(s in QUA_TRINH, "chưa có quá trình sống của: " + s)); assert.equal(new Set(q.r).size, q.r.length); return q.l.map((s) => QUA_TRINH[s]); } },
-  { id: MOI, has: "Hình nào dưới đây vẽ một mô?", right: (q) => { const h = docBonHinh(q.svg), nhieu = Object.keys(h).filter((t) => h[t] >= 6); assert.ok(nhieu.length === 1 && Object.values(h).filter((k) => k === 1).length === 1, "đúng một hình có nhiều tế bào, một hình có một tế bào");
+  { id: MOI, has: "Hình nào dưới đây vẽ một mô?", right: (q) => { const h = docBonHinh(q.svg), nhieu = Object.keys(h).filter((t) => h[t] >= 6); ["trùng giày", "con cá"].forEach((v) => { const t = Object.keys(h).find((x) => h[x] === v); assert.ok(t && q.x.includes(`${t} là ${v}`), "lời giải gọi đúng tên hình " + v); }); assert.ok(nhieu.length === 1 && Object.values(h).filter((k) => k === 1).length === 1, "đúng một hình có nhiều tế bào, một hình có một tế bào");
     assert.deepEqual(Object.keys(h).sort(), q.o.slice().sort(), "lựa chọn là bốn hình"); assert.ok(q.x.includes(nhieu[0] + " vẽ nhiều tế bào giống nhau") && q.x.includes(Object.keys(h).find((t) => h[t] === 1) + " chỉ có một tế bào")); return nhieu[0]; } }
 ];
 

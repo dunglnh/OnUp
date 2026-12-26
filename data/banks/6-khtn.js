@@ -79,7 +79,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Cách xếp mức (cả đề 1, đề 2): nhớ khái niệm, quy định, tên dụng cụ và bộ phận, số liệu là Biết; phân biệt, so sánh, đổi
      đơn vị đo, đọc số đo trên thước, giải thích hiện tượng theo kiến thức vừa học là Hiểu; tính bằng công thức (độ phóng đại,
      đổi độ C và độ F, số tế bào), đọc nhiệt kế có vạch chia 2 °C, chọn cách làm và xử lí tình huống trong phòng thực hành,
-     sắp xếp các bước làm thí nghiệm, giải thích hiện tượng trong đời sống là Vận dụng. */
+     sắp xếp các bước làm thí nghiệm, giải thích hiện tượng trong đời sống là Vận dụng. 8 câu cuối (Tế bào, Từ tế bào đến cơ thể) do
+     Phiên BS6-7-hk1-khtn thêm để chủ đề nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề” (tests/khtn6-ck1.js, bảng THEM). */
   "khtn6-ck1-ngau-nhien": {
     note: "Khoa học tự nhiên 6, Bài 1–24 (mở đầu, chất, tế bào). Mỗi trường dạy học kì I theo thứ tự khác nhau: xem đề cương của trường.",
     questions: [
