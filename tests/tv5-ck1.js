@@ -235,12 +235,12 @@ const CHECKS = [
   { has: "nhấn mạnh tình cảm với biển quê", right: (q, at) => mot(q, coDiep, at) },
   { has: "câu kết cho đoạn văn về mẹ", right: (q, at) => mot(q, coDiep, at) },
   { has: "nhấn mạnh sự chăm chỉ của đàn ong", right: (q, at) => mot(q, coDiep, at) },
-  // Phiên BS4-5-hk1-toan-tv: đếm dòng thơ mở đầu bằng cụm từ lặp lại; cụm từ mở đầu chung của hai câu đầu là đáp án điền vào đầu câu thứ ba
+  // Phiên BS4-5-hk1-toan-tv: đếm dòng thơ mở đầu bằng cụm từ lặp lại; câu viết tiếp mở đầu bằng cụm từ mở đầu chung của hai câu trong đề (hai lựa chọn), trong đó đúng một câu không nói chuyện buồn
   { has: "“Mưa rơi trên ruộng lúa non", right: (q, at) => { const dong = trich(q.q)[0].split("\n"), mo = dong.map((d) => dem(d.split(" ").slice(0, 2).join(" "), "mưa rơi") === 1); assert.equal(dong.length, 4, at);
     assert.ok(/Cả bốn dòng thơ/.test(q.o[0]) && /ba dòng thơ liền nhau/.test(q.o[1]) && /mưa mãi không dứt/.test(q.o[2]) && /không tìm được từ khác/.test(q.o[3]), at);
     return [mo.every(Boolean), mo.join() === "true,true,true,false", coDiep(dong.join(" ")), false]; } },
-  { has: "để viết tiếp điệp ngữ của đoạn văn", right: (q, at) => { const [a, b, c] = trich(q.q)[0].split(/(?<=\.)\s+/), x = a.split(" "), y = b.split(" "); let k = 0; while (x[k] === y[k]) k++;
-    assert.ok(k >= 2 && c.startsWith("___ "), at); return x.slice(0, k).join(" "); } },
+  { has: "đang viết đoạn văn về niềm vui đón mùa hè", right: (q, at) => { const [a, b] = trich(q.q)[0].split(/(?<=\.)\s+/), x = a.split(" "), y = b.split(" "); let k = 0; while (x[k] === y[k]) k++;
+    const cum = x.slice(0, k).join(" "); assert.equal(cum, "Hè về", at); assert.equal(q.o.filter((o) => o.startsWith(cum + " ")).length, 2, at + ": hai lựa chọn giữ điệp ngữ"); mot(q, (o) => o.startsWith(cum + " ") && !/buồn|mưa mãi/.test(o), at); } },
   // Kết từ
   { has: "từ nào là kết từ?", right: (q, at) => { const c = trich(q.q)[0]; trongCau(q, c, q.o, at); mot(q, (o) => KET.includes(thuong(o)), at); } },
   { has: "Kết từ trong câu", right: (q, at) => { const c = trich(q.q)[0], k = am(c).filter((w) => KET.includes(w)); assert.deepEqual(k, q.ans.map(thuong), at + ": câu chỉ có một kết từ, là đáp án"); } },

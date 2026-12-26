@@ -338,9 +338,9 @@ const CHECKS = [
     return [eq(soSau(q.o[0], "đi được"), add(g1, g2)), eq(soSau(q.o[1], "giờ thứ hai"), sub(g1, g2)), eq(soSau(q.o[2], "phải đi"), con), /dài hơn/.test(q.o[3]) === cmp(con, g2) > 0]; } },
   { has: "Một hình tam giác có chu vi 24,6 cm. Cạnh thứ nhất dài 8,25 cm, cạnh thứ hai dài 9,1 cm", right: () => fmtDec(ev("24,6 − (8,25 + 9,1)")) + " cm" },
   { has: "Một can có 12,5 l dầu. Lần thứ nhất người ta lấy ra 3,75 l, lần thứ hai lấy ra nhiều hơn lần thứ nhất 1,2 l", right: () => ev("12,5 − (3,75 + (3,75 + 1,2))") },
-  // Phiên BS4-5-hk1-toan-tv (ô ghi ở THEM); ô thừa 3,16 là kết quả khi quên nhớ ở hàng phần mười
-  { has: "Đặt tính rồi tính, sau đó nối mỗi phép tính với kết quả đúng", right: (q) => { assert.equal(q.r[3], fmtDec(ev("8,2 − 5,16 + 0,12"))); return noiKetQua(q); } },
-  { has: "Bốn bạn, mỗi bạn có một cuộn dây dài 10 m. Phúc cắt đi 1,9 m rồi cắt tiếp 1,6 m. Hân cắt đi 3,45 m. Quân cắt đi 3,4 m. Linh cắt xong thì còn lại 6,65 m", right: (q) => {
+  // Phiên BS4-5-hk1-toan-tv (ô ghi ở THEM); ô thừa 3,16 là kết quả khi viết luôn chữ số 6 xuống hiệu (8,2 − 5,1 rồi thêm 6 phần trăm)
+  { has: "Đặt tính rồi tính, sau đó nối mỗi phép tính với kết quả đúng", right: (q) => { assert.equal(q.r[3], fmtDec(ev("8,2 − 5,1 + 0,06"))); return noiKetQua(q); } },
+  { has: "Bốn bạn, mỗi bạn có một cuộn dây dài 10 m.\nPhúc cắt đi 1,9 m rồi cắt tiếp 1,6 m.\nHân cắt đi 3,45 m.\nQuân cắt đi 3,4 m.\nLinh cắt xong thì còn lại 6,65 m", right: (q) => {
     const con = { "Phúc": ev("10 − (1,9 + 1,6)"), "Hân": ev("10 − 3,45"), "Quân": ev("10 − 3,4"), "Linh": fr("6,65") }; assert.equal(new Set(Object.values(con).map(str)).size, 4);
     Object.values(con).forEach((v) => assert.ok(q.x.includes(fmtDec(v) + " "), "lời giải ghi " + fmtDec(v))); return Object.keys(con).sort((a, b) => cmp(con[a], con[b])); } },
   /* Nhân số thập phân */
@@ -356,8 +356,8 @@ const CHECKS = [
   { has: "Không cần tính, hãy xếp các tích dưới đây từ bé đến lớn", right: (q) => { q.o.forEach((e) => assert.ok(e.startsWith("7,2 × "), "các tích có chung thừa số 7,2")); return xepKetQua(q); } },
   // 235 × 16 = 3 760; Tú được 37,6 = 3 760 : 10^k, k là số chữ số Tú đã tách ở tích; đúng thì tách ba chữ số
   { has: "Bạn Tú tính 2,35 × 1,6 và được 37,6. Kết quả đó sai vì Tú đã", right: () => { const k = [0, 1, 2, 3, 4].find((i) => eq(F(235 * 16, 10 ** i), fr("37,6")));
-    assert.ok(eq(F(235 * 16, 1000), ev("2,35 × 1,6")) && k > 0 && k !== 3, "2,35 × 1,6 tách ba chữ số"); return `đếm ${k < 3 ? "thiếu" : "thừa"} chữ số ở phần thập phân`; } },
-  { has: "Mỗi lít dầu ăn cân nặng 0,92 kg. Hỏi 4,5 l dầu ăn", right: () => ev("0,92 × 4,5") },
+    assert.ok(eq(F(235 * 16, 1000), ev("2,35 × 1,6")) && k > 0 && k !== 3, "2,35 × 1,6 tách ba chữ số"); return `đếm ${k < 3 ? "thiếu" : "thừa"} chữ số ở phần thập phân của hai thừa số`; } },
+  { has: "Đường chạy quanh một công viên dài 1,16 km. Sáng nay, chú Hùng chạy được 2,5 vòng", right: () => ev("1,16 × 2,5") },
   /* Chia số thập phân */
   { has: "9,52 : 2,8 = ___", right: () => ev("9,52 : 2,8") },
   { has: "21 : 0,6 = ?", right: () => fmtDec(ev("21 : 0,6")) },
@@ -378,7 +378,7 @@ const CHECKS = [
   { has: "9,4 : 0,01 = ___", right: () => ev("9,4 : 0,01") },
   { has: "0,725 × 1 000 = ?", right: () => fmtDec(ev("0,725 × 1 000")) },
   { has: "Mỗi phép tính sau đúng hay sai?", right: (q) => q.o.map(dungPT) },
-  { has: "52,7 × ___ = 0,527", right: () => { const v = ev("0,527 : 52,7"); assert.ok(eq(mul(fr("52,7"), v), fr("0,527"))); return v; } },
+  { has: "Trong phép nhân 52,7 × ? = 0,527, thừa số còn thiếu", right: () => { const v = ev("0,527 : 52,7"); assert.ok(eq(mul(fr("52,7"), v), fr("0,527"))); return v; } },
   { has: "100 cái kẹp giấy như nhau cân nặng 58,5 g", right: () => ev("58,5 : 100") },
   { has: "Sắp xếp các phép tính sau theo thứ tự kết quả từ bé đến lớn", right: (q) => { q.o.forEach((e) => { assert.ok(e.startsWith("47,3 ")); assert.ok(q.x.includes(`${e} = ${fmtDec(ev(e))}`), "lời giải ghi kết quả của " + e); }); return xepKetQua(q); } },
   /* Hình tam giác */
@@ -409,7 +409,7 @@ const CHECKS = [
       const m = q.r.filter((o) => { const [a, b] = [...o], C = a === V ? b : b === V ? a : null; return C && thangHang(P[C], P[X], P[Y]) && vuong(vsub(P[V], P[C]), vsub(P[Y], P[X])) && coNet(svg, P[V], P[C]); });
       assert.equal(m.length, 1, l + ": đúng một ô là đường cao: " + m); return m[0]; }); } },
   { has: "Một tấm bìa hình tam giác có độ dài đáy 16 cm, chiều cao 9 cm", right: (q) => { const S = (a, h) => div(mul(F(a), F(h)), F(2)), s0 = S(16, 9);
-    assert.ok(/là 144 cm²/.test(q.o[0]) && /chiều cao lên gấp đôi, giữ nguyên đáy .* gấp đôi\.$/.test(q.o[1]) && /cả đáy và chiều cao lên gấp đôi .* gấp 4 lần\.$/.test(q.o[2]) && /chiều cao lên gấp đôi, giảm đáy còn một nửa .* không đổi\.$/.test(q.o[3]), "bốn ý như bảng tính");
+    assert.ok(/là 144 cm²/.test(q.o[0]) && /chiều cao lên gấp đôi, giữ nguyên đáy .* gấp đôi lúc đầu\.$/.test(q.o[1]) && /cả đáy và chiều cao lên gấp đôi .* bằng 4 lần lúc đầu\.$/.test(q.o[2]) && /chiều cao lên gấp đôi, giảm đáy còn một nửa .* không đổi\.$/.test(q.o[3]), "bốn ý như bảng tính");
     return [eq(s0, F(144)), eq(S(16, 18), mul(s0, F(2))), eq(S(32, 18), mul(s0, F(4))), eq(S(8, 18), s0)]; } },
   /* Hình thang */
   { has: "Tính diện tích hình thang ABCD (như hình vẽ).", right: (q) => {

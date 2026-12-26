@@ -306,7 +306,7 @@ const CHECKS = [
   { has: "Sắp xếp các số 128 409; 130 214; 128 940; 129 870 theo thứ tự từ lớn đến bé", right: (q) => { const s = dsSau(q, /các số (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => soTN(b) - soTN(a)); } },
   // Phiên BS4-5-hk1-toan-tv (ô ghi ở THEM); cách đọc thừa là của số 5 023 000
   { has: "Nối mỗi số với cách đọc số đó", right: (q) => { const k = q.l.map((s) => docN(soTN(s))); assert.equal(q.r[3], docN(5023000)); assert.ok(!k.includes(q.r[3]), "ô thừa là cách đọc của một số ở cột trái"); return k; } },
-  { has: "Một số tròn trăm, khi làm tròn đến hàng nghìn thì được 38 000", right: () => { const m = []; for (let n = 30000; n <= 50000; n += 100) if (lamTronTN(n, 1000) === 38000) m.push(n); assert.equal(m[0], 37500); return F(Math.max(...m)); } },
+  { has: "Tìm số tròn trăm lớn nhất mà khi làm tròn đến hàng nghìn thì được 38 000", right: () => { const m = []; for (let n = 30000; n <= 50000; n += 100) if (lamTronTN(n, 1000) === 38000) m.push(n); assert.equal(m[0], 37500); return F(Math.max(...m)); } },
   /* Ôn tập các phép tính với số tự nhiên */
   { has: "Giá trị của biểu thức 2 450 + 1 380 : 15 là", right: () => ev("2 450 + 1 380 : 15") },
   { has: "Tính bằng cách thuận tiện: 4 × 63 × 25", right: () => ev("4 × 63 × 25") },
@@ -320,9 +320,9 @@ const CHECKS = [
     return fmtDec(sub(F(600000), tra)) + " đồng"; } },
   { has: "Người ta xếp 1 345 quyển vở vào các thùng, mỗi thùng chứa được 30 quyển", right: () => { assert.ok(1345 % 30, "phép chia có dư"); return F(Math.floor(1345 / 30) + 1); } },
   // Phiên BS4-5-hk1-toan-tv
-  { has: "Dấu “=” ở mỗi dòng dưới đây đã đặt đúng chưa?", right: (q) => q.o.map(dungPT) },
+  { has: "Dựa vào tính chất của phép tính, cho biết mỗi ý sau đúng hay sai", right: (q) => q.o.map(dungPT) },
   // ô trái nhận ra bằng một cụm của đề, đáp số tính riêng; đúng một biểu thức ở cột phải có giá trị đó
-  { has: "Nối mỗi bài toán với biểu thức dùng để tính đáp số", right: (q) => { const DAP = { "đã bán 30 cái": 12 * 8 - 30, "nướng thêm 12 khay, mỗi khay 8 cái": 30 + 12 * 8, "mỗi hộp 30 cái bánh, lấy ra ở mỗi hộp 12 cái": 8 * 30 - 8 * 12 };
+  { has: "Nối mỗi bài toán với biểu thức dùng để tính đáp số", right: (q) => { const DAP = { "đã bán 30 cái": 12 * 8 - 30, "nướng thêm 12 khay, mỗi khay 8 cái": 30 + 12 * 8, "mỗi hộp 30 cái bánh, lấy ra từ mỗi hộp 12 cái": 8 * 30 - 8 * 12 };
     return q.l.map((l) => { const k = Object.keys(DAP).filter((x) => l.includes(x)); assert.equal(k.length, 1, "bài toán lạ: " + l); const m = q.r.filter((e) => eq(ev(e), F(DAP[k[0]]))); assert.equal(m.length, 1, "đúng một biểu thức cho bài: " + l); return m[0]; }); } },
   /* Ôn tập phân số */
   { has: "Trong các phân số 6/14; 9/21; 8/15; 12/18, phân số tối giản là", right: (q) => { cungLuaChon(q, dsSau(q, /các phân số (.+), phân số tối giản/)); return motLuaChon(q, toiGian); } },
@@ -411,7 +411,7 @@ const CHECKS = [
   { has: "Nối mỗi số đo với số đo bằng nó, tính theo ki-lô-gam", right: (q) => noiSoDo(q) },
   { has: "7 tấn 50 kg = ___ kg", right: () => doi("7 tấn 50 kg", "kg") },
   { has: "2 giờ 20 phút = 220 phút", right: (q) => { assert.ok(q.x.includes(`= ${2 * 60 + 20} phút`)); return 2 * 60 + 20 === 220; } },
-  { has: "Bốn chai chứa lượng nước như sau", right: (q) => { const L = [...q.q.matchAll(/chai ([A-D]) (\d+\/\d+|\d[\d ]*) (ml|l)/g)].map((m) => ["Chai " + m[1], mul(fr(m[2]), DV[m[3]])]); assert.equal(L.length, 4); assert.equal(new Set(L.map((x) => str(x[1]))).size, 4);
+  { has: "Bốn chai chứa lượng nước như sau", right: (q) => { const L = [...q.q.matchAll(/^Chai ([A-D]): (\d+\/\d+|\d[\d ]*) (ml|l)$/gm)].map((m) => ["Chai " + m[1], mul(fr(m[2]), DV[m[3]])]); assert.equal(L.length, 4); assert.equal(new Set(L.map((x) => str(x[1]))).size, 4);
     return L.sort((a, b) => cmp(a[1], b[1])).map((x) => x[0]); } },
   // đúng một góc vuông, có kí hiệu góc vuông (đường gấp khúc ba điểm); hai cạnh vuông góc với nhau là hai cạnh của góc đó
   { has: "Hình tứ giác MNPQ dưới đây có một góc vuông", right: (q) => {
