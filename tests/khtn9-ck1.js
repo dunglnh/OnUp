@@ -18,6 +18,13 @@
 // đáp án bằng chữ in ra với DO_LO=1 để xem tay, đã xem ghi ở DA_XEM). Có sách ở ../OnUp-Book (repo riêng tư) thì so mọi trường chữ với
 // chữ OCR của mọi cuốn sau khi bỏ dấu, gộp nguyên âm (không chuỗi 8 từ nào trùng; DO_SACH=1 in chuỗi 6 từ) và với câu của mọi kho khác
 // (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 5 từ).
+// Phiên BS9-hk1-khtn-a thêm câu riêng (sau 25 câu riêng cũ, vẫn chia đúng ma trận) để bảy chủ đề Bài 6–10, 39–41 có từ 10 câu chấm tự
+// động cho đề “Ôn chủ đề”: câu mới đúng ô ở THEM, câu nào cũng ở ô có rút câu; kiểu Đ/S của câu mới khác nhau và khác câu cùng chủ đề;
+// dò lộ xét thêm mọi cặp cùng chủ đề có câu mới. Hình đọc lại thêm: ba tia tới mặt phân cách (tia nào có góc khúc xạ 90°, tia nào phản xạ
+// toàn phần), góc tới và góc phản xạ, ba góc của mặt cắt lăng kính, tia ló qua thấu kính phân kì (đường kéo dài đi qua F), hai tia song
+// song gặp nhau ở tiêu điểm của thấu kính hội tụ, các mũi tên được đề nghị là ảnh của vật trên lưới, mạch khuôn và mRNA, đoạn gene trước và
+// sau đột biến. Tính lại thêm: số bội giác, ảnh của máy ảnh, tiêu cự từ hai khoảng cách, sơ đồ theo tỉ lệ, số phân tử DNA sau nhiều lần sao
+// chép, số nucleotide từng loại sau một lần tái bản, mạch khuôn từ mRNA, số amino acid, bộ ba đối mã, chuỗi amino acid khi đổi codon.
 // Chạy: node tests/khtn9-ck1.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -37,7 +44,9 @@ assert.deepEqual(BANKS.filter((b) => /^khtn9-ck1-/.test(b.id)).map((b) => b.id).
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.own);
 [S.de1, S.de2].forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
 assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câu riêng + câu của hai đề cố định");
-assert.equal(mine.length, pool.n, "câu riêng chia đúng ma trận nên có đúng n câu");
+// 25 câu riêng đầu (Phiên N9-ck1-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS9-hk1-khtn-a thêm (bảng THEM ở phần ma trận)
+const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n), laMoi = new Set(moi);
+const cauCua = (id) => (id === S.own ? cu : kho.filter((q) => q.src === id));
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 
 /* ---------- số ---------- */
@@ -148,7 +157,109 @@ const docLuoi = (svg) => {
   assert.ok(chu("O").length === 1 && Math.abs(+chu("O")[0].x - xO) < 10 && chu("B").length === 1 && dist([+chu("B")[0].x, +chu("B")[0].y], B) < 10, "chữ O, B ghi cạnh điểm");
   assert.ok(Math.sign(xF - xO) === -Math.sign(xA - xO), "F (tiêu điểm của chùm tia ló) ở phía bên kia thấu kính so với vật");
   const bia = Math.sign(xF - xO) > 0 ? doc[doc.length - 1] : doc[0];
-  return { d: Math.abs(xA - xO) / px, f: Math.abs(xF - xO) / px, h: (yT - B[1]) / px, ben: Math.abs(bia - xO) / px, duoi: (ngang[ngang.length - 1] - yT) / px };
+  return { d: Math.abs(xA - xO) / px, f: Math.abs(xF - xO) / px, h: (yT - B[1]) / px, ben: Math.abs(bia - xO) / px, duoi: (ngang[ngang.length - 1] - yT) / px, px, xO, yT, chieu: Math.sign(xF - xO) };
+};
+/* Các mũi tên màu bad trên lưới của docLuoi, được đề nghị là ảnh của AB: gốc trên trục chính, ngọn ở một nút lưới bên kia thấu kính, số “(k)”
+   ghi cạnh ngọn. Trả về số, khoảng cách tới thấu kính và độ cao (ô; âm: phía dưới trục chính). */
+const docMuiTen = (svg, L) => {
+  const than = tags(svg, "line").filter((l) => l.stroke === "bad").map(ends), ngon = tags(svg, "polygon").filter((p) => p.fill === "bad").map((p) => pts(p.points)[0]);
+  assert.equal(ngon.length, than.length, "mỗi mũi tên một ngọn");
+  return than.map(([a]) => {
+    const g = ngon.filter((p) => close(p[0], a[0])), c = ((a[0] - L.xO) / L.px) * L.chieu; assert.ok(g.length === 1 && close(a[1], L.yT) && Number.isInteger(tron(c, 6)) && c > 0, "mũi tên dựng từ trục chính, ở bên kia thấu kính");
+    const k = (L.yT - g[0][1]) / L.px; assert.ok(Number.isInteger(tron(k, 6)) && k !== 0, "ngọn mũi tên ở một nút lưới");
+    const nhan = texts(svg).filter((t) => /^\(\d\)$/.test(t.t) && dist([+t.x, +t.y - 5], g[0]) < 16); assert.equal(nhan.length, 1, "mỗi mũi tên ghi một số ở cạnh ngọn");
+    return { so: nhan[0].t, c, k };
+  });
+};
+/* Mặt phân cách nằm ngang (ink, nét 2), môi trường phía dưới tô acc-soft; các tia màu bad, mỗi tia một mũi tên chỉ chiều truyền; pháp tuyến là
+   các đường nét đứt thẳng đứng. */
+const docMat = (svg) => {
+  const mat = tags(svg, "line").filter((l) => l.stroke === "ink" && l.y1 === l.y2 && l["stroke-width"] === "2"); assert.equal(mat.length, 1, "đúng một mặt phân cách nằm ngang");
+  const yM = num(mat[0], "y1"), tia = tags(svg, "line").filter((l) => l.stroke === "bad").map(ends), dau = tags(svg, "polygon").filter((p) => p.fill === "bad").map((p) => pts(p.points));
+  assert.equal(dau.length, tia.length, "mỗi tia một mũi tên");
+  tia.forEach(([a, b]) => assert.equal(dau.filter((d) => chiTheo(d, a, b) && dist(d[0], a) < dist(a, b) && dist(d[0], b) < dist(a, b)).length, 1, "mũi tên chỉ theo chiều truyền của tia"));
+  const nen = tags(svg, "rect").filter((x) => x.fill === "acc-soft"); assert.ok(nen.length === 1 && close(num(nen[0], "y"), yM), "môi trường phía dưới tô màu, bắt đầu từ mặt phân cách");
+  const phap = tags(svg, "line").filter((l) => l["stroke-dasharray"]); assert.ok(phap.every((l) => l.x1 === l.x2 && num(l, "y1") < yM && num(l, "y2") > yM), "pháp tuyến thẳng đứng, cắt mặt phân cách");
+  return { yM, tia, phap: phap.map((l) => num(l, "x1")) };
+};
+const chuGan = (svg, p, re, xa) => { const t = texts(svg).filter((x) => re.test(x.t) && dist([+x.x, +x.y - 5], p) < xa); assert.equal(t.length, 1, "đúng một chữ " + re + " cạnh điểm " + p.map((v) => v.toFixed(0))); return t[0].t; };
+/* Ba tia cùng xuất phát từ S ở phía dưới, tới mặt phân cách tại các điểm có tên; mỗi tia có đường đi tiếp: ló lên trên, đi sát mặt phân cách
+   hoặc quay xuống. Trả về tên điểm, góc tới, góc của tia đi tiếp với pháp tuyến. */
+const docBaTia = (svg) => {
+  const { yM, tia, phap } = docMat(svg), toi = tia.filter(([a, b]) => a[1] > yM + 1 && close(b[1], yM, 0.05)), goc = toi[0][0];
+  assert.ok(toi.length === 3 && tia.length === 6 && toi.every(([a]) => same(a, goc)) && chuGan(svg, goc, /^[A-Z]$/, 22) === "S", "ba tia tới cùng xuất phát từ S, mỗi tia một đường đi tiếp");
+  return toi.map(([a, b]) => {
+    const tiep = tia.filter(([c]) => same(c, b)); assert.ok(tiep.length === 1 && phap.some((x) => close(x, b[0], 0.05)), "mỗi điểm tới có pháp tuyến và một tia đi tiếp");
+    const d = tiep[0][1]; return { ten: chuGan(svg, b, /^[A-Z]$/, 16), i: gocVoi(huong(a, b), [0, 1]), g: gocVoi(huong(b, d), [0, 1]), loai: close(d[1], yM, 0.05) ? "sát" : d[1] < yM ? "ló" : "quay lại" };
+  });
+};
+/* Phản xạ tại I: SI đi lên tới I, IR quay xuống, pháp tuyến qua I; mỗi bên một cung tròn tâm I từ pháp tuyến tới tia, số đo ghi ở cung bên SI,
+   dấu “?” ở cung bên IR. Trả về góc tới, góc phản xạ, số đo ghi. */
+const docPhanXa = (svg) => {
+  const { yM, tia, phap } = docMat(svg), I = [phap[0], yM], den = tia.filter(([, b]) => same(b, I)), di = tia.filter(([a]) => same(a, I));
+  assert.ok(phap.length === 1 && tia.length === 2 && den.length === 1 && di.length === 1 && den[0][0][1] > yM && di[0][1][1] > yM, "một tia tới I, một tia từ I quay lại cùng môi trường");
+  const [So, R] = [den[0][0], di[0][1]]; assert.ok(chuGan(svg, So, /^[A-Z]$/, 18) === "S" && chuGan(svg, R, /^[A-Z]$/, 18) === "R" && chuGan(svg, I, /^[A-Z]$/, 18) === "I", "chữ S, I, R cạnh điểm");
+  const cung = tags(svg, "polyline").map((c) => pts(c.points)); assert.equal(cung.length, 2, "hai cung");
+  const nhan = (tiaU) => { const c = cung.filter((ps) => { const u = [huong(I, ps[0]), huong(I, ps[ps.length - 1])]; return u.some((v) => Math.abs(v[0]) < 0.02 && v[1] > 0) && u.some((v) => Math.abs(cheo(v, tiaU)) < 0.02 && v[0] * tiaU[0] > 0); });
+    assert.equal(c.length, 1, "cung từ pháp tuyến tới tia"); const giua = c[0][Math.floor(c[0].length / 2)]; return chuGan(svg, [I[0] + (giua[0] - I[0]) * 1.5, I[1] + (giua[1] - I[1]) * 1.5], /^(\d+°|\?)$/, 12); };
+  assert.equal(nhan(huong(I, R)), "?", "góc cần tìm ghi dấu hỏi");
+  return { i: gocVoi(huong(I, So), [0, 1]), r: gocVoi(huong(I, R), [0, 1]), so: parseInt(nhan(huong(I, So)), 10), khacBen: (So[0] - I[0]) * (R[0] - I[0]) < 0 };
+};
+/* Mặt cắt lăng kính: tam giác tô acc-soft, tên đỉnh ở ngoài, số đo mỗi góc ghi phía trong gần đỉnh, khớp góc vẽ. Trả về số đo theo tên đỉnh. */
+const docMatCat = (svg) => {
+  const lk = tags(svg, "polygon").filter((p) => p.fill === "acc-soft").map((p) => pts(p.points)); assert.ok(lk.length === 1 && lk[0].length === 3, "một tam giác");
+  const P = lk[0], tam = [0, 1].map((k) => (P[0][k] + P[1][k] + P[2][k]) / 3), ra = {};
+  P.forEach((p, i) => { const [a, b] = P.filter((_, j) => j !== i), u = huong(p, a), v = huong(p, b), ve = Math.acos(u[0] * v[0] + u[1] * v[1]) / RAD;
+    const so = texts(svg).filter((t) => /^\d+°$/.test(t.t)).reduce((x, t) => (dist([+t.x, +t.y - 5], p) < dist([+x.x, +x.y - 5], p) ? t : x)), q = [+so.x, +so.y - 5];
+    assert.ok(dist(q, tam) < dist(p, tam) && Math.abs(parseInt(so.t, 10) - ve) < 0.6, "số đo ghi trong hình (" + so.t + ") bằng góc vẽ (" + ve.toFixed(2) + "°)");
+    ra[chuGan(svg, p, /^[A-Z]$/, 20)] = parseInt(so.t, 10); });
+  assert.equal(Object.values(ra).reduce((x, y) => x + y, 0), 180, "ba góc có tổng 180°"); return ra;
+};
+/* Thấu kính phân kì: trục chính (ink 1,5) nằm ngang, thấu kính (ink 2,5) thẳng đứng, mỗi đầu có hai nét chụm vào đầu thấu kính và mở ra ngoài; F
+   là chấm trên trục chính, cùng phía với tia tới; tia tới song song với trục chính, gặp thấu kính tại I; các tia từ I đi tiếp có tên ở cuối;
+   nét đứt từ I về trục chính là đường kéo dài. Trả về tên, hoành độ chỗ đường kéo dài cắt trục chính (null: song song), hoành độ F. */
+const docPhanKi = (svg) => {
+  const L = tags(svg, "line"), truc = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "1.5" && l.y1 === l.y2), tk = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "2.5" && l.x1 === l.x2);
+  assert.ok(truc.length === 1 && tk.length === 1, "một trục chính, một thấu kính"); const yT = num(truc[0], "y1"), xO = num(tk[0], "x1"), [y1, y2] = [num(tk[0], "y1"), num(tk[0], "y2")].sort((a, b) => a - b);
+  const net = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "2.5" && l.x1 !== l.x2).map(ends);
+  assert.ok(net.length === 4 && net.every(([a, b]) => (same(b, [xO, y1]) && a[1] < y1) || (same(b, [xO, y2]) && a[1] > y2)), "kí hiệu thấu kính phân kì: hai đầu mở ra ngoài");
+  const F = tags(svg, "circle").map((c) => [num(c, "cx"), num(c, "cy")]); assert.ok(F.length === 1 && close(F[0][1], yT) && chuGan(svg, [F[0][0], yT + 15], /^[A-Z]$/, 10) === "F", "F trên trục chính");
+  const tia = L.filter((l) => l.stroke === "bad" && !l["stroke-dasharray"]).map(ends), toi = tia.filter(([a, b]) => close(b[0], xO, 0.05) && a[1] === b[1]); assert.equal(toi.length, 1, "một tia tới song song với trục chính");
+  const I = toi[0][1], di = tia.filter(([a]) => same(a, I)), dut = L.filter((l) => l["stroke-dasharray"]).map(ends);
+  assert.ok(di.length === tia.length - 1 && (F[0][0] - xO) * (toi[0][0][0] - xO) > 0, "các tia còn lại đi từ I; F cùng phía với tia tới");
+  const ra = di.map(([a, b]) => { const u = huong(a, b), x = Math.abs(u[1]) < 1e-3 ? null : I[0] + ((yT - I[1]) / u[1]) * u[0];
+    if (x !== null) assert.equal(dut.filter(([c, d]) => same(c, I) && close(d[1], yT, 0.05) && Math.abs(d[0] - x) < 1).length, 1, "nét đứt là đường kéo dài của tia");
+    return { ten: chuGan(svg, b, /^[A-Z]$/, 16), x }; });
+  assert.equal(dut.length, ra.filter((t) => t.x !== null).length, "không có nét đứt thừa"); return { ra, xF: F[0][0], xO };
+};
+/* Hai tia song song với trục chính qua thấu kính hội tụ trên lưới ô vuông, gặp nhau trên trục chính. Trả về số ô từ thấu kính tới chỗ gặp nhau;
+   hình không được ghi chữ F. */
+const docGapNhau = (svg) => {
+  const L = tags(svg, "line"), doc = L.filter((l) => l.stroke === "line" && l.x1 === l.x2).map((l) => num(l, "x1")).sort((a, b) => a - b), px = doc[1] - doc[0];
+  const truc = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "1.5" && l.y1 === l.y2), tk = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "2.5" && l.x1 === l.x2); assert.ok(truc.length === 1 && tk.length === 1, "một trục chính, một thấu kính");
+  const yT = num(truc[0], "y1"), xO = num(tk[0], "x1"), dau = tags(svg, "polygon").filter((p) => p.fill === "ink").map((p) => pts(p.points));
+  assert.ok(doc.includes(xO) && dau.length === 2 && dau.every(([n, b1, b2]) => close(n[0], xO) && Math.abs(n[1] - yT) > Math.abs((b1[1] + b2[1]) / 2 - yT)), "kí hiệu thấu kính hội tụ, nằm trên đường lưới");
+  const tia = L.filter((l) => l.stroke === "bad").map(ends), vao = tia.filter(([a, b]) => a[1] === b[1] && close(b[0], xO)), ra = vao.map(([, b]) => tia.filter(([c]) => same(c, b))[0]);
+  assert.ok(vao.length === 2 && tia.length === 4 && ra.every(Boolean) && close(vao[0][0][1] + vao[1][0][1], 2 * yT), "hai tia vào song song, đối xứng qua trục chính, mỗi tia một tia ló");
+  const x = ra.map(([a, b]) => a[0] + ((yT - a[1]) * (b[0] - a[0])) / (b[1] - a[1])), k = (x[0] - xO) / px;
+  assert.ok(Math.abs(x[0] - x[1]) < 0.3 && Math.abs(k - Math.round(k)) < 0.03 && !texts(svg).some((t) => t.t === "F"), "hai tia ló cắt trục chính ở cùng một nút lưới; hình không ghi F"); return Math.round(k);
+};
+/* Hai hàng chữ: mạch khuôn (3' → 5') ở hàng trên, mRNA (5' → 3') ở hàng dưới, chỗ chưa có nucleotide ghi “(1)”, “(2)”…; vạch dọc nối các cặp đã
+   ghép. Trả về cặp chữ của từng cột. */
+const docHang = (svg, y0, y1) => texts(svg).filter((t) => +t.y > y0 && +t.y < y1 && /^([ATGCU]|\(\d\))$/.test(t.t)).sort((a, b) => a.x - b.x);
+const docPhienMa = (svg) => {
+  const o = tags(svg, "rect").sort((a, b) => num(a, "y") - num(b, "y")); assert.equal(o.length, 2, "hai hàng");
+  const [tr, du] = o.map((x) => docHang(svg, num(x, "y"), num(x, "y") + num(x, "height"))); assert.ok(tr.length === du.length && tr.every((t, i) => t.x === du[i].x), "hai hàng thẳng cột");
+  const dauMut = (x) => texts(svg).filter((t) => /^[35]'$/.test(t.t) && +t.y > num(x, "y") && +t.y < num(x, "y") + num(x, "height")).sort((a, b) => a.x - b.x).map((t) => t.t).join("");
+  assert.ok(dauMut(o[0]) === "3'5'" && dauMut(o[1]) === "5'3'", "hai mạch ngược chiều"); const vach = tags(svg, "line").map((l) => l.x1);
+  return tr.map((t, i) => { const trong = /^\(/.test(du[i].t); assert.equal(vach.includes(t.x), !trong, "vạch nối chỉ ở cặp đã ghép"); return [t.t, du[i].t]; });
+};
+/* Hai đoạn gene, mỗi đoạn hai mạch (hai hàng chữ thẳng cột, ghép bổ sung), đoạn trên là gene ban đầu. Trả về mạch trên của từng đoạn. */
+const docHaiDoan = (svg) => {
+  const o = tags(svg, "rect").sort((a, b) => num(a, "y") - num(b, "y")); assert.equal(o.length, 4, "bốn hàng"); const BS = { A: "T", T: "A", G: "C", C: "G" };
+  const H = o.map((x) => docHang(svg, num(x, "y"), num(x, "y") + num(x, "height"))), ten = texts(svg).filter((t) => /^Gene /.test(t.t)).sort((a, b) => a.y - b.y).map((t) => t.t);
+  assert.deepEqual(ten, ["Gene ban đầu", "Gene đột biến"]); [0, 2].forEach((k) => assert.ok(H[k].length === H[k + 1].length && H[k].every((t, i) => t.x === H[k + 1][i].x && BS[t.t] === H[k + 1][i].t), "hai mạch ghép bổ sung"));
+  return [H[0], H[2]].map((h) => h.map((t) => t.t).join(""));
 };
 /* Ảnh thật qua thấu kính hội tụ (vật ngoài khoảng tiêu cự): hai cặp tam giác đồng dạng như sách (Bài 10): A'B'/AB = OA'/OA và
    A'B'/OI = FA'/OF với OI = AB, nên OA'/d = (OA' − f)/f. Ảnh ảo (vật trong khoảng tiêu cự): OA'/d = (OA' + f)/f. */
@@ -230,7 +341,7 @@ const ntDe = (q) => { const m = /\(Cho ([^)]*)\)/.exec(q.q); assert.ok(m, "đề
 /* ---------- sinh học: bảng mã di truyền chuẩn ---------- */
 const BASE = "UCAG", AA = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
 const MA = {}; [...BASE].forEach((a, i) => [...BASE].forEach((b, j) => [...BASE].forEach((c, k) => (MA[a + b + c] = AA[16 * i + 4 * j + k]))));
-const TEN_AA = { M: ["methionine", "Met"], W: ["tryptophan", "Trp"], A: ["alanine", "Ala"], G: ["glycine", "Gly"], F: ["phenylalanine", "Phe"], L: ["leucine", "Leu"], S: ["serine", "Ser"], K: ["lysine", "Lys"], V: ["valine", "Val"] };
+const TEN_AA = { H: ["histidine", "His"], N: ["asparagine", "Asn"], E: ["glutamic acid", "Glu"], M: ["methionine", "Met"], W: ["tryptophan", "Trp"], A: ["alanine", "Ala"], G: ["glycine", "Gly"], F: ["phenylalanine", "Phe"], L: ["leucine", "Leu"], S: ["serine", "Ser"], K: ["lysine", "Lys"], V: ["valine", "Val"] };
 const BO_SUNG = { A: "T", T: "A", G: "C", C: "G" }, PHIEN_MA = { A: "U", T: "A", G: "C", C: "G" };
 const chuoiNu = (s) => s.split(/[–-]/).filter((x) => /^[ATGCU]$/.test(x));
 
@@ -373,7 +484,92 @@ const CHECKS = [
     assert.ok(nu && /^Phân tử mRNA trực tiếp vận chuyển amino acid/.test(d), "thứ tự các ý"); coX(q, `${nu} : 3 = ${cd} codon`);
     const [, cb] = /^Codon ([AUGC]{3}) quy định một loại amino acid/.exec(b) || [];
     const ala = Object.keys(MA).filter((k) => MA[k] === "A"); coX(q, ala.join(", ") + " đều quy định alanine");
-    return [Object.keys(MA).every((k) => k.length === 3) && nu % 3 === 0 && nu / 3 === +cd, MA[cb] !== "*", Object.values(soCodon).every((k) => k === 1), false]; } }
+    return [Object.keys(MA).every((k) => k.length === 3) && nu % 3 === 0 && nu / 3 === +cd, MA[cb] !== "*", Object.values(soCodon).every((k) => k === 1), false]; } },
+  /* ----- Phiên BS9-hk1-khtn-a (câu riêng thêm sau 25 câu riêng cũ): quang học ----- */
+  { id: "own", has: "Tia nào có góc tới đúng bằng góc tới hạn", right: (q) => {
+    const T = docBaTia(q.svg), [lo, sat, lai] = ["ló", "sát", "quay lại"].map((k) => { const v = T.filter((t) => t.loai === k); assert.equal(v.length, 1, "đúng một tia " + k); return v[0]; });
+    const n = Math.sin(lo.g * RAD) / Math.sin(lo.i * RAD), th = Math.asin(1 / n) / RAD; // n₁/n₂ từ tia ló; góc tới hạn
+    assert.ok(n > 1.2 && lo.i < th && Math.abs(sat.i - th) < 0.5 && lai.i > th + 5 && Math.abs(lai.g - lai.i) < 0.5, "góc tới hạn " + th.toFixed(1) + "°, tia sát mặt phân cách có góc tới " + sat.i.toFixed(1) + "°");
+    coX(q, `đó là tia S${sat.ten}`, `Ở ${lo.ten}, tia khúc xạ còn chếch lên trên`, `ở ${lai.ten}, tia sáng quay trở lại môi trường (1)`); return "Tia S" + sat.ten; } },
+  { id: "own", has: "bị phản xạ toàn phần thành tia IR", right: (q) => {
+    const h = docPhanXa(q.svg); assert.ok(h.khacBen && Math.abs(h.i - h.so) < 0.5 && Math.abs(h.r - h.i) < 0.5, "số đo ghi khớp góc vẽ, góc phản xạ bằng góc tới"); coX(q, `là ${h.so}°`, `Góc ${90 - h.so}° là góc giữa IR và mặt phân cách`); return h.so; } },
+  { id: "own", has: "Góc chiết quang của lăng kính này", right: (q) => {
+    const g = docMatCat(q.svg), [, m1, m2] = /đi vào ở mặt ([A-C]{2}) và ló ra ở mặt ([A-C]{2})/.exec(q.q), dinh = [...m1].filter((c) => m2.includes(c)); assert.equal(dinh.length, 1, "hai mặt bên có chung một đỉnh");
+    coX(q, `góc ${dinh[0]}, bằng ${g[dinh[0]]}°`); assert.equal(new Set(Object.values(g)).size, 3, "ba góc khác nhau"); return g[dinh[0]]; } },
+  { id: "own", has: "Tia ló là tia nào", right: (q) => {
+    const h = docPhanKi(q.svg), dung = h.ra.filter((t) => t.x !== null && Math.abs(t.x - h.xF) < 1); assert.equal(dung.length, 1, "đúng một tia có đường kéo dài đi qua F");
+    assert.deepEqual(q.o.slice().sort(), h.ra.map((t) => "Tia I" + t.ten).concat("Không tia nào").sort(), "lựa chọn là các tia trong hình"); return "Tia I" + dung[0].ten; } },
+  { id: "own", has: "Tiêu cự của thấu kính này bằng bao nhiêu", right: (q) => {
+    const k = docGapNhau(q.svg), [c] = so(q, /Cạnh mỗi ô vuông ứng với (\d+) cm/); coX(q, `dài ${k} ô`, `${k} · ${c} = ${k * c} (cm)`); return k * c; } },
+  { id: "own", has: "Kính lúp A có ghi", right: (q) => {
+    const [gA, fB] = so(q, /Kính lúp A có ghi (\d+)x trên khung, kính lúp B có tiêu cự (\d+) cm/), gB = 25 / fB, fA = 25 / gA; coX(q, `G = 25 : ${fB} = ${gB}`, `loại ${gB}x, lớn hơn ${gA}x`, `25 : ${gA} = ${vn(fA)} (cm)`);
+    assert.ok(gB > gA && fA > fB, "kính có tiêu cự ngắn hơn có số bội giác lớn hơn"); return "Kính B, vì số bội giác của nó lớn hơn"; } },
+  { id: "own", has: "Ảnh của toà tháp trên cảm biến cao bao nhiêu", right: (q) => {
+    const [h, d, da] = so(q, /toà tháp cao (\d+) m .* đặt cách chân tháp (\d+) m\. .* cách vật kính \(một thấu kính hội tụ\) (\d+) cm/), ha = (h * 100 * da) / (d * 100); coX(q, `${vn(h * 100)} · ${da} : ${vn(d * 100)} = ${vn(ha)} (cm)`);
+    assert.ok(ha <= 3.6, "ảnh nằm vừa trong cảm biến của máy ảnh"); return ha; } },
+  { id: "own", has: "Một ngọn nến đặt cách thấu kính hội tụ", right: (q) => {
+    // OA : OA' = AB : A'B' = k; FO : FA' = k nên OA' = (k + 1) · FA' và FO = k · FA'
+    const [d, da] = so(q, /cách thấu kính hội tụ (\d+) cm .* cách thấu kính (\d+) cm/), k = d / da, fa = da / (k + 1), f = k * fa; assert.ok(Number.isInteger(k) && close(anh(d, f, 1).da, da), "ảnh của vật với tiêu cự tìm được đúng ở màn chắn");
+    coX(q, `${d} : ${da} = ${k}`, `FO = ${k} · FA'`, `OA' = ${k + 1} · FA'`, `FA' = ${da} : ${k + 1} = ${fa} (cm)`, `FO = ${k} · ${fa} = ${f} (cm)`); return f; } },
+  { id: "own", has: "Gọi A'B' là ảnh của vật sáng AB qua thấu kính này", right: (q) => {
+    // tính theo ô rồi mới đổi ra cm
+    const L = docLuoi(q.svg), [c] = so(q, /mỗi ô vuông có cạnh ứng với (\d+) cm/), a = anh(L.d, L.f, L.h), [s1, s2, s3, s4] = q.o;
+    assert.ok(a.that && a.da <= L.ben && a.ha <= L.duoi && L.chieu > 0, "ảnh thật nằm trong lưới, ở bên phải thấu kính"); const [x] = so({ q: s1 }, /cách vật AB (\d+) cm/), [y] = so({ q: s2 }, /màn chắn ở bên phải thấu kính, cách thấu kính (\d+) cm/), [z] = so({ q: s4 }, /ra xa thấu kính thêm (\d+) ô/);
+    assert.ok(/cao gấp rưỡi vật AB/.test(s3) && /ảnh thật của vật cao hơn trước/.test(s4), "thứ tự các ý"); const xa = anh(L.d + z, L.f, L.h); assert.ok(close(x, (a.da - L.d) * c) && close(xa.ha, L.h), "ý a sai kiểu lấy hiệu hai khoảng cách; ý d: ảnh cao bằng vật");
+    coX(q, `OA = ${L.d}, OF = ${L.f}, AB = ${L.h}`, `OA' : ${L.d} = (OA' − ${L.f}) : ${L.f}`, `OA' = ${vn(a.da)} ô = ${vn(a.da * c)} cm`, `${L.h} · ${vn(a.da)} : ${L.d} = ${vn(a.ha)} (ô)`, `${L.d} + ${vn(a.da)} = ${vn(L.d + a.da)} (ô), tức là ${vn((L.d + a.da) * c)} cm`, `cách thấu kính ${L.d + z} ô, tính tương tự thì ảnh chỉ còn cao bằng vật`);
+    return [close(x, (L.d + a.da) * c), close(y, a.da * c), close(a.ha, 1.5 * L.h), xa.ha > a.ha]; } },
+  { id: "own", has: "Bạn Hân cầm kính lúp", right: (q) => {
+    const [f, d] = so(q, /tiêu cự (\d+) cm, đặt cách trang sách (\d+) cm/); assert.ok(d > f && anh(d, f, 1).that && !anh(f - 1, f, 1).that && anh(f - 1, f, 1).ha > 1, "ngoài tiêu cự: ảnh thật, lộn ngược; trong tiêu cự: ảnh ảo, lớn hơn vật");
+    return `đưa kính lại gần, cách trang sách chưa tới ${f} cm`; } },
+  { id: "own", has: "Bạn Nam vẽ sơ đồ tạo ảnh trên giấy kẻ ô", right: (q) => {
+    const [h, d, f, t] = so(q, /vật sáng cao (\d+) cm đặt cách thấu kính hội tụ (\d+) cm; thấu kính có tiêu cự (\d+) cm\. .* mỗi cạnh ô ứng với (\d+) cm\./), o = [h, d, f].map((x) => x / t), a = anh(o[1], o[2], o[0]), ten = (c, k) => `Cách ${c} ô, cao ${k} ô`;
+    assert.ok(o.concat(a.da, a.ha).every(Number.isInteger) && a.that, "các đoạn dài đúng một số ô"); coX(q, `vật cao ${o[0]} ô, cách thấu kính ${o[1]} ô, tiêu điểm chính F cách quang tâm O ${o[2]} ô`, `cách thấu kính ${a.da} ô, cách trục chính ${a.ha} ô`, `sát F (cách ${o[2]} ô)`);
+    assert.deepEqual(q.o.slice(1).sort(), [ten(o[2], a.ha), ten(a.da, o[0]), ten(o[1], o[0])].sort(), "lựa chọn sai: ảnh ở F, ảnh cao bằng vật, cách và cao như vật"); return ten(a.da, a.ha); } },
+  { id: "own", has: "Mũi tên nào ở bên phải thấu kính là ảnh của AB", right: (q) => {
+    const L = docLuoi(q.svg), a = anh(L.d, L.f, L.h), M = docMuiTen(q.svg, L), dung = M.filter((m) => close(m.c, a.da) && close(m.k, -a.ha)); assert.ok(L.chieu > 0 && a.that && dung.length === 1, "đúng một mũi tên trùng ảnh");
+    // mũi tên trên tia qua O: k = −h·c/d; trên tia qua F: k = h − h·c/f
+    const quaO = M.filter((m) => m !== dung[0] && close(m.k, (-L.h * m.c) / L.d)), quaF = M.filter((m) => m !== dung[0] && close(m.k, L.h - (L.h * m.c) / L.f)); assert.ok(quaO.length === 1 && quaF.length === 1, "hai mũi tên sai nằm trên một trong hai tia");
+    coX(q, `cách thấu kính ${a.da} ô, dưới trục chính ${a.ha} ô`, `mũi tên ${dung[0].so}`, `mũi tên ${quaO[0].so} chỉ nằm trên tia qua O`, `mũi tên ${quaF[0].so} chỉ nằm trên tia qua F`);
+    assert.deepEqual(q.o.slice().sort(), M.map((m) => "Mũi tên " + m.so).sort(), "lựa chọn là các mũi tên trong hình"); return "Mũi tên " + dung[0].so; } },
+  /* ----- di truyền ----- */
+  { id: "own", has: "Trong máy PCR", right: (q) => { const [k] = so(q, /sau (\d+) chu kì có tất cả/); assert.ok(/được sao chép thành hai/.test(q.q)); coX(q, `phải nhân 2 ${["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"][k]} lần: 2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[k]} = ${2 ** k} (phân tử)`); return 2 ** k; } },
+  { id: "own", has: "Số nucleotide loại U của đoạn mRNA", right: (q) => {
+    const [A, T] = so(q, /Mạch khuôn của một đoạn gene có (\d+) nucleotide loại A, (\d+) loại T, (\d+) loại G và (\d+) loại C/); assert.equal(PHIEN_MA.A, "U"); coX(q, `cũng có ${A} nucleotide loại U`, `Số ${T} (loại T của mạch khuôn)`); return A; } },
+  { id: "own", has: "Số nucleotide loại G của cả hai đoạn DNA tạo thành cộng lại", right: (q) => {
+    const [L, l, pA] = so(q, /dài ([\d ]+) Å; mỗi cặp nucleotide dài ([\d,]+) Å và (\d+)% số nucleotide của đoạn là loại A\. Đoạn này tái bản một lần\./), cap = L / l, pG = (100 - 2 * pA) / 2, G = (2 * cap * pG) / 100;
+    assert.ok(close(cap, Math.round(cap)) && close(G, Math.round(G)), "số cặp, số nucleotide là số nguyên"); coX(q, `${vn(L)} : ${vn(l)} = ${vn(cap)} cặp`, `(100% − 2 · ${pA}%) : 2 = ${pG}%, tức là ${vn(G)} nucleotide`, `2 · ${vn(G)} = ${vn(2 * G)} nucleotide loại G`); return Math.round(2 * G); } },
+  { id: "own", has: "Người ta đánh dấu cả hai mạch của một phân tử DNA", right: (q) => {
+    // mỗi lần tái bản, mỗi mạch cũ làm khuôn cho một mạch mới (không đánh dấu); "*" là mạch được đánh dấu
+    let ds = [["*a", "*b"]]; for (let k = 0; k < 2; k++) ds = ds.flatMap(([x, y]) => [[x, "mới"], ["mới", y]]); assert.ok(/tái bản hai lần liên tiếp/.test(q.q));
+    const co = ds.filter((d) => d.some((m) => m[0] === "*")).length, [n] = so({ q: q.o[0] }, /có (\d+) phân tử DNA/), [m] = so({ q: q.o[3] }, /Có (\d+) mạch hoàn toàn mới/);
+    assert.ok(/^Sau lần tái bản thứ hai, phân tử DNA nào cũng có một mạch được đánh dấu\.$/.test(q.o[1]) && /nằm ở hai phân tử DNA khác nhau/.test(q.o[2]), "thứ tự các ý"); coX(q, `chỉ ${co} trong ${ds.length} phân tử có mạch được đánh dấu`, `${2 * ds.length} − 2 = ${2 * ds.length - 2}`);
+    return [n === ds.length, co === ds.length, ds.every((d) => d.filter((x) => x[0] === "*").length <= 1), m === 2 * ds.length - 2]; } },
+  { id: "own", has: "được tổng hợp từ đoạn mạch khuôn nào sau đây của gene", right: (q) => {
+    const [, m] = /Đoạn mRNA 5'–([AUGC]+)–3'/.exec(q.q), kh = [...m].map((c) => Object.keys(PHIEN_MA).find((k) => PHIEN_MA[k] === c)).join(""); assert.ok(kh !== [...kh].reverse().join(""), "mạch không đối xứng nên hai chiều là hai mạch khác nhau");
+    assert.deepEqual(q.o.slice(1).sort(), [`3'–${kh.replace(/T/g, "U")}–5'`, `3'–${m.replace(/U/g, "T")}–5'`, `5'–${kh}–3'`].sort(), "lựa chọn sai: có U, chép lại mRNA, sai chiều"); return `3'–${kh}–5'`; } },
+  { id: "own", has: "Bạn Phúc viết đoạn mạch mới", right: (q) => {
+    const [, k, m] = /có đoạn ([ATGC–]+)\. Bạn Phúc viết đoạn mạch mới ghép với đoạn này là ([ATGC–]+)\./.exec(q.q), K = chuoiNu(k), N = chuoiNu(m), sai = K.map((c, i) => (BO_SUNG[c] === N[i] ? -1 : i)).filter((i) => i >= 0);
+    assert.ok(K.length === N.length && sai.length === 1, "sai đúng một chỗ"); return `Sai một chỗ: nucleotide thứ ${["nhất", "hai", "ba", "tư", "năm", "sáu"][sai[0]]} phải là ${BO_SUNG[K[sai[0]]]}`; } },
+  { id: "own", has: "Ba nucleotide sẽ lần lượt vào các chỗ này", right: (q) => {
+    const C = docPhienMa(q.svg); C.filter(([, d]) => !/^\(/.test(d)).forEach(([k, d]) => assert.equal(PHIEN_MA[k], d, "cặp đã ghép đúng nguyên tắc bổ sung")); const T = C.filter(([, d]) => /^\(/.test(d));
+    assert.deepEqual(T.map(([, d]) => d), ["(1)", "(2)", "(3)"], "ba chỗ trống theo thứ tự"); assert.ok(C.slice(-T.length).every((c) => T.includes(c)), "mRNA dài thêm ở đầu 3' nên các chỗ trống nằm liền nhau ở đầu 3'"); assert.ok(q.o.includes(T.map(([k]) => k).join(", ")), "một lựa chọn sai chép lại mạch khuôn"); return T.map(([k]) => PHIEN_MA[k]).join(", "); } },
+  { id: "own", has: "Vì sao mỗi codon không thể chỉ gồm hai nucleotide", right: (q) => {
+    const [n, aa] = so(q, /mRNA có (\d+) loại nucleotide, còn protein được tạo nên từ (\d+) loại amino acid/); assert.ok(n ** 2 < aa && n ** 3 > aa && Object.keys(MA).length === n ** 3); coX(q, `${n} · ${n} = ${n ** 2} loại codon`, `${n} · ${n} · ${n} = ${n ** 3} loại`);
+    return `Vì khi đó chỉ có ${n ** 2} loại codon, không đủ dùng`; } },
+  { id: "own", has: "Chuỗi polypeptide vừa được tổng hợp xong từ đoạn mRNA này", right: (q) => {
+    const [, dau, cuoi] = /mở đầu bằng codon ([AUGC]{3}), kết thúc bằng codon ([AUGC]{3})/.exec(q.q), [nu] = so(q, /dài tất cả (\d+) nucleotide/); assert.ok(MA[dau] === "M" && MA[cuoi] === "*" && nu % 3 === 0); coX(q, `${nu} : 3 = ${nu / 3} codon`, `${nu / 3} − 1 = ${nu / 3 - 1} amino acid`); return nu / 3 - 1; } },
+  { id: "own", has: "Phân tử tRNA khớp với codon này", right: (q) => {
+    const [, c] = /codon 5'–([AUGC]{3})–3'/.exec(q.q), GH = { A: "U", U: "A", G: "C", C: "G" }, d = [...c].map((x) => GH[x]).join(""); assert.ok(MA[c] !== "*" && d !== [...d].reverse().join("") && d !== c, "codon có nghĩa, bộ ba đối mã không đối xứng"); assert.ok(q.o.every((o) => /^3'–[AUGCT]{3}–5'$/.test(o)), "các lựa chọn viết cùng một chiều"); return `3'–${d}–5'`; } },
+  { id: "own", has: "Một đoạn mRNA có ba codon liên tiếp", right: (q) => {
+    const bang = {}; [...q.q.matchAll(/((?:[AUGC]{3}(?:, )?)+) (?:cùng )?mã hoá ([a-z ]+)(?=;)/g)].forEach((m) => m[1].split(", ").forEach((c) => { bang[c] = m[2]; assert.equal(TEN_AA[MA[c]][0], m[2], "bảng đề cho đúng mã chuẩn: " + c); }));
+    const [, ket] = /([AUGC]{3}) là codon kết thúc/.exec(q.q), [, m] = /ba codon liên tiếp ([AUGC–]+)\./.exec(q.q), C = m.split("–"); assert.equal(MA[ket], "*");
+    const dich = (cs) => { const r = []; for (const c of cs) { if (c === ket) break; assert.ok(bang[c], c + " có trong bảng đề cho"); r.push(bang[c]); } return r; }, goc = dich(C).join(), [a, b, c, d] = q.o;
+    const doi = (s) => { const [, x, y] = /Nếu ([AUGC]{3}) đổi thành ([AUGC]{3})/.exec(s); assert.equal([...x].filter((t, i) => t !== y[i]).length, 1, "đổi đúng một nucleotide"); return dich(C.map((t) => (t === x ? y : t))); }, [, x, y] = /đổi chỗ ([AUGC]{3}) và ([AUGC]{3})/.exec(c);
+    assert.ok(/mã hoá chín amino acid/.test(a) && /chỉ amino acid đầu tiên thay đổi/.test(b) && /không đổi/.test(c) && /ngắn đi/.test(d), "thứ tự các ý"); const kb = doi(b), kg = dich(C); return [kg.length === 9, kb.length === kg.length && kb[0] !== kg[0] && kb.slice(1).join() === kg.slice(1).join(), dich(C.map((t) => (t === x ? y : t === y ? x : t))).join() === goc, doi(d).length < C.length]; } },
+  { id: "own", has: "So với gene ban đầu, gene đột biến", right: (q) => {
+    const [g, m] = docHaiDoan(q.svg); assert.equal(m.length, g.length - 1, "gene đột biến ngắn hơn một cặp"); const vt = [...g].map((_, i) => i).filter((i) => g.slice(0, i) + g.slice(i + 1) === m); assert.equal(vt.length, 1, "chỉ một cách mất một cặp");
+    coX(q, `Đoạn ban đầu có ${g.length} cặp`, `chỉ còn ${m.length} cặp`, `cặp thứ ${["nhất", "hai", "ba", "tư", "năm", "sáu", "bảy"][vt[0]]} (${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]})`); coX(q, `đổi thành T – A thì đoạn này vẫn còn đủ ${g.length} cặp`); return `bị mất cặp ${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]}`; } },
+  { id: "own", has: "bị đột biến thêm một cặp nucleotide", right: (q) => { const [c] = so(q, /Một gene có ([\d ]+) cặp nucleotide/); coX(q, `${vn(c)} + 1 = ${vn(c + 1)} cặp`, `2 · ${vn(c + 1)} = ${vn(2 * (c + 1))}`); return 2 * (c + 1); } }
 ];
 
 let n = 0;
@@ -434,9 +630,23 @@ assert.ok(cells.every(Array.isArray), "ma trận ghi theo [Biết, Hiểu, Vận
 assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
 assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo thứ tự bài của sách");
-[S.de1, S.de2, S.own].forEach((id) => assert.deepEqual([...new Set(kho.filter((q) => q.src === id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự"));
-// hai đề cố định và câu riêng đều chia đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút
-[S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => kho.filter((q) => q.src === id && q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+[S.de1, S.de2, S.own].forEach((id) => assert.deepEqual([...new Set(cauCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự"));
+// hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
+[S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
+kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
+// câu riêng Phiên BS9-hk1-khtn-a thêm (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = {
+  "Phản xạ toàn phần|1": 7, "Lăng kính|1": 7, "Thấu kính|1": 7, "Kính lúp. Bài tập thấu kính|3": 7, "Tái bản DNA và phiên mã tạo RNA|3": 7,
+  "Dịch mã và mối quan hệ từ gene đến tính trạng|2": 7, "Đột biến gene|1": 7
+};
+{ const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần),
+// trừ sáu chủ đề Bài 26–32 chờ Phiên BS9-hk1-khtn-b: phiên đó thêm câu thì bỏ khỏi CHO_THEM
+const CHO_THEM = ["Ethylic alcohol", "Acetic acid", "Lipid", "Carbohydrate", "Protein", "Polymer"];
+CHU_DE.forEach(([t]) => {
+  const keys = new Set(BANKS.filter((b) => b.file === "9-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.equal(keys.size >= 10, !CHO_THEM.includes(t), `chủ đề “${t}” có ${keys.size} câu chấm tự động` + (CHO_THEM.includes(t) ? ": đã đủ 10 câu, bỏ khỏi CHO_THEM" : ", cần từ 10 câu"));
+});
 // số câu mỗi phân môn đúng như lời dặn của đề
 const theoMon = Object.keys(PHAN_MON).map((m) => [m, sum(Object.entries(M).filter(([t]) => monCua(t) === m).map(([, v]) => sum(v)))]);
 [S.de1, S.de2, S.own].forEach((id) => {
@@ -450,10 +660,13 @@ assert.ok(kho.every((q) => ["mc", "tf4", "num", "fill"].includes(q.type)), "ch�
   assert.ok(qs.filter((q) => q.type === "tf4").length >= 3, id + ": cần câu đúng/sai 4 ý");
   assert.ok(qs.filter((q) => q.type === "num").length >= 3, id + ": cần câu trả lời bằng số");
 });
-const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
+const tf4 = kho.filter((q) => q.type === "tf4"), kieuCua = (q) => q.a.map((a) => (a ? "Đ" : "S")).join("");
 assert.ok(tf4.length >= 4, "mỗi kho ít nhất 4 câu đúng/sai 4 ý");
-tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
-assert.ok(Math.max(...Object.values(kieu)) === 1, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + JSON.stringify(kieu));
+tf4.forEach((q) => assert.ok(q.o.length === 4 && /Đ/.test(kieuCua(q)) && /S/.test(kieuCua(q)), "câu đúng/sai 4 ý có cả ý đúng và ý sai"));
+// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu Phiên BS9-hk1-khtn-a thêm khác kiểu nhau và khác câu cùng chủ đề
+[tf4.filter((q) => !laMoi.has(q)), tf4.filter((q) => laMoi.has(q)), ...CHU_DE.map(([t]) => tf4.filter((q) => q.topic === t))].forEach((ds) => assert.equal(new Set(ds.map(kieuCua)).size, ds.length, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + ds.map((q) => kieuCua(q) + " " + q.topic).join(", ")));
+// chủ đề thêm từ 4 câu có ít nhất hai dạng câu trong các câu thêm
+Object.keys(THEM).forEach((k) => { const ds = moi.filter((q) => q.topic + "|" + q.lv === k); assert.ok(ds.length < 4 || new Set(ds.map((q) => q.type)).size >= 2, "chủ đề " + k + ": các câu thêm cần ít nhất hai dạng câu"); });
 // lời giải không nói “ý thứ hai”, “phương án A”: app xáo phương án (ý của câu đúng/sai giữ thứ tự a, b, c, d)
 kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), "lời giải nhắc vị trí của phương án: " + q.q.slice(0, 50)));
 // câu số dùng máy tính cầm tay dặn làm tròn đến chữ số thập phân thứ hai (phần Đáp án của app ghi hai chữ số)
@@ -486,14 +699,15 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
   deBai.forEach((d) => { const cung = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung, [d.at], "đề bài trùng: " + cung.join(", ")); });
 }
 
-/* ---------- dò lộ đáp án giữa hai câu rút được cùng lúc (khác ô (chủ đề, mức), hoặc cùng một ô rút từ 2 câu) ----------
+/* ---------- dò lộ đáp án giữa hai câu rút được cùng lúc (khác ô (chủ đề, mức), hoặc cùng một ô rút từ 2 câu; câu Phiên BS9-hk1-khtn-a thêm:
+   mọi cặp cùng chủ đề, vì đề “Ôn chủ đề” rút chung mười câu của chủ đề) ----------
    Đáp án là số (từ hai chữ số, hoặc số thập phân) tìm ở vị trí kết quả của câu kia (ngay sau “=”, “là”, “bằng”, “được”): không được có.
    Đáp án bằng chữ (lựa chọn đúng) tách thành các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án, Rút ra N19); chuỗi
    có trong đề bài, lựa chọn, lời giải của câu kia thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
 const ten = new Map();
 [S.de1, S.de2, S.own].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, (id === S.own ? "own" : id.slice(-3)) + "#" + (i + 1))));
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
-const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
+const cungLuc = (p, q) => p !== q && (p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2 || laMoi.has(p) || laMoi.has(q));
 const tu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[«»“”"(),.;:!?…–—\-/]/g, " ").split(/\s+/).filter(Boolean);
 const cum = (s) => { const w = tu(s); if (w.length <= 3) return w.length ? [w.join(" ")] : []; const r = []; for (let i = 0; i + 3 <= w.length; i++) r.push(w.slice(i, i + 3).join(" ")); return r; };
 const doLo = (qs, tenCau = (q) => ten.get(q)) => {
@@ -517,9 +731,23 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // mạch bổ sung hay mRNA của trình tự câu này); “tia 1”: tên tia trong hình lăng kính; “tan trong nước”: nói về ethane, ethylene (câu này
 // hỏi về chất béo); “khi đun nóng”: phản ứng tráng bạc; “không có enzyme”: cơ thể người không tiêu hoá được cellulose (câu này hỏi màu hoa
 // khi gene hỏng).
+// Đã xem (Phiên BS9-hk1-khtn-a), câu kia ở bên trái mũi tên: “suất lớn hơn” → câu máy bơm: chiết suất của không khí trên cát nóng;
+// “phản xạ ánh sáng”, “ánh sáng màu” → câu quả cà chua: gương phẳng, góc phản xạ, tấm kính lam, bảy đèn màu, gương chiếu hậu (không câu nào
+// nói vật trông có màu gì là vì phản xạ màu đó); “cách thấu kính”, “vật và ảnh”, “ảnh cách thấu” → câu Silbermann: khoảng cách đo trong bài
+// tập, không câu nào nói khoảng 2f; “a c g”, “c a t”, “c a u”: ba chữ cái liền nhau trong trình tự hoặc lựa chọn sai của câu khác; “một cặp
+// nucleotide” → câu dạng đột biến: chữ có ở cả bốn lựa chọn; “tia khúc xạ”, “tia phản xạ” → câu tăng dần góc tới: câu kia không nói tia sáng
+// hay mờ; “nên chiết suất” → câu cát nóng: tính chiết suất của chất lỏng; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “để ánh
+// sáng” → câu tấm kính lam: điều kiện của sợi quang; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
+// câu ảnh ảo: ảnh thật của ngọn nến.
 const DA_XEM = [
-  "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "de1#23 → own#22: a c g",
-  "de2#7 → de1#5: tia 1", "own#22 → de1#23: c a g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
+  "own#28 → own#4: suất lớn hơn", "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
+  "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng màu", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
+  "own#44 → own#7: xạ ánh sáng", "own#49 → own#8: cách thấu kính", "own#50 → own#8: vật và ảnh", "own#50 → own#8: cách thấu kính", "own#52 → own#8: ảnh cách thấu",
+  "own#52 → own#8: cách thấu kính", "own#53 → own#8: cách thấu kính", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "own#59 → own#22: a c g",
+  "own#60 → own#22: c a t", "de1#23 → own#22: a c g", "own#68 → own#25: một cặp nucleotide", "own#70 → own#25: một cặp nucleotide", "own#71 → own#25: một cặp nucleotide",
+  "own#27 → own#26: tia khúc xạ", "own#27 → own#26: tia phản xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ", "own#5 → own#28: nên chiết suất",
+  "de2#22 → own#34: chỉ có một", "own#6 → own#36: để ánh sáng", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de2#7 → de1#5: tia 1",
+  "own#49 → de1#8: trên màn chắn", "own#22 → de1#23: c a g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
