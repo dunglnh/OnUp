@@ -669,11 +669,16 @@ pools.forEach((b) => {
    Như app (renderTopic trong js/app.js): kho của một chủ đề là Quiz.topicBank của mọi đề có sẵn cùng khối, cùng file (nạp như
    Store.loadBank, tests/nap-de.js; đề ngẫu nhiên chỉ góp câu riêng), rút Quiz.TOPIC_N câu bằng Quiz.draw. Thử mọi chủ đề có ít nhất
    10 câu (không tính tự luận) với lịch sử trống và 20 lịch sử ngẫu nhiên (ép qua hist): đúng 10 câu, không trùng, đều đúng chủ đề, của
-   các đề cùng khối, cùng file, không ghi chú (lỗi); lấy một phần ở hơn một đoạn đọc, hoặc quá ⌈10/3⌉ đoạn, thì nhắc. Mã đề (refId
+   các đề cùng khối, cùng file, không ghi chú (lỗi); lấy một phần ở hơn một đoạn đọc, hoặc quá ⌈10/3⌉ đoạn, thì nhắc (trừ chủ đề mà
+   đoạn nào cũng ngắn, khung đề thi cho mỗi đoạn dưới 3 câu: ghi ở DOAN_DA_XEM kèm lí do; đoạn dài quá DOAN_NGAN chữ hay không còn bị
+   nhắc thì lỗi). Mã đề (refId
    "chu-de:<khối>:<mã môn>:<chủ đề>") quá 80 kí tự thì app cắt còn 80 (cột ref_id của bản đám mây): nhắc; hai chủ đề trùng 80 kí tự đầu
    thì lẫn kết quả của nhau: lỗi. Tự thử topicBank với kho giả (bỏ câu tự luận, câu trùng, câu đề cố định chép trong đề ngẫu nhiên; mã
    đoạn đọc kèm mã đề gốc) và Quiz.title của đề Tiếng Anh. */
 const soOnCD = { chuDe: 0, rut: 0 };
+const DOAN_NGAN = 90, DOAN_DA_XEM = new Map([ // "<khối>|<file>|<chủ đề>": lí do
+  ["9|9-ta.js|Dictionary entry", "đề vào 10 của TP.HCM có đúng hai câu (35–36) cho một mục từ điển; mỗi mục dưới 90 chữ nên rút 10 câu đọc 5–6 mục vẫn ngắn hơn hai bài đọc"]
+]);
 {
   let loaded = [];
   try { loaded = require("./nap-de.js").napDe(); } catch (e) { err("đề Ôn chủ đề", "không nạp được đề: " + e.message); }
@@ -704,6 +709,12 @@ const soOnCD = { chuDe: 0, rut: 0 };
         const part = Object.keys(got).filter((p) => got[p] < inP[p]);
         if (part.length > 1) hits.add(`lấy một phần ở ${part.length} đoạn đọc`);
         if (Object.keys(got).length > cap) hits.add(`lấy ${Object.keys(got).length} đoạn đọc, quá ⌈${Quiz.TOPIC_N}/3⌉ = ${cap} (mỗi đoạn nên có ít nhất 3 câu của chủ đề)`);
+      }
+      if (DOAN_DA_XEM.has(gf + "|" + t)) {
+        const dai = Math.max(...Object.keys(inP).map((p) => String(b.passages[p].text || "").split(/\s+/).length));
+        if (!hits.size) err("DOAN_DA_XEM", `${at}: không còn bị nhắc về đoạn đọc, bỏ dòng này`);
+        if (dai > DOAN_NGAN) err("DOAN_DA_XEM", `${at}: có đoạn ${dai} chữ, quá ${DOAN_NGAN}: không phải đoạn ngắn nữa`);
+        soOnCD.xem = (soOnCD.xem || 0) + 1; return;
       }
       hits.forEach((msg) => warn.push(`${at}: có lần rút ${msg}`));
     });
@@ -1140,7 +1151,8 @@ const loose = ids.filter((id) => !linked.has(id));
 const total = Object.values(count).reduce((a, n) => a + n, 0);
 console.log(`${catalog.length - pools.length} đề, ${files.length} file câu hỏi, ${total} câu (${Object.entries(count).filter(([, n]) => n).map(([t, n]) => n + " " + TEN_DANG[t]).join(", ")}); ${pools.length} đề ngẫu nhiên.`);
 console.log(`Đề Tiếng Anh 100% tiếng Anh: ${soTA.de} đề, ${soTA.cau} câu; ${soTA.cauKhac} câu Tiếng Anh trong đề khác.`);
-console.log(`Đề "Ôn chủ đề": ${soOnCD.chuDe} chủ đề có ít nhất ${Quiz.TOPIC_N} câu, rút thử ${soOnCD.rut} lần.`);
+if (DOAN_DA_XEM.size !== (soOnCD.xem || 0)) err("DOAN_DA_XEM", "có dòng không khớp khối, file, chủ đề nào có từ 10 câu, bỏ dòng đó");
+console.log(`Đề "Ôn chủ đề": ${soOnCD.chuDe} chủ đề có ít nhất ${Quiz.TOPIC_N} câu, rút thử ${soOnCD.rut} lần; ${soOnCD.xem || 0} chủ đề đoạn ngắn đã xem (DOAN_DA_XEM).`);
 console.log(`Danh mục chủ đề (ONTAP_SEED_TOPICS): ${soChuDeMoi.file} file, ${soChuDeMoi.chuDe} chủ đề, khớp số đếm lại.`);
 console.log(`Phần tô của hình chia phần (L51): ${soTo.dat} hình tương phản từ 3:1; ${daXem.size} hình phần tô nhạt đã xem, không phải dữ kiện (TO_DA_XEM).`);
 console.log(`Màu của biểu đồ nhiều phần (L70): ${soMau.dat} hình có ô chú giải, hình quạt khác nhau từng đôi ΔE từ 18 (mắt thường), từ 14 (mù màu đỏ, lục); ${mauXem.size} hình đã xem, màu không phải dữ kiện (MAU_DA_XEM).`);

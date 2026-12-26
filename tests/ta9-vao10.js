@@ -131,7 +131,7 @@ const NGHIA = {
   within: "before a length of time has passed", since: "from a point in the past until now", among: "in a group of", able: "can (be … to)", possible: "can happen", ready: "prepared", easy: "not difficult",
   down: "on paper, after write", off: "not on", away: "to another place",
   save: "keep work on a computer", spend: "use money or time", win: "be first", hide: "put where nobody can see",
-  knowledgeable: "knowing a lot", surrounded: "having something on every side", crowded: "full of people", invited: "asked to come", followed: "go behind",
+  knowledgeable: "knowing a lot", surrounded: "having something on every side", covered: "having something on top", crowded: "full of people", invited: "asked to come", followed: "go behind",
   flexible: "easy to change", ancient: "very old", nervous: "worried before something important", express: "show in words", expect: "think that something will happen", attend: "go to an event",
   affect: "change something, a verb", effect: "a change, a noun", accept: "say yes to", attract: "make people come",
   whenever: "every time that", whatever: "any thing that", however: "but, with a comma after it", front: "the part that you face", corner: "the place where two walls meet",
@@ -146,8 +146,8 @@ const DAP = { // lời đáp trong hội thoại: việc mà lời đó làm
   "I hope you'll get it!": "mong được nhận việc", "I hope you'll get well!": "mong khỏi bệnh", "Better luck next time!": "an ủi khi không được", "What a pity!": "tiếc",
   "I promise I'll be back by nine.": "hứa về sớm", "I promised to go with you.": "kể lời hứa đi cùng", "Have a good time there!": "chúc người đi chơi", "I'm sorry I was late.": "xin lỗi vì đã muộn",
   "She's a shop assistant.": "nói nghề", "She's repairing my computer.": "nói việc đang làm", "She's very kind to everyone.": "nói tính cách", "She did it last weekend.": "kể việc đã làm",
-  "Take bus number 7 to the last stop.": "chỉ đường", "It takes about half an hour.": "nói thời gian đi", "It's about ten kilometres away.": "nói khoảng cách", "You can buy beautiful old hats there.": "nói thứ mua được",
-  "Sure. Drink every twenty minutes.": "nhắc lại lời vừa nói", "Well done. That was very fast today.": "khen", "No, thanks. I'm not thirsty.": "từ chối lời mời", "That's all right. Don't worry.": "đáp lời xin lỗi",
+  "Go along this road and turn left.": "chỉ đường", "It opens at eight in the morning.": "nói giờ mở cửa", "It's famous for its conical hats.": "nói nơi đó có gì", "I bought a beautiful hat there.": "kể việc đã làm",
+  "Certainly. Listen carefully.": "đồng ý nói lại", "Well done! You ran very fast today.": "khen", "No, thanks. I'm not thirsty.": "từ chối lời mời", "That's all right. Don't worry.": "đáp lời xin lỗi",
   "Of course. I'm not busy now.": "nhận lời giúp", "Yes, please. Thank you.": "nhận lời mời", "Never mind. I'll do it later.": "để làm sau", "You're welcome. See you soon.": "đáp lời cảm ơn"
 };
 const TU_LOAI = { excited: "adj-ed", exciting: "adj-ing", excitedly: "adv", excite: "verb", clearly: "adv", clear: "adj", clearer: "adj-er", clearing: "ving", strange: "adj", strangely: "adv", stranger: "adj-er", "more strangely": "adv-er" };
@@ -202,14 +202,14 @@ const RIENG = {
     5: { k: "nghia", y: "making you feel sad or full of love", tin: "Everyone in the cinema was crying at the end." }, 6: { k: "mau", sau: "is learning" }, 7: { k: "mottrong", dt: "island" },
     8: { k: "nghia", y: "start a school, a company", tin: "Our school is very old.", tiep: " it in 1925" }, 9: { k: "nghia", y: "get better", tin: "I speak it every day at the English club." },
     10: { k: "nghia", y: "use well", tin: "I always do my homework after midnight.", tiep: " my time better" }, 11: { k: "nghia", y: "be thankful for", tin: "Thank you for picking up all this rubbish.", tiep: " your help" },
-    12: { k: "nghia", y: "made late", tin: "Because of the storm", tiep: " for three hours" }, 13: { k: "dap", can: "nói nghề", tin: "What does your mother do?" }, 14: { k: "dap", can: "chỉ đường", tin: "Thanks! Is there a bus stop near here?" },
+    12: { k: "nghia", y: "made late", tin: "Because of the storm", tiep: " for three hours" }, 13: { k: "dap", can: "nói nghề", tin: "What does your mother do?" }, 14: { k: "dap", can: "chỉ đường", tin: "I can't find the craft village." },
     17: { k: "nghia", y: "before a length of time has passed", truoc: "most dreams disappear ", tiep: " a few minutes of waking up" }, 18: { k: "mau", sau: "it is busy" }, 19: { k: "tuloai", can: "adj", truoc: "often look so " },
     20: { k: "nghia", y: "can (be … to)", truoc: "never been ", tiep: " to see" }, 21: { k: "nghia", y: "on paper, after write", truoc: "write everything " }, 22: { k: "thi", can: "tl", S: "you", tin: "If you wait until breakfast" }
   },
   6: {
     5: { k: "nghia", y: "at a time in a period", tiep: " my bus journey" }, 6: { k: "nghia", y: "keep work on a computer", tin: "I lost everything last time!", tiep: " your work" }, 7: { k: "nghia", y: "knowing a lot", tin: "She can answer almost any question about the past." },
     8: { k: "mau", sau: "we finished" }, 9: { k: "nghia", y: "having something on every side", tiep: " by high mountains" }, 10: { k: "nghia", y: "easy to change", tin: "We could change them at any time." },
-    11: { k: "nghia", y: "show in words", tiep: " my feelings in it" }, 12: { k: "nghia", y: "change something, a verb", truoc: "can ", tiep: " the climate of the whole area" }, 13: { k: "dap", can: "nhắc lại lời vừa nói", tin: "Sorry, could you say that again?" },
+    11: { k: "nghia", y: "show in words", tiep: " my feelings in it" }, 12: { k: "nghia", y: "change something, a verb", truoc: "can ", tiep: " the climate of the whole area" }, 13: { k: "dap", can: "đồng ý nói lại", tin: "Sorry, could you say that again, please?" },
     14: { k: "dap", can: "nhận lời giúp", tin: "Could you do me a favour" },
     17: { k: "nghia", y: "every time that", tiep: " we have a free minute" }, 18: { k: "nghia", y: "feeling fear (of)", tiep: " of doing nothing" }, 19: { k: "mau", sau: "it starts" }, 20: { k: "nghia", y: "the part that you face", truoc: "in ", tiep: " of a screen" },
     21: { k: "nghia", y: "a person, no name", tiep: " else's adventures" }, 22: { k: "mau", sau: "let your thoughts" }
@@ -228,9 +228,9 @@ const BIEN = { // chữ trong hình làm căn cứ; dung: chữ của đáp án;
   4: { 15: { co: ["QUIET, PLEASE!", "Put your phone", "on silent."], dung: /phones don't ring/, sai: [/front desk/, /Speak clearly/, /Take photos/] },
     16: { co: ["We'll be", "BACK IN", "15 MINUTES"], dung: /shop assistant will return soon/, sai: [/close/, /back door/, /moved/] } },
   5: { 15: { co: ["GLASS!", "HANDLE", "WITH CARE"], dung: /things inside can break easily/, sai: [/cold/, /empty/, /heavy/] },
-    16: { co: ["Take three times a day,", "after meals.", "Not for children", "under 6."], dung: /eat something before you take this medicine/, sai: [/whole bottle in one day/, /Children of five should take less/, /only at bedtime/], tinh: () => 5 < 6 } },
-  6: { 15: { co: ["STAFF", "ONLY"], dung: /Only people who work here/, sai: [/Only one person/, /knock/, /close this door/] },
-    16: { co: ["This week only:", "THURSDAY,", "not Friday!", "Same time, same room."], dung: /This week's meeting is a day earlier than usual/, sai: [/two meetings/, /different room/, /won't be any meetings/],
+    16: { co: ["Take 10 ml", "three times a day,", "after meals.", "Not for children", "under 6."], dung: /eat something before you take this medicine/, sai: [/whole bottle in one day/, /Children of five should take less/, /only at bedtime/], tinh: () => 5 < 6 } },
+  6: { 15: { co: ["STAFF", "ONLY"], dung: /Only people who work here/, sai: [/Only one person/, /knock/, /door closed/] },
+    16: { co: ["This week only:", "THURSDAY,", "not Friday!", "Same time, same room."], dung: /This week's meeting is a day earlier than usual/, sai: [/two meetings/, /different room/, /never meets/],
       tinh: () => new Date("2027-01-07T00:00:00Z").getUTCDay() === 4 && new Date("2027-01-08T00:00:00Z").getUTCDay() === 5 } }
 };
 // câu đúng/sai: co (câu đúng) hay nguoc (câu sai) là chữ trong bài đọc làm căn cứ, hoi là chữ của câu cần xét; tinh: phép tính kèm theo
@@ -275,8 +275,8 @@ const DOC = {
   },
   5: {
     23: { hoi: /uses her ears to find out if a tree is ill/, co: "If it sounds like an empty box, the tree is ill inside." },
-    24: { hoi: /because of insects/, nguoc: "– Because of people, most of the time." },
-    25: { hoi: /was afraid of heights in the past/, co: "– Are you afraid of heights?\n– Not any more." },
+    24: { hoi: /because of insects/, nguoc: "Mrs Kim: Because of people, most of the time." },
+    25: { hoi: /was afraid of heights in the past/, co: "Reporter: Are you afraid of heights?\nMrs Kim: Not any more." },
     26: { hoi: /when the streets are busiest/, nguoc: "We start at five, before the streets are full of motorbikes." },
     27: { hoi: /What happened to Mrs Kim last month/, co: ["Last month, hundreds of them got inside my jacket"], dung: /Insects got into her clothes/, vang: [/fell from/, /hit her head/, /hurt her hand/], khong: [/\bf[ae]ll\b/, /\bhit\b/, /\bhurt (my|her)\b/] },
     28: { hoi: /help an old city tree most/, co: ["They put concrete over the roots, so the trees can't get enough water."], dung: /Taking away the concrete/, vang: [/Covering its roots with new concrete/, /Hanging signs on it with smaller nails/, /Knocking on it/],
@@ -284,12 +284,12 @@ const DOC = {
     ngay: []
   },
   6: {
-    23: { hoi: /over forty when he started/, co: "He was forty-seven, but he didn't give up.", tinh: () => 1957 - 1910 === 47 && 47 > 40 }, // Ando sinh năm 1910
+    23: { hoi: /over forty when he first tried to make instant noodles/, co: "He was forty-seven, but he didn't give up.", tinh: () => 1957 - 1910 === 47 && 47 > 40 }, // Ando sinh năm 1910
     24: { hoi: /wife's cooking helped Ando to solve his biggest problem/, co: "he watched his wife cook vegetables in hot oil and saw the water come out of them. He tried it with his noodles, and it worked!" },
-    25: { hoi: /cheaper than fresh noodles/, nguoc: "They were about six times more expensive than fresh ones" },
-    26: { hoi: /noodles in a cup came to Ando in Japan/, nguoc: "On a trip to America in 1966, Ando saw people break his noodles into pieces, put them in a paper cup and eat them with a fork." },
-    27: { hoi: /Why did Ando decide to make instant noodles/, co: ["he wanted to make noodles that anyone could cook at home in a few minutes"], dung: /make a hot meal quickly/, vang: [/sell his wife's vegetables/, /trip to America/, /taste of fresh noodles/], khong: [/\bsell\b/, /food for (his|the|a) (long )?trip/, /didn't like|\btaste\b/] },
-    28: { hoi: /learn from Ando's story/, co: ["lost his business and almost all his money. He was forty-seven, but he didn't give up.", "Five years later, he gave the world noodles in a cup."], dung: /never too late to start again/, vang: [/easy to succeed when you are young/, /need a lot of money/, /never take much time/],
+    25: { hoi: /cheaper than fresh noodles/, nguoc: "They cost about six times as much as fresh ones" },
+    26: { hoi: /noodles in a cup came to Ando in Japan/, nguoc: "On a trip to America in 1966, Ando saw people break his noodles into pieces, put them in a paper cup, add hot water and eat them with a fork. This gave him an idea" },
+    27: { hoi: /Why did Ando decide to make instant noodles/, co: ["he wanted to make noodles that anyone could cook at home in a few minutes"], dung: /help people make a hot meal quickly/, vang: [/sell his wife's vegetables/, /trip to America/, /taste of fresh noodles/], khong: [/\bsell (his wife's |the )?vegetables/, /food for (his|the|a) (long )?trip/, /didn't like|\btaste\b/] },
+    28: { hoi: /learn from Ando's story/, co: ["lost his business and almost all his money. He was forty-seven, but he didn't give up.", "five years later he was selling noodles in a cup"], dung: /never too late to start again/, vang: [/easy to succeed when you are young/, /need a lot of money/, /never take much time/],
       trai: ["He was forty-seven, but he didn't give up.", "lost his business and almost all his money", "every day for a year"], khong: [] },
     ngay: []
   }
@@ -302,7 +302,7 @@ const HO_TU = { danger: { adj: "dangerous" }, invite: { noun: "invitation" }, ca
   tradition: { adj: "traditional" }, invent: { noun: "invention", nguoi: "inventor" }, luck: { adj: "lucky", adv: "luckily" }, science: { adj: "scientific", nguoi: "scientist" }, depend: { adj: "dependent", trai: "independent" }, friend: { adj: "friendly", noun: "friendship" },
   protect: { noun: "protection" }, act: { adj: "active" }, quiet: { adv: "quietly" }, village: { nguoi: "villager" }, please: { adj: "pleasant", trai: "unpleasant" }, speak: { noun: "speech" },
   success: { adj: "successful" }, decide: { noun: "decision" }, beauty: { adj: "beautiful", adv: "beautifully" }, agree: { trai: "disagree" }, employ: { nguoi: "employee" }, lose: { noun: "loss" } };
-const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trước, ngay sau chỗ trống làm căn cứ; nhieu: danh từ số nhiều; tin: dấu hiệu nghĩa trái
+const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trước, ngay sau chỗ trống làm căn cứ; nhieu: danh từ số nhiều; tin: dấu hiệu nghĩa trái; them: từ khác cũng đúng
   1: { 29: { goc: "danger", can: "adj", truoc: "It is ", sau: "to ride" }, 30: { goc: "invite", can: "noun", truoc: "got an ", sau: "to Ms Hoa's wedding" }, 31: { goc: "care", can: "adv", truoc: "checks his answers ", sau: ", so he rarely makes mistakes" },
     32: { goc: "music", can: "nguoi", nhieu: true, truoc: "Two famous ", sau: "from Hue will play" }, 33: { goc: "possible", can: "trai", truoc: "It is ", sau: "to read", tin: "nine hundred pages" }, 34: { goc: "choose", can: "noun", nhieu: true, truoc: "There are many healthy ", sau: "on the new menu" } },
   2: { 29: { goc: "environment", can: "adj", truoc: "one of the biggest ", sau: "problems" }, 30: { goc: "collect", can: "noun", truoc: "has a ", sau: "of stamps" }, 31: { goc: "perform", can: "noun", truoc: "dance ", sau: "was the best part" },
@@ -312,7 +312,7 @@ const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trư
   4: { 29: { goc: "tradition", can: "adj", truoc: "sells ", sau: "hats" }, 30: { goc: "invent", can: "noun", truoc: "is the most useful ", sau: "of all time" }, 31: { goc: "friend", can: "noun", truoc: "Their ", sau: "began in Grade 1 and has lasted" },
     32: { goc: "science", can: "nguoi", nhieu: true, truoc: "A group of ", sau: "from Japan" }, 33: { goc: "depend", can: "trai", truoc: "is very ", sau: ". She", tin: "She lives alone and pays for everything herself." }, 34: { goc: "luck", can: "adv", truoc: "We missed the last bus, but ", sau: ", a friend gave us a ride home" } },
   5: { 29: { goc: "protect", can: "noun", truoc: "give my hands good ", sau: "from the cold" }, 30: { goc: "act", can: "adj", truoc: "he is still very ", sau: ". He swims every morning" }, 31: { goc: "quiet", can: "adv", truoc: "please close the door ", sau: "." },
-    32: { goc: "village", can: "nguoi", nhieu: true, truoc: "Two kind ", sau: "showed us the way" }, 33: { goc: "please", can: "trai", truoc: "The smell from the river was so ", sau: "that", tin: "we closed all the windows" }, 34: { goc: "speak", can: "noun", truoc: "had to give a ", sau: "in front of the whole school" } },
+    32: { goc: "village", can: "nguoi", nhieu: true, truoc: "Two kind ", sau: "showed us the way" }, 33: { goc: "please", can: "trai", truoc: "The smell from the river was so ", sau: "that", tin: "we closed all the windows", them: ["displeasing"] }, 34: { goc: "speak", can: "noun", truoc: "had to give a ", sau: "in front of the whole school" } },
   6: { 29: { goc: "success", can: "adj", truoc: "Our school concert was very ", sau: ". All the tickets were sold" }, 30: { goc: "decide", can: "noun", nhieu: true, truoc: "make many important ", sau: "before we moved" }, 31: { goc: "beauty", can: "adv", truoc: "plays the piano so ", sau: "that everyone stops to listen" },
     32: { goc: "agree", can: "trai", truoc: "Jack and his brother often ", sau: "about music", tin: "One loves rock, and the other hates it." }, 33: { goc: "employ", can: "nguoi", nhieu: true, truoc: "more than two hundred ", sau: ", and most of them are women" }, 34: { goc: "lose", can: "noun", truoc: "The ", sau: "of forests is a serious problem" } }
 };
@@ -321,18 +321,18 @@ const TU_DIEN = { // mục từ, cụm của từng câu, cách đổi dạng (n
   2: { muc: "attention", 35: { cum: "pay attention", doi: "ing", truoc: "because he was ", sau: "to the road." }, 36: { cum: "centre of attention", doi: "nguyen", truoc: "Linh was the ", sau: "." } },
   3: { muc: "turn", 35: { cum: "take turns", doi: "nguyen", truoc: "My brother and I always ", sau: "to wash the dishes." }, 36: { cum: "wait your turn", doi: "qk", so: "her", truoc: "but Mrs Lan stood quietly in the queue and ", sau: "." } },
   4: { muc: "touch", 35: { cum: "keep in touch", doi: "nguyen", truoc: "but we ", sau: "with her by video call every weekend." }, 36: { cum: "lose touch", doi: "qk", truoc: "and we soon ", sau: "." } },
-  5: { muc: "mistake", 35: { cum: "by mistake", doi: "nguyen", truoc: "sent the message to our teacher ", sau: "." }, 36: { cum: "make a mistake", doi: "ing", nhieu: true, truoc: "If you are afraid of ", sau: ", you will never speak English well" } },
-  6: { muc: "mind", 35: { cum: "peace of mind", doi: "nguyen", truoc: "It gives the whole family ", sau: "." }, 36: { cum: "slip your mind", doi: "qk", so: "his", truoc: "Mum asked Dad to buy some eggs, but it ", sau: "." } }
+  5: { muc: "mistake", 35: { cum: "by mistake", doi: "nguyen", truoc: "sent the message to our teacher ", sau: "." }, 36: { cum: "make a mistake", doi: "ing", nhieu: true, truoc: "People who are afraid of ", sau: "never speak English well" } },
+  6: { muc: "mind", 35: { cum: "peace of mind", doi: "nguyen", truoc: "It gives the whole family ", sau: "." }, 36: { cum: "slip your mind", doi: "qk", so: ["his", "Dad's"], truoc: "Mum asked Dad to buy some eggs, but it ", sau: "." } }
 };
 const QK = { wait: "waited", lose: "lost", slip: "slipped" }; // quá khứ của động từ trong cụm
 const doiDang = (cum, doi, so) => { const [v, ...r] = cum.split(" "); return [doi === "s" ? v + "s" : doi === "ing" ? v.replace(/e$/, "") + "ing" : doi === "qk" ? QK[v] : v, ...r.map((w) => (w === "your" && so ? so : w))].join(" "); };
-const soNhieu = (cum) => cum.replace(/\ban? (\w+)$/, "$1s"); // make a mistake → make mistakes
+const soNhieu = (cum) => [cum.replace(/\ban? (\w+)$/, "$1s"), cum, cum.replace(/\ban? (\w+)$/, "any $1s")]; // make a mistake → make mistakes, make any mistakes
 const kieuMi = (s) => s.replace(/\bcentre\b/g, "center"); // cách viết của tiếng Anh – Mỹ cũng đúng
 
 /* ---------- câu 37–40: mỗi cấu trúc một hàm dựng { goc: câu gốc, hai: câu thứ hai, ans: mọi cách viết đúng } từ các phần của câu ---------- */
 const mao = (w) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
 const SAU_WISH = ["were", "was", "could be"]; // sau wish, nói về hiện tại: were (mọi ngôi), was (I, he, she, it), could + động từ
-const SO = { two: "2" }, DONG_NGHIA = { difficult: ["hard", "tough"], hard: ["difficult", "tough"], bicycle: ["bike"], start: ["begin"], seen: ["watched"] }, TRAI_NGHIA = { young: "old" };
+const SO = { two: "2" }, DONG_NGHIA = { difficult: ["hard", "tough"], hard: ["difficult", "tough", "challenging"], bicycle: ["bike"], bought: ["got"], film: ["movie"] }, TRAI_NGHIA = { young: "old" };
 const hoa = (s) => s.replace(/^\w/, (c) => c.toUpperCase());
 const CAU_TRUC = {
   "không bằng": (x) => ({ goc: `${x.A} was ${SS_HON[x.adj]} than ${x.b}.`, hai: `${x.B} isn't ___ ${x.a}.`, ans: ["as", "so"].map((t) => `${t} ${x.adj} as`).concat(`as ${x.adj} ${mao(x.vat)} as`) }),
@@ -351,21 +351,23 @@ const CAU_TRUC = {
   "mind + V-ing": (x) => ({ goc: `“Could you ${x.v} ${x.o}, please?” ${x.ai} said to me.`, hai: `“Would you mind ___, please?” ${x.ai} said to me.`, ans: [`${x.ving} ${x.o}`] }),
   "run out of": (x) => ({ goc: `There isn't any ${x.vat} left in the ${x.o}.`, hai: "We have run ___.", ans: [`out of ${x.vat}`, `out of ${x.vat} in the ${x.o}`] }),
   "whose": (x) => ({ goc: `That is the ${x.ng}. ${x.S} ${x.v} ${x.so} ${x.vat} ${x.t}.`, hai: `That is the ${x.ng} whose ___ ${x.t}.`, ans: [`${x.vat} ${x.S} ${x.v}`, `${x.vat} was ${x.v} by me`] }),
-  "enough to": (x) => ({ goc: `${x.S} is too ${x.adj} to ${x.v} ${x.o}.`, hai: `${x.S} isn't ___ ${x.o}.`, ans: [`${TRAI_NGHIA[x.adj]} enough to ${x.v}`] }),
-  "belong to": (x) => ({ goc: `Whose ${x.vat} is that?`, hai: "Who does that ___?", ans: [x.vat].concat(DONG_NGHIA[x.vat] || []).map((v) => `${v} belong to`) }),
-  "tường thuật câu hỏi Wh": (x) => ({ goc: `“Where did you ${x.v} this ${x.vat}?” ${x.ai} asked me.`, hai: `${x.ai} asked me ___ that ${x.vat}.`, ans: ["I had ", "I'd ", "I "].map((s) => `where ${s}${x.qk}`) }),
-  "unless": (x) => ({ goc: `${hoa(x.v)} ${x.t}, or you won't ${x.kq}.`, hai: `Unless ___ ${x.t}, you won't ${x.kq}.`, ans: ["", " right"].flatMap((r) => [x.v].concat(DONG_NGHIA[x.v] || []).map((v) => `you ${v}${r}`)) }), // right now
-  "find it": (x) => ({ goc: `${hoa(x.ving)} ${x.o} is ${x.adj} for ${x.ai}.`, hai: `${hoa(x.ai)} finds ___ ${x.o}.`,
-    ans: [x.adj].concat(DONG_NGHIA[x.adj] || []).flatMap((a) => [`it ${a} to ${x.v}`, `it ${a} ${x.ving}`].concat(["it is", "it's", "that it is", "that it's"].map((i) => `${i} ${a} to ${x.v}`))).concat(["it not", "it isn't", "it is not", "it's not"].map((i) => `${i} easy to ${x.v}`)) }),
-  "mệnh đề có giới từ": (x) => ({ goc: `We ${x.v} ${x.gt[0]} a ${x.adj} ${x.dt}. It ${x.vp}.`, hai: `The ${x.adj} ${x.dt} ___ ${x.vp}.`,
-    ans: x.gt.flatMap((g) => ["", "that ", "which "].map((q) => `${q}we ${x.v} ${g}`).concat(`${g} which we ${x.v}`)).concat(`where we ${x.v}`) }),
-  "because of": (x) => ({ goc: `${x.S} ${x.vp} because of the heavy rain.`, hai: `${x.S} ${x.vp} because it ___.`,
-    ans: ["was raining", "rained", "had rained"].flatMap((v) => ["heavily", "hard", "a lot"].concat(["so", "very", "too"].flatMap((m) => [`${m} heavily`, `${m} hard`]), ["so much", "too much", "cats and dogs"]).map((a) => `${v} ${a}`))
-      .concat("was heavily raining", ["was pouring", "poured"].flatMap((v) => ["down", "with rain"].map((a) => `${v} ${a}`)), "was pouring") }),
+  "enough to": (x) => ({ goc: `${x.S} is too ${x.adj} to ${x.v} ${x.o}.`, hai: `${x.S} isn't ___ ${x.o}.`, ans: ["", "yet "].map((y) => `${y}${TRAI_NGHIA[x.adj]} enough to ${x.v}`) }),
+  "belong to": (x) => ({ goc: `Whose ${x.vat} is that?`, hai: "Who does that ___?", ans: [x.vat].concat(DONG_NGHIA[x.vat] || [], "one").map((v) => `${v} belong to`).concat("belong to") }),
+  "tường thuật câu hỏi Wh": (x) => ({ goc: `“Where did you ${x.v} this ${x.vat}?” ${x.ai} asked me.`, hai: `${x.ai} asked me ___ that ${x.vat}.`, ans: [x.qk].concat(DONG_NGHIA[x.qk] || []).flatMap((v) => ["I had ", "I'd ", "I "].map((s) => `where ${s}${v}`)) }),
+  "find it": (x) => ({ goc: `${hoa(x.ving)} ${x.o} is ${x.adj} for ${x.ai}.`, hai: `${hoa(x.ai)} finds ___ ${x.o}.`, // hai tính từ đầu nhận cả very, really, so, quite
+    ans: [x.adj].concat(DONG_NGHIA[x.adj] || []).flatMap((a, k) => ["", "very ", "really ", "so ", "quite "].slice(0, k < 2 ? 5 : 1).map((m) => `it ${m}${a} to ${x.v}`)
+      .concat(`it ${a} ${x.ving}`, ["it is", "it's", "that it is", "that it's"].flatMap((i) => ["", "very ", "really ", "so "].slice(0, k < 2 ? 4 : 1).map((m) => `${i} ${m}${a} to ${x.v}`))))
+      .concat(["it not", "it isn't", "it is not", "it's not", "that it isn't", "that it is not", "that it's not"].map((i) => `${i} easy to ${x.v}`), `difficulty in ${x.ving}`, `difficulty ${x.ving}`) }),
+  "mệnh đề có giới từ": (x) => { const md = (v) => x.gt.flatMap((g) => ["", "that ", "which "].map((q) => `${q}we ${v} ${g}`).concat(`${g} which we ${v}`)).concat(`where we ${v}`);
+    return { goc: `We ${x.v} ${x.gt[0]} a ${x.adj} ${x.dt}. It was ${x.vt}.`, hai: `The ${x.adj} ${x.dt} ___ ${x.vt}.`,
+      ans: ["was", "is"].flatMap((be) => md(x.v).map((m) => `${m} ${be}`)).concat(md(x.tiepDien).map((m) => `${m} was`), [`we ${x.v} ${x.gt[0]}`, `that we ${x.v} ${x.gt[0]}`, `which we ${x.v} ${x.gt[0]}`, `where we ${x.v}`].flatMap((m) => [`${m} was located`, `${m} was right`])) }; },
+  "because of": (x) => ({ goc: `${x.S} because of the ${x.dt} in ${x.o}.`, hai: `${x.S} because ${x.o} ___.`,
+    ans: ["", "too ", "so ", "very ", "really ", "extremely ", "quite ", "terribly ", "incredibly ", "much too ", "far too "].map((m) => `was ${m}${x.adj}`)
+      .concat(["got", "felt", "became"].flatMap((v) => ["", "too ", "so ", "very ", "really "].map((m) => `${v} ${m}${x.adj}`)), `was getting ${x.adj}`, `was getting too ${x.adj}`, x.them || []) }),
+  "stop … from": (x) => ({ goc: `We couldn't go ${x.ving} because of the ${x.dt}.`, hai: `The ${x.dt} stopped ___ ${x.ving}.`, ans: ["us from going", "us from", "us going", "our going"] }),
   "never … than": (x) => ({ goc: `This is the best ${x.dt} I have ever ${x.v}.`, hai: "I have never ___ than this one.",
-    ans: [`a better ${x.dt}`, `a ${x.dt} better`, `any better ${x.dt}`, `any ${x.dt} better`].concat(["that is", "that's", "which is", "that was", "which was"].map((r) => `a ${x.dt} ${r} better`),
-      [`better ${x.dt}s`, `${x.dt}s better`, `any better ${x.dt}s`, `any ${x.dt}s better`, "anything better", "a better one"]).map((a) => `${x.v} ${a}`)
-      .concat((DONG_NGHIA[x.v] || []).flatMap((v) => [`a better ${x.dt}`, `a ${x.dt} better`, `any better ${x.dt}`, `any ${x.dt} better`, "anything better"].map((a) => `${v} ${a}`))) })
+    ans: [x.v, x.v2].flatMap((v) => [x.dt].concat(DONG_NGHIA[x.dt] || []).flatMap((d) => [`a better ${d}`, `a ${d} better`, `any better ${d}`, `any ${d} better`, `a ${d} that is better`, `a ${d} that's better`, `a ${d} which is better`, `a ${d} that was better`,
+      `any ${d} that is better`, `any ${d} that's better`, `any ${d} which is better`, `better ${d}s`, `any better ${d}s`, `${d}s better`, `any ${d}s better`]).concat("anything better", "a better one").map((a) => `${v} ${a}`)) })
 };
 const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay gặp, app không được chấm đúng
   1: {
@@ -396,13 +398,13 @@ const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay
     37: { ct: "enough to", x: { S: "My cousin", adj: "young", v: "drive", o: "a car" }, sai: ["enough old to drive", "old enough drive", "too old to drive", "young enough to drive"] },
     38: { ct: "belong to", x: { vat: "bicycle" }, sai: ["bicycle belongs to", "bicycle belong", "belong to bicycle", "bicycle is belong to"] },
     39: { ct: "tường thuật câu hỏi Wh", x: { v: "buy", qk: "bought", vat: "lamp", ai: "Kate" }, sai: ["where did I buy", "where I buy", "where had I bought", "where you bought"] },
-    40: { ct: "unless", x: { v: "start", t: "now", kq: "finish in time" }, sai: ["you don't start", "you will start", "you started", "you starting"] }
+    40: { ct: "because of", x: { S: "I couldn't sleep", dt: "heat", adj: "hot", o: "my room", them: ["was boiling", "was boiling hot"] }, sai: ["was heat", "is hot", "the heat", "was hotly"] }
   },
   6: {
     37: { ct: "find it", x: { v: "learn", ving: "learning", o: "new words", adj: "hard", ai: "my grandmother" }, sai: ["hard to learn", "it hard learn", "it hardly to learn", "that hard to learn"] },
-    38: { ct: "mệnh đề có giới từ", x: { v: "stayed", gt: ["at", "in"], adj: "small", dt: "hotel", vp: "was next to the beach" }, sai: ["we stayed", "which we stayed", "we stayed at it", "where we stayed at"] },
-    39: { ct: "because of", x: { S: "They", vp: "stopped the match" }, sai: ["was heavy rain", "rained heavy", "is raining heavily", "heavy rained"] },
-    40: { ct: "never … than", x: { dt: "film", v: "seen" }, sai: ["seen a best film", "seen a good film", "see a better film", "seen a more good film"] }
+    38: { ct: "mệnh đề có giới từ", x: { v: "stayed", tiepDien: "were staying", gt: ["at", "in"], adj: "small", dt: "hotel", vt: "next to the beach" }, sai: ["we stayed was", "we stayed at", "we stayed at it was", "where we stayed at was"] },
+    39: { ct: "stop … from", x: { ving: "swimming", dt: "storm" }, sai: ["us to go", "us from go", "we from going", "us not going"] },
+    40: { ct: "never … than", x: { dt: "film", v: "seen", v2: "watched" }, sai: ["seen a best film", "seen a good film", "see a better film", "seen a more good film"] }
   }
 };
 // loại văn bản, chủ đề của đoạn điền từ và bài đọc (lời giao việc từng phiên), kèm chữ có trong đoạn làm căn cứ
@@ -411,8 +413,8 @@ const LOAI_DOAN = {
   2: { dien: ["news article", "a lost parrot", /^[A-Z ]+\n[\s\S]*last week\.\n[\s\S]*she said/], doc: ["introduction", "the saola", /^The saola is one of the rarest animals in the world\./] },
   3: { dien: ["diary page", "a class play", /^Friday 12 March\n[\s\S]*\nIt is almost midnight now[\s\S]*Tonight I learnt/], doc: ["leaflet", "a treasure hunt", /^TREASURE HUNT[\s\S]*The teams:[\s\S]*The rules:[\s\S]*Sign up at/] },
   4: { dien: ["description of a place", "a town under the ground", /^LIFE IN COOBER PEDY\nCoober Pedy is a small town/], doc: ["personal story", "learning sign language", /^Last September,[\s\S]*When I said hello[\s\S]*one day I want to/] },
-  5: { dien: ["science article", "dreams", /^WHAT HAPPENS WHEN WE DREAM\?\nNearly everybody has dreams/], doc: ["interview", "a tree doctor", /^OUR CITY'S TREE DOCTOR\n[\s\S]*talked to our school magazine\.\n– What does a tree doctor do\?\n– /] },
-  6: { dien: ["opinion article", "being bored", /^IT'S OK TO BE BORED\n[\s\S]*\nSo try this today\./], doc: ["history of a food", "the first instant noodles", /^In 1957, a Japanese man called Momofuku Ando[\s\S]*went on sale in 1958/] }
+  5: { dien: ["science article", "dreams", /^WHAT HAPPENS WHEN WE DREAM\?\nNearly everybody has dreams/], doc: ["interview", "a tree doctor", /^OUR CITY'S TREE DOCTOR\n[\s\S]*talked to our school magazine\.\n(Reporter: [^\n]*\?\nMrs Kim: [^\n]*(\n|$)){4}$/] },
+  6: { dien: ["opinion article", "being bored", /^IT'S OK TO BE BORED\n[\s\S]*\nSo try this today\./], doc: ["history of a food", "instant noodles", /^THE STORY OF INSTANT NOODLES\nIn 1957, Momofuku Ando[\s\S]*went on sale in 1958/] }
 };
 
 /* ---------- kiểm tra một đề (ném lỗi ở chỗ sai đầu tiên) ---------- */
@@ -525,13 +527,13 @@ function kiem(b, ev) {
     const q = qs[k - 1], c = TU_GOC[N][k], cho = `${c.truoc}___ (${c.goc})${/^[,.]/.test(c.sau) ? "" : " "}${c.sau}`, dang = HO_TU[c.goc] && HO_TU[c.goc][c.can];
     assert.ok(q.q.startsWith(LD_DANG), at(k) + ": lời dặn"); assert.ok(q.q.includes(cho), `${at(k)}: câu có “${cho}”`); assert.ok(dang, `${at(k)}: HO_TU có dạng ${c.can} của ${c.goc}`);
     if (c.tin) assert.ok(q.q.includes(c.tin), `${at(k)}: câu có dấu hiệu nghĩa trái “${c.tin}”`); assert.equal(c.can === "trai", !!c.tin, at(k) + ": từ trái nghĩa cần dấu hiệu trong câu");
-    assert.deepEqual(q.ans, [dang + (c.nhieu ? "s" : "")], at(k) + ": đáp án theo họ từ"); assert.ok(!Quiz.isRight(q, c.goc), at(k) + ": gõ lại từ gốc là sai"); assert.ok(q.x.includes(c.goc) && q.x.includes(q.ans[0]), at(k) + ": lời giải ghi từ gốc và đáp án");
+    assert.deepEqual(q.ans, [dang + (c.nhieu ? "s" : "")].concat(c.them || []), at(k) + ": đáp án theo họ từ"); assert.ok(!Quiz.isRight(q, c.goc), at(k) + ": gõ lại từ gốc là sai"); assert.ok(q.x.includes(c.goc) && q.x.includes(q.ans[0]), at(k) + ": lời giải ghi từ gốc và đáp án");
   }
   // câu 35–36: cụm trong mục từ điển
   const W = TU_DIEN[N], muc = T.tudien.text.split("\n"), cums = muc.slice(1).map((l) => (/^• ([a-z' ]+?)(?: \([^)]*\))?: /.exec(l) || [])[1]);
   assert.ok(muc[0].startsWith(W.muc + " (noun") && cums.length >= 3 && cums.every((c) => c && c.includes(W.muc)), b.id + ": mục từ điển có nghĩa và từ ba cụm chứa từ đó (nhiều cụm hơn số chỗ trống)");
   [35, 36].forEach((k) => {
-    const q = qs[k - 1], c = W[k], dung = doiDang(c.cum, c.doi, c.so), dungs = (c.nhieu ? [doiDang(soNhieu(c.cum), c.doi, c.so)] : []).concat(dung, kieuMi(dung));
+    const q = qs[k - 1], c = W[k], dungs = (c.nhieu ? soNhieu(c.cum) : [c.cum]).flatMap((cum) => [].concat(c.so || "").map((so) => doiDang(cum, c.doi, so))).flatMap((a) => [a, kieuMi(a)]);
     assert.ok(cums.includes(c.cum), `${at(k)}: cụm “${c.cum}” có trong mục từ điển`); assert.ok(q.q.startsWith(LD_CUM) && q.q.includes(`${c.truoc}___${/^[,.]/.test(c.sau) ? "" : " "}${c.sau}`), at(k) + ": lời dặn, chữ hai bên chỗ trống");
     assert.deepEqual(q.ans, [...new Set(dungs)], at(k) + ": đáp án là cụm đã đổi dạng"); q.ans.forEach((a) => assert.ok(soTu(a) >= 2 && soTu(a) <= 3 && a.length <= 20, at(k) + ": 2–3 từ"));
     if (c.doi !== "nguyen") assert.ok(!Quiz.isRight(q, c.cum), at(k) + ": chưa đổi dạng là sai");
@@ -540,7 +542,7 @@ function kiem(b, ev) {
   for (let k = 37; k <= 40; k++) {
     const q = qs[k - 1], c = VIET_LAI[N][k], r = CAU_TRUC[c.ct](c.x);
     assert.equal(q.q, `${LD_VIET}${r.goc}\n→ ${r.hai}`, at(k) + ": câu gốc và câu thứ hai dựng lại từ các phần của câu"); assert.deepEqual(q.ans, r.ans, at(k) + ": ans là mọi cách viết đúng, không thiếu, không thừa");
-    q.ans.forEach((a) => { assert.ok(soTu(a) >= 2 && soTu(a) <= 7, `${at(k)}: “${a}” có 2–7 từ`); assert.ok(a.length <= (a === q.ans[0] ? 20 : 30), `${at(k)}: “${a}” dài không quá 20 kí tự (cách viết khác: 30)`); [a, a.toUpperCase(), a.replace(/'/g, "’"), a + "."].forEach((g) => assert.ok(Quiz.isRight(q, g), `${at(k)}: gõ “${g}” là đúng`)); });
+    q.ans.forEach((a) => { assert.ok(soTu(a) >= 2 && soTu(a) <= 7, `${at(k)}: “${a}” có 2–7 từ`); assert.ok(a.length <= (a === q.ans[0] ? 20 : 40), `${at(k)}: “${a}” dài không quá 20 kí tự (cách viết khác: 40)`); [a, a.toUpperCase(), a.replace(/'/g, "’"), a + "."].forEach((g) => assert.ok(Quiz.isRight(q, g), `${at(k)}: gõ “${g}” là đúng`)); });
     c.sai.forEach((g) => assert.ok(!Quiz.isRight(q, g), `${at(k)}: gõ “${g}” là sai`));
   }
 }
@@ -654,7 +656,7 @@ const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$
 const NGOAI_SACH = { oliver: "tên người", mock: "lời dặn", format: "lời dặn", phonetics: "lời dặn", parrot: "tên đoạn ghi TALKING BIRD, đoạn kể con chim biết nói", horns: "đoạn ghi on its head, dài đến fifty centimetres", centimetres: "đơn vị đo, học từ tiểu học",
   polite: "politely có trong sách", fiftieth: "số thứ tự của fifty", spoke: "quá khứ của speak",
   treasure: "tên trò chơi (treasure hunt), cách chơi tả ngay trong tờ rơi", opals: "giải thích ngay sau: beautiful stones of many colours", peace: "từ gốc của peaceful, có trong sách",
-  momofuku: "tên người", ando: "tên người", "ando's": "tên người", instant: "tên món ăn (instant noodles, mì ăn liền), bài đọc ghi anyone could cook at home in a few minutes",
+  momofuku: "tên người", ando: "tên người", "ando's": "tên người", osaka: "tên thành phố ở Nhật Bản", instant: "tên món ăn (instant noodles, mì ăn liền), bài đọc ghi anyone could cook at home in a few minutes",
   employ: "từ gốc của employee, có trong sách", employer: "nghĩa ghi ngay trong lời giải", slip: "cụm của mục từ điển, nghĩa ghi ngay trong mục", slips: "cụm của mục từ điển, nghĩa ghi ngay trong mục" };
 const BQT = { went: "go", made: "make", took: "take", came: "come", gave: "give", saw: "see", got: "get", grew: "grow", taught: "teach", said: "say", won: "win", felt: "feel", told: "tell", met: "meet", left: "leave", kept: "keep", brought: "bring", fell: "fall", bought: "buy",
   held: "hold", lost: "lose", learnt: "learn", sang: "sing", found: "find", flew: "fly", drawn: "draw", hidden: "hide", fed: "feed", began: "begin", known: "know" };
@@ -680,8 +682,8 @@ if (SACH.length) {
     "mệnh đề quan hệ": /defining relative clauses/, "advise that": /suggest \/ advise \/ recommend/,
     "so sánh trạng từ": /comparative forms of adverbs/, "hiện tại hoàn thành": /present perfect/, "tường thuật câu hỏi": /reported speech \(yes \/ no questions\)/, "so … that": /\bso \w+ that\b/,
     "the first time": /\bthe first time i\b/, "mind + V-ing": /\bwould you mind \w+ing\b/, "run out of": /\brun out of\b/, "whose": /which, who,? and whose/,
-    "enough to": /\b\w+ enough to \w+/, "belong to": /\bbelongs? to\b/, "tường thuật câu hỏi Wh": /reported speech \(questions\)/, "unless": /\bunless i \w+/, "find it": /\bfind it (easy|difficult) to\b/,
-    "mệnh đề có giới từ": /defining relative clauses/, "because of": /\bbecause of\b/, "never … than": /\bthe best \w+ i've ever\b/ };
+    "enough to": /\b\w+ enough to \w+/, "belong to": /\bbelongs? to\b/, "tường thuật câu hỏi Wh": /reported speech \(questions\)/, "find it": /\bfind it (easy|difficult) to\b/,
+    "mệnh đề có giới từ": /defining relative clauses/, "because of": /\bbecause of\b/, "stop … from": /\bstop you from \w+ing\b/, "never … than": /\bthe best \w+ i've ever\b/ };
   Object.values(VIET_LAI).flatMap((v) => Object.values(v).map((c) => c.ct)).forEach((c) => { assert.ok(CT_SACH[c], `thêm cấu trúc “${c}” vào CT_SACH`); assert.ok(CT_SACH[c].test(S69), `cấu trúc “${c}” có trong sách Tiếng Anh 6–9`); });
   // từ ngoài sách Tiếng Anh 4–9 (câu gõ đáp án: chỉ cách viết đầu, cách con thấy ở lời chữa)
   const ngoai = new Set(DE.flatMap((b) => [...tuSach([b.note].concat(b.questions.flatMap((q) => [q.q, q.x].concat(q.o || [], q.ans ? [q.ans[0]] : [], chuSvg(q))), Object.values(b.passages).map((p) => p.text)).join(" | "))].filter((w) => !bien(w).some((x) => hoc.has(x)))));
