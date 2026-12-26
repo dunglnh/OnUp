@@ -1,5 +1,6 @@
 // Tính lại đáp án ngân hàng Toán 7 cuối kì I (data/banks/7-toan.js): hai đề cố định toan7-ck1-de1, toan7-ck1-de2 và các câu riêng
-// của đề ngẫu nhiên toan7-ck1-ngau-nhien (Phiên N7-ck1-toan; Toán 7 tập một, Bài 1–19). Mỗi câu khớp đúng một mục của CHECKS (chữ has
+// của đề ngẫu nhiên toan7-ck1-ngau-nhien (Phiên N7-ck1-toan; 42 câu cuối của Phiên BS6-8-hk1-toan, ô ghi ở THEM, để chủ đề nào cũng có từ
+// 10 câu chấm tự động; Toán 7 tập một, Bài 1–19). Mỗi câu khớp đúng một mục của CHECKS (chữ has
 // nằm trong đề bài hoặc một lựa chọn) rồi so đáp án với kết quả tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai a, đúng/sai 4 ý a (từng ý
 // tính lại), trả lời bằng số ans, nối cột r của từng ô l, sắp xếp o; tự luận: các bước trong thang chấm và đáp án gợi ý.
 // Số hữu tỉ tính chính xác ({n, d}); luỹ thừa với số mũ tự nhiên, thứ tự thực hiện phép tính, quy tắc chuyển vế (phương trình bậc nhất
@@ -12,7 +13,7 @@
 // trong cùng phía, tổng ba góc của tam giác, góc ngoài, các yếu tố bằng nhau của hai tam giác và trường hợp bằng nhau, trục số, biểu đồ
 // hình quạt tròn (góc ở tâm khớp số phần trăm) và biểu đồ đoạn thẳng (điểm theo trục số, số ghi trên điểm); chữ trong hình cỡ từ 13,
 // nằm trọn trong khung, không đè nhau. Rồi kiểm tra như các script Toán 9, Toán 5 cuối kì I: ma trận (mỗi ô rút 1 câu và có 4 câu: một
-// câu ở mỗi đề cố định, hai câu riêng; rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng; đã làm hết một đề cố định thì không gặp lại câu của
+// câu ở mỗi đề cố định, hai câu riêng, chưa kể câu ở THEM; rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng; đã làm hết một đề cố định thì không gặp lại câu của
 // đề đó), câu tự luận chỉ ở hai ô Vận dụng chứng minh hai tam giác bằng nhau, đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn
 // dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không lặp chữ của nhãn chủ đề, đúng/sai 4 ý không lặp kiểu Đ/S,
 // đề bài không trùng câu nào trong data/banks/7-toan.js, không gần trùng câu của data/banks/6-toan.js (cặp từ liền nhau chung), dò lộ

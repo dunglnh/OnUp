@@ -2,8 +2,9 @@
    App chỉ tải file này khi mở một đề trong đó. Dạng câu hỏi: xem đầu data/banks/index.js. */
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Toán 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 8 tập một, Bài 1–20; Phiên N8-ck1-toan) ----------
-     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 50 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có một câu ở mỗi đề
-     cố định và hai câu riêng. Câu tự soạn; đáp án tính lại (đa thức tính chính xác), hình và biểu đồ đọc lại bằng tests/toan8-ck1.js.
+     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 88 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có một câu ở mỗi đề
+     cố định và từ hai câu riêng (32 câu cuối của Phiên BS6-8-hk1-toan). Câu tự soạn; đáp án tính lại (đa thức tính chính xác), hình và
+     biểu đồ đọc lại bằng tests/toan8-ck1.js.
      Đa thức viết như sách: luỹ thừa bằng chữ số mũ (x²), dấu nhân “·”; không dùng điều tập một chưa dạy (phân thức, phương trình,
      định lí Pythagore, tam giác đồng dạng). */
   "toan8-ck1-de1": {

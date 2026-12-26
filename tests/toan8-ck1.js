@@ -1,5 +1,6 @@
 // Tính lại đáp án ngân hàng Toán 8 cuối kì I (data/banks/8-toan.js): hai đề cố định toan8-ck1-de1, toan8-ck1-de2 và các câu riêng
-// của đề ngẫu nhiên toan8-ck1-ngau-nhien (Phiên N8-ck1-toan; Toán 8 tập một, Bài 1–20). Mỗi câu khớp đúng một mục của CHECKS (chữ has
+// của đề ngẫu nhiên toan8-ck1-ngau-nhien (Phiên N8-ck1-toan; 32 câu cuối của Phiên BS6-8-hk1-toan, ô ghi ở THEM, để chủ đề nào cũng có từ
+// 10 câu chấm tự động; Toán 8 tập một, Bài 1–20). Mỗi câu khớp đúng một mục của CHECKS (chữ has
 // nằm trong đề bài hoặc một lựa chọn) rồi so đáp án với kết quả tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai 4 ý a (từng ý
 // tính lại), trả lời bằng số ans, nối cột r của từng ô l, sắp xếp o; tự luận: mọi đẳng thức trong thang chấm và đáp án gợi ý tính lại,
 // điều phải chứng minh thử bằng số trên nhiều hình ngẫu nhiên.
@@ -13,7 +14,7 @@
 // đường phân giác; biểu đồ cột, cột kép, đoạn thẳng, hình quạt tròn đọc lại từ hình (số ở đỉnh cột, điểm khớp trục; góc ở tâm khớp số
 // phần trăm); câu “Tìm x, biết … = 0” bằng phân tích thành nhân tử (Phiên RS8): tìm mọi giá trị của x bằng code (nghiemX), lời giải có tích
 // bằng đa thức đề cho. Rồi kiểm tra như script Toán 7 cuối kì I: ma trận (mỗi ô rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng;
-// ô Hiểu, Vận dụng của Bài 9 thêm 3 câu riêng “Tìm x”;
+// ô Hiểu, Vận dụng của Bài 9 thêm 3 câu riêng “Tìm x”, ô ở THEM thêm số câu ghi ở đó;
 // rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng; đã làm hết một đề cố định thì không gặp lại câu của đề đó), câu tự luận chỉ ở hai ô Vận
 // dụng (phân tích đa thức thành nhân tử, chứng minh tứ giác là hình bình hành), đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn
 // dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa chọn, không lặp chữ của nhãn chủ đề, đúng/sai 4 ý không lặp kiểu Đ/S,

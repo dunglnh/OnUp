@@ -2,8 +2,8 @@
    App chỉ tải file này khi mở một đề trong đó. Dạng câu hỏi: xem đầu data/banks/index.js. */
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Toán 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 7 tập một, Bài 1–19; Phiên N7-ck1-toan) ----------
-     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 50 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có một câu ở mỗi đề
-     cố định và hai câu riêng. Câu tự soạn; đáp án tính lại, hình đọc lại bằng tests/toan7-ck1.js. Góc ở giao điểm của hai đường thẳng
+     Hai đề cố định 25 câu (10 Biết, 8 Hiểu, 7 Vận dụng) và 92 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có một câu ở mỗi đề
+     cố định và từ hai câu riêng (42 câu cuối của Phiên BS6-8-hk1-toan). Câu tự soạn; đáp án tính lại, hình đọc lại bằng tests/toan7-ck1.js. Góc ở giao điểm của hai đường thẳng
      với một cát tuyến đánh số như Hình 3.18 của sách: 1 dưới phải, 2 dưới trái, 3 trên trái, 4 trên phải. */
   "toan7-ck1-de1": {
     note: "Toán 7 tập một, Bài 1–19: số hữu tỉ, số thực; góc và đường thẳng song song; tam giác bằng nhau; thu thập và biểu diễn dữ liệu. Trường dạy Chương V (dữ liệu, biểu đồ) ở học kì II thì bỏ qua các câu đó.",

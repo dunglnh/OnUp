@@ -1,11 +1,11 @@
 // Tính lại đáp án ngân hàng Toán 6 cuối kì I (data/banks/6-toan.js): hai đề cố định toan6-ck1-de1, toan6-ck1-de2 và các câu
-// riêng của đề ngẫu nhiên toan6-ck1-ngau-nhien (Phiên N4; 30 câu cuối là chủ đề “Toán thực tế, suy luận” của Phiên 9ae, L59: bảng TT,
-// bảng dạng × mức, dò lộ đáp án trong chủ đề và với cả kho). Mỗi câu: kiểm tra đề có đúng số liệu (has) rồi so đáp án với kết quả
+// riêng của đề ngẫu nhiên toan6-ck1-ngau-nhien (Phiên N4; câu riêng 59–88 là chủ đề “Toán thực tế, suy luận” của Phiên 9ae, L59: bảng TT,
+// bảng dạng × mức, dò lộ đáp án trong chủ đề và với cả kho; hai câu cuối của Phiên BS6-8-hk1-toan: bảng them, THEM). Mỗi câu: kiểm tra đề có đúng số liệu (has) rồi so đáp án với kết quả
 // tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai a, đúng/sai 4 ý a (4 ý), trả lời bằng số ans, nối cột r[i] của
 // từng ô l[i], sắp xếp thứ tự o; tự luận: các số trong thang chấm và đáp án gợi ý. Câu có hình: đọc toạ độ trong hình (trục số,
 // tứ giác trên lưới ô vuông, cạnh song song, vuông góc, bằng nhau, diện tích, chu vi, trục và tâm đối xứng) rồi mới tính.
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv, mỗi ô (chủ đề, mức) có ít nhất gấp đôi số câu ô đó rút, rút thử nhiều lần
-// ra đúng 9 Biết, 8 Hiểu, 8 Vận dụng (Phiên 9ae; trước đó 10 – 8 – 7), nhiều nhất 2 câu tự luận.
+// ra đúng 9 Biết, 8 Hiểu, 8 Vận dụng (Phiên 9ae; trước đó 10 – 8 – 7), nhiều nhất 2 câu tự luận; mọi chủ đề có từ 10 câu chấm tự động.
 // Chạy: node tests/toan6-ck1.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
