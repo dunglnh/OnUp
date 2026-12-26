@@ -240,13 +240,13 @@ const docDoThi = (svg) => {
     ra[t.t] = { V: tron((p[0] - O[0]) / bx, 6), m: tron((O[1] - p[1]) / by, 6) }; }); return ra;
 };
 
-/* Tấm ván nghiêng (đa giác tô line, cạnh đầu là mặt ván), thùng hàng (tô sun-soft) có hai đỉnh nằm trên mặt ván, bốn mũi tên 1, 2, 3, 4. Trả
+/* Tấm ván nghiêng (đa giác tô line, cạnh đầu là mặt ván), thùng hàng (tô sun-soft) có hai đỉnh nằm trên mặt ván, bốn mũi tên x, y, z, t. Trả
    về cho từng mũi tên: vuong (1: vuông góc và hướng vào ván, −1: hướng ra), doc (±1: dọc theo ván), dung (1: thẳng đứng xuống), dat (khoảng
    cách từ gốc mũi tên tới mặt ván). */
 const docVan = (svg) => {
   const T = texts(svg), P = tags(svg, "polygon"), [A, B] = pts(P.find((p) => p.fill === "line").points), thung = pts(P.find((p) => p.fill === "sun-soft").points), d = dist(A, B), u = [(B[0] - A[0]) / d, (B[1] - A[1]) / d], vao = [-u[1], u[0]];
   const cach = (p) => Math.abs(cheo(u, [p[0] - A[0], p[1] - A[1]])); assert.ok(vao[1] > 0.5 && u[1] < -0.2, "mặt ván nghiêng"); assert.equal(thung.filter((p) => cach(p) < 0.2).length, 2, "đáy thùng nằm trên mặt ván");
-  const ra = {}; muiTen(svg, "acc").forEach((m) => { const t = ganNhat(T, m.dinh, /^[1-4]$/); assert.ok(dist(tamChu(t), m.dinh) < 20 && !(t.t in ra), "chữ " + t.t + " ở gần đầu mũi tên");
+  const ra = {}; muiTen(svg, "acc").forEach((m) => { const t = ganNhat(T, m.dinh, /^[xyzt]$/); assert.ok(dist(tamChu(t), m.dinh) < 20 && !(t.t in ra), "chữ " + t.t + " ở gần đầu mũi tên");
     ra[t.t] = { vuong: m.u[0] * vao[0] + m.u[1] * vao[1], doc: m.u[0] * u[0] + m.u[1] * u[1], dung: m.u[1], dat: cach(m.goc) }; });
   assert.equal(Object.keys(ra).length, 4); return ra;
 };
@@ -527,7 +527,7 @@ const CHECKS = [
   { id: "moi", has: "Một chai thuỷ tinh rỗng có khối lượng", right: (q) => { const [m0, m1, Dn, Dd] = so(q, /rỗng có khối lượng ([\d ]+) g\. .* cả chai và nước có khối lượng ([\d ]+) g\. .* của nước là ([\d,]+) g\/cm³, của dầu hoả là ([\d,]+) g\/cm³/), V = (m1 - m0) / Dn;
     coX(q, `= ${vn(V)} (cm³)`, `= ${vn(Dd * V)} (g)`); return tron(m0 + Dd * V, 6); } },
   /* ----- Bài 15: áp suất trên một bề mặt ----- */
-  { id: "moi", has: "kéo lên một con dốc như hình bên", right: (q) => { const M = docVan(q.svg), d = mot(q, Object.keys(M).filter((t) => M[t].vuong > 0.9999 && M[t].dat < 0.3), "vuông góc với mặt dốc, hướng vào mặt dốc"); assert.ok(M[1].dung > 0.9999 && Math.abs(M[3].doc) > 0.9999 && M[4].vuong < -0.9999, "lời giải tả đúng ba mũi tên còn lại"); return "Mũi tên " + d; } },
+  { id: "moi", has: "kéo lên một con dốc như hình bên", right: (q) => { const M = docVan(q.svg), d = mot(q, Object.keys(M).filter((t) => M[t].vuong > 0.9999 && M[t].dat < 0.3), "vuông góc với mặt dốc, hướng vào mặt dốc"); assert.ok(M.x.dung > 0.9999 && Math.abs(M.z.doc) > 0.9999 && M.t.vuong < -0.9999, "lời giải tả đúng ba mũi tên còn lại"); return "Mũi tên " + d; } },
   { id: "moi", has: "Tủ lạnh nhà Mai đứng trên bốn chân", right: (q) => { const [S, p] = so(q, /là ([\d,]+) m²\. Tủ gây ra áp suất ([\d ]+) Pa/); coX(q, `${vn(p)} · ${vn(S)} = ${vn(p * S)}`); return tron(p * S, 6); } },
   { id: "moi", has: "đồng hồ gắn trên chiếc bơm chỉ", right: (q) => { const [b, p, k] = so(q, /chỉ ([\d,]+) bar với lốp xe máy và chỉ ([\d ]+) Pa với lốp xe đạp\. .* 1 bar = ([\d ]+) Pa/); assert.equal(k, 1e5); coX(q, `= ${vn(b * k)} (Pa)`, `${vn(p)} − ${vn(b * k)} = ${vn(p - b * k)}`); return tron(p - b * k, 6); } },
   { id: "moi", has: "Thùng A nặng gấp đôi thùng B", right: (q) => { const LAN = { "đôi": 2, "ba": 3, "bốn": 4 }, F = LAN[/nặng gấp (\S+) thùng B/.exec(q.q)[1]], S2 = LAN[/thùng A gấp (\S+) lần diện tích đáy/.exec(q.q)[1]]; return { 0.5: "chỉ bằng một nửa", 1: "vẫn bằng như vậy", 2: "lớn gấp đôi", 8: "lớn gấp tám lần" }[F / S2]; } },
@@ -605,7 +605,7 @@ hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị
   assert.throws(() => docBang(cau("điều chế barium carbonate (BaCO₃)").svg.replace(">Gốc acid<", ">Tên các gốc acid<")), /tràn khỏi ô/);
   assert.throws(() => thu("Đồ thị bên biểu diễn khối lượng theo thể tích của ba chất X, Y, Z", (h) => doiTen(h, "X", "Z")), /lời giải cần có/);
   assert.throws(() => docDoThi(cau("Đồ thị bên biểu diễn khối lượng theo thể tích của ba chất X, Y, Z").svg.replace(">30<", ">35<")), /đúng vạch trục V/);
-  assert.throws(() => thu("kéo lên một con dốc như hình bên", (h) => doiTen(h, "1", "4")), /ba mũi tên còn lại/);
+  assert.throws(() => thu("kéo lên một con dốc như hình bên", (h) => doiTen(h, "x", "t")), /ba mũi tên còn lại/);
   assert.equal(thu("Thanh chắn ở cổng một bãi xe", (h) => doiTen(h, "M", "P")), "Lực đặt tại P");
   assert.equal(thu("Vành một bánh xe được kéo thẳng xuống", (h) => doiTen(h, "d₁", "d₃")), "Đường d₁");
   assert.throws(() => thu("Một bình nước được kê nghiêng", (h) => doiTen(h, "(3)", "(2)")), /ba mũi tên còn lại/);
@@ -793,12 +793,11 @@ const DA_XEM = [
   "khtn8-ck1-ngau-nhien#29 → khtn8-ck1-ngau-nhien#39: dung dịch naoh", "khtn8-ck1-ngau-nhien#6 → khtn8-ck1-ngau-nhien#43: 2",
   "khtn8-ck1-ngau-nhien#32 → khtn8-ck1-ngau-nhien#43: 2", "khtn8-ck1-ngau-nhien#34 → khtn8-ck1-ngau-nhien#43: 2",
   "khtn8-ck1-ngau-nhien#55 → khtn8-ck1-ngau-nhien#43: 2", "khtn8-ck1-ngau-nhien#57 → khtn8-ck1-ngau-nhien#43: 2",
-  "khtn8-ck1-ngau-nhien#15 → khtn8-ck1-ngau-nhien#44: magnesium", "khtn8-ck1-ngau-nhien#63 → khtn8-ck1-ngau-nhien#51: mũi tên 2",
-  "khtn8-ck1-ngau-nhien#55 → khtn8-ck1-ngau-nhien#54: nên áp suất", "khtn8-ck1-ngau-nhien#56 → khtn8-ck1-ngau-nhien#54: áp suất lên",
-  "khtn8-ck1-ngau-nhien#60 → khtn8-ck1-ngau-nhien#54: nên áp suất", "khtn8-ck1-ngau-nhien#47 → khtn8-ck1-ngau-nhien#55: bằng một nửa",
-  "khtn8-ck1-ngau-nhien#20 → khtn8-ck1-ngau-nhien#60: áp suất không", "khtn8-ck1-ngau-nhien#20 → khtn8-ck1-ngau-nhien#60: suất không khí",
-  "khtn8-ck1-ngau-nhien#61 → khtn8-ck1-ngau-nhien#60: áp suất không", "khtn8-ck1-ngau-nhien#61 → khtn8-ck1-ngau-nhien#60: suất không khí",
-  "khtn8-ck1-ngau-nhien#51 → khtn8-ck1-ngau-nhien#63: mũi tên 3", "khtn8-ck1-ngau-nhien#6 → khtn8-ck1-ngau-nhien#73: 2",
+  "khtn8-ck1-ngau-nhien#15 → khtn8-ck1-ngau-nhien#44: magnesium", "khtn8-ck1-ngau-nhien#55 → khtn8-ck1-ngau-nhien#54: nên áp suất",
+  "khtn8-ck1-ngau-nhien#56 → khtn8-ck1-ngau-nhien#54: áp suất lên", "khtn8-ck1-ngau-nhien#60 → khtn8-ck1-ngau-nhien#54: nên áp suất",
+  "khtn8-ck1-ngau-nhien#47 → khtn8-ck1-ngau-nhien#55: bằng một nửa", "khtn8-ck1-ngau-nhien#20 → khtn8-ck1-ngau-nhien#60: áp suất không",
+  "khtn8-ck1-ngau-nhien#20 → khtn8-ck1-ngau-nhien#60: suất không khí", "khtn8-ck1-ngau-nhien#61 → khtn8-ck1-ngau-nhien#60: áp suất không",
+  "khtn8-ck1-ngau-nhien#61 → khtn8-ck1-ngau-nhien#60: suất không khí", "khtn8-ck1-ngau-nhien#6 → khtn8-ck1-ngau-nhien#73: 2",
   "khtn8-ck1-ngau-nhien#32 → khtn8-ck1-ngau-nhien#73: 2", "khtn8-ck1-ngau-nhien#34 → khtn8-ck1-ngau-nhien#73: 2",
   "khtn8-ck1-ngau-nhien#55 → khtn8-ck1-ngau-nhien#73: 2", "khtn8-ck1-ngau-nhien#57 → khtn8-ck1-ngau-nhien#73: 2",
   "khtn8-ck1-ngau-nhien#71 → khtn8-ck1-ngau-nhien#75: trục đi qua", "khtn8-ck1-ngau-nhien#73 → khtn8-ck1-ngau-nhien#75: trục đi qua",
