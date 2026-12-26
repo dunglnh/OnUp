@@ -258,14 +258,14 @@ const docVongDoi = (svg) => {
 /* ---------- bảng tra (theo sách Khoa học 5 và lời giải của câu) ---------- */
 // hỗn hợp: "dd" là dung dịch (chất hoà tan, phân bố đều), "hh" là hỗn hợp nhưng không phải dung dịch
 const HON_HOP = { "mật ong": "dd", "si-rô": "dd", "muối": "dd", "sỏi": "hh", "thóc": "hh", "dầu ăn": "hh", "ớt băm": "hh",
-  "cát lẫn vỏ sò": "hh", "ô-rê-dôn": "dd", "tép cam": "hh", "cồn sát trùng": "dd" };
+  "cát lẫn vỏ sò": "hh", "ô-rê-dôn": "dd", "váng mỡ": "hh", "cồn sát trùng": "dd" };
 const SO_CHAT = { "bột ngũ cốc": 3, "dây đồng": 1, "đường trắng": 1, "nước đá tinh khiết": 1 }; // số chất trộn lẫn (hỗn hợp: từ hai chất)
 const honHop = (s) => { const k = Object.keys(HON_HOP).filter((m) => low(s).includes(m)); assert.equal(k.length, 1, `“${s}”: cần đúng một chất trong bảng HON_HOP`); return HON_HOP[k[0]]; };
 // có chất mới được tạo thành (biến đổi hoá học) hay không
 const BIEN_DOI = { "táo": true, "que diêm": true, "thiu": true, "khét": true, "nước đá": false, "xé": false, "bơ": false, "kem": false, "nghiền": false,
   "cốc thuỷ tinh": false, "báo cũ": true, "rơm khô": true, "lá bàng": true, "rây bột": false, "nướng bánh": true, "cắt chiếc bánh": false, "rắc đường": false,
   "mực đỏ": false, "đậu biếc": true, "chuông đồng": true, "xoài": true };
-const DAU_HIEU = { "viên c sủi": "bọt khí", "sữa tươi": "vị chua", "que hương": "tàn" }; // dấu hiệu của chất mới
+const DAU_HIEU = { "viên c sủi": "bọt khí", "sữa tươi": "vón thành cục", "que hương": "tàn" }; // dấu hiệu của chất mới
 const bienDoi = (s) => { const k = Object.keys(BIEN_DOI).filter((m) => low(s).includes(m)); assert.equal(k.length, 1, `“${s}”: cần đúng một trường hợp trong bảng BIEN_DOI`); return BIEN_DOI[k[0]]; };
 const TRANG_THAI = { "nước rửa bát": "lỏng", "khí các-bô-níc": "khí", "muối hạt": "rắn", "bi ve": "rắn", "cục tẩy": "rắn", "viên phấn": "rắn", "đũa tre": "rắn",
   "nước mắm": "lỏng", "dầu ăn": "lỏng", "sữa đậu nành": "lỏng", "nước đá": "rắn", "nước lọc": "lỏng", "hơi nước": "khí", "cát": "rắn", "nước mưa": "lỏng", "khí trong bóng bay": "khí" };
@@ -273,7 +273,7 @@ const CHUYEN = { "phô mai": ["rắn", "lỏng"], "mỡ": ["lỏng", "rắn"], "
 const DE_CON = { "thỏ": "con", "vịt": "trứng", "rùa": "trứng", "cá chép": "trứng", "cá heo": "con", "trâu": "con", "chim bồ câu": "trứng",
   "cá sấu": "trứng", "dơi": "con", "sóc": "con", "hải cẩu": "con" };
 const NOI_LON = { "nai": "bụng mẹ", "chim sẻ": "ấp ở tổ", "cá vàng": "dưới nước" }; // con non lớn lên ở đâu trước khi ra đời
-const THU_TINH_TRONG = { "chim bồ câu": true, "cóc": false, "ngỗng": true, "khỉ": true, "trâu": true }; // thụ tinh bên trong cơ thể con cái
+const THU_TINH_TRONG = { "chim bồ câu": true, "cóc": false, "tắc kè": true, "khỉ": true, "trâu": true }; // thụ tinh bên trong cơ thể con cái
 const NGUON = { "đèn bàn học": "Năng lượng điện", "bếp ga": "Năng lượng chất đốt", "cây lúa": "Năng lượng mặt trời", "phơi sắn": "Năng lượng mặt trời", "cánh buồm": "Năng lượng gió", "guồng": "Năng lượng nước chảy" };
 const CHAT_DOT = { "Than đá": "mỏ", "Dầu mỏ": "giếng khoan", "Củi": "cành cây" };
 // máy chạy bằng chất đốt: chạy nhờ năng lượng của chất đốt khi cháy, thải ra khói, phải đổ thêm chất đốt khi đã cháy hết
@@ -281,21 +281,22 @@ const MAY_CHAT_DOT = { "nhờ năng lượng của dầu khi cháy": true, "nhan
 const TRANG_THAI_DOT = { "than đá": "rắn", "than củi": "rắn", "củi": "rắn", "xăng": "lỏng", "dầu hoả": "lỏng", "khí ga": "khí" }; // chất đốt
 // năng lượng: nguồn có sẵn trong thiên nhiên; việc phải có điện; vật đang dùng năng lượng; việc năng lượng điện giúp đồ dùng làm được
 const CO_SAN = { "ánh nắng": true, "gió": true, "dòng suối": true, "pin": false, "ắc quy": false, "ổ cắm điện": false };
-const CAN_DIEN = { "bếp củi": false, "là quần áo": true, "ti vi": true, "máy giặt": true };
+const CAN_DIEN = { "bếp củi": false, "là (ủi) quần áo": true, "ti vi": true, "máy giặt": true };
 const DUNG_NL = { "ghế gỗ": false, "đồng hồ": true, "cá vàng": true, "cây đậu": true };
+const NHO_GI = { "mái chèo": "người", "thuyền buồm": "gió", "máy nổ": "chất đốt", "xuôi dòng": "nước chảy" }; // thuyền, bè đi nhờ năng lượng nào
 const VIEC_DIEN = { "loa": "âm thanh", "bàn là": "nóng lên", "máy xay": "lưỡi dao" };
 const VIEC_MACH = { "pin": "cung cấp điện", "công tắc": "đóng hoặc ngắt", "vỏ nhựa": "truyền ra tay" };
 // đất: thứ tự nhiều ít của các thành phần (Hình 4, Bài 1); việc làm gây ra điều gì cho đất; loại rác theo ba thùng của sách (Bài 2)
 const THU_TU_DAT = { "chất khoáng": 1, "nước": 2, "không khí": 2, "mùn": 3 };
-const GAY_RA = { "chặt hết cây": "cuốn trôi", "pin hỏng": "chất độc", "rơm rạ": "tơi xốp" };
+const GAY_RA = { "chặt hết cây": "gió thổi", "pin hỏng": "chất độc", "rơm rạ": "tơi xốp" };
 const RAC = { "lõi ngô": "hữu cơ", "bìa": "tái chế", "bát sứ": "vô cơ" };
 // hoa: đặc điểm của bộ phận (Bài 13); thứ đem trồng mọc được cây con (Bài 14)
-const BO_PHAN_HOA = { "bao phấn": "chứa nhiều hạt phấn", "chỉ nhị": "nâng bao phấn", "cánh hoa": "có màu" };
-const TRONG_DUOC = { "cánh hoa hồng": false, "lá sen đá": true, "thân rau răm": true, "củ khoai lang": true };
+const BO_PHAN_HOA = { "bao phấn": "hạt nhỏ li ti", "chỉ nhị": "nâng bao phấn", "cánh hoa": "có màu" };
+const TRONG_DUOC = { "cánh hoa cúc": false, "lá sen đá": true, "thân rau răm": true, "củ khoai lang": true };
 const CAY = { "thanh long": "thân", "ngô": "hạt", "hướng dương": "hạt", "đậu xanh": "hạt" };
 const HOA = { "cam": "lưỡng tính", "đậu": "lưỡng tính", "bầu": "đơn tính", "mướp": "đơn tính" };
 const VONG_DOI = { "tằm": ["Trứng", "Tằm (ấu trùng)", "Nhộng", "Ngài tằm"], "mèo": ["thai", "sinh ra", "tự kiếm ăn", "trưởng thành"],
-  "châu chấu": ["đẻ ổ trứng", "nở ra", "lột xác", "trưởng thành"], "dê": ["tinh trùng", "phôi", "thai", "sinh ra"], "hướng dương": ["rễ mầm", "chồi mầm", "cây con", "nở hoa"],
+  "châu chấu": ["đẻ ổ trứng", "nở ra", "lột xác", "trưởng thành"], "dê": ["tinh trùng", "phôi", "thai", "sinh ra"], "cải": ["rễ mầm", "chồi mầm", "cây con", "nở hoa"],
   "hoa mận": ["đầu nhuỵ", "ống phấn", "gặp tế bào", "quả non"], "bắp ngô": ["ánh nắng chiếu", "lớn lên", "ăn bắp", "đá bóng"] };
 // ý đúng, ý sai của câu đúng/sai (một ý và 4 ý): [mẫu nhận ra ý, đúng hay sai]
 const DUNG_SAI = [
@@ -305,7 +306,7 @@ const DUNG_SAI = [
   [/^Trứng gà không được thụ tinh thì .+ không nở thành gà con\.$/, true], // con non phát triển từ hợp tử (Bài 15)
   [/^Dựng cây nến trên đĩa sứ, đặt giữa mặt bàn trống\.$/, true], [/sát rèm/, false], [/không cho trẻ nhỏ nghịch lửa/, true], [/^Thổi tắt hết nến trước khi đi ngủ\.$/, true],
   [/nhờ dòng suối chảy\.$/, true], [/không có nắng thì máy không quay/, false], [/Phải đổ thêm dầu/, false], [/thải nhiều khói/, false],
-  [/^Hổ con mới sinh đã tự đi săn mồi\.$/, false], [/^Gà con mới nở được gà mẹ cho bú sữa\.$/, false], [/^Con non của loài nào cũng giống hệt con trưởng thành\.$/, false], [/^Nghé con bú sữa trâu mẹ/, true]
+  [/^Hổ con mới sinh đã tự đi săn mồi\.$/, false], [/^Gà con mới nở được gà mẹ cho bú sữa\.$/, false], [/^Con non của loài nào cũng trông giống bố mẹ, chỉ bé hơn\.$/, false], [/^Nghé con mới sinh được trâu mẹ nuôi bằng sữa\.$/, true]
 ];
 const dungSai = (y) => { const k = DUNG_SAI.filter(([re]) => re.test(y)); assert.equal(k.length, 1, "ý chưa có trong bảng DUNG_SAI: " + y); return k[0][1]; };
 const tra = (bang, s) => { const k = Object.keys(bang).filter((m) => low(s).includes(low(m))); assert.equal(k.length, 1, `“${s}”: cần đúng một mục trong bảng`); return bang[k[0]]; };
@@ -386,11 +387,11 @@ const CHECKS = [
   { has: "Trứng ruồi nở sau khoảng", right: (q) => { const a = +/nở sau khoảng (\d+) ngày/.exec(q.q)[1], b = +/thêm khoảng (\d+) ngày/.exec(q.q)[1], d = +/vào ngày (\d+) tháng 7/.exec(q.q)[1]; assert.ok(d + a + b <= 31, "vẫn trong tháng 7"); assert.ok(q.x.includes(`${d} + ${a} + ${b} = ${d + a + b}`)); return d + a + b; } },
   /* ----- 65 câu Phiên BS5-hk1-khoahoc thêm ----- */
   // đất
-  { has: "Tuấn đoán trong đất, mùn là nhiều nhất", right: (q) => { assert.notEqual(THU_TU_DAT["mùn"], 1, "Tuấn đoán sai"); return motDung(q, (o) => { const m = /^Sai, nhiều nhất thường là (.+)$/.exec(o); return !!m && THU_TU_DAT[m[1]] === 1; }); } },
+  { has: "Tuấn đoán thứ nhiều nhất trong đất là mùn", right: (q) => { assert.notEqual(THU_TU_DAT["mùn"], 1, "Tuấn đoán sai"); return motDung(q, (o) => { const m = /^Sai, nhiều nhất thường là (.+)$/.exec(o); return !!m && THU_TU_DAT[m[1]] === 1; }); } },
   { has: "Đất ở nơi nào cũng có lượng", right: (q) => dungSai(q.q) },
   { has: "Cân một khay đất ẩm", right: (q) => { const [a, b] = [...q.q.matchAll(/(\d+) g/g)].map((m) => +m[1]); assert.ok(q.x.includes(`${a} − ${b} = ${a - b}`)); return a - b; } },
-  { has: "vườn rau thuỷ canh", right: (q) => motDung(q, (o) => /^Chất khoáng/.test(o)) }, // chất khoáng, mùn cung cấp dinh dưỡng cho cây (Bài 1)
-  { has: "Đất ở một bãi rác cũ", right: (q) => motDung(q, (o) => /hút .*chất độc trong đất/.test(o)) },
+  { has: "Rau thuỷ canh không trồng trong đất", right: (q) => motDung(q, (o) => /pha sẵn chất khoáng/.test(o)) }, // chất khoáng, mùn cung cấp dinh dưỡng cho cây (Bài 1)
+  { has: "Rau trồng trên đất ở một bãi rác cũ", right: (q) => motDung(q, (o) => /hút .*chất độc có trong đất/.test(o)) },
   { has: "Nối mỗi việc làm với điều nó gây ra cho đất.", right: (q) => theoBang(q, GAY_RA) },
   { has: "Trên một sườn đồi trọc", right: (q) => { const a = +/dày (\d+) mm/.exec(q.q)[1], b = +/dày (\d+) cm/.exec(q.q)[1] * 10; assert.ok(q.x.includes(`= ${b} mm`) && q.x.includes(`${b} : ${a} = ${b / a}`)); return b / a; } },
   { has: "Nối mỗi thứ bỏ đi với loại rác", right: (q) => theoBang(q, RAC) },
@@ -400,7 +401,7 @@ const CHECKS = [
   { has: "Mỗi ý sau về các hỗn hợp đúng hay sai?", right: (q) => q.o.map(yDungSai) },
   { has: "“Lắc đều trước khi uống”", right: (q) => motDung(q, (o) => /không tan/.test(o)) },
   // trạng thái của chất
-  { has: "bị đổ, nước loang thành vũng", right: (q) => { const v = /(\d+) ml/.exec(q.q)[1]; return motDung(q, (o) => /^Khác hình dạng/.test(o) && o.endsWith("vẫn là " + v + " ml")); } }, // chất lỏng: hình dạng đổi, lượng không đổi
+  { has: "nước loang thành vũng mỏng", right: (q) => { const v = /(\d+) ml/.exec(q.q)[1]; return motDung(q, (o) => o === "Vẫn là " + v + " ml, chỉ khác hình dạng"); } }, // chất lỏng: hình dạng đổi, lượng không đổi
   { has: "sự thay đổi trạng thái của chất", right: (q) => q.l.map((l) => { const [a, b] = tra(CHUYEN, l); return `Từ ${a} sang ${b}`; }) },
   { has: "một bình khí cao ngang ngực", right: (q) => motDung(q, (o) => /bị nén.*chiếm chỗ rộng hơn/.test(o)) },
   { has: "“Đường là chất lỏng.”", right: (q) => motDung(q, (o) => /^Sai,.*hạt đường vẫn giữ hình dạng riêng/.test(o)) },
@@ -413,15 +414,15 @@ const CHECKS = [
   { has: "Quả xoài xanh vừa cứng vừa chua", right: (q) => bienDoi(q.q) },
   { has: "Vì sao làm vậy thì cuốc lâu mới bị gỉ?", right: (q) => motDung(q, (o) => /ngăn không khí ẩm/.test(o)) },
   // năng lượng
-  { has: "điều năng lượng điện giúp nó làm được", right: (q) => theoBang(q, VIEC_DIEN) },
+  { has: "việc nó làm được nhờ năng lượng điện", right: (q) => theoBang(q, VIEC_DIEN) },
   { has: "Lúc nằm ngủ yên", right: (q) => dungSai(q.q) },
   { has: "nguồn năng lượng của thiên nhiên?", right: (q) => motDung(q, (o) => o.split(", ").every((c) => tra(CO_SAN, c))) },
   { has: "Cả xóm mất điện", right: (q) => motDung(q, (o) => !tra(CAN_DIEN, o)) },
-  { has: "bác Ba chèo thuyền", right: (q) => motDung(q, (o) => /^Đôi tay/.test(o)) },
+  { has: "nhờ năng lượng của cơ thể người?", right: (q) => motDung(q, (o) => tra(NHO_GI, o) === "người") },
   { has: "KHÔNG dùng đến năng lượng?", right: (q) => motDung(q, (o) => !tra(DUNG_NL, o)) },
   { has: "Phần lớn xe máy, tàu thuỷ, máy bay", right: (q) => motDung(q, (o) => /^Chất đốt/.test(o)) },
   { has: "Mẹ Linh gom quần áo", right: (q) => motDung(q, (o) => /làm nóng từ đầu một lần/.test(o)) },
-  { has: "bóng bay tráng kim loại", right: (q) => motDung(q, (o) => /kim loại dẫn điện/.test(o)) },
+  { has: "bóng bay vỏ óng ánh", right: (q) => motDung(q, (o) => /kim loại dẫn được điện/.test(o)) },
   { has: "Dây đèn trang trí trước cổng", right: (q) => { const [a, b] = [...q.q.matchAll(/hết (\d+,\d+) số điện/g)].map((m) => Math.round(+m[1].replace(",", ".") * 10)), n = +/Sau (\d+) đêm/.exec(q.q)[1], v = (x) => String(x / 10).replace(".", ","); assert.ok(q.x.includes(`${v(a)} − ${v(b)} = ${v(a - b)}`) && q.x.includes(`${v(a - b)} × ${n} = ${v((a - b) * n)}`)); return ((a - b) * n) / 10; } },
   { has: "ổ cắm điện ở góc phòng toé lửa", right: (q) => { assert.ok(q.o.slice(1).every((o) => /nước|kéo|trùm/.test(o)), "ba việc sai: hắt nước, kéo dây, trùm khăn"); return motDung(q, (o) => /Tránh ra xa và gọi ngay người lớn/.test(o)); } },
   { has: "Nối mỗi bộ phận của mạch điện thắp sáng", right: (q) => theoBang(q, VIEC_MACH) },
@@ -434,9 +435,9 @@ const CHECKS = [
   { has: "Nhà kho của chú Hải", right: (q) => motDung(q, (o) => /^Ban ngày/.test(o)) },
   { has: "đã giúp Nam đá bóng như thế nào?", right: (q) => theoThuTu(q, "bắp ngô") },
   { has: "những quả cầu kim loại nhiều cánh", right: (q) => motDung(q, (o) => /^Gió/.test(o)) },
-  { has: "Cánh buồm của thuyền buồm", right: (q) => motDung(q, (o) => /nhiều gió/.test(o)) },
+  { has: "tấm bạt che phía có nắng của chuồng gà", right: (q) => motDung(q, (o) => /^Nắng .*sưởi ấm/.test(o)) },
   { has: "Khánh gắn mấy chiếc thìa nhựa", right: (q) => motDung(q, (o) => /nước phun mạnh hơn/.test(o)) },
-  { has: "Dân bản của Páo", right: (q) => q.o.map(dungSai) },
+  { has: "Người dân ở bản của Páo", right: (q) => q.o.map(dungSai) },
   { has: "Trên một hòn đảo xa bờ", right: (q) => motDung(q, (o) => /không có nắng.*có gió/.test(o)) },
   // hoa, hạt, cây con
   { has: "Ở hoa, sự thụ tinh xảy ra khi:", right: (q) => motDung(q, (o) => /sinh dục đực kết hợp với tế bào sinh dục cái/.test(o)) },
@@ -444,15 +445,15 @@ const CHECKS = [
   { has: "xảy ra ở một bông hoa mận", right: (q) => theoThuTu(q, "hoa mận") },
   { has: "Bổ đôi quả đu đủ", right: (q) => { assert.ok(/đu đủ thấy hàng trăm hạt/.test(q.q) && /xoài chỉ có một hạt/.test(q.q)); return motDung(q, (o) => /đu đủ có nhiều noãn hơn/.test(o)); } }, // mỗi hạt do một noãn thụ tinh mà thành
   { has: "vẽ một hạt ngô bổ dọc", right: (q) => { const h = docHat(q.svg); return q.l.map((l) => h[/^Số (\d)$/.exec(l)[1]]); } },
-  { has: "một cây hướng dương gieo từ hạt", right: (q) => theoThuTu(q, "hướng dương") },
+  { has: "một cây cải gieo từ hạt", right: (q) => theoThuTu(q, "cải") },
   { has: "đem trồng thì KHÔNG mọc thành cây con?", right: (q) => motDung(q, (o) => !tra(TRONG_DUOC, o)) },
   { has: "nhiều cỏ gấu", right: (q) => motDung(q, (o) => /nhặt bỏ hết thân và củ dưới đất/.test(o)) },
   // động vật
   { has: "Con vật nào dưới đây đẻ trứng?", right: (q) => motDung(q, (o) => tra(DE_CON, o) === "trứng") },
   { has: "trứng được thụ tinh bên ngoài cơ thể con cái?", right: (q) => motDung(q, (o) => !tra(THU_TINH_TRONG, o)) },
-  { has: "hình thành một con dê con", right: (q) => theoThuTu(q, "dê") },
+  { has: "hình thành một chú dê con", right: (q) => theoThuTu(q, "dê") },
   { has: "nơi con non lớn lên trước khi ra đời", right: (q) => theoBang(q, NOI_LON) },
-  { has: "Gà mái đang ấp những quả trứng", right: (q) => motDung(q, (o) => /^Phôi lớn dần/.test(o)) },
+  { has: "Gà mái nằm ấp trứng liền mấy tuần", right: (q) => motDung(q, (o) => /^Giữ ấm cho phôi/.test(o)) },
   { has: "Trứng gà không được thụ tinh", right: (q) => dungSai(q.q) },
   { has: "sự sinh sản của cá ngựa", right: (q) => { assert.ok(q.o.slice(1).every((o) => /ăn|bơi|sống/.test(o)), "ba câu hỏi kia về thức ăn, cách bơi, nơi sống"); return motDung(q, (o) => /ra đời/.test(o)); } },
   { has: "vòng đời của châu chấu", right: (q) => theoThuTu(q, "châu chấu") },
@@ -602,7 +603,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác c�
 // đi-ê-den tách ra từ đâu.
 const DA_XEM = [
   "de2#16 → own#61: Dầu mỏ",
-  "own#19 → de1#19: Nhuỵ", "own#20 → de1#19: Nhuỵ", "own#74 → de1#19: Nhuỵ", "de1#20 → de1#19: Nhuỵ", "de2#19 → de1#19: Nhuỵ", "de2#20 → de1#19: Nhuỵ",
+  "own#19 → de1#19: Nhuỵ", "own#20 → de1#19: Nhuỵ", "own#72 → de1#19: Nhuỵ", "own#74 → de1#19: Nhuỵ", "own#75 → de1#19: Nhuỵ", "de1#20 → de1#19: Nhuỵ", "de2#19 → de1#19: Nhuỵ", "de2#20 → de1#19: Nhuỵ",
   "own#15 → de2#13: Công tắc", "own#60 → de2#13: Công tắc", "de1#14 → de2#13: Công tắc", "de1#15 → de2#13: Công tắc", "de2#14 → de2#13: Công tắc"
 ];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
