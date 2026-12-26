@@ -84,7 +84,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
 
   /* ---------- Tiếng Anh 6 · Đề ngẫu nhiên cuối học kì I: câu riêng của ngân hàng (Phiên N5) ----------
-     Kho câu của đề ngẫu nhiên = 26 câu dưới đây + 50 câu của hai đề cố định ở trên (mọi câu có lv). Ma trận trong
+     Kho câu của đề ngẫu nhiên = 29 câu dưới đây (Phiên BS4-9-hk1-ta thêm 3 câu cuối để Unit 4, 5, 6 mỗi Unit có 10 câu chấm tự động cho
+     đề “Ôn chủ đề”) + 50 câu của hai đề cố định ở trên (mọi câu có lv). Ma trận trong
      data/banks/index.js: mỗi lần rút 25 câu, 10 Biết, 8 Hiểu, 7 Vận dụng; mỗi Unit 3–4 câu như đề 1, Pronunciation 2 câu,
      Reading 3 câu; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu riêng chỉ nằm ở ô ma trận có rút câu: thêm
      câu Vận dụng (sắp xếp câu, so sánh hơn, should/shouldn't), câu Biết của Unit 3, cùng hai đoạn đọc, mỗi đoạn 3 câu đủ ba mức.
@@ -130,15 +131,15 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Reading", type: "tf4", q: "Read the text again. Is each sentence true or false?", o: ["Mai's family is getting ready for Tet.", "Mai's mother is at the flower market.", "Mai and her brother are cleaning the kitchen.", "Mai's family visits their grandparents on the first day of Tet."], a: [true, false, false, true], x: "a) True: it's two days before Tet, and the family is very busy. b) False: her father is at the flower market; her mother is in the kitchen. c) False: they are cleaning the living room. d) True: the text says so.", lv: 2, p: "mai" },
       { topic: "Reading", type: "mc", q: "How can Hoa help Mai's family decorate the house?", o: ["She can make paper flowers for it.", "She can buy peach flowers.", "She can cook in the kitchen.", "She can clean the living room."], x: "Hoa is helping them decorate the house, and she can make beautiful paper flowers. So she can make paper flowers to decorate the house.", lv: 3, p: "mai" },
       { topic: "Unit 4 · My Neighbourhood", type: "order", q: "Put the sentences in the correct order.",
-        o: ["Nick: Excuse me. Is the old temple in this street?", "Linh: No, it isn't. It's in Rose Street.", "Nick: How can I get to Rose Street?", "Linh: Go straight and take the second turning on the left.", "Nick: The second turning, not the first one. Thanks a lot!"],
-        x: "Nick asks about the temple, and then he asks for the way to Rose Street. Linh gives him directions. Nick says them again and then says Thanks a lot!", lv: 2 },
-      { topic: "Unit 5 · Natural Wonders of Viet Nam", type: "tf4", q: "Read the sign at Blue Cave: “1. Stay with your guide. 2. Don't touch the rocks. 3. Wear strong shoes. 4. No food or drink in the cave.” Is each sentence true or false?",
-        o: ["Visitors must stay with their guide.", "Visitors mustn't touch the rocks.", "Visitors must take off their shoes.", "Visitors can have lunch in the cave."],
+        o: ["Nick: Excuse me. Is the old temple in this street?", "Linh: No, it isn't. It's in Rose Street.", "Nick: How can I get to Rose Street?", "Linh: Go straight and take the second turning on the left.", "Nick: OK, the second turning on the left. Thanks a lot!"],
+        x: "Nick asks about the temple, and then he asks the way to Rose Street. Linh tells him the way, and he says Thanks a lot!", lv: 2 },
+      { topic: "Unit 5 · Natural Wonders of Viet Nam", type: "tf4", q: "Read the sign at Blue Cave: “1. Be quiet. 2. Don't touch the rocks. 3. Wear strong shoes. 4. No food or drink in the cave.” Is each sentence true or false?",
+        o: ["Visitors must be quiet.", "Visitors mustn't touch the rocks.", "Visitors must take off their shoes.", "Visitors can have lunch in the cave."],
         a: [true, true, false, false],
-        x: "a) True: Stay with your guide = you must stay with your guide. b) True: Don't touch = you mustn't touch. c) False: visitors must wear strong shoes. d) False: there is no food or drink in the cave.", lv: 3 },
+        x: "a) True: Be quiet = you must be quiet. b) True: Don't touch = you mustn't touch. c) False: visitors must wear strong shoes. d) False: visitors mustn't eat or drink in the cave.", lv: 3 },
       { topic: "Unit 6 · Our Tet Holiday", type: "mc", q: "Tom is from Britain. He is going to visit a Vietnamese family at Tet. Which is good advice for him?",
-        o: ["You should say “Happy New Year” to everyone.", "You should ask the children for lucky money.", "You shouldn't talk to the grandparents.", "You should break something for good luck."],
-        x: "People say Happy New Year to each other at Tet. Asking for lucky money and breaking things are not good at Tet, so Tom shouldn't do them.", lv: 3 }
+        o: ["You should bring some fruit for the family.", "You should ask the children for lucky money.", "You shouldn't talk to the grandparents.", "You should break something for good luck."],
+        x: "A small present makes the family happy. Asking for lucky money and breaking things are not good at Tet, so Tom shouldn't do them.", lv: 3 }
     ]
   },
 

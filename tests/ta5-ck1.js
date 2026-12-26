@@ -368,13 +368,13 @@ const CHECKS = [
   // Unit 3
   { match: "Lucy is from Britain. She's", right: (q) => (q.l.every((l, i) => { const m = /^\w+ is from ([A-Z][A-Za-z ]+)\. (He|She)'s$/.exec(l); return m && q.r[i] === NAT[m[1]] + "."; }) && !q.l.some((l) => q.r[3] === NAT[/from ([^.]+)\./.exec(l)[1]] + ".") ? q.r[0] : null) },
   { has: "– Is your friend Tony friendly?", right: (q) => (/All the pupils in my class like Tony\.$/.test(q.q) ? motDung(q, (o) => o === "Yes, he is.") : null) },
-  { has: "My friend Tom is very helpful.", right: (q) => motDung(q, (o) => /^He (cleans|cooks|washes|helps) [a-z ]+ (with|for) his \w+\.$/.test(o)) },
+  { has: "– Why do you think Tom is very helpful? – ___", right: (q) => motDung(q, (o) => /^Because he (cleans|cooks|washes|helps) [a-z ]+ (with|for) his \w+\.$/.test(o)) },
   { order: "Our new English teacher", right: (q) => { const m = /^Our new English teacher is (\w+) and (\w+)\.$/.exec(q.o.join(" ")); return m && m[1] !== m[2] && [m[1], m[2]].every((x) => Object.keys(TINH_CACH).includes(x)) ? q.o[0] : null; } },
   // Unit 4
   { match: "What do you like doing in your free time?", right: (q) => (/^I like \w+ing /.test(q.r[0]) && q.l[1] === "What do you do at the weekend?" && /^I [a-z ]+ on (Saturdays|Sundays)\.$/.test(q.r[1])
     && q.l[2] === "Do you like roller skating?" && /^No\. I can't roller skate\.$/.test(q.r[2]) && /^She /.test(q.r[3]) ? q.r[0] : null) },
   // Unit 5
-  { has: "goes to work in a big red truck", right: (q) => (/uses a lot of water/.test(q.q) && /helps people/.test(q.q) ? motDung(q, (o) => o === "firefighter") : null) },
+  { has: "Mr Hung works with a big red truck.", right: (q) => (/a lot of water in it/.test(q.q) && /helps people/.test(q.q) ? motDung(q, (o) => o === "firefighter") : null) },
   { has: "My mother is a nurse. She works in a ___.", right: (q) => motDung(q, (o) => (VIEC_NGHE["work in a " + o] || []).includes("nurse")) },
   { has: "– Would you like to be a farmer, Tom? – ___", right: (q) => (/I'd like to work in an office\.$/.test(q.q) ? "No, I wouldn't." : null) },
   { has: "Look at the survey about future jobs", right: (q) => { const nghe = {}; /jobs: ([^.]+)\./.exec(q.q)[1].split("; ").forEach((s) => { const [ai, n] = s.split(" – "); nghe[ai] = n; });
@@ -383,16 +383,16 @@ const CHECKS = [
   // Unit 6
   { has: "Which floor are we on now?", right: (q) => (/come into the school from the street/.test(q.q) ? `The ${TANG[0]} floor.` : null) },
   { has: "The library is on the right. – Thank you very much! – ___", right: () => "You're welcome." },
-  { has: "Look at the map.", right: (q) => { const so = docSoDo(q.svg), m = /Go past the ([a-z ]+)\. It's on the (left|right)\.$/.exec(q.q), day = so[m[2]], i = day.indexOf(m[1]);
-    assert.ok(so.left.length === 2 && so.right.length === 2 && i >= 0 && i + 1 < day.length, "sơ đồ có hai phòng mỗi bên, còn phòng sau " + m[1]);
+  { has: "Look at the map.", right: (q) => { const so = docSoDo(q.svg), m = /Go past the ([a-z ]+)\. It's the second room on the (left|right)\.$/.exec(q.q), day = so[m[2]], i = day.indexOf(m[1]);
+    assert.ok(so.left.length === 2 && so.right.length === 2 && i === 0, "sơ đồ có hai phòng mỗi bên, " + m[1] + " là phòng thứ nhất nên phòng sau là phòng thứ hai");
     return motDung(q, (o) => { assert.ok(so.left.concat(so.right).includes(o), "lựa chọn “" + o + "” không có trong sơ đồ"); return o === day[i + 1]; }); } },
   { order: "Nick: Hello, Ms Hoa. I can't find the English room.", right: (q) => ([/can't find the English room\.$/, / It isn't on this floor\. Go (upstairs|downstairs), Nick\.$/, / on the left or on the right\?$/, /: On the (left|right)\. Look for the \w+ door\.$/, / Thanks a lot, Ms Hoa\.$/].every((r, i) => r.test(q.o[i])) ? q.o[0] : null) },
   // Unit 7
   { has: "– ___ – Because she thinks it's fun.", right: (q) => motDung(q, (o) => /^Why does [A-Z]\w+ like \w+ing\?$/.test(o)) },
   { order: "My sister", right: (q) => (/^My sister thinks \w+ing \w+ is (a lot of fun|very useful)\.$/.test(q.o.join(" ")) ? q.o[0] : null) },
-  { has: "Class 5D are working in groups.", right: (q) => (/making a big poster/.test(q.q) ? motDung(q, (o) => /^They're doing a project\.$/.test(o)) : null) },
-  { has: "Look at the survey in Class 5A.", right: (q) => { const so = {}; /activity: ([^.]+)\. Is each/.exec(q.q)[1].split("; ").forEach((s) => { const m = /^([a-z ]+) – (\d+) pupils$/.exec(s); so[m[1]] = +m[2]; });
-    assert.ok(Object.keys(so).length === 4 && /^Look at the survey in Class 5A\. Every pupil says one favourite activity: /.test(q.q));
+  { has: "The pupils in Class 5C are working in groups.", right: (q) => (/making a big poster/.test(q.q) ? motDung(q, (o) => /^They're doing a project\.$/.test(o)) : null) },
+  { has: "Look at the survey of Class 5A.", right: (q) => { const so = {}; /activity: ([^.]+)\. Is each/.exec(q.q)[1].split("; ").forEach((s) => { const m = /^([a-z ]+) – (\d+) pupils$/.exec(s); so[m[1]] = +m[2]; });
+    assert.ok(Object.keys(so).length === 4 && /^Look at the survey of Class 5A\. Every pupil chooses one favourite activity: /.test(q.q));
     return q.o.map((o) => { let m;
       if ((m = /^([A-Z][a-z ]+) is the favourite activity of ([a-z-]+) pupils\.$/.exec(o))) { const v = so[m[1].toLowerCase()]; assert.ok(v, "bảng có hoạt động " + m[1]); return v === soTuChu(m[2]); }
       if ((m = /^There are ([a-z-]+) pupils in Class 5A\.$/.exec(o))) return soTuChu(m[1]) === sum(Object.values(so));
@@ -400,7 +400,7 @@ const CHECKS = [
   // Unit 8
   { has: "I want to put this photo in my notebook.", right: (q) => motDung(q, (o) => o === "glue stick") },
   { has: "– Mum, where's my school bag?", right: (q) => (/Look! It's ___ you, on the table\.$/.test(q.q) ? motDung(q, (o) => o === "in front of") : null) },
-  { has: "– Is this set square Nam's or Hoa's?", right: (q) => motDung(q, (o) => /^It's (Nam|Hoa)'s\.$/.test(o)) },
+  { has: "– Is this ruler Nam's or Hoa's?", right: (q) => motDung(q, (o) => /^It's (Nam|Hoa)'s\.$/.test(o)) },
   { order: "Are the", right: (q) => (/^Are the \w+s (on|in|under|above|beside) (the|your) [a-z' ]+\?$/.test(q.o.join(" ")) ? q.o[0] : null) },
   // Unit 9
   { match: "Where were you yesterday?", right: (q) => (/^In [A-Z][A-Za-z ]+\.$/.test(q.r[0]) && q.l[1] === "What did you do there?" && new RegExp("^We (" + Object.values(PAST).join("|") + ") [a-z ]+\\.$").test(q.r[1])

@@ -1682,8 +1682,9 @@ window.ONTAP_SEED_BANKS = [
   /* Tiếng Anh 5 · Kiểm tra cuối học kì I (Global Success 5 tập một, Units 1–10, Review 1–2; Phiên N5-ck1-ta). Khối 5 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
      độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 4, 9 ba câu), Reading 3 câu một
-     đoạn đọc (mức 1-2-3). Hai đề cố định và phần câu riêng đều chia đúng ma trận: mỗi ô rút 1 câu và có 3 câu (một câu ở mỗi đề cố
-     định, một câu riêng), nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu nghe, câu phát âm. */
+     đoạn đọc (mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận: mỗi ô rút 1 câu và có từ 3 câu (một câu ở mỗi đề cố
+     định, một câu riêng; 34 câu riêng sau: Phiên BS4-9-hk1-ta), nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu nghe, câu
+     phát âm. */
   { id: "ta5-ck1-de1", title: "Tiếng Anh 5 · Cuối kì I · Đề 1", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js" },
   { id: "ta5-ck1-de2", title: "Tiếng Anh 5 · Cuối kì I · Đề 2", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js" },
   { id: "ta5-ck1-ngau-nhien", title: "Tiếng Anh 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js",

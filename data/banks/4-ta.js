@@ -84,8 +84,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     ]
   },
 
-  /* ---------- Tiếng Anh 4 · Đề ngẫu nhiên cuối học kì I: câu riêng của ngân hàng (Phiên N3b) ----------
-     Kho câu của đề ngẫu nhiên = 26 câu dưới đây + 50 câu của hai đề cố định ở trên (mọi câu có lv). Ma trận trong
+  /* ---------- Tiếng Anh 4 · Đề ngẫu nhiên cuối học kì I: câu riêng của ngân hàng (26 câu đầu: Phiên N3b; 36 câu sau: Phiên BS4-9-hk1-ta) ----------
+     Kho câu của đề ngẫu nhiên = 62 câu dưới đây + 50 câu của hai đề cố định ở trên (mọi câu có lv). 36 câu sau thêm ở các ô có rút câu, để
+     mỗi Unit có 10 câu chấm tự động cho đề “Ôn chủ đề” (bốn hình tự vẽ: đồng hồ, trường ở vùng núi, áp phích, khu cắm trại). Ma trận trong
      data/banks/index.js: mỗi lần rút 25 câu, 10 Biết, 8 Hiểu, 7 Vận dụng; mỗi Unit 2–3 câu, Reading 3 câu; ô (chủ đề, mức) nào
      cũng có ít nhất gấp đôi số câu ô đó rút. Câu riêng chỉ nằm ở ô ma trận có rút câu, phần nhiều là câu Vận dụng (sắp xếp
      câu, điền từ theo mẫu câu, đọc thời khoá biểu), cùng hai đoạn đọc, mỗi đoạn 3 câu đủ ba mức. Câu và đoạn văn tự soạn. */
@@ -136,14 +137,14 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Hana and Yuki are from Japan: Yuki is from Japan, too. Two is a number.", lv: 1 },
       { topic: "Unit 1 · My Friends", type: "order", q: "Put the sentences in the correct order.",
         o: ["Tom: Hi, Mai. Who's that?", "Mai: That's Ben, my new friend.", "Tom: Oh, where's Ben from?", "Mai: He's from Australia."],
-        x: "Tom asks Who's that? Mai says That's Ben. Then Tom asks where's Ben from? Mai says He's from Australia.", lv: 2 },
+        x: "Who's that? goes with That's Ben. Where's Ben from? goes with He's from Australia.", lv: 2 },
       { topic: "Unit 1 · My Friends", type: "mc", q: "Choose the correct sentence.",
         o: ["My friend Sam is from Britain.", "My friend sam is from Britain.", "My friend Sam is from britain.", "my friend Sam is from Britain."],
-        x: "Write big letters in My, Sam and Britain. Sam is a name, and Britain is a country.", lv: 2 },
+        x: "Use a big M in My, a big S in Sam and a big B in Britain. Sam is a name, and Britain is a country.", lv: 2 },
       { topic: "Unit 2 · Time and Daily Routines", type: "mc", q: "Look at the clock. What time is it?",
         o: ["It's four thirty.", "It's five thirty.", "It's six twenty.", "It's four fifteen."],
         svg: "<svg viewBox=\"0 0 320 168\" width=\"320\"><title>A clock. The small hand is between 4 and 5. The big hand is at 6.</title><circle cx=\"160\" cy=\"84\" r=\"76\" fill=\"surface\" stroke-width=\"3\"/><line x1=\"160\" y1=\"10\" x2=\"160\" y2=\"17\" stroke=\"muted\" stroke-width=\"3\"/><line x1=\"197\" y1=\"19.9\" x2=\"193.5\" y2=\"26\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"224.1\" y1=\"47\" x2=\"218\" y2=\"50.5\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"234\" y1=\"84\" x2=\"227\" y2=\"84\" stroke=\"muted\" stroke-width=\"3\"/><line x1=\"224.1\" y1=\"121\" x2=\"218\" y2=\"117.5\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"197\" y1=\"148.1\" x2=\"193.5\" y2=\"142\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"158\" x2=\"160\" y2=\"151\" stroke=\"muted\" stroke-width=\"3\"/><line x1=\"123\" y1=\"148.1\" x2=\"126.5\" y2=\"142\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"95.9\" y1=\"121\" x2=\"102\" y2=\"117.5\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"86\" y1=\"84\" x2=\"93\" y2=\"84\" stroke=\"muted\" stroke-width=\"3\"/><line x1=\"95.9\" y1=\"47\" x2=\"102\" y2=\"50.5\" stroke=\"muted\" stroke-width=\"1.5\"/><line x1=\"123\" y1=\"19.9\" x2=\"126.5\" y2=\"26\" stroke=\"muted\" stroke-width=\"1.5\"/><text x=\"188\" y=\"41\" text-anchor=\"middle\">1</text><text x=\"208.5\" y=\"61.5\" text-anchor=\"middle\">2</text><text x=\"216\" y=\"89.5\" text-anchor=\"middle\">3</text><text x=\"208.5\" y=\"117.5\" text-anchor=\"middle\">4</text><text x=\"188\" y=\"138\" text-anchor=\"middle\">5</text><text x=\"160\" y=\"145.5\" text-anchor=\"middle\">6</text><text x=\"132\" y=\"138\" text-anchor=\"middle\">7</text><text x=\"111.5\" y=\"117.5\" text-anchor=\"middle\">8</text><text x=\"104\" y=\"89.5\" text-anchor=\"middle\">9</text><text x=\"111.5\" y=\"61.5\" text-anchor=\"middle\">10</text><text x=\"132\" y=\"41\" text-anchor=\"middle\">11</text><text x=\"160\" y=\"33.5\" text-anchor=\"middle\">12</text><line x1=\"160\" y1=\"84\" x2=\"160\" y2=\"126\" stroke-width=\"3\"/><line x1=\"160\" y1=\"84\" x2=\"179.1\" y2=\"103.1\" stroke-width=\"6\"/><circle cx=\"160\" cy=\"84\" r=\"5\" fill=\"ink\" stroke=\"none\"/></svg>",
-        x: "The big hand is at 6: thirty. The small hand isn't at 5 now: It's four thirty.", lv: 1 },
+        x: "The small hand goes from 4 to 5: we say four. The big hand is at 6: we say thirty.", lv: 1 },
       { topic: "Unit 2 · Time and Daily Routines", type: "order", q: "This is Hung's school day. Put the sentences in the correct order.",
         o: ["At five thirty, I get up and wash my face.", "I have breakfast with my mum at six o'clock.", "Then I go to school with my sister at seven o'clock.", "At three thirty, I chat with my friends at school.", "At seven fifteen, I have dinner at home."],
         x: "Hung's day: get up, have breakfast, go to school, chat with friends at school, then have dinner at home.", lv: 3 },
@@ -159,13 +160,13 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Nam plays badminton on Mondays, and Linh plays badminton on Mondays: It's Monday.", lv: 3 },
       { topic: "Unit 3 · My Week", type: "mc", q: "– Let's play basketball on Saturday, Nam. – Sorry! ___ – OK. Let's play on Sunday.",
         o: ["I study English on Saturdays.", "I study English on Sundays.", "I don't study English on Saturdays.", "My friend is from Japan."],
-        x: "Nam says Sorry! On Saturdays, he studies English. On Sunday, Nam and his friend play basketball.", lv: 3 },
+        x: "Nam can't play on Saturday: he studies English on Saturdays. He can play on Sunday.", lv: 3 },
       { topic: "Unit 4 · My Birthday Party", type: "mc", q: "Choose the correct sentence.",
         o: ["I want some chips and some juice.", "I want some chip and some juice.", "I want chips some and juice some.", "I wants some chips and some juice."],
         x: "One chip, two chips: we say some chips. With I, we say I want.", lv: 2 },
       { topic: "Unit 4 · My Birthday Party", type: "order", q: "Put the sentences in the correct order.",
         o: ["Nam: Happy birthday, Lucy! This hat is for you.", "Lucy: Thank you, Nam. It's nice! Would you like some lemonade?", "Nam: No, thanks. I'd like some water, please.", "Lucy: OK. Here's your water."],
-        x: "Nam says Happy birthday! Lucy says Thank you. Then Lucy asks about lemonade. Nam wants water.", lv: 3 },
+        x: "Thank you goes with Happy birthday! No, thanks goes with Would you like some lemonade?", lv: 3 },
       { topic: "Unit 5 · Things We Can Do", type: "match", q: "Match to make sentences.",
         l: ["My mum can cook", "Nam can fly", "We can play"],
         r: ["rice and fish.", "a kite.", "badminton.", "a horse."],
@@ -179,7 +180,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["the sports club", "the music club", "the art club", "the English club"],
         x: "Running, swimming and football are sports: The sports club is good for Linh.", lv: 2 },
       { topic: "Unit 6 · Our School Facilities", type: "mc", q: "Look at the picture. This school is in the ___.",
-        o: ["mountains", "city", "gym", "computer room"],
+        o: ["mountains", "city", "town", "garden"],
         svg: "<svg viewBox=\"0 0 320 180\" width=\"320\"><title>A small school. There are big mountains and trees near it.</title><path d=\"M2 150L78 34L152 150Z\" fill=\"ok-soft\" stroke-width=\"2\"/><path d=\"M78 34L59.7 62L70 57L78 66L87 57L95.9 62Z\" fill=\"surface\" stroke-width=\"2\"/><path d=\"M168 150L246 22L318 150Z\" fill=\"ok-soft\" stroke-width=\"2\"/><path d=\"M246 22L225.7 55.4L236 50L246 60L256 50L264.8 55.4Z\" fill=\"surface\" stroke-width=\"2\"/><path d=\"M84 150L160 52L236 150Z\" fill=\"ok-soft\" stroke-width=\"2\"/><line x1=\"2\" y1=\"172\" x2=\"318\" y2=\"172\" stroke=\"muted\" stroke-width=\"2\"/><rect x=\"112\" y=\"112\" width=\"96\" height=\"60\" fill=\"sun-soft\" stroke-width=\"2\"/><path d=\"M104 112L160 88L216 112Z\" fill=\"bad-soft\" stroke-width=\"2\"/><text x=\"160\" y=\"131\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\">SCHOOL</text><rect x=\"150\" y=\"146\" width=\"20\" height=\"26\" fill=\"surface\" stroke-width=\"2\"/><rect x=\"121\" y=\"144\" width=\"18\" height=\"14\" fill=\"acc-soft\" stroke-width=\"2\"/><rect x=\"181\" y=\"144\" width=\"18\" height=\"14\" fill=\"acc-soft\" stroke-width=\"2\"/><path d=\"M40 172V152M280 172V152\" stroke-width=\"4\"/><path d=\"M40 122L26 154H54ZM280 122L266 154H294Z\" fill=\"ok\" fill-opacity=\"0.45\" stroke-width=\"2\"/></svg>",
         x: "We can see big mountains in the picture: This school is in the mountains.", lv: 1 },
       { topic: "Unit 6 · Our School Facilities", type: "mc", q: "Our school has one big ___. We have a library, a gym and ten classrooms in it.",
@@ -188,13 +189,13 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Unit 6 · Our School Facilities", type: "tf4", q: "Read about Minh's school: “My school is in a small town. It has two buildings and one garden. We have a library, but we don't have a gym.” Is each sentence true or false?",
         o: ["Minh's school is in a village.", "Minh's school has two buildings.", "Minh's school has two gardens.", "Minh's school doesn't have a gym."],
         a: [false, true, false, true],
-        x: "a) False: the school is in a town. b) True: it has two buildings. c) False: it has one garden. d) True: Minh says we don't have a gym.", lv: 2 },
+        x: "a) False: the school is in a town. b) True: it has two buildings. c) False: it has one garden. d) True: it doesn't have a gym.", lv: 2 },
       { topic: "Unit 6 · Our School Facilities", type: "mc", q: "My school has a nice garden. We play chess ___ at break time.",
         o: ["there", "it", "they", "this"],
-        x: "There means in the garden: We play chess in the garden at break time.", lv: 2 },
+        x: "We play chess there = we play chess in the garden.", lv: 2 },
       { topic: "Unit 7 · Our Timetables", type: "mc", q: "We go to school five days a week, and we have maths on all five days. We have maths ___ school day.",
         o: ["every", "today", "on", "many"],
-        x: "School on five days, maths on five days: We have maths every school day.", lv: 2 },
+        x: "Maths on all five school days = maths every school day. With on, we say on school days.", lv: 2 },
       { topic: "Unit 7 · Our Timetables", type: "match", q: "Match the subjects with the sentences.",
         l: ["maths", "art", "music"],
         r: ["“Five and six is eleven.”", "“I have red, blue and green pencils.”", "“Listen to this song.”", "“Can you swim, Nam?”"],
@@ -214,7 +215,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "We write letters. We sing songs and cook rice.", lv: 1 },
       { topic: "Unit 8 · My Favourite Subjects", type: "order", q: "Put the words in the correct order.",
         o: ["My brother's", "favourite", "subject", "is", "maths."],
-        x: "My brother likes maths very much: My brother's favourite subject is maths.", lv: 2 },
+        x: "We say favourite subject, not subject favourite: My brother's favourite subject is maths.", lv: 2 },
       { topic: "Unit 8 · My Favourite Subjects", type: "mc", q: "Linh says to Tom: “My favourite subject is music. What about you?” What does Linh ask Tom?",
         o: ["What's your favourite subject?", "Do you have music on Mondays, Tom?", "Where are you from?", "Can you sing?"],
         x: "What about you? goes with My favourite subject is music. Linh asks: What's your favourite subject?", lv: 2 },
@@ -232,10 +233,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Unit 9 · Our Sports Day", type: "order", q: "Put the words in the correct order.",
         o: ["On sports day,", "the girls", "play", "volleyball", "in the gym."],
         x: "Say the day, then the girls and the sport, then the place: On sports day, the girls play volleyball in the gym.", lv: 3 },
-      { topic: "Unit 10 · Our Summer Holidays", type: "mc", q: "Look at the picture. Last summer, Ben was at the ___.",
+      { topic: "Unit 10 · Our Summer Holidays", type: "mc", q: "Look at the picture. Ben was at this place last summer. It's a ___.",
         o: ["campsite", "beach", "playground", "gym"],
-        svg: "<svg viewBox=\"0 0 320 176\" width=\"320\"><title>Two tents near some trees at night. There is a small fire.</title><path d=\"M34 146V126M292 146V122\" stroke-width=\"5\"/><path d=\"M34 60L12 128H56ZM292 48L268 126H316Z\" fill=\"ok-soft\" stroke-width=\"2\"/><path d=\"M66 148L112 70L158 148Z\" fill=\"sun-soft\" stroke-width=\"2.5\"/><path d=\"M112 70L96 148H128Z\" fill=\"surface\" stroke-width=\"2.5\"/><path d=\"M176 148L218 78L260 148Z\" fill=\"acc-soft\" stroke-width=\"2.5\"/><path d=\"M218 78L203 148H233Z\" fill=\"surface\" stroke-width=\"2.5\"/><path d=\"M4 148H316\" stroke=\"muted\" stroke-width=\"2\"/><path d=\"M150 170L186 160M150 160L186 170\" stroke-width=\"5\"/><path d=\"M168 128Q156 144 160 154Q168 162 176 154Q180 144 168 128Z\" fill=\"sun\" fill-opacity=\"0.45\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"30\" r=\"15\" fill=\"sun-soft\" stroke-width=\"2\"/></svg>",
-        x: "This place is a campsite. People stay there in summer.", lv: 1 },
+        svg: "<svg viewBox=\"0 0 320 176\" width=\"320\"><title>Two tents near some trees. There is a small fire.</title><path d=\"M34 146V126M292 146V122\" stroke-width=\"5\"/><path d=\"M34 60L12 128H56ZM292 48L268 126H316Z\" fill=\"ok-soft\" stroke-width=\"2\"/><path d=\"M66 148L112 70L158 148Z\" fill=\"sun-soft\" stroke-width=\"2.5\"/><path d=\"M112 70L96 148H128Z\" fill=\"surface\" stroke-width=\"2.5\"/><path d=\"M176 148L218 78L260 148Z\" fill=\"acc-soft\" stroke-width=\"2.5\"/><path d=\"M218 78L203 148H233Z\" fill=\"surface\" stroke-width=\"2.5\"/><path d=\"M4 148H316\" stroke=\"muted\" stroke-width=\"2\"/><path d=\"M150 170L186 160M150 160L186 170\" stroke-width=\"5\"/><path d=\"M168 128Q156 144 160 154Q168 162 176 154Q180 144 168 128Z\" fill=\"sun\" fill-opacity=\"0.45\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"30\" r=\"15\" fill=\"sun-soft\" stroke-width=\"2\"/></svg>",
+        x: "The small houses in the picture are tents. People stay in tents at a campsite.", lv: 1 },
       { topic: "Unit 10 · Our Summer Holidays", type: "fill", q: "Fill in the blank with one word. Today is Tuesday. ___ was Monday.", ans: ["Yesterday"],
         x: "Monday, Tuesday: yesterday was Monday, and today is Tuesday.", lv: 1 },
       { topic: "Unit 10 · Our Summer Holidays", type: "mc", q: "Last summer, Hoa was in Australia, Quan was in Japan, Linh was in Britain and Tam was in Singapore. Who was in Tokyo?",
@@ -243,7 +244,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Tokyo is in Japan, and Quan was in Japan last summer.", lv: 3 },
       { topic: "Unit 10 · Our Summer Holidays", type: "order", q: "Put the words in the correct order.",
         o: ["Last summer,", "my holiday", "in London", "was", "great!"],
-        x: "Last summer goes with was: Last summer, my holiday in London was great!", lv: 3 }
+        x: "In London goes with my holiday, and great goes with was: Last summer, my holiday in London was great!", lv: 3 }
     ]
   },
 
