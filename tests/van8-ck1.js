@@ -344,7 +344,7 @@ const cacTrich = (s) => [...String(s).matchAll(/«([^»]+)»/g)].map((m) => m[1]
 const kieuTheo = (v, n) => (!v.length ? "song song" : v.length === 2 && v[0] === 1 && v[1] === n ? "phối hợp" : v[0] === 1 ? "diễn dịch" : v[0] === n ? "quy nạp" : null); // v: vị trí các câu mang ý khái quát, n: số câu
 const boCau = (v, n, k) => kieuTheo(v.filter((i) => i !== k).map((i) => (i > k ? i - 1 : i)), n - 1); // kiểu đoạn khi bỏ câu thứ k
 const NGHIA_HV = { "ẩm thuỷ tư nguyên": "Uống nước nhớ nguồn", "bình an": "yên ổn", "thập tử nhất sinh": "mười phần chết, một phần sống", "công thành danh toại": "làm nên sự nghiệp", "bách phát bách trúng": "bắn trăm phát trúng cả trăm",
-  "môn đăng hộ đối": "hai nhà ngang nhau", "cố nhân": "người quen cũ" };
+  "tha phương cầu thực": "đi nơi khác kiếm ăn", "cố nhân": "người quen cũ" };
 const YEU_TO_BS = { "cổ kim": ["Kim", "thời nay"], "lạc đề": ["Lạc", "rơi, chệch"], "kim loại": ["Kim", "vàng"], "lạc quan": ["Lạc", "vui"] }; // từ → yếu tố, nghĩa
 const CHECKS_BS = [
   // đọc hiểu: câu lẻ tự mang ngữ liệu
