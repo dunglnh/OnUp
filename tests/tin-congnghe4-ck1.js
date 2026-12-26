@@ -215,7 +215,7 @@ const telex = (w) => {
 // cặp nối đúng của các câu nối cột (vế trái → vế phải)
 const NOI = {
   // Tin học: việc hại máy (Bài 1), điều cần biết → từ khoá (Bài 4), việc làm → điều dễ xảy ra (Bài 5), dùng phần mềm không có bản quyền → thiệt hại (Bài 6, tr. 29)
-  "Cầm mép màn hình để nhấc máy tính xách tay": "Bản lề lỏng ra, dễ gãy", "Để chân ghế đè lên dây sạc": "Bị đứt ngầm, không vào điện", "Cắm USB nhặt được vào máy tính": "Dễ bị nhiễm virus",
+  "Cầm mép màn hình để nhấc máy tính xách tay": "Bản lề lỏng ra, dễ gãy", "Để chân ghế đè lên dây sạc": "Đứt bên trong, không nạp được điện", "Cắm USB nhặt được vào máy tính": "Dễ bị nhiễm virus",
   "Chiều nay có cần mang áo mưa không?": "dự báo thời tiết", "“Window” nghĩa là gì?": "từ điển tiếng Anh", "Đội tuyển nước mình tối qua thắng hay thua?": "kết quả bóng đá",
   "Xoá một tệp nằm trong thư mục của trò chơi đã cài": "Mở lên thì báo lỗi, không chạy được", "Rút USB ra khi máy đang chép dở": "Bản sao bị thiếu, phải làm lại từ đầu",
   "Đặt tên các bài làm là «1», «2», «3»": "Lúc cần không nhớ bài nào ở đâu",
@@ -245,7 +245,7 @@ const noi = (q) => { q.l.forEach((l, i) => { assert.ok(NOI[l], "vế trái chưa
 const buoc = (q, res) => { assert.equal(q.o.length, res.length); q.o.forEach((o, i) => assert.deepEqual(res.map((re) => re.test(o)), res.map((_, k) => k === i), "bước " + (i + 1) + ": " + o)); return true; };
 const CHECKS = [
   // Tin học 4
-  { S: T, has: "Hân dùng ngón nào để gõ số", right: (q) => { const so = /để gõ số (\d)/.exec(q.q)[1]; assert.ok(q.q.includes(`điểm ${so} vào`)); return motDung(q, (o) => o.toLowerCase().replace(" tay ", " ") === NGON[so]); } },
+  { S: T, has: "Hân dùng ngón nào để gõ số", right: (q) => { const so = /để gõ số (\d)/.exec(q.q)[1]; assert.ok(q.q.includes(`điểm ${so} vào`)); return motDung(q, (o) => o.toLowerCase().replace("ngón ", "").replace(" tay ", " ") === NGON[so]); } },
   { S: T, has: "Dòng nào gõ phím cách và dấu câu đúng", right: (q) => motDung(q, (o) => !/\s[,.]/.test(o) && !/,(?! \S)/.test(o) && /\.$/.test(o)) },
   { S: T, has: "Bạn cần gõ số nhà", right: (q) => { const so = /số nhà (\d+)/.exec(q.q)[1], d = [...so].map((c) => NGON[c]).join(", "); return motDung(q, (o) => o.toLowerCase() === d); } },
   { S: T, has: "Vy đã dùng mấy ngón tay khác nhau", right: (q) => { const p = /phím số ([\d, ]+) bằng/.exec(q.q)[1].split(", "); assert.equal(p.length, 4); return new Set(p.map((c) => NGON[c])).size; } },
@@ -267,7 +267,7 @@ const CHECKS = [
     const [muon, ra] = [...q.q.matchAll(/“(\S+) tràm”/g)].map((m) => m[1].toLowerCase()), [sai, dung] = [...q.x.matchAll(/gõ (\w+f)\b/gi)].map((m) => m[1].toLowerCase()), k = new Set();
     assert.ok(telex(sai) === ra && telex(dung) === muon && telex("tramf") === "tràm", "chữ gõ trong lời giải ra đúng hai chữ của đề");
     for (let i = 0; i <= sai.length; i++) for (const c of "abcdefghijklmnopqrstuvwxyz") { const w = sai.slice(0, i) + c + sai.slice(i); let t; try { t = telex(w); } catch { continue; } if (t === muon) k.add(c); }
-    assert.equal(k.size, 1, "chỉ một phím thêm vào thì ra đúng chữ"); return [...k][0]; } },
+    assert.equal(k.size, 1, "chỉ một phím thêm vào thì ra đúng chữ"); return motDung(q, (o) => o === "Phím " + [...k][0]); } },
   { S: T, has: "lỡ tay chọn hiệu ứng", right: (q) => { // mỗi trang một hiệu ứng, chọn sau thay chọn trước: muốn lại hiệu ứng đầu thì chọn lại cho đúng trang đó
     const h = [...q.q.matchAll(/hiệu ứng(?: chuyển trang)? ([A-Z]\w+)(?: cũng)? cho trang (\d)/g)].map((m) => [m[1], m[2]]); assert.ok(h.length === 2 && h[0][1] === h[1][1] && h[0][0] !== h[1][0] && q.q.includes(`thích ${h[0][0]} hơn`));
     return motDung(q, (o) => o === `Chọn trang ${h[0][1]} rồi chọn lại ${h[0][0]}`); } },
@@ -275,7 +275,7 @@ const CHECKS = [
   { S: C, has: "Bao đó đủ cho nhiều nhất mấy chậu", right: (q) => { const [m, b] = [/cần (\d+) lít/, /giá thể (\d+) lít/].map((re) => +re.exec(q.q)[1]), n = Math.floor(b / m); assert.ok(b % m > 0 && q.x.includes(`${b} : ${m} = ${n} (dư ${b % m})`), "chia có dư, lời giải ghi phép chia"); return n; } },
   { S: C, has: "cần thêm mấy cốc nước lạnh", right: (q) => { const [soi, lanh, co] = [/cứ (\d+) cốc nước sôi/, /với (\d+) cốc nước lạnh/, /(\d+) cốc nước sôi\. /].map((re) => +re.exec(q.q)[1]); assert.ok(soi === 2 && lanh === 3 && co % soi === 0, "2 phần nước sôi, 3 phần nước lạnh (tr. 22)"); const n = (co / soi) * lanh; assert.ok(q.x.includes(`${lanh} × ${co / soi} = ${n}`)); return n; } },
   { S: C, has: "bắt đầu ngâm hạt lúc nào", right: (q) => {
-    const [a, b] = /từ (\d+) đến (\d+) giờ/.exec(q.q).slice(1).map(Number), gio = (s) => (/tối hôm trước/.test(s) ? 20 - 24 : +/(\d+) giờ/.exec(s)[1] + (/chiều/.test(s) ? 12 : 0)), gieo = gio(/lúc (\d+ giờ chiều)/.exec(q.q)[1]);
+    const [a, b] = /ít nhất (\d+) giờ, nhiều nhất (\d+) giờ/.exec(q.q).slice(1).map(Number), gio = (s) => (/tối hôm trước/.test(s) ? 20 - 24 : +/(\d+) giờ/.exec(s)[1] + (/chiều/.test(s) ? 12 : 0)), gieo = gio(/lúc (\d+ giờ chiều)/.exec(q.q)[1]);
     assert.ok(a === 2 && b === 5, "ngâm hạt từ 2 giờ đến 5 giờ (tr. 22)"); return motDung(q, (o) => gieo - gio(o) >= a && gieo - gio(o) <= b); } },
   { S: C, has: "chưa có mầm nào", right: (q) => theoBang(q, [[/gieo thưa/, false], [/bị mốc/, true], [/ngâm nước ấm \d+ giờ/, (o) => { const h = +/(\d+) giờ/.exec(o)[1]; return h < 2 || h > 5; }], [/văng ra ngoài/, true]]) },
   { S: C, has: "Số mấy chỉ vào lớp giá thể", right: (q) => {
@@ -286,8 +286,17 @@ const CHECKS = [
     const [k, d, c] = [/tưới (\d+) ngày một lần/, /vào ngày (\d+) tháng 11/, /hết ngày (\d+) tháng 11/].map((re) => +re.exec(q.q)[1]), ng = []; for (let x = d; x <= c; x += k) ng.push(x);
     assert.ok(q.x.includes("ngày " + ng.join(", ") + ".") && q.x.includes("ngày " + (ng[ng.length - 1] + k)), "lời giải kể đủ các ngày tưới và lần kế tiếp"); return ng.length; } }
 ];
+// câu đúng/sai một ý: điều ghi trong bảng (chữ đầu đề bài hay cụm riêng của câu → đúng hay sai); câu “Dùng cho N máy tính” đếm số máy trong đề
+const MAU_DAO = { "đào bích": "đỏ thắm", "đào phai": "hồng nhạt", "đào bạch": "trắng" };
+const DUNG_SAI = [
+  [/lún trong chăn/, false], [/Caps Lock .*được chữ hoa/, true], [/siêu liên kết có thể gắn vào một dòng chữ, cũng có thể gắn vào một tấm ảnh/, true], [/^Khi xoá một thư mục, các tệp bên trong cũng bị xoá theo/, true],
+  [/miễn phí tức là dùng phần mềm không có bản quyền/, false], [/Dùng cho \d+ máy tính/, (q) => (q.q.match(/máy của/g) || []).length <= +/Dùng cho (\d+) máy tính/.exec(q.q)[1]],
+  [/trồng nhiều cây xanh.*nóng hơn/, false], [/nở hoa cùng một màu/, (q) => { const m = Object.keys(MAU_DAO).filter((k) => q.q.toLowerCase().includes(k)).map((k) => MAU_DAO[k]); assert.ok(m.length === 2 && m.every((k) => q.x.includes(k)), "lời giải nêu màu của hai giống đào trong đề"); return m[0] === m[1]; }],
+  [/đục vài lỗ ở đáy thì dùng làm chậu trồng hoa được/, true], [/nước đang sôi thì hạt nảy mầm nhanh hơn/, false]
+];
 let n = 0;
 const checked = new Set();
+mine.filter((q) => q.type === "tf").forEach((q) => { const k = DUNG_SAI.filter(([re]) => re.test(q.q)); assert.equal(k.length, 1, "câu đúng/sai chưa có trong bảng DUNG_SAI: " + q.q.slice(0, 60)); assert.equal(q.a, typeof k[0][1] === "function" ? k[0][1](q) : k[0][1], "đúng hay sai: " + q.q.slice(0, 60)); n++; });
 CHECKS.forEach((c) => {
   const m = c.S.mine.filter((q) => q.q.includes(c.has));
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu riêng, có ${m.length}`);
@@ -391,7 +400,7 @@ assert.deepEqual(r.lo, LO_CU, "lộ đáp án:\n" + r.lo.join("\n"));
   thu("Trong USB có thêm mấy tệp", (q) => ({ ans: 2 })); // quên thư mục con
   thu("Vy đã dùng mấy ngón tay khác nhau", () => ({ ans: 4 }));
   thu("Bạn cần gõ số nhà", (q) => ({ q: q.q.replace("213", "231") }));
-  thu("dùng kiểu gõ Telex", () => ({ ans: ["f"] }));
+  thu("dùng kiểu gõ Telex", (q) => ({ o: [q.o[2], q.o[1], q.o[0], q.o[3]] }));
   thu("bắt đầu ngâm hạt lúc nào", (q) => ({ q: q.q.replace("4 giờ chiều", "8 giờ tối") }));
   thu("Bao đó đủ cho nhiều nhất mấy chậu", (q) => ({ q: q.q.replace("25 lít", "28 lít") }));
   thu("Hiền đã tưới mấy lần", (q) => ({ q: q.q.replace("hết ngày 20", "hết ngày 25") }));
