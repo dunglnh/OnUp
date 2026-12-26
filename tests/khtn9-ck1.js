@@ -24,7 +24,7 @@
 // toàn phần), góc tới và góc phản xạ, ba góc của mặt cắt lăng kính, tia ló qua thấu kính phân kì (đường kéo dài đi qua F), hai tia song
 // song gặp nhau ở tiêu điểm của thấu kính hội tụ, các mũi tên được đề nghị là ảnh của vật trên lưới, mạch khuôn và mRNA, đoạn gene trước và
 // sau đột biến. Tính lại thêm: số bội giác, ảnh của máy ảnh, tiêu cự từ hai khoảng cách, sơ đồ theo tỉ lệ, số phân tử DNA sau nhiều lần sao
-// chép, nucleotide tự do từng loại, mạch khuôn từ mRNA, số amino acid, bộ ba đối mã, chuỗi amino acid khi đổi codon.
+// chép, số nucleotide từng loại sau một lần tái bản, mạch khuôn từ mRNA, số amino acid, bộ ba đối mã, chuỗi amino acid khi đổi codon.
 // Chạy: node tests/khtn9-ck1.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -341,7 +341,7 @@ const ntDe = (q) => { const m = /\(Cho ([^)]*)\)/.exec(q.q); assert.ok(m, "đề
 /* ---------- sinh học: bảng mã di truyền chuẩn ---------- */
 const BASE = "UCAG", AA = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
 const MA = {}; [...BASE].forEach((a, i) => [...BASE].forEach((b, j) => [...BASE].forEach((c, k) => (MA[a + b + c] = AA[16 * i + 4 * j + k]))));
-const TEN_AA = { H: ["histidine", "His"], E: ["glutamic acid", "Glu"], M: ["methionine", "Met"], W: ["tryptophan", "Trp"], A: ["alanine", "Ala"], G: ["glycine", "Gly"], F: ["phenylalanine", "Phe"], L: ["leucine", "Leu"], S: ["serine", "Ser"], K: ["lysine", "Lys"], V: ["valine", "Val"] };
+const TEN_AA = { H: ["histidine", "His"], N: ["asparagine", "Asn"], E: ["glutamic acid", "Glu"], M: ["methionine", "Met"], W: ["tryptophan", "Trp"], A: ["alanine", "Ala"], G: ["glycine", "Gly"], F: ["phenylalanine", "Phe"], L: ["leucine", "Leu"], S: ["serine", "Ser"], K: ["lysine", "Lys"], V: ["valine", "Val"] };
 const BO_SUNG = { A: "T", T: "A", G: "C", C: "G" }, PHIEN_MA = { A: "U", T: "A", G: "C", C: "G" };
 const chuoiNu = (s) => s.split(/[–-]/).filter((x) => /^[ATGCU]$/.test(x));
 
@@ -490,9 +490,9 @@ const CHECKS = [
     const T = docBaTia(q.svg), [lo, sat, lai] = ["ló", "sát", "quay lại"].map((k) => { const v = T.filter((t) => t.loai === k); assert.equal(v.length, 1, "đúng một tia " + k); return v[0]; });
     const n = Math.sin(lo.g * RAD) / Math.sin(lo.i * RAD), th = Math.asin(1 / n) / RAD; // n₁/n₂ từ tia ló; góc tới hạn
     assert.ok(n > 1.2 && lo.i < th && Math.abs(sat.i - th) < 0.5 && lai.i > th + 5 && Math.abs(lai.g - lai.i) < 0.5, "góc tới hạn " + th.toFixed(1) + "°, tia sát mặt phân cách có góc tới " + sat.i.toFixed(1) + "°");
-    coX(q, `đó là tia S${sat.ten}`, `Góc tới của tia S${lo.ten} nhỏ hơn góc tới hạn, góc tới của tia S${lai.ten} lớn hơn góc tới hạn`); return "Tia S" + sat.ten; } },
+    coX(q, `đó là tia S${sat.ten}`, `Ở ${lo.ten}, tia khúc xạ còn chếch lên trên`, `ở ${lai.ten}, tia sáng quay trở lại môi trường (1)`); return "Tia S" + sat.ten; } },
   { id: "own", has: "bị phản xạ toàn phần thành tia IR", right: (q) => {
-    const h = docPhanXa(q.svg); assert.ok(h.khacBen && Math.abs(h.i - h.so) < 0.5 && Math.abs(h.r - h.i) < 0.5, "số đo ghi khớp góc vẽ, góc phản xạ bằng góc tới"); coX(q, `là ${h.so}°`); return h.so; } },
+    const h = docPhanXa(q.svg); assert.ok(h.khacBen && Math.abs(h.i - h.so) < 0.5 && Math.abs(h.r - h.i) < 0.5, "số đo ghi khớp góc vẽ, góc phản xạ bằng góc tới"); coX(q, `là ${h.so}°`, `Góc ${90 - h.so}° là góc giữa IR và mặt phân cách`); return h.so; } },
   { id: "own", has: "Góc chiết quang của lăng kính này", right: (q) => {
     const g = docMatCat(q.svg), [, m1, m2] = /đi vào ở mặt ([A-C]{2}) và ló ra ở mặt ([A-C]{2})/.exec(q.q), dinh = [...m1].filter((c) => m2.includes(c)); assert.equal(dinh.length, 1, "hai mặt bên có chung một đỉnh");
     coX(q, `góc ${dinh[0]}, bằng ${g[dinh[0]]}°`); assert.equal(new Set(Object.values(g)).size, 3, "ba góc khác nhau"); return g[dinh[0]]; } },
@@ -502,27 +502,29 @@ const CHECKS = [
   { id: "own", has: "Tiêu cự của thấu kính này bằng bao nhiêu", right: (q) => {
     const k = docGapNhau(q.svg), [c] = so(q, /Cạnh mỗi ô vuông ứng với (\d+) cm/); coX(q, `dài ${k} ô`, `${k} · ${c} = ${k * c} (cm)`); return k * c; } },
   { id: "own", has: "Kính lúp A có ghi", right: (q) => {
-    const [gA, fB] = so(q, /Kính lúp A có ghi (\d+)x trên khung, kính lúp B có tiêu cự (\d+) cm/), gB = 25 / fB, fA = 25 / gA; coX(q, `G = 25 : ${fB} = ${gB}`, `25 : ${gA} = ${vn(fA)} (cm)`);
-    assert.ok(gB > gA && fA > fB, "kính có tiêu cự ngắn hơn có số bội giác lớn hơn"); return `Kính B, vì số bội giác của nó là ${gB}x`; } },
+    const [gA, fB] = so(q, /Kính lúp A có ghi (\d+)x trên khung, kính lúp B có tiêu cự (\d+) cm/), gB = 25 / fB, fA = 25 / gA; coX(q, `G = 25 : ${fB} = ${gB}`, `loại ${gB}x, lớn hơn ${gA}x`, `25 : ${gA} = ${vn(fA)} (cm)`);
+    assert.ok(gB > gA && fA > fB, "kính có tiêu cự ngắn hơn có số bội giác lớn hơn"); return "Kính B, vì số bội giác của nó lớn hơn"; } },
   { id: "own", has: "Ảnh của toà tháp trên cảm biến cao bao nhiêu", right: (q) => {
-    const [h, d, da] = so(q, /toà tháp cao (\d+) m .* đặt cách chân tháp (\d+) m\. .* cách vật kính (\d+) cm/), ha = (h * 100 * da) / (d * 100); coX(q, `${vn(h * 100)} · ${da} : ${vn(d * 100)} = ${vn(ha)} (cm)`);
+    const [h, d, da] = so(q, /toà tháp cao (\d+) m .* đặt cách chân tháp (\d+) m\. .* cách vật kính \(một thấu kính hội tụ\) (\d+) cm/), ha = (h * 100 * da) / (d * 100); coX(q, `${vn(h * 100)} · ${da} : ${vn(d * 100)} = ${vn(ha)} (cm)`);
     assert.ok(ha <= 3.6, "ảnh nằm vừa trong cảm biến của máy ảnh"); return ha; } },
   { id: "own", has: "Một ngọn nến đặt cách thấu kính hội tụ", right: (q) => {
-    // A'B' : AB = OA' : OA = k; FA' : FO = k nên OA' = (k + 1) · FO
-    const [d, da] = so(q, /cách thấu kính hội tụ (\d+) cm .* cách thấu kính (\d+) cm/), k = da / d, f = da / (k + 1); assert.ok(close(anh(d, f, 1).da, da), "ảnh của vật với tiêu cự tìm được đúng ở màn chắn");
-    coX(q, `${da} : ${d} = ${k}`, `FO = ${da} : ${k + 1} = ${f} (cm)`); return f; } },
+    // OA : OA' = AB : A'B' = k; FO : FA' = k nên OA' = (k + 1) · FA' và FO = k · FA'
+    const [d, da] = so(q, /cách thấu kính hội tụ (\d+) cm .* cách thấu kính (\d+) cm/), k = d / da, fa = da / (k + 1), f = k * fa; assert.ok(Number.isInteger(k) && close(anh(d, f, 1).da, da), "ảnh của vật với tiêu cự tìm được đúng ở màn chắn");
+    coX(q, `${d} : ${da} = ${k}`, `FO = ${k} · FA'`, `OA' = ${k + 1} · FA'`, `FA' = ${da} : ${k + 1} = ${fa} (cm)`, `FO = ${k} · ${fa} = ${f} (cm)`); return f; } },
   { id: "own", has: "Gọi A'B' là ảnh của vật sáng AB qua thấu kính này", right: (q) => {
-    const L = docLuoi(q.svg), [c] = so(q, /mỗi ô vuông có cạnh ứng với (\d+) cm/), a = anh(L.d * c, L.f * c, L.h * c), [s1, s2, s3, s4] = q.o;
-    assert.ok(a.that && a.da / c <= L.ben && a.ha / c <= L.duoi, "ảnh thật nằm trong lưới"); const [x] = so({ q: s1 }, /cách vật AB (\d+) cm/), [y] = so({ q: s2 }, /màn chắn cách thấu kính (\d+) cm/), [z] = so({ q: s4 }, /ra xa thấu kính thêm (\d+) ô/);
-    assert.ok(/cao gấp đôi vật AB/.test(s3) && /ảnh thật của vật cao hơn trước/.test(s4), "thứ tự các ý"); const xa = anh((L.d + z) * c, L.f * c, L.h * c);
-    coX(q, `OA = ${L.d} ô = ${L.d * c} cm`, `OF = ${L.f} ô = ${L.f * c} cm`, `AB = ${L.h} ô = ${L.h * c} cm`, `OA' = ${vn(a.da)} cm`, `= ${vn(a.ha)} (cm)`, `${L.d * c} + ${vn(a.da)} = ${vn(L.d * c + a.da)} (cm)`, `khoảng ${vn(tron(xa.ha, 1))} cm`);
-    return [close(x, L.d * c + a.da), close(y, a.da), close(a.ha, 2 * L.h * c), xa.ha > a.ha]; } },
+    // tính theo ô rồi mới đổi ra cm
+    const L = docLuoi(q.svg), [c] = so(q, /mỗi ô vuông có cạnh ứng với (\d+) cm/), a = anh(L.d, L.f, L.h), [s1, s2, s3, s4] = q.o;
+    assert.ok(a.that && a.da <= L.ben && a.ha <= L.duoi && L.chieu > 0, "ảnh thật nằm trong lưới, ở bên phải thấu kính"); const [x] = so({ q: s1 }, /cách vật AB (\d+) cm/), [y] = so({ q: s2 }, /màn chắn ở bên phải thấu kính, cách thấu kính (\d+) cm/), [z] = so({ q: s4 }, /ra xa thấu kính thêm (\d+) ô/);
+    assert.ok(/cao gấp rưỡi vật AB/.test(s3) && /ảnh thật của vật cao hơn trước/.test(s4), "thứ tự các ý"); const xa = anh(L.d + z, L.f, L.h); assert.ok(close(x, (a.da - L.d) * c) && close(xa.ha, L.h), "ý a sai kiểu lấy hiệu hai khoảng cách; ý d: ảnh cao bằng vật");
+    coX(q, `OA = ${L.d}, OF = ${L.f}, AB = ${L.h}`, `OA' : ${L.d} = (OA' − ${L.f}) : ${L.f}`, `OA' = ${vn(a.da)} ô = ${vn(a.da * c)} cm`, `${L.h} · ${vn(a.da)} : ${L.d} = ${vn(a.ha)} (ô)`, `${L.d} + ${vn(a.da)} = ${vn(L.d + a.da)} (ô), tức là ${vn((L.d + a.da) * c)} cm`, `cách thấu kính ${L.d + z} ô, tính tương tự thì ảnh chỉ còn cao bằng vật`);
+    return [close(x, (L.d + a.da) * c), close(y, a.da * c), close(a.ha, 1.5 * L.h), xa.ha > a.ha]; } },
   { id: "own", has: "Bạn Hân cầm kính lúp", right: (q) => {
     const [f, d] = so(q, /tiêu cự (\d+) cm, đặt cách trang sách (\d+) cm/); assert.ok(d > f && anh(d, f, 1).that && !anh(f - 1, f, 1).that && anh(f - 1, f, 1).ha > 1, "ngoài tiêu cự: ảnh thật, lộn ngược; trong tiêu cự: ảnh ảo, lớn hơn vật");
     return `đưa kính lại gần, cách trang sách chưa tới ${f} cm`; } },
-  { id: "own", has: "bạn Nam vẽ sơ đồ trên giấy kẻ ô", right: (q) => {
-    const [h, d, t, f] = so(q, /vật sáng cao (\d+) cm, đặt cách thấu kính hội tụ (\d+) cm, .* 1 cạnh ô ứng với (\d+) cm\. Biết thấu kính có tiêu cự (\d+) cm/), o = [h, d, f].map((x) => x / t), a = anh(o[1], o[2], o[0]);
-    assert.ok(o.concat(a.da, a.ha).every(Number.isInteger) && a.that, "các đoạn dài đúng một số ô"); coX(q, `vật cao ${o[0]} ô, cách thấu kính ${o[1]} ô`, `cách quang tâm O ${o[2]} ô`, `cách thấu kính ${a.da} ô, cách trục chính ${a.ha} ô`); return `Cách ${a.da} ô, cao ${a.ha} ô`; } },
+  { id: "own", has: "Bạn Nam vẽ sơ đồ tạo ảnh trên giấy kẻ ô", right: (q) => {
+    const [h, d, f, t] = so(q, /vật sáng cao (\d+) cm đặt cách thấu kính hội tụ (\d+) cm; thấu kính có tiêu cự (\d+) cm\. .* mỗi cạnh ô ứng với (\d+) cm\./), o = [h, d, f].map((x) => x / t), a = anh(o[1], o[2], o[0]), ten = (c, k) => `Cách ${c} ô, cao ${k} ô`;
+    assert.ok(o.concat(a.da, a.ha).every(Number.isInteger) && a.that, "các đoạn dài đúng một số ô"); coX(q, `vật cao ${o[0]} ô, cách thấu kính ${o[1]} ô, tiêu điểm chính F cách quang tâm O ${o[2]} ô`, `cách thấu kính ${a.da} ô, cách trục chính ${a.ha} ô`, `sát F (cách ${o[2]} ô)`);
+    assert.deepEqual(q.o.slice(1).sort(), [ten(o[2], a.ha), ten(a.da, o[0]), ten(o[1], o[0])].sort(), "lựa chọn sai: ảnh ở F, ảnh cao bằng vật, cách và cao như vật"); return ten(a.da, a.ha); } },
   { id: "own", has: "Mũi tên nào ở bên phải thấu kính là ảnh của AB", right: (q) => {
     const L = docLuoi(q.svg), a = anh(L.d, L.f, L.h), M = docMuiTen(q.svg, L), dung = M.filter((m) => close(m.c, a.da) && close(m.k, -a.ha)); assert.ok(L.chieu > 0 && a.that && dung.length === 1, "đúng một mũi tên trùng ảnh");
     // mũi tên trên tia qua O: k = −h·c/d; trên tia qua F: k = h − h·c/f
@@ -530,43 +532,43 @@ const CHECKS = [
     coX(q, `cách thấu kính ${a.da} ô, dưới trục chính ${a.ha} ô`, `mũi tên ${dung[0].so}`, `mũi tên ${quaO[0].so} chỉ nằm trên tia qua O`, `mũi tên ${quaF[0].so} chỉ nằm trên tia qua F`);
     assert.deepEqual(q.o.slice().sort(), M.map((m) => "Mũi tên " + m.so).sort(), "lựa chọn là các mũi tên trong hình"); return "Mũi tên " + dung[0].so; } },
   /* ----- di truyền ----- */
-  { id: "own", has: "Trong máy PCR", right: (q) => { const [k] = so(q, /sau (\d+) chu kì có tất cả/); assert.ok(/được sao chép thành hai/.test(q.q)); coX(q, `= ${2 ** k}`, Array.from({ length: k - 1 }, (_, i) => 2 ** (i + 1)).join(", ") + ` rồi ${2 ** k}`); return 2 ** k; } },
+  { id: "own", has: "Trong máy PCR", right: (q) => { const [k] = so(q, /sau (\d+) chu kì có tất cả/); assert.ok(/được sao chép thành hai/.test(q.q)); coX(q, `phải nhân 2 ${["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"][k]} lần: 2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[k]} = ${2 ** k} (phân tử)`); return 2 ** k; } },
   { id: "own", has: "Số nucleotide loại U của đoạn mRNA", right: (q) => {
     const [A, T] = so(q, /Mạch khuôn của một đoạn gene có (\d+) nucleotide loại A, (\d+) loại T, (\d+) loại G và (\d+) loại C/); assert.equal(PHIEN_MA.A, "U"); coX(q, `cũng có ${A} nucleotide loại U`, `Số ${T} (loại T của mạch khuôn)`); return A; } },
-  { id: "own", has: "tế bào cần dùng bao nhiêu nucleotide tự do loại G", right: (q) => {
-    const [L, l, pA] = so(q, /dài ([\d ]+) Å, biết mỗi cặp nucleotide dài ([\d,]+) Å và (\d+)% số nucleotide của đoạn DNA là loại A/), cap = L / l, pG = (100 - 2 * pA) / 2, G = (2 * cap * pG) / 100;
-    assert.ok(close(cap, Math.round(cap)) && close(G, Math.round(G)), "số cặp, số nucleotide là số nguyên"); coX(q, `${vn(L)} : ${vn(l)} = ${vn(cap)} cặp`, `(100% − 2 · ${pA}%) : 2 = ${pG}%`, `cần ${vn(G)} nucleotide loại G`); return G; } },
+  { id: "own", has: "Số nucleotide loại G của cả hai đoạn DNA tạo thành cộng lại", right: (q) => {
+    const [L, l, pA] = so(q, /dài ([\d ]+) Å; mỗi cặp nucleotide dài ([\d,]+) Å và (\d+)% số nucleotide của đoạn là loại A\. Đoạn này tái bản một lần\./), cap = L / l, pG = (100 - 2 * pA) / 2, G = (2 * cap * pG) / 100;
+    assert.ok(close(cap, Math.round(cap)) && close(G, Math.round(G)), "số cặp, số nucleotide là số nguyên"); coX(q, `${vn(L)} : ${vn(l)} = ${vn(cap)} cặp`, `(100% − 2 · ${pA}%) : 2 = ${pG}%, tức là ${vn(G)} nucleotide`, `2 · ${vn(G)} = ${vn(2 * G)} nucleotide loại G`); return Math.round(2 * G); } },
   { id: "own", has: "Người ta đánh dấu cả hai mạch của một phân tử DNA", right: (q) => {
     // mỗi lần tái bản, mỗi mạch cũ làm khuôn cho một mạch mới (không đánh dấu); "*" là mạch được đánh dấu
     let ds = [["*a", "*b"]]; for (let k = 0; k < 2; k++) ds = ds.flatMap(([x, y]) => [[x, "mới"], ["mới", y]]); assert.ok(/tái bản hai lần liên tiếp/.test(q.q));
     const co = ds.filter((d) => d.some((m) => m[0] === "*")).length, [n] = so({ q: q.o[0] }, /có (\d+) phân tử DNA/), [m] = so({ q: q.o[3] }, /Có (\d+) mạch hoàn toàn mới/);
-    assert.ok(/nào tạo ra cũng có một mạch được đánh dấu/.test(q.o[1]) && /nằm ở hai phân tử DNA khác nhau/.test(q.o[2]), "thứ tự các ý"); coX(q, `chỉ ${co} trong ${ds.length} phân tử có mạch được đánh dấu`, `${2 * ds.length} − 2 = ${2 * ds.length - 2}`);
+    assert.ok(/^Sau lần tái bản thứ hai, phân tử DNA nào cũng có một mạch được đánh dấu\.$/.test(q.o[1]) && /nằm ở hai phân tử DNA khác nhau/.test(q.o[2]), "thứ tự các ý"); coX(q, `chỉ ${co} trong ${ds.length} phân tử có mạch được đánh dấu`, `${2 * ds.length} − 2 = ${2 * ds.length - 2}`);
     return [n === ds.length, co === ds.length, ds.every((d) => d.filter((x) => x[0] === "*").length <= 1), m === 2 * ds.length - 2]; } },
-  { id: "own", has: "Đoạn mạch khuôn của gene đã dùng để tổng hợp đoạn mRNA này", right: (q) => {
-    const [, m] = /có trình tự 5'–([AUGC]+)–3'/.exec(q.q), kh = [...m].map((c) => Object.keys(PHIEN_MA).find((k) => PHIEN_MA[k] === c)).join(""); assert.ok(kh !== [...kh].reverse().join(""), "mạch không đối xứng nên hai chiều là hai mạch khác nhau");
+  { id: "own", has: "được tổng hợp từ đoạn mạch khuôn nào sau đây của gene", right: (q) => {
+    const [, m] = /Đoạn mRNA 5'–([AUGC]+)–3'/.exec(q.q), kh = [...m].map((c) => Object.keys(PHIEN_MA).find((k) => PHIEN_MA[k] === c)).join(""); assert.ok(kh !== [...kh].reverse().join(""), "mạch không đối xứng nên hai chiều là hai mạch khác nhau");
     assert.deepEqual(q.o.slice(1).sort(), [`3'–${kh.replace(/T/g, "U")}–5'`, `3'–${m.replace(/U/g, "T")}–5'`, `5'–${kh}–3'`].sort(), "lựa chọn sai: có U, chép lại mRNA, sai chiều"); return `3'–${kh}–5'`; } },
   { id: "own", has: "Bạn Phúc viết đoạn mạch mới", right: (q) => {
-    const [, k, m] = /có đoạn ([ATGC–]+)\. Bạn Phúc viết đoạn mạch mới được tổng hợp trên đó là ([ATGC–]+)\./.exec(q.q), K = chuoiNu(k), N = chuoiNu(m), sai = K.map((c, i) => (BO_SUNG[c] === N[i] ? -1 : i)).filter((i) => i >= 0);
+    const [, k, m] = /có đoạn ([ATGC–]+)\. Bạn Phúc viết đoạn mạch mới ghép với đoạn này là ([ATGC–]+)\./.exec(q.q), K = chuoiNu(k), N = chuoiNu(m), sai = K.map((c, i) => (BO_SUNG[c] === N[i] ? -1 : i)).filter((i) => i >= 0);
     assert.ok(K.length === N.length && sai.length === 1, "sai đúng một chỗ"); return `Sai một chỗ: nucleotide thứ ${["nhất", "hai", "ba", "tư", "năm", "sáu"][sai[0]]} phải là ${BO_SUNG[K[sai[0]]]}`; } },
   { id: "own", has: "Ba nucleotide sẽ lần lượt vào các chỗ này", right: (q) => {
     const C = docPhienMa(q.svg); C.filter(([, d]) => !/^\(/.test(d)).forEach(([k, d]) => assert.equal(PHIEN_MA[k], d, "cặp đã ghép đúng nguyên tắc bổ sung")); const T = C.filter(([, d]) => /^\(/.test(d));
-    assert.deepEqual(T.map(([, d]) => d), ["(1)", "(2)", "(3)"], "ba chỗ trống theo thứ tự"); assert.ok(q.o.includes(T.map(([k]) => k).join(", ")), "một lựa chọn sai chép lại mạch khuôn"); return T.map(([k]) => PHIEN_MA[k]).join(", "); } },
+    assert.deepEqual(T.map(([, d]) => d), ["(1)", "(2)", "(3)"], "ba chỗ trống theo thứ tự"); assert.ok(C.slice(-T.length).every((c) => T.includes(c)), "mRNA dài thêm ở đầu 3' nên các chỗ trống nằm liền nhau ở đầu 3'"); assert.ok(q.o.includes(T.map(([k]) => k).join(", ")), "một lựa chọn sai chép lại mạch khuôn"); return T.map(([k]) => PHIEN_MA[k]).join(", "); } },
   { id: "own", has: "Vì sao mỗi codon không thể chỉ gồm hai nucleotide", right: (q) => {
     const [n, aa] = so(q, /mRNA có (\d+) loại nucleotide, còn protein được tạo nên từ (\d+) loại amino acid/); assert.ok(n ** 2 < aa && n ** 3 > aa && Object.keys(MA).length === n ** 3); coX(q, `${n} · ${n} = ${n ** 2} loại codon`, `${n} · ${n} · ${n} = ${n ** 3} loại`);
     return `Vì khi đó chỉ có ${n ** 2} loại codon, không đủ dùng`; } },
   { id: "own", has: "Chuỗi polypeptide vừa được tổng hợp xong từ đoạn mRNA này", right: (q) => {
     const [, dau, cuoi] = /mở đầu bằng codon ([AUGC]{3}), kết thúc bằng codon ([AUGC]{3})/.exec(q.q), [nu] = so(q, /dài tất cả (\d+) nucleotide/); assert.ok(MA[dau] === "M" && MA[cuoi] === "*" && nu % 3 === 0); coX(q, `${nu} : 3 = ${nu / 3} codon`, `${nu / 3} − 1 = ${nu / 3 - 1} amino acid`); return nu / 3 - 1; } },
   { id: "own", has: "Phân tử tRNA khớp với codon này", right: (q) => {
-    const [, c] = /codon 5'–([AUGC]{3})–3'/.exec(q.q), GH = { A: "U", U: "A", G: "C", C: "G" }, d = [...c].map((x) => GH[x]).join(""); assert.ok(MA[c] !== "*" && d !== [...d].reverse().join("") && d !== c, "codon có nghĩa, bộ ba đối mã không đối xứng"); return `3'–${d}–5'`; } },
+    const [, c] = /codon 5'–([AUGC]{3})–3'/.exec(q.q), GH = { A: "U", U: "A", G: "C", C: "G" }, d = [...c].map((x) => GH[x]).join(""); assert.ok(MA[c] !== "*" && d !== [...d].reverse().join("") && d !== c, "codon có nghĩa, bộ ba đối mã không đối xứng"); assert.ok(q.o.every((o) => /^3'–[AUGCT]{3}–5'$/.test(o)), "các lựa chọn viết cùng một chiều"); return `3'–${d}–5'`; } },
   { id: "own", has: "Một đoạn mRNA có ba codon liên tiếp", right: (q) => {
     const bang = {}; [...q.q.matchAll(/((?:[AUGC]{3}(?:, )?)+) (?:cùng )?mã hoá ([a-z ]+)(?=;)/g)].forEach((m) => m[1].split(", ").forEach((c) => { bang[c] = m[2]; assert.equal(TEN_AA[MA[c]][0], m[2], "bảng đề cho đúng mã chuẩn: " + c); }));
     const [, ket] = /([AUGC]{3}) là codon kết thúc/.exec(q.q), [, m] = /ba codon liên tiếp ([AUGC–]+)\./.exec(q.q), C = m.split("–"); assert.equal(MA[ket], "*");
     const dich = (cs) => { const r = []; for (const c of cs) { if (c === ket) break; assert.ok(bang[c], c + " có trong bảng đề cho"); r.push(bang[c]); } return r; }, goc = dich(C).join(), [a, b, c, d] = q.o;
     const doi = (s) => { const [, x, y] = /Nếu ([AUGC]{3}) đổi thành ([AUGC]{3})/.exec(s); assert.equal([...x].filter((t, i) => t !== y[i]).length, 1, "đổi đúng một nucleotide"); return dich(C.map((t) => (t === x ? y : t))); }, [, x, y] = /đổi chỗ ([AUGC]{3}) và ([AUGC]{3})/.exec(c);
-    assert.ok(/mã hoá chín amino acid/.test(a) && /không đổi/.test(b) && /không đổi/.test(c) && /ngắn đi/.test(d), "thứ tự các ý"); return [dich(C).length === 9, doi(b).join() === goc, dich(C.map((t) => (t === x ? y : t === y ? x : t))).join() === goc, doi(d).length < C.length]; } },
+    assert.ok(/mã hoá chín amino acid/.test(a) && /chỉ amino acid đầu tiên thay đổi/.test(b) && /không đổi/.test(c) && /ngắn đi/.test(d), "thứ tự các ý"); const kb = doi(b), kg = dich(C); return [kg.length === 9, kb.length === kg.length && kb[0] !== kg[0] && kb.slice(1).join() === kg.slice(1).join(), dich(C.map((t) => (t === x ? y : t === y ? x : t))).join() === goc, doi(d).length < C.length]; } },
   { id: "own", has: "So với gene ban đầu, gene đột biến", right: (q) => {
     const [g, m] = docHaiDoan(q.svg); assert.equal(m.length, g.length - 1, "gene đột biến ngắn hơn một cặp"); const vt = [...g].map((_, i) => i).filter((i) => g.slice(0, i) + g.slice(i + 1) === m); assert.equal(vt.length, 1, "chỉ một cách mất một cặp");
-    coX(q, `Đoạn ban đầu có ${g.length} cặp`, `chỉ còn ${m.length} cặp`, `cặp thứ ${["nhất", "hai", "ba", "tư", "năm", "sáu", "bảy"][vt[0]]} (${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]})`); return `bị mất cặp ${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]}`; } },
+    coX(q, `Đoạn ban đầu có ${g.length} cặp`, `chỉ còn ${m.length} cặp`, `cặp thứ ${["nhất", "hai", "ba", "tư", "năm", "sáu", "bảy"][vt[0]]} (${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]})`); coX(q, `đổi thành T – A thì đoạn này vẫn còn đủ ${g.length} cặp`); return `bị mất cặp ${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]}`; } },
   { id: "own", has: "bị đột biến thêm một cặp nucleotide", right: (q) => { const [c] = so(q, /Một gene có ([\d ]+) cặp nucleotide/); coX(q, `${vn(c)} + 1 = ${vn(c + 1)} cặp`, `2 · ${vn(c + 1)} = ${vn(2 * (c + 1))}`); return 2 * (c + 1); } }
 ];
 
@@ -729,9 +731,23 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // mạch bổ sung hay mRNA của trình tự câu này); “tia 1”: tên tia trong hình lăng kính; “tan trong nước”: nói về ethane, ethylene (câu này
 // hỏi về chất béo); “khi đun nóng”: phản ứng tráng bạc; “không có enzyme”: cơ thể người không tiêu hoá được cellulose (câu này hỏi màu hoa
 // khi gene hỏng).
+// Đã xem (Phiên BS9-hk1-khtn-a), câu kia ở bên trái mũi tên: “suất lớn hơn” → câu máy bơm: chiết suất của không khí trên cát nóng;
+// “phản xạ ánh sáng”, “ánh sáng màu” → câu quả cà chua: gương phẳng, góc phản xạ, tấm kính lam, bảy đèn màu, gương chiếu hậu (không câu nào
+// nói vật trông có màu gì là vì phản xạ màu đó); “cách thấu kính”, “vật và ảnh”, “ảnh cách thấu” → câu Silbermann: khoảng cách đo trong bài
+// tập, không câu nào nói khoảng 2f; “a c g”, “c a t”, “c a u”: ba chữ cái liền nhau trong trình tự hoặc lựa chọn sai của câu khác; “một cặp
+// nucleotide” → câu dạng đột biến: chữ có ở cả bốn lựa chọn; “tia khúc xạ”, “tia phản xạ” → câu tăng dần góc tới: câu kia không nói tia sáng
+// hay mờ; “nên chiết suất” → câu cát nóng: tính chiết suất của chất lỏng; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “để ánh
+// sáng” → câu tấm kính lam: điều kiện của sợi quang; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
+// câu ảnh ảo: ảnh thật của ngọn nến.
 const DA_XEM = [
-  "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "de1#23 → own#22: a c g",
-  "de2#7 → de1#5: tia 1", "own#22 → de1#23: c a g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
+  "own#28 → own#4: suất lớn hơn", "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
+  "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng màu", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
+  "own#44 → own#7: xạ ánh sáng", "own#49 → own#8: cách thấu kính", "own#50 → own#8: vật và ảnh", "own#50 → own#8: cách thấu kính", "own#52 → own#8: ảnh cách thấu",
+  "own#52 → own#8: cách thấu kính", "own#53 → own#8: cách thấu kính", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "own#59 → own#22: a c g",
+  "own#60 → own#22: c a t", "de1#23 → own#22: a c g", "own#68 → own#25: một cặp nucleotide", "own#70 → own#25: một cặp nucleotide", "own#71 → own#25: một cặp nucleotide",
+  "own#27 → own#26: tia khúc xạ", "own#27 → own#26: tia phản xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ", "own#5 → own#28: nên chiết suất",
+  "de2#22 → own#34: chỉ có một", "own#6 → own#36: để ánh sáng", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de2#7 → de1#5: tia 1",
+  "own#49 → de1#8: trên màn chắn", "own#22 → de1#23: c a g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));

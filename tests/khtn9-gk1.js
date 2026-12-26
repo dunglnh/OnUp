@@ -684,8 +684,12 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // phản ứng”, “phản ứng với”: methane không phản ứng với nước bromine, ethylene phản ứng với bromine (câu này hỏi alkane với acid, base;
 // các lựa chọn sai không nói tới bromine); “aabb”: kiểu gene aabb (lặn) của các câu lai, đáp án là AAbb (chữ hoa bị gộp); “góc tới và
 // góc khúc xạ”: câu đọc số đo góc trong hình (câu này hỏi vòng tròn chia độ dùng để làm gì; mọi lựa chọn đều nói về góc tới, góc khúc xạ).
+// Đã xem (Phiên BS9-hk1-khtn-a): own#30 → own#3: lựa chọn sai “động năng lớn nhất” của câu ném bóng rổ; “lớn hơn của”: thế năng quả dừa
+// lớn hơn của quả bưởi (câu này so chiết suất hai chất lỏng); “tự thụ phấn”: cây Aa tự thụ phấn một lần, hỏi tỉ lệ đời con (câu này hỏi
+// cách Mendel tạo cây thuần chủng).
 const DA_XEM = [
-  "own#5 → own#3: động năng lớn", "own#14 → own#4: 6 kg", "de2#19 → own#24: di truyền và", "de1#15 → de1#2: bị phân huỷ", "de1#15 → de1#2: khi gặp ánh",
+  "own#5 → own#3: động năng lớn", "own#30 → own#3: động năng lớn", "own#14 → own#4: 6 kg", "de2#19 → own#24: di truyền và", "de2#3 → own#32: lớn hơn của",
+  "de2#22 → own#37: tự thụ phấn", "de1#15 → de1#2: bị phân huỷ", "de1#15 → de1#2: khi gặp ánh",
   "own#16 → de1#13: không phản ứng", "own#16 → de1#13: phản ứng với", "de1#16 → de1#13: phản ứng với", "de1#2 → de1#15: bị phân huỷ", "own#22 → de1#20: aabb",
   "own#23 → de1#20: aabb", "de1#23 → de1#20: aabb", "de2#23 → de1#20: aabb", "de2#10 → de2#9: góc tới và", "de2#10 → de2#9: tới và góc", "de2#10 → de2#9: và góc khúc",
   "own#24 → de2#19: di truyền và"
@@ -702,10 +706,12 @@ if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề c�
 // nói dầu hoả dùng cho động cơ phản lực; “góc tới và góc khúc xạ”: như DA_XEM; “liên kết đôi”, “một liên kết”: câu alkene có một liên
 // kết đôi (câu kho cuối kì I hỏi vì sao ethylene tham gia phản ứng cộng: liên kết kém bền); “biến dị”: câu đối tượng của di truyền học
 // có chữ biến dị nhưng không nói thế nào là biến dị (câu kho cuối kì I hỏi chó con khác nhau là hiện tượng gì).
+// Đã xem (Phiên BS9-hk1-khtn-a): “năng lớn nhất”: động năng của toa tàu lượn lớn nhất ở chân dốc (câu này hỏi thế năng, động năng của
+// bóng ở điểm cao nhất); “có công suất”: tời điện có công suất 800 W (câu kho cuối kì I so công suất hai máy bơm).
 const DA_XEM_CHU_DE = [
-  "ck1-own#1 → own#3: năng lớn hơn", "ck1-de1#22 → own#24: thông tin di", "ck1-de1#22 → own#24: tin di truyền", "de2#3 → de1#3: bằng một nửa", "ck1-de1#2 → de1#3: năng của xe",
+  "ck1-own#1 → own#3: năng lớn hơn", "ck1-de1#22 → own#24: thông tin di", "ck1-de1#22 → own#24: tin di truyền", "ck1-de1#3 → own#30: năng lớn nhất", "de2#3 → de1#3: bằng một nửa", "ck1-de1#2 → de1#3: năng của xe",
   "ck1-de2#4 → de1#7: công cơ học", "ck1-de2#5 → de1#10: 000 km s", "ck1-de1#13 → de1#17: dầu hoả", "de2#10 → de2#9: góc tới và", "de2#10 → de2#9: tới và góc",
-  "de2#10 → de2#9: và góc khúc", "own#15 → ck1-de2#12: liên kết đôi", "own#15 → ck1-de2#12: chứa một liên", "own#15 → ck1-de2#12: một liên kết", "de2#19 → ck1-de2#20: biến dị"
+  "de2#10 → de2#9: và góc khúc", "own#31 → ck1-own#4: có công suất", "own#15 → ck1-de2#12: liên kết đôi", "own#15 → ck1-de2#12: chứa một liên", "own#15 → ck1-de2#12: một liên kết", "de2#19 → ck1-de2#20: biến dị"
 ];
 assert.deepEqual(loCD.chuLo, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD.lo, [], "lộ đáp án giữa câu cùng chủ đề:\n" + loCD.lo.join("\n"));
