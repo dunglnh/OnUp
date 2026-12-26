@@ -1007,11 +1007,11 @@ window.ONTAP_SEED_BANKS = [
   /* KHTN 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-ck1-khtn). Khối 9 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi theo phân phối chương trình dạy song song ba phân môn (nguồn ghi ở Pull Request của phiên): Vật lí Bài 2–10
      (Chương I Năng lượng cơ học, Chương II Ánh sáng) 9 câu, Hoá học Bài 22–32 (Chương VII–IX) 10 câu, Sinh học Bài 36–41 (Chương XI)
-     6 câu; số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 74 câu riêng trong file (Phiên BS9-hk1-khtn-a thêm 49 câu cuối để bảy
-     chủ đề Bài 6–10, 39–41 có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
-     Hiểu, Vận dụng] 10 – 8 – 7 câu trên 24 chủ đề theo tên bài của sách (Bài 8, 9 chung chủ đề “Thấu kính”; Bài 29, 30 chung chủ đề
-     “Carbohydrate”), ô nào cũng rút 1 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ
-     gấp ba số câu ô đó rút. Không có câu tự luận. */
+     6 câu; số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 116 câu riêng trong file (25 câu đầu; 49 câu của Phiên BS9-hk1-khtn-a cho
+     bảy chủ đề Bài 6–10, 39–41 và 42 câu của Phiên BS9-hk1-khtn-b cho sáu chủ đề Bài 26–32, để chủ đề nào cũng có 10 câu chấm tự động cho
+     đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 24 chủ đề theo
+     tên bài của sách (Bài 8, 9 chung chủ đề “Thấu kính”; Bài 29, 30 chung chủ đề “Carbohydrate”), ô nào cũng rút 1 câu. Hai đề cố định và
+     25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn9-ck1-de1", title: "KHTN 9 · Cuối kì I · Đề 1", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck1-de2", title: "KHTN 9 · Cuối kì I · Đề 2", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck1-ngau-nhien", title: "KHTN 9 · Cuối kì I · Đề ngẫu nhiên", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js",
@@ -4251,8 +4251,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Công và công suất", 10, "gk1 ck1"], ["Khúc xạ ánh sáng", 10, "gk1 ck1"], ["Giới thiệu về hợp chất hữu cơ", 10, "gk1 ck1"],
     ["Alkane", 10, "gk1 ck1"], ["Alkene", 10, "gk1 ck1"], ["Nguồn nhiên liệu", 10, "gk1 ck1"], ["Khái quát về di truyền học", 10, "gk1 ck1"],
     ["Các quy luật di truyền của Mendel", 12, "gk1 ck1"], ["Nucleic acid và gene", 10, "gk1 ck1"], ["Phản xạ toàn phần", 10, "ck1"],
-    ["Lăng kính", 10, "ck1"], ["Thấu kính", 10, "ck1"], ["Kính lúp. Bài tập thấu kính", 10, "ck1"], ["Ethylic alcohol", 3, "ck1"],
-    ["Acetic acid", 3, "ck1"], ["Lipid", 3, "ck1"], ["Carbohydrate", 3, "ck1"], ["Protein", 3, "ck1"], ["Polymer", 3, "ck1"],
+    ["Lăng kính", 10, "ck1"], ["Thấu kính", 10, "ck1"], ["Kính lúp. Bài tập thấu kính", 10, "ck1"], ["Ethylic alcohol", 10, "ck1"],
+    ["Acetic acid", 10, "ck1"], ["Lipid", 10, "ck1"], ["Carbohydrate", 10, "ck1"], ["Protein", 10, "ck1"], ["Polymer", 10, "ck1"],
     ["Tái bản DNA và phiên mã tạo RNA", 10, "ck1"], ["Dịch mã và mối quan hệ từ gene đến tính trạng", 10, "ck1"], ["Đột biến gene", 10, "ck1"],
     ["Điện trở. Định luật Ohm", 10, "gk2"], ["Đoạn mạch nối tiếp, song song", 10, "gk2"],
     ["Năng lượng của dòng điện và công suất điện", 10, "gk2 ck2"], ["Tính chất chung của kim loại", 10, "gk2"],
