@@ -25,6 +25,10 @@
 // song gặp nhau ở tiêu điểm của thấu kính hội tụ, các mũi tên được đề nghị là ảnh của vật trên lưới, mạch khuôn và mRNA, đoạn gene trước và
 // sau đột biến. Tính lại thêm: số bội giác, ảnh của máy ảnh, tiêu cự từ hai khoảng cách, sơ đồ theo tỉ lệ, số phân tử DNA sau nhiều lần sao
 // chép, số nucleotide từng loại sau một lần tái bản, mạch khuôn từ mRNA, số amino acid, bộ ba đối mã, chuỗi amino acid khi đổi codon.
+// Phiên BS9-hk1-khtn-b thêm 42 câu nữa cho sáu chủ đề Bài 26–32 (nối tiếp ở THEM, cùng các kiểm tra trên), nên chủ đề nào của ma trận cũng có
+// từ 10 câu. Hình đọc lại thêm: hai phân tử có cùng số nguyên tử (phân tử nào có nhóm –OH), liên kết peptide trên mạch chính, ba kiểu mạch
+// polymer (đếm vòng, chỗ rẽ nhánh). Tính lại thêm: nổi, chìm theo khối lượng riêng; hiệu suất cộng nước vào ethylene, ester hoá; nhiệt toả
+// ra khi đốt cồn; nồng độ giấm từ khối lượng khí bay đi; công thức dạng Cₙ(H₂O)ₘ; số mắt xích; mắt xích lặp lại trong đoạn mạch.
 // Chạy: node tests/khtn9-ck1.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -44,7 +48,7 @@ assert.deepEqual(BANKS.filter((b) => /^khtn9-ck1-/.test(b.id)).map((b) => b.id).
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.own);
 [S.de1, S.de2].forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
 assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câu riêng + câu của hai đề cố định");
-// 25 câu riêng đầu (Phiên N9-ck1-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS9-hk1-khtn-a thêm (bảng THEM ở phần ma trận)
+// 25 câu riêng đầu (Phiên N9-ck1-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS9-hk1-khtn-a, -b thêm (bảng THEM ở phần ma trận)
 const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n), laMoi = new Set(moi);
 const cauCua = (id) => (id === S.own ? cu : kho.filter((q) => q.src === id));
 const sum = (a) => a.reduce((s, v) => s + v, 0);
@@ -268,17 +272,47 @@ const anh = (d, f, h) => { const da = d > f ? (d * f) / (d - f) : (d * f) / (f -
    đoạn song song). Kiểm tra hoá trị từng nguyên tử, trả về công thức phân tử (C, H trước, nguyên tố khác theo bảng chữ cái). */
 const SUB = "₀₁₂₃₄₅₆₇₈₉", chiSo = (n) => (n > 1 ? String(n).split("").map((c) => SUB[+c]).join("") : "");
 const HOA_TRI = { C: 4, H: 1, O: 2, N: 3, Cl: 1, Br: 1 };
-const docCongThuc = (svg) => {
-  const ng = texts(svg).filter((t) => /^[A-Z][a-z]?$/.test(t.t)).map((t) => ({ e: t.t, p: [+t.x, +t.y - 5], lk: 0 }));
+const docNguyenTu = (svg) => {
+  const ng = texts(svg).filter((t) => /^[A-Z][a-z]?$/.test(t.t)).map((t) => ({ e: t.t, p: [+t.x, +t.y - 5], ke: [] }));
   const gan = (p) => ng.reduce((x, y) => (dist(y.p, p) < dist(x.p, p) ? y : x));
   tags(svg, "line").filter((l) => l.stroke === "ink").map(ends).forEach(([a, b]) => {
     const u = gan(a), v = gan(b);
     assert.ok(u !== v && dist(u.p, a) < 20 && dist(v.p, b) < 20, "liên kết nối hai nguyên tử");
-    u.lk++; v.lk++;
+    u.ke.push(v); v.ke.push(u);
   });
-  ng.forEach((x) => assert.equal(x.lk, HOA_TRI[x.e], "hoá trị của " + x.e));
-  const dem = {}; ng.forEach((x) => (dem[x.e] = (dem[x.e] || 0) + 1));
-  return ["C", "H", ...Object.keys(dem).filter((e) => e !== "C" && e !== "H").sort()].filter((e) => dem[e]).map((e) => e + chiSo(dem[e])).join("");
+  ng.forEach((x) => assert.equal(x.ke.length, HOA_TRI[x.e], "hoá trị của " + x.e)); return ng;
+};
+const demNguyenTu = (ng) => { const dem = {}; ng.forEach((x) => (dem[x.e] = (dem[x.e] || 0) + 1));
+  return ["C", "H", ...Object.keys(dem).filter((e) => e !== "C" && e !== "H").sort()].filter((e) => dem[e]).map((e) => e + chiSo(dem[e])).join(""); };
+const docCongThuc = (svg) => demNguyenTu(docNguyenTu(svg));
+/* Các cụm rời nhau của một hình (nút có danh sách nút kề ke); mỗi cụm có một nhãn “(…)” ghi ở dưới, thẳng giữa cụm. Trả về nhãn và các nút. */
+const docCum = (svg, nut) => {
+  const con = new Set(nut), ra = [];
+  while (con.size) {
+    const cho = [[...con][0]], c = []; con.delete(cho[0]); while (cho.length) { const x = cho.pop(); c.push(x); x.ke.forEach((y) => { if (con.delete(y)) cho.push(y); }); }
+    const xs = c.map((n) => n.p[0]), giua = (Math.min(...xs) + Math.max(...xs)) / 2, duoi = Math.max(...c.map((n) => n.p[1]));
+    const nhan = texts(svg).filter((t) => /^\([A-Z\d]\)$/.test(t.t) && Math.abs(+t.x - giua) < 1 && +t.y > duoi + 10); assert.equal(nhan.length, 1, "mỗi cụm một nhãn ghi ở dưới"); ra.push({ nhan: nhan[0].t, nut: c });
+  }
+  return ra.sort((a, b) => (a.nhan < b.nhan ? -1 : 1));
+};
+/* Vài phân tử vẽ cạnh nhau (công thức cấu tạo như docCongThuc). Trả về nhãn, công thức phân tử, có nhóm –OH hay không. */
+const docPhanTu = (svg) => docCum(svg, docNguyenTu(svg)).map(({ nhan, nut }) => ({ nhan, ct: demNguyenTu(nut), OH: nut.some((x) => x.e === "O" && x.ke.some((y) => y.e === "H")) }));
+/* Kiểu mạch polymer: chấm tròn là mắt xích, đoạn thẳng nối tâm hai chấm. Có vòng: mạng không gian; không vòng, có chấm nối từ ba chấm khác:
+   phân nhánh; còn lại: không phân nhánh. */
+const docKieuMach = (svg) => {
+  const nut = tags(svg, "circle").map((c) => ({ p: [num(c, "cx"), num(c, "cy")], ke: [] })), tim = (p) => nut.find((n) => same(n.p, p));
+  tags(svg, "line").map(ends).forEach(([a, b]) => { const u = tim(a), v = tim(b); assert.ok(u && v && u !== v && !u.ke.includes(v), "vạch nối tâm hai mắt xích"); u.ke.push(v); v.ke.push(u); });
+  return docCum(svg, nut).map(({ nhan, nut: c }) => nhan + " " + (sum(c.map((n) => n.ke.length)) / 2 >= c.length ? "mạng không gian" : c.some((n) => n.ke.length > 2) ? "phân nhánh" : "không phân nhánh"));
+};
+/* Mạch chính nằm ngang: các nhóm nguyên tử (chữ in đậm) nối nhau bằng đoạn thẳng ngang, số “(k)” ghi dưới giữa mỗi đoạn. Trả về số và hai nhóm ở
+   hai đầu của từng liên kết. */
+const docMachChinh = (svg) => {
+  const lk = tags(svg, "line").filter((l) => l.y1 === l.y2).map(ends).sort((a, b) => a[0][0] - b[0][0]), y = lk[0][0][1], T = texts(svg);
+  const nhom = T.filter((t) => t["font-weight"] === "700" && Math.abs(+t.y - 5 - y) < 1).sort((a, b) => a.x - b.x); assert.equal(nhom.length, lk.length + 1, "các nhóm nối liền thành một mạch");
+  return lk.map(([a, b], i) => {
+    assert.ok(a[1] === y && +nhom[i].x < a[0] && b[0] < +nhom[i + 1].x, "liên kết nằm giữa hai nhóm kề nhau"); const so = T.filter((t) => /^\(\d\)$/.test(t.t) && Math.abs(+t.x - (a[0] + b[0]) / 2) < 1 && +t.y > y);
+    assert.equal(so.length, 1, "mỗi liên kết ghi một số ở dưới"); return { so: so[0].t, trai: nhom[i].t, phai: nhom[i + 1].t };
+  });
 };
 /* Khung tổ hợp giao tử: giao tử là chữ trong hình tròn, ở hàng trên (của một cây) và cột trái (của cây kia); ô tổ hợp là hình chữ nhật
    tô bg, để trống (học sinh tự điền) hoặc ghi đúng tổ hợp của giao tử ở cột và hàng của ô (allele trội viết trước). Trả về các tổ hợp và
@@ -569,7 +603,50 @@ const CHECKS = [
   { id: "own", has: "So với gene ban đầu, gene đột biến", right: (q) => {
     const [g, m] = docHaiDoan(q.svg); assert.equal(m.length, g.length - 1, "gene đột biến ngắn hơn một cặp"); const vt = [...g].map((_, i) => i).filter((i) => g.slice(0, i) + g.slice(i + 1) === m); assert.equal(vt.length, 1, "chỉ một cách mất một cặp");
     coX(q, `Đoạn ban đầu có ${g.length} cặp`, `chỉ còn ${m.length} cặp`, `cặp thứ ${["nhất", "hai", "ba", "tư", "năm", "sáu", "bảy"][vt[0]]} (${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]})`); coX(q, `đổi thành T – A thì đoạn này vẫn còn đủ ${g.length} cặp`); return `bị mất cặp ${g[vt[0]]} – ${BO_SUNG[g[vt[0]]]}`; } },
-  { id: "own", has: "bị đột biến thêm một cặp nucleotide", right: (q) => { const [c] = so(q, /Một gene có ([\d ]+) cặp nucleotide/); coX(q, `${vn(c)} + 1 = ${vn(c + 1)} cặp`, `2 · ${vn(c + 1)} = ${vn(2 * (c + 1))}`); return 2 * (c + 1); } }
+  { id: "own", has: "bị đột biến thêm một cặp nucleotide", right: (q) => { const [c] = so(q, /Một gene có ([\d ]+) cặp nucleotide/); coX(q, `${vn(c)} + 1 = ${vn(c + 1)} cặp`, `2 · ${vn(c + 1)} = ${vn(2 * (c + 1))}`); return 2 * (c + 1); } },
+  /* ----- Phiên BS9-hk1-khtn-b (câu riêng thêm cho Bài 26–32) ----- */
+  { id: "own", has: "Bạn Vy thả vào mỗi cốc một viên nước đá", right: (q) => {
+    // vật chìm khi khối lượng riêng lớn hơn của chất lỏng; khối lượng riêng của nước: 1 g/mL
+    const [con, da] = so(q, /cồn 96° \(khối lượng riêng khoảng ([\d,]+) g\/mL\).* viên nước đá \(khối lượng riêng khoảng ([\d,]+) g\/mL\)/), [, noi, chim] = /viên đá nổi ở cốc \((\d)\) và chìm ở cốc \((\d)\)/.exec(q.q);
+    assert.ok(con < da && da < 1 && noi !== chim, "nước đá chìm trong cồn, nổi trên nước"); coX(q, `nước đá (${vn(da)} g/mL) lớn hơn của cồn (${vn(con)} g/mL) nhưng nhỏ hơn của nước (1 g/mL)`); return `Cốc (${chim}), vì nước đá nặng hơn cồn có cùng thể tích`; } },
+  { id: "own", has: "Hai phân tử này có cùng số nguyên tử C, H, O", right: (q) => {
+    const P = docPhanTu(q.svg), co = P.filter((p) => p.OH); assert.ok(P.length === 2 && P.every((p) => p.ct === "C₂H₆O") && co.length === 1, "cùng công thức phân tử, một chất có nhóm –OH");
+    coX(q, `Chất ${co[0].nhan[1]} là ethylic alcohol`); return `Chỉ chất ${co[0].nhan[1]}, vì có nhóm –OH`; } },
+  { id: "own", has: "cho ethylene (C₂H₄) cộng nước", right: (q) => {
+    const nt = ntDe(q), [H, m] = so(q, /hiệu suất (\d+)%, từ (\d+) tấn ethylene/), M1 = KL("C₂H₄", nt), M2 = KL("C₂H₅OH", nt), lt = molTheoPT(ptCua(q, "C₂H₄", "C₂H₅OH"), "C₂H₄", m / M1, "C₂H₅OH") * M2;
+    coX(q, `Cứ ${M1} tấn ethylene tạo ra ${M2} tấn ethylic alcohol`, `${m} · ${M2} : ${M1} = ${vn(lt)} (tấn)`, `${vn(lt)} · ${H} : 100 = ${vn((lt * H) / 100)} (tấn)`); return tron((lt * H) / 100); } },
+  { id: "own", has: "Nhiệt lượng toả ra khi bếp cồn đốt hết", right: (q) => {
+    const [Q, V, D, r] = so(q, /Cứ 1 g ethylic alcohol cháy hoàn toàn thì toả ra khoảng (\d+) kJ nhiệt\. .* (\d+) mL cồn (\d+)° .* nguyên chất: ([\d,]+) g\/mL/), v = (V * D) / 100, m = v * r;
+    coX(q, `${V} mL cồn ${D}° chứa ${v} mL ethylic alcohol nguyên chất`, `${v} · ${vn(r)} = ${vn(m)} (g)`, `${vn(m)} · ${Q} = ${vn(m * Q)} (kJ)`); return tron(m * Q); } },
+  { id: "own", has: "Mỗi dự đoán sau về formic acid", right: (q) => {
+    const [, f] = /formic acid \((H–COOH)\)/.exec(q.q), nhom = f.split("COOH").length - 1, [a, b, c, d] = q.o, [n] = so({ q: d }, /^1 mol formic acid tác dụng vừa đủ với (\d) mol NaOH\.$/);
+    assert.ok(/với kẽm, giải phóng khí hydrogen/.test(a) && /với đá vôi, giải phóng khí carbon dioxide/.test(b) && /với ethylic alcohol, có H₂SO₄ đặc, thu được một ester/.test(c), "thứ tự các ý");
+    ["2HCOOH + Zn → (HCOO)₂Zn + H₂", "2HCOOH + CaCO₃ → (HCOO)₂Ca + CO₂ + H₂O", "HCOOH + C₂H₅OH ⇌ HCOOC₂H₅ + H₂O"].forEach((pt) => { assert.ok(canBang(pt)); coX(q, pt); }); return [true, true, true, n === nhom]; } },
+  { id: "own", has: "Sau phản ứng tách được", right: (q) => {
+    const nt = ntDe(q), [m, me] = so(q, /Đun nóng (\d+) g acetic acid .* tách được ([\d,]+) g ethyl acetate/), pt = "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O", M1 = KL("CH₃COOH", nt), M2 = KL("CH₃COOC₂H₅", nt); assert.ok(canBang(pt) && /ethylic alcohol lấy dư/.test(q.q));
+    const n = m / M1, lt = molTheoPT(pt, "CH₃COOH", n, "CH₃COOC₂H₅") * M2, H = tron((me / lt) * 100); coX(q, `${m} : ${M1} = ${vn(n)} (mol)`, `${vn(n)} · ${M2} = ${vn(lt)} (g)`, `${vn(me)} : ${vn(lt)} · 100% = ${vn(H)}%`); assert.ok(H < 100); return H; } },
+  { id: "own", has: "vì khí carbon dioxide đã bay đi", right: (q) => {
+    const nt = ntDe(q), [m, d] = so(q, /rót (\d+) g giấm .* giảm ([\d,]+) g vì khí carbon dioxide/), M1 = KL("CO₂", nt), M2 = KL("CH₃COOH", nt), n = d / M1, na = molTheoPT(ptCua(q, "CO₂", "CH₃COOH"), "CO₂", n, "CH₃COOH"), ma = tron(na * M2, 6), C = tron((ma / m) * 100);
+    coX(q, `${vn(d)} : ${M1} = ${vn(n)} (mol)`, `${na / n} · ${vn(n)} = ${vn(na)} (mol)`, `${vn(na)} · ${M2} = ${vn(ma)} (g)`, `${vn(ma)} : ${m} · 100% = ${vn(C)}%`); assert.ok(C >= 2 && C <= 5, "giấm ăn có nồng độ acetic acid từ 2% đến 5%"); return C; } },
+  { id: "own", has: "Công thức nào sau đây viết được dưới dạng đó", right: (q) => {
+    const dung = q.o.filter((o) => { const c = congThuc(o.split(" ")[0]); return c.O && c.H === 2 * c.O; }); assert.equal(dung.length, 1, "đúng một công thức viết được thành Cₙ(H₂O)ₘ");
+    q.o.filter((o) => o !== dung[0]).forEach((o) => { const c = congThuc(o.split(" ")[0]); assert.ok(c.O && c.H > 2 * c.O, "ba công thức còn lại có H nhiều hơn hai lần O"); }); const c = congThuc(dung[0].split(" ")[0]); coX(q, `C${chiSo(c.C)}(H₂O)${chiSo(c.O)}`); return dung[0]; } },
+  { id: "own", has: "bằng bao nhiêu thìa cà phê đường", right: (q) => {
+    const [V, v, d, t] = so(q, /nước ngọt (\d+) mL ghi: cứ (\d+) mL có ([\d,]+) g đường .* đường nặng khoảng (\d+) g/); coX(q, `${V} mL gấp ${V / v} lần ${v} mL`, `${V / v} · ${vn(d)} = ${vn((V / v) * d)} (g)`, `${vn((V / v) * d)} : ${t} = ${vn(((V / v) * d) / t)} (thìa)`); return tron(((V / v) * d) / t); } },
+  { id: "own", has: "Liên kết peptide là liên kết nào", right: (q) => {
+    const L = docMachChinh(q.svg), pep = L.filter((l) => l.trai === "CO" && l.phai === "NH"); assert.ok(pep.length === 1 && L[0].trai === "H₂N" && L[L.length - 1].phai === "COOH", "hai amino acid, một liên kết peptide");
+    assert.ok(q.q.includes(`từ ${L[0].so} đến ${L[L.length - 1].so}`) && q.o.every((o) => L.some((l) => "Liên kết " + l.so === o)), "lựa chọn là các liên kết trong hình"); return "Liên kết " + pep[0].so; } },
+  { id: "own", has: "Mỗi ý sau về protein đúng hay sai", right: (q) => {
+    const M = KL("C₆H₁₂O₆"); coX(q, `phân tử glucose chỉ nặng ${M} amu`); assert.ok(/còn có nitrogen/.test(q.o[0]) && /nhẹ hơn phân tử glucose/.test(q.o[1]) && /không cần tiêu hoá/.test(q.o[2]) && /vai trò giống nhau/.test(q.o[3]), "thứ tự các ý");
+    // hai amino acid nhỏ nhất nối nhau (glycine: C₂H₅NO₂) đã có nitrogen; protein nhỏ (khoảng 10 000 amu) vẫn nặng hơn glucose nhiều lần
+    return [!!congThuc("C₂H₅NO₂").N, 10000 < M, false, false]; } },
+  { id: "own", has: "Phân tử này có bao nhiêu mắt xích", right: (q) => {
+    const nt = ntDe(q), [, mx] = /nhiều mắt xích –(\S+)– nối với nhau/.exec(q.q), c = congThuc(mx.replace(/–/g, "")), [m] = so(q, /có khối lượng ([\d ]+) amu/), M = c.C * nt.C + c.H * nt.H;
+    coX(q, `có ${c.C} nguyên tử C và ${c.H} nguyên tử H`, `${c.C} · ${nt.C} + ${c.H} · ${nt.H} = ${M} (amu)`, `${vn(m)} : ${M} = ${vn(m / M)}`); assert.ok(Number.isInteger(m / M)); return m / M; } },
+  { id: "own", has: "Hình bên vẽ ba kiểu mạch polymer", right: (q) => docKieuMach(q.svg).join("; ") },
+  { id: "own", has: "Mắt xích của polystyrene là", right: (q) => {
+    // phần ngắn nhất lặp lại trong đoạn mạch
+    const [, doan] = /của polymer này là –(\S+)–\. Mắt xích/.exec(q.q), v = doan.split("–"), k = v.findIndex((_, i) => i > 0 && v.length % i === 0 && v.every((x, j) => x === v[j % i])); assert.equal(v.length / k, 3); coX(q, "lặp lại ba lần"); return "–" + v.slice(0, k).join("–") + "–"; } }
 ];
 
 let n = 0;
@@ -634,18 +711,18 @@ assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo th�
 // hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
 [S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
 kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
-// câu riêng Phiên BS9-hk1-khtn-a thêm (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+// câu riêng Phiên BS9-hk1-khtn-a (hai dòng đầu), -b (dòng sau) thêm sau 25 câu riêng cũ để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn
+// chủ đề” (chủ đề|mức → số câu)
 const THEM = {
   "Phản xạ toàn phần|1": 7, "Lăng kính|1": 7, "Thấu kính|1": 7, "Kính lúp. Bài tập thấu kính|3": 7, "Tái bản DNA và phiên mã tạo RNA|3": 7,
-  "Dịch mã và mối quan hệ từ gene đến tính trạng|2": 7, "Đột biến gene|1": 7
+  "Dịch mã và mối quan hệ từ gene đến tính trạng|2": 7, "Đột biến gene|1": 7,
+  "Ethylic alcohol|3": 7, "Acetic acid|3": 7, "Lipid|1": 7, "Carbohydrate|2": 7, "Protein|1": 7, "Polymer|2": 7
 };
 { const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
-// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần),
-// trừ sáu chủ đề Bài 26–32 chờ Phiên BS9-hk1-khtn-b: phiên đó thêm câu thì bỏ khỏi CHO_THEM
-const CHO_THEM = ["Ethylic alcohol", "Acetic acid", "Lipid", "Carbohydrate", "Protein", "Polymer"];
+// chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
 CHU_DE.forEach(([t]) => {
   const keys = new Set(BANKS.filter((b) => b.file === "9-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
-  assert.equal(keys.size >= 10, !CHO_THEM.includes(t), `chủ đề “${t}” có ${keys.size} câu chấm tự động` + (CHO_THEM.includes(t) ? ": đã đủ 10 câu, bỏ khỏi CHO_THEM" : ", cần từ 10 câu"));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” có ${keys.size} câu chấm tự động, cần từ 10 câu`);
 });
 // số câu mỗi phân môn đúng như lời dặn của đề
 const theoMon = Object.keys(PHAN_MON).map((m) => [m, sum(Object.entries(M).filter(([t]) => monCua(t) === m).map(([, v]) => sum(v)))]);
@@ -663,7 +740,7 @@ assert.ok(kho.every((q) => ["mc", "tf4", "num", "fill"].includes(q.type)), "ch�
 const tf4 = kho.filter((q) => q.type === "tf4"), kieuCua = (q) => q.a.map((a) => (a ? "Đ" : "S")).join("");
 assert.ok(tf4.length >= 4, "mỗi kho ít nhất 4 câu đúng/sai 4 ý");
 tf4.forEach((q) => assert.ok(q.o.length === 4 && /Đ/.test(kieuCua(q)) && /S/.test(kieuCua(q)), "câu đúng/sai 4 ý có cả ý đúng và ý sai"));
-// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu Phiên BS9-hk1-khtn-a thêm khác kiểu nhau và khác câu cùng chủ đề
+// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu hai phiên BS9-hk1-khtn-a, -b thêm khác kiểu nhau (13 kiểu) và khác câu cùng chủ đề
 [tf4.filter((q) => !laMoi.has(q)), tf4.filter((q) => laMoi.has(q)), ...CHU_DE.map(([t]) => tf4.filter((q) => q.topic === t))].forEach((ds) => assert.equal(new Set(ds.map(kieuCua)).size, ds.length, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + ds.map((q) => kieuCua(q) + " " + q.topic).join(", ")));
 // chủ đề thêm từ 4 câu có ít nhất hai dạng câu trong các câu thêm
 Object.keys(THEM).forEach((k) => { const ds = moi.filter((q) => q.topic + "|" + q.lv === k); assert.ok(ds.length < 4 || new Set(ds.map((q) => q.type)).size >= 2, "chủ đề " + k + ": các câu thêm cần ít nhất hai dạng câu"); });
@@ -699,7 +776,7 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
   deBai.forEach((d) => { const cung = deBai.filter((e) => e.k === d.k).map((e) => e.at); assert.deepEqual(cung, [d.at], "đề bài trùng: " + cung.join(", ")); });
 }
 
-/* ---------- dò lộ đáp án giữa hai câu rút được cùng lúc (khác ô (chủ đề, mức), hoặc cùng một ô rút từ 2 câu; câu Phiên BS9-hk1-khtn-a thêm:
+/* ---------- dò lộ đáp án giữa hai câu rút được cùng lúc (khác ô (chủ đề, mức), hoặc cùng một ô rút từ 2 câu; câu hai phiên BS9-hk1-khtn thêm:
    mọi cặp cùng chủ đề, vì đề “Ôn chủ đề” rút chung mười câu của chủ đề) ----------
    Đáp án là số (từ hai chữ số, hoặc số thập phân) tìm ở vị trí kết quả của câu kia (ngay sau “=”, “là”, “bằng”, “được”): không được có.
    Đáp án bằng chữ (lựa chọn đúng) tách thành các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án, Rút ra N19); chuỗi
@@ -739,6 +816,9 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // hay mờ; “nên chiết suất” → câu cát nóng: tính chiết suất của chất lỏng; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “để ánh
 // sáng” → câu tấm kính lam: điều kiện của sợi quang; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
 // câu ảnh ảo: ảnh thật của ngọn nến.
+// Đã xem (Phiên BS9-hk1-khtn-b): “tinh bột” → câu lát khoai tây gặp iodine: câu kia nói tinh bột bị ướt, bị thuỷ phân, không tan trong nước nguội,
+// có trong cơm, bún, hạt gạo, không câu nào nói màu khi gặp iodine; “phản ứng với” → câu mâm đồng: ethane không phản ứng với nước bromine;
+// “8 g” → câu trung hoà giấm: khối lượng riêng 0,8 g/mL.
 const DA_XEM = [
   "own#28 → own#4: suất lớn hơn", "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
   "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng màu", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
@@ -746,8 +826,10 @@ const DA_XEM = [
   "own#52 → own#8: cách thấu kính", "own#53 → own#8: cách thấu kính", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "own#59 → own#22: a c g",
   "own#60 → own#22: c a t", "de1#23 → own#22: a c g", "own#68 → own#25: một cặp nucleotide", "own#70 → own#25: một cặp nucleotide", "own#71 → own#25: một cặp nucleotide",
   "own#27 → own#26: tia khúc xạ", "own#27 → own#26: tia phản xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ", "own#5 → own#28: nên chiết suất",
-  "de2#22 → own#34: chỉ có một", "own#6 → own#36: để ánh sáng", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de2#7 → de1#5: tia 1",
-  "own#49 → de1#8: trên màn chắn", "own#22 → de1#23: c a g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
+  "de2#22 → own#34: chỉ có một", "own#6 → own#36: để ánh sáng", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de1#12 → own#83: phản ứng với", "de2#7 → de1#5: tia 1",
+  "own#49 → de1#8: trên màn chắn", "own#89 → de1#17: tinh bột", "own#96 → de1#17: tinh bột", "own#98 → de1#17: tinh bột", "own#99 → de1#17: tinh bột",
+  "own#102 → de1#17: tinh bột", "own#104 → de1#17: tinh bột", "own#105 → de1#17: tinh bột", "own#108 → de1#17: tinh bột", "own#22 → de1#23: c a g",
+  "own#80 → de2#15: 8 g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
