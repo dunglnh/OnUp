@@ -207,16 +207,17 @@ window.ONTAP_SEED_BANKS = [
       "Unit 4 · My Birthday Party": [1, 1, 1], "Unit 5 · Things We Can Do": [1, 1, 0], "Unit 6 · Our School Facilities": [1, 1, 0],
       "Unit 7 · Our Timetables": [0, 1, 1], "Unit 8 · My Favourite Subjects": [1, 1, 0], "Unit 9 · Our Sports Day": [1, 0, 1],
       "Unit 10 · Our Summer Holidays": [1, 0, 1], "Reading": [1, 1, 1] } } },
-  /* Ngân hàng Tin học 4 cuối kì I (Phiên N3b; Phiên 9ad tách khỏi Tin học và Công nghệ 4): kho câu = 26 câu của 2 đề cố định ở trên
-     (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 7 chủ đề, là phần Tin học của ma
-     trận 10 – 8 – 7 cũ (Thông tư 27/2020); đề 2 chia đúng theo ma trận và bù câu Vận dụng đề 1 còn thiếu, nên ô nào cũng đủ câu. */
+  /* Ngân hàng Tin học 4 cuối kì I (Phiên N3b; Phiên 9ad tách khỏi Tin học và Công nghệ 4): kho câu = 26 câu của 2 đề cố định ở trên + 44
+     câu riêng trong file (Phiên BS4-hk1-tin-congnghe thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận
+     [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 7 chủ đề, là phần Tin học của ma trận 10 – 8 – 7 cũ (Thông tư 27/2020); đề 2 chia đúng theo
+     ma trận và bù câu Vận dụng đề 1 còn thiếu; ô nào cũng có câu riêng, nên học sinh đã làm hai đề cố định vẫn gặp toàn câu mới. */
   { id: "tin4-ck1-ngau-nhien", title: "Tin học 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Tin học", minutes: 20, n: 13, file: "4-tin.js",
     pool: { from: ["tin4-ck1-de1", "tin4-ck1-de2"], matrix: {
       "Phần cứng và phần mềm": [1, 1, 0], "Gõ bàn phím đúng cách": [1, 0, 1], "Thông tin trên trang web": [1, 0, 1],
       "Tìm kiếm thông tin trên Internet": [0, 0, 1], "Tệp và thư mục": [1, 1, 0], "Dùng phần mềm khi được phép": [0, 1, 0],
       "Bài trình chiếu": [1, 1, 1] } } },
-  /* Ngân hàng Công nghệ 4 cuối kì I (như trên): kho câu = 24 câu của 2 đề cố định ở trên (không có câu riêng). Ma trận 5 – 4 – 3 câu
-     trên 6 chủ đề, là phần Công nghệ của ma trận cũ. */
+  /* Ngân hàng Công nghệ 4 cuối kì I (như trên): kho câu = 24 câu của 2 đề cố định ở trên + 36 câu riêng trong file (Phiên
+     BS4-hk1-tin-congnghe, mỗi chủ đề 6 câu). Ma trận 5 – 4 – 3 câu trên 6 chủ đề, là phần Công nghệ của ma trận cũ. */
   { id: "congnghe4-ck1-ngau-nhien", title: "Công nghệ 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Công nghệ", minutes: 20, n: 12, file: "4-congnghe.js",
     pool: { from: ["congnghe4-ck1-de1", "congnghe4-ck1-de2"], matrix: {
       "Lợi ích của hoa, cây cảnh": [1, 1, 0], "Một số loại hoa, cây cảnh": [2, 0, 0],
@@ -3836,9 +3837,9 @@ window.ONTAP_SEED_BANKS = [
    mã đề). Chủ đề toàn câu tự luận không có. tests/kiem-tra-de.js đếm lại và báo lỗi khi khối khác số đếm (tests/nap-de.js, chuDe). */
 window.ONTAP_SEED_TOPICS = {
   "4-congnghe.js": [
-    ["Lợi ích của hoa, cây cảnh", 4, "ck1"], ["Một số loại hoa, cây cảnh", 4, "ck1"], ["Vật liệu và dụng cụ trồng cây trong chậu", 4, "ck1"],
-    ["Gieo hạt hoa, cây cảnh trong chậu", 4, "ck1"], ["Trồng hoa, cây cảnh trong chậu", 4, "ck1"],
-    ["Chăm sóc hoa, cây cảnh trong chậu", 4, "ck1"], ["Bộ lắp ghép mô hình kĩ thuật", 10, "ck2"], ["Lắp ghép mô hình bập bênh", 10, "ck2"],
+    ["Lợi ích của hoa, cây cảnh", 10, "ck1"], ["Một số loại hoa, cây cảnh", 10, "ck1"], ["Vật liệu và dụng cụ trồng cây trong chậu", 10, "ck1"],
+    ["Gieo hạt hoa, cây cảnh trong chậu", 10, "ck1"], ["Trồng hoa, cây cảnh trong chậu", 10, "ck1"],
+    ["Chăm sóc hoa, cây cảnh trong chậu", 10, "ck1"], ["Bộ lắp ghép mô hình kĩ thuật", 10, "ck2"], ["Lắp ghép mô hình bập bênh", 10, "ck2"],
     ["Lắp ghép mô hình rô-bốt", 10, "ck2"], ["Đồ chơi dân gian", 10, "ck2"], ["Làm đèn lồng", 10, "ck2"],
     ["Làm chuồn chuồn thăng bằng", 10, "ck2"]
   ],
@@ -3873,9 +3874,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 19 · The Animal World", 10, "ck2"], ["Unit 20 · At Summer Camp", 10, "ck2"]
   ],
   "4-tin.js": [
-    ["Phần cứng và phần mềm", 4, "ck1"], ["Gõ bàn phím đúng cách", 4, "ck1"], ["Thông tin trên trang web", 4, "ck1"],
-    ["Tìm kiếm thông tin trên Internet", 2, "ck1"], ["Tệp và thư mục", 4, "ck1"], ["Dùng phần mềm khi được phép", 2, "ck1"],
-    ["Bài trình chiếu", 6, "ck1"], ["Soạn thảo văn bản", 10, "ck2"], ["Chỉnh sửa văn bản", 10, "ck2"],
+    ["Phần cứng và phần mềm", 10, "ck1"], ["Gõ bàn phím đúng cách", 10, "ck1"], ["Thông tin trên trang web", 10, "ck1"],
+    ["Tìm kiếm thông tin trên Internet", 10, "ck1"], ["Tệp và thư mục", 10, "ck1"], ["Dùng phần mềm khi được phép", 10, "ck1"],
+    ["Bài trình chiếu", 10, "ck1"], ["Soạn thảo văn bản", 10, "ck2"], ["Chỉnh sửa văn bản", 10, "ck2"],
     ["Đa phương tiện và luyện gõ phím", 10, "ck2"], ["Chương trình máy tính", 10, "ck2"], ["Lập trình trực quan", 10, "ck2"],
     ["Chương trình diễn tả ý tưởng", 10, "ck2"]
   ],
