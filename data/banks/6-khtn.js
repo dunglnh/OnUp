@@ -118,10 +118,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Từ tế bào đến cơ thể", type: "match", q: "Nối mỗi hiện tượng với quá trình sống mà hiện tượng đó thể hiện.",
         l: ["Cây đậu non cao thêm từng ngày", "Ốc sên thụt vào vỏ khi bị chạm", "Gà mẹ đẻ trứng, ấp nở ra gà con"],
         r: ["Sinh trưởng", "Cảm ứng", "Sinh sản", "Bài tiết"],
-        x: "Cây đậu cao thêm là sinh trưởng: cơ thể lớn lên. Ốc sên thụt vào vỏ là cảm ứng: cơ thể nhận biết và đáp lại thay đổi của môi trường. Gà mẹ sinh ra gà con là sinh sản. Bài tiết là thải các chất cơ thể không cần ra ngoài, không có trong ba hiện tượng trên.", lv: 2 },
+        x: "Cây đậu cao thêm là sinh trưởng: cơ thể lớn lên. Ốc sên thụt vào vỏ là cảm ứng: cơ thể nhận biết và đáp lại thay đổi của môi trường. Gà mẹ đẻ trứng, ấp nở ra gà con là sinh sản. Bài tiết là thải ra ngoài những chất cơ thể không cần, không có trong ba hiện tượng trên.", lv: 2 },
       { topic: "Từ tế bào đến cơ thể", type: "num", q: "Cho các sinh vật: trùng biến hình, con muỗi, nấm men, cây rêu, trùng roi xanh, cây bèo tấm, con tép. Có bao nhiêu sinh vật mà cơ thể chỉ gồm một tế bào?", ans: 3, unit: "sinh vật",
         x: "Mỗi con trùng biến hình, mỗi nấm men, mỗi trùng roi xanh chỉ là một tế bào. Con muỗi, cây rêu, cây bèo tấm, con tép tuy nhỏ nhưng cơ thể vẫn gồm rất nhiều tế bào. Vậy có 3 sinh vật.", lv: 2 },
-      { topic: "Từ tế bào đến cơ thể", type: "tf4", q: "Khi bạn Lan ăn một bát cơm, nhiều cơ quan trong cơ thể cùng làm việc. Mỗi ý sau đúng hay sai?",
+      { topic: "Từ tế bào đến cơ thể", type: "tf4", q: "Bạn Lan vừa ăn xong một bát cơm, cơ thể đang tiêu hoá bát cơm đó. Mỗi ý sau đúng hay sai?",
         o: ["Chỉ riêng dạ dày làm xong mọi việc tiêu hoá, không cần cơ quan nào khác.", "Miệng, thực quản, dạ dày, ruột cùng thuộc một hệ cơ quan.", "Ruột hấp thụ chất dinh dưỡng, rồi máu đưa các chất đó đi khắp cơ thể.", "Dạ dày được tạo nên từ một loại tế bào giống hệt nhau."],
         a: [false, true, true, false],
         x: "a) Sai: thức ăn được nhai ở miệng, qua thực quản, xuống dạ dày rồi tới ruột; nhiều cơ quan phối hợp mới tiêu hoá xong. b) Đúng: các cơ quan này hợp thành hệ tiêu hoá. c) Đúng: việc đưa các chất đi là nhờ hệ tuần hoàn. d) Sai: dạ dày gồm nhiều mô khác nhau, tế bào của mô này khác tế bào của mô kia.", lv: 2 },
@@ -133,11 +133,11 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Mô cơ", "Mô biểu bì", "Mô liên kết", "Mô mạch rây"],
         x: "Các tế bào cùng co, dãn để tạo ra cử động hợp thành mô cơ. Mô biểu bì bao bọc, bảo vệ cơ thể; mô liên kết nâng đỡ, nối các cơ quan với nhau; mô mạch rây chỉ có ở thực vật.", lv: 2 },
       { topic: "Từ tế bào đến cơ thể", type: "mc", q: "Bạn Khánh bị đau dạ dày nên ăn rất ít; mấy hôm sau người mệt mỏi, khó tập trung học. Điều này cho thấy trong cơ thể:",
-        o: ["Cơ quan này bị bệnh thì cơ quan khác cũng bị ảnh hưởng", "Mỗi cơ quan làm việc riêng, không liên quan gì đến nhau", "Cơ quan này bị bệnh thì các cơ quan khác khoẻ hơn", "Chỉ dạ dày mới cần được chăm sóc, bảo vệ"],
+        o: ["Cơ quan này bị bệnh thì cơ quan khác cũng bị ảnh hưởng", "Mỗi cơ quan làm việc riêng, không liên quan gì đến nhau", "Dạ dày điều khiển hoạt động của mọi cơ quan khác", "Cơ quan khác sẽ làm thay việc tiêu hoá của dạ dày"],
         x: "Dạ dày đau nên Khánh ăn ít, cơ thể thiếu chất dinh dưỡng, các cơ quan khác cũng hoạt động kém đi. Các cơ quan, hệ cơ quan luôn phối hợp với nhau, nên cần chăm sóc mọi phần của cơ thể.", lv: 2 },
-      { topic: "Từ tế bào đến cơ thể", type: "mc", q: "Quan sát một giọt nước ao bằng kính hiển vi, bạn Nga thấy một sinh vật chỉ gồm một tế bào, trong tế bào có nhiều hạt màu xanh lục. Đặc điểm này cho biết sinh vật đó có thể:",
-        o: ["Tự tổng hợp chất hữu cơ khi có ánh sáng", "Sống mà không cần chất dinh dưỡng nào", "Tạo thành mô và cơ quan như cây xanh", "Lớn dần lên thành một cây mọc dưới nước"],
-        x: "Các hạt màu xanh lục chứa diệp lục, giúp sinh vật này quang hợp như cây xanh: tự tạo ra chất hữu cơ khi có ánh sáng. Cả cơ thể chỉ là một tế bào nên không có mô, không có cơ quan và cũng không lớn lên thành cây.", lv: 2 }
+      { topic: "Từ tế bào đến cơ thể", type: "mc", q: "Bể cá lâu ngày không thay nước, nước trong bể chuyển sang màu xanh lục. Soi một giọt nước này bằng kính hiển vi, bạn Nga thấy rất nhiều sinh vật, mỗi sinh vật chỉ là một tế bào có nhiều hạt màu xanh lục. Điều này cho biết các sinh vật đó có thể:",
+        o: ["Tự tổng hợp chất hữu cơ khi có ánh sáng", "Sống mà không cần chất dinh dưỡng nào", "Tạo thành mô và cơ quan như cây xanh", "Lớn dần lên thành những cây mọc dưới nước"],
+        x: "Các hạt màu xanh lục chứa diệp lục, giúp các sinh vật này quang hợp như cây xanh: tự tạo ra chất hữu cơ khi có ánh sáng. Chúng vẫn cần nước, khí carbon dioxide và muối khoáng. Cả cơ thể chỉ là một tế bào nên không có mô, không có cơ quan và cũng không lớn lên thành cây.", lv: 2 }
     ]
   },
 
