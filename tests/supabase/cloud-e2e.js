@@ -28,6 +28,9 @@ const BASE = process.env.BASE_URL || "http://localhost:8000";
 /* Dữ liệu của app nạp trong node (như run.sh): lịch mặc định và danh mục đề, cho kiểm tra "tài khoản cũ nhận lịch mới". */
 const loadData = (f) => { const c = { window: {} }; c.window.window = c.window; require("vm").runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8"), c); return c.window; };
 const SEED_EVENTS = loadData("data/calendar-2026-2027.js").ONTAP_SEED_EVENTS, SEED_BANK_IDS = loadData("data/banks/index.js").ONTAP_SEED_BANKS.map((b) => b.id);
+/* Số câu riêng của đề ngẫu nhiên Toán 4 cuối kì I (kiểm tra K3) đếm trong file câu hỏi, không ghi cứng: thêm câu vào kho không phải sửa bước
+   (Phiên BS4-5-hk1-toan-tv). Kho = câu riêng + 3 đề × 25 câu. */
+const K3_RIENG = loadData("data/banks/4-toan.js").ONTAP_SEED_QUESTIONS["toan4-ck1-ngau-nhien"].questions.length, K3_KHO = K3_RIENG + 75;
 /* Khối đang bật (active: true trong data/grades.js; lớp 9 bật ở Phiên RS9, lớp 12 ở Phiên RS12, lớp 5 ở Phiên RS5, lớp 7 ở Phiên RS7, lớp 8 ở Phiên RS8, lớp 10 ở Phiên RS10, lớp 11 ở Phiên RS11). Bật thêm khối thì thêm vào đây cùng lúc (tests/e2e.js cũng có ON). */
 const ON = [4, 5, 6, 7, 8, 9, 10, 11, 12];
 const ALL_TAB = ON.length === 2 ? "Cả hai khối" : "Mọi khối"; // tab đầu của lịch thi khi có nhiều khối
@@ -569,7 +572,7 @@ async function run(browser, scheme) {
     const r = [...g.querySelectorAll(".subj")].find((x) => x.querySelector("b").textContent === "Toán");
     return [g.querySelector("summary b").textContent, r ? [...r.querySelectorAll(".des a")].map((a) => a.textContent.replace(/^✓/, "").replace(/\s+/g, " ")).join() : ""]; // ✓: đề đã làm (UX9); "Đề 1" có khoảng trắng không ngắt
   }).filter(([, v]) => v)));
-  // K3: con làm đề ngẫu nhiên (kho gộp từ 3 đề Toán 4 cuối kì I và 31 câu riêng của ngân hàng, Phiên N1; rút 25 câu theo ma trận):
+  // K3: con làm đề ngẫu nhiên (kho gộp từ 3 đề Toán 4 cuối kì I và câu riêng của ngân hàng, số câu ở K3_KHO; rút 25 câu theo ma trận):
   // kết quả lên máy chủ với ref_id là mã pool. Kho có đủ các dạng câu: mỗi câu trả lời đại cho đủ để bấm Kiểm tra; câu tự luận
   // không tính vào số câu chấm tự động (t), đã xem gợi ý nên vẫn vào lịch sử câu (cả 25 câu).
   await p.goto(BASE + "/#/quiz/toan4-ck1-ngau-nhien"); await p.waitForSelector("#qPractice");
@@ -1427,7 +1430,7 @@ async function run(browser, scheme) {
     "L15: con vào “Làm như thi”, rời khi chưa trả lời: hỏi “Thoát đề?”, không lưu điểm": /Thoát đề\?/.test(c.l15.ask) && c.l15.hash === "#/home" && c.l15.same,
     "L16: bài ôn trong khung chỉ hỏi khi đang làm một lượt (#endBtn); IOE là bài Tiếng Anh nên hộp hỏi bằng tiếng Anh (TA2)": !c.l16.idleAsk && c.l16.runAsk && /Leave this practice set\?/.test(c.l16.text) && c.l16.same,
     "L18: nút đề ghi “Đề N” theo tên đề; K3: Đề trộn (đề ngẫu nhiên) cuối hàng (UX22, UX23a)": c.l18["Kiểm tra cuối học kì I"] === "Đề 1,Đề 2,Đề 3,Đề trộn" && c.l18["Kiểm tra giữa học kì II"] === "Đề 1,Đề 2,Đề trộn",
-    "K3: đề ngẫu nhiên (Đề trộn) rút 25 câu từ kho 106 câu (31 câu riêng và 3 đề, N1), kết quả lên máy chủ với ref_id là mã pool, lịch sử câu trên máy (cả câu tự luận)": /Mỗi lần một đề khác: 25 câu rút từ 106 câu của các đề/.test(c.k3.intro) && c.k3.kho === "106/25/25"
+    [`K3: đề ngẫu nhiên (Đề trộn) rút 25 câu từ kho ${K3_KHO} câu (${K3_RIENG} câu riêng và 3 đề), kết quả lên máy chủ với ref_id là mã pool, lịch sử câu trên máy (cả câu tự luận)`]: c.k3.intro.includes(`Mỗi lần một đề khác: 25 câu rút từ ${K3_KHO} câu của các đề`) && c.k3.kho === K3_KHO + "/25/25"
       && c.k3.again === "Làm đề khác" && c.k3.server && c.k3.hist === 25,
     "R1: link “Báo câu này sai” (≥ 44px) dưới lời giải và ở từng câu cần xem lại; hộp lí do mở tại chỗ; phải chọn lí do; gửi xong cảm ơn, link thành “Đã báo câu này”":
       c.r1.link.h >= 44 && c.r1.link.text === "Báo câu này sai" && c.r1.link.inFb && c.r1.inline && /chọn một lí do/.test(c.r1.needReason) && c.r1.done === "Cảm ơn bạn! OnUp sẽ xem lại câu này và báo cho bố mẹ khi sửa xong."

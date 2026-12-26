@@ -8,7 +8,7 @@
 // kí hiệu góc vuông, nét đứt), hình thang, hình thang vuông, hình ghép, hình tròn (tâm, bán kính, đường kính), nửa hình tròn, tia số,
 // hình chia phần tô màu; số đo ghi trong hình thuộc đoạn thẳng gần nó nhất, mọi số đo cùng một tỉ lệ (hình vẽ đúng tỉ lệ), số liệu
 // trong đề khớp hình; chữ trong hình cỡ từ 13, nằm trọn trong khung, không đè nhau. Rồi kiểm tra như các script lớp 4 cuối năm: ma
-// trận (mỗi ô rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng; rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng; đã làm hết
+// trận (mỗi ô rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng, thêm câu ở THEM; rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng; đã làm hết
 // một đề cố định thì không gặp lại câu của đề đó), đáp án đúng không dài hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất ở
 // không quá một phần ba số câu nhiều lựa chọn, không lặp chữ của nhãn chủ đề, đúng/sai 4 ý không lặp kiểu Đ/S, không có số âm, số
 // thập phân viết dấu phẩy, đề không ghi sẵn 3,14 hay công thức, hỗn số chỉ đổi qua lại với phân số thập phân, không có đơn vị dam²,
@@ -16,7 +16,8 @@
 // (cặp hai âm tiết chung), dò lộ đáp án giữa mọi cặp câu của kho (đề “Ôn chủ đề” rút chung mọi câu của một chủ đề, đề ngẫu nhiên rút
 // chung câu của các chủ đề khác; cả lời dặn của đề) (Rút ra N5, N24, N8, RS9) và, nếu có ../OnUp-Book, so mọi trường chữ với chữ OCR của
 // mọi cuốn (không chuỗi 8 từ nào trùng), so số liệu của đề với từng trang Toán 5 tập một (không trang nào có từ ba số liệu riêng của
-// một câu), so với câu của mọi kho khác (không chuỗi 8 từ nào trùng). Số đề, số câu lấy từ danh mục.
+// một câu), so với câu của mọi kho khác (không chuỗi 8 từ nào trùng). Số đề, số câu lấy từ danh mục. Phiên BS4-5-hk1-toan-tv thêm 16 câu
+// riêng (sau 50 câu riêng cũ) cho bốn chủ đề dưới 10 câu, ở các ô ghi trong THEM; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động.
 // Chạy: node tests/toan5-ck1.js → in MATH OK. DO_LO=1 in đáp án bằng chữ có ở câu khác; DO_SACH=1 in chuỗi 6 từ trùng sách và các
 // trang có số liệu chung; DO_KHO=1 in chuỗi 6 từ trùng kho khác (để người làm xem).
 const assert = require("assert");
@@ -337,11 +338,26 @@ const CHECKS = [
     return [eq(soSau(q.o[0], "đi được"), add(g1, g2)), eq(soSau(q.o[1], "giờ thứ hai"), sub(g1, g2)), eq(soSau(q.o[2], "phải đi"), con), /dài hơn/.test(q.o[3]) === cmp(con, g2) > 0]; } },
   { has: "Một hình tam giác có chu vi 24,6 cm. Cạnh thứ nhất dài 8,25 cm, cạnh thứ hai dài 9,1 cm", right: () => fmtDec(ev("24,6 − (8,25 + 9,1)")) + " cm" },
   { has: "Một can có 12,5 l dầu. Lần thứ nhất người ta lấy ra 3,75 l, lần thứ hai lấy ra nhiều hơn lần thứ nhất 1,2 l", right: () => ev("12,5 − (3,75 + (3,75 + 1,2))") },
+  // Phiên BS4-5-hk1-toan-tv (ô ghi ở THEM); ô thừa 3,16 là kết quả khi viết luôn chữ số 6 xuống hiệu (8,2 − 5,1 rồi thêm 6 phần trăm)
+  { has: "Đặt tính rồi tính, sau đó nối mỗi phép tính với kết quả đúng", right: (q) => { assert.equal(q.r[3], fmtDec(ev("8,2 − 5,1 + 0,06"))); return noiKetQua(q); } },
+  { has: "Bốn bạn, mỗi bạn có một cuộn dây dài 10 m.\nPhúc cắt đi 1,9 m rồi cắt tiếp 1,6 m.\nHân cắt đi 3,45 m.\nQuân cắt đi 3,4 m.\nLinh cắt xong thì còn lại 6,65 m", right: (q) => {
+    const con = { "Phúc": ev("10 − (1,9 + 1,6)"), "Hân": ev("10 − 3,45"), "Quân": ev("10 − 3,4"), "Linh": fr("6,65") }; assert.equal(new Set(Object.values(con).map(str)).size, 4);
+    Object.values(con).forEach((v) => assert.ok(q.x.includes(fmtDec(v) + " "), "lời giải ghi " + fmtDec(v))); return Object.keys(con).sort((a, b) => cmp(con[a], con[b])); } },
   /* Nhân số thập phân */
   { has: "4,25 × 2,8 = ___", right: () => ev("4,25 × 2,8") },
   { has: "Một thùng có 24 hộp sữa, mỗi hộp nặng 0,35 kg", right: () => ev("0,35 × 24") },
   { has: "Mỗi phép nhân sau đúng hay sai?", right: (q) => q.o.map(dungPT) },
   { has: "Mỗi ki-lô-gam nho giá 85 000 đồng. Mẹ mua 2,4 kg nho", right: () => ev("85 000 × 2,4") },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "Biết 47 × 32 = 1 504. Không đặt tính, hãy nối mỗi phép nhân với tích của nó", right: (q) => { assert.ok(dungPT("47 × 32 = 1 504")); return noiKetQua(q); } },
+  { has: "Tính bằng cách thuận tiện: 2,6 × 7,4 + 2,6 × 2,6", right: () => { assert.ok(eq(ev("7,4 + 2,6"), F(10))); return ev("2,6 × 7,4 + 2,6 × 2,6"); } },
+  { has: "Mặt bàn học của Nga có dạng hình chữ nhật, dài 1,5 m và rộng 0,64 m", right: (q) => { const S = ev("1,5 × 0,64");
+    assert.deepEqual(q.o.slice(1), [mul(S, F(10)), ev("1,5 + 0,64"), ev("(1,5 + 0,64) × 2")].map((v) => fmtDec(v) + " m²"), "nhiễu: đặt sai dấu phẩy, cộng hai cạnh, chu vi"); return fmtDec(S) + " m²"; } },
+  { has: "Không cần tính, hãy xếp các tích dưới đây từ bé đến lớn", right: (q) => { q.o.forEach((e) => assert.ok(e.startsWith("7,2 × "), "các tích có chung thừa số 7,2")); return xepKetQua(q); } },
+  // 235 × 16 = 3 760; Tú được 37,6 = 3 760 : 10^k, k là số chữ số Tú đã tách ở tích; đúng thì tách ba chữ số
+  { has: "Bạn Tú tính 2,35 × 1,6 và được 37,6. Kết quả đó sai vì Tú đã", right: () => { const k = [0, 1, 2, 3, 4].find((i) => eq(F(235 * 16, 10 ** i), fr("37,6")));
+    assert.ok(eq(F(235 * 16, 1000), ev("2,35 × 1,6")) && k > 0 && k !== 3, "2,35 × 1,6 tách ba chữ số"); return `đếm ${k < 3 ? "thiếu" : "thừa"} chữ số ở phần thập phân của hai thừa số`; } },
+  { has: "Mỗi vòng chạy quanh công viên dài 1,16 km. Sáng nay, chú Hùng chạy được 2,5 vòng", right: () => ev("1,16 × 2,5") },
   /* Chia số thập phân */
   { has: "9,52 : 2,8 = ___", right: () => ev("9,52 : 2,8") },
   { has: "21 : 0,6 = ?", right: () => fmtDec(ev("21 : 0,6")) },
@@ -357,7 +373,14 @@ const CHECKS = [
   { has: "3,457 × 100 = ___", right: () => ev("3,457 × 100") },
   { has: "52,8 : 10 = ___", right: () => ev("52,8 : 10") },
   { has: "1,46 × 0,1 = ?", right: () => fmtDec(ev("1,46 × 0,1")) },
-  { has: "Nối mỗi phép tính ở cột trái với kết quả của nó ở cột phải", right: (q) => { const k = q.l.map((e) => fmtDec(ev(e))); q.r.slice(q.l.length).forEach((x) => assert.ok(!k.includes(x), "ô thừa là kết quả của một phép tính")); return k; } },
+  { has: "Nối mỗi phép tính ở cột trái với kết quả của nó ở cột phải", right: (q) => noiKetQua(q) },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "9,4 : 0,01 = ___", right: () => ev("9,4 : 0,01") },
+  { has: "0,725 × 1 000 = ?", right: () => fmtDec(ev("0,725 × 1 000")) },
+  { has: "Mỗi phép tính sau đúng hay sai?", right: (q) => q.o.map(dungPT) },
+  { has: "Trong phép nhân 52,7 × ? = 0,527, thừa số còn thiếu", right: () => { const v = ev("0,527 : 52,7"); assert.ok(eq(mul(fr("52,7"), v), fr("0,527"))); return v; } },
+  { has: "100 cái kẹp giấy như nhau cân nặng 58,5 g", right: () => ev("58,5 : 100") },
+  { has: "Sắp xếp các phép tính sau theo thứ tự kết quả từ bé đến lớn", right: (q) => { q.o.forEach((e) => { assert.ok(e.startsWith("47,3 ")); assert.ok(q.x.includes(`${e} = ${fmtDec(ev(e))}`), "lời giải ghi kết quả của " + e); }); return xepKetQua(q); } },
   /* Hình tam giác */
   { has: "Trong hình tam giác ABC dưới đây, đường cao ứng với đáy BC là", right: (q) => { const { P, h } = duongCao(q, ["A", "B", "C"], "BC"); assert.ok(trongDoan(P.H, P.B, P.C), "hình tam giác nhọn: chân đường cao nằm trên cạnh BC"); return h; } },
   { has: "Hình tam giác MNP dưới đây có góc N là góc tù. Đường cao ứng với đáy NP là", right: (q) => {
@@ -377,6 +400,17 @@ const CHECKS = [
   { has: "Một lá cờ đuôi nheo hình tam giác có diện tích 13,5 dm², cạnh đáy dài 4,5 dm", right: () => { const h = ev("13,5 × 2 : 4,5"); assert.ok(eq(div(mul(fr("4,5"), h), F(2)), fr("13,5"))); return h; } },
   { has: "Một mảnh đất hình tam giác có độ dài đáy là 24,5 m, chiều cao bằng 4/7 độ dài đáy", right: () => { const a = fr("24,5"), h = mul(a, fr("4/7")); return div(mul(a, h), F(2)); } },
   { has: "hai cạnh góc vuông dài 15 cm và 12 cm. Nam dán giấy màu kín cả hai mặt", right: () => mul(ev("15 × 12 : 2"), F(2)) },
+  // Phiên BS4-5-hk1-toan-tv: mỗi đáy của hình tam giác vuông với đúng một ô là đường cao (đi từ đỉnh đối diện, chân nằm trên đáy, vuông góc với đáy)
+  { has: "Cho hình tam giác vuông ENK (góc E vuông), đoạn thẳng EH vuông góc với NK", right: (q) => {
+    const svg = doc(q), tam = ["E", "N", "K"], P = diem(svg, [...tam, "H"]); daGiac(svg, P, tam, "none");
+    assert.ok(vuong(vsub(P.N, P.E), vsub(P.K, P.E)), "góc E vuông"); kiHieuVuong(svg, P.E, P.N, P.K);
+    assert.ok(trongDoan(P.H, P.N, P.K) && vuong(vsub(P.E, P.H), vsub(P.K, P.N)) && coNet(svg, P.E, P.H, true), "EH vuông góc với NK, nét đứt"); kiHieuVuong(svg, P.H, P.E, P.N, P.K);
+    return q.l.map((l) => { const [, X, Y] = /^Đáy ([ENK])([ENK])$/.exec(l), V = tam.find((n) => n !== X && n !== Y);
+      const m = q.r.filter((o) => { const [a, b] = [...o], C = a === V ? b : b === V ? a : null; return C && thangHang(P[C], P[X], P[Y]) && vuong(vsub(P[V], P[C]), vsub(P[Y], P[X])) && coNet(svg, P[V], P[C]); });
+      assert.equal(m.length, 1, l + ": đúng một ô là đường cao: " + m); return m[0]; }); } },
+  { has: "Một tấm bìa hình tam giác có độ dài đáy 16 cm, chiều cao 9 cm", right: (q) => { const S = (a, h) => div(mul(F(a), F(h)), F(2)), s0 = S(16, 9);
+    assert.ok(/là 144 cm²/.test(q.o[0]) && /chiều cao lên gấp đôi, giữ nguyên đáy .* gấp đôi lúc đầu\.$/.test(q.o[1]) && /cả đáy và chiều cao lên gấp đôi .* bằng 4 lần lúc đầu\.$/.test(q.o[2]) && /chiều cao lên gấp đôi, giảm đáy còn một nửa .* không đổi\.$/.test(q.o[3]), "bốn ý như bảng tính");
+    return [eq(s0, F(144)), eq(S(16, 18), mul(s0, F(2))), eq(S(32, 18), mul(s0, F(4))), eq(S(8, 18), s0)]; } },
   /* Hình thang */
   { has: "Tính diện tích hình thang ABCD (như hình vẽ).", right: (q) => {
     const svg = doc(q), P = diem(svg, ["A", "B", "C", "D", "K"]); daGiac(svg, P, ["A", "B", "C", "D"], "none");
@@ -462,6 +496,9 @@ const CHECKS = [
 function khacMau(a, b) { const x = +a.split("/")[1], y = +b.split("/")[1]; assert.ok(x % y && y % x, `${a} và ${b} phải khác mẫu số, không mẫu số nào chia hết cho mẫu số kia`); }
 // làm tròn theo lời của đề → chữ của đáp án (giữ đủ chữ số đến hàng làm tròn)
 function lamTronDe(s, hang) { const k = HANG_LT[hang]; assert.ok(k !== undefined, "hàng làm tròn lạ: " + hang); return fmtDec(lamTron(fr(s), k), k); }
+// câu nối phép tính với kết quả: ô thừa không là kết quả của phép tính nào; câu xếp phép tính theo kết quả: các kết quả khác nhau
+function noiKetQua(q) { const k = q.l.map((e) => fmtDec(ev(e))); q.r.slice(q.l.length).forEach((x) => assert.ok(!k.includes(x), "ô thừa là kết quả của một phép tính")); return k; }
+function xepKetQua(q) { assert.equal(new Set(q.o.map((e) => str(ev(e)))).size, q.o.length, "các kết quả khác nhau"); return q.o.slice().sort((a, b) => cmp(ev(a), ev(b))); }
 // câu nối số đo: mỗi ô trái bằng đúng một ô phải (cùng loại đơn vị), ô thừa không bằng ô trái nào
 function noiSoDo(q) {
   const P = q.r.map(soDV), loai = (s) => LOAI[new RegExp("(" + DV_RE + ")$", "u").exec(s.trim())[1]], bang = (l, [v, u]) => LOAI[u] === loai(l) && eq(doi(l, u), v);
@@ -545,13 +582,19 @@ assert.deepEqual([nhomCD(CHU_DE.slice(0, 3)), nhomCD(CHU_DE.slice(3, 7)), nhomCD
   "Chủ đề 1 (ôn tập và bổ sung) 4 câu, Chủ đề 2 (số thập phân) 6, Chủ đề 3 (đơn vị đo diện tích) 2, Chủ đề 4 (phép tính) 6, Chủ đề 5 (hình phẳng) 7");
 CHU_DE.forEach((t) => assert.ok(("chu-de:5:toan:" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
 assert.deepEqual([...new Set(kho.map((q) => q.topic))].sort(), CHU_DE.slice().sort(), "chủ đề của kho đúng chữ của ma trận");
-// mỗi ô rút 1 câu và có đúng 4 câu: một câu ở mỗi đề cố định, hai câu riêng; ô không rút thì không có câu
+// mỗi ô rút 1 câu và có một câu ở mỗi đề cố định, hai câu riêng (Phiên N5-ck1-toan); ô không rút thì không có câu. Phiên BS4-5-hk1-toan-tv
+// thêm câu riêng ở các ô ghi trong THEM, để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”
+const THEM = { "Cộng, trừ số thập phân|1": 1, "Cộng, trừ số thập phân|3": 1, "Nhân số thập phân|2": 6, "Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001|1": 6,
+  "Hình tam giác|1": 1, "Hình tam giác|3": 1 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
 Object.entries(M).forEach(([t, v]) => v.forEach((k, i) => {
   const have = kho.filter((q) => q.topic === t && q.lv === i + 1);
   assert.ok(k <= 1, `ô (${t}, mức ${i + 1}) rút ${k} câu: mỗi ô rút nhiều nhất 1 câu`);
   if (!k) { assert.equal(have.length, 0, `ô (${t}, mức ${i + 1}) không rút mà kho có ${have.length} câu`); return; }
-  assert.deepEqual(DE.concat(POOL).map((s) => have.filter((q) => q.src === s).length), [1, 1, 2], `ô (${t}, mức ${i + 1})`);
+  assert.deepEqual(DE.concat(POOL).map((s) => have.filter((q) => q.src === s).length), [1, 1, 2 + (THEM[t + "|" + (i + 1)] || 0)], `ô (${t}, mức ${i + 1})`);
 }));
+assert.equal(mine.length, 50 + Object.values(THEM).reduce((a, b) => a + b, 0), "số câu riêng");
+CHU_DE.forEach((t) => assert.ok(BANKS.filter((b) => b.file === "5-toan.js").flatMap((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.topic === t && q.type !== "essay")).length >= 10, "chủ đề dưới 10 câu chấm tự động: " + t));
 const dem = (f) => kho.filter(f).length;
 assert.equal(dem((q) => q.type === "essay"), 0, "không có câu tự luận");
 assert.ok(dem((q) => q.type === "tf4") >= 2 && dem((q) => q.type === "num") >= 10 && dem((q) => q.type === "fill") >= 10 && dem((q) => q.type === "match") >= 2 && dem((q) => q.type === "order") >= 1 && dem((q) => q.type === "tf") >= 1, "kho đủ dạng câu của tiểu học");

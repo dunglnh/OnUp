@@ -349,11 +349,12 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
   ok((await S.loadBank(bk.id)).questions.length === 1 && (await S.loadBank("khong-co")) === null && A.scripts.length === nTags + 1,
     "loadBank: ngân hàng tự nhập có sẵn câu hỏi, đề không có thì null");
   // Đề ngẫu nhiên (K3): cùng file, tải xong thì có cả kho câu: câu riêng của pool (src là mã pool) và câu của các đề cố định
-  // trong from (src là mã đề đó; Toán 4 cuối kì I, Phiên N1: 31 + 3 × 25 câu; Toán 4 giữa kì II, Phiên N7 và BS4-toan-tv: 76 + 2 × 25
-  // = 126 câu), đề cố định giữ nguyên.
-  const pool = await S.loadBank("toan4-ck1-ngau-nhien"), pool2 = S.bank("toan4-gk2-ngau-nhien");
+  // trong from (src là mã đề đó; Toán 4 cuối kì I: câu riêng + 3 × 25 câu, Toán 4 giữa kì II: câu riêng + 2 × 25 câu), đề cố định giữ nguyên.
+  // Số câu riêng đếm trong file câu hỏi (rieng), không ghi cứng: thêm câu vào hai kho này không phải sửa ở đây (Phiên BS4-5-hk1-toan-tv).
+  const pool = await S.loadBank("toan4-ck1-ngau-nhien"), pool2 = S.bank("toan4-gk2-ngau-nhien"), rieng = (id) => A.win.ONTAP_SEED_QUESTIONS[id].questions.length;
   const bySrc = (b) => JSON.stringify(b.questions.reduce((o, q) => ((o[q.src] = (o[q.src] || 0) + 1), o), {}));
-  ok(pool.seed && pool.pool && pool.n === 25 && bySrc(pool) === JSON.stringify({ "toan4-ck1-ngau-nhien": 31, "toan4-ck1-de1": 25, "toan4-ck1-de2": 25, "toan4-ck1-de3": 25 }) && !!pool.note && pool2.questions.length === 126
+  ok(pool.seed && pool.pool && pool.n === 25 && bySrc(pool) === JSON.stringify({ "toan4-ck1-ngau-nhien": rieng("toan4-ck1-ngau-nhien"), "toan4-ck1-de1": 25, "toan4-ck1-de2": 25, "toan4-ck1-de3": 25 }) && !!pool.note
+    && rieng("toan4-ck1-ngau-nhien") >= 39 && rieng("toan4-gk2-ngau-nhien") >= 76 && pool2.questions.length === rieng("toan4-gk2-ngau-nhien") + 50
     && S.bank("toan4-ck1-de1").questions.length === 25 && !("src" in S.bank("toan4-ck1-de1").questions[0]) && A.scripts.length === nTags + 1, "đề ngẫu nhiên: kho câu gộp từ các đề cố định cùng file, không tải lại file");
   const p3 = S.loadBank("khtn6-ck1-de1"); A.scripts[nTags + 1].onerror();
   await throwsMsg(() => p3, /Chưa tải được đề/, "mất mạng: tải đề báo lỗi");

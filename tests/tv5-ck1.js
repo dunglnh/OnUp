@@ -8,7 +8,8 @@
 // kẹp một bộ phận giữa câu là chú thích, một dấu nối hai tên là liên danh); từ được hỏi phải có trong câu, đoạn của đề bài và đáp án chỉ
 // khớp một lựa chọn. Từ đa nghĩa, sử dụng từ điển (đọc mục từ: từ loại, số nghĩa, nghĩa chuyển), điệp từ, điệp ngữ (đếm từ ngữ lặp lại)
 // cũng đọc lại. Đọc hiểu: chữ trích trong ngoặc kép ở đề bài, lời giải có đúng trong đoạn đọc.
-// Rồi kiểm tra ma trận 10 – 8 – 7 (hai đề cố định đúng ma trận; ô Luyện từ và câu có rút có 4 câu: một ở mỗi đề cố định, hai câu riêng), đoạn
+// Rồi kiểm tra ma trận 10 – 8 – 7 (hai đề cố định đúng ma trận; ô Luyện từ và câu có rút có 4 câu: một ở mỗi đề cố định, hai câu riêng,
+// thêm câu riêng của Phiên BS4-5-hk1-toan-tv ở các ô ghi trong THEM; chủ đề nào trừ Viết cũng có từ 10 câu chấm tự động), đoạn
 // đọc (đoạn 4 câu mức 1-1-2-3, đoạn 3 câu mức 1-2-3), câu Viết (chỉ tự luận, đủ bảy kiểu bài Viết của học kì I, 4–6 ý chấm, 5 điểm), dạng
 // câu (đúng/sai 4 ý không lặp kiểu Đ/S; có điền, đúng/sai, trả lời bằng số, nối cột, sắp xếp), gọi người làm bài là “bạn”, đáp án đúng
 // không dài hơn hẳn lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất (kể cả bằng nhau) ở không quá một phần ba số câu nhiều lựa chọn,
@@ -211,6 +212,12 @@ const CHECKS = [
   { has: "không cho bạn biết điều nào", right: (q, at) => mot(q, (o) => /mấy lần/.test(o), at) },
   { has: "“xanh (tính từ)", right: (q) => mucTu(q).nghia.length - 1 },
   { has: "“ngọt (tính từ)", right: (q) => { const e = mucTu(q); return [e.loai === "tính từ" && e.tu === "ngọt", e.nghia.length === 3, false, e.nghia.every((x) => x.viDu)]; } },
+  // Phiên BS4-5-hk1-toan-tv (ô ghi ở THEM): chữ viết tắt tra ở bảng chữ viết tắt (tr. 100); nghĩa của “khô” trong câu nhận ra bằng vật được nói tới
+  { has: "sau từ này có ghi “dt.”", right: (q, at) => { assert.equal(trich(q.q)[1], "dt.", at); mot(q, (o) => /viết tắt/.test(o), at); } },
+  { has: "“khô (tính từ)", right: (q, at) => { const e = mucTu(q), nghia = e.nghia.map((x) => thuong(x.dinhNghia.replace(/^\([^)]*\)\s*/, ""))), VAT = { "mặt sân": "không còn ướt", "múi bưởi": "có ít nước", "trả lời": "thiếu tình cảm" };
+    assert.ok(e.tu === "khô" && e.nghia.every((x) => x.viDu) && Object.values(VAT).every((x) => nghia.includes(x)), at);
+    q.l.forEach((l, i) => { const k = Object.keys(VAT).filter((x) => coTu(l, x)); assert.ok(k.length === 1 && coTu(l, "khô"), at + ": " + l); assert.equal(thuong(q.r[i]), VAT[k[0]], at); });
+    assert.deepEqual(q.r.map(thuong).sort(), nghia.slice().sort(), at + ": cột phải là các nghĩa của mục từ"); } },
   // Dấu gạch ngang
   { has: "Dấu gạch ngang trong câu sau dùng để làm gì?", right: (q) => DUNG[motCong(trich(q.q)[0])] },
   { has: "Dấu gạch ngang trong đoạn sau dùng để làm gì?", right: (q) => DUNG[motCong(trich(q.q)[0])] },
@@ -228,6 +235,12 @@ const CHECKS = [
   { has: "nhấn mạnh tình cảm với biển quê", right: (q, at) => mot(q, coDiep, at) },
   { has: "câu kết cho đoạn văn về mẹ", right: (q, at) => mot(q, coDiep, at) },
   { has: "nhấn mạnh sự chăm chỉ của đàn ong", right: (q, at) => mot(q, coDiep, at) },
+  // Phiên BS4-5-hk1-toan-tv: đếm dòng thơ mở đầu bằng cụm từ lặp lại; câu viết tiếp mở đầu bằng cụm từ mở đầu chung của hai câu trong đề (hai lựa chọn), trong đó đúng một câu không nói chuyện buồn
+  { has: "“Mưa rơi trên ruộng lúa non", right: (q, at) => { const dong = trich(q.q)[0].split("\n"), mo = dong.map((d) => dem(d.split(" ").slice(0, 2).join(" "), "mưa rơi") === 1); assert.equal(dong.length, 4, at);
+    assert.ok(/Cả bốn dòng thơ/.test(q.o[0]) && /ba dòng thơ liền nhau/.test(q.o[1]) && /mưa mãi không dứt/.test(q.o[2]) && /không tìm được từ khác/.test(q.o[3]), at);
+    return [mo.every(Boolean), mo.join() === "true,true,true,false", coDiep(dong.join(" ")), false]; } },
+  { has: "đang viết đoạn văn về niềm vui đón mùa hè", right: (q, at) => { const [a, b] = trich(q.q)[0].split(/(?<=\.)\s+/), x = a.split(" "), y = b.split(" "); let k = 0; while (x[k] === y[k]) k++;
+    const cum = x.slice(0, k).join(" "); assert.equal(cum, "Hè về", at); assert.equal(q.o.filter((o) => o.startsWith(cum + " ")).length, 2, at + ": hai lựa chọn giữ điệp ngữ"); mot(q, (o) => o.startsWith(cum + " ") && !/buồn|mưa mãi/.test(o), at); } },
   // Kết từ
   { has: "từ nào là kết từ?", right: (q, at) => { const c = trich(q.q)[0]; trongCau(q, c, q.o, at); mot(q, (o) => KET.includes(thuong(o)), at); } },
   { has: "Kết từ trong câu", right: (q, at) => { const c = trich(q.q)[0], k = am(c).filter((w) => KET.includes(w)); assert.deepEqual(k, q.ans.map(thuong), at + ": câu chỉ có một kết từ, là đáp án"); } },
@@ -279,11 +292,16 @@ assert.deepEqual([...new Set(kho.map((q) => q.topic))].sort(), TOPICS.slice().so
   assert.deepEqual([...new Set(d.map((q) => q.topic))], TOPICS, `Đề ${i + 1} đủ chủ đề, theo thứ tự của ma trận`);
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => demO(d, t, l)), v, `Đề ${i + 1} đúng ma trận ở chủ đề ${t}`));
 });
+// Phiên BS4-5-hk1-toan-tv thêm câu riêng ở các ô ghi trong THEM, để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”
+const THEM = { "Sử dụng từ điển|1": 1, "Sử dụng từ điển|2": 1, "Biện pháp điệp từ, điệp ngữ|2": 1, "Biện pháp điệp từ, điệp ngữ|3": 1 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
 Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
   const have = kho.filter((q) => q.topic === t && q.lv === l);
   assert.ok(v[l - 1] ? have.length >= 2 * v[l - 1] : have.length === 0, `ô (${t}, mức ${l}) rút ${v[l - 1]} câu, kho có ${have.length}`);
-  if (t !== "Đọc hiểu" && t !== "Viết" && v[l - 1]) assert.deepEqual(DE.concat(S.pool).map((s) => have.filter((q) => q.src === s).length), [1, 1, 2], `ô (${t}, mức ${l}): một câu ở mỗi đề cố định, hai câu riêng`);
+  if (t !== "Đọc hiểu" && t !== "Viết" && v[l - 1]) assert.deepEqual(DE.concat(S.pool).map((s) => have.filter((q) => q.src === s).length), [1, 1, 2 + (THEM[t + "|" + l] || 0)], `ô (${t}, mức ${l}): một câu ở mỗi đề cố định, hai câu riêng (thêm câu ghi ở THEM)`);
 }));
+assert.equal(rieng.length, 53 + sum(Object.values(THEM)), "số câu riêng");
+TOPICS.filter((t) => t !== "Viết").forEach((t) => assert.ok(BANKS.filter((b) => b.file === "5-tv.js").flatMap((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.topic === t && q.type !== "essay")).length >= 10, "chủ đề dưới 10 câu chấm tự động: " + t));
 // đoạn đọc: chỉ ở Đọc hiểu, mọi câu Đọc hiểu có đoạn; mỗi đề cố định một đoạn 4 câu 1-1-2-3 và một đoạn 3 câu 1-2-3, câu riêng hai đoạn mỗi loại
 assert.ok(kho.filter((q) => q.topic === "Đọc hiểu").every((q) => q.p) && kho.filter((q) => q.p).every((q) => q.topic === "Đọc hiểu"), "đoạn đọc chỉ dùng cho câu Đọc hiểu");
 const mucDoan = (id) => kho.filter((q) => q.p === id).map((q) => q.lv).join("-");

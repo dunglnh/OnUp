@@ -16,6 +16,22 @@ const ALL_TAB = ON.length === 2 ? "Cả hai khối" : "Mọi khối"; // tab đ�
    bản để trống hai giá trị đó cho mọi request tới js/config.js. Bản đám mây kiểm thử riêng ở tests/supabase/. */
 const LOCAL_CONFIG = fs.readFileSync(ROOT + "js/config.js", "utf8").replace(/(supabaseUrl|supabaseAnonKey):\s*"[^"]*"/g, '$1: ""');
 const localConfig = (c) => c.route("**/js/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: LOCAL_CONFIG }));
+/* Kho câu lớp 4 của ngày 24/12/2026 (Phiên BS4-5-hk1-toan-tv). Bước L58, UX23a, UX23b, UX23c, UX29, UX30 cần cuối kì I lớp 4 còn chủ đề ít câu
+   ("55 chủ đề", "Tính chất phép cộng" 5 câu, ba chủ đề Khoa học 3 câu, Công nghệ không có chủ đề đủ 5 câu), còn các phiên BS thêm câu riêng cho
+   chủ đề nào cũng đủ 10 câu. deLop4Cu(c), gọi ngay sau localConfig(c): trả về đúng file data/banks/index.js, data/banks/4-*.js trên đĩa, thêm
+   đoạn cắt ở cuối để mỗi đề ngẫu nhiên cuối kì I lớp 4 chỉ còn số câu riêng đầu tiên ở RIENG_LOP4_CU (0: xóa cả mục), phần lớp 4 của
+   ONTAP_SEED_TOPICS đếm lại bằng chuDe (tests/nap-de.js) trên kho đã cắt. Thêm câu vào cuối các kho này thì sáu bước không đổi. */
+const RIENG_LOP4_CU = { "toan4-ck1-ngau-nhien": 31, "tv4-ck1-ngau-nhien": 54, "ta4-ck1-ngau-nhien": 26, "khoahoc4-ck1-ngau-nhien": 27, "lsdl4-ck1-ngau-nhien": 28, "tin4-ck1-ngau-nhien": 0, "congnghe4-ck1-ngau-nhien": 0 };
+const deLop4Cu = (() => {
+  const { napDe, napQuiz, chuDe } = require("./nap-de.js"), kho = napDe().filter((b) => b.file.startsWith("4-"));
+  kho.forEach((b) => { let k = 0; if (b.id in RIENG_LOP4_CU) b.questions = b.questions.filter((q) => q.src !== b.id || k++ < RIENG_LOP4_CU[b.id]); });
+  const catChuDe = `\nObject.assign(window.ONTAP_SEED_TOPICS, ${JSON.stringify(chuDe(kho, napQuiz()))});\n`;
+  const catCau = `\n(function (o, so) { Object.keys(so).forEach(function (id) { if (!o[id]) return; if (so[id]) o[id].questions = o[id].questions.slice(0, so[id]); else delete o[id]; }); })(window.ONTAP_SEED_QUESTIONS, ${JSON.stringify(RIENG_LOP4_CU)});\n`;
+  return (c) => c.route((u) => /\/data\/banks\/(index|4-[a-z]+)\.js$/.test(u.pathname), (r) => {
+    const f = new URL(r.request().url()).pathname.split("/").pop();
+    return r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(ROOT + "data/banks/" + f, "utf8") + (f === "index.js" ? catChuDe : catCau) });
+  });
+})();
 /* Cả lần chạy dùng một ngày "hôm nay" cố định, không theo ngày chạy (L28). Mọi context của app tạo bằng newContext(): đồng hồ giả lập
    của Playwright bắt đầu ở TODAY lúc script chạy rồi đi như thường; context tạo sau ở TODAY cộng thời gian đã chạy, để dữ liệu bước trước
    ghi (state) không nằm ở "tương lai" của bước sau. Chữ mong đợi theo kì thi gần nhất (k3.hero, lịch thi của học sinh…) ghi theo ngày này.
@@ -6014,7 +6030,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const NEW58 = { "ck1-l4": "4-ck1", "ck2-l4": "4-ck2", "ck1-l5": "5-ck1", "ck2-l5": "5-ck2" }; // kì → phần giữa của mã đề (tin<…>-de1…)
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
-    await localConfig(c); watchOut(c);
+    await localConfig(c); await deLop4Cu(c); watchOut(c);
     let p = null;
     const page58 = async () => {
       if (p) await p.close();
@@ -6160,7 +6176,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const ux23 = { problems: [], shots: [] }, UX23_SHOTS = ["chu-de", "de", "chi-tiet", "bo-me", "vao10"];
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
-    await localConfig(c); watchOut(c);
+    await localConfig(c); await deLop4Cu(c); watchOut(c);
     const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX23a: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX23a: " + m.text()); });
     const r = (ux23[scheme] = {}), full = scheme === "light"; // lượt sáng làm thêm các lượt làm bài (vào thẳng câu 1, dừng giữa chừng, Đề trộn)
     const check23 = async (label) => (await p.evaluate(audit)).forEach((x) => ux23.problems.push(`UX23a · ${scheme} · ${label}: ${x}`));
@@ -6393,7 +6409,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const ux23b = { problems: [], shots: [] }, UX23B_SHOTS = ["bao-cao", "hom-nay", "bai-on-vang", "hom-nay-da-on", "lop-9", "lop-12", "het-bai-on", "gan-thi", "gan-thi-da-on", "thi-thu"];
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
-    await localConfig(c); watchOut(c);
+    await localConfig(c); await deLop4Cu(c); watchOut(c);
     const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX23b: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX23b: " + m.text()); });
     const r = (ux23b[scheme] = {});
     const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux23b.problems.push(`UX23b · ${scheme} · ${label}: ${x}`));
@@ -6577,7 +6593,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const ux23c = { problems: [], shots: [] }, UX23C_SHOTS = ["lich-thi", "chi-tiet", "bo-me", "vao10"];
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
-    await localConfig(c); watchOut(c);
+    await localConfig(c); await deLop4Cu(c); watchOut(c);
     const p = await c.newPage(); p.on("pageerror", (e) => errs.push("pageerror UX23c: " + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push("console UX23c: " + m.text()); });
     const r = (ux23c[scheme] = {});
     const check = async (label) => (await p.evaluate(audit)).forEach((x) => ux23c.problems.push(`UX23c · ${scheme} · ${label}: ${x}`));
@@ -8900,7 +8916,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   /* Phiên UX29 (docs/CAI-TIEN-UX-4X.md, mục UX29; X85, X89, X95, X96, lời dặn; khung H1–H4): 360 × 740 sáng và tối, bản lưu trên máy, lịch
      mặc định, ngày 8/12/2026 (cuối kì I lớp 4 còn 20 ngày: xa thi; còn đúng ba kì IOE). Hồ sơ tạo trong bước là con của Mẹ Bin, kết quả ghi thẳng
      vào kho (kids). Ba phần (few29, kiRieng29, tuLuan29), mỗi phần sáng và tối là hai lượt độc lập. Các số 55, 9, 1, 3 và 6 chủ đề ít câu
-     tính theo danh mục đề lớp 4 (data/banks/index.js, ONTAP_SEED_TOPICS): thêm câu, thêm chủ đề vào kho cuối kì I lớp 4 thì sửa ở đây. Mong đợi:
+     là của kho lớp 4 ngày 24/12/2026 (deLop4Cu trong kit): thêm câu vào kho cuối kì I lớp 4 không phải sửa ở đây. Mong đợi:
      - Bin, tab Bài ôn, bên "Ôn theo chủ đề", nhóm cuối kì I: không có dòng của chủ đề dưới 5 câu; "· 55 chủ đề", 55 dòng; "Đã ôn 3/55 chủ đề
        · đúng 90%" (Bin có thêm một lượt của chủ đề 3 câu: không đếm); Khoa học "9 chủ đề", Tin học "1 chủ đề", cuối môn dòng .t-few; "Công
        nghệ chỉ có ở Làm đề như thi."; "Chủ đề khác" và ba nhóm IOE ghi "1 bộ ôn"; nút vàng là chủ đề từ 10 câu. "Bài ôn của Bin" (Mẹ Bin) như
@@ -8930,7 +8946,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      khỏi địa chỉ, máy bận thì việc đó xong trước reload() nên trang tải lại chỉ có màn mở đề (L67). */
   const kit = (R, dir, tag) => async (scheme, name, date, flow) => {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
-    await localConfig(c); watchOut(c);
+    await localConfig(c); await deLop4Cu(c); watchOut(c);
     const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errs.push(`pageerror ${tag}: ` + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(`console ${tag}: ` + m.text()); });
     p.on("dialog", (d) => d.accept().catch(() => {}));
     const say = (x) => R.problems.push(`${tag} · ${scheme} · ${x}`);
