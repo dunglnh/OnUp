@@ -220,7 +220,7 @@ const SAC_THAI = { "kính mời": "trang trọng", "rủ rê": "xấu", "gọi":
   "tự giác": "tốt", "mảnh mai": "tốt", "gầy nhom": "xấu", "gầy đét": "xấu", "gầy gò": "xấu", "tớ": "thân mật", "kính gửi": "trang trọng", "căn cứ": "trang trọng",
   "thưa ngài": "trang trọng", "phải chăng": "tốt", "rẻ mạt": "xấu", "rẻ tiền": "xấu", "bèo bọt": "xấu", "đen láy": "tốt", "đen sì": "xấu", "đen nhẻm": "xấu", "đen nhánh": "tốt",
   "người khuyết tật": "trang trọng", "người cao tuổi": "trang trọng", "người tàn tật": "xấu", "người tật nguyền": "xấu", "bị tật": "xấu", "già yếu": "xấu", "già nua": "xấu", "ông già, bà già": "thân mật",
-  "lải nhải": "xấu", "dặn dò": "tốt", "xuềnh xoàng": "xấu", "thanh đạm": "tốt", "kĩ tính": "tốt", "khó tính": "xấu", "bạc phơ": "tốt", "bạc phếch": "xấu" };
+  "lải nhải": "xấu", "dặn dò": "tốt", "xuềnh xoàng": "xấu", "thanh đạm": "tốt", "nghiêm khắc": "trung tính", "khắt khe": "xấu", "bạc phơ": "tốt", "bạc phếch": "xấu" };
 const sacThai = (s) => Object.keys(SAC_THAI).filter((w) => coCum(s, w)).map((w) => SAC_THAI[w]);
 // câu hỏi tu từ (câu không dùng để hỏi) và câu hỏi thật
 const TU_TU = ["Ai mà chẳng nhớ nơi mình sinh ra và lớn lên?", "Canh chua mẹ nấu thì làm sao con chê được?", "Dòng sông quê ấy, ai mà quên được?",
