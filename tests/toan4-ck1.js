@@ -3,7 +3,9 @@
 // tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai a, đúng/sai 4 ý a (4 ý), trả lời bằng số ans, nối cột
 // r[i] của từng ô l[i], sắp xếp thứ tự o; tự luận: các số trong thang chấm và đáp án gợi ý. Câu có hình: đọc toạ độ trong
 // hình (góc, vuông góc, song song, cạnh bằng nhau) rồi mới tính. Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv, rút thử
-// nhiều lần ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng.
+// nhiều lần ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng. Phiên BS4-5-hk1-toan-tv thêm 8 câu riêng (sau 31 câu riêng cũ, ô ghi ở THEM) để hai
+// chủ đề Tính chất phép cộng, Tổng và hiệu đủ 10 câu chấm tự động: chủ đề nào của ma trận cũng có từ 10 câu, và dò lộ đáp án mọi cặp câu
+// của hai chủ đề đó (lượt “Ôn chủ đề” hỏi cả mười câu).
 // Chạy: node tests/toan4-ck1.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -280,7 +282,24 @@ const own = [
     const p = tuGiac(q.svg, ["M", "N", "P", "Q"]), s = (x, y) => sub(p[y], p[x]), len = (x, y) => Math.hypot(...s(x, y));
     assert.ok(songSong(s("M", "N"), s("Q", "P")) && songSong(s("M", "Q"), s("N", "P")), "MNPQ phải là hình bình hành");
     return [songSong(s("M", "N"), s("Q", "P")), Math.abs(len("M", "Q") - len("N", "P")) < 1e-9, vuongGoc(s("Q", "M"), s("Q", "P")), [len("N", "P"), len("P", "Q"), len("Q", "M")].every((x) => Math.abs(x - len("M", "N")) < 1e-9)];
-  } }
+  } },
+  /* Phiên BS4-5-hk1-toan-tv: 8 câu riêng thêm cho hai chủ đề dưới 10 câu (ô ghi ở THEM) */
+  // hai vế bằng nhau với mọi giá trị của a (thử ba giá trị)
+  { has: "Không tính kết quả, hãy so sánh hai vế", right: (q) => q.o.map((s) => { const [l, r] = s.split(" = "); return [0, 37, 1250].every((a) => ev(l, { a }) === ev(r, { a })); }) },
+  { has: "Biết a + b = 4 800. Vậy a + 1 250 + b", right: () => { [[0, 4800], [2417, 2383], [4799, 1]].forEach(([a, b]) => { assert.equal(a + b, 4800); assert.equal(ev("a + 1 250 + b", { a, b }), 4800 + 1250); }); return 4800 + 1250; } },
+  // bốn cách viết có cùng ba số hạng, cùng giá trị; đúng một cách có tổng trong ngoặc tròn nghìn
+  { has: "một bến xe đón 1 245 lượt khách buổi sáng, 860 lượt khách buổi chiều và 755 lượt khách buổi tối", right: (q) => { const m = q.o.filter((o) => ev(/\(([^)]+)\)/.exec(o)[1]) % 1000 === 0); assert.equal(m.length, 1); return m[0]; },
+    more: (q) => q.o.forEach((o) => assert.equal(o.match(/\d{1,3}(?: \d{3})*/g).map(val).sort((x, y) => x - y).join(), "755,860,1245", "cách viết đủ ba số hạng")) },
+  // bốn dòng cùng giá trị: biểu thức của đề, đổi chỗ hai số hạng, cộng hai số tròn nghìn, kết quả
+  { has: "Vy tính nhanh giá trị của biểu thức 1 460 + 385 + 540", right: (q) => { const de = /biểu thức ([\d +]+)\./.exec(q.q)[1], sh = (e) => e.split(" + ").map(val);
+    assert.equal(new Set(q.o.map((e) => ev(e))).size, 1, "các dòng cùng giá trị");
+    const ds = q.o.slice().sort((a, b) => sh(b).length - sh(a).length || (a === de ? -1 : b === de ? 1 : 0));
+    assert.deepEqual(ds.map((e) => sh(e).length), [3, 3, 2, 1]); assert.ok(ds[0] === de && sh(ds[1])[0] + sh(ds[1])[1] === sh(ds[2])[0] && sh(ds[2])[0] % 1000 === 0, "mỗi dòng suy ra từ dòng trước"); return ds; } },
+  { has: "Bốn ngăn tủ của thư viện có lần lượt 325, 148, 175 và 452 quyển truyện", right: () => sum([325, 148, 175, 452]), more: () => [325 + 175, 148 + 452].forEach((v) => assert.equal(v % 100, 0)) },
+  { has: "Cột trái cho biết tổng và hiệu của hai số", right: (q) => q.l.map((s) => { const [t, h] = /^Tổng (\d+), hiệu (\d+)$/.exec(s).slice(1).map(Number); return `${div(t + h, 2)} và ${div(t - h, 2)}`; }),
+    more: (q) => q.r.slice(q.l.length).forEach((x) => { const [a, b] = x.split(" và ").map(Number); assert.ok(!q.l.includes(`Tổng ${a + b}, hiệu ${a - b}`), "ô thừa đúng với một ô trái: " + x); }) },
+  { has: "Hà và Vy sưu tầm được tất cả 64 con tem", right: (q) => { const ha = div(64 + 8, 2), vy = 64 - ha, so = (i) => val(/\d+/.exec(q.o[i])[0]); return [2 * ha === so(0), ha - div(64, 2) === so(1), vy === so(2), vy + so(3) === ha]; } },
+  { has: "Một số có hai chữ số mà tổng hai chữ số là 11", right: () => { const m = []; for (let n = 10; n < 100; n++) { const c = Math.floor(n / 10), d = n % 10; if (c + d === 11 && c - d === 3) m.push(n); } assert.equal(m.length, 1); return m[0]; }, more: () => assert.equal(div(11 + 3, 2), 7) }
 ];
 
 let n = 0;
@@ -315,6 +334,27 @@ assert.ok(cells.every(Array.isArray), "ma trận ghi theo [Biết, Hiểu, Vận
 assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], "ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
 // câu riêng nào cũng nằm trong một ô có số câu của ma trận (không có câu không bao giờ được rút)
 mine.forEach((q, i) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${POOL}#${i + 1}: ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+// Phiên BS4-5-hk1-toan-tv: câu riêng thêm sau 31 câu riêng cũ, đúng ô ghi ở THEM; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động
+// trong các đề có sẵn của Toán 4 (đề “Ôn chủ đề” rút 10 câu)
+const THEM = { "Tính chất phép cộng|2": 5, "Tổng và hiệu|2": 2, "Tổng và hiệu|3": 1 }, RIENG_CU = 31;
+{ const o = {}; mine.slice(RIENG_CU).forEach((q) => { const k = q.topic + "|" + q.lv; o[k] = (o[k] || 0) + 1; }); assert.deepEqual(o, THEM, "câu riêng thêm đúng ô của THEM"); }
+const cauCD = (t) => BANKS.filter((b) => b.file === "4-toan.js").flatMap((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.topic === t && q.type !== "essay").map((q) => ({ q, at: `${b.id.replace("toan4-", "")}#${b.questions.indexOf(q) + 1}` })));
+Object.keys(M).forEach((t) => assert.ok(cauCD(t).length >= 10, "chủ đề dưới 10 câu chấm tự động: " + t));
+/* Dò lộ đáp án mọi cặp câu của chủ đề ở THEM (lượt “Ôn chủ đề” hỏi cả mười câu): đáp án là số tìm ở vị trí kết quả của câu kia (ngay sau “=”,
+   “là”, “bằng”, “được”, không đứng trước phép tính), đáp án là biểu thức tìm cả chữ, cặp nối thì câu kia có cả hai vế. */
+const KQ = "(?:=|(?:^|[\\s(])(?:là|bằng|được))\\s+", SAU = "(?!\\d|/| \\d{3}(?!\\d)|\\s*[+−×:](?:\\s|\\d))";
+const soKQ = (s) => [...String(s).matchAll(new RegExp(KQ + "(\\d{1,3}(?: \\d{3})*)" + SAU, "gu"))].map((m) => val(m[1]));
+const chu = (q) => [q.q, q.x].concat(q.o || [], q.ans == null || typeof q.ans === "number" ? [] : q.ans, q.l || [], q.r || []).map(String);
+const doLo = (ds) => ds.flatMap(({ q, at }) => {
+  const da = q.type === "num" ? fmt(q.ans) : q.type === "fill" ? q.ans[0] : q.type === "mc" ? q.o[0] : null, so = da && /^\d{1,3}( \d{3})*( \p{L}+)?$/u.test(da) ? val(da.replace(/ \p{L}+$/u, "")) : null;
+  return ds.filter((p) => p.q !== q).flatMap((p) => { const C = chu(p.q), ra = [];
+    if (so !== null && so >= 10 && C.flatMap(soKQ).includes(so)) ra.push(da);
+    if (da && so === null && C.some((s) => s.includes(da))) ra.push(da);
+    if (q.type === "match") q.l.forEach((l, i) => { if (C.some((s) => s.includes(l) && s.includes(q.r[i]))) ra.push(l + " → " + q.r[i]); });
+    return ra.map((x) => `${p.at} lộ đáp án ${at}: ${x}`); });
+});
+[...new Set(Object.keys(THEM).map((k) => k.split("|")[0]))].forEach((t) => assert.deepEqual(doLo(cauCD(t)), [], "lộ đáp án trong chủ đề " + t));
+{ const ds = cauCD("Tổng và hiệu"), gia = { q: Object.assign({}, ds[0].q, { x: "Số đó là 74." }), at: "gia" }; assert.ok(doLo(ds.concat(gia)).some((s) => /^gia lộ đáp án .*: 74$/.test(s)), "bộ dò bắt được chỗ lộ cố ý viết sai"); }
 const seen = new Set();
 for (let k = 0; k < 300; k++) {
   const d = Quiz.draw(pool);

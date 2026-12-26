@@ -180,7 +180,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Sử dụng từ điển", type: "mc", q: "Tra từ “mái hiên”, bạn Lan thấy sau từ này có ghi “dt.” mà không hiểu nghĩa là gì. Lan nên xem phần nào của cuốn từ điển?",
         o: ["Bảng chữ viết tắt", "Trang bìa cuốn sách", "Các từ mở đầu bằng chữ D", "Mục từ đứng ngay phía dưới"],
         x: "“dt.” là cách viết gọn của “danh từ”. Cuốn từ điển nào có những kí hiệu như vậy cũng kèm một bảng giải thích, thường nằm ở mấy trang đầu.", lv: 1 },
-      { topic: "Sử dụng từ điển", type: "match", q: "Một cuốn từ điển giải thích từ “khô” như sau:\n“khô (tính từ) 1. Không còn ướt. Quần áo khô. 2. (Thời tiết) ít mưa. Mùa khô. 3. (Quả) có ít nước. Cam khô. 4. (Lời nói) thiếu tình cảm. Giọng khô.”\nTừ “khô” trong mỗi câu ở cột trái mang nghĩa nào? Hãy nối cho đúng.",
+      { topic: "Sử dụng từ điển", type: "match", q: "Một cuốn từ điển giải thích từ “khô” như sau:\n“khô (tính từ) 1. Không còn ướt. Quần áo khô.\n2. (Thời tiết) ít mưa. Mùa khô.\n3. (Quả) có ít nước. Cam khô.\n4. (Lời nói) thiếu tình cảm. Giọng khô.”\nTừ “khô” trong mỗi câu ở cột trái mang nghĩa nào? Hãy nối cho đúng.",
         l: ["Nắng lên một lúc, mặt sân đã khô.", "Múi bưởi này khô quá, ăn chẳng ngon.", "Bạn ấy trả lời khô quá làm em hơi buồn."],
         r: ["Không còn ướt", "Có ít nước", "Thiếu tình cảm", "Ít mưa"],
         x: "Mặt sân có nắng nên hết ướt. Bưởi là một loại quả, múi bưởi khô là múi ít nước. Câu trả lời khô là câu nói thiếu tình cảm nên người nghe hơi buồn. Không câu nào nói về thời tiết.", lv: 2 },

@@ -8916,7 +8916,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   /* Phiên UX29 (docs/CAI-TIEN-UX-4X.md, mục UX29; X85, X89, X95, X96, lời dặn; khung H1–H4): 360 × 740 sáng và tối, bản lưu trên máy, lịch
      mặc định, ngày 8/12/2026 (cuối kì I lớp 4 còn 20 ngày: xa thi; còn đúng ba kì IOE). Hồ sơ tạo trong bước là con của Mẹ Bin, kết quả ghi thẳng
      vào kho (kids). Ba phần (few29, kiRieng29, tuLuan29), mỗi phần sáng và tối là hai lượt độc lập. Các số 55, 9, 1, 3 và 6 chủ đề ít câu
-     tính theo danh mục đề lớp 4 (data/banks/index.js, ONTAP_SEED_TOPICS): thêm câu, thêm chủ đề vào kho cuối kì I lớp 4 thì sửa ở đây. Mong đợi:
+     là của kho lớp 4 ngày 24/12/2026 (deLop4Cu trong kit): thêm câu vào kho cuối kì I lớp 4 không phải sửa ở đây. Mong đợi:
      - Bin, tab Bài ôn, bên "Ôn theo chủ đề", nhóm cuối kì I: không có dòng của chủ đề dưới 5 câu; "· 55 chủ đề", 55 dòng; "Đã ôn 3/55 chủ đề
        · đúng 90%" (Bin có thêm một lượt của chủ đề 3 câu: không đếm); Khoa học "9 chủ đề", Tin học "1 chủ đề", cuối môn dòng .t-few; "Công
        nghệ chỉ có ở Làm đề như thi."; "Chủ đề khác" và ba nhóm IOE ghi "1 bộ ôn"; nút vàng là chủ đề từ 10 câu. "Bài ôn của Bin" (Mẹ Bin) như

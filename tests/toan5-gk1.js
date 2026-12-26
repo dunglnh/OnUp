@@ -304,6 +304,9 @@ const CHECKS = [
     const d = /chữ số ([\d; ]+), mỗi/.exec(q.q)[1].split("; ").map(Number); assert.equal(d.length, 5);
     return fmtDec(F(Math.min(...hoanVi(d).filter((p) => p[0] !== 0 && p[4] % 2 === 1).map((p) => +p.join(""))))); } },
   { has: "Sắp xếp các số 128 409; 130 214; 128 940; 129 870 theo thứ tự từ lớn đến bé", right: (q) => { const s = dsSau(q, /các số (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => soTN(b) - soTN(a)); } },
+  // Phiên BS4-5-hk1-toan-tv (ô ghi ở THEM); cách đọc thừa là của số 5 023 000
+  { has: "Nối mỗi số với cách đọc số đó", right: (q) => { const k = q.l.map((s) => docN(soTN(s))); assert.equal(q.r[3], docN(5023000)); assert.ok(!k.includes(q.r[3]), "ô thừa là cách đọc của một số ở cột trái"); return k; } },
+  { has: "Một số tròn trăm, khi làm tròn đến hàng nghìn thì được 38 000", right: () => { const m = []; for (let n = 30000; n <= 50000; n += 100) if (lamTronTN(n, 1000) === 38000) m.push(n); assert.equal(m[0], 37500); return F(Math.max(...m)); } },
   /* Ôn tập các phép tính với số tự nhiên */
   { has: "Giá trị của biểu thức 2 450 + 1 380 : 15 là", right: () => ev("2 450 + 1 380 : 15") },
   { has: "Tính bằng cách thuận tiện: 4 × 63 × 25", right: () => ev("4 × 63 × 25") },
@@ -316,6 +319,11 @@ const CHECKS = [
     assert.deepEqual(q.o.slice(1, 3), [fmtDec(tra) + " đồng", fmtDec(ev("600 000 − (125 000 + 85 000)")) + " đồng"], "nhiễu: số tiền phải trả, quên nhân số ki-lô-gam");
     return fmtDec(sub(F(600000), tra)) + " đồng"; } },
   { has: "Người ta xếp 1 345 quyển vở vào các thùng, mỗi thùng chứa được 30 quyển", right: () => { assert.ok(1345 % 30, "phép chia có dư"); return F(Math.floor(1345 / 30) + 1); } },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "Dấu “=” ở mỗi dòng dưới đây đã đặt đúng chưa?", right: (q) => q.o.map(dungPT) },
+  // ô trái nhận ra bằng một cụm của đề, đáp số tính riêng; đúng một biểu thức ở cột phải có giá trị đó
+  { has: "Nối mỗi bài toán với biểu thức dùng để tính đáp số", right: (q) => { const DAP = { "đã bán 30 cái": 12 * 8 - 30, "nướng thêm 12 khay, mỗi khay 8 cái": 30 + 12 * 8, "mỗi hộp 30 cái bánh, lấy ra ở mỗi hộp 12 cái": 8 * 30 - 8 * 12 };
+    return q.l.map((l) => { const k = Object.keys(DAP).filter((x) => l.includes(x)); assert.equal(k.length, 1, "bài toán lạ: " + l); const m = q.r.filter((e) => eq(ev(e), F(DAP[k[0]]))); assert.equal(m.length, 1, "đúng một biểu thức cho bài: " + l); return m[0]; }); } },
   /* Ôn tập phân số */
   { has: "Trong các phân số 6/14; 9/21; 8/15; 12/18, phân số tối giản là", right: (q) => { cungLuaChon(q, dsSau(q, /các phân số (.+), phân số tối giản/)); return motLuaChon(q, toiGian); } },
   { has: "Khi quy đồng mẫu số 3/4 và 5/6 với mẫu số chung là 12", right: (q) => {
@@ -328,12 +336,21 @@ const CHECKS = [
   { has: "Rút gọn phân số 28/49 thành phân số tối giản", right: (q) => { const v = fr("28/49");
     q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), v) || !toiGian(o), "lựa chọn sai là phân số tối giản bằng đáp án: " + o)); assert.ok(toiGian(str(v))); return str(v); } },
   { has: "Nối mỗi phân số ở cột trái với phân số bằng nó ở cột phải", right: (q) => noiBang(q, fr) },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "Xét phân số 6/11", right: (q) => q.o.map((o) => { let m = /^Phân số đó là thương của phép chia (\d+) : (\d+)\.$/.exec(o); if (m) return eq(F(+m[1], +m[2]), fr("6/11"));
+    m = /^Phân số đó đọc là “(.+)”\.$/.exec(o); if (m) return m[1] === docN(6) + " phần " + docN(11);
+    m = /^Phân số đó bằng (\d+\/\d+)\.$/.exec(o); if (m) return eq(fr(m[1]), fr("6/11"));
+    assert.equal(o, "Phân số đó là phân số tối giản."); return toiGian("6/11"); }) },
+  { has: "Có bao nhiêu phân số có mẫu số 15, lớn hơn 9/15 và bé hơn 1?", right: (q) => { const m = []; for (let t = 1; t < 40; t++) if (cmp(F(t, 15), fr("9/15")) > 0 && cmp(F(t, 15), F(1)) < 0) m.push(t + "/15"); assert.ok(q.x.includes(m.join("; ")), "lời giải ghi đủ các phân số"); return F(m.length); } },
   /* Phân số thập phân */
   { has: "đoạn từ vạch 0 đến vạch 1 gồm 10 phần bằng nhau. Điểm M ứng với phân số thập phân nào?", right: (q) => tiaSoDoc(q, 0, 1, 10, "M") + "/10" },
   { has: "Trong các phân số 3/10; 10/3; 7/50; 21/100, có bao nhiêu phân số thập phân?", right: (q) => {
     assert.deepEqual(q.o.slice().sort(), ["1", "2", "3", "4"]); return String(dsSau(q, /các phân số (.+), có bao nhiêu/).filter((s) => MAU_TP.includes(+s.split("/")[1])).length); } },
   { has: "Phân số 100/7 là phân số thập phân", right: () => MAU_TP.includes(7) },
   { has: "Phân số thập phân 72/100 đọc là", right: () => docN(72) + " phần " + MAU_DOC[100] },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "Nối mỗi phân số ở cột trái với phân số thập phân bằng nó", right: (q) => { q.r.forEach((r) => assert.ok(MAU_TP.includes(+r.split("/")[1]), "cột phải là phân số thập phân: " + r)); return noiBang(q, fr); } },
+  { has: "Sắp xếp các phân số thập phân 2/10; 9/100; 5/10; 43/100 theo thứ tự từ bé đến lớn", right: (q) => { const s = dsSau(q, /thập phân (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => cmp(fr(a), fr(b))); } },
   /* Ôn tập các phép tính với phân số (cộng, trừ như lớp 4: cùng mẫu số hay mẫu số này chia hết cho mẫu số kia) */
   { has: "Tính: 5/6 × 3/10", right: () => ev("5/6 × 3/10") },
   { has: "Tính: 5/8 : 5/12", right: () => ev("5/8 : 5/12") },
@@ -350,6 +367,12 @@ const CHECKS = [
   { has: "Một tấm vải dài 15 m được cắt thành các mảnh bằng nhau, mỗi mảnh dài 3/4 m", right: (q) => { const dai = F(15), m = fr("3/4");
     return [eq(soSau(q.o[0], "tất cả"), div(dai, m)), eq(soSau(q.o[1], "dài"), mul(m, F(100))),
       eq(soSau(q.o[2], "cắt được"), div(dai, fr(/dài (\d+\/\d+) m/.exec(q.o[2])[1]))), eq(soSau(q.o[3], "còn lại dài"), sub(dai, mul(F(+/cắt (\d+) mảnh/.exec(q.o[3])[1]), m)))]; } },
+  // Phiên BS4-5-hk1-toan-tv; ô thừa 7/8 là kết quả của phép cộng hai phân số đó
+  { has: "Nối mỗi phép tính với kết quả của nó", right: (q) => { assert.ok(q.l.every((e) => /^3\/4 [−×:] 1\/8$/.test(e)) && eq(fr(q.r[3]), ev("3/4 + 1/8"))); return noiBang(q, ev); } },
+  { has: "Một trang trại nuôi 480 con gia cầm: 1/3 là vịt, 3/8 là gà, 1/6 là ngan, còn lại là ngỗng", right: (q) => {
+    const so = { "Vịt": mul(F(480), fr("1/3")), "Gà": mul(F(480), fr("3/8")), "Ngan": mul(F(480), fr("1/6")) }; so["Ngỗng"] = sub(F(480), Object.values(so).reduce(add));
+    Object.values(so).forEach((v) => assert.ok(v.d === 1 && v.n > 0 && q.x.includes(`= ${v.n} (con)`), "số con là số tự nhiên, có trong lời giải")); assert.equal(new Set(Object.values(so).map(str)).size, 4);
+    return Object.keys(so).sort((a, b) => cmp(so[a], so[b])); } },
   /* Cộng, trừ phân số (Bài 6: hai mẫu số không chia hết cho nhau) */
   { has: "Bạn Nga tập đàn 3/4 giờ, bạn Lan tập ít hơn Nga 1/6 giờ", right: () => { khacMau("3/4", "1/6"); const nga = fr("3/4"); return add(nga, sub(nga, fr("1/6"))); } },
   { has: "Một chai chứa 5/6 l nước mắm. Mẹ đã dùng 3/8 l", right: (q) => { khacMau("5/6", "3/8");
@@ -358,6 +381,10 @@ const CHECKS = [
   { has: "Hùng sơn được 2/7 bức tường, Quân sơn được 2/5 bức tường", right: (q) => { khacMau("2/7", "2/5"); const h = fr("2/7"), qn = fr("2/5"), t = sub(F(1), add(h, qn));
     assert.equal(q.o[3], "Tuấn sơn được ít hơn Quân.");
     return [eq(soSau(q.o[0], "sơn được"), add(h, qn)), eq(soSau(q.o[1], "sơn được"), t), eq(soSau(q.o[2], "Hùng"), sub(qn, h)), cmp(t, qn) < 0]; } },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "Tính rồi xếp các biểu thức dưới đây theo giá trị từ bé đến lớn", right: (q) => { q.o.forEach((e) => { khacMau(...e.match(/\d+\/\d+/g)); assert.ok(q.x.includes(e + " = ") && q.x.includes("= " + str(ev(e))), "lời giải ghi giá trị của " + e); });
+    assert.equal(new Set(q.o.map((e) => str(ev(e)))).size, q.o.length); return q.o.slice().sort((a, b) => cmp(ev(a), ev(b))); } },
+  { has: "Buổi sáng, bác Tư tưới được 2/5 khu vườn, buổi chiều bác tưới thêm 4/7 khu vườn", right: (q) => { khacMau("2/5", "4/7"); const t = add(fr("2/5"), fr("4/7")); assert.ok(q.x.includes(str(t)) && q.x.includes(str(sub(F(1), t)))); return cmp(t, F(1)) >= 0; } },
   /* Hỗn số */
   { has: "Điểm N trên tia số dưới đây ứng với hỗn số nào?", right: (q) => "2 " + tiaSoDoc(q, 2, 3, 5, "N") + "/5" },
   { has: "Sắp xếp các số 2 1/10; 2 3/10; 1 9/10; 2 9/100 theo thứ tự từ bé đến lớn", right: (q) => { const s = dsSau(q, /các số (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => cmp(fr(a), fr(b))); } },
@@ -380,6 +407,21 @@ const CHECKS = [
     const d = doGoc(P.O, P.M, P.N); assert.ok(d > 15 && Math.abs(d - 90) > 15 && Math.abs(d - 180) > 15, "góc nhìn rõ loại: " + d.toFixed(1) + "°");
     assert.deepEqual(q.o.slice().sort(), ["góc bẹt", "góc nhọn", "góc tù", "góc vuông"]); return d < 90 ? "góc nhọn" : d < 180 ? "góc tù" : "góc bẹt"; } },
   { has: "1/4 giờ = ___ phút", right: () => mul(fr("1/4"), F(60)) },
+  // Phiên BS4-5-hk1-toan-tv
+  { has: "Nối mỗi số đo với số đo bằng nó, tính theo ki-lô-gam", right: (q) => noiSoDo(q) },
+  { has: "7 tấn 50 kg = ___ kg", right: () => doi("7 tấn 50 kg", "kg") },
+  { has: "2 giờ 20 phút = 220 phút", right: (q) => { assert.ok(q.x.includes(`= ${2 * 60 + 20} phút`)); return 2 * 60 + 20 === 220; } },
+  { has: "Bốn chai chứa lượng nước như sau", right: (q) => { const L = [...q.q.matchAll(/chai ([A-D]) (\d+\/\d+|\d[\d ]*) (ml|l)/g)].map((m) => ["Chai " + m[1], mul(fr(m[2]), DV[m[3]])]); assert.equal(L.length, 4); assert.equal(new Set(L.map((x) => str(x[1]))).size, 4);
+    return L.sort((a, b) => cmp(a[1], b[1])).map((x) => x[0]); } },
+  // đúng một góc vuông, có kí hiệu góc vuông (đường gấp khúc ba điểm); hai cạnh vuông góc với nhau là hai cạnh của góc đó
+  { has: "Hình tứ giác MNPQ dưới đây có một góc vuông", right: (q) => {
+    const svg = doc(q), T = ["M", "N", "P", "Q"], P = diem(svg, T); daGiac(svg, P, T, "none");
+    const goc = T.map((n, i) => doGoc(P[n], P[T[(i + 3) % 4]], P[T[(i + 1) % 4]])), v = T.filter((n, i) => Math.abs(goc[i] - 90) < 0.1); assert.equal(v.length, 1, "đúng một góc vuông");
+    goc.forEach((g, i) => assert.ok(T[i] === v[0] || Math.abs(g - 90) >= 15, `góc ${T[i]} nhìn rõ là không vuông: ${g.toFixed(1)}°`));
+    const kh = [...svg.matchAll(/<polyline [^>]*>/g)].map((m) => pts2(attrs(m[0]).points)); assert.ok(kh.length === 1 && kh[0].length === 3 && kh[0].every((p) => dist(p, P[v[0]]) < 20), "kí hiệu góc vuông ở đỉnh " + v[0]);
+    assert.ok(vuong(vsub(kh[0][0], P[v[0]]), vsub(kh[0][2], P[v[0]])) && gan(dist(kh[0][0], kh[0][1]), dist(P[v[0]], kh[0][2])), "kí hiệu góc vuông là hình vuông nhỏ");
+    return motLuaChon(q, (o) => { const [x, y] = o.split(" và "); return vuong(vsub(P[x[1]], P[x[0]]), vsub(P[y[1]], P[y[0]])); }); } },
+  { has: "Một bể bơi hình chữ nhật dài 25 m, rộng 8 m", right: () => ev("25 × 8") },
   /* Số thập phân */
   { has: "Số thập phân 14,075 đọc là", right: (q) => { const d = docTP("14,075"); q.o.slice(1).forEach((o) => assert.notEqual(o, d)); return d; } },
   { has: "Trên tia số dưới đây, số thập phân nào ứng với điểm K?", right: (q) => fmtDec(F(tiaSoDoc(q, 0, "0,1", 10, "K"), 100)) },
@@ -563,13 +605,19 @@ const ON_TAP = ["Ôn tập số tự nhiên", "Ôn tập các phép tính với 
 { const khac = new Set(BANKS.filter((b) => b.file === "5-toan.js" && !DE.concat(POOL).includes(b.id)).flatMap((b) => b.questions.map((q) => q.topic)));
   CHU_DE.forEach((t) => assert.ok(CK1_CD.includes(t) || (ON_TAP.includes(t) && !khac.has(t)), "chủ đề phải đúng chữ của kho cuối kì I hoặc là bài ôn tập chưa có ở đề Toán 5 khác: " + t));
   assert.deepEqual(CHU_DE.filter((t) => CK1_CD.includes(t)), ["Phân số thập phân", "Cộng, trừ phân số", "Hỗn số", "Số thập phân", "So sánh số thập phân", "Viết số đo dưới dạng số thập phân", "Làm tròn số thập phân", "Đơn vị đo diện tích"], "các bài có ở kho cuối kì I"); }
-// mỗi ô rút 1 câu và có đúng 4 câu: một câu ở mỗi đề cố định, hai câu riêng; ô không rút thì không có câu
+// mỗi ô rút 1 câu và có một câu ở mỗi đề cố định, hai câu riêng (Phiên N5-gk1-toan); ô không rút thì không có câu. Phiên BS4-5-hk1-toan-tv
+// thêm câu riêng ở các ô ghi trong THEM, để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”
+const THEM = { "Ôn tập số tự nhiên|1": 1, "Ôn tập số tự nhiên|2": 1, "Ôn tập các phép tính với số tự nhiên|2": 1, "Ôn tập các phép tính với số tự nhiên|3": 1, "Ôn tập phân số|1": 1, "Ôn tập phân số|2": 1,
+  "Phân số thập phân|1": 2, "Ôn tập các phép tính với phân số|2": 1, "Ôn tập các phép tính với phân số|3": 1, "Cộng, trừ phân số|3": 2, "Ôn tập hình học và đo lường|1": 6 };
+Object.keys(THEM).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "THEM ghi ô không rút: " + k); });
 Object.entries(M).forEach(([t, v]) => v.forEach((k, i) => {
   const have = kho.filter((q) => q.topic === t && q.lv === i + 1);
   assert.ok(k <= 1, `ô (${t}, mức ${i + 1}) rút ${k} câu: mỗi ô rút nhiều nhất 1 câu`);
   if (!k) { assert.equal(have.length, 0, `ô (${t}, mức ${i + 1}) không rút mà kho có ${have.length} câu`); return; }
-  assert.deepEqual(DE.concat(POOL).map((s) => have.filter((q) => q.src === s).length), [1, 1, 2], `ô (${t}, mức ${i + 1})`);
+  assert.deepEqual(DE.concat(POOL).map((s) => have.filter((q) => q.src === s).length), [1, 1, 2 + (THEM[t + "|" + (i + 1)] || 0)], `ô (${t}, mức ${i + 1})`);
 }));
+assert.equal(mine.length, 50 + Object.values(THEM).reduce((a, b) => a + b, 0), "số câu riêng");
+CHU_DE.forEach((t) => assert.ok(BANKS.filter((b) => b.file === "5-toan.js").flatMap((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.topic === t && q.type !== "essay")).length >= 10, "chủ đề dưới 10 câu chấm tự động: " + t));
 const dem = (f) => kho.filter(f).length;
 assert.equal(dem((q) => q.type === "essay"), 0, "không có câu tự luận");
 assert.ok(dem((q) => q.type === "tf4") >= 5 && dem((q) => q.type === "num") >= 15 && dem((q) => q.type === "fill") >= 15 && dem((q) => q.type === "match") >= 5 && dem((q) => q.type === "order") >= 3 && dem((q) => q.type === "tf") >= 4, "kho đủ dạng câu của tiểu học");
@@ -854,7 +902,9 @@ if (SACH.length) {
   // câu đổi 1 kg ra tấn chỉ có ba số đó)
   const SO_XEM = ["own#18 ~ trang 12: 20; 75; 25 (câu có 5 số)", "own#18 ~ trang 104: 15; 20; 25 (câu có 5 số)",
     "own#35 ~ trang 83: 0,001; 0,01; 0,1 (câu có 3 số)", "own#35 ~ trang 84: 0,001; 0,01; 0,1 (câu có 3 số)", "own#35 ~ trang 85: 0,001; 0,01; 0,1 (câu có 3 số)",
-    "own#35 ~ trang 86: 0,001; 0,01; 0,1 (câu có 3 số)", "de2#6 ~ trang 12: 20; 12; 16 (câu có 5 số)", "de2#6 ~ trang 104: 20; 12; 14 (câu có 5 số)"];
+    "own#35 ~ trang 86: 0,001; 0,01; 0,1 (câu có 3 số)", "de2#6 ~ trang 12: 20; 12; 16 (câu có 5 số)", "de2#6 ~ trang 104: 20; 12; 14 (câu có 5 số)",
+    // Phiên BS4-5-hk1-toan-tv: câu bốn dòng “… = …” về tính chất phép tính có 11 số, trang 12 toàn phân số của bài quy đồng, so sánh
+    "own#53 ~ trang 12: 19; 37; 25; 28 (câu có 11 số)"];
   assert.deepEqual(soChung.filter((s) => /: (.+) \(/.exec(s)[1].split("; ").length >= 3 && !SO_XEM.includes(s)), [], "trang sách có từ ba số liệu chung với một câu");
   console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
 } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
