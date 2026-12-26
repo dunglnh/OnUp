@@ -973,6 +973,13 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 7 · Natural Wonders of the World": [1, 1, 1], "Unit 8 · Tourism": [1, 1, 1],
       "Unit 9 · World Englishes": [1, 1, 1], "Unit 10 · Planet Earth": [2, 1, 1], "Unit 11 · Electronic Devices": [1, 1, 1],
       "Unit 12 · Career Choices": [2, 1, 1], "Reading": [1, 1, 1] } } },
+  /* Tiếng Anh 9 · Thi thử vào 10 (đề tính điểm, Phiên K5; Phiên N9-vao10-ta). Khung đề theo cấu trúc Sở GD&ĐT TP.HCM công bố cho
+     năm 2026: 90 phút, 40 câu, mỗi câu 0,25 điểm; Part 1 ngữ âm 4 câu, Part 2 từ vựng, ngữ pháp, giao tiếp 12 câu (hai câu cuối là biển
+     báo, thông báo có hình), Part 3 đọc 12 câu (đoạn điền từ, bài đọc), Part 4 viết 12 câu (dạng của từ, cụm từ trong mục từ điển, viết
+     lại câu). Mức độ 16 Biết, 14 Hiểu, 10 Vận dụng. Mọi câu app chấm được nên không ghi auto; không có câu nghe, không có đề ngẫu nhiên
+     (pts không đi với pool). Đề 1: điền vào một email, bài đọc là thông báo; Đề 2: điền vào một bài báo ngắn, bài đọc là bài giới thiệu. */
+  { id: "ta9-vao10-de1", title: "Tiếng Anh 9 · Thi thử vào 10 · Đề 1", grade: 9, subject: "Tiếng Anh", minutes: 90, n: 40, file: "9-ta.js", pts: 10 },
+  { id: "ta9-vao10-de2", title: "Tiếng Anh 9 · Thi thử vào 10 · Đề 2", grade: 9, subject: "Tiếng Anh", minutes: 90, n: 40, file: "9-ta.js", pts: 10 },
 
   /* KHTN 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk1-khtn). Khối 9 chưa bật nên đề chưa hiện với
      gia đình. Phạm vi mặc định PO chọn, phần chung của ma trận đề giữa kì I và phân phối chương trình dạy song song ba phân môn (nguồn ở
@@ -4262,12 +4269,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Cách mạng khoa học – kĩ thuật và toàn cầu hoá", 10, "ck2"], ["Vùng Đồng bằng sông Cửu Long", 10, "ck2"], ["Biển, đảo Việt Nam", 10, "ck2"]
   ],
   "9-ta.js": [
-    ["Pronunciation", 30, "gk1 ck1 gk2 ck2"], ["Unit 1 · Local Community", 27, "gk1 ck1"], ["Unit 2 · City Life", 27, "gk1 ck1"],
-    ["Unit 3 · Healthy Living for Teens", 27, "gk1 ck1"], ["Reading", 39, "gk1 ck1 gk2 ck2"], ["Unit 4 · Remembering the Past", 12, "ck1"],
-    ["Unit 5 · Our Experiences", 12, "ck1"], ["Unit 6 · Vietnamese Lifestyle: Then and Now", 9, "ck1"],
-    ["Unit 7 · Natural Wonders of the World", 27, "gk2 ck2"], ["Unit 8 · Tourism", 27, "gk2 ck2"], ["Unit 9 · World Englishes", 24, "gk2 ck2"],
-    ["Review of Units 1–6", 10, "gk2"], ["Unit 10 · Planet Earth", 12, "ck2"], ["Unit 11 · Electronic Devices", 10, "ck2"],
-    ["Unit 12 · Career Choices", 12, "ck2"]
+    ["Pronunciation", 38, "gk1 ck1 gk2 ck2 vao10"], ["Unit 1 · Local Community", 29, "gk1 ck1 vao10"],
+    ["Unit 2 · City Life", 29, "gk1 ck1 vao10"], ["Unit 3 · Healthy Living for Teens", 28, "gk1 ck1 vao10"],
+    ["Reading", 51, "gk1 ck1 gk2 ck2 vao10"], ["Unit 4 · Remembering the Past", 14, "ck1 vao10"], ["Unit 5 · Our Experiences", 14, "ck1 vao10"],
+    ["Unit 6 · Vietnamese Lifestyle: Then and Now", 11, "ck1 vao10"], ["Unit 7 · Natural Wonders of the World", 28, "gk2 ck2 vao10"],
+    ["Unit 8 · Tourism", 29, "gk2 ck2 vao10"], ["Unit 9 · World Englishes", 25, "gk2 ck2 vao10"], ["Review of Units 1–6", 10, "gk2"],
+    ["Unit 10 · Planet Earth", 14, "ck2 vao10"], ["Unit 11 · Electronic Devices", 12, "ck2 vao10"],
+    ["Unit 12 · Career Choices", 13, "ck2 vao10"], ["Signs and notices", 4, "vao10"], ["Cloze", 12, "vao10"], ["Word formation", 12, "vao10"],
+    ["Dictionary entry", 4, "vao10"], ["Sentence transformation", 8, "vao10"]
   ],
   "9-tin.js": [
     ["Thế giới kĩ thuật số", 24, "gk1 ck1"], ["Thông tin trong giải quyết vấn đề", 30, "gk1 ck1"],
