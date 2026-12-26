@@ -1682,8 +1682,9 @@ window.ONTAP_SEED_BANKS = [
   /* Tiếng Anh 5 · Kiểm tra cuối học kì I (Global Success 5 tập một, Units 1–10, Review 1–2; Phiên N5-ck1-ta). Khối 5 chưa bật
      (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
      độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 4, 9 ba câu), Reading 3 câu một
-     đoạn đọc (mức 1-2-3). Hai đề cố định và phần câu riêng đều chia đúng ma trận: mỗi ô rút 1 câu và có 3 câu (một câu ở mỗi đề cố
-     định, một câu riêng), nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu nghe, câu phát âm. */
+     đoạn đọc (mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận: mỗi ô rút 1 câu và có từ 3 câu (một câu ở mỗi đề cố
+     định, một câu riêng; 34 câu riêng sau: Phiên BS4-9-hk1-ta), nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu nghe, câu
+     phát âm. */
   { id: "ta5-ck1-de1", title: "Tiếng Anh 5 · Cuối kì I · Đề 1", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js" },
   { id: "ta5-ck1-de2", title: "Tiếng Anh 5 · Cuối kì I · Đề 2", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js" },
   { id: "ta5-ck1-ngau-nhien", title: "Tiếng Anh 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Tiếng Anh", minutes: 35, n: 25, file: "5-ta.js",
@@ -3856,10 +3857,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Thành phố Hồ Chí Minh", 10, "ck2"], ["Địa đạo Củ Chi", 10, "ck2"]
   ],
   "4-ta.js": [
-    ["Unit 1 · My Friends", 6, "ck1"], ["Unit 2 · Time and Daily Routines", 8, "ck1"], ["Unit 3 · My Week", 6, "ck1"],
-    ["Unit 4 · My Birthday Party", 8, "ck1"], ["Unit 5 · Things We Can Do", 6, "ck1"], ["Unit 6 · Our School Facilities", 6, "ck1"],
-    ["Unit 7 · Our Timetables", 6, "ck1"], ["Unit 8 · My Favourite Subjects", 6, "ck1"], ["Unit 9 · Our Sports Day", 6, "ck1"],
-    ["Unit 10 · Our Summer Holidays", 6, "ck1"], ["Reading", 21, "ck1 ck2"], ["Unit 11 · My Home", 10, "ck2"], ["Unit 12 · Jobs", 10, "ck2"],
+    ["Unit 1 · My Friends", 10, "ck1"], ["Unit 2 · Time and Daily Routines", 10, "ck1"], ["Unit 3 · My Week", 10, "ck1"],
+    ["Unit 4 · My Birthday Party", 10, "ck1"], ["Unit 5 · Things We Can Do", 10, "ck1"], ["Unit 6 · Our School Facilities", 10, "ck1"],
+    ["Unit 7 · Our Timetables", 10, "ck1"], ["Unit 8 · My Favourite Subjects", 10, "ck1"], ["Unit 9 · Our Sports Day", 10, "ck1"],
+    ["Unit 10 · Our Summer Holidays", 10, "ck1"], ["Reading", 21, "ck1 ck2"], ["Unit 11 · My Home", 10, "ck2"], ["Unit 12 · Jobs", 10, "ck2"],
     ["Unit 13 · Appearance", 10, "ck2"], ["Unit 14 · Daily Activities", 10, "ck2"], ["Unit 15 · My Family's Weekends", 10, "ck2"],
     ["Unit 16 · Weather", 10, "ck2"], ["Unit 17 · In the City", 10, "ck2"], ["Unit 18 · At the Shopping Centre", 10, "ck2"],
     ["Unit 19 · The Animal World", 10, "ck2"], ["Unit 20 · At Summer Camp", 10, "ck2"]
@@ -3921,10 +3922,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Xây dựng thế giới xanh – sạch – đẹp", 10, "ck2"], ["Xây dựng thế giới hoà bình", 10, "ck2"]
   ],
   "5-ta.js": [
-    ["Unit 1 · All About Me!", 6, "ck1"], ["Unit 2 · Our Homes", 6, "ck1"], ["Unit 3 · My Foreign Friends", 6, "ck1"],
-    ["Unit 4 · Our Free-Time Activities", 9, "ck1"], ["Unit 5 · My Future Job", 6, "ck1"], ["Unit 6 · Our School Rooms", 6, "ck1"],
-    ["Unit 7 · Our Favourite School Activities", 6, "ck1"], ["Unit 8 · In Our Classroom", 6, "ck1"],
-    ["Unit 9 · Our Outdoor Activities", 9, "ck1"], ["Unit 10 · Our School Trip", 6, "ck1"], ["Reading", 18, "ck1 ck2"],
+    ["Unit 1 · All About Me!", 10, "ck1"], ["Unit 2 · Our Homes", 10, "ck1"], ["Unit 3 · My Foreign Friends", 10, "ck1"],
+    ["Unit 4 · Our Free-Time Activities", 10, "ck1"], ["Unit 5 · My Future Job", 10, "ck1"], ["Unit 6 · Our School Rooms", 10, "ck1"],
+    ["Unit 7 · Our Favourite School Activities", 10, "ck1"], ["Unit 8 · In Our Classroom", 10, "ck1"],
+    ["Unit 9 · Our Outdoor Activities", 10, "ck1"], ["Unit 10 · Our School Trip", 10, "ck1"], ["Reading", 18, "ck1 ck2"],
     ["Unit 11 · Family Time", 10, "ck2"], ["Unit 12 · Our Tet Holiday", 10, "ck2"], ["Unit 13 · Our Special Days", 10, "ck2"],
     ["Unit 14 · Staying Healthy", 10, "ck2"], ["Unit 15 · Our Health", 10, "ck2"], ["Unit 16 · Seasons and the Weather", 10, "ck2"],
     ["Unit 17 · Stories for Children", 10, "ck2"], ["Unit 18 · Means of Transport", 10, "ck2"], ["Unit 19 · Places of Interest", 10, "ck2"],
@@ -4009,8 +4010,8 @@ window.ONTAP_SEED_TOPICS = {
   ],
   "6-ta.js": [
     ["Pronunciation", 29, "gk1 ck1 gk2 ck2"], ["Unit 1 · My New School", 27, "gk1 ck1"], ["Unit 2 · My House", 29, "gk1 ck1"],
-    ["Unit 3 · My Friends", 29, "gk1 ck1"], ["Unit 4 · My Neighbourhood", 9, "ck1"], ["Unit 5 · Natural Wonders of Viet Nam", 9, "ck1"],
-    ["Unit 6 · Our Tet Holiday", 9, "ck1"], ["Reading", 56, "gk1 ck1 gk2 ck2"], ["Unit 7 · Television", 25, "gk2 ck2"],
+    ["Unit 3 · My Friends", 29, "gk1 ck1"], ["Unit 4 · My Neighbourhood", 10, "ck1"], ["Unit 5 · Natural Wonders of Viet Nam", 10, "ck1"],
+    ["Unit 6 · Our Tet Holiday", 10, "ck1"], ["Reading", 56, "gk1 ck1 gk2 ck2"], ["Unit 7 · Television", 25, "gk2 ck2"],
     ["Unit 8 · Sports and Games", 24, "gk2 ck2"], ["Unit 9 · Cities of the World", 25, "gk2 ck2"],
     ["Unit 10 · Our Houses in the Future", 12, "ck2"], ["Unit 11 · Our Greener World", 12, "ck2"], ["Unit 12 · Robots", 10, "ck2"]
   ],
