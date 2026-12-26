@@ -2858,9 +2858,11 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [2, 1, 0], "Unit 1 · Leisure Time": [3, 2, 2], "Unit 2 · Life in the Countryside": [2, 2, 2], "Unit 3 · Teenagers": [2, 2, 2],
       "Reading": [1, 1, 1] } } },
   /* KHTN 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 8, Bài 1–19; Phiên N8-ck1-khtn). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
+     hiện với gia đình. Kho câu = 79 câu riêng trong file (25 câu đầu; 54 câu của Phiên BS8-hk1-khtn cho chín chủ đề Bài 10–13, 15–19, để chủ đề
+     nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 18 chủ đề theo tên bài (Bài 14 thực hành không có chủ đề riêng): Bài 1 2 câu, Chương I 9 câu, Chương II 5 câu,
-     Chương III, IV 9 câu. Hai đề cố định và câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có 3 câu, gấp ba số câu ô đó rút. */
+     Chương III, IV 9 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ 3 câu, gấp ba số câu ô
+     đó rút. */
   { id: "khtn8-ck1-de1", title: "KHTN 8 · Cuối kì I · Đề 1", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
   { id: "khtn8-ck1-de2", title: "KHTN 8 · Cuối kì I · Đề 2", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
   { id: "khtn8-ck1-ngau-nhien", title: "KHTN 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js",
@@ -4157,12 +4159,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm", 12, "gk1 ck1"], ["Phản ứng hoá học", 14, "gk1 ck1"],
     ["Mol và tỉ khối chất khí", 14, "gk1 ck1"], ["Dung dịch và nồng độ", 14, "gk1 ck1"],
     ["Định luật bảo toàn khối lượng và phương trình hoá học", 12, "gk1 ck1"], ["Tính theo phương trình hoá học", 11, "gk1 ck1"],
-    ["Tốc độ phản ứng và chất xúc tác", 12, "gk1 ck1"], ["Acid", 13, "gk1 ck1"], ["Base. Thang pH", 12, "gk1 ck1"], ["Oxide", 3, "ck1"],
-    ["Muối", 3, "ck1"], ["Phân bón hoá học", 3, "ck1"], ["Khối lượng riêng", 6, "ck1"], ["Áp suất trên một bề mặt", 3, "ck1"],
-    ["Áp suất chất lỏng. Áp suất khí quyển", 6, "ck1"], ["Lực đẩy Archimedes", 3, "ck1"], ["Tác dụng làm quay của lực. Moment lực", 3, "ck1"],
-    ["Đòn bẩy và ứng dụng", 6, "ck1"], ["Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", 12, "gk2 ck2"],
-    ["Mạch điện đơn giản. Tác dụng của dòng điện", 12, "gk2 ck2"], ["Cường độ dòng điện và hiệu điện thế", 12, "gk2 ck2"],
-    ["Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt", 15, "gk2 ck2"],
+    ["Tốc độ phản ứng và chất xúc tác", 12, "gk1 ck1"], ["Acid", 13, "gk1 ck1"], ["Base. Thang pH", 12, "gk1 ck1"], ["Oxide", 10, "ck1"],
+    ["Muối", 10, "ck1"], ["Phân bón hoá học", 10, "ck1"], ["Khối lượng riêng", 10, "ck1"], ["Áp suất trên một bề mặt", 10, "ck1"],
+    ["Áp suất chất lỏng. Áp suất khí quyển", 10, "ck1"], ["Lực đẩy Archimedes", 10, "ck1"],
+    ["Tác dụng làm quay của lực. Moment lực", 10, "ck1"], ["Đòn bẩy và ứng dụng", 10, "ck1"],
+    ["Hiện tượng nhiễm điện do cọ xát. Dòng điện, nguồn điện", 12, "gk2 ck2"], ["Mạch điện đơn giản. Tác dụng của dòng điện", 12, "gk2 ck2"],
+    ["Cường độ dòng điện và hiệu điện thế", 12, "gk2 ck2"], ["Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt", 15, "gk2 ck2"],
     ["Khái quát về cơ thể người. Hệ vận động ở người", 10, "gk2"], ["Dinh dưỡng và tiêu hoá ở người", 12, "gk2 ck2"],
     ["Máu và hệ tuần hoàn của cơ thể người", 12, "gk2 ck2"], ["Hệ hô hấp ở người. Hệ bài tiết ở người", 12, "gk2 ck2"],
     ["Điều hoà môi trường trong. Hệ thần kinh và các giác quan ở người", 10, "ck2"],
