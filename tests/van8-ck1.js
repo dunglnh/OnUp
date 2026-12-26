@@ -218,13 +218,13 @@ const YEU_TO = { nguyệt: "mặt trăng", nhật: "mặt trời", thực: "ăn,
 const SAC_THAI = { "kính mời": "trang trọng", "rủ rê": "xấu", "gọi": "thân mật", "bảo": "thân mật", "keo kiệt": "xấu", "tiết kiệm": "tốt", "giản dị": "tốt",
   "tằn tiện": "tốt", "kiên cường": "tốt", "ngoan cố": "xấu", "liều lĩnh": "xấu", "bướng bỉnh": "xấu", "tự phụ": "xấu", "tự tin": "tốt", "tự hào": "tốt",
   "tự giác": "tốt", "mảnh mai": "tốt", "gầy nhom": "xấu", "gầy đét": "xấu", "gầy gò": "xấu", "tớ": "thân mật", "kính gửi": "trang trọng", "căn cứ": "trang trọng",
-  "thưa ngài": "trang trọng", "phải chăng": "tốt", "rẻ mạt": "xấu", "rẻ tiền": "xấu", "bèo bọt": "xấu", "đen láy": "tốt", "đen sì": "xấu", "đen nhẻm": "xấu", "đen ngòm": "xấu", "đen nhánh": "tốt",
+  "thưa ngài": "trang trọng", "phải chăng": "tốt", "rẻ mạt": "xấu", "rẻ tiền": "xấu", "bèo bọt": "xấu", "đen láy": "tốt", "đen sì": "xấu", "đen nhẻm": "xấu", "đen nhánh": "tốt",
   "người khuyết tật": "trang trọng", "người cao tuổi": "trang trọng", "người tàn tật": "xấu", "người tật nguyền": "xấu", "bị tật": "xấu", "già yếu": "xấu", "già nua": "xấu", "ông già, bà già": "thân mật",
-  "lải nhải": "xấu", "dặn dò": "tốt", "xuềnh xoàng": "xấu", "thanh đạm": "tốt", "nói nhiều": "trung tính", "lắm mồm": "xấu", "bạc phơ": "tốt", "bạc phếch": "xấu" };
+  "lải nhải": "xấu", "dặn dò": "tốt", "xuềnh xoàng": "xấu", "thanh đạm": "tốt", "kĩ tính": "tốt", "khó tính": "xấu", "bạc phơ": "tốt", "bạc phếch": "xấu" };
 const sacThai = (s) => Object.keys(SAC_THAI).filter((w) => coCum(s, w)).map((w) => SAC_THAI[w]);
 // câu hỏi tu từ (câu không dùng để hỏi) và câu hỏi thật
 const TU_TU = ["Ai mà chẳng nhớ nơi mình sinh ra và lớn lên?", "Canh chua mẹ nấu thì làm sao con chê được?", "Dòng sông quê ấy, ai mà quên được?",
-  "Có ai lại không thương mẹ mình?", "Trời rét thế này, ai lại đi tắm suối?", "Việc này có gì mà khó?", "Thế này mà gọi là dọn phòng rồi à?", "Sao kì nghỉ hè trôi nhanh thế nhỉ?",
+  "Có ai lại không thương mẹ mình?", "Mai thi rồi, còn chơi bời gì nữa?", "Việc này có gì mà khó?", "Thế này mà gọi là dọn phòng rồi à?", "Sao kì nghỉ hè trôi nhanh thế nhỉ?",
   "Ai làm cho bể kia đầy / Cho ao kia cạn, cho gầy cò con?"];
 const HOI_THAT = ["Mấy giờ thì chuyến tàu này rời ga hả bác?", "Bạn đã làm xong bài tập về nhà chưa?", "Thư viện trường mình mở cửa vào những ngày nào trong tuần?",
   "Con có muốn ăn thêm bát nữa không?", "Chuyến xe về quê mấy giờ thì chạy?", "Mẹ đi chợ đã về chưa hả chị?", "Chiều nay ai sẽ trực nhật lớp mình?",
@@ -360,11 +360,13 @@ const CHECKS_BS = [
   { has: "Bốn câu sau (người soạn viết) đang bị đảo lộn", right: (q) => {
     const c = Object.fromEntries([...q.q.matchAll(/\((\d)\) ([^\n]+)/g)].map((m) => [m[1], m[2]])), chung = Object.keys(c).filter((k) => /bao điều có ích/.test(c[k])); assert.ok(Object.keys(c).length === 4 && chung.length === 1);
     return motCai(q.o.filter((o) => kieuTheo([o.match(/\d/g).indexOf(chung[0]) + 1], 4) === "diễn dịch"), "câu khái quát đứng đầu"); } },
-  { has: "Bản tin của trường cần một đoạn văn", right: (q) => motCai(q.o.filter((o) => /^Song song/.test(o) && !/khen|đánh giá/.test(o)), "song song, không lời nhận xét") },
+  { has: "bốn hoạt động trong ngày hội sách bằng một đoạn văn song song", right: (q) => { // mỗi phương án tả một kiểu đoạn: vị trí câu nói sẵn ý chung
+    const ta = q.o.map((o) => kieuTheo([/(^Câu đầu|mở đầu đoạn)/.test(o) && 1, /(^Câu cuối|ở cuối đoạn)/.test(o) && 4].filter(Boolean), 4)); assert.equal(new Set(ta).size, 4, "bốn phương án tả đủ bốn kiểu đoạn: " + ta);
+    return q.o[ta.indexOf("song song")]; } },
   { has: "«(1) Đi bộ tới trường", right: (q) => {
     const v = [1, 4], c = cacTrich(q.q)[0].split(/\(\d\) /).filter(Boolean).map((x) => x.trim()), s = soCau(q); assert.ok(s === 4 && c.length === 4 && kieuTheo(v, s) === "phối hợp");
     return yTf(q, [[/^Nếu bỏ câu \(1\), phần còn lại là một đoạn văn quy nạp/, () => boCau(v, s, 1) === "quy nạp"], [/^Nếu bỏ câu \(4\), phần còn lại là một đoạn văn song song/, () => boCau(v, s, 4) === "song song"],
-      [/^Câu \(2\) và câu \(3\) nêu những điều cụ thể/, () => ![2, 3].some((i) => v.includes(i))], [/^Câu \(4\) chép lại y nguyên câu \(1\)/, () => c[3] === c[0]]]); } },
+      [/^Câu \(2\) và câu \(3\) nêu những điều cụ thể/, () => ![2, 3].some((i) => v.includes(i))], [/^Đổi chỗ câu \(2\) với câu \(3\) thì đoạn văn không còn là đoạn phối hợp/, () => kieuTheo(v.map((i) => ({ 2: 3, 3: 2 })[i] || i), s) !== "phối hợp"]]); } },
   // từ, thành ngữ Hán Việt
   { has: "«ẩm thuỷ tư nguyên» gần nghĩa nhất", right: () => NGHIA_HV["ẩm thuỷ tư nguyên"] },
   { has: "«Thượng lộ ___»", right: (q) => { assert.ok(NGHIA_HV["bình an"] && /yên lành/.test(q.q)); return "bình an"; } },
@@ -377,15 +379,15 @@ const CHECKS_BS = [
   { has: "bài báo tường kể về ông nội", right: (q) => q.o.map((o) => { const [a, b] = cacTrich(o).map(sacThai).map((x) => x[0]); assert.ok(a && b && /thì/.test(o), "cặp từ ở SAC_THAI: " + o); return b === "tốt" && a !== "tốt"; }) },
   { has: "ở hàng ghế ưu tiên", right: (q) => motCai(q.o.filter((o) => { const s = sacThai(o); assert.ok(s.length >= 2, "mỗi phương án hai cách gọi ở SAC_THAI: " + o); return s.every((x) => x === "trang trọng"); }), "cách gọi tôn trọng") },
   // câu hỏi tu từ
-  { has: "«Trời rét thế này, ai lại đi tắm suối?»", right: (q) => { assert.ok(tuTu(trich(q))); return motCai(q.o.filter((o) => /không ai/.test(o)), "ý phủ định"); } },
+  { has: "«Mai thi rồi, còn chơi bời gì nữa?»", right: (q) => { assert.ok(tuTu(cacTrich(q.q)[1])); return motCai(q.o.filter((o) => /không sang chơi/.test(o)), "ý phủ định"); } },
   { has: "có nghĩa giống câu kể", right: (q) => motCai(q.o.filter(tuTu), "câu hỏi tu từ") },
-  { has: "«Thế này mà gọi là dọn phòng rồi à?»", right: (q) => { const c = tuTu(trich(q)); return yTf(q, [[/^Mẹ hỏi vì chưa biết/, () => !c], [/^Mẹ tỏ ý chê/, noiDung], [/^Đổi thành «Thế này thì chưa gọi là dọn phòng được\.»/, () => c && /bừa bộn/.test(q.q)], [/con phải đáp «có» hoặc «không»/, () => !c]]); } },
-  { has: "dùng để tỏ lòng tiếc nuối", right: (q) => motCai(q.o.filter(tuTu), "câu không nhằm hỏi") },
+  { has: "«Thế này mà gọi là dọn phòng rồi à?»", right: (q) => { const c = tuTu(trich(q)); return yTf(q, [[/^Mẹ hỏi vì chưa biết/, () => !c], [/^Mẹ tỏ ý chê/, noiDung], [/^Đổi thành «Thế này thì chưa gọi là dọn phòng được\.»/, () => c && /bừa bộn/.test(q.q)], [/^Con đáp «Vâng, con dọn xong rồi ạ!» là đã hiểu đúng ý mẹ/, () => !c]]); } },
+  { has: "dùng để bày tỏ sự tiếc nuối", right: (q) => motCai(q.o.filter(tuTu), "câu không nhằm hỏi") },
   { has: "«Ai làm cho bể kia đầy", right: (q) => { assert.ok(tuTu(trich(q))); return motCai(q.o.filter((o) => /^Than thở/.test(o)), "bộc lộ nỗi lòng"); } },
   // nghĩa tường minh, nghĩa hàm ẩn
-  { has: "«Áo màu đẹp nhưng hơi rộng mẹ ạ.»", right: (q) => motCai(q.o.filter((o) => coCum(trich(q), "hơi rộng") && coCum(o, "hơi rộng")), "điều có trong lời nói") },
+  { has: "«Áo này màu đẹp nhưng hơi rộng mẹ ạ.»", right: (q) => motCai(q.o.filter((o) => coCum(trich(q), "hơi rộng") && coCum(o, "hơi rộng")), "điều có trong lời nói") },
   { has: "«Bác Tư cai thuốc lá được một năm rồi.»", right: (q) => { assert.ok(coCum(trich(q), "cai") && q.ans.every((a) => coCum(trich(q), a))); return "cai"; } },
-  { has: "Cùng một câu «Trời sắp mưa đấy!»", right: (q) => yTf(q, [[/^Nghĩa tường minh của câu ở hai lần nói là như nhau/, () => true], [/bà ngầm nhắc cháu/, noiDung], [/bà ngầm chê thóc/, noiDung], [/^Người nghe thay đổi/, () => true]]) },
+  { has: "Cùng một câu «Trời sắp mưa đấy!»", right: (q) => yTf(q, [[/^Nghĩa tường minh của câu ở hai lần nói là như nhau/, () => true], [/bà ngầm nhắc cháu/, noiDung], [/bà chỉ báo thời tiết, không ngầm nhắc việc gì/, noiDung], [/^Người nghe thay đổi/, () => true]]) },
   { has: "«Em dậy sớm ghê nhỉ!»", right: (q) => { assert.ok(/^Gần trưa/.test(q.q)); return motCai(q.o.filter((o) => /muộn/.test(o)), "nói ngược"); } }
 ];
 assert.equal(CHECKS_BS.length, them.length, "câu nào của Phiên BS6-8-hk1-van cũng có cách tính lại hoặc khoá đáp án");
