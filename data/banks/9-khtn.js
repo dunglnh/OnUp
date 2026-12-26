@@ -6,13 +6,14 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      của docs/KE-HOACH-NOI-DUNG.md): Bài 1 (nhận biết một số dụng cụ, hoá chất), Vật lí Bài 2–5 (Chương I Năng lượng cơ học, Bài 5
      Khúc xạ ánh sáng), Hoá học Bài 22–25 (Chương VII Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu), Sinh học Bài 36–38
      (đầu Chương XI). Mỗi đề 2 câu Bài 1, 8 câu Vật lí, 8 câu Hoá học, 7 câu Sinh học. Câu tự soạn, đối chiếu với sách in năm 2026.
-     Hai đề cố định và 38 câu riêng của "khtn9-gk1-ngau-nhien" là kho của đề ngẫu nhiên; mỗi đề cố định và 25 câu riêng đầu chia đúng
-     ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, 13 câu riêng cuối do Phiên BS9-hk1-khtn-a thêm (mỗi chủ đề đủ 10 câu chấm tự động cho đề "Ôn
-     chủ đề"). Ma trận trên 12 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js; chủ đề Bài 1 rút gọn tên bài, 11 chủ đề còn lại
-     đúng chữ chủ đề của kho cuối kì I, nên đề "Ôn chủ đề" rút chung câu hai kho; câu không trùng ý câu cùng chủ đề của kho cuối kì I).
-     Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi phần 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi
-     phần 6 câu); không có tự luận. 7 câu có hình (số đo góc giữa tia sáng và mặt phân cách, công thức cấu tạo, mạch carbon, biểu đồ cột
-     năng lượng, khung tổ hợp giao tử, bốn dụng cụ thuỷ tinh, tia sáng vào hai chất lỏng); tests/khtn9-gk1.js đọc lại hình và tính lại câu có số, có phương trình hoá học.
+     Hai đề cố định và 38 câu riêng của "khtn9-gk1-ngau-nhien" là kho của đề ngẫu nhiên; mỗi đề cố định và 25 câu riêng đầu chia đúng ma
+     trận 10 Biết, 8 Hiểu, 7 Vận dụng, 13 câu riêng cuối do Phiên BS9-hk1-khtn-a thêm (mỗi chủ đề đủ 10 câu chấm tự động cho đề "Ôn chủ
+     đề"). Ma trận trên 12 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js; chủ đề Bài 1 rút gọn tên bài, 11 chủ đề còn lại đúng
+     chữ chủ đề của kho cuối kì I, nên đề "Ôn chủ đề" rút chung câu hai kho; câu không trùng ý câu cùng chủ đề của kho cuối kì I).
+     Dạng câu theo khung Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi phần 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi phần 6
+     câu); không có tự luận. 7 câu có hình (số đo góc giữa tia sáng và mặt phân cách, công thức cấu tạo, mạch carbon, biểu đồ cột năng
+     lượng, khung tổ hợp giao tử, bốn dụng cụ thuỷ tinh, tia sáng vào hai chất lỏng); tests/khtn9-gk1.js đọc lại hình và tính lại câu có số,
+     có phương trình hoá học.
      Câu ở hai ô khác nhau của ma trận có thể cùng được rút vào một đề, nên đề bài, lựa chọn, lời giải không ghi sẵn đáp án hay cách
      giải của câu khác (ví dụ: Bài 2, Bài 3 không có câu Biết, vì lời giải các câu tính động năng, thế năng, cơ năng dùng sẵn Wđ = ½mv²,
      Wt = Ph; câu Biết của Bài 4 hỏi kcal, mã lực, mêgaoát mà không hỏi oát, vì các câu tính công suất ghi đơn vị W).
@@ -152,12 +153,12 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Phạm vi theo phân phối chương trình dạy song song ba phân môn (nguồn đa số, ghi ở Pull Request của phiên): Vật lí Bài 2–10
      (Chương I Năng lượng cơ học, Chương II Ánh sáng), Hoá học Bài 22–32 (Chương VII–IX), Sinh học Bài 36–41 (Chương XI). Tỉ lệ
      ba phân môn theo số tiết của phạm vi (khoảng 22, 25 và 15 tiết): 9 câu Vật lí, 10 câu Hoá học, 6 câu Sinh học. Câu tự soạn,
-     đối chiếu với sách in năm 2026. Hai đề cố định và 74 câu riêng của "khtn9-ck1-ngau-nhien" là kho của đề ngẫu nhiên; mỗi đề cố
-     định và 25 câu riêng đầu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 24 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js; Bài 8 và
-     Bài 9 chung chủ đề "Thấu kính", Bài 29 và Bài 30 chung chủ đề "Carbohydrate"). Dạng câu theo khung Công văn 7991: nhiều lựa
-     chọn, đúng/sai 4 ý (mỗi phần 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi phần 6 câu); không có tự luận. 6 câu có
-     hình (đường truyền tia sáng khi khúc xạ, qua lăng kính; hai lưới ô vuông có vật trước thấu kính hội tụ; công thức cấu
-     tạo; khung tổ hợp giao tử), 9 câu có hình nữa trong phần Phiên BS9-hk1-khtn-a thêm; tests/khtn9-ck1.js đọc lại hình và tính lại câu có số, có phương trình hoá học.
+     đối chiếu với sách in năm 2026. Hai đề cố định và 74 câu riêng của "khtn9-ck1-ngau-nhien" là kho của đề ngẫu nhiên; mỗi đề cố định và
+     25 câu riêng đầu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 24 chủ đề theo tên bài của sách (ma trận ở data/banks/index.js; Bài
+     8 và Bài 9 chung chủ đề "Thấu kính", Bài 29 và Bài 30 chung chủ đề "Carbohydrate"). Dạng câu theo khung Công văn 7991: nhiều lựa chọn,
+     đúng/sai 4 ý (mỗi phần 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số (mỗi phần 6 câu); không có tự luận. 6 câu có hình (đường truyền
+     tia sáng khi khúc xạ, qua lăng kính; hai lưới ô vuông có vật trước thấu kính hội tụ; công thức cấu tạo; khung tổ hợp giao tử), 9 câu có
+     hình nữa trong phần Phiên BS9-hk1-khtn-a thêm; tests/khtn9-ck1.js đọc lại hình và tính lại câu có số, có phương trình hoá học.
      Câu ở hai ô khác nhau của ma trận có thể cùng được rút vào một đề, nên đề bài, lựa chọn, lời giải không ghi sẵn đáp án hay
      cách giải của câu khác (ví dụ: câu Alkene dùng ethane, không dùng methane, vì "methane" là đáp án ở chủ đề Nguồn nhiên liệu;
      câu Protein không hỏi amino acid vì các câu dịch mã nói về chuỗi amino acid).
