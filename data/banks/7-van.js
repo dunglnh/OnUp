@@ -18,7 +18,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      tiết, đề tài, người kể, cách gieo vần, từ láy, số từ, phó từ, từ ngữ địa phương, câu nói giảm nói tránh là Biết; ý nghĩa, tác dụng
      của chi tiết, hình ảnh, cách kể, biện pháp tu từ, nghĩa của từ ngữ trong ngữ cảnh, công dụng của dấu câu là Hiểu; đánh giá nhận
      xét về văn bản, áp dụng đặc điểm thể loại, rút ra bài học, chọn cách mở rộng câu hợp mục đích là Vận dụng. Hai đề cùng các câu
-     riêng của "van7-ck1-ngau-nhien" là kho của đề ngẫu nhiên. */
+     riêng của "van7-ck1-ngau-nhien" là kho của đề ngẫu nhiên. Phiên BS6-8-hk1-van thêm 26 câu riêng cuối cho tám chủ đề của Bài 3–5
+     (mười câu một chủ đề): câu, đoạn văn, dòng thơ, tên người trong đề đều tự đặt. */
   "van7-ck1-de1": {
     note: "Ngữ văn 7 tập một, Bài 1–5: đọc hiểu truyện, thơ, tuỳ bút, tản văn; tiếng Việt; viết. Đoạn đọc lấy ngoài sách giáo khoa; câu Viết bạn tự chấm theo gợi ý.",
     passages: {
@@ -366,23 +367,23 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Ở đoạn (2), cậu bé tự kể chuyện mình nên nói ra được điều giấu trong lòng: cậu chạy đi để bà khỏi thấy mình khóc. Người kể ở đoạn (1) đứng ngoài, chỉ kể điều nhìn thấy, nghe thấy. Nơi chạy tới và lời xin lỗi có ở cả hai đoạn; thái độ của bà thì không đoạn nào nhắc tới.", lv: 2 },
       { topic: "Giai điệu đất nước", type: "mc", q: "Đọc khổ thơ (người soạn viết): «Đất nước trong hạt gạo / Thơm từ tay mẹ trồng / Đất nước trong câu hát / Bà ru bên bến sông.» Khổ thơ cho thấy người viết cảm nhận về đất nước như thế nào?",
         o: ["Đất nước ở ngay trong những điều gần gũi, thân thương", "Đất nước gắn với những trận đánh lớn của cha ông", "Đất nước giàu có nhờ trồng được nhiều lúa gạo", "Đất nước xa xôi, chỉ gặp được trong những câu hát"],
-        x: "Khổ thơ hai lần nói «Đất nước trong…»: trong hạt gạo mẹ trồng, trong câu hát bà ru. Đất nước hiện ra qua những điều bình dị, gắn với người thân yêu. Khổ thơ không kể trận đánh nào; hạt gạo «thơm từ tay mẹ trồng» gợi công sức và tình thương của mẹ, không phải để nói nước mình giàu.", lv: 2 },
-      { topic: "Màu sắc trăm miền", type: "mc", q: "Hai đoạn sau (người soạn viết) cùng nói về bánh xèo:\n(1) «Bánh xèo làm từ bột gạo pha nước cốt dừa và nghệ, nhân có tôm, thịt, giá đỗ.»\n(2) «Nghe tiếng bột xèo trong chảo là tôi nhớ ngoại. Miếng bánh giòn rụm ngoại cuốn cho năm nào, mưa nào tôi cũng thèm, cũng nhớ.»\nĐiều gì khiến đoạn (2) mang chất tản văn, còn đoạn (1) thì không?",
-        o: ["Người viết gửi vào món ăn nỗi nhớ bà ngoại", "Nguyên liệu của món ăn được nêu thật đầy đủ", "Câu chuyện có nhiều nhân vật, tình tiết gay cấn", "Cách làm món ăn được trình bày theo từng bước"],
-        x: "Đoạn (1) chỉ cung cấp thông tin: bánh làm bằng gì, nhân có gì. Đoạn (2) mượn một nét rất nhỏ (tiếng bột xèo, miếng bánh ngoại cuốn) để giãi bày nỗi nhớ: cái tôi của người viết hiện ra, lời văn như lời trò chuyện. Cả hai đoạn đều không có tình tiết gay cấn hay các bước làm bánh.", lv: 3 },
+        x: "Khổ thơ hai lần nói «Đất nước trong…»: trong hạt gạo mẹ trồng, trong câu hát bà ru. Đất nước hiện ra qua những điều bình dị, gắn với người thân yêu. Khổ thơ không kể trận đánh nào; hạt gạo «thơm từ tay mẹ trồng» gợi công sức và lòng thương con của mẹ, không phải để nói nước mình giàu.", lv: 2 },
+      { topic: "Màu sắc trăm miền", type: "mc", q: "Hai đoạn sau (người soạn viết) cùng nói về bánh xèo:\n(1) «Bánh xèo làm từ bột gạo pha nước cốt dừa và nghệ, nhân có tôm, thịt, giá đỗ.»\n(2) «Nghe tiếng bột xèo trong chảo là tôi nhớ ngoại. Hồi nhỏ, ngoại hay cuốn cho tôi miếng bánh giòn rụm; giờ cứ trời mưa là tôi lại thèm, lại nhớ.»\nĐiều gì khiến đoạn (2) mang chất tản văn, còn đoạn (1) thì không?",
+        o: ["Người viết mượn món ăn để giãi bày nỗi lòng", "Nguyên liệu của món ăn được nêu thật đầy đủ", "Lời văn đầy những hình ảnh ví von, nhân hoá", "Cách làm món ăn được trình bày theo từng bước"],
+        x: "Đoạn (1) chỉ cung cấp thông tin: bánh làm bằng gì, nhân có gì. Đoạn (2) mượn một nét rất nhỏ (tiếng bột xèo, miếng bánh ngoại cuốn) để nói nỗi nhớ của mình: cái tôi của người viết hiện ra, lời văn như lời trò chuyện. Cả hai đoạn đều không có hình ảnh so sánh, nhân hoá nào, cũng không kể các bước làm bánh.", lv: 3 },
       { topic: "Biện pháp tu từ", type: "mc", q: "Câu (người soạn viết) «Con đường đèo như dải lụa vắt ngang sườn núi.» so sánh con đường với dải lụa dựa vào điểm giống nhau nào?",
         o: ["Cùng dài, mềm mại, uốn lượn", "Cùng mỏng, nhẹ, dễ bay trong gió", "Cùng trơn bóng, dễ làm người đi trượt ngã", "Cùng quý giá, phải giữ gìn cẩn thận"],
         x: "Con đường đèo quanh co trên sườn núi, nhìn từ xa dài và mềm như một dải lụa. Nhờ điểm giống ấy, câu văn gợi được vẻ duyên dáng của con đường. Lụa còn mỏng, nhẹ, trơn, quý, nhưng con đường đèo không có những nét đó nên chúng không làm nên phép so sánh này.", lv: 2 },
-      { topic: "Biện pháp tu từ", type: "tf4", q: "Đọc hai dòng thơ (người soạn viết): «Biển ru những chiếc thuyền con / Biển ru cả mảnh trăng tròn ngủ ngoan.» Mỗi ý sau đúng hay sai?",
-        o: ["«Thuyền con» được so sánh với «mảnh trăng tròn».", "Hai chữ «Biển ru» lặp lại, gợi nhịp sóng êm đều như lời ru.", "Người viết nói giảm nói tránh ở hai chữ «ngủ ngoan».", "Các chữ «ru», «ngủ ngoan» làm biển hiện ra dữ dội, đáng sợ."],
+      { topic: "Biện pháp tu từ", type: "tf4", q: "Đọc hai dòng thơ (người soạn viết): «Biển ru những chiếc thuyền con / Biển ru cả bóng trăng tròn ngủ ngoan.» Mỗi ý sau đúng hay sai?",
+        o: ["«Thuyền con» được so sánh với «bóng trăng tròn».", "Hai chữ «Biển ru» lặp lại, gợi nhịp sóng êm đều như lời ru.", "Người viết nói giảm nói tránh ở hai chữ «ngủ ngoan».", "Các chữ «ru», «ngủ ngoan» làm biển hiện ra dữ dội, đáng sợ."],
         a: [false, true, false, false],
-        x: "Đúng: điệp ngữ «Biển ru» làm câu thơ ngân nga như tiếng sóng, như tiếng ru. Sai: «thuyền con» và «mảnh trăng tròn» chỉ được nhắc cạnh nhau, không có sự đối chiếu nào. Sai: trăng mà «ngủ ngoan» là nhân hoá, không tránh nói điều gì đau buồn. Sai: «ru», «ngủ ngoan» cho thấy biển hiền hoà, dịu dàng.", lv: 2 },
-      { topic: "Biện pháp tu từ", type: "mc", q: "Đoạn văn (người soạn viết) «Có ngày nắng, mẹ che ô chờ tôi. Có ngày mưa, mẹ khoác áo tơi chờ tôi. Có ngày giá rét, mẹ ôm chiếc khăn len chờ tôi.» dùng một kiểu câu ba lần liền. Cách viết ấy nhấn mạnh điều gì?",
-        o: ["Thời tiết nào mẹ cũng đợi con", "Mẹ chỉ đợi con đúng ba ngày", "Thời tiết ở quê thay đổi thất thường", "Con hay tan học muộn hơn các bạn"],
-        x: "Ba câu cùng một khuôn «Có ngày…, mẹ… chờ tôi», chỉ đổi thời tiết và vật mẹ mang theo: nắng, mưa hay rét, mẹ vẫn đứng đó. Đây là điệp ngữ lặp cả kiểu câu, làm nổi bật tình thương bền bỉ của mẹ. «Có ngày» không có nghĩa là đúng ba ngày; đoạn văn cũng không nói con tan học muộn.", lv: 2 },
+        x: "a) Sai: «thuyền con» và «bóng trăng tròn» chỉ được nhắc cạnh nhau, không có sự đối chiếu nào. b) Đúng: điệp ngữ «Biển ru» làm câu thơ ngân nga như tiếng sóng, như tiếng ru. c) Sai: trăng mà «ngủ ngoan» là nhân hoá, không tránh nói điều gì đau buồn. d) Sai: «ru», «ngủ ngoan» cho thấy biển hiền hoà, dịu dàng.", lv: 2 },
+      { topic: "Biện pháp tu từ", type: "mc", q: "Đoạn văn (người soạn viết) «Có ngày nắng, mẹ che ô chờ tôi. Có ngày mưa, mẹ khoác áo mưa chờ tôi. Có ngày giá rét, mẹ ôm chiếc khăn len chờ tôi.» dùng một kiểu câu ba lần liền. Cách viết ấy nhấn mạnh điều gì?",
+        o: ["Thời tiết nào mẹ cũng đợi con", "Mỗi hôm mẹ mang theo một thứ khác", "Thời tiết ở quê thay đổi thất thường", "Con hay tan học muộn hơn các bạn"],
+        x: "Thời tiết và vật mẹ mang theo thì đổi, còn «mẹ… chờ tôi» lặp lại ở cả ba câu: nắng, mưa hay rét, mẹ vẫn đứng đó. Điều được nhấn mạnh là điều lặp lại, tình thương bền bỉ của mẹ. Đoạn văn không nói con tan học muộn.", lv: 2 },
       { topic: "Biện pháp tu từ", type: "mc", q: "Câu (người soạn viết) «Nỗi nhớ nhà như con sóng nhỏ, như ngọn gió khuya, như mùi khói bếp cứ len mãi vào lòng tôi.» dùng liền ba hình ảnh để nói một nỗi nhớ. Cách viết ấy có tác dụng gì?",
-        o: ["Nỗi nhớ hiện ra nhiều vẻ, đến từ khắp nơi, không dứt", "Nỗi nhớ được đo đếm cụ thể, không còn mơ hồ nữa", "Người đọc biết người viết đang đi trên biển ban đêm", "Nỗi nhớ nhẹ dần đi qua từng hình ảnh được nêu ra"],
-        x: "Sóng, gió, mùi khói bếp là ba thứ khác nhau mà đều lặng lẽ tìm đến, khó ngăn được. Đặt liền nhau, chúng làm nỗi nhớ như ở mọi phía: thấy được, nghe được, ngửi được. Đó chỉ là hình ảnh so sánh, không cho biết người viết đang ở đâu; mấy chữ «cứ len mãi» cho thấy nỗi nhớ không hề vơi.", lv: 2 },
+        o: ["Nỗi nhớ hiện ra nhiều vẻ, nối nhau không dứt", "Nỗi nhớ nhẹ dần đi qua từng hình ảnh", "Người viết chưa chọn được hình ảnh nào vừa ý", "Người đọc biết người viết đang ở gần biển"],
+        x: "Sóng, gió, mùi khói bếp là ba thứ khác nhau mà đều lặng lẽ tìm đến, khó ngăn được. Đặt liền nhau, chúng làm nỗi nhớ lúc thì thấy, lúc thì nghe, lúc lại ngửi thấy. Mấy chữ «cứ len mãi» cho thấy nỗi nhớ không hề vơi. Sóng ở đây là hình ảnh so sánh, không cho biết người viết đang ở đâu.", lv: 2 },
       { topic: "Số từ", type: "mc", q: "Trong câu (người soạn viết) «Chú Tư chở hai bao lúa sang nhà bà Bảy.», từ nào là số từ?",
         o: ["«hai» trong «hai bao lúa»", "«Tư» trong «chú Tư»", "«Bảy» trong «bà Bảy»", "«bao» trong «bao lúa»"],
         x: "«Hai» đứng trước «bao lúa», cho biết số lượng. «Tư», «Bảy» viết hoa vì là tên gọi của hai người, ở đây không dùng để đếm hay xếp thứ tự. «Bao» là danh từ, dùng làm đơn vị đong đếm lúa.", lv: 1 },
@@ -412,7 +413,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Phó từ", type: "tf4", q: "Bốn tin nhắn (người soạn viết) về một chuyến tàu chỉ khác nhau ở phó từ: «Tàu đã chạy.», «Tàu sắp chạy.», «Tàu chưa chạy.», «Tàu lại chạy.» Mỗi ý sau đúng hay sai?",
         o: ["Nhận tin «Tàu đã chạy», bạn vẫn kịp ra ga lên tàu.", "Nhận tin «Tàu sắp chạy», bạn biết tàu rời ga từ lâu.", "Nhận tin «Tàu chưa chạy», bạn biết tàu còn ở ga.", "Nhận tin «Tàu lại chạy», bạn biết tàu chưa dừng lần nào."],
         a: [false, false, true, false],
-        x: "Đúng: «chưa» cho biết đến lúc nhắn tin tàu còn đứng yên. Sai: «đã» cho biết tàu rời ga rồi, bạn lỡ chuyến. Sai: «sắp» cho biết tàu còn đợi, một lát nữa mới đi. Sai: «lại» cho biết trước đó tàu có lúc dừng rồi mới đi tiếp.", lv: 1 },
+        x: "a) Sai: «đã» cho biết tàu rời ga rồi, bạn lỡ chuyến. b) Sai: «sắp» cho biết tàu còn đợi, một lát nữa mới đi. c) Đúng: «chưa» cho biết đến lúc nhắn tin tàu còn đứng yên. d) Sai: «lại» cho biết trước đó tàu có lúc dừng rồi mới đi tiếp.", lv: 1 },
       { topic: "Dấu câu", type: "mc", q: "Câu (người soạn viết) «Đà Lạt thành phố ngàn hoa là nơi chị tôi học đại học.» còn thiếu hai dấu gạch ngang. Đặt hai dấu ấy thế nào cho đúng?",
         o: ["Đà Lạt – thành phố ngàn hoa – là nơi chị tôi học đại học.", "Đà Lạt – thành phố ngàn hoa là nơi – chị tôi học đại học.", "Đà Lạt thành phố – ngàn hoa là nơi chị tôi – học đại học.", "Đà Lạt thành phố ngàn hoa là – nơi chị tôi – học đại học."],
         x: "Cặp dấu gạch ngang tách phần chú thích ra khỏi câu. «Thành phố ngàn hoa» nói rõ thêm về «Đà Lạt»; bỏ phần ấy đi, câu vẫn trọn vẹn: «Đà Lạt là nơi chị tôi học đại học.» Các cách đặt khác cắt rời những từ phải đi liền nhau.", lv: 2 },
@@ -420,9 +421,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Chuyến tàu Hà Nội – Vinh khởi hành lúc tám giờ tối.", "Ai cũng mến bác Tâm – người gác cổng trường.", "Tôi giữ mãi chiếc nón lá – món quà của ngoại.", "Góc sân đỏ rực hoa phượng – loài hoa của mùa thi."],
         x: "«Hà Nội – Vinh» nối hai địa danh để chỉ một tuyến đường: tàu đi từ nơi này tới nơi kia. Ở ba câu kia, phần sau dấu gạch ngang chú thích cho từ ngữ đứng trước: bác Tâm là ai, chiếc nón từ đâu mà có, hoa phượng gắn với mùa nào.", lv: 2 },
       { topic: "Dấu câu", type: "tf4", q: "Mỗi câu sau (người soạn viết) đặt dấu câu đúng hay sai?",
-        o: ["«Minh bảo “rằng mai bạn ấy về quê”.»", "«Hồ Gươm – nằm – giữa lòng Hà Nội.»", "«Cô giáo (hỏi: Hôm nay ai trực nhật?)»", "«Cả lớp hát vang bài “Lớp chúng mình đoàn kết”.»"],
+        o: ["«Minh bảo “rằng mai bạn ấy về quê”.»", "«Hồ Gươm – nằm – giữa lòng Hà Nội.»", "«Cô giáo (hỏi: Hôm nay ai trực nhật?)»", "«Cả lớp hát vang bài “Bụi phấn” tặng cô.»"],
         a: [false, false, false, true],
-        x: "Đúng: dấu ngoặc kép đánh dấu tên bài hát. Sai: «rằng mai bạn ấy về quê» là lời thuật lại, phải bỏ ngoặc kép. Sai: «nằm» là vị ngữ, không phải phần chú thích, phải bỏ hai dấu gạch ngang. Sai: câu cô hỏi là lời nói trực tiếp, cần viết: Cô giáo hỏi: “Hôm nay ai trực nhật?”.", lv: 2 },
+        x: "a) Sai: «rằng mai bạn ấy về quê» là lời thuật lại, phải bỏ ngoặc kép. b) Sai: «nằm» là vị ngữ, không phải phần chú thích, phải bỏ hai dấu gạch ngang. c) Sai: câu cô hỏi là lời nói trực tiếp, cần viết: Cô giáo hỏi: “Hôm nay ai trực nhật?”. d) Đúng: dấu ngoặc kép đánh dấu tên bài hát.", lv: 2 },
       { topic: "Dấu câu", type: "mc", q: "Một truyện có lời thoại (người soạn viết): «– Cháu ăn cơm chưa? – Bà hỏi.» Muốn đưa lời người kể lên trước và viết liền trên một dòng, cách nào đúng?",
         o: ["Bà hỏi: “Cháu ăn cơm chưa?”", "“Bà hỏi: Cháu ăn cơm chưa?”", "Bà hỏi: Cháu “ăn cơm” chưa?", "“Bà hỏi”: – Cháu ăn cơm chưa?"],
         x: "Hai dấu gạch ngang ở câu gốc đánh dấu lời của bà và tách nó với lời người kể («Bà hỏi»). Khi đổi chỗ, lời người kể nằm ngoài; lời của bà giữ nguyên, đặt trọn trong dấu ngoặc kép, sau dấu hai chấm.", lv: 2 },
@@ -437,7 +438,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Từ ngữ địa phương", type: "mc", q: "Nghĩa viết đơn xin phép nghỉ học. Câu nào trong đơn cần sửa vì có từ ngữ địa phương?",
         o: ["Hổm rày em bị sốt nên không đến lớp được.", "Kính mong cô cho em nghỉ học hai buổi.", "Em hứa sẽ chép bài và làm bài đầy đủ.", "Em xin chân thành cảm ơn cô."],
         x: "«Hổm rày» quen dùng ở miền Nam, nghĩa là mấy hôm nay. Đơn từ là văn bản hành chính, cần dùng từ ngữ toàn dân để ai đọc cũng hiểu: «Mấy hôm nay em bị sốt…». Trò chuyện với người cùng quê thì nói «hổm rày» vẫn rất tự nhiên.", lv: 1 },
-      { topic: "Từ ngữ địa phương", type: "mc", q: "Trong câu (người soạn viết) «Bầm ơi, con đi học đây!», từ ngữ địa phương «bầm», quen dùng ở một số nơi vùng trung du Bắc Bộ, chỉ ai?",
+      { topic: "Từ ngữ địa phương", type: "mc", q: "Trong câu (người soạn viết) «Bầm tôi gánh mạ ra đồng từ sớm.», từ ngữ địa phương «bầm», quen dùng ở một số nơi vùng trung du Bắc Bộ, chỉ ai?",
         o: ["mẹ của người nói", "bà của người nói", "chị của người nói", "cô giáo của người nói"],
         x: "«Bầm» là tiếng gọi mẹ ở một số nơi vùng trung du Bắc Bộ, như Phú Thọ. Nhiều nơi ở đồng bằng Bắc Bộ lại gọi mẹ là «u», là «bu».", lv: 1 }
     ]

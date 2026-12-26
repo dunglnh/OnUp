@@ -252,7 +252,8 @@ window.ONTAP_SEED_BANKS = [
       "Tập hợp các số tự nhiên": [1, 1, 1], "Lũy thừa, thứ tự thực hiện phép tính": [1, 1, 1], "Tính chia hết, số nguyên tố": [1, 0, 1],
       "ƯCLN và BCNN": [1, 1, 1], "Số nguyên": [1, 1, 1], "Nhân, chia số nguyên": [1, 1, 1], "Hình phẳng": [1, 0, 0], "Chu vi, diện tích": [1, 1, 1],
       "Tính đối xứng": [1, 1, 0], "Toán thực tế, suy luận": [0, 1, 1] } } },
-  /* Ngân hàng Ngữ văn 6 cuối kì I (Phiên N4b): kho câu = 33 câu riêng trong file (5 đoạn đọc, 5 câu Viết) + 50 câu của 2 đề cố
+  /* Ngân hàng Ngữ văn 6 cuối kì I (Phiên N4b): kho câu = 42 câu riêng trong file (5 đoạn đọc, 5 câu Viết; Phiên BS6-8-hk1-van thêm
+     9 câu cuối để ba chủ đề của Bài 4, 5 có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố
      định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%): năm bài đọc (Bài 1–5)
      mỗi bài một câu mỗi mức (câu của đoạn đọc tự viết cùng thể loại và câu của đề cố định), 9 câu Tiếng Việt (nhận ra biện pháp
      tu từ 3 câu; từ đơn và từ phức 2; dấu câu, nghĩa của từ, cụm từ, từ đồng âm và từ đa nghĩa mỗi chủ đề 1), 1 câu Viết đoạn văn
@@ -2393,7 +2394,9 @@ window.ONTAP_SEED_BANKS = [
       "Hai đường thẳng song song và dấu hiệu nhận biết": [1, 1, 1], "Tiên đề Euclid. Tính chất của hai đường thẳng song song": [1, 1, 1],
       "Định lí và chứng minh định lí": [1, 0, 1] } } },
   /* Ngữ văn 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–5; Phiên N7-ck1-van). Khối 7 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu riêng trong file (5 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
+     hiện với gia đình. Kho câu = 76 câu riêng trong file (5 đoạn đọc, 4 câu Viết; Phiên BS6-8-hk1-van thêm 26 câu cuối để tám chủ đề
+     của Bài 3–5 có 10 câu cho đề “Ôn chủ đề”; ba chủ đề đọc hiểu Bài 3, 4, 5 mỗi chủ đề nhận một câu lẻ, chỉ rút khi đã làm hết các
+     đoạn của chủ đề) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
      [1, 1, 1] (đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 9 câu Tiếng Việt theo chín chủ đề
      gom từ các mục Thực hành tiếng Việt Bài 1–5 (Biết 5, Hiểu 3, Vận dụng 1: mở rộng thành phần câu); 1 câu Viết tự chấm. Hai đề cố
@@ -2755,7 +2758,9 @@ window.ONTAP_SEED_BANKS = [
       "Đường trung bình của tam giác": [0, 1, 0], "Tính chất đường phân giác của tam giác": [0, 0, 1], "Thu thập và phân loại dữ liệu": [1, 0, 0],
       "Biểu diễn dữ liệu bằng bảng, biểu đồ": [0, 1, 0], "Phân tích số liệu thống kê dựa vào biểu đồ": [0, 0, 1] } } },
   /* Ngữ văn 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 8 tập một, Bài 1–5; Phiên N8-ck1-van). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu riêng trong file (5 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
+     hiện với gia đình. Kho câu = 75 câu riêng trong file (5 đoạn đọc, 4 câu Viết; Phiên BS6-8-hk1-van thêm 25 câu cuối để tám chủ đề
+     của Bài 3–5 có 10 câu cho đề “Ôn chủ đề”; ba chủ đề đọc hiểu Bài 3, 4, 5 mỗi chủ đề nhận một câu lẻ, chỉ rút khi đã làm hết các
+     đoạn của chủ đề) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
      [1, 1, 1] (đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 9 câu Tiếng Việt theo chín chủ đề
      gom từ các mục Thực hành tiếng Việt Bài 1–5 (Biết 5, Hiểu 3, Vận dụng 1: chọn từ ngữ hợp sắc thái); 1 câu Viết tự chấm. Hai đề cố

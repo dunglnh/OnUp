@@ -11,7 +11,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Mức độ lv ghi ở Phiên N4b (nội dung, chủ đề giữ nguyên); hai đề cùng các câu riêng của "van6-ck1-ngau-nhien" bên dưới
      là kho của đề ngẫu nhiên. Cách xếp mức: nhớ tác giả, thể loại, khái niệm, nhận ra từ láy, cụm từ, biện pháp tu từ (đề bài
      đã chỉ ra dấu hiệu) là Biết; nghĩa của từ, công dụng dấu câu, từ đồng âm và từ đa nghĩa, ngôi kể và thể thơ của một đoạn
-     chưa học, ý nghĩa của chi tiết là Hiểu; đếm từ trong câu, tìm vần trong hai dòng lục bát chưa học là Vận dụng. */
+     chưa học, ý nghĩa của chi tiết là Hiểu; đếm từ trong câu, tìm vần trong hai dòng lục bát chưa học là Vận dụng.
+     Phiên BS6-8-hk1-van thêm 9 câu riêng cuối cho ba chủ đề của Bài 4, 5: câu, mẩu chuyện, dòng thơ trong đề đều tự đặt. */
   "van6-ck1-de1": {
     note: "Phần đọc hiểu và tiếng Việt của học kì I (Bài 1–5), sách Kết nối tri thức. Đề thật còn có phần viết bài văn.",
     questions: [
