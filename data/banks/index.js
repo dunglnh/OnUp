@@ -272,8 +272,9 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [2, 0, 0], "Unit 1 · My New School": [1, 1, 1], "Unit 2 · My House": [2, 1, 1], "Unit 3 · My Friends": [1, 2, 1],
       "Unit 4 · My Neighbourhood": [1, 1, 1], "Unit 5 · Natural Wonders of Viet Nam": [1, 1, 1], "Unit 6 · Our Tet Holiday": [1, 1, 1],
       "Reading": [1, 1, 1] } } },
-  /* Ngân hàng KHTN 6 cuối kì I (Phiên N5): kho câu = 26 câu riêng trong file + 50 câu của 2 đề cố định ở trên, câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): đủ 11 chủ
+  /* Ngân hàng KHTN 6 cuối kì I (Phiên N5): kho câu = 34 câu riêng trong file (26 câu đầu; 8 câu của Phiên BS6-7-hk1-khtn cho hai chủ đề
+     Tế bào, Từ tế bào đến cơ thể, để chủ đề nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định ở trên, câu
+     nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): đủ 11 chủ
      đề như đề 1, mỗi chủ đề 1–3 câu; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. */
   { id: "khtn6-ck1-ngau-nhien", title: "KHTN 6 · Cuối kì I · Đề ngẫu nhiên", grade: 6, subject: "KHTN", minutes: 45, n: 25, file: "6-khtn.js",
     pool: { from: ["khtn6-ck1-de1", "khtn6-ck1-de2"], matrix: {
@@ -2485,9 +2486,10 @@ window.ONTAP_SEED_BANKS = [
   /* KHTN 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck1-khtn). Khối 7 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi mặc định PO chọn theo đề học kì 1 của Loigiaihay, đối chiếu đề cương học kì 1 của Loigiaihay, VietJack
      (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Bài 1 2 câu, Chương I, II (Bài 2–7) 10 câu, Chương III–V (Bài 8–17) 13 câu; trường dạy song song ba phân môn thì xem đề cương của
-     trường (note của đề có ghi). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+     trường (note của đề có ghi). Kho câu = 64 câu riêng trong file (25 câu đầu; 39 câu của Phiên BS6-7-hk1-khtn cho sáu chủ đề Bài 12–17,
+     để chủ đề nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7 câu trên 17 chủ đề theo tên bài của sách (Bài 11 ghi gọn), ô nào cũng rút 1 câu. Hai đề cố định và 25
-     câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu tự luận. */
+     câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn7-ck1-de1", title: "KHTN 7 · Cuối kì I · Đề 1", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
   { id: "khtn7-ck1-de2", title: "KHTN 7 · Cuối kì I · Đề 2", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js" },
   { id: "khtn7-ck1-ngau-nhien", title: "KHTN 7 · Cuối kì I · Đề ngẫu nhiên", grade: 7, subject: "KHTN", minutes: 45, n: 25, file: "7-khtn.js",
@@ -3986,8 +3988,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Giới thiệu về Khoa học tự nhiên", 12, "gk1 ck1"], ["An toàn trong phòng thực hành", 15, "gk1 ck1"],
     ["Kính lúp, kính hiển vi", 13, "gk1 ck1"], ["Đo chiều dài, khối lượng, thời gian", 22, "gk1 ck1"], ["Đo nhiệt độ", 16, "gk1 ck1"],
     ["Chất và sự chuyển thể", 19, "gk1 ck1"], ["Oxygen và không khí", 15, "gk1 ck1"],
-    ["Vật liệu, nhiên liệu, lương thực – thực phẩm", 15, "gk1 ck1"], ["Hỗn hợp và tách chất", 14, "gk1 ck1"], ["Tế bào", 9, "ck1"],
-    ["Từ tế bào đến cơ thể", 3, "ck1"], ["Phân loại sinh vật", 10, "gk2"], ["Khoá lưỡng phân", 10, "gk2"], ["Vi khuẩn", 10, "gk2"],
+    ["Vật liệu, nhiên liệu, lương thực – thực phẩm", 15, "gk1 ck1"], ["Hỗn hợp và tách chất", 14, "gk1 ck1"], ["Tế bào", 10, "ck1"],
+    ["Từ tế bào đến cơ thể", 10, "ck1"], ["Phân loại sinh vật", 10, "gk2"], ["Khoá lưỡng phân", 10, "gk2"], ["Vi khuẩn", 10, "gk2"],
     ["Virus", 10, "gk2"], ["Nguyên sinh vật", 10, "gk2"], ["Nấm", 10, "gk2"], ["Thực vật", 15, "gk2 ck2"], ["Động vật", 18, "gk2 ck2"],
     ["Đa dạng sinh học", 10, "gk2 ck2"], ["Tìm hiểu sinh vật ngoài thiên nhiên", 10, "gk2"], ["Lực và biểu diễn lực", 10, "ck2"],
     ["Biến dạng của lò xo", 10, "ck2"], ["Trọng lượng, lực hấp dẫn", 10, "ck2"], ["Lực ma sát, lực cản của nước", 10, "ck2"],
@@ -4071,10 +4073,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Sơ lược về bảng tuần hoàn các nguyên tố hoá học", 12, "gk1 ck1"], ["Phân tử – Đơn chất – Hợp chất", 12, "gk1 ck1"],
     ["Giới thiệu về liên kết hoá học", 10, "gk1 ck1"], ["Hoá trị và công thức hoá học", 12, "gk1 ck1"], ["Tốc độ chuyển động", 14, "gk1 ck1"],
     ["Đo tốc độ", 10, "gk1 ck1"], ["Đồ thị quãng đường – thời gian", 14, "gk1 ck1"],
-    ["Ảnh hưởng của tốc độ trong an toàn giao thông", 10, "gk1 ck1"], ["Sóng âm", 3, "ck1"], ["Độ to và độ cao của âm", 6, "ck1"],
-    ["Phản xạ âm, chống ô nhiễm tiếng ồn", 3, "ck1"], ["Năng lượng ánh sáng. Tia sáng, vùng tối", 3, "ck1"], ["Sự phản xạ ánh sáng", 3, "ck1"],
-    ["Ảnh của vật qua gương phẳng", 3, "ck1"], ["Nam châm", 12, "gk2 ck2"], ["Từ trường. Chế tạo nam châm điện đơn giản", 14, "gk2 ck2"],
-    ["Khái quát về trao đổi chất và chuyển hoá năng lượng", 10, "gk2"],
+    ["Ảnh hưởng của tốc độ trong an toàn giao thông", 10, "gk1 ck1"], ["Sóng âm", 10, "ck1"], ["Độ to và độ cao của âm", 10, "ck1"],
+    ["Phản xạ âm, chống ô nhiễm tiếng ồn", 10, "ck1"], ["Năng lượng ánh sáng. Tia sáng, vùng tối", 10, "ck1"],
+    ["Sự phản xạ ánh sáng", 10, "ck1"], ["Ảnh của vật qua gương phẳng", 10, "ck1"], ["Nam châm", 12, "gk2 ck2"],
+    ["Từ trường. Chế tạo nam châm điện đơn giản", 14, "gk2 ck2"], ["Khái quát về trao đổi chất và chuyển hoá năng lượng", 10, "gk2"],
     ["Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp", 12, "gk2 ck2"],
     ["Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào", 12, "gk2 ck2"], ["Trao đổi khí ở sinh vật", 13, "gk2 ck2"],
     ["Vai trò của nước và chất dinh dưỡng đối với sinh vật", 10, "gk2"],

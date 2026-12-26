@@ -24,6 +24,13 @@
 // (không chuỗi 8 từ nào trùng), so số liệu của từng câu với từng trang KHTN 7 (không trang nào có từ ba số hiếm của một câu), so với câu
 // của mọi kho khác (không chuỗi 8 từ nào trùng). DA_XEM ghi cả dòng dò lộ của tests/soat-nhap.js đã xem tay. Mô tả script: tests/README.md,
 // mục 3, “Lớp 7”.
+// Phiên BS6-7-hk1-khtn thêm 39 câu riêng sau 25 câu riêng cũ cho sáu chủ đề Bài 12–17 (bảng THEM), để chủ đề nào của ma trận cũng có 10 câu
+// chấm tự động cho đề “Ôn chủ đề”: câu thêm đúng ô ở THEM, ở ô có rút câu, chủ đề thêm từ 4 câu có từ hai dạng câu, kiểu Đ/S khác nhau và khác
+// câu cùng chủ đề. Tính lại thêm: chuyển động nào là dao động, số dao động từ tần số, vật phản xạ âm tốt hay kém theo bề mặt, ánh sáng chuyển
+// hoá thành điện năng hay nhiệt, góc giữa tia tới và tia phản xạ khi đổi góc tới, khoảng cách vật – ảnh khi vật đi lại gần gương, vật ở sau người
+// soi gương. Hình đọc lại thêm: con lắc (docConLac), biên độ trên màn hình dao động kí (docBienDo), đường truyền của âm (docDuongAm), vùng tối
+// trên sàn (docVungToi), bốn góc ở điểm tới (docBonGoc), gương nghiêng (docGuongNghieng), đồng hồ trong gương (docDongHo), điểm và gương trên
+// lưới ô vuông (docLuoi: ảnh qua gương chéo, chỗ đứng nhìn thấy ảnh, điểm tới của tia phản xạ đi qua một điểm).
 // Chạy: node tests/khtn7-ck1.js → in MATH OK. DO_LO=1 in đáp án bằng chữ có ở câu khác; DO_SACH=1 in chuỗi 6 từ trùng sách và các trang
 // có số liệu chung; DO_KHO=1 in chuỗi 6 từ trùng kho khác, câu gần trùng kho KHTN 6 (để người làm xem).
 "use strict";
@@ -44,8 +51,13 @@ assert.deepEqual(BANKS.filter((b) => /^khtn7-ck1-/.test(b.id)).map((b) => b.id).
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.own), cauCua = (id) => kho.filter((q) => q.src === id);
 [S.de1, S.de2].forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
 assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câu riêng + câu của hai đề cố định");
-assert.equal(mine.length, pool.n, "câu riêng chia đúng ma trận nên có đúng n câu");
 const sum = (a) => a.reduce((s, v) => s + v, 0);
+// 25 câu riêng đầu (Phiên N7-ck1-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS6-7-hk1-khtn thêm để mỗi chủ đề có từ 10 câu chấm tự
+// động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = { "Sóng âm|1": 7, "Độ to và độ cao của âm|1": 2, "Độ to và độ cao của âm|2": 2, "Phản xạ âm, chống ô nhiễm tiếng ồn|1": 7,
+  "Năng lượng ánh sáng. Tia sáng, vùng tối|1": 7, "Sự phản xạ ánh sáng|2": 7, "Ảnh của vật qua gương phẳng|3": 7 };
+const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n), laMoi = new Set(moi), phanCua = (id) => (id === S.own ? cu : cauCua(id));
+assert.equal(mine.length, pool.n + sum(Object.values(THEM)), "câu riêng = 25 câu chia đúng ma trận + câu thêm ghi ở THEM");
 
 /* ---------- số ---------- */
 const val = (s) => +String(s).replace(/\s/g, "").replace(/−/g, "-").replace(",", "."); // "1 200" → 1200, "4,5" → 4.5
@@ -253,6 +265,124 @@ const docChum = (svg) => {
     return { so: so[0].t, loai: Math.abs(w1 - w0) < 0.5 ? "song song" : w1 < w0 ? "hội tụ" : "phân kì" };
   });
 };
+/* ----- hình của các câu Phiên BS6-7-hk1-khtn thêm ----- */
+/* Con lắc: ba vị trí của sợi dây (ink 1.5) cùng buộc ở điểm K trên giá treo nằm ngang (ink 3), đầu dưới mỗi dây là một quả nặng (hình tròn), chữ ở
+   cạnh. Vị trí cân bằng là vị trí ngay dưới điểm treo; hai vị trí kia lệch đều hai bên. */
+const docConLac = (svg) => {
+  const L = tags(svg, "line"), T = texts(svg), gia = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "3"), day = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "1.5").map(ends);
+  assert.ok(gia.length === 1 && gia[0].y1 === gia[0].y2 && day.length === 3, "một giá treo nằm ngang, ba vị trí của dây");
+  const K = day[0][0], qua = tags(svg, "circle").map((c) => [num(c, "cx"), num(c, "cy")]);
+  assert.ok(day.every(([a, b]) => same(a, K) && close(dist(a, b), dist(...day[0]), 0.2) && qua.some((q) => same(q, b, 0.1))) && close(K[1], num(gia[0], "y1")), "ba dây dài bằng nhau, cùng buộc ở K, đầu dưới có quả nặng");
+  const vt = day.map(([, b]) => ({ ten: ganNhat(T, b, /^[A-Z]$/), goc: Math.atan2(b[0] - K[0], b[1] - K[1]) / RAD })), duoi = vt.filter((v) => close(v.goc, 0, 0.1)), lech = vt.filter((v) => !duoi.includes(v));
+  assert.equal(new Set(vt.map((v) => v.ten)).size, 3, "ba vị trí ba tên");
+  assert.ok(duoi.length === 1 && close(lech[0].goc, -lech[1].goc, 0.2) && Math.abs(lech[0].goc) > 20, "một vị trí ngay dưới điểm treo, hai vị trí lệch đều hai bên");
+  return { canBang: duoi[0].ten, treo: ganNhat(T, K, /^[A-Z]$/), lech: lech.map((v) => v.ten).sort() };
+};
+/* Biên độ trên màn hình dao động kí: đường xy (muted 1.5) nằm ngang, đường biểu diễn (polyline acc), các khoảng là đoạn hai đầu mũi tên (bad 2) ghi
+   số. Trả về nghĩa của từng khoảng: đường xy – đỉnh (biên độ), đáy – đỉnh, hai đỉnh liền nhau. */
+const docBienDo = (svg) => {
+  const L = tags(svg, "line"), T = texts(svg), xy = L.filter((l) => l.stroke === "muted" && l["stroke-width"] === "1.5" && l.y1 === l.y2), P = tags(svg, "polyline").map((l) => pts(l.points));
+  assert.ok(xy.length === 1 && P.length === 1 && T.some((t) => t.t === "x") && T.some((t) => t.t === "y"), "một đường xy có ghi tên, một đường biểu diễn");
+  const y0 = num(xy[0], "y1"), p = P[0], tren = Math.min(...p.map((q) => q[1])), duoi = Math.max(...p.map((q) => q[1]));
+  assert.ok(close(y0 - tren, duoi - y0, 0.6), "đường biểu diễn cao thấp đều hai bên đường xy");
+  const dinh = p.filter((q, i) => i && i + 1 < p.length && q[1] <= p[i - 1][1] && q[1] < p[i + 1][1] && y0 - q[1] > 0.9 * (y0 - tren)).map((q) => q[0]);
+  const khoang = L.filter((l) => l.stroke === "bad" && l["stroke-width"] === "2").map(ends), dau = tags(svg, "polygon").filter((q) => q.fill === "bad").map((q) => pts(q.points));
+  assert.equal(dau.length, 2 * khoang.length, "mỗi khoảng hai đầu mũi tên");
+  const loai = ([a, b]) => { const [t, d] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])], [l, r] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
+    if (close(l, r)) return close(t, tren, 0.6) && close(d, y0, 0.6) ? "đường xy – đỉnh" : close(t, tren, 0.6) && close(d, duoi, 0.6) ? "đáy – đỉnh" : "?";
+    return close(t, d) && dinh.some((x, i) => i && close(dinh[i - 1], l, 3) && close(x, r, 3)) ? "hai đỉnh" : "?"; };
+  const out = {}; khoang.forEach(([a, b]) => { assert.ok(dau.some((q) => same(q[0], a, 0.2) && chiTheo(q, b, a)) && dau.some((q) => same(q[0], b, 0.2) && chiTheo(q, a, b)), "mũi tên ở hai đầu khoảng"); out[ganNhat(T, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], /^\d$/)] = loai([a, b]); });
+  assert.equal(Object.keys(out).length, khoang.length, "mỗi khoảng một số"); return out;
+};
+// khoảng cách từ điểm p tới đoạn thẳng ab
+const cachDoan = (p, a, b) => { const u = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2))); return dist(p, [a[0] + t * u[0], a[1] + t * u[1]]); };
+/* Đường truyền của âm: tường nằm ngang (ink 3), loa ở bên trái, tai là hình tròn r = 12; mỗi đường là polyline acc 2.5 bắt đầu từ loa, mỗi đoạn một
+   mũi tên, số ghi cạnh đường. Trả về đường nào gặp tường, đường nào tới tai (đường gặp tường rồi tới tai phải đúng định luật phản xạ). */
+const docDuongAm = (svg) => {
+  const T = texts(svg), W = tags(svg, "line").filter((l) => l.stroke === "ink" && l["stroke-width"] === "3"), tai = tags(svg, "circle").filter((c) => num(c, "r") === 12), dau = tags(svg, "polygon").filter((p) => p.fill === "acc").map((p) => pts(p.points));
+  assert.ok(W.length === 1 && W[0].y1 === W[0].y2 && tai.length === 1, "một bức tường, một người nghe");
+  const yT = num(W[0], "y1"), O = [num(tai[0], "cx"), num(tai[0], "cy")], D = tags(svg, "polyline").filter((p) => p.stroke === "acc" && p["stroke-width"] === "2.5").map((p) => pts(p.points));
+  assert.ok(D.length === 3 && D.every((d) => same(d[0], D[0][0])), "ba đường cùng đi từ loa");
+  assert.equal(dau.length, sum(D.map((d) => d.length - 1)), "mỗi đoạn một mũi tên");
+  D.forEach((d) => d.slice(1).forEach((b, i) => assert.ok(dau.some((m) => chiTheo(m, d[i], b) && cachDoan(m[0], d[i], b) < 1), "mũi tên chỉ chiều truyền")));
+  const out = {}; D.forEach((d) => {
+    const so = T.filter((t) => /^\d$/.test(t.t)).filter((t) => { const c = tamChu(t), k = (e) => Math.min(...e.slice(1).map((b, i) => cachDoan(c, e[i], b))); return D.every((e) => e === d || k(d) < k(e)); });
+    assert.equal(so.length, 1, "mỗi đường một số ghi cạnh đường"); const giua = d.slice(1, -1), cuoi = d[d.length - 1];
+    if (giua.length) { assert.ok(giua.length === 1 && close(giua[0][1], yT, 0.1), "đường gãy ở mặt tường"); assert.ok(close(gocVoi(huong(d[0], giua[0]), [0, 1]), gocVoi(huong(giua[0], cuoi), [0, 1]), 0.3), "dội lại đúng định luật phản xạ"); }
+    out[so[0].t] = { doi: giua.length === 1, toiTai: dist(cuoi, O) <= 13, toiTuong: close(cuoi[1], yT, 0.1) }; });
+  assert.equal(Object.keys(out).length, 3, "ba số khác nhau"); return out;
+};
+/* Vùng tối: đèn nhỏ S (hình tròn sun), tấm bìa nằm ngang (ink 6), sàn (ink 3), hai tia (bad) từ S sát hai mép bìa tới sàn, các điểm trên sàn (chấm ink)
+   có chữ ở dưới. Tính vùng sàn bị bìa che. */
+const docVungToi = (svg) => {
+  const L = tags(svg, "line"), T = texts(svg), C = tags(svg, "circle"), den = C.filter((c) => c.fill === "sun"), bia = L.filter((l) => l["stroke-width"] === "6"), san = L.filter((l) => l["stroke-width"] === "3"), tia = L.filter((l) => l.stroke === "bad").map(ends);
+  assert.ok(den.length === 1 && bia.length === 1 && san.length === 1 && bia[0].y1 === bia[0].y2 && san[0].y1 === san[0].y2 && tia.length === 2, "một đèn, một tấm bìa, một sàn, hai tia");
+  const O = [num(den[0], "cx"), num(den[0], "cy")], yB = num(bia[0], "y1"), yS = num(san[0], "y1"), mep = [num(bia[0], "x1"), num(bia[0], "x2")].sort((a, b) => a - b), bong = mep.map((x) => O[0] + ((x - O[0]) * (yS - O[1])) / (yB - O[1]));
+  assert.ok(O[1] < yB && yB < yS, "đèn ở trên, sàn ở dưới"); assert.equal(ganNhat(T, O, /^[A-Z]$/), "S");
+  const dau = tags(svg, "polygon").filter((p) => p.fill === "bad").map((p) => pts(p.points)); assert.equal(dau.length, 2, "mỗi tia một mũi tên");
+  const chan = tia.map(([a, b]) => { assert.ok(same(a, O, 0.1) && close(b[1], yS, 0.1) && dau.some((d) => chiTheo(d, a, b) && cachDoan(d[0], a, b) < 1), "tia đi từ S tới sàn"); return b[0]; }).sort((a, b) => a - b); chan.forEach((x, i) => assert.ok(close(x, bong[i], 0.3), "tia đi sát mép tấm bìa"));
+  const diem = C.filter((c) => c.fill === "ink").map((c) => ({ ten: ganNhat(T, [num(c, "cx"), num(c, "cy") + 14], /^[A-Z]$/), x: num(c, "cx"), y: num(c, "cy") }));
+  assert.ok(diem.every((d) => close(d.y, yS) && bong.every((b) => Math.abs(b - d.x) > 12)) && new Set(diem.map((d) => d.ten)).size === diem.length, "các điểm nằm trên sàn, xa mép vùng tối, tên khác nhau");
+  return { toi: diem.filter((d) => d.x > bong[0] && d.x < bong[1]).map((d) => d.ten), sang: diem.filter((d) => d.x < bong[0] || d.x > bong[1]).map((d) => d.ten), duoiBia: diem.filter((d) => d.x > mep[0] && d.x < mep[1]).map((d) => d.ten) };
+};
+/* Bốn góc ở điểm tới: như docPhanXa nhưng mỗi cung ghi một số thứ tự. Trả về nghĩa của từng số: góc tới, góc phản xạ, góc với mặt gương. */
+const docBonGoc = (svg) => {
+  const L = tags(svg, "line"), T = texts(svg), G = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "3"), phap = L.filter((l) => l["stroke-dasharray"]), tia = L.filter((l) => l.stroke === "bad").map(ends);
+  assert.ok(G.length === 1 && G[0].y1 === G[0].y2 && phap.length === 1 && phap[0].x1 === phap[0].x2, "gương nằm ngang, pháp tuyến thẳng đứng");
+  const I = [num(phap[0], "x1"), num(G[0], "y1")], den = tia.filter(([, b]) => same(b, I)), di = tia.filter(([a]) => same(a, I)), dau = tags(svg, "polygon").filter((p) => p.fill === "bad").map((p) => pts(p.points));
+  assert.ok(den.length === 1 && di.length === 1 && tia.length === 2 && dau.length === 2 && tia.every(([a, b]) => dau.some((d) => chiTheo(d, a, b))), "một tia tới, một tia phản xạ, mũi tên đúng chiều");
+  const S = den[0][0], R = di[0][1], goc = (p) => Math.atan2(I[1] - p[1], p[0] - I[0]) / RAD;
+  assert.deepEqual([ganNhat(T, S, /^[A-Z]$/), ganNhat(T, R, /^[A-Z]$/), ganNhat(T, [I[0], num(phap[0], "y1")], /^[A-Z]$/)], ["S", "R", "N"], "chữ S, R, N");
+  assert.ok(close(goc(S) - 90, 90 - goc(R), 0.1), "góc phản xạ bằng góc tới");
+  const moc = [[0, "gương"], [goc(R), "R"], [90, "N"], [goc(S), "S"], [180, "gương"]], out = {};
+  [...svg.matchAll(/<path [^>]*d="M ([\d.]+) ([\d.]+) A ([\d.]+) [\d.]+ 0 0 0 ([\d.]+) ([\d.]+)"/g)].forEach((m) => { const r = +m[3], u = [+m[1], +m[2]], v = [+m[4], +m[5]]; assert.ok(close(dist(u, I), r, 0.2) && close(dist(v, I), r, 0.2), "cung có tâm I");
+    const ten = [u, v].map((p) => { const k = moc.find(([g]) => close(g, goc(p), 0.6)); assert.ok(k, "đầu cung nằm trên tia, pháp tuyến hay gương"); return k; }), g = (ten[0][0] + ten[1][0]) / 2;
+    const so = T.filter((t) => /^\d$/.test(t.t)).filter((t) => { const c = tamChu(t); return Math.abs(goc(c) - g) < (ten[1][0] - ten[0][0]) / 3 && dist(c, I) > r + 4 && dist(c, I) < r + 26; });
+    assert.equal(so.length, 1, "số ghi trong góc, gần cung"); const cap = [ten[0][1], ten[1][1]].join(); out[so[0].t] = { "R,N": "góc phản xạ", "N,S": "góc tới" }[cap] || "góc với mặt gương"; });
+  assert.equal(Object.keys(out).length, 4, "bốn góc, bốn số"); return out;
+};
+/* Gương nghiêng: gương (ink 3) hợp với mặt đất (muted 2, nằm ngang) góc ghi trong hình, vạch chéo ở mặt sau; tia tới (bad) dừng trên gương; quả đồi có
+   căn hầm đào ngang là đa giác tô sun-soft (đỉnh ngoài cùng bên trái là mép nóc hầm ở cửa, đáy chạm mặt đất ở vách trong). Tính hướng tia phản xạ
+   (trục y hướng xuống) và xem tia đó có đi qua cửa hầm, tới vách trong không. */
+const docGuongNghieng = (svg) => {
+  const L = tags(svg, "line"), T = texts(svg), G = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "3").map(ends), dat = L.filter((l) => l.stroke === "muted" && l["stroke-width"] === "2"), tia = L.filter((l) => l.stroke === "bad").map(ends), vach = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === "1").map(ends), noc = tags(svg, "polygon").filter((p) => p.fill === "sun-soft").map((p) => pts(p.points)), dau = tags(svg, "polygon").filter((p) => p.fill === "bad").map((p) => pts(p.points));
+  assert.ok(G.length === 1 && dat.length === 1 && dat[0].y1 === dat[0].y2 && tia.length === 1 && noc.length === 1 && dau.length === 1 && vach.length >= 5, "một gương, mặt đất, một tia, một quả đồi có hầm");
+  const [[A, B]] = G, [[P, I]] = tia, g = huong(A, B), d = huong(P, I); assert.ok(chiTheo(dau[0], P, I) && Math.abs(cheo(g, [I[0] - A[0], I[1] - A[1]])) < 0.3, "tia tới dừng trên gương");
+  let n = [-g[1], g[0]]; const sau = Math.sign(sum(vach.map(([, q]) => (q[0] - A[0]) * n[0] + (q[1] - A[1]) * n[1]))); if (sau > 0) n = [-n[0], -n[1]]; // pháp tuyến hướng ra mặt trước (phía không có vạch chéo)
+  const dn = d[0] * n[0] + d[1] * n[1]; assert.ok(dn < 0, "tia tới chiếu vào mặt trước của gương");
+  const nghieng = tron(gocVoi(g, [1, 0]), 1), ghi = T.filter((t) => /^\d+°$/.test(t.t)); assert.ok(ghi.length === 1 && val(ghi[0].t.replace("°", "")) === nghieng, "góc nghiêng ghi trong hình đúng với hình");
+  assert.deepEqual([ganNhat(T, P, /^[A-Z]$/), ganNhat(T, I, /^[A-Z]$/)], ["S", "I"]);
+  const r = [d[0] - 2 * dn * n[0], d[1] - 2 * dn * n[1]].map((x) => tron(x, 6)), yD = num(dat[0], "y1"), cua = noc[0].reduce((a, q) => (q[0] < a[0] ? q : a)), vachTrong = Math.min(...noc[0].filter((q) => close(q[1], yD, 0.1)).map((q) => q[0]));
+  assert.ok(vachTrong > cua[0] + 40 && cua[1] < yD - 40 && noc[0].some((q) => close(q[0], vachTrong) && close(q[1], cua[1])), "căn hầm có nóc nằm ngang, vách trong thẳng đứng");
+  const yTai = (x) => I[1] + ((x - I[0]) * r[1]) / (r[0] || 1e-9), trong = (y) => y > cua[1] + 5 && y < yD - 5;
+  return { nghieng, i: tron(Math.acos(-dn) / RAD, 4), d: d.map((x) => tron(x, 6)), r, vaoHam: r[0] > 0 && trong(yTai(cua[0])) && trong(yTai(vachTrong)) };
+};
+/* Đồng hồ nhìn trong gương: mặt tròn 12 vạch, không số; kim giờ (ink 6, ngắn), kim phút (acc 3.5, dài) xuất phát từ tâm. Trả về giờ đọc thẳng trên
+   hình và giờ thật (lật qua đường thẳng đứng đi qua tâm). */
+const docDongHo = (svg) => {
+  const mat = tags(svg, "circle").filter((c) => c.fill === "bg"), L = tags(svg, "line"); assert.ok(mat.length === 1 && !texts(svg).length, "một mặt đồng hồ, không ghi số");
+  const O = [num(mat[0], "cx"), num(mat[0], "cy")], goc = (p) => ((Math.atan2(p[0] - O[0], O[1] - p[1]) / RAD) % 360 + 360) % 360, kim = (w) => { const k = L.filter((l) => l["stroke-width"] === w).map(ends).filter(([a]) => same(a, O)); assert.equal(k.length, 1, "một kim nét " + w); return k[0][1]; };
+  const vach = L.map(ends).filter(([a, b]) => dist(a, O) > 60 && dist(b, O) > 60).map(([a]) => goc(a)).sort((a, b) => a - b); assert.ok(vach.length === 12 && vach.every((v, i) => Math.min(Math.abs(v - i * 30), 360 - Math.abs(v - i * 30)) < 0.3), "12 vạch cách đều, một vạch ở trên cùng");
+  assert.ok(tags(svg, "circle").every((c) => same([num(c, "cx"), num(c, "cy")], O)), "chấm ở tâm mặt đồng hồ");
+  const h = kim("6"), m = kim("3.5"); assert.ok(dist(m, O) > dist(h, O) + 15, "kim phút dài hơn kim giờ rõ ràng");
+  const doc = (gh, gm) => { const phut = Math.round(gm / 6) % 60, gio = Math.round((((gh - phut / 2) % 360) + 360) % 360 / 30) % 12, lech = Math.abs(gio * 30 + phut / 2 - gh) % 360; assert.ok(Math.min(lech, 360 - lech) < 0.6 && close(phut * 6, gm, 0.6), "hai kim khớp nhau"); return `${gio || 12} giờ ${phut} phút`; };
+  return { doc: doc(goc(h), goc(m)), that: doc(360 - goc(h), 360 - goc(m)) };
+};
+/* Điểm trên lưới ô vuông: lưới muted 0.6; gương ink 3 hoặc ink 6 (hai đầu ở nút lưới); mỗi điểm là chấm tròn r = 5 ở nút lưới, chữ ở cạnh. Trả về toạ
+   độ theo ô (gốc ở góc dưới bên trái lưới) của hai đầu gương và của từng điểm. */
+const docLuoi = (svg, net) => {
+  const L = tags(svg, "line"), T = texts(svg), luoi = L.filter((l) => l.stroke === "muted" && l["stroke-width"] === "0.6"), xep = (ds) => [...new Set(ds)].sort((a, b) => a - b);
+  const xs = xep(luoi.filter((l) => l.x1 === l.x2).map((l) => num(l, "x1"))), ys = xep(luoi.filter((l) => l.y1 === l.y2).map((l) => num(l, "y1"))), c = xs[1] - xs[0];
+  assert.ok(xs.length > 4 && ys.length > 4 && xs.every((x, i) => close(x, xs[0] + i * c)) && ys.every((y, i) => close(y, ys[0] + i * c)), "lưới ô vuông cách đều");
+  const nut = (p) => { const q = [(p[0] - xs[0]) / c, (ys[ys.length - 1] - p[1]) / c]; assert.ok(q.every((x) => close(x, Math.round(x), 0.02)) && q[0] >= 0 && q[1] >= 0, "điểm ở nút lưới"); return q.map(Math.round); };
+  const G = L.filter((l) => l.stroke === "ink" && l["stroke-width"] === net).map(ends); assert.equal(G.length, 1, "một gương phẳng");
+  const D = {}; tags(svg, "circle").forEach((k) => { assert.equal(num(k, "r"), 5); const p = [num(k, "cx"), num(k, "cy")], ten = ganNhat(T, p, /^(?:[A-Z]|\d)$/); assert.ok(!(ten in D), "mỗi điểm một tên"); D[ten] = nut(p); });
+  return { G: G[0].map(nut), D };
+};
+// ảnh của điểm p qua gương phẳng là đường thẳng đi qua a, b (đối xứng qua đường thẳng)
+const anhQua = (p, [a, b]) => { const u = [b[0] - a[0], b[1] - a[1]], t = ((p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2), h = [a[0] + t * u[0], a[1] + t * u[1]]; return [2 * h[0] - p[0], 2 * h[1] - p[1]]; };
+// giao điểm của đường thẳng pq với đường nằm ngang y = y0 (hoành độ)
+const catNgang = (p, q, y0) => p[0] + ((q[0] - p[0]) * (y0 - p[1])) / (q[1] - p[1]);
 
 /* ---------- hoá học: nguyên tố, hoá trị, công thức (chữ số dưới dòng), khối lượng phân tử ---------- */
 const SUB = "₀₁₂₃₄₅₆₇₈₉", chiSo = (n) => (n > 1 ? String(n).split("").map((c) => SUB[+c]).join("") : "");
@@ -311,9 +441,12 @@ const klDeCho = (q) => {
 };
 
 /* ---------- các câu cần tính ----------
-   id: đề chứa câu (de1, de2, own); has: đoạn chữ của đề; right(q): đáp án tính bằng code. */
+   id: đề chứa câu (de1, de2, own; moi: câu riêng Phiên BS6-7-hk1-khtn thêm); has: đoạn chữ của đề; right(q): đáp án tính bằng code. */
 const so = (q, re) => { const m = re.exec(q.q); assert.ok(m, "đề thiếu số liệu: " + re); return m.slice(1).map(val); };
 const coX = (q, ...cum) => cum.forEach((c) => assert.ok(q.x.includes(c), "lời giải cần có “" + c + "”"));
+// đúng một lựa chọn thoả mãn; các mục “(1) …; (2) …; …” liệt kê trong đề bài
+const mot = (q, ds, mo) => { assert.equal(ds.length, 1, "đúng một lựa chọn " + mo); return ds[0]; };
+const dsDanhSo = (q) => { const ds = [...q.q.matchAll(/\((\d)\) ([^;.]+)(?=[;.])/g)]; assert.ok(ds.length >= 4 && ds.every((m, i) => +m[1] === i + 1), "các mục đánh số liên tiếp"); return ds.map((m) => m[2]); };
 const CHECKS = [
   /* ----- Bài 2, 3, 4: nguyên tử, nguyên tố, bảng tuần hoàn ----- */
   { id: "de1", has: "tổng số các hạt proton, neutron, electron bằng", right: (q) => {
@@ -473,6 +606,57 @@ const CHECKS = [
     assert.deepEqual(q.o.slice().sort(), h.chon.map((m) => "Mũi tên " + m.so).concat("Không mũi tên nào").sort(), "lựa chọn là các mũi tên trong hình"); return "Mũi tên " + d[0].so; } },
   { id: "own", has: "Một cột cờ cao", right: (q) => {
     const [h, c] = so(q, /cao (\d+) m dựng thẳng đứng trên bờ hồ, chân cột cao hơn mặt nước ([\d,]+) m/); coX(q, `= ${vn(h + c)} (m)`); return 2 * (h + c); } },
+  /* ===== câu Phiên BS6-7-hk1-khtn thêm (id "moi") ===== */
+  /* ----- Bài 12–14: âm thanh ----- */
+  { id: "moi", has: "Có bao nhiêu chuyển động là dao động?", right: (q) => { const DD = { "con lắc của đồng hồ treo tường khi đồng hồ đang chạy": 1, "cánh quạt trần đang quay đều": 0, "dây đàn vừa được gảy": 1, "quả bóng lăn trên sân": 0, "chiếc xích đu đung đưa sau khi được đẩy": 1 };
+    const ds = dsDanhSo(q); ds.forEach((s) => assert.ok(s in DD, "chưa phân loại: " + s)); const k = ds.filter((s) => DD[s]).length; coX(q, `có ${k} chuyển động là dao động`); return k; } },
+  { id: "moi", has: "Vị trí cân bằng của quả nặng là", right: (q) => { const c = docConLac(q.svg); assert.ok(q.q.includes(`giữa ${c.lech[0]} và ${c.lech[1]}`) && q.q.includes("buộc ở " + c.treo), "đề gọi đúng tên các vị trí"); coX(q, "quả nặng ở " + c.canBang);
+    assert.deepEqual(q.o.slice().sort(), ["vị trí " + c.canBang, ...c.lech.map((t) => "vị trí " + t), "điểm " + c.treo].sort(), "lựa chọn là các vị trí trong hình"); return "vị trí " + c.canBang; } },
+  { id: "moi", has: "Khoảng nào là biên độ của sóng âm?", right: (q) => { const b = docBienDo(q.svg), so_ = (l) => { const k = Object.keys(b).filter((t) => b[t] === l); assert.equal(k.length, 1, "một khoảng " + l); return k[0]; };
+    coX(q, `khoảng ${so_("đường xy – đỉnh")}`, `Khoảng ${so_("đáy – đỉnh")} tính từ điểm thấp nhất`, `Khoảng ${so_("hai đỉnh")} nằm ngang`); return "Khoảng " + so_("đường xy – đỉnh"); } },
+  { id: "moi", has: "Âm nào to hơn âm M nhưng trầm hơn âm M?", right: (q) => { const h = docDaoDong(q.svg).map((x) => ({ ten: x.ten.replace("Âm ", ""), n: x.n, A: x.A })), M = h.find((x) => x.ten === "M"), kia = h.filter((x) => x !== M), dung = kia.filter((x) => x.A > M.A + 5 && x.n < M.n);
+    assert.ok(kia.length === 2 && kia.every((x) => x.A > M.A + 5) && dung.length === 1, "hai âm to hơn M, đúng một âm trầm hơn M"); h.forEach((x) => coX(q, `âm ${x.ten} ${x === M || x !== dung[0] ? "" : "chỉ "}có ${x.n} dao động`)); return "Âm " + dung[0].ten; } },
+  { id: "moi", has: "mô tơ trong điện thoại rung với tần số", right: (q) => { const [f, t] = so(q, /với tần số (\d+) Hz\. Mỗi hồi rung kéo dài ([\d,]+) s/); coX(q, `${f} · ${vn(t)} = ${vn(f * t)}`); return tron(f * t, 6); } },
+  { id: "moi", has: "Đường nào là đường đi của âm phản xạ tới tai An?", right: (q) => { const d = docDuongAm(q.svg), chon = (f) => { const k = Object.keys(d).filter((t) => f(d[t])); assert.equal(k.length, 1, "mỗi loại một đường"); return k[0]; };
+    const px = chon((x) => x.doi && x.toiTai), thang = chon((x) => !x.doi && x.toiTai), tuong = chon((x) => !x.toiTai && x.toiTuong); coX(q, `Đường ${px} đi từ loa tới tường, dội lại`, `Đường ${thang} đi thẳng từ loa tới tai`, `đường ${tuong} mới tới tường`); return "Đường " + px; } },
+  { id: "moi", has: "Có vật phản xạ âm tốt, có vật phản xạ âm kém", right: (q) => { const TOT = { "Tường ốp gạch men nhẵn": 1, "tường trát vữa sần sùi": 0, "giường, treo rèm": 0, "mút xốp": 0 }; let m; // cứng, nhẵn: tốt; mềm, xốp, sần sùi: kém
+    return q.o.map((s) => { if ((m = /^(.+) phản xạ âm (tốt|kém) hơn (.+)\.$/.exec(s))) { assert.ok(m[1] in TOT && m[3] in TOT, "chưa phân loại vật trong ý: " + s); return m[2] === "tốt" ? TOT[m[1]] > TOT[m[3]] : TOT[m[1]] < TOT[m[3]]; }
+      if ((m = /^Nói trong phòng trống nghe (vang|bé) hơn trong phòng đã kê (.+)\.$/.exec(s))) { assert.ok(m[2] in TOT, "chưa phân loại đồ đạc: " + s); return (TOT[m[2]] === 0) === (m[1] === "vang"); } // thêm đồ mềm, xốp thì âm dội lại yếu, phòng bớt vang
+      if ((m = /^Ốp (.+) lên tường phòng thu âm là để âm phản xạ (mạnh|yếu) hơn\.$/.exec(s))) { assert.ok(m[1] in TOT, "chưa phân loại tấm ốp: " + s); return (TOT[m[1]] === 1) === (m[2] === "mạnh"); }
+      assert.ok(/^Vật càng to thì phản xạ âm càng tốt, dù làm bằng chất gì\.$/.test(s), "không đọc được ý: " + s); return false; }); } },
+  /* ----- Bài 15–17: ánh sáng ----- */
+  { id: "moi", has: "năng lượng ánh sáng được chuyển hoá thành điện năng?", right: (q) => { const DIEN = { "mái tôn nóng rẫy giữa trưa nắng": 0, "máy tính cầm tay chạy bằng tấm pin mặt trời nhỏ": 1, "thóc phơi trên sân khô dần dưới nắng": 0, "đèn đường tự nạp điện ban ngày nhờ tấm pin mặt trời": 1, "vỉa hè nóng bỏng lúc đầu giờ chiều": 0 };
+    const ds = dsDanhSo(q); ds.forEach((s) => assert.ok(s in DIEN, "chưa phân loại: " + s)); const co = ds.map((s, i) => (DIEN[s] ? `(${i + 1})` : null)).filter(Boolean); coX(q, "Ở " + co.join(" và "), `Vậy có ${co.length} trường hợp`); return co.length; } },
+  { id: "moi", has: "Điểm nào trên sàn nằm trong vùng tối?", right: (q) => { const v = docVungToi(q.svg), sang = v.duoiBia.filter((t) => v.sang.includes(t)); assert.equal(v.toi.length, 1, "đúng một điểm trong vùng tối"); assert.equal(sang.length, 1, "một điểm ngay dưới bìa mà vẫn sáng");
+    coX(q, `điểm ${v.toi[0]} nằm trong phần này`, `${v.sang.slice().sort().join(", ")} nằm ngoài hai tia`, `${sang[0]} tuy ở ngay dưới tấm bìa`); assert.deepEqual(q.o.slice().sort(), v.toi.concat(v.sang).map((t) => "Điểm " + t).sort()); return "Điểm " + v.toi[0]; } },
+  { id: "moi", has: "bốn góc được đánh số từ 1 đến 4", right: (q) => { const g = docBonGoc(q.svg), so_ = (l) => Object.keys(g).filter((t) => g[t] === l); assert.deepEqual([so_("góc phản xạ").length, so_("góc tới").length, so_("góc với mặt gương").length], [1, 1, 2]);
+    coX(q, `pháp tuyến IN: góc ${so_("góc phản xạ")[0]}`, `Góc ${so_("góc tới")[0]} (giữa SI và IN) là góc tới`, `góc ${so_("góc với mặt gương").join(" và góc ")} là góc giữa tia sáng và mặt gương`); return "Góc " + so_("góc phản xạ")[0]; } },
+  { id: "moi", has: "Một tia sáng chiếu vuông góc với mặt gương phẳng", right: (q) => { const d = [0, 1], n_ = [0, -1], dn = d[0] * n_[0] + d[1] * n_[1], r = [d[0] - 2 * dn * n_[0], d[1] - 2 * dn * n_[1]]; assert.ok(close(r[0], -d[0]) && close(r[1], -d[1]), "tia phản xạ ngược chiều tia tới"); coX(q, "góc tới bằng 0°"); return mot(q, q.o.filter((o) => /ngược lại theo đường của tia tới/.test(o)), "quay ngược lại"); } },
+  { id: "moi", has: "Góc giữa tia tới và tia phản xạ tăng thêm bao nhiêu độ?", right: (q) => { const [i, k] = so(q, /với góc tới (\d+)°\. .* góc tới tăng thêm (\d+)°/); coX(q, `${k}° + ${k}° = ${2 * k}°`, `(từ ${2 * i}° lên ${2 * (i + k)}°)`); assert.ok(i + k < 90); return 2 * (i + k) - 2 * i; } },
+  { id: "moi", has: "Góc giữa tia phản xạ và mặt gương gấp đôi góc phản xạ", right: (q) => { const k = 2, i = 90 / (k + 1); coX(q, `90° thành ${k + 1} phần`, `90° : ${k + 1} = ${i}°`); return i; } },
+  { id: "moi", has: "bác Tư đặt một gương phẳng trước cửa hầm", right: (q) => { const g = docGuongNghieng(q.svg), [a] = so(q, /nghiêng (\d+)° so với mặt đất/); assert.ok(a === g.nghieng && same(g.d, [0, 1]), "gương nghiêng như đề, tia nắng thẳng đứng đi xuống"); coX(q, `góc tới cũng là ${vn(g.i)}°`);
+    assert.ok(close(g.i, 90 - a, 1e-3) && close(g.r[1], 0, 1e-3) && g.vaoHam, "tia phản xạ nằm ngang, đi vào hầm"); return mot(q, q.o.filter((o) => /^đi ngang vào trong hầm$/.test(o)), "đi ngang vào hầm"); } },
+  { id: "moi", has: "Chiếu một chùm sáng hẹp tới gương phẳng đặt trên bàn", right: (q) => { const px = (i) => { const d = [Math.sin(i * RAD), -Math.cos(i * RAD)]; return gocVoi([d[0], -d[1]], [0, 1]); }, [a, b, c, d] = q.o; // góc phản xạ (giữa tia phản xạ và pháp tuyến) khi góc tới là i: gương nằm ngang chỉ đổi chiều phần thẳng đứng của tia
+    assert.ok(/^Chiếu theo hướng nào thì góc phản xạ cũng luôn bằng góc tới\.$/.test(a) && /^Góc tới càng lớn thì tia phản xạ càng gần pháp tuyến\.$/.test(b) && /lệch ra ngoài mặt phẳng chứa tia tới và pháp tuyến\.$/.test(c) && /tấm inox phẳng, bóng thì ánh sáng không bị phản xạ nữa\.$/.test(d), "thứ tự các ý"); return [[10, 35, 60, 85].every((i) => close(px(i), i, 1e-6)), px(50) < px(20), false, false]; } },
+  { id: "moi", has: "Phòng tập múa có một bức tường gắn gương phẳng", right: (q) => { const [d, v, t] = so(q, /cách gương (\d+) m rồi đi thẳng về phía gương với tốc độ ([\d,]+) m\/s\. Sau (\d+) s/), s = tron(v * t, 6); assert.ok(s < d, "Mai vẫn còn ở trước gương"); coX(q, `${vn(v)} · ${t} = ${vn(s)} (m)`, `${vn(s)} + ${vn(s)} = ${vn(2 * s)} (m)`); return tron(2 * d - 2 * (d - s), 6); } },
+  { id: "moi", has: "Ảnh của chậu cây qua gương cách Hùng bao nhiêu mét?", right: (q) => { const [a, b] = so(q, /cách gương phẳng ([\d,]+) m\. Thẳng phía sau Hùng ([\d,]+) m/); coX(q, `= ${vn(a + b)} (m)`, `${vn(a)} + ${vn(a + b)} = ${vn(2 * a + b)} (m)`); return tron(2 * a + b, 6); } },
+  { id: "moi", has: "Lúc đó đồng hồ thật chỉ mấy giờ?", right: (q) => { const h = docDongHo(q.svg); assert.ok(q.o.slice(1).includes(h.doc), "giờ đọc thẳng trên hình là một lựa chọn sai"); coX(q, `đồng hồ chỉ ${h.that}`); return h.that; } },
+  { id: "moi", has: "Điểm nào là ảnh của S qua gương?", right: (q) => { const { G, D } = docLuoi(q.svg, "3"), A = anhQua(D.S, G), ten = Object.keys(D).filter((t) => t !== "S"), dung = ten.filter((t) => same(D[t], A, 0.01)), cach = (p) => dist(p, anhQua(p, G)) / 2;
+    assert.ok(Math.abs(G[1][0] - G[0][0]) === Math.abs(G[1][1] - G[0][1]) && dung.length === 1, "gương nằm theo đường chéo của ô, đúng một điểm là ảnh"); const O = [(D.S[0] + A[0]) / 2, (D.S[1] + A[1]) / 2], cung = ten.filter((t) => t !== dung[0] && Math.abs(cheo(huong(D.S, A), [D[t][0] - D.S[0], D[t][1] - D.S[1]])) < 1e-6);
+    assert.equal(tron(Math.abs(O[0] - D.S[0]), 6), 1.5, "từ S đến gương là một ô rưỡi theo đường chéo"); assert.ok(cung.length === 1 && cach(D[cung[0]]) > cach(D.S) + 0.5, "một điểm cùng đường mà xa gương hơn"); coX(q, `thì tới điểm ${dung[0]}`, `Điểm ${cung[0]} cũng nằm trên đường này`, `với điểm ${ten.filter((t) => t !== dung[0] && t !== cung[0]).sort().join(", với điểm ")} không vuông góc với gương`);
+    assert.deepEqual(q.o.slice().sort(), ten.map((t) => "Điểm " + t).sort()); return "Điểm " + dung[0]; } },
+  { id: "moi", has: "Đứng ở vị trí nào thì nhìn thấy ảnh của lọ hoa trong gương?", right: (q) => { const { G, D } = docLuoi(q.svg, "6"), [p, k] = G.slice().sort((a, b) => a[0] - b[0]), A = anhQua(D.S, G), mat = Object.keys(D).filter((t) => t !== "S"); assert.equal(p[1], k[1], "gương nằm ngang");
+    { const g = tags(q.svg, "line").filter((l) => l.stroke === "ink" && l["stroke-width"] === "6").map(ends)[0].sort((a, b) => a[0] - b[0]); assert.deepEqual(g.map((x) => ganNhat(texts(q.svg), [x[0], x[1] + 12], /^[PQ]$/)), ["P", "Q"], "chữ P, Q ở hai đầu gương"); }
+    const cat = Object.fromEntries(mat.map((t) => [t, catNgang(D[t], A, p[1])])), thay = mat.filter((t) => cat[t] > p[0] && cat[t] < k[0]); assert.ok(thay.length === 1 && mat.every((t) => D[t][1] > p[1] && Math.min(Math.abs(cat[t] - p[0]), Math.abs(cat[t] - k[0])) > 0.3), "đúng một vị trí nhìn thấy ảnh, không vị trí nào sát mép");
+    coX(q, `S cách bức tường gắn gương ${D.S[1] - p[1]} ô nên ảnh S' của lọ hoa ở sau gương ${p[1] - A[1]} ô`, `Đường nối ${thay[0]} với S' gặp gương tại một điểm nằm giữa P và Q`); mat.filter((t) => t !== thay[0]).forEach((t) => coX(q, `đường nối ${t} với S'`)); assert.deepEqual(q.o.slice().sort(), mat.map((t) => "Vị trí " + t).concat("Cả ba vị trí").sort()); return "Vị trí " + thay[0]; } },
+  { id: "moi", has: "Phải chiếu tia sáng từ S tới điểm nào trên gương", right: (q) => { const { G, D } = docLuoi(q.svg, "3"), y0 = G[0][1], x = catNgang(D.M, anhQua(D.S, G), y0), ten = Object.keys(D).filter((t) => t !== "S" && t !== "M"); assert.ok(G[1][1] === y0 && ten.every((t) => D[t][1] === y0) && D.S[1] > y0 && D.M[1] > y0, "gương nằm ngang, các điểm để chọn nằm trên gương");
+    assert.deepEqual(ten.slice().sort((a, b) => D[a][0] - D[b][0]), ten.slice().sort(), "các điểm trên gương ghi theo thứ tự chữ cái từ trái sang phải");
+    const dung = ten.filter((t) => close(D[t][0], x, 1e-6)); assert.equal(dung.length, 1, "đúng một điểm trên gương"); const I = D[dung[0]]; assert.ok(close(gocVoi(huong(D.S, I), [0, 1]), gocVoi(huong(I, D.M), [0, 1]), 1e-6), "góc phản xạ bằng góc tới"); coX(q, `sau gương ${D.S[1] - y0} ô`, `cắt gương tại ${dung[0]}`);
+    const giua = ten.filter((t) => close(2 * D[t][0], D.S[0] + D.M[0])), cao = (t) => ((D.S[1] - y0) * (D.M[0] - D[t][0])) / (D[t][0] - D.S[0]); // độ cao của tia phản xạ từ điểm t khi tới chỗ thẳng đứng với M
+    assert.ok(giua.length === 1 && cao(giua[0]) < D.M[1] - y0 && close(cao(dung[0]), D.M[1] - y0), "điểm ở chính giữa cho tia đi thấp hơn M"); coX(q, `Điểm ${giua[0]} ở chính giữa theo chiều ngang, nhưng S cách gương ${D.S[1] - y0} ô còn M cách gương ${D.M[1] - y0} ô`);
+    assert.deepEqual(q.o.slice().sort(), ten.map((t) => "Điểm " + t).sort()); return "Điểm " + dung[0]; } },
+  { id: "moi", has: "Trong phòng thử đồ có gương phẳng cao", right: (q) => { const [G, h] = so(q, /cao (\d+) m dựng thẳng đứng\. Bạn Hà cao ([\d,]+) m/), [a, b, c, d] = q.o; assert.ok(G > h && /tay phải/.test(q.q)); // ảnh cao bằng vật, là ảnh ảo, do ánh sáng phản xạ trên mặt gương tạo ra, trái phải đổi chỗ
+    assert.ok(new RegExp(`lùi ra xa gương thì ảnh của Hà thấp dần đi, không còn cao ${vn(h)} m`).test(a) && /hứng được ảnh/.test(b) && /che kín mặt gương thì vẫn thấy ảnh/.test(c), "thứ tự các ý"); return [false, false, false, /bằng tay trái\.$/.test(d)]; } },
 ];
 
 let n = 0;
@@ -481,7 +665,7 @@ CHECKS.forEach((c) => {
   const m = kho.filter((q) => q.q.includes(c.has));
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
-  assert.equal(q.src, S[c.id], at + ": câu nằm ở đề " + q.src);
+  assert.equal(laMoi.has(q) ? "moi" : Object.keys(S).find((k) => S[k] === q.src), c.id, at + ": câu nằm ở đề " + q.src);
   try {
     const want = c.right(q), got = q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.o[0];
     if (q.type === "num") assert.ok(close(got, want, 1e-9), "đáp án " + got + ", tính được " + want);
@@ -507,6 +691,23 @@ hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị
   const ab = cau("Mũi tên nào là ảnh của vật AB");
   assert.throws(() => tim("Mũi tên nào là ảnh của vật AB").right(sua(ab, ab.svg.replace(/>2</, ">7<"))), /lựa chọn|đúng một/);
   assert.throws(() => chuHinh(k.svg.replace('font-size="14"', 'font-size="12"'), "thử"), /cỡ 13/);
+  // hình của các câu Phiên BS6-7-hk1-khtn thêm: đổi tên, dời điểm, đổi chiều thì đáp án tính được phải khác hoặc bộ đọc phải báo
+  const doiTen = (h, a, b) => h.replace(`>${a}<`, ">?<").replace(`>${b}<`, `>${a}<`).replace(">?<", `>${b}<`), thu = (has, f) => tim(has).right(sua(cau(has), f(cau(has).svg)));
+  assert.throws(() => thu("Vị trí cân bằng của quả nặng là", (h) => doiTen(h, "M", "N")), /đề gọi đúng tên/);
+  assert.throws(() => thu("Khoảng nào là biên độ của sóng âm?", (h) => doiTen(h, "1", "2")), /lời giải cần có/);
+  assert.throws(() => thu("Âm nào to hơn âm M nhưng trầm hơn âm M?", (h) => doiTen(h, "Âm N", "Âm P")), /lời giải cần có/);
+  assert.throws(() => thu("Đường nào là đường đi của âm phản xạ tới tai An?", (h) => doiTen(h, "1", "2")), /lời giải cần có/);
+  assert.throws(() => docDuongAm(cau("Đường nào là đường đi của âm phản xạ tới tai An?").svg.replace("159,36", "120,36")), /định luật phản xạ|mũi tên/);
+  assert.throws(() => thu("Điểm nào trên sàn nằm trong vùng tối?", (h) => doiTen(h, "N", "P")), /lời giải cần có/);
+  assert.throws(() => docVungToi(cau("Điểm nào trên sàn nằm trong vùng tối?").svg.replace('cx="112"', 'cx="136"')), /xa mép vùng tối/);
+  assert.throws(() => thu("bốn góc được đánh số từ 1 đến 4", (h) => doiTen(h, "3", "4")), /lời giải cần có/);
+  assert.throws(() => thu("bác Tư đặt một gương phẳng trước cửa hầm", (h) => h.replace(">45°<", ">40°<")), /đúng với hình/);
+  assert.notEqual(docDongHo(cau("Lúc đó đồng hồ thật chỉ mấy giờ?").svg).that, docDongHo(cau("Lúc đó đồng hồ thật chỉ mấy giờ?").svg).doc);
+  assert.throws(() => docDongHo(cau("Lúc đó đồng hồ thật chỉ mấy giờ?").svg.replace(/(x2="[\d.]+" y2=")([\d.]+)(" stroke="ink" stroke-width="6")/, (m0, a, y, b) => a + (+y - 14) + b)), /khớp nhau/);
+  assert.throws(() => thu("Điểm nào là ảnh của S qua gương?", (h) => doiTen(h, "3", "4")), /lời giải cần có/);
+  assert.throws(() => thu("Đứng ở vị trí nào thì nhìn thấy ảnh của lọ hoa trong gương?", (h) => doiTen(h, "X", "Y")), /lời giải cần có/);
+  assert.throws(() => thu("Phải chiếu tia sáng từ S tới điểm nào trên gương", (h) => doiTen(h, "G", "H")), /thứ tự chữ cái/);
+  assert.throws(() => thu("Phải chiếu tia sáng từ S tới điểm nào trên gương", (h) => doiTen(h, "S", "M")), /lời giải cần có/); // đổi chiều truyền thì điểm tới vẫn vậy, chỉ lời giải sai
 }
 
 /* ---------- chữ (sách Khoa học tự nhiên 7 in năm 2026) ---------- */
@@ -550,11 +751,17 @@ assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], 
 assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
 assert.ok(cells.every((v) => v.every((k) => k <= 1)), "mỗi ô rút nhiều nhất 1 câu");
 assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo thứ tự bài của sách");
-// hai đề cố định và câu riêng đều chia đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút
+// hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút
 [S.de1, S.de2, S.own].forEach((id) => {
-  assert.deepEqual([...new Set(cauCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự");
-  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
+  assert.deepEqual([...new Set(phanCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự");
+  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => phanCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
 });
+// câu thêm đúng chủ đề, mức ghi ở THEM, chỉ ở ô có rút câu, theo thứ tự bài; chủ đề thêm từ 4 câu có ít nhất hai dạng câu
+{ const dem = {}, ten = CHU_DE.map((c) => c[0]); moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; assert.ok(M[q.topic][q.lv - 1] > 0, "ô không rút câu nào: " + k); }); assert.deepEqual(dem, THEM, "câu riêng thêm đúng chủ đề, mức ghi ở THEM");
+  assert.deepEqual([...new Set(moi.map((q) => q.topic))], ten.filter((t) => [1, 2, 3].some((l) => THEM[t + "|" + l])), "câu thêm theo thứ tự bài");
+  ten.forEach((t) => { const ds = moi.filter((q) => q.topic === t); assert.ok(ds.length < 4 || new Set(ds.map((q) => q.type)).size >= 2, "chủ đề " + t + ": các câu thêm cần ít nhất hai dạng câu"); }); }
+// chủ đề nào của kho cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 7 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
+CHU_DE.forEach(([t]) => { const k = new Set(BANKS.filter((b) => b.file === "7-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))); assert.ok(k.size >= 10, `chủ đề “${t}” có ${k.size} câu chấm tự động, cần từ 10 câu`); });
 // số câu mỗi phần của đề (in ở dòng kết quả)
 const PHAN = [["Bài 1", 1, 1], ["Chương I, II", 2, 7], ["Chương III–V", 8, 17]];
 const theoPhan = PHAN.map(([ten, a, b]) => [ten, a, b, sum(CHU_DE.filter(([, k]) => k >= a && k <= b).map(([t]) => sum(M[t])))]);
@@ -568,9 +775,10 @@ assert.ok(kho.every((q) => ["mc", "tf4", "num"].includes(q.type)), "chỉ dùng 
   assert.ok(cauCua(id).filter((q) => q.type === "tf4").length >= 4, id + ": ít nhất 4 câu đúng/sai 4 ý");
   assert.ok(cauCua(id).filter((q) => q.type === "num").length >= 3, id + ": cần câu trả lời bằng số");
 });
-const kieu = {};
-kho.filter((q) => q.type === "tf4").forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
-assert.equal(Math.max(...Object.values(kieu)), 1, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + JSON.stringify(kieu));
+const tf4 = kho.filter((q) => q.type === "tf4"), kieuCua = (q) => q.a.map((a) => (a ? "Đ" : "S")).join("");
+tf4.forEach((q) => assert.ok(q.o.length === 4 && /Đ/.test(kieuCua(q)) && /S/.test(kieuCua(q)), "câu đúng/sai 4 ý có cả ý đúng và ý sai"));
+// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu thêm khác kiểu nhau, khác 25 câu riêng đầu và khác câu cùng chủ đề
+[tf4.filter((q) => !laMoi.has(q)), tf4.filter((q) => q.src === S.own), ...CHU_DE.map(([t]) => tf4.filter((q) => q.topic === t))].forEach((ds) => assert.equal(new Set(ds.map(kieuCua)).size, ds.length, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + ds.map((q) => kieuCua(q) + " " + q.topic).join(", ")));
 // lời giải không nói “ý thứ hai”, “phương án A”: app xáo phương án (ý của câu đúng/sai giữ thứ tự a, b, c, d)
 kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), "lời giải nhắc vị trí của phương án: " + q.q.slice(0, 50)));
 // đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2); các lựa chọn không trùng nhau
@@ -581,8 +789,8 @@ kho.filter((q) => q.type === "mc").forEach((q) => {
 });
 // đáp án đúng là lựa chọn dài nhất hay ngắn nhất (Rút ra N9-ck1-tin-congnghe, N12-gk2-vatli-hoahoc): mỗi kiểu không quá một phần ba, cả hai
 // không dưới một phần sáu số câu nhiều lựa chọn của mỗi phần (học sinh không loại được hai đầu mà đoán)
-const daiNgan = [S.de1, S.de2, S.own].map((id) => {
-  const mcs = cauCua(id).filter((q) => q.type === "mc" && new Set(q.o.map((o) => o.length)).size > 1), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
+const daiNgan = [[S.de1, cauCua(S.de1)], [S.de2, cauCua(S.de2)], [S.own + " (25 câu đầu)", cu], [S.own + " (câu thêm)", moi]].map(([id, ds]) => {
+  const mcs = ds.filter((q) => q.type === "mc" && new Set(q.o.map((o) => o.length)).size > 1), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
   const dai = mcs.filter((q) => hon(q, (a, b) => a > b)).length, ngan = mcs.filter((q) => hon(q, (a, b) => a < b)).length;
   assert.ok(dai * 3 <= mcs.length && ngan * 3 <= mcs.length, `${id}: đáp án đúng dài nhất ở ${dai}, ngắn nhất ở ${ngan} trên ${mcs.length} câu nhiều lựa chọn`);
   assert.ok((dai + ngan) * 6 >= mcs.length, `${id}: đáp án đúng dài nhất hay ngắn nhất ở ${dai + ngan}/${mcs.length} câu nhiều lựa chọn, cần từ một phần sáu`);
@@ -654,6 +862,14 @@ const DA_XEM = [
   // không nói gì về nguyên tố của câu này (argon)
   "khtn7-ck1-de1#7 → khtn7-ck1-ngau-nhien#6: chu kì 3",
   "khtn7-ck1-de2#7 → khtn7-ck1-ngau-nhien#6: chu kì 3",
+  "khtn7-gk1-de1#9 → khtn7-ck1-ngau-nhien#6: chu kì 3",
+  // Phiên BS6-7-hk1-khtn: “Điểm 3” ở câu đồ thị là “Điểm 3 h” (thời điểm trên trục); câu so ba âm M, N, P hỏi “to hơn” ngay trong đề bài, phải đọc biên
+  // độ và tần số trên hình, còn câu vặn nút âm lượng cho sẵn biên độ
+  "de1#17 lộ đáp án own#61: Điểm 3", "own#35 lộ đáp án de1#20: to hơn", "khtn7-ck1-ngau-nhien#35 → khtn7-ck1-de1#20: to hơn",
+  // dòng của tests/soat-nhap.js đã xem tay: chữ chung của bài (“vị trí cân bằng” ở câu con lắc, câu đếm dao động), số nhỏ trùng ngẫu nhiên ở câu khác chủ đề
+  "khtn7-ck1-ngau-nhien#26 → khtn7-ck1-ngau-nhien#20: vị trí cân", "khtn7-ck1-ngau-nhien#26 → khtn7-ck1-ngau-nhien#20: trí cân bằng",
+  "khtn7-ck1-ngau-nhien#27 → khtn7-ck1-ngau-nhien#20: vị trí cân", "khtn7-ck1-ngau-nhien#27 → khtn7-ck1-ngau-nhien#20: trí cân bằng",
+  "khtn7-ck1-ngau-nhien#17 → khtn7-ck1-ngau-nhien#26: 3", "khtn7-ck1-ngau-nhien#11 → khtn7-ck1-ngau-nhien#44: 2", "khtn7-ck1-ngau-nhien#12 → khtn7-ck1-ngau-nhien#44: 2",
 ];
 assert.deepEqual(chuLo.filter((s) => !DA_XEM.includes(s)), [], "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
@@ -750,5 +966,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; đáp án đúng dài nhất + ngắn nhất ở " + daiNgan.join(", ") + " câu nhiều lựa chọn.");
+console.log(n, "câu đã tính lại hoặc đọc lại hình (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + cu.length + " + " + moi.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; đáp án đúng dài nhất + ngắn nhất ở " + daiNgan.join(", ") + " câu nhiều lựa chọn.");
 console.log("MATH OK");
