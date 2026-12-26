@@ -270,14 +270,14 @@ const CAU_TRUC = {
   "tường thuật": (x) => ({ goc: `“I will ${x.v} you ${x.o} tomorrow,” ${x.ten} said to me.`, hai: `${x.ten} told me that ___ me ${x.o} the next day.`, ans: ["would", "'d", "was going to"].map((w) => `${x.dai}${w === "'d" ? "" : " "}${w} ${x.v}`) }),
   "mệnh đề quan hệ": (x) => ({ goc: `The ${x.ng} ${x.vp}. ${x.dai} is ${x.la}.`, hai: `The ${x.ng} ___ is ${x.la}.`, ans: ["who", "that"].map((q) => `${q} ${x.vp}`) }),
   "advise that": (x) => ({ goc: `“You should ${x.v} ${x.o}, ${x.ten},” said ${x.ai}.`, hai: `${x.ai.replace(/^t/, "T")} advised that ___ ${x.o}.`, ans: [`${x.ten} should ${x.v}`, `${x.dai} should ${x.v}`, `${x.ten} ${x.v}`, `${x.dai} ${x.v}`] }),
-  "so sánh trạng từ": (x) => ({ goc: `${x.A} is a more ${x.adj} ${x.ng} than ${x.b}.`, hai: `${x.A} ${x.v} ___ ${x.b}.`, ans: [`more ${x.adj}ly than`, `with more ${x.dt} than`, `with greater ${x.dt} than`, `in a more ${x.adj} way than`] }),
-  "hiện tại hoàn thành": (x) => ({ goc: `The last time ${x.S} ${x.v} ${x.o} was in ${x.t}.`, hai: `${x.S.replace(/^w/, "W")} ___ ${x.o} since ${x.t}.`, ans: ["haven't", "have not"].map((h) => `${h} ${x.v}`) }),
+  "so sánh trạng từ": (x) => ({ goc: `${x.A} is a more ${x.adj} ${x.ng} than ${x.b}.`, hai: `${x.A} ${x.v} ___ ${x.b}.`, ans: [`more ${x.adj}ly than`, `with more ${x.dt} than`, `with greater ${x.dt} than`, `in a more ${x.adj} way than`, `in a more ${x.adj} manner than`] }),
+  "hiện tại hoàn thành": (x) => ({ goc: `The last time ${x.S} ${x.v} ${x.o} was in ${x.t}.`, hai: `${x.S.replace(/^w/, "W")} ___ ${x.o} since ${x.t}.`, ans: ["", " any"].flatMap((a) => ["haven't", "have not"].map((h) => `${h} ${x.v}${a}`)) }),
   "tường thuật câu hỏi": (x) => ({ goc: `“Do you have to ${x.v} tonight?” ${x.ai} asked ${x.ten}.`, hai: `${x.ai} asked ${x.ten} ___ ${x.v} that night.`, ans: ["had to", "needed to"].flatMap((h) => ["if", "whether", "whether or not"].map((w) => `${w} ${x.dai} ${h}`)) }),
-  "so … that": (x) => ({ goc: `The ${x.dt} was too ${x.adj} for me to ${x.v}.`, hai: `The ${x.dt} was so ___ ${x.v} it.`, ans: [`${x.adj} that I`, `${x.adj} I`].flatMap((d) => ["couldn't", "could not"].map((k) => `${d} ${k}`)).concat(["wasn't able to", "was not able to", "was unable to"].map((k) => `${x.adj} that I ${k}`)) }),
+  "so … that": (x) => ({ goc: `The ${x.dt} was too ${x.adj} for me to ${x.v}.`, hai: `The ${x.dt} was so ___ ${x.v} it.`, ans: [`${x.adj} that I`, `${x.adj} I`].flatMap((d) => ["couldn't", "could not", "wasn't able to", "was not able to", "was unable to"].map((k) => `${d} ${k}`)) }),
   "the first time": (x) => ({ goc: `I have never ${x.v} ${x.o} before.`, hai: `This is the ___ ${x.v} ${x.o}.`, ans: ["", "that "].flatMap((t) => ["", " ever"].flatMap((e) => ["I have", "I've"].map((h) => `first time ${t}${h}${e}`))) }),
   "mind + V-ing": (x) => ({ goc: `“Could you ${x.v} ${x.o}, please?” ${x.ai} said to me.`, hai: `“Would you mind ___, please?” ${x.ai} said to me.`, ans: [`${x.ving} ${x.o}`] }),
-  "run out of": (x) => ({ goc: `There isn't any ${x.vat} left in the ${x.o}.`, hai: "We have run ___.", ans: [`out of ${x.vat}`] }),
-  "whose": (x) => ({ goc: `That is the ${x.ng}. ${x.S} ${x.v} ${x.so} ${x.vat} ${x.t}.`, hai: `That is the ${x.ng} whose ___ ${x.t}.`, ans: [`${x.vat} ${x.S} ${x.v}`] })
+  "run out of": (x) => ({ goc: `There isn't any ${x.vat} left in the ${x.o}.`, hai: "We have run ___.", ans: [`out of ${x.vat}`, `out of ${x.vat} in the ${x.o}`] }),
+  "whose": (x) => ({ goc: `That is the ${x.ng}. ${x.S} ${x.v} ${x.so} ${x.vat} ${x.t}.`, hai: `That is the ${x.ng} whose ___ ${x.t}.`, ans: [`${x.vat} ${x.S} ${x.v}`, `${x.vat} was ${x.v} by me`] })
 };
 const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay gặp, app không được chấm đúng
   1: {
@@ -295,7 +295,7 @@ const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay
   3: {
     37: { ct: "so sánh trạng từ", x: { A: "Tuan", adj: "careful", dt: "care", ng: "worker", v: "works", b: "his brother" }, sai: ["more careful than", "carefully than", "carefuller than", "as carefully as"] },
     38: { ct: "hiện tại hoàn thành", x: { S: "we", v: "played", o: "chess", t: "June" }, sai: ["didn't play", "haven't play", "hasn't played", "don't play"] },
-    39: { ct: "tường thuật câu hỏi", x: { v: "work", ai: "Ben", ten: "Lan", dai: "she" }, sai: ["did she have to", "if she has to", "if did she have to", "if you had to"] },
+    39: { ct: "tường thuật câu hỏi", x: { v: "work", ai: "Ben", ten: "his mum", dai: "she" }, sai: ["did she have to", "if she has to", "if did she have to", "if you had to"] },
     40: { ct: "so … that", x: { dt: "coffee", adj: "hot", v: "drink" }, sai: ["hot that I can't", "hot that I didn't", "hot that I could", "hot so I couldn't"] }
   },
   4: {
@@ -437,7 +437,7 @@ function kiem(b, ev) {
   for (let k = 37; k <= 40; k++) {
     const q = qs[k - 1], c = VIET_LAI[N][k], r = CAU_TRUC[c.ct](c.x);
     assert.equal(q.q, `${LD_VIET}${r.goc}\n→ ${r.hai}`, at(k) + ": câu gốc và câu thứ hai dựng lại từ các phần của câu"); assert.deepEqual(q.ans, r.ans, at(k) + ": ans là mọi cách viết đúng, không thiếu, không thừa");
-    q.ans.forEach((a) => { assert.ok(soTu(a) >= 2 && soTu(a) <= 7, `${at(k)}: “${a}” có 2–7 từ`); assert.ok(a.length <= (a === q.ans[0] ? 20 : 28), `${at(k)}: “${a}” dài không quá 20 kí tự (cách viết khác: 28)`); [a, a.toUpperCase(), a.replace(/'/g, "’"), a + "."].forEach((g) => assert.ok(Quiz.isRight(q, g), `${at(k)}: gõ “${g}” là đúng`)); });
+    q.ans.forEach((a) => { assert.ok(soTu(a) >= 2 && soTu(a) <= 7, `${at(k)}: “${a}” có 2–7 từ`); assert.ok(a.length <= (a === q.ans[0] ? 20 : 30), `${at(k)}: “${a}” dài không quá 20 kí tự (cách viết khác: 30)`); [a, a.toUpperCase(), a.replace(/'/g, "’"), a + "."].forEach((g) => assert.ok(Quiz.isRight(q, g), `${at(k)}: gõ “${g}” là đúng`)); });
     c.sai.forEach((g) => assert.ok(!Quiz.isRight(q, g), `${at(k)}: gõ “${g}” là sai`));
   }
 }
