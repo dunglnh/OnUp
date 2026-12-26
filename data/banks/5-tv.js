@@ -188,8 +188,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Cả bốn dòng thơ đều mở đầu bằng “Mưa rơi”.", "“Mưa rơi” được lặp lại ở ba dòng thơ liền nhau.", "Cách lặp lại ấy cho thấy mưa mãi không dứt, chỗ nào cũng có mưa.", "Người viết lặp lại “Mưa rơi” vì không tìm được từ khác."],
         a: [false, true, true, false],
         x: "Ba dòng đầu mở đầu bằng “Mưa rơi” (trên ruộng, trên mái nhà, ướt áo mẹ), nên người đọc thấy mưa cứ kéo dài, ở đâu cũng có. Dòng cuối mở đầu bằng “Mưa ơi”, là lời bạn nhỏ gọi mưa. Người viết cố ý lặp lại như vậy, không phải vì thiếu từ.", lv: 2 },
-      { topic: "Biện pháp điệp từ, điệp ngữ", type: "mc", q: "Bạn Khoa đang viết đoạn văn về niềm vui đón mùa hè:\n“Hè về trong tiếng ve râm ran. Hè về trên những chùm phượng đỏ.”\nNên chọn câu nào viết tiếp để đoạn văn giữ được điệp ngữ và rõ niềm vui ấy?",
-        o: ["Hè về trong tiếng cười giòn tan của lũ trẻ.", "Lũ trẻ ùa ra sân, tiếng cười giòn tan.", "Hè về mà trời mưa mãi, lũ trẻ ngồi buồn thiu.", "Mùa hè năm nay, lũ trẻ được nghỉ học hai tháng."],
+      { topic: "Biện pháp điệp từ, điệp ngữ", type: "mc", q: "Bạn Khoa đang viết đoạn văn về niềm vui đón mùa hè:\n“Hè về trong tiếng ve râm ran. Hè về trên những chùm phượng đỏ.”\nNên viết tiếp câu nào để đoạn văn vừa giữ được điệp ngữ, vừa nói rõ niềm vui ấy?",
+        o: ["Hè về trong tiếng cười giòn tan của lũ trẻ.", "Lũ trẻ ùa ra sân, tiếng cười giòn tan.", "Hè về mà trời mưa mãi, lũ trẻ ngồi buồn thiu.", "Mùa hè năm nay, lũ trẻ được nghỉ học từ đầu tháng Sáu."],
         x: "Câu viết tiếp phải lặp lại cụm từ “Hè về” ở đầu câu và nói lên niềm vui: tiếng cười giòn tan của lũ trẻ. Câu có “mưa mãi”, “buồn thiu” cũng lặp lại “Hè về” nhưng nói chuyện buồn. Câu “Lũ trẻ ùa ra sân” vui mà không có điệp ngữ. Câu còn lại chỉ báo tin nghỉ hè.", lv: 3 }
     ]
   },

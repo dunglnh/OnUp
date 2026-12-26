@@ -164,7 +164,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Mưa tinh nghịch gõ trống trên mái tôn.", "Mưa rơi rào rào trên mái tôn suốt đêm.", "Tiếng mưa trên mái tôn như tiếng trống.", "Mái tôn ướt đẫm sau trận mưa đêm."],
         x: "“Tinh nghịch gõ trống” là cách nói về một bạn nhỏ, ở đây lại dùng cho mưa, nên mưa có tính nết như người. Câu “Tiếng mưa trên mái tôn như tiếng trống.” là so sánh. Hai câu còn lại tả mưa, tả mái tôn như bình thường.", lv: 3 },
       { topic: "Dấu gạch ngang", type: "tf4", q: "Đoạn trò chuyện sau bị thiếu dấu gạch ngang ở đầu một số dòng:\n(1) Cô giáo hỏi cả lớp:\n(2) Các em đã thấy cầu vồng bao giờ chưa?\n(3) Cả lớp đồng thanh đáp:\n(4) Chúng em thấy rồi ạ!\nMỗi ý sau đúng hay sai?",
-        o: ["Dòng (1) thiếu dấu gạch ngang.", "Dòng (2) thiếu dấu gạch ngang.", "Dòng (3) thiếu dấu gạch ngang.", "Dòng (4) thiếu dấu gạch ngang."],
+        o: ["Dòng (1) cần dấu gạch ngang.", "Dòng (2) cần dấu gạch ngang.", "Dòng (3) cần dấu gạch ngang.", "Dòng (4) cần dấu gạch ngang."],
         a: [false, true, false, true],
         x: "Dòng (2) là câu cô giáo hỏi, dòng (4) là câu cả lớp đáp, nên đầu hai dòng này cần có dấu gạch ngang. Dòng (1) và dòng (3) là lời kể, cho biết ai sắp nói, nên không cần.", lv: 1 },
       { topic: "Dấu gạch ngang", type: "num", q: "Đọc đoạn sau:\n“Khi đi bơi, em nhớ:\n– khởi động kĩ;\n– tắm qua nước sạch;\n– luôn có người lớn đi cùng.”\nĐoạn trên nêu mấy việc cần nhớ?", ans: 3,

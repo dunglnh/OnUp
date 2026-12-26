@@ -168,7 +168,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Hai lần số tem của Hà là 56 con.", "Hà có 40 con tem.", "Vy có 28 con tem.", "Nếu Vy có thêm 8 con tem thì hai bạn có số tem bằng nhau."],
         a: [false, false, true, true],
         x: "Số tem của Hà là số lớn: (64 + 8) : 2 = 72 : 2 = 36 (con). Số tem của Vy: 36 − 8 = 28 (con). a) Sai: hai lần số tem của Hà là 72 con. b) Sai: Hà có 36 con; ra 40 là do lấy 64 : 2 rồi cộng cả 8. c) Đúng. d) Đúng: Vy thêm 8 con thì có 28 + 8 = 36 (con).", lv: 2 },
-      { topic: "Tổng và hiệu", type: "num", q: "Tìm số có hai chữ số, biết tổng hai chữ số của số đó là 11 và chữ số hàng chục hơn chữ số hàng đơn vị 3 đơn vị.", ans: 74,
+      { topic: "Tổng và hiệu", type: "num", q: "Tìm số có hai chữ số, biết tổng hai chữ số của số đó là 11 và lấy chữ số hàng chục trừ chữ số hàng đơn vị thì được 3.", ans: 74,
         x: "Chữ số hàng chục là số lớn: (11 + 3) : 2 = 7. Chữ số hàng đơn vị là: 7 − 3 = 4. Vậy số cần tìm là 74. Thử lại: 7 + 4 = 11 và 7 − 4 = 3.", lv: 3 }
     ]
   },

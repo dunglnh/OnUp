@@ -320,7 +320,7 @@ const CHECKS = [
     return fmtDec(sub(F(600000), tra)) + " đồng"; } },
   { has: "Người ta xếp 1 345 quyển vở vào các thùng, mỗi thùng chứa được 30 quyển", right: () => { assert.ok(1345 % 30, "phép chia có dư"); return F(Math.floor(1345 / 30) + 1); } },
   // Phiên BS4-5-hk1-toan-tv
-  { has: "Dựa vào tính chất của phép tính, cho biết mỗi ý sau đúng hay sai", right: (q) => q.o.map(dungPT) },
+  { has: "So sánh hai bên dấu “=” rồi cho biết mỗi ý sau đúng hay sai", right: (q) => q.o.map(dungPT) },
   // ô trái nhận ra bằng một cụm của đề, đáp số tính riêng; đúng một biểu thức ở cột phải có giá trị đó
   { has: "Nối mỗi bài toán với biểu thức dùng để tính đáp số", right: (q) => { const DAP = { "đã bán 30 cái": 12 * 8 - 30, "nướng thêm 12 khay, mỗi khay 8 cái": 30 + 12 * 8, "mỗi hộp 30 cái bánh, lấy ra từ mỗi hộp 12 cái": 8 * 30 - 8 * 12 };
     return q.l.map((l) => { const k = Object.keys(DAP).filter((x) => l.includes(x)); assert.equal(k.length, 1, "bài toán lạ: " + l); const m = q.r.filter((e) => eq(ev(e), F(DAP[k[0]]))); assert.equal(m.length, 1, "đúng một biểu thức cho bài: " + l); return m[0]; }); } },

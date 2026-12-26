@@ -357,7 +357,7 @@ const CHECKS = [
   // 235 × 16 = 3 760; Tú được 37,6 = 3 760 : 10^k, k là số chữ số Tú đã tách ở tích; đúng thì tách ba chữ số
   { has: "Bạn Tú tính 2,35 × 1,6 và được 37,6. Kết quả đó sai vì Tú đã", right: () => { const k = [0, 1, 2, 3, 4].find((i) => eq(F(235 * 16, 10 ** i), fr("37,6")));
     assert.ok(eq(F(235 * 16, 1000), ev("2,35 × 1,6")) && k > 0 && k !== 3, "2,35 × 1,6 tách ba chữ số"); return `đếm ${k < 3 ? "thiếu" : "thừa"} chữ số ở phần thập phân của hai thừa số`; } },
-  { has: "Đường chạy quanh một công viên dài 1,16 km. Sáng nay, chú Hùng chạy được 2,5 vòng", right: () => ev("1,16 × 2,5") },
+  { has: "Mỗi vòng chạy quanh công viên dài 1,16 km. Sáng nay, chú Hùng chạy được 2,5 vòng", right: () => ev("1,16 × 2,5") },
   /* Chia số thập phân */
   { has: "9,52 : 2,8 = ___", right: () => ev("9,52 : 2,8") },
   { has: "21 : 0,6 = ?", right: () => fmtDec(ev("21 : 0,6")) },
