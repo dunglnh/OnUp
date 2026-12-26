@@ -122,6 +122,185 @@ MON.forEach((S) => {
   console.log(`${S.mon} 4 cuối kì I, số câu chấm tự động của từng chủ đề (đề “Ôn chủ đề”): ` + it.map(([t, n]) => `${t} ${n}`).join("; "));
 });
 
+/* ---------- hình của câu riêng (Phiên BS4-hk1-tin-congnghe): hai cây thư mục, một chậu cây bổ dọc ---------- */
+const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+const nums = (s) => s.trim().split(/[\s,]+/).map(Number);
+const pts2 = (s) => { const v = nums(s), p = []; for (let i = 0; i < v.length; i += 2) p.push([v[i], v[i + 1]]); return p; };
+const TAGS = (svg, name) => [...svg.matchAll(new RegExp(`<${name} [^>]*>`, "g"))].map((m) => attrs(m[0]));
+const LINES = (svg) => TAGS(svg, "line").map((a) => ({ a: [+a.x1, +a.y1], b: [+a.x2, +a.y2] }));
+const TEXTS = (svg) => [...svg.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)].map((m) => { const a = attrs("<t " + m[1] + ">"); return { at: [+a.x, +a.y], t: m[2], fs: +(a["font-size"] || 15), anchor: a["text-anchor"] || "start" }; });
+const daDoc = new Set(); // hình đã đọc lại bằng code
+// chữ trong hình từ cỡ 13 và nằm trọn trong khung hình (ước bề rộng chữ theo Noto Sans)
+const chuHinh = (svg, at) => {
+  const v = nums(/viewBox="([^"]+)"/.exec(svg)[1]);
+  TEXTS(svg).forEach((t) => {
+    assert.ok(t.fs >= 13, `${at}: chữ “${t.t}” cỡ ${t.fs}, cần từ cỡ 13`);
+    assert.ok(t.at[0] >= v[0] && t.at[0] + 0.56 * t.fs * [...t.t].length <= v[0] + v[2] && t.at[1] - 0.75 * t.fs >= v[1] && t.at[1] + 0.25 * t.fs <= v[1] + v[3], `${at}: chữ “${t.t}” tràn khỏi khung hình`);
+  });
+};
+/* Cây thư mục (vẽ và đọc như docCay của tests/tin-congnghe5-ck1.js): mỗi dòng một tên, lùi vào 26 đơn vị mỗi mức, dòng đầu là ổ đĩa; bên trái
+   tên một biểu tượng: ổ đĩa tô màu line, thư mục tô màu sun, tệp tô màu surface (tên có đuôi). Cha của một dòng là dòng gần nhất phía trên có
+   mức nhỏ hơn một; mỗi thư mục có con một đoạn nối dọc, mỗi con một đoạn nối ngang, không có đoạn thừa. Trả về { cha(tên), tep(tên): mọi tệp
+   bên trong, kể cả trong thư mục con; ngay(tên): tệp nằm ngay bên trong }. */
+const docCay = (svg) => {
+  daDoc.add(svg);
+  const tx = TEXTS(svg).sort((a, b) => a.at[1] - b.at[1]), x0 = tx[0].at[0], rc = TAGS(svg, "rect").map((a) => ({ x: +a.x, y: +a.y, w: +a.width, h: +a.height, fill: a.fill }));
+  const nut = tx.map((t) => {
+    const d = (t.at[0] - x0) / 26;
+    assert.ok(Number.isInteger(d) && d >= 0, `“${t.t}” lùi vào đúng bội của 26 đơn vị`);
+    const ic = rc.filter((k) => k.x + k.w <= t.at[0] - 4 && k.x >= t.at[0] - 24 && k.y < t.at[1] && k.y + k.h > t.at[1] - 12);
+    assert.equal(ic.length, 1, `“${t.t}” có đúng một biểu tượng bên trái`);
+    const loai = { line: "o", sun: "thu-muc", surface: "tep" }[ic[0].fill];
+    assert.ok(loai, `biểu tượng của “${t.t}” tô màu line, sun hoặc surface`);
+    return { ten: t.t, d, y: t.at[1], ic: ic[0], loai };
+  });
+  assert.ok(/^Ổ đĩa [A-Z]:$/.test(nut[0].ten) && nut[0].loai === "o" && rc.length === nut.length, "dòng đầu ghi “Ổ đĩa D:”, mỗi dòng đúng một biểu tượng");
+  assert.equal(new Set(nut.map((v) => v.ten)).size, nut.length, "mỗi tên chỉ một dòng");
+  nut.forEach((v, i) => {
+    if (i === 0) return;
+    assert.ok(v.d >= 1 && v.d <= nut[i - 1].d + 1, `“${v.ten}” chỉ sâu hơn dòng trên tối đa một mức`);
+    for (let j = i - 1; j >= 0; j--) if (nut[j].d === v.d - 1) { v.cha = nut[j]; break; }
+    assert.equal(v.loai === "tep", /\.[a-z0-9]{2,4}$/.test(v.ten), `“${v.ten}”: tên có đuôi thì là tệp, không thì là thư mục`);
+    assert.ok(v.cha.loai !== "tep" && v.loai !== "o", `“${v.ten}” nằm trong ổ đĩa hoặc thư mục`);
+  });
+  const ln = LINES(svg), dung = new Set();
+  const tim = (f, s) => { const k = ln.filter((l, i) => !dung.has(i) && f(l)); assert.equal(k.length, 1, s); dung.add(ln.indexOf(k[0])); };
+  nut.forEach((p) => {
+    const con = nut.filter((v) => v.cha === p); if (!con.length) return;
+    const cx = p.ic.x + p.ic.w / 2;
+    tim((l) => l.a[0] === cx && l.b[0] === cx && Math.abs(Math.min(l.a[1], l.b[1]) - (p.ic.y + p.ic.h)) <= 2 && close(Math.max(l.a[1], l.b[1]), con[con.length - 1].y - 6), `“${p.ten}” có đoạn nối dọc xuống tới con cuối`);
+    con.forEach((c) => tim((l) => l.a[1] === c.y - 6 && l.b[1] === c.y - 6 && Math.min(l.a[0], l.b[0]) === cx && Math.abs(Math.max(l.a[0], l.b[0]) - c.ic.x) <= 3, `“${c.ten}” có đoạn nối ngang tới “${p.ten}”`));
+  });
+  assert.equal(dung.size, ln.length, "cây thư mục không có đoạn nối thừa");
+  const theo = (s) => { const v = nut.find((k) => k.ten === s); assert.ok(v, "cây không có “" + s + "”"); return v; };
+  const trong = (v, p) => { for (let k = v.cha; k; k = k.cha) if (k === p) return true; return false; };
+  return { cha: (s) => theo(s).cha.ten, tep: (s) => nut.filter((v) => v.loai === "tep" && trong(v, theo(s))).map((v) => v.ten), ngay: (s) => nut.filter((v) => v.loai === "tep" && v.cha === theo(s)).map((v) => v.ten) };
+};
+/* Chậu cây bổ dọc: hai đường gấp khúc là thành và nửa đáy chậu, giữa hai nửa đáy là lỗ thoát nước; đa giác tô sun-soft là giá thể; hình bầu dục
+   tô line nằm sát đáy, che hết lỗ, là viên sỏi; các hình bầu dục tô ok-soft là lá. Mỗi số có một đường chỉ, đầu kia là chấm tròn nằm trên phần
+   được chỉ. Trả về { số: phần }. */
+const docChau = (svg) => {
+  daDoc.add(svg);
+  const el = TAGS(svg, "ellipse").map((a) => ({ x: +a.cx, y: +a.cy, rx: +a.rx, ry: +a.ry, fill: a.fill })), thanh = TAGS(svg, "polyline").map((a) => pts2(a.points));
+  const dat = TAGS(svg, "polygon").filter((a) => a.fill === "sun-soft").map((a) => pts2(a.points)), soi = el.filter((e) => e.fill === "line"), la = el.filter((e) => e.fill === "ok-soft");
+  assert.ok(thanh.length === 2 && dat.length === 1 && soi.length === 1 && la.length >= 2, "chậu có hai thành, một lớp giá thể, một viên sỏi, có lá");
+  const day = Math.max(...thanh.flat().map((p) => p[1])), mep = thanh.map((t) => t.filter((p) => p[1] === day).map((p) => p[0])), lo = [Math.max(...mep[0]), Math.min(...mep[1])];
+  assert.ok(lo[0] < lo[1] && soi[0].x - soi[0].rx < lo[0] && soi[0].x + soi[0].rx > lo[1] && close(soi[0].y + soi[0].ry, day), "viên sỏi nằm sát đáy, che hết lỗ thoát nước");
+  const trong = (p, g) => { let k = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) if (g[i][1] > p[1] !== g[j][1] > p[1] && p[0] < ((g[j][0] - g[i][0]) * (p[1] - g[i][1])) / (g[j][1] - g[i][1]) + g[i][0]) k = !k; return k; };
+  const trongEl = (p, e) => ((p[0] - e.x) / e.rx) ** 2 + ((p[1] - e.y) / e.ry) ** 2 <= 1;
+  const cach = (p, a, b) => { const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2))); return Math.hypot(p[0] - a[0] - t * (b[0] - a[0]), p[1] - a[1] - t * (b[1] - a[1])); };
+  const cham = TAGS(svg, "circle").map((a) => [+a.cx, +a.cy]), ln = LINES(svg), ra = {};
+  TEXTS(svg).forEach((t) => {
+    const l = ln.filter((k) => [k.a, k.b].some((p) => Math.abs(p[1] - (t.at[1] - 5)) <= 2 && Math.min(Math.abs(p[0] - t.at[0]), Math.abs(p[0] - t.at[0] - 9)) <= 10));
+    assert.equal(l.length, 1, `số ${t.t} có đúng một đường chỉ`);
+    const c = cham.filter((p) => [l[0].a, l[0].b].some((k) => close(k[0], p[0]) && close(k[1], p[1]))); assert.equal(c.length, 1, `đường chỉ của số ${t.t} có một chấm ở đầu`);
+    const p = c[0], phan = trongEl(p, soi[0]) ? "viên sỏi" : la.some((e) => trongEl(p, e)) ? "lá cây" : thanh.some((g) => g.slice(1).some((k, i) => cach(p, g[i], k) <= 2.5)) ? "thành chậu" : trong(p, dat[0]) ? "lớp giá thể" : "";
+    assert.ok(phan && !Object.values(ra).includes(phan), `số ${t.t} chỉ vào một phần riêng của chậu cây`); ra[t.t] = phan;
+  });
+  assert.equal(Object.keys(ra).length, cham.length, "mỗi chấm một số");
+  return ra;
+};
+
+/* ---------- bảng tra cho câu riêng (sách Tin học 4, Công nghệ 4 in năm 2026) ---------- */
+// Tin học 4 Bài 2 (tr. 11, 13): ngón tay phụ trách từng phím số
+const NGON = { 1: "út trái", 2: "áp út trái", 3: "giữa trái", 4: "trỏ trái", 5: "trỏ trái", 6: "trỏ phải", 7: "trỏ phải", 8: "giữa phải", 9: "áp út phải", 0: "út phải" };
+const HANG_CHU = "qwertyuiop"; // hàng phím trên, từ trái sang phải; tay phải gõ từ y
+// Bài 7 (tr. 31): kiểu gõ Telex; từ có một nguyên âm, phím dấu thanh gõ ở cuối từ
+const telex = (w) => {
+  const DAU = { s: "\u0301", f: "\u0300", r: "\u0309", x: "\u0303", j: "\u0323" }, m = /^(.*?)([sfrxj])?$/.exec(w);
+  const t = m[1].replace(/aa/g, "â").replace(/aw/g, "ă").replace(/ee/g, "ê").replace(/oo/g, "ô").replace(/ow/g, "ơ").replace(/uw/g, "ư").replace(/dd/g, "đ"), na = t.match(/[aăâeêioôơuưy]/g) || [];
+  assert.equal(na.length, 1, "bộ gõ thử chỉ nhận từ có một nguyên âm: " + w);
+  return t.replace(na[0], (na[0] + (m[2] ? DAU[m[2]] : "")).normalize("NFC"));
+};
+// cặp nối đúng của các câu nối cột (vế trái → vế phải)
+const NOI = {
+  // Tin học: việc hại máy (Bài 1), điều cần biết → từ khoá (Bài 4), việc làm → điều dễ xảy ra (Bài 5), dùng phần mềm không có bản quyền → thiệt hại (Bài 6, tr. 29)
+  "Cầm mép màn hình để nhấc máy tính xách tay": "Bản lề lỏng ra, dễ gãy", "Để chân ghế đè lên dây sạc": "Bị đứt ngầm, không vào điện", "Cắm USB nhặt được vào máy tính": "Dễ bị nhiễm virus",
+  "Chiều nay có cần mang áo mưa không?": "dự báo thời tiết", "“Window” nghĩa là gì?": "từ điển tiếng Anh", "Đội tuyển nước mình tối qua thắng hay thua?": "kết quả bóng đá",
+  "Xoá một tệp nằm trong thư mục của trò chơi đã cài": "Mở lên thì báo lỗi, không chạy được", "Rút USB ra khi máy đang chép dở": "Bản sao bị thiếu, phải làm lại từ đầu",
+  "Đặt tên các bài làm là «1», «2», «3»": "Lúc cần không nhớ bài nào ở đâu",
+  "Phần mềm báo lỗi giữa chừng": "Không biết nhờ ai sửa giúp", "Đoàn kiểm tra đến cửa hàng": "Bị phạt tiền", "Phần mềm có kèm chương trình lạ": "Ảnh, thư riêng bị lấy trộm",
+  // Công nghệ: công dụng khác (Bài 1, tr. 10), bộ phận cây sen (Bài 2, tr. 15), đặc điểm nhận ra cây (hình tr. 7–8), nguồn gốc giá thể (Bài 3,
+  // tr. 19), việc làm chưa đúng khi trồng (Bài 5), dấu hiệu của cây (Bài 6)
+  "Hoa oải hương": "Làm nước hoa, túi thơm", "Hoa cúc": "Phơi khô, pha trà uống", "Cây nha đam": "Lấy phần thịt lá nấu chè",
+  "Hạt sen": "Nấu chè", "Ngó sen": "Trộn nộm (gỏi)", "Lá sen": "Gói xôi, gói cốm", "Bông sen": "Cắm lọ, dâng lễ",
+  "Nha đam": "Lá mọng, mép có gai nhỏ, bên trong nhầy", "Lưỡi hổ": "Lá dẹt, cứng, mọc thẳng đứng, viền vàng", "Lan ý": "Hoa trắng, cong như chiếc thìa",
+  "Phát lộc": "Thân có đốt như tre, cắm trong lọ nước vẫn sống",
+  "Trấu hun": "Vỏ của hạt thóc", "Mùn cưa": "Gỗ được xẻ ở xưởng mộc", "Than bùn": "Cây cỏ mục lâu năm ở đầm lầy",
+  "Trồng xong mà quên tưới nước": "Cây héo, lá rũ xuống", "Nén giá thể thật chặt quanh gốc": "Rễ khó mọc dài ra", "Để xẻng dính đất ngoài mưa": "Dụng cụ mau gỉ, hỏng",
+  "Lá mềm rũ, nhấc chậu thấy nhẹ bẫng": "Thiếu nước", "Lá thủng lỗ chỗ, mép lá nham nhở": "Bị sâu, ốc sên ăn", "Gốc cây mềm nhũn, rễ có mùi thối": "Thừa nước"
+};
+// thứ tự của hai câu sắp xếp: từ khoá từ rộng đến hẹp (giấy → việc gấp giấy → gấp con vật → cách gấp đúng con hạc), sao chép tệp (Bài 5, tr. 25)
+const BUOC = [
+  [/^giấy$/, /^gấp giấy$/, /^gấp con vật bằng giấy$/, /^cách gấp con hạc giấy$/],
+  [/^Mở thư mục có tệp/, /^Nháy chọn tệp/, /lệnh Copy/, /^Mở USB rồi chọn lệnh Paste$/]
+];
+
+/* ---------- tính lại câu riêng: has (chữ có trong đề bài), right(q) (đáp án tính bằng code; với câu nối, sắp xếp, đúng/sai 4 ý: xét xong trả
+   về true) ---------- */
+const motDung = (q, f) => { assert.deepEqual(q.o.map((o) => Boolean(f(o))), q.o.map((o, i) => i === 0), "chỉ lựa chọn đầu khớp: " + q.q.slice(0, 50)); return q.o[0]; };
+const theoBang = (q, bang) => { const a = q.o.map((o) => { const k = bang.filter(([re]) => re.test(o)); assert.equal(k.length, 1, "ý chưa có (hay khớp hai dòng) trong bảng: " + o); return typeof k[0][1] === "function" ? k[0][1](o) : k[0][1]; }); assert.deepEqual(q.a, a, "Đ/S theo bảng: " + q.q.slice(0, 50)); return true; };
+const dungSaiX = (q) => { q.a.forEach((a, i) => { const m = new RegExp(`(?:^|[ ,])${"abcd"[i]}\\)[^:]*: `).exec(q.x) || new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* (Đúng|Sai)`).exec(q.x); assert.ok(m, `lời giải nhắc ý ${"abcd"[i]}`); assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi đúng ${a ? "Đúng" : "Sai"}`); }); };
+const noi = (q) => { q.l.forEach((l, i) => { assert.ok(NOI[l], "vế trái chưa có trong bảng NOI: " + l); assert.equal(q.r[i], NOI[l], "cặp nối của " + l); }); q.r.slice(q.l.length).forEach((x) => assert.ok(!q.l.some((l) => NOI[l] === x), "ô thừa đúng với một vế trái: " + x)); return true; };
+const buoc = (q, res) => { assert.equal(q.o.length, res.length); q.o.forEach((o, i) => assert.deepEqual(res.map((re) => re.test(o)), res.map((_, k) => k === i), "bước " + (i + 1) + ": " + o)); return true; };
+const CHECKS = [
+  // Tin học 4
+  { S: T, has: "Hân dùng ngón nào để gõ số", right: (q) => { const so = /để gõ số (\d)/.exec(q.q)[1]; assert.ok(q.q.includes(`điểm ${so} vào`)); return motDung(q, (o) => o.toLowerCase().replace(" tay ", " ") === NGON[so]); } },
+  { S: T, has: "Dòng nào gõ phím cách và dấu câu đúng", right: (q) => motDung(q, (o) => !/\s[,.]/.test(o) && !/,(?! \S)/.test(o) && /\.$/.test(o)) },
+  { S: T, has: "Bạn cần gõ số nhà", right: (q) => { const so = /số nhà (\d+)/.exec(q.q)[1], d = [...so].map((c) => NGON[c]).join(", "); return motDung(q, (o) => o.toLowerCase() === d); } },
+  { S: T, has: "Vy đã dùng mấy ngón tay khác nhau", right: (q) => { const p = /phím số ([\d, ]+) bằng/.exec(q.q)[1].split(", "); assert.equal(p.length, 4); return new Set(p.map((c) => NGON[c])).size; } },
+  { S: T, has: "Linh định gõ chữ", right: (q) => {
+    const cap = [...q.q.matchAll(/“(\w)” thì máy hiện “(\w)”/g)].map((m) => [HANG_CHU.indexOf(m[1]), HANG_CHU.indexOf(m[2])]);
+    assert.ok(cap.length === 2 && cap.every(([a, b]) => a >= HANG_CHU.indexOf("y") && b === a + 1), "hai chữ do tay phải gõ, máy hiện chữ ở ngay bên phải");
+    assert.ok(/tay trái gõ vẫn đúng/.test(q.q) && /lệch sang phải một phím/.test(q.x)); return motDung(q, (o) => /tay phải/.test(o)); } },
+  { S: T, has: "Trang web của một vườn thú", right: (q) => theoBang(q, [[/^Bài viết/, "văn bản"], [/^Tấm ảnh/, "hình ảnh"], [/^Đoạn quay/, "video"], [/nghe .*hót/, "âm thanh"]].map(([re, d]) => [re, (o) => new RegExp("thông tin dạng " + d + "\\.$").test(o)])) },
+  { S: T, has: "tìm công thức làm bánh trôi", right: (q) => theoBang(q, [[/./, (o) => /bánh trôi/.test(o)]]) },
+  { S: T, has: "con hạc giấy", right: (q) => buoc(q, BUOC[0]) },
+  { S: T, has: "thêm một bản của tệp", right: (q) => buoc(q, BUOC[1]) },
+  { S: T, has: "nằm ngay trong thư mục nào", right: (q) => { const c = docCay(q.svg), t = /[Tt]hư mục «([^»]+)» nằm/.exec(q.q)[1]; return motDung(q, (o) => o === c.cha(t)); } },
+  { S: T, has: "Trong USB có thêm mấy tệp", right: (q) => {
+    const c = docCay(q.svg), t = /thư mục «([^»]+)»/.exec(q.q)[1], n = c.tep(t).length, k = c.ngay(t).length;
+    assert.ok(k > 0 && k < n && q.x.includes(`${k} + ${n - k} = ${n}`), "có tệp nằm ngay trong và tệp trong thư mục con; lời giải ghi phép cộng"); return n; } },
+  { S: T, has: "học bảng nhân", right: (q) => theoBang(q, [[/là tác giả của phần mềm/, true], [/có quyền cho mọi người dùng/, true], [/có quyền bán/, true], [/đem bán lại/, false]]) },
+  { S: T, has: "trình chiếu từ trang đầu tiên", right: () => "F5" },
+  { S: T, has: "dùng kiểu gõ Telex", right: (q) => {
+    const [muon, ra] = [...q.q.matchAll(/“(\S+) tràm”/g)].map((m) => m[1].toLowerCase()), [sai, dung] = [...q.x.matchAll(/gõ (\w+f)\b/gi)].map((m) => m[1].toLowerCase()), k = new Set();
+    assert.ok(telex(sai) === ra && telex(dung) === muon && telex("tramf") === "tràm", "chữ gõ trong lời giải ra đúng hai chữ của đề");
+    for (let i = 0; i <= sai.length; i++) for (const c of "abcdefghijklmnopqrstuvwxyz") { const w = sai.slice(0, i) + c + sai.slice(i); let t; try { t = telex(w); } catch { continue; } if (t === muon) k.add(c); }
+    assert.equal(k.size, 1, "chỉ một phím thêm vào thì ra đúng chữ"); return [...k][0]; } },
+  { S: T, has: "lỡ tay chọn hiệu ứng", right: (q) => { // mỗi trang một hiệu ứng, chọn sau thay chọn trước: muốn lại hiệu ứng đầu thì chọn lại cho đúng trang đó
+    const h = [...q.q.matchAll(/hiệu ứng(?: chuyển trang)? ([A-Z]\w+)(?: cũng)? cho trang (\d)/g)].map((m) => [m[1], m[2]]); assert.ok(h.length === 2 && h[0][1] === h[1][1] && h[0][0] !== h[1][0] && q.q.includes(`thích ${h[0][0]} hơn`));
+    return motDung(q, (o) => o === `Chọn trang ${h[0][1]} rồi chọn lại ${h[0][0]}`); } },
+  // Công nghệ 4
+  { S: C, has: "Bao đó đủ cho nhiều nhất mấy chậu", right: (q) => { const [m, b] = [/cần (\d+) lít/, /giá thể (\d+) lít/].map((re) => +re.exec(q.q)[1]), n = Math.floor(b / m); assert.ok(b % m > 0 && q.x.includes(`${b} : ${m} = ${n} (dư ${b % m})`), "chia có dư, lời giải ghi phép chia"); return n; } },
+  { S: C, has: "cần thêm mấy cốc nước lạnh", right: (q) => { const [soi, lanh, co] = [/cứ (\d+) cốc nước sôi/, /với (\d+) cốc nước lạnh/, /(\d+) cốc nước sôi\. /].map((re) => +re.exec(q.q)[1]); assert.ok(soi === 2 && lanh === 3 && co % soi === 0, "2 phần nước sôi, 3 phần nước lạnh (tr. 22)"); const n = (co / soi) * lanh; assert.ok(q.x.includes(`${lanh} × ${co / soi} = ${n}`)); return n; } },
+  { S: C, has: "bắt đầu ngâm hạt lúc nào", right: (q) => {
+    const [a, b] = /từ (\d+) đến (\d+) giờ/.exec(q.q).slice(1).map(Number), gio = (s) => (/tối hôm trước/.test(s) ? 20 - 24 : +/(\d+) giờ/.exec(s)[1] + (/chiều/.test(s) ? 12 : 0)), gieo = gio(/lúc (\d+ giờ chiều)/.exec(q.q)[1]);
+    assert.ok(a === 2 && b === 5, "ngâm hạt từ 2 giờ đến 5 giờ (tr. 22)"); return motDung(q, (o) => gieo - gio(o) >= a && gieo - gio(o) <= b); } },
+  { S: C, has: "chưa có mầm nào", right: (q) => theoBang(q, [[/gieo thưa/, false], [/bị mốc/, true], [/ngâm nước ấm \d+ giờ/, (o) => { const h = +/(\d+) giờ/.exec(o)[1]; return h < 2 || h > 5; }], [/văng ra ngoài/, true]]) },
+  { S: C, has: "Số mấy chỉ vào lớp giá thể", right: (q) => {
+    const c = docChau(q.svg), k = Object.keys(c).find((n) => c[n] === "lớp giá thể");
+    Object.entries(c).forEach(([n, p]) => assert.ok(new RegExp(`số ${n} chỉ ${p}`, "i").test(q.x), `lời giải nói số ${n} chỉ ${p}`)); return +k; } },
+  { S: C, has: "trồng cây dạ yến thảo", right: (q) => theoBang(q, [[/nhẹ tay để rễ/, true], [/lên cả lá/, false], [/Chọn chậu vừa/, true], [/rơi vãi/, false]]) },
+  { S: C, has: "Hiền đã tưới mấy lần", right: (q) => {
+    const [k, d, c] = [/tưới (\d+) ngày một lần/, /vào ngày (\d+) tháng 11/, /hết ngày (\d+) tháng 11/].map((re) => +re.exec(q.q)[1]), ng = []; for (let x = d; x <= c; x += k) ng.push(x);
+    assert.ok(q.x.includes("ngày " + ng.join(", ") + ".") && q.x.includes("ngày " + (ng[ng.length - 1] + k)), "lời giải kể đủ các ngày tưới và lần kế tiếp"); return ng.length; } }
+];
+let n = 0;
+const checked = new Set();
+CHECKS.forEach((c) => {
+  const m = c.S.mine.filter((q) => q.q.includes(c.has));
+  assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu riêng, có ${m.length}`);
+  const q = m[0], at = ten.get(q) + ": " + c.has, want = c.right(q);
+  if (want !== true) { const got = q.type === "num" ? q.ans : q.type === "fill" ? q.ans[0] : q.o[0]; assert.ok(typeof want === "number" ? close(got, want) : got === want, `${at}: đáp án ${JSON.stringify(got)}, tính được ${JSON.stringify(want)}`); }
+  checked.add(q); n++;
+});
+mine.filter((q) => q.type === "match").forEach((q) => { noi(q); checked.add(q); n++; });
+mine.filter((q) => q.type === "tf4").forEach(dungSaiX);
+// câu riêng có hình, câu trả lời bằng số, câu nối, sắp xếp, điền, đúng/sai 4 ý nào cũng phải có kiểm tra ở trên
+mine.filter((q) => q.svg || ["num", "order", "match", "fill", "tf4"].includes(q.type)).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
+mine.filter((q) => q.svg).forEach((q) => { assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)); chuHinh(q.svg, ten.get(q)); const k = Quiz.svg(q.svg); assert.ok(k.svg && !k.problems.length, "bộ lọc hình bỏ bớt: " + q.q.slice(0, 40)); });
+
 /* ---------- dạng câu, lựa chọn ---------- */
 MON.forEach((S) => {
   const kieu = {};
@@ -183,8 +362,11 @@ const r = MON.map((S) => {
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu cùng kho (xem tay):\n" + r.chuLo.join("\n"));
 // đã xem (Phiên 9ad), không lộ thật: chữ “bàn phím” ở câu khác (gõ bàn phím, câu nối chức năng các bộ phận) không cho biết bàn phím là
 // phần cứng (tin:de1#1; lựa chọn sai đều là phần mềm); “Ngón cái tay phải” là lựa chọn sai của tin:de2#4, không cho biết ngón gõ phím cách.
+// Phiên BS4-hk1-tin-congnghe thêm hai câu gõ phím cũng nhắc “bàn phím” (đèn Caps Lock trên bàn phím, gờ nổi trên bàn phím); “nhấn phím
+// Enter” ở câu đổi tên tệp, tạo thư mục là để nhận tên mới, không cho biết cách bắt đầu tìm kiếm (tin:ngau-nhien#25).
 const DA_XEM = ["tin:de1#3 → tin:de1#1: Bàn phím", "tin:de1#4 → tin:de1#1: Bàn phím", "tin:de2#1 → tin:de1#1: Bàn phím", "tin:note1 → tin:de1#1: Bàn phím",
-  "tin:de2#4 → tin:de1#4: Ngón cái"];
+  "tin:de2#4 → tin:de1#4: Ngón cái", "tin:ngau-nhien#8 → tin:de1#1: Bàn phím", "tin:ngau-nhien#12 → tin:de1#1: Bàn phím",
+  "tin:de1#8 → tin:ngau-nhien#25: Nhấn phím Enter", "tin:de2#9 → tin:ngau-nhien#25: Nhấn phím Enter"];
 // lộ cũ (đề làm ở Phiên N3, N3b, trước khi có script; Phiên 9ad không sửa chữ câu, ghi ở Pull Request để phiên sau sửa): đề bài tin:de1#3
 // và lời giải tin:de1#4 có “hàng phím cơ sở”, đáp án của câu điền tin:de2#3 (cùng chủ đề: đề “Ôn chủ đề” rút chung); lời giải
 // congnghe:de2#3 nêu hoa đào nở dịp Tết (đáp án congnghe:de1#3), lời giải congnghe:de1#3, de1#4 nêu hoa sen nở mùa hè, sống dưới nước
@@ -194,6 +376,33 @@ const LO_CHU_CU = ["tin:de1#3 → tin:de2#3: cơ sở", "tin:de1#3 → tin:de2#3
 assert.deepEqual(r.chuLo.slice().sort(), DA_XEM.concat(LO_CHU_CU).sort(), "đáp án bằng chữ có ở câu cùng kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM (câu đã sửa thì bỏ khỏi LO_CHU_CU)");
 const LO_CU = [];
 assert.deepEqual(r.lo, LO_CU, "lộ đáp án:\n" + r.lo.join("\n"));
+
+/* ---------- tự thử: cài lỗi vào hình, bảng, câu thì bộ đọc hình, phép tính lại và bộ dò lộ phải báo ---------- */
+{
+  const cau = (has) => { const q = mine.find((k) => k.q.includes(has)); assert.ok(q, "tự thử: không thấy câu " + has); return q; };
+  const thu = (has, doi, loi) => { const q = cau(has), c = CHECKS.find((k) => k.has === has), m = Object.assign({}, q, doi(q)); assert.throws(() => { const w = c.right(m); if (w !== true) assert.equal(m.type === "num" ? m.ans : m.type === "fill" ? m.ans[0] : m.o[0], w); }, loi, "tự thử không báo: " + has); };
+  const c1 = cau("nằm ngay trong thư mục nào").svg, c2 = cau("Trong USB có thêm mấy tệp").svg, c3 = cau("Số mấy chỉ vào lớp giá thể").svg;
+  assert.throws(() => docCay(c1.replace(/<line [^>]*\/>/, "")), /đoạn nối/); // thiếu một đoạn nối
+  assert.throws(() => docCay(c1.replace('x="86" y="154"', 'x="80" y="154"')), /bội của 26/); // tên lùi sai mức
+  assert.throws(() => docCay(c2.replace('fill="surface"', 'fill="sun"')), /tên có đuôi/); // tệp vẽ thành thư mục
+  assert.throws(() => docChau(c3.replace(/<circle [^>]*\/>/, "")), /chấm/); // mất một chấm
+  assert.throws(() => docChau(c3.replace('cx="160" cy="188" rx="20"', 'cx="160" cy="188" rx="8"')), /che hết lỗ/); // sỏi bé hơn lỗ
+  thu("Số mấy chỉ vào lớp giá thể", (q) => ({ svg: q.svg.replace(">2</text>", ">9</text>").replace(">3</text>", ">2</text>").replace(">9</text>", ">3</text>") })); // đổi chỗ hai số
+  thu("Trong USB có thêm mấy tệp", (q) => ({ ans: 2 })); // quên thư mục con
+  thu("Vy đã dùng mấy ngón tay khác nhau", () => ({ ans: 4 }));
+  thu("Bạn cần gõ số nhà", (q) => ({ q: q.q.replace("213", "231") }));
+  thu("dùng kiểu gõ Telex", () => ({ ans: ["f"] }));
+  thu("bắt đầu ngâm hạt lúc nào", (q) => ({ q: q.q.replace("4 giờ chiều", "8 giờ tối") }));
+  thu("Bao đó đủ cho nhiều nhất mấy chậu", (q) => ({ q: q.q.replace("25 lít", "28 lít") }));
+  thu("Hiền đã tưới mấy lần", (q) => ({ q: q.q.replace("hết ngày 20", "hết ngày 25") }));
+  thu("chưa có mầm nào", (q) => ({ o: q.o.map((o) => o.replace("ấm 3 giờ", "ấm 9 giờ")) }));
+  thu("con hạc giấy", (q) => ({ o: [q.o[1], q.o[0], q.o[2], q.o[3]] }));
+  { const q = cau("Nối mỗi bộ phận của cây sen"); assert.throws(() => noi(Object.assign({}, q, { r: [q.r[1], q.r[0]].concat(q.r.slice(2)) })), /cặp nối/); }
+  // bộ dò lộ: lời giải câu khác nêu đáp án bằng chữ, cả hai vế một cặp nối, cả chuỗi của câu sắp xếp
+  const gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x }), ba = cau("Đào bích và đào phai"), dl = (q, x) => { const k = doLo([q, gia(ba, x)], (y) => y.q.slice(0, 9)); return k.lo.concat(k.chuLo).length; };
+  assert.equal(dl(cau("rễ phụ mọc từ cành"), "Đó là cây sanh."), 1); assert.equal(dl(cau("Nối mỗi bộ phận của cây sen"), "Hạt sen dùng nấu chè."), 1);
+  assert.equal(dl(cau("thêm một bản của tệp"), cau("thêm một bản của tệp").o.join(" → ")), 1); assert.equal(dl(cau("rễ phụ mọc từ cành"), "Cây này mọc chậm."), 0);
+}
 
 /* ---------- không chép sách: so với chữ OCR (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
