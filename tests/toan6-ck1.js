@@ -1,11 +1,11 @@
 // Tính lại đáp án ngân hàng Toán 6 cuối kì I (data/banks/6-toan.js): hai đề cố định toan6-ck1-de1, toan6-ck1-de2 và các câu
-// riêng của đề ngẫu nhiên toan6-ck1-ngau-nhien (Phiên N4; 30 câu cuối là chủ đề “Toán thực tế, suy luận” của Phiên 9ae, L59: bảng TT,
-// bảng dạng × mức, dò lộ đáp án trong chủ đề và với cả kho). Mỗi câu: kiểm tra đề có đúng số liệu (has) rồi so đáp án với kết quả
+// riêng của đề ngẫu nhiên toan6-ck1-ngau-nhien (Phiên N4; câu riêng 59–88 là chủ đề “Toán thực tế, suy luận” của Phiên 9ae, L59: bảng TT,
+// bảng dạng × mức, dò lộ đáp án trong chủ đề và với cả kho; hai câu cuối của Phiên BS6-8-hk1-toan: bảng them, THEM). Mỗi câu: kiểm tra đề có đúng số liệu (has) rồi so đáp án với kết quả
 // tính bằng code: trắc nghiệm o[0], điền khuyết ans[0], đúng/sai a, đúng/sai 4 ý a (4 ý), trả lời bằng số ans, nối cột r[i] của
 // từng ô l[i], sắp xếp thứ tự o; tự luận: các số trong thang chấm và đáp án gợi ý. Câu có hình: đọc toạ độ trong hình (trục số,
 // tứ giác trên lưới ô vuông, cạnh song song, vuông góc, bằng nhau, diện tích, chu vi, trục và tâm đối xứng) rồi mới tính.
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv, mỗi ô (chủ đề, mức) có ít nhất gấp đôi số câu ô đó rút, rút thử nhiều lần
-// ra đúng 9 Biết, 8 Hiểu, 8 Vận dụng (Phiên 9ae; trước đó 10 – 8 – 7), nhiều nhất 2 câu tự luận.
+// ra đúng 9 Biết, 8 Hiểu, 8 Vận dụng (Phiên 9ae; trước đó 10 – 8 – 7), nhiều nhất 2 câu tự luận; mọi chủ đề có từ 10 câu chấm tự động.
 // Chạy: node tests/toan6-ck1.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -474,6 +474,29 @@ const TT = [
     assert.equal(kq.size, 1, "mọi tháng thoả đề cho cùng một đáp án"); return [...kq][0]; } }
 ];
 own.push(...TT);
+/* ---------- câu riêng thêm ở Phiên BS6-8-hk1-toan (sau 88 câu riêng cũ), đúng ô ghi ở THEM (chủ đề|mức → số câu): “Tính đối xứng” đủ 10 câu
+   chấm tự động cho đề “Ôn chủ đề” ----------
+   Hình lục giác vẽ bằng toạ độ làm tròn đến 0,1 nên so ảnh của các đỉnh với sai số 0,3. */
+const THEM = { "Tính đối xứng|1": 1, "Tính đối xứng|2": 1 };
+const trungGan = (P, Q) => P.length === Q.length && Q.every((q) => P.some((p) => dist(p, q) < 0.3));
+const them = [
+  { has: "M và N là trung điểm của hai cạnh đối AB, DE của hình lục giác đều ABCDEF", right: (q) => {
+    const p = tuGiac(q.svg, ["A", "B", "C", "D", "E", "F"]), P = Object.values(p), ch = dots(q.svg); assert.equal(ch.length, 2);
+    assert.ok(sides(P).every((v) => close(Math.hypot(...v), Math.hypot(...sides(P)[0]), 5e-3)) && goc(P).every((g) => Math.abs(g - 120) < 0.3), "hình lục giác đều");
+    p.M = dinh(ch, q.svg, "M"); p.N = dinh(ch, q.svg, "N");
+    [["M", "A", "B"], ["N", "D", "E"]].forEach(([m, a, b]) => assert.ok(dist(p[m], [(p[a][0] + p[b][0]) / 2, (p[a][1] + p[b][1]) / 2]) < 0.2, m + " là trung điểm của " + a + b));
+    const m = q.o.filter((o) => { const [x, y] = /^Đường thẳng (\w)(\w)$/.exec(o).slice(1).map((k) => p[k]); return trungGan(P, doiXung(P, x, sub(y, x))); }); assert.equal(m.length, 1); return m[0];
+  } },
+  { has: "để phần tô màu có tâm đối xứng là điểm O?", right: (q) => {
+    const o = [...q.svg.matchAll(/<rect [^>]*>/g)].map((m) => attrs(m[0])), c = +o[0].width, O = dots(q.svg)[0], xs_ = lines(q.svg).filter((l) => l.a[0] === l.b[0]).map((l) => l.a[0]), ys = lines(q.svg).filter((l) => l.a[1] === l.b[1]).map((l) => l.a[1]);
+    assert.ok(o.every((r) => +r.width === c && +r.height === c && xs_.includes(+r.x) && ys.includes(+r.y)) && dots(q.svg).length === 1, "mỗi ô tô nằm đúng một ô của lưới"); assert.ok(xs_.includes(O[0]) && ys.includes(O[1]), "O ở một giao điểm của lưới");
+    const khoa = (x, y) => x + ";" + y, to = new Set(o.map((r) => khoa(+r.x, +r.y))), anh = o.map((r) => [2 * O[0] - +r.x - c, 2 * O[1] - +r.y - c]); assert.equal(to.size, o.length);
+    assert.ok(anh.every(([x, y]) => xs_.includes(x) && xs_.includes(x + c) && ys.includes(y) && ys.includes(y + c)), "ô đối xứng nào cũng nằm trong lưới");
+    const thieu = anh.filter(([x, y]) => !to.has(khoa(x, y))).length, cap = (o.length - thieu) / 2; assert.ok(cap > 0 && Number.isInteger(cap)); // các ô tô thêm chính là ảnh của những ô chưa có cặp
+    ["Trong " + o.length + " ô đã tô có " + 2 * cap + " ô ghép được thành " + cap + " cặp", `${o.length} − ${2 * cap} = ${thieu} ô`].forEach((t) => assert.ok(q.x.includes(t), "lời giải thiếu “" + t + "”")); return thieu;
+  } }
+];
+own.push(...them);
 // dòng dò lộ của tests/soat-nhap.js đã xem tay (Phiên 9ae): số một, hai chữ số trong lời giải, đề bài là đại lượng khác hẳn đáp án câu kia
 const DA_XEM = [
   "ck1-ngau-nhien#84 → ck1-ngau-nhien#10: 8", "ck1-ngau-nhien#84 → ck1-ngau-nhien#39: 8", "ck1-ngau-nhien#75 → ck1-ngau-nhien#17: 6",
@@ -508,8 +531,8 @@ const pool = bank(POOL), mine = pool.questions.filter((q) => q.src === POOL);
 run(POOL, mine, own);
 
 /* ---------- chủ đề “Toán thực tế, suy luận”: số câu, dạng × mức, dạng câu, cách viết số, dò lộ ---------- */
-const ttQ = mine.slice(-TT.length);
-assert.ok(ttQ.every((q) => q.topic === TT_CHU_DE) && mine.filter((q) => q.topic === TT_CHU_DE).length === TT.length, "30 câu của chủ đề đứng cuối phần câu riêng");
+const ttQ = mine.slice(-TT.length - them.length, -them.length);
+assert.ok(ttQ.every((q) => q.topic === TT_CHU_DE) && mine.filter((q) => q.topic === TT_CHU_DE).length === TT.length, "30 câu của chủ đề đứng cuối phần câu riêng cũ, trước các câu thêm ở Phiên BS6-8-hk1-toan");
 assert.equal(TT.length, 30);
 // lời giao việc: [Hiểu, Vận dụng] của sáu dạng, tổng 15 – 15, không câu Biết (ô Biết của chủ đề là 0)
 const BANG = { CD: [2, 4], TT: [3, 2], UB: [3, 3], SN: [2, 2], CV: [3, 2], SL: [2, 2] };
@@ -549,6 +572,17 @@ const khac = pool.questions.filter((q) => q.topic !== TT_CHU_DE);
 ttQ.forEach((A) => khac.forEach((B) => { xetLo(A, B, true); xetLo(B, A, true); }));
 assert.deepEqual(loLo, [], "đáp án lộ ở câu khác rút được cùng lúc");
 
+/* ---------- câu thêm: đúng ô ghi ở THEM; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của Toán 6 (đề “Ôn chủ
+   đề” rút 10 câu); chủ đề ở THEM vừa đủ 10 câu nên mười câu hiện cùng lúc: dò lộ mọi cặp câu của chủ đề ---------- */
+{
+  const o = {}; mine.slice(-them.length).forEach((q) => { const k = q.topic + "|" + q.lv; o[k] = (o[k] || 0) + 1; }); assert.deepEqual(o, THEM, "câu riêng thêm đúng chủ đề, mức ghi ở THEM");
+  const cauCD = (t) => BANKS.filter((b) => b.file === "6-toan.js").flatMap((b) => b.questions.filter((q) => (!b.pool || q.src === b.id) && q.topic === t && q.type !== "essay"));
+  Object.keys(pool.pool.matrix).forEach((t) => assert.ok(cauCD(t).length >= 10, "chủ đề dưới 10 câu chấm tự động: " + t));
+  // “Hình 1”, “Hình 2” là tên hình trong chính câu đó, câu kia vẽ bốn hình khác cũng đặt tên như vậy: không lộ
+  const XEM = ["Hình 1", "Hình 2"], loCD = [...new Set(Object.keys(THEM).map((k) => k.split("|")[0]))].flatMap((t) => cauCD(t).flatMap((A, i, ds) => ds.filter((B) => B !== A).flatMap((B) => lo(A, B, false).map((v) => ({ v, s: `${B.q.slice(0, 40)}… → ${A.q.slice(0, 40)}…: ${v}` })))));
+  assert.deepEqual(loCD.filter((e) => !XEM.map((x) => x.toLowerCase()).includes(e.v)).map((e) => e.s), [], "đáp án lộ ở câu cùng chủ đề");
+}
+
 /* ---------- mức độ và ma trận ---------- */
 assert.ok(pool.questions.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
 const ctx = vm.createContext({ window: {} });
@@ -575,5 +609,5 @@ for (let k = 0; k < 400; k++) {
   d.questions.forEach((q) => seen.add(Quiz.key(q)));
 }
 assert.ok(mine.every((q) => seen.has(Quiz.key(q))), "400 lần rút thử phải gặp đủ các câu riêng");
-console.log(n, "câu đã tính lại (50 câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên, trong đó " + TT.length + " câu " + TT_CHU_DE + "); kho " + pool.questions.length + " câu; trung bình " + (essays / 400).toFixed(2) + " câu tự luận mỗi lần rút.");
+console.log(n, "câu đã tính lại (50 câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên, trong đó " + TT.length + " câu " + TT_CHU_DE + ", " + them.length + " câu thêm cho đề Ôn chủ đề); kho " + pool.questions.length + " câu; trung bình " + (essays / 400).toFixed(2) + " câu tự luận mỗi lần rút.");
 console.log("MATH OK");

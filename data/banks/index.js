@@ -241,8 +241,8 @@ window.ONTAP_SEED_BANKS = [
       "Đền Hùng và lễ giỗ Tổ Hùng Vương": [1, 0, 1], "Thiên nhiên Đồng bằng Bắc Bộ": [1, 1, 0],
       "Dân cư, sản xuất ở Đồng bằng Bắc Bộ": [0, 1, 1], "Văn hoá vùng Đồng bằng Bắc Bộ": [1, 1, 0],
       "Sông Hồng và văn minh sông Hồng": [1, 1, 1], "Thăng Long – Hà Nội": [1, 1, 1], "Văn Miếu – Quốc Tử Giám": [1, 1, 1] } } },
-  /* Ngân hàng Toán 6 cuối kì I (Phiên N4; Phiên 9ae, L59): kho câu = 88 câu riêng trong file (30 câu của chủ đề Toán thực tế,
-     suy luận) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 9 – 8 – 8 câu, theo khung
+  /* Ngân hàng Toán 6 cuối kì I (Phiên N4; Phiên 9ae, L59; Phiên BS6-8-hk1-toan): kho câu = 90 câu riêng trong file (30 câu của
+     chủ đề Toán thực tế, suy luận) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 9 – 8 – 8 câu, theo khung
      đề định kì lớp 6 (Công văn 7991); mỗi chủ đề số học 3 câu (Tính chia hết, số nguyên tố 2 câu: Biết, Vận dụng), Hình phẳng 1
      câu Biết, Chu vi, diện tích 3 câu, Tính đối xứng 2 câu, Toán thực tế, suy luận 2 câu (Hiểu, Vận dụng); ô (chủ đề, mức) nào
      cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở hai ô Vận dụng (ƯCLN và BCNN; Chu vi, diện tích): mỗi lần rút
@@ -2318,11 +2318,12 @@ window.ONTAP_SEED_BANKS = [
 
   /* Toán 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 7 tập một, Bài 1–19: Chương I Số hữu tỉ, Chương II Số thực, Chương III Góc
      và đường thẳng song song, Chương IV Tam giác bằng nhau, Chương V Thu thập và biểu diễn dữ liệu; Phiên N7-ck1-toan). Khối 7 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
+     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 92 câu riêng trong file (42 câu cuối của Phiên BS6-8-hk1-toan để chủ đề nào
+     cũng có từ 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
      Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 19 chủ đề theo tên bài (Bài 5 “Làm quen với số thập phân vô hạn tuần hoàn”, Bài 13
      “Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác” ghi gọn): Chương I 6 câu, Chương II 4, Chương III 4, Chương IV 8,
-     Chương V 3. Mỗi ô (chủ đề, mức) rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng, nên học sinh đã làm một đề cố định
-     vẫn gặp câu mới. Câu tự luận (chứng minh hai tam giác bằng nhau) chỉ ở hai ô Vận dụng của Bài 14, Bài 15: mỗi lần rút nhiều nhất
+     Chương V 3. Mỗi ô (chủ đề, mức) rút 1 câu và có từ 4 câu: một câu ở mỗi đề cố định, còn lại là câu riêng, nên học sinh đã làm một đề
+     cố định vẫn gặp câu mới. Câu tự luận (chứng minh hai tam giác bằng nhau) chỉ ở hai ô Vận dụng của Bài 14, Bài 15: mỗi lần rút nhiều nhất
      2 câu tự luận. */
   { id: "toan7-ck1-de1", title: "Toán 7 · Cuối kì I · Đề 1", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
   { id: "toan7-ck1-de2", title: "Toán 7 · Cuối kì I · Đề 2", grade: 7, subject: "Toán", minutes: 45, n: 25, file: "7-toan.js" },
@@ -2700,10 +2701,11 @@ window.ONTAP_SEED_BANKS = [
       "Giới thiệu về trồng trọt": [4, 3, 0], "Làm đất trồng cây": [0, 1, 1], "Gieo trồng, chăm sóc và phòng trừ sâu, bệnh": [4, 3, 5],
       "Thu hoạch sản phẩm trồng trọt": [2, 1, 1] } } },
   /* Toán 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 8 tập một, Bài 1–20; Phiên N8-ck1-toan). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
+     hiện với gia đình. Kho câu = 88 câu riêng trong file (6 câu “Tìm x” của Phiên RS8; 32 câu cuối của Phiên BS6-8-hk1-toan để chủ đề nào
+     cũng có từ 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
      Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 20 chủ đề theo tên Bài 1–20 như mục lục của sách: Chương I 6 câu, Chương II 6,
-     Chương III 6, Chương IV 4, Chương V 3. Mỗi ô (chủ đề, mức) rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng, nên học
-     sinh đã làm một đề cố định vẫn gặp câu mới. Câu tự luận chỉ ở hai ô Vận dụng: phân tích đa thức thành nhân tử (Bài 9), chứng minh
+     Chương III 6, Chương IV 4, Chương V 3. Mỗi ô (chủ đề, mức) rút 1 câu và có từ 4 câu: một câu ở mỗi đề cố định, còn lại là câu riêng,
+     nên học sinh đã làm một đề cố định vẫn gặp câu mới. Câu tự luận chỉ ở hai ô Vận dụng: phân tích đa thức thành nhân tử (Bài 9), chứng minh
      tứ giác là hình bình hành (Bài 12); mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan8-ck1-de1", title: "Toán 8 · Cuối kì I · Đề 1", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
   { id: "toan8-ck1-de2", title: "Toán 8 · Cuối kì I · Đề 2", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
@@ -4022,7 +4024,7 @@ window.ONTAP_SEED_TOPICS = {
   "6-toan.js": [
     ["Tập hợp các số tự nhiên", 38, "gk1 ck1"], ["Lũy thừa, thứ tự thực hiện phép tính", 38, "gk1 ck1"],
     ["Tính chia hết, số nguyên tố", 42, "gk1 ck1"], ["ƯCLN và BCNN", 36, "gk1 ck1"], ["Số nguyên", 28, "gk1 ck1"],
-    ["Nhân, chia số nguyên", 23, "gk1 ck1"], ["Hình phẳng", 14, "gk1 ck1"], ["Chu vi, diện tích", 17, "gk1 ck1"], ["Tính đối xứng", 8, "ck1"],
+    ["Nhân, chia số nguyên", 23, "gk1 ck1"], ["Hình phẳng", 14, "gk1 ck1"], ["Chu vi, diện tích", 17, "gk1 ck1"], ["Tính đối xứng", 10, "ck1"],
     ["Phân số bằng nhau", 14, "gk2 ck2"], ["So sánh phân số, hỗn số", 13, "gk2 ck2"], ["Cộng, trừ phân số", 16, "gk2 ck2"],
     ["Nhân, chia phân số", 12, "gk2 ck2"], ["Hai bài toán về phân số", 10, "gk2 ck2"], ["Số thập phân", 12, "gk2 ck2"],
     ["Tính toán với số thập phân", 13, "gk2 ck2"], ["Làm tròn và ước lượng", 12, "gk2 ck2"], ["Tỉ số, tỉ số phần trăm", 18, "gk2 ck2"],
@@ -4104,10 +4106,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Số thập phân vô hạn tuần hoàn", 12, "gk1 ck1"], ["Số vô tỉ. Căn bậc hai số học", 16, "gk1 ck1"], ["Tập hợp các số thực", 12, "gk1 ck1"],
     ["Góc ở vị trí đặc biệt. Tia phân giác của một góc", 16, "gk1 ck1"], ["Hai đường thẳng song song và dấu hiệu nhận biết", 16, "gk1 ck1"],
     ["Tiên đề Euclid. Tính chất của hai đường thẳng song song", 15, "gk1 ck1"], ["Định lí và chứng minh định lí", 11, "gk1 ck1"],
-    ["Tổng các góc trong một tam giác", 8, "ck1"], ["Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất", 4, "ck1"],
-    ["Trường hợp bằng nhau thứ hai và thứ ba của tam giác", 5, "ck1"], ["Tam giác cân. Đường trung trực của đoạn thẳng", 8, "ck1"],
-    ["Thu thập và phân loại dữ liệu", 4, "ck1"], ["Biểu đồ hình quạt tròn", 4, "ck1"], ["Biểu đồ đoạn thẳng", 4, "ck1"],
-    ["Các trường hợp bằng nhau của tam giác vuông", 1, "ck1"], ["Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", 14, "gk2 ck2"],
+    ["Tổng các góc trong một tam giác", 10, "ck1"], ["Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất", 10, "ck1"],
+    ["Trường hợp bằng nhau thứ hai và thứ ba của tam giác", 10, "ck1"], ["Tam giác cân. Đường trung trực của đoạn thẳng", 10, "ck1"],
+    ["Thu thập và phân loại dữ liệu", 10, "ck1"], ["Biểu đồ hình quạt tròn", 10, "ck1"], ["Biểu đồ đoạn thẳng", 10, "ck1"],
+    ["Các trường hợp bằng nhau của tam giác vuông", 10, "ck1"], ["Tỉ lệ thức. Tính chất của dãy tỉ số bằng nhau", 14, "gk2 ck2"],
     ["Đại lượng tỉ lệ thuận", 14, "gk2 ck2"], ["Đại lượng tỉ lệ nghịch", 14, "gk2 ck2"], ["Biểu thức đại số", 14, "gk2 ck2"],
     ["Đa thức một biến", 14, "gk2 ck2"], ["Phép cộng và phép trừ đa thức một biến", 14, "gk2 ck2"],
     ["Phép nhân và phép chia đa thức một biến", 14, "gk2 ck2"], ["Quan hệ giữa góc và cạnh đối diện trong một tam giác", 13, "gk2 ck2"],
@@ -4195,9 +4197,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Lập phương của một tổng. Lập phương của một hiệu", 12, "gk1 ck1"], ["Tổng và hiệu hai lập phương", 12, "gk1 ck1"],
     ["Phân tích đa thức thành nhân tử", 15, "gk1 ck1"], ["Tứ giác", 12, "gk1 ck1"], ["Hình thang cân", 12, "gk1 ck1"],
     ["Hình bình hành", 13, "gk1 ck1"], ["Hình chữ nhật", 11, "gk1 ck1"], ["Hình thoi và hình vuông", 11, "gk1 ck1"],
-    ["Định lí Thalès trong tam giác", 8, "ck1"], ["Đường trung bình của tam giác", 4, "ck1"],
-    ["Tính chất đường phân giác của tam giác", 4, "ck1"], ["Thu thập và phân loại dữ liệu", 4, "ck1"],
-    ["Biểu diễn dữ liệu bằng bảng, biểu đồ", 4, "ck1"], ["Phân tích số liệu thống kê dựa vào biểu đồ", 4, "ck1"],
+    ["Định lí Thalès trong tam giác", 10, "ck1"], ["Đường trung bình của tam giác", 10, "ck1"],
+    ["Tính chất đường phân giác của tam giác", 10, "ck1"], ["Thu thập và phân loại dữ liệu", 10, "ck1"],
+    ["Biểu diễn dữ liệu bằng bảng, biểu đồ", 10, "ck1"], ["Phân tích số liệu thống kê dựa vào biểu đồ", 10, "ck1"],
     ["Phân thức đại số", 12, "gk2 ck2"], ["Tính chất cơ bản của phân thức đại số", 12, "gk2 ck2"],
     ["Phép cộng và phép trừ phân thức đại số", 12, "gk2 ck2"], ["Phép nhân và phép chia phân thức đại số", 12, "gk2 ck2"],
     ["Phương trình bậc nhất một ẩn", 12, "gk2 ck2"], ["Giải bài toán bằng cách lập phương trình", 12, "gk2 ck2"],
