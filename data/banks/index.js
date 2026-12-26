@@ -1714,11 +1714,11 @@ window.ONTAP_SEED_BANKS = [
       "Unit 20 · Our Summer Holidays": [1, 1, 0], "Reading": [1, 1, 1] } } },
 
   /* Khoa học 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học 5, Bài 1–17; Phiên N5-ck1-khoahoc). Khối 5 chưa bật (data/grades.js)
-     nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+     nên đề chưa hiện với gia đình. Kho câu = 90 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 14 chủ đề theo tên bài (Bài 6, 12, 17 là ôn tập, không có chủ đề riêng):
-     Chất 9 câu (Bài 1–5), Năng lượng 9 câu (Bài 7–11), Thực vật và động vật 7 câu (Bài 13–16). Mỗi ô (chủ đề, mức) rút 1 câu và có 3 câu:
-     một câu ở mỗi đề cố định, một câu riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không
-     có câu tự luận. */
+     Chất 9 câu (Bài 1–5), Năng lượng 9 câu (Bài 7–11), Thực vật và động vật 7 câu (Bài 13–16). Mỗi ô (chủ đề, mức) rút 1 câu; hai đề
+     cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên BS5-hk1-khoahoc thêm 65 câu
+     riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Không có câu tự luận. */
   { id: "khoahoc5-ck1-de1", title: "Khoa học 5 · Cuối kì I · Đề 1", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js" },
   { id: "khoahoc5-ck1-de2", title: "Khoa học 5 · Cuối kì I · Đề 2", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js" },
   { id: "khoahoc5-ck1-ngau-nhien", title: "Khoa học 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js",
