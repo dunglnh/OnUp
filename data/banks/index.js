@@ -3907,11 +3907,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Mô hình máy phát điện gió", 10, "ck2"], ["Mô hình điện mặt trời", 10, "ck2"]
   ],
   "5-khoahoc.js": [
-    ["Thành phần và vai trò của đất", 6, "ck1"], ["Ô nhiễm, xói mòn đất", 6, "ck1"], ["Hỗn hợp và dung dịch", 6, "ck1"],
-    ["Chất ở trạng thái rắn, lỏng, khí", 6, "ck1"], ["Sự biến đổi hoá học", 3, "ck1"], ["Vai trò của năng lượng", 3, "ck1"],
-    ["Sử dụng năng lượng điện", 6, "ck1"], ["Mạch điện, vật dẫn điện và vật cách điện", 9, "ck1"], ["Năng lượng chất đốt", 6, "ck1"],
-    ["Năng lượng mặt trời, gió, nước chảy", 3, "ck1"], ["Sinh sản của thực vật có hoa", 6, "ck1"], ["Sự phát triển của cây con", 6, "ck1"],
-    ["Sinh sản của động vật", 3, "ck1"], ["Vòng đời của động vật", 6, "ck1"], ["Vi khuẩn xung quanh chúng ta", 10, "ck2"],
+    ["Thành phần và vai trò của đất", 10, "ck1"], ["Ô nhiễm, xói mòn đất", 10, "ck1"], ["Hỗn hợp và dung dịch", 10, "ck1"],
+    ["Chất ở trạng thái rắn, lỏng, khí", 10, "ck1"], ["Sự biến đổi hoá học", 10, "ck1"], ["Vai trò của năng lượng", 10, "ck1"],
+    ["Sử dụng năng lượng điện", 10, "ck1"], ["Mạch điện, vật dẫn điện và vật cách điện", 10, "ck1"], ["Năng lượng chất đốt", 10, "ck1"],
+    ["Năng lượng mặt trời, gió, nước chảy", 10, "ck1"], ["Sinh sản của thực vật có hoa", 10, "ck1"], ["Sự phát triển của cây con", 10, "ck1"],
+    ["Sinh sản của động vật", 10, "ck1"], ["Vòng đời của động vật", 10, "ck1"], ["Vi khuẩn xung quanh chúng ta", 10, "ck2"],
     ["Vi khuẩn có ích trong chế biến thực phẩm", 10, "ck2"], ["Vi khuẩn gây bệnh ở người", 10, "ck2"],
     ["Sự hình thành cơ thể người", 10, "ck2"], ["Các giai đoạn phát triển của con người", 10, "ck2"], ["Nam và nữ", 10, "ck2"],
     ["Chăm sóc sức khoẻ tuổi dậy thì", 10, "ck2"], ["Phòng tránh bị xâm hại", 10, "ck2"],
