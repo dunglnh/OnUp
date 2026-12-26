@@ -359,6 +359,7 @@ kho.filter((q) => q.topic === "Nói giảm nói tránh" && q.type === "mc").forE
 const cacTrich = (s) => [...String(s).matchAll(/«([^»]+)»/g)].map((m) => m[1]);
 const viTri = (s, c) => { const w = tieng(s.toLowerCase()), x = tieng(c.toLowerCase()); for (let i = 0; i + x.length <= w.length; i++) if (x.every((v, j) => w[i + j] === v)) return i; return -1; };
 const giuaGach = (s) => { const v = s.split(" – "); return v.length === 3 ? { trong: v[1], conLai: v[0] + " " + v[2] } : null; }; // phần giữa hai dấu gạch ngang và câu khi bỏ phần ấy
+const boChen = (s) => s.replace(/ – [^–]+ – | \([^)]*\) /, " "); // bỏ phần giữa hai dấu gạch ngang, phần trong ngoặc đơn: đúng là phần chú thích thì câu còn đủ động từ
 const CHECKS_BS = [
   // đọc hiểu: câu lẻ tự mang ngữ liệu
   { has: "cùng kể một việc", right: (q) => {
@@ -415,8 +416,8 @@ const CHECKS_BS = [
     const c = trich(q); q.o.forEach((o) => assert.equal(o.replace(/ – /g, " "), c, "phương án chỉ thêm dấu gạch ngang: " + o));
     return motCai(q.o.filter((o) => { const g = giuaGach(o); return g && g.trong === "thành phố bên sông Hương" && q.x.includes("«" + g.conLai + "»"); }), "phần chú thích nằm trọn giữa hai dấu"); } },
   { has: "có công dụng khác với ba câu còn lại", right: (q) => { q.o.forEach((o) => assert.equal(o.split(" – ").length, 2, "mỗi câu một dấu gạch ngang: " + o)); return motCai(q.o.filter((o) => /\p{Lu}\p{L}* – \p{Lu}/u.test(o)), "dấu gạch ngang nối hai địa danh"); } },
-  { has: "đặt dấu câu đúng hay sai", right: (q) => yTf(q, [[/“rằng /, () => false], [/ – nằm – /, () => { const g = giuaGach("Hồ Gươm – nằm – giữa lòng Hà Nội."); return g.trong !== "nằm"; }],
-    [/^«Bác Ba \(/, (q2, i) => /tặng/.test(q2.o[i].replace(/ \([^)]*\)/, ""))], [/bài “\p{Lu}[^”]+”/u, () => true]]) }, // bỏ phần trong ngoặc đơn thì câu mất động từ
+  { has: "đặt dấu câu đúng hay sai", right: (q) => yTf(q, [[/“rằng /, () => false], [/^«Hồ Gươm – /, (q2, i) => coCum(boChen(q2.o[i]), "nằm")],
+    [/^«Bác Ba \(/, (q2, i) => coCum(boChen(q2.o[i]), "tặng")], [/bài “\p{Lu}[^”]+”/u, () => true]]) },
   { has: "Muốn đưa lời người kể lên trước", right: (q) => { const m = /^– (.+\?) – (.+)\.$/.exec(trich(q)); return m[2] + ": “" + m[1] + "”"; } },
   // từ ngữ địa phương
   { has: "«Lúc này con ốm quá!»", right: (q) => motCai(q.o.filter((o) => coCum(o, DIA_PHUONG["ốm"])), "«ốm» ở Nam Bộ") },

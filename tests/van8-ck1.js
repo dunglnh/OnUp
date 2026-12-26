@@ -370,7 +370,7 @@ const CHECKS_BS = [
   // từ, thành ngữ Hán Việt
   { has: "«ẩm thuỷ tư nguyên» gần nghĩa nhất", right: () => NGHIA_HV["ẩm thuỷ tư nguyên"] },
   { has: "«Thượng lộ ___»", right: (q) => { assert.ok(NGHIA_HV["bình an"] && /yên lành/.test(q.q)); return "bình an"; } },
-  { has: "«Vụ lật thuyền đẩy bác Lâm vào cảnh ___", right: (q) => { q.o.forEach((o) => assert.ok(NGHIA_HV[o] && q.x.includes("«" + o[0].toUpperCase() + o.slice(1) + "»") || q.x.includes("«" + o + "»"), "thành ngữ có nghĩa ở bảng và ở lời giải: " + o)); return motCai(q.o.filter((o) => /chết/.test(NGHIA_HV[o])), "tình thế nguy hiểm"); } },
+  { has: "«Vụ lật thuyền đẩy bác Lâm vào cảnh ___", right: (q) => { q.o.forEach((o) => assert.ok(NGHIA_HV[o] && (q.x.includes("«" + o[0].toUpperCase() + o.slice(1) + "»") || q.x.includes("«" + o + "»")), "thành ngữ có nghĩa ở bảng và ở lời giải: " + o)); return motCai(q.o.filter((o) => /chết/.test(NGHIA_HV[o])), "tình thế nguy hiểm"); } },
   { has: "từ Hán Việt «cố nhân» chỉ ai", right: (q) => motCai(q.o.filter((o) => /cũ/.test(o)), NGHIA_HV["cố nhân"]) },
   { has: "giải nghĩa một yếu tố Hán Việt", right: (q) => q.o.map((o) => { const m = /^«(Kim|Lạc)» trong «([^»]+)» nghĩa là (.+)\.$/.exec(o); assert.ok(m && YEU_TO_BS[m[2]] && YEU_TO_BS[m[2]][0] === m[1], "yếu tố ở bảng: " + o); return YEU_TO_BS[m[2]][1] === m[3]; }) },
   // sắc thái nghĩa
