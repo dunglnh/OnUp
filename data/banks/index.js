@@ -4035,10 +4035,11 @@ window.ONTAP_SEED_TOPICS = {
   "6-van.js": [
     ["Tôi và các bạn", 22, "gk1 ck1"], ["Dấu câu", 10, "gk1 ck1 gk2"], ["Từ đơn và từ phức", 24, "gk1 ck1 gk2 ck2"],
     ["Nghĩa của từ", 21, "gk1 ck1 gk2 ck2"], ["Biện pháp tu từ", 29, "gk1 ck1 gk2"], ["Gõ cửa trái tim", 20, "gk1 ck1"],
-    ["Yêu thương và chia sẻ", 22, "gk1 ck1"], ["Cụm danh từ, cụm động từ, cụm tính từ", 21, "gk1 ck1 gk2 ck2"], ["Quê hương yêu dấu", 9, "ck1"],
-    ["Từ đồng âm và từ đa nghĩa", 4, "ck1"], ["Những nẻo đường xứ sở", 8, "ck1"], ["Chuyện kể về những người anh hùng", 30, "gk2 ck2"],
-    ["Thế giới cổ tích", 30, "gk2 ck2"], ["Khác biệt và gần gũi", 12, "ck2"], ["Trái Đất – ngôi nhà chung", 12, "ck2"],
-    ["Trạng ngữ", 10, "ck2"], ["Từ mượn", 10, "ck2"], ["Lựa chọn từ ngữ và cấu trúc câu", 10, "ck2"], ["Văn bản và đoạn văn", 10, "ck2"]
+    ["Yêu thương và chia sẻ", 22, "gk1 ck1"], ["Cụm danh từ, cụm động từ, cụm tính từ", 21, "gk1 ck1 gk2 ck2"],
+    ["Quê hương yêu dấu", 10, "ck1"], ["Từ đồng âm và từ đa nghĩa", 10, "ck1"], ["Những nẻo đường xứ sở", 10, "ck1"],
+    ["Chuyện kể về những người anh hùng", 30, "gk2 ck2"], ["Thế giới cổ tích", 30, "gk2 ck2"], ["Khác biệt và gần gũi", 12, "ck2"],
+    ["Trái Đất – ngôi nhà chung", 12, "ck2"], ["Trạng ngữ", 10, "ck2"], ["Từ mượn", 10, "ck2"], ["Lựa chọn từ ngữ và cấu trúc câu", 10, "ck2"],
+    ["Văn bản và đoạn văn", 10, "ck2"]
   ],
   "7-congnghe.js": [
     ["Giới thiệu về trồng trọt", 22, "gk1 ck1"], ["Làm đất trồng cây", 10, "gk1 ck1"],
@@ -4119,10 +4120,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình hộp chữ nhật và hình lập phương", 11, "ck2"], ["Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", 10, "ck2"]
   ],
   "7-van.js": [
-    ["Bầu trời tuổi thơ", 21, "gk1 ck1"], ["Khúc nhạc tâm hồn", 21, "gk1 ck1"], ["Cội nguồn yêu thương", 9, "ck1"],
-    ["Giai điệu đất nước", 9, "ck1"], ["Màu sắc trăm miền", 9, "ck1"], ["Mở rộng thành phần câu bằng cụm từ", 12, "gk1 ck1"],
+    ["Bầu trời tuổi thơ", 21, "gk1 ck1"], ["Khúc nhạc tâm hồn", 21, "gk1 ck1"], ["Cội nguồn yêu thương", 10, "ck1"],
+    ["Giai điệu đất nước", 10, "ck1"], ["Màu sắc trăm miền", 10, "ck1"], ["Mở rộng thành phần câu bằng cụm từ", 12, "gk1 ck1"],
     ["Từ láy", 11, "gk1 ck1"], ["Nói giảm nói tránh", 11, "gk1 ck1"], ["Nghĩa của từ ngữ trong ngữ cảnh", 12, "gk1 ck1"],
-    ["Biện pháp tu từ", 6, "ck1"], ["Số từ", 5, "ck1"], ["Phó từ", 5, "ck1"], ["Dấu câu", 6, "ck1"], ["Từ ngữ địa phương", 5, "ck1"],
+    ["Biện pháp tu từ", 10, "ck1"], ["Số từ", 10, "ck1"], ["Phó từ", 10, "ck1"], ["Dấu câu", 10, "ck1"], ["Từ ngữ địa phương", 10, "ck1"],
     ["Bài học cuộc sống", 27, "gk2 ck2"], ["Thế giới viễn tưởng", 27, "gk2 ck2"], ["Thành ngữ", 16, "gk2"], ["Nói quá", 14, "gk2"],
     ["Mạch lạc và liên kết", 19, "gk2 ck2"], ["Dấu chấm lửng", 12, "gk2"], ["Trải nghiệm để trưởng thành", 18, "ck2"],
     ["Hoà điệu với tự nhiên", 18, "ck2"], ["Thuật ngữ", 10, "ck2"], ["Cước chú và tài liệu tham khảo", 10, "ck2"],
@@ -4212,11 +4213,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Hình chóp tứ giác đều", 10, "ck2"]
   ],
   "8-van.js": [
-    ["Câu chuyện của lịch sử", 21, "gk1 ck1"], ["Vẻ đẹp cổ điển", 21, "gk1 ck1"], ["Lời sông núi", 9, "ck1"],
-    ["Tiếng cười trào phúng trong thơ", 9, "ck1"], ["Những câu chuyện hài", 9, "ck1"], ["Biệt ngữ xã hội", 11, "gk1 ck1"],
+    ["Câu chuyện của lịch sử", 21, "gk1 ck1"], ["Vẻ đẹp cổ điển", 21, "gk1 ck1"], ["Lời sông núi", 10, "ck1"],
+    ["Tiếng cười trào phúng trong thơ", 10, "ck1"], ["Những câu chuyện hài", 10, "ck1"], ["Biệt ngữ xã hội", 11, "gk1 ck1"],
     ["Từ ngữ địa phương", 11, "gk1 ck1"], ["Từ tượng hình, từ tượng thanh", 11, "gk1 ck1"], ["Đảo ngữ", 12, "gk1 ck1"],
-    ["Đoạn văn diễn dịch, quy nạp, song song, phối hợp", 6, "ck1"], ["Từ, thành ngữ Hán Việt", 5, "ck1"],
-    ["Sắc thái nghĩa của từ ngữ", 6, "ck1"], ["Câu hỏi tu từ", 5, "ck1"], ["Nghĩa tường minh và nghĩa hàm ẩn", 6, "ck1"],
+    ["Đoạn văn diễn dịch, quy nạp, song song, phối hợp", 10, "ck1"], ["Từ, thành ngữ Hán Việt", 10, "ck1"],
+    ["Sắc thái nghĩa của từ ngữ", 10, "ck1"], ["Câu hỏi tu từ", 10, "ck1"], ["Nghĩa tường minh và nghĩa hàm ẩn", 10, "ck1"],
     ["Chân dung cuộc sống", 27, "gk2 ck2"], ["Tin yêu và ước vọng", 27, "gk2 ck2"], ["Trợ từ", 11, "gk2"], ["Thán từ", 10, "gk2"],
     ["Biện pháp tu từ", 11, "gk2"], ["Nghĩa của từ ngữ", 10, "gk2"], ["Lựa chọn cấu trúc câu", 10, "gk2"], ["Nhà văn và trang viết", 18, "ck2"],
     ["Hôm nay và ngày mai", 18, "ck2"], ["Thành phần biệt lập", 11, "ck2"], ["Các kiểu câu phân loại theo mục đích nói", 11, "ck2"],
