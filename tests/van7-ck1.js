@@ -379,7 +379,7 @@ const CHECKS_BS = [
     const c = trich(q), l = c.split(" / "), w = l.map(tieng), bp = bienPhap(c.replace(/ \/ /, ". "));
     assert.deepEqual(w.map((x) => x.length), [6, 8], "hai dòng lục bát");
     assert.ok(van(w[0][5]) === van(w[1][5]) && [w[0][5], w[1][5], w[1][7]].every((x) => thanh(x) === "B") && thanh(w[0][3]) === "T" && thanh(w[1][3]) === "T", "vần, thanh của hai dòng lục bát");
-    return yTf(q, [[/được so sánh với/, () => bp.has("so sánh")], [/^Hai chữ «Biển ru» lặp lại/, () => l.every((x) => /^Biển ru /.test(x))], [/nói giảm nói tránh/, () => bp.has("nói giảm nói tránh")], [/dữ dội, đáng sợ/, noiDung]]); } },
+    return yTf(q, [[/được so sánh với/, () => bp.has("so sánh")], [/^Hai chữ «Biển ru» lặp lại/, () => l.every((x) => /^Biển ru /.test(x))], [/nói giảm nói tránh/, () => bp.has("nói giảm nói tránh")], [/người mẹ nghiêm khắc/, noiDung]]); } },
   { has: "«Có ngày nắng, mẹ che ô chờ tôi.", right: (q) => {
     const c = trich(q).split(/(?<=\.)\s+/); assert.ok(c.length === 3 && c.every((x) => /^Có ngày .+, mẹ .+ chờ tôi\.$/.test(x)), "ba câu cùng một khuôn");
     return motCai(q.o.filter((o) => /^Thời tiết nào/.test(o)), "điều được nhấn mạnh"); } },
@@ -393,9 +393,9 @@ const CHECKS_BS = [
     const [a, b] = cacTrich(q.q).map((c) => tieng(c.toLowerCase())); // số đứng sau danh từ: thứ tự; đứng trước: số lượng
     const nghia = (w) => (w.indexOf("hai") > w.indexOf("tổ") ? "đó là tổ nào" : "có mấy tổ");
     return motCai(q.o.filter((o) => o === `«Tổ hai» cho biết ${nghia(a)}, «hai tổ» cho biết ${nghia(b)}`), "thứ tự và số lượng"); } },
-  { has: "Bình còn một đôi tất", right: (q) => { assert.ok(DON_VI.includes("đôi") && /hai chiếc tất/.test(q.q)); return motCai(q.o.filter((o) => /thành một bộ/.test(o)), "«đôi» chỉ hai vật thành bộ"); } },
+  { has: "Bình còn một đôi tất", right: (q) => { assert.ok(DON_VI.includes("đôi") && /hai chiếc tất/.test(q.q)); return motCai(q.o.filter((o) => /thành một cặp/.test(o)), "«đôi» chỉ hai vật thành cặp"); } },
   { has: "nào, «mấy» là số từ", right: (q) => { q.o.forEach((o) => assert.ok(coCum(o, "mấy"), "câu có «mấy»: " + o)); return motCai(q.o.filter((o) => !/\?$/.test(o) && !/(hỏi|không ai (nhớ|biết))/i.test(o) && !/(lớp|tầng) mấy/.test(o)), "«mấy» không dùng để hỏi"); } },
-  { has: "vị trí xếp hạng của đội Lan", right: (q) => {
+  { has: "đội của Lan đứng hạng nhì", right: (q) => {
     const w = tieng(trich(q).toLowerCase()), so = w.filter((t) => SO_TU.concat(["nhất", "nhì"]).includes(t)); assert.equal(so.length, 2, "câu có hai số từ");
     return motCai(so.filter((t) => ["thứ", "hạng", "loại", "số"].includes(w[w.indexOf(t) - 1])), "số từ chỉ thứ tự"); } },
   // phó từ
@@ -405,25 +405,25 @@ const CHECKS_BS = [
   { has: "có bốn phó từ", right: (q) => {
     const c = trich(q), pt = Object.values(PHO_TU).flat(); assert.equal(coTu(c, pt).length, 4, "câu có bốn phó từ");
     return motCai(q.o.filter((o) => { const [a, b] = cacTrich(o); assert.ok(pt.includes(a) && viTri(c, a) >= 0 && viTri(c, b) >= 0, "phương án nêu đúng chữ của câu: " + o); return viTri(c, a) > viTri(c, b); }), "phó từ đứng sau"); } },
-  { has: "về một chuyến tàu chỉ khác nhau ở phó từ", right: (q) => {
+  { has: "chỉ khác nhau ở phó từ: «Tàu đã chạy.»", right: (q) => {
     const TAU = { "đã": { conOGa: false }, "sắp": { conOGa: true }, "chưa": { conOGa: true }, "lại": { tungDung: true } };
     assert.deepEqual(cacTrich(q.q).map((c) => tieng(c)[1]), Object.keys(TAU));
-    return yTf(q, [[/«Tàu đã chạy», bạn vẫn kịp ra ga lên tàu/, () => TAU["đã"].conOGa], [/«Tàu sắp chạy», bạn biết tàu rời ga từ lâu/, () => !TAU["sắp"].conOGa],
+    return yTf(q, [[/«Tàu đã chạy», bạn vẫn kịp lên chuyến tàu ấy/, () => TAU["đã"].conOGa], [/«Tàu sắp chạy», bạn biết tàu rời ga từ lâu/, () => !TAU["sắp"].conOGa],
       [/«Tàu chưa chạy», bạn biết tàu còn ở ga/, () => TAU["chưa"].conOGa], [/«Tàu lại chạy», bạn biết tàu chưa dừng lần nào/, () => !TAU["lại"].tungDung]]); } },
   // dấu câu
   { has: "còn thiếu hai dấu gạch ngang", right: (q) => {
     const c = trich(q); q.o.forEach((o) => assert.equal(o.replace(/ – /g, " "), c, "phương án chỉ thêm dấu gạch ngang: " + o));
-    return motCai(q.o.filter((o) => { const g = giuaGach(o); return g && g.trong === "thành phố ngàn hoa" && q.x.includes("«" + g.conLai + "»"); }), "phần chú thích nằm trọn giữa hai dấu"); } },
+    return motCai(q.o.filter((o) => { const g = giuaGach(o); return g && g.trong === "thành phố bên sông Hương" && q.x.includes("«" + g.conLai + "»"); }), "phần chú thích nằm trọn giữa hai dấu"); } },
   { has: "có công dụng khác với ba câu còn lại", right: (q) => { q.o.forEach((o) => assert.equal(o.split(" – ").length, 2, "mỗi câu một dấu gạch ngang: " + o)); return motCai(q.o.filter((o) => /\p{Lu}\p{L}* – \p{Lu}/u.test(o)), "dấu gạch ngang nối hai địa danh"); } },
   { has: "đặt dấu câu đúng hay sai", right: (q) => yTf(q, [[/“rằng /, () => false], [/ – nằm – /, () => { const g = giuaGach("Hồ Gươm – nằm – giữa lòng Hà Nội."); return g.trong !== "nằm"; }],
-    [/\(hỏi: /, () => false], [/bài “\p{Lu}[^”]+”/u, () => true]]) },
+    [/^«Bác Ba \(/, (q2, i) => /tặng/.test(q2.o[i].replace(/ \([^)]*\)/, ""))], [/bài “\p{Lu}[^”]+”/u, () => true]]) }, // bỏ phần trong ngoặc đơn thì câu mất động từ
   { has: "Muốn đưa lời người kể lên trước", right: (q) => { const m = /^– (.+\?) – (.+)\.$/.exec(trich(q)); return m[2] + ": “" + m[1] + "”"; } },
   // từ ngữ địa phương
-  { has: "«Dạo này con ốm quá!»", right: (q) => motCai(q.o.filter((o) => coCum(o, DIA_PHUONG["ốm"])), "«ốm» ở Nam Bộ") },
+  { has: "«Lúc này con ốm quá!»", right: (q) => motCai(q.o.filter((o) => coCum(o, DIA_PHUONG["ốm"])), "«ốm» ở Nam Bộ") },
   { has: "có từ ngữ địa phương «muỗng»", right: () => DIA_PHUONG["muỗng"] },
   { has: "ghép đúng một từ ngữ miền Nam", right: (q) => motCai(q.o.filter((o) => { const [a, b] = cacTrich(o); assert.ok(DIA_PHUONG[a], "từ ngữ miền Nam ở DIA_PHUONG: " + a); return DIA_PHUONG[a] === b; }), "cặp cùng nghĩa") },
   { has: "đơn xin phép nghỉ học", right: (q) => motCai(q.o.filter((o) => Object.keys(DIA_PHUONG).some((w) => coCum(o, w))), "câu có từ ngữ địa phương") },
-  { has: "«Bầm tôi gánh mạ ra đồng từ sớm.»", right: (q) => motCai(q.o.filter((o) => o.startsWith(DIA_PHUONG["bầm"] + " ")), "«bầm»") }
+  { has: "«Bầm tôi ra đồng từ lúc gà gáy.»", right: (q) => motCai(q.o.filter((o) => o.startsWith(DIA_PHUONG["bầm"] + " ")), "«bầm»") }
 ];
 assert.equal(CHECKS_BS.length, them.length, "câu nào của Phiên BS6-8-hk1-van cũng có cách tính lại hoặc khoá đáp án");
 assert.equal(new Set(CHECKS_BS.map((c) => cau(c.has))).size, them.length, "mỗi câu của Phiên BS6-8-hk1-van đúng một mục ở CHECKS_BS");
