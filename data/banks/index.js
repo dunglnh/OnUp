@@ -3867,7 +3867,7 @@ window.ONTAP_SEED_TOPICS = {
   "4-toan.js": [
     ["Số có nhiều chữ số", 51, "gk1 ck1 ck2"], ["Làm tròn số", 12, "gk1 ck1"], ["Số chẵn, số lẻ", 12, "gk1 ck1"],
     ["Biểu thức chứa chữ", 20, "gk1 ck1"], ["Phép cộng, phép trừ", 19, "gk1 ck1"], ["Phép nhân, phép chia", 11, "gk1 ck1"],
-    ["Tính chất phép cộng", 5, "ck1"], ["Tổng và hiệu", 7, "ck1"], ["Giải bài toán có ba bước tính", 13, "gk1 ck1"],
+    ["Tính chất phép cộng", 10, "ck1"], ["Tổng và hiệu", 10, "ck1"], ["Giải bài toán có ba bước tính", 13, "gk1 ck1"],
     ["Góc và đo góc", 22, "gk1 ck1"], ["Đơn vị đo", 35, "gk1 ck1 ck2"], ["Đường thẳng vuông góc, song song", 10, "ck1 ck2"],
     ["Hình bình hành, hình thoi", 13, "ck1 ck2"], ["Phép nhân", 15, "gk2 ck2"], ["Phép chia", 17, "gk2 ck2"],
     ["Tính chất phép nhân", 15, "gk2 ck2"], ["Nhân, chia với 10, 100, 1 000", 10, "gk2"], ["Ước lượng", 10, "gk2"],
@@ -3879,7 +3879,7 @@ window.ONTAP_SEED_TOPICS = {
   "4-tv.js": [
     ["Đọc hiểu", 121, "gk1 ck1 gk2 ck2"], ["Danh từ", 27, "gk1 ck1 ck2"], ["Danh từ chung, danh từ riêng", 19, "gk1 ck1"],
     ["Viết tên cơ quan, tổ chức", 17, "gk1 ck1 ck2"], ["Động từ", 33, "gk1 ck1 ck2"], ["Tính từ", 14, "ck1 ck2"],
-    ["Biện pháp nhân hoá", 8, "ck1"], ["Dấu gạch ngang", 7, "ck1"], ["Sử dụng từ điển", 13, "gk1 ck1"], ["Chính tả", 20, "gk1 ck1 gk2 ck2"],
+    ["Biện pháp nhân hoá", 10, "ck1"], ["Dấu gạch ngang", 10, "ck1"], ["Sử dụng từ điển", 13, "gk1 ck1"], ["Chính tả", 20, "gk1 ck1 gk2 ck2"],
     ["Câu", 11, "gk2 ck2"], ["Chủ ngữ", 14, "gk2 ck2"], ["Vị ngữ", 15, "gk2 ck2"], ["Trạng ngữ", 10, "gk2 ck2"],
     ["Trạng ngữ chỉ thời gian, nơi chốn", 10, "gk2"], ["Trạng ngữ chỉ nguyên nhân, mục đích", 10, "gk2"], ["Mở rộng vốn từ", 10, "gk2"],
     ["Trạng ngữ chỉ phương tiện", 10, "ck2"], ["Dấu ngoặc kép", 10, "ck2"], ["Dấu ngoặc đơn", 10, "ck2"], ["Lựa chọn từ ngữ", 10, "ck2"],
@@ -3932,10 +3932,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Từ kịch bản đến chương trình", 10, "ck2"]
   ],
   "5-toan.js": [
-    ["Phân số thập phân", 8, "gk1 ck1"], ["Hỗn số", 16, "gk1 ck1"], ["Cộng, trừ phân số", 8, "gk1 ck1"], ["Số thập phân", 16, "gk1 ck1"],
+    ["Phân số thập phân", 10, "gk1 ck1"], ["Hỗn số", 16, "gk1 ck1"], ["Cộng, trừ phân số", 10, "gk1 ck1"], ["Số thập phân", 16, "gk1 ck1"],
     ["So sánh số thập phân", 16, "gk1 ck1"], ["Viết số đo dưới dạng số thập phân", 16, "gk1 ck1"], ["Làm tròn số thập phân", 12, "gk1 ck1"],
-    ["Đơn vị đo diện tích", 20, "gk1 ck1"], ["Cộng, trừ số thập phân", 8, "ck1"], ["Nhân số thập phân", 4, "ck1"],
-    ["Chia số thập phân", 12, "ck1 ck2"], ["Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001", 4, "ck1"], ["Hình tam giác", 8, "ck1"],
+    ["Đơn vị đo diện tích", 20, "gk1 ck1"], ["Cộng, trừ số thập phân", 10, "ck1"], ["Nhân số thập phân", 10, "ck1"],
+    ["Chia số thập phân", 12, "ck1 ck2"], ["Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001", 10, "ck1"], ["Hình tam giác", 10, "ck1"],
     ["Hình thang", 12, "ck1 ck2"], ["Hình tròn", 16, "ck1 ck2"], ["Tỉ số, tỉ số phần trăm", 12, "gk2 ck2"], ["Tỉ lệ bản đồ", 10, "gk2"],
     ["Tìm hai số khi biết tổng và tỉ số", 12, "gk2 ck2"], ["Tìm hai số khi biết hiệu và tỉ số", 10, "gk2"],
     ["Tìm tỉ số phần trăm của hai số", 10, "gk2"], ["Tìm giá trị phần trăm của một số", 12, "gk2 ck2"], ["Máy tính cầm tay", 10, "gk2"],
@@ -3945,13 +3945,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Thể tích của hình lập phương", 10, "gk2"], ["Các đơn vị đo thời gian", 10, "ck2"], ["Cộng, trừ số đo thời gian", 10, "ck2"],
     ["Nhân, chia số đo thời gian với một số", 10, "ck2"], ["Vận tốc", 10, "ck2"], ["Quãng đường, thời gian của một chuyển động đều", 12, "ck2"],
     ["Thu thập, phân loại, sắp xếp các số liệu", 10, "ck2"], ["Biểu đồ hình quạt tròn", 12, "ck2"],
-    ["Tỉ số của số lần lặp lại một sự kiện", 10, "ck2"], ["Ôn tập số tự nhiên", 8, "gk1"], ["Ôn tập các phép tính với số tự nhiên", 8, "gk1"],
-    ["Ôn tập phân số", 8, "gk1"], ["Ôn tập các phép tính với phân số", 8, "gk1"], ["Ôn tập hình học và đo lường", 4, "gk1"]
+    ["Tỉ số của số lần lặp lại một sự kiện", 10, "ck2"], ["Ôn tập số tự nhiên", 10, "gk1"], ["Ôn tập các phép tính với số tự nhiên", 10, "gk1"],
+    ["Ôn tập phân số", 10, "gk1"], ["Ôn tập các phép tính với phân số", 10, "gk1"], ["Ôn tập hình học và đo lường", 10, "gk1"]
   ],
   "5-tv.js": [
     ["Đọc hiểu", 112, "gk1 ck1 gk2 ck2"], ["Danh từ, động từ, tính từ", 20, "gk1 ck1"], ["Đại từ", 44, "gk1 ck1 ck2"],
-    ["Từ đồng nghĩa", 32, "gk1 ck1 ck2"], ["Từ đa nghĩa", 28, "gk1 ck1 ck2"], ["Sử dụng từ điển", 8, "ck1"], ["Dấu gạch ngang", 16, "ck1 ck2"],
-    ["Biện pháp điệp từ, điệp ngữ", 8, "ck1"], ["Kết từ", 12, "ck1 ck2"], ["Câu đơn và câu ghép", 12, "gk2"],
+    ["Từ đồng nghĩa", 32, "gk1 ck1 ck2"], ["Từ đa nghĩa", 28, "gk1 ck1 ck2"], ["Sử dụng từ điển", 10, "ck1"], ["Dấu gạch ngang", 16, "ck1 ck2"],
+    ["Biện pháp điệp từ, điệp ngữ", 10, "ck1"], ["Kết từ", 12, "ck1 ck2"], ["Câu đơn và câu ghép", 12, "gk2"],
     ["Cách nối các vế câu ghép", 20, "gk2 ck2"], ["Câu ghép", 16, "gk2 ck2"], ["Liên kết câu bằng cách lặp từ ngữ", 10, "gk2"],
     ["Liên kết câu bằng từ ngữ nối", 10, "gk2"], ["Liên kết câu bằng từ ngữ thay thế", 10, "gk2"],
     ["Liên kết câu trong đoạn văn", 16, "gk2 ck2"], ["Viết hoa danh từ chung", 10, "ck2"], ["Viết tên người, tên địa lí nước ngoài", 12, "ck2"]
