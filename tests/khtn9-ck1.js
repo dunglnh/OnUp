@@ -608,45 +608,50 @@ const CHECKS = [
   { id: "own", has: "Bạn Vy thả vào mỗi cốc một viên nước đá", right: (q) => {
     // vật chìm khi khối lượng riêng lớn hơn của chất lỏng; khối lượng riêng của nước: 1 g/mL
     const [con, da] = so(q, /cồn 96° \(khối lượng riêng khoảng ([\d,]+) g\/mL\).* viên nước đá \(khối lượng riêng khoảng ([\d,]+) g\/mL\)/), [, noi, chim] = /viên đá nổi ở cốc \((\d)\) và chìm ở cốc \((\d)\)/.exec(q.q);
-    assert.ok(con < da && da < 1 && noi !== chim, "nước đá chìm trong cồn, nổi trên nước"); coX(q, `nước đá (${vn(da)} g/mL) lớn hơn của cồn (${vn(con)} g/mL) nhưng nhỏ hơn của nước (1 g/mL)`); return `Cốc (${chim}), vì nước đá nặng hơn cồn có cùng thể tích`; } },
-  { id: "own", has: "Hai phân tử này có cùng số nguyên tử C, H, O", right: (q) => {
-    const P = docPhanTu(q.svg), co = P.filter((p) => p.OH); assert.ok(P.length === 2 && P.every((p) => p.ct === "C₂H₆O") && co.length === 1, "cùng công thức phân tử, một chất có nhóm –OH");
-    coX(q, `Chất ${co[0].nhan[1]} là ethylic alcohol`); return `Chỉ chất ${co[0].nhan[1]}, vì có nhóm –OH`; } },
+    assert.ok(con < da && da < 1 && noi !== chim, "nước đá chìm trong cồn, nổi trên nước");
+    assert.deepEqual(q.o.slice().sort(), [1, 2].flatMap((c) => ["nặng", "nhẹ"].map((k) => `Cốc (${c}), vì nước đá ${k} hơn cồn có cùng thể tích`)).sort(), "bốn lựa chọn: hai cốc, nặng hơn hoặc nhẹ hơn");
+    coX(q, `nước đá (${vn(da)} g/mL) lớn hơn của cồn (${vn(con)} g/mL) nhưng nhỏ hơn của nước (1 g/mL)`); return `Cốc (${chim}), vì nước đá nặng hơn cồn có cùng thể tích`; } },
+  { id: "own", has: "công thức cấu tạo của hai chất X và Y", right: (q) => {
+    const P = docPhanTu(q.svg), co = P.filter((p) => p.OH), [, ct] = /đều là ([A-Z₀-₉]+)\./.exec(q.q); assert.ok(P.length === 2 && P.every((p) => p.ct === ct) && co.length === 1, "cùng công thức phân tử, một chất có nhóm –OH");
+    coX(q, `Phân tử ${co[0].nhan[1]} có nhóm –OH`, `cả ${["", "", "", "", "", "", "sáu", "bảy", "tám"][congThuc(ct).H]} nguyên tử hydrogen đều gắn với carbon`); return `Chỉ chất ${co[0].nhan[1]}, vì có nhóm –OH`; } },
   { id: "own", has: "cho ethylene (C₂H₄) cộng nước", right: (q) => {
     const nt = ntDe(q), [H, m] = so(q, /hiệu suất (\d+)%, từ (\d+) tấn ethylene/), M1 = KL("C₂H₄", nt), M2 = KL("C₂H₅OH", nt), lt = molTheoPT(ptCua(q, "C₂H₄", "C₂H₅OH"), "C₂H₄", m / M1, "C₂H₅OH") * M2;
     coX(q, `Cứ ${M1} tấn ethylene tạo ra ${M2} tấn ethylic alcohol`, `${m} · ${M2} : ${M1} = ${vn(lt)} (tấn)`, `${vn(lt)} · ${H} : 100 = ${vn((lt * H) / 100)} (tấn)`); return tron((lt * H) / 100); } },
-  { id: "own", has: "Nhiệt lượng toả ra khi bếp cồn đốt hết", right: (q) => {
-    const [Q, V, D, r] = so(q, /Cứ 1 g ethylic alcohol cháy hoàn toàn thì toả ra khoảng (\d+) kJ nhiệt\. .* (\d+) mL cồn (\d+)° .* nguyên chất: ([\d,]+) g\/mL/), v = (V * D) / 100, m = v * r;
+  { id: "own", has: "Bếp cồn đốt cháy hết", right: (q) => {
+    const [Q, V, D, r] = so(q, /Biết 1 g ethylic alcohol cháy hoàn toàn toả ra (\d+) kJ nhiệt\. .* (\d+) mL cồn (\d+)° .* nguyên chất: ([\d,]+) g\/mL/), v = (V * D) / 100, m = v * r;
     coX(q, `${V} mL cồn ${D}° chứa ${v} mL ethylic alcohol nguyên chất`, `${v} · ${vn(r)} = ${vn(m)} (g)`, `${vn(m)} · ${Q} = ${vn(m * Q)} (kJ)`); return tron(m * Q); } },
-  { id: "own", has: "Mỗi dự đoán sau về formic acid", right: (q) => {
-    const [, f] = /formic acid \((H–COOH)\)/.exec(q.q), nhom = f.split("COOH").length - 1, [a, b, c, d] = q.o, [n] = so({ q: d }, /^1 mol formic acid tác dụng vừa đủ với (\d) mol NaOH\.$/);
-    assert.ok(/với kẽm, giải phóng khí hydrogen/.test(a) && /với đá vôi, giải phóng khí carbon dioxide/.test(b) && /với ethylic alcohol, có H₂SO₄ đặc, thu được một ester/.test(c), "thứ tự các ý");
-    ["2HCOOH + Zn → (HCOO)₂Zn + H₂", "2HCOOH + CaCO₃ → (HCOO)₂Ca + CO₂ + H₂O", "HCOOH + C₂H₅OH ⇌ HCOOC₂H₅ + H₂O"].forEach((pt) => { assert.ok(canBang(pt)); coX(q, pt); }); return [true, true, true, n === nhom]; } },
+  { id: "own", has: "Mỗi dự đoán sau về propionic acid", right: (q) => {
+    const [, f] = /Propionic acid \((CH₃–CH₂–COOH)\)/.exec(q.q), nhom = f.split("COOH").length - 1, [a, b, c, d] = q.o, [n] = so({ q: d }, /^1 mol propionic acid tác dụng vừa đủ với (\d) mol NaOH\.$/);
+    assert.ok(/với kẽm, giải phóng khí hydrogen/.test(a) && /với đá vôi, giải phóng khí carbon dioxide/.test(b) && /với ethylic alcohol, có H₂SO₄ đặc, thu được một ester/.test(c), "thứ tự các ý"); assert.deepEqual(congThuc("C₂H₅COOH"), congThuc(f.replace(/–/g, "")));
+    ["2C₂H₅COOH + Zn → (C₂H₅COO)₂Zn + H₂", "2C₂H₅COOH + CaCO₃ → (C₂H₅COO)₂Ca + CO₂ + H₂O", "C₂H₅COOH + C₂H₅OH ⇌ C₂H₅COOC₂H₅ + H₂O"].forEach((pt) => { assert.ok(canBang(pt)); coX(q, pt); }); return [true, true, true, n === nhom]; } },
   { id: "own", has: "Sau phản ứng tách được", right: (q) => {
     const nt = ntDe(q), [m, me] = so(q, /Đun nóng (\d+) g acetic acid .* tách được ([\d,]+) g ethyl acetate/), pt = "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O", M1 = KL("CH₃COOH", nt), M2 = KL("CH₃COOC₂H₅", nt); assert.ok(canBang(pt) && /ethylic alcohol lấy dư/.test(q.q));
     const n = m / M1, lt = molTheoPT(pt, "CH₃COOH", n, "CH₃COOC₂H₅") * M2, H = tron((me / lt) * 100); coX(q, `${m} : ${M1} = ${vn(n)} (mol)`, `${vn(n)} · ${M2} = ${vn(lt)} (g)`, `${vn(me)} : ${vn(lt)} · 100% = ${vn(H)}%`); assert.ok(H < 100); return H; } },
   { id: "own", has: "vì khí carbon dioxide đã bay đi", right: (q) => {
-    const nt = ntDe(q), [m, d] = so(q, /rót (\d+) g giấm .* giảm ([\d,]+) g vì khí carbon dioxide/), M1 = KL("CO₂", nt), M2 = KL("CH₃COOH", nt), n = d / M1, na = molTheoPT(ptCua(q, "CO₂", "CH₃COOH"), "CO₂", n, "CH₃COOH"), ma = tron(na * M2, 6), C = tron((ma / m) * 100);
+    const nt = ntDe(q), [m, d] = so(q, /rót vào đó (\d+) g giấm\. .* giảm ([\d,]+) g so với lúc vừa rót xong/), M1 = KL("CO₂", nt), M2 = KL("CH₃COOH", nt), n = d / M1, na = molTheoPT(ptCua(q, "CO₂", "CH₃COOH"), "CO₂", n, "CH₃COOH"), ma = tron(na * M2, 6), C = tron((ma / m) * 100);
     coX(q, `${vn(d)} : ${M1} = ${vn(n)} (mol)`, `${na / n} · ${vn(n)} = ${vn(na)} (mol)`, `${vn(na)} · ${M2} = ${vn(ma)} (g)`, `${vn(ma)} : ${m} · 100% = ${vn(C)}%`); assert.ok(C >= 2 && C <= 5, "giấm ăn có nồng độ acetic acid từ 2% đến 5%"); return C; } },
   { id: "own", has: "Công thức nào sau đây viết được dưới dạng đó", right: (q) => {
     const dung = q.o.filter((o) => { const c = congThuc(o.split(" ")[0]); return c.O && c.H === 2 * c.O; }); assert.equal(dung.length, 1, "đúng một công thức viết được thành Cₙ(H₂O)ₘ");
     q.o.filter((o) => o !== dung[0]).forEach((o) => { const c = congThuc(o.split(" ")[0]); assert.ok(c.O && c.H > 2 * c.O, "ba công thức còn lại có H nhiều hơn hai lần O"); }); const c = congThuc(dung[0].split(" ")[0]); coX(q, `C${chiSo(c.C)}(H₂O)${chiSo(c.O)}`); return dung[0]; } },
-  { id: "own", has: "bằng bao nhiêu thìa cà phê đường", right: (q) => {
-    const [V, v, d, t] = so(q, /nước ngọt (\d+) mL ghi: cứ (\d+) mL có ([\d,]+) g đường .* đường nặng khoảng (\d+) g/); coX(q, `${V} mL gấp ${V / v} lần ${v} mL`, `${V / v} · ${vn(d)} = ${vn((V / v) * d)} (g)`, `${vn((V / v) * d)} : ${t} = ${vn(((V / v) * d) / t)} (thìa)`); return tron(((V / v) * d) / t); } },
+  { id: "own", has: "đưa vào cơ thể bao nhiêu gam đường", right: (q) => {
+    // chất nào trên nhãn là đường: saccharose, glucose, fructose; citric acid, muối ăn thì không
+    const [V, v] = so(q, /nước ngọt (\d+) mL ghi: trong (\d+) mL có/), chat = [...q.q.matchAll(/([\d,]+) g (saccharose|glucose|fructose|citric acid|muối ăn)/g)].map((m) => [m[2], val(m[1])]), duong = chat.filter(([t]) => /ose$/.test(t)).map(([, m]) => m);
+    assert.ok(chat.length === 4 && duong.length === 2, "bốn chất trên nhãn, hai chất là đường"); const d = tron(sum(duong)), m = tron((V / v) * d); coX(q, `${duong.map(vn).join(" + ")} = ${vn(d)} (g)`, `${V / v} · ${vn(d)} = ${vn(m)} (g)`, `khoảng ${vn(m / 4)} thìa cà phê`); return m; } },
   { id: "own", has: "Liên kết peptide là liên kết nào", right: (q) => {
     const L = docMachChinh(q.svg), pep = L.filter((l) => l.trai === "CO" && l.phai === "NH"); assert.ok(pep.length === 1 && L[0].trai === "H₂N" && L[L.length - 1].phai === "COOH", "hai amino acid, một liên kết peptide");
     assert.ok(q.q.includes(`từ ${L[0].so} đến ${L[L.length - 1].so}`) && q.o.every((o) => L.some((l) => "Liên kết " + l.so === o)), "lựa chọn là các liên kết trong hình"); return "Liên kết " + pep[0].so; } },
   { id: "own", has: "Mỗi ý sau về protein đúng hay sai", right: (q) => {
-    const M = KL("C₆H₁₂O₆"); coX(q, `phân tử glucose chỉ nặng ${M} amu`); assert.ok(/còn có nitrogen/.test(q.o[0]) && /nhẹ hơn phân tử glucose/.test(q.o[1]) && /không cần tiêu hoá/.test(q.o[2]) && /vai trò giống nhau/.test(q.o[3]), "thứ tự các ý");
+    const M = KL("C₆H₁₂O₆"); coX(q, `phân tử glucose chỉ nặng ${M} amu`); assert.ok(/còn có nitrogen/.test(q.o[0]) && /nhẹ hơn phân tử glucose/.test(q.o[1]) && /không cần tiêu hoá/.test(q.o[2]) && /cấu tạo nên tế bào/.test(q.o[3]), "thứ tự các ý");
     // hai amino acid nhỏ nhất nối nhau (glycine: C₂H₅NO₂) đã có nitrogen; protein nhỏ (khoảng 10 000 amu) vẫn nặng hơn glucose nhiều lần
-    return [!!congThuc("C₂H₅NO₂").N, 10000 < M, false, false]; } },
+    return [!!congThuc("C₂H₅NO₂").N, 10000 < M, false, true]; } },
   { id: "own", has: "Phân tử này có bao nhiêu mắt xích", right: (q) => {
-    const nt = ntDe(q), [, mx] = /nhiều mắt xích –(\S+)– nối với nhau/.exec(q.q), c = congThuc(mx.replace(/–/g, "")), [m] = so(q, /có khối lượng ([\d ]+) amu/), M = c.C * nt.C + c.H * nt.H;
-    coX(q, `có ${c.C} nguyên tử C và ${c.H} nguyên tử H`, `${c.C} · ${nt.C} + ${c.H} · ${nt.H} = ${M} (amu)`, `${vn(m)} : ${M} = ${vn(m / M)}`); assert.ok(Number.isInteger(m / M)); return m / M; } },
+    // mỗi phân tử monomer nối vào mạch thành một mắt xích, không mất nguyên tử nào
+    const nt = ntDe(q), [, mo] = /nhiều phân tử ethylene \((C₂H₄)\) nối với nhau/.exec(q.q), c = congThuc(mo), [m] = so(q, /có khối lượng ([\d ]+) amu/), M = c.C * nt.C + c.H * nt.H; assert.deepEqual(congThuc(/mắt xích –(\S+)–,/.exec(q.x)[1].replace(/–/g, "")), c);
+    coX(q, `${c.C} · ${nt.C} + ${c.H} · ${nt.H} = ${M} (amu)`, `${vn(m)} : ${M} = ${vn(m / M)}`); assert.ok(Number.isInteger(m / M)); return m / M; } },
   { id: "own", has: "Hình bên vẽ ba kiểu mạch polymer", right: (q) => docKieuMach(q.svg).join("; ") },
   { id: "own", has: "Mắt xích của polystyrene là", right: (q) => {
     // phần ngắn nhất lặp lại trong đoạn mạch
-    const [, doan] = /của polymer này là –(\S+)–\. Mắt xích/.exec(q.q), v = doan.split("–"), k = v.findIndex((_, i) => i > 0 && v.length % i === 0 && v.every((x, j) => x === v[j % i])); assert.equal(v.length / k, 3); coX(q, "lặp lại ba lần"); return "–" + v.slice(0, k).join("–") + "–"; } }
+    const [, doan] = /của polymer này là\n–(\S+)–\nMắt xích/.exec(q.q), v = doan.split("–"), k = v.findIndex((_, i) => i > 0 && v.length % i === 0 && v.every((x, j) => x === v[j % i])); assert.ok(k > 0 && v.length / k === 2, "đoạn mạch gồm hai mắt xích"); coX(q, "lặp lại hai lần"); return "–" + v.slice(0, k).join("–") + "–"; } }
 ];
 
 let n = 0;
@@ -711,14 +716,14 @@ assert.deepEqual(Object.keys(M), CHU_DE.map((c) => c[0]), "chủ đề theo th�
 // hai đề cố định và 25 câu riêng cũ đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút; câu nào cũng ở ô có rút câu
 [S.de1, S.de2, S.own].forEach((id) => Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t)));
 kho.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `${q.src}: ô (${q.topic}, mức ${q.lv}) không rút câu nào: ${q.q.slice(0, 50)}`));
-// câu riêng Phiên BS9-hk1-khtn-a (hai dòng đầu), -b (dòng sau) thêm sau 25 câu riêng cũ để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn
-// chủ đề” (chủ đề|mức → số câu)
-const THEM = {
+// câu riêng thêm sau 25 câu riêng cũ để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề” (chủ đề|mức → số câu): Phiên BS9-hk1-khtn-a
+// (phần đầu của câu thêm), Phiên BS9-hk1-khtn-b (phần sau)
+const THEM_A = {
   "Phản xạ toàn phần|1": 7, "Lăng kính|1": 7, "Thấu kính|1": 7, "Kính lúp. Bài tập thấu kính|3": 7, "Tái bản DNA và phiên mã tạo RNA|3": 7,
-  "Dịch mã và mối quan hệ từ gene đến tính trạng|2": 7, "Đột biến gene|1": 7,
-  "Ethylic alcohol|3": 7, "Acetic acid|3": 7, "Lipid|1": 7, "Carbohydrate|2": 7, "Protein|1": 7, "Polymer|2": 7
-};
-{ const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
+  "Dịch mã và mối quan hệ từ gene đến tính trạng|2": 7, "Đột biến gene|1": 7
+}, THEM_B = { "Ethylic alcohol|3": 7, "Acetic acid|3": 7, "Lipid|1": 7, "Carbohydrate|2": 7, "Protein|1": 7, "Polymer|2": 7 }, THEM = Object.assign({}, THEM_A, THEM_B);
+const moiA = moi.slice(0, sum(Object.values(THEM_A))), moiB = moi.slice(moiA.length);
+[[moiA, THEM_A], [moiB, THEM_B]].forEach(([ds, them]) => { const dem = {}; ds.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; }); assert.deepEqual(dem, them, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); });
 // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 9 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
 CHU_DE.forEach(([t]) => {
   const keys = new Set(BANKS.filter((b) => b.file === "9-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
@@ -740,8 +745,8 @@ assert.ok(kho.every((q) => ["mc", "tf4", "num", "fill"].includes(q.type)), "ch�
 const tf4 = kho.filter((q) => q.type === "tf4"), kieuCua = (q) => q.a.map((a) => (a ? "Đ" : "S")).join("");
 assert.ok(tf4.length >= 4, "mỗi kho ít nhất 4 câu đúng/sai 4 ý");
 tf4.forEach((q) => assert.ok(q.o.length === 4 && /Đ/.test(kieuCua(q)) && /S/.test(kieuCua(q)), "câu đúng/sai 4 ý có cả ý đúng và ý sai"));
-// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu hai phiên BS9-hk1-khtn-a, -b thêm khác kiểu nhau (13 kiểu) và khác câu cùng chủ đề
-[tf4.filter((q) => !laMoi.has(q)), tf4.filter((q) => laMoi.has(q)), ...CHU_DE.map(([t]) => tf4.filter((q) => q.topic === t))].forEach((ds) => assert.equal(new Set(ds.map(kieuCua)).size, ds.length, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + ds.map((q) => kieuCua(q) + " " + q.topic).join(", ")));
+// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu mỗi phiên BS9-hk1-khtn-a, -b thêm khác kiểu nhau và khác câu cùng chủ đề
+[tf4.filter((q) => !laMoi.has(q)), tf4.filter((q) => moiA.includes(q)), tf4.filter((q) => moiB.includes(q)), ...CHU_DE.map(([t]) => tf4.filter((q) => q.topic === t))].forEach((ds) => assert.equal(new Set(ds.map(kieuCua)).size, ds.length, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + ds.map((q) => kieuCua(q) + " " + q.topic).join(", ")));
 // chủ đề thêm từ 4 câu có ít nhất hai dạng câu trong các câu thêm
 Object.keys(THEM).forEach((k) => { const ds = moi.filter((q) => q.topic + "|" + q.lv === k); assert.ok(ds.length < 4 || new Set(ds.map((q) => q.type)).size >= 2, "chủ đề " + k + ": các câu thêm cần ít nhất hai dạng câu"); });
 // lời giải không nói “ý thứ hai”, “phương án A”: app xáo phương án (ý của câu đúng/sai giữ thứ tự a, b, c, d)

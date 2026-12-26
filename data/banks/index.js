@@ -1007,11 +1007,11 @@ window.ONTAP_SEED_BANKS = [
   /* KHTN 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-ck1-khtn). Khối 9 chưa bật nên đề chưa hiện
      với gia đình. Phạm vi theo phân phối chương trình dạy song song ba phân môn (nguồn ghi ở Pull Request của phiên): Vật lí Bài 2–10
      (Chương I Năng lượng cơ học, Chương II Ánh sáng) 9 câu, Hoá học Bài 22–32 (Chương VII–IX) 10 câu, Sinh học Bài 36–41 (Chương XI)
-     6 câu; số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 74 câu riêng trong file (Phiên BS9-hk1-khtn-a thêm 49 câu cuối để bảy
-     chủ đề Bài 6–10, 39–41 có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
-     Hiểu, Vận dụng] 10 – 8 – 7 câu trên 24 chủ đề theo tên bài của sách (Bài 8, 9 chung chủ đề “Thấu kính”; Bài 29, 30 chung chủ đề
-     “Carbohydrate”), ô nào cũng rút 1 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ
-     gấp ba số câu ô đó rút. Không có câu tự luận. */
+     6 câu; số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 116 câu riêng trong file (25 câu đầu; 49 câu của Phiên BS9-hk1-khtn-a cho
+     bảy chủ đề Bài 6–10, 39–41 và 42 câu của Phiên BS9-hk1-khtn-b cho sáu chủ đề Bài 26–32, để chủ đề nào cũng có 10 câu chấm tự động cho
+     đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 24 chủ đề theo
+     tên bài của sách (Bài 8, 9 chung chủ đề “Thấu kính”; Bài 29, 30 chung chủ đề “Carbohydrate”), ô nào cũng rút 1 câu. Hai đề cố định và
+     25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp ba số câu ô đó rút. Không có câu tự luận. */
   { id: "khtn9-ck1-de1", title: "KHTN 9 · Cuối kì I · Đề 1", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck1-de2", title: "KHTN 9 · Cuối kì I · Đề 2", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js" },
   { id: "khtn9-ck1-ngau-nhien", title: "KHTN 9 · Cuối kì I · Đề ngẫu nhiên", grade: 9, subject: "KHTN", minutes: 45, n: 25, file: "9-khtn.js",
