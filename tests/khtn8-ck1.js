@@ -27,6 +27,14 @@
 // dặn, với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng), so số liệu của từng câu với từng trang KHTN 8 (không trang nào có từ ba số
 // hiếm của một câu), so với câu của mọi kho khác (không chuỗi 8 từ nào trùng). DA_XEM ghi cả dòng dò lộ của tests/soat-nhap.js đã xem
 // tay. Mô tả script: tests/README.md, mục 3, “Lớp 8”.
+// Phiên BS8-hk1-khtn thêm 54 câu riêng sau 25 câu riêng cũ cho chín chủ đề Bài 10–13, 15–19 (bảng THEM), để chủ đề nào của ma trận cũng có 10
+// câu chấm tự động cho đề “Ôn chủ đề”: câu thêm đúng ô ở THEM, ở ô có rút câu, chủ đề thêm từ 4 câu có từ hai dạng câu, kiểu Đ/S khác nhau và
+// khác câu cùng chủ đề. Tính lại thêm: chất nào là oxide, oxide của chất bị đốt, hoá trị trong tên oxide, loại oxide đọc từ bảng thử với acid,
+// base, bộ hệ số nhỏ nhất, muối nào pha được dung dịch và cặp nào tạo chất không tan (bảng TAN), khối lượng khí bay đi, phân đạm theo công
+// thức, tỉ lệ áp suất, chênh lệch áp suất, số chỉ lực kế, vật nổi, vật chìm theo trọng lượng riêng; mọi phương trình trong câu thêm cân bằng.
+// Hình đọc lại thêm: bảng (docBang), đồ thị khối lượng theo thể tích (docDoThi), mũi tên trên tấm ván nghiêng (docVan), trong bình kê nghiêng
+// (docBinhNghieng), thanh chắn (docThanhChan), giá của lực (docGiaLuc), đĩa tròn (docDia), tay quay (docTayQuay), đòn bẩy treo vật
+// (docDonBayTreo: hai lực vẽ đúng tỉ lệ khi cân bằng).
 // Chạy: node tests/khtn8-ck1.js → in MATH OK. DO_LO=1 in đáp án bằng chữ có ở câu khác; DO_SACH=1 in chuỗi 6 từ trùng sách và các trang
 // có số liệu chung; DO_KHO=1 in chuỗi 6 từ trùng kho khác, câu gần trùng kho KHTN 7, KHTN 9 (để người làm xem).
 
@@ -47,8 +55,14 @@ assert.deepEqual(BANKS.filter((b) => /^khtn8-ck1-/.test(b.id)).map((b) => b.id).
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.own), cauCua = (id) => kho.filter((q) => q.src === id);
 [S.de1, S.de2].forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
 assert.equal(kho.length, mine.length + bank(S.de1).n + bank(S.de2).n, "kho = câu riêng + câu của hai đề cố định");
-assert.equal(mine.length, pool.n, "câu riêng chia đúng ma trận nên có đúng n câu");
 const sum = (a) => a.reduce((s, v) => s + v, 0);
+// 25 câu riêng đầu (Phiên N8-ck1-khtn) chia đúng ma trận; câu riêng sau đó do Phiên BS8-hk1-khtn thêm để mỗi chủ đề có từ 10 câu chấm tự
+// động cho đề “Ôn chủ đề” (chủ đề|mức → số câu)
+const THEM = { "Oxide|2": 7, "Muối|3": 7, "Phân bón hoá học|1": 7, "Khối lượng riêng|1": 2, "Khối lượng riêng|3": 2, "Áp suất trên một bề mặt|2": 7,
+  "Áp suất chất lỏng. Áp suất khí quyển|1": 2, "Áp suất chất lỏng. Áp suất khí quyển|3": 2, "Lực đẩy Archimedes|2": 7, "Tác dụng làm quay của lực. Moment lực|1": 7,
+  "Đòn bẩy và ứng dụng|2": 2, "Đòn bẩy và ứng dụng|3": 2 };
+const cu = mine.slice(0, pool.n), moi = mine.slice(pool.n), laMoi = new Set(moi), phanCua = (id) => (id === S.own ? cu : cauCua(id));
+assert.equal(mine.length, pool.n + sum(Object.values(THEM)), "câu riêng = 25 câu chia đúng ma trận + câu thêm ghi ở THEM");
 
 /* ---------- số ---------- */
 const val = (s) => +String(s).replace(/\s/g, "").replace(/−/g, "-").replace(",", "."); // "1 200" → 1200, "4,5" → 4.5
@@ -202,6 +216,96 @@ const docCanhTay = (svg) => {
   return { O, B, H };
 };
 
+/* Hình của các câu Phiên BS8-hk1-khtn thêm. Bảng: khung chữ nhật tô surface, đường kẻ đi hết bảng, mỗi ô một chữ đặt giữa ô, chữ không
+   tràn sang ô bên. Trả về mảng các hàng. */
+const docBang = (svg) => {
+  const k = tags(svg, "rect")[0], x0 = +k.x, y0 = +k.y, x1 = x0 + +k.width, y1 = y0 + +k.height, L = tags(svg, "line"), doc = L.filter((l) => l.x1 === l.x2), ngang = L.filter((l) => l.y1 === l.y2);
+  assert.ok(doc.length + ngang.length === L.length && doc.every((l) => +l.y1 === y0 && +l.y2 === y1) && ngang.every((l) => +l.x1 === x0 && +l.x2 === x1), "đường kẻ đi hết bảng");
+  const xs = [x0, ...doc.map((l) => +l.x1), x1].sort((a, b) => a - b), ys = [y0, ...ngang.map((l) => +l.y1), y1].sort((a, b) => a - b), o = ys.slice(1).map(() => xs.slice(1).map(() => null));
+  texts(svg).forEach((t) => { const c = xs.findIndex((x, i) => i && close(t.x, (x + xs[i - 1]) / 2, 0.06)) - 1, r = ys.findIndex((y, i) => i && close(t.y - 5, (y + ys[i - 1]) / 2, 0.06)) - 1, h = hopChu(t);
+    assert.ok(c >= 0 && r >= 0 && o[r][c] === null, "mỗi ô một chữ, đặt giữa ô: " + t.t); assert.ok(h[0] > xs[c] && h[2] < xs[c + 1], "chữ tràn khỏi ô của bảng: " + t.t); o[r][c] = t.t; });
+  assert.ok(o.every((r) => r.every((c) => c !== null)), "ô nào của bảng cũng có chữ"); return o;
+};
+
+/* Đồ thị khối lượng theo thể tích: hai trục dày 1,8, số ghi cách đều trên trục, đường lưới qua từng số; mỗi chất là một đoạn thẳng tô acc
+   từ gốc toạ độ tới một chấm có tên. Trả về { X: { V, m }, … } đọc theo hai trục. */
+const docDoThi = (svg) => {
+  const T = texts(svg), L = tags(svg, "line"), truc = L.filter((l) => l["stroke-width"] === "1.8"), O = [+truc.find((l) => l.x1 === l.x2).x1, +truc.find((l) => l.y1 === l.y2).y1];
+  const so = T.filter((t) => /^[1-9]\d*$/.test(t.t)), duoi = so.filter((t) => t.y > O[1]), trai = so.filter((t) => t.x < O[0] && t.y < O[1] + 1), bx = (duoi[0].x - O[0]) / +duoi[0].t, by = (O[1] - trai[0].y + 5) / +trai[0].t, luoi = L.filter((l) => l.stroke === "line");
+  assert.equal(duoi.length + trai.length, so.length, "số nào cũng ở trục"); assert.ok(T.some((t) => t.t === "m (g)" && t.y < 20) && T.some((t) => t.t === "V (cm³)" && t.y > O[1]), "tên hai trục");
+  duoi.forEach((t) => assert.ok(close(t.x, O[0] + bx * t.t, 0.06) && luoi.some((l) => l.x1 === l.x2 && close(+l.x1, t.x, 0.06)), "số " + t.t + " đúng vạch trục V"));
+  trai.forEach((t) => assert.ok(close(t.y - 5, O[1] - by * t.t, 0.06) && luoi.some((l) => l.y1 === l.y2 && close(+l.y1, t.y - 5, 0.06)), "số " + t.t + " đúng vạch trục m"));
+  const ra = {}; L.filter((l) => l.stroke === "acc").forEach((l) => { const p = [+l.x2, +l.y2], t = ganNhat(T, p, /^[X-Z]$/);
+    assert.ok(close(+l.x1, O[0]) && close(+l.y1, O[1]) && dist(tamChu(t), p) < 20 && tags(svg, "circle").some((c) => dist([+c.cx, +c.cy], p) < 0.1), "đường " + t.t + " đi từ gốc toạ độ tới một chấm có tên");
+    ra[t.t] = { V: tron((p[0] - O[0]) / bx, 6), m: tron((O[1] - p[1]) / by, 6) }; }); return ra;
+};
+
+/* Tấm ván nghiêng (đa giác tô line, cạnh đầu là mặt ván), thùng hàng (tô sun-soft) có hai đỉnh nằm trên mặt ván, bốn mũi tên a, b, c, d. Trả
+   về cho từng mũi tên: vuong (1: vuông góc và hướng vào ván, −1: hướng ra), doc (±1: dọc theo ván), dung (1: thẳng đứng xuống), dat (khoảng
+   cách từ gốc mũi tên tới mặt ván). */
+const docVan = (svg) => {
+  const T = texts(svg), P = tags(svg, "polygon"), [A, B] = pts(P.find((p) => p.fill === "line").points), thung = pts(P.find((p) => p.fill === "sun-soft").points), d = dist(A, B), u = [(B[0] - A[0]) / d, (B[1] - A[1]) / d], vao = [-u[1], u[0]];
+  const cach = (p) => Math.abs(cheo(u, [p[0] - A[0], p[1] - A[1]])); assert.ok(vao[1] > 0.5 && u[1] < -0.2, "mặt ván nghiêng"); assert.equal(thung.filter((p) => cach(p) < 0.2).length, 2, "đáy thùng nằm trên mặt ván");
+  const ra = {}; muiTen(svg, "acc").forEach((m) => { const t = ganNhat(T, m.dinh, /^[a-d]$/); assert.ok(dist(tamChu(t), m.dinh) < 20 && !(t.t in ra), "chữ " + t.t + " ở gần đầu mũi tên");
+    ra[t.t] = { vuong: m.u[0] * vao[0] + m.u[1] * vao[1], doc: m.u[0] * u[0] + m.u[1] * u[1], dung: m.u[1], dat: cach(m.goc) }; });
+  assert.equal(Object.keys(ra).length, 4); return ra;
+};
+
+/* Bình nước kê nghiêng: thành bình là đường gấp khúc 4 điểm, mặt nước tô acc nằm ngang, quả cầu tô sun ở dưới mặt nước, bốn mũi tên (1)–(4)
+   xuất phát từ tâm quả cầu. Trả về góc nghiêng của đáy (độ), hướng của từng mũi tên và hướng của đáy bình. */
+const docBinhNghieng = (svg) => {
+  const T = texts(svg), [, BL, BR] = pts(tags(svg, "polyline")[0].points), mat = docMatNuoc(svg), c = tags(svg, "circle").find((c) => c.fill === "sun"), C = [+c.cx, +c.cy], d = dist(BL, BR), r = [(BR[0] - BL[0]) / d, (BR[1] - BL[1]) / d];
+  assert.ok(C[1] - +c.r > mat, "quả cầu ở dưới mặt nước"); const ra = {};
+  muiTen(svg, "acc").forEach((m) => { const t = ganNhat(T, m.dinh, /^\([1-4]\)$/); assert.ok(dist(tamChu(t), m.dinh) < 24 && dist(m.goc, C) < 0.2 && !(t.t in ra), "mũi tên " + t.t + " đi từ tâm quả cầu"); ra[t.t] = m.u; });
+  assert.equal(Object.keys(ra).length, 4); return { goc: (Math.atan2(r[1], r[0]) * 180) / Math.PI, day: r, mui: ra };
+};
+
+/* Thanh chắn: trục O và các điểm A, B, C là chấm r = 3 thẳng hàng trên thanh, ở mỗi điểm một lực vuông góc với thanh. Trả về khoảng cách từ O
+   tới giá của từng lực và độ dài từng mũi tên. */
+const docThanhChan = (svg) => {
+  const T = texts(svg), cham = tags(svg, "circle").filter((c) => c.r === "3").map((c) => [+c.cx, +c.cy]), O = cham.find((p) => Math.abs(ganNhat(T, p, /^[OABC]$/).x - p[0]) < 5 && ganNhat(T, p, /^[OABC]$/).t === "O"), ra = {};
+  muiTen(svg, "acc").forEach((m) => { const t = ganNhat(T, m.goc, /^[ABC]$/); assert.ok(Math.abs(t.x - m.goc[0]) < 0.5 && cham.some((p) => dist(p, m.goc) < 0.1) && close(m.u[0], 0, 1e-6) && close(m.goc[1], O[1]), "lực ở " + t.t + " vuông góc với thanh");
+    ra[t.t] = { cach: Math.abs(cheo(m.u, [O[0] - m.goc[0], O[1] - m.goc[1]])), dai: dist(m.goc, m.dinh) }; });
+  assert.deepEqual(Object.keys(ra).sort(), ["A", "B", "C"]); return ra;
+};
+
+/* Giá của lực: bốn đường nét đứt d₁–d₄, tên ghi ở một đầu đường; mũi tên lực F tô acc. Trả về các đường chứa mũi tên, và cho biết đường nào song
+   song, vuông góc với F, đường nào đi qua O (tâm bánh xe). */
+const docGiaLuc = (svg) => {
+  const T = texts(svg), [m] = muiTen(svg, "acc"), c = tags(svg, "circle")[0], O = [+c.cx, +c.cy], ra = {};
+  tags(svg, "line").filter((l) => l["stroke-dasharray"]).forEach((l) => { const a = [+l.x1, +l.y1], b = [+l.x2, +l.y2], L = dist(a, b), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], xa = (p) => Math.abs(cheo(u, [p[0] - a[0], p[1] - a[1]]));
+    const t = [a, b].map((p) => ganNhat(T, p, /^d[₁-₄]$/)).reduce((x, y) => (Math.min(dist(tamChu(x), a), dist(tamChu(x), b)) < Math.min(dist(tamChu(y), a), dist(tamChu(y), b)) ? x : y));
+    assert.ok(Math.min(dist(tamChu(t), a), dist(tamChu(t), b)) < 20 && !(t.t in ra), "tên " + t.t + " ở đầu đường");
+    ra[t.t] = { chua: xa(m.goc) < 0.2 && xa(m.dinh) < 0.2, songSong: Math.abs(cheo(u, m.u)) < 1e-6, vuongGoc: Math.abs(u[0] * m.u[0] + u[1] * m.u[1]) < 1e-6, quaO: xa(O) < 0.2 }; });
+  assert.equal(Object.keys(ra).length, 4); return ra;
+};
+
+/* Đĩa tròn tâm O (chấm r = 4), bốn lực đánh số 1–4. Trả về khoảng cách từ O tới giá của từng lực. */
+const docDia = (svg) => {
+  const T = texts(svg), k = tags(svg, "circle"), dia = k.find((c) => +c.r > 50), o = k.find((c) => c.r === "4"), O = [+o.cx, +o.cy], ra = {}; assert.ok(dist(O, [+dia.cx, +dia.cy]) < 0.1, "O là tâm đĩa");
+  muiTen(svg, "acc").forEach((m) => { const giua = [(m.goc[0] + m.dinh[0]) / 2, (m.goc[1] + m.dinh[1]) / 2], t = ganNhat(T, giua, /^[1-4]$/); assert.ok(dist(tamChu(t), giua) < 45 && dist(m.goc, O) <= +dia.r + 0.1 && !(t.t in ra), "lực " + t.t + " đặt trên đĩa");
+    ra[t.t] = Math.abs(cheo(m.u, [O[0] - m.goc[0], O[1] - m.goc[1]])); });
+  assert.equal(Object.keys(ra).length, 4); return ra;
+};
+
+/* Tay quay: O, A là chấm r = 3, lực F đặt tại A. Trả về moment có dấu (dương: cùng chiều kim đồng hồ, vì trục y hướng xuống) và khoảng cách từ O
+   tới giá của F. */
+const docTayQuay = (svg) => {
+  const T = texts(svg), cham = tags(svg, "circle").filter((c) => c.r === "3").map((c) => [+c.cx, +c.cy]), [m] = muiTen(svg, "acc"), O = cham.find((p) => dist(p, m.goc) > 20);
+  assert.ok(dist(tamChu(ganNhat(T, O, /^O$/)), O) < 40 && dist(tamChu(ganNhat(T, m.goc, /^A$/)), m.goc) < 30, "chữ O, A ở gần điểm của nó");
+  const mo = cheo([m.goc[0] - O[0], m.goc[1] - O[1]], m.u); return { mo, cach: Math.abs(mo) };
+};
+
+/* Đòn bẩy treo vật: chốt O là chấm tô sun r = 5, vật (tô acc-soft) treo ở A, tay nâng ở B; mũi tên P đi từ vật xuống, mũi tên F đi từ B lên. Trả
+   về hoành độ O, A, B và độ dài hai mũi tên. */
+const docDonBayTreo = (svg) => {
+  const T = texts(svg), k = tags(svg, "circle"), O = k.find((c) => c.fill === "sun"), diem = (t) => { const x = T.find((y) => y.t === t); return k.filter((c) => Math.abs(+c.cx - x.x) < 0.1).map((c) => [+c.cx, +c.cy])[0]; }, A = diem("A"), B = diem("B"), vat = tags(svg, "rect").find((r) => r.fill === "acc-soft"), M = muiTen(svg, "acc");
+  const P = M.find((m) => m.u[1] > 0.99), F = M.find((m) => m.u[1] < -0.99); assert.ok(P && F && M.length === 2, "một lực hướng xuống, một lực hướng lên");
+  assert.ok(close(+vat.x + +vat.width / 2, A[0]) && close(P.goc[0], A[0]) && dist(F.goc, B) < 0.1 && close(A[1], B[1]) && close(+O.cy, A[1]), "vật treo thẳng dưới A, lực F đặt tại B, ba điểm thẳng hàng");
+  ["P", "F"].forEach((t) => assert.ok(dist(tamChu(T.find((y) => y.t === t)), (t === "P" ? P : F).dinh) < 24, "chữ " + t + " ở gần đầu mũi tên"));
+  return { O: +O.cx, A: A[0], B: B[0], P: dist(P.goc, P.dinh), F: dist(F.goc, F.dinh) };
+};
+
 /* ---------- hoá học ---------- */
 const SUB = "₀₁₂₃₄₅₆₇₈₉", sub2n = (s) => +[...s].map((c) => SUB.indexOf(c)).join("");
 // "Ca(OH)₂" → { Ca: 1, O: 2, H: 2 }
@@ -240,7 +344,7 @@ const ptTrongDe = (q) => { const m = /([0-9]*[A-Z][A-Za-z₀-₉()]*(?: \+ [0-9]
   assert.ok(m, "đề có phương trình hoá học"); assert.ok(canBang(m[1]), "phương trình trong đề đã cân bằng: " + m[1]); return pt(m[1]); };
 // loại oxide theo sách (Bài 10): acid, base, lưỡng tính, trung tính
 const LOAI_OXIDE = { "MgO": "base", "CaO": "base", "CuO": "base", "Na₂O": "base", "Fe₂O₃": "base", "SO₂": "acid", "SO₃": "acid", "CO₂": "acid", "P₂O₅": "acid",
-  "Al₂O₃": "lưỡng tính", "ZnO": "lưỡng tính", "CO": "trung tính", "NO": "trung tính" };
+  "Al₂O₃": "lưỡng tính", "ZnO": "lưỡng tính", "CO": "trung tính", "NO": "trung tính", "K₂O": "base", "BaO": "base", "Li₂O": "base", "Fe₃O₄": "base", "FeO": "base" };
 const voiAcid = (o) => ["base", "lưỡng tính"].includes(LOAI_OXIDE[o]), voiBase = (o) => ["acid", "lưỡng tính"].includes(LOAI_OXIDE[o]);
 // tên oxide của phi kim theo tiền tố (Bài 10): mono (bỏ ở nguyên tố đầu), di, tri, tetra, penta (pent- trước “oxide”)
 const TIEN_TO = ["", "mono", "di", "tri", "tetra", "penta"], TEN_NT = { N: "nitrogen", S: "sulfur", C: "carbon", P: "phosphorus" };
@@ -248,11 +352,14 @@ const tenTienTo = (f) => { const c = congThuc(f), e = Object.keys(c).find((x) =>
   const truoc = c[e] > 1 ? TIEN_TO[c[e]] : "", sau = TIEN_TO[c.O]; return truoc + TEN_NT[e] + " " + (sau === "mono" ? "mon" : sau === "penta" ? "pent" : sau) + "oxide"; };
 // tên base (Bài 9): tên kim loại + hydroxide, ghi hoá trị trong ngoặc với kim loại nhiều hoá trị
 const KIM_LOAI = { Na: ["sodium", 1], K: ["potassium", 1], Mg: ["magnesium", 1], Ca: ["calcium", 1], Ba: ["barium", 1], Al: ["aluminium", 1], Zn: ["zinc", 1], Fe: ["iron", 2], Cu: ["copper", 2] };
-const LA_MA = ["", "I", "II", "III"];
+const LA_MA = ["", "I", "II", "III", "IV", "V", "VI"];
 const tenBase = (f) => { const c = congThuc(f), e = Object.keys(c).find((x) => !["O", "H"].includes(x)), [ten, nhieu] = KIM_LOAI[e];
   assert.equal(c.O, c.H, "base có nhóm OH"); return ten + (nhieu > 1 ? "(" + LA_MA[c.O] + ")" : "") + " hydroxide"; };
 // dãy hoạt động của kim loại (thứ tự giảm dần) để xét kim loại đẩy kim loại khác khỏi dung dịch muối (Bài 11)
-const DAY = ["K", "Na", "Mg", "Al", "Zn", "Fe", "Cu", "Ag"];
+const DAY = ["K", "Na", "Mg", "Al", "Zn", "Fe", "Pb", "Cu", "Ag"];
+// tính tan trong nước (t: dễ tan, k: không tan) như Bảng 11.3 của sách và Bài 9 (hydroxide), chỉ các muối, base dùng trong câu
+const TAN = { "NaNO₃": "t", "Mg(NO₃)₂": "t", "Ba(NO₃)₂": "t", "Zn(NO₃)₂": "t", "Pb(NO₃)₂": "t", "Na₂SO₄": "t", "MgSO₄": "t", "BaSO₄": "k", "ZnSO₄": "t", "Na₂CO₃": "t", "MgCO₃": "k", "BaCO₃": "k",
+  "NaCl": "t", "KCl": "t", "BaCl₂": "t", "ZnCl₂": "t", "CaCl₂": "t", "CuCl₂": "t", "Cu(NO₃)₂": "t", "FeCl₂": "t", "Cu(OH)₂": "k", "Fe(OH)₂": "k", "Zn(OH)₂": "k", "Mg(OH)₂": "k" };
 // cặp chất trộn với nhau trong câu phản ứng trao đổi (Bài 11): sản phẩm có chất khí, kết tủa (màu) hay không, theo bảng tính tan
 const TRAO_DOI = {
   "magnesium carbonate|sulfuric acid": { khi: true, ketTua: null }, // MgCO₃ + H₂SO₄ → MgSO₄ + CO₂ + H₂O
@@ -267,6 +374,12 @@ const so = (q, re) => { const m = re.exec(q.q); assert.ok(m, "đề thiếu số
 const coX = (q, ...cum) => cum.forEach((c) => assert.ok(q.x.includes(c), "lời giải cần có “" + c + "”"));
 const lamTron = (q) => { assert.ok(q.q.includes("Làm tròn kết quả đến chữ số thập phân thứ hai.") && q.tol === 0.01, "đề dặn làm tròn đến hàng phần trăm, tol 0,01"); };
 const dieuKien = (q) => assert.ok(q.q.includes("ở 25 °C và 1 bar") || q.q.includes("Ở 25 °C và 1 bar"), "đề ghi điều kiện 25 °C và 1 bar");
+// chất liệt kê trong đề, chất gồm đúng hai nguyên tố trong đó có oxygen, kí hiệu hoá học, phương trình hoá học viết trong một đoạn chữ
+const dsChat = (q, re) => { const m = re.exec(q.q); assert.ok(m, "đề thiếu danh sách chất: " + re); return m[1].split(", "); };
+const laOxide = (f) => { const c = congThuc(f); return Object.keys(c).length === 2 && "O" in c; };
+const KI_HIEU = { N: "nitrogen", P: "phosphorus", K: "potassium", Na: "sodium", Ca: "calcium", S: "sulfur" };
+const PT_CHU = /[0-9]*[A-Z(][A-Za-z₀-₉()]*(?: \+ [0-9]*[A-Z(][A-Za-z₀-₉()]*)* → [0-9]*[A-Z(][A-Za-z₀-₉()]*(?: \+ [0-9]*[A-Z(][A-Za-z₀-₉()]*)*/g;
+const mot = (q, ds, vi) => { assert.equal(ds.length, 1, "cần đúng một lựa chọn " + vi + ", có " + ds.length); return ds[0]; };
 const CHECKS = [
   /* ----- Bài 3: mol và tỉ khối chất khí ----- */
   { id: "de1", has: "Khí chlorine (Cl₂) nặng hơn không khí", right: (q) => {
@@ -376,6 +489,71 @@ const CHECKS = [
     const c = s.trai.every((f) => !s.phai.includes(f));
     const [, n, k] = /thu được (\d+) phân tử, trong đó có (\d+) phân tử nước/.exec(q.o[3]); const d = s.phai.length === +n && s.phai.filter((f) => f === "H2O").length === +k;
     return [a, b, c, d]; } },
+  /* ===== câu Phiên BS8-hk1-khtn thêm (id "moi") ===== */
+  /* ----- Bài 10: oxide ----- */
+  { id: "moi", has: "K₂O, HNO₃, SiO₂, O₃, NaOH, N₂O, CaCO₃, BaO", right: (q) => { const ox = dsChat(q, /công thức hoá học: (.+?)\. Có bao nhiêu/).filter(laOxide); coX(q, ox.join(", ")); return ox.length; } },
+  { id: "moi", has: "sản phẩm thu được là một oxide acid", right: (q) => { const CHAY = { "Phosphorus": "P₂O₅", "Lithium": "Li₂O", "Barium": "BaO", "Sắt (iron)": "Fe₃O₄" }; q.o.forEach((o) => assert.ok(CHAY[o] in LOAI_OXIDE, "chưa có oxide của " + o));
+    const d = mot(q, q.o.filter((o) => LOAI_OXIDE[CHAY[o]] === "acid"), "cháy tạo thành oxide acid"); coX(q, CHAY[d]); return d; } },
+  { id: "moi", has: "có ghi hoá trị của lead", right: (q) => { const c = congThuc(/công thức (Pb[A-Za-z₀-₉]*)/.exec(q.q)[1]); return `lead(${LA_MA[(2 * c.O) / c.Pb]}) oxide`; } },
+  { id: "moi", has: "bốn oxide X, Y, Z, T ở dạng bột", right: (q) => { const [dau, ...h] = docBang(q.svg); assert.deepEqual(dau, ["Oxide", "Dung dịch HCl", "Dung dịch NaOH"]);
+    const loai = Object.fromEntries(h.map(([t, a, b]) => [t, { "có|không": "base", "không|có": "acid", "có|có": "lưỡng tính", "không|không": "trung tính" }[a + "|" + b]])); assert.equal(new Set(Object.values(loai)).size, 4, "bốn oxide thuộc bốn loại khác nhau");
+    return q.o.map((s) => { let m; if ((m = /^([X-ZT]) còn được gọi là oxide không tạo muối\.$/.exec(s))) return loai[m[1]] === "trung tính"; if ((m = /^([X-ZT]) có thể là ([A-Z]\S*)\.$/.exec(s))) return loai[m[1]] === LOAI_OXIDE[m[2]];
+      m = /^([X-ZT]) là oxide (.+)\.$/.exec(s); assert.ok(m, "không rõ ý: " + s); return loai[m[1]] === m[2]; }); } },
+  { id: "moi", has: "khí thoát ra từ một chai nước ngọt có ga", right: (q) => { assert.ok(voiBase("CO₂") && !voiAcid("CO₂")); return mot(q, q.o.filter((o) => /có bọt khí nổi lên, dung dịch vẫn trong/.test(o)), "nói khí không phản ứng với dung dịch acid"); } },
+  { id: "moi", has: "Hơ một đồng xu bằng đồng", right: (q) => { const CHAT = { "Giấm ăn": "acid", "Nước vôi trong": "base", "Nước muối": "muối", "Dầu ăn": "chất béo" }; assert.ok(voiAcid("CuO") && !voiBase("CuO") && q.o.every((o) => o in CHAT)); return mot(q, q.o.filter((o) => CHAT[o] === "acid"), "có acid"); } },
+  { id: "moi", has: "Fe₂O₃ + xH₂SO₄ → yFe₂(SO₄)₃ + zH₂O", right: (q) => { const kq = []; for (let x = 1; x <= 12; x++) for (let y = 1; y <= 6; y++) for (let z = 1; z <= 8; z++) if (canBang(`Fe₂O₃ + ${x}H₂SO₄ → ${y}Fe₂(SO₄)₃ + ${z}H₂O`)) kq.push([x, y, z]);
+    assert.equal(kq.length, 1, "chỉ một bộ hệ số"); const [x, y, z] = kq[0]; coX(q, `y = ${y}`, `x = ${x}`, `z = ${z}`, `${x} + ${y} + ${z} = ${x + y + z}`); return x + y + z; } },
+  /* ----- Bài 11: muối ----- */
+  { id: "moi", has: "điều chế dung dịch zinc chloride (ZnCl₂)", right: (q) => { assert.equal(q.x.match(PT_CHU).length, 3, "lời giải có ba phương trình"); assert.ok(/kẽm lấy dư/.test(q.o[0]) && /zinc sulfate.*barium chloride/.test(q.o[1]) && /zinc sulfate.*sodium chloride/.test(q.o[2]) && /Zn\(OH\)₂ lấy dư/.test(q.o[3]));
+    const tan = TAN["ZnCl₂"] === "t"; return [tan && DAY.indexOf("Zn") < DAY.indexOf("Cu"), tan && TAN["BaSO₄"] === "k", [TAN["Na₂SO₄"], TAN["ZnCl₂"]].includes("k"), tan && TAN["Zn(OH)₂"] === "k"]; } },
+  { id: "moi", has: "g potassium nitrate khan", right: (q) => { klDeCho(q); const p = ptTrongDe(q), [m] = so(q, /thu được ([\d,]+) g potassium nitrate khan/), n = ((m / KL("KNO₃")) * heSo(p, "KOH")) / heSo(p, "KNO₃"); coX(q, `= ${vn(n)} (mol)`, `n(KOH) = n(KNO₃) = ${vn(n)} mol`); return tron(n * KL("KOH"), 6); } },
+  { id: "moi", has: "có lẫn copper(II) chloride (CuCl₂)", right: (q) => { const RA = { "Calcium hydroxide": ["Cu(OH)₂", "CaCl₂"], "Hydrochloric acid": ["CuCl₂"], "Sodium nitrate": ["Cu(NO₃)₂", "NaCl"], "Potassium chloride": ["CuCl₂", "KCl"] }; Object.values(RA).flat().forEach((f) => assert.ok(f in TAN, "chưa có tính tan của " + f));
+    return mot(q, q.o.filter((o) => RA[o].some((f) => f.startsWith("Cu") && TAN[f] === "k")), "làm đồng kết tủa"); } },
+  { id: "moi", has: "điều chế barium carbonate (BaCO₃)", right: (q) => { const [dau, ...h] = docBang(q.svg), MUOI = { "–NO₃": ["NaNO₃", "Mg(NO₃)₂", "Ba(NO₃)₂"], "=SO₄": ["Na₂SO₄", "MgSO₄", "BaSO₄"], "=CO₃": ["Na₂CO₃", "MgCO₃", "BaCO₃"] };
+    assert.deepEqual(dau, ["Gốc acid", "Na", "Mg", "Ba"]); assert.deepEqual(h.map((r) => r[0]), Object.keys(MUOI)); h.forEach(([g, ...o]) => assert.deepEqual(o, MUOI[g].map((f) => TAN[f]), "bảng tính tan như sách: " + g));
+    return mot(q, q.o.filter((o) => { const [a, b] = o.split(" và "); return TAN[a] === "t" && TAN[b] === "t" && a.startsWith("Ba") && b.includes("CO₃"); }), "gồm hai muối dễ tan, một muối của barium, một muối carbonate"); } },
+  { id: "moi", has: "dung dịch lead(II) nitrate Pb(NO₃)₂", right: (q) => { assert.ok(DAY.indexOf("Zn") < DAY.indexOf("Pb") && TAN["Zn(NO₃)₂"] === "t"); return mot(q, q.o.filter((o) => /là chì \(Pb\)/.test(o) && /có thêm Zn\(NO₃\)₂/.test(o)), "nêu đúng kim loại mới và muối mới"); } },
+  { id: "moi", has: "Khi phản ứng xong, số chỉ của cân giảm", right: (q) => { klDeCho(q); const p = ptTrongDe(q), [m] = so(q, /thả vào cốc ([\d,]+) g calcium carbonate/), n = ((m / KL("CaCO₃")) * heSo(p, "CO₂")) / heSo(p, "CaCO₃"); coX(q, `n(CO₂) = ${vn(n)} mol`, `= ${vn(KL("CO₂"))} (g/mol)`); return tron(n * KL("CO₂"), 6); } },
+  { id: "moi", has: "Từ iron(II) oxide có thể điều chế iron(II) hydroxide", right: (q) => { const B1 = { "dung dịch HCl": "FeCl₂", "dung dịch H₂SO₄": "FeSO₄" }, B2 = { "dung dịch NaOH": "Fe(OH)₂", "dung dịch KOH": "Fe(OH)₂" }; assert.ok(voiAcid("FeO") && TAN["FeCl₂"] === "t" && TAN["Fe(OH)₂"] === "k");
+    return mot(q, q.o.filter((o) => { const [a, b] = o.split(", "); return B1[a] === "FeCl₂" && B2[b] === "Fe(OH)₂"; }), "đúng cả hai bước"); } },
+  /* ----- Bài 12: phân bón ----- */
+  { id: "moi", has: "in ba chữ cái NPK", right: () => ["N", "P", "K"].map((k) => KI_HIEU[k]).join(", ").replace(/^./, (c) => c.toUpperCase()) },
+  { id: "moi", has: "Cho các chất dùng làm phân bón", right: (q) => { const dam = dsChat(q, /dùng làm phân bón: (.+?)\. Có bao nhiêu/).filter((f) => "N" in congThuc(f)); dam.forEach((f) => coX(q, f)); return dam.length; } },
+  /* ----- Bài 13: khối lượng riêng ----- */
+  { id: "moi", has: "Cưa thanh đồng thành hai đoạn bằng nhau", right: (q) => { const [D] = so(q, /khối lượng riêng ([\d,]+) g\/cm³/); assert.deepEqual(q.o.slice(1).map((o) => val(o.split(" ")[0])), [D / 2, 2 * D, D / 4], "lựa chọn sai: chia đôi, nhân đôi, chia bốn"); return `${vn(D)} g/cm³`; } },
+  { id: "moi", has: "Nhãn trên một can dầu ăn ghi khối lượng riêng", right: (q) => { const [D] = so(q, /của dầu là ([\d,]+) g\/cm³/); coX(q, `${vn(D)} · 1 000 = ${vn(D * 1000)}`); return tron(D * 1000, 6); } },
+  { id: "moi", has: "Đồ thị bên biểu diễn khối lượng theo thể tích của ba chất X, Y, Z", right: (q) => { const G = docDoThi(q.svg), [a, b, c] = so(q, /của gỗ là ([\d,]+) g\/cm³, của nhựa là ([\d,]+) g\/cm³, của thuỷ tinh là ([\d,]+) g\/cm³/), D = { "gỗ": a, "nhựa": b, "thuỷ tinh": c };
+    return ["X", "Y", "Z"].map((t) => { const d = tron(G[t].m / G[t].V, 6), k = Object.keys(D).filter((ch) => close(D[ch], d)); assert.equal(k.length, 1, "đường " + t + " ứng với đúng một chất"); coX(q, `${t} ${vn(G[t].m)} : ${vn(G[t].V)} = ${vn(d)} (g/cm³)`); return `${t} là ${k[0]}`; }).join(", "); } },
+  { id: "moi", has: "Một chai thuỷ tinh rỗng có khối lượng", right: (q) => { const [m0, m1, Dn, Dd] = so(q, /rỗng có khối lượng ([\d ]+) g\. .* cả chai và nước có khối lượng ([\d ]+) g\. .* của nước là ([\d,]+) g\/cm³, của dầu hoả là ([\d,]+) g\/cm³/), V = (m1 - m0) / Dn;
+    coX(q, `= ${vn(V)} (cm³)`, `= ${vn(Dd * V)} (g)`); return tron(m0 + Dd * V, 6); } },
+  /* ----- Bài 15: áp suất trên một bề mặt ----- */
+  { id: "moi", has: "kéo lên theo một tấm ván nghiêng", right: (q) => { const M = docVan(q.svg), d = mot(q, Object.keys(M).filter((t) => M[t].vuong > 0.9999 && M[t].dat < 0.3), "vuông góc với tấm ván, hướng vào tấm ván"); assert.ok(M.a.dung > 0.9999 && Math.abs(M.c.doc) > 0.9999 && M.d.vuong < -0.9999, "lời giải tả đúng ba mũi tên còn lại"); return "Mũi tên " + d; } },
+  { id: "moi", has: "Tủ lạnh nhà Mai đứng trên bốn chân", right: (q) => { const [S, p] = so(q, /là ([\d,]+) m²\. Tủ gây ra áp suất ([\d ]+) Pa/); coX(q, `${vn(p)} · ${vn(S)} = ${vn(p * S)}`); return tron(p * S, 6); } },
+  { id: "moi", has: "áp suất không khí trong lốp xe máy là", right: (q) => { const [b, k] = so(q, /là ([\d,]+) bar\. .* 1 bar = ([\d ]+) Pa/); assert.equal(k, 1e5); coX(q, `= ${vn(b * k)} Pa`); return tron(b * k, 6); } },
+  { id: "moi", has: "Thùng A nặng gấp đôi thùng B", right: (q) => { const LAN = { "đôi": 2, "ba": 3, "bốn": 4 }, F = LAN[/nặng gấp (\S+) thùng B/.exec(q.q)[1]], S2 = LAN[/thùng A gấp (\S+) lần diện tích đáy/.exec(q.q)[1]]; return { 0.5: "chỉ bằng một nửa", 1: "vẫn bằng như vậy", 2: "lớn gấp đôi", 8: "lớn gấp tám lần" }[F / S2]; } },
+  { id: "moi", has: "Bạn Mai đứng yên bằng hai chân", right: (q) => { // áp lực bằng trọng lượng P = 1 (có ba lô: 1 + b), diện tích hai bàn chân S = 1
+    const p = (F, S2) => F / S2; assert.ok(/co một chân lên thì áp suất .* tăng gấp đôi/.test(q.o[0]) && /đeo thêm ba lô .* tăng lên/.test(q.o[1]) && /co một chân lên thì áp lực .* giảm còn một nửa/.test(q.o[2]) && /quai bản rộng để làm tăng áp suất/.test(q.o[3])); return [p(1, 0.5) === 2 * p(1, 1), p(1.1, 1) > p(1, 1), 1 === 0.5, p(1, 2) > p(1, 1)]; } },
+  { id: "moi", has: "Bốn vật E, G, H, K đặt trên mặt bàn", right: (q) => { const [dau, ...h] = docBang(q.svg), P = h.map(([t, F, S2]) => ({ t, F: val(F), S: val(S2), p: val(F) / val(S2) })), theo = (k, c) => P.slice().sort((a, b) => c * (b[k] - a[k])); assert.deepEqual(dau, ["Vật", "Áp lực (N)", "Diện tích (cm²)"]);
+    P.forEach((v) => coX(q, `vật ${v.t} ${vn(v.F)} : ${vn(v.S)} = ${vn(v.p)} (N)`)); assert.ok(theo("p", 1)[0].p > theo("p", 1)[1].p); coX(q, `áp lực lớn nhất (${theo("F", 1)[0].t})`, `diện tích bị ép nhỏ nhất (${theo("S", -1)[0].t})`); return "Vật " + theo("p", 1)[0].t; } },
+  /* ----- Bài 16, 17: áp suất khí quyển, lực đẩy Archimedes ----- */
+  { id: "moi", has: "Một lọ mứt được đậy kín lúc còn nóng", right: (q) => { const [p1, p2, S2] = so(q, /chỉ còn ([\d ]+) Pa, còn áp suất khí quyển bên ngoài là ([\d ]+) Pa\. Nắp lọ có diện tích ([\d,]+) cm²/); coX(q, `= ${vn(S2 / 1e4)} m²`, `= ${vn(p2 - p1)} (Pa)`); return tron(((p2 - p1) * S2) / 1e4, 6); } },
+  { id: "moi", has: "Treo một hòn đá vào lực kế", right: (q) => { const [P, P2] = so(q, /vào lực kế thì lực kế chỉ ([\d,]+) N\. .* thì lực kế chỉ ([\d,]+) N\./); coX(q, `${vn(P)} − ${vn(P2)} = ${vn(P - P2)}`); return tron(P - P2, 6); } },
+  { id: "moi", has: "Một bình nước được kê nghiêng", right: (q) => { const b = docBinhNghieng(q.svg), M = b.mui, d = mot(q, Object.keys(M).filter((t) => M[t][1] < -0.9999), "thẳng đứng lên trên"); assert.ok(Math.abs(b.goc) > 15, "bình nghiêng rõ ràng");
+    assert.ok(M["(1)"][1] > 0.9999 && Math.abs(M["(2)"][0] * b.day[0] + M["(2)"][1] * b.day[1]) < 0.01 && Math.abs(cheo(M["(4)"], b.day)) < 0.01, "lời giải tả đúng ba mũi tên còn lại"); return "Mũi tên " + d; } },
+  { id: "moi", has: "phần gỗ nhô lên khỏi mặt nước", right: (q) => { const [V, V2, d] = so(q, /có thể tích ([\d ]+) cm³ nổi trên mặt nước, .* có thể tích ([\d ]+) cm³\. Trọng lượng riêng của nước là ([\d ]+) N\/m³/), c = V - V2; coX(q, `= ${vn(c)} (cm³) = ${vn(c / 1e6)} m³`); return tron((d * c) / 1e6, 6); } },
+  { id: "moi", has: "Một viên bi nhựa đặc có trọng lượng riêng", right: (q) => { const [v, con, nuoc, muoi] = so(q, /trọng lượng riêng ([\d ]+) N\/m³ .* cồn \(([\d ]+) N\/m³\), nước \(([\d ]+) N\/m³\), nước muối đặc \(([\d ]+) N\/m³\)/);
+    assert.ok(/cốc nước, viên bi chìm/.test(q.o[0]) && /cốc cồn, viên bi nổi/.test(q.o[1]) && /cốc nước muối đặc, viên bi nổi/.test(q.o[2]) && /cồn đẩy lên mạnh hơn/.test(q.o[3])); return [v > nuoc, v < con, v < muoi, con > nuoc]; } },
+  /* ----- Bài 18, 19: tác dụng làm quay của lực, đòn bẩy ----- */
+  { id: "moi", has: "Thanh chắn ở cổng một bãi xe", right: (q) => { const k = docThanhChan(q.svg), it = Object.keys(k).sort((a, b) => k[b].cach - k[a].cach); assert.ok(close(k.A.dai, k.B.dai, 0.01) && close(k.B.dai, k.C.dai, 0.01), "ba lực vẽ dài bằng nhau"); assert.ok(k[it[0]].cach > k[it[1]].cach + 20, "lực xa O nhất rõ ràng"); return "Lực đặt tại " + it[0]; } },
+  { id: "moi", has: "Một sợi dây quấn quanh vành bánh xe", right: (q) => { const d = docGiaLuc(q.svg), t = mot(q, Object.keys(d).filter((k) => d[k].chua), "chứa mũi tên F"); assert.ok(d["d₁"].songSong && d["d₂"].songSong && d["d₄"].vuongGoc && d["d₄"].quaO, "lời giải tả đúng ba đường còn lại"); return "Đường " + t; } },
+  { id: "moi", has: "Bốn lực đánh số 1, 2, 3, 4 nằm trong mặt đĩa", right: (q) => { const d = docDia(q.svg), qua = Object.keys(d).filter((t) => d[t] < 0.5), quay = Object.keys(d).filter((t) => d[t] > 30); assert.equal(qua.length + quay.length, 4, "giá của từng lực đi qua O hoặc cách O rõ ràng");
+    coX(q, `giá của lực ${qua.join(" và lực ")} đi qua O`, `giá của lực ${quay.join(" và lực ")} không đi qua O`); return quay.length; } },
+  { id: "moi", has: "Hình bên vẽ một tay quay gắn vào trục O", right: (q) => { const k = docTayQuay(q.svg); assert.ok(k.cach > 20, "giá của F cách O rõ ràng"); return k.mo < 0 ? "Ngược chiều kim đồng hồ" : "Cùng chiều kim đồng hồ"; } },
+  { id: "moi", has: "Vật có trọng lượng P treo ở A, tay nâng đòn bẩy ở B", right: (q) => { const d = docDonBayTreo(q.svg), OA = Math.abs(d.O - d.A), OB = Math.abs(d.O - d.B); assert.ok(close((d.F * OB) / (d.P * OA), 1, 0.01), "hai lực vẽ đúng tỉ lệ của đòn bẩy đang cân bằng");
+    return `Loại ${(d.O - d.A) * (d.O - d.B) < 0 ? 1 : 2}, tay ${d.F > d.P ? "bị thiệt" : "được lợi"} về lực`; } },
+  { id: "moi", has: "thanh gỗ nhẹ lên hòn gạch O", right: (q) => { const [P, a] = so(q, /nặng ([\d ]+) N\. Chậu cây ở một đầu thanh, cách O (\d+) cm/), [dau, ...h] = docBang(q.svg), B = h.map((r) => r.map(val)); assert.deepEqual(dau, ["Tay cách O (cm)", "Lực ấn (N)"]);
+    B.forEach(([d, F]) => assert.ok(close(d * F, P * a, 1e-6), "số liệu của bảng khớp nhau ở chỗ cách O " + d + " cm")); const [, F4, d4] = /lực ấn (\d+) N, Long phải ấn ở chỗ cách O hơn (\d+) cm/.exec(q.o[3]); assert.ok(/cũng được lợi về lực/.test(q.o[0]) && /càng gần O thì lực ấn cần dùng càng nhỏ/.test(q.o[1]) && /cách O như nhau, lực ấn bằng trọng lượng/.test(q.o[2]));
+    return [B.every(([, F]) => F < P), B.every((r, i) => !i || r[1] > B[i - 1][1]), B.some(([d, F]) => d === a && F === P), (P * a) / +F4 > +d4]; } },
 ];
 let n = 0;
 const daKiem = new Set();
@@ -383,7 +561,7 @@ CHECKS.forEach((c) => {
   const m = kho.filter((q) => q.q.includes(c.has));
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
-  assert.equal(q.src, S[c.id], at + ": câu nằm ở đề " + q.src);
+  assert.equal(laMoi.has(q) ? "moi" : Object.keys(S).find((k) => S[k] === q.src), c.id, at + ": câu nằm ở đề " + q.src);
   try {
     const want = c.right(q), got = q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.o[0];
     if (q.type === "num") assert.ok(close(got, want, 1e-9), "đáp án " + got + ", tính được " + want);
@@ -397,6 +575,8 @@ CHECKS.forEach((c) => {
 kho.filter((q) => q.svg || q.type === "num").forEach((q) => assert.ok(daKiem.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 const hinh = kho.filter((q) => q.svg);
 hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị lọc: " + q.q.slice(0, 50)); chuHinh(q.svg, q.q.slice(0, 40)); });
+// phương trình hoá học trong đề bài, lựa chọn, lời giải của các câu thêm đều cân bằng
+{ const PT = moi.flatMap((q) => [q.q, q.x].concat(q.o || []).flatMap((s) => s.match(PT_CHU) || [])); assert.ok(PT.length >= 10, "đọc được phương trình của các câu thêm"); PT.forEach((p) => assert.ok(canBang(p), "phương trình chưa cân bằng: " + p)); }
 // bộ đọc hình, bộ tính bắt được hình, đề cố ý viết sai
 {
   const cau = (has) => kho.find((q) => q.q.includes(has)), tim = (has) => CHECKS.find((c) => c.has === has), sua = (q, d) => Object.assign({}, q, d);
@@ -417,6 +597,21 @@ hinh.forEach((q) => { assert.deepEqual(Quiz.svg(q.svg).problems, [], "hình bị
   assert.throws(() => tim("sơ đồ mô tả phản ứng khi khí methane cháy").right(sua(mt, { svg: mt.svg.replace(/(<circle cx="245" cy="40" r="14"[^>]*\/><text x="245" y="44.5"[^>]*>)O</, "$1C<") })), /sơ đồ đúng/);
   const ct = cau("Cánh tay đòn của lực F là đoạn nào");
   assert.throws(() => docCanhTay(ct.svg.replace(/(<line x1="60" y1="100" x2=")([\d.]+)/, (m0, a, x) => a + (+x + 6))), /nét đứt/);
+  // hình của các câu Phiên BS8-hk1-khtn thêm: đổi tên, dời điểm, đổi số thì đáp án tính được phải khác hoặc bộ đọc phải báo
+  const doiTen = (h, a, b) => h.replace(`>${a}<`, ">?<").replace(`>${b}<`, `>${a}<`).replace(">?<", `>${b}<`), thu = (has, f) => tim(has).right(sua(cau(has), { svg: f(cau(has).svg) }));
+  assert.throws(() => thu("bốn oxide X, Y, Z, T ở dạng bột", (h) => h.replace(">không<", ">có<")), /bốn loại khác nhau/);
+  assert.throws(() => thu("điều chế barium carbonate (BaCO₃)", (h) => h.replace(">k<", ">t<")), /bảng tính tan như sách/);
+  assert.throws(() => docBang(cau("điều chế barium carbonate (BaCO₃)").svg.replace(">Gốc acid<", ">Tên các gốc acid<")), /tràn khỏi ô/);
+  assert.throws(() => thu("Đồ thị bên biểu diễn khối lượng theo thể tích của ba chất X, Y, Z", (h) => doiTen(h, "X", "Z")), /lời giải cần có/);
+  assert.throws(() => docDoThi(cau("Đồ thị bên biểu diễn khối lượng theo thể tích của ba chất X, Y, Z").svg.replace(">30<", ">35<")), /đúng vạch trục V/);
+  assert.throws(() => thu("kéo lên theo một tấm ván nghiêng", (h) => doiTen(h, "a", "d")), /ba mũi tên còn lại/);
+  assert.equal(thu("Thanh chắn ở cổng một bãi xe", (h) => doiTen(h, "A", "C")), "Lực đặt tại C");
+  assert.equal(thu("Một sợi dây quấn quanh vành bánh xe", (h) => doiTen(h, "d₁", "d₃")), "Đường d₁");
+  assert.throws(() => thu("Một bình nước được kê nghiêng", (h) => doiTen(h, "(3)", "(2)")), /ba mũi tên còn lại/);
+  assert.throws(() => thu("Bốn lực đánh số 1, 2, 3, 4 nằm trong mặt đĩa", (h) => doiTen(h, "1", "2")), /lời giải cần có/);
+  assert.throws(() => thu("thanh gỗ nhẹ lên hòn gạch O", (h) => h.replace(">300<", ">250<")), /khớp nhau/);
+  assert.throws(() => thu("Vật có trọng lượng P treo ở A, tay nâng đòn bẩy ở B", (h) => h.replace(/cx="194"/g, 'cx="234"').replace('x="194" y="138"', 'x="234" y="138"')), /thẳng hàng/);
+  assert.ok(laOxide("N₂O") && !laOxide("O₃") && !laOxide("KOH") && !laOxide("NaCl"));
   assert.ok(canBang("2Al + 3Cl₂ → 2AlCl₃") && !canBang("2Al + 3Cl₂ → 3AlCl₃") && canBang("CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl") && !canBang("Fe₂O₃ + CO → 2Fe + CO₂"), "bộ cân bằng phương trình");
   assert.equal(tenTienTo("P₂O₅"), "diphosphorus pentoxide"); assert.equal(tenTienTo("CO"), "carbon monoxide"); assert.equal(tenBase("Fe(OH)₃"), "iron(III) hydroxide");
   assert.throws(() => chuHinh(g.svg.replace('font-size="14"', 'font-size="12"'), "thử"), /cỡ 13/);
@@ -463,11 +658,17 @@ assert.deepEqual([0, 1, 2].map((k) => sum(cells.map((v) => v[k]))), [10, 8, 7], 
 assert.equal(sum(cells.map(sum)), pool.n, "tổng ma trận bằng n");
 assert.ok(cells.every((v) => v.every((k) => k <= 1)), "mỗi ô rút nhiều nhất 1 câu");
 assert.deepEqual(Object.keys(M), TEN_BAI, "chủ đề theo thứ tự bài của sách");
-// hai đề cố định và câu riêng đều chia đúng ma trận, nên ô nào cũng có gấp ba số câu ô đó rút
+// hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô nào cũng có từ gấp ba số câu ô đó rút
 [S.de1, S.de2, S.own].forEach((id) => {
-  assert.deepEqual([...new Set(cauCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự");
-  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => cauCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
+  assert.deepEqual([...new Set(phanCua(id).map((q) => q.topic))], Object.keys(M), id + ": đủ chủ đề, đúng thứ tự");
+  Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => phanCua(id).filter((q) => q.topic === t && q.lv === l).length), v, id + " đúng ma trận ở chủ đề " + t));
 });
+// câu thêm đúng chủ đề, mức ghi ở THEM, chỉ ở ô có rút câu, theo thứ tự bài; chủ đề thêm từ 4 câu có ít nhất hai dạng câu
+{ const dem = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; assert.ok(M[q.topic][q.lv - 1] > 0, "ô không rút câu nào: " + k); }); assert.deepEqual(dem, THEM, "câu riêng thêm đúng chủ đề, mức ghi ở THEM");
+  assert.deepEqual([...new Set(moi.map((q) => q.topic))], TEN_BAI.filter((t) => [1, 2, 3].some((l) => THEM[t + "|" + l])), "câu thêm theo thứ tự bài");
+  TEN_BAI.forEach((t) => { const ds = moi.filter((q) => q.topic === t); assert.ok(ds.length < 4 || new Set(ds.map((q) => q.type)).size >= 2, "chủ đề " + t + ": các câu thêm cần ít nhất hai dạng câu"); }); }
+// chủ đề nào của kho cũng có từ 10 câu chấm tự động trong các đề có sẵn của KHTN 8 (đề “Ôn chủ đề” gộp mọi kì; câu trùng tính một lần)
+TEN_BAI.forEach((t) => { const k = new Set(BANKS.filter((b) => b.file === "8-khtn.js").flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))); assert.ok(k.size >= 10, `chủ đề “${t}” có ${k.size} câu chấm tự động, cần từ 10 câu`); });
 // số câu mỗi phần của đề (in ở dòng kết quả)
 const PHAN = [["Bài 1", 1, 1], ["Chương I", 2, 7], ["Chương II", 8, 12], ["Chương III, IV", 13, 19]];
 const theoPhan = PHAN.map(([ten, a, b]) => [ten, a, b, sum(CHU_DE.filter(([, k]) => k >= a && k <= b).map(([t]) => sum(M[t])))]);
@@ -484,9 +685,10 @@ assert.ok(kho.every((q) => ["mc", "tf4", "num"].includes(q.type)), "chỉ dùng 
   assert.ok(cauCua(id).filter((q) => q.type === "tf4").length >= 4, id + ": ít nhất 4 câu đúng/sai 4 ý");
   assert.ok(cauCua(id).filter((q) => q.type === "num").length >= 3, id + ": cần câu trả lời bằng số");
 });
-const kieu = {};
-kho.filter((q) => q.type === "tf4").forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
-assert.equal(Math.max(...Object.values(kieu)), 1, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + JSON.stringify(kieu));
+const tf4 = kho.filter((q) => q.type === "tf4"), kieuCua = (q) => q.a.map((a) => (a ? "Đ" : "S")).join("");
+tf4.forEach((q) => assert.ok(q.o.length === 4 && /Đ/.test(kieuCua(q)) && /S/.test(kieuCua(q)), "câu đúng/sai 4 ý có cả ý đúng và ý sai"));
+// kho cũ đã dùng 12 trong 14 kiểu Đ/S: câu cũ không lặp kiểu; câu thêm khác kiểu nhau, khác 25 câu riêng đầu và khác câu cùng chủ đề
+[tf4.filter((q) => !laMoi.has(q)), tf4.filter((q) => q.src === S.own), ...TEN_BAI.map((t) => tf4.filter((q) => q.topic === t))].forEach((ds) => assert.equal(new Set(ds.map(kieuCua)).size, ds.length, "kiểu Đ/S của các câu đúng/sai 4 ý lặp: " + ds.map((q) => kieuCua(q) + " " + q.topic).join(", ")));
 // lời giải không nói “ý thứ hai”, “phương án A”: app xáo phương án (ý của câu đúng/sai giữ thứ tự a, b, c, d)
 kho.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), "lời giải nhắc vị trí của phương án: " + q.q.slice(0, 50)));
 // đáp án đúng không dài hơn hẳn các lựa chọn sai (Rút ra N2); các lựa chọn không trùng nhau
@@ -497,8 +699,8 @@ kho.filter((q) => q.type === "mc").forEach((q) => {
 });
 // đáp án đúng là lựa chọn dài nhất hay ngắn nhất: mỗi kiểu không quá một phần ba, cả hai không dưới một phần sáu số câu nhiều lựa chọn của
 // mỗi phần (học sinh không loại được hai đầu mà đoán)
-const daiNgan = [S.de1, S.de2, S.own].map((id) => {
-  const mcs = cauCua(id).filter((q) => q.type === "mc" && new Set(q.o.map((o) => o.length)).size > 1), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
+const daiNgan = [[S.de1, cauCua(S.de1)], [S.de2, cauCua(S.de2)], [S.own + " (25 câu đầu)", cu], [S.own + " (câu thêm)", moi]].map(([id, ds]) => {
+  const mcs = ds.filter((q) => q.type === "mc" && new Set(q.o.map((o) => o.length)).size > 1), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
   const dai = mcs.filter((q) => hon(q, (a, b) => a > b)).length, ngan = mcs.filter((q) => hon(q, (a, b) => a < b)).length;
   assert.ok(dai * 3 <= mcs.length && ngan * 3 <= mcs.length, `${id}: đáp án đúng dài nhất ở ${dai}, ngắn nhất ở ${ngan} trên ${mcs.length} câu nhiều lựa chọn`);
   assert.ok((dai + ngan) * 6 >= mcs.length, `${id}: đáp án đúng dài nhất hay ngắn nhất ở ${dai + ngan}/${mcs.length} câu nhiều lựa chọn, cần từ một phần sáu`);
@@ -565,7 +767,17 @@ const doLo = (qs, name, notes) => {
 const tenCau = (q) => (q.note ? q.ten : ten.get(q));
 const { lo: loDA, chuLo } = doLo(kho, tenCau, LOI_DAN);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho (xem tay):\n" + chuLo.join("\n"));
+// DA_XEM (Phiên BS8-hk1-khtn), câu kia ở bên trái: chỉ có tên chất, tên loại phân, không nói điều câu này hỏi. “Phosphorus”: phản ứng cháy của
+// phosphorus, tên nguyên tố trong phân NPK, phân lân (không câu nào nói oxide tạo thành thuộc loại nào); “Giấm ăn”: có acetic acid, tốc độ phản
+// ứng, bọt khí khi gặp baking soda (không câu nào nói tới copper(II) oxide); “Phân kali”, “Phân đạm”: lựa chọn của câu cùng dạng, thành phần của
+// phân, chỗ cất phân; “Magnesium”: tên chất trong phản ứng; “Zn”: phương trình có kẽm (không câu nào nói tới dung dịch ZnSO₄ lẫn CuSO₄).
 const DA_XEM = [
+  "own#9 lộ đáp án own#27: Phosphorus", "own#40 lộ đáp án own#27: Phosphorus", "own#41 lộ đáp án own#27: Phosphorus",
+  "own#12 lộ đáp án own#31: Giấm ăn", "de1#11 lộ đáp án own#31: Giấm ăn", "de2#4 lộ đáp án own#31: Giấm ăn",
+  "own#43 lộ đáp án own#42: Phân kali", "de1#16 lộ đáp án own#42: Phân kali", "de2#16 lộ đáp án own#42: Phân kali",
+  "own#15 lộ đáp án own#44: Magnesium", "de2#4 lộ đáp án own#44: Magnesium", "de2#9 lộ đáp án own#44: Magnesium", "de2#13 lộ đáp án own#44: Magnesium",
+  "own#42 lộ đáp án de1#16: Phân đạm", "own#43 lộ đáp án de1#16: Phân đạm", "own#45 lộ đáp án de1#16: Phân đạm",
+  "own#33 lộ đáp án de2#15: Zn", "own#37 lộ đáp án de2#15: Zn",
 ];
 assert.deepEqual(chuLo.filter((s) => !DA_XEM.includes(s)), [], "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
@@ -661,5 +873,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; đáp án đúng dài nhất + ngắn nhất ở " + daiNgan.join(", ") + " câu nhiều lựa chọn.");
+console.log(n, "câu đã tính lại hoặc đọc lại hình (" + [S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ") + " câu của 2 đề cố định, " + cu.length + " + " + moi.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + hinh.length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề: " + theoPhan.map(([t, , , k]) => t + " " + k).join(", ") + "; đáp án đúng dài nhất + ngắn nhất ở " + daiNgan.join(", ") + " câu nhiều lựa chọn.");
 console.log("MATH OK");

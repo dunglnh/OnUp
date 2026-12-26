@@ -2858,9 +2858,11 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [2, 1, 0], "Unit 1 · Leisure Time": [3, 2, 2], "Unit 2 · Life in the Countryside": [2, 2, 2], "Unit 3 · Teenagers": [2, 2, 2],
       "Reading": [1, 1, 1] } } },
   /* KHTN 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 8, Bài 1–19; Phiên N8-ck1-khtn). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
+     hiện với gia đình. Kho câu = 79 câu riêng trong file (25 câu đầu; 54 câu của Phiên BS8-hk1-khtn cho chín chủ đề Bài 10–13, 15–19, để chủ đề
+     nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 18 chủ đề theo tên bài (Bài 14 thực hành không có chủ đề riêng): Bài 1 2 câu, Chương I 9 câu, Chương II 5 câu,
-     Chương III, IV 9 câu. Hai đề cố định và câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có 3 câu, gấp ba số câu ô đó rút. */
+     Chương III, IV 9 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ 3 câu, gấp ba số câu ô
+     đó rút. */
   { id: "khtn8-ck1-de1", title: "KHTN 8 · Cuối kì I · Đề 1", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
   { id: "khtn8-ck1-de2", title: "KHTN 8 · Cuối kì I · Đề 2", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js" },
   { id: "khtn8-ck1-ngau-nhien", title: "KHTN 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "KHTN", minutes: 45, n: 25, file: "8-khtn.js",

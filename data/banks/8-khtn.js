@@ -9,11 +9,13 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      5 câu Chương II, 9 câu Chương III, IV. Câu tự soạn, đối chiếu với sách in năm 2026: Bài 16 chỉ dạy áp suất chất lỏng theo độ sâu (không
      có công thức tính), sự truyền áp suất trong chất lỏng và áp suất khí quyển; Bài 18, 19 không có công thức moment lực hay điều kiện cân
      bằng của đòn bẩy, nên các câu về hai bài này chỉ so sánh, phân loại; câu tính dùng D = m/V, p = F/S, sự truyền nguyên vẹn áp suất trong
-     máy dùng chất lỏng (F₂ : S₂ = F₁ : S₁), F = d · V. Hai đề cố định và 25 câu riêng của "khtn8-ck1-ngau-nhien" là kho của đề ngẫu nhiên;
-     mỗi phần chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng trên 18 chủ đề theo tên bài của sách, ô nào cũng rút 1 câu. Dạng câu theo khung
+     máy dùng chất lỏng (F₂ : S₂ = F₁ : S₁), F = d · V. Hai đề cố định và 25 câu riêng đầu của "khtn8-ck1-ngau-nhien" chia đúng ma trận 10
+     Biết, 8 Hiểu, 7 Vận dụng trên 18 chủ đề theo tên bài của sách, ô nào cũng rút 1 câu; 54 câu riêng tiếp theo do Phiên BS8-hk1-khtn thêm
+     (chín chủ đề Bài 10–13, 15–19): chủ đề nào cũng đủ 10 câu chấm tự động cho đề "Ôn chủ đề". Dạng câu theo khung
      Công văn 7991: nhiều lựa chọn, đúng/sai 4 ý (mỗi phần 4 câu, kiểu Đ/S không lặp), trả lời ngắn bằng số; không có tự luận. Câu có hình:
-     thang pH, viên gạch hình hộp, bình nước, cờ lê, đòn bẩy, ba vật trong nước, sơ đồ phản ứng đốt cháy methane, cánh tay đòn;
-     tests/khtn8-ck1.js đọc lại hình và tính lại câu có số, có công thức hoá học.
+     thang pH, viên gạch hình hộp, bình nước, cờ lê, đòn bẩy, ba vật trong nước, sơ đồ phản ứng đốt cháy methane, cánh tay đòn; phần thêm có
+     bốn bảng, đồ thị khối lượng theo thể tích, thùng hàng trên tấm ván nghiêng, bình nước kê nghiêng, thanh chắn, giá của lực, đĩa tròn, tay
+     quay, đòn bẩy loại 2; tests/khtn8-ck1.js đọc lại hình và tính lại câu có số, có công thức hoá học.
      Câu ở các bài khác nhau có thể cùng ra một đề, nên đề bài, lựa chọn, lời giải không ghi sẵn đáp án hay bước giải của câu khác.
      Cách xếp mức: nhận biết khái niệm, dụng cụ, tên gọi, hiện tượng là Biết; đọc hình, phân loại, giải thích, áp dụng một công thức là
      Hiểu; tính toán nhiều bước, đổi đơn vị rồi tính, xử lí tình huống là Vận dụng. */
@@ -274,8 +276,8 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Oxide", type: "mc", q: "Hơ một đồng xu bằng đồng trên ngọn lửa, mặt đồng xu bị phủ một lớp copper(II) oxide màu đen. Ngâm đồng xu vào chất lỏng nào sau đây thì lớp màu đen tan dần?",
         o: ["Giấm ăn", "Nước vôi trong", "Nước muối", "Dầu ăn"],
         x: "Copper(II) oxide là oxide base nên tan được trong dung dịch có acid. Giấm ăn chứa acetic acid. Nước vôi trong là dung dịch base, còn nước muối, dầu ăn không có tính acid nên không làm tan được lớp này.", lv: 2 },
-      { topic: "Oxide", type: "num", q: "Bột iron(III) oxide tan trong dung dịch nitric acid theo phương trình hoá học đã cân bằng: Fe₂O₃ + xHNO₃ → yFe(NO₃)₃ + zH₂O (x, y, z là hệ số của ba chất). Tổng x + y + z bằng bao nhiêu?", ans: 11,
-        x: "Vế trái có 2 nguyên tử Fe nên y = 2. Vế phải khi đó có 2 · 3 = 6 nhóm NO₃ nên x = 6. Sáu nguyên tử H tạo thành 3 phân tử nước nên z = 3. Vậy 6 + 2 + 3 = 11.", lv: 2 },
+      { topic: "Oxide", type: "num", q: "Bột iron(III) oxide tan trong dung dịch sulfuric acid loãng theo phương trình hoá học đã cân bằng: Fe₂O₃ + xH₂SO₄ → yFe₂(SO₄)₃ + zH₂O (x, y, z là hệ số của ba chất). Tổng x + y + z bằng bao nhiêu?", ans: 7,
+        x: "Vế trái có 2 nguyên tử Fe nên y = 1. Trong Fe₂(SO₄)₃ có 3 nhóm SO₄ nên x = 3. Sáu nguyên tử H của ba phân tử H₂SO₄ tạo thành 3 phân tử nước nên z = 3. Vậy 3 + 1 + 3 = 7.", lv: 2 },
       { topic: "Muối", type: "tf4", q: "Nhóm bạn Minh cần điều chế dung dịch zinc chloride (ZnCl₂) không lẫn muối nào khác. Mỗi ý sau về cách làm đúng hay sai?",
         o: ["Cho kẽm lấy dư vào dung dịch hydrochloric acid, đợi hết bọt khí rồi lọc thì được dung dịch cần điều chế.", "Trộn dung dịch zinc sulfate với lượng vừa đủ dung dịch barium chloride rồi lọc thì được dung dịch cần điều chế.", "Trộn dung dịch zinc sulfate với dung dịch sodium chloride thì được dung dịch chỉ chứa ZnCl₂.", "Cho Zn(OH)₂ lấy dư vào dung dịch hydrochloric acid, khuấy kĩ rồi lọc thì được dung dịch cần điều chế."],
         a: [true, true, false, true],
