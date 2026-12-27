@@ -9775,8 +9775,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   step("essay guide label not repeated (L68)");
   /* Phiên 9ai (docs/SUA-LOI-CHAY-THU.md, L68): lời giải câu tự luận đã tự mở đầu bằng nhãn ("Dàn ý gợi ý:") thì app không in thêm "Gợi ý:", không có
      nhãn thì vẫn in như cũ.
-     - Node: bảng mẫu MAU68 của Quiz.ownLabel; mọi câu tự luận có sẵn cho cùng kết quả với một cách tính khác (bỏ ngoặc đơn, đọc chữ trước dấu hai
-       chấm đầu tiên).
+     - Node: bảng mẫu MAU68 của Quiz.ownLabel; mọi câu tự luận có sẵn đối chiếu với một cách tính khác (dau68: bỏ ngoặc đơn, lấy chữ trước dấu hai
+       chấm đầu tiên): câu được nhận phải có chữ của nhãn ở đó, câu không được nhận thì cụm ngắn ở đó không có "gợi ý", "hướng dẫn", "lời giải".
+       Đề mới bị báo thì đổi cụm mở đầu của lời giải (ví dụ bỏ dấu phẩy trong "Gợi ý, dàn ý:").
      - 360 × 740 sáng và tối, bản lưu trên máy, Vy (lớp 8): đề tự soạn gồm ba câu tự luận chép từ kho đề có sẵn, lời giải "Dàn ý gợi ý: …", không có
        nhãn, "Dàn ý gợi ý (…): …" (ưu tiên câu có dấu hai chấm trong ngoặc). Ở mỗi chỗ, chữ của cả khối lời giải phải đúng bằng nhãn của app (khi lời
        giải không có nhãn) nối với lời giải trong dữ liệu, nên không còn chỗ nào có hai nhãn: phản hồi sau Xem gợi ý khi ôn luyện (#qzFb), hộp
@@ -9793,7 +9794,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   Object.entries(MAU68).forEach(([want, l]) => l.forEach((x) => { if (String(Quiz68.ownLabel(x)) !== want) l68.problems.push(`L68 · Quiz.ownLabel(${JSON.stringify(x)}) ≠ ${want}`); }));
   const TL68 = napDe().flatMap((b) => b.questions.filter((q) => q.type === "essay" && (q.src || b.id) === b.id)); // mỗi câu một lần, không tính bản chép ở đề ngẫu nhiên
   const dau68 = (x) => { const [a, ...b] = x.replace(/\([^()]*\)/g, "").split(":"); return b.length ? a.trim() : ""; };
-  TL68.forEach((q) => { const d = dau68(q.x); if (Quiz68.ownLabel(q.x) !== (d.length > 0 && d.length < 25 && /gợi ý|hướng dẫn|lời giải/i.test(d))) l68.problems.push("L68 · nhận nhãn khác cách tính kia: " + q.x.slice(0, 60)); });
+  TL68.forEach((q) => { const d = dau68(q.x), co = Quiz68.ownLabel(q.x), sai = co ? !/gợi ý|hướng dẫn|giải|guide|suggested|answer/i.test(d) : d.length < 25 && /gợi ý|hướng dẫn|lời giải/i.test(d);
+    if (sai) l68.problems.push(`L68 · Quiz.ownLabel ${co ? "nhận nhầm" : "không nhận ra"} nhãn ở đầu lời giải: ${q.x.slice(0, 60)}`); });
   // ba câu của đề: lời giải ngắn nhất của mỗi loại, câu không có đoạn đọc, hình, chỉ số dưới ("F_ms")
   const chon68 = (re, not) => TL68.filter((q) => !q.p && !q.svg && !/_/.test(q.q + q.x) && re.test(q.x) && !(not && not.test(q.x))).sort((a, b) => a.x.length - b.x.length)[0];
   const VAN68 = [chon68(/^Dàn ý gợi ý:/), chon68(/^[^:]{5,24}:/, /gợi ý|hướng dẫn|lời giải/i), chon68(/^Dàn ý gợi ý \([^()]*:/) || chon68(/^Dàn ý gợi ý \(/)];
