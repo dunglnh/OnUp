@@ -1081,8 +1081,9 @@ window.ONTAP_SEED_BANKS = [
       "Lâm nghiệp và thuỷ sản": [1, 0, 1], "Công nghiệp": [1, 1, 0] } } },
 
   /* Lịch sử và Địa lí 9 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–12, Địa lí Bài 1–13; Phiên
-     N9-ck1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 3 câu riêng trong file (Phiên BS9-hk1-lsdl-a thêm ở hai ô không có trong
-     ma trận giữa kì I), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991):
+     N9-ck1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 49 câu riêng trong file (Phiên BS9-hk1-lsdl-a thêm 3 câu ở hai ô không có
+     trong ma trận giữa kì I; Phiên BS9-hk1-lsdl-b thêm 46 câu để sáu chủ đề chỉ có ở cuối kì I có 10 câu cho đề “Ôn chủ đề”), câu nào
+     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991):
      12 câu Lịch sử (mỗi bài 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 13 câu Địa lí (Bài 1, 2, 3, 6, 10 mỗi bài 1 câu; Nông
      nghiệp, Công nghiệp, Vùng Trung du và miền núi phía Bắc, Vùng Đồng bằng sông Hồng mỗi chủ đề 2 câu; Bài 4, 7, 9, 11 là bài thực
      hành, không ra câu hỏi). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
