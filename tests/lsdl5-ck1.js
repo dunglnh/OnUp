@@ -1,6 +1,7 @@
 // Kiểm tra ngân hàng Lịch sử và Địa lí 5 cuối kì I của Phiên N5-ck1-lsdl (data/banks/5-lsdl.js, lsdl5-ck1-*), theo mẫu tests/lsdl4-ck2.js,
 // tests/khoahoc5-ck1.js và các ý chung của các phiên lớp 5 (đoạn “Chung của các phiên lớp 5” ở mục 7 của docs/KE-HOACH-NOI-DUNG.md). Kho = Đề 1
-// + Đề 2 + câu riêng của đề ngẫu nhiên; số câu, số đề lấy từ danh mục (không ghi cứng).
+// + Đề 2 + câu riêng của đề ngẫu nhiên (25 câu của Phiên N5-ck1-lsdl, rồi các câu của Phiên BS4-5-hk1-lsdl theo bảng THEM); số câu, số đề
+// lấy từ danh mục (không ghi cứng).
 // Tính lại đáp án bằng code (CHECKS: nhận ra câu bằng một đoạn chữ của đề, đúng một câu trong kho):
 // - số liệu theo sách in năm 2026 (bảng SO_LIEU: 34 đơn vị hành chính cấp tỉnh gồm 28 tỉnh, 6 thành phố; 54 dân tộc; 18 đời Hùng Vương;
 //   ba lần Mông – Nguyên xâm lược), lời giải câu số tỉnh, thành phố ghi đúng 28 tỉnh và 6 thành phố;
@@ -14,8 +15,12 @@
 //   phía bắc là Hoàng Sa, phía nam là Trường Sa), biểu đồ cột số dân (trục số, số ở đỉnh cột khớp chiều cao cột, năm dưới mỗi cột), trục
 //   thời gian (vạch mốc, số mốc ở trên, năm ở dưới, năm tăng dần sang phải), lược đồ dời đô (hướng từ Hoa Lư đến thành Đại La theo mũi
 //   tên chỉ hướng bắc); chữ trong hình từ cỡ 13 và nằm trọn trong khung hình.
+// Câu riêng của Phiên BS4-5-hk1-lsdl (moi: sau 25 câu riêng cũ) để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”: câu nào cũng có kiểm
+// tra đáp án (câu số, câu đúng/sai tính từ SO_LIEU, NAM, QUOC_GIA, HIEN_VAT_PHU_NAM; câu trắc nghiệm so với DAP_AN, ghi trang sách), rồi cài lỗi
+// vào từng câu (đổi lựa chọn đúng, đảo từng ý, đổi đáp số, đổi số trong đề) thì phép kiểm phải báo.
 // Rồi kiểm tra mức độ, ma trận (10 Biết, 8 Hiểu, 7 Vận dụng; 10 chủ đề theo tên Bài 1–10, Địa lí 11 câu, Lịch sử 14 câu; hai đề cố định và
-// câu riêng đều chia đúng ma trận, mỗi ô 3 câu), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S không lặp), đáp án đúng không dài hơn hẳn
+// 25 câu riêng cũ đều chia đúng ma trận, mỗi ô 3 câu; câu mới đúng ô ở THEM, chủ đề thêm từ 4 câu có ít nhất hai dạng câu, chủ đề nào cũng có
+// từ 10 câu), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S không lặp), đáp án đúng không dài hơn hẳn
 // lựa chọn sai và là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba và không dưới một phần sáu số câu nhiều lựa chọn, ba lựa chọn
 // sai không cùng mở đầu bằng một chữ mà đáp án đúng không có, không lặp chữ của nhãn chủ đề, lời giải không nhắc vị trí phương án, gọi người làm bài là “bạn”, chữ như sách in năm 2026 (“hoà”, “thuỷ”; không
 // “huyện”, “63 tỉnh”, tên vùng cũ; tên tỉnh, thành phố là một trong 34 đơn vị hành chính năm 2025; không hỏi “thuộc tỉnh nào”), note (phạm
@@ -55,7 +60,16 @@ DE.concat(S.pool).forEach((id) => {
 });
 const kho = pool.questions, mine = kho.filter((q) => q.src === S.pool);
 assert.equal(kho.length, sum(DE.map((id) => bank(id).n)) + mine.length, "kho = câu của hai đề cố định + câu riêng");
-assert.equal(mine.length, pool.n, "câu riêng của đề ngẫu nhiên: đủ một đề");
+// 25 câu riêng cũ (Phiên N5-ck1-lsdl, đủ một đề), rồi câu riêng của Phiên BS4-5-hk1-lsdl: số câu từng ô (chủ đề|mức), chỉ ở ô có rút
+const THEM = {
+  "Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca|2": 1, "Thiên nhiên Việt Nam|3": 1, "Biển, đảo Việt Nam|1": 2, "Biển, đảo Việt Nam|3": 2,
+  "Dân cư và dân tộc ở Việt Nam|3": 1, "Nhà nước Văn Lang, Nhà nước Âu Lạc|1": 2, "Nhà nước Văn Lang, Nhà nước Âu Lạc|2": 2, "Vương quốc Phù Nam|1": 2,
+  "Vương quốc Phù Nam|2": 2, "Vương quốc Chăm-pa|1": 2, "Vương quốc Chăm-pa|2": 2, "Đấu tranh giành độc lập thời kì Bắc thuộc|2": 1,
+  "Triều Lý và việc định đô ở Thăng Long|1": 2, "Triều Lý và việc định đô ở Thăng Long|3": 2, "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên|2": 1
+};
+const SO_CU = 25, cu = mine.slice(0, SO_CU), moi = mine.slice(SO_CU);
+assert.equal(cu.length, pool.n, "câu riêng cũ của đề ngẫu nhiên: đủ một đề");
+{ const d = {}; moi.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; }); assert.deepEqual(d, THEM, "câu riêng mới đúng chủ đề, mức ghi ở THEM"); }
 {
   const cal = fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ck1 = /id: "ck1-l5"[\s\S]*?banks: \[([^\]]*)\]/.exec(cal);
   assert.ok(ck1, "lịch có kì ck1-l5");
@@ -205,14 +219,32 @@ const docDoiDo = (svg, tu, den) => {
 
 /* ---------- bảng tra (theo sách Lịch sử và Địa lí 5 bản chỉnh sửa năm 2026, Bài 1–10) ---------- */
 // số liệu: Bài 1 (34 đơn vị hành chính cấp tỉnh: 28 tỉnh, 6 thành phố), Bài 4 (54 dân tộc), Bài 5 (18 đời Hùng Vương), Bài 10 (ba lần
-// Mông – Nguyên xâm lược: 1258, 1285, 1287 – 1288)
-const SO_LIEU = { tinhThanh: 34, tinh: 28, thanhPho: 6, danToc: 54, doiHungVuong: 18, lanMongNguyen: 3 };
-// năm của các sự kiện (năm TCN ghi số âm): Bài 8 (179 TCN, 40, 248, 542, 713, 766, 905, 938), Bài 9 (1009, 1010, 1077), Bài 10 (1226,
+// Mông – Nguyên xâm lược: 1258, 1285, 1287 – 1288); câu của Phiên BS4-5-hk1-lsdl: Bài 2 tr. 9 (đồi núi 3/4 diện tích đất liền), Bài 4 tr. 20
+// (số dân năm 2024, triệu người), Bài 7 tr. 34 (tháp Bánh Ít: một tháp chính, ba tháp nhỏ), Bài 3 tr. 18 (bia chủ quyền trên đảo Hoàng Sa)
+const SO_LIEU = { tinhThanh: 34, tinh: 28, thanhPho: 6, danToc: 54, doiHungVuong: 18, lanMongNguyen: 3, doiNui: [3, 4], danSo: { "nước ta": 101.3, "Thái Lan": 71.7 },
+  thapBanhIt: { chinh: 1, nho: 3 }, namBiaHoangSa: 1938 };
+// các quốc gia đầu tiên (Bài 5–7): thế kỉ ra đời (TCN ghi số âm; Âu Lạc: năm 208 TCN), người đứng đầu, nơi đóng đô nay thuộc đâu
+const QUOC_GIA = { "Văn Lang": { ki: -7, dungDau: "Hùng Vương", nay: "Phú Thọ" }, "Âu Lạc": { ki: -3, dungDau: "An Dương Vương", nay: "Hà Nội" }, "Phù Nam": { ki: 1 }, "Chăm-pa": { ki: 2 } };
+const HIEN_VAT_PHU_NAM = ["nền móng kiến trúc", "bếp đun", "đồ gốm", "tiền kim loại", "đồ trang sức", "tượng thần", "tượng Phật"]; // Bài 6, tr. 30–31
+const LA_MA = [["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]], laMa = (n) => { let r = ""; LA_MA.forEach(([k, v]) => { while (n >= v) { r += k; n -= v; } }); return r; };
+// một ý về các quốc gia đầu tiên → đúng hay sai, theo hai bảng trên
+const yQuocGia = (s) => {
+  let m;
+  if ((m = /^(Văn Lang|Âu Lạc|Phù Nam|Chăm-pa) ra đời (trước|sau) (?:Nhà nước |Vương quốc )?(Văn Lang|Âu Lạc|Phù Nam|Chăm-pa)\.$/.exec(s))) return m[2] === "trước" ? QUOC_GIA[m[1]].ki < QUOC_GIA[m[3]].ki : QUOC_GIA[m[1]].ki > QUOC_GIA[m[3]].ki;
+  if ((m = /^Đứng đầu Nhà nước (Văn Lang|Âu Lạc) là (.+)\.$/.exec(s))) return QUOC_GIA[m[1]].dungDau === m[2];
+  if ((m = /^Kinh đô của (Văn Lang|Âu Lạc) nay thuộc (.+)\.$/.exec(s))) return QUOC_GIA[m[1]].nay === m[2];
+  if (/^Cả hai nhà nước đều có từ trước Công nguyên\.$/.test(s)) return QUOC_GIA["Văn Lang"].ki < 0 && QUOC_GIA["Âu Lạc"].ki < 0;
+  if (/^Ngày nay ta biết về Phù Nam chỉ nhờ truyền thuyết\.$/.test(s)) return HIEN_VAT_PHU_NAM.length === 0;
+  if (/^Cư dân Phù Nam chưa biết xây công trình bằng gạch, đá\.$/.test(s)) return !HIEN_VAT_PHU_NAM.includes("nền móng kiến trúc");
+  if (/^Cư dân Phù Nam biết làm đồ dùng bằng gốm\.$/.test(s)) return HIEN_VAT_PHU_NAM.includes("đồ gốm");
+  return assert.fail("không đọc được ý: " + s);
+};
+// năm của các sự kiện (năm TCN ghi số âm): Bài 8 (179 TCN, 40, 248, 542, 544, 713, 766, 905, 938), Bài 9 (1009, 1010, 1077), Bài 10 (1226,
 // 1258, đầu năm 1285, 1288), Bài 3 (tư liệu năm 1836); khoá là chữ có trong câu hỏi, lựa chọn, ô sắp xếp hay ý đúng/sai
 const NAM = {
   "Triệu Đà thôn tính nước Âu Lạc": -179, "Khởi nghĩa Hai Bà Trưng": 40, "Khởi nghĩa Bà Triệu": 248, "Khởi nghĩa Lý Bí": 542,
   "Khởi nghĩa Mai Thúc Loan": 713, "Khởi nghĩa Phùng Hưng": 766, "Khúc Thừa Dụ giành được quyền tự chủ": 905, "đánh tan quân Nam Hán": 938,
-  "Triều Lý chuyển kinh đô về Thăng Long": 1010, "đánh bại quân Tống": 1077, "vua Minh Mạng cử người mang các cột mốc": 1836,
+  "Lý Bí lên ngôi vua": 544, "Triều Lý được lập": 1009, "Triều Lý chuyển kinh đô về Thăng Long": 1010, "đánh bại quân Tống": 1077, "vua Minh Mạng cử người mang các cột mốc": 1836,
   "Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh": 1226, "Quân Mông Cổ sang xâm lược lần thứ nhất": 1258, "Hội nghị Diên Hồng": 1285,
   "Chiến thắng Bạch Đằng, bắt sống Ô Mã Nhi": 1288
 };
@@ -278,7 +310,34 @@ const CHECKS = [
   { has: "hai lần đánh tan quân xâm lược trên sông Bạch Đằng", right: (q) => hieu(q, [NAM["đánh tan quân Nam Hán"], NAM["Chiến thắng Bạch Đằng, bắt sống Ô Mã Nhi"]]) },
   { has: "vua Minh Mạng cử người mang các cột mốc", right: (q) => { assert.ok(q.q.includes("đến năm 2026")); return hieu(q, [NAM["vua Minh Mạng cử người mang các cột mốc"], 2026]); } },
   { has: "phần lãnh thổ của nước ta mà nơi đó thuộc về", right: (q) => q.l.map(vungCua) },
-  { has: "các sự kiện thời nhà Trần sau đây", right: (q) => q.o.slice().sort((a, b) => namCua(a) - namCua(b)) }
+  { has: "các sự kiện thời nhà Trần sau đây", right: (q) => q.o.slice().sort((a, b) => namCua(a) - namCua(b)) },
+  // câu riêng của Phiên BS4-5-hk1-lsdl
+  { has: "kẻ một băng giấy thành", soLieu: true, right: (q) => {
+    const n = +/thành (\d+) ô bằng nhau/.exec(q.q)[1], [t, m] = SO_LIEU.doiNui, v = (n * t) / m;
+    assert.ok(Number.isInteger(v) && q.unit === "ô" && q.x.includes(`${t}/${m} diện tích`) && q.x.includes(`${n} × ${t} : ${m} = ${v} (ô)`), "lời giải ghi phép tính"); return v; } },
+  { has: "đã có bia ghi chủ quyền của Việt Nam", soLieu: true, right: (q) => {
+    const n = +/^Từ trước năm (\d{4})/.exec(q.q)[1]; assert.ok(n === 1945 && q.x.includes(`năm ${SO_LIEU.namBiaHoangSa}`), "lời giải ghi năm dựng bia"); return SO_LIEU.namBiaHoangSa < n; } },
+  { has: "Nước ta nhiều hơn Thái Lan", soLieu: true, right: (q) => {
+    const a = SO_LIEU.danSo["nước ta"], b = SO_LIEU.danSo["Thái Lan"], v = Math.round((a - b) * 10) / 10, vn = (x) => String(x).replace(".", ",");
+    assert.ok(q.q.includes(`nước ta có khoảng ${vn(a)} triệu người, Thái Lan có khoảng ${vn(b)} triệu người`) && q.q.includes("năm 2024") && q.unit === "triệu", "đề ghi đúng số dân năm 2024 của sách");
+    assert.ok(q.x.includes(`${vn(a)} − ${vn(b)} = ${vn(v)} (triệu người)`), "lời giải ghi phép trừ"); return v; } },
+  { has: "về hai nhà nước Văn Lang, Âu Lạc đúng hay sai", right: (q) => q.o.map(yQuocGia) },
+  { has: "Vương quốc Phù Nam có từ thế kỉ nào", right: (q) => motDung(q, (o) => o === "Thế kỉ " + laMa(QUOC_GIA["Phù Nam"].ki)) },
+  { has: "Mỗi ý sau về Vương quốc Phù Nam đúng hay sai", right: (q) => q.o.map(yQuocGia) },
+  { has: "Khu tháp Bánh Ít của người Chăm", right: (q) => {
+    const { chinh, nho } = SO_LIEU.thapBanhIt; assert.ok(q.unit === "tháp" && q.x.includes(`${chinh} + ${nho} = ${chinh + nho} (tháp)`), "lời giải ghi phép cộng"); return chinh + nho; } },
+  { has: "Triều Lý kéo dài bao nhiêu năm", soLieu: true, right: (q) => hieu(q, [NAM["Triều Lý được lập"], NAM["Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh"]]) }
+];
+// câu trắc nghiệm còn lại của Phiên BS4-5-hk1-lsdl: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
+const DAP_AN = [
+  ["đi từ Bắc vào Nam mất nhiều thời gian hơn", /dài theo chiều bắc – nam, hẹp ngang$/], // Bài 1, tr. 7
+  ["Lễ Khao lề thế lính Hoàng Sa", /^Lý Sơn$/], ["viết thư thăm các chú bộ đội", /^Cảm ơn các chú/], ["đăng bản đồ Việt Nam mà không vẽ", /^Không chia sẻ/], // Bài 3, tr. 16–19
+  ["Nhà nước Văn Lang ra đời trên lưu vực", /^Bắc Bộ và Bắc Trung Bộ$/], ["đánh đuổi giặc ngoại xâm", /^Thánh Gióng$/], ["rất nhiều mũi tên bằng đồng", /^Biết chế tạo vũ khí/], // Bài 5, tr. 25–28
+  ["Tượng Phật Bình Hoà", /^Đứng trên toà sen$/], ["những cọc gỗ lớn cắm sâu", /dựng cao trên cọc$/], // Bài 6, tr. 30–31
+  ["trước Po Ong", /^Voi trắng$/], ["tu bổ, giữ gìn các đền tháp Chăm", /dấu tích quý của người xưa$/], ["làm lễ Ka-tê", /gắn bó với đời sống người Chăm$/], // Bài 7, tr. 32–34
+  ["đặt tên nước là Vạn Xuân", /mãi thái bình, yên vui$/], // Bài 8, tr. 38
+  ["kiến trúc tiêu biểu của Triều Lý", /^Chùa Một Cột$/], ["bài thơ nào được ngâm vang", /^Nam quốc sơn hà$/], ["cách vua Lý Thái Tổ chọn nơi đặt kinh đô", /^Cao ráo, bằng phẳng, ở giữa xã/], // Bài 9, tr. 40–43
+  ["Yết Kiêu, Dã Tượng", /^Mọi tầng lớp đều góp sức/] // Bài 10, tr. 45
 ];
 let n = 0;
 const checked = new Set();
@@ -294,6 +353,24 @@ kho.forEach((q) => {
   checked.add(q); n++;
 });
 CHECKS.forEach((c) => assert.ok(kho.filter((q) => q.q.includes(c.has)).length >= 1, "mục CHECKS không khớp câu nào: " + c.has));
+// câu trắc nghiệm còn lại của Phiên BS4-5-hk1-lsdl so với DAP_AN; câu mới nào cũng có kiểm tra
+const theoBang = (q, re) => assert.deepEqual(q.o.filter((o) => re.test(o)), [q.o[0]], "đáp án theo sách: " + q.q.slice(0, 60));
+DAP_AN.forEach(([has, re]) => { const m = moi.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu mới, có ${m.length}`); assert.ok(m[0].type === "mc" && !checked.has(m[0])); theoBang(m[0], re); checked.add(m[0]); n++; });
+assert.deepEqual(moi.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu mới nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+/* cài lỗi vào từng câu mới (như tests/lsdl-gdcd7-ck1.js): đổi lựa chọn đúng, đảo từng ý Đ/S, đổi đáp số, đổi từng số trong đề của câu có soLieu
+   thì phép kiểm ở trên phải báo; câu chưa sửa thì không báo */
+let caiLoi = 0;
+moi.forEach((q) => {
+  const c = CHECKS.find((k) => q.q.includes(k.has)), d = DAP_AN.find(([k]) => q.q.includes(k));
+  const xet = (x) => { if (!c) return theoBang(x, d[1]); const w = c.right(x), g = { mc: () => x.o[0], num: () => x.ans, tf: () => x.a, tf4: () => x.a }[x.type](); if (typeof w === "number") assert.ok(close(g, w)); else assert.deepEqual(g, w); };
+  const bao = (sua, ten1) => { caiLoi++; assert.throws(() => xet(Object.assign({}, q, sua)), undefined, `cài lỗi không báo (${ten1}): ${q.q.slice(0, 60)}`); };
+  xet(q);
+  if (q.type === "mc") [1, 2, 3].forEach((i) => { const o = q.o.slice(); [o[0], o[i]] = [o[i], o[0]]; bao({ o }, "đổi lựa chọn đúng"); });
+  if (q.type === "tf") bao({ a: !q.a }, "đảo đúng/sai");
+  if (q.type === "tf4") q.a.forEach((_, i) => bao({ a: q.a.map((v, k) => (k === i ? !v : v)) }, "đảo ý " + "abcd"[i]));
+  if (q.type === "num") [q.ans + 1, q.ans * 10].forEach((v) => bao({ ans: v }, "đổi đáp số"));
+  if (c && c.soLieu) [...q.q.matchAll(/\d+(?:,\d+)?/g)].forEach((m) => { const v = String(Math.round((val(m[0]) + 1) * 10) / 10).replace(".", ","); bao({ q: q.q.slice(0, m.index) + v + q.q.slice(m.index + m[0].length) }, "đổi số " + m[0]); });
+});
 // câu có hình, câu trả lời bằng số, câu sắp xếp, nối cột, điền và câu đúng/sai 4 ý về trục thời gian nào cũng phải có kiểm tra
 kho.filter((q) => q.svg || ["num", "order", "match", "fill"].includes(q.type) || (q.type === "tf4" && /trục thời gian/.test(q.q)))
   .forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
@@ -316,10 +393,18 @@ DE.forEach((id) => {
   Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `${id} đúng ma trận ở chủ đề ${t}`));
 });
 Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
-  const o = kho.filter((q) => q.topic === t && q.lv === l);
-  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.concat(S.pool).sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng`);
+  const o = kho.filter((q) => q.topic === t && q.lv === l && !moi.includes(q));
+  assert.deepEqual(o.map((q) => q.src).sort(), v[l - 1] ? DE.concat(S.pool).sort() : [], `ô (${t}, mức ${l}): một câu ở mỗi đề, một câu riêng cũ`);
   assert.ok(v[l - 1] <= 1, `ô (${t}, mức ${l}) rút nhiều nhất 1 câu`);
 }));
+moi.forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, `câu riêng mới ở ô (${q.topic}, mức ${q.lv}) không có trong ma trận`));
+// chủ đề thêm từ 4 câu có ít nhất hai dạng câu; chủ đề nào cũng có từ 10 câu chấm tự động (đề “Ôn chủ đề”; câu trùng tính một lần)
+CHU_DE.forEach((t) => {
+  const ds = moi.filter((q) => q.topic === t);
+  assert.ok(ds.length < 4 || new Set(ds.map((q) => q.type)).size >= 2, `chủ đề “${t}”: các câu thêm cần ít nhất hai dạng câu`);
+  const keys = new Set(BANKS.filter((b) => b.file === FILE).flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q)));
+  assert.ok(keys.size >= 10, `chủ đề “${t}” chỉ có ${keys.size} câu chấm tự động, cần từ 10 câu`);
+});
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 2 && !kho.some((q) => q.type === "essay"), "ít nhất 2 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -389,7 +474,7 @@ const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\
 }
 
 /* ---------- dò lộ đáp án (Rút ra N5, N25, RS9; như tests/khoahoc5-ck1.js) giữa mọi cặp câu của kho: đề “Ôn chủ đề” rút chung mọi câu của một
-   chủ đề (chủ đề nào cũng dưới 10 câu nên lấy hết), đề ngẫu nhiên rút chung câu của các chủ đề khác; lời dặn (note) hiện ở màn mở đề nên cũng
+   chủ đề (chủ đề nào cũng đúng 10 câu nên lấy hết), đề ngẫu nhiên rút chung câu của các chủ đề khác; lời dặn (note) hiện ở màn mở đề nên cũng
    là “câu kia”. Chữ của câu kia gồm đề bài, lời giải, các ô, đáp án và chữ trong hình. Số (từ 10) chỉ tìm ở vị trí kết quả (ngay sau “=”,
    “là”, “bằng”, “được”); cặp nối: câu kia có cả hai vế; câu sắp xếp: câu kia có hai ô liền nhau theo đúng thứ tự; câu đúng/sai 4 ý về trục
    thời gian: câu kia có cả hai năm của hai sự kiện được so trong một ý; đáp án bằng chữ (lựa chọn đúng, đáp án điền) có ở câu kia thì in ra
@@ -528,5 +613,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n + " câu đã tính lại hoặc đọc lại hình (" + DE.map((id) => bank(id).questions.length).join(" + ") + " câu của " + DE.length + " đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + kho.filter((q) => q.svg).length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn.");
+console.log(n + " câu đã tính lại hoặc đọc lại hình (" + DE.map((id) => bank(id).questions.length).join(" + ") + " câu của " + DE.length + " đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu, " + kho.filter((q) => q.svg).length + " hình, ma trận 10 – 8 – 7 trên " + CHU_DE.length + " chủ đề; " + moi.length + " câu mới, " + caiLoi + " lỗi cài vào câu mới đều báo; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn.");
 console.log("LSDL5 OK");

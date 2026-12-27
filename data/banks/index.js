@@ -3857,11 +3857,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Chuỗi thức ăn", 10, "ck2"], ["Vai trò của thực vật trong chuỗi thức ăn", 10, "ck2"]
   ],
   "4-lsdl.js": [
-    ["Phương tiện học tập", 6, "ck1"], ["Thiên nhiên Trung du và miền núi phía Bắc", 6, "ck1"],
-    ["Dân cư, sản xuất ở Trung du và miền núi phía Bắc", 6, "ck1"], ["Đền Hùng và lễ giỗ Tổ Hùng Vương", 8, "ck1"],
-    ["Thiên nhiên Đồng bằng Bắc Bộ", 6, "ck1"], ["Dân cư, sản xuất ở Đồng bằng Bắc Bộ", 7, "ck1"],
-    ["Sông Hồng và văn minh sông Hồng", 9, "ck1"], ["Thăng Long – Hà Nội", 9, "ck1"], ["Văn Miếu – Quốc Tử Giám", 10, "ck1"],
-    ["Văn hoá vùng Trung du và miền núi phía Bắc", 6, "ck1"], ["Văn hoá vùng Đồng bằng Bắc Bộ", 5, "ck1"],
+    ["Phương tiện học tập", 10, "ck1"], ["Thiên nhiên Trung du và miền núi phía Bắc", 10, "ck1"],
+    ["Dân cư, sản xuất ở Trung du và miền núi phía Bắc", 10, "ck1"], ["Đền Hùng và lễ giỗ Tổ Hùng Vương", 10, "ck1"],
+    ["Thiên nhiên Đồng bằng Bắc Bộ", 10, "ck1"], ["Dân cư, sản xuất ở Đồng bằng Bắc Bộ", 10, "ck1"],
+    ["Sông Hồng và văn minh sông Hồng", 10, "ck1"], ["Thăng Long – Hà Nội", 10, "ck1"], ["Văn Miếu – Quốc Tử Giám", 10, "ck1"],
+    ["Văn hoá vùng Trung du và miền núi phía Bắc", 10, "ck1"], ["Văn hoá vùng Đồng bằng Bắc Bộ", 10, "ck1"],
     ["Thiên nhiên Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"], ["Dân cư, sản xuất ở Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"],
     ["Văn hoá vùng Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"], ["Truyền thống yêu nước, cách mạng ở Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"],
     ["Cố đô Huế", 10, "ck2"], ["Phố cổ Hội An", 10, "ck2"], ["Lễ hội Cồng chiêng Tây Nguyên", 10, "ck2"], ["Thiên nhiên Nam Bộ", 10, "ck2"],
@@ -3922,10 +3922,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Chức năng của môi trường đối với sinh vật", 10, "ck2"], ["Tác động của con người đến môi trường", 10, "ck2"]
   ],
   "5-lsdl.js": [
-    ["Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca", 9, "ck1"], ["Thiên nhiên Việt Nam", 9, "ck1"],
-    ["Biển, đảo Việt Nam", 6, "ck1"], ["Dân cư và dân tộc ở Việt Nam", 9, "ck1"], ["Nhà nước Văn Lang, Nhà nước Âu Lạc", 6, "ck1"],
-    ["Vương quốc Phù Nam", 6, "ck1"], ["Vương quốc Chăm-pa", 6, "ck1"], ["Đấu tranh giành độc lập thời kì Bắc thuộc", 9, "ck1"],
-    ["Triều Lý và việc định đô ở Thăng Long", 6, "ck1"], ["Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", 9, "ck1"],
+    ["Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca", 10, "ck1"], ["Thiên nhiên Việt Nam", 10, "ck1"],
+    ["Biển, đảo Việt Nam", 10, "ck1"], ["Dân cư và dân tộc ở Việt Nam", 10, "ck1"], ["Nhà nước Văn Lang, Nhà nước Âu Lạc", 10, "ck1"],
+    ["Vương quốc Phù Nam", 10, "ck1"], ["Vương quốc Chăm-pa", 10, "ck1"], ["Đấu tranh giành độc lập thời kì Bắc thuộc", 10, "ck1"],
+    ["Triều Lý và việc định đô ở Thăng Long", 10, "ck1"], ["Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", 10, "ck1"],
     ["Khởi nghĩa Lam Sơn và Triều Hậu Lê", 10, "ck2"], ["Triều Nguyễn", 10, "ck2"], ["Cách mạng tháng Tám năm 1945", 10, "ck2"],
     ["Chiến dịch Điện Biên Phủ năm 1954", 10, "ck2"], ["Chiến dịch Hồ Chí Minh năm 1975", 10, "ck2"], ["Đất nước Đổi mới", 10, "ck2"],
     ["Nước Cộng hoà Nhân dân Trung Hoa", 10, "ck2"], ["Nước Cộng hoà Dân chủ Nhân dân Lào", 10, "ck2"], ["Vương quốc Cam-pu-chia", 10, "ck2"],
