@@ -282,9 +282,9 @@ const LANG_NGHE = { "Thổ Hà": "Làm gốm", "Bát Tràng": "Làm gốm", "La 
 const BUOC = [["Ghi ra những việc cần làm", 1], ["cần đọc trước", 2], ["Định thời gian", 3], ["xem lại mình đã đọc được bao nhiêu", 4]];
 // trình tự của câu sắp xếp ở câu riêng: chữ nhận ra trong từng ô, theo thứ tự của sách (khởi nghĩa Hoàng Công Chất tr. 33; ba đai khí hậu tr. 118–119;
 // chuỗi nguyên nhân – kết quả của biến đổi khí hậu tr. 132–134)
-const CHANG_HCC = [/ở trấn Sơn Nam$/, /^Tiến lên vùng núi Thanh Hoá/, /^Rút lên Tây Bắc/, /^Con trai thay cha chỉ huy/];
+const CHANG_HCC = [/ở trấn Sơn Nam$/, /^Mở rộng hoạt động tới vùng núi Thanh Hoá$/, /^Rút lên Tây Bắc/, /^Con trai thay cha chỉ huy/];
 const BA_DAI = [/^Nhiệt đới gió mùa$/, /^Cận nhiệt đới gió mùa trên núi$/, /^Ôn đới gió mùa trên núi$/];
-const CHUOI_BDKH = [/^Đốt nhiều than, dầu/, /^Khí nhà kính .* tăng$/, /^Trái Đất nóng lên, băng/, /^Mực nước biển dâng cao$/, /^Đồng bằng ven biển bị ngập/];
+const CHUOI_BDKH = [/^Đốt nhiều than, dầu/, /^Khí nhà kính .* tăng$/, /^Trái Đất nóng lên, băng/, /^Mực nước biển dâng cao$/, /^Nhiều xóm ven biển phải dời nhà/];
 // trung tâm buôn bán thế kỉ XVII – XVIII và nơi đó ngày nay (Bài 9 tr. 43–44)
 const DO_THI = { "Phố Hiến": "Hưng Yên", "Thanh Hà": "Huế", "Hội An": "Đà Nẵng", "Gia Định": "Thành phố Hồ Chí Minh" };
 // thế kỉ ghi cạnh một sự kiện: [chữ nhận ra trong câu, năm theo sách]. Cách mạng tư sản Anh bùng nổ 8 – 1642 (tr. 9), Cách mạng tư sản Pháp
@@ -406,35 +406,36 @@ const CHECKS = [
   { id: G.de2, has: "Câu nào dưới đây nói về thái độ không bảo vệ lẽ phải", right: () => "Gió chiều nào che chiều ấy" },
   // câu riêng của đề ngẫu nhiên (Phiên BS8-hk1-lsdl; soLieu: mọi số trong đề đều được so với sách hoặc tính lại, cài lỗi đổi từng số). Lịch sử Bài 7
   { id: L.pool, has: "để sửa sang hai ngôi chùa lớn", soLieu: true, right: (q) => { assert.deepEqual(nam(q.q), [SO_LIEU.suaChua], "năm theo sách (tr. 31)"); return mot(q, /^Đồng ruộng thiếu người làm/); } },
-  { id: L.pool, has: "Các thủ lĩnh khởi nghĩa đều chọn nơi đứng chân", right: noi([["Đồ Sơn, Vân Đồn của Nguyễn Hữu Cầu", /^Vùng biển nhiều vụng kín/], ["Tam Đảo của Nguyễn Danh Phương", /^Núi cao sát đồng bằng/], ["Mường Thanh của Hoàng Công Chất", /^Lòng chảo xa kinh thành/]]) }, // tr. 32–33
+  { id: L.pool, has: "Các thủ lĩnh khởi nghĩa đều chọn nơi đứng chân", right: noi([["Đồ Sơn, Vân Đồn của Nguyễn Hữu Cầu", /^Vùng biển nhiều vũng, vịnh/], ["Tam Đảo của Nguyễn Danh Phương", /^Núi cao sát đồng bằng/], ["Mường Thanh của Hoàng Công Chất", /^Lòng chảo xa kinh thành/]]) }, // tr. 32–33
   { id: L.pool, has: "nổ ra gần như cùng lúc", soLieu: true, right: (q) => {
     const K = SO_LIEU.khoiNghia, dau = Object.values(K).map(([a]) => a), [a, b] = so(/\((\d{4}) – (\d{4})\)/, q.q);
     assert.ok(Object.keys(K).every((k) => q.q.includes(k)) && a === Math.min(...dau) && b === Math.max(...dau), "ba cuộc khởi nghĩa, năm bắt đầu theo sách (tr. 33)");
-    assert.ok(K["Nguyễn Danh Phương"][1] === K["Nguyễn Hữu Cầu"][1] && q.x.includes(`năm ${K["Nguyễn Hữu Cầu"][1]}, họ đánh bại cả Nguyễn Danh Phương lẫn Nguyễn Hữu Cầu`), "lời giải ghi năm hai cuộc khởi nghĩa thất bại"); return mot(q, /^Lực lượng phân tán/); } },
+    assert.ok(K["Nguyễn Danh Phương"][1] === K["Nguyễn Hữu Cầu"][1] && q.x.includes(`năm ${K["Nguyễn Hữu Cầu"][1]}, họ dẹp được cả Nguyễn Danh Phương lẫn Nguyễn Hữu Cầu`), "lời giải ghi năm hai cuộc khởi nghĩa thất bại"); return mot(q, /^Mỗi cuộc ở một vùng/); } },
   { id: L.pool, has: "về các cuộc nổi dậy ở Đàng Ngoài hồi giữa thế kỉ XVIII", right: (q) => {
     const [a, b] = SO_LIEU.khoiNghia["Hoàng Công Chất"]; assert.ok(q.x.includes(`từ năm ${a} tới cuối những năm ${Math.floor(b / 10) * 10}`), "lời giải ghi năm theo sách");
-    return theoSach([["cả ở đồng bằng, miền núi và ven biển", true], ["Chỉ những người không có ruộng cày", false], ["đánh đuổi giặc ngoại xâm", false], ["kéo dài chừng ba mươi năm", Math.abs(b - a - 30) <= 2]])(q); } },
+    return theoSach([["vào tới tận Nghệ An", true], ["Chỉ những người không có ruộng cày", false], ["chưa lần nào đe doạ được nơi ở của vua Lê", false], ["kéo dài chừng ba mươi năm", Math.abs(b - a - 30) <= 2]])(q); } },
   { id: L.pool, has: "Xếp các chặng đường của cuộc khởi nghĩa Hoàng Công Chất", right: theoChang(CHANG_HCC) },
   // Bài 8, tr. 36–40
   { id: L.pool, has: "Nối mỗi nhân vật cuối thế kỉ XVIII", right: (q) => {
     assert.ok(q.r.some((r) => r.includes(`${SO_LIEU.quanThanh} vạn người`)), "số quân Thanh theo sách (tr. 38)");
     return noi([["Nguyễn Nhạc", /^Giảng hoà với quân Trịnh/], ["Nguyễn Ánh", /^Cầu cứu vua Xiêm/], ["Lê Chiêu Thống", /^Cầu viện nhà Thanh/], ["Tôn Sĩ Nghị", /^Cầm đầu đạo quân xâm lược/]])(q); } },
   { id: L.pool, has: "dịp Tết Kỷ Dậu (1789)", right: theoNam },
-  { id: L.pool, has: "Đoạn sông Tiền mà Nguyễn Huệ chọn", soLieu: true, right: (q) => {
+  { id: L.pool, has: "Khúc sông Nguyễn Huệ chọn", soLieu: true, right: (q) => {
     const R = SO_LIEU.rachGam, [n1, km] = so(/đầu năm (\d{4}) chỉ dài chừng (\d+) km/, q.q); assert.deepEqual([n1, km], [R.nam, R.km], "số liệu theo sách (tr. 37)"); assert.ok(q.x.includes(`chừng ${R.quanXiem} vạn người`));
-    return theoSach([["nấp kín trong rạch, sau cù lao", true], ["Quân bộ không giúp được gì", false], ["dễ chặn cả hai đầu", true], ["chỉ hợp với cách dàn quân đánh trực diện", false]])(q); } },
+    return theoSach([["nấp kín trong rạch, sau cù lao", true], ["không cần dùng tới quân bộ", false], ["dễ chặn cả hai đầu", true], ["đánh trực diện hơn là đánh úp", false]])(q); } },
   // Bài 9, tr. 43–45
   { id: L.pool, has: "Nối mỗi trung tâm buôn bán thế kỉ XVII – XVIII", right: (q) => { assert.ok(!Object.values(DO_THI).includes(q.r[q.l.length]), "ô thừa không phải nơi của trung tâm nào"); return q.l.map((l) => { assert.ok(DO_THI[l], "bảng có " + l); return DO_THI[l]; }); } },
-  { id: L.pool, has: "đời sống tín ngưỡng, tôn giáo ở nước ta có gì đáng chú ý", right: theoSach([["Chính quyền bỏ Nho giáo", false], ["Phật giáo, Đạo giáo hưng thịnh trở lại", true], ["vẫn thờ Thành hoàng", true], ["Công giáo đã có mặt ở cả hai miền", true]]) },
+  { id: L.pool, has: "đời sống tín ngưỡng, tôn giáo ở nước ta có gì đáng chú ý", right: theoSach([["Chính quyền bỏ Nho giáo", false], ["Phật giáo, Đạo giáo hưng thịnh trở lại", true], ["vẫn thờ Thành hoàng", true], ["Công giáo đã có mặt ở cả Đàng Trong lẫn Đàng Ngoài", true]]) },
   // Bài 10, tr. 47–49
-  { id: L.pool, has: "Nối mỗi đặc điểm của các nước đế quốc", right: noi([["Độc quyền lũng đoạn", /cùng nâng giá bán$/], ["tư bản tài chính", /^Chủ nhà băng .* nhà máy thép$/], ["xuất khẩu tư bản", /vay để lấy lãi$/], ["giành thuộc địa", /chia nhau đất đai châu Phi$/]]) },
+  { id: L.pool, has: "Nối mỗi đặc điểm của các nước đế quốc", right: noi([["Độc quyền lũng đoạn", /cùng nâng giá bán$/], ["tư bản tài chính", /^Chủ ngân hàng .* nhà máy thép$/], ["xuất khẩu tư bản", /vay để lấy lãi$/], ["giành thuộc địa", /chia nhau đất đai châu Phi$/]]) },
   { id: L.pool, has: "hệ thống thuộc địa của Pháp rộng", soLieu: true, right: (q) => {
     const T = SO_LIEU.thuocDiaPhap, [y1, s1, d1] = so(/Năm (\d{4}), hệ thống thuộc địa của Pháp rộng ([\d,]+) triệu km², có ([\d,]+) triệu dân/, q.q), [y2, s2, d2] = so(/Đến năm (\d{4}), hệ thống đó rộng ([\d,]+) triệu km², có ([\d,]+) triệu dân/, q.q);
     assert.deepEqual([[y1, s1, d1], [y2, s2, d2]], Object.entries(T).map(([y, v]) => [+y, ...v]), "số liệu theo sách (tr. 48)");
-    const them = Math.round((d2 - d1) * 10) / 10; assert.ok(q.x.includes(`${vn(d2)} − ${vn(d1)} = ${vn(them)}`) && q.x.includes(`${vn(s2)} : ${vn(s1)} ≈ ${nf1(s2 / s1)}`), "lời giải ghi phép tính");
-    return luat(q, [[/tăng thêm chưa tới (\d+) triệu người\.$/, (m) => them < +m[1]], [/gấp hơn (\d+) lần năm (\d{4})\.$/, (m) => s2 / s1 > +m[1] && s2 / s1 < +m[1] + 1 && +m[2] === y1], [/nhờ các nước xin gia nhập/, () => false], [/đẩy mạnh xâm lược/, () => s2 > s1]]); } },
+    assert.ok(q.x.includes(`${vn(d2)} : ${vn(d1)} = ${vn(d2 / d1)} (lần)`) && q.x.includes(`${vn(s2)} : ${vn(s1)} ≈ ${nf1(s2 / s1)} (lần)`), "lời giải ghi phép tính");
+    return luat(q, [[/^Cả diện tích và số dân đều tăng gấp hơn (\d+) lần\.$/, (m) => s2 / s1 > +m[1] && d2 / d1 > +m[1]], [/^Diện tích thuộc địa năm (\d{4}) gấp hơn (\d+) lần năm (\d{4})\.$/, (m) => +m[1] === y2 && s2 / s1 > +m[2] && s2 / s1 < +m[2] + 1 && +m[3] === y1],
+      [/chưa chiếm được nơi nào ở Đông Nam Á/, () => false], [/đẩy mạnh xâm lược/, () => s2 > s1]]); } }, // tr. 48: Việt Nam, Lào, Cam-pu-chia
   // Bài 11, tr. 51–52
-  { id: L.pool, has: "Công xã Pa-ri đã làm gì khi nắm chính quyền", right: theoSach([["trừ lương để phạt thợ", false], ["Giữ nguyên quân đội, cảnh sát", false], ["công nhân trông coi nhà máy của những chủ đã bỏ trốn", true], ["dạy giáo lí ra khỏi trường học", true]]) },
+  { id: L.pool, has: "Công xã Pa-ri đã làm gì khi nắm chính quyền", right: theoSach([["trừ lương để phạt thợ", false], ["Giữ nguyên quân đội, cảnh sát", false], ["nhà máy của những chủ đã bỏ trốn cho công nhân quản lí", true], ["dạy giáo lí ra khỏi trường học", true]]) },
   { id: L.pool, has: "Công xã tồn tại được bao nhiêu ngày", soLieu: true, right: (q) => {
     const [d1, t1, d2, t2] = so(/từ ngày (\d+) – (\d+) đến hết ngày (\d+) – (\d+) trong cùng một năm/, q.q), C = SO_LIEU.congXa, N = [31, 28, 31, 30, 31, 30];
     assert.deepEqual([[d1, t1], [d2, t2]], [C.tu, C.den], "ngày theo sách (tr. 52)");
@@ -448,32 +449,33 @@ const CHECKS = [
     assert.ok(max < SO_LIEU.muaHaDaiThap - 3 && min < 15 && q.x.includes(`tháng ${nong}) cũng chỉ khoảng ${nf1(max)} °C`) && q.x.includes(`trên ${SO_LIEU.muaHaDaiThap} °C`) && q.x.includes(`Tháng ${viTriNho(nhiet)} chỉ khoảng ${nf1(min)} °C`), "lời giải ghi đúng số đọc từ hình");
     assert.ok(q.x.includes(`Tổng lượng mưa cả năm khoảng ${vn(sum(mua))} mm`), "lời giải ghi tổng lượng mưa cả năm tính từ hình"); return mot(q, /^Vùng núi cao/); } },
   // Bài 6, tr. 121–127
-  { id: L.pool, has: "triệu tấn phù sa", soLieu: true, right: (q) => { assert.deepEqual(so(/khoảng (\d+) triệu tấn phù sa/, q.q), [SO_LIEU.phuSa], "số liệu theo sách (tr. 121)"); return mot(q, /^Mưa lớn xối xuống đồi núi dốc/); } },
+  { id: L.pool, has: "nay cửa Bát Xắc không còn nữa", right: (q) => { assert.deepEqual(so(/khoảng (\d+) triệu tấn phù sa/, q.x), [SO_LIEU.phuSa], "lời giải ghi số liệu theo sách (tr. 121)"); return mot(q, /^Phù sa lắng đọng/); } }, // tr. 124
   { id: L.pool, has: "tới tháng 9 mới vào mùa lũ", soLieu: true, right: (q) => {
     const M = SO_LIEU.muaLu, [a, b] = so(/sông Hồng, mùa lũ bắt đầu từ tháng (\d+); trên sông Thu Bồn, tới tháng (\d+) mới/, q.q); assert.deepEqual([a, b], [M["Hồng"][0], M["Thu Bồn"][0]], "tháng theo sách (tr. 123–124)");
     assert.ok(q.x.includes(`từ tháng ${M["Thu Bồn"][0]} đến tháng ${M["Thu Bồn"][1]}`)); return mot(q, /mưa nhiều vào thu đông/); } },
-  { id: L.pool, has: "Nối mỗi nguồn nước với cách khai thác", right: noi([["Tam Giang", /nước lợ$/], ["Hồ Ba Bể", /^Đi thuyền ngắm cảnh/], ["suối khoáng", /^Tắm ngâm chữa bệnh/], ["Mạch nước ngầm", /^Khoan giếng/]]) },
-  { id: L.pool, has: "Lượng nước trong mùa cạn là bao nhiêu", soLieu: true, right: (q) => {
+  { id: L.pool, has: "Nối mỗi nguồn nước với cách khai thác", right: noi([["Tam Giang", /nước lợ$/], ["Hồ Ba Bể", /^Đi thuyền giữa núi rừng/], ["suối khoáng", /^Tắm ngâm chữa bệnh/], ["Mạch nước ngầm", /^Khoan giếng/]]) },
+  { id: L.pool, has: "Mùa cạn, sông có bao nhiêu tỉ m³ nước", soLieu: true, right: (q) => {
     const [t, p] = so(/cả năm là ([\d,]+) tỉ m³, trong đó mùa lũ chiếm (\d+)%/, q.q), v = Math.round(t * (100 - p)) / 100;
     assert.ok(p >= 70 && p <= 80 && q.unit === "tỉ m³" && q.x.includes(`100% − ${p}% = ${100 - p}%`) && q.x.includes(`${vn(t)} × ${100 - p} : 100 = ${vn(v)} (tỉ m³)`), "mùa lũ chiếm 70 – 80% như sách (tr. 121), lời giải ghi phép tính"); return v; } },
   { id: L.pool, has: "lưu lượng nước từng tháng của sông X", right: (q) => {
-    const v = docLuuLuong(q.svg), lon = viTriLon(v), nho = viTriNho(v), tb = sum(v) / 12;
+    const v = docLuuLuong(q.svg), lon = viTriLon(v), nho = viTriNho(v);
     assert.ok(q.x.includes(`cột tháng ${lon} cao nhất (${vn(v[lon - 1])} m³/s), cột tháng ${nho} thấp nhất (${vn(v[nho - 1])} m³/s)`) && q.x.includes(`${vn(v[lon - 1])} : ${vn(v[nho - 1])} = ${v[lon - 1] / v[nho - 1]} (lần)`), "lời giải ghi đúng số đọc từ hình");
     return luat(q, [[/^Lưu lượng nước lớn nhất vào tháng (\d+), nhỏ nhất vào tháng (\d+)\.$/, (m) => +m[1] === lon && +m[2] === nho],
-      [/^Từ tháng (\d+) đến tháng (\d+), người dân ven sông nên dùng nước tiết kiệm\.$/, (m) => { const d = v.slice(+m[1] - 1, +m[2]); return d.every((x) => x < tb / 2) && Math.max(...d) <= Math.min(...v.filter((_, i) => i < +m[1] - 1 || i >= +m[2])); }],
-      [/^Lưu lượng tháng (\d+) chỉ gấp khoảng (\d+) lần tháng (\d+)\.$/, (m) => Math.abs(v[+m[1] - 1] / v[+m[3] - 1] - +m[2]) < 0.5], [/^Tháng (\d+) là lúc thuận lợi nhất cho thuyền lớn đi lại trên sông\.$/, (m) => +m[1] === lon]]); } },
+      [/ruộng dễ thiếu nước nhất vào các tháng (\d+) – (\d+)\.$/, (m) => Math.max(...v.slice(+m[1] - 1, +m[2])) < Math.min(...v.filter((_, i) => i < +m[1] - 1 || i >= +m[2]))],
+      [/^Lưu lượng tháng (\d+) gấp khoảng (\d+) lần tháng (\d+)\.$/, (m) => Math.abs(v[+m[1] - 1] / v[+m[3] - 1] - +m[2]) < 0.5], [/^Tháng (\d+) thuận lợi cho thuyền lớn đi lại hơn tháng (\d+)\.$/, (m) => v[+m[1] - 1] > v[+m[2] - 1]]]); } },
   { id: L.pool, has: "Nhóm nên trao xong chậm nhất vào lúc nào", right: (q) => {
     const [a, b] = SO_LIEU.muaLu["Mê Công"]; assert.ok(q.x.includes(`về từ tháng ${a}, tới tháng ${b} mới hết`), "mùa lũ theo sách (tr. 125)");
-    const kip = q.o.filter((o) => +/^Cuối tháng (\d+)$/.exec(o)[1] < a); assert.equal(kip.length, 1, "đúng một lựa chọn trước mùa lũ"); return kip[0]; } },
+    const thang = (o) => +/^Cuối tháng (\d+)$/.exec(o)[1], kip = q.o.filter((o) => thang(o) < a).sort((x, y) => thang(y) - thang(x));
+    assert.ok(kip.length === 2 && thang(kip[0]) === a - 1, "hai lựa chọn trước mùa lũ, chậm nhất là cuối tháng ngay trước"); return kip[0]; } },
   // Bài 7, tr. 128–131
-  { id: L.pool, has: "Nối mỗi hoạt động với kiểu thời tiết, khí hậu", right: noi([["su hào, bắp cải", /trở rét$/], ["cao su, sầu riêng", /^Nóng đều/], ["Làm muối", /^Nắng gắt, mưa ít/], ["Lướt ván buồm", /^Gió biển thổi mạnh/]]) },
+  { id: L.pool, has: "Nối mỗi hoạt động với kiểu thời tiết, khí hậu", right: noi([["su hào, bắp cải", /trời rét$/], ["cao su, sầu riêng", /^Nóng đều/], ["Làm muối", /^Nắng gắt, mưa ít/], ["Lướt ván buồm", /^Gió biển thổi mạnh/]]) },
   { id: L.pool, has: "Nhóm của Lâm bàn về ảnh hưởng của khí hậu", right: theoSach([["hai, ba vụ lúa một năm", true], ["ít bị sâu bệnh", false], ["miền Bắc khác với ở miền Nam", true], ["mất trắng cả một vụ", true]]) },
   // Bài 8, tr. 132–135
   { id: L.pool, has: "Trạm khí tượng K ghi lại nhiệt độ trung bình năm", right: (q) => {
     const d = docNhietDo(q.svg), dau = d[0], cuoi = d[d.length - 1], giam = d.filter((g, i) => i && g.v < d[i - 1].v), hieu = Math.round((cuoi.v - dau.v) * 10) / 10, s1 = (x) => x.toFixed(1).replace(".", ",");
     assert.ok(giam.length === 1 && q.x.includes(`giai đoạn ${giam[0].tu} – ${giam[0].den} có giảm nhẹ, còn ${s1(giam[0].v)} °C`) && q.x.includes(`${s1(cuoi.v)} − ${s1(dau.v)} = ${s1(hieu)} (°C)`), "lời giải ghi đúng số đọc từ hình");
-    return luat(q, [[/nhiệt độ chỉ tăng, không lúc nào giảm\.$/, () => giam.length === 0], [/^Giai đoạn (\d{4}) – (\d{4}) nóng hơn giai đoạn (\d{4}) – (\d{4}) là ([\d,]+) °C\.$/, (m) => +m[1] === cuoi.tu && +m[2] === cuoi.den && +m[3] === dau.tu && +m[4] === dau.den && close(val(m[5]), hieu)],
-      [/cần thêm nhiều điện để làm mát\.$/, () => hieu > 0], [/^Chỉ cần trạm này là biết/, () => false]]); } },
+    return luat(q, [[/^Nhiệt độ tăng liên tục qua cả sáu giai đoạn\.$/, () => d.length !== 6 || giam.length === 0], [/^Giai đoạn (\d{4}) – (\d{4}) nóng hơn giai đoạn (\d{4}) – (\d{4}) là ([\d,]+) °C\.$/, (m) => +m[1] === cuoi.tu && +m[2] === cuoi.den && +m[3] === dau.tu && +m[4] === dau.den && close(val(m[5]), hieu)],
+      [/nhu cầu điện để làm mát có thể tăng\.$/, () => hieu > 0], [/^Theo biểu đồ, mọi nơi ở nước ta đều nóng lên như vậy\.$/, () => false]]); } },
   { id: L.pool, has: "mỗi 10 năm nhiệt độ tăng khoảng bao nhiêu độ C", soLieu: true, right: (q) => {
     const T = SO_LIEU.tangNhiet, [n60, a, b, d] = so(/^Trong (\d+) năm \((\d{4}) – (\d{4})\), nhiệt độ trung bình năm của nước ta tăng ([\d,]+) °C/, q.q), [m] = so(/mỗi (\d+) năm nhiệt độ/, q.q);
     assert.ok(a === T.tu && b === T.den && d === T.do && n60 === b - a && m === 10, "số liệu theo sách (tr. 132)"); const lan = n60 / m, v = Math.round((d / lan) * 100) / 100;
@@ -481,23 +483,23 @@ const CHECKS = [
   { id: L.pool, has: "sông Y (số liệu tự đặt)", soLieu: true, right: (q) => {
     const [l1, l2, c1, c2] = so(/mùa lũ tăng từ ([\d ]+) lên ([\d ]+) m³\/s, lưu lượng mùa cạn giảm từ (\d+) xuống (\d+) m³\/s/, q.q);
     assert.ok(l2 > l1 && c2 < c1 && q.x.includes(`Mùa lũ tăng thêm ${l2 - l1} m³/s, mùa cạn giảm đi ${c1 - c2} m³/s`), "lời giải ghi mức tăng, mức giảm"); return mot(q, /^Vừa chống ngập .*, vừa giữ nước/); } },
-  { id: L.pool, has: "loài hoa ưa lạnh trước đây gặp từ độ cao", right: (q) => { const [a, b] = so(/từ độ cao ([\d ]+) m, nay chỉ còn từ ([\d ]+) m trở lên/, q.q); assert.ok(b > a, "giới hạn dưới của loài hoa lùi lên cao"); return mot(q, /^Trời ấm lên/); } },
-  { id: L.pool, has: "Nối mỗi hiện tượng với yếu tố tự nhiên", right: noi([["Lòng sông", /^Thuỷ văn$/], ["Đồng ruộng", /^Thổ nhưỡng$/], ["San hô", /^Sinh vật$/], ["ngày nắng gay gắt", /^Thời tiết$/]]) },
+  { id: L.pool, has: "loài hoa ưa lạnh trước đây mọc từ độ cao", right: (q) => { const [a, b] = so(/từ độ cao ([\d ]+) m, nay chỉ còn từ ([\d ]+) m trở lên/, q.q); assert.ok(b > a, "giới hạn dưới của loài hoa lùi lên cao"); return mot(q, /^Trời ấm lên/); } },
+  { id: L.pool, has: "Nối mỗi thay đổi với thành phần tự nhiên", right: noi([["lội bộ qua được con sông", /^Thuỷ văn$/], ["Đất ruộng", /^Thổ nhưỡng$/], ["san hô", /^Sinh vật$/], ["ngày nóng trên 37 °C", /^Thời tiết$/]]) },
   { id: L.pool, has: "thành chuỗi nguyên nhân – kết quả", right: theoChang(CHUOI_BDKH) }
 ];
 // câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
-  ["Đền thờ Hoàng Công Chất ở thành Bản Phủ", /giữ yên bờ cõi, ổn định làm ăn$/], ["Nguyễn Hữu Cầu có biệt danh Quận He", /^Khâm phục tài/], ["chúa Trịnh phải kêu gọi khai hoang", /phải nhượng bộ$/], // Bài 7, tr. 33–34
-  ["ban Chiếu khuyến nông", /bỏ hoang, dân phiêu tán$/], ["vua Quang Trung đóng đô ở đâu", /^Phú Xuân \(thành phố Huế\)$/], ["chỉ là cuộc tranh giành quyền lực", /^Nghĩa quân hai lần đánh bại giặc Xiêm, giặc Thanh$/], // Bài 8, tr. 39–40
+  ["Đền thờ Hoàng Công Chất ở thành Bản Phủ", /giữ yên bờ cõi, ổn định làm ăn$/], ["Nguyễn Hữu Cầu có biệt danh Quận He", /^Khâm phục tài/], ["chúa Trịnh kêu gọi khai hoang", /phải nhượng bộ$/], // Bài 7, tr. 33–34
+  ["ban Chiếu khuyến nông", /bỏ hoang, dân phiêu tán$/], ["vua Quang Trung đóng đô ở đâu", /^Phú Xuân \(thành phố Huế\)$/], ["chỉ là cuộc tranh giành quyền lực", /^Nghĩa quân đánh bại cả giặc Xiêm lẫn giặc Thanh$/], // Bài 8, tr. 39–40
   ["Nhờ đâu có được điều đó", /^Khai phá thêm nhiều đất mới, thiên nhiên thuận lợi$/], ["dân gian quen gọi là Kẻ Chợ", /^Kinh thành Thăng Long$/], ["thuyền buôn nước ngoài tới Hội An chủ yếu để mua", /^Tơ lụa, yến sào, lâm sản quý$/], // Bài 9, tr. 42–44
   ["được dân gian gọi là Trạng Trình", /^Nguyễn Bỉnh Khiêm$/], ["loại hình biểu diễn nào quen thuộc", /^Hát chèo, hát tuồng, hát ả đào$/], ["Quan Âm nghìn mắt, nghìn tay", /^Chùa Bút Tháp \(Bắc Ninh\)$/], // tr. 45
   ["lúa mì, thịt của Mỹ chở qua Đại Tây Dương", /^Trang trại rộng, dùng nhiều máy móc/], ["kinh tế Pháp phát triển chậm hơn trước", /^Thua trận trước nước Phổ/], ["phần lớn các nước ở đây vẫn phải lệ thuộc vào Mỹ", /đầu tư rồi đem quân can thiệp/], // Bài 10, tr. 48–49
-  ["Đảng Tự do và Đảng Bảo thủ thay nhau cầm quyền", /^Đảng nào cũng đặt lợi ích của giới chủ lên trước$/], ["Sau khi thống nhất đất nước, công nghiệp Đức", /^Cả nước dùng một loại tiền/], ["không chỉ thao túng kinh tế mà còn chi phối chính trị", /tranh cử để ra luật có lợi$/], // tr. 47–48
-  ["Phần lớn những người thợ đầu tiên", /^Nông dân mất ruộng/], ["lập ra tổ chức nào, được coi là chính đảng đầu tiên", /^Đồng minh những người cộng sản$/], ["chỉ đứng vững hơn hai tháng nên không có ý nghĩa gì", /^Chưa đúng: .*nhà nước của mình$/], ["Nếu làm theo chủ trương của Quốc tế thứ nhất", /^Không sang làm thay, quyên tiền giúp/], // Bài 11, tr. 50–52
-  ["Nửa cuối mùa đông ở miền Bắc", /^Lạnh, ẩm/], ["ven biển Nam Trung Bộ có mưa trong khi Tây Nguyên nắng, khô", /^Núi chắn gió ẩm/], // Địa lí Bài 4, tr. 116
+  ["Đảng Tự do và Đảng Bảo thủ thay nhau cầm quyền", /^Đều đặt lợi ích của giới chủ lên trước$/], ["Sau khi thống nhất đất nước, công nghiệp Đức", /^Cả nước dùng một loại tiền/], ["không chỉ thao túng kinh tế mà còn chi phối chính trị", /tranh cử để ra luật có lợi$/], // tr. 47–48
+  ["Phần lớn những người thợ đầu tiên", /^Nông dân mất ruộng/], ["lập ra tổ chức nào, được coi là chính đảng đầu tiên", /^Đồng minh những người cộng sản$/], ["chỉ đứng vững hơn hai tháng nên không có ý nghĩa gì", /^Đó là lần đầu dân nghèo có được một nhà nước cho mình$/], ["Nếu làm theo chủ trương của Quốc tế thứ nhất", /^Không sang làm thay, quyên tiền giúp/], // Bài 11, tr. 50–52
+  ["Nửa cuối mùa đông ở miền Bắc", /^Lạnh, ẩm/], ["đảo Cô Tô (Quảng Ninh) thường dễ chịu hơn trong đất liền", /^Nước biển nóng lên chậm hơn đất/], // Địa lí Bài 4, tr. 116–119
   ["băng tuyết phủ trắng Sa Pa", /^Du lịch đông khách, .*bị thiệt hại$/], ["vùng cuối nguồn không đủ nước ăn uống", /^Các địa phương cùng thoả thuận/], ["nạo vét và mở rộng kênh rạch", /^Mùa khô có nước tưới, mùa mưa tiêu úng/], ["ảnh hưởng thế nào tới người trồng cà phê", /^Dễ phơi hạt .* nhưng phải lo nước tưới$/],
-  ["Khi vận hành một con đập", /^Để cá tôm sống được/], ["khách tắm biển gần như chỉ đến vào mùa hạ", /^Mấy tháng hè quá tải/], // Bài 7, tr. 129–131
-  ["nơi có cống ngăn mặn", /^Đóng khi sông cạn, mở khi nước lũ/], ["làm gì có chuyện Trái Đất nóng lên", /^Phải xét số đo của nhiều năm/] // Bài 8, tr. 132–134
+  ["Dù hồ đang ít nước, đập vẫn phải xả", /^Để cá tôm sống được/], ["khách gần như chỉ tới tắm biển vào mùa hạ", /^Mở thêm lễ hội, hội thảo/], // Bài 7, tr. 129–131
+  ["nơi có cống ngăn mặn", /^Đóng trong mùa cạn, mở khi nước lũ/], ["làm gì có chuyện Trái Đất nóng lên", /^Phải xét số đo của nhiều năm/] // Bài 8, tr. 132–134
 ];
 
 /* ---------- tính lại ---------- */
