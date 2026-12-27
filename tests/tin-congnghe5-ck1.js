@@ -184,6 +184,7 @@ const docDong = (svg) => {
   assert.ok(d.length === 2 && d[0].t === d[1].t, "hai dòng cùng một chữ");
   const g = POLYS(svg), ln = LINES(svg); assert.equal(g.length, 1, "một mũi tên");
   const ngon = g[0].p.reduce((a, p) => (p[1] > a[1] ? p : a)); assert.ok(g[0].p.filter((p) => p[1] < ngon[1]).length === 2 && g[0].p.every((p) => p[1] > d[0].y && p[1] < d[1].y - 0.75 * d[1]["cỡ chữ"]), "mũi tên nằm giữa hai dòng, chỉ xuống dưới");
+  assert.equal(ln.filter((l) => l.a[0] === ngon[0] && l.b[0] === ngon[0] && Math.min(l.a[1], l.b[1]) > d[0].y).length, 1, "mũi tên có một thân thẳng đứng");
   d.forEach((x) => (x["kiểu chữ gạch chân"] = ln.some((l) => l.a[1] === l.b[1] && l.a[1] > x.y && l.a[1] < x.y + 10)));
   return Object.keys(d[0]).filter((k) => !["y", "t"].includes(k) && d[0][k] !== d[1][k]);
 };
@@ -393,6 +394,27 @@ const CHECKS = [
     return theoBang(q, [[/đặt nằm gọn/, vua], [/đạt cả ba yêu cầu/, vua && nap && ten2], [/về nắp đã đạt/, nap], [/rộng thêm ít nhất/, (o) => +/ít nhất (\d+) cm/.exec(o)[1] === vr - hr]]); } },
   { id: C.pool, has: "lau dọn tủ lạnh", right: (q) => xep(q, BUOC.lauTu) }
 ];
+// câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu. Câu trắc nghiệm
+// nào của câu riêng cũng có ở CHECKS hoặc ở bảng này, nên đổi chỗ lựa chọn hay sửa nhầm đáp án thì báo.
+const DAP_AN = [
+  // Tin học: Bài 1, 2, 3
+  ["gửi cho bà ở quê xem ngay qua Internet", /gửi tệp ảnh$/], ["Vinh mê gấp giấy", /nhóm .* trên mạng$/], ["Hạnh gõ mười ngón", /^Gõ thành thạo/], ["mỗi tối quan sát trăng", /video trăng/],
+  ["nháy vào nút hình ngôi nhà", /về trang chủ$/], ["Cường tìm USB của mình ở đâu", /^Cạnh các ổ đĩa/], ["cách làm bánh flan", /google\.com/], ["không thấy video đâu", /chưa chép video vào máy/],
+  ["Muốn biết cách làm diều sáo", /thợ làm diều, đọc sách/], ["khớp nhất với từ khoá", /^Ở trên cùng$/], ["giờ tàu và giá vé", /tệp rồi lưu lại$/], ["Rạp nghỉ diễn ngày thứ Hai", /vào những ngày nào$/],
+  // Tin học: Bài 4, 5, 6
+  ["hai thư mục nằm cạnh nhau", /^Mở «Da-ngoai» ra rồi mới tạo/], ["giữ kín bài trong lúc chưa xong", /USB của riêng mình$/], ["tự đem bản nhạc bán", /^Chú chỉ cho lớp dùng để múa$/], ["lén chép tệp bài làm của Lam", /xoá đi, tự làm bài/],
+  ["Lần sửa nào là định dạng chữ", /có màu xanh$/], ["lướt qua là thấy bài có ba phần", /^Cùng in đậm, cùng một màu, cùng một cỡ$/], ["Nga kéo ảnh sang bên trái", /dồn về phía bên phải ảnh$/],
+  // Tin học: Bài 7, 8A, 9A
+  ["bài có hai khổ thơ giống hệt nhau", /^Dùng lệnh Copy thay vì lệnh Cut$/], ["chèn xong thì ảnh lại nằm ở cuối bài", /con trỏ đứng sau câu thơ cuối cùng$/], ["đổi chữ q thành chữ hoa", /giữ phím Shift/],
+  ["đã chọn công cụ vẽ hình tam giác", /^Nhấn giữ chuột, kéo rồi thả/], ["bản sao dính theo cả cỏ", /ở chỗ trống rồi sao chép$/], ["gõ lời chúc lên tấm thiệp", /^Khung chữ đã đóng/],
+  // Công nghệ: Bài 1, 2, 3
+  ["mặt trái của công nghệ đối với môi trường", /làm bẩn đất$/], ["cất máy, chơi ô ăn quan", /ít trò chuyện$/], ["nhờ phần mềm viết hộ", /ngại nghĩ, viết văn ngày càng kém$/], ["đòi được xem ảnh và danh bạ", /^Thông tin riêng .* bị lộ$/],
+  ["một kiểu động cơ hơi nước mới", /ít nhiên liệu/], ["tập tính kiên trì", /rồi thử tiếp$/], ["Trên bản vẽ cần ghi thêm gì", /^Số đo/], ["ghế cho trẻ mẫu giáo", /^Thấp hơn/], ["để người lái xe dễ thấy bạn lúc trời tối", /^Dải phản quang$/],
+  // Công nghệ: Bài 4, 5, 6
+  ["Vy làm xe đẩy bằng bìa", /làm trục để bánh quay được$/], ["nơi hay bị mưa hắt", /^Vỏ sò và ống tre$/], ["giá đổ ngửa ra sau", /đế dài thêm về phía sau$/], ["bé Bông 5 tuổi", /^Số to, hai kim khác màu/],
+  ["ngày mai có mưa không", /xem dự báo thời tiết$/], ["bước vào thang máy", /sóng rất yếu$/], ["bị lạc mẹ", /nhờ chú bảo vệ gọi$/], ["Nhờ có tủ lạnh, gia đình bạn", /^Đi chợ .* mỗi ngày$/], ["Ngăn nhỏ ở cánh cửa tủ lạnh", /^Chai nước, lọ/],
+  ["nồi cháo còn bốc hơi nghi ngút", /làm hộp sữa bị ấm lên$/], ["tủ lạnh nhà Thư nhồi chật cứng", /chừa khe cho hơi lạnh đi qua$/]
+];
 let n = 0;
 const checked = new Set();
 CHECKS.forEach((c) => {
@@ -409,6 +431,8 @@ CHECKS.forEach((c) => {
   checked.add(q); n++;
 });
 mine.filter((q) => q.type === "tf").forEach((q) => { const k = DUNG_SAI.filter(([re]) => re.test(q.q)); assert.equal(k.length, 1, "câu đúng/sai chưa có trong bảng DUNG_SAI: " + q.q.slice(0, 60)); assert.equal(q.a, typeof k[0][1] === "function" ? k[0][1](k[0][0].exec(q.q)) : k[0][1], "đúng hay sai: " + q.q.slice(0, 60)); checked.add(q); n++; });
+DAP_AN.forEach(([has, re]) => { const m = mine.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng, có ${m.length}`); assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu trắc nghiệm chưa có ở CHECKS: " + has); motDung(m[0], (o) => re.test(o)); checked.add(m[0]); });
+assert.deepEqual(mine.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu riêng nào cũng có kiểm tra đáp án (CHECKS, DUNG_SAI, DAP_AN)");
 // lời giải câu đúng/sai 4 ý của câu riêng nói từng ý đúng hay sai (“a) Đúng: …”, “b), d) Sai: …”)
 mine.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}:`).test(q.x), `${ten.get(q)}: lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”`)));
 // câu có hình, câu trả lời bằng số, câu sắp xếp, nối cột, điền nào cũng phải có kiểm tra; câu riêng thêm câu đúng/sai một ý, 4 ý
@@ -682,6 +706,6 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n + " câu đã tính lại hoặc đọc lại hình; " + kho.filter((q) => q.svg).length + " hình; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn của hai kho.");
+console.log(n + " câu đã tính lại hoặc đọc lại hình, " + DAP_AN.length + " câu trắc nghiệm so với bảng đáp án; " + kho.filter((q) => q.svg).length + " hình; đáp án đúng dài nhất ở " + daiNhat + ", ngắn nhất ở " + nganNhat + " trên " + mcs.length + " câu nhiều lựa chọn của hai kho.");
 MON.forEach((S) => console.log(`${S.mon}: kho ${S.kho.length} câu (${[S.de1, S.de2].map((id) => bank(id).questions.length).join(" + ")} câu của hai đề cố định, ${S.mine.length} câu riêng Phiên BS5-hk1-tin-congnghe), ma trận ${S.muc.join(" – ")} trên ${Object.keys(S.p.pool.matrix).length} chủ đề.`));
 console.log("TIN-CONGNGHE5 OK");
