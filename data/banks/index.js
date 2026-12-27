@@ -2545,10 +2545,11 @@ window.ONTAP_SEED_BANKS = [
       "Giới thiệu về liên kết hoá học": [1, 1, 0], "Hoá trị và công thức hoá học": [0, 1, 1], "Tốc độ chuyển động": [1, 1, 1], "Đo tốc độ": [1, 1, 0],
       "Đồ thị quãng đường – thời gian": [1, 1, 1], "Ảnh hưởng của tốc độ trong an toàn giao thông": [1, 0, 1] } } },
   /* Lịch sử và Địa lí 7 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–10, Địa lí Bài 1–12; Phiên
-     N7-ck1-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 12 câu Lịch sử (Bài 9, 10 mỗi bài 2 câu, các
-     bài khác 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 13 câu Địa lí (Bài 5, 7, 9 mỗi bài 2 câu, các bài khác 1 câu; Bài 8, 12 là bài
-     thực hành, không ra câu riêng). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu ô đó rút. */
+     N7-ck1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 72 câu riêng trong file (Phiên BS7-hk1-lsdl thêm để mười chủ đề chỉ có ở cuối kì I có
+     10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991):
+     12 câu Lịch sử (Bài 9, 10 mỗi bài 2 câu, các bài khác 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 13 câu Địa lí (Bài 5, 7, 9 mỗi bài
+     2 câu, các bài khác 1 câu; Bài 8, 12 là bài thực hành, không ra chủ đề riêng). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức)
+     nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "lsdl7-ck1-de1", title: "Lịch sử và Địa lí 7 · Cuối kì I · Đề 1", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
   { id: "lsdl7-ck1-de2", title: "Lịch sử và Địa lí 7 · Cuối kì I · Đề 2", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
   { id: "lsdl7-gk2-de2", title: "Lịch sử và Địa lí 7 · Giữa kì II · Đề 2", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
@@ -4090,13 +4091,13 @@ window.ONTAP_SEED_TOPICS = {
   "7-lsdl.js": [
     ["Chế độ phong kiến ở Tây Âu", 10, "gk1 ck1"], ["Các cuộc phát kiến địa lí", 10, "gk1 ck1"],
     ["Văn hoá Phục hưng và Cải cách tôn giáo", 10, "gk1 ck1"], ["Trung Quốc thời trung đại", 10, "gk1 ck1"],
-    ["Ấn Độ thời trung đại", 10, "gk1 ck1"], ["Các vương quốc phong kiến Đông Nam Á", 2, "ck1"], ["Vương quốc Lào", 2, "ck1"],
-    ["Vương quốc Cam-pu-chia", 2, "ck1"], ["Đất nước buổi đầu độc lập (939 – 967)", 4, "ck1"],
-    ["Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)", 4, "ck1"], ["Vị trí địa lí, tự nhiên châu Âu", 10, "gk1 ck1"],
+    ["Ấn Độ thời trung đại", 10, "gk1 ck1"], ["Các vương quốc phong kiến Đông Nam Á", 10, "ck1"], ["Vương quốc Lào", 10, "ck1"],
+    ["Vương quốc Cam-pu-chia", 10, "ck1"], ["Đất nước buổi đầu độc lập (939 – 967)", 10, "ck1"],
+    ["Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)", 10, "ck1"], ["Vị trí địa lí, tự nhiên châu Âu", 10, "gk1 ck1"],
     ["Dân cư, xã hội châu Âu", 11, "gk1 ck1"], ["Bảo vệ thiên nhiên ở châu Âu", 10, "gk1 ck1"], ["Liên minh châu Âu", 10, "gk1 ck1"],
-    ["Vị trí địa lí, tự nhiên châu Á", 10, "gk1 ck1"], ["Dân cư, xã hội châu Á", 2, "ck1"], ["Các khu vực của châu Á", 4, "ck1"],
-    ["Vị trí địa lí, tự nhiên châu Phi", 4, "ck1"], ["Dân cư, xã hội châu Phi", 2, "ck1"],
-    ["Con người khai thác thiên nhiên châu Phi", 2, "ck1"], ["Đại Việt thời Lý (1009 – 1225)", 16, "gk2 ck2"],
+    ["Vị trí địa lí, tự nhiên châu Á", 10, "gk1 ck1"], ["Dân cư, xã hội châu Á", 10, "ck1"], ["Các khu vực của châu Á", 10, "ck1"],
+    ["Vị trí địa lí, tự nhiên châu Phi", 10, "ck1"], ["Dân cư, xã hội châu Phi", 10, "ck1"],
+    ["Con người khai thác thiên nhiên châu Phi", 10, "ck1"], ["Đại Việt thời Lý (1009 – 1225)", 16, "gk2 ck2"],
     ["Đại Việt thời Trần (1226 – 1400)", 14, "gk2 ck2"], ["Vị trí, phạm vi châu Mỹ. Tự nhiên Bắc Mỹ", 14, "gk2 ck2"],
     ["Dân cư, xã hội, khai thác tự nhiên ở Bắc Mỹ", 12, "gk2"], ["Kháng chiến chống Mông – Nguyên. Nước Đại Ngu thời Hồ", 10, "ck2"],
     ["Khởi nghĩa Lam Sơn, Đại Việt thời Lê sơ. Vùng đất phía Nam", 12, "ck2"], ["Tự nhiên, dân cư, xã hội Trung và Nam Mỹ", 10, "ck2"],
