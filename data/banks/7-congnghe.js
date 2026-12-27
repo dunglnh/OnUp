@@ -7,7 +7,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      rút gọn); Bài 6 (dự án trồng rau an toàn) và hai bài ôn tập chương không có chủ đề riêng, câu về dự án trồng rau trong thùng xốp ở chủ đề Bài 3.
      Mỗi đề 4 – 3 – 4 – 3 – 4 – 3 – 4 câu cho Bài 1, 2, 3, 4, 5, 7, 8. Câu tự soạn, không dùng hoạt động, ví dụ, hình của sách (ảnh các loại rừng ở
      Hình 7.3, bảng việc nên và không nên làm, máy bay gieo hạt…); các bước của quy trình viết lại bằng lời khác, đặt vào tình huống. Hai đề là kho của
-     đề ngẫu nhiên "congnghe7-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này); mỗi đề chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng
+     đề ngẫu nhiên "congnghe7-ck1-ngau-nhien" (cùng 8 câu riêng ghi ngay sau Đề 2); mỗi đề chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng
      (ma trận ở data/banks/index.js), nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Đề “Ôn chủ đề” rút chung cả chủ đề, nên đề bài, lựa
      chọn, lời giải của câu này không nêu đáp án hay cách giải của câu khác trong kho (ví dụ: lời giải câu thu hoạch bằng cách cắt không nhắc cây nào
      thu hoạch bằng cách đào; lời giải các câu về rừng không nêu mục đích của rừng đặc dụng). 3 câu có sơ đồ các bước (làm đất, giâm cành, trồng rừng
@@ -180,6 +180,37 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Sau khi tạo lỗ trong hố và rạch bỏ vỏ bầu, cần đặt bầu cây vào lỗ rồi mới lấp đất, nén chặt hai lần và vun gốc. Làm hàng rào, bón phân là những việc chăm sóc sau khi trồng.", lv: 2 },
       { topic: "Trồng, chăm sóc và bảo vệ rừng", type: "num", q: "Một đội đã trồng 2 000 cây keo con có bầu. Một năm sau kiểm tra, có 1 860 cây sống. Tỉ lệ cây sống là bao nhiêu phần trăm?", ans: 93, unit: "%",
         x: "Tỉ lệ cây sống bằng 1 860 : 2 000 × 100% = 93%.", lv: 3 }
+    ]
+  },
+  /* Câu riêng của đề ngẫu nhiên (Phiên BS6-9-hk1-tin-congnghe): thêm vào các chủ đề ít câu để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”;
+     ô (chủ đề, mức) của từng câu và phép tính lại đáp án ở tests/tin-congnghe7-ck1.js (THEM). */
+  "congnghe7-ck1-ngau-nhien": {
+    note: "Công nghệ 7, Bài 1–8: trồng trọt và lâm nghiệp. Trường dạy sang Chương III (chăn nuôi) ở học kì I thì ôn thêm đề giữa kì II.",
+    questions: [
+      { topic: "Nhân giống vô tính cây trồng", type: "mc", q: "Trước khi cắm cành giâm xuống đất, người ta thường cắt bớt phiến lá. Việc này chủ yếu giúp gì cho cành giâm?",
+        o: ["Giảm lượng nước thoát ra qua lá", "Ra hoa sớm ngay trong khay đất", "Hút được nhiều phân bón hơn qua lá", "Đứng vững hơn vì cành nhẹ bớt"],
+        x: "Nước trong cành thoát ra chủ yếu qua lá. Bớt phiến lá thì cành giữ nước được lâu hơn trong lúc chờ ra rễ.", lv: 2 },
+      { topic: "Nhân giống vô tính cây trồng", type: "mc", q: "Chú Tài cắt một mắt của cây cam ngọt, gắn vào gốc cây chanh khoẻ mạnh rồi buộc chặt. Mắt đó sống và mọc thành cành mới. Vài năm sau, cành này cho quả gì?",
+        o: ["Cam ngọt, như cây đã lấy mắt", "Chanh, vì gốc là cây chanh", "Quả lai, nửa cam nửa chanh", "Không có quả vì khác loại cây"],
+        x: "Cành mới mọc ra từ mắt của cây cam ngọt nên cho quả như cây cam đó. Gốc chanh chỉ đưa nước, chất dinh dưỡng lên nuôi cành. Nhờ vậy người ta dùng gốc cây khoẻ để trồng giống quả ngon.", lv: 3 },
+      { topic: "Giới thiệu về rừng", type: "mc", q: "Sản vật lấy từ rừng mà không phải gỗ gọi là lâm sản ngoài gỗ. Dòng nào ghi toàn lâm sản ngoài gỗ?",
+        o: ["Mật ong rừng, nấm hương, sợi mây", "Măng khô, ván gỗ keo, sợi mây", "Mật ong rừng, thóc nếp, nấm hương", "Nhựa trám, cột gỗ lim, lá nón"],
+        x: "Mật ong rừng, nấm hương, sợi mây đều lấy từ rừng và không phải gỗ. Ván gỗ keo, cột gỗ lim là gỗ; thóc nếp gặt ở ruộng, nương chứ không phải sản vật của rừng.", lv: 1 },
+      { topic: "Giới thiệu về rừng", type: "mc", q: "Một thành phố trồng dải rừng rộng ngăn giữa khu nhà máy và khu dân cư, không khai thác gỗ. Dải rừng này chủ yếu để làm gì?",
+        o: ["Cản bụi, làm sạch không khí", "Giữ nước cho hồ thuỷ điện", "Ngăn cát từ bãi biển bay vào", "Bảo tồn các loài thú quý hiếm"],
+        x: "Đây là rừng phòng hộ bảo vệ môi trường: tán cây cản bụi, khói, tiếng ồn từ nhà máy, làm không khí nơi dân ở trong lành hơn. Dải rừng không ở đầu nguồn sông, không ven biển nên không nhằm giữ nước hồ hay ngăn cát.", lv: 2 },
+      { topic: "Giới thiệu về rừng", type: "match", q: "Nối mỗi chuyện người dân kể với vai trò của rừng mà chuyện đó cho thấy.",
+        l: ["Làng tôi nằm sau một quả đồi phủ kín cây, bão về ít nhà bị tốc mái", "Loài lan quý tìm thấy trong rừng sâu đã được nhân ra nhiều chậu", "Bàn ghế, khung cửa nhà tôi đều đóng từ gỗ keo"],
+        r: ["Chắn gió", "Lưu giữ nguồn gene", "Cung cấp nguyên liệu", "Phục vụ tham quan, nghỉ dưỡng"],
+        x: "Đồi cây cản bớt gió bão cho làng. Rừng còn giữ được loài lan quý nên mới có giống để nhân ra. Gỗ rừng là nguyên liệu làm bàn ghế, khung cửa. Không chuyện nào nói đến việc vào rừng tham quan, nghỉ dưỡng.", lv: 2 },
+      { topic: "Giới thiệu về rừng", type: "num", q: "Một tỉnh có 2 400 ha rừng bồ đề trồng để bán gỗ làm giấy, 1 300 ha rừng quế trồng để bán vỏ và tinh dầu, 3 200 ha rừng giữ nước ở đầu nguồn và 900 ha rừng quanh khu di tích lịch sử. Tỉnh đó có bao nhiêu hecta rừng sản xuất?", ans: 3700, unit: "ha",
+        x: "Rừng trồng để bán gỗ hay bán sản vật khác như vỏ quế, tinh dầu đều là rừng sản xuất: 2 400 + 1 300 = 3 700 (ha). Rừng giữ nước ở đầu nguồn và rừng quanh khu di tích không nhằm để bán sản phẩm nên không tính.", lv: 3 },
+      { topic: "Trồng, chăm sóc và bảo vệ rừng", type: "mc", q: "Việc làm nào dưới đây khiến diện tích rừng bị thu hẹp nhanh?",
+        o: ["Phát, đốt cây lấy đất trồng ngô", "Trồng cây thuốc dưới tán rừng", "Chặt bớt cây cong, cây sâu bệnh", "Lấy măng, mật ong theo mùa"],
+        x: "Phát, đốt cây để làm nương thì cả khoảng rừng mất hẳn. Chặt bớt cây cong, cây sâu bệnh là để cây khoẻ có chỗ lớn nhanh, rừng vẫn còn. Trồng cây thuốc dưới tán, lấy măng và mật ong theo mùa cũng giữ được cây rừng.", lv: 1 },
+      { topic: "Trồng, chăm sóc và bảo vệ rừng", type: "mc", q: "Sau mấy trận mưa lớn, nhiều cây keo mới trồng ở sườn đồi bị trôi đất, hở cả rễ. Việc chăm sóc nào giúp cây nhất lúc này?",
+        o: ["Vun thêm đất quanh gốc", "Phát quang cỏ dại quanh gốc", "Tỉa bớt những cây mọc dày", "Bón phân cho cây mau lớn"],
+        x: "Rễ hở ra thì cây khó hút nước và dễ đổ, nên phải lấp đất kín rễ, vun cao quanh gốc. Phát cỏ lúc này làm đất dễ trôi thêm; tỉa cây, bón phân không che được rễ.", lv: 2 }
     ]
   },
   /* ---------- Công nghệ 7 · Kiểm tra giữa học kì II (Kết nối tri thức, bản in năm 2026; Phiên N7-gk2-tin-congnghe) ----------

@@ -1,7 +1,8 @@
 // Kiểm tra hai ngân hàng lớp 8 cuối kì I của Phiên N8-ck1-tin-congnghe: Tin học (data/banks/8-tin.js, Bài 1–7) và Công nghệ
 // (data/banks/8-congnghe.js, Chương I Vẽ kĩ thuật Bài 1–5, Chương II Cơ khí Bài 6–9), theo mẫu tests/tin-congnghe7-ck1.js (bộ đọc trang tính, bộ
-// tính công thức, bộ dò lộ, so sách). Mỗi ngân hàng = hai đề cố định trong from của đề ngẫu nhiên (cùng chia đúng ma trận) + đề ngẫu nhiên không có
-// câu riêng; mã đề, số câu, số đề lấy từ danh mục (không ghi cứng).
+// tính công thức, bộ dò lộ, so sách). Mỗi ngân hàng = hai đề cố định trong from của đề ngẫu nhiên (cùng chia đúng ma trận) + câu riêng của
+// đề ngẫu nhiên (Phiên BS6-9-hk1-tin-congnghe thêm 4 câu Tin học, 14 câu Công nghệ để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”; ô ghi ở THEM); mã đề,
+// số câu, số đề lấy từ danh mục (không ghi cứng).
 // Câu có phép tính, có công thức, có hình, câu sắp xếp, câu nối được nhận ra bằng một đoạn chữ của đề (has: đúng một câu trong hai kho, đúng đề ghi ở
 // id); đáp án tính bằng code (so với ans, o[0], a của câu đúng/sai 4 ý, o của câu sắp xếp, r theo l của câu nối). Tin học: đọc lại trang tính trong
 // hình (hàng tên cột, cột số hàng, ô chữ căn trái, ô số căn phải, chữ vừa ô, đúng một hàng tiêu đề chữ đậm; hàng thông tin như ô đơn giá có thể đứng
@@ -16,7 +17,10 @@
 // phòng xếp kín theo lưới, dãy kích thước khớp mép phòng) rồi tính diện tích; cặp bánh răng, bộ truyền xích (đếm răng, cùng bước răng, ăn khớp hay
 // đoạn xích tiếp xúc vòng chia, số răng ghi dưới bánh) rồi tính tốc độ quay, tỉ số truyền theo công thức của sách in năm 2026: i = n1/n2 = D2/D1 =
 // Z2/Z1 (Công nghệ 8, tr. 38–39; lời giao việc ghi i = Z1/Z2 theo sách cũ); tỉ lệ bản vẽ. Câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào
-// cũng phải có kiểm tra ở đây.
+// cũng phải có kiểm tra ở đây. Câu riêng: biểu đồ cột hai dãy theo bộ màu ở mục 3.2 của docs/KE-HOACH-NOI-DUNG.md (sun-soft, acc-soft); thang đo thước cặp
+// 0,1 mm (docThuocCap: vạch thước chính từng mm, du xích 10 khoảng 0,9 mm, đúng một vạch thẳng hàng) rồi đọc kích thước; bộ phận cưa tay, việc của từng
+// nghề, thứ tự làm một chi tiết, ý đúng/sai theo bảng (CUA_TAY, VIEC_NGHE, LAM_CHI_TIET, YEU_CAU_NGHE); câu trắc nghiệm còn lại theo bảng DAP_AN (đoạn
+// chữ của đề → chữ của đáp án đúng); cài lỗi vào hình, đáp án để tự thử.
 // Rồi: chữ (dấu thanh kiểu sách: “hoá”, “khoẻ”, “kĩ”, “lí”; số từ 1 000 ngăn hàng nghìn bằng khoảng trắng, trừ năm ở câu Lịch sử công cụ tính toán;
 // dấu phẩy thập phân; số trong công thức dưới 1 000; không đơn vị hành chính cũ; không tên nhân vật của sách Tin học 8; Công nghệ không có chữ của
 // công thức tỉ số truyền kiểu sách cũ, không “khoan”, “thanh răng” mà sách in năm 2026 không dạy), lời dặn (phạm vi bài, nhắc phần trường có
@@ -52,12 +56,12 @@ MON.forEach((s) => {
   assert.deepEqual(BANKS.filter((b) => b.id.startsWith(s.m + "8-ck1-")).map((b) => b.id).sort(), [s.de1, s.de2, s.pool].sort(), s.m + ": kho gồm hai đề cố định và đề ngẫu nhiên");
   [s.de1, s.de2, s.pool].forEach((id) => { const b = bank(id); assert.ok(b.grade === 8 && b.subject === s.ten && b.minutes === 35, id + ": khối 8, môn " + s.ten + ", 35 phút"); });
   s.from.forEach((id) => assert.equal(bank(id).questions.length, bank(id).n, id + ": số câu bằng n của danh mục"));
-  assert.equal(p.questions.length, bank(s.de1).n + bank(s.de2).n, s.pool + ": kho là câu của hai đề cố định, không có câu riêng");
-  assert.ok(p.questions.every((q) => s.from.includes(q.src)), s.pool + ": câu nào cũng thuộc một đề cố định");
+  s.mine = p.questions.filter((q) => q.src === s.pool); // câu riêng (bảng THEM ở phần ma trận)
+  assert.equal(p.questions.length, bank(s.de1).n + bank(s.de2).n + s.mine.length, s.pool + ": kho là câu của hai đề cố định và câu riêng");
   assert.ok(p.n === bank(s.de1).n && p.n === bank(s.de2).n, s.pool + ": mỗi lần rút bằng số câu một đề cố định");
   s.kho = p.questions;
 });
-const kho = MON.flatMap((s) => s.kho);
+const kho = MON.flatMap((s) => s.kho), mine = MON.flatMap((s) => s.mine);
 { // kì thi cuối học kì I lớp 8 gắn đủ sáu mã; phạm vi ghi Tin học, Công nghệ
   const ctxL = vm.createContext({ window: {} });
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctxL);
@@ -173,7 +177,7 @@ const tieuDe = (svg, TX) => { const K = khung(svg), t = TX.filter((t) => t["font
   assert.ok(t.length === 1 && t[0]["text-anchor"] === "middle" && close(+t[0].x, K.w / 2) && +t[0].y <= 24, "biểu đồ có một dòng tiêu đề đậm ở giữa trên cùng"); return t[0].t; };
 const kiemChu = (svg, TX) => { TX.forEach(coChu); trongKhung(svg, TX); chongChu(TX); };
 
-/* Biểu đồ cột (một hay hai dãy): cột là rect tô acc (dãy 1), sun (dãy 2), chân cột trên trục ngang; tên nhóm ở giữa ô của nhóm, ngay dưới trục; hai
+/* Biểu đồ cột (một hay hai dãy): cột là rect tô acc (dãy 1), sun (dãy 2) hay theo bộ màu ở mục 3.2 của docs/KE-HOACH-NOI-DUNG.md (Phiên 9ak): sun-soft, acc-soft, chân cột trên trục ngang; tên nhóm ở giữa ô của nhóm, ngay dưới trục; hai
    dãy thì có chú giải phía dưới: ô vuông 12 tô màu của dãy, tên dãy ngay bên phải. Trả về { title, cats, series: [{ mau, v, name }] }. */
 const docCot = (svg) => {
   daDoc.add(svg);
@@ -184,7 +188,7 @@ const docCot = (svg) => {
   const bars = R.filter((r) => close(num(r, "y") + num(r, "height"), T.Y1, 0.02)), leg = R.filter((r) => num(r, "width") === 12 && num(r, "height") === 12);
   assert.equal(bars.length + leg.length, R.length, "biểu đồ cột: mỗi rect là một cột hay một ô chú giải");
   const maus = [...new Set(bars.map((b) => b.fill))];
-  assert.ok(maus.length && maus.every((m, i) => m === ["acc", "sun"][i]), "cột tô acc (dãy 1), sun (dãy 2)");
+  assert.ok(maus.length && [["acc", "sun"], ["sun-soft", "acc-soft"]].some((bo) => maus.every((m, i) => m === bo[i])), "cột tô acc, sun hay sun-soft, acc-soft (dãy 1, dãy 2)");
   const g = (T.X1 - T.X0) / catT.length;
   catT.forEach((t, i) => assert.ok(close(+t.x, T.X0 + g * (i + 0.5), 0.02), "tên nhóm ở giữa ô của nhóm: " + t.t));
   const series = maus.map((m) => {
@@ -329,6 +333,32 @@ const docKichThuoc = (svg, opt = {}) => {
   if (!opt.nhieuNet) assert.equal(mong.filter((l) => !dung.has(l)).length, 0, "không có nét mảnh tô ink thừa");
   daDoc.add(svg);
   return { kt, mm, dung };
+};
+
+/* Thang đo của thước cặp 0,1 mm (Công nghệ 8, tr. 45–46; hình tự vẽ): hai dải chữ nhật áp nhau, dải trên (surface) là thước chính, dải dưới (sun-soft) là
+   du xích. Thước chính: vạch từng mm, số nguyên tăng dần ở giữa ngay trên vạch, vạch chạm mép dưới dải trên. Du xích: 11 vạch đánh số 0–10 ở giữa ngay
+   dưới vạch, vạch chạm mép trên dải dưới, hai vạch liền nhau cách 0,9 mm. Đúng một vạch du xích (trừ vạch 0, 10) thẳng hàng với một vạch thước chính.
+   Trả về { nguyen, k, chinh, kt }: số ở vạch thước chính ngay bên trái vạch 0, số của vạch du xích thẳng hàng và của vạch thước chính nó gặp, kích thước. */
+const docThuocCap = (svg) => {
+  daDoc.add(svg);
+  const R = tags(svg, "rect"), L = tags(svg, "line"), TX = texts(svg), K = khung(svg);
+  assert.ok(K.w <= 320 && R.length === 2 && R[0].fill === "surface" && R[1].fill === "sun-soft", "thước cặp: hai dải, thước chính ở trên, du xích ở dưới");
+  const Y = num(R[1], "y"); assert.equal(num(R[0], "y") + num(R[0], "height"), Y, "hai dải áp vào nhau");
+  TX.forEach(coChu); trongKhung(svg, TX); chongChu(TX);
+  const vach = (tren) => L.filter((l) => (tren ? num(l, "y2") === Y : num(l, "y1") === Y)).map((l) => {
+    assert.equal(num(l, "x1"), num(l, "x2"), "vạch thẳng đứng");
+    const t = TX.filter((t) => t["text-anchor"] === "middle" && close(+t.x, num(l, "x1"), 0.01) && (tren ? +t.y < num(l, "y1") : +t.y > num(l, "y2"))); assert.ok(t.length === 1 && /^\d+$/.test(t[0].t), "mỗi vạch một số");
+    return { x: num(l, "x1"), v: +t[0].t }; }).sort((a, b) => a.x - b.x);
+  const C = vach(true), D = vach(false), u = C[1].x - C[0].x;
+  assert.equal(C.length + D.length, L.length, "không có vạch thừa");
+  C.forEach((c, i) => i && assert.ok(c.v === C[i - 1].v + 1 && close(c.x - C[i - 1].x, u, 0.02), "thước chính: vạch từng mm cách đều"));
+  assert.deepEqual(D.map((d) => d.v), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "du xích: vạch 0–10");
+  D.forEach((d, i) => i && assert.ok(close(d.x - D[i - 1].x, 0.9 * u, 0.02), "du xích: mỗi khoảng 0,9 mm"));
+  const trai = C.filter((c) => c.x <= D[0].x + 0.01), nguyen = trai[trai.length - 1], gap = D.flatMap((d) => C.filter((c) => close(c.x, d.x, 0.05)).map((c) => ({ k: d.v, chinh: c.v })));
+  assert.ok(nguyen && gap.length === 1 && gap[0].k > 0 && gap[0].k < 10, "đúng một vạch du xích thẳng hàng với một vạch thước chính");
+  D.filter((d) => d.v !== gap[0].k).forEach((d) => C.forEach((c) => assert.ok(Math.abs(c.x - d.x) >= 2, "vạch không thẳng hàng phải lệch thấy được: vạch " + d.v)));
+  const kt = nguyen.v + gap[0].k / 10; assert.ok(close((D[0].x - C[0].x) / u + C[0].v, kt, 0.01), "vạch 0 của du xích đặt đúng chỗ của kích thước");
+  return { nguyen: nguyen.v, k: gap[0].k, chinh: gap[0].chinh, kt };
 };
 
 /* Kí hiệu cửa đi đơn một cánh (Công nghệ 8, tr. 29): tường là hai đoạn nét đậm (stroke-width 4) cùng nằm ngang, giữa có chỗ hở; cánh cửa là đoạn thẳng
@@ -555,6 +585,16 @@ const KHOI = (v) => (v.dung.bao === "tam giác" && v.bang.bao === "vuông" && v.
 const TEN_HC = { dung: "hình chiếu đứng", bang: "hình chiếu bằng", canh: "hình chiếu cạnh" };
 const hoaDau = (s) => s[0].toUpperCase() + s.slice(1);
 
+// Công nghệ 8, tr. 47–48 (Hình 8.7): bộ phận của cưa tay; tay thuận nắm cán cưa
+const CUA_TAY = { "Khung": "Chỗ để cài lưỡi cưa vào", "Vít điều chỉnh": "Làm lưỡi cưa căng hay chùng", "Cán": "Chỗ tay thuận nắm khi cưa" };
+// Công nghệ 8, tr. 52: một số nghề của lĩnh vực cơ khí (việc làm viết theo nghĩa của tên nghề)
+const VIEC_NGHE = { "Thợ hàn": "Nối các thanh sắt thành khung cửa", "Kĩ sư luyện kim": "Nghiên cứu để có loại thép bền hơn", "Thợ luyện kim loại": "Trông coi lò nấu chảy quặng sắt" };
+// Công nghệ 8, tr. 46–50, 56: vạch dấu, cắt thô bằng cưa, dũa đến kích thước, kiểm tra
+const LAM_CHI_TIET = ["Kẻ hình chữ nhật cần lấy lên tấm thép", "Cố định tấm thép, cưa dọc phía ngoài đường kẻ", "Dũa mép vừa cưa đến sát đường kẻ", "Đo lần cuối, so với kích thước trên bản vẽ"];
+// Công nghệ 8, tr. 53–54: yêu cầu đối với người làm nghề cơ khí
+const YEU_CAU_NGHE = { "Kiến thức học ở trường nghề đủ dùng cho cả đời đi làm.": false, "Cần phản ứng nhanh khi máy gặp sự cố.": true, "Kĩ sư cơ khí cần biết dùng phần mềm để thiết kế, mô phỏng máy.": true,
+  "Thợ lắp máy làm theo lời dặn, còn đọc bản vẽ là việc của kĩ sư.": false };
+
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans, o[0], a, o hoặc r theo l). */
 const lc = (q, f) => { const m = q.o.filter(f); assert.equal(m.length, 1, "đúng một lựa chọn khớp: " + q.q.slice(0, 50)); return m[0]; };
@@ -675,7 +715,30 @@ const CHECKS = [
     return Math.round((s("Phòng khách") - s("Phòng ngủ 1")) * 1e6) / 1e6; } },
   { id: C.de2, has: "Tỉ số truyền của bộ truyền này bằng bao nhiêu", right: (q) => { const g = docTruyen(q.svg); assert.equal(g.kieu, "răng");
     const [dan, bi] = ["Bánh dẫn", "Bánh bị dẫn"].map((t) => g.banh.find((b) => b.ten === t));
-    assert.ok(q.q.includes("i = n1 : n2"), "đề bài ghi công thức của sách"); return bi.Z / dan.Z; } } // i = n1/n2 = Z2/Z1 (Công nghệ 8, tr. 39, công thức 7.2)
+    assert.ok(q.q.includes("i = n1 : n2"), "đề bài ghi công thức của sách"); return bi.Z / dan.Z; } }, // i = n1/n2 = Z2/Z1 (Công nghệ 8, tr. 39, công thức 7.2)
+  // câu riêng
+  { id: T.pool, has: "Nhãn dữ liệu của một biểu đồ hình quạt tròn đang hiện", right: (q) => { // Tin học 8, tr. 34: đánh dấu Percentage để nhãn có tỉ lệ phần trăm
+    const so = q.q.match(/đang hiện (\d+), (\d+), (\d+)\./).slice(1).map(Number), pt = q.q.match(/nhãn hiện thêm (\d+)%, (\d+)%, (\d+)%/).slice(1).map(Number), tong = so.reduce((a, v) => a + v, 0);
+    assert.deepEqual(so.map((v) => (v * 100) / tong), pt, "tỉ lệ phần trăm khớp số liệu"); assert.ok(q.x.includes(`cộng lại là ${tong}`) && q.x.includes(`${so[0]} bằng ${pt[0]}% của ${tong}`), "lời giải tính đúng");
+    return "Percentage"; } },
+  { id: T.pool, has: "Tháng nào lớp 8B thu gom được nhiều hơn lớp 8A", right: (q) => { const b = docCot(q.svg), v = (t) => b.series.find((x) => x.name === t).v, A = v("Lớp 8A"), B2 = v("Lớp 8B");
+    const i = b.cats.map((_, k) => k).filter((k) => B2[k] > A[k]); assert.equal(i.length, 1, "chỉ một tháng lớp 8B nhiều hơn"); assert.deepEqual(q.o.slice().sort(), b.cats.slice().sort(), "lựa chọn là các tháng ở biểu đồ");
+    assert.ok(q.x.includes(`${B2[i[0]]} vỏ hộp so với ${A[i[0]]} vỏ hộp`), "lời giải đọc đúng hai cột"); return b.cats[i[0]]; } },
+  { id: C.pool, has: "Nối mỗi bộ phận của cưa tay", right: (q) => q.l.map((l) => { assert.ok(CUA_TAY[l], "bảng cưa tay có " + l); return CUA_TAY[l]; }) },
+  { id: C.pool, has: "Hãy xếp đúng thứ tự các việc chú làm", right: () => LAM_CHI_TIET },
+  { id: C.pool, has: "phóng to thang đo của một thước cặp", right: (q) => { const d = docThuocCap(q.svg), le = String(d.k / 10).replace(".", ",");
+    assert.ok(q.unit === "mm" && /nhân với 0,1 mm/.test(q.q), "đề ghi cách đọc phần lẻ");
+    assert.ok(q.x.includes(`bên phải vạch ${d.nguyen} của thước chính`) && q.x.includes(`Vạch ${d.k} của du xích thẳng hàng với vạch ${d.chinh} của thước chính`) && q.x.includes(`${d.k} × 0,1 = ${le} (mm)`) && q.x.includes(`${d.nguyen} + ${le} = `), "lời giải đọc đúng hai thang");
+    return d.kt; } },
+  { id: C.pool, has: "Nối mỗi nghề với công việc", right: (q) => q.l.map((l) => { assert.ok(VIEC_NGHE[l], "bảng nghề có " + l); return VIEC_NGHE[l]; }) },
+  { id: C.pool, has: "yêu cầu đối với người làm nghề cơ khí", right: (q) => q.o.map((o) => { assert.ok(o in YEU_CAU_NGHE, "bảng yêu cầu nghề có ý: " + o); return YEU_CAU_NGHE[o]; }) }
+];
+// câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu
+const DAP_AN = [
+  ["cần tới lệnh Filter", /đăng kí cờ vua$/], ["điểm không còn khớp với tên", /^Số ở cột B đổi chỗ/], // Tin học 8, tr. 28–31
+  ["Đục dùng để gia công kim loại", /độ cứng cao$/], ["dựng một tấm lưới", /mảnh kim loại văng/], ["bôi một lớp phấn màu", /đường vạch hiện rõ/], // Công nghệ 8, tr. 46, 48, 49
+  ["thợ máy trên tàu cá đều làm nghề cơ khí", /^Làm ra hoặc sửa đồ kim loại, máy móc$/], ["chuyên giúp kĩ sư lắp mẫu máy", /^Kĩ thuật viên kĩ thuật cơ khí$/], ["ghi đúng những nơi người làm nghề cơ khí thường làm việc", /^Nhà máy, công trường, tiệm sửa xe$/], // tr. 52, 53
+  ["thường do kĩ sư cơ khí thiết kế", /^Cần trục/], ["Muốn biết KHẢ NĂNG của mình", /tự lắp lại được/], ["Trước khi làm hàng loạt một chi tiết máy", /quy trình công nghệ$/] // tr. 53, 54
 ];
 let n = 0, nCt = 0; // số câu đã tính lại hoặc đọc lại hình; số công thức trong câu Tin học đã đọc
 const checked = new Set();
@@ -691,6 +754,11 @@ CHECKS.forEach((c) => {
   if (q.type === "num") { const w = String(Math.round(want * 1e6) / 1e6).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " "); assert.ok(coCum(q.x, w), at + ": lời giải ghi kết quả " + w); }
   checked.add(q); n++;
 });
+DAP_AN.forEach(([has, re]) => { const m = mine.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng, có ${m.length}`);
+  assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu trắc nghiệm chưa có ở CHECKS: " + has); assert.deepEqual(m[0].o.filter((o) => re.test(o)), [m[0].o[0]], "đáp án đúng theo bảng DAP_AN: " + has); checked.add(m[0]); });
+assert.deepEqual(mine.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu riêng nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+// lời giải câu đúng/sai 4 ý của câu riêng nói từng ý đúng hay sai (“a) Sai: …”)
+mine.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(q.x.includes(`${"abcd"[i]}) ${a ? "Đúng" : "Sai"}:`), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”`)));
 // câu trả lời bằng số, câu có hình, câu sắp xếp, câu nối nào cũng phải được tính lại ở trên; hình nào cũng được đọc lại
 kho.filter((q) => q.type === "num" || q.svg || q.type === "order" || q.type === "match").forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg) || (GHEP.has(q.svg) && GHEP.get(q.svg).every((p) => daDoc.has(p))), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
@@ -762,8 +830,25 @@ const CHU_DE = {
     "Gia công cơ khí bằng tay", "Ngành nghề trong lĩnh vực cơ khí"]
 };
 const BANG_TINH = CHU_DE[T.m].slice(3), CHUONG_I = CHU_DE[C.m].slice(0, 5);
+// câu riêng Phiên BS6-9-hk1-tin-congnghe thêm (môn → chủ đề|mức → số câu), chỉ ở ô có rút câu
+const THEM = {
+  [T.m]: { "Sắp xếp và lọc dữ liệu|1": 1, "Sắp xếp và lọc dữ liệu|2": 1, "Trình bày dữ liệu bằng biểu đồ|1": 1, "Trình bày dữ liệu bằng biểu đồ|2": 1 },
+  [C.m]: { "Gia công cơ khí bằng tay|1": 3, "Gia công cơ khí bằng tay|2": 3, "Ngành nghề trong lĩnh vực cơ khí|1": 8 }
+};
 MON.forEach((s) => {
   const p = bank(s.pool), M = p.pool.matrix, cells = Object.values(M), K = s.kho, N = p.n, de = s.from.map((id) => bank(id).questions);
+  { // câu riêng đúng ô ở THEM, ở ô có rút câu, theo thứ tự bài; chủ đề thêm từ 4 câu có ít nhất hai dạng; chủ đề nào cũng từ 10 câu cho đề “Ôn chủ đề”
+    const d = {}; s.mine.forEach((q) => { const k = q.topic + "|" + q.lv; d[k] = (d[k] || 0) + 1; assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, "câu riêng ở ô không rút câu nào: " + k); });
+    assert.deepEqual(d, THEM[s.m], s.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM");
+    assert.deepEqual([...new Set(s.mine.map((q) => q.topic))], CHU_DE[s.m].filter((t) => s.mine.some((q) => q.topic === t)), s.pool + ": câu riêng theo thứ tự bài");
+    Object.keys(M).forEach((t) => {
+      const rieng = s.mine.filter((q) => q.topic === t); assert.ok(rieng.length < 4 || new Set(rieng.map((q) => q.type)).size >= 2, `câu riêng của chủ đề “${t}” có ít nhất hai dạng`);
+      const k = new Set(BANKS.filter((b2) => b2.file === s.file).flatMap((b2) => b2.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))).size;
+      assert.ok(k >= 10, `chủ đề “${t}” có ${k} câu chấm tự động, cần từ 10 câu cho đề “Ôn chủ đề”`);
+    });
+    const mc2 = s.mine.filter((q) => q.type === "mc"), hon2 = (f) => mc2.filter((q) => q.o.slice(1).every((o) => f([...q.o[0]].length, [...o].length))).length;
+    assert.ok(hon2((a, x) => a > x) * 3 <= mc2.length && hon2((a, x) => a < x) * 3 <= mc2.length, s.pool + ": câu riêng, đáp án đúng dài nhất hay ngắn nhất ở quá một phần ba số câu nhiều lựa chọn");
+  }
   assert.deepEqual(Object.keys(M), CHU_DE[s.m], s.pool + ": chủ đề của ma trận theo thứ tự bài");
   assert.ok(K.every((q) => [1, 2, 3].includes(q.lv)), s.pool + ": câu nào trong kho cũng cần lv");
   assert.ok(cells.every(Array.isArray), s.pool + ": ma trận ghi theo [Biết, Hiểu, Vận dụng]");
@@ -818,6 +903,11 @@ MON.forEach((s) => {
       assert.ok(d.questions.every((q) => q.src !== lam), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
     }
   });
+  // đã làm hết cả hai đề: ô nào có câu riêng thì rút câu riêng trước
+  for (let k = 0; k < 30; k++) {
+    const d = Quiz.draw(p, (q) => (s.from.includes(q.src) ? { done: 1, wrong: 0 } : null));
+    Object.entries(M).forEach(([t, v]) => v.forEach((c, i) => assert.equal(d.questions.filter((q) => q.topic === t && q.lv === i + 1 && q.src === s.pool).length, Math.min(c, dem(s.mine, t, i + 1)), `${s.pool}: đã làm hết hai đề thì ô (${t}, mức ${i + 1}) rút câu riêng trước`)));
+  }
 });
 
 /* ---------- đề bài không trùng câu nào khác trong file (Rút ra N8), so sau khi bỏ dấu câu, khoảng trắng ---------- */
@@ -850,12 +940,13 @@ const doLo = (qs, tenCau, cungLuc) => {
   return { lo, chuLo };
 };
 const ten = new Map();
-MON.forEach((s) => s.from.forEach((id) => s.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/8-ck1-/, "-") + "#" + (i + 1)))));
+MON.forEach((s) => s.from.concat(s.pool).forEach((id) => s.kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/8-ck1-/, "-") + "#" + (i + 1)))));
 const loAll = [], chuAll = [];
 MON.forEach((s) => { const r = doLo(s.kho, (q) => ten.get(q), () => true); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
-// đã xem (Phiên N8-ck1-tin-congnghe): chữ chung, câu kia không cho biết điều câu này hỏi
-const DA_XEM = [];
+// đã xem: chữ chung, câu kia không cho biết điều câu này hỏi. Câu đọc thang đo (câu riêng) chỉ gọi tên thước cặp, không nói thước đo được đường kính lỗ, độ
+// sâu lỗ hay chính xác hơn thước khác, là điều câu của Đề 2 hỏi. “Tháng 11” ở câu của Đề 1 là tên một dòng trong bảng tiền điện, không nói tới vỏ hộp sữa.
+const DA_XEM = ["tin-de1#15 → tin-ngau-nhien#4: Tháng 11", "congnghe-ngau-nhien#6 → congnghe-de2#23: Thước cặp"];
 assert.deepEqual(chuAll.filter((s) => !DA_XEM.includes(s)), [], "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 1 845”, cả hai vế một cặp nối, hai ô sắp xếp liền nhau, lựa chọn đúng, chữ trong hình
@@ -899,6 +990,20 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   assert.equal(tinh("=B2*$B$1", { B2: 3, B1: 5 }), 15, "địa chỉ tuyệt đối đọc như ô thường");
   assert.equal(chep("=B2*$B$1", 3, 0), "=B5*$B$1", "sao chép: địa chỉ tuyệt đối giữ nguyên");
   assert.equal(chep("=$B2+C$1", 2, 1), "=$B4+D$1", "sao chép: phần có $ giữ nguyên, phần còn lại dời");
+  // câu riêng: cài lỗi vào hình, đáp án thì phép tính lại phải báo
+  const cap = tim("phóng to thang đo của một thước cặp").svg, doiCho = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; };
+  assert.throws(() => docThuocCap(cap.replace(/(<rect [^>]*fill="sun-soft"[^>]*\/>)(<line [^>]*\/>)/, "$1")), /du xích|mỗi vạch/, "bộ đọc thước cặp bắt thiếu vạch du xích");
+  assert.throws(() => docThuocCap(cap.replace(">29<", ">30<")), /từng mm/, "bộ đọc thước cặp bắt số ghi sai");
+  const thu = (has, doi) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, doi(q));
+    const so = (x) => { const w = c.right(x), g = x.type === "num" ? x.ans : x.type === "tf4" ? x.a : x.type === "order" ? x.o : x.type === "match" ? x.r.slice(0, x.l.length) : x.o[0]; assert.deepEqual([].concat(g), [].concat(w)); };
+    so(q); assert.throws(() => so(m), undefined, "tự thử không báo: " + has); }; // câu chưa sửa thì khớp, sửa rồi thì phải báo
+  thu("Tháng nào lớp 8B thu gom được nhiều hơn lớp 8A", (q) => ({ o: doiCho(q.o, 0, 3) }));
+  thu("Tháng nào lớp 8B thu gom được nhiều hơn lớp 8A", (q) => ({ svg: q.svg.replace(">Lớp 8A<", ">#<").replace(">Lớp 8B<", ">Lớp 8A<").replace(">#<", ">Lớp 8B<") })); // đổi hai tên ở chú giải
+  thu("Nối mỗi bộ phận của cưa tay", (q) => ({ r: doiCho(q.r, 0, 1) }));
+  thu("Hãy xếp đúng thứ tự các việc chú làm", (q) => ({ o: doiCho(q.o, 1, 2) }));
+  thu("phóng to thang đo của một thước cặp", () => ({ ans: 29.6 })); // đọc nhầm số ở vạch thẳng hàng
+  thu("Nối mỗi nghề với công việc", (q) => ({ r: doiCho(q.r, 1, 2) }));
+  thu("yêu cầu đối với người làm nghề cơ khí", (q) => ({ a: q.a.map((a) => !a) }));
   daDoc.clear();
 }
 
@@ -936,7 +1041,7 @@ const soVoi = (ds, k) => {
   kho.forEach((q) => truong(q).forEach((s) => chuoi(s, k).forEach((c) => { if (!cua.has(c)) cua.set(c, new Set()); cua.get(c).add(ten.get(q)); })));
   const bao = new Map();
   ds.forEach(([id, s]) => { const w = tuCua(s); for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k).join(" "); if (cua.has(c)) { if (!bao.has(c)) bao.set(c, new Set()); bao.get(c).add(id); } } });
-  return [...bao].flatMap(([c, ids]) => [...cua.get(c)].map((q) => `${q} ~ ${[...ids].join(", ")}: ${c}`));
+  return [...bao].filter(([c]) => /[a-z]/.test(c)).flatMap(([c, ids]) => [...cua.get(c)].map((q) => `${q} ~ ${[...ids].join(", ")}: ${c}`)); // dãy chỉ có số (số ghi trên thước, trục) không tính
 };
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
@@ -953,5 +1058,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + soVoi(ds, 5).join("\n"));
   assert.deepEqual(soVoi(ds, 8), [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n + " câu đã tính lại hoặc đọc lại hình (hai ngân hàng), " + nCt + " công thức trong câu Tin học đã đọc lại; kho " + kho.length + " câu, " + MON.map((s) => s.from.length + " đề cố định " + bank(s.pool).n + " câu").join(" và ") + ".");
+console.log(n + " câu đã tính lại hoặc đọc lại hình (hai ngân hàng), " + nCt + " công thức trong câu Tin học đã đọc lại; kho " + kho.length + " câu, " + MON.map((s) => s.from.length + " đề cố định " + bank(s.pool).n + " câu và " + s.mine.length + " câu riêng").join("; ") + "; " + DAP_AN.length + " câu trắc nghiệm so với bảng đáp án.");
 console.log("MATH OK");

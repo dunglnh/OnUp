@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- Tin học 6 · Kiểm tra cuối học kì I (Kết nối tri thức) ----------
      Phạm vi học kì I ghi ở note. Câu tự soạn. Mức độ lv của đề 1 ghi ở Phiên N6 (câu, chủ đề giữ nguyên). Hai đề là kho của đề
-     ngẫu nhiên "tin6-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận ở data/banks/index.js). Câu ở hai ô
+     ngẫu nhiên "tin6-ck1-ngau-nhien" (cùng 14 câu riêng ghi ngay sau Đề 2; ma trận ở data/banks/index.js). Câu ở hai ô
      khác nhau của ma trận có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời giải không ghi sẵn đáp án của câu khác.
      Cách xếp mức (cả hai đề): nêu khái niệm, tên phần mềm, thiết bị, đơn vị, chức năng là Biết; phân biệt các khái niệm gần nhau
      (thông tin – vật mang tin, thiết bị đầu cuối – thiết bị kết nối), so sánh dung lượng, giải thích, đánh giá một nhận định là
@@ -71,6 +71,60 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "An toàn thông tin trên Internet", type: "mc", q: "Dùng lời lẽ xúc phạm, đe dọa hoặc chế giễu người khác trên mạng được gọi là:", o: ["Bắt nạt trên mạng", "Trò chuyện trực tuyến", "Tìm kiếm thông tin", "Chia sẻ dữ liệu"], x: "Xúc phạm, đe dọa, chế giễu người khác qua mạng là bắt nạt trên mạng, có thể làm người bị bắt nạt rất buồn, sợ hãi.", lv: 1 },
       { topic: "An toàn thông tin trên Internet", type: "mc", q: "Vì sao cần cài phần mềm diệt virus và thường xuyên cập nhật phần mềm đó?", o: ["Để phát hiện, ngăn chặn cả những virus mới", "Để máy tính không cần kết nối Internet nữa", "Để máy tính tự soạn văn bản thay mình", "Để màn hình máy tính sáng hơn"], x: "Virus mới xuất hiện thường xuyên. Phần mềm diệt virus được cập nhật mới nhận ra được virus mới và bảo vệ dữ liệu trong máy.", lv: 2 },
       { topic: "An toàn thông tin trên Internet", type: "tf4", q: "Lan nhận được tin nhắn: “Chúc mừng bạn trúng thưởng một chiếc điện thoại! Hãy nháy vào đường link và nhập mật khẩu tài khoản để nhận quà.” Mỗi việc làm sau đúng hay sai?", o: ["Nháy ngay vào đường link để nhận quà.", "Không nhập mật khẩu, không gửi thông tin cá nhân.", "Báo cho bố mẹ hoặc thầy cô biết.", "Chuyển tin nhắn cho các bạn cùng lớp để các bạn cũng nhận quà."], a: [false, true, true, false], x: "Đây là tin nhắn lừa đảo để lấy mật khẩu, thông tin cá nhân. a), d) Sai: nháy vào link hay chuyển tiếp tin nhắn đều có thể làm bạn và các bạn khác bị lừa. b), c) Đúng.", lv: 3 }
+    ]
+  },
+  /* Câu riêng của đề ngẫu nhiên (Phiên BS6-9-hk1-tin-congnghe): thêm vào các chủ đề ít câu để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”;
+     ô (chủ đề, mức) của từng câu và phép tính lại đáp án ở tests/lsdl-tin6-ck1.js (THEM). */
+  "tin6-ck1-ngau-nhien": {
+    note: "Tin học 6, Bài 1–9. Có trường dạy Bài 9 ở học kì II: xem đề cương của trường.",
+    questions: [
+      { topic: "Mạng thông tin toàn cầu", type: "mc", q: "Chữ “web” trong World Wide Web vốn có nghĩa là mạng nhện. Các trang web giống một mạng nhện ở điểm nào?",
+        o: ["Trang này có đường nối sang trang kia", "Có một nơi ở giữa quản lí tất cả", "Trang nào cũng trình bày như nhau", "Phải xem lần lượt từ trang đầu tiên"],
+        x: "Từ một trang, nháy vào liên kết là sang trang khác, rồi từ đó lại đi tiếp, như đi theo các sợi tơ. Các trang web do nhiều người, nhiều cơ quan làm ra, mỗi nơi trình bày một kiểu, muốn xem trang nào trước cũng được.", lv: 1 },
+      { topic: "Mạng thông tin toàn cầu", type: "match", q: "Nối mỗi việc Bảo muốn làm khi xem web với nút cần nháy trên trình duyệt.",
+        l: ["Đang ở trang thứ hai, muốn xem lại trang thứ nhất", "Vừa lùi về trang thứ nhất, muốn sang lại trang thứ hai", "Muốn tuần sau mở lại trang này mà không phải nhớ địa chỉ"],
+        r: ["Mũi tên chỉ sang trái", "Mũi tên chỉ sang phải", "Ngôi sao", "Dấu gạch ngang ở góc trên cửa sổ"],
+        x: "Mũi tên trái đưa về trang xem trước. Đã lùi rồi thì mũi tên phải đưa sang lại trang xem sau. Ngôi sao là nút đánh dấu trang: địa chỉ được cất lại, lần sau mở nhanh. Dấu gạch ngang chỉ thu cửa sổ xuống cuối màn hình.", lv: 1 },
+      { topic: "Mạng thông tin toàn cầu", type: "tf4", q: "Mỗi ý sau về trang web và trình duyệt đúng hay sai?",
+        o: ["Mỗi trang web có một địa chỉ riêng trên Internet.", "Internet và World Wide Web là hai tên gọi của cùng một thứ.", "Muốn dùng trình duyệt khác thì phải gỡ trình duyệt đang có.", "Cách dùng các trình duyệt khá giống nhau."],
+        a: [true, false, false, true],
+        x: "a) Đúng: nhờ địa chỉ đó, trình duyệt mở đúng trang cần xem. b) Sai: World Wide Web chỉ là một dịch vụ chạy trên Internet, cũng như thư điện tử. c) Sai: cài được nhiều trình duyệt trên cùng một máy, thích dùng cái nào thì chọn cái đó. d) Đúng: quen dùng một trình duyệt thì sang trình duyệt khác cũng dùng được ngay.", lv: 1 },
+      { topic: "Mạng thông tin toàn cầu", type: "mc", q: "Website của nhà hát Múa rối Lúa Vàng có địa chỉ muaroiluavang.vn. Hân đã mở bốn trang có địa chỉ dưới đây. Trang nào KHÔNG thuộc website của nhà hát?",
+        o: ["goccuabe.vn/muaroiluavang", "muaroiluavang.vn/lich-dien", "muaroiluavang.vn/gia-ve", "muaroiluavang.vn/lien-he"],
+        x: "Các trang của nhà hát có địa chỉ mở đầu bằng muaroiluavang.vn. Trang goccuabe.vn/muaroiluavang mở đầu bằng goccuabe.vn nên thuộc website khác, dù phía sau có chữ “muaroiluavang”.", lv: 3 },
+      { topic: "Mạng thông tin toàn cầu", type: "mc", q: "Lớp của Vy muốn chọn một ngày đi cắm trại không mưa và không nóng quá 33 °C. Dựa vào trang web ở hình, lớp nên chọn ngày nào?",
+        svg: "<svg viewBox=\"0 0 300 219\" width=\"300\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"217\" rx=\"6\" fill=\"surface\" stroke=\"none\"/><rect x=\"1\" y=\"1\" width=\"298\" height=\"34\" rx=\"6\" fill=\"bg\" stroke=\"none\"/><rect x=\"12\" y=\"7\" width=\"276\" height=\"22\" rx=\"11\" fill=\"surface\" stroke=\"line\" stroke-width=\"1\"/><text x=\"24\" y=\"22.5\" font-size=\"13\" fill=\"muted\">thoitiet-suoimay.vn</text><text x=\"150\" y=\"57\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">Dự báo thời tiết xã Suối Mây</text><line x1=\"10\" y1=\"72\" x2=\"290\" y2=\"72\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"10\" y1=\"99\" x2=\"290\" y2=\"99\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"10\" y1=\"126\" x2=\"290\" y2=\"126\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"10\" y1=\"153\" x2=\"290\" y2=\"153\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"10\" y1=\"180\" x2=\"290\" y2=\"180\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"10\" y1=\"207\" x2=\"290\" y2=\"207\" stroke=\"line\" stroke-width=\"1\"/><text x=\"16\" y=\"90\" font-size=\"13\" font-weight=\"700\">Ngày</text><text x=\"100\" y=\"90\" font-size=\"13\" font-weight=\"700\">Trời</text><text x=\"184\" y=\"90\" font-size=\"13\" font-weight=\"700\">Nhiệt độ (°C)</text><text x=\"16\" y=\"117\" font-size=\"13\">Thứ Năm</text><text x=\"100\" y=\"117\" font-size=\"13\">Mưa rào</text><text x=\"184\" y=\"117\" font-size=\"13\">24 – 30</text><text x=\"16\" y=\"144\" font-size=\"13\">Thứ Sáu</text><text x=\"100\" y=\"144\" font-size=\"13\">Nắng gắt</text><text x=\"184\" y=\"144\" font-size=\"13\">28 – 37</text><text x=\"16\" y=\"171\" font-size=\"13\">Thứ Bảy</text><text x=\"100\" y=\"171\" font-size=\"13\">Nắng nhẹ</text><text x=\"184\" y=\"171\" font-size=\"13\">24 – 31</text><text x=\"16\" y=\"198\" font-size=\"13\">Chủ nhật</text><text x=\"100\" y=\"198\" font-size=\"13\">Mưa nhỏ</text><text x=\"184\" y=\"198\" font-size=\"13\">23 – 28</text><rect x=\"1\" y=\"1\" width=\"298\" height=\"217\" rx=\"6\" fill=\"none\" stroke=\"ink\" stroke-width=\"1\"/></svg>",
+        o: ["Thứ Bảy", "Thứ Năm", "Thứ Sáu", "Chủ nhật"],
+        x: "Thứ Năm và Chủ nhật có mưa. Thứ Sáu không mưa nhưng nóng tới 37 °C. Chỉ thứ Bảy vừa không mưa vừa không nóng quá 33 °C (cao nhất 31 °C).", lv: 3 },
+      { topic: "Tìm kiếm thông tin trên Internet", type: "num", q: "Khi từ khoá đặt trong dấu ngoặc kép, máy tìm kiếm chỉ hiện những trang có đúng cụm từ đó. Có bốn trang web chứa các câu sau:\n(1) Hội thi thả diều sáo ở làng tôi.\n(2) Chợ phiên bán sáo trúc và diều giấy.\n(3) Cách làm diều sáo kêu to.\n(4) Ngồi nghe tiếng sáo, ngắm diều bay.\nGõ từ khoá “diều sáo”, có cả dấu ngoặc kép, thì bao nhiêu trang trong bốn trang này hiện ra?", ans: 2, unit: "trang",
+        x: "Cụm “diều sáo” phải có hai chữ đứng liền nhau, đúng thứ tự: chỉ trang (1) và trang (3) có. Trang (2), (4) có cả chữ “diều” và chữ “sáo” nhưng hai chữ ở hai chỗ. Vậy có 2 trang hiện ra.", lv: 3 },
+      { topic: "Tìm kiếm thông tin trên Internet", type: "match", q: "Trang tìm kiếm có các mục để lọc kết quả. Nối mỗi việc cần làm với mục nên chọn.",
+        l: ["Học nhảy sạp theo từng động tác", "Tìm mẫu cánh hoa sen để nhìn và tô màu", "Tìm xem trận bóng tối qua đội nào thắng"],
+        r: ["Video", "Hình ảnh", "Tin tức", "Bản đồ"],
+        x: "Cần xem người ta làm từng động tác thì chọn Video. Cần mẫu để nhìn mà tô thì chọn Hình ảnh. Chuyện vừa xảy ra thì chọn Tin tức. Bản đồ dùng khi tìm đường, tìm địa điểm.", lv: 3 },
+      { topic: "Tìm kiếm thông tin trên Internet", type: "mc", q: "Khánh cần đưa ảnh chim yến trên trang web vào bài làm. Khánh nháy nút phải chuột vào ảnh, chọn “Sao chép địa chỉ hình ảnh” rồi dán vào bài thì chỉ hiện một dòng chữ dài. Khánh nên làm thế nào?",
+        o: ["Chọn “Sao chép hình ảnh” rồi dán lại vào bài", "Dán lại rồi nhấn Enter cho hiện ảnh", "Chọn “Mở liên kết trong tab mới” rồi dán vào bài", "Phóng to ảnh trên trang web rồi chép lại địa chỉ"],
+        x: "“Sao chép địa chỉ hình ảnh” chỉ lấy dòng địa chỉ của ảnh nên dán ra chữ. Muốn dán ra ảnh thì phải sao chép chính bức ảnh. Cũng có thể dùng “Lưu hình ảnh thành…” để cất ảnh thành tệp rồi chèn vào bài.", lv: 3 },
+      { topic: "Tìm kiếm thông tin trên Internet", type: "tf4", q: "Dũng tìm trên mạng năm xây ngôi chùa cổ ở quê để viết báo tường. Mỗi ý sau đúng hay sai?",
+        o: ["Máy tìm kiếm đưa ra các liên kết, muốn đọc cả bài thì phải mở trang.", "Trang được xếp đầu danh sách vì ghi đúng năm xây chùa.", "Hai trang ghi hai năm khác nhau thì nên tìm đọc thêm trang khác.", "Đọc dòng tóm tắt dưới mỗi liên kết giúp đoán trang nào nên mở."],
+        a: [true, false, true, true],
+        x: "a) Đúng: máy chỉ đưa ra các liên kết kèm vài dòng tóm tắt, chưa phải cả bài viết. b) Sai: trang xếp đầu thường khớp với từ khoá nhất, còn thông tin trong đó vẫn có thể sai. c) Đúng: đọc thêm mới biết năm nào đáng tin hơn. d) Đúng: tóm tắt có tên chùa, nói chuyện xây chùa thì trang đó đáng mở hơn.", lv: 3 },
+      { topic: "Tìm kiếm thông tin trên Internet", type: "mc", q: "Gõ dấu trừ sát trước một chữ thì máy tìm kiếm bỏ những trang có chữ đó. Cường tìm ảnh quả táo để vẽ nhưng kết quả có rất nhiều ảnh Táo quân. Cường nên gõ từ khoá nào?",
+        o: ["quả táo -quân", "-quả táo quân", "quả -táo quân", "“quả táo quân”"],
+        x: "Cần bỏ những trang có chữ “quân” nên dấu trừ đứng sát trước chữ “quân”. Đặt trước “quả” hay “táo” thì lại mất chính những trang về quả táo. Dấu ngoặc kép thì ngược lại: chỉ hiện trang có đủ cụm “quả táo quân”.", lv: 3 },
+      { topic: "Tìm kiếm thông tin trên Internet", type: "mc", q: "Tháng 1 năm 2027, Nhung gõ “vườn thú mở cửa Tết” để tìm giờ mở cửa dịp Tết năm nay, nhưng toàn ra thông báo của các năm trước. Nhung nên làm gì?",
+        o: ["Thêm “2027” vào từ khoá rồi tìm lại", "Lấy luôn giờ mở cửa ghi ở thông báo năm trước", "Rút từ khoá còn mỗi chữ “Tết” rồi tìm lại", "Đặt từ khoá cũ trong dấu ngoặc kép rồi tìm lại"],
+        x: "Kết quả chưa đúng ý thì sửa từ khoá cho rõ hơn. Có thêm “2027”, thông báo của năm nay dễ hiện lên đầu. Giờ mở cửa năm trước có thể đã đổi; từ khoá chỉ còn chữ “Tết” thì ra vô số trang không liên quan; dấu ngoặc kép chỉ làm ít kết quả đi, thông báo năm cũ vẫn còn.", lv: 3 },
+      { topic: "Thư điện tử", type: "mc", q: "Cô giáo gửi cho Ngân một bức thư điện tử báo lịch tập văn nghệ. Ngân muốn gửi nguyên bức thư đó cho Tú. Ngân dùng chức năng nào?",
+        o: ["Chuyển tiếp", "Trả lời", "Lưu trữ", "Gắn dấu sao"],
+        x: "Chuyển tiếp là gửi y nguyên bức thư mình nhận được sang một địa chỉ khác. Trả lời là viết thư lại cho người đã gửi, ở đây là cô giáo. Lưu trữ, gắn dấu sao chỉ giúp mình cất và tìm lại thư.", lv: 1 },
+      { topic: "Thư điện tử", type: "match", q: "Nối mỗi chuyện xảy ra với ưu điểm hoặc nhược điểm của thư điện tử mà chuyện đó cho thấy.",
+        l: ["Thư từ Cà Mau tới Hà Nội chỉ sau vài giây", "Sáng nào cũng có cả chục quảng cáo không ai cần", "Nháy vào liên kết trong thư lạ, dữ liệu trong máy hỏng hết"],
+        r: ["Gửi và nhận rất nhanh", "Gây phiền vì có thư rác", "Có thể mang theo virus", "Phải mua tem mới gửi được"],
+        x: "Vài giây đã tới nơi là ưu điểm gửi, nhận nhanh. Quảng cáo không ai cần là thư rác. Thư lạ có thể mang theo virus làm hỏng dữ liệu, nên không mở. Thư gửi qua bưu điện mới cần tem.", lv: 2 },
+      { topic: "Thư điện tử", type: "mc", q: "Linh bị đau chân nên viết thư điện tử cho thầy phụ trách đội bóng. Linh nên đặt tiêu đề thư thế nào để thầy chỉ lướt qua danh sách thư cũng biết Linh cần gì?",
+        o: ["Xin nghỉ buổi tập chiều thứ Năm", "Em là Linh, học sinh lớp 6C", "Thư gửi thầy phụ trách đội bóng", "Việc rất gấp, thầy đọc ngay nhé"],
+        x: "Tiêu đề hiện ngay trong danh sách thư nên cần ghi ngắn gọn việc chính: xin nghỉ, buổi nào. Ba tiêu đề kia nói ai gửi, gửi cho ai hoặc giục đọc, chưa cho biết Linh cần gì.", lv: 3 }
     ]
   },
 
