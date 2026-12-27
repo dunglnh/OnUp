@@ -79,14 +79,14 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
     note: "Giáo dục công dân 6, Bài 1–6. Có trường chỉ kiểm tra đến Bài 5: xem đề cương của trường.",
     questions: [
       { topic: "Tự lập", type: "mc", q: "Tuấn muốn tự đi xe buýt sang nhà ông bà nhưng chưa quen đường. Cách làm nào vừa rèn được tính tự lập, vừa an toàn?",
-        o: ["Hỏi kĩ tuyến xe, đi thử với bố rồi mới tự đi", "Cứ lên xe đi luôn, lỡ có lạc đường thì tính sau", "Nằm nhà đợi hôm nào bố rảnh thì nhờ bố chở", "Nhờ một người lạ ở bến xe dẫn đi cho đỡ sợ"],
-        x: "Tuấn tìm hiểu trước, tập dần rồi tự làm được. Đợi bố chở là ỷ lại; còn đi khi chưa biết đường hay theo người lạ thì không phải tự lập mà là liều lĩnh.", lv: 3 },
+        o: ["Hỏi kĩ tuyến xe, đi thử cùng mẹ rồi đi một mình", "Cứ lên xe đi luôn, lỡ có lạc đường thì tính sau", "Nằm nhà đợi hôm nào mẹ rảnh thì nhờ mẹ chở", "Nhờ một người lạ ở bến xe dẫn đi cho đỡ sợ"],
+        x: "Biết rõ tuyến xe, quen đường rồi mới đi một mình thì Tuấn vừa tự lo được, vừa không sợ lạc. Đợi mẹ chở thì an toàn nhưng chưa rèn được tính tự lập; đi khi chưa biết đường hay theo người lạ là liều lĩnh.", lv: 3 },
       { topic: "Tự lập", type: "order", q: "Ngân muốn tự nấu được bữa cơm cho cả nhà. Ngân nên làm các việc dưới đây theo thứ tự nào?",
-        o: ["Xin mẹ chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời mẹ chỉ, có mẹ đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"],
+        o: ["Xin bố chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời bố chỉ, có bố đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"],
         x: "Học cách làm, tập khi có người kèm, tự làm, rồi rút kinh nghiệm: đi từng bước như vậy thì an toàn mà mau tiến bộ. Biết tự lo bữa ăn, Ngân sẽ không phải trông chờ vào người khác.", lv: 3 },
       { topic: "Tự nhận thức bản thân", type: "match", q: "Ba bạn dưới đây đều hiểu rõ mình. Nối mỗi bạn với việc bạn ấy nên làm.",
         l: ["Quỳnh biết mình hay quên việc được giao", "Bách biết mình dễ sao nhãng vì chiếc điện thoại", "Hà biết mình nói năng lưu loát, thích chỗ đông người"],
-        r: ["Ghi sổ tay, tối nào cũng mở ra xem", "Để máy ở phòng khác trong giờ học", "Nhận dẫn chương trình liên hoan của lớp", "Tránh mọi việc khó để khỏi bị chê"],
+        r: ["Ghi sổ tay, tối nào cũng mở ra xem", "Để máy ở phòng khác khi ngồi học bài", "Nhận dẫn chương trình liên hoan của lớp", "Tránh mọi việc khó để khỏi bị chê"],
         x: "Thấy chỗ yếu thì tìm cách sửa, thấy chỗ mạnh thì đem ra dùng: đó là ích lợi của việc hiểu mình. Cứ tránh việc khó thì chẳng bao giờ tiến bộ.", lv: 3 }
     ]
   },

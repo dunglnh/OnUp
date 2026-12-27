@@ -50,8 +50,8 @@ const lonNhat = (arr, f) => arr.reduce((a, b) => (f(b) > f(a) ? b : a));
 const theoBang = (B, tenBang) => (x) => { assert.ok(x in B, `bảng ${tenBang} có “${x}”`); return B[x]; };
 // tr. 9–10: các hình thức học lịch sử, lịch sử với mọi nghề; thứ tự ra đời của các loại đèn: đèn dầu có từ thời cổ, bóng sợi đốt năm 1879, đèn ống năm 1938, đèn LED chiếu sáng cuối thế kỉ XX
 const CACH_HOC = { "Tận mắt ngắm đồ vật thời xưa": "Đi thăm bảo tàng", "Nghe chính người trong cuộc thuật lại chuyện cũ": "Gặp gỡ các bác cựu chiến binh", "Xem hình ảnh sống động về một trận đánh": "Mở một bộ phim tài liệu" };
-const DEN = ["Đèn dầu có bấc", "Bóng đèn sợi đốt", "Đèn ống huỳnh quang", "Đèn LED"];
-const Y_KI_SU = { "Biết ô tô được cải tiến ra sao qua từng thời giúp Khánh nghĩ ra điều mới.": true, "Kĩ sư chỉ cần giỏi Toán, không cần biết gì thêm.": false, "Hiểu lịch sử nước mình giúp Khánh tự tin giới thiệu với bạn bè quốc tế.": true, "Môn Lịch sử chỉ có ích cho người làm ở bảo tàng.": false };
+const DEN = ["Đèn dầu", "Bóng đèn sợi đốt", "Đèn tuýp (ống huỳnh quang)", "Đèn LED"];
+const Y_KI_SU = { "Biết ô tô được cải tiến ra sao qua từng thời giúp Khánh nghĩ ra điều mới.": true, "Làm kĩ sư thì giỏi Toán là đủ, chuyện đời trước chẳng giúp được gì.": false, "Hiểu lịch sử nước mình thì Khánh tự tin giới thiệu đất nước với bạn bè quốc tế.": true, "Khánh không định làm ở bảo tàng nên bỏ qua môn Lịch sử cũng được.": false };
 // tr. 17: đặc điểm của Người tối cổ; việc nên làm khi gặp hiện vật (hiện vật giao cho nhà chuyên môn, không tự đào bới)
 const Y_TOI_CO = { "Đi lại chủ yếu bằng hai chân.": true, "Hai tay được rảnh để cầm nắm, mang vác khi đi lại.": true, "Hộp sọ và não nhỏ hơn.": false, "Trong não đã có phần điều khiển tiếng nói.": true };
 const Y_HIEN_VAT = { "Chụp ảnh và ghi lại chỗ nhặt được.": true, "Báo cho thầy cô hoặc bảo tàng để người có chuyên môn xem.": true, "Rủ các bạn đào bới quanh đó tìm thêm.": false, "Đem về mài lại cho đẹp rồi bán.": false };
@@ -81,7 +81,7 @@ const CHECKS = [
   { id: L.pool, has: "Khánh muốn làm kĩ sư ô tô", right: (q) => q.o.map(theoBang(Y_KI_SU, "Y_KI_SU")) },
   { id: L.pool, has: "Người tối cổ khác loài khỉ, loài vượn", right: (q) => q.o.map(theoBang(Y_TOI_CO, "Y_TOI_CO")) },
   { id: L.pool, has: "Duy vẽ trục thời gian", right: (q) => { const [, cm, trieu] = /cứ (\d+) cm ứng với (\d+) triệu năm/.exec(q.q).map(Number), van = +/khoảng (\d+) vạn năm trước/.exec(q.q)[1]; assert.ok(van === 15 && q.unit === "cm", "15 vạn năm như sách (tr. 17)");
-    const nam = van * 10000, kc = (nam / (trieu * 1000000)) * cm; assert.ok(q.x.includes(`${nam / 1000} 000 năm`) && q.x.includes(`${String(nam / 1000000).replace(".", ",")} × ${cm} = ${String(kc).replace(".", ",")} (cm)`), "lời giải tính đúng"); return kc; } }, // 1 vạn là 10 000
+    const nam = van * 10000, mot = (trieu * 1000000) / cm, kc = nam / mot, k = (x) => String(x).replace(/000$/, " 000"); assert.ok(q.x.includes(`1 000 000 : ${cm} = ${k(mot)} năm`) && q.x.includes(`${k(nam)} : ${k(mot)} = ${String(kc).replace(".", ",")} (cm)`), "lời giải tính đúng"); return kc; } }, // 1 vạn là 10 000
   { id: L.pool, has: "Hoà nhặt được một hòn đá có nhiều vết ghè", right: (q) => q.o.map(theoBang(Y_HIEN_VAT, "Y_HIEN_VAT")) },
   { id: L.pool, has: "Mỗi ý sau về cách sống trong công xã thị tộc", right: (q) => q.o.map(theoBang(Y_THI_TOC, "Y_THI_TOC")) },
   { id: L.pool, has: "Có công cụ bằng kim loại rồi", right: (q) => q.o.map(theoBang(Y_KIM_LOAI, "Y_KIM_LOAI")) },
@@ -98,11 +98,11 @@ const CHECKS = [
 ];
 // câu trắc nghiệm còn lại của câu thêm: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
-  ["Ngày 19 – 9 – 1954", /^Đền Hùng \(Phú Thọ\)$/], ["trong một dòng họ được gọi là gì", /^Gia phả$/], ["một đầu máy hơi nước cũ", /hiểu cách đi lại ngày trước$/], // tr. 10
-  ["khoảng 80 vạn năm tuổi", /^An Khê \(Gia Lai\)$/], ["một “cái nôi” của loài người", /^Đông Phi$/], ["Xem khỉ trong vườn thú", /^Không, con người hình thành qua hàng triệu năm/], // tr. 17, 19
+  ["Ngày 19 – 9 – 1954", /^Đền Hùng \(Phú Thọ\)$/], ["cụ tổ của dòng họ mình tên gì", /^Gia phả$/], ["một đầu máy hơi nước cũ", /hiểu cách đi lại thời xưa$/], // tr. 10
+  ["có từ khoảng 80 vạn năm trước", /^An Khê \(Gia Lai\)$/], ["một “cái nôi” của loài người", /^Đông Phi$/], ["Xem khỉ trong vườn thú", /^Không, vì người hình thành từ loài Vượn người/], // tr. 17, 19
   ["Mỗi bầy người nguyên thuỷ thường có", /^Vài ba chục người$/], ["Rìu đá mài lưỡi, đồ gốm", /^Di chỉ văn hoá Bắc Sơn$/], ["chỉ hợp với tủ thứ hai", /^Chiếc nồi bằng đất nung$/], ["nhờ lao động, con người thay đổi", /đôi bàn tay khéo léo dần$/],
   ["Khai quật một ngôi mộ thời công xã thị tộc", /^Họ tin rằng người chết vẫn có cuộc sống khác$/], // tr. 20–23
-  ["những cục đồng nóng chảy vón lại", /^Có vật liệu mới bền hơn/], ["Sắt được tìm ra muộn hơn đồng", /^Sắt cứng hơn/], ["một gia đình là gia đình phụ hệ", /họ của cha$/], ["vẫn giữ nhiều nếp sống chung của thị tộc xưa", /làm thuỷ lợi, chống ngoại xâm$/],
+  ["những cục đồng nóng chảy vón lại", /^Vì có vật liệu mới bền hơn/], ["Sắt được tìm ra muộn hơn đồng", /^Sắt cứng hơn/], ["người đàn ông dần trở thành người làm chủ", /^Họ gánh những việc nặng/], ["nhiều tập tục của thị tộc xưa vẫn được giữ lại", /làm thuỷ lợi, chống ngoại xâm$/],
   ["rời vùng trung du xuống sống ven các con sông", /^Đất phù sa màu mỡ/], ["hình thành những khu dân cư đông đúc", /quốc gia cổ đầu tiên ra đời$/] // tr. 24–27
 ];
 
@@ -248,10 +248,10 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   const tim = (has) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, has); return m[0]; }, khac = tim("Mỗi bầy người nguyên thuỷ thường có");
   const lo = (q, x) => { const r = doLo([q, Object.assign({}, khac, { x: khac.x + " " + x })], () => true, (p) => p.q.slice(0, 8)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
   assert.deepEqual(lo(tim("Duy vẽ trục thời gian"), "Không có số nào."), [], "câu không sửa thì không báo");
-  assert.deepEqual(lo(tim("Duy vẽ trục thời gian"), "Trên trục: 0,15 × 10 = 1,5 (cm)."), ["1.5"]);
+  assert.deepEqual(lo(tim("Duy vẽ trục thời gian"), "Trên trục: 150 000 : 100 000 = 1,5 (cm)."), ["1.5"]);
   assert.deepEqual(lo(tim("Có nhiều cách học lịch sử"), "Tận mắt ngắm đồ vật thời xưa thì đi thăm bảo tàng."), ["Tận mắt ngắm đồ vật thời xưa → Đi thăm bảo tàng"]);
   assert.deepEqual(lo(tim("Xếp các loại đèn"), DEN[2] + " rồi đến " + DEN[3] + "."), [DEN[2] + " | " + DEN[3]]);
-  assert.deepEqual(lo(tim("trong một dòng họ được gọi là gì"), "Con cháu ghi vào gia phả."), ["Gia phả"]);
+  assert.deepEqual(lo(tim("cụ tổ của dòng họ mình tên gì"), "Con cháu ghi vào gia phả."), ["Gia phả"]);
 }
 
 /* ---------- câu thêm theo THEM: không chép sách (so với chữ OCR ở ../OnUp-Book nếu có), không trùng câu của kho khác ----------

@@ -357,7 +357,7 @@ const DAP_AN = [
   ["chạy dọc theo chiều dài đất nước", /^Quốc lộ 1 và đường Hồ Chí Minh$/], ["trạm trung chuyển internet quốc gia", /^Hà Nội, Đà Nẵng, Thành phố Hồ Chí Minh$/],
   ["bác sĩ xem hình ảnh truyền về", /^Viễn thông$/], ["Giao thông đường sông của nước ta", /^Sông Hồng và sông Cửu Long$/], ["khác với nông nghiệp, công nghiệp ở điểm nào", /không phải là vật có thể cầm nắm được$/], // Địa lí Bài 10, tr. 152–156
   ["Mường Thanh và Mường Lò", /^Điện Biên và Lào Cai$/], ["giao đất, giao rừng cho từng hộ dân", /hưởng lợi từ rừng/], // Bài 12, tr. 162–163
-  ["Bố mẹ để hai anh em tự chia việc nhà", /^Quân nấu cơm, lau nhà; em gấp quần áo/], ["làm nhiệm vụ của Liên hợp quốc", /^Mong muốn góp sức/] // GDCD 9, tr. 20, 22, 26–28
+  ["Bố mẹ để hai anh em tự chia việc nhà", /^Quân nấu cơm, lau nhà; em gấp quần áo/], ["làm nhiệm vụ của Liên hợp quốc", /^Nước mình yên ổn thì càng nên giúp/] // GDCD 9, tr. 20, 22, 26–28
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu của các đề cố định, mỗi câu ghi src)

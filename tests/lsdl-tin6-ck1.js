@@ -159,16 +159,16 @@ const namGhi = (s) => { let m = /năm (\d+) TCN/.exec(s); if (m) return -m[1]; m
 const Y_TINH_KHON = { "Bàn tay nhỏ, các ngón cử động linh hoạt.": true, "Trán cao, mặt phẳng.": true, "Đi lom khom, hai tay gần chạm đất.": false, "Thân hình to lớn, nặng nề hơn chúng ta nhiều.": false };
 const DAU_TICH = { "Lưỡi rìu đá nhẵn bóng, sắc cạnh": "Đã biết mài công cụ", "Nhiều xương, răng của gia súc": "Đã nuôi con vật quanh nơi ở", "Hạt của các loại rau, đậu": "Đã bắt đầu biết gieo trồng", "Mảnh nồi bằng đất nung ám khói": "Đã có đồ đựng để đun nấu" };
 const Y_AI_CAP = { "Theo lịch của họ, một năm có 12 tháng.": true, "Người Lưỡng Hà nổi tiếng nhất về kĩ thuật ướp xác.": false, "Bánh xe đã xuất hiện từ thời đó.": true, "Tượng Nhân sư được dựng ở Ai Cập.": true,
-  "Cả hai đều nằm ở châu Phi.": false, "Thuyền buôn ở cả hai nơi đi lại thuận tiện nhờ có sông.": true, "Ngay từ đầu, mỗi nơi đã là một nước rộng lớn, thống nhất.": false, "Mỗi nơi đều có công trình được xếp vào bảy kì quan của thế giới xưa.": true };
+  "Cả hai đều nằm ở châu Phi.": false, "Thuyền buôn ở cả hai nơi đi lại thuận tiện nhờ có sông.": true, "Ngay từ đầu, mỗi nơi đã là một nước rộng lớn, thống nhất.": false, "Mỗi nơi đều có công trình được xếp vào hàng kì quan thời cổ đại.": true };
 // tr. 34–35: tự nhiên Ấn Độ; tr. 41–42: tác phẩm, y học Trung Quốc; tr. 46: đế quốc La Mã; tr. 48: nhân vật Hy Lạp
 const VUNG_AN_DO = { "Phía bắc": "Dãy Hi-ma-lay-a cao sừng sững", "Lưu vực sông Ấn": "Khô nóng, rất ít mưa", "Lưu vực sông Hằng": "Mưa nhiều, cây cối xanh tốt", "Miền Trung và miền Nam": "Nhiều núi đá, rừng rậm hiểm trở" };
-const TAC_PHAM = { "Kinh Thi": "Những bài thơ, phần nhiều của dân gian", "Hoàng Đế nội kinh": "Kiến thức về chữa bệnh", "Cam thạch tinh kinh": "Ghi chép về các hành tinh", "Tả truyện": "Sử sách về các đời trước" };
+const TAC_PHAM = { "Kinh Thi": "Những bài thơ, phần nhiều của dân gian", "Hoàng Đế nội kinh": "Kiến thức về chữa bệnh", "Cam thạch tinh kinh": "Ghi chép về bầu trời, các vì sao", "Tả truyện": "Việc lớn của các nước thời trước" };
 const Y_THAY_THUOC = { "Bắt mạch để đoán bệnh.": true, "Sắc cây thuốc lấy nước cho người bệnh uống.": true, "Soi kính hiển vi để tìm vi khuẩn.": false, "Châm kim vào cơ thể để chữa bệnh.": true };
 const NHAN_VAT = { "Hô-me": "Thơ ca", "Pi-ta-go": "Toán học", "Hê-rô-đốt": "Sử học", "Xô-phốc": "Kịch" };
-const Y_LA_MA = { "Mọi người dân trong đế quốc đều nói một thứ tiếng.": false, "Đế quốc có thêm nhiều đồng bằng để trồng trọt.": true, "Lúa mì từ Ai Cập có thể theo thuyền tới Rô-ma.": true, "Người La Mã không còn cần đến cảng biển nữa.": false };
+const Y_LA_MA = { "Mọi người dân trong đế quốc đều nói một thứ tiếng.": false, "Đế quốc có thêm nhiều đồng bằng để trồng trọt.": true, "Lúa mì từ Ai Cập có thể theo thuyền tới kinh đô Rô-ma.": true, "Người La Mã không còn cần đến cảng biển nữa.": false };
 // GDCD 6, tr. 25, 28: tập dần từng bước; phát huy điểm mạnh, khắc phục điểm yếu
-const NAU_COM = ["Xin mẹ chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời mẹ chỉ, có mẹ đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"];
-const HIEU_MINH = { "Quỳnh biết mình hay quên việc được giao": "Ghi sổ tay, tối nào cũng mở ra xem", "Bách biết mình dễ sao nhãng vì chiếc điện thoại": "Để máy ở phòng khác trong giờ học", "Hà biết mình nói năng lưu loát, thích chỗ đông người": "Nhận dẫn chương trình liên hoan của lớp" };
+const NAU_COM = ["Xin bố chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời bố chỉ, có bố đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"];
+const HIEU_MINH = { "Quỳnh biết mình hay quên việc được giao": "Ghi sổ tay, tối nào cũng mở ra xem", "Bách biết mình dễ sao nhãng vì chiếc điện thoại": "Để máy ở phòng khác khi ngồi học bài", "Hà biết mình nói năng lưu loát, thích chỗ đông người": "Nhận dẫn chương trình liên hoan của lớp" };
 const theoBang = (B, ten) => (x) => { assert.ok(x in B, `bảng ${ten} có “${x}”`); return B[x]; };
 // máy tìm kiếm (điều đề ghi): chữ có dấu trừ sát trước thì bỏ trang có chữ đó; cụm trong ngoặc kép phải có đủ, liền nhau; chữ khác thì trang phải có
 const hien = (tuKhoa, trang) => { const m = /^“([^”]+)”$/.exec(tuKhoa); if (m) return coCum(trang, m[1]);
@@ -209,8 +209,8 @@ const CHECKS = [
   { id: L.pool, has: "Người tinh khôn có những đặc điểm cơ thể nào", right: (q) => q.o.map(theoBang(Y_TINH_KHON, "Y_TINH_KHON")) },
   { id: L.pool, has: "Ở nơi sinh sống xưa của Người tinh khôn", right: (q) => q.l.map(theoBang(DAU_TICH, "DAU_TICH")) },
   { id: L.pool, has: "Mỗi ý sau về thành tựu của người Ai Cập", right: (q) => q.o.map(theoBang(Y_AI_CAP, "Y_AI_CAP")) },
-  { id: L.pool, has: "Xếp các sự kiện dưới đây theo đúng dòng thời gian", right: (q) => { q.o.forEach((o) => assert.equal(namGhi(o), theoBang(NAM_SACH, "NAM_SACH")(o.replace(/ \(.*\)$/, "")), "năm ghi trong ô đúng sách: " + o));
-    assert.ok(q.x.includes(q.o.slice().sort((a, b) => namGhi(a) - namGhi(b)).slice(0, 3).map((o) => -namGhi(o)).join(", ").replace(/, (\d+)$/, " rồi $1")) && q.x.includes("khoảng năm 50 TCN"), "lời giải ghi các năm theo đúng thứ tự");
+  { id: L.pool, has: "bắt đầu từ sự kiện xưa nhất", right: (q) => { q.o.forEach((o) => assert.equal(namGhi(o), theoBang(NAM_SACH, "NAM_SACH")(o.replace(/ \(.*\)$/, "")), "năm ghi trong ô đúng sách: " + o));
+    assert.ok(q.x.includes(q.o.slice().sort((a, b) => namGhi(a) - namGhi(b)).slice(0, 3).map((o) => -namGhi(o)).join(", ").replace(/, (\d+)$/, " rồi $1")) && q.x.includes("Thế kỉ I TCN ở sát đầu Công nguyên"), "lời giải ghi các năm theo đúng thứ tự");
     return q.o.slice().sort((a, b) => namGhi(a) - namGhi(b)); } },
   { id: L.pool, has: "Thu so sánh Ai Cập với Lưỡng Hà", right: (q) => q.o.map(theoBang(Y_AI_CAP, "Y_AI_CAP")) },
   { id: L.pool, has: "Nối mỗi vùng của Ấn Độ với đặc điểm tự nhiên", right: (q) => q.l.map(theoBang(VUNG_AN_DO, "VUNG_AN_DO")) },
@@ -261,10 +261,10 @@ const DAP_AN = [
   ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Thực đơn của nhà nào cần nhiều năng lượng hơn", /^Nhà Phúc, vì con đã lớn cần nhiều hơn trẻ nhỏ$/], // Công nghệ 6, tr. 21–23, 35
   // Lịch sử 6 (Phiên BS6-hk1-lsdl-a), tr. 18, 21, 23
   ["hoá thạch Người tối cổ có niên đại xa xưa nhất", /^Đảo Gia-va$/], ["người nguyên thuỷ tự làm ra lửa bằng cách nào", /^Cọ xát hai vật vào nhau/], ["khác hẳn những đàn thú hoang", /phân công việc cho nhau$/], ["dần biết trồng trọt, chăn nuôi", /^Họ chủ động có cái ăn/],
-  ["các công xã (nôm) ở Ai Cập được gom lại", /^Mê-nét$/], ["làm tính theo hệ đếm nào", /^Hệ đếm 60$/], ["dùng chữ tượng hình", /^Vẽ mấy đường gợn sóng$/], // tr. 31–32
+  ["vị vua nào lập nên Nhà nước Ai Cập", /^Mê-nét$/], ["làm tính theo hệ đếm nào", /^Hệ đếm 60$/], ["dùng chữ tượng hình", /^Vẽ mấy đường gợn sóng$/], // tr. 31–32
   ["thành thị đầu tiên bên bờ sông Ấn", /^Người Đra-vi-đa$/], ["kí tự cổ nhất của người Ấn Độ", /^Con dấu$/], ["dài tới 110 000 câu thơ đôi", /^Ma-ha-bha-ra-ta$/], ["Năm 1922, Nguyễn Ái Quốc", /^Pa-ri-a$/], ["Quốc huy Ấn Độ ngày nay", /cột đá A-sô-ca$/], // tr. 36–38
   ["sáng lập Nho gia", /^Khổng Tử$/], ["thời Xuân Thu – Chiến Quốc như thế nào", /^Các nước chư hầu/], ["làm lịch âm – dương", /^Mặt Trăng và Mặt Trời$/], ["Tập thơ Sở Từ", /^Khuất Nguyên$/], ["bộ chuông đồng lớn", /^Cúng tế, tấu nhạc/], // tr. 41–42
-  ["được tôn làm Đấng tối cao", /^Ốc-ta-vi-út$/], ["Việc bầu cử ở nước ta ngày nay", /^Phụ nữ đủ tuổi cũng/], // tr. 47; Hiến pháp năm 2013, Điều 27
+  ["được tôn làm Đấng tối cao", /^Ốc-ta-vi-út$/], ["Quyền bầu cử ở nước ta ngày nay", /^Phụ nữ đủ tuổi cũng/], // tr. 47; Hiến pháp năm 2013, Điều 27
   ["tự đi xe buýt sang nhà ông bà", /^Hỏi kĩ tuyến xe, đi thử/], // GDCD 6, tr. 25
 ];
 
