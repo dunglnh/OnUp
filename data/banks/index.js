@@ -1714,11 +1714,11 @@ window.ONTAP_SEED_BANKS = [
       "Unit 20 · Our Summer Holidays": [1, 1, 0], "Reading": [1, 1, 1] } } },
 
   /* Khoa học 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học 5, Bài 1–17; Phiên N5-ck1-khoahoc). Khối 5 chưa bật (data/grades.js)
-     nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+     nên đề chưa hiện với gia đình. Kho câu = 90 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 14 chủ đề theo tên bài (Bài 6, 12, 17 là ôn tập, không có chủ đề riêng):
-     Chất 9 câu (Bài 1–5), Năng lượng 9 câu (Bài 7–11), Thực vật và động vật 7 câu (Bài 13–16). Mỗi ô (chủ đề, mức) rút 1 câu và có 3 câu:
-     một câu ở mỗi đề cố định, một câu riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không
-     có câu tự luận. */
+     Chất 9 câu (Bài 1–5), Năng lượng 9 câu (Bài 7–11), Thực vật và động vật 7 câu (Bài 13–16). Mỗi ô (chủ đề, mức) rút 1 câu; hai đề
+     cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên BS5-hk1-khoahoc thêm 65 câu
+     riêng để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”. Không có câu tự luận. */
   { id: "khoahoc5-ck1-de1", title: "Khoa học 5 · Cuối kì I · Đề 1", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js" },
   { id: "khoahoc5-ck1-de2", title: "Khoa học 5 · Cuối kì I · Đề 2", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js" },
   { id: "khoahoc5-ck1-ngau-nhien", title: "Khoa học 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Khoa học", minutes: 35, n: 25, file: "5-khoahoc.js",
@@ -3907,11 +3907,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Mô hình máy phát điện gió", 10, "ck2"], ["Mô hình điện mặt trời", 10, "ck2"]
   ],
   "5-khoahoc.js": [
-    ["Thành phần và vai trò của đất", 6, "ck1"], ["Ô nhiễm, xói mòn đất", 6, "ck1"], ["Hỗn hợp và dung dịch", 6, "ck1"],
-    ["Chất ở trạng thái rắn, lỏng, khí", 6, "ck1"], ["Sự biến đổi hoá học", 3, "ck1"], ["Vai trò của năng lượng", 3, "ck1"],
-    ["Sử dụng năng lượng điện", 6, "ck1"], ["Mạch điện, vật dẫn điện và vật cách điện", 9, "ck1"], ["Năng lượng chất đốt", 6, "ck1"],
-    ["Năng lượng mặt trời, gió, nước chảy", 3, "ck1"], ["Sinh sản của thực vật có hoa", 6, "ck1"], ["Sự phát triển của cây con", 6, "ck1"],
-    ["Sinh sản của động vật", 3, "ck1"], ["Vòng đời của động vật", 6, "ck1"], ["Vi khuẩn xung quanh chúng ta", 10, "ck2"],
+    ["Thành phần và vai trò của đất", 10, "ck1"], ["Ô nhiễm, xói mòn đất", 10, "ck1"], ["Hỗn hợp và dung dịch", 10, "ck1"],
+    ["Chất ở trạng thái rắn, lỏng, khí", 10, "ck1"], ["Sự biến đổi hoá học", 10, "ck1"], ["Vai trò của năng lượng", 10, "ck1"],
+    ["Sử dụng năng lượng điện", 10, "ck1"], ["Mạch điện, vật dẫn điện và vật cách điện", 10, "ck1"], ["Năng lượng chất đốt", 10, "ck1"],
+    ["Năng lượng mặt trời, gió, nước chảy", 10, "ck1"], ["Sinh sản của thực vật có hoa", 10, "ck1"], ["Sự phát triển của cây con", 10, "ck1"],
+    ["Sinh sản của động vật", 10, "ck1"], ["Vòng đời của động vật", 10, "ck1"], ["Vi khuẩn xung quanh chúng ta", 10, "ck2"],
     ["Vi khuẩn có ích trong chế biến thực phẩm", 10, "ck2"], ["Vi khuẩn gây bệnh ở người", 10, "ck2"],
     ["Sự hình thành cơ thể người", 10, "ck2"], ["Các giai đoạn phát triển của con người", 10, "ck2"], ["Nam và nữ", 10, "ck2"],
     ["Chăm sóc sức khoẻ tuổi dậy thì", 10, "ck2"], ["Phòng tránh bị xâm hại", 10, "ck2"],
