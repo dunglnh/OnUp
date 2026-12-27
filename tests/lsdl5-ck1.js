@@ -228,7 +228,7 @@ const SO_LIEU = { tinhThanh: 34, tinh: 28, thanhPho: 6, danToc: 54, doiHungVuong
 const QUOC_GIA = { "Văn Lang": { ki: -7, het: -208, nay: "Phú Thọ" }, "Âu Lạc": { ki: -3, tu: -208, het: -179, nay: "Hà Nội" }, "Phù Nam": { ki: 1 } };
 const HIEN_VAT_PHU_NAM = ["nền móng kiến trúc", "bếp đun", "đồ gốm", "tiền kim loại", "đồ trang sức", "tượng thần", "tượng Phật"]; // Bài 6, tr. 30–31
 const TUONG_TUONG_PHU_NAM = ["thần báo mộng cho Hỗn Điền", "thần ban cây cung"]; // Bài 6, tr. 29
-const TRUYEN_PO_ONG = [/đôi rồng trắng quấn/i, /voi trắng đến quỳ/, /làm vua/, /xây tháp/]; // Bài 7, tr. 34: thứ tự các việc trong truyền thuyết
+const TRUYEN_PO_ONG = [/đôi rồng trắng quấn/i, /voi trắng đến quỳ/, /làm vua/, /^Tháp được xây/]; // Bài 7, tr. 34: thứ tự các việc trong truyền thuyết
 // số năm tồn tại (ít nhất): thế kỉ ra đời tính từ năm cuối của thế kỉ ấy
 const soNam = (t) => QUOC_GIA[t].het - (QUOC_GIA[t].tu || QUOC_GIA[t].ki * 100 + 99);
 const LA_MA = [["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]], laMa = (n) => { let r = ""; LA_MA.forEach(([k, v]) => { while (n >= v) { r += k; n -= v; } }); return r; };
@@ -320,7 +320,7 @@ const CHECKS = [
   { has: "kẻ một băng giấy thành", soLieu: true, right: (q) => {
     const n = +/thành (\d+) ô bằng nhau/.exec(q.q)[1], [t, m] = SO_LIEU.doiNui, v = (n * t) / m;
     assert.ok(Number.isInteger(v) && q.unit === "ô" && q.x.includes(`${t}/${m} diện tích`) && q.x.includes(`${n} × ${t} : ${m} = ${v} (ô)`), "lời giải ghi phép tính"); return v; } },
-  { has: "có dựng bia ghi chủ quyền của Việt Nam", right: (q) => {
+  { has: "có dựng bia chủ quyền của Việt Nam", right: (q) => {
     const [a, b] = SO_LIEU.phapThuoc, n = SO_LIEU.namBiaHoangSa; assert.ok(/^Thời Pháp thuộc, trên đảo Hoàng Sa có /.test(q.q) && q.x.includes(`năm ${n}`), "lời giải ghi năm dựng bia"); return a <= n && n <= b; } },
   { has: "Nước ta nhiều hơn nước ít dân nhất trong ba nước này", soLieu: true, right: (q) => {
     const vn = (x) => String(x).replace(".", ","), ds = [...q.q.matchAll(/(Thái Lan|Việt Nam|Mi-an-ma) (\d+,\d)/g)].map((m) => [m[1], val(m[2])]);
