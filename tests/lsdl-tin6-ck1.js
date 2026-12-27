@@ -15,7 +15,7 @@
 // tự thử. Các câu này còn được dò lộ đáp án với mọi câu của kho (đáp án bằng chữ in ra với DO_LO=1, đã xem ghi ở DA_XEM), so chữ với
 // sách ở ../OnUp-Book nếu có và với mọi kho khác (không chuỗi 8 từ nào trùng).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, đúng chữ chủ đề của kho; Đề 2 chia
-// đúng theo ma trận; ô nào cũng đủ câu (6 chủ đề mới của Lịch sử và Địa lí: gấp đôi); câu riêng chỉ ở chủ đề mới, ô có rút câu;
+// đúng theo ma trận; ô nào cũng đủ câu (6 chủ đề mới của Lịch sử và Địa lí: gấp đôi); câu riêng ở ô có rút câu (câu cũ ở chủ đề mới, câu thêm đúng THEM);
 // mỗi kho có ít nhất 3 câu đúng/sai 4 ý, không có câu tự luận; rút thử nhiều lần ra đúng ma trận và gặp đủ các câu riêng; đã làm hết
 // hai đề cố định thì ô nào có câu riêng rút câu riêng trước.
 // Chạy: node tests/lsdl-tin6-ck1.js → in MATH OK.
@@ -140,7 +140,7 @@ const NUT_TRINH_DUYET = { "Đang ở trang thứ hai, muốn xem lại trang th�
 const Y_TRANG_WEB = { "Mỗi trang web có một địa chỉ riêng trên Internet.": true, "Internet và World Wide Web là hai tên gọi của cùng một thứ.": false,
   "Muốn dùng trình duyệt khác thì phải gỡ trình duyệt đang có.": false, "Cách dùng các trình duyệt khá giống nhau.": true };
 // Tin học 6, tr. 28–31: kết quả là danh sách liên kết kèm tóm tắt; mục Hình ảnh, Video, Tin tức để lọc; trang xếp đầu chưa chắc đúng
-const MUC_LOC = { "Học nhảy sạp theo từng động tác": "Video", "Có mẫu cánh hoa sen để nhìn và tô màu": "Hình ảnh", "Biết trận bóng tối qua đội nào thắng": "Tin tức" };
+const MUC_LOC = { "Học nhảy sạp theo từng động tác": "Video", "Tìm mẫu cánh hoa sen để nhìn và tô màu": "Hình ảnh", "Tìm xem trận bóng tối qua đội nào thắng": "Tin tức" };
 const Y_TIM_KIEM = { "Máy tìm kiếm đưa ra các liên kết, muốn đọc cả bài thì phải mở trang.": true, "Trang được xếp đầu danh sách vì ghi đúng năm xây chùa.": false,
   "Hai trang ghi hai năm khác nhau thì nên tìm đọc thêm trang khác.": true, "Đọc dòng tóm tắt dưới mỗi liên kết giúp đoán trang nào nên mở.": true };
 // Tin học 6, tr. 33: ưu điểm, nhược điểm của thư điện tử
@@ -332,7 +332,8 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 /* ---------- cài lỗi vào đề, hình, đáp án: phép tính lại, bộ dò phải báo ---------- */
 {
   const tim = (has) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, has); return m[0]; }, doi = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; };
-  const thu = (has, sua) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, sua(q)); assert.throws(() => assert.deepEqual(dapAn(m), c.right(m)), undefined, "tự thử không báo: " + has); };
+  const thu = (has, sua) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, sua(q)), so = (x) => assert.equal(JSON.stringify(dapAn(x)), JSON.stringify(c.right(x)));
+    so(q); assert.throws(() => so(m), undefined, "tự thử không báo: " + has); }; // câu chưa sửa thì khớp, sửa rồi thì phải báo
   thu("với nút cần nháy trên trình duyệt", (q) => ({ r: doi(q.r, 0, 1) }));
   thu("Mỗi ý sau về trang web và trình duyệt", (q) => ({ a: q.a.map((a) => !a) }));
   thu("Trang nào KHÔNG thuộc website của nhà hát", (q) => ({ o: doi(q.o, 0, 2) }));
@@ -353,7 +354,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   const khac = tim("Thực đơn của nhà nào cần nhiều năng lượng hơn"), gia = (x) => Object.assign({}, khac, { x: khac.x + " " + x }), lo = (q, x) => { const r = doLo([q, gia(x)], () => true, (p) => p.q.slice(0, 8)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
   assert.deepEqual(lo(tim("đang thừa 172 kcal"), "Không có số nào."), [], "câu không sửa thì không báo");
   assert.deepEqual(lo(tim("Coi mỗi bữa chính cho 1/3 năng lượng"), "Bữa tối: 6 558 : 3 = 2 186 (kcal)."), ["2186"]);
-  assert.deepEqual(lo(tim("Trang tìm kiếm có các mục để lọc kết quả"), "Biết trận bóng tối qua đội nào thắng thì chọn Tin tức."), ["Biết trận bóng tối qua đội nào thắng → Tin tức"]);
+  assert.deepEqual(lo(tim("Trang tìm kiếm có các mục để lọc kết quả"), "Tìm xem trận bóng tối qua đội nào thắng thì chọn Tin tức."), ["Tìm xem trận bóng tối qua đội nào thắng → Tin tức"]);
   assert.deepEqual(lo(tim("lên thực đơn bữa tối cho cả nhà"), LAP_THUC_DON[1] + ". " + LAP_THUC_DON[2] + "."), [LAP_THUC_DON[1] + " | " + LAP_THUC_DON[2]]);
   assert.deepEqual(lo(tim("ăn thêm thực phẩm giàu vitamin A"), "Nên ăn cà rốt xào trứng."), ["Cà rốt xào trứng"]);
 }

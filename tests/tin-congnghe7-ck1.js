@@ -599,7 +599,8 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   assert.equal(chep("=C3*D3+B3", 2, 1), "=D5*E5+C5", "sao chép công thức dịch cả hàng và cột");
   // câu riêng: cài lỗi vào hình, số liệu, đáp án thì phép tính lại phải báo
   const thu = (has, doi) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, doi(q));
-    assert.throws(() => { const w = c.right(m), g = m.type === "num" ? m.ans : m.type === "match" ? m.r.slice(0, m.l.length) : m.o[0]; assert.deepEqual(g, w); }, undefined, "tự thử không báo: " + has); };
+    const so = (x) => { const w = c.right(x), g = x.type === "num" ? x.ans : x.type === "match" ? x.r.slice(0, x.l.length) : x.o[0]; assert.deepEqual([].concat(g), [].concat(w)); };
+    so(q); assert.throws(() => so(m), undefined, "tự thử không báo: " + has); }; // câu chưa sửa thì khớp, sửa rồi thì phải báo
   thu("số cây của bốn tổ", (q) => ({ q: q.q.replace("15 cây;", "15;") })); // không còn ô nào có chữ
   thu("số cây của bốn tổ", (q) => ({ o: [q.o[1], q.o[0], q.o[2], q.o[3]] }));
   thu("Quán ăn nhẹ của lớp", () => ({ ans: 312 })); // quên tính lại

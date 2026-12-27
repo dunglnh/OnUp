@@ -174,7 +174,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Nhóm nghề này cần người kiên trì, chịu khó, thận trọng. Những nét Khải ghi trái với yêu cầu đó. Ghi đúng sự thật giúp Khải biết mình cần rèn thêm điều gì.", lv: 2 },
       { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "So mình với nghề lắp đặt điện, Hiệp thấy bốn điều chưa khớp dưới đây. Điều nào Hiệp có thể tự thay đổi bằng cách rèn luyện ngay từ bây giờ?",
         o: ["Hiệp chưa quen dùng đồng hồ đo điện", "Nghề này hay phải trực cả ngày lễ, Tết", "Nhà Hiệp chưa lo đủ học phí của trường nghề", "Các công ty tuyển thợ đều ở xa nhà Hiệp"],
-        x: "Dùng đồng hồ đo điện là kĩ năng của bản thân, tập nhiều sẽ quen. Lịch trực, tiền học phí, nơi tuyển thợ không do Hiệp quyết định; Hiệp cần tính đến khi chọn nghề, chọn trường.", lv: 3 }
+        x: "Dùng đồng hồ đo điện là kĩ năng của bản thân, tập nhiều lần có thầy cô hoặc người lớn kèm thì sẽ quen. Lịch trực, tiền học phí, nơi tuyển thợ không do Hiệp quyết định; Hiệp cần tính đến khi chọn nghề, chọn trường.", lv: 3 }
     ]
   },
   /* ---------- Công nghệ 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 9 – mô đun Lắp đặt mạng điện trong nhà; Phiên N9-gk2-tin-congnghe) ----------

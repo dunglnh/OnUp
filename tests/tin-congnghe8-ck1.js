@@ -995,7 +995,8 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   assert.throws(() => docThuocCap(cap.replace(/(<rect [^>]*fill="sun-soft"[^>]*\/>)(<line [^>]*\/>)/, "$1")), /du xích|mỗi vạch/, "bộ đọc thước cặp bắt thiếu vạch du xích");
   assert.throws(() => docThuocCap(cap.replace(">29<", ">30<")), /từng mm/, "bộ đọc thước cặp bắt số ghi sai");
   const thu = (has, doi) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, doi(q));
-    assert.throws(() => { const w = c.right(m), g = m.type === "num" ? m.ans : m.type === "tf4" ? m.a : m.type === "order" ? m.o : m.type === "match" ? m.r.slice(0, m.l.length) : m.o[0]; assert.deepEqual(g, w); }, undefined, "tự thử không báo: " + has); };
+    const so = (x) => { const w = c.right(x), g = x.type === "num" ? x.ans : x.type === "tf4" ? x.a : x.type === "order" ? x.o : x.type === "match" ? x.r.slice(0, x.l.length) : x.o[0]; assert.deepEqual([].concat(g), [].concat(w)); };
+    so(q); assert.throws(() => so(m), undefined, "tự thử không báo: " + has); }; // câu chưa sửa thì khớp, sửa rồi thì phải báo
   thu("Tháng nào lớp 8B thu gom được nhiều hơn lớp 8A", (q) => ({ o: doiCho(q.o, 0, 3) }));
   thu("Tháng nào lớp 8B thu gom được nhiều hơn lớp 8A", (q) => ({ svg: q.svg.replace(">Lớp 8A<", ">#<").replace(">Lớp 8B<", ">Lớp 8A<").replace(">#<", ">Lớp 8B<") })); // đổi hai tên ở chú giải
   thu("Nối mỗi bộ phận của cưa tay", (q) => ({ r: doiCho(q.r, 0, 1) }));

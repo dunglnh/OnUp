@@ -568,7 +568,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   assert.ok(thuLo([tim("Trang giới thiệu của một bảo tàng"), gia(khac, "Thông tin sai địa chỉ thì thiếu tính chính xác.")]).includes("chính xác"));
   // câu nối của câu riêng: đổi chỗ hai ô thì phép so với bảng phải báo
   const c = CHECKS.find((k) => k.id === C.pool), q = tim(c.has), sai = Object.assign({}, q, { r: [q.r[1], q.r[0], ...q.r.slice(2)] });
-  assert.throws(() => assert.deepEqual(giaTri(sai), c.right(sai)), undefined, "bảng HIEU_GI bắt cặp nối sai");
+  assert.deepEqual(giaTri(q), c.right(q)); assert.throws(() => assert.deepEqual(giaTri(sai), c.right(sai)), undefined, "bảng HIEU_GI bắt cặp nối sai");
 }
 
 /* ---------- không chép sách: so với chữ OCR (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ---------- */

@@ -99,7 +99,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Tìm kiếm thông tin trên Internet", type: "num", q: "Khi từ khoá đặt trong dấu ngoặc kép, máy tìm kiếm chỉ hiện những trang có đúng cụm từ đó. Có bốn trang web chứa các câu sau:\n(1) Hội thi thả diều sáo ở làng tôi.\n(2) Chợ phiên bán sáo trúc và diều giấy.\n(3) Cách làm diều sáo kêu to.\n(4) Ngồi nghe tiếng sáo, ngắm diều bay.\nGõ từ khoá “diều sáo”, có cả dấu ngoặc kép, thì bao nhiêu trang trong bốn trang này hiện ra?", ans: 2, unit: "trang",
         x: "Cụm “diều sáo” phải có hai chữ đứng liền nhau, đúng thứ tự: chỉ trang (1) và trang (3) có. Trang (2), (4) có cả chữ “diều” và chữ “sáo” nhưng hai chữ ở hai chỗ. Vậy có 2 trang hiện ra.", lv: 3 },
       { topic: "Tìm kiếm thông tin trên Internet", type: "match", q: "Trang tìm kiếm có các mục để lọc kết quả. Nối mỗi việc cần làm với mục nên chọn.",
-        l: ["Học nhảy sạp theo từng động tác", "Có mẫu cánh hoa sen để nhìn và tô màu", "Biết trận bóng tối qua đội nào thắng"],
+        l: ["Học nhảy sạp theo từng động tác", "Tìm mẫu cánh hoa sen để nhìn và tô màu", "Tìm xem trận bóng tối qua đội nào thắng"],
         r: ["Video", "Hình ảnh", "Tin tức", "Bản đồ"],
         x: "Cần xem người ta làm từng động tác thì chọn Video. Cần mẫu để nhìn mà tô thì chọn Hình ảnh. Chuyện vừa xảy ra thì chọn Tin tức. Bản đồ dùng khi tìm đường, tìm địa điểm.", lv: 3 },
       { topic: "Tìm kiếm thông tin trên Internet", type: "mc", q: "Khánh cần đưa ảnh chim yến trên trang web vào bài làm. Khánh nháy nút phải chuột vào ảnh, chọn “Sao chép địa chỉ hình ảnh” rồi dán vào bài thì chỉ hiện một dòng chữ dài. Khánh nên làm thế nào?",
