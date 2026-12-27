@@ -176,7 +176,7 @@ const Y_LA_MA = { "Mọi người dân trong đế quốc đều nói một th�
 const NAU_COM = ["Xin bố chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời bố chỉ, có bố đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"];
 const HIEU_MINH = { "Quỳnh biết mình hay quên việc được giao": "Ghi sổ tay, tối nào cũng mở ra xem", "Bách biết mình dễ sao nhãng vì chiếc điện thoại": "Để máy ở phòng khác khi ngồi học bài", "Hà biết mình nói năng lưu loát, thích chỗ đông người": "Nhận dẫn chương trình liên hoan của lớp" };
 // Địa lí 6 (Phiên BS6-hk1-lsdl-b). tr. 123–124: mùa theo vĩ độ, ngày – đêm dài ngắn; tr. 129: trạng thái của vật chất ở man-ti, nhân
-const Y_MUA = { "Ở Xích đạo, ngày nào ban ngày cũng dài bằng ban đêm.": true, "Vùng gần cực cũng có bốn mùa rõ rệt như ở đới ôn hoà.": false, "Càng về gần hai cực, ban ngày và ban đêm càng gần bằng nhau.": false, "Ở cực Bắc, có nhiều tháng liền Mặt Trời không lặn.": true };
+const Y_MUA = { "Ở Xích đạo, quanh năm ban ngày dài bằng ban đêm.": true, "Vùng gần cực cũng có bốn mùa rõ rệt như ở đới ôn hoà.": false, "Càng về gần hai cực, ban ngày và ban đêm càng gần bằng nhau.": false, "Ở cực Bắc, có nhiều tháng liền Mặt Trời không lặn.": true };
 const DAY_LOP = { vỏ: 70, "man-ti": 2900, nhân: 3400 }; // tr. 129: bề dày từng lớp (km; vỏ tính chỗ dày nhất)
 const Y_LONG_DAT = { "Man-ti là một biển nước nóng khổng lồ.": false, "Nhân Trái Đất là một khối khí rất nóng.": false, "Nhân Trái Đất chỉ gồm chất lỏng.": false, "Man-ti có phần quánh dẻo, có phần rắn.": true };
 // tr. 131–132: hiện tượng do ngoại sinh; dấu vết và nguyên nhân; hai mảng xô vào nhau rồi núi bị bào mòn
