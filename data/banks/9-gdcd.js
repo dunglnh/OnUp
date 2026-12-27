@@ -74,12 +74,12 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Sách Giáo dục công dân 9 in năm 2026 (OnUp-Book lop-9/giao-duc-cong-dan-9), Bài 1–6: Sống có lí tưởng; Khoan dung; Tích cực
      tham gia các hoạt động cộng đồng; Khách quan và công bằng; Bảo vệ hoà bình; Quản lí thời gian hiệu quả. Câu tự soạn: tình huống,
      nhân vật, câu tục ngữ không lấy từ sách (nhân vật của sách mang tên một chữ cái), không dùng lại các nhận định của phần Luyện tập.
-     Hai đề là kho của đề ngẫu nhiên "gdcd9-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận ở
+     Hai đề là kho của đề ngẫu nhiên "gdcd9-ck1-ngau-nhien" (cùng 4 câu riêng ngay sau Đề 2; ma trận ở
      data/banks/index.js). Mỗi đề 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng: Bài 1–5 mỗi bài 4 câu, Bài 6 5 câu; ô rút 2
      câu có 4 câu (mỗi đề 2 câu), nên hai câu cùng ô cũng không ghi sẵn đáp án của nhau. Cách xếp mức như GDCD 6: nêu khái niệm, ý
      nghĩa, câu tục ngữ, biểu hiện là Biết; nhận ra phẩm chất qua việc làm của một bạn, đánh giá nhận định, giải thích vì sao là Hiểu;
      xử lí tình huống, sắp xếp công việc, tính thời gian là Vận dụng. Chữ chủ đề Bài 3 rút gọn thành “Hoạt động cộng đồng”.
-     tests/lsdl-gdcd9-ck1.js tính lại hai câu tính thời gian của Bài 6. */
+     tests/lsdl-gdcd9-ck1.js tính lại hai câu tính thời gian của Bài 6, kiểm tra đáp án câu riêng. */
   "gdcd9-ck1-de1": {
     note: "Giáo dục công dân 9, Bài 1–6: sống có lí tưởng; khoan dung; hoạt động cộng đồng; khách quan và công bằng; bảo vệ hoà bình; quản lí thời gian hiệu quả. Phần lớn là câu tình huống; trường kiểm tra khác thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
@@ -141,6 +141,27 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Quản lí thời gian hiệu quả", type: "mc", q: "Thói quen nào sau đây khiến việc quản lí thời gian kém hiệu quả?", o: ["Nhận quá nhiều việc cùng lúc, vượt quá khả năng của mình", "Viết những việc quan trọng lên giấy nhớ dán ở bàn học", "Đi ngủ và thức dậy vào một giờ cố định mỗi ngày", "Làm bài khó vào lúc mình tỉnh táo nhất trong ngày"], x: "Ôm đồm nhiều việc vượt quá khả năng khiến việc nào cũng dở dang, dễ quá tải, mệt mỏi. Ba thói quen còn lại đều giúp làm việc hiệu quả hơn.", lv: 2 },
       { topic: "Quản lí thời gian hiệu quả", type: "mc", q: "Đầu kì nghỉ hè, Hiếu muốn học bơi, đọc hết 5 cuốn sách và giúp bố mẹ bán hàng, nhưng tuần đầu tiên chưa làm được việc nào. Hiếu nên làm gì?", o: ["Ghi rõ mục tiêu từng việc, đặt giờ cố định mỗi ngày, cuối tuần tự xem lại", "Bỏ hết các dự định vì kì nghỉ hè là để vui chơi thoải mái", "Chờ đến tháng cuối của kì nghỉ, khi đã chơi đủ, rồi mới làm cả ba việc một lúc", "Chỉ cần nhớ các dự định trong đầu, không cần ghi ra kế hoạch"], x: "Hiếu cần xác định rõ mục tiêu (học bơi mấy buổi, đọc mấy trang sách mỗi ngày, giúp bố mẹ lúc nào), xây dựng kế hoạch với giờ cố định, rồi tự giác thực hiện và xem lại để điều chỉnh. Bỏ cuộc, dồn việc đến cuối kì nghỉ hay không ghi kế hoạch đều dễ khiến dự định không thành.", lv: 3 },
       { topic: "Quản lí thời gian hiệu quả", type: "num", q: "Mỗi ngày, Vinh dành 40 phút xem video giải trí trên điện thoại. Nếu bớt một nửa thời gian đó để đọc sách, sau 30 ngày, Vinh có thêm bao nhiêu giờ đọc sách?", ans: 10, unit: "giờ", x: "Mỗi ngày Vinh có thêm 40 : 2 = 20 (phút) đọc sách. Sau 30 ngày: 20 × 30 = 600 (phút), tức là 600 : 60 = 10 (giờ).", lv: 3 }
+    ]
+  },
+  /* Câu riêng của đề ngẫu nhiên "gdcd9-ck1-ngau-nhien" (Phiên BS6-hk1-lsdl-a): 4 câu Hiểu, Vận dụng cho hai chủ đề dưới 10 câu chấm tự động
+     (Bài 4, 5), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”; tests/lsdl-gdcd9-ck1.js kiểm tra đáp án. */
+  "gdcd9-ck1-ngau-nhien": {
+    note: "Giáo dục công dân 9, Bài 1–6, phần lớn là câu tình huống; trường kiểm tra khác thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
+    questions: [
+      { topic: "Khách quan và công bằng", type: "match", q: "Nối mỗi câu thành ngữ, tục ngữ với điều câu đó muốn nói.",
+        l: ["Trăm nghe không bằng một thấy", "Yêu nên tốt, ghét nên xấu", "Cầm cân nảy mực"],
+        r: ["Hãy tận mắt kiểm chứng rồi mới tin", "Cảm tình hay ác cảm dễ làm ta nhìn sai người khác", "Đứng ra phân định đúng sai cho mọi người", "Giúp đỡ nhau lúc gặp hoạn nạn"],
+        x: "“Trăm nghe…” khuyên ta dựa vào thực tế. “Yêu nên tốt…” nhắc rằng thương hay giận đều dễ dẫn tới nhận xét lệch lạc. “Cầm cân…” nói về người giữ việc phân xử, phải làm sao cho ai cũng phục.", lv: 2 },
+      { topic: "Khách quan và công bằng", type: "mc", q: "Nhà Quân có hai anh em: Quân học lớp 9, em gái học lớp 3. Bố mẹ để hai anh em tự chia việc nhà. Cách chia nào là công bằng?",
+        o: ["Quân nấu cơm, lau nhà; em gấp quần áo, tưới cây", "Em gái làm hết vì con trai không phải làm việc nhà", "Hai anh em làm y hệt nhau, kể cả những việc nặng", "Ai thắng trò chơi điện tử thì được nghỉ cả tuần"],
+        x: "Công bằng không có nghĩa là ai cũng làm giống hệt nhau, mà là mỗi người góp phần vừa với sức mình. Đẩy hết việc cho em gái là định kiến; để trò chơi quyết định thì có người chẳng phải làm gì.", lv: 3 },
+      { topic: "Bảo vệ hoà bình", type: "mc", q: "Từ năm 2014 đến nay, Việt Nam đã đưa nhiều sĩ quan, rồi cả đoàn quân y, công binh tới châu Phi, làm nhiệm vụ của Liên hợp quốc tại các vùng vừa im tiếng súng. Việc làm này thể hiện điều gì?",
+        o: ["Mong muốn góp sức để nơi khác cũng được yên ổn", "Mong muốn mở rộng lãnh thổ nước mình sang châu Phi", "Ý định giúp một bên giành phần thắng trong trận đánh", "Sự thờ ơ với những việc cần lo ở trong nước"],
+        x: "Bác sĩ khám bệnh, lính công binh sửa đường, dựng lớp học, giúp người dân nơi đó sớm ổn định cuộc sống. Họ không tham gia đánh nhau và không đứng về phe nào.", lv: 2 },
+      { topic: "Bảo vệ hoà bình", type: "tf4", q: "Lớp Vy bàn cách hưởng ứng Ngày Quốc tế Hoà bình 21 – 9. Ý tưởng nào phù hợp thì chọn đúng, không phù hợp thì chọn sai.",
+        o: ["Lập hộp thư giúp các bạn đang giận nhau làm lành.", "Thi vẽ vũ khí, tranh của ai trông đáng sợ nhất thì thắng.", "Mời một bác cựu chiến binh kể về những mất mát thời chiến.", "Viết thư kết bạn với học sinh nước khác."],
+        a: [true, false, true, true],
+        x: "a), c), d) Đúng: các việc này giúp mọi người bớt giận hờn, thấy quý cuộc sống yên bình và gần gũi với bạn bè năm châu. b) Sai: cuộc thi đó ca ngợi vũ khí, trái với ý nghĩa của ngày này.", lv: 3 }
     ]
   },
   /* ---------- GDCD 9 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7–8 và ôn Bài 6; Phiên N9-gk2-lsdl-gdcd) ----------

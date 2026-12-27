@@ -3,7 +3,7 @@
 window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   /* ---------- GDCD 6 · Kiểm tra cuối học kì I (Kết nối tri thức) ----------
      Phạm vi học kì I ghi ở note. Câu tự soạn. Mức độ lv của đề 1 ghi ở Phiên N6 (câu, chủ đề giữ nguyên). Hai đề là kho của đề
-     ngẫu nhiên "gdcd6-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận ở data/banks/index.js). Câu ở hai ô
+     ngẫu nhiên "gdcd6-ck1-ngau-nhien" (cùng 3 câu riêng ngay sau Đề 2; ma trận ở data/banks/index.js). Câu ở hai ô
      khác nhau của ma trận có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời giải không ghi sẵn đáp án của câu khác.
      Cách xếp mức (cả hai đề): nêu khái niệm, ý nghĩa, câu tục ngữ, biểu hiện quen thuộc là Biết; nhận ra phẩm chất qua việc làm
      của một bạn, đánh giá một nhận định, phân loại là Hiểu; xử lí tình huống (nên làm gì, lời khuyên nào đúng) là Vận dụng.
@@ -71,6 +71,23 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Tự nhận thức bản thân", type: "mc", q: "Tham gia các câu lạc bộ, đội nhóm ở trường như cờ vua, bóng đá, làm báo tường giúp gì cho việc tự nhận thức bản thân?", o: ["Giúp bạn phát hiện thêm khả năng, sở thích của mình", "Giúp bạn không cần học các môn văn hóa nữa", "Giúp bạn lúc nào cũng đạt giải thưởng cao nhất", "Không giúp gì cho việc hiểu rõ bản thân mình"], x: "Thử sức ở nhiều hoạt động khác nhau giúp bạn khám phá thêm những điều mới về bản thân.", lv: 2 },
       { topic: "Tự nhận thức bản thân", type: "mc", q: "Lan làm toán nhanh nhưng hay cẩu thả, bài kiểm tra thường mất điểm vì tính sai. Lan nên làm gì?", o: ["Làm xong thì dành thời gian soát lại từng bước tính", "Làm thật nhanh để nộp bài sớm nhất lớp", "Cho rằng mình giỏi nên không cần cẩn thận", "Bỏ qua những bài dài để khỏi tính sai"], x: "Lan làm nhanh nhưng hay sai vì cẩu thả. Dành thời gian soát lại từng bước giúp Lan bớt sai mà vẫn làm kịp giờ.", lv: 3 },
       { topic: "Tự nhận thức bản thân", type: "tf4", q: "Trường tổ chức giải bóng đá. Khôi chạy rất nhanh nhưng sút bóng chưa chuẩn, và Khôi muốn được vào đội của lớp. Mỗi lời khuyên sau dành cho Khôi đúng hay sai?", o: ["Đăng kí vào đội và tập thêm sút bóng mỗi chiều.", "Bỏ ý định vì nghĩ mình chẳng giỏi gì.", "Xin chơi ở vị trí cần chạy nhanh, hợp với khả năng của mình.", "Đòi làm đội trưởng để được các bạn chú ý."], a: [true, false, true, false], x: "a), c) Đúng: Khôi chọn vị trí hợp với khả năng và chăm tập phần còn yếu. b) Sai: Khôi có điểm mạnh là chạy nhanh, không nên bỏ cuộc. d) Sai: muốn được chú ý không phải lí do để làm đội trưởng.", lv: 3 }
+    ]
+  },
+  /* Câu riêng của đề ngẫu nhiên "gdcd6-ck1-ngau-nhien" (Phiên BS6-hk1-lsdl-a): 3 câu Vận dụng cho hai chủ đề dưới 10 câu chấm tự động
+     (Bài 5, 6), để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”; tests/lsdl-tin6-ck1.js kiểm tra đáp án. */
+  "gdcd6-ck1-ngau-nhien": {
+    note: "Giáo dục công dân 6, Bài 1–6. Có trường chỉ kiểm tra đến Bài 5: xem đề cương của trường.",
+    questions: [
+      { topic: "Tự lập", type: "mc", q: "Tuấn muốn tự đi xe buýt sang nhà ông bà nhưng chưa quen đường. Cách làm nào vừa rèn được tính tự lập, vừa an toàn?",
+        o: ["Hỏi kĩ tuyến xe, đi thử với bố rồi mới tự đi", "Cứ lên xe đi luôn, lỡ có lạc đường thì tính sau", "Nằm nhà đợi hôm nào bố rảnh thì nhờ bố chở", "Nhờ một người lạ ở bến xe dẫn đi cho đỡ sợ"],
+        x: "Tuấn tìm hiểu trước, tập dần rồi tự làm được. Đợi bố chở là ỷ lại; còn đi khi chưa biết đường hay theo người lạ thì không phải tự lập mà là liều lĩnh.", lv: 3 },
+      { topic: "Tự lập", type: "order", q: "Ngân muốn tự nấu được bữa cơm cho cả nhà. Ngân nên làm các việc dưới đây theo thứ tự nào?",
+        o: ["Xin mẹ chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời mẹ chỉ, có mẹ đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"],
+        x: "Học cách làm, tập khi có người kèm, tự làm, rồi rút kinh nghiệm: đi từng bước như vậy thì an toàn mà mau tiến bộ. Biết tự lo bữa ăn, Ngân sẽ không phải trông chờ vào người khác.", lv: 3 },
+      { topic: "Tự nhận thức bản thân", type: "match", q: "Ba bạn dưới đây đều hiểu rõ mình. Nối mỗi bạn với việc bạn ấy nên làm.",
+        l: ["Quỳnh biết mình hay quên việc được giao", "Bách biết mình dễ sao nhãng vì chiếc điện thoại", "Hà biết mình nói năng lưu loát, thích chỗ đông người"],
+        r: ["Ghi sổ tay, tối nào cũng mở ra xem", "Để máy ở phòng khác trong giờ học", "Nhận dẫn chương trình liên hoan của lớp", "Tránh mọi việc khó để khỏi bị chê"],
+        x: "Thấy chỗ yếu thì tìm cách sửa, thấy chỗ mạnh thì đem ra dùng: đó là ích lợi của việc hiểu mình. Cứ tránh việc khó thì chẳng bao giờ tiến bộ.", lv: 3 }
     ]
   },
 

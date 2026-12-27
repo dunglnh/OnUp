@@ -1,6 +1,6 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 9 cuối kì I của Phiên N9-ck1-lsdl-gdcd: Lịch sử và Địa lí (data/banks/9-lsdl.js)
 // và GDCD (9-gdcd.js), theo mẫu tests/lsdl-gdcd6-ck2.js. Mỗi ngân hàng = các đề cố định trong from của đề ngẫu nhiên (cùng chia theo ma
-// trận) + câu riêng của đề ngẫu nhiên (bảng THEM: Lịch sử và Địa lí có 49 câu, GDCD không có); số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp xếp được nhận ra bằng một
+// trận) + câu riêng của đề ngẫu nhiên (bảng THEM: Lịch sử và Địa lí có 49 câu, GDCD có 4 câu); số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp xếp được nhận ra bằng một
 // đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề ghi ở id); so đáp án với kết quả tính bằng code: điền ans[0], trả lời bằng số
 // ans, trắc nghiệm o[0], đúng/sai 4 ý a, sắp xếp o. Lịch sử và Địa lí: số năm (đọc các năm trong đề), thế kỉ của một năm trong ý đúng/sai,
 // trình tự các sự kiện (ý “A trước khi B” của câu đúng/sai 4 ý, câu sắp xếp; bảng ngày tháng theo sách), tỉ số giới tính, cơ cấu dân số
@@ -8,7 +8,7 @@
 // lại bằng code: biểu đồ tròn (góc của từng phần khớp số phần trăm ghi trong phần, chú giải, năm dưới mỗi hình), biểu đồ cột và cột ghép
 // (trục số bên trái, số ở đỉnh cột, năm dưới cột, chú giải), sơ đồ vị trí tiếp giáp (hướng của từng ô so với ô giữa, mũi tên chỉ hướng
 // bắc). Câu riêng nào cũng có kiểm tra đáp án: số liệu của sách ở SO_LIEU, câu nối so với bảng ghép (noi), câu đúng/sai 4 ý so với bảng
-// ý đúng, ý sai theo sách (theoSach), câu sắp xếp theo bảng ngày tháng, câu trắc nghiệm so với DAP_AN; rồi tự cài lỗi vào từng câu riêng. GDCD: hai câu tính thời gian. Câu trả lời bằng số, câu điền có đáp án là số, câu có hình, câu sắp xếp nào trong hai kho cũng
+// ý đúng, ý sai theo sách (theoSach), câu sắp xếp theo bảng ngày tháng, câu trắc nghiệm so với DAP_AN; rồi tự cài lỗi vào từng câu riêng. GDCD: hai câu tính thời gian, 4 câu riêng. Câu trả lời bằng số, câu điền có đáp án là số, câu có hình, câu sắp xếp nào trong hai kho cũng
 // phải có kiểm tra ở đây.
 // Rồi kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 40% Biết, 32% Hiểu, 28% Vận dụng (10 – 8 – 7 với đề 25 câu), chủ đề theo thứ
 // tự bài như các đề; đề nào cũng chia đúng theo ma trận, nên ô nào cũng có số câu gấp số đề lần số câu ô đó rút; số câu Lịch sử, Địa lí
@@ -39,14 +39,15 @@ const L = { pool: "lsdl9-ck1-ngau-nhien" }, G = { pool: "gdcd9-ck1-ngau-nhien" }
 });
 /* câu riêng của đề ngẫu nhiên (chủ đề|mức → số câu), chỉ ở ô có rút của ma trận: Phiên BS9-hk1-lsdl-a thêm câu ở mức chỉ có trong ma trận
    cuối kì I của hai chủ đề học từ giữa kì I (các câu còn lại của hai chủ đề ở "lsdl9-gk1-ngau-nhien", tests/lsdl-gdcd9-gk1.js); Phiên
-   BS9-hk1-lsdl-b thêm câu cho sáu chủ đề chỉ có ở kho cuối kì I, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” */
+   BS9-hk1-lsdl-b thêm câu cho sáu chủ đề chỉ có ở kho cuối kì I, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”; Phiên BS6-hk1-lsdl-a thêm câu
+   cho hai chủ đề GDCD (Bài 4, 5) */
 const THEM = {
   [L.pool]: {
     "Phong trào cách mạng (1930 – 1939)|2": 2, "Phân bố dân cư và quần cư|3": 1,
     "Chiến tranh lạnh|1": 8, "Liên Xô và Đông Âu (1945 – 1991)|2": 8, "Nước Mỹ và Tây Âu (1945 – 1991)|1": 8, "Mỹ La-tinh và châu Á (1945 – 1991)|3": 8,
     "Dịch vụ|1": 8, "Vùng Trung du và miền núi phía Bắc|1": 3, "Vùng Trung du và miền núi phía Bắc|2": 3
   },
-  [G.pool]: {}
+  [G.pool]: { "Khách quan và công bằng|2": 1, "Khách quan và công bằng|3": 1, "Bảo vệ hoà bình|2": 1, "Bảo vệ hoà bình|3": 1 }
 };
 /* số liệu của sách in năm 2026 dùng ở câu riêng. Lịch sử Bài 10 (tr. 47–48: sản phẩm công nghiệp của Bun-ga-ri, năm An-ba-ni có điện khắp
    cả nước, tăng trưởng thu nhập quốc dân và nợ nước ngoài của các nước Đông Âu); Bài 11 (tr. 50: tỉ trọng GDP của Mỹ trong GDP thế giới,
@@ -281,6 +282,9 @@ const CHECKS = [
     const [a] = so(/dành (\d+) phút/, q.q), [d] = so(/sau (\d+) ngày/, q.q), v = ((a / 2) * d) / 60;
     assert.ok(q.q.includes("bớt một nửa") && Number.isInteger(v) && q.unit === "giờ" && q.x.includes(`${a} : 2 = ${a / 2}`) && q.x.includes(`= ${v} (giờ)`)); return v; } },
   { id: G.de2, has: "Việc hôm nay chớ để ngày ___", right: () => "mai" },
+  // GDCD: câu riêng của đề ngẫu nhiên (Phiên BS6-hk1-lsdl-a); GDCD 9, tr. 22 (biểu hiện của khách quan, công bằng), tr. 27–28 (việc học sinh làm để bảo vệ hoà bình)
+  { id: G.pool, has: "Nối mỗi câu thành ngữ, tục ngữ với điều câu đó muốn nói", right: noi([["Trăm nghe", /^Hãy tận mắt kiểm chứng/], ["Yêu nên tốt", /^Cảm tình hay ác cảm/], ["Cầm cân", /^Đứng ra phân định đúng sai/]]) },
+  { id: G.pool, has: "hưởng ứng Ngày Quốc tế Hoà bình", right: theoSach([["giận nhau làm lành", true], ["Thi vẽ vũ khí", false], ["mất mát thời chiến", true], ["kết bạn với học sinh nước khác", true]]) },
   // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS9-hk1-lsdl-a); ý đúng/sai theo Bài 7, tr. 30–31
   { id: L.pool, has: "Mỗi ý sau về phong trào cách mạng 1930 – 1931 ở nước ta", right: (q) => q.o.map((o) => {
     const b = [["Cuộc đại suy thoái của thế giới tư bản", true], ["chưa có tổ chức nào lãnh đạo", false], ["Công nhân Vinh – Bến Thuỷ hưởng ứng", true], ["Phong trào tạm lắng xuống sau khi thực dân Pháp dồn lực lượng đàn áp vào đầu năm 1931", true]].filter(([k]) => o.includes(k));
@@ -352,7 +356,8 @@ const DAP_AN = [
   ["huy động cả nông dân đi nấu gang thép", /dựa vào điều kiện thực tế$/], ["đặc khu kinh tế Thâm Quyến", /^Chọn nơi gần cảng lớn, giảm thuế/], ["nhờ thực dân phương Tây tự nguyện ra đi", /^Chưa đúng: nhân dân phải kiên cường đấu tranh/], // Bài 12, tr. 56–57
   ["chạy dọc theo chiều dài đất nước", /^Quốc lộ 1 và đường Hồ Chí Minh$/], ["trạm trung chuyển internet quốc gia", /^Hà Nội, Đà Nẵng, Thành phố Hồ Chí Minh$/],
   ["bác sĩ xem hình ảnh truyền về", /^Viễn thông$/], ["Giao thông đường sông của nước ta", /^Sông Hồng và sông Cửu Long$/], ["khác với nông nghiệp, công nghiệp ở điểm nào", /không phải là vật có thể cầm nắm được$/], // Địa lí Bài 10, tr. 152–156
-  ["Mường Thanh và Mường Lò", /^Điện Biên và Lào Cai$/], ["giao đất, giao rừng cho từng hộ dân", /hưởng lợi từ rừng/] // Bài 12, tr. 162–163
+  ["Mường Thanh và Mường Lò", /^Điện Biên và Lào Cai$/], ["giao đất, giao rừng cho từng hộ dân", /hưởng lợi từ rừng/], // Bài 12, tr. 162–163
+  ["Bố mẹ để hai anh em tự chia việc nhà", /^Quân nấu cơm, lau nhà; em gấp quần áo/], ["làm nhiệm vụ của Liên hợp quốc", /^Mong muốn góp sức/] // GDCD 9, tr. 20, 22, 26–28
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu của các đề cố định, mỗi câu ghi src)
