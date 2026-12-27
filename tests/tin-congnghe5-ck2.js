@@ -899,7 +899,10 @@ assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
   const P4 = cu.map((p) => [p, capAm(p)]);
   const ganTrung = kho.flatMap((q) => { const c = capAm(q); return P4.map(([p, d]) => { const chung = [...c].filter((x) => d.has(x)); return chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) ? `${ten.get(q)} ~ ${p.q.slice(0, 50)}: ${chung.join(", ")}` : null; }).filter(Boolean); });
   if (process.env.DO_KHO) console.log("Câu gần trùng kho Tin học và Công nghệ 4, kho cuối kì I lớp 5:\n" + ganTrung.join("\n"));
-  assert.deepEqual(ganTrung, [], "đề bài gần trùng câu của kho Tin học và Công nghệ 4 hay kho cuối kì I lớp 5");
+  // đã xem: bánh của xe điện lắp trên trục nào (lớp 5) và mỗi bộ phận của bập bênh lắp từ chi tiết nào (lớp 4) là hai câu khác nhau. Cặp này lên
+  // xuống quanh mức một nửa: “chi tiết” có là cụm hay gặp hay không tuỳ số câu của kho cuối kì I (Phiên BS5-hk1-tin-congnghe thêm 90 câu)
+  const DA_XEM_GAN = ["congnghe:ngau-nhien#1 ~ Theo hướng dẫn, mỗi bộ phận của mô hình bập bênh đ"];
+  assert.deepEqual(ganTrung.filter((s) => !DA_XEM_GAN.some((d) => s.startsWith(d))), [], "đề bài gần trùng câu của kho Tin học và Công nghệ 4 hay kho cuối kì I lớp 5: xem tay, khác nhau thì ghi vào DA_XEM_GAN");
 }
 
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn ở OnUp-Book (bỏ dấu, gộp nguyên âm), nếu có ----------
