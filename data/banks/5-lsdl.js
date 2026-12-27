@@ -5,7 +5,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Chủ đề 1 Đất nước và con người Việt Nam (Bài 1–4), Chủ đề 2 Những quốc gia đầu tiên trên lãnh thổ Việt Nam (Bài 5–7), Chủ đề 3 đến
      Bài 10 (Bài 8–10); Bài 11 là ôn tập, không có chủ đề riêng. Chữ chủ đề theo tên bài; tên Bài 1 và Bài 10 rút gọn cho vừa mã đề “Ôn chủ
      đề” (80 kí tự). Câu tự soạn. Hai đề cố định chia đúng ma trận của "lsdl5-ck1-ngau-nhien" (data/banks/index.js); cùng các câu riêng ở
-     cuối là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) 3 câu: một câu ở mỗi đề cố định, một câu riêng. Như sách in năm 2026: 34 đơn vị
+     cuối là kho của đề ngẫu nhiên, mỗi ô (chủ đề, mức) có một câu ở mỗi đề cố định, từ một câu riêng. Như sách in năm 2026: 34 đơn vị
      hành chính cấp tỉnh (28 tỉnh, 6 thành phố), địa danh theo tỉnh, thành phố mới; “hoà”, “thuỷ”. Hình (sơ đồ vị trí tiếp giáp, lược đồ
      hai quần đảo, biểu đồ cột số dân, trục thời gian, lược đồ dời đô) đọc lại bằng code; năm của các sự kiện, số năm: tests/lsdl5-ck1.js. */
   "lsdl5-ck1-de1": {
@@ -76,8 +76,10 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", type: "tf4", q: "Nhóm của Bình chuẩn bị giới thiệu về thầy giáo Chu Văn An. Mỗi ý sau đúng hay sai?", o: ["Ông nổi tiếng vì xâu được sợi chỉ qua con ốc nhờ con kiến.", "Ông từng đứng đầu Quốc Tử Giám và dạy học cho các hoàng tử.", "Ông dâng sớ xin vua chém bảy viên quan nịnh thần.", "Vua không nghe theo, ông từ quan về Chí Linh dạy học, viết sách."], a: [false, true, true, true], x: "Chu Văn An nổi tiếng học rộng, cương trực; ông từng làm người đứng đầu Quốc Tử Giám, dạy các hoàng tử. Ông dâng Thất trảm sớ xin chém bảy nịnh thần; vua không nghe, ông về Chí Linh dạy học, viết sách. Chuyện xâu chỉ qua con ốc là chuyện về cậu bé thần đồng Nguyễn Hiền.", lv: 3 }
     ]
   },
-  /* Câu riêng của đề ngẫu nhiên Lịch sử và Địa lí 5 cuối kì I (Phiên N5-ck1-lsdl): 25 câu, mỗi ô (chủ đề, mức) của ma trận một câu, chia
-     đúng ma trận như hai đề cố định. Kho của đề ngẫu nhiên = 50 câu của hai đề cố định ở trên + 25 câu này. */
+  /* Câu riêng của đề ngẫu nhiên Lịch sử và Địa lí 5 cuối kì I: 50 câu. 25 câu đầu (Phiên N5-ck1-lsdl) mỗi ô (chủ đề, mức) của ma trận một
+     câu, chia đúng ma trận như hai đề cố định; 25 câu sau (Phiên BS4-5-hk1-lsdl) chỉ ở ô có rút, để mười chủ đề Bài 1–10 đều có 10 câu cho
+     đề “Ôn chủ đề”. Kho của đề ngẫu nhiên = 50 câu của hai đề cố định ở trên + 50 câu này; đề bài, lựa chọn, lời giải không ghi sẵn đáp án
+     của câu khác trong kho. tests/lsdl5-ck1.js so đáp án từng câu với bảng viết theo sách. */
   "lsdl5-ck1-ngau-nhien": {
     note: "Lịch sử và Địa lí 5 (bản chỉnh sửa năm 2026), Bài 1–11. Trường đã học Bài 12 (Khởi nghĩa Lam Sơn và Triều Hậu Lê) thì ôn thêm bài đó trong sách; trường dạy theo thứ tự khác thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 5: xem thông báo của Sở.",
     questions: [
@@ -107,7 +109,80 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Phía bắc", "Phía nam", "Phía đông", "Phía tây"], x: "Mũi tên chỉ hướng bắc hướng lên phía trên lược đồ, mà thành Đại La nằm ở phía trên kinh đô cũ Hoa Lư. Vậy đoàn thuyền đi về phía bắc. Ra Đại La, nhà vua đặt tên kinh đô mới là Thăng Long.", lv: 3 },
       { topic: "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", type: "mc", q: "Thượng hoàng nhà Trần triệu tập những ai về điện Diên Hồng để hỏi ý kiến nên hoà hay nên đánh quân Mông – Nguyên?", o: ["Các vị bô lão trong cả nước", "Các sứ thần nhà Nguyên đang ở kinh thành", "Các nhà sư ở chùa Dâu", "Các thương nhân nước ngoài"], x: "Tại Hội nghị Diên Hồng, các vị bô lão đồng thanh hô “Đánh!”, thể hiện quyết tâm đánh giặc của cả dân tộc.", lv: 1 },
       { topic: "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", type: "mc", q: "Không được dự bàn việc nước vì còn nhỏ tuổi, Trần Quốc Toản về nhà tập hợp người, luyện võ, dựng cờ đánh giặc. Câu chuyện cho thấy điều gì ở người thiếu niên này?", o: ["Lòng yêu nước, căm thù giặc và ý chí lớn", "Thích được vua ban thưởng quả cam", "Muốn được làm quan to trong triều", "Không muốn nghe lời nhà vua"], x: "Trần Quốc Toản còn nhỏ tuổi nhưng căm giận quân xâm lược đến bóp nát quả cam vua ban lúc nào không biết. Về nhà, Quốc Toản tập hợp gia nô, ngày đêm luyện tập, cho thêu lên lá cờ dòng chữ “Phá cường địch, báo hoàng ân” rồi xông pha đánh giặc.", lv: 2 },
-      { topic: "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", type: "order", q: "Hãy xếp các sự kiện thời nhà Trần sau đây theo thứ tự diễn ra, sự kiện sớm nhất đứng đầu.", o: ["Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh", "Quân Mông Cổ sang xâm lược lần thứ nhất", "Hội nghị Diên Hồng", "Chiến thắng Bạch Đằng, bắt sống Ô Mã Nhi"], x: "Trần Cảnh lên ngôi năm 1226 (Lý Chiêu Hoàng nhường ngôi), mở đầu Triều Trần. Năm 1258, quân Mông Cổ xâm lược lần thứ nhất. Đầu năm 1285, Hội nghị Diên Hồng họp. Năm 1288, quân dân nhà Trần thắng lớn trên sông Bạch Đằng, bắt sống Ô Mã Nhi.", lv: 3 }
+      { topic: "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", type: "order", q: "Hãy xếp các sự kiện thời nhà Trần sau đây theo thứ tự diễn ra, sự kiện sớm nhất đứng đầu.", o: ["Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh", "Quân Mông Cổ sang xâm lược lần thứ nhất", "Hội nghị Diên Hồng", "Chiến thắng Bạch Đằng, bắt sống Ô Mã Nhi"], x: "Trần Cảnh lên ngôi năm 1226 (Lý Chiêu Hoàng nhường ngôi), mở đầu Triều Trần. Năm 1258, quân Mông Cổ xâm lược lần thứ nhất. Đầu năm 1285, Hội nghị Diên Hồng họp. Năm 1288, quân dân nhà Trần thắng lớn trên sông Bạch Đằng, bắt sống Ô Mã Nhi.", lv: 3 },
+      { topic: "Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca", type: "mc", q: "Trên đất liền nước ta, đi từ Bắc vào Nam mất nhiều thời gian hơn hẳn đi từ biên giới phía tây ra bờ biển. Điều đó cho thấy phần đất liền có hình dạng thế nào?",
+        o: ["Dài theo chiều bắc – nam, hẹp ngang", "Rộng theo chiều đông – tây, ngắn dọc", "Gần tròn, các phía rộng như nhau", "Gần vuông, bốn cạnh dài bằng nhau"],
+        x: "Nhìn trên bản đồ, phần đất liền nước ta cong như chữ S: từ bắc xuống nam rất xa, còn từ tây sang đông thì gần hơn nhiều.", lv: 2 },
+      { topic: "Thiên nhiên Việt Nam", type: "num", q: "Bạn Khoa kẻ một băng giấy thành 20 ô bằng nhau, coi cả băng giấy là diện tích phần đất liền nước ta. Khoa cần tô bao nhiêu ô để chỉ phần đồi núi?", ans: 15, unit: "ô",
+        x: "Đồi núi chiếm 3/4 diện tích đất liền nước ta, còn lại là đồng bằng. Số ô chỉ đồi núi: 20 × 3 : 4 = 15 (ô).", lv: 3 },
+      { topic: "Biển, đảo Việt Nam", type: "mc", q: "Lễ Khao lề thế lính Hoàng Sa gắn với người dân đảo nào?",
+        o: ["Lý Sơn", "Phú Quốc", "Cát Bà", "Côn Sơn"],
+        x: "Ngày trước, người trong đội Hoàng Sa được chọn từ xã An Vĩnh, nay là một phần của đặc khu Lý Sơn. Bà con làm lễ để tưởng nhớ họ và cầu bình an cho những người đi biển.", lv: 1 },
+      { topic: "Biển, đảo Việt Nam", type: "tf", q: "Thời Pháp thuộc, trên đảo Hoàng Sa có dựng bia chủ quyền của Việt Nam.", a: true,
+        x: "Đúng. Người Pháp, khi đó đang cai trị nước ta, cho dựng bia năm 1938 và đặt đơn vị hành chính ở đây. Đó là những bằng chứng cho thấy quần đảo là của nước ta.", lv: 1 },
+      { topic: "Biển, đảo Việt Nam", type: "mc", q: "Lớp 5A viết thư thăm các chú bộ đội ở quần đảo Trường Sa. Nội dung nào phù hợp nhất?",
+        o: ["Cảm ơn các chú, kể chuyện học tập của lớp", "Hỏi đơn vị của các chú có bao nhiêu tàu, súng", "Nhờ các chú bẻ san hô gửi về làm quà", "Khuyên các chú sớm rời đảo về đất liền"],
+        x: "Lời hỏi thăm, lời cảm ơn động viên các chú yên tâm giữ đảo. Số tàu, số súng của đơn vị là bí mật quân sự; bẻ san hô làm hại biển.", lv: 3 },
+      { topic: "Biển, đảo Việt Nam", type: "mc", q: "Trên mạng có người đăng bản đồ Việt Nam mà không vẽ quần đảo Hoàng Sa, quần đảo Trường Sa. Bạn nên làm gì?",
+        o: ["Không chia sẻ, báo cho bố mẹ, thầy cô biết", "Chia sẻ ngay để nhiều người cùng xem", "Lưu lại để dùng khi làm bài tập Địa lí", "Vào bình luận, chửi người đăng bản đồ"],
+        x: "Hai quần đảo là một phần lãnh thổ nước ta nên bản đồ ấy vẽ sai. Người lớn biết cách báo để bài sai được gỡ xuống; lời chửi mắng không giúp ai hiểu đúng hơn.", lv: 3 },
+      { topic: "Dân cư và dân tộc ở Việt Nam", type: "num", q: "Số dân năm 2024 của ba nước (triệu người): Thái Lan 71,7; Việt Nam 101,3; Mi-an-ma 57,5. Nước ta nhiều hơn nước ít dân nhất trong ba nước này bao nhiêu triệu người?", ans: 43.8, unit: "triệu",
+        x: "Trong ba nước, Mi-an-ma ít dân nhất: 57,5 triệu người. Nước ta nhiều hơn: 101,3 − 57,5 = 43,8 (triệu người).", lv: 3 },
+      { topic: "Nhà nước Văn Lang, Nhà nước Âu Lạc", type: "mc", q: "Nhà nước Văn Lang ra đời trên lưu vực các con sông thuộc vùng đất nào ngày nay?",
+        o: ["Bắc Bộ và Bắc Trung Bộ", "Vùng ven biển Nam Trung Bộ", "Đồng bằng sông Cửu Long", "Vùng cao nguyên ở phía nam"],
+        x: "Sông Hồng, sông Mã, sông Cả chảy qua vùng đất ấy. Ven sông đất bằng phẳng, sẵn nước nên người Việt cổ sớm tụ họp, lập làng.", lv: 1 },
+      { topic: "Nhà nước Văn Lang, Nhà nước Âu Lạc", type: "mc", q: "Truyền thuyết nào kể chuyện nhân dân thời Hùng Vương đánh đuổi giặc ngoại xâm?",
+        o: ["Thánh Gióng", "Sơn Tinh, Thuỷ Tinh", "Con Rồng cháu Tiên", "Bánh chưng, bánh giầy"],
+        x: "Truyện kể cậu bé làng Gióng vươn vai thành tráng sĩ, cưỡi ngựa sắt xông ra trận, đánh tan giặc Ân rồi bay về trời.", lv: 1 },
+      { topic: "Nhà nước Văn Lang, Nhà nước Âu Lạc", type: "mc", q: "Ở kinh đô xưa của nước Âu Lạc, người ta đào được rất nhiều mũi tên bằng đồng và cả khuôn đúc mũi tên. Điều này cho thấy người Âu Lạc:",
+        o: ["Biết chế tạo vũ khí để giữ nước", "Chỉ sống bằng nghề săn thú rừng", "Chỉ biết đúc đồng làm đồ trang sức", "Phải mua hết vũ khí của nước khác"],
+        x: "Có khuôn đúc nghĩa là người Âu Lạc tự làm lấy mũi tên, không phải đi mua. Có hố chứa tới hàng nghìn chiếc: đi săn không cần nhiều đến thế, đó là vũ khí để đánh giặc.", lv: 2 },
+      { topic: "Nhà nước Văn Lang, Nhà nước Âu Lạc", type: "tf4", q: "Mỗi ý sau về hai nhà nước Văn Lang, Âu Lạc đúng hay sai?",
+        o: ["Âu Lạc ra đời trước Văn Lang.", "Âu Lạc tồn tại lâu hơn Văn Lang.", "Kinh đô của Âu Lạc nay thuộc Hà Nội.", "Cả hai nhà nước đều có từ trước Công nguyên."],
+        a: [false, false, true, true],
+        x: "Văn Lang ra đời trước và kéo dài mấy trăm năm. Âu Lạc ra đời sau, chỉ tồn tại khoảng 30 năm, kinh đô nay thuộc xã Đông Anh, Hà Nội. Cả hai đều có từ trước Công nguyên.", lv: 2 },
+      { topic: "Vương quốc Phù Nam", type: "mc", q: "Theo các nhà nghiên cứu, Vương quốc Phù Nam có từ khoảng thế kỉ nào?",
+        o: ["Thế kỉ I", "Thế kỉ V", "Thế kỉ X", "Thế kỉ XV"],
+        x: "Nhờ những di tích, hiện vật tìm thấy trong lòng đất, ta biết Phù Nam ra đời cách ngày nay gần hai nghìn năm.", lv: 1 },
+      { topic: "Vương quốc Phù Nam", type: "mc", q: "Tượng Phật Bình Hoà của cư dân Phù Nam tạc đức Phật ở tư thế nào?",
+        o: ["Đứng trên toà sen", "Ngồi xếp bằng trên toà sen", "Nằm nghiêng, tay gối đầu", "Quỳ gối, hai tay chắp lại"],
+        x: "Pho tượng có mái tóc xoăn, mình khoác áo choàng, hai tay để ngang ngực. Tạc được như vậy từ một thân gỗ, người thợ phải rất khéo tay.", lv: 1 },
+      { topic: "Vương quốc Phù Nam", type: "mc", q: "Ở di tích Nền Chùa còn nhiều thân gỗ to, đầu vót nhọn, cắm sâu trong đất. Dấu vết này giúp ta đoán được điều gì?",
+        o: ["Nhà ở được dựng cao trên cọc", "Người xưa đào hang sâu để ở", "Nơi đây từng có rừng cây bị cháy", "Nơi đây từng là cánh đồng lúa rộng"],
+        x: "Vùng này hay bị ngập nên cư dân đóng cọc rồi dựng nhà cao hơn mặt đất.", lv: 2 },
+      { topic: "Vương quốc Phù Nam", type: "tf4", q: "Mỗi ý sau về Vương quốc Phù Nam đúng hay sai?",
+        o: ["Cư dân Phù Nam chưa biết xây công trình bằng gạch, đá.", "Phù Nam ra đời sau Nhà nước Văn Lang.", "Khi Phù Nam ra đời, nước Âu Lạc vẫn còn.", "Truyền thuyết về Hỗn Điền và Liễu Diệp có chi tiết tưởng tượng."],
+        a: [false, true, false, true],
+        x: "Ở Gò Cây Thị vẫn thấy nền móng xây bằng gạch, đá. Phù Nam ra đời sau Công nguyên, lúc ấy Văn Lang và Âu Lạc đều không còn. Chuyện thần báo mộng là chi tiết tưởng tượng.", lv: 2 },
+      { topic: "Vương quốc Chăm-pa", type: "mc", q: "Ở khu tháp Mỹ Sơn của người Chăm, đứng quanh ngôi tháp chính là gì?",
+        o: ["Những ngôi tháp nhỏ hơn", "Những ngôi tháp to hơn", "Bốn tháp canh ở bốn góc", "Những tháp chuông bằng gỗ"],
+        x: "Khu tháp Bánh Ít cũng như vậy: tháp chính cao nhất ở giữa đỉnh đồi, ba ngọn tháp thấp hơn ở gần đó.", lv: 1 },
+      { topic: "Vương quốc Chăm-pa", type: "order", q: "Sắp xếp các việc trong truyền thuyết về tháp Pô Klong Ga-rai theo thứ tự trước, sau.",
+        o: ["Đôi rồng trắng quấn quanh Po Ong, vết ghẻ biến mất", "Con voi trắng đến quỳ trước Po Ong, rước ông về", "Po Ong làm vua, cho đào mương dẫn nước", "Tháp được xây để nhớ ơn nhà vua"],
+        x: "Po Ong vốn là cậu bé bị ghẻ khắp người. Nhà vua mất mà không có con nối ngôi nên ông được đưa vào cung. Ông chăm lo cho dân, vì thế sau này được dân tôn kính.", lv: 1 },
+      { topic: "Vương quốc Chăm-pa", type: "mc", q: "Nhiều đền tháp Chăm bị hư hỏng đang được sửa chữa. Người ta sửa như vậy chủ yếu để làm gì?",
+        o: ["Giữ lại di sản quý của người xưa", "Làm cho tháp trông như mới xây", "Xây cho tháp cao, to hơn trước", "Chuyển tháp về viện bảo tàng"],
+        x: "Đền tháp đã đứng đó hàng trăm năm, mất đi thì không làm lại được như cũ. Vì vậy khi sửa, người thợ giữ lại tối đa phần còn từ xưa, chỉ chữa chỗ hỏng, không làm cho tháp mới tinh.", lv: 2 },
+      { topic: "Vương quốc Chăm-pa", type: "mc", q: "Vào lễ hội Ka-tê, rất đông đồng bào Chăm về các đền tháp. Việc này cho thấy điều gì?",
+        o: ["Đền tháp vẫn gắn bó với người Chăm", "Đền tháp nay chỉ để khách tham quan", "Người Chăm vẫn sống trong các đền tháp", "Đền tháp mới được xây để mở hội"],
+        x: "Đền tháp không chỉ là di tích cho du khách. Mỗi năm, nhiều bà con Chăm vẫn về đây dự hội, giữ phong tục của cha ông.", lv: 2 },
+      { topic: "Đấu tranh giành độc lập thời kì Bắc thuộc", type: "mc", q: "Đánh đuổi xong quân nhà Lương, Lý Bí lên ngôi vua, đặt tên nước là Vạn Xuân (“vạn” là mười nghìn, ý nói rất nhiều). Tên nước ấy gửi gắm mong muốn gì?",
+        o: ["Đất nước bền lâu, mãi yên vui", "Nhà vua sống lâu đến vạn tuổi", "Quanh năm trời ấm, hoa nở", "Dân số tăng lên mười nghìn người"],
+        x: "“Vạn xuân” nghĩa là muôn mùa xuân. Sử cũ ghi nhà vua mong đất nước truyền đến muôn đời.", lv: 2 },
+      { topic: "Triều Lý và việc định đô ở Thăng Long", type: "mc", q: "Công trình nào ở Hà Nội là kiến trúc tiêu biểu của Triều Lý?",
+        o: ["Chùa Một Cột", "Thành Cổ Loa", "Nhà hát Lớn", "Lăng Chủ tịch Hồ Chí Minh"],
+        x: "Ngôi chùa nhỏ dựng trên một cột lớn giữa hồ nước, trông như một bông sen. Chùa có từ thời vua Lý Thái Tông, cách nay gần một nghìn năm.", lv: 1 },
+      { topic: "Triều Lý và việc định đô ở Thăng Long", type: "mc", q: "Tương truyền, khi đánh quân Tống, bài thơ nào được ngâm vang làm quân sĩ thêm hăng hái?",
+        o: ["Nam quốc sơn hà", "Phò giá về kinh", "Qua Đèo Ngang", "Cảnh khuya"],
+        x: "Lý Thường Kiệt cho người ngâm bài thơ này. Bài thơ nói rằng nước Nam có vua của mình, kẻ nào sang xâm phạm sẽ bị đánh bại.", lv: 1 },
+      { topic: "Triều Lý và việc định đô ở Thăng Long", type: "mc", q: "Xã của Hà sắp xây một ngôi trường cho cả xã. Nếu học theo cách vua Lý Thái Tổ chọn nơi đặt kinh đô, xã nên chọn khu đất nào?",
+        o: ["Cao ráo, bằng phẳng, ở giữa xã", "Ven sông, mát mẻ, mùa mưa hay ngập", "Trên đỉnh đồi cao, nhìn được cả xã", "Cuối xã, đất rộng, rất yên tĩnh"],
+        x: "Nhà vua chọn thành Đại La vì nơi đó rộng, phẳng, cao ráo, bốn phương dễ tụ họp về. Trường đặt ở chỗ như vậy thì bạn nào đi học cũng tiện.", lv: 3 },
+      { topic: "Triều Lý và việc định đô ở Thăng Long", type: "num", q: "Triều Lý được lập năm 1009 và kết thúc năm 1226. Trong khoảng thời gian này có trọn vẹn một thế kỉ. Đó là thế kỉ thứ mấy? (Ghi bằng số thường, ví dụ: 7)", ans: 12,
+        x: "Thế kỉ XII bắt đầu từ năm 1101, hết vào năm 1200: cả hai mốc đều thuộc thời Triều Lý. Thế kỉ XI bắt đầu từ năm 1001, khi chưa có Triều Lý; thế kỉ XIII đến năm 1300 mới hết.", lv: 3 },
+      { topic: "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", type: "mc", q: "Yết Kiêu, Dã Tượng là gia nô (người hầu trong nhà quý tộc), nhưng đã lập nhiều công lớn khi đánh quân Mông – Nguyên. Điều này cho thấy gì?",
+        o: ["Mọi tầng lớp đều góp sức đánh giặc", "Gia nô nào thời Trần cũng là tướng giỏi", "Chỉ gia nô mới giỏi đánh trận", "Quân Mông – Nguyên yếu nên dễ thắng"],
+        x: "Yết Kiêu giỏi đánh trận dưới nước, Dã Tượng giỏi điều khiển voi. Từ vua, quan đến người dân, gia nô đều chung lòng nên Đại Việt thắng được giặc mạnh.", lv: 2 }
     ]
   },
   /* ---------- Lịch sử và Địa lí 5 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 12–27; Phiên N5-ck2-lsdl) ----------

@@ -232,9 +232,10 @@ window.ONTAP_SEED_BANKS = [
       "Ô nhiễm không khí": [1, 0, 0], "Gió, bão và phòng chống bão": [1, 0, 1], "Ánh sáng": [1, 1, 1], "Âm thanh": [1, 1, 1],
       "Nhiệt độ và sự truyền nhiệt": [1, 1, 1], "Thực vật cần gì để sống": [1, 1, 0], "Động vật cần gì để sống": [0, 1, 0],
       "Chăm sóc cây trồng, vật nuôi": [0, 0, 1] } } },
-  /* Ngân hàng Lịch sử và Địa lí 4 cuối kì I (Phiên N3): kho câu = 28 câu riêng trong file + 50 câu của 2 đề cố định ở trên,
-     câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu; Bài 1 và Bài 4–10 mỗi bài
-     2 câu, Bài 11, 12, 13 (lịch sử) mỗi bài 3 câu, một câu mỗi mức; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. */
+  /* Ngân hàng Lịch sử và Địa lí 4 cuối kì I (Phiên N3): kho câu = 60 câu riêng trong file (28 câu của Phiên N3; 32 câu của Phiên
+     BS4-5-hk1-lsdl, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Ma trận
+     [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu; Bài 1 và Bài 4–10 mỗi bài 2 câu, Bài 11, 12, 13 (lịch sử) mỗi bài
+     3 câu, một câu mỗi mức; ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. */
   { id: "lsdl4-ck1-ngau-nhien", title: "Lịch sử và Địa lí 4 · Cuối kì I · Đề ngẫu nhiên", grade: 4, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "4-lsdl.js",
     pool: { from: ["lsdl4-ck1-de1", "lsdl4-ck1-de2"], matrix: {
       "Phương tiện học tập": [1, 0, 1], "Thiên nhiên Trung du và miền núi phía Bắc": [1, 1, 0],
@@ -1745,12 +1746,12 @@ window.ONTAP_SEED_BANKS = [
       "Chăm sóc sức khoẻ tuổi dậy thì": [1, 1, 1], "Phòng tránh bị xâm hại": [1, 0, 1], "Chức năng của môi trường đối với sinh vật": [1, 1, 0],
       "Tác động của con người đến môi trường": [1, 1, 1] } } },
 
-  /* Lịch sử và Địa lí 5 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 1–11; Phiên N5-ck1-lsdl). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
-     Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 10 chủ đề theo tên Bài 1–10 (Bài 11 là ôn tập): Địa lí 11
-     câu (Bài 1–4), Lịch sử 14 câu (Bài 5–10); Bài 1, 2, 4, 8, 10 mỗi bài 3 câu (một câu mỗi mức), các bài khác 2 câu. Mỗi ô (chủ đề, mức)
-     rút 1 câu và có 3 câu: một câu ở mỗi đề cố định, một câu riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một đề cố định
-     vẫn gặp câu mới. Không có câu tự luận. */
+  /* Lịch sử và Địa lí 5 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 1–11; Phiên N5-ck1-lsdl). Kho câu =
+     50 câu riêng trong file (25 câu của Phiên N5-ck1-lsdl; 25 câu của Phiên BS4-5-hk1-lsdl, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”) +
+     50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 10 chủ đề
+     theo tên Bài 1–10 (Bài 11 là ôn tập): Địa lí 11 câu (Bài 1–4), Lịch sử 14 câu (Bài 5–10); Bài 1, 2, 4, 8, 10 mỗi bài 3 câu (một câu
+     mỗi mức), các bài khác 2 câu. Mỗi ô (chủ đề, mức) rút 1 câu và có từ 3 câu: một câu ở mỗi đề cố định, từ một câu riêng; hai đề cố định chia đúng ma trận, nên học sinh đã làm một đề cố
+     định vẫn gặp câu mới. Không có câu tự luận. */
   { id: "lsdl5-ck1-de1", title: "Lịch sử và Địa lí 5 · Cuối kì I · Đề 1", grade: 5, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "5-lsdl.js" },
   { id: "lsdl5-ck1-de2", title: "Lịch sử và Địa lí 5 · Cuối kì I · Đề 2", grade: 5, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "5-lsdl.js" },
   { id: "lsdl5-ck1-ngau-nhien", title: "Lịch sử và Địa lí 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Lịch sử và Địa lí", minutes: 35, n: 25, file: "5-lsdl.js",
@@ -3857,11 +3858,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Chuỗi thức ăn", 10, "ck2"], ["Vai trò của thực vật trong chuỗi thức ăn", 10, "ck2"]
   ],
   "4-lsdl.js": [
-    ["Phương tiện học tập", 6, "ck1"], ["Thiên nhiên Trung du và miền núi phía Bắc", 6, "ck1"],
-    ["Dân cư, sản xuất ở Trung du và miền núi phía Bắc", 6, "ck1"], ["Đền Hùng và lễ giỗ Tổ Hùng Vương", 8, "ck1"],
-    ["Thiên nhiên Đồng bằng Bắc Bộ", 6, "ck1"], ["Dân cư, sản xuất ở Đồng bằng Bắc Bộ", 7, "ck1"],
-    ["Sông Hồng và văn minh sông Hồng", 9, "ck1"], ["Thăng Long – Hà Nội", 9, "ck1"], ["Văn Miếu – Quốc Tử Giám", 10, "ck1"],
-    ["Văn hoá vùng Trung du và miền núi phía Bắc", 6, "ck1"], ["Văn hoá vùng Đồng bằng Bắc Bộ", 5, "ck1"],
+    ["Phương tiện học tập", 10, "ck1"], ["Thiên nhiên Trung du và miền núi phía Bắc", 10, "ck1"],
+    ["Dân cư, sản xuất ở Trung du và miền núi phía Bắc", 10, "ck1"], ["Đền Hùng và lễ giỗ Tổ Hùng Vương", 10, "ck1"],
+    ["Thiên nhiên Đồng bằng Bắc Bộ", 10, "ck1"], ["Dân cư, sản xuất ở Đồng bằng Bắc Bộ", 10, "ck1"],
+    ["Sông Hồng và văn minh sông Hồng", 10, "ck1"], ["Thăng Long – Hà Nội", 10, "ck1"], ["Văn Miếu – Quốc Tử Giám", 10, "ck1"],
+    ["Văn hoá vùng Trung du và miền núi phía Bắc", 10, "ck1"], ["Văn hoá vùng Đồng bằng Bắc Bộ", 10, "ck1"],
     ["Thiên nhiên Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"], ["Dân cư, sản xuất ở Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"],
     ["Văn hoá vùng Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"], ["Truyền thống yêu nước, cách mạng ở Bắc Trung Bộ và Nam Trung Bộ", 10, "ck2"],
     ["Cố đô Huế", 10, "ck2"], ["Phố cổ Hội An", 10, "ck2"], ["Lễ hội Cồng chiêng Tây Nguyên", 10, "ck2"], ["Thiên nhiên Nam Bộ", 10, "ck2"],
@@ -3922,10 +3923,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Chức năng của môi trường đối với sinh vật", 10, "ck2"], ["Tác động của con người đến môi trường", 10, "ck2"]
   ],
   "5-lsdl.js": [
-    ["Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca", 9, "ck1"], ["Thiên nhiên Việt Nam", 9, "ck1"],
-    ["Biển, đảo Việt Nam", 6, "ck1"], ["Dân cư và dân tộc ở Việt Nam", 9, "ck1"], ["Nhà nước Văn Lang, Nhà nước Âu Lạc", 6, "ck1"],
-    ["Vương quốc Phù Nam", 6, "ck1"], ["Vương quốc Chăm-pa", 6, "ck1"], ["Đấu tranh giành độc lập thời kì Bắc thuộc", 9, "ck1"],
-    ["Triều Lý và việc định đô ở Thăng Long", 6, "ck1"], ["Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", 9, "ck1"],
+    ["Vị trí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca", 10, "ck1"], ["Thiên nhiên Việt Nam", 10, "ck1"],
+    ["Biển, đảo Việt Nam", 10, "ck1"], ["Dân cư và dân tộc ở Việt Nam", 10, "ck1"], ["Nhà nước Văn Lang, Nhà nước Âu Lạc", 10, "ck1"],
+    ["Vương quốc Phù Nam", 10, "ck1"], ["Vương quốc Chăm-pa", 10, "ck1"], ["Đấu tranh giành độc lập thời kì Bắc thuộc", 10, "ck1"],
+    ["Triều Lý và việc định đô ở Thăng Long", 10, "ck1"], ["Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên", 10, "ck1"],
     ["Khởi nghĩa Lam Sơn và Triều Hậu Lê", 10, "ck2"], ["Triều Nguyễn", 10, "ck2"], ["Cách mạng tháng Tám năm 1945", 10, "ck2"],
     ["Chiến dịch Điện Biên Phủ năm 1954", 10, "ck2"], ["Chiến dịch Hồ Chí Minh năm 1975", 10, "ck2"], ["Đất nước Đổi mới", 10, "ck2"],
     ["Nước Cộng hoà Nhân dân Trung Hoa", 10, "ck2"], ["Nước Cộng hoà Dân chủ Nhân dân Lào", 10, "ck2"], ["Vương quốc Cam-pu-chia", 10, "ck2"],
