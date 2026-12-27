@@ -14,7 +14,7 @@
 // 20 °C, mùa mưa, biên độ nhiệt năm tính lại từ hình, mỗi ý đúng/sai và mỗi lựa chọn xét lại bằng số đọc từ hình); chữ trong hình từ cỡ 13,
 // trong khung, không đè nhau. Câu riêng nào cũng có kiểm tra đáp án: số liệu của sách ở SO_LIEU, câu nối so với bảng ghép (noi), câu đúng/sai
 // 4 ý so với bảng ý đúng, ý sai theo sách (theoSach) hoặc tính từ số liệu (luat), câu sắp xếp theo bảng trình tự (theoNam, theoChang), câu
-// trắc nghiệm so với DAP_AN (ghi trang sách); ba hình của câu riêng đọc lại bằng code: biểu đồ khí hậu của địa điểm C (docBieuDo), biểu đồ
+// trắc nghiệm so với DAP_AN (ghi trang sách); ba hình của câu riêng đọc lại bằng code: biểu đồ khí hậu của địa điểm M (docBieuDo), biểu đồ
 // cột lưu lượng nước 12 tháng (docLuuLuong), biểu đồ đường nhiệt độ qua các giai đoạn (docNhietDo); mọi năm ghi ở câu riêng có trong NAM_SACH
 // (kèm trang) hoặc là năm của số liệu tự đặt; rồi tự cài lỗi vào từng câu riêng (đổi đáp án, đảo ý, đổi ô, đổi từng số), phép kiểm phải báo.
 // GDCD: câu tục ngữ, thành ngữ, các bước lập kế hoạch thực hiện mục tiêu (BUOC, theo sách). Câu trả lời bằng
@@ -443,7 +443,7 @@ const CHECKS = [
     assert.ok(v === C.ngay && v === (Date.UTC(2001, t2 - 1, d2) - Date.UTC(2001, t1 - 1, d1)) / 864e5 + 1 && q.unit === "ngày" && q.x.includes(`${doan.join(" + ")} = ${v} (ngày)`), "lời giải ghi phép cộng"); return v; } },
   // Địa lí Bài 4, tr. 116–119
   { id: L.pool, has: "Xếp ba đai đó theo độ cao", right: theoChang(BA_DAI) },
-  { id: L.pool, has: "nhiệt độ, lượng mưa 12 tháng của địa điểm C", right: (q) => {
+  { id: L.pool, has: "nhiệt độ, lượng mưa 12 tháng của địa điểm M", right: (q) => {
     const { mua, nhiet } = docBieuDo(q.svg), nong = viTriLon(nhiet), max = Math.max(...nhiet), min = Math.min(...nhiet);
     // không tháng nào nóng trên 25 °C: không phải đồng bằng, ven biển (đai nhiệt đới); có tháng dưới 20 °C: miền Bắc
     assert.ok(max < SO_LIEU.muaHaDaiThap - 3 && min < 15 && q.x.includes(`tháng ${nong}) cũng chỉ khoảng ${nf1(max)} °C`) && q.x.includes(`trên ${SO_LIEU.muaHaDaiThap} °C`) && q.x.includes(`Tháng ${viTriNho(nhiet)} chỉ khoảng ${nf1(min)} °C`), "lời giải ghi đúng số đọc từ hình");
@@ -484,7 +484,7 @@ const CHECKS = [
     const [l1, l2, c1, c2] = so(/mùa lũ tăng từ ([\d ]+) lên ([\d ]+) m³\/s, lưu lượng mùa cạn giảm từ (\d+) xuống (\d+) m³\/s/, q.q);
     assert.ok(l2 > l1 && c2 < c1 && q.x.includes(`Mùa lũ tăng thêm ${l2 - l1} m³/s, mùa cạn giảm đi ${c1 - c2} m³/s`), "lời giải ghi mức tăng, mức giảm"); return mot(q, /^Vừa chống ngập .*, vừa giữ nước/); } },
   { id: L.pool, has: "loài hoa ưa lạnh trước đây mọc từ độ cao", right: (q) => { const [a, b] = so(/từ độ cao ([\d ]+) m, nay chỉ còn từ ([\d ]+) m trở lên/, q.q); assert.ok(b > a, "giới hạn dưới của loài hoa lùi lên cao"); return mot(q, /^Trời ấm lên/); } },
-  { id: L.pool, has: "Nối mỗi thay đổi với thành phần tự nhiên", right: noi([["lội bộ qua được con sông", /^Thuỷ văn$/], ["Đất ruộng", /^Thổ nhưỡng$/], ["san hô", /^Sinh vật$/], ["ngày nóng trên 37 °C", /^Thời tiết$/]]) },
+  { id: L.pool, has: "Nối mỗi thay đổi với thành phần tự nhiên", right: noi([["lội bộ qua được con sông", /^Thuỷ văn$/], ["Đất ruộng", /^Thổ nhưỡng$/], ["san hô", /^Sinh vật$/], ["ngày nóng trên 37 °C", /^Khí hậu$/]]) },
   { id: L.pool, has: "thành chuỗi nguyên nhân – kết quả", right: theoChang(CHUOI_BDKH) }
 ];
 // câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
@@ -495,10 +495,10 @@ const DAP_AN = [
   ["được dân gian gọi là Trạng Trình", /^Nguyễn Bỉnh Khiêm$/], ["loại hình biểu diễn nào quen thuộc", /^Hát chèo, hát tuồng, hát ả đào$/], ["Quan Âm nghìn mắt, nghìn tay", /^Chùa Bút Tháp \(Bắc Ninh\)$/], // tr. 45
   ["lúa mì, thịt của Mỹ chở qua Đại Tây Dương", /^Trang trại rộng, dùng nhiều máy móc/], ["kinh tế Pháp phát triển chậm hơn trước", /^Thua trận trước nước Phổ/], ["phần lớn các nước ở đây vẫn phải lệ thuộc vào Mỹ", /đầu tư rồi đem quân can thiệp/], // Bài 10, tr. 48–49
   ["Đảng Tự do và Đảng Bảo thủ thay nhau cầm quyền", /^Đều đặt lợi ích của giới chủ lên trước$/], ["Sau khi thống nhất đất nước, công nghiệp Đức", /^Cả nước dùng một loại tiền/], ["không chỉ thao túng kinh tế mà còn chi phối chính trị", /tranh cử để ra luật có lợi$/], // tr. 47–48
-  ["Phần lớn những người thợ đầu tiên", /^Nông dân mất ruộng/], ["lập ra tổ chức nào, được coi là chính đảng đầu tiên", /^Đồng minh những người cộng sản$/], ["chỉ đứng vững hơn hai tháng nên không có ý nghĩa gì", /^Đó là lần đầu dân nghèo có được một nhà nước cho mình$/], ["Nếu làm theo chủ trương của Quốc tế thứ nhất", /^Không sang làm thay, quyên tiền giúp/], // Bài 11, tr. 50–52
+  ["Phần lớn những người thợ đầu tiên", /^Nông dân mất ruộng/], ["lập ra tổ chức nào, được coi là chính đảng đầu tiên", /^Đồng minh những người cộng sản$/], ["chỉ đứng vững hơn hai tháng nên không có ý nghĩa gì", /^Đó là lần đầu công nhân có nhà nước của chính mình$/], ["Nếu làm theo chủ trương của Quốc tế thứ nhất", /^Không sang làm thay, quyên tiền giúp/], // Bài 11, tr. 50–52
   ["Nửa cuối mùa đông ở miền Bắc", /^Lạnh, ẩm/], ["đảo Cô Tô (Quảng Ninh) thường dễ chịu hơn trong đất liền", /^Nước biển nóng lên chậm hơn đất/], // Địa lí Bài 4, tr. 116–119
   ["băng tuyết phủ trắng Sa Pa", /^Du lịch đông khách, .*bị thiệt hại$/], ["vùng cuối nguồn không đủ nước ăn uống", /^Các địa phương cùng thoả thuận/], ["nạo vét và mở rộng kênh rạch", /^Mùa khô có nước tưới, mùa mưa tiêu úng/], ["ảnh hưởng thế nào tới người trồng cà phê", /^Dễ phơi hạt .* nhưng phải lo nước tưới$/],
-  ["Dù hồ đang ít nước, đập vẫn phải xả", /^Để cá tôm sống được/], ["khách gần như chỉ tới tắm biển vào mùa hạ", /^Mở thêm lễ hội, hội thảo/], // Bài 7, tr. 129–131
+  ["hồ chứa trên sông còn ít nước mà đập vẫn phải xả", /^Để cá tôm sống được/], ["khách gần như chỉ tới tắm biển vào mùa hạ", /^Mở thêm lễ hội, hội thảo/], // Bài 7, tr. 129–131
   ["nơi có cống ngăn mặn", /^Đóng trong mùa cạn, mở khi nước lũ/], ["làm gì có chuyện Trái Đất nóng lên", /^Phải xét số đo của nhiều năm/] // Bài 8, tr. 132–134
 ];
 
