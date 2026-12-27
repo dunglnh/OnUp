@@ -262,7 +262,7 @@ const NHOM_CAY = { "Sả, ớt, gừng": "Cây gia vị", "Bưởi, nhãn, xoài
 // Công nghệ 7, tr. 30–31: loại rừng theo mục đích sử dụng (rừng phòng hộ: đầu nguồn; chắn gió, chắn cát bay; chắn sóng, lấn biển; bảo vệ môi trường)
 const RUNG = [[/giữ nước ở đầu nguồn/, "phòng hộ"], [/chắn cát ven biển/, "phòng hộ"], [/ngập mặn chắn sóng/, "phòng hộ"], [/^vườn quốc gia$/, "đặc dụng"], [/keo trồng để bán gỗ/, "sản xuất"]];
 // Công nghệ 7, tr. 29: vai trò của rừng
-const LOI_ICH_RUNG = { "Làng nằm sau đồi cây ít nhà bị tốc mái khi có bão": "Chắn gió", "Loài lan quý tìm thấy trên núi đã được nhân ra nhiều chậu": "Lưu giữ nguồn gene",
+const LOI_ICH_RUNG = { "Làng nằm sau đồi cây ít nhà bị tốc mái khi có bão": "Chắn gió", "Loài lan quý tìm thấy trong rừng sâu đã được nhân ra nhiều chậu": "Lưu giữ nguồn gene",
   "Bàn ghế, khung cửa nhà tôi đều đóng từ gỗ keo": "Cung cấp nguyên liệu" };
 
 /* ---------- các câu cần tính ----------
@@ -338,7 +338,7 @@ const CHECKS = [
   { id: C.de2, has: "Tỉ lệ cây sống là bao nhiêu phần trăm", right: (q) => { const [tr, song] = soCua(/trồng (\d{1,3}(?: \d{3})*) cây.*có (\d{1,3}(?: \d{3})*) cây sống/, q.q); return (song / tr) * 100; } },
   // Tin học: câu riêng
   { id: T.pool, has: "số cây của bốn tổ", right: (q) => { // Tin học 7, tr. 31: dữ liệu có chữ tự căn trái, số tự căn phải
-    const o = Object.fromEntries([...q.q.matchAll(/ô ([A-Z]\d+) gõ ([^,]+)/g)].map((m) => [m[1], m[2]])), chuTrai = Object.keys(o).filter((c) => !/^\d+$/.test(o[c]));
+    const o = Object.fromEntries([...q.q.matchAll(/ô ([A-Z]\d+) gõ “([^”]+)”/g)].map((m) => [m[1], m[2]])), chuTrai = Object.keys(o).filter((c) => !/^\d+$/.test(o[c]));
     assert.ok(Object.keys(o).length === 4 && /không chỉnh gì thêm/.test(q.q), "bốn ô, không chỉnh căn lề"); assert.equal(chuTrai.length, 1, "chỉ một ô có chữ");
     assert.deepEqual(q.o.slice().sort(), Object.keys(o).map((c) => "Ô " + c).sort(), "lựa chọn là bốn ô của đề"); return "Ô " + chuTrai[0]; } },
   { id: T.pool, has: "Quán ăn nhẹ của lớp", right: (q) => {
@@ -360,7 +360,7 @@ const DAP_AN = [
   ["Ô E2 cho biết điều gì", /phải trả sau khi giảm$/], // B2*C2 là tiền mua, trừ D2 là tiền được giảm
   ["người ta thường cắt bớt phiến lá", /nước thoát ra qua lá$/], ["Chú Tài cắt một mắt của cây cam ngọt", /^Cam ngọt/], // Công nghệ 7, tr. 21–22
   ["KHÔNG phải sinh vật của rừng", /suối/], ["ngăn giữa khu nhà máy và khu dân cư", /làm sạch không khí$/], // tr. 29, 30
-  ["khiến diện tích rừng bị thu hẹp nhanh", /^Phát, đốt cây/], ["không nên thả trâu, bò", /giẫm gãy cây non$/] // tr. 36
+  ["khiến diện tích rừng bị thu hẹp nhanh", /^Phát, đốt cây/], ["Hàng rào giúp cây non tránh được điều gì", /^Trâu, bò vào ăn ngọn/] // tr. 36
 ];
 let n = 0, nCt = 0; // số câu đã tính lại hoặc đọc lại hình; số công thức trong câu Tin học đã đọc
 const checked = new Set();
@@ -596,7 +596,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   // câu riêng: cài lỗi vào hình, số liệu, đáp án thì phép tính lại phải báo
   const thu = (has, doi) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, doi(q));
     assert.throws(() => { const w = c.right(m), g = m.type === "num" ? m.ans : m.type === "match" ? m.r.slice(0, m.l.length) : m.o[0]; assert.deepEqual(g, w); }, undefined, "tự thử không báo: " + has); };
-  thu("số cây của bốn tổ", (q) => ({ q: q.q.replace("gõ 15 cây", "gõ 15") })); // không còn ô nào có chữ
+  thu("số cây của bốn tổ", (q) => ({ q: q.q.replace("gõ “15 cây”", "gõ “15”") })); // không còn ô nào có chữ
   thu("số cây của bốn tổ", (q) => ({ o: [q.o[1], q.o[0], q.o[2], q.o[3]] }));
   thu("Quán ăn nhẹ của lớp", () => ({ ans: 312 })); // quên tính lại
   thu("Quán ăn nhẹ của lớp", (q) => ({ svg: q.svg.replace(">180<", ">170<") }));

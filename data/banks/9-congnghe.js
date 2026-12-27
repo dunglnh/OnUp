@@ -162,19 +162,19 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "congnghe9-ck1-ngau-nhien": {
     note: "Công nghệ 9 – Định hướng nghề nghiệp, Bài 1–5. Trường dạy mô đun tự chọn ở học kì I thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
-      { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "Kết thúc dự án của Bài 5, ngoài bảng đánh giá đã điền, học sinh còn cần có sản phẩm nào?",
+      { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "Dự án tự đánh giá mức độ phù hợp của bản thân với nghề kĩ thuật, công nghệ có hai sản phẩm. Một là bảng đánh giá đã điền. Sản phẩm kia là gì?",
         o: ["Bài thuyết trình kể lại quá trình tìm hiểu", "Giấy đăng kí dự tuyển vào một trường nghề", "Mô hình sản phẩm của nghề đã chọn", "Đơn xin việc gửi tới các doanh nghiệp"],
         x: "Trong bài thuyết trình, mỗi bạn kể mình đã tìm hiểu bản thân, tìm hiểu nghề ra sao và rút ra kết luận gì. Dự án không yêu cầu làm mô hình; đây cũng chưa phải lúc đăng kí học nghề hay xin việc.", lv: 1 },
       { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "match", q: "Nối mỗi việc Quyên làm với câu hỏi mà việc đó giúp Quyên trả lời.",
-        l: ["Làm bài trắc nghiệm tính cách, xin nhận xét của bố mẹ, thầy cô", "Trò chuyện với cô thợ điện lạnh về một ngày làm việc của cô", "Xem thông tin tuyển sinh của các trường trung cấp, cao đẳng"],
+        l: ["Làm bài trắc nghiệm tính cách, xin nhận xét của bố mẹ, thầy cô", "Trò chuyện với cô thợ điện lạnh về một ngày làm việc của cô", "Xem thông tin tuyển sinh của các trường nghề"],
         r: ["Mình là người thế nào?", "Nghề đó đòi hỏi những gì?", "Có thể học nghề ở đâu?", "Nghề đó ra đời từ bao giờ?"],
         x: "Bài trắc nghiệm và lời nhận xét của người thân giúp hiểu chính mình. Người đang làm nghề kể được công việc, yêu cầu của nghề. Thông tin tuyển sinh cho biết nơi đào tạo, thời gian học.", lv: 2 },
       { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "Ở mục cá tính, Khải tự ghi: “nóng vội, làm cho xong, gặp việc khó là bỏ”. So với yêu cầu của các nghề kĩ thuật, Khải nên đánh dấu vào cột “Khớp” hay cột “Không khớp”?",
-        o: ["“Không khớp”, vì nghề cần sự kiên trì, thận trọng", "“Khớp”, vì nghề cần người làm thật nhanh", "“Khớp”, vì cá tính nào cũng hợp với nghề", "Không đánh dấu, vì cá tính không liên quan tới nghề"],
+        o: ["“Không khớp”, vì nghề cần sự kiên trì, thận trọng", "“Khớp”, vì nghề cần người làm thật nhanh", "“Không khớp”, vì nghề chỉ cần người khoẻ mạnh", "Không đánh dấu, vì cá tính không liên quan tới nghề"],
         x: "Nhóm nghề này cần người kiên trì, chịu khó, thận trọng. Những nét Khải ghi trái với yêu cầu đó. Đánh dấu đúng sự thật giúp Khải biết mình cần rèn thêm điều gì.", lv: 2 },
       { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "So mình với nghề lắp đặt điện, Hiệp thấy bốn điều chưa khớp dưới đây. Điều nào Hiệp có thể tự thay đổi bằng cách rèn luyện ngay từ bây giờ?",
-        o: ["Hiệp chưa quen dùng đồng hồ đo điện", "Nghề này nhiều hôm phải làm ngoài trời nắng", "Nhà Hiệp chỉ lo được học phí bậc trung cấp", "Các công ty tuyển thợ đều ở xa nhà Hiệp"],
-        x: "Dùng đồng hồ đo điện là kĩ năng của bản thân, tập nhiều sẽ quen. Điều kiện làm việc, học phí nhà lo được, nơi tuyển dụng không do Hiệp quyết định; Hiệp cần tính đến khi chọn trường, chọn chỗ làm.", lv: 3 }
+        o: ["Hiệp chưa quen dùng đồng hồ đo điện", "Nghề này hay phải trực cả ngày lễ, Tết", "Nhà Hiệp chưa lo đủ học phí của trường nghề", "Các công ty tuyển thợ đều ở xa nhà Hiệp"],
+        x: "Dùng đồng hồ đo điện là kĩ năng của bản thân, tập nhiều sẽ quen. Lịch trực, tiền học phí, nơi tuyển thợ không do Hiệp quyết định; Hiệp cần tính đến khi chọn nghề, chọn trường.", lv: 3 }
     ]
   },
   /* ---------- Công nghệ 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 9 – mô đun Lắp đặt mạng điện trong nhà; Phiên N9-gk2-tin-congnghe) ----------

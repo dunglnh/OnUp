@@ -187,7 +187,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "congnghe7-ck1-ngau-nhien": {
     note: "Công nghệ 7, Bài 1–8: trồng trọt và lâm nghiệp. Trường dạy sang Chương III (chăn nuôi) ở học kì I thì ôn thêm đề giữa kì II.",
     questions: [
-      { topic: "Nhân giống vô tính cây trồng", type: "mc", q: "Trước khi cắm cành giâm xuống đất, người ta thường cắt bớt phiến lá. Việc này giúp gì cho cành giâm?",
+      { topic: "Nhân giống vô tính cây trồng", type: "mc", q: "Trước khi cắm cành giâm xuống đất, người ta thường cắt bớt phiến lá. Việc này chủ yếu giúp gì cho cành giâm?",
         o: ["Giảm lượng nước thoát ra qua lá", "Ra hoa sớm ngay trong khay đất", "Hút được nhiều phân bón hơn qua lá", "Đứng vững hơn vì cành nhẹ bớt"],
         x: "Nước thoát ra nhiều nhất qua lá, mà cành mới cắm chưa tự hút được nước bù lại. Cắt bớt phiến lá thì cành lâu héo hơn, kịp ra rễ.", lv: 2 },
       { topic: "Nhân giống vô tính cây trồng", type: "mc", q: "Chú Tài cắt một mắt của cây cam ngọt, gắn vào gốc cây chanh khoẻ mạnh rồi buộc chặt. Mắt đó sống và mọc thành cành mới. Vài năm sau, cành này cho quả gì?",
@@ -200,17 +200,17 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Cản bụi, làm sạch không khí", "Giữ nước cho hồ thuỷ điện", "Ngăn cát từ bãi biển bay vào", "Bảo tồn các loài thú quý hiếm"],
         x: "Đây là rừng phòng hộ bảo vệ môi trường: tán cây cản bụi, khói, tiếng ồn từ nhà máy, làm không khí nơi dân ở trong lành hơn. Dải rừng không ở đầu nguồn sông, không ven biển nên không nhằm giữ nước hồ hay ngăn cát.", lv: 2 },
       { topic: "Giới thiệu về rừng", type: "match", q: "Nối mỗi chuyện người dân kể với vai trò của rừng mà chuyện đó cho thấy.",
-        l: ["Làng nằm sau đồi cây ít nhà bị tốc mái khi có bão", "Loài lan quý tìm thấy trên núi đã được nhân ra nhiều chậu", "Bàn ghế, khung cửa nhà tôi đều đóng từ gỗ keo"],
+        l: ["Làng nằm sau đồi cây ít nhà bị tốc mái khi có bão", "Loài lan quý tìm thấy trong rừng sâu đã được nhân ra nhiều chậu", "Bàn ghế, khung cửa nhà tôi đều đóng từ gỗ keo"],
         r: ["Chắn gió", "Lưu giữ nguồn gene", "Cung cấp nguyên liệu", "Phục vụ tham quan, nghỉ dưỡng"],
         x: "Đồi cây cản bớt gió bão cho làng. Rừng còn giữ được loài lan quý nên mới có giống để nhân ra. Gỗ rừng là nguyên liệu làm bàn ghế, khung cửa. Không chuyện nào nói đến việc vào rừng tham quan, nghỉ dưỡng.", lv: 2 },
       { topic: "Giới thiệu về rừng", type: "num", q: "Một tỉnh có 3 200 ha rừng giữ nước ở đầu nguồn, 800 ha rừng chắn cát ven biển, 600 ha rừng ngập mặn chắn sóng, 900 ha vườn quốc gia và 5 500 ha rừng keo trồng để bán gỗ. Tỉnh đó có bao nhiêu hecta rừng phòng hộ?", ans: 4600, unit: "ha",
         x: "Rừng giữ nước đầu nguồn, rừng chắn cát, rừng chắn sóng đều là rừng phòng hộ: 3 200 + 800 + 600 = 4 600 (ha). Vườn quốc gia lập ra để bảo tồn thiên nhiên, rừng keo trồng để bán gỗ nên không tính.", lv: 3 },
       { topic: "Trồng, chăm sóc và bảo vệ rừng", type: "mc", q: "Việc làm nào dưới đây khiến diện tích rừng bị thu hẹp nhanh?",
-        o: ["Phát, đốt cây lấy đất trồng ngô", "Trồng cây thuốc dưới tán rừng", "Rào quanh khu rừng mới trồng", "Lấy măng, mật ong theo mùa"],
-        x: "Phát, đốt cây để làm nương thì cả khoảng rừng mất hẳn. Trồng cây thuốc dưới tán, rào rừng non, lấy măng và mật ong theo mùa vẫn giữ được cây rừng.", lv: 1 },
-      { topic: "Trồng, chăm sóc và bảo vệ rừng", type: "mc", q: "Vì sao không nên thả trâu, bò vào khu rừng mới trồng được một năm?",
-        o: ["Trâu, bò ăn ngọn, giẫm gãy cây non", "Trâu, bò làm đất rừng tơi xốp quá mức", "Phân trâu, bò làm cây lớn quá nhanh", "Tiếng trâu, bò làm chim không dám làm tổ"],
-        x: "Cây rừng một năm tuổi còn thấp, thân mềm, dễ bị ăn mất ngọn hoặc giẫm gãy; đất bị giẫm nhiều cũng chai cứng, khó thấm nước. Vì thế người ta thường rào khu rừng non lại.", lv: 2 }
+        o: ["Phát, đốt cây lấy đất trồng ngô", "Trồng cây thuốc dưới tán rừng", "Chặt bớt cây cong, cây sâu bệnh", "Lấy măng, mật ong theo mùa"],
+        x: "Phát, đốt cây để làm nương thì cả khoảng rừng mất hẳn. Chặt bớt cây cong, cây sâu bệnh là để cây khoẻ có chỗ lớn nhanh, rừng vẫn còn. Trồng cây thuốc dưới tán, lấy măng và mật ong theo mùa cũng giữ được cây rừng.", lv: 1 },
+      { topic: "Trồng, chăm sóc và bảo vệ rừng", type: "mc", q: "Khu rừng mới trồng thường được rào lại. Hàng rào giúp cây non tránh được điều gì?",
+        o: ["Trâu, bò vào ăn ngọn, giẫm gãy cây", "Cỏ dại mọc dày, giành ánh sáng", "Nắng gắt làm lá khô héo", "Sâu, bệnh lây sang từ cây khác"],
+        x: "Cây mới trồng còn thấp, thân mềm, trâu, bò vào là dễ mất ngọn hoặc gãy. Hàng rào chỉ ngăn được những con vật lớn. Muốn hết cỏ dại thì phải phát quang, làm cỏ; nắng gắt hay sâu, bệnh thì hàng rào cũng không cản được.", lv: 2 }
     ]
   },
   /* ---------- Công nghệ 7 · Kiểm tra giữa học kì II (Kết nối tri thức, bản in năm 2026; Phiên N7-gk2-tin-congnghe) ----------

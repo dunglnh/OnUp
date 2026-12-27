@@ -1,15 +1,23 @@
 // Tính lại đáp án và kiểm tra ma trận bốn ngân hàng lớp 6 cuối kì I của Phiên N6: Lịch sử và Địa lí (data/banks/6-lsdl.js),
-// GDCD (6-gdcd.js), Tin học (6-tin.js), Công nghệ (6-congnghe.js). Mỗi ngân hàng = đề 1 có sẵn + Đề 2 + đề ngẫu nhiên; chỉ đề
-// ngẫu nhiên Lịch sử và Địa lí có câu riêng (Địa lí Bài 10–15).
+// GDCD (6-gdcd.js), Tin học (6-tin.js), Công nghệ (6-congnghe.js). Mỗi ngân hàng = đề 1 có sẵn + Đề 2 + đề ngẫu nhiên. Câu riêng
+// của đề ngẫu nhiên: Lịch sử và Địa lí 10 câu (Địa lí Bài 10–15, chủ đề mới: MOI); câu thêm vào các chủ đề ít câu để mỗi chủ đề có
+// 10 câu cho đề “Ôn chủ đề” (Phiên BS6-9-hk1-tin-congnghe: Tin học 14 câu, Công nghệ 7 câu; số câu từng ô ở bảng THEM).
 // Câu có phép tính được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong kho, đúng đề ghi ở id); kiểm tra đề có đúng số
 // liệu rồi so đáp án với kết quả tính bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0]. Lịch sử và Địa lí:
 // thế kỉ, khoảng cách thời gian, chữ số La Mã, tỉ lệ bản đồ, giờ khu vực, độ cao tương đối, phân loại núi theo độ cao; câu có lược đồ địa hình
 // đọc toạ độ trong hình (đường đồng mức là hình elip, số ghi độ cao đặt ở đỉnh elip; điểm nằm trên đường nào; sườn nào các đường
 // sát nhau hơn). Tin học: đổi đơn vị dung lượng (1 KB = 1 024 byte…), so sánh dung lượng. Công nghệ: tiền đi chợ, lượng thịt.
 // Câu trả lời bằng số và câu điền có đáp án là số nào trong bốn kho cũng phải có kiểm tra ở đây.
+// Câu thêm theo THEM nào cũng phải có kiểm tra đáp án: đọc lại bảng trong hình (trang web dự báo thời tiết, bảng bốn thực đơn) rồi lọc
+// theo điều kiện của đề; đếm câu có đúng cụm từ trong ngoặc kép; thử từng cách gõ từ khoá có dấu trừ, từng cách sửa địa chỉ thư;
+// so tên miền của địa chỉ trang web; năng lượng, lượng gạo, lượng muối tính từ số ghi trong đề; câu nối, sắp xếp, đúng/sai so với bảng
+// viết theo sách; câu trắc nghiệm còn lại so với bảng DAP_AN (đoạn chữ của đề → chữ của đáp án đúng). Cài lỗi vào đề, hình, đáp án để
+// tự thử. Các câu này còn được dò lộ đáp án với mọi câu của kho (đáp án bằng chữ in ra với DO_LO=1, đã xem ghi ở DA_XEM), so chữ với
+// sách ở ../OnUp-Book nếu có và với mọi kho khác (không chuỗi 8 từ nào trùng).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, đúng chữ chủ đề của kho; Đề 2 chia
 // đúng theo ma trận; ô nào cũng đủ câu (6 chủ đề mới của Lịch sử và Địa lí: gấp đôi); câu riêng chỉ ở chủ đề mới, ô có rút câu;
-// mỗi kho có ít nhất 3 câu đúng/sai 4 ý, không có câu tự luận; rút thử nhiều lần ra đúng ma trận và gặp đủ các câu riêng.
+// mỗi kho có ít nhất 3 câu đúng/sai 4 ý, không có câu tự luận; rút thử nhiều lần ra đúng ma trận và gặp đủ các câu riêng; đã làm hết
+// hai đề cố định thì ô nào có câu riêng rút câu riêng trước.
 // Chạy: node tests/lsdl-tin6-ck1.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -25,6 +33,12 @@ const ma = (m) => ({ de1: m + "6-ck1-de1", de2: m + "6-ck1-de2", pool: m + "6-ck
 const L = ma("lsdl"), G = ma("gdcd"), T = ma("tin"), C = ma("congnghe");
 // chủ đề mới của Địa lí Bài 10–15 (đề 1 chưa có): câu ở Đề 2 và câu riêng của đề ngẫu nhiên
 const MOI = ["Cấu tạo của Trái Đất", "Nội sinh và ngoại sinh", "Núi lửa và động đất", "Địa hình và khoáng sản", "Lược đồ địa hình, lát cắt", "Lớp vỏ khí, khí áp và gió"];
+// câu riêng thêm vào chủ đề ít câu (mã đề ngẫu nhiên → chủ đề|mức → số câu), chỉ ở ô có rút câu
+const THEM = {
+  // Phiên BS6-9-hk1-tin-congnghe
+  [T.pool]: { "Mạng thông tin toàn cầu|1": 3, "Mạng thông tin toàn cầu|3": 2, "Tìm kiếm thông tin trên Internet|3": 6, "Thư điện tử|1": 1, "Thư điện tử|2": 1, "Thư điện tử|3": 1 },
+  [C.pool]: { "Thực phẩm và dinh dưỡng|3": 1, "Bữa ăn kết nối yêu thương|2": 2, "Bữa ăn kết nối yêu thương|3": 4 }
+};
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -37,6 +51,9 @@ const dangDiaHinh = ({ cao, bangPhang, suonDoc }) => (bangPhang ? (cao > 500 && 
 const DON_VI = { bit: 1 / 8, Bit: 1 / 8, byte: 1, Byte: 1, KB: 1024, MB: 1024 ** 2, GB: 1024 ** 3, TB: 1024 ** 4 }; // theo byte
 const dungLuong = (s) => { const m = /(\d+(?:,\d+)?)\s*(byte|KB|MB|GB|TB)\b/.exec(s); assert.ok(m, "không đọc được dung lượng: " + s); return +m[1].replace(",", ".") * DON_VI[m[2]]; };
 const lonNhat = (arr, f) => arr.reduce((a, b) => (f(b) > f(a) ? b : a));
+const val = (s) => +String(s).replace(/\s/g, "").replace(",", "."); // "2 934" → 2934, "1,6" → 1.6
+const tu = (s) => String(s).normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean); // các chữ, giữ dấu
+const coCum = (t, c) => (" " + tu(t).join(" ") + " ").includes(" " + tu(c).join(" ") + " "); // các chữ của c đứng liền nhau trong t
 
 /* ---------- hình: lược đồ địa hình ---------- */
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -84,6 +101,59 @@ const suonDoc = (svg) => {
   return "phía tây";
 };
 
+/* Bảng trong hình của câu thêm theo THEM: đường kẻ ngang cách đều (hàng cao bằng nhau), chữ từ cỡ 13, nằm trong một ô và không tràn
+   khỏi ô (ước bề rộng chữ). Trang web (docWeb): không kẻ dọc, chữ sát lề trái cột (cột theo hoành độ chữ của hàng tiêu đề), có địa
+   chỉ ở thanh trên và tên trang. Bảng kẻ ô (docBang): có đường dọc, chữ giữa ô. Hàng đầu là tiêu đề chữ đậm. */
+const daDoc = new Set(); // hình đã đọc lại bằng code
+const rong = (t) => (t["font-weight"] === "700" ? 0.62 : 0.55) * +t["font-size"] * [...t.t].length;
+const hangNgang = (svg) => {
+  const ys = tags(svg, "line").filter((l) => l.y1 === l.y2).map((l) => +l.y1).sort((a, b) => a - b);
+  assert.ok(ys.length >= 3 && ys.every((y, i) => !i || y - ys[i - 1] === ys[1] - ys[0]), "các hàng cao bằng nhau");
+  return ys;
+};
+const xepO = (chu, ys, cotCua, soCot) => {
+  const o = Array.from({ length: ys.length - 1 }, () => Array(soCot).fill(""));
+  chu.forEach((t) => { const r = ys.findIndex((y, i) => i && +t.y < y && +t.y > ys[i - 1] + 10) - 1, c = cotCua(t); assert.ok(r >= 0 && c >= 0 && o[r][c] === "" && +t["font-size"] >= 13, "mỗi ô một dòng chữ: " + t.t); o[r][c] = t.t; assert.equal(t["font-weight"] === "700", r === 0, "chỉ hàng tiêu đề chữ đậm: " + t.t); });
+  assert.ok(o.every((h) => h.every(Boolean)), "bảng không có ô trống");
+  return o;
+};
+const docWeb = (svg) => {
+  daDoc.add(svg);
+  const ys = hangNgang(svg), TX = texts(svg), trong = TX.filter((t) => +t.y > ys[0]), tren = TX.filter((t) => +t.y <= ys[0]), W = +svg.match(/viewBox="0 0 (\d+)/)[1];
+  assert.equal(tren.length, 2, "phía trên bảng là địa chỉ và tên trang");
+  const xs = trong.filter((t) => +t.y < ys[1]).map((t) => +t.x).sort((a, b) => a - b), o = xepO(trong, ys, (t) => xs.indexOf(+t.x), xs.length);
+  trong.forEach((t) => { const c = xs.indexOf(+t.x), phai = c + 1 < xs.length ? xs[c + 1] : W - 10; assert.ok(+t.x + rong(t) <= phai, "chữ không tràn sang cột bên: " + t.t); });
+  const [dc, ten] = tren.sort((a, b) => a.y - b.y); assert.ok(/^[a-z0-9-]+(\.[a-z]+)+$/.test(dc.t) && dc.fill === "muted" && ten["font-weight"] === "700", "địa chỉ trang web ở thanh trên, tên trang chữ đậm");
+  return { diaChi: dc.t, ten: ten.t, o };
+};
+const docBang = (svg) => {
+  daDoc.add(svg);
+  const ys = hangNgang(svg), xs = tags(svg, "line").filter((l) => l.x1 === l.x2).map((l) => +l.x1).sort((a, b) => a - b), TX = texts(svg);
+  TX.forEach((t) => assert.ok(t["text-anchor"] === "middle" && xs.some((x, i) => i && close(+t.x, (x + xs[i - 1]) / 2) && rong(t) <= x - xs[i - 1]), "chữ giữa ô, vừa ô: " + t.t));
+  return xepO(TX, ys, (t) => xs.findIndex((x, i) => i && +t.x < x) - 1, xs.length - 1);
+};
+
+/* ---------- bảng viết theo sách cho câu nối, sắp xếp, đúng/sai của câu thêm ---------- */
+// Tin học 6, tr. 24–27: các nút của trình duyệt; mỗi trang web một địa chỉ, WWW là một dịch vụ trên Internet, một máy cài được nhiều trình duyệt
+const NUT_TRINH_DUYET = { "Mũi tên chỉ sang trái": "Trở lại trang đã xem trước trang này", "Mũi tên chỉ sang phải": "Đi tới trang đã xem sau trang này", "Ngôi sao": "Lưu địa chỉ của trang đang xem" };
+const Y_TRANG_WEB = { "Mỗi trang web có một địa chỉ riêng trên Internet.": true, "Internet và World Wide Web là hai tên gọi của cùng một thứ.": false,
+  "Muốn dùng trình duyệt khác thì phải gỡ trình duyệt đang có.": false, "Cách dùng các trình duyệt khá giống nhau.": true };
+// Tin học 6, tr. 28–31: kết quả là danh sách liên kết kèm tóm tắt; mục Hình ảnh, Video, Tin tức để lọc; trang xếp đầu chưa chắc đúng
+const MUC_LOC = { "Học gấp con hạc giấy theo từng động tác": "Video", "Có mẫu cánh hoa sen để nhìn và tô màu": "Hình ảnh", "Biết trận bóng tối qua đội nào thắng": "Tin tức" };
+const Y_TIM_KIEM = { "Máy tìm kiếm đưa ra các liên kết, muốn đọc cả bài thì phải mở trang.": true, "Trang được xếp đầu danh sách vì ghi đúng năm xây chùa.": false,
+  "Không nên lấy năm xây chùa khi mới đọc một trang.": true, "Đọc dòng tóm tắt dưới mỗi liên kết giúp đoán trang nào nên mở.": true };
+// Tin học 6, tr. 33: ưu điểm, nhược điểm của thư điện tử
+const UU_NHUOC = { "Thư từ Cà Mau tới Hà Nội chỉ sau vài giây": "Gửi và nhận rất nhanh", "Sáng nào cũng có cả chục quảng cáo không ai cần": "Gây phiền vì có thư rác", "Mở xong tệp đính kèm lạ, dữ liệu bị hỏng hết": "Có thể mang theo virus" };
+// Công nghệ 6, tr. 35: chọn món, dự tính lượng, tính tổng năng lượng rồi so với nhu cầu, điều chỉnh, hoàn thiện thực đơn
+const LAP_THUC_DON = ["Chọn các món: cơm, cá sốt cà chua, canh bí, dưa hấu", "Dự tính mỗi món cần bao nhiêu gam", "Cộng năng lượng của các món, thấy nhiều hơn mức cả nhà cần", "Bớt lượng cơm và cá cho vừa mức cần", "Chép lại thực đơn đã chỉnh ra giấy"];
+const theoBang = (B, ten) => (x) => { assert.ok(x in B, `bảng ${ten} có “${x}”`); return B[x]; };
+// máy tìm kiếm (điều đề ghi): chữ có dấu trừ sát trước thì bỏ trang có chữ đó; cụm trong ngoặc kép phải có đủ, liền nhau; chữ khác thì trang phải có
+const hien = (tuKhoa, trang) => { const m = /^“([^”]+)”$/.exec(tuKhoa); if (m) return coCum(trang, m[1]);
+  return tuKhoa.split(/\s+/).every((t) => (/^-/.test(t) ? !coCum(trang, t.slice(1)) : coCum(trang, t))); };
+const diaChiThu = (s) => /^[a-z0-9.]+@[a-z0-9]+(\.[a-z]+)+$/i.test(s); // đúng một dấu @, sau đó là tên máy chủ
+const SUA_DIA_CHI = { "Đổi dấu chấm sau “doibong6c” thành @": (a) => a.replace("doibong6c.", "doibong6c@"), "Thêm “www.” vào trước “doibong6c”": (a) => "www." + a,
+  "Bỏ hết các dấu chấm trong địa chỉ": (a) => a.replace(/\./g, ""), "Viết hoa tất cả các chữ trong địa chỉ": (a) => a.toUpperCase() };
+
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
 const CHECKS = [
@@ -114,7 +184,43 @@ const CHECKS = [
   // Công nghệ
   { id: C.de1, has: "0,5 kg thịt giá 130 000 đồng/kg", right: () => String(0.5 * 130000 + 10000 + 4 * 4000) },
   { id: C.de2, has: "Mẹ đưa An 100 000 đồng đi chợ", right: () => 100000 - (0.2 * 250000 + 2 * 6000 + 1 * 20000) },
-  { id: C.de2, has: "nấu món thịt kho cho 6 người", right: () => 0.15 * 6 }
+  { id: C.de2, has: "nấu món thịt kho cho 6 người", right: () => 0.15 * 6 },
+  // Tin học: câu thêm theo THEM
+  { id: T.pool, has: "Nối mỗi nút của trình duyệt web", right: (q) => q.l.map(theoBang(NUT_TRINH_DUYET, "NUT_TRINH_DUYET")) },
+  { id: T.pool, has: "Mỗi ý sau về trang web và trình duyệt", right: (q) => q.o.map(theoBang(Y_TRANG_WEB, "Y_TRANG_WEB")) },
+  { id: T.pool, has: "Trang nào KHÔNG thuộc website của nhà hát", right: (q) => { const nha = /có địa chỉ ([a-z.]+)\. /.exec(q.q)[1], khac = q.o.filter((o) => o.split("/")[0] !== nha);
+    assert.ok(khac.length === 1 && khac[0].includes(nha.split(".")[0]), "đúng một trang ở website khác, phía sau vẫn có tên của nhà hát"); return khac[0]; } },
+  { id: T.pool, has: "chọn một ngày đi cắm trại", right: (q) => { const w = docWeb(q.svg), tran = +/không nóng quá (\d+) °C/.exec(q.q)[1]; assert.deepEqual(w.o[0], ["Ngày", "Trời", "Nhiệt độ (°C)"]);
+    const ngay = w.o.slice(1).map(([n, troi, nd]) => { const [a, b] = nd.split(" – ").map(Number); assert.ok(a < b, "nhiệt độ thấp nhất – cao nhất"); return { n, mua: /mưa/i.test(troi), cao: b }; });
+    assert.deepEqual(ngay.map((d) => d.n).sort(), q.o.slice().sort(), "lựa chọn là các ngày trong hình"); const duoc = ngay.filter((d) => !d.mua && d.cao <= tran);
+    assert.ok(duoc.length === 1 && ngay.some((d) => !d.mua && d.cao > tran) && ngay.some((d) => d.mua && d.cao <= tran), "một ngày đạt cả hai điều kiện, có ngày chỉ đạt một điều kiện"); assert.ok(q.x.includes(`cao nhất ${duoc[0].cao} °C`)); return duoc[0].n; } },
+  { id: T.pool, has: "có cả dấu ngoặc kép, thì bao nhiêu trang", right: (q) => { const cau = [...q.q.matchAll(/^\((\d)\) (.+)$/gm)].map((m) => m[2]), k = /Gõ từ khoá “([^”]+)”/.exec(q.q)[1];
+    assert.ok(cau.length === 4 && cau.every((c) => k.split(" ").every((t) => coCum(c, t))), "bốn trang đều có đủ các chữ của từ khoá"); return cau.filter((c) => hien(`“${k}”`, c)).length; } },
+  { id: T.pool, has: "Trang tìm kiếm có các mục để lọc kết quả", right: (q) => q.l.map(theoBang(MUC_LOC, "MUC_LOC")) },
+  { id: T.pool, has: "năm xây ngôi chùa cổ", right: (q) => q.o.map(theoBang(Y_TIM_KIEM, "Y_TIM_KIEM")) },
+  { id: T.pool, has: "Gõ dấu trừ sát trước một chữ", right: (q) => { const can = "Cách vẽ một quả táo chín đỏ", bo = "Mâm cúng Táo quân có quả bưởi, quả cam", duoc = q.o.filter((o) => hien(o, can) && !hien(o, bo));
+    assert.equal(duoc.length, 1, "chỉ một cách gõ giữ trang về quả táo và bỏ trang về Táo quân"); return duoc[0]; } },
+  { id: T.pool, has: "ưu điểm hoặc nhược điểm của thư điện tử", right: (q) => q.l.map(theoBang(UU_NHUOC, "UU_NHUOC")) },
+  { id: T.pool, has: "máy báo địa chỉ không hợp lệ", right: (q) => { const a = /địa chỉ “([^”]+)”/.exec(q.q)[1]; assert.ok(!diaChiThu(a), "địa chỉ trong đề sai");
+    const duoc = q.o.filter((o) => diaChiThu(theoBang(SUA_DIA_CHI, "SUA_DIA_CHI")(o)(a))); assert.equal(duoc.length, 1, "chỉ một cách sửa ra địa chỉ đúng dạng"); assert.ok(q.x.includes("địa chỉ đúng là " + SUA_DIA_CHI[duoc[0]](a))); return duoc[0]; } },
+  // Công nghệ: câu thêm theo THEM
+  { id: C.pool, has: "lên thực đơn bữa tối cho cả nhà", right: () => LAP_THUC_DON },
+  { id: C.pool, has: "Coi mỗi bữa chính cho 1/3 năng lượng", right: (q) => { const so = [...q.q.matchAll(/cần (\d \d{3}) kcal/g)].map((m) => val(m[1])), tong = so.reduce((a, v) => a + v, 0); assert.ok(so.length === 3 && q.unit === "kcal");
+    assert.deepEqual([...q.x.matchAll(/\d \d{3}/g)].map((m) => val(m[0])), [...so, tong, tong, tong / 3], "lời giải ghi đúng các số"); return tong / 3; } },
+  { id: C.pool, has: "đang thừa 172 kcal", right: (q) => { const thua = +/thừa (\d+) kcal/.exec(q.q)[1], [, g, nl] = /từ (\d+) g gạo cho (\d+) kcal/.exec(q.q).map(Number); assert.equal(q.unit, "g"); return (thua / nl) * g; } },
+  { id: C.pool, has: "dưới 300 g muối một tháng", right: (q) => { const muc = +/dưới (\d+) g muối/.exec(q.q)[1], kg = val(/dùng hết ([\d,]+) kg/.exec(q.q)[1]), nguoi = { ba: 3, bốn: 4, năm: 5 }[/có (\S+) người/.exec(q.q)[1]], an = (kg * 1000) / nguoi, lech = an - muc;
+    assert.ok(q.x.includes(`1 600 : ${nguoi} = ${an} (g)`) && q.x.includes(`vượt mức ${muc} g là ${lech} g`), "lời giải tính đúng"); return lech > 0 ? `Mỗi người ăn thừa ${lech} g muối, nên nêm nhạt hơn` : lech < 0 ? `Mỗi người còn thiếu ${-lech} g muối, nên nêm đậm hơn` : "Cả nhà ăn muối vừa đúng mức được khuyên"; } },
+  { id: C.pool, has: "nên chọn thực đơn nào", right: (q) => { const [td, ...h] = docBang(q.svg); assert.deepEqual(td, ["Thực đơn", "Số kcal", "Chi phí (đồng)"]);
+    const can = val(/khoảng ([\d ]+) kcal/.exec(q.q)[1]), lech = val(/không quá ([\d ]+) kcal/.exec(q.q)[1]), tien = val(/chi không quá ([\d ]+) đồng/.exec(q.q)[1]);
+    const nl = (r) => Math.abs(val(r[1]) - can) <= lech, re = (r) => val(r[2]) <= tien, duoc = h.filter((r) => nl(r) && re(r));
+    assert.ok(duoc.length === 1 && h.some((r) => nl(r) && !re(r)) && h.some((r) => !nl(r) && re(r)), "một thực đơn đạt cả hai điều kiện, có thực đơn chỉ đạt một điều kiện"); assert.deepEqual(q.o.slice().sort(), h.map((r) => "Thực đơn " + r[0]).sort());
+    assert.ok(q.x.includes(`(${duoc[0][1]} kcal, ${duoc[0][2]} đồng)`)); return "Thực đơn " + duoc[0][0]; } }
+];
+// câu trắc nghiệm còn lại của câu thêm: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu
+const DAP_AN = [
+  ["trang sách in trên giấy không có được", /^Âm thanh, video$/], ["chọn “Sao chép địa chỉ hình ảnh” rồi dán vào bài", /^Chọn “Sao chép hình ảnh”/], // Tin học 6, tr. 24, 31
+  ["gõ “vườn thú mở cửa Tết”", /^Thêm “2027” vào từ khoá/], ["gửi nguyên bức thư đó cho Tú", /^Chuyển tiếp$/], // tr. 28–30, 34–35
+  ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Vì sao thực đơn nhà Phúc cần nhiều năng lượng hơn", /^Mỗi độ tuổi cần một mức năng lượng khác nhau$/] // Công nghệ 6, tr. 21–23, 35
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu riêng + hai đề, mỗi câu ghi src)
@@ -127,8 +233,11 @@ const KHO = {}; // mã pool → câu trong kho (câu riêng + hai đề, mỗi c
   KHO[s.pool] = p.questions;
 });
 const kho = Object.values(KHO).flat();
-assert.equal(KHO[L.pool].length, 60, "kho Lịch sử và Địa lí 60 câu (10 câu riêng)");
-[G, T, C].forEach((s) => assert.equal(KHO[s.pool].length, 50, s.pool + ": 50 câu, không có câu riêng"));
+const soThem = (s) => Object.values(THEM[s.pool] || {}).reduce((a, v) => a + v, 0);
+assert.equal(KHO[L.pool].length, 60 + soThem(L), "kho Lịch sử và Địa lí 60 câu (10 câu riêng) và câu thêm theo THEM");
+[G, T, C].forEach((s) => assert.equal(KHO[s.pool].length, 50 + soThem(s), s.pool + ": 50 câu của hai đề và câu thêm theo THEM"));
+const them = [T, C].flatMap((s) => KHO[s.pool].filter((q) => q.src === s.pool)); // câu thêm theo THEM
+const dapAn = (q) => (q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0]);
 let n = 0;
 const checked = new Set();
 CHECKS.forEach((c) => {
@@ -136,14 +245,22 @@ CHECKS.forEach((c) => {
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.o[0];
-  assert.ok(typeof want === "number" ? typeof got === "number" && close(got, want) : got === want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
+  const want = c.right(q), got = dapAn(q);
+  assert.ok(typeof want === "number" ? typeof got === "number" && close(got, want) : Array.isArray(want) ? JSON.stringify(got) === JSON.stringify(want) : got === want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   if (c.more) c.more(q);
   checked.add(q); n++;
 });
 // câu trả lời bằng số và câu điền có đáp án là số nào cũng phải được tính lại ở trên
 kho.filter((q) => q.type === "num" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
+
+DAP_AN.forEach(([has, re]) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu thêm, có ${m.length}`);
+  assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu trắc nghiệm chưa có ở CHECKS: " + has); assert.deepEqual(m[0].o.filter((o) => re.test(o)), [m[0].o[0]], "đáp án đúng theo bảng DAP_AN: " + has); checked.add(m[0]); });
+assert.deepEqual(them.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu thêm nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+them.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
+// câu đúng/sai: lời giải nói từng ý đúng hay sai; câu nối: có ô thừa, các ô khác nhau
+them.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”: ${q.q.slice(0, 40)}`)));
+them.filter((q) => q.type === "match").forEach((q) => assert.ok(q.r.length === q.l.length + 1 && new Set(q.r).size === q.r.length, "câu nối có một ô thừa: " + q.q.slice(0, 40)));
 
 /* ---------- mức độ và ma trận ---------- */
 const sum = (a) => a.reduce((s, v) => s + v, 0), dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;
@@ -159,8 +276,18 @@ const sum = (a) => a.reduce((s, v) => s + v, 0), dem = (qs, t, lv) => qs.filter(
     assert.deepEqual([1, 2, 3].map((l) => dem(d2, t, l)), v, `${s.de2} đúng ma trận ở chủ đề ${t}`);
     v.forEach((k, i) => assert.ok(dem(K, t, i + 1) >= (MOI.includes(t) ? 2 * k : k), `${s.pool}: ô (${t}, mức ${i + 1}) rút ${k} câu mà kho có ${dem(K, t, i + 1)}`));
   });
-  // câu riêng (chỉ Lịch sử và Địa lí): chủ đề mới, ô có rút câu; đề 1 không có chủ đề mới
-  mine.forEach((q) => assert.ok(MOI.includes(q.topic) && M[q.topic][q.lv - 1] > 0, `${s.pool}: câu riêng ở ô (${q.topic}, mức ${q.lv}): ${q.q.slice(0, 50)}`));
+  // câu riêng: ở ô có rút câu; câu thêm đúng số câu từng ô ở THEM, bỏ phần đó đi thì còn câu riêng cũ (10 câu Lịch sử và Địa lí, ở chủ
+  // đề mới); đề 1 không có chủ đề mới
+  mine.forEach((q) => assert.ok(M[q.topic][q.lv - 1] > 0, `${s.pool}: câu riêng ở ô (${q.topic}, mức ${q.lv}): ${q.q.slice(0, 50)}`));
+  const o = {}; mine.forEach((q) => { const k = q.topic + "|" + q.lv; o[k] = (o[k] || 0) + 1; });
+  Object.entries(THEM[s.pool] || {}).forEach(([k, v]) => { assert.ok(o[k] >= v, `${s.pool}: ô ${k} cần ${v} câu thêm, có ${o[k] || 0}`); o[k] -= v; });
+  const cu = Object.entries(o).filter(([, v]) => v);
+  assert.ok(cu.every(([k]) => MOI.includes(k.split("|")[0])) && sum(cu.map(([, v]) => v)) === (s === L ? 10 : 0), s.pool + ": câu riêng ngoài THEM: " + JSON.stringify(cu));
+  // chủ đề có câu thêm: từ 10 câu chấm tự động cho đề “Ôn chủ đề”; thêm từ 4 câu thì có ít nhất hai dạng
+  [...new Set(Object.keys(THEM[s.pool] || {}).map((k) => k.split("|")[0]))].forEach((t) => {
+    const k = new Set(BANKS.filter((b) => b.file === p.file).flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").map((q) => Quiz.key(q))).size, r = mine.filter((q) => q.topic === t);
+    assert.ok(k >= 10, `chủ đề “${t}” có ${k} câu chấm tự động, cần từ 10 câu cho đề “Ôn chủ đề”`); assert.ok(r.length < 4 || new Set(r.map((q) => q.type)).size >= 2, `câu thêm của chủ đề “${t}” có ít nhất hai dạng`);
+  });
   assert.ok(!bank(s.de1).questions.some((q) => MOI.includes(q.topic)), s.de1 + " không có chủ đề mới");
   const seen = new Set();
   for (let k = 0; k < 300; k++) {
@@ -171,7 +298,99 @@ const sum = (a) => a.reduce((s, v) => s + v, 0), dem = (qs, t, lv) => qs.filter(
     d.questions.forEach((q) => seen.add(Quiz.key(q)));
   }
   assert.ok(mine.every((q) => seen.has(Quiz.key(q))), s.pool + ": 300 lần rút thử phải gặp đủ các câu riêng");
+  // đã làm hết cả hai đề: ô nào có câu riêng thì rút câu riêng trước
+  for (let k = 0; k < 30; k++) {
+    const d = Quiz.draw(p, (q) => (q.src !== s.pool ? { done: 1, wrong: 0 } : null));
+    Object.entries(M).forEach(([t, v]) => v.forEach((c, i) => assert.equal(d.questions.filter((q) => q.topic === t && q.lv === i + 1 && q.src === s.pool).length, Math.min(c, dem(mine, t, i + 1)), `${s.pool}: đã làm hết hai đề thì ô (${t}, mức ${i + 1}) rút câu riêng trước`)));
+  }
 });
-assert.equal(KHO[L.pool].filter((q) => q.src === L.pool).length, 10);
-console.log(n, "câu đã tính lại (câu có phép tính, có hình của bốn ngân hàng); kho " + kho.length + " câu, 4 ma trận 10 – 8 – 7.");
+
+/* ---------- câu thêm theo THEM: dò lộ đáp án (Rút ra N5; bộ dò của tests/tin-congnghe7-ck1.js) với mọi câu của kho, cả hai chiều ----------
+   Đáp án là số (từ hai chữ số) chỉ tìm ở vị trí kết quả của câu kia (ngay sau “=”, “là”, “bằng”, “được”); cặp nối: câu kia có cả hai vế;
+   câu sắp xếp: câu kia có hai bước liền nhau; chữ trong hình của câu kia cũng tính. Đáp án bằng chữ có ở câu kia thì in ra với DO_LO=1
+   để xem tay, danh sách đã xem ghi ở DA_XEM. */
+const truong = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], q.svg ? [texts(q.svg).map((t) => t.t).join(" ")] : []).map(String);
+const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
+const ten = new Map(); [L, G, T, C].forEach((s) => [s.de1, s.de2, s.pool].forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("6-ck1-", "-") + "#" + (i + 1)))));
+const doLo = (qs, xet, tenCau = (q) => ten.get(q)) => {
+  const lo = [], chuLo = [];
+  qs.forEach((q) => qs.forEach((p) => {
+    if (p === q || !(xet(p) || xet(q))) return;
+    const Tp = truong(p), at = `${tenCau(p)} → ${tenCau(q)}: `, co = (c) => Tp.some((t) => coCum(t, c));
+    if (q.type === "num" && q.ans >= 10 && Tp.flatMap(soKQ).some((y) => close(y, q.ans))) lo.push(at + q.ans);
+    if (q.type === "match") q.l.forEach((l, k) => { if (co(l) && co(q.r[k])) lo.push(at + l + " → " + q.r[k]); });
+    if (q.type === "order") q.o.slice(1).forEach((b, k) => { if (co(q.o[k]) && co(b)) lo.push(at + q.o[k] + " | " + b); });
+    (q.type === "mc" ? [q.o[0]] : q.type === "fill" ? q.ans.filter((a) => !/^[\d\s,.]+$/.test(a)) : []).filter(co).forEach((c) => chuLo.push(at + c));
+  }));
+  return { lo, chuLo };
+};
+const laThem = new Set(them), loAll = [], chuAll = [];
+[T, C].forEach((s) => { const r = doLo(KHO[s.pool], (q) => laThem.has(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
+if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
+// đã xem: “chuyển tiếp” ở hai câu của Đề 2 nói về tin nhắn (nguồn không rõ, tin nhắn lừa đảo), không nói chức năng của thư điện tử;
+// “thông tin” ở lời giải câu ngôi chùa cổ là từ thường, không phân biệt thông tin với dữ liệu
+const DA_XEM = ["tin-de2#18 → tin-ngau-nhien#12: Chuyển tiếp", "tin-de2#25 → tin-ngau-nhien#12: Chuyển tiếp", "tin-ngau-nhien#9 → tin-de1#1: Thông tin"];
+assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
+assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
+
+/* ---------- cài lỗi vào đề, hình, đáp án: phép tính lại, bộ dò phải báo ---------- */
+{
+  const tim = (has) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, has); return m[0]; }, doi = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; };
+  const thu = (has, sua) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, sua(q)); assert.throws(() => assert.deepEqual(dapAn(m), c.right(m)), undefined, "tự thử không báo: " + has); };
+  thu("Nối mỗi nút của trình duyệt web", (q) => ({ r: doi(q.r, 0, 1) }));
+  thu("Mỗi ý sau về trang web và trình duyệt", (q) => ({ a: q.a.map((a) => !a) }));
+  thu("Trang nào KHÔNG thuộc website của nhà hát", (q) => ({ o: doi(q.o, 0, 2) }));
+  thu("chọn một ngày đi cắm trại", (q) => ({ svg: q.svg.replace(">28 – 37<", ">28 – 32<") })); // hai ngày cùng đạt
+  thu("chọn một ngày đi cắm trại", (q) => ({ svg: q.svg.replace(">Nắng nhẹ<", ">Có mưa<") }));
+  thu("có cả dấu ngoặc kép, thì bao nhiêu trang", () => ({ ans: 4 })); // đếm mọi trang có hai chữ
+  thu("Trang tìm kiếm có các mục để lọc kết quả", (q) => ({ r: doi(q.r, 1, 2) }));
+  thu("năm xây ngôi chùa cổ", (q) => ({ a: [true, true, true, true] }));
+  thu("Gõ dấu trừ sát trước một chữ", (q) => ({ o: doi(q.o, 0, 2) }));
+  thu("ưu điểm hoặc nhược điểm của thư điện tử", (q) => ({ r: doi(q.r, 0, 3) }));
+  thu("máy báo địa chỉ không hợp lệ", (q) => ({ o: doi(q.o, 0, 1) }));
+  thu("lên thực đơn bữa tối cho cả nhà", (q) => ({ o: doi(q.o, 2, 3) }));
+  thu("Coi mỗi bữa chính cho 1/3 năng lượng", () => ({ ans: 6558 })); // quên chia 3
+  thu("đang thừa 172 kcal", (q) => ({ q: q.q.replace("cho 344 kcal", "cho 430 kcal") }));
+  thu("dưới 300 g muối một tháng", (q) => ({ q: q.q.replace("1,6 kg", "1,2 kg") }));
+  thu("nên chọn thực đơn nào", (q) => ({ svg: q.svg.replace(">185 000<", ">135 000<") }));
+  const web = tim("chọn một ngày đi cắm trại").svg; assert.throws(() => docWeb(web.replace(">Mưa rào<", ">Mưa rào và có dông vào buổi chiều<")), /tràn/, "bộ đọc trang web bắt chữ tràn sang cột bên");
+  // bộ dò lộ: lời giải câu khác có “= 2 186”, cả hai vế một cặp nối, hai bước liền nhau, lựa chọn đúng
+  const khac = tim("Vì sao thực đơn nhà Phúc cần nhiều năng lượng hơn"), gia = (x) => Object.assign({}, khac, { x: khac.x + " " + x }), lo = (q, x) => { const r = doLo([q, gia(x)], () => true, (p) => p.q.slice(0, 8)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
+  assert.deepEqual(lo(tim("đang thừa 172 kcal"), "Không có số nào."), [], "câu không sửa thì không báo");
+  assert.deepEqual(lo(tim("Coi mỗi bữa chính cho 1/3 năng lượng"), "Bữa tối: 6 558 : 3 = 2 186 (kcal)."), ["2186"]);
+  assert.deepEqual(lo(tim("Trang tìm kiếm có các mục để lọc kết quả"), "Biết trận bóng tối qua đội nào thắng thì chọn Tin tức."), ["Biết trận bóng tối qua đội nào thắng → Tin tức"]);
+  assert.deepEqual(lo(tim("lên thực đơn bữa tối cho cả nhà"), LAP_THUC_DON[1] + ". " + LAP_THUC_DON[2] + "."), [LAP_THUC_DON[1] + " | " + LAP_THUC_DON[2]]);
+  assert.deepEqual(lo(tim("ăn thêm thực phẩm giàu vitamin A"), "Nên ăn cà rốt xào trứng."), ["Cà rốt xào trứng"]);
+}
+
+/* ---------- câu thêm theo THEM: không chép sách (so với chữ OCR ở ../OnUp-Book nếu có), không trùng câu của kho khác ----------
+   Bỏ dấu, gộp nguyên âm như các script khác; không chuỗi 8 từ nào trùng (DO_SACH=1 in chuỗi 6 từ, DO_KHO=1 in chuỗi 5 từ). */
+const khongDau = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/[aeiouy]+/g, "a").trim();
+const chuoi = (s, k) => { const w = khongDau(s).split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) ra.push(w.slice(i, i + k).join(" ")); return ra; };
+const soVoi = (ds, k) => {
+  const cua = new Map(), bao = new Set();
+  them.forEach((q) => truong(q).concat(q.ans != null ? [String(q.ans)] : []).forEach((s) => chuoi(s, k).filter((c) => /[a-z]/.test(c)).forEach((c) => { if (!cua.has(c)) cua.set(c, new Set()); cua.get(c).add(ten.get(q)); })));
+  ds.forEach(([id, s]) => chuoi(s, k).forEach((c) => { if (cua.has(c)) cua.get(c).forEach((q) => bao.add(`${q} ~ ${id}: ${c}`)); }));
+  return [...bao];
+};
+{
+  const BOOK = path.join(__dirname, "../../OnUp-Book");
+  const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
+  if (SACH.length) {
+    assert.ok(["tin-hoc-6", "cong-nghe-6"].every((c) => SACH.some((f) => f.includes(path.join("lop-6", c)))), "OnUp-Book có Tin học 6, Công nghệ 6");
+    const ds = SACH.map((f) => [path.basename(path.dirname(f)), fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")]);
+    if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + soVoi(ds, 6).join("\n"));
+    assert.deepEqual(soVoi(ds, 8), [], "chuỗi 8 từ trùng chữ của sách");
+    console.log("Đã so câu thêm với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
+  } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
+  const cuaMinh = new Set([T, C].flatMap((s) => [s.de1, s.de2, s.pool]));
+  const ds = BANKS.filter((b) => !cuaMinh.has(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => [b.id, truong(q).concat(q.p && b.passages && b.passages[q.p] ? [b.passages[q.p].text || ""] : []).join(" | ")]));
+  if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + soVoi(ds, 5).join("\n"));
+  assert.deepEqual(soVoi(ds, 8), [], "chuỗi 8 từ trùng câu của kho khác");
+  // đề bài không trùng câu nào khác trong file
+  const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  [T, C].forEach((s) => { const file = BANKS.filter((b) => b.file === bank(s.pool).file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
+    KHO[s.pool].filter((q) => laThem.has(q)).forEach((q) => assert.equal(file.filter((k) => k === goc(q.q)).length, 1, "đề bài trùng câu khác trong file: " + q.q.slice(0, 50))); });
+}
+console.log(n, "câu đã tính lại (câu có phép tính, có hình của bốn ngân hàng), " + DAP_AN.length + " câu trắc nghiệm so với bảng đáp án; kho " + kho.length + " câu (" + them.length + " câu thêm cho chủ đề ít câu), 4 ma trận 10 – 8 – 7.");
 console.log("MATH OK");

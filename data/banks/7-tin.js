@@ -193,7 +193,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Làm quen với phần mềm bảng tính", type: "mc", q: "Muốn tô màu nền cho cả cột D của trang tính, trước hết phải chọn cả cột đó. Bạn nháy chuột vào đâu?",
         o: ["Chữ D ở phía trên đầu cột", "Ô D1, ô trên cùng của cột", "Số 4 ở phía trái trang tính", "Thẻ Insert trên dải lệnh"],
         x: "Nháy vào tên cột (chữ D) thì cả cột được chọn. Nháy vào ô D1 chỉ chọn được một ô; nháy vào số 4 ở bên trái là chọn cả hàng 4.", lv: 1 },
-      { topic: "Làm quen với phần mềm bảng tính", type: "mc", q: "Phong ghi số cây của bốn tổ vào cột B: ô B2 gõ 12, ô B3 gõ 8, ô B4 gõ 15 cây, ô B5 gõ 20, không chỉnh gì thêm. Dữ liệu ở ô nào nằm sát lề trái của ô?",
+      { topic: "Làm quen với phần mềm bảng tính", type: "mc", q: "Phong ghi số cây của bốn tổ vào cột B: ô B2 gõ “12”, ô B3 gõ “8”, ô B4 gõ “15 cây”, ô B5 gõ “20”, không chỉnh gì thêm. Dữ liệu ở ô nào nằm sát lề trái của ô?",
         o: ["Ô B4", "Ô B2", "Ô B3", "Ô B5"],
         x: "“15 cây” có chữ nên phần mềm coi là văn bản và tự căn trái; 12, 8, 20 là số nên tự căn phải. Trong cột số liệu chỉ nên gõ số, còn chữ “cây” ghi ở tiêu đề cột.", lv: 2 },
       { topic: "Tính toán tự động trên bảng tính", type: "mc", q: "Bảng mua vở có cột B ghi số quyển, cột C ghi giá một quyển, cột D ghi số tiền được giảm. Ô E2 có công thức =B2*C2-D2. Ô E2 cho biết điều gì?",
