@@ -14,11 +14,11 @@
 // tệp (tên có đuôi như .png); đoạn nối dọc từ dưới biểu tượng của thư mục cha, đoạn nối ngang tới từng con, không thừa đoạn nào) rồi tính
 // đường đi tới một tệp, số thư mục con nằm ngay bên trong một thư mục; sơ đồ các bước thiết kế (docBuoc: các ô từ trên xuống, mũi tên từ
 // ô trên tới ô dưới, một ô “?”), so với bốn bước của Bài 3. Chữ trong hình từ cỡ 13 và nằm trọn trong khung hình.
-// Hình của câu riêng: ba cây thư mục (docCay: tệp cất nhầm thư mục, tệp có chữ «meo» bên trong thư mục đang mở, đường tới tệp sau khi chuyển
-// cả thư mục), hai dòng chữ trước và sau khi định dạng (docDong), ba trang có ảnh (docTrang: chữ ở bên cạnh ảnh, ảnh để riêng, ảnh che chữ),
-// xe tải ghép từ hình chữ nhật, hình tròn, đoạn thẳng (docXe → công cụ của Paint), mặt số đồng hồ (docMatSo: số nào nằm nhầm chỗ). Câu
-// riêng tính lại thêm: phím nào nối lại dòng bị tách (soanThao), số dòng phải gõ khi sao chép dòng giống nhau, cạnh miếng bìa cắt mặt số,
-// kích thước hộp đựng vở, tên tệp kế tiếp; cặp nối theo bảng NOI, thứ tự câu sắp xếp theo BUOC, NAM_DEN, đúng/sai một ý theo DUNG_SAI.
+// Hình của câu riêng: hai cây thư mục (docCay: tệp cất nhầm thư mục, đường tới tệp sau khi chuyển cả thư mục), hai dòng chữ trước và sau khi
+// định dạng (docDong), ba trang có ảnh (docTrang: chữ ở bên cạnh ảnh, ảnh để riêng, ảnh đè lên chữ), mặt số đồng hồ (docMatSo: số nào nằm
+// nhầm chỗ). Câu riêng tính lại thêm: phím nào nối lại dòng bị tách (soanThao), thứ tự chọn màu, vẽ khung, tô màu trong Paint (thử mọi thứ
+// tự, chỉ một thứ tự cho ra viền đỏ, trong vàng), số dòng phải gõ khi sao chép dòng giống nhau, cạnh miếng bìa cắt mặt số, kích thước hộp
+// đựng vở, tên tệp kế tiếp; cặp nối theo bảng NOI, thứ tự câu sắp xếp theo BUOC, NAM_DEN, đúng/sai một ý theo DUNG_SAI.
 // Rồi kiểm tra mức độ, ma trận của từng kho (Tin học 5 Biết, 4 Hiểu, 4 Vận dụng; Công nghệ 5 – 4 – 3; chủ đề không còn tiền tố; hai đề
 // cố định chia đúng ma trận, mỗi ô có rút có một câu ở mỗi đề; câu riêng đúng ô ở THEM; chủ đề nào cũng từ 10 câu chấm tự động, câu riêng của
 // mỗi chủ đề có ít nhất hai dạng, không dùng tên nhân vật của sách), dạng câu (ít nhất 2 câu đúng/sai 4 ý, kiểu Đ/S không lặp), nối cột có một ô thừa và không nối được
@@ -188,8 +188,8 @@ const docDong = (svg) => {
   return Object.keys(d[0]).filter((k) => !["y", "t"].includes(k) && d[0][k] !== d[1][k]);
 };
 /* Ba trang văn bản (câu riêng, Tin học Bài 6): trang là hình chữ nhật cao từ 100, số trang ngay bên dưới; gạch ngang là dòng chữ; ảnh là hình chữ
-   nhật tô màu sun nằm trong trang, vẽ sau các dòng chữ nên che phần chữ ở dưới nó. Trả về { số trang: “riêng” (không dòng nào ngang tầm ảnh),
-   “bên cạnh” (có dòng ngang tầm ảnh, không dòng nào chạm ảnh), “che” (ảnh đè lên dòng chữ) }. */
+   nhật tô màu sun nằm trong trang; ảnh đè lên chữ thì vẽ sau các dòng chữ và tô mờ một nửa cho thấy chữ ở dưới nó. Trả về { số trang: “riêng”
+   (không dòng nào ngang tầm ảnh), “bên cạnh” (có dòng ngang tầm ảnh, không dòng nào chạm ảnh), “đè” (ảnh đè lên dòng chữ) }. */
 const docTrang = (svg) => {
   daDoc.add(svg);
   const rc = RECTS(svg), trang = rc.filter((k) => k.h >= 100), anh = rc.filter((k) => k.h < 100), ln = LINES(svg), ra = {}; let dem2 = 0;
@@ -200,17 +200,12 @@ const docTrang = (svg) => {
     assert.ok(so.length === 1 && a.length === 1, "mỗi trang một số ở dưới và một ảnh nằm trong trang");
     const dong = ln.filter((l) => l.a[0] > t.x && l.b[0] < t.x + t.w); dem2 += dong.length; assert.ok(dong.length >= 6, "trang có từ sáu dòng chữ");
     const ngang = dong.filter((l) => l.a[1] >= a[0].y && l.a[1] <= a[0].y + a[0].h), cham = ngang.filter((l) => l.b[0] > a[0].x && l.a[0] < a[0].x + a[0].w);
-    if (cham.length) assert.ok(svg.lastIndexOf("<line", svg.indexOf(`<rect x="${a[0].x}" y="${a[0].y}"`)) > 0 && !svg.slice(svg.indexOf(`<rect x="${a[0].x}" y="${a[0].y}"`)).includes("<line"), "ảnh vẽ sau các dòng chữ nên che chữ");
-    ra[so[0].t] = cham.length ? "che" : ngang.length ? "bên cạnh" : "riêng";
+    const the = svg.slice(svg.indexOf(`<rect x="${a[0].x}" y="${a[0].y}"`)), mo = +(attrs("<t " + the.slice(6, the.indexOf(">")) + ">")["fill-opacity"] || 1);
+    assert.equal(mo, cham.length ? 0.5 : 1, "chỉ ảnh đè lên chữ được tô mờ"); if (cham.length) assert.ok(!the.includes("<line"), "ảnh vẽ sau các dòng chữ nên đè lên chữ");
+    ra[so[0].t] = cham.length ? "đè" : ngang.length ? "bên cạnh" : "riêng";
   });
   assert.equal(dem2, ln.length, "dòng chữ nào cũng nằm trong một trang");
   return ra;
-};
-// xe tải (câu riêng, Tin học Bài 8A): mỗi hình của bức vẽ là một lần kéo chuột với một công cụ vẽ hình của Paint
-const docXe = (svg) => {
-  daDoc.add(svg);
-  const CONG_CU = { rect: "Rectangle", circle: "Oval", ellipse: "Oval", line: "Line" };
-  return [...new Set([...svg.matchAll(/<([a-z]+)[ >]/g)].map((m) => m[1]).filter((t) => t !== "svg" && t !== "title").map((t) => CONG_CU[t] || assert.fail("hình có thẻ không vẽ được bằng một công cụ: " + t)))].sort();
 };
 // mặt số đồng hồ (câu riêng, Công nghệ Bài 4): 12 số xếp đều quanh tâm hình tròn lớn; trả về { vị trí (1–12, theo chiều kim đồng hồ): số ghi ở đó }
 const docMatSo = (svg) => {
@@ -254,33 +249,36 @@ const TU_LANH = { "cấp đông": /nước đá|đông lạnh/, "làm lạnh": /
 const NOI = {
   // Tin học: việc → phần mềm (Bài 1), vấn đề → thông tin cần tìm (Bài 3), nhóm thư mục → cách phân loại (Bài 4, tr. 20), dòng ghi nguồn → điều
   // cho biết (Bài 5), điều muốn đổi → lệnh trong nhóm Font (Bài 6, Hình 31), lỗi → cách sửa (Bài 7), việc → lệnh của Paint (Bài 8A, 9A, tr. 40–44)
-  "Gõ một truyện ngắn dài năm trang": "Phần mềm soạn thảo văn bản", "Cho cả lớp xem lần lượt từng trang có ảnh và ý chính": "Phần mềm trình chiếu", "Thu giọng mình đọc thơ để nghe lại": "Phần mềm ghi âm",
+  "Gõ bài giới thiệu quê mình dài ba trang": "Phần mềm soạn thảo văn bản", "Cho cả lớp xem lần lượt từng trang có ảnh và ý chính": "Phần mềm trình chiếu", "Thu giọng mình đọc thơ để nghe lại": "Phần mềm ghi âm",
   "Mua giày tặng chị": "Số đo bàn chân", "Tổ chức sinh nhật ngoài sân": "Hôm đó có mưa hay không", "Nấu chè đỗ đen đãi mười bạn": "Lượng nguyên liệu cần dùng",
-  "«2024», «2025», «2026»": "Theo thời gian", "«Anh», «Video», «Van-ban»": "Theo loại tệp", "«Cua-Linh», «Cua-Tuan», «Cua-Vy»": "Theo từng bạn",
-  "“Ảnh: Trần Vũ Long”": "Người chụp bức hình", "“Nhạc: Đỗ Bích”": "Người viết bài hát", "“Trích báo Măng Non, số 12”": "Nơi đăng đoạn văn gốc",
+  "«2024», «2025», «2026»": "Theo thời gian", "«Anh», «Video», «Van-ban»": "Theo loại tệp", "«Cua-Linh», «Cua-Khang», «Cua-Vy»": "Theo từng bạn",
+  "“Ảnh: Trần Vũ Long”": "Người chụp bức hình", "“Nhạc và lời: Đỗ Bích”": "Người viết bài hát", "“Trích báo Măng Non, số 12”": "Nơi đăng đoạn văn gốc",
   "Đứng xa vẫn đọc rõ": "Cỡ chữ", "Tiêu đề từ đen thành đỏ": "Màu chữ", "Nét cứng thành nét mềm, tròn": "Phông chữ",
-  "Thừa hẳn một câu": "Bôi đen rồi nhấn phím Delete", "Hai khổ thơ dính liền nhau": "Đặt con trỏ vào chỗ nối, nhấn Enter", "Thiếu một câu ở giữa bài": "Nháy chuột vào chỗ cần thêm rồi gõ",
+  "Thừa hẳn một câu": "Chọn rồi nhấn phím Delete", "Hai từ gõ dính liền nhau": "Đặt con trỏ vào chỗ nối, nhấn phím cách", "Thiếu một câu ở giữa bài": "Nháy chuột vào chỗ cần thêm rồi gõ",
   "Phóng to hoặc thu nhỏ hình": "Resize", "Xoay hình sang hướng khác": "Rotate", "Chọn nét vẽ dày hay mảnh": "Size", "Xoá chỗ vẽ bị lem": "Tẩy",
-  // Công nghệ: đồ vật → nhu cầu (Bài 1), nhà sáng chế → quê hương (Bài 2, tr. 11–12), sáng chế → thay đổi trong đời sống (Bài 2), việc → hoạt động (Bài 3, tr. 14)
+  // Công nghệ: đồ vật → nhu cầu (Bài 1), nhà sáng chế → quê hương (Bài 2, tr. 11–12), sáng chế → thay đổi trong đời sống (Bài 2)
   "Máy dệt vải": "Mặc", "Xe buýt": "Đi lại", "Đàn ghi-ta": "Giải trí",
-  "Giêm Oát": "Xcốt-len", "Tô-mát Ê-đi-xơn": "Nước Mỹ", "Các Ben": "Nước Đức",
-  "Bóng đèn điện": "Buổi tối vẫn học, làm việc được", "Điện thoại": "Ở xa vẫn nghe được tiếng nhau", "Ô tô": "Chở người, chở hàng đi xa nhanh hơn",
-  "Vẽ kiểu khung xe lên giấy": "Thiết kế", "Hàn khung, lắp bánh ở nhà máy": "Sản xuất", "Đạp đến trường mỗi sáng": "Sử dụng", "Tra dầu vào xích, vá săm": "Bảo dưỡng, sửa chữa"
+  "Giêm Oát": "Xcốt-len", "Tô-mát Ê-đi-xơn": "Mỹ", "Các Ben": "Đức",
+  "Bóng đèn điện": "Buổi tối vẫn học, làm việc được", "Điện thoại": "Ở xa vẫn nghe được tiếng nhau", "Ô tô": "Chở người, chở hàng đi xa nhanh hơn"
 };
+// lệnh khi nháy nút phải chuột vào ảnh trên trang web (Tin học Bài 2, Hình 9) → kết quả; việc với chiếc xe đạp → hoạt động (Công nghệ Bài 3, tr. 14)
+const LENH_ANH = { "Save image as…": "tệp trong máy", "Copy image": "chép tạm", "Copy image address": "chép địa chỉ", "Open image in new tab": "mở thẻ mới" };
+const HOAT_DONG = { "Vẽ kiểu khung xe lên giấy": "thiết kế", "Hàn khung, lắp bánh ở nhà máy": "sản xuất", "Đạp xe đến trường mỗi sáng": "sử dụng", "Tra dầu vào xích, vá săm": "bảo dưỡng, sửa chữa" };
 // thứ tự của các câu sắp xếp: mỗi bước cần kết quả của bước trước
 const BUOC = {
-  luuAnh: [/^Nháy nút phải chuột/, /Save image as/, /^Chọn thư mục/, /^Nháy nút Save$/],
   chonCay: [/^Tìm xem những cây/, /^So sánh/, /^Đi mua/, /tưới/],
-  baoTuong: [/^Gõ xong phần chữ/, /^Chèn ảnh/, /^Chỉnh ảnh vừa chèn/, /^Gõ nguồn ảnh/, /^Lưu bài/],
-  ongTien: [/chọn làm hình/, /^Vẽ .* ra giấy/, /^Cắt khe/, /^Thả thử/],
-  lauTu: [/rút phích cắm/, /^Lấy hết thức ăn/, /^Lau sạch/, /cắm điện lại/, /^Xếp thức ăn/]
+  doiAnh: [/^Nháy chọn ảnh/, /^Xoá ảnh vừa chọn$/, /^Chèn ảnh .* vừa trống$/, /^Chỉnh ảnh vừa chèn/, /^Gõ nguồn ảnh .* đã chỉnh$/],
+  ongTien: [/^Rửa sạch hộp/, /^Phơi khô .* đã rửa$/, /^Cắt khe .* đã khô$/, /^Bỏ thử .* vừa cắt$/],
+  lauTu: [/rút phích cắm/, /^Chuyển thức ăn .* sang thùng đá$/, /^Lau sạch/, /cắm điện lại/, /^Chờ trong tủ mát lạnh rồi xếp thức ăn/]
 };
 // năm (khoảng) mỗi loại đèn ra đời: đuốc từ thời nguyên thuỷ, đèn dầu từ thời cổ, bóng đèn sợi đốt 1879 (sách, tr. 11), đèn LED từ năm 1962
-const NAM_DEN = { "Bó đuốc bằng củi": -400000, "Đèn dầu": -10000, "Bóng đèn sợi đốt": 1879, "Đèn LED": 1962 };
-// câu đúng/sai một ý của câu riêng
+const NAM_DEN = { "Bó đuốc": -400000, "Đèn dầu": -10000, "Bóng đèn sợi đốt": 1879, "Đèn LED": 1962 };
+// câu đúng/sai một ý của câu riêng (đúng hay sai, hoặc tính từ số trong đề)
 const DUNG_SAI = [
-  [/^Chỉ kĩ sư máy tính mới làm được trò chơi/, false], [/không cố ý nên việc đó không có gì sai/, false], [/vừa đậm, vừa nghiêng, vừa có màu xanh/, true], [/phải nháy chọn công cụ đó trước rồi mới vẽ/, true],
-  [/không cắm điện nên không phải là sản phẩm công nghệ/, false], [/sửa cho chắc rồi thử lại, không cần bỏ cả ý tưởng/, true], [/^Gọi thử một số khẩn cấp cho vui/, false], [/^Mở cửa tủ lạnh thì đèn bên trong sáng, đóng cửa thì đèn tắt/, true]
+  [/^Chơi trò chơi giỏi thì việc gì trên máy tính cũng làm được/, false], [/cứ để bài thơ ở đó cũng được\.$/, false],
+  [/^Tiêu đề để cỡ chữ (\d+), các đoạn văn để cỡ chữ (\d+) thì chữ ở tiêu đề to hơn\.$/, (m) => +m[1] > +m[2]], [/^Dùng phần mềm đồ hoạ, bạn có thể tự làm nhãn vở/, true],
+  [/không cắm điện nên không phải là sản phẩm công nghệ/, false], [/nên nhờ vài người dùng thử để tìm ra chỗ cần sửa/, true],
+  [/^Cần biết 20 món đồ .* nhờ bạn nhắn tin danh sách tiện hơn là gọi điện/, true], [/chai nước cất từ sáng đến chiều không mát\. Đèn còn sáng nghĩa là tủ vẫn chạy tốt\.$/, false]
 ];
 // nhấn một phím khi con trỏ (dấu |) đứng trong đoạn chữ
 const soanThao = (s, phim) => { const i = s.indexOf("|"), a = s.slice(0, i), b = s.slice(i + 1); return { Backspace: a.slice(0, -1) + "|" + b, Delete: a + "|" + b.slice(1), Shift: s, "Phím cách (Space)": a + " |" + b, Enter: a + "\n|" + b }[phim]; };
@@ -344,8 +342,8 @@ const CHECKS = [
   { id: T.pool, has: "phần mềm phù hợp để làm việc đó", right: noi },
   { id: T.pool, has: "mất mạng Internet nhưng vẫn có điện", right: (q) => motDung(q, (o) => !/thư điện tử|gọi video|website/i.test(o)) },
   { id: T.pool, has: "nêu một việc làm trên máy tính và ích lợi", right: (q) => theoBang(q, [[/^Chơi cờ/, "giải trí"], [/^Nhắn tin/, "trao đổi thông tin"], [/sửa chung một bài/, "hợp tác"], [/^Mở bản đồ/, "tìm kiếm thông tin"]].map(([re, v]) => [re, (o) => o.endsWith(v + ".")])) },
-  { id: T.pool, has: "lưu ảnh con sao la", right: (q) => xep(q, BUOC.luuAnh) },
-  { id: T.pool, has: "thông tin nào nên ghi lại cho bài", right: (q) => theoBang(q, [[/^Gạo nếp vo sạch/, true], [/^Luộc bánh/, true], [/giảm giá/, false], [/người vào xem/, false]]) },
+  { id: T.pool, has: "cất ảnh thành một tệp trong máy", right: (q) => motDung(q, (o) => (LENH_ANH[o] || assert.fail("lệnh chưa có trong bảng: " + o)) === "tệp trong máy") },
+  { id: T.pool, has: "thông tin nào nên chép vào tờ hướng dẫn", right: (q) => theoBang(q, [[/^Gạo nếp vo sạch/, true], [/^Luộc bánh/, true], [/giảm giá/, false], [/người vào xem/, false]]) },
   { id: T.pool, has: "thông tin nên tìm trước", right: noi },
   { id: T.pool, has: "góc lớp ít nắng", right: (q) => xep(q, BUOC.chonCay) },
   { id: T.pool, has: "cách phân loại đã được dùng", right: noi },
@@ -355,32 +353,33 @@ const CHECKS = [
     assert.ok(q.q.includes("mp3 là bài hát") && q.q.includes("png là hình ảnh"));
     const nham = Object.keys(loai).flatMap((t) => c.tep(t).filter((x) => duoi(x) !== loai[t])); assert.equal(nham.length, 1, "đúng một tệp cất nhầm");
     assert.ok(q.o.every((o) => c.ten.includes(o)), "lựa chọn là tệp có trong hình"); return nham[0]; } },
-  { id: T.pool, has: "Có mấy tệp hiện ra", right: (q) => {
-    const c = docCay(q.svg), [t, tu] = [/mở thư mục «(.+?)»/, /có chữ «(.+?)»/].map((re) => re.exec(q.q)[1]), co = (x) => x.toLowerCase().includes(tu), k = c.tep(t).filter(co);
-    assert.ok(k.every((x) => q.x.includes(x)) && c.ten.filter((x) => /\./.test(x) && co(x)).length > k.length, "lời giải kể đủ tên tệp; có tệp cùng chữ nằm ngoài thư mục đang mở"); return k.length; } },
+  { id: T.pool, has: "mở thư mục đang chứa tệp đó", right: (q) => motDung(q, (o) => /chọn Open file location$/.test(o)) }, // Bài 4, tr. 23
   { id: T.pool, has: "Long chuyển cả thư mục", right: (q) => {
     const c = docCay(q.svg), [a, b, t] = [/cả thư mục «(.+?)»/, /vào thư mục «(.+?)»/, /tới được tệp «(.+?)»/].map((re) => re.exec(q.q)[1]), dung = c.chuyen(a, b, t);
     assert.ok(dung !== c.duong(t) && q.o.includes(c.duong(t)), "đường cũ là một lựa chọn sai"); return motDung(q, (o) => o === dung); } },
-  { id: T.pool, has: "có dòng chữ “©", right: (q) => { const [, nam, ai] = /© (\d{4}) ([^”]+)”/.exec(q.q); assert.ok(nam === "2026" && q.x.includes(ai)); return motDung(q, (o) => o.startsWith(ai + " giữ quyền")); } },
-  { id: T.pool, has: "ghi trên tờ báo tường với điều nó cho biết", right: noi },
+  { id: T.pool, has: "có dòng chữ “©", right: (q) => { const [, nam, ai] = /© (\d{4}) ([^”]+)”/.exec(q.q); assert.ok(nam === "2026" && /^© là kí hiệu bản quyền/.test(q.x)); return motDung(q, (o) => o.startsWith(ai + " giữ quyền")); } },
+  { id: T.pool, has: "ghi trong cuốn kỉ yếu của lớp", right: noi },
   { id: T.pool, has: "Nối mỗi điều muốn thay đổi với lệnh", right: noi },
   { id: T.pool, has: "Dòng chữ ở trên được sửa thành dòng chữ ở dưới", right: (q) => { const d = docDong(q.svg).sort().join(); return motDung(q, (o) => low(o).split(" và ").sort().join() === d); } },
-  { id: T.pool, has: "Hình vẽ ba trang văn bản", right: (q) => { const c = docTrang(q.svg); assert.deepEqual(Object.values(c).sort(), ["bên cạnh", "che", "riêng"]); return motDung(q, (o) => c[o.replace("Trang ", "")] === "bên cạnh"); } },
+  { id: T.pool, has: "Hình vẽ ba trang văn bản", right: (q) => { const c = docTrang(q.svg); assert.deepEqual(Object.values(c).sort(), ["bên cạnh", "riêng", "đè"]); return motDung(q, (o) => c[o.replace("Trang ", "")] === "bên cạnh"); } },
   { id: T.pool, has: "nháy nút B thêm một lần nữa", right: (q) => { let dam = false; [1, 2].forEach(() => (dam = !dam)); assert.ok(q.q.includes("đang in đậm")); return motDung(q, (o) => !dam && /nét thường/.test(o)); } },
   { id: T.pool, has: "Ngân phải tự gõ mấy dòng", right: (q) => { const d = q.q.split("\n").slice(1), k = new Set(d).size; assert.ok(d.length > k && q.x.includes(`${k - 1} + 1 = ${k}`), "có dòng lặp lại; lời giải ghi phép cộng"); return k; } },
   { id: T.pool, has: "hai dòng nối lại như cũ", right: (q) => { const goc2 = "Đồng làng| tôi", tach = soanThao(goc2, "Enter"); return motDung(q, (o) => { const k = soanThao(tach, o); assert.ok(k !== undefined, "phím chưa có: " + o); return k === goc2; }); } },
-  { id: T.pool, has: "Trò chơi kéo co", right: (q) => theoBang(q, [[/xoá cả bài, gõ lại từ đầu/, false], [/sửa lỗi chính tả trước khi nộp/, true], [/phím cách thật nhiều lần/, false], [/^Lưu bài vào thư mục của mình/, true]]) },
+  { id: T.pool, has: "Trò chơi kéo co", right: (q) => theoBang(q, [[/^Chèn ảnh bóng đá/, false], [/sửa lỗi chính tả trước khi nộp/, true], [/phím cách thật nhiều lần/, false], [/^Lưu bài vào thư mục của mình/, true]]) },
   { id: T.pool, has: "cách sửa nhanh nhất", right: noi },
-  { id: T.pool, has: "báo tường về chim én", right: (q) => xep(q, BUOC.baoTuong) },
+  { id: T.pool, has: "chèn nhầm ảnh chim sẻ", right: (q) => xep(q, BUOC.doiAnh) },
   { id: T.pool, has: "Bức vẽ trong Paint cần chỉnh lại", right: noi },
-  { id: T.pool, has: "vẽ chiếc xe tải", right: (q) => { const d = docXe(q.svg).join(); return motDung(q, (o) => o.split(/, | và /).sort().join() === d); } },
+  { id: T.pool, has: "vẽ thùng xe tải viền đỏ, bên trong màu vàng", right: (q) => { // làm thử mọi thứ tự bốn việc: Paint vẽ, tô bằng màu đang chọn; chưa có khung kín thì tô cả trang
+    const lam = (s, o) => { const m = /^(?:Chọn|Đổi sang) màu (đỏ|vàng)/.exec(o); if (m) return Object.assign({}, s, { mau: m[1] }); if (/^Vẽ khung/.test(o)) return Object.assign({}, s, { vien: s.mau }); assert.ok(/công cụ tô màu/.test(o), "việc chưa có: " + o); return Object.assign({}, s, s.vien ? { trong: s.mau } : { trang: s.mau }); };
+    const hoanVi = (a) => (a.length ? a.flatMap((x, i) => hoanVi(a.slice(0, i).concat(a.slice(i + 1))).map((r) => [x].concat(r))) : [[]]);
+    const dat = hoanVi(q.o).filter((h) => { const k = h.reduce(lam, { mau: "đen" }); return k.vien === "đỏ" && k.trong === "vàng" && !k.trang; }); assert.equal(dat.length, 1, "chỉ một thứ tự cho ra viền đỏ, bên trong vàng"); return dat[0]; } },
   // câu riêng Công nghệ 5
   { id: C.pool, has: "với nhu cầu mà nó đáp ứng", right: noi },
-  { id: C.pool, has: "bằng sáng chế điện thoại từ năm 1876", right: (q) => { const k = Object.keys(SANG_CHE).filter((s) => SANG_CHE[s][0] === "Điện thoại" && SANG_CHE[s][1] === 1876); assert.equal(k.length, 1); assert.ok(q.x.includes(k[0])); return motDung(q, (o) => k[0].endsWith(o)); } },
-  { id: C.pool, has: "là người nước nào", right: noi },
+  { id: C.pool, has: "Nhắc đến Gra-ham Beo", right: (q) => { const [t] = Object.keys(SANG_CHE).filter((s) => s.endsWith("Gra-ham Beo")), [sc, nam] = SANG_CHE[t]; assert.ok(q.x.includes(t) && q.x.includes("năm " + nam)); return motDung(q, (o) => low(o).includes(low(sc))); } },
+  { id: C.pool, has: "Ba nhà sáng chế dưới đây quê ở đâu", right: noi },
   { id: C.pool, has: "điều đã thay đổi trong đời sống", right: noi },
   { id: C.pool, has: "cách thắp sáng của con người", right: (q) => q.o.slice().sort((a, b) => { assert.ok(NAM_DEN[a] && NAM_DEN[b], "loại đèn có trong bảng"); return NAM_DEN[a] - NAM_DEN[b]; }) },
-  { id: C.pool, has: "Nối mỗi việc với tên hoạt động", right: noi },
+  { id: C.pool, has: "thuộc hoạt động sản xuất xe đạp", right: (q) => motDung(q, (o) => (HOAT_DONG[o] || assert.fail("việc chưa có trong bảng: " + o)) === "sản xuất") },
   { id: C.pool, has: "Thứ nào là dụng cụ, không phải vật liệu", right: (q) => { const nam = ["giấy", "nan tre", "dây dù"]; assert.ok(nam.every((v) => q.q.includes(v) && low(q.x.split("vật liệu")[0]).includes(v))); return motDung(q, (o) => !nam.some((v) => low(o).includes(v))); } },
   { id: C.pool, has: "vẽ mặt số cho chiếc đồng hồ đồ chơi như hình", right: (q) => {
     const vt = docMatSo(q.svg), sai = Object.keys(vt).map(Number).filter((k) => vt[k] !== k); assert.equal(sai.length, 2, "đúng hai số nằm nhầm chỗ");
@@ -389,9 +388,9 @@ const CHECKS = [
   { id: C.pool, has: "Cạnh của miếng bìa phải dài ít nhất", right: (q) => { const r = +/bán kính (\d+) cm/.exec(q.q)[1]; assert.ok(q.x.includes(`${r} × 2 = ${2 * r} (cm)`)); return 2 * r; } },
   { id: C.pool, has: "ống tiết kiệm từ hộp sữa giấy", right: (q) => xep(q, BUOC.ongTien) },
   { id: C.pool, has: "thiết kế hộp đựng vở", right: (q) => {
-    const [vd, vr, hd, hr] = [/quyển vở dài (\d+) cm/, /quyển vở dài \d+ cm, rộng (\d+) cm/, /lòng hộp dài (\d+) cm/, /lòng hộp dài \d+ cm, rộng (\d+) cm/].map((re) => +re.exec(q.q)[1]), vua = hd >= vd && hr >= vr, nap = /nắp đậy khít/.test(q.q), quai = !/quai xách chưa dán chặt/.test(q.q);
+    const [vd, vr, hd, hr] = [/quyển vở dài (\d+) cm/, /quyển vở dài \d+ cm, rộng (\d+) cm/, /lòng hộp dài (\d+) cm/, /lòng hộp dài \d+ cm, rộng (\d+) cm/].map((re) => +re.exec(q.q)[1]), vua = hd >= vd && hr >= vr, nap = /nắp đậy khít/.test(q.q), ten2 = !/chưa có chỗ ghi tên/.test(q.q);
     assert.ok(q.x.includes(`${vr} − ${hr} = ${vr - hr} (cm)`), "lời giải ghi phép trừ");
-    return theoBang(q, [[/đặt nằm gọn/, vua], [/đạt cả ba yêu cầu/, vua && nap && quai], [/về nắp đã đạt/, nap], [/rộng thêm ít nhất/, (o) => +/ít nhất (\d+) cm/.exec(o)[1] === vr - hr]]); } },
+    return theoBang(q, [[/đặt nằm gọn/, vua], [/đạt cả ba yêu cầu/, vua && nap && ten2], [/về nắp đã đạt/, nap], [/rộng thêm ít nhất/, (o) => +/ít nhất (\d+) cm/.exec(o)[1] === vr - hr]]); } },
   { id: C.pool, has: "lau dọn tủ lạnh", right: (q) => xep(q, BUOC.lauTu) }
 ];
 let n = 0;
@@ -409,7 +408,7 @@ CHECKS.forEach((c) => {
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": lựa chọn sai trùng đáp án đúng");
   checked.add(q); n++;
 });
-mine.filter((q) => q.type === "tf").forEach((q) => { const k = DUNG_SAI.filter(([re]) => re.test(q.q)); assert.equal(k.length, 1, "câu đúng/sai chưa có trong bảng DUNG_SAI: " + q.q.slice(0, 60)); assert.equal(q.a, k[0][1], "đúng hay sai: " + q.q.slice(0, 60)); checked.add(q); n++; });
+mine.filter((q) => q.type === "tf").forEach((q) => { const k = DUNG_SAI.filter(([re]) => re.test(q.q)); assert.equal(k.length, 1, "câu đúng/sai chưa có trong bảng DUNG_SAI: " + q.q.slice(0, 60)); assert.equal(q.a, typeof k[0][1] === "function" ? k[0][1](k[0][0].exec(q.q)) : k[0][1], "đúng hay sai: " + q.q.slice(0, 60)); checked.add(q); n++; });
 // lời giải câu đúng/sai 4 ý của câu riêng nói từng ý đúng hay sai (“a) Đúng: …”, “b), d) Sai: …”)
 mine.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}:`).test(q.x), `${ten.get(q)}: lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”`)));
 // câu có hình, câu trả lời bằng số, câu sắp xếp, nối cột, điền nào cũng phải có kiểm tra; câu riêng thêm câu đúng/sai một ý, 4 ý
@@ -435,11 +434,14 @@ kho.filter((q) => q.svg).forEach((q) => {
   const thu = (has, doi) => { const q = cau(has), c = CHECKS.find((k) => k.has === has), m = Object.assign({}, q, doi(q)); assert.throws(() => { const w = c.right(m), g = { mc: () => m.o[0], num: () => m.ans, tf4: () => m.a, order: () => m.o, match: () => m.r.slice(0, m.l.length) }[m.type](); assert.deepEqual(g, w); }, undefined, "tự thử không báo: " + has); };
   const doiCho = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; };
   thu("bị cất nhầm chỗ", (q) => ({ svg: q.svg.replace("Cay-truc-xinh.mp3", "Cay-truc-xinh.png") })); // không còn tệp nào cất nhầm
-  thu("Có mấy tệp hiện ra", () => ({ ans: 3 })); // tính cả tệp ở ngoài thư mục đang mở
   thu("Long chuyển cả thư mục", (q) => ({ o: doiCho(q.o, 0, 1) })); // đường cũ
   thu("Dòng chữ ở trên được sửa thành dòng chữ ở dưới", (q) => ({ svg: q.svg.replace(' font-style="italic"', ' font-weight="700"') })); // đậm chứ không nghiêng
   thu("Hình vẽ ba trang văn bản", (q) => ({ svg: q.svg.replace(">2<", ">9<").replace(">3<", ">2<").replace(">9<", ">3<") })); // đổi số trang 2 và 3
-  thu("vẽ chiếc xe tải", (q) => ({ svg: q.svg.replace(/<line [^>]*\/>/, "") })); // không còn mặt đường
+  thu("Hình vẽ ba trang văn bản", (q) => ({ svg: q.svg.replace(' fill-opacity="0.5"', "") })); // ảnh tô kín, không thấy chữ ở dưới
+  thu("vẽ thùng xe tải viền đỏ, bên trong màu vàng", (q) => ({ o: doiCho(q.o, 0, 2) })); // chọn màu vàng trước
+  thu("cất ảnh thành một tệp trong máy", (q) => ({ o: doiCho(q.o, 0, 1) }));
+  thu("Nhắc đến Gra-ham Beo", (q) => ({ o: doiCho(q.o, 0, 1) }));
+  thu("thuộc hoạt động sản xuất xe đạp", (q) => ({ o: doiCho(q.o, 0, 1) }));
   thu("vẽ mặt số cho chiếc đồng hồ đồ chơi như hình", (q) => ({ svg: q.svg.replace(">1<", ">5#<").replace(">5<", ">1<").replace(">5#<", ">5<") })); // thêm hai số nhầm chỗ
   thu("hai dòng nối lại như cũ", (q) => ({ o: doiCho(q.o, 0, 1) }));
   thu("Ngân phải tự gõ mấy dòng", () => ({ ans: 6 }));
@@ -447,7 +449,7 @@ kho.filter((q) => q.svg).forEach((q) => {
   thu("thiết kế hộp đựng vở", (q) => ({ q: q.q.replace("rộng 16 cm", "rộng 18 cm") }));
   thu("cách thắp sáng của con người", (q) => ({ o: doiCho(q.o, 1, 2) }));
   thu("lau dọn tủ lạnh", (q) => ({ o: doiCho(q.o, 0, 2) }));
-  thu("là người nước nào", (q) => ({ r: doiCho(q.r, 0, 1) }));
+  thu("Ba nhà sáng chế dưới đây quê ở đâu", (q) => ({ r: doiCho(q.r, 0, 1) }));
   thu("Trò chơi kéo co", (q) => ({ a: q.a.map((a) => !a) })); }
 
 /* ---------- mức độ và ma trận (mỗi kho) ---------- */
