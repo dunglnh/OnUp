@@ -1,6 +1,6 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 9 cuối kì I của Phiên N9-ck1-lsdl-gdcd: Lịch sử và Địa lí (data/banks/9-lsdl.js)
 // và GDCD (9-gdcd.js), theo mẫu tests/lsdl-gdcd6-ck2.js. Mỗi ngân hàng = các đề cố định trong from của đề ngẫu nhiên (cùng chia theo ma
-// trận) + đề ngẫu nhiên không có câu riêng; số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp xếp được nhận ra bằng một
+// trận) + câu riêng của đề ngẫu nhiên (bảng THEM: Lịch sử và Địa lí có 3 câu, GDCD không có); số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp xếp được nhận ra bằng một
 // đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề ghi ở id); so đáp án với kết quả tính bằng code: điền ans[0], trả lời bằng số
 // ans, trắc nghiệm o[0], đúng/sai 4 ý a, sắp xếp o. Lịch sử và Địa lí: số năm (đọc các năm trong đề), thế kỉ của một năm trong ý đúng/sai,
 // trình tự các sự kiện (ý “A trước khi B” của câu đúng/sai 4 ý, câu sắp xếp; bảng ngày tháng theo sách), tỉ số giới tính, cơ cấu dân số
@@ -36,6 +36,12 @@ const L = { pool: "lsdl9-ck1-ngau-nhien" }, G = { pool: "gdcd9-ck1-ngau-nhien" }
   s.from = p.pool.from; s.de1 = s.from[0]; s.de2 = s.from[1]; s.file = p.file;
   assert.ok(s.from.length >= 2 && s.from.every((id) => bank(id) && bank(id).file === p.file), s.pool + ": from là các đề cố định cùng file");
 });
+/* câu riêng của đề ngẫu nhiên (chủ đề|mức → số câu), chỉ ở ô có rút của ma trận: Phiên BS9-hk1-lsdl-a thêm câu ở mức chỉ có trong ma trận
+   cuối kì I của hai chủ đề học từ giữa kì I (các câu còn lại của hai chủ đề ở "lsdl9-gk1-ngau-nhien", tests/lsdl-gdcd9-gk1.js) */
+const THEM = {
+  [L.pool]: { "Phong trào cách mạng (1930 – 1939)|2": 2, "Phân bố dân cư và quần cư|3": 1 },
+  [G.pool]: {}
+};
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -248,18 +254,27 @@ const CHECKS = [
   { id: G.de2, has: "Vinh có thêm bao nhiêu giờ đọc sách", right: (q) => {
     const [a] = so(/dành (\d+) phút/, q.q), [d] = so(/sau (\d+) ngày/, q.q), v = ((a / 2) * d) / 60;
     assert.ok(q.q.includes("bớt một nửa") && Number.isInteger(v) && q.unit === "giờ" && q.x.includes(`${a} : 2 = ${a / 2}`) && q.x.includes(`= ${v} (giờ)`)); return v; } },
-  { id: G.de2, has: "Việc hôm nay chớ để ngày ___", right: () => "mai" }
+  { id: G.de2, has: "Việc hôm nay chớ để ngày ___", right: () => "mai" },
+  // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS9-hk1-lsdl-a); ý đúng/sai theo Bài 7, tr. 30–31
+  { id: L.pool, has: "Mỗi ý sau về phong trào cách mạng 1930 – 1931 ở nước ta", right: (q) => q.o.map((o) => {
+    const b = [["Cuộc đại suy thoái của thế giới tư bản", true], ["chưa có tổ chức nào lãnh đạo", false], ["Công nhân Vinh – Bến Thuỷ hưởng ứng", true], ["Phong trào tạm lắng xuống sau khi thực dân Pháp dồn lực lượng đàn áp vào đầu năm 1931", true]].filter(([k]) => o.includes(k));
+    assert.equal(b.length, 1, "ý có trong bảng: " + o); return b[0][1]; }) }
 ];
+// câu trắc nghiệm của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
+const DAP_AN = [["Vì sao chúng dùng tới cả máy bay", /^Chúng hoảng sợ trước khí thế đấu tranh/], ["Tỉnh miền núi H đất rộng, dân ít", /để có thêm việc làm tại chỗ$/]]; // Lịch sử Bài 7, tr. 31; Địa lí Bài 2, tr. 120
 
 const KHO = {}; // mã pool → câu trong kho (câu của các đề cố định, mỗi câu ghi src)
 [L, G].forEach((s) => {
   const p = bank(s.pool), de = s.from.map(bank);
   assert.ok(de.every((d) => d.minutes === p.minutes && d.n === p.n && d.questions.length === d.n), s.pool + ": các đề cùng số phút, số câu như danh mục");
-  assert.equal(p.questions.length, sum(de.map((d) => d.n)), s.pool + ": kho là câu của các đề cố định, không có câu riêng");
-  assert.ok(p.questions.every((q) => s.from.includes(q.src)), s.pool + ": câu nào cũng thuộc một đề cố định");
+  const rieng = p.questions.filter((q) => q.src === s.pool), dem = {};
+  rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; });
+  assert.deepEqual(dem, THEM[s.pool], s.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM");
+  assert.equal(p.questions.length, sum(de.map((d) => d.n)) + rieng.length, s.pool + ": kho = câu của các đề cố định + câu riêng");
+  assert.ok(p.questions.every((q) => s.from.includes(q.src) || q.src === s.pool), s.pool + ": câu nào cũng thuộc một đề cố định hoặc là câu riêng");
   KHO[s.pool] = p.questions;
 });
-const kho = Object.values(KHO).flat();
+const kho = Object.values(KHO).flat(), rieng = kho.filter((q) => q.src === L.pool || q.src === G.pool);
 let n = 0;
 const checked = new Set();
 CHECKS.forEach((c) => {
@@ -272,6 +287,18 @@ CHECKS.forEach((c) => {
   else assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   checked.add(q); n++;
+});
+// câu trắc nghiệm của câu riêng so với bảng DAP_AN; câu riêng nào cũng có kiểm tra đáp án, lời giải câu đúng/sai nói từng ý như đáp án
+const theoBang = (q, re) => assert.deepEqual(q.o.filter((o) => re.test(o)), [q.o[0]], "đáp án đúng theo bảng DAP_AN: " + q.q.slice(0, 60));
+DAP_AN.forEach(([has, re]) => { const m = rieng.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng, có ${m.length}`); assert.ok(m[0].type === "mc"); theoBang(m[0], re); checked.add(m[0]); n++; });
+assert.deepEqual(rieng.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu riêng nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+rieng.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”`)));
+// cài lỗi vào câu riêng (đổi lựa chọn đúng, đảo từng ý Đ/S): phép kiểm phải báo
+rieng.forEach((q) => {
+  const c = CHECKS.find((k) => q.q.includes(k.has)), d = DAP_AN.find(([k]) => q.q.includes(k)), xet = (x) => (c ? assert.deepEqual(x.a, c.right(x)) : theoBang(x, d[1])), bao = (sua) => assert.throws(() => xet(Object.assign({}, q, sua)), undefined, "cài lỗi không báo: " + q.q.slice(0, 60));
+  xet(q);
+  if (q.type === "mc") [1, 2, 3].forEach((i) => { const o = q.o.slice(); [o[0], o[i]] = [o[i], o[0]]; bao({ o }); });
+  else q.a.forEach((_, i) => bao({ a: q.a.map((v, k) => (k === i ? !v : v)) }));
 });
 // thế kỉ ghi trong ý đúng/sai (“… (năm 1957), một sự kiện của thế kỉ XX.”): tính lại từ năm
 kho.filter((q) => q.type === "tf4").forEach((q) => q.o.forEach((o, i) => {
@@ -337,6 +364,11 @@ const phanNhan = (t) => t.replace(/\s*\([^)]*\)$/, "").replace(/^Vùng /, "").sp
       assert.ok(d.questions.every((q) => q.src !== lam), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
     }
   });
+  // câu riêng nằm ở ô có rút câu; chủ đề có câu riêng có từ 10 câu chấm tự động trong các đề có sẵn của môn (gộp mọi kì của khối 9)
+  K.filter((q) => q.src === s.pool).forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, s.pool + ": câu riêng ở ô không rút: " + q.q.slice(0, 50)));
+  const cauMon = new Map();
+  BANKS.filter((b) => b.grade === 9 && b.subject === p.subject).forEach((b) => (b.pool ? b.questions.filter((q) => q.src === b.id) : b.questions).filter((q) => q.type !== "essay").forEach((q) => cauMon.set(Quiz.key(q), q)));
+  [...new Set(Object.keys(THEM[s.pool]).map((k) => k.split("|")[0]))].forEach((t) => { const c = [...cauMon.values()].filter((q) => q.topic === t).length; assert.ok(c >= 10, `${s.pool}: chủ đề “${t}” chỉ có ${c} câu chấm tự động`); });
 });
 // Lịch sử và Địa lí: số câu Lịch sử, Địa lí của mỗi đề ghi đúng ở note (chủ đề Lịch sử đứng trước “Dân tộc và dân số”)
 {
@@ -359,8 +391,7 @@ const chu = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).map(String
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 // t có cụm s đứng thành từ riêng (“Na” không khớp “Nam”)
 const coCum = (t, s) => { for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) if (!/[\p{L}\p{N}]/u.test(t[i - 1] || " ") && !/[\p{L}\p{N}]/u.test(t[i + s.length] || " ")) return true; return false; };
-const doLo = (qs, M, tenCau) => {
-  const cungLuc = (p, q) => p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2;
+const doLo = (qs, M, tenCau, cungLuc = (p, q) => p.topic !== q.topic || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2) => {
   const lo = [], chuLo = [];
   qs.forEach((q, i) => {
     const so = (q.type === "num" && (q.ans >= 10 || !Number.isInteger(q.ans))) || (q.type === "fill" && /^\d{2,}$/.test(q.ans[0])) ? [val(q.type === "num" ? q.ans : q.ans[0])] : [];
@@ -376,9 +407,15 @@ const doLo = (qs, M, tenCau) => {
   return { lo, chuLo };
 };
 const ten = new Map();
-[L, G].forEach((s) => s.from.forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/9-ck1-/, "-") + "#" + (i + 1)))));
+[L, G].forEach((s) => s.from.concat(s.pool).forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/9-ck1-/, "-") + "#" + (i + 1)))));
 const loAll = [], chuAll = [];
 [L, G].forEach((s) => { const r = doLo(KHO[s.pool], bank(s.pool).pool.matrix, (q) => ten.get(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
+// câu riêng với mọi câu cùng chủ đề trong các đề có sẵn của môn (đề “Ôn chủ đề” rút chung cả chủ đề), cả hai chiều
+[L, G].forEach((s) => {
+  const cua = new Set(s.from.concat(s.pool)), cu = BANKS.filter((b) => b.file === s.file && !cua.has(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => { ten.set(q, b.id.replace(/9-(gk1|gk2|ck2)-/, "-$1-") + "#" + (i + 1)); return q; }));
+  [...new Set(Object.keys(THEM[s.pool]).map((k) => k.split("|")[0]))].forEach((t) => {
+    const r = doLo(KHO[s.pool].concat(cu).filter((q) => q.topic === t), null, (q) => ten.get(q), (p, q) => p.src === s.pool || q.src === s.pool); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
+});
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
 // đã xem (Phiên N9-ck1-lsdl-gdcd): …
 const DA_XEM = [];
