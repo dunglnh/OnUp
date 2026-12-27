@@ -7,9 +7,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Vị trí địa lí và phạm vi lãnh thổ, địa hình và khoáng sản; Chương 2 Khí hậu và thuỷ văn; Bài 5 là bài thực hành đọc biểu đồ khí hậu, không ra
      chủ đề riêng). Phạm vi mặc định PO chọn ở lời giao việc của phiên (đề học kì I của VietJack hỏi phong trào Tây Sơn, chủ nghĩa đế quốc,
      Công xã Pa-ri), nên Bài 8, 11 có 2 câu mỗi đề; ở Địa lí, Bài 4 Khí hậu có 3 câu. Câu tự soạn, không dùng bài tập, bảng số liệu, biểu đồ, lược đồ của
-     sách. Hai đề là kho của đề ngẫu nhiên "lsdl8-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận ở data/banks/index.js).
+     sách. Hai đề là kho của đề ngẫu nhiên "lsdl8-ck1-ngau-nhien" (cùng 62 câu riêng ghi sau hai đề; ma trận ở data/banks/index.js).
      Mỗi đề 25 câu chia đúng ma trận 10 Biết, 8 Hiểu, 7 Vận dụng: 13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các bài khác 1 câu), 12 câu Địa lí (Bài 4
-     3 câu, Bài 1, 2, 6 mỗi bài 2 câu, Bài 3, 7, 8 mỗi bài 1 câu); ô (chủ đề, mức) nào cũng có đúng 2 câu, mỗi đề 1 câu, mỗi lần rút 1 câu. Câu ở
+     3 câu, Bài 1, 2, 6 mỗi bài 2 câu, Bài 3, 7, 8 mỗi bài 1 câu); mỗi đề có 1 câu ở mỗi ô (chủ đề, mức) có rút, mỗi lần rút 1 câu. Câu ở
      hai ô khác nhau có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời giải không ghi sẵn đáp án của câu khác; đáp án không trùng chữ
      chủ đề (nhãn trên câu). Cách xếp mức như kho lớp 7 cuối kì I: nêu sự kiện, nhân vật, nơi phân bố là Biết; giải thích nguyên nhân, ý nghĩa,
      tác động là Hiểu; so trình tự thời gian, đọc trục thời gian, đánh giá một ý kiến, liên hệ thực tế, tính số năm, chiều dài theo vĩ độ, mùa lũ,

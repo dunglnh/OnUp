@@ -1,6 +1,7 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 8 cuối kì I của Phiên N8-ck1-lsdl-gdcd: Lịch sử và Địa lí (data/banks/8-lsdl.js)
 // và GDCD (8-gdcd.js), theo mẫu tests/lsdl-gdcd7-ck1.js. Mỗi ngân hàng = hai đề cố định trong from của đề ngẫu nhiên (cùng chia theo ma
-// trận) + đề ngẫu nhiên không có câu riêng; số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp xếp, câu nối được nhận ra bằng
+// trận) + câu riêng của đề ngẫu nhiên (bảng THEM: Lịch sử và Địa lí có 62 câu của Phiên BS8-hk1-lsdl, GDCD không có); số câu, số đề lấy
+// từ danh mục. Câu có phép tính, có hình, câu sắp xếp, câu nối được nhận ra bằng
 // một đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề ghi ở id); so đáp án với kết quả tính bằng code: trả lời bằng số ans, trắc
 // nghiệm o[0], đúng/sai 4 ý a, sắp xếp o, nối cột r (theo l). Lịch sử và Địa lí: trình tự thời gian (câu sắp xếp các phát minh của cách
 // mạng công nghiệp, các sự kiện của phong trào công nhân; bảng năm theo sách SU_KIEN), số năm của phong trào Tây Sơn (năm theo sách), làng
@@ -11,10 +12,16 @@
 // TIEP_GIAP, THUOC),
 // hai biểu đồ nhiệt độ và lượng mưa (như tests/lsdl-gdcd6-gk2.js: cột, chấm khớp trục; tháng nóng nhất, mưa nhiều nhất, số tháng dưới
 // 20 °C, mùa mưa, biên độ nhiệt năm tính lại từ hình, mỗi ý đúng/sai và mỗi lựa chọn xét lại bằng số đọc từ hình); chữ trong hình từ cỡ 13,
-// trong khung, không đè nhau. GDCD: câu tục ngữ, thành ngữ, các bước lập kế hoạch thực hiện mục tiêu (BUOC, theo sách). Câu trả lời bằng
+// trong khung, không đè nhau. Câu riêng nào cũng có kiểm tra đáp án: số liệu của sách ở SO_LIEU, câu nối so với bảng ghép (noi), câu đúng/sai
+// 4 ý so với bảng ý đúng, ý sai theo sách (theoSach) hoặc tính từ số liệu (luat), câu sắp xếp theo bảng trình tự (theoNam, theoChang), câu
+// trắc nghiệm so với DAP_AN (ghi trang sách); ba hình của câu riêng đọc lại bằng code: biểu đồ khí hậu của địa điểm C (docBieuDo), biểu đồ
+// cột lưu lượng nước 12 tháng (docLuuLuong), biểu đồ đường nhiệt độ qua các giai đoạn (docNhietDo); mọi năm ghi ở câu riêng có trong NAM_SACH
+// (kèm trang) hoặc là năm của số liệu tự đặt; rồi tự cài lỗi vào từng câu riêng (đổi đáp án, đảo ý, đổi ô, đổi từng số), phép kiểm phải báo.
+// GDCD: câu tục ngữ, thành ngữ, các bước lập kế hoạch thực hiện mục tiêu (BUOC, theo sách). Câu trả lời bằng
 // số, câu có hình, câu sắp xếp, câu nối nào trong hai kho cũng phải có kiểm tra ở đây.
 // Rồi kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 40% Biết, 32% Hiểu, 28% Vận dụng (10 – 8 – 7 với đề 25 câu), chủ đề theo thứ
-// tự bài như các đề; đề nào cũng chia đúng theo ma trận, nên ô nào cũng có gấp đôi số câu ô đó rút; số câu Lịch sử, Địa lí của mỗi đề
+// tự bài như các đề; đề nào cũng chia đúng theo ma trận, nên ô nào cũng có từ gấp đôi số câu ô đó rút; câu riêng chỉ ở ô có rút, đúng số
+// câu của THEM, mỗi chủ đề có câu riêng đủ 10 câu chấm tự động, không gần trùng câu nào khác của môn ở mọi khối; số câu Lịch sử, Địa lí của mỗi đề
 // ghi đúng ở note; mỗi kho có ít nhất 4 câu đúng/sai 4 ý (kiểu Đ/S không lặp quá một phần ba), không có câu tự luận; câu nối có một ô
 // thừa, cặp nối không có chữ chung; đáp án đúng không dài hơn hẳn các lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở không quá một
 // phần ba số câu nhiều lựa chọn; đáp án không lặp chữ của nhãn chủ đề (trừ khi mọi lựa chọn cùng có chữ đó); GDCD: câu tình huống (có
@@ -45,6 +52,31 @@ const L = { pool: "lsdl8-ck1-ngau-nhien" }, G = { pool: "gdcd8-ck1-ngau-nhien" }
   s.from = p.pool.from; s.de1 = s.from[0]; s.de2 = s.from[1]; s.file = p.file;
   assert.ok(s.from.length === 2 && s.from.every((id) => bank(id) && bank(id).file === p.file), s.pool + ": from là hai đề cố định cùng file");
 });
+/* câu riêng của đề ngẫu nhiên (chủ đề|mức → số câu), chỉ ở ô có rút của ma trận: Phiên BS8-hk1-lsdl thêm câu cho chín chủ đề chỉ có ở kho
+   cuối kì I, để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” */
+const THEM = {
+  [L.pool]: {
+    "Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII|2": 8, "Phong trào Tây Sơn|1": 3, "Phong trào Tây Sơn|3": 3,
+    "Kinh tế, văn hoá, tôn giáo thế kỉ XVI – XVIII|1": 8, "Sự hình thành chủ nghĩa đế quốc|2": 8,
+    "Phong trào công nhân và chủ nghĩa xã hội khoa học|1": 3, "Phong trào công nhân và chủ nghĩa xã hội khoa học|3": 3,
+    "Khí hậu Việt Nam|1": 2, "Khí hậu Việt Nam|2": 1, "Khí hậu Việt Nam|3": 1, "Thuỷ văn Việt Nam|2": 3, "Thuỷ văn Việt Nam|3": 3,
+    "Vai trò của tài nguyên khí hậu và tài nguyên nước|2": 8, "Tác động của biến đổi khí hậu|3": 8
+  },
+  [G.pool]: {}
+};
+/* số liệu của sách in năm 2026 dùng ở câu riêng. Lịch sử Bài 7 (tr. 31, 33: năm bắt dân đi phu sửa chùa, năm bắt đầu và kết thúc của ba cuộc
+   khởi nghĩa); Bài 8 (tr. 37–38: khúc sông Rạch Gầm – Xoài Mút, số quân Xiêm, quân Thanh); Bài 10 (tr. 48, Hình 10.4: thuộc địa của Pháp,
+   triệu km², triệu người); Bài 11 (tr. 52: ngày đầu, ngày cuối, số ngày tồn tại của Công xã Pa-ri). Địa lí Bài 4 (tr. 118: ba đai khí hậu,
+   nhiệt độ mùa hạ của đai nhiệt đới, đai cận nhiệt); Bài 6 (tr. 121, 123–125: lượng phù sa, tháng đầu và cuối mùa lũ của ba hệ thống sông);
+   Bài 8 (tr. 132: mức tăng nhiệt độ trung bình cả nước) */
+const SO_LIEU = {
+  suaChua: 1730, khoiNghia: { "Hoàng Công Chất": [1739, 1769], "Nguyễn Danh Phương": [1740, 1751], "Nguyễn Hữu Cầu": [1741, 1751] },
+  rachGam: { km: 6, nam: 1785, quanXiem: 5 }, quanThanh: 29, thuocDiaPhap: { 1876: [0.9, 6], 1914: [10.6, 55.5] },
+  congXa: { tu: [18, 3], den: [28, 5], ngay: 72 }, muaHaDaiThap: 25, phuSa: 200, muaLu: { "Hồng": [6, 10], "Thu Bồn": [9, 12], "Mê Công": [7, 11] },
+  tangNhiet: { tu: 1958, den: 2018, do: 0.89 }
+};
+// mọi năm ghi ở câu riêng: năm → trang sách (năm trong ngoặc “cuối những năm 1760” là năm 1769, tr. 33)
+const NAM_SACH = { 1730: 31, 1739: 33, 1741: 33, 1751: 33, 1760: 33, 1785: 37, 1786: 38, 1788: 38, 1789: 39, 1876: 48, 1914: 48, 1958: 132, 2018: 132 };
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -180,6 +212,44 @@ const docBieuDo = (svg) => {
   assert.ok(mua.every((v) => Math.abs(v - 100) >= 20) && nhiet.every((v) => Math.abs(v - 20) >= 1), "không cột nào sát vạch 100 mm, không chấm nào sát vạch 20 °C");
   return { mua, nhiet };
 };
+/* Biểu đồ cột lưu lượng nước 12 tháng: đường lưới ngang (nét line) có số ở trục trái, số 0 ở đường đáy; cột tô acc-soft viền ink đứng trên đường
+   đáy, thẳng trên chữ số tháng 1–12; tên đại lượng, đơn vị ở góc trên. Trả về 12 giá trị. Đọc được bằng mắt: tháng lớn nhất, nhỏ nhất hơn kém
+   tháng khác từ một phần tư khoảng lưới. */
+const docLuuLuong = (svg) => {
+  daDoc.add(svg); chuTrongHinh(svg, "biểu đồ lưu lượng nước");
+  const lu = tags(svg, "line").filter((l) => l.stroke === "line"), tx = texts(svg), ys = lu.map((l) => num(l, "y1")).sort((a, b) => a - b), day = ys[ys.length - 1];
+  assert.ok(lu.length >= 5 && lu.every(ngang), "đường lưới nằm ngang");
+  const lb = tx.filter((t) => t["text-anchor"] === "end" && /^[\d ]+$/.test(t.t)).map((t) => { const y = ys.find((g) => close(g, +t.y - 5)); assert.ok(y !== undefined, `số ${t.t} đặt ngay cạnh một đường lưới`); return { v: val(t.t), y }; }).sort((a, b) => b.y - a.y);
+  assert.ok(lb.length === ys.length && lb[0].v === 0 && lb[0].y === day, "đường lưới nào cũng có số, số 0 ở đường đáy");
+  const k = (lb[0].y - lb[1].y) / lb[1].v; lb.forEach((l) => assert.ok(Math.abs(l.y - (day - k * l.v)) < 0.15, `số ${l.v} đặt đúng vạch`));
+  const thangX = tx.filter((t) => t["text-anchor"] === "middle" && /^\d+$/.test(t.t) && +t.y > day).map((t) => ({ m: +t.t, x: +t.x }));
+  assert.deepEqual(thangX.map((t) => t.m), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "chữ số tháng 1–12 dưới đáy");
+  const q = Array(12).fill(null);
+  tags(svg, "rect").forEach((r) => {
+    const top = num(r, "y"), h = num(r, "height"), g = thangX.filter((t) => Math.abs(t.x - num(r, "x") - num(r, "width") / 2) < 0.2);
+    assert.ok(Math.abs(top + h - day) < 0.15 && g.length === 1 && q[g[0].m - 1] === null, "mỗi tháng một cột đứng trên đường đáy, thẳng trên chữ số tháng"); q[g[0].m - 1] = Math.round(h / k);
+  });
+  assert.ok(q.every((v) => v !== null) && tx.some((t) => t.t === "Lưu lượng nước (m³/s)") && tx.some((t) => t.t === "Tháng"), "đủ 12 cột, có tên đại lượng và đơn vị");
+  const s = [...q].sort((a, b) => a - b), buoc = lb[1].v / 4; assert.ok(s[11] - s[10] >= buoc && s[1] - s[0] >= buoc, "tháng nhiều nước nhất, ít nước nhất khác hẳn tháng khác");
+  return q;
+};
+/* Biểu đồ đường nhiệt độ qua các giai đoạn: đường lưới ngang có số (°C) ở trục trái cách đều; đường gấp khúc nét bad nối các chấm; số đậm cạnh mỗi
+   chấm (lệch không quá 8 theo chiều ngang) khớp độ cao của chấm; dưới mỗi chấm ghi năm đầu “1961–”, năm cuối “1970”. Trả về [{ tu, den, v }]. */
+const docNhietDo = (svg) => {
+  daDoc.add(svg); chuTrongHinh(svg, "biểu đồ nhiệt độ");
+  const lu = tags(svg, "line").filter((l) => l.stroke === "line"), tx = texts(svg), ys = lu.map((l) => num(l, "y1")).sort((a, b) => b - a);
+  const lb = tx.filter((t) => t["text-anchor"] === "end" && /^\d+,\d$/.test(t.t)).map((t) => ({ v: val(t.t), y: ys.find((g) => close(g, +t.y - 5)) })).sort((a, b) => a.v - b.v);
+  assert.ok(lu.length >= 4 && lu.every(ngang) && lb.length === ys.length && lb.every((l) => l.y !== undefined), "đường lưới nào cũng có số ở trục trái");
+  const k = (lb[0].y - lb[1].y) / (lb[1].v - lb[0].v), theoY = (y) => lb[0].v + (lb[0].y - y) / k; lb.forEach((l) => assert.ok(Math.abs(theoY(l.y) - l.v) < 0.005, `số ${l.v} đặt đúng vạch`));
+  const cham = tags(svg, "circle").map((c) => [num(c, "cx"), num(c, "cy")]), duong = tags(svg, "polyline");
+  assert.ok(cham.length >= 4 && duong.length === 1 && cham.every(([x], i) => i === 0 || close(x - cham[i - 1][0], cham[1][0] - cham[0][0])), "các chấm cách đều, một đường gấp khúc");
+  assert.deepEqual(pts(duong[0].points), cham, "đường nối đúng các chấm"); assert.ok(tx.some((t) => t.t === "Nhiệt độ (°C)"), "ghi đơn vị");
+  return cham.map(([x, y]) => {
+    const so_ = tx.filter((t) => t["font-weight"] === "700" && Math.abs(+t.x - x) <= 8 && Math.abs(+t.y - y) < 25), d = tx.filter((t) => close(+t.x, x) && +t.y > lb[0].y).map((t) => t.t);
+    assert.ok(so_.length === 1 && Math.abs(theoY(y) - val(so_[0].t)) < 0.005, "số cạnh chấm khớp độ cao của chấm: " + (so_[0] || {}).t);
+    assert.ok(d.length === 2 && /^\d{4}–$/.test(d[0]) && +d[1] === parseInt(d[0], 10) + 9, "dưới chấm ghi giai đoạn 10 năm"); return { tu: parseInt(d[0], 10), den: +d[1], v: val(so_[0].t) };
+  });
+};
 const viTriLon = (a) => { const m = Math.max(...a), i = a.indexOf(m); assert.equal(a.lastIndexOf(m), i, "giá trị lớn nhất chỉ ở một tháng"); return i + 1; };
 const viTriNho = (a) => { const m = Math.min(...a), i = a.indexOf(m); assert.equal(a.lastIndexOf(m), i, "giá trị nhỏ nhất chỉ ở một tháng"); return i + 1; };
 const nf1 = (x) => String(Math.round(x * 10) / 10).replace(".", ","); // 16.5 → “16,5”
@@ -194,6 +264,9 @@ const SU_KIEN = [
   ["Gien-ni", 1764, "1764"], ["Ác-rai", 1769, "1769"], ["Giêm Oát", 1784, "1784"], ["Xti-phen-xơn", 1814, "1814"],
   ["dựng cờ khởi nghĩa", 1771, "1771"], ["lật đổ chính quyền chúa Nguyễn", 1777, "1777"], ["lật đổ chúa Trịnh", 1786, "1786"],
   ["đại phá quân Thanh", 1789, "1789"],
+  // trận đánh quân Thanh dịp Tết Kỷ Dậu (tr. 39): ngày 25, 28, 30 – 1 – 1789 (sáng, trưa), số sau dấu phẩy chỉ để so trước sau
+  ["Vượt sông Gián Khẩu", 1789.0125, "Đêm 30 Tết"], ["Vây đồn Hà Hồi", 1789.0128, "đêm mồng 3 Tết"], ["Ngọc Hồi và Đống Đa", 1789.01301, "sáng sớm mồng 5 Tết"],
+  ["dẫn đại quân vào Thăng Long", 1789.01302, "trưa hôm đó"],
   ["Quốc tế thứ nhất", 1864, "1864"], ["lập ra Công xã", 1871, "1871"], ["Xã hội dân chủ Đức", 1875, "1875"], ["Quốc tế thứ hai", 1889, "1889"]
 ];
 const suKien = (s) => { const m = SU_KIEN.filter(([k]) => s.toLowerCase().includes(k.toLowerCase())); assert.equal(m.length, 1, "không nhận ra đúng một sự kiện: " + s); return m[0]; };
@@ -207,6 +280,13 @@ const KHOANG = { "Than đá": "Quảng Ninh", "A-pa-tít": "Lào Cai", "Bô-xít
 const LANG_NGHE = { "Thổ Hà": "Làm gốm", "Bát Tràng": "Làm gốm", "La Khê": "Dệt vải lụa", "Nho Lâm": "Rèn sắt", "Châu Khê": "Làm giấy", "Đốc Sơ": "Làm giấy" };
 // các bước lập kế hoạch thực hiện mục tiêu cá nhân (GDCD 8 Bài 6 tr. 38–39): [chữ nhận ra trong ô, số thứ tự của bước]
 const BUOC = [["Ghi ra những việc cần làm", 1], ["cần đọc trước", 2], ["Định thời gian", 3], ["xem lại mình đã đọc được bao nhiêu", 4]];
+// trình tự của câu sắp xếp ở câu riêng: chữ nhận ra trong từng ô, theo thứ tự của sách (khởi nghĩa Hoàng Công Chất tr. 33; ba đai khí hậu tr. 118–119;
+// chuỗi nguyên nhân – kết quả của biến đổi khí hậu tr. 132–134)
+const CHANG_HCC = [/ở trấn Sơn Nam$/, /^Tiến lên vùng núi Thanh Hoá/, /^Rút lên Tây Bắc/, /^Con trai thay cha chỉ huy/];
+const BA_DAI = [/^Nhiệt đới gió mùa$/, /^Cận nhiệt đới gió mùa trên núi$/, /^Ôn đới gió mùa trên núi$/];
+const CHUOI_BDKH = [/^Đốt nhiều than, dầu/, /^Khí nhà kính .* tăng$/, /^Trái Đất nóng lên, băng/, /^Mực nước biển dâng cao$/, /^Đồng bằng ven biển bị ngập/];
+// trung tâm buôn bán thế kỉ XVII – XVIII và nơi đó ngày nay (Bài 9 tr. 43–44)
+const DO_THI = { "Phố Hiến": "Hưng Yên", "Thanh Hà": "Huế", "Hội An": "Đà Nẵng", "Gia Định": "Thành phố Hồ Chí Minh" };
 // thế kỉ ghi cạnh một sự kiện: [chữ nhận ra trong câu, năm theo sách]. Cách mạng tư sản Anh bùng nổ 8 – 1642 (tr. 9), Cách mạng tư sản Pháp
 // 14 – 7 – 1789 (tr. 13), phong trào nông dân Đàng Ngoài: các cuộc khởi nghĩa lớn 1739 – 1769 (tr. 33)
 const THE_KI = [["Cách mạng tư sản Anh", 1642], ["Cách mạng tư sản Pháp", 1789], ["Đàng Ngoài nổi dậy", 1740]];
@@ -231,6 +311,17 @@ const viTri = (q, giua) => {
   Object.values(T).forEach((t) => assert.ok(x.includes(t.toLowerCase()) && (!THUOC[t] || x.includes(THUOC[t].toLowerCase())), "lời giải ghi " + t + (THUOC[t] ? ", " + THUOC[t] : "")));
   return Object.keys(o).sort().map((k) => `${k} ${o[k]}${THUOC[o[k]] ? ` (${THUOC[o[k]]})` : ""}`).join(", ");
 };
+// câu nối: bảng [chữ có trong ô trái, biểu thức của ô phải đúng theo sách]; mỗi ô trái khớp một dòng của bảng, dòng đó khớp đúng một ô phải (như
+// tests/lsdl-gdcd9-ck1.js)
+const noi = (BANG) => (q) => q.l.map((l) => { const b = BANG.filter(([k]) => l.includes(k)); assert.equal(b.length, 1, "ô trái có trong bảng: " + l);
+  const r = q.r.filter((x) => b[0][1].test(x)); assert.equal(r.length, 1, "đúng một ô phải hợp với “" + l + "”"); return r[0]; });
+// câu đúng/sai theo kiến thức: bảng [chữ có trong ý, đúng hay sai theo sách]; câu đúng/sai có số: luật [biểu thức, hàm tính]
+const theoSach = (BANG) => (q) => q.o.map((o) => { const b = BANG.filter(([k]) => o.includes(k)); assert.equal(b.length, 1, "ý có trong bảng: " + o); return b[0][1]; });
+const luat = (q, LUAT) => q.o.map((o) => { const l = LUAT.map(([re, f]) => [re.exec(o), f]).filter(([m]) => m); assert.equal(l.length, 1, "ý nào cũng có luật: " + o); return l[0][1](l[0][0]); });
+// câu sắp xếp theo bảng trình tự: mỗi ô khớp đúng một dòng, đủ các dòng
+const theoChang = (BANG) => (q) => BANG.map((re) => { const o = q.o.filter((x) => re.test(x)); assert.ok(o.length === 1 && q.o.length === BANG.length, "mỗi dòng của bảng trình tự khớp đúng một ô: " + re); return o[0]; });
+// câu trắc nghiệm có số liệu: đúng một lựa chọn khớp biểu thức
+const mot = (q, re) => { const dung = q.o.filter((o) => re.test(o)); assert.equal(dung.length, 1, "đúng một lựa chọn khớp " + re); return dung[0]; };
 let namHoi = null; // năm của mốc được hỏi trên trục thời gian (câu khác trong kho không ghi năm này)
 const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
@@ -312,7 +403,101 @@ const CHECKS = [
     const buoc = (o) => { const m = BUOC.filter(([k]) => o.includes(k)); assert.equal(m.length, 1, "không nhận ra đúng một bước: " + o); return m[0][1]; };
     assert.deepEqual(q.o.map(buoc).sort(), [1, 2, 3, 4], "bốn bước đầu của kế hoạch");
     return [...q.o].sort((a, b) => buoc(a) - buoc(b)); } },
-  { id: G.de2, has: "Câu nào dưới đây nói về thái độ không bảo vệ lẽ phải", right: () => "Gió chiều nào che chiều ấy" }
+  { id: G.de2, has: "Câu nào dưới đây nói về thái độ không bảo vệ lẽ phải", right: () => "Gió chiều nào che chiều ấy" },
+  // câu riêng của đề ngẫu nhiên (Phiên BS8-hk1-lsdl; soLieu: mọi số trong đề đều được so với sách hoặc tính lại, cài lỗi đổi từng số). Lịch sử Bài 7
+  { id: L.pool, has: "để sửa sang hai ngôi chùa lớn", soLieu: true, right: (q) => { assert.deepEqual(nam(q.q), [SO_LIEU.suaChua], "năm theo sách (tr. 31)"); return mot(q, /^Đồng ruộng thiếu người làm/); } },
+  { id: L.pool, has: "Các thủ lĩnh khởi nghĩa đều chọn nơi đứng chân", right: noi([["Đồ Sơn, Vân Đồn của Nguyễn Hữu Cầu", /^Vùng biển nhiều vụng kín/], ["Tam Đảo của Nguyễn Danh Phương", /^Núi cao sát đồng bằng/], ["Mường Thanh của Hoàng Công Chất", /^Lòng chảo xa kinh thành/]]) }, // tr. 32–33
+  { id: L.pool, has: "nổ ra gần như cùng lúc", soLieu: true, right: (q) => {
+    const K = SO_LIEU.khoiNghia, dau = Object.values(K).map(([a]) => a), [a, b] = so(/\((\d{4}) – (\d{4})\)/, q.q);
+    assert.ok(Object.keys(K).every((k) => q.q.includes(k)) && a === Math.min(...dau) && b === Math.max(...dau), "ba cuộc khởi nghĩa, năm bắt đầu theo sách (tr. 33)");
+    assert.ok(K["Nguyễn Danh Phương"][1] === K["Nguyễn Hữu Cầu"][1] && q.x.includes(`năm ${K["Nguyễn Hữu Cầu"][1]}, họ đánh bại cả Nguyễn Danh Phương lẫn Nguyễn Hữu Cầu`), "lời giải ghi năm hai cuộc khởi nghĩa thất bại"); return mot(q, /^Lực lượng phân tán/); } },
+  { id: L.pool, has: "về các cuộc nổi dậy ở Đàng Ngoài hồi giữa thế kỉ XVIII", right: (q) => {
+    const [a, b] = SO_LIEU.khoiNghia["Hoàng Công Chất"]; assert.ok(q.x.includes(`từ năm ${a} tới cuối những năm ${Math.floor(b / 10) * 10}`), "lời giải ghi năm theo sách");
+    return theoSach([["cả ở đồng bằng, miền núi và ven biển", true], ["Chỉ những người không có ruộng cày", false], ["đánh đuổi giặc ngoại xâm", false], ["kéo dài chừng ba mươi năm", Math.abs(b - a - 30) <= 2]])(q); } },
+  { id: L.pool, has: "Xếp các chặng đường của cuộc khởi nghĩa Hoàng Công Chất", right: theoChang(CHANG_HCC) },
+  // Bài 8, tr. 36–40
+  { id: L.pool, has: "Nối mỗi nhân vật cuối thế kỉ XVIII", right: (q) => {
+    assert.ok(q.r.some((r) => r.includes(`${SO_LIEU.quanThanh} vạn người`)), "số quân Thanh theo sách (tr. 38)");
+    return noi([["Nguyễn Nhạc", /^Giảng hoà với quân Trịnh/], ["Nguyễn Ánh", /^Cầu cứu vua Xiêm/], ["Lê Chiêu Thống", /^Cầu viện nhà Thanh/], ["Tôn Sĩ Nghị", /^Cầm đầu đạo quân xâm lược/]])(q); } },
+  { id: L.pool, has: "dịp Tết Kỷ Dậu (1789)", right: theoNam },
+  { id: L.pool, has: "Đoạn sông Tiền mà Nguyễn Huệ chọn", soLieu: true, right: (q) => {
+    const R = SO_LIEU.rachGam, [n1, km] = so(/đầu năm (\d{4}) chỉ dài chừng (\d+) km/, q.q); assert.deepEqual([n1, km], [R.nam, R.km], "số liệu theo sách (tr. 37)"); assert.ok(q.x.includes(`chừng ${R.quanXiem} vạn người`));
+    return theoSach([["nấp kín trong rạch, sau cù lao", true], ["Quân bộ không giúp được gì", false], ["dễ chặn cả hai đầu", true], ["chỉ hợp với cách dàn quân đánh trực diện", false]])(q); } },
+  // Bài 9, tr. 43–45
+  { id: L.pool, has: "Nối mỗi trung tâm buôn bán thế kỉ XVII – XVIII", right: (q) => { assert.ok(!Object.values(DO_THI).includes(q.r[q.l.length]), "ô thừa không phải nơi của trung tâm nào"); return q.l.map((l) => { assert.ok(DO_THI[l], "bảng có " + l); return DO_THI[l]; }); } },
+  { id: L.pool, has: "đời sống tín ngưỡng, tôn giáo ở nước ta có gì đáng chú ý", right: theoSach([["Chính quyền bỏ Nho giáo", false], ["Phật giáo, Đạo giáo hưng thịnh trở lại", true], ["vẫn thờ Thành hoàng", true], ["Công giáo đã có mặt ở cả hai miền", true]]) },
+  // Bài 10, tr. 47–49
+  { id: L.pool, has: "Nối mỗi đặc điểm của các nước đế quốc", right: noi([["Độc quyền lũng đoạn", /cùng nâng giá bán$/], ["tư bản tài chính", /^Chủ nhà băng .* nhà máy thép$/], ["xuất khẩu tư bản", /vay để lấy lãi$/], ["giành thuộc địa", /chia nhau đất đai châu Phi$/]]) },
+  { id: L.pool, has: "hệ thống thuộc địa của Pháp rộng", soLieu: true, right: (q) => {
+    const T = SO_LIEU.thuocDiaPhap, [y1, s1, d1] = so(/Năm (\d{4}), hệ thống thuộc địa của Pháp rộng ([\d,]+) triệu km², có ([\d,]+) triệu dân/, q.q), [y2, s2, d2] = so(/Đến năm (\d{4}), hệ thống đó rộng ([\d,]+) triệu km², có ([\d,]+) triệu dân/, q.q);
+    assert.deepEqual([[y1, s1, d1], [y2, s2, d2]], Object.entries(T).map(([y, v]) => [+y, ...v]), "số liệu theo sách (tr. 48)");
+    const them = Math.round((d2 - d1) * 10) / 10; assert.ok(q.x.includes(`${vn(d2)} − ${vn(d1)} = ${vn(them)}`) && q.x.includes(`${vn(s2)} : ${vn(s1)} ≈ ${nf1(s2 / s1)}`), "lời giải ghi phép tính");
+    return luat(q, [[/tăng thêm chưa tới (\d+) triệu người\.$/, (m) => them < +m[1]], [/gấp hơn (\d+) lần năm (\d{4})\.$/, (m) => s2 / s1 > +m[1] && s2 / s1 < +m[1] + 1 && +m[2] === y1], [/nhờ các nước xin gia nhập/, () => false], [/đẩy mạnh xâm lược/, () => s2 > s1]]); } },
+  // Bài 11, tr. 51–52
+  { id: L.pool, has: "Công xã Pa-ri đã làm gì khi nắm chính quyền", right: theoSach([["trừ lương để phạt thợ", false], ["Giữ nguyên quân đội, cảnh sát", false], ["công nhân trông coi nhà máy của những chủ đã bỏ trốn", true], ["dạy giáo lí ra khỏi trường học", true]]) },
+  { id: L.pool, has: "Công xã tồn tại được bao nhiêu ngày", soLieu: true, right: (q) => {
+    const [d1, t1, d2, t2] = so(/từ ngày (\d+) – (\d+) đến hết ngày (\d+) – (\d+) trong cùng một năm/, q.q), C = SO_LIEU.congXa, N = [31, 28, 31, 30, 31, 30];
+    assert.deepEqual([[d1, t1], [d2, t2]], [C.tu, C.den], "ngày theo sách (tr. 52)");
+    const doan = [N[t1 - 1] - d1 + 1, ...N.slice(t1, t2 - 1), d2], v = sum(doan);
+    assert.ok(v === C.ngay && v === (Date.UTC(2001, t2 - 1, d2) - Date.UTC(2001, t1 - 1, d1)) / 864e5 + 1 && q.unit === "ngày" && q.x.includes(`${doan.join(" + ")} = ${v} (ngày)`), "lời giải ghi phép cộng"); return v; } },
+  // Địa lí Bài 4, tr. 116–119
+  { id: L.pool, has: "Xếp ba đai đó theo độ cao", right: theoChang(BA_DAI) },
+  { id: L.pool, has: "nhiệt độ, lượng mưa 12 tháng của địa điểm C", right: (q) => {
+    const { mua, nhiet } = docBieuDo(q.svg), nong = viTriLon(nhiet), max = Math.max(...nhiet), min = Math.min(...nhiet);
+    // không tháng nào nóng trên 25 °C: không phải đồng bằng, ven biển (đai nhiệt đới); có tháng dưới 20 °C: miền Bắc
+    assert.ok(max < SO_LIEU.muaHaDaiThap - 3 && min < 15 && q.x.includes(`tháng ${nong}) cũng chỉ khoảng ${nf1(max)} °C`) && q.x.includes(`trên ${SO_LIEU.muaHaDaiThap} °C`) && q.x.includes(`Tháng ${viTriNho(nhiet)} chỉ khoảng ${nf1(min)} °C`), "lời giải ghi đúng số đọc từ hình");
+    assert.ok(q.x.includes(`Tổng lượng mưa cả năm khoảng ${vn(sum(mua))} mm`), "lời giải ghi tổng lượng mưa cả năm tính từ hình"); return mot(q, /^Vùng núi cao/); } },
+  // Bài 6, tr. 121–127
+  { id: L.pool, has: "triệu tấn phù sa", soLieu: true, right: (q) => { assert.deepEqual(so(/khoảng (\d+) triệu tấn phù sa/, q.q), [SO_LIEU.phuSa], "số liệu theo sách (tr. 121)"); return mot(q, /^Mưa lớn xối xuống đồi núi dốc/); } },
+  { id: L.pool, has: "tới tháng 9 mới vào mùa lũ", soLieu: true, right: (q) => {
+    const M = SO_LIEU.muaLu, [a, b] = so(/sông Hồng, mùa lũ bắt đầu từ tháng (\d+); trên sông Thu Bồn, tới tháng (\d+) mới/, q.q); assert.deepEqual([a, b], [M["Hồng"][0], M["Thu Bồn"][0]], "tháng theo sách (tr. 123–124)");
+    assert.ok(q.x.includes(`từ tháng ${M["Thu Bồn"][0]} đến tháng ${M["Thu Bồn"][1]}`)); return mot(q, /mưa nhiều vào thu đông/); } },
+  { id: L.pool, has: "Nối mỗi nguồn nước với cách khai thác", right: noi([["Tam Giang", /nước lợ$/], ["Hồ Ba Bể", /^Đi thuyền ngắm cảnh/], ["suối khoáng", /^Tắm ngâm chữa bệnh/], ["Mạch nước ngầm", /^Khoan giếng/]]) },
+  { id: L.pool, has: "Lượng nước trong mùa cạn là bao nhiêu", soLieu: true, right: (q) => {
+    const [t, p] = so(/cả năm là ([\d,]+) tỉ m³, trong đó mùa lũ chiếm (\d+)%/, q.q), v = Math.round(t * (100 - p)) / 100;
+    assert.ok(p >= 70 && p <= 80 && q.unit === "tỉ m³" && q.x.includes(`100% − ${p}% = ${100 - p}%`) && q.x.includes(`${vn(t)} × ${100 - p} : 100 = ${vn(v)} (tỉ m³)`), "mùa lũ chiếm 70 – 80% như sách (tr. 121), lời giải ghi phép tính"); return v; } },
+  { id: L.pool, has: "lưu lượng nước từng tháng của sông X", right: (q) => {
+    const v = docLuuLuong(q.svg), lon = viTriLon(v), nho = viTriNho(v), tb = sum(v) / 12;
+    assert.ok(q.x.includes(`cột tháng ${lon} cao nhất (${vn(v[lon - 1])} m³/s), cột tháng ${nho} thấp nhất (${vn(v[nho - 1])} m³/s)`) && q.x.includes(`${vn(v[lon - 1])} : ${vn(v[nho - 1])} = ${v[lon - 1] / v[nho - 1]} (lần)`), "lời giải ghi đúng số đọc từ hình");
+    return luat(q, [[/^Lưu lượng nước lớn nhất vào tháng (\d+), nhỏ nhất vào tháng (\d+)\.$/, (m) => +m[1] === lon && +m[2] === nho],
+      [/^Từ tháng (\d+) đến tháng (\d+), người dân ven sông nên dùng nước tiết kiệm\.$/, (m) => { const d = v.slice(+m[1] - 1, +m[2]); return d.every((x) => x < tb / 2) && Math.max(...d) <= Math.min(...v.filter((_, i) => i < +m[1] - 1 || i >= +m[2])); }],
+      [/^Lưu lượng tháng (\d+) chỉ gấp khoảng (\d+) lần tháng (\d+)\.$/, (m) => Math.abs(v[+m[1] - 1] / v[+m[3] - 1] - +m[2]) < 0.5], [/^Tháng (\d+) là lúc thuận lợi nhất cho thuyền lớn đi lại trên sông\.$/, (m) => +m[1] === lon]]); } },
+  { id: L.pool, has: "Nhóm nên trao xong chậm nhất vào lúc nào", right: (q) => {
+    const [a, b] = SO_LIEU.muaLu["Mê Công"]; assert.ok(q.x.includes(`về từ tháng ${a}, tới tháng ${b} mới hết`), "mùa lũ theo sách (tr. 125)");
+    const kip = q.o.filter((o) => +/^Cuối tháng (\d+)$/.exec(o)[1] < a); assert.equal(kip.length, 1, "đúng một lựa chọn trước mùa lũ"); return kip[0]; } },
+  // Bài 7, tr. 128–131
+  { id: L.pool, has: "Nối mỗi hoạt động với kiểu thời tiết, khí hậu", right: noi([["su hào, bắp cải", /trở rét$/], ["cao su, sầu riêng", /^Nóng đều/], ["Làm muối", /^Nắng gắt, mưa ít/], ["Lướt ván buồm", /^Gió biển thổi mạnh/]]) },
+  { id: L.pool, has: "Nhóm của Lâm bàn về ảnh hưởng của khí hậu", right: theoSach([["hai, ba vụ lúa một năm", true], ["ít bị sâu bệnh", false], ["miền Bắc khác với ở miền Nam", true], ["mất trắng cả một vụ", true]]) },
+  // Bài 8, tr. 132–135
+  { id: L.pool, has: "Trạm khí tượng K ghi lại nhiệt độ trung bình năm", right: (q) => {
+    const d = docNhietDo(q.svg), dau = d[0], cuoi = d[d.length - 1], giam = d.filter((g, i) => i && g.v < d[i - 1].v), hieu = Math.round((cuoi.v - dau.v) * 10) / 10, s1 = (x) => x.toFixed(1).replace(".", ",");
+    assert.ok(giam.length === 1 && q.x.includes(`giai đoạn ${giam[0].tu} – ${giam[0].den} có giảm nhẹ, còn ${s1(giam[0].v)} °C`) && q.x.includes(`${s1(cuoi.v)} − ${s1(dau.v)} = ${s1(hieu)} (°C)`), "lời giải ghi đúng số đọc từ hình");
+    return luat(q, [[/nhiệt độ chỉ tăng, không lúc nào giảm\.$/, () => giam.length === 0], [/^Giai đoạn (\d{4}) – (\d{4}) nóng hơn giai đoạn (\d{4}) – (\d{4}) là ([\d,]+) °C\.$/, (m) => +m[1] === cuoi.tu && +m[2] === cuoi.den && +m[3] === dau.tu && +m[4] === dau.den && close(val(m[5]), hieu)],
+      [/cần thêm nhiều điện để làm mát\.$/, () => hieu > 0], [/^Chỉ cần trạm này là biết/, () => false]]); } },
+  { id: L.pool, has: "mỗi 10 năm nhiệt độ tăng khoảng bao nhiêu độ C", soLieu: true, right: (q) => {
+    const T = SO_LIEU.tangNhiet, [n60, a, b, d] = so(/^Trong (\d+) năm \((\d{4}) – (\d{4})\), nhiệt độ trung bình năm của nước ta tăng ([\d,]+) °C/, q.q), [m] = so(/mỗi (\d+) năm nhiệt độ/, q.q);
+    assert.ok(a === T.tu && b === T.den && d === T.do && n60 === b - a && m === 10, "số liệu theo sách (tr. 132)"); const lan = n60 / m, v = Math.round((d / lan) * 100) / 100;
+    assert.ok(q.unit === "°C" && q.tol === 0.005 && /hàng phần trăm/.test(q.q) && q.x.includes(`${n60} năm gồm ${lan} lần ${m} năm: ${vn(d)} : ${lan} ≈ ${vn(Math.round((d / lan) * 1000) / 1000)}`) && q.x.includes(`${vn(v)} (°C)`), "lời giải ghi phép tính"); return v; } },
+  { id: L.pool, has: "sông Y (số liệu tự đặt)", soLieu: true, right: (q) => {
+    const [l1, l2, c1, c2] = so(/mùa lũ tăng từ ([\d ]+) lên ([\d ]+) m³\/s, lưu lượng mùa cạn giảm từ (\d+) xuống (\d+) m³\/s/, q.q);
+    assert.ok(l2 > l1 && c2 < c1 && q.x.includes(`Mùa lũ tăng thêm ${l2 - l1} m³/s, mùa cạn giảm đi ${c1 - c2} m³/s`), "lời giải ghi mức tăng, mức giảm"); return mot(q, /^Vừa chống ngập .*, vừa giữ nước/); } },
+  { id: L.pool, has: "loài hoa ưa lạnh trước đây gặp từ độ cao", right: (q) => { const [a, b] = so(/từ độ cao ([\d ]+) m, nay chỉ còn từ ([\d ]+) m trở lên/, q.q); assert.ok(b > a, "giới hạn dưới của loài hoa lùi lên cao"); return mot(q, /^Trời ấm lên/); } },
+  { id: L.pool, has: "Nối mỗi hiện tượng với yếu tố tự nhiên", right: noi([["Lòng sông", /^Thuỷ văn$/], ["Đồng ruộng", /^Thổ nhưỡng$/], ["San hô", /^Sinh vật$/], ["ngày nắng gay gắt", /^Thời tiết$/]]) },
+  { id: L.pool, has: "thành chuỗi nguyên nhân – kết quả", right: theoChang(CHUOI_BDKH) }
+];
+// câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
+const DAP_AN = [
+  ["Đền thờ Hoàng Công Chất ở thành Bản Phủ", /giữ yên bờ cõi, ổn định làm ăn$/], ["Nguyễn Hữu Cầu có biệt danh Quận He", /^Khâm phục tài/], ["chúa Trịnh phải kêu gọi khai hoang", /phải nhượng bộ$/], // Bài 7, tr. 33–34
+  ["ban Chiếu khuyến nông", /bỏ hoang, dân phiêu tán$/], ["vua Quang Trung đóng đô ở đâu", /^Phú Xuân \(thành phố Huế\)$/], ["chỉ là cuộc tranh giành quyền lực", /^Nghĩa quân hai lần đánh bại giặc Xiêm, giặc Thanh$/], // Bài 8, tr. 39–40
+  ["Nhờ đâu có được điều đó", /^Khai phá thêm nhiều đất mới, thiên nhiên thuận lợi$/], ["dân gian quen gọi là Kẻ Chợ", /^Kinh thành Thăng Long$/], ["thuyền buôn nước ngoài tới Hội An chủ yếu để mua", /^Tơ lụa, yến sào, lâm sản quý$/], // Bài 9, tr. 42–44
+  ["được dân gian gọi là Trạng Trình", /^Nguyễn Bỉnh Khiêm$/], ["loại hình biểu diễn nào quen thuộc", /^Hát chèo, hát tuồng, hát ả đào$/], ["Quan Âm nghìn mắt, nghìn tay", /^Chùa Bút Tháp \(Bắc Ninh\)$/], // tr. 45
+  ["lúa mì, thịt của Mỹ chở qua Đại Tây Dương", /^Trang trại rộng, dùng nhiều máy móc/], ["kinh tế Pháp phát triển chậm hơn trước", /^Thua trận trước nước Phổ/], ["phần lớn các nước ở đây vẫn phải lệ thuộc vào Mỹ", /đầu tư rồi đem quân can thiệp/], // Bài 10, tr. 48–49
+  ["Đảng Tự do và Đảng Bảo thủ thay nhau cầm quyền", /^Đảng nào cũng đặt lợi ích của giới chủ lên trước$/], ["Sau khi thống nhất đất nước, công nghiệp Đức", /^Cả nước dùng một loại tiền/], ["không chỉ thao túng kinh tế mà còn chi phối chính trị", /tranh cử để ra luật có lợi$/], // tr. 47–48
+  ["Phần lớn những người thợ đầu tiên", /^Nông dân mất ruộng/], ["lập ra tổ chức nào, được coi là chính đảng đầu tiên", /^Đồng minh những người cộng sản$/], ["chỉ đứng vững hơn hai tháng nên không có ý nghĩa gì", /^Chưa đúng: .*nhà nước của mình$/], ["Nếu làm theo chủ trương của Quốc tế thứ nhất", /^Không sang làm thay, quyên tiền giúp/], // Bài 11, tr. 50–52
+  ["Nửa cuối mùa đông ở miền Bắc", /^Lạnh, ẩm/], ["ven biển Nam Trung Bộ có mưa trong khi Tây Nguyên nắng, khô", /^Núi chắn gió ẩm/], // Địa lí Bài 4, tr. 116
+  ["băng tuyết phủ trắng Sa Pa", /^Du lịch đông khách, .*bị thiệt hại$/], ["vùng cuối nguồn không đủ nước ăn uống", /^Các địa phương cùng thoả thuận/], ["nạo vét và mở rộng kênh rạch", /^Mùa khô có nước tưới, mùa mưa tiêu úng/], ["ảnh hưởng thế nào tới người trồng cà phê", /^Dễ phơi hạt .* nhưng phải lo nước tưới$/],
+  ["Khi vận hành một con đập", /^Để cá tôm sống được/], ["khách tắm biển gần như chỉ đến vào mùa hạ", /^Mấy tháng hè quá tải/], // Bài 7, tr. 129–131
+  ["nơi có cống ngăn mặn", /^Đóng khi sông cạn, mở khi nước lũ/], ["làm gì có chuyện Trái Đất nóng lên", /^Phải xét số đo của nhiều năm/] // Bài 8, tr. 132–134
 ];
 
 /* ---------- tính lại ---------- */
@@ -320,30 +505,59 @@ const KHO = {}; // mã pool → câu trong kho (câu của hai đề cố địn
 [L, G].forEach((s) => {
   const p = bank(s.pool), de = s.from.map(bank);
   assert.ok(de.every((d) => d.minutes === p.minutes && d.n === p.n && d.questions.length === d.n), s.pool + ": hai đề cùng số phút, số câu như danh mục");
-  assert.equal(p.questions.length, sum(de.map((d) => d.n)), s.pool + ": kho là câu của hai đề cố định, không có câu riêng");
-  assert.ok(p.questions.every((q) => s.from.includes(q.src)), s.pool + ": câu nào cũng thuộc một đề cố định");
+  assert.equal(p.questions.length, sum(de.map((d) => d.n)) + sum(Object.values(THEM[s.pool])), s.pool + ": kho là câu của hai đề cố định và câu riêng của THEM");
+  assert.ok(p.questions.every((q) => s.from.includes(q.src) || q.src === s.pool), s.pool + ": câu nào cũng thuộc một đề cố định hoặc là câu riêng");
   KHO[s.pool] = p.questions;
 });
-const kho = Object.values(KHO).flat();
+const kho = Object.values(KHO).flat(), rieng = kho.filter((q) => q.src === L.pool || q.src === G.pool);
 let n = 0;
 const checked = new Set();
+const dapAn = (q) => (q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0]);
 CHECKS.forEach((c) => {
   const m = kho.filter((q) => q.q.includes(c.has));
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0];
+  const want = c.right(q), got = dapAn(q);
   if (typeof want === "number") assert.ok(typeof got === "number" && close(got, want), at + ": đáp án " + got + ", tính được " + want);
   else assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   checked.add(q); n++;
 });
+// câu riêng còn lại: đúng một lựa chọn khớp chữ đáp án theo sách và là lựa chọn đầu; câu riêng nào cũng có kiểm tra
+const theoBang = (q, re) => assert.deepEqual(q.o.filter((o) => re.test(o)), [q.o[0]], "đáp án theo sách: " + q.q.slice(0, 60));
+DAP_AN.forEach(([has, re]) => { const m = rieng.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng, có ${m.length}`); assert.ok(m[0].type === "mc" && !checked.has(m[0])); theoBang(m[0], re); checked.add(m[0]); n++; });
+assert.deepEqual(rieng.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu riêng nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+rieng.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”: ` + q.q.slice(0, 50))));
+/* cài lỗi vào từng câu riêng (như tests/lsdl-gdcd9-ck1.js): đổi lựa chọn đúng, đảo từng ý Đ/S, đổi chỗ hai ô nối, hai ô sắp xếp, đổi đáp số, đổi từng
+   số trong đề của câu có soLieu, đổi một số trong hình thì phép kiểm ở trên phải báo; câu chưa sửa thì không báo */
+let caiLoi = 0;
+rieng.forEach((q) => {
+  const c = CHECKS.find((k) => q.q.includes(k.has)), d = DAP_AN.find(([k]) => q.q.includes(k));
+  const xet = (x) => { if (!c) return theoBang(x, d[1]); const w = c.right(x), g = dapAn(x); if (typeof w === "number") assert.ok(close(g, w)); else assert.deepEqual(g, w); };
+  const doi = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; }, bao = (sua, ten1) => { caiLoi++; assert.throws(() => xet(Object.assign({}, q, sua)), undefined, `cài lỗi không báo (${ten1}): ${q.q.slice(0, 60)}`); };
+  xet(q);
+  if (q.type === "mc") [1, 2, 3].forEach((i) => bao({ o: doi(q.o, 0, i) }, "đổi lựa chọn đúng"));
+  if (q.type === "tf4") q.a.forEach((_, i) => bao({ a: q.a.map((v, k) => (k === i ? !v : v)) }, "đảo ý " + "abcd"[i]));
+  if (q.type === "match") q.l.forEach((_, i) => bao({ r: doi(q.r, i, i + 1) }, "đổi ô nối"));
+  if (q.type === "order") q.o.slice(1).forEach((_, i) => bao({ o: doi(q.o, i, i + 1) }, "đổi ô sắp xếp"));
+  if (q.type === "num") [q.ans + 1, q.ans * 10].forEach((v) => bao({ ans: v }, "đổi đáp số"));
+  if (c && c.soLieu) [...q.q.matchAll(/\d+(?: \d{3})*(?:,\d+)?/g)].forEach((m) => { const v = vn(val(m[0]) + 1); bao({ q: q.q.slice(0, m.index) + (m[0].includes(" ") ? v : v.replace(/ /g, "")) + q.q.slice(m.index + m[0].length) }, "đổi số " + m[0]); });
+  if (q.svg) { // cột, chấm đầu tiên cao thêm 10 thì hình không khớp số, trục hay lời giải nữa
+    const re = /(<rect x="[\d.]+" y=")([\d.]+)(" width="14" height=")([\d.]+)(" fill="acc-soft" stroke="(?:ink|acc)")/, cham = /(<circle cx="[\d.]+" cy=")([\d.]+)(" r="4")/;
+    const svg = re.test(q.svg) ? q.svg.replace(re, (_, a, y, b, h, e) => a + (+y - 10) + b + (+h + 10) + e) : q.svg.replace(cham, (_, a, y, b) => a + (+y - 10) + b);
+    assert.notEqual(svg, q.svg); if (!/nhiệt độ, lượng mưa/.test(q.q)) bao({ svg }, "sửa hình"); else bao({ svg: q.svg.replace(/(<circle cx="176" cy=")([\d.]+)/, (_, a, y) => a + (+y - 40)) }, "sửa hình");
+    daDoc.delete(svg);
+  }
+});
+// mọi năm ghi ở câu riêng có ở sách (NAM_SACH) hoặc là năm của trạm khí tượng K (số liệu tự đặt, 1961 – 2020)
+rieng.forEach((q) => chu(q).forEach((t) => [...t.matchAll(/(?<![\d,]|\d )(1[5-9]\d{2}|20\d{2})(?!\d|,\d| \d{3})/g)].forEach((m) => { assert.ok(NAM_SACH[m[1]] || (q.q.includes("Trạm khí tượng K") && +m[1] >= 1961 && +m[1] <= 2020), `năm ${m[1]} không có trong bảng năm theo sách: “${t.slice(0, 60)}”`); n++; })));
 // câu trả lời bằng số, câu điền có đáp án là số, câu có hình, câu sắp xếp, câu nối nào cũng phải được tính lại ở trên
 kho.filter((q) => q.type === "num" || q.svg || q.type === "order" || q.type === "match" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
 assert.ok(KHO[L.pool].filter((q) => q.svg).length >= 4 && L.from.every((id) => KHO[L.pool].filter((q) => q.src === id && q.svg).length >= 2), "Lịch sử và Địa lí: bốn câu có hình, đề nào cũng có hai câu");
-// đủ ba loại hình của phiên: trục thời gian, sơ đồ vị trí có mũi tên chỉ hướng bắc, biểu đồ khí hậu
-assert.ok(["Trục thời gian", "Sơ đồ", "Biểu đồ nhiệt độ và lượng mưa"].every((t) => KHO[L.pool].some((q) => q.svg && q.svg.includes("<title>" + t))), "Lịch sử và Địa lí: có trục thời gian, sơ đồ vị trí, biểu đồ khí hậu");
+// đủ các loại hình: trục thời gian, sơ đồ vị trí có mũi tên chỉ hướng bắc, biểu đồ khí hậu, biểu đồ cột lưu lượng nước, biểu đồ đường nhiệt độ
+assert.ok(["Trục thời gian", "Sơ đồ", "Biểu đồ nhiệt độ và lượng mưa", "Biểu đồ cột: lưu lượng nước", "Biểu đồ đường: nhiệt độ"].every((t) => KHO[L.pool].some((q) => q.svg && q.svg.includes("<title>" + t))), "Lịch sử và Địa lí: có trục thời gian, sơ đồ vị trí, biểu đồ khí hậu");
 // câu nối: một ô thừa, cặp nối không có chữ chung (không đoán được bằng chữ giống nhau)
 kho.filter((q) => q.type === "match").forEach((q) => {
   assert.equal(q.r.length, q.l.length + 1, "câu nối có một ô thừa: " + q.q.slice(0, 50));
@@ -383,6 +597,14 @@ const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2(
     assert.deepEqual([...new Set(d.map((q) => q.topic))], Object.keys(M), `${s.pool}: Đề ${i + 1} đủ chủ đề, theo thứ tự của ma trận`);
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `Đề ${i + 1} của ${s.pool} đúng ma trận ở chủ đề ${t}`));
   });
+  // câu riêng: đúng bảng THEM, chỉ ở ô có rút; chủ đề có câu riêng đủ 10 câu chấm tự động (gộp mọi kì của khối, môn như đề “Ôn chủ đề”)
+  {
+    const R = K.filter((q) => q.src === s.pool), D = {}; R.forEach((q) => { const k = q.topic + "|" + q.lv; D[k] = (D[k] || 0) + 1; });
+    assert.deepEqual(D, THEM[s.pool], s.pool + ": câu riêng khác bảng THEM"); Object.keys(D).forEach((k) => { const [t, l] = k.split("|"); assert.ok(M[t] && M[t][l - 1] > 0, "câu riêng ở ô ma trận không rút: " + k); });
+    const cauMon = new Map(); BANKS.filter((b2) => b2.grade === 8 && b2.subject === p.subject).forEach((b2) => b2.questions.filter((q) => (!b2.pool || q.src === b2.id) && q.type !== "essay").forEach((q) => cauMon.set(Quiz.key(q), q)));
+    [...new Set(R.map((q) => q.topic))].forEach((t) => { const c = [...cauMon.values()].filter((q) => q.topic === t).length; assert.ok(c >= 10, `${s.pool}: chủ đề “${t}” chỉ có ${c} câu chấm tự động`); });
+    if (R.length) assert.ok(/13 câu Lịch sử, 12 câu Địa lí/.test(p.note) && /Bài 12/.test(p.note) && /Chương 3/.test(p.note), s.pool + ": note ghi số câu Lịch sử, Địa lí, nhắc Bài 12 Lịch sử, Chương 3 Địa lí");
+  }
   const tf4 = K.filter((q) => q.type === "tf4"), kieu = {};
   assert.ok(tf4.length >= 4 && !K.some((q) => q.type === "essay"), s.pool + ": ít nhất 4 câu đúng/sai 4 ý, không có câu tự luận");
   tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
@@ -408,6 +630,9 @@ const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2(
       const chung = [...c].filter((x) => e.c.has(x)).length;
       assert.ok(chung / Math.min(c.size, e.c.size) < 0.5, `gần trùng câu của kho cũ ${e.at}: ${q.src} “${q.q.slice(0, 50)}”`);
     }); });
+    // câu riêng so cả với câu khác của chính kho này
+    const trong = K.map((q) => ({ q, c: capAm(q) })); trong.filter((a) => a.q.src === s.pool).forEach((a) => trong.filter((b2) => b2.q !== a.q).forEach((b2) => {
+      const chung = [...a.c].filter((x) => b2.c.has(x)).length; assert.ok(chung / Math.min(a.c.size, b2.c.size) < 0.5, `gần trùng câu cùng kho: “${a.q.q.slice(0, 50)}” ~ “${b2.q.q.slice(0, 50)}”`); }));
   }
   const seen = new Set();
   for (let k = 0; k < 12 * K.length; k++) {
@@ -512,7 +737,7 @@ const doLo = (qs, tenCau, cungLuc) => {
   return { lo, chuLo };
 };
 const ten = new Map();
-[L, G].forEach((s) => s.from.forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/8-ck1-/, "-") + "#" + (i + 1)))));
+[L, G].forEach((s) => s.from.concat(s.pool).forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/8-ck1-/, "-") + "#" + (i + 1)))));
 const loAll = [], chuAll = [];
 [L, G].forEach((s) => { const r = doLo(KHO[s.pool], (q) => ten.get(q), () => true); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
 // câu trục thời gian: năm của mốc được hỏi không có ở câu khác của kho
@@ -555,7 +780,9 @@ const GOP = ["s m a r t", "sac lo", "crom oen", "bo xton", "xa ra to ga", "looc 
   "an giang", "nghe an", "bac ninh", "ninh binh", "thanh hoa", "dong thap", "dien bien", "phu tho", "hai phong", "quang tri", "gia lai",
   "dong ho", "quan ho", "hien phap", "thao vy", "quang vinh", "khanh linh", "gia bao", "kieu anh", "minh khoi", "tuong vi", "kim ngan", "ngoc han",
   "hoang long", "bao ngoc", "kim thoa", "mai anh", "thanh truc", "nhat huy", "bao han", "tuan kiet", "my tien", "hoai an", "minh duc", "thao my",
-  "van hieu", "trong nhan", "van anh", "tan phat", "ngoc anh", "bao tram", "quoc viet", "duy khanh", "chau anh"
+  "van hieu", "trong nhan", "van anh", "tan phat", "ngoc anh", "bao tram", "quoc viet", "duy khanh", "chau anh",
+  "hoang cong toan", "trinh giang", "ban phu", "quy nhon", "hoa lu", "van don", "le chieu thong", "nguyen anh", "gian khau", "ha hoi", "do doc long", "phung khac khoan",
+  "dao duy tu", "luong the vinh", "nguyen binh khiem", "ho ba be", "tam giang", "mui ne", "vinh long", "khanh hoa"
 ].sort((a, b) => b.length - a.length);
 // câu tục ngữ, thành ngữ, khẩu hiệu, tên tác phẩm, tên văn bản luật trích nguyên văn không tính là chép sách
 const TRICH = ["Không thầy đố mày làm nên", "Đói cho sạch, rách cho thơm", "Thương người như thể thương thân", "Tốt gỗ hơn tốt nước sơn",
@@ -591,5 +818,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + bao(boChuoi(ds, 5), 5).join("\n"));
   assert.deepEqual(bao(boChuoi(ds, 8), 8), [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu, " + [L, G].map((s) => s.from.length + " đề cố định " + bank(s.pool).n + " câu").join(" và ") + ".");
+console.log(n, "câu, ý, năm đã tính lại hoặc đọc lại hình (hai ngân hàng); cài", caiLoi, "lỗi vào câu riêng, đều bị báo; kho " + kho.length + " câu, " + [L, G].map((s) => s.from.length + " đề cố định " + bank(s.pool).n + " câu").join(" và ") + ".");
 console.log("MATH OK");

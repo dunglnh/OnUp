@@ -2920,11 +2920,11 @@ window.ONTAP_SEED_BANKS = [
       "Mol và tỉ khối chất khí": [1, 1, 1], "Dung dịch và nồng độ": [1, 1, 1], "Định luật bảo toàn khối lượng và phương trình hoá học": [1, 1, 1],
       "Tính theo phương trình hoá học": [0, 1, 1], "Tốc độ phản ứng và chất xúc tác": [2, 0, 1], "Acid": [1, 1, 1], "Base. Thang pH": [1, 1, 1] } } },
   /* Lịch sử và Địa lí 8 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–11, Địa lí Bài 1–8; Phiên
-     N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các
-     bài khác 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 12 câu Địa lí (Bài 4 3 câu, Bài 1, 2, 6 mỗi bài 2 câu, Bài 3, 7, 8 mỗi bài 1 câu;
-     Bài 5 là bài thực hành, không ra câu riêng). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu
-     ô đó rút. */
+     N8-ck1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 62 câu riêng trong file (Phiên BS8-hk1-lsdl thêm để chín chủ đề chỉ có ở cuối kì I có
+     10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991):
+     13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các bài khác 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 12 câu Địa lí (Bài 4 3 câu, Bài 1, 2,
+     6 mỗi bài 2 câu, Bài 3, 7, 8 mỗi bài 1 câu; Bài 5 là bài thực hành, không ra chủ đề riêng). Hai đề cố định chia đúng theo ma trận, nên ô (chủ
+     đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "lsdl8-ck1-de1", title: "Lịch sử và Địa lí 8 · Cuối kì I · Đề 1", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
   { id: "lsdl8-ck1-de2", title: "Lịch sử và Địa lí 8 · Cuối kì I · Đề 2", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
   { id: "lsdl8-ck1-ngau-nhien", title: "Lịch sử và Địa lí 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js",
