@@ -5,7 +5,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Phạm vi học kì I ghi ở note. Câu tự soạn. Mức độ lv của đề 1 ghi ở Phiên N6 (câu, chủ đề giữ nguyên). Phiên DS7 dò Chương I
      với sách in năm 2026 (Bài 1 Khái quát về nhà ở, Bài 2 Xây dựng nhà ở, Bài 3 Ngôi nhà thông minh; mục III của Bài 3 là sử dụng
      năng lượng tiết kiệm và hiệu quả): chủ đề theo tên bài, câu về chất đốt, gas, than soạn lại vì sách không dạy, giữ mức và
-     dạng câu. Hai đề là kho của đề ngẫu nhiên "congnghe6-ck1-ngau-nhien" (không có câu riêng nên không ghi vào file này; ma trận
+     dạng câu. Hai đề là kho của đề ngẫu nhiên "congnghe6-ck1-ngau-nhien" (cùng 7 câu riêng ghi ngay sau Đề 2; ma trận
      ở data/banks/index.js). Câu ở hai ô khác nhau của ma trận có thể cùng được rút vào một đề, nên đề bài, các lựa chọn, lời giải
      không ghi sẵn đáp án của câu khác. Cách xếp mức (cả hai đề): nêu vai trò, bộ phận, vật liệu, nguồn năng lượng, phương pháp,
      nhóm thực phẩm là Biết; phân loại, giải thích, đánh giá một nhận định, sắp xếp các bước bảo quản theo quy trình đã học là
@@ -74,6 +74,33 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Bữa ăn kết nối yêu thương", type: "mc", q: "Vì sao trước khi đi chợ cho bữa ăn, cần tính toán chi phí và ghi danh sách thực phẩm cần mua?", o: ["Để mua đủ thứ cần mà không vượt số tiền dự định", "Để mua được thật nhiều thực phẩm đắt tiền", "Để cả nhà không cần phải nấu ăn ở nhà nữa", "Để người bán hàng tính tiền được nhanh hơn"], x: "Tính trước chi phí và ghi danh sách giúp mua đủ, không quên, không mua thừa và không vượt quá số tiền gia đình dự định.", lv: 2 },
       { topic: "Bữa ăn kết nối yêu thương", type: "num", q: "Mẹ đưa An 100 000 đồng đi chợ. An mua 0,2 kg thịt bò giá 250 000 đồng/kg, 2 bó rau cải giá 6 000 đồng/bó và 1 kg khoai tây giá 20 000 đồng/kg. An còn lại bao nhiêu tiền?", ans: 18000, unit: "đồng", x: "Thịt bò: 0,2 × 250 000 = 50 000 (đồng). Rau cải: 2 × 6 000 = 12 000 (đồng). Khoai tây: 20 000 đồng. Tổng: 50 000 + 12 000 + 20 000 = 82 000 (đồng). Còn lại: 100 000 − 82 000 = 18 000 (đồng).", lv: 3 },
       { topic: "Bữa ăn kết nối yêu thương", type: "num", q: "Nhóm của Hà nấu món thịt kho cho 6 người. Mỗi người cần khoảng 0,15 kg thịt. Nhóm cần mua bao nhiêu ki-lô-gam thịt?", ans: 0.9, unit: "kg", x: "Số thịt cần mua: 0,15 × 6 = 0,9 (kg).", lv: 3 }
+    ]
+  },
+  /* Câu riêng của đề ngẫu nhiên (Phiên BS6-9-hk1-tin-congnghe): thêm vào các chủ đề ít câu để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”;
+     ô (chủ đề, mức) của từng câu và phép tính lại đáp án ở tests/lsdl-tin6-ck1.js (THEM). */
+  "congnghe6-ck1-ngau-nhien": {
+    note: "Công nghệ 6, Bài 1–6. Trường học thêm Chương III (Trang phục và thời trang) trong học kì I thì ôn thêm phần đó trong sách.",
+    questions: [
+      { topic: "Thực phẩm và dinh dưỡng", type: "mc", q: "Đi khám mắt, Quỳnh được bác sĩ dặn ăn thêm thực phẩm giàu vitamin A. Món nào dưới đây hợp với lời dặn đó nhất?",
+        o: ["Cà rốt xào trứng", "Khoai tây luộc", "Bánh mì phết mật ong", "Đậu phụ chấm nước tương"],
+        x: "Cà rốt và trứng đều giàu vitamin A, chất giúp mắt sáng. Ba món kia no bụng nhưng có rất ít vitamin A.", lv: 3 },
+      { topic: "Bữa ăn kết nối yêu thương", type: "order", q: "Chị em Thắm lên thực đơn bữa tối cho cả nhà. Hãy xếp các việc hai chị em làm từ việc đầu tiên đến việc cuối cùng.",
+        o: ["Chọn các món: cơm, cá kho, canh bí, dưa hấu", "Dự tính mỗi món cần bao nhiêu gam", "Cộng năng lượng của các món, thấy nhiều hơn mức cả nhà cần", "Bớt lượng cơm và cá cho vừa mức cần", "Chép lại thực đơn đã chỉnh ra giấy"],
+        x: "Chọn món xong mới dự tính được lượng từng món. Biết lượng thì tính được năng lượng. Thấy thừa thì giảm bớt, sau đó mới chép lại thực đơn đã chỉnh.", lv: 2 },
+      { topic: "Bữa ăn kết nối yêu thương", type: "mc", q: "Nhà Hạnh và nhà Phúc đều có bốn người. Nhà Hạnh có hai con 3 tuổi và 5 tuổi, nhà Phúc có hai con 14 tuổi và 17 tuổi. Vì sao thực đơn nhà Phúc cần nhiều năng lượng hơn?",
+        o: ["Mỗi độ tuổi cần một mức năng lượng khác nhau", "Trẻ nhỏ chỉ cần uống sữa, không cần ăn cơm", "Nhà có con nhỏ thì bố mẹ phải ăn ít đi", "Nhà có con lớn thì bữa nào cũng phải nấu nhiều món hơn"],
+        x: "Nhu cầu năng lượng thay đổi theo tuổi và giới tính. Người 14 tuổi, 17 tuổi cần nhiều hơn hẳn trẻ 3 tuổi, 5 tuổi. Vì thế, trước khi lên thực đơn phải xem nhà có những ai, bao nhiêu tuổi.", lv: 2 },
+      { topic: "Bữa ăn kết nối yêu thương", type: "num", q: "Theo khuyến nghị, mỗi ngày chú Lâm cần 2 934 kcal, cô Hiền cần 2 154 kcal, bé Bi cần 1 470 kcal. Coi mỗi bữa chính cho 1/3 năng lượng của cả ngày. Bữa tối của ba người cần tất cả bao nhiêu ki-lô-ca-lo?", ans: 2186, unit: "kcal",
+        x: "Cả ngày ba người cần: 2 934 + 2 154 + 1 470 = 6 558 (kcal). Bữa tối bằng 1/3 cả ngày: 6 558 : 3 = 2 186 (kcal).", lv: 3 },
+      { topic: "Bữa ăn kết nối yêu thương", type: "num", q: "Thực đơn bữa trưa nhà Vân đang thừa 172 kcal so với mức cần. Mẹ bảo bớt cơm cho vừa. Biết cơm nấu từ 100 g gạo cho 344 kcal, Vân cần bớt bao nhiêu gam gạo?", ans: 50, unit: "g",
+        x: "172 kcal bằng một nửa của 344 kcal (344 : 2 = 172), nên cần bớt một nửa của 100 g gạo: 100 : 2 = 50 (g).", lv: 3 },
+      { topic: "Bữa ăn kết nối yêu thương", type: "mc", q: "Tháp dinh dưỡng cân đối khuyên mỗi người ăn dưới 300 g muối một tháng. Nhà Sơn có bốn người, mỗi tháng dùng hết 1,6 kg muối. Nhận xét nào đúng?",
+        o: ["Mỗi người ăn vượt mức 100 g, nên nêm nhạt hơn", "Mỗi người còn thiếu 100 g, nên nêm đậm hơn", "Cả nhà ăn muối vừa đúng mức được khuyên", "Cả nhà ăn 1,6 kg nên mỗi người chỉ ăn 160 g"],
+        x: "1,6 kg = 1 600 g. Trung bình mỗi người ăn: 1 600 : 4 = 400 (g) một tháng, vượt mức 300 g là 100 g. Ăn mặn lâu ngày hại tim mạch và thận, nên cả nhà cần nêm nhạt đi.", lv: 3 },
+      { topic: "Bữa ăn kết nối yêu thương", type: "mc", q: "Nhà Tuyết cần bữa tối khoảng 2 200 kcal (hơn hay kém không quá 100 kcal) và chi không quá 150 000 đồng. Theo bảng ở hình, nên chọn thực đơn nào?",
+        svg: "<svg viewBox=\"0 0 320 150\" width=\"320\"><line x1=\"5\" y1=\"5\" x2=\"315\" y2=\"5\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"5\" y1=\"33\" x2=\"315\" y2=\"33\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"5\" y1=\"61\" x2=\"315\" y2=\"61\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"5\" y1=\"89\" x2=\"315\" y2=\"89\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"5\" y1=\"117\" x2=\"315\" y2=\"117\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"5\" y1=\"145\" x2=\"315\" y2=\"145\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"5\" y1=\"5\" x2=\"5\" y2=\"145\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"97\" y1=\"5\" x2=\"97\" y2=\"145\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"187\" y1=\"5\" x2=\"187\" y2=\"145\" stroke=\"line\" stroke-width=\"1\"/><line x1=\"315\" y1=\"5\" x2=\"315\" y2=\"145\" stroke=\"line\" stroke-width=\"1\"/><text x=\"51\" y=\"23.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">Thực đơn</text><text x=\"142\" y=\"23.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">Số kcal</text><text x=\"251\" y=\"23.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">Chi phí (đồng)</text><text x=\"51\" y=\"51.5\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"142\" y=\"51.5\" text-anchor=\"middle\" font-size=\"13\">1 750</text><text x=\"251\" y=\"51.5\" text-anchor=\"middle\" font-size=\"13\">95 000</text><text x=\"51\" y=\"79.5\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"142\" y=\"79.5\" text-anchor=\"middle\" font-size=\"13\">2 250</text><text x=\"251\" y=\"79.5\" text-anchor=\"middle\" font-size=\"13\">140 000</text><text x=\"51\" y=\"107.5\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"142\" y=\"107.5\" text-anchor=\"middle\" font-size=\"13\">2 200</text><text x=\"251\" y=\"107.5\" text-anchor=\"middle\" font-size=\"13\">185 000</text><text x=\"51\" y=\"135.5\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"142\" y=\"135.5\" text-anchor=\"middle\" font-size=\"13\">2 700</text><text x=\"251\" y=\"135.5\" text-anchor=\"middle\" font-size=\"13\">145 000</text></svg>",
+        o: ["Thực đơn 2", "Thực đơn 1", "Thực đơn 3", "Thực đơn 4"],
+        x: "Thực đơn 1 thiếu nhiều năng lượng, thực đơn 4 thừa nhiều. Thực đơn 3 đủ năng lượng nhưng tốn 185 000 đồng, vượt mức 150 000 đồng. Chỉ thực đơn 2 (2 250 kcal, 140 000 đồng) đạt cả hai yêu cầu.", lv: 3 }
     ]
   },
 

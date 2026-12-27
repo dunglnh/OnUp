@@ -303,7 +303,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["gdcd6-ck1-de1", "gdcd6-ck1-de2"], matrix: {
       "Truyền thống gia đình, dòng họ": [2, 1, 1], "Yêu thương con người": [2, 1, 1], "Siêng năng, kiên trì": [2, 1, 1],
       "Tôn trọng sự thật": [1, 2, 1], "Tự lập": [2, 1, 1], "Tự nhận thức bản thân": [1, 2, 2] } } },
-  /* Ngân hàng Tin học 6 cuối kì I (Phiên N6): kho câu = 50 câu của 2 đề cố định ở trên (không có câu riêng), câu nào cũng có
+  /* Ngân hàng Tin học 6 cuối kì I (Phiên N6): kho câu = 50 câu của 2 đề cố định ở trên và 14 câu riêng (Phiên BS6-9-hk1-tin-congnghe), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): đủ 9 chủ
      đề như đề 1 (Bài 1–9), mỗi chủ đề 2–4 câu; đề 2 chia đúng theo ma trận và bù câu Vận dụng đề 1 còn thiếu, nên ô nào cũng đủ
      câu. Ô “Tìm kiếm thông tin trên Internet” chỉ rút câu Vận dụng (chọn từ khóa, nguồn tin, các bước tìm kiếm): các bước tìm
@@ -313,7 +313,7 @@ window.ONTAP_SEED_BANKS = [
       "Thông tin và dữ liệu": [1, 1, 0], "Xử lí thông tin": [2, 0, 0], "Thông tin trong máy tính": [1, 1, 2], "Mạng máy tính": [1, 2, 0],
       "Internet": [1, 1, 0], "Mạng thông tin toàn cầu": [2, 0, 1], "Tìm kiếm thông tin trên Internet": [0, 0, 2], "Thư điện tử": [1, 2, 1],
       "An toàn thông tin trên Internet": [1, 1, 1] } } },
-  /* Ngân hàng Công nghệ 6 cuối kì I (Phiên N6): kho câu = 50 câu của 2 đề cố định ở trên (không có câu riêng), câu nào cũng có
+  /* Ngân hàng Công nghệ 6 cuối kì I (Phiên N6): kho câu = 50 câu của 2 đề cố định ở trên và 7 câu riêng (Phiên BS6-9-hk1-tin-congnghe), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991): Chương I
      Nhà ở 12 câu (Bài 1–3; chủ đề theo tên bài của sách in năm 2026, Phiên DS7: tiết kiệm năng lượng là mục III của Bài 3 Ngôi
      nhà thông minh), Chương II 13 câu (Bài 4–6, Bài 5 bảo quản và chế biến thực phẩm 6 câu); đề 2 chia đúng theo ma trận
@@ -1214,7 +1214,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Công nghệ 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 9 – Định hướng nghề nghiệp, mô đun bắt buộc, Bài 1–5; Phiên
      N9-ck1-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Trường dạy mô đun tự chọn ở học kì I thì đối chiếu đề cương
-     (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên năm chủ đề
+     (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên năm chủ đề
      theo tên bài (vài tên rút gọn), số câu mỗi chủ đề theo số tiết; hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
      gấp đôi số câu ô đó rút. */
   { id: "congnghe9-ck1-de1", title: "Công nghệ 9 · Cuối kì I · Đề 1", grade: 9, subject: "Công nghệ", minutes: 35, n: 25, file: "9-congnghe.js" },
@@ -2630,7 +2630,7 @@ window.ONTAP_SEED_BANKS = [
       "Tự hào về truyền thống quê hương": [3, 3, 2], "Quan tâm, cảm thông và chia sẻ": [3, 3, 2], "Học tập tự giác, tích cực": [4, 2, 3] } } },
   /* Tin học 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 7, Bài 1–8; Phiên N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với
      gia đình. Tám chủ đề theo tên bài (Bài 4 rút gọn), mỗi đề 2 – 2 – 3 – 2 – 3 – 4 – 4 – 5 câu (phần bảng tính, học sau giữa kì, nhiều câu hơn).
-     Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
+     Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
      (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "tin7-ck1-de1", title: "Tin học 7 · Cuối kì I · Đề 1", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
   { id: "tin7-ck1-de2", title: "Tin học 7 · Cuối kì I · Đề 2", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
@@ -2672,7 +2672,7 @@ window.ONTAP_SEED_BANKS = [
       "Mạng xã hội và kênh trao đổi thông tin": [2, 1, 1], "Ứng xử trên mạng": [2, 3, 1] } } },
   /* Công nghệ 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 7, Chương I Trồng trọt Bài 1–6, Chương II Lâm nghiệp Bài 7–8; Phiên
      N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với gia đình. Bảy chủ đề theo tên bài (Bài 3 rút gọn; Bài 6 dự án và ôn tập chương không
-     có chủ đề riêng), mỗi đề 4 – 3 – 4 – 3 – 4 – 3 – 4 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng]
+     có chủ đề riêng), mỗi đề 4 – 3 – 4 – 3 – 4 – 3 – 4 câu. Kho câu = 50 câu của 2 đề cố định và 8 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "congnghe7-ck1-de1", title: "Công nghệ 7 · Cuối kì I · Đề 1", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js" },
   { id: "congnghe7-ck1-de2", title: "Công nghệ 7 · Cuối kì I · Đề 2", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js" },
@@ -3015,7 +3015,7 @@ window.ONTAP_SEED_BANKS = [
       "Tự hào về truyền thống dân tộc Việt Nam": [3, 3, 2], "Tôn trọng sự đa dạng của các dân tộc": [3, 3, 2], "Lao động cần cù, sáng tạo": [4, 2, 3] } } },
   /* Tin học 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 8, Bài 1–7; Phiên N8-ck1-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với
      gia đình. Sáu chủ đề theo tên bài (Bài 3 thực hành không có chủ đề riêng), mỗi đề 4 – 4 – 4 – 5 – 4 – 4 câu (13 câu bảng tính, Bài 5–7).
-     Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
+     Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
      (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "tin8-ck1-de1", title: "Tin học 8 · Cuối kì I · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
   { id: "tin8-ck1-de2", title: "Tin học 8 · Cuối kì I · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
@@ -3048,7 +3048,7 @@ window.ONTAP_SEED_BANKS = [
       "Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số": [3, 2, 3] } } },
   /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe). Khối 8
      chưa bật nên đề chưa hiện với gia đình. Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
-     3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
+     3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định và 14 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "congnghe8-ck1-de1", title: "Công nghệ 8 · Cuối kì I · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
   { id: "congnghe8-ck1-de2", title: "Công nghệ 8 · Cuối kì I · Đề 2", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
@@ -3975,7 +3975,7 @@ window.ONTAP_SEED_TOPICS = {
   ],
   "6-congnghe.js": [
     ["Khái quát về nhà ở", 20, "gk1 ck1"], ["Xây dựng nhà ở", 20, "gk1 ck1"], ["Ngôi nhà thông minh", 36, "gk1 ck1"],
-    ["Thực phẩm và dinh dưỡng", 9, "ck1"], ["Bảo quản và chế biến thực phẩm", 11, "ck1"], ["Bữa ăn kết nối yêu thương", 4, "ck1"],
+    ["Thực phẩm và dinh dưỡng", 10, "ck1"], ["Bảo quản và chế biến thực phẩm", 11, "ck1"], ["Bữa ăn kết nối yêu thương", 10, "ck1"],
     ["Trang phục trong đời sống", 16, "gk2 ck2"], ["Sử dụng và bảo quản trang phục", 18, "gk2 ck2"], ["Thời trang", 12, "gk2 ck2"],
     ["Đồ dùng điện trong gia đình", 20, "gk2 ck2"], ["Đèn điện", 10, "ck2"], ["Nồi cơm điện", 10, "ck2"], ["Bếp hồng ngoại", 10, "ck2"],
     ["An toàn và tiết kiệm điện năng", 10, "ck2"]
@@ -4030,8 +4030,8 @@ window.ONTAP_SEED_TOPICS = {
   ],
   "6-tin.js": [
     ["Thông tin và dữ liệu", 15, "gk1 ck1"], ["Xử lí thông tin", 17, "gk1 ck1"], ["Thông tin trong máy tính", 20, "gk1 ck1"],
-    ["Mạng máy tính", 14, "gk1 ck1"], ["Internet", 12, "gk1 ck1"], ["Mạng thông tin toàn cầu", 5, "ck1"],
-    ["Tìm kiếm thông tin trên Internet", 4, "ck1"], ["Thư điện tử", 7, "ck1"], ["An toàn thông tin trên Internet", 14, "ck1 gk2 ck2"],
+    ["Mạng máy tính", 14, "gk1 ck1"], ["Internet", 12, "gk1 ck1"], ["Mạng thông tin toàn cầu", 10, "ck1"],
+    ["Tìm kiếm thông tin trên Internet", 10, "ck1"], ["Thư điện tử", 10, "ck1"], ["An toàn thông tin trên Internet", 14, "ck1 gk2 ck2"],
     ["Sơ đồ tư duy", 12, "gk2 ck2"], ["Định dạng văn bản", 18, "gk2 ck2"], ["Trình bày thông tin ở dạng bảng", 14, "gk2 ck2"],
     ["Tìm kiếm và thay thế", 10, "gk2 ck2"], ["Thuật toán", 14, "ck2"], ["Các cấu trúc điều khiển", 16, "ck2"],
     ["Chương trình máy tính", 10, "ck2"]
@@ -4059,7 +4059,7 @@ window.ONTAP_SEED_TOPICS = {
   "7-congnghe.js": [
     ["Giới thiệu về trồng trọt", 22, "gk1 ck1"], ["Làm đất trồng cây", 10, "gk1 ck1"],
     ["Gieo trồng, chăm sóc và phòng trừ sâu, bệnh", 32, "gk1 ck1"], ["Thu hoạch sản phẩm trồng trọt", 14, "gk1 ck1"],
-    ["Nhân giống vô tính cây trồng", 8, "ck1"], ["Giới thiệu về rừng", 6, "ck1"], ["Trồng, chăm sóc và bảo vệ rừng", 8, "ck1"],
+    ["Nhân giống vô tính cây trồng", 10, "ck1"], ["Giới thiệu về rừng", 10, "ck1"], ["Trồng, chăm sóc và bảo vệ rừng", 10, "ck1"],
     ["Giới thiệu về chăn nuôi", 20, "gk2 ck2"], ["Nuôi dưỡng và chăm sóc vật nuôi", 18, "gk2 ck2"],
     ["Phòng và trị bệnh cho vật nuôi", 18, "gk2 ck2"], ["Chăn nuôi gà thịt trong nông hộ", 10, "ck2"], ["Giới thiệu về thuỷ sản", 12, "ck2"],
     ["Nuôi cá ao", 22, "ck2"]
@@ -4111,7 +4111,7 @@ window.ONTAP_SEED_TOPICS = {
   "7-tin.js": [
     ["Thiết bị vào – ra", 14, "gk1 ck1"], ["Phần mềm máy tính", 12, "gk1 ck1"], ["Quản lí dữ liệu trong máy tính", 18, "gk1 ck1"],
     ["Mạng xã hội và kênh trao đổi thông tin", 12, "gk1 ck1"], ["Ứng xử trên mạng", 18, "gk1 ck1"],
-    ["Làm quen với phần mềm bảng tính", 8, "ck1"], ["Tính toán tự động trên bảng tính", 8, "ck1"], ["Công cụ hỗ trợ tính toán", 10, "ck1"],
+    ["Làm quen với phần mềm bảng tính", 10, "ck1"], ["Tính toán tự động trên bảng tính", 10, "ck1"], ["Công cụ hỗ trợ tính toán", 10, "ck1"],
     ["Trình bày bảng tính", 16, "gk2 ck2"], ["Hoàn thiện bảng tính", 14, "gk2 ck2"], ["Tạo bài trình chiếu", 14, "gk2 ck2"],
     ["Định dạng đối tượng trên trang chiếu", 16, "gk2 ck2"], ["Thuật toán tìm kiếm tuần tự", 12, "ck2"],
     ["Thuật toán tìm kiếm nhị phân", 12, "ck2"], ["Thuật toán sắp xếp", 16, "ck2"]
@@ -4147,7 +4147,7 @@ window.ONTAP_SEED_TOPICS = {
   "8-congnghe.js": [
     ["Tiêu chuẩn trình bày bản vẽ kĩ thuật", 12, "gk1 ck1"], ["Hình chiếu vuông góc", 18, "gk1 ck1"], ["Bản vẽ chi tiết", 12, "gk1 ck1"],
     ["Bản vẽ lắp", 10, "gk1 ck1"], ["Bản vẽ nhà", 12, "gk1 ck1"], ["Vật liệu cơ khí", 14, "gk1 ck1"],
-    ["Truyền và biến đổi chuyển động", 16, "gk1 ck1"], ["Gia công cơ khí bằng tay", 4, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 2, "ck1"],
+    ["Truyền và biến đổi chuyển động", 16, "gk1 ck1"], ["Gia công cơ khí bằng tay", 10, "ck1"], ["Ngành nghề trong lĩnh vực cơ khí", 10, "ck1"],
     ["Tai nạn điện", 12, "gk2"], ["Biện pháp an toàn điện", 16, "gk2 ck2"], ["Sơ cứu người bị tai nạn điện", 12, "gk2 ck2"],
     ["Khái quát về mạch điện", 18, "gk2 ck2"], ["Cảm biến và mô đun cảm biến", 10, "ck2"],
     ["Mạch điện điều khiển sử dụng mô đun cảm biến", 10, "ck2"], ["Ngành nghề trong lĩnh vực kĩ thuật điện", 10, "ck2"],
@@ -4203,7 +4203,7 @@ window.ONTAP_SEED_TOPICS = {
   "8-tin.js": [
     ["Lược sử công cụ tính toán", 24, "gk1 ck1"], ["Thông tin trong môi trường số", 26, "gk1 ck1"],
     ["Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số", 24, "gk1 ck1"], ["Sử dụng bảng tính giải quyết bài toán thực tế", 10, "ck1"],
-    ["Sắp xếp và lọc dữ liệu", 8, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 8, "ck1"], ["Từ thuật toán đến chương trình", 18, "gk2 ck2"],
+    ["Sắp xếp và lọc dữ liệu", 10, "ck1"], ["Trình bày dữ liệu bằng biểu đồ", 10, "ck1"], ["Từ thuật toán đến chương trình", 18, "gk2 ck2"],
     ["Biểu diễn dữ liệu", 22, "gk2 ck2"], ["Cấu trúc điều khiển", 26, "gk2 ck2"], ["Gỡ lỗi", 22, "ck2"], ["Tin học với nghề nghiệp", 12, "ck2"]
   ],
   "8-toan.js": [
@@ -4241,7 +4241,7 @@ window.ONTAP_SEED_TOPICS = {
   "9-congnghe.js": [
     ["Nghề nghiệp trong lĩnh vực kĩ thuật và công nghệ", 26, "gk1 ck1"], ["Cơ cấu hệ thống giáo dục quốc dân", 22, "gk1 ck1"],
     ["Thị trường lao động kĩ thuật, công nghệ", 34, "gk1 ck1 ck2"], ["Quy trình lựa chọn nghề nghiệp", 16, "ck1 ck2"],
-    ["Tự đánh giá mức độ phù hợp với nghề", 6, "ck1"], ["Thiết bị đóng cắt và lấy điện trong gia đình", 14, "gk2 ck2"],
+    ["Tự đánh giá mức độ phù hợp với nghề", 10, "ck1"], ["Thiết bị đóng cắt và lấy điện trong gia đình", 14, "gk2 ck2"],
     ["Dụng cụ đo điện cơ bản", 14, "gk2 ck2"], ["Thiết kế mạng điện trong nhà", 16, "gk2 ck2"],
     ["Vật liệu, thiết bị và dụng cụ lắp đặt mạng điện", 18, "gk2 ck2"], ["Tính toán chi phí mạng điện trong nhà", 12, "ck2"],
     ["Lắp đặt mạng điện trong nhà", 14, "ck2"], ["Ngành nghề liên quan đến lắp đặt mạng điện", 10, "ck2"]
