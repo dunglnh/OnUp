@@ -415,7 +415,7 @@ Mục này tả từng bước của hai script kiểm thử giao diện. Đến
 
 Kiểm thử tự động (bắt buộc trước mỗi Pull Request): `python3 -m http.server 8000 &` rồi `node tests/e2e.js` (cần `npm i -D playwright`, phiên bản khớp Chromium đã cài).
 
-Script luôn chạy bản lưu trên máy (trả về `js/config.js` đã xóa `supabaseUrl`, `supabaseAnonKey` dù file thật đã điền) và phải in `E2E OK`; ảnh chụp ở `tests/screenshots/` để xem giao diện, ảnh 360px sáng/tối của đăng nhập, bước nhập PIN (UX4), trang chủ học sinh (tab Hôm nay), tab Bài ôn, tab Kết quả, lịch thi của học sinh, bài ôn trong khung, quản trị, tab Dữ liệu ở `tests/screenshots/360/` (chụp cả trang thì `pinTabs` ghim tạm thanh tab dưới xuống cuối trang).
+Script luôn chạy bản lưu trên máy (`LOCAL_CONFIG`: trả về `js/config.js` đã xóa `supabaseUrl`, `supabaseAnonKey` dù file thật đã điền; hai khóa liên hệ đặt về giá trị cố định, không có đường liên hệ, để kết quả không theo cách liên hệ thật, Phiên 9ai, L72) và phải in `E2E OK`; ảnh chụp ở `tests/screenshots/` để xem giao diện, ảnh 360px sáng/tối của đăng nhập, bước nhập PIN (UX4), trang chủ học sinh (tab Hôm nay), tab Bài ôn, tab Kết quả, lịch thi của học sinh, bài ôn trong khung, quản trị, tab Dữ liệu ở `tests/screenshots/360/` (chụp cả trang thì `pinTabs` ghim tạm thanh tab dưới xuống cuối trang).
 
 Chữ đè (22/10/2026): `audit` (mọi màn kiểm tra 360px của `tests/e2e.js` và `tests/supabase/cloud-e2e.js`, hai bản giống nhau) đo từng đoạn chữ đang hiện bằng `Range.getClientRects` (cắt theo khung cuộn) và báo chữ đè lên nhau, chữ tràn khỏi ô, chữ đè lên ô nhập, hình; `audit` còn báo hai phần tử cùng id trên màn, kể cả phần tử đang ẩn (Phiên UX7b, X33: `$("#…")` chỉ thấy phần tử đầu); bước “lesson pages l4, l6” chạy phần này (`audit(…, "chữ")`) trong khung ở mọi màn của l4, l6 ở 360px, trang đầu và Ghi nhớ ở 720px, IOE 4, IOE 6 ở 360px và 720px, và kiểm tra dòng bài không đánh số không có cột số.
 
@@ -876,7 +876,7 @@ Khung M1–M6 ở Figma section UX28; chi tiết `docs/TINH-NANG.md` mục 9.6 (
 
 `tests/e2e.js`, bước `report wrong question (R1)` (bản lưu trên máy):
 - Lời cảm ơn sau khi gửi (M1) đúng chữ “Cảm ơn bạn! Nhờ bố mẹ hoặc thầy cô gửi câu này cho OnUp.”; đề Tiếng Anh (bước TA2) “Thanks! Ask your parents or teacher to send this question to OnUp.”.
-- Quản trị → Dữ liệu (M6) với js/config.js thật (không có `contactUrl`): `#rpHow` “Các câu học sinh đã báo trên máy này. Chép rồi gửi cho người làm đề (Zalo, tin nhắn).”, không có `#rpContact`, văn bản chép không có dòng “Gửi cho OnUp”, toast “Đã chép N câu. Dán vào Zalo gửi người làm đề nhé.”.
+- Quản trị → Dữ liệu (M6) với cấu hình của kiểm thử (`LOCAL_CONFIG`, không có `contactUrl`): `#rpHow` “Các câu học sinh đã báo trên máy này. Chép rồi gửi cho người làm đề (Zalo, tin nhắn).”, không có `#rpContact`, văn bản chép không có dòng “Gửi cho OnUp”, toast “Đã chép N câu. Dán vào Zalo gửi người làm đề nhé.”.
 - Cấu hình giả có `contactText` “Nhắn Zalo cho OnUp”, `contactUrl` “https://zalo.me/0912345678” (context mới từ dữ liệu của bước, chặn service worker): `#rpHow` “… Chép rồi gửi cho OnUp:”, ngay sau là link `#rpContact` (đúng chữ, địa chỉ, mở tab mới, cao ≥ 44px), rồi hàng nút “Chép để gửi”; văn bản chép kết thúc bằng “Gửi cho OnUp: Nhắn Zalo cho OnUp · https://zalo.me/0912345678”, toast “Đã chép N câu. Dán vào tin nhắn gửi cho OnUp nhé.”; `audit` 360px sáng, tối; ảnh `tests/screenshots/20-du-lieu-lien-he-light.png`, `…-dark.png` (bản ghép `20-du-lieu-lien-he.jpg`).
 - Bước `numbers with thousands spaces stay on one line (360px)` đọc câu ở danh sách Dữ liệu bằng `#reportsBox .rp-q2` (câu tối đa hai dòng).
 
@@ -1028,6 +1028,21 @@ Kiểm thử Phiên 9ag (`docs/SUA-LOI-CHAY-THU.md`, L66): 360 × 740, sáng và
 - Ô xem trước (`.pv-q`), gọi thẳng `Quiz.preview` (`Quiz.parse` nối các dòng của đề bài bằng khoảng trắng nên đề nhập tay không có dấu này).
 
 Ngoài ra: câu điền có xuống dòng thì ô trống nằm đúng trong dòng của nó; câu không có xuống dòng cao như khi đặt lại `white-space: normal`. `audit` ở mọi màn (cờ `l66OK`). Ảnh ở `tests/screenshots/9ag/`; ảnh trước, sau ở `docs/hinh-9ag/`.
+
+### 4.66 `essay guide label not repeated (L68)`
+
+Bước của `tests/e2e.js` chạy sau bước L66 (mục 4.65), trước bước `offline (L13)`; chạy riêng khoảng 5 giây.
+
+Kiểm thử Phiên 9ai (`docs/SUA-LOI-CHAY-THU.md`, L68; chi tiết `docs/TINH-NANG.md`, mục 9.22): lời giải câu tự luận đã tự mở đầu bằng nhãn thì app không in thêm “Gợi ý:”.
+- **Node:** bảng mẫu `MAU68` của `Quiz.ownLabel` (14 mẫu là nhãn, 13 mẫu không phải, có “Giải phương trình:”, “Văn bản giải thích:”, chữ gõ dạng dấu rời). Mọi câu tự luận có sẵn, mỗi câu một lần, phải cho cùng kết quả với một cách tính khác: bỏ ngoặc đơn, đọc chữ trước dấu hai chấm đầu tiên.
+- **Màn hình:** 360 × 740, sáng và tối là hai lượt độc lập (`kit` của bước UX29), Vy (lớp 8). Đề tự soạn gồm ba câu tự luận chọn từ kho lúc chạy: lời giải ngắn nhất mở đầu “Dàn ý gợi ý:”, lời giải ngắn nhất không có nhãn mà mở đầu bằng cụm ngắn có dấu hai chấm (“Mỗi ngày tổ làm được:”), lời giải có dấu hai chấm trong ngoặc của nhãn (“Dàn ý gợi ý (ví dụ: …):”). So chữ của cả khối lời giải với nhãn mong đợi nối với lời giải trong dữ liệu, ở bốn chỗ: phản hồi sau Xem gợi ý khi ôn luyện (`#qzFb`), hộp `#qzPeek` của bảng câu ở màn kết quả, khối tự chấm `#qzSelf` khi làm như thi, ô xem trước `.pv-x` (`Quiz.preview`).
+- **Đề Tiếng Anh** tự soạn hai câu, ôn luyện: “Sample answer: …” giữ nguyên, câu kia có “Guide:”.
+
+Mỗi lượt so 14 chỗ, `audit` ở mọi màn (cờ `l68OK`). Ảnh ở `tests/screenshots/9ai/`; ảnh trước, sau ở `docs/hinh-9ai/`.
+
+### 4.67 Chỉ ở bản đám mây: kiểm tra “L72: …” của `tests/supabase/cloud-e2e.js`
+
+Phiên 9ai (`docs/SUA-LOI-CHAY-THU.md`, L72). Kiểm thử dùng cách liên hệ giả, riêng một máy (`device(REAL_CONTACT)`) mở màn đăng nhập với hai khóa `contactText`, `contactUrl` đọc từ `js/config.js` trên đĩa: dòng “Quên mật khẩu?” phải là link https đúng chữ, đúng địa chỉ, mở tab mới (`target="_blank"`, `rel="noopener"`), cao từ 44px; `audit` ở hàm `shot`; cả lượt sáng và lượt tối. Ảnh `c1c-dang-nhap-lien-he-that`. Đổi sang cách liên hệ không phải https (`tel:`, `sms:`) thì sửa kiểm tra này.
 
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 

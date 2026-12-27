@@ -44,9 +44,12 @@ const OUT = path.join(__dirname, "..", "screenshots", "cloud");
 fs.mkdirSync(OUT, { recursive: true });
 const FAKE_CLIENT = fs.readFileSync(path.join(__dirname, "fake-client.js"), "utf8");
 const CONTACT = "https://zalo.me/0912345678", SIGNUP = "https://zalo.me/0912345678?moi", SIGNUP_TXT = "Nhắn Zalo cho cô Lan để được mời";
-/* signup: điền signupText, signupUrl (thẻ “Chưa có tài khoản?”); không thì để trống, thẻ phải dùng contactText, contactUrl. */
-const config = (siteKey, signup) => `window.ONTAP_CONFIG = { supabaseUrl: "https://fake.supabase.co", supabaseAnonKey: "anon-key", turnstileSiteKey: ${JSON.stringify(siteKey || "")},
-  contactText: "Nhắn Zalo cho cô Lan", contactUrl: ${JSON.stringify(CONTACT)}, signupText: ${JSON.stringify(signup ? SIGNUP_TXT : "")}, signupUrl: ${JSON.stringify(signup ? SIGNUP : "")} };`;
+/* Hai khóa liên hệ của js/config.js thật (L72): trang đang chạy phải có chỗ bấm ở “Quên mật khẩu?”. Các khóa khác luôn là của máy chủ giả. */
+const REAL_CONTACT = (({ contactText, contactUrl }) => ({ contactText, contactUrl }))(loadData("js/config.js").ONTAP_CONFIG);
+/* signup: điền signupText, signupUrl (thẻ “Chưa có tài khoản?”); không thì để trống, thẻ phải dùng contactText, contactUrl. contact: hai khóa liên
+   hệ (mặc định là cách liên hệ giả của kiểm thử). */
+const config = (siteKey, signup, contact = { contactText: "Nhắn Zalo cho cô Lan", contactUrl: CONTACT }) => `window.ONTAP_CONFIG = { supabaseUrl: "https://fake.supabase.co", supabaseAnonKey: "anon-key", turnstileSiteKey: ${JSON.stringify(siteKey || "")},
+  contactText: ${JSON.stringify(contact.contactText)}, contactUrl: ${JSON.stringify(contact.contactUrl)}, signupText: ${JSON.stringify(signup ? SIGNUP_TXT : "")}, signupUrl: ${JSON.stringify(signup ? SIGNUP : "")} };`;
 /* Thay cho script Cloudflare Turnstile (không có mạng): trả mã hợp lệ sau một chút, ghi lại ô đã dùng. */
 const TURNSTILE_STUB = `window.turnstile = { n: 0, boxes: [], render(host, o) { this.boxes.push(host.id || "?"); const t = "ok-" + Date.now() + "-" + (++this.n); setTimeout(() => o.callback(t), 20); return this.n; }, remove() {} };`;
 /* Bảng chia sẻ của máy (navigator.share) giả lập cho nút "Gửi báo cáo" (UX8, như tests/e2e.js): ghi lại dữ liệu được truyền vào. */
@@ -157,7 +160,7 @@ async function run(browser, scheme) {
   const withSignup = scheme === "light"; // lượt sáng điền signupText, signupUrl; lượt tối để trống (thẻ dùng contactText, contactUrl)
   be.captchaRequired = withCaptcha;
   const errs = [], problems = [], swOut = [];
-  async function device() { // chỗ duy nhất tạo context của trang học và trang admin
+  async function device(contact) { // chỗ duy nhất tạo context của trang học và trang admin; contact: hai khóa liên hệ khác mặc định (L72)
     const ctx = await browser.newContext({ viewport: { width: 360, height: 760 }, deviceScaleFactor: 2, colorScheme: scheme });
     await ctx.clock.install({ time: new Date(Date.now() + be.clock) }); // đồng hồ giả lập cùng giờ với máy chủ giả (L28)
     await ctx.exposeFunction("__fakeSupabase", (msg) => be.handle(msg));
@@ -165,7 +168,7 @@ async function run(browser, scheme) {
     // app mặc định giao diện sáng (UI3): lượt "dark" đặt "Theo máy" để colorScheme tối vẫn ra giao diện tối như trước
     await ctx.addInitScript(() => { try { if (!localStorage.getItem("ontap_theme_v1")) localStorage.setItem("ontap_theme_v1", "auto"); } catch (e) {} });
     if (withCaptcha) await ctx.addInitScript(TURNSTILE_STUB);
-    await ctx.route("**/js/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: config(withCaptcha ? "0x4AAAAAAAtest" : "", withSignup) }));
+    await ctx.route("**/js/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: config(withCaptcha ? "0x4AAAAAAAtest" : "", withSignup, contact) }));
     await ctx.route(/challenges\.cloudflare\.com/, (r) => r.abort());
     await ctx.route(/cdn\.jsdelivr\.net|fonts\.g/, (r) => r.abort()); // không cần mạng
     await ctx.route(/fake\.supabase\.co/, (r) => r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: "[]" }));
@@ -241,6 +244,12 @@ async function run(browser, scheme) {
   c.signup = { text: await text(p, "#signup"), link: await linkOf(p, "#signup"),
     below: await p.evaluate(() => !!(document.querySelector("#loginForm").compareDocumentPosition(document.querySelector("#signup")) & Node.DOCUMENT_POSITION_FOLLOWING)) };
   c.oldData = { none: !(await p.$("#oldData")) };
+  // L72: với hai khóa liên hệ của js/config.js thật, dòng “Quên mật khẩu?” là link https mở tab mới, cao ≥ 44px (máy riêng; audit trong shot)
+  const realDev = await device(REAL_CONTACT), qr = await realDev.newPage();
+  await qr.goto(BASE + "/"); await qr.waitForSelector("#loginForm");
+  c.l72 = await qr.$eval("#contact", (d) => { const a = d.querySelector("a"); return { lead: d.querySelector("span").textContent, text: a && a.textContent, href: a && a.getAttribute("href"), blank: !!a && a.target === "_blank" && a.rel === "noopener", h: a ? Math.round(a.getBoundingClientRect().height) : 0 }; });
+  await shot(qr, "c1c-dang-nhap-lien-he-that");
+  await realDev.close();
   await p.fill("#lUser", "nha.bin"); await p.fill("#lPass", "sai-mat-khau");
   await revealTry(p, "#lPass", "mật khẩu");
   await eye(p, "#lPass"); await shot(p, "c1-dang-nhap-hien-mat-khau");
@@ -1413,6 +1422,8 @@ async function run(browser, scheme) {
   console.log(scheme, c, captchaBoxes, ad, "reveal (U1):", rv, `viền focus: ${vien.so.n} điểm dừng, bị khung cắt cả bốn cạnh ${vien.so.kin.length}, một phần ${vien.so.phan.length}, vẽ vào trong:`, vien.so.trong, "bị khối khác che:", vien.so.khuat, "Tab, Shift+Tab [chỗ dừng, khuất hẳn, khuất một phần sau thanh dính]:", Object.values(vien.so.che).join());
   const checks = {
     "đăng nhập: dòng “Quên mật khẩu?” lấy chữ và đường liên hệ từ js/config.js": c.contact === CONTACT + " · Nhắn Zalo cho cô Lan",
+    "L72: js/config.js thật có cách liên hệ: dòng “Quên mật khẩu?” là link https, mở tab mới, cao ≥ 44px": c.l72.lead === "Quên mật khẩu?" && /^https:\/\/\S+$/.test(c.l72.href || "")
+      && c.l72.href === REAL_CONTACT.contactUrl && !!c.l72.text && c.l72.text === REAL_CONTACT.contactText && c.l72.blank && c.l72.h >= 44,
     "S1: thẻ “Chưa có tài khoản?” dưới form, link từ signupText, signupUrl (để trống thì contactText, contactUrl)": /^Chưa có tài khoản\? OnUp đang dùng thử với các gia đình được mời/.test(c.signup.text)
       && c.signup.link === (withSignup ? SIGNUP + " · " + SIGNUP_TXT : CONTACT + " · Nhắn Zalo cho cô Lan") && c.signup.below,
     "S1: thẻ nhắc dữ liệu cũ trên form khi máy còn dữ liệu bản lưu trên máy có học sinh chưa chuyển; không có, chỉ có quản trị, hoặc đã chuyển thì không": c.oldData.none && c.oldData.above
