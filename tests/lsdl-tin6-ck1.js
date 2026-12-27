@@ -1,7 +1,8 @@
 // Tính lại đáp án và kiểm tra ma trận bốn ngân hàng lớp 6 cuối kì I của Phiên N6: Lịch sử và Địa lí (data/banks/6-lsdl.js),
 // GDCD (6-gdcd.js), Tin học (6-tin.js), Công nghệ (6-congnghe.js). Mỗi ngân hàng = đề 1 có sẵn + Đề 2 + đề ngẫu nhiên. Câu riêng
 // của đề ngẫu nhiên: Lịch sử và Địa lí 10 câu (Địa lí Bài 10–15, chủ đề mới: MOI); câu thêm vào các chủ đề ít câu để mỗi chủ đề có
-// 10 câu cho đề “Ôn chủ đề” (Phiên BS6-9-hk1-tin-congnghe: Tin học 14 câu, Công nghệ 7 câu; số câu từng ô ở bảng THEM).
+// 10 câu cho đề “Ôn chủ đề” (Phiên BS6-9-hk1-tin-congnghe: Tin học 14 câu, Công nghệ 7 câu; Phiên BS6-hk1-lsdl-a: Lịch sử và Địa lí 32
+// câu, năm chủ đề Lịch sử Bài 4–10, GDCD 3 câu; số câu từng ô ở bảng THEM).
 // Câu có phép tính được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong kho, đúng đề ghi ở id); kiểm tra đề có đúng số
 // liệu rồi so đáp án với kết quả tính bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0]. Lịch sử và Địa lí:
 // thế kỉ, khoảng cách thời gian, chữ số La Mã, tỉ lệ bản đồ, giờ khu vực, độ cao tương đối, phân loại núi theo độ cao; câu có lược đồ địa hình
@@ -10,9 +11,9 @@
 // Câu trả lời bằng số và câu điền có đáp án là số nào trong bốn kho cũng phải có kiểm tra ở đây.
 // Câu thêm theo THEM nào cũng phải có kiểm tra đáp án: đọc lại bảng trong hình (trang web dự báo thời tiết, bảng bốn thực đơn) rồi lọc
 // theo điều kiện của đề; đếm câu có đúng cụm từ trong ngoặc kép; thử từng cách gõ từ khoá có dấu trừ; so tên miền của
-// địa chỉ trang web; năng lượng, lượng gạo, lượng muối tính từ số ghi trong đề; câu nối, sắp xếp, đúng/sai so với bảng
-// viết theo sách; câu trắc nghiệm còn lại so với bảng DAP_AN (đoạn chữ của đề → chữ của đáp án đúng). Cài lỗi vào đề, hình, đáp án để
-// tự thử. Các câu này còn được dò lộ đáp án với mọi câu của kho (đáp án bằng chữ in ra với DO_LO=1, đã xem ghi ở DA_XEM), so chữ với
+// địa chỉ trang web; năng lượng, lượng gạo, lượng muối tính từ số ghi trong đề; năm trước Công nguyên đọc từ ô sắp xếp rồi xếp lại, so với
+// năm của sách (NAM_SACH), năm hết hạn 10 năm tính từ năm TCN ghi trong đề; câu nối, sắp xếp, đúng/sai so với bảng viết theo sách; câu trắc nghiệm còn lại so với bảng DAP_AN (đoạn chữ của đề → chữ của đáp án đúng). Cài lỗi vào đề, hình, đáp án để
+// tự thử; câu thêm của Lịch sử và Địa lí, GDCD thì cài lỗi vào từng câu (đổi lựa chọn đúng, đảo ý, đổi ô, đổi đáp số). Các câu này còn được dò lộ đáp án với mọi câu của kho (đáp án bằng chữ in ra với DO_LO=1, đã xem ghi ở DA_XEM), so chữ với
 // sách ở ../OnUp-Book nếu có và với mọi kho khác (không chuỗi 8 từ nào trùng).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, đúng chữ chủ đề của kho; Đề 2 chia
 // đúng theo ma trận; ô nào cũng đủ câu (6 chủ đề mới của Lịch sử và Địa lí: gấp đôi); câu riêng ở ô có rút câu (câu cũ ở chủ đề mới, câu thêm đúng THEM);
@@ -37,7 +38,10 @@ const MOI = ["Cấu tạo của Trái Đất", "Nội sinh và ngoại sinh", "N
 const THEM = {
   // Phiên BS6-9-hk1-tin-congnghe
   [T.pool]: { "Mạng thông tin toàn cầu|1": 3, "Mạng thông tin toàn cầu|3": 2, "Tìm kiếm thông tin trên Internet|3": 6, "Thư điện tử|1": 1, "Thư điện tử|2": 1, "Thư điện tử|3": 1 },
-  [C.pool]: { "Thực phẩm và dinh dưỡng|3": 1, "Bữa ăn kết nối yêu thương|2": 2, "Bữa ăn kết nối yêu thương|3": 4 }
+  [C.pool]: { "Thực phẩm và dinh dưỡng|3": 1, "Bữa ăn kết nối yêu thương|2": 2, "Bữa ăn kết nối yêu thương|3": 4 },
+  // Phiên BS6-hk1-lsdl-a
+  [L.pool]: { "Thời kì nguyên thủy|1": 3, "Thời kì nguyên thủy|2": 3, "Ai Cập và Lưỡng Hà cổ đại|1": 3, "Ai Cập và Lưỡng Hà cổ đại|2": 3, "Ấn Độ cổ đại|1": 7, "Trung Quốc cổ đại|1": 7, "Hy Lạp và La Mã cổ đại|1": 3, "Hy Lạp và La Mã cổ đại|3": 3 },
+  [G.pool]: { "Tự lập|3": 2, "Tự nhận thức bản thân|3": 1 }
 };
 
 /* ---------- số ---------- */
@@ -147,6 +151,24 @@ const Y_TIM_KIEM = { "Máy tìm kiếm đưa ra các liên kết, muốn đọc 
 const UU_NHUOC = { "Thư từ Cà Mau tới Hà Nội chỉ sau vài giây": "Gửi và nhận rất nhanh", "Sáng nào cũng có cả chục quảng cáo không ai cần": "Gây phiền vì có thư rác", "Nháy vào liên kết trong thư lạ, dữ liệu trong máy hỏng hết": "Có thể mang theo virus" };
 // Công nghệ 6, tr. 35: chọn món, dự tính lượng, tính tổng năng lượng rồi so với nhu cầu, điều chỉnh, hoàn thiện thực đơn
 const LAP_THUC_DON = ["Chọn các món: cơm, cá sốt cà chua, canh bí, dưa hấu", "Dự tính mỗi món cần bao nhiêu gam", "Cộng năng lượng của các món, thấy nhiều hơn mức cả nhà cần", "Bớt lượng cơm và cá cho vừa mức cần", "Chép lại thực đơn đã chỉnh ra giấy"];
+// Lịch sử 6 (Phiên BS6-hk1-lsdl-a): năm của sự kiện theo sách, TCN là số âm (tr. 29, 31: trục thời gian Ai Cập, Lưỡng Hà; giữa thế kỉ I TCN lấy năm 50 TCN)
+const NAM_SACH = { "Nhà nước Ai Cập ra đời": -3200, "Ha-mu-ra-bi lên ngôi vua": -1792, "Quân Ba Tư đánh chiếm Lưỡng Hà": -539, "Ai Cập bị La Mã thống trị": -50 };
+// năm ghi trong ngoặc của một ô: “(khoảng năm 3200 TCN)”, “(năm 539 TCN)”, “(giữa thế kỉ I TCN)” là năm ở giữa thế kỉ
+const namGhi = (s) => { let m = /năm (\d+) TCN/.exec(s); if (m) return -m[1]; m = /giữa thế kỉ ([IVX]+) TCN/.exec(s); assert.ok(m, "không đọc được năm: " + s); return -(tuLaMa(m[1]) * 100 - 50); };
+// tr. 20: cơ thể Người tinh khôn; tr. 23: dấu tích ở các di chỉ Hoà Bình, Bắc Sơn; tr. 30–33: Ai Cập, Lưỡng Hà
+const Y_TINH_KHON = { "Bàn tay nhỏ, các ngón cử động linh hoạt.": true, "Trán cao, mặt phẳng.": true, "Đi lom khom, hai tay gần chạm đất.": false, "Thân hình to lớn, nặng nề hơn chúng ta nhiều.": false };
+const DAU_TICH = { "Lưỡi rìu đá nhẵn bóng, sắc cạnh": "Đã biết mài công cụ", "Nhiều xương, răng của gia súc": "Đã nuôi con vật quanh nơi ở", "Hạt của các loại rau, đậu": "Đã bắt đầu biết gieo trồng", "Mảnh nồi bằng đất nung ám khói": "Đã có đồ đựng để đun nấu" };
+const Y_AI_CAP = { "Theo lịch của họ, một năm có 12 tháng.": true, "Người Lưỡng Hà nổi tiếng nhất về kĩ thuật ướp xác.": false, "Bánh xe đã xuất hiện từ thời đó.": true, "Tượng Nhân sư được dựng ở Ai Cập.": true,
+  "Cả hai đều nằm ở châu Phi.": false, "Thuyền buôn ở cả hai nơi đi lại thuận tiện nhờ có sông.": true, "Ngay từ đầu, mỗi nơi đã là một nước rộng lớn, thống nhất.": false, "Mỗi nơi đều có công trình được xếp vào hàng kì quan thời cổ đại.": true };
+// tr. 34–35: tự nhiên Ấn Độ; tr. 41–42: tác phẩm, y học Trung Quốc; tr. 46: đế quốc La Mã; tr. 48: nhân vật Hy Lạp
+const VUNG_AN_DO = { "Phía bắc": "Dãy Hi-ma-lay-a cao sừng sững", "Lưu vực sông Ấn": "Khô nóng, rất ít mưa", "Lưu vực sông Hằng": "Mưa nhiều, cây cối xanh tốt", "Miền Trung và miền Nam": "Nhiều núi đá, rừng rậm hiểm trở" };
+const TAC_PHAM = { "Kinh Thi": "Những bài thơ, phần nhiều của dân gian", "Hoàng Đế nội kinh": "Kiến thức về chữa bệnh", "Cam thạch tinh kinh": "Ghi chép về bầu trời, các vì sao", "Tả truyện": "Việc lớn của các nước thời trước" };
+const Y_THAY_THUOC = { "Bắt mạch để đoán bệnh.": true, "Sắc cây thuốc lấy nước cho người bệnh uống.": true, "Soi kính hiển vi để tìm vi khuẩn.": false, "Châm kim vào cơ thể để chữa bệnh.": true };
+const NHAN_VAT = { "Hô-me": "Thơ ca", "Pi-ta-go": "Toán học", "Hê-rô-đốt": "Sử học", "Xô-phốc": "Kịch" };
+const Y_LA_MA = { "Mọi người dân trong đế quốc đều nói một thứ tiếng.": false, "Đế quốc có thêm nhiều đồng bằng để trồng trọt.": true, "Lúa mì từ Ai Cập có thể theo thuyền tới kinh đô Rô-ma.": true, "Người La Mã không còn cần đến cảng biển nữa.": false };
+// GDCD 6, tr. 25, 28: tập dần từng bước; phát huy điểm mạnh, khắc phục điểm yếu
+const NAU_COM = ["Xin bố chỉ cách vo gạo, luộc rau, dùng bếp an toàn", "Làm theo lời bố chỉ, có bố đứng cạnh trông", "Một mình nấu trọn bữa rồi mời cả nhà ăn", "Nghe mọi người nhận xét bữa cơm ấy, ghi lại điều cần sửa"];
+const HIEU_MINH = { "Quỳnh biết mình hay quên việc được giao": "Ghi sổ tay, tối nào cũng mở ra xem", "Bách biết mình dễ sao nhãng vì chiếc điện thoại": "Để máy ở phòng khác khi ngồi học bài", "Hà biết mình nói năng lưu loát, thích chỗ đông người": "Nhận dẫn chương trình liên hoan của lớp" };
 const theoBang = (B, ten) => (x) => { assert.ok(x in B, `bảng ${ten} có “${x}”`); return B[x]; };
 // máy tìm kiếm (điều đề ghi): chữ có dấu trừ sát trước thì bỏ trang có chữ đó; cụm trong ngoặc kép phải có đủ, liền nhau; chữ khác thì trang phải có
 const hien = (tuKhoa, trang) => { const m = /^“([^”]+)”$/.exec(tuKhoa); if (m) return coCum(trang, m[1]);
@@ -183,6 +205,26 @@ const CHECKS = [
   { id: C.de1, has: "0,5 kg thịt giá 130 000 đồng/kg", right: () => String(0.5 * 130000 + 10000 + 4 * 4000) },
   { id: C.de2, has: "Mẹ đưa An 100 000 đồng đi chợ", right: () => 100000 - (0.2 * 250000 + 2 * 6000 + 1 * 20000) },
   { id: C.de2, has: "nấu món thịt kho cho 6 người", right: () => 0.15 * 6 },
+  // Lịch sử và Địa lí: câu thêm theo THEM (Phiên BS6-hk1-lsdl-a)
+  { id: L.pool, has: "Người tinh khôn có những đặc điểm cơ thể nào", right: (q) => q.o.map(theoBang(Y_TINH_KHON, "Y_TINH_KHON")) },
+  { id: L.pool, has: "Ở nơi Người tinh khôn từng sinh sống", right: (q) => q.l.map(theoBang(DAU_TICH, "DAU_TICH")) },
+  { id: L.pool, has: "Mỗi ý sau về thành tựu của người Ai Cập", right: (q) => q.o.map(theoBang(Y_AI_CAP, "Y_AI_CAP")) },
+  { id: L.pool, has: "bắt đầu từ sự kiện xưa nhất", right: (q) => { q.o.forEach((o) => assert.equal(namGhi(o), theoBang(NAM_SACH, "NAM_SACH")(o.replace(/ \(.*\)$/, "")), "năm ghi trong ô đúng sách: " + o));
+    assert.ok(q.x.includes(q.o.slice().sort((a, b) => namGhi(a) - namGhi(b)).slice(0, 3).map((o) => -namGhi(o)).join(", ").replace(/, (\d+)$/, " rồi $1")) && q.x.includes("Thế kỉ I TCN ở sát đầu Công nguyên"), "lời giải ghi các năm theo đúng thứ tự");
+    return q.o.slice().sort((a, b) => namGhi(a) - namGhi(b)); } },
+  { id: L.pool, has: "Thu so sánh Ai Cập với Lưỡng Hà", right: (q) => q.o.map(theoBang(Y_AI_CAP, "Y_AI_CAP")) },
+  { id: L.pool, has: "Nối mỗi vùng của Ấn Độ với đặc điểm tự nhiên", right: (q) => q.l.map(theoBang(VUNG_AN_DO, "VUNG_AN_DO")) },
+  { id: L.pool, has: "Khoảng thế kỉ VII TCN, ở Ấn Độ xuất hiện chữ", right: () => "Phạn" }, // tr. 36
+  { id: L.pool, has: "Nối mỗi tác phẩm của Trung Quốc thời cổ đại", right: (q) => q.l.map(theoBang(TAC_PHAM, "TAC_PHAM")) },
+  { id: L.pool, has: "Thầy thuốc Trung Quốc thời cổ đại", right: (q) => q.o.map(theoBang(Y_THAY_THUOC, "Y_THAY_THUOC")) },
+  { id: L.pool, has: "Nối mỗi nhân vật của Hy Lạp cổ đại", right: (q) => q.l.map(theoBang(NHAN_VAT, "NHAN_VAT")) },
+  { id: L.pool, has: "Các chữ cái A, B, C mà bạn viết hằng ngày", right: () => "La-tinh" }, // tr. 48
+  { id: L.pool, has: "tục bỏ phiếu bằng vỏ sò", right: (q) => { const han = +/trong (\d+) năm\b/.exec(q.q)[1], di = +/vào năm (\d+) TCN/.exec(q.q)[1]; assert.ok(q.unit === "TCN" && han === 10, "hạn 10 năm như sách (tr. 47)");
+    assert.ok(q.x.includes(`${di} − ${han} = ${di - han}`) && q.x.includes(`năm ${di + han} TCN`), "lời giải tính đúng, nêu lỗi hay gặp là cộng"); return di - han; } }, // trước Công nguyên: năm sau có số nhỏ hơn
+  { id: L.pool, has: "đế quốc La Mã trải trên ba châu lục", right: (q) => q.o.map(theoBang(Y_LA_MA, "Y_LA_MA")) },
+  // GDCD: câu thêm theo THEM (Phiên BS6-hk1-lsdl-a)
+  { id: G.pool, has: "Ngân muốn tự nấu được bữa cơm", right: () => NAU_COM },
+  { id: G.pool, has: "Ba bạn dưới đây đều hiểu rõ mình", right: (q) => q.l.map(theoBang(HIEU_MINH, "HIEU_MINH")) },
   // Tin học: câu thêm theo THEM
   { id: T.pool, has: "với nút cần nháy trên trình duyệt", right: (q) => q.l.map(theoBang(NUT_TRINH_DUYET, "NUT_TRINH_DUYET")) },
   { id: T.pool, has: "Mỗi ý sau về trang web và trình duyệt", right: (q) => q.o.map(theoBang(Y_TRANG_WEB, "Y_TRANG_WEB")) },
@@ -216,7 +258,14 @@ const CHECKS = [
 const DAP_AN = [
   ["giống một mạng nhện ở điểm nào", /^Trang này có đường nối sang trang kia$/], ["chọn “Sao chép địa chỉ hình ảnh” rồi dán vào bài", /^Chọn “Sao chép hình ảnh”/], // Tin học 6, tr. 23, 31
   ["gõ “vườn thú mở cửa Tết”", /^Thêm “2027” vào từ khoá/], ["gửi nguyên bức thư đó cho Tú", /^Chuyển tiếp$/], ["Linh nên đặt tiêu đề thư thế nào", /^Xin nghỉ buổi tập/], // tr. 28–30, 33–35
-  ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Thực đơn của nhà nào cần nhiều năng lượng hơn", /^Nhà Phúc, vì con đã lớn cần nhiều hơn trẻ nhỏ$/] // Công nghệ 6, tr. 21–23, 35
+  ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Thực đơn của nhà nào cần nhiều năng lượng hơn", /^Nhà Phúc, vì con đã lớn cần nhiều hơn trẻ nhỏ$/], // Công nghệ 6, tr. 21–23, 35
+  // Lịch sử 6 (Phiên BS6-hk1-lsdl-a), tr. 18, 21, 23
+  ["hoá thạch Người tối cổ có niên đại xa xưa nhất", /^Đảo Gia-va$/], ["người nguyên thuỷ tự làm ra lửa bằng cách nào", /^Cọ xát hai vật vào nhau/], ["khác hẳn những đàn thú hoang", /phân công việc cho nhau$/], ["dần biết trồng trọt, chăn nuôi", /^Họ chủ động lo cái ăn/],
+  ["vị vua nào lập nên Nhà nước Ai Cập", /^Mê-nét$/], ["làm tính theo hệ đếm nào", /^Hệ đếm 60$/], ["dùng chữ tượng hình", /^Vẽ mấy đường gợn sóng$/], // tr. 31–32
+  ["thành thị đầu tiên bên bờ sông Ấn", /^Người Đra-vi-đa$/], ["kí tự cổ nhất của người Ấn Độ", /^Con dấu$/], ["dài tới 110 000 câu thơ đôi", /^Ma-ha-bha-ra-ta$/], ["Năm 1922, Nguyễn Ái Quốc", /^Pa-ri-a$/], ["Quốc huy Ấn Độ ngày nay", /cột đá A-sô-ca$/], // tr. 36–38
+  ["sáng lập Nho gia", /^Khổng Tử$/], ["thời Xuân Thu – Chiến Quốc như thế nào", /^Các nước chư hầu/], ["làm lịch âm – dương", /^Mặt Trăng và Mặt Trời$/], ["Tập thơ Sở Từ", /^Khuất Nguyên$/], ["bộ chuông đồng lớn", /^Cúng tế, tấu nhạc/], // tr. 41–42
+  ["được tôn làm Đấng tối cao", /^Ốc-ta-vi-út$/], ["Quyền bầu cử ở nước ta ngày nay", /^Phụ nữ đủ tuổi cũng/], // tr. 47; Hiến pháp năm 2013, Điều 27
+  ["tự đi xe buýt sang nhà ông bà", /^Hỏi kĩ tuyến xe, đi thử/], // GDCD 6, tr. 25
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu riêng + hai đề, mỗi câu ghi src)
@@ -233,6 +282,9 @@ const soThem = (s) => Object.values(THEM[s.pool] || {}).reduce((a, v) => a + v, 
 assert.equal(KHO[L.pool].length, 60 + soThem(L), "kho Lịch sử và Địa lí 60 câu (10 câu riêng) và câu thêm theo THEM");
 [G, T, C].forEach((s) => assert.equal(KHO[s.pool].length, 50 + soThem(s), s.pool + ": 50 câu của hai đề và câu thêm theo THEM"));
 const CO_THEM = [L, G, T, C].filter((s) => THEM[s.pool]), them = CO_THEM.flatMap((s) => KHO[s.pool].filter((q) => q.src === s.pool).slice(-soThem(s))); // câu thêm theo THEM: viết sau câu riêng cũ
+// kho script so chuỗi 8 từ với kho khác (chỉ câu thêm): tests/soat-nhap.js, mục “Kho khác”, đọc hằng này thay cho suy từ tên script
+const SO_KHO = ["lsdl6-ck1", "gdcd6-ck1", "tin6-ck1", "congnghe6-ck1"];
+assert.deepEqual(CO_THEM.map((s) => s.pool.replace(/-ngau-nhien$/, "")).sort(), SO_KHO.slice().sort(), "SO_KHO ghi đúng các kho có câu thêm");
 const dapAn = (q) => (q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0]);
 let n = 0;
 const checked = new Set();
@@ -308,6 +360,7 @@ const sum = (a) => a.reduce((s, v) => s + v, 0), dem = (qs, t, lv) => qs.filter(
 const truong = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], q.svg ? [texts(q.svg).map((t) => t.t).join(" ")] : []).map(String);
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => val(m[1]));
 const ten = new Map(); [L, G, T, C].forEach((s) => [s.de1, s.de2, s.pool].forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("6-ck1-", "-") + "#" + (i + 1)))));
+const TU_THUONG = new Set(["năm"]); // “năm” là cách viết bằng chữ của đáp số 5 (câu tỉ lệ bản đồ), trùng chữ “năm” chỉ thời gian ở mọi câu Lịch sử
 const doLo = (qs, xet, tenCau = (q) => ten.get(q)) => {
   const lo = [], chuLo = [];
   qs.forEach((q) => qs.forEach((p) => {
@@ -316,7 +369,7 @@ const doLo = (qs, xet, tenCau = (q) => ten.get(q)) => {
     if (q.type === "num" && q.ans >= 10 && Tp.flatMap(soKQ).some((y) => close(y, q.ans))) lo.push(at + q.ans);
     if (q.type === "match") q.l.forEach((l, k) => { if (co(l) && co(q.r[k])) lo.push(at + l + " → " + q.r[k]); });
     if (q.type === "order") q.o.slice(1).forEach((b, k) => { if (co(q.o[k]) && co(b)) lo.push(at + q.o[k] + " | " + b); });
-    (q.type === "mc" ? [q.o[0]] : q.type === "fill" ? q.ans.filter((a) => !/^[\d\s,.]+$/.test(a)) : []).filter(co).forEach((c) => chuLo.push(at + c));
+    (q.type === "mc" ? [q.o[0]] : q.type === "fill" ? q.ans.filter((a) => !/^[\d\s,.]+$/.test(a) && !TU_THUONG.has(a)) : []).filter(co).forEach((c) => chuLo.push(at + c));
   }));
   return { lo, chuLo };
 };
@@ -325,11 +378,13 @@ CO_THEM.forEach((s) => { const r = doLo(KHO[s.pool], (q) => laThem.has(q)); loAl
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
 // đã xem: “chuyển tiếp” ở hai câu của Đề 2 nói về tin nhắn (nguồn không rõ, tin nhắn lừa đảo), không nói chức năng của thư điện tử;
 // “thông tin” ở lời giải câu ngôi chùa cổ là từ thường, không phân biệt thông tin với dữ liệu
-const DA_XEM = ["tin-de2#18 → tin-ngau-nhien#12: Chuyển tiếp", "tin-de2#25 → tin-ngau-nhien#12: Chuyển tiếp", "tin-ngau-nhien#9 → tin-de1#1: Thông tin"];
+// “đồng bằng” ở câu đế quốc La Mã là đất trồng trọt, không nói dạng địa hình thấp dưới 200 m
+const DA_XEM = ["lsdl-ngau-nhien#42 → lsdl-de2#22: Đồng bằng", "tin-de2#18 → tin-ngau-nhien#12: Chuyển tiếp", "tin-de2#25 → tin-ngau-nhien#12: Chuyển tiếp", "tin-ngau-nhien#9 → tin-de1#1: Thông tin"];
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 
 /* ---------- cài lỗi vào đề, hình, đáp án: phép tính lại, bộ dò phải báo ---------- */
+let caiLoi = 0; // số lỗi cài vào câu thêm của Lịch sử và Địa lí, GDCD
 {
   const tim = (has) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, has); return m[0]; }, doi = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; };
   const thu = (has, sua) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, sua(q)), so = (x) => assert.equal(JSON.stringify(dapAn(x)), JSON.stringify(c.right(x)));
@@ -350,6 +405,19 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   thu("dưới 300 g muối một tháng", (q) => ({ q: q.q.replace("1,6 kg", "1,2 kg") }));
   thu("nên chọn thực đơn nào", (q) => ({ svg: q.svg.replace(">185 000<", ">135 000<") }));
   const web = tim("chọn một ngày đi cắm trại").svg; assert.throws(() => docWeb(web.replace(">Mưa rào<", ">Mưa rào và có dông vào buổi chiều<")), /tràn/, "bộ đọc trang web bắt chữ tràn sang cột bên");
+  // Lịch sử và Địa lí, GDCD (Phiên BS6-hk1-lsdl-a): cài lỗi vào từng câu thêm: đổi lựa chọn đúng, đảo từng ý, đổi chỗ hai ô, đổi đáp số
+  them.filter((q) => q.src === L.pool || q.src === G.pool).forEach((q) => {
+    const c = CHECKS.find((k) => q.q.includes(k.has)), d = DAP_AN.find(([k]) => q.q.includes(k)), sua = [];
+    const xet = (x) => (c ? assert.equal(JSON.stringify(dapAn(x)), JSON.stringify(c.right(x))) : assert.deepEqual(x.o.filter((o) => d[1].test(o)), [x.o[0]]));
+    xet(q);
+    if (q.type === "mc") [1, 2, 3].forEach((i) => sua.push({ o: doi(q.o, 0, i) }));
+    if (q.type === "tf4") q.a.forEach((_, i) => sua.push({ a: q.a.map((v, k) => (k === i ? !v : v)) }));
+    if (q.type === "match") q.l.forEach((_, i) => sua.push({ r: doi(q.r, i, i + 1) }));
+    if (q.type === "order") q.o.slice(1).forEach((_, i) => sua.push({ o: doi(q.o, i, i + 1) }));
+    if (q.type === "fill") sua.push({ ans: ["Hán"].concat(q.ans) });
+    if (q.type === "num") sua.push({ ans: q.ans + 20 }, { q: q.q.replace(/vào năm (\d+) TCN/, (_, y) => `vào năm ${+y + 5} TCN`) });
+    assert.ok(sua.length, "câu nào cũng cài được lỗi"); sua.forEach((s) => { caiLoi++; assert.throws(() => xet(Object.assign({}, q, s)), undefined, "cài lỗi không báo: " + q.q.slice(0, 60)); });
+  });
   // bộ dò lộ: lời giải câu khác có “= 2 186”, cả hai vế một cặp nối, hai bước liền nhau, lựa chọn đúng
   const khac = tim("Thực đơn của nhà nào cần nhiều năng lượng hơn"), gia = (x) => Object.assign({}, khac, { x: khac.x + " " + x }), lo = (q, x) => { const r = doLo([q, gia(x)], () => true, (p) => p.q.slice(0, 8)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
   assert.deepEqual(lo(tim("đang thừa 172 kcal"), "Không có số nào."), [], "câu không sửa thì không báo");
@@ -373,7 +441,7 @@ const soVoi = (ds, k) => {
   const BOOK = path.join(__dirname, "../../OnUp-Book");
   const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
   if (SACH.length) {
-    assert.ok(["tin-hoc-6", "cong-nghe-6"].every((c) => SACH.some((f) => f.includes(path.join("lop-6", c)))), "OnUp-Book có Tin học 6, Công nghệ 6");
+    assert.ok(["tin-hoc-6", "cong-nghe-6", "lich-su-dia-li-6", "giao-duc-cong-dan-6"].every((c) => SACH.some((f) => f.includes(path.join("lop-6", c)))), "OnUp-Book có Tin học, Công nghệ, Lịch sử và Địa lí, Giáo dục công dân 6");
     const ds = SACH.map((f) => [path.basename(path.dirname(f)), fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")]);
     if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + soVoi(ds, 6).join("\n"));
     assert.deepEqual(soVoi(ds, 8), [], "chuỗi 8 từ trùng chữ của sách");
@@ -388,5 +456,5 @@ const soVoi = (ds, k) => {
   CO_THEM.forEach((s) => { const file = BANKS.filter((b) => b.file === bank(s.pool).file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
     KHO[s.pool].filter((q) => laThem.has(q)).forEach((q) => assert.equal(file.filter((k) => k === goc(q.q)).length, 1, "đề bài trùng câu khác trong file: " + q.q.slice(0, 50))); });
 }
-console.log(n, "câu đã tính lại (câu có phép tính, có hình của bốn ngân hàng), " + DAP_AN.length + " câu trắc nghiệm so với bảng đáp án; kho " + kho.length + " câu (" + them.length + " câu thêm cho chủ đề ít câu), 4 ma trận 10 – 8 – 7.");
+console.log(n, "câu đã tính lại (câu có phép tính, có hình của bốn ngân hàng), " + DAP_AN.length + " câu trắc nghiệm so với bảng đáp án, " + caiLoi + " lỗi cài vào câu thêm của Lịch sử và Địa lí, GDCD đều bị báo; kho " + kho.length + " câu (" + them.length + " câu thêm cho chủ đề ít câu), 4 ma trận 10 – 8 – 7.");
 console.log("MATH OK");

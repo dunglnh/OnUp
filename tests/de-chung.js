@@ -348,10 +348,12 @@ function dongTrung(sd, cac, truong) {
 }
 // các script môn có bước so chuỗi 8 từ của kho mình với câu của mọi kho khác: [{ f: tên file, src, giu: [tiền tố mã đề của các kho script giữ],
 // doan: bước so từng dòng của đoạn đọc (docSoDoan) }]; kho script giữ suy từ tên file: "lsdl-gdcd9-ck1.js" → "lsdl9-ck1", "gdcd9-ck1" (công cụ
-// tests/soat-nhap.js không có đuôi khối, kì nên không tính)
+// tests/soat-nhap.js không có đuôi khối, kì nên không tính). Script chỉ so kho có câu thêm, hay so cả kho không có trong tên, thì khai hằng
+// SO_KHO (vd: const SO_KHO = ["lsdl6-gk1"]; script tự kiểm tra hằng này khớp bảng THEM)
 function scriptSoKho() {
+  const khai = (src) => { const m = /\nconst SO_KHO = \[([^\]]*)\];/.exec(src); return m && [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]); };
   return fs.readdirSync(__dirname).map((f) => ({ f, m: /^([a-z]+(?:-[a-z]+)*)(\d+)-([a-z0-9]+)\.js$/.exec(f) })).filter((s) => s.m)
-    .map(({ f, m }) => ({ f, src: fs.readFileSync(path.join(__dirname, f), "utf8"), giu: m[1].split("-").map((mon) => mon + m[2] + "-" + m[3]) }))
+    .map(({ f, m }) => { const src = fs.readFileSync(path.join(__dirname, f), "utf8"); return { f, src, giu: khai(src) || m[1].split("-").map((mon) => mon + m[2] + "-" + m[3]) }; })
     .filter((s) => /chuỗi 8 từ trùng (câu của kho|đề) khác/.test(s.src)).map((s) => Object.assign(s, { doan: docSoDoan(s.src, s.giu) }));
 }
 

@@ -8,7 +8,7 @@
    - ghep-de.js với đề của một file câu hỏi mới (ghép vào bản chép của repo ở thư mục tạm): dòng danh mục đứng sau dòng cuối cùng không phải đề
      thử nghiệm, giữ thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe);
    - mục “kho khác” của soat-nhap.js tìm script giữ kho theo tên file, nên tên của mọi script so chuỗi 8 từ với kho khác phải cho ra mã kho có
-     trong danh mục (Phiên 9ah, L67);
+     trong danh mục (Phiên 9ah, L67); script khai SO_KHO thì lấy kho ở hằng đó (Phiên BS6-hk1-lsdl-a);
    - tên kho, tên cuốn gõ sai: tim.js, xem-chu-de.js, phu-sach.js, soat-nhap.js báo rõ, gợi ý tên gần đúng, thoát mã khác 0 (Phiên 9aj, L69);
    - dòng của đoạn đọc trùng nguyên dòng với kho khác (dòng ghi tên, năm sinh, năm mất của tác giả ở PR #524; câu văn ngắn ở câu mới): soat-nhap.js báo đúng
      script sẽ báo; script nào có bước đó thì công cụ đọc được cách cắt dòng, kho đem so (Phiên 9aj, L69).
@@ -29,6 +29,9 @@ try {
   // script giữ kho, tìm theo tên file (mục “kho khác” của soat-nhap.js)
   const maKho = new Set(D.kho().map((b) => D.kiCua(b.id)));
   assert.deepEqual(D.scriptSoKho().flatMap((s) => s.giu.filter((k) => !maKho.has(k)).map((k) => `tests/${s.f}: không có kho ${k}`)), [], "tên script không cho ra mã kho: đổi tên script hoặc sửa scriptSoKho của tests/de-chung.js");
+  // script khai SO_KHO thì lấy hằng đó thay cho tên file: ta-lsdl-tin6-gk1.js không so kho Tiếng Anh 6, lsdl-tin6-ck1.js so cả kho GDCD 6
+  const giuCua = (f) => (D.scriptSoKho().find((s) => s.f === f) || { giu: [] }).giu;
+  assert.ok(giuCua("ta-lsdl-tin6-gk1.js").includes("lsdl6-gk1") && !giuCua("ta-lsdl-tin6-gk1.js").includes("ta6-gk1") && giuCua("lsdl-tin6-ck1.js").includes("gdcd6-ck1"), "scriptSoKho đọc hằng SO_KHO của script");
   // công cụ xem, tìm
   let r = chay("xem-chu-de.js", ["12-lichsu.js"]);
   assert.equal(r.ma, 0, r.ra); assert.ok(/Liên hợp quốc/.test(r.ra), "xem-chu-de.js: bảng chủ đề có “Liên hợp quốc”");
