@@ -289,8 +289,8 @@ const CHECKS = [
   { id: L.pool, has: "Nước Đức và bán đảo Triều Tiên bị chia đôi", right: noi([["Cộng hoà Liên bang Đức", /^Ở phía tây, được Mỹ/], ["Cộng hoà Dân chủ Đức", /^Ở phía đông, được Liên Xô/], ["Đại Hàn Dân quốc", /^Ở phía nam, được Mỹ/], ["Cộng hoà Dân chủ nhân dân Triều Tiên", /^Ở phía bắc, được Liên Xô/]]) },
   { id: L.pool, has: "Mỗi ý sau về hậu quả của Chiến tranh lạnh", right: theoSach([["không vào khối quân sự nào", false], ["bị chia rẽ, coi nhau như kẻ thù", true], ["Nhiều khu vực xảy ra xung đột", true], ["biến mất ngay sau khi", false]]) },
   // Bài 10, tr. 44–48
-  { id: L.pool, has: "Ở Đông Âu, thu nhập quốc dân tăng", soLieu: true, right: (q) => {
-    const [t1, a, b, t2, c, t3, d] = so(/tăng ([\d,]+)% trong những năm (\d{4}) – (\d{4}), tăng ([\d,]+)% năm (\d{4}) và chỉ tăng ([\d,]+)% năm (\d{4})/, q.q), no = SO_LIEU.noDongAu;
+  { id: L.pool, has: "Ở Đông Âu, thu nhập quốc dân tăng bình quân", soLieu: true, right: (q) => {
+    const [t1, a, b, t2, c, t3, d] = so(/tăng bình quân ([\d,]+)% mỗi năm trong giai đoạn (\d{4}) – (\d{4}), tăng ([\d,]+)% năm (\d{4}) và chỉ tăng ([\d,]+)% năm (\d{4})/, q.q), no = SO_LIEU.noDongAu;
     assert.deepEqual([[a, b, t1], [c, t2], [d, t3]], SO_LIEU.thuNhapDongAu, "số liệu đúng sách");
     assert.ok(t1 > t2 && t2 > t3 && t3 > 0 && q.x.includes(`từ ${vn(t1)}% xuống ${vn(t2)}% rồi ${vn(t3)}%`) && q.x.includes(`năm ${no.nam}, các nước này nợ nước ngoài tới hơn ${Math.floor(no.tiUSD)} tỉ USD`), "lời giải đúng số liệu");
     const dung = q.o.filter((o) => /vẫn tăng nhưng ngày một chậm/.test(o)); assert.equal(dung.length, 1); return dung[0]; } },
@@ -344,7 +344,7 @@ const DAP_AN = [
   ["Vì sao chúng dùng tới cả máy bay", /^Chúng hoảng sợ trước khí thế đấu tranh/], ["Tỉnh miền núi H đất rộng, dân ít", /để có thêm việc làm tại chỗ$/], // Lịch sử Bài 7, tr. 31; Địa lí Bài 2, tr. 120
   ["làm Chiến tranh lạnh khác với hai cuộc chiến tranh thế giới", /không trực tiếp đánh nhau$/], ["lo ngại điều gì mà quay sang chống Liên Xô", /^Chủ nghĩa cộng sản lan rộng/], ["Tháng 10/1962, sự kiện nào", /^Liên Xô đặt tên lửa hạt nhân ở Cu-ba/],
   ["chia đôi thành phố lớn nhất nước Đức", /^Bức tường Béc-lin$/], ["diễn ra trong những năm 1950 – 1953", /^Chiến tranh Triều Tiên$/], ["nhằm chống Liên Xô và đàn áp cách mạng ở nhiều nước", /^Chiến lược toàn cầu$/], // Lịch sử Bài 9, tr. 41–43
-  ["I-u-ri Ga-ga-rin bay một vòng", /^Mở ra thời kì con người chinh phục vũ trụ/], ["Nhà nước lại buông lỏng quản lí", /chống lại chế độ lan truyền/], ["công nhân Ba Lan lại bãi công lớn", /chỗ dựa của chế độ cũng giảm dần lòng tin$/],
+  ["I-u-ri Ga-ga-rin bay một vòng", /^Mở ra thời kì con người chinh phục vũ trụ/], ["Nhà nước lại buông lỏng quản lí", /chống lại chế độ lan truyền/], ["công nhân Ba Lan lại bãi công lớn", /chỗ dựa của chế độ cũng mất dần lòng tin$/],
   ["cứ bốn người dân thì có ba người", /ai cũng được học mà không mất tiền$/], ["Nguyên nhân nào sau đây đến từ bên ngoài", /^Các thế lực đế quốc ra sức chống phá/], // Bài 10, tr. 45–48
   ["Tháng 5/1970, hàng triệu người Mỹ xuống đường", /xâm lược Việt Nam/], ["lập khối quân sự nào ở Đông Nam Á", /^SEATO$/], ["Bước vào những năm 1970, Mỹ thay đổi", /tìm cách cải thiện quan hệ$/],
   ["quyết định quan trọng nào về tiền tệ", /dùng chung một đồng tiền duy nhất$/], ["làm gì với những thuộc địa cũ của mình", /khôi phục ách thống trị$/], // Bài 11, tr. 49–51
