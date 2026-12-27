@@ -2920,11 +2920,11 @@ window.ONTAP_SEED_BANKS = [
       "Mol và tỉ khối chất khí": [1, 1, 1], "Dung dịch và nồng độ": [1, 1, 1], "Định luật bảo toàn khối lượng và phương trình hoá học": [1, 1, 1],
       "Tính theo phương trình hoá học": [0, 1, 1], "Tốc độ phản ứng và chất xúc tác": [2, 0, 1], "Acid": [1, 1, 1], "Base. Thang pH": [1, 1, 1] } } },
   /* Lịch sử và Địa lí 8 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–11, Địa lí Bài 1–8; Phiên
-     N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
-     mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các
-     bài khác 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 12 câu Địa lí (Bài 4 3 câu, Bài 1, 2, 6 mỗi bài 2 câu, Bài 3, 7, 8 mỗi bài 1 câu;
-     Bài 5 là bài thực hành, không ra câu riêng). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu
-     ô đó rút. */
+     N8-ck1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 62 câu riêng trong file (Phiên BS8-hk1-lsdl thêm để chín chủ đề chỉ có ở cuối kì I có
+     10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991):
+     13 câu Lịch sử (Bài 8, 11 mỗi bài 2 câu, các bài khác 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 12 câu Địa lí (Bài 4 3 câu, Bài 1, 2,
+     6 mỗi bài 2 câu, Bài 3, 7, 8 mỗi bài 1 câu; Bài 5 là bài thực hành, không ra chủ đề riêng). Hai đề cố định chia đúng theo ma trận, nên ô (chủ
+     đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "lsdl8-ck1-de1", title: "Lịch sử và Địa lí 8 · Cuối kì I · Đề 1", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
   { id: "lsdl8-ck1-de2", title: "Lịch sử và Địa lí 8 · Cuối kì I · Đề 2", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js" },
   { id: "lsdl8-ck1-ngau-nhien", title: "Lịch sử và Địa lí 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "8-lsdl.js",
@@ -4181,12 +4181,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Cách mạng tư sản Anh và Chiến tranh giành độc lập ở Bắc Mỹ", 10, "gk1 ck1"], ["Cách mạng tư sản Pháp cuối thế kỉ XVIII", 10, "gk1 ck1"],
     ["Cách mạng công nghiệp", 10, "gk1 ck1"], ["Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX", 10, "gk1 ck1"],
     ["Xung đột Nam – Bắc triều và Trịnh – Nguyễn", 10, "gk1 ck1"], ["Khai phá vùng đất phía Nam (thế kỉ XVI – XVIII)", 10, "gk1 ck1"],
-    ["Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII", 2, "ck1"], ["Phong trào Tây Sơn", 4, "ck1"],
-    ["Kinh tế, văn hoá, tôn giáo thế kỉ XVI – XVIII", 2, "ck1"], ["Sự hình thành chủ nghĩa đế quốc", 2, "ck1"],
-    ["Phong trào công nhân và chủ nghĩa xã hội khoa học", 4, "ck1"], ["Vị trí địa lí và phạm vi lãnh thổ Việt Nam", 12, "gk1 ck1"],
-    ["Địa hình Việt Nam", 14, "gk1 ck1"], ["Khoáng sản Việt Nam", 10, "gk1 ck1"], ["Khí hậu Việt Nam", 6, "ck1"],
-    ["Thuỷ văn Việt Nam", 4, "ck1"], ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 2, "ck1"],
-    ["Tác động của biến đổi khí hậu", 2, "ck1"], ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 14, "gk2 ck2"],
+    ["Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII", 10, "ck1"], ["Phong trào Tây Sơn", 10, "ck1"],
+    ["Kinh tế, văn hoá, tôn giáo thế kỉ XVI – XVIII", 10, "ck1"], ["Sự hình thành chủ nghĩa đế quốc", 10, "ck1"],
+    ["Phong trào công nhân và chủ nghĩa xã hội khoa học", 10, "ck1"], ["Vị trí địa lí và phạm vi lãnh thổ Việt Nam", 12, "gk1 ck1"],
+    ["Địa hình Việt Nam", 14, "gk1 ck1"], ["Khoáng sản Việt Nam", 10, "gk1 ck1"], ["Khí hậu Việt Nam", 10, "ck1"],
+    ["Thuỷ văn Việt Nam", 10, "ck1"], ["Vai trò của tài nguyên khí hậu và tài nguyên nước", 10, "ck1"],
+    ["Tác động của biến đổi khí hậu", 10, "ck1"], ["Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học", 14, "gk2 ck2"],
     ["Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn", 18, "gk2 ck2"], ["Thổ nhưỡng Việt Nam", 16, "gk2 ck2"],
     ["Sinh vật Việt Nam", 14, "gk2 ck2"], ["Kháng chiến chống Pháp (1858 – 1884)", 10, "ck2"],
     ["Phong trào chống Pháp (1885 – 1896)", 10, "ck2"], ["Phong trào yêu nước từ đầu thế kỉ XX đến năm 1917", 10, "ck2"],
