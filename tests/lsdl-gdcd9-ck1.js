@@ -51,14 +51,14 @@ const THEM = {
 /* số liệu của sách in năm 2026 dùng ở câu riêng. Lịch sử Bài 10 (tr. 47–48: sản phẩm công nghiệp của Bun-ga-ri, năm An-ba-ni có điện khắp
    cả nước, tăng trưởng thu nhập quốc dân và nợ nước ngoài của các nước Đông Âu); Bài 11 (tr. 50: tỉ trọng GDP của Mỹ trong GDP thế giới,
    phần dự trữ vàng và sản lượng công nghiệp của Mỹ năm 1948); Bài 12 (tr. 57–60: năm giành độc lập của các nước Đông Nam Á, các nước
-   thành viên ASEAN đến năm 1991). Địa lí Bài 2 (tr. 120: mật độ dân số cả nước), Bài 10 (tr. 155: số cảng biển), Bài 12 (tr. 161: dân cư
-   vùng Trung du và miền núi phía Bắc) */
+   thành viên ASEAN đến năm 1991). Địa lí Bài 2 (tr. 120: mật độ dân số cả nước), Bài 12 (tr. 161: dân cư vùng Trung du và miền
+   núi phía Bắc) */
 const SO_LIEU = {
   bunGaRi: { tu: 1939, den: 1975, lan: 55 }, dienAnBaNi: 1970, thuNhapDongAu: [[1981, 1985, 3.3], [1988, 2.6], [1989, 0.5]], noDongAu: { nam: 1987, tiUSD: 128.6 },
   gdpMy: { 1950: 27.2, 1991: 21.1 }, my1948: { vang: [3, 4], congNghiep: 56 },
   docLap: { "In-đô-nê-xi-a": 1945, "Việt Nam": 1945, "Lào": 1945, "Phi-líp-pin": 1946, "Miến Điện": 1948, "Cam-pu-chia": 1953, "Mã Lai": 1957, "Bru-nây": 1984 },
   asean: { nam: 1967, sangLap: ["In-đô-nê-xi-a", "Ma-lai-xi-a", "Phi-líp-pin", "Xin-ga-po", "Thái Lan"], them: { "Bru-nây": 1984 } },
-  matDo2024: { "cả nước": 306, "vùng": 136, "Phú Thọ": 391, "Lai Châu": 55 }, nongThonVung2024: 76.1, cangBien2024: 34
+  matDo2024: { "cả nước": 306, "vùng": 136, "Phú Thọ": 391, "Lai Châu": 55 }, nongThonVung2024: 76.1, danTocThieuSoVung: 50 // hơn 50% số dân của vùng
 };
 
 /* ---------- số ---------- */
@@ -325,19 +325,20 @@ const CHECKS = [
     assert.deepEqual([...q.q.matchAll(/\d+/g)].map((m) => +m[0]), [A.nam, 1991, 1991]); assert.ok(them.every(([n, y]) => q.q.includes("chỉ có thêm " + n) && y > A.nam && y <= 1991 && q.x.includes(`${n} (năm ${y})`)));
     assert.ok(q.unit === "nước" && A.sangLap.every((n) => q.x.includes(n)) && q.x.includes(`${A.sangLap.length} + ${them.length} = ${v} (nước)`), "lời giải kể đủ các nước, ghi phép cộng"); return v; } },
   { id: L.pool, has: "Nối mỗi khó khăn của một nước đang phát triển", right: noi([["thiếu lương thực", /^Ấn Độ /], ["dầu mỏ, khí tự nhiên", /^Bru-nây /], ["chỉ trồng mía", /^Cu-ba /], ["sức mua trong nước quá nhỏ", /^Thái Lan, Ma-lai-xi-a /]]) },
-  // Địa lí Bài 10, tr. 153–156 (vị trí các cảng hàng không: bản đồ Hình 10.1, tr. 154)
+  // Địa lí Bài 10, tr. 152–156 (vị trí các cảng hàng không: bản đồ Hình 10.1, tr. 154)
+  { id: L.pool, has: "Nối mỗi ví dụ với nhân tố tương ứng", right: noi([["thu nhập ngày càng cao", /^Dân cư và nguồn lao động$/], ["gần trung tâm Đông Nam Á", /^Vị trí địa lí$/], ["bãi biển, hang động", /^Điều kiện tự nhiên$/], ["hiệp định thương mại", /^Chính sách$/]]) },
   { id: L.pool, has: "Nối mỗi cảng hàng không quốc tế", right: noi([["Cát Bi", /^Hải Phòng$/], ["Phú Bài", /^Huế$/], ["Cam Ranh", /^Khánh Hoà$/], ["Tân Sơn Nhất", /^Thành phố Hồ Chí Minh$/]]) },
-  { id: L.pool, has: "Mỗi ý sau về giao thông vận tải nước ta", right: theoSach([["Đường sắt giữ vai trò quan trọng nhất", false], ["Nước ta có đủ đường bộ", true], ["chưa tới cửa khẩu, cảng biển", false], ["đang xây dựng đường sắt đô thị", true]]) },
+  { id: L.pool, has: "Mỗi ý sau về giao thông vận tải nước ta", right: theoSach([["Đường sắt giữ vai trò quan trọng nhất", false], ["ô tô, tàu hoả, tàu thuỷ và máy bay", true], ["chưa tới cửa khẩu, cảng biển", false], ["đang xây dựng đường sắt đô thị", true]]) },
   // Địa lí Bài 12, tr. 158–165
   { id: L.pool, has: "Mỗi ý sau về dân cư, dân tộc ở vùng Trung du và miền núi phía Bắc", right: (q) => {
     const D = SO_LIEU.matDo2024, [nt] = so(/hơn (\d+)% số dân của vùng sống ở nông thôn/, q.x), [md] = so(/mật độ dân số là (\d+) người\/km²/, q.x);
-    assert.ok(nt === Math.floor(SO_LIEU.nongThonVung2024) && md === D["vùng"] && q.x.includes("chưa bằng một nửa của cả nước") && md < D["cả nước"] / 2, "lời giải đúng số liệu");
+    assert.ok(nt === Math.floor(SO_LIEU.nongThonVung2024) && md === D["vùng"] && q.x.includes(`chiếm hơn ${SO_LIEU.danTocThieuSoVung}% số dân của vùng`) && q.x.includes("chưa bằng một nửa của cả nước") && md < D["cả nước"] / 2, "lời giải đúng số liệu");
     return theoSach([["dân tộc thiểu số chiếm hơn một nửa", true], ["Người Tày, người Nùng sống ở Đông Bắc nhiều hơn", true], ["sống ở thành thị", SO_LIEU.nongThonVung2024 < 50], ["lớn hơn mật độ dân số cả nước", D["vùng"] > D["cả nước"]]])(q); } },
   { id: L.pool, has: "Nối mỗi điểm du lịch của vùng Trung du và miền núi phía Bắc", right: noi([["Thác Bản Giốc", /^Cao Bằng$/], ["Hồ Ba Bể", /^Thái Nguyên$/], ["Mù Cang Chải", /^Lào Cai$/], ["Đền Hùng", /^Phú Thọ$/]]) },
   { id: L.pool, has: "Mật độ dân số năm 2024 của Phú Thọ", soLieu: true, right: (q) => {
     const [y, p, l] = so(/năm (\d{4}) của Phú Thọ là (\d+) người\/km², của Lai Châu chỉ là (\d+) người\/km²/, q.q), D = SO_LIEU.matDo2024;
-    assert.deepEqual([y, p, l], [2024, D["Phú Thọ"], D["Lai Châu"]], "số liệu đúng sách"); const dung = q.o.filter((o) => /^Phú Thọ đồi thấp, .*Lai Châu núi cao/.test(o)); assert.equal(dung.length, 1); return dung[0]; } },
-  { id: L.pool, has: "dựa vào mỗi thế mạnh tự nhiên sau", right: noi([["nhiều đồng cỏ", /^Nuôi trâu, bò/], ["Các mỏ sắt, than", /^Khai khoáng/], ["rừng trồng lớn", /^Sản xuất ván ép/], ["Hồ Hoà Bình, hồ Thác Bà", /cá nước ngọt$/]]) }
+    assert.deepEqual([y, p, l], [2024, D["Phú Thọ"], D["Lai Châu"]], "số liệu đúng sách"); const dung = q.o.filter((o) => /^Phú Thọ gần Hà Nội, .*Lai Châu núi cao/.test(o)); assert.equal(dung.length, 1); return dung[0]; } },
+  { id: L.pool, has: "Nối mỗi thế mạnh của vùng Trung du và miền núi phía Bắc", right: noi([["nhiều đồng cỏ", /^Nuôi trâu, bò/], ["Các mỏ sắt, than", /^Khai khoáng/], ["rừng trồng lớn", /^Sản xuất ván ép/], ["sông Đà, hồ Thác Bà", /cá nước ngọt$/]]) }
 ];
 // câu trắc nghiệm của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
@@ -349,8 +350,8 @@ const DAP_AN = [
   ["Tháng 5/1970, hàng triệu người Mỹ xuống đường", /xâm lược Việt Nam/], ["lập khối quân sự nào ở Đông Nam Á", /^SEATO$/], ["Bước vào những năm 1970, Mỹ thay đổi", /tìm cách cải thiện quan hệ$/],
   ["quyết định quan trọng nào về tiền tệ", /dùng chung một đồng tiền duy nhất$/], ["làm gì với những thuộc địa cũ của mình", /khôi phục ách thống trị$/], // Bài 11, tr. 49–51
   ["huy động cả nông dân đi nấu gang thép", /dựa vào điều kiện thực tế$/], ["đặc khu kinh tế Thâm Quyến", /^Chọn nơi gần cảng lớn, giảm thuế/], ["nhờ thực dân phương Tây tự nguyện ra đi", /^Chưa đúng: nhân dân phải kiên cường đấu tranh/], // Bài 12, tr. 56–57
-  ["chạy dọc theo chiều dài đất nước", /^Quốc lộ 1 và đường Hồ Chí Minh$/], ["hai cảng biển nào của nước ta được xếp loại đặc biệt", /^Hải Phòng và Bà Rịa – Vũng Tàu$/], ["trạm trung chuyển internet quốc gia", /^Hà Nội, Đà Nẵng, Thành phố Hồ Chí Minh$/],
-  ["bác sĩ xem hình ảnh truyền về", /^Viễn thông$/], ["Giao thông đường sông của nước ta", /^Sông Hồng và sông Cửu Long$/], ["khác nông nghiệp, công nghiệp ở điểm nào", /không phải là vật có thể cầm nắm được$/], // Địa lí Bài 10, tr. 152–156
+  ["chạy dọc theo chiều dài đất nước", /^Quốc lộ 1 và đường Hồ Chí Minh$/], ["trạm trung chuyển internet quốc gia", /^Hà Nội, Đà Nẵng, Thành phố Hồ Chí Minh$/],
+  ["bác sĩ xem hình ảnh truyền về", /^Viễn thông$/], ["Giao thông đường sông của nước ta", /^Sông Hồng và sông Cửu Long$/], ["khác với nông nghiệp, công nghiệp ở điểm nào", /không phải là vật có thể cầm nắm được$/], // Địa lí Bài 10, tr. 152–156
   ["Mường Thanh và Mường Lò", /^Điện Biên và Lào Cai$/], ["giao đất, giao rừng cho từng hộ dân", /hưởng lợi từ rừng/] // Bài 12, tr. 162–163
 ];
 
@@ -385,9 +386,6 @@ const theoBang = (q, re) => assert.deepEqual(q.o.filter((o) => re.test(o)), [q.o
 DAP_AN.forEach(([has, re]) => { const m = rieng.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng, có ${m.length}`); assert.ok(m[0].type === "mc"); theoBang(m[0], re); checked.add(m[0]); n++; });
 assert.deepEqual(rieng.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu riêng nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
 rieng.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”`)));
-{ // số cảng biển ghi ở lời giải đúng sách
-  const m = rieng.filter((q) => q.q.includes("hai cảng biển nào của nước ta")); assert.equal(m.length, 1); assert.ok(m[0].x.includes(`Cả nước có ${SO_LIEU.cangBien2024} cảng biển`));
-}
 /* cài lỗi vào từng câu riêng: đổi lựa chọn đúng, đảo từng ý Đ/S, đổi chỗ hai ô nối, hai ô sắp xếp, đổi đáp số, đổi từng số trong đề của câu
    có soLieu thì phép kiểm ở trên phải báo; câu chưa sửa thì không báo */
 let caiLoi = 0;
