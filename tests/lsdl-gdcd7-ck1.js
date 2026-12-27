@@ -62,17 +62,17 @@ const THEM = {
   [G.pool]: {}
 };
 /* số liệu của sách in năm 2026 dùng ở câu riêng. Lịch sử Bài 8 (tr. 42: thời kì Ăng-co từ thế kỉ IX đến thế kỉ XV, bắt đầu năm 802), Bài 9
-   (tr. 45: trận Bạch Đằng năm 938), Bài 10 (tr. 48–49: Lê Hoàn sinh năm 941, kháng chiến chống Tống năm 981). Địa lí Bài 6 (tr. 115, 117: số
+   (tr. 45: trận Bạch Đằng năm 938), Bài 10 (tr. 49: kháng chiến chống Tống năm 981). Địa lí Bài 6 (tr. 115, 117: số
    dân châu Á năm 2020, triệu người; tỉ lệ dân đô thị, %; số đô thị từ 10 triệu dân của thế giới, của châu Á; tỉ lệ tăng tự nhiên 2015 – 2020, %);
-   Bài 7 (tr. 123: phần đất liền chiếm hơn 98% diện tích Đông Á); Bài 9 (tr. 127, 129, 130: diện tích đảo Ma-đa-ga-xca, độ cao núi
+   Bài 7 (tr. 123: phần đất liền chiếm hơn 96% diện tích Đông Á, chữ OCR đọc nhầm 98%, đã xem ảnh trang); Bài 9 (tr. 127, 129, 130: diện tích đảo Ma-đa-ga-xca, độ cao núi
    Ki-li-man-gia-rô, độ cao trung bình của châu Phi, chiều dài sông Nin); Bài 10 (tr. 133: số dân châu Phi năm 2020, triệu người) */
 const SO_LIEU = {
-  angCo: { dau: "IX", cuoi: "XV", nam: 802 }, bachDang: 938, leHoan: { sinh: 941, thang: 981 },
+  angCo: { dau: "IX", cuoi: "XV", nam: 802 }, bachDang: 938, thangTong: 981,
   danChauA: 4641.1, dtChauA: 51.1, sieuDoThi: { theGioi: 34, chauA: 21 }, tangTuNhien: { tu: 2015, den: 2020, chauA: 0.95, theGioi: 1.09 },
-  datLienDongA: 98, maDaGaXca: 590000, kiLiMan: 5895, caoTB: 750, songNin: 6695, danChauPhi: 1340
+  datLienDongA: 96, maDaGaXca: 590000, kiLiMan: 5895, caoTB: 750, songNin: 6695, danChauPhi: 1340
 };
 // mọi năm ghi ở câu riêng: năm → trang sách (năm 1353: Pha Ngừm lập nước Lan Xang; năm 2020: năm của số liệu dân số)
-const NAM_SACH = { 802: 42, 938: 45, 941: 48, 981: 49, 1353: 39, 2015: 115, 2020: 115 };
+const NAM_SACH = { 802: 42, 938: 45, 981: 49, 1353: 39, 2015: 115, 2020: 115 };
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -377,15 +377,15 @@ const CHECKS = [
   { id: G.de2, has: "Câu tục ngữ nào dưới đây khuyên con người phải giữ chữ tín", right: () => "Một lần bất tín, vạn lần bất tin" },
   // câu riêng của đề ngẫu nhiên (Phiên BS7-hk1-lsdl; soLieu: mọi số trong đề đều được so với sách hoặc tính lại, cài lỗi đổi từng số; hong: cách
   // sửa hỏng hình để thử bộ đọc). Lịch sử Bài 6, tr. 35–38
-  { id: L.pool, has: "Nối tên vương quốc thời phong kiến", right: traBang(VUONG_QUOC) },
-  { id: L.pool, has: "bốn ý về văn hoá ở các vương quốc", right: theoSach([["không học hỏi gì từ bên ngoài", false], ["trung tâm Phật giáo lớn của người Thái", true], ["dát lá vàng, gắn kim cương", true], ["chưa có tác phẩm viết thành chữ", false]]) },
+  { id: L.pool, has: "Mỗi vương quốc thời phong kiến dưới đây", right: traBang(VUONG_QUOC) },
+  { id: L.pool, has: "bốn ý về văn hoá ở các vương quốc", right: theoSach([["không học hỏi gì từ bên ngoài", false], ["trung tâm Phật giáo lớn của người Thái", true], ["dát lá vàng, gắn kim cương", true], ["thời hưng thịnh của Pa-gan", false]]) },
   { id: L.pool, has: "cha ông ta tạo nên chữ ___", right: (q) => { assert.ok(q.ans.every((a) => /^(chữ )?Nôm$/.test(a)), "cách viết được chấp nhận"); return "Nôm"; } },
   // Bài 7, tr. 39–41
-  { id: L.pool, has: "Lan Xang có bảy mường", right: theoSach([["nắm được tình hình của từng địa phương", true], ["vừa bàn việc nước, vừa lo việc của một vùng", true], ["là một nước riêng", false], ["quyền cao hơn vua", false]]) },
+  { id: L.pool, has: "Lan Xang có bảy mường", right: theoSach([["nắm được tình hình của từng địa phương", true], ["vừa bàn việc nước, vừa lo việc của một vùng", true], ["là một nước riêng", false], ["Chỉ con cháu nhà vua", false]]) },
   { id: L.pool, has: "nói lên điều gì về nước Lào thời Lan Xang", right: noi([["múa hoa Chăm-pa", /^Con người hồn hậu/], ["Quân của nhà vua", /canh giữ từ trung ương/], ["Sừng tê, ngà voi", /^Rừng núi giàu/]]) },
   { id: L.pool, has: "theo dòng lịch sử nước Lào", right: theoChang(CHANG_LAO) },
   // Bài 8, tr. 42–43
-  { id: L.pool, has: "bạn Lan viết bốn câu", right: theoSach([["giữ yên được kinh đô cũ", false], ["nay thuộc Thái Lan và Lào", true], ["đều phải làm thuộc địa", false], ["đền tháp bằng đá rất đồ sộ", true]]) },
+  { id: L.pool, has: "Bạn Lan muốn chứng minh", right: theoSach([["dời kinh đô đi nơi khác", false], ["nay thuộc Thái Lan và Lào", true], ["đều do Cam-pu-chia cai trị", false], ["đền tháp bằng đá rất đồ sộ", true]]) },
   { id: L.pool, has: "người ta nghiên cứu các dấu tích", right: noi([["Phù điêu đá", /^Thợ thủ công/], ["Bia đá", /^Cư dân đã tạo ra văn tự/], ["núi Mê-ru", /^Văn hoá nước ngoài/], ["thờ thần Hin-đu", /^Hai tôn giáo/]]) },
   { id: L.pool, has: "trải qua mấy thế kỉ", right: (q) => {
     const m = /bắt đầu ở thế kỉ ([IVX]+), kết thúc ở thế kỉ ([IVX]+)\./.exec(q.q), S = SO_LIEU.angCo; assert.ok(m && m[1] === S.dau && m[2] === S.cuoi, "thế kỉ theo sách (tr. 42)");
@@ -399,10 +399,8 @@ const CHECKS = [
   { id: L.pool, has: "mười hai sứ quân chia nhau cát cứ. Nhận định", right: theoSach([["bị bắt đi lính", true], ["trao đổi dễ dàng hơn trước", false], ["dễ bị bỏ hoang", true], ["một triều đình chung", false]]) },
   // Bài 10, tr. 48–50
   { id: L.pool, has: "chức danh, lực lượng thời Tiền Lê", right: noi([["Thái sư", /đứng đầu triều đình$/], ["Đại sư", /^Người tu hành/], ["Cấm quân", /^Bảo vệ nhà vua/]]) },
-  { id: L.pool, has: "ghi dấu những trận đánh quân Tống", soLieu: true, right: (q) => { assert.deepEqual(nam(q.q), [SO_LIEU.leHoan.thang], "năm theo sách (tr. 49)"); return mot(q, /^Lục Đầu Giang, Tây Kết$/); } },
-  { id: L.pool, has: "đời sống người dân nước ta cuối thế kỉ X", right: theoSach([["cày ruộng công của làng xã", true], ["khoa thi mở đều đặn", false], ["Nô tì chiếm hơn một nửa", false], ["Đua thuyền, đấu vật", true]]) },
-  { id: L.pool, has: "ông bao nhiêu tuổi", soLieu: true, right: (q) => {
-    const [a, b] = nam(q.q), S = SO_LIEU.leHoan; assert.ok(a === S.sinh && b === S.thang && q.unit === "tuổi" && q.x.includes(`${b} − ${a} = ${b - a} (tuổi)`), "năm theo sách (tr. 48–49), lời giải ghi phép trừ"); return b - a; } },
+  { id: L.pool, has: "ghi dấu những trận đánh quân Tống", soLieu: true, right: (q) => { assert.deepEqual(nam(q.q), [SO_LIEU.thangTong], "năm theo sách (tr. 49)"); return mot(q, /^Lục Đầu Giang, Tây Kết$/); } },
+  { id: L.pool, has: "đời sống người dân nước ta cuối thế kỉ X", right: theoSach([["khoa thi mở đều đặn", false], ["Phần đông dân cư là thương nhân", false], ["Nô tì là những người có địa vị thấp nhất", true], ["bị cấm nên không còn ai chơi", false]]) },
   // Địa lí Bài 6, tr. 115–117
   { id: L.pool, has: "siêu đô thị (từ 10 triệu dân)", soLieu: true, right: (q) => {
     const [y, t, m, a] = so(/^Năm (\d{4}), cả thế giới có (\d+) siêu đô thị \(từ (\d+) triệu dân\), trong đó (\d+) siêu đô thị ở châu Á/, q.q), S = SO_LIEU.sieuDoThi, v = (a / t) * 100;
@@ -417,7 +415,7 @@ const CHECKS = [
   { id: L.pool, has: "ba đô thị K, M, N", hong: [['y="131" width="28" height="75"', 'y="121" width="28" height="85"'], [/>10<\/text><text/, ">11</text><text"]], right: (q) => {
     const c = docCotGhep(q.svg), Y = ["2000", "2020"], tang = (t) => c[t][Y[1]] - c[t][Y[0]]; assert.deepEqual(Object.keys(c), ["K", "M", "N"]);
     assert.ok(q.x.includes(`${c.M[2020]} : ${c.M[2000]} = ${vn(c.M[2020] / c.M[2000])} (lần)`) && q.x.includes(`K thêm ${tang("K")} triệu, M thêm ${tang("M")} triệu, N thêm ${tang("N")} triệu`) && q.x.includes(`M đông nhất với ${c.M[2020]} triệu người`), "lời giải ghi đúng số đọc từ hình");
-    return luat(q, [[/^Từ năm (\d{4}) đến năm (\d{4}), số dân của ([KMN]) gấp lên ([\d,]+) lần\.$/, (m) => close(c[m[3]][m[2]] / c[m[3]][m[1]], val(m[4]))], [/^Cả ba đô thị đều đông thêm\.$/, () => Object.keys(c).every((t) => tang(t) > 0)],
+    return luat(q, [[/^Từ năm (\d{4}) đến năm (\d{4}), số dân của ([KMN]) tăng gấp ([\d,]+) lần\.$/, (m) => close(c[m[3]][m[2]] / c[m[3]][m[1]], val(m[4]))], [/^Cả ba đô thị đều đông thêm\.$/, () => Object.keys(c).every((t) => tang(t) > 0)],
       [/^Năm (\d{4}), ([KMN]) là đô thị đông dân nhất\.$/, (m) => Object.keys(c).every((t) => c[t][m[1]] <= c[m[2]][m[1]])], [/^([KMN]) cần xây thêm nhà ở, trường học nhiều hơn ([KMN])\.$/, (m) => tang(m[1]) > tang(m[2])]]); } },
   // Bài 7, tr. 118–125
   { id: L.pool, has: "Nối từng cặp sông với khu vực", right: traBang(SONG) },
@@ -430,7 +428,7 @@ const CHECKS = [
     assert.ok(q.x.includes(`Từ tháng ${kho0[0]} đến tháng ${kho0[kho0.length - 1]} không có mưa, cả năm chỉ khoảng ${Math.round(tong / 10) * 10} mm; tháng ${nong} nóng tới ${max} °C`), "lời giải ghi đúng số đọc từ hình"); return mot(q, /^Lưỡng Hà/); } },
   // Bài 9, tr. 127–132
   { id: L.pool, has: "Nối mỗi địa danh ở châu Phi", right: (q) => { const S = SO_LIEU; assert.ok(q.x.includes(`cao ${vn(S.kiLiMan)} m`) && q.x.includes(`dài ${vn(S.songNin)} km`) && q.x.includes(`gần ${vn(S.maDaGaXca)} km²`), "số liệu theo sách");
-    return noi([["Ki-li-man-gia-rô", /^Đỉnh cao nhất/], ["Nin", /^Dài nhất thế giới/], ["Ma-đa-ga-xca", /^Mảnh đất tách khỏi/]])(q); } },
+    return noi([["Ki-li-man-gia-rô", /^Ngọn núi cao nhất/], ["Nin", /^Con sông dài nhất/], ["Ma-đa-ga-xca", /^Hòn đảo tách khỏi/]])(q); } },
   { id: L.pool, has: "Địa hình châu Phi có nét nổi bật", right: (q) => { assert.ok(q.x.includes(`khoảng ${SO_LIEU.caoTB} m`), "số liệu theo sách (tr. 129)"); return mot(q, /^Cao nguyên rộng/); } },
   { id: L.pool, has: "Rừng châu Phi bị chặt phá nhanh", right: theoSach([["sẽ nhiều nước hơn", false], ["không còn chỗ sống", true], ["hoang mạc dễ lan rộng thêm", true], ["nạn săn trộm còn kéo dài", true]]) },
   // Bài 10, tr. 133–134
@@ -440,28 +438,29 @@ const CHECKS = [
     return theoSach([["lớp học, chỗ khám bệnh", true], ["một phần rất nhỏ trong số dân", false], ["khó thoát nghèo", true], ["khó tìm được việc làm", true]])(q); } },
   { id: L.pool, has: "Xếp các ô thành chuỗi nguyên nhân", right: theoChang(CHUOI_DAN_SO) },
   // Bài 11, tr. 135–137
-  { id: L.pool, has: "Nối vùng với cách làm ăn thích hợp", right: noi([["Xa van khô hạn", /^Trồng kê, lạc/], ["Rừng mưa xích đạo", /^Lập đồn điền cọ dầu/], ["Ven Địa Trung Hải", /^Gieo lúa mì/]]) },
+  { id: L.pool, has: "Nối vùng với cách làm ăn thích hợp", right: noi([["Xa van khô hạn", /^Trồng kê, lạc/], ["Vùng xích đạo", /^Trồng cọ dầu, ca cao/], ["Ven Địa Trung Hải", /^Gieo lúa mì/]]) },
   { id: L.pool, has: "lượng mưa từng tháng ở làng K", hong: [['y="74" width="14" height="126"', 'y="94" width="14" height="106"']], right: (q) => {
     const v = docMua12(q.svg), lon = Math.max(...v), nho = Math.min(...v), kho0 = [11, 12, 1, 2, 3];
     assert.ok(q.x.includes(`tháng ${v.indexOf(lon) + 1} mưa nhiều nhất, khoảng ${lon} mm`) && q.x.includes("từ tháng 11 đến tháng 3, tháng nào cũng mưa rất ít") && kho0.every((m) => v[m - 1] <= 10) && q.x.includes(`mỗi tháng này chỉ mưa khoảng ${nho} mm`), "lời giải ghi đúng số đọc từ hình");
     return luat(q, [[/^Nên gieo kê, lạc vào đầu mùa mưa, khoảng tháng (\d+) – (\d+)\.$/, (m) => +m[2] === +m[1] + 1 && v[m[1] - 2] < 50 && v[m[1] - 1] >= 50 && v[m[2] - 1] > v[m[1] - 1]], [/^Nên đào hồ trữ nước mưa để dùng dần từ tháng (\d+) trở đi\.$/, (m) => kho0[0] === +m[1] && v[m[1] - 2] > 10],
       [/^Nên chở hàng ra chợ xa vào tháng (\d+), tháng (\d+) vì đường đất khô ráo\.$/, (m) => v[m[1] - 1] === nho && v[m[2] - 1] === nho], [/^Tháng (\d+) khô nhất/, (m) => v[m[1] - 1] === nho]]); } },
-  { id: L.pool, has: "cát sẽ tới làng", soLieu: true, right: (q) => {
-    const [s, v] = so(/cách rìa hoang mạc (\d+) km\..* lấn thêm (\d+) km/, q.q), t = s / v; assert.ok(Number.isInteger(t) && q.unit === "năm" && q.x.includes(`${s} : ${v} = ${t} (năm)`), "lời giải ghi phép chia"); return t; } }
+  { id: L.pool, has: "cát tới làng chậm hơn bao nhiêu năm", soLieu: true, right: (q) => {
+    const [s, v1, v2] = so(/cách rìa hoang mạc (\d+) km, mỗi năm hoang mạc lấn về phía làng (\d+) km\..* mức lấn chỉ còn (\d+) km mỗi năm/, q.q), t1 = s / v1, t2 = s / v2;
+    assert.ok(Number.isInteger(t1) && Number.isInteger(t2) && q.unit === "năm" && q.x.includes(`${s} : ${v1} = ${t1} (năm)`) && q.x.includes(`${s} : ${v2} = ${t2} (năm)`) && q.x.includes(`${t2} − ${t1} = ${t2 - t1} (năm)`), "lời giải ghi ba phép tính"); return t2 - t1; } }
 ];
 // câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
-  ["phải liên kết với nhau để chống lại kẻ thù nào", /^Quân Mông – Nguyên$/], ["bày bán tấp nập ở thương cảng nào", /^Ma-lắc-ca$/], ["Hồi giáo đến Đông Nam Á", /^Thương nhân Ả Rập, Ấn Độ$/], // Lịch sử Bài 6, tr. 36–37
+  ["phải liên kết với nhau để chống lại kẻ thù nào", /^Quân Mông – Nguyên$/], ["bày bán tấp nập ở thương cảng nào", /^Ma-lắc-ca$/], ["Hồi giáo đến Đông Nam Á", /^Ả Rập, Ấn Độ$/], // Lịch sử Bài 6, tr. 36–37
   ["người Thái có chữ viết riêng", /^Chữ Phạn/], ["giàu lên chủ yếu nhờ những hoạt động kinh tế nào", /^Trồng lúa nước và buôn bán trên biển$/], // tr. 36–37
-  ["Theo Lê Quý Đôn", /không có biển$/], ["Khi Pha Ngừm lên ngôi, nước Lan Xang ra đời", /quốc gia thống nhất$/], ["đánh trả quân Miến Điện", /^Lào quý hoà bình nhưng kiên quyết/], ["Người Lào Thơng và người Lào Lùm", /chung sống hoà hợp/], ["Pha Ngừm lớn lên trong cung điện", /^Hai nước có quan hệ gần gũi/], // Bài 7, tr. 39–40
+  ["Theo Lê Quý Đôn", /không có biển$/], ["Khi Pha Ngừm lên ngôi, nước Lan Xang ra đời", /quốc gia thống nhất$/], ["đánh trả quân Miến Điện", /^Lào quý hoà bình nhưng kiên quyết/], ["Người Lào Thơng và người Lào Lùm", /^Họ chung sống hoà hợp/], ["Pha Ngừm lớn lên trong cung điện", /^Hai nước có quan hệ gần gũi/], // Bài 7, tr. 39–40
   ["quan coi việc nông thời Ăng-co", /^Đào hồ, kênh mương/], ["bác bỏ được ý kiến đó", /khám, chữa bệnh/], ["các phe phái trong triều tranh giành quyền lực", /có đoàn kết/], ["nhiều bậc đá cổ bị mòn", /^Giới hạn số khách/], // Bài 8, tr. 42–43
-  ["“Lá cờ” của đội quân nhí", /^Bông lau$/], ["trong những năm Ngô Quyền ở ngôi vua", /^Cả nước yên bình/], ["Vạn Thắng Vương thu được cả nước", /được nhân dân ủng hộ$/], ["Các sứ quân được dẹp yên", /^Hết cảnh chia cắt/], // Bài 9, tr. 45–47
-  ["Đinh Tiên Hoàng xưng Hoàng đế", /ngang hàng với vua Trung Quốc$/], ["Tí là con một gia đình", /^Ngôi chùa trong vùng$/], // Bài 10, tr. 48, 50
+  ["“lá cờ” của đội quân nhí", /^Bông lau$/], ["trong những năm Ngô Quyền ở ngôi vua", /^Cả nước yên bình/], ["Vạn Thắng Vương thu được cả nước", /hết lòng đi theo$/], ["Các sứ quân được dẹp yên", /^Tạo điều kiện để xây dựng/], // Bài 9, tr. 45–47
+  ["Đinh Tiên Hoàng xưng Hoàng đế", /ngang hàng với vua Trung Quốc$/], ["Tí là con một gia đình", /^Ngôi chùa trong vùng$/], ["lại cử sứ giả sang giao hảo với nhà Tống", /^Giữ được hoà bình/], // Bài 10, tr. 48, 50
   ["ở độ tuổi lao động, nhưng nhiều thanh niên", /^Dạy nghề, mở thêm nhà máy/], ["Phần lớn đất đai ở Tây Á", /nguồn nước ngầm$/], ["Tô-ky-ô, Thượng Hải", /^Nằm ven biển/], // Địa lí Bài 6, tr. 115–117
   ["Phần đất liền của Đông Nam Á", /^Bán đảo Trung Ấn$/], ["hồ A-ran", /^Hồ cạn dần/], ["trên bán đảo A-ráp giàu dầu mỏ", /^Lọc nước biển/], // Bài 7, tr. 120–121, 124
-  ["phốt-pho-rít của châu Phi có nhiều nhất", /^Phía bắc và phía nam/], ["tạo thành thác ghềnh liên tiếp", /^Dễ làm thuỷ điện nhưng/], ["hồ Tan-ga-ni-ca", /^Vỏ Trái Đất nứt vỡ/], // Bài 9, tr. 129–130
-  ["chịu nạn đói nặng nề nhất", /^Hạn hán kéo dài/], ["nạn đói vẫn quay lại", /^chỉ giúp trước mắt/], ["các bộ tộc tranh nhau", /cần nước để sống$/], ["dễ bị bên ngoài can thiệp", /^Các phe cần vũ khí/], ["những con người đầu tiên sống ra sao", /dấu tích người cổ/], // Bài 10, tr. 133–134
-  ["để tháng nào cũng có thứ thu hoạch", /^Trồng xen nhiều loại cây/], ["Nhà A-li nuôi dê", /^Cỏ và nước/], ["giữa hoang mạc Xa-ha-ra, nơi trước đây", /^Khoan sâu/], ["gỗ mun, gỗ gụ", /^Chặt có chọn lọc/], ["đi săn trộm để kiếm sống", /^Nhận họ làm kiểm lâm/] // Bài 11, tr. 135–137
+  ["phốt-pho-rít của châu Phi có nhiều nhất", /^Phía bắc và phía nam/], ["có thác ghềnh nối tiếp nhau", /^Dễ làm thuỷ điện nhưng/], ["hồ Tan-ga-ni-ca", /^Vỏ Trái Đất nứt vỡ/], // Bài 9, tr. 129–130
+  ["chịu nạn đói nặng nề nhất", /^Hạn hán kéo dài/], ["nạn đói vẫn quay lại", /^chỉ giúp trước mắt/], ["các bộ tộc tranh nhau", /^Nhiều nơi ít mưa/], ["dễ bị bên ngoài can thiệp", /^Các phe cần vũ khí/], ["những con người đầu tiên sống ra sao", /dấu tích người cổ/], // Bài 10, tr. 133–134
+  ["để tháng nào cũng có sản phẩm thu hoạch", /^Trồng xen nhiều loại cây/], ["Nhà A-li nuôi dê", /^Dời trại tới đó/], ["giữa hoang mạc Xa-ha-ra, nơi trước đây", /^Khoan sâu/], ["gỗ mun, gỗ gụ", /^Chặt có chọn lọc/], ["đi săn trộm để kiếm sống", /^Nhận họ làm kiểm lâm/] // Bài 11, tr. 135–137
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu của hai đề cố định, mỗi câu ghi src)
