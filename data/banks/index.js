@@ -1777,9 +1777,10 @@ window.ONTAP_SEED_BANKS = [
       "Xây dựng thế giới xanh – sạch – đẹp": [0, 0, 1], "Xây dựng thế giới hoà bình": [0, 1, 0] } } },
 
   /* Tin học 5 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–7 và Chủ đề 5 phần A, Bài 8A, 9A; Phiên N5-ck1-tincn; Phiên 9ad tách
-     khỏi Tin học và Công nghệ 5: Đề 1, Đề 2 là câu 1–13 của tincn5-ck1-de1, tincn5-ck1-de2 cũ). Kho câu = 26 câu của 2 đề cố định
-     (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 8 chủ đề; mỗi ô (chủ đề, mức) rút
-     1 câu và có 2 câu, một ở mỗi đề cố định. Không có câu tự luận. */
+     khỏi Tin học và Công nghệ 5: Đề 1, Đề 2 là câu 1–13 của tincn5-ck1-de1, tincn5-ck1-de2 cũ). Kho câu = 26 câu của 2 đề cố định + 54
+     câu riêng trong file (Phiên BS5-hk1-tin-congnghe thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận
+     [Biết, Hiểu, Vận dụng] 5 – 4 – 4 câu trên 8 chủ đề; mỗi ô (chủ đề, mức) rút 1 câu và có 2 câu ở hai đề cố định, một ở mỗi đề; câu
+     riêng chỉ ở ô có rút. Không có câu tự luận. */
   { id: "tin5-ck1-de1", title: "Tin học 5 · Cuối kì I · Đề 1", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js" },
   { id: "tin5-ck1-de2", title: "Tin học 5 · Cuối kì I · Đề 2", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js" },
   { id: "tin5-ck1-ngau-nhien", title: "Tin học 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Tin học", minutes: 20, n: 13, file: "5-tin.js",
@@ -1788,8 +1789,8 @@ window.ONTAP_SEED_BANKS = [
       "Tìm kiếm thông tin trong giải quyết vấn đề": [1, 1, 0], "Cây thư mục": [0, 1, 1], "Bản quyền nội dung thông tin": [1, 1, 0],
       "Định dạng kí tự và bố trí hình ảnh": [0, 1, 0], "Thực hành soạn thảo văn bản": [0, 0, 1], "Phần mềm đồ hoạ": [1, 0, 1] } } },
   /* Công nghệ 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Bài 1–6; như trên: Đề 1, Đề 2 là câu 14–25 của đề cũ). Kho câu = 24 câu
-     của 2 đề cố định (không có câu riêng). Ma trận 5 – 4 – 3 câu trên 6 chủ đề; mỗi ô (chủ đề, mức) rút 1 câu và có 2 câu, một ở mỗi
-     đề cố định. Không có câu tự luận. */
+     của 2 đề cố định + 36 câu riêng trong file (cũng Phiên BS5-hk1-tin-congnghe thêm). Ma trận 5 – 4 – 3 câu trên 6 chủ đề; mỗi ô (chủ
+     đề, mức) rút 1 câu và có 2 câu ở hai đề cố định, một ở mỗi đề; câu riêng chỉ ở ô có rút. Không có câu tự luận. */
   { id: "congnghe5-ck1-de1", title: "Công nghệ 5 · Cuối kì I · Đề 1", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js" },
   { id: "congnghe5-ck1-de2", title: "Công nghệ 5 · Cuối kì I · Đề 2", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js" },
   { id: "congnghe5-ck1-ngau-nhien", title: "Công nghệ 5 · Cuối kì I · Đề ngẫu nhiên", grade: 5, subject: "Công nghệ", minutes: 20, n: 12, file: "5-congnghe.js",
@@ -3902,8 +3903,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Dấu câu", 10, "ck2"]
   ],
   "5-congnghe.js": [
-    ["Vai trò của công nghệ", 4, "ck1"], ["Nhà sáng chế", 4, "ck1"], ["Tìm hiểu thiết kế", 4, "ck1"], ["Thiết kế sản phẩm", 2, "ck1"],
-    ["Sử dụng điện thoại", 6, "ck1"], ["Sử dụng tủ lạnh", 4, "ck1"], ["Lắp ráp mô hình xe điện chạy bằng pin", 10, "ck2"],
+    ["Vai trò của công nghệ", 10, "ck1"], ["Nhà sáng chế", 10, "ck1"], ["Tìm hiểu thiết kế", 10, "ck1"], ["Thiết kế sản phẩm", 10, "ck1"],
+    ["Sử dụng điện thoại", 10, "ck1"], ["Sử dụng tủ lạnh", 10, "ck1"], ["Lắp ráp mô hình xe điện chạy bằng pin", 10, "ck2"],
     ["Mô hình máy phát điện gió", 10, "ck2"], ["Mô hình điện mặt trời", 10, "ck2"]
   ],
   "5-khoahoc.js": [
@@ -3940,9 +3941,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Unit 20 · Our Summer Holidays", 10, "ck2"]
   ],
   "5-tin.js": [
-    ["Làm được gì với máy tính", 2, "ck1"], ["Tìm kiếm thông tin trên website", 4, "ck1"],
-    ["Tìm kiếm thông tin trong giải quyết vấn đề", 4, "ck1"], ["Cây thư mục", 4, "ck1"], ["Bản quyền nội dung thông tin", 4, "ck1"],
-    ["Định dạng kí tự và bố trí hình ảnh", 2, "ck1"], ["Thực hành soạn thảo văn bản", 2, "ck1"], ["Phần mềm đồ hoạ", 4, "ck1"],
+    ["Làm được gì với máy tính", 10, "ck1"], ["Tìm kiếm thông tin trên website", 10, "ck1"],
+    ["Tìm kiếm thông tin trong giải quyết vấn đề", 10, "ck1"], ["Cây thư mục", 10, "ck1"], ["Bản quyền nội dung thông tin", 10, "ck1"],
+    ["Định dạng kí tự và bố trí hình ảnh", 10, "ck1"], ["Thực hành soạn thảo văn bản", 10, "ck1"], ["Phần mềm đồ hoạ", 10, "ck1"],
     ["Cấu trúc tuần tự", 10, "ck2"], ["Cấu trúc lặp", 10, "ck2"], ["Thực hành sử dụng lệnh lặp", 10, "ck2"], ["Cấu trúc rẽ nhánh", 10, "ck2"],
     ["Sử dụng biến trong chương trình", 10, "ck2"], ["Sử dụng biểu thức trong chương trình", 10, "ck2"],
     ["Từ kịch bản đến chương trình", 10, "ck2"]
