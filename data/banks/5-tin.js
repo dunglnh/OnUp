@@ -138,7 +138,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "© là kí hiệu bản quyền; sau đó là năm và tên người giữ quyền. Muốn dùng bức tranh, bạn phải hỏi người này.", lv: 1 },
       { topic: "Bản quyền nội dung thông tin", type: "mc", q: "Phúc đang vẽ dở truyện tranh dự thi trên máy tính chung của câu lạc bộ. Làm cách nào để người khác không mở được bài khi Phúc chưa vẽ xong?",
         o: ["Cất vào USB của mình, xoá bản ở máy", "Đổi tên tệp cho không ai nhận ra", "Giấu tệp trong nhiều lớp thư mục", "Nhắn mọi người đừng mở tệp ấy ra xem"],
-        x: "Máy chung thì ai cũng mở được tệp; đổi tên hay cất sâu trong nhiều thư mục thì người khác vẫn có thể tìm ra. Bài chưa xong mà để lộ thì dễ bị chép mất, nên Phúc cất tệp vào USB của mình rồi xoá bản ở máy chung.", lv: 1 },
+        x: "Máy chung thì ai cũng mở được tệp; đổi tên hay cất sâu trong nhiều thư mục thì người khác vẫn có thể tìm ra. Bài chưa xong mà để lộ thì dễ bị chép mất, nên Phúc cất tệp vào USB của mình rồi xoá bản ở máy chung, xoá cả trong Thùng rác (Recycle Bin).", lv: 1 },
       { topic: "Bản quyền nội dung thông tin", type: "match", q: "Nối mỗi dòng chữ ghi trong cuốn kỉ yếu của lớp với điều nó cho biết.",
         l: ["“Ảnh: Trần Vũ Long”", "“Nhạc và lời: Đỗ Bích”", "“Trích báo Măng Non, số 12”"],
         r: ["Người chụp bức hình", "Người viết bài hát", "Nơi đăng đoạn văn gốc", "Giá tiền của cuốn kỉ yếu"],
