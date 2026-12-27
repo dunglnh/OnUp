@@ -1,7 +1,8 @@
 // Tính lại đáp án và kiểm tra ma trận ba ngân hàng lớp 6 giữa kì I của Phiên N25b: Tiếng Anh (data/banks/6-ta.js), Lịch sử và
 // Địa lí (6-lsdl.js), Tin học (6-tin.js). Mỗi ngân hàng = đề 1 có sẵn (Tiếng Anh có lv từ Phiên TA1; hai môn kia chỉ thêm lv ở
-// N25b) + Đề 2 + đề ngẫu nhiên. Câu riêng của đề ngẫu nhiên: Tiếng Anh 28 câu, hai đoạn đọc; Lịch sử và Địa lí 26 câu thêm cho chủ đề ít
-// câu để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (Phiên BS6-hk1-lsdl-a; số câu từng ô ở bảng THEM), theo mẫu tests/lsdl-tin6-ck1.js.
+// N25b) + Đề 2 + đề ngẫu nhiên. Câu riêng của đề ngẫu nhiên: Tiếng Anh 28 câu, hai đoạn đọc; Lịch sử và Địa lí 56 câu thêm cho chủ đề ít
+// câu để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (Phiên BS6-hk1-lsdl-a: Lịch sử 26 câu; Phiên BS6-hk1-lsdl-b: Địa lí 30 câu, 7 hình; số câu
+// từng ô ở bảng THEM), theo mẫu tests/lsdl-tin6-ck1.js.
 // Câu có phép tính được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong ba kho, đúng đề ghi ở id); kiểm tra đề có đúng
 // số liệu rồi so đáp án với kết quả tính bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0], đúng/sai a. Lịch sử
 // và Địa lí: thế kỉ, số thập kỉ trong một thế kỉ (Phiên DS2), khoảng cách thời gian (cả từ năm TCN đến năm CN), tỉ lệ bản đồ (từ
@@ -9,8 +10,9 @@
 // dung lượng (1 KB = 1 024 byte…), so sánh đơn vị,
 // chỗ trống trên điện thoại. Câu trả lời bằng số và câu điền có đáp án là số nào trong ba kho cũng phải có kiểm tra ở đây.
 // Câu thêm theo THEM nào cũng phải có kiểm tra đáp án: câu nối, sắp xếp, đúng/sai so với bảng viết theo sách (kèm trang), khoảng cách trên
-// trục thời gian tính từ số ghi trong đề, câu trắc nghiệm so với bảng DAP_AN (đoạn chữ của đề → chữ của đáp án đúng); rồi cài lỗi vào từng
-// câu thêm (đổi lựa chọn đúng, đảo ý, đổi ô, đổi đáp số), lỗi nào cũng phải bị báo. Các câu này còn được dò lộ đáp án với mọi câu của kho
+// trục thời gian, tỉ lệ bản đồ, giờ của hai khu vực giờ (cả ngày hôm trước) tính từ số ghi trong đề, hướng, đường đi, vị trí đọc từ toạ độ trong hình (tests/doc-hinh.js), câu
+// trắc nghiệm so với bảng DAP_AN (đoạn chữ của đề → chữ của đáp án đúng); rồi cài lỗi vào từng câu thêm (đổi lựa chọn đúng, đảo ý, đổi ô,
+// đổi đáp số, sửa hình ở HONG), lỗi nào cũng phải bị báo. Các câu này còn được dò lộ đáp án với mọi câu của kho
 // (đáp án bằng chữ in ra với DO_LO=1, đã xem ghi ở DA_XEM), so chữ với sách ở ../OnUp-Book nếu có và với mọi kho khác (không chuỗi 8 từ
 // nào trùng; DO_SACH=1 in chuỗi 6 từ, DO_KHO=1 in chuỗi 5 từ).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; đề 1 có mức độ như đã ghi (Tiếng Anh 12 – 10 – 3, Lịch sử và Địa lí
@@ -30,12 +32,16 @@ const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 const Quiz = ctx.window.Quiz;
+const H = require("./doc-hinh.js"); // đọc toạ độ, chữ, mũi tên trong hình
 const ma = (m, lv1) => ({ de1: m + "6-gk1-de1", de2: m + "6-gk1-de2", pool: m + "6-gk1-ngau-nhien", lv1 });
 const A = ma("ta", [12, 10, 3]), L = ma("lsdl", [14, 8, 3]), T = ma("tin", [14, 10, 1]);
 // câu riêng thêm vào chủ đề ít câu (mã đề ngẫu nhiên → chủ đề|mức → số câu), chỉ ở ô có rút câu
 const THEM = {
   // Phiên BS6-hk1-lsdl-a
-  [L.pool]: { "Lịch sử và cuộc sống|1": 3, "Lịch sử và cuộc sống|2": 3, "Nguồn gốc loài người|1": 3, "Nguồn gốc loài người|3": 3, "Xã hội nguyên thủy|1": 3, "Xã hội nguyên thủy|3": 3, "Chuyển biến của xã hội nguyên thủy|2": 8 }
+  [L.pool]: { "Lịch sử và cuộc sống|1": 3, "Lịch sử và cuộc sống|2": 3, "Nguồn gốc loài người|1": 3, "Nguồn gốc loài người|3": 3, "Xã hội nguyên thủy|1": 3, "Xã hội nguyên thủy|3": 3, "Chuyển biến của xã hội nguyên thủy|2": 8,
+    // Phiên BS6-hk1-lsdl-b (viết sau các câu trên)
+    "Trái Đất trong hệ Mặt Trời|1": 4, "Kí hiệu và chú giải bản đồ|2": 8, "Phương hướng và tỉ lệ bản đồ|1": 1, "Phương hướng và tỉ lệ bản đồ|2": 1, "Phương hướng và tỉ lệ bản đồ|3": 2,
+    "Lược đồ trí nhớ|2": 8, "Chuyển động tự quay của Trái Đất|1": 3, "Chuyển động tự quay của Trái Đất|3": 3 }
 };
 
 /* ---------- số ---------- */
@@ -59,6 +65,48 @@ const Y_HIEN_VAT = { "Chụp ảnh và ghi lại chỗ nhặt được.": true, 
 const Y_THI_TOC = { "Mọi người cùng làm, cùng hưởng.": true, "Mỗi người giữ riêng một khu rừng để đi săn.": false, "Ai khoẻ thì được lấy phần ăn của người yếu.": false, "Các thành viên bình đẳng với nhau.": true };
 const Y_KIM_LOAI = { "Nghề nông thu hẹp lại vì ít người cần lúa gạo.": false, "Con người khai phá thêm được nhiều đất trồng.": true, "Luyện kim, dệt vải, làm gốm dần thành những nghề riêng.": true, "Việc chăn nuôi cũng phát triển hơn trước.": true };
 const HIEN_VAT = { "Lưỡi hái": "Có những mùa thu hoạch lúa", "Lưỡi câu": "Có người làm nghề đánh cá", "Giáo, mũi tên": "Có lúc phải đi săn, chiến đấu" };
+
+// Địa lí (Phiên BS6-hk1-lsdl-b). tr. 116–117: hành tinh vừa quay quanh Mặt Trời vừa tự quay; khoảng cách tới Mặt Trời; Mộc tinh lớn nhất; thời Cổ đại
+const Y_MAT_TROI = { "Các hành tinh đi vòng quanh Mặt Trời nhưng không tự quay.": false, "Nhờ ở cách Mặt Trời vừa phải, Trái Đất không quá nóng, cũng không quá lạnh.": true, "Trái Đất là hành tinh lớn nhất.": false, "Thời Cổ đại, phần lớn mọi người tưởng mặt đất phẳng như cái mâm.": true };
+// tr. 108–111: bản đồ nào nói về nội dung nào; các bước tìm đường đi trên bản đồ; kí hiệu là quy ước, bảng chú giải đặt ở chỗ trống
+const LOAI_BAN_DO = { "Tỉnh mình giáp với những tỉnh nào": "Bản đồ hành chính", "Dãy núi, con sông lớn của châu Á": "Bản đồ tự nhiên", "Tuyến tàu hoả từ Hà Nội vào Nam": "Bản đồ giao thông", "Nơi nào đông đúc, nơi nào vắng người": "Bản đồ dân cư" };
+const TIM_DUONG = ["Tìm khách sạn và bến thuyền, xem phải đi về hướng nào", "Dò các con đường nối hai nơi đó", "Chọn con đường ngắn mà người đi bộ được phép đi", "Đo con đường đã chọn, tính ra số mét phải đi"];
+const Y_XEM_BAN_DO = { "Đo kí hiệu máy bay rồi nhân với số lần thu nhỏ thì biết sân bay dài bao nhiêu.": false, "Hai bản đồ khác nhau có thể vẽ nhà máy bằng hai hình khác nhau.": true, "Bảng chú giải hay nằm ở chỗ trống hoặc phía dưới bản đồ.": true, "Chỗ nào không có kí hiệu thì ngoài thực tế ở đó chẳng có gì.": false };
+// tr. 113–114: thứ tự vẽ lược đồ trí nhớ đường đi (điểm đầu, điểm cuối → mốc → hướng, khoảng cách giữa các mốc → vẽ); lược đồ về một khu vực
+const VE_LUOC_DO = ["Nhớ xem nhà ở đâu, thư viện ở đâu, đi về hướng nào là chính", "Nhớ các mốc dễ nhận ra ở dọc đường", "Ước lượng từ mốc này sang mốc kia đi hướng nào, bao xa", "Vẽ đường đi cùng các mốc ra giấy"];
+const LA_KHU_VUC = { "Từ cổng trường ra bến xe buýt, qua một ngã tư.": false, "Từ nhà sang nhà cậu: qua cầu, gặp cây gạo thì rẽ trái.": false, "Chợ quê: dãy hàng rau, dãy hàng cá, bãi gửi xe.": true, "Nhà ông bà: sân phơi, vườn cam, ao cá, chuồng gà.": true };
+const daDoc = new Set(); // hình đã đọc lại bằng code
+const doc = (svg) => { daDoc.add(svg); return svg; }, tru = (a, b) => [a[0] - b[0], a[1] - b[1]], hoa = (t) => t[0].toUpperCase() + t.slice(1);
+const giuaHinh = (r) => [+r.x + r.width / 2, +r.y + r.height / 2], oCua = (svg, chu) => { const n = H.nhan(svg, chu).tam, o = H.the(svg, "rect").filter((r) => n[0] > +r.x && n[0] < +r.x + +r.width && n[1] > +r.y && n[1] < +r.y + +r.height && r.fill !== "surface"); assert.equal(o.length, 1, "nhãn “" + chu + "” nằm trong một ô"); return o[0]; };
+// lược đồ các mỏ: hình nào là mỏ nào đọc ở bảng chú giải (hình liền trước chữ), mỗi mỏ thuộc thành phố gần nó hẳn các thành phố khác → { A: ["Mỏ than"], … }
+const docMo = (svg) => {
+  const hinh = H.the(svg, "rect").filter((r) => +r.width === 14).map((r) => ({ loai: "rect", tam: giuaHinh(r) })).concat(H.the(svg, "polygon").map((p) => { const d = H.phan(p.points); return { loai: "polygon", tam: [d[0][0], d[0][1] + 8] }; }), H.cham(svg).map((c) => ({ loai: "circle", tam: c.tam })));
+  const kieu = {}, chuGiai = new Set(); ["Mỏ than", "Mỏ sắt", "Thành phố"].forEach((t) => { const n = H.nhan(svg, t), h = H.gan(hinh, [n.x - 16, n.tam[1]], (v) => v.tam); assert.ok(H.xa(h.tam, [n.x - 16, n.tam[1]]) < 6 && !kieu[h.loai], "hình liền trước chữ “" + t + "”"); kieu[h.loai] = t; chuGiai.add(h); });
+  const kq = {}; hinh.filter((h) => !chuGiai.has(h) && kieu[h.loai] === "Thành phố").forEach((h) => { const n = H.gan(H.chu(svg).filter((c) => /^[A-D]$/.test(c.t)), h.tam, (c) => c.tam); h.ten = n.t; kq[n.t] = []; });
+  hinh.filter((h) => !chuGiai.has(h) && kieu[h.loai] !== "Thành phố").forEach((h) => { const tp = hinh.filter((v) => v.ten).map((v) => [H.xa(v.tam, h.tam), v.ten]).sort((a, b) => a[0] - b[0]); assert.ok(tp[0][0] < 40 && tp[1][0] > 2 * tp[0][0], "mỏ nằm hẳn cạnh một thành phố"); kq[tp[0][1]].push(kieu[h.loai]); });
+  return kq;
+};
+// thước tỉ lệ: các đoạn bằng nhau, số ghi dưới hai đầu mỗi đoạn; chữ “1 cm” đo đúng một đoạn → số ki-lô-mét ứng với 1 cm
+const docThuoc = (svg) => {
+  const o = H.the(svg, "rect").sort((a, b) => a.x - b.x), w = +o[0].width, moc = o.map((r) => +r.x).concat(+o[o.length - 1].x + w); assert.ok(o.length >= 3 && o.every((r, i) => +r.width === w && (!i || Math.abs(r.x - o[i - 1].x - w) < 0.1)), "các đoạn bằng nhau");
+  const so = moc.map((x) => parseInt(H.gan(H.chu(svg).filter((c) => /^\d+( km)?$/.test(c.t)), [x, 76], (c) => [c.x, c.y]).t, 10)); assert.ok(/ km$/.test(H.chu(svg).map((c) => c.t).join("|")) && so.every((v, i) => v === i * so[1]), "số trên thước tăng đều từ 0: " + so);
+  const vach = H.the(svg, "line").filter((l) => l.y1 === l.y2)[0]; assert.ok(Math.abs(Math.abs(vach.x2 - vach.x1) - w) < 0.1 && Math.abs(H.nhan(svg, "1 cm").x - (+vach.x1 + +vach.x2) / 2) < 1, "“1 cm” đo đúng một đoạn"); return so[1];
+};
+/* lược đồ đường đi: đường là nét ngang, nét dọc dày 8; mốc của ngã tư là nhãn trong ô gần ngã tư nhất. Đi thử theo lời chỉ đường
+   “Đi thẳng đến X, rẽ a, tới Y thì rẽ b” từ nhà; trả true khi lời đó dẫn tới nơi cần đến */
+const diThu = (svg, tu, den, loi) => {
+  const D = H.the(svg, "line").filter((l) => l["stroke-width"] === "8"), ngang = D.filter((l) => l.y1 === l.y2).map((l) => +l.y1), doc1 = D.filter((l) => l.x1 === l.x2).map((l) => +l.x1); assert.ok(ngang.length === 2 && doc1.length === 1, "hai đường ngang, một đường dọc");
+  const nut = (t) => { const c = giuaHinh(oCua(svg, t)); return H.gan(H.cham(svg), c, (v) => v.tam).tam; }, nga = (t) => { const c = giuaHinh(oCua(svg, t)), ds = ngang.map((y) => [doc1[0], y]).sort((a, b) => H.xa(a, c) - H.xa(b, c)); assert.ok(H.xa(ds[0], c) < 65 && H.xa(ds[1], c) > 2 * H.xa(ds[0], c) - 30, "mốc “" + t + "” ở sát một ngã tư"); return ds[0]; };
+  const [, X, a, Y, b] = /^Đi thẳng đến (.+), rẽ (trái|phải), tới (.+) thì rẽ (trái|phải)$/.exec(loi), quay = ([x, y], h) => (h === "trái" ? [y, -x] : [-y, x]), cung = (p, d, q) => { const v = tru(q, p); return Math.abs(v[0] * d[1] - v[1] * d[0]) < 1 && v[0] * d[0] + v[1] * d[1] > 1; }; // q ở phía trước, trên cùng đường thẳng
+  let p = nut(tu), q = nga(hoa(X)), d = [Math.sign(q[0] - p[0]), 0]; if (p[1] !== q[1]) return false; // chỗ rẽ đầu không nằm trên đường trước nhà
+  p = q; d = quay(d, a); q = nga(hoa(Y)); if (!cung(p, d, q)) return false; d = quay(d, b); return cung(q, d, nut(den));
+};
+// khu nhà văn hoá: từng ý của đề, xét bằng toạ độ các ô và chữ “Cổng”
+const xetKhu = (svg) => {
+  const bac = H.huongBac(svg), t = (c) => giuaHinh(oCua(svg, c)), nha = oCua(svg, "Nhà văn hoá"), cong = H.nhan(svg, "Cổng").tam, noi = { "Nhà văn hoá": t("Nhà văn hoá"), "Sân cầu lông": t("cầu lông"), "Nhà để xe": t("để xe"), "Bể bơi": t("Bể bơi") };
+  return { "Cổng ở phía nam của nhà văn hoá.": H.tenHuong(tru(cong, noi["Nhà văn hoá"]), bac) === "nam", "Sân cầu lông và nhà để xe ở hai bên nhà văn hoá.": noi["Sân cầu lông"][0] < +nha.x && noi["Nhà để xe"][0] > +nha.x + +nha.width && noi["Sân cầu lông"][1] === noi["Nhà để xe"][1],
+    "Đứng ở nhà để xe nhìn về hướng tây thì thấy nhà văn hoá.": H.tenHuong(tru(noi["Nhà văn hoá"], noi["Nhà để xe"]), bac) === "tây", "Bể bơi là nơi gần cổng nhất.": Object.entries(noi).sort((a, b) => H.xa(a[1], cong) - H.xa(b[1], cong))[0][0] === "Bể bơi" };
+};
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
@@ -86,6 +134,25 @@ const CHECKS = [
   { id: L.pool, has: "Mỗi ý sau về cách sống trong công xã thị tộc", right: (q) => q.o.map(theoBang(Y_THI_TOC, "Y_THI_TOC")) },
   { id: L.pool, has: "Có công cụ bằng kim loại rồi", right: (q) => q.o.map(theoBang(Y_KIM_LOAI, "Y_KIM_LOAI")) },
   { id: L.pool, has: "Nối mỗi hiện vật bằng kim loại", right: (q) => q.l.map(theoBang(HIEN_VAT, "HIEN_VAT")) },
+  // Lịch sử và Địa lí: câu thêm theo THEM (Phiên BS6-hk1-lsdl-b, Địa lí Bài 2–7)
+  { id: L.pool, has: "Mỗi ý sau về Trái Đất và hệ Mặt Trời", right: (q) => q.o.map(theoBang(Y_MAT_TROI, "Y_MAT_TROI")) },
+  { id: L.pool, has: "Nối điều cần tìm với bản đồ nên mở", right: (q) => q.l.map(theoBang(LOAI_BAN_DO, "LOAI_BAN_DO")) },
+  { id: L.pool, has: "đi bộ từ khách sạn ra bến thuyền", right: () => TIM_DUONG },
+  { id: L.pool, has: "Nhà máy luyện thép cần cả than và quặng sắt", right: (q) => { const m = docMo(doc(q.svg)), du = Object.keys(m).filter((k) => m[k].includes("Mỏ than") && m[k].includes("Mỏ sắt")); assert.ok(du.length === 1 && Object.keys(m).some((k) => m[k].join() === "Mỏ than") && Object.keys(m).some((k) => m[k].join() === "Mỏ sắt"), "một thành phố có cả hai mỏ, có thành phố chỉ có một loại"); assert.deepEqual(q.o.map((o) => o.slice(-1)).sort(), Object.keys(m).sort()); return "Thành phố " + du[0]; } },
+  { id: L.pool, has: "Mai đang xem một tấm bản đồ", right: (q) => q.o.map(theoBang(Y_XEM_BAN_DO, "Y_XEM_BAN_DO")) },
+  { id: L.pool, has: "Mũi tên có dấu “?” chỉ hướng nào", right: (q) => { const s = doc(q.svg); assert.equal(H.muiTen(s).length, 8, "tám mũi tên"); return hoa(H.tenHuong(H.vecto(H.muiGan(s, "?")), H.huongBac(s))); } },
+  { id: L.pool, has: "thước tỉ lệ của một bản đồ, mỗi đoạn dài 1 cm", right: (q) => { const km = docThuoc(doc(q.svg)); assert.ok(q.x.includes(`${km} km, tức ${km}00 000 cm`)); return `1 : ${km}00 000`; } }, // 1 km = 100 000 cm
+  { id: L.pool, has: "hướng bắc không quay lên trên như thường gặp", right: (q) => { const s = doc(q.svg), bac = H.huongBac(s); assert.notEqual(H.tenHuong(bac), "bắc", "mũi tên chỉ hướng bắc không quay lên trên"); return "Phía " + H.tenHuong(tru(H.diem(s, "B"), H.diem(s, "A")), bac); } },
+  { id: L.pool, has: "từ bến xe đến khu cắm trại", right: (q) => { const km = +/dài (\d+) km/.exec(q.q)[1], cm = +/dài (\d+) cm/.exec(q.q)[1]; assert.ok(q.x.includes(`${km / 10} 000 000 : ${cm} = 250 000`) || q.x.includes(`${(km * 100000) / 1e6} 000 000 : ${cm} = `), "lời giải tính đúng"); return (km * 100000) / cm; } },
+  { id: L.pool, has: "vẽ lược đồ trí nhớ đường từ nhà đến thư viện", right: () => VE_LUOC_DO },
+  { id: L.pool, has: "Lời chỉ đường nào từ nhà Hùng đến bể bơi", right: (q) => { const d = q.o.filter((o) => diThu(doc(q.svg), "Nhà Hùng", "Bể bơi", o)); assert.equal(d.length, 1, "đúng một lời chỉ đường dẫn tới bể bơi"); return d[0]; } },
+  { id: L.pool, has: "Mỗi lược đồ sau vẽ cả một khu", right: (q) => q.o.map(theoBang(LA_KHU_VUC, "LA_KHU_VUC")) },
+  { id: L.pool, has: "Nhìn lược đồ trí nhớ khu nhà văn hoá", right: (q) => q.o.map(theoBang(xetKhu(doc(q.svg)), "xetKhu")) },
+  { id: L.pool, has: "sẽ thấy đầu trục của Trái Đất nhô lên", right: () => false }, // tr. 118: trục tưởng tượng
+  { id: L.pool, has: "Đêm giao thừa Tết Dương lịch, đồng hồ ở Hà Nội", right: (q) => { const [a, b] = [...q.q.matchAll(/khu vực giờ số (\d+)/g)].map((m) => +m[1]), h = 0 - (a - b); assert.ok(q.q.includes("0 giờ ngày 1 tháng 1") && a === 7 && h < 0 && q.x.includes(`số ${a} và khu vực số ${b} hơn kém nhau ${a - b} giờ`) && q.x.includes(`24 − ${a - b} = ${24 + h}`)); return `${24 + h} giờ ngày 31 tháng 12`; } }, // lùi qua nửa đêm: ngày hôm trước
+  { id: L.pool, has: "thì hạ cánh xuống Hà Nội", right: (q) => { const [a, b] = [...q.q.matchAll(/khu vực giờ số (\d+)/g)].map((m) => +m[1]), di = +/lúc (\d+) giờ sáng/.exec(q.q)[1], bay = +/bay mất (\d+) giờ/.exec(q.q)[1], den = di + bay - (a - b); assert.ok(b === 7 && di + bay < 24 && den > 12 && q.q.includes("theo kiểu 24 giờ") && q.unit === "giờ" && q.x.includes(`${di} + ${bay} = ${di + bay}`) && q.x.includes(`${a} − ${b} = ${a - b}`) && q.x.includes(`${di + bay} − ${a - b} = ${den} (giờ), tức ${den - 12} giờ chiều`), "lời giải tính đúng"); return den; } },
+  { id: L.pool, has: "Một luồng gió thổi từ cực Nam về phía Xích đạo", right: (q) => { const s = doc(q.svg), thang = H.muiTen(s).filter((m) => m.dut)[0], cong = H.muiTen(s).filter((m) => m.cong); assert.ok(cong.length === 2 && H.nhan(s, "Xích đạo").y < H.nhan(s, "Cực Nam").y && H.tenHuong(H.vecto(thang)) === "bắc", "gió đi từ cực Nam lên Xích đạo là đi về hướng bắc");
+    const trai = cong.filter((m) => m.toi[0] < thang.tu[0]); assert.equal(trai.length, 1); const so = ["(1)", "(2)"].reduce((a, b) => (H.xa(H.nhan(s, b).tam, trai[0].toi) < H.xa(H.nhan(s, a).tam, trai[0].toi) ? b : a)); return `Mũi tên ${so}, về phía tây`; } }, // bán cầu Nam: lệch về bên trái; đang đi về bắc thì bên trái là tây
   // Tin học: đề 1 (giữ nguyên, chỉ thêm lv)
   { id: T.de1, has: "Mỗi bit chỉ nhận một trong hai giá trị: 0 hoặc", right: () => "1" },
   { id: T.de1, has: "1 GB = ___ MB", right: () => String(DON_VI.GB / DON_VI.MB) },
@@ -103,7 +170,12 @@ const DAP_AN = [
   ["Mỗi bầy người nguyên thuỷ thường có", /^Vài ba chục người$/], ["Rìu đá mài lưỡi, đồ gốm", /^Di chỉ văn hoá Bắc Sơn$/], ["chỉ hợp với tủ thứ hai", /^Chiếc nồi bằng đất nung$/], ["nhờ lao động, con người thay đổi", /đôi bàn tay khéo léo dần$/],
   ["Khai quật một ngôi mộ thời công xã thị tộc", /^Họ tin rằng người chết vẫn có cuộc sống khác$/], // tr. 20–23
   ["những cục đồng nóng chảy vón lại", /^Vì có vật liệu mới bền hơn/], ["Sắt được tìm ra muộn hơn đồng", /^Sắt cứng hơn/], ["người đàn ông dần trở thành người làm chủ", /^Họ gánh những việc nặng/], ["nhiều tập tục của thị tộc xưa vẫn được giữ lại", /làm thuỷ lợi, chống ngoại xâm$/],
-  ["rời vùng trung du xuống sống ven các con sông", /^Đất phù sa màu mỡ/], ["hình thành những khu dân cư đông đúc", /quốc gia cổ đầu tiên ra đời$/] // tr. 24–27
+  ["rời vùng trung du xuống sống ven các con sông", /^Đất phù sa màu mỡ/], ["hình thành những khu dân cư đông đúc", /quốc gia cổ đầu tiên ra đời$/], // tr. 24–27
+  // Địa lí (Phiên BS6-hk1-lsdl-b)
+  ["một vệt sáng mờ vắt ngang bầu trời", /^Ngân Hà$/], ["không bay mất vào Vũ Trụ", /^Vì Trái Đất hút chúng/], ["nhà triết học Hy Lạp nào", /^A-ri-xtốt$/], // tr. 116–117
+  ["chấm tròn ở thành phố M", /^M đông người hơn N$/], ["xếp các màu chỉ độ cao lên trên cùng", /^Vì địa hình là nội dung chính/], ["vùng biển P tô xanh đậm", /^P sâu hơn Q$/], ["Hà Nội chỉ là một ngôi sao nhỏ", /^Mức thu nhỏ của hai tờ/], // tr. 108–109
+  ["Thứ nào nên dùng làm mốc", /^Cây đa/], ["lược đồ trí nhớ KHÔNG giúp được", /chưa từng đến$/], ["lược đồ trí nhớ khu vườn trường", /^Trong vườn có gì/], ["Tú vẽ quán chè đầu ngõ to nhất", /thân thuộc nhất$/], // tr. 113–114
+  ["luôn hợp với mặt phẳng quỹ đạo một góc", /^66°33′$/], ["lấy làm giờ Quốc tế", /^Khu vực số 0$/] // tr. 118–119
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu riêng + hai đề, mỗi câu ghi src)
@@ -145,10 +217,15 @@ const theoDapAn = (q, re) => assert.deepEqual(q.o.filter((o) => re.test(o)), [q.
 DAP_AN.forEach(([has, re]) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu thêm, có ${m.length}`);
   assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu trắc nghiệm chưa có ở CHECKS: " + has); theoDapAn(m[0], re); checked.add(m[0]); });
 assert.deepEqual(them.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu thêm nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+them.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
 // câu đúng/sai: lời giải nói từng ý đúng hay sai; câu nối: có một ô thừa, các ô khác nhau
 them.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”: ${q.q.slice(0, 40)}`)));
 them.filter((q) => q.type === "match").forEach((q) => assert.ok(q.r.length === q.l.length + 1 && new Set(q.r).size === q.r.length, "câu nối có một ô thừa: " + q.q.slice(0, 40)));
-// cài lỗi vào từng câu thêm: đổi lựa chọn đúng, đảo từng ý, đổi chỗ hai ô nối, hai ô sắp xếp, đổi đáp số thì phép kiểm ở trên phải báo
+// hình sửa hỏng ở từng câu có hình: đổi chỗ kí hiệu, xoay mũi tên, đổi số trên thước, dời nơi đến, đổi chỗ hai ô thì đáp án tính lại phải khác
+const HONG = [["Nhà máy luyện thép cần cả than", (s) => s.replace('x="35" y="131"', 'x="243" y="141"')], ["Mũi tên có dấu “?”", (s) => s.replace('x="102" y="168"', 'x="218" y="168"')], ["thước tỉ lệ của một bản đồ", (s) => s.replace(">4<", ">2<").replace(">8<", ">4<").replace(">12<", ">6<").replace(">16 km<", ">8 km<")],
+  ["hướng bắc không quay lên trên", (s) => s.replace('points="48,32 62,25 62,39"', 'points="90,32 76,39 76,25"').replace('x1="90" y1="32" x2="58" y2="32"', 'x1="48" y1="32" x2="80" y2="32"').replace('x="42" y="37"', 'x="124" y="37"')], ["Lời chỉ đường nào từ nhà Hùng", (s) => s.replace('cx="272" cy="84"', 'cx="40" cy="84"').replace('x="241" y="98"', 'x="9" y="98"').replace('x="272" y="115"', 'x="40" y="115"')],
+  ["Nhìn lược đồ trí nhớ khu nhà văn hoá", (s) => s.replace('x="96" y="26" width="128" height="44"', 'x="96" y="172" width="128" height="30"').replace('x="160" y="53"', 'x="160" y="192"')], ["Một luồng gió thổi từ cực Nam", (s) => s.replace(">(1)<", ">(0)<").replace(">(2)<", ">(1)<").replace(">(0)<", ">(2)<")]];
+// cài lỗi vào từng câu thêm: đổi lựa chọn đúng, đảo từng ý, đổi chỗ hai ô nối, hai ô sắp xếp, đổi đáp số, sửa hình thì phép kiểm ở trên phải báo
 let caiLoi = 0;
 them.forEach((q) => {
   const c = CHECKS.find((k) => q.q.includes(k.has)), d = DAP_AN.find(([k]) => q.q.includes(k));
@@ -159,7 +236,9 @@ them.forEach((q) => {
   if (q.type === "tf4") q.a.forEach((_, i) => bao({ a: q.a.map((v, k) => (k === i ? !v : v)) }, "đảo ý " + "abcd"[i]));
   if (q.type === "match") q.l.forEach((_, i) => bao({ r: doi(q.r, i, i + 1) }, "đổi ô nối"));
   if (q.type === "order") q.o.slice(1).forEach((_, i) => bao({ o: doi(q.o, i, i + 1) }, "đổi ô sắp xếp"));
+  if (q.type === "tf") bao({ a: !q.a }, "đảo câu đúng/sai");
   if (q.type === "num") [q.ans + 1, q.ans * 10].forEach((v) => bao({ ans: v }, "đổi đáp số"));
+  if (q.svg) { const h = HONG.filter(([k]) => q.q.includes(k)); assert.equal(h.length, 1, "câu có hình cần một cách sửa hỏng ở HONG: " + q.q.slice(0, 60)); const s = h[0][1](q.svg); assert.notEqual(s, q.svg, "HONG không đổi được hình: " + h[0][0]); bao({ svg: s }, "sửa hình"); }
 });
 
 /* ---------- mức độ và ma trận ---------- */
@@ -224,7 +303,7 @@ const sum = (a) => a.reduce((s, v) => s + v, 0), dem = (qs, t, lv) => qs.filter(
    hai bước liền nhau. Đáp án bằng chữ có ở câu kia thì in ra với DO_LO=1 để xem tay, danh sách đã xem ghi ở DA_XEM. */
 const tu = (s) => String(s).normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean); // các chữ, giữ dấu
 const coCum = (t, c) => (" " + tu(t).join(" ") + " ").includes(" " + tu(c).join(" ") + " "); // các chữ của c đứng liền nhau trong t
-const truong = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).map(String);
+const truong = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], q.svg ? [H.chu(q.svg).map((c) => c.t).join(" | ")] : []).map(String);
 const soKQ = (s) => [...String(s).matchAll(/(?:=|(?:^|[\s(])(?:là|bằng|được))\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)(?![\d,])/gu)].map((m) => num(m[1]));
 const ten = new Map(); CO_THEM.forEach((s) => [s.de1, s.de2, s.pool].forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("6-gk1-", "-") + "#" + (i + 1)))));
 const TU_THUONG = new Set(["ta"]); // đáp án câu điền “Dân ta phải biết sử ta” là một tiếng thường gặp ở mọi câu
@@ -243,7 +322,8 @@ const doLo = (qs, xet, tenCau = (q) => ten.get(q)) => {
 const laThem = new Set(them), loAll = [], chuAll = [];
 CO_THEM.forEach((s) => { const r = doLo(KHO[s.pool], (q) => laThem.has(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
-const DA_XEM = [];
+// đã xem: “phía nam” ở ý “Cổng ở phía nam của nhà văn hoá” và ở lời giải “Phía nam Xích đạo là vĩ độ Nam” là vị trí khác, không nói hướng đi từ A đến B ở lược đồ có mũi tên bắc quay sang trái
+const DA_XEM = ["lsdl-ngau-nhien#50 → lsdl-ngau-nhien#41: Phía nam", "lsdl-de2#16 → lsdl-ngau-nhien#41: Phía nam"];
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 1,5”, cả hai vế một cặp nối, hai loại đèn liền nhau, lựa chọn đúng

@@ -559,10 +559,11 @@ MON.forEach((m) => {
    Cặp hai âm tiết liền nhau (Rút ra N25; như tests/sinhhoc-ktpl10-gk2.js): đề bài cùng các lựa chọn có từ 4 cặp chung với một câu của
    12-lichsu.js, 12-diali.js (dân số, đô thị hoá, các ngành kinh tế của Việt Nam), 6-lsdl.js (Văn Lang – Âu Lạc, Chăm-pa, Phù Nam, dân số thế
    giới, lớp vỏ địa lí), 9-lsdl.js (dân cư, nông nghiệp Việt Nam) và số cặp chung từ một nửa số cặp của câu ít cặp hơn thì báo. Không tính cặp
-   có số hay chữ đơn, cặp của nhãn chủ đề, cụm chung của đề (CUM) và cặp có ở từ 3% số câu của các file đem so. */
+   có số hay chữ đơn, cặp của nhãn chủ đề, cụm chung của đề (CUM) và cặp có ở từ 3% số câu của các file đem so (“quốc gia” ở sát mức 3%, tuỳ số câu
+   của các file, nên ghi hẳn vào CUM; Phiên BS6-hk1-lsdl-b). */
 {
   const CUM = ["mỗi ý sau đúng hay sai", "ý nào đúng, ý nào sai", "nhận xét nào sau đây đúng", "số liệu tự đặt", "theo trình tự thời gian", "sự kiện sớm nhất đứng đầu",
-    "sau đây", "bao nhiêu", "đông nam á", "văn lang – âu lạc", "chăm-pa", "phù nam", "cho biểu đồ về", "gia tăng dân số", "tỉ suất tăng tự nhiên",
+    "sau đây", "bao nhiêu", "đông nam á", "văn lang – âu lạc", "chăm-pa", "phù nam", "cho biểu đồ về", "gia tăng dân số", "quốc gia", "tỉ suất tăng tự nhiên",
     "tỉ suất", "tỉ lệ dân thành thị", "gdp bình quân đầu người", "nông nghiệp, lâm nghiệp và thuỷ sản", "công nghiệp và xây dựng", "sản lượng thuỷ sản",
     "khai thác và nuôi trồng", "sản lượng nuôi trồng", "sản lượng khai thác", "tỉ trọng", "cây công nghiệp"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
