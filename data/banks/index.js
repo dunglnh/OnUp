@@ -283,12 +283,12 @@ window.ONTAP_SEED_BANKS = [
       "Đo chiều dài, khối lượng, thời gian": [1, 1, 1], "Đo nhiệt độ": [1, 0, 1], "Chất và sự chuyển thể": [1, 1, 1],
       "Oxygen và không khí": [1, 1, 0], "Vật liệu, nhiên liệu, lương thực – thực phẩm": [1, 1, 0], "Hỗn hợp và tách chất": [1, 1, 1],
       "Tế bào": [1, 1, 1], "Từ tế bào đến cơ thể": [0, 1, 0] } } },
-  /* Ngân hàng Lịch sử và Địa lí 6 cuối kì I (Phiên N6): kho câu = 42 câu riêng trong file (10 câu Địa lí Bài 10–15 của Phiên N6, 32 câu
-     Lịch sử Bài 4–10 của Phiên BS6-hk1-lsdl-a) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Phạm vi: Lịch sử Bài 1–10 như đề 1; Địa lí Bài 1–15 (đề 1 chỉ có Bài 1–9; Bài 10–15 ở Đề 2 và câu riêng,
+  /* Ngân hàng Lịch sử và Địa lí 6 cuối kì I (Phiên N6): kho câu = 96 câu riêng trong file (10 câu Địa lí Bài 10–15 của Phiên N6, 32 câu
+     Lịch sử Bài 4–10 của Phiên BS6-hk1-lsdl-a, 54 câu Địa lí Bài 2–4, 8, 10–15 của Phiên BS6-hk1-lsdl-b) + 50 câu của 2 đề cố định ở trên, câu nào cũng có mức độ. Phạm vi: Lịch sử Bài 1–10 như đề 1; Địa lí Bài 1–15 (đề 1 chỉ có Bài 1–9; Bài 10–15 ở Đề 2 và câu riêng,
      6 chủ đề mới theo tên bài rút gọn). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6
      (Công văn 7991): 12 câu Lịch sử (mỗi bài 1–2 câu), 13 câu Địa lí (Bài 1–9 6 câu, Bài 10–15 7 câu); đề 2 chia đúng theo ma
      trận, 10 câu riêng đầu thêm vào các ô của 6 chủ đề mới, nên ô nào cũng đủ câu, ô của chủ đề mới có ít nhất gấp đôi số câu ô đó
-     rút; 32 câu sau để mỗi chủ đề Lịch sử có 10 câu cho đề “Ôn chủ đề”. */
+     rút; các câu sau để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề”. */
   { id: "lsdl6-ck1-ngau-nhien", title: "Lịch sử và Địa lí 6 · Cuối kì I · Đề ngẫu nhiên", grade: 6, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "6-lsdl.js",
     pool: { from: ["lsdl6-ck1-de1", "lsdl6-ck1-de2"], matrix: {
       "Tư liệu lịch sử": [1, 1, 0], "Thời gian trong lịch sử": [0, 1, 1], "Thời kì nguyên thủy": [1, 1, 0], "Ai Cập và Lưỡng Hà cổ đại": [1, 1, 0],
@@ -375,8 +375,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta6-gk1-de1", "ta6-gk1-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 1 · My New School": [2, 2, 2], "Unit 2 · My House": [3, 1, 2], "Unit 3 · My Friends": [2, 2, 2],
       "Reading": [1, 2, 1] } } },
-  /* Ngân hàng Lịch sử và Địa lí 6 giữa kì I (Phiên N25b): kho câu = 50 câu của 2 đề cố định ở trên và 26 câu riêng (Lịch sử Bài 1, 4, 5,
-     6; Phiên BS6-hk1-lsdl-a), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991):
+  /* Ngân hàng Lịch sử và Địa lí 6 giữa kì I (Phiên N25b): kho câu = 50 câu của 2 đề cố định ở trên và 56 câu riêng (26 câu Lịch sử Bài 1,
+     4, 5, 6 của Phiên BS6-hk1-lsdl-a, 30 câu Địa lí Bài 2–7 của Phiên BS6-hk1-lsdl-b), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu (40% – 32% – 28%), theo khung đề định kì lớp 6 (Công văn 7991):
      12 chủ đề với số câu như đề 1 (Lịch sử Bài 1–6: 13 câu; Địa lí Bài 1–6: 12 câu); đề 1 có 14 – 8 – 3 nên Đề 2 chia đúng ma trận
      và bù các ô Vận dụng, nên ô nào cũng đủ câu. */
   { id: "lsdl6-gk1-ngau-nhien", title: "Lịch sử và Địa lí 6 · Giữa kì I · Đề ngẫu nhiên", grade: 6, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "6-lsdl.js",
@@ -4004,13 +4004,13 @@ window.ONTAP_SEED_TOPICS = {
   "6-lsdl.js": [
     ["Tư liệu lịch sử", 10, "gk1 ck1"], ["Thời gian trong lịch sử", 11, "gk1 ck1"], ["Thời kì nguyên thủy", 10, "ck1"],
     ["Ai Cập và Lưỡng Hà cổ đại", 10, "ck1"], ["Ấn Độ cổ đại", 10, "ck1"], ["Trung Quốc cổ đại", 10, "ck1"],
-    ["Hy Lạp và La Mã cổ đại", 10, "ck1"], ["Kinh tuyến, vĩ tuyến, tọa độ địa lí", 11, "gk1 ck1"], ["Bản đồ", 3, "ck1"],
-    ["Trái Đất trong hệ Mặt Trời", 6, "gk1 ck1"], ["Chuyển động của Trái Đất", 6, "ck1"], ["Cấu tạo của Trái Đất", 3, "ck1"],
-    ["Nội sinh và ngoại sinh", 2, "ck1"], ["Núi lửa và động đất", 2, "ck1"], ["Địa hình và khoáng sản", 5, "ck1"],
-    ["Lược đồ địa hình, lát cắt", 2, "ck1"], ["Lớp vỏ khí, khí áp và gió", 3, "ck1"], ["Lịch sử và cuộc sống", 10, "gk1"],
+    ["Hy Lạp và La Mã cổ đại", 10, "ck1"], ["Kinh tuyến, vĩ tuyến, tọa độ địa lí", 11, "gk1 ck1"], ["Bản đồ", 10, "ck1"],
+    ["Trái Đất trong hệ Mặt Trời", 10, "gk1 ck1"], ["Chuyển động của Trái Đất", 10, "ck1"], ["Cấu tạo của Trái Đất", 10, "ck1"],
+    ["Nội sinh và ngoại sinh", 10, "ck1"], ["Núi lửa và động đất", 10, "ck1"], ["Địa hình và khoáng sản", 10, "ck1"],
+    ["Lược đồ địa hình, lát cắt", 10, "ck1"], ["Lớp vỏ khí, khí áp và gió", 10, "ck1"], ["Lịch sử và cuộc sống", 10, "gk1"],
     ["Nguồn gốc loài người", 10, "gk1"], ["Xã hội nguyên thủy", 10, "gk1"], ["Chuyển biến của xã hội nguyên thủy", 10, "gk1"],
-    ["Kí hiệu và chú giải bản đồ", 2, "gk1"], ["Phương hướng và tỉ lệ bản đồ", 6, "gk1"], ["Lược đồ trí nhớ", 2, "gk1"],
-    ["Chuyển động tự quay của Trái Đất", 4, "gk1"], ["Các quốc gia sơ kì ở Đông Nam Á", 10, "gk2"],
+    ["Kí hiệu và chú giải bản đồ", 10, "gk1"], ["Phương hướng và tỉ lệ bản đồ", 10, "gk1"], ["Lược đồ trí nhớ", 10, "gk1"],
+    ["Chuyển động tự quay của Trái Đất", 10, "gk1"], ["Các quốc gia sơ kì ở Đông Nam Á", 10, "gk2"],
     ["Các vương quốc phong kiến ở Đông Nam Á", 10, "gk2"], ["Giao lưu văn hóa ở Đông Nam Á", 10, "gk2"],
     ["Nhà nước Văn Lang, Âu Lạc", 10, "gk2"], ["Thời Bắc thuộc", 10, "gk2"], ["Nhiệt độ không khí, mây và mưa", 10, "gk2"],
     ["Thời tiết, khí hậu và biến đổi khí hậu", 10, "gk2"], ["Biểu đồ nhiệt độ, lượng mưa", 10, "gk2"],
