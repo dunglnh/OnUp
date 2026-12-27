@@ -169,9 +169,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         l: ["Làm bài trắc nghiệm tính cách, xin nhận xét của bố mẹ, thầy cô", "Trò chuyện với cô thợ điện lạnh về một ngày làm việc của cô", "Xem thông tin tuyển sinh của các trường nghề"],
         r: ["Mình là người thế nào?", "Nghề đó đòi hỏi những gì?", "Có thể học nghề ở đâu?", "Nghề đó ra đời từ bao giờ?"],
         x: "Bài trắc nghiệm và lời nhận xét của người thân giúp hiểu chính mình. Người đang làm nghề kể được công việc, yêu cầu của nghề. Thông tin tuyển sinh cho biết nơi đào tạo, thời gian học.", lv: 2 },
-      { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "Ở mục cá tính, Khải tự ghi: “nóng vội, làm cho xong, gặp việc khó là bỏ”. So với yêu cầu của các nghề kĩ thuật, Khải nên đánh dấu vào cột “Khớp” hay cột “Không khớp”?",
-        o: ["“Không khớp”, vì nghề cần sự kiên trì, thận trọng", "“Khớp”, vì nghề cần người làm thật nhanh", "“Không khớp”, vì nghề chỉ cần người khoẻ mạnh", "Không đánh dấu, vì cá tính không liên quan tới nghề"],
-        x: "Nhóm nghề này cần người kiên trì, chịu khó, thận trọng. Những nét Khải ghi trái với yêu cầu đó. Đánh dấu đúng sự thật giúp Khải biết mình cần rèn thêm điều gì.", lv: 2 },
+      { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "Ở mục cá tính của bảng đánh giá, Khải tự ghi: “nóng vội, làm cho xong, gặp việc khó là bỏ”. Cá tính này có khớp với yêu cầu của các nghề kĩ thuật không?",
+        o: ["Không, vì nghề cần sự kiên trì, thận trọng", "Có, vì nghề cần người làm thật nhanh", "Không, vì nghề chỉ cần người có sức khoẻ tốt", "Có, vì cá tính nào cũng hợp với nghề"],
+        x: "Nhóm nghề này cần người kiên trì, chịu khó, thận trọng. Những nét Khải ghi trái với yêu cầu đó. Ghi đúng sự thật giúp Khải biết mình cần rèn thêm điều gì.", lv: 2 },
       { topic: "Tự đánh giá mức độ phù hợp với nghề", type: "mc", q: "So mình với nghề lắp đặt điện, Hiệp thấy bốn điều chưa khớp dưới đây. Điều nào Hiệp có thể tự thay đổi bằng cách rèn luyện ngay từ bây giờ?",
         o: ["Hiệp chưa quen dùng đồng hồ đo điện", "Nghề này hay phải trực cả ngày lễ, Tết", "Nhà Hiệp chưa lo đủ học phí của trường nghề", "Các công ty tuyển thợ đều ở xa nhà Hiệp"],
         x: "Dùng đồng hồ đo điện là kĩ năng của bản thân, tập nhiều sẽ quen. Lịch trực, tiền học phí, nơi tuyển thợ không do Hiệp quyết định; Hiệp cần tính đến khi chọn nghề, chọn trường.", lv: 3 }

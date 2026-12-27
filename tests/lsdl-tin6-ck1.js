@@ -9,8 +9,8 @@
 // sát nhau hơn). Tin học: đổi đơn vị dung lượng (1 KB = 1 024 byte…), so sánh dung lượng. Công nghệ: tiền đi chợ, lượng thịt.
 // Câu trả lời bằng số và câu điền có đáp án là số nào trong bốn kho cũng phải có kiểm tra ở đây.
 // Câu thêm theo THEM nào cũng phải có kiểm tra đáp án: đọc lại bảng trong hình (trang web dự báo thời tiết, bảng bốn thực đơn) rồi lọc
-// theo điều kiện của đề; đếm câu có đúng cụm từ trong ngoặc kép; thử từng cách gõ từ khoá có dấu trừ, từng cách sửa địa chỉ thư;
-// so tên miền của địa chỉ trang web; năng lượng, lượng gạo, lượng muối tính từ số ghi trong đề; câu nối, sắp xếp, đúng/sai so với bảng
+// theo điều kiện của đề; đếm câu có đúng cụm từ trong ngoặc kép; thử từng cách gõ từ khoá có dấu trừ; so tên miền của
+// địa chỉ trang web; năng lượng, lượng gạo, lượng muối tính từ số ghi trong đề; câu nối, sắp xếp, đúng/sai so với bảng
 // viết theo sách; câu trắc nghiệm còn lại so với bảng DAP_AN (đoạn chữ của đề → chữ của đáp án đúng). Cài lỗi vào đề, hình, đáp án để
 // tự thử. Các câu này còn được dò lộ đáp án với mọi câu của kho (đáp án bằng chữ in ra với DO_LO=1, đã xem ghi ở DA_XEM), so chữ với
 // sách ở ../OnUp-Book nếu có và với mọi kho khác (không chuỗi 8 từ nào trùng).
@@ -135,24 +135,22 @@ const docBang = (svg) => {
 
 /* ---------- bảng viết theo sách cho câu nối, sắp xếp, đúng/sai của câu thêm ---------- */
 // Tin học 6, tr. 24–27: các nút của trình duyệt; mỗi trang web một địa chỉ, WWW là một dịch vụ trên Internet, một máy cài được nhiều trình duyệt
-const NUT_TRINH_DUYET = { "Mũi tên chỉ sang trái": "Trở lại trang đã xem trước trang này", "Mũi tên chỉ sang phải": "Đi tới trang đã xem sau trang này", "Ngôi sao": "Lưu địa chỉ của trang đang xem" };
+const NUT_TRINH_DUYET = { "Đang ở trang thứ hai, muốn xem lại trang thứ nhất": "Mũi tên chỉ sang trái", "Vừa lùi về trang thứ nhất, muốn sang lại trang thứ hai": "Mũi tên chỉ sang phải",
+  "Muốn tuần sau mở lại trang này mà không phải nhớ địa chỉ": "Ngôi sao" };
 const Y_TRANG_WEB = { "Mỗi trang web có một địa chỉ riêng trên Internet.": true, "Internet và World Wide Web là hai tên gọi của cùng một thứ.": false,
   "Muốn dùng trình duyệt khác thì phải gỡ trình duyệt đang có.": false, "Cách dùng các trình duyệt khá giống nhau.": true };
 // Tin học 6, tr. 28–31: kết quả là danh sách liên kết kèm tóm tắt; mục Hình ảnh, Video, Tin tức để lọc; trang xếp đầu chưa chắc đúng
-const MUC_LOC = { "Học gấp con hạc giấy theo từng động tác": "Video", "Có mẫu cánh hoa sen để nhìn và tô màu": "Hình ảnh", "Biết trận bóng tối qua đội nào thắng": "Tin tức" };
+const MUC_LOC = { "Học nhảy sạp theo từng động tác": "Video", "Có mẫu cánh hoa sen để nhìn và tô màu": "Hình ảnh", "Biết trận bóng tối qua đội nào thắng": "Tin tức" };
 const Y_TIM_KIEM = { "Máy tìm kiếm đưa ra các liên kết, muốn đọc cả bài thì phải mở trang.": true, "Trang được xếp đầu danh sách vì ghi đúng năm xây chùa.": false,
-  "Không nên lấy năm xây chùa khi mới đọc một trang.": true, "Đọc dòng tóm tắt dưới mỗi liên kết giúp đoán trang nào nên mở.": true };
+  "Hai trang ghi hai năm khác nhau thì nên tìm đọc thêm trang khác.": true, "Đọc dòng tóm tắt dưới mỗi liên kết giúp đoán trang nào nên mở.": true };
 // Tin học 6, tr. 33: ưu điểm, nhược điểm của thư điện tử
-const UU_NHUOC = { "Thư từ Cà Mau tới Hà Nội chỉ sau vài giây": "Gửi và nhận rất nhanh", "Sáng nào cũng có cả chục quảng cáo không ai cần": "Gây phiền vì có thư rác", "Mở xong tệp đính kèm lạ, dữ liệu bị hỏng hết": "Có thể mang theo virus" };
+const UU_NHUOC = { "Thư từ Cà Mau tới Hà Nội chỉ sau vài giây": "Gửi và nhận rất nhanh", "Sáng nào cũng có cả chục quảng cáo không ai cần": "Gây phiền vì có thư rác", "Nháy vào liên kết trong thư lạ, dữ liệu trong máy hỏng hết": "Có thể mang theo virus" };
 // Công nghệ 6, tr. 35: chọn món, dự tính lượng, tính tổng năng lượng rồi so với nhu cầu, điều chỉnh, hoàn thiện thực đơn
 const LAP_THUC_DON = ["Chọn các món: cơm, cá sốt cà chua, canh bí, dưa hấu", "Dự tính mỗi món cần bao nhiêu gam", "Cộng năng lượng của các món, thấy nhiều hơn mức cả nhà cần", "Bớt lượng cơm và cá cho vừa mức cần", "Chép lại thực đơn đã chỉnh ra giấy"];
 const theoBang = (B, ten) => (x) => { assert.ok(x in B, `bảng ${ten} có “${x}”`); return B[x]; };
 // máy tìm kiếm (điều đề ghi): chữ có dấu trừ sát trước thì bỏ trang có chữ đó; cụm trong ngoặc kép phải có đủ, liền nhau; chữ khác thì trang phải có
 const hien = (tuKhoa, trang) => { const m = /^“([^”]+)”$/.exec(tuKhoa); if (m) return coCum(trang, m[1]);
   return tuKhoa.split(/\s+/).every((t) => (/^-/.test(t) ? !coCum(trang, t.slice(1)) : coCum(trang, t))); };
-const diaChiThu = (s) => /^[a-z0-9.]+@[a-z0-9]+(\.[a-z]+)+$/i.test(s); // đúng một dấu @, sau đó là tên máy chủ
-const SUA_DIA_CHI = { "Đổi dấu chấm sau “doibong6c” thành @": (a) => a.replace("doibong6c.", "doibong6c@"), "Thêm “www.” vào trước “doibong6c”": (a) => "www." + a,
-  "Bỏ hết các dấu chấm trong địa chỉ": (a) => a.replace(/\./g, ""), "Viết hoa tất cả các chữ trong địa chỉ": (a) => a.toUpperCase() };
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
@@ -186,7 +184,7 @@ const CHECKS = [
   { id: C.de2, has: "Mẹ đưa An 100 000 đồng đi chợ", right: () => 100000 - (0.2 * 250000 + 2 * 6000 + 1 * 20000) },
   { id: C.de2, has: "nấu món thịt kho cho 6 người", right: () => 0.15 * 6 },
   // Tin học: câu thêm theo THEM
-  { id: T.pool, has: "Nối mỗi nút của trình duyệt web", right: (q) => q.l.map(theoBang(NUT_TRINH_DUYET, "NUT_TRINH_DUYET")) },
+  { id: T.pool, has: "với nút cần nháy trên trình duyệt", right: (q) => q.l.map(theoBang(NUT_TRINH_DUYET, "NUT_TRINH_DUYET")) },
   { id: T.pool, has: "Mỗi ý sau về trang web và trình duyệt", right: (q) => q.o.map(theoBang(Y_TRANG_WEB, "Y_TRANG_WEB")) },
   { id: T.pool, has: "Trang nào KHÔNG thuộc website của nhà hát", right: (q) => { const nha = /có địa chỉ ([a-z.]+)\. /.exec(q.q)[1], khac = q.o.filter((o) => o.split("/")[0] !== nha);
     assert.ok(khac.length === 1 && khac[0].includes(nha.split(".")[0]), "đúng một trang ở website khác, phía sau vẫn có tên của nhà hát"); return khac[0]; } },
@@ -201,8 +199,6 @@ const CHECKS = [
   { id: T.pool, has: "Gõ dấu trừ sát trước một chữ", right: (q) => { const can = "Cách vẽ một quả táo chín đỏ", bo = "Mâm cúng Táo quân có quả bưởi, quả cam", duoc = q.o.filter((o) => hien(o, can) && !hien(o, bo));
     assert.equal(duoc.length, 1, "chỉ một cách gõ giữ trang về quả táo và bỏ trang về Táo quân"); return duoc[0]; } },
   { id: T.pool, has: "ưu điểm hoặc nhược điểm của thư điện tử", right: (q) => q.l.map(theoBang(UU_NHUOC, "UU_NHUOC")) },
-  { id: T.pool, has: "máy báo địa chỉ không hợp lệ", right: (q) => { const a = /địa chỉ “([^”]+)”/.exec(q.q)[1]; assert.ok(!diaChiThu(a), "địa chỉ trong đề sai");
-    const duoc = q.o.filter((o) => diaChiThu(theoBang(SUA_DIA_CHI, "SUA_DIA_CHI")(o)(a))); assert.equal(duoc.length, 1, "chỉ một cách sửa ra địa chỉ đúng dạng"); assert.ok(q.x.includes("địa chỉ đúng là " + SUA_DIA_CHI[duoc[0]](a))); return duoc[0]; } },
   // Công nghệ: câu thêm theo THEM
   { id: C.pool, has: "lên thực đơn bữa tối cho cả nhà", right: () => LAP_THUC_DON },
   { id: C.pool, has: "Coi mỗi bữa chính cho 1/3 năng lượng", right: (q) => { const so = [...q.q.matchAll(/cần (\d \d{3}) kcal/g)].map((m) => val(m[1])), tong = so.reduce((a, v) => a + v, 0); assert.ok(so.length === 3 && q.unit === "kcal");
@@ -218,9 +214,9 @@ const CHECKS = [
 ];
 // câu trắc nghiệm còn lại của câu thêm: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
-  ["trang sách in trên giấy không có được", /^Âm thanh, video$/], ["chọn “Sao chép địa chỉ hình ảnh” rồi dán vào bài", /^Chọn “Sao chép hình ảnh”/], // Tin học 6, tr. 24, 31
-  ["gõ “vườn thú mở cửa Tết”", /^Thêm “2027” vào từ khoá/], ["gửi nguyên bức thư đó cho Tú", /^Chuyển tiếp$/], // tr. 28–30, 34–35
-  ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Vì sao thực đơn nhà Phúc cần nhiều năng lượng hơn", /^Mỗi độ tuổi cần một mức năng lượng khác nhau$/] // Công nghệ 6, tr. 21–23, 35
+  ["giống một mạng nhện ở điểm nào", /^Trang này có đường nối sang trang kia$/], ["chọn “Sao chép địa chỉ hình ảnh” rồi dán vào bài", /^Chọn “Sao chép hình ảnh”/], // Tin học 6, tr. 23, 31
+  ["gõ “vườn thú mở cửa Tết”", /^Thêm “2027” vào từ khoá/], ["gửi nguyên bức thư đó cho Tú", /^Chuyển tiếp$/], ["Linh nên đặt tiêu đề thư thế nào", /^Xin nghỉ buổi tập/], // tr. 28–30, 33–35
+  ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Thực đơn của nhà nào cần nhiều năng lượng hơn", /^Nhà Phúc, vì con đã lớn cần nhiều hơn trẻ nhỏ$/] // Công nghệ 6, tr. 21–23, 35
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu riêng + hai đề, mỗi câu ghi src)
@@ -236,7 +232,7 @@ const kho = Object.values(KHO).flat();
 const soThem = (s) => Object.values(THEM[s.pool] || {}).reduce((a, v) => a + v, 0);
 assert.equal(KHO[L.pool].length, 60 + soThem(L), "kho Lịch sử và Địa lí 60 câu (10 câu riêng) và câu thêm theo THEM");
 [G, T, C].forEach((s) => assert.equal(KHO[s.pool].length, 50 + soThem(s), s.pool + ": 50 câu của hai đề và câu thêm theo THEM"));
-const them = [T, C].flatMap((s) => KHO[s.pool].filter((q) => q.src === s.pool)); // câu thêm theo THEM
+const CO_THEM = [L, G, T, C].filter((s) => THEM[s.pool]), them = CO_THEM.flatMap((s) => KHO[s.pool].filter((q) => q.src === s.pool).slice(-soThem(s))); // câu thêm theo THEM: viết sau câu riêng cũ
 const dapAn = (q) => (q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0]);
 let n = 0;
 const checked = new Set();
@@ -325,7 +321,7 @@ const doLo = (qs, xet, tenCau = (q) => ten.get(q)) => {
   return { lo, chuLo };
 };
 const laThem = new Set(them), loAll = [], chuAll = [];
-[T, C].forEach((s) => { const r = doLo(KHO[s.pool], (q) => laThem.has(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
+CO_THEM.forEach((s) => { const r = doLo(KHO[s.pool], (q) => laThem.has(q)); loAll.push(...r.lo); chuAll.push(...r.chuLo); });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
 // đã xem: “chuyển tiếp” ở hai câu của Đề 2 nói về tin nhắn (nguồn không rõ, tin nhắn lừa đảo), không nói chức năng của thư điện tử;
 // “thông tin” ở lời giải câu ngôi chùa cổ là từ thường, không phân biệt thông tin với dữ liệu
@@ -337,7 +333,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 {
   const tim = (has) => { const m = them.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, has); return m[0]; }, doi = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; };
   const thu = (has, sua) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, sua(q)); assert.throws(() => assert.deepEqual(dapAn(m), c.right(m)), undefined, "tự thử không báo: " + has); };
-  thu("Nối mỗi nút của trình duyệt web", (q) => ({ r: doi(q.r, 0, 1) }));
+  thu("với nút cần nháy trên trình duyệt", (q) => ({ r: doi(q.r, 0, 1) }));
   thu("Mỗi ý sau về trang web và trình duyệt", (q) => ({ a: q.a.map((a) => !a) }));
   thu("Trang nào KHÔNG thuộc website của nhà hát", (q) => ({ o: doi(q.o, 0, 2) }));
   thu("chọn một ngày đi cắm trại", (q) => ({ svg: q.svg.replace(">28 – 37<", ">28 – 32<") })); // hai ngày cùng đạt
@@ -347,7 +343,6 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   thu("năm xây ngôi chùa cổ", (q) => ({ a: [true, true, true, true] }));
   thu("Gõ dấu trừ sát trước một chữ", (q) => ({ o: doi(q.o, 0, 2) }));
   thu("ưu điểm hoặc nhược điểm của thư điện tử", (q) => ({ r: doi(q.r, 0, 3) }));
-  thu("máy báo địa chỉ không hợp lệ", (q) => ({ o: doi(q.o, 0, 1) }));
   thu("lên thực đơn bữa tối cho cả nhà", (q) => ({ o: doi(q.o, 2, 3) }));
   thu("Coi mỗi bữa chính cho 1/3 năng lượng", () => ({ ans: 6558 })); // quên chia 3
   thu("đang thừa 172 kcal", (q) => ({ q: q.q.replace("cho 344 kcal", "cho 430 kcal") }));
@@ -355,7 +350,7 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   thu("nên chọn thực đơn nào", (q) => ({ svg: q.svg.replace(">185 000<", ">135 000<") }));
   const web = tim("chọn một ngày đi cắm trại").svg; assert.throws(() => docWeb(web.replace(">Mưa rào<", ">Mưa rào và có dông vào buổi chiều<")), /tràn/, "bộ đọc trang web bắt chữ tràn sang cột bên");
   // bộ dò lộ: lời giải câu khác có “= 2 186”, cả hai vế một cặp nối, hai bước liền nhau, lựa chọn đúng
-  const khac = tim("Vì sao thực đơn nhà Phúc cần nhiều năng lượng hơn"), gia = (x) => Object.assign({}, khac, { x: khac.x + " " + x }), lo = (q, x) => { const r = doLo([q, gia(x)], () => true, (p) => p.q.slice(0, 8)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
+  const khac = tim("Thực đơn của nhà nào cần nhiều năng lượng hơn"), gia = (x) => Object.assign({}, khac, { x: khac.x + " " + x }), lo = (q, x) => { const r = doLo([q, gia(x)], () => true, (p) => p.q.slice(0, 8)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*?: /, "")); };
   assert.deepEqual(lo(tim("đang thừa 172 kcal"), "Không có số nào."), [], "câu không sửa thì không báo");
   assert.deepEqual(lo(tim("Coi mỗi bữa chính cho 1/3 năng lượng"), "Bữa tối: 6 558 : 3 = 2 186 (kcal)."), ["2186"]);
   assert.deepEqual(lo(tim("Trang tìm kiếm có các mục để lọc kết quả"), "Biết trận bóng tối qua đội nào thắng thì chọn Tin tức."), ["Biết trận bóng tối qua đội nào thắng → Tin tức"]);
@@ -383,13 +378,13 @@ const soVoi = (ds, k) => {
     assert.deepEqual(soVoi(ds, 8), [], "chuỗi 8 từ trùng chữ của sách");
     console.log("Đã so câu thêm với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
   } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
-  const cuaMinh = new Set([T, C].flatMap((s) => [s.de1, s.de2, s.pool]));
+  const cuaMinh = new Set(CO_THEM.flatMap((s) => [s.de1, s.de2, s.pool]));
   const ds = BANKS.filter((b) => !cuaMinh.has(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => [b.id, truong(q).concat(q.p && b.passages && b.passages[q.p] ? [b.passages[q.p].text || ""] : []).join(" | ")]));
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + soVoi(ds, 5).join("\n"));
   assert.deepEqual(soVoi(ds, 8), [], "chuỗi 8 từ trùng câu của kho khác");
   // đề bài không trùng câu nào khác trong file
   const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-  [T, C].forEach((s) => { const file = BANKS.filter((b) => b.file === bank(s.pool).file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
+  CO_THEM.forEach((s) => { const file = BANKS.filter((b) => b.file === bank(s.pool).file).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => goc(q.q)));
     KHO[s.pool].filter((q) => laThem.has(q)).forEach((q) => assert.equal(file.filter((k) => k === goc(q.q)).length, 1, "đề bài trùng câu khác trong file: " + q.q.slice(0, 50))); });
 }
 console.log(n, "câu đã tính lại (câu có phép tính, có hình của bốn ngân hàng), " + DAP_AN.length + " câu trắc nghiệm so với bảng đáp án; kho " + kho.length + " câu (" + them.length + " câu thêm cho chủ đề ít câu), 4 ma trận 10 – 8 – 7.");

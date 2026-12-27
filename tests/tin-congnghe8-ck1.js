@@ -586,11 +586,11 @@ const TEN_HC = { dung: "hình chiếu đứng", bang: "hình chiếu bằng", ca
 const hoaDau = (s) => s[0].toUpperCase() + s.slice(1);
 
 // Công nghệ 8, tr. 47–48 (Hình 8.7): bộ phận của cưa tay; tay thuận nắm cán cưa
-const CUA_TAY = { "Khung": "Giữ hai đầu lưỡi cưa", "Vít điều chỉnh": "Làm lưỡi cưa căng hay chùng", "Cán": "Chỗ tay thuận nắm khi cưa" };
+const CUA_TAY = { "Khung": "Chỗ để cài lưỡi cưa vào", "Vít điều chỉnh": "Làm lưỡi cưa căng hay chùng", "Cán": "Chỗ tay thuận nắm khi cưa" };
 // Công nghệ 8, tr. 52: một số nghề của lĩnh vực cơ khí (việc làm viết theo nghĩa của tên nghề)
 const VIEC_NGHE = { "Thợ hàn": "Nối các thanh sắt thành khung cửa", "Kĩ sư luyện kim": "Nghiên cứu để có loại thép bền hơn", "Thợ luyện kim loại": "Trông coi lò nấu chảy quặng sắt" };
 // Công nghệ 8, tr. 46–50, 56: vạch dấu, cắt thô bằng cưa, dũa đến kích thước, kiểm tra
-const LAM_CHI_TIET = ["Kẻ hình chữ nhật cần lấy lên tấm thép", "Kẹp tấm thép vào ê tô, cưa dọc phía ngoài đường kẻ", "Dũa mép vừa cưa đến sát đường kẻ", "Đo lần cuối, so với kích thước trên bản vẽ"];
+const LAM_CHI_TIET = ["Kẻ hình chữ nhật cần lấy lên tấm thép", "Cố định tấm thép, cưa dọc phía ngoài đường kẻ", "Dũa mép vừa cưa đến sát đường kẻ", "Đo lần cuối, so với kích thước trên bản vẽ"];
 // Công nghệ 8, tr. 53–54: yêu cầu đối với người làm nghề cơ khí
 const YEU_CAU_NGHE = { "Kiến thức học ở trường nghề đủ dùng cho cả đời đi làm.": false, "Cần phản ứng nhanh khi máy gặp sự cố.": true, "Kĩ sư cơ khí cần biết dùng phần mềm để thiết kế, mô phỏng máy.": true,
   "Thợ lắp máy làm theo lời dặn, còn đọc bản vẽ là việc của kĩ sư.": false };
@@ -717,10 +717,10 @@ const CHECKS = [
     const [dan, bi] = ["Bánh dẫn", "Bánh bị dẫn"].map((t) => g.banh.find((b) => b.ten === t));
     assert.ok(q.q.includes("i = n1 : n2"), "đề bài ghi công thức của sách"); return bi.Z / dan.Z; } }, // i = n1/n2 = Z2/Z1 (Công nghệ 8, tr. 39, công thức 7.2)
   // câu riêng
-  { id: T.pool, has: "Nhãn dữ liệu của một biểu đồ hình quạt tròn đang hiện", right: (q) => { // Tin học 8, tr. 34: Value hiện số liệu, Percentage hiện tỉ lệ phần trăm
-    const so = q.q.match(/đang hiện (\d+), (\d+), (\d+)\./).slice(1).map(Number), pt = q.q.match(/nhãn hiện (\d+)%, (\d+)%, (\d+)%/).slice(1).map(Number), tong = so.reduce((a, v) => a + v, 0);
+  { id: T.pool, has: "Nhãn dữ liệu của một biểu đồ hình quạt tròn đang hiện", right: (q) => { // Tin học 8, tr. 34: đánh dấu Percentage để nhãn có tỉ lệ phần trăm
+    const so = q.q.match(/đang hiện (\d+), (\d+), (\d+)\./).slice(1).map(Number), pt = q.q.match(/nhãn hiện thêm (\d+)%, (\d+)%, (\d+)%/).slice(1).map(Number), tong = so.reduce((a, v) => a + v, 0);
     assert.deepEqual(so.map((v) => (v * 100) / tong), pt, "tỉ lệ phần trăm khớp số liệu"); assert.ok(q.x.includes(`cộng lại là ${tong}`) && q.x.includes(`${so[0]} bằng ${pt[0]}% của ${tong}`), "lời giải tính đúng");
-    return "Bỏ dấu ở Value, đánh dấu Percentage"; } },
+    return "Percentage"; } },
   { id: T.pool, has: "Tháng nào lớp 8B thu gom được nhiều hơn lớp 8A", right: (q) => { const b = docCot(q.svg), v = (t) => b.series.find((x) => x.name === t).v, A = v("Lớp 8A"), B2 = v("Lớp 8B");
     const i = b.cats.map((_, k) => k).filter((k) => B2[k] > A[k]); assert.equal(i.length, 1, "chỉ một tháng lớp 8B nhiều hơn"); assert.deepEqual(q.o.slice().sort(), b.cats.slice().sort(), "lựa chọn là các tháng ở biểu đồ");
     assert.ok(q.x.includes(`${B2[i[0]]} vỏ hộp so với ${A[i[0]]} vỏ hộp`), "lời giải đọc đúng hai cột"); return b.cats[i[0]]; } },
@@ -737,7 +737,7 @@ const CHECKS = [
 const DAP_AN = [
   ["cần tới lệnh Filter", /đăng kí cờ vua$/], ["điểm không còn khớp với tên", /^Số ở cột B đổi chỗ/], // Tin học 8, tr. 28–31
   ["Đục dùng để gia công kim loại", /độ cứng cao$/], ["dựng một tấm lưới", /mảnh kim loại văng/], ["bôi một lớp phấn màu", /đường vạch hiện rõ/], // Công nghệ 8, tr. 46, 48, 49
-  ["KHÔNG thuộc lĩnh vực cơ khí", /^Thợ may/], ["chuyên giúp kĩ sư lắp mẫu máy", /^Kĩ thuật viên kĩ thuật cơ khí$/], ["ghi đúng những nơi người làm nghề cơ khí thường làm việc", /^Nhà máy, công trường, tiệm sửa xe$/], // tr. 52, 53
+  ["thợ máy trên tàu cá đều làm nghề cơ khí", /^Làm ra hoặc sửa đồ kim loại, máy móc$/], ["chuyên giúp kĩ sư lắp mẫu máy", /^Kĩ thuật viên kĩ thuật cơ khí$/], ["ghi đúng những nơi người làm nghề cơ khí thường làm việc", /^Nhà máy, công trường, tiệm sửa xe$/], // tr. 52, 53
   ["thường do kĩ sư cơ khí thiết kế", /^Cần trục/], ["Muốn biết KHẢ NĂNG của mình", /tự lắp lại được/], ["Trước khi làm hàng loạt một chi tiết máy", /quy trình công nghệ$/] // tr. 53, 54
 ];
 let n = 0, nCt = 0; // số câu đã tính lại hoặc đọc lại hình; số công thức trong câu Tin học đã đọc

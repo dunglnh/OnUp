@@ -321,7 +321,7 @@ const CHECKS = [
 // câu trắc nghiệm của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
   ["Một là bảng đánh giá đã điền. Sản phẩm kia là gì", /^Bài thuyết trình/], // tr. 34, mục VI.1
-  ["nóng vội, làm cho xong, gặp việc khó là bỏ", /^“Không khớp”, vì nghề cần sự kiên trì, thận trọng$/], // tr. 32, dòng Cá tính của bảng đánh giá
+  ["nóng vội, làm cho xong, gặp việc khó là bỏ", /^Không, vì nghề cần sự kiên trì, thận trọng$/], // tr. 32, dòng Cá tính của bảng đánh giá
   ["có thể tự thay đổi bằng cách rèn luyện ngay từ bây giờ", /chưa quen dùng đồng hồ đo điện$/] // tr. 32–34: kĩ năng của bản thân rèn được; yêu cầu của nghề, học phí, nơi tuyển thì không
 ];
 const giaTri = (q) => (q.type === "num" ? q.ans : q.type === "match" ? q.l.map((l, k) => [l, q.r[k]]) : q.type === "order" ? q.o : q.type === "fill" ? q.ans[0] : q.type === "tf4" ? q.a : q.o[0]);

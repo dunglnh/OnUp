@@ -260,9 +260,11 @@ const THU_HOACH = { "su hào": "Nhổ", "củ cải": "Nhổ", "lạc": "Nhổ" 
 const NHOM_CAY = { "Sả, ớt, gừng": "Cây gia vị", "Bưởi, nhãn, xoài": "Cây ăn quả", "Cúc, lay ơn, thược dược": "Cây hoa" };
 
 // Công nghệ 7, tr. 30–31: loại rừng theo mục đích sử dụng (rừng phòng hộ: đầu nguồn; chắn gió, chắn cát bay; chắn sóng, lấn biển; bảo vệ môi trường)
-const RUNG = [[/giữ nước ở đầu nguồn/, "phòng hộ"], [/chắn cát ven biển/, "phòng hộ"], [/ngập mặn chắn sóng/, "phòng hộ"], [/^vườn quốc gia$/, "đặc dụng"], [/keo trồng để bán gỗ/, "sản xuất"]];
+const RUNG = [[/bồ đề trồng để bán gỗ/, "sản xuất"], [/quế trồng để bán vỏ/, "sản xuất"], [/giữ nước ở đầu nguồn/, "phòng hộ"], [/di tích lịch sử/, "đặc dụng"]];
+// lâm sản ngoài gỗ (tr. 31): sản vật của rừng mà không phải gỗ; thóc trồng ở ruộng, nương nên không tính
+const LAM_SAN = { "mật ong rừng": true, "nấm hương": true, "sợi mây": true, "măng khô": true, "nhựa trám": true, "lá nón": true, "ván gỗ keo": false, "cột gỗ lim": false, "thóc nếp": false };
 // Công nghệ 7, tr. 29: vai trò của rừng
-const LOI_ICH_RUNG = { "Làng nằm sau đồi cây ít nhà bị tốc mái khi có bão": "Chắn gió", "Loài lan quý tìm thấy trong rừng sâu đã được nhân ra nhiều chậu": "Lưu giữ nguồn gene",
+const LOI_ICH_RUNG = { "Làng tôi nằm sau một quả đồi phủ kín cây, bão về ít nhà bị tốc mái": "Chắn gió", "Loài lan quý tìm thấy trong rừng sâu đã được nhân ra nhiều chậu": "Lưu giữ nguồn gene",
   "Bàn ghế, khung cửa nhà tôi đều đóng từ gỗ keo": "Cung cấp nguyên liệu" };
 
 /* ---------- các câu cần tính ----------
@@ -338,7 +340,8 @@ const CHECKS = [
   { id: C.de2, has: "Tỉ lệ cây sống là bao nhiêu phần trăm", right: (q) => { const [tr, song] = soCua(/trồng (\d{1,3}(?: \d{3})*) cây.*có (\d{1,3}(?: \d{3})*) cây sống/, q.q); return (song / tr) * 100; } },
   // Tin học: câu riêng
   { id: T.pool, has: "số cây của bốn tổ", right: (q) => { // Tin học 7, tr. 31: dữ liệu có chữ tự căn trái, số tự căn phải
-    const o = Object.fromEntries([...q.q.matchAll(/ô ([A-Z]\d+) gõ “([^”]+)”/g)].map((m) => [m[1], m[2]])), chuTrai = Object.keys(o).filter((c) => !/^\d+$/.test(o[c]));
+    const [, cot, dau, cuoi, ds] = /Từ ô ([A-Z])(\d+) đến ô \1(\d+) lần lượt là: ([^.]+)\./.exec(q.q), gt = ds.split("; "); assert.equal(gt.length, cuoi - dau + 1, "mỗi ô một dữ liệu");
+    const o = Object.fromEntries(gt.map((v, k) => [cot + (+dau + k), v])), chuTrai = Object.keys(o).filter((c) => !/^\d+$/.test(o[c]));
     assert.ok(Object.keys(o).length === 4 && /không chỉnh gì thêm/.test(q.q), "bốn ô, không chỉnh căn lề"); assert.equal(chuTrai.length, 1, "chỉ một ô có chữ");
     assert.deepEqual(q.o.slice().sort(), Object.keys(o).map((c) => "Ô " + c).sort(), "lựa chọn là bốn ô của đề"); return "Ô " + chuTrai[0]; } },
   { id: T.pool, has: "Quán ăn nhẹ của lớp", right: (q) => {
@@ -349,18 +352,19 @@ const CHECKS = [
     assert.ok(q.x.includes(`${o.B3} × ${o.C3} = ${o.D3}`) && q.x.includes(`${o.D2} + ${o.D3} + ${o.D4} = ${o.D5}`), "lời giải ghi hai phép tính"); return o.D5; } },
   // Công nghệ: câu riêng
   { id: C.pool, has: "Nối mỗi chuyện người dân kể", right: (q) => q.l.map((l) => { assert.ok(LOI_ICH_RUNG[l], "bảng vai trò của rừng có " + l); return LOI_ICH_RUNG[l]; }) },
-  { id: C.pool, has: "bao nhiêu hecta rừng phòng hộ", right: (q) => {
+  { id: C.pool, has: "bao nhiêu hecta rừng sản xuất", right: (q) => {
     const h = [...q.q.matchAll(/(\d{1,3}(?: \d{3})*) ha (?:rừng )?([^,.]+?)(?=,| và |\.)/g)].map((m) => { const k = RUNG.filter(([re]) => re.test(m[2])); assert.equal(k.length, 1, "bảng RUNG có đúng một dòng cho " + m[2]); return { dt: val(m[1]), loai: k[0][1] }; });
-    assert.equal(h.length, RUNG.length, "đọc đủ các khu rừng"); const ph = h.filter((x) => x.loai === "phòng hộ").map((x) => x.dt), so = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, " ");
-    assert.ok(q.x.includes(`${ph.map(so).join(" + ")} = ${so(sum(ph))}`), "lời giải ghi phép cộng"); return sum(ph); } }
+    assert.equal(h.length, RUNG.length, "đọc đủ các khu rừng"); const ph = h.filter((x) => x.loai === "sản xuất").map((x) => x.dt), so = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, " ");
+    assert.ok(q.x.includes(`${ph.map(so).join(" + ")} = ${so(sum(ph))}`), "lời giải ghi phép cộng"); return sum(ph); } },
+  { id: C.pool, has: "Dòng nào ghi toàn lâm sản ngoài gỗ", right: (q) => lc(q, (o) => o.split(", ").every((x) => { const k = x.toLowerCase(); assert.ok(k in LAM_SAN, "bảng LAM_SAN có " + x); return LAM_SAN[k]; })) }
 ];
 // câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
   ["tô màu nền cho cả cột D", /^Chữ D/], // Tin học 7, tr. 30: chọn cột bằng cách nháy vào tên cột
   ["Ô E2 cho biết điều gì", /phải trả sau khi giảm$/], // B2*C2 là tiền mua, trừ D2 là tiền được giảm
   ["người ta thường cắt bớt phiến lá", /nước thoát ra qua lá$/], ["Chú Tài cắt một mắt của cây cam ngọt", /^Cam ngọt/], // Công nghệ 7, tr. 21–22
-  ["KHÔNG phải sinh vật của rừng", /suối/], ["ngăn giữa khu nhà máy và khu dân cư", /làm sạch không khí$/], // tr. 29, 30
-  ["khiến diện tích rừng bị thu hẹp nhanh", /^Phát, đốt cây/], ["Hàng rào giúp cây non tránh được điều gì", /^Trâu, bò vào ăn ngọn/] // tr. 36
+  ["ngăn giữa khu nhà máy và khu dân cư", /làm sạch không khí$/], // tr. 29, 30
+  ["khiến diện tích rừng bị thu hẹp nhanh", /^Phát, đốt cây/], ["Việc chăm sóc nào giúp cây nhất lúc này", /^Vun thêm đất quanh gốc$/] // tr. 36–37
 ];
 let n = 0, nCt = 0; // số câu đã tính lại hoặc đọc lại hình; số công thức trong câu Tin học đã đọc
 const checked = new Set();
@@ -596,13 +600,14 @@ assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
   // câu riêng: cài lỗi vào hình, số liệu, đáp án thì phép tính lại phải báo
   const thu = (has, doi) => { const c = CHECKS.find((k) => k.has === has), q = tim(has), m = Object.assign({}, q, doi(q));
     assert.throws(() => { const w = c.right(m), g = m.type === "num" ? m.ans : m.type === "match" ? m.r.slice(0, m.l.length) : m.o[0]; assert.deepEqual(g, w); }, undefined, "tự thử không báo: " + has); };
-  thu("số cây của bốn tổ", (q) => ({ q: q.q.replace("gõ “15 cây”", "gõ “15”") })); // không còn ô nào có chữ
+  thu("số cây của bốn tổ", (q) => ({ q: q.q.replace("15 cây;", "15;") })); // không còn ô nào có chữ
   thu("số cây của bốn tổ", (q) => ({ o: [q.o[1], q.o[0], q.o[2], q.o[3]] }));
   thu("Quán ăn nhẹ của lớp", () => ({ ans: 312 })); // quên tính lại
   thu("Quán ăn nhẹ của lớp", (q) => ({ svg: q.svg.replace(">180<", ">170<") }));
   thu("Nối mỗi chuyện người dân kể", (q) => ({ r: [q.r[1], q.r[0], q.r[2], q.r[3]] }));
-  thu("bao nhiêu hecta rừng phòng hộ", () => ({ ans: 5500 })); // cộng nhầm cả vườn quốc gia
-  thu("bao nhiêu hecta rừng phòng hộ", (q) => ({ q: q.q.replace("800 ha", "900 ha") }));
+  thu("bao nhiêu hecta rừng sản xuất", () => ({ ans: 2400 })); // quên rừng quế
+  thu("bao nhiêu hecta rừng sản xuất", (q) => ({ q: q.q.replace("1 300 ha", "1 500 ha") }));
+  thu("Dòng nào ghi toàn lâm sản ngoài gỗ", (q) => ({ o: [q.o[1], q.o[0], q.o[2], q.o[3]] }));
   daDoc.clear();
 }
 
