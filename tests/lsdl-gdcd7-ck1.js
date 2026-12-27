@@ -442,7 +442,7 @@ const CHECKS = [
   { id: L.pool, has: "lượng mưa từng tháng ở làng K", hong: [['y="74" width="14" height="126"', 'y="94" width="14" height="106"']], right: (q) => {
     const v = docMua12(q.svg), lon = Math.max(...v), nho = Math.min(...v), kho0 = [11, 12, 1, 2, 3];
     assert.ok(q.x.includes(`tháng ${v.indexOf(lon) + 1} mưa nhiều nhất, khoảng ${lon} mm`) && q.x.includes("từ tháng 11 đến tháng 3, tháng nào cũng mưa rất ít") && kho0.every((m) => v[m - 1] <= 10) && q.x.includes(`mỗi tháng này chỉ mưa khoảng ${nho} mm`), "lời giải ghi đúng số đọc từ hình");
-    return luat(q, [[/^Nên gieo kê, lạc vào đầu mùa mưa, khoảng tháng (\d+) – (\d+)\.$/, (m) => +m[2] === +m[1] + 1 && v[m[1] - 2] < 50 && v[m[1] - 1] >= 50 && v[m[2] - 1] > v[m[1] - 1]], [/^Nên đào hồ trữ nước mưa để dùng dần từ tháng (\d+) trở đi\.$/, (m) => kho0[0] === +m[1] && v[m[1] - 2] > 10],
+    return luat(q, [[/^Nên gieo hạt vào đầu mùa mưa, khoảng tháng (\d+) – (\d+)\.$/, (m) => +m[2] === +m[1] + 1 && v[m[1] - 2] < 50 && v[m[1] - 1] >= 50 && v[m[2] - 1] > v[m[1] - 1]], [/^Nên đào hồ trữ nước mưa để dùng dần từ tháng (\d+) trở đi\.$/, (m) => kho0[0] === +m[1] && v[m[1] - 2] > 10],
       [/^Nên chở hàng ra chợ xa vào tháng (\d+), tháng (\d+) vì đường đất khô ráo\.$/, (m) => v[m[1] - 1] === nho && v[m[2] - 1] === nho], [/^Tháng (\d+) khô nhất/, (m) => v[m[1] - 1] === nho]]); } },
   { id: L.pool, has: "cát tới làng chậm hơn bao nhiêu năm", soLieu: true, right: (q) => {
     const [s, v1, v2] = so(/cách rìa hoang mạc (\d+) km, mỗi năm hoang mạc lấn về phía làng (\d+) km\..* mức lấn chỉ còn (\d+) km mỗi năm/, q.q), t1 = s / v1, t2 = s / v2;
@@ -459,7 +459,7 @@ const DAP_AN = [
   ["ở độ tuổi lao động, nhưng nhiều thanh niên", /^Dạy nghề, mở thêm nhà máy/], ["Phần lớn đất đai ở Tây Á", /nguồn nước ngầm$/], ["Tô-ky-ô, Thượng Hải", /^Nằm ven biển/], // Địa lí Bài 6, tr. 115–117
   ["Phần đất liền của Đông Nam Á", /^Bán đảo Trung Ấn$/], ["hồ A-ran", /^Hồ cạn dần/], ["trên bán đảo A-ráp giàu dầu mỏ", /^Lọc nước biển/], // Bài 7, tr. 120–121, 124
   ["phốt-pho-rít của châu Phi có nhiều nhất", /^Phía bắc và phía nam/], ["có thác ghềnh nối tiếp nhau", /^Dễ làm thuỷ điện nhưng/], ["hồ Tan-ga-ni-ca", /^Vỏ Trái Đất nứt vỡ/], // Bài 9, tr. 129–130
-  ["chịu nạn đói nặng nề nhất", /^Hạn hán kéo dài/], ["nạn đói vẫn quay lại", /^chỉ giúp trước mắt/], ["các bộ tộc tranh nhau", /^Nhiều nơi ít mưa/], ["dễ bị bên ngoài can thiệp", /^Các phe cần vũ khí/], ["những con người đầu tiên sống ra sao", /dấu tích người cổ/], // Bài 10, tr. 133–134
+  ["chịu nạn đói nặng nề nhất", /^Hạn hán kéo dài/], ["nạn đói vẫn quay lại", /^chỉ giúp trước mắt/], ["các bộ tộc tranh nhau", /^Nhiều nơi ít mưa/], ["dễ bị bên ngoài can thiệp", /^Các phe cần vũ khí/], ["như chiếc nôi của loài người", /^Dấu tích người cổ sớm nhất/], // Bài 10, tr. 133–134
   ["để tháng nào cũng có sản phẩm thu hoạch", /^Trồng xen nhiều loại cây/], ["Nhà A-li nuôi dê", /^Dời trại tới đó/], ["giữa hoang mạc Xa-ha-ra, nơi trước đây", /^Khoan sâu/], ["gỗ mun, gỗ gụ", /^Chặt có chọn lọc/], ["đi săn trộm để kiếm sống", /^Nhận họ làm kiểm lâm/] // Bài 11, tr. 135–137
 ];
 
