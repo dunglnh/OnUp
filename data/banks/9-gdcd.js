@@ -151,7 +151,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Khách quan và công bằng", type: "match", q: "Nối mỗi câu thành ngữ, tục ngữ với điều câu đó muốn nói.",
         l: ["Trăm nghe không bằng một thấy", "Yêu nên tốt, ghét nên xấu", "Cầm cân nảy mực"],
         r: ["Hãy tận mắt kiểm chứng rồi mới tin", "Cảm tình hay ác cảm dễ làm ta nhìn sai người khác", "Đứng ra phân định đúng sai cho mọi người", "Giúp đỡ nhau lúc gặp hoạn nạn"],
-        x: "“Trăm nghe…” khuyên ta dựa vào thực tế. “Yêu nên tốt…” nhắc rằng thương hay giận đều dễ dẫn tới nhận xét lệch lạc. “Cầm cân…” nói về người giữ việc phân xử, phải ngay thẳng thì ai cũng phục.", lv: 2 },
+        x: "“Trăm nghe…” khuyên ta dựa vào thực tế. “Yêu nên tốt…” nhắc rằng thương hay ghét đều dễ dẫn tới nhận xét lệch lạc. “Cầm cân…” nói về người giữ việc phân xử, phải ngay thẳng thì ai cũng phục.", lv: 2 },
       { topic: "Khách quan và công bằng", type: "mc", q: "Nhà Quân có hai anh em: Quân học lớp 9, em gái học lớp 3. Bố mẹ để hai anh em tự chia việc nhà. Cách chia nào là công bằng?",
         o: ["Quân nấu cơm, lau nhà; em gấp quần áo, tưới cây", "Em gái làm hết vì con trai không phải làm việc nhà", "Hai anh em làm y hệt nhau, kể cả những việc nặng", "Ai thắng trò chơi điện tử thì được nghỉ cả tuần"],
         x: "Công bằng không có nghĩa là ai cũng làm giống hệt nhau, mà là mỗi người góp phần vừa với sức mình. Đẩy hết việc cho em gái là định kiến; để trò chơi quyết định thì có người chẳng phải làm gì.", lv: 3 },

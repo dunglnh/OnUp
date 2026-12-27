@@ -207,7 +207,7 @@ const CHECKS = [
   { id: C.de2, has: "nấu món thịt kho cho 6 người", right: () => 0.15 * 6 },
   // Lịch sử và Địa lí: câu thêm theo THEM (Phiên BS6-hk1-lsdl-a)
   { id: L.pool, has: "Người tinh khôn có những đặc điểm cơ thể nào", right: (q) => q.o.map(theoBang(Y_TINH_KHON, "Y_TINH_KHON")) },
-  { id: L.pool, has: "Ở nơi sinh sống xưa của Người tinh khôn", right: (q) => q.l.map(theoBang(DAU_TICH, "DAU_TICH")) },
+  { id: L.pool, has: "Ở nơi Người tinh khôn từng sinh sống", right: (q) => q.l.map(theoBang(DAU_TICH, "DAU_TICH")) },
   { id: L.pool, has: "Mỗi ý sau về thành tựu của người Ai Cập", right: (q) => q.o.map(theoBang(Y_AI_CAP, "Y_AI_CAP")) },
   { id: L.pool, has: "bắt đầu từ sự kiện xưa nhất", right: (q) => { q.o.forEach((o) => assert.equal(namGhi(o), theoBang(NAM_SACH, "NAM_SACH")(o.replace(/ \(.*\)$/, "")), "năm ghi trong ô đúng sách: " + o));
     assert.ok(q.x.includes(q.o.slice().sort((a, b) => namGhi(a) - namGhi(b)).slice(0, 3).map((o) => -namGhi(o)).join(", ").replace(/, (\d+)$/, " rồi $1")) && q.x.includes("Thế kỉ I TCN ở sát đầu Công nguyên"), "lời giải ghi các năm theo đúng thứ tự");
@@ -260,7 +260,7 @@ const DAP_AN = [
   ["gõ “vườn thú mở cửa Tết”", /^Thêm “2027” vào từ khoá/], ["gửi nguyên bức thư đó cho Tú", /^Chuyển tiếp$/], ["Linh nên đặt tiêu đề thư thế nào", /^Xin nghỉ buổi tập/], // tr. 28–30, 33–35
   ["ăn thêm thực phẩm giàu vitamin A", /^Cà rốt xào trứng$/], ["Thực đơn của nhà nào cần nhiều năng lượng hơn", /^Nhà Phúc, vì con đã lớn cần nhiều hơn trẻ nhỏ$/], // Công nghệ 6, tr. 21–23, 35
   // Lịch sử 6 (Phiên BS6-hk1-lsdl-a), tr. 18, 21, 23
-  ["hoá thạch Người tối cổ có niên đại xa xưa nhất", /^Đảo Gia-va$/], ["người nguyên thuỷ tự làm ra lửa bằng cách nào", /^Cọ xát hai vật vào nhau/], ["khác hẳn những đàn thú hoang", /phân công việc cho nhau$/], ["dần biết trồng trọt, chăn nuôi", /^Họ chủ động có cái ăn/],
+  ["hoá thạch Người tối cổ có niên đại xa xưa nhất", /^Đảo Gia-va$/], ["người nguyên thuỷ tự làm ra lửa bằng cách nào", /^Cọ xát hai vật vào nhau/], ["khác hẳn những đàn thú hoang", /phân công việc cho nhau$/], ["dần biết trồng trọt, chăn nuôi", /^Họ chủ động lo cái ăn/],
   ["vị vua nào lập nên Nhà nước Ai Cập", /^Mê-nét$/], ["làm tính theo hệ đếm nào", /^Hệ đếm 60$/], ["dùng chữ tượng hình", /^Vẽ mấy đường gợn sóng$/], // tr. 31–32
   ["thành thị đầu tiên bên bờ sông Ấn", /^Người Đra-vi-đa$/], ["kí tự cổ nhất của người Ấn Độ", /^Con dấu$/], ["dài tới 110 000 câu thơ đôi", /^Ma-ha-bha-ra-ta$/], ["Năm 1922, Nguyễn Ái Quốc", /^Pa-ri-a$/], ["Quốc huy Ấn Độ ngày nay", /cột đá A-sô-ca$/], // tr. 36–38
   ["sáng lập Nho gia", /^Khổng Tử$/], ["thời Xuân Thu – Chiến Quốc như thế nào", /^Các nước chư hầu/], ["làm lịch âm – dương", /^Mặt Trăng và Mặt Trời$/], ["Tập thơ Sở Từ", /^Khuất Nguyên$/], ["bộ chuông đồng lớn", /^Cúng tế, tấu nhạc/], // tr. 41–42
@@ -282,6 +282,9 @@ const soThem = (s) => Object.values(THEM[s.pool] || {}).reduce((a, v) => a + v, 
 assert.equal(KHO[L.pool].length, 60 + soThem(L), "kho Lịch sử và Địa lí 60 câu (10 câu riêng) và câu thêm theo THEM");
 [G, T, C].forEach((s) => assert.equal(KHO[s.pool].length, 50 + soThem(s), s.pool + ": 50 câu của hai đề và câu thêm theo THEM"));
 const CO_THEM = [L, G, T, C].filter((s) => THEM[s.pool]), them = CO_THEM.flatMap((s) => KHO[s.pool].filter((q) => q.src === s.pool).slice(-soThem(s))); // câu thêm theo THEM: viết sau câu riêng cũ
+// kho script so chuỗi 8 từ với kho khác (chỉ câu thêm): tests/soat-nhap.js, mục “Kho khác”, đọc hằng này thay cho suy từ tên script
+const SO_KHO = ["lsdl6-ck1", "gdcd6-ck1", "tin6-ck1", "congnghe6-ck1"];
+assert.deepEqual(CO_THEM.map((s) => s.pool.replace(/-ngau-nhien$/, "")).sort(), SO_KHO.slice().sort(), "SO_KHO ghi đúng các kho có câu thêm");
 const dapAn = (q) => (q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0]);
 let n = 0;
 const checked = new Set();
