@@ -1,6 +1,7 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 9 giữa kì I của Phiên N9-gk1-lsdl-gdcd: Lịch sử và Địa lí (data/banks/9-lsdl.js)
 // và GDCD (9-gdcd.js), theo mẫu tests/lsdl-gdcd9-ck1.js, tests/lsdl-gdcd9-ck2.js. Mỗi ngân hàng = các đề cố định trong from của đề ngẫu
-// nhiên (cùng chia theo ma trận) + đề ngẫu nhiên không có câu riêng; số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp
+// nhiên (cùng chia theo ma trận) + câu riêng của đề ngẫu nhiên (bảng THEM: Lịch sử và Địa lí có câu Phiên BS9-hk1-lsdl-a thêm cho đề “Ôn
+// chủ đề”, GDCD không có); số câu, số đề lấy từ danh mục. Câu có phép tính, có hình, câu sắp
 // xếp được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề ghi ở id); so đáp án với kết quả tính bằng code:
 // điền ans[0], trả lời bằng số ans, trắc nghiệm o[0], đúng/sai 4 ý a, sắp xếp o. Lịch sử và Địa lí: trình tự các sự kiện của ba câu sắp
 // xếp (bảng ngày tháng theo sách, Bài 4, 7, 8), số năm kỉ niệm, tỉ lệ người dân tộc thiểu số, tỉ lệ tăng dân số, tỉ lệ lao động đã qua đào
@@ -43,6 +44,27 @@ const L = { pool: "lsdl9-gk1-ngau-nhien", cu: "lsdl9-ck1-ngau-nhien" }, G = { po
   assert.ok(s.from.length >= 2 && s.from.every((id) => bank(id) && bank(id).file === p.file), s.pool + ": from là các đề cố định cùng file");
   assert.ok(bank(s.cu) && bank(s.cu).file === p.file, s.pool + ": kho cuối kì I cùng file");
 });
+/* câu riêng của đề ngẫu nhiên: Phiên BS9-hk1-lsdl-a thêm để mỗi chủ đề có 10 câu cho đề “Ôn chủ đề” (chủ đề|mức → số câu); chỉ ở ô có
+   rút của ma trận, chủ đề hai mức thì phần lớn câu ở mức có cả ở ma trận cuối kì I */
+const THEM = {
+  [L.pool]: {
+    "Nước Nga và Liên Xô (1918 – 1945)|1": 6, "Châu Âu và nước Mỹ (1918 – 1945)|2": 6, "Châu Á (1918 – 1945)|1": 6,
+    "Chiến tranh thế giới thứ hai|1": 2, "Chiến tranh thế giới thứ hai|3": 2,
+    "Phong trào dân tộc dân chủ (1918 – 1930)|1": 3, "Phong trào dân tộc dân chủ (1918 – 1930)|2": 1, "Nguyễn Ái Quốc và sự thành lập Đảng|2": 6,
+    "Phong trào cách mạng (1930 – 1939)|1": 1, "Phong trào cách mạng (1930 – 1939)|3": 1, "Dân tộc và dân số|1": 1, "Dân tộc và dân số|3": 3,
+    "Phân bố dân cư và quần cư|1": 1, "Phân bố dân cư và quần cư|2": 2, "Lao động và việc làm|2": 3, "Lao động và việc làm|3": 1,
+    "Lâm nghiệp và thuỷ sản|1": 3, "Lâm nghiệp và thuỷ sản|3": 1, "Công nghiệp|1": 1, "Công nghiệp|2": 1
+  },
+  [G.pool]: {}
+};
+/* số liệu của sách in năm 2026 dùng ở câu riêng: Địa lí Bài 1 (tr. 118–119: số dân, tỉ lệ tăng dân số, tỉ số giới tính khi sinh), Bài 2
+   (tr. 120: tỉ lệ dân thành thị, nông thôn), Bài 3 (tr. 123, 125: lực lượng lao động so với số dân, tỉ lệ thất nghiệp); Lịch sử: số nước
+   tham gia, số người chết, số người bị thương (triệu người) của Chiến tranh thế giới thứ nhất (Lịch sử và Địa lí 8, tr. 55) và thứ hai
+   (Bài 4, tr. 20) */
+const SO_LIEU = {
+  soDan: { 1999: 76.5, 2009: 86, 2019: 96.5, 2024: 101.3 }, tangDan: { 1999: 1.51, 2024: 1.03 }, gioiTinhKhiSinh: 111.4,
+  thanhThi: { 1990: 19.5, 2024: 38.5 }, nongThon2024: 61.5, laoDong2024: 52.2, thatNghiep2024: 2.24, chienTranh: [[38, 10, 20], [76, 60, 90]]
+};
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -170,6 +192,11 @@ const NGAY_CU = {
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans, o[0], a hoặc o). */
 const so = (re, s) => { const m = re.exec(s); assert.ok(m, "không đọc được số liệu: " + re); return m.slice(1).map(val); };
 const luat = (q, LUAT) => q.o.map((o) => { const l = LUAT.map(([re, f]) => [re.exec(o), f]).filter(([m]) => m); assert.equal(l.length, 1, "ý nào cũng có luật: " + o); return l[0][1](l[0][0]); });
+// câu nối: bảng [chữ có trong ô trái, biểu thức của ô phải đúng theo sách]; mỗi ô trái khớp một dòng của bảng, dòng đó khớp đúng một ô phải
+const noi = (BANG) => (q) => q.l.map((l) => { const b = BANG.filter(([k]) => l.includes(k)); assert.equal(b.length, 1, "ô trái có trong bảng: " + l);
+  const r = q.r.filter((x) => b[0][1].test(x)); assert.equal(r.length, 1, "đúng một ô phải hợp với “" + l + "”"); return r[0]; });
+// câu đúng/sai theo kiến thức: bảng [chữ có trong ý, đúng hay sai theo sách]
+const theoSach = (BANG) => (q) => q.o.map((o) => { const b = BANG.filter(([k]) => o.includes(k)); assert.equal(b.length, 1, "ý có trong bảng: " + o); return b[0][1]; });
 const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
   { id: L.de1, has: "trục thời gian về Chiến tranh thế giới thứ hai", right: thuTu },
@@ -231,31 +258,126 @@ const CHECKS = [
       [/^Năm (\d{4}), tỉnh M nuôi nhiều trâu hơn bò\.$/, (m) => so1(+m[1], "Trâu") > so1(+m[1], "Bò")],
       [/^Từ năm (\d{4}) đến năm (\d{4}), số lượng bò tăng thêm (\d+) nghìn con\.$/, (m) => { const t = so1(+m[2], "Bò") - so1(+m[1], "Bò"); assert.ok(q.x.includes(`${so1(+m[2], "Bò")} − ${so1(+m[1], "Bò")} = ${t}`), "lời giải ghi phép trừ"); return t === +m[3]; }]
     ]); } },
+  // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS9-hk1-lsdl-a)
+  { id: L.pool, has: "Nối mỗi sự kiện của nước Nga Xô viết", right: (q) => { // Bài 1, tr. 8–9
+    ["Cuối năm 1920", "tháng 12/1922", "năm 1928", "tháng 6/1941", "từ năm 1937"].forEach((s) => assert.ok(q.x.includes(s), "lời giải ghi " + s));
+    return noi([["giữ vững chính quyền", /^1920$/], ["Liên bang Xô viết", /^1922$/], ["kế hoạch 5 năm đầu tiên", /^1928$/], ["kế hoạch 5 năm lần thứ ba", /^1941$/]])(q); } },
+  { id: L.pool, has: "Mỗi ý sau về cuộc đại suy thoái nổ ra từ tháng 10/1929", right: theoSach([["Năm 1932, kinh tế các nước tư bản đã hồi phục", false], ["thất nghiệp lên tới khoảng 50 triệu người", true], ["nông dân mất ruộng đất", true], ["Hàng triệu người bãi công", true]]) }, // Bài 2, tr. 11–12
+  { id: L.pool, has: "Mỗi ý sau về cuộc cách mạng ở Trung Quốc", right: theoSach([["Những năm 1927 – 1937, Đảng Cộng sản lãnh đạo", true], ["Chỉ có sinh viên tham gia phong trào Ngũ tứ", false], ["vẫn tiếp tục đánh nhau", false], ["Năm 1937, Nhật Bản mở rộng", true]]) }, // Bài 3, tr. 16
+  { id: L.pool, has: "Nối mỗi phong trào, tổ chức yêu nước ở Đông Nam Á", right: noi([["Tha-kin", /^Miến Điện$/], ["A-cha Hem-chiêu", /^Cam-pu-chia$/], ["Gia-va và Xu-ma-tơ-ra", /^In-đô-nê-xi-a$/], ["Thanh niên Ma-lay-a", /^Mã Lai$/]]) }, // Bài 3, tr. 17
+  { id: L.pool, has: "So sánh Chiến tranh thế giới thứ nhất với Chiến tranh thế giới thứ hai", right: (q) => {
+    const [n1, n2, c1, c2, b1, b2] = so(/số nước tham gia là (\d+) và (\d+); số người chết khoảng (\d+) triệu và (\d+) triệu; số người bị thương khoảng (\d+) triệu và (\d+) triệu/, q.q);
+    assert.deepEqual([[n1, c1, b1], [n2, c2, b2]], SO_LIEU.chienTranh, "số liệu của hai cuộc chiến tranh đúng sách");
+    assert.ok(q.x.includes(`${c2} : ${c1} = ${c2 / c1} (lần)`) && q.x.includes(`${n2} : ${n1} = ${n2 / n1} (lần)`) && q.x.includes(`từ khoảng ${c1} triệu tăng lên ${c2} triệu`), "lời giải ghi phép tính");
+    const LAN = { "đôi": 2 };
+    return luat(q, [[/^Số người chết ở lần thứ hai gấp (\d+) lần/, (m) => c2 / c1 === +m[1]], [/^Nhờ vũ khí hiện đại hơn, lần thứ hai có ít người chết hơn lần thứ nhất\.$/, () => c2 < c1],
+      [/^Số nước tham gia ở lần thứ hai gấp (đôi) /, (m) => n2 / n1 === LAN[m[1]]], [/^Số liệu cho thấy lần thứ hai có quy mô lớn hơn, gây tổn thất nặng nề hơn lần thứ nhất\.$/, () => n2 > n1 && c2 > c1 && b2 > b1]]); } },
+  { id: L.pool, has: "Nối mỗi tên ở cột trái với thông tin đúng về tên đó", right: noi([["Đảng Lập hiến", /tư sản, đại địa chủ ở Sài Gòn/], ["yêu nước Việt Nam tại Pháp", /Phan Châu Trinh/], ["Tân Việt Cách mạng đảng", /chủ yếu ở Trung Kì/], ["Nam Đồng thư xã", /^Nhà xuất bản tiến bộ/]]) }, // Bài 5, tr. 22–25
+  { id: L.pool, has: "Mỗi ý sau về sự thành lập Đảng Cộng sản Việt Nam", right: (q) => { // Bài 6, tr. 28–29
+    assert.ok(q.x.includes("ngày 24/2/1930") && q.x.includes("đến năm 1960"), "lời giải ghi hai mốc");
+    return theoSach([["có ý nghĩa như một đại hội thành lập Đảng", true], ["Đông Dương Cộng sản liên đoàn gia nhập Đảng sau khi", true], ["ngay tại hội nghị này", false], ["gắn liền với cách mạng thế giới", true]])(q); } },
+  { id: L.pool, has: "vẽ theo số liệu của Cục Thống kê về số dân nước ta", right: (q) => {
+    const c = docCot(q.svg, "Triệu người"); assert.deepEqual(Object.fromEntries(c.map((x) => [x.nam, x.v])), Object.fromEntries(Object.entries(SO_LIEU.soDan)), "số dân các năm đúng sách");
+    const tam = tags(q.svg, "rect").map((r) => num(r, "x") + num(r, "width") / 2), buoc = (i) => (tam[i] - tam[0]) / (c[i].nam - c[0].nam);
+    assert.ok(tam.length === c.length && c.every((x, i) => !i || Math.abs(buoc(i) - buoc(1)) < 1e-6), "cột đặt đúng khoảng cách năm");
+    const v = (y) => SO_LIEU.soDan[y], tron = (x) => Math.round(x * 10) / 10, vn1 = (x) => x.toFixed(1).replace(".", ","), tang = (a, b) => tron(v(b) - v(a)), ghi = (a, b) => q.x.includes(`${vn1(v(b))} − ${vn1(v(a))} = ${vn1(tang(a, b))}`);
+    assert.ok(ghi(1999, 2024) && ghi(2009, 2019) && ghi(1999, 2009) && q.x.includes(`${vn(v(2024))} : ${vn(v(1999))} ≈ ${vn(tron(v(2024) / v(1999)))} (lần)`) && q.x.includes(`năm 2019, số dân nước ta là ${vn(v(2019))} triệu`), "lời giải ghi phép tính");
+    return luat(q, [[/^Từ năm (\d{4}) đến năm (\d{4}), số dân nước ta tăng thêm ([\d,]+) triệu người\.$/, (m) => close(tang(m[1], m[2]), val(m[3]))], [/^Số dân năm (\d{4}) gấp hơn ([\d,]+) lần số dân năm (\d{4})\.$/, (m) => v(m[1]) / v(m[3]) > val(m[2])],
+      [/^Giai đoạn (\d{4}) – (\d{4}), số dân tăng thêm nhiều hơn giai đoạn (\d{4}) – (\d{4})\.$/, (m) => tang(m[1], m[2]) > tang(m[3], m[4])], [/^Đến năm (\d{4}), số dân nước ta đã vượt (\d+) triệu người\.$/, (m) => v(m[1]) > +m[2]]]); } },
+  { id: L.pool, has: "sao mỗi năm nước ta vẫn có thêm khoảng 1 triệu người", right: (q) => {
+    const [a, b] = so(/^Tỉ lệ tăng dân số nước ta năm 1999 là ([\d,]+)%, năm 2024 chỉ còn ([\d,]+)%/, q.q), them = (nam, p) => Math.round(SO_LIEU.soDan[nam] * p) / 100, ghi = (nam, p) => `${vn(p)}% của ${vn(SO_LIEU.soDan[nam])} triệu dân (năm ${nam}) là khoảng ${vn(them(nam, p))} triệu`;
+    assert.deepEqual([a, b], [SO_LIEU.tangDan[1999], SO_LIEU.tangDan[2024]], "tỉ lệ tăng dân số đúng sách");
+    assert.ok(Math.abs(them(1999, a) - 1) < 0.2 && Math.abs(them(2024, b) - 1) < 0.1 && q.x.startsWith(`${ghi(1999, a)}; ${ghi(2024, b)}.`), "lời giải tính số người tăng thêm");
+    const dung = q.o.filter((o) => /dân số nước ta rất đông nên tăng hơn 1% mỗi năm cũng ứng với cả triệu người/.test(o)); assert.equal(dung.length, 1); return dung[0]; } },
+  { id: L.pool, has: "tỉ lệ dân thành thị nước ta năm 2024", right: (q) => {
+    const t = SO_LIEU.thanhThi, gap = t[2024] / t[1990];
+    assert.ok(close(t[2024] + SO_LIEU.nongThon2024, 100) && q.x.includes(`${vn(t[2024])} : ${vn(t[1990])} ≈ ${Math.round(gap)} `) && q.x.includes(vn(SO_LIEU.nongThon2024) + "% là tỉ lệ dân nông thôn năm 2024") && gap > 1.9 && gap < 2, "số liệu đúng sách");
+    const dung = q.o.filter((o) => { const m = /từ ([\d,]+)% (?:lên|xuống) ([\d,]+)%$/.exec(o); return m && val(m[1]) === t[1990] && val(m[2]) === t[2024]; });
+    assert.ok(dung.length === 1 && dung[0].startsWith("Tăng gần gấp đôi"), "đúng một lựa chọn đúng số liệu"); return dung[0]; } },
+  { id: L.pool, has: "Nối mỗi đặc điểm phân bố dân cư, quần cư", right: noi([["đồng bằng châu thổ đông dân", /^Đất phù sa màu mỡ/], ["Vùng núi cao", /^Địa hình dốc/], ["chuyển đến Đông Nam Bộ", /^Công nghiệp phát triển/], ["làng quê", /đô thị hoá và xây dựng nông thôn mới/]]) }, // Địa lí Bài 2, tr. 120, 122
+  { id: L.pool, has: "Nối mỗi cách giải quyết việc làm", right: noi([["dạy nghề", /^Nâng cao chất lượng/], ["ngày hội tuyển dụng", /tìm được nhau$/], ["ở Nhật Bản, Hàn Quốc", /^Mở rộng thị trường lao động/], ["du lịch ở làng quê", /khi hết mùa vụ$/]]) }, // Bài 3, tr. 126
+  { id: L.pool, has: "Tính lực lượng lao động của nước ta khi đó", right: (q) => {
+    const [d, p] = so(/có ([\d,]+) triệu người vào năm 2024; lực lượng lao động chiếm ([\d,]+)% số dân/, q.q), v = Math.round((d * p) / 10) / 10;
+    assert.deepEqual([d, p], [SO_LIEU.soDan[2024], SO_LIEU.laoDong2024], "hai số liệu đúng sách");
+    assert.ok(q.unit === "triệu người" && q.tol === 0.05 && Math.abs((d * p) / 100 - v) <= q.tol && q.x.includes(`${vn(d)} × ${vn(p)} : 100 ≈ ${vn(v)} (triệu người)`), "lời giải ghi phép tính, làm tròn đến hàng phần mười"); return v; } },
+  { id: L.pool, has: "Nối mỗi điều kiện tự nhiên của nước ta", right: noi([["cửa sông ven biển", /^Nuôi tôm, cua nước lợ$/], ["sông ngòi, ao hồ", /^Nuôi cá nước ngọt$/], ["hơn 2 000 loài cá", /^Đánh bắt hải sản xa bờ$/], ["đồi núi", /^Trồng rừng/]]) }, // Bài 6, tr. 136–139
   // GDCD
   { id: G.de1, has: "Chín bỏ làm ___", right: () => "mười" }
+];
+// câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
+const DAP_AN = [
+  ["chính quyền Xô viết non trẻ phải chiến đấu chống", /^Quân đội của 14 đế quốc cùng/], ["Điều nào sau đây là một thiếu sót", /^Nóng vội, thiếu dân chủ/], ["cơ cấu giai cấp ở Liên Xô", /^Nông dân tập thể, công nhân và trí thức mới$/],
+  ["Nhờ thực hiện Chính sách kinh tế mới (NEP)", /^Sản xuất dần hồi phục/], ["Nhà nước Xô viết ra đời đã đem lại thay đổi nào", /từng dân tộc có quyền tự quyết$/], // Bài 1, tr. 7–9
+  ["cuộc tổng bãi công ở Béc-lin", /^Chế độ quân chủ sụp đổ/], ["cần lập ra Quốc tế Cộng sản", /cần một tổ chức chung đứng ra lãnh đạo$/], ["đưa Hít-le lên làm Thủ tướng", /^Cứu vãn kinh tế và dập tắt/], ["học thuyết Mơn-rô", /^Chi phối khu vực Mỹ La-tinh/],
+  ["Điểm chung của các biện pháp đó", /^Nhà nước đứng ra can thiệp/], // Bài 2, tr. 10–13
+  ["Kinh tế Nhật Bản trong những năm 1918 – 1929", /^Có lúc tăng nhanh nhưng bấp bênh/], ["vừa gây chiến tranh xâm lược, vừa làm gì ở trong nước", /^Đưa giới quân sự vào nắm giữ bộ máy nhà nước$/], ["Họ đã nắm lấy thời cơ nào", /^Nhật Bản thua trận/], ["Cách mạng tháng Mười Nga thắng lợi đã ảnh hưởng", /^Phong trào dâng cao/], // Bài 3, tr. 14–17
+  ["Nguyên nhân sâu xa nào dẫn tới", /^Các nước đế quốc tranh giành/], ["đổ bộ lên Noóc-măng-đi", /^Mở thêm mặt trận ở Tây Âu/], ["Bên nào cầm súng cũng đáng lên án như nhau", /^Chưa đúng: nhân dân các nước bị chiếm đóng/], // Bài 4, tr. 18–21
+  ["bị tư sản nước ngoài chèn ép", /^Dùng hàng Việt Nam, tẩy chay hàng của Hoa kiều$/], ["phong trào “vô sản hoá”. Cán bộ của Hội", /^Vào nhà máy, hầm mỏ, đồn điền/], ["lễ truy điệu Phan Châu Trinh", /^Khơi dậy lòng yêu nước/], // Bài 5, tr. 22–24
+  ["mở nhiều lớp huấn luyện cho thanh niên yêu nước", /^Đào tạo được lớp cán bộ đầu tiên/], ["có tới ba tổ chức cộng sản ra đời", /^Khuynh hướng vô sản đã lớn mạnh/], ["coi dân cày nghèo là chỗ dựa", /^Đoàn kết đông đảo các tầng lớp/], ["được coi là bước ngoặt của cách mạng nước ta", /có đường lối đúng, do giai cấp công nhân lãnh đạo$/],
+  ["Những yếu tố nào đã gặp gỡ", /^Chủ nghĩa Mác – Lê-nin, phong trào công nhân/], // Bài 6, tr. 27–29
+  ["phong trào Đông Dương đại hội", /ghi lại nguyện vọng của dân/], ["góc trưng bày về phong trào cách mạng", /^Cuốn sách Vấn đề dân cày/], // Bài 7, tr. 32–33
+  ["nơi cư trú của các dân tộc ở nước ta", /nhiều dân tộc sống xen kẽ với nhau$/], ["tỉ số giới tính khi sinh của nước ta", /^Tuyên truyền coi con gái như con trai/], // Địa lí Bài 1, tr. 117–119
+  ["Dân cư nước ta phân bố không đều", /^Nơi đông dân khó lo đủ việc làm/], ["Vì sao thanh niên khó tìm việc hơn", /chưa có tay nghề và kinh nghiệm$/], ["ngày càng ít lao động từ 15 đến 24 tuổi", /đang già đi/], // Bài 2, 3, tr. 120–126
+  ["“khai thác IUU” là cách gọi của việc làm nào", /trái phép, không khai báo/], ["Dựa vào nguồn gốc hình thành", /^Rừng tự nhiên và rừng trồng$/], ["không dùng gỗ do phá rừng mà có", /^Dùng gỗ rừng trồng có chứng chỉ/], // Bài 6, tr. 136–140
+  ["nhà máy điện gió lớn", /^Quảng Trị, Khánh Hoà, Cà Mau$/], ["Nhờ các hiệp định thương mại tự do", /^Có thêm nơi bán hàng/] // Bài 8, tr. 143, 147
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu của các đề cố định, mỗi câu ghi src)
 [L, G].forEach((s) => {
   const p = bank(s.pool), de = s.from.map(bank);
   assert.ok(de.every((d) => d.minutes === p.minutes && d.n === p.n && d.questions.length === d.n), s.pool + ": các đề cùng số phút, số câu như danh mục");
-  assert.equal(p.questions.length, sum(de.map((d) => d.n)), s.pool + ": kho là câu của các đề cố định, không có câu riêng");
-  assert.ok(p.questions.every((q) => s.from.includes(q.src)), s.pool + ": câu nào cũng thuộc một đề cố định");
+  const rieng = p.questions.filter((q) => q.src === s.pool), dem = {};
+  rieng.forEach((q) => { const k = q.topic + "|" + q.lv; dem[k] = (dem[k] || 0) + 1; });
+  assert.deepEqual(dem, THEM[s.pool], s.pool + ": câu riêng đúng chủ đề, mức ghi ở THEM");
+  assert.equal(p.questions.length, sum(de.map((d) => d.n)) + rieng.length, s.pool + ": kho = câu của các đề cố định + câu riêng");
+  assert.ok(p.questions.every((q) => s.from.includes(q.src) || q.src === s.pool), s.pool + ": câu nào cũng thuộc một đề cố định hoặc là câu riêng");
   KHO[s.pool] = p.questions;
 });
-const kho = Object.values(KHO).flat();
+const kho = Object.values(KHO).flat(), rieng = kho.filter((q) => q.src === L.pool || q.src === G.pool);
 let n = 0;
 const checked = new Set();
+const dapAn = (q) => (q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.type === "match" ? q.r.slice(0, q.l.length) : q.o[0]);
 CHECKS.forEach((c) => {
   const m = kho.filter((q) => q.q.includes(c.has));
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.type === "order" ? q.o : q.o[0];
+  const want = c.right(q), got = dapAn(q);
   if (typeof want === "number") assert.ok(typeof got === "number" && close(got, want), at + ": đáp án " + got + ", tính được " + want);
   else assert.deepEqual(got, want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   checked.add(q); n++;
+});
+// câu trắc nghiệm còn lại của câu riêng so với bảng DAP_AN
+const theoBang = (q, re) => assert.deepEqual(q.o.filter((o) => re.test(o)), [q.o[0]], "đáp án đúng theo bảng DAP_AN: " + q.q.slice(0, 60));
+DAP_AN.forEach(([has, re]) => {
+  const m = rieng.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng, có ${m.length}`);
+  assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu trắc nghiệm chưa có ở CHECKS: " + has); theoBang(m[0], re); checked.add(m[0]); n++;
+});
+assert.deepEqual(rieng.filter((q) => !checked.has(q)).map((q) => q.q.slice(0, 60)), [], "câu riêng nào cũng có kiểm tra đáp án (CHECKS, DAP_AN)");
+{ // tỉ số giới tính khi sinh, tỉ lệ thất nghiệp của thanh niên ghi trong đề đúng sách (3,5 lần mức chung là gần 8%)
+  const tim = (has) => rieng.find((q) => q.q.includes(has));
+  assert.equal(so(/là ([\d,]+) bé trai\/100 bé gái/, tim("tỉ số giới tính khi sinh của nước ta").q)[0], SO_LIEU.gioiTinhKhiSinh);
+  const [p, g] = so(/ở nước ta gần (\d+)%, gấp khoảng ([\d,]+) lần mức chung/, tim("Vì sao thanh niên khó tìm việc hơn").q); assert.ok(g * SO_LIEU.thatNghiep2024 < p && g * SO_LIEU.thatNghiep2024 > p - 0.5);
+}
+// câu riêng đúng/sai 4 ý: lời giải nói từng ý đúng hay sai như đáp án
+rieng.filter((q) => q.type === "tf4").forEach((q) => q.a.forEach((a, i) => assert.ok(new RegExp(`${"abcd"[i]}\\)(?:, [a-d]\\))* ${a ? "Đúng" : "Sai"}`).test(q.x), `lời giải ý ${"abcd"[i]} ghi “${a ? "Đúng" : "Sai"}”: ${q.q.slice(0, 40)}`)));
+/* cài lỗi vào từng câu riêng: đổi lựa chọn đúng, đảo từng ý Đ/S, đổi chỗ hai ô nối, đổi đáp số, đổi từng số trong đề (câu tính bằng số
+   liệu) thì phép kiểm ở trên phải báo; câu chưa sửa thì không báo */
+let caiLoi = 0;
+rieng.forEach((q) => {
+  const c = CHECKS.find((k) => q.q.includes(k.has)), d = DAP_AN.find(([k]) => q.q.includes(k));
+  const xet = (x) => { if (!c) return theoBang(x, d[1]); const w = c.right(x), g = dapAn(x); if (typeof w === "number") assert.ok(close(g, w)); else assert.deepEqual(g, w); };
+  const doi = (a, i, j) => { const b = a.slice(); [b[i], b[j]] = [b[j], b[i]]; return b; }, bao = (sua, ten1) => { caiLoi++; assert.throws(() => xet(Object.assign({}, q, sua)), undefined, `cài lỗi không báo (${ten1}): ${q.q.slice(0, 60)}`); };
+  xet(q);
+  if (q.type === "mc") [1, 2, 3].forEach((i) => bao({ o: doi(q.o, 0, i) }, "đổi lựa chọn đúng"));
+  if (q.type === "tf4") q.a.forEach((_, i) => bao({ a: q.a.map((v, k) => (k === i ? !v : v)) }, "đảo ý " + "abcd"[i]));
+  if (q.type === "match") q.l.forEach((_, i) => bao({ r: doi(q.r, i, i + 1) }, "đổi ô nối"));
+  if (q.type === "num") [q.ans + 1, q.ans * 10].forEach((v) => bao({ ans: v }, "đổi đáp số"));
+  if (c && (q.svg || /So sánh Chiến tranh|^Tỉ lệ tăng dân số nước ta năm 1999|vào năm 2024/.test(q.q))) {
+    const s = q.svg ? "svg" : "q", cu = q[s]; [...cu.matchAll(q.svg ? />(\d+(?:,\d)?)<\/text>/g : /\d+(?:,\d+)?/g)].filter((m) => q.svg || !/^(1999|2024|1)$/.test(m[0])).forEach((m) => {
+      const v = String(val(q.svg ? m[1] : m[0]) + 1).replace(".", ","), at = m.index + (q.svg ? 1 : 0), dai = (q.svg ? m[1] : m[0]).length; bao({ [s]: cu.slice(0, at) + v + cu.slice(at + dai) }, "đổi số " + (q.svg ? m[1] : m[0])); });
+  }
 });
 // câu trả lời bằng số, câu điền có đáp án là số, câu có hình, câu sắp xếp nào cũng phải được tính lại ở trên
 kho.filter((q) => q.type === "num" || q.svg || q.type === "order" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
@@ -346,6 +468,22 @@ const daAn = (q) => (q.type === "mc" ? q.o[0] : q.type === "fill" ? q.ans[0] : q
       assert.ok(d.questions.every((q) => q.src !== lam), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
     }
   });
+  // câu riêng nằm ở ô có rút câu
+  K.filter((q) => q.src === s.pool).forEach((q) => assert.ok(M[q.topic] && M[q.topic][q.lv - 1] > 0, s.pool + ": câu riêng ở ô không rút: " + q.q.slice(0, 50)));
+  if (!Object.keys(THEM[s.pool]).length) return;
+  // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của môn (gộp mọi kì của khối 9; đề “Ôn chủ đề” rút 10 câu)
+  const cauMon = new Map();
+  BANKS.filter((b) => b.grade === 9 && b.subject === p.subject).forEach((b) => (b.pool ? b.questions.filter((q) => q.src === b.id) : b.questions)
+    .filter((q) => q.type !== "essay").forEach((q) => cauMon.set(Quiz.key(q), q)));
+  Object.keys(M).forEach((t) => { const c = [...cauMon.values()].filter((q) => q.topic === t).length; assert.ok(c >= 10, `${s.pool}: chủ đề “${t}” chỉ có ${c} câu chấm tự động`); });
+  // đề bài của câu riêng không có chuỗi 6 từ trùng đề bài câu khác của kho (bỏ dấu, bỏ cụm hỏi chung; tên hai cuộc chiến tranh thế giới,
+  // mỗi tên sáu tiếng, tính là một từ)
+  const tu6 = (q) => { const w = q.q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/moi (nhan dinh|nhan xet|y) sau( ve [^?]*)? dung hay sai/g, " ").replace(/chien tranh the gioi thu (nhat|hai)/g, "chientranh$1").replace(/[^a-z0-9]+/g, " ").trim().split(" ");
+    return new Set(w.slice(5).map((x, i) => w.slice(i, i + 6).join(" "))); };
+  K.filter((q) => q.src === s.pool).forEach((a) => K.filter((b) => b !== a).forEach((b) => {
+    const A = tu6(a), chung = [...tu6(b)].filter((c) => A.has(c));
+    assert.equal(chung.length, 0, `${s.pool}: đề bài câu riêng trùng chuỗi 6 từ “${chung[0]}” với câu khác của kho: ${a.q.slice(0, 50)}`);
+  }));
 });
 // Lịch sử và Địa lí: số câu Lịch sử, Địa lí của mỗi đề ghi đúng ở note (chủ đề Lịch sử đứng trước “Dân tộc và dân số”)
 {
@@ -402,7 +540,7 @@ const doLo = (qs, tenCau, cungLuc) => {
   return { lo, chuLo };
 };
 const ten = new Map();
-[L, G].forEach((s) => s.from.forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/9-gk1-/, "-") + "#" + (i + 1)))));
+[L, G].forEach((s) => s.from.concat(s.pool).forEach((id) => KHO[s.pool].filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace(/9-gk1-/, "-") + "#" + (i + 1)))));
 const loAll = [], chuAll = [];
 [L, G].forEach((s) => {
   // mọi cặp câu của kho
@@ -423,8 +561,8 @@ Object.entries(NGAY_CU).forEach(([t, ds]) => {
   KHO[L.pool].filter((q) => q.topic === t).forEach((q) => ds.filter((g) => chu(q).some((s) => coCum(s, g))).forEach((g) => loAll.push(`${ten.get(q)}: ngày ${g} của câu về trình tự thời gian ở kho cuối kì I`)));
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
-// đã xem (Phiên N9-gk1-lsdl-gdcd): …
-const DA_XEM = [];
+// đã xem (Phiên BS9-hk1-lsdl-a): câu nối phong trào với nước có tên In-đô-nê-xi-a, không nói đảng cộng sản nước nào ra đời sớm nhất
+const DA_XEM = ["lsdl-ngau-nhien#16 → lsdl-de1#3: In-đô-nê-xi-a"];
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 45”, ngày tháng của câu về thứ tự, lựa chọn đúng, cặp nối
@@ -460,7 +598,7 @@ const GOP = ["thanh pho ho chi minh", "trung du va mien nui phia bac", "duyen ha
   "san xuat che bien thuc pham", "song co li tuong", "hoat dong cong dong", "thanh nien tinh nguyen", "hoi chu thap do", "doi thieu nien tien phong",
   "ti le lao dong da qua dao tao", "gin giu va phat huy truyen thong van hoa dan toc",
   // của tests/lsdl-gdcd9-ck1.js
-  "ton duc thang", "nguyen thai hoc", "nguyen an ninh", "dang cong san phap", "dang xa hoi phap", "dong duong cong san dang", "an nam cong san dang",
+  "hoi nhung nguoi yeu nuoc viet nam tai phap", "lien minh thanh nien ma lay a", "ton duc thang", "nguyen thai hoc", "nguyen an ninh", "dang cong san phap", "dang xa hoi phap", "dong duong cong san dang", "an nam cong san dang",
   "dong duong cong san lien doan", "hoi lien hiep thuoc dia", "cong dong kinh te chau au", "cong dong than thep chau au", "lien minh chau au",
   "hoi dong tuong tro kinh te", "khoi quan su bac dai tay duong", "hiep uoc vac sa va", "ke hoach mac san", "chinh sach cong san thoi chien",
   "chinh sach lang gieng than thien", "hiep uoc an ninh my nhat", "cong hoa nhan dan trung hoa", "lien bang xo viet", "chu nghia mac le nin",
@@ -498,5 +636,5 @@ if (SACH.length) {
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + bao(boChuoi(ds, 5), 5).join("\n"));
   assert.deepEqual(bao(boChuoi(ds, 8), 8), [], "chuỗi 8 từ trùng câu của kho khác");
 }
-console.log(n, "câu, ý đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu, " + [L, G].map((s) => s.from.length + " đề cố định " + bank(s.pool).n + " câu").join(" và ") + ".");
+console.log(n, "câu, ý đã tính lại, đọc lại hình hoặc so với bảng đáp án (hai ngân hàng); " + caiLoi + " lỗi cài vào câu riêng đều bị báo; kho " + kho.length + " câu, " + [L, G].map((s) => s.from.length + " đề cố định " + bank(s.pool).n + " câu").join(" và ") + ".");
 console.log("MATH OK");

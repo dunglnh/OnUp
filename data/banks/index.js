@@ -1065,11 +1065,11 @@ window.ONTAP_SEED_BANKS = [
       "Cơ chế tiến hoá": [0, 0, 1], "Sự phát sinh và phát triển sự sống trên Trái Đất": [1, 0, 0] } } },
 
   /* Lịch sử và Địa lí 9 · Kiểm tra giữa học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–8, Địa lí Bài 1–8; Phiên
-     N9-gk1-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia đình. Phạm vi theo ma trận đề giữa kì I tra được. Kho câu = 50 câu của 2
-     đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công
+     N9-gk1-lsdl-gdcd). Phạm vi theo ma trận đề giữa kì I tra được. Kho câu = 50 câu của 2 đề cố định + 51 câu riêng trong file (Phiên
+     BS9-hk1-lsdl-a thêm để 12 chủ đề có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công
      văn 7991): 12 câu Lịch sử (Bài 4, 5, 7, 8 mỗi bài 2 câu, các bài khác 1 câu; chữ chủ đề như kho cuối kì I), 13 câu Địa lí (Nông
      nghiệp 3 câu, gồm bài thực hành Bài 7; Lao động và việc làm gồm bài thực hành Bài 4; các chủ đề khác mỗi chủ đề 2 câu). Hai đề cố
-     định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu ô đó rút. */
+     định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng chỉ ở ô có rút. */
   { id: "lsdl9-gk1-de1", title: "Lịch sử và Địa lí 9 · Giữa kì I · Đề 1", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js" },
   { id: "lsdl9-gk1-de2", title: "Lịch sử và Địa lí 9 · Giữa kì I · Đề 2", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js" },
   { id: "lsdl9-gk1-ngau-nhien", title: "Lịch sử và Địa lí 9 · Giữa kì I · Đề ngẫu nhiên", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js",
@@ -1081,11 +1081,11 @@ window.ONTAP_SEED_BANKS = [
       "Lâm nghiệp và thuỷ sản": [1, 0, 1], "Công nghiệp": [1, 1, 0] } } },
 
   /* Lịch sử và Địa lí 9 · Kiểm tra cuối học kì I (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 1–12, Địa lí Bài 1–13; Phiên
-     N9-ck1-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào
-     cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): 12 câu Lịch sử (mỗi bài 1
-     câu; chữ chủ đề theo tên bài của sách, rút gọn), 13 câu Địa lí (Bài 1, 2, 3, 6, 10 mỗi bài 1 câu; Nông nghiệp, Công nghiệp, Vùng
-     Trung du và miền núi phía Bắc, Vùng Đồng bằng sông Hồng mỗi chủ đề 2 câu; Bài 4, 7, 9, 11 là bài thực hành, không ra câu riêng).
-     Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có đúng 2 câu, gấp đôi số câu ô đó rút. */
+     N9-ck1-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định + 3 câu riêng trong file (Phiên BS9-hk1-lsdl-a thêm ở hai ô không có trong
+     ma trận giữa kì I), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991):
+     12 câu Lịch sử (mỗi bài 1 câu; chữ chủ đề theo tên bài của sách, rút gọn), 13 câu Địa lí (Bài 1, 2, 3, 6, 10 mỗi bài 1 câu; Nông
+     nghiệp, Công nghiệp, Vùng Trung du và miền núi phía Bắc, Vùng Đồng bằng sông Hồng mỗi chủ đề 2 câu; Bài 4, 7, 9, 11 là bài thực
+     hành, không ra câu hỏi). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
   { id: "lsdl9-ck1-de1", title: "Lịch sử và Địa lí 9 · Cuối kì I · Đề 1", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js" },
   { id: "lsdl9-ck1-de2", title: "Lịch sử và Địa lí 9 · Cuối kì I · Đề 2", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js" },
   { id: "lsdl9-ck1-ngau-nhien", title: "Lịch sử và Địa lí 9 · Cuối kì I · Đề ngẫu nhiên", grade: 9, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "9-lsdl.js",
@@ -4274,12 +4274,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Cơ chế tiến hoá", 10, "ck2"], ["Sự phát sinh và phát triển sự sống trên Trái Đất", 10, "ck2"]
   ],
   "9-lsdl.js": [
-    ["Nước Nga và Liên Xô (1918 – 1945)", 4, "gk1 ck1"], ["Châu Âu và nước Mỹ (1918 – 1945)", 4, "gk1 ck1"],
-    ["Châu Á (1918 – 1945)", 4, "gk1 ck1"], ["Chiến tranh thế giới thứ hai", 6, "gk1 ck1"],
-    ["Phong trào dân tộc dân chủ (1918 – 1930)", 6, "gk1 ck1"], ["Nguyễn Ái Quốc và sự thành lập Đảng", 4, "gk1 ck1"],
-    ["Phong trào cách mạng (1930 – 1939)", 6, "gk1 ck1"], ["Cách mạng tháng Tám năm 1945", 10, "gk1 ck1 gk2"],
-    ["Dân tộc và dân số", 6, "gk1 ck1"], ["Phân bố dân cư và quần cư", 6, "gk1 ck1"], ["Lao động và việc làm", 6, "gk1 ck1"],
-    ["Nông nghiệp", 10, "gk1 ck1"], ["Lâm nghiệp và thuỷ sản", 6, "gk1 ck1"], ["Công nghiệp", 8, "gk1 ck1"], ["Chiến tranh lạnh", 2, "ck1"],
+    ["Nước Nga và Liên Xô (1918 – 1945)", 10, "gk1 ck1"], ["Châu Âu và nước Mỹ (1918 – 1945)", 10, "gk1 ck1"],
+    ["Châu Á (1918 – 1945)", 10, "gk1 ck1"], ["Chiến tranh thế giới thứ hai", 10, "gk1 ck1"],
+    ["Phong trào dân tộc dân chủ (1918 – 1930)", 10, "gk1 ck1"], ["Nguyễn Ái Quốc và sự thành lập Đảng", 10, "gk1 ck1"],
+    ["Phong trào cách mạng (1930 – 1939)", 10, "gk1 ck1"], ["Cách mạng tháng Tám năm 1945", 10, "gk1 ck1 gk2"],
+    ["Dân tộc và dân số", 10, "gk1 ck1"], ["Phân bố dân cư và quần cư", 10, "gk1 ck1"], ["Lao động và việc làm", 10, "gk1 ck1"],
+    ["Nông nghiệp", 10, "gk1 ck1"], ["Lâm nghiệp và thuỷ sản", 10, "gk1 ck1"], ["Công nghiệp", 10, "gk1 ck1"], ["Chiến tranh lạnh", 2, "ck1"],
     ["Liên Xô và Đông Âu (1945 – 1991)", 2, "ck1"], ["Nước Mỹ và Tây Âu (1945 – 1991)", 2, "ck1"],
     ["Mỹ La-tinh và châu Á (1945 – 1991)", 2, "ck1"], ["Dịch vụ", 2, "ck1"], ["Vùng Trung du và miền núi phía Bắc", 4, "ck1"],
     ["Vùng Đồng bằng sông Hồng", 10, "ck1 gk2"], ["Năm đầu sau Cách mạng tháng Tám", 10, "gk2"],
