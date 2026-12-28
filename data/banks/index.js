@@ -789,6 +789,11 @@ window.ONTAP_SEED_BANKS = [
       "Căn bậc ba và căn thức bậc ba": [1, 0, 0], "Tỉ số lượng giác của góc nhọn": [1, 1, 0], "Hệ thức giữa cạnh và góc trong tam giác vuông": [0, 1, 1],
       "Mở đầu về đường tròn": [1, 0, 0], "Cung và dây của một đường tròn": [0, 1, 0], "Độ dài cung tròn, diện tích hình quạt tròn": [0, 1, 1],
       "Vị trí tương đối của đường thẳng và đường tròn": [1, 0, 1], "Vị trí tương đối của hai đường tròn": [1, 0, 0] } } },
+  /* Toán 9 · Cuối kì I · đề soạn theo đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N9-dc1-toan). Khung như
+     đề thật: 90 phút, tự luận, 10 điểm; Hà Nội 5 bài, 12 ý, TP.HCM 6 bài, 11 ý, điểm từng ý theo hướng dẫn chấm. Soạn mới, không chép đề của Sở.
+     Đề cố định, gắn vào ck1-l9, không ở from của toan9-ck1-ngau-nhien. Kiểm tra: tests/theoso-toan9-ck1.js. */
+  { id: "toan9-ck1-hn2026", title: "Toán 9 · Cuối kì I · Theo đề Hà Nội 2026", grade: 9, subject: "Toán", minutes: 90, n: 12, file: "9-toan.js", pts: 10 },
+  { id: "toan9-ck1-hcm2026", title: "Toán 9 · Cuối kì I · Theo đề TP.HCM 2026", grade: 9, subject: "Toán", minutes: 90, n: 11, file: "9-toan.js", pts: 10 },
 
   /* Toán 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 9 tập hai: Chương VI Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn,
      Bài 18–21; Chương IX Đường tròn ngoại tiếp và đường tròn nội tiếp, Bài 27–30; Phiên N9-gk2-toan). Phạm vi theo các đề giữa kì II

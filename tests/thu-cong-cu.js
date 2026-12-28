@@ -34,6 +34,8 @@ try {
   // script khai SO_KHO thì lấy hằng đó thay cho tên file: ta-lsdl-tin6-gk1.js không so kho Tiếng Anh 6, lsdl-tin6-ck1.js so cả kho GDCD 6
   const giuCua = (f) => (D.scriptSoKho().find((s) => s.f === f) || { giu: [] }).giu;
   assert.ok(giuCua("ta-lsdl-tin6-gk1.js").includes("lsdl6-gk1") && !giuCua("ta-lsdl-tin6-gk1.js").includes("ta6-gk1") && giuCua("lsdl-tin6-ck1.js").includes("gdcd6-ck1"), "scriptSoKho đọc hằng SO_KHO của script");
+  // script theoso-… giữ đúng các đề soạn theo đề của Sở của môn, kì đó, không giữ kho cùng kì (Phiên N9-dc1-toan)
+  assert.ok(["toan9-ck1-hn2026", "toan9-ck1-hcm2026"].every((k) => giuCua("theoso-toan9-ck1.js").includes(k)) && !giuCua("theoso-toan9-ck1.js").includes("toan9-ck1") && giuCua("toan9-ck1.js").join() === "toan9-ck1", "scriptSoKho: tên theoso-… cho ra mã đề theo đề của Sở");
   // công cụ xem, tìm
   let r = chay("xem-chu-de.js", ["12-lichsu.js"]);
   assert.equal(r.ma, 0, r.ra); assert.ok(/Liên hợp quốc/.test(r.ra), "xem-chu-de.js: bảng chủ đề có “Liên hợp quốc”");
