@@ -1426,7 +1426,7 @@ WCAG 2.2, tiêu chí 2.4.11 (mức AA): chỗ đang focus không được khuấ
 
 ### Đợt UAT 28/12/2026 · X108–X116 (Phiên UX31, UX32, K8; phiên ứng viên UX33)
 
-Cách chạy ở mục 3 (đoạn “Đợt UAT 28/12/2026”). Chủ app giao cùng ngày: “Còn thiếu lời giao việc cho task nào thì lên thêm luôn”, nên UX31, UX32, K8 vào thẳng bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (sửa `js/`, chủ app Merge). UX33 lớn, đổi dữ liệu của hồ sơ, nên chờ chủ app chọn; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). Ảnh đề xuất chụp từ bản PD sửa thử ngoài repo, chữ và số đúng như phần chốt.
+Cách chạy ở mục 3 (đoạn “Đợt UAT 28/12/2026”). Chủ app giao cùng ngày: “Còn thiếu lời giao việc cho task nào thì lên thêm luôn”, nên UX31, UX32, K8 vào thẳng bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (sửa `js/`, chủ app Merge). UX33 lớn, đổi dữ liệu của hồ sơ, nên chờ chủ app chọn; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). Ảnh đề xuất chụp từ bản PD sửa thử ngoài repo, chữ và số đúng như phần chốt. Khung Figma: section [UX31–UX33](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=686-7889), J1, J2 (UX32), E1, E2 (UX31), F1, F2 (UX33); K8 không có khung.
 
 #### Phiên UX32 · Kì đã qua có nhóm riêng ở tab Bài ôn (X113)
 
@@ -1638,7 +1638,7 @@ UI3d, K6, K5 và phần giao diện của các phiên 9af, 9ad, 9ag, 9ac, 9ak, 9
 - Lỗi mới L73–L80 ở nhóm AF của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md); mã lỗi tiếp theo L81.
 - Chữ trong hình 12,7px ở máy rộng 360px (PR #571: 866 trong 1 638 hình vẽ cỡ 14 trên khung 320): chấp nhận, kém mức 13px 0,3px và phóng to được; hình mới dùng cỡ 15.
 - Lời giao việc của UI3d bỏ khỏi mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
-- Figma: ghi chú section UI3 thêm mục kiểm thử UI3d; section “UX31–UX33” mới, có khung màn đề xuất.
+- Figma: ghi chú section UI3 thêm mục kiểm thử UI3d; section [UX31–UX33](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=686-7889) mới, sáu khung đề xuất, mỗi khung sáng và tối (J1, J2: UX32; E1, E2: UX31; F1, F2: UX33). Vẽ lại theo code: S6 (link “Ôn cho kì này →” ngay dưới ngày thi), W3 (dòng “Chấm sau cũng được: …”), 68 nhãn chữ hoa trong các khung vẽ trước UX26 thành chữ thường.
 
 UI3c kiểm thử ngày 24/12/2026 trên `main` `4497bea` (sau PR #520 và các phiên gộp tới sáng 24/12: D2, làm đề lớp 10, 11), bản lưu trên máy, 360 × 740 sáng và tối; bốn bài ôn dạng trang mở riêng; Khu phụ huynh, trang admin qua ảnh và số đo của `tests/supabase/cloud-e2e.js`. Gia đình mẫu như lượt 23/12. `node tests/kiem-tra-de.js` in DE OK, `node tests/e2e.js` in E2E OK (85 bước), `cloud-e2e.js` in CLOUD E2E OK (206 kiểm tra).
 
