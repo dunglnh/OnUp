@@ -66,13 +66,13 @@ Object.entries(VAN_DE).forEach(([id, ds]) => ds.forEach((re) => {
    «Dừa ơi» (1/1966): Lê Anh Xuân (Ca Lê Hiến, 1940 – 1968); Thi Viện, thohay.vn. «Cúc hoa», bài 5: Huyền Quang (1254 – 1334); Thi Viện (theo «Thơ văn Lý –
    Trần», tập II), Wikipedia. «Hồn cúc» («Lệ Thanh thi tập»): Hàn Mặc Tử (1912 – 1940); Thi Viện, hai trang chép lại tập thơ, ghi giống nhau; bài «Mơ hoa»
    (Wikisource) có hai câu gần giống («Xiêm áo hôm nay tề chỉnh quá / Dám ôm hồn cúc ở trong sương») nhưng là bài khác.
-   NGOAI: chữ trong «» không lấy từ văn bản: cách nói khác của câu trả lời, bài mẫu, lời hẹn thường ngày. */
+   NGOAI: chữ trong «» không lấy từ văn bản: cách nói khác của câu trả lời, bài mẫu, lời hẹn thường ngày, nút «Một phần» của màn tự chấm. */
 const TRICH = {
   "Dừa ơi": ["Dừa vẫn đứng hiên ngang cao vút", "Lá vẫn xanh rất mực dịu dàng", "Rễ dừa bám sâu vào lòng đất", "Như dân làng bám chặt quê hương."],
   "Cúc hoa": ["Hoa tại trung đình, nhân tại lâu,", "Phần hương độc toạ tự vong ưu.", "Chủ nhân dữ vật hồn vô cạnh,", "Hoa hướng quần phương xuất nhất đầu."],
   "Hồn cúc": ["Bấy lâu sát ngõ, chẳng ngăn tường", "Không dám sờ tay sợ lấm hương", "Xiêm áo đêm nay tề chỉnh quá", "Muốn ôm hồn cúc ở trong sương."]
 };
-const NGOAI = { "hn26#5": [/^Dừa ơi$/], "hn26#6": [/^khi nào (rảnh|giỏi hơn)$/], "hcm26#1": [/^vì sao chúng ta cần tập nhìn kĩ mọi điều quanh mình$/, /^chuyện xem tranh ở bảo tàng$/], "hcm26#5": [/^Với tôi, đó là /] };
+const NGOAI = { "hn26#5": [/^Dừa ơi$/], "hn26#6": [/^khi nào (rảnh|giỏi hơn)$/, /^Một phần$/], "hcm26#1": [/^vì sao chúng ta cần tập nhìn kĩ những điều quanh mình$/, /^chuyện xem tranh ở bảo tàng$/], "hcm26#5": [/^Với tôi, đó là /], "hcm26#6": [/^Một phần$/] };
 const trich = (b) => soatTrich(b, NGOAI, { "hn26#5": TRICH["Dừa ơi"].join(" ") }), soTrich = sum(DE.map(trich));
 
 /* ---------- tính lại từ chữ của văn bản ---------- */
@@ -96,17 +96,17 @@ const RIENG = {
     const lap = "Ở nơi đất ít hơn đá,", ta = "người ta "; K.forEach((k, g) => assert.ok(k[0] === lap && k[1].startsWith(ta), `hn26#3: khổ ${g + 1} mở đầu bằng khuôn câu «${lap} / ${ta}…»`));
     assert.ok(D.filter((l) => l === lap).length === K.length && D.filter((l) => l.startsWith(ta)).length === K.length, "hn26#3: khuôn câu không có ở chỗ khác");
     assert.ok(q3.rubric[0].c.includes(`«${lap} / người ta…»`) && q3.x.startsWith(`Cả ${SO[K.length]} khổ thơ đều mở ra bằng một khuôn câu: «${lap} / người ta…»`) && q3.x.includes(`${SO[K.length]} lần nhắc «đất ít hơn đá» là ${SO[K.length]} lần`), "hn26#3: số lần lặp");
-    const viec = /rồi tới điều con người làm: ([^.]+)\./.exec(q3.x)[1].split(", "); assert.ok(viec.length === K.length && viec.slice(0, 4).every((v, g) => K[g][1].startsWith(ta + v)) && /ít nói chuyện bỏ đi/.test(K[4][1]) && viec[4] === "ở lại", "hn26#3: việc làm theo thứ tự các khổ");
+    const viec = /rồi tới điều con người làm: ([^.]+)\./.exec(q3.x)[1].split(", "); assert.ok(viec.length === K.length && viec.slice(0, 4).every((v, g) => K[g][1].startsWith(ta + v)) && /ít nhắc chuyện rời đi/.test(K[4][1]) && viec[4] === "ở lại", "hn26#3: việc làm theo thứ tự các khổ");
     /* Câu 4: bốn dòng liền nhau của khổ ba */
     const hoi = trongNgoac(q4.q)[0].split("\n"), dau = K[2].indexOf(hoi[0]); assert.ok(hoi.length === 4 && dau >= 0, "hn26#4: bốn dòng của khổ ba"); assert.deepEqual(K[2].slice(dau, dau + 4), hoi, "hn26#4: chép đúng bốn dòng liền nhau");
     assert.ok(q4.x.includes(`«${hoi[0]}» chỉ ${SO[tieng(hoi[0]).length]} tiếng`), "hn26#4: số tiếng của dòng đầu"); [q4.x].concat(q4.rubric.map((r) => r.c)).flatMap(trongNgoac).forEach((s) => assert.ok(gon(hoi.join(" ")).includes(gon(s)), `hn26#4: «${s}» không có ở bốn dòng thơ`));
     /* Câu 5: đoạn trích đúng bản đã đối chiếu; chữ trích ở gợi ý lấy từ khổ thơ cuối hoặc đoạn trích, có cả hai */
-    khopDong("hn26#5, «Dừa ơi»", trongNgoac(q5.q)[0], TRICH["Dừa ơi"]); assert.ok(q5.q.endsWith("(Trích «Dừa ơi», Lê Anh Xuân, 1966)") && /khổ thơ cuối/.test(q5.q) && /^Về nội dung/.test(deBai(q5)), "hn26#5: hỏi về nội dung, khổ thơ cuối, ghi nguồn đoạn trích");
+    khopDong("hn26#5, «Dừa ơi»", trongNgoac(q5.q)[0], TRICH["Dừa ơi"]); assert.ok(q5.q.endsWith("\n(Trích «Dừa ơi», Lê Anh Xuân; bài thơ viết tháng 1/1966, khi rặng dừa quê ông còn hằn vết đạn)") && /khổ thơ cuối/.test(q5.q) && /^Về nội dung/.test(deBai(q5)), "hn26#5: hỏi về nội dung, khổ thơ cuối, ghi nguồn đoạn trích");
     const A = gon(cuoi.join(" ")), B = gon(TRICH["Dừa ơi"].join(" ")), tr5 = trongNgoac(q5.x).map(gon); tr5.forEach((s) => assert.ok(A.includes(s) || B.includes(s), `hn26#5: «${s.trim()}» không có ở khổ thơ cuối, đoạn trích`)); assert.ok(tr5.filter((s) => A.includes(s)).length >= 3 && tr5.filter((s) => B.includes(s)).length >= 2, "hn26#5: trích cả hai đoạn");
-    assert.equal(B.split(" vẫn ").length - 1, SO.indexOf(/nơi thì (\S+) chữ «vẫn»/.exec(q5.x)[1]), "hn26#5: số chữ «vẫn»");
+    assert.equal(q5.x.split("«vẫn»").length, B.split(" vẫn ").length, "hn26#5: gợi ý nhắc đủ các chữ «vẫn» của đoạn trích");
     /* Câu 6: chữ trích là chữ của ý kiến; dàn ý trở về hình ảnh có trong bài thơ */
     const yk = /Có ý kiến cho rằng: ([^\n]+)\n/.exec(q6.q)[1]; trongNgoac([q6.x].concat(q6.rubric.map((r) => r.c)).join(" ")).filter((s) => !NGOAI["hn26#6"].some((re) => re.test(s))).forEach((s) => assert.ok(gon(yk).includes(gon(s)), `hn26#6: «${s}» không có trong ý kiến`));
-    ["hốc đá", "ba hạt ngô"].forEach((s) => assert.ok(D.join(" ").includes(s) && q6.x.includes(s), `hn26#6: dàn ý nhắc «${s}» của bài thơ`)); coDu("hn26#6", q6.x, ["Nguyễn Ngọc Ký", "(William Kamkwamba)"]);
+    ["hốc đá", "đôi hạt ngô"].forEach((s) => assert.ok(D.join(" ").includes(s) && q6.x.includes(s), `hn26#6: dàn ý nhắc «${s}» của bài thơ`)); coDu("hn26#6", q6.x, ["Nguyễn Ngọc Ký", "(William Kamkwamba)"]);
   },
   "van12-ck1-hcm2026": (b) => {
     const [q1, q2, q3, q4, q5, q6] = b.questions, T = boChuThich(b.passages["hcm26-nhin-lau"].text), D = cacDoan(T), P = b.passages["hcm26-hoa-cuc"].text;
@@ -117,7 +117,7 @@ const RIENG = {
     /* Câu 1: vấn đề nghị luận: từ khoá có ở nhan đề và ở câu mở đầu đoạn (3), (4) */
     assert.ok(/nhìn lâu/i.test(tenVB(b.passages["hcm26-nhin-lau"])) && [D[2], D[3]].every((d) => /nhìn lâu/i.test(cauDau(d))) && /nhìn lâu/.test(q1.rubric[0].c) && q1.x.startsWith("Vấn đề nghị luận: giá trị của việc nhìn chậm, nhìn lâu"), "hcm26#1: vấn đề nghị luận");
     /* Câu 2: đoạn (3) có đúng hai câu mở bằng «Cần nhìn lâu», mỗi câu một lí do */
-    const cau3 = D[2].slice(4).split(/(?<=[.!?]) /), li = cau3.filter((s) => s.startsWith("Cần nhìn lâu")); assert.ok(li.length === 2 && /trước hết vì/.test(li[0]) && /còn vì/.test(li[1]) && /Đoạn \(3\)/.test(q2.q), "hcm26#2: hai lí do ở đoạn (3)");
+    const cau3 = D[2].slice(4).split(/(?<=[.!?]) /), li = cau3.filter((s) => s.startsWith("Cần nhìn lâu")); assert.ok(li.length === 2 && /trước hết vì/.test(li[0]) && /còn vì/.test(li[1]) && /^Ở đoạn \(3\), /.test(deBai(q2)), "hcm26#2: hai lí do ở đoạn (3)");
     [["bày ra hết trong cái nhìn đầu tiên"], ["kịp ngạc nhiên", "kịp tự hỏi", "có liên quan đến mình"]].forEach((ds, i) => { coDu(`hcm26#2: lí do ${i + 1}`, li[i], ds); coDu(`hcm26#2, ý chấm ${i + 1}`, q2.rubric[i].c, ds.slice(0, 2)); coDu("hcm26#2, gợi ý", q2.x, ds); });
     /* Câu 3: đoạn (2) nêu ý kiến của người khác rồi bác bỏ bằng câu hỏi, cái hại, hình ảnh so sánh; đoạn (3) nói vì sao cần nhìn lâu */
     const yk = /^\(2\) Có người cho rằng (?:thời nay )?([^.]+)\. Thoạt nghe có lí\. Nhưng /.exec(D[1]); assert.ok(yk && q3.rubric[0].c.endsWith(": " + yk[1]) && q3.x.startsWith(`– Ý kiến bị bác bỏ: «${yk[1]}».`), "hcm26#3: ý kiến bị bác bỏ");
@@ -131,10 +131,12 @@ const RIENG = {
     const ch = bai("Phiên âm:", 4), nghia = bai("Dịch nghĩa (Hoa cúc):", 4), hc = bai("Bài (2): «Hồn cúc», Hàn Mặc Tử", 4);
     khopDong("hcm26#6, «Cúc hoa»", ch.join("\n"), TRICH["Cúc hoa"]); khopDong("hcm26#6, «Hồn cúc»", hc.join("\n"), TRICH["Hồn cúc"]); assert.ok(P.startsWith("Bài (1): «Cúc hoa», Huyền Quang\nPhiên âm:\n"), "hcm26#6: tên bài (1)");
     tuTuyet(ch, "hcm26#6, «Cúc hoa»"); const v = tuTuyet(hc, "hcm26#6, «Hồn cúc»").map(van); assert.equal(new Set(v).size, 1, "hcm26#6: «Hồn cúc» một vần"); assert.ok([ch, hc].every((x) => tieng(x.join(" ")).length === 28) && q6.x.includes("thể thất ngôn tứ tuyệt, mỗi bài chỉ hai mươi tám chữ"), "hcm26#6: 28 chữ mỗi bài");
-    assert.ok(!/vàng|trắng|đỏ|tím|hồng|xanh/i.test(nghia.concat(hc).join(" ")) && /không tả màu hoa/.test(q6.x), "hcm26#6: hai bài không tả màu hoa"); assert.ok(/hoa cúc/.test(nghia[3]) && !/hoa cúc/.test(nghia.slice(0, 3).join(" ")) && /cúc/.test(hc[3]) && !/cúc/.test(hc.slice(0, 3).join(" ")) && q6.x.includes("câu kết đều dành cho hoa cúc"), "hcm26#6: câu kết dành cho hoa cúc");
+    assert.ok(!/vàng|trắng|đỏ|tím|hồng|xanh/i.test(nghia.concat(hc).join(" ")) && q6.x.includes("hầu như không tả màu sắc"), "hcm26#6: hai bài không tả màu hoa"); assert.ok(/hoa cúc/.test(nghia[3]) && !/hoa cúc/.test(nghia.slice(0, 3).join(" ")) && /cúc/.test(hc[3]) && !/cúc/.test(hc.slice(0, 3).join(" ")) && q6.x.includes("câu kết đều dành cho hoa cúc"), "hcm26#6: câu kết dành cho hoa cúc");
     const nam = ["Huyền Quang", "Hàn Mặc Tử"].map((s) => { const m = new RegExp(s + ", (\\d{4}) – (\\d{4}):").exec(P); return (+m[1] + +m[2]) / 2; }), cach = Math.round((nam[1] - nam[0]) / 100); assert.ok(q6.x.includes(`Cách nhau chừng ${SO[cach]} thế kỉ`), "hcm26#6: khoảng cách thế kỉ");
-    const giua = q6.rubric.slice(2, 10); assert.ok(gan(sum(giua.map((r) => r.p)), 4) && q6.x.includes(`${SO[giua.length]} ý giữa của thang (4 điểm) được nhiều nhất 2,5 điểm`) && [3, 3].every((k, i) => giua.filter((r) => r.c.startsWith(["Tương đồng", "Khác biệt"][i])).length === k), "hcm26#6: tám ý giữa của thang, 4 điểm, ba ý tương đồng, ba ý khác biệt");
-    coDu("hcm26#6, chú thích", P, ["vị tổ thứ ba của thiền phái Trúc Lâm", "người soạn dịch nghĩa", "bút danh Lệ Thanh", "Lấm: dính bẩn"]);
+    /* mức trần của hướng dẫn chấm: chỉ phân tích riêng từng bài thì phần 4 điểm được nhiều nhất 2,5 = các ý so sánh chọn «Một phần» (nửa điểm) + lí giải + đánh giá */
+    const giua = q6.rubric.slice(2, 10), ss = giua.filter((r) => /^(Tương đồng|Khác biệt) /.test(r.c)), con = giua.filter((r) => !ss.includes(r)); assert.ok(gan(sum(giua.map((r) => r.p)), 4) && ["Tương đồng", "Khác biệt"].every((s) => ss.filter((r) => r.c.startsWith(s)).length === 3), "hcm26#6: phần giữa của thang 4 điểm, ba ý tương đồng, ba ý khác biệt");
+    assert.ok(ss.every((r) => r.p === 0.5) && gan(sum(ss.map((r) => r.p / 2)) + sum(con.map((r) => r.p)), 2.5) && q6.x.endsWith(`nếu chỉ phân tích từng bài mà chưa so sánh thì ${SO[ss.length]} ý tương đồng, khác biệt chỉ chọn «Một phần».`), "hcm26#6: chỉ phân tích từng bài thì phần giữa được nhiều nhất 2,5 điểm");
+    coDu("hcm26#6, chú thích", P, ["vị tổ thứ ba của thiền phái Trúc Lâm", "người soạn dịch nghĩa", "không phải linh hồn", "bút danh Lệ Thanh", "Lấm: dính bẩn"]);
   }
 };
 const tinhLai = (b) => { trich(b); RIENG[b.id](b); };
@@ -144,7 +146,7 @@ assert.deepEqual(Object.keys(RIENG), DE.map((b) => b.id), "mỗi đề một hà
    KHOA: ý chính của từng câu đọc hiểu; không có ở lời dặn, tên văn bản, đề bài của câu khác, ở thang chấm, gợi ý của câu đứng trước (khi ôn luyện, gợi ý
    hiện ngay sau mỗi câu). Văn bản không tính: đọc văn bản để tìm ra các ý ấy chính là việc của câu hỏi. */
 const KHOA = {
-  "van12-ck1-hn2026": [[/tự do/i, /dài ngắn khác nhau|dòng ngắn/i], [/hoa vàng|vạt cải/i, /nhặt nắng|gà mẹ/i, /mèn mén|gian bếp/i], [/khuôn câu|«Ở nơi đất ít hơn đá/i, /điệp khúc/i, /khắc nghiệt/i], [/mong manh|mảnh khảnh/i, /bền bỉ|bền gan/i, /nhân ho[áa]|so sánh/i], [/gắn bó/i, /kiên cường/i, /bám rễ/i]],
+  "van12-ck1-hn2026": [[/tự do/i, /dài ngắn khác nhau|dòng ngắn/i], [/hoa vàng|vạt cải/i, /nhặt nắng|gà mẹ/i, /mèn mén|gian bếp/i], [/khuôn câu|«Ở nơi đất ít hơn đá/i, /điệp khúc/i, /khắc nghiệt/i], [/mong manh|mảnh mai/i, /bền bỉ|bền gan/i, /gắng sức/i], [/gắn bó/i, /kiên cường/i, /bám rễ/i]],
   "van12-ck1-hcm2026": [[/lướt vội/i, /chú tâm/i], [/bày ra hết/i, /kịp (ngạc nhiên|tự hỏi)/i], [/thật nhanh, thật nhiều/i, /cánh cổng/i, /sức thuyết phục/i], [/vốn có|có sẵn/i, /hiểu sâu hơn/i, /phong phú hơn/i]]
 };
 const lo = DE.flatMap((b) => doLo(b, KHOA[b.id]).map((s) => KHUNG[b.id].ma + " " + s));
@@ -215,14 +217,14 @@ let soThu = 0;
   hong(tinhLai, hn, /dòng ngắn nhất/, (c) => { thay(p1(c), "text", "\nngẩng lên\n", "\nngẩng lên nhìn\n"); }); hong(tinhLai, hn, /dòng dài nhất/, (c) => { thay(c.questions[0], "x", "tới tám tiếng", "tới chín tiếng"); }); hong(tinhLai, hn, /số dòng từng khổ/, (c) => { thay(c.questions[0], "x", "(5, 9, 6, 7, 7 dòng)", "(5, 8, 6, 7, 7 dòng)"); });
   hong(tinhLai, hn, /chi tiết ở gợi ý/, (c) => { thay(p1(c), "text", "gà mẹ dắt con", "đàn vịt dắt con"); }); hong(tinhLai, hn, /mở đầu bằng khuôn câu/, (c) => { thay(p1(c), "text", "người ta xếp đá", "họ xếp đá"); }); hong(tinhLai, hn, /không có ở chỗ khác/, (c) => { thay(p1(c), "text", "Cây bén rễ trong khe đá", "người ta bén rễ trong khe đá"); });
   hong(tinhLai, hn, /theo thứ tự các khổ/, (c) => { thay(c.questions[2], "x", "gùi đất, xếp đá", "xếp đá, gùi đất"); }); hong(tinhLai, hn, /bốn dòng/, (c) => { thay(c.questions[3], "q", "«Mưa về muộn.\n", "«"); }); hong(tinhLai, hn, /không có trong văn bản|chép đúng từng dòng/, (c) => { thay(c.questions[4], "q", "Lá vẫn xanh rất mực", "Lá vẫn xanh hết mực"); });
-  hong(tinhLai, hn, /không có trong văn bản/, (c) => { thay(c.questions[4], "x", "«người ta ít nói chuyện bỏ đi»", "«người ta không nói chuyện bỏ đi»"); }); hong(tinhLai, hn, /số chữ «vẫn»/, (c) => { thay(c.questions[4], "x", "nơi thì hai chữ «vẫn»", "nơi thì ba chữ «vẫn»"); }); hong(tinhLai, hn, /không có trong (ý kiến|văn bản)/, (c) => { thay(c.questions[5], "x", "«Đợi cho đủ đầy»", "«Đợi cho đủ tiền»"); });
+  hong(tinhLai, hn, /không có trong văn bản/, (c) => { thay(c.questions[4], "x", "«người ta ít nhắc chuyện rời đi»", "«người ta không nhắc chuyện rời đi»"); }); hong(tinhLai, hn, /đủ các chữ «vẫn»/, (c) => { thay(c.questions[4], "x", "lá «vẫn» xanh", "lá còn xanh"); }); hong(tinhLai, hn, /không có trong (ý kiến|văn bản)/, (c) => { thay(c.questions[5], "x", "«Đợi cho đủ đầy»", "«Đợi cho đủ tiền»"); });
   // văn bản nghị luận
   hong(tinhLai, hcm, /hai lí do/, (c) => { thay(p2(c), "text", "Cần nhìn lâu còn vì", "Hơn nữa, vì"); }); hong(tinhLai, hcm, /ý kiến bị bác bỏ/, (c) => { thay(p2(c), "text", "Thoạt nghe có lí. Nhưng", "Thoạt nghe có lí, vì"); }); hong(tinhLai, hcm, /câu mở đầu đoạn \(4\)/, (c) => { thay(p2(c), "text", "(4) Nhìn lâu", "(4) Nhìn lâu là việc khó. Nhìn lâu"); }); hong(tinhLai, hcm, /thiếu “phút thứ chín”/, (c) => { thay(p2(c), "text", "phút thứ chín", "phút thứ mười"); });
   hong(tinhLai, hcm, /bài mẫu/, (c) => { thay(c.questions[4], "x", "Bài vở còn bù được, ", "Bài vở còn bù được, ".repeat(9)); }); hong(tinhLai, hcm, /không có trong văn bản/, (c) => { thay(c.questions[2], "x", "«mình biết rồi»", "«mình hiểu rồi»"); });
   // hai bài thơ
   hong(tinhLai, hcm, /chép đúng từng dòng/, (c) => { thay(p3(c), "text", "Bấy lâu sát ngõ", "Bấy nay sát ngõ"); }); const luat = (re, i, dong) => { assert.throws(() => tuTuyet(TRICH["Hồn cúc"].map((l, k) => (k === i ? dong : l)), "thử"), re, "tự thử phải báo " + re); soThu++; };
   luat(/bảy tiếng/, 2, "Xiêm áo đêm nay tề chỉnh"); luat(/theo luật bằng trắc/, 3, "Muốn ôm hồn hoa ở trong sương"); luat(/thanh bằng/, 1, "Không dám sờ tay sợ lấm áo"); hong(tinhLai, hcm, /khoảng cách thế kỉ/, (c) => { thay(c.questions[5], "x", "chừng sáu thế kỉ", "chừng bốn thế kỉ"); });
-  hong(tinhLai, hcm, /tám ý giữa/, (c) => { thay(c.questions[5], "x", "nhiều nhất 2,5 điểm", "nhiều nhất 3 điểm"); }); hong(tinhLai, hcm, /không tả màu hoa/, (c) => { thay(p3(c), "text", "Giữa muôn loài hoa, hoa cúc", "Giữa muôn loài hoa, hoa cúc vàng"); });
+  hong(tinhLai, hcm, /nhiều nhất 2,5 điểm/, (c) => { thay(c.questions[5], "x", "thì sáu ý tương đồng", "thì ba ý tương đồng"); }); hong(tinhLai, hcm, /nhiều nhất 2,5 điểm/, (c) => { const r = c.questions[5].rubric; r[7].p = 0.25; r[8].p = 0.75; }); hong(tinhLai, hcm, /không tả màu hoa/, (c) => { thay(p3(c), "text", "Giữa muôn loài hoa, hoa cúc", "Giữa muôn loài hoa, hoa cúc vàng"); });
   // dò lộ: ý chính ở lời dặn, ở đề bài câu khác, ở gợi ý câu đứng trước
   const lo2 = (b, f) => { soThu++; return doLo(chep(b, f), KHOA[b.id]); };
   assert.deepEqual(lo2(hn, (c) => { c.note += " Bài thơ viết theo thể tự do."; }), ["lời dặn → #1: tự do"]); assert.deepEqual(lo2(hn, (c) => { c.questions[0].x += " Khổ hai có vạt cải."; }), ["#1 → #2: vạt cải"]); assert.deepEqual(lo2(hn, (c) => { c.questions[3].x += " Đó là lòng gắn bó."; }), ["#4 → #5: gắn bó"]);

@@ -20,7 +20,7 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const { kho, timChuoi, soatTenSo, docLich } = require("./de-chung.js");
-const V = require("./doc-van.js"), { deBai, tenVB, chu, soChu, gon, trongNgoac, khoTho, cauDau, coDu, baiMau, tieng, songThatLucBat, sum } = V;
+const V = require("./doc-van.js"), { deBai, tenVB, chu, gon, trongNgoac, khoTho, cauDau, coDu, baiMau, tieng, songThatLucBat, sum } = V;
 const Quiz = require("./nap-de.js").napQuiz();
 const BANKS = kho(), EVENTS = docLich(), KI = "van9-ck1", POOL = BANKS.find((b) => b.id === KI + "-ngau-nhien");
 
