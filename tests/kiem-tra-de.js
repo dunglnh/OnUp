@@ -20,6 +20,8 @@
      tự thử chấm phân số, hỗn số gõ có khoảng trắng (L32: "1 1/2" đúng với "3/2", sai với "11/2"; câu điền "3 / 4" đúng với "3/4")
      và câu điền đáp án phân số gõ kèm đơn vị in sau chỗ trống (L34: "3/4 kg" đúng với "___ kg" đáp án "3/4", "6/8 kg" sai),
      câu điền đáp án phân số, hỗn số âm (L35: "-3/4", "- 3/4", "-3/4 kg" đúng với đáp án "−3/4"; "-6/8", "3/4" sai);
+     đơn vị (unit) không chỉ ghi bậc đếm “nghìn”, “triệu”, “tỉ” (Phiên 9al, L73; soatDonVi của tests/de-chung.js), app chấm đúng đáp án
+     gõ kèm đúng chữ của đơn vị (“1,3 triệu đồng”; trừ đơn vị có chữ số như “nam/100 nữ”);
      Quiz.parse báo lỗi gắn với câu, đoạn đọc (issues, UX7: số câu đếm cả câu bị bỏ, câu bị bỏ hẳn có dropped và chữ đã dán);
      nối cột (match) có ít nhất 2 ô trái, cột phải đủ ô (thêm tối đa 3 ô thừa),
      không ô nào trùng; sắp xếp (order) có 3–8 ô không trùng; tự luận (essay) có thang chấm, điểm mỗi ý chia hết cho 0,25,
@@ -63,6 +65,8 @@
      cùng tâm khác nhau từng đôi ΔE từ 18 (CIE76, mắt thường), từ 14 (giả lập mù màu đỏ, mù màu lục) ở cả sáng và tối; bộ màu ở mục 3.2
      của docs/KE-HOACH-NOI-DUNG.md; hình mà màu không phải dữ kiện ghi ở MAU_DA_XEM kèm lí do; tự thử hình cũ của toan5-ck2-de1 câu 21
      (bị báo), bộ màu mới (không) và vài hình mẫu.
+   - chữ tả màu tô của hình (Phiên 9al, L74; soatToDam của tests/de-chung.js): câu, đoạn đọc có hình không ghi “tô đậm”, “tô đen”, “chấm
+     tròn đậm”, hay “màu đậm” khi hình có chỗ tô ink (giao diện tối đảo màu, chữ đọc ngược); tự thử với chữ cũ của phả hệ, vân sáng.
    - đề Tiếng Anh 100% tiếng Anh (Phiên TA1): đề có môn Tiếng Anh (mọi khối) và câu có topic bắt đầu bằng "English" trong đề
      khác (kèm đoạn đọc câu đó dùng): mọi trường chữ (note, tên và chữ đoạn đọc, topic, q, o, ans, l, r, x, rubric[].c, unit)
      không có chữ cái tiếng Việt (nguyên âm có dấu, ă, â, ê, ô, ơ, ư, đ); vài từ tiếng Anh có dấu được phép (TU_CO_DAU);
@@ -79,7 +83,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { soatLoiDan, soatTenSo } = require("./de-chung.js");
+const { soatLoiDan, soatTenSo, soatDonVi, soatToDam, chuCau } = require("./de-chung.js");
 
 const ROOT = path.join(__dirname, "..");
 const GIOI_HAN = { cau: [10, 60], phut: [10, 120], giayMoiCau: [30, 300] };
@@ -411,7 +415,7 @@ catalog.forEach((b) => {
     if ("title" in p && !text(p.title)) err(at, "title phải là chữ");
     if (!text(p.text) && !p.svg) err(at, "cần chữ (text) hoặc hình (svg)");
     if ("text" in p && typeof p.text !== "string") err(at, "text phải là chuỗi");
-    if (p.svg !== undefined) svgOK(at, p.svg);
+    if (p.svg !== undefined) { svgOK(at, p.svg); const m = soatToDam([p.title, p.text], p.svg); if (m) err(at, m); }
     if (!qs.some((q) => q && q.p === pid)) err(at, "không câu nào dùng đoạn này");
   });
   qs.forEach((q, i) => {
@@ -430,6 +434,7 @@ catalog.forEach((b) => {
     if ("lv" in q && ![1, 2, 3].includes(q.lv)) err(at, "mức độ lv phải là 1 (Biết), 2 (Hiểu) hoặc 3 (Vận dụng)");
     if ("p" in q && !(psg && Object.prototype.hasOwnProperty.call(psg, q.p))) err(at, `đoạn đọc "${q.p}" không có trong passages của đề`);
     if ("svg" in q) svgOK(at, q.svg);
+    { const doan = q.p && psg && psg[q.p], m = soatToDam(chuCau(q), q.svg || (doan && doan.svg)); if (m) err(at, m); } // chữ tả màu tô (Phiên 9al, L74)
     let key = q.type + "|" + norm(q.q);
     if (q.type === "mc") {
       const o = Array.isArray(q.o) ? q.o : [];
@@ -455,6 +460,10 @@ catalog.forEach((b) => {
       const m = soatSo(q);
       if (m) err(at, m);
       if ("unit" in q && !text(q.unit)) err(at, "đơn vị unit phải là chữ");
+      else if ("unit" in q) { // Phiên 9al (L73): đơn vị ghi đủ, gõ đáp án kèm đơn vị thì app chấm đúng (đơn vị có chữ số như “nam/100 nữ” thì app không tách được)
+        const d = soatDonVi(q.unit), go = (typeof q.ans === "number" ? Quiz.fmtN(q.ans) : q.ans) + " " + q.unit;
+        if (d) err(at, d); else if (!m && !/\d/.test(q.unit) && !Quiz.isRight(q, go)) err(at, `app chấm sai khi gõ đáp án kèm đơn vị: “${go}”`);
+      }
     } else if (q.type === "match") {
       const l = Array.isArray(q.l) ? q.l : [], r = Array.isArray(q.r) ? q.r : [];
       if (l.length < 2 || l.length > 8) err(at, "nối cột cần từ 2 đến 8 ô bên trái (l)");
@@ -852,6 +861,28 @@ const toMoi = ((questions["toan5-ck1-ngau-nhien"] || {}).questions || [])[2];
   else if (chu && !b.includes(chu)) err(at, `không báo “${chu}”` + (b ? ": " + b : ""));
 });
 if (!TOKEN.sáng.acc || !TOKEN.tối.acc || !TOKEN.sáng.bg || !TOKEN.tối.surface) err("phần tô của hình chia phần", "không đọc được token màu của css/app.css");
+
+/* ---------- đơn vị ghi đủ, chữ tả màu tô (Phiên 9al, L73, L74): tự thử ----------
+   Hai hàm soatDonVi, soatToDam ở tests/de-chung.js. Mẫu sai lấy từ câu cũ (23 câu có đơn vị cụt, phả hệ “tô màu đậm”, vân sáng “tô đậm”,
+   tâm động “chấm tròn đậm”, title “kim ngắn (màu đậm)”); mẫu đúng: đơn vị đủ, chữ mới, chữ đậm của phông chữ và nét đậm của bản vẽ. */
+{
+  const at = "đơn vị ghi đủ, tự thử";
+  ["triệu", "nghìn", "tỉ", "trăm", "vạn", " Triệu ", "trăm nghìn", "nghìn tỉ", "million"].forEach((u) => { if (!soatDonVi(u)) err(at, `“${u}” mà không bị báo`); });
+  ["triệu đồng", "nghìn người", "tỉ USD", "nghìn lượt xem", "kg", "%", "vạn quân", undefined].forEach((u) => { const m = soatDonVi(u); if (m) err(at, `báo nhầm “${u}”: ${m}`); });
+  const thue = (u) => ({ type: "num", q: "Chị phải nộp bao nhiêu triệu đồng tiền thuế?", ans: 1.3, unit: u });
+  [["triệu đồng", "1,3", true], ["triệu đồng", "1,3 triệu đồng", true], ["triệu đồng", "1.3 trieu dong", true], ["triệu đồng", "1,4 triệu đồng", false], ["triệu", "1,3 triệu đồng", false]]
+    .forEach(([u, go, dung]) => { if (Quiz.isRight(thue(u), go) !== dung) err(at, `đơn vị “${u}”, gõ “${go}”: app chấm ${dung ? "sai" : "đúng"}`); });
+}
+{
+  const at = "chữ tả màu tô, tự thử", hinh = (chu, to) => `<svg viewBox="0 0 40 20"><title>${chu}</title><rect x="2" y="2" width="12" height="12" fill="${to || "ink"}"/><text x="20" y="14">1</text></svg>`;
+  [["nữ là hình tròn, người mắc bệnh tô màu đậm.", hinh("Phả hệ")], ["hình tô đậm: người mắc bệnh", hinh("Phả hệ")], ["Hình bên là phả hệ.", hinh("hình tô đậm là người mắc bệnh")],
+    ["mỗi vạch tô đậm là một vân sáng", hinh("Các vân sáng", "acc")], ["chấm tròn đậm là tâm động", hinh("NST")], ["Các ô vuông tô đen là ô đã đi qua.", hinh("Lưới ô")], ["Đồng hồ", hinh("kim ngắn (màu đậm) và kim dài")]]
+    .forEach(([q, svg]) => { if (!soatToDam([q], svg)) err(at, `“${q}” mà không bị báo`); });
+  [["người mắc bệnh là hình tô kín, người không mắc bệnh là hình để trống", hinh("Phả hệ")], ["mỗi vạch tô màu là một vân sáng", hinh("Các vân sáng", "acc")], ["chấm tròn là tâm động", hinh("NST")],
+    ["Trường in đậm, có gạch chân là khoá chính", hinh("Bảng")], ["vẽ bằng nét liền đậm", hinh("Hình chiếu")], ["Đổi màu nền sang một màu thật đậm", hinh("Trang chiếu")], ["kim ngắn màu đậm", hinh("Đồng hồ", "acc")],
+    ["Trên đường có một chiếc ô tô đen.", hinh("Đường phố")], ["hình tô đậm", undefined]]
+    .forEach(([q, svg]) => { const m = soatToDam([q], svg); if (m) err(at, `báo nhầm “${q}”: ${m}`); });
+}
 
 /* ---------- màu của biểu đồ nhiều phần (Phiên 9ak, L70) ----------
    Biểu đồ tròn, miền, cột nhiều dãy phân biệt các phần bằng màu ở chú giải, nên hai màu gần nhau thì con đoán phần nào của ai. Trong một

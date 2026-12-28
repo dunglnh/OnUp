@@ -14,8 +14,8 @@
    data/banks/ không tính khi so, nên soát lại được sau khi ghép.
    Soát (Lỗi: script của môn, tests/kiem-tra-de.js hay script của môn khác sẽ báo, thoát với mã 1; Xem: nên đọc lại):
    1. Cấu trúc: mã, tên đề đúng quy ước (đề theo đề của Sở: cả pts và mã theo nơi, năm), khối, file, kì thi, dạng câu và trường của từng dạng, mức độ, lời giải, đoạn đọc, câu trùng câu của
-      mọi đề, đề tính điểm (pt, part), câu điền về số âm, đề Tiếng Anh không có chữ cái tiếng Việt, lời dặn (soatLoiDan: thuật ngữ, câu
-      thừa, quá ba câu); khung (phần, dạng, mức) so với đề cùng kì.
+      mọi đề, đề tính điểm (pt, part), câu điền về số âm, đơn vị ghi đủ (soatDonVi), chữ tả màu tô của hình (soatToDam), đề Tiếng Anh không
+      có chữ cái tiếng Việt, lời dặn (soatLoiDan: thuật ngữ, câu thừa, quá ba câu); khung (phần, dạng, mức) so với đề cùng kì.
    2. Lựa chọn: đáp án đúng dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở quá một phần ba (Xem: dưới một phần sáu) số
       câu, là lựa chọn duy nhất có chữ của nhãn chủ đề, ba lựa chọn sai cùng mở đầu một chữ, nhắc vị trí phương án, kiểu Đ/S lặp.
    3. Trùng kho: đáp án trùng câu cùng chủ đề, chuỗi 6 từ của đề bài trùng câu cùng file, chuỗi 8 từ trùng câu của mọi kho; Xem: cặp hai
@@ -145,12 +145,14 @@ DE_NHAP.forEach((b) => {
       const ok = typeof q.ans === "number" ? isFinite(q.ans) : /^[-−]?\d+\/[1-9]\d*$/.test(String(q.ans));
       if (!ok) E(`câu trả lời bằng số cần ans là số hoặc "a/b" (đang ${JSON.stringify(q.ans)})`);
       if (q.tol != null && !(typeof q.tol === "number" && q.tol >= 0)) E("tol phải là số không âm");
+      const dv = D.soatDonVi(q.unit); if (dv) E(dv); // đơn vị ghi đủ (Phiên 9al, L73): như tests/kiem-tra-de.js
     }
     if (q.type === "match" && !(Array.isArray(q.l) && Array.isArray(q.r) && q.l.length >= 2 && q.r.length >= q.l.length && q.l.concat(q.r).every(coChu)))
       E("câu nối cột cần l, r (r ít nhất bằng l, ô thừa ở cuối r)");
     if (q.type === "order" && !(Array.isArray(q.o) && q.o.length >= 3 && q.o.length <= 8 && new Set(q.o).size === q.o.length)) E("câu sắp xếp cần o: 3–8 ô không trùng, theo thứ tự đúng");
     if (q.type === "essay" && !(Array.isArray(q.rubric) && q.rubric.length && q.rubric.every((r) => r && coChu(r.c) && la25(+r.p)))) E("câu tự luận cần rubric: [{ c, p }], p là bội của 0,25");
     if (q.svg != null && !/^<svg[\s>]/.test(String(q.svg).trim())) E("svg phải là chuỗi <svg …>");
+    { const dam = D.soatToDam(D.chuCau(q), q.svg || (q.p != null && ps[q.p] && ps[q.p].svg)); if (dam) E(dam); } // chữ tả màu tô của hình (Phiên 9al, L74): như tests/kiem-tra-de.js
     if (!b.pts && (q.pt != null || q.part != null)) E("pt, part chỉ dùng ở đề tính điểm (pts)");
     const k = khoaCau(q);
     if (khoa.has(k)) E(`trùng câu #${khoa.get(k)}`); else khoa.set(k, i + 1);
@@ -159,6 +161,7 @@ DE_NHAP.forEach((b) => {
   Object.keys(ps).forEach((k) => {
     if (!dung.has(k)) L(`đoạn đọc “${k}” không có câu nào dùng`);
     if (!ps[k] || !(coChu(ps[k].text) || coChu(ps[k].svg))) L(`đoạn đọc “${k}” thiếu text`);
+    else { const dam = D.soatToDam([ps[k].title, ps[k].text], ps[k].svg); if (dam) L(`đoạn đọc “${k}”: ${dam}`); }
     // đề ngẫu nhiên có sẵn gộp đoạn đọc của các đề trong from: soát riêng một đề cố định của kho thì không tính bản gộp đó
     KHO.forEach((x) => { if (x.passages && x.passages[k] && x.file === b.file && !(x.pool && (x.pool.from || []).includes(b.id))) L(`mã đoạn đọc “${k}” trùng đoạn của ${x.id}`); });
   });

@@ -734,7 +734,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      cách giải quyết, của Đề 9 tả một quy trình, của Đề 10 nêu nguyên nhân và kết quả. Mức độ mỗi đề 9 Biết, 15 Hiểu, 16 Vận dụng, mỗi phần đủ
      ba mức. Đoạn, câu tự soạn, không dùng bài đọc, bài tập của sách hay của đề thi; nội dung không trùng ý bài đọc của các kho Tiếng Anh 12
      (Phiên N12-tn-ta-e viết lại một bài tiểu sử, một bộ (16), một bài phát biểu vì gần ý bài đọc kho cuối kì I, giữa kì II, cuối năm); đáp án
-     tính lại bằng tests/ta12-tn.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     tính lại bằng tests/ta12-tn.js. */
   "ta12-tn-de1": {
     note: "The exam has four parts, like the national high school graduation exam since 2025: two cloze texts (an advertisement and a leaflet), arrangement, text completion and two reading texts; each question is worth 0.25 points. Scope: Global Success 10–12, mainly Grade 12; all texts are new. As in the real exam, there is no listening, no pronunciation and no writing.",
     passages: {
