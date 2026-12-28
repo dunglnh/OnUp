@@ -884,6 +884,12 @@ window.ONTAP_SEED_BANKS = [
       "Một số yếu tố Hán Việt dễ nhầm lẫn": [0, 1, 0], "Biện pháp tu từ chơi chữ": [1, 0, 0], "Điệp thanh, điệp vần": [0, 1, 0],
       "Chữ Nôm và chữ quốc ngữ": [1, 0, 0], "Cách dẫn trực tiếp và cách dẫn gián tiếp": [0, 0, 1], "Tham khảo, trích dẫn tài liệu": [1, 0, 0],
       "Câu rút gọn": [1, 0, 0], "Câu đặc biệt": [0, 1, 0], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 9 · Cuối kì I · đề soạn theo đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N9-dc1-van). Khung như đề thật:
+     90 phút, tự luận, 10 điểm; Hà Nội đọc hiểu một bài thơ 6 điểm, viết bài nghị luận xã hội khoảng 400 chữ 4 điểm; TP.HCM đọc hiểu một văn bản
+     nghị luận văn học 5 điểm, viết bài phân tích một truyện ngắn 5 điểm; điểm từng câu theo hướng dẫn chấm. Soạn mới, không chép đề của Sở. Đề cố
+     định, gắn vào ck1-l9, không ở from của van9-ck1-ngau-nhien. Kiểm tra: tests/theoso-van9-ck1.js. */
+  { id: "van9-ck1-hn2026", title: "Ngữ văn 9 · Cuối kì I · Theo đề Hà Nội 2026", grade: 9, subject: "Ngữ văn", minutes: 90, n: 6, file: "9-van.js", pts: 10 },
+  { id: "van9-ck1-hcm2026", title: "Ngữ văn 9 · Cuối kì I · Theo đề TP.HCM 2026", grade: 9, subject: "Ngữ văn", minutes: 90, n: 6, file: "9-van.js", pts: 10 },
 
   /* Ngữ văn 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–7; Phiên N9-gk2-van). Khối 9 chưa bật nên đề
      chưa hiện với gia đình. Kho câu = 45 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 18 câu Tiếng Việt cuối
