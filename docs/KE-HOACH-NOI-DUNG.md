@@ -1488,7 +1488,7 @@ Kế hoạch cũ để việc này sang hè 2027 (mục 4, giai đoạn 9). Làm
 > Làm theo “Chung của các phiên rà soát đợt 2”. 422 câu: Ngữ văn 161, Tiếng Anh 150, GDKT&PL 111 (`11-van.js`, `11-ta.js`, `11-ktpl.js`; kì `gk1`, `ck1`). Đoạn đọc so ý với mọi kho Ngữ văn 6–12 (Rút ra RS11).
 
 **Phiên RS11-4 · Rà soát đợt 2, lớp 11 học kì I: Hoá học, Sinh học, Công nghệ**
-> Làm theo “Chung của các phiên rà soát đợt 2”. 355 câu: Hoá học 122, Sinh học 115, Công nghệ 118 (`11-hoahoc.js`, `11-sinhhoc.js`, `11-congnghe.js`; kì `gk1`, `ck1`). Công nghệ 11: 17 trong 20 câu mẫu của RS11 dính câu sách đổi một chữ.
+> Làm theo “Chung của các phiên rà soát đợt 2”. 355 câu: Hoá học 122, Sinh học 115, Công nghệ 118 (`11-hoahoc.js`, `11-sinhhoc.js`, `11-congnghe.js`; kì `gk1`, `ck1`). Công nghệ 11: 17 trong 20 câu mẫu của RS11 dính câu sách đổi một chữ. Rà thêm `sinhhoc11-gk2-de1` 22 (Phiên 9al đổi chữ đề, không thuộc khối nào).
 
 **Phiên RS11-5 · Rà soát đợt 2, lớp 11 học kì I: Lịch sử, Địa lí**
 > Làm theo “Chung của các phiên rà soát đợt 2”. 228 câu: Lịch sử 113, Địa lí 115 (`11-lichsu.js`, `11-diali.js`; kì `gk1`, `ck1`). Như RS11-4: 19 trong 40 câu mẫu dính lỗi này.

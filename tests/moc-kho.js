@@ -43,4 +43,9 @@ Module._extensions[".js"] = function (m, f) {
 };
 global.__hong = (e) => { const d = /:(\d+):\d+\)?$/.exec((String(e && e.stack).split("\n").find((l) => l.includes(chinh)) || "").trim()); hong.push(`dòng ${d ? d[1] : "?"}: ${String((e && e.message) || e).split("\n")[0]}`); };
 if (process.env.CO_SACH !== "1") { const co = fs.existsSync; fs.existsSync = (p) => !/OnUp-Book/.test(String(p)) && co(p); }
-process.on("exit", () => { const ra = [...new Set(bao)].map((x) => "BÁO " + x).concat([...new Set(hong)].map((x) => "HỎNG " + x)); if (ra.length) fs.writeSync(1, "\n" + ra.join("\n") + "\n"); });
+process.on("exit", () => {
+  const ra = [...new Set(bao)].map((x) => "BÁO " + x).concat([...new Set(hong)].map((x) => "HỎNG " + x)), b = Buffer.from(ra.length ? "\n" + ra.join("\n") + "\n" : "");
+  for (let i = 0; i < b.length;) { // ghi từng phần đến hết: ống dẫn (| grep, spawn) chỉ nhận 64 KB mỗi lần
+    try { i += fs.writeSync(1, b, i); } catch (e) { if (e.code !== "EAGAIN") throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); }
+  }
+});

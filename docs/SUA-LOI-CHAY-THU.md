@@ -1820,6 +1820,7 @@ Chỉ sửa `tests/`, tài liệu và một câu Tin học 12; app không đổi
 - Không đọc thêm từng bước như Phiên 9aj, vì mỗi script viết bước này một kiểu (câu nào đem so, cụm nào bỏ, chuẩn hoá ra sao). Đọc riêng từng kiểu thì script mới lại sót. Phần đọc riêng bước “trùng nguyên dòng” của Phiên 9aj nay bỏ, cách mới đã gồm cả nó.
 - Cụm bỏ qua, tên gộp nhận theo việc làm trong hai hàm `chuoi`, `khongDau` của script, không theo tên hằng: `CUM_CHUNG` của `tests/toan9-vao10.js`, `CUM` của `tests/theoso-toan12-ck1.js`, tên chủ đề lấy từ ma trận đều được bỏ qua đúng.
 - `tests/thu-cong-cu.js` cài vào năm đề các mảnh dưới 8 từ lấy từ kho khác rồi so từng dòng với năm script thật, cả hai chiều. Với cùng nháp đó, bản cũ bỏ sót bốn script và báo thừa một cụm. Script này còn chạy bước so trùng của mọi script trên kho đang có: không bước nào hỏng, không bước nào báo.
+- Đối chiếu một lần cho cả 203 script có bước so trùng, mỗi script vài đề nháp cài câu trùng ngẫu nhiên: công cụ in đúng các dòng script thật in, khoảng 18 000 dòng.
 - Thêm `tests/moc-kho.js`: chạy cả script thật trên kho đã cài nháp, không ghi vào `data/banks/`.
 
 **L77 b) · So gần trùng.** Cả 49 script viết `(df[c] || 0)`. Lộ ra 13 cặp ở chín script, xem tay từng cặp:

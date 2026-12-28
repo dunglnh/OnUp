@@ -465,7 +465,7 @@ Script luôn chạy bản lưu trên máy (`LOCAL_CONFIG`: trả về `js/config
 - Hàm, hằng mà từ hai bước trở lên dùng thì khai báo ở khối “Đồ dùng chung của các bước từ đây trở xuống”, ngay trước bước “360px light + dark”. Khai báo trong một bước rồi bước khác dùng thì lượt chạy riêng dừng, ghi tên hàm và bước khai báo nó.
 - Mỗi bước in `STEP <tên>` lúc bắt đầu, `TIME <giây> s · <tên>` lúc xong; cuối lượt in tổng thời gian và năm bước lâu nhất.
 - Cách làm: `tests/chay-buoc.js` xóa trắng các bước không chọn (giữ dấu xuống dòng, nên số dòng ở lời báo lỗi vẫn đúng) rồi chạy phần còn lại như chính file đó.
-- `tests/supabase/cloud-e2e.js` không tách như vậy được: cả script là một mạch trên cùng một máy chủ giả (tài khoản, hồ sơ con, bài đã gửi ở phần trước là dữ liệu của phần sau) và mọi kiểm tra tính một lần ở cuối. Script này ngắn hơn (khoảng CLOUD_PHUT phút).
+- `tests/supabase/cloud-e2e.js` không tách như vậy được: cả script là một mạch trên cùng một máy chủ giả (tài khoản, hồ sơ con, bài đã gửi ở phần trước là dữ liệu của phần sau) và mọi kiểm tra tính một lần ở cuối. Script này ngắn hơn (khoảng bốn phút).
 
 Chữ đè (22/10/2026): `audit` (mọi màn kiểm tra 360px của `tests/e2e.js` và `tests/supabase/cloud-e2e.js`, hai bản giống nhau) đo từng đoạn chữ đang hiện bằng `Range.getClientRects` (cắt theo khung cuộn) và báo chữ đè lên nhau, chữ tràn khỏi ô, chữ đè lên ô nhập, hình; `audit` còn báo hai phần tử cùng id trên màn, kể cả phần tử đang ẩn (Phiên UX7b, X33: `$("#…")` chỉ thấy phần tử đầu); bước “lesson pages l4, l6” chạy phần này (`audit(…, "chữ")`) trong khung ở mọi màn của l4, l6 ở 360px, trang đầu và Ghi nhớ ở 720px, IOE 4, IOE 6 ở 360px và 720px, và kiểm tra dòng bài không đánh số không có cột số.
 
