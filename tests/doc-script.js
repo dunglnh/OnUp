@@ -2,7 +2,7 @@
    đáp án, câu ví dụ, câu văn của đoạn đọc dùng lại của kho khác; đề bài có chuỗi 6 từ trùng, gần trùng (cặp hai âm tiết chung) câu của kho
    khác. Mỗi script viết các bước đó một kiểu (câu nào đem so, cụm nào bỏ, chuẩn hoá ra sao), nên không mô phỏng lại mà lấy chính câu lệnh ngoài
    cùng có lời báo đó, kèm mọi câu lệnh nó cần, chạy trên kho đã cài đề nháp trong bộ nhớ. Phần còn lại của script (tính đáp án, đọc hình, rút
-   thử, so với sách) không chạy, nên mỗi script chỉ mất dưới một giây.
+   thử, so với sách) không chạy, nên phần lớn script mất dưới một giây, lâu nhất vài giây.
    - cauLenh(src): các câu lệnh ngoài cùng { a, b, code, khai: tên khai báo, dung: tên dùng tới, sua: tên bị sửa (đặt thuộc tính, thêm phần tử,
      nạp file vào ngữ cảnh vm) }; canCho(ds, dich): số thứ tự các câu lệnh cần để chạy câu lệnh thứ dich, theo thứ tự trong script;
    - layHam(src, ten, kho): giá trị của hàm hay hằng ngoài cùng tên ten, như trong script; không có hay không chạy riêng được thì null;
@@ -157,7 +157,7 @@ function layHam(src, ten, kho) {
 }
 /* Lời báo của các bước so trùng với kho khác. Không gồm “chuỗi 8 từ” (mục Kho khác của tests/soat-nhap.js so bằng bảng tra, nhanh hơn chạy từng script)
    và “trùng” trong nội bộ một câu (hai lựa chọn trùng nhau, “lựa chọn sai trùng đáp án đúng”, mã đoạn trùng…). */
-const BUOC_TRUNG = /đáp án (?:số )?trùng|trùng đáp án(?! đúng)|câu(?: ôn| cùng chủ đề)? trùng câu|câu ví dụ dùng lại|dùng lại (?:câu|chữ)|chuỗi 6 từ|gần trùng|đề (?:bài|Viết) trùng|đã có ở (?:đề bài )?câu/;
+const BUOC_TRUNG = /đáp án (?:số )?trùng|trùng đáp án(?! đúng)|trùng đề bài|trùng nhiều chữ|câu(?: ôn| cùng chủ đề)? trùng câu|câu ví dụ dùng lại|dùng lại (?:câu|chữ)|chuỗi 6 từ|gần trùng|đề (?:bài|Viết) trùng|đã có ở/;
 const coBao = (code) => code.split("\n").some((l) => !/^\s*\/\//.test(l) && BUOC_TRUNG.test(l) && /assert|\.push\(/.test(l));
 // các câu lệnh cần chạy: câu lệnh có lời báo; lời báo nằm trong một hàm (const soKhoCu = () => { … assert … }) thì là các câu lệnh gọi hàm đó
 function buocTrung(src) {

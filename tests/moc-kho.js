@@ -4,7 +4,8 @@
    Script không dừng ở lỗi đầu tiên: mỗi assert không đạt được ghi lại rồi chạy tiếp; câu lệnh ngoài cùng nào hỏng vì lỗi khác (câu mới chưa có trong bảng
    của script) thì bỏ, chạy câu lệnh sau. Cuối cùng in mỗi lỗi một dòng “BÁO <lời báo>”, kèm các dòng script liệt kê (“BÁO <lời báo> ¦ <dòng>”), mỗi câu
    lệnh bỏ dở một dòng “HỎNG …”. Vài phép tự thử của script (chờ một assert dừng lại) vì thế cũng ghi lỗi: chỉ đọc dòng cần xem. Không đọc ../OnUp-Book
-   (CO_SACH=1 thì đọc), nên mỗi script chỉ mất vài giây.
+   (CO_SACH=1 thì đọc), nên mỗi script chỉ mất vài giây. Chạy mãi không xong: một bộ đọc của script đang lặp ở câu viết sai khuôn, vì assert không dừng nó
+   lại (đã gặp ở tests/toan10-gk1.js với câu thử vô nghĩa); sửa câu đó hay chạy thẳng script sau khi ghép.
    Dùng ở tests/thu-cong-cu.js để so lời báo của script thật với tests/soat-nhap.js; phiên làm đề dùng được để thử script trước khi ghép. */
 "use strict";
 const Module = require("module");

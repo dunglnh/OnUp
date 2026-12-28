@@ -727,7 +727,7 @@ Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đ
 
 ### Nhóm AF · Lượt PD ngày 28/12 gom lỗi chưa có mã từ Pull Request #505–#576 (Phiên 9al, 9am, UX31)
 
-Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31. Phiên 9al đã sửa L73–L76 cùng ngày (PR #579).
+Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31. Phiên 9al đã sửa L73–L76 (PR #579), Phiên 9am đã sửa L77, L78 (PR #PR_9AM), đều trong ngày 28/12/2026.
 
 **L73. Gõ đủ “1,3 triệu đồng” thì bị chấm sai. Vừa.**
 - Hiện tượng: 23 câu trả lời bằng số có đơn vị chỉ ghi “nghìn”, “triệu”, “tỉ”, còn đề hỏi “bao nhiêu triệu đồng?”, “bao nhiêu nghìn người?”. Gõ “1,3” hay “1,3 triệu” thì đúng, gõ “1,3 triệu đồng” thì sai (thử bằng `Quiz.score`). Đơn vị in cạnh ô nhập nên ít gặp, nhưng con làm đúng mà mất điểm. 14 câu ở kho cuối kì I đang thi.
@@ -1814,12 +1814,27 @@ Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu. 
 
 ### Phiên 9am
 
-Chỉ sửa `tests/`, tài liệu (và câu gần trùng lộ ra ở ý b), nên lượt tự chạy tự gộp được.
+Chỉ sửa `tests/`, tài liệu và một câu Tin học 12; app không đổi. Cách dùng các công cụ: mục 1, 4.1 của [tests/README.md](../tests/README.md).
 
-- **L77:** a) `soat-nhap.js` đọc thêm hai bước đó ngay trong script môn, như cách Phiên 9aj đọc bước “trùng nguyên dòng”; nhận cả `TU_CHUNG`, `CUM_CHUNG`. b) Sửa cả 49 script thành `(df[c] || 0)`; cặp mới bị báo thì xem tay: trùng ý thật thì viết lại câu mới hơn, không thì thêm vào danh sách đã xem kèm lí do. c) Đổi điều kiện của hai script: trong 60 lần rút phải có ít nhất một lần có câu của đề kia. d) Ở Phiên 9al.
-- **L78:** biến môi trường `BUOC="UX30"`: chạy phần dựng dữ liệu rồi chỉ chạy các bước có tên khớp; bước nào cần bước trước thì ghi ở một bảng đầu file và tự chạy kèm. Không có `BUOC` thì chạy như cũ. In dòng cuối “E2E MOT PHAN OK”, khác “E2E OK”, để không ai nhầm là đã chạy đủ. `cloud-e2e.js` làm tương tự nếu tách được.
-- **Công cụ cho các phiên rà soát đợt 2:** `tests/cau-chua-ra.js <khối> [kì] [môn]` liệt kê câu chưa qua phiên rà nào: so `Quiz.key` với dữ liệu ở commit Merge phiên rà của khối (RS9 `3da8442`, RS12 `8161d8a`, RS5 `0c469cf`, RS7 `2f8c95b`, RS8 `449b845`, RS10 `0961e54`, RS11 `327df23`; lớp 4, 6 chưa có). Kho lấy về không đủ lịch sử thì `git fetch --depth 1 origin <mã đầy đủ>`. Ngày 28/12/2026 script thử của PD đếm 10 921 trên 24 497 câu.
+**L77 a) · `soat-nhap.js` báo đúng như script môn.** Công cụ không tự so theo cách của mình nữa: nó lấy chính các bước so trùng trong script môn ra chạy, trên kho đã cài nháp trong bộ nhớ (`tests/doc-script.js`), rồi in đúng lời báo của script.
+- Không đọc thêm từng bước như Phiên 9aj, vì mỗi script viết bước này một kiểu (câu nào đem so, cụm nào bỏ, chuẩn hoá ra sao). Đọc riêng từng kiểu thì script mới lại sót. Phần đọc riêng bước “trùng nguyên dòng” của Phiên 9aj nay bỏ, cách mới đã gồm cả nó.
+- Cụm bỏ qua, tên gộp nhận theo việc làm trong hai hàm `chuoi`, `khongDau` của script, không theo tên hằng: `CUM_CHUNG` của `tests/toan9-vao10.js`, `CUM` của `tests/theoso-toan12-ck1.js`, tên chủ đề lấy từ ma trận đều được bỏ qua đúng.
+- `tests/thu-cong-cu.js` cài vào năm đề các mảnh dưới 8 từ lấy từ kho khác rồi so từng dòng với năm script thật, cả hai chiều. Với cùng nháp đó, bản cũ bỏ sót bốn script và báo thừa một cụm. Script này còn chạy bước so trùng của mọi script trên kho đang có: không bước nào hỏng, không bước nào báo.
+- Thêm `tests/moc-kho.js`: chạy cả script thật trên kho đã cài nháp, không ghi vào `data/banks/`.
+
+**L77 b) · So gần trùng.** Cả 49 script viết `(df[c] || 0)`. Lộ ra 13 cặp ở chín script, xem tay từng cặp:
+- `tin12-ck2-de2` 5 trùng ý thật với `tin12-gk2-de2` 9, 10 (đọc màu của `hsl()`): viết lại thành câu tìm giá trị màu viết sai cú pháp, cùng chủ đề, cùng mức. Mã câu đổi, nên đề trộn coi như con chưa làm câu này.
+- Các cặp còn lại chỉ chung cách hỏi, tên riêng hay kí hiệu, đáp án khác nhau: ghi vào danh sách đã xem kèm lí do (`tests/van11-gk2.js`: thêm hai cụm chung “thơ tự do”, “được viết theo”).
+
+**L77 c) · Hai script chập chờn.** Trong 60 lần rút phải có ít nhất một lần có câu của đề kia, thay cho “lần nào cũng có”. Ba script Tin học, Công nghệ (`tin-congnghe6-gk2.js`, `tin-congnghe6-ck2.js`, `tin-congnghe9-ck2.js`) viết cùng điều kiện: nay chưa hỏng vì kho ít câu riêng, thêm câu là hỏng, nên sửa luôn.
+
+**L78 · Chạy riêng một bước.** `BUOC="UX30" node tests/e2e.js` chạy phần dựng dữ liệu rồi chỉ chạy bước có chữ đó trong tên, in `E2E MOT PHAN OK`.
+- Các bước dùng nhờ trang, hàm của bước khác nay dùng đồ ở một khối chung đặt trước bước 360px, nên không bước nào phải chạy kèm bước khác. Bảng `BUOC_KEM` ở đầu file để trống, dành cho bước sau này cần.
+- Mỗi bước in thời gian; cuối lượt in năm bước lâu nhất.
+- `cloud-e2e.js` không tách được: cả script là một mạch trên cùng một máy chủ giả, phần sau dùng dữ liệu của phần trước, mọi kiểm tra tính một lần ở cuối.
+
+**Công cụ cho các phiên rà soát đợt 2.** `tests/cau-chua-ra.js` so `Quiz.key` với dữ liệu ở commit Merge phiên rà của từng khối (bảng `DA_RA` đầu file). Chạy trên `9a1ae98` ra 10 921 trên 24 497 câu, đúng số script thử của PD đếm. Bản dùng chính không tính đề theo đề của Sở và đề thử nghiệm: còn 10 883 trên 24 447 câu. Phiên rà soát xong thì thêm một dòng vào `DA_RA`.
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #579). Phiên chờ làm: 9am (L77, L78): lời giao việc ở đầu bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); L79, L80 ở Phiên UX31 cùng bảng. Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al, 9am đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #579, #PR_9AM). Phiên chờ làm: không có; L79, L80 ở Phiên UX31 (bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)). Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.

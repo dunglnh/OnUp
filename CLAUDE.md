@@ -114,7 +114,7 @@ python3 -m http.server 8000      # rồi mở http://localhost:8000
 ```
 Thử bài ôn trong khung qua http (file:// chặn localStorage).
 
-**Bắt buộc trước mỗi Pull Request:** `python3 -m http.server 8000 &` rồi `node tests/e2e.js` (cần `npm i -D playwright`, phiên bản khớp Chromium đã cài). Script luôn chạy bản lưu trên máy (trả về `js/config.js` đã xóa `supabaseUrl`, `supabaseAnonKey`) và phải in `E2E OK`; ảnh ở `tests/screenshots/` (360px sáng/tối ở `tests/screenshots/360/`).
+**Bắt buộc trước mỗi Pull Request:** `python3 -m http.server 8000 &` rồi `node tests/e2e.js` (cần `npm i -D playwright`, phiên bản khớp Chromium đã cài). Script luôn chạy bản lưu trên máy (trả về `js/config.js` đã xóa `supabaseUrl`, `supabaseAnonKey`) và phải in `E2E OK`; ảnh ở `tests/screenshots/` (360px sáng/tối ở `tests/screenshots/360/`). Đang sửa thì chạy riêng một bước, 1–3 phút: `BUOC="UX30" node tests/e2e.js` (in `E2E MOT PHAN OK`; `BUOC="?"` in tên các bước; `tests/README.md`, mục 4.1).
 
 **Đề có sẵn:** Pull Request có thêm hoặc sửa đề chạy thêm `node tests/kiem-tra-de.js` (không cần trình duyệt, in `DE OK`) và `node tests/chay-mon.js` (mọi script kiểm tra đề, 12–20 phút). Thêm dạng câu mới thì thêm kiểm tra vào `kiem-tra-de.js`.
 
