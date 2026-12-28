@@ -65,7 +65,8 @@ Mọi phiên 4.x giữ các quy tắc của CLAUDE.md và mục 2 của [CAI-TIE
 | Chủ đề | câu cùng `topic` của một khối, một môn, từ 5 câu chấm tự động | “55 chủ đề”, “Đã ôn 3/55 chủ đề”, “Tin học · 1 chủ đề” | chủ đề dưới 5 câu (“3 chủ đề ít câu, ôn trong đề: …”) |
 | Ôn theo chủ đề · Làm đề như thi | hai bên của tab Bài ôn (`#pMode`) | “Mỗi chủ đề 5–10 câu, xem đáp án sau mỗi câu.” | hai cách làm một đề |
 | Ôn chủ đề | làm một chủ đề, 5–10 câu (đề “Ôn chủ đề”) | nút “Ôn chủ đề” ở Hôm nay; “Ôn 10 câu”, “Ôn 3 câu: Ô nhiễm không khí” | cả bên chủ đề |
-| Đề | đề cố định, đề trộn, đề thi thử | “Đề 1”, “Đề trộn”, “Đề thi thử 1”, “Đề này 25 câu, bạn chưa làm.” | bộ ôn |
+| Đề | đề cố định, đề trộn, đề thi thử, đề theo đề của Sở | “Đề 1”, “Đề trộn”, “Đề thi thử 1”, “Đề này 25 câu, bạn chưa làm.” | bộ ôn |
+| Đề theo đề của Sở (từ K6) | đề soạn theo đề kiểm tra chung cuối kì của một Sở GD&ĐT | “Toán · theo đề của Sở”, nút “Hà Nội 2026”, “đề theo đề của Sở 7/10” | đề thi thử vào 10, tốt nghiệp |
 | Ôn luyện · Làm như thi | hai cách làm một đề | thẻ cách làm ở màn mở đề, ở Hôm nay | hai bên của tab Bài ôn |
 | bài (khi đếm) | một lần làm đã lưu | “Hôm nay: 1 bài · 118 phút”, báo cáo tuần “5 bài” | — |
 | Bài N | bài trong sách | “Toàn bộ chương trình học kì I (Bài 1–37)” | — |
