@@ -1056,7 +1056,7 @@ Kiểm thử Phiên K6 (`docs/TINH-NANG.md`, mục 9.2, 9.7): đề “Theo đ�
   - Làm như thi đề TP.HCM, đúng 6/10: thẻ đã ôn “đề theo đề của Sở 6/10”, nút có ✓, “Đã làm 1/N đề · mỗi đề 90 phút”, tiến độ của nhóm. Làm dở đề Hà Nội: “Toán · Theo đề Hà Nội 2025”, nút có ◐. Tự chấm đề Hà Nội: “đề theo đề của Sở 7,5/10 (tự chấm)”.
   - Mẹ Bin: báo cáo tuần (gợi ý, tin nhắn, dòng cuối; cả trang không có chữ “thi thử”, trừ thẻ kì thi), lượt sáng thêm tuần có cả đề thi thử, tuần chỉ có đề thi thử, hai lần đề của Sở; “Bài ôn của An”, chi tiết kì thi ở Lịch thi.
   - 5/1/2027, kì đã qua: nhóm “Đề khác”, nút “Cuối kì I · Hà Nội 2025”; lượt sáng làm dở thì tên ngắn kèm tên kì.
-- **`rieng60`, sáng**: kì bố mẹ tự thêm chỉ gắn bốn đề (thêm năm 2024, 40 và 35 phút): năm mới trước, “Mỗi đề 35–90 phút”, “4 đề”; Hôm nay “Toán · Theo đề Hà Nội 2025” với một nút “Mở đề”; không có chữ “thi thử”.
+- **`rieng60`, sáng**: kì bố mẹ tự thêm chỉ gắn bốn đề (thêm năm 2024, 40 và 35 phút): năm mới trước, “Mỗi đề 35–90 phút”, “4 đề”; Hôm nay “Toán · Theo đề Hà Nội 2025” với một nút “Mở đề”; không có chữ “thi thử”. Kì có thêm đề của hai kì khác nhau: chữ nút, tên ngắn của đề theo đề của Sở không kèm tên kì. Kì đã qua: nhóm “Đề khác” cũng năm mới trước.
 
 `audit` ở mọi màn (cờ `k6OK`). Ảnh ở `tests/screenshots/k6/`, chép sang `docs/hinh-k6/`. Bước K5 (mục 4.24) đọc dòng cuối báo cáo theo chữ mới: “đề tính điểm lấy điểm của đề”.
 

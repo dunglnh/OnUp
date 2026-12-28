@@ -9861,7 +9861,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        chi tiết kì thi ở Lịch thi: cùng hai dòng, "Xem thử …".
      - 5/1/2027, kì đã qua: nhóm "Đề khác" có dòng "Toán · theo đề của Sở", nút "Cuối kì I · Hà Nội 2025"; làm dở thì tên ngắn kèm tên kì.
      - rieng60, sáng: kì bố mẹ tự thêm chỉ gắn bốn đề (thêm năm 2024, 40 và 35 phút): năm mới trước, "Mỗi đề 35–90 phút", "4 đề"; Hôm nay "Toán ·
-       Theo đề Hà Nội 2025", một nút "Mở đề"; không có chữ "thi thử".
+       Theo đề Hà Nội 2025", một nút "Mở đề"; không có chữ "thi thử". Kì có thêm đề của hai kì khác nhau: chữ nút, tên ngắn của đề theo đề của Sở vẫn
+       không kèm tên kì. Kì đã qua: nhóm "Đề khác" cũng năm mới trước.
      Audit sạch ở mọi màn. Ảnh: tests/screenshots/k6/ (bản ghép <tên>.jpg), chép sang docs/hinh-k6/. */
   const OUTK6 = OUT + "k6/"; fs.mkdirSync(OUTK6, { recursive: true });
   const k6 = { problems: [], shots: [], done: [], n: 0 }, K6_SHOTS = ["bai-on", "mo-de", "da-on", "lam-do", "bai-on-da-lam", "bao-cao", "bai-on-cua-an", "chi-tiet", "de-khac"];
@@ -9976,13 +9977,19 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const rieng60 = async (t) => {
     const { p } = t, { hang6, thu6 } = bo6(t), CU = [de6("hn", "Hà Nội", 2024, 40), de6("hcm", "TP.HCM", 2024, 35)], CHUNG = { id: "chung-9", title: "Kiểm tra chung của Sở", kind: "dinh-ki", grades: [9], start: "2026-12-14", end: "2026-12-18", tentative: false, subjects: ["Toán"], scope: "", note: "", modules: [], banks: [CU[1], HCM6, CU[0], HN6].map((b) => b.id) };
     await them6(p.context(), [CU[1], HCM6, CU[0], HN6], null);
-    const { An } = await t.kids([["An", 9]], () => []);
-    await p.evaluate((e) => { const d = JSON.parse(localStorage.getItem("ontap_db_v1")); d.events = [e]; localStorage.setItem("ontap_db_v1", JSON.stringify(d)); }, CHUNG);
-    await t.enter(An, "#/home", "#today"); const nut = () => p.$$eval("#today a", (l) => l.map((a) => [a.id, a.className, a.textContent, a.getAttribute("href")].join("|")));
+    const { An } = await t.kids([["An", 9]], () => []), ki = (banks) => p.evaluate((e) => { const d = JSON.parse(localStorage.getItem("ontap_db_v1")); d.events = [e]; localStorage.setItem("ontap_db_v1", JSON.stringify(d)); }, Object.assign({}, CHUNG, { banks }));
+    await ki(CHUNG.banks); await t.enter(An, "#/home", "#today"); const nut = () => p.$$eval("#today a", (l) => l.map((a) => [a.id, a.className, a.textContent, a.getAttribute("href")].join("|")));
     t.is("Hôm nay, kì chỉ có đề theo đề của Sở", [await t.txt("#today h1"), await nut(), await thu6("#view")], ["Toán · Theo đề Hà Nội 2025", ["todayGo|btn main lg|Mở đề|#/quiz/" + HN6.id], []]); await t.check("Hôm nay, kì tự thêm");
     await t.open("#/practice?cach=thi", "#allPractice"); const g = '#allPractice details.grp[data-grp="chung-9"]', rows = await hang6(g);
     t.is("nhóm của kì tự thêm", [rows.map((x) => [x.t, x.info, x.nut.map((y) => y[0]).join("|")]), (await t.txt(g + " > summary .small")).split(" · ").pop(), await thu6("#view")], [[[SO6, "Mỗi đề 35–90 phút", "Hà Nội 2025|TP.HCM 2025|Hà Nội 2024|TP.HCM 2024"]], "4 đề", []]); await t.check("tab Bài ôn, kì tự thêm");
     await t.open("#/calendar", '.ev[data-ev="chung-9"]'); const the = await t.all('.ev[data-ev="chung-9"] .tag'); t.ok("thẻ của kì tự thêm", the.some((x) => /(^| · )4 đề$/.test(x)) && !(await thu6("#view")).length, the);
+    // kì có thêm đề của hai kì khác nhau: mỗi dòng ghi chữ nút theo đề của dòng đó, tên ngắn của lượt dở theo chữ nút
+    await ki([HN6.id, "toan9-ck1-de1", "toan9-gk1-de1"]); await t.open("#/practice?cach=thi", "#allPractice");
+    t.is("kì có đề của hai kì", (await hang6(g)).map((x) => [x.t, x.nut.map((y) => y[0]).join("|")]), [["Toán", "Giữa kì I · Đề 1|Cuối kì I · Đề 1"], [SO6, "Hà Nội 2025"]]);
+    await t.open("#/quiz/" + HN6.id, "#qExam"); await p.click("#qExam"); await p.waitForSelector(".all-part"); await p.click(".brand"); await p.waitForSelector("#leaveLater"); await p.click("#leaveLater"); await p.waitForSelector("#todayResume"); t.is("kì có đề của hai kì, tên ngắn", await t.txt("#today h1"), "Toán · Theo đề Hà Nội 2025");
+    // kì đã qua: nhóm "Đề khác" cũng xếp năm mới trước
+    await ki(CHUNG.banks); await t.to("2027-01-05T19:00:00"); await t.open("#/practice?cach=thi", "#allPractice"); const khac = (await hang6("#allPractice details.grp:not([data-grp])")).find((x) => x.t === SO6) || { nut: [] };
+    t.is("Đề khác, năm mới trước", khac.nut.map((x) => x[0].replace("◐", "")), ["Hà Nội 2025", "TP.HCM 2025", "Hà Nội 2024", "TP.HCM 2024"].map((x) => "Cuối kì I · " + x));
     k6.n++;
   };
   await Promise.all([["light", "đề theo đề của Sở", so60], ["dark", "đề theo đề của Sở", so60], ["light", "kì tự thêm", rieng60]].map(([sc, ten, flow]) => run6(sc, ten, "2026-12-08T19:00:00", flow)));
