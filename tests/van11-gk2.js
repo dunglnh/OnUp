@@ -627,12 +627,12 @@ assert.deepEqual(lo, DA_XEM, "đáp án có ở câu hiện cùng lúc đã đ�
   // gần trùng (Rút ra N25; như tests/van10-gk2.js): đề bài cùng lựa chọn có từ 4 cặp hai âm tiết liền nhau chung với một câu của kho kia và số cặp
   // chung từ một nửa số cặp của câu ít cặp hơn thì báo; không tính cụm chung của đề Ngữ văn (CUM), cặp có số, cặp của nhãn chủ đề, cặp có ở từ 3% số câu
   const CUM = ["đúng hay sai", "người soạn viết", "dưới đây", "đoạn trích", "đoạn văn", "người viết", "thất ngôn bát cú đường luật", "thất ngôn tứ tuyệt đường luật",
-    "song thất lục bát", "lục bát", "thể thơ", "phiên âm", "dịch nghĩa", "biện pháp tu từ", "lặp cấu trúc", "đảo ngữ", "truyện kí", "tuỳ bút", "tản văn"];
+    "song thất lục bát", "lục bát", "thơ tự do", "được viết theo", "thể thơ", "phiên âm", "dịch nghĩa", "biện pháp tu từ", "lặp cấu trúc", "đảo ngữ", "truyện kí", "tuỳ bút", "tản văn"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const tatCa = kho.concat(khac.map((x) => x.q)), df = {};
   tatCa.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
-  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * tatCa.length)); };
+  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * tatCa.length)); };
   const gan = kho.flatMap((q) => { const c = capAm(q); return khac.map((o) => { const d = capAm(o.q), chung = [...c].filter((x) => d.has(x)); return chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) ? `${ten.get(q)} ~ ${o.id}: ${chung.join(", ")}` : null; }).filter(Boolean); });
   assert.deepEqual(gan, [], "đề bài gần trùng câu của kho Ngữ văn 9, 10, 12");
   const cau = (t) => t.split(/\n|(?<=[.!?…»])\s+/).map(goc).filter((s) => s.length >= 12);

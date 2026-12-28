@@ -1078,10 +1078,12 @@ const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.i
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const ca = KHO_Q.concat(TNQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
-  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * ca.length)); };
+  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
   // đã xem (Phiên N12-gk1-lichsu-diali): hai câu cùng nói về thuỷ điện của vùng nhưng hỏi khác nhau (sông của nhà máy Ialy; các ý đúng/sai về
   // thuỷ điện cả vùng); thêm kho giữa kì I làm nhiều cặp của tên vùng xuống dưới 3% số câu của file nên cặp này mới bị báo
-  const GAN_DA_XEM = ["tn-de1#14 ~ ck2-de2#9"];
+  // đã xem (Phiên 9am): chỉ chung tên các cây công nghiệp ở lựa chọn (cà phê, cao su, hồ tiêu); câu kia hỏi cây của Trung du và miền núi phía Bắc (chè), hai câu
+  // này hỏi cây của Đông Nam Bộ và đọc biểu đồ của Nam Trung Bộ, Tây Nguyên
+  const GAN_DA_XEM = ["tn-de1#14 ~ ck2-de2#9", "tn-de2#13 ~ gk2-de1#15", "tn-de2#22 ~ gk2-de1#15"];
   const gan_ = [], gan6 = [], trung = [];
   TNQ.forEach((q) => {
     const c = capAm(q);

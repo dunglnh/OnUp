@@ -981,10 +981,13 @@ MON.forEach((S) => {
   // học sinh đã làm hết một đề cố định (đúng cả) thì đề ngẫu nhiên không rút lại câu của đề đó (rút câu của đề kia và câu riêng)
   [[S.de1, S.de2], [S.de2, S.de1]].forEach(([lam, con]) => {
     const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null);
-    for (let k = 0; k < 30; k++) {
+    let coCon = 0; // đề kia vẫn được rút: trong 60 lần có ít nhất một lần gặp câu của đề kia (một lần rút thì có thể toàn câu riêng: L77)
+    for (let k = 0; k < 60; k++) {
       const d = Quiz.draw(p, hist);
-      assert.ok(d.notes.length === 0 && d.questions.length === p.n && d.questions.every((q) => q.src !== lam) && d.questions.some((q) => q.src === con), `${S.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
+      assert.ok(d.notes.length === 0 && d.questions.length === p.n && d.questions.every((q) => q.src !== lam), `${S.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
+      if (d.questions.some((q) => q.src === con)) coCon++;
     }
+    assert.ok(coCon > 0, `${S.pool}: đã làm hết ${lam}, 60 lần rút không lần nào có câu của ${con}`);
   });
 });
 // đáp án đúng là lựa chọn duy nhất có cặp từ của đề bài (Rút ra N9-ck1-khtn): in ra để xem tay

@@ -661,9 +661,9 @@ const CHECKS = [
   // Bài 14: bỏ gạch chân, chữ đậm (text-decoration không kế thừa)
   { id: "th2", has: "đang có gạch chân theo mặc định của trình duyệt", right: (q) => motLuaChon(q, (o) => { const g = trang(o, '<nav><a href="#1">Tin</a></nav>'), ap = apCss(g), a = tim(g, "a")[0];
     return ap.kieu(a, "text-decoration") === "none" && ap.kieu(a, "font-weight") === "bold"; }) },
-  // Bài 15: hsl() theo vòng tròn màu
-  { id: "th2", has: "Màu “hsl(120, 100%, 50%)” là màu gì", right: (q) => { const c = docMau(trongNgoac(q.q)[0]); assert.deepEqual(c, [0, 255, 0], "hsl(120, 100%, 50%) là xanh lá cây tươi");
-    return y(q.o[0], /^Xanh lá cây$/)[0]; } },
+  // Bài 15: mã màu chỉ có chữ số hệ 16; ba lựa chọn kia là màu viết đúng (câu viết lại ở Phiên 9am: câu cũ hỏi “hsl(120, 100%, 50%)” là màu gì, gần
+  // trùng câu 9, 10 của Đề 2 giữa kì II)
+  { id: "th2", has: "Giá trị nào viết sai, trình duyệt không nhận ra màu", right: (q) => motLuaChon(q, (o) => { try { docMau(o); return false; } catch (e) { return true; } }) },
   // Bài 15: bộ chọn phần tử đứng sau cùng cha
   { id: "th2", has: "Cho mẫu “h2 ~ p {color: gray;}”", right: (q) => { const [css, html] = maTrong(q.q), g = trang(css, html), ap = apCss(g), P = tim(g, "p");
     const xam = P.filter((p) => co(ap.kieu(p, "color"), "xám")).map((p) => p.kids[0].text).sort().join("|");
@@ -1120,7 +1120,7 @@ const gocChu = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\
     // cặp phổ biến tính trên các kho kiểm tra định kì của file, không tính đề thi thử tốt nghiệp (tin12-tn-…, Phiên N12-tn-tin)
     const ca = BANKS.filter((b) => b.file === m.file && !/-tn-de\d+$/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)), df = {};
     ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
-    const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * ca.length)); };
+    const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
     m.kho.forEach((q) => { const c = capAm(q); m.ck1.concat(m.gk2).forEach((p) => { const d = capAm(p), chung = [...c].filter((x) => d.has(x)); if (chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`); }); });
     m.kho.filter((q) => m.CU.includes(q.topic)).forEach((q) => m.gk2.filter((p) => p.topic === q.topic).forEach((p) => {
       const at = ten.get(q) + " ~ " + ten.get(p) + ": ";

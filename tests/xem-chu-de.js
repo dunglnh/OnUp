@@ -17,8 +17,7 @@ if (!tham.length) {
 }
 const de = D.chonDe(tham[0]);
 if (!de.length) { console.error(D.baoKho(tham[0])); process.exit(1); }
-const cau = D.cacCau(de), cat = (s) => (co("--day") || s.length <= 200 ? s : s.slice(0, 197) + "…");
-const MUC = { 1: "B", 2: "H", 3: "V" };
+const cau = D.cacCau(de);
 
 if (tham.length < 2) {
   // bảng chủ đề theo thứ tự gặp lần đầu (thường theo thứ tự bài)
@@ -43,24 +42,8 @@ const ds = cau.filter(({ q }) => D.boDau(q.topic).includes(tim));
 if (!ds.length) { console.log("Không có câu nào có chủ đề chứa “" + tham[1] + "”."); process.exit(0); }
 const theoCd = new Map();
 ds.forEach((e) => { if (!theoCd.has(e.q.topic)) theoCd.set(e.q.topic, []); theoCd.get(e.q.topic).push(e); });
-const daIn = new Set();
+const daIn = new Set(); // đoạn đọc đã in
 theoCd.forEach((ls, t) => {
   console.log(`\n=== ${t} · ${ls.length} câu`);
-  ls.forEach(({ b, q, ma }) => {
-    const d = D.doanCua(b, q);
-    if (co("--doan") && d && !daIn.has(b.id + "/" + q.p)) {
-      daIn.add(b.id + "/" + q.p);
-      console.log(`  [đoạn ${b.id}/${q.p}] ${d.title || ""}\n    ${cat(String(d.text || "").replace(/\s+/g, " "))}`);
-    }
-    console.log(`- ${ma} · ${MUC[q.lv] || "?"} · ${q.type}${q.p ? " · đoạn " + q.p : ""}: ${cat(String(q.q).replace(/\s+/g, " "))}`);
-    if (q.type === "mc") console.log("    → " + q.o[0] + (co("--day") ? "   (sai: " + q.o.slice(1).join(" | ") + ")" : ""));
-    else if (q.type === "tf4") q.o.forEach((o, i) => console.log(`    ${q.a[i] ? "Đ" : "S"} ${cat(o)}`));
-    else if (q.type === "tf") console.log("    → " + (q.a ? "Đúng" : "Sai"));
-    else if (q.type === "fill") console.log("    → " + [].concat(q.ans || []).join(" | "));
-    else if (q.type === "num") console.log("    → " + q.ans + (q.unit ? " " + q.unit : "") + (q.tol ? " (±" + q.tol + ")" : ""));
-    else if (q.type === "match") console.log("    → " + q.l.map((l, i) => l + " – " + q.r[i]).join("; "));
-    else if (q.type === "order") console.log("    → " + q.o.join(" → "));
-    else if (q.type === "essay") console.log("    → (tự luận) " + (q.rubric || []).map((r) => r.c).join("; ").slice(0, 200));
-    if (co("--giai") && q.x) console.log("    x: " + cat(String(q.x).replace(/\s+/g, " ")));
-  });
+  ls.forEach((e) => console.log(D.inCau(e, { day: co("--day"), giai: co("--giai"), doan: co("--doan") && daIn }).join("\n")));
 });

@@ -12,8 +12,12 @@
    - mục “kho khác” của soat-nhap.js tìm script giữ kho theo tên file, nên tên của mọi script so chuỗi 8 từ với kho khác phải cho ra mã kho có
      trong danh mục (Phiên 9ah, L67); script khai SO_KHO thì lấy kho ở hằng đó (Phiên BS6-hk1-lsdl-a);
    - tên kho, tên cuốn gõ sai: tim.js, xem-chu-de.js, phu-sach.js, soat-nhap.js báo rõ, gợi ý tên gần đúng, thoát mã khác 0 (Phiên 9aj, L69);
-   - dòng của đoạn đọc trùng nguyên dòng với kho khác (dòng ghi tên, năm sinh, năm mất của tác giả ở PR #524; câu văn ngắn ở câu mới): soat-nhap.js báo đúng
-     script sẽ báo; script nào có bước đó thì công cụ đọc được cách cắt dòng, kho đem so (Phiên 9aj, L69).
+   - bước so trùng của script (Phiên 9am, L77; tests/doc-script.js): của script nào cũng chạy riêng được, trên kho đang có không báo gì; cài câu trùng vào đề
+     của kho script và của kho khác (câu ví dụ, đáp án dùng lại khác chủ đề: PR #543; chuỗi 6 từ trùng đề bài khối khác: PR #546; dòng ghi tên, năm sinh, năm
+     mất của tác giả: PR #524) thì soat-nhap.js báo đúng những dòng script thật báo, không thiếu, không thừa; kho để nguyên thì không báo;
+   - cụm bỏ qua của script giữ kho khác: câu trùng tests/toan9-vao10.js chỉ ở cụm chung của nó (danh sách tên CUM_CHUNG: PR #575) thì không báo, trùng thật thì
+     vẫn báo;
+   - BUOC của tests/e2e.js (Phiên 9am, L78; tests/chay-buoc.js): cắt riêng được từng bước, số dòng giữ nguyên, tên gõ sai thì báo.
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
    tests/chay-mon.js chạy cả script này (Phiên 9ah). */
 "use strict";
@@ -21,12 +25,13 @@ const assert = require("assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { spawnSync } = require("child_process");
-const D = require("./de-chung.js");
+const { spawn, spawnSync } = require("child_process");
+const D = require("./de-chung.js"), S = require("./doc-script.js");
 
 const ROOT = D.ROOT, MA = "lichsu12-tn-de8", MON = "tests/lichsu12-tn.js";
 const chay = (f, args) => { const r = spawnSync(process.execPath, [path.join(__dirname, f)].concat(args), { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20 }); return { ma: r.status, ra: (r.stdout || "") + (r.stderr || "") }; };
 const tam = fs.mkdtempSync(path.join(os.tmpdir(), "onup-thu-"));
+(async () => {
 try {
   // script giữ kho, tìm theo tên file (mục “kho khác” của soat-nhap.js)
   const maKho = new Set(D.kho().map((b) => D.kiCua(b.id)));
@@ -71,7 +76,7 @@ try {
   const soat = (f) => chay("soat-nhap.js", [f, "--mon", MON]);
   r = soat(goc);
   assert.equal(r.ma, 0, "soat-nhap.js báo lỗi ở đề đã qua mọi script:\n" + r.ra);
-  assert.ok(/Không có lỗi/.test(r.ra), r.ra);
+  assert.ok(/Không có lỗi/.test(r.ra) && /bước so trùng của \d+ script \(/.test(r.ra), r.ra);
   r = chay("ghep-de.js", [goc, "--thu"]);
   assert.equal(r.ma, 0, r.ra);
   assert.ok(r.ra.includes(MA + ": đề trong data/banks/12-lichsu.js không đổi") && r.ra.includes(MA + ": dòng danh mục không đổi"), "ghep-de.js --thu với nháp xuất ra: không đổi\n" + r.ra);
@@ -143,7 +148,7 @@ try {
   fs.writeFileSync(ta, r.ra);
   r = chay("soat-nhap.js", [ta, "--mon", MON_TA]);
   assert.equal(r.ma, 0, "soat-nhap.js báo lỗi ở kho Tiếng Anh 7 đã qua mọi script:\n" + r.ra);
-  assert.ok(!/\[kho khác\]/.test(r.ra), "lời dặn chuẩn, tên đoạn đọc bị báo “kho khác”:\n" + r.ra);
+  assert.ok(!/\[kho khác\]|\[so trùng\]/.test(r.ra), "lời dặn chuẩn, tên đoạn đọc bị báo “kho khác”, hay đề để nguyên mà bước so trùng báo:\n" + r.ra);
   r = chay("ghep-de.js", [ta, "--thu"]);
   assert.equal(r.ma, 0, r.ra);
   TA.forEach((id) => assert.ok(r.ra.includes(id + ": đề trong data/banks/7-ta.js không đổi"), "ghep-de.js --thu với kho Tiếng Anh 7 xuất ra: " + id + " không đổi\n" + r.ra));
@@ -155,35 +160,67 @@ try {
   r = chay("soat-nhap.js", [taHong, "--mon", MON_TA]);
   assert.ok(/\[kho khác\] ta7-ck1-de1#1 q: tests\/ta9-ck1\.js sẽ báo/.test(r.ra), "câu chép câu Tiếng Anh 9 phải được báo “kho khác”:\n" + r.ra);
 
-  // dòng của đoạn đọc (Phiên 9aj, L69): script nào có bước “đoạn … dùng lại câu văn” thì công cụ đọc được cách cắt dòng và kho đem so
-  const SD = D.scriptSoKho().filter((s) => s.doan);
-  ["van10-ck1.js", "van12-ck2.js", "van7-ck1.js", "ta9-gk1.js"].forEach((f) => assert.ok(SD.some((s) => s.f === f), "tests/" + f + " có bước so từng dòng của đoạn đọc"));
-  SD.forEach((s) => {
-    assert.ok(!s.doan.loi, `tests/${s.f}: không đọc được bước “đoạn … dùng lại câu văn” (${s.doan.loi}): viết như tests/van10-ck1.js hay sửa docSoDoan của tests/de-chung.js`);
-    const cua = kho.filter((b) => s.giu.includes(D.kiCua(b.id))), kia = kho.filter(s.doan.khac), doan = cua.flatMap((b) => Object.values(b.passages || {}));
-    assert.ok(kia.length && !kia.some((b) => cua.includes(b)) && doan.flatMap((d) => s.doan.dong(d.text)).length > 20, `tests/${s.f}: kho đem so (${kia.length} đề), dòng của đoạn đọc`);
-  });
-  // dựng lại trường hợp của PR #524: đoạn đọc mới có dòng ghi tên, năm sinh, năm mất của một tác giả như đoạn đọc của kho Ngữ văn 10 cuối kì I (dưới
-  // 8 từ, chỉ tests/van10-ck1.js báo); một câu của kho Ngữ văn 7 có câu văn ngắn của đoạn đọc kho Ngữ văn 8 (tests/van8-ck1.js so cả với câu); đề
-  // không sửa thì không bị báo
-  const dongCua = (ki, re) => { for (const b of kho.filter((x) => D.kiCua(x.id) === ki)) for (const d of Object.values(b.passages || {})) { const x = String(d.text).split(/\n|(?<=[.!?…»])\s+/).find((l) => re.test(l) && D.boDau(l).split(" ").length < 8); if (x) return x; } return null; };
-  const tacGia = dongCua("van10-ck1", /^\([^()]+ – [^()]+, \d{4} – \d{4}\)$/), cauNgan = dongCua("van8-ck1", /^\p{Lu}[^«»“”]*( [^ «»“”]+){4,}\.$/u);
-  assert.ok(tacGia && cauNgan, "có dòng ghi tác giả ở đoạn đọc kho Ngữ văn 10 cuối kì I, câu văn ngắn ở đoạn đọc kho Ngữ văn 8 cuối kì I");
-  r = chay("ghep-de.js", ["--xuat", "van10-gk1-ngau-nhien", "van7-gk1-de1", "van11-gk1-de1"]);
+  /* Bước so trùng của script (Phiên 9am, L77). Mỗi câu cài là câu mới ở cuối đề, chỉ có một mảnh dưới 8 từ lấy từ kho khác (mục “Kho khác” không thấy); mỗi
+     dòng của CAI có script phải báo và vài chữ phải có trong lời báo. Script thật chạy trên kho đã cài nháp (tests/moc-kho.js: không dừng ở lỗi đầu); so với chữ soat-nhap.js in ra. */
+  const motCau = (ki, dk) => cau.find((e) => D.kiCua(e.b.id) === ki && dk(e.q)).q, bayDau = (s) => s.split(" ").slice(0, 7).join(" ");
+  let soMoi = 0;
+  const cauMoi = (doi) => Object.assign({ topic: "Chủ đề thử", type: "mc", q: `Câu thử số ${++soMoi} của phép tự thử này hỏi gì?`, o: ["một", "hai", "ba", "bốn"].map((x) => `phương án thử ${x} ${soMoi}`), x: `Lời giải thử số ${soMoi}.`, lv: 1 }, doi);
+  const dap = (dau, sai) => { const c = cauMoi(); c.o[0] = dau; if (sai) c.o[1] = sai; return c; };
+  const vua = (s) => s.length > 18 && s.split(" ").length < 8 && !/\d/.test(s), mcVua = (q) => q.type === "mc" && !q.p && vua(q.o[0]);
+  const vanA = motCau("van7-ck1", mcVua), vanB = motCau("van7-ck1", (q) => mcVua(q) && vua(q.o[1]) && q !== vanA);
+  // 7 từ đầu của một câu Toán 10 không vướng cụm chung của script đó; dòng ghi tên, năm sinh, năm mất của tác giả (dưới 8 từ)
+  const chuoi10 = S.layHam(fs.readFileSync(path.join(__dirname, "toan10-gk2.js"), "utf8"), "chuoi", kho), t10 = bayDau(motCau("toan10-gk2", (q) => chuoi10(bayDau(q.q), 6).length > 0).q);
+  const tacGia = Object.values(kho.find((b) => b.id === "van10-ck1-ngau-nhien").passages).flatMap((d) => String(d.text).split("\n")).find((l) => /^\([^()]+ – [^()]+, \d{4} – \d{4}\)$/.test(l) && D.boDau(l).split(" ").length < 8);
+  assert.ok(tacGia, "có dòng ghi tác giả ở đoạn đọc kho Ngữ văn 10 cuối kì I");
+  // hai đoạn 9 từ của đề thi thử vào 10 môn Toán: đoạn chỉ gồm cụm chung ghi ở CUM_CHUNG của tests/toan9-vao10.js, và đoạn script đó sẽ báo (PR #575)
+  const F9 = "toan9-vao10.js", c8 = S.cach8(fs.readFileSync(path.join(__dirname, F9), "utf8"), kho), DE9 = "khtn7-ck1-de1"; // script này không so với đề cùng file, nên cài vào đề của file khác
+  const chin = cau.filter((e) => /^toan9-vao10-de/.test(e.b.id)).flatMap((e) => D.truongCau(e.q)).flatMap(([tr, v]) => { const cua = c8.cua(tr, v), w = v.split(/\s+/);
+    return w.slice(8).map((x, i) => w.slice(i, i + 9).join(" ")).filter((x) => D.chuoiTu(D.tuChuan(x, { nguyenAm: true }), 8).length).map((x) => [x, cua.some((c) => c8.kia("q", x).includes(" " + c + " "))]); });
+  const [chung9] = chin.find(([x, bao]) => !bao && /làm tròn đến hàng/.test(x)), [that9] = chin.find(([, bao]) => bao);
+  const CAI = [ // [đề, câu (hay dòng thêm vào đoạn đọc), script phải báo, chữ trong lời báo]
+    ["van7-gk1-de1", dap(vanA.o[0]), "van7-gk1.js", "đáp án trùng một câu của kho cuối kì I"],
+    ["van7-gk1-de1", dap("đáp án thử riêng", vanB.o[1]), "van7-gk1.js", "câu ví dụ dùng lại của kho cuối kì I"],
+    ["toan9-ck1-de1", cauMoi({ q: t10 + " đó, bạn hãy chọn cách trả lời đúng cho câu thử?" }), "toan10-gk2.js", "đề bài gần trùng câu của 9-toan.js"],
+    ["khtn7-ck1-de1", dap(motCau("khtn7-ck2", mcVua).o[0]), "khtn7-ck2.js", "đáp án trùng đáp án của kho cuối kì I, giữa kì II"],
+    ["lsdl7-ck1-de1", dap(motCau("lsdl7-gk2", mcVua).o[0]), "lsdl-gdcd7-gk2.js", "đáp án trùng đáp án của kho cuối kì I"],
+    ["van11-gk1-de1", tacGia, "van10-ck1.js", "dùng lại câu văn"],
+  ];
+  r = chay("ghep-de.js", ["--xuat"].concat([...new Set(CAI.map(([id]) => id))]));
   assert.equal(r.ma, 0, r.ra);
-  const van = path.join(tam, "van.js");
-  fs.writeFileSync(van, r.ra);
-  const dv = JSON.parse(JSON.stringify(require(van))), pv = Object.keys(dv[0].passages)[0];
-  dv[0].passages[pv].text += "\n" + tacGia;
-  dv[1].questions[0].x += " " + cauNgan;
-  fs.writeFileSync(van, "module.exports = " + JSON.stringify(dv) + ";\n");
-  r = chay("soat-nhap.js", [van, "--khong-sach", "--het"]);
-  assert.equal(r.ma, 1, r.ra);
-  const nguyenDong = r.ra.split("\n").filter((l) => l.includes("[kho khác]") && l.includes("nguyên dòng"));
-  assert.ok(nguyenDong.some((l) => l.includes(`van10-gk1-ngau-nhien đoạn ${pv}: tests/van10-ck1.js sẽ báo`) && l.includes("“" + tacGia + "”")), "dòng ghi tác giả của đoạn đọc trùng kho khác phải được báo (PR #524):\n" + r.ra);
-  assert.ok(nguyenDong.some((l) => l.includes("van7-gk1-de1#1 x: tests/van8-ck1.js sẽ báo")), "câu văn của đoạn đọc kho Ngữ văn 8 có ở câu mới phải được báo:\n" + r.ra);
-  assert.ok(!nguyenDong.some((l) => l.includes("van11-gk1-de1")), "đề không sửa không bị báo:\n" + nguyenDong.join("\n"));
-  assert.ok(!/mã đoạn đọc “[^”]+” trùng đoạn của/.test(r.ra), "soát riêng một đề cố định: đoạn đọc đề ngẫu nhiên gộp từ chính đề đó không phải mã trùng:\n" + r.ra);
+  const nhapCai = path.join(tam, "so-cai.js"), scripts = [...new Set(CAI.map(([, , f]) => f))];
+  fs.writeFileSync(nhapCai, r.ra);
+  const dc = JSON.parse(JSON.stringify(require(nhapCai))), deCai = (id) => dc.find((d) => d.id === id);
+  CAI.forEach(([id, x]) => { const de = deCai(id); if (typeof x !== "string") de.questions.push(x); else de.passages[Object.keys(de.passages)[0]].text += "\n" + x; });
+  deCai(DE9).questions.push(...[chung9, that9].map((x) => cauMoi({ q: x + " – kết quả là bao nhiêu?" })));
+  fs.writeFileSync(nhapCai, "module.exports = " + JSON.stringify(dc) + ";\n");
+  const chayNen = (args, env) => new Promise((ok) => { const p = spawn(process.execPath, args, { cwd: ROOT, env: Object.assign({}, process.env, env) }); let ra = ""; [p.stdout, p.stderr].forEach((l) => l.setEncoding("utf8").on("data", (x) => { ra += x; })); p.on("close", () => ok(ra)); });
+  const [cong, ...that] = await Promise.all([chayNen([path.join(__dirname, "soat-nhap.js"), nhapCai, "--khong-sach", "--het"])]
+    .concat(scripts.concat(F9).map((f) => chayNen(["-r", path.join(__dirname, "moc-kho.js"), path.join(__dirname, f)], { KHO_NHAP: nhapCai }))));
+  // soat-nhap.js in “[so trùng] tests/<script> sẽ báo “<lời báo>”:” rồi các dòng script liệt kê; moc-kho.js in “BÁO <lời báo> ¦ <dòng>”
+  const gon = (x) => x.replace(/\s+/g, " ").trim(), baoCua = {}, them = (f, x) => (baoCua[f] = baoCua[f] || new Set()).add(gon(x));
+  let dau = null;
+  cong.split("\n").forEach((l) => {
+    const m = /^  \[so trùng\] tests\/(\S+) sẽ báo “(.*)”(:?)$/.exec(l);
+    if (m) { dau = m[3] ? m : null; if (!dau) them(m[1], m[2]); } else if (dau && /^ {6}\S/.test(l)) them(dau[1], dau[2] + " ¦ " + l); else dau = null;
+  });
+  scripts.forEach((f, i) => {
+    const bao = new Set(that[i].split("\n").filter((l) => l.startsWith("BÁO ") && S.BUOC_TRUNG.test(l) && !/chuỗi 8 từ/.test(l)).map((l) => gon(l.slice(4)))), cu = baoCua[f] || new Set();
+    CAI.filter(([, , x]) => x === f).forEach(([id, , , chu]) => assert.ok([...bao].some((l) => l.includes(chu)), `tests/${f} thật phải báo “${chu}” khi cài câu trùng vào ${id}:\n` + that[i].slice(0, 3000)));
+    assert.deepEqual([[...bao].filter((l) => !cu.has(l)), [...cu].filter((l) => !bao.has(l))], [[], []], `tests/${f}: [dòng script báo mà soat-nhap.js không báo, dòng soat-nhap.js báo thừa]`);
+  });
+  const n9 = deCai(DE9).questions.length, bao9 = cong.split("\n").filter((l) => l.includes("[kho khác]") && l.includes(F9)), goc9 = that[scripts.length].split("\n").filter((l) => /^BÁO .*chuỗi 8 từ/.test(l));
+  assert.ok(goc9.length && goc9.every((l) => l.includes(DE9)), `tests/${F9} thật phải báo đoạn “${that9}”:\n` + that[scripts.length].slice(0, 2000));
+  assert.ok(bao9.length === 1 && bao9[0].includes(`${DE9}#${n9} q:`), `cụm chung của tests/${F9} (“${chung9}”) không được báo, đoạn “${that9}” thì phải báo:\n${bao9.join("\n") || "(không báo gì)"}`);
+  // trên kho đang có, bước so trùng của mọi script chạy riêng được và không báo gì
+  const moi2 = await S.chayNen([], null);
+  assert.ok(moi2.length > 190, "chạy bước so trùng của mọi script, đang có " + moi2.length);
+  assert.deepEqual(moi2.filter((x) => x.hong.length || x.bao.length), [], "bước so trùng của script không chạy riêng được (viết bước đó như các script khác, hay sửa tests/doc-script.js), hoặc báo trùng trên kho đang có");
+
+  // BUOC của tests/e2e.js (Phiên 9am, L78): bước nào từ bước 360px trở đi cũng cắt riêng được, giữ nguyên số dòng; tên không có thì báo
+  const { catBuoc } = require("./chay-buoc.js"), e2e = fs.readFileSync(path.join(__dirname, "e2e.js"), "utf8"), CAT = { src: e2e, tu: "360px light + dark", ket: "cloudMode", kem: {} }, t0 = catBuoc(CAT, "");
+  assert.ok(t0.tens.length - t0.dau > 55, "tests/e2e.js có hơn 55 bước chạy riêng được, đang có " + (t0.tens.length - t0.dau));
+  t0.tens.slice(t0.dau).forEach((ten) => { const c = catBuoc(CAT, ten); assert.ok(c.chon.map((i) => c.tens[i]).join() === ten && c.ma.split("\n").length === e2e.split("\n").length, "BUOC=" + ten); new Function(c.ma); });
+  assert.deepEqual([catBuoc(CAT, "UX2").chon.length, catBuoc(CAT, "UX23").chon.length, catBuoc(CAT, "không có bước này").thieu.length], [1, 3, 1], "BUOC: khớp trọn từ trước, không có thì khớp một phần");
 
   // file câu hỏi mới: ghép hai đề (chép từ nháp của đề Lịch sử 12, đổi mã, tên, file) vào bản chép của repo ở thư mục tạm; dòng danh mục đứng
   // sau dòng cuối cùng không phải đề thử nghiệm, theo thứ tự của nháp, đề thử nghiệm vẫn là dòng cuối danh mục (Phiên N7-ck1-tin-congnghe)
@@ -203,3 +240,4 @@ try {
   fs.rmSync(tam, { recursive: true, force: true });
 }
 console.log("CONG CU OK");
+})().catch((e) => { console.error(e); process.exit(1); });

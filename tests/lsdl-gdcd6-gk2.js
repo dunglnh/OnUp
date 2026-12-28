@@ -316,11 +316,14 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
   // học sinh đã làm hết một đề cố định (đúng cả): không rút lại câu của đề đó (rút câu của đề kia và câu riêng)
   [[s.de1, s.de2], [s.de2, s.de1]].forEach(([lam, con]) => {
     const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null); // lịch sử câu như PoolHist
-    for (let k = 0; k < 30; k++) {
+    let coCon = 0; // đề kia vẫn được rút: trong 60 lần có ít nhất một lần gặp câu của đề kia (một lần rút thì có thể toàn câu riêng: L77)
+    for (let k = 0; k < 60; k++) {
       const d = Quiz.draw(p, hist);
       assert.equal(d.notes.length, 0); assert.equal(d.questions.length, 25);
-      assert.ok(d.questions.every((q) => q.src !== lam) && d.questions.some((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
+      assert.ok(d.questions.every((q) => q.src !== lam), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
+      if (d.questions.some((q) => q.src === con)) coCon++;
     }
+    assert.ok(coCon > 0, `${s.pool}: đã làm hết ${lam}, 60 lần rút không lần nào có câu của ${con}`);
   });
   // chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có sẵn của môn (gộp mọi kì của khối 6; đề “Ôn chủ đề” rút 10 câu)
   const cauMon = new Map();
