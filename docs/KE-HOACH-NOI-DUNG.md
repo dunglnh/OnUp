@@ -1237,7 +1237,7 @@ Chung của các phiên BS học kì I (các khối dưới đây trỏ về đ�
 
 ### Trước 5/1/2027: công cụ kiểm thử (Phiên 9am)
 
-Lượt PD ngày 28/12/2026 viết: chủ app giao kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu, vì hàng đợi sắp hết. Lỗi L73–L78 ở nhóm AF, mục 1 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md). Phiên 9al (L73–L76) đã xong cùng ngày (PR #PRNEW). 9am đứng đầu vì các phiên làm đề, rà soát sau đó dùng công cụ của nó; lượt tự chạy tự gộp được.
+Lượt PD ngày 28/12/2026 viết: chủ app giao kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu, vì hàng đợi sắp hết. Lỗi L73–L78 ở nhóm AF, mục 1 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md). Phiên 9al (L73–L76) đã xong cùng ngày (PR #579). 9am đứng đầu vì các phiên làm đề, rà soát sau đó dùng công cụ của nó; lượt tự chạy tự gộp được.
 
 **Phiên 9am · Công cụ báo đủ, chạy riêng một bước, liệt kê câu chưa rà (L77, L78)**
 > Đọc CLAUDE.md và docs/SUA-LOI-CHAY-THU.md: L77, L78 ở mục 1 (nhóm AF), “Phiên 9am” ở mục 2; mục 1, 4 của tests/README.md. Làm đủ ba phần ở mục 2: sửa công cụ và script (L77 a, b, c), biến `BUOC` của tests/e2e.js (L78), tests/cau-chua-ra.js. Chỉ sửa tests/, tài liệu; câu gần trùng lộ ra ở ý b thì sửa trong data/banks/.

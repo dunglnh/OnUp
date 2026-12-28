@@ -727,7 +727,7 @@ Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đ
 
 ### Nhóm AF · Lượt PD ngày 28/12 gom lỗi chưa có mã từ Pull Request #505–#576 (Phiên 9al, 9am, UX31)
 
-Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31. Phiên 9al đã sửa L73–L76 cùng ngày (PR #PRNEW).
+Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31. Phiên 9al đã sửa L73–L76 cùng ngày (PR #579).
 
 **L73. Gõ đủ “1,3 triệu đồng” thì bị chấm sai. Vừa.**
 - Hiện tượng: 23 câu trả lời bằng số có đơn vị chỉ ghi “nghìn”, “triệu”, “tỉ”, còn đề hỏi “bao nhiêu triệu đồng?”, “bao nhiêu nghìn người?”. Gõ “1,3” hay “1,3 triệu” thì đúng, gõ “1,3 triệu đồng” thì sai (thử bằng `Quiz.score`). Đơn vị in cạnh ô nhập nên ít gặp, nhưng con làm đúng mà mất điểm. 14 câu ở kho cuối kì I đang thi.
@@ -1786,7 +1786,7 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạ
 
 ### Phiên 9al
 
-Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu. Lượt tự chạy ngày 28/12/2026 làm ở PR #PRNEW; ảnh trước, sau ở [hinh-9al/](hinh-9al/). Mã đề, số câu, ma trận, `lv`, dạng câu, chủ đề, đáp án giữ nguyên.
+Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu. Lượt tự chạy ngày 28/12/2026 làm ở PR #579; ảnh trước, sau ở [hinh-9al/](hinh-9al/). Mã đề, số câu, ma trận, `lv`, dạng câu, chủ đề, đáp án giữ nguyên.
 
 **L73 · Đơn vị ghi đủ.** 23 câu đã kể ghi đủ đơn vị theo câu hỏi; dò cả kho không còn câu nào khác. `Quiz.key` không tính đơn vị, nên lịch sử câu của con giữ nguyên.
 - `toan8-ck1-ngau-nhien` 86 ghi “nghìn lượt” như chữ của biểu đồ, không ghi “nghìn lượt xem”: đơn vị đứng cùng hàng với ô nhập, dài 14 kí tự thì ô nhập ở máy 360px chỉ còn 39px, gõ “43” không thấy đủ số. “triệu đồng” còn 78px, “triệu người” 71px, “nghìn người” 63px.
@@ -1822,4 +1822,4 @@ Chỉ sửa `tests/`, tài liệu (và câu gần trùng lộ ra ở ý b), nên
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #PRNEW). Phiên chờ làm: 9am (L77, L78): lời giao việc ở đầu bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); L79, L80 ở Phiên UX31 cùng bảng. Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #579). Phiên chờ làm: 9am (L77, L78): lời giao việc ở đầu bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); L79, L80 ở Phiên UX31 cùng bảng. Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
