@@ -722,7 +722,7 @@ const donDieuBang = (b, a, c, s) => { const { k, lo: l } = khoangBang(b); const 
 /* ---------- đồ thị trên lưới ô vuông ----------
    Lưới: các đoạn màu line nét 1 cách đều u (px một đơn vị); trục: hai đoạn nét 1,5 nằm trên đường lưới; số ghi trên trục hoành ở
    đúng cột (số âm lệch trái 3 px; khi bị che thì dời 8 px hoặc lên trên trục), số trên trục tung ở đúng hàng (bên trái hoặc bên phải
-   trục, có thể dời 9 px); đường cong: polyline màu acc; đường nét đứt: tiệm cận; chấm tròn: điểm đánh dấu. Trả về toạ độ toán học. */
+   trục, có thể dời 9 px; bên trái có thể sát trục thêm 3 px để đường cong không chạm số); đường cong: polyline màu acc; đường nét đứt: tiệm cận; chấm tròn: điểm đánh dấu. Trả về toạ độ toán học. */
 const docDoThi = (svg, ten) => {
   const L = lines(svg), luoi = L.filter((l) => l.stroke === "line" && l.w === 1);
   const gx = [...new Set(luoi.filter((l) => l.a[0] === l.b[0]).map((l) => l.a[0]))].sort((a, b) => a - b);
@@ -740,7 +740,7 @@ const docDoThi = (svg, ten) => {
   so.forEach((t) => {
     const v = +t.t.replace("−", "-");
     const okX = t.anchor === "middle" && [0, 8, -8].some((d) => Math.abs(t.at[0] - (X0 + v * u - (v < 0 ? 3 : 0) + d)) < 0.6) && [16, -6].some((d) => Math.abs(t.at[1] - (Y0 + d)) < 0.6);
-    const okY = [0, 9, -9].some((d) => Math.abs(t.at[1] - (Y0 - v * u + 4.5 + d)) < 0.6) && ((t.anchor === "end" && Math.abs(t.at[0] - (X0 - 5)) < 0.6) || (t.anchor === "start" && Math.abs(t.at[0] - (X0 + 5)) < 0.6));
+    const okY = [0, 9, -9].some((d) => Math.abs(t.at[1] - (Y0 - v * u + 4.5 + d)) < 0.6) && ((t.anchor === "end" && [5, 2].some((d) => Math.abs(t.at[0] - (X0 - d)) < 0.6)) || (t.anchor === "start" && Math.abs(t.at[0] - (X0 + 5)) < 0.6));
     assert.ok(okX || okY, ten + ": số " + t.t + " không đứng đúng chỗ trên trục");
     (okX ? tx : ty).push(v);
   });

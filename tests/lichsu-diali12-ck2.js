@@ -236,6 +236,9 @@ const docTron = (svg) => {
   return out;
 };
 
+// số của một điểm trên đường ở ngay trên điểm (chân chữ cao hơn tâm chấm 8); chỗ đường đi lên dốc thì số được dời sang trái nhiều nhất 12,
+// lên trên nhiều nhất 3, để đường không gạch qua chữ số (Phiên 9al)
+const soTren = (t, x, y) => x - +t.x > -0.051 && x - +t.x < 12.051 && y - 8 - +t.y > -0.051 && y - 8 - +t.y < 3.051;
 /* Biểu đồ đường: { dãy: [{ nam, v }] } */
 const docDuong = (svg, donVi) => {
   daDoc.add(svg); LOAI_HINH.set(svg, "đường");
@@ -253,7 +256,7 @@ const docDuong = (svg, donVi) => {
     assert.ok(p.every((q, i) => !i || q[0] > p[i - 1][0]), "đường đi từ trái sang phải");
     out[tn[0].t] = p.map(([x, y]) => {
       assert.equal(ci.filter((c) => Math.abs(+c.cx - x) < 0.051 && Math.abs(+c.cy - y) < 0.051 && c.fill === pl.stroke).length, 1, "mỗi năm một chấm tròn cùng màu đường");
-      const nh = tx.filter((t) => t["text-anchor"] === "middle" && Math.abs(+t.x - x) < 0.051 && (Math.abs(+t.y - (y - 8)) < 0.051 || Math.abs(+t.y - (y + 20)) < 0.051) && +t.y < day && /^\d[\d ]*(,\d+)?$/.test(t.t));
+      const nh = tx.filter((t) => t["text-anchor"] === "middle" && (soTren(t, x, y) || (Math.abs(+t.x - x) < 0.051 && Math.abs(+t.y - (y + 20)) < 0.051)) && +t.y < day && /^\d[\d ]*(,\d+)?$/.test(t.t));
       assert.ok(nh.length >= 1 && nh.every((t) => t.t === nh[0].t), "mỗi chấm một số ngay trên hoặc dưới (điểm trùng của hai đường ghi chung một số)");
       if (nh.length > 1) assert.ok(ci.filter((c) => Math.abs(+c.cx - x) < 0.051 && Math.abs(+c.cy - y) < 0.051).length === nh.length, "chỉ điểm trùng mới có hai số");
       const v = val(nh[0].t); khop(gt, y, v, "điểm của đường " + tn[0].t);
@@ -330,7 +333,7 @@ const docKetHop = (svg) => {
   const vDuong = p.map(([x, y], i) => {
     assert.ok(Math.abs(x - vCot[i].cx) < 0.051, "điểm của đường ở giữa cột cùng năm");
     assert.equal(ci.filter((c) => Math.abs(+c.cx - x) < 0.051 && Math.abs(+c.cy - y) < 0.051 && c.fill === pl[0].stroke).length, 1, "chấm tròn ở mỗi điểm");
-    const d = tx.filter((t) => t["text-anchor"] === "middle" && Math.abs(+t.x - x) < 0.051 && Math.abs(+t.y - (y - 8)) < 0.051);
+    const d = tx.filter((t) => t["text-anchor"] === "middle" && soTren(t, x, y));
     assert.equal(d.length, 1, "mỗi điểm một số ngay trên"); const v = val(d[0].t); khop(gtR, y, v, "điểm của đường");
     return { nam: vCot[i].nam, v, nhan: d[0] };
   });
@@ -950,6 +953,10 @@ if (SACH.length) {
   assert.throws(() => docMien(doi(mien, vn(v5), vn(v5 + 5))));
   const kh = hinh("số lượt khách du lịch (cột) và doanh thu du lịch (đường)"), v6 = docKetHop(kh).cot.v[1].v;
   assert.throws(() => docKetHop(doi(kh, vn(v6), vn(v6 + 40))));
+  // số dời khỏi điểm quá xa, dời sang phải thì bộ đọc báo (Phiên 9al)
+  const dich = (svg, cu, moi) => { assert.equal(svg.split(cu).length, 2, "hình có đúng một chỗ " + cu); return svg.replace(cu, moi); };
+  ['x="199"', 'x="213"'].forEach((x) => assert.throws(() => docDuong(dich(duong, '<text x="204" y="88"', `<text ${x} y="88"`), "%"), /một số ngay trên/));
+  ['x="184" y="170"', 'x="189" y="173.6"'].forEach((c) => assert.throws(() => docKetHop(dich(kh, '<text x="184" y="173.6"', "<text " + c)), /một số ngay trên/));
   // bảng ngày tháng: đảo hai ô của câu sắp xếp thì không còn đúng thứ tự
   assert.notDeepEqual([x1.o[1], x1.o[0], ...x1.o.slice(2)], theoThoiGian(x1));
   assert.notDeepEqual([x2.o[1], x2.o[0], ...x2.o.slice(2)], theoThoiGian(x2));

@@ -243,7 +243,8 @@ const docKetHop = (svg) => {
   const vDuong = p.map(([x, y], i) => {
     assert.ok(Math.abs(x - vCot[i].cx) < 0.051, "điểm của đường ở giữa cột cùng năm");
     assert.equal(ci.filter((c) => Math.abs(+c.cx - x) < 0.051 && Math.abs(+c.cy - y) < 0.051 && c.fill === pl[0].stroke).length, 1, "chấm tròn ở mỗi điểm");
-    const d = tx.filter((t) => t["text-anchor"] === "middle" && Math.abs(+t.x - x) < 0.051 && Math.abs(+t.y - (y - 8)) < 0.051);
+    // số ở ngay trên điểm; đường đi lên dốc thì số được dời sang trái nhiều nhất 12 đơn vị, để đường không gạch qua chữ số cuối (Phiên 9al)
+    const d = tx.filter((t) => t["text-anchor"] === "middle" && x - +t.x > -0.051 && x - +t.x < 12.051 && Math.abs(+t.y - (y - 8)) < 0.051);
     assert.equal(d.length, 1, "mỗi điểm một số ngay trên"); const v = val(d[0].t); khop(gtR, y, v, "điểm của đường");
     return { nam: vCot[i].nam, v };
   });
@@ -1250,6 +1251,9 @@ if (SACH.length) {
   assert.throws(() => docMien(qR.svg.replace(dR[0], dR[0].replace(/<line[^>]*>/, ""))), /đúng một vạch đi ra/);
   assert.throws(() => docTron(qV.svg.replace(dV[0], dV[0].replace(`y2="${dV[4]}"`, `y2="${+dV[4] + 18}"`))), /đi tới sát một số/);
   assert.throws(() => docKetHop(qK.svg.replace(">410<", ">440<")), /không khớp vị trí/);
+  // số của đường dời sang trái cho khỏi bị gạch (Phiên 9al): dời quá 12 đơn vị, dời sang phải thì bộ đọc báo
+  const qG = tim("Cho biểu đồ về diện tích rừng trồng mới (cột) và sản lượng gỗ khai thác (đường)"), so17 = '<text x="122" y="94.9" text-anchor="middle" font-size="15">1 700</text>';
+  assert.equal(qG.svg.split(so17).length, 2); [120, 134].forEach((x) => assert.throws(() => docKetHop(qG.svg.replace(so17, so17.replace("122", x))), /một số ngay trên/));
   // bộ dò chữ đè: dời số của cột sang sát số của cột bên cạnh, dời chữ ra ngoài khung hình
   assert.ok(deChu(qC.svg.replace(/(<text x=")(\d+(?:\.\d+)?)(" y="[\d.]+" text-anchor="middle" font-size="15">18,5<)/, (m, a, x, b) => a + (+x + 20) + b)).some((m) => /chữ đè chữ/.test(m)), "bộ dò chữ đè bắt được hai số đè nhau");
   assert.ok(deChu(qC.svg.replace('<text x="8" y="22" font-size="15">Tỉ USD</text>', '<text x="300" y="22" font-size="15">Tỉ USD</text>')).some((m) => /ra ngoài khung/.test(m)), "bộ dò bắt được chữ ra ngoài khung hình");

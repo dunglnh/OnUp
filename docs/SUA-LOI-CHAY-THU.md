@@ -1789,8 +1789,8 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạ
 Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu. Lượt tự chạy ngày 28/12/2026 làm ở PR #PRNEW; ảnh trước, sau ở [hinh-9al/](hinh-9al/). Mã đề, số câu, ma trận, `lv`, dạng câu, chủ đề, đáp án giữ nguyên.
 
 **L73 · Đơn vị ghi đủ.** 23 câu đã kể ghi đủ đơn vị theo câu hỏi; dò cả kho không còn câu nào khác. `Quiz.key` không tính đơn vị, nên lịch sử câu của con giữ nguyên.
-- `toan8-ck1-ngau-nhien` 86 ghi “nghìn lượt” như chữ của biểu đồ, không ghi “nghìn lượt xem”: đơn vị đứng cùng hàng với ô nhập, dài 14 chữ thì ô nhập ở máy 360px chỉ còn 39px, gõ “43” không thấy đủ số. “triệu đồng” còn 78px, “triệu người” 71px, “nghìn người” 63px.
-- Vì sao có đơn vị cụt: nhiều script môn có luật “đơn vị ngắn” (từ 5 hay 9 chữ trở xuống), nên người soạn cắt “triệu đồng” thành “triệu”. Nâng lên 10, 11 chữ ở năm script có các câu này.
+- `toan8-ck1-ngau-nhien` 86 ghi “nghìn lượt” như chữ của biểu đồ, không ghi “nghìn lượt xem”: đơn vị đứng cùng hàng với ô nhập, dài 14 kí tự thì ô nhập ở máy 360px chỉ còn 39px, gõ “43” không thấy đủ số. “triệu đồng” còn 78px, “triệu người” 71px, “nghìn người” 63px.
+- Vì sao có đơn vị cụt: nhiều script môn có luật “đơn vị ngắn” (từ 5 hay 9 kí tự trở xuống), nên người soạn cắt “triệu đồng” thành “triệu”. Nâng lên 10, 11 kí tự ở năm script có các câu này.
 - `soatDonVi` (`tests/de-chung.js`) báo lỗi khi `unit` chỉ gồm “chục”, “trăm”, “nghìn”, “vạn”, “triệu”, “tỉ”; `kiem-tra-de.js`, `soat-nhap.js` cùng gọi. `kiem-tra-de.js` còn gõ thử đáp án kèm đơn vị ở mọi câu trả lời bằng số.
 
 **L74 · Không tả hình là “tô đậm”.** Sáu phả hệ viết “người mắc bệnh là hình tô kín, người không mắc bệnh là hình để trống”; vân sáng viết “mỗi vạch tô màu”; tâm động viết “chấm tròn”. Không đổi nét vẽ.
@@ -1803,6 +1803,7 @@ Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu. 
 - Biểu đồ tròn: phần 6%, 7% ở đỉnh (`diali12-gk2-de1` 17, `diali12-tn-de8` 20) thì số đứng ngoài, có chấm và vạch nối; phần 7–10% (`diali12-ck2-de2` 15, `diali12-tn-de1` 17, `diali10-ck2-de1` 23) thì số cỡ 13, dời ra gần vành, nằm trọn trong phần.
 - Năm hình ngoài danh sách: `lsdl8-gk2-de1` 20 (6%), `diali12-tn-de4` 16 (11%), `toan12-ck2-de1` 13 và `toan12-ck2-ngau-nhien` 14 (đường tròn cắt số của vạch chia), `toan9-vao10-de8` đoạn `bai5` (“1,5 m” trên cạnh mái lều).
 - Phép đo ở bước L48 của `tests/e2e.js`: chữ có chữ số mà cạnh của một hình có tô đi qua hộp nét của một kí tự (mục 4.26 của [tests/README.md](../tests/README.md)). Chạy trên dữ liệu cũ ra đúng tám biểu đồ đã kể và năm hình trên; trên dữ liệu mới không còn hình nào.
+- **Nét kẻ gạch qua số, 14 hình ngoài danh sách** (thấy khi soát ảnh; trục, đường gióng, đồ thị, cạnh góc đi qua chữ số): `toan8-ck1-de1` 13; `toan8-gk1-ngau-nhien` 31; `toan8-ck2-de2` 7, 8, 25; `toan9-gk2-de1` 3; `toan9-gk2-ngau-nhien` 31; `toan9-ck2-de2` 17; `toan12-ck2-de1` 13; `toan12-tn-de2` 15 (“−1” có vạch đứng đi qua, đọc thành “+1”); `toan12-tn-de4` 1; `diali12-ck2-de1` 2, 15; `diali12-tn-de5` 22. Dời nhãn sang chỗ trống, đường gióng dừng trước số ghi trên trục. Hai hình trục toạ độ của `toan8-ck2-de2` còn có nhãn “−1” dính nhãn “O”, đọc thành “−10”: dời “O”. Bước L48 cũng báo loại này: dữ liệu cũ 15 hình (một hình là túp lều của `toan9-vao10-de8` ở trên), dữ liệu mới không còn hình nào.
 - Script môn đọc số đứng ngoài bằng `choSo` của `tests/doc-hinh.js`: số thuộc về phần có chấm tròn của vạch nối.
 
 **L76 · Câu lệch sách, phạm vi thi.** Đã mở ảnh trang sách trong OnUp-Book (lớp 4, tr. 8, 45; lớp 5, tr. 20).
