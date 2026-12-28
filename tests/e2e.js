@@ -8954,7 +8954,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        vậy, không nút vàng; thẻ kì thi "55 chủ đề · 15 đề"; huy hiệu, thẻ kì thi ở báo cáo tuần cùng mẫu số 55;
      - chủ đề 3 câu mở bằng địa chỉ vẫn đủ 3 câu; "Ôn 3 câu" ở Chủ đề hay sai, "Ôn 3 câu: …" ở màn kết quả; để dở thì Hôm nay là lượt dở,
        tab Bài ôn vẫn có nút vàng;
-     - "Bài 1–37" của lời dặn, "Bài 38–59", "Bài 1–16", "Unit 1–10" của "Phạm vi:" mỗi cụm nằm trên một dòng (đo bằng Range), U+2060 không có
+     - "Bài 1–37" của lời dặn, mọi khoảng số ("Bài 38–59", "Unit 1–10") của "Phạm vi:" ở hai kì ck1-l4, gk2-l4 mỗi cụm nằm trên một dòng (đo bằng Range), U+2060 không có
        bề rộng;
      - Tí ôn hết 55 chủ đề: huy hiệu "Hết bài ôn", chúc mừng một lần; đề 40 phút để quên 3 giờ tính 90 phút;
      - Bố Minh thêm kì "Tin học" (hai đề): Hôm nay gợi ý "Bài trình chiếu" (6 câu); thêm kì "Công nghệ" (mọi chủ đề dưới 5 câu): gợi ý Đề 1, "Đề
@@ -9099,7 +9099,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       return out;
     }, [sel, re]);
     const RANGE29 = "(?:Bài|Unit)[ \\u00a0]\\d+–\\u2060?\\d+";
-    for (const [ev, want] of [["ck1-l4", { "Unit 1–10": 1 }], ["gk2-l4", { "Bài 38–59": 1, "Bài 1–16": 1 }]]) {
+    for (const ev of ["ck1-l4", "gk2-l4"]) { // cụm mong đợi: mọi khoảng số bài, unit trong phạm vi của kì (lịch mặc định)
+      const scope = await p.evaluate((id) => Store.event(id).scope, ev), want = Object.fromEntries([...scope.matchAll(/(?:Bài|Unit) \d+–\d+/g)].map((m) => [m[0], 1]));
+      t.ok("phạm vi của " + ev + " ghi khoảng số bài", Object.keys(want).length >= 2, scope);
       await p.click(`.ev[data-ev="${ev}"]`); await p.waitForSelector("#evDetail"); await p.waitForTimeout(400);
       t.is("Phạm vi của " + ev, await joined("#evDetail", RANGE29), want); await t.check("chi tiết kì " + ev);
       if (ev === "gk2-l4") await t.snap("pham-vi", "#evDetail");
