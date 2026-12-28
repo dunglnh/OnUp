@@ -13,8 +13,9 @@ const BASE = process.env.BASE_URL || "http://localhost:8000";
 const ON = [4, 5, 6, 7, 8, 9, 10, 11, 12];
 const ALL_TAB = ON.length === 2 ? "Cả hai khối" : "Mọi khối"; // tab đầu của lịch thi (renderCalendar)
 /* Đây là kiểm thử bản lưu trên máy. js/config.js thật có thể đã điền Supabase (trang đang chạy bản đám mây), nên trả về
-   bản để trống hai giá trị đó cho mọi request tới js/config.js. Bản đám mây kiểm thử riêng ở tests/supabase/. */
-const LOCAL_CONFIG = fs.readFileSync(ROOT + "js/config.js", "utf8").replace(/(supabaseUrl|supabaseAnonKey):\s*"[^"]*"/g, '$1: ""');
+   bản để trống hai giá trị đó cho mọi request tới js/config.js. Hai khóa liên hệ đặt về giá trị cố định, không có đường liên hệ (L72), để kết
+   quả không theo cách liên hệ thật (bước R1). Bản đám mây kiểm thử riêng ở tests/supabase/. */
+const LOCAL_CONFIG = fs.readFileSync(ROOT + "js/config.js", "utf8").replace(/(supabaseUrl|supabaseAnonKey|contactUrl):\s*"[^"]*"/g, '$1: ""').replace(/contactText:\s*"[^"]*"/, 'contactText: "Liên hệ người cấp tài khoản."');
 const localConfig = (c) => c.route("**/js/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: LOCAL_CONFIG }));
 /* Kho câu lớp 4 của ngày 24/12/2026 (Phiên BS4-5-hk1-toan-tv). Bước L58, UX23a, UX23b, UX23c, UX29, UX30 cần cuối kì I lớp 4 còn chủ đề ít câu
    ("55 chủ đề", "Tính chất phép cộng" 5 câu, ba chủ đề Khoa học 3 câu, Công nghệ không có chủ đề đủ 5 câu), còn các phiên BS thêm câu riêng cho
@@ -1502,8 +1503,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      báo từ trước) và onReport bị từ chối (hiện lỗi, bấm lại được) thử bằng Quiz.run trực tiếp.
      Dữ liệu cũ chưa có trường reports: đọc vào là []. Quản trị → Dữ liệu: danh sách và nút "Chép để gửi" (văn bản dán Zalo).
      Phụ huynh xem thử cũng báo được (trả lời đúng: câu đúng cũng có link). Mỗi màn hình kiểm tra 360px, ảnh 20-*.png.
-     Phiên UX28 (X84): lời cảm ơn của bản lưu trên máy nhờ bố mẹ, thầy cô gửi câu cho OnUp (M1); Dữ liệu (M6): js/config.js không có
-     contactUrl thì dòng #rpHow ghi "Chép rồi gửi cho người làm đề (Zalo, tin nhắn).", không có link; có contactUrl (cấu hình giả) thì
+     Phiên UX28 (X84): lời cảm ơn của bản lưu trên máy nhờ bố mẹ, thầy cô gửi câu cho OnUp (M1); Dữ liệu (M6): cấu hình không có
+     contactUrl (LOCAL_CONFIG) thì dòng #rpHow ghi "Chép rồi gửi cho người làm đề (Zalo, tin nhắn).", không có link; có contactUrl (cấu hình giả) thì
      #rpHow "… Chép rồi gửi cho OnUp:", link #rpContact (contactText, mở tab mới), văn bản chép có dòng cuối "Gửi cho OnUp: …";
      360px sáng/tối, ảnh 20-du-lieu-lien-he-<light|dark>.png, bản ghép 20-du-lieu-lien-he.jpg. */
   const rc = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2 });
@@ -1576,7 +1577,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   await rp.click(`.tile[data-u="${ids["Bố Minh"]}"]`); await rp.fill("#pinIn", PINS["Bố Minh"]); await rp.waitForTimeout(400);
   await rp.goto(BASE + "/#/admin/data"); await rp.waitForSelector("#reportsBox");
   r1.list = await rp.evaluate(() => { const b = document.querySelector("#reportsBox"); return { head: b.querySelector("h3").textContent, n: b.querySelectorAll(".item").length, first: b.querySelector(".item").textContent.replace(/\s+/g, " ").trim(), copy: !!b.querySelector("#copyReports"), chips: b.querySelectorAll(".chip").length }; });
-  r1.how = await rtext("#rpHow"); r1.noContact = !(await rp.$("#rpContact")); // M6: js/config.js không có contactUrl
+  r1.how = await rtext("#rpHow"); r1.noContact = !(await rp.$("#rpContact")); // M6: LOCAL_CONFIG không có contactUrl
   await rcheck("dữ liệu: câu bị báo"); await rsnap("du-lieu-cau-bi-bao");
   await rp.click("#copyReports"); await rp.waitForTimeout(300);
   r1.clip = await rp.evaluate(() => navigator.clipboard.readText()).catch((e) => "lỗi: " + e.message);
@@ -9771,6 +9772,79 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const l66OK = !l66.problems.length && l66.done.length === 2 && l66.n === 16 && L66_SHOTS.every((n) => l66.shots.includes(n + "-light") && l66.shots.includes(n + "-dark"));
   console.log("L66:", l66.done.join(", "), l66.n, "chỗ đo", "problems:", l66.problems);
 
+  step("essay guide label not repeated (L68)");
+  /* Phiên 9ai (docs/SUA-LOI-CHAY-THU.md, L68): lời giải câu tự luận đã tự mở đầu bằng nhãn ("Dàn ý gợi ý:") thì app không in thêm "Gợi ý:", không có
+     nhãn thì vẫn in như cũ.
+     - Node: bảng mẫu MAU68 của Quiz.ownLabel; mọi câu tự luận có sẵn đối chiếu với một cách tính khác (dau68: bỏ ngoặc đơn, lấy chữ trước dấu hai
+       chấm đầu tiên): câu được nhận phải có chữ của nhãn ở đó, câu không được nhận thì cụm ngắn ở đó không có "gợi ý", "hướng dẫn", "lời giải".
+       Đề mới bị báo thì đổi cụm mở đầu của lời giải (ví dụ bỏ dấu phẩy trong "Gợi ý, dàn ý:").
+     - 360 × 740 sáng và tối, bản lưu trên máy, Vy (lớp 8): đề tự soạn gồm ba câu tự luận chép từ kho đề có sẵn, lời giải "Dàn ý gợi ý: …", không có
+       nhãn, "Dàn ý gợi ý (…): …" (ưu tiên câu có dấu hai chấm trong ngoặc). Ở mỗi chỗ, chữ của cả khối lời giải phải đúng bằng nhãn của app (khi lời
+       giải không có nhãn) nối với lời giải trong dữ liệu, nên không còn chỗ nào có hai nhãn: phản hồi sau Xem gợi ý khi ôn luyện (#qzFb), hộp
+       #qzPeek của bảng câu ở màn kết quả, khối tự chấm #qzSelf sau khi nộp bài làm như thi, ô xem trước .pv-x (Quiz.preview).
+     - Đề Tiếng Anh tự soạn, ôn luyện: "Sample answer: …" giữ nguyên, lời giải không có nhãn thì có "Guide:".
+     Audit sạch ở mọi màn. Ảnh: tests/screenshots/9ai/; ảnh trước, sau ghép ở docs/hinh-9ai/. */
+  const OUT68 = OUT + "9ai/"; fs.mkdirSync(OUT68, { recursive: true });
+  const l68 = { problems: [], shots: [], done: [], n: 0 }, L68_SHOTS = ["on-luyen-co-nhan", "on-luyen-khong-nhan", "ket-qua-o-cau", "tu-cham"];
+  const { napDe, napQuiz } = require("./nap-de.js"), Quiz68 = napQuiz();
+  const MAU68 = { true: ["Gợi ý: a", "Bài gợi ý: a", "Dàn ý gợi ý:\n– a", "Bài tóm tắt gợi ý: a", "Bài hướng dẫn cần: a", "Dàn ý gợi ý (ví dụ: theo truyện «A»): a", "Gợi ý:".normalize("NFD"),
+      " LỜI GIẢI: a", "Giải: a", "Bài giải: a", "Hướng dẫn giải: a", "Guide: a", "Suggested answer: a", "Sample answer (80 words): a"],
+    false: ["", undefined, "Đoạn văn cần: a", "Số chậu hoa đã bán: 480 × 2/5", "Giải phương trình: x = 2", "Văn bản giải thích: «a»", "Độ phân giải: 1 920 × 1 080", "Gợi ý a, b", "Gợi ý (a) b: c",
+      "Đoạn văn cần: câu mở đầu; gợi ý: a", "Bạn đọc lại bài rồi xem phần gợi ý: a", "Guidelines: a", "Read the guide. Answer: a"] };
+  Object.entries(MAU68).forEach(([want, l]) => l.forEach((x) => { if (String(Quiz68.ownLabel(x)) !== want) l68.problems.push(`L68 · Quiz.ownLabel(${JSON.stringify(x)}) ≠ ${want}`); }));
+  const TL68 = napDe().flatMap((b) => b.questions.filter((q) => q.type === "essay" && (q.src || b.id) === b.id)); // mỗi câu một lần, không tính bản chép ở đề ngẫu nhiên
+  const dau68 = (x) => { const [a, ...b] = x.replace(/\([^()]*\)/g, "").split(":"); return b.length ? a.trim() : ""; };
+  TL68.forEach((q) => { const d = dau68(q.x), co = Quiz68.ownLabel(q.x), sai = co ? !/gợi ý|hướng dẫn|giải|guide|suggested|answer/i.test(d) : d.length < 25 && /gợi ý|hướng dẫn|lời giải/i.test(d);
+    if (sai) l68.problems.push(`L68 · Quiz.ownLabel ${co ? "nhận nhầm" : "không nhận ra"} nhãn ở đầu lời giải: ${q.x.slice(0, 60)}`); });
+  // ba câu của đề: lời giải ngắn nhất của mỗi loại, câu không có đoạn đọc, hình, chỉ số dưới ("F_ms")
+  const chon68 = (re, not) => TL68.filter((q) => !q.p && !q.svg && !/_/.test(q.q + q.x) && re.test(q.x) && !(not && not.test(q.x))).sort((a, b) => a.x.length - b.x.length)[0];
+  const VAN68 = [chon68(/^Dàn ý gợi ý:/), chon68(/^[^:]{5,24}:/, /gợi ý|hướng dẫn|lời giải/i), chon68(/^Dàn ý gợi ý \([^()]*:/) || chon68(/^Dàn ý gợi ý \(/)];
+  const viet68 = (q, x) => ({ topic: "Writing", type: "essay", q, rubric: [{ c: "Clear and complete", p: 1 }], x });
+  const TA68 = [viet68("Write about your school.", "Sample answer: My school is small, but it has a big garden."), viet68("Write about your best friend.", "Say who your friend is, what you do together and why you like your friend.")];
+  const BO68 = [["l68-tu-luan", "Tự luận, nhãn lời giải", "Ngữ văn", VAN68], ["l68-viet", "Writing, guide label", "Tiếng Anh", TA68]].map(([id, title, subject, questions]) => ({ id, title, grade: 8, subject, minutes: 20, questions }));
+  const run68 = kit(l68, OUT68, "L68");
+  const flow68 = async (t) => {
+    const { p } = t, { Vy } = await t.kids([["Vy", 8]], () => []);
+    // chữ mong đợi của khối lời giải; dung: so chữ cả khối ở một chỗ
+    const cho = (q, nhan) => flat29((Quiz68.ownLabel(q.x) ? "" : nhan + " ") + q.x), dung = (ten, q, chu, nhan) => { l68.n++; t.is(`${ten} · ${dau68(q.x)}`, chu, cho(q, nhan)); };
+    const lam = async (id, list, nhan) => { // ôn luyện hết đề: Xem gợi ý từng câu
+      await t.open("#/quiz/" + id, "#qPractice"); await p.click("#qPractice");
+      for (let i = 0; i < list.length; i++) {
+        await p.waitForSelector("#qzEssay"); const de = await t.txt(".qcard .qtext"), k = list.findIndex((q) => flat29(q.q) === de), q = list[k];
+        await p.click("#qzGo"); await p.waitForSelector("#qzFb .expl");
+        dung("ôn luyện, sau Xem gợi ý", q, await t.txt("#qzFb .expl"), nhan); await t.check(`ôn luyện, câu ${k + 1} của ${id}`);
+        if (id === "l68-tu-luan" && k < 2) await t.snap(["on-luyen-co-nhan", "on-luyen-khong-nhan"][k], ".qcard");
+        await p.click("#qzGo");
+      }
+      await p.waitForSelector("#qzSheet");
+    };
+    await p.evaluate((l) => l.forEach((b) => Store.upsertBank(b)), BO68);
+    await t.enter(Vy, "#/quiz/l68-tu-luan", "#qPractice");
+    await lam("l68-tu-luan", VAN68, "Gợi ý:");
+    for (let i = 0; i < VAN68.length; i++) { // màn kết quả: từng ô của bảng câu
+      await p.click(`#qzSheet .qz-cell[data-i="${i}"]`); await p.waitForSelector("#qzPeek:not([hidden]) .expl");
+      const de = await t.txt("#qzPeek .q-txt"), q = VAN68.find((x) => flat29(x.q) === de);
+      dung("màn kết quả, hộp của bảng câu", q, await t.txt("#qzPeek .expl"), "Gợi ý:"); await t.check(`hộp của bảng câu, ô ${i + 1}`);
+      if (q === VAN68[0]) await t.snap("ket-qua-o-cau", "#qzPeek");
+    }
+    await t.open("#/quiz/l68-tu-luan", "#qExam"); await p.click("#qExam");
+    for (let i = 0; i < VAN68.length; i++) { await p.waitForSelector("#qzEssay"); await p.fill("#qzEssay", "Bài làm thử."); await p.click("#qzGo"); }
+    await endRecap(p); await p.waitForSelector("#qzSelf .self-q");
+    const tu = await p.$$eval("#qzSelf .self-q", (l) => l.map((e) => [e.querySelector("b").textContent, [...e.querySelectorAll(".expl")].map((x) => x.textContent).join(" | ")]));
+    t.is("khối tự chấm có đủ câu", tu.length, VAN68.length);
+    tu.forEach(([de, chu]) => dung("khối tự chấm", VAN68.find((x) => flat29(x.q) === flat29(de)), flat29(chu), "Gợi ý:"));
+    await t.check("khối tự chấm"); await t.snap("tu-cham", "#qzSelf");
+    await lam("l68-viet", TA68, "Guide:");
+    for (const q of VAN68) { // ô xem trước của màn nhập đề
+      await p.evaluate((q) => { document.querySelector("#view").innerHTML = `<section class="panel">${Quiz.preview(q)}</section>`; }, q);
+      dung("ô xem trước", q, await t.txt(".pv-x"), "Gợi ý:"); await t.check("ô xem trước");
+    }
+  };
+  await Promise.all(["light", "dark"].map((sc) => run68(sc, "nhãn lời giải", "2026-12-28T19:00:00", flow68)));
+  await pairs(l68, OUT68, L68_SHOTS);
+  const l68OK = !l68.problems.length && l68.done.length === 2 && l68.n === 2 * (4 * VAN68.length + TA68.length) && L68_SHOTS.every((n) => l68.shots.includes(n + "-light") && l68.shots.includes(n + "-dark"));
+  console.log("L68:", TL68.length, "câu tự luận,", TL68.filter((q) => Quiz68.ownLabel(q.x)).length, "câu tự có nhãn;", l68.done.join(", "), l68.n, "chỗ so", "problems:", l68.problems);
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -9904,7 +9978,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK, l68OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
   await browser.close();

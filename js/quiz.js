@@ -82,6 +82,7 @@
      tự câu trong văn bản dán vào, kể cả câu bị bỏ; dropped: câu bị bỏ hẳn, kèm topic và text là chữ đã dán của câu), {p, msg} cho đoạn
      đọc (p: số thứ tự đoạn; dropped khi thiếu “Hết đoạn”, đoạn không được tạo).
    Quiz.preview(q): HTML xem trước một câu ở màn nhập đề (câu hỏi, hình, đáp án được chấm đúng, lời giải; Phiên UX7, X13).
+   Quiz.ownLabel(x): lời giải x đã tự mở đầu bằng nhãn ("Gợi ý:", "Dàn ý gợi ý:") thì app không in thêm nhãn (Phiên 9ai, L68).
    Quiz.svg(src) → {svg, problems}: hình đã lọc (chuỗi rỗng nếu không đọc được) và các chỗ bị bỏ.
    Quiz.grade(questions, answers) → {parts, got, max, auto}: điểm của đề tính điểm (xem grade).
    Quiz.draw(bank, hist) → {questions, notes}: rút đề ngẫu nhiên theo ma trận của đề có pool (Phiên K3; câu dùng chung đoạn đọc
@@ -797,6 +798,14 @@
   // mũi tên của nút mở bảng số câu (#qzProg, 9n) và dấu trạng thái trong ô số câu (không chỉ dựa vào màu)
   const CHEV = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
   const MARK = { skip: "–", ok: "✓", bad: "✗" };
+  /* ownLabel(x) (Phiên 9ai, L68): lời giải x đã tự mở đầu bằng nhãn ("Gợi ý:", "Dàn ý gợi ý:", "Bài hướng dẫn cần:") thì app không in thêm nhãn của
+     mình ("Gợi ý:", "Guide:" ở guideHtml; "Lời giải:" ở preview), để con không đọc "Gợi ý: Dàn ý gợi ý: …". Nhãn là cụm dưới 25 kí tự ở đầu lời
+     giải, trong cụm không có dấu câu, hết bằng dấu hai chấm (LABEL_HEAD), có chữ của nhãn (LABEL_WORD); trước dấu hai chấm được có một ngoặc
+     đơn, dài bao nhiêu cũng được: "Dàn ý gợi ý (ví dụ: dựa theo truyện …):". "giải", "giải thích" chỉ là nhãn khi đứng một mình: "Giải phương
+     trình:", "Văn bản giải thích:", "Độ phân giải:" là chữ của lời giải. Chỉ để chọn nhãn: chữ lời giải hiện nguyên như trong dữ liệu. */
+  const LABEL_HEAD = /^\s*([^:.;,!?()\n]{1,24}?)\s*(?:\([^()\n]*\)\s*)?:/u;
+  const LABEL_WORD = /(?:^|[^\p{L}])(?:gợi ý|hướng dẫn|(?:lời|bài|cách) giải|guide|suggested|(?:sample|model) answer)(?!\p{L})|^giải(?: thích| chi tiết)?$/iu;
+  const ownLabel = (x) => { const m = LABEL_HEAD.exec(String(x == null ? "" : x).normalize("NFC")); return !!m && LABEL_WORD.test(m[1]); };
   /* preview(q): xem trước một câu ở màn nhập đề (js/app.js, renderBankForm; Phiên UX7, X13). Chữ của khu quản trị nên luôn tiếng Việt:
      câu hỏi (câu điền: chỗ trống tô màu), hình (qua svg), đáp án được chấm đúng: trắc nghiệm đánh dấu ✓ lựa chọn đúng (đứng đầu như
      trong dữ liệu; khi làm bài app tự xáo); điền khuyết ghi mọi đáp án nhận được; trả lời bằng số ghi đáp án, đơn vị, sai số; đúng/sai,
@@ -816,8 +825,7 @@
       case "order": h += `<p class="pv-ans">Thứ tự đúng:</p>` + list("ol", q.o.map((o, i) => `<li><span class="k">${i + 1}</span><span class="grow">${T(o)}</span></li>`)); break;
       case "essay": h += `<p class="pv-ans">${L.rubricHead(fmtN(rubricMax(q)))}</p>` + list("ul", q.rubric.map((c) => `<li><span class="grow">${T(c.c)}</span><b class="pv-to">${L.rubricPts(fmtN(c.p))}</b></li>`)); break;
     }
-    const own = /^\s*(gợi ý|lời giải|giải)\s*:/i.test(q.x || ""); // lời giải đã tự ghi "Gợi ý:" thì không ghi lặp
-    if (q.x) h += `<p class="small pv-x">${own ? "" : `<b>${q.type === "essay" ? "Gợi ý" : "Lời giải"}:</b> `}${T(q.x)}</p>`;
+    if (q.x) h += `<p class="small pv-x">${ownLabel(q.x) ? "" : `<b>${q.type === "essay" ? "Gợi ý" : "Lời giải"}:</b> `}${T(q.x)}</p>`;
     return h;
   }
   function text(q) {
@@ -1084,6 +1092,10 @@
         if (onPick) onPick();
       }));
     }
+    /* Lời giải của câu tự luận kèm nhãn "Gợi ý:" (Phiên 9ai, L68): sau Xem gợi ý khi ôn luyện (reveal), câu xem lại ở màn kết quả (revBody), khối
+       tự chấm sau khi nộp (essayPanel). Lời giải đã tự có nhãn (ownLabel) thì không in nhãn của app. Khối chấm từng bài #qzMark không có nhãn:
+       lời giải nằm trong details "Xem gợi ý". */
+    const guideHtml = (q) => `<div class="expl pre">${ownLabel(q.x) ? "" : `<b>${L.guide}</b> `}${nbNum(esc(q.x || L.noGuide))}</div>`;
     /* Link "Báo câu này sai" dưới lời giải và hộp chọn lí do mở ngay bên dưới (xem đầu file). Chỉ có khi app đưa opts.onReport.
        h.reported: mã các câu đã báo trong lần mở đề này (giữ qua "Làm lại"); opts.reported: đã báo từ trước (kho dữ liệu). */
     const canReport = typeof opts.onReport === "function";
@@ -1273,7 +1285,7 @@
         if ($("#qzKeys")) $("#qzKeys").remove();
         if (q.type === "essay") {
           $("#qzEssay").readOnly = true;
-          fb.innerHTML = `<div class="expl pre"><b>${L.guide}</b> ${nbNum(esc(q.x || L.noGuide))}</div>${rubricHtml(S.i)}${reportHtml(q)}`;
+          fb.innerHTML = `${guideHtml(q)}${rubricHtml(S.i)}${reportHtml(q)}`;
           wireRubric(fb, save); wireReport(fb);
           return;
         }
@@ -1571,7 +1583,7 @@
       };
       const revBody = (i) => {
         const q = qs[i], g = S.ans[i] ? S.ans[i].g : null;
-        return `${q.p && passages[q.p] ? psgShut(q.p) : ""}${fig(q.svg)}${q.type === "essay" ? `${g ? `<div class="essay-done">${html(g)}</div>` : ""}<div class="expl pre"><b>${L.guide}</b> ${html(q.x || L.noGuide)}</div>`
+        return `${q.p && passages[q.p] ? psgShut(q.p) : ""}${fig(q.svg)}${q.type === "essay" ? `${g ? `<div class="essay-done">${html(g)}</div>` : ""}${guideHtml(q)}`
           : ansHtml(q, g) + (q.x ? `<div class="expl">${html(q.x)}</div>` : "")}${reportHtml(q)}`;
       };
       const rvLine = ({ q, g, pts }) => {
@@ -1655,7 +1667,7 @@
       const essayPanel = !essays.length || marking ? "" : exam
         ? `<section class="panel" id="qzSelf"><div class="label">${L.essayHead(essays.length)}</div>
             <p class="small muted">${L.essayExamNote}</p>
-            ${essays.map((i) => `<div class="self-q"><b>${nbNum(esc(qs[i].q))}</b>${S.ans[i].g ? `<div class="essay-done">${nbNum(esc(S.ans[i].g))}</div>` : ""}<div class="expl pre"><b>${L.guide}</b> ${nbNum(esc(qs[i].x || L.noGuide))}</div>${rubricHtml(i)}${reportHtml(qs[i])}</div>`).join("")}
+            ${essays.map((i) => `<div class="self-q"><b>${nbNum(esc(qs[i].q))}</b>${S.ans[i].g ? `<div class="essay-done">${nbNum(esc(S.ans[i].g))}</div>` : ""}${guideHtml(qs[i])}${rubricHtml(i)}${reportHtml(qs[i])}</div>`).join("")}
             <div id="qzSelfArea"><div class="row"><button class="btn main" id="qzSelfSave">${L.saveSelf}</button></div><div id="qzSelfMsg" aria-live="polite"></div></div></section>`
         : `<section class="panel" id="qzSelf"><div class="label">${L.essayLabel}</div>
             <div class="ubreak">${essays.map((i) => { const s = selfSum(i); return `<span>${nbNum(esc(String(qs[i].q).slice(0, 60)))}${String(qs[i].q).length > 60 ? "…" : ""}</span><span></span><span>${s ? N(s.got) + "/" + N(s.max) : L.notMarked}</span>`; }).join("")}</div>
@@ -1933,5 +1945,5 @@
     return { questions, passages, errors, issues };
   }
 
-  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, TXT, lang: langOf, title };
+  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, ownLabel, TXT, lang: langOf, title };
 })();

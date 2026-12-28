@@ -694,7 +694,7 @@ Ngày 23/12/2026 chủ app giao PO rà các lời giao việc, xem kĩ các phi�
 
 ### Nhóm AD · Lượt PO tự chạy ngày 24/12 đọc Pull Request #515–#524 (Phiên 9ai, 9aj)
 
-Lượt PO tự chạy ngày 24/12/2026 đọc “Chỗ chủ app nên xem” của các Pull Request gộp từ lượt PO trước (#515–#524), chạy lại trên `main` commit `e2c0bd5`.
+Lượt PO tự chạy ngày 24/12/2026 đọc “Chỗ chủ app nên xem” của các Pull Request gộp từ lượt PO trước (#515–#524), chạy lại trên `main` commit `e2c0bd5`. Phiên 9ai đã sửa L68 ngày 28/12/2026 (PR #573; cách sửa ở mục 2).
 
 **L68. Lời giải tự luận lặp nhãn “Gợi ý:”. Nhẹ.**
 - Hiện tượng: ở màn làm bài, màn xem lại và khối tự chấm, app luôn in nhãn “Gợi ý:” trước lời giải câu tự luận (`L.guide` ở `js/quiz.js`, ba chỗ: phản hồi sau câu, câu xem lại, khối tự chấm). Lời giải của nhiều câu cũ cũng mở đầu bằng nhãn, nên con đọc “Gợi ý: Gợi ý: …”. PO đếm trên `e2c0bd5` (câu tự luận của đề có sẵn, mỗi câu một lần): mở đầu bằng “Dàn ý gợi ý:” 108 câu, “Bài gợi ý:” 57, “Gợi ý:” 47, “Bài tóm tắt gợi ý:” 1, “Bài hướng dẫn cần:” 1. Không ảnh hưởng điểm.
@@ -707,7 +707,7 @@ Lượt PO tự chạy ngày 24/12/2026 đọc “Chỗ chủ app nên xem” c�
 
 ### Nhóm AE · Chủ app giao ngày 24/12 (Phiên 9ak, 9ai)
 
-Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đồ tròn tô hai màu gần trùng) và giao PO ghi lỗi; cùng ngày hỏi vì sao cứ bị nhắc điền `contactUrl`. PO vẽ lại cả 1 472 hình của đề có sẵn trên `main` commit `7c73e63`, đo màu bằng code (ΔE là độ khác nhau của hai màu, CIE76: số càng nhỏ càng giống) và xem ảnh ở hai giao diện. Phiên 9ak đã sửa L70, L71 ngày 25/12/2026 (PR #545; cách sửa ở mục 2).
+Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đồ tròn tô hai màu gần trùng) và giao PO ghi lỗi; cùng ngày hỏi vì sao cứ bị nhắc điền `contactUrl`. PO vẽ lại cả 1 472 hình của đề có sẵn trên `main` commit `7c73e63`, đo màu bằng code (ΔE là độ khác nhau của hai màu, CIE76: số càng nhỏ càng giống) và xem ảnh ở hai giao diện. Phiên 9ak đã sửa L70, L71 ngày 25/12/2026 (PR #545), Phiên 9ai đã sửa L72 ngày 28/12/2026 (PR #573); cách sửa ở mục 2.
 
 **L70. Biểu đồ nhiều phần tô màu gần như trùng nhau. Vừa.**
 - Hiện tượng: 48 biểu đồ có hai phần khó phân biệt bằng mắt. Phần nào của ai chỉ biết qua màu ở chú giải, mà câu hỏi hỏi đúng điều đó, nên con đoán. Gồm 34 biểu đồ tròn (lớp 5: 12, lớp 7: 5, lớp 8: 2, lớp 9: 8, lớp 12: 7) và 14 biểu đồ cột, miền Địa lí 10, 12. PR #474 đếm 33 biểu đồ tròn, thiếu `toan9-vao10-de9` câu 7.
@@ -1710,9 +1710,15 @@ Xong khi:
 
 ### Phiên 9ai
 
-**L68 · Lời giải tự luận không lặp nhãn.** Sửa `js/quiz.js`, `tests/`, tài liệu; chủ app Merge. Lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (đứng ngay trước K6). Tóm tắt: lời giải đã tự mở đầu bằng nhãn (“Gợi ý:”, “Bài gợi ý:”, “Dàn ý gợi ý:”…) thì app không thêm “Gợi ý:” ở ba chỗ còn lại, dùng chung một hàm với màn xem trước; không sửa chữ lời giải trong `data/banks/`.
+Sửa `js/quiz.js`, `js/config.js`, `tests/`, tài liệu. Lượt tự chạy ngày 28/12/2026 làm ở PR #573, chủ app Merge; ảnh trước, sau ở [hinh-9ai/](hinh-9ai/).
 
-**L72 · Link liên hệ.** Làm cùng phiên vì cũng sửa `js/`: điền `contactText`, `contactUrl` trong `js/config.js`; `LOCAL_CONFIG` của `tests/e2e.js` đặt hai khóa đó về giá trị cố định, để kiểm thử không phụ thuộc cấu hình thật.
+**L68 · Lời giải tự luận không lặp nhãn.** Lời giải đã tự mở đầu bằng nhãn (“Gợi ý:”, “Bài gợi ý:”, “Dàn ý gợi ý:”…) thì app không thêm “Gợi ý:”. Không sửa chữ lời giải trong `data/banks/`.
+- Ba chỗ in nhãn dùng chung `guideHtml`, nhận nhãn bằng `Quiz.ownLabel` (js/quiz.js; cách nhận ở mục 9.22 của [TINH-NANG.md](TINH-NANG.md)). Màn xem trước dùng cùng hàm, thay phép dò cũ chỉ biết “Gợi ý:”, “Lời giải:”, “Giải:”.
+- Đếm trên `main` commit `d8dd101`: 604 câu tự luận, 240 câu tự có nhãn: “Dàn ý gợi ý:” 114, “Bài gợi ý:” 69, “Gợi ý:” 47, “Bài tóm tắt gợi ý:” 1, “Bài hướng dẫn cần:” 1, và 8 câu có ngoặc đơn sau nhãn (“Dàn ý gợi ý (…):” 6, “Bài tóm tắt gợi ý (…):” 1, “Bài thơ gợi ý (…):” 1). Không câu nào bị nhận nhầm.
+- “giải” không tính là nhãn khi đi với chữ khác, khác lời giao việc một chút: chỉ cần có chữ “giải” thì sáu câu trắc nghiệm bị nhận nhầm ở màn xem trước (“Văn bản giải thích: …”, “Đọc bảng chú giải: …”), và sau này là “Giải phương trình: …”.
+- `Quiz.text` (bản chụp câu bị báo) giữ “· Gợi ý: …” trước lời giải, vì là dữ liệu cho người làm đề.
+
+**L72 · Link liên hệ.** `js/config.js` điền `contactText` “Nhắn Telegram cho người cấp tài khoản”, `contactUrl` là đúng link Telegram đã công khai ở `signupUrl`. `LOCAL_CONFIG` của `tests/e2e.js` đặt hai khóa đó về giá trị cố định, để kiểm thử không phụ thuộc cấu hình thật; `tests/supabase/cloud-e2e.js` có thêm kiểm tra “L72: …” đọc hai khóa thật.
 
 ### Phiên 9aj
 
@@ -1738,4 +1744,4 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạ
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545). Phiên chờ làm: 9ai (L68, L72), lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), lượt tự chạy làm theo thứ tự của bảng. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573). Phiên chờ làm: chưa có phiên nào. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
