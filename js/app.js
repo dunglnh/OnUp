@@ -1386,8 +1386,8 @@
        nhất, …); null khi kì không có chủ đề nào có dòng riêng (topicsOf: khối chỉ có đề tự soạn, kì chỉ có bài ôn dạng trang, kì chỉ có chủ
        đề dưới 5 câu).
      - main: xa thi là topic (kind "topic"); gần thi (isNear: kì đang diễn ra hoặc còn ≤ NEAR ngày) là một đề làm như thi (nearPick: kind
-       "bank", near true), kì chỉ có đề tính điểm (scoredOnly) thì như UX22 (kind "mock": một nút "Mở đề thi thử"). Kì không có chủ đề: như UX22 (ux22Pick:
-       kind "bank" có nút Ôn luyện, Làm như thi; "mod": bài ôn dạng trang, chỉ khi kì không có chủ đề). null khi không còn bài nào (khối chỉ có
+       "bank", near true), kì chỉ có đề tính điểm (scoredOnly) thì như UX22 (kind "mock": một nút "Mở đề thi thử"). Kì không có chủ đề: như
+       UX22 (ux22Pick: kind "bank" có nút Ôn luyện, Làm như thi; "mod": bài ôn dạng trang, chỉ khi kì không có chủ đề). null khi không còn bài nào (khối chỉ có
        bài ôn IOE): thẻ là trang rỗng.
      main, topic: { kind, id, href, title, why, tip, n, minutes, near? }:
      - title: "<môn> · <chủ đề>" ("Toán · Làm tròn số"); đề: tên ngắn (shortName: "Toán · Đề trộn", "Toán · Đề 2", "Toán · Đề thi thử 1");
@@ -1474,10 +1474,10 @@
         : low ? `Lần trước bạn đúng ${sc}, ôn lại để chắc hơn.` : "Bạn ôn chủ đề này lâu nhất rồi, ôn lại để nhớ lâu."),
       tip: p ? `lần trước dừng ở câu ${p.t}` : !f ? "bạn chưa ôn" : low ? `lần trước đúng ${sc}` : "ôn lâu nhất rồi" };
   }
-  /* Các môn của một kì có đề làm như thi (đề có số phút, không phải đề tính điểm: đề thi thử, đề theo đề của Sở), theo thứ tự môn của examItems (ô "Môn thi" của kì, rồi lịch
-     thi của khối): [{ subject, test, exam, due }]. test: đề trộn của môn, không có thì đề cố định chưa làm đầu tiên (làm hết thì đề làm lâu
-     nhất); exam: lượt làm như thi gần nhất của môn (mode "exam", một đề của môn đó trong kì); due: chưa có lượt nào trong NEAR ngày. Kì chỉ
-     có đề thi thử: rỗng. Đề nên làm (examNext): môn due đầu tiên, môn nào cũng đã làm như thi thì môn có lượt gần nhất đúng thấp nhất. Dùng
+  /* Các môn của một kì có đề làm như thi (đề có số phút, không phải đề tính điểm: đề thi thử, đề theo đề của Sở), theo thứ tự môn của
+     examItems (ô "Môn thi" của kì, rồi lịch thi của khối): [{ subject, test, exam, due }]. test: đề trộn của môn, không có thì đề cố định
+     chưa làm đầu tiên (làm hết thì đề làm lâu nhất); exam: lượt làm như thi gần nhất của môn (mode "exam", một đề không tính điểm của môn đó
+     trong kì); due: chưa có lượt nào trong NEAR ngày. Kì chỉ có đề tính điểm: rỗng. Đề nên làm (examNext): môn due đầu tiên, môn nào cũng đã làm như thi thì môn có lượt gần nhất đúng thấp nhất. Dùng
      chung cho bài chính của Hôm nay (nearPick) và gợi ý "Sắp thi: …" của báo cáo tuần (weekTips; Phiên UX30, X97). */
   function examRows(it, results) {
     const now = Date.now(), subs = new Map(), at = (r) => new Date(r.at).getTime();
