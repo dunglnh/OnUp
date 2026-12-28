@@ -1,4 +1,4 @@
-# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026; kiểm thử thiết kế UI3, Logo, khung Phiên UX29 và Phiên UI3b ngày 16/12/2026; chủ app chốt đề mẫu “Thử nghiệm”, phạm vi UI3b ngày 17/12/2026; đợt UAT mọi vai, Phiên UX30, K7 ngày 22/12/2026)
+# Đề xuất giao diện 4.x (11/11/2026; thêm Phiên UX22 ngày 25/11/2026, Phiên UX23 ngày 27/11/2026; kiểm thử thiết kế UX22, UX23 ngày 8/12/2026; kiểm thử thiết kế UX17, UX23c, UX16, UX20, đợt UAT và Phiên UX24 ngày 9/12/2026; kiểm thử thiết kế UX24, UX18, UX19, UX21, đợt UAT, các phiên UX18b, UX26–UX28 và khung của UX26–UX28 ngày 11/12/2026; kiểm thử thiết kế UI3, Logo, khung Phiên UX29 và Phiên UI3b ngày 16/12/2026; chủ app chốt đề mẫu “Thử nghiệm”, phạm vi UI3b ngày 17/12/2026; đợt UAT mọi vai, Phiên UX30, K7 ngày 22/12/2026; kiểm thử thiết kế UI3d, K6, đợt UAT, các phiên UX31–UX33, K8 ngày 28/12/2026)
 
 Bản 3.x đã làm xong UX9–UX15; UX13 không làm. Kiểm thử thiết kế ghi ở mục 6 của [CAI-TIEN-UX-3X.md](CAI-TIEN-UX-3X.md). Bản 4.x là kết quả đợt UAT định kì đầu tiên, chạy theo bộ persona ba cấp ở [PERSONA.md](PERSONA.md). Đợt này trả lời ba câu hỏi:
 - một giao diện có hợp cả con 9 tuổi lẫn con 17 tuổi không;
@@ -7,7 +7,7 @@ Bản 3.x đã làm xong UX9–UX15; UX13 không làm. Kiểm thử thiết kế
 
 **Figma:** trang [🚧 Master 4.x · Persona và đề xuất](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=376-2). Trang có ba khung persona, rồi mỗi phiên một section có ghi chú. Khung màn hình của phiên chỉ vẽ khi chủ app chọn phiên đó, như cách làm của bản 3.x. Phiên UX22 có khung ở section [UX22](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=380-63), ngay dưới persona; UX23 ở section [UX23](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=421-658). Sáu phiên UX17, UX16, UX20, UX18, UX19, UX21 có khung từ ngày 27/11/2026, trong section của từng phiên. UX23c có section riêng (khung S6, vẽ theo code ngày 9/12/2026), ngay dưới UX23. UX24 có section [UX24](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=461-4487) (khung Q1–Q5, vẽ ngày 9/12/2026), ngay dưới UX20, vì làm trước UX18. UX26, UX27, UX28 có section riêng ở cuối trang, dưới UI3 (khung P1, P1b; K1–K4; M1–M6, vẽ ngày 11/12/2026). UX29 có section [UX29](https://www.figma.com/design/9mkNYX0ZOczNDMwlKo5F4e/OnUp?node-id=665-6735) dưới UX28 (khung H1–H4, vẽ ngày 16/12/2026). UI3b không có khung: ảnh đề xuất chụp app có chèn thử CSS.
 
-File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, nối tiếp bản 3.x), đề xuất theo phiên, ảnh và “Xong khi”. Các phiên UX16–UX21 là phiên ứng viên; **ngày 26/11/2026 PO đã chọn cả sáu** (chủ app giao PO chốt các điểm còn chờ), thứ tự và hạn ở cột “Gợi ý” của bảng dưới. Phiên UX22 (X62–X65) đến từ góp ý của chủ app ngày 25/11/2026 và **đã được chọn**. Phiên UX23 (X66–X68) đến từ yêu cầu của chủ app ngày 27/11/2026 và **đã được chọn**: PO viết vấn đề và yêu cầu; lượt PD (27/11/2026) vẽ khung, viết đề xuất chi tiết, “Xong khi” và lời giao việc của hai phiên code UX23a, UX23b. Phiên đã chọn thì PD vẽ khung ở Figma và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); dòng của sáu phiên ở mục 3 của file đó (PO thêm ngày 26/11/2026). Ngày 27/11/2026 PD đã rà lại đề xuất của sáu phiên theo UX22, UX23 (đoạn “Rà lại ngày 27/11/2026” ở đầu mỗi phiên), vẽ khung và viết lời giao việc. Ngày 8/12/2026 PD kiểm thử thiết kế UX22, UX23a, UX23b (mục 6) và vẽ lại khung theo code; hai chỗ mới X69, X70 thành Phiên UX23c. Ngày 9/12/2026 chủ app chọn Phiên UX24 từ đợt UAT cùng ngày (gộp phiên ứng viên UX25 vào, bỏ X72); PD vẽ khung, viết lời giao việc. Trạng thái chỉ ghi ở file đó.
+File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X115, nối tiếp bản 3.x), đề xuất theo phiên, ảnh và “Xong khi”. Các phiên UX16–UX21 là phiên ứng viên; **ngày 26/11/2026 PO đã chọn cả sáu** (chủ app giao PO chốt các điểm còn chờ), thứ tự và hạn ở cột “Gợi ý” của bảng dưới. Phiên UX22 (X62–X65) đến từ góp ý của chủ app ngày 25/11/2026 và **đã được chọn**. Phiên UX23 (X66–X68) đến từ yêu cầu của chủ app ngày 27/11/2026 và **đã được chọn**: PO viết vấn đề và yêu cầu; lượt PD (27/11/2026) vẽ khung, viết đề xuất chi tiết, “Xong khi” và lời giao việc của hai phiên code UX23a, UX23b. Phiên đã chọn thì PD vẽ khung ở Figma và viết lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md); dòng của sáu phiên ở mục 3 của file đó (PO thêm ngày 26/11/2026). Ngày 27/11/2026 PD đã rà lại đề xuất của sáu phiên theo UX22, UX23 (đoạn “Rà lại ngày 27/11/2026” ở đầu mỗi phiên), vẽ khung và viết lời giao việc. Ngày 8/12/2026 PD kiểm thử thiết kế UX22, UX23a, UX23b (mục 6) và vẽ lại khung theo code; hai chỗ mới X69, X70 thành Phiên UX23c. Ngày 9/12/2026 chủ app chọn Phiên UX24 từ đợt UAT cùng ngày (gộp phiên ứng viên UX25 vào, bỏ X72); PD vẽ khung, viết lời giao việc. Trạng thái chỉ ghi ở file đó.
 
 ## 1. Tóm tắt
 
@@ -32,7 +32,11 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X104, 
 | **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #511, kiểm thử thiết kế 23/12/2026: đạt (mục 6); PD vẽ khung G1, G2 theo code |
 | **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
 | **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; đã làm ở PR #520, kiểm thử thiết kế 24/12/2026: đạt (mục 6); hai ghi nhận của phiên thành X106, X107, Phiên UI3d |
-| **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; đã làm ở PR #530, chờ kiểm thử thiết kế |
+| **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; đã làm ở PR #530, kiểm thử thiết kế 28/12/2026: đạt (mục 6) |
+| **UX32** · Kì đã qua có nhóm riêng ở tab Bài ôn | X113 | mọi cấp; nhất là Khoa, Duy, Linh | nhỏ | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), trước 31/1/2027 |
+| **UX31** · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc | X108–X112 (kèm L79, L80) | An, Linh; Mẹ Hạnh, Mẹ Thu | vừa | như UX32, trước 15/2/2027 |
+| **K8** · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp | X114 | Linh, Mẹ Thu | vừa | như UX32, trước 28/2/2027 |
+| **UX33** · Nghỉ hè, lên lớp mới, lịch năm học sau | X115 | Mẹ Hạnh, mọi con; khách mua từ tháng 6/2027 | lớn; thêm một cột ở máy chủ | phiên ứng viên của đợt UAT 28/12/2026, chờ chủ app chọn; trước 14/5/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
 - Hôm nay của Bin, An, Linh cùng bố cục; nút Bắt đầu nằm trong màn đầu. Ngày 25/11/2026 chủ app muốn bỏ bước Bắt đầu và bớt hành động: Phiên UX22.
@@ -135,6 +139,14 @@ Lời dặn của đề (`note`), số chữ trung vị theo khối:
   - axe-core (WCAG 2.1 A, AA; khoảng 80 màn sáng, tối): tương phản chỉ thiếu ở kì đã qua của Lịch thi Phụ huynh (X99); còn hai ghi nhận nhẹ ở mục 5;
   - `admin-test`, `store-test`, `cloud-e2e`, `run.sh`, `kiem-tra-de.js` in OK.
 - Lỗi: L60–L65, Phiên 9af ([SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md), nhóm AB). Chỗ khó dùng mới: X97–X104 (mục 4, “Đợt UAT 22/12/2026”), gom thành Phiên UX30 và Phiên K7; chủ app chọn cả hai cùng ngày. X96 thêm phần khu phụ huynh, làm trong Phiên UX29.
+
+**Đợt UAT 28/12/2026** (chủ app giao PD: “Còn thiếu phần kiểm thử UX UI nào nữa không? Làm nốt luôn”; đợt còn nợ của lớp 10, 11 sau khi hai khối đủ đề ngày 25/12/2026):
+- `main` `9a1ae98`, bản lưu trên máy, 360 × 740 sáng và tối, trình duyệt giả lập. Nhà Hạnh sáu con: Bin lớp 4, Na lớp 6, An lớp 9, Khoa lớp 10, Duy lớp 11, Linh lớp 12; Mẹ Hạnh, Quản trị. Ngày giả lập 28/12/2026 19:30: mọi khối đang thi cuối kì I.
+- Khoa, Duy đi hết đường của con: từ “Ai đang học?” tới câu 1 mất 6 chạm (chọn hồ sơ, 4 số PIN, “Làm như thi”); tab Bài ôn hai bên, chưa chọn và đã chọn bốn môn; một lượt “Ôn chủ đề”; Lịch thi, chi tiết kì thi. Đã chọn môn thì bên đề còn 2,4 màn (chưa chọn: 3,0), “Môn khác · 3 môn” thu gọn. `audit` sạch, không lỗi JavaScript.
+- An làm trọn đề “Theo đề Hà Nội 2026” (Phiên K6), tự chấm; Mẹ Hạnh đọc báo cáo sau đó.
+- Tua ngày cho cả sáu con và mẹ: 12/1, 10/3, 20/4, 25/5, 5/6, 20/6, 15/7, 6/9/2027. Trong năm học, Hôm nay chọn đúng: xa thi một chủ đề, từ 14 ngày một đề như thi, gần thi vào 10, thi tốt nghiệp thì đề thi thử. Từ khi hết kì thi cuối (15/5 với lớp 4–8, 10, 11) tới năm học sau, app không có gì cho hè và năm học mới.
+- Lỗi các phiên khác ghi ở mô tả Pull Request #505–#576 mà chưa có mã: PD chạy lại từng lỗi trên `main`, thành L73–L80 ([SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md), nhóm AF).
+- Chỗ khó dùng mới: X108–X115 (mục 4, “Đợt UAT 28/12/2026”), gom thành Phiên UX31, UX32, K8 (hàng đợi) và phiên ứng viên UX33 (chủ app chọn).
 
 ## 4. Vấn đề và đề xuất theo phiên
 
@@ -1411,6 +1423,128 @@ WCAG 2.2, tiêu chí 2.4.11 (mức AA): chỗ đang focus không được khuấ
 - Chỗ cuộn tới chưa từng chừa thanh trên nay hiện trọn: tiêu đề thẻ tự chấm khi bấm sang bài kế tiếp, câu có lỗi đầu tiên ở bản xem trước khi nhập đề. Các chỗ cuộn tới khác dừng đúng như trước.
 - Ảnh trước, sau: [nút đề ở tab Bài ôn](hinh-ui3d/nut-de.jpg), [nút đề, nút môn của bài ôn lớp 6](hinh-ui3d/bai-on-lop-6.jpg), [khung đoạn đọc của đề ngân hàng](hinh-ui3d/doan-doc.jpg), [của bài ôn lớp 4](hinh-ui3d/doan-doc-lop-4.jpg), [chấm bài kế tiếp](hinh-ui3d/cham-bai.jpg).
 
+### Đợt UAT 28/12/2026 · X108–X115 (Phiên UX31, UX32, K8; phiên ứng viên UX33)
+
+Cách chạy ở mục 3 (đoạn “Đợt UAT 28/12/2026”). Chủ app giao cùng ngày: “Còn thiếu lời giao việc cho task nào thì lên thêm luôn”, nên UX31, UX32, K8 vào thẳng bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) (sửa `js/`, chủ app Merge). UX33 lớn, đổi dữ liệu của hồ sơ, nên chờ chủ app chọn; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md). Ảnh đề xuất chụp từ bản PD sửa thử ngoài repo, chữ và số đúng như phần chốt.
+
+#### Phiên UX32 · Kì đã qua có nhóm riêng ở tab Bài ôn (X113)
+
+Hạn: trước 31/1/2027. Từ 9/1/2027 khối nào cũng có hai kì đã qua. Sửa `js/app.js`: chủ app Merge.
+
+**X113. Đề, chủ đề của kì đã qua dồn vào một nhóm “Đề khác”, “Chủ đề khác” (Vừa; mọi cấp, nhất là Khoa, Duy, Linh).**
+- Bên “Làm đề như thi”: mỗi kì qua đi, đề của kì đó vào “Đề khác”, nút phải ghi kèm tên kì và xếp theo chữ cái: “Cuối kì I · Đề 1”, “Cuối năm · Đề 1”, “Giữa kì I · Đề 1”… Hết năm học, mỗi môn 12 nút như vậy. Ngày 20/6/2027 tab dài 7,9 màn (Khoa), 7,7 (An), 13,4 (Linh).
+- Bên “Ôn theo chủ đề”: “Chủ đề khác · 150 chủ đề” (An 205, Linh 253), xếp theo thứ tự thêm đề vào danh mục, nên học kì II đứng trước. Với Khoa, chủ đề Hôm nay gợi ý (nút vàng “Ôn”) ở dòng thứ 14 của môn Toán, dưới màn thứ hai.
+- “Khác” không nói đó là gì: thật ra là học kì I.
+
+![X113 hiện nay và đề xuất: Khoa lớp 10, hè 2027; Bin lớp 4, ngày 12/1/2027](hinh-ux-4x/ux32-de-xuat.jpg)
+
+**PD chốt ngày 28/12/2026:**
+1. **Bên “Ôn theo chủ đề”.** Chủ đề không thuộc kì nào đang hiện chia theo mã kì trong danh mục chủ đề (cột 3 của `ONTAP_SEED_TOPICS`): có `gk1` hay `ck1` thì vào nhóm “Học kì I”; không thì `gk2`, `ck2` vào “Học kì II”; chỉ có `vao10`, `tn` vào “Đề thi thử”; không có mã nào thì “Chủ đề khác”.
+   - Thứ tự: các kì sắp tới, rồi Học kì I, Học kì II, Đề thi thử, Chủ đề khác, cuối cùng là IOE. Trong một môn, chủ đề xếp theo kì đầu tiên của nó (`gk1`, `ck1`, `gk2`, `ck2`), rồi theo danh mục.
+   - Dòng nhỏ: “Đã thi · 66 chủ đề”; khối không còn kì nào sắp tới thì chỉ “69 chủ đề”. Bài ôn dạng trang giữa kì I (lớp 4, 6) vào “Học kì I”: “Đã thi · 1 bộ ôn · 59 chủ đề”.
+2. **Bên “Làm đề như thi”.** Mỗi kì định kì, kì thi lớn đã qua mà có đề là một nhóm: tên kì, dòng nhỏ “Đã thi 21/12 – 8/1/2027 · 22 đề”, tiến độ, nút “Đề 1”, “Đề 2”, “Đề trộn” và dòng “… · theo đề của Sở” như kì sắp tới. Còn kì sắp tới thì kì mới qua đứng trước; hết kì thì theo thứ tự trong năm. “Đề khác” chỉ còn đề không gắn kì nào.
+3. **Nhóm mở sẵn.** Còn kì sắp tới: như nay. Hết kì: nhóm có chủ đề, đề Hôm nay gợi ý mở sẵn, để nút vàng nằm trong màn đầu. `?ki=<mã>` mở được cả nhóm kì đã qua.
+4. **Hôm nay khi hết kì thi:** lí do ghi “Đã hết các kì thi năm nay. Ôn lại 10 câu để khỏi quên.” (chủ đề đã ôn giữ câu “Lần trước bạn đúng …”).
+5. “Bài ôn của <tên>” của phụ huynh theo cùng cách. Kèm ghi nhận “Tên đọc và tiêu đề trang” ở mục 5: tab Bài ôn, Kết quả có `h1`; `aria-label` của dòng chủ đề, thẻ con mở đầu bằng đúng chữ đang hiện.
+
+Đo trên bản sửa thử, ngày 20/6/2027: bên đề còn 3,0 màn (Khoa), 2,4 (An), 3,1 (Linh); bên chủ đề 3,1, 3,8, 3,3 (trước: 4,5, 5,4, 5,1). `audit` sạch ở cả hai giao diện.
+
+**Xong khi:**
+- Bước mới “past terms have their own groups (UX32)” của `tests/e2e.js`, bản lưu trên máy, 360 × 740 sáng và tối, ngày đặt bằng `setSystemTime`:
+  - 12/1/2027, Bin và Khoa: bên chủ đề có “Học kì I”, không có “Chủ đề khác”; bên đề có hai nhóm “Đã thi …”, nút ghi “Đề 1”, không ghi tên kì; bốn đề, bốn chủ đề bất kì của hai nhóm mở đúng bài.
+  - 20/6/2027, Khoa, An, Linh: thứ tự nhóm như trên; nút vàng “Ôn” nằm trong 740px đầu; bên đề không quá 3,5 màn; mỗi đề, mỗi chủ đề của khối có ở đúng một nhóm (so với danh mục).
+  - `?ki=ck1-l10` mở nhóm kì đã qua; kì bố mẹ tự thêm, đề tự soạn không gắn kì vẫn ở “Đề khác”; lượt dở của một đề kì đã qua hiện “◐” ở nhóm của kì đó.
+- Bước cũ đọc chữ “Đề khác”, “Chủ đề khác” (L18, UX23a, UX29, K6…) sửa theo. `audit` sạch; `node tests/e2e.js` in E2E OK, `node tests/supabase/cloud-e2e.js` in CLOUD E2E OK.
+
+#### Phiên UX31 · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc (X108–X112; kèm L79, L80)
+
+Hạn: trước 15/2/2027 (trước giữa kì II, trước khi mời gia đình dùng thử). Sửa `js/app.js`, `js/quiz.js`, `js/store.js`, `css/app.css`: chủ app Merge.
+
+**X108. Làm đề theo đề của Sở xong, app vẫn coi là chưa làm môn đó (Vừa; An, Mẹ Hạnh).**
+- An làm như thi Toán “Theo đề Hà Nội 2026”, tự chấm 9,5/10. Cùng ngày, báo cáo của mẹ ghi “Môn chưa làm: Toán, Ngữ văn, Tiếng Anh, còn 5 môn nữa.”; Hôm nay của An ghi “Làm thêm: Toán · Đề trộn (gần thi)”. Tin nhắn chỉ ghi “Làm 1 bài”, không có điểm.
+- Lí do: `examRows` bỏ mọi đề tính điểm; tin nhắn chỉ có điểm app chấm.
+- Tuần con chưa làm bài nào mà sắp thi, báo cáo khuyên hai việc khác nhau: “Tuần sau bắt đầu nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.” và “Đang thi: mỗi môn làm ít nhất một đề như thi.” (PR #511).
+
+![X108: tin nhắn, gợi ý ôn tuần sau; hiện nay và đề xuất](hinh-ux-4x/kt-28-12-bao-cao.jpg)
+
+**X109. Phạm vi thi là một đoạn chữ dài, có cả môn con không học (Vừa; Khoa, Duy, Mẹ Thu).**
+- Lớp 10–12: 11 môn dồn thành 12 dòng chữ nhỏ. Khoa đã chọn bốn môn, dòng “Môn:” còn 8 môn, nhưng “Phạm vi” vẫn đủ 11. Một hộp có cả “Hóa học” và “Hoá học”. File lịch điện thoại cũng ghi mọi môn (PR #505).
+- Máy, tài khoản có lịch từ trước giữ phạm vi cũ (L79): tài khoản tạo trước 10/11/2026 có 16 kì chưa thi còn ghi “Toàn bộ chương trình học kì I.”, “Nửa đầu học kì II.”.
+
+**X110. Ô điền chỉ thấy khoảng 13 kí tự (Vừa; An, lớp 6–11).** Ô rộng cố định 8em (147px). 58 câu có đáp án dài hơn: 28 câu ở đề thi thử vào 10 Tiếng Anh (viết lại câu, tới 36 kí tự), còn lại rải ở 23 kho. Gõ “plays more carefully than” thì chỉ thấy “carefully than”, không soát lại được (PR #547, #550).
+
+**X111. Đề tự luận: chữ thừa, tiêu đề không đều, đoạn thơ nằm sai chỗ, không về lại được bài vừa chấm (Vừa; An, Linh).**
+- Màn mở đề: “12 câu (12 câu tự luận tự chấm) · 90” rồi “phút” xuống dòng. “Theo phần” lặp “gồm phần tự luận tự chấm” ở cả năm phần.
+- Trang cả đề: thẻ có đoạn chung ghi “Bài I (2 điểm)”, thẻ khác ghi “Bài II. Phương trình, …” không có điểm. Mười ba đề Ngữ văn thi thử chỉ ghi tên văn bản, không ghi phần, không ghi số câu, nên con không biết ghi câu mấy vào giấy (PR #576).
+- Chấm phần Viết của Ngữ văn tốt nghiệp Đề 6, 7: bài thơ của câu 8 nằm trên câu 7 (PR #549).
+- Bấm “Bài III →” là không về lại Bài II để sửa mức đã chọn (PR #505).
+
+**X112. Chữ nhỏ trên màn làm đề (Nhẹ).** Đề định kì cũng ghi “Lời dặn của đề · Cấu trúc, phạm vi, cách chấm” dù lời dặn chỉ có phạm vi (PR #544). Dấu nhân đứng đầu dòng (“A” rồi “· B = A”), “(0,25” tách khỏi “điểm)”, mũi tên của “Ôn chủ đề: … →” rơi một mình xuống dòng (PR #507), từ tiếng Anh bị ngắt ngay trước dấu trọng âm (“ar” rồi “ˈrive”; 53 câu, PR #526).
+
+![Màn mở đề, phạm vi thi: hiện nay và đề xuất](hinh-ux-4x/ux31-de-xuat-1.jpg)
+
+![Ô điền, chấm phần Viết, về bài trước: hiện nay và đề xuất](hinh-ux-4x/ux31-de-xuat-2.jpg)
+
+![Trang cả đề, Theo phần: hiện nay và đề xuất](hinh-ux-4x/ux31-de-xuat-3.jpg)
+
+**PD chốt ngày 28/12/2026:**
+1. **X108.**
+   - `examRows`: lượt gần nhất của một môn tính cả đề theo đề của Sở (`deptOf`) cùng môn trong kì, kể cả kết quả tự chấm; lượt dừng giữa chừng không tính. Hôm nay, “Làm thêm”, “Môn chưa làm” cùng đọc hàm này.
+   - Môn nào cũng đã làm, lượt gần nhất là đề tính điểm: “Làm thêm một đề Toán, lần gần nhất 9,5/10 (tự chấm).”
+   - Tin nhắn thêm dòng “• Đề theo đề của Sở: Toán 9,5/10 (tự chấm); Ngữ văn 7/10 (tự chấm).”: lượt gần nhất của mỗi môn trong tuần đang xem, tối đa ba môn, tin vẫn trong `MSG_MAX`.
+   - Tuần chưa làm bài nào mà gần thi: “An chưa làm bài nào trong 7 ngày qua. Mỗi ngày làm một đề của môn thi trước.”, bỏ câu “bắt đầu nhẹ nhàng”.
+2. **X109.** `#evDetail` có nhãn “Phạm vi” và danh sách theo môn: tên môn đậm bên trái, bài bên phải, “Trọng tâm …” chữ mờ ở dòng dưới; con đã chọn môn thì chỉ có môn của con (`evSubjs`). Tách `scope` ở “<tên môn>:”, so tên môn không phân biệt hoa thường, dấu (“Hoá học” là “Hóa học”), hiện tên theo môn của kì. Câu đứng trước môn đầu tiên giữ thành một dòng; bỏ “Sách Kết nối tri thức với cuộc sống.”. Có danh sách thì bỏ dòng “Môn: …”. Tách được dưới hai môn (bố mẹ tự gõ) thì hiện như cũ. File lịch điện thoại của con chỉ ghi môn của con.
+3. **L79.** `Store._mergeSeedEvents`: kì có sẵn mà `scope` trùng nguyên một bản cũ của lịch mặc định thì đổi sang bản mới; bố mẹ đã sửa thì giữ. Danh sách bản cũ lấy từ lịch sử git của `data/calendar-2026-2027.js`, ghi thành bảng cạnh `SEED_DATE_FIXES`.
+4. **X110.** Ô điền rộng theo chữ con đã gõ, không theo đáp án (không lộ độ dài): ít nhất 8em như nay, nhiều nhất hết hàng. `field-sizing: content`, trình duyệt chưa có thì đo chữ bằng JS.
+5. **X111.**
+   - Đề toàn tự luận: màn mở đề ghi “12 câu tự luận tự chấm · 90 phút · …”; “Theo phần” không lặp dòng nhỏ.
+   - Trang cả đề, tiêu đề mọi thẻ: tên phần, rồi “(2 điểm)” chữ mờ, là tổng điểm cả phần; phần nối sang thẻ sau ghi “(tiếp)”; tên văn bản ở dòng dưới. Câu chưa tự có số thì thêm “Câu 7.”, đúng số ở bảng câu. “N bài” đếm theo phần.
+   - Chấm từng bài: đoạn chung nằm ngay trên câu đầu tiên dùng nó. Thêm nút viền “← Bài I” (`#qzMarkPrev`) bên trái “Bài III →”, bên trái “Lưu điểm tự chấm” ở bài cuối; mức đã chọn còn nguyên.
+6. **X112, L80.** Đề định kì ghi “Phạm vi và điều cần biết” (“Scope and what to know”), đề thi thử và đề theo đề của Sở giữ câu cũ. `nbNum` giữ dấu “·” liền chữ trước nó và nối liền dấu trọng âm với chữ trước; “(0,25 điểm)”, chữ cuối và “→” không tách. Đáp án số âm in dấu trừ “−” như đề bài (L80). Dòng “Đáp án” ngắt được chuỗi dài.
+
+**Xong khi:**
+- Bước mới “Department tests count, scope list, wider blanks, marking back (UX31)” của `tests/e2e.js`, 360 × 740 sáng và tối:
+  - X108: An chấm xong một đề theo đề của Sở: “Môn chưa làm” không còn Toán, tin nhắn có đúng dòng điểm, “Làm thêm” sang môn khác; An chưa làm bài nào: một câu khuyên.
+  - X109: Khoa đã chọn bốn môn: tám dòng, không có Địa lí, GDKT&PL, Công nghệ; Na: tám dòng; kì có phạm vi tự gõ giữ nguyên chữ; file lịch của Khoa ghi tám môn. L79: lịch cũ (bản 10/11/2026) nhận phạm vi mới, kì đã sửa thì không; `store-test.mjs` có ca tương tự.
+  - X110: gõ 36 kí tự thấy đủ, ô không ra ngoài thẻ; ô trống rộng như nhau ở mọi câu.
+  - X111: tiêu đề thẻ của mọi đề làm ra giấy và 13 đề Ngữ văn thi thử đủ tên phần, điểm (tổng bằng `pts`), số câu; Đề 6 Ngữ văn tốt nghiệp: bài thơ nằm sau câu 7; về bài trước rồi sang bài sau, điểm không đổi.
+  - X112, L80: đo bằng `getClientRects` như bước UX30; `Quiz.key`, `Quiz.text` của mọi câu giống `main`.
+- `node tests/so-bo-cham.js` không có chỗ khác; `node tests/e2e.js` in E2E OK, `store-test.mjs`, `cloud-e2e.js` in OK.
+
+#### Phiên K8 · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp (X114)
+
+Hạn: trước 28/2/2027; sau UX31, UX32. Sửa `js/`: chủ app Merge.
+
+**X114. 137 trong 336 chủ đề của kì thi tốt nghiệp chưa đủ 10 câu (Vừa; Linh, Mẹ Thu).**
+- 117 chủ đề dưới 5 câu không có dòng riêng ở tab Bài ôn (UX29), nên Linh không ôn riêng được. 100 trong 137 chủ đề là phần nhắc lại “Lớp 10 · …”, “Lớp 11 · …”: đề thi thử chỉ có 1–8 câu mỗi chủ đề.
+- Kho lớp 10, 11 xong ngày 25/12/2026 có đủ câu cho hầu hết các chủ đề đó (Toán, Hoá học, Địa lí, GDKT&PL, Lịch sử, Sinh học, Tin học, phần công nghiệp của Công nghệ: khoảng 80 chủ đề), nhưng app chỉ rút câu trong file của lớp 12. Viết mới thì cần khoảng 700 câu, bảy phiên.
+
+**PD chốt ngày 28/12/2026:** một chủ đề hiện ra có thể lấy câu của nhiều chủ đề, kể cả ở file của lớp dưới.
+1. `data/banks/index.js` thêm bảng viết tay `window.ONTAP_TOPIC_GROUPS`: `{ "12-hoahoc.js": [{ t: "Lớp 11 · Nitrogen – Sulfur", from: [["11-hoahoc.js", "Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen"], ["11-hoahoc.js", "Sulfur và sulfur dioxide. Sulfuric acid và muối sulfate"]] }, …] }`. Câu mang đúng chữ `t` trong file tự góp. `t` cũng có thể là tên mới gộp vài chủ đề nhỏ kề nhau (27 chủ đề “Lâm nghiệp – Thuỷ sản · …” theo chương); chủ đề đã vào nhóm thì không có dòng riêng. Chữ `topic` của câu không đổi.
+2. Đề “Ôn chủ đề” rút câu từ mọi nguồn (`Quiz.topicBank`), mỗi câu giữ mã đề gốc để báo câu sai, để đếm câu đã làm; màn kết quả, “Chủ đề hay sai”, tiến độ ghi một tên `t`. Tên chủ đề cũ trong kết quả đã lưu tính vào nhóm của nó.
+3. Mục danh mục có `topicOnly: true`: đề chỉ góp câu cho “Ôn chủ đề”, không hiện ở danh sách đề, lịch thi, số đề. Phiên BS12-tn dùng để thêm câu.
+4. `tests/nap-de.js` (`chuDe`), `tests/ghep-de.js`, `tests/kiem-tra-de.js`, `tests/xem-chu-de.js` đếm theo nhóm; `kiem-tra-de.js` báo lỗi khi nguồn không có, hai nhóm trùng tên, chủ đề nằm ở hai nhóm.
+
+**Xong khi:** mọi chủ đề “Lớp 10 · …”, “Lớp 11 · …” của tám môn trên có từ 10 câu, trừ chủ đề ghi rõ lí do trong Pull Request; Linh thấy dòng của chúng, ôn một chủ đề lấy câu từ file lớp 11, báo câu sai ghi đúng mã đề lớp 11; mất mạng thì mở được khi file đã tải; bước mới của `tests/e2e.js`, `kiem-tra-de.js` in DE OK, e2e, cloud-e2e in OK.
+
+#### Phiên UX33 · Nghỉ hè, lên lớp mới, lịch năm học sau (X115; phiên ứng viên, chủ app chọn)
+
+Hạn: trước 14/5/2027, sau B1, trước G1. Sửa `js/`, `data/`, thêm một cột ở máy chủ (chủ app chạy SQL): chủ app Merge.
+
+**X115. Hết kì thi thì app hết việc; không có đường lên lớp mới (Nặng khi mở bán; mọi vai).**
+- Từ 15/5/2027 Lịch thi của lớp 4–8, 10, 11 ghi “Không còn kì thi nào”, tab Bài ôn không có kì sắp tới. Khách mua từ tháng 6/2027 (bán cho năm học mới) mở app lần đầu sẽ thấy đúng màn đó.
+- Ngày 6/9/2027 Bin vẫn ở lớp 4. App không nhắc gì; bố mẹ phải tự tìm “Sửa hồ sơ”, đổi ô Khối cho từng con. Đổi xong, lịch của lớp 5 vẫn là lịch năm cũ, đã qua hết.
+
+![Đề xuất UX33: Khu phụ huynh sau kì thi cuối; con đã lên lớp 5, lịch dự kiến năm học 2027–2028](hinh-ux-4x/ux33-de-xuat.jpg)
+
+**Đề xuất:**
+1. **Thẻ “Các con lên lớp mới?”** ở đầu Khu phụ huynh, từ ngày sau kì thi cuối của con (lớp 9: sau thi vào 10; lớp 12 không có dòng) đến khi mọi con đã chọn. Mỗi con một dòng có ô chọn sẵn: “Lớp 4 → lớp 5 · 5A”; bỏ chọn thì “Giữ lớp 4, hè này ôn lại”. Một nút chính “Lên lớp cho 2 con”, một link “Để sau” (hiện lại ngày 1/8). Tên lớp đổi số khối theo (4A thành 5A); sang trường mới (lớp 5 lên 6, 9 lên 10) thì để trống. Lên lớp 10: app mời chọn môn như UX20.
+2. **Năm học của hồ sơ:** thêm trường `year` (“2027–2028”), ghi khi tạo hồ sơ hay lên lớp từ ngày 1/6; hồ sơ cũ là “2026–2027”. Con chỉ thấy kì thi của năm học đó, nên con giữ lớp cũ để ôn hè không bị nhắc “giữa kì I còn 134 ngày”. Kết quả, chuỗi ngày, huy hiệu giữ nguyên; “Chủ đề hay sai” chỉ xét chủ đề của khối đang học.
+3. **Lịch 2027–2028:** file `data/calendar-2027-2028.js`, mã kì mới, gắn cùng đề; ngày dự kiến lấy theo lịch năm nay dời 364 ngày. Bộ, Sở công bố thì lượt PO sửa ngày. Kì của năm học trước không hiện ở Lịch thi, tab Bài ôn của năm học sau.
+4. Khách tạo hồ sơ từ 1/6: chọn khối là lớp con sẽ học, thấy ngay lịch dự kiến và chủ đề đầu năm.
+
+Không làm: tự động lên lớp không hỏi; bản riêng cho hè; đổi ngày kì thi đã sửa tay.
+
 ## 5. Ghi nhận khác, chưa cần phiên
 
 - **Máy riêng của con lớn** (An, Linh): mỗi lần mở app phải chọn lại hồ sơ ở “Ai đang học?”, vì hồ sơ đang dùng giữ trong sessionStorage. Lựa chọn “Máy này của Linh” có thể bớt 1–5 chạm mỗi lần. Chờ ghi chép dùng thử.
@@ -1425,14 +1559,64 @@ WCAG 2.2, tiêu chí 2.4.11 (mức AA): chỗ đang focus không được khuấ
 - Hai ghi nhận cũ đã chuyển vào Phiên UX29 ngày 16/12/2026: đề tính điểm ở thẻ “Bạn đã ôn rồi” (ghi 8/12/2026; nay là X96) và khoảng số trong lời dặn ngắt sau gạch nối (ghi 9/12/2026; ý 7 của UX29).
 - **Đề mẫu “Thử nghiệm” hiện với con lớp 6** (kiểm thử 16/12/2026): đề `thunghiem6-dang-cau-moi` (“Đề thử nghiệm · Các dạng câu mới”, không gắn kì thi; CLAUDE.md gọi là đề mẫu đủ các dạng câu) nằm ở nhóm “Đề khác” bên đề và thành môn “Thử nghiệm” (7 chủ đề) ở nhóm “Chủ đề khác” của Na. Con có thể nghĩ đây là đề của trường. Lượt PO quyết: ẩn với học sinh (chỉ Quản trị, Phụ huynh xem thử) hay giữ làm bài làm quen các dạng câu. **Chủ app chốt 17/12/2026: giữ** (bài làm quen các dạng câu); không thêm việc.
 - **Viền focus, viền ô nhập của bốn bài ôn dạng trang** (X92, X93; kiểm thử 16/12/2026): cùng hai chỗ như app, viền focus `--sun` #f5b700 1,65–1,80:1 ở giao diện sáng, viền ô nhập 1,3:1. **Chủ app duyệt 17/12/2026: gộp vào UI3b** (mục 4, đoạn “Bốn bài ôn dạng trang”).
-- **Kì đang thi mà app chưa có đề** (22/12/2026): Hôm nay của Duy lớp 11 ghi “Kiểm tra giữa học kì II còn 83 ngày”, không nhắc kì cuối kì I đang diễn ra, vì `practiceEvent` chỉ nhận kì có bài. Hết khi các phiên N11-ck1-* xong (hạn 20/1/2027); chưa thêm phiên.
-- **Tên đọc và tiêu đề trang** (axe-core, 22/12/2026): `aria-label` của dòng chủ đề (tab Bài ôn), của thẻ con khác chữ đang hiện (WCAG 2.5.3: người điều khiển bằng giọng nói đọc chữ trên màn thì không trúng); nhiều màn không có `h1` (tab Bài ôn, Kết quả, màn làm bài). Nhẹ, làm khi có phiên đụng tới các màn đó.
+- **Kì đang thi mà app chưa có đề** (22/12/2026): Hôm nay của Duy lớp 11 ghi “Kiểm tra giữa học kì II còn 83 ngày”, không nhắc kì cuối kì I đang diễn ra, vì `practiceEvent` chỉ nhận kì có bài. Hết khi các phiên N11-ck1-* xong (hạn 20/1/2027); chưa thêm phiên. Hết từ 23/12/2026 (N11-ck1-* xong): ngày 28/12 Hôm nay của Duy đã gợi ý đề của kì đang thi.
+- **Tên đọc và tiêu đề trang** (axe-core, 22/12/2026): `aria-label` của dòng chủ đề (tab Bài ôn), của thẻ con khác chữ đang hiện (WCAG 2.5.3: người điều khiển bằng giọng nói đọc chữ trên màn thì không trúng); nhiều màn không có `h1` (tab Bài ôn, Kết quả, màn làm bài). Nhẹ, làm khi có phiên đụng tới các màn đó. Từ 28/12/2026: phần của tab Bài ôn, tab Kết quả, thẻ con ở Phiên UX32.
 - Ba ghi nhận ngày 22–23/12/2026 đã xử lí ở lượt kiểm thử thiết kế 23/12/2026 (mục 6): “Lớp N” tách dòng ở Lịch thi “Mọi khối” (UX29 đã sửa); viền focus bị khung `.list`, `.grp` cắt (X105, Phiên UI3c ở mục 4); ô số câu đang mở giống ô đang focus ở giao diện sáng (chấp nhận).
 - Hai ghi nhận của Phiên UI3c (23/12/2026) đã xử lí ở lượt kiểm thử thiết kế 24/12/2026 (mục 6): nút đang focus khuất sau thanh dính (X106), khung đoạn đọc còn viền focus mặc định (X107); cả hai thành Phiên UI3d (mục 4); chủ app chọn cùng ngày, duyệt sửa cả bốn bài ôn dạng trang.
 
 ## 6. Kiểm thử thiết kế sau khi gộp
 
 Như mục 5 của [CAI-TIEN-UX-2X.md](CAI-TIEN-UX-2X.md). Kết quả của các phiên 4.x ghi vào mục này. Chỗ lệch thành mã X mới, nối tiếp mã lớn nhất, và một phiên sửa ngắn.
+
+UI3d, K6 và phần giao diện của các phiên 9ag, 9ac, 9ak, 9ai kiểm thử ngày 28/12/2026 trên `main` `9a1ae98` (sau PR #576), bản lưu trên máy, 360 × 740 sáng và tối; bốn bài ôn dạng trang mở trong khung của app; Khu phụ huynh, màn đăng nhập bản đám mây qua ảnh và số đo của `tests/supabase/cloud-e2e.js`. Gia đình mẫu ở mục 3, “Đợt UAT 28/12/2026”. `node tests/kiem-tra-de.js` in DE OK, `node tests/e2e.js` in E2E OK (87 bước), `cloud-e2e.js` in CLOUD E2E OK (208 kiểm tra). Đến đây mọi phiên giao diện đã gộp đều đã kiểm thử thiết kế.
+
+![K6 với đề thật: tab Bài ôn sáng, tối, đang làm dở, Hôm nay sau khi chấm, màn mở đề](hinh-ux-4x/kt-28-12-k6.jpg)
+
+### UI3d · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus · PR #530 · kiểm thử 28/12/2026
+
+**Kết luận:** đạt, sáng và tối.
+
+| Yêu cầu | Kết quả | Ghi chú |
+|---|---|---|
+| X106 · app | Khớp | 708 chỗ dừng bằng Tab và Shift+Tab (Bin, Linh, Mẹ Hạnh, Quản trị; tab Bài ôn hai bên, Lịch thi, Đề có sẵn, Các con): không chỗ nào khuất hẳn hay khuất một phần sau thanh trên, thanh tab |
+| X106 · bốn bài ôn dạng trang | Khớp | đo trong khung của app, trang đầu, trang bài học, luyện tập, câu có đoạn đọc; bài lớp 6 đi lùi từ cuối trang (trước: 10 trên 28 khuất hẳn) còn 0 |
+| X107 · khung đoạn đọc | Khớp | viền 3px, cách 2px, đủ bốn cạnh; tối là vàng `--sun` (ảnh `hinh-ui3d/doan-doc.jpg`) |
+| Các chỗ cuộn tới đang có | Khớp | các bước tự động có sẵn (UX20, UX30, L63) in OK: thẻ Môn học, môn vừa ôn, chi tiết kì thi dừng đúng chỗ |
+
+**Khác nhưng chấp nhận** (phiên ghi ở mục 4): cuối trang chừa 71px thay 76px vì thanh tab cao 63px; thêm luật cho ô ngày, ô giờ; khung đoạn đọc lùi 5px ở bên trái để cạnh trái của viền không nằm trên vạch màu. Hai chú thích trong `js/app.js` (dòng 1308, 2220) còn nhắc `scroll-margin` cũ, sửa khi có phiên đụng tới.
+
+### K6 · Đề theo đề kiểm tra chung của Sở · PR #574; đề thật ở PR #575, #576 · kiểm thử 28/12/2026
+
+**Kết luận:** đạt, sáng và tối. Phiên K6 làm bằng dữ liệu giả; lượt này đi bằng hai bộ đề thật (Toán 9, Ngữ văn 9). Chỗ khó dùng còn lại thành X108, X111 (Phiên UX31).
+
+| Yêu cầu | Kết quả | Ghi chú |
+|---|---|---|
+| Dòng riêng của môn | Khớp | “Toán · theo đề của Sở”, “Mỗi đề 90 phút”, nút “Hà Nội 2026”, “TP.HCM 2026”; làm xong một đề: ✓, “Đã làm 1/2 đề · mỗi đề 90 phút” |
+| Tên đề ở mọi chỗ | Khớp | màn mở đề, trang cả đề, kết quả “Toán 9 · Cuối kì I · Theo đề Hà Nội 2026”; thẻ làm tiếp “Toán · Theo đề Hà Nội 2026” |
+| Hôm nay sau khi chấm | Khớp | “đề theo đề của Sở 9,5/10 (tự chấm)” |
+| Kì đã qua | Khớp | nhóm “Đề khác” ghi “Cuối kì I · Hà Nội 2026” (Phiên UX32 đưa về nhóm của kì) |
+| Không lẫn với đề thi thử | Khớp | thẻ “Thi tuyển sinh vào lớp 10” vẫn “đã làm 0/22”; không chỗ nào gọi là đề thi thử |
+| Hôm nay, báo cáo tuần coi là đã làm môn đó | **Lệch** | X108: “Môn chưa làm: Toán, …”, “Làm thêm: Toán · Đề trộn”; tin nhắn không có điểm |
+| Chữ gọn ở màn mở đề, trang cả đề, Theo phần | **Lệch nhẹ** | X111 |
+
+### Phần giao diện của các phiên sửa lỗi · 9ag (PR #518), 9ac (PR #544), 9ak (PR #545), 9ai (PR #573) · kiểm thử 28/12/2026
+
+**Kết luận:** đạt cả bốn, sáng và tối.
+
+| Phiên | Kết quả | Ghi chú |
+|---|---|---|
+| 9ag · dấu xuống dòng trong đề bài (L66) | Khớp | bài hai-cư ba dòng (`van10-ck1-de1` câu 6), hai ý a, b (`toan10-ck1-de2` câu 15) xuống dòng đúng chỗ |
+| 9ac · lời dặn, hai hình mà màu là dữ kiện (L56, L57) | Khớp | Mặt Trăng nửa tối có gạch chéo; sơ đồ giáo dục mỗi phần một kí hiệu ●, ■, ▲ kèm màu: đọc được ở hai giao diện và khi mù màu |
+| 9ak · biểu đồ (L70, L71) | Khớp | các phần của tám biểu đồ phân biệt được ở hai giao diện; cột không còn che số. Đường ranh cắt số ở phần mỏng (có từ trước): L75 |
+| 9ai · nhãn “Gợi ý:”, link liên hệ (L68, L72) | Khớp | không còn “Gợi ý: Gợi ý:”; “Quên mật khẩu?” có link bấm được, cao từ 44px |
+
+### Chung (28/12/2026)
+
+- Mã X mới: X108–X115 (mục 4, “Đợt UAT 28/12/2026”): UX32 (X113), UX31 (X108–X112), K8 (X114) ở bảng “Hàng đợi”; UX33 (X115) chờ chủ app chọn. Mã X tiếp theo X116.
+- Lỗi mới L73–L80 ở nhóm AF của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md); mã lỗi tiếp theo L81.
+- Chữ trong hình 12,7px ở máy rộng 360px (PR #571: 866 trong 1 638 hình vẽ cỡ 14 trên khung 320): chấp nhận, kém mức 13px 0,3px và phóng to được; hình mới dùng cỡ 15.
+- Lời giao việc của UI3d bỏ khỏi mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
+- Figma: ghi chú section UI3 thêm mục kiểm thử UI3d; section “UX31–UX33” mới, có khung màn đề xuất.
 
 UI3c kiểm thử ngày 24/12/2026 trên `main` `4497bea` (sau PR #520 và các phiên gộp tới sáng 24/12: D2, làm đề lớp 10, 11), bản lưu trên máy, 360 × 740 sáng và tối; bốn bài ôn dạng trang mở riêng; Khu phụ huynh, trang admin qua ảnh và số đo của `tests/supabase/cloud-e2e.js`. Gia đình mẫu như lượt 23/12. `node tests/kiem-tra-de.js` in DE OK, `node tests/e2e.js` in E2E OK (85 bước), `cloud-e2e.js` in CLOUD E2E OK (206 kiểm tra).
 
