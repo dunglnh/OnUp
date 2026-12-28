@@ -1078,7 +1078,7 @@ const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.i
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const ca = KHO_Q.concat(TNQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
-  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * ca.length)); };
+  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
   // đã xem (Phiên N12-gk1-lichsu-diali): hai câu cùng nói về thuỷ điện của vùng nhưng hỏi khác nhau (sông của nhà máy Ialy; các ý đúng/sai về
   // thuỷ điện cả vùng); thêm kho giữa kì I làm nhiều cặp của tên vùng xuống dưới 3% số câu của file nên cặp này mới bị báo
   const GAN_DA_XEM = ["tn-de1#14 ~ ck2-de2#9"];

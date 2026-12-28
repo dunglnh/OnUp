@@ -531,7 +531,7 @@ const ten1 = new Map(kho1.map((q) => [q, "ck1:" + q.src.replace("van12-ck1-", ""
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const deVan12 = VAN12.flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)), df = {};
   deVan12.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
-  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * deVan12.length)); };
+  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * deVan12.length)); };
   const gan = kho.flatMap((q) => { const c = capAm(q); return kho1.concat(kho2).map((o) => { const d = capAm(o), chung = [...c].filter((x) => d.has(x)); return chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) ? `${ten.get(q)} ~ ${ten1.get(o) || ten2.get(o)}: ${chung.join(", ")}` : null; }).filter(Boolean); });
   assert.deepEqual(gan, [], "đề bài gần trùng câu của kho cuối kì I, giữa kì II");
 }

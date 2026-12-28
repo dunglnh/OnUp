@@ -182,11 +182,14 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
   // học sinh đã làm hết một đề cố định: không rút lại câu của đề đó (rút câu của đề kia và câu riêng)
   [[s.de1, s.de2], [s.de2, s.de1]].forEach(([lam, con]) => {
     const hist = (q) => (q.src === lam ? { done: 1, wrong: 0 } : null);
-    for (let k = 0; k < 30; k++) {
+    let coCon = 0; // đề kia vẫn được rút: trong 60 lần có ít nhất một lần gặp câu của đề kia (một lần rút thì có thể toàn câu riêng: L77)
+    for (let k = 0; k < 60; k++) {
       const d = Quiz.draw(p, hist);
       assert.equal(d.notes.length, 0); assert.equal(d.questions.length, 25);
-      assert.ok(d.questions.every((q) => q.src !== lam) && d.questions.some((q) => q.src === con), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
+      assert.ok(d.questions.every((q) => q.src !== lam), `${s.pool}: đã làm hết ${lam} thì không rút lại câu của đề đó`);
+      if (d.questions.some((q) => q.src === con)) coCon++;
     }
+    assert.ok(coCon > 0, `${s.pool}: đã làm hết ${lam}, 60 lần rút không lần nào có câu của ${con}`);
   });
   // câu riêng (Phiên BS6-nho) không gần trùng câu của hai đề cố định cùng kho (tính theo bộ từ của câu hỏi và lựa chọn, như câu Bài 9)
   K.filter((q) => q.src === s.pool).forEach((a) => d1.concat(d2).forEach((b) => {

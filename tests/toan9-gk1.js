@@ -748,7 +748,7 @@ if (SACH.length) {
   // không tính đề tính điểm (thi thử vào 10: các ý tự luận, so riêng ở tests/toan9-vao10.js), để ngưỡng 3% vẫn theo đề bài của các kho thường
   const deToan9 = BANKS.filter((b) => b.file === "9-toan.js" && !b.pts).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)), df = {};
   deToan9.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
-  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || [], q.l || [], q.r || []).join(" | ")).filter((c) => !nhan.has(c) && df[c] < 0.03 * deToan9.length)); };
+  const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || [], q.l || [], q.r || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * deToan9.length)); };
   const gan = kho.flatMap((q) => { const c = capAm(q); return kho1.map((p) => { const d = capAm(p), chung = [...c].filter((x) => d.has(x)); return chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) ? `${ten.get(q.q)} ~ ${ten.get(p.q)}: ${chung.join(", ")}` : null; }).filter(Boolean); });
   assert.deepEqual(gan, [], "đề bài gần trùng câu của kho cuối kì I");
 }

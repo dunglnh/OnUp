@@ -159,6 +159,24 @@ function cacCau(ds) {
   });
   return ra;
 }
+// các dòng in một câu { b, q, ma } để đọc (tests/xem-chu-de.js, tests/cau-chua-ra.js): mã, mức, dạng, đề bài, đáp án. chon: day (đủ chữ, cả lựa chọn sai, điểm
+// từng ý của thang chấm; không thì cắt ở 200 kí tự), giai (thêm lời giải), doan (Set các đoạn đã in: in đoạn đọc ở câu đầu tiên dùng nó), chuDe (ghi chủ đề)
+const MUC = { 1: "B", 2: "H", 3: "V" };
+function inCau({ b, q, ma }, chon) {
+  const { day, giai, doan, chuDe } = chon || {}, cat = (s) => (day || s.length <= 200 ? s : s.slice(0, 197) + "…"), gon = (s) => cat(String(s).replace(/\s+/g, " ")), ra = [], d = doanCua(b, q), k = b.id + "/" + q.p;
+  if (doan && d && !doan.has(k)) { doan.add(k); ra.push(`  [đoạn ${k}] ${d.title || ""}`, "    " + gon(d.text || "")); }
+  ra.push(`- ${ma} · ${MUC[q.lv] || "?"} · ${q.type}${chuDe ? " · " + q.topic : ""}${q.p ? " · đoạn " + q.p : ""}${q.svg ? " · có hình" : ""}: ${gon(q.q)}`);
+  if (q.type === "mc") ra.push("    → " + q.o[0] + (day ? "   (sai: " + q.o.slice(1).join(" | ") + ")" : ""));
+  else if (q.type === "tf4") q.o.forEach((o, i) => ra.push(`    ${q.a[i] ? "Đ" : "S"} ${cat(o)}`));
+  else if (q.type === "tf") ra.push("    → " + (q.a ? "Đúng" : "Sai"));
+  else if (q.type === "fill") ra.push("    → " + [].concat(q.ans || []).join(" | "));
+  else if (q.type === "num") ra.push("    → " + q.ans + (q.unit ? " " + q.unit : "") + (q.tol ? " (±" + q.tol + ")" : ""));
+  else if (q.type === "match") ra.push("    → " + q.l.map((l, i) => l + " – " + q.r[i]).join("; ") + (day && q.r.length > q.l.length ? "   (ô thừa: " + q.r.slice(q.l.length).join(" | ") + ")" : ""));
+  else if (q.type === "order") ra.push("    → " + q.o.join(" → "));
+  else if (q.type === "essay") ra.push("    → (tự luận) " + cat((q.rubric || []).map((r) => r.c + (day ? ` (${String(r.p).replace(".", ",")} điểm)` : "")).join("; ")));
+  if (giai && q.x) ra.push("    x: " + gon(q.x));
+  return ra;
+}
 // chọn đề theo tên file câu hỏi ("12-lichsu.js", "12-lichsu") hoặc tiền tố mã đề ("lichsu12-tn"); bỏ trống: mọi đề
 function chonDe(chon, ds) {
   ds = ds || kho();
@@ -469,6 +487,6 @@ function soatTenSo(b) {
 
 module.exports = {
   ROOT, BOOK, DEM, soatLoiDan, soatDonVi, soatToDam, soatTenSo, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
-  truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
+  truongCau, chuCau, dapAn, doanCua, kho, cacCau, inCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
   coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, dongTrung, tongMaTran, docNhap,
 };

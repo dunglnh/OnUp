@@ -1,5 +1,11 @@
 /* Kiểm thử toàn luồng bằng Playwright. Chạy: python3 -m http.server 8000 & node tests/e2e.js
    (cần cài playwright: npm i -D playwright). Ảnh chụp lưu ở tests/screenshots/. */
+/* Chạy riêng vài bước khi sửa giao diện hay viết bước mới (Phiên 9am, L78): BUOC="UX30" node tests/e2e.js; nhiều bước ngăn bằng dấu | (BUOC="UX29|UX30");
+   BUOC="?" in tên các bước. Chạy phần dựng dữ liệu (các bước trước bước 360px, khoảng 45 giây), khối “Đồ dùng chung”, rồi chỉ các bước có chữ đó trong tên;
+   dòng cuối là “E2E MOT PHAN OK”, không phải “E2E OK”: trước khi mở Pull Request vẫn chạy cả script. BUOC_KEM: bước không chạy riêng được → các bước phải
+   chạy trước nó, tự chạy kèm (nay không bước nào cần: bước nào cũng tự mở trang từ state). Cách cắt: tests/chay-buoc.js. */
+const BUOC_KEM = {};
+if (process.env.BUOC && !global.__BUOC) return require("./chay-buoc.js")({ file: __filename, tu: "360px light + dark", ket: "cloudMode", kem: BUOC_KEM });
 /* Cho Playwright thấy request của service worker (sw.js): chế độ offline và danh sách request ra ngoài áp dụng cả cho nó.
    Bước offline kiểm tra lại là cờ này còn tác dụng. */
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
@@ -72,7 +78,13 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const who = () => page.evaluate(() => (Store.sessionUser() || {}).name || "");
   // độ dài PIN đã lưu và số lần sai PIN của từng người, theo tên
   const pinLog = () => page.evaluate(() => { const o = JSON.parse(localStorage.getItem("ontap_pinlock_v1") || "{}"), d = JSON.parse(localStorage.getItem("ontap_db_v1")); return Object.fromEntries(d.users.map((u) => [u.name, { len: u.pinLen, fails: (o[u.id] || {}).fails || 0 }])); });
-  const step = (s) => console.log("STEP", s);
+  // step(tên): bắt đầu một bước, in thời gian của bước vừa xong; step() ở cuối script: in thời gian của bước cuối, cả lượt và năm bước lâu nhất
+  const buocs = [], giay = (ms) => (ms / 1000).toFixed(1) + " s";
+  const step = (s) => {
+    const t = Date.now(), x = buocs[buocs.length - 1];
+    if (x) { x.ms = t - x.t; console.log(`TIME ${giay(x.ms)} · ${x.s}`); }
+    if (s) { buocs.push({ s, t }); console.log("STEP", s); } else console.log(`TIME cả lượt ${giay(t - T0)}; lâu nhất: ${buocs.slice().sort((a, b) => b.ms - a.ms).slice(0, 5).map((b) => `${giay(b.ms)} ${b.s}`).join(" · ")}`);
+  };
   /* Màn "Xem lại bài làm" (#qzRecap, Phiên 9n): đi hết đề mà còn câu bỏ qua, hoặc làm như thi, thì tới màn này trước màn kết quả.
      Các bước đi hết đề gọi endRecap(pg) để nộp (hỏi lại khi còn câu trống thì xác nhận). */
   const endRecap = async (pg) => { if (await pg.$("#qzRecap")) { await pg.click("#qzEnd"); if (await pg.$("#qzYes")) await pg.click("#qzYes"); } };
@@ -705,7 +717,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && cal.ui.formSaved.split(",").map(Number).sort((a, b) => a - b).join() === cal.first.kg.split(",").map(Number).sort((a, b) => a - b).join() // cùng tập khối (lưu form xếp khối đang hiện trước khối ẩn)
     && cal.ui.form4 === ON.map((g) => g + (g === 4 ? "*" : "")).join();
 
-  step("360px light + dark (L4–L11)");
+  /* ===== Đồ dùng chung của các bước từ đây trở xuống (Phiên 9am, L78) =====
+     Dữ liệu của phần dựng (state: localStorage sau các bước trên, chưa đăng nhập; ids, PINS theo tên) và hàm, hằng mà từ hai bước trở lên cùng dùng.
+     Khai báo ở đây, không khai báo trong một bước: chạy riêng một bước (BUOC, đầu file) chỉ có phần dựng dữ liệu, khối này và bước đó. */
+  const state = await ctx.storageState(); // dữ liệu của các bước trên (localStorage), chưa đăng nhập
+  const ids = await page.evaluate(() => Object.fromEntries(Store.users().map((u) => [u.name, u.id])));
+  const PINS = { "Bố Minh": "1234", "Mẹ Bin": "2222", Bin: "123456" };
   /* Ở 360px: không tràn ngang; mọi button, a.btn, .linkbtn, summary (dòng mở/đóng của <details>, L23) đang hiện cao ≥ 44px; không chữ nào nhỏ hơn 13px.
      Phần tử bị ẩn (display:none, nằm trong <details> đang đóng) không tính. Trả về danh sách lỗi.
      Chữ không đè lên nhau (chủ app yêu cầu 22/10/2026; trước đây tên ngắn dài như “Từ đơn, từ phức” tràn khỏi cột số bài, đè lên tên bài ở
@@ -771,12 +788,116 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     }
     return [...new Set(bad)];
   };
-  const OUT360 = OUT + "360/"; require("fs").mkdirSync(OUT360, { recursive: true });
   // Thanh tab dưới của học sinh (#tabbar, UX1) cố định ở mép màn hình; chụp cả trang thì ghim tạm xuống cuối trang (on = true), chụp xong trả lại.
   const pinTabs = (pg, on) => pg.evaluate((on) => { const b = document.querySelector("#tabbar"); if (!b) return; b.style.position = on ? "absolute" : ""; b.style.top = on ? document.documentElement.scrollHeight - b.offsetHeight + "px" : ""; }, on);
-  const state = await ctx.storageState(); // dữ liệu của các bước trên (localStorage), chưa đăng nhập
-  const ids = await page.evaluate(() => Object.fromEntries(Store.users().map((u) => [u.name, u.id])));
-  const PINS = { "Bố Minh": "1234", "Mẹ Bin": "2222", Bin: "123456" };
+  const CHU_VIET = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/iu; // chữ cái tiếng Việt có dấu
+  const OUTTA = OUT + "tieng-anh/"; fs.mkdirSync(OUTTA, { recursive: true });
+  const L27_KEY = { "l6-giua-ki-1": "gk1-l6-v1", "l4-giua-ki-1": "gk1-l4-v1", "ioe-4": "ioe4v1", "ioe-6": "ioe6v2" }; // khóa localStorage của từng bài ôn dạng trang
+  /* Câu đang hiện trên màn hình → câu trong kho: so chữ câu hỏi (bỏ chỗ trống và khoảng trắng); nhiều câu cùng lời dặn thì so thêm
+     các ô (lựa chọn, ý, cột nối, ô sắp xếp) như bước TA1. Chữ trên màn hình gộp khoảng trắng trước khi so: khoảng trắng giữa các
+     nhóm số là khoảng trắng không ngắt (nbNum, "4 512"). Bỏ mọi dấu "_": "F_ms" trong dữ liệu hiện là F<sub>ms</sub> (Phiên UX30). */
+  const flatQ = (x) => String(x).replace(/_+/g, "").replace(/\s+/g, "");
+  const currentOn = async (pg, qs) => {
+    const s = await pg.evaluate(() => ({ t: document.querySelector(".qcard .qtext").textContent, card: document.querySelector(".qcard").textContent }));
+    const cands = qs.filter((q) => flatQ(q.q) === flatQ(s.t));
+    return (cands.length > 1 ? cands.find((q) => [].concat(q.o || [], q.l || [], q.r || []).every((o) => flatQ(s.card).includes(flatQ(o)))) : cands[0]) || null;
+  };
+  /* Trả lời câu đang hiện theo dữ liệu, mọi dạng câu, rồi bấm Kiểm tra (tự luận: Xem gợi ý). right = true: đúng hết; false: sai hết,
+     0 điểm (trắc nghiệm, đúng/sai chọn ô sai; điền, số gõ số khác; đúng/sai 4 ý chọn ngược cả 4 ý; nối cột nối lệch mọi cặp; sắp xếp
+     xếp ngược). Chữ trên nút so sau khi gộp khoảng trắng. Trả về false khi không tìm thấy ô cần chạm. */
+  const answerOn = async (pg, q, right, go = true) => {
+    // ô có chữ w; "F_ms" hiện là F<sub>ms</sub> (Phiên UX30): không ô nào đúng từng chữ thì so khi bỏ dấu "_"
+    const pick = (w) => pg.$$eval(".opts .opt", (bs, w) => { const f = (x) => x.lastElementChild.textContent.replace(/\s+/g, " "), b = bs.find((x) => f(x) === w) || bs.find((x) => f(x) === w.replace(/_/g, "")); if (b) b.click(); return !!b; }, String(w).replace(/\s+/g, " "));
+    const v = typeof q.ans === "number" ? q.ans : String(q.ans).split("/").reduce((a, b) => a / b);
+    let ok = true;
+    if (q.type === "mc") ok = await pick(right ? q.o[0] : q.o[1]);
+    else if (q.type === "tf") ok = await pick(q.a === right ? "Đúng" : "Sai");
+    else if (q.type === "fill") await pg.fill("#qzFill", right ? q.ans[0] : "không đúng");
+    else if (q.type === "num") await pg.fill("#qzNum", right ? String(q.ans) : String(v + 1 + 2 * (q.tol || 0)));
+    else if (q.type === "tf4") for (let k = 0; k < 4; k++) await pg.click(`.tf4 .opt[data-i="${k}"][data-v="${q.a[k] === right ? 1 : 0}"]`);
+    else if (q.type === "match") for (let k = 0; k < q.l.length; k++) { await pg.click(`.mt-li[data-i="${k}"]`); await pg.click(`.mt-ri[data-r="${right ? k : (k + 1) % q.l.length}"]`); }
+    else if (q.type === "order") for (let k = 0; k < q.o.length; k++) await pg.click(`.ord-p[data-k="${right ? k : q.o.length - 1 - k}"]`);
+    else if (q.type === "essay") await pg.fill("#qzEssay", "Bài làm thử.");
+    if (ok && go) await pg.click("#qzGo");
+    return ok;
+  };
+  /* Bảng câu ở màn kết quả (#qzSheet, Phiên UX11, X42): nhãn; trạng thái từng ô (o: đúng, x: chưa đúng, d: tự luận, -: chưa làm); số ô
+     mỗi hàng; chiều cao các ô; chú thích (bỏ dấu ✓ ✗); dòng nhắc; số câu ở "Câu cần xem lại"; bảng đứng ngay sau hàng nút "Ôn lại…" /
+     "Làm lại…" (after). */
+  const sheetOf = (pg) => pg.evaluate(() => {
+    const s = document.querySelector("#qzSheet"); if (!s) return null;
+    const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), cells = [...s.querySelectorAll(".qz-cells .qz-cell")], rows = {};
+    cells.forEach((c) => { const t = Math.round(c.getBoundingClientRect().top); rows[t] = (rows[t] || 0) + 1; });
+    const code = { ok: "o", bad: "x", done: "d", blank: "-" };
+    return { label: f(s.querySelector(".label")), st: cells.map((c) => code[(c.className.match(/st-(\w+)/) || [])[1]] || "?").join(""), rows: Object.keys(rows).sort((a, b) => a - b).map((k) => rows[k]).join(),
+      h: [...new Set(cells.map((c) => Math.round(c.getBoundingClientRect().height)))].join(), key: f(s.querySelector(".qz-key")).replace(/[✓✗]/g, ""), tap: f(s.querySelector(".qz-key + p")),
+      review: document.querySelectorAll("#qzReview details.rv").length, after: !!(s.previousElementSibling && s.previousElementSibling.querySelector("#qzAgain")), peek: !!s.querySelector("#qzPeek[hidden]") };
+  });
+  const flat29 = (s) => String(s == null ? "" : s).replace(/\u2060/g, "").replace(/\s+/g, " ").trim(); // chữ hiện ra: bỏ U+2060 của nb(), gộp khoảng trắng
+  /* Bộ dùng chung của bước UX29, UX30, UI3b, L66, L68, K6. kit(R, dir, tag) → run(scheme, tên phần, ngày, flow): mỗi lượt một context 360 × 740 từ dữ liệu state,
+     đồng hồ bắt đầu ở ngày đó; flow nhận t (các hàm bên dưới). R = { problems, shots, done }: chỗ ghi lỗi, ảnh, phần đã xong; dir: thư mục ảnh.
+     open mở trang trống rồi vào link, để app tải lại từ đầu; không goto rồi reload(): link có ?cach=on-luyen thì app bắt đầu lượt và bỏ ?cach=
+     khỏi địa chỉ, máy bận thì việc đó xong trước reload() nên trang tải lại chỉ có màn mở đề (L67). */
+  const kit = (R, dir, tag) => async (scheme, name, date, flow) => {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
+    await localConfig(c); await deLop4Cu(c); watchOut(c);
+    const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errs.push(`pageerror ${tag}: ` + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(`console ${tag}: ` + m.text()); });
+    p.on("dialog", (d) => d.accept().catch(() => {}));
+    const say = (x) => R.problems.push(`${tag} · ${scheme} · ${x}`);
+    const t = { p, light: scheme === "light",
+      is: (what, got, want) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) say(`${what}: ${a} ≠ ${b}`); },
+      ok: (what, v, got) => { if (!v) say(`${what}: ${JSON.stringify(got)}`); },
+      check: async (label) => (await p.evaluate(audit)).forEach((x) => say(`${label}: ${x}`)),
+      snap: async (n, sel) => { // cả trang; sel: chỉ khối đó
+        await p.evaluate(() => { const t = document.querySelector("#toast"); if (t) t.hidden = true; });
+        await pinTabs(p, true); // thanh tab về cuối trang, không đè lên khối đang chụp
+        if (sel) await (await p.$(sel)).screenshot({ path: `${dir}${n}-${scheme}.png` });
+        else { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${dir}${n}-${scheme}.png`, fullPage: true }); }
+        await pinTabs(p, false);
+        R.shots.push(`${n}-${scheme}`);
+      },
+      txt: async (sel) => flat29(await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent : ""; }, sel)),
+      all: async (sel) => (await p.$$eval(sel, (xs) => xs.map((x) => x.textContent))).map(flat29),
+      has: async (sel) => !!(await p.$(sel)),
+      open: async (hash, wait) => { await p.goto("about:blank"); await p.goto(BASE + "/" + hash); await p.waitForSelector(wait); await p.waitForTimeout(150); }, // tải lại từ trang trống (xem trên)
+      enter: async (id, hash, wait) => { await p.evaluate((id) => Store.setSession(id), id); await t.open(hash, wait); },
+      to: (at) => p.clock.setSystemTime(new Date(at)), // sang ngày khác, trước khi mở lại trang
+      later: async (min) => { await p.clock.setSystemTime(new Date((await nowIn(p)) + min * 60000)); await p.waitForTimeout(1200); }, // tua giờ rồi chờ đồng hồ của lượt chạy
+      put: (list) => p.evaluate(([list, tag]) => { // thay mọi kết quả đã lưu, trước khi mở lại trang
+        const d = JSON.parse(localStorage.getItem("ontap_db_v1")); d.results = list.map((x, i) => Object.assign({ id: tag + i, source: "bank", mode: "practice", s: 300, wrongTopics: [] }, x, { at: new Date(x.at).toISOString() })); localStorage.setItem("ontap_db_v1", JSON.stringify(d)); }, [list, tag.toLowerCase() + "-"]),
+      kids: async (list, res) => { // hồ sơ mới (con của Mẹ Bin), lịch mặc định, kết quả của bước này; trả về mã theo tên
+        await p.goto(BASE + "/");
+        return p.evaluate(async ([mom, bin, list, src, tag]) => {
+          const kid = { Bin: bin };
+          for (const [name, grade] of list) kid[name] = (await Store.createUser({ role: "student", name, pin: "9999", grade, className: grade + "A", parentIds: [mom] })).id;
+          const d = JSON.parse(localStorage.getItem("ontap_db_v1"));
+          d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS));
+          d.users.find((x) => x.id === bin).parentIds = [mom];
+          d.results = new Function("return " + src)()(kid).map((x, i) => Object.assign({ id: tag + i, source: "bank", mode: "practice", s: 300, wrongTopics: [] }, x, { at: new Date(x.at).toISOString() }));
+          localStorage.setItem("ontap_db_v1", JSON.stringify(d));
+          ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1", "ontap_resume_v1"].forEach((k) => localStorage.removeItem(k));
+          return kid;
+        }, [ids["Mẹ Bin"], ids.Bin, list, String(res), tag.toLowerCase() + "-"]);
+      } };
+    await p.clock.install({ time: new Date(date) });
+    await flow(t).catch((e) => say(`${name}, dừng giữa chừng ở ${decodeURI(p.url())}: ${e.message.split("\n").slice(0, 3).join(" ")}`));
+    R.done.push(`${name} ${scheme}`); await c.close();
+  };
+  const pairs = async (R, dir, names) => { // ghép ảnh sáng/tối cạnh nhau (<dir><tên>.jpg)
+    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
+    for (const n of names) {
+      if (!R.shots.includes(n + "-light") || !R.shots.includes(n + "-dark")) continue;
+      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${dir}${n}-${sc}.png`).toString("base64");
+      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
+      await gp.screenshot({ path: `${dir}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await gp.close();
+  };
+  const { napDe, napQuiz } = require("./nap-de.js"), Quiz68 = napQuiz();
+  const sw = new Function("self", fs.readFileSync(ROOT + "sw.js", "utf8") + "\nreturn { VERSION, FILES };")({ addEventListener() {} });
+
+  step("360px light + dark (L4–L11)");
+  const OUT360 = OUT + "360/"; require("fs").mkdirSync(OUT360, { recursive: true });
   const m360 = [], c360 = {};
   for (const scheme of ["light", "dark"]) {
     const opts = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme };
@@ -1193,48 +1314,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const k3 = { problems: [] }, POOL = "toan6-ck1-ngau-nhien", DE1 = "toan6-ck1-de1";
   const kcheck = async (label) => (await kp.evaluate(audit)).forEach((x) => k3.problems.push(`K3 · ${label}: ${x}`));
   const ksnap = async (n) => { await kp.evaluate(() => { scrollTo(0, 0); const t = document.querySelector("#toast"); if (t) t.hidden = true; }); await kp.screenshot({ path: `${OUT}19-${n}.png`, fullPage: true }); };
-  /* Câu đang hiện trên màn hình → câu trong kho: so chữ câu hỏi (bỏ chỗ trống và khoảng trắng); nhiều câu cùng lời dặn thì so thêm
-     các ô (lựa chọn, ý, cột nối, ô sắp xếp) như bước TA1. Chữ trên màn hình gộp khoảng trắng trước khi so: khoảng trắng giữa các
-     nhóm số là khoảng trắng không ngắt (nbNum, "4 512"). Bỏ mọi dấu "_": "F_ms" trong dữ liệu hiện là F<sub>ms</sub> (Phiên UX30). */
-  const flatQ = (x) => String(x).replace(/_+/g, "").replace(/\s+/g, "");
-  const currentOn = async (pg, qs) => {
-    const s = await pg.evaluate(() => ({ t: document.querySelector(".qcard .qtext").textContent, card: document.querySelector(".qcard").textContent }));
-    const cands = qs.filter((q) => flatQ(q.q) === flatQ(s.t));
-    return (cands.length > 1 ? cands.find((q) => [].concat(q.o || [], q.l || [], q.r || []).every((o) => flatQ(s.card).includes(flatQ(o)))) : cands[0]) || null;
-  };
   const current = (qs) => currentOn(kp, qs);
-  /* Trả lời câu đang hiện theo dữ liệu, mọi dạng câu, rồi bấm Kiểm tra (tự luận: Xem gợi ý). right = true: đúng hết; false: sai hết,
-     0 điểm (trắc nghiệm, đúng/sai chọn ô sai; điền, số gõ số khác; đúng/sai 4 ý chọn ngược cả 4 ý; nối cột nối lệch mọi cặp; sắp xếp
-     xếp ngược). Chữ trên nút so sau khi gộp khoảng trắng. Trả về false khi không tìm thấy ô cần chạm. */
-  const answerOn = async (pg, q, right, go = true) => {
-    // ô có chữ w; "F_ms" hiện là F<sub>ms</sub> (Phiên UX30): không ô nào đúng từng chữ thì so khi bỏ dấu "_"
-    const pick = (w) => pg.$$eval(".opts .opt", (bs, w) => { const f = (x) => x.lastElementChild.textContent.replace(/\s+/g, " "), b = bs.find((x) => f(x) === w) || bs.find((x) => f(x) === w.replace(/_/g, "")); if (b) b.click(); return !!b; }, String(w).replace(/\s+/g, " "));
-    const v = typeof q.ans === "number" ? q.ans : String(q.ans).split("/").reduce((a, b) => a / b);
-    let ok = true;
-    if (q.type === "mc") ok = await pick(right ? q.o[0] : q.o[1]);
-    else if (q.type === "tf") ok = await pick(q.a === right ? "Đúng" : "Sai");
-    else if (q.type === "fill") await pg.fill("#qzFill", right ? q.ans[0] : "không đúng");
-    else if (q.type === "num") await pg.fill("#qzNum", right ? String(q.ans) : String(v + 1 + 2 * (q.tol || 0)));
-    else if (q.type === "tf4") for (let k = 0; k < 4; k++) await pg.click(`.tf4 .opt[data-i="${k}"][data-v="${q.a[k] === right ? 1 : 0}"]`);
-    else if (q.type === "match") for (let k = 0; k < q.l.length; k++) { await pg.click(`.mt-li[data-i="${k}"]`); await pg.click(`.mt-ri[data-r="${right ? k : (k + 1) % q.l.length}"]`); }
-    else if (q.type === "order") for (let k = 0; k < q.o.length; k++) await pg.click(`.ord-p[data-k="${right ? k : q.o.length - 1 - k}"]`);
-    else if (q.type === "essay") await pg.fill("#qzEssay", "Bài làm thử.");
-    if (ok && go) await pg.click("#qzGo");
-    return ok;
-  };
   const answer = (q, right) => answerOn(kp, q, right);
-  /* Bảng câu ở màn kết quả (#qzSheet, Phiên UX11, X42): nhãn; trạng thái từng ô (o: đúng, x: chưa đúng, d: tự luận, -: chưa làm); số ô
-     mỗi hàng; chiều cao các ô; chú thích (bỏ dấu ✓ ✗); dòng nhắc; số câu ở "Câu cần xem lại"; bảng đứng ngay sau hàng nút "Ôn lại…" /
-     "Làm lại…" (after). */
-  const sheetOf = (pg) => pg.evaluate(() => {
-    const s = document.querySelector("#qzSheet"); if (!s) return null;
-    const f = (x) => (x ? x.textContent.replace(/\s+/g, " ").trim() : ""), cells = [...s.querySelectorAll(".qz-cells .qz-cell")], rows = {};
-    cells.forEach((c) => { const t = Math.round(c.getBoundingClientRect().top); rows[t] = (rows[t] || 0) + 1; });
-    const code = { ok: "o", bad: "x", done: "d", blank: "-" };
-    return { label: f(s.querySelector(".label")), st: cells.map((c) => code[(c.className.match(/st-(\w+)/) || [])[1]] || "?").join(""), rows: Object.keys(rows).sort((a, b) => a - b).map((k) => rows[k]).join(),
-      h: [...new Set(cells.map((c) => Math.round(c.getBoundingClientRect().height)))].join(), key: f(s.querySelector(".qz-key")).replace(/[✓✗]/g, ""), tap: f(s.querySelector(".qz-key + p")),
-      review: document.querySelectorAll("#qzReview details.rv").length, after: !!(s.previousElementSibling && s.previousElementSibling.querySelector("#qzAgain")), peek: !!s.querySelector("#qzPeek[hidden]") };
-  });
   /* Làm hết một lượt ôn luyện. wrong: câu chấm tự động đầu tiên (không lấy câu của Đề 1) trả lời sai, còn lại đúng; snap: chụp màn
      hình câu sai sau khi Kiểm tra; audit: kiểm tra 360px từng câu sau khi Kiểm tra. Ghi chỗ chấm khác dữ liệu. Trả về các câu đã gặp. */
   const playAll = async (qs, wrong, snap, audit360) => {
@@ -1643,9 +1724,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      thì không có hộp; chữ câu hỏi và lời giải trên màn hình không có chữ cái tiếng Việt (giao diện làm đề bằng tiếng Anh từ Phiên
      TA2: nút đúng/sai là True/False, thử kĩ ở bước TA2). Mỗi màn hình kiểm tra 360px; ảnh sáng/tối một câu đọc hiểu và một câu điền sau khi Kiểm tra ở
      tests/screenshots/tieng-anh/ (bản ghép <tên>.jpg); chế độ tối chỉ làm đề giữa kì I lớp 6. */
-  const OUTTA = OUT + "tieng-anh/"; fs.mkdirSync(OUTTA, { recursive: true });
   const TA_BANKS = [["ta6-gk1-de1", "Na", "4444"], ["ta6-ck1-de1", "Na", "4444"], ["ta4-ck1-de1", "Bin", PINS.Bin]];
-  const CHU_VIET = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/iu;
   const ta1 = { problems: [], runs: [], shots: [] };
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
@@ -1939,7 +2018,6 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      "No mistakes this time…" bằng tiếng Anh. Ảnh 360px sáng/tối ở tests/screenshots/l27/ (bản ghép <tên>.jpg). */
   const l27 = { problems: [], shots: [], runs: [] };
   const OUTL27 = OUT + "l27/"; fs.mkdirSync(OUTL27, { recursive: true });
-  const L27_KEY = { "l6-giua-ki-1": "gk1-l6-v1", "l4-giua-ki-1": "gk1-l4-v1", "ioe-4": "ioe4v1", "ioe-6": "ioe6v2" };
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
     await localConfig(c); watchOut(c);
@@ -2962,7 +3040,6 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      lam-tiep, sua-cau, xem-lai-da-lam-het; chép sang docs/hinh-9n/). */
   const OUTL38 = OUT + "l38-l39/"; fs.mkdirSync(OUTL38, { recursive: true });
   const l38 = { problems: [], shots: [], runs: [] };
-  const CHU_VIET38 = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/iu;
   for (const scheme of ["light", "dark"]) {
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
     await localConfig(c); watchOut(c);
@@ -3102,10 +3179,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.goto(BASE + "/#/quiz/ta4-ck1-de1"); await p.waitForSelector("#qExam"); await p.click("#qExam"); await p.waitForSelector("#qzGo");
     for (let k = 0; k < 10; k++) await p.click("#qzSkip");
     r.en = { prog: await txt("#qzProg"), top: await topRow() };
-    await check("đề Tiếng Anh, câu 11"); await p.click("#qzProg"); r.en.board = await board(); r.en.viGrid = CHU_VIET38.test(await txt("#qzGrid")); await check("đề Tiếng Anh, bảng số câu");
+    await check("đề Tiếng Anh, câu 11"); await p.click("#qzProg"); r.en.board = await board(); r.en.viGrid = CHU_VIET.test(await txt("#qzGrid")); await check("đề Tiếng Anh, bảng số câu");
     await p.click("#qzProg");
     for (let k = 0; k < 20 && !(await p.$("#qzRecap")); k++) await p.click("#qzSkip");
-    r.en.recap = { p: await txt("#qzRecap p"), end: await txt("#qzEnd"), more: await txt("#qzMore"), key: await txt(".qz-key"), vi: CHU_VIET38.test(await txt("#view")) };
+    r.en.recap = { p: await txt("#qzRecap p"), end: await txt("#qzEnd"), more: await txt("#qzMore"), key: await txt(".qz-key"), vi: CHU_VIET.test(await txt("#view")) };
     await check("đề Tiếng Anh, Xem lại bài làm");
     await p.click("#qzEnd"); r.en.ask = await txt("#qzFb .confirm"); await p.click("#qzYes"); await p.waitForTimeout(300); r.en.home = await p.evaluate(() => location.hash);
     await c.close();
@@ -3247,7 +3324,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       if (q.t === "l") return [...document.querySelectorAll("input.letter")].every((inp, j) => inp.value === (right ? q.w[q.miss[j]] : "z"));
       const got = [...document.querySelectorAll("#slot .tile")].map((t) => t.textContent), ord = q.tiles.map((t) => t).sort((a, b) => a.i - b.i).map((t) => t.c); if (!right) ord.reverse(); return got.join("|") === ord.join("|");
     }, [q, right]);
-    const vi = async (label) => { if (CHU_VIET38.test(await ftxt("#view"))) mo.problems.push(`9o · ${scheme} · ${label}: có chữ cái tiếng Việt`); };
+    const vi = async (label) => { if (CHU_VIET.test(await ftxt("#view"))) mo.problems.push(`9o · ${scheme} · ${label}: có chữ cái tiếng Việt`); };
     for (const [m, who, pin] of [["l4-giua-ki-1", "Bin", PINS.Bin], ["ioe-4", "Bin", PINS.Bin], ["l6-giua-ki-1", "Na", "4444"], ["ioe-6", "Na", "4444"]]) {
       const ioe = m.startsWith("ioe"), t = T(m), r = { m, scheme }, pre = ioe ? "ioe-" : "bai-on-", shotIt = (ioe ? m === "ioe-4" : m === "l4-giua-ki-1");
       mo.runs.push(r);
@@ -9001,66 +9078,6 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const ux29 = { problems: [], shots: [], done: [], txt: false }, UX29_SHOTS = ["bai-on", "bai-on-it-cau", "hay-sai", "ket-qua-de", "loi-dan", "pham-vi", "tin-hoc", "cong-nghe", "xem-lai-bai-lam", "da-on-giay", "da-on-thi-thu", "cac-con", "tin-nhan"];
   const TERM29 = "Kiểm tra cuối học kì I", FEW29 = "Ô nhiễm không khí", KH29 = "3 chủ đề ít câu, ôn trong đề: Ô nhiễm không khí; Động vật cần gì để sống; Chăm sóc cây trồng, vật nuôi.",
     TIN29 = "6 chủ đề ít câu, ôn trong đề: Phần cứng và phần mềm; Gõ bàn phím đúng cách; Thông tin trên trang web và 3 chủ đề khác.";
-  const flat29 = (s) => String(s == null ? "" : s).replace(/\u2060/g, "").replace(/\s+/g, " ").trim(); // chữ hiện ra: bỏ U+2060 của nb(), gộp khoảng trắng
-  /* Bộ dùng chung của bước UX29, UX30, UI3b, L66. kit(R, dir, tag) → run(scheme, tên phần, ngày, flow): mỗi lượt một context 360 × 740 từ dữ liệu state,
-     đồng hồ bắt đầu ở ngày đó; flow nhận t (các hàm bên dưới). R = { problems, shots, done }: chỗ ghi lỗi, ảnh, phần đã xong; dir: thư mục ảnh.
-     open mở trang trống rồi vào link, để app tải lại từ đầu; không goto rồi reload(): link có ?cach=on-luyen thì app bắt đầu lượt và bỏ ?cach=
-     khỏi địa chỉ, máy bận thì việc đó xong trước reload() nên trang tải lại chỉ có màn mở đề (L67). */
-  const kit = (R, dir, tag) => async (scheme, name, date, flow) => {
-    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
-    await localConfig(c); await deLop4Cu(c); watchOut(c);
-    const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errs.push(`pageerror ${tag}: ` + e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(`console ${tag}: ` + m.text()); });
-    p.on("dialog", (d) => d.accept().catch(() => {}));
-    const say = (x) => R.problems.push(`${tag} · ${scheme} · ${x}`);
-    const t = { p, light: scheme === "light",
-      is: (what, got, want) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) say(`${what}: ${a} ≠ ${b}`); },
-      ok: (what, v, got) => { if (!v) say(`${what}: ${JSON.stringify(got)}`); },
-      check: async (label) => (await p.evaluate(audit)).forEach((x) => say(`${label}: ${x}`)),
-      snap: async (n, sel) => { // cả trang; sel: chỉ khối đó
-        await p.evaluate(() => { const t = document.querySelector("#toast"); if (t) t.hidden = true; });
-        await pinTabs(p, true); // thanh tab về cuối trang, không đè lên khối đang chụp
-        if (sel) await (await p.$(sel)).screenshot({ path: `${dir}${n}-${scheme}.png` });
-        else { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${dir}${n}-${scheme}.png`, fullPage: true }); }
-        await pinTabs(p, false);
-        R.shots.push(`${n}-${scheme}`);
-      },
-      txt: async (sel) => flat29(await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent : ""; }, sel)),
-      all: async (sel) => (await p.$$eval(sel, (xs) => xs.map((x) => x.textContent))).map(flat29),
-      has: async (sel) => !!(await p.$(sel)),
-      open: async (hash, wait) => { await p.goto("about:blank"); await p.goto(BASE + "/" + hash); await p.waitForSelector(wait); await p.waitForTimeout(150); }, // tải lại từ trang trống (xem trên)
-      enter: async (id, hash, wait) => { await p.evaluate((id) => Store.setSession(id), id); await t.open(hash, wait); },
-      to: (at) => p.clock.setSystemTime(new Date(at)), // sang ngày khác, trước khi mở lại trang
-      later: async (min) => { await p.clock.setSystemTime(new Date((await nowIn(p)) + min * 60000)); await p.waitForTimeout(1200); }, // tua giờ rồi chờ đồng hồ của lượt chạy
-      put: (list) => p.evaluate(([list, tag]) => { // thay mọi kết quả đã lưu, trước khi mở lại trang
-        const d = JSON.parse(localStorage.getItem("ontap_db_v1")); d.results = list.map((x, i) => Object.assign({ id: tag + i, source: "bank", mode: "practice", s: 300, wrongTopics: [] }, x, { at: new Date(x.at).toISOString() })); localStorage.setItem("ontap_db_v1", JSON.stringify(d)); }, [list, tag.toLowerCase() + "-"]),
-      kids: async (list, res) => { // hồ sơ mới (con của Mẹ Bin), lịch mặc định, kết quả của bước này; trả về mã theo tên
-        await p.goto(BASE + "/");
-        return p.evaluate(async ([mom, bin, list, src, tag]) => {
-          const kid = { Bin: bin };
-          for (const [name, grade] of list) kid[name] = (await Store.createUser({ role: "student", name, pin: "9999", grade, className: grade + "A", parentIds: [mom] })).id;
-          const d = JSON.parse(localStorage.getItem("ontap_db_v1"));
-          d.events = JSON.parse(JSON.stringify(window.ONTAP_SEED_EVENTS));
-          d.users.find((x) => x.id === bin).parentIds = [mom];
-          d.results = new Function("return " + src)()(kid).map((x, i) => Object.assign({ id: tag + i, source: "bank", mode: "practice", s: 300, wrongTopics: [] }, x, { at: new Date(x.at).toISOString() }));
-          localStorage.setItem("ontap_db_v1", JSON.stringify(d));
-          ["ontap_pool_v1", "ontap_cach_v1", "ontap_badges_v1", "ontap_resume_v1"].forEach((k) => localStorage.removeItem(k));
-          return kid;
-        }, [ids["Mẹ Bin"], ids.Bin, list, String(res), tag.toLowerCase() + "-"]);
-      } };
-    await p.clock.install({ time: new Date(date) });
-    await flow(t).catch((e) => say(`${name}, dừng giữa chừng ở ${decodeURI(p.url())}: ${e.message.split("\n").slice(0, 3).join(" ")}`));
-    R.done.push(`${name} ${scheme}`); await c.close();
-  };
-  const pairs = async (R, dir, names) => { // ghép ảnh sáng/tối cạnh nhau (<dir><tên>.jpg)
-    const gp = await browser.newPage({ viewport: { width: 752, height: 400 }, deviceScaleFactor: 2 });
-    for (const n of names) {
-      if (!R.shots.includes(n + "-light") || !R.shots.includes(n + "-dark")) continue;
-      const img = (sc) => "data:image/png;base64," + fs.readFileSync(`${dir}${n}-${sc}.png`).toString("base64");
-      await gp.setContent(`<body style="margin:0;display:flex;gap:16px;padding:8px;background:#888;align-items:flex-start"><img src="${img("light")}" width="360"><img src="${img("dark")}" width="360"></body>`);
-      await gp.screenshot({ path: `${dir}${n}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
-    }
-    await gp.close();
-  };
   const run29 = kit(ux29, OUTUX29, "UX29");
   { // bảng chữ hai thứ tiếng (node); chữ cũ không còn trong chuỗi nào của js/ (đã bỏ chú thích)
     const vm = require("vm"), w = {}, cx = vm.createContext({ window: w }), read = (f) => fs.readFileSync(ROOT + f, "utf8");
@@ -9849,7 +9866,6 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      Audit sạch ở mọi màn. Ảnh: tests/screenshots/9ai/; ảnh trước, sau ghép ở docs/hinh-9ai/. */
   const OUT68 = OUT + "9ai/"; fs.mkdirSync(OUT68, { recursive: true });
   const l68 = { problems: [], shots: [], done: [], n: 0 }, L68_SHOTS = ["on-luyen-co-nhan", "on-luyen-khong-nhan", "ket-qua-o-cau", "tu-cham"];
-  const { napDe, napQuiz } = require("./nap-de.js"), Quiz68 = napQuiz();
   const MAU68 = { true: ["Gợi ý: a", "Bài gợi ý: a", "Dàn ý gợi ý:\n– a", "Bài tóm tắt gợi ý: a", "Bài hướng dẫn cần: a", "Dàn ý gợi ý (ví dụ: theo truyện «A»): a", "Gợi ý:".normalize("NFD"),
       " LỜI GIẢI: a", "Giải: a", "Bài giải: a", "Hướng dẫn giải: a", "Guide: a", "Suggested answer: a", "Sample answer (80 words): a"],
     false: ["", undefined, "Đoạn văn cần: a", "Số chậu hoa đã bán: 480 × 2/5", "Giải phương trình: x = 2", "Văn bản giải thích: «a»", "Độ phân giải: 1 920 × 1 080", "Gợi ý a, b", "Gợi ý (a) b: c",
@@ -10071,7 +10087,6 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
-  const sw = new Function("self", fs.readFileSync(ROOT + "sw.js", "utf8") + "\nreturn { VERSION, FILES };")({ addEventListener() {} });
   const ls = (dir, re) => fs.readdirSync(ROOT + dir).filter((n) => re.test(n)).map((n) => dir + n);
   const want = ["./", "manifest.webmanifest"].concat(ls("css/", /\.css$/), ls("js/", /\.js$/), ls("data/", /\.js$/), ["data/banks/index.js"], ls("fonts/", /\.(css|woff2)$/), ls("icons/", /\./), ls("icons/avatars/", /\.svg$/),
     fs.readdirSync(ROOT + "modules").map((m) => `modules/${m}/index.html`));
@@ -10195,6 +10210,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const adminLocal = /chỉ dùng với bản đám mây/.test(await ap.textContent("#noCloud")) && !(await ap.evaluate(() => !!window.supabase || !!document.querySelector("#adLogin")));
   await ap.close();
   const cloudMode = await page.evaluate(() => !!(window.Store.cloud || window.LocalStore));
+  step();
   console.log("local mode:", !cloudMode, "requests outside " + HOST + ":", outReqs);
   const real = errs;
   console.log("ERRORS:", real);
@@ -10203,6 +10219,6 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
     migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK, l68OK, k6OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
-  if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log("E2E OK");
+  if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log(global.__BUOC ? `E2E MOT PHAN OK (chỉ ${global.__BUOC.length} bước: ${global.__BUOC.join("; ")})` : "E2E OK");
   await browser.close();
 })();
