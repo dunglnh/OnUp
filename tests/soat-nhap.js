@@ -13,7 +13,7 @@
    Cách viết file nháp: tests/README.md, mục 2 (docNhap của tests/de-chung.js). Đề nháp đã ghép rồi (mã có trong danh mục) thì bản trong
    data/banks/ không tính khi so, nên soát lại được sau khi ghép.
    Soát (Lỗi: script của môn, tests/kiem-tra-de.js hay script của môn khác sẽ báo, thoát với mã 1; Xem: nên đọc lại):
-   1. Cấu trúc: mã, tên đề đúng quy ước, khối, file, kì thi, dạng câu và trường của từng dạng, mức độ, lời giải, đoạn đọc, câu trùng câu của
+   1. Cấu trúc: mã, tên đề đúng quy ước (đề theo đề của Sở: cả pts và mã theo nơi, năm), khối, file, kì thi, dạng câu và trường của từng dạng, mức độ, lời giải, đoạn đọc, câu trùng câu của
       mọi đề, đề tính điểm (pt, part), câu điền về số âm, đề Tiếng Anh không có chữ cái tiếng Việt, lời dặn (soatLoiDan: thuật ngữ, câu
       thừa, quá ba câu); khung (phần, dạng, mức) so với đề cùng kì.
    2. Lựa chọn: đáp án đúng dài hơn hẳn lựa chọn sai, là lựa chọn dài nhất hay ngắn nhất ở quá một phần ba (Xem: dưới một phần sáu) số
@@ -87,8 +87,10 @@ DE_NHAP.forEach((b) => {
   const d = b._d, id = b.id, L = (s) => loi(id, "cấu trúc", s), X = (s) => xem(id, "cấu trúc", s);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id || "")) L(`mã đề “${id}”: chỉ chữ thường không dấu, số, gạch nối`);
   if (!KHOI.some((g) => g.grade === b.grade)) L(`khối ${JSON.stringify(b.grade)} không có trong data/grades.js`);
-  const t = String(b.title || "").split(" · "), dau = `${b.subject} ${b.grade}`;
-  if (t.length !== 3 || t[0] !== dau || !KI_TEN.includes(t[1]) || !(b.pool ? t[2] === "Đề ngẫu nhiên" : /^Đề \d+$/.test(t[2])))
+  // đề soạn theo đề kiểm tra chung của Sở (Phiên K6): tên “… · Theo đề Hà Nội 2026”, mã, pts như tests/kiem-tra-de.js (soatTenSo); đề khác: null
+  const t = String(b.title || "").split(" · "), dau = `${b.subject} ${b.grade}`, so = D.soatTenSo(b);
+  if (so) L(so);
+  else if (so == null && (t.length !== 3 || t[0] !== dau || !KI_TEN.includes(t[1]) || !(b.pool ? t[2] === "Đề ngẫu nhiên" : /^Đề \d+$/.test(t[2]))))
     L(`tên đề “${b.title}”: cần “${dau} · <kì> · ${b.pool ? "Đề ngẫu nhiên" : "Đề N"}” (kì: ${KI_TEN.join(", ")})`);
   const soMa = /-de(\d+)$/.exec(id || ""), soTen = /^Đề (\d+)$/.exec(t[2] || "");
   if (soMa && soTen && soMa[1] !== soTen[1]) L(`mã đề ghi Đề ${soMa[1]}, tên ghi Đề ${soTen[1]}`);

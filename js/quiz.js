@@ -106,7 +106,8 @@
    Đề Tiếng Anh (Phiên TA2): mọi chữ của màn làm bài lấy từ bảng chữ TXT (vi, en). Quiz.lang(bank) → "en" khi môn là Tiếng Anh
      (hoặc bank.lang = "en"), còn lại "vi"; Quiz.run đọc opts.lang, mặc định Quiz.lang(bank). Quiz.title(bank, lang): tên hiển thị
      dựng từ tên chuẩn (Phiên UX23a: "Toán 4 · Cuối kì I · Đề ngẫu nhiên" → "Toán 4 · Cuối kì I · Đề trộn"; tiếng Anh "Tiếng Anh 4 ·
-     Cuối kì I · Đề 1" → "English 4 · End-of-term 1 · Test 1"; xem title). Quiz.TXT[lang]
+     Cuối kì I · Đề 1" → "English 4 · End-of-term 1 · Test 1"; xem title). Quiz.deptOf(bank): đề soạn theo đề kiểm tra chung của một Sở
+     ("… · Theo đề Hà Nội 2026", Phiên K6; các nơi ở Quiz.PLACES), đề khác null. Quiz.TXT[lang]
      cho js/app.js dùng cùng bảng chữ (màn mở đề, hộp rời trang, thông báo lưu điểm). Quiz.fmtN(x, lang): số thập phân
      tiếng Anh dùng dấu chấm. Khung làm bài có lang="en" để trình đọc màn hình đọc đúng giọng. */
 (function () {
@@ -363,12 +364,25 @@
        End-of-term 1 · Test 1");
      - đề thi thử (Phiên K5; lớp 9: "Thi thử vào 10", lớp 12: "Thi thử tốt nghiệp") giữ "Đề N", tiếng Anh "Test N" (đó là đề thi, chấm
        như đề thật);
+     - đề soạn theo đề kiểm tra chung của Sở (Phiên K6; deptOf ngay dưới) giữ tên, tiếng Anh "English 9 · End-of-year · Ha Noi 2027 format";
      - đề "Ôn chủ đề" giữ tên, tiếng Anh "English 4 · Topic practice · <chủ đề>"; tên tự đặt (ngân hàng tự nhập) giữ nguyên.
-     Chữ hiện ra đi qua nb() (js/app.js, ở đây) để "Đề N", "Đề trộn" không tách dòng; aria-label, dữ liệu lưu giữ khoảng trắng thường. */
+     Chữ hiện ra đi qua nb() (js/app.js, ở đây) để "Đề N", "Đề trộn", "Hà Nội 2026" không tách dòng; aria-label, dữ liệu lưu giữ khoảng
+     trắng thường. */
   const TERMS = { "Giữa kì I": "Mid-term 1", "Cuối kì I": "End-of-term 1", "Giữa kì II": "Mid-term 2", "Cuối năm": "End-of-year",
     "Thi thử vào 10": "Mock Entrance Exam", "Thi thử tốt nghiệp": "Mock Graduation Exam" };
   const MOCK = ["Thi thử vào 10", "Thi thử tốt nghiệp"];
   const TITLE_RE = new RegExp(`^(.+?) (\\d{1,2}) · (${Object.keys(TERMS).join("|")}) · (?:Đề (\\d+)|Đề ngẫu nhiên)$`, "u");
+  /* Đề soạn theo đề kiểm tra chung của một Sở (Phiên K6; lớp 5, 9, 12): tên "<môn> <khối> · <kì> · Theo đề <nơi> <năm>" (kì: bốn kì kiểm tra
+     định kì), mã "<mã môn><khối>-<kì>-<mã nơi><năm>" ("toan9-ck1-hn2026"), luôn là đề tính điểm (pts), không có pool.
+     PLACES là chỗ duy nhất khai báo nơi: code là mã nơi trong mã đề, name là chữ trong tên đề và trên nút, en là tên tiếng Anh; thứ tự ở đây
+     là thứ tự nút khi cùng năm. Thêm tỉnh: thêm một mục (js/app.js, tests/ đọc danh sách này; nb() giữ liền mọi tên riêng đứng trước năm).
+     deptOf(bank) → { subject, grade, term, at (vị trí trong PLACES), place, year } đọc từ tên, tên khác dạng này → null. */
+  const PLACES = [{ code: "hn", name: "Hà Nội", en: "Ha Noi" }, { code: "hcm", name: "TP.HCM", en: "Ho Chi Minh City" }];
+  const DEPT_RE = new RegExp(`^(.+?) (\\d{1,2}) · (${Object.keys(TERMS).filter((x) => !MOCK.includes(x)).join("|")}) · Theo đề (${PLACES.map((x) => x.name.replace(/\./g, "\\.")).join("|")}) (\\d{4})$`, "u");
+  function deptOf(bank) {
+    const m = DEPT_RE.exec(String((bank && bank.title) || "").normalize("NFC").replace(/\s+/g, " ").trim());
+    return m && { subject: m[1], grade: +m[2], term: m[3], at: PLACES.findIndex((x) => x.name === m[4]), place: m[4], year: +m[5] };
+  }
   // đề "Ôn chủ đề" (Phiên UX14, X48): "Tiếng Anh 4 · Ôn chủ đề · <chủ đề>" → "English 4 · Topic practice · <chủ đề>" (chủ đề có thể có "·")
   const TOPIC_RE = /^(.+?) (\d{1,2}) · Ôn chủ đề · (.+)$/u;
   function title(bank, lg) {
@@ -376,6 +390,8 @@
     const s = t.normalize("NFC").replace(/\s+/g, " ").trim(), m = TITLE_RE.exec(s), tp = !m && en && TOPIC_RE.exec(s);
     const subj = (x) => (en && EN_SUBJECTS.includes(foldS(x)) ? "English" : x);
     if (tp) return `${subj(tp[1])} ${tp[2]} · Topic practice · ${tp[3]}`;
+    const d = en && !m ? deptOf(bank) : null;
+    if (d) return `${subj(d.subject)} ${d.grade} · ${TERMS[d.term]} · ${PLACES[d.at].en} ${d.year} format`;
     if (!m) return t;
     const mock = MOCK.includes(m[3]);
     const last = en ? (m[4] ? "Test " + m[4] : mock ? "Random test" : "Mixed test") : m[4] ? "Đề " + m[4] : mock ? "Đề ngẫu nhiên" : "Đề trộn";
@@ -387,8 +403,10 @@
   // tên hiển thị "Đề N", "Đề trộn" (tiếng Anh "Test N", "Mixed test") không tách dòng (Phiên UX23a; title); bốn tên kì ngắn và bản tiếng
   // Anh (TERMS: "Cuối kì I", "End-of-term 1"…) giữ liền, gạch nối thành U+2011 (Phiên UX24, X74; bản giống hệt nb của js/app.js);
   // "Unit N" của chủ đề Tiếng Anh giữ liền như "Đề N" (Phiên UX26, X87); "Bài N", "Lớp N" và khoảng số "1–37" cũng giữ liền (U+2060, kí tự
-  // nối không có bề rộng, sau gạch nối đứng giữa hai số; Phiên UX29)
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
+  // nối không có bề rộng, sau gạch nối đứng giữa hai số; Phiên UX29); tên riêng (mọi tiếng viết hoa) đứng ngay trước năm giữ liền với năm, cả
+  // cụm tối đa 16 kí tự để không tràn tiêu đề ở 360px: nơi ra đề chung "Hà Nội 2026", "TP.HCM 2026" (Phiên K6; "Ho Chi Minh City" / "2027 …"
+  // thì ngắt trước năm), nên thêm tỉnh ở PLACES không phải sửa nb; "Theo đề" đứng trước nơi cũng giữ liền
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Theo đề|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(?:\p{Lu}[\p{L}.]* )+(?=\d{4}(?!\d))/gu, (x) => (x.length > 17 ? x : x.trim().replace(/ /g, "\u00a0") + (x.length > 12 ? " " : "\u00a0"))).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
   /* Chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời, lời giải, đoạn đọc, thang tự chấm, chủ đề), dùng sau esc():
      1. số ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt, để số không
         bị tách ra hai dòng ở màn hình hẹp;
@@ -1945,5 +1963,5 @@
     return { questions, passages, errors, issues };
   }
 
-  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, ownLabel, TXT, lang: langOf, title };
+  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, ownLabel, TXT, lang: langOf, title, deptOf, PLACES };
 })();
