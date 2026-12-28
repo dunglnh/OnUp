@@ -59,7 +59,7 @@ Tách từ CLAUDE.md (Phiên D2). `esc()`, `nbNum()`, `Quiz.svg`, giữ dữ li�
 - Chi tiết: `docs/TINH-NANG.md`, mục 9.11; kiểm thử: `tests/README.md`, mục 4.17, 4.18, 4.31, 4.44, 4.46, 4.49, 4.50, 4.52, 4.60.
 
 ### Quản lí đề
-- Ô tìm đề (`findBox`, `findKey`, `findHit`): không phân biệt dấu, mọi từ gõ vào phải là đầu một từ của tên; `data-k` ghi tên trong danh mục, tên hiển thị và môn (`bankKeys`).
+- Ô tìm đề (`findBox`, `findKey`, `findHit`): không phân biệt dấu, mọi từ gõ vào phải là đầu một từ của tên, số một chữ số không khớp năm (“toan de 2” không ra “Theo đề Hà Nội 2026”; K6); `data-k` ghi tên trong danh mục, tên hiển thị và môn (`bankKeys`).
 - Sửa kì thi (`renderEventForm`): bài ôn và đề gộp `section#ePick` (`#eFind`, `#ePickScope`: không dùng id `eScope`, đó là ô Phạm vi kiến thức); nhóm môn theo `subjOrder`, `bySubj`, đề theo `bankOrder`. Mọi ô đánh dấu (`input[name=em]`, `input[name=eb]`) luôn nằm trong form, chỉ ẩn bằng `hidden`, nên Lưu giữ đủ lựa chọn cũ.
 - Danh sách đề (`banksHTML`): đề tự soạn `#myBanks` trước, đề có sẵn `#seedBanks` theo tab khối. Nhập đề (`renderBankForm`): `Quiz.parse` trả thêm `issues` (`errors` dạng chữ giữ nguyên), xem trước `#bPrev` (`bankPreview`), hỏi lại khi lưu có lỗi (`#bAsk`), gắn vào kì thi (`#bEvent`).
 - Chi tiết: `docs/TINH-NANG.md`, mục 9.12; kiểm thử: `tests/README.md`, mục 4.28.

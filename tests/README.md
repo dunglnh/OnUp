@@ -1050,13 +1050,16 @@ Phiên 9ai (`docs/SUA-LOI-CHAY-THU.md`, L72). Kiểm thử dùng cách liên h�
 Bước của `tests/e2e.js` chạy sau bước L68 (mục 4.66), trước bước `offline (L13)`; chạy riêng khoảng 10 giây.
 
 Kiểm thử Phiên K6 (`docs/TINH-NANG.md`, mục 9.2, 9.7): đề “Theo đề Hà Nội 2026” ở mọi màn. 360 × 740, bản lưu trên máy, An (lớp 9, con của Mẹ Bin), ba lượt độc lập (`kit` của bước UX29). Đề giả năm 2025 thêm vào danh mục và lịch thi lúc tải trang (`them6`, như bước K5): Hà Nội toàn câu tự luận (làm ra giấy), TP.HCM 10 câu app chấm, 90 phút. Đề mong đợi, số đề, thứ tự nút tính từ danh mục (`so6`), nên thêm đề thật vào `ck1-l9` không phải sửa bước này.
+
+Các bước khác gặp đề loại này: bước UX7 xếp đề theo đề của Sở sau Đề trộn của cùng kì (`orderKey`); bước UX20, UX22 chỉ so dòng của môn, bỏ qua dòng “… · theo đề của Sở”.
+
 - **`so60`, sáng và tối**, lịch mặc định, 8/12/2026 (cuối kì I còn 6 ngày):
   - Hôm nay vẫn là “Toán · Đề trộn”, thẻ kì thi lớn “Đề thi thử đã làm 0/N”. `hai6` so hai dòng của Toán: dòng của môn như khi chưa có đề này, dòng “Toán · theo đề của Sở” ngay dưới (dòng nhỏ, chữ nút, lớp, link không có `?cach`, `aria-label`).
   - Chạm “Hà Nội 2025”: màn mở đề. Nút và `h1` có khoảng trắng không ngắt; tên ở mọi nơi của `Quiz.PLACES`, bốn kì, tiếng Việt và tiếng Anh lần lượt đặt vào `h1`: tên nơi và năm trên một dòng, không tràn (tên nơi dài hơn 11 kí tự thì chỉ xét tên nơi).
   - Làm như thi đề TP.HCM, đúng 6/10: thẻ đã ôn “đề theo đề của Sở 6/10”, nút có ✓, “Đã làm 1/N đề · mỗi đề 90 phút”, tiến độ của nhóm. Làm dở đề Hà Nội: “Toán · Theo đề Hà Nội 2025”, nút có ◐. Tự chấm đề Hà Nội: “đề theo đề của Sở 7,5/10 (tự chấm)”.
   - Mẹ Bin: báo cáo tuần (gợi ý, tin nhắn, dòng cuối; cả trang không có chữ “thi thử”, trừ thẻ kì thi), lượt sáng thêm tuần có cả đề thi thử, tuần chỉ có đề thi thử, hai lần đề của Sở; “Bài ôn của An”, chi tiết kì thi ở Lịch thi.
   - 5/1/2027, kì đã qua: nhóm “Đề khác”, nút “Cuối kì I · Hà Nội 2025”; lượt sáng làm dở thì tên ngắn kèm tên kì.
-- **`rieng60`, sáng**: kì bố mẹ tự thêm chỉ gắn bốn đề (thêm năm 2024, 40 và 35 phút): năm mới trước, “Mỗi đề 35–90 phút”, “4 đề”; Hôm nay “Toán · Theo đề Hà Nội 2025” với một nút “Mở đề”; không có chữ “thi thử”. Kì có thêm đề của hai kì khác nhau: chữ nút, tên ngắn của đề theo đề của Sở không kèm tên kì. Kì đã qua: nhóm “Đề khác” cũng năm mới trước.
+- **`rieng60`, sáng**: kì bố mẹ tự thêm chỉ gắn bốn đề (thêm năm 2024, 40 và 35 phút): năm mới trước, “Mỗi đề 35–90 phút”, “4 đề”; Hôm nay “Toán · Theo đề Hà Nội 2025” với một nút “Mở đề”; không có chữ “thi thử”. Kì có thêm đề của hai kì khác nhau: chữ nút, tên ngắn của đề theo đề của Sở không kèm tên kì. Kì đã qua: nhóm “Đề khác” cũng năm mới trước. Bố Minh, ô tìm ở Ngân hàng đề: “toan de 2” chỉ ra các Đề 2, “toan ha noi” ra mọi đề của Hà Nội.
 
 `audit` ở mọi màn (cờ `k6OK`). Ảnh ở `tests/screenshots/k6/`, chép sang `docs/hinh-k6/`. Bước K5 (mục 4.24) đọc dòng cuối báo cáo theo chữ mới: “đề tính điểm lấy điểm của đề”.
 

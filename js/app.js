@@ -3129,13 +3129,14 @@
   /* -------- sửa kì thi -------- */
   /* ---------------- ô tìm đề (Phiên UX7) ----------------
      Tìm không phân biệt dấu, theo từng từ: mọi từ gõ vào phải là đầu một từ của tên ("toan de 2" khớp "Toán 4 · Cuối kì I · Đề 2";
-     "2" không khớp "Đề 12"). findKey(chữ): các từ đã bỏ dấu, ghi vào data-k của dòng; findHit(chữ gõ, data-k). */
+     "2" không khớp "Đề 12"). Số một chữ số không khớp năm: "toan de 2" không ra "Toán 9 · Cuối kì I · Theo đề Hà Nội 2026" (Phiên K6).
+     findKey(chữ): các từ đã bỏ dấu, ghi vào data-k của dòng; findHit(chữ gõ, data-k). */
   const fold = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   const findWords = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
   const findKey = (s) => findWords(s).join(" ");
   // dòng một đề: tên trong danh mục và tên hiển thị (UX22: "toan de 2" và "toan bai on 2" đều tìm được), cùng môn
   const bankKeys = (b) => findKey([b.title, bankName(b), b.subject].join(" "));
-  const findHit = (q, k) => { const h = String(k || "").split(" "); return findWords(q).every((w) => h.some((x) => x.startsWith(w))); };
+  const findHit = (q, k) => { const h = String(k || "").split(" "); return findWords(q).every((w) => h.some((x) => x.startsWith(w) && !(w.length < 2 && /^\d{4}$/.test(x)))); };
   const findBox = (id, label, ph) => `<label class="find"><span class="sr">${label}</span>${ICO('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" id="${id}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="search"></label>`;
 
   /* ---------------- thứ tự môn, thứ tự đề (Phiên UX7b, X34) ----------------
