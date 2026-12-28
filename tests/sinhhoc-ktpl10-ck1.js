@@ -493,7 +493,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     // công thức viết bằng chữ số dưới dòng (CO₂, H₂O₂), điện tích ở trên (Na⁺)
     assert.ok(!/(?<![\p{L}\d])(?:CO|H|O|C)2|Na\+|K\+|Mg2|Fe2/u.test(s), at + ": công thức cần chữ số dưới dòng, điện tích ở trên: " + s);
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 5, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 10, at + ": đơn vị ngắn"); // “triệu đồng”, “nghìn đồng”: ghi đủ (L73)
 }));
 // Sinh học: thuật ngữ như sách in năm 2026 (DNA, enzyme, amino acid, lysosome…; không dùng cách viết cũ)
 SH.kho.forEach((q) => chu(q).forEach((s) => assert.ok(!/(?<![\p{L}])(?:ADN|ARN|axit|a-xít|enzim|en-zim|glucôzơ|glucozơ|đường glucoza|prôtêin|prô-tê-in|lizôxôm|lizoxom|ribôxôm|riboxom|gôngi|gen|cacbohiđrat|cacbon|hiđrô|ôxi|oxi|nuclêôtit|pôlipeptit|xenlulôzơ|xenlulozơ|kitin|glicôgen|glicogen|phôtpholipit|photpholipit|colesterol|xináp|hoocmôn|hoóc môn|quang phân li nước|lưới nội chất nhẵn|tế bào nhân chuẩn|sinh vật nhân chuẩn|axêtincôlin|NADP)(?![\p{L}\d⁺])/iu.test(s), ten.get(q) + ": thuật ngữ khác sách: " + s)));
@@ -643,6 +643,7 @@ const ngoai = (b) => !MON.some((m) => m.DE.includes(b.id) || m.pool === b);
    chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án; bỏ chuỗi có ở từ hai lựa chọn sai của câu đó và chuỗi chung của môn
    CUM_CHUNG); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm của câu kia (chỉ có ở lựa chọn sai của câu kia thì không tính, Rút ra
    N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
+// unit ghi đủ “triệu đồng” (L73), chữ của câu kia bắt được “triệu”: coi là cùng đơn vị
 const DON_VI = "(?:lần|µm|mol/L|triệu|nghìn|đồng|tháng|phân tử|%)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,⁰¹²³⁴⁵⁶⁷⁸⁹])(?!\\s*[·+−:×/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
@@ -663,7 +664,7 @@ const doLo = (qs, M, tenCau, chap = () => true) => {
       if (!cungLuc(p, q)) return;
       const at = `${tenCau(p)} → ${tenCau(q)}: `, ngoaiSai = [p.q, p.x].concat(p.type === "mc" ? [p.o[0]] : p.o || [], (p.rubric || []).map((c) => c.c), p.unit || []);
       const T = " " + ngoaiSai.map((s) => tuCua(s).join(" ")).join(" | ") + " ";
-      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
+      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u || d.u.startsWith(yy.u + " ")))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
       C.filter((c) => T.includes(" " + c + " ")).forEach((c) => chuLo.push(at + c));
     });
   });
@@ -687,7 +688,7 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
   assert.deepEqual(thuLo([tim("Để có 960 ATP"), gia(khac, "Hiệu là = 450 phân tử.")]), ["450 "]);
   assert.deepEqual(thuLo([tim("Ảnh chụp một tế bào qua"), gia(khac, "Tế bào dài là 90 µm.")]), ["90 µm"]);
   assert.deepEqual(thuLo([tim("Ảnh chụp một tế bào qua"), gia(khac, "Có 90 lần.")]), []);
-  assert.deepEqual(thuLo([tim("Một chiếc xe đạp điện có giá"), gia(khacK, "Chênh lệch là 700 nghìn đồng.")]), ["700 nghìn"]);
+  assert.deepEqual(thuLo([tim("Một chiếc xe đạp điện có giá"), gia(khacK, "Chênh lệch là 700 nghìn đồng.")]), ["700 nghìn đồng"]);
   assert.deepEqual(thuLo([tim("Ở phổi, khí O₂ đi từ phế nang"), gia(khac, "Khí khuếch tán qua lớp mỏng.")]), ["khuếch tán qua", "tán qua lớp"]);
 }
 

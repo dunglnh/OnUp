@@ -436,7 +436,7 @@ const CHECKS = [
     return dungMot(q, LUAT); } },
   { id: "dl1", has: "người dân Hoa Kỳ thì có 827 người sống ở đô thị", right: (q) => {
     const [d] = so(q.q, "cả nước có # triệu người"), [n1, n2] = so(q.q, "cứ # người dân Hoa Kỳ thì có # người sống ở đô thị"), tt = (n2 / n1) * 100, nt = 100 - tt, v = Math.round((d * nt) / 10) / 10;
-    assert.equal(q.unit, "triệu"); assert.ok(/hàng phần mười/.test(q.q), "đề ghi làm tròn đến hàng phần mười");
+    assert.equal(q.unit, "triệu người"); assert.ok(/hàng phần mười/.test(q.q), "đề ghi làm tròn đến hàng phần mười");
     coX(q, `${vn(n2)} : ${vn(n1)} = ${vn(tt)}%`, `100 − ${vn(tt)} = ${vn(nt)} (%)`, `${vn(d)} × ${vn(nt)} : 100 ≈ ${vn(v)}`); return v; } },
   { id: "dl1", has: "79,4 triệu lượt du khách quốc tế", right: (q) => {
     const [k] = so(q.q, "có # triệu lượt du khách"), [t] = so(q.q, "doanh thu # tỉ USD"), v = Math.round((t * 1e9) / (k * 1e6));
@@ -564,7 +564,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     TINH_CU.forEach((t) => { if (s2.includes(t)) assert.ok(new RegExp(escRe(t) + " \\(nay (?:thuộc|là) ").test(s2), at + ": tên tỉnh cũ “" + t + "” không ghi tên mới"); });
     [...s.matchAll(/(?:tỉnh|thành phố) (\p{Lu}[\p{L}]*(?: \p{Lu}[\p{L}]*)*)/gu)].forEach((x) => assert.ok(TINH.includes(x[1]) || TINH.includes("Thành phố " + x[1]) || THANH_PHO_NGOAI.includes(x[1]) || /^\p{Lu}$/u.test(x[1]) || /^Hồ Chí Minh$/.test(x[1]), at + ": tên tỉnh, thành phố không có trong 34 đơn vị: " + x[0]));
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 9, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 11, at + ": đơn vị ngắn"); // “triệu người”: ghi đủ (L73)
 }));
 // Lịch sử: thế kỉ viết bằng số La Mã, “TCN” như sách; không “6/3/1946”, “6-3-1946”
 LS.kho.forEach((q) => chu(q).forEach((s) => assert.ok(!/thế kỉ \d|(?<!\d)\d{1,2}\/\d{1,2}(?!\d)|\b\d{1,2}-\d{1,2}-\d{4}\b|trước Công nguyên/.test(s), ten.get(q) + ": thế kỉ, năm viết như sách (thế kỉ VII, TCN): " + s)));

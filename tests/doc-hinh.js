@@ -1,4 +1,5 @@
-/* Đọc hình SVG của câu hỏi Địa lí bằng code: thẻ, chữ, mũi tên, tên hướng, đường đồng mức, lát cắt địa hình (Phiên BS6-hk1-lsdl-b).
+/* Đọc hình SVG của câu hỏi Địa lí bằng code: thẻ, chữ, mũi tên, tên hướng, đường đồng mức, lát cắt địa hình (Phiên BS6-hk1-lsdl-b); số
+   ghi ngoài biểu đồ có vạch nối (Phiên 9al, dùng ở script của môn có biểu đồ tròn, biểu đồ miền).
    Script kiểm tra của môn dùng để tính lại đáp án từ toạ độ trong hình, không tin chữ của đề (tests/ta-lsdl-tin6-gk1.js,
    tests/lsdl-tin6-ck1.js). Hàm nào đọc không ra, hay hình vẽ không đúng khuôn (nhãn lạc chỗ, đường cắt nhau, trục chia không đều) thì báo
    lỗi. Trục y của hình quay xuống; các hàm trả toạ độ của hình, trừ latCat trả ki-lô-mét và mét. */
@@ -78,4 +79,22 @@ const latCat = (svg) => {
   return { m, km, mat, caoTai, lam, diem: (t) => { const p = diem(svg, t), h = m(p[1]); assert.ok(Math.abs(h - caoTai(p[0])) < 12, `điểm ${t} nằm trên mặt đất`); return [km ? lam(km(p[0]), 0.5) : p[0], lam(h, 10)]; } };
 };
 
-module.exports = { the, chu, nhan, cham, diem, xa, gan, phan, muiTen, vecto, tenHuong, muiGan, huongBac, trongElip, dongMuc, khoangCao, soLanCat, latCat };
+/* ---------- số ghi ngoài biểu đồ, có vạch nối (Phiên 9al, L75) ----------
+   Phần quá hẹp của biểu đồ tròn, biểu đồ miền không chứa nổi số thì số đứng ngoài, nối bằng một vạch: chấm tròn tô ink (r từ 3 trở xuống)
+   nằm trong phần đó, đoạn thẳng đi từ tâm chấm ra tới sát số. choSo(svg) → hàm nhận thẻ text (thuộc tính x, y) trả [x, y] của chỗ số ấy chỉ
+   vào: tâm chấm của vạch nối tới nó; số không có vạch nối thì tâm của chính số (x, y − 5). Mỗi chấm một vạch, mỗi vạch một số riêng, tâm số
+   cách đầu ngoài của vạch không quá 14; sai khuôn thì báo lỗi. */
+const choSo = (svg) => {
+  const so = chu(svg).filter((t) => /\d/.test(t.t)).map((t) => ({ khoa: t.x + "|" + t.y, tam: [t.x, t.y - 5], t: t.t })), toi = new Map();
+  the(svg, "circle").filter((c) => +c.r <= 3 && c.fill === "ink" && c.stroke === "none").forEach((c) => {
+    const tam = [+c.cx, +c.cy], v = the(svg, "line").filter((l) => xa([+l.x1, +l.y1], tam) < 0.1);
+    assert.equal(v.length, 1, "chấm của vạch nối có đúng một vạch đi ra");
+    const ngoai = [+v[0].x2, +v[0].y2], n = gan(so, ngoai, (k) => k.tam);
+    assert.ok(xa(n.tam, ngoai) <= 14, `vạch nối đi tới sát một số (gần nhất: “${n.t}”)`);
+    assert.ok(!toi.has(n.khoa), `số “${n.t}” chỉ có một vạch nối`);
+    toi.set(n.khoa, tam);
+  });
+  return (t) => toi.get(+t.x + "|" + +t.y) || [+t.x, +t.y - 5];
+};
+
+module.exports = { choSo, the, chu, nhan, cham, diem, xa, gan, phan, muiTen, vecto, tenHuong, muiGan, huongBac, trongElip, dongMuc, khoangCao, soLanCat, latCat };

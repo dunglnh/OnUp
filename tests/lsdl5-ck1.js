@@ -324,7 +324,7 @@ const CHECKS = [
     const [a, b] = SO_LIEU.phapThuoc, n = SO_LIEU.namBiaHoangSa; assert.ok(/^Thời Pháp thuộc, trên đảo Hoàng Sa có /.test(q.q) && q.x.includes(`năm ${n}`), "lời giải ghi năm dựng bia"); return a <= n && n <= b; } },
   { has: "Nước ta nhiều hơn nước ít dân nhất trong ba nước này", soLieu: true, right: (q) => {
     const vn = (x) => String(x).replace(".", ","), ds = [...q.q.matchAll(/(Thái Lan|Việt Nam|Mi-an-ma) (\d+,\d)/g)].map((m) => [m[1], val(m[2])]);
-    assert.ok(ds.length === 3 && ds.every(([t, v]) => SO_LIEU.danSo[t] === v) && q.q.startsWith("Số dân năm 2024 của ba nước (triệu người)") && q.unit === "triệu", "đề ghi đúng số dân năm 2024 của sách");
+    assert.ok(ds.length === 3 && ds.every(([t, v]) => SO_LIEU.danSo[t] === v) && q.q.startsWith("Số dân năm 2024 của ba nước (triệu người)") && q.unit === "triệu người", "đề ghi đúng số dân năm 2024 của sách");
     const it = ds.reduce((x, y) => (y[1] < x[1] ? y : x)), a = SO_LIEU.danSo["Việt Nam"], v = Math.round((a - it[1]) * 10) / 10;
     assert.ok(q.x.includes(`${it[0]} ít dân nhất: ${vn(it[1])} triệu người`) && q.x.includes(`${vn(a)} − ${vn(it[1])} = ${vn(v)} (triệu người)`), "lời giải ghi nước ít dân nhất, phép trừ"); return v; } },
   { has: "về hai nhà nước Văn Lang, Âu Lạc đúng hay sai", right: (q) => q.o.map(yQuocGia) },

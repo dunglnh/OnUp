@@ -265,8 +265,8 @@ const docDienThe = (svg, at) => {
   chuHinh(svg, at); daDoc.add(svg);
   return { nghi, dinh: muc(P[iDinh][1]), nhan: ra };
 };
-/* Mặt cắt thân cây gỗ: vỏ là circle stroke ink, lõi là circle fill sun; mỗi lớp gỗ đậm là một circle stroke acc cùng tâm, bán kính nằm giữa lõi
-   và vỏ, hai lớp liền nhau cách nhau từ 10 (đếm được bằng mắt ở bề rộng 320). Trả số lớp đậm. */
+/* Mặt cắt thân cây gỗ: vỏ là circle stroke ink, lõi là circle fill sun; mỗi lớp gỗ mùa khô là một circle stroke acc cùng tâm, bán kính nằm giữa
+   lõi và vỏ, hai lớp liền nhau cách nhau từ 10 (đếm được bằng mắt ở bề rộng 320). Trả số lớp đó. */
 const docVongGo = (svg, at) => {
   const C = tags(svg, "circle").map((c) => ({ x: +c.cx, y: +c.cy, r: +c.r, c }));
   const vo = C.filter((c) => c.c.stroke === "ink"), loi = C.filter((c) => c.c.fill === "sun"), vong = C.filter((c) => c.c.stroke === "acc").sort((a, b) => a.r - b.r);
@@ -343,8 +343,8 @@ const CHECKS = [
     coThang(q, "kích thích có điều kiện", "kích thích không điều kiện", "Lặp lại", "phản xạ có điều kiện", "không được củng cố");
     coX(q, "nhiều lần", "phản xạ có điều kiện", "không di truyền", "củng cố"); } },
   { id: "sh1", has: "mặt cắt ngang thân một cây gỗ", right: (q) => {
-    const k = docVongGo(q.svg, "vòng gỗ"); assert.ok(q.q.includes("mỗi lớp đậm được tạo ra vào mùa khô của một năm")); assert.equal(q.unit, "năm");
-    coX(q, "Đếm được " + k + " lớp đậm", k + " năm tuổi"); return k; } },
+    const k = docVongGo(q.svg, "vòng gỗ"); assert.ok(q.q.includes("mỗi vòng tròn bên trong lớp vỏ là lớp gỗ được tạo ra vào mùa khô của một năm")); assert.equal(q.unit, "năm");
+    coX(q, "Đếm được " + k + " vòng tròn", k + " năm tuổi"); return k; } },
   { id: "sh1", has: "ruồi đục quả (1) và rầy nâu hại lúa (2)", right: (q) => {
     const c = docHaiCot(q.svg, "hai vòng đời"), bt = (k) => BIEN_THAI(c[k]);
     assert.ok(/^Ở ruồi đục quả, giòi khác hẳn ruồi trưởng thành/.test(q.o[0]) && /^Rầy nâu phát triển qua biến thái hoàn toàn\.$/.test(q.o[1]) && /^Rầy nâu non lột xác nhiều lần/.test(q.o[2]), "bốn ý như đã kiểm");

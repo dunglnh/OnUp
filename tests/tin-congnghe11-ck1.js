@@ -658,6 +658,7 @@ const TU_CHUNG = [...CHU_TI, ...CHU_CN, "mỗi ý sau đúng hay sai", "mỗi nh
    CUM_CHUNG; đáp án chỉ có số hay “(k)” thì bỏ); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm của câu kia (chỉ có ở lựa chọn sai của
    câu kia thì không tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. Câu sắp xếp: hai ô liền nhau đúng thứ tự ở câu
    sắp xếp kia. */
+// unit ghi đủ “triệu đồng” (L73), chữ của câu kia bắt được “triệu”: coi là cùng đơn vị
 const DON_VI = "(?:mm\\/vòng|cm³|chi tiết|triệu|video|kWh|megabit|trang|phút|giờ|giây|thợ|thư|bộ|khung|chiếc|inch|GHz|GB|MB|kg|cm|mm|g|%)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,])(?!\\s*[+−×:/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
@@ -676,7 +677,7 @@ const doLo = (qs, M, tenCau, chap = () => true) => {
       if (!cungLuc(p, q)) return;
       const at = `${tenCau(p)} → ${tenCau(q)}: `, ngoaiSai = [p.q, p.x].concat(p.type === "mc" ? [p.o[0]] : p.o || [], (p.rubric || []).map((c) => c.c), p.unit || []);
       const T = " " + ngoaiSai.map((s) => tuCua(s).join(" ")).join(" | ") + " ";
-      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
+      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u || d.u.startsWith(yy.u + " ")))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
       if (q.type === "order" && p.type === "order") q.o.slice(1).forEach((o, i) => { const j = p.o.indexOf(q.o[i]); if (j >= 0 && p.o[j + 1] === o) lo.push(at + q.o[i] + " → " + o); });
       C.filter((c) => T.includes(" " + c + " ")).forEach((c) => chuLo.push(at + c));
     });

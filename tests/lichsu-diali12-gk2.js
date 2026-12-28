@@ -32,6 +32,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const BANKS = require("./nap-de.js").napDe();
+const { choSo } = require("./doc-hinh.js"); // số ghi ngoài biểu đồ có vạch nối (Phiên 9al, L75)
 const bank = (id) => BANKS.find((b) => b.id === id);
 const qctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), qctx);
@@ -185,7 +186,7 @@ const docCot = (svg, donVi) => {
 /* Biểu đồ tròn: { năm: { nhóm: % } } */
 const docTron = (svg) => {
   daDoc.add(svg); LOAI_HINH.set(svg, "tròn");
-  const tx = texts(svg), chuGiai = chuGiaiCua(svg, tags(svg, "rect"));
+  const tx = texts(svg), cho = choSo(svg), chuGiai = chuGiaiCua(svg, tags(svg, "rect")); // cho: chỗ mỗi số chỉ vào (số ngoài hình có vạch nối)
   assert.equal(new Set(chuGiai.map((c) => c.fill)).size, chuGiai.length, "mỗi ô chú giải một màu");
   const goc = (cx, cy, x, y) => (Math.atan2(y - cy, x - cx) * 180) / Math.PI, hinh = {};
   tags(svg, "path").forEach((p) => {
@@ -196,7 +197,7 @@ const docTron = (svg) => {
     const a0 = goc(cx, cy, x0, y0), a1 = goc(cx, cy, x1, y1), d = (((a1 - a0) % 360) + 360) % 360;
     assert.equal(lon, d > 180 ? 1 : 0, "cờ cung lớn khớp số đo của phần");
     const c = chuGiai.find((g) => g.fill === p.fill); assert.ok(c, "màu của phần có trong chú giải");
-    const nhan = tx.filter((t) => /^\d+(,\d+)?%$/.test(t.t) && Math.hypot(+t.x - cx, +t.y - 5 - cy) < r && (((goc(cx, cy, +t.x, +t.y - 5) - a0) % 360) + 360) % 360 < d);
+    const nhan = tx.filter((t) => { const [x, y] = cho(t); return /^\d+(,\d+)?%$/.test(t.t) && Math.hypot(x - cx, y - cy) < r && (((goc(cx, cy, x, y) - a0) % 360) + 360) % 360 < d; });
     assert.equal(nhan.length, 1, "mỗi phần một số phần trăm ở trong");
     const k = cx + "," + cy; (hinh[k] = hinh[k] || { cx, cy, r, phan: [] }).phan.push({ a0, a1, d, ten: c.ten, v: val(nhan[0].t.slice(0, -1)) });
   });
@@ -248,7 +249,7 @@ const docDuong = (svg, donVi) => {
 /* Biểu đồ miền (cơ cấu %): { dãy: { năm: % } } */
 const docMien = (svg) => {
   daDoc.add(svg); LOAI_HINH.set(svg, "miền");
-  const tx = texts(svg), pg = tags(svg, "polygon"), chuGiai = chuGiaiCua(svg, tags(svg, "rect"));
+  const tx = texts(svg), cho = choSo(svg), pg = tags(svg, "polygon"), chuGiai = chuGiaiCua(svg, tags(svg, "rect")); // cho: chỗ mỗi số chỉ vào (số ngoài hình có vạch nối)
   assert.ok(tx.some((t) => t.t === "%" && !t["text-anchor"]), "trục ghi đơn vị %");
   const x0 = Math.min(...pg.flatMap((p) => pts(p.points).map((q) => q[0]))), nhanTruc = tx.filter((t) => t["text-anchor"] === "end" && +t.x < x0 && /^\d+$/.test(t.t)).map((t) => ({ v: +t.t, y: +t.y }));
   assert.deepEqual(nhanTruc.map((n) => n.v).sort((a, b) => a - b), [0, 20, 40, 60, 80, 100], "trục 0–100%");
@@ -269,7 +270,7 @@ const docMien = (svg) => {
     out[m.ten] = {};
     xs.forEach((x, i) => {
       const lo = m.duoi[i][1], hi = m.tren[i][1];
-      const nh = tx.filter((t) => t["text-anchor"] === "middle" && Math.abs(+t.x - x) <= 18.05 && +t.y - 5 > hi && +t.y - 5 < lo && /^\d+(,\d+)?$/.test(t.t));
+      const nh = tx.filter((t) => { const [xt, yt] = cho(t); return t["text-anchor"] === "middle" && Math.abs(+t.x - x) <= 18.05 && Math.abs(xt - +t.x) < 0.05 && yt > hi && yt < lo && /^\d+(,\d+)?$/.test(t.t); });
       assert.equal(nh.length, 1, `miền ${m.ten}, năm ${nam[i]}: một số ở giữa miền`);
       const v = val(nh[0].t); assert.ok(Math.abs(phanTram(lo, hi) - v) <= 0.1, `miền ${m.ten}, năm ${nam[i]}: bề dày ${phanTram(lo, hi).toFixed(2)}% khớp số ${v}`);
       out[m.ten][nam[i]] = v;

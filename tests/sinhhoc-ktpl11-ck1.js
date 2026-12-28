@@ -313,7 +313,7 @@ const CHECKS = [
   { id: "sh1", has: "hệ tuần hoàn của hai động vật X và Y", right: (q) => { const v = docVong(q.svg, "hai hệ tuần hoàn"), ve = (c) => c.filter((e) => e.endsWith("→Tim")).length; assert.deepEqual(v, { X: ["Cơ quan→Tim", "Mang→Cơ quan", "Tim→Mang"], Y: ["Cơ quan→Tim", "Phổi→Tim", "Tim→Cơ quan", "Tim→Phổi"] });
     cong4(q, /X có thể là sơ đồ của chim/, /Ở Y, máu trở về tim hai lần/, /Ở X, máu tới các cơ quan có áp lực cao hơn/, /Ở X, máu rời tim là máu nghèo O₂/); return [v.X.some((e) => /Phổi/.test(e)), ve(v.Y) === 2, v.X.includes("Tim→Cơ quan"), v.X.includes("Cơ quan→Tim") && v.X.includes("Tim→Mang")]; } },
   { id: "sh1", has: "Đúng lúc hai tâm thất đang co", right: () => hoa(VAN.mo.join(" và ")) },
-  { id: "sh1", has: "thời gian co (phần tô đậm)", right: (q) => { const c = docChuKi(q.svg, "chu kì tim"), nhi = c["Tâm nhĩ"], that = c["Tâm thất"], T0 = Math.round((nhi[1][0] - nhi[0][0]) * 100) / 100, [v] = so(q.q, "đẩy đi # mL máu"); assert.ok(gan(that[1][0] - that[0][0], T0, 0.01) && that.every((t, i) => gan(t[0], nhi[i][1], 0.05) && gan(t[1] - t[0], 0.3, 0.05)) && nhi.every((t) => gan(t[1] - t[0], 0.1, 0.05)), "tâm thất co ngay sau tâm nhĩ; co 0,1 giây và 0,3 giây như sách");
+  { id: "sh1", has: "thời gian co (phần tô màu)", right: (q) => { const c = docChuKi(q.svg, "chu kì tim"), nhi = c["Tâm nhĩ"], that = c["Tâm thất"], T0 = Math.round((nhi[1][0] - nhi[0][0]) * 100) / 100, [v] = so(q.q, "đẩy đi # mL máu"); assert.ok(gan(that[1][0] - that[0][0], T0, 0.01) && that.every((t, i) => gan(t[0], nhi[i][1], 0.05) && gan(t[1] - t[0], 0.3, 0.05)) && nhi.every((t) => gan(t[1] - t[0], 0.1, 0.05)), "tâm thất co ngay sau tâm nhĩ; co 0,1 giây và 0,3 giây như sách");
     coX(q, "60 : " + vn(T0) + " = " + vn(60 / T0)); return Math.round(60 / T0) * v / 1000; } },
   { id: "sh2", has: "van hai lá của ông Tám", right: (q) => { coX(q, VAN_GIUA["van hai lá"].join(" và ")); return luaChon(q, new RegExp("dội ngược lên " + VAN_GIUA["van hai lá"][0] + "$")); } },
   { id: "sh1", has: "Bụi bay vào mắt", right: (q) => tuBang(HANG_RAO, q.q) },
@@ -425,7 +425,7 @@ MON.forEach((m) => m.kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has
   assert.ok(tai(docDuong(doiNhan(hinh("hai loài cây A và B"), "Cây A", "Cây B"), "thử", ["Cây A", "Cây B"])["Cây A"], 5) < 0);
   assert.equal(docBang(doiNhan(hinh("nồng độ ba ion"), "K⁺", "NO₃⁻"), "thử")[1][0], "NO₃⁻"); assert.deepEqual(docHaiPha(doiNhan(hinh("quang hợp trong lục lạp"), "(1)", "(2)"), "thử")["(1)"], ["Pha sáng", "ngoài"]);
   assert.equal(docMang(doiNhan(hinh("phiến mang của cá xương"), "100%", "90%"), "thử")["Máu"].so[0], 100); assert.ok(docVong(doiNhan(hinh("hai động vật X và Y"), "X", "Y"), "thử").X.includes("Tim→Phổi"));
-  assert.throws(() => docChuKi(doi(hinh("phần tô đậm"), ">1,2<", ">1,4<"), "thử"), /cách đều/); assert.equal(docBang(doiNhan(hinh("P, Q, R trong bảng bên"), "95", "25"), "thử")[1][1], "95");
+  assert.throws(() => docChuKi(doi(hinh("phần tô màu"), ">1,2<", ">1,4<"), "thử"), /cách đều/); assert.equal(docBang(doiNhan(hinh("P, Q, R trong bảng bên"), "95", "25"), "thử")[1][1], "95");
   const kt = docDuong(doiNhan(hinh("tiêm kháng nguyên M"), "X", "Y"), "thử", ["X", "Y"], true), cao = (D) => Math.max(...D.map((p) => p[1])); assert.ok(cao(kt.X) < cao(kt.Y));
   assert.throws(() => docDuong(doi(hinh("75 g glucose"), ">120<", ">100<"), "thử", ["Người A", "Người B"]), /cách đều/);
   assert.equal(docBang(doi(hinh("lượng cầu về cam"), ">12<", ">13<"), "thử")[2][0], "13"); assert.throws(() => docCungCau(doiNhan(hinh("gạo nếp ở một chợ"), "Cung", "Cầu"), "thử"), /đi lên/);
@@ -478,7 +478,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     // công thức viết bằng chữ số dưới dòng (CO₂, C₄), điện tích ở trên (K⁺, NO₃⁻)
     assert.ok(!/(?<![\p{L}\d])(?:CO|H|O|C|NO|NH|N)[2346](?!\d)|Na\+|K\+|H\+|Mg2|Fe2|Ca2/u.test(s), at + ": công thức cần chữ số dưới dòng, điện tích ở trên: " + s);
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 5, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 10, at + ": đơn vị ngắn"); // “triệu đồng”, “nghìn đồng”: ghi đủ (L73)
 }));
 // Sinh học: thuật ngữ như sách in năm 2026 (glucose, enzyme, hormone, vaccine, magnesium…; không dùng cách viết cũ; “kali”, “lân”, “đạm” chỉ ở tên phân bón)
 SH.kho.forEach((q) => chu(q).forEach((s) => assert.ok(!/(?<![\p{L}])(?:ADN|ARN|axit|a-xít|enzim|en-zim|glucôzơ|glucozơ|glicôgen|glicogen|prôtêin|prô-tê-in|hêmôglôbin|hoocmôn|hoocmon|hoóc môn|vắc-xin|vắc xin|vacxin|nơron|nơ-ron|xináp|ôxi|ôxy|oxi|cacbonic|cacbon|hiđrô|nitơ|magiê|magie|canxi|(?<!phân )kali|photpho|phốt pho|lizôzim|lizozim|amilaza|lipaza|nitrat|nitrit|urê|carôten|caroten|xantôphin|khí khẩu|lục diệp|máu đen|hồng huyết cầu|bạch huyết cầu|bệnh tiểu đường|tháo đường type|NADP)(?![\p{L}\d⁺])/iu.test(s), ten.get(q) + ": thuật ngữ khác sách: " + s)));
@@ -626,6 +626,7 @@ const ngoai = (b) => !MON.some((m) => m.DE.includes(b.id) || m.pool === b);
    chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án; bỏ chuỗi có ở từ hai lựa chọn sai của câu đó và chuỗi chung của môn
    CUM_CHUNG); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm của câu kia (chỉ có ở lựa chọn sai của câu kia thì không tính, Rút ra
    N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
+// unit ghi đủ “triệu đồng” (L73), chữ của câu kia bắt được “triệu”: coi là cùng đơn vị
 const DON_VI = "(?:lần|mg|g|kcal|mL|L|mm/s|cm/s|cốc|người|triệu|nghìn|đồng|tháng|%)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+(" + NUM + ")(?![\\d,⁰¹²³⁴⁵⁶⁷⁸⁹])(?!\\s*[·+−:×/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
@@ -645,7 +646,7 @@ const doLo = (qs, M, tenCau, chap = () => true) => {
       if (!cungLuc(p, q)) return;
       const at = `${tenCau(p)} → ${tenCau(q)}: `, ngoaiSai = [p.q, p.x].concat(p.type === "mc" ? [p.o[0]] : p.o || [], (p.rubric || []).map((c) => c.c), p.unit || []);
       const T = " " + ngoaiSai.map((s) => tuCua(s).join(" ")).join(" | ") + " ";
-      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
+      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u || d.u.startsWith(yy.u + " ")))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
       C.filter((c) => T.includes(" " + c + " ")).forEach((c) => chuLo.push(at + c));
     });
   });
