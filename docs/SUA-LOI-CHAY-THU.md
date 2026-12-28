@@ -687,10 +687,10 @@ Ngày 23/12/2026 chủ app giao PO rà các lời giao việc, xem kĩ các phi�
 - d) Bước UX30 của tests/e2e.js: mở link có `?cach=on-luyen` rồi `reload()` ngay; app có lúc đã bỏ `?cach=` khỏi địa chỉ nên trang tải lại chỉ có màn mở đề (PR #513).
 
 **Ghi nhận khác của các phiên, chưa lập mã** (PO gom từ mô tả Pull Request, xét ở lượt sau; viền focus bị khung cắt của PR #513 đã ghi ở mục 5 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)):
-- PR #511: tuần con chưa làm bài nào mà sắp thi, báo cáo có hai câu khuyên hai việc khác nhau (“Tuần sau bắt đầu nhẹ nhàng: …” và “Sắp thi: …”).
-- PR #507: Tiếng Anh 4 cuối kì I mỗi Unit chỉ 6–8 câu nên Hôm nay luôn gợi ý môn khác trước; ở 360px, link “Ôn chủ đề: … →” có tên dài thì mũi tên rơi xuống một dòng riêng.
-- PR #505: khối tự chấm không có nút về bài trước, bỏ qua một bài là không chấm lại được; file lịch điện thoại (`.ics`) ghi mọi môn của kì, cả khi con lớp 10–12 đã chọn môn.
-- PR #473: câu bị báo trước Phiên 9ad hiện mã đề thô “tincn4-ck1-de1”; kho Tin học, Công nghệ 4 cuối kì I có 7 cặp câu lộ đáp án (`LO_CHU_CU` của tests/tin-congnghe4-ck1.js).
+- PR #511: tuần con chưa làm bài nào mà sắp thi, báo cáo có hai câu khuyên hai việc khác nhau (“Tuần sau bắt đầu nhẹ nhàng: …” và “Sắp thi: …”). (28/12/2026: X108, Phiên UX31)
+- PR #507: Tiếng Anh 4 cuối kì I mỗi Unit chỉ 6–8 câu nên Hôm nay luôn gợi ý môn khác trước; ở 360px, link “Ôn chủ đề: … →” có tên dài thì mũi tên rơi xuống một dòng riêng. (28/12/2026: số câu đã đủ từ Phiên BS4-5-hk1-*; mũi tên ở X112, Phiên UX31)
+- PR #505: khối tự chấm không có nút về bài trước, bỏ qua một bài là không chấm lại được; file lịch điện thoại (`.ics`) ghi mọi môn của kì, cả khi con lớp 10–12 đã chọn môn. (28/12/2026: X111, X109, Phiên UX31)
+- PR #473: câu bị báo trước Phiên 9ad hiện mã đề thô “tincn4-ck1-de1”; kho Tin học, Công nghệ 4 cuối kì I có 7 cặp câu lộ đáp án (`LO_CHU_CU` của tests/tin-congnghe4-ck1.js). (28/12/2026: cặp câu ở Phiên RS4-4)
 
 ### Nhóm AD · Lượt PO tự chạy ngày 24/12 đọc Pull Request #515–#524 (Phiên 9ai, 9aj)
 
@@ -724,6 +724,48 @@ Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đ
 - Nguyên nhân: `js/config.js` có hai ô liên hệ. `signupUrl` (thẻ “Chưa có tài khoản?”) đã có link Telegram. `contactUrl` (hai dòng trên và nút “Chép để gửi” câu bị báo) còn trống. Thẻ “Chưa có tài khoản?” thiếu link thì lấy `contactUrl`, chiều ngược lại thì không.
 - Vì sao chủ app chưa tự điền được: điền vào thì `tests/e2e.js` báo lỗi, vì bước R1 đòi `js/config.js` thật không có `contactUrl`.
 - PO chọn: Phiên 9ai điền đúng link Telegram đã công khai ở `signupUrl` và sửa kiểm thử. Chủ app không phải điền; muốn dùng Zalo hay số điện thoại thì nhắn PO trước khi Merge.
+
+### Nhóm AF · Lượt PD ngày 28/12 gom lỗi chưa có mã từ Pull Request #505–#576 (Phiên 9al, 9am, UX31)
+
+Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31.
+
+**L73. Gõ đủ “1,3 triệu đồng” thì bị chấm sai. Vừa.**
+- Hiện tượng: 23 câu trả lời bằng số có đơn vị chỉ ghi “nghìn”, “triệu”, “tỉ”, còn đề hỏi “bao nhiêu triệu đồng?”, “bao nhiêu nghìn người?”. Gõ “1,3” hay “1,3 triệu” thì đúng, gõ “1,3 triệu đồng” thì sai (thử bằng `Quiz.score`). Đơn vị in cạnh ô nhập nên ít gặp, nhưng con làm đúng mà mất điểm. 14 câu ở kho cuối kì I đang thi.
+- Các câu (`#` là số câu; kho `-ngau-nhien` đếm trong câu riêng): `toan6-gk1-ngau-nhien` 40; `lsdl5-ck1-de2` 11; `lsdl5-ck1-ngau-nhien` 32; `toan7-ck1-ngau-nhien` 73, 81; `lsdl7-ck1-ngau-nhien` 38; `toan8-ck1-ngau-nhien` 86; `ktpl10-ck1-de1` 11, 20; `ktpl10-ck1-de2` 20; `ktpl10-ck1-ngau-nhien` 9; `ktpl10-gk1-de1` 15; `ktpl10-gk1-de2` 8, 16, 24; `ktpl11-ck1-de1` 25; `ktpl11-ck1-de2` 3, 12; `diali11-gk2-de1` 12; `diali11-ck2-de1` 8; `diali11-ck2-de2` 3; `tin11-gk2-de2` 19; `tin11-ck1-de1` 5. PR #540 đếm 18 câu.
+
+**L74. Ở giao diện tối, “hình tô đậm” đọc ngược. Vừa.**
+- Sáu câu phả hệ Sinh học 12 ghi người mắc bệnh là “hình tô đậm”, “tô màu đậm”. Hình tô bằng màu chữ (`ink`), giao diện tối thì thành trắng, còn người không bệnh lại tối: con dễ hiểu ngược và làm sai cả câu. `sinhhoc12-ck1-de1` 21; `sinhhoc12-tn-de1` 20, `-de3` 19, `-de4` 20, `-de5` 20, `-de7` 20 (PR #542). Cùng cách nói: `vatli11-ck1-de2` 20 (“mỗi vạch tô đậm là một vân sáng”), `khtn9-ck2-de1` 20 (chấm tròn tô đậm).
+
+![L74: phả hệ ở giao diện sáng, tối; L75: đường ranh cắt số](hinh-ux-4x/l74-l75.jpg)
+
+**L75. Đường ranh cắt ngang số trong phần mỏng của biểu đồ. Vừa.**
+- PD đo hộp chữ thật của số trên cả 1 720 hình: tám biểu đồ có số bị đường ranh giữa hai phần cắt qua. Khó đọc nhất: `diali12-tn-de8` 17 (6, 4, 4, 4 nằm trong dải chỉ cao bằng nửa chữ), `diali11-ck2-de1` 18 (5,6), `diali12-gk2-de1` 25 (6). Cắt mép số: `diali12-gk2-de1` 17 (6%), `diali12-tn-de1` 17 (10%), `diali12-tn-de8` 20 (6%, 7%), `diali12-ck2-de2` 15 (7%), `diali10-ck2-de1` 23 (10%). PR #545 thấy ba hình.
+
+**L76. Năm câu lệch sách hay lệch cách viết, phạm vi thi chưa ghi bài. Vừa.**
+- `lsdl4-ck1-de1` 13: lời giải ghi đê sông Hồng “dài hơn 4 000 km”; sách in “hơn 1 000 km” (Lịch sử và Địa lí 4, tr. 45; chữ OCR đọc nhầm, PR #572). Ghi chú lớp 4 ở mục 3.4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) sai theo.
+- `lsdl4-ck1-de1` 2: lời giải “trước hết cần đọc bảng chú giải”; sách bắt đầu bằng đọc tên bản đồ (tr. 8).
+- `lsdl5-ck1-de2` 10: lời giải “giữa năm 2023 đạt 100 triệu người”; sách ghi giữa tháng 4 – 2023.
+- `diali12-ck1-de1` 3: “đai ôn đới … chỉ có ở dãy núi nào?”, lựa chọn sai “Trường Sơn Bắc” có đỉnh cao 2 711 m (Pu Xai Lai Leng), trên mốc 2 600 m của chính câu hỏi.
+- `van12-ck1-de2` 23 viết “Hi Lạp”, 44 câu khác viết “Hy Lạp”.
+- Phạm vi của `ck1-l4`, `ck1-l6` còn ghi “Toàn bộ chương trình học kì I.” trong khi mọi kì khác ghi rõ bài từng môn.
+- Chú thích đầu `data/banks/index.js` còn câu “Khối 9 chưa bật”.
+
+**L77. Công cụ làm đề còn báo thiếu; hai script chập chờn. Nhẹ (không ảnh hưởng người dùng).**
+- a) `tests/soat-nhap.js` không báo trước ba chỗ mà script môn sẽ báo: câu ví dụ, đáp án Ngữ văn dùng lại của kho khác (PR #543); chuỗi 6 từ trùng đề bài Toán 10, 11 (PR #546). Ngược lại, báo thừa cụm mà `tests/toan9-vao10.js` bỏ qua, vì script đó đặt tên hằng là `CUM_CHUNG` (PR #575).
+- b) Phép so “gần trùng” viết `df[c] < …` ở 49 script: cặp từ chỉ có trong lựa chọn cho `undefined`, nên bị bỏ qua (PR #548 thấy ở 21 script lớp 12); các script khác viết `(df[c] || 0)`. Sửa thử thì lộ `tin12-ck2-de2` 5 gần trùng `tin12-gk2-de2` 9, 10 (cùng về màu HSL).
+- c) `tests/lsdl-gdcd6-gk2.js` (khoảng 1 trong 550 lượt), `tests/lsdl-gdcd6-ck2.js` (1 trong 360) báo lỗi dù đề đúng: script đòi lần rút nào của học sinh đã làm hết một đề cũng có câu của đề kia, mà kho nay nhiều câu riêng (PR #561, #567).
+- d) Bước “figures: no overlapping labels (L48)” của `tests/e2e.js` chưa đo đường ranh cắt số (L75).
+
+**L78. Muốn chạy thử một bước của `tests/e2e.js` thì phải chạy cả script, 20–25 phút. Nhẹ (không ảnh hưởng người dùng).**
+- Phiên UX30, UI3b, K6 phải tự tách bước ra file tạm. Phần dựng dữ liệu (tới bước 360px) chỉ mất khoảng một phút rưỡi; 55 trong 61 bước sau đó tự mở trang riêng từ `state`; sáu bước còn lại (UX30, UI3b, L66, L68, K6, “admin page in local mode”) dùng trang hay hàm của bước khác.
+
+**L79. Máy, tài khoản có lịch từ trước giữ phạm vi thi cũ. Vừa.**
+- `Store._mergeSeedEvents` chỉ chép kì mới, thêm khối, đổi ngày theo `SEED_DATE_FIXES`; chữ `scope` sửa trong lịch mặc định không tới máy đã có dữ liệu. PD so ba bản cũ của `data/calendar-2026-2027.js` với bản nay: tài khoản tạo trước 10/11/2026 có 16 kì chưa thi mang phạm vi cũ (“Toàn bộ chương trình học kì I.”, “Nửa đầu học kì II.”), trước 1/12 có 13 kì.
+
+**L80. Đáp án số âm in dấu gạch nối. Nhẹ.**
+- 76 câu có đáp án là số âm: dòng “Đáp án” in “-2,5 m/s²”, đề bài và lời giải viết “−2,5” (`Quiz.fmtN`; PR #529, #539). Không sai cách chấm. Cùng chỗ đó, chuỗi dài không có khoảng trắng (từ khoảng 30 kí tự) làm màn 360px cuộn ngang; đề có sẵn chưa câu nào bị, đề tự soạn thì có thể (PR #548).
+
+Đã xét, không lập mã: câu bị báo trước Phiên 9ad hiện mã đề thô “tincn4-ck1-de1” (PR #473; chỉ còn ở câu báo cũ); chữ trong hình 12,7px ở máy 360px (PR #571; chấp nhận, mục 6 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md)); các cặp câu lộ đáp án, đáp án dài hơn hẳn của kho lớp 4, 5, 6 (`LO_CHU_CU`, `DAI_CU` trong script môn, PR #473, #557, #569): Phiên rà soát đợt 2 (RS4-*, RS5-*, RS6-*).
 
 ---
 
@@ -1742,6 +1784,23 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạ
 
 **Kiểm tra mới.** `tests/kiem-tra-de.js`: trong một hình, các màu của ô chú giải và của hình quạt cùng tâm khác nhau từng đôi ΔE từ 18 (mắt thường), từ 14 (giả lập mù màu đỏ, mù màu lục), ở cả hai giao diện; cách đo ở mục 5 của [tests/README.md](../tests/README.md). Bước L48 của `tests/e2e.js`: thêm chữ bị khung tô vẽ sau che, cột cùng chân đè nhau; cách đo ở mục 4.26 của file đó. Hai phép đo này chạy trên dữ liệu cũ báo đúng hai hình của L71.
 
+### Phiên 9al
+
+Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu, nên lượt tự chạy tự gộp được. Đứng đầu hàng đợi vì 14 câu của L73 thuộc kì đang thi.
+
+- **L73:** ghi đủ đơn vị theo câu hỏi (“triệu đồng”, “nghìn người”, “tỉ người”, “nghìn lượt xem”). `Quiz.key` không đổi theo đơn vị, nên lịch sử câu của con giữ nguyên. `tests/kiem-tra-de.js` báo lỗi khi `unit` chỉ là “trăm”, “nghìn”, “vạn”, “triệu”, “tỉ”.
+- **L74:** đổi chữ: “hình tô kín: người mắc bệnh”, “người mắc bệnh là hình tô kín, người không mắc bệnh là hình để trống”. Không đổi hình. `kiem-tra-de.js` báo khi câu có hình tô `ink` mà chữ ghi “tô đậm”, “màu đậm”, “tô đen”.
+- **L75:** số nằm trọn trong phần của nó; phần quá mỏng thì đưa số ra ngoài hình, có vạch nối, hoặc vẽ biểu đồ cao hơn. Giữ số liệu, màu, chú giải. Phép đo của PD: hộp chữ số (cao 0,72 cỡ chữ) giao với cạnh của `polygon`, `path` có tô; thêm vào bước L48 của `tests/e2e.js`, chạy trên dữ liệu cũ phải ra đúng tám hình.
+- **L76:** sửa năm câu theo sách, mở trang sách trong OnUp-Book để chắc (`diali12-ck1-de1` 3: đổi lựa chọn sai thành dãy núi thấp hơn 2 600 m, ví dụ Tam Đảo, và kiểm tra ba lựa chọn còn lại); sửa ghi chú ở mục 3.4. `scope` của `ck1-l4`, `ck1-l6` ghi bài từng môn như `ck1-l5`, `ck1-l7`, lấy từ lời dặn của các đề cùng kì. Bỏ câu cũ ở đầu `index.js`.
+
+### Phiên 9am
+
+Chỉ sửa `tests/`, tài liệu (và câu gần trùng lộ ra ở ý b), nên lượt tự chạy tự gộp được.
+
+- **L77:** a) `soat-nhap.js` đọc thêm hai bước đó ngay trong script môn, như cách Phiên 9aj đọc bước “trùng nguyên dòng”; nhận cả `TU_CHUNG`, `CUM_CHUNG`. b) Sửa cả 49 script thành `(df[c] || 0)`; cặp mới bị báo thì xem tay: trùng ý thật thì viết lại câu mới hơn, không thì thêm vào danh sách đã xem kèm lí do. c) Đổi điều kiện của hai script: trong 60 lần rút phải có ít nhất một lần có câu của đề kia. d) Ở Phiên 9al.
+- **L78:** biến môi trường `BUOC="UX30"`: chạy phần dựng dữ liệu rồi chỉ chạy các bước có tên khớp; bước nào cần bước trước thì ghi ở một bảng đầu file và tự chạy kèm. Không có `BUOC` thì chạy như cũ. In dòng cuối “E2E MOT PHAN OK”, khác “E2E OK”, để không ai nhầm là đã chạy đủ. `cloud-e2e.js` làm tương tự nếu tách được.
+- **Công cụ cho các phiên rà soát đợt 2:** `tests/cau-chua-ra.js <khối> [kì] [môn]` liệt kê câu chưa qua phiên rà nào: so `Quiz.key` với dữ liệu ở commit Merge phiên rà của khối (RS9 `3da8442`, RS12 `8161d8a`, RS5 `0c469cf`, RS7 `2f8c95b`, RS8 `449b845`, RS10 `0961e54`, RS11 `327df23`; lớp 4, 6 chưa có). Kho lấy về không đủ lịch sử thì `git fetch --depth 1 origin <mã đầy đủ>`. Ngày 28/12/2026 script thử của PD đếm 10 921 trên 24 497 câu.
+
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573). Phiên chờ làm: chưa có phiên nào. Lỗi mới thì QC ghi mã (tiếp theo L73) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573). Phiên chờ làm: 9al (L73–L76), 9am (L77, L78): lời giao việc ở đầu bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); L79, L80 ở Phiên UX31 cùng bảng. Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.

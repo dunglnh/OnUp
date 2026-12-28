@@ -122,7 +122,7 @@ Năm 2027 (tra ngày 24/12/2026): Thông tư 113/2026/TT-BGDĐT ngày 22/12/2026
 | 12 | 178 | 4 450 | 4 647 | đủ | 0 |
 | **Tổng** | **836** | **20 900** | **22 322** | **đủ** | **9** |
 
-Ngoài phiên làm đề còn (24/12/2026): 23 phiên bổ sung câu cho chủ đề ít câu của học kì I (BS*-hk1-*: ba phiên của môn thi vào 10, tốt nghiệp, hai mươi phiên của khối 4–9), 11 phiên đề theo đề chung của Sở (K6, năm phiên N*-dc1-*, năm phiên N*-dc2-*; chưa tính vào bảng trên), Lịch 2027–2028, gộp bài ôn dạng trang vào ngân hàng và 6 phiên chuẩn bị dùng thử và bán (G0a, G0b, B1, B2, B4, G1; mục 5). Cộng lại khoảng 55 phiên. Số này chưa tính phiên giao diện, phiên sửa lỗi và phiên rà đề theo sách chỉnh sửa (mục 4, đoạn “Sách”). Thứ tự, mốc và nhịp ở mục 4.
+Ngoài phiên làm đề còn (24/12/2026): 23 phiên bổ sung câu cho chủ đề ít câu của học kì I (BS*-hk1-*: ba phiên của môn thi vào 10, tốt nghiệp, hai mươi phiên của khối 4–9), 11 phiên đề theo đề chung của Sở (K6, năm phiên N*-dc1-*, năm phiên N*-dc2-*; chưa tính vào bảng trên), Lịch 2027–2028, gộp bài ôn dạng trang vào ngân hàng và 6 phiên chuẩn bị dùng thử và bán (G0a, G0b, B1, B2, B4, G1; mục 5). Cộng lại khoảng 55 phiên. Số này chưa tính phiên giao diện, phiên sửa lỗi và phiên rà đề theo sách chỉnh sửa (mục 4, đoạn “Sách”). Thứ tự, mốc và nhịp ở mục 4. Ngày 28/12/2026: các phiên BS*-hk1-*, K6, hai phiên N9-dc1-* đã xong; thêm 28 phiên rà soát đợt 2, 9al, 9am, UX31, UX32, K8, BS12-tn (hàng đợi ở mục 7), UX33 (chờ chủ app chọn): còn khoảng 50 phiên.
 
 ---
 
@@ -717,10 +717,11 @@ Nguyên tắc:
 | Bổ sung · Đề thi thử thêm · Đã xong | N12-tn-van-d (Ngữ văn tốt nghiệp, Đề 6–7), ba phiên N9-vao10-ta (Tiếng Anh vào 10, Đề 1–6); chủ app yêu cầu làm sớm ngày 24/12/2026 | 4 | 4 | | xong 26/12/2026 (hạn 30/4/2027) |
 | Bổ sung · Chủ đề học kì I ít câu | 23 phiên BS*-hk1-*: Toán 9, Ngữ văn 9, lớp 12 (3 phiên, 143 câu, PO chốt 16/12/2026); khối 4–9 (20 phiên, 1 239 câu, chủ app đồng ý viết luôn ngày 24/12/2026) | 23 | 0 | | 28/2/2027 |
 | Bổ sung · Đề theo đề chung của Sở | K6 và năm phiên N*-dc1-* (cuối kì I năm 2026 của Hà Nội, TP.HCM; lớp 5, 9, 12), năm phiên N*-dc2-* (cuối năm, cùng khung) (thêm vào kế hoạch ngày 22/12/2026) | 11 | 3 | | 28/2/2027 (cuối kì I); 6/4/2027 (cuối năm) |
+| Bổ sung · Rà soát đợt 2 | 28 phiên RS*: đọc tay 10 871 câu chưa qua phiên rà nào (lớp 4, 6; kho giữa kì I, cuối kì I làm sau phiên rà của khối; câu các phiên BS*, đề thi thử vào 10 Tiếng Anh) (thêm vào kế hoạch ngày 28/12/2026, kéo từ giai đoạn 9 lên) | 28 | 0 | | 28/2/2027 |
 | Dự phòng | sửa lỗi các phiên rà soát tìm ra; ngày chậm, nghỉ Tết (Tết Nguyên đán khoảng 6/2/2027) | | | | 28/2/2027: đủ đề lớp 4–12, rà xong (mốc chủ app) |
 | 8a · Chuẩn bị dùng thử | G0a, G0b, B1 (mục 5) | 3 | 0 | 276 | 28/2/2027; mở dùng thử đầu tháng 3/2027 |
 | 8b · Chuẩn bị bán | B2, B4, G1 (mục 5), trong thời gian dùng thử | 3 | 0 | | 31/5/2027; mở bán tháng 6/2027 |
-| 9 · Năm học mới | rà đề trong hè 2027: theo sách chỉnh sửa nếu Bộ có danh mục (đoạn “Sách” bên dưới) và các kho học kì I làm sau phiên rà soát; Lịch 2027–2028 (khi Bộ, Sở công bố khung năm học); gộp bài ôn dạng trang vào ngân hàng | khoảng 15 và 2 | 0 | | 31/8/2027 |
+| 9 · Năm học mới | rà đề trong hè 2027: theo sách chỉnh sửa nếu Bộ có danh mục (đoạn “Sách” bên dưới); ngày thi chính thức của năm học 2027–2028 (khi Bộ, Sở công bố; lịch dự kiến ở Phiên UX33); gộp bài ôn dạng trang vào ngân hàng | khoảng 15 và 2 | 0 | | 31/8/2027 |
 
 **Nhịp đo được** (Pull Request đã gộp, giờ Việt Nam; “phiên làm đề” gồm cả dò sách DS, bổ sung BS, rà soát RS): 19–25/10/2026 xong 55 phiên (29 phiên dò sách nhỏ); 26/10–1/11: 47 (khoảng 6 phiên mỗi ngày, cả phiên chủ app mở tay chạy song song với lượt tự chạy); 2–8/11: 36; 9–15/11: 14; 16–22/11: 12; 23–29/11: 18; 30/11–6/12: 18; 7–9/12: 5. Từ giữa tháng 11 gần như chỉ còn lượt tự chạy làm đề (một lượt mở phiên mới khi phiên trước đã Merge; lượt nghỉ khi Pull Request của phiên mở tay còn mở), phiên lớp 7, 8, 12 lại dài hơn phiên lớp 4, 6, nên nhịp còn khoảng 2–2,5 phiên mỗi ngày. Có lúc lượt tự chạy dừng hẳn: 6/12 11:05 đến 8/12 khoảng 14:00, 51 giờ không phiên nào chạy. Mỗi ngày còn vài Pull Request tài liệu, sửa lỗi, giao diện, kiểm thử thiết kế. Theo nhịp này, tính từ 9/12/2026: giai đoạn 6 còn 32 phiên, xong khoảng 22–25/12/2026, trước mốc 31/12; giai đoạn 7 (58 phiên) xong khoảng 20–25/1/2027, sát mốc kiểm tra 20/1/2027 nhưng còn dự phòng đến mốc của chủ app (28/2/2027). Mốc ở bảng tính với 3 phiên mỗi ngày; PO giữ nguyên mốc, báo chủ app khi chậm hơn mốc kiểm tra quá một tuần (đoạn dưới). Nhịp phụ thuộc giới hạn lượt dùng Claude (giới hạn tuần làm mới thứ Sáu), lượt tự chạy có chạy đều không, và thời gian chủ app Merge Pull Request của phiên mở tay.
 
@@ -925,10 +926,12 @@ N0a, N0b, K1, K2, K3 đã xong (PR #32, #34, #36, #37, #46); lời giao việc c
 
 Sau K3, đơn vị làm việc là **ngân hàng câu của một môn trong một kì** (khoảng 100 câu, có ma trận), kèm 1–2 đề cố định chọn từ ngân hàng đó: viết thành một mục `pool` trong `data/banks/index.js` (câu riêng trong file, đề cố định trong `from`; mục 3.1). Một phiên làm 1 môn lớn (Toán, Ngữ văn, Tiếng Việt, Tiếng Anh) hoặc 2 môn nhỏ; môn nhỏ chỉ thêm 1 đề 25 câu thì một phiên làm được 4 môn (như N6).
 
-**Hàng đợi: mở phiên từ trên xuống** (xếp theo độ gấp; mốc sửa ngày 25/10/2026 theo nhịp đo được, mục 4). Mỗi phiên một cuộc trò chuyện mới, dán nguyên khối lời giao việc của phiên đó; các khối ở bên dưới, cùng thứ tự với bảng. Merge xong phiên trên rồi mới mở phiên dưới, vì các phiên cùng sửa lịch, danh mục đề và vài bước của `tests/e2e.js`. Phiên xong tự xóa dòng của mình ở bảng này và khối lời giao việc của mình (Quy định chung). Hạn là mốc kiểm tra theo nhịp ở mục 4 (mốc của giai đoạn; hạn theo kì thi sớm hơn thì lấy hạn đó); bảng xếp theo Hạn, cùng Hạn thì theo thứ tự phải làm: đề thi thử vào 10 trước RS9, vì RS9 rà mọi đề lớp 9 còn thi trong năm học rồi mới bật khối 9; đề giữa kì I lớp 9 (kì đã thi, dùng cho năm học 2027–2028) sau RS9. Từ 24/12/2026: phiên lượt tự chạy tự gộp được đứng trước phiên sửa `js/` phải chờ chủ app Merge (còn K7), dù Hạn muộn hơn, để lượt tự chạy không phải dừng chờ. “Muộn nhất” là hạn theo kì thi (xong trước kì thi ít nhất 3 tuần). Tiêu đề các nhóm lời giao việc bên dưới ghi cùng Hạn với bảng; nhóm đã xong ghi “đã xong <ngày>” và chỉ còn đoạn chung các phiên sau dùng. “Kho” là số câu mục tiêu theo mục 2 (25 câu mỗi đề): đề cố định + câu riêng của đề ngẫu nhiên. Phiên sửa lỗi gấp ở mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) chen lên trước khi QC ghi.
+**Hàng đợi: mở phiên từ trên xuống** (xếp theo độ gấp; mốc sửa ngày 25/10/2026 theo nhịp đo được, mục 4). Mỗi phiên một cuộc trò chuyện mới, dán nguyên khối lời giao việc của phiên đó; các khối ở bên dưới, cùng thứ tự với bảng. Merge xong phiên trên rồi mới mở phiên dưới, vì các phiên cùng sửa lịch, danh mục đề và vài bước của `tests/e2e.js`. Phiên xong tự xóa dòng của mình ở bảng này và khối lời giao việc của mình (Quy định chung). Hạn là mốc kiểm tra theo nhịp ở mục 4 (mốc của giai đoạn; hạn theo kì thi sớm hơn thì lấy hạn đó); bảng xếp theo Hạn, cùng Hạn thì theo thứ tự phải làm: đề thi thử vào 10 trước RS9, vì RS9 rà mọi đề lớp 9 còn thi trong năm học rồi mới bật khối 9; đề giữa kì I lớp 9 (kì đã thi, dùng cho năm học 2027–2028) sau RS9. Từ 24/12/2026: phiên lượt tự chạy tự gộp được đứng trước phiên phải chờ chủ app Merge (phiên sửa `js/`: UX32, UX31, K8, K7; phiên rà soát đợt 2: RS*), dù Hạn muộn hơn, để lượt tự chạy không phải dừng chờ. “Muộn nhất” là hạn theo kì thi (xong trước kì thi ít nhất 3 tuần). Tiêu đề các nhóm lời giao việc bên dưới ghi cùng Hạn với bảng; nhóm đã xong ghi “đã xong <ngày>” và chỉ còn đoạn chung các phiên sau dùng. “Kho” là số câu mục tiêu theo mục 2 (25 câu mỗi đề): đề cố định + câu riêng của đề ngẫu nhiên. Phiên sửa lỗi gấp ở mục 3 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md) chen lên trước khi QC ghi.
 
 | Phiên | Hạn | Nội dung | Kho | Mã mới | Kiểm thử phải sửa |
 |---|---|---|---|---|---|
+| 9al | 2/1/2027 (đứng đầu: 14 câu thuộc kì đang thi) | Sửa lỗi nội dung L73–L76: đơn vị cụt ở 23 câu trả lời bằng số, “hình tô đậm” đọc ngược ở giao diện tối, số bị đường ranh cắt ở tám biểu đồ, năm câu lệch sách, phạm vi cuối kì I lớp 4, 6 | sửa khoảng 45 câu | không | `tests/kiem-tra-de.js` (hai kiểm tra mới), bước L48 của `tests/e2e.js` |
+| 9am | 5/1/2027 (trước các phiên rà soát đợt 2) | Công cụ kiểm thử L77, L78: `soat-nhap.js` báo đủ, 49 script so gần trùng, hai script chập chờn, chạy riêng một bước của `tests/e2e.js`; liệt kê câu chưa rà | — | `tests/cau-chua-ra.js` | `tests/thu-cong-cu.js`, `tests/e2e.js` |
 | N12-dc1-toan | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Toán 12 cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM (12 + 4 + 6 câu, 90 phút) | 2 đề (44 câu) | `toan12-ck1-hn2026`, `toan12-ck1-hcm2026`; `tests/theoso-toan12-ck1.js` | không |
 | N12-dc1-van | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Ngữ văn 12 cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM (tự luận, 90 phút) | 2 đề (khoảng 13 câu) | `van12-ck1-hn2026`, `van12-ck1-hcm2026`; `tests/theoso-van12-ck1.js` | không |
 | N5-dc1-toan-tv | 28/2/2027 (sau khi Merge K6; kì đã thi, đề dùng cho năm học 2027–2028) | Toán 5 (40, 35 phút), Tiếng Việt 5 (60, 70 phút) cuối kì I theo đề chung năm 2026 của Hà Nội, TP.HCM | 4 đề (khoảng 50 câu) | `toan5-ck1-hn2026`, `-hcm2026`, `tv5-ck1-hn2026`, `-hcm2026`; `tests/theoso-toan-tv5-ck1.js` | không |
@@ -937,7 +940,39 @@ Sau K3, đơn vị làm việc là **ngân hàng câu của một môn trong m�
 | N12-dc2-toan | 6/4/2027 (sau khi Merge K6) | Toán 12 cuối năm theo khung đề chung của Hà Nội, TP.HCM (12 + 4 + 6 câu, 90 phút) | 2 đề (44 câu) | `toan12-ck2-hn2026`, `toan12-ck2-hcm2026`; `tests/theoso-toan12-ck2.js` | không |
 | N12-dc2-van | 6/4/2027 (sau khi Merge K6) | Ngữ văn 12 cuối năm theo khung đề chung của Hà Nội, TP.HCM (tự luận, 90 phút) | 2 đề (12 câu) | `van12-ck2-hn2026`, `van12-ck2-hcm2026`; `tests/theoso-van12-ck2.js` | không |
 | N5-dc2-toan-tv | 6/4/2027 (sau khi Merge K6) | Toán 5 (40, 35 phút), Tiếng Việt 5 (60, 70 phút) cuối năm theo khung đề chung của Hà Nội, TP.HCM | 4 đề (khoảng 50 câu) | `toan5-ck2-hn2026`, `-hcm2026`, `tv5-ck2-hn2026`, `-hcm2026`; `tests/theoso-toan-tv5-ck2.js` | không |
+| UX32 | 31/1/2027 (sửa `js/` nên chủ app Merge) | Giao diện: kì đã qua có nhóm riêng ở tab Bài ôn, thay “Đề khác”, “Chủ đề khác” (X113) | — | không | bước mới ở `tests/e2e.js`; bước đọc chữ “Đề khác”, “Chủ đề khác” |
+| UX31 | 15/2/2027 (sau UX32; sửa `js/` nên chủ app Merge) | Giao diện: báo cáo tính đề theo đề của Sở, phạm vi thi theo môn, ô điền rộng theo chữ, trang chấm, nhãn câu của đề thi thử (X108–X112, X116, L79, L80) | — | không | bước mới ở `tests/e2e.js`; `store-test.mjs` |
+| K8 | 28/2/2027 (sau UX31; sửa `js/` nên chủ app Merge) | Kĩ thuật: chủ đề gộp, chủ đề nhắc lại lớp 10, 11 của kì thi tốt nghiệp lấy câu ở kho lớp 10, 11 (X114) | — | không | `tests/nap-de.js`, `kiem-tra-de.js`, bước mới ở `tests/e2e.js` |
+| BS12-tn | 28/2/2027 (sau khi Merge K8) | Câu cho nhóm chủ đề tốt nghiệp (Công nghệ, Tin học, Ngữ văn, Lịch sử 12), vào 10 (Ngữ văn 9) còn dưới 10 câu | khoảng 70 câu | mục `topicOnly`: `congnghe12-tn-them`, `tin12-tn-them`, `van12-tn-them`, `lichsu12-tn-them`, `van9-vao10-them` | script của môn |
 | K7 | 28/2/2027 (sau các phiên trên; sửa `js/` nên chủ app Merge; chủ app chọn 22/12/2026) | Kĩ thuật: nhập đề dán từ Word (A, B, C, D, đáp án, bảng đáp án, đúng/sai 4 ý, tự luận); câu chưa có đáp án thì chạm để chọn (X101) | — | không | `tests/nhap-word.js` (mới); bước mới ở `tests/e2e.js`; bước UX7 đọc chữ cũ |
+| RS6-1 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: Toán, Tin học, Công nghệ | 420 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS6-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: Ngữ văn, Tiếng Anh, GDCD | 427 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS6-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: KHTN, Lịch sử và Địa lí | 433 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS4-1 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 4 giữa kì II, cuối năm: Toán, Tiếng Việt | 460 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS4-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 4 cuối năm: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ, Tiếng Anh | 459 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS9-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 9 câu thêm sau RS9: Tiếng Anh vào 10, Toán, Ngữ văn | 364 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS9-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 9 câu thêm sau RS9: KHTN, Lịch sử và Địa lí, GDCD, Tin học, Công nghệ | 376 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS5-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 5 giữa kì I và câu thêm sau RS5: Toán, Tiếng Việt, Tiếng Anh | 398 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS5-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 5 câu thêm sau RS5: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ | 340 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS12-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 12 giữa kì I và câu thêm sau RS12: Toán, Ngữ văn, Tiếng Anh, Tin học, Công nghệ | 389 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS12-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 12 giữa kì I và câu thêm sau RS12: Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí, GDKT&PL | 316 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS6-4 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 học kì I: Toán, Tin học, Công nghệ | 512 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS6-5 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 học kì I: Ngữ văn, Tiếng Anh, GDCD | 427 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS6-6 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 học kì I: KHTN, Lịch sử và Địa lí | 413 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS4-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 4 học kì I: Toán, Tiếng Việt | 426 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS4-4 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 4 học kì I: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ, Tiếng Anh | 472 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS7-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 7 học kì I: Toán, KHTN, Tin học, Công nghệ | 368 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS7-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 7 học kì I: Ngữ văn, Tiếng Anh, Lịch sử và Địa lí, GDCD | 352 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS8-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 8 học kì I: Toán, KHTN, Tin học, Công nghệ | 379 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS8-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 8 học kì I: Ngữ văn, Tiếng Anh, Lịch sử và Địa lí, GDCD | 336 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS10-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 10 học kì I: Toán, Vật lí, Tin học | 409 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS10-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 10 học kì I: Ngữ văn, Tiếng Anh, GDKT&PL | 414 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS10-4 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 10 học kì I: Hoá học, Sinh học, Công nghệ | 344 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS10-5 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 10 học kì I: Lịch sử, Địa lí | 228 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS11-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 11 học kì I: Toán, Vật lí, Tin học | 404 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS11-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 11 học kì I: Ngữ văn, Tiếng Anh, GDKT&PL | 422 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS11-4 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 11 học kì I: Hoá học, Sinh học, Công nghệ | 355 câu, đọc tay hết | không | script của môn (câu sửa) |
+| RS11-5 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 11 học kì I: Lịch sử, Địa lí | 228 câu, đọc tay hết | không | script của môn (câu sửa) |
 
 **Quy định chung của các phiên N** (mỗi lời giao việc bên dưới trỏ về đây; sửa ở đây là áp dụng cho mọi phiên):
 > - Chỉ sửa data/banks/, data/calendar-2026-2027.js, script và kiểm thử trong tests/, tài liệu; không sửa js/, css/, modules/. Thấy lỗi ngoài phạm vi phiên thì ghi một dòng ở mục “Chỗ chủ app nên xem” của Pull Request, mở đầu bằng “Lỗi app:” hoặc “Lỗi kiểm thử:”, để PO tìm và lập mã lỗi.
@@ -1200,6 +1235,25 @@ Chung của các phiên BS học kì I (các khối dưới đây trỏ về đ�
 - **Sách chỉnh sửa năm 2027:** Bộ công bố danh mục trước khi phiên chạy thì xem cuốn của phiên có bị sửa không; bài bị sửa thì theo bản mới, ghi trong Pull Request (mục 4, đoạn “Sách”).
 - **Ghi trạng thái:** không có ô khối × kì nào đổi; sửa số phiên đã xong ở dòng “Chủ đề học kì I ít câu” của bảng “Việc khác” (mục 1 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md). Phiên cuối của nhóm sửa dòng “Ôn chủ đề” ở mục 1 của file này.
 
+### Trước 5/1/2027: sửa lỗi nội dung, công cụ kiểm thử (Phiên 9al, 9am)
+
+Lượt PD ngày 28/12/2026 viết: chủ app giao kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu, vì hàng đợi sắp hết. Lỗi L73–L78 ở nhóm AF, mục 1 của [SUA-LOI-CHAY-THU.md](SUA-LOI-CHAY-THU.md). 9al đứng đầu vì 14 câu bị chấm sai thuộc kì đang thi; 9am đứng ngay sau vì các phiên làm đề, rà soát sau đó dùng công cụ của nó. Cả hai lượt tự chạy tự gộp được.
+
+**Phiên 9al · Sửa câu lệch sách, đơn vị cụt, hình khó đọc (L73–L76)**
+> Đọc CLAUDE.md và docs/SUA-LOI-CHAY-THU.md: L73–L76 ở mục 1 (nhóm AF), “Phiên 9al” ở mục 2 (tìm bằng `grep -n`). Sửa đúng các câu ghi ở đó, theo cách sửa ở mục 2; chỉ sửa data/banks/, data/calendar-2026-2027.js, tests/, tài liệu.
+> - Tìm bằng code mọi câu cùng loại trên `main` hiện nay (đơn vị chỉ là “nghìn”, “triệu”, “tỉ”; hình tô `ink` mà chữ ghi “tô đậm”; số bị đường ranh cắt); có câu ngoài danh sách thì sửa luôn, ghi vào Pull Request.
+> - Giữ mã đề, số câu, ma trận, `lv`, dạng câu, chữ chủ đề, đáp án. Câu đổi lời giải, lựa chọn thì dò lộ lại với câu cùng chủ đề.
+> - Ảnh trước, sau của tám biểu đồ và một phả hệ (sáng, tối) ở docs/hinh-9al/.
+>
+> Xong khi: ba phép kiểm tra mới (đơn vị cụt, “tô đậm”, số bị cắt) chạy trên dữ liệu cũ báo đúng các câu đã kể, chạy trên dữ liệu mới không còn câu nào; “1,3 triệu đồng” được chấm đúng ở `ktpl10-ck1-de1` câu 11; hộp chi tiết của `ck1-l4`, `ck1-l6` ghi bài từng môn. Ghi cách sửa vào mục 2 của docs/SUA-LOI-CHAY-THU.md, xóa mã phiên ở câu “Phiên chờ làm” (mục 3). Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
+**Phiên 9am · Công cụ báo đủ, chạy riêng một bước, liệt kê câu chưa rà (L77, L78)**
+> Đọc CLAUDE.md và docs/SUA-LOI-CHAY-THU.md: L77, L78 ở mục 1 (nhóm AF), “Phiên 9am” ở mục 2; mục 1, 4 của tests/README.md. Làm đủ ba phần ở mục 2: sửa công cụ và script (L77 a, b, c), biến `BUOC` của tests/e2e.js (L78), tests/cau-chua-ra.js. Chỉ sửa tests/, tài liệu; câu gần trùng lộ ra ở ý b thì sửa trong data/banks/.
+> - Viết phép tự thử trước (`tests/thu-cong-cu.js`): câu cài vào kho trong bộ nhớ mà script môn báo thì `soat-nhap.js` cũng báo, và ngược lại.
+> - `BUOC`: chạy thử từng bước một, bước nào không chạy riêng được thì ghi vào bảng bước cần chạy kèm. In thời gian của mỗi bước.
+>
+> Xong khi: `node tests/thu-cong-cu.js` in CONG CU OK; `BUOC="UX30" node tests/e2e.js` xong dưới ba phút; mọi bước từ “new question types (K2)” trở đi chạy riêng được; không có `BUOC` thì in E2E OK như cũ; `node tests/cau-chua-ra.js 9 gk2 toan` in danh sách và số câu; hai script chập chờn chạy 200 lượt không lỗi; `node tests/chay-mon.js` không có script lỗi. Tả cách dùng ở mục 1, 4 của tests/README.md, một dòng ở “Chạy và kiểm tra” của CLAUDE.md. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
 ### Trước 28/2/2027: đề theo đề kiểm tra chung cuối kì I năm 2026 của Hà Nội, TP.HCM (lớp 5, 9, 12)
 
 Chủ app yêu cầu ngày 22/12/2026: các khối thi đề chung của Sở có thêm đề theo đề của từng năm, để năm sau con làm thử; trước mắt là Hà Nội, TP.HCM. Cấu trúc đề thật và kết quả so với kho ở mục 2 (bảng “Đề chung cuối kì I năm 2026”), link ở mục “Nguồn đề kiểm tra chung cuối kì I năm 2026 (tra ngày 22/12/2026)”. Phần kĩ thuật xong ở Phiên K6 (PR #574); Phiên N9-dc1-toan, N9-dc1-van đã xong ngày 28/12/2026 (PR #575, #576); còn ba phiên làm đề (`dc1`: đề chung cuối kì I). Đứng cuối hàng đợi vì kì này đã thi, đề dùng cho cuối kì I năm học 2027–2028. Bộ cuối năm cùng khung (cho đợt kiểm tra chung cuối kì II năm nay, Hà Nội 27/4/2027): năm phiên N*-dc2-*, nhóm ngay dưới nhóm này.
@@ -1314,6 +1368,44 @@ Chung của các phiên đề theo khung đề chung cho cuối năm (năm khố
 >
 > Còn lại như ý cuối của Phiên N9-dc2-toan.
 
+### Trước 28/2/2027: giao diện từ đợt UAT 28/12/2026 (Phiên UX32, UX31, K8, BS12-tn)
+
+Lượt PD ngày 28/12/2026 viết (chủ app giao “lên thêm luôn”). Vấn đề, số đo, ảnh, phần “PD chốt”, “Xong khi” ở mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), “Đợt UAT 28/12/2026”. UX32, UX31, K8 sửa `js/` nên chủ app Merge; lượt tự chạy nghỉ chờ trong lúc Pull Request còn mở. BS12-tn cần K8 trước, lượt tự chạy tự gộp được.
+
+**Phiên UX32 · Kì đã qua có nhóm riêng ở tab Bài ôn (X113)** (sửa `js/`, chủ app Merge)
+> Đọc CLAUDE.md, `.claude/rules/giao-dien.md` (mục “Trang "Hôm nay" và thanh tab của học sinh”, “Con biết mình đã ôn đến đâu”), mục “Phiên UX32” ở mục 4 của docs/CAI-TIEN-UX-4X.md (đoạn “PD chốt”, “Xong khi”; ảnh `docs/hinh-ux-4x/ux32-de-xuat.jpg`), mục 9.7, 9.15 của docs/TINH-NANG.md. Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Làm đủ năm ý “PD chốt”; sửa `js/app.js` (`topicGroups`, `examGroups`, `todayPick`, `practiceAt`), `css/app.css` nếu cần, `tests/`.
+> - Không đổi cách chọn bài của Hôm nay, thứ tự kì sắp tới, `examItems`, dữ liệu. Mỗi đề, mỗi chủ đề của khối có ở đúng một nhóm: viết phép kiểm tra này trước.
+> - Con khối 10–12 đã chọn môn: “Môn khác” ở nhóm kì đã qua như ở kì sắp tới.
+> - Ảnh trước, sau (360px sáng, tối; ngày 12/1/2027 và 20/6/2027; Bin, Khoa, Linh) ở docs/hinh-ux32/.
+>
+> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên UX32. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên UX32: …”, mở đầu bằng “Chưa tự gộp: sửa js/”). Ghi chi tiết vào mục 9 của docs/TINH-NANG.md, bước kiểm thử vào mục 4 của tests/README.md, một câu ở `.claude/rules/giao-dien.md`; giữ lời giao việc này đến khi PD kiểm thử thiết kế xong thì PD xóa. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
+
+**Phiên UX31 · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc (X108–X112, X116, L79, L80)** (sửa `js/`, chủ app Merge)
+> Đọc CLAUDE.md, `.claude/rules/giao-dien.md` (“Làm bài tập trung”, “Gửi báo cáo tuần”, “Nhắc bằng lịch của điện thoại”), `.claude/rules/dam-may.md` (“Kho dữ liệu”), mục “Phiên UX31” ở mục 4 của docs/CAI-TIEN-UX-4X.md (đoạn “PD chốt”, “Xong khi”; ảnh `ux31-de-xuat-1.jpg`, `-2.jpg`, `-3.jpg`, `-4.jpg`, `kt-28-12-bao-cao.jpg` ở docs/hinh-ux-4x/), L79, L80 ở docs/SUA-LOI-CHAY-THU.md, mục 9.3, 9.11, 9.14, 9.16 của docs/TINH-NANG.md. Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Làm đủ bảy ý “PD chốt”; sửa `js/app.js` (`examRows`, `weekTips`, `reportMsg`, `openEvent`, `examIcs`, `renderQuiz`), `js/quiz.js` (`TXT`, `fmtN`, `nbNum`, `renderAll`, `partsHtml`, `markHtml`, `reviewPanel`, nhãn câu, ô `#qzFill`), `js/store.js` (`mergeSeedEvents`), `css/app.css`, `tests/`.
+> - Chữ mới có cả bản tiếng Anh ở `TXT` (đề Tiếng Anh).
+> - Dữ liệu câu, `Quiz.key`, `Quiz.text`, cách chấm không đổi (so mọi câu với `main`). Hai bài ôn l4, l6 có bản `nbNum` riêng: không đụng tới `modules/`.
+> - L79: bản đám mây ghi kì đã đổi phạm vi lên máy chủ như khi đổi ngày; thử với `tests/supabase/store-test.mjs`.
+> - Ảnh trước, sau (360px sáng, tối) ở docs/hinh-ux31/.
+>
+> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên UX31. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên UX31: …”, mở đầu bằng “Chưa tự gộp: sửa js/”). Ghi tài liệu như Phiên UX32, thêm cách sửa L79, L80 ở mục 2 của docs/SUA-LOI-CHAY-THU.md. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
+
+**Phiên K8 · Chủ đề gộp cho kì thi tốt nghiệp (X114)** (sửa `js/`, chủ app Merge)
+> Đọc CLAUDE.md (“Đề có sẵn”), mục “Phiên K8” ở mục 4 của docs/CAI-TIEN-UX-4X.md, mục 9.2, 9.17 của docs/TINH-NANG.md. Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Làm đủ bốn ý “PD chốt”; sửa `js/app.js` (`renderTopic`, `topicRows`, `topicsOf`, `topicState`), `js/quiz.js` (`topicBank`), data/banks/index.js (bảng `ONTAP_TOPIC_GROUPS`), tests/nap-de.js, ghep-de.js, kiem-tra-de.js, xem-chu-de.js.
+> - Bảng nhóm: mỗi chủ đề “Lớp 10 · …”, “Lớp 11 · …” của 12-toan.js, 12-hoahoc.js, 12-diali.js, 12-ktpl.js, 12-lichsu.js, 12-sinhhoc.js, 12-tin.js, 12-congnghe.js nối với các chủ đề cùng nội dung ở file lớp 10, 11 cùng môn (in danh sách: `node tests/xem-chu-de.js 11-hoahoc.js`); đọc 5 câu mỗi nguồn để chắc nội dung khớp chương trình thi. Chủ đề không có nguồn (trồng trọt, chăn nuôi của Công nghệ; vài chủ đề Tin học) thì để trống, liệt kê trong Pull Request cho Phiên BS12-tn.
+> - Gộp 27 chủ đề “Lâm nghiệp – Thuỷ sản · …”, 8 chủ đề trồng trọt lớp 10, 6 chủ đề chăn nuôi lớp 11 của 12-congnghe.js theo chương của sách, sáu chủ đề lẻ của 12-tin.js với chủ đề kề nhau: tên nhóm theo tên chương trong README của cuốn ở OnUp-Book.
+> - Khối khác chưa có nhóm nào thì chạy như cũ; mở app không chậm thêm (đo như Phiên UX23a).
+>
+> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K8. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên K8: …”, mở đầu bằng “Chưa tự gộp: sửa js/”), có bảng chủ đề trước, sau. Ghi tài liệu như Phiên UX32. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
+
+**Phiên BS12-tn · Bổ sung câu cho nhóm chủ đề tốt nghiệp, vào 10 còn dưới 10 câu (Merge Phiên K8 trước)**
+> Đọc CLAUDE.md và docs/KE-HOACH-NOI-DUNG.md (mục 3.1–3.3; mục 3.4, đoạn lớp 9, 12; mục 7: đoạn “Chung của các phiên BS*-hk1-*”). Đếm lại sau K8 (`node tests/xem-chu-de.js 12-congnghe.js`…), viết câu cho mọi nhóm, chủ đề còn dưới 10 câu chấm tự động. Dự tính ngày 28/12/2026, khoảng 70 câu:
+> - Công nghệ 12 (nông nghiệp): các nhóm Lâm nghiệp, Thuỷ sản, trồng trọt, chăn nuôi, mỗi nhóm thêm 1–4 câu; Tin học 12: các nhóm còn thiếu, khoảng 10–15 câu.
+> - Ngữ văn 12: “Đọc hiểu truyện” 5, “Đọc hiểu thơ” 5, “Đọc hiểu kí” 6 câu, mỗi thể loại một đoạn đọc mới; Lịch sử 12: “Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay” 1 câu.
+> - Ngữ văn 9 (thi vào 10): “Đọc hiểu truyện” 2, “Đọc hiểu văn bản nghị luận” 2, “Đọc hiểu thơ” 1, “Đọc hiểu văn bản thông tin” 3, “Đọc hiểu kí” 2 câu.
+> - Câu mới vào mục danh mục có `topicOnly: true` (Phiên K8), một mục mỗi môn, mã `<mã môn><khối>-tn-them`, `van9-vao10-them`; đúng chữ chủ đề, kiểu câu, độ khó của đề thi thử cùng môn (không có câu tự luận).
+>
+> Xong khi: mọi chủ đề, nhóm của kì thi tốt nghiệp và thi vào 10 có từ 10 câu; script của môn đọc cả mục mới; không đề nào trong danh sách tăng số câu. Sửa dòng “Chủ đề học kì I ít câu” của bảng “Việc khác” (mục 1 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md). Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
+
 ### Trước 28/2/2027: nhập đề dán từ Word
 
 Lượt PO ngày 22/12/2026 viết, sau đợt chạy thử mọi vai (X101); chủ app chọn cùng ngày. Đứng cuối hàng đợi vì sửa `js/` (chờ chủ app Merge) và không chặn phiên nào.
@@ -1327,6 +1419,108 @@ Lượt PO ngày 22/12/2026 viết, sau đợt chạy thử mọi vai (X101); ch
 > Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K7 trong docs/CAI-TIEN-UX-4X.md. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên K7: …”, mở đầu bằng “Chưa tự gộp: sửa js/”), có ảnh 360px sáng, tối của bốn chỗ như ảnh đề xuất.
 >
 > Ghi chi tiết vào mục 9.12 của docs/TINH-NANG.md, bước kiểm thử vào mục 4 của tests/README.md; quy tắc của phần nào ghi ở file của phần đó: một câu ở “Quản lí đề” của `.claude/rules/giao-dien.md` (dưới 40 000 kí tự; CLAUDE.md dưới 30 000 kí tự). Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
+
+### Trước 28/2/2027: rà soát đợt 2, câu chưa qua phiên rà nào (28 phiên RS*)
+
+Lượt PD ngày 28/12/2026 viết (chủ app giao lên lời giao việc còn thiếu). Phiên RS11 đọc tay 220 câu thì 97 câu (44%) phải sửa, dù mọi script của môn đã in OK: phần lớn là câu bám sách và câu lộ đáp án câu khác. Trên `main` `9a1ae98` còn 10 921 trong 24 497 câu chưa qua phiên rà nào:
+- lớp 4, 6 (4 464 câu): mới dò sách ở đợt DS, viết trước khi có các luật về đáp án dài nhất, lộ đáp án trong cùng chủ đề;
+- kho giữa kì I, cuối kì I làm sau phiên rà của khối (lớp 5, 7, 8, 9, 10, 11, 12);
+- câu của các phiên BS*, đề thi thử vào 10 Tiếng Anh, đề thi thử tốt nghiệp Ngữ văn Đề 6–7.
+
+Kế hoạch cũ để việc này sang hè 2027 (mục 4, giai đoạn 9). Làm ngay khi hàng đợi trống, vì mốc của chủ app là rà xong trước khi mời dùng thử; Bộ công bố danh mục sách sửa thì chỉ rà lại phần bị sửa. Câu của các kì còn thi năm nay rà trước (RS6-1 đến RS12-3), học kì I rà sau. Các phiên này không bật khối nào. Phiên rà soát do chủ app Merge (CLAUDE.md, mục “Việc tiếp theo”), nên đứng cuối hàng đợi; chủ app cho lượt tự chạy tự gộp nhóm này thì PO sửa quy tắc đó và đưa cả nhóm lên trước Phiên UX32. Đề theo đề của Sở (nhóm N*-dc*) không có ở đây: phiên làm đề nhờ một lượt rà độc lập trước khi mở Pull Request (như PR #576).
+
+**Chung của các phiên rà soát đợt 2** (mỗi khối dưới đây trỏ về đây; dùng cùng Quy định chung của các phiên N ở đầu mục này):
+> - **Đọc trước:** mục 3.1–3.3; đoạn của khối ở mục 3.4; ở mục 3.5 chỉ các dòng “Rút ra từ Phiên RS7”, “RS8”, “RS10”, “RS11” (`grep -n`); mô tả Pull Request #493 (RS11) làm mẫu.
+> - **Danh sách câu:** `node tests/cau-chua-ra.js <khối> <kì> <môn>` (Phiên 9am). Đọc tay **mọi câu** trong danh sách, không lấy mẫu; mỗi môn một người rà. Câu cùng chủ đề đã rà rồi thì đọc lướt để so.
+> - **Mỗi câu xem bảy điều:** (1) đáp án, lời giải đúng: Toán, Vật lí, Hoá học, số liệu, câu lệnh tự tính, chạy lại bằng code; (2) đúng chương trình, đúng sách in năm 2026, nghi thì mở trang sách trong OnUp-Book; (3) không bám sách: định nghĩa, câu khung kiến thức đổi một chữ, ví dụ, bài tập, hội thoại chỉ đổi số, đổi tên thì viết lại; (4) không lộ đáp án: so với mọi câu cùng chủ đề của khối, cùng đề, cùng đoạn đọc, cả lời giải và lời dặn; (5) đáp án đúng không dài hơn hẳn, lựa chọn sai đủ hợp lí; (6) lời văn hợp lứa tuổi, gọi người làm bài là “bạn”, đề Tiếng Anh 100% tiếng Anh; (7) câu có hình, đoạn đọc, khối mã: mở ở 360px sáng và tối, đọc được, chữ không trái với màu ở giao diện tối (L74).
+> - **Sửa ngay trong phiên:** giữ mã đề, số câu, ma trận, `lv`, dạng câu, chữ chủ đề. Câu sửa xong dò lại như câu mới (`node tests/tim.js`, script của môn). Lỗi của app ghi “Lỗi app:” trong Pull Request, không sửa `js/`.
+> - **Dừng được giữa chừng:** xong một môn thì đẩy một commit, ghi câu đã đọc và lí do từng câu sửa. Sắp hết lượt dùng thì dừng sau môn đang rà, mở Pull Request “(phần 1)”, sửa dòng và khối của phiên thành phần còn lại, mã thêm chữ “b”.
+> - **Pull Request** “Phiên <mã>: rà soát đợt 2, lớp <khối>, <môn>”: bảng số câu đã đọc, đã sửa của từng kho theo loại (sai đáp án, sai sách, bám sách, lộ đáp án, lựa chọn, lời văn, hình), từng câu đã sửa. Điều mới thì một dòng ở cuối mục 3.5.
+> - **Xong khi** `node tests/kiem-tra-de.js` in DE OK, script của môn in OK, `node tests/chay-mon.js` không có script lỗi, `node tests/e2e.js` in E2E OK. Có số PR thì làm như dòng cuối của Quy định chung của các phiên N, và sửa số phiên ở dòng “Rà soát đợt 2” của bảng “Việc khác” (mục 1 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md).
+
+**Phiên RS6-1 · Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: Toán, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 420 câu: Toán 212, Tin học 102, Công nghệ 106 (`6-toan.js`, `6-tin.js`, `6-congnghe.js`; kì `gk2`, `ck2`). 8 câu tự luận Toán: đọc cả thang chấm.
+
+**Phiên RS6-2 · Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: Ngữ văn, Tiếng Anh, GDCD**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 427 câu: Ngữ văn 176, Tiếng Anh 151, GDCD 100 (`6-van.js`, `6-ta.js`, `6-gdcd.js`; kì `gk2`, `ck2`). Đoạn đọc Ngữ văn so ý với mọi kho Ngữ văn 7–12; mỗi điểm ngữ pháp Tiếng Anh chỉ hỏi một lần trong một đề.
+
+**Phiên RS6-3 · Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: KHTN, Lịch sử và Địa lí**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 433 câu: KHTN 203, Lịch sử và Địa lí 230 (`6-khtn.js`, `6-lsdl.js`; kì `gk2`, `ck2`). Lịch sử và Địa lí theo sách chỉnh sửa năm 2026; lược đồ, sơ đồ mở ở cả hai giao diện.
+
+**Phiên RS4-1 · Rà soát đợt 2, lớp 4 giữa kì II, cuối năm: Toán, Tiếng Việt**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 460 câu: Toán 233, Tiếng Việt 227 (`4-toan.js`, `4-tv.js`; kì `gk2`, `ck2`). 18 câu tự luận: đọc cả thang chấm; lời văn cho con 9 tuổi, câu ngắn.
+
+**Phiên RS4-2 · Rà soát đợt 2, lớp 4 cuối năm: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ, Tiếng Anh**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 459 câu: Khoa học 100, Lịch sử và Địa lí 130, Tin học 60, Công nghệ 60, Tiếng Anh 109 (`4-khoahoc.js`, `4-lsdl.js`, `4-tin.js`, `4-congnghe.js`, `4-ta.js`; kì `ck2`). Năm môn nhỏ; không kịp thì dừng sau Tin học, Công nghệ.
+
+**Phiên RS9-2 · Rà soát đợt 2, lớp 9 câu thêm sau RS9: Tiếng Anh vào 10, Toán, Ngữ văn**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 364 câu: Tiếng Anh 245 (240 câu của sáu đề thi thử vào 10), Ngữ văn 67, Toán 52 (`9-ta.js`, `9-van.js`, `9-toan.js`; kì `gk1`, `ck1`, `gk2`, `ck2`, `vao10`). Đề thi thử vào 10: soi kĩ nhất, vì con lớp 9 làm từ nay đến 1/6/2027. Đã biết: lời giải câu 22 của `van9-ck1-de1` nói một phần đáp án câu 22 của `van9-ck1-de2`.
+
+**Phiên RS9-3 · Rà soát đợt 2, lớp 9 câu thêm sau RS9: KHTN, Lịch sử và Địa lí, GDCD, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 376 câu: KHTN 198, Lịch sử và Địa lí 162, GDCD 4, Tin học 6, Công nghệ 6 (`9-khtn.js`, `9-lsdl.js`, `9-gdcd.js`, `9-tin.js`, `9-congnghe.js`; kì `gk1`, `ck1`, `gk2`, `ck2`). Câu thêm ở các phiên BS9-*: so với câu cũ cùng chủ đề, vì lượt “Ôn chủ đề” hay rút đủ cả mười câu.
+
+**Phiên RS5-2 · Rà soát đợt 2, lớp 5 giữa kì I và câu thêm sau RS5: Toán, Tiếng Việt, Tiếng Anh**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 398 câu: Toán 211, Tiếng Việt 119, Tiếng Anh 68 (`5-toan.js`, `5-tv.js`, `5-ta.js`; kì `gk1`, `ck1`, `gk2`, `ck2`). Kho giữa kì I (221 câu) rà sau câu của ba kì kia.
+
+**Phiên RS5-3 · Rà soát đợt 2, lớp 5 câu thêm sau RS5: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 340 câu: Khoa học 90, Lịch sử và Địa lí 110, Tin học 98, Công nghệ 42 (`5-khoahoc.js`, `5-lsdl.js`, `5-tin.js`, `5-congnghe.js`; kì `ck1`, `gk2`, `ck2`). Lịch sử và Địa lí theo sách chỉnh sửa năm 2026, số liệu dân số sau sáp nhập tỉnh.
+
+**Phiên RS12-2 · Rà soát đợt 2, lớp 12 giữa kì I và câu thêm sau RS12: Toán, Ngữ văn, Tiếng Anh, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 389 câu: Toán 77, Ngữ văn 108, Tiếng Anh 80, Tin học 56, Công nghệ 68 (`12-toan.js`, `12-van.js`, `12-ta.js`, `12-tin.js`, `12-congnghe.js`; kì `gk1`, `ck1`, `gk2`, `ck2`, `tn`). Kiến thức học kì I có trong đề thi tốt nghiệp; đọc cả Đề 6–7 Ngữ văn tốt nghiệp (16 câu).
+
+**Phiên RS12-3 · Rà soát đợt 2, lớp 12 giữa kì I và câu thêm sau RS12: Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí, GDKT&PL**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 316 câu: Vật lí 50, Hoá học 52, Sinh học 64, Lịch sử 50, Địa lí 50, GDKT&PL 50 (`12-vatli.js`, `12-hoahoc.js`, `12-sinhhoc.js`, `12-lichsu.js`, `12-diali.js`, `12-ktpl.js`; kì `gk1`, `ck1`, `gk2`, `ck2`). Địa lí 12 theo sách chỉnh sửa năm 2026; so số liệu với đề thi thử tốt nghiệp cùng môn.
+
+**Phiên RS6-4 · Rà soát đợt 2, lớp 6 học kì I: Toán, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 512 câu: Toán 291, Tin học 114, Công nghệ 107 (`6-toan.js`, `6-tin.js`, `6-congnghe.js`; kì `gk1`, `ck1`). Dài nhất nhóm: dừng sau Toán nếu sắp hết lượt. Chủ đề “Toán thực tế, suy luận” có 30 câu.
+
+**Phiên RS6-5 · Rà soát đợt 2, lớp 6 học kì I: Ngữ văn, Tiếng Anh, GDCD**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 427 câu: Ngữ văn 167, Tiếng Anh 157, GDCD 103 (`6-van.js`, `6-ta.js`, `6-gdcd.js`; kì `gk1`, `ck1`). Ngữ văn 6 tập một bản 2026 đổi hai văn bản (Rút ra N24b).
+
+**Phiên RS6-6 · Rà soát đợt 2, lớp 6 học kì I: KHTN, Lịch sử và Địa lí**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 413 câu: KHTN 161, Lịch sử và Địa lí 252 (`6-khtn.js`, `6-lsdl.js`; kì `gk1`, `ck1`). Đã biết: `khtn6-ck1-ngau-nhien` 1, 17, 19 có đáp án dài hơn hẳn; `lsdl6-ck1-de2` 20 viết “Mắc-ma”, sách và câu mới viết “mac-ma”.
+
+**Phiên RS4-3 · Rà soát đợt 2, lớp 4 học kì I: Toán, Tiếng Việt**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 426 câu: Toán 215, Tiếng Việt 211 (`4-toan.js`, `4-tv.js`; kì `gk1`, `ck1`). Kho Toán 4 cuối kì I có số câu, thứ tự câu cũ dùng ở kiểm thử (`deLop4Cu`, tests/README.md mục 4.1): sửa chữ được, không thêm bớt, không đổi thứ tự.
+
+**Phiên RS4-4 · Rà soát đợt 2, lớp 4 học kì I: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ, Tiếng Anh**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 472 câu: Khoa học 120, Lịch sử và Địa lí 110, Tin học 70, Công nghệ 60, Tiếng Anh 112 (`4-khoahoc.js`, `4-lsdl.js`, `4-tin.js`, `4-congnghe.js`, `4-ta.js`; kì `ck1`). Đã biết: `khoahoc4-ck1-ngau-nhien` 10, 17, 27 có đáp án dài hơn hẳn; bảy cặp câu lộ đáp án của Tin học, Công nghệ (`LO_CHU_CU`, `DAI_CU` ở tests/tin-congnghe4-ck1.js); vài cặp Lịch sử và Địa lí gợi nhau.
+
+**Phiên RS7-2 · Rà soát đợt 2, lớp 7 học kì I: Toán, KHTN, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 368 câu: Toán 142, KHTN 114, Tin học 54, Công nghệ 58 (`7-toan.js`, `7-khtn.js`, `7-tin.js`, `7-congnghe.js`; kì `gk1`, `ck1`). Kho giữa kì I đọc hết; cuối kì I chỉ câu thêm ở các phiên BS.
+
+**Phiên RS7-3 · Rà soát đợt 2, lớp 7 học kì I: Ngữ văn, Tiếng Anh, Lịch sử và Địa lí, GDCD**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 352 câu: Ngữ văn 76, Tiếng Anh 75, Lịch sử và Địa lí 151, GDCD 50 (`7-van.js`, `7-ta.js`, `7-lsdl.js`, `7-gdcd.js`; kì `gk1`, `ck1`). Như RS7-2.
+
+**Phiên RS8-2 · Rà soát đợt 2, lớp 8 học kì I: Toán, KHTN, Tin học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 379 câu: Toán 132, KHTN 129, Tin học 54, Công nghệ 64 (`8-toan.js`, `8-khtn.js`, `8-tin.js`, `8-congnghe.js`; kì `gk1`, `ck1`). Như RS7-2. Đã biết: `khtn8-ck1-ngau-nhien` 23 dùng chữ “tiếp tuyến”, lớp 8 chưa học.
+
+**Phiên RS8-3 · Rà soát đợt 2, lớp 8 học kì I: Ngữ văn, Tiếng Anh, Lịch sử và Địa lí, GDCD**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 336 câu: Ngữ văn 75, Tiếng Anh 75, Lịch sử và Địa lí 136, GDCD 50 (`8-van.js`, `8-ta.js`, `8-lsdl.js`, `8-gdcd.js`; kì `gk1`, `ck1`). Như RS7-2.
+
+**Phiên RS10-2 · Rà soát đợt 2, lớp 10 học kì I: Toán, Vật lí, Tin học**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 409 câu: Toán 175, Vật lí 112, Tin học 122 (`10-toan.js`, `10-vatli.js`, `10-tin.js`; kì `gk1`, `ck1`). Chương trình Python: chạy lại từng đoạn; so với chương trình mẫu của sách (đổi tên biến vẫn là chép).
+
+**Phiên RS10-3 · Rà soát đợt 2, lớp 10 học kì I: Ngữ văn, Tiếng Anh, GDKT&PL**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 414 câu: Ngữ văn 151, Tiếng Anh 150, GDKT&PL 113 (`10-van.js`, `10-ta.js`, `10-ktpl.js`; kì `gk1`, `ck1`). GDKT&PL 10 theo sách chỉnh sửa năm 2026, trích luật mới.
+
+**Phiên RS10-4 · Rà soát đợt 2, lớp 10 học kì I: Hoá học, Sinh học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 344 câu: Hoá học 117, Sinh học 113, Công nghệ 114 (`10-hoahoc.js`, `10-sinhhoc.js`, `10-congnghe.js`; kì `gk1`, `ck1`). Công nghệ, Sinh học hay dính câu khung kiến thức của sách nhất (RS10, RS11).
+
+**Phiên RS10-5 · Rà soát đợt 2, lớp 10 học kì I: Lịch sử, Địa lí**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 228 câu: Lịch sử 114, Địa lí 114 (`10-lichsu.js`, `10-diali.js`; kì `gk1`, `ck1`). Lịch sử 10 theo sách chỉnh sửa năm 2026.
+
+**Phiên RS11-2 · Rà soát đợt 2, lớp 11 học kì I: Toán, Vật lí, Tin học**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 404 câu: Toán 175, Vật lí 114, Tin học 115 (`11-toan.js`, `11-vatli.js`, `11-tin.js`; kì `gk1`, `ck1`). Câu lệnh SQL chạy lại.
+
+**Phiên RS11-3 · Rà soát đợt 2, lớp 11 học kì I: Ngữ văn, Tiếng Anh, GDKT&PL**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 422 câu: Ngữ văn 161, Tiếng Anh 150, GDKT&PL 111 (`11-van.js`, `11-ta.js`, `11-ktpl.js`; kì `gk1`, `ck1`). Đoạn đọc so ý với mọi kho Ngữ văn 6–12 (Rút ra RS11).
+
+**Phiên RS11-4 · Rà soát đợt 2, lớp 11 học kì I: Hoá học, Sinh học, Công nghệ**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 355 câu: Hoá học 122, Sinh học 115, Công nghệ 118 (`11-hoahoc.js`, `11-sinhhoc.js`, `11-congnghe.js`; kì `gk1`, `ck1`). Công nghệ 11: 17 trong 20 câu mẫu của RS11 dính câu sách đổi một chữ.
+
+**Phiên RS11-5 · Rà soát đợt 2, lớp 11 học kì I: Lịch sử, Địa lí**
+> Làm theo “Chung của các phiên rà soát đợt 2”. 228 câu: Lịch sử 113, Địa lí 115 (`11-lichsu.js`, `11-diali.js`; kì `gk1`, `ck1`). Như RS11-4: 19 trong 40 câu mẫu dính lỗi này.
 
 ### Cách viết lời giao việc mới
 
@@ -1396,6 +1590,11 @@ Chủ app chốt hoặc PO chọn, còn dùng khi viết lời giao việc mới
   - **Chủ đề học kì I ít câu của khối 4–9** không chờ đợt rà sách 2027. Chủ app đồng ý viết luôn (16:04 cùng ngày): hai mươi phiên BS*-hk1-* (1 239 câu, 265 chủ đề) đứng ngay trước 9ai, để lượt tự chạy còn việc trong lúc chờ Merge. Lịch sử và Địa lí, GDCD cũng làm luôn nhưng đứng sau cùng (thay ý “đợi danh mục” viết lúc 15:29: Bộ chỉ sửa chỗ bất cập, câu tự soạn không dựa vào đơn vị hành chính, số liệu cũ nên ít câu phải sửa lại). Chủ đề của đề thi thử tốt nghiệp: xét sau khi bù xong học kì I.
   - **Biểu đồ nhiều phần:** bộ màu ở mục 3.2 (L70, Phiên 9ak).
   - **`contactUrl`:** Phiên 9ai điền, chủ app không phải điền (L72; đã điền ngày 28/12/2026, PR #573).
+- **Chốt ngày 28/12/2026** (chủ app giao PD: “Còn thiếu lời giao việc cho task nào thì lên thêm luôn, hàng đợi sắp hết”):
+  - **Rà soát đợt 2** kéo từ hè 2027 lên trước 28/2/2027: 28 phiên RS*, đọc tay 10 871 câu chưa qua phiên rà nào (nhóm “Trước 28/2/2027: rà soát đợt 2”). Mốc của chủ app là rà xong trước khi mời dùng thử, và RS11 cho thấy đọc mẫu không đủ (44% câu mẫu phải sửa).
+  - **Chủ đề của đề thi thử tốt nghiệp:** không viết thêm khoảng 700 câu cho phần nhắc lại lớp 10, 11; dùng câu đã có của kho lớp 10, 11 (Phiên K8), chỉ viết khoảng 70 câu cho các nhóm còn thiếu (Phiên BS12-tn).
+  - **Phiên sửa `js/` từ đợt UAT 28/12** (UX32, UX31, K8) vào hàng đợi như K6, 9ai, chủ app Merge. Phiên UX33 (nghỉ hè, lên lớp mới, lịch năm học 2027–2028) chờ chủ app chọn, lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md).
+  - **Chưa viết, vì còn chờ:** rà đề theo sách chỉnh sửa năm 2027, gộp bài ôn dạng trang vào ngân hàng (chờ danh mục sách của Bộ); ngày thi chính thức của năm học 2027–2028 (Bộ, Sở công bố khoảng tháng 8/2027).
 
 ### Nguồn phạm vi bài (tra ngày 19/10/2026)
 
