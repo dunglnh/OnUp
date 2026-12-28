@@ -961,12 +961,15 @@ const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.i
   const ca = KHO_Q.concat(TNQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
+  // đã xem (Phiên 9am): hai câu cùng dùng bảng các đại địa chất làm lựa chọn nhưng hỏi hai sự kiện khác nhau (sinh vật lên cạn; khủng long, thực vật có hoa),
+  // đáp án là hai đại khác nhau
+  const GAN_DA_XEM = ["tn-de7#10 ~ gk2-de1#14"];
   const gan_ = [], gan6 = [], trung = [];
   TNQ.forEach((q) => {
     const c = capAm(q);
     KHO_Q.concat(TNQ.filter((p) => p._de !== q._de)).forEach((p) => {
       const d = capAm(p), chung = [...c].filter((x) => d.has(x));
-      if (!/^sinhhoc12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
+      if (!/^sinhhoc12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) && !GAN_DA_XEM.includes(`${ten.get(q)} ~ ${ten.get(p)}`)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
       const s = " " + khongDau(p.q) + " "; chuoi(q.q, 6).forEach((x) => { if (s.includes(" " + x + " ")) gan6.push(ten.get(q) + " ~ " + ten.get(p) + ": " + x); });
       if (p.topic !== q.topic) return;
       if (q.type === "mc" && p.type === "mc" && gocChu(q.o[0]) === gocChu(p.o[0])) trung.push(ten.get(q) + " ~ " + ten.get(p) + ": đáp án trùng câu cùng chủ đề");

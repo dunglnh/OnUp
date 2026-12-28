@@ -627,7 +627,7 @@ assert.deepEqual(lo, DA_XEM, "đáp án có ở câu hiện cùng lúc đã đ�
   // gần trùng (Rút ra N25; như tests/van10-gk2.js): đề bài cùng lựa chọn có từ 4 cặp hai âm tiết liền nhau chung với một câu của kho kia và số cặp
   // chung từ một nửa số cặp của câu ít cặp hơn thì báo; không tính cụm chung của đề Ngữ văn (CUM), cặp có số, cặp của nhãn chủ đề, cặp có ở từ 3% số câu
   const CUM = ["đúng hay sai", "người soạn viết", "dưới đây", "đoạn trích", "đoạn văn", "người viết", "thất ngôn bát cú đường luật", "thất ngôn tứ tuyệt đường luật",
-    "song thất lục bát", "lục bát", "thể thơ", "phiên âm", "dịch nghĩa", "biện pháp tu từ", "lặp cấu trúc", "đảo ngữ", "truyện kí", "tuỳ bút", "tản văn"];
+    "song thất lục bát", "lục bát", "thơ tự do", "được viết theo", "thể thơ", "phiên âm", "dịch nghĩa", "biện pháp tu từ", "lặp cấu trúc", "đảo ngữ", "truyện kí", "tuỳ bút", "tản văn"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
   const tatCa = kho.concat(khac.map((x) => x.q)), df = {};

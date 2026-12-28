@@ -5,17 +5,21 @@
    thử, so với sách) không chạy, nên mỗi script chỉ mất dưới một giây.
    - cauLenh(src): các câu lệnh ngoài cùng { a, b, code, khai: tên khai báo, dung: tên dùng tới, sua: tên bị sửa (đặt thuộc tính, thêm phần tử,
      nạp file vào ngữ cảnh vm) }; canCho(ds, dich): số thứ tự các câu lệnh cần để chạy câu lệnh thứ dich, theo thứ tự trong script;
-   - layHam(src, ten): hàm hay hằng ngoài cùng tên ten của script, chạy được như trong script (khongDau, chuoi…); không có thì null;
+   - layHam(src, ten, kho): giá trị của hàm hay hằng ngoài cùng tên ten, như trong script; không có hay không chạy riêng được thì null;
    - buocTrung(src): các câu lệnh có lời báo trùng (BUOC_TRUNG); chayTrung(f, src, kho): chạy các câu lệnh đó với kho (danh sách đề như napDe()
      trả về) → { bao: [{ loi: lời báo, ds: các dòng script liệt kê }], hong: lời báo khi có câu lệnh không chạy riêng được };
-   - lienQuan(f, src, b): script f có so với kho của đề b không (nhắc tới file, tiền tố mã đề của b, hay cùng môn, cùng khối).
+   - cach8(src, kho): cách script so chuỗi 8 từ, bằng chính hàm chuoi, khongDau, boLoiDan của nó → { cua(trường, chữ): các chuỗi 8 từ của chữ kho script
+     giữ, kia(trường, chữ): chữ của kho khác để tìm các chuỗi đó }; danhSach(file, src): tên riêng gộp thành một từ (gop), cụm bỏ qua (bo) của hai hàm đó;
+   - lienQuan(f, src, b): script f có so với kho của đề b không (nhắc tới file, tiền tố mã đề của b, hay cùng môn, cùng khối); cacScript(): mọi script
+     kiểm tra đề { f, src }; chayNen(nhap, des): chạy chayTrung của các script liên quan đến các đề nháp ở luồng phụ, trả về Promise.
    tests/thu-cong-cu.js chạy các bước này của mọi script trên kho đang có (không được báo gì) và đối chiếu với script thật khi cài câu trùng. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const crypto = require("crypto");
 const vm = require("vm");
+const os = require("os");
 const A0 = require("assert");
+const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 
 /* ---------- đọc mã JavaScript ----------
    quaMa: đi qua mã từ vị trí i, bỏ qua chuỗi, chú thích, biểu thức chính quy; gọi ham(vị trí, kí tự, độ sâu ngoặc) ở mỗi kí tự còn lại; ham trả
@@ -115,7 +119,8 @@ function canCho(ds, dich) {
 /* ---------- chạy các câu lệnh lấy ra ----------
    assert không dừng mà ghi lời báo vào bao; không in gì, không đọc sách; ./nap-de.js trả về kho truyền vào (chép mỗi đề, mỗi câu một bản, vì vài script gắn thêm
    thuộc tính vào câu). Để chạy nhanh: hàm cap2, capAm của bước “gần trùng” được nhớ kết quả theo tham số (script gọi lại chúng ở từng cặp câu);
-   Quiz.draw rút mỗi đề ngẫu nhiên một lần rồi trả lại đúng lần đó (bước “rút thử” viết chung câu lệnh với bước so trùng không cần rút hàng trăm lần). */
+   Quiz.draw rút mỗi đề ngẫu nhiên một lần rồi trả lại đúng lần đó (bước “rút thử” viết chung câu lệnh với bước so trùng không cần rút hàng trăm lần); lệnh
+   gọi ra ngoài (chạy đoạn Python của đề) cũng chỉ chạy một lần. */
 const THU = __dirname;
 const chep = (kho) => kho.map((b) => Object.assign({}, b, b.questions ? { questions: b.questions.map((q) => Object.assign({}, q)) } : {}));
 function nhoTheo(fn) { const m = new Map(); return (x) => { if (!m.has(x)) m.set(x, fn(x)); return m.get(x); }; }
@@ -129,11 +134,12 @@ function themNho(code) {
   return ra + code.slice(tu);
 }
 const fsKhongSach = Object.assign({}, fs, { existsSync: (p) => !/OnUp-Book/.test(String(p)) && fs.existsSync(p) }); // như máy không có sách: bỏ bước so với sách
+const cp = require("child_process"), daGoi = new Map(), cpNho = Object.assign({}, cp, { spawnSync(...a) { const k = JSON.stringify(a); if (!daGoi.has(k)) daGoi.set(k, cp.spawnSync(...a)); return daGoi.get(k); } });
 const maVm = new Map(); // mã js/quiz.js, data/calendar-… biên dịch một lần
 const vmNhanh = Object.assign({}, vm, { runInContext(code, ctx, opt) {
   if (!maVm.has(code)) maVm.set(code, new vm.Script(code, opt));
   const r = maVm.get(code).runInContext(ctx), Q = ctx.window && ctx.window.Quiz;
-  if (Q && !Q.__nho) { const rut = Q.draw, m = new Map(); Q.__nho = true; Q.draw = (b, ...x) => { if (!m.has(b)) m.set(b, rut.call(Q, b, ...x)); return m.get(b); }; }
+  if (Q && !Q.__nho) { const rut = Q.draw, m = new Map(); Q.__nho = true; Q.key = nhoTheo(Q.key); Q.draw = (b, ...x) => { if (!m.has(b)) m.set(b, rut.call(Q, b, ...x)); return m.get(b); }; }
   return r;
 } });
 function chayMa(code, kho, bao, tra) {
@@ -141,16 +147,17 @@ function chayMa(code, kho, bao, tra) {
   const boc = (g) => function (...a) { try { return g.apply(this, a); } catch (e) { if (e && e.code === "ERR_ASSERTION") { ghi(e); return undefined; } throw e; } };
   const assert = boc(A0), nap = require("./nap-de.js"), k = kho && chep(kho);
   Object.keys(A0).forEach((x) => { assert[x] = typeof A0[x] === "function" && !/^[A-Z]/.test(x) ? boc(A0[x]) : A0[x]; });
-  const req = (x) => (x === "assert" ? assert : x === "vm" ? vmNhanh : x === "fs" ? fsKhongSach : /^\.\/nap-de(\.js)?$/.test(x) ? Object.assign({}, nap, { napDe: () => k || nap.napDe() }) : require(x.startsWith("./") ? path.join(THU, x) : x));
+  const req = (x) => (x === "assert" ? assert : x === "vm" ? vmNhanh : x === "fs" ? fsKhongSach : x === "child_process" ? cpNho : /^\.\/nap-de(\.js)?$/.test(x) ? Object.assign({}, nap, { napDe: () => k || nap.napDe() }) : require(x.startsWith("./") ? path.join(THU, x) : x));
   return new Function("require", "__dirname", "console", "process", "__nho", code + (tra ? `\nreturn ${tra};` : ""))(req, THU, { log() {}, error() {}, warn() {} }, { env: {}, argv: [], exit() {}, on() {} }, nhoTheo);
 }
 function layHam(src, ten, kho) {
   const ds = cauLenh(src), i = ds.findIndex((d) => d.khai.has(ten));
-  return i < 0 ? null : chayMa(canCho(ds, i).map((k) => ds[k].code).join("\n"), kho || null, [], ten);
+  if (i < 0) return null;
+  try { return chayMa(canCho(ds, i).map((k) => ds[k].code).join("\n"), kho || null, [], ten); } catch (e) { return null; }
 }
 /* Lời báo của các bước so trùng với kho khác. Không gồm “chuỗi 8 từ” (mục Kho khác của tests/soat-nhap.js so bằng bảng tra, nhanh hơn chạy từng script)
-   và “trùng” trong nội bộ một câu (hai lựa chọn trùng nhau, mã đoạn trùng…). */
-const BUOC_TRUNG = /đáp án (?:số )?trùng|trùng đáp án|câu(?: ôn| cùng chủ đề)? trùng câu|câu ví dụ dùng lại|dùng lại (?:câu|chữ)|chuỗi 6 từ|gần trùng|đề (?:bài|Viết) trùng|đã có ở (?:đề bài )?câu/;
+   và “trùng” trong nội bộ một câu (hai lựa chọn trùng nhau, “lựa chọn sai trùng đáp án đúng”, mã đoạn trùng…). */
+const BUOC_TRUNG = /đáp án (?:số )?trùng|trùng đáp án(?! đúng)|câu(?: ôn| cùng chủ đề)? trùng câu|câu ví dụ dùng lại|dùng lại (?:câu|chữ)|chuỗi 6 từ|gần trùng|đề (?:bài|Viết) trùng|đã có ở (?:đề bài )?câu/;
 const coBao = (code) => code.split("\n").some((l) => !/^\s*\/\//.test(l) && BUOC_TRUNG.test(l) && /assert|\.push\(/.test(l));
 // các câu lệnh cần chạy: câu lệnh có lời báo; lời báo nằm trong một hàm (const soKhoCu = () => { … assert … }) thì là các câu lệnh gọi hàm đó
 function buocTrung(src) {
@@ -179,12 +186,11 @@ function chayTrung(f, src, kho) {
 }
 const monCua = (b) => String(b.file).replace(/^\d+-|\.js$/g, ""), khoiCua = (b) => String(b.file).split("-")[0];
 const cungMon = (f, b) => { const m = /^([a-z]+(?:-[a-z]+)*)\d+-/.exec(f); return !!m && m[1].split("-").includes(monCua(b)); };
-// script nhắc tới kho của đề b: tên file, tiền tố mã đề ghi thẳng hay khớp một biểu thức chính quy mở đầu bằng ^ có ghi môn
-const reCua = nhoTheo((src) => [...src.matchAll(/\/\^((?:\\.|\[[^\]\n]*\]|[^/\n\\])+)\//g)].map((x) => x[1]).filter((x) => /[a-z]{2}/.test(x) && !/^(?:\[a-z|\\)/.test(x))
-  .map((x) => { try { return new RegExp("^" + x); } catch (e) { return null; } }).filter(Boolean));
+// script nhắc tới kho của đề b: tên file, tiền tố mã đề ghi thẳng, hay khớp một biểu thức chính quy /^…/ có ghi mã môn đó
+const reCua = nhoTheo((src) => [...src.matchAll(/\/\^((?:\\.|\[[^\]\n]*\]|[^/\n\\])+)\//g)].map((x) => { try { return new RegExp("^" + x[1]); } catch (e) { return null; } }).filter(Boolean));
 function nhacToi(src, b) {
-  const tienTo = String(b.id).replace(/-(?:de\d+|ngau-nhien)$/, "");
-  return src.includes(`"${b.file}"`) || src.includes(`"${tienTo}`) || src.includes("`" + tienTo) || reCua(src).some((re) => re.test(b.file) || re.test(b.id));
+  const tienTo = String(b.id).replace(/-(?:de\d+|ngau-nhien)$/, ""), mon = new RegExp("(?:^|[^a-z])" + monCua(b) + "(?![a-z])");
+  return src.includes(`"${b.file}"`) || src.includes(`"${tienTo}`) || src.includes("`" + tienTo) || reCua(src).some((re) => mon.test(re.source) && (re.test(b.file) || re.test(b.id)));
 }
 // script f có bước nào đụng tới kho của đề b không: nhắc tới kho đó, hay tên script có môn đó và khối đó (cả khi ghép chữ kiểu mã môn + "10-…")
 function lienQuan(f, src, b) {
@@ -192,4 +198,67 @@ function lienQuan(f, src, b) {
   return nhacToi(src, b) || (cungMon(f, b) && (m[1] === khoiCua(b) || new RegExp("[\"`}]" + khoiCua(b) + "-").test(src)));
 }
 
-module.exports = { quaMa, maTron, cauLenh, canCho, layHam, buocTrung, chayTrung, lienQuan, BUOC_TRUNG };
+const LA_SCRIPT = /^[a-z0-9-]+\d+-(?:gk1|ck1|gk2|ck2|tn|vao10)\.js$/; // như tests/chay-mon.js
+const cacScript = () => fs.readdirSync(THU).filter((f) => LA_SCRIPT.test(f)).sort().map((f) => ({ f, src: fs.readFileSync(path.join(THU, f), "utf8") }));
+
+/* ---------- chuỗi 8 từ ----------
+   Script so các chuỗi 8 từ của kho mình, chuoi(chữ, 8) đã bỏ cụm chung, với chữ khongDau của câu kho khác. Hai hàm đó mỗi script một khác (tên riêng gộp,
+   cụm bỏ qua ở TU_CHUNG, CUM_CHUNG hay CUM, có cả tên chủ đề lấy từ ma trận), nên dùng chính hàm của script. Script Tiếng Anh bỏ lời dặn chuẩn khỏi đề bài
+   (boLoiDan). Hàm trả về mảng từ hay chuỗi đều được. Thiếu một trong hai hàm thì null. */
+function cach8(src, kho) {
+  const chuoi = layHam(src, "chuoi", kho), khongDau = layHam(src, "khongDau", kho), bo = /\bconst boLoiDan\s*=/.test(src) ? layHam(src, "boLoiDan", kho) : null;
+  if (typeof chuoi !== "function" || typeof khongDau !== "function") return null;
+  const goc = (tr, s) => (bo && tr === "q" ? bo(String(s)) : String(s));
+  return { cua: (tr, s) => chuoi(goc(tr, s), 8), kia: (tr, s) => " " + [].concat(khongDau(goc(tr, s))).join(" ") + " " };
+}
+// chuỗi ghi trong các danh sách mà khongDau, chuoi dùng: { gop: tên riêng gộp thành một từ, bo: cụm thay bằng dấu ngăn hay bỏ đi }, nhận theo việc làm trong
+// hàm, không theo tên danh sách (Phiên 9am: tests/toan9-vao10.js đặt tên CUM_CHUNG, tests/theoso-toan12-ck1.js đặt tên CUM). Danh sách dựng từ hằng khác
+// (…BAI, …CHU_DE) đọc cả hằng đó, hằng không ghi chữ (Object.keys(ma trận)) thì lấy giá trị của nó
+function danhSach(file, src, kho) {
+  const { docMang, docMangSau } = require("./de-chung.js"), ds = cauLenh(src), gop = new Set(), bo = new Set();
+  const chuCua = (v) => (v instanceof Set || Array.isArray(v) ? [...v] : []).filter((x) => typeof x === "string");
+  const tenSau = (ten, da = new Set()) => { docMang(file, ten).thamChieu.forEach((x) => { if (!da.has(x)) { da.add(x); tenSau(x, da); } }); return [...da]; };
+  const doc = nhoTheo((ten) => docMangSau(file, ten).concat(...tenSau(ten).map((x) => (docMang(file, x).length ? [] : chuCua(layHam(src, x, kho))))));
+  // mã của hai hàm và của các hàm chúng gọi
+  const ham = ["khongDau", "chuoi"].map((n) => ds.findIndex((d) => d.khai.has(n))).filter((i) => i >= 0).flatMap((i) => canCho(ds, i));
+  [...new Set(ham)].map((i) => ds[i].code).filter((c) => /^const [\w$]+ = (?:[\w$]+\()?(?:\([^()]*\)|[\w$]+) =>/.test(c)).forEach((c) => {
+    for (const m of c.matchAll(/(?<![\w$.])([A-Z][A-Z0-9_]*)\.(?:forEach|reduce)\(/g)) {
+      const viec = c.slice(m.index, quaMa(c, m.index + m[0].length, (i, k, sau) => k === ")" && !sau));
+      if (/" \| "/.test(viec) || /\.join\(" "\)/.test(viec) && !/replace\(\/ \/g/.test(viec)) doc(m[1]).forEach((x) => bo.add(x));
+      else if (/replace\(|split\(/.test(viec)) doc(m[1]).forEach((x) => gop.add(x));
+    }
+  });
+  if (/\bTRICH\.(?:reduce|forEach)\(/.test(src)) doc("TRICH").forEach((x) => bo.add(x)); // câu trích nguyên văn: vài script chỉ bỏ khi so với sách
+  if (/\bconst boLoiDan\s*=/.test(src)) docMangSau(file, "boLoiDan").filter((x) => x.trim().split(/\s+/).length >= 2).forEach((x) => bo.add(x)); // lời dặn chuẩn; bỏ dấu ngăn “ | ”, cờ “gi”
+  return { gop: [...gop], bo: [...bo], nguyenAm: /\[aeiouy\]\+/.test(src) };
+}
+
+/* ---------- chạy ở luồng phụ ----------
+   chayNen(nhap, des): nhap là đường dẫn các file nháp, des là dòng danh mục của các đề nháp (null: mọi script). Mỗi luồng nạp kho đã cài nháp, rồi lấy từng script
+   ở hàng đợi chung mà chạy chayTrung → Promise [{ f, bao, hong }] theo tên script. Script chạy quá HAN giây thì bỏ, ghi vào hong (không để công cụ treo). */
+const HAN = 90;
+function chayNen(nhap, des) {
+  const cho = cacScript().filter(({ f, src }) => (!des || des.some((b) => lienQuan(f, src, b))) && buocTrung(src).length).map((x) => x.f), ra = [];
+  const luong = () => new Promise((ok, hong) => {
+    if (!cho.length) { ok(); return; }
+    const w = new Worker(__filename, { workerData: { luongTrung: true, nhap } });
+    let hen = null;
+    w.on("error", hong);
+    w.on("message", (x) => { // null: đã nạp xong kho
+      clearTimeout(hen);
+      if (x) ra.push(x);
+      if (!cho.length) { w.terminate(); ok(); return; }
+      const f = cho.shift();
+      hen = setTimeout(() => { ra.push({ f, bao: [], hong: [`chạy quá ${HAN} giây`] }); w.terminate(); luong().then(ok, hong); }, HAN * 1000);
+      w.postMessage(f);
+    });
+  });
+  return Promise.all(Array.from({ length: Math.max(1, Math.min(4, os.cpus().length - 1)) }, luong)).then(() => ra.sort((a, b) => (a.f < b.f ? -1 : 1)));
+}
+if (!isMainThread && workerData && workerData.luongTrung) {
+  const kho = require("./nap-de.js").napDe(workerData.nhap.flatMap((f) => require("./de-chung.js").docNhap(f)));
+  parentPort.on("message", (f) => parentPort.postMessage(Object.assign({ f }, chayTrung(f, fs.readFileSync(path.join(THU, f), "utf8"), kho))));
+  parentPort.postMessage(null);
+}
+
+module.exports = { quaMa, maTron, cauLenh, canCho, layHam, buocTrung, chayTrung, chayNen, lienQuan, cacScript, cach8, danhSach, BUOC_TRUNG, LA_SCRIPT };

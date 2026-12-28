@@ -644,7 +644,8 @@ MON.forEach((m) => {
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * tat.length)); };
   const gan_ = [], cu = ca.map((x) => ({ id: x.id, c: capAm(x.q) }));
   MON.forEach((m) => m.kho.forEach((q) => { const c = capAm(q); cu.forEach((p) => { const chung = [...c].filter((x) => p.c.has(x)); if (chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, p.c.size)) gan_.push(`${ten.get(q)} ~ ${p.id}: ${chung.join(", ")}`); }); }));
-  const GAN_DA_XEM = [];
+  // đã xem (Phiên 9am): câu này hỏi bộ phận trung ương của hệ thần kinh, câu KHTN 8 hỏi bộ phận ngoại biên; đáp án khác nhau
+  const GAN_DA_XEM = ["sh1#6 ~ khtn8-ck2-de2"];
   const conLai = gan_.filter((g) => !GAN_DA_XEM.includes(g.replace(/: .*$/, "")));
   assert.deepEqual(conLai, [], "đề bài gần trùng câu của kho cùng nội dung:\n" + conLai.join("\n"));
   GAN_DA_XEM.forEach((g) => assert.ok(gan_.some((x) => x.startsWith(g + ":")), "cặp đã xem không còn gần trùng, bỏ khỏi GAN_DA_XEM: " + g));
