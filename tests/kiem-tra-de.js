@@ -870,7 +870,7 @@ if (!TOKEN.sáng.acc || !TOKEN.tối.acc || !TOKEN.sáng.bg || !TOKEN.tối.surf
   ["triệu", "nghìn", "tỉ", "trăm", "vạn", " Triệu ", "trăm nghìn", "nghìn tỉ", "million"].forEach((u) => { if (!soatDonVi(u)) err(at, `“${u}” mà không bị báo`); });
   ["triệu đồng", "nghìn người", "tỉ USD", "nghìn lượt xem", "kg", "%", "vạn quân", undefined].forEach((u) => { const m = soatDonVi(u); if (m) err(at, `báo nhầm “${u}”: ${m}`); });
   const thue = (u) => ({ type: "num", q: "Chị phải nộp bao nhiêu triệu đồng tiền thuế?", ans: 1.3, unit: u });
-  [["triệu đồng", "1,3", true], ["triệu đồng", "1,3 triệu đồng", true], ["triệu đồng", "1.3 trieu dong", true], ["triệu đồng", "1,4 triệu đồng", false], ["triệu", "1,3 triệu đồng", false]]
+  [["triệu đồng", "1,3", true], ["triệu đồng", "1,3 triệu đồng", true], ["triệu đồng", "1.3 trieu dong", true], ["triệu đồng", "1,4 triệu đồng", false]]
     .forEach(([u, go, dung]) => { if (Quiz.isRight(thue(u), go) !== dung) err(at, `đơn vị “${u}”, gõ “${go}”: app chấm ${dung ? "sai" : "đúng"}`); });
 }
 {

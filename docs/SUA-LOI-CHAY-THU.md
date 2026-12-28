@@ -727,7 +727,7 @@ Ngày 24/12/2026 chủ app đọc ghi chú của Phiên RS10 (PR #474: biểu đ
 
 ### Nhóm AF · Lượt PD ngày 28/12 gom lỗi chưa có mã từ Pull Request #505–#576 (Phiên 9al, 9am, UX31)
 
-Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31.
+Ngày 28/12/2026 chủ app giao PD kiểm thử nốt phần giao diện và lên lời giao việc còn thiếu. PD đọc “Chỗ chủ app nên xem” của các Pull Request #505–#576, chạy lại từng lỗi trên `main` commit `9a1ae98`. Lỗi nội dung vào Phiên 9al, lỗi công cụ kiểm thử vào Phiên 9am (cách sửa ở mục 2, lời giao việc ở bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)); L79, L80 sửa `js/` nên vào Phiên UX31. Phiên 9al đã sửa L73–L76 cùng ngày (PR #PRNEW).
 
 **L73. Gõ đủ “1,3 triệu đồng” thì bị chấm sai. Vừa.**
 - Hiện tượng: 23 câu trả lời bằng số có đơn vị chỉ ghi “nghìn”, “triệu”, “tỉ”, còn đề hỏi “bao nhiêu triệu đồng?”, “bao nhiêu nghìn người?”. Gõ “1,3” hay “1,3 triệu” thì đúng, gõ “1,3 triệu đồng” thì sai (thử bằng `Quiz.score`). Đơn vị in cạnh ô nhập nên ít gặp, nhưng con làm đúng mà mất điểm. 14 câu ở kho cuối kì I đang thi.
@@ -1786,12 +1786,30 @@ Chỉ sửa `svg` trong `data/banks/`, `tests/`, tài liệu. Lượt tự chạ
 
 ### Phiên 9al
 
-Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu, nên lượt tự chạy tự gộp được. Đứng đầu hàng đợi vì 14 câu của L73 thuộc kì đang thi.
+Chỉ sửa `data/banks/`, `data/calendar-2026-2027.js`, `tests/`, tài liệu. Lượt tự chạy ngày 28/12/2026 làm ở PR #PRNEW; ảnh trước, sau ở [hinh-9al/](hinh-9al/). Mã đề, số câu, ma trận, `lv`, dạng câu, chủ đề, đáp án giữ nguyên.
 
-- **L73:** ghi đủ đơn vị theo câu hỏi (“triệu đồng”, “nghìn người”, “tỉ người”, “nghìn lượt xem”). `Quiz.key` không đổi theo đơn vị, nên lịch sử câu của con giữ nguyên. `tests/kiem-tra-de.js` báo lỗi khi `unit` chỉ là “trăm”, “nghìn”, “vạn”, “triệu”, “tỉ”.
-- **L74:** đổi chữ: “hình tô kín: người mắc bệnh”, “người mắc bệnh là hình tô kín, người không mắc bệnh là hình để trống”. Không đổi hình. `kiem-tra-de.js` báo khi câu có hình tô `ink` mà chữ ghi “tô đậm”, “màu đậm”, “tô đen”.
-- **L75:** số nằm trọn trong phần của nó; phần quá mỏng thì đưa số ra ngoài hình, có vạch nối, hoặc vẽ biểu đồ cao hơn. Giữ số liệu, màu, chú giải. Phép đo của PD: hộp chữ số (cao 0,72 cỡ chữ) giao với cạnh của `polygon`, `path` có tô; thêm vào bước L48 của `tests/e2e.js`, chạy trên dữ liệu cũ phải ra đúng tám hình.
-- **L76:** sửa năm câu theo sách, mở trang sách trong OnUp-Book để chắc (`diali12-ck1-de1` 3: đổi lựa chọn sai thành dãy núi thấp hơn 2 600 m, ví dụ Tam Đảo, và kiểm tra ba lựa chọn còn lại); sửa ghi chú ở mục 3.4. `scope` của `ck1-l4`, `ck1-l6` ghi bài từng môn như `ck1-l5`, `ck1-l7`, lấy từ lời dặn của các đề cùng kì. Bỏ câu cũ ở đầu `index.js`.
+**L73 · Đơn vị ghi đủ.** 23 câu đã kể ghi đủ đơn vị theo câu hỏi; dò cả kho không còn câu nào khác. `Quiz.key` không tính đơn vị, nên lịch sử câu của con giữ nguyên.
+- `toan8-ck1-ngau-nhien` 86 ghi “nghìn lượt” như chữ của biểu đồ, không ghi “nghìn lượt xem”: đơn vị đứng cùng hàng với ô nhập, dài 14 chữ thì ô nhập ở máy 360px chỉ còn 39px, gõ “43” không thấy đủ số. “triệu đồng” còn 78px, “triệu người” 71px, “nghìn người” 63px.
+- Vì sao có đơn vị cụt: nhiều script môn có luật “đơn vị ngắn” (từ 5 hay 9 chữ trở xuống), nên người soạn cắt “triệu đồng” thành “triệu”. Nâng lên 10, 11 chữ ở năm script có các câu này.
+- `soatDonVi` (`tests/de-chung.js`) báo lỗi khi `unit` chỉ gồm “chục”, “trăm”, “nghìn”, “vạn”, “triệu”, “tỉ”; `kiem-tra-de.js`, `soat-nhap.js` cùng gọi. `kiem-tra-de.js` còn gõ thử đáp án kèm đơn vị ở mọi câu trả lời bằng số.
+
+**L74 · Không tả hình là “tô đậm”.** Sáu phả hệ viết “người mắc bệnh là hình tô kín, người không mắc bệnh là hình để trống”; vân sáng viết “mỗi vạch tô màu”; tâm động viết “chấm tròn”. Không đổi nét vẽ.
+- Sáu câu ngoài danh sách: `khtn9-gk2-de1` 25, `sinhhoc12-ck1-de2` 18 (“chấm tròn đậm”); `sinhhoc11-ck1-de1` 17, `vatli10-gk1-de2` 13 (“tô đậm”); `khtn7-ck1-ngau-nhien` 60 (title “kim ngắn (màu đậm)”); `sinhhoc11-gk2-de1` 22 (“lớp gỗ đậm màu”: ở giao diện tối vòng vẽ thành màu sáng, con dễ đếm 10 khoảng tối thay cho 9 vòng).
+- `soatToDam` (`tests/de-chung.js`) báo “tô đậm”, “tô màu đậm”, “tô đen”, “chấm (tròn) đậm” ở câu, đoạn đọc có hình, và “màu đậm” khi hình có chỗ tô `ink`. Chữ đậm của phông chữ, “nét liền đậm” của bản vẽ thì không.
+- 13 câu đổi chữ đề (và `diali12-ck1-de1` 3 đổi một lựa chọn sai) nên mã câu đổi: đề trộn coi như con chưa làm các câu này.
+
+**L75 · Số không bị đường ranh cắt.** Số liệu, màu, chú giải giữ nguyên.
+- Biểu đồ miền: dải dưới cùng của `diali12-tn-de8` 17, dải trên cùng của `diali11-ck2-de1` 18 quá mỏng nên số đứng ngoài hình, có chấm tròn trong dải và vạch nối; `diali12-gk2-de1` 25 có dải mỏng ở giữa nên vẽ cao 240 đơn vị thay cho 160.
+- Biểu đồ tròn: phần 6%, 7% ở đỉnh (`diali12-gk2-de1` 17, `diali12-tn-de8` 20) thì số đứng ngoài, có chấm và vạch nối; phần 7–10% (`diali12-ck2-de2` 15, `diali12-tn-de1` 17, `diali10-ck2-de1` 23) thì số cỡ 13, dời ra gần vành, nằm trọn trong phần.
+- Năm hình ngoài danh sách: `lsdl8-gk2-de1` 20 (6%), `diali12-tn-de4` 16 (11%), `toan12-ck2-de1` 13 và `toan12-ck2-ngau-nhien` 14 (đường tròn cắt số của vạch chia), `toan9-vao10-de8` đoạn `bai5` (“1,5 m” trên cạnh mái lều).
+- Phép đo ở bước L48 của `tests/e2e.js`: chữ có chữ số mà cạnh của một hình có tô đi qua hộp nét của một kí tự (mục 4.26 của [tests/README.md](../tests/README.md)). Chạy trên dữ liệu cũ ra đúng tám biểu đồ đã kể và năm hình trên; trên dữ liệu mới không còn hình nào.
+- Script môn đọc số đứng ngoài bằng `choSo` của `tests/doc-hinh.js`: số thuộc về phần có chấm tròn của vạch nối.
+
+**L76 · Câu lệch sách, phạm vi thi.** Đã mở ảnh trang sách trong OnUp-Book (lớp 4, tr. 8, 45; lớp 5, tr. 20).
+- `lsdl4-ck1-de1` 13: “dài hơn 1 000 km”; `lsdl4-ck1-de1` 2: đọc tên bản đồ trước, sau đó xem bảng chú giải; `lsdl5-ck1-de2` 10: “giữa tháng 4 năm 2023”; `van12-ck1-de2` 23: “Hy Lạp”. Ghi chú lớp 4 ở mục 3.4 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md) sửa theo.
+- `diali12-ck1-de1` 3: “Trường Sơn Bắc” thành “Tam Đảo”. Ba lựa chọn sai đều thấp hơn 2 600 m: Tam Đảo 1 592 m, Bạch Mã 1 450 m, Pu Sam Sao khoảng 1 925 m.
+- `scope` của `ck1-l4`, `ck1-l6` ghi bài từng môn, lấy từ lời dặn của các đề cùng kì. Máy đã có dữ liệu giữ chữ cũ đến Phiên UX31 (L79).
+- Bỏ câu “Khối … chưa bật nên đề chưa hiện với gia đình.” ở 164 chỗ trong chú thích của `data/banks/index.js`, `9-toan.js`, `12-ta.js`: khối 4–12 đã bật cả.
 
 ### Phiên 9am
 
@@ -1803,4 +1821,4 @@ Chỉ sửa `tests/`, tài liệu (và câu gần trùng lộ ra ở ý b), nên
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573). Phiên chờ làm: 9al (L73–L76), 9am (L77, L78): lời giao việc ở đầu bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); L79, L80 ở Phiên UX31 cùng bảng. Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #PRNEW). Phiên chờ làm: 9am (L77, L78): lời giao việc ở đầu bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md); L79, L80 ở Phiên UX31 cùng bảng. Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
