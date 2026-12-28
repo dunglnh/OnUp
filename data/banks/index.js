@@ -1311,6 +1311,12 @@ window.ONTAP_SEED_BANKS = [
       "Đường tiệm cận của đồ thị hàm số": [1, 1, 0], "Khảo sát sự biến thiên và vẽ đồ thị của hàm số": [1, 0, 1],
       "Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn": [0, 1, 1], "Vectơ trong không gian": [1, 1, 1], "Hệ trục toạ độ trong không gian": [1, 1, 0],
       "Biểu thức toạ độ của các phép toán vectơ": [1, 0, 1], "Khoảng biến thiên và khoảng tứ phân vị": [1, 1, 0], "Phương sai và độ lệch chuẩn": [1, 1, 1] } } },
+  /* Toán 12 · Cuối kì I · đề soạn theo đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N12-dc1-toan). Khung như
+     đề thật: 90 phút, 10 điểm; 12 câu nhiều lựa chọn 0,25 điểm, 4 câu đúng sai bốn ý 1 điểm (0,1 – 0,25 – 0,5 – 1), 6 câu trả lời ngắn
+     0,5 điểm. Soạn mới, không chép đề của Sở. Đề cố định, gắn vào ck1-l12, không ở from của toan12-ck1-ngau-nhien. Kiểm tra:
+     tests/theoso-toan12-ck1.js. */
+  { id: "toan12-ck1-hn2026", title: "Toán 12 · Cuối kì I · Theo đề Hà Nội 2026", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
+  { id: "toan12-ck1-hcm2026", title: "Toán 12 · Cuối kì I · Theo đề TP.HCM 2026", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
   /* Toán 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Toán 12 tập một, Bài 1–5: Chương I Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm
      số; bài tập cuối chương không có chủ đề riêng; Phiên N12-gk1-toan). Kì đã thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi
      theo đa số đề giữa kì I năm học 2026–2027 tra được (15/20 đề của các trường chỉ hỏi Chương I); lời dặn nhắc trường kiểm tra cả Bài 6–8
@@ -4724,11 +4730,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Khoa học máy tính · Làm quen với Khoa học dữ liệu", 1, "tn"]
   ],
   "12-toan.js": [
-    ["Tính đơn điệu và cực trị của hàm số", 44, "gk1 ck1 tn"], ["Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", 29, "gk1 ck1 tn"],
-    ["Đường tiệm cận của đồ thị hàm số", 23, "gk1 ck1 tn"], ["Khảo sát sự biến thiên và vẽ đồ thị của hàm số", 27, "gk1 ck1 tn"],
-    ["Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn", 27, "gk1 ck1 tn"], ["Vectơ trong không gian", 10, "ck1 tn"],
-    ["Hệ trục toạ độ trong không gian", 10, "ck1 tn"], ["Biểu thức toạ độ của các phép toán vectơ", 10, "ck1 tn"],
-    ["Khoảng biến thiên và khoảng tứ phân vị", 11, "ck1 tn"], ["Phương sai và độ lệch chuẩn", 13, "ck1 tn"], ["Nguyên hàm", 28, "gk2 ck2 tn"],
+    ["Tính đơn điệu và cực trị của hàm số", 52, "gk1 ck1 tn"], ["Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", 31, "gk1 ck1 tn"],
+    ["Đường tiệm cận của đồ thị hàm số", 26, "gk1 ck1 tn"], ["Khảo sát sự biến thiên và vẽ đồ thị của hàm số", 31, "gk1 ck1 tn"],
+    ["Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn", 31, "gk1 ck1 tn"], ["Vectơ trong không gian", 13, "ck1 tn"],
+    ["Hệ trục toạ độ trong không gian", 12, "ck1 tn"], ["Biểu thức toạ độ của các phép toán vectơ", 19, "ck1 tn"],
+    ["Khoảng biến thiên và khoảng tứ phân vị", 16, "ck1 tn"], ["Phương sai và độ lệch chuẩn", 17, "ck1 tn"], ["Nguyên hàm", 28, "gk2 ck2 tn"],
     ["Tích phân", 32, "gk2 ck2 tn"], ["Ứng dụng hình học của tích phân", 32, "gk2 ck2 tn"], ["Phương trình mặt phẳng", 29, "gk2 ck2 tn"],
     ["Phương trình đường thẳng trong không gian", 23, "gk2 ck2 tn"], ["Công thức tính góc trong không gian", 14, "ck2 tn"],
     ["Phương trình mặt cầu", 21, "ck2 tn"], ["Xác suất có điều kiện", 21, "ck2 tn"],
