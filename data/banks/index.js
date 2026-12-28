@@ -1349,6 +1349,12 @@ window.ONTAP_SEED_BANKS = [
       "Khả năng lớn lao của tiểu thuyết": [1, 1, 1], "Những thế giới thơ": [1, 1, 1], "Lập luận trong văn bản nghị luận": [1, 1, 1],
       "Yếu tố kì ảo trong truyện kể": [1, 1, 1], "Tiếng cười của hài kịch": [1, 1, 1], "Nói mỉa": [1, 0, 0], "Nghịch ngữ": [1, 0, 0],
       "Biện pháp tu từ trong thơ": [0, 1, 0], "Lỗi logic": [1, 1, 0], "Lỗi câu mơ hồ": [1, 0, 1], "Điển cố": [1, 1, 0], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 12 · Cuối kì I · đề soạn theo đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N12-dc1-van).
+     Khung như đề thật: 90 phút, tự luận, 10 điểm; Hà Nội đọc hiểu một bài thơ 4 điểm, viết bài nghị luận xã hội khoảng 600 chữ 6 điểm;
+     TP.HCM đọc hiểu một văn bản nghị luận 5 điểm, viết bài so sánh, đánh giá hai bài thơ 5 điểm. Soạn mới, không chép đề của Sở. Đề cố
+     định, gắn vào ck1-l12, không ở from của van12-ck1-ngau-nhien. Kiểm tra: tests/theoso-van12-ck1.js. */
+  { id: "van12-ck1-hn2026", title: "Ngữ văn 12 · Cuối kì I · Theo đề Hà Nội 2026", grade: 12, subject: "Ngữ văn", minutes: 90, n: 6, file: "12-van.js", pts: 10 },
+  { id: "van12-ck1-hcm2026", title: "Ngữ văn 12 · Cuối kì I · Theo đề TP.HCM 2026", grade: 12, subject: "Ngữ văn", minutes: 90, n: 6, file: "12-van.js", pts: 10 },
   /* Ngữ văn 12 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 12 tập một, Bài 1–2; Phiên N12-gk1-van). Kì đã thi
      (2–13/11/2026), đề dùng cho năm học 2027–2028. Phạm vi theo đề cương giữa kì I của VietJack (tiểu thuyết hiện đại, phong cách
      hiện thực, biểu tượng, yếu tố siêu thực, phong cách cổ điển, lãng mạn) và đề mẫu của hoatieu.vn; lời dặn nhắc trường kiểm tra
