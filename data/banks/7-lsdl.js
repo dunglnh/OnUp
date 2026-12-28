@@ -309,7 +309,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Ta vừa thắng trận nhưng nước Tống lớn hơn ta nhiều lần. Giữ quan hệ tốt thì tránh được một cuộc chiến mới, dân yên tâm cày cấy, triều đình có thời gian củng cố đất nước.", lv: 3 },
       { topic: "Dân cư, xã hội châu Á", type: "num", q: "Năm 2020, cả thế giới có 34 siêu đô thị (từ 10 triệu dân), trong đó 21 siêu đô thị ở châu Á. Số siêu đô thị ở châu Á chiếm bao nhiêu phần trăm của cả thế giới? (Viết số nguyên gần nhất.)", ans: 62, unit: "%", tol: 0.5,
         x: "21 : 34 × 100 ≈ 61,8, viết gọn thành 62%. Như vậy, cứ 10 siêu đô thị thì khoảng 6 nơi thuộc châu lục này.", lv: 3 },
-      { topic: "Dân cư, xã hội châu Á", type: "num", q: "Năm 2020, châu Á có khoảng 4,64 tỉ người, 51,1% trong số đó sống ở đô thị. Khi ấy, số người sống ở đô thị của châu Á khoảng bao nhiêu tỉ? (Viết kết quả có một chữ số sau dấu phẩy.)", ans: 2.4, unit: "tỉ", tol: 0.05,
+      { topic: "Dân cư, xã hội châu Á", type: "num", q: "Năm 2020, châu Á có khoảng 4,64 tỉ người, 51,1% trong số đó sống ở đô thị. Khi ấy, số người sống ở đô thị của châu Á khoảng bao nhiêu tỉ? (Viết kết quả có một chữ số sau dấu phẩy.)", ans: 2.4, unit: "tỉ người", tol: 0.05,
         x: "4,64 × 51,1 : 100 ≈ 2,37, viết gọn thành 2,4 tỉ người. Riêng con số này đã nhiều hơn số dân của cả châu Phi năm đó (khoảng 1,34 tỉ người).", lv: 3 },
       { topic: "Dân cư, xã hội châu Á", type: "match", q: "Xem phim tài liệu về châu Á, bạn có thể gặp những cảnh sau. Nối mỗi cảnh với tôn giáo có liên quan.",
         l: ["Dòng người hành hương đổ về Méc-ca, A-rập Xê-út", "Các nhà sư ngồi thiền dưới gốc bồ đề", "Người dân tắm ở sông Hằng, dâng hoa lên thần Si-va"],

@@ -36,6 +36,8 @@
    { type: "tf4",  q: "Đề chung", o: ["ý a", "ý b", "ý c", "ý d"], a: [true, false, true, true], x: "..." }
                    // đúng/sai 4 ý, chấm từng ý như đề thi tốt nghiệp: đúng 1/2/3/4 ý được 0,1/0,25/0,5/1 câu
    { type: "num",  q: "...", ans: 2.5, tol: 0.1, unit: "kg", x: "..." }   // trả lời ngắn bằng số; tol (sai số cho phép), unit không bắt buộc
+                   // unit ghi đủ như đề hỏi ("triệu đồng", không "triệu": con gõ kèm đơn vị thì app so cả chữ của unit), từ 11 chữ trở xuống (đứng
+                   // cùng hàng với ô nhập).
                    // đáp án là phân số: ans là chuỗi "a/b" (ví dụ "2/3", "-3/4"; mẫu số khác 0); số nguyên, số thập phân vẫn ghi dạng số.
                    // Chấm theo giá trị (6/8, 0,75 cũng đúng với "3/4"), hiện đáp án đúng "2/3". Ô nhập có nút ± và nút "/" (bàn phím số
                    // của iPhone không có hai dấu này). Đề bắt viết phân số tối giản thì dùng câu điền (so chữ).
@@ -752,7 +754,7 @@ window.ONTAP_SEED_BANKS = [
      Bài 1–3; Chương II Phương trình và bất phương trình bậc nhất một ẩn, Bài 4–6; Chương IV Hệ thức lượng trong tam giác vuông, Bài
      11–12; Phiên N9-gk1-toan). Phạm vi theo phân phối chương trình dạy song song đại số, hình học (tuần 1–8) và ma trận đề giữa kì I
      trên hoatieu.vn (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md; đọc ngày 30/10/2026: Chương I 30%, Chương II 35%, Chương IV 35%,
-     không có Chương III); trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường (note của đề có ghi). Khối 9 chưa bật (data/grades.js) nên đề chưa hiện với gia đình.
+     không có Chương III); trường dạy theo thứ tự sách (Chương I–III) thì xem đề cương của trường (note của đề có ghi).
      Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu
      trên 8 chủ đề theo tên bài (chữ chủ đề như kho cuối kì I): đại số 17 câu (Chương I 8, Chương II 9), hình học 8 câu. Hai đề cố
      định chia đúng ma trận, câu riêng ở ô nào cũng gấp đôi số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút
@@ -770,8 +772,8 @@ window.ONTAP_SEED_BANKS = [
 
   /* Toán 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 9 tập một, Bài 1–17: Chương I Phương trình và hệ hai phương trình bậc
      nhất hai ẩn, Chương II Phương trình và bất phương trình bậc nhất một ẩn, Chương III Căn bậc hai và căn bậc ba, Chương IV Hệ thức
-     lượng trong tam giác vuông, Chương V Đường tròn; Phiên N9-ck1-toan). Khối 9 chưa bật (data/grades.js) nên đề chưa hiện với gia
-     đình. Kho câu = 94 câu riêng trong file (Phiên BS9-hk1-toan thêm 44 câu cuối để chín chủ đề Bài 7–10, 13–17 có 10 câu chấm tự
+     lượng trong tam giác vuông, Chương V Đường tròn; Phiên N9-ck1-toan).
+     Kho câu = 94 câu riêng trong file (Phiên BS9-hk1-toan thêm 44 câu cuối để chín chủ đề Bài 7–10, 13–17 có 10 câu chấm tự
      động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 17 chủ đề theo bài (chữ chủ đề theo tên bài của sách, vài tên rút gọn): đại số (Chương I–III) 14 câu, hình
      học (Chương IV–V) 11 câu, gần khung đề cuối kì I theo Công văn 7991. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng từ
@@ -798,8 +800,8 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 9 tập hai: Chương VI Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn,
      Bài 18–21; Chương IX Đường tròn ngoại tiếp và đường tròn nội tiếp, Bài 27–30; Phiên N9-gk2-toan). Phạm vi theo các đề giữa kì II
      tra ngày 28/10/2026 (ma trận theo Công văn 7991 trên hoatieu.vn, hai đề trên 2048.vn: đều gồm Chương VI và Chương IX, không có
-     Chương VII); trường dạy Chương VII, VIII trước Chương IX thì xem đề cương của trường (note của đề có ghi). Khối 9 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
+     Chương VII); trường dạy Chương VII, VIII trước Chương IX thì xem đề cương của trường (note của đề có ghi).
+     Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
      độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 8 chủ đề theo tên Bài 18–21, 27–30 của sách: đại số 14 câu, hình học 11
      câu. Hai đề cố định chia đúng ma trận, câu riêng ở ô nào cũng gấp đôi số câu ô đó rút, nên ô (chủ đề, mức) nào cũng có gấp bốn
      số câu ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Ba câu tự luận chỉ ở ba ô Vận dụng rút 1 câu (Định lí Viète
@@ -815,7 +817,7 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 9 · Kiểm tra cuối năm học (Kết nối tri thức, Toán 9 tập hai, Bài 18–32; Phiên N9-ck2-toan). Trọng tâm phần sau giữa kì II:
      Chương VII Tần số và tần số tương đối (Bài 22–24), Chương VIII Xác suất của biến cố trong một số mô hình xác suất đơn giản (Bài
      25–26), Chương X Một số hình khối trong thực tiễn (Bài 31–32); ôn Chương VI, IX (phạm vi kho giữa kì II toan9-gk2-*), không có câu
-     ôn học kì I. Khối 9 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 58 câu riêng trong file (Phiên BS9-nho thêm 8
+     ôn học kì I. Kho câu = 58 câu riêng trong file (Phiên BS9-nho thêm 8
      câu cuối để bốn chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7 câu trên 15 chủ đề theo tên bài của sách: 17 câu
      Chương VII, VIII, X (thống kê 7, xác suất 5, hình khối 5) và 8 câu ôn (Chương VI 4, Chương IX 4; chữ chủ đề như kho giữa kì II).
@@ -838,7 +840,7 @@ window.ONTAP_SEED_BANKS = [
      xác suất, Bài 4 lập biểu thức, Bài 5 đo lường thực tế, Bài 6 bài toán thực tế dẫn đến phương trình, bất phương trình hoặc hệ,
      Bài 7 hình học phẳng về đường tròn 3 điểm). Mỗi ý là một câu tự luận tự chấm (15 ý mỗi đề), nên đề chỉ có điểm tự chấm, không có
      kết quả vào điểm trung bình. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong
-     data/banks/9-toan.js. Khối 9 chưa bật nên đề chưa hiện với gia đình. */
+     data/banks/9-toan.js. */
   { id: "toan9-vao10-de1", title: "Toán 9 · Thi thử vào 10 · Đề 1", grade: 9, subject: "Toán", minutes: 120, n: 15, file: "9-toan.js", pts: 10 },
   { id: "toan9-vao10-de2", title: "Toán 9 · Thi thử vào 10 · Đề 2", grade: 9, subject: "Toán", minutes: 120, n: 15, file: "9-toan.js", pts: 10 },
   { id: "toan9-vao10-de3", title: "Toán 9 · Thi thử vào 10 · Đề 3", grade: 9, subject: "Toán", minutes: 120, n: 15, file: "9-toan.js", pts: 10 },
@@ -852,7 +854,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Ngữ văn 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Ngữ văn 9 tập một, Bài 1–3; Phiên N9-gk1-van). Phạm vi là mặc định PO
      chọn (đề giữa kì I tra được ghi “tuần 1 đến tuần 9”, mỗi bài khoảng 3 tuần); note nhắc trường thi đến Bài 2 hoặc Bài 4 đối
-     chiếu đề cương. Khối 9 chưa bật nên đề chưa hiện với gia đình. Kho câu = 30 câu riêng trong file (3 đoạn đọc, 3 câu Viết;
+     chiếu đề cương. Kho câu = 30 câu riêng trong file (3 đoạn đọc, 3 câu Viết;
      Phiên BS9-hk1-van thêm 6 câu cuối để hai chủ đề “Điệp thanh, điệp vần”, “Chữ Nôm và chữ quốc ngữ” có 10 câu cho đề “Ôn chủ đề”) +
      50 câu của 2 đề cố định (mỗi đề 3 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
      câu, như kho Ngữ văn 6 giữa kì I: ba chủ đề đọc hiểu theo tên Bài 1–3, mỗi chủ đề [1, 1, 2] (đoạn 4 câu mức 1-2-3-3), nên lần
@@ -867,8 +869,8 @@ window.ONTAP_SEED_BANKS = [
       "Điển tích, điển cố": [2, 1, 0], "Một số yếu tố Hán Việt dễ nhầm lẫn": [1, 2, 0], "Biện pháp tu từ chơi chữ": [2, 1, 0],
       "Điệp thanh, điệp vần": [1, 1, 0], "Chữ Nôm và chữ quốc ngữ": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
-  /* Ngữ văn 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 9 tập một, Bài 1–5; Phiên N9-ck1-van). Khối 9 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 56 câu riêng trong file (5 đoạn đọc, 3 câu Viết; Phiên BS9-hk1-van thêm 31 câu cuối để sáu chủ đề
+  /* Ngữ văn 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 9 tập một, Bài 1–5; Phiên N9-ck1-van).
+     Kho câu = 56 câu riêng trong file (5 đoạn đọc, 3 câu Viết; Phiên BS9-hk1-van thêm 31 câu cuối để sáu chủ đề
      của Bài 4, 5 có 10 câu cho đề “Ôn chủ đề”; hai chủ đề đọc hiểu Bài 4, 5 mỗi chủ đề nhận một câu lẻ, chỉ rút khi đã làm hết các
      đoạn của chủ đề) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
      [1, 1, 1] (đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 9 câu Tiếng Việt theo chín chủ đề
@@ -891,8 +893,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "van9-ck1-hn2026", title: "Ngữ văn 9 · Cuối kì I · Theo đề Hà Nội 2026", grade: 9, subject: "Ngữ văn", minutes: 90, n: 6, file: "9-van.js", pts: 10 },
   { id: "van9-ck1-hcm2026", title: "Ngữ văn 9 · Cuối kì I · Theo đề TP.HCM 2026", grade: 9, subject: "Ngữ văn", minutes: 90, n: 6, file: "9-van.js", pts: 10 },
 
-  /* Ngữ văn 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–7; Phiên N9-gk2-van). Khối 9 chưa bật nên đề
-     chưa hiện với gia đình. Kho câu = 45 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 18 câu Tiếng Việt cuối
+  /* Ngữ văn 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–7; Phiên N9-gk2-van).
+     Kho câu = 45 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 18 câu Tiếng Việt cuối
      để sáu chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma
      trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, như kho Ngữ văn 6 giữa kì II: hai bài
      đọc (Bài 6, 7) mỗi bài 7 câu, rút theo đoạn (truyện trinh thám [2, 2, 3]: đoạn 4 câu mức 1-2-3-3 và đoạn 3 câu mức 1-2-3; thơ
@@ -908,8 +910,8 @@ window.ONTAP_SEED_BANKS = [
       "Phương tiện nối các vế câu ghép": [1, 0, 0], "Lựa chọn câu đơn hoặc câu ghép": [0, 1, 1], "Nghĩa của từ ngữ": [1, 1, 0], "Sự phát triển của từ vựng": [1, 1, 0],
       "Biện pháp tu từ": [1, 0, 0], "Viết": [0, 0, 1] } } },
 
-  /* Ngữ văn 9 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N9-ck2-van). Khối 9
-     chưa bật nên đề chưa hiện với gia đình. Kho câu = 39 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 12 câu
+  /* Ngữ văn 9 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 9 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N9-ck2-van).
+     Kho câu = 39 câu riêng trong file (4 đoạn đọc, 3 câu Viết; Phiên BS9-nho thêm 12 câu
      Tiếng Việt cuối để ba chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào
      cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, như kho Ngữ văn 6 cuối
      năm: bốn chủ đề đọc hiểu theo tên Bài 6–9, Bài 6, 7 mỗi bài [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, 9 mỗi bài [1, 1, 2] (đoạn
@@ -930,7 +932,7 @@ window.ONTAP_SEED_BANKS = [
      năm 2026: 120 phút, 10 điểm; Phần I một văn bản văn học (đọc hiểu 3 điểm, đoạn văn nghị luận văn học khoảng 200 chữ 2 điểm),
      Phần II một văn bản nghị luận hoặc thông tin (đọc hiểu 1 điểm, bài văn nghị luận xã hội 4 điểm). Đề cố định, không có đề ngẫu
      nhiên (pts không đi với pool). Câu đọc hiểu phần lớn chấm tự động, câu viết và câu nêu ý kiến tự chấm; cách viết ở đầu phần đề
-     này trong data/banks/9-van.js. Khối 9 chưa bật nên đề chưa hiện với gia đình. Đề 1: truyện ngắn, văn bản nghị luận; Đề 2: thơ tám
+     này trong data/banks/9-van.js. Đề 1: truyện ngắn, văn bản nghị luận; Đề 2: thơ tám
      chữ, văn bản thông tin; Đề 3 (Phiên N9-vao10-van-b): du kí, văn bản nghị luận; Đề 4: thơ tự do, văn bản thông tin; Đề 5 (Phiên
      N9-vao10-van-c): truyện khoa học viễn tưởng, văn bản nghị luận; Đề 6: tuỳ bút, văn bản thông tin. */
   { id: "van9-vao10-de1", title: "Ngữ văn 9 · Thi thử vào 10 · Đề 1", grade: 9, subject: "Ngữ văn", minutes: 120, n: 10, file: "9-van.js", pts: 10, auto: 3 },
@@ -941,7 +943,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "van9-vao10-de6", title: "Ngữ văn 9 · Thi thử vào 10 · Đề 6", grade: 9, subject: "Ngữ văn", minutes: 120, n: 10, file: "9-van.js", pts: 10, auto: 3.5 },
 
   /* Tiếng Anh 9 · Kiểm tra giữa học kì I (Global Success 9, Units 1–3, Review 1; Phiên N9-gk1-ta). Phạm vi theo đề, đề cương giữa kì I
-     tra được (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md). Khối 9 chưa bật nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong
+     tra được (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md). Kho câu = 25 câu riêng trong
      file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
      câu: Pronunciation 3 (nguyên âm của Unit 1, nguyên âm đôi của Unit 2, /h/, /r/ của Unit 3), Unit 1, 2, 3 mỗi Unit 6, Reading 4 (một
      đoạn 4 câu mức 1-1-2-3). Chữ chủ đề như kho cuối kì I (đề “Ôn chủ đề” rút chung câu của hai kho). Hai đề cố định và câu riêng đều
@@ -953,8 +955,8 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [2, 1, 0], "Unit 1 · Local Community": [2, 2, 2], "Unit 2 · City Life": [2, 2, 2],
       "Unit 3 · Healthy Living for Teens": [2, 2, 2], "Reading": [2, 1, 1] } } },
 
-  /* Tiếng Anh 9 · Kiểm tra cuối học kì I (Global Success 9, Units 1–6, Review 1, 2; Phiên N9-ck1-ta). Khối 9 chưa bật nên đề chưa hiện
-     với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức
+  /* Tiếng Anh 9 · Kiểm tra cuối học kì I (Global Success 9, Units 1–6, Review 1, 2; Phiên N9-ck1-ta).
+     Kho câu = 25 câu riêng trong file (1 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức
      độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (nguyên âm của Unit 1, 2, âm /h/ của Unit 3, /j/ của Unit 5),
      Unit 1, 2, 3, 6 mỗi Unit 3, Unit 4, 5 mỗi Unit 4, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định và câu riêng đều chia đúng
      ma trận nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
@@ -966,8 +968,8 @@ window.ONTAP_SEED_BANKS = [
       "Unit 3 · Healthy Living for Teens": [1, 1, 1], "Unit 4 · Remembering the Past": [2, 1, 1], "Unit 5 · Our Experiences": [2, 1, 1],
       "Unit 6 · Vietnamese Lifestyle: Then and Now": [1, 1, 1], "Reading": [1, 1, 1] } } },
 
-  /* Tiếng Anh 9 · Kiểm tra giữa học kì II (Global Success 9, Units 7–9, Review 3; Phiên N9-gk2-ta). Khối 9 chưa bật nên đề chưa hiện
-     với gia đình. Kho câu = 29 câu riêng trong file (1 đoạn đọc; Phiên BS9-nho thêm 4 câu Review of Units 1–6 cuối để chủ đề có 10 câu cho
+  /* Tiếng Anh 9 · Kiểm tra giữa học kì II (Global Success 9, Units 7–9, Review 3; Phiên N9-gk2-ta).
+     Kho câu = 29 câu riêng trong file (1 đoạn đọc; Phiên BS9-nho thêm 4 câu Review of Units 1–6 cuối để chủ đề có 10 câu cho
      đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
      câu: Pronunciation 3 (âm /sl/, /sn/ của Unit 7, trọng âm từ tận cùng -ic, -ious của
      Unit 8, -ion, -ity của Unit 9), Unit 7, 8 mỗi Unit 6, Unit 9 5, Review of Units 1–6 2 (ngữ pháp của học kì I), Reading 3 (một đoạn
@@ -980,8 +982,8 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [2, 1, 0], "Unit 7 · Natural Wonders of the World": [2, 2, 2], "Unit 8 · Tourism": [3, 2, 1],
       "Unit 9 · World Englishes": [2, 1, 2], "Review of Units 1–6": [0, 1, 1], "Reading": [1, 1, 1] } } },
 
-  /* Tiếng Anh 9 · Kiểm tra cuối năm học (Global Success 9, Units 7–12, Review 3, 4, trọng tâm Units 10–12; Phiên N9-ck2-ta). Khối 9
-     chưa bật nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (1 đoạn đọc; Phiên BS9-nho thêm 1 câu Unit 11 cuối để
+  /* Tiếng Anh 9 · Kiểm tra cuối năm học (Global Success 9, Units 7–12, Review 3, 4, trọng tâm Units 10–12; Phiên N9-ck2-ta).
+     Kho câu = 26 câu riêng trong file (1 đoạn đọc; Phiên BS9-nho thêm 1 câu Unit 11 cuối để
      chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm /sl/, /sn/ của Unit 7, trọng âm
      từ tận cùng -ic, -ious, -ion, -ity của Unit 8, 9; Unit 10–12 dạy ngữ điệu, không hỏi được bằng chữ), Unit 7, 8, 9, 11 mỗi Unit 3,
      Unit 10, 12 mỗi Unit 4, Reading 3 (một đoạn 3 câu mức 1-2-3, bài đọc theo chủ đề Unit 10–12). Hai đề cố định và 25 câu riêng
@@ -1005,8 +1007,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "ta9-vao10-de5", title: "Tiếng Anh 9 · Thi thử vào 10 · Đề 5", grade: 9, subject: "Tiếng Anh", minutes: 90, n: 40, file: "9-ta.js", pts: 10 },
   { id: "ta9-vao10-de6", title: "Tiếng Anh 9 · Thi thử vào 10 · Đề 6", grade: 9, subject: "Tiếng Anh", minutes: 90, n: 40, file: "9-ta.js", pts: 10 },
 
-  /* KHTN 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk1-khtn). Khối 9 chưa bật nên đề chưa hiện với
-     gia đình. Phạm vi mặc định PO chọn, phần chung của ma trận đề giữa kì I và phân phối chương trình dạy song song ba phân môn (nguồn ở
+  /* KHTN 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk1-khtn).
+     Phạm vi mặc định PO chọn, phần chung của ma trận đề giữa kì I và phân phối chương trình dạy song song ba phân môn (nguồn ở
      mục 7 của docs/KE-HOACH-NOI-DUNG.md): Bài 1 (dụng cụ, hoá chất) 2 câu, Vật lí Bài 2–5 8 câu, Hoá học Bài 22–25 8 câu, Sinh học
      Bài 36–38 7 câu; trường dạy theo thứ tự khác thì xem đề cương của trường (note của đề có ghi). Kho câu = 38 câu riêng trong file
      (Phiên BS9-hk1-khtn-a thêm 13 câu cuối để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu
@@ -1023,8 +1025,8 @@ window.ONTAP_SEED_BANKS = [
       "Alkene": [0, 1, 1], "Nguồn nhiên liệu": [1, 1, 0], "Khái quát về di truyền học": [1, 1, 0],
       "Các quy luật di truyền của Mendel": [1, 1, 1], "Nucleic acid và gene": [1, 0, 1] } } },
 
-  /* KHTN 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-ck1-khtn). Khối 9 chưa bật nên đề chưa hiện
-     với gia đình. Phạm vi theo phân phối chương trình dạy song song ba phân môn (nguồn ghi ở Pull Request của phiên): Vật lí Bài 2–10
+  /* KHTN 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-ck1-khtn).
+     Phạm vi theo phân phối chương trình dạy song song ba phân môn (nguồn ghi ở Pull Request của phiên): Vật lí Bài 2–10
      (Chương I Năng lượng cơ học, Chương II Ánh sáng) 9 câu, Hoá học Bài 22–32 (Chương VII–IX) 10 câu, Sinh học Bài 36–41 (Chương XI)
      6 câu; số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 116 câu riêng trong file (25 câu đầu; 49 câu của Phiên BS9-hk1-khtn-a cho
      bảy chủ đề Bài 6–10, 39–41 và 42 câu của Phiên BS9-hk1-khtn-b cho sáu chủ đề Bài 26–32, để chủ đề nào cũng có 10 câu chấm tự động cho
@@ -1043,8 +1045,8 @@ window.ONTAP_SEED_BANKS = [
       "Nucleic acid và gene": [0, 1, 0], "Tái bản DNA và phiên mã tạo RNA": [0, 0, 1],
       "Dịch mã và mối quan hệ từ gene đến tính trạng": [0, 1, 0], "Đột biến gene": [1, 0, 0] } } },
 
-  /* KHTN 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk2-khtn). Khối 9 chưa bật nên đề chưa hiện
-     với gia đình. Phạm vi theo phân phối chương trình dạy song song ba phân môn, tiếp sau kho cuối kì I (nguồn ghi ở Pull Request của
+  /* KHTN 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-gk2-khtn).
+     Phạm vi theo phân phối chương trình dạy song song ba phân môn, tiếp sau kho cuối kì I (nguồn ghi ở Pull Request của
      phiên): Vật lí Bài 11–13 (Chương III Điện) 7 câu, Hoá học Bài 18–21 (Chương VI) 11 câu, Sinh học Bài 42–46 (Chương XII) 7 câu;
      số câu mỗi phân môn theo số tiết của phạm vi. Kho câu = 53 câu riêng trong file (Phiên BS9-khtn thêm 28 câu để mỗi chủ đề có 10
      câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7
@@ -1059,8 +1061,8 @@ window.ONTAP_SEED_BANKS = [
       "Sự khác nhau cơ bản giữa phi kim và kim loại": [1, 1, 0], "Nhiễm sắc thể và bộ nhiễm sắc thể": [1, 1, 0], "Nguyên phân và giảm phân": [1, 0, 1],
       "Nhiễm sắc thể giới tính và cơ chế xác định giới tính": [1, 0, 0], "Di truyền liên kết": [0, 1, 0], "Đột biến nhiễm sắc thể": [1, 0, 0] } } },
 
-  /* KHTN 9 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-ck2-khtn). Khối 9 chưa bật nên đề chưa hiện với
-     gia đình. Phạm vi cả học kì II theo phân phối chương trình dạy song song ba phân môn, trọng tâm phần sau giữa kì II (nguồn ghi ở
+  /* KHTN 9 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học tự nhiên 9; Phiên N9-ck2-khtn).
+     Phạm vi cả học kì II theo phân phối chương trình dạy song song ba phân môn, trọng tâm phần sau giữa kì II (nguồn ghi ở
      Pull Request của phiên): Vật lí Bài 11–17 (trọng tâm Bài 14–17) 8 câu, Hoá học Bài 18–21 và Bài 33–35 (trọng tâm Bài 33–35) 10
      câu, Sinh học Bài 42–51 (trọng tâm Bài 47–51) 7 câu; số câu mỗi phân môn theo số tiết (Hoá học 2 tiết mỗi tuần, Vật lí, Sinh học
      mỗi môn 1 tiết). Kho câu = 91 câu riêng trong file (Phiên BS9-khtn thêm 66 câu để mỗi chủ đề có 10 câu chấm tự động cho đề “Ôn
@@ -1150,8 +1152,8 @@ window.ONTAP_SEED_BANKS = [
       "Vùng Bắc Trung Bộ": [0, 1, 0], "Vùng Duyên hải Nam Trung Bộ và Tây Nguyên": [1, 0, 0], "Vùng Đông Nam Bộ": [1, 1, 0],
       "Vùng Đồng bằng sông Cửu Long": [2, 1, 2], "Biển, đảo Việt Nam": [1, 1, 2] } } },
 
-  /* GDCD 9 · Kiểm tra giữa học kì I (Kết nối tri thức; Bài 1–3; Phiên N9-gk1-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia
-     đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu,
+  /* GDCD 9 · Kiểm tra giữa học kì I (Kết nối tri thức; Bài 1–3; Phiên N9-gk1-lsdl-gdcd).
+     Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu,
      theo khung đề định kì (Công văn 7991): Sống có lí tưởng, Khoan dung mỗi bài 8 câu, Tích cực tham gia các hoạt động cộng đồng 9 câu
      (chữ chủ đề như kho cuối kì I), câu tình huống là chính. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp
      đôi số câu ô đó rút. */
@@ -1161,8 +1163,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["gdcd9-gk1-de1", "gdcd9-gk1-de2"], matrix: {
       "Sống có lí tưởng": [3, 3, 2], "Khoan dung": [3, 3, 2], "Hoạt động cộng đồng": [4, 2, 3] } } },
 
-  /* GDCD 9 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N9-ck1-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia
-     đình. Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Bài 4, 5; Phiên BS6-hk1-lsdl-a), câu nào cũng có mức độ. Ma trận [Biết,
+  /* GDCD 9 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N9-ck1-lsdl-gdcd).
+     Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Bài 4, 5; Phiên BS6-hk1-lsdl-a), câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): Bài 1–5 mỗi bài 4 câu, Bài 6 Quản lí thời gian hiệu quả 5
      câu, bài nào cũng có câu xử lí tình huống. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "gdcd9-ck1-de1", title: "GDCD 9 · Cuối kì I · Đề 1", grade: 9, subject: "GDCD", minutes: 35, n: 25, file: "9-gdcd.js" },
@@ -1173,7 +1175,7 @@ window.ONTAP_SEED_BANKS = [
       "Khách quan và công bằng": [1, 2, 1], "Bảo vệ hoà bình": [2, 1, 1], "Quản lí thời gian hiệu quả": [1, 2, 2] } } },
 
   /* GDCD 9 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7 Thích ứng với thay đổi, Bài 8 Tiêu dùng thông minh, 3 câu ôn Bài 6;
-     Phiên N9-gk2-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng),
+     Phiên N9-gk2-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định (không có câu riêng),
      câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề định kì (Công văn 7991): Bài 6 3 câu, Bài 7,
      Bài 8 mỗi bài 11 câu, câu tình huống là chính. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số
      câu ô đó rút. */
@@ -1184,7 +1186,7 @@ window.ONTAP_SEED_BANKS = [
       "Quản lí thời gian hiệu quả": [1, 1, 1], "Thích ứng với thay đổi": [4, 4, 3], "Tiêu dùng thông minh": [5, 3, 3] } } },
 
   /* GDCD 9 · Kiểm tra cuối năm học (Kết nối tri thức; Bài 7–10, trọng tâm Bài 9 Vi phạm pháp luật và trách nhiệm pháp lí, Bài 10
-     Quyền tự do kinh doanh và nghĩa vụ nộp thuế; Phiên N9-ck2-lsdl-gdcd). Khối 9 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50
+     Quyền tự do kinh doanh và nghĩa vụ nộp thuế; Phiên N9-ck2-lsdl-gdcd). Kho câu = 50
      câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung đề
      định kì (Công văn 7991): Bài 7 3 câu, Bài 8 4 câu, Bài 9, Bài 10 mỗi bài 9 câu, câu tình huống là chính. Hai đề cố định chia đúng
      theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -1195,8 +1197,8 @@ window.ONTAP_SEED_BANKS = [
       "Thích ứng với thay đổi": [1, 1, 1], "Tiêu dùng thông minh": [2, 1, 1], "Vi phạm pháp luật và trách nhiệm pháp lí": [4, 3, 2],
       "Quyền tự do kinh doanh và nghĩa vụ nộp thuế": [3, 3, 3] } } },
 
-  /* Tin học 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Tin học 9, Bài 1–4; Phiên N9-gk1-tin-congnghe). Khối 9 chưa bật nên đề
-     chưa hiện với gia đình. Phạm vi theo đề giữa kì I tra được (Bài 1, 2, 4; Bài 3 là bài thực hành của Bài 2, hỏi qua tình huống ở
+  /* Tin học 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Tin học 9, Bài 1–4; Phiên N9-gk1-tin-congnghe).
+     Phạm vi theo đề giữa kì I tra được (Bài 1, 2, 4; Bài 3 là bài thực hành của Bài 2, hỏi qua tình huống ở
      chủ đề của Bài 2); chữ chủ đề như kho cuối kì I (đề “Ôn chủ đề” rút chung câu hai kho). Kho câu = 50 câu của 2 đề cố định, không
      có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7: Bài 1, Bài 4 mỗi bài 8 câu, Bài 2 (cả Bài 3) 9 câu; hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -1206,8 +1208,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin9-gk1-de1", "tin9-gk1-de2"], matrix: {
       "Thế giới kĩ thuật số": [4, 2, 2], "Thông tin trong giải quyết vấn đề": [3, 3, 3], "Một số vấn đề pháp lí về sử dụng dịch vụ Internet": [3, 3, 2] } } },
 
-  /* Tin học 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 9, Bài 1–8; Phiên N9-ck1-tin-congnghe). Khối 9 chưa bật nên đề chưa
-     hiện với gia đình. Năm chủ đề theo năm bài lí thuyết (Bài 1, 2, 4, 5, 7; ba bài thực hành 3, 6, 8 hỏi qua tình huống ở chủ đề của
+  /* Tin học 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 9, Bài 1–8; Phiên N9-ck1-tin-congnghe).
+     Năm chủ đề theo năm bài lí thuyết (Bài 1, 2, 4, 5, 7; ba bài thực hành 3, 6, 8 hỏi qua tình huống ở chủ đề của
      bài đi trước), số câu mỗi chủ đề theo số tiết. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Ô Hiểu của Bài 2
      chỉ rút 1 câu: hai câu ở ô đó (nối tình huống với tiêu chí đánh giá chất lượng thông tin; điền tên tiêu chí) không cùng một đề. */
@@ -1219,7 +1221,7 @@ window.ONTAP_SEED_BANKS = [
       "Phần mềm mô phỏng": [2, 2, 1], "Trình bày thông tin trong trao đổi và hợp tác": [2, 3, 1] } } },
 
   /* Công nghệ 9 · Kiểm tra giữa học kì I (Kết nối tri thức, Công nghệ 9 – Định hướng nghề nghiệp, mô đun bắt buộc, Bài 1–3; Phiên
-     N9-gk1-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Phạm vi theo đề giữa kì I tra được; chữ chủ đề như kho cuối
+     N9-gk1-tin-congnghe). Phạm vi theo đề giữa kì I tra được; chữ chủ đề như kho cuối
      kì I (đề “Ôn chủ đề” rút chung câu các kho). Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7: Bài 1, Bài 2 mỗi bài 7 câu, Bài 3 11 câu (có phần tìm thông tin, đọc số liệu thị trường lao động); hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -1231,7 +1233,7 @@ window.ONTAP_SEED_BANKS = [
       "Thị trường lao động kĩ thuật, công nghệ": [3, 4, 4] } } },
 
   /* Công nghệ 9 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 9 – Định hướng nghề nghiệp, mô đun bắt buộc, Bài 1–5; Phiên
-     N9-ck1-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Trường dạy mô đun tự chọn ở học kì I thì đối chiếu đề cương
+     N9-ck1-tin-congnghe). Trường dạy mô đun tự chọn ở học kì I thì đối chiếu đề cương
      (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên năm chủ đề
      theo tên bài (vài tên rút gọn), số câu mỗi chủ đề theo số tiết; hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
      gấp đôi số câu ô đó rút. */
@@ -1244,7 +1246,7 @@ window.ONTAP_SEED_BANKS = [
       "Tự đánh giá mức độ phù hợp với nghề": [1, 1, 1] } } },
 
   /* Tin học 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 9, Chủ đề 4 phần a. Sử dụng bảng tính điện tử nâng cao, Bài 9a–13a;
-     Phiên N9-gk2-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Trường học phần b. Làm quen với phần mềm làm video thì
+     Phiên N9-gk2-tin-congnghe). Trường học phần b. Làm quen với phần mềm làm video thì
      đề không hợp (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên
      năm chủ đề theo tên bài, mỗi bài 5 câu; hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút.
      Ô Hiểu của Hàm COUNTIF chỉ rút 1 câu: hai câu ở ô đó (công thức sau khi sao chép, vì sao vùng có dấu $) không cùng một đề. */
@@ -1256,7 +1258,7 @@ window.ONTAP_SEED_BANKS = [
       "Hoàn thiện bảng tính quản lí tài chính gia đình": [2, 2, 1] } } },
 
   /* Công nghệ 9 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 9 – Trải nghiệm nghề nghiệp, mô đun Lắp đặt mạng điện trong nhà,
-     Bài 1–4; Phiên N9-gk2-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Trường học mô đun khác hoặc học Định hướng nghề
+     Bài 1–4; Phiên N9-gk2-tin-congnghe). Trường học mô đun khác hoặc học Định hướng nghề
      nghiệp ở học kì II thì đối chiếu đề cương (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7 trên bốn chủ đề theo tên bài (Bài 4 rút gọn), mỗi đề 5, 5, 7, 8 câu; hai đề cố định chia đúng ma trận,
      nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -1268,7 +1270,7 @@ window.ONTAP_SEED_BANKS = [
       "Thiết kế mạng điện trong nhà": [2, 3, 2], "Vật liệu, thiết bị và dụng cụ lắp đặt mạng điện": [3, 2, 3] } } },
 
   /* Tin học 9 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 9: ôn Chủ đề 4 phần a, Bài 9a–13a; trọng tâm Bài 14–17; Phiên
-     N9-ck2-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia đình. Trường học phần b. Làm quen với phần mềm làm video thì phần
+     N9-ck2-tin-congnghe). Trường học phần b. Làm quen với phần mềm làm video thì phần
      bảng tính của đề không hợp (lời dặn của đề). Kho câu = 6 câu riêng trong file (Phiên BS9-nho thêm để Bài 14, 16, 17 mỗi bài có 10 câu cho đề “Ôn chủ đề”)
      + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7: mỗi đề 7 câu ôn Bài 9a–13a (chữ chủ đề như kho giữa kì II)
      và 18 câu Bài 14–17; hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
@@ -1281,8 +1283,8 @@ window.ONTAP_SEED_BANKS = [
       "Lập chương trình máy tính": [1, 1, 2], "Tin học và thế giới nghề nghiệp": [2, 1, 1] } } },
 
   /* Công nghệ 9 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 9 – Trải nghiệm nghề nghiệp, mô đun Lắp đặt mạng điện trong nhà,
-     Bài 1–7, trọng tâm Bài 5–7; 2 câu ôn Định hướng nghề nghiệp; Phiên N9-ck2-tin-congnghe). Khối 9 chưa bật nên đề chưa hiện với gia
-     đình. Trường học mô đun khác hoặc học Định hướng nghề nghiệp ở học kì II thì đối chiếu đề cương (lời dặn của đề). Kho câu = 2 câu
+     Bài 1–7, trọng tâm Bài 5–7; 2 câu ôn Định hướng nghề nghiệp; Phiên N9-ck2-tin-congnghe).
+     Trường học mô đun khác hoặc học Định hướng nghề nghiệp ở học kì II thì đối chiếu đề cương (lời dặn của đề). Kho câu = 2 câu
      riêng trong file (Phiên BS9-nho thêm để Bài 7 có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7: mỗi đề 6 câu ôn Bài 1–4, 17 câu Bài 5–7 và 2 câu ôn Định hướng nghề nghiệp (chữ chủ đề như kho giữa kì II, cuối
      kì I); hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút. */
@@ -1297,8 +1299,8 @@ window.ONTAP_SEED_BANKS = [
 
   /* Toán 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 12 tập một, Bài 1–10: Chương I Ứng dụng đạo hàm để khảo sát và vẽ đồ
      thị hàm số, Chương II Vectơ và hệ trục toạ độ trong không gian, Chương III Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép
-     nhóm; không có chủ đề riêng cho Hoạt động thực hành trải nghiệm; Phiên N12-ck1-toan). Khối 12 chưa bật (data/grades.js) nên đề chưa
-     hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     nhóm; không có chủ đề riêng cho Hoạt động thực hành trải nghiệm; Phiên N12-ck1-toan).
+     Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên Bài 1–10 (tên Bài 5 rút gọn): Chương I 13 câu, Chương II 7 câu, Chương III 5 câu,
      gần thời lượng của ba chương. Hai đề cố định và phần câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu
      ô đó rút và học sinh đã làm một đề cố định vẫn gặp câu mới. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Ứng dụng đạo hàm để giải
@@ -1333,8 +1335,8 @@ window.ONTAP_SEED_BANKS = [
       "Đường tiệm cận của đồ thị hàm số": [2, 1, 1], "Khảo sát sự biến thiên và vẽ đồ thị của hàm số": [2, 1, 2],
       "Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn": [1, 2, 1] } } },
 
-  /* Ngữ văn 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 12 tập một, Bài 1–5; Phiên N12-ck1-van). Khối 12 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu Viết) + 3 câu Viết
+  /* Ngữ văn 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 12 tập một, Bài 1–5; Phiên N12-ck1-van).
+     Kho câu = 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu Viết) + 3 câu Viết
      riêng trong file, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Ngữ văn 9 cuối kì I: năm chủ đề đọc
      hiểu theo tên Bài 1–5, mỗi chủ đề [1, 1, 1] (đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn một đoạn mỗi bài, đúng mức; 9 câu
      Tiếng Việt theo sáu chủ đề của bốn mục Thực hành tiếng Việt Bài 1–4 (Bài 5 không có mục này; Biết 5, Hiểu 3, Vận dụng 1: sửa câu mơ
@@ -1364,8 +1366,8 @@ window.ONTAP_SEED_BANKS = [
       "Khả năng lớn lao của tiểu thuyết": [2, 2, 2], "Những thế giới thơ": [2, 2, 2], "Nói mỉa": [2, 1, 1], "Nghịch ngữ": [2, 1, 1],
       "Biện pháp tu từ trong thơ": [2, 2, 0], "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 12 · Kiểm tra cuối học kì I (Global Success 12, Units 1–5, Review 1, 2; Phiên N12-ck1-ta). Khối 12 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố
+  /* Tiếng Anh 12 · Kiểm tra cuối học kì I (Global Success 12, Units 1–5, Review 1, 2; Phiên N12-ck1-ta).
+     Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố
      định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Tiếng Anh 9
      cuối kì I, trọng tâm Units 4–5: Pronunciation 2 (nguyên âm đôi của Unit 1–3; trọng âm trong câu của Unit 4, 5), Unit 1, 2, 3 mỗi
      Unit 3, Unit 4, 5 mỗi Unit 4, Cloze 3 (một đoạn điền 3 chỗ trống mức 1-2-3, như phần điền đoạn văn của đề thi tốt nghiệp),
@@ -1393,7 +1395,7 @@ window.ONTAP_SEED_BANKS = [
       "Unit 3 · Green Living": [2, 2, 2], "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
 
   /* Vật lí 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Vật lí 12, Bài 1–13: Chương I Vật lí nhiệt, Chương II Khí lí tưởng, trọng
-     tâm Chương II; Phiên N12-ck1-vatli-hoahoc). Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Trường đã học thêm
+     tâm Chương II; Phiên N12-ck1-vatli-hoahoc). Trường đã học thêm
      Bài 14–15 (Từ trường) trước khi kiểm tra thì đối chiếu đề cương (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu
      riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ đề theo tên Bài 1–6, 8–12 (tên Bài 12 rút gọn; Bài 7, 13 là bài
      tập nên không ra chủ đề riêng): Chương I 11 câu, Chương II 14 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
@@ -1426,8 +1428,8 @@ window.ONTAP_SEED_BANKS = [
 
   /* Hoá học 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Hoá học 12, Bài 1–15: Chương 1–4 và Bài 15 Thế điện cực và nguồn điện hoá
      học của Chương 5, trọng tâm Chương 3–5; Phiên N12-ck1-vatli-hoahoc). Phạm vi theo nguồn đa số (đề cương, đề học kì I dừng ở Bài 15);
-     Bài 16 Điện phân để sang kho giữa kì II, trường đã học Bài 16 thì đối chiếu đề cương (lời dặn của đề). Khối 12 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ
+     Bài 16 Điện phân để sang kho giữa kì II, trường đã học Bài 16 thì đối chiếu đề cương (lời dặn của đề).
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ
      đề theo tên bài (các bài ôn tập chương không ra chủ đề riêng): Chương 1–2 9 câu, Chương 3–4 12 câu, Bài 15 4 câu. Hai đề cố định
      chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Ester –
      Lipid; Tinh bột và cellulose): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1458,7 +1460,7 @@ window.ONTAP_SEED_BANKS = [
   /* Sinh học 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Sinh học 12, Phần bốn Di truyền học, Bài 1–18: Chương 1 Di truyền phân tử,
      Chương 2 Di truyền nhiễm sắc thể, Chương 3 Mở rộng học thuyết di truyền nhiễm sắc thể, Chương 4 Di truyền quần thể, trọng tâm Bài 7–18;
      Phiên N12-ck1-sinhhoc-ktpl). Phạm vi theo ma trận cuối kì I tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương của trường.
-     Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận
      [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 15 chủ đề theo tên bài (Bài 6, 14, 17 là bài thực hành nên không ra chủ đề riêng):
      Chương 1 7 câu, Chương 2 14 câu, Chương 3 2 câu, Chương 4 2 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
      gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Học thuyết di truyền Mendel; Di truyền học quần thể): mỗi lần
@@ -1492,7 +1494,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* GDKT&PL 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần một Giáo dục kinh tế, Bài 1–7, trọng
      tâm Bài 4–7; Phiên N12-ck1-sinhhoc-ktpl). Phạm vi theo đề cương học kì I tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương
-     của trường. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; câu tình huống là
+     của trường. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; câu tình huống là
      chính. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài: Bài 1–3 mỗi bài 3 câu, Bài 4–7 mỗi bài 4 câu. Hai
      đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận (Đề 1) ở ô Vận dụng rút 1
      câu của “Quản lí thu, chi trong gia đình”: mỗi lần rút nhiều nhất 1 câu tự luận. */
@@ -1519,7 +1521,7 @@ window.ONTAP_SEED_BANKS = [
   /* Lịch sử 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Lịch sử 12, Bài 1–8: Chủ đề 1 Thế giới trong và sau Chiến tranh lạnh, Chủ đề 2
      ASEAN: những chặng đường lịch sử, Chủ đề 3 đến hết Bài 8, trọng tâm Bài 6–8; Phiên N12-ck1-lichsu-diali). Phạm vi theo ma trận cuối kì I
      và đề học kì I năm học 2025–2026 tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương của trường (có đề cương gồm Bài 6–11).
-     Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng]
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 8 chủ đề theo tên bài (tên Bài 4 rút gọn): Bài 1–5 mỗi bài 2 câu, Bài 6–8 mỗi bài 5 câu. Hai đề cố định chia đúng
      ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Trật tự thế giới sau
      Chiến tranh lạnh; kháng chiến chống thực dân Pháp): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1548,8 +1550,8 @@ window.ONTAP_SEED_BANKS = [
 
   /* Địa lí 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Địa lí 12 bản chỉnh sửa năm 2026, Bài 1–19: Phần 1 Địa lí tự nhiên, Phần 2 Địa lí
      dân cư, Phần 3 đến hết công nghiệp, trọng tâm Bài 11–19; Phiên N12-ck1-lichsu-diali). Phạm vi theo hai ma trận cuối kì I tra được; lời
-     dặn của đề nhắc phụ huynh đối chiếu đề cương của trường (một kế hoạch dạy học dừng học kì I ở dân cư). Khối 12 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 14 chủ đề
+     dặn của đề nhắc phụ huynh đối chiếu đề cương của trường (một kế hoạch dạy học dừng học kì I ở dân cư).
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 14 chủ đề
      theo tên bài (bài thực hành không ra chủ đề riêng; tên Bài 5 rút gọn): Phần 1 4 câu, Phần 2 3 câu, Phần 3 18 câu. Hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (lâm nghiệp và thuỷ
      sản; Một số ngành công nghiệp): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1582,7 +1584,7 @@ window.ONTAP_SEED_BANKS = [
   /* Tin học 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 12, phần chung của hai sách Định hướng Tin học ứng dụng và Định hướng
      Khoa học máy tính, Bài 1–12: Chủ đề 1 Trí tuệ nhân tạo, Chủ đề 2 Mạng máy tính và Internet, Chủ đề 3 Bài 6, Chủ đề 4 HTML Bài 7–12,
      trọng tâm Bài 7–12; Phiên N12-ck1-tin-congnghe). Phạm vi theo ma trận cuối kì I tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề
-     cương của trường (có đề học kì I hỏi cả CSS, Bài 13–17). Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố
+     cương của trường (có đề học kì I hỏi cả CSS, Bài 13–17). Kho câu = 50 câu của 2 đề cố
      định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 12 chủ đề theo tên bài: Bài 1–6 11 câu (bài thực hành
      Bài 5 một câu tình huống), Bài 7–12 14 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút.
      Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1609,7 +1611,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Công nghệ 12 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần một Công nghệ điện, Chương I–IV,
      Bài 1–12, trọng tâm Chương II–IV; Phiên N12-ck1-tin-congnghe). Phạm vi theo ma trận cuối kì I tra được (hai nguồn khác cùng Bài 1–12);
-     trường học sách Lâm nghiệp – Thuỷ sản hay đã học sang Phần hai thì đối chiếu đề cương (lời dặn của đề). Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu
+     trường học sách Lâm nghiệp – Thuỷ sản hay đã học sang Phần hai thì đối chiếu đề cương (lời dặn của đề). Kho câu = 50 câu
      của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 12 chủ đề theo tên bài: Chương I 4 câu,
      Chương II 11 câu, Chương III 6 câu, Chương IV 4 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô
      đó rút. Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1634,8 +1636,8 @@ window.ONTAP_SEED_BANKS = [
       "Mạch điện xoay chiều ba pha": [2, 1, 2], "Hệ thống điện quốc gia": [2, 1, 1], "Sản xuất điện năng": [1, 2, 1],
       "Mạng điện sản xuất quy mô nhỏ": [1, 1, 1], "Mạng điện hạ áp dùng trong sinh hoạt": [1, 1, 1] } } },
 
-  /* Toán 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 5 tập một, Bài 1–35; Phiên N5-ck1-toan). Khối 5 chưa bật (data/grades.js)
-     nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+  /* Toán 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 5 tập một, Bài 1–35; Phiên N5-ck1-toan).
+     Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 15 chủ đề, trọng tâm Chủ đề 2, 4, 5 của sách: ôn tập và bổ sung (phân số
      thập phân, hỗn số, cộng, trừ phân số) 4 câu, số thập phân 6, đơn vị đo diện tích 2, các phép tính với số thập phân 6, hình phẳng 7.
      Mỗi ô (chủ đề, mức) rút 1 câu và có 4 câu: một câu ở mỗi đề cố định, hai câu riêng, nên học sinh đã làm một đề cố định vẫn gặp câu
@@ -1650,8 +1652,8 @@ window.ONTAP_SEED_BANKS = [
       "Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001": [1, 0, 0], "Hình tam giác": [1, 0, 1], "Hình thang": [0, 1, 1],
       "Hình tròn": [1, 1, 1] } } },
 
-  /* Tiếng Việt 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Tiếng Việt 5 tập một, tuần 1–18, Bài 1–32; Phiên N5-ck1-tv). Khối 5 chưa
-     bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 53 câu riêng trong file (4 đoạn đọc, 5 câu Viết) + 50 câu của 2 đề cố
+  /* Tiếng Việt 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Tiếng Việt 5 tập một, tuần 1–18, Bài 1–32; Phiên N5-ck1-tv).
+     Kho câu = 53 câu riêng trong file (4 đoạn đọc, 5 câu Viết) + 50 câu của 2 đề cố
      định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, trong đó 7 câu Đọc hiểu (đoạn 4
      câu mức 1-1-2-3 và đoạn 3 câu mức 1-2-3), 17 câu Luyện từ và câu chia theo số bài Luyện từ và câu của sách (danh từ, động từ, tính
      từ 2; đại từ 3; từ đồng nghĩa, từ đa nghĩa, sử dụng từ điển, dấu gạch ngang, điệp từ và điệp ngữ, kết từ mỗi chủ đề 2), 1 câu Viết
@@ -1663,8 +1665,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tv5-ck1-de1", "tv5-ck1-de2"], matrix: {
       "Đọc hiểu": [3, 2, 2], "Danh từ, động từ, tính từ": [1, 1, 0], "Đại từ": [1, 1, 1], "Từ đồng nghĩa": [1, 0, 1], "Từ đa nghĩa": [1, 1, 0],
       "Sử dụng từ điển": [1, 1, 0], "Dấu gạch ngang": [1, 1, 0], "Biện pháp điệp từ, điệp ngữ": [0, 1, 1], "Kết từ": [1, 0, 1], "Viết": [0, 0, 1] } } },
-  /* Tiếng Việt 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Tiếng Việt 5 tập hai, tuần 19–26, Bài 1–16; Phiên N5-gk2-tv). Khối 5
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 59 câu riêng trong file (4 đoạn đọc, 5 câu Viết; Phiên
+  /* Tiếng Việt 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Tiếng Việt 5 tập hai, tuần 19–26, Bài 1–16; Phiên N5-gk2-tv).
+     Kho câu = 59 câu riêng trong file (4 đoạn đọc, 5 câu Viết; Phiên
      BS5-toan-tv thêm 6 câu liên kết câu cuối) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo
      Thông tư 27/2020: 10 – 8 – 7 câu, trong đó 7 câu Đọc hiểu (đoạn 4 câu mức 1-1-2-3 và đoạn 3 câu mức 1-2-3), 17 câu Luyện từ và
      câu theo số bài Luyện từ và câu của sách (cách nối các vế câu ghép 4 vì có hai bài; câu đơn và câu ghép 3; câu ghép, liên kết câu
@@ -1679,7 +1681,7 @@ window.ONTAP_SEED_BANKS = [
       "Liên kết câu bằng cách lặp từ ngữ": [1, 1, 0], "Liên kết câu bằng từ ngữ nối": [1, 0, 1], "Liên kết câu bằng từ ngữ thay thế": [1, 1, 0],
       "Liên kết câu trong đoạn văn": [1, 1, 0], "Viết": [0, 0, 1] } } },
   /* Tiếng Việt 5 · Kiểm tra cuối năm học (Kết nối tri thức, Tiếng Việt 5 tập hai, trọng tâm tuần 28–34, Bài 17–30; Phiên N5-ck2-tv).
-     Khối 5 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 59 câu riêng trong file (4 đoạn đọc, 5 câu Viết; Phiên
+     Kho câu = 59 câu riêng trong file (4 đoạn đọc, 5 câu Viết; Phiên
      BS5-toan-tv thêm 6 câu viết hoa danh từ chung cuối) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, trong đó 7 câu Đọc hiểu (đoạn 4 câu mức 1-1-2-3 và đoạn 3 câu mức 1-2-3), 17 câu
      Luyện từ và câu theo các bài Luyện từ và câu của Bài 17–29 (đại từ 2, kết từ 1, từ đồng nghĩa 2, từ đa nghĩa 1, câu ghép 2, viết
@@ -1708,8 +1710,8 @@ window.ONTAP_SEED_BANKS = [
       "Đọc hiểu": [3, 2, 2], "Danh từ, động từ, tính từ": [1, 1, 1], "Đại từ": [2, 2, 2], "Từ đồng nghĩa": [2, 1, 1], "Từ đa nghĩa": [2, 2, 0],
       "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 5 · Kiểm tra cuối học kì I (Global Success 5 tập một, Units 1–10, Review 1–2; Phiên N5-ck1-ta). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
+  /* Tiếng Anh 5 · Kiểm tra cuối học kì I (Global Success 5 tập một, Units 1–10, Review 1–2; Phiên N5-ck1-ta).
+     Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức
      độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 4, 9 ba câu), Reading 3 câu một
      đoạn đọc (mức 1-2-3). Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận: mỗi ô rút 1 câu và có từ 3 câu (một câu ở mỗi đề cố
      định, một câu riêng; 34 câu riêng sau: Phiên BS4-9-hk1-ta), nên học sinh đã làm một đề cố định vẫn gặp câu mới. Không có câu nghe, câu
@@ -1722,8 +1724,8 @@ window.ONTAP_SEED_BANKS = [
       "Unit 4 · Our Free-Time Activities": [1, 1, 1], "Unit 5 · My Future Job": [1, 1, 0], "Unit 6 · Our School Rooms": [1, 0, 1],
       "Unit 7 · Our Favourite School Activities": [0, 1, 1], "Unit 8 · In Our Classroom": [1, 1, 0], "Unit 9 · Our Outdoor Activities": [1, 1, 1],
       "Unit 10 · Our School Trip": [1, 0, 1], "Reading": [1, 1, 1] } } },
-  /* Tiếng Anh 5 · Kiểm tra cuối năm học (Global Success 5 tập hai, Units 11–20, Review 3–4; Phiên N5-ck2-ta). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 59 câu riêng trong file (Phiên BS4-5-ta thêm 34 câu để mỗi Unit 11–20 có
+  /* Tiếng Anh 5 · Kiểm tra cuối năm học (Global Success 5 tập hai, Units 11–20, Review 3–4; Phiên N5-ck2-ta).
+     Kho câu = 59 câu riêng trong file (Phiên BS4-5-ta thêm 34 câu để mỗi Unit 11–20 có
      10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
      10 – 8 – 7 câu, mỗi Unit 2–3 câu (Unit 11, 14 ba câu), Reading 3 câu một đoạn đọc (mức 1-2-3). Hai đề cố định và 25 câu riêng đầu
      đều chia đúng ma trận: mỗi ô rút 1 câu và có từ 3 câu (một câu ở mỗi đề cố định, một câu riêng trở lên), nên học sinh đã làm một đề
@@ -1737,8 +1739,8 @@ window.ONTAP_SEED_BANKS = [
       "Unit 17 · Stories for Children": [1, 1, 0], "Unit 18 · Means of Transport": [0, 1, 1], "Unit 19 · Places of Interest": [1, 0, 1],
       "Unit 20 · Our Summer Holidays": [1, 1, 0], "Reading": [1, 1, 1] } } },
 
-  /* Khoa học 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học 5, Bài 1–17; Phiên N5-ck1-khoahoc). Khối 5 chưa bật (data/grades.js)
-     nên đề chưa hiện với gia đình. Kho câu = 90 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+  /* Khoa học 5 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học 5, Bài 1–17; Phiên N5-ck1-khoahoc).
+     Kho câu = 90 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 14 chủ đề theo tên bài (Bài 6, 12, 17 là ôn tập, không có chủ đề riêng):
      Chất 9 câu (Bài 1–5), Năng lượng 9 câu (Bài 7–11), Thực vật và động vật 7 câu (Bài 13–16). Mỗi ô (chủ đề, mức) rút 1 câu; hai đề
      cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên BS5-hk1-khoahoc thêm 65 câu
@@ -1752,8 +1754,8 @@ window.ONTAP_SEED_BANKS = [
       "Sử dụng năng lượng điện": [0, 1, 1], "Mạch điện, vật dẫn điện và vật cách điện": [1, 1, 1], "Năng lượng chất đốt": [1, 0, 1],
       "Năng lượng mặt trời, gió, nước chảy": [0, 1, 0], "Sinh sản của thực vật có hoa": [1, 1, 0], "Sự phát triển của cây con": [1, 0, 1],
       "Sinh sản của động vật": [1, 0, 0], "Vòng đời của động vật": [0, 1, 1] } } },
-  /* Khoa học 5 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học 5, Bài 18–29; Phiên N5-ck2-khoahoc). Khối 5 chưa bật (data/grades.js)
-     nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
+  /* Khoa học 5 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học 5, Bài 18–29; Phiên N5-ck2-khoahoc).
+     Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
      Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 10 chủ đề theo tên bài (Bài 21, 27, 30 là ôn tập, không có chủ đề riêng):
      Vi khuẩn 8 câu (Bài 18–20), Con người và sức khoẻ 12 câu (Bài 22–26), Sinh vật và môi trường 5 câu (Bài 28–29). Mỗi ô (chủ đề, mức)
      rút 1 câu; hai đề cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh đã làm một đề cố định vẫn gặp câu mới. Phiên BS4-5-khoahoc
@@ -1782,8 +1784,8 @@ window.ONTAP_SEED_BANKS = [
       "Vương quốc Phù Nam": [1, 1, 0], "Vương quốc Chăm-pa": [1, 1, 0], "Đấu tranh giành độc lập thời kì Bắc thuộc": [1, 1, 1],
       "Triều Lý và việc định đô ở Thăng Long": [1, 0, 1], "Triều Trần xây dựng đất nước, kháng chiến chống Mông – Nguyên": [1, 1, 1] } } },
 
-  /* Lịch sử và Địa lí 5 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 12–27; Phiên N5-ck2-lsdl). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 110 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma
+  /* Lịch sử và Địa lí 5 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026, Bài 12–27; Phiên N5-ck2-lsdl).
+     Kho câu = 110 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma
      trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 16 chủ đề theo tên Bài 12–27 (Bài 28 là ôn tập): Lịch sử Việt Nam
      (Bài 12–17) và văn minh Ai Cập, Hy Lạp (Bài 24–25) 13 câu; các nước láng giềng, châu lục và đại dương, dân số, xây dựng thế giới (Bài
      18–23, 26–27) 12 câu; mỗi bài 1–2 câu. Mỗi ô (chủ đề, mức) rút 1 câu; hai đề cố định và 25 câu riêng đầu mỗi ô một câu, nên học sinh
@@ -1844,7 +1846,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Toán 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 12 tập hai, Bài 11–15: Chương IV Nguyên hàm và tích phân, Chương V Phương
      pháp toạ độ trong không gian đến Bài 15; trọng tâm Chương IV; không có chủ đề riêng cho Hoạt động thực hành trải nghiệm; Phiên
-     N12-gk2-toan). Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề
+     N12-gk2-toan). Kho câu = 25 câu riêng trong file + 50 câu của 2 đề
      cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 5 chủ đề theo tên Bài 11–15: Chương IV 15 câu,
      Chương V 10 câu. Hai đề cố định và phần câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Hai
      câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Tích phân; Phương trình đường thẳng trong không gian): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1855,8 +1857,8 @@ window.ONTAP_SEED_BANKS = [
       "Nguyên hàm": [2, 2, 1], "Tích phân": [2, 2, 1], "Ứng dụng hình học của tích phân": [2, 1, 2], "Phương trình mặt phẳng": [2, 2, 2],
       "Phương trình đường thẳng trong không gian": [2, 1, 1] } } },
 
-  /* Ngữ văn 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–7; Phiên N12-gk2-van). Khối 12 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 2 câu
+  /* Ngữ văn 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–7; Phiên N12-gk2-van).
+     Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 2 câu
      riêng trong file (Phiên BS12 thêm để chủ đề «Biện pháp làm tăng tính phủ định» có 10 câu cho đề “Ôn chủ đề”), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề
      [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài: Bài 6 một bài thơ chữ Hán của Hồ Chí Minh và một văn bản nghị luận, Bài 7
@@ -1871,8 +1873,8 @@ window.ONTAP_SEED_BANKS = [
       "Biện pháp làm tăng tính khẳng định": [2, 1, 1], "Biện pháp làm tăng tính phủ định": [2, 1, 0],
       "Ngôn ngữ trang trọng và ngôn ngữ thân mật": [2, 2, 1], "Viết": [0, 0, 1] } } },
 
-  /* Tiếng Anh 12 · Kiểm tra giữa học kì II (Global Success 12, Units 6–7 và ôn Units 1–5; Phiên N12-gk2-ta). Khối 12 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo đề cương giữa kì II (Units 6–7); trường đã học Unit 8 thì đối chiếu đề
+  /* Tiếng Anh 12 · Kiểm tra giữa học kì II (Global Success 12, Units 6–7 và ôn Units 1–5; Phiên N12-gk2-ta).
+     Phạm vi theo đề cương giữa kì II (Units 6–7); trường đã học Unit 8 thì đối chiếu đề
      cương của trường (lời dặn của đề). Kho câu = 29 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm 4 câu Review of Units
      1–5 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (từ đồng âm của
      Unit 6, âm /r/ nối của Unit 7), Unit 6 8, Unit 7 7 (ô Hiểu, Vận dụng của mỗi Unit rút 2 câu: một câu ngữ pháp, một câu khác),
@@ -1887,7 +1889,7 @@ window.ONTAP_SEED_BANKS = [
       "Review of Units 1–5": [0, 1, 1], "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
 
   /* Vật lí 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 12, Chương III Từ trường, Bài 14–20, trọng tâm Bài 16–19; Phiên
-     N12-gk2-vatli-hoahoc). Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Trường đã học sang Chương IV (Vật lí hạt
+     N12-gk2-vatli-hoahoc). Trường đã học sang Chương IV (Vật lí hạt
      nhân) trước khi kiểm tra thì đối chiếu đề cương (lời dặn của đề). Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận
      [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên Bài 14–19 (Bài 20 là bài tập nên không ra chủ đề riêng): Bài 14–15 8
      câu, Bài 16–19 17 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận
@@ -1903,7 +1905,7 @@ window.ONTAP_SEED_BANKS = [
   /* Hoá học 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 12, Bài 16, Chương 6 Đại cương về kim loại Bài 18–23, Bài 24 Nguyên tố
      nhóm IA; trọng tâm Chương 6; Phiên N12-gk2-vatli-hoahoc). Phạm vi theo nguồn đa số (hai nguồn giữa kì II đều không có Bài 25, nên
      Bài 25 để sang kho cuối năm); trường đã kiểm tra Bài 16 ở cuối kì I, trường mới học hết Chương 6 hay đã học Bài 25 thì xem lời dặn
-     của đề. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để
+     của đề. Kho câu = 50 câu của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để
      chủ đề «Cấu tạo và liên kết trong tinh thể kim loại» có 10 câu cho đề “Ôn chủ đề”). Ma trận [Biết, Hiểu,
      Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài (Bài 23 ôn tập chương không ra chủ đề riêng): Bài 16 4 câu, Chương 6 17 câu,
      Bài 24 4 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô
@@ -1918,7 +1920,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Sinh học 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 12, Bài 19–24: Chương 5 Bằng chứng và các học thuyết tiến hoá,
      Chương 6 Môi trường và sinh thái học quần thể; Phiên N12-gk2-sinhhoc-ktpl). Phạm vi theo ma trận giữa kì II tra được; lời dặn của
-     đề nhắc phụ huynh đối chiếu đề cương của trường. Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu
+     đề nhắc phụ huynh đối chiếu đề cương của trường. Kho câu = 50 câu
      của 2 đề cố định + 2 câu riêng trong file (Phiên BS12 thêm để chủ đề «Các bằng chứng tiến hoá» có 10 câu cho đề “Ôn chủ đề”).
      Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo tên Bài 19–24 (Bài 25 là
      bài thực hành nên không ra chủ đề riêng): Chương 5 16 câu, Chương 6 9 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức)
@@ -1934,7 +1936,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* GDKT&PL 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần hai Giáo dục pháp luật, Bài 8–11;
      Phiên N12-gk2-sinhhoc-ktpl). Phạm vi theo đề cương, ma trận giữa kì II tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương
-     của trường. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; câu tình huống là
+     của trường. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; câu tình huống là
      chính. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 4 chủ đề theo tên bài (tên Bài 9 rút gọn): Bài 8 7 câu, Bài 9 6 câu,
      Bài 10 7 câu, Bài 11 5 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự
      luận (Đề 1) ở ô Vận dụng rút 1 câu của “Quyền và nghĩa vụ của công dân trong học tập”: mỗi lần rút nhiều nhất 1 câu tự luận. */
@@ -1949,7 +1951,7 @@ window.ONTAP_SEED_BANKS = [
   /* Lịch sử 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Lịch sử 12, Bài 10–13: Chủ đề 4 Công cuộc Đổi mới ở Việt Nam từ năm 1986 đến
      nay, Chủ đề 5 đến hết Bài 13; Phiên N12-gk2-lichsu-diali). Phạm vi theo nguồn đa số tra được (ma trận giữa học kì II của một trường,
      đề cương giữa kì II đều bắt đầu từ Bài 10, khung kế hoạch dạy học đặt học kì II từ Bài 10), khác mặc định ban đầu Bài 9–13; lời dặn của đề nhắc phụ huynh
-     đối chiếu đề cương khi trường kiểm tra cả Bài 9 hoặc Bài 14. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề
+     đối chiếu đề cương khi trường kiểm tra cả Bài 9 hoặc Bài 14. Kho câu = 50 câu của 2 đề
      cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 4 chủ đề theo tên bài (tên Bài 11–13 rút gọn): Bài 10
      5 câu, Bài 11 8 câu, Bài 12 6 câu, Bài 13 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó
      rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Bài 10; Bài 13): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1963,8 +1965,8 @@ window.ONTAP_SEED_BANKS = [
 
   /* Địa lí 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Địa lí 12 bản chỉnh sửa năm 2026, Bài 20–27: Phần 3 các ngành dịch vụ, Phần 4
      Trung du và miền núi phía Bắc, Đồng bằng sông Hồng, Bắc Trung Bộ; Phiên N12-gk2-lichsu-diali). Phạm vi theo ma trận giữa học kì II và
-     đề giữa kì II tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương khi trường kiểm tra cả Bài 28. Khối 12 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề
+     đề giữa kì II tra được; lời dặn của đề nhắc phụ huynh đối chiếu đề cương khi trường kiểm tra cả Bài 28.
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề
      theo tên bài (bài thực hành Bài 23, 26 không ra chủ đề riêng; tên Bài 20 rút gọn): phần dịch vụ 13 câu, phần vùng 12 câu. Hai đề cố
      định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Thương
      mại và du lịch; Đồng bằng sông Hồng): mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -1980,7 +1982,7 @@ window.ONTAP_SEED_BANKS = [
      Khoa học máy tính, Chủ đề 4 phần CSS Bài 13–17 và Chủ đề 5 Bài 19–20; Bài 18, 21 không ra chủ đề riêng; Phiên N12-gk2-tin-congnghe).
      Phạm vi theo nguồn đa số tra được (đề cương giữa kì II của một trường: Bài 16–21; một đề giữa kì II: CSS và nghề sửa chữa, bảo trì,
      quản trị), khác mặc định ban đầu Bài 13–18; lời dặn của đề nhắc phụ huynh đối chiếu đề cương khi trường chỉ kiểm tra phần CSS hay kiểm
-     tra cả Bài 21. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết,
+     tra cả Bài 21. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài: CSS 19 câu, hướng nghiệp 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ
      đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "tin12-gk2-de1", title: "Tin học 12 · Giữa kì II · Đề 1", grade: 12, subject: "Tin học", minutes: 45, n: 25, file: "12-tin.js" },
@@ -1994,8 +1996,8 @@ window.ONTAP_SEED_BANKS = [
   /* Công nghệ 12 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần hai Công nghệ điện tử,
      Chương V–VII: Bài 13–16, 18–19, trọng tâm Chương VI; Bài 17, 20 thực hành không ra chủ đề riêng; Phiên N12-gk2-tin-congnghe). Phạm vi
      theo đề cương, đề giữa kì II tra được (một đề cương dừng ở Chương VI, một đề có cả Chương VII), giữ mặc định; lời dặn của đề nhắc phụ
-     huynh đối chiếu đề cương khi trường học sách Lâm nghiệp – Thuỷ sản hay chỉ kiểm tra đến Chương VI. Khối 12 chưa bật nên đề chưa hiện
-     với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo
+     huynh đối chiếu đề cương khi trường học sách Lâm nghiệp – Thuỷ sản hay chỉ kiểm tra đến Chương VI.
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 6 chủ đề theo
      tên bài: Chương V 6 câu, Chương VI 13 câu, Chương VII 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi
      số câu ô đó rút. Câu tự luận ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "congnghe12-gk2-de1", title: "Công nghệ 12 · Giữa kì II · Đề 1", grade: 12, subject: "Công nghệ", minutes: 45, n: 25, file: "12-congnghe.js" },
@@ -2008,8 +2010,8 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 12 · Kiểm tra cuối năm học (Kết nối tri thức, Toán 12 tập hai, Bài 11–19; Phiên N12-ck2-toan). Trọng tâm phần sau giữa kì II:
      Bài 16 Công thức tính góc trong không gian, Bài 17 Phương trình mặt cầu (Chương V), Bài 18 Xác suất có điều kiện, Bài 19 Công thức
      xác suất toàn phần và công thức Bayes (Chương VI); ôn Bài 11–15 (phạm vi kho giữa kì II toan12-gk2-*), không có câu ôn học kì I,
-     không có chủ đề riêng cho Hoạt động thực hành trải nghiệm, Bài tập ôn tập cuối năm. Khối 12 chưa bật (data/grades.js) nên đề chưa
-     hiện với gia đình. Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
+     không có chủ đề riêng cho Hoạt động thực hành trải nghiệm, Bài tập ôn tập cuối năm.
+     Kho câu = 25 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7 câu trên 9 chủ đề theo tên bài của sách: 17 câu Bài 16–19 (góc, mặt cầu 9; xác suất 8) và 8 câu ôn Bài 11–15 (chữ
      chủ đề như kho giữa kì II). Hai đề cố định và phần câu riêng đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô
      đó rút. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Công thức tính góc trong không gian; Xác suất có điều kiện): mỗi lần rút
@@ -2026,7 +2028,7 @@ window.ONTAP_SEED_BANKS = [
      phút, 10 điểm, 22 câu: Phần I 12 câu nhiều lựa chọn (3 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), Phần III 6 câu trả lời ngắn (3
      điểm). App chấm tự động cả ba phần như đề thật. Phạm vi chủ yếu Toán 12 cả năm, phần còn lại Toán 11 và một câu Toán 10 (ma trận đề
      tham khảo năm 2025). Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong
-     data/banks/12-toan.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     data/banks/12-toan.js. */
   { id: "toan12-tn-de1", title: "Toán 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
   { id: "toan12-tn-de2", title: "Toán 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
   { id: "toan12-tn-de3", title: "Toán 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
@@ -2038,8 +2040,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "toan12-tn-de9", title: "Toán 12 · Thi thử tốt nghiệp · Đề 9", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
   { id: "toan12-tn-de10", title: "Toán 12 · Thi thử tốt nghiệp · Đề 10", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
 
-  /* Ngữ văn 12 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N12-ck2-van). Khối 12
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 12 câu
+  /* Ngữ văn 12 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 12 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N12-ck2-van).
+     Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 12 câu
      riêng trong file (2 câu Viết; Phiên BS12 thêm 10 câu để bốn chủ đề Bài 8, 9 có 10 câu cho đề “Ôn chủ đề”: mỗi chủ đề đọc hiểu 2 câu
      lẻ tự mang ngữ liệu ngắn, không có đoạn đọc, chỉ rút sau khi đã làm hết các đoạn), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Ngữ văn 9 cuối năm: bốn chủ
      đề đọc hiểu theo tên Bài 6–9, Bài 6, 7 mỗi chủ đề [1, 1, 1] (đoạn 3 câu mức 1-2-3), Bài 8, 9 mỗi chủ đề [1, 1, 2] (đoạn 4 câu mức
@@ -2075,8 +2077,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "van12-tn-de6", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 6", grade: 12, subject: "Ngữ văn", minutes: 120, n: 8, file: "12-van.js", pts: 10, auto: 3 },
   { id: "van12-tn-de7", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 7", grade: 12, subject: "Ngữ văn", minutes: 120, n: 8, file: "12-van.js", pts: 10, auto: 3 },
 
-  /* Tiếng Anh 12 · Kiểm tra cuối năm học (Global Success 12, Units 6–10, Review 3, 4, trọng tâm Units 8–10; Phiên N12-ck2-ta). Khối 12
-     chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm
+  /* Tiếng Anh 12 · Kiểm tra cuối năm học (Global Success 12, Units 6–10, Review 3, 4, trọng tâm Units 8–10; Phiên N12-ck2-ta).
+     Kho câu = 26 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm
      1 câu Unit 10 cuối để chủ đề có 10 câu cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng
      có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu như kho Tiếng Anh
      12 cuối kì I: Pronunciation 2 (ngữ điệu câu hỏi của Unit 10; đồng hóa âm của Unit 8, trọng âm câu của Unit 9), Unit 6, 7, 10 mỗi
@@ -2096,7 +2098,7 @@ window.ONTAP_SEED_BANKS = [
      (Quyết định 764/QĐ-BGDĐT), đề năm 2026 giữ nguyên: 40 câu nhiều lựa chọn, 50 phút, 10 điểm, mỗi câu 0,25 điểm; Part I câu 1–12
      (điền vào quảng cáo hoặc thông báo, tờ rơi), Part II câu 13–17 (sắp xếp), Part III câu 18–22 (điền câu vào đoạn văn), Part IV câu 23–40 (hai bài
      đọc). App chấm tự động cả đề. Phạm vi Global Success 10–12, chủ yếu lớp 12. Đề cố định, không có đề ngẫu nhiên (pts không đi với
-     pool); cách viết ở đầu phần đề này trong data/banks/12-ta.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     pool); cách viết ở đầu phần đề này trong data/banks/12-ta.js. */
   { id: "ta12-tn-de1", title: "Tiếng Anh 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Tiếng Anh", minutes: 50, n: 40, file: "12-ta.js", pts: 10 },
   { id: "ta12-tn-de2", title: "Tiếng Anh 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Tiếng Anh", minutes: 50, n: 40, file: "12-ta.js", pts: 10 },
   { id: "ta12-tn-de3", title: "Tiếng Anh 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Tiếng Anh", minutes: 50, n: 40, file: "12-ta.js", pts: 10 },
@@ -2109,7 +2111,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "ta12-tn-de10", title: "Tiếng Anh 12 · Thi thử tốt nghiệp · Đề 10", grade: 12, subject: "Tiếng Anh", minutes: 50, n: 40, file: "12-ta.js", pts: 10 },
 
   /* Vật lí 12 · Kiểm tra cuối năm học (Kết nối tri thức, Vật lí 12, Chương III Từ trường Bài 14–20 và Chương IV Vật lí hạt nhân Bài
-     21–25, trọng tâm Chương IV; Phiên N12-ck2-vatli-hoahoc). Khối 12 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Trường
+     21–25, trọng tâm Chương IV; Phiên N12-ck2-vatli-hoahoc). Trường
      chỉ kiểm tra Chương IV hay kiểm tra cả học kì I thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma
      trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài (Bài 20, 25 là bài tập nên không ra chủ đề riêng): ôn Bài
      14–19 8 câu (chữ chủ đề như kho giữa kì II), Bài 21–24 17 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
@@ -2127,8 +2129,8 @@ window.ONTAP_SEED_BANKS = [
   /* Vật lí 12 · Thi thử tốt nghiệp THPT (đề tính điểm, Phiên K5; Phiên N12-tn-vatli: Đề 1–4; Phiên N12-tn-vatli-b: Đề 5–8). Khung đề tốt nghiệp THPT từ năm 2025 (Quyết định
      764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), Phần III 6 câu
      trả lời ngắn (1,5 điểm). App chấm tự động cả ba phần như đề thật. Phạm vi Vật lí 12 cả năm, như đề tham khảo năm 2025 và đề chính thức
-     năm 2026. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-vatli.js. Khối 12
-     chưa bật nên đề chưa hiện với gia đình. */
+     năm 2026. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-vatli.js.
+     */
   { id: "vatli12-tn-de1", title: "Vật lí 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Vật lí", minutes: 50, n: 28, file: "12-vatli.js", pts: 10 },
   { id: "vatli12-tn-de2", title: "Vật lí 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Vật lí", minutes: 50, n: 28, file: "12-vatli.js", pts: 10 },
   { id: "vatli12-tn-de3", title: "Vật lí 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Vật lí", minutes: 50, n: 28, file: "12-vatli.js", pts: 10 },
@@ -2140,7 +2142,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Hoá học 12 · Kiểm tra cuối năm học (Kết nối tri thức, Hoá học 12, Chương 6 Đại cương về kim loại, Chương 7 Nguyên tố nhóm IA và nhóm
      IIA, Chương 8 Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất, Bài 18–30, trọng tâm Chương 8; Phiên N12-ck2-vatli-hoahoc).
-     Khối 12 chưa bật nên đề chưa hiện với gia đình. Trường kiểm tra cả Bài 15–16 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố
+     Trường kiểm tra cả Bài 15–16 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố
      định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài (Bài 23, 26, 30 ôn tập chương
      không ra chủ đề riêng): ôn Bài 18–22, 24 8 câu (chữ chủ đề như kho giữa kì II), Bài 25 5 câu, Bài 27–29 12 câu. Hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Đại cương về kim
@@ -2158,7 +2160,7 @@ window.ONTAP_SEED_BANKS = [
      764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), Phần III 6 câu
      trả lời ngắn (1,5 điểm). App chấm tự động cả ba phần như đề thật. Phạm vi chương trình THPT, chủ yếu Hoá học 12 cả năm; như đề tham
      khảo năm 2025, mỗi đề 2 câu lớp 10, 2 câu lớp 11. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề
-     này trong data/banks/12-hoahoc.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     này trong data/banks/12-hoahoc.js. */
   { id: "hoahoc12-tn-de1", title: "Hóa học 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Hóa học", minutes: 50, n: 28, file: "12-hoahoc.js", pts: 10 },
   { id: "hoahoc12-tn-de2", title: "Hóa học 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Hóa học", minutes: 50, n: 28, file: "12-hoahoc.js", pts: 10 },
   { id: "hoahoc12-tn-de3", title: "Hóa học 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Hóa học", minutes: 50, n: 28, file: "12-hoahoc.js", pts: 10 },
@@ -2172,8 +2174,8 @@ window.ONTAP_SEED_BANKS = [
      764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), Phần III 6 câu
      trả lời ngắn (1,5 điểm). App chấm tự động cả ba phần như đề thật. Phạm vi chương trình THPT, chủ yếu Sinh học 12 cả năm; như đề tham
      khảo năm 2025 và đề chính thức năm 2026, mỗi đề 3 câu Sinh học 11 (6 trong 40 lệnh hỏi), không có câu Sinh học 10. Đề cố định, không có
-     đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-sinhhoc.js. Khối 12 chưa bật nên đề chưa hiện
-     với gia đình. */
+     đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-sinhhoc.js.
+     */
   { id: "sinhhoc12-tn-de1", title: "Sinh học 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Sinh học", minutes: 50, n: 28, file: "12-sinhhoc.js", pts: 10 },
   { id: "sinhhoc12-tn-de2", title: "Sinh học 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Sinh học", minutes: 50, n: 28, file: "12-sinhhoc.js", pts: 10 },
   { id: "sinhhoc12-tn-de3", title: "Sinh học 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Sinh học", minutes: 50, n: 28, file: "12-sinhhoc.js", pts: 10 },
@@ -2188,7 +2190,7 @@ window.ONTAP_SEED_BANKS = [
      App chấm tự động cả hai phần như đề thật. Phạm vi chương trình THPT, chủ yếu Lịch sử 12 cả năm; như ma trận đề tham khảo năm 2025 (đề
      chính thức năm 2026 giữ cấu trúc), mỗi đề 6 câu Lịch sử 11 ở Phần I (6 trong 40 lệnh hỏi), không có câu Lịch sử 10, mỗi câu Phần II có
      một đoạn tư liệu người soạn viết. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong
-     data/banks/12-lichsu.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     data/banks/12-lichsu.js. */
   { id: "lichsu12-tn-de1", title: "Lịch sử 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Lịch sử", minutes: 50, n: 28, file: "12-lichsu.js", pts: 10 },
   { id: "lichsu12-tn-de2", title: "Lịch sử 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Lịch sử", minutes: 50, n: 28, file: "12-lichsu.js", pts: 10 },
   { id: "lichsu12-tn-de3", title: "Lịch sử 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Lịch sử", minutes: 50, n: 28, file: "12-lichsu.js", pts: 10 },
@@ -2203,8 +2205,8 @@ window.ONTAP_SEED_BANKS = [
      trả lời ngắn (1,5 điểm). App chấm tự động cả ba phần như đề thật. Phạm vi chương trình THPT, chủ yếu Địa lí 12 cả năm (bản chỉnh sửa
      năm 2026): đề tham khảo năm 2025 toàn câu lớp 12, đề chính thức năm 2026 có thêm số liệu lớp 11 và nội dung lớp 10, nên mỗi đề có 24 câu
      Địa lí 12 (mỗi bài lí thuyết một câu), 3 câu Địa lí 11 và 1 câu Địa lí 10, đều là câu kĩ năng (36 trong 40 lệnh hỏi thuộc lớp 12). Đề
-     cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-diali.js. Khối 12 chưa bật nên
-     đề chưa hiện với gia đình. */
+     cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-diali.js.
+     */
   { id: "diali12-tn-de1", title: "Địa lí 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Địa lí", minutes: 50, n: 28, file: "12-diali.js", pts: 10 },
   { id: "diali12-tn-de2", title: "Địa lí 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Địa lí", minutes: 50, n: 28, file: "12-diali.js", pts: 10 },
   { id: "diali12-tn-de3", title: "Địa lí 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Địa lí", minutes: 50, n: 28, file: "12-diali.js", pts: 10 },
@@ -2218,7 +2220,7 @@ window.ONTAP_SEED_BANKS = [
      App chấm tự động cả hai phần như đề thật. Phạm vi chương trình THPT, chủ yếu GDKT&PL 12 cả năm; như ma trận đề tham khảo năm 2025 (đề
      chính thức năm 2026 giữ cấu trúc), mỗi đề có 16 câu GDKT&PL 12 (mỗi bài một câu), 8 câu GDKT&PL 11 và 4 câu GDKT&PL 10, câu lớp 10, 11
      đều ở Phần I (12 trong 40 lệnh hỏi). Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong
-     data/banks/12-ktpl.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     data/banks/12-ktpl.js. */
   { id: "ktpl12-tn-de1", title: "GDKT&PL 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "GDKT&PL", minutes: 50, n: 28, file: "12-ktpl.js", pts: 10 },
   { id: "ktpl12-tn-de2", title: "GDKT&PL 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "GDKT&PL", minutes: 50, n: 28, file: "12-ktpl.js", pts: 10 },
   { id: "ktpl12-tn-de3", title: "GDKT&PL 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "GDKT&PL", minutes: 50, n: 28, file: "12-ktpl.js", pts: 10 },
@@ -2228,7 +2230,7 @@ window.ONTAP_SEED_BANKS = [
      764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 24 câu nhiều lựa chọn (6 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), không có Phần III.
      Như đề chính thức năm 2025, 2026, cả 24 câu Phần I là phần chung; Phần II 2 câu chung và 2 câu riêng của một định hướng (Đề 1, Đề 3 Tin
      học ứng dụng, Đề 2 Khoa học máy tính). App chấm tự động cả hai phần như đề thật. Đề cố định, không có đề ngẫu nhiên (pts không đi với
-     pool); cách viết ở đầu phần đề này trong data/banks/12-tin.js. Khối 12 chưa bật nên đề chưa hiện với gia đình. */
+     pool); cách viết ở đầu phần đề này trong data/banks/12-tin.js. */
   { id: "tin12-tn-de1", title: "Tin học 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Tin học", minutes: 50, n: 28, file: "12-tin.js", pts: 10 },
   { id: "tin12-tn-de2", title: "Tin học 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Tin học", minutes: 50, n: 28, file: "12-tin.js", pts: 10 },
   { id: "tin12-tn-de3", title: "Tin học 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Tin học", minutes: 50, n: 28, file: "12-tin.js", pts: 10 },
@@ -2238,8 +2240,8 @@ window.ONTAP_SEED_BANKS = [
      THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 24 câu nhiều lựa chọn (6 điểm), Phần II 4 câu đúng/sai 4
      ý (4 điểm), không có Phần III. Môn Công nghệ thi hai đề riêng theo định hướng; các đề này là đề định hướng Công nghiệp (Công nghệ 10 –
      Thiết kế và công nghệ, Công nghệ 11 – Công nghệ cơ khí, Công nghệ 12 – Công nghệ điện – điện tử). App chấm tự động cả hai phần như đề
-     thật. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-congnghe.js. Khối 12
-     chưa bật nên đề chưa hiện với gia đình. */
+     thật. Đề cố định, không có đề ngẫu nhiên (pts không đi với pool); cách viết ở đầu phần đề này trong data/banks/12-congnghe.js.
+     */
   { id: "congnghe12-tn-de1", title: "Công nghệ 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Công nghệ", minutes: 50, n: 28, file: "12-congnghe.js", pts: 10 },
   { id: "congnghe12-tn-de2", title: "Công nghệ 12 · Thi thử tốt nghiệp · Đề 2", grade: 12, subject: "Công nghệ", minutes: 50, n: 28, file: "12-congnghe.js", pts: 10 },
   { id: "congnghe12-tn-de3", title: "Công nghệ 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Công nghệ", minutes: 50, n: 28, file: "12-congnghe.js", pts: 10 },
@@ -2248,7 +2250,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* Sinh học 12 · Kiểm tra cuối năm học (Kết nối tri thức, Sinh học 12, Phần sáu Sinh thái học và môi trường, Bài 23–35; Phiên
      N12-ck2-sinhhoc-ktpl). Phạm vi theo ma trận cuối kì II tra được, trọng tâm Chương 7–8; lời dặn của đề nhắc trường kiểm tra cả Tiến
-     hoá (Bài 19–22) ôn thêm các đề giữa kì II. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định + 5
+     hoá (Bài 19–22) ôn thêm các đề giữa kì II. Kho câu = 50 câu của 2 đề cố định + 5
      câu riêng trong file (Phiên BS12 thêm để Hệ sinh thái, Diễn thế sinh thái, Sinh thái học phục hồi và bảo tồn đa dạng sinh vật có
      10 câu cho đề “Ôn chủ đề”). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 9 chủ đề theo tên bài (Bài 25, 27, 32 thực hành, Bài 35 dự án
      không ra chủ đề riêng): ôn Bài 23–24 5 câu (chữ chủ đề như kho giữa kì II), Chương 7 16 câu, Chương 8 4 câu. Hai đề cố định chia
@@ -2265,7 +2267,7 @@ window.ONTAP_SEED_BANKS = [
 
   /* GDKT&PL 12 · Kiểm tra cuối năm học (Kết nối tri thức, Giáo dục kinh tế và pháp luật 12, Phần hai Giáo dục pháp luật, Bài 10–16;
      Phiên N12-ck2-sinhhoc-ktpl). Phạm vi theo đề cương ôn tập, đề kiểm tra học kì II tra được, trọng tâm Bài 12–16; lời dặn của đề nhắc
-     trường kiểm tra cả Bài 8–9 ôn thêm các đề giữa kì II. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố
+     trường kiểm tra cả Bài 8–9 ôn thêm các đề giữa kì II. Kho câu = 50 câu của 2 đề cố
      định, không có câu riêng; câu tình huống là chính. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề theo tên bài (tên Bài
      12, 13, 16 rút gọn): ôn Bài 10–11 6 câu (chữ chủ đề như kho giữa kì II), Bài 12–13 8 câu, Bài 14–16 11 câu. Hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận (Đề 2) ở ô Vận dụng rút 1 câu của “Quyền và
@@ -2282,8 +2284,8 @@ window.ONTAP_SEED_BANKS = [
 
   /* Lịch sử 12 · Kiểm tra cuối năm học (Kết nối tri thức, Lịch sử 12, Bài 10–17: Chủ đề 4, 5 và Chủ đề 6 Hồ Chí Minh trong lịch sử Việt
      Nam; Phiên N12-ck2-lichsu-diali). Phạm vi theo nguồn đa số tra được, trọng tâm Bài 14–17; Bài 10–13 là phần ôn (chữ chủ đề như kho
-     giữa kì II); lời dặn của đề nhắc trường chỉ kiểm tra Chủ đề 6 hoặc kiểm tra cả Bài 9 đối chiếu đề cương. Khối 12 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 8 chủ
+     giữa kì II); lời dặn của đề nhắc trường chỉ kiểm tra Chủ đề 6 hoặc kiểm tra cả Bài 9 đối chiếu đề cương.
+     Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 8 chủ
      đề theo tên bài (tên Bài 11–13 rút gọn như kho giữa kì II): ôn Bài 10–13 4 câu, Bài 14 5 câu, Bài 15–17 16 câu. Hai đề cố định chia
      đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Bài 14; Bài 17):
      mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -2300,7 +2302,7 @@ window.ONTAP_SEED_BANKS = [
   /* Địa lí 12 · Kiểm tra cuối năm học (Kết nối tri thức, Địa lí 12 bản chỉnh sửa năm 2026, Bài 20–35: ôn Phần 3 các ngành dịch vụ và
      Bài 24–27, trọng tâm Bài 28–33 Duyên hải Nam Trung Bộ và Tây Nguyên, Đông Nam Bộ, Đồng bằng sông Cửu Long, Biển Đông và các đảo,
      quần đảo; Phiên N12-ck2-lichsu-diali). Phạm vi theo nguồn đa số tra được; lời dặn của đề nhắc trường chỉ kiểm tra Bài 28–33 bỏ qua
-     câu ôn. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu,
+     câu ôn. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu,
      Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài (bài thực hành Bài 23, 26, 29, 32, 34, 35 không ra chủ đề riêng; tên Bài 20
      rút gọn như kho giữa kì II, tên Bài 28, 31, 33 rút gọn): ôn Bài 20–27 6 câu (chữ chủ đề như kho giữa kì II), Bài 28–33 19 câu.
      Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Hai câu tự luận ở hai ô Vận dụng rút 1
@@ -2319,7 +2321,7 @@ window.ONTAP_SEED_BANKS = [
   /* Tin học 12 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 12, phần chung của hai sách Định hướng Tin học ứng dụng và Định hướng
      Khoa học máy tính: Chủ đề 4 phần CSS Bài 13–17, Chủ đề 5 Bài 19–20, trọng tâm Bài 17, 19–20; Bài 18, 21 không ra chủ đề riêng;
      Phiên N12-ck2-tin-congnghe). Phạm vi mặc định của PO (chưa xem được nguồn); phần riêng của hai định hướng không vào kho, lời dặn của
-     đề nhắc trường kiểm tra phần riêng thì đối chiếu đề cương. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề
+     đề nhắc trường kiểm tra phần riêng thì đối chiếu đề cương. Kho câu = 50 câu của 2 đề
      cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề, cùng chữ chủ đề với kho giữa kì II: Bài 13–16
      10 câu, Bài 17, 19–20 15 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Câu tự luận
      ở ô Vận dụng rút 1 câu: mỗi lần rút nhiều nhất 2 câu tự luận. */
@@ -2334,7 +2336,7 @@ window.ONTAP_SEED_BANKS = [
   /* Công nghệ 12 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 12 – Công nghệ điện – điện tử, Phần hai Công nghệ điện tử,
      Chương V–IX: Bài 13–16, 18–19, 21–22, 24–25, trọng tâm Chương VIII–IX; bài thực hành Bài 17, 20, 23, 26 không ra chủ đề riêng; Phiên
      N12-ck2-tin-congnghe). Phạm vi mặc định của PO (chưa xem được nguồn); lời dặn của đề nhắc trường chỉ kiểm tra Chương VIII–IX bỏ qua
-     câu ôn, trường học sách Lâm nghiệp – Thuỷ sản đối chiếu đề cương. Khối 12 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu
+     câu ôn, trường học sách Lâm nghiệp – Thuỷ sản đối chiếu đề cương. Kho câu = 50 câu
      của 2 đề cố định + 1 câu riêng trong file (Phiên BS12 thêm để chủ đề «Bo mạch lập trình vi điều khiển» có 10 câu cho đề “Ôn chủ
      đề”). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề theo tên bài: ôn Chương V–VII
      9 câu (chữ chủ đề như kho giữa kì II), Chương VIII–IX 16 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp
@@ -2349,8 +2351,8 @@ window.ONTAP_SEED_BANKS = [
       "Một số mạch xử lí tín hiệu trong điện tử số": [2, 1, 1], "Khái quát về vi điều khiển": [1, 1, 2], "Bo mạch lập trình vi điều khiển": [1, 1, 1] } } },
 
   /* Toán 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 7 tập một, Bài 1–19: Chương I Số hữu tỉ, Chương II Số thực, Chương III Góc
-     và đường thẳng song song, Chương IV Tam giác bằng nhau, Chương V Thu thập và biểu diễn dữ liệu; Phiên N7-ck1-toan). Khối 7 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 92 câu riêng trong file (42 câu cuối của Phiên BS6-8-hk1-toan để chủ đề nào
+     và đường thẳng song song, Chương IV Tam giác bằng nhau, Chương V Thu thập và biểu diễn dữ liệu; Phiên N7-ck1-toan).
+     Kho câu = 92 câu riêng trong file (42 câu cuối của Phiên BS6-8-hk1-toan để chủ đề nào
      cũng có từ 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
      Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 19 chủ đề theo tên bài (Bài 5 “Làm quen với số thập phân vô hạn tuần hoàn”, Bài 13
      “Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác” ghi gọn): Chương I 6 câu, Chương II 4, Chương III 4, Chương IV 8,
@@ -2375,7 +2377,7 @@ window.ONTAP_SEED_BANKS = [
      Biểu thức đại số và đa thức một biến, Bài 24–28; Chương IX Quan hệ giữa các yếu tố trong một tam giác, Bài 31–34; Phiên N7-gk2-toan).
      Phạm vi theo các đề giữa kì II tra ngày 6/12/2026 (9 đề xem được trên Loigiaihay, VietJack đều gồm Chương VI, VII và đầu Chương IX,
      không đề nào có Chương VIII): nhiều trường dạy song song đại số và hình học; trường học hết Chương VII, VIII rồi mới học Chương IX thì
-     bỏ qua các câu về tam giác (note của đề có ghi). Khối 7 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 62 câu
+     bỏ qua các câu về tam giác (note của đề có ghi). Kho câu = 62 câu
      riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 11 chủ đề theo
      tên bài (Bài 20 và 21, Bài 27 và 28 gộp; Bài 34 ghi gọn): Chương VI 8 câu, Chương VII 8, Chương IX 9. Hai đề cố định chia đúng ma
      trận (mỗi ô rút 1 câu và có một câu ở mỗi đề cố định), câu riêng thêm vào để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự
@@ -2392,7 +2394,7 @@ window.ONTAP_SEED_BANKS = [
   /* Toán 7 · Kiểm tra cuối năm (Kết nối tri thức, Toán 7 tập hai, Bài 20–37; Phiên N7-ck2-toan). Phạm vi theo đề cương học kì II
      của Loigiaihay, VietJack và đề học kì II của Loigiaihay (tra ngày 9/12/2026): Chương VI–X, trọng tâm Chương VIII (biến cố, xác suất),
      Chương IX (quan hệ giữa các yếu tố trong một tam giác), Chương X (hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng); trường không
-     kiểm tra Chương X thì bỏ qua các câu về hình khối (note của đề có ghi). Khối 7 chưa bật (data/grades.js) nên đề chưa hiện với gia đình.
+     kiểm tra Chương X thì bỏ qua các câu về hình khối (note của đề có ghi).
      Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên
      16 chủ đề theo tên bài (Bài 20 và 21, Bài 27 và 28 gộp; Bài 34, Bài 35 ghi gọn): ôn Chương VI, VII 7 câu, trọng tâm Chương VIII 5 câu,
      Chương IX 8, Chương X 5. Hai đề cố định chia đúng ma trận (mỗi ô rút 1 câu và có một câu ở mỗi đề cố định), câu riêng thêm vào để chủ
@@ -2424,8 +2426,8 @@ window.ONTAP_SEED_BANKS = [
       "Số vô tỉ. Căn bậc hai số học": [1, 1, 0], "Tập hợp các số thực": [1, 0, 1], "Góc ở vị trí đặc biệt. Tia phân giác của một góc": [1, 1, 1],
       "Hai đường thẳng song song và dấu hiệu nhận biết": [1, 1, 1], "Tiên đề Euclid. Tính chất của hai đường thẳng song song": [1, 1, 1],
       "Định lí và chứng minh định lí": [1, 0, 1] } } },
-  /* Ngữ văn 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–5; Phiên N7-ck1-van). Khối 7 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 76 câu riêng trong file (5 đoạn đọc, 4 câu Viết; Phiên BS6-8-hk1-van thêm 26 câu cuối để tám chủ đề
+  /* Ngữ văn 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 7 tập một, Bài 1–5; Phiên N7-ck1-van).
+     Kho câu = 76 câu riêng trong file (5 đoạn đọc, 4 câu Viết; Phiên BS6-8-hk1-van thêm 26 câu cuối để tám chủ đề
      của Bài 3–5 có 10 câu cho đề “Ôn chủ đề”; ba chủ đề đọc hiểu Bài 3, 4, 5 mỗi chủ đề nhận một câu lẻ, chỉ rút khi đã làm hết các
      đoạn của chủ đề) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
@@ -2443,7 +2445,7 @@ window.ONTAP_SEED_BANKS = [
       "Từ ngữ địa phương": [1, 0, 0], "Viết": [0, 0, 1] } } },
   /* Ngữ văn 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 7 tập hai, Bài 6–7; Phiên N7-gk2-van). Phạm vi mặc định PO
      chọn (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md; trang đề cương, đề giữa kì II không mở được từ máy của phiên); trường kiểm tra cả
-     Bài 8 thì note của đề nhắc ôn thêm. Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 48 câu riêng trong file (4 đoạn đọc,
+     Bài 8 thì note của đề nhắc ôn thêm. Kho câu = 48 câu riêng trong file (4 đoạn đọc,
      4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 –
      8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, Bài 7, mỗi chủ đề [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn
      hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo bốn chủ đề của các mục Thực hành tiếng Việt (Biết 6, Hiểu 4, Vận dụng 2); 1 câu
@@ -2456,7 +2458,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van7-gk2-de1", "van7-gk2-de2"], matrix: {
       "Bài học cuộc sống": [2, 2, 2], "Thế giới viễn tưởng": [2, 2, 2], "Thành ngữ": [2, 1, 1], "Nói quá": [2, 1, 0],
       "Mạch lạc và liên kết": [1, 1, 1], "Dấu chấm lửng": [1, 1, 0], "Viết": [0, 0, 1] } } },
-  /* Ngữ văn 7 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 7 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N7-ck2-van). Phạm vi mặc định PO chọn, ba nguồn tra lại (đề cương học kì II của VietJack, Hoatieu; đề học kì II của Loigiaihay) cùng có Bài 6–9 (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md); trường kiểm tra cả kiểu bài Viết của Bài 6–7 hay Bài 10 thì note của đề nhắc ôn thêm. Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3), trọng tâm Bài 8 (văn bản nghị luận), Bài 9 (văn bản thông tin) mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3); 6 câu tiếng Việt theo các mục Thực hành tiếng Việt Bài 8–9 (Biết 4, Hiểu 2); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút và chủ đề nào cũng có từ 10 câu chấm tự động (tính cả kho giữa kì II). Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 8–9. */
+  /* Ngữ văn 7 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 7 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N7-ck2-van). Phạm vi mặc định PO chọn, ba nguồn tra lại (đề cương học kì II của VietJack, Hoatieu; đề học kì II của Loigiaihay) cùng có Bài 6–9 (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md); trường kiểm tra cả kiểu bài Viết của Bài 6–7 hay Bài 10 thì note của đề nhắc ôn thêm. Kho câu = câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3), trọng tâm Bài 8 (văn bản nghị luận), Bài 9 (văn bản thông tin) mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3); 6 câu tiếng Việt theo các mục Thực hành tiếng Việt Bài 8–9 (Biết 4, Hiểu 2); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề, nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút và chủ đề nào cũng có từ 10 câu chấm tự động (tính cả kho giữa kì II). Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ hai kiểu bài Viết của Bài 8–9. */
   { id: "van7-ck2-de1", title: "Ngữ văn 7 · Cuối năm · Đề 1", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
   { id: "van7-ck2-de2", title: "Ngữ văn 7 · Cuối năm · Đề 2", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js" },
   { id: "van7-ck2-ngau-nhien", title: "Ngữ văn 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "Ngữ văn", minutes: 45, n: 25, file: "7-van.js",
@@ -2480,21 +2482,21 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van7-gk1-de1", "van7-gk1-de2"], matrix: {
       "Bầu trời tuổi thơ": [2, 2, 2], "Khúc nhạc tâm hồn": [2, 2, 2], "Mở rộng thành phần câu bằng cụm từ": [1, 1, 1], "Từ láy": [2, 1, 0],
       "Nói giảm nói tránh": [2, 1, 0], "Nghĩa của từ ngữ trong ngữ cảnh": [1, 1, 1], "Viết": [0, 0, 1] } } },
-  /* Tiếng Anh 7 · Kiểm tra cuối học kì I (Global Success 7, Units 1–6, Review 1, 2; Phiên N7-ck1-ta). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–6), Unit 1, 5 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 4, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 7 · Kiểm tra cuối học kì I (Global Success 7, Units 1–6, Review 1, 2; Phiên N7-ck1-ta). Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–6), Unit 1, 5 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 4, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta7-ck1-de1", title: "Tiếng Anh 7 · Cuối kì I · Đề 1", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-ck1-de2", title: "Tiếng Anh 7 · Cuối kì I · Đề 2", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-ck1-ngau-nhien", title: "Tiếng Anh 7 · Cuối kì I · Đề ngẫu nhiên", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js",
     pool: { from: ["ta7-ck1-de1", "ta7-ck1-de2"], matrix: {
       "Pronunciation": [1, 1, 0], "Unit 1 · Hobbies": [2, 1, 1], "Unit 2 · Healthy Living": [1, 1, 1], "Unit 3 · Community Service": [1, 1, 1],
       "Unit 4 · Music and Arts": [1, 1, 1], "Unit 5 · Food and Drink": [2, 1, 1], "Unit 6 · A Visit to a School": [1, 1, 1], "Reading": [1, 1, 1] } } },
-  /* Tiếng Anh 7 · Kiểm tra giữa học kì II (Global Success 7, Units 7–9, Review 3; Phiên N7-gk2-ta). Phạm vi Units 7–9 theo mặc định PO, hai nguồn tra lại cùng phạm vi (đề cương giữa kì II của VietJack, đề cương giữa kì II năm học 2025–2026 của một trường THCS ở TP Hồ Chí Minh). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (âm /aɪ/, /eɪ/ của Unit 7, /ɪə/, /eə/ của Unit 8, trọng âm từ hai âm tiết của Unit 9), Unit 7, 9 mỗi Unit 6, Unit 8 7, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 7 · Kiểm tra giữa học kì II (Global Success 7, Units 7–9, Review 3; Phiên N7-gk2-ta). Phạm vi Units 7–9 theo mặc định PO, hai nguồn tra lại cùng phạm vi (đề cương giữa kì II của VietJack, đề cương giữa kì II năm học 2025–2026 của một trường THCS ở TP Hồ Chí Minh). Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (âm /aɪ/, /eɪ/ của Unit 7, /ɪə/, /eə/ của Unit 8, trọng âm từ hai âm tiết của Unit 9), Unit 7, 9 mỗi Unit 6, Unit 8 7, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta7-gk2-de1", title: "Tiếng Anh 7 · Giữa kì II · Đề 1", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-gk2-de2", title: "Tiếng Anh 7 · Giữa kì II · Đề 2", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-gk2-ngau-nhien", title: "Tiếng Anh 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js",
     pool: { from: ["ta7-gk2-de1", "ta7-gk2-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 7 · Traffic": [2, 2, 2], "Unit 8 · Films": [3, 2, 2], "Unit 9 · Festivals around the World": [2, 2, 2],
       "Reading": [1, 1, 1] } } },
-  /* Tiếng Anh 7 · Kiểm tra cuối năm học (Global Success 7, Units 7–12, Review 3, 4; Phiên N7-ck2-ta). Phạm vi Units 7–12, trọng tâm Units 10–12 theo mặc định PO; hai nguồn tra lại cùng phạm vi Units 7–12 (đề cương học kì 2 Tiếng Anh 7 Global Success của Loigiaihay, VietJack). Khối 7 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2, Unit 7, 8, 9 mỗi Unit 2, Unit 10 4, Unit 11, 12 mỗi Unit 5, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 7 · Kiểm tra cuối năm học (Global Success 7, Units 7–12, Review 3, 4; Phiên N7-ck2-ta). Phạm vi Units 7–12, trọng tâm Units 10–12 theo mặc định PO; hai nguồn tra lại cùng phạm vi Units 7–12 (đề cương học kì 2 Tiếng Anh 7 Global Success của Loigiaihay, VietJack). Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2, Unit 7, 8, 9 mỗi Unit 2, Unit 10 4, Unit 11, 12 mỗi Unit 5, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta7-ck2-de1", title: "Tiếng Anh 7 · Cuối năm · Đề 1", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-ck2-de2", title: "Tiếng Anh 7 · Cuối năm · Đề 2", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js" },
   { id: "ta7-ck2-ngau-nhien", title: "Tiếng Anh 7 · Cuối năm · Đề ngẫu nhiên", grade: 7, subject: "Tiếng Anh", minutes: 45, n: 25, file: "7-ta.js",
@@ -2509,8 +2511,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta7-gk1-de1", "ta7-gk1-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 1 · Hobbies": [3, 2, 2], "Unit 2 · Healthy Living": [2, 2, 2], "Unit 3 · Community Service": [2, 2, 2],
       "Reading": [1, 1, 1] } } },
-  /* KHTN 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck1-khtn). Khối 7 chưa bật nên đề chưa hiện
-     với gia đình. Phạm vi mặc định PO chọn theo đề học kì 1 của Loigiaihay, đối chiếu đề cương học kì 1 của Loigiaihay, VietJack
+  /* KHTN 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck1-khtn).
+     Phạm vi mặc định PO chọn theo đề học kì 1 của Loigiaihay, đối chiếu đề cương học kì 1 của Loigiaihay, VietJack
      (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Bài 1 2 câu, Chương I, II (Bài 2–7) 10 câu, Chương III–V (Bài 8–17) 13 câu; trường dạy song song ba phân môn thì xem đề cương của
      trường (note của đề có ghi). Kho câu = 64 câu riêng trong file (25 câu đầu; 39 câu của Phiên BS6-7-hk1-khtn cho sáu chủ đề Bài 12–17,
      để chủ đề nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết,
@@ -2526,8 +2528,8 @@ window.ONTAP_SEED_BANKS = [
       "Đồ thị quãng đường – thời gian": [0, 1, 1], "Ảnh hưởng của tốc độ trong an toàn giao thông": [0, 1, 0], "Sóng âm": [1, 0, 0],
       "Độ to và độ cao của âm": [1, 1, 0], "Phản xạ âm, chống ô nhiễm tiếng ồn": [1, 0, 0], "Năng lượng ánh sáng. Tia sáng, vùng tối": [1, 0, 0],
       "Sự phản xạ ánh sáng": [0, 1, 0], "Ảnh của vật qua gương phẳng": [0, 0, 1] } } },
-  /* KHTN 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-gk2-khtn). Khối 7 chưa bật nên đề chưa
-     hiện với gia đình. Phạm vi mặc định PO chọn theo đề giữa kì II của Loigiaihay, VietJack (nguồn ghi ở Pull Request của phiên):
+  /* KHTN 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-gk2-khtn).
+     Phạm vi mặc định PO chọn theo đề giữa kì II của Loigiaihay, VietJack (nguồn ghi ở Pull Request của phiên):
      Chương VI (Bài 18–20) 8 câu, Chương VII (Bài 21–31) 17 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note
      của đề có ghi). Kho câu = 32 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
      dụng] 10 – 8 – 7 câu trên 8 chủ đề (ghép các bài liền nhau cùng chương; bài thực hành 24, 27, 32 không có chủ đề riêng). Hai
@@ -2541,8 +2543,8 @@ window.ONTAP_SEED_BANKS = [
       "Quang hợp ở thực vật. Một số yếu tố ảnh hưởng đến quang hợp": [1, 1, 2], "Hô hấp tế bào. Một số yếu tố ảnh hưởng đến hô hấp tế bào": [1, 1, 1],
       "Trao đổi khí ở sinh vật": [1, 1, 0], "Vai trò của nước và chất dinh dưỡng đối với sinh vật": [1, 0, 1],
       "Trao đổi nước và chất dinh dưỡng ở thực vật và động vật": [2, 1, 1] } } },
-  /* KHTN 7 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck2-khtn). Khối 7 chưa bật nên đề chưa hiện với
-     gia đình. Phạm vi mặc định PO chọn, đối chiếu đề cương, đề học kì II của VietJack, Loigiaihay (nguồn ở mục 7 của
+  /* KHTN 7 · Kiểm tra cuối năm học (Kết nối tri thức, Khoa học tự nhiên 7; Phiên N7-ck2-khtn).
+     Phạm vi mặc định PO chọn, đối chiếu đề cương, đề học kì II của VietJack, Loigiaihay (nguồn ở mục 7 của
      docs/KE-HOACH-NOI-DUNG.md): ôn Chương VI, VII (Bài 18–31) 6 câu, chữ chủ đề như kho giữa kì II; trọng tâm Chương VIII (Bài 33–34)
      5 câu, Chương IX (Bài 36–37) 5 câu, Chương X (Bài 39–42) 9 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note
      của đề có ghi). Kho câu = 21 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận
@@ -2577,7 +2579,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "lsdl7-ck1-de2", title: "Lịch sử và Địa lí 7 · Cuối kì I · Đề 2", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
   { id: "lsdl7-gk2-de2", title: "Lịch sử và Địa lí 7 · Giữa kì II · Đề 2", grade: 7, subject: "Lịch sử và Địa lí", minutes: 45, n: 25, file: "7-lsdl.js" },
   /* Lịch sử và Địa lí 7 · Kiểm tra giữa học kì II (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 11–13, Địa lí Bài 13–15; Phiên
-     N7-gk2-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình. Phạm vi theo nguồn đa số (nguồn ở Pull Request của phiên). Kho câu = 50 câu
+     N7-gk2-lsdl-gdcd). Phạm vi theo nguồn đa số (nguồn ở Pull Request của phiên). Kho câu = 50 câu
      của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 4 chủ đề, mỗi chủ đề gộp các
      bài kề nhau cùng chương để có từ 12 câu chấm tự động: Lịch sử 13 câu (thời Lý gồm Bài 11–12, thời Trần Bài 13), Địa lí 12 câu (châu Mỹ, tự
      nhiên Bắc Mỹ Bài 13–14; dân cư, xã hội, khai thác tự nhiên Bắc Mỹ Bài 15). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng
@@ -2597,7 +2599,7 @@ window.ONTAP_SEED_BANKS = [
       "Đại Việt thời Lý (1009 – 1225)": [3, 2, 2], "Đại Việt thời Trần (1226 – 1400)": [2, 2, 2],
       "Vị trí, phạm vi châu Mỹ. Tự nhiên Bắc Mỹ": [3, 2, 1], "Dân cư, xã hội, khai thác tự nhiên ở Bắc Mỹ": [2, 2, 2] } } },
   /* Lịch sử và Địa lí 7 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 11–18, Địa lí Bài 13–19; Phiên
-     N7-ck2-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình. Phạm vi theo nguồn đa số (nguồn ở Pull Request của phiên). Kho câu = 50 câu
+     N7-ck2-lsdl-gdcd). Phạm vi theo nguồn đa số (nguồn ở Pull Request của phiên). Kho câu = 50 câu
      của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 7 chủ đề: 3 chủ đề ôn đúng
      chữ của kho giữa kì II (thời Lý, thời Trần, châu Mỹ, mỗi đề 1 câu) và 4 chủ đề mới, mỗi chủ đề gộp các bài kề nhau để có từ 10 câu chấm tự động:
      Lịch sử Bài 14–15, Bài 16–18; Địa lí Bài 16–17, Bài 18–19. Mỗi đề 13 câu Lịch sử, 12 câu Địa lí; hai đề chia đúng theo ma trận, nên ô (chủ đề,
@@ -2618,14 +2620,14 @@ window.ONTAP_SEED_BANKS = [
       "Trung Quốc thời trung đại": [1, 1, 1], "Ấn Độ thời trung đại": [1, 0, 1], "Vị trí địa lí, tự nhiên châu Âu": [1, 1, 1],
       "Dân cư, xã hội châu Âu": [1, 0, 1], "Bảo vệ thiên nhiên ở châu Âu": [1, 1, 0], "Liên minh châu Âu": [1, 1, 0],
       "Vị trí địa lí, tự nhiên châu Á": [1, 1, 1] } } },
-  /* GDCD 7 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N7-ck1-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình.
+  /* GDCD 7 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N7-ck1-lsdl-gdcd).
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung
      đề định kì (Công văn 7991): Bài 1, 2 mỗi bài 3 câu, Bài 3 Học tập tự giác, tích cực 4 câu, Bài 4–6 mỗi bài 5 câu, bài nào cũng có câu xử lí
      tình huống. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "gdcd7-ck1-de1", title: "GDCD 7 · Cuối kì I · Đề 1", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js" },
   { id: "gdcd7-ck1-de2", title: "GDCD 7 · Cuối kì I · Đề 2", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js" },
   { id: "gdcd7-gk2-de2", title: "GDCD 7 · Giữa kì II · Đề 2", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js" },
-  /* GDCD 7 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7–9; Phiên N7-gk2-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện với gia đình.
+  /* GDCD 7 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7–9; Phiên N7-gk2-lsdl-gdcd).
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, mỗi bài một chủ đề:
      Bài 7 Phòng, chống bạo lực học đường 8 câu, Bài 8 Quản lí tiền 8 câu, Bài 9 Phòng, chống tệ nạn xã hội 9 câu; từ một nửa kho là câu tình huống.
      Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -2637,8 +2639,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd7-gk2-ngau-nhien", title: "GDCD 7 · Giữa kì II · Đề ngẫu nhiên", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js",
     pool: { from: ["gdcd7-gk2-de1", "gdcd7-gk2-de2"], matrix: {
       "Phòng, chống bạo lực học đường": [3, 3, 2], "Quản lí tiền": [3, 2, 3], "Phòng, chống tệ nạn xã hội": [4, 3, 2] } } },
-  /* GDCD 7 · Kiểm tra cuối năm học (Kết nối tri thức; Bài 7–10, trọng tâm Bài 10; Phiên N7-ck2-lsdl-gdcd). Khối 7 chưa bật nên đề chưa hiện
-     với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, mỗi
+  /* GDCD 7 · Kiểm tra cuối năm học (Kết nối tri thức; Bài 7–10, trọng tâm Bài 10; Phiên N7-ck2-lsdl-gdcd).
+     Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, mỗi
      bài một chủ đề: ôn Bài 7 Phòng, chống bạo lực học đường 3 câu, Bài 8 Quản lí tiền 3 câu, Bài 9 Phòng, chống tệ nạn xã hội 5 câu (đúng chữ chủ đề
      của kho giữa kì II); Bài 10 Quyền và nghĩa vụ của công dân trong gia đình 14 câu; từ một nửa kho là câu tình huống. Hai đề cố định chia đúng theo
      ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -2653,8 +2655,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd7-gk1-ngau-nhien", title: "GDCD 7 · Giữa kì I · Đề ngẫu nhiên", grade: 7, subject: "GDCD", minutes: 35, n: 25, file: "7-gdcd.js",
     pool: { from: ["gdcd7-gk1-de1", "gdcd7-gk1-de2"], matrix: {
       "Tự hào về truyền thống quê hương": [3, 3, 2], "Quan tâm, cảm thông và chia sẻ": [3, 3, 2], "Học tập tự giác, tích cực": [4, 2, 3] } } },
-  /* Tin học 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 7, Bài 1–8; Phiên N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với
-     gia đình. Tám chủ đề theo tên bài (Bài 4 rút gọn), mỗi đề 2 – 2 – 3 – 2 – 3 – 4 – 4 – 5 câu (phần bảng tính, học sau giữa kì, nhiều câu hơn).
+  /* Tin học 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 7, Bài 1–8; Phiên N7-ck1-tin-congnghe).
+     Tám chủ đề theo tên bài (Bài 4 rút gọn), mỗi đề 2 – 2 – 3 – 2 – 3 – 4 – 4 – 5 câu (phần bảng tính, học sau giữa kì, nhiều câu hơn).
      Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
      (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "tin7-ck1-de1", title: "Tin học 7 · Cuối kì I · Đề 1", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
@@ -2664,8 +2666,8 @@ window.ONTAP_SEED_BANKS = [
       "Thiết bị vào – ra": [1, 0, 1], "Phần mềm máy tính": [1, 1, 0], "Quản lí dữ liệu trong máy tính": [1, 1, 1],
       "Mạng xã hội và kênh trao đổi thông tin": [1, 1, 0], "Ứng xử trên mạng": [1, 1, 1], "Làm quen với phần mềm bảng tính": [2, 1, 1],
       "Tính toán tự động trên bảng tính": [1, 2, 1], "Công cụ hỗ trợ tính toán": [2, 1, 2] } } },
-  /* Tin học 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 7, Bài 9–12; Phiên N7-gk2-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện
-     với gia đình. Bốn chủ đề theo tên bài, mỗi đề 7 – 6 – 6 – 6 câu (Bài 13 thực hành tổng hợp không có chủ đề riêng). Kho câu = 50 câu của 2 đề
+  /* Tin học 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 7, Bài 9–12; Phiên N7-gk2-tin-congnghe).
+     Bốn chủ đề theo tên bài, mỗi đề 7 – 6 – 6 – 6 câu (Bài 13 thực hành tổng hợp không có chủ đề riêng). Kho câu = 50 câu của 2 đề
      cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp
      đôi số câu ô đó rút; chủ đề nào cũng có từ 12 câu. */
   { id: "tin7-gk2-de1", title: "Tin học 7 · Giữa kì II · Đề 1", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
@@ -2674,8 +2676,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin7-gk2-de1", "tin7-gk2-de2"], matrix: {
       "Trình bày bảng tính": [3, 2, 2], "Hoàn thiện bảng tính": [2, 2, 2], "Tạo bài trình chiếu": [3, 2, 1],
       "Định dạng đối tượng trên trang chiếu": [2, 2, 2] } } },
-  /* Tin học 7 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 7, Bài 9–16; Phiên N7-ck2-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện
-     với gia đình. Bảy chủ đề theo tên bài: ôn Bài 9–12 (chữ chủ đề như kho giữa kì II), trọng tâm Bài 14–16; mỗi đề 1 – 1 – 1 – 2 – 6 – 6 – 8
+  /* Tin học 7 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 7, Bài 9–16; Phiên N7-ck2-tin-congnghe).
+     Bảy chủ đề theo tên bài: ôn Bài 9–12 (chữ chủ đề như kho giữa kì II), trọng tâm Bài 14–16; mỗi đề 1 – 1 – 1 – 2 – 6 – 6 – 8
      câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên
      ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; chủ đề mới nào cũng có từ 12 câu. */
   { id: "tin7-ck2-de1", title: "Tin học 7 · Cuối năm · Đề 1", grade: 7, subject: "Tin học", minutes: 35, n: 25, file: "7-tin.js" },
@@ -2696,7 +2698,7 @@ window.ONTAP_SEED_BANKS = [
       "Thiết bị vào – ra": [2, 2, 1], "Phần mềm máy tính": [2, 1, 1], "Quản lí dữ liệu trong máy tính": [2, 1, 3],
       "Mạng xã hội và kênh trao đổi thông tin": [2, 1, 1], "Ứng xử trên mạng": [2, 3, 1] } } },
   /* Công nghệ 7 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 7, Chương I Trồng trọt Bài 1–6, Chương II Lâm nghiệp Bài 7–8; Phiên
-     N7-ck1-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với gia đình. Bảy chủ đề theo tên bài (Bài 3 rút gọn; Bài 6 dự án và ôn tập chương không
+     N7-ck1-tin-congnghe). Bảy chủ đề theo tên bài (Bài 3 rút gọn; Bài 6 dự án và ôn tập chương không
      có chủ đề riêng), mỗi đề 4 – 3 – 4 – 3 – 4 – 3 – 4 câu. Kho câu = 50 câu của 2 đề cố định và 8 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "congnghe7-ck1-de1", title: "Công nghệ 7 · Cuối kì I · Đề 1", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js" },
@@ -2706,8 +2708,8 @@ window.ONTAP_SEED_BANKS = [
       "Giới thiệu về trồng trọt": [2, 1, 1], "Làm đất trồng cây": [1, 1, 1], "Gieo trồng, chăm sóc và phòng trừ sâu, bệnh": [2, 1, 1],
       "Thu hoạch sản phẩm trồng trọt": [1, 1, 1], "Nhân giống vô tính cây trồng": [1, 2, 1], "Giới thiệu về rừng": [1, 1, 1],
       "Trồng, chăm sóc và bảo vệ rừng": [2, 1, 1] } } },
-  /* Công nghệ 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 7, Chương III Chăn nuôi Bài 9–11; Phiên N7-gk2-tin-congnghe). Khối 7
-     chưa bật nên đề chưa hiện với gia đình. Ba chủ đề theo tên bài, mỗi đề 9 – 8 – 8 câu (Bài 12–13 học sau giữa kì: lời dặn nhắc). Kho câu = 50
+  /* Công nghệ 7 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 7, Chương III Chăn nuôi Bài 9–11; Phiên N7-gk2-tin-congnghe).
+     Ba chủ đề theo tên bài, mỗi đề 9 – 8 – 8 câu (Bài 12–13 học sau giữa kì: lời dặn nhắc). Kho câu = 50
      câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào
      cũng có gấp đôi số câu ô đó rút; chủ đề nào cũng có từ 16 câu. */
   { id: "congnghe7-gk2-de1", title: "Công nghệ 7 · Giữa kì II · Đề 1", grade: 7, subject: "Công nghệ", minutes: 35, n: 25, file: "7-congnghe.js" },
@@ -2716,7 +2718,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["congnghe7-gk2-de1", "congnghe7-gk2-de2"], matrix: {
       "Giới thiệu về chăn nuôi": [4, 3, 2], "Nuôi dưỡng và chăm sóc vật nuôi": [3, 3, 2], "Phòng và trị bệnh cho vật nuôi": [3, 2, 3] } } },
   /* Công nghệ 7 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 7, Chương III Chăn nuôi Bài 9–12, Chương IV Thuỷ sản Bài 14–15;
-     Phiên N7-ck2-tin-congnghe). Khối 7 chưa bật nên đề chưa hiện với gia đình. Sáu chủ đề theo tên bài: ôn Bài 9–11 (chữ chủ đề như kho giữa kì
+     Phiên N7-ck2-tin-congnghe). Sáu chủ đề theo tên bài: ôn Bài 9–11 (chữ chủ đề như kho giữa kì
      II) và Bài 12, trọng tâm Bài 14–15; mỗi đề 1 – 1 – 1 – 5 – 6 – 11 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; chủ đề mới nào cũng có
      từ 10 câu. */
@@ -2736,8 +2738,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["congnghe7-gk1-de1", "congnghe7-gk1-de2"], matrix: {
       "Giới thiệu về trồng trọt": [4, 3, 0], "Làm đất trồng cây": [0, 1, 1], "Gieo trồng, chăm sóc và phòng trừ sâu, bệnh": [4, 3, 5],
       "Thu hoạch sản phẩm trồng trọt": [2, 1, 1] } } },
-  /* Toán 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 8 tập một, Bài 1–20; Phiên N8-ck1-toan). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 88 câu riêng trong file (6 câu “Tìm x” của Phiên RS8; 32 câu cuối của Phiên BS6-8-hk1-toan để chủ đề nào
+  /* Toán 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Toán 8 tập một, Bài 1–20; Phiên N8-ck1-toan).
+     Kho câu = 88 câu riêng trong file (6 câu “Tìm x” của Phiên RS8; 32 câu cuối của Phiên BS6-8-hk1-toan để chủ đề nào
      cũng có từ 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ.
      Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 20 chủ đề theo tên Bài 1–20 như mục lục của sách: Chương I 6 câu, Chương II 6,
      Chương III 6, Chương IV 4, Chương V 3. Mỗi ô (chủ đề, mức) rút 1 câu và có từ 4 câu: một câu ở mỗi đề cố định, còn lại là câu riêng,
@@ -2758,7 +2760,7 @@ window.ONTAP_SEED_BANKS = [
       "Giải bài toán bằng cách lập phương trình": [0, 1, 1], "Hai tam giác đồng dạng": [1, 1, 0],
       "Ba trường hợp đồng dạng của hai tam giác": [1, 1, 1], "Định lí Pythagore và ứng dụng": [1, 0, 1],
       "Các trường hợp đồng dạng của hai tam giác vuông": [1, 1, 0], "Hình đồng dạng": [1, 0, 1] } } },
-  /* Toán 8 · Kiểm tra cuối năm (Kết nối tri thức, Toán 8 tập hai, Bài 21–39; Phiên N8-ck2-toan). Phạm vi theo ba nguồn tra ngày 11/12/2026 (bộ 10 đề cuối học kì 2 của Thư viện Pháp luật, đề học kì II Đề số 7 của Loigiaihay, ma trận CV 7991 của hoatieu.vn): Chương VI–X, như mặc định PO. Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 54 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận 10 – 8 – 7 trên 19 chủ đề theo tên bài: ôn Chương VI 4 câu, Chương VII 5 câu (chữ chủ đề Bài 21–26 như kho giữa kì II); trọng tâm Chương VIII 6 câu, Chương IX 6 câu, Chương X 4 câu. Mỗi ô rút 1 câu và có một câu ở mỗi đề cố định; câu riêng thêm vào tám chủ đề mới (Bài 27–32, 38–39) để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự luận chỉ ở hai ô Vận dụng (Bài 34 ở Đề 1, Bài 36 ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  /* Toán 8 · Kiểm tra cuối năm (Kết nối tri thức, Toán 8 tập hai, Bài 21–39; Phiên N8-ck2-toan). Phạm vi theo ba nguồn tra ngày 11/12/2026 (bộ 10 đề cuối học kì 2 của Thư viện Pháp luật, đề học kì II Đề số 7 của Loigiaihay, ma trận CV 7991 của hoatieu.vn): Chương VI–X, như mặc định PO. Kho câu = 54 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận 10 – 8 – 7 trên 19 chủ đề theo tên bài: ôn Chương VI 4 câu, Chương VII 5 câu (chữ chủ đề Bài 21–26 như kho giữa kì II); trọng tâm Chương VIII 6 câu, Chương IX 6 câu, Chương X 4 câu. Mỗi ô rút 1 câu và có một câu ở mỗi đề cố định; câu riêng thêm vào tám chủ đề mới (Bài 27–32, 38–39) để chủ đề nào cũng có ít nhất 10 câu chấm tự động. Câu tự luận chỉ ở hai ô Vận dụng (Bài 34 ở Đề 1, Bài 36 ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan8-ck2-de1", title: "Toán 8 · Cuối năm · Đề 1", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
   { id: "toan8-ck2-de2", title: "Toán 8 · Cuối năm · Đề 2", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
   { id: "toan8-gk1-de1", title: "Toán 8 · Giữa kì I · Đề 1", grade: 8, subject: "Toán", minutes: 45, n: 25, file: "8-toan.js" },
@@ -2790,8 +2792,8 @@ window.ONTAP_SEED_BANKS = [
       "Hình chữ nhật": [0, 1, 0], "Hình thoi và hình vuông": [0, 0, 1], "Định lí Thalès trong tam giác": [1, 0, 1],
       "Đường trung bình của tam giác": [0, 1, 0], "Tính chất đường phân giác của tam giác": [0, 0, 1], "Thu thập và phân loại dữ liệu": [1, 0, 0],
       "Biểu diễn dữ liệu bằng bảng, biểu đồ": [0, 1, 0], "Phân tích số liệu thống kê dựa vào biểu đồ": [0, 0, 1] } } },
-  /* Ngữ văn 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 8 tập một, Bài 1–5; Phiên N8-ck1-van). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 75 câu riêng trong file (5 đoạn đọc, 4 câu Viết; Phiên BS6-8-hk1-van thêm 25 câu cuối để tám chủ đề
+  /* Ngữ văn 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 8 tập một, Bài 1–5; Phiên N8-ck1-van).
+     Kho câu = 75 câu riêng trong file (5 đoạn đọc, 4 câu Viết; Phiên BS6-8-hk1-van thêm 25 câu cuối để tám chủ đề
      của Bài 3–5 có 10 câu cho đề “Ôn chủ đề”; ba chủ đề đọc hiểu Bài 3, 4, 5 mỗi chủ đề nhận một câu lẻ, chỉ rút khi đã làm hết các
      đoạn của chủ đề) + 50 câu của 2 đề cố định (mỗi đề 5 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề
@@ -2810,8 +2812,8 @@ window.ONTAP_SEED_BANKS = [
   /* Ngữ văn 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 8 tập hai, Bài 6–7; Phiên N8-gk2-van). Phạm vi mặc định PO
      chọn; năm nguồn tra lại ngày 10/12/2026 (đề cương giữa kì II của VietJack; hai trang đề giữa kì II của Hoatieu; Đề số 7, Đề số 9 giữa
      kì II của Loigiaihay) cùng có truyện (cốt truyện đơn tuyến, đa tuyến) và thơ tự do của Bài 6–7, nguồn ở mục 7 của
-     docs/KE-HOACH-NOI-DUNG.md; trường chỉ kiểm tra đến hết Bài 6 hay kiểm tra cả Bài 8 thì note của đề nhắc. Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 44 câu riêng trong file (4 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu
+     docs/KE-HOACH-NOI-DUNG.md; trường chỉ kiểm tra đến hết Bài 6 hay kiểm tra cả Bài 8 thì note của đề nhắc.
+     Kho câu = 44 câu riêng trong file (4 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu
      Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, Bài 7, mỗi chủ đề
      [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo năm chủ đề của
      các mục Thực hành tiếng Việt (Biết 6, Hiểu 4, Vận dụng 2); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ
@@ -2826,7 +2828,7 @@ window.ONTAP_SEED_BANKS = [
   /* Ngữ văn 8 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 8 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N8-ck2-van). Phạm vi mặc định PO
      chọn; năm nguồn tra lại ngày 11/12/2026 (đề cương học kì II của VietJack, của Hoatieu; đề thi cuối học kì II của Hoatieu; Đề số 1, đề
      cương học kì II của Loigiaihay) cùng hỏi Bài 6–9, nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md; trường kiểm tra cả Bài 10 thì note của đề
-     nhắc. Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 43 câu riêng trong file (6 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố
+     nhắc. Kho câu = 43 câu riêng trong file (6 đoạn đọc, 4 câu Viết) + 50 câu của 2 đề cố
      định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài
      [1, 1, 1] (một đoạn 3 câu mức 1-2-3), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy
      trọn đoạn, đúng mức; 6 câu tiếng Việt theo ba chủ đề của các mục Thực hành tiếng Việt Bài 8–9 (Biết 4, Hiểu 2; câu phủ định và câu
@@ -2856,7 +2858,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van8-gk1-de1", "van8-gk1-de2"], matrix: {
       "Câu chuyện của lịch sử": [2, 2, 2], "Vẻ đẹp cổ điển": [2, 2, 2], "Biệt ngữ xã hội": [2, 1, 0], "Từ ngữ địa phương": [2, 1, 0],
       "Từ tượng hình, từ tượng thanh": [1, 1, 1], "Đảo ngữ": [1, 1, 1], "Viết": [0, 0, 1] } } },
-  /* Tiếng Anh 8 · Kiểm tra cuối học kì I (Global Success 8, Units 1–6, Review 1, 2; Phiên N8-ck1-ta). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–5), Unit 1, 4 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 5, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 8 · Kiểm tra cuối học kì I (Global Success 8, Units 1–6, Review 1, 2; Phiên N8-ck1-ta). Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm của Book map Units 1–5), Unit 1, 4 mỗi Unit 4 (hai câu từ vựng Biết), Unit 2, 3, 5, 6 mỗi Unit 3, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta8-ck1-de1", title: "Tiếng Anh 8 · Cuối kì I · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-ck1-de2", title: "Tiếng Anh 8 · Cuối kì I · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-ck1-ngau-nhien", title: "Tiếng Anh 8 · Cuối kì I · Đề ngẫu nhiên", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js",
@@ -2864,14 +2866,14 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 1 · Leisure Time": [2, 1, 1], "Unit 2 · Life in the Countryside": [1, 1, 1], "Unit 3 · Teenagers": [1, 1, 1],
       "Unit 4 · Ethnic Groups of Viet Nam": [2, 1, 1], "Unit 5 · Our Customs and Traditions": [1, 1, 1], "Unit 6 · Lifestyles": [1, 1, 1],
       "Reading": [1, 1, 1] } } },
-  /* Tiếng Anh 8 · Kiểm tra giữa học kì II (Global Success 8, Units 7–9, Review 3; Phiên N8-gk2-ta). Phạm vi Units 7–9 theo mặc định PO; hai nguồn tra lại cùng phạm vi (đề cương ôn tập giữa kì 2 Tiếng Anh 8 Global Success của VietJack, đề thi giữa kì 2 Tiếng Anh 8 Global Success, Đề số 2 của Loigiaihay). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (/bl/, /kl/ của Unit 7, /sp/, /st/ của Unit 8, trọng âm từ tận cùng -al, -ous của Unit 9), Unit 7, 9 mỗi Unit 6, Unit 8 7, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 8 · Kiểm tra giữa học kì II (Global Success 8, Units 7–9, Review 3; Phiên N8-gk2-ta). Phạm vi Units 7–9 theo mặc định PO; hai nguồn tra lại cùng phạm vi (đề cương ôn tập giữa kì 2 Tiếng Anh 8 Global Success của VietJack, đề thi giữa kì 2 Tiếng Anh 8 Global Success, Đề số 2 của Loigiaihay). Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 3 (/bl/, /kl/ của Unit 7, /sp/, /st/ của Unit 8, trọng âm từ tận cùng -al, -ous của Unit 9), Unit 7, 9 mỗi Unit 6, Unit 8 7, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta8-gk2-de1", title: "Tiếng Anh 8 · Giữa kì II · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-gk2-de2", title: "Tiếng Anh 8 · Giữa kì II · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-gk2-ngau-nhien", title: "Tiếng Anh 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js",
     pool: { from: ["ta8-gk2-de1", "ta8-gk2-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 7 · Environmental Protection": [2, 2, 2], "Unit 8 · Shopping": [3, 2, 2],
       "Unit 9 · Natural Disasters": [2, 2, 2], "Reading": [1, 1, 1] } } },
-  /* Tiếng Anh 8 · Kiểm tra cuối năm học (Global Success 8, Units 7–12, Review 3, 4; Phiên N8-ck2-ta). Phạm vi Units 7–12, trọng tâm Units 10–12 theo mặc định PO; ba trong bốn nguồn tra lại cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 8 Global Success của Loigiaihay, hoatieu.vn; đề thi học kì 2 Tiếng Anh 8 Global Success, Đề số 1 của Loigiaihay; đề cương của VietJack chỉ ghi Units 10–12). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (/bl/, /kl/, /sp/, /st/ của Unit 7, 8; trọng âm từ tận cùng -ee của Unit 10 và -al, -ous của Unit 9), Unit 7, 8, 9 mỗi Unit 2, Unit 10 4, Unit 11, 12 mỗi Unit 5, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 8 · Kiểm tra cuối năm học (Global Success 8, Units 7–12, Review 3, 4; Phiên N8-ck2-ta). Phạm vi Units 7–12, trọng tâm Units 10–12 theo mặc định PO; ba trong bốn nguồn tra lại cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 8 Global Success của Loigiaihay, hoatieu.vn; đề thi học kì 2 Tiếng Anh 8 Global Success, Đề số 1 của Loigiaihay; đề cương của VietJack chỉ ghi Units 10–12). Kho câu = 50 câu riêng trong file (2 đoạn đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (/bl/, /kl/, /sp/, /st/ của Unit 7, 8; trọng âm từ tận cùng -ee của Unit 10 và -al, -ous của Unit 9), Unit 7, 8, 9 mỗi Unit 2, Unit 10 4, Unit 11, 12 mỗi Unit 5, Reading 3 (một đoạn 3 câu mức 1-2-3). Hai đề cố định đúng ma trận, câu riêng gấp đôi ma trận, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta8-ck2-de1", title: "Tiếng Anh 8 · Cuối năm · Đề 1", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-ck2-de2", title: "Tiếng Anh 8 · Cuối năm · Đề 2", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js" },
   { id: "ta8-ck2-ngau-nhien", title: "Tiếng Anh 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Tiếng Anh", minutes: 45, n: 25, file: "8-ta.js",
@@ -2886,8 +2888,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta8-gk1-de1", "ta8-gk1-de2"], matrix: {
       "Pronunciation": [2, 1, 0], "Unit 1 · Leisure Time": [3, 2, 2], "Unit 2 · Life in the Countryside": [2, 2, 2], "Unit 3 · Teenagers": [2, 2, 2],
       "Reading": [1, 1, 1] } } },
-  /* KHTN 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 8, Bài 1–19; Phiên N8-ck1-khtn). Khối 8 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 79 câu riêng trong file (25 câu đầu; 54 câu của Phiên BS8-hk1-khtn cho chín chủ đề Bài 10–13, 15–19, để chủ đề
+  /* KHTN 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Khoa học tự nhiên 8, Bài 1–19; Phiên N8-ck1-khtn).
+     Kho câu = 79 câu riêng trong file (25 câu đầu; 54 câu của Phiên BS8-hk1-khtn cho chín chủ đề Bài 10–13, 15–19, để chủ đề
      nào cũng có 10 câu chấm tự động cho đề “Ôn chủ đề”) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng]
      10 – 8 – 7 câu trên 18 chủ đề theo tên bài (Bài 14 thực hành không có chủ đề riêng): Bài 1 2 câu, Chương I 9 câu, Chương II 5 câu,
      Chương III, IV 9 câu. Hai đề cố định và 25 câu riêng đầu đều chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ 3 câu, gấp ba số câu ô
@@ -2902,7 +2904,7 @@ window.ONTAP_SEED_BANKS = [
       "Oxide": [0, 1, 0], "Muối": [0, 0, 1], "Phân bón hoá học": [1, 0, 0], "Khối lượng riêng": [1, 0, 1], "Áp suất trên một bề mặt": [0, 1, 0],
       "Áp suất chất lỏng. Áp suất khí quyển": [1, 0, 1], "Lực đẩy Archimedes": [0, 1, 0], "Tác dụng làm quay của lực. Moment lực": [1, 0, 0],
       "Đòn bẩy và ứng dụng": [0, 1, 1] } } },
-  /* KHTN 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 8; Phiên N8-gk2-khtn). Khối 8 chưa bật nên đề chưa hiện với gia đình.
+  /* KHTN 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Khoa học tự nhiên 8; Phiên N8-gk2-khtn).
      Phạm vi mặc định PO chọn theo thứ tự sách, nối tiếp kho cuối kì I (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): Chương V (Bài 20–24) 9 câu,
      Chương VI (Bài 26–29) 5 câu, Chương VII (Bài 30–35) 11 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note của đề có ghi).
      Kho câu = 32 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 8 chủ đề
@@ -2917,7 +2919,7 @@ window.ONTAP_SEED_BANKS = [
       "Cường độ dòng điện và hiệu điện thế": [1, 1, 1], "Năng lượng nhiệt và nội năng. Sự truyền nhiệt. Sự nở vì nhiệt": [3, 1, 1],
       "Khái quát về cơ thể người. Hệ vận động ở người": [1, 1, 0], "Dinh dưỡng và tiêu hoá ở người": [1, 1, 1],
       "Máu và hệ tuần hoàn của cơ thể người": [1, 1, 1], "Hệ hô hấp ở người. Hệ bài tiết ở người": [1, 1, 1] } } },
-  /* KHTN 8 · Kiểm tra cuối học kì II (Kết nối tri thức, Khoa học tự nhiên 8; Phiên N8-ck2-khtn). Khối 8 chưa bật nên đề chưa hiện với gia đình.
+  /* KHTN 8 · Kiểm tra cuối học kì II (Kết nối tri thức, Khoa học tự nhiên 8; Phiên N8-ck2-khtn).
      Phạm vi mặc định PO chọn theo thứ tự sách (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md): ôn Bài 20–35 7 câu (mang đúng chữ chủ đề của kho giữa
      kì II), trọng tâm Chương VII Bài 36–40 8 câu, Chương VIII Bài 41–47 10 câu; trường dạy song song ba phân môn thì xem đề cương của trường (note của
      đề có ghi). Kho câu = 24 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên
@@ -2962,7 +2964,7 @@ window.ONTAP_SEED_BANKS = [
       "Địa hình Việt Nam": [1, 1, 0], "Khoáng sản Việt Nam": [1, 0, 0], "Khí hậu Việt Nam": [1, 1, 1], "Thuỷ văn Việt Nam": [0, 1, 1],
       "Vai trò của tài nguyên khí hậu và tài nguyên nước": [0, 1, 0], "Tác động của biến đổi khí hậu": [0, 0, 1] } } },
   /* Lịch sử và Địa lí 8 · Kiểm tra giữa học kì II (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 12–16, Địa lí Bài 9–10; Phiên
-     N8-gk2-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
+     N8-gk2-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có
      mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 4 chủ đề, mỗi chủ đề từ 10 câu chấm tự động: Lịch sử 13 câu (Bài 12–13 6 câu,
      Bài 14–16 7 câu), Địa lí 12 câu (Bài 9 Thổ nhưỡng 7 câu, Bài 10 Sinh vật 5 câu). Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề,
      mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -2973,7 +2975,7 @@ window.ONTAP_SEED_BANKS = [
       "Chiến tranh thế giới thứ nhất. Khoa học, kĩ thuật, văn học": [2, 2, 2],
       "Châu Á nửa sau thế kỉ XIX – đầu thế kỉ XX. Việt Nam thời Nguyễn": [3, 2, 2], "Thổ nhưỡng Việt Nam": [3, 2, 2], "Sinh vật Việt Nam": [2, 2, 1] } } },
   /* Lịch sử và Địa lí 8 · Kiểm tra cuối năm học (Kết nối tri thức, bản chỉnh sửa năm 2026; Lịch sử Bài 12–19, trọng tâm Bài 17–19; Địa lí Bài 9–12,
-     trọng tâm Bài 11–12; hai Chủ đề chung; Phiên N8-ck2-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định
+     trọng tâm Bài 11–12; hai Chủ đề chung; Phiên N8-ck2-lsdl-gdcd). Kho câu = 50 câu của 2 đề cố định
      + 22 câu riêng của đề ngẫu nhiên, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 10 chủ đề: Lịch sử 12 câu (ôn Bài
      12–13 1 câu, Bài 14–16 2 câu, chữ chủ đề như kho giữa kì II; Bài 17 4 câu, Bài 18 2 câu, Bài 19 3 câu), Địa lí 11 câu (ôn Bài 9 1 câu, Bài 10 2
      câu; Bài 11 4 câu, Bài 12 4 câu), hai Chủ đề chung gộp một chủ đề 2 câu. Hai đề cố định chia đúng ma trận; câu riêng bù cho mỗi chủ đề mới đủ 10
@@ -3000,7 +3002,7 @@ window.ONTAP_SEED_BANKS = [
       "Cách mạng công nghiệp": [1, 0, 1], "Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX": [1, 1, 0],
       "Xung đột Nam – Bắc triều và Trịnh – Nguyễn": [1, 0, 1], "Khai phá vùng đất phía Nam (thế kỉ XVI – XVIII)": [1, 1, 0],
       "Vị trí địa lí và phạm vi lãnh thổ Việt Nam": [1, 2, 1], "Địa hình Việt Nam": [2, 1, 2], "Khoáng sản Việt Nam": [1, 1, 1] } } },
-  /* GDCD 8 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N8-ck1-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình.
+  /* GDCD 8 · Kiểm tra cuối học kì I (Kết nối tri thức; Bài 1–6; Phiên N8-ck1-lsdl-gdcd).
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, theo khung
      đề định kì (Công văn 7991): Bài 1, 2 mỗi bài 3 câu, Bài 3 Lao động cần cù, sáng tạo 4 câu, Bài 4–6 mỗi bài 5 câu, bài nào cũng có câu xử lí
      tình huống. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -3010,7 +3012,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["gdcd8-ck1-de1", "gdcd8-ck1-de2"], matrix: {
       "Tự hào về truyền thống dân tộc Việt Nam": [1, 1, 1], "Tôn trọng sự đa dạng của các dân tộc": [1, 1, 1], "Lao động cần cù, sáng tạo": [2, 1, 1],
       "Bảo vệ lẽ phải": [2, 2, 1], "Bảo vệ môi trường và tài nguyên thiên nhiên": [2, 2, 1], "Xác định mục tiêu cá nhân": [2, 1, 2] } } },
-  /* GDCD 8 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7–8; Phiên N8-gk2-lsdl-gdcd). Khối 8 chưa bật nên đề chưa hiện với gia đình.
+  /* GDCD 8 · Kiểm tra giữa học kì II (Kết nối tri thức; Bài 7–8; Phiên N8-gk2-lsdl-gdcd).
      Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu, mỗi bài một
      chủ đề: Bài 7 Phòng, chống bạo lực gia đình 13 câu, Bài 8 Lập kế hoạch chi tiêu 12 câu; từ một nửa kho là câu tình huống. Hai đề cố định
      chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
@@ -3019,8 +3021,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd8-gk2-ngau-nhien", title: "GDCD 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js",
     pool: { from: ["gdcd8-gk2-de1", "gdcd8-gk2-de2"], matrix: {
       "Phòng, chống bạo lực gia đình": [7, 3, 3], "Lập kế hoạch chi tiêu": [3, 5, 4] } } },
-  /* GDCD 8 · Kiểm tra cuối năm học (Kết nối tri thức, bản in năm 2026; ôn Bài 7–8, trọng tâm Bài 9–10; Phiên N8-ck2-lsdl-gdcd). Khối 8 chưa bật nên
-     đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8
+  /* GDCD 8 · Kiểm tra cuối năm học (Kết nối tri thức, bản in năm 2026; ôn Bài 7–8, trọng tâm Bài 9–10; Phiên N8-ck2-lsdl-gdcd).
+     Kho câu = 50 câu của 2 đề cố định (không có câu riêng), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8
      – 7 câu, mỗi bài một chủ đề: Bài 7, Bài 8 mỗi bài 3 câu (chữ chủ đề như kho giữa kì II), Bài 9 10 câu, Bài 10 9 câu; từ một nửa kho là câu tình
      huống. Hai đề cố định chia đúng theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "gdcd8-ck2-de1", title: "GDCD 8 · Cuối năm · Đề 1", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js" },
@@ -3038,8 +3040,8 @@ window.ONTAP_SEED_BANKS = [
   { id: "gdcd8-gk1-ngau-nhien", title: "GDCD 8 · Giữa kì I · Đề ngẫu nhiên", grade: 8, subject: "GDCD", minutes: 35, n: 25, file: "8-gdcd.js",
     pool: { from: ["gdcd8-gk1-de1", "gdcd8-gk1-de2"], matrix: {
       "Tự hào về truyền thống dân tộc Việt Nam": [3, 3, 2], "Tôn trọng sự đa dạng của các dân tộc": [3, 3, 2], "Lao động cần cù, sáng tạo": [4, 2, 3] } } },
-  /* Tin học 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 8, Bài 1–7; Phiên N8-ck1-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với
-     gia đình. Sáu chủ đề theo tên bài (Bài 3 thực hành không có chủ đề riêng), mỗi đề 4 – 4 – 4 – 5 – 4 – 4 câu (13 câu bảng tính, Bài 5–7).
+  /* Tin học 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 8, Bài 1–7; Phiên N8-ck1-tin-congnghe).
+     Sáu chủ đề theo tên bài (Bài 3 thực hành không có chủ đề riêng), mỗi đề 4 – 4 – 4 – 5 – 4 – 4 câu (13 câu bảng tính, Bài 5–7).
      Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô
      (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "tin8-ck1-de1", title: "Tin học 8 · Cuối kì I · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
@@ -3049,15 +3051,15 @@ window.ONTAP_SEED_BANKS = [
       "Lược sử công cụ tính toán": [2, 2, 0], "Thông tin trong môi trường số": [2, 1, 1],
       "Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số": [1, 1, 2], "Sử dụng bảng tính giải quyết bài toán thực tế": [1, 2, 2],
       "Sắp xếp và lọc dữ liệu": [2, 1, 1], "Trình bày dữ liệu bằng biểu đồ": [2, 1, 1] } } },
-  /* Tin học 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 8, Bài 12–14; Phiên N8-gk2-tin-congnghe). Khối 8 chưa bật nên đề
-     chưa hiện với gia đình. Ba chủ đề theo tên bài, mỗi đề 7 – 8 – 10 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận
+  /* Tin học 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 8, Bài 12–14; Phiên N8-gk2-tin-congnghe).
+     Ba chủ đề theo tên bài, mỗi đề 7 – 8 – 10 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận
      [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "tin8-gk2-de1", title: "Tin học 8 · Giữa kì II · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
   { id: "tin8-gk2-de2", title: "Tin học 8 · Giữa kì II · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
   { id: "tin8-gk2-ngau-nhien", title: "Tin học 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
     pool: { from: ["tin8-gk2-de1", "tin8-gk2-de2"], matrix: {
       "Từ thuật toán đến chương trình": [3, 2, 2], "Biểu diễn dữ liệu": [4, 3, 1], "Cấu trúc điều khiển": [3, 3, 4] } } },
-  /* Tin học 8 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 8, Bài 12–16; Phiên N8-ck2-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với gia đình. Năm chủ đề theo tên bài: ôn Bài 12–14 (chữ chủ đề như kho giữa kì II), trọng tâm Bài 15, Bài 16; mỗi đề 2 – 3 – 3 – 11 – 6 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; chủ đề mới nào cũng có từ 12 câu. */
+  /* Tin học 8 · Kiểm tra cuối năm học (Kết nối tri thức, Tin học 8, Bài 12–16; Phiên N8-ck2-tin-congnghe). Năm chủ đề theo tên bài: ôn Bài 12–14 (chữ chủ đề như kho giữa kì II), trọng tâm Bài 15, Bài 16; mỗi đề 2 – 3 – 3 – 11 – 6 câu. Kho câu = 50 câu của 2 đề cố định, không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; chủ đề mới nào cũng có từ 12 câu. */
   { id: "tin8-ck2-de1", title: "Tin học 8 · Cuối năm · Đề 1", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
   { id: "tin8-ck2-de2", title: "Tin học 8 · Cuối năm · Đề 2", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js" },
   { id: "tin8-ck2-ngau-nhien", title: "Tin học 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Tin học", minutes: 35, n: 25, file: "8-tin.js",
@@ -3071,8 +3073,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin8-gk1-de1", "tin8-gk1-de2"], matrix: {
       "Lược sử công cụ tính toán": [3, 3, 2], "Thông tin trong môi trường số": [4, 3, 2],
       "Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số": [3, 2, 3] } } },
-  /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe). Khối 8
-     chưa bật nên đề chưa hiện với gia đình. Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
+  /* Công nghệ 8 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 8, Chương I Bài 1–5, Chương II Bài 6–9; Phiên N8-ck1-tin-congnghe).
+     Chín chủ đề theo tên bài (Bài 1 rút gọn; Bài 10 dự án không có chủ đề riêng), mỗi đề
      3 – 4 – 3 – 2 – 3 câu cho Chương I và 3 – 4 – 2 – 1 câu cho Chương II. Kho câu = 50 câu của 2 đề cố định và 14 câu riêng (Phiên BS6-9-hk1-tin-congnghe); ma trận [Biết,
      Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. */
   { id: "congnghe8-ck1-de1", title: "Công nghệ 8 · Cuối kì I · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
@@ -3083,7 +3085,7 @@ window.ONTAP_SEED_BANKS = [
       "Bản vẽ nhà": [1, 1, 1], "Vật liệu cơ khí": [1, 1, 1], "Truyền và biến đổi chuyển động": [1, 1, 2], "Gia công cơ khí bằng tay": [1, 1, 0],
       "Ngành nghề trong lĩnh vực cơ khí": [1, 0, 0] } } },
   /* Công nghệ 8 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 8, Chương III Bài 11–13, Bài 14; Phiên N8-gk2-tin-congnghe).
-     Khối 8 chưa bật nên đề chưa hiện với gia đình. Bốn chủ đề theo tên bài, mỗi đề 6 – 7 – 5 – 7 câu. Kho câu = 50 câu của 2 đề cố định,
+     Bốn chủ đề theo tên bài, mỗi đề 6 – 7 – 5 – 7 câu. Kho câu = 50 câu của 2 đề cố định,
      không có câu riêng; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có
      gấp đôi số câu ô đó rút. */
   { id: "congnghe8-gk2-de1", title: "Công nghệ 8 · Giữa kì II · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
@@ -3091,7 +3093,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "congnghe8-gk2-ngau-nhien", title: "Công nghệ 8 · Giữa kì II · Đề ngẫu nhiên", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js",
     pool: { from: ["congnghe8-gk2-de1", "congnghe8-gk2-de2"], matrix: {
       "Tai nạn điện": [3, 2, 1], "Biện pháp an toàn điện": [3, 2, 2], "Sơ cứu người bị tai nạn điện": [2, 2, 1], "Khái quát về mạch điện": [2, 2, 3] } } },
-  /* Công nghệ 8 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 8, Chương IV Bài 14–17, Chương V Bài 18–19, ôn Bài 12–13; Phiên N8-ck2-tin-congnghe). Khối 8 chưa bật nên đề chưa hiện với gia đình. Tám chủ đề theo tên bài: ôn Bài 12, 13, 14 (chữ chủ đề như kho giữa kì II; Bài 11 đã hỏi kĩ ở kho đó), trọng tâm Bài 15–19; mỗi đề 1 – 1 – 2 – 4 – 4 – 4 – 4 – 5 câu. Kho câu = 8 câu riêng (Bài 15–18) + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng nằm ở ô có rút, để chủ đề mới nào cũng có 10 câu. */
+  /* Công nghệ 8 · Kiểm tra cuối năm học (Kết nối tri thức, Công nghệ 8, Chương IV Bài 14–17, Chương V Bài 18–19, ôn Bài 12–13; Phiên N8-ck2-tin-congnghe). Tám chủ đề theo tên bài: ôn Bài 12, 13, 14 (chữ chủ đề như kho giữa kì II; Bài 11 đã hỏi kĩ ở kho đó), trọng tâm Bài 15–19; mỗi đề 1 – 1 – 2 – 4 – 4 – 4 – 4 – 5 câu. Kho câu = 8 câu riêng (Bài 15–18) + 50 câu của 2 đề cố định; ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7, hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có từ gấp đôi số câu ô đó rút; câu riêng nằm ở ô có rút, để chủ đề mới nào cũng có 10 câu. */
   { id: "congnghe8-ck2-de1", title: "Công nghệ 8 · Cuối năm · Đề 1", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
   { id: "congnghe8-ck2-de2", title: "Công nghệ 8 · Cuối năm · Đề 2", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js" },
   { id: "congnghe8-ck2-ngau-nhien", title: "Công nghệ 8 · Cuối năm · Đề ngẫu nhiên", grade: 8, subject: "Công nghệ", minutes: 35, n: 25, file: "8-congnghe.js",
@@ -3107,8 +3109,8 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["congnghe8-gk1-de1", "congnghe8-gk1-de2"], matrix: {
       "Tiêu chuẩn trình bày bản vẽ kĩ thuật": [1, 1, 1], "Hình chiếu vuông góc": [2, 2, 1], "Bản vẽ chi tiết": [1, 1, 1], "Bản vẽ lắp": [1, 1, 1],
       "Bản vẽ nhà": [1, 1, 1], "Vật liệu cơ khí": [2, 1, 1], "Truyền và biến đổi chuyển động": [2, 1, 1] } } },
-  /* Toán 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 5 tập hai, Bài 36–55; Phiên N5-gk2-toan). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 88 câu riêng trong file (Phiên BS5-toan-tv thêm 38 câu cho các chủ đề
+  /* Toán 5 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 5 tập hai, Bài 36–55; Phiên N5-gk2-toan).
+     Kho câu = 88 câu riêng trong file (Phiên BS5-toan-tv thêm 38 câu cho các chủ đề
      dưới 10 câu chấm tự động) + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020:
      10 – 8 – 7 câu trên 15 chủ đề theo tên bài: Chủ đề 7 (tỉ số, tỉ lệ bản đồ, tổng – tỉ, hiệu – tỉ, tỉ số phần trăm, máy tính cầm
      tay) 12 câu, Chủ đề 8 (thể tích, đơn vị đo thể tích) 5, Chủ đề 9 (hình khai triển, diện tích xung quanh, toàn phần, thể tích của
@@ -3124,8 +3126,8 @@ window.ONTAP_SEED_BANKS = [
       "Hình khai triển": [1, 1, 0], "Diện tích xung quanh, toàn phần của hình hộp chữ nhật": [0, 1, 1],
       "Diện tích xung quanh, toàn phần của hình lập phương": [1, 0, 0], "Thể tích của hình hộp chữ nhật": [1, 0, 1],
       "Thể tích của hình lập phương": [0, 0, 1] } } },
-  /* Toán 5 · Kiểm tra cuối năm học (Kết nối tri thức, cả năm, trọng tâm học kì II Bài 36–75; Phiên N5-ck2-toan). Khối 5 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 70 câu riêng trong file (Phiên BS5-toan-tv thêm 20 câu) + 50 câu của 2
+  /* Toán 5 · Kiểm tra cuối năm học (Kết nối tri thức, cả năm, trọng tâm học kì II Bài 36–75; Phiên N5-ck2-toan).
+     Kho câu = 70 câu riêng trong file (Phiên BS5-toan-tv thêm 20 câu) + 50 câu của 2
      đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 17 chủ đề theo tên
      bài: phần trọng tâm 16 câu (Chủ đề 10 số đo thời gian, vận tốc, chuyển động đều 10; Chủ đề 11 thống kê và xác suất 6), phần ôn 9
      câu (Chủ đề 7–9: 6, chữ chủ đề như kho giữa kì II; học kì I: chia số thập phân, hình thang, hình tròn 3, chữ chủ đề như kho cuối
@@ -3155,7 +3157,7 @@ window.ONTAP_SEED_BANKS = [
       "Ôn tập các phép tính với phân số": [0, 1, 1], "Cộng, trừ phân số": [0, 0, 1], "Hỗn số": [1, 1, 0], "Ôn tập hình học và đo lường": [1, 0, 0],
       "Số thập phân": [1, 1, 0], "So sánh số thập phân": [1, 0, 1], "Viết số đo dưới dạng số thập phân": [1, 1, 1],
       "Làm tròn số thập phân": [1, 0, 1], "Đơn vị đo diện tích": [1, 1, 1] } } },
-  /* Toán 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 10 tập hai, Bài 15–22; Phiên N10-gk2-toan). Kho đầu tiên của khối 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 8 chủ đề theo tên Bài 15–22: Chương VI 13 câu, Chương VII 12 câu. Mỗi đề cố định chia đúng ma trận, câu riêng chia gấp đôi, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Hàm số bậc hai ở Đề 1; Đường tròn trong mặt phẳng toạ độ ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  /* Toán 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 10 tập hai, Bài 15–22; Phiên N10-gk2-toan). Kho đầu tiên của khối 10. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 8 chủ đề theo tên Bài 15–22: Chương VI 13 câu, Chương VII 12 câu. Mỗi đề cố định chia đúng ma trận, câu riêng chia gấp đôi, nên ô (chủ đề, mức) nào cũng có gấp bốn số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Hàm số bậc hai ở Đề 1; Đường tròn trong mặt phẳng toạ độ ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan10-gk2-de1", title: "Toán 10 · Giữa kì II · Đề 1", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
   { id: "toan10-gk2-de2", title: "Toán 10 · Giữa kì II · Đề 2", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js" },
   { id: "toan10-gk2-ngau-nhien", title: "Toán 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Toán", minutes: 45, n: 25, file: "10-toan.js",
@@ -3165,7 +3167,7 @@ window.ONTAP_SEED_BANKS = [
       "Đường tròn trong mặt phẳng toạ độ": [1, 1, 1], "Ba đường conic": [1, 1, 1] } } },
   /* Toán 10 · Kiểm tra cuối năm học (Kết nối tri thức, Toán 10 tập hai, Bài 15–27; Phiên N10-ck2-toan). Trọng tâm phần sau giữa kì II:
      Chương VIII Đại số tổ hợp, Chương IX Tính xác suất theo định nghĩa cổ điển; phần ôn Bài 15–22 mang đúng chữ chủ đề của kho giữa kì II.
-     Khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 48 câu riêng trong file + 50 câu của 2 đề cố định, câu nào
+     Kho câu = 48 câu riêng trong file + 50 câu của 2 đề cố định, câu nào
      cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu trên 13 chủ đề theo tên bài: 13 câu Bài 23–27 (mỗi bài một chủ đề) và
      12 câu ôn Bài 15–22. Hai đề cố định chia đúng ma trận; câu riêng: mỗi ô ôn thêm 1 câu, năm chủ đề trọng tâm thêm 36 câu, nên chủ đề
      trọng tâm nào cũng có 12 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Hoán vị, chỉnh hợp và tổ hợp ở Đề 1;
@@ -3196,8 +3198,8 @@ window.ONTAP_SEED_BANKS = [
       "Đường tròn trong mặt phẳng toạ độ": [1, 1, 0], "Ba đường conic": [1, 0, 1], "Quy tắc đếm": [1, 1, 1],
       "Hoán vị, chỉnh hợp và tổ hợp": [1, 1, 1], "Nhị thức Newton": [1, 1, 0], "Biến cố và định nghĩa cổ điển của xác suất": [1, 1, 1],
       "Thực hành tính xác suất theo định nghĩa cổ điển": [0, 1, 1] } } },
-  /* Ngữ văn 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–7; Phiên N10-gk2-van). Khối 10 chưa bật
-     (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong
+  /* Ngữ văn 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–7; Phiên N10-gk2-van).
+     Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong
      file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo
      tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng
      mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (ba chủ đề, mỗi chủ đề 12 câu trong kho); 1 câu Viết tự chấm
@@ -3209,7 +3211,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["van10-gk2-de1", "van10-gk2-de2"], matrix: {
       "Nguyễn Trãi – “Dành còn để trợ dân này”": [2, 2, 2], "Quyền năng của người kể chuyện": [2, 2, 2], "Từ Hán Việt": [2, 1, 1],
       "Biện pháp chêm xen": [2, 1, 1], "Biện pháp liệt kê": [2, 2, 0], "Viết": [0, 0, 1] } } },
-  /* Ngữ văn 10 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N10-ck2-van). Phạm vi mặc định PO chọn; hai nguồn tra lại ngày 15/12/2026 (đề cương ôn tập học kì 2 và đề thi học kì 2 số 1 Ngữ văn 10 Kết nối tri thức của Loigiaihay) cùng Bài 6–9; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (6 đoạn đọc, 6 câu phương tiện phi ngôn ngữ, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn ba chủ đề của kho giữa kì II mỗi chủ đề một câu, «Sử dụng phương tiện phi ngôn ngữ» [2, 1, 0] (12 câu chấm tự động trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề đọc hiểu và chủ đề phương tiện phi ngôn ngữ (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
+  /* Ngữ văn 10 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 10 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N10-ck2-van). Phạm vi mặc định PO chọn; hai nguồn tra lại ngày 15/12/2026 (đề cương ôn tập học kì 2 và đề thi học kì 2 số 1 Ngữ văn 10 Kết nối tri thức của Loigiaihay) cùng Bài 6–9; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Kho câu = 26 câu riêng trong file (6 đoạn đọc, 6 câu phương tiện phi ngôn ngữ, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn ba chủ đề của kho giữa kì II mỗi chủ đề một câu, «Sử dụng phương tiện phi ngôn ngữ» [2, 1, 0] (12 câu chấm tự động trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào mọi chủ đề đọc hiểu và chủ đề phương tiện phi ngôn ngữ (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
   { id: "van10-ck2-de1", title: "Ngữ văn 10 · Cuối năm · Đề 1", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
   { id: "van10-ck2-de2", title: "Ngữ văn 10 · Cuối năm · Đề 2", grade: 10, subject: "Ngữ văn", minutes: 45, n: 25, file: "10-van.js" },
   /* Ngữ văn 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 10 tập một, Bài 1–5, trọng tâm Bài 3–5; Phiên N10-ck1-van). Kì đã thi khi làm đề (dự kiến 21/12/2026–8/1/2027): đề dùng để ôn theo chủ đề học kì I và cho năm học 2027–2028. Phạm vi mặc định PO chọn; nguồn tra lại ngày 20/12/2026 (đề cương học kì 1 Văn 10 Kết nối tri thức của Loigiaihay, hoatieu.vn; đề học kì 1 số 16, 17 của Loigiaihay đọc hiểu một trích đoạn chèo, tuồng) cùng Bài 1–5. Kho câu = 26 câu riêng trong file (6 đoạn đọc, 4 câu lẻ đọc hiểu, 2 câu tiếng Việt, 2 câu Viết) + 50 câu của 2 đề cố định. Ma trận 10 – 8 – 7: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề [1, 1, 1]; hai chủ đề tiếng Việt [2, 2, 1], [3, 1, 0]; Viết [0, 0, 1]. Mỗi chủ đề có từ 10 câu chấm tự động ngay trong kho này; câu Viết đủ bốn kiểu bài của tập một. Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
@@ -3235,7 +3237,7 @@ window.ONTAP_SEED_BANKS = [
   /* Tiếng Anh 10 · Kiểm tra giữa học kì II (Global Success 10, Units 6–8, Review 3; Phiên N10-gk2-ta). Phạm vi Units 6–8 theo mặc định PO;
      hai trong ba nguồn tra lại cùng phạm vi (đề cương ôn tập giữa kì II Tiếng Anh 10 Global Success và bộ đề giữa kì II Tiếng Anh 10 Global
      Success của VietJack, có câu mệnh đề quan hệ, đoạn viết về học trực tuyến của Unit 8), đề cương năm học 2025–2026 của trường THPT Trần
-     Phú (Hà Nội) chỉ có Units 6–7, nên note nhắc. Khối 10 chưa bật nên đề chưa hiện với gia đình. Kho đầu của Tiếng Anh 10. Kho câu = 25 câu
+     Phú (Hà Nội) chỉ có Units 6–7, nên note nhắc. Kho đầu của Tiếng Anh 10. Kho câu = 25 câu
      riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận
      [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 4 (trọng âm từ ba âm tiết của Unit 6, từ hơn ba âm tiết của Unit 7, trọng âm câu
      của Unit 8), Unit 6, 7 mỗi Unit 4, Unit 8 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố
@@ -3248,8 +3250,8 @@ window.ONTAP_SEED_BANKS = [
       "Unit 8 · New Ways to Learn": [2, 1, 2], "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
   /* Tiếng Anh 10 · Kiểm tra cuối năm học (Global Success 10, Units 6–10, Review 3, 4, trọng tâm Units 9–10; Phiên N10-ck2-ta). Phạm vi
      Units 6–10 theo mặc định PO; hai nguồn tra lại cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 10 Global Success của Loigiaihay:
-     năm điểm ngữ pháp của Units 6–10, nhịp điệu, ngữ điệu; đề cương học kì 2 của VietJack: Units 6–10). Khối 10 chưa bật nên đề chưa
-     hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài
+     năm điểm ngữ pháp của Units 6–10, nhịp điệu, ngữ điệu; đề cương học kì 2 của VietJack: Units 6–10).
+     Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài
      đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (ngữ điệu, nhịp điệu), Unit 6, 7, 8
      mỗi Unit 2 (phần ôn, chữ chủ đề như kho giữa kì II), Unit 9 4, Unit 10 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một
      đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không
@@ -3275,14 +3277,14 @@ window.ONTAP_SEED_BANKS = [
       "Pronunciation": [1, 1, 0], "Unit 6 · Gender Equality": [1, 0, 1], "Unit 7 · Viet Nam and International Organisations": [1, 1, 0],
       "Unit 8 · New Ways to Learn": [1, 0, 1], "Unit 9 · Protecting the Environment": [2, 1, 1], "Unit 10 · Ecotourism": [2, 2, 1],
       "Cloze": [1, 1, 2], "Reading": [1, 2, 1] } } },
-  /* Vật lí 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 10, Bài 21 Moment lực. Cân bằng của vật rắn và Chương IV Năng lượng, công, công suất, Bài 23–27; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Vật lí 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương V (động lượng) hay học kì II bắt đầu từ Bài 17 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (gộp các bài kề nhau cùng chương, tên là tên các bài): Bài 21 6 câu, Bài 23–24 7 câu, Bài 25–26 6 câu, Bài 27 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Hiệu suất): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Vật lí 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 10, Bài 21 Moment lực. Cân bằng của vật rắn và Chương IV Năng lượng, công, công suất, Bài 23–27; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Vật lí 10. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương V (động lượng) hay học kì II bắt đầu từ Bài 17 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (gộp các bài kề nhau cùng chương, tên là tên các bài): Bài 21 6 câu, Bài 23–24 7 câu, Bài 25–26 6 câu, Bài 27 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Hiệu suất): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli10-gk2-de1", title: "Vật lí 10 · Giữa kì II · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   { id: "vatli10-gk2-de2", title: "Vật lí 10 · Giữa kì II · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   { id: "vatli10-gk2-ngau-nhien", title: "Vật lí 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js",
     pool: { from: ["vatli10-gk2-de1", "vatli10-gk2-de2"], matrix: {
       "Moment lực. Cân bằng của vật rắn": [2, 2, 2], "Năng lượng. Công cơ học. Công suất": [3, 2, 2],
       "Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng": [2, 2, 2], "Hiệu suất": [3, 2, 1] } } },
-  /* Vật lí 10 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34: ôn moment lực, Chương IV; trọng tâm Chương V Động lượng, Chương VI Chuyển động tròn đều, Chương VII Biến dạng của vật rắn. Áp suất chất lỏng; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Vật lí 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Chương V 6 câu, Chương VI 6 câu, Chương VII 6 câu (chủ đề mới theo tên chương). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Động lượng): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Vật lí 10 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 10, Bài 21, 23–29, 31–34: ôn moment lực, Chương IV; trọng tâm Chương V Động lượng, Chương VI Chuyển động tròn đều, Chương VII Biến dạng của vật rắn. Áp suất chất lỏng; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Vật lí 10. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra Chương V–VII hay không kiểm tra Bài 33–34 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Chương V 6 câu, Chương VI 6 câu, Chương VII 6 câu (chủ đề mới theo tên chương). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Động lượng): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli10-ck2-de1", title: "Vật lí 10 · Cuối năm · Đề 1", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   { id: "vatli10-ck2-de2", title: "Vật lí 10 · Cuối năm · Đề 2", grade: 10, subject: "Vật lí", minutes: 45, n: 25, file: "10-vatli.js" },
   /* Vật lí, Hoá học 10 · Kiểm tra cuối học kì I (Kết nối tri thức; Vật lí Bài 1–20, Hoá học Bài 1–13) */
@@ -3307,14 +3309,14 @@ window.ONTAP_SEED_BANKS = [
       "Moment lực. Cân bằng của vật rắn": [1, 1, 0], "Năng lượng. Công cơ học. Công suất": [1, 0, 1],
       "Động năng, thế năng. Cơ năng và định luật bảo toàn cơ năng": [1, 1, 0], "Hiệu suất": [0, 0, 1], "Động lượng": [2, 3, 1],
       "Chuyển động tròn đều": [3, 1, 2], "Biến dạng của vật rắn. Áp suất chất lỏng": [2, 2, 2] } } },
-  /* Hoá học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 10, Bài 15 Phản ứng oxi hoá – khử, Bài 17 Biến thiên enthalpy trong các phản ứng hoá học; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Hoá học 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương 6 (tốc độ phản ứng) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo đề mục của Bài 15, Bài 17 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tính biến thiên enthalpy của phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Hoá học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 10, Bài 15 Phản ứng oxi hoá – khử, Bài 17 Biến thiên enthalpy trong các phản ứng hoá học; Phiên N10-gk2-vatli-hoahoc). Kho đầu của Hoá học 10. Phạm vi theo mặc định PO, ba nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương 6 (tốc độ phản ứng) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo đề mục của Bài 15, Bài 17 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tính biến thiên enthalpy của phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "hoahoc10-gk2-de1", title: "Hóa học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-gk2-de2", title: "Hóa học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-gk2-ngau-nhien", title: "Hóa học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js",
     pool: { from: ["hoahoc10-gk2-de1", "hoahoc10-gk2-de2"], matrix: {
       "Số oxi hoá": [3, 2, 1], "Phản ứng oxi hoá – khử": [2, 2, 3], "Phản ứng toả nhiệt, phản ứng thu nhiệt": [3, 1, 2],
       "Tính biến thiên enthalpy của phản ứng": [2, 3, 1] } } },
-  /* Hoá học 10 · Kiểm tra cuối năm (Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22: ôn phản ứng oxi hoá – khử, năng lượng hoá học; trọng tâm tốc độ phản ứng, nhóm halogen; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Hoá học 10; khối 10 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 19, Bài 21, Bài 22 mỗi bài 6 câu (chủ đề mới theo tên bài; bài ôn tập chương không có chủ đề riêng). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tốc độ phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Hoá học 10 · Kiểm tra cuối năm (Kết nối tri thức, Hoá học 10, Bài 15, 17, 19, 21, 22: ôn phản ứng oxi hoá – khử, năng lượng hoá học; trọng tâm tốc độ phản ứng, nhóm halogen; Phiên N10-ck2-vatli-hoahoc). Kho thứ hai của Hoá học 10. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 19, Bài 21, Bài 22 mỗi bài 6 câu (chủ đề mới theo tên bài; bài ôn tập chương không có chủ đề riêng). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tốc độ phản ứng): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "hoahoc10-ck2-de1", title: "Hóa học 10 · Cuối năm · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-ck2-de2", title: "Hóa học 10 · Cuối năm · Đề 2", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
   { id: "hoahoc10-ck1-de1", title: "Hóa học 10 · Cuối kì I · Đề 1", grade: 10, subject: "Hóa học", minutes: 45, n: 25, file: "10-hoahoc.js" },
@@ -3444,14 +3446,14 @@ window.ONTAP_SEED_BANKS = [
       "Địa lí dân cư": [1, 1, 0], "Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế": [0, 0, 1],
       "Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản": [2, 1, 1], "Địa lí ngành công nghiệp": [2, 2, 2], "Địa lí ngành dịch vụ": [3, 2, 2],
       "Phát triển bền vững và tăng trưởng xanh": [2, 2, 1] } } },
-  /* Tin học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 10, Chủ đề 5 Bài 20–27: lệnh lặp, danh sách, xâu kí tự, hàm; Phiên N10-gk2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
+  /* Tin học 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 10, Chủ đề 5 Bài 20–27: lệnh lặp, danh sách, xâu kí tự, hàm; Phiên N10-gk2-tin-congnghe). Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
   { id: "tin10-gk2-de1", title: "Tin học 10 · Giữa kì II · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
   { id: "tin10-gk2-de2", title: "Tin học 10 · Giữa kì II · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
   { id: "tin10-gk2-ngau-nhien", title: "Tin học 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js",
     pool: { from: ["tin10-gk2-de1", "tin10-gk2-de2"], matrix: {
       "Câu lệnh lặp for. Câu lệnh lặp while": [3, 2, 2], "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách": [2, 2, 2],
       "Xâu kí tự. Một số lệnh làm việc với xâu kí tự": [2, 2, 2], "Hàm trong Python. Tham số của hàm": [3, 2, 1] } } },
-  /* Tin học 10 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 10, Bài 20–30, 33–34: ôn lệnh lặp, danh sách, xâu kí tự, hàm; trọng tâm phạm vi của biến, lỗi chương trình, kiểm thử và gỡ lỗi, hướng nghiệp với tin học; Phiên N10-ck2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
+  /* Tin học 10 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 10, Bài 20–30, 33–34: ôn lệnh lặp, danh sách, xâu kí tự, hàm; trọng tâm phạm vi của biến, lỗi chương trình, kiểm thử và gỡ lỗi, hướng nghiệp với tin học; Phiên N10-ck2-tin-congnghe). Kho gồm hai đề cố định trong from, không có câu riêng; chương trình Python đặt trong hình khung mã */
   { id: "tin10-ck2-de1", title: "Tin học 10 · Cuối năm · Đề 1", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
   { id: "tin10-ck2-de2", title: "Tin học 10 · Cuối năm · Đề 2", grade: 10, subject: "Tin học", minutes: 45, n: 25, file: "10-tin.js" },
   /* Tin học 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 10, bản in năm 2026, Bài 1–19 trừ bài thực hành (Bài 7, 10), trọng tâm Bài 12–19; Phiên N10-ck1-tin-congnghe) */
@@ -3474,14 +3476,14 @@ window.ONTAP_SEED_BANKS = [
       "Câu lệnh lặp for. Câu lệnh lặp while": [1, 0, 1], "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách": [1, 1, 0],
       "Xâu kí tự. Một số lệnh làm việc với xâu kí tự": [0, 1, 1], "Hàm trong Python. Tham số của hàm": [1, 0, 0], "Phạm vi của biến": [1, 4, 1],
       "Nhận biết lỗi chương trình. Kiểm thử và gỡ lỗi chương trình": [3, 1, 2], "Nghề thiết kế đồ hoạ máy tính. Nghề phát triển phần mềm": [3, 1, 2] } } },
-  /* Công nghệ 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–18; Phiên N10-gk2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng */
+  /* Công nghệ 10 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–18; Phiên N10-gk2-tin-congnghe). Kho gồm hai đề cố định trong from, không có câu riêng */
   { id: "congnghe10-gk2-de1", title: "Công nghệ 10 · Giữa kì II · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
   { id: "congnghe10-gk2-de2", title: "Công nghệ 10 · Giữa kì II · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
   { id: "congnghe10-gk2-ngau-nhien", title: "Công nghệ 10 · Giữa kì II · Đề ngẫu nhiên", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js",
     pool: { from: ["congnghe10-gk2-de1", "congnghe10-gk2-de2"], matrix: {
       "Hình chiếu trục đo. Hình chiếu phối cảnh": [3, 2, 2], "Biểu diễn quy ước ren. Bản vẽ cơ khí": [2, 2, 2],
       "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính": [2, 2, 2], "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật": [3, 2, 1] } } },
-  /* Công nghệ 10 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–21: ôn vẽ kĩ thuật, khái quát và quy trình thiết kế; trọng tâm yếu tố ảnh hưởng, nguyên tắc, phương pháp và phương tiện hỗ trợ thiết kế kĩ thuật; Phiên N10-ck2-tin-congnghe). Khối 10 chưa bật. Kho gồm hai đề cố định trong from, không có câu riêng */
+  /* Công nghệ 10 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, Bài 11–21: ôn vẽ kĩ thuật, khái quát và quy trình thiết kế; trọng tâm yếu tố ảnh hưởng, nguyên tắc, phương pháp và phương tiện hỗ trợ thiết kế kĩ thuật; Phiên N10-ck2-tin-congnghe). Kho gồm hai đề cố định trong from, không có câu riêng */
   { id: "congnghe10-ck2-de1", title: "Công nghệ 10 · Cuối năm · Đề 1", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
   { id: "congnghe10-ck2-de2", title: "Công nghệ 10 · Cuối năm · Đề 2", grade: 10, subject: "Công nghệ", minutes: 45, n: 25, file: "10-congnghe.js" },
   /* Công nghệ 10 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 10 – Thiết kế và công nghệ, bản in năm 2026, Bài 1–10, trọng tâm Bài 6–10; Phiên N10-ck1-tin-congnghe) */
@@ -3503,7 +3505,7 @@ window.ONTAP_SEED_BANKS = [
       "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính": [1, 1, 0],
       "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật": [1, 0, 1], "Những yếu tố ảnh hưởng đến thiết kế kĩ thuật": [2, 2, 2],
       "Nguyên tắc thiết kế kĩ thuật": [3, 2, 1], "Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật": [2, 1, 2] } } },
-  /* Toán 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 11 tập hai, Bài 18–27; Phiên N11-gk2-toan). Kho đầu tiên của khối 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 52 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 8 chủ đề theo tên Bài 18–27 (Bài 18–19 và Bài 22–23 gộp): Chương VI 11 câu, Chương VII 14 câu. Mỗi đề cố định chia đúng ma trận, câu riêng ít nhất gấp đôi (chủ đề Thể tích thêm 2 câu), nên chủ đề nào cũng có ít nhất 10 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Phương trình, bất phương trình mũ và lôgarit ở Đề 1; Khoảng cách ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  /* Toán 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Toán 11 tập hai, Bài 18–27; Phiên N11-gk2-toan). Kho đầu tiên của khối 11. Kho câu = 52 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 8 chủ đề theo tên Bài 18–27 (Bài 18–19 và Bài 22–23 gộp): Chương VI 11 câu, Chương VII 14 câu. Mỗi đề cố định chia đúng ma trận, câu riêng ít nhất gấp đôi (chủ đề Thể tích thêm 2 câu), nên chủ đề nào cũng có ít nhất 10 câu chấm tự động. Hai câu tự luận chỉ ở hai ô Vận dụng rút 1 câu (Phương trình, bất phương trình mũ và lôgarit ở Đề 1; Khoảng cách ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan11-gk2-de1", title: "Toán 11 · Giữa kì II · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
   { id: "toan11-gk2-de2", title: "Toán 11 · Giữa kì II · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
   { id: "toan11-gk2-ngau-nhien", title: "Toán 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
@@ -3512,7 +3514,7 @@ window.ONTAP_SEED_BANKS = [
       "Phương trình, bất phương trình mũ và lôgarit": [1, 2, 1], "Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng": [2, 1, 0],
       "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng": [1, 1, 1], "Hai mặt phẳng vuông góc": [1, 1, 1], "Khoảng cách": [1, 1, 1],
       "Thể tích": [1, 0, 1] } } },
-  /* Toán 11 · Kiểm tra cuối năm (Kết nối tri thức, Toán 11 tập hai, Bài 18–33; Phiên N11-ck2-toan). Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: 13 câu cho sáu chủ đề theo tên Bài 28–33 (chưa có ở kho nào khác: mỗi chủ đề đủ 10 câu chấm tự động ngay trong kho này), 12 câu ôn Bài 18–27 mang đúng tám chữ chủ đề của kho giữa kì II; câu tự luận ở ô Vận dụng rút 1 câu của hai chủ đề (xác suất có tình huống thực tế ở Đề 1, tiếp tuyến ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  /* Toán 11 · Kiểm tra cuối năm (Kết nối tri thức, Toán 11 tập hai, Bài 18–33; Phiên N11-ck2-toan). Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: 13 câu cho sáu chủ đề theo tên Bài 28–33 (chưa có ở kho nào khác: mỗi chủ đề đủ 10 câu chấm tự động ngay trong kho này), 12 câu ôn Bài 18–27 mang đúng tám chữ chủ đề của kho giữa kì II; câu tự luận ở ô Vận dụng rút 1 câu của hai chủ đề (xác suất có tình huống thực tế ở Đề 1, tiếp tuyến ở Đề 2): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "toan11-ck2-de1", title: "Toán 11 · Cuối năm · Đề 1", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
   { id: "toan11-ck2-de2", title: "Toán 11 · Cuối năm · Đề 2", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js" },
   { id: "toan11-ck2-ngau-nhien", title: "Toán 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Toán", minutes: 45, n: 25, file: "11-toan.js",
@@ -3538,7 +3540,7 @@ window.ONTAP_SEED_BANKS = [
       "Dãy số. Cấp số cộng và cấp số nhân": [1, 1, 1], "Mẫu số liệu ghép nhóm. Các số đặc trưng đo xu thế trung tâm": [1, 0, 1],
       "Đường thẳng và mặt phẳng trong không gian": [1, 1, 0], "Hai đường thẳng song song. Đường thẳng và mặt phẳng song song": [1, 1, 1],
       "Hai mặt phẳng song song. Phép chiếu song song": [1, 1, 1], "Giới hạn của dãy số. Giới hạn của hàm số": [2, 1, 1], "Hàm số liên tục": [1, 1, 1] } } },
-  /* Ngữ văn 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–7; Phiên N11-gk2-van). Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (hai chủ đề, mỗi chủ đề [3, 2, 1], 18 câu trong kho); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
+  /* Ngữ văn 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–7; Phiên N11-gk2-van). Kho câu = 50 câu của 2 đề cố định (mỗi đề 4 đoạn đọc, 1 câu Viết) + 24 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: hai chủ đề đọc hiểu theo tên Bài 6, 7, mỗi chủ đề [2, 2, 2] (mỗi đề hai đoạn 3 câu mức 1-2-3 mỗi bài), nên lần rút nào cũng lấy trọn hai đoạn mỗi bài, đúng mức; 12 câu tiếng Việt theo hai mục Thực hành tiếng Việt của Bài 6, 7 (hai chủ đề, mỗi chủ đề [3, 2, 1], 18 câu trong kho); 1 câu Viết tự chấm (hai đề: hai kiểu bài Viết của Bài 6, 7). Hai đề cố định đúng ma trận và câu riêng cũng chia theo ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút (ô Viết gấp đôi). Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
   { id: "van11-gk2-de1", title: "Ngữ văn 11 · Giữa kì II · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
   { id: "van11-gk2-de2", title: "Ngữ văn 11 · Giữa kì II · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
   { id: "van11-gk2-ngau-nhien", title: "Ngữ văn 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js",
@@ -3546,7 +3548,7 @@ window.ONTAP_SEED_BANKS = [
       "Nguyễn Du – “Những điều trông thấy mà đau đớn lòng”": [2, 2, 2], "Ghi chép và tưởng tượng trong kí": [2, 2, 2],
       "Biện pháp tu từ lặp cấu trúc, biện pháp tu từ đối": [3, 2, 1], "Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường": [3, 2, 1],
       "Viết": [0, 0, 1] } } },
-  /* Ngữ văn 11 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N11-ck2-van). Phạm vi mặc định PO chọn; bốn nguồn tra lại ngày 18/12/2026 (đề cương ôn tập học kì 2 và đề học kì 2 số 1 Ngữ văn 11 Kết nối tri thức của Loigiaihay; đề học kì 2 số 1, đề minh hoạ của THPT Yên Hoà và đề của Sở Bắc Ninh năm học 2025–2026 trên VietJack) cùng phạm vi cả học kì II, ngữ liệu đọc hiểu ngoài sách; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Kho câu = 26 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn hai chủ đề của kho giữa kì II mỗi chủ đề một câu Biết, «Sử dụng phương tiện phi ngôn ngữ» và «Cách giải thích nghĩa của từ» mỗi chủ đề [1, 1, 0] (10 câu chấm tự động mỗi chủ đề trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào hai chủ đề đọc hiểu trọng tâm và hai chủ đề tiếng Việt mới (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
+  /* Ngữ văn 11 · Kiểm tra cuối năm học (Kết nối tri thức, Ngữ văn 11 tập hai, Bài 6–9, trọng tâm Bài 8–9; Phiên N11-ck2-van). Phạm vi mặc định PO chọn; bốn nguồn tra lại ngày 18/12/2026 (đề cương ôn tập học kì 2 và đề học kì 2 số 1 Ngữ văn 11 Kết nối tri thức của Loigiaihay; đề học kì 2 số 1, đề minh hoạ của THPT Yên Hoà và đề của Sở Bắc Ninh năm học 2025–2026 trên VietJack) cùng phạm vi cả học kì II, ngữ liệu đọc hiểu ngoài sách; trường chỉ kiểm tra Bài 8–9 thì note của đề nhắc. Kho câu = 26 câu riêng trong file (4 đoạn đọc, 12 câu tiếng Việt, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 6 đoạn đọc, 1 câu Viết), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: ôn Bài 6, Bài 7 mỗi bài [1, 1, 1] (một đoạn 3 câu mức 1-2-3, đúng chữ chủ đề của kho giữa kì II), trọng tâm Bài 8, Bài 9 mỗi bài [2, 2, 2] (hai đoạn 3 câu mức 1-2-3), nên lần rút nào cũng lấy trọn đoạn, đúng mức; 6 câu tiếng Việt: ôn hai chủ đề của kho giữa kì II mỗi chủ đề một câu Biết, «Sử dụng phương tiện phi ngôn ngữ» và «Cách giải thích nghĩa của từ» mỗi chủ đề [1, 1, 0] (10 câu chấm tự động mỗi chủ đề trong kho); 1 câu Viết tự chấm. Hai đề cố định đúng ma trận, câu riêng thêm vào hai chủ đề đọc hiểu trọng tâm và hai chủ đề tiếng Việt mới (chỉ ở ô có rút), nên ô (chủ đề, mức) nào cũng có ít nhất gấp đôi số câu ô đó rút. Câu tự luận chỉ ở ô Viết, không gắn đoạn đọc: mỗi lần rút đúng 1 câu, đủ bốn kiểu bài Viết của Bài 6–9. */
   { id: "van11-ck2-de1", title: "Ngữ văn 11 · Cuối năm · Đề 1", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
   { id: "van11-ck2-de2", title: "Ngữ văn 11 · Cuối năm · Đề 2", grade: 11, subject: "Ngữ văn", minutes: 45, n: 25, file: "11-van.js" },
   /* Ngữ văn 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Ngữ văn 11 tập một, Bài 1–5, trọng tâm Bài 3–5; Phiên N11-ck1-van). Kì đang thi khi làm đề (dự kiến 21/12/2026–8/1/2027), khối 11 đã bật nên đề hiện ngay; sau kì thi, đề để ôn theo chủ đề học kì I và cho năm học 2027–2028. Phạm vi mặc định PO chọn; nguồn tra lại ngày 22/12/2026 (đề cương và bộ đề cuối kì 1 Ngữ văn 11 Kết nối tri thức của hoatieu.vn, đề học kì 1 của VietJack, Loigiaihay, ma trận và đề minh hoạ 2025–2026 của THPT Trần Phú, Đà Nẵng) đều lấy ngữ liệu ngoài sách; trường chỉ kiểm tra vài bài thì note của đề nhắc xem đề cương. Kho câu = 36 câu riêng trong file (6 đoạn đọc, 4 câu lẻ đọc hiểu, 12 câu tiếng Việt, 2 câu Viết) + 50 câu của 2 đề cố định (mỗi đề 2 đoạn đọc, 1 câu Viết). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: năm chủ đề đọc hiểu theo tên Bài 1–5, mỗi chủ đề [1, 1, 1] (một đoạn 3 câu mức 1-2-3 hoặc ba câu lẻ); ba chủ đề tiếng Việt [2, 1, 0], [1, 1, 0], [2, 1, 1]; Viết [0, 0, 1]. Mỗi chủ đề có từ 10 câu chấm tự động ngay trong kho này; «Một số hiện tượng phá vỡ những quy tắc ngôn ngữ thông thường» đúng chữ chủ đề của kho giữa kì II, cuối năm (tập hai học tiếp mục này) nên đề “Ôn chủ đề” rút chung câu. Câu Viết đủ bốn kiểu bài của tập một. Câu tự luận chỉ ở ô Viết: mỗi lần rút đúng 1 câu. */
@@ -3574,15 +3576,15 @@ window.ONTAP_SEED_BANKS = [
       "Cách giải thích nghĩa của từ": [1, 1, 0], "Viết": [0, 0, 1] } } },
   /* Tiếng Anh 11 · Kiểm tra giữa học kì II (Global Success 11, Units 6–8, Review 3; Phiên N11-gk2-ta). Phạm vi Units 6–8 theo mặc định PO;
      đề cương giữa kì II Tiếng Anh 11 Global Success của VietJack và đề số 7 của Loigiaihay cùng Units 6–8, một đề giữa kì II năm học
-     2023–2024 của một Sở có cả câu của Unit 5, nên note nhắc trường kiểm tra khác thì xem đề cương. Khối 11 chưa bật nên đề chưa hiện với
-     gia đình. Kho đầu của Tiếng Anh 11. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1
+     2023–2024 của một Sở có cả câu của Unit 5, nên note nhắc trường kiểm tra khác thì xem đề cương.
+     Kho đầu của Tiếng Anh 11. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1
      đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 4 (âm, chỗ trọng âm, từ
      khác trọng âm, đuôi -ed/-s; phần ngữ âm của sách ở Units 6–8 là ngữ điệu, không hỏi bằng chữ), Unit 6, 7 mỗi Unit 4, Unit 8 5, Cloze 4
      (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề,
      mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta11-gk2-de1", title: "Tiếng Anh 11 · Giữa kì II · Đề 1", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
   { id: "ta11-gk2-de2", title: "Tiếng Anh 11 · Giữa kì II · Đề 2", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
-  /* Tiếng Anh 11 · Kiểm tra cuối năm học (Global Success 11, Units 6–10, Review 3, 4, trọng tâm Units 9–10; Phiên N11-ck2-ta). Phạm vi Units 6–10 theo mặc định PO; các nguồn tra lại ngày 18/12/2026 cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 11 Global Success của Loigiaihay: Units 6–10, năm điểm ngữ pháp; đề học kì 2 số 1, số 6 của Loigiaihay và đề tham khảo học kì 2 của VietJack có câu của cả Units 6–10); đề cương học kì 2 của VietJack chỉ ghi chủ điểm Units 9–10, nên note nhắc trường chỉ kiểm tra một phần. Khối 11 chưa bật nên đề chưa hiện với gia đình. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm, trọng âm từ, đuôi -ed/-s; phần ngữ âm của sách ở Units 6–10 là ngữ điệu, không hỏi bằng chữ), Unit 6, 7, 8 mỗi Unit 2 (phần ôn, chữ chủ đề như kho giữa kì II), Unit 9 4, Unit 10 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
+  /* Tiếng Anh 11 · Kiểm tra cuối năm học (Global Success 11, Units 6–10, Review 3, 4, trọng tâm Units 9–10; Phiên N11-ck2-ta). Phạm vi Units 6–10 theo mặc định PO; các nguồn tra lại ngày 18/12/2026 cùng phạm vi (đề cương ôn tập học kì 2 Tiếng Anh 11 Global Success của Loigiaihay: Units 6–10, năm điểm ngữ pháp; đề học kì 2 số 1, số 6 của Loigiaihay và đề tham khảo học kì 2 của VietJack có câu của cả Units 6–10); đề cương học kì 2 của VietJack chỉ ghi chủ điểm Units 9–10, nên note nhắc trường chỉ kiểm tra một phần. Kho câu = 25 câu riêng trong file (1 đoạn điền, 1 bài đọc) + 50 câu của 2 đề cố định (mỗi đề 1 đoạn điền, 1 bài đọc), câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 câu: Pronunciation 2 (âm, trọng âm từ, đuôi -ed/-s; phần ngữ âm của sách ở Units 6–10 là ngữ điệu, không hỏi bằng chữ), Unit 6, 7, 8 mỗi Unit 2 (phần ôn, chữ chủ đề như kho giữa kì II), Unit 9 4, Unit 10 5, Cloze 4 (một đoạn 4 câu mức 1-2-3-3), Reading 4 (một đoạn 4 câu mức 1-2-2-3). Hai đề cố định và câu riêng đều đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp ba số câu ô đó rút. Không có câu nghe, không có câu tự luận. */
   { id: "ta11-ck2-de1", title: "Tiếng Anh 11 · Cuối năm · Đề 1", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
   { id: "ta11-ck2-de2", title: "Tiếng Anh 11 · Cuối năm · Đề 2", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
   { id: "ta11-ck1-de1", title: "Tiếng Anh 11 · Cuối kì I · Đề 1", grade: 11, subject: "Tiếng Anh", minutes: 45, n: 25, file: "11-ta.js" },
@@ -3608,14 +3610,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["ta11-gk1-de1", "ta11-gk1-de2"], matrix: {
       "Pronunciation": [1, 1, 0], "Unit 1 · A Long and Healthy Life": [3, 1, 1], "Unit 2 · The Generation Gap": [2, 2, 2],
       "Unit 3 · Cities of the Future": [2, 2, 2], "Cloze": [1, 1, 1], "Reading": [1, 1, 1] } } },
-  /* Vật lí 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 11, Chương III Điện trường, Bài 16–21; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Vật lí 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương IV hay học kì II bắt đầu từ Bài 13 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (tên là tên các bài, gộp Bài 17–18, Bài 19–20): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tụ điện): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Vật lí 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Vật lí 11, Chương III Điện trường, Bài 16–21; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Vật lí 11. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường kiểm tra cả Chương IV hay học kì II bắt đầu từ Bài 13 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (tên là tên các bài, gộp Bài 17–18, Bài 19–20): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Tụ điện): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli11-gk2-de1", title: "Vật lí 11 · Giữa kì II · Đề 1", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-gk2-de2", title: "Vật lí 11 · Giữa kì II · Đề 2", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-gk2-ngau-nhien", title: "Vật lí 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js",
     pool: { from: ["vatli11-gk2-de1", "vatli11-gk2-de2"], matrix: {
       "Lực tương tác giữa các điện tích": [2, 2, 2], "Khái niệm điện trường. Điện trường đều": [3, 2, 2], "Thế năng điện. Điện thế": [2, 2, 2],
       "Tụ điện": [3, 2, 1] } } },
-  /* Vật lí 11 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 11, Bài 16–25: ôn Chương III Điện trường; trọng tâm Chương IV Dòng điện. Mạch điện, Bài 22–25; Phiên N11-ck2-vatli-hoahoc). Kho thứ hai của Vật lí 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra Chương IV hay học kì II bắt đầu từ Bài 13 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, ba chủ đề mới theo tên bài (Bài 22–23, Bài 24, Bài 25) mỗi chủ đề 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Nguồn điện): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Vật lí 11 · Kiểm tra cuối năm (Kết nối tri thức, Vật lí 11, Bài 16–25: ôn Chương III Điện trường; trọng tâm Chương IV Dòng điện. Mạch điện, Bài 22–25; Phiên N11-ck2-vatli-hoahoc). Kho thứ hai của Vật lí 11. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra Chương IV hay học kì II bắt đầu từ Bài 13 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, ba chủ đề mới theo tên bài (Bài 22–23, Bài 24, Bài 25) mỗi chủ đề 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút; mỗi chủ đề mới có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Nguồn điện): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "vatli11-ck2-de1", title: "Vật lí 11 · Cuối năm · Đề 1", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-ck2-de2", title: "Vật lí 11 · Cuối năm · Đề 2", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js" },
   { id: "vatli11-ck2-ngau-nhien", title: "Vật lí 11 · Cuối năm · Đề ngẫu nhiên", grade: 11, subject: "Vật lí", minutes: 45, n: 25, file: "11-vatli.js",
@@ -3657,7 +3659,7 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["hoahoc11-gk1-de1", "hoahoc11-gk1-de2"], matrix: {
       "Khái niệm về cân bằng hoá học": [3, 2, 2], "Cân bằng trong dung dịch nước": [3, 2, 2],
       "Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen": [4, 4, 3] } } },
-  /* Hoá học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 11, Bài 15–17, 19; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Hoá học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 17 hay kiểm tra cả Bài 20 (alcohol) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo tên Bài 15, 16, 17, 19 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Alkane): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Hoá học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Hoá học 11, Bài 15–17, 19; Phiên N11-gk2-vatli-hoahoc). Kho đầu của Hoá học 11. Phạm vi theo mặc định PO, hai nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 17 hay kiểm tra cả Bài 20 (alcohol) thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề theo tên Bài 15, 16, 17, 19 (bài ôn tập chương không có chủ đề riêng): 6 – 7 – 6 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 11 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Alkane): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "hoahoc11-gk2-de1", title: "Hóa học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-gk2-de2", title: "Hóa học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js" },
   { id: "hoahoc11-gk2-ngau-nhien", title: "Hóa học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Hóa học", minutes: 45, n: 25, file: "11-hoahoc.js",
@@ -3669,10 +3671,10 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["hoahoc11-ck2-de1", "hoahoc11-ck2-de2"], matrix: {
       "Alkane": [1, 0, 0], "Hydrocarbon không no": [1, 1, 0], "Arene (Hydrocarbon thơm)": [0, 1, 0], "Dẫn xuất halogen": [1, 0, 1],
       "Alcohol": [2, 2, 1], "Phenol": [2, 1, 1], "Hợp chất carbonyl": [2, 1, 2], "Carboxylic acid": [1, 2, 2] } } },
-  /* Sinh học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 11, Chương 2 Cảm ứng ở sinh vật và Chương 3 Sinh trưởng và phát triển ở sinh vật, Bài 14–22; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 18 hay kiểm tra cả Chương 4 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14–15 theo tên hai bài, Bài 17, Bài 18 theo tên bài, Bài 19, 20, 22 theo tên Chương 3; bài thực hành không có chủ đề riêng): 5 – 7 – 5 – 8 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Cảm ứng ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Sinh học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Sinh học 11, Chương 2 Cảm ứng ở sinh vật và Chương 3 Sinh trưởng và phát triển ở sinh vật, Bài 14–22; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của Sinh học 11. Phạm vi theo mặc định PO, các nguồn tra lại cùng phạm vi; trường chỉ kiểm tra đến Bài 18 hay kiểm tra cả Chương 4 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14–15 theo tên hai bài, Bài 17, Bài 18 theo tên bài, Bài 19, 20, 22 theo tên Chương 3; bài thực hành không có chủ đề riêng): 5 – 7 – 5 – 8 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Cảm ứng ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "sinhhoc11-gk2-de1", title: "Sinh học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
   { id: "sinhhoc11-gk2-de2", title: "Sinh học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
-  /* Sinh học 11 · Kiểm tra cuối năm (Kết nối tri thức, Sinh học 11, Bài 14–29: ôn Chương 2, 3; trọng tâm Chương 4 Sinh sản ở sinh vật và Chương 5, Bài 24–29; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của Sinh học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 25 hay Bài 27, không có Chương 5: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (chủ đề Bài 28–29). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 10 câu, ba chủ đề mới (Bài 24–25, Bài 27, Bài 28–29; tên Bài 28–29 rút gọn cho vừa mã đề Ôn chủ đề) 6 – 6 – 3 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Sinh sản ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Sinh học 11 · Kiểm tra cuối năm (Kết nối tri thức, Sinh học 11, Bài 14–29: ôn Chương 2, 3; trọng tâm Chương 4 Sinh sản ở sinh vật và Chương 5, Bài 24–29; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của Sinh học 11. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 25 hay Bài 27, không có Chương 5: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 4 câu riêng (chủ đề Bài 28–29). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 10 câu, ba chủ đề mới (Bài 24–25, Bài 27, Bài 28–29; tên Bài 28–29 rút gọn cho vừa mã đề Ôn chủ đề) 6 – 6 – 3 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Sinh sản ở động vật): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "sinhhoc11-ck2-de1", title: "Sinh học 11 · Cuối năm · Đề 1", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
   { id: "sinhhoc11-ck2-de2", title: "Sinh học 11 · Cuối năm · Đề 2", grade: 11, subject: "Sinh học", minutes: 45, n: 25, file: "11-sinhhoc.js" },
   /* Sinh học, GDKT&PL 11 · Kiểm tra cuối học kì I (Kết nối tri thức; Sinh học Bài 1–13 trừ bài thực hành, GDKT&PL Bài 1–8; Phiên N11-ck1-sinhhoc-ktpl) */
@@ -3702,10 +3704,10 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["sinhhoc11-gk2-de1", "sinhhoc11-gk2-de2"], matrix: {
       "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật": [2, 2, 1], "Cảm ứng ở động vật": [3, 3, 1], "Tập tính ở động vật": [2, 1, 2],
       "Sinh trưởng và phát triển ở sinh vật": [3, 2, 3] } } },
-  /* GDKT&PL 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Phần hai, Bài 9–14; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của GDKT&PL 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, hai nguồn tra lại (bộ đề của hoatieu.vn: Bài 9–14; đề cương của VietJack: thêm Bài 15); trường chỉ kiểm tra đến Bài 12 hay kiểm tra cả Bài 15 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 9–10, Bài 11–12, Bài 13, Bài 14; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 7 – 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* GDKT&PL 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Phần hai, Bài 9–14; Phiên N11-gk2-sinhhoc-ktpl). Kho đầu của GDKT&PL 11. Phạm vi theo mặc định PO, hai nguồn tra lại (bộ đề của hoatieu.vn: Bài 9–14; đề cương của VietJack: thêm Bài 15); trường chỉ kiểm tra đến Bài 12 hay kiểm tra cả Bài 15 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 9–10, Bài 11–12, Bài 13, Bài 14; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 7 – 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "ktpl11-gk2-de1", title: "GDKT&PL 11 · Giữa kì II · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
   { id: "ktpl11-gk2-de2", title: "GDKT&PL 11 · Giữa kì II · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
-  /* GDKT&PL 11 · Kiểm tra cuối năm (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Bài 9–21: ôn Bài 9–14; trọng tâm Bài 15–21; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của GDKT&PL 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 18, Bài 19 hay bắt đầu từ Bài 13: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 5 câu riêng (Bài 15, Bài 16). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 15, Bài 16 mỗi bài 4 câu, Chủ đề 9 (Bài 17–21, theo tên chủ đề của sách) 10 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* GDKT&PL 11 · Kiểm tra cuối năm (Kết nối tri thức, Giáo dục kinh tế và pháp luật 11, Bài 9–21: ôn Bài 9–14; trọng tâm Bài 15–21; Phiên N11-ck2-sinhhoc-ktpl). Kho thứ hai của GDKT&PL 11. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra đến Bài 18, Bài 19 hay bắt đầu từ Bài 13: xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 5 câu riêng (Bài 15, Bài 16). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, Bài 15, Bài 16 mỗi bài 4 câu, Chủ đề 9 (Bài 17–21, theo tên chủ đề của sách) 10 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "ktpl11-ck2-de1", title: "GDKT&PL 11 · Cuối năm · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
   { id: "ktpl11-ck2-de2", title: "GDKT&PL 11 · Cuối năm · Đề 2", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
   { id: "ktpl11-ck1-de1", title: "GDKT&PL 11 · Cuối kì I · Đề 1", grade: 11, subject: "GDKT&PL", minutes: 45, n: 25, file: "11-ktpl.js" },
@@ -3736,7 +3738,7 @@ window.ONTAP_SEED_BANKS = [
       "Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội": [2, 2, 1], "Quyền và nghĩa vụ của công dân về bầu cử và ứng cử": [3, 2, 1] } } },
   { id: "lichsu11-gk2-de1", title: "Lịch sử 11 · Giữa kì II · Đề 1", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
   { id: "lichsu11-gk2-de2", title: "Lịch sử 11 · Giữa kì II · Đề 2", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
-  /* Lịch sử 11 · Kiểm tra cuối năm (Kết nối tri thức, Lịch sử 11, bản in năm 2026, Bài 7–13: ôn Bài 7–8; trọng tâm các cuộc cải cách và Biển Đông, Bài 9–13; Phiên N11-ck2-lichsu-diali). Kho thứ hai của Lịch sử 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo nguồn đa số (đề thật không có Bài 5–6; mặc định PO là Bài 5–13): xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 6 chủ đề: ôn 2 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 5 câu, bốn chủ đề mới (Bài 9; Bài 10–11 ghi gọn; Bài 12; Bài 13) 20 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Bài 9, Bài 10–11): mỗi lần rút nhiều nhất 2 câu tự luận. */
+  /* Lịch sử 11 · Kiểm tra cuối năm (Kết nối tri thức, Lịch sử 11, bản in năm 2026, Bài 7–13: ôn Bài 7–8; trọng tâm các cuộc cải cách và Biển Đông, Bài 9–13; Phiên N11-ck2-lichsu-diali). Kho thứ hai của Lịch sử 11. Phạm vi theo nguồn đa số (đề thật không có Bài 5–6; mặc định PO là Bài 5–13): xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 6 chủ đề: ôn 2 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 5 câu, bốn chủ đề mới (Bài 9; Bài 10–11 ghi gọn; Bài 12; Bài 13) 20 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Hai câu tự luận ở hai ô Vận dụng rút 1 câu (Bài 9, Bài 10–11): mỗi lần rút nhiều nhất 2 câu tự luận. */
   { id: "lichsu11-ck2-de1", title: "Lịch sử 11 · Cuối năm · Đề 1", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
   { id: "lichsu11-ck2-de2", title: "Lịch sử 11 · Cuối năm · Đề 2", grade: 11, subject: "Lịch sử", minutes: 45, n: 25, file: "11-lichsu.js" },
   /* Lịch sử 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Lịch sử 11, bản in năm 2026, Bài 1–4, trọng tâm Bài 3–4; Phiên N11-ck1-lichsu-diali) */
@@ -3767,7 +3769,7 @@ window.ONTAP_SEED_BANKS = [
       "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết": [2, 2, 1] } } },
   { id: "diali11-gk2-de1", title: "Địa lí 11 · Giữa kì II · Đề 1", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
   { id: "diali11-gk2-de2", title: "Địa lí 11 · Giữa kì II · Đề 2", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
-  /* Địa lí 11 · Kiểm tra cuối năm (Kết nối tri thức, Địa lí 11, Bài 20–27: ôn Liên bang Nga; trọng tâm Nhật Bản, Trung Quốc, Bài 23–27; Phiên N11-ck2-lichsu-diali). Kho thứ hai của Địa lí 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo nguồn đa số (đề thật không có Tây Nam Á, Hoa Kỳ trừ vài câu, không có Cộng hoà Nam Phi; mặc định PO là Bài 15–31): xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 5 chủ đề: ôn Liên bang Nga (chữ chủ đề giữ nguyên) 3 câu, bốn chủ đề mới theo tên Bài 23, 24, 26, 27 là 22 câu. Hai đề cố định chia đúng ma trận, nên mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Kinh tế Trung Quốc): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Địa lí 11 · Kiểm tra cuối năm (Kết nối tri thức, Địa lí 11, Bài 20–27: ôn Liên bang Nga; trọng tâm Nhật Bản, Trung Quốc, Bài 23–27; Phiên N11-ck2-lichsu-diali). Kho thứ hai của Địa lí 11. Phạm vi theo nguồn đa số (đề thật không có Tây Nam Á, Hoa Kỳ trừ vài câu, không có Cộng hoà Nam Phi; mặc định PO là Bài 15–31): xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 5 chủ đề: ôn Liên bang Nga (chữ chủ đề giữ nguyên) 3 câu, bốn chủ đề mới theo tên Bài 23, 24, 26, 27 là 22 câu. Hai đề cố định chia đúng ma trận, nên mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Kinh tế Trung Quốc): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "diali11-ck2-de1", title: "Địa lí 11 · Cuối năm · Đề 1", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
   { id: "diali11-ck2-de2", title: "Địa lí 11 · Cuối năm · Đề 2", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js" },
   /* Địa lí 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Địa lí 11, bản in năm 2026, Bài 1–13 trừ bài thực hành, trọng tâm Bài 9–13; Phiên N11-ck1-lichsu-diali) */
@@ -3792,14 +3794,14 @@ window.ONTAP_SEED_BANKS = [
   { id: "diali11-gk1-ngau-nhien", title: "Địa lí 11 · Giữa kì I · Đề ngẫu nhiên", grade: 11, subject: "Địa lí", minutes: 45, n: 25, file: "11-diali.js",
     pool: { from: ["diali11-gk1-de1", "diali11-gk1-de2"], matrix: {
       "Một số vấn đề về kinh tế – xã hội thế giới": [5, 4, 3], "Khu vực Mỹ La tinh": [5, 4, 4] } } },
-  /* Tin học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, Bài 10–16; Phiên N11-gk2-tin-congnghe). Kho đầu của Tin học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo quyết định của PO (phần riêng của từng định hướng không ra đề), các nguồn tra lại ở Pull Request của phiên; trường kiểm tra cả Chủ đề 6 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 10–11, Bài 12–13, Bài 14, Bài 15–16; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 7 – 6 – 7 – 5 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 12–13): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Tin học 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, Bài 10–16; Phiên N11-gk2-tin-congnghe). Kho đầu của Tin học 11. Phạm vi theo quyết định của PO (phần riêng của từng định hướng không ra đề), các nguồn tra lại ở Pull Request của phiên; trường kiểm tra cả Chủ đề 6 thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 10–11, Bài 12–13, Bài 14, Bài 15–16; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 7 – 6 – 7 – 5 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 12–13): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "tin11-gk2-de1", title: "Tin học 11 · Giữa kì II · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
   { id: "tin11-gk2-de2", title: "Tin học 11 · Giữa kì II · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
   { id: "tin11-gk2-ngau-nhien", title: "Tin học 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js",
     pool: { from: ["tin11-gk2-de1", "tin11-gk2-de2"], matrix: {
       "Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu": [3, 2, 2], "Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ": [3, 2, 1],
       "SQL – ngôn ngữ truy vấn có cấu trúc": [2, 2, 3], "Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu": [2, 2, 1] } } },
-  /* Tin học 11 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, Bài 10–16; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Tin học 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo quyết định của PO (phần chung của sách dừng ở Bài 16 nên cùng phạm vi với kho giữa kì II; phần riêng của từng định hướng không ra đề), các nguồn tra lại ở Pull Request của phiên; trường kiểm tra cả phần riêng thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề đúng chữ của kho giữa kì II: 5 – 7 – 8 – 5 câu (nặng Bài 12–14). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15–16): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Tin học 11 · Kiểm tra cuối năm (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, Bài 10–16; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Tin học 11. Phạm vi theo quyết định của PO (phần chung của sách dừng ở Bài 16 nên cùng phạm vi với kho giữa kì II; phần riêng của từng định hướng không ra đề), các nguồn tra lại ở Pull Request của phiên; trường kiểm tra cả phần riêng thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề đúng chữ của kho giữa kì II: 5 – 7 – 8 – 5 câu (nặng Bài 12–14). Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 15–16): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "tin11-ck2-de1", title: "Tin học 11 · Cuối năm · Đề 1", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
   { id: "tin11-ck2-de2", title: "Tin học 11 · Cuối năm · Đề 2", grade: 11, subject: "Tin học", minutes: 45, n: 25, file: "11-tin.js" },
   /* Tin học 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Tin học 11, phần chung của hai định hướng, bản in năm 2026, Bài 1–9 trừ Bài 2, trọng tâm Bài 6–9; Phiên N11-ck1-tin-congnghe) */
@@ -3821,14 +3823,14 @@ window.ONTAP_SEED_BANKS = [
     pool: { from: ["tin11-ck2-de1", "tin11-ck2-de2"], matrix: {
       "Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu": [2, 2, 1], "Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ": [3, 2, 2],
       "SQL – ngôn ngữ truy vấn có cấu trúc": [3, 2, 3], "Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu": [2, 2, 1] } } },
-  /* Công nghệ 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–20; Phiên N11-gk2-tin-congnghe). Kho đầu của Công nghệ 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO, các nguồn tra lại ở Pull Request của phiên; trường học sách Công nghệ chăn nuôi hay kiểm tra khác phạm vi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14, Chương V, Bài 17–18, Bài 19–20; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 6 – 5 – 8 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Công nghệ 11 · Kiểm tra giữa học kì II (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–20; Phiên N11-gk2-tin-congnghe). Kho đầu của Công nghệ 11. Phạm vi theo mặc định PO, các nguồn tra lại ở Pull Request của phiên; trường học sách Công nghệ chăn nuôi hay kiểm tra khác phạm vi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định, không có câu riêng. Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 4 chủ đề (Bài 14, Chương V, Bài 17–18, Bài 19–20; tên bài rút gọn cho vừa mã đề Ôn chủ đề): 6 – 5 – 8 – 6 câu. Hai đề cố định chia đúng ma trận, nên ô (chủ đề, mức) nào cũng có gấp đôi số câu ô đó rút và chủ đề nào cũng có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 14): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "congnghe11-gk2-de1", title: "Công nghệ 11 · Giữa kì II · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   { id: "congnghe11-gk2-de2", title: "Công nghệ 11 · Giữa kì II · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   { id: "congnghe11-gk2-ngau-nhien", title: "Công nghệ 11 · Giữa kì II · Đề ngẫu nhiên", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js",
     pool: { from: ["congnghe11-gk2-de1", "congnghe11-gk2-de2"], matrix: {
       "An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí": [3, 2, 1], "Giới thiệu chung về cơ khí động lực": [2, 2, 1],
       "Đại cương, nguyên lí làm việc của động cơ đốt trong": [3, 2, 3], "Các cơ cấu, các hệ thống trong động cơ đốt trong": [2, 2, 2] } } },
-  /* Công nghệ 11 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–25: ôn Bài 14–20; trọng tâm Chương VII Ô tô, Bài 21–25; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Công nghệ 11; khối 11 chưa bật (data/grades.js) nên đề chưa hiện với gia đình. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24, trường học sách Công nghệ chăn nuôi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng (Bài 23–24). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, ba chủ đề mới theo tên bài (Bài 21–22, Bài 23–24, Bài 25) 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 23–24): mỗi lần rút nhiều nhất 1 câu tự luận. */
+  /* Công nghệ 11 · Kiểm tra cuối năm (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, Bài 14–25: ôn Bài 14–20; trọng tâm Chương VII Ô tô, Bài 21–25; Phiên N11-ck2-tin-congnghe). Kho thứ hai của Công nghệ 11. Phạm vi theo mặc định PO; đề thật của nhiều trường chỉ kiểm tra Chương V–VII đến Bài 24, trường học sách Công nghệ chăn nuôi thì xem lời dặn của đề. Kho câu = 50 câu của 2 đề cố định và 2 câu riêng (Bài 23–24). Ma trận [Biết, Hiểu, Vận dụng] 10 – 8 – 7 trên 7 chủ đề: ôn 4 chủ đề của kho giữa kì II (chữ chủ đề giữ nguyên) 7 câu, ba chủ đề mới theo tên bài (Bài 21–22, Bài 23–24, Bài 25) 7 – 5 – 6 câu. Hai đề cố định chia đúng ma trận, câu riêng chỉ ở ô có rút; mỗi chủ đề mới có ít nhất 10 câu chấm tự động. Một câu tự luận ở ô Vận dụng rút 1 câu (Bài 23–24): mỗi lần rút nhiều nhất 1 câu tự luận. */
   { id: "congnghe11-ck2-de1", title: "Công nghệ 11 · Cuối năm · Đề 1", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   { id: "congnghe11-ck2-de2", title: "Công nghệ 11 · Cuối năm · Đề 2", grade: 11, subject: "Công nghệ", minutes: 45, n: 25, file: "11-congnghe.js" },
   /* Công nghệ 11 · Kiểm tra cuối học kì I (Kết nối tri thức, Công nghệ 11 – Công nghệ cơ khí, bản in năm 2026, Bài 1–13 trừ dự án Bài 10, trọng tâm Bài 11–13; Phiên N11-ck1-tin-congnghe) */

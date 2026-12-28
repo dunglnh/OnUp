@@ -408,7 +408,7 @@ const CHECKS = [
   { id: L.pool, has: "số người sống ở đô thị của châu Á", soLieu: true, right: (q) => {
     const [y, d, p] = so(/^Năm (\d{4}), châu Á có khoảng ([\d,]+) tỉ người, ([\d,]+)% trong số đó/, q.q), v = (d * p) / 100, r2 = (x) => Math.round(x * 100) / 100;
     assert.ok(y === 2020 && d === r2(SO_LIEU.danChauA / 1000) && p === SO_LIEU.dtChauA, "số liệu theo sách (tr. 115, 117)");
-    assert.ok(q.unit === "tỉ" && q.tol === 0.05 && q.x.includes(`${vn(d)} × ${vn(p)} : 100 ≈ ${vn(r2(v))}`) && q.x.includes(`${nf1(v)} tỉ người`) && q.x.includes(`(khoảng ${vn(r2(SO_LIEU.danChauPhi / 1000))} tỉ người)`) && v > SO_LIEU.danChauPhi / 1000, "lời giải ghi phép tính, so với châu Phi"); return Math.round(v * 10) / 10; } },
+    assert.ok(q.unit === "tỉ người" && q.tol === 0.05 && q.x.includes(`${vn(d)} × ${vn(p)} : 100 ≈ ${vn(r2(v))}`) && q.x.includes(`${nf1(v)} tỉ người`) && q.x.includes(`(khoảng ${vn(r2(SO_LIEU.danChauPhi / 1000))} tỉ người)`) && v > SO_LIEU.danChauPhi / 1000, "lời giải ghi phép tính, so với châu Phi"); return Math.round(v * 10) / 10; } },
   { id: L.pool, has: "Nối mỗi cảnh với tôn giáo", right: noi([["Méc-ca", /^Hồi giáo$/], ["gốc bồ đề", /^Phật giáo$/], ["sông Hằng", /^Ấn Độ giáo$/]]) },
   { id: L.pool, has: "bạn Nga kết luận", right: (q) => {
     const T = SO_LIEU.tangTuNhien; assert.ok(T.chauA > 0 && T.chauA < T.theGioi && q.x.includes(`Giai đoạn ${T.tu} – ${T.den}, tỉ lệ này ở châu Á là ${vn(T.chauA)}% mỗi năm, thấp hơn mức ${vn(T.theGioi)}% của thế giới`), "lời giải ghi số liệu theo sách (tr. 115)"); return mot(q, /^Tỉ lệ giảm nhưng vẫn trên 0%/); } },

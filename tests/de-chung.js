@@ -6,8 +6,8 @@
    - chuỗi k từ và tra nhanh một tập chuỗi trong nhiều nguồn (lọc theo hai từ đầu);
    - sách ở ../OnUp-Book: danh sách cuốn, mục lục trong README (trang in → bài), trang của chữ OCR; chữ đã bỏ dấu của từng trang
      lưu đệm ở thư mục tạm của máy, nên lần chạy sau đọc lại trong vài giây;
-   - soát lời dặn (note) của đề: soatLoiDan; tên, mã của đề soạn theo đề kiểm tra chung của Sở: soatTenSo; dùng ở tests/kiem-tra-de.js và
-     tests/soat-nhap.js.
+   - soát lời dặn (note) của đề: soatLoiDan; tên, mã của đề soạn theo đề kiểm tra chung của Sở: soatTenSo; đơn vị của câu trả lời bằng số:
+     soatDonVi; chữ tả màu tô của hình: soatToDam; dùng ở tests/kiem-tra-de.js và tests/soat-nhap.js.
    Chỉ dùng node, không cần trình duyệt. */
 "use strict";
 const fs = require("fs");
@@ -423,6 +423,30 @@ function soatLoiDan(note) {
   return ra;
 }
 
+/* ---------- đơn vị của câu trả lời bằng số (Phiên 9al, L73) ----------
+   Ô nhập nhận số gõ kèm đúng chữ của unit (numVals trong js/quiz.js), nên unit chỉ ghi bậc đếm (“triệu”) thì con gõ đủ “1,3 triệu đồng” bị
+   chấm sai. soatDonVi(unit) → lời báo khi unit chỉ gồm “chục”, “trăm”, “nghìn”, “vạn”, “triệu”, “tỉ” (tiếng Anh: hundred, thousand, million,
+   billion), "" khi đúng hay câu không có đơn vị. */
+const BAC_DEM = /^(?:(?:mươi|chục|trăm|nghìn|ngàn|vạn|triệu|tỉ|tỷ|hundreds?|thousands?|millions?|billions?)(?:\s+|$))+$/iu;
+const soatDonVi = (unit) => (unit != null && BAC_DEM.test(String(unit).normalize("NFC").trim())
+  ? `đơn vị “${String(unit).trim()}” còn thiếu tên đại lượng: ghi đủ theo câu hỏi, như “triệu đồng”, “nghìn người”, “tỉ kWh” (L73)` : "");
+
+/* ---------- chữ tả màu tô của hình (Phiên 9al, L74) ----------
+   Giao diện tối đảo màu: hình tô ink (màu chữ) thành màu sáng, nền thành màu tối, nên “hình tô đậm”, “chấm tròn đậm”, “kim màu đậm” đọc
+   ngược. soatToDam(chu, svg) (chu: mảng chữ của câu, đoạn đọc; svg: hình đi cùng, chữ và title trong hình cũng được xét) → lời báo khi có
+   “tô đậm”, “tô màu đậm”, “tô đen”, “chấm (tròn) đậm”, “chấm đen”; “màu đậm” thì chỉ khi hình có chỗ tô ink. Câu không có hình: "".
+   Viết thay: “tô kín” với “để trống”, “tô màu”, “chấm tròn”, “nét dày”. Chữ đậm của phông chữ (“in đậm”, “chữ đậm”), “nét đậm”, “nét liền
+   đậm” của bản vẽ thì không báo. */
+const TO_DAM = /(?<!\p{L})(?<!ô )tô (?:màu )?(?:đậm|đen|sẫm)(?!\p{L})|(?<!\p{L})chấm (?:tròn )?(?:đậm|đen)(?!\p{L})/iu;
+const MAU_DAM = /(?<!\p{L})màu (?:đậm|sẫm)(?!\p{L})/iu;
+const TO_INK = /<(?:g|rect|circle|ellipse|polygon|polyline|path)\b[^>]*\sfill\s*=\s*["']?(?:ink|currentColor)\b/i;
+function soatToDam(chu, svg) {
+  if (!svg) return "";
+  const t = [].concat(chu, String(svg).replace(/<[^>]*>/g, "\n")).filter(Boolean).join("\n").normalize("NFC").replace(/[^\S\n]+/g, " ");
+  const m = TO_DAM.exec(t) || (TO_INK.test(svg) && MAU_DAM.exec(t));
+  return m ? `chữ “${m[0]}” tả hình đọc ngược ở giao diện tối (màu ink thành màu sáng): viết “tô kín”, “tô màu”, “chấm tròn”, “nét dày” (L74)` : "";
+}
+
 /* ---------- đề soạn theo đề kiểm tra chung của Sở (Phiên K6) ----------
    Tên "<môn> <khối> · <kì> · Theo đề <nơi> <năm>" (kì: bốn kì kiểm tra định kì; nơi: Quiz.PLACES của js/quiz.js, chỗ duy nhất khai báo), mã
    "<mã môn><khối>-<gk1|ck1|gk2|ck2>-<mã nơi><năm>" ("toan9-ck1-hn2026"), luôn là đề tính điểm (pts), không có pool. soatTenSo(b) (b: dòng danh
@@ -444,7 +468,7 @@ function soatTenSo(b) {
 }
 
 module.exports = {
-  ROOT, BOOK, DEM, soatLoiDan, soatTenSo, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
+  ROOT, BOOK, DEM, soatLoiDan, soatDonVi, soatToDam, soatTenSo, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
   truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
   coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, dongTrung, tongMaTran, docNhap,
 };

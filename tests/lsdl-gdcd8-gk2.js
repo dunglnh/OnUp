@@ -33,6 +33,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const BANKS = require("./nap-de.js").napDe();
+const { choSo } = require("./doc-hinh.js"); // số ghi ngoài biểu đồ có vạch nối (Phiên 9al, L75)
 const bank = (id) => BANKS.find((b) => b.id === id);
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
@@ -122,7 +123,7 @@ const docTruc = (svg) => {
    { tên: { nhóm: phần trăm } }. */
 const docTron = (svg) => {
   daDoc.add(svg); chuTrongHinh(svg, "biểu đồ tròn");
-  const tx = texts(svg), chuGiai = chuGiaiCua(svg, tags(svg, "rect"));
+  const tx = texts(svg), cho = choSo(svg), chuGiai = chuGiaiCua(svg, tags(svg, "rect")); // cho: chỗ mỗi số chỉ vào (số ngoài hình có vạch nối)
   assert.equal(new Set(chuGiai.map((c) => c.fill)).size, chuGiai.length, "mỗi ô chú giải một màu");
   const goc = (cx, cy, x, y) => (Math.atan2(y - cy, x - cx) * 180) / Math.PI, hinh = {};
   tags(svg, "path").forEach((p) => {
@@ -133,7 +134,7 @@ const docTron = (svg) => {
     const a0 = goc(cx, cy, x0, y0), a1 = goc(cx, cy, x1, y1), d = (((a1 - a0) % 360) + 360) % 360;
     assert.equal(lon, d > 180 ? 1 : 0, "cờ cung lớn khớp số đo của phần");
     const c = chuGiai.find((g) => g.fill === p.fill); assert.ok(c, "màu của phần có trong chú giải");
-    const nhan = tx.filter((t) => /^\d+%$/.test(t.t) && Math.hypot(+t.x - cx, +t.y - 5 - cy) < r && (((goc(cx, cy, +t.x, +t.y - 5) - a0) % 360) + 360) % 360 < d);
+    const nhan = tx.filter((t) => { const [x, y] = cho(t); return /^\d+%$/.test(t.t) && Math.hypot(x - cx, y - cy) < r && (((goc(cx, cy, x, y) - a0) % 360) + 360) % 360 < d; });
     assert.equal(nhan.length, 1, "mỗi phần một số phần trăm ở trong");
     const k = cx + "," + cy; (hinh[k] = hinh[k] || { cx, cy, r, phan: [] }).phan.push({ a0, a1, d, ten: c.ten, v: parseInt(nhan[0].t, 10) });
   });

@@ -604,7 +604,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     // địa danh theo đơn vị hành chính hiện nay: không “huyện”, “63 tỉnh”
     assert.ok(!/(?<![\p{L}])(?:huyện|quận|63 tỉnh|64 tỉnh)(?![\p{L}])/iu.test(s), at + ": đơn vị hành chính cũ: " + s);
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 9, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 10, at + ": đơn vị ngắn"); // “nghìn đồng”: ghi đủ (L73)
 }));
 
 /* ---------- lời dặn, mức độ, ma trận ---------- */
@@ -755,6 +755,7 @@ const TRICH = [];
    các chuỗi 3 từ liền nhau (đáp án từ 3 từ trở xuống thì lấy cả đáp án; bỏ chuỗi có ở từ hai lựa chọn sai của câu đó và chuỗi chung của môn
    CUM_CHUNG); chuỗi có trong đề bài, lựa chọn đúng, lời giải, thang chấm, chữ trong hình của câu kia (chỉ có ở lựa chọn sai của câu kia thì không
    tính, Rút ra N25) thì in ra với DO_LO=1 để xem tay, danh sách đã xem ở DA_XEM. */
+// unit ghi đủ “triệu đồng” (L73), chữ của câu kia bắt được “triệu”: coi là cùng đơn vị
 const DON_VI = "(?:dòng|ô|giờ|nghìn|cm³|mm|lần|vòng|%|g\\/kW\\.h|kW)";
 const KQ = new RegExp("(?:=|≈|(?:^|[\\s(])(?:là|bằng|được|đạt|còn))\\s+(" + NUM + ")(?![\\d,])(?!\\s*[·+−:×*/](?:\\s|\\d|\\())(?: ?\\(?(" + DON_VI + ")(?![\\p{L}]))?", "gu");
 const kqSo = (s) => [...String(s).matchAll(KQ)].map((x) => ({ v: val(x[1]), u: x[2] || "" }));
@@ -773,7 +774,7 @@ const doLo = (qs, M, tenCau) => {
       if (!cungLuc(p, q)) return;
       const at = `${tenCau(p)} → ${tenCau(q)}: `, ngoaiSai = [p.q, p.x, chuHinh(p.svg)].concat(p.type === "mc" ? [p.o[0]] : p.o || [], (p.rubric || []).map((c) => c.c), p.unit || []);
       const T = " " + ngoaiSai.map((s) => tuCua(s).join(" ")).join(" | ") + " ";
-      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
+      soDa.filter((d) => chu(p).flatMap(kqSo).some((yy) => gan(yy.v, d.v) && (!yy.u || !d.u || yy.u === d.u || d.u.startsWith(yy.u + " ")))).forEach((d) => lo.push(at + vn(d.v) + " " + d.u));
       C.filter((c) => T.includes(" " + c + " ")).forEach((c) => chuLo.push(at + c));
     });
   });
