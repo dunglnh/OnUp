@@ -7,6 +7,10 @@
    minutes (số phút khi làm như thi), n (số câu, bằng số câu trong file), file.
    title đúng dạng "<môn> <khối> · <kì> · Đề N" (kì: Giữa kì I, Cuối kì I, Giữa kì II, Cuối năm; N từ 1): chữ trên nút đề
      lấy từ tên (bankLabels trong js/app.js), thiếu số đề thì nút chỉ ghi "Đề". tests/kiem-tra-de.js kiểm tra, trừ đề thử nghiệm.
+     Đề soạn theo đề kiểm tra chung của Sở (Phiên K6; lớp 5, 9, 12): "<môn> <khối> · <kì> · Theo đề <nơi> <năm>", mã
+     "<mã môn><khối>-<gk1|ck1|gk2|ck2>-<mã nơi><năm>" ("Toán 9 · Cuối kì I · Theo đề Hà Nội 2026", toan9-ck1-hn2026); nơi và mã nơi khai
+     báo ở PLACES của js/quiz.js; luôn là đề tính điểm (pts), không có pool, không ở from của đề ngẫu nhiên. App để ở dòng riêng "Toán ·
+     theo đề của Sở" dưới dòng của môn, không gọi là đề thi thử.
    Đề ngẫu nhiên (Phiên K3) là mục có thêm trường pool: { from, matrix }. Tên dạng "<môn> <khối> · <kì> · Đề ngẫu nhiên".
      from: mã các đề cố định cùng khối, cùng môn, cùng file; câu của các đề đó gộp thành kho câu của pool (đề cố định
        vẫn làm riêng được). Pool có thể có thêm câu riêng ghi trong file như đề thường ("<mã pool>": { note, questions }),
@@ -40,7 +44,7 @@
    { type: "order", q: "Sắp xếp…", o: ["thứ 1", "thứ 2", "thứ 3"], x: "..." }   // viết theo thứ tự đúng (ít nhất 3 ô), app tự xáo
    { type: "essay", q: "Đề bài", rubric: [{ c: "ý cần có", p: 0.5 }, …], x: "đáp án gợi ý" }
                    // tự luận: học sinh, phụ huynh tự chấm theo thang (điểm mỗi ý chia hết cho 0,25); không tính vào điểm trung bình
-   Đề tính điểm (Phiên K5; đề thi thử vào 10, thi thử tốt nghiệp THPT): mục danh mục có thêm pts: 10 (thang điểm, ghi sau file) để
+   Đề tính điểm (Phiên K5; đề thi thử vào 10, thi thử tốt nghiệp THPT, đề theo đề của Sở): mục danh mục có thêm pts: 10 (thang điểm, ghi sau file) để
      app biết trước khi tải file câu hỏi; mọi câu của đề có pt (điểm tối đa của câu, bội của 0,25; câu đúng/sai 4 ý pt: 1, vẫn chấm
      0,1/0,25/0,5/1 theo số ý đúng; tự luận: pt bằng tổng điểm thang chấm) và part (tên phần, ví dụ "Phần I. Trắc nghiệm nhiều lựa
      chọn"); tổng pt bằng pts, câu cùng part đứng liền nhau, câu cùng đoạn đọc liền nhau. App không xáo thứ tự câu của đề này (vẫn xáo

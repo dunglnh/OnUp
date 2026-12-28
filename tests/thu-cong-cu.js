@@ -1,6 +1,8 @@
 /* Tự thử các công cụ làm đề (tests/README.md, mục 1), không cần trình duyệt: node tests/thu-cong-cu.js → in CONG CU OK.
    - xem-chu-de.js, tim.js, phu-sach.js chạy được và tìm đúng chỗ đã biết;
    - ghep-de.js --xuat một đề có sẵn ra nháp; soat-nhap.js với nháp đó không báo lỗi; ghep-de.js --thu với nháp đó: đề, dòng danh mục không đổi;
+   - nháp dạng đề soạn theo đề kiểm tra chung của Sở (Phiên K6: “… · Theo đề Hà Nội 2025”, mã “…-ck1-hn2025”, có pts): soat-nhap.js nhận tên,
+     mã đúng, báo khi thiếu pts, nơi lạ, mã lệch nơi, lệch năm; ghep-de.js --thu nhận (thêm đề, dòng danh mục, gắn kì thi);
    - cài lỗi vào nháp (lộ đáp án, đáp án dài hơn hẳn, điểm sai, kiểu Đ/S lặp, câu trùng kho, nhắc vị trí phương án, mức sai, cách hỏi chung
      trùng câu của kho môn khác, câu chép sách) rồi soát lại: mỗi lỗi phải được báo đúng nhóm;
    - kho Tiếng Anh 7 (hai đề cố định và đề ngẫu nhiên có đoạn đọc) xuất ra nháp rồi soát: lời dặn chuẩn và tên đoạn đọc không làm mục “kho
@@ -71,6 +73,22 @@ try {
   r = chay("ghep-de.js", [goc, "--thu"]);
   assert.equal(r.ma, 0, r.ra);
   assert.ok(r.ra.includes(MA + ": đề trong data/banks/12-lichsu.js không đổi") && r.ra.includes(MA + ": dòng danh mục không đổi"), "ghep-de.js --thu với nháp xuất ra: không đổi\n" + r.ra);
+
+  // đề soạn theo đề kiểm tra chung của Sở (Phiên K6): năm nháp chép ba câu đầu của đề trên, chỉ xét lời báo về tên, mã, pts
+  const so = [["ck1-hn2025", "Cuối kì I · Theo đề Hà Nội 2025"], ["ck2-hcm2025", "Cuối năm · Theo đề TP.HCM 2025", { pts: undefined }, "luôn là đề tính điểm"], ["gk1-dn2025", "Giữa kì I · Theo đề Đà Nẵng 2025", {}, "phải đúng dạng"],
+    ["ck1-hcm2025", "Cuối kì I · Theo đề Hà Nội 2025", {}, "không khớp tên"], ["gk2-hn2024", "Giữa kì II · Theo đề Hà Nội 2025", {}, "không khớp tên"]];
+  const deSo = so.map(([ma, ten, doi]) => Object.assign(JSON.parse(JSON.stringify(require(goc))), { id: "lichsu12-" + ma, title: "Lịch sử 12 · " + ten, ki: ["ck1-l12"] }, doi)).map((x) => Object.assign(x, { questions: x.questions.slice(0, 3) }));
+  const nhapSo = path.join(tam, "so.js"), viet = (ds) => fs.writeFileSync(nhapSo, "module.exports = " + JSON.stringify(ds) + ";\n");
+  viet(deSo);
+  r = chay("soat-nhap.js", [nhapSo, "--khong-sach", "--het"]);
+  so.forEach(([ma, , , cum]) => {
+    const phan = r.ra.split("\n=== ").find((x) => x.startsWith("lichsu12-" + ma + " ")) || "", bao = phan.split("\n").filter((l) => /\[cấu trúc\] (?:tên|mã đề|đề) /.test(l));
+    assert.ok(phan && (cum ? bao.length === 1 && bao[0].includes(cum) : !bao.length), `soat-nhap.js, đề theo đề của Sở ${ma}: ${cum ? "cần báo “" + cum + "”" : "tên, mã đúng không bị báo"}, đang có:\n${bao.join("\n") || "(không có)"}`);
+  });
+  viet(deSo.slice(0, 1));
+  r = chay("ghep-de.js", [nhapSo, "--thu"]);
+  assert.equal(r.ma, 0, r.ra);
+  ["thêm đề vào data/banks/12-lichsu.js", "thêm dòng danh mục (n: 3)", "gắn vào banks của kì thi ck1-l12"].forEach((x) => assert.ok(r.ra.includes("lichsu12-ck1-hn2025: " + x), "ghep-de.js --thu với đề theo đề của Sở: " + x + "\n" + r.ra));
 
   // cài lỗi
   const d = JSON.parse(JSON.stringify(require(goc))), qs = d.questions;

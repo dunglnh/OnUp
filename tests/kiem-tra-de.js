@@ -49,6 +49,10 @@
      Quiz.title của hai kì thi thử và soatDiem với đề cố ý viết sai (cả đề có tự luận thiếu auto, auto sai);
    - tên hiển thị (Phiên UX23a, Quiz.title): mọi đề của kì kiểm tra định kì hiện là "… · Đề N" hay "… · Đề trộn" (đề ngẫu nhiên), đề khác
      giữ tên; tự thử vài tên mẫu, cả tiếng Anh ("Test N", "Mixed test"; đề thi thử "Test N");
+   - đề soạn theo đề kiểm tra chung của Sở (Phiên K6; soatTenSo của tests/de-chung.js): tên "<môn> <khối> · <kì> · Theo đề <nơi> <năm>" (nơi ở
+     Quiz.PLACES), có pts, không pool, mã "<mã môn><khối>-<kì>-<mã nơi><năm>" đúng kì, nơi, năm của tên; tên hiển thị giữ nguyên, tiếng Anh
+     "English 9 · End-of-year · Ha Noi 2027 format"; tự thử tên đúng của mọi nơi, mọi kì và tên sai (thiếu pts, có pool, nơi lạ, kì lạ, mã
+     lệch môn, kì, nơi, năm);
    - lịch thi mặc định (data/calendar-2026-2027.js): đề và bài ôn gắn vào kì thi có thật, đúng khối của kì thi;
    - bộ lọc hình (Quiz.svg) bỏ được mã chạy và link ngoài trong vài hình mẫu cố ý viết sai (SVG_THU).
    - phần tô của hình chia phần (Phiên 9y, L51): trong một hình, các hình con cùng loại, cùng cỡ mà có cái tô, có cái không tô thì phần tô
@@ -75,7 +79,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { soatLoiDan } = require("./de-chung.js");
+const { soatLoiDan, soatTenSo } = require("./de-chung.js");
 
 const ROOT = path.join(__dirname, "..");
 const GIOI_HAN = { cau: [10, 60], phut: [10, 120], giayMoiCau: [30, 300] };
@@ -103,9 +107,12 @@ const bad = [];
 const err = (at, msg) => bad.push(at + ": " + msg);
 const text = (s) => typeof s === "string" && s.trim() !== "";
 /* Tên đề có sẵn đúng quy ước "<môn> <khối> · <kì> · Đề N" (đề ngẫu nhiên: "… · Đề ngẫu nhiên"), vì chữ trên nút đề lấy từ tên
-   (bankLabels trong js/app.js: thiếu số đề thì nút chỉ ghi "Đề"). Đề thử nghiệm (môn MON_THU) không theo. Trả về lời báo lỗi hoặc "". */
+   (bankLabels trong js/app.js: thiếu số đề thì nút chỉ ghi "Đề"). Đề soạn theo đề kiểm tra chung của Sở (Phiên K6): "<môn> <khối> · <kì> ·
+   Theo đề <nơi> <năm>" (soatTenSo của tests/de-chung.js, xét cả mã đề, pts). Đề thử nghiệm (môn MON_THU) không theo. Trả về lời báo lỗi hoặc "". */
 const soatTen = (b) => {
   if (b.subject === MON_THU) return "";
+  const so = soatTenSo(b);
+  if (so != null) return so;
   const want = `"${b.subject} ${b.grade} · <kì> · Đề ${b.pool ? "ngẫu nhiên" : "N"}"`;
   const m = /^(.+) (\d+) · (.+) · Đề ([1-9]\d*|ngẫu nhiên)$/u.exec(String(b.title).normalize("NFC"));
   if (!m) return `tên "${b.title}" phải đúng dạng ${want} (kì: ${KI.join(", ")})`;
@@ -948,6 +955,19 @@ catalog.forEach((b) => {
     { title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: MON_THU }].forEach((b, i) => { const m = soatTen(b); if (m) err(at, `tên đúng mẫu ${i + 1} bị báo: ${m}`); });
 }
 
+// tự thử tên, mã của đề soạn theo đề kiểm tra chung của Sở (Phiên K6): mọi nơi khai báo ở Quiz.PLACES, bốn kì đều được nhận; mỗi mẫu sai bị báo
+// đúng điều sai (cụm chữ của lời báo)
+{
+  const at = "kiểm tra tên đề theo đề của Sở (K6)", dung = { id: "toan9-ck1-hn2026", title: "Toán 9 · Cuối kì I · Theo đề Hà Nội 2026", grade: 9, subject: "Toán", minutes: 90, n: 13, file: "9-toan.js", pts: 10 };
+  const KI_MA = [["Giữa kì I", "gk1"], ["Cuối kì I", "ck1"], ["Giữa kì II", "gk2"], ["Cuối năm", "ck2"]];
+  Quiz.PLACES.forEach((x) => KI_MA.forEach(([ki, ma]) => { const b = Object.assign({}, dung, { id: `toan9-${ma}-${x.code}2027`, title: `Toán 9 · ${ki} · Theo đề ${x.name} 2027` }), m = soatTen(b); if (m) err(at, `tên đúng "${b.title}" (${b.id}) bị báo: ${m}`); }));
+  if (soatTen(Object.assign({}, dung, { file: undefined }))) err(at, "tên đúng bị báo khi chưa có file");
+  [[{ pts: undefined }, "đề tính điểm"], [{ pool: { from: [], matrix: {} } }, "đề tính điểm"], [{ title: "Toán 9 · Cuối kì I · Theo đề Đà Nẵng 2026" }, "phải đúng dạng"], [{ title: "Toán 9 · Thi thử vào 10 · Theo đề Hà Nội 2026" }, "phải đúng dạng"],
+    [{ title: "Toán 9 · Cuối kì I · Theo đề Hà Nội" }, "phải đúng dạng"], [{ title: "Toán 9 · Cuối kì I · Theo đề Hà  Nội 2026" }, "phải đúng dạng"], [{ title: "Toán 9 · Cuối kì I · Đề 3" }, "phải đúng dạng"], [{ title: "Toán 8 · Cuối kì I · Theo đề Hà Nội 2026" }, "môn và khối"],
+    [{ id: "toan9-ck1-hcm2026" }, "không khớp tên"], [{ id: "toan9-ck1-hn2025" }, "không khớp tên"], [{ id: "toan9-ck2-hn2026" }, "không khớp tên"], [{ id: "van9-ck1-hn2026" }, "không khớp tên"], [{ id: "toan9-ck1-de3" }, "không khớp tên"]]
+    .forEach(([doi, cum]) => { const m = soatTen(Object.assign({}, dung, doi)); if (!m.includes(cum)) err(at, `mẫu sai ${JSON.stringify(doi)}: cần lời báo có “${cum}”, đang là “${m}”`); });
+}
+
 // tự thử độ dài theo giới hạn cột của paid_banks (Phiên 9w, L49): ghi chú 2 001 kí tự bị báo; 2 000 chữ "ệ" (6 000 byte UTF-8) thì không,
 // vì đếm theo kí tự như CSDL UTF8 của Supabase; tên 201, môn 61 kí tự bị báo, đúng giới hạn thì không
 {
@@ -988,12 +1008,15 @@ catalog.forEach((b) => {
     ["Toán 9 · Thi thử vào 10 · Đề 3", "Toán", "vi", "Toán 9 · Thi thử vào 10 · Đề 3"], ["Tiếng Anh 4 · Cuối kì I · Đề 1", "Tiếng Anh", "vi", "Tiếng Anh 4 · Cuối kì I · Đề 1"],
     ["Tiếng Anh 4 · Cuối kì I · Đề 1", "Tiếng Anh", undefined, "English 4 · End-of-term 1 · Test 1"], ["Tiếng Anh 6 · Cuối năm · Đề ngẫu nhiên", "Tiếng Anh", "en", "English 6 · End-of-year · Mixed test"],
     ["Tiếng Anh 12 · Thi thử tốt nghiệp · Đề 2", "Tiếng Anh", "en", "English 12 · Mock Graduation Exam · Test 2"], ["Ôn tập chương 1", "Toán", "vi", "Ôn tập chương 1"],
-    ["Toán 4 · Ôn chủ đề · Góc và đo góc", "Toán", "vi", "Toán 4 · Ôn chủ đề · Góc và đo góc"]].forEach(([title, subject, lg, want]) => {
+    ["Toán 4 · Ôn chủ đề · Góc và đo góc", "Toán", "vi", "Toán 4 · Ôn chủ đề · Góc và đo góc"], ["Toán 9 · Cuối kì I · Theo đề Hà Nội 2026", "Toán", "vi", "Toán 9 · Cuối kì I · Theo đề Hà Nội 2026"],
+    ["Tiếng Anh 9 · Cuối năm · Theo đề Hà Nội 2027", "Tiếng Anh", undefined, "English 9 · End-of-year · Ha Noi 2027 format"], ["Tiếng Anh 12 · Cuối kì I · Theo đề TP.HCM 2027", "Tiếng Anh", "en", "English 12 · End-of-term 1 · Ho Chi Minh City 2027 format"],
+    ["Tiếng Anh 9 · Cuối năm · Theo đề TP.HCM 2027", "Tiếng Anh", "vi", "Tiếng Anh 9 · Cuối năm · Theo đề TP.HCM 2027"]].forEach(([title, subject, lg, want]) => {
     const got = Quiz.title({ title, subject }, lg);
     if (got !== want) err(at, `"${title}" (${lg || "theo môn"}) ra "${got}", cần "${want}"`);
   });
   catalog.forEach((b) => {
     const nm = Quiz.title(b, "vi"), ki = String(b.title).split(" · ")[1];
+    if (Quiz.deptOf(b)) { if (nm !== b.title) err(at, `${b.id}: "${b.title}" (đề theo đề của Sở) phải giữ tên, đang hiện là "${nm}"`); return; }
     if (KI_ON.includes(ki) && !/ · (Đề \d+|Đề trộn)$/.test(nm)) err(at, `${b.id}: "${b.title}" hiện là "${nm}", cần kết thúc bằng “Đề N” hay “Đề trộn”`);
     if (!KI_ON.includes(ki) && nm !== b.title) err(at, `${b.id}: "${b.title}" không phải đề của kì kiểm tra định kì mà tên hiển thị đổi thành "${nm}"`);
   });

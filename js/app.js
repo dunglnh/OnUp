@@ -20,8 +20,10 @@
      Cuối kì I · Đề 1"). Tên đề thi thử ("Thi thử tốt nghiệp", "Mock …") giữ như cũ. "Unit N" của chủ đề Tiếng Anh ("Unit 1 · My
      Friends") giữ liền như "Đề N" (Phiên UX26, X87). "Bài N", "Lớp N" cũng giữ liền; khoảng số "1–37" có U+2060 (kí tự nối, không có
      bề rộng) sau gạch nối đứng giữa hai số, nên "(Bài 1–37)" ở lời dặn của đề, dòng "Phạm vi:" không tách ra hai dòng (Phiên UX29).
+     Tên riêng (mọi tiếng viết hoa) đứng ngay trước năm giữ liền với năm, cả cụm tối đa 16 kí tự: "Hà Nội 2026", "TP.HCM 2026" của đề theo
+     đề của Sở (Phiên K6); dài hơn thì ngắt trước năm ("Ho Chi Minh City" / "2027 format"). "Theo đề" đứng trước tên nơi cũng giữ liền.
      Kiểm thử đọc chữ thì đổi U+2011 về "-", bỏ U+2060. */
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
+  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Theo đề|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(?:\p{Lu}[\p{L}.]* )+(?=\d{4}(?!\d))/gu, (x) => (x.length > 17 ? x : x.trim().replace(/ /g, "\u00a0") + (x.length > 12 ? " " : "\u00a0"))).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
   const view = $("#view"), who = $("#who"), foot = $(".foot");
   /* Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026, PD; css/app.css .seal-load): hình lấy từ #bootLoad của index.html (một chỗ vẽ), trước
      khi app vẽ màn hình đầu. sealLoad(chữ, id, lớp) cho lúc tải dữ liệu (bản đám mây), tải đề (#qLoad), mở bài ôn (#playLoad, lớp over).
@@ -311,10 +313,16 @@
        của phần đó và nói rõ: “3/3 điểm phần app chấm”, không ghi “3/10 điểm”. */
   const scoredBank = (b) => !!(b && b.pts > 0 && !b.pool);
   const autoOf = (b) => (scoredBank(b) && b.auto > 0 && b.auto < b.pts ? +b.auto : 0);
-  // [pts, auto] của đề tính điểm theo mã đề, null với đề khác; nhớ theo mã (danh mục đề có sẵn không đổi khi app chạy, đề tự soạn không có
-  // pts), để các chỗ cộng điểm không dựng lại cả danh mục (Store.bank) cho từng kết quả
+  /* Đề tính điểm có hai loại: đề thi thử vào 10, tốt nghiệp (mockBank), và đề soạn theo đề kiểm tra chung của Sở ("Toán 9 · Cuối kì I · Theo
+     đề Hà Nội 2026"; Phiên K6; deptOf: { term, at, place, year … } của Quiz.deptOf, đề khác null), là đề của một kì kiểm tra định kì nên
+     không chỗ nào gọi là "đề thi thử": dòng riêng ở mỗi kì (bankRows), "đề theo đề của Sở" ở Hôm nay (renderToday), báo cáo tuần (weekTips). */
+  const deptOf = (b) => (scoredBank(b) ? Quiz.deptOf(b) : null);
+  const mockBank = (b) => scoredBank(b) && !deptOf(b);
+  // [pts, auto, là đề theo đề của Sở] của đề tính điểm theo mã đề, null với đề khác; nhớ theo mã (danh mục đề có sẵn không đổi khi app chạy,
+  // đề tự soạn không có pts), để các chỗ cộng điểm không dựng lại cả danh mục (Store.bank) cho từng kết quả
   const SCALE = new Map();
-  const scaleOf = (id) => { if (!SCALE.has(id)) { const b = Store.bank(id); SCALE.set(id, scoredBank(b) ? [+b.pts, autoOf(b)] : null); } return SCALE.get(id); };
+  const scaleOf = (id) => { if (!SCALE.has(id)) { const b = Store.bank(id); SCALE.set(id, scoredBank(b) ? [+b.pts, autoOf(b), !!deptOf(b)] : null); } return SCALE.get(id); };
+  const deptId = (id) => !!(scaleOf(id) || [])[2];
   const scoredRes = (r) => !!r && r.source === "bank" && !isSelf(r) && !!scaleOf(r.refId);
   const autoRes = (r) => (scoredRes(r) ? scaleOf(r.refId)[1] : 0); // phần app chấm của kết quả đề có tự luận, 0 với kết quả khác
   /* Các bài đã làm để đếm số bài, ngày ôn (chuỗi ngày, hàng T2–CN), số phút (Phiên UX29, X96): kết quả app chấm, và kết quả tự chấm của đề
@@ -369,12 +377,13 @@
      bài ôn IOE của nó); done: số bài trong đó đã có kết quả (doneMap.n); p: tỉ lệ câu đúng của lần làm gần nhất
      của mỗi bài đã làm, cả đề ngẫu nhiên, chỉ kết quả chấm tự động; chưa có thì null. results: mọi kết quả của con (Store.resultsFor,
      chưa lọc graded). Một hàm cho ba chỗ, nên cùng chữ, cùng số: tóm tắt nhóm kì thi ở tab Bài ôn (progBox), thẻ kì thi (.ready) và huy
-     hiệu "Hết bài ôn" (badges, badgePanel). unit: "đề" khi mọi bài của kì là đề thi thử (mockOnly, Phiên UX22: "Đã làm 2/16 đề"), còn lại "bài".
+     hiệu "Hết bài ôn" (badges, badgePanel). unit: "đề" khi mọi bài của kì là đề tính điểm (scoredOnly; kì chỉ có đề thi thử, Phiên UX22: "Đã
+     làm 2/16 đề"), còn lại "bài". Đề theo đề của Sở (Phiên K6) đếm như đề cố định.
      de (Phiên UX23a): chỉ đếm đề (bên "Làm đề như thi" của tab Bài ôn, chi tiết kì thi của học sinh), unit "đề". */
   function progressOf(e, s, results, de) {
     const p = practiceFor(e, s.grade, s), mods = de ? [] : p.mods, bks = p.bks, items = mods.concat(bks.filter((b) => !b.pool)), dn = doneMap(results);
     const [r, t] = sumRT(mods.concat(bks).map((x) => dn.last[itemKey(x)]).filter(Boolean));
-    return { done: items.filter((x) => dn.n[itemKey(x)]).length, total: items.length, p: t ? pct(r, t) : null, unit: de || mockOnly({ mods, bks }) ? "đề" : "bài" };
+    return { done: items.filter((x) => dn.n[itemKey(x)]).length, total: items.length, p: t ? pct(r, t) : null, unit: de || scoredOnly({ mods, bks }) ? "đề" : "bài" };
   }
   const allDone = (pr) => pr.total > 0 && pr.done >= pr.total;
   /* "Đã làm 3/5 bài · đúng 82%", làm hết: "Đã làm hết 5 bài · đúng 85%"; kì chỉ có đề thi thử: "Đã làm 2/16 đề" (HTML, số in đậm); chủ đề
@@ -426,14 +435,15 @@
   /* Thứ tự bài ôn của một kì thi (Phiên UX15, X50, X51): { mods, bks, ioe }.
      - mods: bài ôn dạng trang thường, theo thứ tự trong modules của kì;
      - bks: đề (cố định và ngẫu nhiên) gom theo môn, môn theo ô "Môn thi" của kì rồi lịch thi của khối (subjOrder, bySubj; X34), môn không
-       có trong lịch đứng cuối theo thứ tự gặp; trong một môn theo bankOrder (kì, Đề 1, Đề 2… rồi Đề trộn, đề tự soạn cuối);
+       có trong lịch đứng cuối theo thứ tự gặp; trong một môn theo bankOrder (kì, Đề 1, Đề 2… rồi Đề trộn, đề theo đề của Sở, đề tự soạn cuối);
      - ioe: bài ôn IOE (lang: "en" trong data/modules.js, hoặc gắn vào một kì thi IOE của khối), đứng sau các môn, dòng có nhãn "Tự chọn"
        (practiceList). IOE là phần tự chọn (Phiên 9aa, L54): bài ôn IOE không bao giờ là bài chính, bài "Làm thêm" (todayPick), không tính
        vào số bài ôn, tiến độ, môn chưa ôn, bài ôn chưa làm của kì (practiceCount, progressOf, examSubjects, weekTips). Ở kì thi IOE (kind
        "ioe") mọi bài ôn là bài ôn thường (practiceFor).
      e null (nhóm "Đề khác", "Chủ đề khác", hoặc khối không có kì thi nào có bài ôn): from là các bài ôn, đề đó (không có thì mọi bài ôn, đề
      của khối); môn theo subjOrder([], [khối]); trong một môn đề cố định trước rồi đề ngẫu nhiên (Đề trộn cuối hàng, Phiên UX22), mỗi loại
-     theo tên (nút ghi kèm tên kì, L18, L24). Một thứ tự cho tab Bài ôn, chi tiết kì thi, "Bài ôn của <tên>" (practiceList), bài chính của
+     theo tên (nút ghi kèm tên kì, L18, L24), rồi đề theo đề của Sở theo bankOrder (kì, năm mới trước; Phiên K6). Một thứ tự cho tab Bài ôn,
+     chi tiết kì thi, "Bài ôn của <tên>" (practiceList), bài chính của
      Hôm nay (todayPick), "Bài ôn chưa làm" của báo cáo tuần (weekTips) và môn chưa ôn của thẻ con (kidCard, examSubjects). Chỗ chỉ đếm
      (progressOf, practiceCount) dùng practiceFor. s: học sinh (Phiên UX20): đề có sẵn của môn con không học ở other, cùng thứ tự (tab Bài
      ôn: "Môn khác"); from cũng được tách như vậy. */
@@ -445,8 +455,9 @@
     const gs = grade != null ? [+grade] : e ? (e.grades || []).map(Number) : [];
     const subs = [...new Set(p.bks.concat(p.other).map(subjOf))].sort(bySubj(subjOrder(e ? e.subjects || [] : [], gs)));
     const key = (b) => ({ title: b.title, pool: !!b.pool, own: !b.seed }); // bankOrder đọc own: đề tự soạn
-    const byTitle = (a, b) => a.title.localeCompare(b.title, "vi", { numeric: true });
-    const inSubj = e ? (a, b) => bankOrder(key(a), key(b)) : (a, b) => !!a.pool - !!b.pool || byTitle(a, b);
+    const byTitle = (a, b) => a.title.localeCompare(b.title, "vi", { numeric: true }), inKi = (a, b) => bankOrder(key(a), key(b));
+    const loai = (b) => (deptOf(b) ? 2 : b.pool ? 1 : 0);
+    const inSubj = e ? inKi : (a, b) => loai(a) - loai(b) || (deptOf(a) ? inKi : byTitle)(a, b);
     const sortB = (list) => list.slice().sort((a, b) => subs.indexOf(subjOf(a)) - subs.indexOf(subjOf(b)) || inSubj(a, b));
     return { mods: p.mods.filter((m) => !ioe.includes(m)), bks: sortB(p.bks), ioe, other: sortB(p.other) };
   }
@@ -485,16 +496,18 @@
        chấm, t: thang của đề) cộng điểm tự chấm của cùng lượt (kết quả "self" cùng mã đề, lưu sau nó khi làm như thi, ngay trước nó khi ôn
        luyện: từ PAIR_MS trước trở đi): "10/10"; chưa tự chấm thì như thẻ "Lần trước": "2,5/3 điểm phần app chấm";
      - đề chỉ có tự luận (Toán 9 thi thử vào 10, làm ra giấy; chỉ có kết quả "self", r, t tính bằng phần tư điểm): "7,5/10 (tự chấm)".
-     Lượt nào lưu sau cùng (lượt có hai phần: lần lưu sau của hai kết quả) thì là gần nhất. */
+     Lượt nào lưu sau cùng (lượt có hai phần: lần lưu sau của hai kết quả) thì là gần nhất. lastScored: { at, id: mã đề, txt } của lần làm đó,
+     dùng cả cho điểm đề tính điểm hôm nay ở thẻ đã ôn (renderToday). */
   const PAIR_MS = 60 * 1000;
-  function bigLast(results, ids) {
+  const bigLast = (results, ids) => (lastScored(results, ids) || { txt: null }).txt;
+  function lastScored(results, ids) {
     const at = (r) => new Date(r.at).getTime();
     const mine = results.filter((r) => r.source === "bank" && ids.has(r.refId) && !isPart(r)).sort((a, b) => at(b) - at(a));
     const A = mine.find((r) => !isSelf(r)), S = mine.find((r) => isSelf(r) && !(scaleOf(r.refId) || [])[1]);
     const SA = A && autoRes(A) ? mine.find((r) => isSelf(r) && r.refId === A.refId && at(r) >= at(A) - PAIR_MS) : null;
-    const a = A ? { at: Math.max(at(A), SA ? at(SA) : 0), txt: SA ? `${nf(A.r + SA.r / 4)}/${nf(A.t)}` : autoRes(A) ? `${nf(A.r)}/${nf(autoRes(A))} điểm phần app chấm` : `${nf(A.r)}/${nf(A.t)}` } : null;
-    const s = S ? { at: at(S), txt: `${nf(S.r / 4)}/${nf(S.t / 4)} (tự chấm)` } : null;
-    return a && (!s || a.at >= s.at) ? a.txt : s ? s.txt : null;
+    const a = A ? { at: Math.max(at(A), SA ? at(SA) : 0), id: A.refId, txt: SA ? `${nf(A.r + SA.r / 4)}/${nf(A.t)}` : autoRes(A) ? `${nf(A.r)}/${nf(autoRes(A))} điểm phần app chấm` : `${nf(A.r)}/${nf(A.t)}` } : null;
+    const s = S ? { at: at(S), id: S.refId, txt: `${nf(S.r / 4)}/${nf(S.t / 4)} (tự chấm)` } : null;
+    return a && (!s || a.at >= s.at) ? a : s;
   }
   const whenTxt = (e) => (status(e) === "now" ? "đang diễn ra" : "còn " + daysTo(e) + " ngày");
   function bySubject(list) {
@@ -945,9 +958,12 @@
      nhiên (Đề trộn: chỉ là cách làm lại các đề cố định; L25). Không đếm bài ôn IOE của kì thường (ioe của practiceFor, examItems; phần tự
      chọn, Phiên 9aa, L54): cuối kì I lớp 4 "13 bài ôn", lớp 6 "16 bài ôn". */
   const practiceCount = ({ mods, bks }) => mods.length + bks.filter((b) => !b.pool).length;
-  /* Nhóm (kì thi) chỉ có đề thi thử: mọi đề cố định là đề tính điểm (Phiên K5), không có bài ôn dạng trang (bài ôn IOE tự chọn không
-     tính). Nhóm đó ghi "16 đề thi thử", tiến độ "Đã làm 2/16 đề" (Phiên UX22, X65); nhóm khác "16 bài ôn". */
-  const mockOnly = ({ mods, bks }) => { const f = bks.filter((b) => !b.pool); return !mods.length && f.length > 0 && f.every(scoredBank); };
+  /* Nhóm (kì thi) chỉ có đề thi thử (mockOnly): mọi đề cố định là đề thi thử (mockBank, Phiên K5), không có bài ôn dạng trang (bài ôn IOE tự
+     chọn không tính). Nhóm đó ghi "16 đề thi thử", tiến độ "Đã làm 2/16 đề" (Phiên UX22, X65); nhóm khác "16 bài ôn". scoredOnly: mọi đề cố
+     định là đề tính điểm, tính cả đề theo đề của Sở (kì bố mẹ tự thêm chỉ gắn các đề đó; Phiên K6): không có chữ "đề thi thử", bài chính gần
+     thi và đơn vị "đề" như kì chỉ có đề thi thử. */
+  const onlyOf = ({ mods, bks }, f) => { const l = bks.filter((b) => !b.pool); return !mods.length && l.length > 0 && l.every(f); };
+  const mockOnly = (it) => onlyOf(it, mockBank), scoredOnly = (it) => onlyOf(it, scoredBank);
   // nhóm, kì thường chỉ có bài ôn IOE (bố mẹ chỉ gắn bài ôn IOE): "1 bộ ôn tự chọn" thay cho "0 bài ôn" (một bài ôn dạng trang trên màn hình
   // là "bộ ôn", Phiên UX29, X89; bảng từ ở docs/CAI-TIEN-UX-4X.md mục 2; "13 bài ôn" là số đếm chung)
   const countTxt = (it) => { const n = practiceCount(it), o = (it.ioe || []).length;
@@ -990,13 +1006,14 @@
   }
 
   /* Chữ trên nút đề trong một hàng (cùng môn), lấy từ tên hiển thị (bankName, Phiên UX22) của tên đề dạng "<môn> <khối> · <kì> · Đề N"
-     (data/banks/index.js; đề ngẫu nhiên: "… · Đề ngẫu nhiên"):
-     - mọi đề cùng một kì: phần cuối của tên: "Đề N", đề ngẫu nhiên "Đề trộn" (Phiên UX23a; UX22: "Bài ôn N", "Ôn tổng hợp");
+     (data/banks/index.js; đề ngẫu nhiên: "… · Đề ngẫu nhiên"; đề theo đề của Sở, Phiên K6: "… · Theo đề Hà Nội 2026"):
+     - mọi đề cùng một kì: phần cuối của tên: "Đề N", đề ngẫu nhiên "Đề trộn" (Phiên UX23a; UX22: "Bài ôn N", "Ôn tổng hợp"), "Theo đề Hà
+       Nội 2026" (hàng riêng của bankRows bỏ chữ "Theo đề", vì tên hàng đã ghi "theo đề của Sở");
      - nhiều kì khác nhau, hoặc full (nhóm "Đề khác": đề của kì đã qua, đề chưa gắn kì; L24): tên bỏ phần môn và khối,
        ví dụ "Cuối kì I · Đề 1", "Giữa kì I · Đề trộn", để trẻ biết đề của kì nào;
      - tên tự đặt không bắt đầu bằng môn và khối (ngân hàng quản trị viên nhập): nguyên tên đề.
      Hai nút trùng chữ thì ghi dài như nhóm nhiều kì, vẫn trùng thì ghi nguyên tên đề. */
-  const LAST_PART = /^Đề(?:\s*\d+|\s+ngẫu nhiên|\s+trộn)?$/i;
+  const LAST_PART = /^(?:Đề(?:\s*\d+|\s+ngẫu nhiên|\s+trộn)?|Theo đề .+ \d{4})$/i;
   function bankLabels(list, full) {
     const norm = (x) => String(x).normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
     const info = list.map((b) => {
@@ -1061,22 +1078,26 @@
      thi thử là vào thẳng lượt làm như thi (#/quiz/<mã>?cach=thi, UX22); đề thi thử, đề không có số phút, bố mẹ xem thử: tới màn mở đề.
      live: lượt dở của con (todayPick, Phiên UX16): nút đề có lượt dở có span.part-ic "◐" thay ✓, aria-label thêm ", đang làm dở 6 trên 25
      câu" (lượt đã nộp, đang tự chấm: ", đã nộp bài, mới chấm 5 trên 7 bài"; Phiên 9af, L60); ?cach=thi không bắt đầu lượt mới mà ra màn mở
-     đề có #qResume (quizScreen). */
+     đề có #qResume (quizScreen).
+     Đề theo đề kiểm tra chung của Sở (deptOf, Phiên K6): một dòng riêng "Toán · theo đề của Sở" ngay dưới dòng của môn, nút "Hà Nội 2026",
+     "TP.HCM 2026" (full, nhiều kì: "Cuối kì I · Hà Nội 2026"), aria-label là tên đầy đủ, dòng nhỏ như đề thi thử ("Mỗi đề 90 phút", "Đã làm
+     1/2 đề · mỗi đề 90 phút"), chạm vào ra màn mở đề. Dòng của môn giữ đúng chữ, số như khi chưa có các đề này. */
   const rangeTxt = (xs) => { const lo = Math.min(...xs), hi = Math.max(...xs); return lo === hi ? String(lo) : `${lo}–${hi}`; }; // 35, 40 → "35–40"
   function bankRows(bks, canPlay, full, dn, pick, exam, live) {
     const subs = new Map();
     bks.forEach((b) => { const k = subjOf(b); subs.set(k, (subs.get(k) || []).concat(b)); });
-    return [...subs].map(([sub, list]) => {
+    const rows = [...subs].flatMap(([sub, l]) => [[sub, l.filter((b) => !deptOf(b))], [sub + " · theo đề của Sở", l.filter(deptOf), true]]).filter(([, l]) => l.length);
+    return rows.map(([name, list, dept]) => {
       const fixed = list.filter((b) => !b.pool), nDone = fixed.filter((b) => dn.n[itemKey(b)]).length, mock = fixed.length && fixed.every(scoredBank);
       const mins = (mock ? fixed : list).map((b) => +b.minutes || 0), allMin = mins.every((x) => x > 0);
       const each = mock ? (allMin ? `mỗi đề ${rangeTxt(mins)} phút` : "") : `mỗi đề ${rangeTxt(list.map(qCount))} câu${allMin ? `, ${rangeTxt(mins)} phút` : ""}`;
       const n = (fixed.length || list.length) + " đề";
       const info = nDone ? `Đã làm ${nDone}/${fixed.length} đề` + (each ? " · " + each : "") : each ? "M" + each.slice(1) : n;
-      return `<div class="item subj"><span class="grow"><b>${esc(sub)}</b><span class="small muted">${info}</span></span>
-          <span class="des">${bankLabels(list, full).map((lb, i) => { const b = list[i], done = !b.pool && dn.n[itemKey(b)], nm = bankName(b);
+      return `<div class="item subj"><span class="grow"><b>${nb(esc(name))}</b><span class="small muted">${info}</span></span>
+          <span class="des">${bankLabels(list, full).map((x, i) => { const b = list[i], done = !b.pool && dn.n[itemKey(b)], nm = bankName(b), lb = dept ? x.replace("Theo đề ", "") : x;
             const href = "#/quiz/" + esc(b.id) + (exam && canPlay && b.minutes && !scoredBank(b) ? "?cach=thi" : "");
             const lv = live && live[b.id], ic = lv ? PART_IC : done && pick !== b.id ? CK : "", lvTxt = !lv ? "" : lv.mark ? `, đã nộp bài, mới chấm ${lv.k} trên ${lv.n} bài` : `, đang làm dở ${lv.k} trên ${lv.n} câu`;
-            return `<a class="${pickCls(b, done, pick)}${b.pool ? " rnd" : ""}" href="${href}" aria-label="${canPlay ? "" : "Xem thử "}${esc(nm.includes(lb) ? nm : lb + " · " + nm)}${lvTxt}${pickTail(dn, b, done, pick)}">${ic}${nb(esc(lb))}</a>`; }).join("")}</span></div>`;
+            return `<a class="${pickCls(b, done, pick)}${b.pool ? " rnd" : ""}" href="${href}" aria-label="${canPlay ? "" : "Xem thử "}${esc(dept || nm.includes(lb) ? nm : lb + " · " + nm)}${lvTxt}${pickTail(dn, b, done, pick)}">${ic}${nb(esc(lb))}</a>`; }).join("")}</span></div>`;
     }).join("");
   }
 
@@ -1365,8 +1386,8 @@
        nhất, …); null khi kì không có chủ đề nào có dòng riêng (topicsOf: khối chỉ có đề tự soạn, kì chỉ có bài ôn dạng trang, kì chỉ có chủ
        đề dưới 5 câu).
      - main: xa thi là topic (kind "topic"); gần thi (isNear: kì đang diễn ra hoặc còn ≤ NEAR ngày) là một đề làm như thi (nearPick: kind
-       "bank", near true), kì chỉ có đề thi thử thì như UX22 (kind "mock": một nút "Mở đề thi thử"). Kì không có chủ đề: như UX22 (ux22Pick:
-       kind "bank" có nút Ôn luyện, Làm như thi; "mod": bài ôn dạng trang, chỉ khi kì không có chủ đề). null khi không còn bài nào (khối chỉ có
+       "bank", near true), kì chỉ có đề tính điểm (scoredOnly) thì như UX22 (kind "mock": một nút "Mở đề thi thử"). Kì không có chủ đề: như
+       UX22 (ux22Pick: kind "bank" có nút Ôn luyện, Làm như thi; "mod": bài ôn dạng trang, chỉ khi kì không có chủ đề). null khi không còn bài nào (khối chỉ có
        bài ôn IOE): thẻ là trang rỗng.
      main, topic: { kind, id, href, title, why, tip, n, minutes, near? }:
      - title: "<môn> · <chủ đề>" ("Toán · Làm tròn số"); đề: tên ngắn (shortName: "Toán · Đề trộn", "Toán · Đề 2", "Toán · Đề thi thử 1");
@@ -1385,11 +1406,12 @@
   const isNear = (e) => !!e && (status(e) === "now" || (status(e) === "future" && daysTo(e) <= NEAR));
   const evNote = (ev) => (ev ? `${ev.title} ${status(ev) === "now" ? "đang diễn ra" : "còn " + daysTo(ev) + " ngày"}. ` : "");
   const pctR = (r) => { const [a, b] = rtOf(r); return b ? (a / b) * 100 : 0; }; // tỉ lệ đúng (0–100, chưa làm tròn) của một kết quả
-  /* Tên ngắn (Phiên UX22): "<môn> · <chữ trên nút của bài đó ở tab Bài ôn>" (bankLabels); đề thi thử "<môn> · Đề thi thử N"; bài ôn dạng
-     trang và tên tự đặt (không bắt đầu bằng môn và khối): nguyên tên. bks: các đề của nhóm (examItems), full: nhóm "Đề khác". */
+  /* Tên ngắn (Phiên UX22): "<môn> · <chữ trên nút của bài đó ở tab Bài ôn>" (bankLabels); đề thi thử "<môn> · Đề thi thử N"; đề theo đề của
+     Sở "Toán · Theo đề Hà Nội 2026" (Phiên K6); bài ôn dạng trang và tên tự đặt (không bắt đầu bằng môn và khối): nguyên tên. bks: các đề
+     của nhóm (examItems), full: nhóm "Đề khác". */
   function shortName(x, bks, full) {
     if (x.path) return x.title;
-    const row = bks.filter((b) => subjOf(b) === subjOf(x)), lb = bankLabels(row, full)[row.indexOf(x)], nm = bankName(x);
+    const row = bks.filter((b) => subjOf(b) === subjOf(x) && !deptOf(b) === !deptOf(x)), lb = bankLabels(row, full)[row.indexOf(x)], nm = bankName(x); // hai dòng của bankRows
     if (!lb || lb === nm || !x.subject) return nm;
     return x.subject + " · " + (scoredBank(x) ? lb.replace(/^Đề (\d+)$/, "Đề thi thử $1") : lb);
   }
@@ -1452,10 +1474,10 @@
         : low ? `Lần trước bạn đúng ${sc}, ôn lại để chắc hơn.` : "Bạn ôn chủ đề này lâu nhất rồi, ôn lại để nhớ lâu."),
       tip: p ? `lần trước dừng ở câu ${p.t}` : !f ? "bạn chưa ôn" : low ? `lần trước đúng ${sc}` : "ôn lâu nhất rồi" };
   }
-  /* Các môn của một kì có đề làm như thi (đề có số phút, không phải đề thi thử), theo thứ tự môn của examItems (ô "Môn thi" của kì, rồi lịch
-     thi của khối): [{ subject, test, exam, due }]. test: đề trộn của môn, không có thì đề cố định chưa làm đầu tiên (làm hết thì đề làm lâu
-     nhất); exam: lượt làm như thi gần nhất của môn (mode "exam", một đề của môn đó trong kì); due: chưa có lượt nào trong NEAR ngày. Kì chỉ
-     có đề thi thử: rỗng. Đề nên làm (examNext): môn due đầu tiên, môn nào cũng đã làm như thi thì môn có lượt gần nhất đúng thấp nhất. Dùng
+  /* Các môn của một kì có đề làm như thi (đề có số phút, không phải đề tính điểm: đề thi thử, đề theo đề của Sở), theo thứ tự môn của
+     examItems (ô "Môn thi" của kì, rồi lịch thi của khối): [{ subject, test, exam, due }]. test: đề trộn của môn, không có thì đề cố định
+     chưa làm đầu tiên (làm hết thì đề làm lâu nhất); exam: lượt làm như thi gần nhất của môn (mode "exam", một đề không tính điểm của môn đó
+     trong kì); due: chưa có lượt nào trong NEAR ngày. Kì chỉ có đề tính điểm: rỗng. Đề nên làm (examNext): môn due đầu tiên, môn nào cũng đã làm như thi thì môn có lượt gần nhất đúng thấp nhất. Dùng
      chung cho bài chính của Hôm nay (nearPick) và gợi ý "Sắp thi: …" của báo cáo tuần (weekTips; Phiên UX30, X97). */
   function examRows(it, results) {
     const now = Date.now(), subs = new Map(), at = (r) => new Date(r.at).getTime();
@@ -1482,13 +1504,14 @@
      thường, rồi đề cố định theo môn thi của kì; không lấy bài ôn IOE: L54): bài chưa làm đầu tiên, rồi bài có tỉ lệ đúng thấp nhất (dưới 90%),
      rồi Đề trộn, rồi bài đầu. Lí do (chữ theo bảng từ, Phiên UX29, X89): "Đề này 25 câu, bạn chưa làm." (bài ôn dạng trang "Bộ ôn này bạn
      chưa làm." và intro của bài trong data/modules.js), "Lần trước bạn đúng 64%, làm lại để lên điểm.", "Mỗi lần 25 câu khác, câu bạn hay sai
-     được hỏi lại.", "Bạn đã làm tốt cả kì này, làm lại một bài để nhớ lâu hơn.". kind: "bank" (thẻ có Ôn luyện, Làm như thi), "mock", "mod". */
+     được hỏi lại.", "Bạn đã làm tốt cả kì này, làm lại một bài để nhớ lâu hơn.". kind: "bank" (thẻ có Ôn luyện, Làm như thi), "mock" (đề tính
+     điểm; dept: đề theo đề của Sở, nút "Mở đề"), "mod". */
   function ux22Pick(it, results, evTxt, full) {
     const did = (x) => results.filter((r) => r.refId === x.id && !isPart(r)); // lượt dừng giữa chừng: coi như chưa làm (Phiên UX16)
     const pctOf = (x) => { const [r, t] = sumRT(graded(did(x))); return t ? pct(r, t) : null; };
     const fixed = it.bks.filter((b) => !b.pool), pools = it.bks.filter((b) => b.pool), list = it.mods.concat(fixed); // không lấy it.ioe (L54)
     const item = (x, why, tip) => ({ id: x.id, href: (x.path ? "#/play/" : "#/quiz/") + x.id, title: shortName(x, it.bks, full), why: evTxt + why, tip: tip || "",
-      n: x.path ? 0 : qCount(x), minutes: x.path ? 0 : +x.minutes || 0, kind: x.path ? "mod" : scoredBank(x) ? "mock" : "bank" });
+      n: x.path ? 0 : qCount(x), minutes: x.path ? 0 : +x.minutes || 0, kind: x.path ? "mod" : scoredBank(x) ? "mock" : "bank", dept: !!deptOf(x) });
     const undone = list.find((x) => !did(x).length);
     if (undone) return item(undone, undone.path ? "Bộ ôn này bạn chưa làm." + (undone.intro ? " " + undone.intro : "") : `Đề này ${qCount(undone)} câu, bạn chưa làm.`, "bạn chưa làm");
     if (!list.length && !pools.length) return null;
@@ -1504,7 +1527,7 @@
     const q = topicQueue(s, results, topicsOf(ev, s.grade, it)), topic = q.length ? topicItem(q[0], evTxt) : null;
     if (r) return r.topic ? { ev: r.ev, main: r, topic: r.topic, live } : { ev, main: r, topic, live };
     if (!topic) return { ev, main: ux22Pick(it, results, evTxt, !ev), topic: null, live };
-    const main = isNear(ev) ? (mockOnly(it) ? ux22Pick(it, results, evTxt, false) : nearPick(ev, it, results, evTxt)) : null;
+    const main = isNear(ev) ? (scoredOnly(it) ? ux22Pick(it, results, evTxt, false) : nearPick(ev, it, results, evTxt)) : null;
     return { ev, main: main || topic, topic, live };
   }
   /* Lượt dở thành bài chính của Hôm nay (Phiên UX16, X52; khung U3): lượt lưu gần nhất (list: Resume.list) của một đề của khối con (đề có
@@ -1631,8 +1654,8 @@
        xanh chữ màu on-acc). Nhóm "Bắt đầu ôn";
      - gần thi (main.near): nút chính a.btn.main.go#todayExam (đồng hồ) "Làm như thi · 40 phút", "Tính giờ, chấm điểm khi nộp bài", tới
        #/quiz/<mã>?cach=thi; nút phụ a.btn.ghost.go#todayTopic (sách) "Ôn chủ đề", dòng nhỏ "<môn> · <chủ đề>" (chủ đề gợi ý). Nhóm "Bắt đầu ôn";
-     - đề thi thử: một nút chính "Mở đề thi thử" (#todayGo) tới màn mở đề (lời dặn dài, làm 90–120 phút: con đọc cấu trúc đề trước khi bấm
-       giờ); bài ôn dạng trang (kì không có chủ đề): "Vào ôn" (#todayGo);
+     - đề thi thử: một nút chính "Mở đề thi thử" (#todayGo; đề theo đề của Sở: "Mở đề") tới màn mở đề (lời dặn dài, làm 90–120 phút: con đọc
+       cấu trúc đề trước khi bấm giờ); bài ôn dạng trang (kì không có chủ đề): "Vào ôn" (#todayGo);
      - kì không có chủ đề (như UX22): nút chính "Ôn luyện" (#todayPractice), nút phụ "Làm như thi · N phút" (#todayExam; đề không có số phút
        thì không có). Nhóm "Chọn cách làm".
      - lượt dở (Phiên UX16, X52; khung U3): nút chính a.btn.main.go#todayResume (biểu tượng play) "Làm tiếp", dòng nhỏ "còn 38 phút" (làm như
@@ -1642,8 +1665,8 @@
      Hôm nay con đã làm bài (counted, không phải lượt dừng giữa chừng; từ 0:00; Phiên UX9, X40; UX16, X52; đề chỉ có tự luận đã tự chấm cũng
      tính: Phiên UX29, X96) thì thẻ là "Hôm nay bạn đã ôn xong." (#today.done: nền ok-soft, hình đại diện của chính con 64px, avatar(s, true);
      X61): số bài, số phút (như báo cáo tuần, weekStats), số câu đúng hôm nay (mọi kết quả hôm nay, cả lượt dừng giữa chừng); hôm nay có đề
-     tính điểm thì thay bằng điểm của đề đó như thẻ kì thi lớn (bigLast): "đề thi thử 7/10", "đề thi thử 7,5/10 (tự chấm)", chưa tự chấm "đề
-     thi thử 2,5/3 điểm phần app chấm"; "Làm thêm: <tên ngắn> (<ghi chú>)."
+     tính điểm thì thay bằng điểm của đề đó như thẻ kì thi lớn (lastScored): "đề thi thử 7/10", "đề thi thử 7,5/10 (tự chấm)", chưa tự chấm "đề
+     thi thử 2,5/3 điểm phần app chấm"; đề theo đề của Sở (Phiên K6): "đề theo đề của Sở 7/10"; "Làm thêm: <tên ngắn> (<ghi chú>)."
      (gần thi: "Làm thêm: Toán · Đề trộn (gần thi)."); nút chính trên thành nút phụ (nút viền nền surface), nút phụ thành link (gần thi:
      a.linkbtn#todayTopic "Ôn chủ đề: Toán · Làm tròn số →"; như UX22: "Làm như thi · N phút →"); #todayOther vẫn là link; #todayGo là nút
      viền. Khối chưa có đề thì thẻ đầu là trang rỗng (noBanksBox). */
@@ -1672,7 +1695,7 @@
   }
   function goModes(pk, done) {
     const m = pk.main, tp = pk.topic;
-    if (m.kind === "mod" || m.kind === "mock") return `<a class="btn ${done ? "ghost" : "main lg"}" id="todayGo" href="${esc(m.href)}">${m.kind === "mock" ? "Mở đề thi thử" : "Vào ôn"}</a>`;
+    if (m.kind === "mod" || m.kind === "mock") return `<a class="btn ${done ? "ghost" : "main lg"}" id="todayGo" href="${esc(m.href)}">${m.kind === "mod" ? "Vào ôn" : m.dept ? "Mở đề" : "Mở đề thi thử"}</a>`;
     const btn = (id, cls, href, ic, head, note) => `<a class="btn ${cls} go" id="${id}" href="${esc(href)}">${ICO(ic)}<span class="grow"><b>${head}</b> <small>${note}</small></span></a>`;
     const group = (label, html) => `<div class="go-modes" role="group" aria-label="${label}">${html}</div>`;
     const on = (x) => x.href + "?cach=on-luyen", href = (c) => `#/quiz/${m.id}?cach=${c}`, exam = nb(`Làm như thi · ${m.minutes} phút`);
@@ -1689,8 +1712,8 @@
   function renderToday(s) {
     const all = Store.resultsFor(s.id), results = counted(all), t = today0(), pk = todayPick(s, all), main = pk.main;
     const todayAll = all.filter((r) => new Date(r.at) >= t), today = counted(todayAll), st = weekStats(today);
-    const mock = bigLast(todayAll, new Set(todayAll.map((r) => r.refId).filter(scaleOf))); // điểm đề thi thử hôm nay (Phiên UX29, X96)
-    const score = mock ? ` · đề thi thử ${mock}` : !st.t ? "" : today.some(scoredRes) ? ` · đúng ${pct(st.r, st.t)}%` : ` · đúng ${nf(st.r)}/${nf(st.t)} câu`;
+    const sc = lastScored(todayAll, new Set(todayAll.map((r) => r.refId).filter(scaleOf))); // điểm đề tính điểm hôm nay (Phiên UX29, X96)
+    const score = sc ? ` · ${deptId(sc.id) ? "đề theo đề của Sở" : "đề thi thử"} ${sc.txt}` : !st.t ? "" : today.some(scoredRes) ? ` · đúng ${pct(st.r, st.t)}%` : ` · đúng ${nf(st.r)}/${nf(st.t)} câu`;
     const did = main && main.kind !== "resume" && today.some((r) => !isPart(r)); // lượt dở, lượt dừng giữa chừng: chưa ôn xong (UX16)
     const card = !main ? noBanksBox("today", s.grade)
       : did ? `<section class="hero today done" id="today">
@@ -1858,14 +1881,17 @@
     }
     /* môn đúng dưới 70%. Môn mà mọi bài trong 7 ngày là đề tính điểm chấm cả đề (scoredRes, không phải đề có tự luận: autoRes) ghi theo
        điểm (X58, Phiên UX19): "Vật lí thi thử 6,5/10 điểm: xem lại các câu sai rồi làm một đề thi thử khác." (nhiều lần: "Vật lí thi thử 2 lần,
-       trung bình 6,5/10 điểm"); môn khác như trước: "Toán mới đúng 60%: xem lại lời giải các câu sai rồi làm lại đề đó.". Có cả hai loại thì
-       hai câu trong một gợi ý, câu có môn thấp nhất trước. */
+       trung bình 6,5/10 điểm"); bài đó là đề theo đề của Sở (Phiên K6): "Toán, đề theo đề của Sở 6/10 điểm: xem lại các câu sai rồi làm lại đề
+       đó.", tuần có cả hai loại: "Toán, đề tính điểm 2 lần, trung bình 6/10 điểm: …"; môn khác như trước: "Toán mới đúng 60%: xem lại lời giải
+       các câu sai rồi làm lại đề đó.". Có nhiều loại thì mỗi loại một câu trong một gợi ý, câu có môn thấp nhất trước. */
     const wkG = graded(week), weak = bySubject(wkG).filter((x) => x.t >= 5 && pct(x.r, x.t) < 70);
-    const mockSub = (x) => wkG.every((r) => (r.subject || "Khác") !== x.name || (scoredRes(r) && !autoRes(r)));
-    const ten = (x) => nf(Math.round((x.r / x.t) * 1000) / 100), low = (list) => Math.min(...list.map((x) => x.r / x.t));
-    const wm = weak.filter(mockSub), wp = weak.filter((x) => !mockSub(x));
-    const ws = [wm.length ? { lo: low(wm), t: `${wm.map((x) => `${x.name} thi thử ${x.n > 1 ? x.n + " lần, trung bình " : ""}${ten(x)}/10 điểm`).join(", ")}: xem lại các câu sai rồi làm một đề thi thử khác.` } : null,
-      wp.length ? { lo: low(wp), t: `${wp.map((x) => x.name + " mới đúng " + pct(x.r, x.t) + "%").join(", ")}: xem lại lời giải các câu sai rồi làm lại đề đó.` } : null].filter(Boolean);
+    const resOf = (x) => wkG.filter((r) => (r.subject || "Khác") === x.name), byPts = (x) => resOf(x).every((r) => scoredRes(r) && !autoRes(r));
+    const deptName = (x) => { const n = byPts(x) ? resOf(x).filter((r) => deptId(r.refId)).length : 0; return !n ? "" : n === x.n ? "đề theo đề của Sở" : "đề tính điểm"; };
+    const ten = (x) => `${x.n > 1 ? x.n + " lần, trung bình " : ""}${nf(Math.round((x.r / x.t) * 1000) / 100)}/10 điểm`;
+    const ws = [[(x) => byPts(x) && !deptName(x), (x) => `${x.name} thi thử ${ten(x)}`, ", ", "xem lại các câu sai rồi làm một đề thi thử khác."],
+      [deptName, (x) => `${x.name}, ${deptName(x)} ${ten(x)}`, "; ", "xem lại các câu sai rồi làm lại đề đó."],
+      [(x) => !byPts(x), (x) => `${x.name} mới đúng ${pct(x.r, x.t)}%`, ", ", "xem lại lời giải các câu sai rồi làm lại đề đó."]]
+      .map(([f, txt, sep, adv]) => { const l = weak.filter(f); return l.length ? { lo: Math.min(...l.map((x) => x.r / x.t)), t: `${l.map(txt).join(sep)}: ${adv}` } : null; }).filter(Boolean);
     if (ws.length) tips.push({ k: "weak", t: ws.sort((a, b) => a.lo - b.lo).map((x) => x.t).join(" ") });
     const tp = weakNow(s, week).slice(0, 3).map((x) => x.topic);
     if (tp.length) tips.push({ k: "topics", t: `Ôn lại chủ đề hay sai: ${tp.join("; ")}.` }); // "; " như tin nhắn (reportMsg): tên chủ đề có thể có dấu phẩy (X37)
@@ -1992,7 +2018,7 @@
       ${kidReports(s)}
       ${st.n ? `<section class="sec"><h2>Bài đã làm trong tuần</h2>${resultsList(week)}</section>` : ""}
       ${olderN ? `<details class="grp noprint" id="rpOlder"><summary><span class="grow"><b>Bài làm trước tuần này</b><span class="small muted">${olderN} bài${olderN > 30 ? " · hiện 30 bài gần nhất" : ""}</span></span></summary>${resultsList(older.slice(0, 30))}</details>` : ""}
-      <p class="small muted">Lập ngày ${dmy(isoDay(t0))}. Điểm quy về thang 10 theo số câu đúng${week.some(scoredRes) ? "; đề tính điểm (đề thi thử) lấy điểm của đề" : ""}${week.some(autoRes) ? "; đề có tự luận chỉ tính phần app chấm, đúng hết phần đó là 10 điểm" : ""}.</p>
+      <p class="small muted">Lập ngày ${dmy(isoDay(t0))}. Điểm quy về thang 10 theo số câu đúng${week.some(scoredRes) ? "; đề tính điểm lấy điểm của đề" : ""}${week.some(autoRes) ? "; đề có tự luận chỉ tính phần app chấm, đúng hết phần đó là 10 điểm" : ""}.</p>
     </div>`;
     wireGo(); wireEvents(view, s.grade, s);
     const toWeek = (n, id) => { const h = "#" + (location.hash || "#/").slice(1).split("?")[0] + (n ? "?tuan=" + n : ""); weekFocus = { id, h }; location.replace(h); };
@@ -3103,13 +3129,14 @@
   /* -------- sửa kì thi -------- */
   /* ---------------- ô tìm đề (Phiên UX7) ----------------
      Tìm không phân biệt dấu, theo từng từ: mọi từ gõ vào phải là đầu một từ của tên ("toan de 2" khớp "Toán 4 · Cuối kì I · Đề 2";
-     "2" không khớp "Đề 12"). findKey(chữ): các từ đã bỏ dấu, ghi vào data-k của dòng; findHit(chữ gõ, data-k). */
+     "2" không khớp "Đề 12"). Số một chữ số không khớp năm: "toan de 2" không ra "Toán 9 · Cuối kì I · Theo đề Hà Nội 2026" (Phiên K6).
+     findKey(chữ): các từ đã bỏ dấu, ghi vào data-k của dòng; findHit(chữ gõ, data-k). */
   const fold = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   const findWords = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
   const findKey = (s) => findWords(s).join(" ");
   // dòng một đề: tên trong danh mục và tên hiển thị (UX22: "toan de 2" và "toan bai on 2" đều tìm được), cùng môn
   const bankKeys = (b) => findKey([b.title, bankName(b), b.subject].join(" "));
-  const findHit = (q, k) => { const h = String(k || "").split(" "); return findWords(q).every((w) => h.some((x) => x.startsWith(w))); };
+  const findHit = (q, k) => { const h = String(k || "").split(" "); return findWords(q).every((w) => h.some((x) => x.startsWith(w) && !(w.length < 2 && /^\d{4}$/.test(x)))); };
   const findBox = (id, label, ph) => `<label class="find"><span class="sr">${label}</span>${ICO('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" id="${id}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="search"></label>`;
 
   /* ---------------- thứ tự môn, thứ tự đề (Phiên UX7b, X34) ----------------
@@ -3118,15 +3145,17 @@
      ngày), rồi của các khối còn lại (data/grades.js); bySubj(thứ tự) so hai tên môn theo thứ tự đó (không phân biệt hoa thường, dấu), môn
      không có trong lịch đứng cuối, giữ thứ tự danh mục (sort ổn định). Trong một nhóm (bankOrder): đề có sẵn theo kì (TERMS, tên chuẩn
      của đề có sẵn), trong một kì Đề 1, Đề 2… rồi đề ngẫu nhiên (Đề trộn), như tab Bài ôn và thứ tự
-     gợi ý của Hôm nay (Phiên UX22; trước đó đề ngẫu nhiên đứng đầu, K3, X51); đề tự soạn (own) sau đề có sẵn, theo tên; bài ôn dạng trang
-     theo tên. Đọc tên trong danh mục (title), không đọc tên hiển thị. */
+     gợi ý của Hôm nay (Phiên UX22; trước đó đề ngẫu nhiên đứng đầu, K3, X51), rồi đề theo đề kiểm tra chung của Sở (Phiên K6; năm mới trước,
+     cùng năm theo thứ tự khai báo nơi ở Quiz.PLACES); đề tự soạn (own) sau đề có sẵn, theo tên; bài ôn dạng trang theo tên. Đọc tên trong
+     danh mục (title), không đọc tên hiển thị. */
   const TERMS = ["Giữa kì I", "Cuối kì I", "Giữa kì II", "Cuối năm"];
   const subjOrder = (head, gs) => [...new Set(head.concat(gs.concat(GRADES.map((g) => g.grade).filter((g) => !gs.includes(g)))
     .flatMap((g) => Store.events(g).flatMap((e) => e.subjects || []))).map(findKey))];
   const bySubj = (order) => { const at = (s) => { const i = order.indexOf(findKey(s)); return i < 0 ? order.length : i; }; return (a, b) => at(a) - at(b); };
   const bankKey = (x) => {
-    const title = String(x.title).normalize("NFC"), t = TERMS.indexOf(title.split(/\s*·\s*/).find((p) => TERMS.includes(p)));
-    return x.own ? [1, 0, 0, 0] : [0, t < 0 ? TERMS.length : t, x.pool ? 1 : 0, +((/Đề\s*(\d+)/.exec(title) || [])[1] || 0)];
+    const title = String(x.title).normalize("NFC"), t = TERMS.indexOf(title.split(/\s*·\s*/).find((p) => TERMS.includes(p))), d = Quiz.deptOf(x);
+    if (x.own) return [1, 0, 0, 0, 0];
+    return [0, t < 0 ? TERMS.length : t].concat(d ? [2, -d.year, d.at] : [x.pool ? 1 : 0, +((/Đề\s*(\d+)/.exec(title) || [])[1] || 0), 0]);
   };
   const bankOrder = (a, b) => { const ka = bankKey(a), kb = bankKey(b), i = ka.findIndex((v, j) => v !== kb[j]); return i >= 0 ? ka[i] - kb[i] : a.title.localeCompare(b.title, "vi", { numeric: true }); };
 

@@ -6,14 +6,15 @@
    - chuỗi k từ và tra nhanh một tập chuỗi trong nhiều nguồn (lọc theo hai từ đầu);
    - sách ở ../OnUp-Book: danh sách cuốn, mục lục trong README (trang in → bài), trang của chữ OCR; chữ đã bỏ dấu của từng trang
      lưu đệm ở thư mục tạm của máy, nên lần chạy sau đọc lại trong vài giây;
-   - soát lời dặn (note) của đề: soatLoiDan, dùng ở tests/kiem-tra-de.js và tests/soat-nhap.js.
+   - soát lời dặn (note) của đề: soatLoiDan; tên, mã của đề soạn theo đề kiểm tra chung của Sở: soatTenSo; dùng ở tests/kiem-tra-de.js và
+     tests/soat-nhap.js.
    Chỉ dùng node, không cần trình duyệt. */
 "use strict";
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
-const { napDe } = require("./nap-de.js");
+const { napDe, napQuiz } = require("./nap-de.js");
 
 const ROOT = path.join(__dirname, "..");
 const BOOK = path.join(ROOT, "..", "OnUp-Book");
@@ -418,8 +419,28 @@ function soatLoiDan(note) {
   return ra;
 }
 
+/* ---------- đề soạn theo đề kiểm tra chung của Sở (Phiên K6) ----------
+   Tên "<môn> <khối> · <kì> · Theo đề <nơi> <năm>" (kì: bốn kì kiểm tra định kì; nơi: Quiz.PLACES của js/quiz.js, chỗ duy nhất khai báo), mã
+   "<mã môn><khối>-<gk1|ck1|gk2|ck2>-<mã nơi><năm>" ("toan9-ck1-hn2026"), luôn là đề tính điểm (pts), không có pool. soatTenSo(b) (b: dòng danh
+   mục) → null khi tên và mã không phải dạng này (soát như đề thường), "" khi đúng, còn lại là lời báo lỗi. */
+const KI_SO = { "Giữa kì I": "gk1", "Cuối kì I": "ck1", "Giữa kì II": "gk2", "Cuối năm": "ck2" };
+let quiz = null;
+function soatTenSo(b) {
+  quiz = quiz || napQuiz();
+  const ten = String(b.title || "").normalize("NFC"), dang = new RegExp(`-(?:${quiz.PLACES.map((x) => x.code).join("|")})\\d{4}$`);
+  if (!/theo đề/iu.test(ten) && !dang.test(b.id || "")) return null;
+  const want = `"${b.subject} ${b.grade} · <kì> · Theo đề <nơi> <năm>"`, d = quiz.deptOf({ title: ten });
+  // deptOf gộp khoảng trắng; tên trong danh mục phải đúng từng chữ
+  if (!d || ten !== `${d.subject} ${d.grade} · ${d.term} · Theo đề ${d.place} ${d.year}`) return `tên "${b.title}" phải đúng dạng ${want} (kì: ${Object.keys(KI_SO).join(", ")}; nơi: ${quiz.PLACES.map((x) => x.name).join(", ")}; đề có mã dạng "…-hn2026" cũng vậy)`;
+  if (d.subject !== String(b.subject).normalize("NFC") || d.grade !== b.grade) return `tên "${b.title}" phải bắt đầu bằng môn và khối: ${want}`;
+  if (!(b.pts > 0) || b.pool) return `đề "${b.title}" luôn là đề tính điểm: cần pts, không có pool`;
+  const mon = (/^\d+-([a-z]+)\.js$/.exec(b.file || "") || [])[1], duoi = `${b.grade}-${KI_SO[d.term]}-${quiz.PLACES[d.at].code}${d.year}`;
+  if (mon ? b.id !== mon + duoi : !new RegExp(`^[a-z]+${duoi}$`).test(b.id || "")) return `mã đề "${b.id}" không khớp tên "${b.title}": cần "${mon || "<mã môn>"}${duoi}"`;
+  return "";
+}
+
 module.exports = {
-  ROOT, BOOK, DEM, soatLoiDan, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
+  ROOT, BOOK, DEM, soatLoiDan, soatTenSo, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
   truongCau, chuCau, dapAn, doanCua, kho, cacCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
   coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, dongTrung, tongMaTran, docNhap,
 };
