@@ -160,16 +160,16 @@ try {
   r = chay("soat-nhap.js", [taHong, "--mon", MON_TA]);
   assert.ok(/\[kho khác\] ta7-ck1-de1#1 q: tests\/ta9-ck1\.js sẽ báo/.test(r.ra), "câu chép câu Tiếng Anh 9 phải được báo “kho khác”:\n" + r.ra);
 
-  /* Bước so trùng của script (Phiên 9am, L77). Mỗi câu cài là câu mới ở cuối đề, chỉ có một mảnh lấy từ kho khác; mỗi dòng của CAI có script phải báo và
-     vài chữ phải có trong lời báo. Script thật chạy trên kho đã cài nháp (tests/moc-kho.js: không dừng ở lỗi đầu); so với chữ soat-nhap.js in ra. */
-  const motCau = (ki, dk) => cau.find((e) => D.kiCua(e.b.id) === ki && dk(e.q)).q, chinDau = (s) => s.split(" ").slice(0, 9).join(" ");
+  /* Bước so trùng của script (Phiên 9am, L77). Mỗi câu cài là câu mới ở cuối đề, chỉ có một mảnh dưới 8 từ lấy từ kho khác (mục “Kho khác” không thấy); mỗi
+     dòng của CAI có script phải báo và vài chữ phải có trong lời báo. Script thật chạy trên kho đã cài nháp (tests/moc-kho.js: không dừng ở lỗi đầu); so với chữ soat-nhap.js in ra. */
+  const motCau = (ki, dk) => cau.find((e) => D.kiCua(e.b.id) === ki && dk(e.q)).q, bayDau = (s) => s.split(" ").slice(0, 7).join(" ");
   let soMoi = 0;
   const cauMoi = (doi) => Object.assign({ topic: "Chủ đề thử", type: "mc", q: `Câu thử số ${++soMoi} của phép tự thử này hỏi gì?`, o: ["một", "hai", "ba", "bốn"].map((x) => `phương án thử ${x} ${soMoi}`), x: `Lời giải thử số ${soMoi}.`, lv: 1 }, doi);
   const dap = (dau, sai) => { const c = cauMoi(); c.o[0] = dau; if (sai) c.o[1] = sai; return c; };
-  const mcDai = (q) => q.type === "mc" && !q.p && q.o[0].length > 18 && !/\d/.test(q.o[0]);
-  const vanA = motCau("van7-ck1", mcDai), vanB = motCau("van7-ck1", (q) => mcDai(q) && q.o[1].length > 18 && q !== vanA);
-  // 9 từ đầu của một câu Toán 10 không vướng cụm chung của script đó; dòng ghi tên, năm sinh, năm mất của tác giả (dưới 8 từ)
-  const chuoi10 = S.layHam(fs.readFileSync(path.join(__dirname, "toan10-gk2.js"), "utf8"), "chuoi", kho), t10 = chinDau(motCau("toan10-gk2", (q) => chuoi10(chinDau(q.q), 6).length > 0).q);
+  const vua = (s) => s.length > 18 && s.split(" ").length < 8 && !/\d/.test(s), mcVua = (q) => q.type === "mc" && !q.p && vua(q.o[0]);
+  const vanA = motCau("van7-ck1", mcVua), vanB = motCau("van7-ck1", (q) => mcVua(q) && vua(q.o[1]) && q !== vanA);
+  // 7 từ đầu của một câu Toán 10 không vướng cụm chung của script đó; dòng ghi tên, năm sinh, năm mất của tác giả (dưới 8 từ)
+  const chuoi10 = S.layHam(fs.readFileSync(path.join(__dirname, "toan10-gk2.js"), "utf8"), "chuoi", kho), t10 = bayDau(motCau("toan10-gk2", (q) => chuoi10(bayDau(q.q), 6).length > 0).q);
   const tacGia = Object.values(kho.find((b) => b.id === "van10-ck1-ngau-nhien").passages).flatMap((d) => String(d.text).split("\n")).find((l) => /^\([^()]+ – [^()]+, \d{4} – \d{4}\)$/.test(l) && D.boDau(l).split(" ").length < 8);
   assert.ok(tacGia, "có dòng ghi tác giả ở đoạn đọc kho Ngữ văn 10 cuối kì I");
   // hai đoạn 9 từ của đề thi thử vào 10 môn Toán: đoạn chỉ gồm cụm chung ghi ở CUM_CHUNG của tests/toan9-vao10.js, và đoạn script đó sẽ báo (PR #575)
@@ -181,8 +181,8 @@ try {
     ["van7-gk1-de1", dap(vanA.o[0]), "van7-gk1.js", "đáp án trùng một câu của kho cuối kì I"],
     ["van7-gk1-de1", dap("đáp án thử riêng", vanB.o[1]), "van7-gk1.js", "câu ví dụ dùng lại của kho cuối kì I"],
     ["toan9-ck1-de1", cauMoi({ q: t10 + " đó, bạn hãy chọn cách trả lời đúng cho câu thử?" }), "toan10-gk2.js", "đề bài gần trùng câu của 9-toan.js"],
-    ["khtn7-ck1-de1", dap(motCau("khtn7-ck2", mcDai).o[0]), "khtn7-ck2.js", "đáp án trùng đáp án của kho cuối kì I, giữa kì II"],
-    ["lsdl7-ck1-de1", dap(motCau("lsdl7-gk2", mcDai).o[0]), "lsdl-gdcd7-gk2.js", "đáp án trùng đáp án của kho cuối kì I"],
+    ["khtn7-ck1-de1", dap(motCau("khtn7-ck2", mcVua).o[0]), "khtn7-ck2.js", "đáp án trùng đáp án của kho cuối kì I, giữa kì II"],
+    ["lsdl7-ck1-de1", dap(motCau("lsdl7-gk2", mcVua).o[0]), "lsdl-gdcd7-gk2.js", "đáp án trùng đáp án của kho cuối kì I"],
     ["van11-gk1-de1", tacGia, "van10-ck1.js", "dùng lại câu văn"],
   ];
   r = chay("ghep-de.js", ["--xuat"].concat([...new Set(CAI.map(([id]) => id))]));
