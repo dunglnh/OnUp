@@ -986,11 +986,13 @@ assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
 /* ---------- không gần trùng câu của kho Toán 7, Toán 9 và các kho Toán 8 khác (lời giao việc; Rút ra N25, như tests/toan7-gk1.js): đề bài
    cùng lựa chọn, ô nối, ô sắp xếp có từ 4 cặp từ liền nhau chung với một câu của các kho đó và số cặp chung từ một nửa số cặp của câu ít
    cặp hơn thì báo. Cặp từ tính cả số (cùng một dạng bài với số khác không phải là gần trùng); bỏ cách hỏi chung của đề Toán và cách nêu hình
-   chuẩn (CUM), cặp của nhãn chủ đề và cặp có ở từ 3% số câu đem so. ---------- */
+   chuẩn (CUM), cặp của nhãn chủ đề và cặp có ở từ 3% số câu đem so. Phiên N9-dc1-toan thêm “có AB // CD” (cách nêu hai cạnh song song) vào CUM:
+   Toán 9 thêm 23 câu thì “chứng minh” thành cặp có ở từ 3% số câu, hai câu cũ toan8-gk1-de2#20, toan8-ck1-de2#16 chỉ chung cách nêu hình
+   (AB = CD suy ra gì; góc A = góc C, chứng minh hình bình hành) thành 7/14 cặp chung. ---------- */
 {
   const CUM = ["mỗi ý sau đúng hay sai", "viết kết quả dưới dạng phân số", "khẳng định nào dưới đây đúng", "khẳng định nào sau đây đúng", "trong hình vẽ", "số đo góc", "như hình vẽ",
     "kết quả của phép", "giá trị của biểu thức", "giá trị của đa thức", "phân tích đa thức", "thành nhân tử", "dưới dạng", "nối mỗi", "ở cột trái với", "ở cột phải", "đúng hay sai",
-    "là trung điểm của", "hai đường chéo cắt nhau tại o", "tam giác abc"];
+    "là trung điểm của", "hai đường chéo cắt nhau tại o", "tam giác abc", "có ab // cd"];
   const cap2 = (s_) => { let t = String(s_).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/(\d),(?=\d)/g, "$1_").replace(/[^\p{L}\p{N}\s|_⁰¹²³⁴⁵⁶⁷⁸⁹]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => !c.includes("|") && c.split(" ").some((x) => x.length >= 2)); };
   const cauCua = (f) => BANKS.filter(f).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => Object.assign({ id: b.id }, q)));
