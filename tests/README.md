@@ -1051,7 +1051,7 @@ Bước của `tests/e2e.js` chạy sau bước L68 (mục 4.66), trước bư�
 
 Kiểm thử Phiên K6 (`docs/TINH-NANG.md`, mục 9.2, 9.7): đề “Theo đề Hà Nội 2026” ở mọi màn. 360 × 740, bản lưu trên máy, An (lớp 9, con của Mẹ Bin), ba lượt độc lập (`kit` của bước UX29). Đề giả năm 2025 thêm vào danh mục và lịch thi lúc tải trang (`them6`, như bước K5): Hà Nội toàn câu tự luận (làm ra giấy), TP.HCM 10 câu app chấm, 90 phút. Đề mong đợi, số đề, thứ tự nút tính từ danh mục (`so6`), nên thêm đề thật vào `ck1-l9` không phải sửa bước này.
 
-Các bước khác gặp đề loại này: bước UX7 xếp đề theo đề của Sở sau Đề trộn của cùng kì (`orderKey`); bước UX20, UX22 chỉ so dòng của môn, bỏ qua dòng “… · theo đề của Sở”.
+Các bước khác gặp đề loại này: bước UX7 xếp đề theo đề của Sở sau Đề trộn của cùng kì (`orderKey`); bước UX20, UX22 chỉ so dòng của môn, bỏ qua dòng “… · theo đề của Sở”. Phiên K6 đã chạy trọn script trên một bản chép có 25 đề giả năm 2026 (cuối kì I, cuối năm; lớp 5, 9, 12): không bước nào hỏng.
 
 - **`so60`, sáng và tối**, lịch mặc định, 8/12/2026 (cuối kì I còn 6 ngày):
   - Hôm nay vẫn là “Toán · Đề trộn”, thẻ kì thi lớn “Đề thi thử đã làm 0/N”. `hai6` so hai dòng của Toán: dòng của môn như khi chưa có đề này, dòng “Toán · theo đề của Sở” ngay dưới (dòng nhỏ, chữ nút, lớp, link không có `?cach`, `aria-label`).
