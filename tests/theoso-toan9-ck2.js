@@ -24,10 +24,10 @@ const BANKS = kho(), EVENTS = docLich(), KI = "toan9-ck2";
 
 /* ---------- khung ----------
    Hai Sở chưa công bố cấu trúc cuối kì II: số bài, số ý, điểm từng ý như đề chung cuối kì I năm 2026 (KHUNG của tests/theoso-toan9-ck1.js), kiến thức đổi
-   sang học kì II. Hà Nội, Bài I: câu 1 (hai ý) dùng chung biểu đồ, câu 2 đứng riêng. */
+   sang học kì II. */
 const KHUNG = {
   "toan9-ck2-hn2026": { noi: "Hà Nội", ma: "ck2-hn26", bai: [
-    ["Bài I. Thống kê và xác suất", [["1a) ", 0.5], ["1b) ", 0.5], ["2) ", 1]], [2, "câu 1"]],
+    ["Bài I. Thống kê và xác suất", [["1a) ", 0.5], ["1b) ", 0.5], ["2) ", 1]], true],
     ["Bài II. Hàm số y = ax² và phương trình bậc hai", [["1) ", 1], ["2) ", 1], ["3) ", 1.5]], false],
     ["Bài III. Hình khối trong thực tế", [["1) ", 0.5], ["2) ", 0.5]], true],
     ["Bài IV. Đường tròn", [["1) ", 1], ["2) ", 1], ["3) ", 1]], true],
@@ -78,12 +78,12 @@ const RIENG = {
     laDapSo(q1, tl.map((v) => fmt(v) + "%").join("; ")); co(q1, cot.map((c) => c[1]).join("; "), cot.map((c) => c[0]).join("; "), `= ${soChau} (chậu)`); dungThuc(q1, [{}], 9);
     const [them, tu] = so(doc(q2, /gieo thêm (\d+) chậu theo đúng cách trên\..* có từ (\d+) hạt nảy mầm trở lên\.$/)), pt2 = cot.reduce((s, [t], i) => (t >= tu ? add(s, tl[i]) : s), F(0)), kq2 = div(mul(F(them), pt2), F(100));
     assert.ok(isInt(kq2), "số chậu dự đoán là số nguyên"); laDapSo(q2, `khoảng ${fmt(kq2)} chậu`); co(q2, fmt(pt2) + "%"); dungThuc(q2, [{}], 4);
-    /* Bài I, câu 2: mỗi kết quả là một cặp tầng */
-    const q3 = cau(b, 3), tang = doc(q3, /tầng 1 của một toà nhà năm tầng\. Mỗi người ra khỏi thang máy ở một tầng ngẫu nhiên trong các tầng ([\d, ]+)\. Xét biến cố E: “Hai người ra ở hai tầng liền nhau”\. Tính xác suất của E\.$/)[1].split(", ").map(Number);
-    assert.deepEqual(tang, [2, 3, 4, 5], "các tầng trên tầng 1 của toà nhà năm tầng");
-    const OM = tang.flatMap((x) => tang.map((y) => [x, y])), E = OM.filter(([x, y]) => Math.abs(x - y) === 1); laDapSo(q3, fmtF(F(E.length, OM.length)));
+    /* Bài I, câu 2: mỗi kết quả là một cặp ngày, thứ Hai viết 2 */
+    const q3 = cau(b, 3), THU = ["", "", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy"], [, soNgay, tu3, den3] = doc(q3, /mỗi bạn nhận tưới cây một ngày, chọn ngẫu nhiên trong (\p{L}+) ngày từ thứ (\p{L}+) đến thứ (\p{L}+) \(hai bạn có thể chọn trùng ngày\)\. Xét biến cố E: “Hai bạn chọn hai ngày liền nhau”\. Tính xác suất của E\.$/u);
+    const ngay = THU.map((t, i) => i).slice(THU.indexOf(tu3), THU.indexOf(den3) + 1); assert.ok(ngay.length === 4 && soNgay === "bốn" && ngay[0] === 2, ten.get(q3) + ": bốn ngày liên tiếp");
+    const OM = ngay.flatMap((x) => ngay.map((y) => [x, y])), E = OM.filter(([x, y]) => Math.abs(x - y) === 1); laDapSo(q3, fmtF(F(E.length, OM.length)));
     [q3.rubric[2].c, q3.x].forEach((s) => assert.deepEqual([...s.matchAll(/\((\d), (\d)\)/g)].map((m) => m[1] + m[2]).sort(), E.map((e) => e.join("")).sort(), ten.get(q3) + ": các kết quả thuận lợi"));
-    co(q3, `${tang.length} · ${tang.length} = ${OM.length}`, `${E.length}/${OM.length}`, `${E.length} kết quả thuận lợi`); dungThuc(q3, [{}], 4);
+    co(q3, `một trong các số ${ngay.join("; ")}`, `${ngay.length} · ${ngay.length} = ${OM.length}`, `${E.length}/${OM.length}`, `${E.length} kết quả thuận lợi`); dungThuc(q3, [{}], 4);
     /* Bài II, câu 1: parabol, điểm M đọc từ hình; tung độ hỏi ở ngoài phần vẽ */
     const q4 = cau(b, 4), s4 = hinh(q4.svg, "Bài II câu 1"), P4 = docParabol(s4, "parabol"), M = P4.xy(diem(s4).M), Mn = M.map(Math.round), tung = so(doc(q4, /^1\) Cho parabol \(P\): y = ax² \(a ≠ 0\) và điểm M thuộc \(P\) \(hình vẽ\)\. Xác định a\. Gọi A, B là hai điểm của \(P\) có cùng tung độ (\d+), tính độ dài đoạn thẳng AB\.$/))[0];
     assert.ok(P4.ten === "(P)" && M.every((v, i) => gan(v, Mn[i], 0.02)) && gan(P4.a * Mn[0] ** 2, Mn[1], 0.02), "hình: M là điểm nguyên của (P)");
@@ -251,7 +251,7 @@ if (SACH.length) {
   const hong = (b, re, f) => assert.throws(() => tinhLai(chep(b, f)), re), hongK = (b, re, f) => assert.throws(() => soatKhungKi(chep(b, f)), re), dich = (s, k, dx, dy) => { const p = diem(s)[k]; return doi(s, `cx="${p[0]}" cy="${p[1]}"`, `cx="${p[0] + dx}" cy="${p[1] + dy}"`); };
   // khung: điểm của ý, đổi chỗ hai ý, chủ đề của kì khác, số phút, lời dặn, tên đề bài chung, hai câu của bài cuối sách trong đề Hà Nội
   hongK(hn, /điểm của ý/, (c) => { c.questions[5].pt = 1; }); hongK(hcm, /đề bài mở đầu/, (c) => { const q = c.questions; [q[1], q[2]] = [q[2], q[1]]; }); hongK(hn, /chủ đề/, (c) => { c.questions[0].topic = "Biến đổi, rút gọn biểu thức chứa căn"; });
-  hongK(hcm, /90 phút/, (c) => { c.minutes = 120; }); hongK(hn, /lời dặn thiếu/, (c) => { thay(c, "note", "Cuối học kì II Sở có thể ra đề khác", "Năm sau Sở có thể ra đề khác"); }); hongK(hn, /tên đề bài chung/, (c) => { thay(c.passages["ck2-hn26-bai1"], "title", ", câu 1", ""); });
+  hongK(hcm, /90 phút/, (c) => { c.minutes = 120; }); hongK(hn, /lời dặn thiếu/, (c) => { thay(c, "note", "Cuối học kì II Sở có thể ra đề khác", "Năm sau Sở có thể ra đề khác"); }); hongK(hn, /tên đề bài chung/, (c) => { thay(c.passages["ck2-hn26-bai1"], "title", "(2 điểm)", "(1 điểm)"); });
   hongK(hn, /bài cuối sách/, (c) => { c.questions[6].topic = c.questions[7].topic = "Hình cầu"; });
   assert.throws(() => soatChuKi(chep(hn, (c) => { c.questions[9].x += " Theo tính chất góc tạo bởi tia tiếp tuyến và dây cung thì hai góc bằng nhau."; })), /sách Toán 9 không dạy/); assert.throws(() => soatChuKi(chep(hcm, (c) => { c.questions[7].q += " Một thợ lặn đo áp suất."; })), /bối cảnh/);
   // đáp số, số trong lời giải, thang chấm, danh sách kết quả, bảng giá trị sai; biến đổi chỉ đúng tại nghiệm

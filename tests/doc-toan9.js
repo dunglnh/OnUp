@@ -12,7 +12,8 @@
 //   soatKhung(b): danh mục (tên, mã, khối 9, 90 phút, pts 10, không auto, không pool, chỉ gắn suKien, không ở from của đề ngẫu nhiên nào); số bài, số ý,
 //     nhãn ý, điểm từng ý; câu tự luận, thang 0,25 hoặc 0,5, tổng bằng pt; chủ đề của ma trận; đề bài chung ở passages; lời dặn; Quiz.grade.
 //     KHUNG["<mã đề>"] = { noi, ma, bai: [[tên bài (part), [[nhãn ý ở đầu đề bài, điểm], …], đề bài chung], …] }; đề bài chung: false (không có), true
-//     (mọi ý của bài dùng chung, passages["<ma>-bai<số>"], tên “Bài … (… điểm)”), [n, "câu 1"] (n ý đầu dùng chung, tên “Bài …, câu 1 (… điểm)”).
+//     (mọi ý của bài dùng chung, passages["<ma>-bai<số>"], tên “Bài … (… điểm)”). Một bài không có ý dùng, ý không: trang cả đề của app xếp mỗi đề
+//     bài chung một thẻ rồi ghi số thẻ là số bài, màn chấm lấy tên bài theo đề bài chung.
 //   soatChu(b, KHONG_DAY, BOI_CANH, sách): không dùng điều sách không dạy, không lặp bối cảnh đã có.
 //   cau, doc, laDapSo, co, hinh, dungThuc: dùng trong hàm RIENG của từng đề; tinhLai(RIENG)(b); conThieu(): ý, hình chưa được kiểm tra; dem.he: số
 //     đẳng thức đã thử lại.
@@ -307,7 +308,7 @@ const choKi = ({ Quiz, BANKS, EVENTS, KI, KHUNG, suKien, tenKi, nam, dan }) => {
     assert.ok(b.grade === 9 && b.subject === "Toán" && b.minutes === 90 && b.pts === 10 && b.auto === undefined && !b.pool, at + ": khối 9, môn Toán, 90 phút, pts 10, không auto, không pool");
     assert.deepEqual(EVENTS.filter((e) => (e.banks || []).includes(b.id)).map((e) => e.id), [suKien], `${at}: chỉ gắn vào ${suKien}`);
     assert.ok(!BANKS.some((x) => x.pool && x.pool.from.includes(b.id)), at + ": không ở from của đề ngẫu nhiên");
-    const y = K.bai.flatMap(([part, ds, chung], k) => ds.map(([nhan, pt], i) => ({ part, nhan, pt, k, chung: Array.isArray(chung) ? i < chung[0] : chung, duoi: Array.isArray(chung) ? ", " + chung[1] : "" })));
+    const y = K.bai.flatMap(([part, ds, chung], k) => ds.map(([nhan, pt]) => ({ part, nhan, pt, k, chung })));
     assert.equal(b.questions.length, y.length, `${at}: ${y.length} ý như đề thật`); assert.equal(b.n, y.length, at + ": n");
     b.questions.forEach((q, i) => {
       const t = ten.get(q) || at + "#" + (i + 1), k = y[i], tenBai = k.part.split(". ")[0], maDoan = `${K.ma}-bai${k.k + 1}`;
@@ -319,7 +320,7 @@ const choKi = ({ Quiz, BANKS, EVENTS, KI, KHUNG, suKien, tenKi, nam, dan }) => {
       if (!k.chung) assert.ok(!q.p, t + ": ý này không có đề bài chung");
       else {
         const p = b.passages[q.p]; assert.ok(q.p === maDoan && p && p.text, `${t}: đề bài chung ở passages["${maDoan}"]`);
-        assert.equal(p.title, `${tenBai}${k.duoi} (${diemVN(b.questions.filter((x) => x.p === q.p).reduce((s, x) => s + x.pt, 0))} điểm)`, t + ": tên đề bài chung");
+        assert.equal(p.title, `${tenBai} (${diemVN(b.questions.filter((x) => x.p === q.p).reduce((s, x) => s + x.pt, 0))} điểm)`, t + ": tên đề bài chung");
       }
     });
     assert.deepEqual(Object.keys(b.passages).sort(), K.bai.map(([, , chung], k) => chung && `${K.ma}-bai${k + 1}`).filter(Boolean).sort(), at + ": passages chỉ gồm đề bài chung của các bài");
