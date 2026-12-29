@@ -6499,7 +6499,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && grp(t, "ck1-l4").open && / · 55 chủ đề$/.test(grp(t, "ck1-l4").head) && grp(t, "ck1-l4").prog === "Đã ôn 3/55 chủ đề · đúng 77%"
       && t.groups.filter((g) => g.open).map((g) => g.id).join() === "ck1-l4"
       && !!t.toan && t.toan.head === "Đã ôn 1/13 chủ đề" && t.toan.rows.map((y) => y.t).join("|") === ux23.matrix.join("|")
-      && row(t.toan, "Làm tròn số").line === "10 câu · lần trước dừng ở câu 4" && !row(t.toan, "Làm tròn số").done && row(t.toan, "Làm tròn số").aria === "Làm tròn số, 10 câu · lần trước dừng ở câu 4, nên ôn trước"
+      && row(t.toan, "Làm tròn số").line === "10 câu · lần trước dừng ở câu 4" && !row(t.toan, "Làm tròn số").done && row(t.toan, "Làm tròn số").aria === "Làm tròn số, 10 câu · lần trước dừng ở câu 4, Ôn, nên ôn trước"
       && row(t.toan, "Số có nhiều chữ số").done && row(t.toan, "Số có nhiều chữ số").line === "Đã ôn · đúng 9/10" && row(t.toan, "Tính chất phép cộng").line === "5 câu"
       && !!t.tv && t.tv.rows.length > 0 && !t.tv.rows.some((y) => y.t === "Viết") && row(t.tv, "Danh từ").done && t.toan.rows.concat(t.tv.rows).every((y) => /^#\/chu-de\/4\/(toan|tv)\/[^?]+\?cach=on-luyen$/.test(y.href))
       && x.btns === "Ôn theo chủ đề=false|Làm đề như thi=true" && x.txt === "Mỗi đề tính giờ, chấm điểm khi nộp bài như đề thi thật."
@@ -6514,7 +6514,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     return base && /^Còn (40:00|39:5\d)$/.test(r.timer)
       && r.direct.prog === "Câu 1/10" && r.direct.hash === "#/chu-de/4/tv/" + encodeURIComponent("Danh từ") && r.direct.reload.opening && !r.direct.reload.card
       && r.stop === "Dừng" && r.part.join() === "chu-de:4:tv:Danh từ|part|3|3" && !!r.partRow && r.partRow.pick && !r.partRow.done && r.partRow.line === "Đã ôn · đúng 8/10"
-      && r.partRow.aria === "Danh từ, Đã ôn · đúng 8/10, nên ôn trước"
+      && r.partRow.aria === "Danh từ, Đã ôn · đúng 8/10, Ôn, nên ôn trước"
       && x68ok(r.x68tv) && x68ok(r.x68toan) && r.x68toan.practised === 10 && r.x68toan.unseen > 0
       && r.after === "chu-de:4:toan:Số có nhiều chữ số|practice,chu-de:4:tv:Danh từ|part,chu-de:4:tv:Danh từ|practice";
   });
@@ -7285,7 +7285,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.done3.saved === "exam|6|25" && !r.done3.left && !r.retry.resume && !r.retry.left
       && !!r.dt0 && r.dt0.line === "Đã ôn · đúng 8/10"
       && r.dtOpen.modes === "qResume*,qPractice" && r.dtOpen.head === "Làm tiếp · còn 7 câu" && r.dtOpen.note === "Đã làm 3/10 câu. Câu trả lời lưu trên máy này."
-      && !!r.dt && r.dt.line === "Đang làm dở 3/10 câu" && r.dt.main && r.dt.end === "Ôn" && r.dt.mains === "trow:Danh từ" && r.dt.aria === "Danh từ, Đang làm dở 3/10 câu, nên ôn trước"
+      && !!r.dt && r.dt.line === "Đang làm dở 3/10 câu" && r.dt.main && r.dt.end === "Ôn" && r.dt.mains === "trow:Danh từ" && r.dt.aria === "Danh từ, Đang làm dở 3/10 câu, Ôn, nên ôn trước"
       && r.dtTap.modes === "qResume*,qPractice" && !r.dtTap.run && r.dtTap.hash === DT
       && resumeCard(r.tT, "Tiếng Việt · Danh từ", "Bạn đang làm dở: 3/10 câu.", "còn 7 câu", DT + "?cach=tiep") && r.dtCont === "Câu 4/10"
       && /^practice\|\d+(\.\d+)?\|10$/.test(r.dtDone.saved) && !r.dtDone.left
@@ -9240,7 +9240,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await t.check("Hôm nay, kì Công nghệ"); await t.snap("cong-nghe", "#today");
     await t.open("#/practice?cach=chu-de", "#allPractice"); // kì đó chỉ còn dòng .t-note; kì Tin học có dòng .t-few; không có nút vàng ở bên chủ đề
     const grp = await t.all("#allPractice > details.grp");
-    t.is("tab Bài ôn, hai kì tự tạo", grp.slice(0, 2), ["Kiểm tra Công nghệT4, 23/12/2026 Công nghệ chỉ có ở Làm đề như thi.", "Kiểm tra Tin họcT5, 24/12/2026 · 1 chủ đề Tin học1 chủ đềBài trình chiếu6 câu›" + TIN29]);
+    t.is("tab Bài ôn, hai kì tự tạo", grp.slice(0, 2), ["Kiểm tra Công nghệT4, 23/12/2026 Công nghệ chỉ có ở Làm đề như thi.", "Kiểm tra Tin họcT5, 24/12/2026 · 1 chủ đề Tin học1 chủ đềBài trình chiếu 6 câu ›" + TIN29]);
     t.is("tab Bài ôn, bên chủ đề không có nút vàng", [await t.txt("#pModeTxt"), await t.all("#allPractice .btn.main")], ["Mỗi chủ đề 5–10 câu, xem đáp án sau mỗi câu.", []]); await t.check("tab Bài ôn, kì Công nghệ");
     await t.open("#/practice?cach=thi", "#allPractice"); t.is("nút vàng ở bên đề", await p.$$eval("#allPractice .btn.main", (bs) => bs.map((x) => x.getAttribute("href"))), ["#/quiz/congnghe4-ck1-de1?cach=thi"]);
     // các lí do khác: ghi thẳng một kì vào kho (chỉ kì đó) và kết quả của Bo
@@ -10139,11 +10139,12 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     return { sai: sai.slice(0, 5), n: want.size };
   }, g);
   const soNhom32 = async (t, ten, g) => { const r = await motNhom32(t, g); ux32.n += r.n; t.is(`${ten}: mỗi mục ở đúng một nhóm`, r.sai, []); t.ok(`${ten}: có mục để so`, r.n > 20, r.n); };
-  /* Tên đọc của link khớp chữ đang hiện: aria-label (không có thì mọi chữ trong link, cả .sr) mở đầu bằng chữ người dùng thấy (bỏ dấu câu, bỏ phần
-     aria-hidden, .sr) */
-  const tenDoc32 = (t, sel) => t.p.evaluate((sel) => { const chu = (s) => s.replace(/[\u2060·,.:;()“”/–]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
-    const doc = (e, sr) => [...e.childNodes].map((n) => (n.nodeType === 3 ? n.data : n.nodeType !== 1 || n.getAttribute("aria-hidden") === "true" || (!sr && n.classList.contains("sr")) ? " " : doc(n, sr) + " ")).join("");
-    const l = [...document.querySelectorAll(sel)]; return { n: l.length, sai: l.map((a) => [chu(a.getAttribute("aria-label") || doc(a, true)), chu(doc(a, false))]).filter(([x, y]) => !y || !x.startsWith(y)).slice(0, 3) }; }, sel);
+  /* Tên đọc của link khớp chữ đang hiện (WCAG 2.5.3, như luật label-content-name-mismatch của axe-core): tên đọc là aria-label, không có thì mọi chữ
+     trong link trừ phần aria-hidden; phải mở đầu bằng mọi chữ người dùng thấy (cả chữ “Ôn” trên nút vàng; trừ chữ ẩn .sr). So sau khi bỏ dấu câu, ký
+     hiệu, emoji */
+  const tenDoc32 = (t, sel) => t.p.evaluate((sel) => { const chu = (s) => s.replace(/\p{Extended_Pictographic}|[\u2060\ufe0f·,.:;()“”/–›✓◐]/gu, " ").replace(/\s+/g, " ").trim().toLowerCase();
+    const doc = (e, bo) => [...e.childNodes].map((n) => (n.nodeType === 3 ? n.data : n.nodeType !== 1 || bo(n) ? " " : doc(n, bo) + " ")).join(""), l = [...document.querySelectorAll(sel)];
+    return { n: l.length, sai: l.map((a) => [chu(a.getAttribute("aria-label") || doc(a, (n) => n.getAttribute("aria-hidden") === "true")), chu(doc(a, (n) => n.classList.contains("sr")))]).filter(([ten, thay]) => !thay || !ten.startsWith(thay)).slice(0, 3) }; }, sel);
   const docDung32 = async (t, ten, sel) => { const r = await tenDoc32(t, sel); t.ok(`${ten}: tên đọc mở đầu bằng chữ đang hiện`, r.n > 0 && !r.sai.length, r); };
   // làm một câu của đề id như thi rồi “Để sau”: lượt dở
   const doDo32 = async (t, id) => { const { p } = t; await t.open("#/quiz/" + id, "#qExam"); await p.click("#qExam"); await p.waitForSelector(".qcard"); const q = await currentOn(p, await p.evaluate((id) => Store.bank(id).questions, id)); await answerOn(p, q, true); await p.click(".brand"); await p.waitForSelector("#leaveLater"); await p.click("#leaveLater"); await p.waitForSelector("#todayResume"); };

@@ -1198,13 +1198,13 @@
      số thật: "5 câu"); có lượt dở (lv: { k, n } của todayPick, Phiên UX16): "Đang làm dở 3/10 câu"; bên phải (ô 44px): ✓ khi đã ôn, "›" khi
      chưa; chủ đề gợi ý (pickRef, UX23b) là nút vàng nhỏ "Ôn". Học sinh: tới href?cach=on-luyen (vào thẳng câu 1, renderTopic; có lượt dở thì
      ra màn mở đề có #qResume); bố mẹ: tới href (màn mở đề, xem thử). aria-label mở đầu bằng đúng chữ đang hiện (WCAG 2.5.3, Phiên UX32: người
-     điều khiển bằng giọng nói đọc chữ trên màn): "Làm tròn số, 10 câu · lần trước dừng ở câu 4, nên ôn trước". */
+     điều khiển bằng giọng nói đọc chữ trên màn), cả chữ "Ôn" trên nút vàng: "Làm tròn số, 10 câu · lần trước dừng ở câu 4, Ôn, nên ôn trước". */
   function trowHTML(y, st, canPlay, pickRef, lv) {
     const f = st.full, p = st.part, hint = !!pickRef && pickRef === y.ref;
     const line = lv ? `Đang làm dở ${lv.k}/${lv.n} câu` : f ? `Đã ôn · đúng ${nf(f.r)}/${nf(f.t)}` : p ? `${y.n} câu · lần trước dừng ở câu ${p.t}` : `${y.n} câu`;
-    const aria = `${y.t}, ${line}${hint ? ", nên ôn trước" : ""}`;
+    const aria = `${y.t}, ${line}${hint ? ", Ôn, nên ôn trước" : ""}`;
     const end = hint ? `<span class="btn main sm" aria-hidden="true">Ôn</span>` : f ? `<span class="done-ic" aria-hidden="true">✓</span>` : `<span class="chev" aria-hidden="true">›</span>`;
-    return `<a class="item trow" href="${esc(y.href + (canPlay ? "?cach=on-luyen" : ""))}" aria-label="${esc(aria)}"><span class="grow"><b>${esc(y.t)}</b> <span class="small muted">${nb(esc(line))}</span></span><span class="t-end">${end}</span></a>`;
+    return `<a class="item trow" href="${esc(y.href + (canPlay ? "?cach=on-luyen" : ""))}" aria-label="${esc(aria)}"><span class="grow"><b>${esc(y.t)}</b> <span class="small muted">${nb(esc(line))}</span></span> <span class="t-end">${end}</span></a>`;
   }
   /* Dòng nhỏ cuối môn cho các chủ đề ít câu (few của topicRows; Phiên UX29, X85, khung H1b): "3 chủ đề ít câu, ôn trong đề: Ô nhiễm không
      khí; Động vật cần gì để sống; Chăm sóc cây trồng, vật nuôi." (p.t-few, không bấm được); quá 3 tên thì 3 tên đầu "và 3 chủ đề khác".
