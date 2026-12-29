@@ -50,7 +50,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16p
   padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
 .app{max-width:720px;margin:0 auto}
 h1,h2,h3{line-height:1.35;margin:0;text-wrap:balance} /* 1.35: tiêu đề hai dòng, chữ hoa hai dấu (Ố, Ẫ) không chạm chân chữ g, y của dòng trên (cả bản in) */
-h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
+h1{font-size:1.75rem} h2,h1.as-h2{font-size:1.35rem} h3{font-size:1.1rem} /* .as-h2: tiêu đề trang cỡ h2 (tab Bài ôn, Kết quả; UX32) */
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
