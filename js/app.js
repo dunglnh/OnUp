@@ -1222,7 +1222,7 @@
   /* Hai bên của tab Bài ôn (renderPractice) và "Bài ôn của <tên>" (renderChildPractice): cach "chu-de" (topicGroups) hay "thi" (examGroups).
      Thứ tự nhóm: các kì thi chưa qua (evs, theo ngày), nhóm của kì đã qua, đề hay chủ đề không thuộc kì nào, cuối cùng là IOE. pk: bài chính
      của Hôm nay ({ ev, main, topic } của todayPick; chỉ khi học sinh xem): nút vàng duy nhất. Nhóm mở sẵn: còn kì sắp tới có bài ôn
-     (practiceEvent) thì nhóm đầu, là kì gần nhất (UX22, Phiên 9aa); hết kì thì nhóm có nút vàng, bên không có nút vàng thì nhóm đầu (Phiên UX32).
+     (practiceEvent; biến left) thì nhóm đầu, là kì gần nhất (UX22, Phiên 9aa); hết kì thì nhóm có nút vàng, bên không có nút vàng thì nhóm đầu (Phiên UX32).
      Nhóm tự chọn (optGrp; Phiên 9aa, L54): kì IOE (kind "ioe"), kì chỉ có bài ôn IOE, bài ôn IOE khi không còn kì nào có nó (opt, UX32);
      đứng sau mọi nhóm khác, theo ngày; luôn thu gọn, trừ khi là nhóm duy nhất (mở bằng ?ki=<mã kì> thì practiceView mở); dòng ngày bắt đầu
      bằng nhãn "Tự chọn" (OPT_TAG). */
@@ -1234,14 +1234,14 @@
   /* ---------------- nhóm của kì đã qua (Phiên UX32, X113) ----------------
      Trước đó mọi đề, chủ đề của kì đã qua dồn vào "Đề khác", "Chủ đề khác". Mỗi đề, mỗi chủ đề của khối vẫn ở đúng một nhóm (không kể một chủ
      đề có ở hai kì chưa qua): có ở kì chưa qua thì ở nhóm của kì đó.
-     - Bên đề (examGroups): mỗi kì định kì, kì thi lớn đã qua của lịch mặc định (SEED_EV) là một nhóm như kì chưa qua, dòng ngày "Đã thi 28/12 –
+     - Bên đề (examGroups): mỗi kì định kì, kì thi lớn đã qua của lịch mặc định (seedEv) là một nhóm như kì chưa qua, dòng ngày "Đã thi 28/12 –
        8/1/2027 · 15 đề". Kì bố mẹ tự thêm đã qua không có nhóm: đề chỉ gắn kì đó ở "Đề khác", cùng đề không gắn kì nào.
      - Bên chủ đề (topicGroups, restGroups): theo mã kì trong danh mục chủ đề (KI; hkOf): "Học kì I", "Học kì II", "Đề thi thử", "Chủ đề khác"
        (HK; mã nhóm ở data-grp).
      kiAt(ks): vị trí của kì đầu tiên trong các mã kì ks, theo thứ tự trong năm (không có mã nào: KI.length); evKis: mã kì của các đề gắn với kì. */
   const KI = ["gk1", "ck1", "gk2", "ck2", "vao10", "tn"], HK = [["hk1", "Học kì I"], ["hk2", "Học kì II"], ["thi-thu", "Đề thi thử"], ["", "Chủ đề khác"]];
   const kiAt = (ks) => { const i = KI.findIndex((k) => ks.includes(k)); return i < 0 ? KI.length : i; }, hkOf = (ks) => Math.floor(kiAt(ks) / 2);
-  const SEED_EVS = window.ONTAP_SEED_EVENTS || [], SEED_EV = new Set(SEED_EVS.map((e) => e.id)), evKis = (e) => (e.banks || []).map(kiOf).filter(Boolean);
+  const SEED_EVS = window.ONTAP_SEED_EVENTS || [], seedEv = (e) => SEED_EVS.some((x) => x.id === e.id), evKis = (e) => (e.banks || []).map(kiOf).filter(Boolean);
   const pastEvs = (grade) => Store.events(grade).filter((e) => (e.kind === "dinh-ki" || e.kind === "thi-khac") && isPast(e));
   /* "Môn khác" (Phiên UX20, X59): cuối mỗi nhóm kì của tab Bài ôn, cả hai bên, các môn con không học (other của examItems): details.tsub.more,
      summary "Môn khác · 3 môn" và dòng nhỏ tên các môn; thu gọn sẵn, mở sẵn khi có bài chính, chủ đề gợi ý của Hôm nay. subs: tên môn. */
@@ -1306,7 +1306,7 @@
     const grade = s.grade, dn = doneMap(res), left = !!practiceEvent(s), live = pk && pk.live, idsOf = (g) => g.bks.concat(g.other).map((b) => b.id);
     const m = pk && pk.main, isBank = m && (m.kind === "bank" || m.kind === "mock" || (m.kind === "resume" && !m.ref)), ev = m && m.kind === "resume" ? m.ev : pk && pk.ev;
     const groups = evs.filter((g) => idsOf(g).length), seen = new Set(groups.flatMap(idsOf)), fresh = (l) => l.filter((b) => !seen.has(b.id));
-    const past = pastEvs(grade).filter((e) => SEED_EV.has(e.id)).map((e) => {
+    const past = pastEvs(grade).filter(seedEv).map((e) => {
       const it = examItems(e, grade, null, s), g = { e, past: true, mods: [], ioe: [], bks: fresh(it.bks), other: fresh(it.other) };
       idsOf(g).forEach((id) => seen.add(id));
       return g;

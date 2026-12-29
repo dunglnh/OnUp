@@ -800,7 +800,7 @@ async function run(browser, scheme) {
   be.T.results = be.T.results.filter((r) => r.id !== l47.id);
   await p2.reload(); await p2.waitForSelector("#rpTips");
   await p2.click("#rpPractice"); await p2.waitForSelector("#allPractice");
-  c.ux2.practice = (await text(p2, "#view h2")) + " | " + (await text(p2, "#view .linkbtn[data-go]")) + " | " + (await p2.$$eval("#allPractice a.btn", (a) => a.length));
+  c.ux2.practice = (await text(p2, "#view h1")) + " | " + (await text(p2, "#view .linkbtn[data-go]")) + " | " + (await p2.$$eval("#allPractice a.btn", (a) => a.length));
   await p2.click("#view .linkbtn[data-go]"); await p2.waitForSelector(".report");
   await p2.click("#rpCal"); await p2.waitForSelector("#parentCal");
   c.ux2.calFromReport = await p2.evaluate(() => location.hash + " " + document.querySelector('.tabs [data-g][aria-pressed="true"]').textContent.replace(/\s+/g, " "));
