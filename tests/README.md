@@ -1193,7 +1193,7 @@ Kiểm thử Phiên UX32 (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UX32”; `do
 - **`hetKi32`, sáng và tối, 20/6/2027**, Khoa, An (lớp 9), Linh (lớp 12), Linh đã chọn môn:
   - Hôm nay “Đã hết các kì thi năm nay. Ôn lại 10 câu để khỏi quên.”.
   - Bên chủ đề: “Học kì I”, “Học kì II”, “Đề thi thử” (lớp 9, 12), dòng nhỏ “N chủ đề”; đúng một nút vàng, đang hiện, mép dưới ở trên thanh tab của màn đầu; chỉ nhóm có nút vàng mở. Bên đề: các kì theo thứ tự trong năm, nhóm đầu mở, không quá 3,5 màn.
-  - Linh đã chọn môn: nhóm nào cũng có “Môn khác”; kì thi tốt nghiệp “Môn khác · 7 môn”, kì khác “· 3 môn”; số ở đầu nhóm chỉ đếm môn của Linh.
+  - Linh đã chọn môn (học Vật lí, Hóa học, Sinh học, Tin học; thi Vật lí, Hóa học): nhóm nào cũng có “Môn khác”; bên đề, kì thi tốt nghiệp “Môn khác · 7 môn”, kì khác “· 3 môn”; bên chủ đề, ngoài “Môn khác” chỉ có môn Linh học, ở “Đề thi thử” chỉ có môn Linh thi; số ở đầu nhóm chỉ đếm môn của Linh.
   - Bin: bộ ôn giữa kì I ở “Học kì I”, bộ ôn IOE ở nhóm “IOE” cuối (“Tự chọn 1 bộ ôn”). Lượt dở của đề giữa kì II: nhóm đó mở sẵn, có nút vàng. Khoa đã ôn hết, một chủ đề của học kì II đúng 6/10: “… Lần trước bạn đúng 6/10, ôn lại để chắc hơn.”, “Học kì II” mở. Còn một kì thi chưa gắn bài: không nói đã hết kì thi.
 - **`h1`, tên đọc:** tab Bài ôn, tab Kết quả (có bài, chưa có bài), “Bài ôn của Bin” có đúng một `h1`; tên đọc của mọi dòng chủ đề, thẻ con mở đầu bằng mọi chữ đang hiện, cả chữ “Ôn” trên nút vàng (`tenDoc32`, như luật `label-content-name-mismatch` của axe-core; so sau khi bỏ dấu câu, ký hiệu, emoji).
 
