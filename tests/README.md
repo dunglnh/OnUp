@@ -646,7 +646,7 @@ Bước này kiểm tra không số nào nằm trên hai dòng: `docs/TINH-NANG.
 
 ### 4.23 `number inputs on phones: fraction button, negative and decimal fill answers (L29–L31)`
 
-Bước L29–L31 (Phiên 9h, ô nhập số trên điện thoại): đề thử thêm vào danh mục lúc chạy (như pool giả ở bước K3), Na làm ôn luyện ở 360px sáng/tối: câu trả lời bằng số có nút “/” ngay sau nút ±, đáp án “2/3” gõ 2, bấm “/”, gõ 3 là đúng, gõ “0,67” thì sai và phần đáp án hiện “2/3”, “-3/4” gõ bằng nút ± và “/”; câu điền đáp án “-7” không có `inputmode="decimal"` mà có dòng nhắc số âm, “1.25” đúng với đáp án “1,25”, “2.5” sai với “25”; `Quiz.TXT.en` đủ khóa như cột `vi`; ảnh ở `tests/screenshots/l29-l31/` (bản ghép `<tên>.jpg`: `so-phan-so`, `so-phan-so-sai`, `dien-so-am`; chép sang `docs/hinh-9h/`).
+Bước L29–L31 (Phiên 9h, ô nhập số trên điện thoại): đề thử thêm vào danh mục lúc chạy (như pool giả ở bước K3), Na làm ôn luyện ở 360px sáng/tối: câu trả lời bằng số có nút “/” ngay sau nút ±, đáp án “2/3” gõ 2, bấm “/”, gõ 3 là đúng, gõ “0,67” thì sai và phần đáp án hiện “2/3”, “-3/4” gõ bằng nút ± và “/”, phần đáp án in “−3/4” (dấu trừ như đề bài: L80, Phiên UX31); câu điền đáp án “-7” không có `inputmode="decimal"` mà có dòng nhắc số âm, “1.25” đúng với đáp án “1,25”, “2.5” sai với “25”; `Quiz.TXT.en` đủ khóa như cột `vi`; ảnh ở `tests/screenshots/l29-l31/` (bản ghép `<tên>.jpg`: `so-phan-so`, `so-phan-so-sai`, `dien-so-am`; chép sang `docs/hinh-9h/`).
 
 ### 4.24 `scored exams: points per question and part (K5)`
 
@@ -1207,7 +1207,7 @@ Các bước cũ đã sửa theo UX32: L18 (bố mẹ xóa hai kì để còn đ
 
 ### 4.70 `Department tests count, scope list, wider blanks, marking back (UX31)`
 
-Bước của `tests/e2e.js` chạy sau bước UX32 (mục 4.69), trước bước `offline (L13)`; chạy riêng khoảng __GIAY__ (`BUOC="UX31"`).
+Bước của `tests/e2e.js` chạy sau bước UX32 (mục 4.69), trước bước `offline (L13)`; chạy riêng khoảng 45 giây (`BUOC="UX31"`).
 
 Kiểm thử Phiên UX31 (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UX31”; X108–X112, X116, L79, L80): 360 × 740, bản lưu trên máy, lịch mặc định, sáng và tối, tám lượt độc lập (`kit` của bước UX29). Chữ, số mong đợi tính từ dữ liệu đề, lịch thi, nên thêm đề không phải sửa bước này.
 
@@ -1216,7 +1216,7 @@ Kiểm thử Phiên UX31 (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên UX31”; X10
   - An làm đề Toán theo đề của Sở ra giấy, tự chấm 9,5/10: “Làm thêm: Ngữ văn · Đề trộn (gần thi).”, “Môn chưa làm: …” không còn Toán, tin nhắn có “• Đề theo đề của Sở: Toán 9,5/10 (tự chấm).” ngay sau dòng kì thi.
   - Đủ tám môn mà đề đó có điểm thấp nhất: “… Làm thêm một đề Toán, lần gần nhất 5/10 (tự chấm).”, Hôm nay cũng là Toán. Lượt dừng giữa chừng không tính. Hai môn: môn vừa làm trước. Tuần trước (`?tuan=1`) chỉ ghi đề của tuần đó. Đề lớp 5 có cả câu app chấm: chưa tự chấm thì ghi phần app chấm, đã tự chấm thì ghi điểm cả đề.
   - 3/2/2027, còn xa thi (L65): “Tuần sau bắt đầu lại nhẹ nhàng: …” (Tú có kết quả từ trước), “Tuần sau bắt đầu nhẹ nhàng: …” (An chưa có), vẫn có “Chủ đề nên ôn tiếp: …”.
-  - Lượt sáng: mọi khối có đề theo đề của Sở, cuối kì I và cuối năm, ba chủ đề hay sai tên dài nhất, thêm một đề thi thử: tin nhắn không quá 600 kí tự, vẫn có dòng đề của Sở và ít nhất một gợi ý.
+  - Lượt sáng: mọi khối có đề theo đề của Sở, cuối kì I và cuối năm, ba chủ đề hay sai tên dài nhất, thêm một đề thi thử: tin nhắn không quá 600 kí tự, có ít nhất một gợi ý; dòng đề của Sở chỉ vắng khi ghi một môn cũng quá 600 (lớp 12 với ba chủ đề dài nhất).
 - **`phamVi31`, 10/12/2026** (X109): Khoa (lớp 10, chọn Vật lí, Hóa học, Sinh học, Tin học) thấy tám dòng, mỗi dòng có bài và “Trọng tâm …” chữ mờ, không có môn không học, không có dòng “Môn: …”; file `.ics` cũng chỉ có tám môn; mẹ mở từ báo cáo của Khoa thấy như vậy. Na (lớp 6): tám môn.
   - Mọi kì của lịch mặc định, xem ở “Mọi khối”: kì ghi từ hai môn thì danh sách đủ môn thi của kì, không mất chữ nào của phạm vi; kì khác hiện như cũ.
   - Phạm vi bố mẹ tự gõ: không có môn, một môn, viết hoa thường lẫn lộn, hai môn chung một dấu hai chấm, thiếu một môn.

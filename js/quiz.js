@@ -1066,8 +1066,9 @@
           // không có dấu trừ, nên dùng bàn phím thường và nhắc cách gõ dưới câu, như bài ôn dạng trang.
           const neg = (q.ans || []).some(isNeg), numeric = (q.ans || []).length && q.ans.every(isNum) && !neg;
           // Ô rộng theo chữ con đã gõ (Phiên UX31, X110; css/app.css .blank, growBlank): câu trả lời dài hơn một hàng (viết lại câu tiếng Anh, tới 36
-          // kí tự) thì xuống dòng trong ô nên thấy đủ để soát lại; textarea một hàng, Enter vẫn là nút chính.
-          return `<div class="${qcls}">${parts[0]}<textarea class="blank" id="qzFill" rows="1" autocomplete="off" spellcheck="false" aria-label="${L.fillAria}"${numeric ? ' inputmode="decimal"' : ""}></textarea>${parts.slice(1).join("___")}</div>${fig(q.svg)}${neg ? `<p class="small muted">${L.negHint}</p>` : ""}`;
+          // kí tự) thì xuống dòng trong ô nên thấy đủ để soát lại; textarea một hàng, Enter vẫn là nút chính (enterkeyhint: bàn phím điện thoại hiện phím "Đi"
+          // như ô một dòng, không phải phím xuống dòng).
+          return `<div class="${qcls}">${parts[0]}<textarea class="blank" id="qzFill" rows="1" enterkeyhint="go" autocomplete="off" spellcheck="false" aria-label="${L.fillAria}"${numeric ? ' inputmode="decimal"' : ""}></textarea>${parts.slice(1).join("___")}</div>${fig(q.svg)}${neg ? `<p class="small muted">${L.negHint}</p>` : ""}`;
         }
         case "num":
           // bàn phím số thập phân của iPhone không có "-" và "/": nút ± và nút "/" (L29) cạnh ô; nút "/" có ở mọi câu, để không lộ đáp án là phân số

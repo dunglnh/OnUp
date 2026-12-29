@@ -3895,7 +3895,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      ở 360px sáng và tối. Lượt 1: câu "2/3" gõ 2, bấm "/", gõ 3 (dấu chỉ bằng nút; bấm "/" lần nữa không thêm), Kiểm tra: đúng; câu
      "-3/4" bấm ±, gõ 3, bấm "/", gõ 4: đúng; câu điền "-7" gõ "-7": đúng; câu điền "1,25" gõ "1.25": đúng; câu điền "25" gõ "2.5":
      sai; kết quả lưu 4/5. Lượt 2 ("Làm lại cả đề"): câu "2/3" gõ "0,67": sai, phần đáp án hiện "2/3"; còn lại bỏ qua; màn kết quả
-     ghi đáp án "2/3", "-3/4". Mỗi màn hình kiểm tra 360px (audit). Quiz.TXT.en có đủ các khóa như cột vi, chữ mới không có chữ cái
+     ghi đáp án "2/3", "−3/4" (dấu trừ như đề bài: L80, Phiên UX31). Mỗi màn hình kiểm tra 360px (audit). Quiz.TXT.en có đủ các khóa như cột vi, chữ mới không có chữ cái
      tiếng Việt. Ảnh sáng/tối ở tests/screenshots/l29-l31/ (bản ghép <tên>.jpg): so-phan-so, so-phan-so-sai, dien-so-am. */
   const OUTL29 = OUT + "l29-l31/"; fs.mkdirSync(OUTL29, { recursive: true });
   const L29_BANK = { id: "thu-o-so", title: "Toán 6 · Thử ô nhập số", grade: 6, subject: "Toán", minutes: 10, n: 5, file: "6-toan.js", note: "",
@@ -3991,7 +3991,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && l29.runs.every((r) => r.row && r.row2 && r.slash && r.once && r.neg && r.ok["2/3"] && r.ok["-3/4"] && r.ok["-7"] && r.ok["1,25"] && r.ok["25"] === false
       && r.fill["-7"].mode === null && r.fill["-7"].hint === "Số âm: gõ dấu trừ phía trước, ví dụ -12."
       && r.fill["1,25"].mode === "decimal" && !r.fill["1,25"].hint && r.fill["25"].mode === "decimal" && !r.fill["25"].hint
-      && r.saved && r.wrong === "Chưa đúng. Đáp án: 2/3" && r.review.includes("Đáp án: 2/3") && r.review.includes("Đáp án: -3/4"))
+      && r.saved && r.wrong === "Chưa đúng. Đáp án: 2/3" && r.review.includes("Đáp án: 2/3") && r.review.includes("Đáp án: −3/4"))
     && L29_SHOTS.every((n) => l29.shots.includes(n + "-light") && l29.shots.includes(n + "-dark"));
 
   step("scored exams: points per question and part (K5)");
@@ -10348,14 +10348,16 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await t.to("2027-02-03T19:00:00"); await t.put([Object.assign({ mode: "exam", r: 6.5, t: 10, at: "2026-12-27T19:00:00" }, NAM)]);
     for (const [ten, id, lai] of [["Tú", Tú, "lại "], ["An", An, ""]]) { r = await bao(id); n31(t, `còn xa thi, ${ten}`, [r.tips[0], r.tips.length, /^Chủ đề nên ôn tiếp: /.test(r.tips[2])], [`${ten} chưa làm bài nào trong 7 ngày qua. Tuần sau bắt đầu ${lai}nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.`, 3, true]); }
     if (!t.light) return;
-    // tin nhắn không quá 600 kí tự: ba chủ đề hay sai tên dài nhất của khối, đủ đề của Sở, thêm một đề thi thử
-    const SO = kho31.filter((b) => Quiz68.deptOf(b)), KHOI = [...new Set(SO.map((b) => b.grade))], lop = await t.kids(KHOI.map((g) => ["Nguyễn Ngọc Minh Anh " + g, g]), () => []);
+    // tin nhắn không quá 600 kí tự: ba chủ đề hay sai tên dài nhất của khối, đủ đề của Sở, thêm một đề thi thử; dòng đề của Sở chỉ vắng khi một môn cũng không vừa
+    let dong31 = 0; const SO = kho31.filter((b) => Quiz68.deptOf(b)), KHOI = [...new Set(SO.map((b) => b.grade))], lop = await t.kids(KHOI.map((g) => ["Nguyễn Ngọc Minh Anh " + g, g]), () => []);
     for (const g of KHOI) for (const d of ["2026-12-28", "2027-05-01"]) {
       const id = lop["Nguyễn Ngọc Minh Anh " + g], ki = d < "2027" ? "Cuối kì I" : "Cuối năm", DAI = Object.entries(await p.evaluate(() => window.ONTAP_SEED_TOPICS)).filter(([f]) => f.startsWith(g + "-")).flatMap(([, l]) => l.map((x) => x[0])).sort((a, b) => b.length - a.length).slice(0, 3);
       const so = SO.filter((b) => b.grade === g && b.title.includes(ki)), thu = kho31.find((b) => b.grade === g && b.pts && !Quiz68.deptOf(b)), kq5 = (b, o) => Object.assign({ userId: id, refId: b.id, subject: b.subject, label: b.title, s: 1000, at: d + "T08:00:00" }, o);
       await t.to(d + "T19:00:00"); await t.put([kq5({ id: "x", subject: "Toán", title: "Đề cô cho" }, { mode: "practice", r: 20, t: 26, wrongTopics: DAI.concat(DAI) }), ...so.map((b) => kq5(b, b.questions.some((q) => q.type !== "essay") ? { mode: "exam", r: 2.25, t: 10 } : { mode: "self", r: 29, t: 40 })), ...(thu ? [kq5(thu, { mode: "exam", r: 2.25, t: 10 })] : [])]);
-      r = await bao(id); const tin = r.m.join("\n"); ux31.n++; t.ok(`tin nhắn lớp ${g}, ${ki}`, tin.length <= 600 && r.goi.length >= 1 && r.so.length === 1 && r.so[0].split("; ").length <= 3 && DAI.every((x) => tin.includes(x)), [tin.length, tin]);
+      r = await bao(id); const tin = r.m.join("\n"), mot = Math.max(...so.map((b) => `\n• Đề theo đề của Sở: ${b.subject} ${b.questions.every((q) => q.type !== "essay") ? "2,25/10" : b.auto ? `2,25/${so31pt(b.auto)} điểm phần app chấm` : "7,25/10 (tự chấm)"}.`.length)); ux31.n++; // mot: dòng dài nhất khi chỉ còn một môn
+      t.ok(`tin nhắn lớp ${g}, ${ki}`, tin.length <= 600 && r.goi.length >= 1 && (r.so.length === 1 ? r.so[0].split("; ").length <= 3 : tin.length + mot > 600) && DAI.every((x) => tin.includes(x)), [tin.length, mot, tin]); dong31 += r.so.length;
     }
+    t.ok("tin nhắn có dòng đề của Sở", dong31 >= KHOI.length, dong31);
   };
 
   // danh sách phạm vi đang hiện: [tên môn, dòng thường, dòng mờ, dòng nhỏ]; dòng "Môn: …", "Phạm vi: …" kiểu cũ; câu đứng trước
@@ -10412,7 +10414,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     for (let i = 0; i < 4; i++) {
       await p.waitForFunction(() => document.activeElement && document.activeElement.id === "qzFill"); let r = await do31(); rong.push(r.w); cao.push(r.h); t.ok(`câu ${i + 1}, ô trống`, r.trong && r.v === "" && r.h < 40, r);
       if (await p.$eval("#qzFill", (e) => e.getAttribute("inputmode")) === "decimal") { await p.fill("#qzFill", "42"); r = await do31(); t.is("câu số, gõ hai chữ số: ô không đổi", r.w, rong[0]); }
-      else { await p.fill("#qzFill", GO); r = await do31(); ux31.n++; t.ok(`câu ${i + 1}, gõ 36 kí tự thấy đủ`, r.du && r.trong && !r.tran && r.w > rong[0] && r.h > 50, r); await t.check(`câu ${i + 1}, 36 kí tự`); if (!i && !gia) await t.snap("o-dien");
+      else { await p.fill("#qzFill", GO); r = await do31(); ux31.n++; t.ok(`câu ${i + 1}, gõ 36 kí tự thấy đủ`, r.du && r.trong && !r.tran && r.w > rong[0] && r.h > 50, r); await t.check(`câu ${i + 1}, 36 kí tự`); if (vt < 0 && !gia) await t.snap("o-dien");
         await p.fill("#qzFill", LIEN); r = await do31(); t.ok(`câu ${i + 1}, 60 kí tự liền`, r.du && r.trong && !r.tran, r); await p.fill("#qzFill", "ab"); r = await do31(); t.is(`câu ${i + 1}, xóa bớt thì ô về cỡ cũ`, [r.w, r.h], [rong[0], cao[i]]); 
         if (vt < 0) { vt = i; await p.fill("#qzFill", "more carefully\nthan  any"); t.is("dán chữ có xuống dòng", (await do31()).v, "more carefully than  any"); }
         await p.fill("#qzFill", GO); }
@@ -10421,7 +10423,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     n31(t, "ô trống rộng như nhau ở mọi câu", [...new Set(rong)], [147.2]);
     await p.waitForSelector("#qzRecap"); await p.click(`#qzRecap .qz-cell[data-i="${vt}"]`); await p.waitForSelector("#qzFill"); await p.waitForTimeout(120); const lai = await do31(); t.ok("mở lại câu đã trả lời", lai.v === GO && lai.du && lai.h > 50, lai);
     // ôn luyện: Enter là Kiểm tra, ô khóa lại, chữ vẫn thấy đủ
-    await p.evaluate(() => localStorage.removeItem("ontap_resume_v1")); await t.open("#/quiz/ux31-dien?cach=on-luyen", "#qzFill"); while ((await p.$eval("#qzFill", (e) => e.getAttribute("inputmode"))) === "decimal") { await p.click("#qzSkip"); await p.waitForTimeout(80); } await p.fill("#qzFill", GO); await p.keyboard.press("Enter"); await p.waitForSelector("#qzFb .fb"); const sau = await do31(); t.ok("sau Kiểm tra", sau.v === GO && sau.du && await p.$eval("#qzFill", (e) => e.readOnly), sau); await t.check("sau Kiểm tra");
+    await t.open("#/home", "#today"); await p.evaluate(() => localStorage.removeItem("ontap_resume_v1")); await t.open("#/quiz/ux31-dien?cach=on-luyen", ".qcard"); while ((await p.$eval("#qzFill", (e) => e.getAttribute("inputmode"))) === "decimal") { await p.click("#qzSkip"); await p.waitForTimeout(80); } await p.fill("#qzFill", GO); await p.keyboard.press("Enter"); await p.waitForSelector("#qzFb .fb"); const sau = await do31(); t.ok("sau Kiểm tra", sau.v === GO && sau.du && await p.$eval("#qzFill", (e) => e.readOnly), sau); await t.check("sau Kiểm tra");
   };
 
   /* Trang cả đề mong đợi, tính từ dữ liệu: các thẻ [tên phần, điểm hay "(tiếp)", tên văn bản, số thêm trước từng câu]. Câu đã tự có số thì không thêm; bài chỉ có một
