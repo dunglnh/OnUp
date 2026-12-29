@@ -88,14 +88,28 @@
        bài ôn bố mẹ đã sửa giữ nguyên; khối bố mẹ đã bỏ (đã xét) không thêm lại.
      - Kì thi đã xét mà không còn trên máy (bố mẹ đã xóa): không chép lại, kể cả khi có khối mới.
      - Ngày của mốc năm học đổi trong lịch mặc định (SEED_DATE_FIXES): máy còn đúng ngày cũ của lịch mặc định thì đổi theo; ngày bố mẹ đã sửa giữ nguyên.
+     - Chữ "Phạm vi" (scope) đổi trong lịch mặc định (SEED_SCOPES_OLD; L79, Phiên UX31): máy còn nguyên một bản cũ thì đổi sang bản nay; bố mẹ đã
+       sửa một chữ cũng giữ. Bảng ghi mã băm (scopeKey) của mọi bản cũ, không ghi cả chữ (13 500 chữ cái); đổi scope của một kì trong lịch mặc
+       định thì thêm mã của bản vừa bỏ vào đây: node tests/pham-vi-cu.js in dòng cần thêm.
      Kì thi của khối chưa bật (data/grades.js) vẫn được chép (app không hiện), nên con thêm sau thuộc khối đó có đủ kì thi.
      Dữ liệu cũ chưa có seedEventsSeen (hoặc rỗng) coi như đã xét 16 kì thi của lịch khối 4, 6 ban đầu (SEED_EVENTS_V1).
      mergeSeedEvents là hàm thuần dùng chung với SupabaseStore (Store._mergeSeedEvents): nhận events, seen của kho, trả về
-     { events, seen, added, changed }: added = kì thi chép mới, changed = kì thi được thêm khối hoặc đổi ngày (cùng đối tượng trong events);
+     { events, seen, added, changed }: added = kì thi chép mới, changed = kì thi được thêm khối, đổi ngày hoặc đổi phạm vi (cùng đối tượng trong events);
      seen là danh sách đã xét mới (có thể dài ra dù added, changed rỗng). */
   const SEED_EVENTS_V1 = { "khai-giang": [4, 6], "gk1-l4": [4], "gk1-l6": [6], "ioe-truong": [4, 6], "ck1-l6": [6], "ck1-l4": [4], "ioe-xa": [4, 6],
     "het-hk1": [4, 6], "tet-2027": [4, 6], "ioe-tinh": [4, 6], "gk2-l4": [4], "gk2-l6": [6], "ioe-qg": [4, 6], "ck2-l6": [6], "ck2-l4": [4], "het-nam": [4, 6] };
   const SEED_DATE_FIXES = [{ id: "het-hk1", from: "2027-01-17", to: "2027-01-18" }]; // khung năm học: học kì I xong trước 18/1 (lịch cũ ghi 17/1)
+  const scopeKey = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }; // FNV-1a
+  const SEED_SCOPES_OLD = {
+    "gk1-l5": "118caff", "gk1-l6": "19s0o3h 1hvr5bx xlmtt2 m7dxc6", "gk1-l7": "l8ryzy", "gk1-l8": "l8ryzy adls01 1vy9i4u 1f58f6s", "gk1-l9": "l8ryzy",
+    "gk1-l10": "l8ryzy 1wn722z", "gk1-l11": "l8ryzy nt4tu6 1tivgql qinnw3", "gk1-l12": "l8ryzy 1ehdkud", "ioe-truong": "d5l7c3",
+    "ck1-l9": "1wa0gzo p8kjj2", "ck1-l12": "1wa0gzo 1r6u3y2", "ck1-l6": "1wa0gzo lur25w", "ck1-l7": "1wa0gzo", "ck1-l8": "1wa0gzo",
+    "ck1-l10": "1wa0gzo", "ck1-l11": "1wa0gzo 1s1lc3u nahii4", "ck1-l4": "1wa0gzo 142powv 14sht14", "ck1-l5": "1wa0gzo pgs2fi", "ioe-tinh": "15ckz69",
+    "gk2-l9": "klwaff 1w1ldrj 1m4ez0d", "gk2-l12": "klwaff kqko9c 1kdj376 dg5u9a", "gk2-l4": "klwaff", "gk2-l5": "181anzo", "gk2-l6": "klwaff",
+    "gk2-l7": "klwaff 1iu3zt0 1ps7zqp", "gk2-l8": "klwaff hr1pxy", "gk2-l10": "klwaff lvdn8d", "gk2-l11": "klwaff", "ioe-qg": "x6xu38",
+    "ck2-l12": "1z02rme 1tcilkm", "ck2-l9": "1az7nu8", "ck2-l6": "c05yxv", "ck2-l7": "2kgbuu 1cv48l7 6r817f", "ck2-l8": "c0r3jh 11tfb7r jum2ta",
+    "ck2-l10": "qm2v8k", "ck2-l11": "101sibl 13hy5vl", "ck2-l4": "12na4j5 ag1wid", "ck2-l5": "bg9x1w gtfsh8"
+  };
   const seedEventKeys = () => (window.ONTAP_SEED_EVENTS || []).flatMap((e) => (e.grades || []).map((g) => e.id + ":" + g));
   const seenEventKeys = (seen) => (Array.isArray(seen) && seen.length ? seen : Object.entries(SEED_EVENTS_V1).flatMap(([id, gs]) => gs.map((g) => id + ":" + g)));
   function mergeSeedEvents(events, seen) {
@@ -110,9 +124,14 @@
         if (more.length) { ev.grades = (ev.grades || []).map(Number).concat(more); changed.push(ev); }
       } else if (add.length === gs.length) { const c = clone(se); out.push(c); added.push(c); } // chưa xét khối nào: kì thi mới
     });
+    const mark = (ev) => { if (!changed.includes(ev)) changed.push(ev); };
     SEED_DATE_FIXES.forEach((f) => {
       const ev = out.find((e) => e.id === f.id);
-      if (ev && ev.start === f.from && (ev.end || ev.start) === f.from) { ev.start = f.to; ev.end = f.to; if (!changed.includes(ev)) changed.push(ev); }
+      if (ev && ev.start === f.from && (ev.end || ev.start) === f.from) { ev.start = f.to; ev.end = f.to; mark(ev); }
+    });
+    (window.ONTAP_SEED_EVENTS || []).forEach((se) => {
+      const ev = out.find((e) => e.id === se.id), now = se.scope || "";
+      if (ev && ev.scope && ev.scope !== now && (SEED_SCOPES_OLD[se.id] || "").split(" ").includes(scopeKey(ev.scope))) { ev.scope = now; mark(ev); }
     });
     return { events: out, seen: Array.from(was).concat(fresh), added, changed };
   }
@@ -432,6 +451,7 @@
     _mem: null,
     _fillSeedFile: fillSeedFile, // chỉ cho tests/nap-de.js
     // hàm thuần gộp lịch mặc định, gắn đề có sẵn: SupabaseStore dùng chung (và kiểm thử)
-    _mergeSeedEvents: mergeSeedEvents, _linkSeedBanks: linkSeedBanks, _seedEventKeys: seedEventKeys, _subjList: subjList
+    _mergeSeedEvents: mergeSeedEvents, _linkSeedBanks: linkSeedBanks, _seedEventKeys: seedEventKeys, _subjList: subjList,
+    _scopeKey: scopeKey, _seedScopesOld: SEED_SCOPES_OLD // cho tests/pham-vi-cu.js
   };
 })();

@@ -22,8 +22,9 @@
      bề rộng) sau gạch nối đứng giữa hai số, nên "(Bài 1–37)" ở lời dặn của đề, dòng "Phạm vi:" không tách ra hai dòng (Phiên UX29).
      Tên riêng (mọi tiếng viết hoa) đứng ngay trước năm giữ liền với năm, cả cụm tối đa 16 kí tự: "Hà Nội 2026", "TP.HCM 2026" của đề theo
      đề của Sở (Phiên K6); dài hơn thì ngắt trước năm ("Ho Chi Minh City" / "2027 format"). "Theo đề" đứng trước tên nơi cũng giữ liền.
+     Mũi tên "→" liền với chữ trước nó, để link dài ("Ôn chủ đề: … →") xuống dòng không để mũi tên đứng một mình (Phiên UX31, X112).
      Kiểm thử đọc chữ thì đổi U+2011 về "-", bỏ U+2060. */
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Theo đề|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(?:\p{Lu}[\p{L}.]* )+(?=\d{4}(?!\d))/gu, (x) => (x.length > 17 ? x : x.trim().replace(/ /g, "\u00a0") + (x.length > 12 ? " " : "\u00a0"))).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
+  const nb = (s) => String(s).replace(/ (?=[·→])/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Theo đề|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(?:\p{Lu}[\p{L}.]* )+(?=\d{4}(?!\d))/gu, (x) => (x.length > 17 ? x : x.trim().replace(/ /g, "\u00a0") + (x.length > 12 ? " " : "\u00a0"))).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
   const view = $("#view"), who = $("#who"), foot = $(".foot");
   /* Màn chờ hải cẩu (chủ app yêu cầu 11/12/2026, PD; css/app.css .seal-load): hình lấy từ #bootLoad của index.html (một chỗ vẽ), trước
      khi app vẽ màn hình đầu. sealLoad(chữ, id, lớp) cho lúc tải dữ liệu (bản đám mây), tải đề (#qLoad), mở bài ôn (#playLoad, lớp over).
@@ -497,8 +498,9 @@
        chấm, t: thang của đề) cộng điểm tự chấm của cùng lượt (kết quả "self" cùng mã đề, lưu sau nó khi làm như thi, ngay trước nó khi ôn
        luyện: từ PAIR_MS trước trở đi): "10/10"; chưa tự chấm thì như thẻ "Lần trước": "2,5/3 điểm phần app chấm";
      - đề chỉ có tự luận (Toán 9 thi thử vào 10, làm ra giấy; chỉ có kết quả "self", r, t tính bằng phần tư điểm): "7,5/10 (tự chấm)".
-     Lượt nào lưu sau cùng (lượt có hai phần: lần lưu sau của hai kết quả) thì là gần nhất. lastScored: { at, id: mã đề, txt } của lần làm đó,
-     dùng cả cho điểm đề tính điểm hôm nay ở thẻ đã ôn (renderToday). */
+     Lượt nào lưu sau cùng (lượt có hai phần: lần lưu sau của hai kết quả) thì là gần nhất. lastScored: { at, id: mã đề, txt, p: tỉ lệ điểm 0–100 }
+     của lần làm đó, dùng cả cho điểm đề tính điểm hôm nay ở thẻ đã ôn (renderToday), đề theo đề của Sở khi gần thi (examRows) và ở tin nhắn tuần
+     (deptDone). */
   const PAIR_MS = 60 * 1000;
   const bigLast = (results, ids) => (lastScored(results, ids) || { txt: null }).txt;
   function lastScored(results, ids) {
@@ -506,8 +508,8 @@
     const mine = results.filter((r) => r.source === "bank" && ids.has(r.refId) && !isPart(r)).sort((a, b) => at(b) - at(a));
     const A = mine.find((r) => !isSelf(r)), S = mine.find((r) => isSelf(r) && !(scaleOf(r.refId) || [])[1]);
     const SA = A && autoRes(A) ? mine.find((r) => isSelf(r) && r.refId === A.refId && at(r) >= at(A) - PAIR_MS) : null;
-    const a = A ? { at: Math.max(at(A), SA ? at(SA) : 0), id: A.refId, txt: SA ? `${nf(A.r + SA.r / 4)}/${nf(A.t)}` : autoRes(A) ? `${nf(A.r)}/${nf(autoRes(A))} điểm phần app chấm` : `${nf(A.r)}/${nf(A.t)}` } : null;
-    const s = S ? { at: at(S), id: S.refId, txt: `${nf(S.r / 4)}/${nf(S.t / 4)} (tự chấm)` } : null;
+    const a = A ? { at: Math.max(at(A), SA ? at(SA) : 0), id: A.refId, p: SA ? ((A.r + SA.r / 4) / A.t) * 100 : pctR(A), txt: SA ? `${nf(A.r + SA.r / 4)}/${nf(A.t)}` : autoRes(A) ? `${nf(A.r)}/${nf(autoRes(A))} điểm phần app chấm` : `${nf(A.r)}/${nf(A.t)}` } : null;
+    const s = S ? { at: at(S), id: S.refId, p: pctR(S), txt: `${nf(S.r / 4)}/${nf(S.t / 4)} (tự chấm)` } : null;
     return a && (!s || a.at >= s.at) ? a : s;
   }
   const whenTxt = (e) => (status(e) === "now" ? "đang diễn ra" : "còn " + daysTo(e) + " ngày");
@@ -1518,22 +1520,25 @@
       tip: p ? `lần trước dừng ở câu ${p.t}` : !f ? "bạn chưa ôn" : low ? `lần trước đúng ${sc}` : "ôn lâu nhất rồi" };
   }
   /* Các môn của một kì có đề làm như thi (đề có số phút, không phải đề tính điểm: đề thi thử, đề theo đề của Sở), theo thứ tự môn của
-     examItems (ô "Môn thi" của kì, rồi lịch thi của khối): [{ subject, test, exam, due }]. test: đề trộn của môn, không có thì đề cố định
-     chưa làm đầu tiên (làm hết thì đề làm lâu nhất); exam: lượt làm như thi gần nhất của môn (mode "exam", một đề không tính điểm của môn đó
-     trong kì); due: chưa có lượt nào trong NEAR ngày. Kì chỉ có đề tính điểm: rỗng. Đề nên làm (examNext): môn due đầu tiên, môn nào cũng đã làm như thi thì môn có lượt gần nhất đúng thấp nhất. Dùng
-     chung cho bài chính của Hôm nay (nearPick) và gợi ý "Sắp thi: …" của báo cáo tuần (weekTips; Phiên UX30, X97). */
+     examItems (ô "Môn thi" của kì, rồi lịch thi của khối): [{ subject, test, last, due }]. test: đề trộn của môn, không có thì đề cố định
+     chưa làm đầu tiên (làm hết thì đề làm lâu nhất); last: { at, p, txt } của lượt gần nhất của môn trong kì (p: tỉ lệ đúng 0–100, txt: chữ sau
+     "lần gần nhất "), null khi chưa có: lượt làm như thi (mode "exam") một đề không tính điểm ("đúng 64%"), hoặc lượt làm đề theo đề của Sở của
+     môn đó, kể cả chỉ có điểm tự chấm, trừ lượt dừng giữa chừng (lastScored: "9,5/10 (tự chấm)"; Phiên UX31, X108); due: chưa có lượt nào trong
+     NEAR ngày. Kì chỉ có đề tính điểm: rỗng. Đề nên làm (examNext): môn due đầu tiên, môn nào cũng đã làm thì môn có lượt gần nhất đúng thấp
+     nhất. Dùng chung cho bài chính, dòng "Làm thêm" của Hôm nay (nearPick) và gợi ý "Sắp thi: …" của báo cáo tuần (weekTips; Phiên UX30, X97). */
   function examRows(it, results) {
-    const now = Date.now(), subs = new Map(), at = (r) => new Date(r.at).getTime();
-    it.bks.filter((b) => +b.minutes > 0 && !scoredBank(b)).forEach((b) => { const k = subjOf(b); subs.set(k, (subs.get(k) || []).concat(b)); });
+    const now = Date.now(), subs = new Map(), so = new Map(), at = (r) => new Date(r.at).getTime(), put = (m, b) => { const k = subjOf(b); m.set(k, (m.get(k) || []).concat(b)); };
+    it.bks.forEach((b) => { if (deptOf(b)) put(so, b); else if (+b.minutes > 0 && !scoredBank(b)) put(subs, b); });
     const latest = (f) => results.filter(f).sort((a, b) => at(b) - at(a))[0] || null;
     return [...subs].map(([subject, list]) => {
-      const ids = new Set(list.map((b) => b.id)), fixed = list.filter((b) => !b.pool), last = (b) => latest((r) => r.refId === b.id && !isPart(r));
-      const test = list.find((b) => b.pool) || fixed.find((b) => !last(b)) || fixed.slice().sort((a, b) => at(last(a)) - at(last(b)))[0];
-      const exam = latest((r) => r.mode === "exam" && ids.has(r.refId));
-      return { subject, test, exam, due: !exam || now - at(exam) > NEAR * DAY };
+      const ids = new Set(list.map((b) => b.id)), fixed = list.filter((b) => !b.pool), did = (b) => latest((r) => r.refId === b.id && !isPart(r));
+      const test = list.find((b) => b.pool) || fixed.find((b) => !did(b)) || fixed.slice().sort((a, b) => at(did(a)) - at(did(b)))[0];
+      const exam = latest((r) => r.mode === "exam" && ids.has(r.refId)), dept = lastScored(results, new Set((so.get(subject) || []).map((b) => b.id)));
+      const last = exam && (!dept || at(exam) >= dept.at) ? { at: at(exam), p: pctR(exam), txt: `đúng ${Math.round(pctR(exam))}%` } : dept;
+      return { subject, test, last, due: !last || now - last.at > NEAR * DAY };
     });
   }
-  const examNext = (rows) => rows.find((x) => x.due) || rows.slice().sort((a, b) => pctR(a.exam) - pctR(b.exam))[0] || null;
+  const examNext = (rows) => rows.find((x) => x.due) || rows.slice().sort((a, b) => a.last.p - b.last.p)[0] || null;
   /* Đề làm như thi khi gần thi (Phiên UX23b): đề của môn examNext; kì không có đề nào như vậy thì null (thẻ là chủ đề). Lí do: "Gần thi rồi:
      làm một đề như thi, 25 câu, 40 phút. Câu bạn chưa gặp được hỏi trước." (đề cố định bỏ câu cuối; kì đang diễn ra: "Làm một đề như thi, …"). */
   function nearPick(ev, it, results, evTxt) {
@@ -1748,9 +1753,9 @@
     if (m.kind === "topic") return group("Bắt đầu ôn", btn("todayTopic", done ? "ghost" : "main", on(m), P_BOOK, `Ôn ${m.n} câu`, "Xem đáp án sau mỗi câu")
       + `<a class="linkbtn" id="todayOther" href="#/practice?cach=chu-de">Chọn chủ đề khác →</a>`);
     if (m.near) return group("Bắt đầu ôn", btn("todayExam", done ? "ghost" : "main", href("thi"), P_CLOCK, exam, "Tính giờ, chấm điểm khi nộp bài")
-      + (!tp ? "" : done ? `<a class="linkbtn" id="todayTopic" href="${esc(on(tp))}">${nb(esc("Ôn chủ đề: " + tp.title))} →</a>` : btn("todayTopic", "ghost", on(tp), P_BOOK, "Ôn chủ đề", nb(esc(tp.title)))));
+      + (!tp ? "" : done ? `<a class="linkbtn" id="todayTopic" href="${esc(on(tp))}">${nb(esc("Ôn chủ đề: " + tp.title + " →"))}</a>` : btn("todayTopic", "ghost", on(tp), P_BOOK, "Ôn chủ đề", nb(esc(tp.title)))));
     return group("Chọn cách làm", btn("todayPractice", done ? "ghost" : "main", href("on-luyen"), P_BOOK, "Ôn luyện", "Xem đáp án sau mỗi câu") + (!m.minutes ? ""
-      : done ? `<a class="linkbtn" id="todayExam" href="${esc(href("thi"))}">${exam} →</a>` : btn("todayExam", "ghost", href("thi"), P_CLOCK, exam, "Tính giờ, chấm điểm khi nộp bài")));
+      : done ? `<a class="linkbtn" id="todayExam" href="${esc(href("thi"))}">${nb(exam + " →")}</a>` : btn("todayExam", "ghost", href("thi"), P_CLOCK, exam, "Tính giờ, chấm điểm khi nộp bài")));
   }
   function renderToday(s) {
     const all = Store.resultsFor(s.id), results = counted(all), t = today0(), pk = todayPick(s, all), main = pk.main;
@@ -1876,7 +1881,9 @@
      tuần sau; k là loại ("days" ngày ôn, "exam" kì thi gần nhất, "weak" môn đúng dưới 70%, "topics" chủ đề hay sai, "later" môn chưa ôn,
      làm như thi), để tin nhắn gửi báo cáo (reportMsg) bỏ gợi ý trùng với dòng đã có; m là câu dùng trong tin nhắn khi khác t
      (gợi ý ngày ôn bỏ câu đầu: số ngày ôn đã có ở dòng số bài); ms: các câu dùng trong tin nhắn, dài trước, tin nhắn lấy câu đầu tiên còn vừa
-     MSG_MAX. Tuần không ôn: "Tuần sau bắt đầu lại nhẹ nhàng: …", con chưa có kết quả nào thì không có chữ "lại" (Phiên 9af, L65).
+     MSG_MAX. Tuần không ôn: "Tuần sau bắt đầu lại nhẹ nhàng: …", con chưa có kết quả nào thì không có chữ "lại" (Phiên 9af, L65); gần thi
+     (isNear) mà cả tuần chưa làm bài nào thì chỉ một câu khuyên "Mỗi ngày làm một đề của môn thi trước.", không có câu "Sắp thi: …", "Chủ đề
+     nên ôn tiếp: …" ngay sau (Phiên UX31, X108).
      Kì thi là kì thường gần nhất (nextEvent). "Bài ôn chưa làm" chỉ có ở kì không còn chủ đề chưa ôn; "Bài ôn chưa làm", "Ôn tiếp", môn chưa
      ôn không tính bài ôn IOE (phần tự chọn, Phiên 9aa, L54). week, all: các bài đã làm (counted, có cả đề chỉ có tự luận: Phiên UX29, X96);
      tỉ lệ đúng chỉ tính kết quả app chấm.
@@ -1884,7 +1891,8 @@
      kết quả của con):
      - gần thi (isNear), kì có đề làm như thi (examRows): "Sắp thi: mỗi môn làm ít nhất một đề như thi. Môn chưa làm: Toán, Tiếng Anh, Lịch sử
        và Địa lí, còn 3 môn nữa." (tối đa 3 tên; kì đang diễn ra: "Đang thi: …"), môn nào cũng đã làm trong NEAR ngày: "Sắp thi: môn nào cũng
-       đã làm đề như thi. Làm thêm một đề Tiếng Anh, lần gần nhất đúng 64%." (examNext). Có câu này thì gợi ý ngày ôn không ghi số phút (một đề
+       đã làm đề như thi. Làm thêm một đề Tiếng Anh, lần gần nhất đúng 64%." (examNext; lượt gần nhất là đề theo đề của Sở: "… một đề Toán, lần
+       gần nhất 9,5/10 (tự chấm)."; Phiên UX31, X108). Có câu này thì gợi ý ngày ôn không ghi số phút (một đề
        như thi dài hơn 30 phút), và không có "Tuần này chưa ôn …", "Sắp thi: làm ít nhất một đề ở chế độ “Làm như thi”…" (nói lại cùng ý);
      - xa thi, hay kì gần thi chỉ có đề thi thử: "Chủ đề nên ôn tiếp: Toán · Làm tròn số; Tiếng Anh · Unit 1 · My Friends; Khoa học · …" (ba chủ
        đề đầu của topicQueue, chủ đề đầu là chủ đề Hôm nay gợi ý; ngăn bằng "; " vì tên chủ đề có thể có dấu phẩy). Không ghi còn bao nhiêu chủ
@@ -1893,9 +1901,9 @@
   function weekTips(s, week, all) {
     const tips = [], st = weekStats(week), nm = s.name, nx = nextEvent(s.grade), later = [];
     const ev = practiceEvent(s), evIt = ev && examItems(ev, s.grade, null, s), mine = Store.resultsFor(s.id); // như todayPick
-    const rows = isNear(ev) ? examRows(evIt, mine) : [];
+    const rows = isNear(ev) ? examRows(evIt, mine) : [], idle = !st.n && isNear(ev) && evIt.bks.length > 0; // idle: gần thi mà cả tuần chưa làm bài nào
     const days = (fact, adv) => tips.push({ k: "days", t: fact + " " + adv, m: adv });
-    if (!st.n) days(`${nm} chưa làm bài nào trong 7 ngày qua.`, `Tuần sau bắt đầu ${mine.length ? "lại " : ""}nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.`);
+    if (!st.n) days(`${nm} chưa làm bài nào trong 7 ngày qua.`, idle ? "Mỗi ngày làm một đề của môn thi trước." : `Tuần sau bắt đầu ${mine.length ? "lại " : ""}nhẹ nhàng: mỗi ngày ôn một chủ đề 10 câu.`);
     else if (st.days < 5) days(`${nm} ôn ${st.days}/7 ngày.`, rows.length ? "Cố gắng ôn ít nhất 5 ngày một tuần, thay vì làm dồn một buổi." : "Tuần sau cố gắng ôn ít nhất 5 ngày, mỗi ngày 20–30 phút, thay vì làm dồn một buổi.");
     else days(`${nm} ôn đều ${st.days}/7 ngày.`, "Giữ nhịp này cho tuần sau.");
     if (nx) {
@@ -1914,9 +1922,9 @@
       const head = rows.length && status(ev) === "now" ? "Đang thi: " : "Sắp thi: ", due = rows.filter((x) => x.due).map((x) => x.subject), again = due.length ? null : examNext(rows);
       const tq = ev && !rows.length ? topicQueue(s, mine, topicsOf(ev, s.grade, evIt)).slice(0, 3).map((z) => z.subject + " · " + z.y.t) : [];
       const line = due.length ? (n) => `${head}mỗi môn làm ít nhất một đề như thi. Môn chưa làm: ${due.slice(0, n).join(", ")}${due.length > n ? `, còn ${due.length - n} môn nữa` : ""}.`
-        : again ? () => `${head}môn nào cũng đã làm đề như thi. Làm thêm một đề ${again.subject}, lần gần nhất đúng ${Math.round(pctR(again.exam))}%.`
+        : again ? () => `${head}môn nào cũng đã làm đề như thi. Làm thêm một đề ${again.subject}, lần gần nhất ${again.last.txt}.`
         : tq.length ? (n) => `Chủ đề nên ôn tiếp: ${tq.slice(0, n).join("; ")}.` : null;
-      if (line) tips.push({ k: "later", t: line(3), ms: [3, 2, 1].map(line) });
+      if (line && !idle) tips.push({ k: "later", t: line(3), ms: [3, 2, 1].map(line) });
       const miss = rows.length ? [] : examSubjects(nx, s.grade, it).filter((x) => !week.some((r) => r.subject === x));
       if (st.n && miss.length) later.push({ k: "later", t: `Tuần này chưa ôn ${miss.join(", ")} cho kì thi sắp tới.` });
       // đề chỉ có tự luận làm như thi: kết quả tự chấm có số giây (js/quiz.js)
@@ -1942,7 +1950,8 @@
   }
   /* Tin nhắn gửi báo cáo tuần (Phiên UX8, X14): chữ thuần để bố mẹ gửi ông bà, cô giáo hay người kia trong nhà qua Zalo, khoảng
      600 chữ cái trở xuống (MSG_MAX). Từng dòng: tên con và khoảng ngày (span, như đầu trang); số bài, số ngày ôn, số phút; điểm trung bình so với tuần trước;
-     tối đa 3 chủ đề hay sai (ngăn bằng dấu chấm phẩy); kì thi gần nhất (ngày, còn N ngày); đề thi thử của kì thi lớn khi đã làm ít nhất một
+     tối đa 3 chủ đề hay sai (ngăn bằng dấu chấm phẩy); kì thi gần nhất (ngày, còn N ngày); đề theo đề của Sở đã làm trong tuần đang xem
+     (deptDone, Phiên UX31, X108); đề thi thử của kì thi lớn khi đã làm ít nhất một
      đề (bigExam, Phiên UX19); 1–2 gợi ý của weekTips, bỏ gợi ý về kì thi và về chủ đề hay sai (trùng
      hai dòng trên), gợi ý thứ hai chỉ thêm khi tin nhắn chưa quá MSG_MAX (gợi ý có ms, như "Chủ đề nên ôn tiếp: …": câu dài nhất còn vừa,
      Phiên UX23b; gợi ý đầu luôn có, không câu nào vừa thì câu ngắn nhất, Phiên UX19); dòng cuối "Gửi từ OnUp.". Không có tên đăng nhập, tên gia
@@ -1950,8 +1959,16 @@
   const MSG_MAX = 600;
   /* Số phút là 0 (đề chỉ có tự luận lưu trước Phiên 9af không có số giây) thì không ghi; tuần trước có bài mà không có điểm trung bình thì
      không ghi "tuần trước …" (Phiên UX29, X96). */
-  /* past: tuần đã chọn ở thanh chọn tuần không phải 7 ngày gần nhất (X43): span, week, st, pv của tuần đó; kì thi, gợi ý vẫn theo hôm nay. */
-  function reportMsg(s, span, week, st, pv, tips, past) {
+  /* Đề theo đề của Sở đã làm (Phiên UX31, X108): ["Toán 9,5/10 (tự chấm)", "Ngữ văn 7/10 (tự chấm)"], lượt gần nhất của mỗi môn trong list (mọi
+     kết quả của tuần đang xem, cả tự chấm; lượt dừng giữa chừng không tính), môn vừa làm trước, tối đa ba môn. Điểm chữ như lastScored. */
+  function deptDone(list) {
+    const subs = new Map();
+    list.filter((r) => r.source === "bank" && deptId(r.refId)).forEach((r) => { const k = r.subject || "Khác"; subs.set(k, (subs.get(k) || new Set()).add(r.refId)); });
+    return [...subs].map(([k, ids]) => [k, lastScored(list, ids)]).filter(([, x]) => x).sort((a, b) => b[1].at - a[1].at).slice(0, 3).map(([k, x]) => `${k} ${x.txt}`);
+  }
+  /* past: tuần đã chọn ở thanh chọn tuần không phải 7 ngày gần nhất (X43): span, week, st, pv của tuần đó; kì thi, gợi ý vẫn theo hôm nay.
+     weekAll: mọi kết quả của tuần đó, cả tự chấm (week chỉ có counted). Dòng "Đề theo đề của Sở: …" bớt môn cho đến khi tin còn chỗ cho gợi ý đầu. */
+  function reportMsg(s, span, week, st, pv, tips, past, weekAll) {
     const out = [`Báo cáo tuần của ${s.name} (${span})`], end = "Gửi từ OnUp.";
     out.push(st.n ? `• Làm ${st.n} bài, ôn ${st.days}/7 ngày${st.mins ? `, ${st.mins} phút` : ""}.` : `• Chưa làm bài nào trong ${past ? "tuần này" : "7 ngày qua"}.`);
     if (st.t) out.push(`• Điểm trung bình ${d10(st.r, st.t)}/10${pv.t ? ` (tuần trước ${d10(pv.r, pv.t)})` : pv.n ? "" : " (tuần trước chưa làm bài)"}.`);
@@ -1962,12 +1979,16 @@
       const when = nx.end && nx.end !== nx.start ? dm(nx.start) + " – " + dmy(nx.end) : dmy(nx.start);
       out.push(status(nx) === "now" ? `• Đang diễn ra: ${nx.title}, ${when}.` : `• Sắp tới: ${nx.title}, ${when} (${nx.tentative ? "dự kiến, " : ""}còn ${daysTo(nx)} ngày).`);
     }
+    const atDept = out.length;
     // kì thi lớn (Phiên UX19, X57): đã làm ít nhất một đề thi thử thì "• Thi thử vào 10: 2/16 đề, gần nhất 6,5/10." (theo hôm nay, như dòng trên)
     const big = bigExam(s, Store.resultsFor(s.id));
     if (big && big.pr.done) out.push(`• ${big.mock}: ${big.pr.done}/${big.pr.total} đề${big.last ? ", gần nhất " + big.last : ""}.`);
-    tips.filter((x) => x.k !== "exam" && x.k !== "topics").slice(0, 2).forEach((x, i) => {
-      const lines = (x.ms || [x.m || x.t]).map((t) => "• Gợi ý: " + t);
-      const line = lines.find((l) => out.concat(l, end).join("\n").length <= MSG_MAX) || (i ? null : lines[lines.length - 1]);
+    const hints = tips.filter((x) => x.k !== "exam" && x.k !== "topics").slice(0, 2).map((x) => (x.ms || [x.m || x.t]).map((t) => "• Gợi ý: " + t));
+    const fits = (...more) => out.concat(more, end).join("\n").length <= MSG_MAX;
+    const dept = deptDone(weekAll || []), dLine = [3, 2, 1].filter((n) => n <= dept.length).map((n) => `• Đề theo đề của Sở: ${dept.slice(0, n).join("; ")}.`).find((l) => fits(l, ...(hints[0] || []).slice(-1)));
+    if (dLine) out.splice(atDept, 0, dLine);
+    hints.forEach((lines, i) => {
+      const line = lines.find((l) => fits(l)) || (i ? null : lines[lines.length - 1]);
       if (line) out.push(line);
     });
     return out.concat(end).join("\n");
@@ -2018,7 +2039,7 @@
     const weekG = graded(week), subs = bySubject(weekG), topics = weakNow(s, week).slice(0, 6), school = Store.settings().schoolName;
     // Kì thi sắp tới: ba kì thường gần nhất; kì IOE (phần tự chọn, Phiên 9aa, L54) chỉ ở Lịch thi ("Xem cả năm", #rpCal)
     const evs = Store.events(s.grade).filter((e) => e.kind !== "moc" && e.kind !== "ioe" && e.start && status(e) !== "past").slice(0, 3);
-    const a = isoDay(from), b = isoDay(addDays(to, -1)), tips = weekTips(s, now7, all), msg = reportMsg(s, `${dm(a)} – ${dmy(b)}`, week, st, pv, tips, w > 0);
+    const a = isoDay(from), b = isoDay(addDays(to, -1)), tips = weekTips(s, now7, all), msg = reportMsg(s, `${dm(a)} – ${dmy(b)}`, week, st, pv, tips, w > 0, span(from, to, mine));
     const teacher = viewer.role === "admin" && !Store.cloud; // quản trị bản lưu trên máy: về danh sách học sinh ở tab Tổng quan
     const none = w ? "tuần này" : "7 ngày qua", wkAgo = !w ? "7 ngày gần nhất" : w === 1 ? "Tuần trước" : w + " tuần trước";
     document.title = `Báo cáo tuần · ${s.name} · ${dm(a)}–${dmy(b)}`; // tên file gợi ý khi lưu PDF: tuần đang chọn
@@ -2057,7 +2078,7 @@
         <p class="small muted">Điểm tự chấm theo thang gợi ý của đề, không tính vào điểm trung bình ở trên.</p>${resultsList(selfWeek)}</section>` : ""}
       <section class="sec" id="rpEvents"><div class="row between"><h2>Kì thi sắp tới</h2><a class="linkbtn noprint" id="rpCal" href="${calHref(viewer)}?g=${s.grade}">Xem cả năm →</a></div>${evs.length ? `<div class="timeline">${evs.map((e) => eventRow(e, { grade: s.grade, student: s, results: mine })).join("")}</div>` : `<div class="panel muted">Không còn kì thi nào có lịch trong năm học.</div>`}</section>
       <section class="panel" id="rpTips"><h2>Gợi ý ôn tuần sau</h2><ol class="tips">${tips.map((x) => `<li>${nb(esc(x.t))}</li>`).join("")}</ol>
-        <a class="linkbtn noprint" id="rpPractice" href="#/child/${esc(s.id)}/practice">Bài ôn của ${esc(s.name)} →</a></section>
+        <a class="linkbtn noprint" id="rpPractice" href="#/child/${esc(s.id)}/practice">${nb(`Bài ôn của ${esc(s.name)} →`)}</a></section>
       ${kidReports(s)}
       ${st.n ? `<section class="sec"><h2>Bài đã làm trong tuần</h2>${resultsList(week)}</section>` : ""}
       ${olderN ? `<details class="grp noprint" id="rpOlder"><summary><span class="grow"><b>Bài làm trước tuần này</b><span class="small muted">${olderN} bài${olderN > 30 ? " · hiện 30 bài gần nhất" : ""}</span></span></summary>${resultsList(older.slice(0, 30))}</details>` : ""}
@@ -2177,7 +2198,8 @@
      File lịch (.ics) tạo ngay trên máy, không gửi gì lên mạng: chữ UTF-8, xuống dòng CRLF, dòng dài quá 75 byte gập lại (RFC 5545).
      - Kì thi (openEvent, #evIcs): một sự kiện cả ngày từ ngày đầu đến hết ngày cuối (DTEND là ngày cuối cộng 1), UID cố định theo kì thi
        và khối (thêm lại thì ứng dụng Lịch có thể cập nhật sự kiện cũ), hai lời nhắc lúc 19:00 trước 7 ngày và trước 1 ngày (tính từ 0:00
-       của ngày đầu: -P6DT5H, -PT5H).
+       của ngày đầu: -P6DT5H, -PT5H). Mở từ trang của con đã chọn môn (khối 10–12) thì ghi chú chỉ có môn, phạm vi của các môn con học (Phiên
+       UX31, X109); còn lại ghi nguyên ô Môn thi, Phạm vi của kì.
      - Nhắc con ôn bài (#studyRemind): lặp theo tuần vào các ngày đã chọn, đúng giờ đã chọn theo giờ Việt Nam, 20 phút, nhắc đúng giờ. UID
        theo ngày và giờ đã chọn: thêm lại đúng lựa chọn cũ thì không thành hai lời nhắc ở ứng dụng Lịch nào nhận ra UID.
      giveIcs đưa file cho máy như backupNow: máy cảm ứng chia sẻ được file thì mở bảng chia sẻ, còn lại tải về; hủy chia sẻ thì thôi. */
@@ -2200,10 +2222,11 @@
   const icsStamp = () => new Date().toISOString().replace(/[-:]|\.\d+/g, "");
   const appUrl = () => location.origin + location.pathname;
   const icsAlarm = (trigger, text) => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(text), "TRIGGER:" + trigger, "END:VALARM"];
-  function examIcs(e, g) {
+  function examIcs(e, g, s) {
     const end = pd(e.end || e.start); end.setDate(end.getDate() + 1);
+    const subs = evSubjs(e, s), part = studySet(s, e) ? scopeParts(e, s) : null, scope = part ? [part.lead].concat(part.rows.map((r) => `${r.name}: ${r.text}.`)).filter(Boolean).join(" ") : e.scope;
     const title = `${e.title} · Lớp ${g}${e.tentative ? " (dự kiến)" : ""}`;
-    const desc = [e.subjects && e.subjects.length ? "Môn: " + e.subjects.join(", ") : "", e.scope ? "Phạm vi: " + e.scope : "", "Ôn bài trên OnUp: " + appUrl()].filter(Boolean).join("\n");
+    const desc = [subs.length ? "Môn: " + subs.join(", ") : "", scope ? "Phạm vi: " + scope : "", "Ôn bài trên OnUp: " + appUrl()].filter(Boolean).join("\n");
     return icsDoc(["BEGIN:VEVENT", `UID:${e.id}-l${g}@onup`, "DTSTAMP:" + icsStamp(), "DTSTART;VALUE=DATE:" + icsDay(e.start), "DTEND;VALUE=DATE:" + icsDay(isoDay(end)),
       "SUMMARY:" + icsText(title), "DESCRIPTION:" + icsText(desc), "TRANSP:TRANSPARENT"]
       .concat(icsAlarm("-P6DT5H", title + ": còn 7 ngày"), icsAlarm("-PT5H", title + ": bắt đầu từ ngày mai"), "END:VEVENT"));
@@ -2289,6 +2312,45 @@
      "Đề trộn").
      Mở hộp thì cuộn tới (L63): scroll-margin của #evDetail (css/app.css) chừa thanh trên dính và, khi có thanh tab, thanh tab; hộp vừa phần
      nhìn thấy còn lại thì hiện trọn, cao hơn thì hiện từ đầu hộp. */
+  /* Phạm vi thi theo môn (Phiên UX31, X109). scopeParts(e, s) tách chữ của ô Phạm vi (e.scope) ở mỗi "<tên môn>:" → { lead, rows: [{ key, name,
+     text }] }: lead là câu đứng trước môn đầu tiên ("Học kì II."), rows theo thứ tự trong chữ; con khối 10–12 đã chọn môn thì chỉ môn của con
+     (studySet). null khi tách được dưới hai môn (bố mẹ tự gõ, kì IOE, thi vào 10), hoặc không có môn nào của con: chỗ gọi ghi cả chữ như cũ.
+     - Tên môn so không phân biệt hoa thường, dấu (findKey: "Hoá học" là "Hóa học"), hiện theo ô Môn thi của kì; môn không có trong ô đó (lịch cũ
+       ghi một môn "Tin học và Công nghệ") thì theo tên trong danh mục đề.
+     - Vài môn đứng trước một dấu hai chấm ("Toán, Ngữ văn: Bài 1–5.") thì mỗi môn một dòng cùng chữ. Tên môn không có dấu hai chấm ngay sau
+       ("Lịch sử và Địa lí: Lịch sử Bài 1–10, Địa lí Bài 1–15") không phải chỗ tách. Bỏ câu "Sách Kết nối tri thức với cuộc sống.".
+     scopeBox(e, s): khối "Phạm vi" của #evDetail: dl#evScope, mỗi môn một dòng: tên môn đậm bên trái, bài bên phải; "trọng tâm …" xuống dòng dưới,
+     chữ mờ; phần ngăn bằng dấu chấm phẩy (ngoài ngoặc) là dòng riêng. Dòng "Môn: …" chỉ còn khi danh sách thiếu một môn thi của kì. */
+  const SCOPE_BOOK = /\s*Sách Kết nối tri thức với cuộc sống\.?/u;
+  function scopeParts(e, s) {
+    const t = String(e.scope || "").normalize("NFC").replace(SCOPE_BOOK, "").trim(), names = new Map(), heads = [];
+    (window.ONTAP_SEED_BANKS || []).map((b) => b.subject).concat(e.subjects || []).forEach((n) => { if (n) names.set(findKey(n), n); });
+    const keysOf = (w) => { const k = findKey(w), ks = names.has(k) ? [k] : k.split(" va "); return ks.every((x) => names.has(x)) ? ks : null; };
+    for (let k = t.indexOf(":"), from = 0; k >= 0; k = t.indexOf(":", k + 1)) { // lùi từ dấu hai chấm: cụm ngay trước là tên môn, trước dấu phẩy có thể còn tên môn khác
+      let keys = [], start = -1, end = k;
+      for (let more = true; more;) {
+        const seg = t.slice(from, end), cut = Math.max(...[",", ".", ";", "\n"].map((c) => seg.lastIndexOf(c))) + 1, ks = keysOf(seg.slice(cut));
+        if (ks) { keys = ks.concat(keys); start = from + cut; }
+        more = !!ks && seg[cut - 1] === ",";
+        end = start - 1;
+      }
+      if (start >= 0) { heads.push({ start, keys, end: k + 1 }); from = k + 1; }
+    }
+    const rows = heads.flatMap((h, i) => { const text = t.slice(h.end, i + 1 < heads.length ? heads[i + 1].start : undefined).replace(/[\s,;.]+$/, "").trim(); return text ? h.keys.map((key) => ({ key, name: names.get(key), text })) : []; });
+    if (new Set(rows.map((r) => r.key)).size < 2) return null;
+    const st = studySet(s, e), mine = st && new Set([...st].map(findKey)), out = mine ? rows.filter((r) => mine.has(r.key)) : rows;
+    return out.length ? { lead: t.slice(0, heads[0].start).trim(), rows: out } : null;
+  }
+  function scopeBox(e, s) {
+    const p = scopeParts(e, s), subs = evSubjs(e, s), T = (x) => nb(esc(x)); // evSubjs: con khối 10–12 đã chọn môn thì chỉ môn của con (UX20)
+    const mon = (list) => (list.length ? `<p>Môn: ${esc(subs.join(", "))}</p>` : "");
+    if (!p) return mon(subs) + (e.scope ? `<p class="small">Phạm vi: ${T(e.scope)}</p>` : "");
+    const have = new Set(p.rows.map((r) => r.key)), cap = (x) => x.charAt(0).toLocaleUpperCase("vi") + x.slice(1);
+    const line = (x) => { const m = /^(.*?),?\s*(trọng tâm\s.+)$/iu.exec(x) || [x, x, ""]; return (m[1] ? `<span>${T(cap(m[1]))}</span>` : "") + (m[2] ? `<span class="muted">${T(cap(m[2]))}</span>` : ""); };
+    return mon(subs.filter((x) => { const k = findKey(x); return !have.has(k) && !k.split(" va ").every((y) => have.has(y)); }))
+      + `<div class="label" id="evScopeH">Phạm vi</div>${p.lead ? `<p class="small">${T(p.lead)}</p>` : ""}<dl class="ev-scope" id="evScope" aria-labelledby="evScopeH">${p.rows.map((r) =>
+        `<div><dt>${esc(r.name)}</dt><dd>${r.text.split(/;\s+(?![^(]*\))/).map(line).join("")}</dd></div>`).join("")}</dl>`;
+  }
   function openEvent(id, grade, student) {
     const e = Store.event(id); if (!e) return;
     const u = Store.sessionUser();
@@ -2300,7 +2362,6 @@
     const toDo = !own ? "" : [own.mods, own.bks, own.ioe, own.other].some((x) => x.length)
       ? `${prog ? `<p class="small prog-txt" id="evProg">${prog}</p>` : ""}<a class="linkbtn" id="evPractice" href="#/practice?ki=${encodeURIComponent(e.id)}">Ôn cho kì này →</a>`
       : `<p class="small muted" id="evNone">Chưa có bài ôn cho kì này.</p>`;
-    const subs = evSubjs(e, student); // con khối 10–12 đã chọn môn: chỉ môn của con (UX20)
     const box = document.createElement("div");
     box.className = "panel"; box.id = "evDetail";
     box.innerHTML = `<div class="row between"><span class="label">${esc(KIND[e.kind] || "")}${e.tentative && e.start && !isPast(e) ? " · Dự kiến" : ""}</span><button class="linkbtn" id="evClose">Đóng ✕</button></div>
@@ -2308,8 +2369,7 @@
       <p>${nb(`<b>${esc(range(e))}</b> · Lớp ${esc(gradesTxt(e))}`)}</p>
       ${toDo}
       ${icsBox(e, g)}
-      ${subs.length ? `<p>Môn: ${esc(subs.join(", "))}</p>` : ""}
-      ${e.scope ? `<p class="small">Phạm vi: ${nb(esc(e.scope))}</p>` : ""}
+      ${scopeBox(e, student)}
       ${e.note ? `<p class="small muted">${esc(e.note)}</p>` : ""}
       ${e.kind === "moc" || mine ? "" : `<div class="label">Bài ôn cho kì này</div>${practiceList(examItems(e, g, null, student), canPlay, false, res, null)}`}
       ${u.role === "admin" ? `<div class="row"><a class="btn sm" href="#/admin/event/${esc(e.id)}">Sửa kì thi</a></div>` : ""}`;
@@ -2318,7 +2378,7 @@
     if (anchor && anchor.nextElementSibling && anchor.nextElementSibling.classList.contains("ev-act")) anchor = anchor.nextElementSibling; // tab Lịch thi của khu phụ huynh: hàng nút dưới thẻ
     if (anchor) anchor.after(box); else view.prepend(box);
     $("#evClose").onclick = () => box.remove();
-    $$("[data-ics]", box).forEach((b) => (b.onclick = icsClick(`onup-${e.id}.ics`, () => examIcs(e, +b.dataset.ics))));
+    $$("[data-ics]", box).forEach((b) => (b.onclick = icsClick(`onup-${e.id}.ics`, () => examIcs(e, +b.dataset.ics, student))));
     const cs = getComputedStyle(box), room = window.innerHeight - parseFloat(cs.scrollMarginTop) - parseFloat(cs.scrollMarginBottom);
     box.scrollIntoView({ behavior: "smooth", block: box.offsetHeight > room ? "start" : "nearest" });
   }
@@ -2596,25 +2656,25 @@
     const prevCard = !pr ? "" : `<section class="panel prev" id="qPrev">${ICO('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>')}<span class="grow">
         <b>${autoRes(pr) ? L.appPrevAuto(Quiz.fmtN(pr.r, lang), Quiz.fmtN(autoRes(pr), lang)) : scoredBank(b) ? L.appPrevPts(Quiz.fmtN(pr.r, lang), Quiz.fmtN(pr.t, lang)) : L.appPrev(Quiz.fmtN(pr.r, lang), pr.t)}</b><span class="small muted">${nb(esc([ago(pr.at, L), L.appPrevMode[pr.mode], pr.s > 0 ? L.appDur(pr.s) : ""].filter(Boolean).join(" · ")))}</span></span></section>`;
     const modeCard = (id, ic, head, note, main) => `<button class="mode${main ? " main" : ""}" id="${id}">${ICO(ic)}<span class="grow"><b>${head}</b><span class="small muted">${note}</span></span>${ICO('<path d="m9 6 6 6-6 6"/>')}</button>`;
-    /* Dòng tóm tắt và lời dặn (Phiên UX17, X54): .hero p chỉ một dòng app dựng, ngăn bằng " · ": số câu (kèm "(N câu tự luận tự chấm)"),
-       số phút, cách chấm: đề tính điểm "chấm thang 10 điểm như đề thật", đề khác "có lời giải từng câu" khi mọi câu có lời giải (x). Đề trộn,
+    /* Dòng tóm tắt và lời dặn (Phiên UX17, X54): .hero p chỉ một dòng app dựng, ngăn bằng " · ": số câu (kèm "(N câu tự luận tự chấm)"; đề mà
+       mọi câu là tự luận: "12 câu tự luận tự chấm", Phiên UX31, X111), số phút (số và "phút" không tách dòng: nbNum), cách chấm: đề tính điểm "chấm thang 10 điểm như đề thật", đề khác "có lời giải từng câu" khi mọi câu có lời giải (x). Đề trộn,
        đề "Ôn chủ đề" giữ dòng giới thiệu của chúng. Lời dặn của đề (b.note) dài (longNote) thu gọn trong details#qNote ngay sau
        hai thẻ cách làm (Linh mở đề thi thử thấy ngay "Làm như thi"); lời dặn ngắn là đoạn thứ hai của .hero. Lời dặn qua nb(): "(Bài 1–37)"
        không tách ra hai dòng (Phiên UX29). */
-    const ess = essayN(qs) ? L.appEssayN(essayN(qs)) : "";
+    const ess = essayN(qs) ? L.appEssayN(essayN(qs)) : "", allEss = qs.length > 0 && essayN(qs) === qs.length;
     const line = b.topic != null ? L.appTopicIntro(qs.length, b.questions.length, b.grade) + ess
       : b.pool ? L.appPoolIntro(qs.length, b.questions.length) + ess
-      : [L.appCount(qs.length) + ess, b.minutes ? L.appMin(b.minutes) : "",
+      : [allEss ? L.appEssayAll(qs.length) : L.appCount(qs.length) + ess, b.minutes ? L.appMin(b.minutes) : "",
         scoredBank(b) ? L.appScoredLine(Quiz.fmtN(b.pts, lang)) : qs.length && qs.every((q) => String(q.x || "").trim()) ? L.appSol : ""].filter(Boolean).join(" · ");
     const note = String(b.note || "").trim(), noteMore = longNote(note);
     view.innerHTML = `<div class="stack"${en ? ' lang="en"' : ""}>${back("#/home", L.appHome)}
       <section class="hero"><span class="label">${nb(`${L.appGrade(b.grade)} · ${en ? L.english : esc(b.subject)}${b.topic != null ? " · " + L.appTopic : b.pool ? " · " + L.appRandom : ""}`)}</span><h1>${nb(esc(Quiz.title(b, lang)))}</h1>
-        <p>${nb(esc(line))}.</p>${note && !noteMore ? `<p>${nb(esc(note))}</p>` : ""}
+        <p>${nb(Quiz.nbNum(esc(line)))}.</p>${note && !noteMore ? `<p>${nb(esc(note))}</p>` : ""}
         ${drawn && drawn.notes.length ? `<p class="small" id="qNotes">${L.appNotes(esc(drawn.notes.join("; ")))}</p>` : ""}</section>
       ${prevCard}
       <div class="label" id="qModes">${L.appChoose}</div>
       <div class="modes" role="group" aria-labelledby="qModes">${R ? modeCard("qResume", P_PLAY, nb(esc(headR)), esc(noteR), true) : ""}${modeCard("qPractice", P_BOOK, L.appPractice, L.appPracticeNote, !R)}${b.minutes ? modeCard("qExam", P_CLOCK, nb(esc(L.appExam(b.minutes))), L.appExamNote) : ""}</div>
-      ${noteMore ? `<details class="panel note-more" id="qNote"><summary><span class="grow"><b>${L.appNoteHead}</b><span class="small muted">${L.appNoteSub}</span></span></summary><p>${nb(esc(note))}</p></details>` : ""}
+      ${noteMore ? `<details class="panel note-more" id="qNote"><summary><span class="grow"><b>${L.appNoteHead}</b><span class="small muted">${scoredBank(b) ? L.appNoteSub : L.appNoteTerm}</span></span></summary><p>${nb(esc(note))}</p></details>` : ""}
       ${u.role !== "student" ? `<div class="notice" lang="vi">Chế độ xem thử: điểm không được lưu.</div>` : ""}</div>`;
     wireGo();
     // Báo câu sai (Phiên R1): ai cũng báo được, kể cả phụ huynh, quản trị đang xem thử. Câu của đề ngẫu nhiên ghi mã đề gốc (q.src)

@@ -56,6 +56,7 @@
      "English 9 · End-of-year · Ha Noi 2027 format"; tự thử tên đúng của mọi nơi, mọi kì và tên sai (thiếu pts, có pool, nơi lạ, kì lạ, mã
      lệch môn, kì, nơi, năm);
    - lịch thi mặc định (data/calendar-2026-2027.js): đề và bài ôn gắn vào kì thi có thật, đúng khối của kì thi;
+     nhắc khi phạm vi (scope) của một kì khác bản ở origin/main mà bản cũ chưa ghi vào SEED_SCOPES_OLD của js/store.js (tests/pham-vi-cu.js; L79);
    - bộ lọc hình (Quiz.svg) bỏ được mã chạy và link ngoài trong vài hình mẫu cố ý viết sai (SVG_THU).
    - phần tô của hình chia phần (Phiên 9y, L51): trong một hình, các hình con cùng loại, cùng cỡ mà có cái tô, có cái không tô thì phần tô
      tương phản từ 3:1 với phần không tô ở cả sáng và tối, nền surface và bg (token của css/app.css; tính cả fill-opacity, opacity, màu kế
@@ -1199,6 +1200,10 @@ const MODULES = W.ONTAP_MODULES || [];
     else if (!(e.grades || []).includes(m.grade)) err(at, `gắn bài ôn lớp ${m.grade} (${id}) nhưng kì thi dành cho lớp ${(e.grades || []).join(", ")}`);
   });
 });
+{ // phạm vi (scope) của một kì vừa đổi so với origin/main mà bản cũ chưa có trong SEED_SCOPES_OLD của js/store.js: máy đã có lịch giữ chữ cũ (L79)
+  const r = require("./pham-vi-cu.js").thieu({ gan: true });
+  if (r) r.thieu.forEach((x) => warn.push(`kì thi ${x.id}: phạm vi đã đổi, máy đã có lịch còn giữ chữ cũ. Thêm mã ${x.ma.join(" ")} vào SEED_SCOPES_OLD của js/store.js (phiên không được sửa js/ thì ghi ở “Chỗ chủ app nên xem”)`));
+}
 const linked = new Set((W.ONTAP_SEED_EVENTS || []).flatMap((e) => e.banks || []));
 const loose = ids.filter((id) => !linked.has(id));
 

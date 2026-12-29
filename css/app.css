@@ -181,6 +181,11 @@ body.tabbed{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
    "start"; hộp cao hơn phần nhìn thấy thì cách nào đầu hộp cũng dừng ở 80px */
 #evDetail{scroll-margin:7px 0 6px}
 .tabbed #evDetail{scroll-margin-bottom:3px}
+/* phạm vi thi theo môn (Phiên UX31, X109; dl#evScope): tên môn đậm bên trái (120px, tên dài xuống dòng), bài bên phải, "Trọng tâm …" dòng dưới */
+.ev-scope{margin:0;display:flex;flex-direction:column;gap:10px}
+.ev-scope>div{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr);gap:0 8px}
+.ev-scope dt{font-weight:700;overflow-wrap:anywhere}
+.ev-scope dd{margin:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
 /* lịch của điện thoại (Phiên UX10, X41): nút "Thêm vào lịch điện thoại" ở chi tiết kì thi (#evIcs), thẻ "Nhắc con ôn bài" (#studyRemind) */
 .cal-add{display:flex;flex-direction:column;gap:8px}
 .cal-add .btn,#studyRemind .btn{width:100%;min-height:48px}
@@ -491,6 +496,8 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
    phải; dòng "Xem gợi ý" là link chữ cao ≥ 44px (details.small). */
 .all-head p,.all-q p{margin:0}
 .all-part h3{font-size:1.05rem}
+.all-tot{font-weight:400;color:var(--muted);white-space:nowrap} /* "(2 điểm)", "(tiếp)" sau tên phần (X111) */
+.all-part>.all-src{font-weight:600;margin:-8px 0 0;overflow-wrap:anywhere} /* tên văn bản, dòng dưới tên phần */
 .all-part{gap:14px}
 .all-q{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
 .all-pt{white-space:nowrap}
@@ -498,7 +505,7 @@ a.trow{padding-left:28px;min-height:56px;color:inherit;text-decoration:none}
 .all-end{width:100%}
 .qz-mark h2{font-size:1.25rem}
 .qz-mark>p{margin:0}
-.mk-nav{justify-content:flex-end}
+.mk-nav .btn.main{margin-left:auto} /* "← Bài I" bên trái, "Bài III →" bên phải; hai nút dài không vừa một hàng thì nút chính vẫn ở mép phải (X111) */
 .mk-guide>summary{color:var(--brand);font-weight:700}
 .qz-left{align-self:flex-start} /* nhãn "Câu còn trống 2/3" đầu thẻ câu trong vòng làm tiếp */
 /* màn mở đề (renderQuiz, UX5 X9): thẻ "Lần trước" và hai thẻ chọn cách làm (cao ≥ 64px, biểu tượng, một dòng giải thích, mũi tên) */
@@ -541,8 +548,11 @@ sub{font-size:max(13px,.75em);line-height:0;position:relative;top:.3em;vertical-
 /* dòng phím dưới các lựa chọn (Phiên UX21, X60; #qzKeys): hiện sau lần gõ phím đầu tiên; máy cảm ứng không thấy */
 .key-hint{margin:-4px 0 0;line-height:1.4}
 @media (hover:none) and (pointer:coarse){.key-hint{display:none}}
-.qtext .blank{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--acc);background:var(--acc-soft);border-radius:6px 6px 0 0;padding:2px 8px;width:8em;max-width:100%;text-align:center}
-.fb{border-radius:12px;padding:12px 14px;font-weight:600}
+/* ô điền (textarea một hàng) rộng theo chữ con đã gõ (Phiên UX31, X110): trống thì 9.2rem (147px) ở mọi câu, dài nhất hết hàng rồi xuống dòng
+   trong ô. Trình duyệt chưa có field-sizing thì js/quiz.js (growBlank) đặt width, height. vertical-align: middle để chữ trong ô ngang chữ của câu */
+.qtext .blank{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--acc);background:var(--acc-soft);border-radius:6px 6px 0 0;padding:2px 8px;width:9.2rem;min-width:9.2rem;max-width:100%;min-height:0;resize:none;overflow:hidden;vertical-align:middle;text-align:center}
+@supports (field-sizing:content){.qtext .blank{field-sizing:content;width:auto}}
+.fb{border-radius:12px;padding:12px 14px;font-weight:600;overflow-wrap:anywhere}
 .fb.ok{background:var(--ok-soft);color:var(--ok)}
 .fb.bad{background:var(--bad-soft);color:var(--bad)}
 .fb span{color:var(--ink);font-weight:500}
@@ -574,6 +584,7 @@ sub{font-size:max(13px,.75em);line-height:0;position:relative;top:.3em;vertical-
 :is(.rv-body,.qz-peek)>.expl{margin-top:0}
 :is(.rv,.qz-peek) b.ans{color:var(--ok)}
 .rv s{color:var(--bad)}
+.rv .tag{white-space:nowrap} /* nhãn mức độ "Vận dụng" không ngắt đôi (X112) */
 .rv-its{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rv-its li{display:flex;gap:8px;align-items:flex-start}
 .rv-its li>span{flex:1;min-width:0}
@@ -631,6 +642,8 @@ textarea.essay-in{font:inherit;min-height:140px;background:var(--surface)}
 .rb-b .opt[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
 .rb-sum{font-weight:600}
 .self-q{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.mk-psg{display:flex;flex-direction:column;gap:10px;min-width:0} /* đoạn chung ở khối chấm từng bài, ngay trên câu đầu tiên dùng nó (X111); đứng sau một câu thì có đường kẻ như câu */
+.self-q+.mk-psg{border-top:1px solid var(--line);padding-top:12px}
 .confirm{border:2px solid var(--bad);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
 /* Báo câu sai (js/quiz.js, Phiên R1): link nhỏ có lá cờ dưới lời giải; hộp chọn lí do mở ngay bên dưới, kiểu .confirm nhưng
    viền thường (không phải hộp nguy hiểm), không dùng hộp nổi. Nút lí do dùng .opt (cao ≥ 44px), đang chọn như .rb-b. */

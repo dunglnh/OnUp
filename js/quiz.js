@@ -136,12 +136,13 @@
       // thân câu hỏi (UX1: trên câu chỉ một dòng nhãn "môn · chủ đề", dạng phức tạp ghi thêm cách làm: tf4Label, matchLabel, orderLabel, essayLabel)
       fillAria: "Câu trả lời", negHint: "Số âm: gõ dấu trừ phía trước, ví dụ -12.", numSign: "Thêm hoặc bỏ dấu trừ", numSlash: "Thêm dấu phân số", numAria: "Đáp số",
       numHint: "Phân số viết a/b, ví dụ 3/4. Số thập phân viết bằng dấu phẩy, ví dụ 2,5.", tf4Label: "Đúng hay sai? Chọn cho từng ý", tf4Group: (c) => `Ý ${c}`,
+      ptLabel: (p) => `${p}\u00a0điểm`, // nhãn câu của đề tính điểm, làm như thi: "Phần III · 0,5 điểm" (Phiên UX31, X116)
       matchLabel: "Nối cột", orderLabel: "Sắp xếp thứ tự", orderYours: "Thứ tự của bạn", essayLabel: "Tự luận · tự chấm", essayAria: "Bài làm",
       essayPh: "Viết bài làm ở đây, hoặc viết ra giấy.", essayNote: "Phần tự luận không tính vào điểm trung bình.",
       essayExam: "Nộp bài xong, bạn xem gợi ý và tự chấm.", essayPractice: "Bấm Xem gợi ý để tự chấm theo thang điểm.",
       needTf4: "Bạn chọn Đúng hoặc Sai cho cả 4 ý", needMatch: "Bạn nối hết các ô ở cột trái", needOrder: "Bạn xếp hết các ô", needAnswer: "Bạn trả lời trước", needTail: ", hoặc bấm Bỏ qua nhé.",
       // thang tự chấm (số điểm đã định dạng, kèm giá trị số để tiếng Anh chia số ít/nhiều)
-      rubricHead: (m) => `Thang tự chấm · ${m} điểm`, rubricPts: (p) => `(${p} điểm)`, lvNone: "Chưa có", lvPart: "Một phần", lvFull: "Đủ",
+      rubricHead: (m) => `Thang tự chấm · ${m} điểm`, rubricPts: (p) => `(${p}\u00a0điểm)`, lvNone: "Chưa có", lvPart: "Một phần", lvFull: "Đủ",
       selfSum: (g, m) => `Tự chấm: <b>${g}/${m} điểm</b>`, selfPick: "Chọn mức cho từng ý để tính điểm.",
       // báo câu sai (R1)
       rpLink: "Báo câu này sai", rpDone: "Đã báo câu này", rpHead: "Câu này sai ở đâu?", rpReason: "Lí do",
@@ -175,7 +176,7 @@
       // đề thi thử làm ra giấy (Phiên UX18, X56): trang cả đề (nút #qzAll trong bảng số câu; đề mà mọi câu tự chấm mở thẳng trang này), dòng
       // đầu trang (n: số bài; p: số điểm đã định dạng, v: số điểm; paper: đề làm ra giấy), nút cuối trang; lời hỏi khi nộp đếm riêng câu tự luận còn trống
       allBtn: "Xem cả đề", allIntro: (n, p, v, paper) => `${n} bài, ${p} điểm.${paper ? " Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." : ""}`,
-      allDone: "Làm xong, chấm bài", allBack: "Về câu đang làm",
+      allDone: "Làm xong, chấm bài", allBack: "Về câu đang làm", allCont: "(tiếp)", // allCont: thẻ sau của cùng một phần (Phiên UX31, X111)
       essayLeft: (n) => `${n} câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý.`,
       // màn kết quả
       modeExam: "Làm như thi", modePractice: "Ôn luyện", noneDone: "Bạn chưa làm câu nào nên không lưu điểm.", again: "Làm lại", newTest: "Làm đề khác", home: "Về trang chính",
@@ -200,7 +201,7 @@
       // chấm từng bài (Phiên UX18, X56): khối #qzMark đầu màn kết quả (b: tên bài kèm điểm "Bài 1 (1,5 điểm)"; i/n: bài thứ mấy trên số bài;
       // k: số bài đã chấm đủ mọi ý)
       markHead: (b, i, n) => `Chấm bài: ${b} · ${i}/${n} bài`, markHint: "Đặt bài làm trên giấy cạnh máy. Chọn mức đúng với bài của bạn ở từng ý.",
-      markNext: (b) => `${b} →`, markDone: (k, n) => `Đã chấm ${k}/${n} bài`,
+      markNext: (b) => `${b}\u00a0→`, markPrev: (b) => `←\u00a0${b}`, markDone: (k, n) => `Đã chấm ${k}/${n} bài`,
       // lượt đang chấm được giữ lại (Phiên 9af, L60): dòng nhỏ dưới nút của #qzMark (d: số ngày app giữ), lời hỏi khi bấm "Làm lại cả đề" mà chưa lưu
       markLater: (d) => `Chấm sau cũng được: app giữ bài này ${d}\u00a0ngày trên máy này.`, againAsk: "Làm lại cả đề? Phần tự chấm chưa lưu sẽ bị bỏ.",
       scoreLine: (r, t) => `${r}/${t} câu đúng`, time: "Thời gian: ", partNote: "Câu đúng/sai 4 ý và nối cột tính điểm theo từng ý.",
@@ -217,7 +218,7 @@
       // js/app.js: màn mở đề, màn tải đề, hộp rời trang, thông báo lưu điểm, khung bài ôn (renderQuiz, loadQuiz, renderPlay)
       appHome: "Trang chính", appGrade: (g) => `Lớp ${g}`, english: "Tiếng Anh", appRandom: "Đề trộn", // đề ngẫu nhiên (Phiên UX23a; UX22: "Ôn tổng hợp")
       appPoolIntro: (n, all) => `Mỗi lần một đề khác: ${n} câu rút từ ${all} câu của các đề, câu bạn chưa gặp đứng trước`,
-      appCount: (n) => `${n} câu`, appEssayN: (n) => ` (${n} câu tự luận tự chấm)`, appNotes: (s) => `Kho còn thiếu câu, lần này: ${s}.`, appNotesToast: (s) => "Kho còn thiếu câu: " + s,
+      appCount: (n) => `${n} câu`, appEssayN: (n) => ` (${n} câu tự luận tự chấm)`, appEssayAll: (n) => `${n} câu tự luận tự chấm`, appNotes: (s) => `Kho còn thiếu câu, lần này: ${s}.`, appNotesToast: (s) => "Kho còn thiếu câu: " + s,
       // đề "Ôn chủ đề" (Phiên UX14, X48): nhãn và dòng giới thiệu ở màn mở đề; chủ đề chưa có câu trong đề có sẵn (t đã esc)
       appTopic: "Ôn chủ đề", appTopicIntro: (n, all, g) => (n < all ? `${n} câu của chủ đề này, rút từ ${all} câu trong các đề lớp ${g}, câu bạn chưa làm hoặc hay sai đứng trước` : `Cả ${n} câu của chủ đề này trong các đề lớp ${g}`),
       appTopicEmpty: "Chưa có câu để ôn", appTopicNone: (t, g) => `Chủ đề “${t}” chưa có câu nào trong các đề có sẵn của lớp ${g}.`,
@@ -228,9 +229,10 @@
       // appWhen: lúc làm (diff: số ngày trước hôm nay, hm: giờ:phút, d/m: ngày, tháng), cũng là chữ "Hôm nay 12:43" của ago() trong js/app.js
       appPrev: (r, t) => `Lần trước: ${r}/${t} câu đúng`, appPrevPts: (r, t) => `Lần trước: ${r}/${t} điểm`, appPrevAuto: (r, t) => `Lần trước: ${r}/${t} điểm phần app chấm`, appPrevMode: { exam: "làm như thi", practice: "ôn luyện", part: "dừng giữa chừng" },
       // dòng tóm tắt của màn mở đề (Phiên UX17, X54): "28 câu · 50 phút · chấm thang 10 điểm như đề thật." hay "25 câu · 40 phút · có lời giải
-      // từng câu."; lời dặn dài của đề thu gọn trong #qNote (appNoteHead, appNoteSub là dòng summary)
+      // từng câu."; đề mà mọi câu là tự luận: "12 câu tự luận tự chấm · …" (appEssayAll, Phiên UX31, X111); lời dặn dài của đề thu gọn trong
+      // #qNote (appNoteHead, appNoteSub là dòng summary; đề định kì, đề tự soạn: appNoteTerm, vì lời dặn chỉ ghi phạm vi; X112)
       appMin: (m) => `${m} phút`, appSol: "có lời giải từng câu", appScoredLine: (m) => `chấm thang ${m} điểm như đề thật`,
-      appNoteHead: "Lời dặn của đề", appNoteSub: "Cấu trúc, phạm vi, cách chấm",
+      appNoteHead: "Lời dặn của đề", appNoteSub: "Cấu trúc, phạm vi, cách chấm", appNoteTerm: "Phạm vi và điều cần biết",
       appWhen: (diff, hm, d, m) => (diff <= 0 ? "Hôm nay " + hm : diff === 1 ? "Hôm qua " + hm : `${d}/${m} ${hm}`),
       appDur: (s) => (s < 60 ? `${s} giây` : `${Math.round(s / 60)} phút`),
       appChoose: "Chọn cách làm", appPractice: "Ôn luyện", appPracticeNote: "Xem đáp án và lời giải ngay sau mỗi câu. Không tính giờ.",
@@ -264,11 +266,12 @@
       psgTitle: "Read and answer", psgFor: (n) => (n === 1 ? "For 1 question" : `For ${n} questions`), psgHide: "Hide", psgShow: "Show",
       fillAria: "Your answer", negHint: "For a negative number, type the minus sign first, for example -12.", numSign: "Add or remove the minus sign", numSlash: "Add a fraction bar", numAria: "Your answer",
       numHint: "Write a fraction as a/b, for example 3/4. Use a decimal point, for example 2.5.", tf4Label: "True or false? Choose for each sentence", tf4Group: (c) => `Sentence ${c}`,
+      ptLabel: (p, n) => `${p}\u00a0${n === 1 ? "point" : "points"}`,
       matchLabel: "Match", orderLabel: "Put in order", orderYours: "Your order", essayLabel: "Writing · self-check", essayAria: "Your writing",
       essayPh: "Write here, or on paper.", essayNote: "Writing is not counted in your average score.",
       essayExam: "After you finish, read the guide and mark your own work.", essayPractice: "Tap See the guide to mark your own work.",
       needTf4: "Choose True or False for all 4 sentences", needMatch: "Match all the items in the left column", needOrder: "Put all the items in order", needAnswer: "Answer the question first", needTail: ", or tap Skip.",
-      rubricHead: (m, n) => `Marking guide · ${m} ${n === 1 ? "point" : "points"}`, rubricPts: (p, n) => `(${p} ${n === 1 ? "point" : "points"})`, lvNone: "Not yet", lvPart: "Partly", lvFull: "Fully",
+      rubricHead: (m, n) => `Marking guide · ${m} ${n === 1 ? "point" : "points"}`, rubricPts: (p, n) => `(${p}\u00a0${n === 1 ? "point" : "points"})`, lvNone: "Not yet", lvPart: "Partly", lvFull: "Fully",
       selfSum: (g, m, n) => `My score: <b>${g}/${m} ${n === 1 ? "point" : "points"}</b>`, selfPick: "Choose a level for each part to get your score.",
       rpLink: "Report a problem", rpDone: "Reported", rpHead: "What's wrong with this question?", rpReason: "Reason",
       reasons: { wrong: "Wrong answer", unclear: "Confusing question", typo: "Spelling mistake", other: "Other" },
@@ -293,7 +296,7 @@
       editNote: "You have answered this question. To change it, choose again and tap Answer.", backRecap: "Back to review",
       keyHint: (n) => `Press 1–${n} to choose, Enter to go on`,
       allBtn: "See the whole test", allIntro: (n, p, v, paper) => `${n} ${n === 1 ? "part" : "parts"}, ${p} ${v === 1 ? "point" : "points"}.${paper ? " Work on paper, then mark each part after you finish." : ""}`,
-      allDone: "Finish and mark", allBack: "Back to the question",
+      allDone: "Finish and mark", allBack: "Back to the question", allCont: "(continued)",
       essayLeft: (n) => `${n} writing ${n === 1 ? "question" : "questions"}: you mark ${n === 1 ? "it" : "them"} right after you finish, using the guide for each point.`,
       modeExam: "Test mode", modePractice: "Practice", noneDone: "You haven't answered any questions, so no score is saved.", again: "Try again", newTest: "New test", home: "Go to home",
       praise: (d, nm) => (d >= 9 ? `Excellent${nm}!` : d >= 8 ? `Great job${nm}!` : d >= 6.5 ? `Good work${nm}! Keep it up.` : d >= 5 ? `Nice try${nm}! A bit more practice and you'll get there.` : `Don't worry${nm}. Read the guides and try again.`),
@@ -310,7 +313,7 @@
       saveSelf: "Save my score", notMarked: "not marked", selfSaved: (g, m, n) => `Self-check score saved: ${g}/${m} ${n === 1 ? "point" : "points"}.`, selfNoAvg: "Not counted in your average score.",
       selfNeed: "Choose a level for each part of at least one question, then tap Save.",
       markHead: (b, i, n) => `Mark your work: ${b} · ${i} of ${n}`, markHint: "Put your paper next to the screen. Choose the level that matches your work for each point.",
-      markNext: (b) => `${b} →`, markDone: (k, n) => (k === n && n > 1 ? `Marked all ${n} parts` : `Marked ${k} of ${n} ${n === 1 ? "part" : "parts"}`),
+      markNext: (b) => `${b}\u00a0→`, markPrev: (b) => `←\u00a0${b}`, markDone: (k, n) => (k === n && n > 1 ? `Marked all ${n} parts` : `Marked ${k} of ${n} ${n === 1 ? "part" : "parts"}`),
       markLater: (d) => `You can mark it later: this test is kept for ${d}\u00a0days on this device.`, againAsk: "Try the whole test again? Marking you haven't saved will be dropped.",
       scoreLine: (r, t) => `${r}/${t} correct`, time: "Time: ", partNote: "True/false and matching questions are scored by part.",
       onlyEssay: "This round had only writing questions.", byTopic: "By topic", byLv: "By level", review: (n) => `Review mistakes (${n})`,
@@ -323,14 +326,14 @@
       cmpMoreAuto: (d, p) => `${d} ${d === "1" ? "point" : "points"} higher on the auto-marked part than last time (${p})`, cmpLessAuto: (d, p) => `${d} ${d === "1" ? "point" : "points"} lower on the auto-marked part than last time (${p})`,
       appHome: "Home", appGrade: (g) => `Grade ${g}`, english: "English", appRandom: "Mixed test",
       appPoolIntro: (n, all) => `A new test every time: ${n} questions from the ${all} in the tests, ones you haven't seen first`,
-      appCount: (n) => `${n} questions`, appEssayN: (n) => ` (${n} self-check writing ${n === 1 ? "question" : "questions"})`, appNotes: (s) => `Not enough questions in the bank this time: ${s}.`, appNotesToast: (s) => "Not enough questions in the bank: " + s,
+      appCount: (n) => `${n} questions`, appEssayN: (n) => ` (${n} self-check writing ${n === 1 ? "question" : "questions"})`, appEssayAll: (n) => `${n} self-check writing ${n === 1 ? "question" : "questions"}`, appNotes: (s) => `Not enough questions in the bank this time: ${s}.`, appNotesToast: (s) => "Not enough questions in the bank: " + s,
       appTopic: "Topic practice", appTopicIntro: (n, all, g) => (n < all ? `${n} questions on this topic from ${all} in the Grade ${g} tests, more of the ones you haven't done or often get wrong` : n === 1 ? `The only question on this topic in the Grade ${g} tests` : `All ${n} questions on this topic in the Grade ${g} tests`),
       appTopicEmpty: "No questions to practise yet", appTopicNone: (t, g) => `There are no questions on “${t}” in the Grade ${g} tests yet.`,
       appSaved: "Result saved", appSavedSelf: "Self-check score saved",
       appSent: "Saved and sent to your parents.", appPending: "Saved on this device. It will be sent to your parents when you're online.", appModScore: (r, t) => `${r}/${t} correct.`,
       appPrev: (r, t) => `Last time: ${r}/${t} correct`, appPrevPts: (r, t) => `Last time: ${r}/${t} points`, appPrevAuto: (r, t) => `Last time: ${r}/${t} points on the auto-marked part`, appPrevMode: { exam: "test mode", practice: "practice", part: "stopped early" },
       appMin: (m) => `${m} ${+m === 1 ? "minute" : "minutes"}`, appSol: "worked solutions for every question", appScoredLine: (m) => `marked out of ${m} like the real exam`,
-      appNoteHead: "Test notes", appNoteSub: "Structure, scope, marking",
+      appNoteHead: "Test notes", appNoteSub: "Structure, scope, marking", appNoteTerm: "Scope and what to know",
       appWhen: (diff, hm, d, m) => (diff <= 0 ? "Today " + hm : diff === 1 ? "Yesterday " + hm : `${d} ${MONTHS[m - 1]} ${hm}`),
       appDur: (s) => (s < 60 ? `${s} ${s === 1 ? "second" : "seconds"}` : `${Math.round(s / 60)} ${Math.round(s / 60) === 1 ? "minute" : "minutes"}`),
       appChoose: "Choose a mode", appPractice: "Practice", appPracticeNote: "See the answer and guide right after each question. No timer.",
@@ -405,8 +408,8 @@
   // "Unit N" của chủ đề Tiếng Anh giữ liền như "Đề N" (Phiên UX26, X87); "Bài N", "Lớp N" và khoảng số "1–37" cũng giữ liền (U+2060, kí tự
   // nối không có bề rộng, sau gạch nối đứng giữa hai số; Phiên UX29); tên riêng (mọi tiếng viết hoa) đứng ngay trước năm giữ liền với năm, cả
   // cụm tối đa 16 kí tự để không tràn tiêu đề ở 360px: nơi ra đề chung "Hà Nội 2026", "TP.HCM 2026" (Phiên K6; "Ho Chi Minh City" / "2027 …"
-  // thì ngắt trước năm), nên thêm tỉnh ở PLACES không phải sửa nb; "Theo đề" đứng trước nơi cũng giữ liền
-  const nb = (s) => String(s).replace(/ (?=·)/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Theo đề|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(?:\p{Lu}[\p{L}.]* )+(?=\d{4}(?!\d))/gu, (x) => (x.length > 17 ? x : x.trim().replace(/ /g, "\u00a0") + (x.length > 12 ? " " : "\u00a0"))).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
+  // thì ngắt trước năm), nên thêm tỉnh ở PLACES không phải sửa nb; "Theo đề" đứng trước nơi cũng giữ liền; mũi tên "→" liền với chữ trước nó (UX31)
+  const nb = (s) => String(s).replace(/ (?=[·→])/g, "\u00a0").replace(/(?:Đề|Bài|Lớp|Test|Unit) (?=\d)|Đề trộn|Theo đề|Mixed test|Giữa kì II?|Cuối kì I|Cuối năm|Mid-term [12]|End-of-term 1|End-of-year/g, (x) => x.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).replace(/(?:\p{Lu}[\p{L}.]* )+(?=\d{4}(?!\d))/gu, (x) => (x.length > 17 ? x : x.trim().replace(/ /g, "\u00a0") + (x.length > 12 ? " " : "\u00a0"))).replace(/(\d[–-])(?=\d)/g, "$1\u2060");
   /* Chữ của câu khi hiện ra (câu hỏi, các ô, đáp án, câu trả lời, lời giải, đoạn đọc, thang tự chấm, chủ đề), dùng sau esc():
      1. số ngăn hàng nghìn bằng khoảng trắng ("1 200", "987 650"): khoảng trắng giữa các nhóm số thành khoảng trắng không ngắt, để số không
         bị tách ra hai dòng ở màn hình hẹp;
@@ -418,6 +421,8 @@
      4. chỉ số dưới viết bằng "_": "F_ms", "U_vào1", "qV_M" hiện chữ nhỏ dưới dòng (<sub>, css/app.css): một chữ cái Latinh hay Hi Lạp (có thể
         thêm một chữ hoa hoặc "đ"), "_", một đến năm chữ, số. Giữ nguyên kiểu gen ("A_B_", "A_bb", "aaB_"; isGene), tên biến ("so_ban",
         "ma_lop"), chỗ trống "___". "U_bI" là U_b nhân I: chữ hoa cuối đứng sau chữ thường là đại lượng kế tiếp.
+     5. dấu "·" (nhân, hay ngăn hai phần) liền với chữ trước nó, để dòng dưới không mở đầu bằng "·" ("A · B = A"); dấu trọng âm "ˈ", "ˌ" của phiên
+        âm liền với chữ trước nó bằng U+2060 (trình duyệt coi chỗ trước dấu này là chỗ ngắt được: "ar" / "ˈrive"; Phiên UX31, X112).
      Kết quả là HTML (có <sub>): gán bằng innerHTML, không textContent; đặt trong một <span> khi ô chứa là khung flex (.opt, .grow), không thì
      <sub> thành một mục riêng, tách khỏi chữ; không dùng cho aria-label, hình. Dữ liệu, Quiz.key, Quiz.text giữ
      khoảng trắng thường và "_"; cách chấm không đổi (fillRight, numVals coi U+00A0 như khoảng trắng thường). Quiz.nbNum cho js/app.js. Hai bài
@@ -434,15 +439,16 @@
   const subTxt = (m, pre, a, b) => { const x = /^(\p{Ll}+)(\p{Lu})$/u.exec(b) || [b, b, ""]; return isGene(a, b) ? m : `${pre}${a}<sub>${x[1]}</sub>${x[2]}`; };
   // cả cụm trong ngoặc, kể hai dấu ngoặc, tối đa 18 kí tự ("&lt;" của esc() là một kí tự, dấu ";" của nó không phải dấu ngăn)
   const pairTxt = (g) => { const t = g.replace(/&\w+;/g, "&"); return t.includes(";") && t.length <= 18 ? g.replace(/ /g, "\u00a0") : g; };
-  const nbNum = (s) => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(UNIT_RE, "$1\u00a0").replace(/[([][^()[\]]*;[^()[\]]*[)\]]/g, pairTxt).replace(SUB_RE, subTxt);
+  const nbNum = (s) => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(UNIT_RE, "$1\u00a0").replace(/[([][^()[\]]*;[^()[\]]*[)\]]/g, pairTxt).replace(SUB_RE, subTxt).replace(/ (?=·)/g, "\u00a0").replace(/(\S)(?=[ˈˌ])/g, "$1\u2060");
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const range = (n) => [...Array(n).keys()];
   // xáo đến khi khác thứ tự gốc (để câu nối cột, sắp xếp không có sẵn đáp án)
   const mix = (n) => { let a = range(n); for (let k = 0; k < 20 && n > 1 && a.every((v, i) => v === i); k++) a = shuffle(a); return a; };
   const fmtTime = (s) => { s = Math.max(0, Math.round(s)); return String((s / 60) | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
   const r2 = (x) => Math.round(x * 100) / 100;
-  // số kiểu Việt Nam: 12,5; từ 10 000 thì ngăn hàng nghìn bằng khoảng trắng. lang "en" (đề Tiếng Anh, TA2): 12.5 và 10,000
-  const fmtN = (x, lang) => { const [i, d] = String(Math.abs(r2(x))).split("."), en = lang === "en"; return (x < 0 ? "-" : "") + (i.length > 4 ? i.replace(/\B(?=(\d{3})+$)/g, en ? "," : " ") : i) + (d ? (en ? "." : ",") + d : ""); };
+  // số kiểu Việt Nam: 12,5; từ 10 000 thì ngăn hàng nghìn bằng khoảng trắng; số âm có dấu trừ "−" (U+2212) như trong đề bài (L80, Phiên UX31;
+  // con gõ "-", "−" hay "–" đều chấm được: numVals). lang "en" (đề Tiếng Anh, TA2): 12.5 và 10,000
+  const fmtN = (x, lang) => { const [i, d] = String(Math.abs(r2(x))).split("."), en = lang === "en"; return (x < 0 ? "−" : "") + (i.length > 4 ? i.replace(/\B(?=(\d{3})+$)/g, en ? "," : " ") : i) + (d ? (en ? "." : ",") + d : ""); };
   const normT = (s) => String(s).normalize("NFC").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").replace(/[.!?;:,]+$/, "").trim().toLowerCase();
   const isNum = (s) => /^[-−–]?\s*\d[\d\s.,]*$/.test(String(s).trim());
   const isNeg = (s) => /^\(?\s*[-−–]\s*\d/.test(String(s).trim()); // số âm: "-7", "(−7)" (L30)
@@ -778,11 +784,13 @@
   }
   // Chữ đáp án theo bảng chữ L (mặc định tiếng Việt: Quiz.text dùng cho bản chụp câu bị báo).
   const yn = (v, L) => (v == null ? "?" : v ? (L || TXT.vi).tfYes : (L || TXT.vi).tfNo);
-  function correctText(q, L) {
+  // Số âm in dấu trừ "−" như đề bài (L80); raw (bản chụp Quiz.text): như trước Phiên UX31, để bản chụp cũ và mới của cùng một câu giống nhau.
+  function correctText(q, L, raw) {
     L = L || TXT.vi;
+    const num = (a) => (typeof a === "number" ? (raw ? fmtN(a, L.lang).replace("−", "-") : fmtN(a, L.lang)) : raw ? String(a).trim() : String(a).trim().replace(/^-/, "−"));
     switch (q.type) {
       case "fill": return q.ans[0];
-      case "num": return (typeof q.ans === "number" ? fmtN(q.ans, L.lang) : String(q.ans).trim()) + (q.unit ? " " + q.unit : "") + (q.tol ? L.tol(fmtN(q.tol, L.lang)) : "");
+      case "num": return num(q.ans) + (q.unit ? " " + q.unit : "") + (q.tol ? L.tol(fmtN(q.tol, L.lang)) : "");
       case "tf4": return q.a.map((v, i) => `${ABCD[i]}) ${yn(v, L)}`).join("; ");
       case "match": return q.l.map((l, i) => `${l} → ${q.r[i]}`).join("; ");
       case "order": return q.o.join(" → ");
@@ -851,7 +859,7 @@
     if (q.type === "mc") s += " · " + (q.o || []).map((o, i) => (i ? "– " : "✓ ") + o).join(" · ");
     else if (q.type === "tf") s += " · Đáp án: " + yn(typeof q.a === "boolean" ? q.a : q.a === 0);
     else if (q.type === "essay") s += q.x ? " · Gợi ý: " + q.x : "";
-    else if (q.type) s += " · Đáp án: " + correctText(q);
+    else if (q.type) s += " · Đáp án: " + correctText(q, null, true);
     s = s.replace(/\s+/g, " ").trim();
     return s.length > 500 ? s.slice(0, 499) + "…" : s;
   }
@@ -898,6 +906,10 @@
     // Dòng nhãn trên câu (UX1): "môn · chủ đề", dạng phức tạp ghi thêm cách làm. Đề Tiếng Anh ghi môn bằng tiếng Anh; đề không ghi môn thì tên đề.
     const subj = bank.subject ? (lang === "en" && EN_SUBJECTS.includes(foldS(bank.subject)) ? L.english : bank.subject) : ttl;
     const INSTR = { tf4: L.tf4Label, match: L.matchLabel, order: L.orderLabel, essay: L.essayLabel };
+    // tên ngắn của một phần: chữ trước dấu chấm đầu tiên ("Phần III. Trả lời ngắn" → "Phần III", "Bài 5. Chọn cách nào?" → "Bài 5"; "Đọc hiểu" giữ nguyên);
+    // dùng ở nhãn câu, nút "← Bài I", "Bài III →" của khối chấm từng bài
+    const partShort = (x) => String(x || "").split(".")[0].trim();
+    const PT_TAIL = /\s*\(\s*[\d.,]+\s*(?:điểm|points?)\s*\)\s*$/iu; // phần điểm ở cuối tiêu đề đoạn chung: "Bài 1 (1,5 điểm)"
     const passages = bank.passages || {};
     // Câu dùng chung một đoạn đọc đứng liền nhau, giữ thứ tự trong đề; các nhóm và câu lẻ thì xáo. Đề tính điểm (bank.pts, Phiên K5)
     // không xáo thứ tự câu (Phần I → II → III, như đề thi), vẫn xáo phương án; màn kết quả chấm theo điểm (grade), trừ lượt ôn lại câu sai.
@@ -1053,7 +1065,9 @@
           // mọi đáp án là số không âm: mở bàn phím số trên điện thoại (UX1). Có đáp án âm (L30): bàn phím số thập phân của iPhone
           // không có dấu trừ, nên dùng bàn phím thường và nhắc cách gõ dưới câu, như bài ôn dạng trang.
           const neg = (q.ans || []).some(isNeg), numeric = (q.ans || []).length && q.ans.every(isNum) && !neg;
-          return `<div class="${qcls}">${parts[0]}<input class="blank" id="qzFill" autocomplete="off" spellcheck="false" aria-label="${L.fillAria}"${numeric ? ' inputmode="decimal"' : ""}>${parts.slice(1).join("___")}</div>${fig(q.svg)}${neg ? `<p class="small muted">${L.negHint}</p>` : ""}`;
+          // Ô rộng theo chữ con đã gõ (Phiên UX31, X110; css/app.css .blank, growBlank): câu trả lời dài hơn một hàng (viết lại câu tiếng Anh, tới 36
+          // kí tự) thì xuống dòng trong ô nên thấy đủ để soát lại; textarea một hàng, Enter vẫn là nút chính.
+          return `<div class="${qcls}">${parts[0]}<textarea class="blank" id="qzFill" rows="1" autocomplete="off" spellcheck="false" aria-label="${L.fillAria}"${numeric ? ' inputmode="decimal"' : ""}></textarea>${parts.slice(1).join("___")}</div>${fig(q.svg)}${neg ? `<p class="small muted">${L.negHint}</p>` : ""}`;
         }
         case "num":
           // bàn phím số thập phân của iPhone không có "-" và "/": nút ± và nút "/" (L29) cạnh ô; nút "/" có ở mọi câu, để không lộ đáp án là phân số
@@ -1084,6 +1098,15 @@
             <div class="opts${wide ? " wide" : ""}">${q.order.map((oi, k) => `<button class="opt" data-o="${oi}"><span class="k">${LET[k]}</span><span>${nbNum(esc(q.o[oi]))}</span></button>`).join("")}</div>`;
         }
       }
+    }
+    /* Ô điền ở trình duyệt chưa có field-sizing: content (Safari trước 26.2, Firefox): đo chữ bằng canvas rồi đặt chiều rộng (css giữ ít nhất 9.2rem,
+       nhiều nhất hết hàng) và chiều cao theo số dòng. Không theo đáp án, nên không lộ độ dài. */
+    function growBlank(t) {
+      if (!t || t.tagName !== "TEXTAREA" || (window.CSS && CSS.supports && CSS.supports("field-sizing", "content"))) return;
+      const cs = getComputedStyle(t), c = document.createElement("canvas").getContext("2d");
+      c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      t.style.width = Math.ceil(c.measureText(t.value).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) + 4 + "px"; // 4: chỗ cho con trỏ
+      t.style.height = "auto"; t.style.height = t.scrollHeight + t.offsetHeight - t.clientHeight + "px";
     }
     const blank = (q) => (q.type === "tf4" ? [null, null, null, null] : q.type === "match" ? q.l.map(() => null) : q.type === "order" ? [] : q.type === "fill" || q.type === "num" || q.type === "essay" ? "" : null);
     const filled = (q, c) => (q.type === "tf4" || q.type === "match" ? c.every((v) => v != null) : q.type === "order" ? c.length === q.o.length : q.type === "essay" ? true : c != null && String(c).trim() !== "");
@@ -1200,7 +1223,10 @@
       S.cur = reopen ? (Array.isArray(prev.g) ? prev.g.slice() : prev.g) : blank(q); S.checked = false; S.recap = false; S.all = false;
       const inRound = S.from === "round" && S.round.includes(S.i) && !reopen;
       // nhãn trên câu (môn · chủ đề · cách làm) là chữ lấy từ dữ liệu: .label.as-is giữ đúng chữ hoa, chữ thường ("y = ax²"; Phiên UX17, X55),
-      // như nhãn đầu màn kết quả (tên đề · cách làm); từ Phiên UX26 (X81) mọi .label viết thường, lớp as-is không còn kiểu riêng
+      // như nhãn đầu màn kết quả (tên đề · cách làm); từ Phiên UX26 (X81) mọi .label viết thường, lớp as-is không còn kiểu riêng.
+      // Đề tính điểm, làm như thi (Phiên UX31, X116): phần và điểm của câu thay môn và chủ đề ("Phần II · 1 điểm · Đúng hay sai? …"): đề thật không ghi
+      // chủ đề (gợi ý cách làm), con cần biết câu thuộc phần nào, mấy điểm để chia thời gian. Ôn luyện, "Ôn lại câu sai", đề khác giữ môn, chủ đề.
+      const tag = exam && scored ? [partShort(q.part), ptOf(q) ? L.ptLabel(N(ptOf(q)), ptOf(q)) : ""] : [subj, q.topic];
       el.innerHTML = `<div class="stack"${LANG}>
         <div class="row between qz-top">${exam ? "" : `<button class="linkbtn" id="qzExit">${L.exit}</button>`}
           <div class="row">${timerHtml()}<button type="button" class="btn ghost sm qz-prog" id="qzProg" aria-expanded="false" aria-controls="qzGrid"><span>${L.progress(S.i + 1, qs.length)}</span>${CHEV}</button></div>
@@ -1210,7 +1236,7 @@
         ${q.p && passages[q.p] ? passageHtml(q.p) : ""}
         <section class="qcard">
           ${inRound ? `<span class="tag warn qz-left">${L.leftTag(S.round.indexOf(S.i) + 1, S.round.length)}</span>` : ""}
-          <div class="label as-is">${nb(nbNum(esc([subj, q.topic, INSTR[q.type]].filter(Boolean).join(" · "))))}</div>
+          <div class="label as-is">${nb(nbNum(esc(tag.concat(INSTR[q.type]).filter(Boolean).join(" · "))))}</div>
           ${body(q)}
           ${q.type === "mc" || q.type === "tf" ? `<p class="small muted key-hint" id="qzKeys"${kbUsed ? "" : " hidden"}>${L.keyHint(q.o.length)}</p>` : ""}
           ${exam && reopen ? `<p class="small muted" id="qzEditNote">${L.editNote}</p>` : ""}
@@ -1235,7 +1261,12 @@
       if (ps) ps.addEventListener("toggle", () => { S.psgOpen[ps.dataset.p] = ps.open; ps.querySelector(".psg-t").textContent = ps.open ? L.psgHide : L.psgShow; });
       if (q.type === "mc" || q.type === "tf") $$(".opt").forEach((b) => (b.onclick = () => { if (S.checked) return; $$(".opt").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); S.cur = +b.dataset.o; }));
       const inp = $("#qzFill") || $("#qzNum");
-      if (inp) { inp.oninput = () => (S.cur = inp.value); inp.onkeydown = (e) => { if (e.key === "Enter") go.click(); }; setTimeout(() => inp.focus({ preventScroll: true }), 50); }
+      if (inp) {
+        // chữ dán có xuống dòng thì nối thành một dòng; Enter không xuống dòng mà bấm nút chính, như ô một dòng
+        inp.oninput = () => { if (/\n/.test(inp.value)) inp.value = inp.value.replace(/\s*\n\s*/g, " "); S.cur = inp.value; growBlank(inp); };
+        inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); go.click(); } };
+        setTimeout(() => inp.focus({ preventScroll: true }), 50);
+      }
       if ($("#qzSign")) $("#qzSign").onclick = () => { if (S.checked) return; const v = inp.value.trim(); inp.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, "") : "-" + v; S.cur = inp.value; inp.focus({ preventScroll: true }); };
       // nút "/" (L29): thêm "/" vào chỗ con trỏ (ô đã có "/" thì thôi), rồi trả focus về ô như nút ±
       if ($("#qzSlash")) $("#qzSlash").onclick = () => {
@@ -1335,7 +1366,7 @@
       }
       if (reopen) { // vẽ sẵn câu trả lời cũ (nối cột, sắp xếp đã vẽ theo S.cur ở trên)
         if (q.type === "mc" || q.type === "tf") $$(".opt").forEach((b) => b.classList.toggle("sel", +b.dataset.o === S.cur));
-        if (inp) inp.value = S.cur == null ? "" : S.cur;
+        if (inp) { inp.value = S.cur == null ? "" : S.cur; growBlank(inp); }
         if ($("#qzEssay")) $("#qzEssay").value = S.cur || "";
         if (q.type === "tf4") $$(".tf4 .opt").forEach((b) => { const on = S.cur[+b.dataset.i] === (b.dataset.v === "1"); b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); });
         if (!exam) reveal();
@@ -1393,35 +1424,47 @@
       return [a ? L.leftWarn(a) : "", e ? L.essayLeft(e) : ""].filter(Boolean).join(" ");
     }
     /* Trang cả đề (Phiên UX18, X56; khung W1): đọc cả đề theo thứ tự, không có ô trả lời. Đầu trang .all-head: tên đề (.label.as-is) và dòng
-       "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." (đề có câu chấm tự động: chỉ câu đầu). Mỗi bài một thẻ
-       section.all-part (allCards): câu dùng chung một đoạn chung là một thẻ, tiêu đề là tên đoạn chung ("Bài 1 (1,5 điểm)"), rồi đoạn chung,
-       hình; câu không có đoạn chung đứng liền nhau cùng phần là một thẻ, tiêu đề là tên phần (không có phần: "Câu N"). Mỗi câu .all-q: đề bài
-       kèm điểm của câu (chữ nhỏ muted), hình, các phương án (trắc nghiệm, đúng/sai 4 ý, nối cột, sắp xếp: theo thứ tự đã xáo của lượt).
+       "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." (đề có câu chấm tự động: chỉ câu đầu; số bài đếm theo phần). Câu
+       cùng phần đứng liền nhau, cùng đoạn chung (hay cùng không có) là một thẻ section.all-part (allCards). Mọi thẻ cùng kiểu tiêu đề (Phiên UX31,
+       X111; cardHead): h3 là tên phần, "(2 điểm)" chữ mờ là điểm cả phần; phần nối sang thẻ sau thì thẻ đó ghi "(tiếp)"; dòng dưới p.all-src là tên
+       văn bản của đoạn chung (srcOf; "Bài 1 (1,5 điểm)" chỉ nhắc lại số bài thì bỏ). Rồi đoạn chung, hình. Mỗi câu .all-q: đề bài kèm điểm của câu
+       (chữ nhỏ muted), hình, các phương án (trắc nghiệm, đúng/sai 4 ý, nối cột, sắp xếp: theo thứ tự đã xáo của lượt). Câu chưa tự có số ("1)", "a)",
+       "Câu 5.": OWN_NO) thì mở đầu bằng "Câu 7.", đúng số ở bảng câu, để con biết ghi câu mấy vào giấy; bài chỉ có một câu ("Bài 6. Toán thực tế")
+       thì số bài ở tiêu đề đã là số của câu.
        Hàng trên cùng: đồng hồ, "Nộp bài" (#qzSubmit, hỏi lại như confirmExit). Cuối trang: đề làm ra giấy nút chính #qzAllDone "Làm xong,
        chấm bài" (cùng việc với "Nộp bài"); đề có câu chấm tự động (mở từ #qzAll trong bảng số câu) #qzAllBack "Về câu đang làm". Vẫn thuộc
        lượt đang làm: đồng hồ chạy, chế độ tập trung giữ nguyên, lượt dở lưu kèm all: true (làm tiếp thì mở lại trang này). */
     const allCards = () => qs.reduce((out, q, i) => {
-      const last = out[out.length - 1], p = q.p && passages[q.p] ? q.p : null;
-      if (last && (p ? last.p === p : !last.p && q.part && last.part === q.part)) last.list.push(i);
-      else out.push({ p, part: p ? "" : q.part || "", list: [i] });
+      const last = out[out.length - 1], p = q.p && passages[q.p] ? q.p : null, part = q.part || "";
+      if (last && last.p === p && last.part === part && (p || part)) last.list.push(i);
+      else out.push({ p, part, list: [i], more: !!part && out.some((c) => c.part === part) });
       return out;
     }, []);
+    const inPart = (part) => qs.filter((q) => (q.part || "") === part), sumPt = (list) => r2(list.reduce((a, q) => a + ptOf(q), 0));
+    // tên văn bản của đoạn chung p ở dòng dưới tên phần: bỏ tên phần đứng đầu ("Phần I. Đọc hiểu: «Giao thừa…»"); chỉ là số bài và điểm thì rỗng
+    const srcOf = (p, part) => { const t = String(p.title || "").trim(), base = t.replace(PT_TAIL, ""); return base === part || base === partShort(part) ? "" : t.startsWith(part + ":") ? t.slice(part.length + 1).trim() : t; };
+    function cardHead(c) {
+      const p = c.p ? passages[c.p] : null, pts = sumPt(c.part ? inPart(c.part) : c.list.map((i) => qs[i])), src = p && c.part ? srcOf(p, c.part) : "";
+      return `<h3>${nbNum(esc(c.part || (p && p.title) || L.qN(c.list[0] + 1)))} <span class="all-tot">${c.more ? L.allCont : L.rubricPts(N(pts), pts)}</span></h3>${src ? `<p class="all-src">${nbNum(esc(src))}</p>` : ""}`;
+    }
+    const OWN_NO = /^\s*(?:(?:Câu|Question)\s+\d|(?:\d+\p{L}?|\p{L})\))/u, BAI = /^(?:Bài|Exercise)\s+(?:\d+|[IVXLC]+)(?![\p{L}\p{N}])/u;
+    const noOf = (q, i) => (OWN_NO.test(q.q) || (BAI.test(q.part || "") && inPart(q.part).length === 1) ? "" : `<b>${L.qN(i + 1)}.</b> `);
     function allQ(i) {
       const q = qs[i], pt = ptOf(q), T = (s) => nbNum(esc(s)), list = (xs) => `<ul class="all-opts">${xs.join("")}</ul>`, col = (n) => `<div class="small muted">${L.mtCols[n]}</div>`;
       const opts = q.type === "mc" ? list(q.order.map((oi, k) => `<li><b>${LET[k]}.</b> ${T(q.o[oi])}</li>`))
         : q.type === "tf4" ? list(q.o.map((s, k) => `<li><b>${ABCD[k]})</b> ${T(s)}</li>`))
         : q.type === "match" ? col(0) + list(q.l.map((s, k) => `<li><b>${k + 1}.</b> ${T(s)}</li>`)) + col(1) + list(q.rOrder.map((ri, k) => `<li><b>${LET[k]}.</b> ${T(q.r[ri])}</li>`))
         : q.type === "order" ? list(q.pOrder.map((k) => `<li>${T(q.o[k])}</li>`)) : "";
-      return `<div class="all-q"><p>${T(q.q)}${pt ? ` <span class="small muted all-pt">${L.rubricPts(N(pt), pt)}</span>` : ""}</p>${fig(q.svg)}${opts}</div>`;
+      return `<div class="all-q"><p>${noOf(q, i)}${T(q.q)}${pt ? ` <span class="small muted all-pt">${L.rubricPts(N(pt), pt)}</span>` : ""}</p>${fig(q.svg)}${opts}</div>`;
     }
     function renderAll() {
       S.all = true; S.recap = false;
       const cards = allCards();
       el.innerHTML = `<div class="stack"${LANG}>
         <div class="row between qz-top"><div class="row">${timerHtml()}</div><button class="btn ghost sm" id="qzSubmit">${L.submit}</button></div>
-        <div class="panel all-head"><div class="label as-is">${nb(nbNum(esc(ttl)))}</div><p>${L.allIntro(cards.length, N(PTS), PTS, paper)}</p></div>
+        <div class="panel all-head"><div class="label as-is">${nb(nbNum(esc(ttl)))}</div><p>${L.allIntro(cards.filter((c) => !c.more).length, N(PTS), PTS, paper)}</p></div>
         ${cards.map((c) => { const p = c.p ? passages[c.p] : null;
-          return `<section class="panel all-part"><h3>${nbNum(esc(p ? p.title || L.psgTitle : c.part || L.qN(c.list[0] + 1)))}</h3>
+          return `<section class="panel all-part">${cardHead(c)}
             ${p && p.text ? `<div class="psg-text">${nbNum(esc(p.text))}</div>` : ""}${p ? fig(p.svg) : ""}${c.list.map(allQ).join("")}</section>`; }).join("")}
         <button class="btn main all-end" id="${paper ? "qzAllDone" : "qzAllBack"}">${paper ? L.allDone : L.allBack}</button>
         <div id="qzFb" aria-live="polite"></div>
@@ -1551,14 +1594,15 @@
         cmp = !same ? `<span class="tag">${L.cmpPrev(ps)}</span>` : d > 0 ? `<span class="tag ioe">${more(N(d), ps)}</span>` : d < 0 ? `<span class="tag warn">${less(N(-d), ps)}</span>` : `<span class="tag">${L.cmpSame(ps)}</span>`;
       }
       /* Đề tính điểm: bảng theo phần (#qzParts: điểm từng phần, phần có câu tự luận cộng điểm tự chấm khi đã chấm đủ các câu của phần)
-         và dòng tổng tạm tính (#qzTotal) khi đề có tự luận. Điểm tự chấm quy về pt của câu: được 1,5/2 ý thang chấm, câu pt 3 thì 2,25. */
+         và dòng tổng tạm tính (#qzTotal) khi đề có tự luận. Phần có câu tự luận có dòng nhỏ "gồm phần tự luận tự chấm"; đề mà mọi câu là tự
+         luận thì phần nào cũng vậy nên không ghi (Phiên UX31, X111). Điểm tự chấm quy về pt của câu: được 1,5/2 ý thang chấm, câu pt 3 thì 2,25. */
       const essAll = G ? range(qs.length).filter((i) => qs[i].type === "essay") : [];
       const selfPt = (i) => { const s = selfSum(i); return s && s.max ? (s.got / s.max) * ptOf(qs[i]) : null; };
       const selfIn = (list) => { const v = list.map(selfPt); return v.every((x) => x != null) ? r2(v.reduce((a, x) => a + x, 0)) : null; };
       const partsHtml = () => G.parts.map((p) => {
         const ess = essAll.filter((i) => (qs[i].part || "") === p.part), self = selfIn(ess), got = r2(p.got + (self || 0));
         return `<div class="qz-part"><div class="row between"><b>${nbNum(esc(p.part || L.partNone))}</b><b class="qz-pv">${N(got)}/${N(p.max)}</b></div>
-          <div class="bar"><i style="width:${p.max ? (got / p.max) * 100 : 0}%"></i></div>${ess.length ? `<span class="small muted">${self == null ? L.partWait : L.partSelf}</span>` : ""}</div>`;
+          <div class="bar"><i style="width:${p.max ? (got / p.max) * 100 : 0}%"></i></div>${ess.length && G.auto ? `<span class="small muted">${self == null ? L.partWait : L.partSelf}</span>` : ""}</div>`;
       }).join("");
       const totalTxt = () => { const s = selfIn(essAll), part2 = r2(essAll.reduce((a, i) => a + (selfPt(i) || 0), 0)); return s == null ? L.totalWait(N(r2(G.got + part2)), N(PTS)) : L.totalTmp(N(r2(G.got + s)), N(PTS)); };
       // đề toàn tự luận (Toán vào 10: 7 câu tự luận) không có điểm chấm tự động, vẫn có dòng tổng tạm tính
@@ -1580,7 +1624,8 @@
          câu tự luận: bài đã viết, gợi ý. ansHtml: đúng/sai 4 ý bốn dòng có chữ của ý, "Đáp án: Đúng"; nối cột từng cặp đúng "trái → phải";
          hai dạng này có dấu ✓, ✗ (rvMk) trước mỗi ý, mỗi cặp, chỗ sai ghi thêm "bạn chọn Sai", "bạn nối: …"; sắp xếp là danh sách đánh số
          theo thứ tự đúng, làm sai thì dưới là thứ tự của bạn có ✓, ✗ ở từng ô; dạng khác "Đáp án: …" như trước. Câu bỏ trống không có dấu.
-         rvLine: dòng nhỏ của summary; ba dạng trên ghi số ý đúng và điểm, không chép và gạch cả câu trả lời. */
+         rvLine: dòng nhỏ của summary; ba dạng trên ghi số ý đúng và điểm, không chép và gạch cả câu trả lời; câu bỏ trống ghi "(bỏ trống)" chữ mờ,
+         không gạch như câu trả lời sai (Phiên UX31, X112). */
       const html = (s) => nbNum(esc(s));
       const rvMk = (ok) => `<i class="rv-mk ${ok ? "ok" : "bad"}" role="img" aria-label="${L.rvMark[ok ? "ok" : "bad"]}">${MARK[ok ? "ok" : "bad"]}</i>`;
       const psgShut = (p) => `<details class="psg"><summary><span class="grow"><b>${html(passages[p].title || L.psgTitle)}</b></span><span class="psg-t small">${L.psgShow}</span></summary><div class="psg-body">${psgInner(p)}</div></details>`;
@@ -1605,8 +1650,9 @@
           : ansHtml(q, g) + (q.x ? `<div class="expl">${html(q.x)}</div>` : "")}${reportHtml(q)}`;
       };
       const rvLine = ({ q, g, pts }) => {
-        if (q.type !== "tf4" && q.type !== "match" && q.type !== "order") return `${L.yourAns}<s>${html(givenText(q, g, L))}</s> · ${L.rvTap}`;
-        if (!Array.isArray(g) || !g.length) return `${L.yourAns}${L.blank} · ${L.rvSee}`;
+        const parts = q.type === "tf4" || q.type === "match" || q.type === "order", none = parts ? !Array.isArray(g) || !g.length : g == null || g === "";
+        if (none) return `${L.yourAns}<span class="muted">${L.blank}</span> · ${parts ? L.rvSee : L.rvTap}`;
+        if (!parts) return `${L.yourAns}<s>${html(givenText(q, g, L))}</s> · ${L.rvTap}`;
         return `${q.type === "order" ? L.rvOrd : q.type === "tf4" ? L.tf4Part(hits(q, g), ...ptsOf(q, pts)) : L.mtPart(hits(q, g), q.l.length, ...ptsOf(q, pts))} · ${L.rvSee}`;
       };
       // câu cần xem lại, thu gọn: bấm mới xem đáp án và lời giải (UX1)
@@ -1630,17 +1676,17 @@
       // chỗ trống để app ghi bài đã gửi cho bố mẹ chưa (bản đám mây, UX6); lượt không lưu điểm (ôn lại câu sai, xem thử) để trống
       const saved0 = `<p class="saved" id="qzSaved" hidden></p>`;
       /* Chấm từng bài (Phiên UX18, X56; khung W3): đề tính điểm có câu tự luận, làm như thi (marking): màn kết quả mở đầu bằng khối
-         section.panel#qzMark, mỗi lần một bài: tiêu đề h2#qzMarkHead "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", thanh tiến độ, dòng nhắc, đoạn
-         chung của bài (dài hơn 300 kí tự thì thu gọn trong details.psg), các ý (.self-q: câu hỏi, bài đã viết trong app, gợi ý thu gọn
-         details.mk-guide "Xem gợi ý" kèm link báo câu sai, thang tự chấm như trước), nút chính #qzMarkNext "Bài 2 →" (tên ngắn của bài sau).
-         Bài cuối có nút #qzSelfSave "Lưu điểm tự chấm" thay cho nút đó: lưu như trước (saveMarks: saveSelf, onMarks). Lưu xong khối thu thành
+         section.panel#qzMark, mỗi lần một bài: tiêu đề h2#qzMarkHead "Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", thanh tiến độ, dòng nhắc, các ý
+         (.self-q: câu hỏi, bài đã viết trong app, gợi ý thu gọn details.mk-guide "Xem gợi ý" kèm link báo câu sai, thang tự chấm như trước), đoạn
+         chung (dài hơn 300 kí tự thì thu gọn trong details.psg) ngay trên câu đầu tiên dùng nó (Phiên UX31, X111: câu 7 của Ngữ văn tốt nghiệp
+         không đứng dưới bài thơ của câu 8), nút chính #qzMarkNext "Bài 2 →" (tên ngắn của bài sau). Từ bài thứ hai có nút viền #qzMarkPrev
+         "← Bài I" bên trái để về sửa bài trước, mức đã chọn còn nguyên. Bài cuối có nút #qzSelfSave "Lưu điểm tự chấm" thay cho nút chính: lưu như trước (saveMarks: saveSelf, onMarks). Lưu xong khối thu thành
          dòng "Đã chấm 7/7 bài" (số bài đã chấm đủ mọi ý trên số bài) và lời báo đã lưu (#qzSelfArea); đã chấm đủ mọi câu tự luận thì điểm to
          là điểm cả đề (phần app chấm cộng phần tự chấm quy về điểm của câu, trên thang của đề; lời khen theo điểm đó). Không có mục #qzSelf:
          thang tự chấm chỉ ở khối này. Bài (groups): các câu tự luận cùng part; câu không ghi part thì theo đoạn chung p, rồi từng câu; xếp theo
          câu đầu tiên của bài. Tên bài: tiêu đề của đoạn chung (cả bài một đoạn chung) bỏ phần điểm trong ngoặc khi tiêu đề có phần đó ("Bài 1
          (1,5 điểm)" → "Bài 1"); còn lại tên phần (không có: tiêu đề đoạn chung, rồi "Câu N"). Điểm của bài: tổng pt các câu tự luận của bài. */
       const marking = !!(exam && G && essays.length);
-      const PT_TAIL = /\s*\(\s*[\d.,]+\s*(?:điểm|points?)\s*\)\s*$/iu;
       const groups = !marking ? [] : essays.reduce((out, i) => {
         const q = qs[i], k = q.part ? "t:" + q.part : q.p && passages[q.p] ? "p:" + q.p : "q:" + i, g = out.find((x) => x.k === k);
         if (g) g.list.push(i); else out.push({ k, list: [i] });
@@ -1650,13 +1696,11 @@
         const t = p ? String(passages[p].title || "").trim() : "", m = PT_TAIL.exec(t);
         return { list, p, name: m && m.index > 0 ? t.slice(0, m.index) : qs[list[0]].part || t || L.qN(list[0] + 1), pts: r2(list.reduce((a, i) => a + ptOf(qs[i]), 0)) };
       });
-      // tên ngắn trên nút "Bài 2 →": phần trước dấu chấm của tên phần ("Bài 6. Toán thực tế" → "Bài 6", "Part III. Writing" → "Part III")
-      const shortName = (s) => { const m = /^(\S+\s+[0-9IVXLC]+)[.:]\s/.exec(s); return m ? m[1] : s; };
       const groupDone = (g) => g.list.every((i) => selfSum(i));
       const markedN = () => groups.filter(groupDone).length;
       let mk = atMark ? Math.min(R.mark, groups.length - 1) : 0, mkSaved = null; // bài đang chấm; điểm tự chấm đã lưu ({got, max})
-      // mở lại mà từ bài đó trở đi đã chấm hết, chỉ còn bài bỏ qua ở trước: mở bài bỏ qua đầu tiên (khối này chỉ có nút sang bài sau), để
-      // "Chấm tiếp còn 2 bài" không mở ra một bài đã chấm rồi hết đường về hai bài đó
+      // mở lại mà từ bài đó trở đi đã chấm hết, chỉ còn bài bỏ qua ở trước: mở bài bỏ qua đầu tiên, để "Chấm tiếp còn 2 bài" mở đúng bài còn
+      // phải chấm, không bắt con lùi từng bài
       const skipped = groups.findIndex((g) => !groupDone(g));
       if (atMark && skipped >= 0 && groups.slice(mk).every(groupDone)) mk = skipped;
       /* Giữ lượt đang chấm (Phiên 9af, L60): nộp bài rồi thì lượt dở thành lượt đang chấm: state như snap() (used: số giây lúc nộp) thêm mark
@@ -1673,12 +1717,13 @@
       const mkPsg = (p) => (String(passages[p].text || "").length > 300 ? psgShut(p) : psgInner(p));
       const markHtml = () => {
         if (mkSaved) return `<p><b>${L.markDone(markedN(), groups.length)}</b></p><div id="qzSelfArea"><div class="fb ok">${L.selfSaved(N(mkSaved.got), N(mkSaved.max), mkSaved.max)}</div></div>`;
-        const g = groups[mk], nx = groups[mk + 1];
+        const g = groups[mk], nx = groups[mk + 1], pv = groups[mk - 1], shown = new Set();
+        const psg = (p) => { if (!p || !passages[p] || shown.has(p)) return ""; shown.add(p); return `<div class="mk-psg">${mkPsg(p)}</div>`; }; // đoạn chung: một lần, ngay trên câu đầu tiên dùng nó
         return `<h2 id="qzMarkHead" tabindex="-1">${nb(nbNum(L.markHead(`${esc(g.name)} ${L.rubricPts(N(g.pts), g.pts)}`, mk + 1, groups.length)))}</h2>
           <div class="bar" aria-hidden="true"><i style="width:${((mk + 1) / groups.length) * 100}%"></i></div>
           <p class="small muted">${L.markHint}</p>
-          ${g.p ? mkPsg(g.p) : ""}${g.list.map(mkItem).join("")}
-          <div class="row mk-nav">${nx ? `<button class="btn main" id="qzMarkNext">${nbNum(esc(L.markNext(shortName(nx.name))))}</button>` : `<button class="btn main" id="qzSelfSave">${L.saveSelf}</button>`}</div>
+          ${g.list.map((i) => psg(qs[i].p) + mkItem(i)).join("")}
+          <div class="row mk-nav">${pv ? `<button class="btn ghost" id="qzMarkPrev">${nbNum(esc(L.markPrev(partShort(pv.name))))}</button>` : ""}${nx ? `<button class="btn main" id="qzMarkNext">${nbNum(esc(L.markNext(partShort(nx.name))))}</button>` : `<button class="btn main" id="qzSelfSave">${L.saveSelf}</button>`}</div>
           ${canSave ? `<p class="small muted" id="qzMarkLater">${L.markLater(opts.keepDays || 7)}</p>` : ""}
           <div id="qzSelfMsg" aria-live="polite"></div>`;
       };
@@ -1787,8 +1832,10 @@
           keepMark();
           wireRubric(box, () => { onRubric(); keepMark(); }); wireReport(box);
           wirePsg(box);
-          const nx = box.querySelector("#qzMarkNext"), sv = box.querySelector("#qzSelfSave");
-          if (nx) nx.onclick = () => { mk++; draw(); box.scrollIntoView({ block: "start" }); box.querySelector("#qzMarkHead").focus({ preventScroll: true }); };
+          const nx = box.querySelector("#qzMarkNext"), pv = box.querySelector("#qzMarkPrev"), sv = box.querySelector("#qzSelfSave");
+          const go = (d) => () => { mk += d; draw(); box.scrollIntoView({ block: "start" }); box.querySelector("#qzMarkHead").focus({ preventScroll: true }); };
+          if (nx) nx.onclick = go(1);
+          if (pv) pv.onclick = go(-1);
           if (sv) sv.onclick = () => {
             const s = saveMarks();
             if (!s) return;
