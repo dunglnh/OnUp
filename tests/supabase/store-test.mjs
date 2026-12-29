@@ -471,6 +471,8 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
     const p2 = L._mergeSeedEvents(p1.events, p1.seen);
     ok(!p2.changed.length && !p2.added.length, "mergeSeedEvents: đổi phạm vi rồi thì lần sau không đổi gì");
     ok(Object.keys(L._seedScopesOld).every((id) => id in now && L._seedScopesOld[id].split(" ").every((k) => /^[0-9a-z]{5,7}$/.test(k) && k !== L._scopeKey(now[id]))), "bảng phạm vi cũ: kì nào cũng còn trong lịch, không ghi nhầm mã của bản đang dùng");
+    const soMa = Object.values(L._seedScopesOld).reduce((n, x) => n + x.split(" ").length, 0); // bảng chỉ thêm, không bớt; so từng mã với lịch sử git: tests/pham-vi-cu.js
+    ok(Object.keys(L._seedScopesOld).length >= 38 && soMa >= 74, `bảng phạm vi cũ: ${soMa} mã, không ít hơn 74 mã của ngày 29/12/2026`);
     // LocalStore.load() với dữ liệu cũ trong localStorage (bản lưu trên máy)
     const Lb = browser({ realConfig: true, blank: true });
     Lb.localStorage.setItem("ontap_db_v1", JSON.stringify({ v: 1, settings: {}, users: [{ id: "a1", role: "admin", name: "Bố", salt: "s", pinHash: "h", pinLen: 4 }], events: oldEvents(), banks: [], results: [], seedBanksSeen: bankIds() }));
