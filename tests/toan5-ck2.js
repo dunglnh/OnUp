@@ -541,10 +541,11 @@ assert.ok(nhomCD("cd10") + nhomCD("cd11") > nhomCD("gk2") + nhomCD("ck1"), "ph�
 CHU_DE.forEach((t) => assert.ok(("chu-de:5:toan:" + t).length <= 80, "chữ chủ đề dài quá cho mã đề Ôn chủ đề: " + t));
 assert.deepEqual([...new Set(kho.map((q) => q.topic))].sort(), CHU_DE.slice().sort(), "chủ đề của kho đúng chữ của ma trận");
 // chủ đề ôn mang đúng chữ chủ đề của kho cuối kì I, giữa kì II; chủ đề mới không trùng chữ chủ đề của đề Toán 5 khác (đề “Ôn chủ đề” gộp
-// câu cùng chữ chủ đề của mọi đề lớp 5)
+// câu cùng chữ chủ đề của mọi đề lớp 5). Đề cuối năm soạn theo khung đề của Sở (toan5-ck2-hn2026…, Phiên N5-dc2-toan-tv) phải dùng đúng chữ
+// chủ đề của ma trận này nên không tính
 const khoCu = { ck1: bank("toan5-ck1-ngau-nhien"), gk2: bank("toan5-gk2-ngau-nhien") };
 Object.entries(khoCu).forEach(([k, b]) => assert.ok(b && b.pool, "thiếu kho " + k));
-{ const khac = new Set(BANKS.filter((b) => b.file === "5-toan.js" && !DE.concat(POOL).includes(b.id)).flatMap((b) => b.questions.map((q) => q.topic)));
+{ const khac = new Set(BANKS.filter((b) => b.file === "5-toan.js" && !DE.concat(POOL).includes(b.id) && !/^toan5-ck2-[a-z]+\d{4}$/.test(b.id)).flatMap((b) => b.questions.map((q) => q.topic)));
   CHU_DE.forEach((t) => { const p = phanCua(t);
     if (khoCu[p]) assert.ok(t in khoCu[p].pool.matrix, "chủ đề ôn phải đúng chữ chủ đề của kho " + p + ": " + t);
     else assert.ok(!khac.has(t), "chủ đề mới trùng chữ với đề Toán 5 khác: " + t); }); }

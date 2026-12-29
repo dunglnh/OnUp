@@ -14,7 +14,7 @@
 //   soatKhung(b): danh mục, khung từng câu, thang chấm, gộp lại so với điểm của đề thật, lời dặn, cách xưng hô, Quiz.grade;
 //   lay, la, mot, mc, hinh, dapSo, co: đọc đề bài bằng biểu thức chính quy, so đáp án, đúng một lựa chọn, đọc hình, đáp số, ý chấm thứ i có cụm;
 //   coCau (chữ có trong bài), soatTrich (mọi chữ trong “” có trong bài hay trong câu), docTV (chỗ dựa của câu đọc hiểu, lựa chọn sai không có trong bài);
-//   tinhLai(b, RIENG): hàm riêng của đề rồi thử lại mọi đẳng thức (Toán), mọi chữ trích (Tiếng Việt) → số chỗ đã thử; conThieu(): câu, hình chưa kiểm tra;
+//   tinhLai(b, RIENG, NGOAI): hàm riêng của đề rồi thử lại mọi đẳng thức (Toán), mọi chữ trích (Tiếng Việt; NGOAI: chữ không lấy từ bài) → số chỗ đã thử; conThieu(): câu, hình chưa kiểm tra;
 //   doLo(b, KHOA): đáp án, ý chính của câu này có ở lời dặn, đề bài, hình của câu khác, lời giải câu đứng trước → các dòng; dapAn(q): đáp án Toán đem dò;
 //   soTrung({ khongDau, chuoi, tap, quaNua }) → { nguyen, deBai, haiDe, kho, cauVan, sach, tenBai, soLieu }: các dòng trùng, script tự báo lỗi (nghĩa từng mục ở hàm). TU_CHUNG,
 //   khongDau, chuoi và lời báo “chuỗi 8 từ trùng câu của kho khác” phải viết trong script: tests/soat-nhap.js, tests/doc-script.js đọc chúng từ chữ của script;
