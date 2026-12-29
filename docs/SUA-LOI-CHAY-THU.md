@@ -1838,7 +1838,7 @@ Chỉ sửa `tests/`, tài liệu và một câu Tin học 12; app không đổi
 
 ### Phiên UX31 (L79, L80)
 
-Hai lỗi này sửa cùng Phiên UX31 (thiết kế ở [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), mục “Phiên UX31”).
+Hai lỗi này sửa cùng Phiên UX31 (PR #589; thiết kế ở [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), mục “Phiên UX31”).
 
 **L79 · Phạm vi mới của lịch mặc định đến được máy đã có lịch.** `Store._mergeSeedEvents` (js/store.js, hai kho dùng chung) đổi `scope` của kì đang lưu sang chữ hiện nay khi chữ đó trùng nguyên một bản cũ của lịch mặc định. Bố mẹ sửa một chữ thì giữ; ngày, môn, ghi chú, bài ôn không đổi. Bản đám mây ghi kì đã đổi lên máy chủ như khi đổi ngày.
 - Bảng `SEED_SCOPES_OLD` cạnh `SEED_DATE_FIXES`, lấy từ mọi commit có đổi `data/calendar-2026-2027.js`: 38 kì, 74 bản cũ. Bảng ghi mã băm bảy kí tự của từng bản, không ghi cả chữ (hơn 13 000 kí tự).
@@ -1850,4 +1850,4 @@ Hai lỗi này sửa cùng Phiên UX31 (thiết kế ở [CAI-TIEN-UX-4X.md](CAI
 
 ## 3. Các phiên Claude Code
 
-Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al, 9am đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #579, #580). Phiên chờ làm: không có; L79, L80 ở Phiên UX31 (bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)). Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.
+Làm theo thứ tự, mỗi phiên một cuộc trò chuyện mới, Merge xong mới mở phiên sau. Chỉ giữ lời giao việc của phiên chưa làm; 9a–9m, TA1, TA2 đã xong (PR #21, #22, #23, #29, #49, #50, #52, #57, #72, #74, #85, #87, #90, #91, #103), lời giao việc cũ còn trong lịch sử git. 9n, 9nb, 9o, 9ob, 9p, 9q, 9r, 9s, 9t, 9u, 9v, 9w, 9y, 9z, 9aa, 9x, 9ab, 9ad, 9ae, 9af, 9ag, 9ah, 9aj, 9ac, 9ak, 9ai, 9al, 9am đã xong (PR #119, #122, #123, #132, #137, #139, #174, #180, #195, #319, #320, #346, #352, #353, #358, #393, #394, #473, #482, #505, #518, #519, #543, #544, #545, #573, #579, #580). Phiên chờ làm: không có (L79, L80 đã làm ở Phiên UX31, PR #589). Lỗi mới thì QC ghi mã (tiếp theo L81) ở mục 1, cách sửa ở mục 2 và lời giao việc ở đây. Mục 1, 2 vẫn giữ mô tả lỗi và cách sửa của mọi mã lỗi.

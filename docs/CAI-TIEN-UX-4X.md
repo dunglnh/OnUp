@@ -34,7 +34,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X116, 
 | **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; đã làm ở PR #520, kiểm thử thiết kế 24/12/2026: đạt (mục 6); hai ghi nhận của phiên thành X106, X107, Phiên UI3d |
 | **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; đã làm ở PR #530, kiểm thử thiết kế 28/12/2026: đạt (mục 6) |
 | **UX32** · Kì đã qua có nhóm riêng ở tab Bài ôn | X113 | mọi cấp; nhất là Khoa, Duy, Linh | nhỏ | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #588, chờ kiểm thử thiết kế |
-| **UX31** · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc | X108–X112, X116 (kèm L79, L80) | An, Linh; Mẹ Hạnh, Mẹ Thu | vừa | như UX32, trước 15/2/2027 |
+| **UX31** · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc | X108–X112, X116 (kèm L79, L80) | An, Linh; Mẹ Hạnh, Mẹ Thu | vừa | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #589, chờ kiểm thử thiết kế |
 | **K8** · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp | X114 | Linh, Mẹ Thu | vừa | như UX32, trước 28/2/2027 |
 | **UX33** · Nghỉ hè, lên lớp mới, lịch năm học sau | X115 | Mẹ Hạnh, mọi con; khách mua từ tháng 6/2027 | lớn; thêm một cột ở máy chủ | phiên ứng viên của đợt UAT 28/12/2026, chờ chủ app chọn; trước 14/5/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
@@ -1528,7 +1528,7 @@ Hạn: trước 15/2/2027 (trước giữa kì II, trước khi mời gia đình
   - X112, L80: đo bằng `getClientRects` như bước UX30 (cả nhãn mức độ); `Quiz.key`, `Quiz.text` của mọi câu giống `main`.
 - `node tests/so-bo-cham.js` không có chỗ khác; `node tests/e2e.js` in E2E OK, `store-test.mjs`, `cloud-e2e.js` in OK.
 
-**Khác đề xuất, chỗ bản chốt chưa nói** (PR #NNN; ảnh trước, sau: [hinh-ux31/](hinh-ux31/)):
+**Khác đề xuất, chỗ bản chốt chưa nói** (PR #589; ảnh trước, sau: [hinh-ux31/](hinh-ux31/)):
 - Ô điền là ô xuống dòng được (`textarea` một hàng), không phải ô một hàng kéo rộng: 36 kí tự đậm rộng 302–347px, một hàng ở màn 360px chỉ có 290px. Gõ dài thì ô rộng hết hàng rồi thêm hàng. Enter vẫn là nút chính.
 - Đề theo đề của Sở là “đã làm” khi làm hết một lượt, cả ôn luyện, không chỉ làm như thi.
 - Gần thi mà cả tuần chưa làm bài nào: bỏ cả câu “Sắp thi: mỗi môn làm ít nhất một đề…”, “Chủ đề nên ôn tiếp: …” của tuần đó, để báo cáo chỉ khuyên một việc. Kì chỉ có đề thi thử cũng vậy.
