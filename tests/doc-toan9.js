@@ -186,12 +186,14 @@ const gan = (a, b, sai) => Math.abs(a - b) <= (sai === undefined ? 0.3 : sai);
 const vuong = (o, a, b) => gan(goc(o, a, b), 90, 0.25); // góc aob vuông
 const giua = (p, a, b) => dDoan(p, a, b) < 0.3 && dist(p, a) > 1 && dist(p, b) > 1; // p nằm giữa a và b
 const giaoDiem = (a, b, c, d) => { const u = subv(b, a), v = subv(d, c), t = cross(subv(c, a), v) / cross(u, v); return [a[0] + t * u[0], a[1] + t * u[1]]; };
-// điểm có nhãn: chấm tròn nhỏ (r ≤ 4) và chữ đậm một chữ cái hoa cạnh chấm; điểm nào cũng có một nhãn, nhãn nào cũng có một điểm
+// tâm của dòng chữ (toạ độ trong SVG là chân chữ, chữ hoa cao khoảng 0,72 cỡ chữ)
+const tamChu = (t) => [t.at[0] + (t.anchor === "middle" ? 0 : (t.anchor === "end" ? -1 : 1) * rong(t) / 2), t.at[1] - 0.36 * t.fs];
+// điểm có nhãn: chấm tròn nhỏ (r ≤ 4) và chữ đậm một chữ cái hoa cạnh chấm (đo từ tâm chữ); điểm nào cũng có một nhãn, nhãn nào cũng có một điểm
 const diem = (svg) => {
   const ch = circles(svg).filter((c) => c.r <= 4), o = {};
   texts(svg).filter((t) => t.b && /^[A-Z]$/.test(t.t)).forEach((t) => {
-    const p = ch.slice().sort((u, v) => dist(u.c, t.at) - dist(v.c, t.at))[0];
-    assert.ok(p && dist(p.c, t.at) < 30, "nhãn " + t.t + " phải đặt cạnh một điểm"); assert.ok(!o[t.t], "hai nhãn " + t.t); o[t.t] = p.c;
+    const g = tamChu(t), p = ch.slice().sort((u, v) => dist(u.c, g) - dist(v.c, g))[0];
+    assert.ok(p && dist(p.c, g) < 30, "nhãn " + t.t + " phải đặt cạnh một điểm"); assert.ok(!o[t.t], "hai nhãn " + t.t); o[t.t] = p.c;
   });
   assert.ok(new Set(Object.values(o).map(String)).size === Object.keys(o).length && Object.keys(o).length === ch.length, "mỗi điểm một nhãn");
   return o;
