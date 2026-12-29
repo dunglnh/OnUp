@@ -76,8 +76,8 @@ const RIENG = {
     assert.ok(chu1.includes("(Số chậu)") && chu1.includes("(Số hạt nảy mầm)"), "biểu đồ Bài I: tên hai trục");
     const tl = cot.map(([, v]) => F(100 * v, n)); assert.ok(tl.every(isInt), "tần số tương đối là số phần trăm nguyên");
     laDapSo(q1, tl.map((v) => fmt(v) + "%").join("; ")); co(q1, cot.map((c) => c[1]).join("; "), cot.map((c) => c[0]).join("; "), `= ${soChau} (chậu)`); dungThuc(q1, [{}], 9);
-    const [them, tu] = so(doc(q2, /gieo thêm (\d+) chậu theo đúng cách trên\..* có từ (\d+) hạt nảy mầm trở lên\.$/)), pt2 = cot.reduce((s, [t], i) => (t >= tu ? add(s, tl[i]) : s), F(0)), kq2 = div(mul(F(them), pt2), F(100));
-    assert.ok(isInt(kq2), "số chậu dự đoán là số nguyên"); laDapSo(q2, `khoảng ${fmt(kq2)} chậu`); co(q2, fmt(pt2) + "%"); dungThuc(q2, [{}], 4);
+    const [them, them2, tu] = so(doc(q2, /gieo thêm (\d+) chậu theo đúng cách trên\. Dựa vào mẫu dữ liệu này, hãy dự đoán trong (\d+) chậu đó có khoảng bao nhiêu chậu có từ (\d+) hạt nảy mầm trở lên\.$/)), pt2 = cot.reduce((s, [t], i) => (t >= tu ? add(s, tl[i]) : s), F(0)), kq2 = div(mul(F(them), pt2), F(100));
+    assert.ok(isInt(kq2) && them === them2, "số chậu dự đoán là số nguyên"); laDapSo(q2, `khoảng ${fmt(kq2)} chậu`); co(q2, fmt(pt2) + "%"); dungThuc(q2, [{}], 5);
     /* Bài I, câu 2: mỗi kết quả là một cặp ngày, thứ Hai viết 2 */
     const q3 = cau(b, 3), THU = ["", "", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy"], [, soNgay, tu3, den3] = doc(q3, /mỗi bạn nhận tưới cây một ngày, chọn ngẫu nhiên trong (\p{L}+) ngày từ thứ (\p{L}+) đến thứ (\p{L}+) \(hai bạn có thể chọn trùng ngày\)\. Xét biến cố E: “Hai bạn chọn hai ngày liền nhau”\. Tính xác suất của E\.$/u);
     const ngay = THU.map((t, i) => i).slice(THU.indexOf(tu3), THU.indexOf(den3) + 1); assert.ok(ngay.length === 4 && soNgay === "bốn" && ngay[0] === 2, ten.get(q3) + ": bốn ngày liên tiếp");
@@ -97,12 +97,12 @@ const RIENG = {
     /* Bài II, câu 3: vận tốc xe buýt */
     const q6 = cau(b, 6), [dai, giam, tre] = so(doc(q6, /dài (\d+) km\. Vào giờ cao điểm, vận tốc trung bình của xe thấp hơn lúc bình thường (\d+) km\/h, vì thế xe chạy hết tuyến lâu hơn lúc bình thường (\d+) phút\. Tính vận tốc trung bình của xe lúc bình thường\.$/));
     const n6 = giaiPt(`${dai}/(x − ${giam}) − ${dai}/x = ${fmtF(F(tre, 60))}`).nghiem.map(fr), nhan6 = n6.filter((v) => toNum(v) > giam); assert.ok(n6.length === 2 && nhan6.length === 1, ten.get(q6) + ": đúng một nghiệm nhận được");
-    laDapSo(q6, fmt(nhan6[0]) + " km/h"); co(q6, `x² − ${giam}x − ${(dai * giam * 60) / tre} = 0`, `x > ${giam}`); dungThuc(q6, n6.map((x) => ({ x })), 18);
+    laDapSo(q6, fmt(nhan6[0]) + " km/h"); co(q6, `x² − ${giam}x − ${(dai * giam * 60) / tre} = 0`, `x > ${giam}`); dungThuc(q6, n6.map((x) => ({ x, y: sub(x, F(giam)) })), 24); // y: vận tốc giờ cao điểm, ẩn của cách khác
     /* Bài III: chụp đèn hình nón, π ≈ 3,14 */
     const q7 = cau(b, 7), q8 = cau(b, 8), p3 = b.passages["ck2-hn26-bai3"], [dk, cao] = so(doc(q7, /mặt xung quanh của một hình nón với đường kính đáy (\d+) cm, chiều cao (\d+) cm \(hình vẽ\)\. Lấy π ≈ 3,14/, p3.text)), r = F(dk, 2), l = sqrt(add(mul(r, r), F(cao * cao))), S = mul(F(157, 50), mul(r, l));
     assert.ok(isInt(l), "độ dài đường sinh là số nguyên"); laDapSo(q7, `khoảng ${fmt(S)} cm²`); dungThuc(q7, [{ r, l }], 6, "rl");
     const gia = fr(doc(q8, /Mỗi mét vuông vải giá (\d{1,3}(?: \d{3})+) đồng\./)[1]), soDen = so(doc(q8, /để may (\d+) chụp đèn như thế\?$/))[0], dt = div(mul(S, F(soDen)), F(10000)), tien = mul(dt, gia); assert.ok(isInt(tien), "số tiền là số nguyên");
-    laDapSo(q8, `khoảng ${fmt(tien)} đồng`); co(q8, fmt(dt) + " m²", fmt(mul(S, F(soDen))) + " (cm²)"); dungThuc(q8, [{}], 4);
+    laDapSo(q8, `khoảng ${fmt(tien)} đồng`); co(q8, fmt(dt) + " m²", fmt(mul(S, F(soDen))) + " (cm²)"); dungThuc(q8, [{}], 5);
     const s3 = hinh(p3.svg, "Bài III"), P3 = diem(s3), e3 = cungElip(s3), k3 = kichThuoc(s3, "hình nón"), h3 = texts(s3).filter((t) => t.t === cao + " cm"), sOA = dist(P3.S, P3.O);
     assert.ok(gan(P3.S[0], P3.O[0], 0.01) && P3.S[1] < P3.O[1] && e3.length === 2 && e3.every((c) => c.y === P3.O[1] && gan((c.x0 + c.x1) / 2, P3.O[0], 0.01) && c.dash === c.tren) && e3[0].r === e3[1].r && e3[0].tren !== e3[1].tren, "hình nón: đỉnh S ngay trên tâm O, nửa sau của đáy nét đứt");
     assert.ok([e3[0].x0, e3[0].x1].every((x) => lines(s3).some((d) => d.w === 2 && !d.dash && dist(d.a, P3.S) < 0.05 && dist(d.b, [x, P3.O[1]]) < 0.05)), "hình nón: hai đường sinh");
@@ -110,7 +110,7 @@ const RIENG = {
     assert.equal(kiHieuVuong(s3, "hình nón"), "O");
     /* Bài IV: hình của đề bài chung, hình của câu 3 */
     const q9 = cau(b, 9), q10 = cau(b, 10), q11 = cau(b, 11), p4 = b.passages["ck2-hn26-bai4"];
-    doc(q9, /^Tam giác nhọn ABC có AB = AC, ba đỉnh đều nằm trên đường tròn \(O\)\. Đường kính AF cắt BC tại H\. Lấy điểm D trên cung nhỏ AC \(D khác A và C\), tia AD cắt tia BC tại E \(hình vẽ\)\.$/, p4.text);
+    doc(q9, /^Cho tam giác nhọn ABC nội tiếp đường tròn \(O\), biết AB = AC\. Đường kính AF cắt BC tại H\. Lấy điểm D trên cung nhỏ AC \(D khác A và C\), tia AD cắt tia BC tại E \(hình vẽ\)\.$/, p4.text);
     doc(q9, /^1\) Chứng minh AF ⊥ BC và tứ giác HDEF nội tiếp đường tròn\.$/); doc(q10, /^2\) Chứng minh góc ADB = góc ABC và AB² = AD · AE\.$/); doc(q11, /^3\) DF cắt BC tại K, tia AK cắt đường tròn \(O\) tại điểm thứ hai N \(hình vẽ\)\. Chứng minh ba điểm E, N, F thẳng hàng\.$/);
     const coSo = (P, R) => {
       assert.ok([..."ABCDF"].every((k) => gan(dist(P.O, P[k]), R)) && gan(dist(P.A, P.B), dist(P.A, P.C)) && dist(mid(P.A, P.F), P.O) < 0.3 && [["A", "B", "C"], ["B", "A", "C"], ["C", "A", "B"]].every(([o, x, y]) => goc(P[o], P[x], P[y]) < 89), "hình: tam giác nhọn cân nội tiếp (O), AF là đường kính");
@@ -121,7 +121,7 @@ const RIENG = {
     const cau3 = (P, R) => assert.ok(giua(P.K, P.D, P.F) && giua(P.K, P.H, P.C) && gan(dist(P.O, P.N), R) && giua(P.K, P.A, P.N) && giua(P.N, P.E, P.F) && vuong(P.N, P.A, P.F), "K là giao điểm của DF và BC, AK cắt (O) tại N, ba điểm E, N, F thẳng hàng");
     const h1 = hinh(p4.svg, "Bài IV"), h2 = hinh(q11.svg, "Bài IV câu 3"), P1 = diem(h1), P2 = diem(h2), c1 = circles(h1).filter((c) => c.r > 8), c2 = circles(h2).filter((c) => c.r > 8);
     assert.deepEqual([Object.keys(P1).sort().join(""), Object.keys(P2).sort().join("")], ["ABCDEFHO", "ABCDEFHKNO"]); assert.ok(c1.length === 1 && c2.length === 1 && [[c1, P1], [c2, P2]].every(([c, P]) => dist(c[0].c, P.O) < 0.1), "đường tròn (O)");
-    coSo(P1, c1[0].r); coSo(P2, c2[0].r); cau3(P2, c2[0].r); canDoan(h1, P1, "AB", "AC", "BE", "AE", "AF", "BD", "DF", "EF"); canDoan(h2, P2, "AB", "AC", "BE", "AE", "AF", "DF", "EF", "AN"); assert.equal(kiHieuVuong(h1, "Bài IV") + kiHieuVuong(h2, "Bài IV câu 3"), "", "hình không đánh dấu góc vuông phải chứng minh");
+    coSo(P1, c1[0].r); coSo(P2, c2[0].r); cau3(P2, c2[0].r); canDoan(h1, P1, "AB", "AC", "BE", "AE", "AF", "BD", "HD", "DF", "EF"); canDoan(h2, P2, "AB", "AC", "BE", "AE", "AF", "DF", "EF", "AN"); assert.equal(kiHieuVuong(h1, "Bài IV") + kiHieuVuong(h2, "Bài IV câu 3"), "", "hình không đánh dấu góc vuông phải chứng minh");
     // đúng với mọi tam giác nhọn cân tại A (góc A từ 20° đến 80°) và mọi D trên cung nhỏ AC
     for (const gA of [20, 45, 66, 80]) for (const f of [0.2, 0.5, 0.85]) {
       const R = 200, o = (g) => [R * Math.cos((g * Math.PI) / 180), -R * Math.sin((g * Math.PI) / 180)], P = { O: [0, 0], A: o(90), F: o(-90), C: o(90 - (180 - gA)), B: o(90 + (180 - gA)), D: o(90 - f * (180 - gA)) };
@@ -135,14 +135,14 @@ const RIENG = {
   },
   "toan9-ck2-hcm2026": (b) => {
     /* Bài 1: bảng giá trị, các điểm đánh dấu */
-    const q1 = cau(b, 1), m1 = doc(q1, /^Vẽ parabol \(P\): y = (−?\d+,\d+)x² trong hệ trục toạ độ Oxy và cho biết điểm M\((−?\d+); (−?\d+)\) có nằm trên \(P\) không\.$/).slice(1).map(fr), y1 = (x) => mul(m1[0], mul(x, x)), dsSo = (s) => s.split("; ").map(fr);
-    [doc(q1, /x: ([−\d; ]+) thì y: ([−\d; ]+)$/, q1.rubric[0].c), doc(q1, /^Bảng giá trị: x lần lượt là ([−\d; ]+) thì y lần lượt là ([−\d; ]+)\./, q1.x)].forEach((m) => {
+    const q1 = cau(b, 1), m1 = doc(q1, /^Vẽ parabol \(P\): y = (−?\d+,\d+)x² trên mặt phẳng toạ độ và cho biết điểm M\((−?\d+); (−?\d+)\) có nằm trên \(P\) không\.$/).slice(1).map(fr), y1 = (x) => mul(m1[0], mul(x, x)), dsSo = (s) => s.split("; ").map(fr);
+    [doc(q1, /x: ([−\d; ]+) thì y: ([−\d; ]+) \(hoặc ba giá trị của x không âm/, q1.rubric[0].c), doc(q1, /^Bảng giá trị: x lần lượt là ([−\d; ]+) thì y lần lượt là ([−\d; ]+)\./, q1.x)].forEach((m) => {
       const X = dsSo(m[1]), Y = dsSo(m[2]); assert.ok(X.length >= 5 && X.length === Y.length && X.every((x, i) => eq(y1(x), Y[i]) && eq(x, neg(X[X.length - 1 - i]))) && X.some((x) => toNum(x) === 0), ten.get(q1) + ": bảng giá trị");
       const D = [...q1.x.matchAll(/\((−?\d+); (−?\d+)\)/g)].map((d) => [fr(d[1]), fr(d[2])]); assert.ok(D.length === X.length && D.every(([x, y], i) => eq(x, X[i]) && eq(y, Y[i])), ten.get(q1) + ": các điểm đánh dấu");
     });
     assert.ok(eq(y1(m1[1]), m1[2]) && toNum(m1[0]) < 0, "M thuộc (P), parabol quay xuống"); laDapSo(q1, "điểm M thuộc (P)"); co(q1, "phía dưới trục hoành", "đỉnh O"); dungThuc(q1, [{ x: m1[1], y: m1[2] }], 4);
     /* Bài 2 */
-    const q2 = cau(b, 2), n2 = haiNghiem(bac2(doc(q2, /^a\) Giải phương trình:\n(.+)\.$/)[1])); assert.ok(n2.every(isR), "hai nghiệm hữu tỉ"); laDapSo(q2, n2.slice().reverse().map((x) => "x = " + fmtF(x)).join(" và ")); dungThuc(q2, n2.map((x) => ({ x })), 8);
+    const q2 = cau(b, 2), n2 = haiNghiem(bac2(doc(q2, /^a\) Giải phương trình:\n(.+)\.$/)[1])); assert.ok(n2.every(isR), "hai nghiệm hữu tỉ"); laDapSo(q2, n2.slice().reverse().map((x) => "x = " + fmtF(x)).join(" và ")); dungThuc(q2, n2.map((x) => ({ x })), 9);
     const q3 = cau(b, 3), m3 = doc(q3, /^b\) Phương trình (.+ = 0) có hai nghiệm x₁ và x₂\. Không giải phương trình này, hãy tính E = (.+)\.$/), n3 = haiNghiem(bac2(m3[1])), c3 = [n3, n3.slice().reverse()], E3 = c3.map(([u, v]) => toNum(ev(uv(m3[2]), { u, v }))), e3 = Math.round(E3[0]);
     assert.ok(!isR(n3[0]) && E3.every((v) => gan(v, e3, 1e-9)), ten.get(q3) + ": E là số nguyên, không phụ thuộc thứ tự hai nghiệm"); laDapSo(q3, "E = " + fmt(F(e3))); dungThuc(q3, c3.map(([u, v]) => ({ u, v, E: e3 })), 12, "uvE");
     const q4 = cau(b, 4), n4 = haiNghiem(bac2(doc(q4, /^c\) Phương trình (.+ = 0) có hai nghiệm dương x₁, x₂\. Tam giác DEG vuông tại D có hai cạnh DE, DG dài lần lượt x₁ \(cm\), x₂ \(cm\)\. Không giải phương trình, tính độ dài cạnh EG và diện tích của tam giác này\.$/)[1])), huyen = Math.hypot(toNum(n4[0]), toNum(n4[1])), dt4 = (toNum(n4[0]) * toNum(n4[1])) / 2;
@@ -151,7 +151,7 @@ const RIENG = {
     const q5 = cau(b, 5), n = so(doc(q5, /^Người ta hỏi (\d+) hành khách/))[0], T5 = docBang(hinh(q5.svg, "Bài 3"), "bảng Bài 3"), tl = T5.slice(1).map(([t, v]) => [t, v === "?" ? null : +doc(q5, /^(\d+)%$/, v)[1]]), biet = tl.reduce((s, [, v]) => s + (v || 0), 0), thieu = tl.filter(([, v]) => v === null);
     assert.ok(T5[0].join() === "Mục đích,Tần số tương đối" && thieu.length === 1 && thieu[0][0] === "Tham quan" && biet < 100, "bảng Bài 3: đúng ô Tham quan chưa có số"); assert.equal(+doc(q5, /, số còn thiếu ghi bằng dấu “\?”\. Tính số hành khách đi tham quan\. Chọn ngẫu nhiên một người trong (\d+) hành khách này và xét biến cố E: “Người ấy đi học hoặc đi làm”\. Tính xác suất của E\.$/)[1], n, "Bài 3: số hành khách nhắc lại");
     const dem5 = (t) => (n * tl.find((x) => x[0] === t)[1]) / 100, thuan = dem5("Đi học") + dem5("Đi làm"), tq = (n * (100 - biet)) / 100; assert.ok([dem5("Đi học"), dem5("Đi làm"), dem5("Việc khác"), tq].every(Number.isInteger), "số người của mỗi mục đích là số nguyên");
-    laDapSo(q5, `${tq} hành khách; xác suất ${fmtF(F(thuan, n))}`); co(q5, `${100 - biet}%`, `${thuan}/${n}`); dungThuc(q5, [{}], 10);
+    laDapSo(q5, `${tq} hành khách; xác suất ${fmtF(F(thuan, n))}`); co(q5, `${100 - biet}%`, `${thuan}/${n}`); dungThuc(q5, [{}], 11);
     /* Bài 4: bánh hai tầng; làm tròn đến hàng chục ra cùng kết quả khi dùng phím π hay 3,14 */
     const q6 = cau(b, 6), q7 = cau(b, 7), p4 = b.passages["ck2-hcm26-bai4"], [d2, c2, d1, c1] = so(doc(q6, /Tầng dưới có đường kính đáy (\d+) cm, cao (\d+) cm; tầng trên có đường kính đáy (\d+) cm, cao (\d+) cm\.$/, p4.text)), V = (d2 / 2) ** 2 * c2 + (d1 / 2) ** 2 * c1, S = d2 * c2 + d1 * c1 + (d2 / 2) ** 2;
     const chuc = (k) => { const v = [Math.PI, 3.14].map((p) => Math.round((k * p) / 10) * 10); assert.equal(v[0], v[1], "làm tròn đến hàng chục phải như nhau khi dùng π của máy tính hay 3,14"); return fmt(F(v[0])); };
@@ -162,7 +162,7 @@ const RIENG = {
     assert.ok(e4.filter((c) => c.dash).length === 2 && e4.every((c) => !c.dash || c.tren), "bánh: nửa sau của hai đáy dưới nét đứt");
     /* Bài 5: số ca mắc giảm cùng tỉ lệ hai lần liên tiếp */
     const q8 = cau(b, 8), [t7, t9] = so(doc(q8, /giảm từ (\d+) ca trong tháng 7 xuống còn (\d+) ca trong tháng 9\. Biết tháng 8 so với tháng 7 và tháng 9 so với tháng 8, số ca mắc đều giảm cùng một tỉ lệ phần trăm\./)), k = sqrt(F(t9, t7)); assert.ok(isR(k) && isInt(mul(k, F(t7))), "tỉ lệ hữu tỉ, số ca tháng 8 là số nguyên");
-    laDapSo(q8, fmt(mul(sub(F(1), k), F(100))) + "%"); co(q8, `= ${fmt(mul(k, F(t7)))} (ca)`, `${t7}(1 − x)² = ${t9}`); dungThuc(q8, [{ x: sub(F(1), k) }, { x: add(F(1), k) }], 16);
+    laDapSo(q8, fmt(mul(sub(F(1), k), F(100))) + "%"); co(q8, `= ${fmt(mul(k, F(t7)))} (ca)`, `${t7}(1 − x)² = ${t9}`); dungThuc(q8, [{ x: sub(F(1), k) }, { x: add(F(1), k) }], 17);
     /* Bài 6 */
     const q9 = cau(b, 9), q10 = cau(b, 10), q11 = cau(b, 11), p6 = b.passages["ck2-hcm26-bai6"];
     doc(q9, /^Trên đường tròn \(O\) lấy bốn điểm A, B, C, D theo thứ tự đó sao cho hai dây AC, BD vuông góc tại điểm I\. Kẻ IH ⊥ AB tại H, IK ⊥ AD tại K\. Đường thẳng HI cắt CD tại M \(hình vẽ\)\.$/, p6.text);
@@ -179,7 +179,7 @@ const RIENG = {
     [[120, 160, 60], [90, 200, 110], [150, 80, 130], [100, 100, 170]].forEach(([a, bb, d]) => { const Q = dungHinh(a, bb, d); ch(Q, dist(Q.O, Q.A)); });
     const [ia, ib, id] = so(doc(q11, /^c\) Cho biết IA = (\d+) cm, IB = (\d+) cm, ID = (\d+) cm\. Tính độ dài các đoạn thẳng IC và HM\.$/)), ic = F(ib * id, ia), cd = sqrt(add(mul(ic, ic), F(id * id))), ab = sqrt(F(ia * ia + ib * ib)), hm = add(div(F(ia * ib), ab), div(cd, F(2))), Q = dungHinh(ia, ib, id), px = dist(P.I, P.A) / ia;
     assert.ok([ic, cd, ab, hm].every(isR) && gan(dist(Q.I, Q.C), toNum(ic), 1e-9) && gan(dist(Q.H, Q.M), toNum(hm), 1e-9), ten.get(q11) + ": độ dài tính bằng toạ độ"); laDapSo(q11, `IC = ${fmt(ic)} cm; HM = ${fmt(hm)} cm`);
-    [["I", "B", ib], ["I", "D", id], ["I", "C", toNum(ic)], ["H", "M", toNum(hm)]].forEach(([x, y, v]) => assert.ok(gan(dist(P[x], P[y]) / px, v, 0.02), `hình Bài 6: ${x}${y} đúng tỉ lệ`)); dungThuc(q11, [{}], 8);
+    [["I", "B", ib], ["I", "D", id], ["I", "C", toNum(ic)], ["H", "M", toNum(hm)]].forEach(([x, y, v]) => assert.ok(gan(dist(P[x], P[y]) / px, v, 0.02), `hình Bài 6: ${x}${y} đúng tỉ lệ`)); dungThuc(q11, [{}], 10);
     co(q9, "góc AHI = 90°", "góc AKI = 90°", "đường kính AI"); co(q10, "góc ABD = góc ACD", "góc AIH = góc ABI", "góc CIM = góc AIH", "MI = MC", "MI = MD"); co(q11, "IA/ID = IB/IC");
   },
 };
@@ -195,10 +195,10 @@ const lo = DE.flatMap((b) => doLo(b, b.questions).map((s) => KHUNG[b.id].ma + " 
 if (process.env.DO_LO) console.log("Kết quả có ở câu khác (xem tay):\n" + lo.join("\n") + "\nKết quả đem dò: " + ALL.map((q) => ten.get(q) + " " + ketQua(q).join(" | ")).join("; "));
 assert.deepEqual(lo, [], "lộ đáp án trong một đề:\n" + lo.join("\n"));
 // dòng dò lộ của tests/soat-nhap.js đã xem: hai đề toàn tự luận, đề “Ôn chủ đề” chỉ rút câu chấm tự động nên không câu nào của kho hiện cùng hai đề này;
-// các số nhỏ, cụm “x² − 14x”, “phía dưới trục hoành” trùng nhau tình cờ
-const DA_XEM = ["toan9-ck2-hn2026#1 → toan9-ck2-de1#9: 45", "toan9-ck2-hn2026#4 → toan9-gk2-de2#4: 3", "toan9-ck2-hn2026#4 → toan9-gk2-ngau-nhien#7: 9", "toan9-ck2-hn2026#9 → toan9-gk2-ngau-nhien#41: ob = oc",
+// các số nhỏ, cụm “x² − 14x”, “+ 2 =”, “phía dưới trục hoành” trùng nhau tình cờ
+const DA_XEM = ["toan9-ck2-hn2026#4 → toan9-gk2-ngau-nhien#7: 9", "toan9-ck2-hn2026#9 → toan9-gk2-ngau-nhien#41: ob = oc",
   "toan9-ck2-hn2026#12 → toan9-ck2-de2#2: 5", "toan9-ck2-hcm2026#1 → toan9-gk2-de1#1: y = −0", "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: nằm phía dưới", "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: phía dưới trục",
-  "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: dưới trục hoành", "toan9-ck2-hcm2026#1 → toan9-gk2-ngau-nhien#1: 0 0", "toan9-ck2-hcm2026#4 → toan9-gk2-de2#10: x² − 14x", "toan9-ck2-hcm2026#4 → toan9-gk2-de2#10: − 14x +"];
+  "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: dưới trục hoành", "toan9-ck2-hcm2026#1 → toan9-gk2-ngau-nhien#1: 0 0", "toan9-ck2-hcm2026#2 → toan9-gk2-de1#5: + 2 =", "toan9-ck2-hcm2026#4 → toan9-gk2-de2#10: x² − 14x", "toan9-ck2-hcm2026#4 → toan9-gk2-de2#10: − 14x +"];
 assert.ok(DA_XEM.every((s) => DE.some((b) => s.startsWith(b.id + "#"))), "dòng đã xem thuộc đề của script này");
 
 /* ---------- không trùng câu của kho, không chép sách (bỏ dấu, gộp nguyên âm) ----------
@@ -255,11 +255,11 @@ if (SACH.length) {
   hongK(hn, /bài cuối sách/, (c) => { c.questions[6].topic = c.questions[7].topic = "Hình cầu"; });
   assert.throws(() => soatChuKi(chep(hn, (c) => { c.questions[9].x += " Theo tính chất góc tạo bởi tia tiếp tuyến và dây cung thì hai góc bằng nhau."; })), /sách Toán 9 không dạy/); assert.throws(() => soatChuKi(chep(hcm, (c) => { c.questions[7].q += " Một thợ lặn đo áp suất."; })), /bối cảnh/);
   // đáp số, số trong lời giải, thang chấm, danh sách kết quả, bảng giá trị sai; biến đổi chỉ đúng tại nghiệm
-  hong(hn, /đáp số/, (c) => thay(c.questions[1], "x", "Đáp số: khoảng 195", "Đáp số: khoảng 135")); hong(hn, /kết quả thuận lợi/, (c) => thay(c.questions[2].rubric[2], "c", "(5, 4)", "(5, 3)")); hong(hn, /sai «x² − 7x − 578 = 0»/, (c) => thay(c.questions[5].rubric[3], "c", "588", "578"));
+  hong(hn, /đáp số/, (c) => thay(c.questions[1], "x", "Đáp số: khoảng 210", "Đáp số: khoảng 120")); hong(hn, /kết quả thuận lợi/, (c) => thay(c.questions[2].rubric[2], "c", "(5, 4)", "(5, 3)")); hong(hn, /sai «x² − 7x − 578 = 0»/, (c) => thay(c.questions[5].rubric[3], "c", "588", "578"));
   hong(hn, /sai «D = 8\(u \+ v\) − 6»/, (c) => thay(c.questions[4].rubric[2], "c", "8(x₁ + x₂) − 5", "8(x₁ + x₂) − 6")); hong(hn, /đúng với mọi x/, (c) => thay(c.questions[11], "x", "6 050 − 2(x² − 10x + 25)", "6 050 − 3(x² − 10x + 25)"));
   hong(hcm, /đáp số/, (c) => thay(c.questions[2], "x", "Đáp số: E = −18", "Đáp số: E = 18")); hong(hcm, /bảng giá trị/, (c) => thay(c.questions[0].rubric[0], "c", "−3; −12", "−3; −9")); hong(hcm, /đáp số/, (c) => thay(c.questions[7], "x", "Đáp số: 20%", "Đáp số: 18%")); hong(hcm, /đáp số/, (c) => thay(c.questions[10], "q", "ID = 3 cm", "ID = 6 cm"));
   // hình vẽ sai: chiều cao cột, vị trí điểm M, số đo, một điểm lệch chỗ, ô của bảng, kí hiệu góc vuông
-  hong(hn, /khác chiều cao cột/, (c) => { const p = c.passages["ck2-hn26-bai1"]; p.svg = doi(p.svg, ">18<", ">17<"); }); hong(hn, /M là điểm nguyên/, (c) => { c.questions[3].svg = dich(c.questions[3].svg, "M", 11, 0); }); hong(hn, /đúng tỉ lệ|số đo/, (c) => { const p = c.passages["ck2-hn26-bai3"]; p.svg = doi(p.svg, ">30 cm<", ">40 cm<"); });
+  hong(hn, /khác chiều cao cột/, (c) => { const p = c.passages["ck2-hn26-bai1"]; p.svg = doi(p.svg, ">16<", ">17<"); }); hong(hn, /M là điểm nguyên/, (c) => { c.questions[3].svg = dich(c.questions[3].svg, "M", 11, 0); }); hong(hn, /đúng tỉ lệ|số đo/, (c) => { const p = c.passages["ck2-hn26-bai3"]; p.svg = doi(p.svg, ">30 cm<", ">40 cm<"); });
   hong(hn, /thẳng hàng/, (c) => { c.questions[10].svg = dich(c.questions[10].svg, "N", 4, 0); }); hong(hn, /H thuộc BC/, (c) => { const p = c.passages["ck2-hn26-bai4"]; p.svg = dich(p.svg, "H", 0, 5); });
   hong(hcm, /số nguyên/, (c) => { c.questions[4].svg = doi(c.questions[4].svg, ">24%<", ">25%<"); }); hong(hcm, /bốn số đo/, (c) => { const p = c.passages["ck2-hcm26-bai4"]; p.svg = doi(p.svg, ">9 cm<", ">8 cm<"); }); hong(hcm, /IK ⊥ AD|đoạn thẳng/, (c) => { const p = c.passages["ck2-hcm26-bai6"]; p.svg = dich(p.svg, "K", -6, 3); });
   assert.throws(() => kiHieuVuong(hcm.passages["ck2-hcm26-bai6"].svg.replace(/<polyline points="([\d.]+),/, (m, x) => `<polyline points="${+x + 4},`), "thử"), /kí hiệu góc vuông/);
