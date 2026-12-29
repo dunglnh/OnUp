@@ -2049,6 +2049,12 @@ window.ONTAP_SEED_BANKS = [
       "Nguyên hàm": [1, 0, 0], "Tích phân": [1, 1, 0], "Ứng dụng hình học của tích phân": [0, 1, 1], "Phương trình mặt phẳng": [1, 0, 1],
       "Phương trình đường thẳng trong không gian": [1, 0, 0], "Công thức tính góc trong không gian": [2, 1, 1], "Phương trình mặt cầu": [2, 2, 1],
       "Xác suất có điều kiện": [1, 2, 1], "Công thức xác suất toàn phần và công thức Bayes": [1, 1, 2] } } },
+  /* Toán 12 · Cuối năm · đề soạn theo khung đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N12-dc2-toan). Khung như hai
+     đề cuối kì I theo đề của Sở: 90 phút, 10 điểm; 12 câu nhiều lựa chọn 0,25 điểm, 4 câu đúng sai bốn ý 1 điểm (0,1 – 0,25 – 0,5 – 1), 6 câu
+     trả lời ngắn 0,5 điểm; kiến thức học kì II (Bài 11–19). Đề cố định, gắn vào ck2-l12, không ở from của toan12-ck2-ngau-nhien. Kiểm tra:
+     tests/theoso-toan12-ck2.js. */
+  { id: "toan12-ck2-hn2026", title: "Toán 12 · Cuối năm · Theo đề Hà Nội 2026", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
+  { id: "toan12-ck2-hcm2026", title: "Toán 12 · Cuối năm · Theo đề TP.HCM 2026", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
 
   /* Toán 12 · Thi thử tốt nghiệp THPT (đề tính điểm, Phiên K5; Phiên N12-tn-toan: Đề 1–4, N12-tn-toan-b: Đề 5–7). Khung đề tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT): 90
      phút, 10 điểm, 22 câu: Phần I 12 câu nhiều lựa chọn (3 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), Phần III 6 câu trả lời ngắn (3
@@ -4762,11 +4768,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Đường tiệm cận của đồ thị hàm số", 26, "gk1 ck1 tn"], ["Khảo sát sự biến thiên và vẽ đồ thị của hàm số", 31, "gk1 ck1 tn"],
     ["Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn", 31, "gk1 ck1 tn"], ["Vectơ trong không gian", 13, "ck1 tn"],
     ["Hệ trục toạ độ trong không gian", 12, "ck1 tn"], ["Biểu thức toạ độ của các phép toán vectơ", 19, "ck1 tn"],
-    ["Khoảng biến thiên và khoảng tứ phân vị", 16, "ck1 tn"], ["Phương sai và độ lệch chuẩn", 17, "ck1 tn"], ["Nguyên hàm", 28, "gk2 ck2 tn"],
-    ["Tích phân", 32, "gk2 ck2 tn"], ["Ứng dụng hình học của tích phân", 32, "gk2 ck2 tn"], ["Phương trình mặt phẳng", 29, "gk2 ck2 tn"],
-    ["Phương trình đường thẳng trong không gian", 23, "gk2 ck2 tn"], ["Công thức tính góc trong không gian", 14, "ck2 tn"],
-    ["Phương trình mặt cầu", 21, "ck2 tn"], ["Xác suất có điều kiện", 21, "ck2 tn"],
-    ["Công thức xác suất toàn phần và công thức Bayes", 20, "ck2 tn"], ["Lớp 11 · Hàm số mũ và hàm số lôgarit", 16, "tn"],
+    ["Khoảng biến thiên và khoảng tứ phân vị", 16, "ck1 tn"], ["Phương sai và độ lệch chuẩn", 17, "ck1 tn"], ["Nguyên hàm", 31, "gk2 ck2 tn"],
+    ["Tích phân", 37, "gk2 ck2 tn"], ["Ứng dụng hình học của tích phân", 38, "gk2 ck2 tn"], ["Phương trình mặt phẳng", 35, "gk2 ck2 tn"],
+    ["Phương trình đường thẳng trong không gian", 27, "gk2 ck2 tn"], ["Công thức tính góc trong không gian", 18, "ck2 tn"],
+    ["Phương trình mặt cầu", 25, "ck2 tn"], ["Xác suất có điều kiện", 29, "ck2 tn"],
+    ["Công thức xác suất toàn phần và công thức Bayes", 24, "ck2 tn"], ["Lớp 11 · Hàm số mũ và hàm số lôgarit", 16, "tn"],
     ["Lớp 11 · Hàm số lượng giác và phương trình lượng giác", 12, "tn"], ["Lớp 11 · Dãy số. Cấp số cộng và cấp số nhân", 12, "tn"],
     ["Lớp 11 · Quan hệ vuông góc trong không gian", 20, "tn"], ["Lớp 11 · Đạo hàm", 10, "tn"], ["Lớp 10 · Đại số tổ hợp", 2, "tn"],
     ["Lớp 11 · Các quy tắc tính xác suất", 7, "tn"], ["Lớp 10 · Phương pháp toạ độ trong mặt phẳng", 3, "tn"],

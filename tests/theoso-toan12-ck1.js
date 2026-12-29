@@ -16,107 +16,42 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const { kho, timChuoi, soatLoiDan, soatTenSo, docLich } = require("./de-chung.js");
+const { kho, timChuoi, docLich } = require("./de-chung.js");
 const T = require("./doc-toan12.js");
-const { F, toNum, add, sub, mul, div, neg, pw, sqrt, eq, cmp, fr, fmtSo, fmtDec, lamTron, ev, dangThucSo, dungSo, hs, rfEq, rfDer, rfEval, rfSub, RF, lo, diemTH, cucTri, motCucTri, donDieuTren, gtTrenDoan, tiemCan, nghiem, demNghiem,
-  vSub, vAdd, vScale, vDot, vEq, vLen, ten2, docBBT, khopBBT, donDieuBang, docDoThi, khopDoThi, khopTiemCan, diem, kiemKhoi, kiemTruc, docChopLucGiac, docBang, nhomAB, mauBang, coMau, khoangBT, tuPhanVi, trungBinh, phuongSai } = T;
+const { F, toNum, add, sub, mul, div, neg, pw, sqrt, eq, cmp, fr, fmtSo, fmtDec, dangThucSo, dungSo, hs, rfEq, rfDer, rfEval, rfSub, RF, lo, diemTH, cucTri, motCucTri, donDieuTren, gtTrenDoan, tiemCan, nghiem, demNghiem, ganBang,
+  vSub, vAdd, vScale, vDot, vEq, vLen, docBBT, khopBBT, donDieuBang, docDoThi, khopDoThi, khopTiemCan, diem, kiemKhoi, kiemTruc, docChopLucGiac, docBang, nhomAB, mauBang, coMau, khoangBT, tuPhanVi, trungBinh, phuongSai, td, tdE, boBa, matLangTru, dangThucHam, choKi } = T;
 const Quiz = require("./nap-de.js").napQuiz();
-const BANKS = kho(), EVENTS = docLich(), KI = "toan12-ck1", POOL = BANKS.find((b) => b.id === KI + "-ngau-nhien");
-const CD = Object.keys(POOL.pool.matrix); // mười chủ đề, theo thứ tự Bài 1–10
-assert.equal(CD.length, 10, "mười chủ đề, mỗi bài một chủ đề");
+const BANKS = kho(), EVENTS = docLich(), KI = "toan12-ck1";
 
 /* ---------- khung của đề thật ----------
    Hà Nội (18/12/2026) và TP.HCM (22/12/2026) cùng khung đề tốt nghiệp THPT: 12 + 4 + 6 câu, 3 + 4 + 3 điểm. bai: bài (1–10) của từng câu theo thứ tự
    đề thật; chuong: điểm của Chương I, II, III; muc: số lệnh hỏi Biết, Hiểu, Vận dụng (mỗi ý đúng/sai một lệnh, mỗi câu Phần II một ý Biết, hai ý
    Hiểu, một ý Vận dụng), chỉ TP.HCM công bố: khoảng 35%, 40%, 25% của 34 lệnh. */
-const PHAN = [["Phần I. Trắc nghiệm nhiều lựa chọn", "mc", 12, 0.25], ["Phần II. Trắc nghiệm đúng sai", "tf4", 4, 1], ["Phần III. Trả lời ngắn", "num", 6, 0.5]];
 const KHUNG = {
   "toan12-ck1-hn2026": { noi: "Hà Nội", ma: "hn26", bai: [1, 9, 2, 1, 6, 10, 9, 7, 8, 3, 8, 3, /**/ 5, 10, 7, 4, /**/ 8, 1, 4, 6, 5, 8], chuong: [4.75, 3.5, 1.75] },
   "toan12-ck1-hcm2026": { noi: "TP.HCM", ma: "hcm26", bai: [1, 1, 1, 3, 2, 8, 4, 6, 8, 9, 9, 10, /**/ 4, 10, 8, 5, /**/ 1, 5, 1, 8, 8, 9], chuong: [5, 2.75, 2.25], muc: [12, 14, 8] },
 };
-const DE = BANKS.filter((b) => b.file === "12-toan.js" && b.id.startsWith(KI + "-") && soatTenSo(b) !== null);
-assert.deepEqual(DE.map((b) => b.id), Object.keys(KHUNG), "các đề theo đề của Sở trong danh mục phải có khung ở KHUNG, đúng thứ tự");
-const ten = new Map(), ALL = DE.flatMap((b) => b.questions);
-DE.forEach((b) => b.questions.forEach((q, i) => ten.set(q, KHUNG[b.id].ma + "#" + (i + 1))));
-const chuong = (bai) => (bai <= 5 ? 0 : bai <= 8 ? 1 : 2), soVN = (x) => fmtDec(F(Math.round(x * 1000), 1000)); // −3,5 → "−3,5" như học sinh ghi vào phiếu
-const LAM_TRON = /\(.*làm tròn kết quả đến hàng (đơn vị|phần mười|phần trăm)\)/;
-const soatKhung = (b) => {
-  const K = KHUNG[b.id], at = b.id, d = Quiz.deptOf(b);
-  assert.ok(soatTenSo(b) === "" && d.subject === "Toán" && d.grade === 12 && d.term === "Cuối kì I" && d.place === K.noi && d.year === 2026, at + ": tên, mã của đề theo đề của Sở");
-  assert.ok(b.grade === 12 && b.subject === "Toán" && b.minutes === 90 && b.pts === 10 && b.auto === undefined && !b.pool, at + ": khối 12, môn Toán, 90 phút, pts 10, không auto, không pool");
-  assert.deepEqual(EVENTS.filter((e) => (e.banks || []).includes(b.id)).map((e) => e.id), ["ck1-l12"], at + ": chỉ gắn vào ck1-l12");
-  assert.ok(!BANKS.some((x) => x.pool && x.pool.from.includes(b.id)), at + ": không ở from của đề ngẫu nhiên");
-  const y = PHAN.flatMap(([part, type, n, pt]) => Array(n).fill({ part, type, pt }));
-  assert.equal(b.questions.length, y.length, `${at}: ${y.length} câu như đề thật`); assert.equal(b.n, y.length, at + ": n"); assert.ok(!Object.keys(b.passages || {}).length, at + ": không có đoạn dùng chung");
-  b.questions.forEach((q, i) => {
-    const t = ten.get(q) || at + "#" + (i + 1), k = y[i];
-    assert.ok(q.part === k.part && q.type === k.type && q.pt === k.pt, `${t}: phải là câu ${k.type} của ${k.part}, ${k.pt} điểm`);
-    assert.equal(q.topic, CD[K.bai[i] - 1], t + ": chủ đề theo đề thật (đúng chữ của " + POOL.id + ")"); assert.ok([1, 2, 3].includes(q.lv) && q.x, t + ": có mức độ, lời giải");
-    if (q.type === "mc") assert.ok(q.o.length === 4 && new Set(q.o).size === 4, t + ": bốn lựa chọn khác nhau");
-    if (q.type === "tf4") assert.ok(/ Mỗi ý sau đúng hay sai\?$/.test(q.q) && q.a.includes(true) && q.a.includes(false), t + ": bốn ý, có cả ý đúng và ý sai");
-    if (q.type === "num") {
-      assert.ok(typeof q.ans === "number" && soVN(q.ans).replace(" ", "").length <= 4, t + ": đáp án là số, không quá 4 kí tự");
-      const lt = LAM_TRON.exec(q.q); assert.equal(q.tol, lt ? { "đơn vị": 0.5, "phần mười": 0.05, "phần trăm": 0.005 }[lt[1]] : undefined, t + ": tol bằng nửa đơn vị làm tròn, câu không dặn làm tròn thì không có tol");
-      if (lt) assert.ok(q.x.includes("≈ " + soVN(q.ans)), t + ": lời giải ghi “≈ …”");
-    }
-  });
-  assert.deepEqual([0, 1, 2].map((c) => b.questions.reduce((s, q, i) => s + (chuong(K.bai[i]) === c ? q.pt : 0), 0)), K.chuong, at + ": điểm của ba chương");
-  if (K.muc) assert.deepEqual([1, 2, 3].map((l) => b.questions.filter((q) => q.type !== "tf4" && q.lv === l).length + PHAN[1][2] * [1, 2, 1][l - 1]), K.muc, at + ": mức độ của 34 lệnh hỏi");
-  // lời dặn: soạn mới, không phải đề thật; năm sau có thể khác; các phần của đề
-  assert.deepEqual(soatLoiDan(b.note), [], at + ": lời dặn");
-  [`như đề kiểm tra chung cuối học kì I năm 2026 của Sở GD&ĐT ${K.noi}; không phải đề thật.`, "xem thông báo của Sở.", "Phần I 12 câu nhiều lựa chọn (3 điểm)", "Phần II 4 câu đúng/sai (4 điểm; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm)", "Phần III 6 câu trả lời ngắn (3 điểm; đáp số không quá 4 kí tự)"]
-    .forEach((s) => assert.ok(b.note.includes(s), `${at}: lời dặn thiếu “${s}”`));
-  const G = Quiz.grade(b.questions, b.questions.map(() => null));
-  assert.ok(G.max === 10 && G.auto === 10, at + ": Quiz.grade: 10 điểm, app chấm cả đề"); assert.deepEqual(G.parts.map((p) => [p.part, p.max]), PHAN.map(([part, , n, pt]) => [part, n * pt]), at + ": Quiz.grade: điểm từng phần");
-};
+const { POOL, CD, DE, ALL, ten, soatKhung, soatLuaChon, soatKieu, soatChu, chu, cau, doc, so, hinh, chon, bonY, dapSo, co, diemDe, vecDe, tinhLai: tinhLaiKi, conThieu, dem, TOAN12, trungDapAn, doLo, chep } =
+  choKi({ Quiz, BANKS, EVENTS, KI, KHUNG, suKien: "ck1-l12", tenKi: "Cuối kì I", nam: 2026, baiDau: 1, chuong: (bai) => (bai <= 5 ? 0 : bai <= 8 ? 1 : 2), dan: ["Đề soạn mới, ", "Năm sau Sở có thể ra đề khác"] });
+assert.equal(CD.length, 10, "mười chủ đề, mỗi bài một chủ đề");
 DE.forEach(soatKhung);
 
 /* ---------- lựa chọn đúng không nổi bật, kiểu Đ/S không lặp ---------- */
-const soatLuaChon = (b) => {
-  const mc = b.questions.filter((q) => q.type === "mc"), hon = (q, f) => q.o.slice(1).every((o) => f(q.o[0].length, o.length));
-  mc.forEach((q) => { const d = Math.max(...q.o.slice(1).map((o) => o.length)); assert.ok(q.o[0].length <= Math.max(1.2 * d, d + 8), ten.get(q) + ": đáp án đúng dài hơn hẳn lựa chọn sai"); });
-  const dai = mc.filter((q) => hon(q, (a, x) => a > x)).length, ngan = mc.filter((q) => hon(q, (a, x) => a < x)).length;
-  assert.ok(dai * 3 <= mc.length && ngan * 3 <= mc.length, `${b.id}: đáp án đúng dài nhất ở ${dai} câu, ngắn nhất ở ${ngan} câu, mỗi loại không quá một phần ba`);
-  b.questions.forEach((q) => assert.ok(!/(ý|phương án|lựa chọn|đáp án) (thứ|số) (nhất|hai|ba|tư|\d)|phương án [A-D]\b/.test(q.x), ten.get(q) + ": lời giải nhắc vị trí của phương án"));
-};
 DE.forEach(soatLuaChon);
-const kieu = ALL.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join(""));
-assert.equal(new Set(kieu).size, kieu.length, "kiểu Đ/S lặp trong hai đề: " + kieu.join(", "));
+soatKieu(ALL);
 
 /* ---------- chỉ dùng điều Toán 12 tập một (Bài 1–10) và lớp dưới đã dạy; không lặp bối cảnh của đề thật ---------- */
 const KHONG_DAY = [[/nguyên hàm|tích phân|∫/i, "nguyên hàm, tích phân"], [/phương trình (?:tham số|chính tắc)|vectơ chỉ phương/i, "phương trình đường thẳng trong không gian"], [/vectơ pháp tuyến|phương trình (?:tổng quát của )?mặt phẳng/i, "phương trình mặt phẳng"],
   [/mặt cầu/i, "phương trình mặt cầu"], [/tích có hướng/i, "tích có hướng"], [/xác suất/i, "xác suất"]];
 const BOI_CANH = [/lợi nhuận|doanh thu/i, /cà phê/i, /máy bay|không lưu/i, /chóp cụt/i, /internet|mạng xã hội/i, /12A|12B|điểm (?:kiểm tra|thi)/, /bể (?:chứa )?nước/i, /drone|flycam|thiết bị bay/i, /cây giống/i, /quả cam/i, /đến trường|tự học/i, /parabol/i];
-const chu = (q) => [q.q, q.x].concat(q.o || []);
-const soatChu = (b) => b.questions.forEach((q) => chu(q).forEach((t) => {
-  KHONG_DAY.forEach(([re, s]) => assert.ok(!re.test(t), `${ten.get(q)}: dùng ${s} (Bài 1–10 chưa dạy)`)); BOI_CANH.forEach((re) => assert.ok(!re.test(t), `${ten.get(q)}: lặp bối cảnh của đề thật (${re})`));
-}));
-DE.forEach(soatChu);
+const soatChuKi = (b) => soatChu(b, KHONG_DAY, BOI_CANH, "Bài 1–10 chưa dạy");
+DE.forEach(soatChuKi);
 
 /* ---------- tính lại đáp án ---------- */
-const daKiem = new Set(), hinhDaDoc = new Set(), soDem = { cau: 0, hinh: 0, so: 0, ham: 0 };
-const cau = (b, k) => { const q = b.questions[k - 1]; daKiem.add(q); return q; };
-const doc = (q, re) => { const m = re.exec(q.q); assert.ok(m, `${ten.get(q)}: đề bài thiếu ${re}`); return m; };
-const so = (q, re) => doc(q, re).slice(1).map(fr);
-const hinh = (q, ham, ...a) => { const at = ten.get(q); assert.ok(q.svg, at + ": cần hình"); assert.ok(/^<svg [^>]*><title>[^<]{20,}<\/title>/.test(q.svg), at + ": hình cần <title> tả hình"); T.chuHinh(q.svg, at); hinhDaDoc.add(q.svg); return ham(q.svg, ...a, at); };
-// đúng một lựa chọn thoả f, là lựa chọn đứng đầu; mọi lựa chọn đọc được bằng re
-const chon = (q, re, f) => { const m = q.o.filter((o) => { const k = re.exec(o); assert.ok(k, `${ten.get(q)}: lựa chọn lạ “${o}”`); return f(k); }); assert.equal(m.length, 1, `${ten.get(q)}: cần đúng một lựa chọn đúng, có ${m.length}: ${m.join(" | ")}`); assert.equal(q.o[0], m[0], `${ten.get(q)}: đáp án tính được là “${m[0]}”`); };
-// bốn ý đúng/sai: mỗi ý một [biểu thức đọc chữ, hàm tính lại]
-const bonY = (q, ds) => q.o.forEach((s, i) => { const m = ds[i][0].exec(s); assert.ok(m, `${ten.get(q)}: ý ${"abcd"[i]} không đọc được: “${s}”`); assert.equal(q.a[i], !!ds[i][1](m), `${ten.get(q)}: ý ${"abcd"[i]} “${s}” tính lại ra ${q.a[i] ? "sai" : "đúng"}`); });
-const dapSo = (q, v) => { const lt = LAM_TRON.exec(q.q), a = toNum(v), w = lt ? lamTron(v, { "đơn vị": 0, "phần mười": 1, "phần trăm": 2 }[lt[1]]) : a; assert.ok(Math.abs(q.ans - w) < 1e-9 * Math.max(1, Math.abs(w)), `${ten.get(q)}: đáp số ${q.ans}, tính được ${a}`); };
-const co = (q, ...ss) => ss.forEach((s) => assert.ok(q.x.includes(s), `${ten.get(q)}: lời giải thiếu «${s}»`));
-const td = (v) => "(" + v.map(fmtSo).join("; ") + ")";           // toạ độ viết như trong đề
-const tdE = (s) => { const m = /\((.+); (.+); (.+)\)$/.exec(s.trim()); assert.ok(m, "không phải toạ độ: " + s); return m.slice(1).map((x) => ev(x)); }; // toạ độ có căn: "(2√3/3; 0; 1)"
-const diemDe = (q, n) => tdE(doc(q, new RegExp("(?:^|[^\\p{L}′])" + n + "(\\([^()]+\\))", "u"))[1]), vecDe = (q, n) => tdE(doc(q, new RegExp("vectơ " + n + " = (\\([^()]+\\))"))[1]);
 const khoang = (s) => { const m = /^\((.+); (.+)\)$/.exec(s); return m && m.slice(1).map((x) => T.frVC(x)); };
 const dt = (P, a, b, c) => { const u = vSub(P[b], P[a]).map(toNum), v = vSub(P[c], P[a]).map(toNum); return Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; };
-const ganBang = (a, b) => Math.abs(toNum(a) - toNum(b)) < 1e-9 * Math.max(1, Math.abs(toNum(b)));
 // hàm số hữu tỉ (hệ số có √3 đã đưa ra ngoài) có đúng một điểm tới hạn trong khoảng (a; b), đổi dấu từ s sang −s
 const motDinh = (g, a, b, s, at) => { const xs = diemTH(g).filter((x) => toNum(x) > a && toNum(x) < b); assert.equal(xs.length, 1, at + ": cần đúng một điểm tới hạn trong khoảng"); const x = toNum(xs[0]), d = rfDer(g), h = 1e-3; assert.ok(Math.sign(T.rfEvalF(d, x - h)) === s && Math.sign(T.rfEvalF(d, x + h)) === -s, at + ": đạo hàm phải đổi dấu đúng chiều"); return xs[0]; };
-// các mặt của hình lăng trụ, hình hộp có đáy dưới là các đỉnh ds
-const matLangTru = (ds) => [ds, ds.map((d) => d + "′")].concat(ds.map((d, i) => { const e = ds[(i + 1) % ds.length]; return [d, e, e + "′", d + "′"]; }));
-const boBa = (P, s) => s.split(" + ").map((v) => { const m = /^vectơ (\S+)$/.exec(v); assert.ok(m, "không phải vectơ: " + v); const [a, b] = ten2(m[1]); assert.ok(P[a] && P[b], "điểm lạ: " + v); return vSub(P[b], P[a]); }).reduce(vAdd);
-const thamSo = { a: F(7), b: F(-5), c: F(11), d: F(13), k: F(3), m: F(-4), n: F(9) };
 
 const RIENG = {
   "toan12-ck1-hn2026": (b) => {
@@ -243,42 +178,15 @@ const RIENG = {
     { const q = cau(b, 22), M = mauBang(hinh(q, docBang), 1); assert.equal(coMau(M), toNum(so(q, /mà (\d+) hộ gia đình/)[0]), "hcm26#22: cỡ mẫu"); const [a, c] = [1, 3].map((r) => tuPhanVi(M, r)); dapSo(q, sub(c.Q, a.Q)); let n = 0; co(q, M.map((g) => (n += g.m)).join("; "), "Q₁ thuộc nhóm " + `[${fmtSo(M[a.p].a)}; ${fmtSo(M[a.p].b)})`, "Q₃ thuộc nhóm " + `[${fmtSo(M[c.p].a)}; ${fmtSo(M[c.p].b)})`); }
   },
 };
-// đẳng thức trong lời giải: bằng số (dangThucSo), và của hàm số một biến ("f′(x) = 3x² + 12x + 9 = 3(x + 1)(x + 3)": hai vế liền nhau bằng nhau)
-const dangThucHam = (s) => [...String(s).replace(/\[/g, "(").replace(/\](?!\))/g, ")").matchAll(/(?<![\p{L}√])(?:[A-Za-z]′?\(([xt])\)|y′?) = (.+?)(?=, (?!\d)|;|\.(?: |$)|:| [<>≤]| nên| với| và| tại| khi| suy| trên| ta | \(m| dương| âm|$)/gu)]
-  .map((m) => m[2].split(" = ").map((v) => { try { return { v, f: hs(v, m[1] || "x", thamSo) }; } catch (e) { return null; } })).map((ds) => ds.filter(Boolean)).filter((ds) => ds.length > 1);
-const tinhLai = (b) => {
-  RIENG[b.id](b);
-  b.questions.forEach((q) => {
-    dangThucSo(q.x).forEach((h) => { let r; try { r = dungSo(h); } catch (e) { throw new Error(`${ten.get(q)}: không đọc được «${h.join(" ")}» (${e.message})`); } assert.ok(r, `${ten.get(q)}: sai «${h.join(" ")}»`); soDem.so++; });
-    dangThucHam(q.x).forEach((ds) => ds.slice(1).forEach((d, i) => { assert.ok(rfEq(ds[i].f, d.f), `${ten.get(q)}: sai «${ds[i].v} = ${d.v}»`); soDem.ham++; }));
-  });
-};
+const tinhLai = tinhLaiKi(RIENG);
 DE.forEach(tinhLai);
-assert.ok(ALL.every((q) => daKiem.has(q)), "câu chưa tính lại: " + ALL.filter((q) => !daKiem.has(q)).map((q) => ten.get(q)).join(", "));
-assert.ok(ALL.filter((q) => q.svg).every((q) => hinhDaDoc.has(q.svg)), "hình nào cũng được đọc lại"); assert.ok(ALL.every((q) => !q.svg === !/hình vẽ/i.test(q.q)), "câu có hình thì đề bài nhắc “hình vẽ”, câu không có hình thì không");
-soDem.cau = ALL.length; soDem.hinh = ALL.filter((q) => q.svg).length; const daDem = Object.assign({}, soDem);
+assert.deepEqual(conThieu(), [], "câu, hình chưa được kiểm tra");
+const soDem = { cau: ALL.length, hinh: ALL.filter((q) => q.svg).length, so: dem.so, ham: dem.ham };
 assert.ok(soDem.so >= 40 && soDem.ham >= 8, `đọc được ít đẳng thức quá: ${soDem.so}, ${soDem.ham}`);
 
-/* ---------- đáp án: không trùng câu cùng chủ đề của kho; không lộ ở câu khác ----------
-   Trong một đề (trang cả đề hiện mọi đề bài; ôn luyện hiện lời giải ngay sau mỗi câu): đáp án câu này không có ở đề bài, lựa chọn, chữ trong hình của câu
-   khác, ở lời giải của câu đứng trước. Đề “Ôn chủ đề” rút chung các câu chấm tự động cùng chủ đề của 12-toan.js: xét cả hai chiều với các câu đó. Đáp án là
-   số thì chỉ tìm ở vị trí kết quả (sau “=”, “≈”, “là”, “bằng”, “được”), từ hai chữ số. Chỗ trùng tình cờ đã xem ghi ở DA_XEM. */
-const TOAN12 = BANKS.filter((b) => b.file === "12-toan.js").flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q, i) => ({ q, id: b.id + "#" + (i + 1), b })));
-const dapAn = (q) => (q.type === "mc" ? q.o[0] : q.type === "num" ? (typeof q.ans === "number" ? soVN(q.ans) : q.ans.replace("-", "−")) : null), gon = (s) => String(s).normalize("NFC").toLowerCase().replace(/\s+/g, "");
-const soCua = (s) => { try { return toNum(fr(String(s).replace(/ (?:km|cm|mm|m|kg|giờ|phút|lít)$/, ""))); } catch (e) { return null; } };
-const trungDapAn = (ds) => ds.flatMap(({ q, id }) => TOAN12.filter((x) => x.q !== q && x.q.topic === q.topic && dapAn(x.q) !== null && dapAn(q) !== null && (gon(dapAn(x.q)) === gon(dapAn(q)) || (soCua(dapAn(q)) !== null && soCua(dapAn(x.q)) === soCua(dapAn(q))))).map((x) => `${id} ~ ${x.id}: ${dapAn(q)}`));
-const MOI = TOAN12.filter((x) => DE.includes(x.b));
-assert.deepEqual(trungDapAn(MOI), [], "đáp án trùng câu cùng chủ đề của 12-toan.js");
-const thoat = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&"), KQ = "(?:=|≈|(?:^|[\\s(])(?:là|bằng|được|còn))\\s+", chuHinhCua = (q) => T.texts(q.svg || "").map((t) => t.t);
-const coDapAn = (s, a) => (/^−?[\d ]+(?:,\d+)?(?: \S+)?$/.test(a) ? new RegExp(KQ + thoat(a.replace(/ [^\d\s]+$/, "")) + "(?!\\d|,\\d|/|°|%|√|\\p{L}|[²³⁴]|\\s*[·+−](?:\\s|\\d))", "u").test(s) : new RegExp("(?<![\\p{L}\\p{N}])" + thoat(a.toLowerCase()) + "(?![\\p{L}\\p{N}/]|,\\d|\\s*[·+−]\\s*[\\d\\p{L}(])", "u").test(s.toLowerCase()));
-const doLo = (qs, ngoai) => {
-  const lo_ = [], soNho = (a) => /^−?\d$/.test(a);
-  qs.forEach((q, i) => { const a = dapAn(q); if (a === null || soNho(a)) return;
-    qs.forEach((p, j) => { if (p !== q && [p.q].concat(p.o || [], chuHinhCua(p), j < i ? [p.x] : []).some((s) => coDapAn(s, a))) lo_.push(`${ten.get(p)} → ${ten.get(q)}: ${a}`); }); });
-  (ngoai || []).forEach(({ q: p, id }) => qs.forEach((q) => { if (p === q || p.topic !== q.topic || p.type === "essay") return;
-    [[p, id, q, ten.get(q)], [q, ten.get(q), p, id]].forEach(([tu, tenTu, den, tenDen]) => { const a = dapAn(den); if (a !== null && !soNho(a) && [tu.q, tu.x].concat(tu.o || []).some((s) => coDapAn(s, a))) lo_.push(`${tenTu} → ${tenDen}: ${a}`); }); }));
-  return lo_;
-};
+/* ---------- đáp án: không trùng câu cùng chủ đề của kho; không lộ ở câu khác (cách dò: choKi của tests/doc-toan12.js); chỗ trùng tình cờ đã xem ghi ở
+   DA_XEM_LO, DA_XEM ---------- */
+assert.deepEqual(trungDapAn(TOAN12.filter((x) => DE.includes(x.b))), [], "đáp án trùng câu cùng chủ đề của 12-toan.js");
 const lo_ = DE.flatMap((b) => doLo(b.questions, TOAN12.filter((x) => x.b !== b)));
 if (process.env.DO_LO) console.log("Đáp án có ở câu khác (xem tay):\n" + [...new Set(lo_)].map((s) => JSON.stringify(s)).join(",\n"));
 // đã xem, không lộ: “vectơ AD” là một số hạng ở lời giải câu tích vô hướng, câu kia hỏi tổng ba vectơ
@@ -352,12 +260,12 @@ if (SACH.length) {
 
 /* ---------- tự thử: khung, bộ đọc, bộ dò bắt được chỗ cố ý viết sai ---------- */
 {
-  const [hn, hcm] = DE, chep = (b, f) => { const c = Object.assign({}, b, { questions: b.questions.map((q) => Object.assign({}, q, { o: q.o && q.o.slice(), a: q.a && q.a.slice() })) }); f(c.questions, c); c.questions.forEach((q, i) => ten.set(q, "thử#" + (i + 1))); return c; };
+  const [hn, hcm] = DE;
   const thay = (o, k, a, c) => { assert.ok(o[k].includes(a), "tự thử: không có «" + a + "»"); o[k] = o[k].split(a).join(c); };
   const hong = (b, re, f) => assert.throws(() => tinhLai(chep(b, f)), re), hongK = (b, re, f) => assert.throws(() => soatKhung(chep(b, f)), re);
   // khung: điểm, thứ tự câu, chủ đề, số phút, đáp án quá 4 kí tự, lời dặn nói là đề thật
   hongK(hn, /phải là câu mc/, (q) => { q[4].pt = 0.5; }); hongK(hcm, /chủ đề theo đề thật/, (q) => { [q[3], q[4]] = [q[4], q[3]]; }); hongK(hn, /90 phút/, (q, c) => { c.minutes = 45; }); hongK(hcm, /không quá 4 kí tự/, (q) => { q[20].ans = 12345; }); hongK(hcm, /mức độ của 34 lệnh/, (q) => { q[2].lv = 1; }); hongK(hn, /lời dặn thiếu/, (q, c) => { thay(c, "note", "; không phải đề thật", ""); });
-  assert.throws(() => soatChu(chep(hn, (q) => { q[20].x += " Lấy nguyên hàm hai vế."; })), /nguyên hàm/); assert.throws(() => soatChu(chep(hcm, (q) => { q[19].q += " Một chiếc drone bay qua."; })), /bối cảnh/); assert.throws(() => soatLuaChon(chep(hn, (q) => { q[1].o[0] = "đúng bằng 40 từ trong một phút"; })), /dài hơn hẳn/);
+  assert.throws(() => soatChuKi(chep(hn, (q) => { q[20].x += " Lấy nguyên hàm hai vế."; })), /nguyên hàm/); assert.throws(() => soatChuKi(chep(hcm, (q) => { q[19].q += " Một chiếc drone bay qua."; })), /bối cảnh/); assert.throws(() => soatLuaChon(chep(hn, (q) => { q[1].o[0] = "đúng bằng 40 từ trong một phút"; })), /dài hơn hẳn/);
   // đáp án, số liệu của đề, ý đúng/sai, bước giải sai
   hong(hn, /đáp án tính được/, (q) => { q[8].o = [q[8].o[1], q[8].o[0], ...q[8].o.slice(2)]; }); hong(hn, /cần đúng một lựa chọn đúng, có 0/, (q) => thay(q[9], "q", "4 − 3x", "4 − 5x")); hong(hn, /ý d/, (q) => { q[12].a[3] = true; }); hong(hn, /ý a/, (q) => { thay(q[12].o, 0, "30 đợt", "50 đợt"); }); hong(hn, /ý c/, (q) => { q[15].a[2] = true; }); hong(hn, /đáp số/, (q) => { q[16].ans = 270; });
   hong(hn, /đáp số/, (q) => thay(q[17], "q", "(x² − 9)", "(x² + 9)")); hong(hn, /đáp số/, (q) => { q[19].ans = 18; }); hong(hn, /đáp số/, (q) => thay(q[20], "q", "dài 3,3 m", "dài 6 m")); hong(hn, /sai «335\/50 = 6,8»|sai «.*335\/50 = 6,8»/, (q) => thay(q[13], "x", "335/50 = 6,7", "335/50 = 6,8")); hong(hn, /sai «2 − 7 200\/x² = /, (q) => thay(q[12], "x", "2(x² − 3 600)/x²", "2(x² − 3 000)/x²"));
@@ -375,5 +283,5 @@ if (SACH.length) {
   assert.deepEqual(dangThucSo("OC = √(3² + 4²) = √25 = 5 (m), 2k − 7 = 0, f(3) = −27a + d = −11 và 1 200 : 25 = 48.").map((h) => h.join(" ")), ["√(3² + 4²) = √25 = 5", "1 200 / 25 = 48"]); assert.ok(dungSo(["103/15", "≈", "6,87"]) && !dungSo(["103/15", "≈", "6,86"]) && dungSo(["6 · 6 · cos 60°", "=", "18"]) && !dungSo(["√(4² − 2²)", "=", "3√2"]));
   assert.ok(dangThucHam("f′(x) = 3x² − 6x = 3x(x − 2), dương").length === 1 && !dangThucHam("Phương trình y′ = 0 có hai nghiệm.").length && mauHam("x³ − 3x² + 4").test("y=x°-3x?+4"));
 }
-console.log(`${daDem.cau} câu của ${DE.length} đề đã tính lại đáp án (${ALL.filter((q) => q.type === "tf4").length * 4} ý đúng/sai); đọc lại ${daDem.hinh} hình, thử lại ${daDem.so} đẳng thức bằng số, ${daDem.ham} đẳng thức của hàm số trong lời giải.`);
+console.log(`${soDem.cau} câu của ${DE.length} đề đã tính lại đáp án (${ALL.filter((q) => q.type === "tf4").length * 4} ý đúng/sai); đọc lại ${soDem.hinh} hình, thử lại ${soDem.so} đẳng thức bằng số, ${soDem.ham} đẳng thức của hàm số trong lời giải.`);
 console.log("MATH OK");
