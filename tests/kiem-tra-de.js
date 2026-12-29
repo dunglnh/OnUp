@@ -1202,7 +1202,7 @@ const MODULES = W.ONTAP_MODULES || [];
 });
 { // phạm vi (scope) của một kì vừa đổi so với origin/main mà bản cũ chưa có trong SEED_SCOPES_OLD của js/store.js: máy đã có lịch giữ chữ cũ (L79)
   const r = require("./pham-vi-cu.js").thieu({ gan: true });
-  if (r) r.thieu.forEach((x) => warn.push(`kì thi ${x.id}: phạm vi đã đổi, máy đã có lịch còn giữ chữ cũ. Thêm mã ${x.ma.join(" ")} vào SEED_SCOPES_OLD của js/store.js (phiên không được sửa js/ thì ghi ở “Chỗ chủ app nên xem”)`));
+  if (r) r.thieu.forEach((x) => warn.push(`lịch thi, kì ${x.id} (không phải về đề): phạm vi đã đổi, máy đã có lịch còn giữ chữ cũ. Thêm mã ${x.ma.join(" ")} vào SEED_SCOPES_OLD của js/store.js; phiên không được sửa js/ thì ghi mã này ở “Chỗ chủ app nên xem”`));
 }
 const linked = new Set((W.ONTAP_SEED_EVENTS || []).flatMap((e) => e.banks || []));
 const loose = ids.filter((id) => !linked.has(id));

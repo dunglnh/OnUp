@@ -1528,6 +1528,17 @@ Hạn: trước 15/2/2027 (trước giữa kì II, trước khi mời gia đình
   - X112, L80: đo bằng `getClientRects` như bước UX30 (cả nhãn mức độ); `Quiz.key`, `Quiz.text` của mọi câu giống `main`.
 - `node tests/so-bo-cham.js` không có chỗ khác; `node tests/e2e.js` in E2E OK, `store-test.mjs`, `cloud-e2e.js` in OK.
 
+**Khác đề xuất, chỗ bản chốt chưa nói** (PR #NNN; ảnh trước, sau: [hinh-ux31/](hinh-ux31/)):
+- Ô điền là ô xuống dòng được (`textarea` một hàng), không phải ô một hàng kéo rộng: 36 kí tự đậm rộng 302–347px, một hàng ở màn 360px chỉ có 290px. Gõ dài thì ô rộng hết hàng rồi thêm hàng. Enter vẫn là nút chính.
+- Đề theo đề của Sở là “đã làm” khi làm hết một lượt, cả ôn luyện, không chỉ làm như thi.
+- Gần thi mà cả tuần chưa làm bài nào: bỏ cả câu “Sắp thi: mỗi môn làm ít nhất một đề…”, “Chủ đề nên ôn tiếp: …” của tuần đó, để báo cáo chỉ khuyên một việc. Kì chỉ có đề thi thử cũng vậy.
+- Tin nhắn không đủ chỗ thì bớt môn ở dòng “Đề theo đề của Sở” (ba, hai, một) để còn chỗ cho gợi ý đầu.
+- Danh sách phạm vi thiếu một môn thi của kì thì vẫn có dòng “Môn: …”. Lời dặn dài trong ngoặc (“trường kiểm tra cả Bài 5 thì…”) là dòng chữ nhỏ riêng, để đọc lướt thấy ngay các bài.
+- Bảng phạm vi cũ ghi mã băm, không ghi cả chữ. Thêm `tests/pham-vi-cu.js` và một dòng “Nhắc:” ở `tests/kiem-tra-de.js` cho lần sau đổi phạm vi.
+- Bài chỉ có một câu (“Bài 6. Toán thực tế”) không thêm “Câu 12.”: số bài đã là số của câu trong đề thật.
+- Đề theo đề của Sở giữ dòng nhỏ “Cấu trúc, phạm vi, cách chấm” như chữ chốt ở ý 6 (ảnh đề xuất thứ nhất ghi câu kia).
+- Nhãn ghi phần và điểm (X116) có cả ở 12 đề theo đề của Sở có câu app chấm (200 câu), ngoài 94 đề thi thử, 2 514 câu đã nêu.
+
 #### Phiên K8 · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp (X114)
 
 Hạn: trước 28/2/2027; sau UX31, UX32. Sửa `js/`: chủ app Merge.

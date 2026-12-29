@@ -287,7 +287,7 @@
     }
   }
   /* Như LocalStore (cùng hàm thuần LocalStore._mergeSeedEvents): kì thi mới của lịch mặc định và khối mới của kì dùng chung được chép lên
-     máy chủ, ngày bố mẹ đã sửa và kì bố mẹ đã xóa giữ nguyên; đã xét ghi ở families.seed_events_seen (cột của supabase/cap-nhat-lich.sql).
+     máy chủ, kì còn nguyên phạm vi cũ của lịch mặc định nhận phạm vi mới (L79, Phiên UX31), ngày, phạm vi bố mẹ đã sửa và kì bố mẹ đã xóa giữ nguyên; đã xét ghi ở families.seed_events_seen (cột của supabase/cap-nhat-lich.sql).
      Máy chủ chưa có cột đó thì không gộp (lịch giữ như cũ, tài khoản mới vẫn chép đủ lịch), để không chép lại kì thi bố mẹ đã xóa mỗi lần mở. */
   function syncSeedEvents() {
     if (!eventsSeenCol) return;
@@ -875,7 +875,7 @@
     can, subjectsReady: () => subjCol,
     _mem: null,
     _fillSeedFile: Local._fillSeedFile, // chỉ cho tests/nap-de.js (như LocalStore)
-    _mergeSeedEvents: Local._mergeSeedEvents, _linkSeedBanks: Local._linkSeedBanks, _seedEventKeys: Local._seedEventKeys, // hàm thuần dùng chung (như LocalStore)
+    _mergeSeedEvents: Local._mergeSeedEvents, _linkSeedBanks: Local._linkSeedBanks, _seedEventKeys: Local._seedEventKeys, _scopeKey: Local._scopeKey, _seedScopesOld: Local._seedScopesOld, // hàm thuần dùng chung (như LocalStore)
     _subjList: Local._subjList,
     // chỉ có ở bản đám mây
     init, refresh, flush, authState: () => state,

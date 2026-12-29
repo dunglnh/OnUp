@@ -1636,7 +1636,7 @@
         const head = (t) => `<div class="small">${t}</div>`, list = (rows) => `<ul class="rv-its">${rows.join("")}</ul>`;
         switch (q.type) {
           case "tf4": return list(q.o.map((s, i) => { const ok = did && g[i] === q.a[i];
-            return li(ok, `<b>${ABCD[i]})</b> ${html(s)}`, `${L.ansLabel} <b class="ans">${yn(q.a[i], L)}</b>${did && !ok ? ` · ${L.rvPicked(yn(g[i], L))}` : ""}`); }));
+            return li(ok, `<b>${ABCD[i]})</b> ${html(s)}`, `${L.ansLabel} <b class="ans">${yn(q.a[i], L)}</b>${did && !ok ? `\u00a0· ${L.rvPicked(yn(g[i], L))}` : ""}`); }));
           case "match": return head(L.ansLabel) + list(q.l.map((s, i) => { const ok = did && g[i] === i;
             return li(ok, `${html(s)} → <b class="ans">${html(q.r[i])}</b>`, did && !ok ? L.rvMatched(html(g[i] == null ? "?" : q.r[g[i]])) : ""); }));
           case "order": return head(L.ordRight) + `<ol class="ord-ans">${q.o.map((s) => `<li>${html(s)}</li>`).join("")}</ol>`
@@ -1651,12 +1651,12 @@
       };
       const rvLine = ({ q, g, pts }) => {
         const parts = q.type === "tf4" || q.type === "match" || q.type === "order", none = parts ? !Array.isArray(g) || !g.length : g == null || g === "";
-        if (none) return `${L.yourAns}<span class="muted">${L.blank}</span> · ${parts ? L.rvSee : L.rvTap}`;
-        if (!parts) return `${L.yourAns}<s>${html(givenText(q, g, L))}</s> · ${L.rvTap}`;
-        return `${q.type === "order" ? L.rvOrd : q.type === "tf4" ? L.tf4Part(hits(q, g), ...ptsOf(q, pts)) : L.mtPart(hits(q, g), q.l.length, ...ptsOf(q, pts))} · ${L.rvSee}`;
+        if (none) return `${L.yourAns}<span class="muted">${L.blank}</span>\u00a0· ${parts ? L.rvSee : L.rvTap}`;
+        if (!parts) return `${L.yourAns}<s>${html(givenText(q, g, L))}</s>\u00a0· ${L.rvTap}`;
+        return `${q.type === "order" ? L.rvOrd : q.type === "tf4" ? L.tf4Part(hits(q, g), ...ptsOf(q, pts)) : L.mtPart(hits(q, g), q.l.length, ...ptsOf(q, pts))}\u00a0· ${L.rvSee}`;
       };
       // câu cần xem lại, thu gọn: bấm mới xem đáp án và lời giải (UX1)
-      const reviewPanel = !wrong.length ? "" : `<section class="panel" id="qzReview"><div class="label">${L.review(wrong.length)}</div><div class="review">${wrong.map((a) => `<details class="rv" id="qzRv${a.n}"><summary><span class="grow"><span><span class="rv-n">${L.qN(a.n)}</span> · <span class="q-txt">${html(a.q.q).replace("___", "…")}</span>${LV[a.q.lv] ? ` <span class="tag">${L.lv[a.q.lv]}</span>` : ""}</span><span class="small">${rvLine(a)}</span></span></summary>
+      const reviewPanel = !wrong.length ? "" : `<section class="panel" id="qzReview"><div class="label">${L.review(wrong.length)}</div><div class="review">${wrong.map((a) => `<details class="rv" id="qzRv${a.n}"><summary><span class="grow"><span><span class="rv-n">${L.qN(a.n)}</span>\u00a0· <span class="q-txt">${html(a.q.q).replace("___", "…")}</span>${LV[a.q.lv] ? ` <span class="tag">${L.lv[a.q.lv]}</span>` : ""}</span><span class="small">${rvLine(a)}</span></span></summary>
           <div class="rv-body">${revBody(a.n - 1)}</div></details>`).join("")}</div></section>`;
       /* Bảng câu (Phiên UX11, X42): mỗi câu của lượt một ô như bảng số câu (9n; lượt "Ôn lại câu sai": các câu của lượt đó). Câu chấm tự
          động đúng hết điểm ✓ (st-ok), còn lại ✗ (st-bad: cả câu chưa làm của bài làm như thi, câu đúng/sai 4 ý đúng một phần), câu tự luận

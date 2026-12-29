@@ -2320,7 +2320,8 @@
      - Vài môn đứng trước một dấu hai chấm ("Toán, Ngữ văn: Bài 1–5.") thì mỗi môn một dòng cùng chữ. Tên môn không có dấu hai chấm ngay sau
        ("Lịch sử và Địa lí: Lịch sử Bài 1–10, Địa lí Bài 1–15") không phải chỗ tách. Bỏ câu "Sách Kết nối tri thức với cuộc sống.".
      scopeBox(e, s): khối "Phạm vi" của #evDetail: dl#evScope, mỗi môn một dòng: tên môn đậm bên trái, bài bên phải; "trọng tâm …" xuống dòng dưới,
-     chữ mờ; phần ngăn bằng dấu chấm phẩy (ngoài ngoặc) là dòng riêng. Dòng "Môn: …" chỉ còn khi danh sách thiếu một môn thi của kì. */
+     chữ mờ; lời dặn dài trong ngoặc ở cuối ("(trường kiểm tra cả Bài 5 thì xem đề cương của trường)") là dòng chữ nhỏ mờ, để đọc lướt thấy ngay các
+     bài; phần ngăn bằng dấu chấm phẩy (ngoài ngoặc) là dòng riêng. Dòng "Môn: …" chỉ còn khi danh sách thiếu một môn thi của kì. */
   const SCOPE_BOOK = /\s*Sách Kết nối tri thức với cuộc sống\.?/u;
   function scopeParts(e, s) {
     const t = String(e.scope || "").normalize("NFC").replace(SCOPE_BOOK, "").trim(), names = new Map(), heads = [];
@@ -2346,7 +2347,10 @@
     const mon = (list) => (list.length ? `<p>Môn: ${esc(subs.join(", "))}</p>` : "");
     if (!p) return mon(subs) + (e.scope ? `<p class="small">Phạm vi: ${T(e.scope)}</p>` : "");
     const have = new Set(p.rows.map((r) => r.key)), cap = (x) => x.charAt(0).toLocaleUpperCase("vi") + x.slice(1);
-    const line = (x) => { const m = /^(.*?),?\s*(trọng tâm\s.+)$/iu.exec(x) || [x, x, ""]; return (m[1] ? `<span>${T(cap(m[1]))}</span>` : "") + (m[2] ? `<span class="muted">${T(cap(m[2]))}</span>` : ""); };
+    const line = (x) => {
+      const d = /^(.+?)\s*\(([^()]{30,})\)$/u.exec(x) || [x, x, ""], m = /^(.*?),?\s*(trọng tâm\s.+)$/iu.exec(d[1]) || [x, d[1], ""];
+      return [[m[1], ""], [m[2], "muted"], [d[2] && d[2] + ".", "small muted"]].filter(([t]) => t).map(([t, c]) => `<span${c ? ` class="${c}"` : ""}>${T(cap(t))}</span>`).join("");
+    };
     return mon(subs.filter((x) => { const k = findKey(x); return !have.has(k) && !k.split(" va ").every((y) => have.has(y)); }))
       + `<div class="label" id="evScopeH">Phạm vi</div>${p.lead ? `<p class="small">${T(p.lead)}</p>` : ""}<dl class="ev-scope" id="evScope" aria-labelledby="evScopeH">${p.rows.map((r) =>
         `<div><dt>${esc(r.name)}</dt><dd>${r.text.split(/;\s+(?![^(]*\))/).map(line).join("")}</dd></div>`).join("")}</dl>`;
