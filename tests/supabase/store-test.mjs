@@ -14,6 +14,7 @@ import { webcrypto } from "node:crypto";
 const require = createRequire(import.meta.url);
 const { createBackend } = require("./fake-backend.js");
 const { createFakeSupabase } = require("./fake-client.js");
+const { PHAM_VI, lichCu } = require("../lich-10-11.js"); // lịch mặc định của ngày 10/11/2026 (L79)
 const { loadEdgeFunction } = await import("./load-edge.mjs");
 const { createHandler, LOGIN_DOMAIN } = await loadEdgeFunction();
 const ROOT = new URL("../../", import.meta.url).pathname;
@@ -460,6 +461,18 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
       ok(d.changed.length === 1 && d.changed[0].id === "gk1-l4" && d.changed[0].banks[0] === "toan4-gk1-de1" && d.seen.includes("toan4-gk1-de1") && !d.seen.includes("thu9-de1"),
         "linkSeedBanks: đề mới của kì thi đang có được gắn (đứng đầu) và ghi đã xét; đề của kì thi chưa có để lại");
     } finally { A.win.ONTAP_SEED_EVENTS.pop(); A.win.ONTAP_SEED_BANKS.pop(); }
+    // phạm vi (scope) đổi trong lịch mặc định (L79, Phiên UX31): máy còn nguyên một bản cũ thì đổi sang bản nay; bố mẹ đã sửa một chữ, đã xóa trống thì giữ
+    const now = Object.fromEntries(SEED.map((e) => [e.id, e.scope || ""])), keys = L._seedEventKeys(), cu = lichCu(SEED), sua = PHAM_VI["ck1-l7"] + " Ôn kĩ Chương III.";
+    cu.find((e) => e.id === "ck1-l7").scope = sua; cu.find((e) => e.id === "ck1-l8").scope = ""; cu.find((e) => e.id === "ck1-l10").start = "2026-12-22";
+    const p1 = L._mergeSeedEvents(cu, keys), sc = (id) => p1.events.find((e) => e.id === id).scope, doi = Object.keys(PHAM_VI).filter((id) => PHAM_VI[id] !== now[id] && id !== "ck1-l7" && id !== "ck1-l8");
+    ok(doi.length > 15 && doi.every((id) => sc(id) === now[id]) && p1.changed.map((e) => e.id).sort().join() === doi.slice().sort().join() && p1.added.length === 0 && p1.events.length === SEED.length,
+      `mergeSeedEvents: ${doi.length} kì còn nguyên phạm vi của lịch ngày 10/11/2026 nhận phạm vi mới, chỉ các kì đó ở changed`);
+    ok(sc("ck1-l7") === sua && sc("ck1-l8") === "" && p1.events.find((e) => e.id === "ck1-l10").start === "2026-12-22", "mergeSeedEvents: phạm vi bố mẹ đã sửa, đã xóa trống giữ nguyên; ngày đã sửa giữ nguyên khi phạm vi đổi");
+    const p2 = L._mergeSeedEvents(p1.events, p1.seen);
+    ok(!p2.changed.length && !p2.added.length, "mergeSeedEvents: đổi phạm vi rồi thì lần sau không đổi gì");
+    ok(Object.keys(L._seedScopesOld).every((id) => id in now && L._seedScopesOld[id].split(" ").every((k) => /^[0-9a-z]{5,7}$/.test(k) && k !== L._scopeKey(now[id]))), "bảng phạm vi cũ: kì nào cũng còn trong lịch, không ghi nhầm mã của bản đang dùng");
+    const soMa = Object.values(L._seedScopesOld).reduce((n, x) => n + x.split(" ").length, 0); // bảng chỉ thêm, không bớt; so từng mã với lịch sử git: tests/pham-vi-cu.js
+    ok(Object.keys(L._seedScopesOld).length >= 38 && soMa >= 74, `bảng phạm vi cũ: ${soMa} mã, không ít hơn 74 mã của ngày 29/12/2026`);
     // LocalStore.load() với dữ liệu cũ trong localStorage (bản lưu trên máy)
     const Lb = browser({ realConfig: true, blank: true });
     Lb.localStorage.setItem("ontap_db_v1", JSON.stringify({ v: 1, settings: {}, users: [{ id: "a1", role: "admin", name: "Bố", salt: "s", pinHash: "h", pinLen: 4 }], events: oldEvents(), banks: [], results: [], seedBanksSeen: bankIds() }));
@@ -467,6 +480,10 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
     ok(d.events.length === SEED.length - 1 && d.seedEventsSeen.length === keysN && !!d.events.find((e) => e.id === "ck1-l9") && saved.seedEventsSeen.length === keysN && saved.events.length === SEED.length - 1,
       "LocalStore.load: máy đã có lịch cũ nhận kì thi mới và ghi lại seedEventsSeen");
     const d2 = Lb.Store.load();
+    const Ls = browser({ realConfig: true, blank: true });
+    Ls.localStorage.setItem("ontap_db_v1", JSON.stringify({ v: 1, settings: {}, users: [{ id: "a1", role: "admin", name: "Bố", salt: "s", pinHash: "h", pinLen: 4 }], events: lichCu(SEED), banks: [], results: [], seedBanksSeen: bankIds(), seedEventsSeen: keys }));
+    Ls.Store.load();
+    ok(JSON.parse(Ls.localStorage.getItem("ontap_db_v1")).events.every((e) => (e.scope || "") === now[e.id]), "LocalStore.load: máy có lịch ngày 10/11/2026 lưu lại phạm vi mới của mọi kì");
     ok(d2.events.length === SEED.length - 1 && Lb.Store.events(9).length === 9 && Lb.Store.events(4).length === 11,
       "LocalStore.load lần hai không chép thêm; events(9) có 9 kì (4 kì định kì, thi vào 10, 4 mốc năm học), events(4) có 11 kì (12 kì cũ trừ ioe-qg đã xóa)");
     // môn học của con (Phiên UX20): dữ liệu cũ chưa có subjects, tnSubjects đọc vào là []
@@ -521,6 +538,19 @@ ok(B.Store.authState() === "ready" && !!dev.getItem(AUTH) && !B.sessionStorage.g
   ok(rowsOf(f1).length === SEED.length && f1.seed_events_seen.length === keysN && !!row("ioe-qg") && row("gk1-l4").tentative === true, "Khôi phục lịch mặc định: cả lịch mới, đã xét đủ (bản sửa bị thay)");
   ok(M.errors.length === 0 && N.errors.length === 0, "Lịch các khối mới: không lỗi ở hai máy");
   await M.Store.signOut(); await N.Store.signOut();
+  /* L79 (Phiên UX31): tài khoản có lịch ngày 10/11/2026, đã xét đủ khóa; bố mẹ sửa phạm vi cuối kì I lớp 7. Mở app: máy chủ nhận phạm vi mới ở các kì còn
+     nguyên chữ cũ như khi đổi ngày (exam_events), kì đã sửa giữ nguyên; lần mở sau không ghi gì. */
+  const f2 = mkOld("nha.lich.cu"), sua2 = "Toàn bộ chương trình học kì I. Cô dặn xem kĩ Bài 12.", keys2 = A.Local._seedEventKeys();
+  be.T.exam_events = be.T.exam_events.filter((x) => x.family_id !== f2.id); f2.seed_events_seen = keys2.slice();
+  lichCu(SEED).forEach((e) => be.T.exam_events.push({ family_id: f2.id, id: e.id, title: e.title, kind: e.kind, grades: e.grades, start_date: e.start, end_date: e.end, tentative: !!e.tentative, subjects: e.subjects || [],
+    scope: e.id === "ck1-l7" ? sua2 : e.scope || "", note: e.note || "", modules: e.modules || [], banks: e.banks || [] }));
+  const K = browser(), ghi = () => be.log.filter((x) => /^(insert|update|upsert|delete) exam_events$/.test(x.op)).length;
+  await K.Store.init(); await K.Store.signIn("nha.lich.cu", "mat-khau-cu-2026"); await K.Store.flush();
+  const nayOf = Object.fromEntries(SEED.map((e) => [e.id, e.scope || ""])), lech = rowsOf(f2).filter((x) => x.scope !== nayOf[x.id]);
+  ok(rowsOf(f2).length === SEED.length && lech.length === 1 && lech[0].id === "ck1-l7" && lech[0].scope === sua2 && K.Store.event("ck1-l10").scope === nayOf["ck1-l10"], "máy chủ: kì còn phạm vi cũ của lịch mặc định nhận phạm vi mới, kì bố mẹ đã sửa giữ nguyên");
+  const g0 = ghi(); await K.Store.refresh(); await K.Store.flush();
+  ok(ghi() === g0 && f2.seed_events_seen.length === keys2.length && K.errors.length === 0, "máy chủ: phạm vi đã đổi rồi thì lần mở sau không ghi lại");
+  await K.Store.signOut();
 }
 
 /* ---------- 7d. môn học của con: máy chủ chưa chạy supabase/cap-nhat-ux20.sql (Phiên UX20) ---------- */

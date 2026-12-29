@@ -26,7 +26,9 @@
    start,end  ngày dạng "YYYY-MM-DD"; null nếu chưa có lịch
    tentative  true = ngày dự kiến, chờ trường thông báo
    subjects   các môn thi
-   scope      phạm vi kiến thức (ngắn gọn)
+   scope      phạm vi kiến thức (ngắn gọn). Kì có từ hai môn: mỗi môn một câu "<Môn>: Bài 1–18, trọng tâm Bài 9–18 (lời dặn).", tên môn như ở subjects;
+              app tách ở mỗi "<Môn>:" thành danh sách theo môn (scopeParts trong js/app.js). Đổi chữ của một kì đã có thì thêm mã của
+              chữ cũ vào SEED_SCOPES_OLD (js/store.js; node tests/pham-vi-cu.js in mã), không thì máy đã có lịch giữ chữ cũ
    note       ghi chú (không bắt buộc)
    modules    mã bài ôn trong data/modules.js
    banks      mã ngân hàng câu hỏi (danh mục data/banks/index.js, kể cả đề ngẫu nhiên có pool, hoặc do quản trị viên nhập)
