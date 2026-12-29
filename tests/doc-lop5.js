@@ -5,8 +5,8 @@
 // - DE_TAI_THAT["Toán" | "Tiếng Việt"][nơi]: bối cảnh, đề tài của đề thật cuối kì I năm 2026; đề soạn theo khung đó không được lặp.
 // - thoNamChu(đoạn, tên, số khổ): thơ năm chữ, khổ bốn dòng; tiếng 2 và tiếng 4 khác thanh bằng trắc, dòng lẻ kết thanh trắc, dòng chẵn kết thanh bằng, dòng 2 và dòng 4
 //   hiệp vần → các khổ. bai(b), dong(b): văn bản của đề (bỏ chú thích cuối bài), các dòng thơ.
-// - SACH: file chữ OCR của Toán, Tiếng Việt, Ngữ văn lớp 4–7 ở ../OnUp-Book (không có thì rỗng), chuSach(file); trungSo(các câu, ten, file): trang của cuốn sách Toán có từ ba
-//   số liệu chung với một câu → ["<mã câu> ~ trang <trang in>: a; b; c"].
+// - SACH: file chữ OCR của Toán, Tiếng Việt, Ngữ văn lớp 4–7 ở ../OnUp-Book (không có thì rỗng), chuSach(file); trungSo(các câu, ten, file, quaNua): trang của cuốn sách Toán có
+//   từ ba số liệu chung với một câu (quaNua: và quá nửa số liệu của câu) → ["<mã câu> ~ trang <trang in>: a; b; c"].
 // - choKi({ Quiz, BANKS, EVENTS, KHUNG, ki, suKien, tenKi, nam, dan }) → các bước soát của một kì. KHUNG["<mã đề>"] = { noi, ma, mon, phut, dan: [cụm phải có ở lời dặn],
 //     cau: [[câu của đề thật, phần trong app, dạng, chủ đề, mức, điểm, mã đoạn chung], …], that: { câu của đề thật: điểm }, khoi: [điểm từng khối của câu Viết],
 //     hinhHoc: [điểm, [chủ đề]] }; dan của choKi là cụm phải có ở lời dặn mọi đề. Trả về:
@@ -15,12 +15,15 @@
 //   lay, la, mot, mc, hinh, dapSo, co: đọc đề bài bằng biểu thức chính quy, so đáp án, đúng một lựa chọn, đọc hình, đáp số, ý chấm thứ i có cụm;
 //   coCau (chữ có trong bài), soatTrich (mọi chữ trong “” có trong bài hay trong câu), docTV (chỗ dựa của câu đọc hiểu, lựa chọn sai không có trong bài);
 //   tinhLai(b, RIENG): hàm riêng của đề rồi thử lại mọi đẳng thức (Toán), mọi chữ trích (Tiếng Việt) → số chỗ đã thử; conThieu(): câu, hình chưa kiểm tra;
-//   doLo(b, KHOA): đáp án, ý chính của câu này có ở lời dặn, đề bài, hình của câu khác, lời giải câu đứng trước → các dòng; dapAn(q): đáp án Toán đem dò.
+//   doLo(b, KHOA): đáp án, ý chính của câu này có ở lời dặn, đề bài, hình của câu khác, lời giải câu đứng trước → các dòng; dapAn(q): đáp án Toán đem dò;
+//   soTrung({ khongDau, chuoi, tap, quaNua }) → { nguyen, deBai, haiDe, kho, cauVan, sach, tenBai, soLieu }: các dòng trùng, script tự báo lỗi (nghĩa từng mục ở hàm). TU_CHUNG,
+//   khongDau, chuoi và lời báo “chuỗi 8 từ trùng câu của kho khác” phải viết trong script: tests/soat-nhap.js, tests/doc-script.js đọc chúng từ chữ của script;
+//   tuThu() → { thay, hong(hàm, đề, lời báo cần có, cách sửa hỏng), truot (lỗi không bắt được), so() }.
 "use strict";
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const { soatLoiDan, soatTenSo } = require("./de-chung.js");
+const { soatLoiDan, soatTenSo, timChuoi } = require("./de-chung.js");
 const D5 = require("./doc-toan5.js"), { F, eq, fr, vn, dangThuc, dungChuoi, dangThucTG, dungTG, gan } = D5;
 const { gon, khoTho, tieng, thanh, van, boChuThich, sum } = require("./doc-van.js");
 const VI = "Viết";
@@ -53,9 +56,9 @@ const SACH = [4, 5, 6, 7].flatMap((l) => { const d = path.join(BOOK, "lop-" + l)
 const chuSach = (f) => fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ");
 // số liệu riêng của một câu Toán, kể cả chữ trong hình: số thập phân, số trên 10; bỏ 3,14, 100, 1 000, 10 000, bỏ hỗn số, phân số
 const soRieng = (q) => [...new Set((chu(q).concat(D5.chu(q.svg || "").map((t) => t.t)).join(" ").replace(/\d+ \d+\/\d+|\d+\/\d+/g, " ").match(/\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:,\d+)?/g) || []).map((x) => x.replace(/ /g, "")).filter((x) => (/,/.test(x) ? x !== "3,14" : +x > 10 && ![100, 1000, 10000].includes(+x))))].sort((x, y) => parseFloat(x.replace(",", ".")) - parseFloat(y.replace(",", ".")));
-const trungSo = (ds, ten, f) => {
+const trungSo = (ds, ten, f, quaNua) => {
   const trang = fs.readFileSync(f, "utf8").split(/(?==== page-\d+ · )/).map((p) => ({ ten: (/trang in (\d+)/.exec(p) || [])[1], so: new Set((p.match(/\d+(?:[ .]\d{3})*(?:,\d+)?/g) || []).map((x) => x.replace(/[ .](?=\d{3})/g, ""))) }));
-  return ds.flatMap((q) => { const s = soRieng(q); return trang.slice(4).map((p) => [p.ten, s.filter((x) => p.so.has(x))]).filter(([, c]) => c.length >= 3).map(([t, c]) => `${ten.get(q)} ~ trang ${t}: ${c.join("; ")}`); });
+  return ds.flatMap((q) => { const s = soRieng(q); return trang.slice(4).map((p) => [p.ten, s.filter((x) => p.so.has(x))]).filter(([, c]) => c.length >= 3 && (!quaNua || 2 * c.length > s.length)).map(([t, c]) => `${ten.get(q)} ~ trang ${t}: ${c.join("; ")}`); });
 };
 
 /* ---------- các bước soát của một kì ---------- */
@@ -139,10 +142,47 @@ const choKi = ({ Quiz, BANKS, EVENTS, KHUNG, ki, suKien, tenKi, nam, dan }) => {
   const coDA = (t, a) => { const s = a.replace(/ [^\d\s/]+$/u, ""); return new RegExp(`(?<![\\d,\\p{L}/])${thoat(a)}(?![\\d/\\p{L}]|,\\d| \\d{3})`, "u").test(t) || (/\d/.test(s) && new RegExp(KQ + thoat(s) + "(?![\\d/]|,\\d| \\d{3})", "u").test(t)); };
   const doLo = (b, KHOA) => {
     const Q = b.questions, T = (q) => D5.chu(q.svg || "").map((t) => t.t), dau = [["lời dặn", b.note]].concat(laToan(b) ? Object.values(b.passages || {}).flatMap((p) => [p.text].concat(D5.chu(p.svg || "").map((t) => t.t)).map((s) => ["đề bài chung", s])) : []);
-    const de = (q) => (laToan(b) ? deBai(q) : deBai(q).map((s) => s.replace(NGOAC, (m, c) => (gon(bai(b)).includes(gon(c)) ? "“”" : m)))), kia = (i) => dau.concat(Q.flatMap((p, j) => (j === i ? [] : de(p).concat(j < i ? chu(p).filter((s) => !deBai(p).includes(s)) : [], T(p)).map((s) => ["#" + (j + 1), s]))));
+    const caCau = laToan(b) ? [] : bai(b).split(/\n|(?<=[.!?])\s+/); // lựa chọn là nguyên một câu của bài cũng là chữ của bài
+    const de = (q) => (laToan(b) ? deBai(q) : deBai(q).filter((s) => !caCau.includes(s)).map((s) => s.replace(NGOAC, (m, c) => (gon(bai(b)).includes(gon(c)) ? "“”" : m)))), kia = (i) => dau.concat(Q.flatMap((p, j) => (j === i ? [] : de(p).concat(j < i ? chu(p).filter((s) => !deBai(p).includes(s)) : [], T(p)).map((s) => ["#" + (j + 1), s]))));
     return Q.flatMap((q, i) => (laToan(b) ? dapAn(q).flatMap((a) => kia(i).filter(([o, s]) => coDA(s, a) && !(b.questions[i].p && o === "đề bài chung")).map(([o]) => `${o} → #${i + 1}: ${a}`)) : (KHOA[b.id][i] || []).flatMap((re) => kia(i).filter(([, s]) => re.test(s)).map(([o, s]) => `${o} → #${i + 1}: ${re.exec(s)[0]}`))));
   };
-  return { POOL, DE, ALL, TOAN, TV, HINH, ten, datTen, chep, soatKhung, soatDeTai, lay, la, mot, mc, hinh, dapSo, co, coCau, soatTrich, docTV, tinhLai, conThieu, dapAn, doLo };
+
+  /* ---------- so trùng với kho khác, với sách; chuoi(chữ, k): các chuỗi k từ của script, khongDau(chữ): các từ đã chuẩn hoá ----------
+     nguyen: đề bài trùng nguyên câu; deBai: chuỗi 6 từ chung với đề bài câu khác cùng file; haiDe: chuỗi 8 từ chung của hai đề cùng môn; kho: chuỗi 8 từ chung với câu, đoạn
+     đọc của mọi kho khác; cauVan: câu văn, dòng thơ (cả câu ngắn dưới 8 từ) có ở đoạn đọc kho khác; sach: chuỗi 8 từ có trong chữ OCR của sách; tenBai: tên bài đọc có trong sách
+     Tiếng Việt; soLieu: trang của Toán 5 tập đó có từ ba số liệu của một câu. Không có sách thì ba mục cuối là null. DO_KHO=1, DO_SACH=1 in chuỗi 6 từ để xem tay. */
+  const soTrung = ({ khongDau, chuoi, tap, quaNua }) => {
+    const truong = (ds, chiDe) => ds.flatMap((b) => Object.entries(b.passages || {}).filter(() => !chiDe || laToan(b)).map(([k, p]) => [`${KHUNG[b.id].ma} đoạn ${k}`, p.text]).concat(b.questions.flatMap((q) => (chiDe ? [q.q] : chu(q)).map((s) => [ten.get(q), s])))); // [mã câu, chữ]
+    const tim = (ds, nguon, k) => { const can = new Map(); ds.forEach(([o, s]) => chuoi(s, k).forEach((c) => { if (!can.has(c)) can.set(c, new Set()); can.get(c).add(o); })); return [...timChuoi(nguon, k, can)].flatMap(([c, ids]) => [...can.get(c)].flatMap((o) => [...ids].map((id) => `${o} ~ ${id}: ${c}`))); };
+    const cuaDe = (b) => b.questions.filter((q) => !b.pool || q.src === b.id), tu = (ss) => ss.flatMap((s) => khongDau(String(s)).concat("|")), chuKhac = (q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], (q.rubric || []).map((r) => r.c)).filter(Boolean);
+    const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""), KHAC = BANKS.filter((b) => !DE.includes(b)), theoMon = (f) => [TOAN, TV].flatMap((ds) => f(ds, KHAC.filter((b) => b.file === ds[0].file)));
+    const nguon = KHAC.flatMap((b) => cuaDe(b).map((q, i) => ({ id: b.id + "#" + (i + 1), w: tu(chuKhac(q)) })).concat(Object.entries(b.passages || {}).map(([k, p]) => ({ id: b.id + " " + k, w: tu([p.text || ""]) }))));
+    assert.ok(nguon.length > 20000 && [`toan5-${ki}-ngau-nhien#1`, `tv5-${ki}-de1#1`].every((id) => nguon.some((x) => x.id === id)), "so với mọi kho, cả kho cùng kì");
+    const cau = (t) => t.split(/\n|(?<=[.!?…”])\s+/).map(goc).filter((s) => s.length >= 12), cu = new Set(KHAC.flatMap((b) => Object.values(b.passages || {}).flatMap((p) => cau(p.text || ""))));
+    const T = {
+      nguyen: theoMon((ds, cung) => { const c = new Set(cung.flatMap((b) => b.questions.map((q) => goc(q.q)))); return ds.flatMap((b) => b.questions).filter((q) => c.has(goc(q.q))).map((q) => ten.get(q)); }),
+      deBai: theoMon((ds, cung) => tim(truong(ds, true), cung.flatMap((b) => cuaDe(b).map((q, i) => ({ id: b.id + "#" + (i + 1), w: tu([q.q]) }))), 6)),
+      haiDe: theoMon((ds) => tim(truong([ds[0]]), truong([ds[1]]).map(([o, s]) => ({ id: o, w: tu([s]) })), 8)),
+      kho: tim(truong(DE), nguon, 8), cauVan: TV.flatMap((b) => cau(bai(b)).filter((s) => cu.has(s)).map((s) => b.id + ": " + s)), sach: null, tenBai: null, soLieu: null
+    };
+    if (process.env.DO_KHO) console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + tim(truong(DE), nguon, 6).join("\n"));
+    if (!SACH.length) { console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách."); return T; }
+    const cuon = SACH.map((f) => ({ id: path.basename(path.dirname(f)), w: tu([chuSach(f)]) })), het = truong(DE).concat(DE.map((b) => [KHUNG[b.id].ma + " lời dặn", b.note])), sachTV = SACH.map((f, i) => [cuon[i].id, " " + cuon[i].w.join(" ") + " ", gon(chuSach(f))]).filter(([id]) => /tieng-viet/.test(id));
+    assert.ok([`toan-5-tap-${tap}`, `tieng-viet-5-tap-${tap}`].every((c) => cuon.some((x) => x.id === c)), "OnUp-Book có Toán 5, Tiếng Việt 5 tập " + tap);
+    if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + tim(het, cuon, 6).join("\n"));
+    T.sach = tim(het, cuon, 8); T.tenBai = TV.flatMap((b) => { const t = trich(Object.values(b.passages)[0].title)[0], s = " " + khongDau(t).join(" ") + " ", ngan = tieng(t).length < 4; return sachTV.filter(([, w, g]) => g.includes(gon(t)) || (!ngan && w.includes(s))).map(([id]) => `${b.id} ~ ${id}`); }); // tên dưới bốn tiếng bỏ dấu thì trùng nhầm, chỉ so chữ đủ dấu
+    T.soLieu = trungSo(TOAN.flatMap((b) => b.questions), ten, SACH.find((f) => f.includes(`toan-5-tap-${tap}`)), quaNua);
+    console.log("Đã so với chữ OCR của " + SACH.length + " cuốn Toán, Tiếng Việt, Ngữ văn lớp 4–7 (OnUp-Book)."); return T;
+  };
+
+  /* ---------- tự thử: chép đề, sửa hỏng một chỗ, hàm soát phải báo đúng lỗi ---------- */
+  const tuThu = () => {
+    const truot = []; let n = 0;
+    const thay = (o, k, a, c) => { assert.ok(String(o[k]).includes(a), "tự thử: không có “" + a + "”"); o[k] = o[k].replace(a, c); };
+    const hong = (ham, b, re, f) => { const c = chep(b, f); let bao = "không báo lỗi"; try { ham(c); } catch (e) { bao = e.message; } n++; if (!re.test(bao)) truot.push(`${b.id}, lỗi ${n}: cần ${re}, được: ${bao.slice(0, 160)}`); };
+    return { thay, hong, truot, so: () => n };
+  };
+  return { POOL, DE, ALL, TOAN, TV, HINH, ten, datTen, chep, soatKhung, soatDeTai, lay, la, mot, mc, hinh, dapSo, co, coCau, soatTrich, docTV, tinhLai, conThieu, dapAn, doLo, soTrung, tuThu };
 };
 
-module.exports = { laToan, dung, chu, deBai, NGOAC, trich, boTrich, soO, MAU, DE_TAI_THAT, vanGoc, bai, dong, thoNamChu, SACH, chuSach, trungSo, choKi };
+module.exports = { dung, trich, soO, soRieng, DE_TAI_THAT, bai, dong, thoNamChu, choKi };

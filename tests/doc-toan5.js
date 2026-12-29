@@ -80,7 +80,8 @@ const vnTG = (g, dv) => {
 };
 // các chuỗi đẳng thức có giờ, phút, giây trong một đoạn chữ; “(giờ)” sau kết quả là chú thích đơn vị nên bỏ
 const chuTG = (s) => String(s).replace(/\u00a0/g, " ").replace(new RegExp(` \\((?:${TG_})\\)`, "g"), ""), DAY_TG = new RegExp(`(?:(?:${SO1})(?: (?:${TG_})(?!\\p{L}))?|[-+−×:()=]| )+`, "gu"), coTG = (c) => new RegExp(TG_).test(c);
-const dangThucTG = (s) => chuTG(s).split("\n").flatMap((d) => d.match(DAY_TG) || []).map((c) => c.replace(/^[\s:=)]+|[\s:=(]+$/g, "")).filter((c) => c.includes("=") && coTG(c)).map((c) => c.split(/\s*(=)\s*/));
+const MO_NGOAC = new RegExp(`(?<=(?:${TG_}|\\d|[)]) )[(]`); // “48 phút (0,8 giờ = 48 phút)”: ngoặc mở sau số đo, không có dấu phép tính, là ngoặc của câu văn
+const dangThucTG = (s) => chuTG(s).split("\n").flatMap((d) => d.match(DAY_TG) || []).flatMap((c) => c.split(MO_NGOAC)).map((c) => c.replace(/^[\s:=)]+|[\s:=(]+$/g, "")).filter((c) => c.includes("=") && coTG(c)).map((c) => c.split(/\s*(=)\s*/).map(canNgoac));
 function boTG(s) { return chuTG(s).split("\n").map((d) => d.replace(DAY_TG, (c) => (coTG(c) ? " | " : c))).join("\n"); } // chữ còn lại khi bỏ các đoạn có giờ, phút, giây: dangThuc chỉ đọc phần này
 const dungTG = (c) => { const V = c.filter((x, i) => i % 2 === 0).map(evTG); return V.every((v) => eq(v, V[0])); };
 
