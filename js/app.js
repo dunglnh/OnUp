@@ -1363,9 +1363,10 @@
      thì "chu-de"; ?ki=<mã kì thi> mở sẵn và cuộn tới nhóm đó (kì chỉ có ở một bên, như kì IOE chỉ có bài ôn dạng trang: mở bên đó). Đổi bên
      thì vẽ lại #allPractice, giữ nhóm kì thi đang mở, không đổi địa chỉ. Khối chưa có bài ôn nào: chỉ có trang rỗng (noBanksBox).
      ?ki= của kì đã qua (Phiên UX32): bên đề có nhóm của kì đó; bên chủ đề (?cach=chu-de) mở nhóm học kì của nó (data-kis).
-     Môn vừa ôn (Phiên UX30, X100): con chạm một dòng chủ đề thì practiceAt nhớ nhóm (grp: mã kì hay mã nhóm học kì, "" là "Chủ đề khác") và địa chỉ của chủ đề đó,
-     theo mã học sinh, chỉ trong bộ nhớ đến khi đóng app; ôn tiếp chủ đề khác thì nhớ chủ đề mới (renderTopic). Về lại tab Bài ôn (nút Back ở
-     màn kết quả, thanh tab): môn đó mở sẵn, trang cuộn tới tên môn (scroll-margin-top của .tsub chừa thanh trên). Có ?ki= thì theo ?ki=. */
+     Môn vừa ôn (Phiên UX30, X100): con chạm một dòng chủ đề thì practiceAt nhớ nhóm (grp: mã kì hay mã nhóm học kì, "" là "Chủ đề khác") và
+     địa chỉ của chủ đề đó, theo mã học sinh, chỉ trong bộ nhớ đến khi đóng app; ôn tiếp chủ đề khác thì nhớ chủ đề mới (renderTopic). Về lại
+     tab Bài ôn (nút Back ở màn kết quả, thanh tab): môn đó mở sẵn, trang cuộn tới tên môn (scroll-margin-top của .tsub chừa thanh trên). Có
+     ?ki= thì theo ?ki=. */
   let practiceAt = null;
   function practiceView(s, canPlay, query, head) {
     const all = Store.resultsFor(s.id), pk = canPlay ? todayPick(s, all) : null, q = query || {};
@@ -1579,9 +1580,8 @@
      làm dở: 6/25 câu, còn 38 phút." (ôn luyện: "… 3/10 câu."; paper, lượt ở trang cả đề: "Bạn đang làm đề ra giấy, còn 120 phút.";
      mark, lượt đã nộp đang tự chấm: "Bạn đã nộp bài, còn 2/7 bài chưa chấm.", nút "Chấm tiếp"; Phiên 9af, L60);
      ev: kì của nhóm có nút vàng ở tab Bài ôn (kì thường chưa qua đầu tiên có đề, chủ đề đó; không có thì null: nhóm kì đã qua, học kì, "Đề
-     khác" có đề, chủ đề đó; Phiên UX32); lượt
-     của chủ đề có thêm ref và topic (dòng chủ đề tô vàng, như topicItem); chủ đề ít câu không có dòng riêng nên không có topic, tab Bài ôn
-     vẫn tô vàng chủ đề đầu hàng (Phiên UX29, X85). */
+     khác" có đề, chủ đề đó; Phiên UX32); lượt của chủ đề có thêm ref và topic (dòng chủ đề tô vàng, như topicItem); chủ đề ít câu không có
+     dòng riêng nên không có topic, tab Bài ôn vẫn tô vàng chủ đề đầu hàng (Phiên UX29, X85). */
   function resumePick(s, list) {
     const g = +s.grade, evs = Store.events(g).filter((e) => e.kind !== "moc" && status(e) !== "past");
     const evOf = (has) => evs.find((e) => e.kind !== "ioe" && has(e)) || evs.find(has) || null;
