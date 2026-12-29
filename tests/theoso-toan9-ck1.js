@@ -1,13 +1,14 @@
 // Kiểm tra hai đề Toán 9 cuối kì I soạn theo đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (data/banks/9-toan.js, toan9-ck1-hn2026,
 // toan9-ck1-hcm2026; Phiên N9-dc1-toan). Quy tắc chung: docs/KE-HOACH-NOI-DUNG.md, mục 7, “Chung của các phiên đề theo đề chung của Sở”.
-// Mỗi đề của kì này theo đề của Sở có một mục ở KHUNG và một hàm ở RIENG; thêm đề của năm khác thì thêm hai chỗ đó.
+// Mỗi đề của kì này theo đề của Sở có một mục ở KHUNG và một hàm ở RIENG; thêm đề của năm khác thì thêm hai chỗ đó. Bộ đọc số, biểu thức, hình, các
+// bước soát khung, thử lại đẳng thức, dò lộ dùng chung với tests/theoso-toan9-ck2.js: tests/doc-toan9.js.
 // Kiểm tra từng đề: danh mục (tên, mã đọc bằng Quiz.deptOf, khối, môn, file, 90 phút, pts 10, không pool, chỉ gắn ck1-l9, không ở from của
 // đề ngẫu nhiên nào); số bài, số ý, nhãn ý, điểm từng ý đúng như đề thật (hướng dẫn chấm của Sở); mọi câu tự luận, thang 0,25 hoặc 0,5, tổng
 // bằng pt; chủ đề đúng chữ của ma trận toan9-ck1-ngau-nhien; đề bài chung ở passages của các bài nhiều ý có dữ kiện chung; lời dặn; Quiz.grade.
 // Tính lại đáp án (số hữu tỉ chính xác; căn, π so theo giá trị): giá trị, rút gọn biểu thức chứa căn (thử nhiều giá trị của x), phương trình
 // tích, phương trình chứa ẩn ở mẫu (mọi nghiệm hữu tỉ mẫu nhỏ, ĐKXĐ), bất phương trình, hệ, bài lập phương trình (thử lại bằng số nguyên),
 // bài mua sách thử mọi phương án, chu vi, diện tích, tỉ số lượng giác; mọi đẳng thức, bất đẳng thức bằng số và chữ x, y, R của thang chấm, lời
-// giải đọc bằng quanHe rồi thử lại tại nghiệm. Hình: điểm có nhãn, đoạn thẳng, đường tròn, cung đọc từ chuỗi SVG; điều cho và điều phải chứng
+// giải đọc bằng quanHe rồi thử lại tại nghiệm (dungThuc). Hình: điểm có nhãn, đoạn thẳng, đường tròn, cung đọc từ chuỗi SVG; điều cho và điều phải chứng
 // minh kiểm lại trên toạ độ của hình và trên nhiều hình khác cùng cấu hình; độ dài của ý tính toán đo lại từ hình.
 // Rồi: không dùng điều sách Toán 9 tập một không dạy (KHONG_DAY), không lặp bối cảnh của đề thật (BOI_CANH); kết quả của ý này không có ở
 // đề bài, hình của ý khác, ở lời giải của ý đứng trước (doLo; DO_LO=1 in ra); đề bài không trùng câu khác của 9-toan.js; không chuỗi 6 từ nào
@@ -18,111 +19,11 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const { kho, timChuoi, soatLoiDan, soatTenSo, docLich } = require("./de-chung.js");
+const { kho, timChuoi, docLich } = require("./de-chung.js");
+const { gcd, F, toNum, add, neg, sub, mul, div, RAD, eq, isInt, fr, fmt, fmtF, lamTron, ev, giaiPt, quanHe, dungHe, lines, circles, texts, dist, goc, mid, gan, vuong, giua, giaoDiem, diem, canDoan, chu, ketQua, doLo, choKi } = require("./doc-toan9.js");
 const Quiz = require("./nap-de.js").napQuiz();
-const BANKS = kho(), EVENTS = docLich(), KI = "toan9-ck1", POOL = BANKS.find((b) => b.id === KI + "-ngau-nhien");
+const BANKS = kho(), EVENTS = docLich(), KI = "toan9-ck1";
 
-/* ---------- số: hữu tỉ chính xác { n, d }; số thực (number) khi có căn không khai được, π, tỉ số lượng giác (như tests/toan9-ck1.js) ---------- */
-const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-const F = (n, d) => { d = d === undefined ? 1 : d; assert.ok(Number.isInteger(n) && Number.isInteger(d) && d !== 0, `phân số lạ ${n}/${d}`); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; return { n: n / g, d: d / g }; };
-const isR = (v) => typeof v === "object";
-const toNum = (v) => (isR(v) ? v.n / v.d : v);
-const both = (a, b, fr_, fl) => (isR(a) && isR(b) ? fr_(a, b) : fl(toNum(a), toNum(b)));
-const add = (a, b) => both(a, b, (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d), (x, y) => x + y);
-const neg = (a) => (isR(a) ? F(-a.n, a.d) : -a);
-const sub = (a, b) => add(a, neg(b));
-const mul = (a, b) => both(a, b, (a, b) => F(a.n * b.n, a.d * b.d), (x, y) => x * y);
-const div = (a, b) => { assert.ok(toNum(b) !== 0, "chia cho 0"); return both(a, b, (a, b) => F(a.n * b.d, a.d * b.n), (x, y) => x / y); };
-const pw = (a, k) => { let v = F(1); for (let i = 0; i < k; i++) v = mul(v, a); return v; };
-const isqrt = (n) => { if (n < 0) return null; const r = Math.round(Math.sqrt(n)); return r * r === n ? r : null; };
-const sqrt = (a) => { assert.ok(toNum(a) >= 0, "căn bậc hai của số âm"); if (isR(a)) { const p = isqrt(a.n), q = isqrt(a.d); if (p !== null && q !== null) return F(p, q); } return Math.sqrt(toNum(a)); };
-const RAD = Math.PI / 180;
-const TRIG = { sin: (d) => Math.sin(d * RAD), cos: (d) => Math.cos(d * RAD), tan: (d) => Math.tan(d * RAD) };
-const cmp = (a, b) => (isR(a) && isR(b) ? a.n * b.d - b.n * a.d : Math.abs(toNum(a) - toNum(b)) <= 1e-9 * Math.max(1, Math.abs(toNum(a))) ? 0 : toNum(a) - toNum(b));
-const eq = (a, b) => cmp(a, b) === 0;
-const isInt = (a) => isR(a) && a.d === 1;
-// đọc một số viết như trong đề: "−3/7", "1 800", "2,35"
-const fr = (s) => {
-  s = String(s).trim().replace(/[−–]/g, "-").replace(/\s+/g, " ");
-  let m = /^(-?\d+)\/(-?\d+)$/.exec(s);
-  if (m) return F(+m[1], +m[2]);
-  m = /^(-?)(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))?$/.exec(s);
-  if (m) { const ip = m[2].replace(/ /g, ""), fp = m[3] || ""; const v = F(+(ip + fp), 10 ** fp.length); return m[1] ? neg(v) : v; }
-  throw new Error("không đọc được số: " + s);
-};
-const thou = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-// số thập phân viết kiểu Việt Nam ("−2,35", "1 357"); phân số "−3/5"
-const fmt = (a) => {
-  let e2 = 0, d = a.d; while (d % 2 === 0) { d /= 2; e2++; } let e5 = 0; while (d % 5 === 0) { d /= 5; e5++; }
-  assert.equal(d, 1, "không viết được thành số thập phân hữu hạn: " + a.n + "/" + a.d);
-  const k = Math.max(e2, e5), s = String(Math.abs(a.n) * (10 ** k / a.d)).padStart(k + 1, "0");
-  return (a.n < 0 ? "−" : "") + thou(s.slice(0, s.length - k)) + (k ? "," + s.slice(s.length - k) : "");
-};
-const fmtF = (a) => (isInt(a) ? fmt(a) : (a.n < 0 ? "−" : "") + Math.abs(a.n) + "/" + a.d);
-// làm tròn số thực x đến k chữ số sau dấu phẩy theo quy tắc của sách; số ở sát ranh giới làm tròn thì báo lỗi
-const lamTron = (x, k) => {
-  const p = 10 ** k, t = Math.abs(toNum(x)) * p;
-  assert.ok(Math.abs(t - Math.floor(t) - 0.5) > 1e-3, "số ở sát ranh giới làm tròn: " + toNum(x));
-  return fmt(F(Math.sign(toNum(x)) * Math.floor(t + 0.5), p));
-};
-
-/* ---------- bộ đọc biểu thức (như tests/toan9-ck1.js): số, + − · : / và ngoặc, ² ³, căn √, |…|, π, sin cos tan của số đo độ, nhân ngầm; chữ cái
-   lấy giá trị trong vars ---------- */
-function ev(src, vars) {
-  const s = String(src).replace(/[−–]/g, "-").replace(/\u00a0/g, " "), toks = [], SUP = { "²": 2, "³": 3 };
-  let i = 0;
-  while (i < s.length) {
-    const c = s[i], rest = s.slice(i);
-    if (c === " ") { i++; continue; }
-    let m = /^\d{1,3}(?: \d{3})+(?:,\d+)?(?!\d)/.exec(rest) || /^\d+(?:,\d+)?/.exec(rest);
-    if (m) { toks.push({ t: "n", v: fr(m[0]) }); i += m[0].length; continue; }
-    m = /^(sin|cos|tan)(?![\p{L}])/u.exec(rest);
-    if (m) { toks.push({ t: "f", v: m[1] }); i += 3; continue; }
-    if (SUP[c]) { toks.push({ t: "^", v: SUP[c] }); i++; continue; }
-    if ("+-·:/()√|°π%".includes(c)) { toks.push({ t: c }); i++; continue; }
-    if (/[a-zA-Z]/.test(c)) { assert.ok(vars && vars[c] !== undefined, "biến lạ " + c + " trong " + src); toks.push({ t: "n", v: vars[c] }); i++; continue; }
-    throw new Error("kí tự lạ “" + c + "” trong " + src);
-  }
-  let p = 0, trong = 0;
-  const peek = () => toks[p], next = () => toks[p++];
-  const dau = (t) => t && (["n", "(", "√", "π", "f"].includes(t.t) || (t.t === "|" && !trong));
-  const atom = () => {
-    const t = next(); assert.ok(t, "thiếu số trong " + src);
-    if (t.t === "n") return t.v;
-    if (t.t === "π") return Math.PI;
-    if (t.t === "(") { const v = expr(); assert.equal((next() || {}).t, ")", "thiếu ngoặc đóng trong " + src); return v; }
-    if (t.t === "|") { trong++; const v = expr(); trong--; assert.equal((next() || {}).t, "|", "thiếu | trong " + src); return toNum(v) < 0 ? neg(v) : v; }
-    if (t.t === "√") return sqrt(power());
-    if (t.t === "f") { const a = atom(); assert.equal((next() || {}).t, "°", "tỉ số lượng giác cần số đo độ trong " + src); return TRIG[t.v](toNum(a)); }
-    throw new Error("không hiểu " + src);
-  };
-  const power = () => { let v = atom(); while (peek() && (peek().t === "^" || peek().t === "%")) { const t = next(); v = t.t === "%" ? div(v, F(100)) : pw(v, t.v); } return v; };
-  const unary = () => { const t = peek(); if (t && t.t === "-") { next(); return neg(unary()); } return power(); };
-  const term = () => {
-    let v = unary();
-    for (;;) {
-      const t = peek();
-      if (t && (t.t === "·" || t.t === ":" || t.t === "/")) { next(); const w = unary(); v = t.t === "·" ? mul(v, w) : div(v, w); }
-      else if (dau(t)) v = mul(v, power());
-      else return v;
-    }
-  };
-  const expr = () => { let v = term(); while (peek() && (peek().t === "+" || peek().t === "-")) { const op = next().t, w = term(); v = op === "+" ? add(v, w) : sub(v, w); } return v; };
-  const v = expr();
-  assert.equal(p, toks.length, "thừa kí tự trong " + src);
-  return v;
-}
-// phương trình một ẩn x (có thể có ẩn ở mẫu): mọi nghiệm hữu tỉ p/q với |p| ≤ 600, q ≤ 6; loai: các giá trị làm một mẫu bằng 0
-const giaiPt = (s) => {
-  const [L, R] = s.split(" = "), ra = [], loai = [];
-  for (let q = 1; q <= 6; q++) for (let p = -600; p <= 600; p++) {
-    if (gcd(p, q) !== 1) continue;
-    let v; try { v = sub(ev(L, { x: F(p, q) }), ev(R, { x: F(p, q) })); } catch (e) { if (/chia cho 0/.test(e.message)) { loai.push(F(p, q)); continue; } throw e; }
-    if (toNum(v) === 0) ra.push(F(p, q));
-  }
-  const xep = (ds) => ds.sort((a, b) => toNum(a) - toNum(b)).map(fmtF);
-  return { nghiem: xep(ra), loai: xep(loai) };
-};
 // bất phương trình đưa được về bậc nhất một ẩn (bình phương hai vế triệt tiêu) → "x > 4", "x ≤ −3/2"
 const giaiBpt = (s) => {
   const m = /^(.+?) (<|>|≤|≥) (.+)$/.exec(s); assert.ok(m, "không phải bất phương trình: " + s);
@@ -131,74 +32,6 @@ const giaiBpt = (s) => {
   assert.ok(toNum(a) !== 0, "hệ số của x bằng 0: " + s);
   const doi = { "<": ">", ">": "<", "≤": "≥", "≥": "≤" };
   return "x " + (toNum(a) > 0 ? m[2] : doi[m[2]]) + " " + fmtF(div(neg(b), a));
-};
-/* Đẳng thức, bất đẳng thức trong một đoạn chữ: quanHe(chữ, bien) → [[vế, dấu, vế, dấu, vế…], …]; bien: các chữ cái là biến (chuỗi "xyR"). Chữ
-   Việt, chữ cái khác, dấu câu, xuống dòng (trừ dòng mở đầu bằng "=") là chỗ ngắt; " : " (có khoảng trắng trước) là phép chia; ngoặc lẻ ở hai đầu thì bỏ. dungThuc(q, nghiệm, ít nhất): mỗi hai vế liền nhau phải đúng
-   tại ít nhất một bộ giá trị của nghiem ("≈": lệch không quá nửa đơn vị cuối của số thập phân bên phải, hay 0,1% khi vế phải là phép tính). */
-const quanHe = (s, bien) => {
-  const la = new RegExp(`^[${bien || "x"}]{1,2}$`), t = String(s).replace(/\u00a0/g, " ").replace(/\n(?=[=≈] )/g, " ").replace(/(?:(?!π)[\p{L}′₀-₉])+/gu, (w) => (/^(sin|cos|tan)$/.test(w) || la.test(w) ? w : "¦"));
-  // ngoặc lẻ (chữ ở phía kia của ngoặc đã bỏ): giữ phần phía trong câu quan hệ, bỏ phần dính với chữ
-  const boNgoac = (v, cuoi) => {
-    for (v = v.trim(); ; v = v.trim()) {
-      let sau = 0, thua = -1; for (let k = 0; k < v.length && thua < 0; k++) { if (v[k] === "(") sau++; if (v[k] === ")" && --sau < 0) thua = k; }
-      if (thua >= 0) v = cuoi ? v.slice(0, thua) : v.slice(thua + 1);
-      else if (sau > 0) { const k = cuoi ? v.lastIndexOf("(") : v.indexOf("("); v = cuoi ? v.slice(0, k) : v.slice(k + 1); }
-      else return v;
-    }
-  };
-  return t.split(/¦|\n|;|,(?!\d)|\.(?!\d)|(?<! ):|[{}“”⊥–]/).filter((d) => /[=≈<>≤≥≠]/.test(d)).map((d) => {
-    const ve = d.split(/\s*([=≈<>≤≥≠])\s*/), h = ve.map((v, i) => (i % 2 ? v : boNgoac(v, i === ve.length - 1)));
-    if (!h[0]) h.splice(0, 2); // vế trái là chữ đã bỏ ("A = …", "góc BAC = …")
-    if (h.length && !h[h.length - 1]) h.splice(-2);
-    return h;
-  }).filter((h) => h.length > 2);
-};
-const dungHe = (h, vars) => {
-  for (let i = 0; i + 2 < h.length; i += 2) {
-    const a = ev(h[i], vars), b = ev(h[i + 2], vars), d = h[i + 1], c = cmp(a, b);
-    if (d === "≈") { const m = /^\d[\d ]*(?:,(\d+))?$/.exec(h[i + 2]), lech = Math.abs(toNum(a) - toNum(b)); if (lech > (m ? 0.5001 * 10 ** -(m[1] || "").length : 1e-3 * Math.abs(toNum(b)))) return false; }
-    else if (!{ "=": c === 0, "<": c < 0, ">": c > 0, "≤": c <= 0, "≥": c >= 0, "≠": c !== 0 }[d]) return false;
-  }
-  return true;
-};
-
-/* ---------- hình (như tests/toan9-vao10.js) ---------- */
-const nums = (s) => s.trim().split(/[\s,]+/).map(Number);
-const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
-const lines = (svg) => [...svg.matchAll(/<line [^>]*>/g)].map((m) => { const a = attrs(m[0]); return { a: [+a.x1, +a.y1], b: [+a.x2, +a.y2], w: +(a["stroke-width"] || 1), dash: !!a["stroke-dasharray"] }; });
-const circles = (svg) => [...svg.matchAll(/<circle [^>]*>/g)].map((m) => { const a = attrs(m[0]); return { c: [+a.cx, +a.cy], r: +a.r }; });
-const texts = (svg) => [...svg.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)].map((m) => { const a = attrs("<t " + m[1] + ">"); return { at: [+a.x, +a.y], t: m[2], b: a["font-weight"] === "700", fs: +(a["font-size"] || 15), anchor: a["text-anchor"] || "start" }; });
-const subv = (p, q) => [p[0] - q[0], p[1] - q[1]];
-const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
-const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
-const goc = (o, a, b) => Math.acos(Math.max(-1, Math.min(1, dot(subv(a, o), subv(b, o)) / (dist(a, o) * dist(b, o))))) / RAD; // số đo góc aob
-const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-const dDoan = (p, a, b) => { const ab = subv(b, a), t = Math.max(0, Math.min(1, dot(subv(p, a), ab) / dot(ab, ab))); return dist(p, [a[0] + t * ab[0], a[1] + t * ab[1]]); };
-const gan = (a, b, sai) => Math.abs(a - b) <= (sai === undefined ? 0.3 : sai);
-const vuong = (o, a, b) => gan(goc(o, a, b), 90, 0.25); // góc aob vuông
-const giua = (p, a, b) => dDoan(p, a, b) < 0.3 && dist(p, a) > 1 && dist(p, b) > 1; // p nằm giữa a và b
-const giaoDiem = (a, b, c, d) => { const u = subv(b, a), v = subv(d, c), t = cross(subv(c, a), v) / cross(u, v); return [a[0] + t * u[0], a[1] + t * u[1]]; };
-// điểm có nhãn: chấm tròn nhỏ (r ≤ 4) và chữ đậm một chữ cái hoa cạnh chấm; điểm nào cũng có một nhãn, nhãn nào cũng có một điểm
-const diem = (svg) => {
-  const ch = circles(svg).filter((c) => c.r <= 4), o = {};
-  texts(svg).filter((t) => t.b && /^[A-Z]$/.test(t.t)).forEach((t) => {
-    const p = ch.slice().sort((u, v) => dist(u.c, t.at) - dist(v.c, t.at))[0];
-    assert.ok(p && dist(p.c, t.at) < 30, "nhãn " + t.t + " phải đặt cạnh một điểm"); assert.ok(!o[t.t], "hai nhãn " + t.t); o[t.t] = p.c;
-  });
-  assert.ok(new Set(Object.values(o).map(String)).size === Object.keys(o).length && Object.keys(o).length === ch.length, "mỗi điểm một nhãn");
-  return o;
-};
-const coDoan = (svg, P, Q) => lines(svg).some((l) => l.w >= 2 && dDoan(P, l.a, l.b) < 0.3 && dDoan(Q, l.a, l.b) < 0.3);
-const canDoan = (svg, P, ...ds) => ds.forEach((d) => assert.ok(coDoan(svg, P[d[0]], P[d[1]]), "hình thiếu đoạn thẳng " + d));
-// mọi chữ trong hình cỡ từ 13 trở lên, nằm trọn trong khung hình
-const chuTrongKhung = (svg, ten_) => {
-  const v = nums(/viewBox="([^"]+)"/.exec(svg)[1]);
-  assert.ok(/^<svg [^>]*><title>[^<]{20,}<\/title>/.test(svg), ten_ + ": hình cần <title> tả hình");
-  texts(svg).forEach((t) => {
-    const w = (t.b ? 0.62 : 0.55) * t.fs * [...t.t].length, x0 = t.anchor === "middle" ? t.at[0] - w / 2 : t.at[0];
-    assert.ok(t.fs >= 13 && x0 >= 0 && x0 + w <= v[2] && t.at[1] - 0.75 * t.fs >= 0 && t.at[1] + 0.25 * t.fs <= v[3], ten_ + ": chữ “" + t.t + "” nhỏ hơn cỡ 13 hay tràn khỏi khung hình");
-  });
 };
 
 /* ---------- khung của đề thật ----------
@@ -219,45 +52,9 @@ const KHUNG = {
     ["Bài 5. Toán thực tế", [["", 1]], false],
     ["Bài 6. Đường tròn", [["a) ", 1], ["b) ", 1], ["c) ", 1]], true]] },
 };
-const DE = BANKS.filter((b) => b.file === "9-toan.js" && b.id.startsWith(KI + "-") && soatTenSo(b) !== null);
+const { POOL, DE, HINH, ten, soatKhung, soatChu, cau, doc, laDapSo, co, hinh, dungThuc, dem, tinhLai: tinhLaiKi, conThieu, chep, dapSo } = choKi({ Quiz, BANKS, EVENTS, KI, KHUNG, suKien: "ck1-l9", tenKi: "Cuối kì I", nam: 2026 });
 assert.deepEqual(DE.map((b) => b.id), Object.keys(KHUNG), "các đề theo đề của Sở trong danh mục phải có khung ở KHUNG, đúng thứ tự");
-const diemVN = (x) => String(x).replace(".", ","), M = POOL.pool.matrix;
-const ten = new Map(), deCua = new Map();
-DE.forEach((b) => b.questions.forEach((q, i) => { ten.set(q, KHUNG[b.id].ma + "#" + (i + 1)); deCua.set(q, b); }));
 const ALL = DE.flatMap((b) => b.questions);
-const chu = (q) => [q.q, q.x].concat(q.rubric.map((r) => r.c));
-const dapSo = (q) => { const m = /(?:^|\n)Đáp số: (.+)\.$/.exec(q.x); assert.ok(m, ten.get(q) + ": lời giải cần dòng cuối “Đáp số: ….”"); return m[1]; };
-const ck1 = EVENTS.find((e) => e.id === "ck1-l9");
-const soatKhung = (b) => {
-  const K = KHUNG[b.id], at = b.id, d = Quiz.deptOf(b);
-  assert.ok(soatTenSo(b) === "" && d.subject === "Toán" && d.grade === 9 && d.term === "Cuối kì I" && d.place === K.noi && d.year === 2026, at + ": tên, mã của đề theo đề của Sở");
-  assert.ok(b.grade === 9 && b.subject === "Toán" && b.minutes === 90 && b.pts === 10 && b.auto === undefined && !b.pool, at + ": khối 9, môn Toán, 90 phút, pts 10, không auto, không pool");
-  assert.deepEqual(EVENTS.filter((e) => (e.banks || []).includes(b.id)).map((e) => e.id), ["ck1-l9"], at + ": chỉ gắn vào ck1-l9");
-  assert.ok(!BANKS.some((x) => x.pool && x.pool.from.includes(b.id)), at + ": không ở from của đề ngẫu nhiên");
-  const y = K.bai.flatMap(([part, ds, chung], k) => ds.map(([nhan, pt], i) => ({ part, nhan, pt, i, k, n: ds.length, chung })));
-  assert.equal(b.questions.length, y.length, `${at}: ${y.length} ý như đề thật`); assert.equal(b.n, y.length, at + ": n");
-  b.questions.forEach((q, i) => {
-    const t = ten.get(q) || at + "#" + (i + 1), k = y[i], tenBai = k.part.split(". ")[0];
-    assert.equal(q.part, k.part, t + ": tên bài"); assert.equal(q.pt, k.pt, t + ": điểm của ý như đề thật");
-    assert.ok(q.q.startsWith(k.nhan) && /^\p{Lu}/u.test(q.q.slice(k.nhan.length)), `${t}: đề bài mở đầu bằng “${k.nhan}” rồi chữ hoa`);
-    assert.ok(q.type === "essay" && [1, 2, 3].includes(q.lv) && M[q.topic], t + ": câu tự luận, có mức, chủ đề của ma trận " + POOL.id);
-    assert.ok(q.rubric.length >= 2 && q.rubric.every((r) => r.p === 0.25 || r.p === 0.5) && gan(q.rubric.reduce((s, r) => s + r.p, 0), q.pt, 1e-9), t + ": thang chấm từ hai bước, mỗi bước 0,25 hoặc 0,5, tổng bằng điểm của ý");
-    if (!/Chứng minh/.test(q.q)) dapSo(q); else assert.ok(!/Đáp số/.test(q.x), t + ": ý chứng minh không ghi đáp số");
-    if (!k.chung) assert.ok(!q.p, t + ": bài này không có đề bài chung");
-    else {
-      const p = b.passages[q.p], tong = b.questions.filter((x) => x.part === q.part).reduce((s, x) => s + x.pt, 0);
-      assert.ok(q.p === `${K.ma}-bai${k.k + 1}` && p && p.text, `${t}: đề bài chung ở passages["${K.ma}-bai${k.k + 1}"]`);
-      assert.equal(p.title, `${tenBai} (${diemVN(tong)} điểm)`, t + ": tên đề bài chung");
-    }
-  });
-  assert.deepEqual(Object.keys(b.passages).sort(), K.bai.map(([, , chung], k) => chung && `${K.ma}-bai${k + 1}`).filter(Boolean).sort(), at + ": passages chỉ gồm đề bài chung của các bài");
-  // lời dặn: soạn mới, không phải đề thật; năm sau có thể khác; số bài, số ý; cách làm
-  assert.deepEqual(soatLoiDan(b.note), [], at + ": lời dặn");
-  [`như đề kiểm tra chung cuối học kì I năm 2026 của Sở GD&ĐT ${K.noi}; không phải đề thật.`, "xem thông báo của Sở.", `Đề gồm ${K.bai.length} bài tự luận (${y.length} ý, 10 điểm)`, "tự chấm từng ý theo thang"].forEach((s) => assert.ok(b.note.includes(s), `${at}: lời dặn thiếu “${s}”`));
-  const G = Quiz.grade(b.questions, b.questions.map(() => null));
-  assert.ok(G.max === 10 && G.auto === 0 && G.got === 0, at + ": Quiz.grade: tối đa 10, không có phần chấm tự động");
-  assert.deepEqual(G.parts.map((p) => [p.part, p.max]), K.bai.map(([part, ds]) => [part, ds.reduce((s, x) => s + x[1], 0)]), at + ": Quiz.grade: điểm từng bài");
-};
 DE.forEach(soatKhung);
 
 /* ---------- chỉ dùng điều sách Toán 9 tập một có dạy; không lặp bối cảnh của đề thật ----------
@@ -270,30 +67,10 @@ const KHONG_DAY = [
   [/vuông góc với (?:một )?dây|đường kính đi qua trung điểm/i, "đường kính và dây"], [/phương tích|cát tuyến/i, "phương tích, cát tuyến"], [/cùng nhìn|cung chứa góc/i, "cung chứa góc"],
 ];
 const BOI_CANH = [/vượt mức/, /khuyến mãi|tặng/, /bồn hoa|trồng hoa/, /cột đèn|tia nắng/, /vắng|chia nhóm/, /máy tính cầm tay|ba lô/]; // bối cảnh đề thật đã dùng
-const soatChu = (b) => {
-  const T = Object.values(b.passages).map((p) => [b.id + " " + p.title, p.text]).concat(b.questions.flatMap((q) => chu(q).map((t) => [ten.get(q), t])));
-  T.forEach(([at, t]) => { KHONG_DAY.forEach(([re, s]) => assert.ok(!re.test(t), `${at}: dùng ${s} (sách Toán 9 tập một không dạy)`)); BOI_CANH.forEach((re) => assert.ok(!re.test(t), `${at}: lặp bối cảnh của đề thật (${re})`)); });
-};
-DE.forEach(soatChu);
+const soatChuKi = (b) => soatChu(b, KHONG_DAY, BOI_CANH, "sách Toán 9 tập một");
+DE.forEach(soatChuKi);
 
 /* ---------- tính lại đáp án ---------- */
-const daKiem = new Set(), hinhDaDoc = new Set();
-const cau = (b, k) => { const q = b.questions[k - 1]; daKiem.add(q); return q; };
-const doc = (q, re, chuoiDe) => { const m = re.exec(chuoiDe === undefined ? q.q : chuoiDe); assert.ok(m, `${ten.get(q)}: đề bài thiếu ${re}`); return m; };
-const laDapSo = (q, want) => assert.equal(dapSo(q), want, ten.get(q) + ": đáp số");
-const co = (q, ...ss) => ss.forEach((s) => assert.ok(chu(q).join(" | ").includes(s), `${ten.get(q)}: thiếu «${s}» ở thang chấm, lời giải`));
-const hinh = (svg, at) => { assert.ok(svg, at + ": cần hình"); chuTrongKhung(svg, at); hinhDaDoc.add(svg); return svg; };
-let soQuanHe = 0;
-const dungThuc = (q, nghiem, itNhat, bien) => {
-  let n = 0;
-  q.rubric.map((r) => r.c).concat(q.x).forEach((t) => quanHe(t, bien || "xy").forEach((h) => {
-    const v = h.join(" ");
-    let dung; try { dung = nghiem.some((ns) => { try { return dungHe(h, ns); } catch (e) { if (/chia cho 0|số âm/.test(e.message)) return false; throw e; } }); } catch (e) { throw new Error(`${ten.get(q)}: không đọc được «${v}» (${e.message})`); }
-    assert.ok(dung, `${ten.get(q)}: sai «${v}»`); n++;
-  }));
-  assert.ok(n >= itNhat, `${ten.get(q)}: chỉ đọc được ${n} đẳng thức, bất đẳng thức, cần ít nhất ${itNhat}`); soQuanHe += n;
-};
-
 const RIENG = {
   "toan9-ck1-hn2026": (b) => {
     /* Bài I: A, B đọc từ đề bài chung; thử mọi x = (p/q)² nhỏ và x nguyên trong điều kiện */
@@ -406,34 +183,14 @@ const RIENG = {
     co(q9, "EB = EF", "AB = AF = R"); dungThuc(q11, [{ R: F(6), y: F(2) }], 6, "Ry"); co(q10, "góc AHB = góc ABE", "HB/BE = AB/AE", "BF = 2HB");
   },
 };
-const tinhLai = (b) => { try { RIENG[b.id](b); } catch (e) { e.message = b.id + ": " + e.message; throw e; } };
+const tinhLai = tinhLaiKi(RIENG);
 DE.forEach(tinhLai);
-assert.ok(ALL.every((q) => daKiem.has(q)), "câu chưa được kiểm tra: " + ALL.filter((q) => !daKiem.has(q)).map((q) => ten.get(q)));
-const HINH = DE.flatMap((b) => Object.values(b.passages).map((p) => p.svg).concat(b.questions.map((q) => q.svg)).filter(Boolean));
-assert.ok(HINH.every((s) => hinhDaDoc.has(s)), "hình chưa được đọc lại");
-const soDem = { cau: ALL.length, hinh: HINH.length, he: soQuanHe };
+assert.deepEqual(conThieu(), [], "ý, hình chưa được kiểm tra");
+const soDem = { cau: ALL.length, hinh: HINH.length, he: dem.he };
 
 /* ---------- dò lộ đáp án trong một đề (mọi ý cùng hiện) ----------
    Kết quả của một ý (sau “Đáp số:”): phân số, số thập phân, số kèm đơn vị, biểu thức có chữ, điều kiện “x < …”, và số nguyên từ 10 ở vị trí kết quả. Không
    được có ở: đề bài chung, chữ trong hình, đề bài của ý khác, thang chấm và lời giải của ý đứng trước. */
-const KQ = "(?:=|≈|(?:^|[\\s(])(?:là|bằng|được))\\s+";
-const thoat = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-const ketQua = (q) => {
-  const m = /(?:^|\n)Đáp số: (.+)\.$/.exec(q.x); if (!m) return [];
-  const s = m[1], ra = new Set();
-  (s.match(/−?\d+\/\d+|\d+,\d+|\d{1,3}(?: \d{3})+|x [<>≤≥] −?\d+|(?:[A-Z]|DG) = [^\s,;]*[√πR(][^;]*/g) || []).forEach((x) => ra.add(x));
-  for (const k of s.matchAll(/(?:^|[\s(])(?<!\d )(−?\d{2,})(?![\d,/]| \d{3})/g)) ra.add("#" + k[1]);
-  return [...ra];
-};
-const coKQ = (t, a) => (a[0] === "#" ? new RegExp(KQ + thoat(a.slice(1)) + "(?![\\d,/%°]| \\d{3})", "u").test(t) : new RegExp("(?<![\\d,\\p{L}])" + thoat(a) + "(?![\\d/]|,\\d)", "u").test(t));
-const doLo = (b, qs) => {
-  const lo = [], chung = Object.values(b.passages).flatMap((p) => [p.text].concat(texts(p.svg || "").map((t) => t.t)));
-  qs.forEach((q, i) => ketQua(q).forEach((a) => {
-    if (chung.some((t) => coKQ(t, a))) lo.push(`đề bài chung → #${i + 1}: ${a}`);
-    qs.forEach((p, j) => { if (p !== q && (j < i ? chu(p) : [p.q]).concat(texts(p.svg || "").map((t) => t.t)).some((t) => coKQ(t, a))) lo.push(`#${j + 1} → #${i + 1}: ${a}`); });
-  }));
-  return lo;
-};
 const lo = DE.flatMap((b) => doLo(b, b.questions).map((s) => KHUNG[b.id].ma + " " + s));
 if (process.env.DO_LO) console.log("Kết quả có ở câu khác (xem tay):\n" + lo.join("\n") + "\nKết quả đem dò: " + ALL.map((q) => ten.get(q) + " " + ketQua(q).join(" | ")).join("; "));
 assert.deepEqual(lo, [], "lộ đáp án trong một đề:\n" + lo.join("\n"));
@@ -490,13 +247,13 @@ if (SACH.length) {
 
 /* ---------- tự thử: khung, bộ đọc, bộ dò bắt được chỗ cố ý viết sai ---------- */
 {
-  const [hn, hcm] = DE, chep = (b, f) => { const c = Object.assign({}, b, { passages: JSON.parse(JSON.stringify(b.passages)), questions: b.questions.map((q) => Object.assign({}, q, { rubric: q.rubric.map((r) => Object.assign({}, r)) })) }); f(c); c.questions.forEach((q, i) => ten.set(q, "thử#" + (i + 1))); return c; };
+  const [hn, hcm] = DE;
   const thay = (o, k, a, c) => { assert.ok(o[k].includes(a), "tự thử: không có «" + a + "»"); o[k] = o[k].replace(a, c); };
   const hong = (b, re, f) => assert.throws(() => tinhLai(chep(b, f)), re), hongK = (b, re, f) => assert.throws(() => soatKhung(chep(b, f)), re);
   // khung: điểm của ý, đổi chỗ hai ý, chủ đề lạ, số phút, lời dặn nói là đề thật
   hongK(hn, /điểm của ý/, (c) => { c.questions[4].pt = 0.5; }); hongK(hcm, /đề bài mở đầu/, (c) => { const q = c.questions; [q[1], q[2]] = [q[2], q[1]]; }); hongK(hn, /chủ đề/, (c) => { c.questions[0].topic = "Góc nội tiếp"; });
   hongK(hcm, /90 phút/, (c) => { c.minutes = 120; }); hongK(hn, /lời dặn thiếu/, (c) => { thay(c, "note", "; không phải đề thật", ""); });
-  assert.throws(() => soatChu(chep(hn, (c) => { c.questions[8].x += " Góc nội tiếp chắn nửa đường tròn là góc vuông."; })), /góc nội tiếp/); assert.throws(() => soatChu(chep(hn, (c) => { c.questions[5].q += " Hai tổ làm vượt mức 10%."; })), /bối cảnh/);
+  assert.throws(() => soatChuKi(chep(hn, (c) => { c.questions[8].x += " Góc nội tiếp chắn nửa đường tròn là góc vuông."; })), /góc nội tiếp/); assert.throws(() => soatChuKi(chep(hn, (c) => { c.questions[5].q += " Hai tổ làm vượt mức 10%."; })), /bối cảnh/);
   // đáp số, số trong lời giải, thang chấm sai
   hong(hn, /đáp số/, (c) => thay(c.questions[0], "x", "Đáp số: A = 1/4", "Đáp số: A = 1/2")); hong(hn, /khác B/, (c) => thay(c.questions[1], "x", "Đáp số: B = 6/(√x + 5)", "Đáp số: B = 6/(√x + 4)")); hong(hn, /đáp số/, (c) => thay(c.questions[2], "x", "Đáp số: x = 16 hoặc x = 1.", "Đáp số: x = 16."));
   hong(hn, /sai «5x \+ 6y = 4 330»/, (c) => thay(c.questions[5], "x", "5x + 6y = 4 320}", "5x + 6y = 4 330}")); hong(hn, /sai «0,25x \+ 0,3y = 226»/, (c) => thay(c.questions[5].rubric[2], "c", "= 216", "= 226"));
