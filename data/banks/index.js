@@ -834,6 +834,8 @@ window.ONTAP_SEED_BANKS = [
       "Phép thử ngẫu nhiên và không gian mẫu": [1, 1, 0], "Xác suất của biến cố liên quan tới phép thử": [1, 1, 1], "Góc nội tiếp": [0, 1, 0],
       "Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác": [1, 0, 0], "Tứ giác nội tiếp": [0, 0, 1], "Đa giác đều": [1, 0, 0],
       "Hình trụ và hình nón": [1, 1, 1], "Hình cầu": [1, 0, 1] } } },
+  { id: "toan9-ck2-hn2026", title: "Toán 9 · Cuối năm · Theo đề Hà Nội 2026", grade: 9, subject: "Toán", minutes: 90, n: 12, file: "9-toan.js", pts: 10 },
+  { id: "toan9-ck2-hcm2026", title: "Toán 9 · Cuối năm · Theo đề TP.HCM 2026", grade: 9, subject: "Toán", minutes: 90, n: 11, file: "9-toan.js", pts: 10 },
 
   /* Toán 9 · Thi thử vào 10 (đề tính điểm, Phiên K5; Phiên N9-vao10-toan, N9-vao10-toan-b, N9-vao10-toan-c). Khung đề theo đề minh hoạ tuyển sinh lớp 10 của TP.HCM
      năm 2026: 120 phút, 10 điểm, 7 bài tự luận (Bài 1 hàm số y = ax², Bài 2 phương trình bậc hai và định lí Viète, Bài 3 thống kê,
