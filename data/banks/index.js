@@ -2090,6 +2090,12 @@ window.ONTAP_SEED_BANKS = [
       "Biện pháp làm tăng tính khẳng định": [1, 0, 0], "Biện pháp làm tăng tính phủ định": [0, 1, 0],
       "Ngôn ngữ trang trọng và ngôn ngữ thân mật": [1, 0, 0], "Tôn trọng và bảo vệ quyền sở hữu trí tuệ": [2, 1, 0],
       "Giữ gìn và phát triển tiếng Việt": [2, 2, 0], "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 12 · Cuối năm · đề soạn theo khung đề kiểm tra chung cuối kì I năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N12-dc2-van).
+     90 phút, tự luận, 10 điểm; Hà Nội đọc hiểu một đoạn kí 4 điểm, viết bài nghị luận về cách ứng xử của người trẻ khoảng 600 chữ 6 điểm;
+     TP.HCM đọc hiểu một văn bản thông tin 5 điểm, viết bài so sánh, đánh giá hai đoạn thơ 5 điểm. Hai Sở chưa công bố cấu trúc cuối kì II.
+     Đề cố định, gắn vào ck2-l12, không ở from của van12-ck2-ngau-nhien. Kiểm tra: tests/theoso-van12-ck2.js. */
+  { id: "van12-ck2-hn2026", title: "Ngữ văn 12 · Cuối năm · Theo đề Hà Nội 2026", grade: 12, subject: "Ngữ văn", minutes: 90, n: 6, file: "12-van.js", pts: 10 },
+  { id: "van12-ck2-hcm2026", title: "Ngữ văn 12 · Cuối năm · Theo đề TP.HCM 2026", grade: 12, subject: "Ngữ văn", minutes: 90, n: 6, file: "12-van.js", pts: 10 },
 
   /* Ngữ văn 12 · Thi thử tốt nghiệp THPT (đề tính điểm, Phiên K5; Phiên N12-tn-van: Đề 1–2; Phiên N12-tn-van-b: Đề 3–4; Phiên
      N12-tn-van-c: Đề 5; Phiên N12-tn-van-d: Đề 6–7). Khung đề tốt nghiệp THPT từ năm 2025
