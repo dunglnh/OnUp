@@ -196,7 +196,9 @@ if (process.env.DO_LO) console.log("Kết quả có ở câu khác (xem tay):\n"
 assert.deepEqual(lo, [], "lộ đáp án trong một đề:\n" + lo.join("\n"));
 // dòng dò lộ của tests/soat-nhap.js đã xem: hai đề toàn tự luận, đề “Ôn chủ đề” chỉ rút câu chấm tự động nên không câu nào của kho hiện cùng hai đề này;
 // các số nhỏ, cụm “x² − 14x”, “phía dưới trục hoành” trùng nhau tình cờ
-const DA_XEM = [];
+const DA_XEM = ["toan9-ck2-hn2026#1 → toan9-ck2-de1#9: 45", "toan9-ck2-hn2026#4 → toan9-gk2-de2#4: 3", "toan9-ck2-hn2026#4 → toan9-gk2-ngau-nhien#7: 9", "toan9-ck2-hn2026#9 → toan9-gk2-ngau-nhien#41: ob = oc",
+  "toan9-ck2-hn2026#12 → toan9-ck2-de2#2: 5", "toan9-ck2-hcm2026#1 → toan9-gk2-de1#1: y = −0", "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: nằm phía dưới", "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: phía dưới trục",
+  "toan9-ck2-hcm2026#1 → toan9-gk2-de2#1: dưới trục hoành", "toan9-ck2-hcm2026#1 → toan9-gk2-ngau-nhien#1: 0 0", "toan9-ck2-hcm2026#4 → toan9-gk2-de2#10: x² − 14x", "toan9-ck2-hcm2026#4 → toan9-gk2-de2#10: − 14x +"];
 assert.ok(DA_XEM.every((s) => DE.some((b) => s.startsWith(b.id + "#"))), "dòng đã xem thuộc đề của script này");
 
 /* ---------- không trùng câu của kho, không chép sách (bỏ dấu, gộp nguyên âm) ----------
@@ -243,5 +245,30 @@ if (SACH.length) {
   console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách Toán 6–9 (OnUp-Book).");
 } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
 
+/* ---------- tự thử: khung, bộ đọc, bộ dò bắt được chỗ cố ý viết sai ---------- */
+{
+  const [hn, hcm] = DE, thay = (o, k, a, c) => { assert.ok(o[k].includes(a), "tự thử: không có «" + a + "»"); o[k] = o[k].replace(a, c); }, doi = (s, a, c) => { assert.ok(s.includes(a), "tự thử: hình không có «" + a + "»"); return s.split(a).join(c); };
+  const hong = (b, re, f) => assert.throws(() => tinhLai(chep(b, f)), re), hongK = (b, re, f) => assert.throws(() => soatKhungKi(chep(b, f)), re), dich = (s, k, dx, dy) => { const p = diem(s)[k]; return doi(s, `cx="${p[0]}" cy="${p[1]}"`, `cx="${p[0] + dx}" cy="${p[1] + dy}"`); };
+  // khung: điểm của ý, đổi chỗ hai ý, chủ đề của kì khác, số phút, lời dặn, tên đề bài chung, hai câu của bài cuối sách trong đề Hà Nội
+  hongK(hn, /điểm của ý/, (c) => { c.questions[5].pt = 1; }); hongK(hcm, /đề bài mở đầu/, (c) => { const q = c.questions; [q[1], q[2]] = [q[2], q[1]]; }); hongK(hn, /chủ đề/, (c) => { c.questions[0].topic = "Biến đổi, rút gọn biểu thức chứa căn"; });
+  hongK(hcm, /90 phút/, (c) => { c.minutes = 120; }); hongK(hn, /lời dặn thiếu/, (c) => { thay(c, "note", "Cuối học kì II Sở có thể ra đề khác", "Năm sau Sở có thể ra đề khác"); }); hongK(hn, /tên đề bài chung/, (c) => { thay(c.passages["ck2-hn26-bai1"], "title", ", câu 1", ""); });
+  hongK(hn, /bài cuối sách/, (c) => { c.questions[6].topic = c.questions[7].topic = "Hình cầu"; });
+  assert.throws(() => soatChuKi(chep(hn, (c) => { c.questions[9].x += " Theo tính chất góc tạo bởi tia tiếp tuyến và dây cung thì hai góc bằng nhau."; })), /sách Toán 9 không dạy/); assert.throws(() => soatChuKi(chep(hcm, (c) => { c.questions[7].q += " Một thợ lặn đo áp suất."; })), /bối cảnh/);
+  // đáp số, số trong lời giải, thang chấm, danh sách kết quả, bảng giá trị sai; biến đổi chỉ đúng tại nghiệm
+  hong(hn, /đáp số/, (c) => thay(c.questions[1], "x", "Đáp số: khoảng 195", "Đáp số: khoảng 135")); hong(hn, /kết quả thuận lợi/, (c) => thay(c.questions[2].rubric[2], "c", "(5, 4)", "(5, 3)")); hong(hn, /sai «x² − 7x − 578 = 0»/, (c) => thay(c.questions[5].rubric[3], "c", "588", "578"));
+  hong(hn, /sai «D = 8\(u \+ v\) − 6»/, (c) => thay(c.questions[4].rubric[2], "c", "8(x₁ + x₂) − 5", "8(x₁ + x₂) − 6")); hong(hn, /đúng với mọi x/, (c) => thay(c.questions[11], "x", "6 050 − 2(x² − 10x + 25)", "6 050 − 3(x² − 10x + 25)"));
+  hong(hcm, /đáp số/, (c) => thay(c.questions[2], "x", "Đáp số: E = −18", "Đáp số: E = 18")); hong(hcm, /bảng giá trị/, (c) => thay(c.questions[0].rubric[0], "c", "−3; −12", "−3; −9")); hong(hcm, /đáp số/, (c) => thay(c.questions[7], "x", "Đáp số: 20%", "Đáp số: 18%")); hong(hcm, /đáp số/, (c) => thay(c.questions[10], "q", "ID = 3 cm", "ID = 6 cm"));
+  // hình vẽ sai: chiều cao cột, vị trí điểm M, số đo, một điểm lệch chỗ, ô của bảng, kí hiệu góc vuông
+  hong(hn, /khác chiều cao cột/, (c) => { const p = c.passages["ck2-hn26-bai1"]; p.svg = doi(p.svg, ">18<", ">17<"); }); hong(hn, /M là điểm nguyên/, (c) => { c.questions[3].svg = dich(c.questions[3].svg, "M", 11, 0); }); hong(hn, /đúng tỉ lệ|số đo/, (c) => { const p = c.passages["ck2-hn26-bai3"]; p.svg = doi(p.svg, ">30 cm<", ">40 cm<"); });
+  hong(hn, /thẳng hàng/, (c) => { c.questions[10].svg = dich(c.questions[10].svg, "N", 4, 0); }); hong(hn, /H thuộc BC/, (c) => { const p = c.passages["ck2-hn26-bai4"]; p.svg = dich(p.svg, "H", 0, 5); });
+  hong(hcm, /số nguyên/, (c) => { c.questions[4].svg = doi(c.questions[4].svg, ">24%<", ">25%<"); }); hong(hcm, /bốn số đo/, (c) => { const p = c.passages["ck2-hcm26-bai4"]; p.svg = doi(p.svg, ">9 cm<", ">8 cm<"); }); hong(hcm, /IK ⊥ AD|đoạn thẳng/, (c) => { const p = c.passages["ck2-hcm26-bai6"]; p.svg = dich(p.svg, "K", -6, 3); });
+  assert.throws(() => kiHieuVuong(hcm.passages["ck2-hcm26-bai6"].svg.replace(/<polyline points="([\d.]+),/, (m, x) => `<polyline points="${+x + 4},`), "thử"), /kí hiệu góc vuông/);
+  // dò lộ: kết quả ý sau có ở lời giải ý trước, ở đề bài chung, ở đề bài ý khác
+  const lo2 = (b, f) => { const c = chep(b, f); return doLo(c, c.questions); };
+  assert.deepEqual(lo2(hn, (c) => { c.questions[0].x += " Chẳng hạn D = 59."; }), ["#1 → #5: #59"]); assert.deepEqual(lo2(hcm, (c) => { c.passages["ck2-hcm26-bai4"].text += " Diện tích phủ kem là 1 480 cm²."; }), ["đề bài chung → #7: 1 480"]);
+  assert.deepEqual(lo2(hcm, (c) => { c.questions[0].q += " Số ca mắc giảm 20% mỗi tháng."; }), ["#1 → #8: 20%"]);
+  // bộ đọc đẳng thức: bỏ tên đoạn thẳng, đơn vị kèm số mũ; hai nghiệm x₁, x₂; hai nghiệm thực của phương trình bậc hai
+  assert.deepEqual(quanHe("AB² = 6² + 8² = 100, AB = 10 cm; 1 m² = 10 000 cm²; S = πrl", "x"), [["6² + 8²", "=", "100"]]); assert.deepEqual(haiNghiem(bac2("x² − 7x − 588 = 0")).map(fmtF), ["−21", "28"]);
+}
 console.log(`${soDem.cau} ý của ${DE.length} đề đã tính lại đáp án; đọc lại ${soDem.hinh} hình, thử lại ${soDem.he} đẳng thức, bất đẳng thức của thang chấm, lời giải.`);
 console.log("MATH OK");
