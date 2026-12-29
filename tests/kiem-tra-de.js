@@ -79,12 +79,19 @@
    - danh mục chủ đề (Phiên UX23a): khối window.ONTAP_SEED_TOPICS cuối data/banks/index.js (tests/ghep-de.js ghi) khớp số đếm lại
      (tests/nap-de.js, chuDe: mỗi file câu hỏi, chủ đề theo thứ tự gặp, số câu như Quiz.topicBank, mã kì); chủ đề trong pool.matrix có câu
      chấm tự động thì có trong danh sách của file; tự thử với khối cố ý sai (số câu, thiếu chủ đề, thừa file, sai mã kì: phải báo lỗi).
+   - nhóm chủ đề (Phiên K8, X114; bảng viết tay window.ONTAP_TOPIC_GROUPS của data/banks/index.js; soatNhom): nguồn có thật (đúng file, đúng chữ
+     chủ đề, có câu chấm tự động), cùng môn, không ở lớp trên; không hai nhóm trùng tên; một chủ đề không ở hai nhóm (kể cả vừa là tên của
+     nhóm này vừa góp câu cho nhóm khác); nhóm có câu ở chính file của nó (không thì không thuộc kì thi nào); tự thử với bảng cố ý sai. Đề "Ôn
+     chủ đề" của mỗi nhóm rút thử như chủ đề thường, câu chỉ từ các nguồn đã khai; tự thử Quiz.topicGroup, Quiz.topicBank với kho giả.
+   - đề chỉ góp câu cho "Ôn chủ đề" (topicOnly, Phiên K8; soatCauThem của tests/de-chung.js): đủ trường id, title, grade, subject, n, file,
+     topicOnly, 1–60 câu, tên "… · Câu ôn thêm", mã "…-them", không câu tự luận, không cần lời dặn; không gắn kì thi, không ở from của đề
+     ngẫu nhiên; tự thử với mục viết sai.
    Thêm dạng câu mới thì thêm kiểm tra cho dạng đó ở đây. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { soatLoiDan, soatTenSo, soatDonVi, soatToDam, chuCau } = require("./de-chung.js");
+const { soatLoiDan, soatTenSo, soatCauThem, soatDonVi, soatToDam, chuCau } = require("./de-chung.js");
 
 const ROOT = path.join(__dirname, "..");
 const GIOI_HAN = { cau: [10, 60], phut: [10, 120], giayMoiCau: [30, 300] };
@@ -94,6 +101,7 @@ const GIOI_HAN_DIEM = { cau: [1, 60], phut: [10, 150], giayMoiCau: [30, 7200] };
    char_length(note) <= 2000): đề có sẵn sẽ được nạp vào bảng đó (supabase/banks-to-sql.js). Đổi giới hạn ở schema thì sửa cả hằng này. */
 const GIOI_HAN_COT = { title: 200, subject: 60, note: 2000 };
 const TRUONG_DE = ["id", "title", "grade", "subject", "minutes", "n", "file"]; // đề ngẫu nhiên có thêm pool ở cuối, đề tính điểm có thêm pts (có tự luận: pts, auto)
+const TRUONG_THEM_CAU = ["id", "title", "grade", "subject", "n", "file", "topicOnly"]; // đề chỉ góp câu cho "Ôn chủ đề" (Phiên K8): không có số phút
 const KI = ["Giữa kì I", "Cuối kì I", "Giữa kì II", "Cuối năm", "Thi thử vào 10", "Thi thử tốt nghiệp"]; // tên kì trong tên đề (thi thử: Phiên K5)
 const MON_THU = "Thử nghiệm"; // đề thử nghiệm các dạng câu: tên không theo quy ước
 const TRUONG_CAU = { mc: ["topic", "type", "q", "o", "x"], fill: ["topic", "type", "q", "ans", "x"], tf: ["topic", "type", "q", "a", "x"],
@@ -118,6 +126,8 @@ const soatTen = (b) => {
   if (b.subject === MON_THU) return "";
   const so = soatTenSo(b);
   if (so != null) return so;
+  const them = soatCauThem(b); // đề topicOnly (Phiên K8): "<môn> <khối> · <kì> · Câu ôn thêm"
+  if (them != null) return them;
   const want = `"${b.subject} ${b.grade} · <kì> · Đề ${b.pool ? "ngẫu nhiên" : "N"}"`;
   const m = /^(.+) (\d+) · (.+) · Đề ([1-9]\d*|ngẫu nhiên)$/u.exec(String(b.title).normalize("NFC"));
   if (!m) return `tên "${b.title}" phải đúng dạng ${want} (kì: ${KI.join(", ")})`;
@@ -201,7 +211,7 @@ if (!retired || JSON.stringify(retired) !== JSON.stringify(retiredCloud)) err("R
 if (!catalog.length) err("data/banks/index.js", "danh mục trống");
 catalog.forEach((b, i) => {
   const at = "danh mục #" + (i + 1) + " " + (b.id || "");
-  const keys = Object.keys(b), want = "pool" in b ? TRUONG_DE.concat("pool") : "pts" in b ? TRUONG_DE.concat("pts", "auto" in b ? ["auto"] : []) : TRUONG_DE;
+  const keys = Object.keys(b), want = "topicOnly" in b ? TRUONG_THEM_CAU : "pool" in b ? TRUONG_DE.concat("pool") : "pts" in b ? TRUONG_DE.concat("pts", "auto" in b ? ["auto"] : []) : TRUONG_DE;
   if ("pts" in b && !(typeof b.pts === "number" && b.pts > 0 && b.pts <= 100 && Number.isInteger(b.pts * 4))) err(at, "pts (thang điểm của đề tính điểm) phải là số dương, bội của 0,25, ví dụ 10");
   if (keys.join() !== want.join()) err(at, "cần đúng các trường " + want.join(", ") + " (đang có " + keys.join(", ") + ")");
   if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(b.id || "")) err(at, "mã đề chỉ gồm chữ thường không dấu, số, dấu gạch ngang");
@@ -210,8 +220,9 @@ catalog.forEach((b, i) => {
   if (!grades.includes(b.grade)) err(at, "khối " + b.grade + " không có trong data/grades.js");
   if (!text(b.title) || !text(b.subject)) err(at, "thiếu tên đề hoặc môn");
   else { const m = soatTen(b); if (m) err(at, m); }
-  const gh = "pts" in b ? GIOI_HAN_DIEM : GIOI_HAN, [c0, c1] = gh.cau, [p0, p1] = gh.phut, [s0, s1] = gh.giayMoiCau;
+  const gh = "pts" in b || b.topicOnly ? GIOI_HAN_DIEM : GIOI_HAN, [c0, c1] = gh.cau, [p0, p1] = gh.phut, [s0, s1] = gh.giayMoiCau;
   if (!(Number.isInteger(b.n) && b.n >= c0 && b.n <= c1)) err(at, `số câu n = ${b.n}, cần từ ${c0} đến ${c1}`);
+  if (b.topicOnly) return;
   if (!(Number.isInteger(b.minutes) && b.minutes >= p0 && b.minutes <= p1)) err(at, `số phút = ${b.minutes}, cần từ ${p0} đến ${p1}`);
   else if (b.n > 0 && (b.minutes * 60 / b.n < s0 || b.minutes * 60 / b.n > s1)) err(at, `${b.minutes} phút cho ${b.n} câu: cần ${s0}–${s1} giây mỗi câu`);
 });
@@ -241,7 +252,8 @@ files.filter((f) => onDisk.includes(f)).forEach((f) => {
   want.filter((id) => !got[id] && !catalog.find((b) => b.id === id).pool).forEach((id) => err(at, `thiếu đề "${id}" (danh mục ghi đề này ở file ${f})`)); // đề ngẫu nhiên không bắt buộc có câu riêng
   Object.entries(got).forEach(([id, v]) => {
     if (questions[id]) err(at, `đề "${id}" có ở hai file`);
-    if (!v || !["note,questions", "note,passages,questions"].includes(Object.keys(v).join())) err(at + " " + id, "cần đúng các trường note, questions (có đoạn đọc: note, passages, questions)");
+    const chiGop = (catalog.find((b) => b.id === id) || {}).topicOnly; // đề chỉ góp câu (Phiên K8): không cần lời dặn
+    if (!v || !["note,questions", "note,passages,questions"].concat(chiGop ? ["questions", "passages,questions"] : []).includes(Object.keys(v).join())) err(at + " " + id, "cần đúng các trường note, questions (có đoạn đọc: note, passages, questions)");
     questions[id] = v;
   });
 });
@@ -399,7 +411,8 @@ catalog.forEach((b) => {
   const v = questions[b.id];
   soatDoDai(b, v && v.note).forEach((m) => err(b.id, m)); // tên, môn, ghi chú không dài quá cột của paid_banks (Phiên 9w, L49)
   if (!v) return;
-  if (typeof v.note !== "string") err(b.id, "note phải là chuỗi (có thể để trống)");
+  if (typeof v.note !== "string" && !(b.topicOnly && v.note === undefined)) err(b.id, "note phải là chuỗi (có thể để trống)");
+  if (b.topicOnly && (v.questions || []).some((q) => q && q.type === "essay")) err(b.id, "đề topicOnly không có câu tự luận (đề “Ôn chủ đề” chỉ rút câu chấm tự động)");
   const qs = Array.isArray(v.questions) ? v.questions : [];
   if (!Array.isArray(v.questions)) err(b.id, "questions phải là mảng");
   if (b.pool) { if (!qs.length) err(b.id, "đề ngẫu nhiên có trong file thì phải có câu riêng; không có thì bỏ khỏi file"); }
@@ -510,6 +523,7 @@ pools.forEach((b) => {
     const s = catalog.find((x) => x.id === id);
     if (!s) { err(at, `from có đề không có: ${id}`); return; }
     if (s.pool) err(at, `from không được chứa đề ngẫu nhiên khác (${id})`);
+    if (s.topicOnly) err(at, `from không được chứa đề chỉ góp câu cho “Ôn chủ đề” (${id})`);
     if (from.indexOf(id) !== i) err(at, `from ghi hai lần ${id}`);
     if (s.grade !== b.grade || s.subject !== b.subject || s.file !== b.file) err(at, `${id} phải cùng khối, môn, file với đề ngẫu nhiên`);
     if (questions[id]) parts.push([id, questions[id]]);
@@ -690,25 +704,29 @@ pools.forEach((b) => {
    đoạn nào cũng ngắn, khung đề thi cho mỗi đoạn dưới 3 câu: ghi ở DOAN_DA_XEM kèm lí do; đoạn dài quá DOAN_NGAN chữ hay không còn bị
    nhắc thì lỗi). Mã đề (refId
    "chu-de:<khối>:<mã môn>:<chủ đề>") quá 80 kí tự thì app cắt còn 80 (cột ref_id của bản đám mây): nhắc; hai chủ đề trùng 80 kí tự đầu
-   thì lẫn kết quả của nhau: lỗi. Tự thử topicBank với kho giả (bỏ câu tự luận, câu trùng, câu đề cố định chép trong đề ngẫu nhiên; mã
+   thì lẫn kết quả của nhau: lỗi. Chủ đề là một nhóm (Phiên K8): kho gồm các nguồn đã khai ở ONTAP_TOPIC_GROUPS, cả file của lớp dưới. Tự thử topicBank với kho giả (bỏ câu tự luận, câu trùng, câu đề cố định chép trong đề ngẫu nhiên; mã
    đoạn đọc kèm mã đề gốc) và Quiz.title của đề Tiếng Anh. */
 const soOnCD = { chuDe: 0, rut: 0 };
 const DOAN_NGAN = 90, DOAN_DA_XEM = new Map([ // "<khối>|<file>|<chủ đề>": lí do
   ["9|9-ta.js|Dictionary entry", "đề vào 10 của TP.HCM có đúng hai câu (35–36) cho một mục từ điển; mỗi mục dưới 90 chữ nên rút 10 câu đọc 5–6 mục vẫn ngắn hơn hai bài đọc"]
 ]);
 {
-  let loaded = [];
-  try { loaded = require("./nap-de.js").napDe(); } catch (e) { err("đề Ôn chủ đề", "không nạp được đề: " + e.message); }
-  const refs = new Map(), cap = Math.ceil(Quiz.TOPIC_N / 3);
+  const N = require("./nap-de.js");
+  let loaded = [], nhom = {};
+  try { loaded = N.napDe(); nhom = N.napNhom(); } catch (e) { err("đề Ôn chủ đề", "không nạp được đề: " + e.message); }
+  const refs = new Map(), cap = Math.ceil(Quiz.TOPIC_N / 3), fileCua = new Map(loaded.map((b) => [b.id, b.file]));
   [...new Set(loaded.map((b) => b.grade + "|" + b.file))].forEach((gf) => {
     const [g, file] = gf.split("|"), srcs = loaded.filter((b) => String(b.grade) === g && b.file === file), code = file.replace(/^\d+-|\.js$/g, "");
-    const ids0 = new Set(srcs.map((b) => b.id)), head = `chu-de:${g}:${code}:`;
-    [...new Set(srcs.flatMap((b) => (b.questions || []).map((q) => topicOf(q && q.topic))))].filter(Boolean).forEach((t) => {
+    // chủ đề đã vào một nhóm (Phiên K8) có một đề "Ôn chủ đề" chung, lấy cả câu của file lớp dưới
+    const head = `chu-de:${g}:${code}:`, ten = (t) => { const x = t && Quiz.topicGroup(nhom, file, t); return x ? x.t : t; };
+    [...new Set(srcs.flatMap((b) => (b.questions || []).map((q) => topicOf(q && q.topic))))].map(ten).filter((t, i, l) => t && l.indexOf(t) === i).forEach((t) => {
       const at = `đề "Ôn chủ đề" lớp ${g}, ${file}, chủ đề "${t}"`, ref = head + t, cut = ref.slice(0, 80);
       if (ref.length > 80) warn.push(`${at}: mã đề dài ${ref.length} kí tự, app cắt còn 80`);
       if (refs.has(cut) && refs.get(cut) !== ref) err(at, `trùng 80 kí tự đầu của mã đề với chủ đề "${refs.get(cut).slice(head.length)}"`);
       refs.set(cut, ref);
-      const b = Quiz.topicBank(srcs, t, { id: cut, title: `${srcs[0].subject} ${g} · Ôn chủ đề · ${t}`, grade: +g, subject: srcs[0].subject });
+      const { bank: b, nhom: grp, de } = N.khoChuDe(loaded, Quiz, nhom, file, t, { id: cut, title: `${srcs[0].subject} ${g} · Ôn chủ đề · ${t}`, grade: +g, subject: srcs[0].subject });
+      const ids0 = new Set(de.map((x) => x.id)), nguon = new Set([file + "\n" + t].concat((grp ? grp.from : []).map((y) => y[0] + "\n" + topicOf(y[1]))));
+      if (b.questions.some((q) => !nguon.has(fileCua.get(q.src) + "\n" + (q.topic0 || t)))) err(at, "có câu không thuộc nguồn nào của chủ đề");
       if (b.questions.length < Quiz.TOPIC_N) return;
       soOnCD.chuDe++;
       const inP = {}, hits = new Set();
@@ -747,6 +765,16 @@ const DOAN_NGAN = 90, DOAN_DA_XEM = new Map([ // "<khối>|<file>|<chủ đề>"
   if (!tb.passages || Object.keys(tb.passages).join() !== "f1/p1,f2/p1" || tb.passages["f2/p1"].text !== "y") err(at, "đoạn đọc sai: " + JSON.stringify(tb.passages));
   if (tb.n !== 4 || JSON.stringify(tb.pool.matrix) !== '{"T":4}' || tb.topic !== "T" || tb.id !== "chu-de:4:toan:T") err(at, "ma trận, mã đề sai: " + JSON.stringify({ n: tb.n, m: tb.pool.matrix, id: tb.id }));
   if (Quiz.draw(tb).questions.length !== 4) err(at, "kho dưới 10 câu thì rút hết");
+  // nhóm chủ đề (Phiên K8): "N" gộp chủ đề N, A của 4-x.js với B của 3-x.js; câu mang tên nhóm, giữ mã đề gốc, tên cũ ở topic0; chủ đề cùng tên N ở
+  // file khác, câu trùng, câu tự luận không tính; topicGroup nhận tên nhóm và tên cũ, không nhận chủ đề của file khác
+  const NH = { "4-x.js": [{ t: "N", from: [["4-x.js", " A "], ["3-x.js", "B"]] }] }, tenNhom = (f, t) => (Quiz.topicGroup(NH, f, t) || {}).t;
+  if (JSON.stringify([tenNhom("4-x.js", "N"), tenNhom("4-x.js", "A"), tenNhom("4-x.js", "B"), tenNhom("3-x.js", "B"), tenNhom("5-x.js", "N"), Quiz.topicGroup(undefined, "4-x.js", "N")]) !== '["N","N",null,null,null,null]') err("Quiz.topicGroup", "nhận nhóm sai");
+  const g4 = { id: "g4", file: "4-x.js", questions: [mc("A", "a"), mc("N", "n"), mc("C", "c")] };
+  const g3 = { id: "g3", file: "3-x.js", questions: [mc("B", "b", { p: "p1" }), mc("N", "khác lớp"), mc("B", "a"), mc("A", "a lớp dưới"), { type: "essay", topic: "B", q: "e", rubric: [{ c: "ý", p: 1 }], x: "." }], passages: { p1: { text: "x" } } };
+  const gb = Quiz.topicBank([g4, g3], "N", { id: "chu-de:4:x:N" }, Quiz.topicGroup(NH, "4-x.js", "A"));
+  const gs = gb.questions.map((q) => `${q.q}@${q.src}:${q.topic}${q.topic0 ? "<" + q.topic0 : ""}${q.p ? "#" + q.p : ""}`).join();
+  if (gs !== "a@g4:N<A,n@g4:N,b@g3:N<B#g3/p1" || gb.n !== 3 || JSON.stringify(gb.pool.matrix) !== '{"N":3}' || Object.keys(gb.passages).join() !== "g3/p1" || Quiz.draw(gb).questions.length !== 3) err(at, "kho câu của nhóm sai: " + gs + " " + JSON.stringify(gb.pool));
+  if (g4.questions[0].topic !== "A" || "topic0" in g4.questions[0]) err(at, "topicBank không được đổi câu của đề gốc");
   if (Quiz.title({ title: "Tiếng Anh 4 · Ôn chủ đề · Unit 1 · My Friends", subject: "Tiếng Anh" }) !== "English 4 · Topic practice · Unit 1 · My Friends"
     || Quiz.title({ title: "Tiếng Anh 4 · Ôn chủ đề · Unit 1 · My Friends", subject: "Tiếng Anh" }, "vi") !== "Tiếng Anh 4 · Ôn chủ đề · Unit 1 · My Friends") err(at, "Quiz.title chưa dịch đề Ôn chủ đề");
 }
@@ -767,19 +795,80 @@ const soChuDe = (cu, dung) => { // các chỗ khác nhau giữa khối đang có
   });
   return ra;
 };
-const soChuDeMoi = { file: 0, chuDe: 0 };
+/* ---------- nhóm chủ đề (Phiên K8, X114) ----------
+   soatNhom(nhom, kho) → lời báo lỗi của bảng viết tay window.ONTAP_TOPIC_GROUPS (kho: các đề đã nạp): nguồn không có hay không có câu chấm tự
+   động, khác môn, ở lớp trên; hai nhóm trùng tên; chủ đề ở hai nhóm; nguồn ghi thừa (câu mang đúng tên nhóm tự góp); nhóm không có câu nào ở
+   chính file của nó (không có mã kì nên không hiện ở kì thi nào). */
+const soatNhom = (nhom, kho) => {
+  const ra = [], co = new Set(), mon = (f) => (/^(\d+)-([a-z]+)\.js$/.exec(String(f)) || []).slice(1);
+  kho.forEach((b) => (b.questions || []).forEach((q) => { if (q && q.type !== "essay" && !(b.pool && q.src !== b.id)) co.add(b.file + "\n" + topicOf(q.topic)); }));
+  if (!nhom || typeof nhom !== "object" || Array.isArray(nhom)) return ["bảng phải là { \"<file>\": [{ t, from }, …] }"];
+  Object.entries(nhom).forEach(([f, l]) => {
+    const [g, ma] = mon(f), cua = new Map(), ten = new Set(), bao = (s) => ra.push(`${f}: ${s}`);
+    if (!kho.some((b) => b.file === f)) bao("không có đề nào của file này");
+    if (!Array.isArray(l) || !l.length) { bao("cần một mảng các nhóm { t, from }"); return; }
+    l.forEach((x) => {
+      if (!x || !text(x.t) || Object.keys(x).join() !== "t,from" || !Array.isArray(x.from) || !x.from.length || !x.from.every((y) => Array.isArray(y) && y.length === 2 && y.every(text))) { bao(`nhóm ${JSON.stringify(x && x.t)} cần đúng { t: "<tên>", from: [["<file>", "<chủ đề>"], …] }`); return; }
+      const t = topicOf(x.t);
+      if (x.t !== t) bao(`tên nhóm "${x.t}" thừa khoảng trắng`);
+      if (ten.has(t)) bao(`hai nhóm trùng tên "${t}"`);
+      ten.add(t);
+      x.from.forEach(([f2, y]) => {
+        const k = f2 + "\n" + topicOf(y), [g2, ma2] = mon(f2);
+        if (!co.has(k)) bao(`nhóm "${t}": nguồn ["${f2}", "${y}"] không có (sai file, sai chữ, hay chủ đề không có câu chấm tự động)`);
+        if (ma2 !== ma) bao(`nhóm "${t}": nguồn ở ${f2} khác môn`);
+        else if (+g2 > +g) bao(`nhóm "${t}": nguồn ở ${f2} là của lớp trên`);
+        if (f2 === f && topicOf(y) === t) bao(`nhóm "${t}": không ghi chính tên nhóm vào from (câu mang tên đó tự góp)`);
+        else if (cua.has(k)) bao(`chủ đề "${y}" của ${f2} ở hai nhóm: "${cua.get(k)}", "${t}"`);
+        cua.set(k, t);
+      });
+      if (!co.has(f + "\n" + t) && !x.from.some(([f2, y]) => f2 === f && co.has(f + "\n" + topicOf(y)))) bao(`nhóm "${t}" không có câu nào ở ${f} nên không thuộc kì thi nào`);
+    });
+    ten.forEach((t) => { const o = cua.get(f + "\n" + t); if (o && o !== t) bao(`chủ đề "${t}" ở hai nhóm: là tên của một nhóm và góp câu cho nhóm "${o}"`); });
+  });
+  return ra;
+};
+const soChuDeMoi = { file: 0, chuDe: 0 }, soNhom = { nhom: 0, file: 0, nguon: 0, it: [] };
 {
   const at = "danh mục chủ đề (window.ONTAP_SEED_TOPICS)", N = require("./nap-de.js");
   const cu = load(["data/banks/index.js"]).window.ONTAP_SEED_TOPICS;
-  let kho = [], dung = {};
-  try { kho = N.napDe(); dung = N.chuDe(kho, Quiz); } catch (e) { err(at, "không đếm lại được: " + e.message); }
+  let kho = [], dung = {}, nhom = {};
+  try { kho = N.napDe(); nhom = N.napNhom(); dung = N.chuDe(kho, Quiz, nhom); } catch (e) { err(at, "không đếm lại được: " + e.message); }
+  // bảng nhóm chủ đề (Phiên K8) và tự thử với bảng cố ý sai: mỗi lỗi phải bị báo đúng lời
+  const atN = "nhóm chủ đề (window.ONTAP_TOPIC_GROUPS)";
+  soatNhom(nhom, kho).forEach((m) => err(atN, m));
+  Object.assign(soNhom, { file: Object.keys(nhom).length, nhom: Object.values(nhom).flat().length, nguon: Object.values(nhom).flat().reduce((a, x) => a + x.from.length, 0),
+    it: Object.entries(nhom).flatMap(([f, l]) => l.map((x) => (dung[f] || []).find((y) => y[0] === topicOf(x.t)) || [x.t, 0])).filter((y) => y[1] < Quiz.TOPIC_N) });
+  {
+    const q = (topic, type) => ({ type: type || "mc", topic, q: topic, o: ["1", "2"], x: "." }), K = [{ id: "a", file: "9-x.js", questions: [q("N"), q("A"), q("B"), q("V", "essay")] }, { id: "b", file: "8-x.js", questions: [q("C"), q("D")] }, { id: "c", file: "8-y.js", questions: [q("Y")] }, { id: "d", file: "10-x.js", questions: [q("T")] }];
+    const thu = (l, re, ten) => { const m = soatNhom({ "9-x.js": l }, K); if (re ? !m.some((s) => re.test(s)) : m.length) err(atN + " (tự thử)", `${ten}: ${JSON.stringify(m)}`); };
+    thu([{ t: "N", from: [["8-x.js", "C"], ["9-x.js", "A"]] }, { t: "Mới", from: [["9-x.js", "B"], ["8-x.js", "D"]] }], null, "bảng đúng mà bị báo");
+    thu([{ t: "N", from: [["8-x.js", "Không có"]] }], /không có \(sai file, sai chữ/, "nguồn không có mà không bị báo");
+    thu([{ t: "N", from: [["7-x.js", "C"]] }], /không có \(sai file, sai chữ/, "file nguồn không có mà không bị báo");
+    thu([{ t: "N", from: [["9-x.js", "V"]] }], /không có câu chấm tự động/, "nguồn toàn câu tự luận mà không bị báo");
+    thu([{ t: "N", from: [["8-x.js", "C"]] }, { t: "N", from: [["8-x.js", "D"]] }], /hai nhóm trùng tên "N"/, "hai nhóm trùng tên mà không bị báo");
+    thu([{ t: "N", from: [["8-x.js", "C"]] }, { t: "Mới", from: [["9-x.js", "B"], ["8-x.js", " C "]] }], /" C " của 8-x\.js ở hai nhóm: "N", "Mới"/, "chủ đề ở hai nhóm mà không bị báo");
+    thu([{ t: "N", from: [["8-x.js", "C"]] }, { t: "Mới", from: [["9-x.js", "N"]] }], /"N" ở hai nhóm: là tên của một nhóm và góp câu cho nhóm "Mới"/, "tên nhóm góp câu cho nhóm khác mà không bị báo");
+    thu([{ t: "N", from: [["8-y.js", "Y"]] }], /khác môn/, "nguồn khác môn mà không bị báo");
+    thu([{ t: "N", from: [["10-x.js", "T"]] }], /lớp trên/, "nguồn lớp trên mà không bị báo");
+    thu([{ t: "N", from: [["9-x.js", "N"]] }], /không ghi chính tên nhóm/, "tên nhóm trong from mà không bị báo");
+    thu([{ t: "Mới", from: [["8-x.js", "C"]] }], /không thuộc kì thi nào/, "nhóm không có câu ở file của nó mà không bị báo");
+    thu([{ t: "N", from: [] }], /cần đúng/, "nhóm không có nguồn mà không bị báo");
+  }
+  // đề topicOnly: tên, mã, trường (soatCauThem)
+  {
+    const dungThem = { id: "van12-tn-them", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Ngữ văn", n: 16, file: "12-van.js", topicOnly: true };
+    [dungThem, { id: "van9-vao10-them", title: "Ngữ văn 9 · Thi thử vào 10 · Câu ôn thêm", grade: 9, subject: "Ngữ văn", n: 10, file: "9-van.js", topicOnly: true }].forEach((b) => { if (soatCauThem(b) !== "" || soatTen(b) !== "") err("đề topicOnly (tự thử)", `mục đúng bị báo: ${soatCauThem(b)}`); });
+    [{ title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 9" }, { id: "van12-ck1-them" }, { id: "tin12-tn-them" }, { minutes: 45 }, { pts: 10 }, { topicOnly: false }].forEach((x) => { if (!soatCauThem(Object.assign({}, dungThem, x))) err("đề topicOnly (tự thử)", `mục sai ${JSON.stringify(x)} không bị báo`); });
+    if (soatCauThem({ id: "van12-tn-de1", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 1", grade: 12, subject: "Ngữ văn", file: "12-van.js" }) !== null) err("đề topicOnly (tự thử)", "đề thường phải trả về null");
+  }
   if (!cu || typeof cu !== "object") err(at, "chưa có khối cuối data/banks/index.js: chạy node tests/ghep-de.js --chu-de");
   else soChuDe(cu, dung).forEach((m) => err(at, m + " (sửa: node tests/ghep-de.js --chu-de)"));
   soChuDeMoi.file = Object.keys(dung).length; soChuDeMoi.chuDe = Object.values(dung).reduce((a, l) => a + l.length, 0);
   // chủ đề của ma trận đề ngẫu nhiên có câu chấm tự động thì có trong danh sách của file
   kho.filter((b) => b.pool).forEach((p) => Object.keys(p.pool.matrix || {}).forEach((t0) => {
-    const t = N.gopChuDe(t0), co = kho.some((b) => b.file === p.file && (b.questions || []).some((q) => q && q.type !== "essay" && N.gopChuDe(q.topic) === t));
-    if (co && !((cu || {})[p.file] || []).some((x) => x[0] === t)) err(`${at}, ${p.id}`, `chủ đề "${t}" của ma trận có câu chấm tự động mà không có trong danh sách của ${p.file}`);
+    const t = N.gopChuDe(t0), co = kho.some((b) => b.file === p.file && (b.questions || []).some((q) => q && q.type !== "essay" && N.gopChuDe(q.topic) === t)), grp = Quiz.topicGroup(nhom, p.file, t);
+    if (co && !((cu || {})[p.file] || []).some((x) => x[0] === (grp ? grp.t : t))) err(`${at}, ${p.id}`, `chủ đề "${t}" của ma trận có câu chấm tự động mà không có trong danh sách của ${p.file}`);
   }));
   // tự thử: khối cố ý sai phải bị báo
   const f0 = Object.keys(dung).find((f) => dung[f].length > 1);
@@ -1048,6 +1137,7 @@ catalog.forEach((b) => {
   });
   catalog.forEach((b) => {
     const nm = Quiz.title(b, "vi"), ki = String(b.title).split(" · ")[1];
+    if (b.topicOnly) { if (nm !== b.title) err(at, `${b.id}: "${b.title}" (đề topicOnly) phải giữ tên, đang hiện là "${nm}"`); return; }
     if (Quiz.deptOf(b)) { if (nm !== b.title) err(at, `${b.id}: "${b.title}" (đề theo đề của Sở) phải giữ tên, đang hiện là "${nm}"`); return; }
     if (KI_ON.includes(ki) && !/ · (Đề \d+|Đề trộn)$/.test(nm)) err(at, `${b.id}: "${b.title}" hiện là "${nm}", cần kết thúc bằng “Đề N” hay “Đề trộn”`);
     if (!KI_ON.includes(ki) && nm !== b.title) err(at, `${b.id}: "${b.title}" không phải đề của kì kiểm tra định kì mà tên hiển thị đổi thành "${nm}"`);
@@ -1192,6 +1282,7 @@ const MODULES = W.ONTAP_MODULES || [];
   (e.banks || []).forEach((id) => {
     const b = catalog.find((x) => x.id === id);
     if (!b) err(at, `gắn đề không có: ${id}`);
+    else if (b.topicOnly) err(at, `gắn đề chỉ góp câu cho “Ôn chủ đề” (topicOnly): ${id}`);
     else if (!(e.grades || []).includes(b.grade)) err(at, `gắn đề lớp ${b.grade} (${id}) nhưng kì thi dành cho lớp ${(e.grades || []).join(", ")}`);
   });
   (e.modules || []).forEach((id) => {
@@ -1205,7 +1296,7 @@ const MODULES = W.ONTAP_MODULES || [];
   if (r) r.thieu.forEach((x) => warn.push(`lịch thi, kì ${x.id} (không phải về đề): phạm vi đã đổi, máy đã có lịch còn giữ chữ cũ. Thêm mã ${x.ma.join(" ")} vào SEED_SCOPES_OLD của js/store.js; phiên không được sửa js/ thì ghi mã này ở “Chỗ chủ app nên xem”`));
 }
 const linked = new Set((W.ONTAP_SEED_EVENTS || []).flatMap((e) => e.banks || []));
-const loose = ids.filter((id) => !linked.has(id));
+const loose = catalog.filter((b) => !linked.has(b.id) && !b.topicOnly).map((b) => b.id);
 
 const total = Object.values(count).reduce((a, n) => a + n, 0);
 console.log(`${catalog.length - pools.length} đề, ${files.length} file câu hỏi, ${total} câu (${Object.entries(count).filter(([, n]) => n).map(([t, n]) => n + " " + TEN_DANG[t]).join(", ")}); ${pools.length} đề ngẫu nhiên.`);
@@ -1213,6 +1304,8 @@ console.log(`Đề Tiếng Anh 100% tiếng Anh: ${soTA.de} đề, ${soTA.cau} c
 if (DOAN_DA_XEM.size !== (soOnCD.xem || 0)) err("DOAN_DA_XEM", "có dòng không khớp khối, file, chủ đề nào có từ 10 câu, bỏ dòng đó");
 console.log(`Đề "Ôn chủ đề": ${soOnCD.chuDe} chủ đề có ít nhất ${Quiz.TOPIC_N} câu, rút thử ${soOnCD.rut} lần; ${soOnCD.xem || 0} chủ đề đoạn ngắn đã xem (DOAN_DA_XEM).`);
 console.log(`Danh mục chủ đề (ONTAP_SEED_TOPICS): ${soChuDeMoi.file} file, ${soChuDeMoi.chuDe} chủ đề, khớp số đếm lại.`);
+console.log(`Nhóm chủ đề (ONTAP_TOPIC_GROUPS): ${soNhom.nhom} nhóm ở ${soNhom.file} file, ${soNhom.nguon} nguồn; ${soNhom.it.length} nhóm còn dưới ${Quiz.TOPIC_N} câu${soNhom.it.length ? ": " + soNhom.it.map((y) => `${y[0]} (${y[1]})`).join("; ") : ""}.`);
+{ const them = catalog.filter((b) => b.topicOnly); if (them.length) console.log(`Đề chỉ góp câu cho “Ôn chủ đề” (topicOnly): ${them.length} đề, ${them.reduce((a, b) => a + b.n, 0)} câu: ${them.map((b) => b.id).join(", ")}.`); }
 console.log(`Phần tô của hình chia phần (L51): ${soTo.dat} hình tương phản từ 3:1; ${daXem.size} hình phần tô nhạt đã xem, không phải dữ kiện (TO_DA_XEM).`);
 console.log(`Màu của biểu đồ nhiều phần (L70): ${soMau.dat} hình có ô chú giải, hình quạt khác nhau từng đôi ΔE từ 18 (mắt thường), từ 14 (mù màu đỏ, lục); ${mauXem.size} hình đã xem, màu không phải dữ kiện (MAU_DA_XEM).`);
 if (warn.length) console.log("Nhắc:\n" + warn.join("\n"));

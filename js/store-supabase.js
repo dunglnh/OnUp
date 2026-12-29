@@ -646,12 +646,8 @@
   }
 
   /* ---------------- ngân hàng câu hỏi ---------------- */
-  function banks(grade) {
-    const seed = (window.ONTAP_SEED_BANKS || []).map((b) => Object.assign({ seed: true }, b));
-    const list = seed.concat(db.banks.map((b) => Object.assign({ seed: false }, b)));
-    return grade == null ? list : list.filter((b) => +b.grade === +grade);
-  }
-  const bankById = (id) => banks().find((b) => b.id === id) || null;
+  // như LocalStore (cùng hai hàm): đề topicOnly (chỉ góp câu cho "Ôn chủ đề", Phiên K8) chỉ có khi gọi banks(khối, true)
+  const banks = (grade, withTopicOnly) => Local._bankList(db.banks, grade, withTopicOnly), bankById = (id) => Local._bankOf(db.banks, id);
   // Câu hỏi của đề có sẵn tải khi mở đề, cùng cách với LocalStore (loadBank trong js/store.js).
   const loadBank = (id) => Local.loadBank(id).then(() => bankById(id));
   function upsertBank(b) {
@@ -875,7 +871,7 @@
     can, subjectsReady: () => subjCol,
     _mem: null,
     _fillSeedFile: Local._fillSeedFile, // chỉ cho tests/nap-de.js (như LocalStore)
-    _mergeSeedEvents: Local._mergeSeedEvents, _linkSeedBanks: Local._linkSeedBanks, _seedEventKeys: Local._seedEventKeys, _scopeKey: Local._scopeKey, _seedScopesOld: Local._seedScopesOld, // hàm thuần dùng chung (như LocalStore)
+    _mergeSeedEvents: Local._mergeSeedEvents, _linkSeedBanks: Local._linkSeedBanks, _seedEventKeys: Local._seedEventKeys, _scopeKey: Local._scopeKey, _seedScopesOld: Local._seedScopesOld, _bankList: Local._bankList, _bankOf: Local._bankOf, // hàm thuần dùng chung (như LocalStore)
     _subjList: Local._subjList,
     // chỉ có ở bản đám mây
     init, refresh, flush, authState: () => state,

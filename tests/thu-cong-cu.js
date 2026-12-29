@@ -3,6 +3,11 @@
    - ghep-de.js --xuat một đề có sẵn ra nháp; soat-nhap.js với nháp đó không báo lỗi; ghep-de.js --thu với nháp đó: đề, dòng danh mục không đổi;
    - nháp dạng đề soạn theo đề kiểm tra chung của Sở (Phiên K6: “… · Theo đề Hà Nội 2025”, mã “…-ck1-hn2025”, có pts): soat-nhap.js nhận tên,
      mã đúng, báo khi thiếu pts, nơi lạ, mã lệch nơi, lệch năm; ghep-de.js --thu nhận (thêm đề, dòng danh mục, gắn kì thi);
+   - nhóm chủ đề (Phiên K8; bảng ONTAP_TOPIC_GROUPS): xem-chu-de.js in số câu từng nguồn của nhóm, chủ đề còn dưới 10 câu; tìm bằng tên nhóm thì in cả câu
+     của file lớp dưới;
+   - nháp đề chỉ góp câu cho “Ôn chủ đề” (topicOnly, Phiên K8): soat-nhap.js nhận tên “… · Câu ôn thêm”, mã “…-them”, không đòi số phút, lời dặn, kì thi;
+     báo khi mã lệch tên, có số phút, có kì thi, có câu tự luận; dò lộ cả giữa các chủ đề cùng nhóm (Xem); ghep-de.js ghép vào bản chép của repo: dòng danh mục có topicOnly: true, danh mục chủ đề
+     đếm thêm câu của đề, tests/kiem-tra-de.js nhận; xuất lại ra đúng nháp;
    - cài lỗi vào nháp (lộ đáp án, đáp án dài hơn hẳn, điểm sai, kiểu Đ/S lặp, câu trùng kho, nhắc vị trí phương án, mức sai, cách hỏi chung
      trùng câu của kho môn khác, câu chép sách) rồi soát lại: mỗi lỗi phải được báo đúng nhóm;
    - kho Tiếng Anh 7 (hai đề cố định và đề ngẫu nhiên có đoạn đọc) xuất ra nháp rồi soát: lời dặn chuẩn và tên đoạn đọc không làm mục “kho
@@ -26,7 +31,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawn, spawnSync } = require("child_process");
-const D = require("./de-chung.js"), S = require("./doc-script.js");
+const D = require("./de-chung.js"), S = require("./doc-script.js"), N = require("./nap-de.js");
 
 const ROOT = D.ROOT, MA = "lichsu12-tn-de8", MON = "tests/lichsu12-tn.js";
 const chay = (f, args) => { const r = spawnSync(process.execPath, [path.join(__dirname, f)].concat(args), { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20 }); return { ma: r.status, ra: (r.stdout || "") + (r.stderr || "") }; };
@@ -46,6 +51,12 @@ try {
   assert.equal(r.ma, 0, r.ra); assert.ok(/Liên hợp quốc/.test(r.ra), "xem-chu-de.js: bảng chủ đề có “Liên hợp quốc”");
   r = chay("xem-chu-de.js", ["12-lichsu.js", "Liên hợp quốc", "--giai"]);
   assert.equal(r.ma, 0, r.ra); assert.ok(/lichsu12-tn-de\d+#\d+/.test(r.ra) && /\n {4}x: /.test(r.ra), "xem-chu-de.js: câu của chủ đề kèm lời giải");
+  // nhóm chủ đề (Phiên K8): bảng của cả file có số câu từng nguồn của nhóm; tìm bằng tên nhóm thì in cả câu ở file lớp dưới
+  const nhomHoa = N.napNhom()["12-hoahoc.js"].find((g) => /Nitrogen/.test(g.t)), nguonHoa = nhomHoa.from[0];
+  r = chay("xem-chu-de.js", ["12-hoahoc.js"]);
+  assert.equal(r.ma, 0, r.ra); assert.ok(r.ra.includes(`\n   ${N.khoChuDe(D.kho(), N.napQuiz(), N.napNhom(), "12-hoahoc.js", nhomHoa.t).bank.questions.length}  ${nhomHoa.t}\n`) && r.ra.includes(`${nguonHoa[0]} “${nguonHoa[1]}” `), "xem-chu-de.js: nhóm chủ đề, số câu từng nguồn:\n" + r.ra);
+  r = chay("xem-chu-de.js", ["12-hoahoc.js", nhomHoa.t]);
+  assert.equal(r.ma, 0, r.ra); assert.ok(r.ra.includes(`=== ${nhomHoa.t} · `) && r.ra.includes(`=== ${nguonHoa[0]} · ${nguonHoa[1]} · `) && /hoahoc11-[a-z0-9-]+#\d+/.test(r.ra), "xem-chu-de.js: tìm bằng tên nhóm in cả câu của file lớp dưới:\n" + r.ra.slice(0, 2000));
   r = chay("tim.js", ["Tuần lễ vàng", "--kho", "12-lichsu.js", "--chi-kho"]);
   assert.equal(r.ma, 0, r.ra); assert.ok(r.ra.includes(MA + "#23"), "tim.js: thấy “Tuần lễ vàng” ở câu 23 Đề 8");
   // tên kho gõ sai: báo rõ, kèm tên gần đúng, thoát mã khác 0, không in “Kho: 0 chỗ” như đã tìm mà không thấy (Phiên 9aj, L69)
@@ -96,6 +107,27 @@ try {
   r = chay("ghep-de.js", [nhapSo, "--thu"]);
   assert.equal(r.ma, 0, r.ra);
   ["thêm đề vào data/banks/12-lichsu.js", "thêm dòng danh mục (n: 3)", "gắn vào banks của kì thi ck1-l12"].forEach((x) => assert.ok(r.ra.includes("lichsu12-ck1-hn2025: " + x), "ghep-de.js --thu với đề theo đề của Sở: " + x + "\n" + r.ra));
+
+  // đề chỉ góp câu cho “Ôn chủ đề” (topicOnly, Phiên K8): năm nháp chép ba câu trắc nghiệm của đề trên (đề bài thêm số thứ tự), chỉ xét lời báo về tên, mã, trường
+  const cauGop = require(goc).questions.filter((q) => q.type === "mc").slice(0, 3).map((q, i) => { const x = Object.assign({}, q, { q: `(Câu ôn thêm ${i + 1}) ${q.q}` }); delete x.pt; delete x.part; return x; });
+  const deGop = (doi) => Object.assign({ id: "lichsu12-tn-them", title: "Lịch sử 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Lịch sử", file: "12-lichsu.js", topicOnly: true, questions: cauGop }, doi);
+  const thuGop = [[{}], [{ id: "lichsu12-vao10-them" }, "không khớp tên"], [{ id: "lichsu12-gk1-them", title: "Lịch sử 12 · Giữa kì I · Câu ôn thêm", minutes: 45 }, "không có minutes"],
+    [{ id: "lichsu12-ck2-them", title: "Lịch sử 12 · Cuối năm · Câu ôn thêm", ki: ["ck2-l12"] }, "không gắn kì thi"],
+    [{ id: "lichsu12-gk2-them", title: "Lịch sử 12 · Giữa kì II · Câu ôn thêm", questions: cauGop.concat({ topic: cauGop[0].topic, type: "essay", q: "Viết đoạn văn ngắn.", rubric: [{ c: "Đủ ý", p: 1 }], x: "Gợi ý.", lv: 3 }) }, "không có câu tự luận"]];
+  viet(thuGop.map(([doi]) => deGop(doi)));
+  r = chay("soat-nhap.js", [nhapSo, "--khong-sach", "--het"]);
+  thuGop.forEach(([doi, cum]) => {
+    const ma = deGop(doi).id, phan = r.ra.split("\n=== ").find((x) => x.startsWith(ma + " ")) || "", bao = phan.split("\n").filter((l) => /\[cấu trúc\]/.test(l));
+    assert.ok(phan && (cum ? bao.length === 1 && bao[0].includes(cum) : !bao.length), `soat-nhap.js, đề topicOnly ${ma}: ${cum ? "cần báo “" + cum + "”" : "không báo gì về cấu trúc"}, đang có:\n${bao.join("\n") || "(không có)"}`);
+  });
+
+  // dò lộ giữa các chủ đề cùng nhóm (Phiên K8): câu nháp ở chủ đề t của nhóm, lời giải chép đáp án của một câu ở file lớp dưới góp cho nhóm: ghi ở Xem, không là Lỗi
+  const nhomSu = N.napNhom()["12-lichsu.js"].find((g) => g.from.some((y) => y[0] !== "12-lichsu.js")), nguonSu = nhomSu.from.find((y) => y[0] !== "12-lichsu.js");
+  const cauDuoi = D.cacCau().find((e) => e.b.file === nguonSu[0] && N.gopChuDe(e.q.topic) === N.gopChuDe(nguonSu[1]) && e.q.type === "mc" && e.q.o[0].split(/\s+/).length > 5 && !/\d/.test(e.q.o[0]));
+  viet([deGop({ questions: [Object.assign({}, cauGop[0], { topic: nhomSu.t, x: `Vì ${cauDuoi.q.o[0]}.` })] })]);
+  r = chay("soat-nhap.js", [nhapSo, "--khong-sach", "--het"]);
+  const xemSu = r.ra.split(/\nXem \(\d+\):\n/)[1] || "", dongSu = `[dò lộ] lichsu12-tn-them#1 → ${cauDuoi.ma} (đáp án`;
+  assert.ok(xemSu.split("\n").some((l) => l.includes(dongSu) && l.includes("cùng nhóm 12-lichsu.js “" + nhomSu.t + "”")), `soat-nhap.js: dò lộ cùng nhóm chủ đề, cần dòng “${dongSu} …” ở mục Xem:\n` + r.ra.slice(0, 3000));
 
   // cài lỗi
   const d = JSON.parse(JSON.stringify(require(goc))), qs = d.questions;
@@ -236,6 +268,16 @@ try {
   const thuTu = [cuoi, "thu12-tn-de1", "thu12-tn-de2"].concat(thuNghiem).map(vt);
   assert.ok(thuNghiem.length && thuTu.every((x, i) => x >= 0 && (!i || x > thuTu[i - 1])), "file câu hỏi mới: dòng danh mục phải đứng sau " + cuoi + ", trước đề thử nghiệm: " + thuTu.join(", "));
   assert.ok(!/\{ id: "/.test(ti.slice(vt(thuNghiem[thuNghiem.length - 1]) + 1)), "đề thử nghiệm phải là dòng cuối danh mục");
+  // đề chỉ góp câu (topicOnly, Phiên K8) ghép vào bản chép: dòng danh mục, danh mục chủ đề đếm thêm câu của đề; xuất lại ra đúng nháp
+  viet([deGop()]);
+  const chayBan = (args) => spawnSync(process.execPath, [path.join(ban, "tests/ghep-de.js")].concat(args), { cwd: ban, encoding: "utf8", maxBuffer: 64 << 20 }), docBan = () => { const c = require("vm").createContext({ window: {} }); require("vm").runInContext(fs.readFileSync(path.join(ban, "data/banks/index.js"), "utf8"), c); return c.window; };
+  const chuDeCua = (w, t) => (w.ONTAP_SEED_TOPICS["12-lichsu.js"].find((x) => x[0] === N.gopChuDe(t)) || [0, 0])[1], truoc = docBan(), gop = chayBan([nhapSo]), sau = docBan();
+  assert.equal(gop.status, 0, "ghep-de.js với đề topicOnly:\n" + (gop.stdout || "") + (gop.stderr || ""));
+  assert.equal(JSON.stringify(sau.ONTAP_SEED_BANKS.filter((b) => b.topicOnly)), JSON.stringify([{ id: "lichsu12-tn-them", title: deGop().title, grade: 12, subject: "Lịch sử", n: 3, file: "12-lichsu.js", topicOnly: true }]), "ghep-de.js với đề topicOnly: dòng danh mục");
+  [...new Set(cauGop.map((q) => q.topic))].forEach((t) => assert.equal(chuDeCua(sau, t), chuDeCua(truoc, t) + cauGop.filter((q) => q.topic === t).length, "danh mục chủ đề đếm thêm câu của đề topicOnly: " + t));
+  const lai = chayBan(["--xuat", "lichsu12-tn-them"]), nhapLai = path.join(tam, "lai.js");
+  assert.equal(lai.status, 0, lai.stderr); fs.writeFileSync(nhapLai, lai.stdout);
+  assert.deepEqual([require(nhapLai)].flat().map((d) => [d.id, d.topicOnly, "minutes" in d, d.questions.map((q) => q.q)]), [["lichsu12-tn-them", true, false, cauGop.map((q) => q.q)]], "ghep-de.js --xuat đề topicOnly");
 } finally {
   fs.rmSync(tam, { recursive: true, force: true });
 }

@@ -11,7 +11,8 @@
      câu riêng dùng (không có đoạn đọc app gộp từ các đề trong from).
    node tests/ghep-de.js --chu-de
      Chỉ ghi lại khối danh mục chủ đề window.ONTAP_SEED_TOPICS cuối data/banks/index.js (Phiên UX23a; đếm ở tests/nap-de.js, chuDe), in
-     "không đổi" khi khối đã đúng. Ghép đề xong công cụ cũng ghi lại khối này (sau khi nạp lại khớp nháp).
+     "không đổi" khi khối đã đúng. Ghép đề xong công cụ cũng ghi lại khối này (sau khi nạp lại khớp nháp). Sửa bảng nhóm chủ đề
+     (window.ONTAP_TOPIC_GROUPS, viết tay trong data/banks/index.js; Phiên K8) xong thì chạy lệnh này.
    Không sửa chữ của câu: nháp viết thế nào thì ghi vậy (mỗi câu một khối, như các đề đang có). Chú thích trước đề, trước dòng danh mục:
    chuThich, chuThichMuc của nháp (chỉ ghi khi thêm đề mới). Ghép xong chạy: node tests/kiem-tra-de.js, script kiểm tra của môn, e2e. */
 "use strict";
@@ -93,7 +94,7 @@ function tachDe(E) {
 // dòng danh mục: một dòng; đề ngẫu nhiên thêm dòng pool như các mục đang có
 function mucJs(m) {
   const dau = ["id", "title", "grade", "subject", "minutes", "n", "file"].filter((k) => m[k] != null).map((k) => k + ": " + js(m[k])).join(", ");
-  if (!m.pool) return "  { " + dau + (m.pts != null ? ", pts: " + js(m.pts) : "") + (m.auto != null ? ", auto: " + js(m.auto) : "") + " }"; // auto: Phiên 9u (L47)
+  if (!m.pool) return "  { " + dau + (m.pts != null ? ", pts: " + js(m.pts) : "") + (m.auto != null ? ", auto: " + js(m.auto) : "") + (m.topicOnly ? ", topicOnly: true" : "") + " }"; // auto: Phiên 9u (L47); topicOnly: Phiên K8
   const o = Object.entries(m.pool.matrix || {}).map(([k, v]) => JSON.stringify(k) + ": " + js(v)), dong = [];
   let cur = "      ";
   o.forEach((x, i) => { const s = x + (i < o.length - 1 ? "," : ""); if (cur.trim() && (cur + " " + s).length > 150) { dong.push(cur); cur = "      " + s; } else cur += (cur.trim() ? " " : "") + s; });
@@ -143,6 +144,7 @@ if (opt.xuat) {
     const d = { id: b.id, title: b.title, grade: b.grade, subject: b.subject, minutes: b.minutes, file: b.file };
     if (b.pool) d.pool = b.pool;
     if (b.pts != null) d.pts = b.pts;
+    if (b.topicOnly) { d.topicOnly = true; delete d.minutes; }
     const ki = lich.filter((e) => (e.banks || []).includes(b.id)).map((e) => e.id);
     const dong = Object.entries(d).map(([k, v]) => "  " + k + ": " + js(v)).concat(["  ki: " + js(ki)]);
     // đề ngẫu nhiên: app gộp đoạn đọc của các đề trong from vào đề này, nên chỉ xuất đoạn đọc câu riêng dùng (như phần ghép chỉ so đoạn riêng)
@@ -268,7 +270,7 @@ try {
     const tuFrom = new Set(b.pool ? kho.filter((x) => (b.pool.from || []).includes(x.id)).flatMap((x) => Object.keys(x.passages || {})) : []);
     const psg = Object.fromEntries(Object.entries(b.passages || {}).filter(([k]) => !tuFrom.has(k) || (d.de.passages && k in d.de.passages)));
     if (JSON.stringify(sap(psg)) !== JSON.stringify(sap(d.de.passages || {}))) sai.push(d.muc.id + ": đoạn đọc nạp lại khác nháp");
-    ["title", "grade", "subject", "minutes", "n", "file", "pts", "auto"].forEach((k) => { if (JSON.stringify(b[k]) !== JSON.stringify(d.muc[k])) sai.push(`${d.muc.id}: ${k} trong danh mục là ${JSON.stringify(b[k])}, nháp ${JSON.stringify(d.muc[k])}`); });
+    ["title", "grade", "subject", "minutes", "n", "file", "pts", "auto", "topicOnly"].forEach((k) => { if (JSON.stringify(b[k]) !== JSON.stringify(d.muc[k])) sai.push(`${d.muc.id}: ${k} trong danh mục là ${JSON.stringify(b[k])}, nháp ${JSON.stringify(d.muc[k])}`); });
     d.ki.forEach((k) => { const e = lich.find((x) => x.id === k); if (!e || !(e.banks || []).includes(d.muc.id)) sai.push(`${d.muc.id}: chưa gắn vào kì thi ${k}`); });
   });
 } catch (e) { sai.push("nạp lại lỗi: " + e.message); }

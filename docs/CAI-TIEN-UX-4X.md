@@ -35,7 +35,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X116, 
 | **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; đã làm ở PR #530, kiểm thử thiết kế 28/12/2026: đạt (mục 6) |
 | **UX32** · Kì đã qua có nhóm riêng ở tab Bài ôn | X113 | mọi cấp; nhất là Khoa, Duy, Linh | nhỏ | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #588, chờ kiểm thử thiết kế |
 | **UX31** · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc | X108–X112, X116 (kèm L79, L80) | An, Linh; Mẹ Hạnh, Mẹ Thu | vừa | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #589, chờ kiểm thử thiết kế |
-| **K8** · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp | X114 | Linh, Mẹ Thu | vừa | như UX32, trước 28/2/2027 |
+| **K8** · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp | X114 | Linh, Mẹ Thu | vừa | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #590, chờ kiểm thử thiết kế |
 | **UX33** · Nghỉ hè, lên lớp mới, lịch năm học sau | X115 | Mẹ Hạnh, mọi con; khách mua từ tháng 6/2027 | lớn; thêm một cột ở máy chủ | phiên ứng viên của đợt UAT 28/12/2026, chờ chủ app chọn; trước 14/5/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
@@ -1554,6 +1554,15 @@ Hạn: trước 28/2/2027; sau UX31, UX32. Sửa `js/`: chủ app Merge.
 4. `tests/nap-de.js` (`chuDe`), `tests/ghep-de.js`, `tests/kiem-tra-de.js`, `tests/xem-chu-de.js` đếm theo nhóm; `kiem-tra-de.js` báo lỗi khi nguồn không có, hai nhóm trùng tên, chủ đề nằm ở hai nhóm.
 
 **Xong khi:** mọi chủ đề “Lớp 10 · …”, “Lớp 11 · …” của tám môn trên có từ 10 câu, trừ chủ đề ghi rõ lí do trong Pull Request; Linh thấy dòng của chúng, ôn một chủ đề lấy câu từ file lớp 11, báo câu sai ghi đúng mã đề lớp 11; mất mạng thì mở được khi file đã tải; bước mới của `tests/e2e.js`, `kiem-tra-de.js` in DE OK, e2e, cloud-e2e in OK.
+
+**Khác đề xuất, chỗ bản chốt chưa nói** (PR #590; ảnh trước, sau: [hinh-k8/](hinh-k8/)):
+- Chủ đề của kì thi tốt nghiệp: 336 còn 295, dưới 10 câu 137 còn 16, không có dòng riêng 117 còn 5. Phần nhắc lại lớp 10, 11: 92 chủ đề, 4 chủ đề dưới 10 câu vì kho lớp 10, 11 không có phần đó (trồng trọt, chăn nuôi của Công nghệ 8 câu mỗi nhóm; “Ô-xtrây-li-a. Cộng hoà Nam Phi” của Địa lí, “Kĩ thuật lập trình” của Tin học 3 câu mỗi chủ đề).
+- Công nghệ: mỗi chương của sách chỉ có 1–6 câu, nên gộp thêm chương kề nhau để nhóm nào cũng từ 5 câu, có dòng riêng: 10 chương Lâm nghiệp, Thuỷ sản thành sáu nhóm, trồng trọt lớp 10 một nhóm, chăn nuôi lớp 11 một nhóm (tên hai cuốn sách).
+- Tin học: một chủ đề của kho lớp 10, một của kho lớp 11 gồm hai chương, mà một chủ đề chỉ vào một nhóm, nên hai chủ đề lớp 12 ứng với hai chương đó gộp làm một.
+- Lượt đầu lấy hết câu của đề lớp 12 rồi mới đến câu lớp dưới. Màn mở đề ghi “rút từ 45 câu trong các đề lớp 11 và 12”.
+- Lượt dở, lịch sử câu, địa chỉ đã lưu của chủ đề cũ cũng tính cho nhóm, không chỉ kết quả. Dòng bài đã làm ở tab Kết quả giữ tên cũ như lúc làm.
+- Bộ lọc đề `topicOnly` làm Hôm nay chậm thêm 0,2 giây (máy chậm 4 lần) vì `Store.bank()` chép cả danh mục mỗi lần gọi, có từ trước. Hai hàm đọc đề nay chỉ chép đề cần: Hôm nay 1 094 còn 292 ms, tab Bài ôn 450 còn 248 ms.
+- Thêm vào công cụ: `tests/soat-nhap.js` dò lộ đáp án giữa các chủ đề cùng nhóm (mục Xem); `tests/xem-chu-de.js` in các nhóm, chủ đề còn dưới 10 câu.
 
 #### Phiên UX33 · Nghỉ hè, lên lớp mới, lịch năm học sau (X115; phiên ứng viên, chủ app chọn)
 

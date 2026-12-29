@@ -6,8 +6,8 @@
    - chuỗi k từ và tra nhanh một tập chuỗi trong nhiều nguồn (lọc theo hai từ đầu);
    - sách ở ../OnUp-Book: danh sách cuốn, mục lục trong README (trang in → bài), trang của chữ OCR; chữ đã bỏ dấu của từng trang
      lưu đệm ở thư mục tạm của máy, nên lần chạy sau đọc lại trong vài giây;
-   - soát lời dặn (note) của đề: soatLoiDan; tên, mã của đề soạn theo đề kiểm tra chung của Sở: soatTenSo; đơn vị của câu trả lời bằng số:
-     soatDonVi; chữ tả màu tô của hình: soatToDam; dùng ở tests/kiem-tra-de.js và tests/soat-nhap.js.
+   - soát lời dặn (note) của đề: soatLoiDan; tên, mã của đề soạn theo đề kiểm tra chung của Sở: soatTenSo, của đề chỉ góp câu (topicOnly):
+     soatCauThem; đơn vị của câu trả lời bằng số: soatDonVi; chữ tả màu tô của hình: soatToDam; dùng ở tests/kiem-tra-de.js và tests/soat-nhap.js.
    Chỉ dùng node, không cần trình duyệt. */
 "use strict";
 const fs = require("fs");
@@ -328,8 +328,9 @@ const chayFile = (f, ctx) => require("vm").runInContext(fs.readFileSync(path.joi
 // danh sách khối (data/grades.js) và lịch mặc định (data/calendar-2026-2027.js)
 function docKhoi() { const ctx = require("vm").createContext({ window: {} }); chayFile("data/grades.js", ctx); return ctx.window.ONTAP_GRADES || []; }
 function docLich() { const ctx = require("vm").createContext({ window: {} }); chayFile("data/calendar-2026-2027.js", ctx); return ctx.window.ONTAP_SEED_EVENTS || []; }
-// tiền tố chung của các đề cùng kì: "lichsu12-tn-de8" → "lichsu12-tn", "toan4-ck1-ngau-nhien" → "toan4-ck1"
-const kiCua = (id) => String(id).replace(/-(de\d+|ngau-nhien)$/, "");
+// tiền tố chung của các đề cùng kì: "lichsu12-tn-de8" → "lichsu12-tn", "toan4-ck1-ngau-nhien" → "toan4-ck1", "van12-tn-them" (đề chỉ góp câu
+// cho "Ôn chủ đề", topicOnly: Phiên K8) → "van12-tn"
+const kiCua = (id) => String(id).replace(/-(de\d+|ngau-nhien|them)$/, "");
 // các script môn có bước so chuỗi 8 từ của kho mình với câu của mọi kho khác: [{ f: tên file, src, giu: [tiền tố mã đề của các kho script giữ] }]
 // (các bước so trùng khác của script: tests/doc-script.js); kho script giữ suy từ tên file: "lsdl-gdcd9-ck1.js" → "lsdl9-ck1", "gdcd9-ck1" (công cụ
 // tests/soat-nhap.js không có đuôi khối, kì nên không tính). Script chỉ so kho có câu thêm, hay so cả kho không có trong tên, thì khai hằng
@@ -347,7 +348,8 @@ function scriptSoKho() {
 
 /* ---------- đề nháp (tests/soat-nhap.js, tests/ghep-de.js; cách viết ở tests/README.md, mục 2) ----------
    File nháp ghi module.exports = một đề hoặc mảng đề:
-     { id, title, grade, subject, minutes, file, pts?, pool?, ki?: [mã kì thi], sau?: mã đề đứng trước,
+     { id, title, grade, subject, minutes, file, pts?, pool?, topicOnly?, ki?: [mã kì thi], sau?: mã đề đứng trước,
+       (topicOnly: true, Phiên K8: đề chỉ góp câu cho "Ôn chủ đề"; không ghi minutes, ki, note, xem soatCauThem)
        (đề tính điểm có cả câu chấm tự động và câu tự luận: dòng danh mục tự có auto, tính từ pt của câu; nháp không ghi auto)
        note | noteTu: mã đề có sẵn để chép lời dặn, passages?, questions,
        theoDang?: { <dạng câu>: { trường mặc định } }, chuThich?, chuThichMuc?, gop?, boQua?, daXem? }
@@ -370,6 +372,7 @@ function docNhap(file) {
     const muc = { id: d.id, title: d.title, grade: d.grade, subject: d.subject, minutes: d.minutes, n: d.pool ? tongMaTran(d.pool.matrix) : qs.length, file: d.file };
     if (d.pool) muc.pool = d.pool;
     if (d.pts != null) muc.pts = d.pts;
+    if (d.topicOnly) { muc.topicOnly = true; if (d.minutes == null) delete muc.minutes; } // đề chỉ góp câu (Phiên K8): dòng danh mục không có số phút
     // đề tính điểm có cả câu chấm tự động và câu tự luận (Phiên 9u, L47): auto = tổng pt của các câu không phải tự luận (phần app chấm)
     const auto = Math.round(qs.reduce((a, q) => a + (q && q.type !== "essay" && typeof q.pt === "number" ? q.pt : 0), 0) * 100) / 100;
     if (d.pts != null && auto > 0 && auto < d.pts) muc.auto = auto;
@@ -450,8 +453,26 @@ function soatTenSo(b) {
   return "";
 }
 
+/* ---------- đề chỉ góp câu cho "Ôn chủ đề" (Phiên K8, X114) ----------
+   Mục danh mục có topicOnly: true: câu của đề chỉ vào đề "Ôn chủ đề", đề không hiện ở danh sách đề, lịch thi, số đề. Dòng danh mục chỉ có
+   id, title, grade, subject, n, file, topicOnly (không minutes, pool, pts); tên "<môn> <khối> · <kì> · Câu ôn thêm" (hiện ở câu bị báo sai), mã
+   "<mã môn><khối>-<mã kì>-them" ("van12-tn-them"), mỗi môn, mỗi kì một mục. soatCauThem(b) → null khi b không phải mục như vậy (không có
+   topicOnly, tên và mã cũng không theo dạng này), "" khi đúng, còn lại là lời báo lỗi. */
+const KI_THEM = Object.assign({ "Thi thử vào 10": "vao10", "Thi thử tốt nghiệp": "tn" }, KI_SO);
+function soatCauThem(b) {
+  const ten = String(b.title || "").normalize("NFC");
+  if (!("topicOnly" in b) && !/· Câu ôn thêm$/u.test(ten) && !/-them$/.test(b.id || "")) return null;
+  if (b.topicOnly !== true) return `đề "${b.title}" (mã "…-them", tên "… · Câu ôn thêm") chỉ góp câu cho "Ôn chủ đề": cần topicOnly: true`;
+  const thua = ["minutes", "pool", "pts", "auto"].filter((k) => b[k] != null);
+  if (thua.length) return `đề topicOnly không có ${thua.join(", ")}`;
+  const ki = Object.keys(KI_THEM).find((k) => ten === `${b.subject} ${b.grade} · ${k} · Câu ôn thêm`);
+  if (!ki) return `tên "${b.title}" của đề topicOnly phải đúng dạng "${b.subject} ${b.grade} · <kì> · Câu ôn thêm" (kì: ${Object.keys(KI_THEM).join(", ")})`;
+  const mon = (/^\d+-([a-z]+)\.js$/.exec(b.file || "") || [])[1], ma = `${mon || "<mã môn>"}${b.grade}-${KI_THEM[ki]}-them`;
+  return b.id === ma ? "" : `mã đề "${b.id}" không khớp tên "${b.title}": cần "${ma}"`;
+}
+
 module.exports = {
-  ROOT, BOOK, DEM, soatLoiDan, soatDonVi, soatToDam, soatTenSo, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
+  ROOT, BOOK, DEM, soatLoiDan, soatDonVi, soatToDam, soatTenSo, soatCauThem, boDau, gopNguyenAm, ghiNho, cayTen, quaCay, gopTen, tuTuBoDau, tuChuan, tuViTri, chuoiTu, timChuoi, timCum,
   truongCau, chuCau, dapAn, doanCua, kho, cacCau, inCau, chonDe, fileCauHoi, tenGan, baoKho, baoCuon,
   coSach, cacCuon, trangCua, trangBoDau, mucLuc, baiCua, docMang, docMangSau, docGop, docKhoi, docLich, kiCua, scriptSoKho, tongMaTran, docNhap,
 };

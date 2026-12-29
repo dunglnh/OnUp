@@ -4654,7 +4654,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     r.keep.scopeSaved = before.scope === `${after.scope}|INPUT|${after.scope}|` && after.scope.length > 10; // ô Phạm vi kiến thức không có chữ ghi nhầm vào, Lưu giữ nguyên
     // X12: tab Ngân hàng đề
     await p.goto(BASE + "/#/admin/banks"); await p.waitForSelector("#seedBanks");
-    r.list = await p.evaluate(() => { const seed = window.ONTAP_SEED_BANKS, act = window.ONTAP_GRADES.filter((g) => g.active).map((g) => g.grade), mine = document.querySelector("#myBanks");
+    r.list = await p.evaluate(() => { const seed = window.ONTAP_SEED_BANKS.filter((b) => !b.topicOnly), act = window.ONTAP_GRADES.filter((g) => g.active).map((g) => g.grade), mine = document.querySelector("#myBanks");
       return { first: !!(mine.compareDocumentPosition(document.querySelector("#seedBanks")) & Node.DOCUMENT_POSITION_FOLLOWING), mine: mine.textContent.replace(/\s+/g, " ").trim(),
         tabs: [...document.querySelectorAll("#seedBanks .tabs button")].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")).join(),
         wantTabs: act.map((g, i) => `Lớp ${g} · ${seed.filter((b) => b.grade === g).length} đề` + (i ? "" : "*")).join(),
@@ -10139,7 +10139,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     const chuaQua = (id) => { const e = id && Store.event(id); return !!e && !(e.start && new Date((e.end || e.start) + "T23:59:59").getTime() < homNay); };
     const nhom = [...document.querySelectorAll("#allPractice > details.grp")].map((d) => ({ id: d.dataset.grp || "", co: [...d.querySelectorAll("a[href]")].map((a) => decodeURIComponent(a.getAttribute("href").split("?")[0])) }));
     const want = new Map(), thu = new Map(); // địa chỉ → mã nhóm phải ở khi không có ở kì chưa qua nào; địa chỉ → thứ tự trong môn
-    if (document.querySelector('#pMode [aria-pressed="true"]').dataset.cach === "thi") window.ONTAP_SEED_BANKS.filter((b) => b.grade === g).forEach((b) => want.set("#/quiz/" + b.id, (EV.find((e) => e.banks.includes(b.id)) || { id: "" }).id));
+    if (document.querySelector('#pMode [aria-pressed="true"]').dataset.cach === "thi") window.ONTAP_SEED_BANKS.filter((b) => b.grade === g && !b.topicOnly).forEach((b) => want.set("#/quiz/" + b.id, (EV.find((e) => e.banks.includes(b.id)) || { id: "" }).id));
     else {
       window.ONTAP_MODULES.filter((m) => m.grade === g).forEach((m) => want.set("#/play/" + m.id, /^ioe/.test(m.id) ? "ioe" : "hk1"));
       Object.entries(window.ONTAP_SEED_TOPICS).filter(([f]) => f.startsWith(g + "-")).forEach(([f, l]) => l.forEach(([x, n, k], i) => { if (n < 5) return;
@@ -10535,6 +10535,181 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   const ux31OK = !ux31.problems.length && ux31.done.length === RUNS31.length * 2 && ux31.n > 250 && UX31_SHOTS.every((n) => ux31.shots.includes(n + "-light") && ux31.shots.includes(n + "-dark"));
   console.log("UX31:", ux31.done.join(", "), ux31.n, "chỗ so,", "problems:", ux31.problems);
 
+  step("merged topics for the graduation exam (K8)");
+  /* Phiên K8 (docs/CAI-TIEN-UX-4X.md, mục “Phiên K8”; X114): 360 × 740, bản lưu trên máy, lịch mặc định, 20/5/2027 (kì gần nhất: thi tốt nghiệp THPT). Hồ sơ
+     tạo trong bước là con của Mẹ Bin. Nhóm, số câu tính từ data/banks/index.js bằng tests/nap-de.js, nên thêm câu, sửa bảng nhóm không phải sửa bước.
+     Mong đợi:
+     - linh8, sáng và tối, Linh (lớp 12). Mở tab Bài ôn chỉ tải danh mục index.js. Nhóm của kì thi có đủ dòng chủ đề của tám môn có nhóm, đúng số câu (“Lớp 11 ·
+       Nitrogen – Sulfur, 10 câu”), không còn dòng của chủ đề đã vào nhóm. Chạm dòng đó: tải đúng hai file 12-hoahoc.js, 11-hoahoc.js, vào câu 1; lượt 10 câu có
+       đủ câu của đề lớp 12, còn lại là câu của đề lớp 11, nhãn trên câu là tên nhóm; báo sai một câu lớp 11 thì ghi mã đề lớp 11. Kết quả 8/10 lưu một tên
+       (refId, label, wrongTopics); “10 câu khác của chủ đề này” có hai câu vừa sai, không có câu vừa làm đúng. Về tab Bài ôn: “Đã ôn · đúng 8/10”, ✓. Tab Kết
+       quả: “Hóa học · 2 câu sai”, “… lấy từ các đề lớp 11 và 12, …”; màn mở đề ghi số câu của cả nhóm.
+     - cu8, sáng, dữ liệu có từ trước khi gộp: lượt “Ôn chủ đề” của một chủ đề cũ là đã ôn nhóm, lượt dừng giữa chừng cũng vậy; hai chủ đề cũ của một nhóm sai
+       ở đề thi thử cộng thành “2 câu sai” của nhóm (tab Kết quả, tin nhắn tuần của Mẹ Bin); địa chỉ của chủ đề cũ mở đề của nhóm; lượt dở của chủ đề cũ là
+       lượt dở của nhóm (Hôm nay “… 1/6 câu”, làm tiếp đúng câu 2); câu đã làm ở chủ đề cũ đứng sau câu chưa làm.
+     - thi8, sáng: màn kết quả đề thi thử Công nghệ ghi “Theo chủ đề” bằng tên nhóm, nút “Ôn N câu: …” tới đề của nhóm; kết quả lưu chữ topic của câu.
+     - them8, sáng, danh mục có thêm một đề chỉ góp câu (topicOnly): câu của đề có trong đề “Ôn chủ đề” (chủ đề mới 7 câu có dòng riêng, nhóm có sẵn thêm 3
+       câu), báo sai thì ghi mã đề đó; đề không có ở bên “Làm đề như thi”, chi tiết kì thi, Ngân hàng đề, Sửa kì thi, số đề; địa chỉ của nó “Không tìm thấy đề”.
+     - khoa8, sáng, Khoa (lớp 11): đề “Ôn chủ đề” của một chủ đề góp câu cho nhóm lớp 12 vẫn chỉ tải 11-hoahoc.js, “… trong các đề lớp 11”.
+     - Mất mạng (matMang8): chủ đề đã mở (hai file đã tải) mở lại được, làm được; nhóm mới tải file lớp 12 thì “Chưa tải được đề này”.
+     Audit sạch ở mọi màn. Ảnh: tests/screenshots/k8/ (bản ghép <tên>.jpg). */
+  const OUTK8 = OUT + "k8/"; fs.mkdirSync(OUTK8, { recursive: true });
+  const k8 = { problems: [], shots: [], done: [], n: 0 }, run8 = kit(k8, OUTK8, "K8"), K8_SHOTS = ["bai-on", "mo-de", "cau-lop-11", "ket-qua", "hay-sai"];
+  const N8 = require("./nap-de.js"), kho8 = napDe(), nhom8 = N8.napNhom(), KI8 = "tn-thpt-2027", T8 = "Lớp 11 · Nitrogen – Sulfur", HOA8 = kho8.find((b) => b.file === "12-hoahoc.js").subject;
+  const nhomCua8 = (f, t) => N8.khoChuDe(kho8, Quiz68, nhom8, f, t), khoi8 = (q) => (kho8.find((b) => b.id === q.src) || {}).grade, key8 = (q) => Quiz68.key(q); // kho câu của một chủ đề như app; khối của đề gốc; mã câu
+  const CU8 = Object.entries(nhom8).flatMap(([f, l]) => l.flatMap((g) => g.from.filter((y) => y[0] === f).map((y) => ({ f, t: y[1], moi: g.t })))); // chủ đề của chính file đã vào một nhóm
+  const dc8 = (f, t) => `#/chu-de/${parseInt(f, 10)}/${f.replace(/^\d+-|\.js$/g, "")}/${t}`, ma8 = (f, t) => `chu-de:${parseInt(f, 10)}:${f.replace(/^\d+-|\.js$/g, "")}:${t}`.slice(0, 80), url8 = (h) => h.split("/").map((x, i) => (i > 3 ? encodeURIComponent(x) : x)).join("/");
+  // file câu hỏi trang đã xin tải (data/banks/…), theo thứ tự, mỗi file một lần
+  const tai8 = (p) => { const s = new Set(); p.on("request", (r) => { const m = /\/data\/banks\/([^/?#]+)/.exec(r.url()); if (m) s.add(m[1]); }); return () => [...s].sort(); };
+  // nhóm của kì thi ở bên chủ đề: dòng đầu nhóm; từng môn: dòng nhỏ, các dòng [chủ đề, dòng nhỏ, địa chỉ, có ✓]
+  const bang8 = (p) => p.evaluate((ki) => { const f = (x) => (x ? x.textContent.replace(/\u2060/g, "").replace(/\s+/g, " ").trim() : ""), g = document.querySelector(`#allPractice [data-grp="${ki}"]`);
+    return { mo: g.open, dau: f(g.querySelector("summary .small")), it: [...document.querySelectorAll("#allPractice .t-few")].map(f).join(" "), mon: Object.fromEntries([...g.querySelectorAll("details.tsub:not(.more)")].map((d) => [f(d.querySelector("summary b")),
+      { dong: f(d.querySelector("summary .small")), hang: [...d.querySelectorAll("a.trow")].map((a) => [f(a.querySelector(".grow b")), f(a.querySelector(".grow .small")), decodeURIComponent(a.getAttribute("href").split("?")[0]), !!a.querySelector(".done-ic")]) }])) }; }, KI8);
+  // chạm một dòng chủ đề ở nhóm của kì thi (mở môn trước), tới câu 1
+  const cham8 = async (t, mon, chuDe) => {
+    const { p } = t; await t.open("#/practice?cach=chu-de", "#allPractice");
+    await p.evaluate(([ki, mon, chuDe]) => { const f = (x) => x.textContent.replace(/\u2060/g, "").replace(/\s+/g, " ").trim(), d = [...document.querySelectorAll(`#allPractice [data-grp="${ki}"] details.tsub`)].find((x) => f(x.querySelector("summary b")) === mon);
+      if (!d.open) d.querySelector("summary").setAttribute("data-mon", ""); [...d.querySelectorAll("a.trow")].find((a) => f(a.querySelector(".grow b")) === chuDe).setAttribute("data-cham", ""); }, [KI8, mon, chuDe]);
+    if (await t.has("[data-mon]")) await p.click("[data-mon]");
+    await p.click("[data-cham]"); await p.waitForSelector(".qcard");
+  };
+  // làm hết lượt đang mở, sai ở các câu số thứ tự trong sai; sau(q, n) gọi khi câu n vừa Kiểm tra. Trả về các câu đã gặp
+  const lam8 = async (t, qs, sai, sau) => {
+    const { p } = t, gap = [];
+    for (let n = 1; n <= 30 && !(await t.has(".score")); n++) {
+      const q = await currentOn(p, qs); if (!q) { t.ok(`câu ${n} không có trong kho của chủ đề`, false, await t.txt(".qcard .qtext")); break; }
+      gap.push(q); t.ok(`trả lời câu ${n}`, await answerOn(p, q, !sai.includes(n)), q.q); if (sau) await sau(q, n); await p.click("#qzGo");
+    }
+    await endRecap(p); await p.waitForSelector(".score"); return gap;
+  };
+  const bao8 = async (p, r) => { await p.click(".rp-link"); await p.waitForSelector(".report-box"); await p.click(`.rsn .opt[data-r="${r}"]`); await p.click(".report-box [type=submit]"); await p.waitForSelector(".rp-done"); };
+
+  const linh8 = async (t) => {
+    const { p } = t, tai = tai8(p), kid = await t.kids([["Linh", 12]], () => []), B = nhomCua8("12-hoahoc.js", T8).bank.questions, rieng = B.filter((q) => khoi8(q) === 12);
+    await t.enter(kid.Linh, "#/home", "#today"); await t.open("#/practice?cach=chu-de", "#allPractice"); t.is("mở app, tab Bài ôn chỉ tải danh mục", tai(), ["index.js"]);
+    const T = await p.evaluate(() => window.ONTAP_SEED_TOPICS), x = await bang8(p), cua = (f) => T[f].filter(([, n, ki]) => n >= 5 && ki.split(" ").includes("tn"));
+    t.ok("nhóm của kì thi mở sẵn", x.mo, x.dau); t.is("số chủ đề của kì thi", x.dau.split(" · ").pop(), `${Object.keys(T).filter((f) => f.startsWith("12-")).reduce((a, f) => a + cua(f).length, 0)} chủ đề`);
+    for (const f of Object.keys(nhom8)) {
+      const mon = kho8.find((b) => b.file === f).subject, m = x.mon[mon] || { hang: [] };
+      t.is(`${mon}, các dòng chủ đề`, m.hang.map((y) => y.slice(0, 3)), cua(f).map(([t0, n]) => [t0, `${Math.min(10, n)} câu`, dc8(f, t0)]));
+      nhom8[f].forEach((g) => { const n = nhomCua8(f, g.t).bank.questions.length; k8.n++; if (n >= 5) t.ok(`${mon}, dòng của nhóm “${g.t}”`, m.hang.some((y) => y[0] === g.t && y[1] === `${Math.min(10, n)} câu`), n); });
+    }
+    const con = new Set(Object.values(x.mon).flatMap((m) => m.hang.map((y) => y[2]))); t.is("chủ đề đã vào nhóm còn dòng riêng", CU8.filter((y) => con.has(dc8(y.f, y.t))).map((y) => y.t), []);
+    const it = Object.keys(nhom8).flatMap((f) => T[f].filter(([, n, ki]) => n < 5 && ki.split(" ").includes("tn")).map(([z]) => z)); t.ok("dòng chủ đề ít câu ghi tên nhóm", it.length === 0 || it.some((z) => x.it.includes(z)), [it, x.it]);
+    await p.evaluate((ki) => document.querySelectorAll(`#allPractice [data-grp="${ki}"] details`).forEach((d) => (d.open = true)), KI8); await t.check("tab Bài ôn, mở mọi môn của kì thi");
+    // ảnh gọn: Hoá học, Công nghệ
+    await p.evaluate(([ki, mon]) => { [...document.querySelectorAll(`#allPractice [data-grp="${ki}"] details.tsub`)].forEach((d) => { if (!mon.includes(d.querySelector("summary b").textContent)) d.remove(); }); document.querySelector(".top").style.position = "static"; }, [KI8, [HOA8, "Công nghệ"]]); await t.snap("bai-on", `#allPractice [data-grp="${KI8}"]`);
+    // ôn một chủ đề: hai file, câu lớp 12 đủ, báo sai câu lớp 11 đầu tiên
+    await cham8(t, HOA8, T8); t.is("file câu hỏi của chủ đề", tai(), ["11-hoahoc.js", "12-hoahoc.js", "index.js"]); let bao = null;
+    const l1 = await lam8(t, B, [3, 7], async (q, n) => { if (n === 1) t.ok("nhãn trên câu ghi tên nhóm", (await t.txt(".qcard")).includes(T8), await t.txt(".qcard"));
+      if (bao || khoi8(q) !== 11) return; bao = q; await t.snap("cau-lop-11"); await bao8(p, "typo"); await t.check("báo sai câu lớp 11"); });
+    t.is("lượt 1", [l1.length, new Set(l1.map(key8)).size, l1.filter((q) => khoi8(q) === 12).length, l1.some((q) => khoi8(q) === 11)], [10, 10, Math.min(rieng.length, 10), rieng.length < 10]);
+    t.is("câu bị báo", await p.evaluate(() => Store.reports().slice(0, 1).map((r) => [r.bankId, r.qKey, Store.bank(r.bankId).grade])), bao ? [[bao.src, key8(bao), 11]] : "không có câu lớp 11");
+    const ten = `${HOA8} 12 · Ôn chủ đề · ${T8}`; t.is("kết quả đã lưu", await p.evaluate((id) => Store.resultsFor(id).map((r) => [r.refId, r.label, r.subject, r.mode, r.r, r.t, r.wrongTopics]), kid.Linh), [[ma8("12-hoahoc.js", T8), ten, HOA8, "practice", 8, 10, [T8, T8]]]);
+    const HOA = x.mon[HOA8].hang, ke = HOA[HOA.findIndex((y) => y[0] === T8) + 1] || HOA[0];
+    t.is("màn kết quả", [await t.txt("#qzScore .label"), await t.txt(".score"), await t.txt("#qzAgain"), await t.txt("#qzNext"), decodeURIComponent(await p.$eval("#qzNext", (a) => a.getAttribute("href")))], [`${ten} · Ôn luyện`, "8/10", "10 câu khác của chủ đề này", `Ôn tiếp: ${ke[0]}`, ke[2] + "?cach=on-luyen"]);
+    await t.check("màn kết quả"); await t.snap("ket-qua");
+    // lượt khác: hai câu vừa sai có lại, tám câu vừa đúng thì không (kho còn đủ câu chưa làm)
+    await p.click("#qzAgain"); await p.waitForSelector(".qcard"); const l2 = []; for (let i = 0; i < 12 && !(await t.has("#qzRecap")); i++) { const q = await currentOn(p, B); if (!q) break; l2.push(key8(q)); await p.click("#qzSkip"); }
+    const dung = l1.filter((_, i) => i !== 2 && i !== 6).map(key8), hong = [l1[2], l1[6]].map(key8); t.is("lượt 2: [số câu, có lại câu sai, có lại câu đúng]", [l2.length, hong.filter((k) => l2.includes(k)).length, dung.filter((k) => l2.includes(k)).length], [10, 2, 0]); await p.click("#qzEnd"); await p.click("#qzYes");
+    await t.open("#/practice?cach=chu-de", "#allPractice"); const y = (await bang8(p)).mon[HOA8]; t.is("tab Bài ôn sau khi ôn", [y.dong, y.hang.filter((z) => z[3])], [`Đã ôn 1/${HOA.length} chủ đề`, [[T8, "Đã ôn · đúng 8/10", dc8("12-hoahoc.js", T8), true]]]);
+    await t.open("#/results", "#weakTopics"); t.is("Chủ đề hay sai", [await t.txt("#weakTopics .topic-row b"), await t.txt("#weakTopics .topic-row .muted"), decodeURIComponent(await p.$eval("#weakTopics .topic-row a", (a) => a.getAttribute("href"))), await t.txt("#weakMore")],
+      [T8, HOA8 + " · 2 câu sai", dc8("12-hoahoc.js", T8), "Mỗi lần tối đa 10 câu của chủ đề đó, lấy từ các đề lớp 11 và 12, câu bạn hay sai đứng trước."]); await t.check("tab Kết quả"); await t.snap("hay-sai", "#weakTopics");
+    await p.click("#weakTopics .topic-row a"); await p.waitForSelector("#qPractice"); t.is("màn mở đề", [await t.txt(".hero h1"), await t.txt(".hero p")], [ten, `10 câu của chủ đề này, rút từ ${B.length} câu trong các đề lớp 11 và 12, câu bạn chưa làm hoặc hay sai đứng trước.`]); await t.check("màn mở đề"); await t.snap("mo-de");
+  };
+
+  // hai nhóm của 12-congnghe.js gộp từ chủ đề của chính file, và chủ đề cũ của chúng
+  const FC = "12-congnghe.js", CN = nhom8[FC].filter((g) => g.from.filter((y) => y[0] === FC).length > 1).map((g) => ({ t: g.t, cu: g.from.filter((y) => y[0] === FC).map((y) => y[1]), n: nhomCua8(FC, g.t).bank.questions.length }));
+  const cu8 = async (t) => {
+    const { p } = t, [G1, G2, G3] = CN, ngay = (d, h) => `2027-05-${d}T${h}:00:00`;
+    t.ok("ba nhóm Công nghệ để thử", G3 && [G1, G2, G3].every((g) => g.n >= 5 && g.cu.length > 1), CN.map((g) => [g.t, g.n])); const kid = await t.kids([["Linh", 12]], () => []);
+    const kq = (refId, r, n, at, o) => Object.assign({ userId: kid.Linh, refId, subject: "Công nghệ", label: refId, r, t: n, at }, o);
+    await t.put([kq(ma8(FC, G1.cu[1]), 1, 1, ngay(10, 19)), kq(ma8(FC, G2.cu[0]), 1, 2, ngay(18, 19), { mode: "part" }), kq("congnghe12-tn-de4", 6, 10, ngay(19, 19), { mode: "exam", s: 2400, wrongTopics: [G3.cu[0], G3.cu[1], G1.cu[0]] })]);
+    await t.enter(kid.Linh, "#/practice?cach=chu-de", "#allPractice"); const dong = (await bang8(p)).mon["Công nghệ"], cua = (g) => (dong.hang.find((y) => y[0] === g.t) || []).slice(1);
+    t.is("lượt cũ tính cho nhóm", [cua(G1), cua(G2), cua(G3), dong.dong], [["Đã ôn · đúng 1/1", dc8(FC, G1.t), true], [`${Math.min(10, G2.n)} câu · lần trước dừng ở câu 2`, dc8(FC, G2.t), false], [`${Math.min(10, G3.n)} câu`, dc8(FC, G3.t), false], `Đã ôn 1/${dong.hang.length} chủ đề`]); await t.check("tab Bài ôn, lượt cũ");
+    await t.open("#/results", "#weakTopics"); t.is("hai chủ đề cũ sai cộng vào nhóm", await p.$$eval("#weakTopics .topic-row", (l) => l.map((x) => [...x.querySelectorAll("b, .muted, a")].map((e) => e.textContent.replace(/\s+/g, " ").trim()))), [[G3.t, "Công nghệ · 2 câu sai", `Ôn ${Math.min(10, G3.n)} câu`]]);
+    t.is("link của chủ đề hay sai", decodeURIComponent(await p.$eval("#weakTopics a", (a) => a.getAttribute("href"))), dc8(FC, G3.t)); await t.check("tab Kết quả, chủ đề cũ");
+    // địa chỉ của chủ đề cũ
+    await t.open(url8(dc8(FC, G3.cu[0])), "#qPractice"); t.is("địa chỉ của chủ đề cũ", [await t.txt(".hero h1"), await t.txt(".hero p")], [`Công nghệ 12 · Ôn chủ đề · ${G3.t}`, (G3.n > 10 ? `10 câu của chủ đề này, rút từ ${G3.n} câu trong các đề lớp 12, câu bạn chưa làm hoặc hay sai đứng trước.` : `Cả ${G3.n} câu của chủ đề này trong các đề lớp 12.`)]); await t.check("màn mở đề, cả nhóm ở một file");
+    // lượt dở ghi theo mã của chủ đề cũ
+    const B3 = nhomCua8(FC, G3.t).bank.questions; await p.click("#qPractice"); await p.waitForSelector(".qcard"); await answerOn(p, await currentOn(p, B3), true); await p.click("#qzGo"); await p.waitForFunction(() => /Câu 2\//.test(document.querySelector("#qzProg").textContent)); const cau2 = key8(await currentOn(p, B3));
+    await p.click("#qzExit"); await p.click("#qzLater"); await p.waitForSelector("#today"); const luu = () => p.evaluate((id) => Object.keys((JSON.parse(localStorage.getItem("ontap_resume_v1") || "{}")[id] || {})), kid.Linh);
+    t.is("lượt dở của nhóm", await luu(), [ma8(FC, G3.t)]); await p.evaluate(([id, a, b]) => { const o = JSON.parse(localStorage.getItem("ontap_resume_v1")); o[id][b] = o[id][a]; delete o[id][a]; localStorage.setItem("ontap_resume_v1", JSON.stringify(o)); }, [kid.Linh, ma8(FC, G3.t), ma8(FC, G3.cu[1])]);
+    await t.open("#/home", "#todayResume"); t.is("Hôm nay, lượt dở của chủ đề cũ", [await t.txt("#today h1"), await t.txt("#today h1 + p"), await luu()], [`Công nghệ · ${G3.t}`, `Bạn đang làm dở: 1/${Math.min(10, G3.n)} câu.`, [ma8(FC, G3.t)]]); await t.check("Hôm nay, lượt dở của chủ đề cũ");
+    await p.click("#todayResume"); await p.waitForSelector(".qcard"); t.is("làm tiếp đúng câu đang mở", [key8(await currentOn(p, B3)), /^Câu 2\//.test(await t.txt("#qzProg"))], [cau2, true]); await p.click("#qzExit"); await p.click("#qzLater"); await p.waitForSelector("#today");
+    // tin nhắn tuần của Mẹ Bin, “Bài ôn của Linh”
+    await t.enter(ids["Mẹ Bin"], `#/child/${kid.Linh}`, "#rpTips"); t.ok("tin nhắn tuần", (await p.$eval("#rpMsgText", (e) => e.textContent)).split("\n").includes(`• Chủ đề hay sai: ${G3.t}.`), await t.txt("#rpMsgText")); const bc = await t.txt("#view"); t.is("báo cáo tuần còn tên cũ", G3.cu.filter((x) => bc.includes(x)), []); await t.check("báo cáo tuần");
+    await t.open(`#/child/${kid.Linh}/practice?cach=chu-de`, "#allPractice"); t.is("“Bài ôn của Linh”", (await bang8(p)).mon["Công nghệ"].hang.map((y) => y.slice(0, 3)), dong.hang.map((y) => y.slice(0, 3))); await t.check("“Bài ôn của Linh”");
+    // câu đã làm ở chủ đề cũ đứng sau: nhóm có trên 20 câu, chủ đề cũ của chính file; ghi lịch sử mọi câu trừ mười câu cuối
+    const D = Object.entries(nhom8).flatMap(([f, l]) => l.filter((g) => g.from.some((y) => y[0] === f)).map((g) => ({ f, t: g.t, cu: g.from.find((y) => y[0] === f)[1], q: nhomCua8(f, g.t).bank.questions }))).find((g) => g.q.length > 20 && !g.q.some((q) => q.p));
+    if (D) {
+      const moi = D.q.slice(-10).map(key8).sort(); await p.evaluate(([k, v]) => localStorage.setItem("ontap_pool_v1", JSON.stringify({ [k]: v })), [`${kid.Linh}|${ma8(D.f, D.cu)}`, Object.fromEntries(D.q.slice(0, -10).map((q) => [key8(q), [1, 0]]))]);
+      await t.enter(kid.Linh, url8(dc8(D.f, D.t)) + "?cach=on-luyen", ".qcard"); const gap = []; for (let i = 0; i < 12 && !(await t.has("#qzRecap")); i++) { const q = await currentOn(p, D.q); if (!q) break; gap.push(key8(q)); await p.click("#qzSkip"); }
+      t.is(`câu đã làm ở chủ đề cũ (${D.t}, ${D.q.length} câu)`, gap.sort(), moi);
+    } else t.ok("có nhóm để thử lịch sử câu", false, "không nhóm nào");
+  };
+
+  const thi8 = async (t) => {
+    const { p } = t, id = "congnghe12-tn-de4", de = kho8.find((b) => b.id === id), ten = (q) => { const g = Quiz68.topicGroup(nhom8, FC, q.topic); return g ? g.t : flat29(q.topic); }, kid = await t.kids([["Linh", 12]], () => []);
+    await t.enter(kid.Linh, "#/quiz/" + id, "#qExam"); await p.click("#qExam"); await p.waitForSelector(".qcard"); await answerOn(p, de.questions[0], true, false); await p.click("#qzSubmit"); await p.click("#qzYes"); await p.waitForSelector("#qzTopics");
+    const dem = new Map(); de.questions.forEach((q, i) => { const o = dem.get(ten(q)) || [0, 0]; dem.set(ten(q), [o[0] + (i ? 0 : 1), o[1] + 1]); }); const thieu = [...dem].filter(([, [r, n]]) => r < n), sai = [...thieu].sort((a, b) => b[1][1] - b[1][0] - (a[1][1] - a[1][0])).slice(0, 3);
+    t.ok("đề có chủ đề đã vào nhóm", de.questions.some((q) => ten(q) !== flat29(q.topic)), id);
+    t.is("Theo chủ đề", await p.$$eval("#qzTopics > .ubreak > span", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ").trim())), thieu.flatMap(([k, [r, n]]) => [k, `${r}/${n}`]));
+    t.is("nút Ôn N câu", await p.$$eval("#qzTopics .qz-go a", (l) => l.map((a) => [a.textContent.replace(/\s+/g, " ").trim(), decodeURIComponent(a.getAttribute("href"))])), sai.map(([k]) => [`Ôn ${Math.min(10, nhomCua8(FC, k).bank.questions.length)} câu: ${k}`, dc8(FC, k)])); await t.check("màn kết quả đề thi thử");
+    t.is("wrongTopics lưu chữ topic của câu", await p.evaluate((id) => Store.resultsFor(id)[0].wrongTopics, kid.Linh), de.questions.slice(1).map((q) => q.topic));
+    await t.open("#/results", "#weakTopics"); const w = await p.$$eval("#weakTopics .topic-row", (l) => l.map((x) => [x.querySelector("b").textContent, x.querySelector(".muted").textContent].map((s) => s.replace(/\s+/g, " ").trim()))), nhieu = [...thieu].map(([k, [r, n]]) => [k, n - r]).filter(([, n]) => n >= 2);
+    t.is("Chủ đề hay sai", [w.length, w.filter(([k, s]) => !nhieu.some(([x, n]) => x === k && s === `Công nghệ · ${n} câu sai`))], [Math.min(3, nhieu.length), []]);
+  };
+
+  // đề chỉ góp câu (topicOnly): thêm vào danh mục, file câu hỏi, danh mục chủ đề đếm lại (như khi tests/ghep-de.js ghép)
+  const CT8 = "Chủ đề thử của bước K8", NT8 = nhom8["12-tin.js"][0].t, cauThem8 = (topic, i) => ({ topic, type: "num", q: `Bước K8: tính ${i} × 11 + ${topic.length}.`, ans: 11 * i + topic.length, x: `${i} × 11 + ${topic.length} = ${11 * i + topic.length}.`, lv: 1 });
+  const QT8 = [1, 2, 3, 4, 5, 6, 7].map((i) => cauThem8(CT8, i)).concat([1, 2, 3].map((i) => cauThem8(NT8, i))), DT8 = { id: "tin12-tn-them", title: "Tin học 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Tin học", n: QT8.length, file: "12-tin.js", topicOnly: true };
+  const them8 = async (t) => {
+    const { p } = t, kho = napDe([{ muc: DT8, de: { questions: QT8 } }]).filter((b) => /^1[0-2]-tin\.js$/.test(b.file)), muc = N8.chuDe(kho, Quiz68, nhom8)["12-tin.js"], soCau = (x) => (muc.find((y) => y[0] === x) || [])[1];
+    const TEP = { "index.js": `\n(function (l, m) { var i = l.findIndex(function (b) { return b.id === m.id; }); if (i < 0) l.push(m); else l[i] = m; })(window.ONTAP_SEED_BANKS, ${JSON.stringify(DT8)});\nObject.assign(window.ONTAP_SEED_TOPICS, ${JSON.stringify({ "12-tin.js": muc })});\n`, "12-tin.js": `\nwindow.ONTAP_SEED_QUESTIONS[${JSON.stringify(DT8.id)}] = ${JSON.stringify({ questions: QT8 })};\n` };
+    await p.context().route((u) => /\/data\/banks\/(index|12-tin)\.js$/.test(u.pathname), (r) => { const f = new URL(r.request().url()).pathname.split("/").pop(); return r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(ROOT + "data/banks/" + f, "utf8") + TEP[f] }); });
+    const kid = await t.kids([["Linh", 12]], () => []), an = async (ten) => { k8.n++; t.is(`${ten} không có đề chỉ góp câu`, await p.evaluate((id) => { const v = document.querySelector("#view"); return [v.innerHTML.includes(id), v.textContent.includes("Câu ôn thêm")]; }, DT8.id), [false, false]); };
+    await t.enter(kid.Linh, "#/practice?cach=chu-de", "#allPractice"); const h = (await bang8(p)).mon["Tin học"].hang; t.is("dòng của chủ đề mới, của nhóm", [CT8, NT8].map((x) => (h.find((y) => y[0] === x) || [])[1]), ["7 câu", "10 câu"]); await an("bên chủ đề");
+    t.is("Store", await p.evaluate((id) => [Store.banks(12), Store.banks(), Store.banks(12, true)].map((l) => l.some((b) => b.id === id)).concat(!!Store.bank(id), Store.events().some((e) => (e.banks || []).includes(id)), JSON.parse(localStorage.getItem("ontap_db_v1")).seedBanksSeen.includes(id)), DT8.id), [false, false, true, true, false, true]);
+    await p.click('#pMode [data-cach="thi"]'); await an("bên đề"); const so = await p.evaluate(() => window.ONTAP_SEED_BANKS.filter((b) => b.grade === 12 && !b.topicOnly).length); t.is("số đề ở bên đề", await p.evaluate(() => new Set([...document.querySelectorAll('#allPractice a[href^="#/quiz/"]')].map((a) => a.getAttribute("href").split("?")[0])).size), so);
+    await t.open("#/calendar", ".timeline"); await p.click(`[data-ev="${KI8}"]`); await p.waitForSelector("#evDetail"); await an("chi tiết kì thi"); await t.open("#/quiz/" + DT8.id, "#missing"); t.is("địa chỉ của đề chỉ góp câu", await t.txt("#missing h1"), "Không tìm thấy đề");
+    // chủ đề mới: bảy câu của đề đó, báo sai ghi đúng mã; nhóm: thêm ba câu
+    await cham8(t, "Tin học", CT8); let bao = null; const gap = await lam8(t, QT8, [2], async (q) => { if (!bao) { bao = q; await bao8(p, "wrong"); } });
+    t.is("câu của chủ đề mới", [gap.map((q) => q.q).sort(), await p.evaluate(() => Store.reports().map((r) => [r.bankId, r.qKey]))], [QT8.slice(0, 7).map((q) => q.q).sort(), bao ? [[DT8.id, key8(bao)]] : []]);
+    await t.open(url8(dc8("12-tin.js", NT8)), "#qPractice"); t.ok("nhóm có thêm câu", soCau(NT8) === nhomCua8("12-tin.js", NT8).bank.questions.filter((q) => q.src !== DT8.id).length + 3 && (await t.txt(".hero p")).includes(` rút từ ${soCau(NT8)} câu `), [soCau(NT8), await t.txt(".hero p")]);
+    // Bố Minh: Ngân hàng đề, Sửa kì thi, danh sách câu bị báo
+    await t.enter(ids["Bố Minh"], "#/admin/banks", "#seedBanks"); await an("Ngân hàng đề"); t.is("số đề lớp 12 ở Ngân hàng đề", await t.txt('#seedBanks .tabs [data-sg="12"] .sb-c'), String(so)); await t.open(`#/admin/event/${KI8}`, "#ePick"); await an("Sửa kì thi");
+    await t.open("#/admin/data", "#reportsBox"); t.ok("câu bị báo ghi tên đề", (await t.txt("#reportsBox")).includes(DT8.title), await t.txt("#reportsBox")); await t.check("câu bị báo");
+  };
+
+  const khoa8 = async (t) => { // chủ đề của 11-hoahoc.js góp câu cho nhóm T8 của lớp 12
+    const { p } = t, tai = tai8(p), F = "11-hoahoc.js", x = nhom8["12-hoahoc.js"].find((g) => g.t === T8).from.find((y) => y[0] === F)[1], kid = await t.kids([["Khoa", 11]], () => []), n = nhomCua8(F, x).bank.questions.length;
+    await t.enter(kid.Khoa, url8(dc8(F, x)), "#qPractice"); t.is("lớp 11 ôn chủ đề của mình", [tai(), await t.txt(".hero h1"), await t.txt(".hero p")], [[F, "index.js"], `${HOA8} 11 · Ôn chủ đề · ${x}`, `10 câu của chủ đề này, rút từ ${n} câu trong các đề lớp 11, câu bạn chưa làm hoặc hay sai đứng trước.`]);
+    t.is("chữ của ba khối", await p.evaluate(() => [Quiz.TXT.vi.appTopicIntro(10, 45, [10, 11, 12]), Quiz.TXT.en.appTopicIntro(10, 45, [10, 11, 12])]), ["10 câu của chủ đề này, rút từ 45 câu trong các đề lớp 10, 11 và 12, câu bạn chưa làm hoặc hay sai đứng trước", "10 questions on this topic from 45 in the Grade 10, 11 and 12 tests, more of the ones you haven't done or often get wrong"]);
+  };
+
+  /* Mất mạng, trang riêng (không qua kit: trình duyệt báo lỗi tải file chưa có, đúng như mong đợi): mở app, mở T8 (hai file Hoá học vào đệm của service
+     worker), mở một đề Địa lí 12 (chỉ 12-diali.js), rồi chặn mọi request như bước offline (L13). */
+  const matMang8 = async () => {
+    const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 } }), r = {}; await localConfig(c); watchOut(c);
+    const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errs.push("pageerror K8 offline: " + e.message)); await p.clock.install({ time: new Date("2027-05-20T19:30:00") });
+    const mo = async (h, wait) => { await p.goto("about:blank"); await p.goto(BASE + "/" + h); await p.waitForSelector(wait); };
+    const DL = nhom8["12-diali.js"].find((g) => g.from.every((y) => y[0] !== "12-diali.js")).t, BH = nhomCua8("12-hoahoc.js", T8).bank.questions;
+    await p.goto(BASE + "/"); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await p.evaluate(async () => { const d = Store.users("parent")[0], u = await Store.createUser({ role: "student", name: "Linh", pin: "9999", grade: 12, className: "12A", parentIds: [d.id] }); Store.setSession(u.id); });
+    await mo(url8(dc8("12-hoahoc.js", T8)), "#qPractice"); await mo("#/quiz/diali12-tn-de1", "#qPractice"); await p.waitForFunction(async (l) => { const k = await caches.keys(), c = await caches.open(k[0]); return (await Promise.all(l.map((f) => c.match(location.origin + "/data/banks/" + f)))).every(Boolean); }, ["12-hoahoc.js", "11-hoahoc.js", "12-diali.js"]);
+    await c.setOffline(true); await c.route("**/*", (x) => x.abort("internetdisconnected")); await (await c.newCDPSession(p)).send("Network.clearBrowserCache");
+    await mo(url8(dc8("12-hoahoc.js", T8)) + "?cach=on-luyen", ".qcard"); r.mo = !!(await currentOn(p, BH)); r.lam = await answerOn(p, await currentOn(p, BH), true); r.dung = !!(await p.$("#qzFb .fb.ok, #qzFb .ok"));
+    await mo(url8(dc8("12-diali.js", DL)), "#qRetry"); r.chua = flat29(await p.textContent("#qLoad")); r.audit = await p.evaluate(audit);
+    await c.close(); return r;
+  };
+  const RUNS8 = [["light", "Linh", linh8], ["dark", "Linh", linh8], ["light", "dữ liệu cũ", cu8], ["light", "đề thi thử", thi8], ["light", "đề chỉ góp câu", them8], ["light", "Khoa", khoa8]];
+  const [mang8] = await Promise.all([matMang8().catch((e) => ({ loi: e.message.split("\n").slice(0, 3).join(" ") }))].concat(RUNS8.map(([sc, ten, flow]) => run8(sc, ten, "2027-05-20T19:30:00", flow))));
+  await pairs(k8, OUTK8, K8_SHOTS);
+  const k8OK = !k8.problems.length && k8.done.length === RUNS8.length && k8.n > 100 && K8_SHOTS.every((n) => k8.shots.includes(n + "-light") && k8.shots.includes(n + "-dark"))
+    && mang8.mo && mang8.lam && /Chưa tải được đề này/.test(mang8.chua) && !mang8.audit.length;
+  console.log("K8:", k8.done.join(", "), k8.n, "chỗ đã so, mất mạng:", JSON.stringify(mang8), "problems:", k8.problems);
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -10668,7 +10843,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK, l68OK, k6OK, ux32OK, ux31OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK, l68OK, k6OK, ux32OK, ux31OK, k8OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log(global.__BUOC ? `E2E MOT PHAN OK (chỉ ${global.__BUOC.length} bước: ${global.__BUOC.join("; ")})` : "E2E OK");
   await browser.close();

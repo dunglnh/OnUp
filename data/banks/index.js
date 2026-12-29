@@ -58,7 +58,13 @@
      trước", dòng bài ghi "3/3 điểm phần app chấm"; điểm trung bình, tỉ lệ đúng quy phần app chấm về thang của đề (r × pts / auto).
      Đề toàn tự luận (Toán thi thử vào 10) và đề không có tự luận không ghi auto. tests/kiem-tra-de.js kiểm tra: có auto khi và chỉ khi
      0 < tổng đó < pts, và auto bằng tổng đó; tests/ghep-de.js tự ghi auto từ câu của đề nháp.
-   topic: tên chủ đề để thống kê câu sai theo chủ đề. Trường chung không bắt buộc:
+   Đề chỉ góp câu cho đề "Ôn chủ đề" (Phiên K8) là mục { id, title, grade, subject, n, file, topicOnly: true } (không minutes, pts, pool):
+     thêm câu cho chủ đề còn ít câu mà không thêm đề. Tên "<môn> <khối> · <kì> · Câu ôn thêm", mã "<mã môn><khối>-<mã kì>-them" (mã kì: gk1,
+     ck1, gk2, ck2, vao10, tn; "Ngữ văn 12 · Thi thử tốt nghiệp · Câu ôn thêm", van12-tn-them), mỗi môn mỗi kì một mục. Câu ghi trong file
+     như đề thường, không có câu tự luận, không cần note. Đề không hiện ở danh sách đề, lịch thi, số đề; không gắn vào kì thi, không ở from
+     của đề ngẫu nhiên. Câu con báo sai ghi mã này.
+   topic: tên chủ đề để thống kê câu sai theo chủ đề; một dòng "Ôn theo chủ đề" có thể lấy câu của nhiều chủ đề, cả ở file lớp dưới: bảng
+     ONTAP_TOPIC_GROUPS sau danh mục (Phiên K8). Trường chung không bắt buộc:
    lv: mức độ 1 (Biết), 2 (Hiểu), 3 (Vận dụng);
    p: mã đoạn đọc trong passages: { "<mã>": { title?, text?, svg? } } (các câu cùng đoạn đứng liền nhau khi làm bài);
    svg: hình vẽ '<svg viewBox="0 0 320 200">…</svg>'. Chỉ dùng thẻ svg, g, path, rect, circle, ellipse, line, polyline,
@@ -3907,12 +3913,277 @@ window.ONTAP_SEED_BANKS = [
   { id: "thunghiem6-dang-cau-moi", title: "Đề thử nghiệm · Các dạng câu mới", grade: 6, subject: "Thử nghiệm", minutes: 30, n: 15, file: "6-thunghiem.js" }
 ];
 
+/* Nhóm chủ đề (Phiên K8, X114), viết tay: một dòng ở bên “Ôn theo chủ đề” lấy câu của nhiều chủ đề, kể cả ở file của lớp dưới. Kì thi tốt
+   nghiệp nhắc lại lớp 10, 11 mà đề thi thử chỉ có vài câu mỗi chủ đề; kho lớp 10, 11 cùng môn đã có đủ câu.
+     { "<file câu hỏi>": [{ t: "<tên chủ đề hiện ra>", from: [["<file>", "<chủ đề>"], …] }, …] }
+   - t: tên một chủ đề có sẵn của file (câu mang đúng chữ này tự góp, không ghi vào from), hoặc tên mới gộp vài chủ đề nhỏ kề nhau.
+   - from: các chủ đề góp câu, đúng chữ topic của câu. Chủ đề của chính file đó thì không còn dòng riêng; chủ đề của file lớp dưới vẫn có dòng
+     riêng ở lớp dưới. Một chủ đề chỉ vào một nhóm của một file.
+   - Chữ topic trong câu giữ nguyên. App đọc tên cũ (kết quả đã lưu, địa chỉ cũ) là tên của nhóm: Quiz.topicGroup, Quiz.topicBank của
+     js/quiz.js; topicName, topicRef của js/app.js.
+   Sửa bảng này rồi chạy: node tests/ghep-de.js --chu-de (ghi lại số câu ở danh mục bên dưới), node tests/kiem-tra-de.js (báo nguồn không có,
+   hai nhóm trùng tên, chủ đề ở hai nhóm). Xem số câu từng nguồn: node tests/xem-chu-de.js 12-hoahoc.js. */
+window.ONTAP_TOPIC_GROUPS = {
+  "12-congnghe.js": [
+    { t: "Lớp 10 · Đại cương về công nghệ", from: [
+      ["10-congnghe.js", "Công nghệ và đời sống. Hệ thống kĩ thuật"], ["10-congnghe.js", "Công nghệ phổ biến"],
+      ["10-congnghe.js", "Một số công nghệ mới. Đánh giá công nghệ"],
+      ["10-congnghe.js", "Cách mạng công nghiệp. Ngành nghề kĩ thuật, công nghệ"]] },
+    { t: "Lớp 10 · Vẽ kĩ thuật", from: [
+      ["10-congnghe.js", "Bản vẽ kĩ thuật và tiêu chuẩn trình bày bản vẽ kĩ thuật"],
+      ["10-congnghe.js", "Hình chiếu vuông góc. Hình cắt và mặt cắt"], ["10-congnghe.js", "Hình chiếu trục đo. Hình chiếu phối cảnh"],
+      ["10-congnghe.js", "Biểu diễn quy ước ren. Bản vẽ cơ khí"],
+      ["10-congnghe.js", "Bản vẽ xây dựng. Vẽ kĩ thuật với sự trợ giúp của máy tính"]] },
+    { t: "Lớp 10 · Thiết kế kĩ thuật", from: [
+      ["10-congnghe.js", "Khái quát về thiết kế kĩ thuật. Quy trình thiết kế kĩ thuật"],
+      ["10-congnghe.js", "Những yếu tố ảnh hưởng đến thiết kế kĩ thuật"], ["10-congnghe.js", "Nguyên tắc thiết kế kĩ thuật"],
+      ["10-congnghe.js", "Phương pháp, phương tiện hỗ trợ thiết kế kĩ thuật"]] },
+    { t: "Lớp 11 · Giới thiệu chung về cơ khí chế tạo", from: [["11-congnghe.js", "Giới thiệu chung về cơ khí chế tạo"]] },
+    { t: "Lớp 11 · Vật liệu cơ khí", from: [["11-congnghe.js", "Vật liệu cơ khí"]] },
+    { t: "Lớp 11 · Các phương pháp gia công cơ khí", from: [["11-congnghe.js", "Các phương pháp gia công cơ khí"]] },
+    { t: "Lớp 11 · Sản xuất cơ khí", from: [
+      ["11-congnghe.js", "Quá trình sản xuất cơ khí"], ["11-congnghe.js", "Dây chuyền sản xuất tự động với sự tham gia của robot"],
+      ["11-congnghe.js", "Tự động hoá sản xuất. Cách mạng công nghiệp lần thứ 4"],
+      ["11-congnghe.js", "An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí"]] },
+    { t: "Lớp 11 · Giới thiệu chung về cơ khí động lực", from: [["11-congnghe.js", "Giới thiệu chung về cơ khí động lực"]] },
+    { t: "Lớp 11 · Động cơ đốt trong", from: [
+      ["11-congnghe.js", "Đại cương, nguyên lí làm việc của động cơ đốt trong"],
+      ["11-congnghe.js", "Các cơ cấu, các hệ thống trong động cơ đốt trong"]] },
+    { t: "Lớp 11 · Ô tô", from: [
+      ["11-congnghe.js", "Khái quát chung về ô tô. Hệ thống truyền lực"], ["11-congnghe.js", "Bánh xe và hệ thống treo. Hệ thống lái"],
+      ["11-congnghe.js", "Hệ thống phanh và an toàn khi tham gia giao thông"]] },
+    { t: "Lớp 10 · Công nghệ trồng trọt", from: [
+      ["12-congnghe.js", "Lớp 10 · Giới thiệu chung về trồng trọt"], ["12-congnghe.js", "Lớp 10 · Đất trồng"],
+      ["12-congnghe.js", "Lớp 10 · Phân bón"], ["12-congnghe.js", "Lớp 10 · Công nghệ giống cây trồng"],
+      ["12-congnghe.js", "Lớp 10 · Phòng trừ sâu, bệnh hại cây trồng"], ["12-congnghe.js", "Lớp 10 · Kĩ thuật trồng trọt"],
+      ["12-congnghe.js", "Lớp 10 · Trồng trọt công nghệ cao"], ["12-congnghe.js", "Lớp 10 · Bảo vệ môi trường trong trồng trọt"]] },
+    { t: "Lớp 11 · Công nghệ chăn nuôi", from: [
+      ["12-congnghe.js", "Lớp 11 · Giới thiệu chung về chăn nuôi"], ["12-congnghe.js", "Lớp 11 · Công nghệ giống vật nuôi"],
+      ["12-congnghe.js", "Lớp 11 · Công nghệ thức ăn chăn nuôi"], ["12-congnghe.js", "Lớp 11 · Phòng, trị bệnh cho vật nuôi"],
+      ["12-congnghe.js", "Lớp 11 · Bảo vệ môi trường trong chăn nuôi"]] },
+    { t: "Lâm nghiệp · Giới thiệu chung. Bảo vệ và khai thác rừng", from: [
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Vai trò và triển vọng của lâm nghiệp"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Hoạt động lâm nghiệp, suy thoái rừng"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Thực trạng bảo vệ và khai thác rừng"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Biện pháp bảo vệ, khai thác rừng"]] },
+    { t: "Lâm nghiệp · Trồng và chăm sóc rừng", from: [
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Vai trò, nhiệm vụ của trồng rừng"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Sinh trưởng, phát triển của cây rừng"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Kĩ thuật trồng và chăm sóc rừng"]] },
+    { t: "Thuỷ sản · Giới thiệu chung. Môi trường nuôi thuỷ sản", from: [
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Vai trò và triển vọng của thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Các nhóm thuỷ sản, phương thức nuôi"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Giới thiệu môi trường nuôi thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Quản lí môi trường nuôi thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Xử lí môi trường nuôi thuỷ sản"]] },
+    { t: "Thuỷ sản · Công nghệ giống. Công nghệ thức ăn", from: [
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Vai trò của giống thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Sinh sản của cá và tôm"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Giống thuỷ sản: công nghệ sinh học"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Thức ăn thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Bảo quản, chế biến thức ăn thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Thức ăn thuỷ sản: công nghệ sinh học"]] },
+    { t: "Thuỷ sản · Công nghệ nuôi thuỷ sản", from: [
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Công nghệ nuôi một số loài thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Nuôi thuỷ sản theo tiêu chuẩn VietGAP"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Công nghệ cao trong nuôi thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Bảo quản, chế biến sản phẩm thuỷ sản"]] },
+    { t: "Thuỷ sản · Phòng, trị bệnh. Bảo vệ, khai thác nguồn lợi", from: [
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Vai trò của phòng, trị bệnh thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Một số bệnh thuỷ sản phổ biến"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Bệnh thuỷ sản: công nghệ sinh học"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Bảo vệ nguồn lợi thuỷ sản"],
+      ["12-congnghe.js", "Lâm nghiệp – Thuỷ sản · Khai thác nguồn lợi thuỷ sản"]] }
+  ],
+  "12-diali.js": [
+    { t: "Lớp 10 · Khí quyển", from: [["10-diali.js", "Khí quyển"]] },
+    { t: "Lớp 10 · Thuỷ quyển", from: [["10-diali.js", "Thuỷ quyển"]] },
+    { t: "Lớp 10 · Địa lí dân cư", from: [["10-diali.js", "Địa lí dân cư"]] },
+    { t: "Lớp 10 · Địa lí ngành công nghiệp", from: [["10-diali.js", "Địa lí ngành công nghiệp"]] },
+    { t: "Lớp 10 · Địa lí ngành dịch vụ", from: [["10-diali.js", "Địa lí ngành dịch vụ"]] },
+    { t: "Lớp 11 · Một số vấn đề về kinh tế – xã hội thế giới", from: [["11-diali.js", "Một số vấn đề về kinh tế – xã hội thế giới"]] },
+    { t: "Lớp 11 · Khu vực Mỹ La tinh", from: [["11-diali.js", "Khu vực Mỹ La tinh"]] },
+    { t: "Lớp 11 · Liên minh châu Âu (EU)", from: [["11-diali.js", "Liên minh châu Âu (EU)"]] },
+    { t: "Lớp 11 · Khu vực Đông Nam Á", from: [
+      ["11-diali.js", "Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Đông Nam Á"], ["11-diali.js", "Kinh tế khu vực Đông Nam Á"],
+      ["11-diali.js", "Hiệp hội các quốc gia Đông Nam Á (ASEAN)"]] },
+    { t: "Lớp 11 · Khu vực Tây Nam Á", from: [["11-diali.js", "Khu vực Tây Nam Á"]] },
+    { t: "Lớp 11 · Hợp chúng quốc Hoa Kỳ (Hoa Kỳ)", from: [
+      ["11-diali.js", "Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ"], ["11-diali.js", "Kinh tế Hoa Kỳ"]] },
+    { t: "Lớp 11 · Liên bang Nga", from: [["11-diali.js", "Liên bang Nga"]] },
+    { t: "Lớp 11 · Nhật Bản", from: [
+      ["11-diali.js", "Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản"], ["11-diali.js", "Kinh tế Nhật Bản"]] },
+    { t: "Lớp 11 · Cộng hoà nhân dân Trung Hoa (Trung Quốc)", from: [
+      ["11-diali.js", "Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc"], ["11-diali.js", "Kinh tế Trung Quốc"]] },
+    { t: "Lớp 11 · Ô-xtrây-li-a. Cộng hoà Nam Phi", from: [["12-diali.js", "Lớp 11 · Ô-xtrây-li-a"], ["12-diali.js", "Lớp 11 · Cộng hoà Nam Phi"]] }
+  ],
+  "12-hoahoc.js": [
+    { t: "Lớp 10 · Cấu tạo nguyên tử", from: [["10-hoahoc.js", "Cấu tạo nguyên tử"]] },
+    { t: "Lớp 10 · Liên kết hoá học", from: [
+      ["10-hoahoc.js", "Quy tắc octet. Liên kết ion"], ["10-hoahoc.js", "Liên kết cộng hoá trị"],
+      ["10-hoahoc.js", "Liên kết hydrogen và tương tác van der Waals"]] },
+    { t: "Lớp 10 · Phản ứng oxi hoá – khử", from: [["10-hoahoc.js", "Số oxi hoá"], ["10-hoahoc.js", "Phản ứng oxi hoá – khử"]] },
+    { t: "Lớp 10 · Năng lượng hoá học", from: [
+      ["10-hoahoc.js", "Phản ứng toả nhiệt, phản ứng thu nhiệt"], ["10-hoahoc.js", "Tính biến thiên enthalpy của phản ứng"]] },
+    { t: "Lớp 10 · Tốc độ phản ứng", from: [["10-hoahoc.js", "Tốc độ phản ứng"]] },
+    { t: "Lớp 10 · Nguyên tố nhóm halogen", from: [["10-hoahoc.js", "Nhóm halogen"], ["10-hoahoc.js", "Hydrogen halide. Muối halide"]] },
+    { t: "Lớp 11 · Cân bằng hoá học", from: [["11-hoahoc.js", "Khái niệm về cân bằng hoá học"], ["11-hoahoc.js", "Cân bằng trong dung dịch nước"]] },
+    { t: "Lớp 11 · Nitrogen – Sulfur", from: [
+      ["11-hoahoc.js", "Nitrogen. Ammonia. Một số hợp chất của nitrogen với oxygen"],
+      ["11-hoahoc.js", "Sulfur và sulfur dioxide. Sulfuric acid và muối sulfate"]] },
+    { t: "Lớp 11 · Đại cương về hoá học hữu cơ", from: [
+      ["11-hoahoc.js", "Hợp chất hữu cơ. Phương pháp tách biệt và tinh chế"], ["11-hoahoc.js", "Công thức phân tử hợp chất hữu cơ"],
+      ["11-hoahoc.js", "Cấu tạo hoá học hợp chất hữu cơ"]] },
+    { t: "Lớp 11 · Hydrocarbon", from: [
+      ["11-hoahoc.js", "Alkane"], ["11-hoahoc.js", "Hydrocarbon không no"], ["11-hoahoc.js", "Arene (Hydrocarbon thơm)"]] },
+    { t: "Lớp 11 · Dẫn xuất halogen – Alcohol – Phenol", from: [
+      ["11-hoahoc.js", "Dẫn xuất halogen"], ["11-hoahoc.js", "Alcohol"], ["11-hoahoc.js", "Phenol"]] },
+    { t: "Lớp 11 · Hợp chất carbonyl – Carboxylic acid", from: [["11-hoahoc.js", "Hợp chất carbonyl"], ["11-hoahoc.js", "Carboxylic acid"]] }
+  ],
+  "12-ktpl.js": [
+    { t: "Lớp 10 · Nền kinh tế và các chủ thể của nền kinh tế", from: [["10-ktpl.js", "Nền kinh tế và các chủ thể của nền kinh tế"]] },
+    { t: "Lớp 10 · Thị trường và cơ chế thị trường", from: [["10-ktpl.js", "Thị trường và cơ chế thị trường"]] },
+    { t: "Lớp 10 · Ngân sách nhà nước và thuế", from: [["10-ktpl.js", "Ngân sách nhà nước và thuế"]] },
+    { t: "Lớp 10 · Sản xuất kinh doanh và các mô hình sản xuất kinh doanh", from: [
+      ["10-ktpl.js", "Sản xuất kinh doanh và các mô hình sản xuất kinh doanh"]] },
+    { t: "Lớp 10 · Tín dụng và cách sử dụng các dịch vụ tín dụng", from: [
+      ["10-ktpl.js", "Tín dụng và cách sử dụng các dịch vụ tín dụng trong đời sống"]] },
+    { t: "Lớp 10 · Lập kế hoạch tài chính cá nhân", from: [["10-ktpl.js", "Lập kế hoạch tài chính cá nhân"]] },
+    { t: "Lớp 10 · Hệ thống chính trị Việt Nam", from: [
+      ["10-ktpl.js", "Đặc điểm, cấu trúc và nguyên tắc hoạt động của hệ thống chính trị"],
+      ["10-ktpl.js", "Quốc hội, Chủ tịch nước và Chính phủ"], ["10-ktpl.js", "Toà án, Viện kiểm sát, Hội đồng nhân dân, Uỷ ban nhân dân"]] },
+    { t: "Lớp 10 · Pháp luật nước Cộng hoà xã hội chủ nghĩa Việt Nam", from: [
+      ["10-ktpl.js", "Khái niệm, đặc điểm và vai trò của pháp luật"], ["10-ktpl.js", "Hệ thống pháp luật và văn bản pháp luật Việt Nam"],
+      ["10-ktpl.js", "Thực hiện pháp luật"]] },
+    { t: "Lớp 10 · Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", from: [["10-ktpl.js", "Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam"]] },
+    { t: "Lớp 11 · Cạnh tranh, cung – cầu trong nền kinh tế thị trường", from: [
+      ["11-ktpl.js", "Cạnh tranh, cung – cầu trong nền kinh tế thị trường"]] },
+    { t: "Lớp 11 · Lạm phát, thất nghiệp", from: [["11-ktpl.js", "Lạm phát, thất nghiệp"]] },
+    { t: "Lớp 11 · Thị trường lao động và việc làm", from: [["11-ktpl.js", "Thị trường lao động và việc làm"]] },
+    { t: "Lớp 11 · Ý tưởng, cơ hội kinh doanh và năng lực người kinh doanh", from: [
+      ["11-ktpl.js", "Ý tưởng, cơ hội kinh doanh và năng lực của người kinh doanh"]] },
+    { t: "Lớp 11 · Đạo đức kinh doanh", from: [["11-ktpl.js", "Đạo đức kinh doanh"]] },
+    { t: "Lớp 11 · Văn hoá tiêu dùng", from: [["11-ktpl.js", "Văn hoá tiêu dùng"]] },
+    { t: "Lớp 11 · Quyền bình đẳng của công dân trước pháp luật", from: [
+      ["11-ktpl.js", "Quyền bình đẳng trước pháp luật. Bình đẳng giới"], ["11-ktpl.js", "Quyền bình đẳng giữa các dân tộc, tôn giáo"]] },
+    { t: "Lớp 11 · Một số quyền dân chủ cơ bản của công dân", from: [
+      ["11-ktpl.js", "Quyền và nghĩa vụ tham gia quản lí nhà nước và xã hội"],
+      ["11-ktpl.js", "Quyền và nghĩa vụ của công dân về bầu cử và ứng cử"],
+      ["11-ktpl.js", "Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo"],
+      ["11-ktpl.js", "Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc"]] },
+    { t: "Lớp 11 · Một số quyền tự do cơ bản của công dân", from: [["11-ktpl.js", "Một số quyền tự do cơ bản của công dân"]] }
+  ],
+  "12-lichsu.js": [
+    { t: "Lớp 11 · Cách mạng tư sản và sự phát triển của chủ nghĩa tư bản", from: [
+      ["11-lichsu.js", "Một số vấn đề chung về cách mạng tư sản"], ["11-lichsu.js", "Sự xác lập và phát triển của chủ nghĩa tư bản"]] },
+    { t: "Lớp 11 · Chủ nghĩa xã hội từ năm 1917 đến nay", from: [
+      ["11-lichsu.js", "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết"],
+      ["11-lichsu.js", "Chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay"]] },
+    { t: "Lớp 11 · Quá trình giành độc lập dân tộc ở Đông Nam Á", from: [
+      ["11-lichsu.js", "Quá trình xâm lược và cai trị của thực dân ở Đông Nam Á"],
+      ["11-lichsu.js", "Hành trình đi đến độc lập dân tộc ở Đông Nam Á"]] },
+    { t: "Lớp 11 · Chiến tranh bảo vệ Tổ quốc và giải phóng dân tộc", from: [
+      ["11-lichsu.js", "Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam"],
+      ["11-lichsu.js", "Khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam"]] },
+    { t: "Lớp 11 · Một số cuộc cải cách lớn trong lịch sử Việt Nam", from: [
+      ["11-lichsu.js", "Cuộc cải cách của Hồ Quý Ly và Triều Hồ"], ["11-lichsu.js", "Cuộc cải cách của Lê Thánh Tông và Minh Mạng"]] },
+    { t: "Lớp 11 · Lịch sử bảo vệ chủ quyền ở Biển Đông", from: [
+      ["11-lichsu.js", "Vị trí và tầm quan trọng của Biển Đông"], ["11-lichsu.js", "Việt Nam và Biển Đông"]] }
+  ],
+  "12-sinhhoc.js": [
+    { t: "Lớp 11 · Trao đổi chất và chuyển hoá năng lượng ở sinh vật", from: [
+      ["11-sinhhoc.js", "Khái quát về trao đổi chất. Trao đổi nước và khoáng ở thực vật"],
+      ["11-sinhhoc.js", "Quang hợp ở thực vật. Hô hấp ở thực vật"], ["11-sinhhoc.js", "Dinh dưỡng và tiêu hoá ở động vật. Hô hấp ở động vật"],
+      ["11-sinhhoc.js", "Tuần hoàn ở động vật"], ["11-sinhhoc.js", "Miễn dịch ở người và động vật"],
+      ["11-sinhhoc.js", "Bài tiết và cân bằng nội môi"]] },
+    { t: "Lớp 11 · Cảm ứng ở sinh vật", from: [
+      ["11-sinhhoc.js", "Khái quát về cảm ứng ở sinh vật. Cảm ứng ở thực vật"], ["11-sinhhoc.js", "Cảm ứng ở động vật"],
+      ["11-sinhhoc.js", "Tập tính ở động vật"]] },
+    { t: "Lớp 11 · Sinh trưởng và phát triển ở sinh vật", from: [["11-sinhhoc.js", "Sinh trưởng và phát triển ở sinh vật"]] },
+    { t: "Lớp 11 · Sinh sản ở sinh vật", from: [
+      ["11-sinhhoc.js", "Khái quát về sinh sản ở sinh vật. Sinh sản ở thực vật"], ["11-sinhhoc.js", "Sinh sản ở động vật"]] }
+  ],
+  "12-tin.js": [
+    { t: "Lớp 10 · Máy tính và xã hội tri thức", from: [
+      ["10-tin.js", "Thông tin và xử lí thông tin. Thiết bị thông minh"], ["10-tin.js", "Dữ liệu văn bản. Hệ nhị phân và dữ liệu số nguyên"],
+      ["10-tin.js", "Dữ liệu lôgic. Dữ liệu âm thanh và hình ảnh"]] },
+    { t: "Lớp 10 · Mạng máy tính. Đạo đức, pháp luật trong môi trường số", from: [
+      ["12-tin.js", "Lớp 10 · Mạng máy tính và Internet"], ["12-tin.js", "Lớp 10 · Đạo đức, pháp luật và văn hoá trong môi trường số"],
+      ["10-tin.js", "Mạng máy tính. An toàn trên không gian mạng. Tôn trọng bản quyền"]] },
+    { t: "Lớp 10 · Ứng dụng tin học", from: [["10-tin.js", "Phần mềm thiết kế đồ hoạ"]] },
+    { t: "Lớp 10 · Giải quyết vấn đề với sự trợ giúp của máy tính", from: [
+      ["10-tin.js", "Ngôn ngữ lập trình bậc cao và Python. Biến và lệnh gán"],
+      ["10-tin.js", "Các lệnh vào ra đơn giản. Câu lệnh rẽ nhánh if"], ["10-tin.js", "Câu lệnh lặp for. Câu lệnh lặp while"],
+      ["10-tin.js", "Kiểu dữ liệu danh sách. Một số lệnh làm việc với dữ liệu danh sách"],
+      ["10-tin.js", "Xâu kí tự. Một số lệnh làm việc với xâu kí tự"], ["10-tin.js", "Hàm trong Python. Tham số của hàm"],
+      ["10-tin.js", "Phạm vi của biến"], ["10-tin.js", "Nhận biết lỗi chương trình. Kiểm thử và gỡ lỗi chương trình"]] },
+    { t: "Lớp 10 · Hướng nghiệp với tin học", from: [["10-tin.js", "Nghề thiết kế đồ hoạ máy tính. Nghề phát triển phần mềm"]] },
+    { t: "Lớp 11 · Máy tính và xã hội tri thức", from: [
+      ["11-tin.js", "Hệ điều hành. Phần mềm nguồn mở và phần mềm chạy trên Internet"],
+      ["11-tin.js", "Bên trong máy tính. Kết nối máy tính với các thiết bị số"]] },
+    { t: "Lớp 11 · Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin", from: [
+      ["11-tin.js", "Lưu trữ và chia sẻ tệp tin trên Internet"], ["11-tin.js", "Tìm kiếm thông tin trên Internet. Thư điện tử và mạng xã hội"]] },
+    { t: "Lớp 11 · Đạo đức, pháp luật và văn hoá trong môi trường số", from: [["11-tin.js", "Giao tiếp an toàn trên Internet"]] },
+    { t: "Lớp 11 · Giới thiệu các hệ cơ sở dữ liệu. Hướng nghiệp với tin học", from: [
+      ["12-tin.js", "Lớp 11 · Giới thiệu các hệ cơ sở dữ liệu"], ["12-tin.js", "Lớp 11 · Hướng nghiệp với tin học"],
+      ["11-tin.js", "Lưu trữ dữ liệu và khai thác thông tin. Cơ sở dữ liệu"],
+      ["11-tin.js", "Hệ quản trị cơ sở dữ liệu. Cơ sở dữ liệu quan hệ"], ["11-tin.js", "SQL – ngôn ngữ truy vấn có cấu trúc"],
+      ["11-tin.js", "Bảo mật và an toàn hệ cơ sở dữ liệu. Quản trị cơ sở dữ liệu"]] },
+    { t: "Tin học ứng dụng · Trang web, chỉnh sửa ảnh và làm video", from: [
+      ["12-tin.js", "Tin học ứng dụng · Xây dựng phần thân và chân trang web"],
+      ["12-tin.js", "Tin học ứng dụng · Liên kết và thanh điều hướng"], ["12-tin.js", "Tin học ứng dụng · Biểu mẫu trên trang web"],
+      ["12-tin.js", "Tin học ứng dụng · Lớp 11 · Phần mềm chỉnh sửa ảnh và làm video"]] },
+    { t: "Khoa học máy tính · Mạng, Học máy và Khoa học dữ liệu", from: [
+      ["12-tin.js", "Khoa học máy tính · Đường truyền mạng và ứng dụng"], ["12-tin.js", "Khoa học máy tính · Làm quen với Học máy"],
+      ["12-tin.js", "Khoa học máy tính · Làm quen với Khoa học dữ liệu"]] }
+  ],
+  "12-toan.js": [
+    { t: "Lớp 10 · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", from: [
+      ["10-toan.js", "Bất phương trình và hệ bất phương trình bậc nhất hai ẩn"]] },
+    { t: "Lớp 10 · Hệ thức lượng trong tam giác", from: [["10-toan.js", "Hệ thức lượng trong tam giác"]] },
+    { t: "Lớp 10 · Các số đặc trưng của mẫu số liệu không ghép nhóm", from: [
+      ["10-toan.js", "Số gần đúng và sai số. Các số đặc trưng đo xu thế trung tâm"], ["10-toan.js", "Các số đặc trưng đo độ phân tán"]] },
+    { t: "Lớp 10 · Hàm số, đồ thị và ứng dụng", from: [
+      ["10-toan.js", "Hàm số"], ["10-toan.js", "Hàm số bậc hai"], ["10-toan.js", "Dấu của tam thức bậc hai"],
+      ["10-toan.js", "Phương trình quy về phương trình bậc hai"]] },
+    { t: "Lớp 10 · Phương pháp toạ độ trong mặt phẳng", from: [
+      ["10-toan.js", "Phương trình đường thẳng"], ["10-toan.js", "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách"],
+      ["10-toan.js", "Đường tròn trong mặt phẳng toạ độ"], ["10-toan.js", "Ba đường conic"]] },
+    { t: "Lớp 10 · Đại số tổ hợp", from: [
+      ["10-toan.js", "Quy tắc đếm"], ["10-toan.js", "Hoán vị, chỉnh hợp và tổ hợp"], ["10-toan.js", "Nhị thức Newton"]] },
+    { t: "Lớp 10 · Tính xác suất theo định nghĩa cổ điển", from: [
+      ["10-toan.js", "Biến cố và định nghĩa cổ điển của xác suất"], ["10-toan.js", "Thực hành tính xác suất theo định nghĩa cổ điển"]] },
+    { t: "Lớp 11 · Hàm số lượng giác và phương trình lượng giác", from: [
+      ["11-toan.js", "Giá trị lượng giác của góc lượng giác. Công thức lượng giác"],
+      ["11-toan.js", "Hàm số lượng giác. Phương trình lượng giác cơ bản"]] },
+    { t: "Lớp 11 · Dãy số. Cấp số cộng và cấp số nhân", from: [["11-toan.js", "Dãy số. Cấp số cộng và cấp số nhân"]] },
+    { t: "Lớp 11 · Quan hệ song song trong không gian", from: [
+      ["11-toan.js", "Đường thẳng và mặt phẳng trong không gian"],
+      ["11-toan.js", "Hai đường thẳng song song. Đường thẳng và mặt phẳng song song"],
+      ["11-toan.js", "Hai mặt phẳng song song. Phép chiếu song song"]] },
+    { t: "Lớp 11 · Giới hạn. Hàm số liên tục", from: [["11-toan.js", "Giới hạn của dãy số. Giới hạn của hàm số"], ["11-toan.js", "Hàm số liên tục"]] },
+    { t: "Lớp 11 · Hàm số mũ và hàm số lôgarit", from: [
+      ["11-toan.js", "Luỹ thừa với số mũ thực. Lôgarit"], ["11-toan.js", "Hàm số mũ và hàm số lôgarit"],
+      ["11-toan.js", "Phương trình, bất phương trình mũ và lôgarit"]] },
+    { t: "Lớp 11 · Quan hệ vuông góc trong không gian", from: [
+      ["11-toan.js", "Hai đường thẳng vuông góc. Đường thẳng vuông góc với mặt phẳng"],
+      ["11-toan.js", "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng"], ["11-toan.js", "Hai mặt phẳng vuông góc"],
+      ["11-toan.js", "Khoảng cách"], ["11-toan.js", "Thể tích"]] },
+    { t: "Lớp 11 · Các quy tắc tính xác suất", from: [
+      ["11-toan.js", "Biến cố hợp, biến cố giao, biến cố độc lập"], ["11-toan.js", "Công thức cộng xác suất"],
+      ["11-toan.js", "Công thức nhân xác suất cho hai biến cố độc lập"]] },
+    { t: "Lớp 11 · Đạo hàm", from: [
+      ["11-toan.js", "Định nghĩa và ý nghĩa của đạo hàm"], ["11-toan.js", "Các quy tắc tính đạo hàm"], ["11-toan.js", "Đạo hàm cấp hai"]] }
+  ]
+};
+
 /* Danh mục chủ đề (Phiên UX23a), do tests/ghep-de.js ghi, không sửa tay. Ghép đề (node tests/ghep-de.js <nháp>) thì công cụ ghi lại khối này; chỉ
    ghi lại khối: node tests/ghep-de.js --chu-de. Tab Bài ôn (bên “Ôn theo chủ đề”, js/app.js) đọc khối này để biết chủ đề, số câu của
    mỗi kì mà không phải tải file câu hỏi. Mỗi file câu hỏi một danh sách [chủ đề, số câu, mã kì], theo thứ tự gặp (đề theo danh mục, câu
    trong đề; đề ngẫu nhiên chỉ câu riêng): chủ đề đã gộp khoảng trắng; số câu chấm tự động không trùng mà đề “Ôn chủ đề” rút được
    (Quiz.topicBank: bỏ tự luận, đề ngẫu nhiên chỉ góp câu riêng); mã các kì có câu của chủ đề (gk1, ck1, gk2, ck2, vao10, tn, lấy từ
-   mã đề). Chủ đề toàn câu tự luận không có. tests/kiem-tra-de.js đếm lại và báo lỗi khi khối khác số đếm (tests/nap-de.js, chuDe). */
+   mã đề). Chủ đề toàn câu tự luận không có. Chủ đề đã vào một nhóm (bảng ONTAP_TOPIC_GROUPS ở trên, Phiên K8) đếm chung ở mục của nhóm, cả
+   câu của file lớp dưới. tests/kiem-tra-de.js đếm lại và báo lỗi khi khối khác số đếm (tests/nap-de.js, chuDe). */
 window.ONTAP_SEED_TOPICS = {
   "4-congnghe.js": [
     ["Lợi ích của hoa, cây cảnh", 10, "ck1"], ["Một số loại hoa, cây cảnh", 10, "ck1"], ["Vật liệu và dụng cụ trồng cây trong chậu", 10, "ck1"],
@@ -4621,40 +4892,16 @@ window.ONTAP_SEED_TOPICS = {
     ["Tiết kiệm điện năng", 10, "ck1 tn"], ["Khái quát về kĩ thuật điện tử", 11, "gk2 ck2 tn"],
     ["Ngành nghề và dịch vụ trong lĩnh vực kĩ thuật điện tử", 10, "gk2 ck2 tn"], ["Điện trở, tụ điện và cuộn cảm", 21, "gk2 ck2 tn"],
     ["Diode, transistor và mạch tích hợp IC", 19, "gk2 ck2 tn"], ["Giới thiệu về điện tử tương tự", 11, "gk2 ck2 tn"],
-    ["Khuếch đại thuật toán", 12, "gk2 ck2 tn"], ["Lớp 10 · Đại cương về công nghệ", 4, "tn"], ["Lớp 10 · Vẽ kĩ thuật", 5, "tn"],
-    ["Lớp 11 · Vật liệu cơ khí", 2, "tn"], ["Lớp 11 · Động cơ đốt trong", 4, "tn"], ["Khái quát về vi điều khiển", 11, "ck2 tn"],
-    ["Lớp 10 · Thiết kế kĩ thuật", 3, "tn"], ["Lớp 11 · Các phương pháp gia công cơ khí", 1, "tn"],
+    ["Khuếch đại thuật toán", 12, "gk2 ck2 tn"], ["Lớp 10 · Đại cương về công nghệ", 92, "tn"], ["Lớp 10 · Vẽ kĩ thuật", 77, "tn"],
+    ["Lớp 11 · Vật liệu cơ khí", 30, "tn"], ["Lớp 11 · Động cơ đốt trong", 42, "tn"], ["Khái quát về vi điều khiển", 11, "ck2 tn"],
+    ["Lớp 10 · Thiết kế kĩ thuật", 51, "tn"], ["Lớp 11 · Các phương pháp gia công cơ khí", 28, "tn"],
     ["Bo mạch lập trình vi điều khiển", 10, "ck2 tn"], ["Một số mạch xử lí tín hiệu trong điện tử số", 10, "ck2 tn"],
-    ["Tín hiệu số và các cổng logic cơ bản", 12, "ck2 tn"], ["Lớp 11 · Giới thiệu chung về cơ khí chế tạo", 1, "tn"],
-    ["Lớp 11 · Ô tô", 1, "tn"], ["Lớp 11 · Sản xuất cơ khí", 2, "tn"], ["Lớp 11 · Giới thiệu chung về cơ khí động lực", 1, "tn"],
-    ["Lớp 10 · Giới thiệu chung về trồng trọt", 1, "tn"], ["Lớp 10 · Phân bón", 1, "tn"],
-    ["Lớp 10 · Phòng trừ sâu, bệnh hại cây trồng", 1, "tn"], ["Lớp 11 · Giới thiệu chung về chăn nuôi", 1, "tn"],
-    ["Lớp 11 · Công nghệ giống vật nuôi", 2, "tn"], ["Lâm nghiệp – Thuỷ sản · Vai trò và triển vọng của lâm nghiệp", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Sinh trưởng, phát triển của cây rừng", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Vai trò và triển vọng của thuỷ sản", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Các nhóm thuỷ sản, phương thức nuôi", 2, "tn"], ["Lâm nghiệp – Thuỷ sản · Vai trò của giống thuỷ sản", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Thức ăn thuỷ sản", 2, "tn"], ["Lâm nghiệp – Thuỷ sản · Bảo quản, chế biến sản phẩm thuỷ sản", 1, "tn"],
-    ["Lớp 10 · Trồng trọt công nghệ cao", 1, "tn"], ["Lớp 11 · Phòng, trị bệnh cho vật nuôi", 2, "tn"],
-    ["Lớp 11 · Công nghệ chăn nuôi", 1, "tn"], ["Lâm nghiệp – Thuỷ sản · Vai trò, nhiệm vụ của trồng rừng", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Biện pháp bảo vệ, khai thác rừng", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Giới thiệu môi trường nuôi thuỷ sản", 2, "tn"], ["Lâm nghiệp – Thuỷ sản · Sinh sản của cá và tôm", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Nuôi thuỷ sản theo tiêu chuẩn VietGAP", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Hoạt động lâm nghiệp, suy thoái rừng", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Kĩ thuật trồng và chăm sóc rừng", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Bảo quản, chế biến thức ăn thuỷ sản", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Công nghệ nuôi một số loài thuỷ sản", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Thực trạng bảo vệ và khai thác rừng", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Quản lí môi trường nuôi thuỷ sản", 1, "tn"], ["Lâm nghiệp – Thuỷ sản · Một số bệnh thuỷ sản phổ biến", 2, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Bảo vệ nguồn lợi thuỷ sản", 1, "tn"], ["Lớp 10 · Đất trồng", 1, "tn"],
-    ["Lớp 10 · Công nghệ giống cây trồng", 1, "tn"], ["Lớp 10 · Kĩ thuật trồng trọt", 1, "tn"],
-    ["Lớp 11 · Công nghệ thức ăn chăn nuôi", 1, "tn"], ["Lớp 11 · Bảo vệ môi trường trong chăn nuôi", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Xử lí môi trường nuôi thuỷ sản", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Giống thuỷ sản: công nghệ sinh học", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Thức ăn thuỷ sản: công nghệ sinh học", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Vai trò của phòng, trị bệnh thuỷ sản", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Khai thác nguồn lợi thuỷ sản", 1, "tn"], ["Lớp 10 · Bảo vệ môi trường trong trồng trọt", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Công nghệ cao trong nuôi thuỷ sản", 1, "tn"],
-    ["Lâm nghiệp – Thuỷ sản · Bệnh thuỷ sản: công nghệ sinh học", 1, "tn"]
+    ["Tín hiệu số và các cổng logic cơ bản", 12, "ck2 tn"], ["Lớp 11 · Giới thiệu chung về cơ khí chế tạo", 28, "tn"],
+    ["Lớp 11 · Ô tô", 38, "tn"], ["Lớp 11 · Sản xuất cơ khí", 48, "tn"], ["Lớp 11 · Giới thiệu chung về cơ khí động lực", 13, "tn"],
+    ["Lớp 10 · Công nghệ trồng trọt", 8, "tn"], ["Lớp 11 · Công nghệ chăn nuôi", 8, "tn"],
+    ["Lâm nghiệp · Giới thiệu chung. Bảo vệ và khai thác rừng", 8, "tn"], ["Lâm nghiệp · Trồng và chăm sóc rừng", 6, "tn"],
+    ["Thuỷ sản · Giới thiệu chung. Môi trường nuôi thuỷ sản", 7, "tn"], ["Thuỷ sản · Công nghệ giống. Công nghệ thức ăn", 8, "tn"],
+    ["Thuỷ sản · Công nghệ nuôi thuỷ sản", 5, "tn"], ["Thuỷ sản · Phòng, trị bệnh. Bảo vệ, khai thác nguồn lợi", 6, "tn"]
   ],
   "12-diali.js": [
     ["Vị trí địa lí và phạm vi lãnh thổ", 16, "gk1 ck1 tn"], ["Thiên nhiên nhiệt đới ẩm gió mùa", 20, "gk1 ck1 tn"],
@@ -4669,13 +4916,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng", 17, "gk2 ck2 tn"], ["Phát triển kinh tế – xã hội ở Bắc Trung Bộ", 18, "gk2 ck2 tn"],
     ["Phát triển kinh tế – xã hội ở Nam Trung Bộ", 18, "ck2 tn"],
     ["Phát triển kinh tế và đảm bảo quốc phòng, an ninh ở Biển Đông", 15, "ck2 tn"],
-    ["Lớp 11 · Một số vấn đề về kinh tế – xã hội thế giới", 3, "tn"], ["Lớp 11 · Khu vực Đông Nam Á", 3, "tn"],
-    ["Lớp 10 · Địa lí dân cư", 2, "tn"], ["Phát triển kinh tế – xã hội ở Đông Nam Bộ", 18, "ck2 tn"],
-    ["Sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long", 17, "ck2 tn"], ["Lớp 11 · Liên minh châu Âu (EU)", 2, "tn"],
-    ["Lớp 11 · Khu vực Mỹ La tinh", 3, "tn"], ["Lớp 10 · Khí quyển", 2, "tn"], ["Lớp 11 · Khu vực Tây Nam Á", 2, "tn"],
-    ["Lớp 10 · Địa lí ngành dịch vụ", 2, "tn"], ["Lớp 11 · Hợp chúng quốc Hoa Kỳ (Hoa Kỳ)", 2, "tn"], ["Lớp 11 · Nhật Bản", 2, "tn"],
-    ["Lớp 10 · Thuỷ quyển", 1, "tn"], ["Lớp 11 · Cộng hoà nhân dân Trung Hoa (Trung Quốc)", 2, "tn"], ["Lớp 11 · Liên bang Nga", 2, "tn"],
-    ["Lớp 11 · Ô-xtrây-li-a", 1, "tn"], ["Lớp 10 · Địa lí ngành công nghiệp", 1, "tn"], ["Lớp 11 · Cộng hoà Nam Phi", 2, "tn"]
+    ["Lớp 11 · Một số vấn đề về kinh tế – xã hội thế giới", 36, "tn"], ["Lớp 11 · Khu vực Đông Nam Á", 35, "tn"],
+    ["Lớp 10 · Địa lí dân cư", 20, "tn"], ["Phát triển kinh tế – xã hội ở Đông Nam Bộ", 18, "ck2 tn"],
+    ["Sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long", 17, "ck2 tn"], ["Lớp 11 · Liên minh châu Âu (EU)", 13, "tn"],
+    ["Lớp 11 · Khu vực Mỹ La tinh", 38, "tn"], ["Lớp 10 · Khí quyển", 25, "tn"], ["Lớp 11 · Khu vực Tây Nam Á", 16, "tn"],
+    ["Lớp 10 · Địa lí ngành dịch vụ", 16, "tn"], ["Lớp 11 · Hợp chúng quốc Hoa Kỳ (Hoa Kỳ)", 26, "tn"], ["Lớp 11 · Nhật Bản", 22, "tn"],
+    ["Lớp 10 · Thuỷ quyển", 11, "tn"], ["Lớp 11 · Cộng hoà nhân dân Trung Hoa (Trung Quốc)", 25, "tn"], ["Lớp 11 · Liên bang Nga", 19, "tn"],
+    ["Lớp 11 · Ô-xtrây-li-a. Cộng hoà Nam Phi", 3, "tn"], ["Lớp 10 · Địa lí ngành công nghiệp", 13, "tn"]
   ],
   "12-hoahoc.js": [
     ["Ester – Lipid", 36, "gk1 ck1 tn"], ["Xà phòng và chất giặt rửa", 14, "gk1 ck1 tn"],
@@ -4687,12 +4934,12 @@ window.ONTAP_SEED_TOPICS = {
     ["Kim loại trong tự nhiên và phương pháp tách kim loại", 17, "gk2 ck2 tn"], ["Hợp kim", 11, "gk2 ck2 tn"],
     ["Sự ăn mòn kim loại", 10, "gk2 ck2 tn"], ["Nguyên tố nhóm IA", 19, "gk2 ck2 tn"], ["Nguyên tố nhóm IIA", 26, "ck2 tn"],
     ["Đại cương về kim loại chuyển tiếp dãy thứ nhất", 20, "ck2 tn"], ["Sơ lược về phức chất", 10, "ck2 tn"],
-    ["Một số tính chất và ứng dụng của phức chất", 12, "ck2 tn"], ["Lớp 10 · Tốc độ phản ứng", 3, "tn"],
-    ["Lớp 11 · Nitrogen – Sulfur", 4, "tn"], ["Lớp 11 · Dẫn xuất halogen – Alcohol – Phenol", 2, "tn"],
-    ["Lớp 10 · Năng lượng hoá học", 3, "tn"], ["Lớp 10 · Phản ứng oxi hoá – khử", 2, "tn"], ["Lớp 11 · Cân bằng hoá học", 3, "tn"],
-    ["Lớp 11 · Hydrocarbon", 3, "tn"], ["Lớp 10 · Cấu tạo nguyên tử", 3, "tn"], ["Lớp 10 · Liên kết hoá học", 3, "tn"],
-    ["Lớp 11 · Hợp chất carbonyl – Carboxylic acid", 2, "tn"], ["Lớp 10 · Nguyên tố nhóm halogen", 2, "tn"],
-    ["Lớp 11 · Đại cương về hoá học hữu cơ", 2, "tn"]
+    ["Một số tính chất và ứng dụng của phức chất", 12, "ck2 tn"], ["Lớp 10 · Tốc độ phản ứng", 14, "tn"],
+    ["Lớp 11 · Nitrogen – Sulfur", 45, "tn"], ["Lớp 11 · Dẫn xuất halogen – Alcohol – Phenol", 40, "tn"],
+    ["Lớp 10 · Năng lượng hoá học", 34, "tn"], ["Lớp 10 · Phản ứng oxi hoá – khử", 34, "tn"], ["Lớp 11 · Cân bằng hoá học", 50, "tn"],
+    ["Lớp 11 · Hydrocarbon", 48, "tn"], ["Lớp 10 · Cấu tạo nguyên tử", 37, "tn"], ["Lớp 10 · Liên kết hoá học", 36, "tn"],
+    ["Lớp 11 · Hợp chất carbonyl – Carboxylic acid", 22, "tn"], ["Lớp 10 · Nguyên tố nhóm halogen", 26, "tn"],
+    ["Lớp 11 · Đại cương về hoá học hữu cơ", 32, "tn"]
   ],
   "12-ktpl.js": [
     ["Tăng trưởng và phát triển kinh tế", 25, "gk1 ck1 tn"], ["Hội nhập kinh tế quốc tế", 23, "gk1 ck1 tn"], ["Bảo hiểm", 23, "gk1 ck1 tn"],
@@ -4700,22 +4947,22 @@ window.ONTAP_SEED_TOPICS = {
     ["Quản lí thu, chi trong gia đình", 12, "ck1 tn"], ["Quyền và nghĩa vụ của công dân về kinh doanh và nộp thuế", 19, "gk2 tn"],
     ["Quyền và nghĩa vụ về sở hữu tài sản, tôn trọng tài sản người khác", 17, "gk2 tn"],
     ["Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình", 25, "gk2 ck2 tn"],
-    ["Quyền và nghĩa vụ của công dân trong học tập", 20, "gk2 ck2 tn"], ["Lớp 10 · Nền kinh tế và các chủ thể của nền kinh tế", 2, "tn"],
-    ["Lớp 10 · Sản xuất kinh doanh và các mô hình sản xuất kinh doanh", 2, "tn"],
-    ["Lớp 10 · Pháp luật nước Cộng hoà xã hội chủ nghĩa Việt Nam", 3, "tn"],
-    ["Lớp 10 · Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 3, "tn"],
-    ["Lớp 11 · Cạnh tranh, cung – cầu trong nền kinh tế thị trường", 3, "tn"], ["Lớp 11 · Lạm phát, thất nghiệp", 4, "tn"],
-    ["Lớp 11 · Ý tưởng, cơ hội kinh doanh và năng lực người kinh doanh", 3, "tn"],
-    ["Lớp 11 · Quyền bình đẳng của công dân trước pháp luật", 5, "tn"], ["Lớp 11 · Một số quyền dân chủ cơ bản của công dân", 8, "tn"],
-    ["Lớp 11 · Một số quyền tự do cơ bản của công dân", 8, "tn"],
+    ["Quyền và nghĩa vụ của công dân trong học tập", 20, "gk2 ck2 tn"], ["Lớp 10 · Nền kinh tế và các chủ thể của nền kinh tế", 28, "tn"],
+    ["Lớp 10 · Sản xuất kinh doanh và các mô hình sản xuất kinh doanh", 12, "tn"],
+    ["Lớp 10 · Pháp luật nước Cộng hoà xã hội chủ nghĩa Việt Nam", 46, "tn"],
+    ["Lớp 10 · Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam", 28, "tn"],
+    ["Lớp 11 · Cạnh tranh, cung – cầu trong nền kinh tế thị trường", 30, "tn"], ["Lớp 11 · Lạm phát, thất nghiệp", 27, "tn"],
+    ["Lớp 11 · Ý tưởng, cơ hội kinh doanh và năng lực người kinh doanh", 19, "tn"],
+    ["Lớp 11 · Quyền bình đẳng của công dân trước pháp luật", 41, "tn"], ["Lớp 11 · Một số quyền dân chủ cơ bản của công dân", 55, "tn"],
+    ["Lớp 11 · Một số quyền tự do cơ bản của công dân", 28, "tn"],
     ["Quyền và nghĩa vụ về chăm sóc sức khoẻ, bảo đảm an sinh xã hội", 13, "ck2 tn"],
     ["Quyền và nghĩa vụ về di sản văn hoá, môi trường, tài nguyên", 12, "ck2 tn"],
     ["Công pháp quốc tế về dân cư, lãnh thổ và chủ quyền quốc gia", 13, "ck2 tn"],
     ["Nguyên tắc cơ bản của WTO và hợp đồng thương mại quốc tế", 11, "ck2 tn"], ["Một số vấn đề chung về pháp luật quốc tế", 13, "ck2 tn"],
-    ["Lớp 10 · Thị trường và cơ chế thị trường", 2, "tn"], ["Lớp 10 · Tín dụng và cách sử dụng các dịch vụ tín dụng", 2, "tn"],
-    ["Lớp 10 · Hệ thống chính trị Việt Nam", 2, "tn"], ["Lớp 11 · Thị trường lao động và việc làm", 3, "tn"],
-    ["Lớp 11 · Văn hoá tiêu dùng", 3, "tn"], ["Lớp 10 · Ngân sách nhà nước và thuế", 2, "tn"],
-    ["Lớp 10 · Lập kế hoạch tài chính cá nhân", 2, "tn"], ["Lớp 11 · Đạo đức kinh doanh", 3, "tn"]
+    ["Lớp 10 · Thị trường và cơ chế thị trường", 29, "tn"], ["Lớp 10 · Tín dụng và cách sử dụng các dịch vụ tín dụng", 13, "tn"],
+    ["Lớp 10 · Hệ thống chính trị Việt Nam", 32, "tn"], ["Lớp 11 · Thị trường lao động và việc làm", 25, "tn"],
+    ["Lớp 11 · Văn hoá tiêu dùng", 13, "tn"], ["Lớp 10 · Ngân sách nhà nước và thuế", 27, "tn"],
+    ["Lớp 10 · Lập kế hoạch tài chính cá nhân", 12, "tn"], ["Lớp 11 · Đạo đức kinh doanh", 13, "tn"]
   ],
   "12-lichsu.js": [
     ["Liên hợp quốc", 25, "gk1 ck1 tn"], ["Trật tự thế giới trong Chiến tranh lạnh", 27, "gk1 ck1 tn"],
@@ -4727,13 +4974,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Thành tựu cơ bản và bài học của công cuộc Đổi mới", 37, "gk2 ck2 tn"],
     ["Hoạt động đối ngoại trong đấu tranh giành độc lập dân tộc", 19, "gk2 ck2 tn"],
     ["Hoạt động đối ngoại trong kháng chiến chống Pháp và chống Mỹ", 21, "gk2 ck2 tn"],
-    ["Lớp 11 · Cách mạng tư sản và sự phát triển của chủ nghĩa tư bản", 8, "tn"],
-    ["Lớp 11 · Quá trình giành độc lập dân tộc ở Đông Nam Á", 8, "tn"], ["Lớp 11 · Lịch sử bảo vệ chủ quyền ở Biển Đông", 8, "tn"],
+    ["Lớp 11 · Cách mạng tư sản và sự phát triển của chủ nghĩa tư bản", 75, "tn"],
+    ["Lớp 11 · Quá trình giành độc lập dân tộc ở Đông Nam Á", 32, "tn"], ["Lớp 11 · Lịch sử bảo vệ chủ quyền ở Biển Đông", 28, "tn"],
     ["Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay", 9, "tn"],
     ["Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay", 22, "ck2 tn"], ["Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh", 18, "ck2 tn"],
     ["Hồ Chí Minh – Anh hùng giải phóng dân tộc", 29, "ck2 tn"], ["Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam", 14, "ck2 tn"],
-    ["Lớp 11 · Chủ nghĩa xã hội từ năm 1917 đến nay", 8, "tn"], ["Lớp 11 · Chiến tranh bảo vệ Tổ quốc và giải phóng dân tộc", 8, "tn"],
-    ["Lớp 11 · Một số cuộc cải cách lớn trong lịch sử Việt Nam", 8, "tn"]
+    ["Lớp 11 · Chủ nghĩa xã hội từ năm 1917 đến nay", 50, "tn"], ["Lớp 11 · Chiến tranh bảo vệ Tổ quốc và giải phóng dân tộc", 43, "tn"],
+    ["Lớp 11 · Một số cuộc cải cách lớn trong lịch sử Việt Nam", 28, "tn"]
   ],
   "12-sinhhoc.js": [
     ["DNA và cơ chế tái bản DNA", 20, "gk1 ck1 tn"], ["Gene, hệ gene và quá trình truyền đạt thông tin di truyền", 23, "gk1 ck1 tn"],
@@ -4746,11 +4993,11 @@ window.ONTAP_SEED_TOPICS = {
     ["Các bằng chứng tiến hoá", 10, "gk2 tn"], ["Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài", 10, "gk2 tn"],
     ["Học thuyết tiến hoá tổng hợp hiện đại", 16, "gk2 tn"], ["Tiến hoá lớn và quá trình phát sinh chủng loại", 14, "gk2 tn"],
     ["Môi trường và các nhân tố sinh thái", 19, "gk2 ck2 tn"], ["Sinh thái học quần thể", 26, "gk2 ck2 tn"], ["Quần xã sinh vật", 16, "ck2 tn"],
-    ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 10, "ck2 tn"], ["Lớp 11 · Cảm ứng ở sinh vật", 6, "tn"],
-    ["Lớp 11 · Sinh sản ở sinh vật", 5, "tn"], ["Lớp 11 · Trao đổi chất và chuyển hoá năng lượng ở sinh vật", 8, "tn"],
+    ["Sinh thái học phục hồi và bảo tồn đa dạng sinh vật", 10, "ck2 tn"], ["Lớp 11 · Cảm ứng ở sinh vật", 53, "tn"],
+    ["Lớp 11 · Sinh sản ở sinh vật", 28, "tn"], ["Lớp 11 · Trao đổi chất và chuyển hoá năng lượng ở sinh vật", 120, "tn"],
     ["Trao đổi vật chất và chuyển hoá năng lượng trong hệ sinh thái", 17, "ck2 tn"],
     ["Sinh quyển, khu sinh học và chu trình sinh – địa – hoá", 10, "ck2 tn"], ["Phát triển bền vững", 10, "ck2 tn"],
-    ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 5, "tn"], ["Hệ sinh thái", 10, "ck2 tn"], ["Diễn thế sinh thái", 10, "ck2 tn"]
+    ["Lớp 11 · Sinh trưởng và phát triển ở sinh vật", 27, "tn"], ["Hệ sinh thái", 10, "ck2 tn"], ["Diễn thế sinh thái", 10, "ck2 tn"]
   ],
   "12-ta.js": [
     ["Pronunciation", 24, "gk1 ck1 gk2 ck2"], ["Unit 1 · Life Stories We Admire", 27, "gk1 ck1"],
@@ -4769,17 +5016,13 @@ window.ONTAP_SEED_TOPICS = {
     ["Tạo biểu mẫu", 10, "ck1 tn"], ["Khái niệm, vai trò của CSS", 11, "gk2 ck2 tn"], ["Định dạng văn bản bằng CSS", 15, "gk2 ck2 tn"],
     ["Tạo màu cho chữ và nền", 16, "gk2 ck2 tn"], ["Định dạng khung", 16, "gk2 ck2 tn"], ["Các mức ưu tiên của bộ chọn", 26, "gk2 ck2"],
     ["Dịch vụ sửa chữa và bảo trì máy tính", 12, "gk2 ck2 tn"], ["Nhóm nghề quản trị trong ngành Công nghệ thông tin", 12, "gk2 ck2"],
-    ["Lớp 10 · Máy tính và xã hội tri thức", 10, "tn"], ["Lớp 10 · Mạng máy tính và Internet", 5, "tn"],
-    ["Lớp 10 · Đạo đức, pháp luật và văn hoá trong môi trường số", 2, "tn"],
-    ["Lớp 10 · Giải quyết vấn đề với sự trợ giúp của máy tính", 15, "tn"], ["Lớp 11 · Máy tính và xã hội tri thức", 5, "tn"],
-    ["Lớp 11 · Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin", 2, "tn"], ["Lớp 11 · Giới thiệu các hệ cơ sở dữ liệu", 10, "tn"],
-    ["Tin học ứng dụng · Lớp 11 · Phần mềm chỉnh sửa ảnh và làm video", 1, "tn"],
-    ["Tin học ứng dụng · Xây dựng phần thân và chân trang web", 1, "tn"], ["Lớp 10 · Ứng dụng tin học", 2, "tn"],
-    ["Lớp 11 · Đạo đức, pháp luật và văn hoá trong môi trường số", 2, "tn"], ["Khoa học máy tính · Lớp 11 · Kĩ thuật lập trình", 3, "tn"],
-    ["Khoa học máy tính · Làm quen với Học máy", 1, "tn"], ["Lớp 10 · Hướng nghiệp với tin học", 1, "tn"],
-    ["Lớp 11 · Hướng nghiệp với tin học", 1, "tn"], ["Tin học ứng dụng · Liên kết và thanh điều hướng", 1, "tn"],
-    ["Tin học ứng dụng · Biểu mẫu trên trang web", 1, "tn"], ["Khoa học máy tính · Đường truyền mạng và ứng dụng", 1, "tn"],
-    ["Khoa học máy tính · Làm quen với Khoa học dữ liệu", 1, "tn"]
+    ["Lớp 10 · Máy tính và xã hội tri thức", 73, "tn"], ["Lớp 10 · Mạng máy tính. Đạo đức, pháp luật trong môi trường số", 32, "tn"],
+    ["Lớp 10 · Giải quyết vấn đề với sự trợ giúp của máy tính", 121, "tn"], ["Lớp 11 · Máy tính và xã hội tri thức", 62, "tn"],
+    ["Lớp 11 · Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin", 44, "tn"],
+    ["Lớp 11 · Giới thiệu các hệ cơ sở dữ liệu. Hướng nghiệp với tin học", 109, "tn"],
+    ["Tin học ứng dụng · Trang web, chỉnh sửa ảnh và làm video", 4, "tn"], ["Lớp 10 · Ứng dụng tin học", 12, "tn"],
+    ["Lớp 11 · Đạo đức, pháp luật và văn hoá trong môi trường số", 14, "tn"], ["Khoa học máy tính · Lớp 11 · Kĩ thuật lập trình", 3, "tn"],
+    ["Khoa học máy tính · Mạng, Học máy và Khoa học dữ liệu", 3, "tn"], ["Lớp 10 · Hướng nghiệp với tin học", 13, "tn"]
   ],
   "12-toan.js": [
     ["Tính đơn điệu và cực trị của hàm số", 52, "gk1 ck1 tn"], ["Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", 31, "gk1 ck1 tn"],
@@ -4790,14 +5033,14 @@ window.ONTAP_SEED_TOPICS = {
     ["Tích phân", 37, "gk2 ck2 tn"], ["Ứng dụng hình học của tích phân", 38, "gk2 ck2 tn"], ["Phương trình mặt phẳng", 35, "gk2 ck2 tn"],
     ["Phương trình đường thẳng trong không gian", 27, "gk2 ck2 tn"], ["Công thức tính góc trong không gian", 18, "ck2 tn"],
     ["Phương trình mặt cầu", 25, "ck2 tn"], ["Xác suất có điều kiện", 29, "ck2 tn"],
-    ["Công thức xác suất toàn phần và công thức Bayes", 24, "ck2 tn"], ["Lớp 11 · Hàm số mũ và hàm số lôgarit", 16, "tn"],
-    ["Lớp 11 · Hàm số lượng giác và phương trình lượng giác", 12, "tn"], ["Lớp 11 · Dãy số. Cấp số cộng và cấp số nhân", 12, "tn"],
-    ["Lớp 11 · Quan hệ vuông góc trong không gian", 20, "tn"], ["Lớp 11 · Đạo hàm", 10, "tn"], ["Lớp 10 · Đại số tổ hợp", 2, "tn"],
-    ["Lớp 11 · Các quy tắc tính xác suất", 7, "tn"], ["Lớp 10 · Phương pháp toạ độ trong mặt phẳng", 3, "tn"],
-    ["Lớp 10 · Tính xác suất theo định nghĩa cổ điển", 1, "tn"], ["Lớp 10 · Hệ thức lượng trong tam giác", 1, "tn"],
-    ["Lớp 10 · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", 1, "tn"], ["Lớp 10 · Hàm số, đồ thị và ứng dụng", 1, "tn"],
-    ["Lớp 10 · Các số đặc trưng của mẫu số liệu không ghép nhóm", 1, "tn"], ["Lớp 11 · Giới hạn. Hàm số liên tục", 2, "tn"],
-    ["Lớp 11 · Quan hệ song song trong không gian", 1, "tn"]
+    ["Công thức xác suất toàn phần và công thức Bayes", 24, "ck2 tn"], ["Lớp 11 · Hàm số mũ và hàm số lôgarit", 74, "tn"],
+    ["Lớp 11 · Hàm số lượng giác và phương trình lượng giác", 69, "tn"], ["Lớp 11 · Dãy số. Cấp số cộng và cấp số nhân", 46, "tn"],
+    ["Lớp 11 · Quan hệ vuông góc trong không gian", 98, "tn"], ["Lớp 11 · Đạo hàm", 42, "tn"], ["Lớp 10 · Đại số tổ hợp", 38, "tn"],
+    ["Lớp 11 · Các quy tắc tính xác suất", 37, "tn"], ["Lớp 10 · Phương pháp toạ độ trong mặt phẳng", 68, "tn"],
+    ["Lớp 10 · Tính xác suất theo định nghĩa cổ điển", 25, "tn"], ["Lớp 10 · Hệ thức lượng trong tam giác", 42, "tn"],
+    ["Lớp 10 · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", 32, "tn"], ["Lớp 10 · Hàm số, đồ thị và ứng dụng", 70, "tn"],
+    ["Lớp 10 · Các số đặc trưng của mẫu số liệu không ghép nhóm", 25, "tn"], ["Lớp 11 · Giới hạn. Hàm số liên tục", 26, "tn"],
+    ["Lớp 11 · Quan hệ song song trong không gian", 32, "tn"]
   ],
   "12-van.js": [
     ["Khả năng lớn lao của tiểu thuyết", 18, "gk1 ck1"], ["Những thế giới thơ", 18, "gk1 ck1"], ["Lập luận trong văn bản nghị luận", 10, "ck1"],
