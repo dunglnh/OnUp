@@ -852,7 +852,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       snap: async (n, sel) => { // cả trang; sel: chỉ khối đó
         await p.evaluate(() => { const t = document.querySelector("#toast"); if (t) t.hidden = true; });
         await pinTabs(p, true); // thanh tab về cuối trang, không đè lên khối đang chụp
-        if (sel) await (await p.$(sel)).screenshot({ path: `${dir}${n}-${scheme}.png` });
+        if (sel) { // khối cao gần bằng màn hình: bỏ scroll-padding, scroll-margin lúc chụp, không thì phần cuối của khối nằm dưới mép màn và ảnh trống
+          const lech = (on) => p.evaluate(([sel, on]) => { document.documentElement.style.scrollPadding = on ? "0" : ""; document.querySelector(sel).style.scrollMargin = on ? "0" : ""; }, [sel, on]);
+          await lech(true); await (await p.$(sel)).screenshot({ path: `${dir}${n}-${scheme}.png` }); await lech(false);
+        }
         else { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${dir}${n}-${scheme}.png`, fullPage: true }); }
         await pinTabs(p, false);
         R.shots.push(`${n}-${scheme}`);
@@ -7915,8 +7918,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        appResumePaper, appRestart.askPaper, appLeaveEssay (Phiên UX18b) ở hai cột, cột en không có chữ cái tiếng Việt.
      - "Toán 9 · Thi thử vào 10 · Đề 1" (15 ý tự luận, làm ra giấy; khung W1): bấm #qExam là trang cả đề (body.quizzing, không có .qcard,
        không có ô trả lời): hàng trên #qzTimer, #qzSubmit; .all-head tên đề và "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng
-       bài."; 7 thẻ section.all-part (tiêu đề "Bài 1 (1,5 điểm)" … "Bài 6. Toán thực tế (1 điểm)", "Bài 7 (3 điểm)": tên phần và điểm cả phần,
-       Phiên UX31), 15 ý .all-q, điểm từng ý
+       bài."; 7 thẻ section.all-part (tiêu đề "Bài 1. Hàm số y = ax² (1,5 điểm)" … "Bài 7. Hình học phẳng (3 điểm)": tên phần và điểm cả
+       phần, tính từ dữ liệu; Phiên UX31), 15 ý .all-q, điểm từng ý
        (.all-pt "(1 điểm)"…), hình; cuối trang nút chính #qzAllDone "Làm xong, chấm bài" rồi #qzFb. Lượt dở lưu ngay (exam, all: true).
      - Lượt dở (UX16): chạm logo: hộp rời đề "Nộp bài và rời trang?", "Bạn chấm 15 câu tự luận ngay sau khi nộp." (Phiên UX18b, X78);
        "Để sau" (#leaveLater): về Hôm nay; dòng của thẻ bài chính "Bạn đang làm đề ra giấy, còn 120 phút." (X77; 119 nếu đồng hồ qua nửa
@@ -8012,7 +8015,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await p.click(`.tile[data-u="${an}"]`); await p.fill("#pinIn", "9999"); await p.waitForSelector("#today");
     // 1. Toán 9 · Thi thử vào 10 · Đề 1, làm như thi: trang cả đề ngay khi bắt đầu
     const QP = await qsOf(UX18_PAPER);
-    r.want = { n: QP.length, pts: QP.map((q) => `(${String(q.pt).replace(".", ",")} điểm)`), figs: (await p.evaluate((id) => { const b = Store.bank(id), ps = new Set(b.questions.map((q) => q.p).filter(Boolean));
+    r.want = { n: QP.length, parts: [...new Set(QP.map((q) => q.part))].map((x) => `${x} (${String(QP.reduce((a, q) => a + (q.part === x ? q.pt : 0), 0)).replace(".", ",")} điểm)`), pts: QP.map((q) => `(${String(q.pt).replace(".", ",")} điểm)`), figs: (await p.evaluate((id) => { const b = Store.bank(id), ps = new Set(b.questions.map((q) => q.p).filter(Boolean));
       return [...ps].filter((k) => b.passages[k] && b.passages[k].svg).length + b.questions.filter((q) => q.svg).length; }, UX18_PAPER)) };
     await p.goto(BASE + "/#/quiz/" + UX18_PAPER); await p.waitForSelector("#qExam");
     await p.click("#qExam"); await p.waitForSelector(".all-part"); await p.waitForTimeout(150);
@@ -8115,9 +8118,9 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("UX18:", JSON.stringify(ux18.light), "dark:", JSON.stringify(ux18.dark), "txt:", ux18.txt, "problems:", ux18.problems);
   const ux18OK = !!ux18.txt && !ux18.problems.length && UX18_SHOTS.every((n) => ux18.shots.includes(n + "-light") && ux18.shots.includes(n + "-dark")) && ["light", "dark"].every((sc) => {
     const r = ux18[sc], w = r.want, v = r.v, j = (a) => JSON.stringify(a);
-    const ESS = "15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý.", PARTS = ["Bài 1 (1,5 điểm)", "Bài 2 (1 điểm)", "Bài 3 (1,5 điểm)", "Bài 4 (1 điểm)", "Bài 5 (1 điểm)", "Bài 6. Toán thực tế (1 điểm)", "Bài 7 (3 điểm)"];
+    const ESS = "15 câu tự luận: bạn chấm ngay sau khi nộp, theo thang điểm của từng ý.";
     const page = (g) => !!g && g.quizzing && !g.qcard && g.inputs === 0 && g.top === "qzTimer,qzSubmit" && /^Còn \d+:\d\d$/.test(g.timer) && g.label === "Toán 9 · Thi thử vào 10 · Đề 1"
-      && g.intro === "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." && j(g.parts) === j(PARTS) && g.items === w.n && j(g.pts) === j(w.pts) && g.figs === w.figs && w.figs > 0
+      && g.intro === "7 bài, 10 điểm. Bạn làm ra giấy; nộp bài xong thì tự chấm từng bài." && j(g.parts) === j(w.parts) && g.parts.length === 7 && g.parts[0] === "Bài 1. Hàm số y = ax² (1,5 điểm)" && g.items === w.n && j(g.pts) === j(w.pts) && g.figs === w.figs && w.figs > 0
       && g.opts === 0 && g.end === "qzAllDone|btn main all-end|Làm xong, chấm bài" && g.last;
     const HEADS = ["Chấm bài: Bài 1 (1,5 điểm) · 1/7 bài", "Bài 2 →", "Chấm bài: Bài 2 (1 điểm) · 2/7 bài", "Bài 3 →", "Chấm bài: Bài 3 (1,5 điểm) · 3/7 bài", "Bài 4 →",
       "Chấm bài: Bài 4 (1 điểm) · 4/7 bài", "Bài 5 →", "Chấm bài: Bài 5 (1 điểm) · 5/7 bài", "Bài 6 →", "Chấm bài: Bài 6. Toán thực tế (1 điểm) · 6/7 bài", "Bài 7 →", "Chấm bài: Bài 7 (3 điểm) · 7/7 bài"];
@@ -8780,7 +8783,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      - L64: "Đề thử nghiệm" lớp 6 (đủ dạng câu, đoạn đọc, hình) và "Tiếng Anh 4 · Cuối kì I · Đề 2", ôn luyện: mỗi dạng có câu sai một phần
        (4 ý: b, d; nối cột: đổi hai cặp đầu; sắp xếp: đổi hai ô đầu; dạng khác: sai), câu đúng, câu bỏ qua. "Câu cần xem lại" và #qzPeek
        có hình, tên đoạn đọc (đóng sẵn), chữ của bốn ý, từng cặp, thứ tự đúng; dấu ✓, ✗ đúng ý, "bạn chọn …", "bạn nối …" chỉ ở chỗ sai; dòng
-       tóm tắt của ba dạng đó ghi số ý đúng, không có thẻ <s>; câu bỏ trống không có dấu.
+       tóm tắt của ba dạng đó ghi số ý đúng, không có thẻ <s>; câu bỏ trống không có dấu, "(bỏ trống)" không gạch ở mọi dạng (Phiên UX31).
      - L65: a) thẻ của con "… · tuần này chưa ôn …"; b) con cả tuần chưa làm bài nào khi đang thi (Linh chưa có kết quả nào, Tú có từ tuần trước):
        báo cáo tuần chỉ một câu khuyên "Mỗi ngày làm một đề của môn thi trước." (Phiên UX31; "bắt đầu nhẹ nhàng", "bắt đầu lại nhẹ nhàng" khi còn
        xa thi ở bước UX31);
@@ -8976,7 +8979,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       await noVi("màn kết quả"); await check(`${id}, màn kết quả, mở mọi câu`);
       // chữ mong đợi của một câu: đoạn đọc, số hình, các dòng ✓/✗ (dấu + chữ), thứ tự đúng
       const wantOf = ({ q, how }) => {
-        const type = q.type || "mc", miss = how === "skip", mk = (ok, s) => (miss ? "" : ok ? "✓" : "✗") + s, w = { psg: q.p ? P[q.p].title : "", fig: q.svg ? 1 : 0, rows: [], ol: [], s: /^(tf4|match|order)$/.test(type) ? 0 : 1 };
+        const type = q.type || "mc", miss = how === "skip", mk = (ok, s) => (miss ? "" : ok ? "✓" : "✗") + s, w = { psg: q.p ? P[q.p].title : "", fig: q.svg ? 1 : 0, rows: [], ol: [], s: miss || /^(tf4|match|order)$/.test(type) ? 0 : 1 }; // câu bỏ trống: chữ mờ, không gạch (UX31)
         if (type === "tf4") w.rows = q.o.map((s, k) => { const ok = how === "right" || k % 2 === 0; return mk(ok, `${"abcd"[k]}) ${s}${S.ans}${S.tf[+q.a[k]]}${ok || miss ? "" : S.chose + S.tf[+!q.a[k]]}`); });
         if (type === "match") w.rows = q.l.map((s, k) => { const ok = how === "right" || k > 1; return mk(ok, `${s} → ${q.r[k]}${ok || miss ? "" : S.matched + q.r[1 - k]}`); });
         if (type === "order") { w.ol = q.o; if (how === "part") w.rows = q.o.map((_, k) => mk(k > 1, `${k + 1}. ${q.o[k < 2 ? 1 - k : k]}`)); }

@@ -549,8 +549,9 @@ sub{font-size:max(13px,.75em);line-height:0;position:relative;top:.3em;vertical-
 .key-hint{margin:-4px 0 0;line-height:1.4}
 @media (hover:none) and (pointer:coarse){.key-hint{display:none}}
 /* ô điền (textarea một hàng) rộng theo chữ con đã gõ (Phiên UX31, X110): trống thì 9.2rem (147px) ở mọi câu, dài nhất hết hàng rồi xuống dòng
-   trong ô. Trình duyệt chưa có field-sizing thì js/quiz.js (growBlank) đặt width, height. vertical-align: middle để chữ trong ô ngang chữ của câu */
-.qtext .blank{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--acc);background:var(--acc-soft);border-radius:6px 6px 0 0;padding:2px 8px;width:9.2rem;min-width:9.2rem;max-width:100%;min-height:0;resize:none;overflow:hidden;vertical-align:middle;text-align:center}
+   trong ô. Trình duyệt chưa có field-sizing thì js/quiz.js (growBlank) đặt width, height. vertical-align: middle để chữ trong ô ngang chữ của câu;
+   margin để viền focus không chạm chữ xung quanh */
+.qtext .blank{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--acc);background:var(--acc-soft);border-radius:6px 6px 0 0;padding:2px 8px;margin:4px 2px;width:9.2rem;min-width:9.2rem;max-width:calc(100% - 4px);min-height:0;resize:none;overflow:hidden;vertical-align:middle;text-align:center}
 @supports (field-sizing:content){.qtext .blank{field-sizing:content;width:auto}}
 .fb{border-radius:12px;padding:12px 14px;font-weight:600;overflow-wrap:anywhere}
 .fb.ok{background:var(--ok-soft);color:var(--ok)}
