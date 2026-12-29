@@ -88,7 +88,8 @@ Tách từ CLAUDE.md (Phiên D2). `esc()`, `nbNum()`, `Quiz.svg`, giữ dữ li�
 - Đề “Ôn chủ đề” `#/chu-de/<khối>/<mã môn>/<chủ đề>` (`renderTopic`): kho `Quiz.topicBank(srcs, topic, meta)` (câu cùng chủ đề trong mọi đề có sẵn của khối, môn; bỏ tự luận, câu trùng; đề tự soạn không rút), rút `Quiz.TOPIC_N` (10) câu bằng `Quiz.draw`; nút ghi số câu thật (`topicN`, `TXT.topicGo(t, n)`: “Ôn 3 câu: …”).
 - Lưu như đề, `refId` = `topicRef(khối, mã môn, chủ đề)` (`"chu-de:<khối>:<mã môn>:<chủ đề>"`, cắt ở 80 kí tự); không tính vào tiến độ kì thi. Lối vào: tab Bài ôn (`?cach=on-luyen`: vào thẳng câu 1), `#weakTopics` ở tab Kết quả, `#qzTopics` ở màn kết quả đề có sẵn (`opts.topicHref`).
 - Lượt dừng giữa chừng (`mode: "part"`) không tính là đã ôn chủ đề (`topicState`). Chủ đề hay sai (`weakTopicsOf`; báo cáo, tin nhắn: `weakNow`) từ `WEAK_MIN` (2) câu sai; lượt Ôn chủ đề đạt 80% thì bỏ các câu sai trước đó. Màn kết quả có `#qzNext` “Ôn tiếp: …” (`opts.nextTopic()`, `nextTopicOf`; UX30). Đề trộn đọc thêm lịch sử câu của các lượt Ôn chủ đề cùng khối, môn (`poolHist`, X68).
-- Chi tiết: `docs/TINH-NANG.md`, mục 9.17; kiểm thử: `tests/README.md`, mục 4.33, 4.63.
+- **Chủ đề gộp** (K8): một chủ đề hiện ra lấy câu của nhiều chủ đề, cả ở file lớp dưới (bảng `ONTAP_TOPIC_GROUPS`). Mã đề, địa chỉ, tên, số câu của chủ đề luôn lấy qua `topicRef`, `topicHref`, `topicName`, `topicN` (đổi tên cũ thành tên nhóm), so mã kết quả bằng `isRef`; không tự ghép chuỗi. Câu bị báo sai ghi `q.src` (có thể là đề lớp dưới, đề `topicOnly`).
+- Chi tiết: `docs/TINH-NANG.md`, mục 9.17; kiểm thử: `tests/README.md`, mục 4.33, 4.63, 4.71.
 
 ### Thanh trên và lối vào Lịch thi
 - Thanh trên (`drawWho`) ở mọi vai trò chỉ có logo SVG Khối ghép có mũ (`.brand`, cao 40px, tô `--brand`, `--sun`) và nút tài khoản (`#whoBtn`); khẩu hiệu “Ôn luyện mỗi ngày” sau vạch (`.tagline`) chỉ ở màn chưa chọn người học, admin.html ghi “Trang admin”.

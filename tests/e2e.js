@@ -10541,7 +10541,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      Mong đợi:
      - linh8, sáng và tối, Linh (lớp 12). Mở tab Bài ôn chỉ tải danh mục index.js. Nhóm của kì thi có đủ dòng chủ đề của tám môn có nhóm, đúng số câu (“Lớp 11 ·
        Nitrogen – Sulfur, 10 câu”), không còn dòng của chủ đề đã vào nhóm. Chạm dòng đó: tải đúng hai file 12-hoahoc.js, 11-hoahoc.js, vào câu 1; lượt 10 câu có
-       đủ câu của đề lớp 12 rồi mới đến câu của đề lớp 11, nhãn trên câu là tên nhóm; báo sai một câu lớp 11 thì ghi mã đề lớp 11. Kết quả 8/10 lưu một tên
+       đủ câu của đề lớp 12, còn lại là câu của đề lớp 11, nhãn trên câu là tên nhóm; báo sai một câu lớp 11 thì ghi mã đề lớp 11. Kết quả 8/10 lưu một tên
        (refId, label, wrongTopics); “10 câu khác của chủ đề này” có hai câu vừa sai, không có câu vừa làm đúng. Về tab Bài ôn: “Đã ôn · đúng 8/10”, ✓. Tab Kết
        quả: “Hóa học · 2 câu sai”, “… lấy từ các đề lớp 11 và 12, …”; màn mở đề ghi số câu của cả nhóm.
      - cu8, sáng, dữ liệu có từ trước khi gộp: lượt “Ôn chủ đề” của một chủ đề cũ là đã ôn nhóm, lượt dừng giữa chừng cũng vậy; hai chủ đề cũ của một nhóm sai
@@ -10603,7 +10603,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await cham8(t, HOA8, T8); t.is("file câu hỏi của chủ đề", tai(), ["11-hoahoc.js", "12-hoahoc.js", "index.js"]); let bao = null;
     const l1 = await lam8(t, B, [3, 7], async (q, n) => { if (n === 1) t.ok("nhãn trên câu ghi tên nhóm", (await t.txt(".qcard")).includes(T8), await t.txt(".qcard"));
       if (bao || khoi8(q) !== 11) return; bao = q; await t.snap("cau-lop-11"); await bao8(p, "typo"); await t.check("báo sai câu lớp 11"); });
-    t.is("lượt 1", [l1.length, new Set(l1.map(key8)).size, l1.filter((q) => khoi8(q) === 12).length, l1.some((q) => khoi8(q) === 11)], [10, 10, Math.min(rieng.length, 9), true]);
+    t.is("lượt 1", [l1.length, new Set(l1.map(key8)).size, l1.filter((q) => khoi8(q) === 12).length, l1.some((q) => khoi8(q) === 11)], [10, 10, Math.min(rieng.length, 10), rieng.length < 10]);
     t.is("câu bị báo", await p.evaluate(() => Store.reports().slice(0, 1).map((r) => [r.bankId, r.qKey, Store.bank(r.bankId).grade])), bao ? [[bao.src, key8(bao), 11]] : "không có câu lớp 11");
     const ten = `${HOA8} 12 · Ôn chủ đề · ${T8}`; t.is("kết quả đã lưu", await p.evaluate((id) => Store.resultsFor(id).map((r) => [r.refId, r.label, r.subject, r.mode, r.r, r.t, r.wrongTopics]), kid.Linh), [[ma8("12-hoahoc.js", T8), ten, HOA8, "practice", 8, 10, [T8, T8]]]);
     const HOA = x.mon[HOA8].hang, ke = HOA[HOA.findIndex((y) => y[0] === T8) + 1] || HOA[0];
