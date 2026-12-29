@@ -1,10 +1,12 @@
 // Đọc và soát đề Ngữ văn soạn theo đề kiểm tra chung của Sở: phần dùng chung của các script tests/theoso-van<khối>-<kì>.js (từ Phiên N12-dc1-van,
-// gom từ tests/theoso-van9-ck1.js; đang dùng ở script đó và tests/theoso-van12-ck1.js). Không phải script kiểm tra, tests/chay-mon.js không chạy riêng.
+// gom từ tests/theoso-van9-ck1.js; đang dùng ở script đó, tests/theoso-van9-ck2.js, tests/theoso-van12-ck1.js). Không phải script kiểm tra,
+// tests/chay-mon.js không chạy riêng.
 // - Chữ của câu, văn bản: deBai (đề bài bỏ nhãn “Câu N. ”), tenVB (tên văn bản, bỏ tên phần và loại), chu (đề bài, gợi ý, từng ý thang chấm), soChu (số
 //   chữ), gon (chữ thường, bỏ dấu câu, thêm khoảng trắng hai đầu để tìm cả từ), trongNgoac (các chữ trong «»), boChuThich (bỏ dòng chú thích cuối văn
 //   bản), khoTho (các khổ, mỗi khổ một mảng dòng), cacDoan (các đoạn đánh số), cauDau (câu mở đầu của đoạn), baiMau (bài mẫu đủ số chữ), coDu.
-// - Tiếng, thanh, vần: tieng, thanh, van. Luật thơ: songThatLucBat (Tri thức ngữ văn 9, Bài 2) trả về các cặp tiếng hiệp vần; tuTuyet (thất ngôn tứ
-//   tuyệt: tiếng 2, 4, 6 theo luật, niêm, thanh cuối dòng) trả về ba tiếng cuối dòng 1, 2, 4.
+// - Tiếng, thanh, vần: tieng, thanh, van, hiepVan. Luật thơ: songThatLucBat (Tri thức ngữ văn 9, Bài 2) trả về các cặp tiếng hiệp vần; tuTuyet (thất ngôn
+//   tứ tuyệt: tiếng 2, 4, 6 theo luật, niêm, thanh cuối dòng) trả về ba tiếng cuối dòng 1, 2, 4; thoDeuTieng (thơ sáu, bảy, tám chữ chia khổ bốn dòng:
+//   Tri thức ngữ văn 9, Bài 7) trả về kiểu vần (liền, cách) và các cặp tiếng hiệp vần của từng khổ.
 // - choKi({ Quiz, BANKS, EVENTS, KHUNG, POOL, khoi, suKien, tenKi, nam, dot }) → các bước soát của một kì:
 //   soatKhung(b): danh mục (tên, mã, khối, 90 phút, pts 10, không pool, chỉ gắn kì suKien, không ở from của đề ngẫu nhiên nào); hai phần, chủ đề, mức,
 //     điểm từng câu; thang chấm 0,25 / 0,5 / 1, tổng bằng pt, thang câu viết đi qua đúng mốc từng khối của thang thật; văn bản (mã, tên, loại, độ dài);
@@ -69,6 +71,17 @@ const tuTuyet = (D, o) => {
   return [c[0], c[1], c[3]];
 };
 
+// hiệp vần: cùng vần, cùng thanh bằng hoặc cùng thanh trắc
+const hiepVan = (a, b) => van(a) === van(b) && thanh(a) === thanh(b);
+// kiểm thơ sáu, bảy, tám chữ chia khổ bốn dòng (n tiếng mỗi dòng, vần chân) → từng khổ { kieu: "liền" | "cách", cap: [[tiếng, tiếng, dòng, dòng], …] }
+const thoDeuTieng = (K, n, o) => K.map((k, g) => {
+  assert.equal(k.length, 4, `${o}, khổ ${g + 1}: bốn dòng`);
+  const c = k.map((l, i) => { const x = tieng(l); assert.equal(x.length, n, `${o}, khổ ${g + 1}, dòng ${i + 1}: số tiếng`); return x[n - 1]; });
+  const cap = (ds) => ds.filter(([i, j]) => hiepVan(c[i], c[j])).map(([i, j]) => [c[i], c[j], i + 1, j + 1]), lien = cap([[0, 1], [2, 3]]), cach = cap([[0, 2], [1, 3]]);
+  assert.ok(lien.length + cach.length > 0, `${o}, khổ ${g + 1}: không cặp tiếng cuối dòng nào hiệp vần (${c.join(", ")})`);
+  return lien.length > cach.length ? { kieu: "liền", cap: lien } : { kieu: "cách", cap: cach };
+});
+
 /* ---------- các bước soát của một kì ---------- */
 const choKi = ({ Quiz, BANKS, EVENTS, KHUNG, POOL, khoi, suKien, tenKi, nam, dot }) => {
   const M = POOL.pool.matrix, maCau = (b, i) => KHUNG[b.id].ma + "#" + (i + 1);
@@ -127,4 +140,4 @@ const choKi = ({ Quiz, BANKS, EVENTS, KHUNG, POOL, khoi, suKien, tenKi, nam, dot
   return { soatKhung, soatDeTai, soatTrich, doLo, xemLo, maCau };
 };
 
-module.exports = { P1, P2, sum, gan, deBai, tenVB, chu, soChu, gon, trongNgoac, boChuThich, khoTho, cacDoan, cauDau, coDu, baiMau, tieng, thanh, van, songThatLucBat, tuTuyet, choKi };
+module.exports = { P1, P2, sum, gan, deBai, tenVB, chu, soChu, gon, trongNgoac, boChuThich, khoTho, cacDoan, cauDau, coDu, baiMau, tieng, thanh, van, hiepVan, songThatLucBat, tuTuyet, thoDeuTieng, choKi };
