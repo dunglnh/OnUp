@@ -929,6 +929,12 @@ window.ONTAP_SEED_BANKS = [
       "Tên viết tắt các tổ chức quốc tế": [1, 1, 0], "Lựa chọn câu đơn hoặc câu ghép": [0, 1, 0], "Các kiểu câu ghép": [1, 0, 0],
       "Biến đổi cấu trúc câu": [1, 1, 0], "Mở rộng cấu trúc câu": [1, 1, 0], "Sự phát triển của từ vựng": [1, 0, 0], "Biện pháp tu từ": [1, 0, 0],
       "Viết": [0, 0, 1] } } },
+  /* Ngữ văn 9 · Cuối năm · đề soạn theo khung đề kiểm tra chung cuối kì I năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N9-dc2-van): hai Sở
+     chưa công bố cấu trúc cuối kì II nên giữ khung của van9-ck1-hn2026, van9-ck1-hcm2026, đổi kiến thức sang học kì II (Hà Nội: thơ tám chữ, nghị luận
+     xã hội khoảng 400 chữ; TP.HCM: văn bản nghị luận xã hội, phân tích một truyện ngắn). Đề cố định, gắn vào ck2-l9, không ở from của
+     van9-ck2-ngau-nhien. Kiểm tra: tests/theoso-van9-ck2.js. */
+  { id: "van9-ck2-hn2026", title: "Ngữ văn 9 · Cuối năm · Theo đề Hà Nội 2026", grade: 9, subject: "Ngữ văn", minutes: 90, n: 6, file: "9-van.js", pts: 10 },
+  { id: "van9-ck2-hcm2026", title: "Ngữ văn 9 · Cuối năm · Theo đề TP.HCM 2026", grade: 9, subject: "Ngữ văn", minutes: 90, n: 6, file: "9-van.js", pts: 10 },
 
   /* Ngữ văn 9 · Thi thử vào 10 (đề tính điểm, Phiên K5; Phiên N9-vao10-van). Khung đề theo đề minh hoạ tuyển sinh lớp 10 của TP.HCM
      năm 2026: 120 phút, 10 điểm; Phần I một văn bản văn học (đọc hiểu 3 điểm, đoạn văn nghị luận văn học khoảng 200 chữ 2 điểm),
