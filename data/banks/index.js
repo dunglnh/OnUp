@@ -2049,6 +2049,10 @@ window.ONTAP_SEED_BANKS = [
       "Nguyên hàm": [1, 0, 0], "Tích phân": [1, 1, 0], "Ứng dụng hình học của tích phân": [0, 1, 1], "Phương trình mặt phẳng": [1, 0, 1],
       "Phương trình đường thẳng trong không gian": [1, 0, 0], "Công thức tính góc trong không gian": [2, 1, 1], "Phương trình mặt cầu": [2, 2, 1],
       "Xác suất có điều kiện": [1, 2, 1], "Công thức xác suất toàn phần và công thức Bayes": [1, 1, 2] } } },
+  /* Toán 12 · Cuối năm · đề soạn theo khung đề kiểm tra chung năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N12-dc2-toan). Khung như hai
+     đề cuối kì I theo đề của Sở: 90 phút, 10 điểm; 12 câu nhiều lựa chọn 0,25 điểm, 4 câu đúng sai bốn ý 1 điểm (0,1 – 0,25 – 0,5 – 1), 6 câu
+     trả lời ngắn 0,5 điểm; kiến thức học kì II (Bài 11–19). Đề cố định, gắn vào ck2-l12, không ở from của toan12-ck2-ngau-nhien. Kiểm tra:
+     tests/theoso-toan12-ck2.js. */
   { id: "toan12-ck2-hn2026", title: "Toán 12 · Cuối năm · Theo đề Hà Nội 2026", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
   { id: "toan12-ck2-hcm2026", title: "Toán 12 · Cuối năm · Theo đề TP.HCM 2026", grade: 12, subject: "Toán", minutes: 90, n: 22, file: "12-toan.js", pts: 10 },
 
