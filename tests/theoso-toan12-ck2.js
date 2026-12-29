@@ -8,7 +8,7 @@
 // dặn; Quiz.grade.
 // Tính lại mọi đáp án từ số liệu trong đề: nguyên hàm thử bằng đạo hàm số; tích phân của đa thức bằng số hữu tỉ, còn lại bằng số; mặt phẳng, đường thẳng, khoảng
 // cách, mặt cầu bằng số hữu tỉ; góc theo định nghĩa; xác suất bằng phân số trên bốn biến cố sơ cấp hoặc đếm trên không gian mẫu liệt kê; từng lựa chọn, từng ý
-// đúng/sai, đáp số. Đọc lại mọi hình (đồ thị và phần tô trên lưới, đường gấp khúc, cầu dây văng, hội trường, mặt bàn, giọt nước, lăng trụ, khối gỗ, cây nến, mái
+// đúng/sai, đáp số. Đọc lại mọi hình (đồ thị và phần tô trên lưới, đường gấp khúc, cầu dây văng, khung đèn hình hộp, mặt bàn, giọt nước, lăng trụ, khối gỗ, cây nến, mái
 // vòm, sơ đồ hình cây, bảng); đẳng thức bằng số, đẳng thức của hàm số trong lời giải.
 // Rồi: lựa chọn đúng không nổi bật, kiểu Đ/S không lặp ở cả hai đề; không dùng điều Toán 12 không dạy (KHONG_DAY), không lặp bối cảnh của đề thật và của hai đề
 // cuối kì I (BOI_CANH); đáp án không trùng câu cùng chủ đề của kho, không lộ ở câu khác (DO_LO=1 in ra); đề bài không chuỗi 6 từ nào trùng đề bài câu khác của
