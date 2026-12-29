@@ -515,7 +515,8 @@ assert.deepEqual(lo.concat(loKhac), DA_XEM, "đáp án có ở câu hiện cùng
 /* ---------- không chép sách: so với chữ OCR (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
-const TRICH = []; // câu trích nguyên văn được phép trùng sách (không có)
+// câu trích nguyên văn được phép trùng sách, trùng kho khác: hai dòng «Tống biệt hành» (Thâm Tâm) ở đề 1, câu 23; đề van12-ck2-hcm2026 in cả đoạn thơ có hai dòng này
+const TRICH = ["Bóng chiều không thắm, không vàng vọt", "Sao đầy hoàng hôn trong mắt trong"];
 // tên riêng nhiều chữ: gộp thành một từ trước khi so
 const GOP = ["Nam Cao", "Phạm Hầu", "Nguyễn Vỹ", "Nguyễn Khuyến", "Sê-khốp", "Ca-stan-ca", "Rin-cơ", "Tản Đà", "Hàn Mặc Tử", "Nguyễn Bính", "Thâm Tâm", "Lê Anh Xuân", "Ta-go", "Vọng hải đài", "Cuốc kêu cảm hứng",
   "Vườn Bách thảo Pa-ri", "Một đám cưới"];
