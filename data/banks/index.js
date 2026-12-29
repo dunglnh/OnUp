@@ -1722,6 +1722,12 @@ window.ONTAP_SEED_BANKS = [
       "Đọc hiểu": [3, 2, 2], "Đại từ": [1, 1, 0], "Kết từ": [1, 0, 0], "Từ đồng nghĩa": [0, 1, 1], "Từ đa nghĩa": [0, 1, 0], "Câu ghép": [0, 1, 1],
       "Cách nối các vế câu ghép": [1, 0, 0], "Viết hoa danh từ chung": [1, 0, 0], "Viết tên người, tên địa lí nước ngoài": [1, 1, 1],
       "Dấu gạch ngang": [1, 1, 0], "Liên kết câu trong đoạn văn": [1, 0, 1], "Viết": [0, 0, 1] } } },
+  /* Tiếng Việt 5 · Cuối năm · đề soạn theo khung đề kiểm tra chung cuối kì I năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên
+     N5-dc2-toan-tv). Khung như tv5-ck1-hn2026, tv5-ck1-hcm2026, kiến thức học kì II: Hà Nội 60 phút, 10 câu về một bài đọc, viết một đoạn văn;
+     TP.HCM 70 phút, 11 câu về một bài thơ, viết một đoạn văn hoặc bài văn; mỗi nơi chọn một trong hai đề viết. Điểm quy về thang 10: đọc hiểu và
+     kiến thức tiếng Việt 5, viết 5. Đề cố định, gắn vào ck2-l5, không ở from của tv5-ck2-ngau-nhien. Kiểm tra: tests/theoso-toan-tv5-ck2.js. */
+  { id: "tv5-ck2-hn2026", title: "Tiếng Việt 5 · Cuối năm · Theo đề Hà Nội 2026", grade: 5, subject: "Tiếng Việt", minutes: 60, n: 14, file: "5-tv.js", pts: 10, auto: 3.5 },
+  { id: "tv5-ck2-hcm2026", title: "Tiếng Việt 5 · Cuối năm · Theo đề TP.HCM 2026", grade: 5, subject: "Tiếng Việt", minutes: 70, n: 13, file: "5-tv.js", pts: 10, auto: 2 },
   /* Tiếng Việt 5 · Kiểm tra giữa học kì I (Kết nối tri thức, Tiếng Việt 5 tập một, tuần 1–8, Bài 1–16; Phiên N5-gk1-tv). Kì đã
      thi (2–13/11/2026), đề dùng cho năm học 2027–2028. Kho câu = 53 câu riêng trong file (4 đoạn đọc, 5 câu Viết) + 50 câu của 2 đề
      cố định, câu nào cũng có mức độ. Ma trận [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu, trong đó 7 câu Đọc hiểu
@@ -3181,6 +3187,12 @@ window.ONTAP_SEED_BANKS = [
       "Các đơn vị đo thời gian": [1, 1, 0], "Cộng, trừ số đo thời gian": [1, 0, 1], "Nhân, chia số đo thời gian với một số": [0, 1, 0],
       "Vận tốc": [1, 0, 1], "Quãng đường, thời gian của một chuyển động đều": [1, 1, 1], "Thu thập, phân loại, sắp xếp các số liệu": [1, 0, 0],
       "Biểu đồ hình quạt tròn": [1, 1, 1], "Tỉ số của số lần lặp lại một sự kiện": [1, 1, 0] } } },
+  /* Toán 5 · Cuối năm · đề soạn theo khung đề kiểm tra chung cuối kì I năm 2026 của Hà Nội, TP.HCM (đề tính điểm, Phiên N5-dc2-toan-tv).
+     Khung như toan5-ck1-hn2026, toan5-ck1-hcm2026, kiến thức học kì II: Hà Nội 40 phút, trắc nghiệm 8 câu 4 điểm, tự luận 4 bài 6 điểm; TP.HCM
+     35 phút, trắc nghiệm 6 ý 3 điểm, tự luận 6 ý 7 điểm. n là số câu trong app (câu đúng/sai hai ý tính hai câu, bài nhiều ý tính từng ý). Đề cố
+     định, gắn vào ck2-l5, không ở from của toan5-ck2-ngau-nhien. Kiểm tra: tests/theoso-toan-tv5-ck2.js. */
+  { id: "toan5-ck2-hn2026", title: "Toán 5 · Cuối năm · Theo đề Hà Nội 2026", grade: 5, subject: "Toán", minutes: 40, n: 17, file: "5-toan.js", pts: 10, auto: 7 },
+  { id: "toan5-ck2-hcm2026", title: "Toán 5 · Cuối năm · Theo đề TP.HCM 2026", grade: 5, subject: "Toán", minutes: 35, n: 12, file: "5-toan.js", pts: 10, auto: 5 },
   /* Toán 5 · Kiểm tra giữa học kì I (Kết nối tri thức, Toán 5 tập một, Bài 1–18; Phiên N5-gk1-toan). Kì đã thi (2–13/11/2026),
      đề dùng cho năm học 2027–2028. Kho câu = 50 câu riêng trong file + 50 câu của 2 đề cố định, câu nào cũng có mức độ. Ma trận
      [Biết, Hiểu, Vận dụng] theo Thông tư 27/2020: 10 – 8 – 7 câu trên 13 chủ đề: Chủ đề 1 (ôn tập và bổ sung) 13 câu, Chủ đề 2 (số
@@ -4017,26 +4029,26 @@ window.ONTAP_SEED_TOPICS = {
     ["Phân số thập phân", 10, "gk1 ck1"], ["Hỗn số", 17, "gk1 ck1"], ["Cộng, trừ phân số", 11, "gk1 ck1"], ["Số thập phân", 19, "gk1 ck1"],
     ["So sánh số thập phân", 18, "gk1 ck1"], ["Viết số đo dưới dạng số thập phân", 16, "gk1 ck1"], ["Làm tròn số thập phân", 14, "gk1 ck1"],
     ["Đơn vị đo diện tích", 23, "gk1 ck1"], ["Cộng, trừ số thập phân", 12, "ck1"], ["Nhân số thập phân", 13, "ck1"],
-    ["Chia số thập phân", 13, "ck1 ck2"], ["Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001", 10, "ck1"], ["Hình tam giác", 12, "ck1"],
-    ["Hình thang", 13, "ck1 ck2"], ["Hình tròn", 17, "ck1 ck2"], ["Tỉ số, tỉ số phần trăm", 12, "gk2 ck2"], ["Tỉ lệ bản đồ", 10, "gk2"],
+    ["Chia số thập phân", 14, "ck1 ck2"], ["Nhân, chia với 10; 100; 1 000; 0,1; 0,01; 0,001", 10, "ck1"], ["Hình tam giác", 12, "ck1"],
+    ["Hình thang", 13, "ck1 ck2"], ["Hình tròn", 18, "ck1 ck2"], ["Tỉ số, tỉ số phần trăm", 14, "gk2 ck2"], ["Tỉ lệ bản đồ", 10, "gk2"],
     ["Tìm hai số khi biết tổng và tỉ số", 12, "gk2 ck2"], ["Tìm hai số khi biết hiệu và tỉ số", 10, "gk2"],
-    ["Tìm tỉ số phần trăm của hai số", 10, "gk2"], ["Tìm giá trị phần trăm của một số", 12, "gk2 ck2"], ["Máy tính cầm tay", 10, "gk2"],
-    ["Thể tích của một hình", 10, "gk2"], ["Xăng-ti-mét khối, đề-xi-mét khối", 10, "gk2"], ["Mét khối", 12, "gk2 ck2"],
-    ["Hình khai triển", 10, "gk2"], ["Diện tích xung quanh, toàn phần của hình hộp chữ nhật", 12, "gk2 ck2"],
-    ["Diện tích xung quanh, toàn phần của hình lập phương", 10, "gk2"], ["Thể tích của hình hộp chữ nhật", 12, "gk2 ck2"],
-    ["Thể tích của hình lập phương", 10, "gk2"], ["Các đơn vị đo thời gian", 10, "ck2"], ["Cộng, trừ số đo thời gian", 10, "ck2"],
-    ["Nhân, chia số đo thời gian với một số", 10, "ck2"], ["Vận tốc", 10, "ck2"], ["Quãng đường, thời gian của một chuyển động đều", 12, "ck2"],
-    ["Thu thập, phân loại, sắp xếp các số liệu", 10, "ck2"], ["Biểu đồ hình quạt tròn", 12, "ck2"],
-    ["Tỉ số của số lần lặp lại một sự kiện", 10, "ck2"], ["Ôn tập số tự nhiên", 10, "gk1"], ["Ôn tập các phép tính với số tự nhiên", 10, "gk1"],
+    ["Tìm tỉ số phần trăm của hai số", 10, "gk2"], ["Tìm giá trị phần trăm của một số", 13, "gk2 ck2"], ["Máy tính cầm tay", 10, "gk2"],
+    ["Thể tích của một hình", 10, "gk2"], ["Xăng-ti-mét khối, đề-xi-mét khối", 10, "gk2"], ["Mét khối", 14, "gk2 ck2"],
+    ["Hình khai triển", 10, "gk2"], ["Diện tích xung quanh, toàn phần của hình hộp chữ nhật", 14, "gk2 ck2"],
+    ["Diện tích xung quanh, toàn phần của hình lập phương", 10, "gk2"], ["Thể tích của hình hộp chữ nhật", 13, "gk2 ck2"],
+    ["Thể tích của hình lập phương", 10, "gk2"], ["Các đơn vị đo thời gian", 13, "ck2"], ["Cộng, trừ số đo thời gian", 12, "ck2"],
+    ["Nhân, chia số đo thời gian với một số", 13, "ck2"], ["Vận tốc", 12, "ck2"], ["Quãng đường, thời gian của một chuyển động đều", 12, "ck2"],
+    ["Thu thập, phân loại, sắp xếp các số liệu", 10, "ck2"], ["Biểu đồ hình quạt tròn", 13, "ck2"],
+    ["Tỉ số của số lần lặp lại một sự kiện", 11, "ck2"], ["Ôn tập số tự nhiên", 10, "gk1"], ["Ôn tập các phép tính với số tự nhiên", 10, "gk1"],
     ["Ôn tập phân số", 10, "gk1"], ["Ôn tập các phép tính với phân số", 10, "gk1"], ["Ôn tập hình học và đo lường", 10, "gk1"]
   ],
   "5-tv.js": [
-    ["Đọc hiểu", 122, "gk1 ck1 gk2 ck2"], ["Danh từ, động từ, tính từ", 22, "gk1 ck1"], ["Đại từ", 45, "gk1 ck1 ck2"],
+    ["Đọc hiểu", 132, "gk1 ck1 gk2 ck2"], ["Danh từ, động từ, tính từ", 22, "gk1 ck1"], ["Đại từ", 45, "gk1 ck1 ck2"],
     ["Từ đồng nghĩa", 34, "gk1 ck1 ck2"], ["Từ đa nghĩa", 30, "gk1 ck1 ck2"], ["Sử dụng từ điển", 10, "ck1"], ["Dấu gạch ngang", 17, "ck1 ck2"],
     ["Biện pháp điệp từ, điệp ngữ", 10, "ck1"], ["Kết từ", 12, "ck1 ck2"], ["Câu đơn và câu ghép", 12, "gk2"],
-    ["Cách nối các vế câu ghép", 20, "gk2 ck2"], ["Câu ghép", 16, "gk2 ck2"], ["Liên kết câu bằng cách lặp từ ngữ", 10, "gk2"],
+    ["Cách nối các vế câu ghép", 21, "gk2 ck2"], ["Câu ghép", 19, "gk2 ck2"], ["Liên kết câu bằng cách lặp từ ngữ", 10, "gk2"],
     ["Liên kết câu bằng từ ngữ nối", 10, "gk2"], ["Liên kết câu bằng từ ngữ thay thế", 10, "gk2"],
-    ["Liên kết câu trong đoạn văn", 16, "gk2 ck2"], ["Viết hoa danh từ chung", 10, "ck2"], ["Viết tên người, tên địa lí nước ngoài", 12, "ck2"]
+    ["Liên kết câu trong đoạn văn", 18, "gk2 ck2"], ["Viết hoa danh từ chung", 11, "ck2"], ["Viết tên người, tên địa lí nước ngoài", 13, "ck2"]
   ],
   "6-congnghe.js": [
     ["Khái quát về nhà ở", 20, "gk1 ck1"], ["Xây dựng nhà ở", 20, "gk1 ck1"], ["Ngôi nhà thông minh", 36, "gk1 ck1"],
