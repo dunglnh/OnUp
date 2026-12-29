@@ -1,5 +1,5 @@
 // Đọc và soát đề Ngữ văn soạn theo đề kiểm tra chung của Sở: phần dùng chung của các script tests/theoso-van<khối>-<kì>.js (từ Phiên N12-dc1-van,
-// gom từ tests/theoso-van9-ck1.js; đang dùng ở script đó, tests/theoso-van9-ck2.js, tests/theoso-van12-ck1.js). Không phải script kiểm tra,
+// gom từ tests/theoso-van9-ck1.js; đang dùng ở script đó, tests/theoso-van9-ck2.js, tests/theoso-van12-ck1.js, tests/theoso-van12-ck2.js). Không phải script kiểm tra,
 // tests/chay-mon.js không chạy riêng.
 // - Chữ của câu, văn bản: deBai (đề bài bỏ nhãn “Câu N. ”), tenVB (tên văn bản, bỏ tên phần và loại), chu (đề bài, gợi ý, từng ý thang chấm), soChu (số
 //   chữ), gon (chữ thường, bỏ dấu câu, thêm khoảng trắng hai đầu để tìm cả từ), trongNgoac (các chữ trong «»), boChuThich (bỏ dòng chú thích cuối văn
