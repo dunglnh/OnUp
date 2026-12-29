@@ -523,38 +523,60 @@
      giữa tên file câu hỏi data/banks/<khối>-<mã môn>.js. */
   const fileCode = (file) => String(file || "").replace(/^\d+-/, "").replace(/\.js$/, "");
   const topicKey = (t) => String(t == null ? "" : t).normalize("NFC").replace(/\s+/g, " ").trim();
-  const topicRef = (g, code, t) => ("chu-de:" + +g + ":" + code + ":" + topicKey(t)).slice(0, 80);
-  const topicHref = (g, code, t) => `#/chu-de/${+g}/${code}/${encodeURIComponent(topicKey(t))}`;
+  /* Nhóm chủ đề (Phiên K8, X114; bảng window.ONTAP_TOPIC_GROUPS của data/banks/index.js): một dòng chủ đề lấy câu của nhiều chủ đề, kể cả ở
+     file của lớp dưới. topicName: tên hiện ra của một chủ đề (chủ đề đã vào một nhóm mang tên của nhóm). Mọi mã đề, địa chỉ, tên chủ đề của
+     app đi qua hàm này, nên tên cũ (kết quả đã lưu, chủ đề sai của đề thi thử, địa chỉ cũ) tính vào nhóm. rawRef: mã đề theo đúng chữ của
+     chủ đề. OLD_REFS: mã đề của nhóm → mã đề cũ của các chủ đề đã vào nhóm (từng có đề "Ôn chủ đề" riêng). topicGrades: các khối góp câu. */
+  const GROUPS = window.ONTAP_TOPIC_GROUPS || {}, GROUP_OF = new Map();
+  const groupOf = (g, code, t) => {
+    const file = +g + "-" + code + ".js", k = file + "\n" + topicKey(t);
+    if (!GROUPS[file]) return null;
+    if (!GROUP_OF.has(k)) GROUP_OF.set(k, Quiz.topicGroup(GROUPS, file, t));
+    return GROUP_OF.get(k);
+  };
+  const topicName = (g, code, t) => { const x = groupOf(g, code, t); return x ? x.t : topicKey(t); };
+  const topicGrades = (g, code, t) => { const x = groupOf(g, code, t); return [...new Set([+g].concat(x ? x.from.map((y) => parseInt(y[0], 10)) : []))].sort((a, b) => a - b); };
+  const gradesAnd = (gs) => gs.join(", ").replace(/, (\d+)$/, " và $1"); // "10, 11 và 12"
+  const rawRef = (g, code, t) => ("chu-de:" + +g + ":" + code + ":" + topicKey(t)).slice(0, 80);
+  const topicRef = (g, code, t) => rawRef(g, code, topicName(g, code, t));
+  const topicHref = (g, code, t) => `#/chu-de/${+g}/${code}/${encodeURIComponent(topicName(g, code, t))}`;
+  const OLD_REFS = new Map(Object.entries(GROUPS).flatMap(([file, l]) => { const ref = (t) => rawRef(parseInt(file, 10), fileCode(file), t);
+    return l.map((x) => [ref(x.t), (x.from || []).filter((y) => y[0] === file).map((y) => ref(y[1]))]).filter((x) => x[1].length); }));
+  // kết quả r có phải của đề "Ôn chủ đề" ref không, kể cả lượt làm khi chủ đề chưa vào nhóm
+  const isRef = (r, ref, olds = OLD_REFS.get(ref)) => r.refId === ref || (!!olds && olds.includes(r.refId));
   // khối và mã môn của đề có sẵn mà một kết quả đến từ (đề cố định, đề ngẫu nhiên, đề "Ôn chủ đề"); đề tự soạn: null. Đề "Ôn chủ đề"
   // chỉ khi khối đó còn đề có sẵn của mã môn đó (mã môn đã bỏ, như tincn của lớp 4, 5 từ Phiên 9ad, L58: null, chủ đề không có link
   // tới trang "Không tìm thấy")
+  const TOPIC_SRC = new Map(); // nhớ theo mã đề: đề có sẵn không đổi khi app đang chạy, đề tự soạn luôn là null
   const topicSrc = (r) => {
-    const m = /^chu-de:(\d+):([a-z]+):/.exec(r.refId || "");
-    if (m) return Store.banks(+m[1]).some((b) => b.seed && fileCode(b.file) === m[2]) ? { g: +m[1], code: m[2] } : null;
-    const b = r.source === "bank" ? Store.bank(r.refId) : null;
-    return b && b.seed ? { g: +b.grade, code: fileCode(b.file) } : null;
+    const k = r.source + "|" + r.refId;
+    if (TOPIC_SRC.has(k)) return TOPIC_SRC.get(k);
+    const m = /^chu-de:(\d+):([a-z]+):/.exec(r.refId || ""), b = !m && r.source === "bank" ? Store.bank(r.refId) : null;
+    const src = m ? (Store.banks(+m[1]).some((x) => x.seed && fileCode(x.file) === m[2]) ? { g: +m[1], code: m[2] } : null) : b && b.seed ? { g: +b.grade, code: fileCode(b.file) } : null;
+    TOPIC_SRC.set(k, src);
+    return src;
   };
-  /* Chủ đề hay sai (X48; Phiên UX30, X98): [{ topic, subject, n, href, ref, count, redone }], gom theo (môn, chủ đề) từ wrongTopics của list
+  /* Chủ đề hay sai (X48; Phiên UX30, X98): [{ topic, subject, n, href, ref, count, grades, redone }], gom theo (môn, chủ đề) từ wrongTopics của list
      (kết quả app chấm, đã lọc theo thời gian: 30 ngày ở tab Kết quả, 7 ngày ở báo cáo tuần, gợi ý và tin nhắn). Chỉ ngân hàng câu hỏi ghi
-     chủ đề của câu sai; bài ôn dạng trang chỉ gửi điểm tổng.
+     chủ đề của câu sai; bài ôn dạng trang chỉ gửi điểm tổng. Chủ đề đã vào một nhóm tính cho nhóm (topicName, Phiên K8).
      - Hay sai: từ WEAK_MIN (2) câu sai; sai một câu thì chưa nói lên gì. Lượt đạt là lượt "Ôn chủ đề" làm hết của chủ đề đó (không phải
        "part"), đúng từ 80%, làm sau lần sai đầu tiên, lấy lượt gần nhất: chỉ đếm các câu sai sau lượt đó (n), các câu sai trước đó không
        tính nữa. Câu sai trong chính lượt đạt không tính (8/10 là đạt).
      - redone (nhãn "Đã ôn lại ✓" ở tab Kết quả, xếp cuối): không còn hay sai, trước lượt đạt đã sai từ WEAK_MIN câu (n) và lượt đạt trong 7
        ngày qua. Báo cáo tuần, gợi ý, tin nhắn chỉ lấy chủ đề hay sai (weakNow). Còn lại không có trong danh sách.
      Thứ tự: nhiều câu sai nhất trước. Chủ đề ôn được khi một kết quả của đề có sẵn cùng khối con ghi sai chủ đề đó (href: địa chỉ đề "Ôn chủ
-     đề", ref: mã đề đó, count: số câu của đề đó, topicN); chỉ có ở đề tự soạn thì href, ref rỗng, không có lượt đạt. */
+     đề", ref: mã đề đó, count: số câu của đề đó, topicN; grades: các khối góp câu); chỉ có ở đề tự soạn thì href, ref rỗng, không có lượt đạt. */
   const WEAK_MIN = 2;
   function weakTopicsOf(s, list) {
     const m = {}, at = (r) => new Date(r.at).getTime();
-    list.forEach((r) => (r.wrongTopics || []).forEach((t0) => {
-      const t = topicKey(t0), k = (r.subject || "") + "\n" + t, o = (m[k] = m[k] || { bad: [], x: { topic: t, subject: r.subject || "", n: 0, href: "", ref: "", count: 0, redone: false } }), x = o.x;
+    list.forEach((r) => { const src = (r.wrongTopics || []).length ? topicSrc(r) : null; (r.wrongTopics || []).forEach((t0) => {
+      const t = src ? topicName(src.g, src.code, t0) : topicKey(t0), k = (r.subject || "") + "\n" + t, o = (m[k] = m[k] || { bad: [], x: { topic: t, subject: r.subject || "", n: 0, href: "", ref: "", count: 0, grades: [], redone: false } }), x = o.x;
       o.bad.push(at(r));
-      const src = x.href ? null : topicSrc(r), count = src && src.g === +s.grade ? topicN(src.g, src.code, t) : 0;
-      if (count) Object.assign(x, { href: topicHref(src.g, src.code, t), ref: topicRef(src.g, src.code, t), count });
-    }));
+      const count = !x.href && src && src.g === +s.grade ? topicN(src.g, src.code, t) : 0;
+      if (count) Object.assign(x, { href: topicHref(src.g, src.code, t), ref: topicRef(src.g, src.code, t), count, grades: topicGrades(src.g, src.code, t) });
+    }); });
     return Object.values(m).map(({ bad, x }) => {
-      const first = Math.min(...bad), pass = x.ref ? list.filter((r) => r.refId === x.ref && !isPart(r) && pctR(r) >= 80 && at(r) > first).sort((a, b) => at(b) - at(a))[0] : null;
+      const first = Math.min(...bad), pass = x.ref ? list.filter((r) => isRef(r, x.ref) && !isPart(r) && pctR(r) >= 80 && at(r) > first).sort((a, b) => at(b) - at(a))[0] : null;
       const after = bad.filter((d) => !pass || d > at(pass)).length, before = pass ? bad.filter((d) => d < at(pass)).length : 0;
       if (after >= WEAK_MIN) return Object.assign(x, { n: after });
       return before >= WEAK_MIN && within([pass], 7).length ? Object.assign(x, { n: before, redone: true }) : null;
@@ -1119,7 +1141,7 @@
     const all = rows.map((x) => ({ t: x[0], n: Math.min(Quiz.TOPIC_N, x[1]), ref: topicRef(g, code, x[0]), href: topicHref(g, code, x[0]) }));
     return { list: all.filter((y) => y.n >= Quiz.TOPIC_MIN), few: all.filter((y) => y.n < Quiz.TOPIC_MIN) };
   }
-  const topicN = (g, code, t) => { const x = (SEED_TOPICS[+g + "-" + code + ".js"] || []).find((y) => topicKey(y[0]) === topicKey(t)); return x ? Math.min(Quiz.TOPIC_N, x[1]) : 0; };
+  const topicN = (g, code, t) => { const nm = topicName(g, code, t), x = (SEED_TOPICS[+g + "-" + code + ".js"] || []).find((y) => topicKey(y[0]) === nm); return x ? Math.min(Quiz.TOPIC_N, x[1]) : 0; };
   /* Chủ đề của một kì cho một khối: mỗi môn của kì (thứ tự của examItems: ô "Môn thi" của kì, rồi lịch thi của khối) một mục { subject,
      file, code, list, few } (topicRows; few theo thứ tự danh mục). Môn có đề ngẫu nhiên trong kì: chủ đề theo thứ tự ma trận (pool.matrix), chỉ chủ đề có trong
      danh mục (chủ đề toàn câu tự luận như "Viết" không có). Môn không có đề ngẫu nhiên: chủ đề trong danh mục của file có mã kì của các đề của
@@ -1133,7 +1155,7 @@
       const seed = list.filter((b) => b.seed && b.file), file = seed.length ? seed[0].file : "", cat = SEED_TOPICS[file] || [], code = fileCode(file);
       const byT = new Map(cat.map((x) => [x[0], x])), pools = seed.filter((b) => b.pool);
       const ks = new Set(seed.map((b) => kiOf(b.id)).filter(Boolean));
-      const rows = pools.length ? [...new Set(pools.flatMap((p) => Object.keys(p.pool.matrix || {}).map(topicKey)))].filter((t) => byT.has(t)).map((t) => byT.get(t))
+      const rows = pools.length ? [...new Set(pools.flatMap((p) => Object.keys(p.pool.matrix || {}).map((t) => topicName(g, code, t))))].filter((t) => byT.has(t)).map((t) => byT.get(t))
         : cat.filter((x) => String(x[2]).split(" ").some((k) => ks.has(k)));
       return { subject, file, code, list: topicRows(rows, g, code).list, few: topicRows(cat.filter((x) => rows.includes(x)), g, code).few };
     });
@@ -1144,11 +1166,13 @@
   const topicRefs = (tp) => [...new Set(tp.flatMap((x) => x.list.map((y) => y.ref)))];
   /* Trạng thái một chủ đề với một học sinh: full là kết quả gần nhất của đề "Ôn chủ đề" đó (refId) mà mode không phải "part" (lượt dừng giữa
      chừng) hay "self"; part là kết quả "part" gần nhất, chỉ khi nó mới hơn full. Đã ôn = có full (lúc nào trong năm học cũng được; chủ đề ở
-     hai kì cùng refId nên tính cho cả hai). Kết quả lưu trước UX23a không phân biệt lượt dừng giữa chừng nên tính là đã ôn. */
+     hai kì cùng refId nên tính cho cả hai). Kết quả lưu trước UX23a không phân biệt lượt dừng giữa chừng nên tính là đã ôn. Chủ đề là một nhóm
+     (Phiên K8): tính cả lượt đã làm với từng chủ đề cũ của nhóm (isRef). */
   function topicState(results, ref) {
     let full = null, part = null;
+    const olds = OLD_REFS.get(ref);
     (results || []).forEach((r) => {
-      if (r.refId !== ref || isSelf(r)) return;
+      if (!isRef(r, ref, olds) || isSelf(r)) return;
       if (r.mode === "part") { if (!part || new Date(r.at) > new Date(part.at)) part = r; } else if (!full || new Date(r.at) > new Date(full.at)) full = r;
     });
     return { full, part: part && (!full || new Date(part.at) > new Date(full.at)) ? part : null };
@@ -1344,7 +1368,7 @@
     const list = weakTopicsOf(s, within(results, 30));
     if (!list.length) return "";
     const top = list.slice(0, 3), rest = list.slice(3).filter((x) => !x.redone), more = rest.slice(0, 5).map((x) => x.topic);
-    const tail = [top.some((x) => x.href) ? `Mỗi lần tối đa ${Quiz.TOPIC_N} câu của chủ đề đó, lấy từ các đề lớp ${s.grade}, câu bạn hay sai đứng trước.` : "",
+    const tail = [top.some((x) => x.href) ? `Mỗi lần tối đa ${Quiz.TOPIC_N} câu của chủ đề đó, lấy từ các đề lớp ${gradesAnd([...new Set(top.flatMap((x) => x.grades))].sort((a, b) => a - b))}, câu bạn hay sai đứng trước.` : "",
       more.length ? `Thêm: ${more.join("; ")}${rest.length > more.length ? ` và ${rest.length - more.length} chủ đề khác` : ""}.` : ""].filter(Boolean).join(" ");
     return `<section class="panel" id="weakTopics"><div class="label">Chủ đề hay sai · 30 ngày</div>
       <div class="list">${top.map((x) => `<div class="item topic-row"><span class="grow"><b>${esc(x.topic)}</b><span class="small muted">${nb(esc(`${x.subject} · ${x.n} câu sai`))}</span>${x.redone ? `<span class="tag ok">Đã ôn lại ✓</span>` : ""}</span>${x.href ? `<a class="btn sm" href="${esc(x.href)}" aria-label="Ôn ${x.count} câu: ${esc(x.topic)}">Ôn ${x.count} câu</a>` : ""}</div>`).join("")}</div>
@@ -2596,8 +2620,9 @@
     const mine = (uid) => {
       const o = read(), m = o[uid];
       if (!m || typeof m !== "object") return {};
-      const old = Object.keys(m).filter((id) => !live(m[id]));
-      if (old.length) { old.forEach((id) => delete m[id]); if (!Object.keys(m).length) delete o[uid]; write(o); }
+      const old = Object.keys(m).filter((id) => !live(m[id])), moved = [...OLD_REFS].flatMap(([ref, l]) => l.filter((id) => live(m[id])).map((id) => [id, ref]));
+      moved.forEach(([id, ref]) => { if (!live(m[ref])) m[ref] = m[id]; delete m[id]; }); // chủ đề đã vào một nhóm (Phiên K8): lượt dở theo mã đề của nhóm
+      if (old.length || moved.length) { old.forEach((id) => { if (!live(m[id])) delete m[id]; }); if (!Object.keys(m).length) delete o[uid]; write(o); }
       return o[uid] || {};
     };
     return {
@@ -2619,7 +2644,7 @@
      chỉ vẽ màn mở đề có thẻ "Làm tiếp" (#qResume), để một chạm ở tab Bài ôn không làm mất lượt dở. */
   function renderQuiz(u, id, cach) {
     const b = Store.bank(id);
-    if (!b) { renderMissing("Không tìm thấy đề", "Đề này không có trong app, hoặc đã được bỏ đi."); return; }
+    if (!b || b.topicOnly) { renderMissing("Không tìm thấy đề", "Đề này không có trong app, hoặc đã được bỏ đi."); return; } // topicOnly: chỉ góp câu cho "Ôn chủ đề" (Phiên K8)
     if (wrongGrade(u, b.grade)) return;
     if (!b.questions) { loadQuiz(u, b, () => Store.loadBank(b.id).then((x) => !!(x && x.questions)), () => renderQuiz(u, id, cach)); return; }
     quizScreen(u, b, cach);
@@ -2666,7 +2691,7 @@
        hai thẻ cách làm (Linh mở đề thi thử thấy ngay "Làm như thi"); lời dặn ngắn là đoạn thứ hai của .hero. Lời dặn qua nb(): "(Bài 1–37)"
        không tách ra hai dòng (Phiên UX29). */
     const ess = essayN(qs) ? L.appEssayN(essayN(qs)) : "", allEss = qs.length > 0 && essayN(qs) === qs.length;
-    const line = b.topic != null ? L.appTopicIntro(qs.length, b.questions.length, b.grade) + ess
+    const line = b.topic != null ? L.appTopicIntro(qs.length, b.questions.length, b.grades || [b.grade]) + ess
       : b.pool ? L.appPoolIntro(qs.length, b.questions.length) + ess
       : [allEss ? L.appEssayAll(qs.length) : L.appCount(qs.length) + ess, b.minutes ? L.appMin(b.minutes) : "",
         scoredBank(b) ? L.appScoredLine(Quiz.fmtN(b.pts, lang)) : qs.length && qs.every((q) => String(q.x || "").trim()) ? L.appSol : ""].filter(Boolean).join(" · ");
@@ -2701,6 +2726,7 @@
         // topicN: số câu của lượt đó, để chủ đề ít câu ghi "Ôn 3 câu: …" (Phiên UX29); danh mục không có chủ đề đó thì không có nút
         topicHref: u.role === "student" && b.seed ? (t) => (topicN(b.grade, fileCode(b.file), t) ? topicHref(b.grade, fileCode(b.file), t) : "") : undefined,
         topicN: (t) => topicN(b.grade, fileCode(b.file), t),
+        topicName: b.seed ? (t) => topicName(b.grade, fileCode(b.file), t) : undefined, // chủ đề đã vào một nhóm ghi tên của nhóm (Phiên K8)
         nextTopic: u.role === "student" && b.topic != null ? () => nextTopicOf(u, b.id) : undefined, // nút "Ôn tiếp: <chủ đề>" (UX30, X100)
         reported: (q) => Store.reports().some((r) => r.userId === u.id && r.bankId === bankOf(q) && r.qKey === q.key),
         onReport: (q, { reason, note }) => Store.addReport({ userId: u.id, bankId: bankOf(q), qKey: q.key, qText: Quiz.text(q), reason, note }),
@@ -2782,8 +2808,8 @@
 
   /* ================= ÔN CHỦ ĐỀ (Phiên UX14, X48) =================
      #/chu-de/<khối>/<mã môn>/<chủ đề> (chủ đề mã hóa bằng encodeURIComponent; lối vào: tab Kết quả, bài phụ ở Hôm nay, nút ở #qzTopics
-     của màn kết quả): 10 câu của một chủ đề, rút từ mọi đề có sẵn của khối, môn (Quiz.topicBank; đề tự soạn không rút) bằng Quiz.draw với
-     ma trận một chủ đề, câu cùng đoạn đọc rút cả đoạn như K4. Ưu tiên câu chưa làm, hay sai (topicHist), bằng điểm thì câu của kì gần
+     của màn kết quả): 10 câu của một chủ đề, rút từ mọi đề có sẵn của khối, môn (Quiz.topicBank; đề tự soạn không rút; chủ đề là một nhóm
+     thì cả đề của lớp dưới ghi trong ONTAP_TOPIC_GROUPS: Phiên K8) bằng Quiz.draw với ma trận một chủ đề, câu cùng đoạn đọc rút cả đoạn như K4. Ưu tiên câu chưa làm, hay sai (topicHist), bằng điểm thì câu của kì gần
      nhất trước (termRank). Chạy ở quizScreen như đề ngẫu nhiên: chỉ có Ôn luyện, "Làm đề khác" khi kho có hơn 10 câu, lịch sử câu ở
      PoolHist theo mã đề. Lưu như đề: source "bank", refId topicRef(…) = "chu-de:<khối>:<mã môn>:<chủ đề>", label "<môn> <khối> · Ôn
      chủ đề · <chủ đề>", wrongTopics như đề, nên báo cáo tuần, chủ đề hay sai tính như đề thường; không phải bài ôn của kì thi nào nên
@@ -2791,7 +2817,10 @@
      theo refId. cach (Phiên UX23a): #/chu-de/…?cach=on-luyen (dòng chủ đề ở tab Bài ôn) vẽ màn mở đề rồi bắt đầu ngay lượt ôn luyện, như ?cach
      của UX22 (quizScreen); chưa tải câu hỏi thì màn tải đề, tải xong thì bắt đầu. Lượt dừng giữa chừng lưu mode "part" (quizScreen, onFinish).
      Lượt làm hết: màn kết quả có nút "Ôn tiếp: <chủ đề kế tiếp>" (nextTopicOf; Phiên UX30, X100). */
-  const seedOf = (g, code) => Store.banks(+g).filter((x) => x.seed && fileCode(x.file) === code);
+  /* Đề góp câu của một chủ đề: mọi đề có sẵn của khối, môn (cả đề topicOnly: chỉ góp câu, Phiên K8), chủ đề là một nhóm (grp: groupOf) thì
+     thêm đề của các file khác trong nhóm (lớp dưới). Đề của file khác không gắn kì thi nào của khối nên câu của khối con đứng trước (termRank). */
+  const seedOf = (g, code, grp) => { const own = +g + "-" + code + ".js", files = new Set([own].concat(grp ? grp.from.map((y) => y[0]) : []));
+    return Store.banks(null, true).filter((x) => x.seed && files.has(x.file)).sort((a, b) => (a.file !== own) - (b.file !== own)); };
   /* thứ tự kì của đề nguồn: kì thi sắp tới (hoặc đang diễn ra) gần nhất, rồi các kì đã qua (gần nhất trước), rồi các kì sau; đề không gắn
      kì nào cuối. Kì sắp tới là kì thường như nextEvent (kì IOE là phần tự chọn, Phiên 9aa, L54: ngày 10/1–6/3/2027 kì gần nhất của lớp 4, 6
      là IOE cấp tỉnh, đề giữa kì II vẫn đứng trước đề các kì đã qua) */
@@ -2803,27 +2832,31 @@
   }
   /* Lịch sử câu của đề "Ôn chủ đề": PoolHist của chính đề này và của các đề ngẫu nhiên cùng khối, môn (cùng mã câu Quiz.key), cộng kết
      quả đã lưu của đề cố định gốc (như poolHist: đã làm đề đó thì câu tính là đã làm, chủ đề nằm trong wrongTopics thì tính là sai).
-     Cộng thêm b.rank[mã đề gốc] / 1000 vào số lần làm: chỉ phân thứ tự các câu bằng điểm (kì gần nhất trước), kể cả khi xem thử. */
+     Cộng thêm b.rank[mã đề gốc] / 1000 vào số lần làm: chỉ phân thứ tự các câu bằng điểm (kì gần nhất trước), kể cả khi xem thử.
+     Chủ đề là một nhóm (Phiên K8): thêm lịch sử câu của đề "Ôn chủ đề" từng chủ đề góp câu (b.olds: lượt làm trước khi gộp, hay từ lớp
+     dưới); chủ đề sai của đề gốc so theo tên cũ của câu (topic0). */
   function topicHist(u, b) {
-    const me = u.role === "student", locals = me ? [b.id].concat(b.pools || []).map((pid) => PoolHist.get(u.id, pid)) : [], byRef = {};
+    const me = u.role === "student", locals = me ? [b.id].concat(b.pools || [], b.olds || []).map((pid) => PoolHist.get(u.id, pid)) : [], byRef = {};
     if (me) graded(Store.resultsFor(u.id)).filter((r) => r.source === "bank").forEach((r) => (byRef[r.refId] = byRef[r.refId] || []).push(r));
-    const fixed = (id) => { const x = Store.bank(id); return x && !x.pool ? byRef[id] || [] : []; };
-    const wrongIn = (list) => list.filter((r) => (r.wrongTopics || []).some((t) => topicKey(t) === b.topic)).length;
+    const memo = new Map(), fixed = (id) => { if (!memo.has(id)) { const x = Store.bank(id); memo.set(id, x && !x.pool ? byRef[id] || [] : []); } return memo.get(id); };
+    const wrongIn = (list, topic) => list.filter((r) => (r.wrongTopics || []).some((t) => topicKey(t) === topic)).length;
     return (q) => {
       const k = Quiz.key(q), h = locals.reduce((a, l) => (l[k] ? [a[0] + l[k][0], a[1] + l[k][1]] : a), [0, 0]), f = fixed(q.src);
-      return { done: h[0] + f.length + ((b.rank && b.rank[q.src]) || 0) / 1000, wrong: h[1] + wrongIn(f) };
+      return { done: h[0] + f.length + ((b.rank && b.rank[q.src]) || 0) / 1000, wrong: h[1] + wrongIn(f, q.topic0 || b.topic) };
     };
   }
   function renderTopic(u, g, code, enc, cach) {
     let topic = "";
     try { topic = decodeURIComponent(enc || ""); } catch (e) { topic = enc || ""; }
-    topic = topicKey(topic);
-    const srcs = seedOf(g, code);
-    if (!topic || !srcs.length) return notFound();
+    const grp = groupOf(g, code, topic), file = +g + "-" + code + ".js";
+    topic = topicName(g, code, topic); // địa chỉ của chủ đề đã vào một nhóm mở đề của nhóm (Phiên K8)
+    const srcs = seedOf(g, code, grp);
+    if (!topic || !srcs.some((x) => x.file === file)) return notFound();
     if (wrongGrade(u, g)) return;
     const subject = srcs[0].subject, meta = { id: topicRef(g, code, topic), title: `${subject} ${+g} · Ôn chủ đề · ${topic}`, grade: +g, subject };
-    // đã tải mọi file câu hỏi của khối, môn: đề nào cũng có câu hỏi (đề ngẫu nhiên thiếu đề gốc thì thôi, khi file của nó đã tải)
-    const ready = () => { const l = seedOf(g, code); return l.every((x) => x.questions || (x.pool && l.some((y) => y.file === x.file && y.questions))); };
+    // đã tải mọi file câu hỏi của khối, môn (nhóm: cả file của lớp dưới): đề nào cũng có câu hỏi (đề ngẫu nhiên thiếu đề gốc thì thôi, khi
+    // file của nó đã tải)
+    const ready = () => { const l = seedOf(g, code, grp); return l.every((x) => x.questions || (x.pool && l.some((y) => y.file === x.file && y.questions))); };
     const again = () => renderTopic(u, g, code, enc, cach);
     if (!ready()) {
       const files = [...new Set(srcs.filter((x) => !x.questions).map((x) => x.file))];
@@ -2832,7 +2865,8 @@
     }
     if (practiceAt && practiceAt.uid === u.id && topicN(g, code, topic) >= Quiz.TOPIC_MIN) practiceAt.href = topicHref(g, code, topic); // "Ôn tiếp": tab Bài ôn mở môn vừa ôn (UX30)
     const rank = termRank(+g), sorted = srcs.slice().sort((a, b) => rank(a.id) - rank(b.id));
-    const b = Object.assign(Quiz.topicBank(sorted, topic, meta), { rank: Object.fromEntries(sorted.map((x) => [x.id, rank(x.id)])), pools: sorted.filter((x) => x.pool).map((x) => x.id) });
+    const b = Object.assign(Quiz.topicBank(sorted, topic, meta, grp), { rank: Object.fromEntries(sorted.map((x) => [x.id, rank(x.id)])), pools: sorted.filter((x) => x.pool).map((x) => x.id),
+      grades: topicGrades(g, code, topic), olds: grp ? grp.from.map((y) => rawRef(parseInt(y[0], 10), fileCode(y[0]), y[1])) : [] });
     if (!b.questions.length) {
       const lang = Quiz.lang(b), L = Quiz.TXT[lang];
       view.innerHTML = `<div class="stack"${lang === "en" ? ' lang="en"' : ""}>${back("#/home", L.appHome)}${emptyBox("noTopic", "hai-cau-xam", esc(L.appTopicEmpty), L.appTopicNone(esc(topic), +g), "")}</div>`;

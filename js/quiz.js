@@ -92,7 +92,9 @@
      quả (#qzTopics) có nút "Ôn 10 câu: <chủ đề>"; opts.topicN(chủ đề) → số câu của đề đó, để chủ đề ít câu ghi "Ôn 3 câu: …" (Phiên
      UX29, X85). Quiz.TOPIC_MIN (5): từ bao nhiêu câu thì chủ đề có dòng riêng ở tab Bài ôn (js/app.js, topicsOf). opts.nextTopic() →
      { href, t, lang? } hoặc null (Phiên UX30, X100): chủ đề kế tiếp sau một lượt "Ôn chủ đề" làm hết, cho nút "Ôn tiếp: <chủ đề>" (#qzNext) ở
-     màn kết quả; gọi sau onFinish. lang: ngôn ngữ của tên chủ đề.
+     màn kết quả; gọi sau onFinish. lang: ngôn ngữ của tên chủ đề. opts.topicName(chủ đề) → tên hiện ra ở mục Theo chủ đề (Phiên K8: chủ đề
+     đã vào một nhóm mang tên của nhóm); không có thì chữ topic của câu.
+   Quiz.topicGroup(groups, file, topic) → { file, t, from } | null: nhóm chủ đề của ONTAP_TOPIC_GROUPS (Phiên K8, X114; xem topicGroup).
    Quiz.key(q): mã ổn định của một câu (băm nội dung), dùng để ghi nhớ câu đã làm; opts.onMarks nhận [[mã câu, điểm]].
    Báo câu sai (Phiên R1): có opts.onReport thì dưới lời giải khi ôn luyện (sau khi Kiểm tra, cả câu tự luận sau khi Xem gợi ý)
      và dưới từng câu ở màn kết quả (câu cần xem lại, câu tự luận tự chấm) có link nhỏ "Báo câu này sai"; bấm thì mở hộp
@@ -220,7 +222,7 @@
       appPoolIntro: (n, all) => `Mỗi lần một đề khác: ${n} câu rút từ ${all} câu của các đề, câu bạn chưa gặp đứng trước`,
       appCount: (n) => `${n} câu`, appEssayN: (n) => ` (${n} câu tự luận tự chấm)`, appEssayAll: (n) => `${n} câu tự luận tự chấm`, appNotes: (s) => `Kho còn thiếu câu, lần này: ${s}.`, appNotesToast: (s) => "Kho còn thiếu câu: " + s,
       // đề "Ôn chủ đề" (Phiên UX14, X48): nhãn và dòng giới thiệu ở màn mở đề; chủ đề chưa có câu trong đề có sẵn (t đã esc)
-      appTopic: "Ôn chủ đề", appTopicIntro: (n, all, g) => (n < all ? `${n} câu của chủ đề này, rút từ ${all} câu trong các đề lớp ${g}, câu bạn chưa làm hoặc hay sai đứng trước` : `Cả ${n} câu của chủ đề này trong các đề lớp ${g}`),
+      appTopic: "Ôn chủ đề", appTopicIntro: (n, all, gs) => { const g = gs.join(", ").replace(/, (\d+)$/, " và $1"); return n < all ? `${n} câu của chủ đề này, rút từ ${all} câu trong các đề lớp ${g}, câu bạn chưa làm hoặc hay sai đứng trước` : `Cả ${n} câu của chủ đề này trong các đề lớp ${g}`; }, // gs: các khối góp câu (Phiên K8)
       appTopicEmpty: "Chưa có câu để ôn", appTopicNone: (t, g) => `Chủ đề “${t}” chưa có câu nào trong các đề có sẵn của lớp ${g}.`,
       appSaved: "Đã lưu kết quả", appSavedSelf: "Đã lưu điểm tự chấm",
       // bản đám mây (UX6, X10): dòng #qzSaved ở màn kết quả và thông báo lưu điểm ghi bài đã tới bố mẹ chưa; bài ôn trong khung: "18/20 câu đúng. Đã lưu và gửi…"
@@ -327,7 +329,7 @@
       appHome: "Home", appGrade: (g) => `Grade ${g}`, english: "English", appRandom: "Mixed test",
       appPoolIntro: (n, all) => `A new test every time: ${n} questions from the ${all} in the tests, ones you haven't seen first`,
       appCount: (n) => `${n} questions`, appEssayN: (n) => ` (${n} self-check writing ${n === 1 ? "question" : "questions"})`, appEssayAll: (n) => `${n} self-check writing ${n === 1 ? "question" : "questions"}`, appNotes: (s) => `Not enough questions in the bank this time: ${s}.`, appNotesToast: (s) => "Not enough questions in the bank: " + s,
-      appTopic: "Topic practice", appTopicIntro: (n, all, g) => (n < all ? `${n} questions on this topic from ${all} in the Grade ${g} tests, more of the ones you haven't done or often get wrong` : n === 1 ? `The only question on this topic in the Grade ${g} tests` : `All ${n} questions on this topic in the Grade ${g} tests`),
+      appTopic: "Topic practice", appTopicIntro: (n, all, gs) => { const g = gs.join(", ").replace(/, (\d+)$/, " and $1"); return n < all ? `${n} questions on this topic from ${all} in the Grade ${g} tests, more of the ones you haven't done or often get wrong` : n === 1 ? `The only question on this topic in the Grade ${g} tests` : `All ${n} questions on this topic in the Grade ${g} tests`; },
       appTopicEmpty: "No questions to practise yet", appTopicNone: (t, g) => `There are no questions on “${t}” in the Grade ${g} tests yet.`,
       appSaved: "Result saved", appSavedSelf: "Self-check score saved",
       appSent: "Saved and sent to your parents.", appPending: "Saved on this device. It will be sent to your parents when you're online.", appModScore: (r, t) => `${r}/${t} correct.`,
@@ -649,26 +651,38 @@
     });
     return { questions: out, notes };
   }
-  /* topicBank(srcs, topic, meta) → đề "Ôn chủ đề" (Phiên UX14, X48), rút bằng draw như đề ngẫu nhiên: kho câu là các câu có chủ đề
+  /* Nhóm chủ đề (Phiên K8, X114; bảng viết tay window.ONTAP_TOPIC_GROUPS của data/banks/index.js): một chủ đề hiện ra lấy câu của nhiều chủ
+     đề, kể cả ở file câu hỏi của lớp dưới. topicGroup(groups, file, topic) → { file, t, from } của nhóm mà topic (chủ đề của file đó: tên của
+     nhóm, hay tên một chủ đề của chính file đó đã vào nhóm) thuộc về, null khi chủ đề đứng riêng. Dùng chung cho js/app.js, tests/nap-de.js. */
+  function topicGroup(groups, file, topic) {
+    const t = topicOf(topic), g = ((groups && groups[file]) || []).find((x) => topicOf(x.t) === t || (x.from || []).some((y) => y[0] === file && topicOf(y[1]) === t));
+    return g ? { file, t: topicOf(g.t), from: g.from || [] } : null;
+  }
+  /* topicBank(srcs, topic, meta, group) → đề "Ôn chủ đề" (Phiên UX14, X48), rút bằng draw như đề ngẫu nhiên: kho câu là các câu có chủ đề
      topic (so sau khi gộp khoảng trắng) trong các đề có sẵn srcs của một khối, một môn (đã tải câu hỏi; thứ tự: kì gần nhất trước), mỗi
      câu kèm src là mã đề gốc. Đề ngẫu nhiên trong srcs chỉ góp câu riêng của nó (câu của đề cố định trong from lấy ở chính đề đó); bỏ câu
      tự luận (ôn nhanh câu chấm tự động) và câu trùng (cùng key). Mã đoạn đọc thành "<mã đề gốc>/<mã đoạn>", vì hai đề có thể dùng cùng
      mã đoạn. meta: { id, title, grade, subject }. Trả về meta cộng topic, questions, passages?, n = min(TOPIC_N, số câu) và
      pool.matrix một chủ đề { topic: n }; câu cùng đoạn đọc rút cả đoạn (K4). tests/kiem-tra-de.js thử mọi chủ đề có ít nhất 10 câu.
+     group (topicGroup; Phiên K8): topic là tên của nhóm (group.t), srcs gồm cả đề của các file trong group.from; góp câu của topic trong
+     group.file và của từng chủ đề trong from. Mỗi câu mang tên của nhóm (topic), câu của chủ đề khác tên kèm topic0 là tên cũ (app đối chiếu
+     với chủ đề sai của đề gốc); src vẫn là mã đề gốc nên báo câu sai, đếm câu đã làm như thường.
      TOPIC_MIN (Phiên UX29, X85): chủ đề có từ 5 câu chấm tự động (số thứ hai của mục ONTAP_SEED_TOPICS) mới có dòng riêng ở bên "Ôn theo
      chủ đề" và được đếm, gợi ý (js/app.js: topicsOf, topicQueue); đề "Ôn chủ đề" của chủ đề ít hơn vẫn mở được bằng địa chỉ. */
   const TOPIC_N = 10, TOPIC_MIN = 5;
-  function topicBank(srcs, topic, meta) {
-    const t = topicOf(topic), seen = new Set(), questions = [], passages = {};
+  function topicBank(srcs, topic, meta, group) {
+    const t = topicOf(topic), seen = new Set(), questions = [], passages = {}, from = new Set(((group && group.from) || []).map((y) => y[0] + "\n" + topicOf(y[1])));
+    const mine = (b, t0) => (group ? (t0 === t && b.file === group.file) || from.has(b.file + "\n" + t0) : t0 === t);
     (srcs || []).forEach((b) => {
       const ps = b.passages && typeof b.passages === "object" && !Array.isArray(b.passages) ? b.passages : {};
       (b.questions || []).forEach((q) => {
-        const src = q && (q.src || b.id);
-        if (!q || (b.pool && src !== b.id) || q.type === "essay" || topicOf(q.topic) !== t) return;
+        const src = q && (q.src || b.id), t0 = q && topicOf(q.topic);
+        if (!q || (b.pool && src !== b.id) || q.type === "essay" || !mine(b, t0)) return;
         const k = key(q);
         if (seen.has(k)) return;
         seen.add(k);
         const x = Object.assign({}, q, { src });
+        if (t0 !== t) Object.assign(x, { topic: t, topic0: t0 });
         if (q.p != null && Object.prototype.hasOwnProperty.call(ps, q.p)) { x.p = src + "/" + q.p; passages[x.p] = ps[q.p]; } else delete x.p;
         questions.push(x);
       });
@@ -1563,7 +1577,8 @@
       const right = r2(auto.reduce((a, x) => a + (x.pts || 0), 0)), total = auto.length;
       const wrong = auto.filter((a) => (a.pts || 0) < 1);
       const byTopic = {}, byLv = {};
-      auto.forEach((a) => { const k = a.q.topic || "Chung"; byTopic[k] = byTopic[k] || [0, 0]; byTopic[k][1]++; byTopic[k][0] += a.pts || 0; });
+      // gom theo tên chủ đề hiện ra (opts.topicName, Phiên K8: chủ đề đã vào một nhóm mang tên của nhóm); wrongTopics lưu chữ topic của câu
+      auto.forEach((a) => { const k = a.q.topic ? (typeof opts.topicName === "function" ? opts.topicName(a.q.topic) : a.q.topic) : "Chung"; byTopic[k] = byTopic[k] || [0, 0]; byTopic[k][1]++; byTopic[k][0] += a.pts || 0; });
       auto.forEach((a) => { if (LV[a.q.lv]) { byLv[a.q.lv] = byLv[a.q.lv] || [0, 0]; byLv[a.q.lv][1]++; byLv[a.q.lv][0] += a.pts || 0; } });
       // Lần trước cùng đề (UX1): đọc trước khi lưu lượt này. Lượt ôn lại câu sai không so, không lưu. Mở lại lượt đang chấm (Phiên 9af): lấy
       // lần trước đã ghi lúc nộp bài (R.prev), vì kết quả gần nhất nay là của chính lượt này.
@@ -2011,5 +2026,5 @@
     return { questions, passages, errors, issues };
   }
 
-  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, ownLabel, TXT, lang: langOf, title, deptOf, PLACES };
+  window.Quiz = { run, canResume, parse, preview, isRight, score, grade, svg, draw, topicBank, topicGroup, TOPIC_N, TOPIC_MIN, key, text, REASONS, LV, fmtN, nbNum, ownLabel, TXT, lang: langOf, title, deptOf, PLACES };
 })();

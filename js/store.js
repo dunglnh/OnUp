@@ -303,12 +303,14 @@
   function resetEvents() { db.events = clone(window.ONTAP_SEED_EVENTS || []); db.seedBanksSeen = seedBankIds(); db.seedEventsSeen = seedEventKeys(); save(); }
 
   /* -------- Ngân hàng câu hỏi -------- */
-  function banks(grade) {
-    const seed = (window.ONTAP_SEED_BANKS || []).map((b) => Object.assign({ seed: true }, b));
+  // đề topicOnly (Phiên K8) chỉ góp câu cho đề "Ôn chủ đề": không có ở danh sách nào, trừ khi gọi banks(khối, true); bank(id) vẫn thấy (tên
+  // đề của câu bị báo)
+  function banks(grade, withTopicOnly) {
+    const seed = (window.ONTAP_SEED_BANKS || []).filter((b) => withTopicOnly || !b.topicOnly).map((b) => Object.assign({ seed: true }, b));
     const all = seed.concat((db ? db.banks : []).map((b) => Object.assign({ seed: false }, b)));
     return grade == null ? all : all.filter((b) => +b.grade === +grade);
   }
-  const bankById = (id) => banks().find((b) => b.id === id) || null;
+  const bankById = (id) => banks(null, true).find((b) => b.id === id) || null;
   /* Đề có sẵn: lúc mở app chỉ có danh mục data/banks/index.js (không có câu hỏi). Câu hỏi nằm ở data/banks/<file>, mỗi file
      một khối một môn, tải khi mở đề: file ghi vào ONTAP_SEED_QUESTIONS, tải xong thì note, questions được gắn vào mục
      của danh mục, nên banks(), bank() từ đó trả về đề đủ câu hỏi. Mỗi file tải một lần; lỗi (mất mạng mà chưa mở đề nào

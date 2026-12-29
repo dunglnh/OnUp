@@ -646,12 +646,13 @@
   }
 
   /* ---------------- ngân hàng câu hỏi ---------------- */
-  function banks(grade) {
-    const seed = (window.ONTAP_SEED_BANKS || []).map((b) => Object.assign({ seed: true }, b));
+  // đề topicOnly (chỉ góp câu cho "Ôn chủ đề", Phiên K8) chỉ có khi gọi banks(khối, true), như LocalStore
+  function banks(grade, withTopicOnly) {
+    const seed = (window.ONTAP_SEED_BANKS || []).filter((b) => withTopicOnly || !b.topicOnly).map((b) => Object.assign({ seed: true }, b));
     const list = seed.concat(db.banks.map((b) => Object.assign({ seed: false }, b)));
     return grade == null ? list : list.filter((b) => +b.grade === +grade);
   }
-  const bankById = (id) => banks().find((b) => b.id === id) || null;
+  const bankById = (id) => banks(null, true).find((b) => b.id === id) || null;
   // Câu hỏi của đề có sẵn tải khi mở đề, cùng cách với LocalStore (loadBank trong js/store.js).
   const loadBank = (id) => Local.loadBank(id).then(() => bankById(id));
   function upsertBank(b) {
