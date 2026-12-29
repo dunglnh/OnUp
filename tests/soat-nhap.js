@@ -23,13 +23,13 @@
    4. Kho khác: chuỗi 8 từ chung với câu của kho khác, xét bằng chính hàm chuẩn hoá của script giữ kho đó (script đó sẽ báo lỗi; cụm bỏ qua và lời dặn
       chuẩn của script đó không tính, tên đoạn đọc và chữ của đoạn là hai trường).
    5. Dò lộ đáp án: đáp án (chuỗi 3 từ, số) của mỗi câu có ở câu khác cùng đề (cả đoạn đọc, lời dặn) và ở câu cùng chủ đề trong cùng file
-      (đề “Ôn chủ đề” rút chung), cả chiều ngược lại.
+      (đề “Ôn chủ đề” rút chung), cả chiều ngược lại; Xem: ở câu của chủ đề khác cùng nhóm (ONTAP_TOPIC_GROUPS, Phiên K8), cả ở file lớp dưới.
    6. Sách: chuỗi 8 từ trùng chữ OCR của sách ở ../OnUp-Book.
    7. Bước so trùng của script (Phiên 9am, L77): chạy riêng các bước đó của mọi script liên quan trên kho đã cài nháp trong bộ nhớ (tests/doc-script.js):
       đáp án, câu ví dụ, câu văn của đoạn đọc dùng lại của kho khác; đề bài có chuỗi 6 từ trùng, gần trùng câu của kho khác. In đúng lời báo của script.
    Script của môn vẫn là bước kiểm tra cuối (tính lại đáp án, đọc hình, luật riêng của môn). */
 "use strict";
-const D = require("./de-chung.js");
+const D = require("./de-chung.js"), ND = require("./nap-de.js");
 
 const args = process.argv.slice(2), dsNhap = [], opt = { sach: [] };
 for (let i = 0; i < args.length; i++) {
@@ -116,6 +116,7 @@ DE_NHAP.forEach((b) => {
     else if (!(e.grades || []).includes(b.grade)) L(`kì thi ${k} không có khối ${b.grade}`);
   });
   if (b.topicOnly && d.ki.length) L(`đề topicOnly không gắn kì thi (ki: ${d.ki.join(", ")})`);
+  if (b.topicOnly && b.questions.some((x) => x && x.type === "essay")) L("đề topicOnly không có câu tự luận (đề “Ôn chủ đề” chỉ rút câu chấm tự động)");
   if (!d.ki.length && !b.topicOnly) X("chưa gắn kì thi nào (ki)");
   if (d.sau && !KHO.some((x) => x.id === d.sau) && !MA.has(d.sau)) L(`sau: “${d.sau}” không có trong danh mục`);
   if (!coChu(b.note) && !b.topicOnly) X("đề chưa có lời dặn (note hoặc noteTu)");
@@ -446,14 +447,15 @@ const DONG_LO = []; // từng dòng “B → A: chuỗi” (in bằng --in-da-xe
     const d = D.doanCua(b.b, b.q), cung = a.q.p != null && b.q.p === a.q.p && a.b.id === b.b.id;
     return D.chuCau(b.q).concat(d && !cung ? [(d.title || "") + " " + (d.text || "")] : []);
   };
-  const theoCap = new Map();
+  const theoCap = new Map(), theoNhom = new Map(); let noiGhi = theoCap; // cặp cùng đề, cùng chủ đề: Lỗi; cặp chỉ cùng nhóm chủ đề (Phiên K8): Xem
   const ghi = (A, B, s) => {
     const id = A.nhap ? A.b.id : B.b ? B.b.id : B.id, dong = `${B.ma} → ${A.ma}: ${s}`;
     if (DA_XEM.has(dong) || DA_XEM.has(`${rutTen(B.ma)} → ${rutTen(A.ma)}: ${s}`)) return;
     DONG_LO.push(dong);
     const k = id + "\u0000" + B.ma + "\u0000" + A.ma;
-    if (!theoCap.has(k)) theoCap.set(k, { id, A, B, ds: [] });
-    if (!theoCap.get(k).ds.includes(s)) theoCap.get(k).ds.push(s);
+    if (noiGhi !== theoCap && theoCap.has(k)) return;
+    if (!noiGhi.has(k)) noiGhi.set(k, { id, A, B, ds: [] });
+    if (!noiGhi.get(k).ds.includes(s)) noiGhi.get(k).ds.push(s);
   };
   const xet = (A, B) => {
     const da = dap(A); if (!da.chu.length && !da.so.length) return;
@@ -474,10 +476,20 @@ const DONG_LO = []; // từng dòng “B → A: chuỗi” (in bằng --in-da-xe
     if (N.q.type !== "essay") xet(N, K);
     if (!K.nhap) xet(K, N);
   }));
-  theoCap.forEach(({ id, A, B, ds }) => {
-    const da = A.q.type === "mc" ? A.q.o[0] : [].concat(A.q.ans).join(" | ");
-    loi(id, "dò lộ", `${B.ma} → ${A.ma} (đáp án “${cat(da, 60)}”): ${ds.map((s) => "“" + s + "”").join(", ")}`);
-  });
+  // cùng nhóm chủ đề (Phiên K8; bảng ONTAP_TOPIC_GROUPS): đề “Ôn chủ đề” của nhóm rút chung câu của mọi chủ đề trong nhóm, cả ở file lớp dưới (nhóm dưới 10
+  // câu thì câu nào cũng hiện). Script của môn không dò các cặp này nên ghi ở Xem
+  const nhomCD = new Map(), theoN = new Map(), nhomCau = (e) => nhomCD.get(e.b.file + "|" + ND.gopChuDe(e.q.topic)) || [];
+  Object.entries(ND.napNhom()).forEach(([f, l]) => l.forEach((g) => [[f, g.t]].concat(g.from).forEach(([y, t]) => { const k = y + "|" + ND.gopChuDe(t); nhomCD.set(k, (nhomCD.get(k) || []).concat(f + " “" + g.t + "”")); })));
+  CA.filter((e) => e.q.type !== "essay").forEach((e) => nhomCau(e).forEach((k) => { if (!theoN.has(k)) theoN.set(k, []); theoN.get(k).push(e); }));
+  noiGhi = theoNhom;
+  CAU_NHAP.forEach((N) => new Set(nhomCau(N).flatMap((k) => theoN.get(k) || [])).forEach((K) => {
+    if (K.b.id === N.b.id || kCD(K) === kCD(N)) return;
+    if (N.q.type !== "essay") xet(N, K);
+    if (!K.nhap) xet(K, N);
+  }));
+  const dongLo = ({ A, B, ds }) => `${B.ma} → ${A.ma} (đáp án “${cat(A.q.type === "mc" ? A.q.o[0] : [].concat(A.q.ans).join(" | "), 60)}”): ${ds.map((s) => "“" + s + "”").join(", ")}`;
+  theoCap.forEach((x) => loi(x.id, "dò lộ", dongLo(x)));
+  theoNhom.forEach((x) => xem(x.id, "dò lộ", dongLo(x) + `; cùng nhóm ${nhomCau(x.A).find((k) => nhomCau(x.B).includes(k))}`));
 }
 
 /* ---------- 5. sách ---------- */

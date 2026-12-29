@@ -303,14 +303,19 @@
   function resetEvents() { db.events = clone(window.ONTAP_SEED_EVENTS || []); db.seedBanksSeen = seedBankIds(); db.seedEventsSeen = seedEventKeys(); save(); }
 
   /* -------- Ngân hàng câu hỏi -------- */
-  // đề topicOnly (Phiên K8) chỉ góp câu cho đề "Ôn chủ đề": không có ở danh sách nào, trừ khi gọi banks(khối, true); bank(id) vẫn thấy (tên
-  // đề của câu bị báo)
-  function banks(grade, withTopicOnly) {
-    const seed = (window.ONTAP_SEED_BANKS || []).filter((b) => withTopicOnly || !b.topicOnly).map((b) => Object.assign({ seed: true }, b));
-    const all = seed.concat((db ? db.banks : []).map((b) => Object.assign({ seed: false }, b)));
-    return grade == null ? all : all.filter((b) => +b.grade === +grade);
+  /* banks(khối?): mọi đề (đề có sẵn trước, đề tự soạn sau), bank(id): một đề; mỗi đề là một bản chép kèm seed. Màn Hôm nay gọi bank(id) hàng trăm
+     lần, danh mục có hơn 1 000 đề, nên chỉ chép các đề trả về (Phiên K8; trước đó lần nào cũng chép cả danh mục).
+     Đề topicOnly (Phiên K8) chỉ góp câu cho đề "Ôn chủ đề": không có ở danh sách nào, trừ khi gọi banks(khối, true); bank(id) vẫn thấy (tên đề
+     của câu bị báo). Hai hàm này dùng chung với SupabaseStore (_bankList, _bankOf), own là các đề tự soạn của kho. */
+  function bankList(own, grade, withTopicOnly) {
+    const lop = (b) => grade == null || +b.grade === +grade;
+    return (window.ONTAP_SEED_BANKS || []).filter((b) => (withTopicOnly || !b.topicOnly) && lop(b)).map((b) => Object.assign({ seed: true }, b)).concat(own.filter(lop).map((b) => Object.assign({ seed: false }, b)));
   }
-  const bankById = (id) => banks(null, true).find((b) => b.id === id) || null;
+  function bankOf(own, id) {
+    const cua = (b) => b.id === id, s = (window.ONTAP_SEED_BANKS || []).find(cua), o = !s && own.find(cua);
+    return s ? Object.assign({ seed: true }, s) : o ? Object.assign({ seed: false }, o) : null;
+  }
+  const banks = (grade, withTopicOnly) => bankList(db ? db.banks : [], grade, withTopicOnly), bankById = (id) => bankOf(db ? db.banks : [], id);
   /* Đề có sẵn: lúc mở app chỉ có danh mục data/banks/index.js (không có câu hỏi). Câu hỏi nằm ở data/banks/<file>, mỗi file
      một khối một môn, tải khi mở đề: file ghi vào ONTAP_SEED_QUESTIONS, tải xong thì note, questions được gắn vào mục
      của danh mục, nên banks(), bank() từ đó trả về đề đủ câu hỏi. Mỗi file tải một lần; lỗi (mất mạng mà chưa mở đề nào
@@ -452,6 +457,7 @@
     subjectsReady: () => true,
     _mem: null,
     _fillSeedFile: fillSeedFile, // chỉ cho tests/nap-de.js
+    _bankList: bankList, _bankOf: bankOf, // danh sách đề, một đề: SupabaseStore dùng chung
     // hàm thuần gộp lịch mặc định, gắn đề có sẵn: SupabaseStore dùng chung (và kiểm thử)
     _mergeSeedEvents: mergeSeedEvents, _linkSeedBanks: linkSeedBanks, _seedEventKeys: seedEventKeys, _subjList: subjList,
     _scopeKey: scopeKey, _seedScopesOld: SEED_SCOPES_OLD // cho tests/pham-vi-cu.js

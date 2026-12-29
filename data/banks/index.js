@@ -58,7 +58,13 @@
      trước", dòng bài ghi "3/3 điểm phần app chấm"; điểm trung bình, tỉ lệ đúng quy phần app chấm về thang của đề (r × pts / auto).
      Đề toàn tự luận (Toán thi thử vào 10) và đề không có tự luận không ghi auto. tests/kiem-tra-de.js kiểm tra: có auto khi và chỉ khi
      0 < tổng đó < pts, và auto bằng tổng đó; tests/ghep-de.js tự ghi auto từ câu của đề nháp.
-   topic: tên chủ đề để thống kê câu sai theo chủ đề. Trường chung không bắt buộc:
+   Đề chỉ góp câu cho đề "Ôn chủ đề" (Phiên K8) là mục { id, title, grade, subject, n, file, topicOnly: true } (không minutes, pts, pool):
+     thêm câu cho chủ đề còn ít câu mà không thêm đề. Tên "<môn> <khối> · <kì> · Câu ôn thêm", mã "<mã môn><khối>-<mã kì>-them" (mã kì: gk1,
+     ck1, gk2, ck2, vao10, tn; "Ngữ văn 12 · Thi thử tốt nghiệp · Câu ôn thêm", van12-tn-them), mỗi môn mỗi kì một mục. Câu ghi trong file
+     như đề thường, không có câu tự luận, không cần note. Đề không hiện ở danh sách đề, lịch thi, số đề; không gắn vào kì thi, không ở from
+     của đề ngẫu nhiên. Câu con báo sai ghi mã này.
+   topic: tên chủ đề để thống kê câu sai theo chủ đề; một dòng "Ôn theo chủ đề" có thể lấy câu của nhiều chủ đề, cả ở file lớp dưới: bảng
+     ONTAP_TOPIC_GROUPS sau danh mục (Phiên K8). Trường chung không bắt buộc:
    lv: mức độ 1 (Biết), 2 (Hiểu), 3 (Vận dụng);
    p: mã đoạn đọc trong passages: { "<mã>": { title?, text?, svg? } } (các câu cùng đoạn đứng liền nhau khi làm bài);
    svg: hình vẽ '<svg viewBox="0 0 320 200">…</svg>'. Chỉ dùng thẻ svg, g, path, rect, circle, ellipse, line, polyline,

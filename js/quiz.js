@@ -654,9 +654,16 @@
   /* Nhóm chủ đề (Phiên K8, X114; bảng viết tay window.ONTAP_TOPIC_GROUPS của data/banks/index.js): một chủ đề hiện ra lấy câu của nhiều chủ
      đề, kể cả ở file câu hỏi của lớp dưới. topicGroup(groups, file, topic) → { file, t, from } của nhóm mà topic (chủ đề của file đó: tên của
      nhóm, hay tên một chủ đề của chính file đó đã vào nhóm) thuộc về, null khi chủ đề đứng riêng. Dùng chung cho js/app.js, tests/nap-de.js. */
+  const GROUP_IX = new WeakMap(); // nhóm của một file (groups[file]) → Map(tên chủ đề → nhóm), dựng một lần: tab Bài ôn hỏi cho từng chủ đề, từng kết quả
   function topicGroup(groups, file, topic) {
-    const t = topicOf(topic), g = ((groups && groups[file]) || []).find((x) => topicOf(x.t) === t || (x.from || []).some((y) => y[0] === file && topicOf(y[1]) === t));
-    return g ? { file, t: topicOf(g.t), from: g.from || [] } : null;
+    const l = groups && groups[file];
+    if (!l) return null;
+    let ix = GROUP_IX.get(l);
+    if (!ix) {
+      ix = new Map(); GROUP_IX.set(l, ix);
+      l.forEach((x) => { const g = { file, t: topicOf(x.t), from: x.from || [] }, add = (t) => { if (!ix.has(t)) ix.set(t, g); }; add(g.t); g.from.forEach((y) => { if (y[0] === file) add(topicOf(y[1])); }); });
+    }
+    return ix.get(topicOf(topic)) || null;
   }
   /* topicBank(srcs, topic, meta, group) → đề "Ôn chủ đề" (Phiên UX14, X48), rút bằng draw như đề ngẫu nhiên: kho câu là các câu có chủ đề
      topic (so sau khi gộp khoảng trắng) trong các đề có sẵn srcs của một khối, một môn (đã tải câu hỏi; thứ tự: kì gần nhất trước), mỗi

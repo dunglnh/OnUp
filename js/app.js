@@ -527,13 +527,7 @@
      file của lớp dưới. topicName: tên hiện ra của một chủ đề (chủ đề đã vào một nhóm mang tên của nhóm). Mọi mã đề, địa chỉ, tên chủ đề của
      app đi qua hàm này, nên tên cũ (kết quả đã lưu, chủ đề sai của đề thi thử, địa chỉ cũ) tính vào nhóm. rawRef: mã đề theo đúng chữ của
      chủ đề. OLD_REFS: mã đề của nhóm → mã đề cũ của các chủ đề đã vào nhóm (từng có đề "Ôn chủ đề" riêng). topicGrades: các khối góp câu. */
-  const GROUPS = window.ONTAP_TOPIC_GROUPS || {}, GROUP_OF = new Map();
-  const groupOf = (g, code, t) => {
-    const file = +g + "-" + code + ".js", k = file + "\n" + topicKey(t);
-    if (!GROUPS[file]) return null;
-    if (!GROUP_OF.has(k)) GROUP_OF.set(k, Quiz.topicGroup(GROUPS, file, t));
-    return GROUP_OF.get(k);
-  };
+  const GROUPS = window.ONTAP_TOPIC_GROUPS || {}, groupOf = (g, code, t) => Quiz.topicGroup(GROUPS, +g + "-" + code + ".js", t);
   const topicName = (g, code, t) => { const x = groupOf(g, code, t); return x ? x.t : topicKey(t); };
   const topicGrades = (g, code, t) => { const x = groupOf(g, code, t); return [...new Set([+g].concat(x ? x.from.map((y) => parseInt(y[0], 10)) : []))].sort((a, b) => a - b); };
   const gradesAnd = (gs) => gs.join(", ").replace(/, (\d+)$/, " và $1"); // "10, 11 và 12"
@@ -1128,7 +1122,8 @@
 
   /* ================= TAB BÀI ÔN: ÔN THEO CHỦ ĐỀ HAY LÀM ĐỀ NHƯ THI (Phiên UX23a, X66–X68) =================
      Danh mục chủ đề: window.ONTAP_SEED_TOPICS cuối data/banks/index.js (tests/ghep-de.js ghi, tests/kiem-tra-de.js kiểm): { "<file câu hỏi>":
-     [[chủ đề, số câu chấm tự động, "mã kì"], …] }, nên biết chủ đề, số câu của mỗi kì mà không tải file câu hỏi (vẽ được cả khi mất mạng). */
+     [[chủ đề, số câu chấm tự động, "mã kì"], …] }, nên biết chủ đề, số câu của mỗi kì mà không tải file câu hỏi (vẽ được cả khi mất mạng).
+     Các chủ đề đã vào một nhóm (ONTAP_TOPIC_GROUPS, Phiên K8) có chung một mục mang tên của nhóm, số câu tính cả câu của file lớp dưới. */
   const SEED_TOPICS = window.ONTAP_SEED_TOPICS || {};
   // mã kì của một đề có sẵn (toan4-ck1-de1 → "ck1"; vao10, tn: đề thi thử), như tests/nap-de.js (kiCuaDe)
   const kiOf = (id) => { const m = /-(gk1|ck1|gk2|ck2|vao10|tn)-/.exec(String(id) + "-"); return m ? m[1] : ""; };
