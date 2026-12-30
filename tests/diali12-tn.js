@@ -36,6 +36,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const BANKS = require("./nap-de.js").napDe();
+const { soatThem, chon, traY } = require("./cau-them.js"); // câu ôn thêm cho “Ôn chủ đề” (diali12-tn-them, Phiên BS12-tn)
 const { choSo } = require("./doc-hinh.js"); // số ghi ngoài biểu đồ có vạch nối (Phiên 9al, L75)
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
@@ -1068,15 +1069,17 @@ const ten = new Map();
 DE.forEach((b) => b.questions.forEach((q, i) => ten.set(q, b.id.replace("diali12-", "") + "#" + (i + 1))));
 const KHO_Q = BANKS.filter((b) => b.file === "12-diali.js" && !b.pool && !/^diali12-tn-/.test(b.id)).flatMap((b) => b.questions.map((q, i) => { ten.set(q, b.id.replace("diali12-", "") + "#" + (i + 1)); return Object.assign(q, { _de: b.id }); }));
 const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.id })));
+// câu ôn thêm (đề topicOnly diali12-tn-them, Phiên BS12-tn): so chữ chung với đề thi thử; đáp án, lựa chọn, dò lộ soát riêng (soatThem, dưới)
+const THEMQ = BANKS.filter((b) => b.id === "diali12-tn-them").flatMap((b) => b.questions.map((q, i) => { ten.set(q, "tn-them#" + (i + 1)); return Object.assign(q, { _de: b.id }); }));
 {
   const ds = BANKS.filter((b) => b.file === "12-diali.js" && !b.pool).flatMap((b) => b.questions.map((q) => ({ q, k: gocChu(q.q) })));
-  TNQ.forEach((q) => assert.deepEqual(ds.filter((e) => e.k === gocChu(q.q)).map((e) => ten.get(e.q)), [ten.get(q)], "đề bài trùng câu khác trong 12-diali.js"));
+  TNQ.concat(THEMQ).forEach((q) => assert.deepEqual(ds.filter((e) => e.k === gocChu(q.q)).map((e) => ten.get(e.q)), [ten.get(q)], "đề bài trùng câu khác trong 12-diali.js"));
   // cặp hai âm tiết liền nhau: đề bài cùng các lựa chọn có từ 4 cặp chung với một câu của ba kho và số cặp chung từ một nửa số cặp của câu ít cặp
   // hơn thì báo; không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm chung và cặp có ở từ 3% số câu của file. Giữa các đề thi thử chỉ so chuỗi 6 từ.
   const CUM = ["mỗi ý sau đúng hay sai", "làm tròn kết quả đến hàng phần trăm", "làm tròn kết quả đến hàng phần mười", "làm tròn kết quả đến hàng đơn vị", "số liệu tự đặt"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
-  const ca = KHO_Q.concat(TNQ), df = {};
+  const ca = KHO_Q.concat(TNQ, THEMQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
   // đã xem (Phiên N12-gk1-lichsu-diali): hai câu cùng nói về thuỷ điện của vùng nhưng hỏi khác nhau (sông của nhà máy Ialy; các ý đúng/sai về
@@ -1085,9 +1088,9 @@ const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.i
   // này hỏi cây của Đông Nam Bộ và đọc biểu đồ của Nam Trung Bộ, Tây Nguyên
   const GAN_DA_XEM = ["tn-de1#14 ~ ck2-de2#9", "tn-de2#13 ~ gk2-de1#15", "tn-de2#22 ~ gk2-de1#15"];
   const gan_ = [], gan6 = [], trung = [];
-  TNQ.forEach((q) => {
+  TNQ.concat(THEMQ).forEach((q) => {
     const c = capAm(q);
-    KHO_Q.concat(TNQ.filter((p) => p._de !== q._de)).forEach((p) => {
+    KHO_Q.concat(TNQ.concat(THEMQ).filter((p) => p._de !== q._de)).forEach((p) => {
       const d = capAm(p), chung = [...c].filter((x) => d.has(x));
       if (!/^diali12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size) && !GAN_DA_XEM.includes(`${ten.get(q)} ~ ${ten.get(p)}`)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
       const s = " " + khongDau(p.q) + " "; chuoi(q.q, 6).forEach((x) => { if (s.includes(" " + x + " ")) gan6.push(ten.get(q) + " ~ " + ten.get(p) + ": " + x); });
@@ -1199,6 +1202,29 @@ const DA_XEM = [
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 
+/* ---------- câu ôn thêm cho “Ôn chủ đề” (đề topicOnly diali12-tn-them, Phiên BS12-tn): Ô-xtrây-li-a, Cộng hoà Nam Phi (Địa lí 11, tr. 150–164) ---------- */
+const THEM_D = [
+  { has: "đóng góp nhiều nhất vào GDP của Ô-xtrây-li-a", right: sach("Địa lí 11, tr. 151, Hình 29.2", "Dịch vụ") },
+  { has: "vùng trồng trọt của Ô-xtrây-li-a nằm ở ven biển phía đông", right: (q) => chon(q, "mưa nhiều hơn", "hoang mạc") },
+  // cơ cấu qua từ bốn mốc năm: biểu đồ miền; một đến ba mốc: biểu đồ tròn
+  { has: "sự thay đổi cơ cấu GDP theo ngành của Ô-xtrây-li-a", right: (q) => { const nam = [...q.q.matchAll(/(?<!\d)20\d\d(?!\d)/g)].length; assert.ok(/cơ cấu/.test(q.q) && nam === 6, "cơ cấu, sáu mốc năm"); return chon(q, nam >= 4 ? "Biểu đồ miền" : "Biểu đồ tròn"); } },
+  { has: "vị trí của Cộng hoà Nam Phi trên bản đồ", right: (q) => chon(q, "cực nam châu Phi") },
+  { has: "trồng được nhiều nho, cam, chanh", right: sach("Địa lí 11, tr. 154", "Cận nhiệt địa trung hải") },
+  { has: "trung bình mỗi năm nước này có thêm", right: (q) => { const [y0, y1] = [...q.q.matchAll(/năm (\d{4})/g)].map((m) => +m[1]), [d0] = so(q.q, "là # triệu người, năm"), [d1] = so(q.q, "là # triệu người (theo"), tang = lam((d1 - d0) / (y1 - y0), 4);
+    coX(q, `${vn(d1)} − ${vn(d0)} = ${vn(lam(d1 - d0, 4))} (triệu người)`, `: ${y1 - y0} = ${vn(tang)} (triệu người)`); return lam(tang * 1000, 4); } },
+  { has: "Cho số liệu về dân số Cộng hoà Nam Phi (số liệu tự đặt)", right: (q) => {
+    const [d0, a0, b0, c0] = so(q.q, "Năm 2000: # triệu người; dưới 15 tuổi #%, từ 15 đến 64 tuổi #%, từ 65 tuổi trở lên #%"), [d1, a1, b1, c1] = so(q.q, "Năm 2023: # triệu người; ba nhóm tuổi lần lượt là #%, #%, #%");
+    assert.ok(gan(a0 + b0 + c0, 100) && gan(a1 + b1 + c1, 100), "ba nhóm tuổi cộng lại 100%");
+    const g = (d, t) => (d * t) / 100; coX(q, `= ${vn(g(d1, b1))} − ${vn(g(d0, b0))} ≈ ${vn(lam(g(d1, b1) - g(d0, b0), 1))} (triệu người)`, `= ${vn(g(d0, a0))} (triệu người)`, `= ${vn(g(d1, a1))} (triệu người)`);
+    return traY(q, { "chiếm phần nhỏ dần": a1 < a0 && c1 > c0, "tăng thêm khoảng": (o) => gan(so(o, "khoảng # triệu")[0], lam(g(d1, b1) - g(d0, b0), 1)), "số người dưới 15 tuổi cũng giảm": g(d1, a1) < g(d0, a0), "khó lo đủ việc làm": b1 > 60 && g(d1, b1) > g(d0, b0) }); } },
+];
+const THEM = soatThem({ BANKS, ma: "diali12-tn-them", muc: THEM_D, cumChung: [...CUM_CHUNG], daXem: [] });
+{ // đổi số liệu của đề thì đáp án tính được đổi theo
+  const lay = (has) => [THEMQ.find((x) => x.q.includes(has)), THEM_D.find((x) => has.includes(x.has) || x.has.includes(has)).right], [md, fMd] = lay("trung bình mỗi năm nước này có thêm"), [ds, fDs] = lay("Cho số liệu về dân số Cộng hoà Nam Phi (số liệu tự đặt)");
+  assert.throws(() => fMd(Object.assign({}, md, { q: md.q.replace("59,3 triệu", "61,3 triệu") })), undefined, "tự thử: đổi số dân thì mức tăng mỗi năm đổi");
+  assert.throws(() => fDs(Object.assign({}, ds, { q: ds.q.replace("27%, 66%, 7%", "20%, 73%, 7%") })), undefined, "tự thử: đổi tỉ lệ nhóm tuổi thì số người đổi");
+}
+
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn ở OnUp-Book (nếu có) ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
@@ -1214,7 +1240,7 @@ if (SACH.length) {
   if (r10) CHUONG_10.forEach((t) => assert.ok(new RegExp("\\*\\*Chương \\d+\\. " + escRe(t) + "\\*\\*").test(r10), "tên chương Địa lí 10: " + t));
   const sach = new Set(), them = (t, k) => { const w = t.split(" ").filter(Boolean); for (let i = 0; i + k <= w.length; i++) sach.add(k + ":" + w.slice(i, i + k).join(" ")); };
   SACH.forEach((f) => { const t = khongDau(fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]+ ===/g, " ")); them(t, 8); if (process.env.DO_SACH) them(t, 6); });
-  const tatCa = TNQ.concat(NOTES), bao = (k) => tatCa.flatMap((q) => truongChu(q).flatMap((s) => chuoi(s, k).filter((c) => sach.has(k + ":" + c)).map((c) => `${ten.get(q)}: ${c}`)));
+  const tatCa = TNQ.concat(NOTES, THEMQ), bao = (k) => tatCa.flatMap((q) => truongChu(q).flatMap((s) => chuoi(s, k).filter((c) => sach.has(k + ":" + c)).map((c) => `${ten.get(q)}: ${c}`)));
   if (process.env.DO_SACH8) tatCa.forEach((q) => truongChu(q).forEach((s, f) => { const w = khongDau(s).split(" ").filter(Boolean), dau = new Array(w.length).fill(0);
     for (let i = 0; i + 8 <= w.length; i++) { const c = w.slice(i, i + 8); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5 && sach.has("8:" + c.join(" "))) for (let j = i; j < i + 8; j++) dau[j] = 1; }
     const r = []; let cur = []; w.forEach((x, i) => { if (dau[i]) cur.push(x); else if (cur.length) { r.push(cur.join(" ")); cur = []; } }); if (cur.length) r.push(cur.join(" "));
@@ -1228,9 +1254,9 @@ if (SACH.length) {
   const cua = (b, q) => ({ id: b.id, s: " " + chu(q).concat(q.p && b.passages && b.passages[q.p] ? [b.passages[q.p].text || ""] : []).map(khongDau).join(" | ") + " " });
   const khac = BANKS.filter((b) => !b.pool).flatMap((b) => b.questions.map((q) => cua(b, q))).concat(BANKS.filter((b) => b.pool).flatMap((b) => b.questions.filter((q) => q.src === b.id).map((q) => cua(b, q))));
   const tap = new Map(); khac.forEach((o) => { const w = o.s.split(" ").filter(Boolean); for (let i = 0; i + 8 <= w.length; i++) { const c = w.slice(i, i + 8).join(" "); if (!tap.has(c)) tap.set(c, new Set()); tap.get(c).add(o.id); } });
-  const bao = TNQ.flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, 8)))].flatMap((c) => [...(tap.get(c) || [])].filter((id) => id !== q._de).map((id) => `${ten.get(q)} ~ ${id}: ${c}`)));
+  const bao = TNQ.concat(THEMQ).flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, 8)))].flatMap((c) => [...(tap.get(c) || [])].filter((id) => id !== q._de).map((id) => `${ten.get(q)} ~ ${id}: ${c}`)));
   if (process.env.DO_KHO) { const t6 = new Map(); khac.forEach((o) => { const w = o.s.split(" ").filter(Boolean); for (let i = 0; i + 6 <= w.length; i++) { const c = w.slice(i, i + 6).join(" "); if (!t6.has(c)) t6.set(c, new Set()); t6.get(c).add(o.id); } });
-    console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(TNQ.flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, 6)))].flatMap((c) => [...(t6.get(c) || [])].filter((id) => id !== q._de).map((id) => `${ten.get(q)} ~ ${id}: ${c}`))))].join("\n")); }
+    console.log("Chuỗi 6 từ trùng câu của kho khác (xem tay):\n" + [...new Set(TNQ.concat(THEMQ).flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, 6)))].flatMap((c) => [...(t6.get(c) || [])].filter((id) => id !== q._de).map((id) => `${ten.get(q)} ~ ${id}: ${c}`))))].join("\n")); }
   assert.deepEqual([...new Set(bao)], [], "chuỗi 8 từ trùng câu của kho khác");
 }
 
@@ -1271,5 +1297,6 @@ if (SACH.length) {
 }
 DE.forEach((b) => console.log(`${b.id}: ${b.questions.length} câu (${b.questions.filter((q) => q.type === "mc").length} nhiều lựa chọn, ${b.questions.filter((q) => q.type === "tf4").length} đúng/sai 4 ý, ${b.questions.filter((q) => q.type === "num").length} trả lời ngắn), ` +
   `${b.questions.filter((q) => lop(q.topic) === 11).length} câu lớp 11, ${b.questions.filter((q) => lop(q.topic) === 10).length} câu lớp 10, ${b.questions.filter((q) => q.svg).length} biểu đồ; đáp án đúng dài nhất hoặc ngắn nhất ở ${b._le}/18 câu nhiều lựa chọn.`));
+console.log(THEM.dong);
 console.log(n + " câu đã tính lại hoặc so với bảng (" + daDoc.size + " hình đã đọc lại).");
 console.log("MATH OK");

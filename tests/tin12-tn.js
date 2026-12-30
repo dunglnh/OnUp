@@ -34,7 +34,8 @@
 // một đề (lời dặn cùng hiện) và giữa câu cùng chủ đề của các đề thi thử và ba kho (đề “Ôn chủ đề” rút chung), như tests/ktpl12-tn.js; chuỗi
 // đã xem tay ghi ở DA_XEM. Có ../OnUp-Book thì so mọi trường chữ (cả lời dặn) với chữ OCR của mọi cuốn (không chuỗi 8 từ nào trùng;
 // DO_SACH=1 in chuỗi 6 từ) và với câu của mọi kho khác, cả giữa các đề thi thử (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 6 từ). Các bộ
-// tính, bộ dò lộ tự thử với câu cố ý viết sai.
+// tính, bộ dò lộ tự thử với câu cố ý viết sai. Câu ôn thêm cho “Ôn chủ đề” (tin12-tn-them, Phiên BS12-tn): đáp án tính lại theo THEM_T (chạy mã
+// của đề bằng python3), các bước chung ở tests/cau-them.js, chữ so cùng các đề thi thử.
 // Chạy: node tests/tin12-tn.js → in MATH OK (cần python3 có mô-đun sqlite3; biến môi trường PYTHON đổi lệnh chạy).
 "use strict";
 const assert = require("assert");
@@ -43,6 +44,7 @@ const path = require("path");
 const vm = require("vm");
 const { execFileSync } = require("child_process");
 const BANKS = require("./nap-de.js").napDe();
+const { soatThem } = require("./cau-them.js");
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
@@ -899,6 +901,8 @@ const ten = new Map();
 DE.forEach((b) => b.questions.forEach((q, i) => ten.set(q, b.id.replace("tin12-", "") + "#" + (i + 1))));
 const KHO_Q = BANKS.filter((b) => b.file === "12-tin.js" && !b.pool && !/^tin12-tn-/.test(b.id)).flatMap((b) => b.questions.map((q, i) => { ten.set(q, b.id.replace("tin12-", "") + "#" + (i + 1)); return Object.assign(q, { _de: b.id }); }));
 const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.id })));
+// câu ôn thêm (đề topicOnly tin12-tn-them, Phiên BS12-tn): so chữ chung với đề thi thử; đáp án, lựa chọn, dò lộ soát riêng (soatThem, dưới)
+const THEMQ = BANKS.filter((b) => b.id === "tin12-tn-them").flatMap((b) => b.questions.map((q, i) => { ten.set(q, "tn-them#" + (i + 1)); return Object.assign(q, { _de: b.id }); }));
 
 // tên riêng nhiều chữ (phần mềm, dịch vụ, mục cài đặt, địa danh): mỗi tên tính là một từ khi so với chữ của sách và của kho khác
 const GOP = ["Google Sites", "Google Forms", "Google Drive", "Google Maps", "Microsoft Edge", "Mozilla Firefox", "Cốc Cốc", "Đại học Dartmouth", "Alan Turing",
@@ -927,20 +931,20 @@ const khongDau = nhoChuoi((s) => {
 const chuoi = (s, k) => { const w = khongDau(s).split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
 {
   const ds = BANKS.filter((b) => b.file === "12-tin.js" && !b.pool).flatMap((b) => b.questions.map((q) => ({ q, k: gocChu(q.q) })));
-  TNQ.forEach((q) => assert.deepEqual(ds.filter((e) => e.k === gocChu(q.q)).map((e) => ten.get(e.q)), [ten.get(q)], "đề bài trùng câu khác trong 12-tin.js"));
+  TNQ.concat(THEMQ).forEach((q) => assert.deepEqual(ds.filter((e) => e.k === gocChu(q.q)).map((e) => ten.get(e.q)), [ten.get(q)], "đề bài trùng câu khác trong 12-tin.js"));
   // cặp hai âm tiết liền nhau (như tests/ktpl12-tn.js): đề bài cùng các lựa chọn có từ 4 cặp chung với một câu của ba kho và số cặp chung từ
   // một nửa số cặp của câu ít cặp hơn thì báo; không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm chung và cặp có ở từ 3% số câu của
   // file. Giữa các đề thi thử chỉ so chuỗi 6 từ.
   const CUM = ["mỗi ý sau đúng hay sai", "nào sau đây", "nào dưới đây", "đoạn mã trong hình", "chương trình python trong hình"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c_) => { t = t.split(c_).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c_) => c_.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
-  const ca = KHO_Q.concat(TNQ), df = {};
+  const ca = KHO_Q.concat(TNQ, THEMQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c_) => (df[c_] = (df[c_] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c_) => !nhan.has(c_) && df[c_] < 0.03 * ca.length)); };
   const gan_ = [], gan6 = [], trung = [];
-  TNQ.forEach((q) => {
+  TNQ.concat(THEMQ).forEach((q) => {
     const c = capAm(q);
-    KHO_Q.concat(TNQ.filter((p) => p._de !== q._de)).forEach((p) => {
+    KHO_Q.concat(TNQ.concat(THEMQ).filter((p) => p._de !== q._de)).forEach((p) => {
       const d = capAm(p), chung = [...c].filter((x) => d.has(x));
       if (!/^tin12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
       const s = " " + khongDau(p.q) + " "; chuoi(q.q, 6).forEach((x) => { if (s.includes(" " + x + " ")) gan6.push(ten.get(q) + " ~ " + ten.get(p) + ": " + x); });
@@ -1004,12 +1008,63 @@ const DA_XEM = [
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 
+/* ---------- câu ôn thêm cho “Ôn chủ đề” (đề topicOnly tin12-tn-them, Phiên BS12-tn) ----------
+   Câu có mã Python thì chạy lại mã của đề (docKhungPy, inRa); câu có số liệu thì tính; câu lí thuyết chọn theo chữ khoá của sách. */
+const nhuan = (y_) => y_ % 400 === 0 || (y_ % 4 === 0 && y_ % 100 !== 0);
+const THEM_T = [
+  { has: "trang web giới thiệu nghề dệt", right: (q) => chon(q, "mục đích của trang", "ai sẽ xem") },
+  { has: "phông chữ không chân như Arial", right: (q) => chon(q, "cỡ nhỏ vẫn dễ đọc") },
+  // định dạng giữ các lớp của GIMP: .xcf (lệnh Save); lệnh Export tạo ảnh đã gộp lớp
+  { has: "ghép từ nhiều lớp trong GIMP", right: (q) => { const LOP = { ".xcf": true, ".jpg": false, ".png": false, ".bmp": false }; return motLuaChon(q, (o) => { assert.ok(o in LOP, "định dạng lạ: " + o); return LOP[o]; }); } },
+  { has: "ảnh in khổ 8 × 10 inch", right: (q) => { const [w, h] = so(q.q, "khổ # × # inch"), [dpi] = so(q.q, "ít nhất # dpi"), diem = (o) => so(o, "# × # điểm ảnh"); coX(q, "= " + vn(w * dpi) + ", chiều dài", "= " + vn(h * dpi) + " (điểm ảnh)");
+    q.o.slice(1).forEach((o) => { const [a, b] = diem(o); assert.ok(a / w === b / h && q.x.includes(vn(a / w) + " dpi"), "lời giải ghi đúng dpi của ảnh " + o); });
+    return motLuaChon(q, (o) => { const [a, b] = diem(o); return a >= w * dpi && b >= h * dpi; }); } },
+  { has: "công cụ Rectangle Select chọn vùng có lá cờ", right: (q) => traY(q, { "chỉ tác động lên phần ảnh nằm trong vùng": true, "bỏ vùng chọn trước khi chỉnh": false, "tăng giá trị ở ô Saturation": true, "giữ phím Ctrl khi kéo chuột": false }) },
+  { has: "dùng phần mềm VideoPad làm phim", right: (q) => { const [a] = so(q.q, ": # ảnh"), [g] = so(q.q, "mỗi ảnh hiện # giây"), [v] = so(q.q, "video dài # giây"), [n_] = so(q.q, "một tệp dài # giây"), hinh = a * g + v; coX(q, "= " + hinh + " (giây)", "= " + (n_ - hinh) + " (giây)");
+    return traY(q, { "Phần hình của phim": (o) => so(o, "dài # giây")[0] === hinh, "dài hơn phần hình": (o) => so(o, "phần hình # giây")[0] === n_ - hinh && n_ > hinh, "Fade out": false, "chế độ Timeline": true }); } },
+  { has: "A[1][2] là số nào", right: (q) => { const m = /cho A = (\[\[[\d, [\]]+\]\])\./.exec(q.q); assert.ok(m, "đọc được mảng hai chiều của đề");
+    const r = (i, j) => inRa("A = " + m[1] + "\nprint(A[" + i + "][" + j + "])"); assert.deepEqual([r(0, 1), r(2, 1)], ["7", "9"], "lời giải: đếm chỉ số từ 1 ra 7, đổi chỗ hàng với cột ra 9"); return laDung(q, r(1, 2)); } },
+  { has: "phương pháp làm mịn dần", right: (q) => chon(q, "các bước nhỏ dần") },
+  { has: "Thuật toán tìm kiếm tuần tự phải xét", right: (q) => { const [n_] = so(q.q, "danh sách # số");
+    return laDung(q, inRa("A = list(range(1, " + n_ + " + 1))\nd = 0\nfor x in A:\n    d = d + 1\n    if x == 0:\n        break\nprint(d)")); } },
+  { has: "hai vòng lặp for viết nối tiếp nhau", right: (q) => { const [a, b] = so(q.q, "n tăng từ # lên #"), luot = (n_) => +inRa("d = 0\nfor i in range(" + n_ + "):\n    d = d + 1\nfor j in range(" + n_ + "):\n    d = d + 1\nprint(d)");
+    coX(q, vn(luot(a)) + " lượt khi n = " + vn(a), vn(luot(b)) + " lượt khi n = " + vn(b)); return laDung(q, vn(luot(b) / luot(a)) + " lần"); } },
+  // sắp xếp chèn: sau lượt i = k, k + 1 phần tử đầu đã xếp đúng, phần còn lại giữ nguyên; chạy hàm của đề trên phần đầu rồi ghép phần còn lại
+  { has: "Hàm chen trong hình", right: (q) => { const ma = docKhungPy(q.svg), A = /Với A = (\[[\d, ]+\])/.exec(q.q)[1], [k] = so(q.q, "xong lượt i = #"), sau = (i) => inRa(ma + "\nA = " + A + "\nB = A[:" + (i + 1) + "]\nchen(B)\nprint(B + A[" + (i + 1) + ":])");
+    coX(q, "được " + sau(1) + ".", "được " + sau(k) + ";"); return laDung(q, sau(k)); } },
+  { has: "viết hàm nhuan trong hình", right: (q) => { const ma = docKhungPy(q.svg), tra = (y_) => inRa(ma + "\nprint(nhuan(" + y_ + "))").split("\n").pop() === "True", dung = (y_) => tra(y_) === nhuan(y_), nam = (o) => [...o.matchAll(/\d{4}/g)].map((m) => +m[0]);
+    return traY(q, { "Chương trình in ra": (o) => o === "Chương trình in ra " + inRa(ma).split("\n").join(" rồi in ra ") + ".", "hàm nhuan trả về kết quả đúng": (o) => nam(o).length === 1 && dung(nam(o)[0]),
+      "luôn đúng": dung(2024) && dung(2023) && dung(2100) && dung(1900), "chia hết cho 100 như": (o) => nam(o).length === 2 && nam(o).every((v) => v % 100 === 0) && nam(o).some((v) => !dung(v)) }); } },
+  { has: "ghi số sách nhập vào kho", right: (q) => { const ma = docKhungPy(q.svg), ham = ma.split("\nkho = ")[0];
+    return traY(q, { "Chương trình in ra số": (o) => o === "Chương trình in ra số " + inRa(ma) + ".", "danh sách kho vẫn rỗng": inRa(ma + "\nprint(len(kho))").split("\n").pop() === "0",
+      "nhờ lệnh import": inRa("import sys, types\nm = types.ModuleType('quan_li')\nexec(sys.stdin.read(), m.__dict__)\nsys.modules['quan_li'] = m\nimport quan_li\nk = []\nquan_li.them(k, 'x', 3)\nprint(quan_li.tong(k))", ham) === "3",
+      "không phải sửa hàm them": !/them\(/.test(ham.slice(ham.indexOf("def tong"))) && !/tong\(/.test(ham.slice(0, ham.indexOf("def tong"))) }); } },
+  { has: "không phải nhớ địa chỉ IP", right: (q) => laDung(q, "DNS server") },
+  { has: "nên dùng mô phỏng trên máy tính", right: (q) => chon(q, "phi công", "động cơ ngừng chạy") },
+  { has: "Thay hub bằng switch", right: (q) => chon(q, "miền xung đột") },
+  { has: "ba switch này nối vào một switch chính", right: (q) => { const [t] = so(q.q, "mỗi tầng # máy tính"); coX(q, "chỉ " + t + " máy của tầng 2");
+    return traY(q, { "ở cả ba tầng đều mất mạng": false, "cấu trúc phân cấp": true, "mua thiết bị trước": false, "mô hình miền": true }); } },
+  { has: "ảnh lá cây đã gán nhãn", right: (q) => { const [ca] = so(q.q, "có # ảnh"), [a] = so(q.q, "dùng # ảnh"), [b] = so(q.q, "còn # ảnh"); assert.equal(a + b, ca, "ảnh huấn luyện và ảnh để riêng cộng lại bằng số ảnh"); return chon(q, "chưa từng học"); } },
+  { has: "bộ lọc thư rác được thử", right: (q) => { const [ca] = so(q.q, "với # thư"), [r, dr] = so(q.q, "Trong # thư rác, nó nhận ra đúng # thư"), [t, sai] = so(q.q, "trong # thư thường, nó nhầm # thư"); assert.equal(r + t, ca);
+    const pt = (x) => vn(lam(100 * x, 1)) + "%"; assert.deepEqual(q.o.slice(1).sort(), [pt(dr / r), pt((t - sai) / t), pt((r - dr + sai) / ca)].sort(), "ba lựa chọn sai: chỉ tính thư rác, chỉ tính thư thường, tỉ lệ sai"); return laDung(q, pt((dr + t - sai) / ca)); } },
+  { has: "Một ứng dụng nghe nhạc phân tích lịch sử nghe", right: (q) => traY(q, { "tự mua siêu máy tính": false, "cá nhân hoá dịch vụ": true, "nhiều bộ xử lí cùng làm": true, "bỏ qua một bài": true }) },
+];
+// dò lộ đã xem tay: cáp quang ít bị nhiễu điện từ ↔ switch chia nhỏ miền xung đột, chỉ chung chữ “tín hiệu ít”
+const THEM = soatThem({ BANKS, ma: "tin12-tn-them", muc: THEM_T, cumChung: [...CUM_CHUNG], daXem: ["tin12-tn-de4#28 → tin12-tn-them#16: tín hiệu ít"] });
+{ // đổi mã, đổi số liệu của đề thì đáp án tính được đổi theo
+  const lay = (has) => { const q = THEMQ.find((x) => x.q.includes(has)); assert.ok(q, "tự thử: có câu “" + has + "”"); return [q, THEM_T.find((x) => x.has === has).right]; };
+  const [ch, fCh] = lay("Hàm chen trong hình"), [bl, fBl] = lay("bộ lọc thư rác được thử"), [ks, fKs] = lay("ghi số sách nhập vào kho");
+  assert.throws(() => fCh(Object.assign({}, ch, { svg: ch.svg.replace("A[j] &gt; v", "A[j] &lt; v") })), undefined, "tự thử: đổi dấu so sánh của hàm chen");
+  assert.throws(() => fBl(Object.assign({}, bl, { q: bl.q.replace("nhầm 6 thư", "nhầm 9 thư") })), undefined, "tự thử: đổi số thư nhầm");
+  assert.notDeepStrictEqual(fKs(Object.assign({}, ks, { svg: ks.svg.replace("12)", "15)") })), ks.a, "tự thử: đổi số sách nhập thì ý về tổng đổi");
+}
+
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn ở OnUp-Book (nếu có); tên chủ đề, tên bài theo mục lục ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
 const truongChu = (q) => (q.type === "note" ? [q.x] : chu(q));
 // tra nhanh: các chuỗi k từ của chữ đề thi thử (Map chuỗi → các câu), đi một lượt qua chữ nguồn đã chuẩn hoá; trả về Map chuỗi → các mã nguồn có chuỗi đó
-const chuoiDe = (k) => { const m = new Map(); TNQ.concat(NOTES).forEach((q) => new Set(truongChu(q).flatMap((x) => chuoi(x, k))).forEach((c) => { if (!m.has(c)) m.set(c, []); m.get(c).push(q); })); return m; };
+const chuoiDe = (k) => { const m = new Map(); TNQ.concat(NOTES, THEMQ).forEach((q) => new Set(truongChu(q).flatMap((x) => chuoi(x, k))).forEach((c) => { if (!m.has(c)) m.set(c, []); m.get(c).push(q); })); return m; };
 const timChuoi = (nguon, k, ds) => {
   const dau = new Set([...ds.keys()].map((c) => c.split(" ").slice(0, 2).join(" "))), ra = new Map();
   nguon.forEach(({ id, t }) => { const w = t.split(" "); for (let i = 0; i + k <= w.length; i++) { if (!dau.has(w[i] + " " + w[i + 1])) continue; const c = w.slice(i, i + k).join(" ");
@@ -1094,5 +1149,6 @@ DE.forEach((b) => console.log(`${b.id}: ${b.questions.length} câu (${b.question
   `${b.questions.filter((q) => lop(q.topic) === 10).length} câu lớp 10, ${b.questions.filter((q) => lop(q.topic) === 11).length} câu lớp 11, phần riêng ${DINH_HUONG[soDe(b.id)]}, ` +
   `${b.questions.filter((q) => q.svg).length} khung mã; đáp án đúng dài nhất hoặc ngắn nhất ở ${b._le}/${b._mc} câu nhiều lựa chọn.`));
 if (DE[0]._thieu) console.log("Đề 1–3 không hỏi bài Tin học 12: " + (DE[0]._thieu.join("; ") || "không"));
+console.log(THEM.dong);
 console.log(n + " câu, đoạn mã đã tính lại hoặc so với bảng; " + soLanChay + " lần chạy python3.");
 console.log("MATH OK");
