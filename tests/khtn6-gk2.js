@@ -11,6 +11,11 @@
 // Phiên BS6-khtn thêm 22 câu riêng (sau 26 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở
 // THEM, chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 6, câu trùng tính một lần); khoá lưỡng phân mới (tra con
 // dơi theo khoá bốn con vật, bảng CON2) và câu tách gà với vịt (bảng GA_VIT) đọc lại bằng code.
+// Phiên RS6-3 (rà soát đợt 2, viết lại 77 câu): câu hỏi giới, ngành, lớp tính lại từ bảng phân loại LOAI (nhóm nào đủ, đếm con vật không có
+// xương sống); cặp đặc điểm của khoá lưỡng phân thử với từng con vật ở DAC_DIEM; bệnh – tác nhân theo BENH; mô hình phóng to, số cây đủ
+// oxygen tính lại từ số của đề; câu đã sửa còn lại so với DAP_AN (đoạn chữ của đề → chữ của đáp án đúng, thứ tự, kiểu Đ/S). Cả kho theo
+// luật chung ở tests/luat-kho.js: lựa chọn, kiểu Đ/S, chữ viết, dò lộ đáp án trong một đề, trong cùng chủ đề, so với sách và mọi kho khác
+// (DO_LO=1, DO_SACH=1, DO_KHO=1 in thêm).
 // Chạy: node tests/khtn6-gk2.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -224,8 +229,29 @@ const GA_VIT = {
   vịt: { "Chân có màng bơi?": true, "Có mỏ và hai cánh?": true, "Đẻ trứng có vỏ cứng?": true, "Ăn được thóc, gạo?": true }
 };
 
+/* ---------- bảng tra (Phiên RS6-3) ---------- */
+// sinh vật → giới, có xương sống hay không, ngành hay lớp (sách: Bài 25, 32, 34, 36; tên viết thường, bỏ “cây”, “con”)
+const LOAI = {};
+[["Nguyên sinh", "", "", "trùng giày"], ["Nấm", "", "Nấm đảm", "nấm hương, nấm linh chi, nấm rơm"],
+  ["Thực vật", "", "Rêu", "rêu"], ["Thực vật", "", "Dương xỉ", "dương xỉ, cỏ bợ"], ["Thực vật", "", "Hạt trần", "thông, pơmu"], ["Thực vật", "", "Hạt kín", "ngô, mít"],
+  ["Động vật", "không", "Ruột khoang", "san hô, hải quỳ, sứa"], ["Động vật", "không", "Giun đốt", "giun đất, rươi"], ["Động vật", "không", "Thân mềm", "mực, ốc sên, ốc bươu"],
+  ["Động vật", "không", "Chân khớp", "cua, tôm, tôm càng, bọ cạp, bướm, nhện, châu chấu, cào cào"], ["Động vật", "có", "Cá xương", "cá chép, cá trê"], ["Động vật", "có", "Lưỡng cư", "ếch đồng"],
+  ["Động vật", "có", "Bò sát", "thạch sùng"], ["Động vật", "có", "Chim", "chim én"]].forEach(([gioi, xs, nhom, ds]) => ds.split(", ").forEach((t) => { LOAI[t] = { gioi, xs, nhom }; }));
+const loai = (t) => { const k = t.trim().toLowerCase().replace(/^(cây|con) /, ""); assert.ok(LOAI[k], "thiếu ở bảng LOAI: " + t); return LOAI[k]; };
+// câu “nhóm nào gồm toàn …”: đúng một lựa chọn mà mọi sinh vật đều thoả
+const nhomDung = (q, thoa) => { const d = q.o.filter((o) => o.split(", ").every((t) => thoa(loai(t)))); assert.equal(d.length, 1, "đúng một nhóm thoả cả: " + q.q); return d[0]; };
+// bệnh → tác nhân (sách: Bài 27, 29, 30, 32)
+const BENH = { "tả": "Vi khuẩn", "lao phổi": "Vi khuẩn", "thuỷ đậu": "Virus", "viêm gan B": "Virus", "quai bị": "Virus", "lở mồm long móng": "Virus", "khảm": "Virus", "tai xanh": "Virus", "hắc lào": "Nấm", "lang ben": "Nấm", "kiết lị": "Nguyên sinh vật", "sốt rét": "Nguyên sinh vật" };
+const benh = (t) => { const k = t.replace(/^Bệnh /, ""); assert.ok(BENH[k], "thiếu ở bảng BENH: " + t); return BENH[k]; };
+const benhDo = (q, tacNhan) => { const d = q.o.filter((o) => benh(o) === tacNhan); assert.equal(d.length, 1, "đúng một bệnh do " + tacNhan); return d[0]; };
+// đặc điểm của vài con vật để thử cặp đặc điểm của khoá lưỡng phân
+const DAC_DIEM = {
+  "mèo": ["Có lông", "Không có cánh", "Không có mỏ", "Không có vảy", "Có chân", "Không biết bay"], "bướm": ["Không có lông", "Có cánh", "Không có mỏ", "Không có vảy", "Có chân"],
+  "rắn": ["Không có lông", "Không có cánh", "Không có mỏ", "Có vảy", "Không có chân", "Không biết bay"], "cá": ["Không có lông", "Không có cánh", "Không có mỏ", "Có vảy", "Không có chân", "Sống ở nước", "Không biết bay"]
+};
+
 /* ---------- các câu cần tính ----------
-   id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans hoặc o[0]). */
+   id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans, o[0]; câu nối: cột phải theo thứ tự cột trái; sắp xếp: o). */
 const CHECKS = [
   { id: DE1, has: "để phân loại bốn loài cây: xương rồng, hoa hồng, xoài, lúa. Ô số 3 là cây nào?", right: (q) => {
     const k = docKhoa(q.svg), o = {};
@@ -261,9 +287,44 @@ const CHECKS = [
   { id: DE2, has: "sơ đồ cấu tạo một virus có vỏ ngoài. Bộ phận số", right: (q) => cauTao(q, virus) },
   { id: DE2, has: "sơ đồ cấu tạo một cây nấm. Bộ phận số", right: (q) => cauTao(q, nam) },
   { id: POOL, has: "sơ đồ một cây rêu. Bộ phận số", right: (q) => cauTao(q, reu) },
-  // số trong sách (Bài 36): khoảng 95% số loài động vật đã biết là động vật không xương sống
-  { id: DE1, has: "phần trăm số loài động vật đã biết thuộc nhóm động vật không xương sống", right: (q) => { assert.ok(q.x.includes(`khoảng ${100 - 95}% là động vật có xương sống`)); return 95; } },
-  { id: DE2, has: "xây dựng khoá lưỡng phân để phân loại 8 loài cây", right: (q) => { const n = +q.q.match(/phân loại (\d+) loài/)[1]; assert.ok(q.x.includes(`${n} − 1 = ${n - 1}`)); return n - 1; } },
+  // Phiên RS6-3: giới, ngành, lớp tính từ bảng LOAI
+  { id: DE1, has: "Có bao nhiêu con thuộc nhóm động vật không xương sống", right: (q) => {
+    const ds = q.q.match(/Cho các con vật: ([^.]+)\./)[1].split(", "), nhom = (xs) => ds.filter((t) => loai(t).xs === xs);
+    assert.equal(nhom("không").length + nhom("có").length, ds.length, "toàn động vật");
+    assert.ok(q.x.includes("không có xương sống: " + nhom("không").join(", ") + ".") && q.x.includes("có xương sống: " + nhom("có").join(", ") + "."), "lời giải kể đúng hai nhóm");
+    return nhom("không").length;
+  } },
+  { id: DE1, has: "Động vật nào sau đây thuộc ngành Thân mềm", right: (q) => nhomDung(q, (l) => l.nhom === "Thân mềm") },
+  { id: DE2, has: "đều thuộc ngành Chân khớp", right: (q) => nhomDung(q, (l) => l.nhom === "Chân khớp") },
+  { id: POOL, has: "gồm các sinh vật đều thuộc giới Thực vật", right: (q) => nhomDung(q, (l) => l.gioi === "Thực vật") },
+  { id: POOL, has: "Nối tên sinh vật với giới của nó", right: (q) => q.l.map((t) => "Giới " + loai(t).gioi).concat("Giới Nấm") },
+  { id: DE2, has: "Nối mỗi cây với nhóm thực vật của nó", right: (q) => q.l.map((t) => loai(t).nhom).concat("Rêu") },
+  { id: POOL, has: "Bệnh nào sau đây ở người do vi khuẩn gây ra", right: (q) => benhDo(q, "Vi khuẩn") },
+  { id: POOL, has: "Bệnh nào sau đây ở người do nấm gây ra", right: (q) => benhDo(q, "Nấm") },
+  { id: POOL, has: "Nối mỗi bệnh với tác nhân gây ra bệnh đó", right: (q) => q.l.map(benh) },
+  { id: POOL, has: "Nối mỗi biểu hiện với tên bệnh do virus gây ra", right: (q) => { assert.ok(q.r.every((t) => benh(t) === "Virus"), "cả năm bệnh đều do virus"); return ["Bệnh quai bị", "Bệnh thuỷ đậu", "Bệnh lở mồm long móng", "Bệnh khảm", "Bệnh tai xanh"]; } },
+  // cặp đặc điểm dùng được: con vật nào cũng thuộc đúng một bên; ba cặp kia đều có con vật ở bảng DAC_DIEM thuộc cả hai bên
+  { id: POOL, has: "Cặp đặc điểm nào sau đây dùng được để tách", right: (q) => {
+    const hai = (o) => o.split(" – "), caHai = (o) => Object.keys(DAC_DIEM).filter((c) => hai(o).every((d) => DAC_DIEM[c].includes(d)));
+    const dung = q.o.filter((o) => { const [a, b] = hai(o); return b === "Không " + a.toLowerCase(); });
+    assert.equal(dung.length, 1, "đúng một cặp trái ngược nhau"); assert.deepEqual(caHai(dung[0]), []);
+    q.o.filter((o) => o !== dung[0]).forEach((o) => { const c = caHai(o); assert.ok(c.length && c.some((x) => q.x.includes(x + " ")), "lời giải nêu con vật thuộc cả hai bên: " + o); });
+    return dung[0];
+  } },
+  // khoá ba con vật: câu hỏi đầu tách riêng chim sẻ, câu sau tách cua với chuột
+  { id: DE1, has: "lập khoá lưỡng phân cho ba con vật: chim sẻ, cua, chuột", right: (q) => {
+    const co = { "Có cánh không?": ["chim sẻ"], "Có càng không?": ["cua"] }, hoi = (o) => o.match(/“([^”]+)”/)[1], con = ["chim sẻ", "cua", "chuột"];
+    const [b1, b2, b3, b4] = q.o, con2 = con.filter((c) => !co[hoi(b2)].includes(c));
+    assert.ok(/^Quan sát/.test(b1) && b2.includes("tách " + co[hoi(b2)][0]) && b3.startsWith("Với " + con2.join(" và ") + " còn lại") && /^Vẽ sơ đồ khoá gồm hai câu hỏi/.test(b4), "mỗi việc dùng kết quả của việc trước");
+    assert.equal(con2.filter((c) => co[hoi(b3)].includes(c)).length, 1, "câu hỏi sau tách được hai con còn lại");
+    return [b1, b2, b3, b4];
+  } },
+  { id: DE1, has: "Cần ít nhất mấy cây như thế để đủ oxygen", right: (q) => {
+    const [, m, c] = q.q.match(/thải ra khoảng (\d+) lít khí oxygen, còn một người cần khoảng (\d+) lít/).map(Number), n = Math.ceil(c / m);
+    assert.ok(q.x.includes(`${n - 1} × ${m} = ${(n - 1) * m} (lít)`) && q.x.includes(`${n} × ${m} = ${n * m} (lít)`), "lời giải thử cả hai số cây");
+    return n + " cây";
+  } },
+  { id: DE2, has: "lập khoá lưỡng phân cho 8 loài cây", right: (q) => { const n = +q.q.match(/lưỡng phân cho (\d+) loài/)[1]; assert.ok(q.x.includes(`${n} − 1 = ${n - 1}`)); return n - 1; } },
   { id: DE2, has: "cứ 20 phút lại phân chia một lần", right: (q) => {
     const [, p, h] = q.q.match(/cứ (\d+) phút lại phân chia một lần.* Sau (\d+) giờ/).map(Number), lan = (h * 60) / p;
     assert.ok(Number.isInteger(lan) && q.x.includes(`${h * 60} : ${p} = ${lan} lần`), "số lần phân chia");
@@ -271,10 +332,30 @@ const CHECKS = [
     return 2 ** lan;
   } },
   { id: POOL, has: "Một vi khuẩn dài 3 micrômét (µm), một virus dài 0,1 µm", right: (q) => {
-    const m = q.q.match(/vi khuẩn dài ([\d,]+) micrômét \(µm\), một virus dài ([\d,]+) µm/), r = Math.round((+m[1].replace(",", ".") / +m[2].replace(",", ".")) * 1e6) / 1e6;
-    assert.ok(q.x.includes(`${m[1]} : ${m[2]} = ${r} (lần)`));
-    return r;
+    const m = q.q.match(/vi khuẩn dài ([\d,]+) micrômét \(µm\), một virus dài ([\d,]+) µm\..* mô hình virus dài (\d+) cm/), r = Math.round((+m[1].replace(",", ".") / +m[2].replace(",", ".")) * 1e6) / 1e6;
+    assert.ok(q.x.includes(`${m[1]} : ${m[2]} = ${r} (lần)`) && q.x.includes(`${m[3]} × ${r} = ${m[3] * r} (cm)`));
+    return m[3] * r;
   } }
+];
+/* Câu đã sửa ở Phiên RS6-3 còn lại: [đoạn chữ của đề, đáp án]. Đáp án là chữ của lựa chọn đúng, của câu điền; kiểu Đ/S của câu bốn ý; mảng: đoạn chữ
+   của từng ô theo đúng thứ tự (sắp xếp), của từng ô cột phải (nối cột). */
+const DAP_AN = [
+  ["ngựa và lừa cũng là hai loài rất gần nhau", "giống"], ["tìm thấy một loài ếch lạ trong rừng", "gần gũi với những loài nào"], ["Oryza sativa", "Oryza là tên chi, sativa là tên loài"],
+  ["Hồ sơ phân loại của cây cà phê chè", ["Giới", "Ngành", "Lớp", "Bộ", "Họ", "Chi", "Loài"]], ["bên trong chưa có nhân hoàn chỉnh", "Giới Khởi sinh"], ["Nấm men và nấm rơm cùng thuộc giới Nấm", "Nấm men đơn bào, nấm rơm đa bào"],
+  ["bỏ câu hỏi “Cây cao hơn 1 mét?”", "thay đổi khi cây lớn lên"], ["Rễ lạc có nhiều nốt nhỏ chứa vi khuẩn", "SĐĐS"], ["Nồi canh ăn thừa để hở", ["vừa sôi", "nguội dần", "sinh sản rất nhanh", "phải đổ bỏ"]],
+  ["nối nhau thành chuỗi như chuỗi hạt", "Liên cầu khuẩn"], ["thuốc kháng sinh X", "nay chịu được thuốc X"], ["bị đầy bụng, khó tiêu dù bệnh đã khỏi", "diệt cả những vi khuẩn có lợi"], ["Lan và Hoa pha sữa chua", "Ở chỗ lạnh, vi khuẩn lactic hoạt động rất chậm"],
+  ["Thể thực khuẩn T4", "hỗn hợp"], ["phá thành tế bào của chúng", "chưa có cấu tạo tế bào"], ["bé Na 4 tháng tuổi", "Đeo khẩu trang, rửa tay"], ["chỉ gây bệnh cho sâu xanh", "ĐSĐS"], ["Bé Bi tiêm vaccine sởi", "“tập” chống virus sởi"],
+  ["Muốn nhìn thấy virus cúm", "điện tử"], ["Đậu mùa là bệnh do virus", "Vaccine đã được tiêm rộng khắp"], ["Phóng to con trùng giày", "Bơi đi trong nước"], ["trùng giày bơi vụt qua liên tục", "thả vài sợi bông"],
+  ["lấy một giọt nước ao soi dưới kính hiển vi", "SĐSĐ"], ["lây qua vết đốt của muỗi Anophen", "vũng nước cho muỗi đẻ trứng"], ["Nối mỗi bệnh với cách phòng bệnh chủ yếu", ["Ăn chín, uống sôi", "Giữ da sạch", "Tiêm phòng cho chó, mèo", "Chải răng"]],
+  ["Bột rau câu dùng để nấu thạch", "Tảo"], ["Nhiều khả năng Tí mắc bệnh nào", "Bệnh kiết lị"], ["Hai lọ nuôi trùng roi, trùng giày", "Đun sôi đã làm chết các trùng"], ["chảy vào ao nhà ông Ba", "Tảo sinh sôi quá nhanh"],
+  ["Nấm kim châm, nấm đùi gà", "Nấm đảm"], ["mọc đầy mộc nhĩ", "ĐSĐS"], ["bác Tám hái một rổ nấm lạ", "Không ăn"], ["Địa y gồm nấm và tảo sống chung", "SĐĐS"], ["trồng nấm sò trong các bịch mùn cưa", ["Trộn mùn cưa", "Hấp nóng", "bịch nguội hẳn", "Phun nước giữ ẩm"]],
+  ["Khi làm tương", "Biến đổi chất trong xôi"], ["Bà cất lạc", "Phơi thật khô"], ["Củ su hào mọc trên mặt đất", "Thân cây"], ["Một bể kính có cá, ốc và nhiều rong", "ĐĐSĐ"], ["trồng một hàng trúc đào", "có chất độc"],
+  ["mái hiên lợp tôn", "thoát hơi nước"], ["ngựa vằn ăn cỏ, sư tử ăn ngựa vằn", "cũng cần thực vật để sống"], ["gọi đó là “quả thông”", "không có quả bọc"], ["về động vật có xương sống đúng hay sai", "SĐSĐ"],
+  ["nhiều hạt trắng đục nhỏ như hạt gạo", "ấu trùng sán dây"], ["hình như chiếc ô", "Ruột khoang"], ["Ăn cá đuối kho", "sụn"], ["thả vịt chạy trên ruộng", "ăn bớt ốc bươu vàng"], ["thân mỏng như chiếc lá nhỏ", "Giun dẹp"],
+  ["chỉ có ở các loài chim", "lông vũ"], ["Con đỉa có thân mềm", "Giun đốt"], ["Một cây sung non", "Chim, dơi ăn quả"], ["khu vườn nào có đa dạng sinh học cao hơn", "Số loài sinh vật"], ["rùa tai đỏ, một loài rùa từ nước ngoài", "giành thức ăn, chỗ ở"],
+  ["Vườn quốc gia Cúc Phương", "Giữ gìn các loài sinh vật"], ["Làng A chỉ gieo một giống lúa", "có thể có giống chống được bệnh"], ["Voi ma mút", "tuyệt chủng"], ["bị chặt để trồng toàn bạch đàn", "SĐSĐ"],
+  ["Nhãn này còn thiếu thông tin nào", "Nơi lấy mẫu và ngày lấy mẫu"], ["sâu róm có lông gây ngứa", "Dùng panh kẹp"], ["bướm đã bay mất", "Khoá miệng vợt"], ["muốn làm tập san giới thiệu", "nhóm phân loại hoặc môi trường sống"],
+  ["Các số 3 và 9 cho biết điều gì", "Số lượng cá thể và kích thước"], ["Bộ trang phục nào phù hợp nhất", "giày kín và mũ"], ["nhiều đốm nâu nhỏ chứa bào tử", "Dương xỉ"], ["Con chấy sống trên da đầu", "Trên cơ thể một loài khác"]
 ];
 
 const pool = bank(POOL);
@@ -288,10 +369,19 @@ CHECKS.forEach((c) => {
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.o[0];
+  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "match" ? q.r : q.type === "order" ? q.o : q.o[0];
   assert.strictEqual(JSON.stringify(got), JSON.stringify(want), at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   checked.add(q); n++;
+});
+DAP_AN.forEach(([has, da]) => {
+  const m = kho.filter((q) => q.q.includes(has)), q = m[0];
+  assert.ok(m.length === 1 && !checked.has(q), `“${has}”: cần đúng một câu, chưa có ở CHECKS; có ${m.length}`);
+  if (q.type === "tf4") assert.equal(q.a.map((a) => (a ? "Đ" : "S")).join(""), da, "kiểu Đ/S: " + has);
+  else if (Array.isArray(da)) { const ds = q.r || q.o; assert.equal(ds.length, da.length, has); da.forEach((c, i) => assert.ok(ds[i].includes(c), `${has}: ô ${i + 1} cần có “${c}”`)); }
+  else if (q.type === "fill") assert.equal(q.ans[0], da, has);
+  else assert.deepEqual(q.o.filter((o) => o.includes(da)), [q.o[0]], "đáp án đúng theo bảng DAP_AN: " + has);
+  checked.add(q);
 });
 // câu trả lời bằng số và câu điền có đáp án là số nào cũng phải được tính lại ở trên; câu có hình nào cũng phải được đọc lại
 kho.filter((q) => q.svg || q.type === "num" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
@@ -346,5 +436,17 @@ assert.ok(mine.every((q) => seen.has(Quiz.key(q))), "400 lần rút thử phải
     assert.ok(d.questions.every((q) => q.src !== de), "đã làm hết " + de + " thì không rút lại câu của đề đó");
   }
 });
-console.log(n, "câu đã tính lại (câu có phép tính, có hình của 2 đề cố định và " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu.");
+/* ---------- luật chung của các kho viết trước khi có những luật này (Phiên RS6-3; các bước ở đầu tests/luat-kho.js) ---------- */
+{
+  const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "khtn6-gk2"), {
+    // cách gọi chung của bài, có ở nhiều câu; đáp án khác nhau ở phần sau
+    cumChung: ["loài sinh vật", "vi khuẩn gây", "vi khuẩn lactic", "những vi khuẩn", "môi trường sống"],
+    boQua: ["Mỗi ý sau đúng hay sai", "Hình dưới là sơ đồ"],
+    // đã xem (Phiên RS6-3): câu kia chỉ gọi tên (lựa chọn sai, tên bệnh ở cột trái, bộ phận của vi khuẩn), không nói đáp án
+    daXem: ["de1#5 → de1#9: thành tế bào", "de1#6 → nn#6: khuẩn có lợi", "de1#6 → nn#6: vi khuẩn có", "nn#6 → de2#6: khuẩn gây bệnh", "nn#12 → nn#37: bệnh kiết lị", "nn#13 → nn#37: bệnh kiết lị",
+      "nn#20 → de2#19: ruột khoang", "de2#19 → nn#20: giun dẹp", "nn#22 → nn#20: giun dẹp", "nn#20 → nn#22: giun đốt", "nn#3 → nn#4: có chân"]
+  });
+}
+console.log(n, "câu đã tính lại (câu có phép tính, có hình, câu tra bảng của 2 đề cố định và " + mine.length + " câu riêng của đề ngẫu nhiên), " + DAP_AN.length + " câu so với bảng đáp án; kho " + kho.length + " câu.");
 console.log("MATH OK");

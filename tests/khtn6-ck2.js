@@ -16,6 +16,9 @@
 // THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 6); tính lại chiều
 // dài ban đầu của lò xo, khoảng cách vạch chia của cân lò xo tự làm, lực hấp dẫn trên Hoả tinh và vật đo được bằng lực kế có GHĐ cho
 // trước; dò lộ xét thêm mọi cặp câu cùng chủ đề (đề “Ôn chủ đề” rút chung cả chủ đề).
+// Phiên RS6-3 (rà soát đợt 2, sửa 33 câu): thứ tự bóng của chiếc cọc tính từ độ cao Mặt Trời ở vĩ độ Hà Nội trong ngày (BONG), thứ tự thiên thể tính từ
+// bán kính (BAN_KINH), câu “toàn động vật không xương sống” theo bảng XUONG_SONG; câu viết lại còn lại so với DAP_AN. Cả kho theo luật chung ở
+// tests/luat-kho.js, dò lộ cả với câu Thực vật, Động vật, Đa dạng sinh học của giữa kì II (DO_LO=1, DO_SACH=1, DO_KHO=1 in thêm).
 // Chạy: node tests/khtn6-ck2.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -161,13 +164,16 @@ const docHanhTinh = (svg) => {
 const HANH_TINH = ["Thuỷ tinh", "Kim tinh", "Trái Đất", "Hoả tinh", "Mộc tinh", "Thổ tinh", "Thiên Vương tinh", "Hải Vương tinh"];
 // bảng khoảng cách (AU) và chu kì quay quanh Mặt Trời (ngày) của sách KHTN 6, Bài 54 (trang 188–189)
 const BANG = { "Kim tinh": [0.72, 224.7], "Hoả tinh": [1.52, 687], "Mộc tinh": [5.2, 4343.5], "Thổ tinh": [9.54, 10767.5] };
-const CHU_KI = { "Thuỷ tinh": 88, "Kim tinh": 224.7, "Trái Đất": 365.2, "Hoả tinh": 687, "Mộc tinh": 4343.5, "Thổ tinh": 10767.5, "Thiên Vương tinh": 30587, "Hải Vương tinh": 60162 };
 const NAM = 365.25, tron1 = (x) => Math.round(x * 10) / 10, vn = (x) => String(x).replace(".", ","); // làm tròn một chữ số thập phân
 const VONG_TRONG = HANH_TINH.slice(0, 4);
-const PHA = ["Không nhìn thấy Mặt Trăng", "Thấy nửa bên phải của Mặt Trăng sáng", "Thấy cả mặt tròn của Mặt Trăng sáng", "Thấy nửa bên trái của Mặt Trăng sáng"];
 // nửa phải sáng (bán nguyệt đầu tháng) khoảng một tuần sau ngày không Trăng, Trăng tròn khoảng hai tuần, nửa trái sáng khoảng ba
-// tuần (Bài 53, Hình 53.2: 8, 16, 23 ngày); PHA theo thứ tự đó, mỗi pha cách pha trước khoảng một tuần
+// tuần (Bài 53, Hình 53.2: 8, 16, 23 ngày)
 const TUAN = { phải: "Khoảng một tuần", trái: "Khoảng ba tuần" };
+// Phiên RS6-3. Bán kính (km) của các thiên thể; bóng của chiếc cọc cao 1 đơn vị lúc h giờ ở vĩ độ 21° ngày xuân phân: sin(độ cao Mặt Trời) = cos 21° · cos(15°(h − 12)),
+// bóng dài cotang của độ cao, ngả về phía tây trước giữa trưa, phía đông sau giữa trưa
+const BAN_KINH = { "Mặt Trăng": 1737, "Trái Đất": 6371, "Mộc tinh": 69911, "Mặt Trời": 696000 };
+const BONG = (h) => { const cao = Math.asin(Math.cos(21 * Math.PI / 180) * Math.cos(15 * (h - 12) * Math.PI / 180)); return { dai: 1 / Math.tan(cao), phia: h < 12 ? "tây" : h > 12 ? "đông" : "" }; };
+const XUONG_SONG = { không: ["ốc sên", "con cua", "con ong", "con ốc"], có: ["cá rô", "con ếch", "con rắn", "con dơi", "chim sẻ", "cá chép"] };
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans, o[0], o hoặc a). */
@@ -265,10 +271,12 @@ const CHECKS = [
     return kq;
   } },
   { id: DE1, has: "Hình bên là hình dạng Mặt Trăng", right: (q) => TUAN[docMatTrang(q.svg)] },
-  { id: DE2, has: "Đêm rằm, bạn Mai thấy Mặt Trăng tròn", right: (q) => {
-    assert.ok(q.q.includes("khoảng 1 tuần, 2 tuần, 3 tuần và 4 tuần sau đêm rằm"), "đề hỏi các pha cách nhau một tuần, từ sau Trăng tròn");
-    const tron = PHA.indexOf("Thấy cả mặt tròn của Mặt Trăng sáng");
-    return [1, 2, 3, 4].map((k) => PHA[(tron + k) % PHA.length]);
+  { id: DE2, has: "cắm một chiếc cọc thẳng đứng giữa sân", right: (q) => {
+    // bốn ô ứng với bóng lúc 7, 9, 12, 16 giờ: dài ngả tây, ngắn hơn vẫn ngả tây, ngắn nhất, dài ra ngả đông
+    const [s, g, t, c] = [7, 9, 12, 16].map(BONG);
+    assert.ok(s.phia === "tây" && g.phia === "tây" && g.dai < s.dai && c.phia === "đông" && c.dai > t.dai, "bóng theo giờ");
+    for (let h = 6.5; h <= 17.5; h += 0.25) assert.ok(BONG(h).dai >= t.dai, "bóng ngắn nhất lúc giữa trưa");
+    return ["Bóng dài, ngả về phía " + s.phia, "Bóng ngắn hơn, vẫn ngả về phía " + g.phia, "Bóng ngắn nhất trong ngày", "Bóng dài dần ra, ngả về phía " + c.phia];
   } },
   { id: POOL, has: "hành tinh nào có nhiệt độ cao hơn", right: (q) => {
     const thuTu = docHanhTinh(q.svg);
@@ -279,10 +287,11 @@ const CHECKS = [
     assert.ok(q.x.includes(`số ${gan} (${HANH_TINH[gan - 1]}) là hành tinh vòng trong`) && q.x.includes(`số ${xa} (${HANH_TINH[xa - 1]}) là hành tinh vòng ngoài`), "lời giải gọi đúng tên hai hành tinh");
     return `Hành tinh số ${gan}, vì ở gần Mặt Trời hơn nên nhận được nhiều nhiệt hơn`;
   } },
-  { id: DE2, has: "Sắp xếp các hành tinh sau theo thời gian quay", right: (q) => {
-    // số trong lời giải: chu kì của bảng, ngày làm tròn đến đơn vị, năm làm tròn một chữ số thập phân (hoặc đến đơn vị khi trên 100 năm)
-    q.o.forEach((h) => { const d = CHU_KI[h], y = d / NAM; assert.ok(q.x.includes(h) && q.x.includes(d < 1000 ? `${Math.round(d)} ngày` : `${vn(y > 100 ? Math.round(y) : tron1(y))} năm`), "lời giải ghi đúng chu kì của " + h); });
-    return q.o.slice().sort((a, b) => CHU_KI[a] - CHU_KI[b]);
+  { id: DE2, has: "Sắp xếp các thiên thể sau theo kích thước từ nhỏ đến lớn", right: (q) => Object.keys(BAN_KINH).sort((x, y) => BAN_KINH[x] - BAN_KINH[y]) },
+  { id: DE1, has: "gồm toàn động vật không xương sống", right: (q) => {
+    const xs = (t) => { const k = t.trim().toLowerCase(), v = Object.keys(XUONG_SONG).find((x) => XUONG_SONG[x].includes(k)); assert.ok(v, "thiếu ở bảng XUONG_SONG: " + t); return v; };
+    const d = q.o.filter((o) => o.split(", ").every((t) => xs(t) === "không"));
+    assert.equal(d.length, 1, "đúng một nhóm toàn động vật không xương sống"); return d[0];
   } },
   { id: DE1, has: "thời gian quay một vòng quanh Mặt Trời (đã làm tròn)", right: (q) => {
     const B = {};
@@ -292,6 +301,13 @@ const CHECKS = [
     assert.ok(q.x.includes(`${vn(B["Mộc tinh"][1])} × 2 = ${vn(tron1(B["Mộc tinh"][1] * 2))}`), "lời giải ghi phép nhân");
     return [B["Mộc tinh"][0] < B["Hoả tinh"][0], ten.every((t, i) => !i || B[t][1] > B[ten[i - 1]][1]), B["Thổ tinh"][1] > 2 * B["Mộc tinh"][1], VONG_TRONG.includes("Thổ tinh")];
   } }
+];
+// câu viết lại ở Phiên RS6-3 không có phép tính: [đoạn chữ của đề, đoạn chữ của lựa chọn đúng]
+const DAP_AN = [
+  ["chạy mãi mà không cần nhiên liệu", "năng lượng không thể tự sinh ra"], ["có chỗ vỏ chuyển sang màu xanh", "Không ăn"], ["có một chiếc lò xo nhỏ ở bên trong", "bút bi bấm"], ["Rêu và dương xỉ giống nhau", "sinh sản bằng bào tử"],
+  ["Lực đàn hồi của lò xo kéo tay Hoa", "Sang bên trái"], ["Sàn gạch men và đế giày", "lồi lõm rất nhỏ"], ["Một mỏ than đã khai thác hết", "hàng triệu năm"], ["để pha một cốc trà", "vừa đủ pha trà"],
+  ["ưu điểm của bình này", "Không tốn tiền điện"], ["Hôm nay có nhật thực", "có thể làm hỏng mắt"], ["Lớp 6A đi thăm một đài thiên văn", "qua kính thiên văn lớn"], ["treo vào cân một bao gạo 15 kg", "không co lại được"],
+  ["đưa khách đi ngắm rừng", "Phục vụ du lịch"], ["hàng cây phi lao", "Chắn gió, giữ cát"], ["thùng nuôi ong trong vườn nhãn", "thụ phấn"], ["Một vùng đầm lầy bị khô cạn", "chết hoặc bỏ đi"], ["đi từ vật này sang vật kia bằng cách truyền nhiệt", "túi chườm nóng"], ["Khi đốt một đống lửa trại", "Năng lượng nhiệt và năng lượng ánh sáng"]
 ];
 
 const pool = bank(POOL);
@@ -311,6 +327,10 @@ CHECKS.forEach((c) => {
   assert.strictEqual(JSON.stringify(got), JSON.stringify(want), at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   checked.add(q); n++;
+});
+DAP_AN.forEach(([has, da]) => {
+  const m = kho.filter((q) => q.q.includes(has)); assert.ok(m.length === 1 && m[0].type === "mc" && !checked.has(m[0]), `“${has}”: cần đúng một câu nhiều lựa chọn, có ${m.length}`);
+  assert.deepEqual(m[0].o.filter((o) => o.includes(da)), [m[0].o[0]], "đáp án đúng theo bảng DAP_AN: " + has); checked.add(m[0]);
 });
 // câu trả lời bằng số, câu điền có đáp án là số và câu có hình nào cũng phải được tính lại ở trên
 kho.filter((q) => q.svg || q.type === "num" || (q.type === "fill" && /^[\d\s,.−-]+$/.test(q.ans[0]))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
@@ -408,19 +428,31 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // đã xem (Phiên N21): “khoảng cách” là chữ trong đề của câu về khoảng cách từ các hành tinh đến Mặt Trời (đo bằng AU); câu đó không
 // nói năm ánh sáng đo gì
 // đã xem (Phiên BS6-khtn, cặp cùng chủ đề của đề “Ôn chủ đề”): “Năng lượng địa nhiệt”, “Năng lượng nước”, “Năng lượng sinh khối” chỉ là
-// lựa chọn sai của câu kia; lời giải de2#19 (Ngân Hà xoắn ốc) nêu hệ Mặt Trời nằm trong Ngân Hà, lời giải de1#8 (ma sát trượt) gọi tên lực
-// ma sát nghỉ của quyển sách trên bàn nghiêng: hai đề cố định cũ, phiên bổ sung câu không sửa đề cố định (ghi ở Pull Request)
-const DA_XEM = ["de2#15 → own#15: Năng lượng địa nhiệt", "de1#20 → own#19: Khoảng cách", "de2#15 → own#44: Năng lượng nước",
-  "de2#19 → de1#19: Hệ Mặt Trời nằm bên trong Ngân Hà", "de1#8 → de2#8: Lực ma sát nghỉ", "own#15 → de2#15: Năng lượng sinh khối"];
+// lựa chọn sai của câu kia
+const DA_XEM = ["de2#15 → own#15: Năng lượng địa nhiệt", "de1#20 → own#19: Khoảng cách", "de2#15 → own#44: Năng lượng nước", "own#15 → de2#15: Năng lượng sinh khối"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
-// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 30 (N)”, “là 16,5 cm”, đủ thứ tự hành tinh, cả hai vế một cặp nối
+// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 24 (N)”, “là 16,5 cm”, đủ thứ tự thiên thể, cả hai vế một cặp nối
 const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
 const thuLo = (qs) => doLo(qs, (q) => q.q.slice(0, 12)).lo.map((s) => s.replace(/^.*: /, ""));
 const khac = tim("Con trâu kéo cày");
-assert.deepEqual(thuLo([tim("Lực kéo F bằng bao nhiêu niutơn"), gia(khac, "Ví dụ F = 30 (N).")]), ["30"]);
+assert.deepEqual(thuLo([tim("Lực kéo F bằng bao nhiêu niutơn"), gia(khac, "Ví dụ F = 24 (N).")]), ["24"]);
 assert.deepEqual(thuLo([tim("Treo một gói bột"), gia(khac, "Lò xo dài là 16,5 cm.")]), ["16.5"]);
-assert.deepEqual(thuLo([tim("Sắp xếp các hành tinh sau"), gia(khac, "Kim tinh gần hơn Hoả tinh, rồi đến Thổ tinh, xa nhất là Hải Vương tinh.")]), ["thứ tự Kim tinh, Hoả tinh, Thổ tinh, Hải Vương tinh"]);
+assert.deepEqual(thuLo([tim("Sắp xếp các thiên thể sau"), gia(khac, "Mặt Trăng nhỏ hơn Trái Đất, Trái Đất nhỏ hơn Mộc tinh, Mộc tinh nhỏ hơn Mặt Trời.")]), ["thứ tự Mặt Trăng, Trái Đất, Mộc tinh, Mặt Trời"]);
 assert.deepEqual(thuLo([tim("Nối mỗi động vật với lớp"), gia(khac, "Tắc kè thuộc lớp Bò sát.")]), ["Tắc kè → Bò sát"]);
-console.log(n, "câu đã tính lại (câu có phép tính, có hình của 2 đề cố định và " + mine.length + " câu riêng của đề ngẫu nhiên); kho " + kho.length + " câu.");
+/* ---------- luật chung của các kho viết trước khi có những luật này (Phiên RS6-3; các bước ở đầu tests/luat-kho.js) ---------- */
+{
+  const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "khtn6-ck2"), {
+    // tên dạng năng lượng, tên lực, cách gọi chung của bài, có ở nhiều câu; đáp án khác nhau ở phần còn lại
+    cumChung: ["năng lượng nhiệt", "lượng nhiệt và", "nhiệt và năng", "và năng lượng", "năng lượng không", "phần năng lượng", "một phần năng", "năng lượng ánh", "lượng ánh sáng", "ánh sáng mặt", "sáng mặt trời",
+      "gần mặt trời", "ở gần mặt", "mặt trời hơn", "lò xo bị", "lò xo dãn", "lực ma sát", "loài sinh vật", "các loài sinh", "có chất độc"],
+    // lời dặn, tên hành tinh theo thứ tự, cách tả phương và chiều của lực, chiều quay của Trái Đất: nói cách khác thì sai hoặc khó hiểu
+    boQua: ["Mỗi ý sau đúng hay sai", "Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh", "Trái Đất tự quay từ tây sang đông", "phương nằm ngang, chiều từ trái sang phải", "phương thẳng đứng, chiều từ dưới lên trên", "phương thẳng đứng, chiều từ trên xuống"],
+    // đã xem (Phiên RS6-3): tên nguồn năng lượng là lựa chọn sai của câu kia; các dòng khác chỉ chung vài chữ
+    daXem: ["de1#20 → nn#19: khoảng cách", "de1#6 → nn#32: trái đất kéo", "de2#6 → nn#32: mặt trăng về", "de2#4 → de2#6: khối lượng không", "de2#15 → nn#15: lượng địa nhiệt", "de2#15 → nn#15: năng lượng địa",
+      "de2#15 → nn#44: năng lượng nước", "nn#15 → de2#15: lượng sinh khối", "nn#15 → de2#15: năng lượng sinh", "khtn6-gk2-de2#16 → de2#21: loài dương xỉ", "khtn6-gk2-de2#16 → de2#21: một loài dương"]
+  });
+}
+console.log(n, "câu đã tính lại (câu có phép tính, có hình, câu tra bảng của 2 đề cố định và " + mine.length + " câu riêng của đề ngẫu nhiên), " + DAP_AN.length + " câu so với bảng đáp án; kho " + kho.length + " câu.");
 console.log("MATH OK");
