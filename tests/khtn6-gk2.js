@@ -236,7 +236,7 @@ const LOAI = {};
   ["Thực vật", "", "Rêu", "rêu"], ["Thực vật", "", "Dương xỉ", "dương xỉ, cỏ bợ"], ["Thực vật", "", "Hạt trần", "thông, pơmu"], ["Thực vật", "", "Hạt kín", "ngô, mít"],
   ["Động vật", "không", "Ruột khoang", "san hô, hải quỳ, sứa"], ["Động vật", "không", "Giun đốt", "giun đất, rươi"], ["Động vật", "không", "Thân mềm", "mực, ốc sên, ốc bươu"],
   ["Động vật", "không", "Chân khớp", "cua, tôm, tôm càng, bọ cạp, bướm, nhện, châu chấu, cào cào"], ["Động vật", "có", "Cá xương", "cá chép, cá trê"], ["Động vật", "có", "Lưỡng cư", "ếch đồng"],
-  ["Động vật", "có", "Bò sát", "thạch sùng"], ["Động vật", "có", "Chim", "chim én"]].forEach(([gioi, xs, nhom, ds]) => ds.split(", ").forEach((t) => { LOAI[t] = { gioi, xs, nhom }; }));
+  ["Động vật", "có", "Bò sát", "thạch sùng, rắn nước"], ["Động vật", "có", "Chim", "chim én"]].forEach(([gioi, xs, nhom, ds]) => ds.split(", ").forEach((t) => { LOAI[t] = { gioi, xs, nhom }; }));
 const loai = (t) => { const k = t.trim().toLowerCase().replace(/^(cây|con) /, ""); assert.ok(LOAI[k], "thiếu ở bảng LOAI: " + t); return LOAI[k]; };
 // câu “nhóm nào gồm toàn …”: đúng một lựa chọn mà mọi sinh vật đều thoả
 const nhomDung = (q, thoa) => { const d = q.o.filter((o) => o.split(", ").every((t) => thoa(loai(t)))); assert.equal(d.length, 1, "đúng một nhóm thoả cả: " + q.q); return d[0]; };
@@ -277,7 +277,12 @@ const CHECKS = [
     assert.deepEqual(q.o.slice().sort(), Object.keys(CON2).sort(), "bốn lựa chọn là bốn ô kết quả");
     return k.walk(DOI);
   } },
-  { id: POOL, has: "một nhóm còn lại hai con: con gà và con vịt", right: (q) => {
+  { id: DE1, has: "Vườn nào có đa dạng sinh học cao hơn", right: (q) => {
+    const v = [...q.q.matchAll(/Vườn ([MN]) có (\d+) cây thuộc (\d+) loài/g)].map((m) => ({ ten: m[1], cay: +m[2], loai: +m[3] })).sort((a, b) => b.loai - a.loai);
+    assert.ok(v.length === 2 && v[0].cay < v[1].cay, "vườn nhiều loài hơn lại ít cây hơn"); assert.ok(q.x.includes(`${v[0].loai} loài, gấp ${v[0].loai / v[1].loai} lần`), "lời giải ghi đúng số loài");
+    return `Vườn ${v[0].ten}, vì có nhiều loài cây hơn`;
+  } },
+  { id: POOL, has: "tách được con gà và con vịt về hai nhánh khác nhau", right: (q) => {
     assert.deepEqual(q.o.slice().sort(), Object.keys(GA_VIT.gà).sort(), "bốn lựa chọn là bốn câu hỏi trong bảng GA_VIT");
     const tach = q.o.filter((c) => GA_VIT.gà[c] !== GA_VIT.vịt[c]);
     assert.equal(tach.length, 1, "đúng một câu hỏi tách được gà với vịt");
@@ -345,14 +350,14 @@ const DAP_AN = [
   ["bỏ câu hỏi “Cây cao hơn 1 mét?”", "thay đổi khi cây lớn lên"], ["Rễ lạc có nhiều nốt nhỏ chứa vi khuẩn", "SĐĐS"], ["Nồi canh ăn thừa để hở", ["vừa sôi", "nguội dần", "sinh sản rất nhanh", "phải đổ bỏ"]],
   ["nối nhau thành chuỗi như chuỗi hạt", "Liên cầu khuẩn"], ["thuốc kháng sinh X", "nay chịu được thuốc X"], ["bị đầy bụng, khó tiêu dù bệnh đã khỏi", "diệt cả những vi khuẩn có lợi"], ["Lan và Hoa pha sữa chua", "Ở chỗ lạnh, vi khuẩn lactic hoạt động rất chậm"],
   ["Thể thực khuẩn T4", "hỗn hợp"], ["phá thành tế bào của chúng", "chưa có cấu tạo tế bào"], ["bé Na 4 tháng tuổi", "Đeo khẩu trang, rửa tay"], ["chỉ gây bệnh cho sâu xanh", "ĐSĐS"], ["Bé Bi tiêm vaccine sởi", "“tập” chống virus sởi"],
-  ["Muốn nhìn thấy virus cúm", "điện tử"], ["Đậu mùa là bệnh do virus", "Vaccine đã được tiêm rộng khắp"], ["Phóng to con trùng giày", "Bơi đi trong nước"], ["sinh vật nhỏ xíu cứ vụt qua liên tục", "thả vài sợi bông"],
+  ["Muốn nhìn thấy virus cúm", "điện tử"], ["Đậu mùa là bệnh do virus", "không còn người để lây sang"], ["Phóng to con trùng giày", "Bơi đi trong nước"], ["sinh vật nhỏ xíu cứ vụt qua liên tục", "thả vài sợi bông"],
   ["lấy một giọt nước ao soi dưới kính hiển vi", "SĐSĐ"], ["lây qua vết đốt của muỗi Anophen", "vũng nước cho muỗi đẻ trứng"], ["Nối mỗi bệnh với cách phòng bệnh chủ yếu", ["Ăn chín, uống sôi", "Giữ da sạch", "Tiêm phòng cho chó, mèo", "Chải răng"]],
-  ["Bột rau câu dùng để nấu thạch", "Tảo"], ["Nhiều khả năng Tí mắc bệnh nào", "Bệnh kiết lị"], ["Hai lọ nuôi trùng roi, trùng giày", "Đun sôi đã làm chết các trùng"], ["chảy vào ao nhà ông Ba", "Tảo sinh sôi quá nhanh"],
+  ["Bột rau câu dùng để nấu thạch", "Tảo"], ["Nhiều khả năng bác mắc bệnh nào", "Bệnh sốt rét"], ["Hai lọ nuôi sinh vật tí hon", "Đun sôi đã làm chết sinh vật"], ["chảy vào ao nhà ông Ba", "Tảo sinh sôi quá nhanh"],
   ["Nấm kim châm, nấm đùi gà", "Nấm đảm"], ["mọc đầy mộc nhĩ", "ĐSĐS"], ["bác Tám hái một rổ nấm lạ", "Không ăn"], ["Địa y gồm nấm và tảo sống chung", "SĐĐS"], ["trồng nấm sò trong các bịch mùn cưa", ["Trộn mùn cưa", "Hấp nóng", "bịch nguội hẳn", "Phun nước giữ ẩm"]],
   ["Khi làm tương", "Biến tinh bột trong xôi"], ["Bà cất lạc", "Phơi thật khô"], ["Củ su hào mọc trên mặt đất", "Thân cây"], ["Một bể kính có cá, ốc và nhiều rong", "ĐĐSĐ"], ["trồng một hàng trúc đào", "có chất độc"],
-  ["mái hiên lợp tôn", "thoát hơi nước"], ["ngựa vằn ăn cỏ, sư tử ăn ngựa vằn", "cũng cần thực vật để sống"], ["gọi đó là “quả thông”", "không có quả bọc"], ["về động vật có xương sống đúng hay sai", "SĐSĐ"],
+  ["mái hiên lợp tôn", "thoát hơi nước"], ["ngựa vằn ăn cỏ, sư tử ăn ngựa vằn", "cũng cần thực vật để sống"], ["gọi đó là “quả thông”", "không có quả bọc"], ["về các lớp động vật đúng hay sai", "SĐSĐ"],
   ["nhiều hạt trắng đục nhỏ như hạt gạo", "ấu trùng sán dây"], ["giống một chiếc ô", "Ruột khoang"], ["Ăn cá đuối kho", "sụn"], ["thả vịt chạy trên ruộng", "ăn bớt ốc bươu vàng"], ["thân mỏng như chiếc lá nhỏ", "Giun dẹp"],
-  ["chỉ có ở các loài chim", "lông vũ"], ["Con đỉa có cơ thể mềm", "Giun đốt"], ["Một cây sung non", "Chim, dơi ăn quả"], ["khu vườn nào có đa dạng sinh học cao hơn", "Số loài sinh vật"], ["rùa tai đỏ, một loài rùa từ nước ngoài", "giành thức ăn, chỗ ở"],
+  ["chỉ có ở các loài chim", "lông vũ"], ["Con đỉa có cơ thể mềm", "Giun đốt"], ["Một cây sung non", "Chim, dơi ăn quả"], ["khác hẳn cây trước mặt", "Quan sát lại cây rồi trả lời lại"], ["rùa tai đỏ, một loài rùa từ nước ngoài", "giành thức ăn, chỗ ở"],
   ["Vườn quốc gia Cúc Phương", "Giữ gìn các loài sinh vật"], ["Làng Đông chỉ gieo một giống lúa", "có thể có giống chống được bệnh"], ["Voi ma mút", "tuyệt chủng"], ["bị chặt hết để trồng toàn bạch đàn", "SĐSĐ"],
   ["Nhãn này còn thiếu những thông tin nào", "Nơi lấy mẫu và ngày lấy mẫu"], ["sâu róm có lông gây ngứa", "Dùng panh gắp"], ["bướm đã bay mất", "Khoá miệng vợt"], ["muốn làm tập san để người xem", "nhóm phân loại hoặc môi trường sống"],
   ["Các số 3 và 9 cho biết điều gì", "Số lượng cá thể và kích thước"], ["Bộ trang phục nào phù hợp nhất", "giày kín và mũ"], ["nhiều đốm nâu nhỏ chứa bào tử", "Dương xỉ"], ["nên ghi gì cho con chấy", "Trên cơ thể một loài khác"]
@@ -444,8 +449,9 @@ assert.ok(mine.every((q) => seen.has(Quiz.key(q))), "400 lần rút thử phải
     cumChung: ["loài sinh vật", "vi khuẩn gây", "vi khuẩn lactic", "những vi khuẩn", "môi trường sống"],
     boQua: ["Mỗi ý sau đúng hay sai", "Hình dưới là sơ đồ"],
     // đã xem (Phiên RS6-3): câu kia chỉ gọi tên (lựa chọn sai, tên bệnh ở cột trái, bộ phận của vi khuẩn), không nói đáp án
-    daXem: ["de1#5 → de1#9: thành tế bào", "de1#6 → nn#6: khuẩn có lợi", "de1#6 → nn#6: vi khuẩn có", "nn#6 → de2#6: khuẩn gây bệnh", "nn#13 → nn#37: bệnh kiết lị",
-      "nn#20 → de2#19: ruột khoang", "de2#19 → nn#20: giun dẹp", "nn#22 → nn#20: giun dẹp", "nn#20 → nn#22: giun đốt", "nn#3 → nn#4: có chân"]
+    daXem: ["de2#12 → nn#37: bệnh sốt rét", "nn#12 → nn#37: bệnh sốt rét", // chỉ nêu tên bệnh, không nói biểu hiện
+      "de1#5 → de1#9: thành tế bào", "de1#6 → nn#6: khuẩn có lợi", "de1#6 → nn#6: vi khuẩn có", "nn#6 → de2#6: khuẩn gây bệnh",
+      "nn#20 → de2#19: ruột khoang", "de2#19 → nn#20: giun dẹp", "nn#22 → nn#20: giun dẹp", "nn#3 → nn#4: có chân"]
   });
 }
 console.log(n, "câu đã tính lại (câu có phép tính, có hình, câu tra bảng của 2 đề cố định và " + mine.length + " câu riêng của đề ngẫu nhiên), " + DAP_AN.length + " câu so với bảng đáp án; kho " + kho.length + " câu.");

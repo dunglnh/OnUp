@@ -214,7 +214,7 @@ const CHECKS = [
     assert.ok(q.x.includes(tang.join(", ")) && q.x.includes(`${c[i + 1].v} − ${c[i].v} = ${lon} triệu người`), "lời giải ghi đúng số tăng");
     return `Số dân tăng liên tục; ${gd(i)} tăng nhiều nhất`; } },
   { id: L.de1, has: "Thành phố nào là siêu đô thị?", right: (q) => {
-    const tp = [...q.q.matchAll(/([M-Q]) (\d+(?:,\d+)?) (triệu|nghìn) người/g)].map((m) => ({ ten: m[1], dan: val(m[2]) * (m[3] === "triệu" ? 1e6 : 1e3) }));
+    const tp = [...q.q.matchAll(/([M-Q]): (\d+(?:,\d+)?) (triệu|nghìn) người/g)].map((m) => ({ ten: m[1], dan: val(m[2]) * (m[3] === "triệu" ? 1e6 : 1e3) }));
     assert.deepEqual(tp.map((t) => t.ten), ["M", "N", "P", "Q"], "đọc được số dân của bốn thành phố");
     const sieu = tp.filter((t) => t.dan >= 1e7); assert.equal(sieu.length, 1, "đúng một siêu đô thị (từ 10 triệu người)");
     assert.ok(q.x.includes("từ 10 triệu dân trở lên"), "lời giải nêu ngưỡng 10 triệu");
