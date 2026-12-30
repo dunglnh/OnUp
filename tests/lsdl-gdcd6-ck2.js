@@ -426,7 +426,7 @@ assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), g
   KL.soatKho(KL.moKho(BANKS, "lsdl6-ck2"), {
     // cách nói chung, có ở câu hỏi về việc khác
     cumChung: ["do người Việt", "của con người", "khí hậu của", "có những loài", "Đông Nam Á"],
-    // tên riêng nhiều chữ tính là một từ; lời dặn chung của câu có biểu đồ, tên việc ở Bài 30 của sách
+    // tên riêng nhiều chữ tính là một từ; lời dặn chung của câu có biểu đồ, tên Bài 29 của sách
     gop: ["Mai Thúc Loan"],
     boQua: ["số liệu tự đặt", "nhận xét nào đúng", "Biểu đồ dưới đây cho biết số dân", "khai thác thông minh tài nguyên thiên nhiên"],
     // đã xem (Phiên RS6-3): câu kia không nói đáp án

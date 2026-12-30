@@ -1236,7 +1236,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Sự sống trên Trái Đất", type: "mc", q: "Ở đới ôn hoà có những kiểu thảm thực vật nào?",
         o: ["Rừng lá rộng, thảo nguyên, rừng cận nhiệt đới", "Xa van, rừng mưa nhiệt đới, rừng gió mùa", "Rừng ngập mặn và rừng tre nứa vùng nhiệt đới", "Hoang mạc cát với những cây xương rồng nhiều gai"],
         x: "Thảm thực vật đới ôn hoà gồm rừng lá rộng, thảo nguyên, rừng cận nhiệt đới và cả rừng lá kim; còn rừng mưa nhiệt đới, rừng gió mùa, xa van thuộc đới nóng.", lv: 1 },
-      { topic: "Sự sống trên Trái Đất", type: "mc", q: "Một tàu lặn đo nước biển ở nhiều độ sâu. Ngoài nhiệt độ và độ muối, số đo nào của nước cũng thay đổi theo độ sâu, khiến mỗi nơi có những loài sống riêng?",
+      { topic: "Sự sống trên Trái Đất", type: "mc", q: "Một tàu lặn đo nước biển ở nhiều độ sâu. Ngoài nhiệt độ và độ muối, điều gì trong nước cũng khác đi theo độ sâu, khiến mỗi nơi có những loài sống riêng?",
         o: ["Áp suất và nồng độ oxy", "Tốc độ gió trên mặt biển", "Khoảng cách tới bờ biển", "Giờ nước triều lên, xuống"],
         x: "Càng xuống sâu, nước đè càng mạnh (áp suất càng lớn), lượng oxy hoà tan trong nước cũng khác đi. Mỗi loài chỉ hợp với một khoảng độ sâu nhất định.", lv: 1 },
       { topic: "Sự sống trên Trái Đất", type: "mc", q: "Theo độ sâu, đại dương được chia thành nhiều vùng. Vùng sâu nhất, ở độ sâu hơn 6 000 m, gọi là gì?",
