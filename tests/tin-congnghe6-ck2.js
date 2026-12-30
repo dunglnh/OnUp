@@ -11,7 +11,7 @@
 // trình Scratch (docScratch): mỗi khối một hình chữ nhật bo góc tô theo nhóm lệnh, khối trong khối lặp, khối nếu thì lùi vào 18,
 // cuối khối đó có thanh đóng cao 10 không chữ, “còn không thì” cùng hàng lùi với “nếu”, thân chữ C (hình chữ nhật không viền rộng 17) nối thanh trên với thanh dưới; chayScratch() chạy các khối đặt, hỏi, nói,
 // di chuyển, lặp lại, nếu. Công nghệ: điện năng tiêu thụ = công suất × thời gian (đọc số trong đề), sơ đồ khối nguyên lí của bếp
-// hồng ngoại (docChuoi: các hình chữ nhật nối nhau bằng mũi tên thành một chuỗi), bảng công suất (docBang như
+// hồng ngoại (docChuoi: các hình chữ nhật nối nhau bằng mũi tên thành một chuỗi; sơ đồ cố ý vẽ sai thứ tự, thử từng cách sửa), bảng công suất (docBang như
 // tests/tin-congnghe6-gk2.js). Câu trả lời bằng số và câu có hình nào trong hai kho cũng phải có kiểm tra ở đây; hình nào cũng phải
 // được đọc lại.
 // Rồi kiểm tra mức độ và ma trận như tests/lsdl-gdcd6-ck2.js: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ
@@ -385,11 +385,13 @@ const CHECKS = [
     const lon = dd.reduce((a, d) => (d.p > a.p ? d : a));
     assert.ok(dd.every((d) => q.x.includes(`${d.p} × ${d.t} = ${d.p * d.t} (Wh)`)), "lời giải tính điện năng từng đồ dùng");
     return [lon.ten === "Máy bơm", A("Quạt điện") > A("Máy bơm"), A("Máy giặt") === 400, A("Đèn LED") === 17]; } },
-  { id: C.de1, has: "cho thấy cách bếp hồng ngoại làm việc", right: (q) => {
-    const c = docChuoi(q.svg), sach = ["Nguồn điện", "Bộ phận điều khiển", "Mâm nhiệt hồng ngoại", "Nồi nấu"]; // Hình 13.2 của sách
-    assert.equal(c.length, sach.length); assert.equal(c.filter((t) => t === "?").length, 1);
-    c.forEach((t, i) => t !== "?" && assert.equal(t, sach[i]));
-    return sach[c.indexOf("?")]; } },
+  // sơ đồ cố ý vẽ sai thứ tự: thử từng cách đổi chỗ ghi ở lựa chọn, chỉ một cách ra đúng thứ tự
+  { id: C.de1, has: "nhưng vẽ sai thứ tự. An cần sửa thế nào?", right: (q) => {
+    const c = docChuoi(q.svg), dungThuTu = ["Nguồn điện", "Bộ phận điều khiển", "Mâm nhiệt hồng ngoại", "Nồi nấu"];
+    assert.deepEqual([...c].sort(), [...dungThuTu].sort(), "sơ đồ có đủ bốn ô"); assert.notDeepEqual(c, dungThuTu, "sơ đồ phải sai thứ tự");
+    const O = { "Đổi chỗ hai ô ở giữa": [1, 2], "Đổi chỗ hai ô đầu tiên": [0, 1], "Đổi chỗ hai ô cuối cùng": [2, 3], "Đổi chỗ ô đầu và ô cuối": [0, 3] };
+    const ra = q.o.filter((o) => { const [i, j] = O[o], d = [...c]; [d[i], d[j]] = [d[j], d[i]]; return d.every((t, k) => t === dungThuTu[k]); });
+    assert.equal(ra.length, 1, "chỉ một cách sửa ra đúng thứ tự"); return ra[0]; } },
   { id: C.de2, has: "Bình nóng lạnh nhà An ghi", right: (q) => {
     const m = /ghi 220 V – ([\d ]+) W, mỗi ngày bật (\d+) phút\. .* Trong (\d+) ngày/.exec(q.q); assert.ok(m && q.q.includes(DIEN)); assert.equal(q.unit, "kWh");
     return (W(m[1]) * (+m[2] / 60) * +m[3]) / 1000; } },
@@ -553,7 +555,7 @@ const thu = (qs) => { const M = new Proxy({}, { get: () => [1, 1, 1] }), r = doL
 const khac = tim("Tên nào dưới đây là tên một ngôn ngữ lập trình?");
 assert.deepEqual(thu([tim("với đầu vào a = 9"), gia(khac, "Ví dụ: c = 23.")]), ["23"]);
 assert.deepEqual(thu([tim("Nối mỗi cấu trúc điều khiển"), gia(khac, "Cấu trúc lặp: chạy quanh sân trường cho đến khi đủ 5 vòng.")]), ["Cấu trúc lặp → Chạy quanh sân trường cho đến khi đủ 5 vòng"]);
-assert.deepEqual(thu([tim("Mẹ nhờ Lan nấu cơm"), gia(khac, "Lau khô mặt ngoài nồi nấu chứa gạo vừa vo, đặt khít vào thân nồi rồi đóng nắp, cắm phích điện, bật nút nấu.")]), ["Lau khô mặt ngoài nồi nấu chứa gạo vừa vo, đặt khít vào thân nồi → Đóng nắp, cắm phích điện, bật nút nấu"]);
+assert.deepEqual(thu([tim("mẹ nhờ Lan dọn rửa nồi cơm điện"), gia(khac, "Rửa nồi nấu bằng miếng rửa mềm rồi úp nồi nấu lên giá cho ráo nước.")]), ["Rửa nồi nấu bằng miếng rửa mềm → Úp nồi nấu lên giá cho ráo nước"]);
 assert.deepEqual(thu([tim("Cấu trúc rẽ nhánh còn được gọi là"), gia(khac, "Nó còn gọi là cấu trúc lựa chọn.")]), ["Cấu trúc lựa chọn"]);
 console.log(n, "câu đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu, 2 ma trận 10 – 8 – 7.");
 console.log("MATH OK");

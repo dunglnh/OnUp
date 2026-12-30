@@ -6,7 +6,7 @@
 // đề); câu có hình đọc lại hình: sơ đồ tư duy (chủ đề chính là hình bầu dục tô sun-soft ở giữa, chữ ở trong; chủ đề nhánh là hình
 // chữ nhật tô acc-soft, mỗi nhánh nối với tâm chủ đề chính bằng một đường kẻ, chữ nằm trong hình chữ nhật; chi tiết là chữ màu
 // muted đặt ngay dưới nhánh) và bảng (đường kẻ ngang, dọc cách đều nhau; số hàng = số đường ngang − 1, số cột = số đường dọc − 1;
-// chữ của mỗi ô nằm đúng giữa ô). Công nghệ: điện áp định mức đọc từ nhãn ghi trong đề (số đứng trước “V”). Câu trả lời bằng số
+// chữ của mỗi ô nằm đúng giữa ô). Công nghệ: đếm đồ dùng điện trong danh sách ghi ở đề. Câu trả lời bằng số
 // và câu có hình nào trong hai kho cũng phải có kiểm tra ở đây; câu có hình nào cũng phải được đọc lại hình (docSoDo, docBang).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ tự bài như hai đề; cả
 // hai đề chia đúng theo ma trận (nên ô nào cũng có gấp đôi số câu ô đó rút); mỗi kho có ít nhất 3 câu đúng/sai 4 ý, không có câu
@@ -112,9 +112,12 @@ const CHECKS = [
     assert.ok(q.x.includes(`${b.hang} hàng`) && q.x.includes(`${b.cot} cột`) && q.x.includes(b.o.slice(1).map((h) => h[0]).join(", ")), "lời giải ghi đúng số hàng, số cột, tên các bạn");
     assert.ok(q.o.includes(`${b.cot} hàng, ${b.hang} cột`), "có lựa chọn sai đảo hàng với cột");
     return `${b.hang} hàng, ${b.cot} cột`; } },
-  { id: C.de1, has: "Điện áp định mức của máy xay là bao nhiêu vôn", right: (q) => {
-    const m = q.q.match(/ghi: (\d+) V – (\d+) W/); assert.ok(m, "nhãn ghi “<số> V – <số> W”"); assert.equal(q.unit, "V");
-    assert.ok(q.x.includes(`${m[1]} V`) && q.x.includes(`${m[2]} W là công suất`)); return +m[1]; } },
+  { id: C.de1, has: "có mấy đồ dùng điện", right: (q) => {
+    const DIEN = ["quạt trần", "bàn là", "ti vi", "máy hút bụi"], KHONG = ["đèn dầu", "bếp than", "quạt nan"];
+    const ds = q.q.split(": ")[1].replace("?", "").split(", "), co = ds.filter((d) => DIEN.includes(d));
+    assert.ok(new Set(ds).size === ds.length && ds.every((d) => DIEN.includes(d) !== KHONG.includes(d)), "đồ vật nào cũng xếp được vào một nhóm");
+    assert.equal(q.unit, undefined, "đơn vị cạnh ô trả lời không được gợi ý đáp án");
+    assert.ok(q.x.toLowerCase().startsWith(co.join(", ")) && q.x.includes(`có ${co.length} đồ dùng điện`), "lời giải kể đủ đồ dùng điện"); return co.length; } },
   // câu riêng (Phiên BS6-nho): đổi mọi chỗ có chữ cần tìm thì cả cụm từ chứa chữ đó cũng bị đổi
   { id: T.pool, has: "Lan cho máy đổi tất cả chữ “Nam” trong truyện thành “Hùng”", right: (q) => {
     const [, cu, moi] = q.q.match(/đổi tất cả chữ “([^”]+)” trong truyện thành “([^”]+)”/), cum = q.q.match(/có cụm từ “([^”]+)”/)[1];
