@@ -23,7 +23,8 @@ const J = (x) => JSON.stringify(x);
      "match | đề bài | trái → phải …" · "order | đề bài | ô 1 > ô 2 …"
      "?mc | đề bài | A | B | C | D" · "?tf4 | đề bài | ý | ý | ý | ý" · "?text | đề bài"   câu chưa có đáp án (res.asks)
      "! lời báo"                               câu bị bỏ hẳn vì lỗi khác
-   Sau đó, nếu có: " # lời giải", " @2" (mức độ), " ~d1" (mã đoạn đọc). Xuống dòng trong chữ ghi là "⏎". */
+   Sau đó, nếu có: " # lời giải", " @2" (mức độ), " ~d1" (mã đoạn đọc). Xuống dòng trong chữ ghi là "⏎", khoảng
+   rộng (tab, từ ba dấu cách trong đề bài) ghi là " ⇥ ". */
 const N = (x) => (typeof x === "number" ? Quiz.fmtN(x) : String(x));
 function gon(res) {
   const total = res.questions.length + new Set(res.issues.filter((x) => x.n && x.dropped).map((x) => x.n)).size, ra = [];
@@ -43,7 +44,7 @@ function gon(res) {
       : q.type === "match" ? ["match", q.q, q.l.map((l, i) => l + " → " + q.r[i]).join(", ")]
       : ["order", q.q, q.o.join(" > ")]).join(" | ") + duoi(q));
   }
-  return ra.map((s) => s.replace(/\n/g, "⏎"));
+  return ra.map((s) => s.replace(/\n/g, "⏎").replace(/\u2003/g, " ⇥ "));
 }
 
 /* ---------- 1. đề mẫu ----------
@@ -311,7 +312,7 @@ b) 128 × 63 + 128 × 37 = 128 × (63 + 37) = 128 × 100 = 12 800`, [
   "tf4 | Đúng ghi Đ, sai ghi S vào chỗ chấm: | 5 tạ 7 kg = 570 kg S | 3 giờ 15 phút = 195 phút Đ | 2 m² 5 dm² = 205 dm² Đ | 1 thế kỉ = 1 000 năm S",
   "fill | Điền số thích hợp vào chỗ chấm: 4 tấn 25 kg = ___ kg | 4025",
   "mc | Góc nào lớn hơn góc vuông? | Góc nhọn | *Góc tù | Góc vuông | Góc có số đo 60°",
-  "essay | Đặt tính rồi tính:⏎a) 36 278 + 45 519 b) 80 200 – 27 654⏎c) 2 407 × 6 d) 9 135 : 5 | 2đ # Mỗi phép tính đúng được 0,5 điểm.⏎a) 81 797 b) 52 546 c) 14 442 d) 1 827",
+  "essay | Đặt tính rồi tính:⏎a) 36 278 + 45 519 ⇥ b) 80 200 – 27 654⏎c) 2 407 × 6 ⇥ d) 9 135 : 5 | 2đ # Mỗi phép tính đúng được 0,5 điểm.⏎a) 81 797 ⇥ b) 52 546 ⇥ c) 14 442 ⇥ d) 1 827",
   "essay | Một đội công nhân hai ngày sửa được 1 260 m đường. Ngày thứ nhất sửa được nhiều hơn ngày thứ hai 180 m. Hỏi mỗi ngày đội đó sửa được bao nhiêu mét đường? | 2đ # Ngày thứ nhất sửa được là: (1 260 + 180) : 2 = 720 (m)⏎Ngày thứ hai sửa được là: 1 260 – 720 = 540 (m)⏎Đáp số: 720 m; 540 m",
   "essay | Tính bằng cách thuận tiện nhất:⏎a) 25 × 37 × 4⏎b) 128 × 63 + 128 × 37 | 2đ # a) 25 × 37 × 4 = (25 × 4) × 37 = 100 × 37 = 3 700⏎b) 128 × 63 + 128 × 37 = 128 × (63 + 37) = 128 × 100 = 12 800"], {
   boQua: ["PHÒNG GD&ĐT QUẬN SƠN TRÀ\tĐỀ KIỂM TRA CUỐI HỌC KÌ I", "TRƯỜNG TIỂU HỌC BIỂN XANH\tNĂM HỌC 2026 – 2027", "Môn: Toán – Lớp 4", "Thời gian: 40 phút (không kể thời gian giao đề)", "Họ và tên: ……………………………………… Lớp: 4…", "Điểm\tLời nhận xét của thầy cô", "I. PHẦN TRẮC NGHIỆM: (4 điểm) Khoanh tròn vào chữ cái đặt trước câu trả lời đúng:", "II. PHẦN TỰ LUẬN: (6 điểm)", "--------------- Hết ---------------"] });
@@ -410,7 +411,7 @@ ANSWER KEY
   "fill | My house has four rooms.⏎→ There ___. | are four rooms in my house.",
   "fill | Mai is taller than Lan.⏎→ Lan is ___. | shorter than Mai.",
   "essay | Write a short paragraph (50–60 words) about your best friend. | 1,5đ"], {
-  boQua: ["SCHOOL: ____________________", "FULL NAME: ____________________ CLASS: 6___", "THE FIRST TERM TEST – ENGLISH 6", "Time allowance: 45 minutes", "A. PHONETICS (1 pt)", "I. Choose the word whose underlined part is pronounced differently from the others.", "B. VOCABULARY AND GRAMMAR (3 pts)", "II. Choose the best answer A, B, C or D to complete the sentences.", "III. Give the correct form of the verbs in brackets.", "C. READING (3 pts)", "D. WRITING (3 pts)", "V. Rewrite the sentences without changing the meaning.", "THE END"],
+  boQua: ["SCHOOL: ____________________", "FULL NAME: ____________________ CLASS: 6___", "THE FIRST TERM TEST – ENGLISH 6", "Time allowance: 45 minutes", "A. PHONETICS (1 pt)", "B. VOCABULARY AND GRAMMAR (3 pts)", "II. Choose the best answer A, B, C or D to complete the sentences.", "III. Give the correct form of the verbs in brackets.", "C. READING (3 pts)", "D. WRITING (3 pts)", "V. Rewrite the sentences without changing the meaning.", "THE END"],
   doan: ["Read the passage and choose the best answer for each question.⏎Nam lives in a small village near Hue. Every morning he gets up at six and helps his mother feed the chickens. After breakfast, he rides his bike to school with his friend Mai. Classes start at 7.15."] });
 
 mau("Question 2 – 4: đoạn đọc cho một khoảng câu, Answer: 1. B 2. B", `Question 1: Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer.
@@ -653,7 +654,7 @@ A. 12 cm²\tB. 24 cm²\tC. 36 cm²\tD. 18 cm²
 Đáp án: a) B; b) C`, [
   "?mc | Số liền trước của 1 000 là: | 999 | 1 001 | 990 | 900",
   "?mc | Trong các số 235; 532; 253; 352 số bé nhất là: | 235 | 532 | 253 | 352",
-  "essay | Tính nhẩm:⏎40 × 5 = …… 600 : 3 = …… | 2đ",
+  "essay | Tính nhẩm:⏎40 × 5 = …… ⇥ 600 : 3 = …… | 2đ",
   "mc | Cho hình vuông ABCD có cạnh 6 cm.⏎Chu vi hình vuông là: | 12 cm | *24 cm | 36 cm | 18 cm",
   "mc | Cho hình vuông ABCD có cạnh 6 cm.⏎Diện tích hình vuông là: | 12 cm² | 24 cm² | *36 cm² | 18 cm²"], {
   boQua: ["Bài 1: (3 điểm) Khoanh vào chữ cái đặt trước câu trả lời đúng:"] });
@@ -907,6 +908,206 @@ D. 7
   "mc | Số nào bé nhất? | 12 | 15 | 9 | *7"], {
   loi: ["câu 7: đáp án ghi ở hai chỗ khác nhau (B, D): app lấy D"] });
 
+mau("chép từ trang ôn thi: mã câu, dòng trống giữa các dòng, Phương pháp:, Cách giải:, x = 25, HD:", `Câu 1 [654321]: Số 12 345 đọc là:
+
+A. Mười hai nghìn ba trăm bốn mươi lăm
+
+B. Một nghìn hai trăm ba mươi tư
+
+C. Mười hai nghìn ba trăm năm mươi tư
+
+D. Một trăm hai mươi ba nghìn
+
+Phương pháp:
+
+Đọc các chữ số từ hàng cao đến hàng thấp.
+
+Cách giải:
+
+Số 12 345 đọc là: Mười hai nghìn ba trăm bốn mươi lăm.
+
+Chọn A.
+
+Câu 2: [2D1Y1-1] Hàm số y = x² đồng biến trên khoảng nào?
+
+A. (−∞; 0)
+
+B. (0; +∞)
+
+C. (−∞; +∞)
+
+D. (−1; 1)
+
+Phương pháp giải:
+
+Xét dấu đạo hàm.
+
+Lời giải chi tiết:
+
+y′ = 2x > 0 khi x > 0.
+
+Đáp án cần chọn là: B
+
+Câu 3: Tìm x, biết x + 15 = 40.
+
+Đáp án: x = 25
+
+Câu 4: Từ nào viết đúng?
+
+A. xắp xếp   B. sắp xếp   C. sắp sếp   D. xắp sếp
+
+HD: tiếng đầu viết s, tiếng sau viết x.
+
+Chọn đáp án đúng là B`, [
+  "mc | Số 12 345 đọc là: | *Mười hai nghìn ba trăm bốn mươi lăm | Một nghìn hai trăm ba mươi tư | Mười hai nghìn ba trăm năm mươi tư | Một trăm hai mươi ba nghìn # Đọc các chữ số từ hàng cao đến hàng thấp.⏎Số 12 345 đọc là: Mười hai nghìn ba trăm bốn mươi lăm.",
+  "mc | Hàm số y = x² đồng biến trên khoảng nào? | (−∞; 0) | *(0; +∞) | (−∞; +∞) | (−1; 1) # Xét dấu đạo hàm.⏎y′ = 2x > 0 khi x > 0.",
+  "num | Tìm x, biết x + 15 = 40. | 25",
+  "mc | Từ nào viết đúng? | xắp xếp | *sắp xếp | sắp sếp | xắp sếp # tiếng đầu viết s, tiếng sau viết x."]);
+
+mau("danh sách tự đánh số của Word (1., A. rồi tab), Câu trả lời đúng: C, Phương án đúng là B", `1.\tCon vật nào biết bay?
+A.\tCá
+B.\tChim
+C.\tMèo
+D.\tChó
+2.\tCon vật nào sống dưới nước?
+a.\tGà
+b.\tVịt
+c.\tCá
+d.\tThỏ
+Câu trả lời đúng: C
+3.\tQuả nào có vị chua?
+A.
+Chuối
+B.
+Chanh
+C.
+Mít
+D.
+Na
+Phương án đúng là B`, [
+  "?mc | Con vật nào biết bay? | Cá | Chim | Mèo | Chó",
+  "mc | Con vật nào sống dưới nước? | Gà | Vịt | *Cá | Thỏ",
+  "mc | Quả nào có vị chua? | Chuối | *Chanh | Mít | Na"]);
+
+mau("phiếu ôn tập lớp 4: Bài 1 là lời dặn, 4 giờ = … phút, hai phép tính cách nhau bằng tab, dòng chấm", `Họ và tên:……………………………..Lớp 4….
+PHIẾU ÔN TẬP CUỐI TUẦN 15
+PHẦN I: TRẮC NGHIỆM
+Bài 1. Khoanh vào chữ đặt trước câu trả lời đúng
+Câu 1: Kết quả của phép tính 12 × 11 là:
+A. 122          B. 132          C. 112         D. 123
+Câu 2: 4 giờ = … phút
+A. 240          B. 400          C. 24          D. 120
+PHẦN II: TỰ LUẬN
+Bài 1. Đặt tính rồi tính
+123 × 45\t\t\t2 480 : 24
+………………\t\t\t………………
+………………\t\t\t………………
+Bài 2. Tìm x:
+a. x : 11 = 25\t\t\t\tb. x × 15 = 3 045
+……………………………………………………………………………………….
+Bài 3. Một ô tô chở 27 thùng hàng, mỗi thùng nặng 35 kg. Hỏi ô tô đó chở tất cả bao nhiêu ki-lô-gam hàng?
+Bài giải
+……………………………………………………………………………………….
+……………………………………………………………………………………….`, [
+  "?mc | Kết quả của phép tính 12 × 11 là: | 122 | 132 | 112 | 123",
+  "?mc | 4 giờ = … phút | 240 | 400 | 24 | 120",
+  "essay | Đặt tính rồi tính⏎123 × 45 ⇥ 2 480 : 24 | 1đ",
+  "essay | Tìm x:⏎a. x : 11 = 25 ⇥ b. x × 15 = 3 045 | 1đ",
+  "essay | Một ô tô chở 27 thùng hàng, mỗi thùng nặng 35 kg. Hỏi ô tô đó chở tất cả bao nhiêu ki-lô-gam hàng? | 1đ"], {
+  boQua: ["Họ và tên:……………………………..Lớp 4….", "PHIẾU ÔN TẬP CUỐI TUẦN 15", "PHẦN I: TRẮC NGHIỆM", "Bài 1. Khoanh vào chữ đặt trước câu trả lời đúng", "PHẦN II: TỰ LUẬN"] });
+
+mau("câu con a), b) có lựa chọn, bảng đáp án ghi Câu 1: a) A, b) B", `Câu 1. Khoanh vào chữ đặt trước câu trả lời đúng:
+a) Số 45 278 có chữ số 5 ở hàng nào?
+A. Hàng nghìn\tB. Hàng trăm\tC. Hàng chục\tD. Hàng đơn vị
+b) Số liền sau của 999 là:
+A. 998\tB. 1 000\tC. 1 001\tD. 990
+Câu 2. 3 + 4 = ?
+A. 6\tB. 7\tC. 8\tD. 9
+ĐÁP ÁN
+Câu 1: a) A, b) B
+Câu 2: B`, [
+  "mc | Số 45 278 có chữ số 5 ở hàng nào? | *Hàng nghìn | Hàng trăm | Hàng chục | Hàng đơn vị",
+  "mc | Số liền sau của 999 là: | 998 | *1 000 | 1 001 | 990",
+  "mc | 3 + 4 = ? | 6 | *7 | 8 | 9"], {
+  boQua: ["Khoanh vào chữ đặt trước câu trả lời đúng:"] });
+
+mau("bảng nối hai cột, ô vuông Đ S, phương trình có mũi tên, câu hỏi đánh số trong một câu, nối theo mẫu của app", `Câu 1. Nối mỗi phép tính ở cột A với kết quả ở cột B:
+Cột A\tCột B
+1. 12 × 3\ta. 45
+2. 9 × 5\tb. 36
+3. 8 × 7\tc. 56
+Câu 2. Đúng ghi Đ, sai ghi S vào ô trống:
+☐ 5 tạ = 500 kg
+☐ 2 giờ = 100 phút
+☐ 3 m² = 300 dm²
+☐ 1 thế kỉ = 10 năm
+Câu 3. Hoàn thành các phương trình hoá học sau:
+Fe + HCl → FeCl2 + ……
+Na + H2O → NaOH + ……
+
+Câu 4. Trả lời các câu hỏi:
+1. Bài văn tả con vật nào?
+2. Con vật ấy có gì đáng yêu?
+3. Vì sao bạn nhỏ quý nó?
+
+Câu 5. Nối phép tính với kết quả.
+12 × 3 -> 36
+9 × 5 -> 45
+
+Câu 6. Viết tiếp vào chỗ chấm: 5; 10; 15; ……; ……
+Câu 7. Tính nhẩm: 40 × 5 = ……
+Đáp án: 200`, [
+  "?text | Nối mỗi phép tính ở cột A với kết quả ở cột B:⏎Cột A ⇥ Cột B⏎1. 12 × 3 ⇥ a. 45⏎2. 9 × 5 ⇥ b. 36⏎3. 8 × 7 ⇥ c. 56",
+  "?tf4 | Đúng ghi Đ, sai ghi S vào ô trống: | 5 tạ = 500 kg | 2 giờ = 100 phút | 3 m² = 300 dm² | 1 thế kỉ = 10 năm",
+  "?text | Hoàn thành các phương trình hoá học sau:⏎Fe + HCl → FeCl2 + ……⏎Na + H2O → NaOH + ……",
+  "?text | Trả lời các câu hỏi:⏎1. Bài văn tả con vật nào?⏎2. Con vật ấy có gì đáng yêu?⏎3. Vì sao bạn nhỏ quý nó?",
+  "match | Nối phép tính với kết quả. | 12 × 3 → 36, 9 × 5 → 45",
+  "?text | Viết tiếp vào chỗ chấm: 5; 10; 15; ……; ……",
+  "fill | Tính nhẩm: 40 × 5 = ___ | 200"]);
+
+mau("đáp án bằng lời: Năm 1954, câu hỏi mở (Kể tên …) thành tự luận, đáp án trong ngoặc cuối đề bài", `Câu 1: Ai là người đọc bản Tuyên ngôn Độc lập ngày 2/9/1945?
+A. Võ Nguyên Giáp
+B. Hồ Chí Minh
+C. Trường Chinh
+D. Phạm Văn Đồng
+Đáp án: B. Hồ Chí Minh
+Giải thích: Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.
+Câu 2: Chiến thắng Điện Biên Phủ diễn ra vào năm nào?
+Đáp án: Năm 1954.
+Câu 3: Kể tên hai anh hùng nhỏ tuổi mà em biết.
+Trả lời: Kim Đồng, Lê Văn Tám.
+Câu 4: Thủ đô nước ta là thành phố nào? (Đáp án: Hà Nội)
+Câu 5: 15% của 200 là bao nhiêu?
+Đáp án: 30
+Câu 6: Tỉ số phần trăm của 12 và 48 là bao nhiêu?
+Đáp án: 25%`, [
+  "mc | Ai là người đọc bản Tuyên ngôn Độc lập ngày 2/9/1945? | Võ Nguyên Giáp | *Hồ Chí Minh | Trường Chinh | Phạm Văn Đồng # Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.",
+  "fill | Chiến thắng Điện Biên Phủ diễn ra vào năm nào? ___ | Năm 1954. / 1954",
+  "essay | Kể tên hai anh hùng nhỏ tuổi mà em biết. | 1đ # Kim Đồng, Lê Văn Tám.",
+  "fill | Thủ đô nước ta là thành phố nào? ___ | Hà Nội",
+  "num | 15% của 200 là bao nhiêu? | 30",
+  "num | Tỉ số phần trăm của 12 và 48 là bao nhiêu? | 25 %"]);
+
+mau("đề Tiếng Anh: lời dặn là đề bài của câu chỉ có lựa chọn, bài điền từ, KEYS: 1B – 2B", `Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.
+Question 1. A. books\tB. pens\tC. maps\tD. cats
+Question 2. A. watched\tB. needed\tC. stopped\tD. washed
+Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word that best fits each of the numbered blanks from 3 to 5.
+Tet is the most important festival (3) ______ Viet Nam. Families often (4) ______ their houses before Tet. Children are happy (5) ______ they get lucky money.
+Question 3. A. at\tB. in\tC. on\tD. of
+Question 4. A. clean\tB. cook\tC. sell\tD. leave
+Question 5. A. but\tB. because\tC. so\tD. although
+Question 6. The correct word for “thư viện” is ______.
+A. library\tB. museum\tC. station\tD. market
+The correct answer is A
+KEYS: 1B – 2B – 3B – 4A – 5B`, [
+  "mc | Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions. | books | *pens | maps | cats",
+  "mc | Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions. | watched | *needed | stopped | washed",
+  "mc | Question 3 | at | *in | on | of ~d1",
+  "mc | Question 4 | *clean | cook | sell | leave ~d1",
+  "mc | Question 5 | but | *because | so | although ~d1",
+  "mc | The correct word for “thư viện” is ______. | *library | museum | station | market"], {
+  doan: ["Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word that best fits each of the numbered blanks from 3 to 5.⏎Tet is the most important festival (3) ______ Viet Nam. Families often (4) ______ their houses before Tet. Children are happy (5) ______ they get lucky money."] });
+
 mau("số: ngăn hàng nghìn bằng dấu chấm, số thập phân, phân số, số âm, sai số, cm2, hai cách viết", `Câu 1. Ba quyển vở giá bao nhiêu tiền?
 Đáp án: 1.200 đồng
 Câu 2. 10 : 4 bằng bao nhiêu?
@@ -1049,8 +1250,8 @@ function traLoi(ten, src, tra) {
 }
 MAU.filter(([ten]) => chon(ten)).forEach(([ten, src, cau]) => {
   if (!cau.some((c) => c[0] === "?")) return;
-  // trắc nghiệm chạm B; đúng/sai 4 ý chọn Đ S S Đ; câu khác gõ 205 (đề bài có chỗ chấm thì thành câu điền)
-  const sau = (c, type) => { const p = c.slice(1).split(" | "); if (type === "mc") p[3] = "*" + p[3]; else if (type === "tf4") [2, 3, 4, 5].forEach((i) => (p[i] += " " + "ĐSSĐ"[i - 2])); else return [/…/.test(c) ? "fill" : "num", p[1].replace(/…+/, "___"), "205"].join(" | "); return p.join(" | "); };
+  // trắc nghiệm chạm B; đúng/sai 4 ý chọn Đ S S Đ; câu khác gõ 205: đề bài có một chỗ chấm thì thành câu điền, nhiều chỗ chấm thì là tự luận, 205 là gợi ý
+  const sau = (c, type) => { const p = c.slice(1).split(" | "); if (type === "mc") p[3] = "*" + p[3]; else if (type === "tf4") [2, 3, 4, 5].forEach((i) => (p[i] += " " + "ĐSSĐ"[i - 2])); else { const cho = (c.match(/…+/g) || []).length; return cho > 1 ? `essay | ${p[1]} | 1đ # 205` : cho ? `fill | ${p[1].replace(/…+/, "___")} | 205` : `num | ${p[1]} | 205`; } return p.join(" | "); };
   traLoi("chạm chọn đáp án · " + ten, src, (a) => [{ mc: "B", tf4: "Đ S S Đ", text: "205" }[a.type], sau(cau[a.n - 1], a.type)]);
 });
 if (chon("Đây là câu tự luận")) traLoi("chạm chọn đáp án · Đây là câu tự luận", "Câu 1. Vì sao nước biển mặn?\nCâu 2. Nêu hai việc làm để tiết kiệm nước.", (a) => ["Tự luận", ["essay | Vì sao nước biển mặn? | 1đ", "essay | Nêu hai việc làm để tiết kiệm nước. | 1đ"][a.n - 1]]);
