@@ -742,19 +742,19 @@ const motCho = (H, re) => { const m = [...H.doan.matchAll(re)]; assert.equal(m.l
 const THEM_V = [
   // truyện «Hòn đá ở khúc cua»
   { has: "ông Páo đã gùi hòn đá từ dưới ___", right: (q, H) => motCho(H, /đã gùi nó từ dưới (\p{L}+) lên/gu) },
-  { has: "«Chị không biết gì cả.»", right: (q, H) => { assert.ok(truoc(H, "gật đầu chào hai người đang đứng thở dốc bên đường", "Chị không biết gì cả."), "chị có chào rồi mới đi khuất"); return motLuaChon(q, /^Hai bác cháu làm một việc tốt/); } },
+  { has: "«Chị không biết gì cả.»", right: (q, H) => { assert.ok(truoc(H, "gật đầu chào hai người đang đứng thở dốc bên đường", "Chị không biết gì cả."), "chị có chào rồi mới đi khuất"); return motLuaChon(q, /^Chị vừa qua một mối nguy/); } },
   { has: "«Bác không kể tiếp.»", right: (q, H) => { assert.ok(truoc(H, "– Có lần bác cũng quên.", "Bác không kể tiếp. Lực cũng không dám hỏi.") && coV(H, "người đi sau bác là một cậu thợ xây") && !/tai nạn|đâm|ngã/.test(H.doan), "văn bản không nói thẳng ra tai nạn"); return motLuaChon(q, /^Để người đọc tự hình dung/); } },
   { has: "diễn biến truyện «Hòn đá ở khúc cua»", right: (q, H) => tf(q, [
     [/Xe vừa nổ máy, Lực đã nhớ ra/, !truoc(H, "– Hòn đá đâu?", "Lực ngớ ra.")],
     [/vì có xe đang đi lên dốc/, coV(H, "một quầng đèn xe máy đang chậm chạp bò lên. Bác Thuận chạy.")],
     [/xe lại chết máy ở khúc cua thứ bảy/, !coV(H, "máy chạy êm ru. Lực xin bác dừng lại một phút.")],
-    [/vẫn được trả về chỗ cũ/, coV(H, "Ông mất đã chín năm. Hòn đá vẫn ở đó", "«Dùng xong thì trả nó về chỗ cũ.»")]]) },
-  { has: "Lực xoay hòn đá «cho mặt nhẵn quay ra ngoài", right: (q, H) => { coV(H, "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
+    [/vẫn còn ở khúc cua/, coV(H, "Ông mất đã chín năm. Hòn đá vẫn ở đó", "«Dùng xong thì trả nó về chỗ cũ.»")]]) },
+  { has: "Lực vẫn xin dừng xe để gạt lá, kê lại hòn đá", right: (q, H) => { coV(H, "gạt lớp lá mục phủ trên hòn đá, kê lại cho chắc", "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
   // bài thơ «Nhịp cầu của bố»
   { has: "«Nhịp cầu của bố» là một bài thơ tự do", right: (q, H) => { const dong = H.doan.split("\n").map((l) => l.trim()).filter(Boolean), dd = dong.map((l) => tieng(l).length);
     // số tiếng của ba dòng lời giải dẫn ra: ba, bốn, mười tiếng
     assert.deepEqual(["Con nhìn xuống", "Năm con lên sáu", "phía bên kia những ngọn núi con chưa biết tên."].map((l) => dd[dong.indexOf(l)]), [3, 4, 10], "số tiếng của ba dòng dẫn trong lời giải");
-    assert.ok(new Set(dd).size >= 5, "số tiếng các dòng khác nhau"); return motLuaChon(q, /^Số tiếng trong các dòng dài ngắn khác nhau$/); } },
+    assert.ok(new Set(dd).size >= 5, "số tiếng các dòng khác nhau"); return motLuaChon(q, /^Các dòng dài ngắn khác nhau/); } },
   { has: "chỉ còn được ___ nhớ tới", right: (q, H) => motCho(H, /chỉ ([\p{L} ]+?) còn nhớ\nnhững đôi vai đã đi qua nắng/gu) },
   { has: "«giận những bữa cơm thừa một chiếc bát»", right: (q, H) => { coV(H, "con không viết thư cho bố,\ngiận những bữa cơm thừa một chiếc bát"); assert.ok(!/mẹ/.test(H.doan), "bài thơ không nhắc tới mẹ"); return motLuaChon(q, /^Tủi và nhớ/); } },
   { has: "hình ảnh, từ ngữ của bài thơ «Nhịp cầu của bố»", right: (q, H) => tf(q, [
@@ -762,15 +762,15 @@ const THEM_V = [
     [/có khắc tên từng người thợ/, !coV(H, "Không ai khắc tên người trộn từng mẻ vữa")],
     [/lấy một bộ phận của cơ thể/, coV(H, "những đôi vai đã đi qua nắng")], // hoán dụ: vai người thợ chỉ người thợ
     [/trên đường trở về sống cùng bố/, !truoc(H, "Rồi con đi học xa.", "Xe qua một cây cầu lúc trời rạng sáng")]]) },
-  { has: "mình vừa đi qua «bữa cơm có bố»", right: (q, H) => { coV(H, "con vừa đi qua\nbữa cơm có bố", "giận những bữa cơm"); return motLuaChon(q, /^Con như được gặp bố/); } },
+  { has: "«con vừa đi qua / những bữa cơm bố vắng»", right: (q, H) => { assert.ok(truoc(H, "giận những bữa cơm thừa một chiếc bát", "con vừa đi qua\nnhững bữa cơm bố vắng"), "ngày trước giận, qua cầu thì hiểu"); return motLuaChon(q, /^Con hiểu ra/); } },
   // bài kí «Theo mùa hoa»
   { has: "vì sao phải chuyển các thùng ong vào ban đêm", right: (q, H) => { coV(H, "Ban ngày ong toả đi kiếm mật, dời thùng lúc ấy là bỏ lại nửa đàn", "đợi con ong cuối cùng chui về tổ"); return motLuaChon(q, /^Ban đêm cả đàn đã về tổ/); } },
-  { has: "có hai chân sau dính ___ vàng", right: (q, H) => motCho(H, /con ong đầu tiên trở về, hai chân sau dính (\p{L}+) vàng/gu) },
+  { has: "sống trong chiếc ___ dựng cạnh bãi ong", right: (q, H) => motCho(H, /nhà của họ là chiếc ([\p{L} ]+?) dựng cạnh bãi ong/gu) },
   { has: "cách ghi chép của bài kí «Theo mùa hoa»", right: (q, H) => { const moc = ["Chập tối", "quá nửa đêm", "Gần sáng", "Buổi trưa", "Trên chuyến xe về"].map((x) => coV(H, x) && H.doan.indexOf(x));
     return tf(q, [
       [/theo thứ tự trước sau/, moc.every((x, i) => !i || x > moc[i - 1])],
       [/nâng niu đàn ong/, coV(H, "tay nhẹ như người đắp chăn cho trẻ")],
-      [/đem con trai đi theo đàn ong/, !coV(H, "Con trai họ, cu Bin, ở với bà ngoại.")],
+      [/không dẫn lời nói trực tiếp/, !coV(H, "chị Thơm ghé tai tôi: «Ong nó cũng cần ngủ.»", "«Ở đấy đang là hoa gì hả bố?»")],
       [/không bộc lộ cảm xúc/, !(coV(H, "tôi cứ nghĩ mãi về câu hỏi của cu Bin", "bỗng thấy nó nặng"))]]); } },
   { has: "Câu hỏi của cu Bin", right: (q, H) => { coV(H, "ở với bà ngoại", "Nó học địa lí bằng những mùa hoa."); return motLuaChon(q, /^Cậu sống xa bố mẹ/); } },
   { has: "«bỗng thấy nó nặng»", right: (q, H) => { assert.ok(truoc(H, "Cả đời một con ong thợ chỉ gom được chưa tới một phần mười thìa cà phê mật", "bỗng thấy nó nặng"), "người viết nghe về công của con ong rồi mới thấy giọt mật nặng"); return motLuaChon(q, /^Giọt mật nhỏ mà gói công/); } },

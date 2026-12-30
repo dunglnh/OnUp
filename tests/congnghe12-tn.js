@@ -935,43 +935,44 @@ const SACH_N = {
   // Công nghệ 12, Bài 15: thời gian giữ được tinh trùng cá (ngày): lạnh 0–4 °C vài giờ đến 30 ngày; nitrogen lỏng −196 °C đến 3 tháng
   GIU_TINH: { "ngăn mát tủ lạnh ở 0–4 °C": 30, "nitrogen lỏng ở −196 °C": 90 },
   // Công nghệ 12, Bài 9: loài cá theo khí hậu nơi sống
-  KHI_HAU: { "cá tầm": "ôn đới", "cá hồi vân": "ôn đới", "cá rô phi": "nhiệt đới", "cá tra": "nhiệt đới" },
+  KHI_HAU: { "cá tầm": "ôn đới", "cá hồi vân": "ôn đới", "cá rô phi": "nhiệt đới", "cá tra": "nhiệt đới", "cá trắm cỏ": "nhiệt đới" },
 };
 const THEM_N = [
   { has: "bón hết phần phân lân xuống ruộng", right: (q) => { coX(q, "Phân lân khó tan", "Phân đạm dễ tan"); return laDung(q, "Phân lân tan chậm, phân đạm dễ tan"); } },
-  { has: "mọc nhiều sim, mua", right: (q) => { const [pH] = so(q.q, "có pH #"); assert.ok(SACH_N.datChua(pH), "đất trong đề là đất chua"); return chon(q, "vôi"); } },
+  { has: "mọc nhiều cây sim, cây mua", right: (q) => { const [pH] = so(q.q, "có pH #"); assert.ok(SACH_N.datChua(pH), "đất trong đề là đất chua"); return chon(q, "vôi"); } },
   { has: "chai sữa tươi thanh trùng phải giữ lạnh", right: (q) => { const [a] = so(q.x, "lên khoảng #–"), [b] = so(q.x, "nâng sữa lên #–"); assert.ok(a < b, "thanh trùng ở nhiệt độ thấp hơn tiệt trùng"); return chon(q, "nóng sữa ít hơn"); } },
   { has: "Hai lợn đực A và B", right: (q) => { const [m0, m1] = so(q.q, "đều tăng từ # kg lên # kg"), [a] = so(q.q, "Lợn A ăn hết # kg"), [b] = so(q.q, "lợn B ăn hết # kg"), tang = m1 - m0, fcr = { A: a / tang, B: b / tang };
     const nen = fcr.A < fcr.B ? "A" : "B"; coX(q, "= " + vn(fcr.A) + " (kg", "= " + vn(fcr.B) + " (kg)");
     return motLuaChon(q, (o) => o.startsWith("Lợn " + nen) && o.includes("chỉ tốn " + vn(fcr[nen]) + " kg")); } },
   { has: "thấy khói bốc lên từ trong rừng", right: (q) => chon(q, "Báo ngay cho chủ rừng") },
-  { has: "vùng đệm của vườn quốc gia bàn kế hoạch bảo vệ rừng", right: (q) => traY(q, { "trồng cây lấy gỗ trong vườn, ven đường": true, "đắp đập chặn suối": false, "Trước mùa khô": true, "chặt cây gỗ to": false }) },
+  { has: "vùng đệm của vườn quốc gia bàn kế hoạch bảo vệ rừng", right: (q) => traY(q, { "trồng cây lấy gỗ trong vườn nhà, ven đường": true, "đắp đập chặn suối": false, "Trước mùa khô": true, "chặt cây gỗ to": false }) },
   { has: "trồng để lấy hạt", right: (q) => laDung(q, "Giai đoạn thành thục") },
   // Bài 5: trồng bằng cây con tốn ít hạt, cây khoẻ, giảm số lần chăm sóc; gieo hạt thẳng thì hạt dễ bị côn trùng, chim, thú phá, tốn hạt
   { has: "định trồng lim xanh trên khu đồi", right: (q) => chon(q, "cây con", "cây khoẻ", "đỡ tốn hạt") },
   { has: "trồng 2 ha rừng keo", right: (q) => { const [ha] = so(q.q, "trồng # ha"), [md] = so(q.q, "mật độ # cây/ha"); coX(q, "= " + vn(ha * md) + " (cây)");
-    return traY(q, { "để nguyên túi nhựa": false, "cây giống để trồng": (o) => gan(so(o, "Cần # cây giống")[0], ha * md), "xới đất trên toàn bộ diện tích": false, "rồi mới bón phân thúc": true }); } },
+    return traY(q, { "để nguyên túi nhựa": false, "cây giống để trồng": (o) => gan(so(o, "Cần # cây giống")[0], ha * md), "xới đất trên toàn bộ diện tích": false, "Nên làm sạch cỏ quanh gốc": true }); } },
   { has: "phân khu phục hồi sinh thái", right: (q) => laDung(q, "Rừng đặc dụng") },
-  { has: "Cá tầm, cá hồi vân", right: (q) => { const kh = [...new Set(["cá tầm", "cá hồi vân"].map((c) => SACH_N.KHI_HAU[c]))]; assert.equal(kh.length, 1); return chon(q, "Cá " + kh[0]); } },
+  { has: "cá thuộc nhóm ôn đới, hợp với nước lạnh", right: (q) => motLuaChon(q, (o) => { const c = o.toLowerCase(); assert.ok(c in SACH_N.KHI_HAU, "loài chưa có trong bảng: " + o); return SACH_N.KHI_HAU[c] === "ôn đới"; }) },
   { has: "độ trong chỉ còn", right: (q) => { const [d] = so(q.q, "độ trong chỉ còn # cm"), [a, b] = so(q.q, "cần độ trong #–# cm"); assert.ok(d < a && a < b, "độ trong của ao thấp hơn khoảng cần"); return chon(q, "thực vật phù du quang hợp kém"); } },
-  // Bài 12: NH3 → NO2⁻ (Nitrosomonas) → NO3⁻ (Nitrobacter); tính một chuỗi hai bước, thiếu bước sau thì chất giữa tích tụ
+  // Bài 12: NH₃ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter); tính một chuỗi hai bước, thiếu bước sau thì chất giữa tích tụ
   { has: "gần như không có Nitrobacter", right: (q) => { let a = 100, b = 0, c = 0; for (let k = 0; k < 50; k++) { const x = 0.2 * a, y_ = 0 * b; a -= x; b += x - y_; c += y_; }
-    assert.ok(a < 1 && b > 99 && c === 0, "NH3 hết dần, NO2⁻ dồn lại, không sinh ra NO3⁻"); return chon(q, "NH3 giảm", "NO2⁻", "tích tụ"); } },
+    assert.ok(a < 1 && b > 99 && c === 0, "NH₃ hết dần, NO₂⁻ dồn lại, không sinh ra NO₃⁻"); return chon(q, "NH₃ giảm", "NO₂⁻", "tích tụ"); } },
   { has: "tinh trùng tốt vào đầu tháng 3", right: (q) => { const ngay = (Date.UTC(2026, 4, 15) - Date.UTC(2026, 2, 1)) / 864e5, du = Object.keys(SACH_N.GIU_TINH).filter((k) => SACH_N.GIU_TINH[k] >= ngay);
     assert.ok(/giữa tháng 5 cá cái/.test(q.q) && du.length === 1, "từ đầu tháng 3 đến giữa tháng 5: " + ngay + " ngày, một cách giữ đủ lâu"); return chon(q, du[0]); } },
   { has: "khô đậu nành đã lên men", right: (q) => chon(q, "chất kháng dinh dưỡng", "hấp thu") },
-  { has: "công nghệ Biofloc", right: (q) => chon(q, "vi khuẩn có lợi", "hạt floc") },
+  { has: "công nghệ Biofloc", right: (q) => chon(q, "vi khuẩn có lợi", "gom chất thải") },
   { has: "nuôi ngao ở bãi triều", right: (q) => chon(q, "lọc lấy tảo") },
   { has: "nuôi 3 000 con cá rô phi", right: (q) => { const [con] = so(q.q, "nuôi # con"), [g] = so(q.q, "trung bình # g/con"), [t0, t1] = so(q.q, "bằng #–# % khối lượng".replace(" %", "%")), kg = con * g / 1000;
     coX(q, "= " + vn(kg) + " (kg)", "= " + vn(kg * t0 / 100) + " (kg)", "= " + vn(kg * t1 / 100) + " (kg)");
     return traY(q, { "nặng tổng cộng": (o) => gan(so(o, "khoảng # kg")[0], kg), "cả lồng cần": (o) => { const [a, b] = so(o, "khoảng #–# kg"); return gan(a, kg * t0 / 100) && gan(b, kg * t1 / 100); }, "nên tăng lượng thức ăn": false, "đến đúng ngày thu hoạch": false }); } },
   { has: "Theo VietGAP, cá chết vớt lên", right: (q) => chon(q, "Chôn", "vôi khử trùng") },
-  { has: "Cá hộp chưa mở", right: (q) => chon(q, "ghép kín", "thanh trùng") },
+  // Bài 22, Hình 22.13: ghép mí rồi thanh trùng ở nhiệt độ trên 100 °C
+  { has: "Cá hộp chưa mở", right: (q) => chon(q, "ghép kín", "trên 100 °C") },
   { has: "trên vỏ nổi nhiều đốm trắng", right: (q) => { coX(q, "bệnh đốm trắng do virus"); return chon(q, "ra kênh chung"); } },
   { has: "vaccine DNA phòng bệnh cho cá", right: (q) => chon(q, "gene mã hoá kháng nguyên", "không chứa mầm bệnh") },
   { has: "ít làm hại nguồn lợi thuỷ sản nhất", right: (q) => chon(q, "Câu bằng cần") },
   { has: "Một tàu lưới kéo đánh cá", right: (q) => { const [v] = so(q.q, "tốc độ # km/giờ"), [t] = so(q.q, "mỗi mẻ dắt # giờ"), [a, b] = so(q.x, "chỉ dắt #–# giờ"); coX(q, "= " + vn(v * t) + " (km)"); assert.ok(t >= a && t <= b, "thời gian dắt lưới của đề trong khoảng của sách");
-    return traY(q, { "Mỗi mẻ, lưới được kéo đi": (o) => gan(so(o, "khoảng # km")[0], v * t), "vẫn tươi như cũ": (o) => so(o, "thành # giờ")[0] <= b, "chọn lại chỗ thả lưới": true, "treo cờ Tổ quốc": true }); } },
+    return traY(q, { "Mỗi mẻ, lưới được kéo đi": (o) => gan(so(o, "khoảng # km")[0], v * t), "vẫn tươi như cũ": (o) => so(o, "thành # giờ")[0] <= b, "chọn chỗ thả lưới cho mẻ sau": true, "treo cờ Tổ quốc": true }); } },
 ];
 // dò lộ: các dòng đã xem tay (Phiên BS12-tn): thuật ngữ chung của bài ở câu hỏi về việc khác, không chỉ ra đáp án
 const THEM = soatThem({ BANKS, ma: "congnghe12-tn-them", muc: THEM_N, cumChung: [...CUM_CHUNG], daXem: [
@@ -984,7 +985,7 @@ const THEM = soatThem({ BANKS, ma: "congnghe12-tn-them", muc: THEM_N, cumChung: 
 { // đổi số liệu của đề thì đáp án tính được đổi theo
   const doi = (has, a, b) => { const q = THEMQ.find((x) => x.q.includes(has)), m = THEM_N.find((x) => x.has === has); assert.ok(q && q.q.includes(a), "tự thử: đề có “" + a + "”"); return () => m.right(Object.assign({}, q, { q: q.q.replace(a, b) })); };
   assert.throws(doi("Hai lợn đực A và B", "203 kg", "161 kg"), undefined, "tự thử: lợn B tốn ít thức ăn hơn");
-  assert.throws(doi("mọc nhiều sim, mua", "pH 4,3", "pH 6,8"), undefined, "tự thử: đất không chua");
+  assert.throws(doi("mọc nhiều cây sim, cây mua", "pH 4,3", "pH 6,8"), undefined, "tự thử: đất không chua");
   assert.throws(doi("trồng 2 ha rừng keo", "2 ha", "3 ha"), undefined, "tự thử: đổi diện tích rừng");
 }
 

@@ -1494,7 +1494,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   "lichsu12-tn-them": {
     questions: [
-      { topic: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay", type: "mc", q: "Nhà mồ Ba Chúc ở tỉnh An Giang lưu giữ hài cốt của hơn 3 000 người dân bị sát hại chỉ trong 12 ngày đêm của tháng 4 – 1978. Di tích này gắn với cuộc chiến đấu nào?",
+      { topic: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay", type: "mc", q: "Nhà mồ Ba Chúc ở tỉnh An Giang là nơi tưởng niệm hơn 3 000 người dân bị sát hại chỉ trong 12 ngày đêm của tháng 4 – 1978. Di tích này gắn với cuộc chiến đấu nào?",
         o: ["Bảo vệ biên giới Tây Nam", "Bảo vệ biên giới phía Bắc", "Kháng chiến chống Mỹ", "Giữ chủ quyền trên Biển Đông"],
         x: "Tháng 4 – 1978, quân Pôn Pốt tràn vào Ba Chúc, sát hại dân thường. Nơi đây ghi lại tội ác của kẻ xâm lược và cho thấy vì sao quân dân ta phải cầm súng giữ đất, giữ dân ở vùng giáp Cam-pu-chia. Cuộc kháng chiến chống Mỹ, cứu nước khép lại từ năm 1975; cuộc chiến đấu ở biên giới phía Bắc nổ ra sau đó; đấu tranh trên biển gắn với hai quần đảo Hoàng Sa, Trường Sa.", lv: 1 }
     ]

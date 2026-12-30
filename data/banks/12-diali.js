@@ -1414,27 +1414,27 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   },
   "diali12-tn-them": {
     questions: [
-      { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Khu vực kinh tế nào đóng góp nhiều nhất vào GDP của Ô-xtrây-li-a hiện nay?",
-        o: ["Dịch vụ", "Công nghiệp khai khoáng", "Công nghiệp chế biến, chế tạo", "Nông nghiệp, lâm nghiệp và thuỷ sản"],
+      { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Trong cơ cấu GDP của Ô-xtrây-li-a hiện nay, thành phần nào có tỉ trọng lớn nhất?",
+        o: ["Dịch vụ", "Công nghiệp và xây dựng", "Nông nghiệp, lâm nghiệp và thuỷ sản", "Thuế sản phẩm trừ trợ cấp sản phẩm"],
         x: "Các ngành tài chính, giáo dục, y tế, du lịch, thương mại… tạo ra khoảng hai phần ba GDP của Ô-xtrây-li-a. Khai khoáng và nông nghiệp có nhiều mặt hàng nổi tiếng thế giới nhưng tỉ trọng trong GDP nhỏ hơn nhiều.", lv: 1 },
       { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Phần lớn thành phố và vùng trồng trọt của Ô-xtrây-li-a nằm ở ven biển phía đông, đông nam. Nguyên nhân chủ yếu là gì?",
-        o: ["Nơi đây mưa nhiều hơn, còn nội địa phần lớn là hoang mạc", "Nội địa có nhiều núi lửa đang hoạt động, hay có động đất mạnh", "Nội địa bị băng tuyết phủ quanh năm nên không trồng trọt được", "Cả nước chỉ có ven biển phía đông là nơi có khoáng sản"],
-        x: "Ven biển phía đông, đông nam đón gió từ biển thổi vào nên khí hậu ôn hoà, đủ nước cho trồng trọt, lại tiện xây cảng. Vùng nội địa rộng lớn khô hạn nên rất thưa dân. Lục địa Ô-xtrây-li-a không có núi lửa đang hoạt động, không bị băng tuyết bao phủ; khoáng sản có ở nhiều nơi, nhất là phía tây.", lv: 2 },
+        o: ["Nơi đây mưa nhiều hơn, còn nội địa phần lớn là hoang mạc", "Nội địa có nhiều núi lửa đang hoạt động, hay có động đất mạnh", "Nội địa là rừng mưa rậm rạp, đất thường xuyên ngập nước", "Cả nước chỉ có ven biển phía đông là nơi có khoáng sản"],
+        x: "Ven biển phía đông, đông nam đón gió từ biển thổi vào nên khí hậu ôn hoà, đủ nước cho trồng trọt, lại tiện xây cảng. Vùng nội địa rộng lớn khô hạn nên rất thưa dân. Lục địa Ô-xtrây-li-a không có núi lửa đang hoạt động; rừng mưa chỉ có ở một dải hẹp ven biển đông bắc; khoáng sản có ở nhiều nơi, nhất là phía tây.", lv: 2 },
       { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Để thể hiện sự thay đổi cơ cấu GDP theo ngành của Ô-xtrây-li-a qua sáu năm 2000, 2005, 2010, 2015, 2020, 2023, nên vẽ biểu đồ dạng nào?",
         o: ["Biểu đồ miền", "Biểu đồ tròn", "Biểu đồ đường", "Biểu đồ cột đơn"],
         x: "Đề yêu cầu thể hiện cơ cấu (tỉ trọng) qua nhiều mốc năm; bề dày mỗi dải của biểu đồ miền cho thấy tỉ trọng của một ngành tăng hay giảm. Vẽ sáu hình tròn thì khó so sánh. Biểu đồ đường, biểu đồ cột đơn hợp với tốc độ tăng hay giá trị của một đại lượng.", lv: 2 },
-      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "mc", q: "Câu nào nêu đúng vị trí của Cộng hoà Nam Phi trên bản đồ châu Phi?",
-        o: ["Ở cực nam châu Phi, phía tây và phía đông đều giáp biển", "Ở giữa lục địa, không có đường bờ biển", "Ở phía bắc châu lục, gần kênh đào Xuy-ê", "Ở ngay trên đường Xích đạo, thuộc bờ phía tây của châu Phi"],
-        x: "Nước này ở mũi đất cuối cùng về phía nam của châu lục, toàn bộ lãnh thổ thuộc bán cầu Nam; một mặt trông ra Đại Tây Dương, một mặt trông ra Ấn Độ Dương. Nhờ nằm bên đường hàng hải giữa hai đại dương, Cộng hoà Nam Phi có nhiều thuận lợi để phát triển cảng biển, buôn bán với các châu lục khác.", lv: 1 },
+      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "mc", q: "Nhìn trên bản đồ, nước nào bị lãnh thổ Cộng hoà Nam Phi bao quanh ở mọi phía?",
+        o: ["Vương quốc Lê-xô-thô", "Vương quốc E-xoa-ti-ni", "Cộng hoà Na-mi-bi-a", "Cộng hoà Dim-ba-bu-ê"],
+        x: "Lê-xô-thô là nước nhỏ ở vùng núi cao, bốn phía đều là đất Cộng hoà Nam Phi, nên muốn ra biển phải đi qua nước này. E-xoa-ti-ni còn giáp Mô-dăm-bích ở phía đông; Na-mi-bi-a, Dim-ba-bu-ê chỉ giáp Cộng hoà Nam Phi ở một phía.", lv: 1 },
       { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "mc", q: "Vùng ven biển phía nam của Cộng hoà Nam Phi trồng được nhiều nho, cam, chanh nhờ kiểu khí hậu nào?",
         o: ["Cận nhiệt địa trung hải", "Nhiệt đới lục địa khô hạn", "Xích đạo nóng ẩm quanh năm", "Cận cực lạnh giá"],
         x: "Kiểu khí hậu này có mùa hạ nóng, khô, mùa đông ấm và có mưa, rất hợp với nho, cam, chanh. Vùng nội địa, duyên hải phía tây khô hạn thì chủ yếu chăn thả gia súc; duyên hải đông nam nóng ẩm hợp với mía, chè, dứa. Cộng hoà Nam Phi không có khí hậu xích đạo hay cận cực.", lv: 2 },
       { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "num", q: "Số dân Cộng hoà Nam Phi năm 2000 là 44,9 triệu người, năm 2020 là 59,3 triệu người (theo Liên hợp quốc). Trong giai đoạn này, trung bình mỗi năm nước này có thêm bao nhiêu nghìn người?", ans: 720, unit: "nghìn người",
         x: "Cả giai đoạn tăng 59,3 − 44,9 = 14,4 (triệu người) trong 20 năm: 14,4 : 20 = 0,72 (triệu người), tức 720 nghìn người mỗi năm. Con số 14,4 triệu là mức tăng của cả 20 năm, chưa chia cho số năm.", lv: 3 },
-      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "tf4", q: "Cho số liệu về dân số Cộng hoà Nam Phi (số liệu tự đặt). Năm 2000: 45 triệu người; dưới 15 tuổi 34%, từ 15 đến 64 tuổi 61%, từ 65 tuổi trở lên 5%. Năm 2023: 62 triệu người; ba nhóm tuổi lần lượt là 27%, 66%, 7%. Mỗi nhận xét sau đúng hay sai?",
-        o: ["Trẻ em (dưới 15 tuổi) chiếm phần nhỏ dần, người cao tuổi (từ 65 tuổi) chiếm phần lớn dần.", "Số người từ 15 đến 64 tuổi tăng thêm khoảng 13,5 triệu.", "Tỉ lệ người dưới 15 tuổi giảm nên số người dưới 15 tuổi cũng giảm.", "Nhóm từ 15 đến 64 tuổi đông, lại tăng nhanh nên có nhiều lao động nhưng cũng khó lo đủ việc làm."],
+      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "tf4", q: "Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc). Năm 2000: 44,9 triệu người; dưới 15 tuổi 35,2%, từ 15 đến 64 tuổi 60,6%, từ 65 tuổi trở lên 4,2%. Năm 2020: 59,3 triệu người; ba nhóm tuổi lần lượt là 28,7%, 65,3%, 6,0%. Mỗi nhận xét sau đúng hay sai?",
+        o: ["Tỉ lệ trẻ em (dưới 15 tuổi) giảm, tỉ lệ người cao tuổi (từ 65 tuổi) tăng.", "Số người từ 15 đến 64 tuổi tăng thêm khoảng 11,5 triệu.", "Tỉ lệ người dưới 15 tuổi giảm nên số người dưới 15 tuổi cũng giảm.", "Nhóm từ 15 đến 64 tuổi đông, lại tăng nhanh nên có nhiều lao động nhưng cũng khó lo đủ việc làm."],
         a: [true, true, false, true],
-        x: "a) Đúng: trẻ em từ 34% còn 27%, người cao tuổi từ 5% lên 7% số dân. b) Đúng: 62 × 66% − 45 × 61% = 40,92 − 27,45 ≈ 13,5 (triệu người). c) Sai: 45 × 34% = 15,3 (triệu người), 62 × 27% = 16,74 (triệu người); tỉ lệ giảm nhưng số dân tăng nhanh nên số người vẫn tăng. d) Đúng: lao động đông là lợi thế khi có đủ việc làm, nếu không thì tỉ lệ thất nghiệp cao.", lv: 3 }
+        x: "a) Đúng: trẻ em từ 35,2% còn 28,7%, người cao tuổi từ 4,2% lên 6,0% số dân. b) Đúng: 59,3 × 65,3% − 44,9 × 60,6% ≈ 38,7 − 27,2 = 11,5 (triệu người). c) Sai: 44,9 × 35,2% ≈ 15,8 (triệu người), 59,3 × 28,7% ≈ 17,0 (triệu người); tỉ lệ giảm nhưng số dân tăng nhanh nên số người vẫn tăng. d) Đúng: lao động đông là lợi thế khi có đủ việc làm, nếu không thì tỉ lệ thất nghiệp cao.", lv: 3 }
     ]
   }
 });

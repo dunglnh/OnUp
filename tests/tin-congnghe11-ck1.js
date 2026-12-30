@@ -634,7 +634,9 @@ const ngoai = (b) => !MON.some((m) => m.DE.includes(b.id) || m.pool === b);
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && !(df[c] >= 0.03 * tat.length))); };
   const gan_ = [], khac = ca.map((x) => ({ id: x.id, c: capAm(x.q) }));
   MON.forEach((m) => m.kho.forEach((q) => { const c = capAm(q); khac.forEach((p) => { let k = 0; for (const x of c) if (p.c.has(x)) k++; if (k >= 4 && k >= 0.5 * Math.min(c.size, p.c.size)) gan_.push(`${ten.get(q)} ~ ${p.id}: ${[...c].filter((x) => p.c.has(x)).join(", ")}`); }); }));
-  const GAN_DA_XEM = [];
+  // đã xem (Phiên BS12-tn): hai câu cũ cùng cộng hai số nhị phân nhưng khác số, một câu hỏi kết quả ở hệ thập phân; thêm câu ôn thêm của Tin học, Công nghệ 12 làm
+  // cặp “cộng hai”, “số nhị”… xuống dưới 3% số câu đem so nên cặp câu này mới bị báo
+  const GAN_DA_XEM = ["ti2#9 ~ tin12-tn-de2"];
   const conLai = gan_.filter((g) => !GAN_DA_XEM.includes(g.replace(/: .*$/, "")));
   assert.deepEqual(conLai, [], "đề bài gần trùng câu của kho cùng nội dung:\n" + conLai.join("\n"));
   GAN_DA_XEM.forEach((g) => assert.ok(gan_.some((x) => x.startsWith(g + ":")), "cặp đã xem không còn gần trùng, bỏ khỏi GAN_DA_XEM: " + g));

@@ -1204,25 +1204,28 @@ assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r
 
 /* ---------- câu ôn thêm cho “Ôn chủ đề” (đề topicOnly diali12-tn-them, Phiên BS12-tn): Ô-xtrây-li-a, Cộng hoà Nam Phi (Địa lí 11, tr. 150–164) ---------- */
 const THEM_D = [
-  { has: "đóng góp nhiều nhất vào GDP của Ô-xtrây-li-a", right: sach("Địa lí 11, tr. 151, Hình 29.2", "Dịch vụ") },
+  { has: "Trong cơ cấu GDP của Ô-xtrây-li-a hiện nay", right: sach("Địa lí 11, tr. 151, Hình 29.2", "Dịch vụ") },
   { has: "vùng trồng trọt của Ô-xtrây-li-a nằm ở ven biển phía đông", right: (q) => chon(q, "mưa nhiều hơn", "hoang mạc") },
   // cơ cấu qua từ bốn mốc năm: biểu đồ miền; một đến ba mốc: biểu đồ tròn
   { has: "sự thay đổi cơ cấu GDP theo ngành của Ô-xtrây-li-a", right: (q) => { const nam = [...q.q.matchAll(/(?<!\d)20\d\d(?!\d)/g)].length; assert.ok(/cơ cấu/.test(q.q) && nam === 6, "cơ cấu, sáu mốc năm"); return chon(q, nam >= 4 ? "Biểu đồ miền" : "Biểu đồ tròn"); } },
-  { has: "vị trí của Cộng hoà Nam Phi trên bản đồ", right: (q) => chon(q, "cực nam châu Phi") },
+  { has: "bị lãnh thổ Cộng hoà Nam Phi bao quanh", right: sach("Địa lí 11, tr. 153", "Vương quốc Lê-xô-thô") },
   { has: "trồng được nhiều nho, cam, chanh", right: sach("Địa lí 11, tr. 154", "Cận nhiệt địa trung hải") },
   { has: "trung bình mỗi năm nước này có thêm", right: (q) => { const [y0, y1] = [...q.q.matchAll(/năm (\d{4})/g)].map((m) => +m[1]), [d0] = so(q.q, "là # triệu người, năm"), [d1] = so(q.q, "là # triệu người (theo"), tang = lam((d1 - d0) / (y1 - y0), 4);
     coX(q, `${vn(d1)} − ${vn(d0)} = ${vn(lam(d1 - d0, 4))} (triệu người)`, `: ${y1 - y0} = ${vn(tang)} (triệu người)`); return lam(tang * 1000, 4); } },
-  { has: "Cho số liệu về dân số Cộng hoà Nam Phi (số liệu tự đặt)", right: (q) => {
-    const [d0, a0, b0, c0] = so(q.q, "Năm 2000: # triệu người; dưới 15 tuổi #%, từ 15 đến 64 tuổi #%, từ 65 tuổi trở lên #%"), [d1, a1, b1, c1] = so(q.q, "Năm 2023: # triệu người; ba nhóm tuổi lần lượt là #%, #%, #%");
+  { has: "Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc)", right: (q) => {
+    const [d0, a0, b0, c0] = so(q.q, "Năm 2000: # triệu người; dưới 15 tuổi #%, từ 15 đến 64 tuổi #%, từ 65 tuổi trở lên #%"), [d1, a1, b1, c1] = so(q.q, "Năm 2020: # triệu người; ba nhóm tuổi lần lượt là #%, #%, #%");
     assert.ok(gan(a0 + b0 + c0, 100) && gan(a1 + b1 + c1, 100), "ba nhóm tuổi cộng lại 100%");
-    const g = (d, t) => (d * t) / 100; coX(q, `= ${vn(g(d1, b1))} − ${vn(g(d0, b0))} ≈ ${vn(lam(g(d1, b1) - g(d0, b0), 1))} (triệu người)`, `= ${vn(g(d0, a0))} (triệu người)`, `= ${vn(g(d1, a1))} (triệu người)`);
-    return traY(q, { "chiếm phần nhỏ dần": a1 < a0 && c1 > c0, "tăng thêm khoảng": (o) => gan(so(o, "khoảng # triệu")[0], lam(g(d1, b1) - g(d0, b0), 1)), "số người dưới 15 tuổi cũng giảm": g(d1, a1) < g(d0, a0), "khó lo đủ việc làm": b1 > 60 && g(d1, b1) > g(d0, b0) }); } },
+    // số liệu là Bảng 30.2 của sách (Địa lí 11, tr. 156), các năm 2000, 2020
+    assert.deepEqual([[d0, a0, b0, c0], [d1, a1, b1, c1]], [[44.9, 35.2, 60.6, 4.2], [59.3, 28.7, 65.3, 6]], "số liệu của đề khớp Bảng 30.2");
+    const g = (d, t) => (d * t) / 100, mot = (x) => { const v = vn(lam(x, 1)); return v.includes(",") ? v : v + ",0"; };
+    coX(q, `≈ ${mot(g(d1, b1))} − ${mot(g(d0, b0))} = ${mot(g(d1, b1) - g(d0, b0))} (triệu người)`, `≈ ${mot(g(d0, a0))} (triệu người)`, `≈ ${mot(g(d1, a1))} (triệu người)`);
+    return traY(q, { "Tỉ lệ trẻ em (dưới 15 tuổi) giảm": a1 < a0 && c1 > c0, "tăng thêm khoảng": (o) => gan(so(o, "khoảng # triệu")[0], lam(g(d1, b1) - g(d0, b0), 1)), "số người dưới 15 tuổi cũng giảm": g(d1, a1) < g(d0, a0), "khó lo đủ việc làm": b1 > 60 && g(d1, b1) > g(d0, b0) }); } },
 ];
 const THEM = soatThem({ BANKS, ma: "diali12-tn-them", muc: THEM_D, cumChung: [...CUM_CHUNG], daXem: [] });
 { // đổi số liệu của đề thì đáp án tính được đổi theo
-  const lay = (has) => [THEMQ.find((x) => x.q.includes(has)), THEM_D.find((x) => has.includes(x.has) || x.has.includes(has)).right], [md, fMd] = lay("trung bình mỗi năm nước này có thêm"), [ds, fDs] = lay("Cho số liệu về dân số Cộng hoà Nam Phi (số liệu tự đặt)");
+  const lay = (has) => [THEMQ.find((x) => x.q.includes(has)), THEM_D.find((x) => has.includes(x.has) || x.has.includes(has)).right], [md, fMd] = lay("trung bình mỗi năm nước này có thêm"), [ds, fDs] = lay("Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc)");
   assert.throws(() => fMd(Object.assign({}, md, { q: md.q.replace("59,3 triệu", "61,3 triệu") })), undefined, "tự thử: đổi số dân thì mức tăng mỗi năm đổi");
-  assert.throws(() => fDs(Object.assign({}, ds, { q: ds.q.replace("27%, 66%, 7%", "20%, 73%, 7%") })), undefined, "tự thử: đổi tỉ lệ nhóm tuổi thì số người đổi");
+  assert.throws(() => fDs(Object.assign({}, ds, { q: ds.q.replace("28,7%, 65,3%, 6,0%", "20,7%, 73,3%, 6,0%") })), undefined, "tự thử: đổi tỉ lệ nhóm tuổi thì số người đổi");
 }
 
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn ở OnUp-Book (nếu có) ---------- */

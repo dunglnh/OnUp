@@ -129,6 +129,29 @@ try {
   const xemSu = r.ra.split(/\nXem \(\d+\):\n/)[1] || "", dongSu = `[dò lộ] lichsu12-tn-them#1 → ${cauDuoi.ma} (đáp án`;
   assert.ok(xemSu.split("\n").some((l) => l.includes(dongSu) && l.includes("cùng nhóm 12-lichsu.js “" + nhomSu.t + "”")), `soat-nhap.js: dò lộ cùng nhóm chủ đề, cần dòng “${dongSu} …” ở mục Xem:\n` + r.ra.slice(0, 3000));
 
+  // trong một đề topicOnly chỉ dò lộ giữa câu cùng chủ đề hay cùng nhóm (đề không bao giờ hiện cả đề; Phiên BS12-tn): lời giải câu 2 chép đáp án câu 1, hai chủ
+  // đề không chung nhóm thì không báo, cùng chủ đề thì là Lỗi
+  const nhomCuaCD = (t) => N.napNhom()["12-lichsu.js"].filter((g) => g.t === t || g.from.some((y) => y[0] === "12-lichsu.js" && N.gopChuDe(y[1]) === t)).map((g) => g.t);
+  const cdSu = [...new Set(D.cacCau().filter((e) => e.b.file === "12-lichsu.js" && N.kiCuaDe(e.b.id) === "tn").map((e) => N.gopChuDe(e.q.topic)))], cd1 = cdSu[0], cd2 = cdSu.find((t) => t !== cd1 && !nhomCuaCD(t).some((g) => nhomCuaCD(cd1).includes(g)));
+  viet([cd2, cd1].map((t, k) => deGop({ id: ["lichsu12-tn-them", "lichsu12-gk2-them"][k], title: `Lịch sử 12 · ${["Thi thử tốt nghiệp", "Giữa kì II"][k]} · Câu ôn thêm`, questions: [Object.assign({}, cauGop[0], { topic: cd1, o: cauDuoi.q.o }), Object.assign({}, cauGop[1], { topic: t, x: `Vì ${cauDuoi.q.o[0]}.` })] })));
+  r = chay("soat-nhap.js", [nhapSo, "--khong-sach", "--het"]);
+  assert.ok(cd2 && !r.ra.includes("[dò lộ] lichsu12-tn-them#2 → lichsu12-tn-them#1") && r.ra.includes("[dò lộ] lichsu12-gk2-them#2 → lichsu12-gk2-them#1"), `soat-nhap.js: đề topicOnly chỉ dò lộ giữa câu cùng chủ đề hay cùng nhóm (${cd1}; ${cd2}):\n` + r.ra.split("\n").filter((l) => l.includes("dò lộ")).slice(0, 12).join("\n"));
+
+  // phần chung của các script môn về câu ôn thêm (tests/cau-them.js): đề thật qua được; đáp án sai, dòng dò lộ chưa xem, chủ đề còn dưới 10 câu, chữ sai quy ước thì
+  // báo; luật lục bát, thơ tự do
+  const { soatThem, loiLucBat, loiTuDo } = require("./cau-them.js"), khoSu = () => N.napDe().filter((b) => b.file === "12-lichsu.js" || (N.napNhom()["12-lichsu.js"] || []).some((g) => g.from.some((y) => y[0] === b.file)));
+  const thuThem = (sua, doi) => { const BANKS = khoSu(), b = BANKS.find((x) => x.id === "lichsu12-tn-them"); if (sua) sua(b);
+    return soatThem(Object.assign({ BANKS, ma: b.id, muc: [{ has: "Nhà mồ Ba Chúc", right: () => "Bảo vệ biên giới Tây Nam" }], daXem: ["biên giới tây", "giới tây nam"].map((x) => "lichsu12-tn-de7#15 → lichsu12-tn-them#1: " + x) }, doi)); };
+  assert.equal(thuThem().so, 1, "cau-them.js: đề thật qua được");
+  [["đáp án khác", null, { muc: [{ has: "Nhà mồ Ba Chúc", right: (q) => q.o[1] }] }], ["cần đúng một mục", null, { muc: [] }], ["cùng lượt", null, { daXem: [] }], ["chủ đề dưới 10 câu", (b) => { b.questions[0].topic = cd2; }],
+    ["chữ viết khác quy ước", (b) => { b.questions[0].x += " Xem kỹ."; }], ["n bằng số câu", (b) => { b.questions.push(b.questions[0]); }], ["không có pt", (b) => { b.questions[0].pt = 1; }],
+    ["lựa chọn, dạng câu", (b) => { b.questions[0].o[0] += " trong những năm cuối của thế kỉ trước"; }, { muc: [{ has: "Nhà mồ Ba Chúc", right: (q) => q.o[0] }] }]].forEach(([cum, sua, doi]) =>
+    assert.throws(() => thuThem(sua, doi), (e) => String(e.message).includes(cum), `cau-them.js phải báo “${cum}”`));
+  assert.equal(loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo là ghét nhau."), "");
+  assert.deepEqual([loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo ghét nhau."), loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo mà ghen nhau thôi.") !== "", loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo sao ghét nhau.")],
+    ["dòng 2 có 7 tiếng", true, "dòng 2 không vần với dòng trước"], "cau-them.js: luật lục bát");
+  assert.ok(loiTuDo("một hai ba\nbốn năm sáu bảy\n\ntám chín\n\nmười một mười hai mười ba") === "" && loiTuDo("một hai ba\nbốn năm sáu") !== "", "cau-them.js: thơ tự do");
+
   // cài lỗi
   const d = JSON.parse(JSON.stringify(require(goc))), qs = d.questions;
   const kho = D.kho(), cau = D.cacCau(kho);
@@ -269,15 +292,18 @@ try {
   assert.ok(thuNghiem.length && thuTu.every((x, i) => x >= 0 && (!i || x > thuTu[i - 1])), "file câu hỏi mới: dòng danh mục phải đứng sau " + cuoi + ", trước đề thử nghiệm: " + thuTu.join(", "));
   assert.ok(!/\{ id: "/.test(ti.slice(vt(thuNghiem[thuNghiem.length - 1]) + 1)), "đề thử nghiệm phải là dòng cuối danh mục");
   // đề chỉ góp câu (topicOnly, Phiên K8) ghép vào bản chép: dòng danh mục, danh mục chủ đề đếm thêm câu của đề; xuất lại ra đúng nháp
-  viet([deGop()]);
+  // (mã thử lichsu12-gk2-them: chưa có đề thật nào mang mã này)
+  const thuBan = deGop({ id: "lichsu12-gk2-them", title: "Lịch sử 12 · Giữa kì II · Câu ôn thêm" });
+  viet([thuBan]);
   const chayBan = (args) => spawnSync(process.execPath, [path.join(ban, "tests/ghep-de.js")].concat(args), { cwd: ban, encoding: "utf8", maxBuffer: 64 << 20 }), docBan = () => { const c = require("vm").createContext({ window: {} }); require("vm").runInContext(fs.readFileSync(path.join(ban, "data/banks/index.js"), "utf8"), c); return c.window; };
   const chuDeCua = (w, t) => (w.ONTAP_SEED_TOPICS["12-lichsu.js"].find((x) => x[0] === N.gopChuDe(t)) || [0, 0])[1], truoc = docBan(), gop = chayBan([nhapSo]), sau = docBan();
   assert.equal(gop.status, 0, "ghep-de.js với đề topicOnly:\n" + (gop.stdout || "") + (gop.stderr || ""));
-  assert.equal(JSON.stringify(sau.ONTAP_SEED_BANKS.filter((b) => b.topicOnly)), JSON.stringify([{ id: "lichsu12-tn-them", title: deGop().title, grade: 12, subject: "Lịch sử", n: 3, file: "12-lichsu.js", topicOnly: true }]), "ghep-de.js với đề topicOnly: dòng danh mục");
+  const gopCua = (w) => w.ONTAP_SEED_BANKS.filter((b) => b.topicOnly).map((b) => JSON.stringify(b)), cuBan = gopCua(truoc), moiBan = gopCua(sau);
+  assert.deepEqual([moiBan.filter((x) => !cuBan.includes(x)), cuBan.filter((x) => !moiBan.includes(x))], [[JSON.stringify({ id: thuBan.id, title: thuBan.title, grade: 12, subject: "Lịch sử", n: 3, file: "12-lichsu.js", topicOnly: true })], []], "ghep-de.js với đề topicOnly: thêm đúng một dòng danh mục, các dòng cũ giữ nguyên");
   [...new Set(cauGop.map((q) => q.topic))].forEach((t) => assert.equal(chuDeCua(sau, t), chuDeCua(truoc, t) + cauGop.filter((q) => q.topic === t).length, "danh mục chủ đề đếm thêm câu của đề topicOnly: " + t));
-  const lai = chayBan(["--xuat", "lichsu12-tn-them"]), nhapLai = path.join(tam, "lai.js");
+  const lai = chayBan(["--xuat", thuBan.id]), nhapLai = path.join(tam, "lai.js");
   assert.equal(lai.status, 0, lai.stderr); fs.writeFileSync(nhapLai, lai.stdout);
-  assert.deepEqual([require(nhapLai)].flat().map((d) => [d.id, d.topicOnly, "minutes" in d, d.questions.map((q) => q.q)]), [["lichsu12-tn-them", true, false, cauGop.map((q) => q.q)]], "ghep-de.js --xuat đề topicOnly");
+  assert.deepEqual([require(nhapLai)].flat().map((d) => [d.id, d.topicOnly, "minutes" in d, d.questions.map((q) => q.q)]), [[thuBan.id, true, false, cauGop.map((q) => q.q)]], "ghep-de.js --xuat đề topicOnly");
 } finally {
   fs.rmSync(tam, { recursive: true, force: true });
 }

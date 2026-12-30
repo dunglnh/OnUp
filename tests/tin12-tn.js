@@ -1033,7 +1033,7 @@ const THEM_T = [
   { has: "Hàm chen trong hình", right: (q) => { const ma = docKhungPy(q.svg), A = /Với A = (\[[\d, ]+\])/.exec(q.q)[1], [k] = so(q.q, "xong lượt i = #"), sau = (i) => inRa(ma + "\nA = " + A + "\nB = A[:" + (i + 1) + "]\nchen(B)\nprint(B + A[" + (i + 1) + ":])");
     coX(q, "được " + sau(1) + ".", "được " + sau(k) + ";"); return laDung(q, sau(k)); } },
   { has: "viết hàm nhuan trong hình", right: (q) => { const ma = docKhungPy(q.svg), tra = (y_) => inRa(ma + "\nprint(nhuan(" + y_ + "))").split("\n").pop() === "True", dung = (y_) => tra(y_) === nhuan(y_), nam = (o) => [...o.matchAll(/\d{4}/g)].map((m) => +m[0]);
-    return traY(q, { "Chương trình in ra": (o) => o === "Chương trình in ra " + inRa(ma).split("\n").join(" rồi in ra ") + ".", "hàm nhuan trả về kết quả đúng": (o) => nam(o).length === 1 && dung(nam(o)[0]),
+    return traY(q, { "Chương trình in ra": (o) => o === "Chương trình in ra " + inRa(ma).split("\n").join(" rồi in ra ") + ".", "không phải năm nhuận": (o) => nam(o).length === 1 && !tra(nam(o)[0]) && !nhuan(nam(o)[0]),
       "luôn đúng": dung(2024) && dung(2023) && dung(2100) && dung(1900), "chia hết cho 100 như": (o) => nam(o).length === 2 && nam(o).every((v) => v % 100 === 0) && nam(o).some((v) => !dung(v)) }); } },
   { has: "ghi số sách nhập vào kho", right: (q) => { const ma = docKhungPy(q.svg), ham = ma.split("\nkho = ")[0];
     return traY(q, { "Chương trình in ra số": (o) => o === "Chương trình in ra số " + inRa(ma) + ".", "danh sách kho vẫn rỗng": inRa(ma + "\nprint(len(kho))").split("\n").pop() === "0",

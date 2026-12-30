@@ -508,25 +508,25 @@ const THEM_V = [
       [/đã từng mượn chính chiếc ô ấy/, coV(H, "«Hôm trước mình không bị ướt nhờ chiếc ô này. Hôm nay đến lượt bạn.»")],
       [/là chiếc đã để ở nhà ba tuần/, coV(H, "sau cánh cửa bếp, cũng có một chiếc ô như thế, treo đó đã ba tuần", "treo lên giá hai chiếc ô")],
       [/lại có đủ mười hai chiếc/, co12 && cuoiTuan === "mười hai"]]); } },
-  { has: "«Bốn. Năm.» rồi huýt sáo", right: (q, H) => { assert.ok(truoc(H, "Chú Hậu không nói gì.", "đếm khẽ sau lưng: «Bốn. Năm.»") && coV(H, "huýt sáo một điệu gì vui lắm"), "chú không trách ai, chú vui"); return luaChon(q, /^Chú mừng thấy ô được trả về/); } },
+  { has: "«Một. Hai.» rồi huýt sáo", right: (q, H) => { assert.ok(truoc(H, "Chú Hậu không nói gì.", "đếm khẽ sau lưng: «Một. Hai.»") && coV(H, "huýt sáo một điệu gì vui lắm"), "chú không trách ai, chú vui"); return luaChon(q, /^Chú mừng thấy ô được trả về/); } },
   // văn bản nghị luận «Năm phút của người khác»: 7 người chờ × 10 phút
   { has: "phép tính ra bảy mươi phút", right: (q, H) => { const ban = SO[motCho(H, /Nhóm (\p{L}+) bạn hẹn nhau/gu)], muon = SO[motCho(H, /một bạn đến muộn (\p{L}+) phút/gu)], phut = (ban - 1) * muon;
     assert.ok(coV(H, "mà là " + soChu(phut) + " phút") && q.x.includes(`${ban - 1} × ${muon} = ${phut} (phút)`) && /^«Chờ mình năm phút/.test(H.doan) && truoc(H, soChu(phut) + " phút", "Có bạn bảo"), "phép tính của văn bản đúng, đứng ở đoạn đầu");
     return luaChon(q, /^Để thấy một người muộn thì cả nhóm cùng thiệt/); } },
-  { has: "«vấn đề không còn nằm ở con đường»", right: (q, H) => { coV(H, "Nó nằm ở chỗ ta đã ngầm coi thời gian của mình quý hơn thời gian của người khác."); return luaChon(q, /^Kẹt xe chỉ là cái cớ/); } },
+  { has: "«vấn đề không còn nằm ở con đường»", right: (q, H) => { coV(H, "Nó nằm ở chỗ ta đã ngầm coi thời gian của mình quý hơn thời gian của người khác."); return luaChon(q, /^Muộn mãi là do thái độ/); } },
   // bài thơ «Nhịp võng trưa hè» (lục bát)
   { has: "Mỗi nhận định về bài thơ «Nhịp võng trưa hè»", right: (q, H) => tf(q, [
     [/là từ tượng thanh/, coV(H, "Kẽo cà kẽo kẹt lời ca")],
-    [/Trong cả bài thơ, người cháu đang nằm trên võng/, !coV(H, "Cháu đi qua mấy con đèo", "Phố đông đèn sáng")],
+    [/Trong cả bài thơ, người cháu đang nằm trên võng/, !coV(H, "Cháu đi qua mấy con đèo", "Phố đông quạt máy quay vòng")],
     [/đã quên những trưa hè ngày nhỏ/, !coV(H, "Vẫn thèm nửa giấc trưa nồng gió quê")],
     [/đậu lại trong nỗi nhớ/, coV(H, "Đêm nghe tiếng võng buông neo giữa lòng")]]) },
   // văn bản thông tin «Chú ve đã ở đâu trước mùa hè?»
-  { has: "ấu trùng ve hút nhựa từ ___", right: (q, H) => motCho(H, /hút nhựa từ ([\p{L} ]+?) để lớn/gu) },
+  { has: "tiếng ve phát ra nhờ hai ___ mỏng", right: (q, H) => motCho(H, /Hai bên bụng ve đực có hai (\p{L}+) mỏng/gu) },
   { has: "loài ve sống dưới đất mười ba hoặc mười bảy năm", right: (q, H) => { const m = /thường kéo dài từ (\p{L}+) đến (\p{L}+) năm; ở Bắc Mỹ có loài sống dưới đất tới mười (\p{L}+) hoặc mười (\p{L}+) năm/u.exec(H.doan);
     assert.ok(m && 10 + SO[m[3]] > 2 * SO[m[2]] && SO[m[4]] > SO[m[3]], "loài ở Bắc Mỹ sống dưới đất lâu hơn hẳn mức thường gặp"); return luaChon(q, /^Cho thấy có loài ở dưới đất lâu hơn hẳn/); } },
   { has: "đời sống của ve sầu", right: (q, H) => tf(q, [
     [/cùng cất tiếng để gọi nhau/, !coV(H, "Chỉ ve đực mới kêu.")],
-    [/chưa bay được ngay/, coV(H, "đôi cánh còn ướt và mềm. Vài giờ sau, cánh khô cứng, ve mới bay được.")],
+    [/chưa bay được ngay/, coV(H, "cánh còn ướt và mềm. Vài giờ sau, cánh khô cứng, ve mới bay được.")],
     [/sống trên cây dài hơn thời gian ấu trùng/, !coV(H, "Cuộc sống trên cây của chúng chỉ dài vài tuần.", "sống âm thầm dưới đất nhiều năm")],
     [/Cách gọi «chú ve»/, coV(H, "chú ve ấy")]]) },
   // bài kí «Chiếc xe chở sách»
