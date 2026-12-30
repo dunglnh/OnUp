@@ -83,6 +83,8 @@
      chủ đề, có câu chấm tự động), cùng môn, không ở lớp trên; không hai nhóm trùng tên; một chủ đề không ở hai nhóm (kể cả vừa là tên của
      nhóm này vừa góp câu cho nhóm khác); nhóm có câu ở chính file của nó (không thì không thuộc kì thi nào); tự thử với bảng cố ý sai. Đề "Ôn
      chủ đề" của mỗi nhóm rút thử như chủ đề thường, câu chỉ từ các nguồn đã khai; tự thử Quiz.topicGroup, Quiz.topicBank với kho giả.
+   - thứ tự nhóm (Phiên K8b, X117; soatThuTu): trong danh mục của một file, chủ đề là tên nhóm đứng theo thứ tự của bảng nhóm (theo lớp, theo
+     chương của sách); tự thử với danh mục cố ý sai và chuDe (tests/nap-de.js) với kho giả.
    - đề chỉ góp câu cho "Ôn chủ đề" (topicOnly, Phiên K8; soatCauThem của tests/de-chung.js): đủ trường id, title, grade, subject, n, file,
      topicOnly, 1–60 câu, tên "… · Câu ôn thêm", mã "…-them", không câu tự luận, không cần lời dặn; không gắn kì thi, không ở from của đề
      ngẫu nhiên; tự thử với mục viết sai.
@@ -828,6 +830,15 @@ const soatNhom = (nhom, kho) => {
   });
   return ra;
 };
+/* ---------- thứ tự nhóm trong danh mục (Phiên K8b, X117) ----------
+   soatThuTu(muc, nhom) → lời báo từng file mà các chủ đề là tên nhóm trong danh mục (muc) không theo thứ tự của bảng nhóm. Tab Bài ôn, nút "Ôn
+   tiếp", chủ đề gợi ý của Hôm nay đi theo danh mục, nên phần nhắc lại lớp 10, 11 phải theo lớp, theo chương như bảng. So thẳng với bảng, không
+   qua chuDe. Nhóm chưa có trong danh mục thì bỏ qua (soChuDe báo thiếu). */
+const soatThuTu = (muc, nhom) => Object.entries(nhom || {}).flatMap(([f, l]) => {
+  const ten = [...new Set((Array.isArray(l) ? l : []).map((x) => topicOf(x && x.t)))], co = ((muc || {})[f] || []).map((x) => x[0]).filter((t) => ten.includes(t));
+  const dung = ten.filter((t) => co.includes(t)), i = co.findIndex((t, k) => t !== dung[k]);
+  return i < 0 ? [] : [`${f}: chủ đề nhóm không theo thứ tự của bảng nhóm: chỗ thứ ${i + 1} là "${co[i]}", theo bảng là "${dung[i]}"`];
+});
 const soChuDeMoi = { file: 0, chuDe: 0 }, soNhom = { nhom: 0, file: 0, nguon: 0, it: [] };
 {
   const at = "danh mục chủ đề (window.ONTAP_SEED_TOPICS)", N = require("./nap-de.js");
@@ -855,6 +866,20 @@ const soChuDeMoi = { file: 0, chuDe: 0 }, soNhom = { nhom: 0, file: 0, nguon: 0,
     thu([{ t: "Mới", from: [["8-x.js", "C"]] }], /không thuộc kì thi nào/, "nhóm không có câu ở file của nó mà không bị báo");
     thu([{ t: "N", from: [] }], /cần đúng/, "nhóm không có nguồn mà không bị báo");
   }
+  // thứ tự nhóm (Phiên K8b): danh mục theo bảng thì không báo, lệch thì báo đúng chỗ; chuDe với kho giả: gặp N3, V, A (của N2), W, N1 thì N1, N2, N3 lần
+  // lượt vào chỗ của N3, N2, N1, còn V, W giữ chỗ; số câu, mã kì đi theo chủ đề
+  {
+    const NH = { "9-x.js": [{ t: "N1", from: [["8-x.js", "C"]] }, { t: "N2", from: [["9-x.js", "A"]] }, { t: "N3", from: [["8-x.js", "D"]] }] };
+    const thu = (muc, sai, ten) => { const m = soatThuTu({ "9-x.js": muc.map((t) => [t, 1, "tn"]) }, NH); if (sai ? m.length !== 1 || !m[0].startsWith("9-x.js: ") || !m[0].endsWith(sai) : m.length) err(at + " (tự thử)", `${ten}: ${JSON.stringify(m)}`); };
+    thu(["N1", "V", "N2", "N3"], "", "nhóm theo thứ tự của bảng mà bị báo");
+    thu(["V", "N1", "N3"], "", "thiếu một nhóm, các nhóm còn lại đúng thứ tự mà bị báo lệch");
+    thu(["N2", "V", "N1", "N3"], 'chỗ thứ 1 là "N2", theo bảng là "N1"', "hai nhóm đổi chỗ cho nhau mà không bị báo");
+    thu(["N1", "N3", "V", "N2"], 'chỗ thứ 2 là "N3", theo bảng là "N2"', "nhóm đứng sau lệch chỗ mà không bị báo");
+    const q = (topic, i) => ({ type: "num", topic, q: topic + " " + i, ans: i, x: "." }), K = [{ id: "x9-tn-de1", file: "9-x.js", questions: [q("N3", 1), q("V", 1), q("A", 1), q("W", 1)] },
+      { id: "x9-ck2-de1", file: "9-x.js", questions: [q("N1", 1), q("N1", 2), q("W", 2)] }, { id: "x8-ck1-de1", file: "8-x.js", questions: [q("D", 1), q("C", 1)] }];
+    const ra = JSON.stringify(N.chuDe(K, Quiz, NH)["9-x.js"]);
+    if (ra !== '[["N1",3,"ck2"],["V",1,"tn"],["N2",1,"tn"],["W",2,"ck2 tn"],["N3",2,"tn"]]') err(at + " (tự thử)", "chuDe xếp các nhóm sai: " + ra);
+  }
   // đề topicOnly: tên, mã, trường (soatCauThem)
   {
     const dungThem = { id: "van12-tn-them", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Ngữ văn", n: 16, file: "12-van.js", topicOnly: true };
@@ -864,6 +889,7 @@ const soChuDeMoi = { file: 0, chuDe: 0 }, soNhom = { nhom: 0, file: 0, nguon: 0,
   }
   if (!cu || typeof cu !== "object") err(at, "chưa có khối cuối data/banks/index.js: chạy node tests/ghep-de.js --chu-de");
   else soChuDe(cu, dung).forEach((m) => err(at, m + " (sửa: node tests/ghep-de.js --chu-de)"));
+  soatThuTu(cu, nhom).forEach((m) => err(at, m + " (sửa: node tests/ghep-de.js --chu-de)"));
   soChuDeMoi.file = Object.keys(dung).length; soChuDeMoi.chuDe = Object.values(dung).reduce((a, l) => a + l.length, 0);
   // chủ đề của ma trận đề ngẫu nhiên có câu chấm tự động thì có trong danh sách của file
   kho.filter((b) => b.pool).forEach((p) => Object.keys(p.pool.matrix || {}).forEach((t0) => {

@@ -10543,7 +10543,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      tạo trong bước là con của Mẹ Bin. Nhóm, số câu tính từ data/banks/index.js bằng tests/nap-de.js, nên thêm câu, sửa bảng nhóm không phải sửa bước.
      Mong đợi:
      - linh8, sáng và tối, Linh (lớp 12). Mở tab Bài ôn chỉ tải danh mục index.js. Nhóm của kì thi có đủ dòng chủ đề của tám môn có nhóm, đúng số câu (“Lớp 11 ·
-       Nitrogen – Sulfur, 10 câu”), không còn dòng của chủ đề đã vào nhóm. Chạm dòng đó: tải đúng hai file 12-hoahoc.js, 11-hoahoc.js, vào câu 1; lượt 10 câu có
+       Nitrogen – Sulfur, 10 câu”), không còn dòng của chủ đề đã vào nhóm; các nhóm của một môn đứng theo thứ tự của bảng nhóm (theo lớp, theo chương;
+       Phiên K8b, X117). Chạm dòng đó: tải đúng hai file 12-hoahoc.js, 11-hoahoc.js, vào câu 1; lượt 10 câu có
        đủ câu của đề lớp 12, còn lại là câu của đề lớp 11, nhãn trên câu là tên nhóm; báo sai một câu lớp 11 thì ghi mã đề lớp 11. Kết quả 8/10 lưu một tên
        (refId, label, wrongTopics); “10 câu khác của chủ đề này” có hai câu vừa sai, không có câu vừa làm đúng. Về tab Bài ôn: “Đã ôn · đúng 8/10”, ✓. Tab Kết
        quả: “Hóa học · 2 câu sai”, “… lấy từ các đề lớp 11 và 12, …”; màn mở đề ghi số câu của cả nhóm.
@@ -10595,6 +10596,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     for (const f of Object.keys(nhom8)) {
       const mon = kho8.find((b) => b.file === f).subject, m = x.mon[mon] || { hang: [] };
       t.is(`${mon}, các dòng chủ đề`, m.hang.map((y) => y.slice(0, 3)), cua(f).map(([t0, n]) => [t0, `${Math.min(10, n)} câu`, dc8(f, t0)]));
+      const theoBang = nhom8[f].map((g) => g.t), tren = m.hang.map((y) => y[0]).filter((x) => theoBang.includes(x)); t.is(`${mon}, thứ tự của các nhóm`, tren, theoBang.filter((x) => tren.includes(x)));
       nhom8[f].forEach((g) => { const n = nhomCua8(f, g.t).bank.questions.length; k8.n++; if (n >= 5) t.ok(`${mon}, dòng của nhóm “${g.t}”`, m.hang.some((y) => y[0] === g.t && y[1] === `${Math.min(10, n)} câu`), n); });
     }
     const con = new Set(Object.values(x.mon).flatMap((m) => m.hang.map((y) => y[2]))); t.is("chủ đề đã vào nhóm còn dòng riêng", CU8.filter((y) => con.has(dc8(y.f, y.t))).map((y) => y.t), []);

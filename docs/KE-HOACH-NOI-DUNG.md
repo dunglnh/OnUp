@@ -944,7 +944,6 @@ Sau K3, đơn vị làm việc là **ngân hàng câu của một môn trong m�
 
 | Phiên | Hạn | Nội dung | Kho | Mã mới | Kiểm thử phải sửa |
 |---|---|---|---|---|---|
-| K8b | 28/2/2027 (lượt tự chạy tự gộp) | Chủ đề nhắc lại lớp 10, 11 của kì thi tốt nghiệp xếp theo lớp, theo sách (X117) | danh mục chủ đề của tám file lớp 12 | không | `tests/nap-de.js`, `tests/kiem-tra-de.js`; bước của `tests/e2e.js` ghi cứng “Ôn tiếp” |
 | RS6-3 | 28/2/2027 (rà soát, lượt tự chạy tự gộp) | Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: KHTN, Lịch sử và Địa lí | 433 câu, đọc tay hết | không | script của môn (câu sửa) |
 | RS4-1 | 28/2/2027 (rà soát, lượt tự chạy tự gộp) | Rà soát đợt 2, lớp 4 giữa kì II, cuối năm: Toán, Tiếng Việt | 460 câu, đọc tay hết | không | script của môn (câu sửa) |
 | RS4-2 | 28/2/2027 (rà soát, lượt tự chạy tự gộp) | Rà soát đợt 2, lớp 4 cuối năm: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ, Tiếng Anh | 459 câu, đọc tay hết | không | script của môn (câu sửa) |
@@ -1261,18 +1260,6 @@ Chung của các phiên đề theo khung đề chung cho cuối năm (các khố
 - **Không trùng:** so thêm với hai đề `dc1` cùng môn: bối cảnh, số liệu, văn bản khác hẳn.
 - **Script:** `tests/theoso-<môn><khối>-ck2.js` theo script `-ck1` của phiên `dc1`; hàm hai script cùng dùng thì để ở một file chung, không chép (đã có tests/doc-lop5.js, tests/doc-toan5.js, tests/doc-toan9.js, tests/doc-toan12.js, tests/doc-van.js; mẫu script cuối năm: tests/theoso-toan-tv5-ck2.js, tests/theoso-toan9-ck2.js, tests/theoso-van9-ck2.js, tests/theoso-toan12-ck2.js, tests/theoso-van12-ck2.js). Thêm một mục ở mục 3 của tests/README.md.
 - **Ghi trạng thái:** số phiên đã xong ở phần “Cuối năm” của dòng “Đề theo đề kiểm tra chung của Sở”, bảng “Việc khác” (mục 1 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md), thay cho ô khối × kì.
-
-### Trước 28/2/2027: thứ tự chủ đề nhắc lại của kì thi tốt nghiệp (Phiên K8b)
-
-Lượt PD ngày 30/12/2026 viết, khi kiểm thử thiết kế Phiên K8 (X117; mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), “Phiên K8b”). Chỉ đổi `tests/` và khối danh mục chủ đề của `data/banks/index.js`, không sửa `js/`: lượt tự chạy làm và tự gộp như phiên làm đề, nên đứng đầu bảng “Hàng đợi”. Lời giao việc của UX32, UX31, K8 (PR #588, #589, #590) và K7 (PR #592) đã bỏ sau lượt kiểm thử thiết kế cùng ngày (đạt cả bốn; mục 6 của CAI-TIEN-UX-4X.md).
-
-**Phiên K8b · Chủ đề nhắc lại lớp 10, 11 xếp theo lớp, theo sách (X117)** (chỉ `tests/` và danh mục chủ đề; lượt tự chạy làm và tự gộp)
-> Đọc CLAUDE.md (“Đề có sẵn”: danh mục chủ đề, nhóm chủ đề), mục “Phiên K8b” ở mục 4 của docs/CAI-TIEN-UX-4X.md (X117, “PD chốt”, “Xong khi”; ảnh `docs/hinh-ux-4x/x117-de-xuat.jpg`), mục 9.2 của docs/TINH-NANG.md (đoạn nhóm chủ đề của Phiên K8). Sửa `tests/nap-de.js` (`chuDe`: chủ đề là tên nhóm đứng theo thứ tự của bảng nhóm, ở các chỗ của chủ đề nhóm), `tests/kiem-tra-de.js` (báo lỗi khi danh mục không theo thứ tự đó), rồi chạy `node tests/ghep-de.js --chu-de`.
-> - Viết phép kiểm tra trước, thử với danh mục hiện nay: phải báo đủ tám file lớp 12 có bảng nhóm.
-> - Không đổi `js/`, câu hỏi, số câu, mã kì, tên chủ đề, bảng nhóm `ONTAP_TOPIC_GROUPS`. So khối danh mục cũ và mới bằng code: cùng các mục, chỉ thứ tự chủ đề nhóm đổi.
-> - Bước nào của `tests/e2e.js` ghi cứng tên chủ đề kế tiếp (“Ôn tiếp: …”) thì tính từ danh mục, không ghi tên mới.
->
-> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K8b. Ghi một câu ở mục 9.2 của docs/TINH-NANG.md (đoạn nhóm chủ đề) và ở chú thích của khối danh mục (`khoiChuDe` của tests/nap-de.js); xóa dòng của phiên ở bảng “Hàng đợi” và khối này. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
 
 ### Trước 28/2/2027: rà soát đợt 2, câu chưa qua phiên rà nào (28 phiên RS*, còn 26)
 

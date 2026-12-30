@@ -36,7 +36,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X117, 
 | **UX32** · Kì đã qua có nhóm riêng ở tab Bài ôn | X113 | mọi cấp; nhất là Khoa, Duy, Linh | nhỏ | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #588, kiểm thử thiết kế 30/12/2026: đạt (mục 6) |
 | **UX31** · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc | X108–X112, X116 (kèm L79, L80) | An, Linh; Mẹ Hạnh, Mẹ Thu | vừa | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #589, kiểm thử thiết kế 30/12/2026: đạt (mục 6) |
 | **K8** · Chủ đề gộp: ôn đủ câu cho mọi chủ đề của kì thi tốt nghiệp | X114 | Linh, Mẹ Thu | vừa | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #590, kiểm thử thiết kế 30/12/2026: đạt (mục 6); thứ tự chủ đề nhắc lại thành X117, Phiên K8b |
-| **K8b** · Chủ đề nhắc lại lớp 10, 11 xếp theo lớp, theo sách | X117 | Linh, Mẹ Thu | nhỏ; chỉ danh mục chủ đề, `tests/` | PD tìm ra khi kiểm thử thiết kế K8 (30/12/2026); đầu bảng “Hàng đợi” (mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md)), lượt tự chạy làm và tự gộp |
+| **K8b** · Chủ đề nhắc lại lớp 10, 11 xếp theo lớp, theo sách | X117 | Linh, Mẹ Thu | nhỏ; chỉ danh mục chủ đề, `tests/` | PD tìm ra khi kiểm thử thiết kế K8 (30/12/2026); đã làm ở PR #596, chờ kiểm thử thiết kế |
 | **UX33** · Nghỉ hè, lên lớp mới, lịch năm học sau | X115 | Mẹ Hạnh, mọi con; khách mua từ tháng 6/2027 | lớn; thêm một cột ở máy chủ | phiên ứng viên của đợt UAT 28/12/2026, chờ chủ app chọn; trước 14/5/2027; lời giao việc ở mục 4 của [KE-HOACH-PHAT-TRIEN-ONUP.md](KE-HOACH-PHAT-TRIEN-ONUP.md) |
 
 Không cần sửa (đo đạt ở cả ba cấp, ngày 11/11/2026):
@@ -1595,6 +1595,11 @@ Hạn: trước 28/2/2027 (trước khi mời dùng thử). Chỉ đổi `tests/
 - `node tests/ghep-de.js --chu-de` ghi lại khối danh mục: so khối cũ và mới bằng code, cùng các mục, cùng số câu, cùng mã kì, chỉ thứ tự chủ đề nhóm đổi.
 - Linh, ngày 28/12/2026, nhóm “Thi tốt nghiệp THPT”: Hóa học có “Lớp 10 · Cấu tạo nguyên tử” đứng đầu phần nhắc lại; ôn xong “Lớp 11 · Nitrogen – Sulfur” thì “Ôn tiếp: Lớp 11 · Đại cương về hoá học hữu cơ”.
 - `node tests/kiem-tra-de.js` in DE OK, `node tests/thu-cong-cu.js` in CONG CU OK, `node tests/e2e.js` in E2E OK (bước nào ghi cứng tên chủ đề kế tiếp thì tính từ danh mục).
+
+**Khác đề xuất, chỗ bản chốt chưa nói** (PR #596):
+- Không bước nào của `tests/e2e.js` ghi cứng tên chủ đề kế tiếp. Bước K8 thêm một phép so: trên màn, các nhóm của mỗi môn đứng theo thứ tự của bảng nhóm.
+- Chú thích ngay trên bảng nhóm thêm một câu: thứ tự trong bảng là thứ tự hiện ra. Bảng không đổi.
+- Chủ đề lớp 12 giữ chỗ (ý 1) nên ở năm môn vẫn có chủ đề lớp 12 đứng xen giữa phần nhắc lại: Công nghệ 4, Địa lí 2, GDKT&PL 5, Lịch sử 5, Sinh học 3. Ví dụ Địa lí: “Lớp 10 · Địa lí dân cư”, rồi “Phát triển kinh tế – xã hội ở Đông Nam Bộ”, “Sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long”, rồi “Lớp 10 · Địa lí ngành công nghiệp”.
 
 #### Phiên UX33 · Nghỉ hè, lên lớp mới, lịch năm học sau (X115; phiên ứng viên, chủ app chọn)
 
