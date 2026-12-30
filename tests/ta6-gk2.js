@@ -8,8 +8,8 @@ const L = require("./luat-kho.js"), T = require("./doc-ta.js"), K = L.moKho(BANK
 
 const IPA = { birthday: "ˈbɜːθdeɪ", there: "ðeə", that: "ðæt", weather: "ˈweðə", maths: "mæθs", thirty: "ˈθɜːti", this: "ðɪs", those: "ðəʊz", badminton: "ˈbædmɪntən", tennis: "ˈtenɪs", chess: "tʃes", red: "red",
   bat: "bæt", cat: "kæt", bed: "bed", ten: "ten", grow: "ɡrəʊ", town: "taʊn", down: "daʊn", cow: "kaʊ", know: "nəʊ", show: "ʃəʊ", how: "haʊ", now: "naʊ", mother: "ˈmʌðə", think: "θɪŋk", thank: "θæŋk", three: "θriː",
-  father: "ˈfɑːðə", brother: "ˈbrʌðə", thing: "θɪŋ", tooth: "tuːθ", notebook: "ˈnəʊtbʊk", cloud: "klaʊd", mountain: "ˈmaʊntən", flower: "ˈflaʊə", home: "həʊm", coat: "kəʊt", out: "aʊt", about: "əˈbaʊt",
-  north: "nɔːθ", these: "ðiːz", together: "təˈɡeðə", they: "ðeɪ", month: "mʌnθ", healthy: "ˈhelθi", then: "ðen", than: "ðæn", head: "hed", hat: "hæt", cap: "kæp", match: "mætʃ", egg: "eɡ", leg: "leɡ", bag: "bæɡ", map: "mæp",
+  father: "ˈfɑːðə", brother: "ˈbrʌðə", thing: "θɪŋ", tooth: "tuːθ", pillow: "ˈpɪləʊ", cloud: "klaʊd", mountain: "ˈmaʊntən", flower: "ˈflaʊə", home: "həʊm", coat: "kəʊt", out: "aʊt", about: "əˈbaʊt",
+  hand: "hænd", game: "ɡeɪm", skate: "skeɪt", race: "reɪs", name: "neɪm", late: "leɪt", head: "hed", hat: "hæt", cap: "kæp", match: "mætʃ", egg: "eɡ", leg: "leɡ", bag: "bæɡ", map: "mæp",
   mouth: "maʊθ", nose: "nəʊz", road: "rəʊd", yellow: "ˈjeləʊ", loud: "laʊd", round: "raʊnd", go: "ɡəʊ", old: "əʊld", ready: "ˈredi", team: "tiːm", beach: "biːtʃ", clean: "kliːn", eat: "iːt", teacher: "ˈtiːtʃə" };
 const am = T.soatPhatAm(K, IPA);
 

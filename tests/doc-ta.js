@@ -1,7 +1,7 @@
 /* Đọc câu Tiếng Anh: phần dùng chung của các script Tiếng Anh ngắn gọi tests/luat-kho.js (Phiên RS6-2: tests/ta6-gk2.js, tests/ta6-ck2.js). Không phải script kiểm
    tra, tests/chay-mon.js không chạy riêng. K: kho mở bằng moKho của tests/luat-kho.js.
    - soatPhatAm(K, IPA): mọi câu chủ đề Pronunciation tính lại từ bảng phiên âm Anh – Anh IPA { từ: "phiên âm có dấu nhấn" }: “Which word has the sound /…/?” đúng một
-     lựa chọn có âm đó; “Which word has the letters … pronounced differently…?” đúng một lựa chọn đọc khác; “Choose the word with a different stress pattern.” đúng
+     lựa chọn có âm đó; “Which word has the letter(s) … pronounced differently…?” đúng một lựa chọn đọc khác; “Choose the word with a different stress pattern.” đúng
      một lựa chọn nhấn khác âm tiết. Từ nào nhắc cùng một âm trong lời giải cũng phải có âm đó; phiên âm ghi trong lời giải khớp bảng; đáp án không có ở câu phát âm khác
      của file (mọi kì), hai câu chung nhau nhiều nhất một từ.
    - soatDiem(K, DIEM): mỗi điểm ngữ pháp chỉ hỏi một lần trong một đề cố định. DIEM = { de1: { <số câu>: "điểm" }, de2: … }; câu của Unit không có trong bảng là câu từ
@@ -25,7 +25,7 @@ function soatPhatAm(K, IPA) {
     const at = K.ten(q), am = (w) => { assert.ok(IPA[w], `${at}: chưa có phiên âm của “${w}”`); return tachAm(IPA[w]); };
     let m, dung;
     if ((m = /^Which word has the sound \/([^/]+)\/\?$/.exec(q.q))) dung = mot(q.o.filter((o) => am(o).includes(m[1])), at);
-    else if ((m = /^Which word has the letters (\w+) pronounced differently from the others\?$/.exec(q.q))) {
+    else if ((m = /^Which word has the letters? (\w+) pronounced differently from the others\?$/.exec(q.q))) {
       const doc = q.o.map((o) => { assert.ok(o.includes(m[1]) && CHU_AM[m[1]], `${at}: “${o}” có chữ ${m[1]}`); return CHU_AM[m[1]].find((x) => am(o).includes(x)); });
       dung = mot(q.o.filter((o, i) => doc.filter((x) => x === doc[i]).length === 1), at);
       assert.equal(new Set(doc).size, 2, `${at}: ba lựa chọn sai đọc giống nhau (${doc.join(", ")})`);
@@ -36,7 +36,7 @@ function soatPhatAm(K, IPA) {
     }
     assert.equal(dung, q.o[0], at + ": đáp án khác kết quả tính lại");
     // lời giải: từng câu nhắc một âm thì mọi từ có trong bảng ở câu đó có âm ấy; phiên âm cả từ thì khớp bảng
-    q.x.replace(/they are pronounced|the other three words/gi, "").split(/(?<=\.) /).forEach((c) => {
+    q.x.replace(/they are pronounced/gi, "").split(/(?<=\.) /).forEach((c) => {
       const ky = [...c.matchAll(/([A-Za-z]+) \/([^/]+)\//g)].filter((x) => IPA[x[1].toLowerCase()] === x[2]).map((x) => x[2]), le = [...c.matchAll(/\/([^/]+)\//g)].map((x) => x[1]).filter((x) => !ky.includes(x));
       le.filter((x) => x.length > 3).forEach((x) => assert.fail(`${at}: phiên âm /${x}/ trong lời giải khác bảng`));
       if (le.length === 1) c.toLowerCase().match(/[a-z]+/g).filter((w) => IPA[w]).forEach((w) => assert.ok(tachAm(IPA[w]).includes(le[0]), `${at}: lời giải nói “${w}” có âm /${le[0]}/, bảng ghi /${IPA[w]}/`));

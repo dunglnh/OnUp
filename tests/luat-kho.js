@@ -2,12 +2,12 @@
    kiểm tra, tests/chay-mon.js không chạy riêng. Kho của một kì là hai đề cố định và câu riêng của đề ngẫu nhiên (mã "<kho>-de1", "<kho>-de2",
    "<kho>-ngau-nhien"). Script môn gọi:
      const L = require("./luat-kho.js"), K = L.moKho(BANKS, "ta6-gk2");
-     L.soatKho(K, { daXem, cumChung, gop, boQua, khongDem, anh, trich, sachDaXem, khoDaXem });
+     L.soatKho(K, { daXem, cumChung, gop, boQua, khongDem, anh, trich, emDaXem, khongRut, sachDaXem, khoDaXem });
    moKho → { ma, d1, d2, p: ba đề; cau: mọi câu của kho; rieng: câu riêng; ten(q): mã ngắn "de1#5"; doan(q): đoạn đọc của câu; PSG; tim(chữ): đúng một câu
    có đoạn chữ đó trong đề bài }.
    soatKho làm các bước dưới đây rồi in một dòng tóm tắt; sai thì dừng với danh sách lỗi:
    1. Ma trận: hai đề cố định đúng ma trận, câu riêng chỉ ở ô có rút, ô nào cũng từ gấp đôi số câu rút; rút thử 200 lần không ghi chú, đúng số câu, gặp đủ câu
-      của kho; đã làm hết một đề cố định thì không rút lại câu của đề đó.
+      của kho (trừ khongRut: câu có ô luôn được lấp bằng câu có đoạn đọc); đã làm hết một đề cố định thì không rút lại câu của đề đó.
    2. Lựa chọn: khác nhau; đáp án đúng không dài hơn hẳn (1,2 lần và 8 kí tự), là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa
       chọn; không là lựa chọn duy nhất có chữ của nhãn chủ đề; ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có.
    3. Đúng/sai: câu bốn ý có cả Đ và S, kiểu không lặp trong một đề cố định, không quá một phần ba cả kho, có kiểu mở đầu bằng S; từ ba câu đúng/sai một ý
@@ -41,7 +41,7 @@ function moKho(BANKS, ma) {
 }
 
 /* 1. ma trận, rút thử */
-function soatMaTran(K, Quiz) {
+function soatMaTran(K, Quiz, khongRut) {
   const M = K.p.pool.matrix, dem = (ds, t, l) => ds.filter((q) => q.topic === t && q.lv === l).length, loi = [], het = new Set();
   const tong = [0, 1, 2].map((k) => Object.values(M).reduce((s, v) => s + v[k], 0));
   assert.deepEqual(tong, [10, 8, 7], K.ma + ": ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
@@ -56,8 +56,9 @@ function soatMaTran(K, Quiz) {
     assert.equal(r.notes.length, 0, `${K.ma}: rút thử có ghi chú: ${r.notes.join("; ")}`); assert.equal(r.questions.length, K.p.n);
     r.questions.forEach((q) => het.add(Quiz.key(q)));
   }
-  for (let i = 0; i < 1500 && het.size < K.cau.length; i++) Quiz.draw(K.p).questions.forEach((q) => het.add(Quiz.key(q)));
-  assert.equal(het.size, K.cau.length, `${K.ma}: rút thử gặp ${het.size} trong ${K.cau.length} câu của kho`);
+  for (let i = 0; i < 1500 && het.size < K.cau.length - (khongRut || []).length; i++) Quiz.draw(K.p).questions.forEach((q) => het.add(Quiz.key(q)));
+  // khongRut: câu không bao giờ vào đề ngẫu nhiên vì ô của nó luôn được lấp bằng câu có đoạn đọc (chỉ gặp ở đề cố định, đề “Ôn chủ đề”)
+  assert.deepEqual(K.cau.filter((q) => !het.has(Quiz.key(q))).map(K.ten).sort(), (khongRut || []).slice().sort(), `${K.ma}: câu rút thử không gặp (${het.size} trong ${K.cau.length} câu của kho đã gặp)`);
   [K.d1.id, K.d2.id].forEach((lam) => { for (let i = 0; i < 20; i++) assert.ok(Quiz.draw(K.p, (q) => (q.src === lam ? { done: 1, wrong: 0 } : null)).questions.every((q) => q.src !== lam), `${K.ma}: đã làm hết ${lam} thì không rút lại câu của đề đó`); });
 }
 
@@ -104,7 +105,7 @@ function loiChu(K, anh, emDaXem) {
     ds.map(nfc).forEach((s) => {
       const bao = (m) => loi.push(`${at}: ${m}: ${s.slice(0, 90)}`);
       if (anh) { if (/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/iu.test(s)) bao("chữ tiếng Việt trong đề Tiếng Anh"); return; }
-      if (/[òóỏõọ][ae](?![\p{L}])|[ùúủũụ]y(?![\p{L}])|(?<![\p{L}])(?:kỹ|lý)(?![\p{L}])/iu.test(s)) bao("dấu thanh, chữ y viết kiểu cũ (sách: khoẻ, thoả, khoá, kĩ, lí)");
+      if (/[òóỏõọ][ae](?![\p{L}])|[ùúủũụ]y(?![\p{L}])|(?<![\p{L}])(?:kỹ|lý)(?![\p{L}])/iu.test(s.replace(/(?<![\p{L}])Lý(?! (?:do|lẽ|thuyết|tưởng|trí)(?![\p{L}]))/gu, ""))) bao("dấu thanh, chữ y viết kiểu cũ (sách: khoẻ, thoả, khoá, kĩ, lí)");
       if (/(phương án|lựa chọn|đáp án|ý) (thứ|số) (nhất|hai|ba|tư|\d)|(phương án|lựa chọn|đáp án) [A-D](?![\p{L}])/iu.test(s)) bao("nhắc vị trí của phương án (app xáo lựa chọn)");
     });
     if (!anh && !(emDaXem || []).includes(at) && [q.q, q.x].concat(q.o || []).some((s) => RE_EM.test(boLoiNoi(s)))) loi.push(`${at}: gọi người làm bài là “bạn” (đã xem, là nhân vật em bé thì ghi ở emDaXem): ${q.q.slice(0, 60)}`);
@@ -165,7 +166,7 @@ function trungChuoi(K, k, { gop, boQua, sach, khongDem }) {
 
 function soatKho(K, o = {}) {
   const Quiz = ND.napQuiz(), tru = (ds, xem, ten) => { const x = new Set(xem || []); const thua = [...x].filter((s) => !ds.includes(s)); assert.deepEqual(thua, [], `${K.ma}: ${ten} ghi dòng không còn nữa`); return ds.filter((s) => !x.has(s)); };
-  soatMaTran(K, Quiz);
+  soatMaTran(K, Quiz, o.khongRut);
   const lc = loiLuaChon(K), doan = loiDoan(K, o.trich);
   assert.deepEqual(lc.loi, [], K.ma + ": lựa chọn");
   assert.deepEqual(loiDungSai(K), [], K.ma + ": câu đúng/sai");
