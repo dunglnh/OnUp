@@ -1089,6 +1089,42 @@ Câu 6: Tỉ số phần trăm của 12 và 48 là bao nhiêu?
   "num | 15% của 200 là bao nhiêu? | 30",
   "num | Tỉ số phần trăm của 12 và 48 là bao nhiêu? | 25 %"]);
 
+mau("đáp án là chữ cái mà câu không có lựa chọn (hình, nhãn không dán theo): báo ở thẻ; Đáp án: B. 56, C. Mác; một phát biểu có Đáp án: Đ", `Câu 1. Hình nào dưới đây là hình vuông?
+Đáp án: C
+Câu 2. Những số nào chia hết cho 9?
+54
+56
+63
+Đáp án: A, C
+Câu 3. 7 × 8 bằng bao nhiêu?
+Đáp án: B. 56
+Câu 4. Chu vi hình vuông cạnh 14 cm là bao nhiêu?
+Đáp án: D) 56 cm
+Câu 5. Ai viết bộ “Tư bản”?
+Đáp án: C. Mác
+Câu 6. Hình vuông có 4 góc vuông.
+Đáp án: Đ
+Câu 7. Số 1 là số chẵn.
+Đáp án: S
+Câu 8. Kí hiệu của diện tích là chữ nào?
+Đáp án: S
+Câu 9. Chữ cái đứng sau A là chữ ……
+Đáp án: B
+Câu 10. Người có nhóm máu nào nhận được mọi nhóm máu?
+Đáp án: AB`, [
+  "fill | Hình nào dưới đây là hình vuông? ___ | C",
+  "fill | Những số nào chia hết cho 9?⏎54⏎56⏎63 ___ | A, C",
+  "num | 7 × 8 bằng bao nhiêu? | 56",
+  "num | Chu vi hình vuông cạnh 14 cm là bao nhiêu? | 56 cm",
+  "fill | Ai viết bộ “Tư bản”? ___ | C. Mác / Mác",
+  "tf | Hình vuông có 4 góc vuông. | Đ",
+  "tf | Số 1 là số chẵn. | S",
+  "fill | Kí hiệu của diện tích là chữ nào? ___ | S",
+  "fill | Chữ cái đứng sau A là chữ ___ | B",
+  "fill | Người có nhóm máu nào nhận được mọi nhóm máu? ___ | AB"],
+{ loi: ["câu 1: đáp án là chữ C mà không thấy lựa chọn nào: ghi các lựa chọn thành dòng A., B., C. trong ô chữ (hình trong Word không dán theo được)",
+  "câu 2: đáp án là chữ A, C mà không thấy lựa chọn nào: ghi các lựa chọn thành dòng A., B., C. trong ô chữ (hình trong Word không dán theo được)"] });
+
 mau("đề Tiếng Anh: lời dặn là đề bài của câu chỉ có lựa chọn, bài điền từ, KEYS: 1B – 2B", `Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.
 Question 1. A. books\tB. pens\tC. maps\tD. cats
 Question 2. A. watched\tB. needed\tC. stopped\tD. washed

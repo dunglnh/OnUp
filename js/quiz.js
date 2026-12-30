@@ -2268,7 +2268,7 @@
     // mục đáp án: số, hay chữ ngắn của câu không ghi điểm, là đáp án; câu tự luận, câu ghi điểm thì chữ ở đó là gợi ý để tự chấm
     const kv = !k || k.lab || mixedW(k.S) ? [] : k.ans.length ? k.ans : k.S && !/\n/.test(k.S) && !k.sol.length && (numW(k.S) || B.length || (!loose && k.S.length <= 40)) ? [k.S] : [];
     if (k && k.S && !kv.length && !r.sol.length && !mixedW(k.S)) xs = k.S.split("\n").concat(k.sol);
-    const v0 = r.ans[0] || kv[0] || "", eq = /^[a-zA-Z]\s*=\s*(.+)$/.exec(v0), v = eq && numW(eq[1]) ? eq[1] : v0; // "x = 25": đáp án là 25
+    const v0 = r.ans[0] || kv[0] || "", eq = /^(?:[a-zA-Z]\s*=|[A-H]\s*[.):])\s*(\S.*)$/.exec(v0), v = eq && numW(eq[1]) ? eq[1] : v0; // "x = 25": đáp án là 25; "B. 56" mà không thấy lựa chọn: 56
     const num = numW(v), one = tfList(v), isEssay = /^\(?tự luận\)?$/i.test(v) || (!num && OPEN_W.test(S) && v.split(" ").length > 2);
     const essay = () => {
       if (v && !/^\(?tự luận\)?$/i.test(v)) xs = [v].concat(r.ans.slice(1), xs);
@@ -2283,12 +2283,16 @@
     }
     const short = num || (v.length <= (B.length ? 120 : loose ? 30 : 40) && !/(?:^|\s)[a-d]\)\s/.test(v));
     if (isEssay || !short || B.length > 1) return essay(); // câu có nhiều chỗ trống: app chỉ chấm được một chỗ, nên con tự chấm theo đáp án
-    if (one && one.length === 1 && !lab && ((v.length > 1 && !B.length) || g.sec.tf || /đúng|sai|true|false/i.test(S + " " + tell))) return out({ q: full({ type: "tf", q: flat(B.length ? S.slice(0, B[0][0]) + S.slice(B[0][1]) : S), a: one[0] }) });
-    if (!B.length) return out({ q: full(num ? Object.assign({ type: "num", q: S }, num) : { type: "fill", q: S + " ___", ans: alts(v) }) });
+    if (one && one.length === 1 && !lab && ((!B.length && (v.length > 1 || /[.!]["”]?$/.test(S))) || g.sec.tf || /đúng|sai|true|false/i.test(S + " " + tell))) return out({ q: full({ type: "tf", q: flat(B.length ? S.slice(0, B[0][0]) + S.slice(B[0][1]) : S), a: one[0] }) });
+    if (!B.length) {
+      // đáp án chỉ có chữ "C" mà không thấy lựa chọn nào (lựa chọn là hình, danh sách mất nhãn khi dán, nhãn viết "A:"): vẫn nhận, vì có khi đúng là chữ ("điểm B"), nhưng báo ở thẻ
+      if (!lab && /^\(?[A-H]\)?(?:\s*(?:[,;/&+]|và|hoặc|and)\s*\(?[A-H]\)?)*$/.test(v)) warn.push(`đáp án là chữ ${v.replace(/[()]/g, "")} mà không thấy lựa chọn nào: ghi các lựa chọn thành dòng A., B., C. trong ô chữ (hình trong Word không dán theo được)`);
+      return out({ q: full(num ? Object.assign({ type: "num", q: S }, num) : { type: "fill", q: S + " ___", ans: alts(v) }) });
+    }
     return out({ q: full(blankW(S, B[0], v, num)) });
   }
-  // các đáp án của câu điền: "a|b" như mẫu của app; "Năm 1954" thì con gõ "1954" cũng đúng
-  const alts = (s) => { const l = s.split("|").map((x) => x.trim()).filter(Boolean), m = l.length === 1 && /^(?:năm|ngày|tháng|thứ|số|lớp|bài|khổ|câu|đoạn)\s+(\d[\d\s/.–-]*?)\.?$/i.exec(l[0]); return m ? l.concat(m[1]) : l; };
+  // các đáp án của câu điền: "a|b" như mẫu của app; "Năm 1954", "C. Mác" thì con gõ "1954", "Mác" cũng đúng
+  const alts = (s) => { const l = s.split("|").map((x) => x.trim()).filter(Boolean), m = l.length === 1 && (/^(?:năm|ngày|tháng|thứ|số|lớp|bài|khổ|câu|đoạn)\s+(\d[\d\s/.–-]*?)\.?$/i.exec(l[0]) || /^[A-H]\s*[.)]\s*(\S.*)$/.exec(l[0])); return m ? l.concat(m[1]) : l; };
   // câu điền có đúng một chỗ trống S.slice(a, b), đáp án v (num: numW(v))
   function blankW(S, [a, b], v, num) {
     const low = (x) => x.toLowerCase(), end = (x) => x.replace(/[.,;:!?]+$/, "");
