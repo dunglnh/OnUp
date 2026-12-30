@@ -26,6 +26,7 @@
    - tests/luat-kho.js (Phiên RS6-2): kho GDCD 6 giữa kì II không lỗi; cài lỗi (đáp án dài hơn hẳn, dài nhất ở quá nhiều câu, ba lựa chọn sai cùng mở đầu, kiểu
      Đ/S, dấu thanh cũ, xưng “em”, nhắc phương án A, lời giải câu này nói đáp án câu kia, chép câu của kho khác) thì báo đúng lỗi đó.
    - tests/doc-ta.js (Phiên RS6-2): câu phát âm, trọng âm, dạng của từ, điểm ngữ pháp, chữ trích đoạn đọc viết đúng thì qua, viết sai thì báo.
+   - tests/doc-tu.js (Phiên RS6-2): từ láy, từ ghép, cụm từ, trạng ngữ, chữ trích, thứ tự sự việc, thang chấm viết đúng thì qua, viết sai thì báo.
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
    tests/chay-mon.js chạy cả script này (Phiên 9ah). */
 "use strict";
@@ -178,6 +179,19 @@ try {
     ["hỏi lại điểm so", () => TA.soatDiem(khoTA([un("a ___", ["so"]), un("b ___", ["so"])]), { de1: { 1: "so", 2: "so" }, de2: {} })], ["đáp án khác kết quả tính lại", () => TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stoped")]))],
     ["không có trong đoạn đọc", () => TA.soatTrichDoc(khoTA([{ p: "a", x: "The text says: We swim in the lake." }]))]
   ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-ta.js phải báo “${cum}”`));
+  // phần Ngữ văn (tests/doc-tu.js, Phiên RS6-2): từ láy, từ ghép, cụm từ, trạng ngữ, chữ trích, thứ tự sự việc, thang chấm
+  const TU = require("./doc-tu.js"), LOAI = { danh: ["thuyền"], "động": ["gặt"], "tính": ["cao"] }, muc = (topic, q, o, a) => Object.assign({ topic, type: a ? "tf4" : "mc", q, o, x: "" }, a ? { a } : {});
+  assert.deepEqual(["rì rầm", "lao xao", "học hỏi", "bà nội", "kéo"].map((t) => TU.kieuTu(t, ["học hỏi"])), ["láy", "láy", "ghép", "ghép", "đơn"], "doc-tu.js: kiểu từ");
+  assert.equal(TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Từ nào dưới đây là từ láy?", ["rì rầm", "bà nội", "xóm làng", "kéo"]), muc("Từ đơn và từ phức", "Mỗi nhận xét sau về các từ trong câu «Gió lao xao.» đúng hay sai?", ["“lao xao” là từ láy.", "“gió” là từ phức."], [true, false])]), { ghep: [] }), 3);
+  assert.equal(TU.soatCum(khoTA([muc("Cụm danh từ, cụm động từ, cụm tính từ", "Cụm từ nào dưới đây là cụm động từ?", ["đang gặt lúa", "những thuyền nan", "rất cao"])]), LOAI), 1);
+  assert.equal(TU.soatTrangNgu(khoTA([muc("Trạng ngữ", "Trạng ngữ trong câu «Các bạn, sau giờ học, ở lại quét lớp.» đứng ở vị trí nào?", ["Giữa câu", "Đầu câu", "Cuối câu"])]), ["sau giờ học"]), 1);
+  const viet = (rubric, x) => Object.assign({ type: "essay", topic: "Viết", q: "Viết đoạn văn (khoảng 5–10 chữ)", x }, { rubric: rubric.map((d) => ({ c: "ý", p: d })) });
+  assert.equal(TU.soatViet(khoTA([viet([3, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4), 1);
+  [["đúng một lựa chọn hợp", () => TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Từ nào dưới đây là từ láy?", ["bà nội", "rì rầm", "xóm làng"])]), { ghep: [] })], ["tính lại được Sai", () => TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Các từ trong câu «Học hỏi.»", ["“học hỏi” là từ láy."], [true])]), { ghep: ["học hỏi"] })],
+    ["đúng một lựa chọn hợp", () => TU.soatCum(khoTA([muc("Cụm danh từ, cụm động từ, cụm tính từ", "Cụm từ nào dưới đây là cụm tính từ?", ["đang gặt lúa", "rất cao"])]), LOAI)], ["không có trong đoạn đọc", () => TU.soatTrich(khoTA([{ p: "a", type: "mc", x: "Văn bản kể: “We swim in the lake.”" }].map((q) => q)))],
+    ["thứ tự các ô khác thứ tự", () => TU.soatThuTu(khoTA([{ p: "a", type: "order", o: ["biển", "bơi"] }]), [["biển", "sea"], ["bơi", "swim"]])], ["thang chấm cộng được 3", () => TU.soatViet(khoTA([viet([2, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4)],
+    ["bài tham khảo 2 chữ", () => TU.soatViet(khoTA([viet([4], "Đoạn văn tham khảo: Hôm nay.")]), 4)]
+  ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-tu.js phải báo “${cum}”`));
 
   // cài lỗi
   const d = JSON.parse(JSON.stringify(require(goc))), qs = d.questions;
