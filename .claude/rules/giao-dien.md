@@ -63,7 +63,8 @@ Tách từ CLAUDE.md (Phiên D2). `esc()`, `nbNum()`, `Quiz.svg`, giữ dữ li�
 - Ô tìm đề (`findBox`, `findKey`, `findHit`): không phân biệt dấu, mọi từ gõ vào phải là đầu một từ của tên, số một chữ số không khớp năm (“toan de 2” không ra “Theo đề Hà Nội 2026”; K6); `data-k` ghi tên trong danh mục, tên hiển thị và môn (`bankKeys`).
 - Sửa kì thi (`renderEventForm`): bài ôn và đề gộp `section#ePick` (`#eFind`, `#ePickScope`: không dùng id `eScope`, đó là ô Phạm vi kiến thức); nhóm môn theo `subjOrder`, `bySubj`, đề theo `bankOrder`. Mọi ô đánh dấu (`input[name=em]`, `input[name=eb]`) luôn nằm trong form, chỉ ẩn bằng `hidden`, nên Lưu giữ đủ lựa chọn cũ.
 - Danh sách đề (`banksHTML`): đề tự soạn `#myBanks` trước, đề có sẵn `#seedBanks` theo tab khối. Nhập đề (`renderBankForm`): `Quiz.parse` trả thêm `issues` (`errors` dạng chữ giữ nguyên), xem trước `#bPrev` (`bankPreview`), hỏi lại khi lưu có lỗi (`#bAsk`), gắn vào kì thi (`#bEvent`).
-- Chi tiết: `docs/TINH-NANG.md`, mục 9.12; kiểm thử: `tests/README.md`, mục 4.28.
+- Đề dán từ Word (K7): `Quiz.parse` đọc qua bước `fromWord`, không đoán đáp án; câu chưa có đáp án vào `asks`, chạm chọn thì app chèn dòng “Đáp án: …” vào ô chữ (`Quiz.putAnswer`) rồi đọc lại, dòng không phải câu hỏi vào `skipped`. Sửa cách đọc thì thêm mẫu vào `tests/nhap-word.js` trước (chạy khoảng 12 giây, in NHAP OK).
+- Chi tiết: `docs/TINH-NANG.md`, mục 9.12; kiểm thử: `tests/README.md`, mục 4.28, 4.72.
 
 ### Gửi báo cáo tuần
 - Khối “Tin nhắn sẽ gửi” `#rpMsg` (không in) dưới đầu báo cáo: `#rpMsgText`, nút chính `#rpSend` “Gửi báo cáo”, `#rpCopy` “Chép tin nhắn”; “In” là `#rpPrint`. Tin nhắn `reportMsg` (tối đa khoảng 600 chữ cái, `MSG_MAX`) theo tuần đang chọn (dòng kì thi, đề thi thử, gợi ý vẫn theo hôm nay; đề theo đề của Sở theo tuần: `deptDone`), không có tên đăng nhập, tên gia đình, đường dẫn; tên chủ đề (có thể có dấu phẩy) ngăn bằng “; ”.

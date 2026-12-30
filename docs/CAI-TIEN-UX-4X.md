@@ -1373,6 +1373,15 @@ Mẫu thử (chữ tự soạn; phiên viết đủ trong script kiểm thử):
 
 Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (sự kiện dán có HTML), hình, bảng, công thức Equation. Có gia đình hay thầy cô cần thì PO xét tiếp.
 
+**Khác đề xuất, chỗ bản chốt chưa nói** (PR #SO_PR; ảnh 360px sáng, tối: [hinh-k7/](hinh-k7/)):
+- Bảng đáp án chỉ ghép khi chắc. Đề không đánh số mà bảng nhiều hay ít hơn số câu đọc được, dòng đáp án thiếu ô, số phần của đề và của bảng khác nhau thì app hỏi lại từng câu, không ghép theo thứ tự: ghép lệch một câu là chấm sai cả đề mà bố mẹ khó thấy. Thử với 4 000 đề có nhiễu ở mỗi lần chạy `tests/nhap-word.js`.
+- App xáo lựa chọn khi làm bài, nên chữ cái của đề gốc sẽ chỉ nhầm chỗ. “Cả A, B, C đều đúng”, “Cả ba ý trên” đổi thành “Tất cả các đáp án còn lại đều đúng”, “Cả ba ý còn lại”; “Cả A và C” chép nội dung hai lựa chọn; bỏ “Chọn C” khỏi lời giải; lời giải nhắc “A sai vì …” thì thêm dòng thứ tự trong đề gốc.
+- Ở phần “Trắc nghiệm”, câu ghi điểm hay “Bài 3” mà không có đáp án thì app hỏi đáp án; bản chốt cho là tự luận ở mọi phần. Câu hỏi mở (“Kể tên …”, “Vì sao …”) có đáp án bằng lời là tự luận, đáp án thành gợi ý: app không so chữ được.
+- Câu có nhiều chỗ trống mà chỉ có đáp án chung là tự luận, đáp án là gợi ý, vì câu điền của app chỉ có một chỗ trống. Đáp án là số âm luôn là câu trả lời bằng số, như quy tắc của đề có sẵn.
+- Đọc thêm ngoài bảng mẫu: câu không đánh số, câu con a), b) có lựa chọn riêng, đáp án bằng chữ ở mục đáp án (“6. is singing”), hướng dẫn chấm thành gợi ý, mã câu của trang ôn thi, True/False, chữ dán lạ của Word và máy Mac.
+- Đúng/sai có hai, ba hay năm ý chưa nhận được: app chỉ có dạng bốn ý. Thẻ của câu ghi rõ lí do.
+- “Các dạng khác” là danh sách thay cho khối chữ có mũi tên, vì khối đó vỡ dòng ở 360px.
+
 #### Phiên UI3c · Viền focus vẽ vào trong ở dòng của danh sách, nhóm (X105; PD tìm ra khi kiểm thử thiết kế UI3b, 23/12/2026; chủ app chọn cùng ngày, cả hai bài ôn l4, l6)
 
 **X105. Viền focus bị khung cắt (Nhẹ; Linh, An dùng bàn phím trên máy tính; Mẹ Hạnh, quản trị).** Phiên UI3b ghi ở mục 5; PD đo lại trên `main` `7062523`. Khung `.list`, `.grp` có `overflow: hidden` (để bo góc), còn viền focus (3px, cách 2px) nằm ngoài phần tử. Đi bằng phím Tab:
