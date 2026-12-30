@@ -340,7 +340,7 @@ const CHECKS = [
 /* Câu đã sửa ở Phiên RS6-3 còn lại: [đoạn chữ của đề, đáp án]. Đáp án là chữ của lựa chọn đúng, của câu điền; kiểu Đ/S của câu bốn ý; mảng: đoạn chữ
    của từng ô theo đúng thứ tự (sắp xếp), của từng ô cột phải (nối cột). */
 const DAP_AN = [
-  ["như đơn vị chứa hai loài ngựa và lừa", "giống"], ["tìm thấy một loài ếch lạ trong rừng", "gần gũi với những loài nào"], ["Oryza sativa", "Oryza là tên chi, sativa là tên loài"],
+  ["đơn vị phân loại cùng bậc với chi", "giống"], ["tìm thấy một loài ếch lạ trong rừng", "gần gũi với những loài nào"], ["Oryza sativa", "Oryza là tên chi, sativa là tên loài"],
   ["Hồ sơ phân loại của cây cà phê chè", ["Giới", "Ngành", "Lớp", "Bộ", "Họ", "Chi", "Loài"]], ["bên trong chưa có nhân hoàn chỉnh", "Giới Khởi sinh"], ["Nấm men và nấm rơm cùng thuộc giới Nấm", "Nấm men đơn bào, nấm rơm đa bào"],
   ["bỏ câu hỏi “Cây cao hơn 1 mét?”", "thay đổi khi cây lớn lên"], ["Rễ lạc có nhiều nốt nhỏ chứa vi khuẩn", "SĐĐS"], ["Nồi canh ăn thừa để hở", ["vừa sôi", "nguội dần", "sinh sản rất nhanh", "phải đổ bỏ"]],
   ["nối nhau thành chuỗi như chuỗi hạt", "Liên cầu khuẩn"], ["thuốc kháng sinh X", "nay chịu được thuốc X"], ["bị đầy bụng, khó tiêu dù bệnh đã khỏi", "diệt cả những vi khuẩn có lợi"], ["Lan và Hoa pha sữa chua", "Ở chỗ lạnh, vi khuẩn lactic hoạt động rất chậm"],
@@ -353,9 +353,9 @@ const DAP_AN = [
   ["mái hiên lợp tôn", "thoát hơi nước"], ["ngựa vằn ăn cỏ, sư tử ăn ngựa vằn", "cũng cần thực vật để sống"], ["gọi đó là “quả thông”", "không có quả bọc"], ["về động vật có xương sống đúng hay sai", "SĐSĐ"],
   ["nhiều hạt trắng đục nhỏ như hạt gạo", "ấu trùng sán dây"], ["giống một chiếc ô", "Ruột khoang"], ["Ăn cá đuối kho", "sụn"], ["thả vịt chạy trên ruộng", "ăn bớt ốc bươu vàng"], ["thân mỏng như chiếc lá nhỏ", "Giun dẹp"],
   ["chỉ có ở các loài chim", "lông vũ"], ["Con đỉa có cơ thể mềm", "Giun đốt"], ["Một cây sung non", "Chim, dơi ăn quả"], ["khu vườn nào có đa dạng sinh học cao hơn", "Số loài sinh vật"], ["rùa tai đỏ, một loài rùa từ nước ngoài", "giành thức ăn, chỗ ở"],
-  ["Vườn quốc gia Cúc Phương", "Giữ gìn các loài sinh vật"], ["Làng A chỉ gieo một giống lúa", "có thể có giống chống được bệnh"], ["Voi ma mút", "tuyệt chủng"], ["bị chặt hết để trồng toàn bạch đàn", "SĐSĐ"],
+  ["Vườn quốc gia Cúc Phương", "Giữ gìn các loài sinh vật"], ["Làng Đông chỉ gieo một giống lúa", "có thể có giống chống được bệnh"], ["Voi ma mút", "tuyệt chủng"], ["bị chặt hết để trồng toàn bạch đàn", "SĐSĐ"],
   ["Nhãn này còn thiếu những thông tin nào", "Nơi lấy mẫu và ngày lấy mẫu"], ["sâu róm có lông gây ngứa", "Dùng panh gắp"], ["bướm đã bay mất", "Khoá miệng vợt"], ["muốn làm tập san để người xem", "nhóm phân loại hoặc môi trường sống"],
-  ["Các số 3 và 9 cho biết điều gì", "Số lượng cá thể và kích thước"], ["Bộ trang phục nào phù hợp nhất", "giày kín và mũ"], ["nhiều đốm nâu nhỏ chứa bào tử", "Dương xỉ"], ["Con chấy được ghi vào mục nào", "Trên cơ thể một loài khác"]
+  ["Các số 3 và 9 cho biết điều gì", "Số lượng cá thể và kích thước"], ["Bộ trang phục nào phù hợp nhất", "giày kín và mũ"], ["nhiều đốm nâu nhỏ chứa bào tử", "Dương xỉ"], ["nên ghi gì cho con chấy", "Trên cơ thể một loài khác"]
 ];
 
 const pool = bank(POOL);

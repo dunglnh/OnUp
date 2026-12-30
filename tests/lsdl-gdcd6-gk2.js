@@ -178,8 +178,8 @@ const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
   { id: L.de1, has: "Khoảng năm 208 TCN, Thục Phán lập ra nhà nước Âu Lạc. Tính đến năm 2026", right: (q) => { assert.equal(q.unit, "năm"); return 208 + 2026; }, more: (q) => assert.ok(q.x.includes("208 + 2026 = 2 234")) }, // từ năm TCN đến năm CN: cộng hai số năm
   { id: L.de1, has: "kéo dài từ năm 179 TCN đến năm 938", right: (q) => { assert.equal(q.unit, "năm"); return 179 + 938; }, more: (q) => assert.ok(q.x.includes("179 + 938 = 1 117") && q.x.includes("hơn một nghìn năm")) },
-  { id: L.de1, has: "Vương quốc Sri Vi-giay-a, hình thành vào khoảng thế kỉ VII, nằm ở đâu", right: () => "Trên " + VUONG_QUOC["Sri Vi-giay-a"][0] },
-  { id: L.de1, has: "các trạm khí tượng đặt nhiệt kế trong lều sơn trắng, cao hơn mặt đất ___ m", right: () => "1,5" }, // số liệu của sách, không phải phép tính
+  { id: L.de1, has: "Vương quốc Sri Vi-giay-a, hình thành vào khoảng thế kỉ VII, nằm trên đảo nào", right: () => VUONG_QUOC["Sri Vi-giay-a"][0].replace("đảo", "Đảo") },
+  { id: L.de1, has: "đặt nhiệt kế trong một chiếc lều gỗ sơn màu ___", right: () => "trắng" }, // theo sách (tr. 146), không phải phép tính
   { id: L.de1, has: "Một trạm khí tượng đo nhiệt độ không khí trong ngày", right: (q) => {
     const m = [...q.q.matchAll(/lúc (\d+) giờ là (\d+) °C/g)];
     assert.deepEqual(m.map((x) => +x[1]), [1, 7, 13, 19], "đo lúc 1, 7, 13, 19 giờ như các trạm khí tượng ở Việt Nam");
@@ -222,9 +222,9 @@ const CHECKS = [
     const [ra, mat] = SO_LIEU.auLac, m = q.q.match(/năm (\d+) TCN và mất vào năm (\d+) TCN/);
     assert.deepEqual([+m[1], +m[2]], [ra, mat], "hai mốc đúng sách"); assert.equal(q.unit, "năm");
     assert.ok(q.x.includes(`${ra} − ${mat} = ${ra - mat}`)); return ra - mat; } }, // hai năm cùng trước Công nguyên: lấy năm lớn trừ năm nhỏ
-  { id: L.pool, has: "Ngoài Việt Nam, các quốc gia sơ kì từng xuất hiện trên đất của những nước nào ngày nay", right: () => NUOC_SO_KI.join(" và "),
+  { id: L.pool, has: "Ngoài Việt Nam, các quốc gia sơ kì của Đông Nam Á từng xuất hiện trên đất của những nước nào dưới đây", right: () => NUOC_SO_KI.join(" và "),
     more: (q) => q.o.slice(1).forEach((o) => assert.ok(o.split(" và ").some((x) => !NUOC_SO_KI.includes(x)), "lựa chọn sai có nước không có quốc gia sơ kì: " + o)) },
-  { id: L.pool, has: "Vương quốc Chân Lạp (thế kỉ VII – X) hình thành ở đâu", right: () => "Ở " + VUONG_QUOC["Chân Lạp"][0] },
+  { id: L.pool, has: "Buổi đầu, nước Chân Lạp do người Khơ-me dựng lên nằm ở đâu", right: () => "Ở " + VUONG_QUOC["Chân Lạp"][0] },
   { id: L.pool, has: "Vương quốc Đva-ra-va-ti ở Đông Nam Á (thế kỉ VII – X) là vương quốc của tộc người nào", right: () => "Người " + VUONG_QUOC["Đva-ra-va-ti"][1] },
   { id: L.pool, has: "Vương quốc Ka-lin-ga của người In-đô-nê-xi-a hình thành trên đảo nào", right: () => VUONG_QUOC["Ka-lin-ga"][0].replace("đảo", "Đảo") },
   { id: L.pool, has: "tính trong 5 năm thì trung bình mỗi năm mưa", right: (q) => {
@@ -232,7 +232,7 @@ const CHECKS = [
     assert.equal(r.length, 5); assert.equal(q.unit, "mm"); assert.equal((s + nam5) / 5, tb, "trung bình của 5 năm đúng số trong đề");
     assert.ok(nam5 !== tb && bon.every((v) => v !== nam5) && nam5 > Math.min(...bon) && nam5 < Math.max(...bon), "lượng mưa năm thứ năm khác các số trong đề, vẫn hợp lí");
     assert.ok(q.x.includes(`${nghin(tb)} × 5 = ${nghin(tb * 5)}`) && q.x.includes(`${bon.map(nghin).join(" + ")} = ${nghin(s)}`) && q.x.includes(`${nghin(tb * 5)} − ${nghin(s)} = ${nghin(nam5)}`)); return nam5; } },
-  { id: L.pool, has: "Bác Tư gặt lúa xong, hôm sau mới phơi thóc", right: (q) => {
+  { id: L.pool, has: "Bác Tư định gặt lúa trong một ngày", right: (q) => {
     const [, m, a1, a2, b1, b2] = /(thứ \S+) có mây, không mưa; từ (thứ \S+) đến (thứ \S+) nắng; từ (thứ \S+) đến (Chủ nhật) mưa dông/.exec(q.q), iT = (t) => { const i = THU.indexOf(t); assert.ok(i >= 0, "tên ngày: " + t); return i; };
     const troi = THU.map((t, i) => (i === iT(m) ? "mây" : i >= iT(a1) && i <= iT(a2) ? "nắng" : i >= iT(b1) && i <= iT(b2) ? "mưa" : "?"));
     assert.ok(!troi.includes("?"), "dự báo đủ bảy ngày");
@@ -393,6 +393,8 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
       "nn#13 → nn#15: chữ hán", "nn#49 → de1#22: phụ lưu", "de1#22 → nn#49: lưu vực", // là lựa chọn sai của câu kia
       "nn#9 → de1#3: đảo xu ma", "nn#9 → de1#3: xu ma tơ", "nn#9 → de1#3: ma tơ ra", // đảo Xu-ma-tơ-ra là lựa chọn sai của câu về Ka-lin-ga
       "nn#51 → nn#49: lưu vực", "nn#5 → de1#1: phù nam", // chỉ nhắc tên
+      "de1#3 → nn#9: đảo gia va", // đảo Gia-va là lựa chọn sai của câu về Sri Vi-giay-a
+      "de2#14 → de1#13: trắng", // làn sương “mờ trắng”, không nói màu sơn của lều khí tượng
       "de1#14 → nn#27: gần xích đạo" // nơi nóng quanh năm, không nói mưa nhiều hay ít
     ]
   });

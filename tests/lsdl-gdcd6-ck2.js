@@ -191,8 +191,8 @@ const CHECKS = [
   { id: L.de1, has: "Hai cuộc khởi nghĩa cách nhau bao nhiêu năm?", right: (q) => hieu(q, "năm") },
   { id: L.de1, has: "người Việt giành lại quyền tự chủ từ tay chính quyền đô hộ", right: (q) => hieu(q, "năm") },
   { id: L.de1, has: "Số liệu khí hậu của bốn địa điểm", right: (q) => {
-    const d = [...q.q.matchAll(/([A-D]): (?:nhiệt độ trung bình năm )?(\d+) °C, (?:lượng mưa năm )?([\d ]+) mm(?:, ([^;.]+))?/g)].map((m) => ({ ten: m[1], t: +m[2], r: val(m[3]), mua: m[4] || "" }));
-    assert.deepEqual(d.map((x) => x.ten), ["A", "B", "C", "D"], "đọc được số liệu của bốn địa điểm");
+    const d = [...q.q.matchAll(/([M-Q]): (?:nhiệt độ trung bình năm )?(\d+) °C, (?:lượng mưa năm )?([\d ]+) mm(?:, ([^;.]+))?/g)].map((m) => ({ ten: m[1], t: +m[2], r: val(m[3]), mua: m[4] || "" }));
+    assert.deepEqual(d.map((x) => x.ten), ["M", "N", "P", "Q"], "đọc được số liệu của bốn địa điểm");
     const hop = d.filter((x) => x.t > 21 && x.r > 1700 && x.mua === "mưa nhiều quanh năm"); // rừng nhiệt đới: trên 21 °C, trên 1 700 mm; rừng mưa: mưa nhiều quanh năm
     assert.equal(hop.length, 1, "đúng một địa điểm hợp với rừng mưa nhiệt đới");
     assert.ok(d.filter((x) => x !== hop[0]).every((x) => x.t <= 21 || x.r <= 1700 || x.mua !== "mưa nhiều quanh năm"));
@@ -214,8 +214,8 @@ const CHECKS = [
     assert.ok(q.x.includes(tang.join(", ")) && q.x.includes(`${c[i + 1].v} − ${c[i].v} = ${lon} triệu người`), "lời giải ghi đúng số tăng");
     return `Số dân tăng liên tục; ${gd(i)} tăng nhiều nhất`; } },
   { id: L.de1, has: "Thành phố nào là siêu đô thị?", right: (q) => {
-    const tp = [...q.q.matchAll(/([A-D]) (\d+(?:,\d+)?) (triệu|nghìn) người/g)].map((m) => ({ ten: m[1], dan: val(m[2]) * (m[3] === "triệu" ? 1e6 : 1e3) }));
-    assert.deepEqual(tp.map((t) => t.ten), ["A", "B", "C", "D"], "đọc được số dân của bốn thành phố");
+    const tp = [...q.q.matchAll(/([M-Q]) (\d+(?:,\d+)?) (triệu|nghìn) người/g)].map((m) => ({ ten: m[1], dan: val(m[2]) * (m[3] === "triệu" ? 1e6 : 1e3) }));
+    assert.deepEqual(tp.map((t) => t.ten), ["M", "N", "P", "Q"], "đọc được số dân của bốn thành phố");
     const sieu = tp.filter((t) => t.dan >= 1e7); assert.equal(sieu.length, 1, "đúng một siêu đô thị (từ 10 triệu người)");
     assert.ok(q.x.includes("từ 10 triệu dân trở lên"), "lời giải nêu ngưỡng 10 triệu");
     return "Thành phố " + sieu[0].ten; } },
@@ -238,9 +238,9 @@ const CHECKS = [
     const v = docMatDo(q.svg), it = v[0], nhieu = v[v.length - 1];
     const xs = q.x.toLowerCase(); // “Đồng bằng ven biển có mật độ trên 200 người/km², đồi và cao nguyên từ 10 đến 200 người/km², …”
     v.forEach((x) => { const t = x.ten.toLowerCase().replace(", ", " và "), l = x.lop.toLowerCase(); assert.ok(xs.includes(`${t} có mật độ ${l}`) || xs.includes(`${t} ${l}`), "lời giải ghi đúng bậc mật độ của " + x.ten); });
-    const cau = (a, b) => `${a.ten} đông dân nhất, ${b.ten.toLowerCase()} thưa dân nhất`;
-    assert.ok(q.o.slice(1).includes(cau(it, nhieu)), "lựa chọn sai: đảo ngược hai vùng");
-    return cau(nhieu, it); } },
+    // lựa chọn “Vùng <tên>: <bậc mật độ>”: đúng một lựa chọn khớp màu của vùng với chú giải
+    const dung = q.o.filter((o) => { const m = /^Vùng (.+): (.+)$/.exec(o), x = m && v.find((y) => y.ten.toLowerCase() === m[1]); assert.ok(x && v.some((y) => y.lop.toLowerCase() === m[2]), "lựa chọn nêu một vùng, một bậc mật độ của lược đồ: " + o); return x.lop.toLowerCase() === m[2]; });
+    assert.equal(dung.length, 1, "đúng một nhận xét khớp lược đồ"); return dung[0]; } },
   { id: L.de2, has: "Mật độ dân số của vùng M gấp bao nhiêu lần", right: (q) => {
     const v = [...q.q.matchAll(/Vùng ([MN]) có diện tích ([\d ]+) km², số dân ([\d ]+) người/g)].map((m) => ({ s: val(m[2]), d: val(m[3]) }));
     assert.equal(v.length, 2); const [m, n] = v.map((x) => x.d / x.s); assert.ok(Number.isInteger(m) && Number.isInteger(n) && Number.isInteger(m / n));
@@ -408,7 +408,7 @@ const k13 = ck1.questions.find((q) => q.src === "gdcd6-ck1-de1" && q.q === c13.q
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
 // đã xem (Phiên N22): …; Phiên BS6-lsdl-b: “Mã Viện” chỉ là lựa chọn sai của lsdl-de2#6 (chủ tướng quân Nam Hán năm 938), lời giải câu đó
 // nói Tô Định, Mã Viện, Dương Tư Húc đều là tướng phương Bắc thời trước, không nói ai sang đàn áp Hai Bà Trưng: không lộ.
-const DA_XEM = ["lsdl-de2#6 → lsdl-nn#1: Mã Viện"];
+const DA_XEM = ["lsdl-de2#6 → lsdl-nn#1: Mã Viện", "lsdl-de1#9 → lsdl-de2#11: Chân Lạp"]; // cả hai: chữ ở lựa chọn sai của câu kia
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 33 (năm)”, “là 400 người/km²”, cả hai vế một cặp nối, lựa chọn đúng

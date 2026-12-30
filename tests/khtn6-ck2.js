@@ -56,7 +56,7 @@ const docMuiTen = (svg) => {
   const than = tags(svg, "line").filter((l) => l.stroke === "bad" && l["stroke-width"] === "3").map(ends);
   const vach = tags(svg, "line").filter((l) => l.stroke === "bad" && l["stroke-width"] === "1.5").map(ends).map(([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
   assert.ok(goc.length === dau.length && goc.length === than.length, "mỗi mũi tên có đúng một gốc, một thân, một đầu");
-  const chu = texts(svg).filter((t) => /^[a-z]$/.test(t.t)).map((t) => ({ t: t.t, p: [+t.x, +t.y - 5] }));
+  const chu = texts(svg).filter((t) => /^[1-9]$/.test(t.t)).map((t) => ({ t: t.t, p: [+t.x, +t.y - 5] }));
   let dungVach = 0;
   const ra = dau.map(([ngon, b1, b2]) => {
     const giua = [(b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2], t = than.find(([a, b]) => same(a, giua) || same(b, giua));
@@ -191,8 +191,8 @@ const CHECKS = [
     assert.deepEqual(q.o.map((o) => o.slice(-1)).sort(), r.ra.map((m) => m.nhan).sort(), "mỗi lựa chọn là một mũi tên trong hình");
     const dung = r.ra.filter((m) => m.huong === "trái" && m.luc === F);
     assert.equal(dung.length, 1, "đúng một mũi tên biểu diễn đúng lực");
-    r.ra.filter((m) => m !== dung[0]).forEach((m) => assert.ok(q.x.includes("mũi tên " + m.nhan) || q.x.includes("Mũi tên " + m.nhan), "lời giải nói vì sao mũi tên " + m.nhan + " sai"));
-    return "Mũi tên " + dung[0].nhan;
+    r.ra.filter((m) => m !== dung[0]).forEach((m) => assert.ok(q.x.includes("mũi tên số " + m.nhan) || q.x.includes("Mũi tên số " + m.nhan), "lời giải nói vì sao mũi tên " + m.nhan + " sai"));
+    return "Mũi tên số " + dung[0].nhan;
   } },
   { id: DE2, has: "Bạn Hà xách một xô nước", right: (q) => {
     // câu Hiểu: không tính độ dài mũi tên (phép tính đó thuộc ô Vận dụng)
@@ -306,7 +306,7 @@ const CHECKS = [
 const DAP_AN = [
   ["chạy mãi mà không cần nhiên liệu", "năng lượng không thể tự sinh ra"], ["có chỗ vỏ chuyển sang màu xanh", "Không ăn"], ["có một chiếc lò xo nhỏ ở bên trong", "bút bi bấm"], ["Rêu và dương xỉ giống nhau", "sinh sản bằng bào tử"],
   ["Lực đàn hồi của lò xo kéo tay Hoa", "Sang bên trái"], ["đẩy quyển vở trượt trên bàn", "lồi lõm rất nhỏ"], ["Một mỏ than đã khai thác hết", "hàng triệu năm"], ["cần nước sôi để pha trà", "vừa đủ dùng rồi đun sôi một lần"],
-  ["ưu điểm của bình này", "Không tốn tiền điện"], ["Hôm nay có nhật thực", "có thể làm hỏng mắt"], ["Lớp 6A đi thăm một đài thiên văn", "qua một ống kính rất lớn"], ["treo vào cân một bao gạo 15 kg", "không co lại như cũ"],
+  ["ưu điểm của bình này", "Không tốn tiền điện"], ["Hôm nay có nhật thực", "có thể làm hỏng mắt"], ["Lớp 6A đi thăm một đài thiên văn", "những vì sao ở xa"], ["treo vào cân một bao gạo 15 kg", "không co lại như cũ"],
   ["đưa khách đi ngắm rừng", "Phục vụ du lịch"], ["hàng cây phi lao", "Chắn bớt gió, giữ cát"], ["thùng nuôi ong trong vườn nhãn", "thụ phấn"], ["Một vùng đầm lầy bị khô cạn", "ếch bỏ đi nơi khác"], ["đi từ vật này sang vật kia bằng cách truyền nhiệt", "túi chườm nóng"], ["Khi đốt một đống lửa trại", "Năng lượng nhiệt và năng lượng ánh sáng"]
 ];
 
