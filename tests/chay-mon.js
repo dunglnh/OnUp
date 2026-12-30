@@ -1,7 +1,7 @@
 /* Chạy các script kiểm tra đề (tests/README.md, mục 3) song song, in bảng kết quả.
    node tests/chay-mon.js [--song-song N] [--het-gio <giây>] [--luu <thư mục>] [<phần tên script> …]
-     Không ghi tên: mọi script kiểm tra của môn (tên <môn><khối>-<kì>.js), tests/toan-phien8.js, tests/kiem-tra-de.js và tests/thu-cong-cu.js
-     (tự thử các công cụ làm đề, để công cụ hỏng là thấy ngay; Phiên 9ah). Ghi tên: chỉ các script có tên chứa một trong các chữ đó (vd: lichsu,
+     Không ghi tên: mọi script kiểm tra của môn (tên <môn><khối>-<kì>.js), tests/toan-phien8.js, tests/kiem-tra-de.js, tests/thu-cong-cu.js
+     (tự thử các công cụ làm đề, để công cụ hỏng là thấy ngay; Phiên 9ah) và tests/nhap-word.js (đề dán từ Word; Phiên K7). Ghi tên: chỉ các script có tên chứa một trong các chữ đó (vd: lichsu,
      12-tn, khtn9). --song-song: số script chạy cùng lúc (mặc định số nhân CPU trừ 1); --het-gio: dừng script chạy quá số giây đó (mặc định
      900); --luu: ghi toàn bộ chữ in ra của từng script vào <thư mục>/<tên>.log (để so hai lần chạy).
    Script chạy lâu chạy trước (thời gian lần trước lưu ở thư mục tạm của máy, onup-de-dem/thoi-gian.json), nên chạy hết chỉ lâu hơn script lâu
@@ -23,7 +23,7 @@ for (let i = 0; i < args.length; i++) {
   else loc.push(args[i]);
 }
 const THU = __dirname;
-const ds = fs.readdirSync(THU).filter((f) => /^[a-z0-9-]+\d+-(gk1|ck1|gk2|ck2|tn|vao10)\.js$/.test(f) || ["toan-phien8.js", "kiem-tra-de.js", "thu-cong-cu.js"].includes(f))
+const ds = fs.readdirSync(THU).filter((f) => /^[a-z0-9-]+\d+-(gk1|ck1|gk2|ck2|tn|vao10)\.js$/.test(f) || ["toan-phien8.js", "kiem-tra-de.js", "thu-cong-cu.js", "nhap-word.js"].includes(f))
   .filter((f) => !loc.length || loc.some((x) => f.includes(x))).sort();
 if (!ds.length) { console.log("Không có script nào khớp " + loc.join(", ")); process.exit(0); }
 const FTG = path.join(D.DEM, "thoi-gian.json");

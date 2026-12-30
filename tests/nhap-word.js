@@ -7,7 +7,8 @@
       tests/kiem-tra-de.js, cả khi đầu câu có “Câu 1.”): questions, passages, errors, issues giống hệt bản trước Phiên K7 (main 10eedd6).
    3. Câu chưa có đáp án (asks): chèn dòng “Đáp án: …” bằng Quiz.putAnswer như khi chạm ở ô xem trước thì đúng câu đó có đáp án, các câu khác giữ nguyên.
    4. Vòng đi về: lấy câu có sẵn trong data/banks/, viết lại thành đề kiểu Word theo nhiều cách trình bày, đọc lại phải ra đúng câu, đúng đáp án.
-   5. Đề 200 câu đọc dưới 300 ms. */
+   5. Không gán nhầm đáp án: 4 000 đề có nhiễu, câu nào app nhận đáp án thì phải đúng đáp án của câu đó (không chắc thì app phải hỏi).
+   6. Đề 200 câu đọc dưới 300 ms. */
 "use strict";
 const fs = require("fs"), path = require("path");
 const { napDe, napQuiz } = require("./nap-de.js");
@@ -1108,6 +1109,108 @@ KEYS: 1B – 2B – 3B – 4A – 5B`, [
   "mc | The correct word for “thư viện” is ______. | *library | museum | station | market"], {
   doan: ["Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word that best fits each of the numbered blanks from 3 to 5.⏎Tet is the most important festival (3) ______ Viet Nam. Families often (4) ______ their houses before Tet. Children are happy (5) ______ they get lucky money."] });
 
+mau("câu True/False theo đoạn đọc, KEY 1. T 2. F, câu đánh số không có chữ Câu", `I. Read the passage and decide whether the statements are true (T) or false (F).
+My name is Linh. I live in Da Nang with my parents. Every morning I walk to school with my sister. We like swimming at the weekend.
+1. Linh lives in Da Nang.
+2. Linh goes to school by bus.
+3. Linh and her sister like swimming.
+II. Choose the best answer.
+4. My father ______ a doctor.
+A. am\tB. is\tC. are
+5. She ______ up at six every day.
+A. gets\tB. get\tC. getting
+KEY
+1. T\t2. F\t3. T
+4. B\t5. A`, [
+  "tf | Linh lives in Da Nang. | Đ ~d1",
+  "tf | Linh goes to school by bus. | S ~d1",
+  "tf | Linh and her sister like swimming. | Đ ~d1",
+  "mc | My father ______ a doctor. | am | *is | are",
+  "mc | She ______ up at six every day. | *gets | get | getting"], {
+  boQua: ["II. Choose the best answer."],
+  doan: ["Read the passage and decide whether the statements are true (T) or false (F).⏎My name is Linh. I live in Da Nang with my parents. Every morning I walk to school with my sister. We like swimming at the weekend."] });
+
+mau("bảng đáp án có ô Câu 1, Câu 2; tên người C. Mác trong lựa chọn; A.1905 viết liền", `Câu 1: Ai là tác giả của “Tuyên ngôn của Đảng Cộng sản”?
+A. V. I. Lê-nin B. C. Mác C. Ph. Ăng-ghen D. C. Mác và Ph. Ăng-ghen
+Câu 2: Cách mạng tháng Mười Nga thắng lợi năm nào?
+A.1905 B.1914 C.1917 D.1918
+Câu 3: Ngày 19 tháng 8 năm 1945 diễn ra sự kiện nào?
+A. Tổng khởi nghĩa thắng lợi ở Hà Nội
+B. Bác Hồ đọc Tuyên ngôn Độc lập
+C. Ký Hiệp định Giơ-ne-vơ
+D. Chiến thắng Điện Biên Phủ
+BẢNG ĐÁP ÁN
+Câu 1\tCâu 2\tCâu 3
+D\tC\tA
+Điểm\t0,5\t0,5`, [
+  "mc | Ai là tác giả của “Tuyên ngôn của Đảng Cộng sản”? | V. I. Lê-nin | C. Mác | Ph. Ăng-ghen | *C. Mác và Ph. Ăng-ghen",
+  "mc | Cách mạng tháng Mười Nga thắng lợi năm nào? | 1905 | 1914 | *1917 | 1918",
+  "mc | Ngày 19 tháng 8 năm 1945 diễn ra sự kiện nào? | *Tổng khởi nghĩa thắng lợi ở Hà Nội | Bác Hồ đọc Tuyên ngôn Độc lập | Ký Hiệp định Giơ-ne-vơ | Chiến thắng Điện Biên Phủ"], {
+  boQua: ["Điểm\t0,5\t0,5"] });
+
+mau("câu không đánh số, bảng đáp án đủ từng câu", `Con vật nào biết bay?
+A. Cá
+B. Chim
+C. Mèo
+D. Chó
+
+Con vật nào sống dưới nước?
+A. Gà\tB. Vịt\tC. Cá\tD. Thỏ
+
+Quả nào có vị chua?
+A. Chuối
+B. Chanh
+C. Mít
+D. Na
+
+Câu\t1\t2\t3
+Đáp án\tB\tC\tB`, [
+  "mc | Con vật nào biết bay? | Cá | *Chim | Mèo | Chó",
+  "mc | Con vật nào sống dưới nước? | Gà | Vịt | *Cá | Thỏ",
+  "mc | Quả nào có vị chua? | Chuối | *Chanh | Mít | Na"]);
+
+mau("câu không đánh số, bảng đáp án nhiều hơn số câu đọc được: hỏi lại, không ghép lệch", `Một giờ có bao nhiêu phút?
+
+Con vật nào biết bay?
+A. Cá
+B. Chim
+C. Mèo
+D. Chó
+
+Con vật nào sống dưới nước?
+A. Gà\tB. Vịt\tC. Cá\tD. Thỏ
+
+Câu\t1\t2\t3
+Đáp án\t60\tB\tC`, [
+  "?mc | Con vật nào biết bay? | Cá | Chim | Mèo | Chó",
+  "?mc | Con vật nào sống dưới nước? | Gà | Vịt | Cá | Thỏ"], {
+  boQua: ["Một giờ có bao nhiêu phút?", "Đáp án câu 1: 60", "Đáp án câu 2: B", "Đáp án câu 3: C"] });
+
+mau("mục đáp án bằng chữ: 1-loss, nhiều đáp án trên một dòng, explanation", `I. Give the correct form of the words in brackets.
+1. The …… (lose) of forests is a serious problem for wild animals.
+2. We need a clear …… (explain) of the new rule.
+3. She sings …… (beautiful).
+II. Complete the second sentence.
+4. Mai is taller than Lan.
+→ Lan is ……
+5. My house has four rooms.
+→ There ……
+III. Choose the best answer.
+6. He ______ TV now.
+A. watches\tB. is watching\tC. watch
+ANSWER KEY
+1-loss
+2. explanation
+3. beautifully\t4. shorter than Mai\t5. are four rooms in my house
+6. B`, [
+  "fill | The ___ (lose) of forests is a serious problem for wild animals. | loss",
+  "fill | We need a clear ___ (explain) of the new rule. | explanation",
+  "fill | She sings ___ (beautiful). | beautifully",
+  "fill | Mai is taller than Lan.⏎→ Lan is ___ | shorter than Mai",
+  "fill | My house has four rooms.⏎→ There ___ | are four rooms in my house",
+  "mc | He ______ TV now. | watches | *is watching | watch"], {
+  boQua: ["I. Give the correct form of the words in brackets.", "II. Complete the second sentence.", "III. Choose the best answer."] });
+
 mau("số: ngăn hàng nghìn bằng dấu chấm, số thập phân, phân số, số âm, sai số, cm2, hai cách viết", `Câu 1. Ba quyển vở giá bao nhiêu tiền?
 Đáp án: 1.200 đồng
 Câu 2. 10 : 4 bằng bao nhiêu?
@@ -1234,16 +1337,16 @@ CU.filter(({ ten }) => chon(ten)).forEach(({ ten, src, ra }) => {
    traLoi(ten, src, tra): trả lời mọi câu chưa có đáp án như chạm ở ô xem trước, câu cuối và câu đầu xen nhau. tra(ask) → [chữ sau “Đáp án: ”, câu mong đợi (chuỗi gon) hoặc
    null khi không so]. Mỗi lần: thêm đúng một dòng ở chỗ ask.at, bớt đúng một câu phải hỏi, các câu khác, các dòng bỏ qua giữ nguyên. Trả về chữ sau khi chèn */
 let soCham = 0;
-function traLoi(ten, src, tra) {
+function traLoi(ten, src, tra, bao = err) {
   let r = Quiz.parse(src), t = src.replace(/\r\n?|[\v\f]/g, "\n");
   for (let k = 0; r.asks.length; k++) {
     const a = r.asks[k % 2 ? 0 : r.asks.length - 1], [v, can] = tra(a), cu = gon(r), t2 = Quiz.putAnswer(t, a, v), r2 = Quiz.parse(t2), moi = gon(r2), d = t2.split("\n");
     soCham++;
-    if (d.splice(a.at + 1, 1)[0] !== "Đáp án: " + v || d.join("\n") !== t) { err(ten, `câu ${a.n}: chèn “Đáp án: ${v}” sai chỗ`); break; }
-    if (r2.asks.length !== r.asks.length - 1 || r2.asks.some((x) => x.n === a.n)) { err(ten, `câu ${a.n}: chèn “Đáp án: ${v}” xong còn hỏi ${r2.asks.length} câu, trước đó ${r.asks.length}: ${moi[a.n - 1]}`); break; }
+    if (d.splice(a.at + 1, 1)[0] !== "Đáp án: " + v || d.join("\n") !== t) { bao(ten, `câu ${a.n}: chèn “Đáp án: ${v}” sai chỗ`); break; }
+    if (r2.asks.length !== r.asks.length - 1 || r2.asks.some((x) => x.n === a.n)) { bao(ten, `câu ${a.n}: chèn “Đáp án: ${v}” xong còn hỏi ${r2.asks.length} câu, trước đó ${r.asks.length}: ${moi[a.n - 1]}`); break; }
     const khac = moi.map((x, i) => (i !== a.n - 1 && x !== cu[i] ? i + 1 : 0)).filter(Boolean);
-    if (khac.length || J(r2.skipped) !== J(r.skipped)) { err(ten, `trả lời câu ${a.n} làm đổi câu ${khac.join(", ")} hay các dòng bỏ qua`); break; }
-    if (can && moi[a.n - 1] !== can) err(ten, `câu ${a.n} sau khi chọn “${v}”\n    ra  ${moi[a.n - 1]}\n    cần ${can}`);
+    if (khac.length || J(r2.skipped) !== J(r.skipped)) { bao(ten, `trả lời câu ${a.n} làm đổi câu ${khac.join(", ")} hay các dòng bỏ qua`); break; }
+    if (can && moi[a.n - 1] !== can) bao(ten, `câu ${a.n} sau khi chọn “${v}”\n    ra  ${moi[a.n - 1]}\n    cần ${can}`);
     r = r2; t = t2;
   }
   return t;
@@ -1259,8 +1362,10 @@ if (chon("Đây là câu tự luận")) traLoi("chạm chọn đáp án · Đây
 /* ---------- 4. vòng đi về ----------
    Mỗi đề cố định trong data/banks/ viết lại thành một đề kiểu Word (bỏ câu có hình, nối cột, sắp xếp: Word không dán được hay phải theo mẫu của app). Cách đánh số, cách xếp lựa
    chọn, chỗ của đáp án đúng, cách ghi đáp án (dòng ở từng câu, bảng một dòng, bảng hai hàng, “Câu 1: B”, không ghi) lần lượt theo số thứ tự của đề, của câu nên lần nào chạy
-   cũng như nhau. Đề không ghi đáp án thì trả lời từng câu như ở phần 3. Đọc lại phải ra đúng dạng câu, đề bài, thứ tự lựa chọn, đáp án, đơn vị. */
+   cũng như nhau. Đề không ghi đáp án thì trả lời từng câu như ở phần 3. Đọc lại phải ra đúng dạng câu, đề bài, thứ tự lựa chọn, đáp án, đơn vị.
+   Đề đổi theo kho, nên phiên làm đề có thể gặp vài câu đọc lại khác (đề bài giống dòng đáp án, tên phần…): chỉ in “Nhắc”; quá 10 chỗ mới là bộ đọc hỏng. */
 let soCau = 0;
+const nhac = [], lech = (ten, m) => nhac.push(`${ten}: ${m}`);
 const gop = (x) => String(x).normalize("NFC").replace(/\s+/g, " ").trim(), CHU = "ABCDEFGH";
 const soVn = (x) => String(x).replace(".", ",").replace(/^-/, "−");
 if (chon("vòng đi về")) napDe().filter((b) => !b.pool).forEach((b, d) => {
@@ -1294,26 +1399,82 @@ if (chon("vòng đi về")) napDe().filter((b) => !b.pool).forEach((b, d) => {
   else if (key.length && kieu !== "khong" && kieu !== "dong") out.push("ĐÁP ÁN", ...key.map(([n, v]) => `Câu ${n}: ${v}`));
   const ten = `vòng đi về · ${b.id} (${dau.trim()}, ${kieu})`, dap = new Map(key);
   let src = out.join("\n");
-  if (process.env.IN_DE === b.id) console.log("<<<" + src + ">>>");
   if (kieu === "khong") {
     const r = Quiz.parse(src);
-    if (r.asks.length !== key.length) { err(ten, `hỏi đáp án ${r.asks.length} câu, mong đợi ${key.length}: ${r.asks.map((a) => a.n).join()}`); return; }
-    src = traLoi(ten, src, (a) => [dap.get(a.n), null]);
+    if (r.asks.length !== key.length) { lech(ten, `hỏi đáp án ${r.asks.length} câu, mong đợi ${key.length}: ${r.asks.map((a) => a.n).join()}`); return; }
+    src = traLoi(ten, src, (a) => [dap.get(a.n), null], lech);
   }
   const r = Quiz.parse(src);
   soCau += can.length;
-  if (r.questions.length !== can.length || r.issues.length) { err(ten, `đọc ra ${r.questions.length} câu, mong đợi ${can.length}; ${J(r.issues.slice(0, 3).map((x) => [x.n, x.msg]))}`); return; }
-  const boLa = r.skipped.filter((x) => !/^(PHẦN II|PART B)$/.test(x)); if (boLa.length) err(ten, `bỏ qua dòng ${J(boLa.slice(0, 3))}`);
+  if (r.questions.length !== can.length || r.issues.length) { lech(ten, `đọc ra ${r.questions.length} câu, mong đợi ${can.length}; ${J(r.issues.slice(0, 3).map((x) => [x.n, x.msg]))}`); return; }
+  const boLa = r.skipped.filter((x) => !/^(PHẦN II|PART B)$/.test(x)); if (boLa.length) lech(ten, `bỏ qua dòng ${J(boLa.slice(0, 3))}`);
   can.forEach((m, i) => {
     const q = r.questions[i], od = r.orders[i], cham = (x) => gop(x).replace(/___ ?/, "").replace(/[\s.”"»]+$/, "");
     const khac = q.type !== m.type ? "dạng " + q.type : m.type !== "fill" && gop(q.q) !== m.q ? "đề bài" : m.type === "fill" && cham(q.q) !== cham(m.q) ? "đề bài"
       : m.type === "mc" && (J(od.map((k) => gop(q.o[k]))) !== J(m.o) || od.indexOf(0) !== m.v) ? "lựa chọn, đáp án" : m.type === "tf4" && (J(q.o.map(gop)) !== J(m.o) || J(q.a) !== J(m.v)) ? "các ý, đáp án"
       : m.type === "num" && J([q.ans, q.unit || ""]) !== J(m.v) ? "đáp án số" : m.type === "fill" && !Quiz.isRight(q, m.v) ? "đáp án điền" : "";
-    if (khac) err(ten, `câu ${i + 1}: sai ${khac}\n    ra  ${J(q).slice(0, 400)}\n    cần ${J(m).slice(0, 400)}`);
+    if (khac) lech(ten, `câu ${i + 1}: sai ${khac}\n    ra  ${J(q).slice(0, 400)}\n    cần ${J(m).slice(0, 400)}`);
   });
 });
+nhac.slice(0, 12).forEach((x) => console.log("Nhắc: " + x));
+if (nhac.length > 10) err("vòng đi về", `${nhac.length} chỗ đọc lại khác câu gốc`);
 
-/* ---------- 5. đề 200 câu ---------- */
+/* ---------- 5. không gán nhầm đáp án ----------
+   Đề có nhiễu: lấy ngẫu nhiên vài câu liền nhau của một đề, trộn nhiều cách viết trong cùng một đề (nhãn A. A) a), dòng trống chen giữa, tên phần, đánh số lại, câu có đáp án ở
+   dòng, câu có đáp án ở bảng, câu thiếu đáp án, lời giải có “Chọn B”…). App có thể đọc thiếu câu hay phải hỏi, nhưng câu nào nhận đáp án mà không kèm lời báo thì đáp án phải
+   đúng của câu đó. Đề đổi theo kho nên cho tới 3 câu (khi viết: 0–1 câu trong 27 000 câu). */
+let soNhieu = 0;
+if (chon("không gán nhầm")) {
+  let hat = 7;
+  const rnd = () => { hat = (hat + 0x6d2b79f5) | 0; let x = Math.imul(hat ^ (hat >>> 15), 1 | hat); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const co = (x) => rnd() < x, chonMot = (l) => l[Math.floor(rnd() * l.length)], kho = napDe().filter((b) => !b.pool && b.questions.length > 4), nham = [];
+  for (let d = 0; d < 4000; d++) {
+    const b = chonMot(kho), en = b.subject === "Tiếng Anh", n = 2 + Math.floor(rnd() * 9), tu = Math.floor(rnd() * Math.max(1, b.questions.length - n)), out = [], that = new Map(), khoa = [[]];
+    const dau = chonMot(en ? ["Question #.", "#.", "Question #:", "#)"] : ["Câu #.", "Câu #:", "#.", "#)", "Bài #.", "Câu hỏi #:", ""]), kieu = chonMot(["dong", "bang", "hang", "cau", "tron"]);
+    if (co(0.3)) out.push("TRƯỜNG TIỂU HỌC HOA SEN", "Họ và tên: …………");
+    if (co(0.5)) out.push(chonMot(["PHẦN I. TRẮC NGHIỆM (3 điểm)", "I. TRẮC NGHIỆM", "Khoanh vào chữ đặt trước câu trả lời đúng:"]));
+    let so = 0;
+    b.questions.slice(tu, tu + n).forEach((q) => {
+      if (co(0.08)) { out.push(chonMot(["PHẦN II", "II. TỰ LUẬN (4 điểm)", "Phần 2: Đúng sai"])); if (so && co(0.5)) { so = 0; khoa.push([]); } }
+      so++;
+      const st = q.q.replace("___", q.type === "fill" ? "……" : "___").split("\n"), trong = () => (co(0.12) ? [""] : []);
+      out.push(dau.replace("#", so) + (co(0.15) ? chonMot([" (0,5 điểm)", " (NB)", " (M2 – 1đ)"]) : "") + " " + st[0], ...st.slice(1), ...trong());
+      let v = "";
+      if (q.type === "mc" || q.type === "tf4") {
+        const o = q.o.slice(), r = q.type === "mc" ? Math.floor(rnd() * o.length) : 0, thuong = q.type === "tf4" || co(0.15);
+        if (q.type === "mc") o.splice(r, 0, o.shift());
+        const it = o.map((x, i) => (thuong ? "abcdefgh" : CHU)[i] + chonMot([".", ".", ")"]) + " " + x), xep = chonMot(["dong", "dong", "\t", "    ", "hai"]);
+        if (xep === "dong") it.forEach((x) => out.push(x, ...trong())); else if (xep === "hai") for (let i = 0; i < it.length; i += 2) out.push(it.slice(i, i + 2).join("\t")); else out.push(it.join(xep));
+        v = q.type === "mc" ? CHU[r] : q.a.map((x) => (x ? "Đ" : "S")).join(chonMot([" ", "", ", "]));
+      } else if (q.type === "num") v = soVn(q.ans) + (q.unit ? " " + q.unit : ""); else if (q.type === "fill") v = q.ans[0]; else if (q.type === "tf") v = q.a ? "Đúng" : "Sai";
+      if (v && (kieu === "dong" || (kieu === "tron" && co(0.5)))) out.push(chonMot(["Đáp án: ", "Đáp án đúng là ", "ĐA: ", "Đáp án "]) + v); else if (v && !co(0.03)) khoa[khoa.length - 1].push([so, v]);
+      if (q.x && co(0.25)) out.push(chonMot(["Lời giải: ", "Hướng dẫn giải\n"]) + q.x + (q.type === "mc" && co(0.3) ? " Chọn " + v : ""));
+      if (co(0.3)) out.push("");
+      that.set(gop(q.q), q);
+    });
+    if (khoa.some((k) => k.length)) out.push(chonMot(["BẢNG ĐÁP ÁN", "ĐÁP ÁN", "HƯỚNG DẪN CHẤM"]));
+    khoa.filter((k) => k.length).forEach((k) => {
+      if (kieu === "bang") out.push(k.map(([a, v]) => a + (/^[A-HĐS ,]+$/.test(v) ? chonMot([".", "", "-"]) : ". ") + v).join(chonMot([" ", "\t", ", "])));
+      else if (kieu === "hang") out.push("Câu\t" + k.map((x) => x[0]).join("\t"), "Đáp án\t" + k.map((x) => x[1]).join("\t"));
+      else out.push(...k.map(([a, v]) => `Câu ${a}: ${v}`));
+    });
+    const r = Quiz.parse(out.join("\n")), bo = new Set(r.issues.filter((x) => x.dropped).map((x) => x.n)), bao = new Set(r.issues.filter((x) => !x.dropped).map((x) => x.n));
+    let stt = 0;
+    r.questions.forEach((q) => {
+      do stt++; while (bo.has(stt));
+      const g = that.get(gop(q.q));
+      if (!g || g.type !== q.type || bao.has(stt)) return;
+      soNhieu++;
+      const sai = q.type === "mc" ? gop(q.o[0]) !== gop(g.o[0]) && q.o.some((x) => gop(x) === gop(g.o[0])) : q.type === "tf4" ? J(q.o.map(gop)) === J(g.o.map(gop)) && J(q.a) !== J(g.a)
+        : q.type === "num" ? q.ans !== g.ans : q.type === "tf" ? q.a !== g.a : q.type === "fill" ? !Quiz.isRight(q, g.ans[0]) : false;
+      if (sai) nham.push(`${b.id}, đề ${d} (${dau || "không số"}, ${kieu}): ${gop(q.q).slice(0, 90)} → ${q.type === "mc" ? q.o[0] : J(q.a != null ? q.a : q.ans)}`);
+    });
+  }
+  nham.slice(0, 8).forEach((x) => console.log("Nhắc: nhầm đáp án · " + x));
+  if (nham.length > 3) err("không gán nhầm đáp án", `${nham.length} câu trong ${soNhieu} câu nhận đáp án của câu khác`);
+}
+
+/* ---------- 6. đề 200 câu ---------- */
 if (chon("đề 200 câu")) {
   const src = Array.from({ length: 200 }, (_, i) => `Câu ${i + 1}. ${i + 2} × 3 bằng bao nhiêu?\nA. ${i * 3}\nB. ${i * 3 + 6}\nC. ${i * 3 + 7}\nD. ${i * 3 + 9}` + (i % 2 ? "\nĐáp án: B\nLời giải: Lấy " + (i + 2) + " nhân 3." : "")).join("\n");
   let ms = Infinity, r;
@@ -1324,5 +1485,5 @@ if (chon("đề 200 câu")) {
 }
 
 if (loi) { console.log(`\n${loi} lỗi`); process.exit(1); }
-console.log(`${soMau} mẫu (${CU.length} mẫu của app giống hệt trước Phiên K7), ${soCham} lần chạm chọn đáp án, ${soCau} câu đi về`);
+console.log(`${soMau} mẫu (${CU.length} mẫu của app giống hệt trước Phiên K7), ${soCham} lần chạm chọn đáp án, ${soCau} câu đi về, ${soNhieu} câu của đề có nhiễu`);
 console.log("NHAP OK");

@@ -1904,8 +1904,9 @@
      → keyW (ghép mục đáp án) → buildW, psgW (dựng câu, đoạn đọc). */
 
   /* ---- một dòng, một cụm chữ ---- */
-  // xuống dòng của Windows, xuống dòng mềm (Shift+Enter) và ngắt trang của Word đều thành "\n"; at của câu chưa có đáp án tính theo chữ này
-  const plain = (text) => String(text == null ? "" : text).replace(/\r\n?|[\v\f\u2028\u2029]/g, "\n");
+  // xuống dòng của Windows, xuống dòng mềm (Shift+Enter) và ngắt trang của Word đều thành "\n"; gạch nối không ngắt của Word thành "-"; bỏ các mã điều khiển khác (parse dùng
+  // \u0001 – \u0003 để đánh dấu). at của câu chưa có đáp án tính theo chữ này
+  const plain = (text) => String(text == null ? "" : text).replace(/\r\n?|[\v\f\u2028\u2029]/g, "\n").replace(/\u001e/g, "-").replace(/[\u0000-\u0008\u000e-\u001f]/g, "");
   // chữ để nhận dạng: ghép dấu rời, bỏ kí tự không có bề rộng, khoảng trắng lạ, chữ Ð của bộ gõ cũ
   const tidy = (s) => s.normalize("NFC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/[\u00a0\u2000-\u200a\u202f\u3000]/g, " ").replace(/Ð/g, "Đ").trim();
   const caps = (s) => /\p{Lu}{2}/u.test(s) && !/\p{Ll}/u.test(s.replace(/\([^)]*\)/g, "")); // viết hoa cả dòng (trừ chữ trong ngoặc)
@@ -1918,8 +1919,8 @@
   const RANGE_W = /^[*•(]?\s*(?:từ\s+)?(?:các\s+)?(?:câu(?:\s+hỏi)?|questions?|bài)\s*(?:số\s+)?\d{1,3}\s*(?:[–—,&-]\s*(?:câu\s+)?\d{1,3}\s*(?:[:.)]|$)|(?:đến|tới|to|and|và)\s+(?:câu\s+|question\s+)?\d{1,3}(?!\d))/i;
   function headOf(t) {
     t = t.replace(/^([*•]?\s*(?:Câu|CÂU|Bài|Question)\s+\d{1,3})\s*\[(?:ID\s*:?\s*)?\d{4,8}\](?=\s*[.:])/, "$1"); // mã câu của trang ôn thi: "Câu 1 [654321]: …"
-    const two = /^[*•]?\s*(?:Câu|CÂU|Bài|BÀI|Question)\s+\d{1,2}\.(\d{1,3})\s*[.:)]\s*(.*)$/.exec(t); // "Câu 1.12. …"
-    if (two) return { w: "câu", n: +two[1], rest: two[2] };
+    const two = /^[*•]?\s*(Câu|CÂU|Bài|BÀI|Question)\s+\d{1,2}\.(\d{1,3})\s*[.:)]\s*(.*)$/.exec(t); // "Câu 1.12. …"
+    if (two) return { w: two[1].toLowerCase(), n: +two[2], rest: two[3] };
     const m = HEAD_W.exec(t);
     return m && !RANGE_W.test(t) ? { w: m[1].toLowerCase(), n: toNum(m[2]), rest: m[3] } : null;
   }
@@ -1927,6 +1928,12 @@
   function numHead(t) {
     const m = /^[*•]?\s*(\d{1,3})\s*([.):/])(\s*)(\S.*)$/.exec(t);
     return m && !(/^\d/.test(m[4]) && !m[3]) ? { n: +m[1], d: m[2], rest: m[4] } : null;
+  }
+
+  // đầu một mục ở phần đáp án: như đầu câu, thêm "7-don't go"
+  function keyHead(t) {
+    const m = /^(\d{1,3})\s*[–-]\s*(\D.*)$/.exec(t);
+    return headOf(t) || numHead(t) || (m && { n: +m[1], rest: m[2] });
   }
 
   // "(0,5 điểm)", "[NB]", "(M1 – 0,5đ)" ở đầu, cuối đề bài: điểm (g.pts) và mức độ (g.lv) của câu, không in trong đề bài; chữ khác trong ngoặc thì để nguyên
@@ -1962,7 +1969,9 @@
       || /^(?:đáp\s*án|key|answer)(?:\s+là)?(?:\s*[.–-]?\s*(?=\(?[A-H])|\s+(?=[-−–\d]))(\(?[A-H]\)?\s*(?:$|[.)–-](?!\s*(?:sai|loại|không đúng)).*)|[-−–]?\d[\d.,/]*(?:\s?\p{L}{1,3}[²³23]?)?)$/iu.exec(s);
     if (m) return (/^[^([]*[)\]]$/.test(m[1]) ? m[1].slice(0, -1) : m[1]).trim(); // "(Đáp án: B)"
     m = /^(?:ta\s+)?chọn(?:\s+(?:đáp\s*án|phương\s*án|câu|ý)(?:\s+đúng)?(?:\s+là)?)?\s*:?\s*(\(?[A-H]\)?(?![\p{L}\d]))(?!\s*(?:[,;/]|và|hoặc|hay)\s*[A-H](?![\p{L}\d]))(.*)$/iu.exec(s);
-    return m ? (m[1] + m[2]).trim() : (/^chọn\s*:?\s*((?:[ĐS][\s,;–-]*){2,8}|[-−–]?\d[\d\s.,/]*(?:\s\S{1,6})?)$/.exec(s.toLowerCase().startsWith("chọn") ? "chọn" + s.slice(4) : "") || [])[1] || null; // "=> Chọn Đ S S Đ", "=> Chọn 3,46"
+    if (m) return (m[1] + m[2]).trim();
+    m = /^chọn\s*:?\s*((?:[ĐS][\s,;–-]*){2,8}|[-−–]?\d[\d\s.,/]*(?:\s\S{1,6})?)$/.exec(s.replace(/^chọn/i, "chọn")); // "=> Chọn Đ S S Đ", "=> Chọn 3,46"
+    return m ? m[1] : null;
   }
   // đáp án ở cuối dòng: "D. 36 => Chọn B", "D. 36. Đáp án: C", "(Đáp án: B)"; câu không có lựa chọn: "… kg. Đáp án: 5030"
   const INL_W = new RegExp("(?:^|[\\s.;,([]+)(?:" + ARROW_W + "\\s*(?:[Đđ]áp\\s*án(?:\\s+đúng)?(?:\\s+là)?|[Cc]họn(?:\\s+(?:đáp\\s*án|phương\\s*án|câu|ý))?)\\s*:?|(?:Đáp\\s*án(?:\\s+đúng)?(?:\\s+là)?|ĐÁP\\s*ÁN|ĐA|Key|KEY|Answer|ANSWER)\\s*:)\\s*(\\(?[A-H]\\)?|(?:Đúng|Sai|[ĐS])(?:[\\s,;–-]*(?:Đúng|Sai|[ĐS])){0,7})\\s*[.)\\]]*$");
@@ -2036,11 +2045,20 @@
     tf: /đúng\s*(?:[/,-]|hoặc|hay)?\s*sai|true\W.{0,12}\Wfalse/i.test(t), mc: /trắc nghiệm|lựa chọn|khoanh|chọn|choose/i.test(t),
     pts: ptsW((t.match(/\([^()]*\)/g) || []).map((x) => PTS_W.exec(x)).find(Boolean))
   });
-  const subAns = (t, n) => { const m = [...t.matchAll(/(?:^|[\s,;])[a-h]\s*[).:–-]?\s*([A-H])(?!\p{L})/gu)]; return m.length === n ? m.map((x) => x[1]) : null; }; // "a) B; b) C" của một bài có n câu con → ["B", "C"]
-  // cả dòng khớp các cụm one nối nhau → danh sách các nhóm của từng cụm, không → null
-  const allOf = (t, one, f) => { if (!new RegExp("^\\s*(?:" + one + ")+$", "iu").test(t)) return null; const out = []; t.replace(new RegExp(one, "giu"), (x, ...a) => { out.push(f(a)); return ""; }); return out; };
+  // "a) B; b) C": đáp án của một bài có n câu con → ["B", "C"]
+  const subAns = (t, n) => { const m = []; t.replace(/(?:^|[\s,;])[a-h]\s*[).:–-]?\s*([A-H])(?!\p{L})/gu, (x, c) => m.push(c)); return m.length === n ? m : null; };
+  // cả dòng khớp các cụm one nối nhau → danh sách các nhóm của từng cụm, không → null. Trong one, hai chỗ kề nhau không được cùng nhận khoảng trắng (dòng dài mà không khớp thì chạy rất lâu)
+  const allOf = (t, one, f) => {
+    if (!new RegExp("^\\s*(?:" + one + ")+$", "iu").test(t)) return null;
+    const out = [];
+    t.replace(new RegExp(one, "giu"), (x, ...a) => { out.push(f(a)); return ""; });
+    return out;
+  };
   // "1B 2C 3B", "1.B; 2.C", "Câu 1: B  Câu 2: C", "1. ĐSĐS 2. SĐĐS" → [[số câu, chữ], …]
-  const pairsOf = (t) => { const p = /[A-HĐS]/.test(t) && allOf(t.replace(/(?:câu|question|bài)\s*(?=\d)/gi, ""), "(\\d{1,3})\\s*[.):/–-]?\\s*(\\(?[A-H]\\)?|[ĐS](?:\\s*[,;–-]?\\s*[ĐS]){1,7})(?!\\p{L})\\s*[.,;|/–-]*\\s*", (a) => [+a[0], a[1]]); return p && p.every((x) => !/[a-z]/.test(x[1])) ? p : null; };
+  const pairsOf = (t) => {
+    const p = /[A-HĐS]/.test(t) && allOf(t.replace(/(?:câu|question|bài)\s*(?=\d)/gi, ""), "(\\d{1,3})\\s*(?:[.):/–-]\\s*)?(\\(?[A-H]\\)?|[ĐS](?:[\\s,;–-]*[ĐS]){1,7})(?!\\p{L})[\\s.,;|/–-]*", (a) => [+a[0], a[1]]);
+    return p && p.every((x) => !/[a-z]/.test(x[1])) ? p : null;
+  };
   // "6. is singing <tab> 7. don't go", "1.dương, 2-Sai, 3.A": số tăng từng câu một → [[6, "is singing"], …], không → null. Chỉ cách nhau một dấu cách thì mỗi đáp án phải ngắn
   const manyOf = (t) => {
     const re = /(^|\t|[,;|]|\s)\s*(?:(?:[Cc]âu|CÂU|Question)\s*)?(\d{1,3})(?:\s*(?:[./](?:\s+|(?!\d))|[):–-]\s*)(?=\S)|(?=[A-HĐS](?!\p{Ll})))/gu, at = [];
@@ -2048,8 +2066,10 @@
     const out = at.map((x, i) => [x.n, t.slice(x.b, (at[i + 1] || { a: t.length }).a).replace(/[\s,;|]+$/, "").trim()]);
     return at.length > 1 && out.every(([, v]) => v && v.length <= 60) && (at.slice(1).every((x) => x.wide) || out.every(([, v]) => v.split(" ").length < 5 && !/=/.test(v))) ? out : null;
   };
+  // chữ của một mục đáp án còn lẫn mục khác, chưa tách được: "ozone, 3A, 4.B", "29, 8.15 cm", "57 2.13"
+  const mixedW = (t) => !numW(t) && /(?:^|[\s,;])\d{1,3}\s*[.):–-]?\s*[A-HĐS](?!\p{L})|[,;\t]\s*\d{1,3}\s*[.):–-]\s*\S|^[\d.,/]+\s+\d{1,3}\.\d/u.test(t);
   // "a) Đ", "1b S", "2c-Đúng" → [[số câu hay "", ý, chữ], …]: ô của bảng đáp án đúng/sai
-  const cellsOf = (t) => allOf(t, "(\\d{1,2})?\\s*([a-d])\\s*[).:–-]?\\s*(đúng|sai|đ|s)(?!\\p{L})[\\s,;|.]*", (a) => [a[0] || "", a[1].toLowerCase(), a[2]]);
+  const cellsOf = (t) => allOf(t, "(?:(\\d{1,2})\\s*)?([a-d])\\s*(?:[).:–-]\\s*)?(đúng|sai|đ|s)(?!\\p{L})[\\s,;|.]*", (a) => [a[0] || "", a[1].toLowerCase(), a[2]]);
   // "Câu 1 2 3", "Câu 1 <tab> Câu 2": hàng số câu của bảng đáp án → [1, 2, 3]
   const numRow = (t) => { const m = /^câu(?:\s+(?:hỏi|số))?\s*[:.]?\t\s*(\d{1,3})$/i.exec(t) || /^(?:câu(?:\s+(?:hỏi|số))?|question|bài|stt)?\s*[:.|]?\s*((?:\d{1,3}(?:[\s|,;]+|$)){2,})$/i.exec(t.replace(/([\s|])(?:câu|question)\s*(?=\d)/gi, "$1")); return m && m[1].match(/\d+/g).map(Number); };
 
@@ -2158,7 +2178,7 @@
   /* buildW(g, en): dựng câu từ phần đã đọc (g.r) và mục đáp án (g.key) → { q, order } | { ask, q } | { drop }, kèm at, warn, text. en: chữ app thêm vào bằng tiếng Anh */
   function buildW(g, en) {
     const r = g.r, k = g.key, lab = r.lab, n = lab ? lab.items.length : 0, pts = r.tags.pts != null ? r.tags.pts : g.pts, lv = r.tags.lv || (k && k.tags.lv), warn = [];
-    const hard = g.sec.essay || /^bài/.test(g.h.w), loose = hard || pts != null; // hard: ở phần tự luận, "Bài N"; loose: cả câu có ghi điểm
+    const hard = g.sec.essay || (/^bài/.test(g.h.w) && !g.sec.mc), loose = hard || pts != null; // hard: ở phần tự luận, "Bài N"; loose: cả câu có ghi điểm
     const tell = String(g.tell || ""), flat = (s) => s.replace(/ *\t\s*| {3,}/g, "\u2003").replace(/ +/g, " ").trim(); // "36 + 45 <tab> 80 − 27": giữ khoảng rộng (HTML gộp tab, dấu cách thành một)
     let xs = r.sol.length ? r.sol : k ? k.sol : [];
     const out = (o) => Object.assign({ at: r.at, warn, text: g.o.map((x) => x.trim()).filter(Boolean).join("\n") }, o);
@@ -2212,10 +2232,10 @@
 
     // c) không có lựa chọn: có đáp án ngắn thì là câu điền, trả lời bằng số; không thì là tự luận hoặc hỏi
     const S = flat(r.S.replace(/^[→⇒]\s*/, "")), B = blanksW(S), tf1 = TF_APP.exec(S), kb = keyBlank(S, true);
-    const mixed = (t) => !numW(t) && /(?:^|[\s,;])\d{1,3}\s*[.):–-]?\s*[A-HĐS](?!\p{L})|[,;\t]\s*\d{1,3}\s*[.):–-]\s*\S/u.test(t); // "ozone, 3A, 4.B", "29, 8.15 cm": dòng đáp án chưa tách được
+    if (!S) return out({ drop: "chưa có nội dung câu hỏi" });
     // mục đáp án: số, hay chữ ngắn của câu không ghi điểm, là đáp án; câu tự luận, câu ghi điểm thì chữ ở đó là gợi ý để tự chấm
-    const kv = !k || k.lab || mixed(k.S) ? [] : k.ans.length ? k.ans : k.S && !/\n/.test(k.S) && !k.sol.length && (numW(k.S) || B.length || (!loose && k.S.length <= 40)) ? [k.S] : [];
-    if (k && k.S && !kv.length && !r.sol.length && !mixed(k.S)) xs = k.S.split("\n").concat(k.sol);
+    const kv = !k || k.lab || mixedW(k.S) ? [] : k.ans.length ? k.ans : k.S && !/\n/.test(k.S) && !k.sol.length && (numW(k.S) || B.length || (!loose && k.S.length <= 40)) ? [k.S] : [];
+    if (k && k.S && !kv.length && !r.sol.length && !mixedW(k.S)) xs = k.S.split("\n").concat(k.sol);
     const v0 = r.ans[0] || kv[0] || "", eq = /^[a-zA-Z]\s*=\s*(.+)$/.exec(v0), v = eq && numW(eq[1]) ? eq[1] : v0; // "x = 25": đáp án là 25
     const num = numW(v), one = tfList(v), isEssay = /^\(?tự luận\)?$/i.test(v) || (!num && OPEN_W.test(S) && v.split(" ").length > 2);
     const essay = () => {
@@ -2225,7 +2245,8 @@
     };
     if (!v && tf1) return out({ q: full({ type: "tf", q: tf1[2], a: isT(tf1[1]) }) }); // mẫu của app: "Đúng: …"
     if (!v && kb) return out({ q: full({ type: "fill", q: S.replace(kb[0], "___"), ans: alts(kb[1]) }) }); // mẫu của app: "= [5030] kg"
-    if (!v) return hard || (pts != null && B.length !== 1) || (xs.length && !B.length) ? essay() : out({ ask: "text", q: full({ type: "text", q: S }) });
+    // chưa có đáp án: "Bài N", câu ghi điểm, câu có lời giải là tự luận (ở phần trắc nghiệm thì không), còn lại thì hỏi
+    if (!v) return hard || (!g.sec.mc && ((pts != null && B.length !== 1) || (xs.length && !B.length))) ? essay() : out({ ask: "text", q: full({ type: "text", q: S }) });
     const short = num || (v.length <= (B.length ? 120 : loose ? 30 : 40) && !/(?:^|\s)[a-d]\)\s/.test(v));
     if (isEssay || !short || B.length > 1) return essay(); // câu có nhiều chỗ trống: app chỉ chấm được một chỗ, nên con tự chấm theo đáp án
     if (one && one.length === 1 && !lab && ((v.length > 1 && !B.length) || g.sec.tf || /đúng|sai|true|false/i.test(S + " " + tell))) return out({ q: full({ type: "tf", q: flat(B.length ? S.slice(0, B[0][0]) + S.slice(B[0][1]) : S), a: one[0] }) });
@@ -2322,7 +2343,8 @@
     L.forEach((l) => { if (l.app) { l.h = l.ab = null; l.an = ""; } });
     return true;
   }
-  // headsW: "1. …", "2) …" là đầu câu (l.h) khi trước số kế tiếp có ít nhất hai lựa chọn, một dòng đáp án, lời giải, chỗ trống hay điểm của câu
+  /* headsW: các dòng "1. …", "2) …" đánh số liên tiếp (run) là đầu câu (l.h) khi câu đầu, hay ít nhất hai câu, có nội dung của một câu trước số kế tiếp (full): lựa chọn, dòng
+     đáp án, lời giải, chỗ trống, điểm. Chỉ dòng cuối có lựa chọn đứng sau thì là các phát biểu 1, 2, 3 của một câu */
   function headsW(L) {
     const cau = L.some((l) => l.h); // đề có "Câu 1.": dãy "1. … 2. …" có khi chỉ là các phát biểu, các ý của một câu
     L.forEach((l) => { l.nm = !l.app && !l.h && l.t ? numHead(l.t) : null; });
@@ -2336,12 +2358,11 @@
           if (l.t) ls.push(x === j ? l.nm.rest : l.t);
         }
         const lab = labelsOf(ls.join("\n"));
-        return lab && lab.up && lab.items.length > 2 ? 2 : g.pts != null || !!g.lv || blanksW(ls[0]).length > 0 || !!lab || ls.slice(1).some((t) => ansLine(t) != null || SOL_W.test(t));
+        return lab && lab.items.length > (lab.up ? 2 : 3) ? 2 : g.pts != null || !!g.lv || !!lab || ls.some((t) => blanksW(t).length > 0) || ls.slice(1).some((t) => ansLine(t) != null || SOL_W.test(t));
       };
       let run = []; // các dòng đánh số liên tiếp
       const done = () => {
         const ok = run.filter((j, k) => full(j, run[k + 1]));
-        // các phát biểu 1, 2, 3 của một câu: chỉ dòng cuối có lựa chọn đứng sau
         if (ok.length && (ok[0] === run[0] || (ok.length > 1 && (!cau || ok.length * 2 >= run.length))) && (run.length > 1 || full(run[0]) === 2 || !L.some((l, x) => l.h && x < run[0]))) run.forEach((j) => (L[j].h = Object.assign({ w: "" }, L[j].nm)));
         run = [];
       };
@@ -2468,12 +2489,12 @@
     /* mục đáp án bắt đầu ở dòng j → chữ của dòng đó thuộc bảng ("" khi chỉ có tên mục), không phải → null: "ĐÁP ÁN", "BẢNG ĐÁP ÁN 1B 2C", "HƯỚNG DẪN CHẤM"; không có tên mục thì
        "1B 2C 3B", "Câu 1: B", hàng số câu của bảng, đứng sau câu cuối */
     const keyAt = (j) => {
-      const t = L[j].t, s = t.replace(/^[\s*•=_–—-]+|[\s*=_–—-]+$/g, "").replace(/^[IVX]{1,4}\s*[.)]\s*/, ""), nt = near(L, j, 1), nh = headOf(nt) || numHead(nt), g = cur || qs[qs.length - 1], last = g ? g.h.n : 0;
+      const t = L[j].t, s = t.replace(/^[\s*•=_–—-]+|[\s*=_–—-]+$/g, "").replace(/^[IVX]{1,4}\s*[.)]\s*/, ""), nt = near(L, j, 1), nh = keyHead(nt), g = cur || qs[qs.length - 1], last = g ? g.h.n : 0;
       const cells = (x) => (cellsOf(x) || [""])[0][0], m = /^((?:bảng|phần)\s+)?(?:đáp\s*án|answers?(?:\s*keys?)?|keys?)(?!\p{L})\s*(.*)$/iu.exec(s);
       if (m) {
         const r = m[2].replace(/^[:.\s]+/, ""), p = pairsOf(r);
         if ((p && (p.length > 1 || m[1])) || cells(r)) return r;
-        if (m[1] || /^(?:và|[(+&]|[–-](?!\s*\d)|đề|môn|phần|chi tiết|tham khảo|kiểm tra|mã|trắc nghiệm|tự luận|biểu điểm|thang điểm|chấm)/i.test(m[2])) return "";
+        if (m[1] || (!r && /^(?:answers?\s*keys?|keys)/i.test(s)) || /^(?:và|[(+&]|[–-](?!\s*\d)|đề|môn|phần|chi tiết|tham khảo|kiểm tra|mã|trắc nghiệm|tự luận|biểu điểm|thang điểm|chấm)/i.test(m[2])) return "";
         // "Đáp án" đứng một mình: dòng sau là bảng, là câu khác thì là tên mục; là "B" thì là đáp án của câu đang mở
         return !r && (!nt || pairsOf(nt) || numRow(nt) || cells(nt) || headOf(nt) || (nh && nh.n <= last) || isTitle(nt) || ROMAN_W.test(nt) || /^câu\s*[:|]?$/i.test(nt)) ? "" : null;
       }
@@ -2490,15 +2511,18 @@
     const inKey = (j) => {
       const l = L[j], h = l.h || headOf(l.t) || numHead(l.t);
       if (l.app || /^[\s*•=–-]*đề\s*(?:số|thi số|kiểm tra số)?\s*\d+[\s:.)–-]*$/i.test(l.t)) return false;
-      if (!h || pairsOf(l.t) || lesson(l.t)) return true;
+      const p = pairsOf(l.t);
+      if (p) key.n = p[p.length - 1][0];
+      if (!h || p || lesson(l.t)) return true;
       const ls = [h.rest];
       for (let x = j + 1; L[x] && !L[x].app && !L[x].h && !L[x].sec && !headOf(L[x].t) && !(h.d && (numHead(L[x].t) || {}).d === h.d); x++) if (L[x].t) ls.push(L[x].t);
       const S = headTags(ls.join("\n"), {}), lab = labelsOf(S), id = (s) => normT(s).slice(0, 40), stem = (r) => id(r.S.slice(0, r.lab ? r.lab.start : r.S.length));
       if (lab && lab.up) return qs.some((q) => stem(q.r) === id(S.slice(0, lab.start))); // lời giải chép lại cả câu
       if (/\?["”]?$/.test(ls[0]) && !qs.some((q) => stem(q.r).slice(0, 25) === id(ls[0]).slice(0, 25))) return false;
       if (key.qs.some((q) => q.h.n === h.n) || !!pairsOf("1 " + h.rest) || !!tfList(h.rest)) { key.n = h.n; return true; }
-      if (h.n !== key.n + 1 || h.rest.length > 40 || /[?:]$/.test(h.rest) || lab) return false; // đáp án của câu app không đọc được, ngay sau đáp án của câu trước
-      key.n++; return true;
+      // đáp án của câu app không đọc được: ngắn, số câu ngay sau mục trước (đề không đánh số: số lớn hơn mục trước)
+      if (!(h.n === key.n + 1 || (h.n > key.n && key.qs.some((q) => q.h.auto))) || h.rest.length > 40 || /[?:]$/.test(h.rest) || lab) return false;
+      key.n = h.n; return true;
     };
     // phần tự luận không có đầu câu "Câu N", "Bài N": đánh số "1.", "2." thì mỗi số một câu; không đánh số thì cả phần là một câu; đề bài có khi ghi luôn ở tên phần
     const essaySec = (j) => {
@@ -2565,7 +2589,7 @@
      (app sẽ hỏi). Đề không đánh số thì chỉ ghép khi mục đáp án có đủ 1, 2, 3… cho từng câu và câu nào cũng hợp dạng: thiếu một câu là lệch cả bảng. Trả về các dòng không dùng được */
   function keyW(K, qs, lesson) {
     const E = [], left = [];
-    let nums = [], cells = [], last = null, id = null, lossy = false; // nums: hàng số câu đang chờ hàng đáp án; cells: các ô "a) Đ" đã đọc của hàng đó; lossy: có dòng "1-B, …" không đọc được
+    let nums = [], cells = [], last = null, id = null, lossy = false; // nums: hàng số câu đang chờ hàng đáp án; cells: các ô "a) Đ" đã đọc của hàng đó; lossy: có dòng nhiều đáp án không tách được
     const put = (n, v) => E.push((last = { n, id, ls: v ? [v] : [] }));
     const grid = (byRow) => { // đủ 4 ô cho mỗi câu: chia theo ý (a của mọi câu, rồi b…) hay theo câu (a, b, c, d của từng câu)
       if (cells.length !== 4 * nums.length) return;
@@ -2581,14 +2605,17 @@
       if (y && nums.length) { cells.push(...y.map((m) => [m[1], m[2]])); grid(nums.length > 1 && cells[1] && cells[1][0] === "a"); return false; } // mỗi ô bốn ý
       if (nums.length > 1 && w4.length === nums.length) { w4.forEach((v) => cells.push([all[1], v])); grid(true); return false; } // "a) Đ S Đ S": một ý của mọi câu
       if (nums.length) {
-        const w = (/\t/.test(s) ? s.split("\t") : s.split(/[\s|]+/)).map((x) => x.trim()).filter(Boolean);
+        const w = (nums.length < 2 ? [s] : /\t/.test(s) ? s.split("\t") : s.split(/[\s|]+/)).map((x) => x.trim()).filter(Boolean);
         if ((s !== t || w.every((x) => /^(?:[A-H]|[ĐS]{2,8})\.?$/.test(x))) && (w.length === nums.length || w.length === 1)) { w.forEach((x) => put(nums.shift(), x)); return false; }
-        if (w.length > 1 || s !== t) { nums = []; left.push(t); return false; } // thiếu ô: không biết ô nào của câu nào
+        if (w.length > 1 || s !== t) { nums = []; lossy = true; left.push(t); return false; } // thiếu ô: không biết ô nào của câu nào
       }
-      const p = pairsOf(s), h = headOf(t) || numHead(t);
+      const p = pairsOf(s), h = keyHead(t);
       if (lesson(t)) { id = lesson(t); return false; }
       if (p || manyOf(s)) { (p || manyOf(s)).forEach(([n, v]) => put(n, v)); return false; }
-      if (h) { put(h.n, h.rest); return true; }
+      if (h) {
+        if (mixedW(h.rest) && (h.rest.length < 60 || /^\(?[A-HĐS]\)?(?!\p{L})/u.test(h.rest))) lossy = true; // "1-A 2-C 3.50 km 4.B"
+        put(h.n, h.rest); return true;
+      }
       if (isTitle(t) || ROMAN_W.test(t)) { id = secId(t); return false; }
       if (last) { last.ls.push(t); return true; }
       if (/^\d/.test(t)) lossy = true;
@@ -2777,8 +2804,8 @@
           l: l.map((p) => p[1].trim()), r: l.map((p) => p[2].trim()).concat(pr.filter((p) => !p[1].trim()).map((p) => p[2].trim())) });
         return;
       }
-      const stem = ls.join(" "), fm = stem.match(/\[([^\]]+)\]/);
-      if (fm) { add({ topic, type: "fill", q: stem.replace(fm[0], "___"), ans: fm[1].split("|").map((s) => s.trim()).filter(Boolean) }); return; }
+      const stem = ls.join(" "), fm = stem.match(/\[([^\]]+)\]/), key1 = fm ? fm[1].split("|").map((s) => s.trim()).filter(Boolean) : []; // "[ ]": chưa có đáp án thì không thành câu điền
+      if (key1.length) { add({ topic, type: "fill", q: stem.replace(fm[0], "___"), ans: key1 }); return; }
       const ordRe = /^(\d+)[).]\s+(.+)$/, ol = ls.filter((l) => ordRe.test(l));
       if (ol.length >= 3 && ol.every((l, k) => +ordRe.exec(l)[1] === k + 1)) {
         add({ topic, type: "order", q: ls.filter((l) => !ordRe.test(l)).join(" ") || "Sắp xếp theo thứ tự đúng.", o: ol.map((l) => ordRe.exec(l)[2].trim()) });
