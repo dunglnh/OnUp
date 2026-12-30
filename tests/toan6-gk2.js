@@ -7,7 +7,8 @@
 // toạ độ trong hình (điểm thuộc đường thẳng, ba điểm thẳng hàng, điểm nằm giữa, hai tia đối nhau, hai đường thẳng cắt nhau, độ dài
 // đoạn thẳng theo tỉ lệ hoặc theo lưới ô vuông, phần tô màu của hình chia phần) rồi mới tính. Cuối cùng kiểm tra mức độ và ma trận:
 // mọi câu có lv, mỗi ô (chủ đề, mức) có ít nhất gấp đôi số câu ô đó rút và ngoài mỗi đề cố định vẫn đủ số câu ô đó rút, rút thử
-// nhiều lần ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng, nhiều nhất 2 câu tự luận.
+// nhiều lần ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng, nhiều nhất 2 câu tự luận. Phiên RS6-1 thêm luật về lựa chọn đúng, kiểu Đ/S, tên hình,
+// cách viết đơn vị (`luatRS`, giống ở tests/toan6-ck2.js).
 // Chạy: node tests/toan6-gk2.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -32,13 +33,13 @@ const abs = (a) => F(Math.abs(a.n), a.d);
 const sum = (xs) => xs.reduce((s, x) => add(s, x), F(0));
 const toNum = (a) => a.n / a.d;
 const isInt = (a) => a.d === 1;
-// đọc một số viết như trong đề: "−3/7", "6/−10", "2 3/5" (hỗn số), "3", "1 800", "2,35", "−0,27"
+// đọc một số viết như trong đề: "−3/7", "6/−10", "2 3/5" (hỗn số, tử nhỏ hơn mẫu), "15/1 000", "1 250/10", "3", "1 800", "2,35", "−0,27"
 const fr = (s) => {
   s = String(s).trim().replace(/[−–]/g, "-").replace(/\s+/g, " ");
   let m = /^(-?)(\d+) (\d+)\/(\d+)$/.exec(s);
-  if (m) { const v = F(+m[2] * +m[4] + +m[3], +m[4]); return m[1] ? neg(v) : v; }
-  m = /^(-?\d+)\/(-?\d+)$/.exec(s);
-  if (m) return F(+m[1], +m[2]);
+  if (m && +m[3] < +m[4]) { const v = F(+m[2] * +m[4] + +m[3], +m[4]); return m[1] ? neg(v) : v; }
+  m = /^(-?\d{1,3}(?: \d{3})+|-?\d+)\/(-?\d{1,3}(?: \d{3})+|-?\d+)$/.exec(s);
+  if (m) return F(+m[1].replace(/ /g, ""), +m[2].replace(/ /g, ""));
   m = /^(-?)(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))?$/.exec(s);
   if (m) { const ip = m[2].replace(/ /g, ""), fp = m[3] || ""; const v = F(+(ip + fp), 10 ** fp.length); return m[1] ? neg(v) : v; }
   throw new Error("không đọc được số: " + s);
@@ -157,15 +158,14 @@ const toMau = (svg) => {
 
 /* ---------- kiểm tra từng câu ----------
    right(q): đáp án tính bằng code (so với o[0], ans[0], a, ans, r của từng ô trái, o); more(q): kiểm tra thêm (nhiễu, bước giải, hình). */
-const laPhanSo = (s) => { const m = /^(−?\d+)\/(−?\d+)$/.exec(s); return !!m && fr(m[2]).n !== 0; };
 const de1 = [
-  { has: "Cách viết nào dưới đây cho ta một phân số", right: (q) => { const m = q.o.filter(laPhanSo); assert.equal(m.length, 1); return m[0]; } },
+  { has: "không được dùng số nào dưới đây làm mẫu số", right: (q) => { const m = q.o.filter((o) => eq(fr(o), F(0))); assert.equal(m.length, 1); return m[0]; } },
   { has: "Rút gọn phân số 42/56", right: () => fmtAns(fr("42/56")), more: () => assert.equal(gcd(42, 56), 14) },
   { has: "Hỗn số 2 3/5", right: () => fmtF(fr("2 3/5")) },
   { has: "3/4; −5/6; 7/12; −1/3 theo thứ tự tăng dần", right: (q) => list(q, /các phân số (.+?) theo/).sort((a, b) => cmp(fr(a), fr(b))).join("; "), more: (q) => assert.ok(["9/12", "−10/12", "−4/12"].every((s) => q.x.includes(s))) },
   { has: "−3/7 + 5/7", right: () => fmtF(ev("−3/7 + 5/7")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("−3/7 + 5/7")), "nhiễu " + o)) },
   { has: "5/6 − 3/4", right: () => fmtF(ev("5/6 − 3/4")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("5/6 − 3/4")), "nhiễu " + o)) },
-  { has: "Giờ thứ nhất vòi chảy được 1/4 bể, giờ thứ hai chảy được 3/8 bể", right: () => fmtF(ev("1 − (1/4 + 3/8)")) + " bể", more: (q) => assert.equal(q.o[1], fmtF(ev("1/4 + 3/8")) + " bể", "nhiễu là phần đã có nước") },
+  { has: "Giờ thứ nhất vòi chảy được 1/4 bể, giờ thứ hai chảy được 3/10 bể", right: () => fmtF(ev("1 − (1/4 + 3/10)")) + " bể", more: (q) => { assert.equal(q.o[1], fmtF(ev("1/4 + 3/10")) + " bể", "nhiễu: phần đã có nước"); assert.equal(q.o[3], `${4 + 10 - (1 + 3)}/${4 + 10} bể`, "nhiễu: cộng tử với tử, mẫu với mẫu"); } },
   { has: "Phân số nghịch đảo của −5/8", right: (q) => { const m = q.o.filter((o) => eq(mul(fr(o), fr("−5/8")), F(1))); assert.equal(m.length, 1); return m[0]; } },
   { has: "chiều dài 4/5 m, chiều rộng bằng 3/4 chiều dài", right: () => fmtAns(ev("4/5 · (4/5 · 3/4)")), more: (q) => { assert.ok(q.x.includes("= 3/5 (m)")); assert.equal(q.unit, "m²"); } },
   { has: "đội văn nghệ có 40 bạn, trong đó 3/8", right: () => fmtInt(ev("40 · 3/8")) + " bạn", more: (q) => assert.equal(q.o[1], fmtInt(ev("40 · 5/8")) + " bạn", "nhiễu: phần không biết chơi đàn") },
@@ -174,17 +174,17 @@ const de1 = [
   { has: "−27/100 viết dưới dạng số thập phân", right: () => fmtDec(fr("−27/100")) },
   { has: "−3,25; 3,2; −3,5; 0,8 theo thứ tự giảm dần", right: (q) => list(q, /các số (.+?) theo/).sort((a, b) => cmp(fr(b), fr(a))).join("; ") },
   { has: "(−3,6) + 1,25", right: () => toNum(ev("(−3,6) + 1,25")) },
-  { has: "2,5 kg táo giá 45 000 đồng", right: () => toNum(ev("300 000 − (2,5 · 45 000 + 1,2 · 120 000)")),
-    more: (q) => ["= 112 500", "= 144 000", "= 256 500", "= 43 500"].forEach((s) => assert.ok(q.x.includes(s), "lời giải thiếu " + s)) },
+  { has: "3,5 m vải giá 68 000 đồng một mét và 1,4 m ruy băng giá 25 000 đồng một mét", right: () => toNum(ev("300 000 − (3,5 · 68 000 + 1,4 · 25 000)")),
+    more: (q) => ["= 238 000", "= 35 000", "= 273 000", "= 27 000"].forEach((s) => assert.ok(q.x.includes(s), "lời giải thiếu " + s)) },
   { has: "Làm tròn số 12,3471 đến hàng phần trăm", right: () => fmtDec(roundTo(fr("12,3471"), 2), 2), more: (q) => q.o.slice(1).forEach((o) => assert.notEqual(o, "12,35")) },
   { has: "49,7 · 19,8", right: () => fmtAns(mul(roundTo(fr("49,7"), -1), roundTo(fr("19,8"), -1))), more: (q) => assert.ok(q.x.includes("50 · 20 = 1 000")) },
   { has: "Tỉ số phần trăm của 12 và 40", right: () => pct(F(12), F(40)) },
   { has: "Giá vé xem phim ngày thường là 90 000 đồng", right: () => toNum(ev("90 000 · (100 + 20)/100")), more: (q) => assert.ok(q.x.includes("= 18 000") && q.x.includes("= 108 000")) },
-  { has: "Quan sát hình vẽ. Mỗi ý sau đúng hay sai?", right: (q) => { // điểm thuộc đường thẳng, ba điểm thẳng hàng
-    assert.deepEqual(q.o, ["A ∈ d", "C ∈ d", "Ba điểm A, B, D thẳng hàng", "Ba điểm A, B, C thẳng hàng"]);
-    const L = duongThang(q.svg), p = diem(q.svg, ["A", "B", "C", "D"]);
-    assert.ok(thuoc(p.B, L) && thuoc(p.D, L), "B, D nằm trên d"); assert.ok(dist(nhan(q.svg, "d"), L.b) < 20, "nhãn d ở đầu đường thẳng");
-    return [thuoc(p.A, L), thuoc(p.C, L), thangHang(p.A, p.B, p.D), thangHang(p.A, p.B, p.C)];
+  { has: "p là một lối đi thẳng, bốn ghế đá đặt ở bốn điểm H, K, L, T", right: (q) => { // điểm thuộc đường thẳng, ba điểm thẳng hàng
+    assert.deepEqual(q.o, ["Đường thẳng p đi qua điểm K", "T ∈ p", "Ba điểm H, K, L thẳng hàng", "Ba điểm H, K, T thẳng hàng"]);
+    const L = duongThang(q.svg), p = diem(q.svg, ["H", "K", "L", "T"]);
+    assert.ok(dist(nhan(q.svg, "p"), L.b) < 20, "nhãn p ở đầu đường thẳng");
+    return [thuoc(p.K, L), thuoc(p.T, L), thangHang(p.H, p.K, p.L), thangHang(p.H, p.K, p.T)];
   } },
   { has: "ba điểm M, O, N cùng nằm trên một đường thẳng. Hai tia nào", right: (q) => {
     const L = duongThang(q.svg), p = diem(q.svg, ["M", "O", "N"]); Object.values(p).forEach((x) => assert.ok(thuoc(x, L)));
@@ -192,7 +192,7 @@ const de1 = [
     const doi = (s) => { const m = /^Tia (\w)(\w) và tia (\w)(\w)$/.exec(s); assert.ok(m, "tia lạ: " + s); return m[1] === m[3] && doiNhau(p[m[1]], p[m[2]], p[m[4]]); };
     const m = q.o.filter(doi); assert.equal(m.length, 1); return m[0];
   } },
-  { has: "Cho 5 điểm phân biệt, trong đó không có ba điểm nào thẳng hàng", right: () => String(C2(5)), more: (q) => assert.ok(q.x.includes("5 · 4 : 2 = 10")) },
+  { has: "Năm bạn đứng trên sân trường, không có ba bạn nào đứng thẳng hàng", right: () => String(C2(5)), more: (q) => { assert.ok(q.x.includes("5 · 4 : 2 = 10")); assert.equal(q.o[2], String(5 * 4), "nhiễu: quên mỗi đường thẳng được tính hai lần"); } },
   { has: "AM = 3 cm, MB = 5 cm", right: () => String(3 + 5), more: (q) => {
     const p = diem(q.svg, ["A", "M", "B"]); assert.ok(namGiua(p.M, p.A, p.B), "M nằm giữa A và B");
     tiLe([{ px: dist(p.A, p.M), cm: 3 }, { px: dist(p.M, p.B), cm: 5 }]);
@@ -204,10 +204,10 @@ const de1 = [
     const u = tiLe([{ px: dist(p.O, p.A), cm: 3 }, { px: dist(p.O, p.B), cm: 6 }]), AB = dist(p.A, p.B) / u;
     return [namGiua(p.A, p.O, p.B), close(AB, 3), namGiua(p.A, p.O, p.B) && close(dist(p.O, p.A), dist(p.A, p.B)), namGiua(p.O, p.A, p.B)];
   } },
-  { has: "AB = 16 cm. Gọi M là trung điểm", right: () => 16 - 16 / 2 / 2, more: (q) => assert.ok(q.x.includes("MB = AB : 2 = 8") && q.x.includes("NB = MB : 2 = 4") && q.x.includes("16 − 4 = 12")) }
+  { has: "EF = 24 cm và đoạn thẳng EP dài gấp 3 lần đoạn thẳng PF", right: () => 24 / (3 + 1) * 3, more: (q) => assert.ok(q.x.includes("PF = 24 : 4 = 6") && q.x.includes("EP = 3 · 6 = 18")) }
 ];
 const de2 = [
-  { has: "−3/5 và 6/−10 bằng nhau", right: () => eq(fr("−3/5"), fr("6/−10")), more: () => assert.equal(-3 * -10, 5 * 6) },
+  { has: "7/−9 và −21/−27 bằng nhau", right: () => eq(fr("7/−9"), fr("−21/−27")), more: (q) => assert.ok(q.x.includes("7 · (−27) = −189") && q.x.includes("(−9) · (−21) = 189") && -9 * -21 === 189) },
   { has: "−8/12 = x/−3", right: () => { const x = div(mul(fr("−8/12"), F(-3)), F(1)); assert.ok(isInt(x)); return "x = " + fmtInt(x); }, more: (q) => assert.ok(q.x.includes("(−8) · (−3) = 24") && q.x.includes("12 · 2 = 24")) },
   { has: "17/4 dưới dạng hỗn số", right: () => mixed(fr("17/4")) },
   { has: "So sánh phân số. Mỗi ý sau đúng hay sai?", right: (q) => { assert.deepEqual(q.o, ["−3/7 < −2/7", "5/8 > 7/12", "−4/9 > −1/2", "11/6 > 2"]); return q.o.map((s) => stmt(s)); } },
@@ -227,17 +227,16 @@ const de2 = [
     const HANG = { "phần mười": 1, "đơn vị": 0, "chục": -1, "phần trăm": 2 }, v = fr("2 695,4728");
     return q.o.map((s) => { const m = /^Làm tròn đến hàng (.+?) được (.+)$/.exec(s); assert.ok(m && HANG[m[1]] !== undefined, "ý lạ: " + s); const k = HANG[m[1]]; return fmtDec(roundTo(v, k), Math.max(k, 0)) === m[2]; });
   }, more: (q) => assert.ok(q.x.includes("được 2 695,47")) },
-  { has: "45 học sinh, trong đó có 18 học sinh nữ", right: () => toNum(mul(div(F(18), F(45)), F(100))), more: (q) => assert.equal(q.unit, "%") },
-  { has: "40 000 000 đồng với lãi suất 5%", right: () => fmtInt(ev("40 000 000 · (100 + 5)/100")) + " đồng", more: (q) => assert.equal(q.o[1], fmtInt(ev("40 000 000 · 5/100")) + " đồng", "nhiễu: chỉ tiền lãi") },
-  { has: "đánh dấu hai điểm phân biệt M và N", right: () => "Chỉ một đường thẳng" },
-  { has: "Khẳng định nào dưới đây đúng?", right: (q) => { // hai đường thẳng cắt nhau tại I
-    assert.equal(q.o[0], "Hai đường thẳng a và b cắt nhau tại điểm I");
-    const L = lines(q.svg).filter((l) => l.w === 2); assert.equal(L.length, 2, "hai đường thẳng");
-    const I = diem(q.svg, ["I"]).I, [u, v] = L;
-    assert.ok(Math.abs(cross(subv(u.b, u.a), subv(v.b, v.a))) > 1e-6, "a và b không song song");
-    assert.ok(thuoc(I, u) && thuoc(I, v), "I nằm trên cả hai đường thẳng");
-    [["a", u], ["b", v]].forEach(([n, l]) => assert.ok(Math.min(dist(nhan(q.svg, n), l.a), dist(nhan(q.svg, n), l.b)) < 12, "nhãn " + n + " ở đầu đường thẳng"));
-    return q.o[0];
+  { has: "bãi đỗ xe có 80 chỗ, trong đó 52 chỗ đã có xe", right: () => toNum(mul(div(F(52), F(80)), F(100))), more: (q) => assert.equal(q.unit, "%") },
+  { has: "pha 75 g đường với 125 g nước", right: () => pct(F(75), F(75 + 125)), more: (q) => assert.deepEqual(q.o.slice(1, 3), [pct(F(75), F(125)), pct(F(125), F(75 + 125))], "nhiễu: so với nước; phần của nước") },
+  { has: "Đường thẳng m đi qua hai điểm E và F. Tên nào dưới đây không phải", right: (q) => { // tên đúng: chữ cái thường m, hoặc hai điểm E, F viết theo thứ tự nào cũng được
+    const m = q.o.filter((o) => !["m", "EF", "FE"].includes(o.replace("Đường thẳng ", ""))); assert.equal(m.length, 1); return m[0];
+  } },
+  { has: "Điểm K là giao điểm của những đường thẳng nào", right: (q) => { // những đường thẳng cùng đi qua K
+    const L = lines(q.svg).filter((l) => l.w === 2), p = diem(q.svg, ["I", "K"]); assert.equal(L.length, 3, "ba đường thẳng");
+    const ten = Object.fromEntries(["a", "b", "c"].map((n) => { const at = nhan(q.svg, n), l = L.filter((l) => Math.min(dist(at, l.a), dist(at, l.b)) < 12); assert.equal(l.length, 1, "nhãn " + n + " ở đầu một đường thẳng"); return [n, l[0]]; }));
+    const qua = (P) => Object.keys(ten).filter((n) => thuoc(P, ten[n])); assert.ok(q.x.includes(`a cắt b tại điểm I`) && qua(p.I).join() === "a,b");
+    return qua(p.K).join(" và ");
   } },
   { has: "Cho 4 đường thẳng đôi một cắt nhau", right: () => String(C2(4)), more: (q) => assert.ok(q.x.includes("4 · 3 : 2 = 6")) },
   { has: "trung điểm của đoạn thẳng AB và AB = 14 cm", right: () => String(14 / 2) },
@@ -249,37 +248,37 @@ const de2 = [
 ];
 // câu riêng của đề ngẫu nhiên
 const own = [
-  { has: "2/5; −6/15; 4/10; −8/−20", right: (q) => { assert.deepEqual(q.o, ["2/5 = 4/10", "−6/15 = −2/5", "−8/−20 = 2/5", "2/5 = −6/15"]); return q.o.map((s) => stmt(s)); } },
+  { has: "4/9; −12/27; 8/18; −20/−45", right: (q) => { assert.deepEqual(q.o, ["4/9 = 8/18", "4/9 = −12/27", "−12/27 = −4/9", "−20/−45 = 4/9"]); return q.o.map((s) => stmt(s)); } },
   { has: "Phân số nào dưới đây là phân số tối giản", right: (q) => { const m = q.o.filter((o) => { const f = fr(o); return gcd(+o.split("/")[0], +o.split("/")[1]) === 1 && f.d > 1; }); assert.equal(m.length, 1); return m[0]; } },
   { has: "3/8 = ___/40", right: () => { const v = mul(fr("3/8"), F(40)); assert.ok(isInt(v)); return String(v.n); } },
   { has: "Nối mỗi phân số ở cột trái với phân số bằng nó", right: (q) => q.l.map((l) => { const m = q.r.filter((r) => eq(fr(r), fr(l))); assert.equal(m.length, 1, l); return m[0]; }),
     more: (q) => q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((l) => eq(fr(l), fr(r))), "ô thừa " + r + " không bằng phân số nào")) },
   { has: "x/15 = −4/5", right: () => { const x = mul(fr("−4/5"), F(15)); assert.ok(isInt(x)); return x.n; } },
-  { has: "So sánh phần tô màu của hai hình", right: (q) => {
+  { has: "Hai cái sân bằng nhau, mỗi sân chia đều thành nhiều phần", right: (q) => {
     const t = toMau(q.svg); assert.deepEqual([t.a.n, t.a.k, t.b.n, t.b.k], [6, 4, 9, 6], "hình a 4/6, hình b 6/9 (lời giải)");
     const a = F(t.a.k, t.a.n), b = F(t.b.k, t.b.n), c = cmp(a, b);
     assert.ok(q.o[3].includes("một nửa") && !eq(a, F(1, 2)), "nhiễu: một nửa");
     return c === 0 ? q.o[0] : c > 0 ? q.o[1] : q.o[2];
   } },
-  { has: "Quy đồng mẫu hai phân số 5/6 và −7/8 với mẫu chung 24", right: () => ["5/6", "−7/8"].map((s) => { const v = mul(fr(s), F(24)); assert.ok(isInt(v)); return fmtInt(v) + "/24"; }).join(" và ") },
+  { has: "Quy đồng mẫu hai phân số 4/9 và −5/12 với mẫu chung 36", right: () => ["4/9", "−5/12"].map((s) => { const v = mul(fr(s), F(36)); assert.ok(isInt(v)); return fmtInt(v) + "/36"; }).join(" và ") },
   { has: "Hỗn số 3 2/7 bằng phân số 23/7", right: () => eq(fr("3 2/7"), fr("23/7")) },
   { has: "Sắp xếp các số sau theo thứ tự từ bé đến lớn", right: (q) => q.o.slice().sort((a, b) => cmp(fr(a), fr(b))), more: (q) => assert.equal(new Set(q.o.map((o) => toNum(fr(o)))).size, q.o.length) },
   { has: "−5/12 < x/12 < −3/12", right: () => { const m = []; for (let x = -20; x <= 20; x++) if (cmp(fr("−5/12"), F(x, 12)) < 0 && cmp(F(x, 12), fr("−3/12")) < 0) m.push(x); assert.equal(m.length, 1); return m[0]; } },
-  { has: "Quan sát hai hình chữ nhật bằng nhau", right: (q) => {
-    const t = toMau(q.svg); assert.deepEqual([t.a.n, t.a.k, t.b.n, t.b.k], [8, 5, 4, 3], "hình a 5/8, hình b 3/4 (lời giải)");
+  { has: "Bức tường a và bức tường b bằng nhau, được chia đều", right: (q) => {
+    const t = toMau(q.svg); assert.deepEqual([t.a.n, t.a.k, t.b.n, t.b.k], [12, 7, 3, 2], "hình a 7/12, hình b 2/3 (lời giải)");
     const a = F(t.a.k, t.a.n), b = F(t.b.k, t.b.n), c = cmp(a, b);
-    assert.ok(q.o[3].includes("nhỏ hơn một nửa") && cmp(a, F(1, 2)) > 0, "nhiễu: nhỏ hơn một nửa phải sai");
+    assert.ok(q.o[3].includes("chưa sơn được một nửa") && cmp(a, F(1, 2)) > 0, "nhiễu: chưa được một nửa phải sai");
     return c < 0 ? q.o[0] : c > 0 ? q.o[1] : q.o[2];
   } },
-  { has: "Mỗi phép tính với phân số sau đúng hay sai?", right: (q) => { assert.deepEqual(q.o, ["1/5 + 2/5 = 3/5", "−4/9 + 4/9 = 0", "3/7 − 5/7 = 2/7", "1/4 + 1/3 = 2/7"]); return q.o.map((s) => stmt(s)); }, more: (q) => assert.ok(q.x.includes("= −2/7") && q.x.includes("= 7/12")) },
+  { has: "Mỗi phép tính với phân số sau đúng hay sai?", right: (q) => { assert.deepEqual(q.o, ["1/5 + 2/5 = 3/5", "−7/15 + 7/15 = 0", "4/11 − 9/11 = 5/11", "1/4 + 1/3 = 2/7"]); return q.o.map((s) => stmt(s)); }, more: (q) => assert.ok(q.x.includes("= −5/11") && q.x.includes("= 7/12")) },
   { has: "7/10 − 3/10", right: () => fmtF(ev("7/10 − 3/10")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("7/10 − 3/10")))) },
   { has: "x − 2/5 = −1/10", right: () => fmtAns(ev("−1/10 + 2/5")) },
   { has: "Nối mỗi phép tính với phân số ở cột trái", right: (q) => q.l.map((e) => { const m = q.r.filter((r) => eq(fr(r), ev(e))); assert.equal(m.length, 1, e); return m[0]; }),
     more: (q) => q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((e) => eq(ev(e), fr(r))))) },
   { has: "3/8 + (−5/7) + 5/8 + (−2/7) + 2/9", right: () => fmtAns(ev("3/8 + (−5/7) + 5/8 + (−2/7) + 2/9")), more: () => { assert.ok(eq(ev("3/8 + 5/8"), F(1)) && eq(ev("−5/7 + (−2/7)"), F(-1))); } },
   { has: "trồng rau trên 3/8 mảnh vườn, trồng hoa trên 1/6", right: () => fmtAns(ev("1 − (3/8 + 1/6)")), more: (q) => assert.ok(q.x.includes("= 13/24")) },
-  { has: "a = 3/4 và b = −2/5", right: (q) => { const vars = { a: fr("3/4"), b: fr("−2/5") }; assert.deepEqual(q.o.slice(0, 2).concat(q.o[3]), ["a · b = −3/10", "a : b = −15/8", "b · b = −4/25"]);
-    assert.equal(q.o[2], "Phân số nghịch đảo của b là −5/2"); return [stmt(q.o[0], vars), stmt(q.o[1], vars), eq(mul(vars.b, fr("−5/2")), F(1)), stmt(q.o[3], vars)]; } },
+  { has: "x = 3/5 và y = −2/7", right: (q) => { const vars = { x: fr("3/5"), y: fr("−2/7") }; assert.deepEqual([q.o[0]].concat(q.o.slice(2)), ["x · y = −6/35", "y · y = −4/49", "x : y = −21/10"]);
+    assert.equal(q.o[1], "Phân số nghịch đảo của y là −7/2"); return [stmt(q.o[0], vars), eq(mul(vars.y, fr("−7/2")), F(1)), stmt(q.o[2], vars), stmt(q.o[3], vars)]; } },
   { has: "5/6 : 10/3", right: () => fmtF(ev("5/6 : 10/3")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("5/6 : 10/3")))) },
   { has: "2/3 · x − 1/6 = 1/2", right: () => { const x = div(ev("1/2 + 1/6"), fr("2/3")); assert.ok(isInt(x)); return x.n; } },
   { has: "mỗi giờ đi được 9/2 km", right: () => fmtAns(ev("15/4 : 9/2")), more: (q) => assert.ok(q.x.includes("30/36")) },
@@ -289,11 +288,11 @@ const own = [
     return [eq(nu, F(16)), eq(nam, F(20)), eq(div(nam, F(36)), fr("5/9")), eq(div(nu, nam), fr("5/4"))];
   }, more: (q) => assert.ok(q.x.includes("16/20 = 4/5")) },
   { has: "2/3 của số đó bằng 18", right: () => fmtAns(ev("18 : 2/3")) },
-  { has: "Nối mỗi yêu cầu ở cột trái", right: (q) => q.l.map((l) => {
+  { has: "Nối mỗi số cần tìm ở cột trái", right: (q) => q.l.map((l) => {
     let m = /^(\d+\/\d+) của (\d+)$/.exec(l); if (m) return fmtAns(mul(fr(m[1]), F(+m[2])));
-    m = /^Số có (\d+\/\d+) bằng (\d+)$/.exec(l); assert.ok(m, l); return fmtAns(div(F(+m[2]), fr(m[1])));
-  }), more: (q) => assert.ok(!["12", "18", "75", "32"].includes(q.r[4])) },
-  { has: "đã bán được 3/7 số trứng mang đi thì còn lại 28 quả", right: () => toNum(ev("28 : (1 − 3/7)")), more: (q) => assert.ok(q.x.includes("28 · 7/4 = 49")) },
+    m = /^Số mà (\d+\/\d+) của nó bằng (\d+)$/.exec(l); assert.ok(m, l); return fmtAns(div(F(+m[2]), fr(m[1])));
+  }), more: (q) => assert.ok(q.r.length === 5 && !q.r.slice(0, 4).includes(q.r[4]), "một ô thừa") },
+  { has: "số cây nhãn bằng 7/10 số cây vải và ít hơn số cây vải 24 cây", right: () => toNum(ev("24 : (1 − 7/10)")), more: (q) => assert.ok(q.x.includes("1 − 7/10 = 3/10") && q.x.includes("24 · 10/3 = 80")) },
   { has: "chiều dài 30 m, chiều rộng bằng 3/5 chiều dài. Người ta dành 2/9", essay: (q) => {
     const rong = ev("30 · 3/5"), S = mul(F(30), rong), ao = mul(S, fr("2/9")), cay = sub(S, ao), rb = q.rubric.map((c) => c.c).join(" | ");
     [`30 · 3/5 = ${fmtInt(rong)} (m)`, `30 · ${fmtInt(rong)} = ${fmtInt(S)} (m²)`, `${fmtInt(S)} · 2/9 = ${fmtInt(ao)} (m²)`, `${fmtInt(S)} − ${fmtInt(ao)} = ${fmtInt(cay)} (m²)`].forEach((s) => { assert.ok(rb.includes(s), "thang chấm thiếu " + s); assert.ok(q.x.includes(s), "gợi ý thiếu " + s); });
@@ -307,7 +306,7 @@ const own = [
   } },
   { has: "Nối mỗi phân số ở cột trái với số thập phân bằng nó", right: (q) => q.l.map((l) => { const m = q.r.filter((r) => eq(fr(r), fr(l))); assert.equal(m.length, 1, l); return m[0]; }),
     more: (q) => q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((l) => eq(fr(l), fr(r))))) },
-  { has: "Số thập phân −12,5 viết dưới dạng phân số thập phân", right: (q) => { const m = q.o.filter((o) => /^−?\d+\/10+$/.test(o) && eq(fr(o), fr("−12,5"))); assert.equal(m.length, 1); return m[0]; } },
+  { has: "Số thập phân −12,5 viết dưới dạng phân số thập phân", right: (q) => { const m = q.o.filter((o) => /^−?[\d ]+\/10+$/.test(o) && eq(fr(o), fr("−12,5"))); assert.equal(m.length, 1); return m[0]; } },
   { has: "Số thập phân 0,36 bằng phân số tối giản", right: (q) => { const m = q.o.filter((o) => eq(fr(o), fr("0,36"))); assert.equal(m.length, 1); assert.equal(gcd(...m[0].split("/").map(Number)), 1); return m[0]; } },
   { has: "Sắp xếp các số thập phân sau theo thứ tự từ bé đến lớn", right: (q) => q.o.slice().sort((a, b) => cmp(fr(a), fr(b))), more: (q) => assert.equal(new Set(q.o.map((o) => toNum(fr(o)))).size, q.o.length) },
   { has: "Mỗi phép tính với số thập phân sau đúng hay sai?", right: (q) => { assert.deepEqual(q.o, ["0,5 + 0,25 = 0,75", "(−1,2) − 0,8 = −2", "0,2 · 0,3 = 0,6", "4,5 : 0,5 = 9"]); return q.o.map((s) => stmt(s)); }, more: (q) => assert.ok(q.x.includes("= 0,06")) },
@@ -329,17 +328,15 @@ const own = [
   { has: "sau khi giảm 20% là 2 400 000 đồng", right: () => toNum(ev("2 400 000 : (100 − 20)/100")), more: (q) => assert.ok(q.x.includes("= 3 000 000")) },
   { has: "giá 5 000 000 đồng và bán hết lô hàng đó được 5 600 000 đồng", right: () => pct(sub(F(5600000), F(5000000)), F(5000000)), more: (q) => assert.ok(q.x.includes("= 600 000")) },
   { has: "1 500 học sinh, trong đó 48% là học sinh nữ", right: () => { const nu = ev("1 500 · 48/100"), nam = sub(F(1500), nu); return toNum(sub(nam, nu)); }, more: (q) => assert.ok(q.x.includes("= 720") && q.x.includes("= 780")) },
-  { has: "ba điểm P, Q, R cùng nằm trên một đường thẳng, điểm S không nằm trên", right: (q) => {
-    assert.deepEqual(q.o, ["Điểm Q nằm giữa hai điểm P và R", "Hai tia QP và QR là hai tia đối nhau", "Hai điểm P và Q nằm cùng phía đối với điểm R", "Điểm S nằm giữa hai điểm P và R"]);
-    const L = duongThang(q.svg), p = diem(q.svg, ["P", "Q", "R", "S"]); ["P", "Q", "R"].forEach((n) => assert.ok(thuoc(p[n], L))); assert.ok(!thuoc(p.S, L), "S nằm ngoài đường thẳng");
-    const cungPhia = (a, b, o) => dot(subv(a, o), subv(b, o)) > 0;
-    return [namGiua(p.Q, p.P, p.R), doiNhau(p.Q, p.P, p.R), cungPhia(p.P, p.Q, p.R), namGiua(p.S, p.P, p.R)];
+  { has: "vị trí bốn trạm xe buýt K, L, M, N trên một con đường thẳng", right: (q) => {
+    assert.deepEqual(q.o, ["Điểm L nằm giữa hai điểm M và N", "Hai điểm L và N nằm khác phía đối với điểm M", "Có đúng hai trạm nằm giữa trạm K và trạm N", "Hai tia LK và LN là hai tia đối nhau"]);
+    const L = duongThang(q.svg), p = diem(q.svg, ["K", "L", "M", "N"]); Object.values(p).forEach((x) => assert.ok(thuoc(x, L), "bốn trạm trên con đường"));
+    return [namGiua(p.L, p.M, p.N), namGiua(p.M, p.L, p.N), ["L", "M"].filter((n) => namGiua(p[n], p.K, p.N)).length === 2, doiNhau(p.L, p.K, p.N)];
   } },
-  { has: "điểm B nằm giữa hai điểm A, C. Khẳng định nào dưới đây sai", right: (q) => { // dựng A, B, C trên trục số: A = 0, B = 1, C = 3
-    const A = [0, 0], B = [1, 0], C = [3, 0], cungPhia = (a, b, o) => dot(subv(a, o), subv(b, o)) > 0;
-    assert.deepEqual(q.o, ["Điểm A nằm giữa hai điểm B và C", "Hai tia BA và BC là hai tia đối nhau", "Tia AB còn được gọi là tia AC", "Hai điểm B và C nằm cùng phía đối với điểm A"]);
-    const truth = [namGiua(A, B, C), doiNhau(B, A, C), cungPhia(B, C, A), cungPhia(B, C, A)];
-    assert.equal(truth.filter((x) => !x).length, 1); return q.o[truth.indexOf(false)];
+  { has: "Điểm I nằm giữa hai điểm T và U. Tia nào dưới đây không chứa điểm U", right: (q) => { // dựng T, I, U trên trục số: T = 0, I = 1, U = 3
+    const X = { T: 0, I: 1, U: 3 }, chua = (a, b, c) => c === a || Math.sign(X[c] - X[a]) === Math.sign(X[b] - X[a]); // tia ab chứa điểm c
+    const m = q.o.filter((o) => { const k = /^Tia (\w)(\w)$/.exec(o); assert.ok(k, "tia lạ: " + o); return !chua(k[1], k[2], "U"); });
+    assert.equal(m.length, 1); return m[0];
   } },
   { has: "Tia OM còn được gọi là tia nào", right: (q) => {
     const L = duongThang(q.svg), p = diem(q.svg, ["O", "M"]); assert.ok(thuoc(p.O, L) && thuoc(p.M, L));
@@ -347,7 +344,7 @@ const own = [
     const veY = dot(subv(p.M, p.O), subv(L.b, p.O)) > 0; // M nằm về phía y so với O
     return "Tia O" + (veY ? "y" : "x");
   } },
-  { has: "được tất cả 21 đường thẳng. Vậy n", right: () => { const m = []; for (let n = 2; n <= 50; n++) if (C2(n) === 21) m.push(n); assert.equal(m.length, 1); return String(m[0]); } },
+  { has: "Nam vẽ được tất cả 21 đường thẳng. Vậy n", right: () => { const m = []; for (let n = 2; n <= 50; n++) if (C2(n) === 21) m.push(n); assert.equal(m.length, 1); return String(m[0]); } },
   { has: "6 điểm phân biệt, trong đó có đúng 4 điểm thẳng hàng", right: () => String(C2(6) - C2(4) + 1), more: (q) => assert.ok(q.x.includes("6 · 5 : 2 = 15") && q.x.includes("4 · 3 : 2 = 6")) },
   { has: "Mỗi ô vuông trong hình có cạnh 1 cm. Nối mỗi đoạn thẳng", right: (q) => {
     const c = oLuoi(q.svg), seg = lines(q.svg).filter((l) => l.w === 3), p = diem(q.svg, ["A", "B", "C", "D", "E", "F"]);
@@ -370,10 +367,10 @@ const own = [
     ["MN = 7 − 3 = " + MN + " (cm)", "OP = OM = 3 cm", "O là trung điểm của đoạn thẳng PM"].forEach((s) => assert.ok(q.x.includes(s), "gợi ý thiếu " + s));
     assert.equal(sum(q.rubric.map((c) => fr(String(c.p).replace(".", ",")))).n, 1, "thang chấm cộng lại bằng 1");
   } },
-  { has: "AB = 14 cm. Điểm C nằm giữa hai điểm A và B sao cho AC = 6 cm", essay: (q) => {
-    const CB = 14 - 6, MC = 6 / 2, CN = CB / 2, MN = MC + CN, rb = q.rubric.map((c) => c.c).join(" | ");
-    [`CB = AB − AC = 14 − 6 = ${CB} (cm)`, `MC = AC : 2 = ${MC} (cm)`, `CN = CB : 2 = ${CN} (cm)`, `MN = MC + CN = ${MC} + ${CN} = ${MN} (cm)`].forEach((s) => assert.ok(rb.includes(s), "thang chấm thiếu " + s));
-    [`CB = 14 − 6 = ${CB} (cm)`, `6 : 2 = ${MC} (cm)`, `${CB} : 2 = ${CN} (cm)`, `${MC} + ${CN} = ${MN} (cm)`].forEach((s) => assert.ok(q.x.includes(s), "gợi ý thiếu " + s));
+  { has: "CD = 15 cm. Điểm E nằm giữa hai điểm C và D sao cho CE = 7 cm", essay: (q) => {
+    const ED = 15 - 7, EI = ED / 2, CI = 7 + EI, FI = 3 + CI, rb = q.rubric.map((c) => c.c).join(" | "); // thứ tự F, C, E, I, D
+    [`ED = CD − CE = 15 − 7 = ${ED} (cm)`, `EI = ED : 2 = ${ED} : 2 = ${EI} (cm)`, `CI = CE + EI = 7 + ${EI} = ${CI} (cm)`, `FI = FC + CI = 3 + ${CI} = ${FI} (cm)`].forEach((s) => assert.ok(rb.includes(s), "thang chấm thiếu " + s));
+    [`ED = 15 − 7 = ${ED} (cm)`, `EI = ED : 2 = ${ED} : 2 = ${EI} (cm)`, `CI = CE + EI = 7 + ${EI} = ${CI} (cm)`, `FI = FC + CI = 3 + ${CI} = ${FI} (cm)`, `Đáp số: a) ${ED} cm; b) ${FI} cm`].forEach((s) => assert.ok(q.x.includes(s), "gợi ý thiếu " + s));
   } }
 ];
 
@@ -405,6 +402,37 @@ assert.ok(eq(ev("−8/−20"), F(2, 5)) && eq(ev("(−1,2) − 0,8"), F(-2)) && 
 assert.throws(() => ev("2 3/4 · 4"), "hỗn số không đọc bằng ev (chỉ fr)");
 assert.ok(stmt("1/2 + 1/3 = 5/6") && !stmt("1/2 + 1/3 = 2/5") && stmt("−0,5 < −0,45") && !stmt("2,09 > 2,1"));
 assert.equal(fmtDec(roundTo(fr("24,037"), 1), 1), "24,0"); assert.equal(fmtDec(roundTo(fr("2 156,8"), -1)), "2 160"); assert.equal(fmtDec(roundTo(fr("−7,86"), 1), 1), "−7,9"); assert.equal(mixed(fr("23/5")), "4 3/5");
+
+/* ---------- luật thêm ở Phiên RS6-1 (kho này viết trước khi có các luật dưới đây, rà soát đợt 2 mới sửa) ----------
+   Đáp án đúng không dài hơn hẳn các lựa chọn sai, là lựa chọn dài nhất ở không quá một phần ba số câu; câu đúng/sai có cả câu Đúng và
+   câu Sai; kiểu Đ/S của các câu đúng/sai 4 ý không lặp quá một phần ba, có câu mở đầu bằng ý sai; tên hình (<title>, trình đọc màn hình
+   đọc) không nói sẵn quan hệ mà câu hỏi hỏi, không chứa đáp án; đơn vị viết như sách (kilôgam, kilômét, xentimét), gọi người làm bài là “bạn”. */
+const QUAN_HE = /thẳng hàng|nằm giữa|khác phía|cùng phía|cắt nhau|song song|trung điểm|giao điểm|đối nhau|trùng nhau|bằng nhau|góc (?:nhọn|vuông|tù|bẹt)|điểm trong/gu;
+const tenHinh = (q) => (/<title>([^<]*)<\/title>/.exec(q.svg) || [])[1] || "";
+const loiTenHinh = (q) => { // những chỗ tên hình nói sẵn điều câu hỏi hỏi
+  const t = tenHinh(q).toLowerCase(), de = q.q.toLowerCase(), da = q.type === "mc" ? [q.o[0]] : q.type === "tf4" ? q.o : [];
+  return (t ? [] : ["thiếu tên hình"]).concat((t.match(QUAN_HE) || []).filter((w) => !de.includes(w)), da.filter((o) => t.includes(o.toLowerCase())));
+};
+const luatRS = (K) => {
+  const mc = K.filter((q) => q.type === "mc"), dai = (q) => Math.max(...q.o.slice(1).map((o) => o.length));
+  mc.forEach((q) => assert.ok(q.o[0].length <= Math.max(1.2 * dai(q), dai(q) + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + q.q.slice(0, 60)));
+  const nhat = mc.filter((q) => q.o[0].length > dai(q)).length; assert.ok(nhat <= mc.length / 3, `đáp án đúng là lựa chọn dài nhất ở ${nhat}/${mc.length} câu`);
+  assert.equal(new Set(K.filter((q) => q.type === "tf").map((q) => q.a)).size, 2, "câu đúng/sai của kho có cả câu Đúng và câu Sai");
+  const tf4 = K.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join("")), lap = Math.max(...tf4.map((k) => tf4.filter((x) => x === k).length));
+  assert.ok(lap <= Math.ceil(tf4.length / 3) && tf4.some((k) => k[0] === "S"), "kiểu Đ/S lặp nhiều quá: " + tf4.join(", "));
+  // câu bốn ý: nhãn ý trên màn hình là a), b), c), d) nên không đặt tên số, tên đường thẳng là a, b, c, d; lời giải ghi “a) Đúng: …”, không để
+  // “(sai)” sau một câu đúng (góp ý của lượt giải mù)
+  K.filter((q) => q.type === "tf4").forEach((q) => { q.o.forEach((o) => assert.ok(!/(?<![\p{L}\d])[abcd](?![\p{L}\d)])/u.test(o), "tên trùng nhãn ý: " + o)); assert.ok(!/\((?:đúng|sai)\)/.test(q.x), "lời giải ghi (đúng), (sai) sau câu: " + q.x.slice(0, 60)); });
+  // “5 200/80” trông như hỗn số: tử từ 1 000 mà mẫu nhỏ thì viết (52 · 100)/80
+  K.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], (q.rubric || []).map((c) => c.c)).forEach((t) => assert.ok(!/(?<![\d,])\d{1,3} \d{3}\/\d{1,3}(?!\d| \d)/.test(t), "phân số trông như hỗn số: " + t.slice(0, 80))));
+  K.filter((q) => q.svg).forEach((q) => assert.deepEqual(loiTenHinh(q), [], "tên hình nói sẵn đáp án: " + tenHinh(q)));
+  K.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], (q.rubric || []).map((c) => c.c)).forEach((t) => {
+    assert.ok(!/ki-lô-|xen-ti-mét|mi-li-mét|thỏa mãn/iu.test(t), "viết như sách (kilôgam, kilômét, xentimét, thoả mãn): " + t.slice(0, 60));
+    assert.ok(!/(?<![\p{L}])em(?![\p{L}])(?! (bé|nhỏ|gái|trai|út|họ))/iu.test(t), "gọi người làm bài là “bạn”: " + t.slice(0, 60));
+  }));
+};
+luatRS(pool.questions);
+assert.deepEqual(loiTenHinh({ type: "mc", q: "Khẳng định nào dưới đây đúng?", o: ["Hai đường thẳng a và b cắt nhau tại điểm I"], svg: "<svg><title>Hai đường thẳng a và b cắt nhau tại điểm I</title></svg>" }), ["cắt nhau", "Hai đường thẳng a và b cắt nhau tại điểm I"], "tự thử với tên hình cũ");
 
 /* ---------- mức độ và ma trận ---------- */
 assert.ok(pool.questions.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");

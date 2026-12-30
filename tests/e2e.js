@@ -4483,7 +4483,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   step("partition fills: contrast at least 3:1 (L51)");
   /* Phiên 9y (L51; docs/SUA-LOI-CHAY-THU.md, mục 2): ba hình chia phần mẫu (lớp 4: toan4-ck2-de1 câu 8, thanh sô-cô-la 9 phần tô 4; lớp 5:
      toan5-ck1-ngau-nhien câu riêng 3, ba hình chữ nhật 4 phần tô 11 phần; lớp 6: toan6-gk2-ngau-nhien câu riêng 11, hai hình chữ nhật tô
-     5/8 và 3/4), nạp bằng tests/nap-de.js, vẽ qua Quiz.svg trong ô .qcard > .qfig như màn làm đề (rộng 328px = 360 − 2 × 16), 360px, sáng
+     7/12 và 2/3), nạp bằng tests/nap-de.js, vẽ qua Quiz.svg trong ô .qcard > .qfig như màn làm đề (rộng 328px = 360 − 2 × 16), 360px, sáng
      và tối. Mỗi hình, mỗi nhóm ô cùng cỡ có ô tô, ô không tô: màu đã vẽ của phần tô (fill, fill-opacity đã tính của ô, trộn lên màu nền đã
      tính của thẻ cha gần nhất có nền, tức nền của ô hình), phần không tô (nền đó) và nét kẻ (stroke, stroke-opacity trộn lên nền); đọc thêm
      điểm ảnh ở giữa một ô tô, một ô không tô trên ảnh chụp ô hình (lệch màu tính không quá 3 mỗi kênh). Tương phản phần tô/phần không tô,
