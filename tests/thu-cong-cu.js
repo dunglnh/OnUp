@@ -167,31 +167,33 @@ try {
     [": soạn sẵn sách", (q, t, K) => { K.tim("tiết kiệm sức lực").x += " Nên soạn sẵn sách vở từ hôm trước."; }],
     ["gdcd7-", (q, t, K) => { q[2].x += " " + K.BANKS.find((b) => b.id === "gdcd7-gk2-de1").questions[0].q; }]
   ].forEach(([cum, doi]) => assert.ok(loiCai(doi).includes(cum), `luat-kho.js phải báo “${cum}”`));
-  // phần Tiếng Anh (tests/doc-ta.js, Phiên RS6-2): câu đúng thì qua; đáp án phát âm sai, hai lựa chọn cùng hợp, phiên âm sai, hỏi lại một điểm ngữ pháp, dạng của từ sai, chữ trích không có trong đoạn thì báo
-  const TA = require("./doc-ta.js"), AM = { ready: "ˈredi", team: "tiːm", beach: "biːtʃ", clean: "kliːn", head: "hed", machine: "məˈʃiːn", garden: "ˈɡɑːdn", kitchen: "ˈkɪtʃɪn", window: "ˈwɪndəʊ" };
-  const khoTA = (ds) => ({ ma: "thử", p: { file: "thử" }, BANKS: [], cau: ds, d1: { questions: ds }, d2: { questions: [] }, ten: (q) => "de1#" + (ds.indexOf(q) + 1), doan: () => ({ text: "We swim in the sea." }) });
-  const ea = (o, x) => ({ topic: "Pronunciation", type: "mc", q: "Which word has the letters ea pronounced differently from the others?", o, x }), xEa = "In ready /ˈredi/, the letters ea are pronounced /e/. In team, beach and clean, they are pronounced /iː/.";
-  const un = (q, o) => ({ topic: "Unit 1 · Test", type: "mc", q, o, x: "" }), dien = (q, a) => ({ topic: "Unit 1 · Test", type: "fill", q: "Write the correct form of the verb in brackets. " + q, ans: [a], x: a + "." });
-  assert.equal(TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], xEa), { topic: "Pronunciation", type: "mc", q: "Choose the word with a different stress pattern.", o: ["machine", "garden", "kitchen", "window"], x: "" }]), AM), 2);
-  assert.equal(TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stopped"), dien("Did you ___ (swim) there?", "swim"), dien("If Nam ___ (not bring) it, we can't play.", "doesn't bring"), dien("This box is ___ (heavy) than that one.", "heavier")])), 4);
-  [["đáp án khác kết quả tính lại", () => TA.soatPhatAm(khoTA([ea(["team", "ready", "beach", "clean"], xEa)]), AM)], ["đúng một lựa chọn hợp, có 0", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "head", "clean"], xEa)]), AM)],
-    ["khác bảng", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], xEa.replace("ˈredi", "ˈriːdi"))]), AM)], ["lời giải nói “clean” có âm /e/", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], "Ready and clean have the sound /e/.")]), AM)],
-    ["hỏi lại điểm so", () => TA.soatDiem(khoTA([un("a ___", ["so"]), un("b ___", ["so"])]), { de1: { 1: "so", 2: "so" }, de2: {} })], ["đáp án khác kết quả tính lại", () => TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stoped")]))],
-    ["không có trong đoạn đọc", () => TA.soatTrichDoc(khoTA([{ p: "a", x: "The text says: We swim in the lake." }]))]
-  ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-ta.js phải báo “${cum}”`));
-  // phần Ngữ văn (tests/doc-tu.js, Phiên RS6-2): từ láy, từ ghép, cụm từ, trạng ngữ, chữ trích, thứ tự sự việc, thang chấm
-  const TU = require("./doc-tu.js"), LOAI = { danh: ["thuyền"], "động": ["gặt"], "tính": ["cao"] }, muc = (topic, q, o, a) => Object.assign({ topic, type: a ? "tf4" : "mc", q, o, x: "" }, a ? { a } : {});
-  assert.deepEqual(["rì rầm", "lao xao", "học hỏi", "bà nội", "kéo"].map((t) => TU.kieuTu(t, ["học hỏi"])), ["láy", "láy", "ghép", "ghép", "đơn"], "doc-tu.js: kiểu từ");
-  assert.equal(TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Từ nào dưới đây là từ láy?", ["rì rầm", "bà nội", "xóm làng", "kéo"]), muc("Từ đơn và từ phức", "Mỗi nhận xét sau về các từ trong câu «Gió lao xao.» đúng hay sai?", ["“lao xao” là từ láy.", "“gió” là từ phức."], [true, false])]), { ghep: [] }), 3);
-  assert.equal(TU.soatCum(khoTA([muc("Cụm danh từ, cụm động từ, cụm tính từ", "Cụm từ nào dưới đây là cụm động từ?", ["đang gặt lúa", "những thuyền nan", "rất cao"])]), LOAI), 1);
-  assert.equal(TU.soatTrangNgu(khoTA([muc("Trạng ngữ", "Trạng ngữ trong câu «Các bạn, sau giờ học, ở lại quét lớp.» đứng ở vị trí nào?", ["Giữa câu", "Đầu câu", "Cuối câu"])]), ["sau giờ học"]), 1);
-  const viet = (rubric, x) => Object.assign({ type: "essay", topic: "Viết", q: "Viết đoạn văn (khoảng 5–10 chữ)", x }, { rubric: rubric.map((d) => ({ c: "ý", p: d })) });
-  assert.equal(TU.soatViet(khoTA([viet([3, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4), 1);
-  [["đúng một lựa chọn hợp", () => TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Từ nào dưới đây là từ láy?", ["bà nội", "rì rầm", "xóm làng"])]), { ghep: [] })], ["tính lại được Sai", () => TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Các từ trong câu «Học hỏi.»", ["“học hỏi” là từ láy."], [true])]), { ghep: ["học hỏi"] })],
-    ["đúng một lựa chọn hợp", () => TU.soatCum(khoTA([muc("Cụm danh từ, cụm động từ, cụm tính từ", "Cụm từ nào dưới đây là cụm tính từ?", ["đang gặt lúa", "rất cao"])]), LOAI)], ["không có trong đoạn đọc", () => TU.soatTrich(khoTA([{ p: "a", type: "mc", x: "Văn bản kể: “We swim in the lake.”" }].map((q) => q)))],
-    ["thứ tự các ô khác thứ tự", () => TU.soatThuTu(khoTA([{ p: "a", type: "order", o: ["biển", "bơi"] }]), [["biển", "sea"], ["bơi", "swim"]])], ["thang chấm cộng được 3", () => TU.soatViet(khoTA([viet([2, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4)],
-    ["bài tham khảo 2 chữ", () => TU.soatViet(khoTA([viet([4], "Đoạn văn tham khảo: Hôm nay.")]), 4)]
-  ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-tu.js phải báo “${cum}”`));
+  {
+    // phần Tiếng Anh (tests/doc-ta.js, Phiên RS6-2): câu đúng thì qua; đáp án phát âm sai, hai lựa chọn cùng hợp, phiên âm sai, hỏi lại một điểm ngữ pháp, dạng của từ sai, chữ trích không có trong đoạn thì báo
+    const TA = require("./doc-ta.js"), AM = { ready: "ˈredi", team: "tiːm", beach: "biːtʃ", clean: "kliːn", head: "hed", machine: "məˈʃiːn", garden: "ˈɡɑːdn", kitchen: "ˈkɪtʃɪn", window: "ˈwɪndəʊ" };
+    const khoTA = (ds) => ({ ma: "thử", p: { file: "thử" }, BANKS: [], cau: ds, d1: { questions: ds }, d2: { questions: [] }, ten: (q) => "de1#" + (ds.indexOf(q) + 1), doan: () => ({ text: "We swim in the sea." }) });
+    const ea = (o, x) => ({ topic: "Pronunciation", type: "mc", q: "Which word has the letters ea pronounced differently from the others?", o, x }), xEa = "In ready /ˈredi/, the letters ea are pronounced /e/. In team, beach and clean, they are pronounced /iː/.";
+    const un = (q, o) => ({ topic: "Unit 1 · Test", type: "mc", q, o, x: "" }), dien = (q, a) => ({ topic: "Unit 1 · Test", type: "fill", q: "Write the correct form of the verb in brackets. " + q, ans: [a], x: a + "." });
+    assert.equal(TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], xEa), { topic: "Pronunciation", type: "mc", q: "Choose the word with a different stress pattern.", o: ["machine", "garden", "kitchen", "window"], x: "" }]), AM), 2);
+    assert.equal(TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stopped"), dien("Did you ___ (swim) there?", "swim"), dien("If Nam ___ (not bring) it, we can't play.", "doesn't bring"), dien("This box is ___ (heavy) than that one.", "heavier")])), 4);
+    [["đáp án khác kết quả tính lại", () => TA.soatPhatAm(khoTA([ea(["team", "ready", "beach", "clean"], xEa)]), AM)], ["đúng một lựa chọn hợp, có 0", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "head", "clean"], xEa)]), AM)],
+      ["khác bảng", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], xEa.replace("ˈredi", "ˈriːdi"))]), AM)], ["lời giải nói “clean” có âm /e/", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], "Ready and clean have the sound /e/.")]), AM)],
+      ["hỏi lại điểm so", () => TA.soatDiem(khoTA([un("a ___", ["so"]), un("b ___", ["so"])]), { de1: { 1: "so", 2: "so" }, de2: {} })], ["đáp án khác kết quả tính lại", () => TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stoped")]))],
+      ["không có trong đoạn đọc", () => TA.soatTrichDoc(khoTA([{ p: "a", x: "The text says: We swim in the lake." }]))]
+    ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-ta.js phải báo “${cum}”`));
+    // phần Ngữ văn (tests/doc-tu.js, Phiên RS6-2): từ láy, từ ghép, cụm từ, trạng ngữ, chữ trích, thứ tự sự việc, thang chấm
+    const TU = require("./doc-tu.js"), LOAI = { danh: ["thuyền"], "động": ["gặt"], "tính": ["cao"] }, muc = (topic, q, o, a) => Object.assign({ topic, type: a ? "tf4" : "mc", q, o, x: "" }, a ? { a } : {});
+    assert.deepEqual(["rì rầm", "lao xao", "học hỏi", "bà nội", "kéo"].map((t) => TU.kieuTu(t, ["học hỏi"])), ["láy", "láy", "ghép", "ghép", "đơn"], "doc-tu.js: kiểu từ");
+    assert.equal(TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Từ nào dưới đây là từ láy?", ["rì rầm", "bà nội", "xóm làng", "kéo"]), muc("Từ đơn và từ phức", "Mỗi nhận xét sau về các từ trong câu «Gió lao xao.» đúng hay sai?", ["“lao xao” là từ láy.", "“gió” là từ phức."], [true, false])]), { ghep: [] }), 3);
+    assert.equal(TU.soatCum(khoTA([muc("Cụm danh từ, cụm động từ, cụm tính từ", "Cụm từ nào dưới đây là cụm động từ?", ["đang gặt lúa", "những thuyền nan", "rất cao"])]), LOAI), 1);
+    assert.equal(TU.soatTrangNgu(khoTA([muc("Trạng ngữ", "Trạng ngữ trong câu «Các bạn, sau giờ học, ở lại quét lớp.» đứng ở vị trí nào?", ["Giữa câu", "Đầu câu", "Cuối câu"])]), ["sau giờ học"]), 1);
+    const tuLuan = (rubric, x) => Object.assign({ type: "essay", topic: "Viết", q: "Viết đoạn văn (khoảng 5–10 chữ)", x }, { rubric: rubric.map((d) => ({ c: "ý", p: d })) });
+    assert.equal(TU.soatViet(khoTA([tuLuan([3, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4), 1);
+    [["đúng một lựa chọn hợp", () => TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Từ nào dưới đây là từ láy?", ["bà nội", "rì rầm", "xóm làng"])]), { ghep: [] })], ["tính lại được Sai", () => TU.soatTu(khoTA([muc("Từ đơn và từ phức", "Các từ trong câu «Học hỏi.»", ["“học hỏi” là từ láy."], [true])]), { ghep: ["học hỏi"] })],
+      ["đúng một lựa chọn hợp", () => TU.soatCum(khoTA([muc("Cụm danh từ, cụm động từ, cụm tính từ", "Cụm từ nào dưới đây là cụm tính từ?", ["đang gặt lúa", "rất cao"])]), LOAI)], ["không có trong đoạn đọc", () => TU.soatTrich(khoTA([{ p: "a", type: "mc", x: "Văn bản kể: “We swim in the lake.”" }].map((q) => q)))],
+      ["thứ tự các ô khác thứ tự", () => TU.soatThuTu(khoTA([{ p: "a", type: "order", o: ["biển", "bơi"] }]), [["biển", "sea"], ["bơi", "swim"]])], ["thang chấm cộng được 3", () => TU.soatViet(khoTA([tuLuan([2, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4)],
+      ["bài tham khảo 2 chữ", () => TU.soatViet(khoTA([tuLuan([4], "Đoạn văn tham khảo: Hôm nay.")]), 4)]
+    ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-tu.js phải báo “${cum}”`));
+  }
 
   // cài lỗi
   const d = JSON.parse(JSON.stringify(require(goc))), qs = d.questions;

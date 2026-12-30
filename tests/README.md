@@ -73,7 +73,7 @@ Script của môn vẫn là bước kiểm tra cuối: tính lại đáp án, đ
 
 ### `tests/chay-mon.js`: chạy mọi script kiểm tra đề
 
-- Chạy song song (mặc định số nhân CPU trừ 1; `--song-song N`) mọi script kiểm tra của môn (tên `<môn><khối>-<kì>.js`), `tests/toan-phien8.js`, `tests/kiem-tra-de.js`, `tests/thu-cong-cu.js` (từ Phiên 9ah, để công cụ hỏng là thấy ngay) và `tests/nhap-word.js` (từ Phiên K7: đọc đề dán từ Word; ngày 30/12/2026 có 223 script); ghi phần tên thì chỉ chạy các script có chữ đó.
+- Chạy song song (mặc định số nhân CPU trừ 1; `--song-song N`) mọi script kiểm tra của môn (tên `<môn><khối>-<kì>.js`), `tests/toan-phien8.js`, `tests/kiem-tra-de.js`, `tests/thu-cong-cu.js` (từ Phiên 9ah, để công cụ hỏng là thấy ngay) và `tests/nhap-word.js` (từ Phiên K7: đọc đề dán từ Word; ngày 30/12/2026 có 227 script); ghi phần tên thì chỉ chạy các script có chữ đó.
 - Script chạy lâu chạy trước (thời gian lần trước lưu ở `onup-de-dem/thoi-gian.json` trong thư mục tạm của máy); mỗi script một dòng: OK hay LỖI, số giây, dòng cuối; script lỗi in thêm các dòng đầu của lỗi; thoát với mã 1 khi có script lỗi. `--het-gio <giây>` dừng script chạy quá lâu (mặc định 900).
 - Chạy trước khi mở Pull Request có đề mới hay đề sửa: mỗi script so kho của mình với mọi kho khác, nên đề mới có thể làm script của môn khác báo lỗi (ngày 12/11/2026 bốn script đã lỗi trên `main` vì đề Lịch sử thi thử Đề 1, 3, 6).
 - Máy không có `../OnUp-Book` thì mọi script vẫn in OK, chỉ bỏ các bước cần sách (Phiên 9ah). Script mới cần tên bài, tên chương ở mục lục của sách thì ghi sẵn trong script, có sách thì so lại (như `TEN_CHUONG` của `tests/toan12-tn.js`).

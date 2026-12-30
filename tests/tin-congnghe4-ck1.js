@@ -462,9 +462,9 @@ if (SACH.length) {
   const khac = BANKS.filter((b) => !/^(tin|congnghe)4-ck1-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id).map((q) => ({ id: b.id, s: " " + chu(q).map(khongDau).join(" | ") + " " })));
   const bao = (k) => kho.flatMap((q) => [...new Set(chu(q).flatMap((s) => chuoi(s, k)))].flatMap((c) => traChu.loc(khac, c).map((o) => `${ten.get(q)} ~ ${o.id}: ${c}`)));
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(5))].join("\n"));
-  // đã xem (Phiên 9ad): câu chữ chung mà các kho làm sau dùng lại (“và kể với bố mẹ hoặc thầy cô”, tin nhắn lừa “trúng thưởng một chiếc
+  // đã xem (Phiên 9ad): câu chữ chung mà các kho làm sau dùng lại (tin nhắn lừa “trúng thưởng một chiếc
   // điện thoại! Hãy nháy vào”, lời dặn “Sắp xếp các việc theo đúng thứ tự.”), không trùng ý câu hỏi
-  const KHO_CU = ["tin:de1#6 ~ gdcd6-ck2-de2: va ka va ba ma hac tha ca", "tin:de2#6 ~ tin6-ck1-de2: trang thang mat chac dan tha ha nha",
+  const KHO_CU = ["tin:de2#6 ~ tin6-ck1-de2: trang thang mat chac dan tha ha nha",
     "tin:de2#6 ~ tin6-ck1-de2: thang mat chac dan tha ha nha va", "tin:de2#13 ~ tin6-gk2-de1: sap xap cac vac tha dang tha ta",
     "tin:de2#13 ~ congnghe6-gk2-de1: sap xap cac vac tha dang tha ta", "tin:de2#13 ~ khoahoc4-ck2-de2: sap xap cac vac tha dang tha ta",
     "tin:de2#13 ~ congnghe6-ck2-de1: sap xap cac vac tha dang tha ta"];
