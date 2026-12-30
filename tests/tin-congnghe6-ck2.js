@@ -554,8 +554,8 @@ const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.
 const thu = (qs) => { const M = new Proxy({}, { get: () => [1, 1, 1] }), r = doLo(qs, M, (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
 const khac = tim("Tên nào dưới đây là tên một ngôn ngữ lập trình?");
 assert.deepEqual(thu([tim("với đầu vào a = 9"), gia(khac, "Ví dụ: c = 23.")]), ["23"]);
-assert.deepEqual(thu([tim("Nối mỗi cấu trúc điều khiển"), gia(khac, "Cấu trúc lặp: chạy quanh sân trường cho đến khi đủ 5 vòng.")]), ["Cấu trúc lặp → Chạy quanh sân trường cho đến khi đủ 5 vòng"]);
+assert.deepEqual(thu([tim("Nối mỗi cấu trúc điều khiển"), gia(khac, "Cấu trúc lặp: gõ cửa cho đến khi có người ra mở.")]), ["Cấu trúc lặp → Gõ cửa cho đến khi có người ra mở"]);
 assert.deepEqual(thu([tim("mẹ nhờ Lan dọn rửa nồi cơm điện"), gia(khac, "Rửa nồi nấu bằng miếng rửa mềm rồi úp nồi nấu lên giá cho ráo nước.")]), ["Rửa nồi nấu bằng miếng rửa mềm → Úp nồi nấu lên giá cho ráo nước"]);
-assert.deepEqual(thu([tim("Cấu trúc rẽ nhánh còn được gọi là"), gia(khac, "Nó còn gọi là cấu trúc lựa chọn.")]), ["Cấu trúc lựa chọn"]);
+assert.deepEqual(thu([tim("Câu nào dưới đây có cấu trúc rẽ nhánh dạng thiếu?"), gia(khac, "Ví dụ: nếu đường trơn thì Mai đạp xe chậm lại.")]), ["Nếu đường trơn thì Mai đạp xe chậm lại"]);
 console.log(n, "câu đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu, 2 ma trận 10 – 8 – 7.");
 console.log("MATH OK");

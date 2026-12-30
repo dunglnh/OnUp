@@ -5,7 +5,7 @@
 // án với kết quả tính bằng code: trả lời bằng số ans, trắc nghiệm o[0]. Tin học: số hàng của thời khóa biểu (số tiết + hàng tiêu
 // đề); câu có hình đọc lại hình: sơ đồ tư duy (chủ đề chính là hình bầu dục tô sun-soft ở giữa, chữ ở trong; chủ đề nhánh là hình
 // chữ nhật tô acc-soft, mỗi nhánh nối với tâm chủ đề chính bằng một đường kẻ, chữ nằm trong hình chữ nhật; chi tiết là chữ màu
-// muted đặt ngay dưới nhánh) và bảng (đường kẻ ngang, dọc cách đều nhau; số hàng = số đường ngang − 1, số cột = số đường dọc − 1;
+// muted đặt ngay trên hoặc ngay dưới nhánh, không đường nối nào gạch qua chữ) và bảng (đường kẻ ngang, dọc cách đều nhau; số hàng = số đường ngang − 1, số cột = số đường dọc − 1;
 // chữ của mỗi ô nằm đúng giữa ô). Công nghệ: đếm đồ dùng điện trong danh sách ghi ở đề. Câu trả lời bằng số
 // và câu có hình nào trong hai kho cũng phải có kiểm tra ở đây; câu có hình nào cũng phải được đọc lại hình (docSoDo, docBang).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ tự bài như hai đề; cả
@@ -13,6 +13,8 @@
 // tự luận; rút thử nhiều lần ra đúng ma trận, không ghi chú, gặp đủ câu của kho; học sinh đã làm hết một đề cố định thì đề ngẫu nhiên
 // không rút lại câu của đề đó. Ngoài ra: câu Bài 9 (An toàn thông tin trên Internet) của kho giữa kì II không trùng chữ câu hỏi với câu cùng chủ
 // đề ở kho cuối kì I (tests/kiem-tra-de.js đã so trùng mọi đề; ở đây so thêm theo bộ từ của câu hỏi).
+// Phiên RS6-1: đáp án đúng không dài hơn hẳn, dài nhất ở không quá một phần ba số câu nhiều lựa chọn của kho, kiểu Đ/S không lặp quá một
+// phần ba, không gọi người làm bài là “em”.
 // Chạy: node tests/tin-congnghe6-gk2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -40,6 +42,13 @@ const num = (a, k) => +a[k];
 const daDoc = new Set(); // hình đã đọc lại bằng code
 const trongRect = (p, r) => p[0] >= num(r, "x") && p[0] <= num(r, "x") + num(r, "width") && p[1] >= num(r, "y") && p[1] <= num(r, "y") + num(r, "height");
 
+// đoạn thẳng (thẻ line) có đi qua hộp [trái, trên, phải, dưới] không
+const catHop = (l, [L, T1, R, B]) => {
+  const x = num(l, "x1"), y = num(l, "y1"), dx = num(l, "x2") - x, dy = num(l, "y2") - y; let a = 0, z = 1;
+  for (const [p, q] of [[-dx, x - L], [dx, R - x], [-dy, y - T1], [dy, B - y]]) { if (!p) { if (q < 0) return false; } else if (p < 0) a = Math.max(a, q / p); else z = Math.min(z, q / p); }
+  return a <= z;
+};
+assert.ok(catHop({ x1: 160, y1: 100, x2: 258, y2: 40 }, [207, 63, 309, 80]) && !catHop({ x1: 160, y1: 100, x2: 258, y2: 40 }, [204, 3, 312, 20]), "tự thử catHop");
 /* Sơ đồ tư duy: trả về { chinh: chữ của chủ đề chính, nhanh: [chữ của từng chủ đề nhánh], chiTiet: số chi tiết }. */
 const docSoDo = (svg) => {
   daDoc.add(svg);
@@ -62,7 +71,13 @@ const docSoDo = (svg) => {
     return chu[0].t;
   });
   const chiTiet = tx.filter((t) => t.fill === "muted");
-  chiTiet.forEach((t) => assert.ok(rects.some((r) => Math.abs(+t.x - (num(r, "x") + num(r, "width") / 2)) < 1 && +t.y > num(r, "y") + num(r, "height") && +t.y < num(r, "y") + num(r, "height") + 24), "chi tiết đặt ngay dưới một nhánh: " + t.t));
+  chiTiet.forEach((t) => {
+    const ke = (r) => { const tren = num(r, "y") - +t.y, duoi = +t.y - num(r, "y") - num(r, "height"); return (tren > 0 && tren < 12) || (duoi > 0 && duoi < 24); };
+    assert.ok(rects.some((r) => Math.abs(+t.x - (num(r, "x") + num(r, "width") / 2)) < 1 && ke(r)), "chi tiết đặt ngay trên hoặc ngay dưới một nhánh: " + t.t);
+    const w = ([...t.t].length * 6.8) / 2, hop = [+t.x - w, +t.y - 13, +t.x + w, +t.y + 4]; // hộp chữ cỡ 13, ước theo số kí tự
+    assert.ok(hop[0] >= 0 && hop[2] <= vb[2] && hop[1] >= 0 && hop[3] <= vb[3], "chi tiết nằm trọn trong hình: " + t.t);
+    lines.forEach((l) => assert.ok(!catHop(l, hop), "đường nối gạch qua chữ (Phiên RS6-1): " + t.t));
+  });
   assert.equal(tx.length, 1 + nhanh.length + chiTiet.length, "mọi chữ là chủ đề chính, nhánh hoặc chi tiết");
   tx.forEach((t) => assert.ok(+t["font-size"] >= 13, "chữ trong hình từ 13 trở lên"));
   return { chinh: chuTrongEl[0].t, nhanh, chiTiet: chiTiet.length };
@@ -122,7 +137,32 @@ const CHECKS = [
   { id: T.pool, has: "Lan cho máy đổi tất cả chữ “Nam” trong truyện thành “Hùng”", right: (q) => {
     const [, cu, moi] = q.q.match(/đổi tất cả chữ “([^”]+)” trong truyện thành “([^”]+)”/), cum = q.q.match(/có cụm từ “([^”]+)”/)[1];
     assert.ok(cum.includes(cu), "cụm từ có chứa chữ cần đổi"); assert.ok(q.o.some((o) => o.startsWith(cum)), "có lựa chọn giữ nguyên cụm từ");
-    return cum.split(cu).join(moi); } }
+    return cum.split(cu).join(moi); } },
+  // câu viết lại ở Phiên RS6-1
+  { id: T.de1, has: "Mỗi ý sau về định dạng và in văn bản", right: (q) => {
+    const m = /dài (\d+) trang, in (\d+) bản, mỗi tờ in một mặt thì chỉ cần (\d+) tờ/.exec(q.o[0]); assert.ok(q.x.includes(`${m[1]} × ${m[2]} = ${m[1] * m[2]} tờ`));
+    return [m[1] * m[2] === +m[3], true, false, true]; } },
+  { id: T.de1, has: "rồi Nga mới nhấn phím Enter lần đầu tiên", right: (q) => {
+    const [, cau, dong] = /gõ liền một mạch (\d+) câu, chữ tự xuống dòng thành (\d+) dòng/.exec(q.q);
+    assert.deepEqual(q.o.slice(1), [cau, dong, +cau + +dong].map((n) => n + " đoạn"), "lựa chọn sai: đếm câu, đếm dòng, cộng cả hai"); return "1 đoạn"; } },
+  { id: T.de1, has: "Mỗi ý sau về bảng trong văn bản", right: (q) => {
+    const m = /có (\d+) cột, (\d+) hàng thì có tất cả (\d+) ô/.exec(q.o[3]); assert.ok(q.x.includes(`${m[1]} × ${m[2]} = ${m[1] * m[2]} ô`));
+    return [true, true, false, m[1] * m[2] === +m[3]]; } },
+  { id: T.de2, has: "Con trỏ đang ở hàng 17 giờ", right: (q) => {
+    const gio = /theo thứ tự: ([^.]+)\./.exec(q.q)[1].split(", ").map(parseFloat), moi = +/việc lúc (\d+) giờ/.exec(q.q)[1], o = +/đang ở hàng (\d+) giờ/.exec(q.q)[1];
+    const viTri = [...gio, moi].sort((a, b) => a - b).indexOf(moi), k = gio.indexOf(o); // hàng mới nằm ngay trên hay ngay dưới hàng có con trỏ
+    assert.ok(viTri === k || viTri === k + 1, "hàng mới kề hàng có con trỏ"); return viTri === k ? "Chèn hàng phía trên" : "Chèn hàng phía dưới"; } },
+  { id: T.de2, has: "Văn bản của Tú có ba câu", right: (q) => {
+    const vb = /ba câu: “([^”]+)”/.exec(q.q)[1], dem = (c) => vb.split(c).length - 1;
+    return q.o.map((o) => { let m;
+      if ((m = /^Tìm “(.+)” thì máy đánh dấu (\d+) chỗ\.$/.exec(o))) return dem(m[1]) === +m[2];
+      if ((m = /^Thay tất cả “(.+)” bằng “.+” thì có (\d+) chỗ được thay\.$/.exec(o))) return dem(m[1]) === +m[2];
+      m = /^Thay tất cả “(.+)” bằng “(.+)” thì chữ “(.+)” cũng bị đổi\.$/.exec(o); assert.ok(m && dem(m[1]) && dem(m[3]), "ý không đọc được: " + o);
+      return vb.split(m[1]).join(m[2]).split(m[3]).length - 1 !== dem(m[3]); }); } },
+  { id: T.de2, has: "Tú muốn “Thỏ” và “Rùa” đổi vai cho nhau", right: (q) => {
+    const thay = [...q.q.matchAll(/thay tất cả “(.+?)” bằng “(.+?)”/g)]; assert.equal(thay.length, 2);
+    const ra = thay.reduce((s, m) => s.split(m[1]).join(m[2]), "Thỏ gặp Rùa. Rùa chào Thỏ."), co = (w) => ra.includes(w);
+    assert.ok(co("Thỏ") !== co("Rùa"), "sau hai lần thay chỉ còn một tên"); return co("Thỏ") ? "Chỉ còn “Thỏ”, không còn “Rùa”" : "Chỉ còn “Rùa”, không còn “Thỏ”"; } }
 ];
 
 const KHO = {};
@@ -141,7 +181,7 @@ CHECKS.forEach((c) => {
   assert.equal(hits.length, 1, "đoạn chữ phải ứng với đúng một câu: " + c.has);
   const q = hits[0];
   assert.equal(q.src, c.id, "câu ở đúng đề: " + c.has);
-  const r = c.right(q), got = q.type === "num" ? q.ans : q.o[0];
+  const r = c.right(q), got = q.type === "num" ? q.ans : q.type === "tf4" ? q.a : q.o[0];
   assert.deepEqual(got, r, `đáp án “${got}” khác kết quả tính “${r}”: ${q.q.slice(0, 70)}`);
   if (c.more) c.more(q);
   checked.add(q); n++;
@@ -161,6 +201,7 @@ moi.forEach((a) => cu.forEach((b) => {
 
 /* ---------- mức độ và ma trận ---------- */
 const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length;
+const chuThuong = (s) => String(s).normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean); // các chữ, giữ dấu
 [T, C].forEach((s) => {
   const p = bank(s.pool), M = p.pool.matrix, cells = Object.values(M), K = KHO[s.pool], d1 = bank(s.de1).questions, d2 = bank(s.de2).questions;
   assert.ok(K.every((q) => [1, 2, 3].includes(q.lv)), s.pool + ": câu nào trong kho cũng cần lv");
@@ -171,6 +212,24 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
     Object.entries(M).forEach(([t, v]) => assert.deepEqual([1, 2, 3].map((l) => dem(d, t, l)), v, `Đề ${i + 1} của ${s.pool} đúng ma trận ở chủ đề ${t}`));
   });
   assert.ok(K.filter((q) => q.type === "tf4").length >= 3 && !K.some((q) => q.type === "essay"), s.pool + ": ít nhất 3 câu đúng/sai 4 ý, không có câu tự luận");
+  /* Phiên RS6-1 (hai kho này viết trước khi có các luật dưới đây, rà soát đợt 2 mới sửa): đáp án đúng không dài hơn hẳn các lựa chọn sai
+     (Rút ra N2), là lựa chọn dài nhất ở không quá một phần ba số câu của kho; không là lựa chọn duy nhất có chữ của nhãn chủ đề (Rút ra
+     N6); ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có (Rút ra N22); câu đúng/sai 4 ý có cả ý đúng và ý sai,
+     kiểu Đ/S không lặp quá một phần ba; gọi người làm bài là “bạn”, không “em” (“em bé”, “em nhỏ” thì được). */
+  const mc = K.filter((q) => q.type === "mc"), dai = (q) => Math.max(...q.o.slice(1).map((o) => o.length));
+  mc.forEach((q) => {
+    assert.ok(q.o[0].length <= Math.max(1.2 * dai(q), dai(q) + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + q.q.slice(0, 60));
+    const c = chuThuong(q.topic), nhan = c.slice(1).map((w, k) => c[k] + " " + w).filter((w) => !/\b(trong|của|các|và|ở)\b/u.test(w)); // từ hai âm tiết của nhãn
+    nhan.forEach((w) => { const co = q.o.map((o) => (" " + chuThuong(o).join(" ") + " ").includes(" " + w + " ")); assert.ok(!(co[0] && !co.slice(1).some(Boolean)), `chỉ đáp án đúng có chữ “${w}” của nhãn chủ đề: ${q.q.slice(0, 60)}`); });
+    const dau = q.o.map((o) => o.split(" ")[0]);
+    assert.ok(!(dau.slice(1).every((d) => d === dau[1]) && dau[0] !== dau[1] && dau[1].length > 1 && !/^(Vì|Để|Khi)$/.test(dau[1])), "ba lựa chọn sai cùng mở đầu bằng “" + dau[1] + "”: " + q.q.slice(0, 50));
+  });
+  const nhat = mc.filter((q) => q.o[0].length > dai(q)).length;
+  assert.ok(nhat <= mc.length / 3, `${s.pool}: đáp án đúng là lựa chọn dài nhất ở ${nhat}/${mc.length} câu (quá một phần ba)`);
+  const tf4 = K.filter((q) => q.type === "tf4"), kieu = {};
+  tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });
+  assert.ok(Math.max(...Object.values(kieu)) <= Math.ceil(tf4.length / 3), s.pool + ": kiểu Đ/S của các câu đúng/sai 4 ý lặp nhiều quá: " + JSON.stringify(kieu));
+  K.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).forEach((t) => assert.ok(!/(?<![\p{L}])em(?![\p{L}])(?! (bé|nhỏ|gái|trai|út|họ))/iu.test(t), "gọi người làm bài là “bạn”: " + t.slice(0, 60))));
   const seen = new Set();
   for (let k = 0; k < 300; k++) {
     const d = Quiz.draw(p);
