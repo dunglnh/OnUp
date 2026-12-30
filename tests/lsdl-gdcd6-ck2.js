@@ -143,7 +143,7 @@ const docDoi = (svg) => {
   assert.deepEqual(Object.keys(out).sort(), ["1", "2", "3", "4", "5"], "năm đới đánh số 1–5");
   return out;
 };
-const DAC_DIEM = { "nóng": "Nóng quanh năm; mưa nhiều hay ít làm cảnh vật khác nhau", "ôn hoà": "Thời tiết đổi rõ theo bốn mùa xuân, hạ, thu, đông", "lạnh": "Giá lạnh, mặt đất phủ băng tuyết gần như cả năm" };
+const DAC_DIEM = { "nóng": "Nóng quanh năm; mưa nhiều hay ít làm cảnh vật khác nhau", "ôn hoà": "Thời tiết đổi rõ theo bốn mùa xuân, hạ, thu, đông", "lạnh": "Giá lạnh quanh năm, nơi lạnh nhất Trái Đất" };
 
 /* Mặt cắt bãi cọc: thang độ cao bên trái (số nguyên, text-anchor="end", ngay cạnh vạch), cọc là đa giác tô ink (đầu cọc là điểm cao
    nhất), mực nước là đường kẻ ngang nét đứt màu acc với tên ghi ngay trên đường (cao hơn 6 đơn vị). Trả về độ cao (m). */
@@ -185,11 +185,11 @@ const docMatDo = (svg) => {
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
-const hieu = (q, unit) => { const y = nam(q.q); assert.equal(y.length, 2, "đề ghi đúng hai năm: " + q.q); assert.equal(q.unit, unit); assert.ok(q.x.includes(`${y[1]} − ${y[0]} = ${y[1] - y[0]}`), "lời giải ghi phép trừ"); return y[1] - y[0]; };
+const hieu = (q, unit) => { const y = nam(q.q); assert.equal(y.length, 2, "đề ghi đúng hai năm: " + q.q); assert.equal(q.unit, unit); assert.ok(q.x.includes(`${y[1]} − ${y[0]} = ${vn(y[1] - y[0])}`), "lời giải ghi phép trừ"); return y[1] - y[0]; };
 const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
   { id: L.de1, has: "Hai cuộc khởi nghĩa cách nhau bao nhiêu năm?", right: (q) => hieu(q, "năm") },
-  { id: L.de1, has: "người Việt giành lại quyền tự chủ từ tay chính quyền đô hộ", right: (q) => hieu(q, "năm") },
+  { id: L.de1, has: "Chiến thắng Bạch Đằng của Ngô Quyền diễn ra vào năm 938. Đến năm 2026", right: (q) => hieu(q, "năm") },
   { id: L.de1, has: "Số liệu khí hậu của bốn địa điểm", right: (q) => {
     const d = [...q.q.matchAll(/([M-Q]): (?:nhiệt độ trung bình năm )?(\d+) °C, (?:lượng mưa năm )?([\d ]+) mm(?:, ([^;.]+))?/g)].map((m) => ({ ten: m[1], t: +m[2], r: val(m[3]), mua: m[4] || "" }));
     assert.deepEqual(d.map((x) => x.ten), ["M", "N", "P", "Q"], "đọc được số liệu của bốn địa điểm");
@@ -408,14 +408,14 @@ const k13 = ck1.questions.find((q) => q.src === "gdcd6-ck1-de1" && q.q === c13.q
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
 // đã xem (Phiên N22): …; Phiên BS6-lsdl-b: “Mã Viện” chỉ là lựa chọn sai của lsdl-de2#6 (chủ tướng quân Nam Hán năm 938), lời giải câu đó
 // nói Tô Định, Mã Viện, Dương Tư Húc đều là tướng phương Bắc thời trước, không nói ai sang đàn áp Hai Bà Trưng: không lộ.
-const DA_XEM = ["lsdl-de2#6 → lsdl-nn#1: Mã Viện", "lsdl-de1#9 → lsdl-de2#11: Chân Lạp"]; // cả hai: chữ ở lựa chọn sai của câu kia
+const DA_XEM = ["lsdl-de1#9 → lsdl-de2#11: Chân Lạp"]; // chữ ở lựa chọn sai của câu kia
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 33 (năm)”, “là 400 người/km²”, cả hai vế một cặp nối, lựa chọn đúng
 const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
 const thu = (qs) => { const M = new Proxy({}, { get: () => [1, 1, 1] }), r = doLo(qs, M, (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
 const khac = tim("Phát triển bền vững là");
-assert.deepEqual(thu([tim("Năm 905, người Việt giành lại"), gia(khac, "Ví dụ: 938 − 905 = 33 (năm).")]), ["33"]);
+assert.deepEqual(thu([tim("Hai cuộc khởi nghĩa cách nhau"), gia(khac, "Ví dụ: 542 − 248 = 294 (năm).")]), ["294"]);
 assert.deepEqual(thu([tim("Một xã có 18 000 người"), gia(khac, "Mật độ là 400 người/km².")]), ["400"]);
 assert.deepEqual(thu([tim("Nối mỗi cuộc khởi nghĩa"), gia(khac, "Khởi nghĩa Bà Triệu chống nhà Ngô.")]), ["Khởi nghĩa Bà Triệu → Nhà Ngô"]);
 assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), gia(khac, "Nước Lâm Ấp ra đời năm 192.")]), ["Lâm Ấp"]);
@@ -431,8 +431,7 @@ assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), g
     boQua: ["số liệu tự đặt", "nhận xét nào đúng", "Biểu đồ dưới đây cho biết số dân", "khai thác thông minh tài nguyên thiên nhiên"],
     // đã xem (Phiên RS6-3): câu kia không nói đáp án
     daXem: [
-      "de2#4 → de1#5: người việt học", "de2#5 → de1#5: người việt học", // học chữ, học lễ nghi; de1#5 hỏi cách người Việt đón tết
-      "de2#23 → de1#23: trồng lúa nước" // vùng đồi núi không hợp trồng lúa nước; de1#23 hỏi vùng đồng bằng thấp
+      "de2#4 → de1#5: người việt học", "de2#5 → de1#5: người việt học" // học chữ, học lễ nghi; de1#5 hỏi cách người Việt đón tết
     ]
   });
   KL.soatKho(KL.moKho(BANKS, "gdcd6-ck2"), {

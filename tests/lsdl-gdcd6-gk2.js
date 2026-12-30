@@ -176,9 +176,9 @@ const QUA_TRINH = {
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
 const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
-  { id: L.de1, has: "Khoảng năm 208 TCN, Thục Phán lập ra nhà nước Âu Lạc. Tính đến năm 2026", right: (q) => { assert.equal(q.unit, "năm"); return 208 + 2026; }, more: (q) => assert.ok(q.x.includes("208 + 2026 = 2 234")) }, // từ năm TCN đến năm CN: cộng hai số năm
+  { id: L.pool, has: "Khoảng năm 208 TCN, Thục Phán lập ra nhà nước Âu Lạc. Tính đến năm 2026", right: (q) => { assert.equal(q.unit, "năm"); return 208 + 2026; }, more: (q) => assert.ok(q.x.includes("208 + 2026 = 2 234")) }, // từ năm TCN đến năm CN: cộng hai số năm
   { id: L.de1, has: "kéo dài từ năm 179 TCN đến năm 938", right: (q) => { assert.equal(q.unit, "năm"); return 179 + 938; }, more: (q) => assert.ok(q.x.includes("179 + 938 = 1 117") && q.x.includes("hơn một nghìn năm")) },
-  { id: L.de1, has: "Vương quốc Sri Vi-giay-a, hình thành vào khoảng thế kỉ VII, nằm trên đảo nào", right: () => VUONG_QUOC["Sri Vi-giay-a"][0].replace("đảo", "Đảo") },
+  { id: L.de1, has: "Vương quốc Sri Vi-giay-a thời xưa nằm ở đảo nào", right: () => VUONG_QUOC["Sri Vi-giay-a"][0].replace("đảo", "Đảo") },
   { id: L.de1, has: "đặt nhiệt kế trong một chiếc lều gỗ sơn màu ___", right: () => "trắng" }, // theo sách (tr. 146), không phải phép tính
   { id: L.de1, has: "Một trạm khí tượng đo nhiệt độ không khí trong ngày", right: (q) => {
     const m = [...q.q.matchAll(/lúc (\d+) giờ là (\d+) °C/g)];
@@ -218,7 +218,7 @@ const CHECKS = [
     const r = soSau(q.q, "lần lượt là:"); assert.equal(r.length, 12); assert.equal(q.unit, "mm");
     assert.ok(q.x.includes(`${r.join(" + ")} = 1 664`)); return sum(r); } },
   // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS6-lsdl-a)
-  { id: L.pool, has: "Nước Âu Lạc ra đời khoảng năm 208 TCN và mất vào năm 179 TCN", right: (q) => {
+  { id: L.de1, has: "Nước Âu Lạc ra đời khoảng năm 208 TCN và mất vào năm 179 TCN", right: (q) => {
     const [ra, mat] = SO_LIEU.auLac, m = q.q.match(/năm (\d+) TCN và mất vào năm (\d+) TCN/);
     assert.deepEqual([+m[1], +m[2]], [ra, mat], "hai mốc đúng sách"); assert.equal(q.unit, "năm");
     assert.ok(q.x.includes(`${ra} − ${mat} = ${ra - mat}`)); return ra - mat; } }, // hai năm cùng trước Công nguyên: lấy năm lớn trừ năm nhỏ
@@ -386,13 +386,11 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
     boQua: ["Mỗi nhận xét sau đúng hay sai", "Biểu đồ nhiệt độ và lượng mưa của địa điểm", "nhiệt độ trung bình năm của địa điểm"],
     // đã xem (Phiên RS6-3): câu kia không nói đáp án
     daXem: [
-      "de1#3 → de1#7: thế kỉ vii", "de1#4 → de1#7: thế kỉ vii", // thế kỉ VII sau Công nguyên; de1#7 hỏi thế kỉ VII TCN, có cả hai ở lựa chọn
+      "de1#4 → de1#7: thế kỉ vii", // thế kỉ VII sau Công nguyên; de1#7 hỏi thế kỉ VII TCN, có cả hai ở lựa chọn
       "de1#5 → de1#2: từ ấn độ", // nơi tôn giáo truyền tới, không nói đường biển của thuyền buôn
-      // cả bài nói về ảnh hưởng của văn hoá Ấn Độ; nn#16 hỏi tín ngưỡng Thần – Vua, đề bài dẫn vua Ai Cập
-      "de1#5 → nn#16: ấn độ", "de1#6 → nn#16: ấn độ", "de2#5 → nn#16: ấn độ", "de2#6 → nn#16: ấn độ", "nn#13 → nn#16: ấn độ", "nn#15 → nn#16: ấn độ",
-      "nn#13 → nn#15: chữ hán", "nn#49 → de1#22: phụ lưu", "de1#22 → nn#49: lưu vực", // là lựa chọn sai của câu kia
+      "nn#13 → nn#15: chữ hán", "de1#22 → nn#49: lưu vực", // là lựa chọn sai của câu kia
       "nn#9 → de1#3: đảo xu ma", "nn#9 → de1#3: xu ma tơ", "nn#9 → de1#3: ma tơ ra", // đảo Xu-ma-tơ-ra là lựa chọn sai của câu về Ka-lin-ga
-      "nn#51 → nn#49: lưu vực", "nn#5 → de1#1: phù nam", // chỉ nhắc tên
+      "nn#5 → de1#1: phù nam", // chỉ nhắc tên
       "de1#3 → nn#9: đảo gia va", // đảo Gia-va là lựa chọn sai của câu về Sri Vi-giay-a
       "de2#14 → de1#13: trắng", // làn sương “mờ trắng”, không nói màu sơn của lều khí tượng
       "de1#14 → nn#27: gần xích đạo" // nơi nóng quanh năm, không nói mưa nhiều hay ít
