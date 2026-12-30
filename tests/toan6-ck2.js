@@ -9,7 +9,8 @@
 // thực nghiệm = số lần sự kiện xảy ra : tổng số lần; góc giữa hai kim đồng hồ theo số khoảng giữa hai vạch số (mỗi khoảng 30°).
 // Cuối cùng kiểm tra mức độ và ma trận (mỗi ô có ít nhất gấp đôi số câu ô đó rút, ngoài mỗi đề cố định vẫn đủ; rút thử nhiều lần
 // ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng, nhiều nhất 2 câu tự luận; đã làm hết một đề cố định thì không gặp lại câu của đề đó), đề bài
-// không trùng câu nào khác trong data/banks/6-toan.js và dò lộ đáp án giữa các câu rút được cùng lúc (Rút ra N5, N24, N8).
+// không trùng câu nào khác trong data/banks/6-toan.js và dò lộ đáp án giữa các câu rút được cùng lúc (Rút ra N5, N24, N8). Phiên RS6-1
+// thêm luật về lựa chọn đúng, kiểu Đ/S, tên hình, cách viết đơn vị (`luatRS`, giống ở tests/toan6-gk2.js).
 // Chạy: node tests/toan6-ck2.js → in MATH OK.
 const assert = require("assert");
 const fs = require("fs");
@@ -34,13 +35,13 @@ const abs = (a) => F(Math.abs(a.n), a.d);
 const sum = (xs) => xs.reduce((s, x) => add(s, x), F(0));
 const toNum = (a) => a.n / a.d;
 const isInt = (a) => a.d === 1;
-// đọc một số viết như trong đề: "−3/7", "6/−10", "2 3/5" (hỗn số), "3", "1 800", "2,35", "−0,27"
+// đọc một số viết như trong đề: "−3/7", "6/−10", "2 3/5" (hỗn số, tử nhỏ hơn mẫu), "15/1 000", "3", "1 800", "2,35", "−0,27"
 const fr = (s) => {
   s = String(s).trim().replace(/[−–]/g, "-").replace(/\s+/g, " ");
   let m = /^(-?)(\d+) (\d+)\/(\d+)$/.exec(s);
-  if (m) { const v = F(+m[2] * +m[4] + +m[3], +m[4]); return m[1] ? neg(v) : v; }
-  m = /^(-?\d+)\/(-?\d+)$/.exec(s);
-  if (m) return F(+m[1], +m[2]);
+  if (m && +m[3] < +m[4]) { const v = F(+m[2] * +m[4] + +m[3], +m[4]); return m[1] ? neg(v) : v; }
+  m = /^(-?\d{1,3}(?: \d{3})+|-?\d+)\/(-?\d{1,3}(?: \d{3})+|-?\d+)$/.exec(s);
+  if (m) return F(+m[1].replace(/ /g, ""), +m[2].replace(/ /g, ""));
   m = /^(-?)(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))?$/.exec(s);
   if (m) { const ip = m[2].replace(/ /g, ""), fp = m[3] || ""; const v = F(+(ip + fp), 10 ** fp.length); return m[1] ? neg(v) : v; }
   throw new Error("không đọc được số: " + s);
@@ -212,22 +213,24 @@ const de1 = [
       [`= ${fmtF(p)} (tổng số sách)`, `270 · 40/9 = ${fmtInt(tong)} (cuốn)`, `Đáp số: a) ${fmtInt(tong)} cuốn; b) ${fmtInt(tr)} cuốn`]);
   } },
   { has: "Số thập phân −3,07 viết dưới dạng phân số thập phân", right: (q) => { const m = q.o.filter((o) => /^−?\d+\/10+$/.test(o) && eq(fr(o), fr("−3,07"))); assert.equal(m.length, 1); return m[0]; } },
-  { has: "Tính: 2,4 · (−1,5) + 0,6", right: () => toNum(ev("2,4 · (−1,5) + 0,6")), more: (q) => assert.ok(q.x.includes("= −3,6")) },
+  { has: "Tính: 6,5 · (−1,2) + 1,8", right: () => toNum(ev("6,5 · (−1,2) + 1,8")), more: (q) => assert.ok(q.x.includes("= −7,8")) },
   { has: "Làm tròn số 47,862 đến hàng phần mười", right: () => fmtDec(roundTo(fr("47,862"), 1), 1) },
   { has: "Tỉ số phần trăm của 21 và 60", right: () => pct(F(21), F(60)) },
   { has: "máy tính với giá 8 000 000 đồng. Cửa hàng muốn bán lãi 15%", right: () => toNum(ev("8 000 000 · (100 + 15)/100")), more: (q) => assert.ok(q.x.includes("= 1 200 000") && q.x.includes("= 9 200 000")) },
   { has: "Quan sát hình vẽ rồi cho biết mỗi ý sau đúng hay sai.", right: (q) => {
-    assert.deepEqual(q.o, ["P ∉ a", "Q ∈ a", "Đường thẳng a đi qua hai điểm M và P", "Ba điểm M, N, Q thẳng hàng"]);
-    const L = duongThang(q.svg), p = diem(q.svg, ["M", "N", "P", "Q"]); assert.ok(dist(nhan(q.svg, "a"), L.b) < 20, "nhãn a ở đầu đường thẳng");
-    return [!thuoc(p.P, L), thuoc(p.Q, L), thuoc(p.M, L) && thuoc(p.P, L), thangHang(p.M, p.N, p.Q)];
+    assert.deepEqual(q.o, ["Đường thẳng c đi qua hai điểm R và U", "S ∈ c", "U ∉ c", "Ba điểm R, S, V thẳng hàng"]);
+    const L = duongThang(q.svg), p = diem(q.svg, ["R", "S", "U", "V"]); assert.ok(dist(nhan(q.svg, "c"), L.b) < 20, "nhãn c ở đầu đường thẳng");
+    return [thuoc(p.R, L) && thuoc(p.U, L), thuoc(p.S, L), !thuoc(p.U, L), thangHang(p.R, p.S, p.V)];
   } },
-  { has: "hai đường thẳng m, n và ba điểm A, B, O", right: (q) => {
-    assert.deepEqual(q.o, ["Hai đường thẳng m và n cắt nhau tại O", "Điểm A thuộc cả hai đường thẳng m và n", "Ba điểm A, O, B thẳng hàng", "O ∈ n"]);
-    const L = lines(q.svg).filter((l) => l.w === 2); assert.equal(L.length, 2, "hai đường thẳng");
+  { has: "ba đường thẳng p, q, r vẽ trên lưới ô vuông", right: (q) => {
+    assert.deepEqual(q.o, ["Hai đường thẳng p và q song song với nhau", "Ba đường thẳng p, q, r cùng đi qua điểm M", "N ∈ p", "Đường thẳng r cắt đường thẳng q tại điểm N"]);
+    const L = lines(q.svg).filter((l) => l.w === 2); assert.equal(L.length, 3, "ba đường thẳng");
     const ten = (n) => L.slice().sort((u, v) => Math.min(dist(u.a, nhan(q.svg, n)), dist(u.b, nhan(q.svg, n))) - Math.min(dist(v.a, nhan(q.svg, n)), dist(v.b, nhan(q.svg, n))))[0];
-    const m = ten("m"), n = ten("n"), p = diem(q.svg, ["A", "B", "O"]); assert.notEqual(m, n);
-    return [thuoc(p.O, m) && thuoc(p.O, n), thuoc(p.A, m) && thuoc(p.A, n), thangHang(p.A, p.O, p.B), thuoc(p.O, n)];
-  }, more: (q) => { const p = diem(q.svg, ["A", "B"]), L = lines(q.svg).filter((l) => l.w === 2); assert.ok(L.filter((l) => thuoc(p.A, l)).length === 1 && L.filter((l) => thuoc(p.B, l)).length === 1, "A, B mỗi điểm trên đúng một đường thẳng"); } },
+    const [dp, dq, dr] = ["p", "q", "r"].map(ten), P = diem(q.svg, ["M", "N"]), c = oLuoi(q.svg); assert.equal(new Set([dp, dq, dr]).size, 3, "mỗi nhãn một đường thẳng");
+    [dp, dq].forEach((l) => assert.ok(l.a[0] === l.b[0] && l.a[0] % c === 20 % c, "p, q nằm theo đường kẻ dọc của lưới (lời giải)"));
+    const songSong = (u, v) => Math.abs(cross(subv(u.b, u.a), subv(v.b, v.a))) < 1e-6 && !thuoc(u.a, v);
+    return [songSong(dp, dq), [dp, dq, dr].every((l) => thuoc(P.M, l)), thuoc(P.N, dp), thuoc(P.N, dr) && thuoc(P.N, dq) && !songSong(dr, dq)];
+  }, more: (q) => assert.ok(q.x.includes("Điểm M chỉ nằm trên p và r")) },
   { has: "Biết CD = 11 cm. Độ dài đoạn thẳng CI", right: () => fmtDec(div(F(11), F(2))) + " cm" },
   { has: "AT = 600 m, AC = 2 km và bưu điện nằm ở trung điểm của đoạn đường từ trường đến chợ", right: () => 600 + (2000 - 600) / 2, more: (q) => assert.ok(q.x.includes("2 000 − 600 = 1 400 (m)") && q.x.includes("TC : 2 = 700 (m)") && q.x.includes("600 + 700 = 1 300 (m)")) },
   { has: "Thước đo góc cho biết góc xOy", right: (q) => thuocDo(q.svg, ["O", "x", "y"]) + "°", more: (q) => assert.equal(loaiGoc(thuocDo(q.svg, ["O", "x", "y"])), "Góc tù") },
@@ -244,8 +247,8 @@ const de1 = [
     more: (q) => assert.ok(q.x.includes("12 + 9 + 6 + 8 = 35")) },
   { has: "số cây giống hai lớp 6A, 6B ươm được trong ba tháng", right: (q) => { const d = cotDo(q.svg); assert.deepEqual(keys(q.svg), ["6A", "6B"]); assert.deepEqual(d.map((c) => c[0]), ["Tháng 3", "Tháng 4", "Tháng 5"]);
     const a = d.reduce((s, c) => s + c[1][0], 0), b = d.reduce((s, c) => s + c[1][1], 0); assert.ok(q.x.includes(`= ${a} (cây)`) && q.x.includes(`= ${b} (cây)`)); return a - b; } },
-  { has: "3 viên bi xanh, 2 viên bi đỏ và 1 viên bi trắng", right: (q) => String(new Set([...q.q.matchAll(/\d+ viên bi (\S+)/g)].map((m) => m[1])).size) },
-  { has: "tung một đồng xu 40 lần, thấy có 22 lần", right: () => fmtAns(F(22, 40)) },
+  { has: "Viết mỗi chữ cái của từ “CA CAO” lên một tấm thẻ, được năm tấm thẻ", right: (q) => { const chuCai = [.../từ “([^”]+)”/.exec(q.q)[1].replace(/ /g, "")]; assert.equal(chuCai.length, 5, "năm tấm thẻ"); assert.equal(q.o[1], "5", "nhiễu: số tấm thẻ"); return String(new Set(chuCai).size); } },
+  { has: "đinh ghim xuống mặt bàn 80 lần, thấy có 44 lần", right: () => fmtAns(F(44, 80)) },
   { has: "bắn 40 phát đạn vào bia thì có 31 phát trúng bia", right: () => toNum(mul(F(40 - 31, 40), F(100))), more: (q) => assert.equal(q.unit, "%") }
 ];
 // sự kiện khi gieo xúc xắc được v chấm
@@ -259,13 +262,16 @@ const de2 = [
   { has: "3/10 − 5/6", right: () => fmtF(ev("3/10 − 5/6")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("3/10 − 5/6")), "nhiễu " + o)) },
   { has: "5/6 : (−10/9)", right: () => fmtF(ev("5/6 : (−10/9)")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("5/6 : (−10/9)")), "nhiễu " + o)) },
   { has: "bao gạo 24 kg. Tuần thứ nhất cả nhà ăn hết 1/3 bao gạo, tuần thứ hai ăn hết 3/4", right: () => { const con = ev("24 − 24 · 1/3"); return toNum(sub(con, mul(con, fr("3/4")))); }, more: (q) => assert.ok(q.x.includes("= 8 (kg)") && q.x.includes("= 16 (kg)") && q.x.includes("= 12 (kg)")) },
-  { has: "Số đối của số thập phân −4,25", right: () => fmtDec(neg(fr("−4,25"))) },
+  { has: "Trong số thập phân −38,406, chữ số 0 thuộc hàng nào", right: () => { const [nguyen, tp] = "38,406".split(","); assert.ok(!nguyen.includes("0") && tp.split("0").length === 2, "chỉ một chữ số 0"); return "Hàng " + ["phần mười", "phần trăm", "phần nghìn"][tp.indexOf("0")]; } },
   { has: "(6,3 − 9,1) : 0,7", right: () => fmtDec(ev("(6,3 − 9,1) : 0,7")), more: (q) => q.o.slice(1).forEach((o) => assert.ok(!eq(fr(o), ev("(6,3 − 9,1) : 0,7")))) },
   { has: "Làm tròn số 3 509,4 đến hàng trăm", right: () => fmtAns(roundTo(fr("3 509,4"), -2)), more: (q) => assert.ok(q.ans.includes("3 500")) },
   { has: "tỉ số của 1,5 m và 90 cm", right: () => fmtAns(div(mul(fr("1,5"), F(100)), F(90))), more: (q) => assert.ok(q.x.includes("1,5 m = 150 cm")) },
   { has: "36 học sinh đạt giải trong kì thi học sinh giỏi, chiếm 4,5%", right: () => toNum(div(F(36), div(fr("4,5"), F(100)))) },
-  { has: "Hai tia Ox và Oy là", right: () => { const x = [-1, 0], O = [0, 0], y = [1, 0]; assert.ok(doiNhau(O, x, y)); return "Hai tia đối nhau"; } },
-  { has: "bốn cây cột A, B, C, D; ba cột A, B, C đứng thẳng hàng, còn cột D không thẳng hàng", right: () => String(C2(4) - C2(3) + 1), more: (q) => assert.equal(q.o[1], String(C2(4)), "nhiễu: quên ba điểm thẳng hàng") },
+  { has: "Điểm P nằm trên tia Om, điểm Q nằm trên tia đối của tia Om", right: (q) => { // dựng O, P, Q trên trục số: tia Om đi về bên phải
+    const X = { O: [0, 0], P: [1, 0], Q: [-2, 0] }, m = q.o.filter((o) => { const k = /^Điểm (\w) nằm giữa hai điểm (\w) và (\w)$/.exec(o); if (k) return namGiua(X[k[1]], X[k[2]], X[k[3]]); assert.equal(o, "Ba điểm P, O, Q không thẳng hàng"); return !thangHang(X.P, X.O, X.Q); });
+    assert.equal(m.length, 1); return m[0];
+  } },
+  { has: "Ba cột A, B, C đứng thẳng hàng, còn cột D đứng ngoài hàng đó", right: () => String(C2(4) - C2(3) + 1), more: (q) => assert.equal(q.o[1], String(C2(4)), "nhiễu: quên ba điểm thẳng hàng") },
   { has: "EF = 11 cm, EK = 4 cm. Độ dài đoạn thẳng KF", right: (q) => {
     const p = diem(q.svg, ["E", "K", "F"]); assert.ok(namGiua(p.K, p.E, p.F), "K nằm giữa E và F");
     const u = tiLe([{ px: dist(p.E, p.K), cm: 4 }, { px: dist(p.E, p.F), cm: 11 }]);
@@ -278,9 +284,9 @@ const de2 = [
     assert.equal(M - C, D - M);
   } },
   { has: "Cách gọi tên nào dưới đây đúng với góc trong hình", right: (q) => {
-    const p = diem(q.svg, ["O", "A", "B"]), u = tiaGoc(q.svg, p.O); assert.equal(u.length, 2, "góc có hai cạnh chung gốc O");
-    ["A", "B"].forEach((n) => assert.equal(u.filter((v) => Math.abs(cross(v, subv(p[n], p.O))) < 1e-6 && dot(v, subv(p[n], p.O)) > 0).length, 1, "điểm " + n + " nằm trên một cạnh"));
-    return theo(q, /^Góc (\w)(\w)(\w)$/, (k) => k[2] === "O" && [k[1], k[3]].sort().join("") === "AB");
+    const p = diem(q.svg, ["K", "M", "N"]), u = tiaGoc(q.svg, p.K); assert.equal(u.length, 2, "góc có hai cạnh chung gốc K");
+    ["M", "N"].forEach((n) => assert.equal(u.filter((v) => Math.abs(cross(v, subv(p[n], p.K))) < 1e-6 && dot(v, subv(p[n], p.K)) > 0).length, 1, "điểm " + n + " nằm trên một cạnh"));
+    return theo(q, /^Góc (\w)(\w)(\w)$/, (k) => k[2] === "K" && [k[1], k[3]].sort().join("") === "MN");
   } },
   { has: "Nối mỗi số đo góc ở cột trái với loại góc", right: (q) => q.l.map((l) => loaiGoc(parseInt(l, 10))) },
   { has: "Lúc 4 giờ, góc tạo bởi kim giờ và kim phút", right: () => kim(4) + "°", more: (q) => assert.ok(q.x.includes("180° : 6 = 30°") && q.x.includes("4 · 30° = 120°")) },
@@ -296,7 +302,7 @@ const de2 = [
   } },
   { has: "lượt khách tham quan một bảo tàng trong bốn tháng", right: (q) => { const v = soLieu(q); return toNum(mul(div(F(v[3] - v[0]), F(v[0])), F(100))); }, more: (q) => assert.equal(q.unit, "%") },
   { has: "thấy mặt 4 chấm xuất hiện", right: (q) => { const m = q.o.filter((o) => suKien(o, 4)); assert.equal(m.length, 1); return m[0]; } },
-  { has: "50 lần thì có 18 lần lấy được viên bi đỏ", right: () => fmtF(F(18, 50)) },
+  { has: "50 xe đi qua và thấy có 18 xe đạp", right: () => fmtF(F(18, 50)), more: (q) => assert.deepEqual(q.o.slice(1, 3), [fmtF(F(18, 50 - 18)), fmtF(F(50 - 18, 50))], "nhiễu: so với số xe khác; phần của xe khác") },
   { has: "Tung hai đồng xu cùng lúc 60 lần", right: () => { assert.equal(14 + 31 + 15, 60); return fmtF(F(31 + 15, 60)); }, more: (q) => assert.ok(q.x.includes("31 + 15 = 46")) }
 ];
 const own = [
@@ -305,39 +311,39 @@ const own = [
   { has: "So sánh hai số 2 3/4 và 13/5", right: () => { const c = cmp(fr("2 3/4"), fr("13/5")); return "2 3/4 " + (c > 0 ? ">" : c < 0 ? "<" : "=") + " 13/5"; } },
   { has: "Mỗi so sánh phân số sau đúng hay sai?", right: (q) => q.o.map((s) => stmt(s)) },
   { has: "Tính: 5/6 + (−1/4)", right: () => fmtAns(ev("5/6 + (−1/4)")) },
-  { has: "Số đối của phân số −8/11", right: () => fmtF(neg(fr("−8/11"))) },
+  { has: "Số đối của phân số 8/−11", right: () => fmtF(neg(fr("8/−11"))) },
   { has: "Nối mỗi phép nhân, phép chia phân số", right: (q) => q.l.map((e) => { const m = q.r.filter((r) => eq(fr(r), ev(e))); assert.equal(m.length, 1, e); return m[0]; }),
     more: (q) => q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((e) => eq(ev(e), fr(r))))) },
   { has: "Tìm x, biết x · 3/7 = 6/5", right: () => fmtAns(ev("6/5 : 3/7")) },
-  { has: "Ngày thứ nhất Lan đọc được 1/4 số trang", essay: (q) => {
-    const p1 = ev("1 − 1/4"), p2 = mul(fr("3/5"), p1), p3 = sub(p1, p2), T = div(F(54), p3); assert.ok(isInt(T));
-    essayCheck(q, [`1 − 1/4 = ${fmtF(p1)}`, `3/5 · 3/4 = ${fmtF(p2)}`, `3/4 − 9/20 = ${fmtF(p3)}`, `54 : ${fmtF(p3)} = ${fmtInt(T)} (trang)`],
-      [`3/4 − 9/20 = 15/20 − 9/20 = 6/20 = ${fmtF(p3)}`, `54 · 10/3 = ${fmtInt(T)} (trang)`, `Đáp số: ${fmtInt(T)} trang`]);
+  { has: "Ngày thứ nhất xưởng may được 1/3 lô, ngày thứ hai may được 5/8 số khẩu trang còn lại, ngày thứ ba may nốt 450 chiếc", essay: (q) => {
+    const p1 = ev("1 − 1/3"), p2 = mul(fr("5/8"), p1), p3 = sub(p1, p2), T = div(F(450), p3); assert.ok(isInt(T) && isInt(mul(T, F(1, 3))) && isInt(mul(T, p2)), "mỗi ngày may được số chiếc nguyên");
+    essayCheck(q, [`1 − 1/3 = ${fmtF(p1)}`, `5/8 · 2/3 = ${fmtF(p2)}`, `2/3 − 5/12 = ${fmtF(p3)}`, `450 : ${fmtF(p3)} = ${fmtInt(T)} (chiếc)`],
+      [`5/8 · 2/3 = 10/24 = ${fmtF(p2)}`, `2/3 − 5/12 = 8/12 − 5/12 = 3/12 = ${fmtF(p3)}`, `450 · 4 = ${fmtInt(T)} (chiếc)`, `Đáp số: ${fmtInt(T)} chiếc`]);
   } },
   { has: "đã đi được 3/7 quãng đường thì còn cách nơi đến 12 km", right: () => fmtInt(div(F(12), sub(F(1), fr("3/7")))) + " km", more: (q) => assert.equal(q.o[1], fmtInt(ev("12 : 3/7")) + " km", "nhiễu: chia nhầm cho 3/7") },
   { has: "Mỗi khẳng định sau về số thập phân đúng hay sai?", right: (q) => q.o.map((s) => stmt(s)) },
   { has: "Xếp các số thập phân âm sau theo thứ tự tăng dần", right: (q) => q.o.slice().sort((a, b) => cmp(fr(a), fr(b))) },
   { has: "Nối mỗi biểu thức ở cột trái với giá trị của nó", right: (q) => q.l.map((e) => { const m = q.r.filter((r) => eq(fr(r), ev(e))); assert.equal(m.length, 1, e); return m[0]; }),
     more: (q) => q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((e) => eq(ev(e), fr(r))))) },
-  { has: "Một chai dầu ăn chứa 0,75 l", right: () => fmtDec(mul(F(12), fr("0,75"))) + " l" },
+  { has: "Một chai dầu ăn chứa 0,75 lít", right: () => fmtDec(mul(F(12), fr("0,75"))) + " lít" },
   { has: "Làm tròn số −6,248 đến hàng phần trăm", right: () => fmtDec(roundTo(fr("−6,248"), 2), 2) },
   { has: "Ước lượng tích 19,6 · 4,9", right: () => fmtAns(mul(roundTo(fr("19,6"), 0), roundTo(fr("4,9"), 0))) },
   { has: "Một lớp có 40 học sinh, trong đó có 16 học sinh nữ", right: (q) => {
     assert.deepEqual(q.o, ["Tỉ số của số học sinh nữ và số học sinh cả lớp là 2/5", "Số học sinh nữ chiếm 40% số học sinh cả lớp", "Số học sinh nam chiếm 60% số học sinh cả lớp", "Tỉ số của số học sinh nam và số học sinh nữ là 2/3"]);
     return [eq(F(16, 40), fr("2/5")), pct(F(16), F(40)) === "40%", pct(F(24), F(40)) === "60%", eq(F(24, 16), fr("2/3"))];
   } },
-  { has: "quyển sách giá 60 000 đồng được giảm giá 15%", right: () => fmtInt(ev("60 000 · 15/100")) + " đồng", more: (q) => assert.equal(q.o[1], fmtInt(ev("60 000 − 60 000 · 15/100")) + " đồng", "nhiễu: giá sau khi giảm") },
+  { has: "quãng đường dài 320 km. Tàu đã chạy được 55% quãng đường đó", right: () => fmtInt(ev("320 · 55/100")) + " km", more: (q) => assert.equal(q.o[1], fmtInt(ev("320 − 320 · 55/100")) + " km", "nhiễu: quãng đường còn lại") },
   { has: "chiều dài 25 m, chiều rộng 16 m. Người ta dùng 15%", right: () => fmtInt(ev("25 · 16 · 15/100")) + " m²", more: (q) => assert.equal(q.o[3], fmtInt(ev("25 · 16")) + " m²", "nhiễu: cả diện tích") },
-  { has: "Số học sinh thích bóng đá chiếm 40%", right: () => toNum(ev("45 · 40/100 · 1/3")), more: (q) => assert.ok(q.x.includes("= 18 (học sinh)")) },
+  { has: "nhận được 340 bức tranh. Ban tổ chức chọn 45% số tranh đó để trưng bày, rồi trao giải cho 2/9", right: () => toNum(ev("340 · 45/100 · 2/9")), more: (q) => assert.ok(q.x.includes("= 153 (bức)")) },
   { has: "đóng hai chiếc đinh vào hai chỗ khác nhau", right: () => "Đúng một đường thẳng" },
   { has: "kéo dài mãi về cả hai phía thì hai vạch vẫn không gặp nhau", right: () => "Song song" }, // không có điểm chung: song song (cắt nhau: đúng một, trùng nhau: vô số)
-  { has: "bốn điểm M, N, P, Q theo thứ tự đó. Tia nào dưới đây trùng với tia NQ", right: (q) => {
+  { has: "bốn điểm M, N, P, Q theo thứ tự đó. Tia NQ còn được gọi là tia nào", right: (q) => {
     const X = { M: 0, N: 1, P: 2, Q: 3 }, cung = (a, b, c, d) => a === c && Math.sign(X[b] - X[a]) === Math.sign(X[d] - X[c]);
     return theo(q, /^Tia (\w)(\w)$/, (k) => cung(k[1], k[2], "N", "Q"));
   } },
   { has: "sao cho O nằm giữa A và B, điểm A thuộc tia Ox", right: (q) => {
     const A = -1, O = 0, B = 1, x = Math.sign(A - O), y = -x; // A thuộc tia Ox; Oy là tia đối của Ox
-    assert.deepEqual(q.o, ["Điểm B thuộc tia Oy", "Hai tia OA và OB là hai tia đối nhau", "Tia AO trùng với tia AB", "Hai tia OA và Oy trùng nhau"]);
+    assert.deepEqual(q.o, ["Điểm B thuộc tia Oy", "Hai tia OA và OB là hai tia đối nhau", "Tia AO còn được gọi là tia AB", "Tia OA còn được gọi là tia Oy"]);
     return [Math.sign(B - O) === y, namGiua([O, 0], [A, 0], [B, 0]), Math.sign(O - A) === Math.sign(B - A), Math.sign(A - O) === y];
   } },
   { has: "Sắp xếp các đoạn thẳng sau theo độ dài từ ngắn đến dài", right: (q) => { const DV = { m: 1000, dm: 100, cm: 10, mm: 1 }, mm = (s) => { const m = /= (.+) (m|dm|cm|mm)$/.exec(s); return toNum(mul(fr(m[1]), F(DV[m[2]]))); };
@@ -356,20 +362,21 @@ const own = [
   { has: "Trong các số đo 45°; 90°; 125°; 180°", right: (q) => theo(q, /^(\d+)°$/, (k) => loaiGoc(+k[1]) === "Góc tù") },
   { has: "Thước đo góc cho biết góc mAn", right: (q) => thuocDo(q.svg, ["A", "m", "n"]) + "°" },
   { has: "Lúc 10 giờ, kim giờ và kim phút", right: () => loaiGoc(kim(10)) === "Góc nhọn" },
-  { has: "Điểm nào nằm trong góc xOy", right: (q) => {
-    const p = diem(q.svg, ["O", "M", "N", "P"]), u = tiaGoc(q.svg, p.O); assert.equal(u.length, 2);
-    const ux = u.find((v) => dist(nhan(q.svg, "x"), [p.O[0] + v[0], p.O[1] + v[1]]) < 20), uy = u.find((v) => v !== ux);
-    assert.ok(ux && dist(nhan(q.svg, "y"), [p.O[0] + uy[0], p.O[1] + uy[1]]) < 20, "nhãn x, y ở đầu hai cạnh");
-    assert.ok(Math.abs(cross(uy, subv(p.P, p.O))) < 1e-6, "P nằm trên cạnh Oy");
-    return theo(q, /^Điểm (\w)$/, (k) => k[1] !== "O" && trongGoc(p[k[1]], p.O, ux, uy));
+  { has: "Điểm nào nằm trong góc aIb", right: (q) => {
+    const p = diem(q.svg, ["I", "E", "G", "H", "K"]), u = tiaGoc(q.svg, p.I); assert.equal(u.length, 2);
+    const ua = u.find((v) => dist(nhan(q.svg, "a"), [p.I[0] + v[0], p.I[1] + v[1]]) < 22), ub = u.find((v) => v !== ua);
+    assert.ok(ua && dist(nhan(q.svg, "b"), [p.I[0] + ub[0], p.I[1] + ub[1]]) < 22, "nhãn a, b ở đầu hai cạnh");
+    assert.ok(Math.abs(cross(ua, subv(p.G, p.I))) < 1e-6 && dot(ua, subv(p.G, p.I)) > 0, "G nằm trên cạnh Ia");
+    ["E", "K"].forEach((n) => assert.ok(Math.abs(cross(ua, subv(p[n], p.I))) > 100 && Math.abs(cross(ub, subv(p[n], p.I))) > 100, n + " không nằm trên cạnh nào"));
+    return theo(q, /^Điểm (\w)$/, (k) => trongGoc(p[k[1]], p.I, ua, ub));
   } },
-  { has: "tia Ox đi qua vạch 0 thì tia Oy đi qua vạch 75", right: () => `Góc xOy là ${loaiGoc(75).toLowerCase()} có số đo 75°` },
-  { has: "Mỗi ý sau về góc tạo bởi kim giờ và kim phút", right: (q) => q.o.map((s) => { const m = /^Lúc (\d+) giờ, (?:hai kim tạo thành (góc \S+)|góc tạo bởi hai kim bằng (\d+)°)$/.exec(s); assert.ok(m, "ý lạ: " + s);
-    return m[2] ? loaiGoc(kim(+m[1])).toLowerCase() === m[2] : kim(+m[1]) === +m[3]; }) },
+  { has: "vạch ghi hai số 75 và 105, mỗi số thuộc một dãy số của thước. Nhìn bằng mắt, An thấy xOy là góc nhọn", right: (q) => { const v = xs(q, /hai số (\d+) và (\d+)/); assert.equal(v[0] + v[1], 180, "hai dãy số của thước"); const n = v.filter((d) => loaiGoc(d) === "Góc nhọn"); assert.equal(n.length, 1); assert.equal(q.o[1], v.find((d) => d !== n[0]) + "°", "nhiễu: đọc nhầm dãy số"); return n[0] + "°"; } },
+  { has: "Mỗi ý sau về góc tạo bởi kim giờ và kim phút", right: (q) => q.o.map((s) => { const m = /^Lúc (\d+) giờ, (?:hai kim tạo thành (góc \S+)|góc tạo bởi hai kim bằng (\d+)°|góc tạo bởi hai kim lớn hơn lúc (\d+) giờ)$/.exec(s); assert.ok(m, "ý lạ: " + s);
+    return m[2] ? loaiGoc(kim(+m[1])).toLowerCase() === m[2] : m[3] ? kim(+m[1]) === +m[3] : kim(+m[1]) > kim(+m[4]); }) },
   { has: "đường thẳng xy đi qua điểm O và hai tia Oz, Ot", right: (q) => { const p = diem(q.svg, ["O"]), u = tiaGoc(q.svg, p.O); assert.equal(u.length, 4, "bốn tia chung gốc O");
     ["x", "y", "z", "t"].forEach((n) => assert.equal(u.filter((v) => dist(nhan(q.svg, n), [p.O[0] + v[0], p.O[1] + v[1]]) < 20).length, 1, "nhãn " + n + " ở đầu một tia"));
     return C2(u.length); } },
-  { has: "Ngọn hải đăng O chiếu ra bốn luồng sáng thẳng", right: () => String(C2(4)) },
+  { has: "Nửa chiếc bánh tròn tâm O được cắt từ O thành 5 miếng có góc ở đỉnh O bằng nhau", right: () => 180 / 5 * 3 + "°", more: (q) => assert.equal(q.o[1], 180 / 5 + "°", "nhiễu: góc của một miếng") },
   { has: "số học sinh vắng mặt của lớp 6C (lớp có 32 học sinh)", right: (q) => theo(q, /^(\d+)$/, (k) => +k[1] > 32) },
   { has: "số lượt mượn sách của thư viện trường trong bốn ngày", right: (q) => { const b = bang(q, /(thứ \S+) (\d+) lượt/g).sort((a, c) => c[1] - a[1]); return b[0][0][0].toUpperCase() + b[0][0].slice(1); } },
   { has: "mỗi biểu tượng ứng với 5 cây. Lan cần vẽ", right: () => String(bang({ q: "Tổ 1: 15 cây, Tổ 2: 20 cây, Tổ 3: 20 cây, Tổ 4: 10 cây" }, /(Tổ \d): (\d+) cây/g).reduce((s, c) => s + c[1] / 5, 0)),
@@ -387,22 +394,22 @@ const own = [
     return [v.indexOf(Math.max(...v)) === 3, tang, v.reduce((s, x) => s + x, 0) === 700, v[3] === 2 * v[2]]; } },
   { has: "nhiệt độ cao nhất và nhiệt độ thấp nhất trong một ngày đo được ở ba trạm khí tượng A, B, C", right: (q) => { const d = cotDo(q.svg); assert.deepEqual(keys(q.svg), ["Cao nhất", "Thấp nhất"]);
     const t = d.map(([n, [cao, thap]]) => [n, cao - thap]).sort((a, b) => b[1] - a[1]); assert.equal(t.length, 3); assert.ok(t[0][1] > t[1][1]); return t[0][0]; } },
-  { has: "Khi tung một đồng xu, có hai kết quả có thể", right: () => true },
+  { has: "Gieo một con xúc xắc 6 lần thì chắc chắn có lần xuất hiện mặt 6 chấm", right: (q) => { // chỉ ra một dãy 6 lần gieo không có mặt 6 chấm (ví dụ của lời giải): câu nói “chắc chắn” sai
+    const v = /ví dụ ([\d; ]+)\./.exec(q.x)[1].split("; ").map(Number); assert.ok(v.length === 6 && v.every((d) => d >= 1 && d <= 6)); return v.includes(6); } },
   { has: "bốn tấm thẻ ghi các số 2; 4; 6; 8", right: (q) => { const the = [2, 4, 6, 8], f = { "Rút được thẻ ghi số chẵn": (v) => v % 2 === 0, "Rút được thẻ ghi số 5": (v) => v === 5, "Rút được thẻ ghi số lớn hơn 5": (v) => v > 5 };
     return q.l.map((l) => { const k = the.filter(f[l]).length; return k === the.length ? "Chắc chắn xảy ra" : k === 0 ? "Không bao giờ xảy ra" : "Có thể xảy ra"; }); } },
-  { has: "gieo một con xúc xắc 30 lần và ghi lại kết quả", right: (q) => {
-    const L = Object.fromEntries([...q.q.matchAll(/mặt (\d) chấm (\d+) lần/g)].map((m) => [+m[1], +m[2]])), n = Object.values(L).reduce((s, v) => s + v, 0); assert.equal(n, 30);
-    assert.deepEqual(q.o, ["Xác suất thực nghiệm của sự kiện “Gieo được mặt 5 chấm” là 7/30", "Xác suất thực nghiệm của sự kiện “Gieo được mặt có số chấm chẵn” là 1/2", "Sự kiện “Gieo được mặt 4 chấm” xảy ra ít lần nhất", "Xác suất thực nghiệm của sự kiện “Gieo được mặt 1 chấm” là 4/26"]);
-    const min = Math.min(...Object.values(L)); assert.equal(Object.values(L).filter((v) => v === min).length, 1);
-    return [eq(F(L[5], n), fr("7/30")), eq(F(L[2] + L[4] + L[6], n), fr("1/2")), L[4] === min, eq(F(L[1], n), fr("4/26"))];
+  { has: "Trong 30 ngày, bạn Lan ghi lại lúc xe buýt đến bến", right: (q) => {
+    const [n, dung, som, muon1, muon2] = xs(q, /Trong (\d+) ngày.+?: (\d+) ngày xe đến đúng giờ, (\d+) ngày xe đến sớm, (\d+) ngày xe đến muộn dưới 10 phút, (\d+) ngày xe đến muộn từ 10 phút trở lên/); assert.equal(dung + som + muon1 + muon2, n);
+    assert.deepEqual(q.o, ["Số ngày xe không đến đúng giờ nhiều hơn số ngày xe đến đúng giờ", "Xác suất thực nghiệm của sự kiện “Đến đúng giờ” là 3/5", "Xác suất thực nghiệm của sự kiện “Đến muộn” là 1/5", "Xác suất thực nghiệm của sự kiện “Đến sớm” là 2/15"]);
+    assert.ok(q.x.includes(`${muon1 + muon2}/${n} = ${fmtF(F(muon1 + muon2, n))}`)); return [n - dung > dung, eq(F(dung, n), fr("3/5")), eq(F(muon1 + muon2, n), fr("1/5")), eq(F(som, n), fr("2/15"))];
   } },
   { has: "theo dõi thời tiết trong 24 ngày và thấy có 15 ngày trời nắng", right: () => fmtAns(F(24 - 15, 24)) },
-  { has: "Tâm làm như vậy 72 lần", right: () => toNum(ev("72 · 4/9")) },
+  { has: "gieo 72 hạt cải. Xác suất thực nghiệm của sự kiện “Hạt cải nảy mầm” là 8/9", right: () => toNum(ev("72 · 8/9")) },
   { has: "dây chuyền A có 6 sản phẩm bị lỗi trong 200 sản phẩm được kiểm tra, dây chuyền B có 5 sản phẩm bị lỗi trong 120", right: () => { const c = cmp(F(6, 200), F(5, 120)); return c < 0 ? "Dây chuyền B" : c > 0 ? "Dây chuyền A" : "Hai dây chuyền bằng nhau"; },
     more: (q) => assert.ok(q.x.includes("= 18/600") && q.x.includes("= 25/600")) },
   // Phiên BS6-nho: 4 câu cuối để hai chủ đề dữ liệu, biểu đồ có 10 câu cho đề “Ôn chủ đề”
   { has: "thích loại quả nào nhất. Cách thu thập dữ liệu nào", right: () => "Phát phiếu hỏi cho cả lớp rồi tổng hợp" },
-  { has: "nhà trường ghi kết quả vào biểu đồ tranh dưới đây, nhưng hàng «Đá cầu» bị nhoè", right: (q) => {
+  { has: "nhà trường ghi kết quả vào biểu đồ tranh dưới đây, nhưng hàng “Đá cầu” bị nhoè", right: (q) => {
     const t = tranh(q.svg); assert.equal(t.don, "bạn"); assert.deepEqual(t.hang.map((h) => h[0]), ["Bóng đá", "Cầu lông", "Bơi"], "hàng Đá cầu không có biểu tượng");
     assert.ok(texts(q.svg).some((x) => x.t === "Đá cầu"), "hình có tên hàng Đá cầu"); const [tong] = xs(q, /khối 6 có (\d+) học sinh/);
     const ba = t.hang.reduce((s, h) => s + h[1] * t.k, 0); assert.ok(q.x.includes(`= ${ba} (bạn)`), "lời giải ghi tổng ba môn"); return tong - ba; } },
@@ -450,6 +457,32 @@ assert.equal(fmtDec(roundTo(fr("−6,248"), 2), 2), "−6,25"); assert.equal(fmt
 assert.deepEqual([1, 2, 3, 4, 5, 6, 9].map(kim), [30, 60, 90, 120, 150, 180, 90]);
 assert.deepEqual([35, 90, 145, 180].map(loaiGoc), ["Góc nhọn", "Góc vuông", "Góc tù", "Góc bẹt"]);
 assert.ok(trongGoc([2, -1], [0, 0], [1, 0], [0, -1]) && !trongGoc([-1, -1], [0, 0], [1, 0], [0, -1]) && !trongGoc([0, -2], [0, 0], [1, 0], [0, -1]));
+
+/* ---------- luật thêm ở Phiên RS6-1 (kho này viết trước khi có các luật dưới đây, rà soát đợt 2 mới sửa) ----------
+   Đáp án đúng không dài hơn hẳn các lựa chọn sai, là lựa chọn dài nhất ở không quá một phần ba số câu; câu đúng/sai có cả câu Đúng và
+   câu Sai; kiểu Đ/S của các câu đúng/sai 4 ý không lặp quá một phần ba, có câu mở đầu bằng ý sai; tên hình (<title>, trình đọc màn hình
+   đọc) không nói sẵn quan hệ mà câu hỏi hỏi, không chứa đáp án; đơn vị viết như sách (kilôgam, kilômét, xentimét), gọi người làm bài là “bạn”. */
+const QUAN_HE = /thẳng hàng|nằm giữa|khác phía|cùng phía|cắt nhau|song song|trung điểm|giao điểm|đối nhau|trùng nhau|bằng nhau|góc (?:nhọn|vuông|tù|bẹt)|điểm trong/gu;
+const tenHinh = (q) => (/<title>([^<]*)<\/title>/.exec(q.svg) || [])[1] || "";
+const loiTenHinh = (q) => { // những chỗ tên hình nói sẵn điều câu hỏi hỏi
+  const t = tenHinh(q).toLowerCase(), de = q.q.toLowerCase(), da = q.type === "mc" ? [q.o[0]] : q.type === "tf4" ? q.o : [];
+  return (t ? [] : ["thiếu tên hình"]).concat((t.match(QUAN_HE) || []).filter((w) => !de.includes(w)), da.filter((o) => t.includes(o.toLowerCase())));
+};
+const luatRS = (K) => {
+  const mc = K.filter((q) => q.type === "mc"), dai = (q) => Math.max(...q.o.slice(1).map((o) => o.length));
+  mc.forEach((q) => assert.ok(q.o[0].length <= Math.max(1.2 * dai(q), dai(q) + 8), "đáp án đúng dài hơn hẳn các lựa chọn sai: " + q.q.slice(0, 60)));
+  const nhat = mc.filter((q) => q.o[0].length > dai(q)).length; assert.ok(nhat <= mc.length / 3, `đáp án đúng là lựa chọn dài nhất ở ${nhat}/${mc.length} câu`);
+  assert.equal(new Set(K.filter((q) => q.type === "tf").map((q) => q.a)).size, 2, "câu đúng/sai của kho có cả câu Đúng và câu Sai");
+  const tf4 = K.filter((q) => q.type === "tf4").map((q) => q.a.map((a) => (a ? "Đ" : "S")).join("")), lap = Math.max(...tf4.map((k) => tf4.filter((x) => x === k).length));
+  assert.ok(lap <= Math.ceil(tf4.length / 3) && tf4.some((k) => k[0] === "S"), "kiểu Đ/S lặp nhiều quá: " + tf4.join(", "));
+  K.filter((q) => q.svg).forEach((q) => assert.deepEqual(loiTenHinh(q), [], "tên hình nói sẵn đáp án: " + tenHinh(q)));
+  K.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || [], (q.rubric || []).map((c) => c.c)).forEach((t) => {
+    assert.ok(!/ki-lô-|xen-ti-mét|mi-li-mét|thỏa mãn/iu.test(t), "viết như sách (kilôgam, kilômét, xentimét, thoả mãn): " + t.slice(0, 60));
+    assert.ok(!/(?<![\p{L}])em(?![\p{L}])(?! (bé|nhỏ|gái|trai|út|họ))/iu.test(t), "gọi người làm bài là “bạn”: " + t.slice(0, 60));
+  }));
+};
+luatRS(pool.questions);
+assert.deepEqual(loiTenHinh({ type: "mc", q: "Khẳng định nào dưới đây đúng?", o: ["Hai đường thẳng a và b cắt nhau tại điểm I"], svg: "<svg><title>Hai đường thẳng a và b cắt nhau tại điểm I</title></svg>" }), ["cắt nhau", "Hai đường thẳng a và b cắt nhau tại điểm I"], "tự thử với tên hình cũ");
 
 /* ---------- mức độ và ma trận ---------- */
 assert.ok(pool.questions.every((q) => [1, 2, 3].includes(q.lv)), "câu nào trong kho cũng cần lv");
@@ -533,11 +566,12 @@ const doLo = (qs) => {
 };
 const { lo, chuLo } = doLo(pool.questions);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n"));
-// đã xem (Phiên N18): chữ chung của hai câu về hai hình, hai bảng khác nhau (“điểm D” của điểm dừng xe buýt, cột D và của lưới ô vuông,
-// “điểm M” của thanh gỗ và của góc, “thứ tư” của năm học, tháng), kiến thức chung (góc vuông, hai tia đối nhau), số đo là lựa chọn sai của câu khác
-const DA_XEM = ["own#28 → own#26: Điểm D", "de2#12 → own#26: Điểm D", "own#23 → own#32: Điểm M", "own#27 → own#32: Điểm M", "de1#11 → own#32: Điểm M",
-  "de2#14 → own#32: Điểm M", "own#42 → own#38: Thứ Tư", "de2#20 → own#38: Thứ Tư", "de2#22 → own#38: Thứ Tư", "own#29 → de1#16: Góc vuông",
-  "own#34 → de1#16: Góc vuông", "de2#16 → de1#16: Góc vuông", "own#24 → de2#11: Hai tia đối nhau", "de1#15 → de2#17: 120°"];
+// đã xem (Phiên N18, RS6-1): chữ chung của hai câu về hai hình, hai bảng khác nhau (“điểm D” của điểm dừng xe buýt, cột D và của lưới ô
+// vuông, “thứ tư” của năm học, tháng, hai đường thẳng song song vẽ trên lưới), kiến thức chung (góc vuông, tên hàng phần trăm khi làm
+// tròn), số đo là lựa chọn sai của câu khác
+const DA_XEM = ["de1#12 → own#22: Song song", "own#28 → own#26: Điểm D", "de2#12 → own#26: Điểm D", "own#42 → own#38: Thứ Tư", "de2#20 → own#38: Thứ Tư",
+  "de2#22 → own#38: Thứ Tư", "de2#17 → de1#15: 100°", "own#29 → de1#16: Góc vuông", "own#34 → de1#16: Góc vuông", "de2#16 → de1#16: Góc vuông",
+  "own#15 → de2#6: Hàng phần trăm"];
 const gon = (s) => s.replace(/toan6-ck2-ngau-nhien/g, "own").replace(/toan6-ck2-(de\d)/g, "$1").replace(/ lộ đáp án /, " → ");
 assert.deepEqual(chuLo.map(gon), DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
