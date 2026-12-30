@@ -306,7 +306,7 @@ const CHECKS = [
     const G = docSoDoKhoi(q.svg), n = nutChu(G, "Cho nước vào bình");
     assert.ok(q.o.slice(1).every((o) => G.nut.some((k) => k.chu === o) && o !== n.ra[0].toi.chu), "lựa chọn sai là bước khác trong sơ đồ");
     return n.ra[0].toi.chu; } },
-  { id: T.de2, has: "đổi độ dài từ xăng-ti-mét sang mét", right: (q) => {
+  { id: T.de2, has: "đổi độ dài từ xentimét sang mét", right: (q) => {
     const G = docSoDoKhoi(q.svg), nhap = G.nut.find((n) => /^Nhập/.test(n.chu)), xl = G.nut.filter((n) => n.kind === "p"), tb = G.nut.find((n) => /^Thông báo/.test(n.chu));
     const thuTu = []; for (let n = G.batDau; n; n = n.ra[0] && n.ra[0].toi) thuTu.push(n);
     return [/^Nhập độ dài d \(cm\)$/.test(nhap.chu), xl.length === 2, tb.chu === "Thông báo m" && close(chay(G, [250]).ra[0], 2.5), thuTu.indexOf(tb) < thuTu.indexOf(xl[0])]; } },
