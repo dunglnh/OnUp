@@ -943,6 +943,7 @@ Sau K3, đơn vị làm việc là **ngân hàng câu của một môn trong m�
 
 | Phiên | Hạn | Nội dung | Kho | Mã mới | Kiểm thử phải sửa |
 |---|---|---|---|---|---|
+| K8b | 28/2/2027 (lượt tự chạy tự gộp) | Chủ đề nhắc lại lớp 10, 11 của kì thi tốt nghiệp xếp theo lớp, theo sách (X117) | danh mục chủ đề của tám file lớp 12 | không | `tests/nap-de.js`, `tests/kiem-tra-de.js`; bước của `tests/e2e.js` ghi cứng “Ôn tiếp” |
 | RS6-2 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: Ngữ văn, Tiếng Anh, GDCD | 427 câu, đọc tay hết | không | script của môn (câu sửa) |
 | RS6-3 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 6 giữa kì II, cuối năm: KHTN, Lịch sử và Địa lí | 433 câu, đọc tay hết | không | script của môn (câu sửa) |
 | RS4-1 | 28/2/2027 (rà soát, chủ app Merge) | Rà soát đợt 2, lớp 4 giữa kì II, cuối năm: Toán, Tiếng Việt | 460 câu, đọc tay hết | không | script của môn (câu sửa) |
@@ -1261,48 +1262,17 @@ Chung của các phiên đề theo khung đề chung cho cuối năm (các khố
 - **Script:** `tests/theoso-<môn><khối>-ck2.js` theo script `-ck1` của phiên `dc1`; hàm hai script cùng dùng thì để ở một file chung, không chép (đã có tests/doc-lop5.js, tests/doc-toan5.js, tests/doc-toan9.js, tests/doc-toan12.js, tests/doc-van.js; mẫu script cuối năm: tests/theoso-toan-tv5-ck2.js, tests/theoso-toan9-ck2.js, tests/theoso-van9-ck2.js, tests/theoso-toan12-ck2.js, tests/theoso-van12-ck2.js). Thêm một mục ở mục 3 của tests/README.md.
 - **Ghi trạng thái:** số phiên đã xong ở phần “Cuối năm” của dòng “Đề theo đề kiểm tra chung của Sở”, bảng “Việc khác” (mục 1 của docs/KE-HOACH-PHAT-TRIEN-ONUP.md), thay cho ô khối × kì.
 
-### Trước 28/2/2027: giao diện từ đợt UAT 28/12/2026 (Phiên UX32, UX31, K8)
+### Trước 28/2/2027: thứ tự chủ đề nhắc lại của kì thi tốt nghiệp (Phiên K8b)
 
-Lượt PD ngày 28/12/2026 viết (chủ app giao “lên thêm luôn”). Vấn đề, số đo, ảnh, phần “PD chốt”, “Xong khi” ở mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), “Đợt UAT 28/12/2026”. UX32, UX31, K8 sửa `js/` nên chủ app Merge; lượt tự chạy nghỉ chờ trong lúc Pull Request còn mở. UX32, UX31, K8 đã làm ở PR #588, #589, #590; lời giao việc giữ lại đến khi PD kiểm thử thiết kế xong. BS12-tn (câu cho các nhóm còn dưới 10 câu) đã làm ở PR #591.
+Lượt PD ngày 30/12/2026 viết, khi kiểm thử thiết kế Phiên K8 (X117; mục 4 của [CAI-TIEN-UX-4X.md](CAI-TIEN-UX-4X.md), “Phiên K8b”). Chỉ đổi `tests/` và khối danh mục chủ đề của `data/banks/index.js`, không sửa `js/`: lượt tự chạy làm và tự gộp như phiên làm đề, nên đứng đầu bảng “Hàng đợi”. Lời giao việc của UX32, UX31, K8 (PR #588, #589, #590) và K7 (PR #592) đã bỏ sau lượt kiểm thử thiết kế cùng ngày (đạt cả bốn; mục 6 của CAI-TIEN-UX-4X.md).
 
-**Phiên UX32 · Kì đã qua có nhóm riêng ở tab Bài ôn (X113)** (sửa `js/`, chủ app Merge)
-> Đọc CLAUDE.md, `.claude/rules/giao-dien.md` (mục “Trang "Hôm nay" và thanh tab của học sinh”, “Con biết mình đã ôn đến đâu”), mục “Phiên UX32” ở mục 4 của docs/CAI-TIEN-UX-4X.md (đoạn “PD chốt”, “Xong khi”; ảnh `docs/hinh-ux-4x/ux32-de-xuat.jpg`), mục 9.7, 9.15 của docs/TINH-NANG.md. Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Làm đủ năm ý “PD chốt”; sửa `js/app.js` (`topicGroups`, `examGroups`, `todayPick`, `practiceAt`), `css/app.css` nếu cần, `tests/`.
-> - Không đổi cách chọn bài của Hôm nay, thứ tự kì sắp tới, `examItems`, dữ liệu. Mỗi đề, mỗi chủ đề của khối có ở đúng một nhóm: viết phép kiểm tra này trước.
-> - Con khối 10–12 đã chọn môn: “Môn khác” ở nhóm kì đã qua như ở kì sắp tới.
-> - Ảnh trước, sau (360px sáng, tối; ngày 12/1/2027 và 20/6/2027; Bin, Khoa, Linh) ở docs/hinh-ux32/.
+**Phiên K8b · Chủ đề nhắc lại lớp 10, 11 xếp theo lớp, theo sách (X117)** (chỉ `tests/` và danh mục chủ đề; lượt tự chạy làm và tự gộp)
+> Đọc CLAUDE.md (“Đề có sẵn”: danh mục chủ đề, nhóm chủ đề), mục “Phiên K8b” ở mục 4 của docs/CAI-TIEN-UX-4X.md (X117, “PD chốt”, “Xong khi”; ảnh `docs/hinh-ux-4x/x117-de-xuat.jpg`), mục 9.2 của docs/TINH-NANG.md (đoạn nhóm chủ đề của Phiên K8). Sửa `tests/nap-de.js` (`chuDe`: chủ đề là tên nhóm đứng theo thứ tự của bảng nhóm, ở các chỗ của chủ đề nhóm), `tests/kiem-tra-de.js` (báo lỗi khi danh mục không theo thứ tự đó), rồi chạy `node tests/ghep-de.js --chu-de`.
+> - Viết phép kiểm tra trước, thử với danh mục hiện nay: phải báo đủ tám file lớp 12 có bảng nhóm.
+> - Không đổi `js/`, câu hỏi, số câu, mã kì, tên chủ đề, bảng nhóm `ONTAP_TOPIC_GROUPS`. So khối danh mục cũ và mới bằng code: cùng các mục, chỉ thứ tự chủ đề nhóm đổi.
+> - Bước nào của `tests/e2e.js` ghi cứng tên chủ đề kế tiếp (“Ôn tiếp: …”) thì tính từ danh mục, không ghi tên mới.
 >
-> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên UX32. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên UX32: …”, mở đầu bằng “Chưa tự gộp: sửa js/”). Ghi chi tiết vào mục 9 của docs/TINH-NANG.md, bước kiểm thử vào mục 4 của tests/README.md, một câu ở `.claude/rules/giao-dien.md`; giữ lời giao việc này đến khi PD kiểm thử thiết kế xong thì PD xóa. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
-
-**Phiên UX31 · Đề theo đề của Sở được tính; phạm vi thi, ô điền, trang chấm dễ đọc (X108–X112, X116, L79, L80)** (sửa `js/`, chủ app Merge)
-> Đọc CLAUDE.md, `.claude/rules/giao-dien.md` (“Làm bài tập trung”, “Gửi báo cáo tuần”, “Nhắc bằng lịch của điện thoại”), `.claude/rules/dam-may.md` (“Kho dữ liệu”), mục “Phiên UX31” ở mục 4 của docs/CAI-TIEN-UX-4X.md (đoạn “PD chốt”, “Xong khi”; ảnh `ux31-de-xuat-1.jpg`, `-2.jpg`, `-3.jpg`, `-4.jpg`, `kt-28-12-bao-cao.jpg` ở docs/hinh-ux-4x/), L79, L80 ở docs/SUA-LOI-CHAY-THU.md, mục 9.3, 9.11, 9.14, 9.16 của docs/TINH-NANG.md. Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Làm đủ bảy ý “PD chốt”; sửa `js/app.js` (`examRows`, `weekTips`, `reportMsg`, `openEvent`, `examIcs`, `renderQuiz`), `js/quiz.js` (`TXT`, `fmtN`, `nbNum`, `renderAll`, `partsHtml`, `markHtml`, `reviewPanel`, nhãn câu, ô `#qzFill`), `js/store.js` (`mergeSeedEvents`), `css/app.css`, `tests/`.
-> - Chữ mới có cả bản tiếng Anh ở `TXT` (đề Tiếng Anh).
-> - Dữ liệu câu, `Quiz.key`, `Quiz.text`, cách chấm không đổi (so mọi câu với `main`). Hai bài ôn l4, l6 có bản `nbNum` riêng: không đụng tới `modules/`.
-> - L79: bản đám mây ghi kì đã đổi phạm vi lên máy chủ như khi đổi ngày; thử với `tests/supabase/store-test.mjs`.
-> - Ảnh trước, sau (360px sáng, tối) ở docs/hinh-ux31/.
->
-> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên UX31. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên UX31: …”, mở đầu bằng “Chưa tự gộp: sửa js/”). Ghi tài liệu như Phiên UX32, thêm cách sửa L79, L80 ở mục 2 của docs/SUA-LOI-CHAY-THU.md. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
-
-**Phiên K8 · Chủ đề gộp cho kì thi tốt nghiệp (X114)** (sửa `js/`, chủ app Merge)
-> Đọc CLAUDE.md (“Đề có sẵn”), mục “Phiên K8” ở mục 4 của docs/CAI-TIEN-UX-4X.md, mục 9.2, 9.17 của docs/TINH-NANG.md. Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Làm đủ bốn ý “PD chốt”; sửa `js/app.js` (`renderTopic`, `topicRows`, `topicsOf`, `topicState`; `restGroups` của Phiên UX32 cũng đọc thẳng danh mục chủ đề, và “Đề khác” của `examGroups` lấy mọi đề chưa có nhóm nên phải bỏ mục `topicOnly`), `js/quiz.js` (`topicBank`), data/banks/index.js (bảng `ONTAP_TOPIC_GROUPS`), tests/nap-de.js, ghep-de.js, kiem-tra-de.js, xem-chu-de.js.
-> - Bảng nhóm: mỗi chủ đề “Lớp 10 · …”, “Lớp 11 · …” của 12-toan.js, 12-hoahoc.js, 12-diali.js, 12-ktpl.js, 12-lichsu.js, 12-sinhhoc.js, 12-tin.js, 12-congnghe.js nối với các chủ đề cùng nội dung ở file lớp 10, 11 cùng môn (in danh sách: `node tests/xem-chu-de.js 11-hoahoc.js`); đọc 5 câu mỗi nguồn để chắc nội dung khớp chương trình thi. Chủ đề không có nguồn (trồng trọt, chăn nuôi của Công nghệ; vài chủ đề Tin học) thì để trống, liệt kê trong Pull Request cho Phiên BS12-tn.
-> - Gộp 27 chủ đề “Lâm nghiệp – Thuỷ sản · …”, 8 chủ đề trồng trọt lớp 10, 6 chủ đề chăn nuôi lớp 11 của 12-congnghe.js theo chương của sách, sáu chủ đề lẻ của 12-tin.js với chủ đề kề nhau: tên nhóm theo tên chương trong README của cuốn ở OnUp-Book.
-> - Khối khác chưa có nhóm nào thì chạy như cũ; mở app không chậm thêm (đo như Phiên UX23a).
->
-> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K8. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên K8: …”, mở đầu bằng “Chưa tự gộp: sửa js/”), có bảng chủ đề trước, sau. Ghi tài liệu như Phiên UX32. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
-
-### Trước 28/2/2027: nhập đề dán từ Word
-
-Lượt PO ngày 22/12/2026 viết, sau đợt chạy thử mọi vai (X101); chủ app chọn cùng ngày. Đã làm ở PR #592, chủ app Merge vì sửa `js/`; lời giao việc giữ lại đến khi PD kiểm thử thiết kế xong.
-
-**Phiên K7 · Nhập đề dán từ Word (X101)** (sửa `js/`, chủ app Merge)
-> Đọc CLAUDE.md (“Quản lí đề”, “Đề có sẵn”, “Quy ước code”, “Chạy và kiểm tra”), mục 9.12 của docs/TINH-NANG.md, mục “Phiên K7” ở mục 4 của docs/CAI-TIEN-UX-4X.md (X101; đoạn “PO chốt ngày 22/12/2026”: cách đọc, thẻ hỏi đáp án, bảng mẫu thử, “Xong khi”; ảnh `docs/hinh-ux-4x/k7-de-xuat.jpg`). Trước khi tạo nhánh, làm ý “Phiên sửa `js/`” ở Quy định chung. Sửa `js/quiz.js` (bước đổi chữ kiểu Word trước `Quiz.parse`; trả thêm `asks`, thứ tự lựa chọn gốc, dòng bỏ qua), `js/app.js` (`renderBankForm`, `bankPreview`, chữ ở Cài đặt và trang Đề tự soạn), `css/app.css`, `tests/`; cả hai bản. Không đổi cách lưu đề, cách chấm, mẫu riêng của app; không sửa `data/banks/`, `modules/`.
-> - Viết `tests/nhap-word.js` trước (mọi mẫu ở bảng, mỗi mẫu ghi rõ câu, dạng, đáp án mong đợi; thêm so mẫu cũ với `main`), rồi mới viết bộ nhận dạng.
-> - Bộ nhận dạng không đoán đáp án: không thấy đáp án thì hỏi (`asks`); không thành câu thì ghi ở “Bỏ qua N dòng”, không bỏ im lặng.
-> - Mọi chữ dán vào đi qua `esc()` như cũ. Dán đề 200 câu, ô xem trước hiện dưới một giây ở máy kiểm thử.
->
-> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K7 trong docs/CAI-TIEN-UX-4X.md. Chỉ tự rà soát một vòng, rồi mở Pull Request (tiêu đề “Phiên K7: …”, mở đầu bằng “Chưa tự gộp: sửa js/”), có ảnh 360px sáng, tối của bốn chỗ như ảnh đề xuất.
->
-> Ghi chi tiết vào mục 9.12 của docs/TINH-NANG.md, bước kiểm thử vào mục 4 của tests/README.md; quy tắc của phần nào ghi ở file của phần đó: một câu ở “Quản lí đề” của `.claude/rules/giao-dien.md` (dưới 40 000 kí tự; CLAUDE.md dưới 30 000 kí tự). Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md (trừ ý không sửa `js/`).
+> Xong khi: đủ các ý ở đoạn “Xong khi” của Phiên K8b. Ghi một câu ở mục 9.2 của docs/TINH-NANG.md (đoạn nhóm chủ đề) và ở chú thích của khối danh mục (`khoiChuDe` của tests/nap-de.js); xóa dòng của phiên ở bảng “Hàng đợi” và khối này. Còn lại theo Quy định chung ở mục 7 của docs/KE-HOACH-NOI-DUNG.md.
 
 ### Trước 28/2/2027: rà soát đợt 2, câu chưa qua phiên rà nào (28 phiên RS*, còn 27)
 
