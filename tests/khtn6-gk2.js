@@ -450,6 +450,7 @@ assert.ok(mine.every((q) => seen.has(Quiz.key(q))), "400 lần rút thử phải
     boQua: ["Mỗi ý sau đúng hay sai", "Hình dưới là sơ đồ"],
     // đã xem (Phiên RS6-3): câu kia chỉ gọi tên (lựa chọn sai, tên bệnh ở cột trái, bộ phận của vi khuẩn), không nói đáp án
     daXem: ["de2#12 → nn#37: bệnh sốt rét", "nn#12 → nn#37: bệnh sốt rét", // chỉ nêu tên bệnh, không nói biểu hiện
+      "de2#11 → nn#38: nguyên sinh vật", "de2#11 → nn#38: sinh vật trong", "nn#12 → nn#38: nguyên sinh vật", // tên nhóm, đã có trong đề bài nn#38; đáp án là “chết hết”
       "de1#5 → de1#9: thành tế bào", "de1#6 → nn#6: khuẩn có lợi", "de1#6 → nn#6: vi khuẩn có", "nn#6 → de2#6: khuẩn gây bệnh",
       "nn#20 → de2#19: ruột khoang", "de2#19 → nn#20: giun dẹp", "nn#22 → nn#20: giun dẹp", "nn#3 → nn#4: có chân"]
   });
