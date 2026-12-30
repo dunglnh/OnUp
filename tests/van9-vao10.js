@@ -519,7 +519,7 @@ const THEM_V = [
     [/là từ tượng thanh/, coV(H, "Kẽo cà kẽo kẹt lời ca")],
     [/Trong cả bài thơ, người cháu đang nằm trên võng/, !coV(H, "Cháu đi qua mấy con đèo", "Phố đông quạt máy quay vòng")],
     [/đã quên những trưa hè ngày nhỏ/, !coV(H, "Vẫn thèm nửa giấc trưa nồng gió quê")],
-    [/đậu lại trong nỗi nhớ/, coV(H, "Đêm nghe tiếng võng buông neo giữa lòng")]]) },
+    [/đậu lại trong nỗi nhớ/, coV(H, "Đêm còn tiếng võng thả neo vào lòng")]]) },
   // văn bản thông tin «Chú ve đã ở đâu trước mùa hè?»
   { has: "tiếng ve phát ra nhờ hai ___ mỏng", right: (q, H) => motCho(H, /Hai bên bụng ve đực có hai (\p{L}+) mỏng/gu) },
   { has: "loài ve sống dưới đất mười ba hoặc mười bảy năm", right: (q, H) => { const m = /thường kéo dài từ (\p{L}+) đến (\p{L}+) năm; ở Bắc Mỹ có loài sống dưới đất tới mười (\p{L}+) hoặc mười (\p{L}+) năm/u.exec(H.doan);

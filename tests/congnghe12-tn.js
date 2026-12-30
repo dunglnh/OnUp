@@ -935,7 +935,7 @@ const SACH_N = {
   // Công nghệ 12, Bài 15: thời gian giữ được tinh trùng cá (ngày): lạnh 0–4 °C vài giờ đến 30 ngày; nitrogen lỏng −196 °C đến 3 tháng
   GIU_TINH: { "ngăn mát tủ lạnh ở 0–4 °C": 30, "nitrogen lỏng ở −196 °C": 90 },
   // Công nghệ 12, Bài 9: loài cá theo khí hậu nơi sống
-  KHI_HAU: { "cá tầm": "ôn đới", "cá hồi vân": "ôn đới", "cá rô phi": "nhiệt đới", "cá tra": "nhiệt đới", "cá trắm cỏ": "nhiệt đới" },
+  KHI_HAU: { "cá tầm": "ôn đới", "cá hồi vân": "ôn đới", "cá rô phi": "nhiệt đới", "cá tra": "nhiệt đới", "cá trôi ấn độ": "nhiệt đới" },
 };
 const THEM_N = [
   { has: "bón hết phần phân lân xuống ruộng", right: (q) => { coX(q, "Phân lân khó tan", "Phân đạm dễ tan"); return laDung(q, "Phân lân tan chậm, phân đạm dễ tan"); } },
