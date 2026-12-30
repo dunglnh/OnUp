@@ -77,11 +77,16 @@
    "a/b", ô nhập có nút ± và nút "/", L29), match (nối cột),
    order (sắp xếp), essay (tự luận tự chấm). Trường chung không bắt buộc: lv (mức độ 1 Biết, 2 Hiểu, 3 Vận dụng),
    p (mã đoạn đọc trong bank.passages), svg (hình, lọc bằng Quiz.svg). Mọi thao tác là chạm, không kéo thả.
-   Quiz.parse(text) → {questions, passages, errors, issues}: đọc câu hỏi dán từ Word/Zalo theo cú pháp đơn giản. errors: lỗi dạng chữ
-     ("Câu 3: …", "Đoạn đọc 1: …"); issues (Phiên UX7, X13): cùng các lỗi đó gắn với câu hoặc đoạn đọc: {n, msg, dropped} cho câu (n: thứ
-     tự câu trong văn bản dán vào, kể cả câu bị bỏ; dropped: câu bị bỏ hẳn, kèm topic và text là chữ đã dán của câu), {p, msg} cho đoạn
-     đọc (p: số thứ tự đoạn; dropped khi thiếu “Hết đoạn”, đoạn không được tạo).
-   Quiz.preview(q): HTML xem trước một câu ở màn nhập đề (câu hỏi, hình, đáp án được chấm đúng, lời giải; Phiên UX7, X13).
+   Quiz.parse(text) → {questions, passages, errors, issues, asks, orders, skipped}: đọc đề dán vào ô nhập đề, viết theo mẫu của app (xem "Cú pháp nhập
+     câu hỏi") hay trình bày như trong Word (Phiên K7, X101; xem "đề dán từ Word"). errors: lỗi dạng chữ ("Câu 3: …", "Đoạn đọc 1: …"); issues (Phiên
+     UX7, X13): cùng các lỗi đó gắn với câu hoặc đoạn đọc: {n, msg, dropped} cho câu (n: thứ tự câu trong văn bản dán vào, kể cả câu bị bỏ; dropped:
+     câu bị bỏ hẳn, kèm topic và text là chữ đã dán của câu), {p, msg} cho đoạn đọc (p: số thứ tự đoạn; dropped khi thiếu “Hết đoạn”, đoạn không
+     được tạo). Đề kiểu Word có thêm: asks, các câu chưa có đáp án {n, type: "mc" | "tf4" | "text", at, q} (cũng có trong issues, dropped; q: câu
+     chưa có đáp án, lựa chọn theo thứ tự của đề); orders[i]: thứ tự lựa chọn của đề gốc cho questions[i] (null: không phải trắc nghiệm; không lưu
+     vào đề); skipped: các dòng không thuộc câu nào. Đề theo mẫu của app: asks, skipped rỗng.
+   Quiz.putAnswer(text, ask, v): text có thêm dòng "Đáp án: <v>" ngay dưới câu của ask (một mục của asks, đọc từ đúng text đó).
+   Quiz.preview(q, order): HTML xem trước một câu ở màn nhập đề (câu hỏi, hình, đáp án được chấm đúng, lời giải; Phiên UX7, X13); order: một mục
+     của orders.
    Quiz.ownLabel(x): lời giải x đã tự mở đầu bằng nhãn ("Gợi ý:", "Dàn ý gợi ý:") thì app không in thêm nhãn (Phiên 9ai, L68).
    Quiz.svg(src) → {svg, problems}: hình đã lọc (chuỗi rỗng nếu không đọc được) và các chỗ bị bỏ.
    Quiz.grade(questions, answers) → {parts, got, max, auto}: điểm của đề tính điểm (xem grade).
@@ -853,10 +858,11 @@
   const LABEL_HEAD = /^\s*([^:.;,!?()\n]{1,24}?)\s*(?:\([^()\n]*\)\s*)?:/u;
   const LABEL_WORD = /(?:^|[^\p{L}])(?:gợi ý|hướng dẫn|(?:lời|bài|cách) giải|guide|suggested|(?:sample|model) answer)(?!\p{L})|^giải(?: thích| chi tiết)?$/iu;
   const ownLabel = (x) => { const m = LABEL_HEAD.exec(String(x == null ? "" : x).normalize("NFC")); return !!m && LABEL_WORD.test(m[1]); };
-  /* preview(q): xem trước một câu ở màn nhập đề (js/app.js, renderBankForm; Phiên UX7, X13). Chữ của khu quản trị nên luôn tiếng Việt:
-     câu hỏi (câu điền: chỗ trống tô màu), hình (qua svg), đáp án được chấm đúng: trắc nghiệm đánh dấu ✓ lựa chọn đúng, các lựa chọn theo thứ tự của
-     đề gốc (order: một mục của orders do parse trả về; không có thì đáp án đúng đứng đầu như trong dữ liệu; khi làm bài app tự xáo); điền khuyết ghi mọi đáp án nhận được; trả lời bằng số ghi đáp án, đơn vị, sai số; đúng/sai,
-     đúng/sai 4 ý, nối cột (cả ô thừa), sắp xếp ghi đáp án; tự luận ghi thang tự chấm. Cuối cùng là lời giải (tự luận: gợi ý). */
+  /* preview(q, order): xem trước một câu ở màn nhập đề (js/app.js, renderBankForm; Phiên UX7, X13). Chữ của khu quản trị nên luôn tiếng Việt:
+     câu hỏi (câu điền: chỗ trống tô màu), hình (qua svg), đáp án được chấm đúng: trắc nghiệm đánh dấu ✓ lựa chọn đúng, các lựa chọn theo
+     thứ tự của đề gốc (order, một mục của orders do parse trả về; không có thì đáp án đúng đứng đầu như trong dữ liệu; khi làm bài app tự
+     xáo); điền khuyết ghi mọi đáp án nhận được; trả lời bằng số ghi đáp án, đơn vị, sai số; đúng/sai, đúng/sai 4 ý, nối cột (cả ô thừa), sắp
+     xếp ghi đáp án; tự luận ghi thang tự chấm. Cuối cùng là lời giải (tự luận: gợi ý). */
   function preview(q, order) {
     const T = (s) => nbNum(esc(s)), B = (s) => `<b>${T(s)}</b>`, L = TXT.vi;
     let h = `<p class="pv-q">${q.type === "fill" ? T(q.q).replace("___", '<span class="pv-blank">___</span>') : T(q.q)}</p>` + fig(q.svg);
@@ -2175,6 +2181,28 @@
   // đề bài mở ("Kể tên …", "Vì sao …", "Đặt câu …"): đáp án viết bằng lời là gợi ý để con tự chấm, app không so chữ được
   const OPEN_W = /(?:^|[.:;?!\n]\s*)(?:(?:theo em|em hãy|bạn hãy|hãy)[\s,]+)*(?:kể|nêu|giải thích|trình bày|đặt\s+(?:một\s+|hai\s+|\d+\s+)?câu|viết\s+(?:một\s+|\d+\s+)?(?:đoạn|bài|câu(?!\s+trả))|vì sao|tại sao|so sánh|mô tả|tả|chứng minh|why|explain|describe|compare)(?!\p{L})/iu;
   const YESNO_W = /đúng(?:\s+\S+){0,3}\s+(?:hay|hoặc)\s+sai|đúng\s*[/,-]\s*sai|nào(?:\s+\S+){0,2}\s+đúng[^.?!]*nào(?:\s+\S+){0,2}\s+sai|có\s+đúng\s+không|sai\s*ghi\s*s|ghi\s*(?:chữ\s*)?đ(?!\p{L})|đ\s*\/\s*s(?!\p{L})|true\s*(?:or|\/)\s*false|correct\s*\?/iu; // "đúng hay sai", "Đúng ghi Đ"
+  /* Khi làm bài, app xáo các lựa chọn, nên chữ cái của đề gốc không còn đúng chỗ (Phiên K7).
+     refsW(o, en): các lựa chọn o, lựa chọn nhắc tới lựa chọn khác viết lại cho đúng dù xáo: nhắc mọi lựa chọn kia ("Cả A, B, C đều đúng", "Cả ba đáp án trên") thì ghi "… còn
+     lại …"; nhắc vài lựa chọn ("Cả A và B đều đúng") thì chép nội dung của chúng. Có lựa chọn nhắc chữ của chính nó ("A. A và B") thì đó là tên điểm, tên chất: để nguyên.
+     Trả về { o, bad: nhãn của lựa chọn không viết lại được (nội dung phải chép quá dài) }.
+     XREF_W: lời giải nhắc tới chữ của lựa chọn ("A sai vì …", "Loại đáp án C"): buildW thêm một dòng ghi thứ tự trong đề gốc. */
+  const REFS_W = /^(?:(?:cả|tất cả|both|all(?:\s+of)?)\s+)?(?:(?:hai|ba|các|[23])\s+)?(?:(?:đáp án|phương án|câu|ý)\s+)?([A-H](?:\s*(?:[,;&+]|và|hoặc|hay|and|or)\s*[A-H])+)((?:\s+(?:đều|là|are|is))*(?:\s+(?:đúng|sai|không đúng|correct|right|wrong|true|false))?)\s*\.?$/i;
+  const ABOVE_W = /^((?:cả|tất cả)(?:\s+(?:các|những|hai|ba|bốn|[234]))*(?:\s+(?:đáp án|phương án|câu|ý kiến|ý|trường hợp|nội dung))?)\s+(?:(?:ở|nêu|kể)\s+)?trên(?!\p{L})/iu;
+  const XREF_W = /(?:[Đđ]áp án|[Pp]hương án|[Ll]ựa chọn|[Ll]oại|[Oo]ptions?|[Aa]nswers?|[Cc]hoices?)\s+[A-H](?!\p{L})|(?:^|[\s(,;–-])[A-H](?:\s*(?:,|và|and|&)\s*[A-H])*\s+(?:đều\s+)?(?:đúng|sai|không đúng|loại|correct|wrong|incorrect)(?!\p{L})|^[-•+–]?\s*[A-H]\s*[.:)]\s+\S/u;
+  function refsW(o, en) {
+    const L1 = /(^|[\s,;&+])([A-H])(?=$|[\s,;&+])/gi, bad = [], ref = o.map((t) => { const m = REFS_W.exec(t), l = []; if (m) m[1].replace(L1, (x, a, c) => l.push(LET.indexOf(c.toUpperCase()))); return m && { l, list: m[1], tail: m[2].trim() }; });
+    if (ref.some((r, i) => r && (r.l.includes(i) || r.l.some((k) => k >= o.length)))) return { o, bad };
+    return { bad, o: o.map((t, i) => {
+      const r = ref[i], last = i === o.length - 1 && i > 1;
+      if (last && ABOVE_W.test(t)) return t.replace(ABOVE_W, "$1 còn lại");
+      if (last && /^(all|none)\s+(?:of\s+)?(?:the\s+)?above(?!\w)/i.test(t)) return t.replace(/^(all|none)\s+(?:of\s+)?(?:the\s+)?above/i, "$1 of the other answers");
+      if (!r) return t;
+      const e = en || /^(?:both|all)/i.test(t), say = r.tail ? " " + (/^(?:đúng|sai|không đúng)$/i.test(r.tail) ? "đều " : "") + r.tail : "";
+      if (r.l.length === o.length - 1 && !/hoặc|hay|or/i.test(r.list)) return (e ? "All of the other answers" : "Tất cả các đáp án còn lại") + say;
+      if (r.l.some((k) => o[k].length > 60)) { bad.push(LET[i]); return t; }
+      return (/^(?:cả|both)/i.test(t) ? (e ? "Both " : "Cả ") : "") + r.list.replace(L1, (x, a, c) => `${a}“${o[LET.indexOf(c.toUpperCase())].replace(/[.;,]$/, "")}”`) + say;
+    }) };
+  }
   /* buildW(g, en): dựng câu từ phần đã đọc (g.r) và mục đáp án (g.key) → { q, order } | { ask, q } | { drop }, kèm at, warn, text. en: chữ app thêm vào bằng tiếng Anh */
   function buildW(g, en) {
     const r = g.r, k = g.key, lab = r.lab, n = lab ? lab.items.length : 0, pts = r.tags.pts != null ? r.tags.pts : g.pts, lv = r.tags.lv || (k && k.tags.lv), warn = [];
@@ -2201,7 +2229,8 @@
       if (tf) return out(four({ a: tf }));
 
       // b) một đáp án đúng. own: đáp án ghi ở câu, inSol: ở lời giải, inKey: ở mục đáp án; -2: ghi nhiều đáp án
-      const sep = its.slice(0, -1).every((t) => /[;,]$/.test(t)) && !/[;,]$/.test(its[n - 1]), o = sep ? its.map((t) => t.replace(/\s*[;,.]$/, "")) : its, names = o.map(normT), more = [];
+      const sep = its.slice(0, -1).every((t) => /[;,]$/.test(t)) && !/[;,]$/.test(its[n - 1]);
+      let o = sep ? its.map((t) => t.replace(/\s*[;,.]$/, "")) : its, names = o.map(normT), more = [];
       const at = (v) => {
         const a = letterW(v), t = normT(v), i = names.indexOf(t);
         if (a && a.many) return -2;
@@ -2218,6 +2247,9 @@
         const right = own.concat(own.length ? [] : stars, own.length + stars.length ? [] : inSol, own.length + stars.length + inSol.length ? [] : inKey)[0], empty = o.map((t, i) => (t ? "" : LET[i])).filter(Boolean);
         if (empty.length) return out({ drop: `lựa chọn ${empty.join(", ")} đang trống (hình, công thức trong Word không dán theo được): gõ thêm chữ cho lựa chọn` });
         if (right === -2 || (!own.length && stars.length > 1)) return out({ drop: "câu ghi nhiều đáp án đúng; app chỉ chấm câu có một đáp án đúng" });
+        const names0 = o, re = refsW(o, en); o = re.o;
+        if (re.bad.length) warn.push(`lựa chọn ${re.bad.join(", ")} nhắc tới chữ của lựa chọn khác. Khi làm bài app xáo các lựa chọn, nên thay các chữ A, B… đó bằng nội dung của lựa chọn`);
+        if (xs.some((t) => XREF_W.test(t))) xs = xs.concat(`(${en ? "Order in the original test" : "Thứ tự trong đề gốc"}: ${names0.map((t, i) => `${LET[i]}. ${t.replace(/[.;,]$/, "")}`).join("; ")})`);
         const told = !S && !g.psg && tell; // câu chỉ có lựa chọn: lời dặn đứng trên ("Choose the word whose …") là đề bài
         const q = { type: "mc", q: S || (told ? tell.replace(/\s*:$/, ".") : g.psg ? `${en ? "Question" : "Câu"} ${g.h.n}` : en ? "Choose the correct answer." : "Chọn đáp án đúng."), o };
         if (right == null) return out({ ask: "mc", told, q: full(q) });
@@ -2669,7 +2701,7 @@
     return { lines, qs: out, psgs, skipped };
   }
 
-  /* Cú pháp nhập câu hỏi (mỗi câu cách nhau một dòng trống):
+  /* Cú pháp nhập câu hỏi theo mẫu của app (mỗi câu cách nhau một dòng trống; đề kiểu Word xem "đề dán từ Word" ở trên):
      # Phép cộng                 → đặt chủ đề cho các câu bên dưới
      345 + 255 = ?               → trắc nghiệm: * đáp án đúng, - đáp án sai
      * 600

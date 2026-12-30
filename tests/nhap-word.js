@@ -504,7 +504,7 @@ Câu 5. Tìm giá trị lớn nhất của hàm số y = x³ − 3x + 1 trên đ
 Câu 6. Tìm giá trị nhỏ nhất của hàm số y = x² − 2x trên đoạn [0; 3].`, [
   "mc | Cho các phát biểu sau về quá trình phiên mã:⏎I. Mạch khuôn được dùng là mạch 3′→5′.⏎II. ARN pôlimeraza trượt theo chiều 5′→3′ trên mạch khuôn.⏎III. Uraxin của môi trường liên kết với ađênin của mạch khuôn.⏎IV. Sản phẩm là một phân tử ARN mạch đơn.⏎Có bao nhiêu phát biểu đúng? | 1. | 2. | *3. | 4. # Các phát biểu đúng: I, III, IV.",
   "mc | Hoà tan 5,6 gam sắt trong dung dịch HCl dư. Thể tích khí thu được ở đkc là | *2,479 lít. | 24,79 lít. | 4,958 lít. | 1,2395 lít. # Fe + 2HCl → FeCl2 + H2⏎n(Fe) = 5,6 : 56 = 0,1 (mol) → V = 0,1 × 24,79 = 2,479 (lít).",
-  "mc | Cho dãy các chất:⏎(1) NaCl⏎(2) HCl⏎(3) C2H5OH⏎Số chất điện li là | 1 | *2 | 3 | 0 # NaCl, HCl điện li; C2H5OH không điện li. Loại đáp án A.",
+  "mc | Cho dãy các chất:⏎(1) NaCl⏎(2) HCl⏎(3) C2H5OH⏎Số chất điện li là | 1 | *2 | 3 | 0 # NaCl, HCl điện li; C2H5OH không điện li. Loại đáp án A.⏎(Thứ tự trong đề gốc: A. 1; B. 2; C. 3; D. 0)",
   "num | Trong phức chất [Ag(NH3)2]OH, số phối trí của bạc là bao nhiêu? | 2",
   "num | Tìm giá trị lớn nhất của hàm số y = x³ − 3x + 1 trên đoạn [0; 2]. | 3",
   "?text | Tìm giá trị nhỏ nhất của hàm số y = x² − 2x trên đoạn [0; 3]."]);
@@ -566,7 +566,7 @@ D. Chất béo nhẹ hơn nước.
   "mc | Chất nào sau đây là ester? | CH3COOH. | *CH3COOCH3. | C2H5OH. | CH3CHO. # CH3COOCH3 (methyl acetate) là ester.",
   "mc | Công thức cấu tạo của ethyl formate là | *HCOOC2H5. | CH3COOCH3. | HCOOCH3. | C2H5COOH. # Ethyl formate tạo từ formic acid và ethanol.",
   "mc | Phản ứng thuỷ phân ester trong môi trường kiềm gọi là phản ứng | trùng hợp. | *xà phòng hoá. | ester hoá. | cộng. # Thuỷ phân ester trong kiềm là phản ứng xà phòng hoá.",
-  "mc | Phát biểu nào sai? | Chất béo là triester của glycerol. | Dầu thực vật thường ở thể lỏng. | *Mỡ động vật chủ yếu chứa gốc acid béo không no. | Chất béo nhẹ hơn nước. # - A đúng, chất béo là triglyceride.⏎- C sai vì mỡ động vật chủ yếu chứa gốc acid béo no."], {
+  "mc | Phát biểu nào sai? | Chất béo là triester của glycerol. | Dầu thực vật thường ở thể lỏng. | *Mỡ động vật chủ yếu chứa gốc acid béo không no. | Chất béo nhẹ hơn nước. # - A đúng, chất béo là triglyceride.⏎- C sai vì mỡ động vật chủ yếu chứa gốc acid béo no.⏎(Thứ tự trong đề gốc: A. Chất béo là triester của glycerol; B. Dầu thực vật thường ở thể lỏng; C. Mỡ động vật chủ yếu chứa gốc acid béo không no; D. Chất béo nhẹ hơn nước)"], {
   boQua: ["ĐỀ ÔN TẬP HOÁ HỌC 12 – CÓ LỜI GIẢI CHI TIẾT"] });
 
 mau("chép lại cả câu ở phần lời giải chi tiết", `ĐỀ KIỂM TRA 15 PHÚT
@@ -904,7 +904,7 @@ D. 7
   "! câu ghi nhiều đáp án đúng; app chỉ chấm câu có một đáp án đúng",
   "! câu ghi nhiều đáp án đúng; app chỉ chấm câu có một đáp án đúng",
   "! câu đúng/sai nhiều ý cần đúng 4 ý (đang có 3)",
-  "?mc | Tỉnh nào giáp biển? | Hà Nội | Quảng Ninh | Lào Cai | Cả A và B đều đúng",
+  "?mc | Tỉnh nào giáp biển? | Hà Nội | Quảng Ninh | Lào Cai | Cả “Hà Nội” và “Quảng Ninh” đều đúng",
   "mc | Số nào lớn nhất? | 12 | *15 | 9 | 7",
   "mc | Số nào bé nhất? | 12 | 15 | 9 | *7"], {
   loi: ["câu 7: đáp án ghi ở hai chỗ khác nhau (B, D): app lấy D"] });
@@ -1210,6 +1210,77 @@ ANSWER KEY
   "fill | My house has four rooms.⏎→ There ___ | are four rooms in my house",
   "mc | He ______ TV now. | watches | *is watching | watch"], {
   boQua: ["I. Give the correct form of the words in brackets.", "II. Complete the second sentence.", "III. Choose the best answer."] });
+
+mau("lựa chọn nhắc tới lựa chọn khác: Cả A, B, C đều đúng, Cả A và C, Cả ba ý trên; A và B là tên điểm; lời giải nhắc chữ A, B, C", `Câu 1. Tỉnh nào của nước ta giáp biển?
+A. Quảng Ninh
+B. Thanh Hoá
+C. Bến Tre
+D. Cả A, B, C đều đúng
+Đáp án: D
+Câu 2. Số nào chia hết cho 2?
+A. 12\tB. 15\tC. 18\tD. Cả A và C
+Đáp án: D
+Câu 3. Việc làm nào bảo vệ môi trường nước?
+A. Không vứt rác xuống sông
+B. Trồng cây ven hồ
+C. Dùng nước tiết kiệm
+D. Cả ba ý trên
+Đáp án: D
+Câu 4. Hai điểm nào nằm trên đường tròn?
+A. A và B
+B. B và C
+C. A và C
+D. A, B và C
+Đáp án: A
+Câu 5. Phát biểu nào đúng?
+A. Chất béo là triester của glycerol với acid béo, có trong dầu thực vật và mỡ động vật mà ta ăn hằng ngày.
+B. Dầu thực vật thường ở thể lỏng.
+C. Mỡ động vật chủ yếu chứa gốc acid béo không no.
+D. A và B đúng
+Đáp án: D
+Lời giải: C sai vì mỡ động vật chủ yếu chứa gốc acid béo no.
+Câu 6. Phát biểu nào sai?
+A. Số 0 là số tự nhiên.
+B. Số 1 là số nguyên tố.
+C. Số 2 là số chẵn.
+D. Không có đáp án nào đúng
+Đáp án: B
+Giải thích: A đúng, C đúng. B sai vì số nguyên tố lớn hơn 1.
+Câu 7. Which animal can fly?
+A. a bird
+B. a bat
+C. a fish
+D. Both A and B
+Key: D
+Câu 8. Từ nào là từ láy?
+A. lung linh
+B. xinh xắn
+C. Tất cả các đáp án trên đều đúng
+Đáp án: C`, [
+  "mc | Tỉnh nào của nước ta giáp biển? | Quảng Ninh | Thanh Hoá | Bến Tre | *Tất cả các đáp án còn lại đều đúng",
+  "mc | Số nào chia hết cho 2? | 12 | 15 | 18 | *Cả “12” và “18”",
+  "mc | Việc làm nào bảo vệ môi trường nước? | Không vứt rác xuống sông | Trồng cây ven hồ | Dùng nước tiết kiệm | *Cả ba ý còn lại",
+  "mc | Hai điểm nào nằm trên đường tròn? | *A và B | B và C | A và C | A, B và C",
+  "mc | Phát biểu nào đúng? | Chất béo là triester của glycerol với acid béo, có trong dầu thực vật và mỡ động vật mà ta ăn hằng ngày. | Dầu thực vật thường ở thể lỏng. | Mỡ động vật chủ yếu chứa gốc acid béo không no. | *A và B đúng # C sai vì mỡ động vật chủ yếu chứa gốc acid béo no.⏎(Thứ tự trong đề gốc: A. Chất béo là triester của glycerol với acid béo, có trong dầu thực vật và mỡ động vật mà ta ăn hằng ngày; B. Dầu thực vật thường ở thể lỏng; C. Mỡ động vật chủ yếu chứa gốc acid béo không no; D. A và B đúng)",
+  "mc | Phát biểu nào sai? | Số 0 là số tự nhiên. | *Số 1 là số nguyên tố. | Số 2 là số chẵn. | Không có đáp án nào đúng # A đúng, C đúng. B sai vì số nguyên tố lớn hơn 1.⏎(Thứ tự trong đề gốc: A. Số 0 là số tự nhiên; B. Số 1 là số nguyên tố; C. Số 2 là số chẵn; D. Không có đáp án nào đúng)",
+  "mc | Which animal can fly? | a bird | a bat | a fish | *Both “a bird” and “a bat”",
+  "mc | Từ nào là từ láy? | lung linh | xinh xắn | *Tất cả các đáp án còn lại đều đúng"], {
+  loi: ["câu 5: lựa chọn D nhắc tới chữ của lựa chọn khác. Khi làm bài app xáo các lựa chọn, nên thay các chữ A, B… đó bằng nội dung của lựa chọn"] });
+
+mau("All of the above, None of the above", `Question 1. Which of these is a fruit?
+A. an apple
+B. a banana
+C. a mango
+D. All of the above
+Key: D
+Question 2. Which word is a verb?
+A. table
+B. chair
+C. window
+D. None of the above
+Key: D`, [
+  "mc | Which of these is a fruit? | an apple | a banana | a mango | *All of the other answers",
+  "mc | Which word is a verb? | table | chair | window | *None of the other answers"]);
 
 mau("số: ngăn hàng nghìn bằng dấu chấm, số thập phân, phân số, số âm, sai số, cm2, hai cách viết", `Câu 1. Ba quyển vở giá bao nhiêu tiền?
 Đáp án: 1.200 đồng
