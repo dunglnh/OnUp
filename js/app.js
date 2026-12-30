@@ -3003,7 +3003,7 @@
           <p class="small muted">Mã PIN 4 số giúp anh em không vào nhầm hồ sơ của nhau. Đây không phải mật khẩu: muốn giữ dữ liệu an toàn thì giữ kín mật khẩu đăng nhập.</p></section>
         ${us.length ? studyRemindCard() : ""}
         <section class="panel" id="banksBox"><h3>Đề tự soạn</h3>
-          <p class="small">${mine.length ? `Bạn đã nhập ${mine.length} đề.` : "Bạn chưa nhập đề nào."} ${bankHow("Nhập đề")} Đề có sẵn của app xem ở cùng chỗ.</p>
+          <p class="small">${mine.length ? `Bạn đã nhập ${mine.length} đề.` : "Bạn chưa nhập đề nào."} ${BANK_HOW} Đề có sẵn của app xem ở cùng chỗ.</p>
           <div class="row"><a class="btn sm" href="#/admin/banks">Xem đề tự soạn</a><a class="btn sm" href="#/admin/bank/new">+ Nhập đề</a></div></section>
         <div class="list" id="moreBox">${itemLink("#/admin/data", "Chuyển dữ liệu và sao lưu", "Chuyển dữ liệu của bản lưu trên máy lên đám mây, tải file sao lưu" + (Store.reports().some(ownRp) ? ", xem câu đã báo sai" : ""))}
           ${itemLink("#/account", "Tài khoản", "Tên gia đình, mật khẩu, mã mở nhanh, đăng xuất khỏi máy này")}</div>`;
@@ -3100,8 +3100,8 @@
      dòng ghi tên hiển thị (bankName, như con thấy); ô tìm như ô tìm của màn Sửa kì thi (findHit), nhận cả tên trong danh mục, tìm ở mọi khối.
      Mọi khối vẽ sẵn, tab chỉ ẩn, hiện; bankGrade nhớ khối đang chọn. */
   let bankGrade = null;
-  // cách viết câu hỏi (Quiz.parse), ở trang này và mục Đề tự soạn của Cài đặt; btn: nút mở màn nhập đề, ở đó mới có "Xem ví dụ" (Phiên 9af, L65)
-  const bankHow = (btn) => `Viết câu hỏi theo mẫu: dấu * trước đáp án đúng, dấu - trước đáp án sai. Bấm “${btn}” rồi “Xem ví dụ” để xem đủ các dạng câu.`;
+  // cách nhập đề (Quiz.parse), ở trang này và mục Đề tự soạn của Cài đặt: chỉ hứa điều app làm được (Phiên K7, X101; trước đó Phiên 9af, L65)
+  const BANK_HOW = "Dán đề từ Word: trắc nghiệm A, B, C, D, đúng/sai, điền, tự luận. Câu nào chưa có đáp án thì bạn chạm để chọn.";
   function banksHTML(cloud) {
     const all = Store.banks(), mine = all.filter((b) => !b.seed), seed = all.filter((b) => b.seed), gl = gradeList();
     const linked = (b) => { const ev = Store.events().filter((e) => (e.banks || []).includes(b.id)).map((e) => e.title); return ev.length ? "gắn vào " + ev.join(", ") : "chưa gắn vào kì thi nào"; };
@@ -3115,7 +3115,7 @@
     };
     const what = cloud ? "đề tự soạn" : "ngân hàng tự nhập", add = cloud ? "Nhập đề" : "Nhập ngân hàng";
     return `<div class="row between"><h2>${cloud ? "Đề tự soạn" : "Ngân hàng tự nhập"}${mine.length ? ` (${mine.length})` : ""}</h2><a class="btn main sm" href="#/admin/bank/new">+ ${add}</a></div>
-      <p class="muted small">${bankHow(add)}</p>
+      <p class="muted small">${BANK_HOW}</p>
       ${mine.length ? `<div class="list" id="myBanks">${mine.map((b) => itemLink("#/admin/bank/" + esc(b.id), nb(esc(bankName(b))), `Lớp ${b.grade} · ${esc(b.subject)} · ${qCount(b)} câu · ${esc(linked(b))}`)).join("")}</div>`
         : `<div class="panel muted" id="myBanks">Chưa có ${what}. Bấm “${add}” để thêm.</div>`}
       <section class="sec" id="seedBanks"><h2>Đề có sẵn của app</h2>
@@ -3392,7 +3392,30 @@
     };
   }
 
-  /* -------- nhập ngân hàng câu hỏi -------- */
+  /* -------- nhập ngân hàng câu hỏi --------
+     WORD_SAMPLE ("Xem ví dụ"): đề như dán từ Word, bốn dạng hay dùng (Phiên K7). BANK_SAMPLE (link trong "Các dạng khác"): mẫu riêng của app, đủ các dạng câu. */
+  const WORD_SAMPLE = `Câu 1. 25 × 4 bằng bao nhiêu?
+A. 90
+B. 100
+C. 110
+D. 120
+Đáp án: B
+
+Câu 2. Cho hình vuông cạnh 4 cm.
+a) Chu vi là 16 cm.
+b) Diện tích là 8 cm².
+c) Hình có 4 góc vuông.
+d) Hai đường chéo dài 4 cm.
+Đáp án: Đ S Đ S
+
+Câu 3. 5 tấn 30 kg = …… kg
+Đáp án: 5030
+Lời giải: 5 tấn = 5 000 kg; 5 000 + 30 = 5 030 (kg).
+
+Bài 4 (2 điểm). Lớp 4A có 32 học sinh, một nửa là học sinh nữ. Hỏi lớp 4A có bao nhiêu học sinh nam?
+Lời giải:
+Số học sinh nữ là: 32 : 2 = 16 (học sinh)
+Số học sinh nam là: 32 − 16 = 16 (học sinh)`;
   const BANK_SAMPLE = `# Phép cộng
 345 678 + 254 322 = ?
 * 600 000
@@ -3458,37 +3481,56 @@ Tự luận: Viết 3 đến 5 câu kể về một việc tốt bạn đã làm
      gọn đứng trước câu đầu tiên dùng nó (đoạn không có câu nào thì đứng đầu). Lỗi (issues của Quiz.parse) gắn vào thẻ của câu, đoạn đọc
      bị lỗi (viền đỏ, data-bad); câu bị bỏ hẳn ghi "Chưa lưu được" và chữ đã dán. Có lỗi thì có bộ lọc "Tất cả · Cần sửa".
      bankProblems: các mức lỗi để báo ("1 câu sẽ không được lưu", "1 câu thiếu phần bị lỗi", "1 đoạn đọc có lỗi"), dùng cho dòng tóm
-     tắt và hộp hỏi lại khi bấm Lưu. */
+     tắt và hộp hỏi lại khi bấm Lưu.
+     Câu dán từ Word chưa có đáp án (res.asks, Phiên K7, X101): thẻ viền đỏ ghi "Chưa có đáp án", chạm để chọn ngay trong thẻ (askHTML): trắc nghiệm chạm một
+     lựa chọn; đúng/sai 4 ý chọn Đúng, Sai cho từng ý; câu khác gõ đáp án rồi "Thêm đáp án", hoặc "Đây là câu tự luận". Chọn xong thì app chèn dòng "Đáp án: …"
+     vào đúng câu đó trong ô chữ #bSrc (Quiz.putAnswer) rồi đọc lại (renderBankForm, answer), nên văn bản gốc (src) luôn khớp với câu được lưu. Dòng không phải
+     câu hỏi (res.skipped) liệt kê ở details#bSkip dưới dòng tóm tắt. */
   const QTYPE = { mc: "Trắc nghiệm", fill: "Điền khuyết", tf: "Đúng/sai", tf4: "Đúng/sai 4 ý", num: "Trả lời bằng số", match: "Nối cột", order: "Sắp xếp", essay: "Tự luận" };
   function bankProblems(res) {
-    const drop = new Set(res.issues.filter((x) => x.n && x.dropped).map((x) => x.n)), part = new Set(res.issues.filter((x) => x.n && !drop.has(x.n)).map((x) => x.n));
-    const psg = new Set(res.issues.filter((x) => x.p).map((x) => x.p));
+    const ask = new Set(res.asks.map((x) => x.n)), drop = new Set(res.issues.filter((x) => x.n && x.dropped && !ask.has(x.n)).map((x) => x.n));
+    const part = new Set(res.issues.filter((x) => x.n && !drop.has(x.n) && !ask.has(x.n)).map((x) => x.n)), psg = new Set(res.issues.filter((x) => x.p).map((x) => x.p));
     return [drop.size ? `${drop.size} câu sẽ không được lưu` : "", part.size ? `${part.size} câu thiếu phần bị lỗi` : "", psg.size ? `${psg.size} đoạn đọc có lỗi` : ""].filter(Boolean);
   }
-  function bankPreview(res) {
-    const { questions, passages, issues } = res, T = (s) => Quiz.nbNum(esc(s));
+  // phần chạm để chọn đáp án của một câu trong res.asks; half: các ý đúng/sai đã chọn mà chưa đủ bốn ý
+  function askHTML(a, half) {
+    const T = (s) => Quiz.nbNum(esc(s)), o = a.q.o || [];
+    if (a.type === "mc") return `<p class="ask-h">Chạm vào đáp án đúng.</p><div class="pv-ask" role="group" aria-label="Chọn đáp án đúng của câu ${a.n}">${o.map((t, i) => `<button type="button" class="opt" data-ask="${a.n}" data-v="${"ABCDEFGH"[i]}"><span class="k">${"ABCDEFGH"[i]}</span><span class="grow"><span>${T(t)}</span></span></button>`).join("")}</div>`;
+    if (a.type === "tf4") return `<p class="ask-h">Chọn Đúng hay Sai cho từng ý.</p><div class="tf4">${o.map((t, i) => `<div class="tf4-row"><div class="tf4-s"><b>${"abcd"[i]})</b> ${T(t)}</div>
+      <div class="tf4-b" role="group" aria-label="Ý ${"abcd"[i]}">${[["Đ", "Đúng"], ["S", "Sai"]].map(([v, nm]) => `<button type="button" class="opt${half && half[i] === v ? " sel" : ""}" data-ask="${a.n}" data-i="${i}" data-v="${v}" aria-pressed="${!!half && half[i] === v}">${nm}</button>`).join("")}</div></div>`).join("")}</div>`;
+    return `<label class="field"><span>Đáp án</span><input type="text" data-askin="${a.n}" autocomplete="off" enterkeyhint="done"></label>
+      <div class="row"><button type="button" class="btn sm" data-askadd="${a.n}">Thêm đáp án</button></div><button type="button" class="linkbtn" data-askessay="${a.n}">Đây là câu tự luận</button>`;
+  }
+  function bankPreview(res, half) {
+    const { questions, passages, issues, asks, orders } = res, T = (s) => Quiz.nbNum(esc(s));
     const drop = new Set(issues.filter((x) => x.n && x.dropped).map((x) => x.n)), total = questions.length + drop.size;
     const errs = (list) => (list.length ? `<div class="fb bad pv-err">${list.map((x) => T(x.msg.charAt(0).toUpperCase() + x.msg.slice(1))).join("<br>")}</div>` : "");
     const head = (lbl, tags) => `<div class="pv-head"><span class="label">${nb(T(lbl))}</span><span class="tags">${tags.map(([t, c]) => `<span class="tag${c ? " " + c : ""}">${esc(t)}</span>`).join("")}</span></div>`;
     let bad = 0;
-    const card = (b, id, inner) => { if (b) bad++; return `<article class="pv-card${b ? " bad" : ""}" id="${id}"${b ? " data-bad" : ""}>${inner}</article>`; };
+    const card = (b, id, inner) => { if (b) bad++; return `<article class="pv-card${b ? " bad" : ""}" id="${id}" tabindex="-1"${b ? " data-bad" : ""}>${inner}</article>`; };
     const psgCard = (p) => {
-      const ps = passages["d" + p], iss = issues.filter((x) => x.p === p), n = questions.filter((q) => q.p === "d" + p).length;
+      const ps = passages["d" + p], iss = issues.filter((x) => x.p === p), n = questions.concat(asks.map((a) => a.q)).filter((q) => q.p === "d" + p).length;
       return card(iss.length, "pvd" + p, head(`Đoạn đọc ${p}${ps && ps.title ? " · " + ps.title : ""}`, ps ? [[n ? `Dùng cho ${n} câu` : "Chưa có câu nào"]] : [["Chưa lưu được", "bad"]])
         + (ps ? `<details class="pv-psg"><summary>Xem đoạn đọc</summary>${ps.text ? `<div class="psg-text">${T(ps.text)}</div>` : ""}${ps.svg ? `<div class="qfig">${Quiz.svg(ps.svg).svg}</div>` : ""}</details>` : "") + errs(iss));
     };
     const pNums = [...new Set(Object.keys(passages).map((k) => +k.slice(1)).concat(issues.filter((x) => x.p).map((x) => x.p)))].sort((a, b) => a - b);
-    const placed = new Set(pNums.filter((p) => !questions.some((q) => q.p === "d" + p))), out = [...placed].map(psgCard);
+    const placed = new Set(pNums.filter((p) => !questions.some((q) => q.p === "d" + p) && !asks.some((a) => a.q.p === "d" + p))), out = [...placed].map(psgCard);
+    const psgOf = (q) => { const p = q.p ? +q.p.slice(1) : 0; if (p && !placed.has(p)) { placed.add(p); out.push(psgCard(p)); } }; // thẻ đoạn đọc đứng trước câu đầu tiên dùng nó
     for (let n = 1, qi = 0; n <= total; n++) {
       const iss = issues.filter((x) => x.n === n);
+      const a = asks.find((x) => x.n === n);
+      if (a) {
+        psgOf(a.q);
+        out.push(card(true, "pv" + n, head(`Câu ${n}${a.q.topic ? " · " + a.q.topic : ""}`, (a.q.lv ? [[Quiz.LV[a.q.lv]]] : []).concat([["Chưa có đáp án", "bad"]])) + Quiz.preview(Object.assign({}, a.q, { type: "", x: "" })) + askHTML(a, half && half[n]) + errs(iss.filter((x) => !x.dropped))));
+        continue;
+      }
       if (drop.has(n)) {
         const d = iss.find((x) => x.dropped);
         out.push(card(true, "pv" + n, head(`Câu ${n}${d.topic ? " · " + d.topic : ""}`, [["Chưa lưu được", "bad"]]) + `<pre class="pv-src">${T(d.text)}</pre>` + errs(iss)));
         continue;
       }
-      const q = questions[qi++], p = q.p ? +q.p.slice(1) : 0;
-      if (p && !placed.has(p)) { placed.add(p); out.push(psgCard(p)); }
-      out.push(card(iss.length, "pv" + n, head(`Câu ${n}${q.topic ? " · " + q.topic : ""}`, [[QTYPE[q.type]]].concat(q.lv ? [[Quiz.LV[q.lv]]] : [])) + Quiz.preview(q) + errs(iss)));
+      const q = questions[qi]; psgOf(q);
+      out.push(card(iss.length, "pv" + n, head(`Câu ${n}${q.topic ? " · " + q.topic : ""}`, [[QTYPE[q.type]]].concat(q.lv ? [[Quiz.LV[q.lv]]] : [])) + Quiz.preview(q, orders[qi++]) + errs(iss)));
     }
     return (bad ? `<div class="tabs" role="group" aria-label="Lọc câu"><button type="button" data-pf="all" aria-pressed="true">Tất cả · ${out.length}</button><button type="button" data-pf="bad" aria-pressed="false">Cần sửa · ${bad}</button></div>` : "")
       + `<p class="small muted">Đáp án được chấm đúng có dấu ✓ hoặc chữ đậm. Khi làm bài, app tự xáo các lựa chọn.</p>` + out.join("");
@@ -3510,24 +3552,37 @@ Tự luận: Viết 3 đến 5 câu kể về một việc tốt bạn đã làm
         <label class="field"><span>Thời gian khi làm như thi (phút, 0 = không tính giờ)</span><input id="bMin" type="number" min="0" max="180" value="${+b.minutes || 0}"></label>
         <label class="field full"><span>Ghi chú</span><input id="bNote" value="${esc(b.note || "")}"></label>
       </div>
-      <details class="small"><summary><b>Cách viết câu hỏi</b></summary><pre style="white-space:pre-wrap;margin:8px 0 0">Mỗi câu cách nhau một dòng trống.
-# Tên chủ đề          → các câu bên dưới thuộc chủ đề này
-* đáp án đúng / - đáp án sai   → trắc nghiệm
-Câu có [đáp án]        → điền vào chỗ trống, nhiều đáp án: [a|b]
-Đúng: … hoặc Sai: …    → câu đúng/sai
-Câu hỏi + 4 dòng a) Đúng: … / b) Sai: …   → đúng/sai 4 ý (chấm từng ý)
-Câu hỏi + Đáp số: 2,5 ± 0,1 kg   → trả lời bằng số (sai số, đơn vị không bắt buộc)
-Câu hỏi + Đáp số: 3/4   → trả lời bằng số, đáp án là phân số
-Câu hỏi + các dòng trái -> phải  → nối cột (-> ô thừa: ô bên phải không nối)
-Câu hỏi + 1) … 2) … 3) …   → sắp xếp (viết theo thứ tự đúng)
-Tự luận: đề bài + các dòng + ý cần có (0,5)   → tự luận tự chấm
-Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
-Đoạn đọc: tiêu đề … Hết đoạn   → đoạn văn dùng chung cho các câu bên dưới
-&lt;svg viewBox="…"&gt;…&lt;/svg&gt;   → hình vẽ của câu (màu: ink, acc, ok, bad…)
-> giải thích           → hiện sau khi trả lời (tự luận: đáp án gợi ý)</pre></details>
+      <details class="small how" id="bHow"><summary><b>Cách viết câu hỏi</b></summary>
+        <p>Chép đề trong Word rồi dán vào ô bên dưới. App nhận số câu, các lựa chọn và dòng đáp án:</p>
+        <pre>Câu 1. 25 × 4 bằng bao nhiêu?
+A. 90
+B. 100
+C. 110
+D. 120
+Đáp án: B</pre>
+        <p>Chữ đậm, gạch chân, màu trong Word không dán theo được: ghi “Đáp án: B”, hoặc chạm để chọn.</p>
+        <ul class="tips"><li>Bảng đáp án ở cuối đề (“1B&nbsp;2C&nbsp;3A”) cũng đọc được.</li><li>Đúng/sai bốn ý a, b, c, d: “Đáp&nbsp;án: Đ&nbsp;S&nbsp;Đ&nbsp;S”.</li><li>Điền: “5&nbsp;tấn 30&nbsp;kg = ……&nbsp;kg”, rồi “Đáp&nbsp;án:&nbsp;5030”.</li><li>Tự luận: “Bài 4 (2&nbsp;điểm). …”, có “Lời&nbsp;giải:&nbsp;…” thì con xem được sau khi làm.</li></ul>
+        <details class="small how" id="bHowMore"><summary><b>Các dạng khác</b></summary>
+          <p>Mẫu viết riêng của app, có thêm nối cột, sắp xếp, đoạn đọc, hình vẽ. Mỗi câu cách nhau một dòng trống.</p>
+          <button type="button" class="linkbtn" id="bSampleAll">Xem ví dụ đủ các dạng</button>
+          <ul class="tips">
+            <li><code># Tên chủ đề</code>: các câu bên dưới thuộc chủ đề này.</li>
+            <li><code>* đáp án đúng</code> <code>- đáp án sai</code>: trắc nghiệm.</li>
+            <li><code>Câu có [đáp án]</code>: điền vào chỗ trống. Nhiều đáp án: <code>[a|b]</code></li>
+            <li><code>Đúng: …</code> hoặc <code>Sai: …</code>: câu đúng/sai.</li>
+            <li>Câu hỏi, rồi bốn dòng <code>a) Đúng: …</code> <code>b) Sai: …</code>: đúng/sai 4 ý, chấm từng ý.</li>
+            <li>Câu hỏi, rồi <code>Đáp số: 2,5 ± 0,1 kg</code>: trả lời bằng số (sai số, đơn vị không bắt buộc). Phân số: <code>Đáp số: 3/4</code></li>
+            <li>Câu hỏi, rồi các dòng <code>trái -&gt; phải</code>: nối cột. <code>-&gt; ô thừa</code> là ô bên phải không nối.</li>
+            <li>Câu hỏi, rồi <code>1) …</code> <code>2) …</code> <code>3) …</code>: sắp xếp, viết theo thứ tự đúng.</li>
+            <li><code>Tự luận: đề bài</code>, rồi các dòng <code>+ ý cần có (0,5)</code>: tự luận tự chấm.</li>
+            <li><code>Mức: Biết</code>, Hiểu hoặc Vận dụng: mức độ của câu.</li>
+            <li><code>Đoạn đọc: tiêu đề</code>, đoạn văn, rồi <code>Hết đoạn</code>: đoạn dùng chung cho các câu bên dưới.</li>
+            <li><code>&gt; giải thích</code>: hiện sau khi trả lời (tự luận: đáp án gợi ý).</li>
+            <li><code>&lt;svg viewBox="…"&gt;…&lt;/svg&gt;</code>: hình vẽ của câu (màu: ink, acc, ok, bad…).</li>
+          </ul></details></details>
       <textarea id="bSrc" spellcheck="false" aria-label="Câu hỏi" placeholder="Dán câu hỏi vào đây…">${esc(b.src || "")}</textarea>
       <div class="row"><button class="btn ghost sm" type="button" id="bSample">Xem ví dụ</button><label class="btn ghost sm" for="bFile">Mở file .txt</label><input type="file" id="bFile" accept=".txt,text/plain" hidden><button class="btn sm" type="button" id="bCheck">Kiểm tra</button></div>
-      <div id="bRes"></div><section class="pv" id="bPrev" aria-label="Xem trước các câu" hidden></section>
+      <div id="bRes" aria-live="polite"></div><section class="pv" id="bPrev" aria-label="Xem trước các câu" hidden></section>
       <div class="row"><button class="btn main" type="submit">${cloud ? "Lưu đề" : "Lưu ngân hàng"}</button>${id !== "new" ? `<button class="btn danger" type="button" id="bDel">Xóa</button>` : ""}</div><div id="bAsk"></div><div id="bDelArea"></div></form></div>`;
     wireGo();
     // "Gắn vào kì thi": kì thi chưa qua của khối đang chọn (không có mốc năm học, kì thi đã gắn đề này); đổi khối thì đổi danh sách
@@ -3539,22 +3594,58 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     };
     $("#bGrade").onchange = evOpts; evOpts();
     const KINDS = [["mc", "trắc nghiệm"], ["fill", "điền khuyết"], ["tf", "đúng/sai"], ["tf4", "đúng/sai 4 ý"], ["num", "trả lời bằng số"], ["match", "nối cột"], ["order", "sắp xếp"], ["essay", "tự luận"]];
-    const showBad = (only) => {
+    // last: chữ vừa đọc và kết quả (chỗ chèn đáp án tính theo chữ đó); half: ý đúng/sai đã chọn của câu chưa đủ bốn ý; onlyBad: đang lọc "Cần sửa"; done: câu vừa chọn xong
+    // đáp án khi đang lọc, để nguyên trên màn cho thấy dấu ✓
+    let last = { src: null, res: null }, half = {}, onlyBad = false, done = new Set();
+    const showBad = (only, stay) => {
+      onlyBad = only; if (!stay) done = new Set();
       $$("[data-pf]").forEach((x) => x.setAttribute("aria-pressed", (x.dataset.pf === "bad") === only));
-      $$(".pv-card:not([data-bad])", $("#bPrev")).forEach((c) => (c.hidden = only));
+      $$(".pv-card:not([data-bad])", $("#bPrev")).forEach((c) => (c.hidden = only && !done.has(c.id)));
       const first = $(".pv-card[data-bad]", $("#bPrev"));
-      if (only && first) first.scrollIntoView({ block: "start" });
+      if (only && first && !stay) first.scrollIntoView({ block: "start" });
     };
     const check = () => {
-      const res = Quiz.parse($("#bSrc").value), { questions, passages } = res, c = (t) => questions.filter((q) => q.type === t).length;
-      const kinds = KINDS.filter(([t]) => c(t)).map(([t, nm]) => c(t) + " " + nm), np = Object.keys(passages).length, pr = bankProblems(res); // chỉ dạng có câu, không ghi "0 đúng/sai" (X36)
-      $("#bRes").innerHTML = `<div class="${pr.length ? "notice" : "fb ok"}">Nhận được ${questions.length} câu${kinds.length ? ": " + kinds.join(", ") : ""}${np ? `; ${np} đoạn đọc` : ""}.${pr.length ? ` Cần sửa: ${esc(pr.join(", "))}. Xem các thẻ viền đỏ bên dưới.` : ""}</div>`;
-      $("#bPrev").innerHTML = bankPreview(res); $("#bPrev").hidden = false;
+      const src = $("#bSrc").value, res = Quiz.parse(src), { questions, passages, asks, skipped } = res, c = (t) => questions.filter((q) => q.type === t).length;
+      const kinds = KINDS.filter(([t]) => c(t)).map(([t, nm]) => c(t) + " " + nm), np = Object.keys(passages).length, pr = bankProblems(res), na = asks.length; // chỉ dạng có câu, không ghi "0 đúng/sai" (X36)
+      if (src !== last.src) half = {};
+      last = { src, res };
+      const seeSkip = !!$("#bSkip") && $("#bSkip").open;
+      $("#bRes").innerHTML = `<div class="${pr.length || na ? "notice" : "fb ok"}">${questions.length || !na ? `Nhận được ${questions.length} câu${kinds.length ? ": " + kinds.join(", ") : ""}${np ? `; ${np} đoạn đọc` : ""}.` : ""}${na ? ` ${na} câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ.` : ""}${pr.length ? ` Cần sửa: ${esc(pr.join(", "))}. Xem các thẻ viền đỏ bên dưới.` : ""}</div>`
+        + (skipped.length ? `<details class="small pv-skip" id="bSkip"${seeSkip ? " open" : ""}><summary>Bỏ qua ${skipped.length} dòng không phải câu hỏi</summary><ul>${skipped.map((t) => `<li>${Quiz.nbNum(esc(t))}</li>`).join("")}</ul></details>` : "");
+      $("#bPrev").innerHTML = bankPreview(res, half); $("#bPrev").hidden = false;
+      onlyBad = false; done = new Set();
       $$("[data-pf]").forEach((x) => (x.onclick = () => showBad(x.dataset.pf === "bad")));
+      wireAsks();
       $("#bCheck").textContent = "Kiểm tra lại"; $("#bAsk").innerHTML = "";
       return res;
     };
-    $("#bSample").onclick = () => { $("#bSrc").value = BANK_SAMPLE; check(); };
+    // chọn xong đáp án của câu n: chèn dòng "Đáp án: …" vào ô chữ, đọc lại, giữ thẻ vừa chạm ở nguyên chỗ trên màn hình
+    const answer = (n, v) => {
+      const a = last.res.asks.find((x) => x.n === n), ta = $("#bSrc");
+      if (ta.value !== last.src || !a) { check(); toast("Chữ trong ô vừa đổi, app đã đọc lại. Bạn chọn lại nhé.", 3600); return; }
+      const top = $("#pv" + n).getBoundingClientRect().top, only = onlyBad, keep = done;
+      half[n] = null;
+      ta.value = Quiz.putAnswer(ta.value, a, v);
+      last.src = ta.value; check(); // các câu khác giữ số thứ tự, giữ ý đang chọn dở
+      if (only && $("[data-pf]")) { done = keep.add("pv" + n); showBad(true, true); } // hết câu cần sửa thì hiện lại mọi thẻ
+      const c = $("#pv" + n); window.scrollBy({ top: c.getBoundingClientRect().top - top, behavior: "instant" }); c.focus({ preventScroll: true });
+    };
+    const wireAsks = () => {
+      const box = $("#bPrev");
+      $$("[data-ask]", box).forEach((b) => (b.onclick = () => {
+        const n = +b.dataset.ask, i = b.dataset.i;
+        if (i == null) { answer(n, b.dataset.v); return; }
+        const h = half[n] || (half[n] = [null, null, null, null]); h[+i] = b.dataset.v;
+        $$(`[data-ask="${n}"][data-i="${i}"]`, box).forEach((x) => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); });
+        if (h.every(Boolean)) answer(n, h.join(" "));
+      }));
+      const add = (n) => { const t = $(`[data-askin="${n}"]`, box), v = t.value.replace(/\s+/g, " ").trim(); if (v) answer(n, v); else t.focus(); };
+      $$("[data-askadd]", box).forEach((b) => (b.onclick = () => add(+b.dataset.askadd)));
+      $$("[data-askin]", box).forEach((t) => (t.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add(+t.dataset.askin); } })); // Enter thêm đáp án, không lưu đề
+      $$("[data-askessay]", box).forEach((b) => (b.onclick = () => answer(+b.dataset.askessay, "Tự luận")));
+    };
+    $("#bSample").onclick = () => { $("#bSrc").value = WORD_SAMPLE; check(); };
+    $("#bSampleAll").onclick = () => { $("#bSrc").value = BANK_SAMPLE; check(); $("#bRes").scrollIntoView({ block: "start" }); };
     $("#bCheck").onclick = check;
     $("#bFile").onchange = (ev) => { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $("#bSrc").value = r.result; check(); }; r.readAsText(f, "utf-8"); };
     const save = ({ questions, passages }) => {
@@ -3567,7 +3658,9 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
     };
     $("#bForm").onsubmit = (ev) => {
       ev.preventDefault();
-      const res = check(), pr = bankProblems(res);
+      const res = check(), na = res.asks.length, bad = bankProblems(res).map((x) => (na ? x.replace(/câu sẽ không được lưu$/, "câu bị lỗi cũng không được lưu") : x));
+      const pr = (na ? [`${na} câu chưa có đáp án sẽ không được lưu`] : []).concat(bad);
+      if (na && !res.questions.length) { showBad(true); return; } // chưa câu nào có đáp án: đưa tới thẻ đầu tiên cần chọn
       if (!pr.length || !res.questions.length) { save(res); return; } // không câu nào lưu được: kho tự báo "cần ít nhất một câu hỏi"
       // có lỗi: hỏi lại ngay dưới nút Lưu, nói rõ bao nhiêu câu sẽ không được lưu, bao nhiêu câu thiếu phần bị lỗi
       $("#bAsk").innerHTML = `<div class="confirm" id="bAskBox"><div>${esc(pr.join(", "))}. Vẫn lưu?</div><div class="row"><button class="btn sm" type="button" id="bAskYes">Vẫn lưu</button><button class="btn ghost sm" type="button" id="bAskNo">Sửa tiếp</button></div></div>`;

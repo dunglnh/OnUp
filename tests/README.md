@@ -19,6 +19,7 @@ Mọi script ở đây chỉ cần node, không cần trình duyệt, chạy t�
 | Xuất đề có sẵn ra nháp để sửa | `node tests/ghep-de.js --xuat lichsu12-tn-de3 > <nháp.js>` |
 | Ghi lại danh mục chủ đề (sửa đề không qua ghép) | `node tests/ghep-de.js --chu-de` |
 | Chạy mọi script kiểm tra đề (hay vài script) | `node tests/chay-mon.js` · `node tests/chay-mon.js lichsu khtn9` |
+| Thử cách đọc đề dán từ Word (mục 4.72) | `node tests/nhap-word.js` · `node tests/nhap-word.js --chi-tiet "bảng đáp án"` |
 | Chạy script của môn trên kho đã cài nháp, chưa ghép | `KHO_NHAP=<nháp.js> node -r ./tests/moc-kho.js tests/lichsu12-tn.js` |
 | Câu chưa qua phiên rà soát nào | `node tests/cau-chua-ra.js 9 gk2 toan` (không ghi gì: số câu của từng khối) |
 
@@ -72,7 +73,7 @@ Script của môn vẫn là bước kiểm tra cuối: tính lại đáp án, đ
 
 ### `tests/chay-mon.js`: chạy mọi script kiểm tra đề
 
-- Chạy song song (mặc định số nhân CPU trừ 1; `--song-song N`) mọi script kiểm tra của môn (tên `<môn><khối>-<kì>.js`), `tests/toan-phien8.js`, `tests/kiem-tra-de.js` và `tests/thu-cong-cu.js` (từ Phiên 9ah, để công cụ hỏng là thấy ngay; ngày 23/12/2026 có 196 script); ghi phần tên thì chỉ chạy các script có chữ đó.
+- Chạy song song (mặc định số nhân CPU trừ 1; `--song-song N`) mọi script kiểm tra của môn (tên `<môn><khối>-<kì>.js`), `tests/toan-phien8.js`, `tests/kiem-tra-de.js`, `tests/thu-cong-cu.js` (từ Phiên 9ah, để công cụ hỏng là thấy ngay) và `tests/nhap-word.js` (từ Phiên K7: đọc đề dán từ Word; ngày 30/12/2026 có 223 script); ghi phần tên thì chỉ chạy các script có chữ đó.
 - Script chạy lâu chạy trước (thời gian lần trước lưu ở `onup-de-dem/thoi-gian.json` trong thư mục tạm của máy); mỗi script một dòng: OK hay LỖI, số giây, dòng cuối; script lỗi in thêm các dòng đầu của lỗi; thoát với mã 1 khi có script lỗi. `--het-gio <giây>` dừng script chạy quá lâu (mặc định 900).
 - Chạy trước khi mở Pull Request có đề mới hay đề sửa: mỗi script so kho của mình với mọi kho khác, nên đề mới có thể làm script của môn khác báo lỗi (ngày 12/11/2026 bốn script đã lỗi trên `main` vì đề Lịch sử thi thử Đề 1, 3, 6).
 - Máy không có `../OnUp-Book` thì mọi script vẫn in OK, chỉ bỏ các bước cần sách (Phiên 9ah). Script mới cần tên bài, tên chương ở mục lục của sách thì ghi sẵn trong script, có sách thì so lại (như `TEN_CHUONG` của `tests/toan12-tn.js`).
@@ -706,6 +707,8 @@ Bước này đo màu đã vẽ ở ba hình mẫu lớp 4, 5, 6 (ảnh trước
 
 ### 4.28 `bank management: exam picker, bank list, import preview (UX7, X11–X13)`
 
+Từ Phiên K7 (mục 4.72), đề mẫu đủ các dạng mở bằng link `#bSampleAll` trong “Cách viết câu hỏi” → “Các dạng khác”; “Xem ví dụ” là đề kiểu Word.
+
 Quản lí đề (UX7): bước UX7 của tests/e2e.js (Sửa kì thi lớp 4 chỉ hiện đề lớp 4, tìm “toan de 2”, hiện cả khối khác, lưu giữ lựa chọn khác khối; tab Ngân hàng đề theo khối, ô tìm; nhập đề có lỗi: thẻ viền đỏ, hỏi lại khi lưu, gắn vào kì thi; đề mẫu xem trước đủ dạng câu) và kiểm tra “UX7” của cloud-e2e.js (cùng các ý, kết quả lên máy chủ giả).
 
 Kiểm thử: bước UX7 của `tests/e2e.js` (ảnh `tests/screenshots/ux7/`, bản ghép `<tên>.jpg`, chép sang `docs/hinh-ux7/`), kiểm tra “UX7” của `tests/supabase/cloud-e2e.js` (ảnh `c5c`–`c5h`), `tests/kiem-tra-de.js` tự thử `issues`. Phiên UX7b (X33–X36) thêm vào cả hai: dòng `#ePickScope` hiện và đổi chữ (cuối kì I lớp 4: hiện cả khối khác, bỏ ô Lớp 4), ô Phạm vi kiến thức Lưu giữ nguyên; thứ tự nhóm (giữa kì I lớp 4: Bộ ôn, Toán, Tiếng Việt đứng đầu; tab Lớp 4, Lớp 6 theo lịch thi) và thứ tự đề (Toán 4: ba đề giữa kì I trước bốn đề cuối kì I, đề ngẫu nhiên đầu mỗi kì; đề tự soạn cuối; hiện cả lớp 6 thì mục lớp 4 trước); thẻ môn cách nhau 10px; dòng tóm tắt không có “0 đúng/sai”; `audit` không báo id trùng. Từ Phiên UX29 (X89) khối chọn bài ghi “Bộ ôn và đề cho kì này”, nhóm “Bộ ôn”, dòng “Đang hiện bộ ôn và đề của …” ở cả hai script.
@@ -1051,12 +1054,12 @@ Bước cũ đổi theo (lớp 4 cuối kì I có 15 đề cố định, 7 đề
 Bước của `tests/e2e.js` chạy sau bước `logo in the top bar` (mục 4.58), trước bước `offline (L13)`.
 
 Phiên 9af (`docs/SUA-LOI-CHAY-THU.md`, nhóm AB của mục 1 và mục 2; chi tiết `docs/TINH-NANG.md` mục 9.7, 9.8, 9.11, 9.12, 9.14, 9.15). Bản lưu trên máy, 360 × 740 sáng và tối (hai context chạy cùng lúc, mỗi context từ `state`), ngày giả lập thứ ba 22/12/2026 19:30. Bước tạo thêm An (lớp 9), Linh (lớp 10, chọn Vật lí, Hóa học, Sinh học, Tin học), Tú (lớp 12), đều là con của Mẹ Bin; lịch mặc định và một kì tự thêm “Kiểm tra 15 phút Toán” của lớp 4 (12/1/2027, không gắn bài).
-- **Bảng chữ, cú pháp nhập đề** (node): các khóa mới có ở hai cột, cột `en` không có chữ cái tiếng Việt. `Quiz.parse` với đề viết “A.”, “B.”, “C.”, “D.” báo thêm “Đổi A., B., C., D. thành dấu -, riêng đáp án đúng thành dấu *.”; câu không có lựa chọn thì không.
+- **Bảng chữ, cú pháp nhập đề** (node): các khóa mới có ở hai cột, cột `en` không có chữ cái tiếng Việt. Từ Phiên K7, `Quiz.parse` với đề viết “A.”, “B.”, “C.”, “D.” không có đáp án thì hỏi đáp án của câu đó (`asks`); câu không có lựa chọn, đáp án thì báo “chưa nhận ra dạng câu”.
 - **L60, đề làm ra giấy** (“Toán 9 · Thi thử vào 10 · Đề 1”, làm như thi 73 phút, nộp, chấm 5 bài): dưới nút của khối có `#qzMarkLater`. Lần lượt nút Back, `#qzHome`, tải lại trang: không hỏi gì, chưa có kết quả nào; Hôm nay “Toán · Đề thi thử 1”, “Bạn đã nộp bài, còn 2/7 bài chưa chấm.”, `#todayResume` “Chấm tiếp còn 2 bài”; mở lại đúng “… · 6/7 bài”, tổng tạm tính và thời gian như trước khi rời, không có `body.quizzing`. Sau lần tải lại đi đường màn mở đề: thẻ `#qResume` “Chấm tiếp”, bấm `#qExam` thì `#qRestart` “Bắt đầu lại từ đầu? Phần tự chấm chưa lưu sẽ bị bỏ.”, “Thôi”. Chấm đủ 7 bài mà chưa lưu: “Bạn đã chấm xong 7/7 bài, chưa lưu điểm tự chấm.”, “Chấm tiếp chưa lưu điểm”. “Lưu điểm tự chấm”: đúng một kết quả `self` (điểm nhân 4 tính từ dữ liệu, `t` 40, `s` là 73 phút làm bài tính bằng giây: thời gian chấm không tính), không còn lượt giữ, Hôm nay không còn “Chấm tiếp”.
 - **L60, đề có phần app chấm** (“Ngữ văn 9 · Thi thử vào 10 · Đề 2”): mở lại hai lần vẫn đúng một kết quả `exam`, màn kết quả giống hệt; bỏ qua bài 1, chấm bài 2 rồi về trang chính: “… còn 1/2 bài chưa chấm.”, mở lại thì ở “… · 1/2 bài”; “Làm lại cả đề” khi chưa lưu thì hỏi (`#qzAgainAsk`), “Thôi” giữ lượt đang chấm, “Làm lại” sang lượt mới ở câu 1.
 - **L62, L63** (360 × 740 và 390 × 844): chi tiết của `ck1-l4`, `ck2-l4` (Bin), `ck1-l10` (Linh), `tn-thpt-2027` (Tú): `document.elementFromPoint` ở giữa `#evPractice` là chính link đó, đầu hộp `#evDetail` ở dưới thanh trên, link đứng trước nút lịch điện thoại. Kì tự thêm: có `#evNone` “Chưa có bài ôn cho kì này.”, không có `#evPractice`.
 - **L64:** đi hết “Đề thử nghiệm · Các dạng câu mới” (lớp 6, 15 câu) và “Tiếng Anh 4 · Cuối kì I · Đề 2” (25 câu) ở ôn luyện. Mỗi dạng câu, đếm từ cuối đề lên (theo dữ liệu, không theo thứ tự app xáo): câu đầu sai một phần (4 ý: b, d; nối cột: đổi hai cặp đầu; sắp xếp: đổi hai ô đầu; dạng khác: sai), câu hai đúng, câu ba bỏ qua, rồi lặp lại. Ở màn kết quả mở mọi `details.rv`, chạm mọi ô còn lại của bảng câu (`#qzPeek`), so với chữ dựng từ dữ liệu: tên đoạn đọc (`details.psg` đóng sẵn, “Mở ra” rồi “Thu gọn”), hình, chữ của bốn ý, từng cặp, thứ tự đúng; ✓, ✗ đúng ý, “bạn chọn …”, “bạn nối: …” chỉ ở chỗ sai; dòng tóm tắt của ba dạng đó ghi số ý đúng và điểm, không có thẻ `<s>`; câu bỏ trống không có dấu.
-- **L65:** a) thẻ của con “… · tuần này chưa ôn …”; b) con cả tuần chưa làm bài nào khi đang thi (Linh chưa có kết quả nào, Tú có từ tuần trước): chỉ một câu khuyên “Mỗi ngày làm một đề của môn thi trước.” (Phiên UX31; “bắt đầu nhẹ nhàng”, “bắt đầu lại nhẹ nhàng” khi còn xa thi ở mục 4.70); c) câu “Bộ ôn IOE và bộ ôn giữa kì I chỉ gửi về điểm tổng.” (chữ từ Phiên UX29) ở `#rpTopics` có ở báo cáo của Bin, không có ở An; d) Tổng quan của quản trị “Đang diễn ra: …” (Linh), “Sắp tới: …” (Bin); e) thẻ kì thi và danh sách phạm vi theo môn của Linh chỉ có tám môn Linh học; f) nhãn “Cột trái”, “Cột phải” (“Left column”, “Right column”), lời nhắc theo tên đó; g) “Viết câu hỏi theo mẫu: …” ở Ngân hàng đề, dán đề “A. B. C. D.” thì khung xem trước chỉ cách sửa. Mọi màn của đề Tiếng Anh không có chữ cái tiếng Việt.
+- **L65:** a) thẻ của con “… · tuần này chưa ôn …”; b) con cả tuần chưa làm bài nào khi đang thi (Linh chưa có kết quả nào, Tú có từ tuần trước): chỉ một câu khuyên “Mỗi ngày làm một đề của môn thi trước.” (Phiên UX31; “bắt đầu nhẹ nhàng”, “bắt đầu lại nhẹ nhàng” khi còn xa thi ở mục 4.70); c) câu “Bộ ôn IOE và bộ ôn giữa kì I chỉ gửi về điểm tổng.” (chữ từ Phiên UX29) ở `#rpTopics` có ở báo cáo của Bin, không có ở An; d) Tổng quan của quản trị “Đang diễn ra: …” (Linh), “Sắp tới: …” (Bin); e) thẻ kì thi và danh sách phạm vi theo môn của Linh chỉ có tám môn Linh học; f) nhãn “Cột trái”, “Cột phải” (“Left column”, “Right column”), lời nhắc theo tên đó; g) lời hứa ở Ngân hàng đề đúng việc app làm được: từ Phiên K7 là “Dán đề từ Word: …”; dán đề “A. B. C. D.” chưa có đáp án thì thẻ của câu mời “Chạm vào đáp án đúng.”. Mọi màn của đề Tiếng Anh không có chữ cái tiếng Việt.
 
 `audit` ở mọi màn, không có hộp thoại của trình duyệt (cờ `fix9afOK`; dòng `9af:` của nhật ký có `ok` của từng nhóm). Ảnh phần màn hình đang thấy ở `tests/screenshots/9af/`: `cham-tiep` (Hôm nay), `mo-de`, `cham-bai`, `ki-thi`, `ki-thi-chua-co-bai`, `xem-lai-4-y`, `xem-lai-hinh`, `xem-lai-en`, `noi-cot`; bản ghép `<tên>.jpg`, chép sang `docs/hinh-9af/`.
 
@@ -1269,6 +1272,28 @@ Kiểm thử Phiên K8 (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên K8”; X114): 
 `audit` ở mọi màn (cờ `k8OK`). Ảnh ở `tests/screenshots/k8/`, bản ghép `<tên>.jpg`; ảnh trước, sau ở `docs/hinh-k8/`. Lúc viết bước đã cài thử 11 lỗi vào `js/` (bỏ câu của file khác, không đổi tên cũ thành tên nhóm, câu bị báo ghi mã đề “Ôn chủ đề”, đề `topicOnly` hiện ở danh sách…): lỗi nào bước cũng báo.
 
 Các bước cũ đã sửa theo K8: bước UX7 (4.28) và `motNhom32` của bước UX32 (4.69) đếm đề không tính đề `topicOnly`.
+
+### 4.72 `tests/nhap-word.js` và `paste a test from Word (K7)`
+
+Kiểm thử Phiên K7 (`docs/CAI-TIEN-UX-4X.md`, mục “Phiên K7”; X101; cách đọc ở `docs/TINH-NANG.md`, mục 9.12).
+
+**`node tests/nhap-word.js`** (không cần trình duyệt, khoảng 12 giây; `tests/chay-mon.js` chạy cả script này) in `NHAP OK`. Ghi thêm một phần tên mẫu thì chỉ chạy mẫu đó; `--chi-tiet` in cả kết quả đọc được. Script kiểm tra:
+1. **Mẫu** (`mau(tên, chữ dán, câu mong đợi, { boQua, doan, loi })`; 70 mẫu): mọi mẫu ở bảng của PO, đề trọn vẹn của Toán, Tiếng Việt, Ngữ văn, Tiếng Anh, Hoá, Sinh, Tin học, kiểu trang ôn thi, phiếu bài tập, các kiểu bảng đáp án, chữ dán lạ (dấu rời, chữ Ð, khoảng trắng không ngắt, xuống dòng mềm, xuống dòng kiểu Windows). Mỗi câu mong đợi là một chuỗi (hàm `gon`): dạng, đề bài, lựa chọn theo thứ tự của đề với * ở đáp án, lời giải, mức độ, đoạn đọc; câu app phải hỏi bắt đầu bằng “?”. So cả số dòng bỏ qua, đoạn đọc, lời báo. **Gặp cách viết mới mà app đọc sai: thêm một `mau(...)` trước, rồi mới sửa `js/quiz.js`.**
+2. **Mẫu của app** (`tests/nhap-word-cu.json`, 14 mẫu, kết quả chép từ `main` trước Phiên K7, commit 10eedd6): `questions`, `passages`, `errors`, `issues` giống hệt, không câu nào bị hỏi. `WORD_SAMPLE` của `js/app.js` đọc ra đủ bốn dạng.
+3. **Chạm chọn đáp án:** mọi mẫu có câu chưa có đáp án, trả lời từng câu qua `Quiz.putAnswer`: thêm đúng một dòng, đúng chỗ, bớt đúng một câu phải hỏi, các câu khác giữ nguyên.
+4. **Vòng đi về:** mỗi đề cố định trong `data/banks/` viết lại thành đề kiểu Word (khoảng 15 700 câu; cách đánh số, xếp lựa chọn, ghi đáp án thay đổi theo đề), đọc lại phải ra đúng câu.
+5. **Không gán nhầm đáp án:** 4 000 đề có nhiễu (nhãn lẫn lộn, dòng trống chen giữa, tên phần, đánh số lại, đáp án thiếu): app được phép đọc thiếu hay hỏi, nhưng câu nào nhận đáp án mà không kèm lời báo thì phải đúng đáp án của câu đó. Đây là phần giữ cho app không chấm sai cho con.
+6. Đề 200 câu đọc dưới 300 ms.
+
+Phần 4, 5 dùng câu của kho đề nên đổi theo đề mới: vài chỗ đọc khác chỉ in “Nhắc”, quá 10 chỗ (phần 4) hay quá 3 câu (phần 5) mới là lỗi. Phiên làm đề thấy “Nhắc” thì không phải sửa đề.
+
+**Bước `paste a test from Word (K7)`** của `tests/e2e.js` (sau bước K8, trước bước `offline (L13)`; chạy riêng khoảng 10 giây: `BUOC="K7"`): 360 × 740, bản lưu trên máy, 21/10/2026, Bố Minh nhập đề.
+- **`dan7`**, sáng và tối: lời hứa ở Ngân hàng đề; “Cách viết câu hỏi” mở đầu bằng cách dán từ Word, chữ kĩ thuật chỉ ở “Các dạng khác”; “Xem ví dụ”, “Xem ví dụ đủ các dạng”. Dán đề năm câu (`DE7`): dòng tóm tắt, năm dòng bỏ qua, ba thẻ “Chưa có đáp án”, xem trước giữ thứ tự của đề, nút cao từ 44px. Đang lọc “Cần sửa”, chạm B: thẻ đứng yên trên màn hình (lệch không quá 2px), còn thấy, có ✓, nhận focus. Chọn hai ý của câu 3, gõ 205 rồi Enter ở câu 4 (không lưu đề), chọn nốt hai ý: hai ý đầu còn nguyên. Ô chữ thêm đúng ba dòng “Đáp án: …” đúng chỗ (`SAU7`). Lưu; Bin làm đề, sai một câu: 7,5/10, kết quả lưu đúng; mở sửa lại đọc ra đúng năm câu đã lưu.
+- **`hoi7`**, sáng: hỏi lại khi lưu còn câu chưa có đáp án, “Sửa tiếp”; chưa câu nào có đáp án thì chỉ lọc thẻ cần sửa; sửa chữ trong ô rồi mới chạm thì đọc lại, không chèn; “Đây là câu tự luận”; hai đáp án khác nhau thì báo ở thẻ; chữ `<img onerror>` trong đề, dòng bỏ qua, đáp án vừa gõ chỉ là chữ; đề 200 câu xem trước xong dưới 1 giây (lúc viết: 50 ms).
+
+`audit` ở mọi màn (cờ `k7OK`). Ảnh ở `tests/screenshots/k7/`, bản ghép ở `docs/hinh-k7/`. Bản đám mây: kiểm tra “K7 (X101)” của `tests/supabase/cloud-e2e.js` (lời hứa ở Cài đặt và Đề tự soạn; đề Word có câu chưa có đáp án lên máy chủ đủ câu và văn bản gốc; ảnh `c5i`).
+
+Các bước cũ đã sửa theo K7: `bank import as admin`, UX7 (4.28) mở đề mẫu ở “Các dạng khác”; bước 9af (4.60) đọc lời hứa mới, đề “A. B. C. D.”.
 
 ## 5. `tests/kiem-tra-de.js`: điều script kiểm tra
 

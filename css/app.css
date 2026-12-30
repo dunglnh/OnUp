@@ -634,7 +634,7 @@ sub{font-size:max(13px,.75em);line-height:0;position:relative;top:.3em;vertical-
 .ord-pool .opt{min-height:44px;max-width:100%}
 .ord-ans{margin:6px 0 0;padding-left:1.4em;color:var(--ink);font-weight:500}
 textarea.essay-in{font:inherit;min-height:140px;background:var(--surface)}
-.expl.pre,.essay-done{white-space:pre-line}
+.expl,.essay-done,.pv-x{white-space:pre-line} /* lời giải nhiều dòng: tự luận; đề dán từ Word thì mọi dạng câu (Phiên K7) */
 .essay-done{background:var(--bg);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
 .rubric{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .rb-row{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
@@ -702,6 +702,18 @@ textarea.report-note{font:inherit;min-height:72px;background:var(--surface)}
 .pv-x{color:var(--muted);overflow-wrap:anywhere}
 .pv-src{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:10px 12px}
 .pv-err{font-weight:500}
+/* câu dán từ Word chưa có đáp án (askHTML trong js/app.js, Phiên K7, X101): lựa chọn, Đúng/Sai là nút .opt ngay trong thẻ; thẻ nhận focus sau khi chọn (tabindex -1) */
+.pv-card:focus{outline:none}
+.pv-card:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ask-h{font-weight:700;font-size:.9375rem}
+.pv-ask{display:flex;flex-direction:column;gap:8px}
+.pv-ask .opt,.pv-card .tf4-b .opt{min-height:48px}
+.pv-card .field{margin-top:4px}
+.pv-skip{margin-top:4px}
+.pv-skip ul{margin:0 0 8px;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:var(--muted);overflow-wrap:anywhere}
+.how>*+*{margin-top:8px}
+.how code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.how pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:10px 12px}
 .pv-psg>summary{min-height:44px;padding:12px 0;cursor:pointer;color:var(--brand);font-weight:700}
 .remind{background:var(--sun-soft);border-color:var(--sun)} /* thẻ nhắc sao lưu (trang chủ quản trị, phụ huynh) */
 .remind .code{background:var(--surface)} /* ô mã trong thẻ nhắc (tên đăng nhập, mật khẩu tạm ở trang admin) nổi khung thay vì cùng nền sun-soft */
