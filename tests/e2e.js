@@ -426,7 +426,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("pin lock:", { lockMsg, naFails, lockAfter, lockedOut, otherIn, lockedUI, lockedUI2, unlockedUI, backHash });
   await page.goto(BASE + "/#/admin/bank/new"); await page.waitForTimeout(200);
   await page.fill("#bTitle", "Tiếng Việt 4 · thử"); await page.fill("#bSubj", "Tiếng Việt");
-  await page.click("#bSample"); const bankCheck = await page.textContent("#bRes"); console.log("check:", bankCheck);
+  await page.click("#bHow > summary"); await page.click("#bHowMore > summary"); await page.click("#bSampleAll"); // đề mẫu đủ các dạng câu (Phiên K7: ở “Các dạng khác”)
+  const bankCheck = await page.textContent("#bRes"); console.log("check:", bankCheck);
   await page.click("button[type=submit]"); await page.waitForTimeout(300); await shot("13-banks");
   await page.goto(BASE + "/#/admin/overview"); await page.waitForTimeout(300); await shot("14-admin-overview");
 
@@ -4571,7 +4572,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
      đỏ, lỗi ở trong thẻ; trắc nghiệm có lựa chọn đúng đánh dấu ✓, câu điền ghi đáp án nhận được; lọc "Cần sửa" chỉ còn hai thẻ; Lưu thì
      hỏi lại "1 câu sẽ không được lưu, 1 câu thiếu phần bị lỗi. Vẫn lưu?", "Sửa tiếp" đóng hộp và lọc thẻ cần sửa; ô "Gắn vào kì thi" chỉ
      có kì thi chưa qua của lớp 4 (không có mốc năm học); "Vẫn lưu" thì đề có 3 câu và đứng đầu danh sách đề của kì thi đã chọn. Đề mẫu
-     ("Xem ví dụ", mọi dạng câu) không có thẻ lỗi, không có bộ lọc. */
+     (“Xem ví dụ đủ các dạng” ở “Các dạng khác”, từ Phiên K7) không có thẻ lỗi, không có bộ lọc. */
   const OUTUX7 = OUT + "ux7/"; fs.mkdirSync(OUTUX7, { recursive: true });
   const ux7 = { problems: [], shots: [] };
   /* X34 (Phiên UX7b): trong một nhóm môn, đề có sẵn theo kì (Giữa kì I, Cuối kì I, Giữa kì II, Cuối năm), trong một kì Đề 1, Đề 2…
@@ -4701,7 +4702,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
         row: [...document.querySelectorAll("#myBanks .item")].map((x) => x.textContent.replace(/\s+/g, " ").trim()).find((x) => /tuần 7/.test(x)) || "" }; });
     await check7("ngân hàng đề sau khi lưu"); await snap7("ngan-hang-de-sau-khi-luu");
     // đề mẫu: mọi dạng câu, không lỗi
-    await p.goto(BASE + "/#/admin/bank/new"); await p.waitForSelector("#bForm"); await p.click("#bSample");
+    await p.goto(BASE + "/#/admin/bank/new"); await p.waitForSelector("#bForm");
+    await p.click("#bHow > summary"); await p.click("#bHowMore > summary"); await p.click("#bSampleAll"); await p.click("#bHow > summary");
     r.sample = await p.evaluate(() => ({ cards: document.querySelectorAll(".pv-card").length, bad: document.querySelectorAll(".pv-card[data-bad]").length, filter: !!document.querySelector("#bPrev .tabs"),
       types: [...document.querySelectorAll(".pv-card .pv-head .tag")].map((x) => x.textContent).join(), right: document.querySelectorAll(".pv-opts li.right").length, svgless: !document.querySelector(".pv-card .qfig svg script") }));
     await check7("nhập đề, xem trước đề mẫu"); await snap7("nhap-de-xem-truoc");
@@ -8766,8 +8768,8 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   /* Phiên 9af (docs/SUA-LOI-CHAY-THU.md, nhóm AB của mục 1 và mục 2): ngày giả lập thứ ba 22/12/2026 19:30, bản lưu trên máy, 360 × 740 sáng và
      tối. Bin (lớp 4), Na (lớp 6) của các bước trước; bước tạo thêm An (lớp 9), Linh (lớp 10, chọn Vật lí, Hóa học, Sinh học, Tin học), Tú
      (lớp 12), đều là con của Mẹ Bin; lịch mặc định và một kì tự thêm "Kiểm tra 15 phút Toán" của lớp 4, không gắn bài. Mong đợi:
-     - Bảng chữ (node): các khóa mới có ở hai cột, cột en không có chữ cái tiếng Việt; Quiz.parse với đề viết "A. B. C. D." báo thêm "Đổi A.,
-       B., C., D. thành dấu -, riêng đáp án đúng thành dấu *.", đề thiếu lựa chọn thì không.
+     - Bảng chữ (node): các khóa mới có ở hai cột, cột en không có chữ cái tiếng Việt; Quiz.parse với đề viết "A. B. C. D." không có đáp án thì
+       hỏi đáp án của câu đó (asks, Phiên K7), đề không có lựa chọn, đáp án thì báo "chưa nhận ra dạng câu".
      - L60, "Toán 9 · Thi thử vào 10 · Đề 1" (15 câu tự luận, 7 bài), làm như thi 73 phút, nộp, chấm 5 bài: dưới nút của khối có dòng #qzMarkLater.
        Lần lượt Back, "Về trang chính", tải lại: không hỏi gì, chưa có kết quả nào; Hôm nay "Toán · Đề thi thử 1", "Bạn đã nộp bài, còn
        2/7 bài chưa chấm.", nút "Chấm tiếp còn 2 bài"; màn mở đề (sau khi tải lại) có thẻ #qResume "Chấm tiếp", bấm "Làm như thi" thì hỏi
@@ -8789,13 +8791,14 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
        xa thi ở bước UX31);
        c) câu về bài ôn IOE ở báo cáo chỉ khi khối có bài ôn đó (Bin có, An không); d) quản trị: "Đang diễn ra: …" khi kì đang thi; e) thẻ kì
        thi, chi tiết kì của Linh chỉ có môn Linh học (chi tiết kì: danh sách phạm vi theo môn, không có dòng "Môn: …", Phiên UX31); f) câu nối cột có nhãn "Cột trái", "Cột phải" (tiếng Anh: "Left column", "Right column"),
-       lời nhắc theo tên đó; g) "Viết câu hỏi theo mẫu: …" ở Ngân hàng đề, dán đề "A. B. C. D." thì khung xem trước chỉ cách sửa.
+       lời nhắc theo tên đó; g) lời hứa ở Ngân hàng đề đúng việc app làm được: từ Phiên K7 (X101) app đọc được đề "A. B. C. D.", câu chưa có đáp
+       án thì khung xem trước mời chạm để chọn (trước đó chỉ cách đổi thành dấu -, *; thử kĩ ở bước K7).
      Màn làm đề, màn kết quả của đề Tiếng Anh không có chữ tiếng Việt; audit ở mọi màn. Ảnh sáng/tối ở tests/screenshots/9af/ (phần màn hình
      đang thấy; bản ghép <tên>.jpg), chép sang docs/hinh-9af/. */
   const OUT9AF = OUT + "9af/"; fs.mkdirSync(OUT9AF, { recursive: true });
   const uat = { problems: [], shots: [] }, UAT_SHOTS = ["cham-tiep", "mo-de", "cham-bai", "ki-thi", "ki-thi-chua-co-bai", "xem-lai-4-y", "xem-lai-hinh", "xem-lai-en", "noi-cot"];
   const UAT_PAPER = "toan9-vao10-de1", UAT_MIX = "van9-vao10-de2", UAT_TYPES = "thunghiem6-dang-cau-moi", UAT_EN = "ta4-ck1-de2";
-  const ABCD_SRC = "Thủ đô của Việt Nam là gì?\nA. Huế\nB. Hà Nội\nC. Đà Nẵng\nD. Cần Thơ", ABCD_TIP = "Đổi A., B., C., D. thành dấu -, riêng đáp án đúng thành dấu *.";
+  const ABCD_SRC = "Thủ đô của Việt Nam là gì?\nA. Huế\nB. Hà Nội\nC. Đà Nẵng\nD. Cần Thơ";
   // chữ trên màn làm đề, màn kết quả của hai thứ tiếng (câu 4 ý, nối cột, sắp xếp)
   const SAY = {
     vi: { ans: "Đáp án: ", tf: ["Sai", "Đúng"], chose: " · bạn chọn ", matched: "bạn nối: ", order: "Thứ tự đúng:", yours: "Thứ tự của bạn:", ok: "Bạn làm đúng", bad: "Bạn làm chưa đúng", cols: "Cột trái|Cột phải",
@@ -8810,10 +8813,10 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     vm.runInContext(fs.readFileSync(ROOT + "js/quiz.js", "utf8"), cx, { filename: "js/quiz.js" });
     const { vi, en } = w.Quiz.TXT, KEYS = ["rvSee", "rvOrd", "rvMark", "rvPicked", "rvMatched", "mtCols", "mtDone", "needMatch", "markLater", "againAsk", "appMark", "appMarkNote"];
     const words = (T) => KEYS.flatMap((k) => (typeof T[k] === "function" ? [T[k](1, 2), T[k](2, 2), T[k](1, 1)] : typeof T[k] === "string" ? [T[k]] : Object.values(T[k] || {}))).concat(T.appRestart.askMark);
-    const errsOf = (src) => w.Quiz.parse(src).errors.join(" ");
+    const abcd = w.Quiz.parse(ABCD_SRC);
     uat.txt = KEYS.every((k) => !!vi[k] && !!en[k] && typeof vi[k] === typeof en[k]) && words(en).every((x) => typeof x === "string" && x && !CHU_VIET.test(x))
       && vi.appMark === "Chấm tiếp" && vi.appMarkNote(5, 7) === "Bạn đã nộp bài, còn 2/7 bài chưa chấm." && en.appMarkNote(5, 7) === "You have finished the test. 2 of 7 parts left to mark."
-      && errsOf(ABCD_SRC).endsWith(ABCD_TIP) && /chưa nhận ra dạng câu/.test(errsOf("Thủ đô của Việt Nam là gì?")) && !errsOf("Thủ đô của Việt Nam là gì?").includes("Đổi A.");
+      && abcd.asks.length === 1 && abcd.asks[0].type === "mc" && abcd.asks[0].q.o.join() === "Huế,Hà Nội,Đà Nẵng,Cần Thơ" && /^Câu 1: chưa nhận ra dạng câu/.test(w.Quiz.parse("Thủ đô của Việt Nam là gì?").errors.join());
   }
   await Promise.all(["light", "dark"].map(async (scheme) => { // hai lượt độc lập, mỗi lượt một context: chạy cùng lúc cho nhanh
     const c = await newContext({ storageState: state, viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, colorScheme: scheme });
@@ -8868,7 +8871,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     await enter(ids["Bố Minh"], "#/home", "button[data-child]");
     r.admin = await p.$$eval("button[data-child]", (bs) => Object.fromEntries(bs.map((b) => [b.dataset.child, b.textContent.replace(/\s+/g, " ").trim()])));
     await check("quản trị, Tổng quan");
-    await p.goto(BASE + "/#/admin/banks"); await p.waitForSelector("#myBanks, #seedBanks"); r.how = await p.$$eval("#view p", (xs) => xs.map((x) => x.textContent.replace(/\s+/g, " ").trim()).filter((x) => /câu hỏi/.test(x)).join(" | ")); await check("Ngân hàng đề");
+    await p.goto(BASE + "/#/admin/banks"); await p.waitForSelector("#myBanks, #seedBanks"); r.how = await p.$$eval("#view p", (xs) => xs.map((x) => x.textContent.replace(/\s+/g, " ").trim()).filter((x) => /Dán đề|câu hỏi/.test(x)).join(" | ")); await check("Ngân hàng đề");
     await p.goto(BASE + "/#/admin/bank/new"); await p.waitForSelector("#bSrc"); await p.fill("#bSrc", ABCD_SRC); await p.click("#bCheck"); await p.waitForTimeout(100);
     r.paste = [await txt("#bRes"), await txt("#bPrev")].join(" "); await check("nhập đề viết A., B., C., D.");
     await p.fill("#bSrc", "");
@@ -9044,7 +9047,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
       && r.report.linh.includes("Linh chưa làm bài nào trong 7 ngày qua. " + ONE) && r.report.tu.includes("Tú chưa làm bài nào trong 7 ngày qua. " + ONE) && !/nhẹ nhàng|chưa làm: /.test(r.report.linh + r.report.tu)
       && r.report.bin.includes(NO_WRONG + " Bộ ôn IOE và bộ ôn giữa kì I chỉ gửi về điểm tổng.") && r.report.an.includes(NO_WRONG) && !/IOE/.test(r.report.an)
       && r.admin[K.linh].includes(`Đang diễn ra: ${CK1} · `) && r.admin[K.bin].includes(`Sắp tới: ${CK1} · `)
-      && r.how.includes("Viết câu hỏi theo mẫu: dấu * trước đáp án đúng, dấu - trước đáp án sai. Bấm “Nhập ngân hàng” rồi “Xem ví dụ” để xem đủ các dạng câu.") && !/Word|Zalo/.test(r.how) && r.paste.includes(ABCD_TIP);
+      && r.how === "Dán đề từ Word: trắc nghiệm A, B, C, D, đúng/sai, điền, tự luận. Câu nào chưa có đáp án thì bạn chạm để chọn." && r.paste.startsWith("1 câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ.") && r.paste.includes("Chạm vào đáp án đúng.AHuếBHà NộiCĐà NẵngDCần Thơ");
     const boxes = Object.entries(r.box), linh = ["390", "360"].map((w) => r.box["ck1-l10 " + w]);
     const box = boxes.length === 10 && boxes.every(([k, b]) => b.head && b.before && (/^uat/.test(k) ? !b.link && b.none === "Chưa có bài ôn cho kì này." : b.hit && b.link === "Ôn cho kì này →" && !b.none))
       && linh.every((b) => b.card.endsWith(" " + LINH) && b.mon.split(", ").sort().join() === LINH.split(", ").sort().join() && !/Môn: /.test(b.text));
@@ -10712,6 +10715,122 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
     && mang8.mo && mang8.lam && /Chưa tải được đề này/.test(mang8.chua) && !mang8.audit.length;
   console.log("K8:", k8.done.join(", "), k8.n, "chỗ đã so, mất mạng:", JSON.stringify(mang8), "problems:", k8.problems);
 
+  step("paste a test from Word (K7)");
+  /* Phiên K7 (docs/CAI-TIEN-UX-4X.md, mục “Phiên K7”; X101): 360 × 740, bản lưu trên máy, 21/10/2026 19:30, Bố Minh nhập đề. Từng kiểu đề Word thử ở
+     tests/nhap-word.js; bước này thử màn nhập đề. Mong đợi:
+     - dan7, sáng và tối. Ngân hàng đề ghi lời hứa mới. “Cách viết câu hỏi” mở đầu bằng cách dán từ Word; mẫu riêng của app, <svg> ở “Các dạng khác” (đóng sẵn).
+       “Xem ví dụ” ra bốn câu kiểu Word, không câu nào thiếu đáp án; “Xem ví dụ đủ các dạng” ra đề mẫu cũ. Dán đề DE7 (đầu đề có tên trường, câu 1 có dấu * ở B, câu 2, 3,
+       4 chưa có đáp án, câu 5 tự luận): dòng tóm tắt, năm dòng bỏ qua, ba thẻ viền đỏ “Chưa có đáp án”, xem trước giữ thứ tự A, B, C, D của đề, nút cao từ 44px. Đang lọc
+       “Cần sửa”, chạm B ở câu 2: thẻ đứng yên trên màn hình, còn thấy, có ✓ ở B, nhận focus. Chọn Đ, S của hai ý đầu câu 3, gõ 205 rồi Enter ở câu 4 (không lưu đề), chọn
+       nốt Đ, S: hai ý đã chọn còn nguyên; hết câu cần sửa thì hiện lại mọi thẻ. Ô chữ thêm đúng ba dòng “Đáp án: …”, mỗi dòng ngay dưới câu của nó (SAU7). Lưu được cả năm câu. Bin làm đề, sai câu 2: 7,5/10
+       (3/4 câu), phần tự luận 2/2 điểm. Mở sửa lại: đọc ra đúng năm câu đã lưu.
+     - hoi7, sáng. Chưa chọn đáp án mà bấm Lưu: hỏi lại, “Sửa tiếp” thì lọc các thẻ cần sửa. Đề không câu nào có đáp án: không hỏi, chỉ lọc thẻ cần sửa, chưa lưu gì. Sửa chữ
+       trong ô rồi mới chạm: app đọc lại, không chèn nhầm chỗ. “Đây là câu tự luận” chèn “Đáp án: Tự luận”. Hai chỗ ghi hai đáp án khác nhau: vẫn lưu, thẻ viền đỏ nói rõ. Chữ
+       <img onerror> trong đề, trong dòng bỏ qua, trong đáp án vừa gõ chỉ là chữ. Đề 200 câu: bấm Kiểm tra đến lúc xem trước xong dưới 1 giây. */
+  const OUTK7 = OUT + "k7/"; fs.mkdirSync(OUTK7, { recursive: true });
+  const k7 = { problems: [], shots: [], done: [], ms: 0 }, run7 = kit(k7, OUTK7, "K7"), K7_SHOTS = ["dan-tu-word", "chua-co-dap-an", "sau-khi-cham", "dung-sai-4-y", "huong-dan", "xem-vi-du"];
+  const DE7 = ["TRƯỜNG TIỂU HỌC HOA SEN", "ĐỀ ÔN TẬP GIỮA HỌC KÌ I", "I. TRẮC NGHIỆM (4 điểm)", "Khoanh vào chữ đặt trước câu trả lời đúng.", "Câu 1 (NB). Số nào lớn nhất trong các số sau?", "A. 12", "*B. 15", "C. 9", "D. 7",
+    "Câu 2. 25 × 4 bằng bao nhiêu?", "A. 90\tB. 100\tC. 110\tD. 120", "Câu 3. Cho hình vuông cạnh 4 cm.", "a) Chu vi là 16 cm.", "b) Diện tích là 8 cm².", "c) Hình có 4 góc vuông.", "d) Hai đường chéo dài 4 cm.",
+    "Câu 4. Viết số: hai trăm linh năm: ……", "II. TỰ LUẬN", "Bài 5 (2 điểm). Một cửa hàng có 240 kg gạo, đã bán 80 kg. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam gạo?", "Lời giải:", "Số gạo còn lại là:", "240 − 80 = 160 (kg)", "Đáp số: 160 kg gạo"];
+  const chen7 = (o) => DE7.flatMap((l, i) => (o[i] ? [l, "Đáp án: " + o[i]] : [l])), SAU7 = chen7({ 10: "B", 15: "Đ S Đ S", 16: "205" }); // ô chữ sau khi chọn đủ ba đáp án
+  const TOM7 = "Nhận được 2 câu: 1 trắc nghiệm, 1 tự luận. 3 câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ.";
+  // các thẻ xem trước: mã, ! khi viền đỏ, - khi đang ẩn; nhãn của thẻ
+  const the7 = (p) => p.$$eval(".pv-card", (l) => l.map((x) => x.id + (x.hasAttribute("data-bad") ? "!" : "") + (x.hidden ? "-" : "") + " " + [...x.querySelectorAll(".pv-head .tag")].map((y) => y.textContent).join("+")).join(" | "));
+  const dan7Chu = async (p, src) => { await p.fill("#bSrc", src); await p.click("#bCheck"); await p.waitForSelector(".pv-card"); };
+  const thap7 = (p) => p.$$eval("#bForm .opt, #bForm .btn, #bForm .linkbtn, #bForm summary, #bPrev input", (l) => l.filter((x) => x.getBoundingClientRect().height > 0 && x.getBoundingClientRect().height < 44).map((x) => x.textContent || x.className));
+  // ảnh như trên điện thoại: phần tử sel nằm ngay dưới thanh trên
+  const khung7 = async (t, n, sel) => {
+    await t.p.evaluate((s) => { const x = document.querySelector("#toast"); if (x) x.hidden = true; scrollBy(0, document.querySelector(s).getBoundingClientRect().top - document.querySelector(".top").getBoundingClientRect().bottom - 12); }, sel);
+    await t.p.waitForTimeout(80); await t.p.screenshot({ path: `${OUTK7}${n}-${t.light ? "light" : "dark"}.png` }); k7.shots.push(`${n}-${t.light ? "light" : "dark"}`);
+  };
+
+  const dan7 = async (t) => {
+    const { p } = t; await p.goto(BASE + "/");
+    await t.enter(ids["Bố Minh"], "#/admin/banks", "#myBanks");
+    t.ok("lời hứa ở Ngân hàng đề", (await t.all("#view p")).includes("Dán đề từ Word: trắc nghiệm A, B, C, D, đúng/sai, điền, tự luận. Câu nào chưa có đáp án thì bạn chạm để chọn."), await t.all("#view p.muted"));
+    await t.open("#/admin/bank/new", "#bSrc");
+    // hướng dẫn
+    await p.click("#bHow > summary");
+    t.is("hướng dẫn mở đầu bằng cách dán từ Word", [await t.txt("#bHow > p"), await t.txt("#bHow > pre"), (await t.all("#bHow > p"))[1], await p.$eval("#bHowMore", (d) => d.open)],
+      ["Chép đề trong Word rồi dán vào ô bên dưới. App nhận số câu, các lựa chọn và dòng đáp án:", "Câu 1. 25 × 4 bằng bao nhiêu? A. 90 B. 100 C. 110 D. 120 Đáp án: B", "Chữ đậm, gạch chân, màu trong Word không dán theo được: ghi “Đáp án: B”, hoặc chạm để chọn.", false]);
+    t.ok("chữ kĩ thuật chỉ ở “Các dạng khác”", !/svg|ink|\* |->/.test(await p.$eval("#bHow", (d) => [...d.children].filter((x) => x.id !== "bHowMore").map((x) => x.textContent).join(" "))) && /<svg viewBox/.test(await t.txt("#bHowMore")), await t.txt("#bHow"));
+    await t.check("hướng dẫn"); await t.snap("huong-dan", "#bHow");
+    await p.click("#bHowMore > summary"); await t.check("Các dạng khác"); await p.click("#bSampleAll");
+    t.is("ví dụ đủ các dạng", [(await the7(p)).split(" | ").length, /!/.test(await the7(p))], [12, false]);
+    await p.click("#bHow > summary"); await p.click("#bSample");
+    t.is("Xem ví dụ", [await t.txt("#bRes"), await the7(p)], ["Nhận được 4 câu: 1 trắc nghiệm, 1 điền khuyết, 1 đúng/sai 4 ý, 1 tự luận.", "pv1 Trắc nghiệm | pv2 Đúng/sai 4 ý | pv3 Điền khuyết | pv4 Tự luận"]);
+    await t.check("Xem ví dụ"); await khung7(t, "xem-vi-du", "#bSrc");
+    // dán đề, ba câu chưa có đáp án
+    await p.fill("#bTitle", "Toán 4 · Đề Word"); await p.fill("#bSubj", "Toán"); await p.selectOption("#bGrade", "4"); await dan7Chu(p, DE7.join("\n"));
+    t.is("dòng tóm tắt", [await t.txt("#bRes > div"), await t.txt("#bSkip > summary"), await t.all("#bSkip li"), await p.$eval("#bSkip", (d) => d.open)], [TOM7, "Bỏ qua 5 dòng không phải câu hỏi", [DE7[0], DE7[1], DE7[2], DE7[3], DE7[17]], false]);
+    t.is("các thẻ", [await the7(p), await t.txt("#bPrev .tabs")], ["pv1 Trắc nghiệm+Biết | pv2! Chưa có đáp án | pv3! Chưa có đáp án | pv4! Chưa có đáp án | pv5 Tự luận", "Tất cả · 5Cần sửa · 3"]);
+    t.is("xem trước giữ thứ tự của đề", await t.all("#pv1 .pv-opts li"), ["A12", "B15✓ Đúng", "C9", "D7"]);
+    t.is("lời mời chọn đáp án", [await t.txt("#pv2 .ask-h"), await t.all("#pv2 .opt"), await t.txt("#pv3 .ask-h"), await t.all("#pv3 .tf4-s"), await t.all("#pv3 .tf4-b"), await t.txt("#pv4 .field"), await t.txt("#pv4 [data-askadd]"), await t.txt("#pv4 [data-askessay]"), await t.txt("#pv5 .pv-x")],
+      ["Chạm vào đáp án đúng.", ["A90", "B100", "C110", "D120"], "Chọn Đúng hay Sai cho từng ý.", ["a) Chu vi là 16 cm.", "b) Diện tích là 8 cm².", "c) Hình có 4 góc vuông.", "d) Hai đường chéo dài 4 cm."], ["ĐúngSai", "ĐúngSai", "ĐúngSai", "ĐúngSai"], "Đáp án", "Thêm đáp án", "Đây là câu tự luận", "Gợi ý: Số gạo còn lại là: 240 − 80 = 160 (kg) Đáp số: 160 kg gạo"]);
+    t.is("nút thấp hơn 44px", await thap7(p), []); await t.check("đề có câu chưa có đáp án"); await khung7(t, "dan-tu-word", "#bRes");
+    await p.click("#bSkip > summary"); await t.check("mở các dòng bỏ qua");
+    // chạm B khi đang lọc: thẻ đứng yên, còn thấy
+    await p.click('[data-pf="bad"]'); t.is("lọc Cần sửa", await the7(p), "pv1- Trắc nghiệm+Biết | pv2! Chưa có đáp án | pv3! Chưa có đáp án | pv4! Chưa có đáp án | pv5- Tự luận");
+    await khung7(t, "chua-co-dap-an", "#pv2");
+    const cao = () => p.$eval("#pv2", (x) => Math.round(x.getBoundingClientRect().top)), truoc = await cao(); await p.click('#pv2 .opt[data-v="B"]');
+    t.is("sau khi chạm B", [await the7(p), await t.all("#pv2 .pv-opts li"), await p.evaluate(() => document.activeElement.id), Math.abs((await cao()) - truoc) <= 2, await p.$eval("#bSkip", (d) => d.open), await p.$eval('[data-pf="bad"]', (b) => b.getAttribute("aria-pressed") + b.textContent)],
+      ["pv1- Trắc nghiệm+Biết | pv2 Trắc nghiệm | pv3! Chưa có đáp án | pv4! Chưa có đáp án | pv5- Tự luận", ["A90", "B100✓ Đúng", "C110", "D120"], "pv2", true, true, "trueCần sửa · 2"]);
+    await t.check("sau khi chạm B"); await khung7(t, "sau-khi-cham", "#pv2");
+    // hai ý của câu 3, câu 4, rồi hai ý còn lại
+    const y7 = (i, v) => p.click(`#pv3 .opt[data-i="${i}"][data-v="${v}"]`), chon7 = () => p.$$eval('#pv3 .opt[aria-pressed="true"]', (l) => l.map((x) => x.dataset.i + x.dataset.v).join());
+    await y7(0, "S"); await y7(0, "Đ"); await y7(1, "S"); t.is("hai ý đã chọn", [await chon7(), await the7(p).then((x) => /pv3! /.test(x))], ["0Đ,1S", true]); await khung7(t, "dung-sai-4-y", "#pv3");
+    await p.click('#pv4 [data-askadd]'); t.ok("Thêm đáp án khi ô trống: chỉ đưa con trỏ vào ô", await p.evaluate(() => document.activeElement.matches("#pv4 input")), await p.evaluate(() => document.activeElement.outerHTML.slice(0, 80)));
+    await p.fill("#pv4 input", " 205 "); await p.press("#pv4 input", "Enter");
+    t.is("gõ 205 rồi Enter", [await t.txt("#pv4 .pv-ans"), await chon7(), await p.evaluate(() => location.hash)], ["Đáp án được chấm đúng: 205", "0Đ,1S", "#/admin/bank/new"]);
+    await y7(2, "Đ"); await y7(3, "S");
+    t.is("đủ đáp án", [await t.txt("#bRes > div"), await p.$eval("#bRes > div", (d) => d.className), await the7(p), await t.has("#bPrev .tabs"), await t.all("#pv3 .pv-tf")],
+      ["Nhận được 5 câu: 2 trắc nghiệm, 1 điền khuyết, 1 đúng/sai 4 ý, 1 tự luận.", "fb ok", "pv1 Trắc nghiệm+Biết | pv2 Trắc nghiệm | pv3 Đúng/sai 4 ý | pv4 Điền khuyết | pv5 Tự luận", false, ["Đúng", "Sai", "Đúng", "Sai"]]);
+    t.is("ô chữ thêm ba dòng Đáp án", (await p.$eval("#bSrc", (x) => x.value)).split("\n"), SAU7); await t.check("đủ đáp án");
+    // lưu, Bin làm đề, mở sửa lại
+    await p.click("#bForm [type=submit]"); await p.waitForSelector("#myBanks .item");
+    const b = await p.evaluate(() => { const x = Store.banks().find((y) => y.title === "Toán 4 · Đề Word"); return { id: x.id, src: x.src, questions: x.questions }; });
+    t.is("đề đã lưu", [b.src.split("\n"), b.questions.map((q) => [q.type, q.type === "mc" ? q.o[0] : q.a || q.ans || q.rubric.map((c) => c.p), q.lv || 0])], [SAU7, [["mc", "15", 1], ["mc", "100", 0], ["tf4", [true, false, true, false], 0], ["fill", ["205"], 0], ["essay", [2], 0]]]);
+    await t.enter(ids.Bin, "#/quiz/" + b.id, "#qPractice"); await p.click("#qPractice"); await p.waitForSelector(".qcard");
+    for (let n = 1; n <= 9 && !(await t.has(".score")) && !(await t.has("#qzRecap")); n++) {
+      const q = await currentOn(p, b.questions); if (!q) { t.ok(`câu ${n} của Bin`, false, await t.txt(".qcard")); break; }
+      t.ok(`trả lời câu ${n}`, await answerOn(p, q, q.o ? q.o[0] !== "100" : true), q.q); if (q.type === "essay") await p.$$eval(".rb-b", (g) => g.forEach((x) => x.lastElementChild.click())); await p.click("#qzGo");
+    }
+    await endRecap(p); await p.waitForSelector(".score");
+    t.is("điểm của Bin", [await t.txt(".score"), await p.evaluate((id) => Store.resultsFor(Store.sessionUser().id).filter((r) => r.refId === id).map((r) => [r.mode, r.r, r.t]).sort(), b.id)], ["7,5/10", [["practice", 3, 4], ["self", 8, 8]]]); await t.check("màn kết quả của đề Word");
+    await t.enter(ids["Bố Minh"], "#/admin/bank/" + b.id, "#bSrc"); await p.click("#bCheck"); await p.waitForSelector("#pv5");
+    t.is("mở sửa lại", await p.evaluate(() => { const r = Quiz.parse(document.querySelector("#bSrc").value); return [r.asks.length, r.issues.length, r.questions]; }), [0, 0, b.questions]);
+  };
+
+  const hoi7 = async (t) => {
+    const { p } = t, so = () => p.evaluate(() => Store.banks().filter((b) => !b.seed).length), chu = () => p.$eval("#bSrc", (x) => x.value); await p.goto(BASE + "/");
+    await t.enter(ids["Bố Minh"], "#/admin/bank/new", "#bSrc"); const dau = await so();
+    await p.fill("#bTitle", "Toán 4 · Đề Word"); await dan7Chu(p, DE7.join("\n"));
+    await p.click("#bForm [type=submit]"); await p.waitForSelector("#bAskBox"); t.is("hỏi lại khi còn câu chưa có đáp án", await t.txt("#bAskBox > div"), "3 câu chưa có đáp án sẽ không được lưu. Vẫn lưu?"); await t.check("hỏi lại");
+    await p.click("#bAskNo"); t.is("Sửa tiếp", [await t.has("#bAskBox"), /^pv1- .*pv2! .*pv5- /.test(await the7(p)), await so()], [false, true, dau]);
+    // sửa chữ trong ô rồi mới chạm: đọc lại, không chèn
+    await p.fill("#bSrc", "Câu 0. 1 + 1 = ?\nA. 2\nB. 3\n" + DE7.join("\n")); await p.click('#pv2 .opt[data-v="B"]');
+    t.is("chữ trong ô vừa đổi", [await t.txt("#toast"), (await chu()).includes("Đáp án:"), (await the7(p)).split(" | ").length], ["Chữ trong ô vừa đổi, app đã đọc lại. Bạn chọn lại nhé.", false, 6]);
+    // chưa câu nào có đáp án: không hỏi, lọc thẻ cần sửa
+    await dan7Chu(p, "Câu 1. Vì sao nước biển mặn?\nCâu 2. 2 + 3 = ?\nA. 4\nB. 5"); await p.click("#bForm [type=submit]");
+    t.is("chưa câu nào có đáp án", [await t.has("#bAskBox"), await p.evaluate(() => location.hash), await t.txt("#bRes > div"), await p.$eval('[data-pf="bad"]', (b) => b.getAttribute("aria-pressed")), await so()], [false, "#/admin/bank/new", "2 câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ.", "true", dau]);
+    await p.click("#pv1 [data-askessay]"); t.is("Đây là câu tự luận", [await chu(), await the7(p)], ["Câu 1. Vì sao nước biển mặn?\nĐáp án: Tự luận\nCâu 2. 2 + 3 = ?\nA. 4\nB. 5", "pv1 Tự luận | pv2! Chưa có đáp án"]);
+    // hai đáp án khác nhau; chữ có mã HTML
+    const HTML7 = '<img src=x onerror="window.hong7=1">';
+    await dan7Chu(p, `Lớp: ${HTML7}\nCâu 1. ${HTML7} 2 + 3 = ?\nA. ${HTML7}\n*B. 5\nC. 6\nĐáp án: C\nCâu 2. 7 − 4 = ?\nA. ${HTML7}\nB. 3\nCâu 3. Điền số: 9 + 1 = ……`);
+    t.is("hai đáp án khác nhau", [await the7(p), await t.txt("#pv1 .pv-err"), await t.txt("#bRes > div")], ["pv1! Trắc nghiệm | pv2! Chưa có đáp án | pv3! Chưa có đáp án", "Đáp án ghi ở hai chỗ khác nhau (B, C): app lấy C", "Nhận được 1 câu: 1 trắc nghiệm. 2 câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ. Cần sửa: 1 câu thiếu phần bị lỗi. Xem các thẻ viền đỏ bên dưới."]);
+    await p.click("#bSkip > summary"); await p.fill("#pv3 input", HTML7); await p.click("#pv3 [data-askadd]"); await p.waitForTimeout(150);
+    t.is("mã HTML chỉ là chữ", await p.evaluate(() => [window.hong7 || 0, document.querySelectorAll("#bRes img, #bPrev img").length, document.querySelector("#bSkip li").textContent, document.querySelector("#pv3 .pv-ans b").textContent]), [0, 0, "Lớp: " + HTML7, HTML7]);
+    // đề 200 câu
+    await p.fill("#bSrc", Array.from({ length: 200 }, (_, i) => `Câu ${i + 1}. ${i + 2} × 3 = ?\nA. ${i}\nB. ${i * 3 + 6}\nC. ${i + 9}\nD. ${i + 40}${i % 2 ? "\nĐáp án: B" : ""}`).join("\n"));
+    k7.ms = await p.evaluate(() => { const a = performance.now(); document.querySelector("#bCheck").click(); document.body.getBoundingClientRect(); return Math.round(performance.now() - a); });
+    t.is("đề 200 câu", [(await the7(p)).split(" | ").length, k7.ms < 1000], [200, true]);
+  };
+  const RUNS7 = [["light", "dán đề", dan7], ["dark", "dán đề", dan7], ["light", "hỏi lại", hoi7]];
+  await Promise.all(RUNS7.map(([sc, ten, flow]) => run7(sc, ten, "2026-10-21T19:30:00", flow)));
+  await pairs(k7, OUTK7, K7_SHOTS);
+  const k7OK = !k7.problems.length && k7.done.length === RUNS7.length && K7_SHOTS.every((n) => k7.shots.includes(n + "-light") && k7.shots.includes(n + "-dark"));
+  console.log("K7:", k7.done.join(", "), "đề 200 câu:", k7.ms, "ms, problems:", k7.problems);
+
   step("offline (L13)");
   /* sw.js đệm đủ file của app: so danh sách FILES với các file trong repo (thiếu thì mất mạng là hỏng, thừa thì không cài được).
      Đề có sẵn: chỉ danh mục data/banks/index.js nằm trong FILES; file câu hỏi vào đệm khi mở đề. */
@@ -10845,7 +10964,7 @@ const TODAY = "2026-10-21T07:00:00", T0 = Date.now();
   console.log("reveal (U1):", rv);
   // Mỗi bước một cờ; bước nào sai thì in tên cờ để tìm cho nhanh.
   const flags = { reveal: !rv.length, errors: !real.length, localMode: !cloudMode, noOutside: !outReqs.length, backupOK, offlineOK, cloudOK, results5: db.results.length === 5, banks1: db.banks.length === 1, dataOK: !dataErrs.length,
-    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK, l68OK, k6OK, ux32OK, ux31OK, k8OK };
+    migOK, calOK, reportOK, modGuardOK, examGuardOK, pinLockOK, routeOK, pinAutoOK, ok360, gradesOK, noAnswerOK, homeScreenOK, labelsOK, swOK, adminLocal, k2OK, k3OK, k4OK, r1OK, ta1OK, ta2OK, modViOK, fix9eOK, ux1OK, ux2OK, l27OK, modNumOK, overlapOK, l36OK, l37OK, l40OK, l42OK, pickOK, ux4OK, artOK, ux5OK, numOK, l29OK, k5OK, l47OK, figOK, fill9yOK, ux6LocalOK, l38OK, mod9oOK, s9sOK, nIoeOK, ux7OK, ux8OK, ux9OK, ux11OK, ux10OK, ux12OK, ux14OK, ux15OK, ux22OK, l54OK, l58OK, ux23aOK, ux23bOK, ux23cOK, ux17OK, ux16OK, ux20OK, ux24OK, ux18OK, ux19OK, ux21OK, ux26OK, themeOK, sealOK, logoOK, fix9afOK, ux29OK, ux30OK, ui3bOK, l66OK, l68OK, k6OK, ux32OK, ux31OK, k8OK, k7OK };
   const failed = Object.keys(flags).filter((k) => !flags[k]);
   if (failed.length) { console.error("E2E FAILED:", failed.join(", ")); process.exitCode = 1; } else console.log(global.__BUOC ? `E2E MOT PHAN OK (chỉ ${global.__BUOC.length} bước: ${global.__BUOC.join("; ")})` : "E2E OK");
   await browser.close();

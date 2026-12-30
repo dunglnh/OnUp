@@ -462,6 +462,24 @@ async function run(browser, scheme) {
   c.ux7.linked = await text(p, "#bLinked");
   await p.click("#bDel"); await p.click("#bdYes"); await p.waitForSelector("#myBanks");
   c.ux7.removed = await until(p, () => !be.T.question_banks.some((x) => x.family_id === acc.id && x.id === newId) && !(evRow("ck2-l4").banks || []).includes(newId));
+  /* K7 (docs/CAI-TIEN-UX-4X.md, mục “Phiên K7”; X101): lời hứa “Dán đề từ Word: …” ở Cài đặt và trang Đề tự soạn. Nhập đề kiểu Word ba câu, câu 1 chưa có đáp án: chạm B
+     thì ô chữ thêm dòng “Đáp án: B”; Lưu lên máy chủ đủ ba câu, văn bản gốc (src) có dòng đó, không lưu thứ tự lựa chọn của đề gốc; mở sửa lại đọc ra cùng ba câu. Rồi xóa đề. */
+  const K7_SRC = "PHẦN I. TRẮC NGHIỆM (2 điểm)\nCâu 1. 25 × 4 bằng bao nhiêu?\nA. 90\tB. 100\tC. 110\tD. 120\nCâu 2. Số nào bé nhất?\nA. 12\nB. 15\nC. 9\nD. 17\nĐáp án: C\nPHẦN II. TỰ LUẬN\nBài 3 (1 điểm). Tìm x, biết x + 15 = 40.\nLời giải: x = 40 − 15 = 25";
+  const K7_SAU = K7_SRC.replace("D. 120\n", "D. 120\nĐáp án: B\n");
+  await p.goto(BASE + "/#/admin/users"); await p.waitForSelector("#banksBox"); c.k7 = { hua: [await text(p, "#banksBox p")] };
+  await p.goto(BASE + "/#/admin/banks"); await p.waitForSelector("#myBanks"); c.k7.hua.push(await text(p, "#view h2 + p, #view .row.between + p"));
+  await p.goto(BASE + "/#/admin/bank/new"); await p.waitForSelector("#bForm");
+  await p.fill("#bTitle", "Toán 4 · Đề Word"); await p.selectOption("#bGrade", "4"); await p.fill("#bSubj", "Toán"); await p.fill("#bSrc", K7_SRC); await p.click("#bCheck");
+  c.k7.hoi = [await text(p, "#bRes > div"), await text(p, "#bSkip > summary"), await text(p, "#pv1 .ask-h")];
+  await shot(p, "c5i-dan-tu-word"); await p.click('#pv1 .opt[data-v="B"]');
+  c.k7.chon = [await text(p, "#bRes > div"), await text(p, "#pv1 .pv-opts .right"), (await p.inputValue("#bSrc")) === K7_SAU];
+  await p.click("#bForm [type=submit]"); await p.waitForSelector("#myBanks .item");
+  const k7Id = await p.evaluate(() => (Store.banks().find((b) => b.title === "Toán 4 · Đề Word") || {}).id), k7Row = () => be.T.question_banks.find((x) => x.family_id === acc.id && x.id === k7Id);
+  await until(p, () => !!k7Row()); const k7R = k7Row() || { questions: [] };
+  c.k7.luu = [k7R.src === K7_SAU, k7R.questions.map((q) => [q.type, q.type === "mc" ? q.o.join("/") : q.rubric.map((x) => x.p).join()].join(" ")).join(" | "), k7R.questions.some((q) => "order" in q || "at" in q)];
+  await p.goto(BASE + "/#/admin/bank/" + k7Id); await p.waitForSelector("#bDel"); await p.click("#bCheck");
+  c.k7.sua = [await text(p, "#bRes > div"), await p.evaluate((id) => JSON.stringify(Quiz.parse(document.querySelector("#bSrc").value).questions) === JSON.stringify(Store.bank(id).questions), k7Id)];
+  await p.click("#bDel"); await p.click("#bdYes"); await p.waitForSelector("#myBanks"); c.k7.xoa = await until(p, () => !k7Row());
   await p.goto(BASE + "/#/admin/overview"); await p.waitForSelector("#letStudy");
 
   /* ---- “Cho con học” (UX3) mở “Ai đang học?”, con nhập PIN, làm đề ---- */
@@ -1526,6 +1544,12 @@ async function run(browser, scheme) {
       c.ux7.prev === "pv1,pv2!,pv3! | Chưa lưu được | Mức độ “Rất khó” chưa đúng (Biết, Hiểu hoặc Vận dụng)" && c.ux7.ask === "1 câu sẽ không được lưu, 1 câu thiếu phần bị lỗi. Vẫn lưu?"
       && c.ux7.saved.toast === "Đã lưu đề, gắn vào “Kiểm tra cuối năm học”." && /^Ôn tổng hợp · tuần 7 ?Lớp 4 · Toán · 2 câu · gắn vào Kiểm tra cuối năm học/.test(c.ux7.saved.row) && c.ux7.saved.server
       && c.ux7.linked === "Đang gắn vào: Kiểm tra cuối năm học. Bỏ gắn ở Lịch thi → Sửa kì thi." && c.ux7.removed,
+    "K7 (X101): lời hứa “Dán đề từ Word” ở Cài đặt, trang Đề tự soạn; đề kiểu Word có câu chưa có đáp án: chạm B thì ô chữ thêm “Đáp án: B”, Lưu lên máy chủ đủ câu và văn bản gốc, mở sửa lại đọc ra cùng các câu":
+      c.k7.hua[0] === "Bạn chưa nhập đề nào. Dán đề từ Word: trắc nghiệm A, B, C, D, đúng/sai, điền, tự luận. Câu nào chưa có đáp án thì bạn chạm để chọn. Đề có sẵn của app xem ở cùng chỗ."
+      && c.k7.hua[1] === "Dán đề từ Word: trắc nghiệm A, B, C, D, đúng/sai, điền, tự luận. Câu nào chưa có đáp án thì bạn chạm để chọn."
+      && c.k7.hoi.join(" | ") === "Nhận được 2 câu: 1 trắc nghiệm, 1 tự luận. 1 câu chưa có đáp án: chạm để chọn ở các thẻ viền đỏ. | Bỏ qua 2 dòng không phải câu hỏi | Chạm vào đáp án đúng."
+      && c.k7.chon.join(" | ") === "Nhận được 3 câu: 2 trắc nghiệm, 1 tự luận. | B100✓ Đúng | true"
+      && c.k7.luu.join(" ; ") === "true ; mc 100/90/110/120 | mc 9/12/15/17 | essay 1 ; false" && c.k7.sua.join(" | ") === "Nhận được 3 câu: 2 trắc nghiệm, 1 tự luận. | true" && c.k7.xoa,
     "UX10 (X41): Cài đặt có thẻ “Nhắc con ôn bài” ngay sau Hồ sơ con (mặc định T2–T6, 19:30); bấm nút thì tải file nhắc ôn lặp theo tuần (CRLF, 19:30, 20 phút), toast “Mở file vừa tải…”":
       !!c.ux10 && c.ux10.after === "kidsBox" && c.ux10.h3 === "Nhắc con ôn bài" && c.ux10.pressed === "1111100" && c.ux10.time === "19:30" && !!c.ux10.file && c.ux10.file.name === "onup-nhac-on-bai.ics" && c.ux10.file.crlf
       && c.ux10.file.rule === "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR" && c.ux10.file.at === "193000" && c.ux10.file.dur === "PT20M" && c.ux10.file.sum === "OnUp: ôn bài 20 phút" && c.ux10.file.toast === "Mở file vừa tải để thêm vào Lịch.",

@@ -2178,7 +2178,7 @@
   /* buildW(g, en): dựng câu từ phần đã đọc (g.r) và mục đáp án (g.key) → { q, order } | { ask, q } | { drop }, kèm at, warn, text. en: chữ app thêm vào bằng tiếng Anh */
   function buildW(g, en) {
     const r = g.r, k = g.key, lab = r.lab, n = lab ? lab.items.length : 0, pts = r.tags.pts != null ? r.tags.pts : g.pts, lv = r.tags.lv || (k && k.tags.lv), warn = [];
-    const hard = g.sec.essay || (/^bài/.test(g.h.w) && !g.sec.mc), loose = hard || pts != null; // hard: ở phần tự luận, "Bài N"; loose: cả câu có ghi điểm
+    const bai = /^bài/.test(g.h.w), hard = g.sec.essay || (bai && !g.sec.mc), loose = hard || pts != null; // hard: ở phần tự luận, "Bài N" (ở phần trắc nghiệm thì không); loose: cả câu có ghi điểm
     const tell = String(g.tell || ""), flat = (s) => s.replace(/ *\t\s*| {3,}/g, "\u2003").replace(/ +/g, " ").trim(); // "36 + 45 <tab> 80 − 27": giữ khoảng rộng (HTML gộp tab, dấu cách thành một)
     let xs = r.sol.length ? r.sol : k ? k.sol : [];
     const out = (o) => Object.assign({ at: r.at, warn, text: g.o.map((x) => x.trim()).filter(Boolean).join("\n") }, o);
@@ -2245,8 +2245,10 @@
     };
     if (!v && tf1) return out({ q: full({ type: "tf", q: tf1[2], a: isT(tf1[1]) }) }); // mẫu của app: "Đúng: …"
     if (!v && kb) return out({ q: full({ type: "fill", q: S.replace(kb[0], "___"), ans: alts(kb[1]) }) }); // mẫu của app: "= [5030] kg"
-    // chưa có đáp án: "Bài N", câu ghi điểm, câu có lời giải là tự luận (ở phần trắc nghiệm thì không), còn lại thì hỏi
-    if (!v) return hard || (!g.sec.mc && ((pts != null && B.length !== 1) || (xs.length && !B.length))) ? essay() : out({ ask: "text", q: full({ type: "text", q: S }) });
+    if (!v) { // "Bài N", câu ghi điểm, câu có lời giải là tự luận; ở phần trắc nghiệm thì chỉ câu có nhiều chỗ trống (app không chấm được); còn lại thì hỏi
+      const self = g.sec.mc ? B.length > 1 && (bai || pts != null) : hard || (pts != null && B.length !== 1) || (xs.length > 0 && !B.length);
+      return self ? essay() : out({ ask: "text", q: full({ type: "text", q: S }) });
+    }
     const short = num || (v.length <= (B.length ? 120 : loose ? 30 : 40) && !/(?:^|\s)[a-d]\)\s/.test(v));
     if (isEssay || !short || B.length > 1) return essay(); // câu có nhiều chỗ trống: app chỉ chấm được một chỗ, nên con tự chấm theo đáp án
     if (one && one.length === 1 && !lab && ((v.length > 1 && !B.length) || g.sec.tf || /đúng|sai|true|false/i.test(S + " " + tell))) return out({ q: full({ type: "tf", q: flat(B.length ? S.slice(0, B[0][0]) + S.slice(B[0][1]) : S), a: one[0] }) });
@@ -2811,9 +2813,7 @@
         add({ topic, type: "order", q: ls.filter((l) => !ordRe.test(l)).join(" ") || "Sắp xếp theo thứ tự đúng.", o: ol.map((l) => ordRe.exec(l)[2].trim()) });
         return;
       }
-      // dán từ Word, sách: lựa chọn ghi "A.", "B." (hay "a)", "b)") ở đầu dòng thì chỉ luôn cách sửa (Phiên 9af, L65)
-      const abc = [/^a\s*[.)]/i, /^b\s*[.)]/i].every((re) => ls.some((l) => re.test(l)));
-      drop(`chưa nhận ra dạng câu ("${stem.slice(0, 40)}…")${abc ? ". Đổi A., B., C., D. thành dấu -, riêng đáp án đúng thành dấu *." : ""}`);
+      drop(`chưa nhận ra dạng câu ("${stem.slice(0, 40)}…")`);
     });
     Object.keys(passages).forEach((id) => {
       if (questions.some((q) => q.p === id) || asks.some((a) => a.q.p === id)) return;

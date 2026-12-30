@@ -712,7 +712,8 @@ textarea.report-note{font:inherit;min-height:72px;background:var(--surface)}
 .pv-skip{margin-top:4px}
 .pv-skip ul{margin:0 0 8px;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:var(--muted);overflow-wrap:anywhere}
 .how>*+*{margin-top:8px}
-.how pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:10px 12px}
+.how code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.how pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:10px;padding:10px 12px}
 .pv-psg>summary{min-height:44px;padding:12px 0;cursor:pointer;color:var(--brand);font-weight:700}
 .remind{background:var(--sun-soft);border-color:var(--sun)} /* thẻ nhắc sao lưu (trang chủ quản trị, phụ huynh) */
 .remind .code{background:var(--surface)} /* ô mã trong thẻ nhắc (tên đăng nhập, mật khẩu tạm ở trang admin) nổi khung thay vì cùng nền sun-soft */

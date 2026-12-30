@@ -3561,23 +3561,25 @@ C. 110
 D. 120
 Đáp án: B</pre>
         <p>Chữ đậm, gạch chân, màu trong Word không dán theo được: ghi “Đáp án: B”, hoặc chạm để chọn.</p>
-        <ul class="tips"><li>Bảng đáp án ở cuối đề (“1B 2C 3A”) cũng đọc được.</li><li>Đúng/sai bốn ý a, b, c, d: “Đáp án: Đ S Đ S”.</li><li>Điền: “5 tấn 30 kg = …… kg”, rồi “Đáp án: 5030”.</li><li>Tự luận: “Bài 4 (2 điểm). …”, có “Lời giải: …” thì con xem được sau khi làm.</li></ul>
-        <details class="small how" id="bHowMore"><summary><b>Các dạng khác</b></summary><p>Mẫu viết riêng của app, có thêm nối cột, sắp xếp, đoạn đọc, hình vẽ. <button type="button" class="linkbtn" id="bSampleAll">Xem ví dụ đủ các dạng</button></p>
-          <pre>Mỗi câu cách nhau một dòng trống.
-# Tên chủ đề          → các câu bên dưới thuộc chủ đề này
-* đáp án đúng / - đáp án sai   → trắc nghiệm
-Câu có [đáp án]        → điền vào chỗ trống, nhiều đáp án: [a|b]
-Đúng: … hoặc Sai: …    → câu đúng/sai
-Câu hỏi + 4 dòng a) Đúng: … / b) Sai: …   → đúng/sai 4 ý (chấm từng ý)
-Câu hỏi + Đáp số: 2,5 ± 0,1 kg   → trả lời bằng số (sai số, đơn vị không bắt buộc)
-Câu hỏi + Đáp số: 3/4   → trả lời bằng số, đáp án là phân số
-Câu hỏi + các dòng trái -> phải  → nối cột (-> ô thừa: ô bên phải không nối)
-Câu hỏi + 1) … 2) … 3) …   → sắp xếp (viết theo thứ tự đúng)
-Tự luận: đề bài + các dòng + ý cần có (0,5)   → tự luận tự chấm
-Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
-Đoạn đọc: tiêu đề … Hết đoạn   → đoạn văn dùng chung cho các câu bên dưới
-&lt;svg viewBox="…"&gt;…&lt;/svg&gt;   → hình vẽ của câu (màu: ink, acc, ok, bad…)
-> giải thích           → hiện sau khi trả lời (tự luận: đáp án gợi ý)</pre></details></details>
+        <ul class="tips"><li>Bảng đáp án ở cuối đề (“1B&nbsp;2C&nbsp;3A”) cũng đọc được.</li><li>Đúng/sai bốn ý a, b, c, d: “Đáp&nbsp;án: Đ&nbsp;S&nbsp;Đ&nbsp;S”.</li><li>Điền: “5&nbsp;tấn 30&nbsp;kg = ……&nbsp;kg”, rồi “Đáp&nbsp;án:&nbsp;5030”.</li><li>Tự luận: “Bài 4 (2&nbsp;điểm). …”, có “Lời&nbsp;giải:&nbsp;…” thì con xem được sau khi làm.</li></ul>
+        <details class="small how" id="bHowMore"><summary><b>Các dạng khác</b></summary>
+          <p>Mẫu viết riêng của app, có thêm nối cột, sắp xếp, đoạn đọc, hình vẽ. Mỗi câu cách nhau một dòng trống.</p>
+          <button type="button" class="linkbtn" id="bSampleAll">Xem ví dụ đủ các dạng</button>
+          <ul class="tips">
+            <li><code># Tên chủ đề</code>: các câu bên dưới thuộc chủ đề này.</li>
+            <li><code>* đáp án đúng</code> <code>- đáp án sai</code>: trắc nghiệm.</li>
+            <li><code>Câu có [đáp án]</code>: điền vào chỗ trống. Nhiều đáp án: <code>[a|b]</code></li>
+            <li><code>Đúng: …</code> hoặc <code>Sai: …</code>: câu đúng/sai.</li>
+            <li>Câu hỏi, rồi bốn dòng <code>a) Đúng: …</code> <code>b) Sai: …</code>: đúng/sai 4 ý, chấm từng ý.</li>
+            <li>Câu hỏi, rồi <code>Đáp số: 2,5 ± 0,1 kg</code>: trả lời bằng số (sai số, đơn vị không bắt buộc). Phân số: <code>Đáp số: 3/4</code></li>
+            <li>Câu hỏi, rồi các dòng <code>trái -&gt; phải</code>: nối cột. <code>-&gt; ô thừa</code> là ô bên phải không nối.</li>
+            <li>Câu hỏi, rồi <code>1) …</code> <code>2) …</code> <code>3) …</code>: sắp xếp, viết theo thứ tự đúng.</li>
+            <li><code>Tự luận: đề bài</code>, rồi các dòng <code>+ ý cần có (0,5)</code>: tự luận tự chấm.</li>
+            <li><code>Mức: Biết</code>, Hiểu hoặc Vận dụng: mức độ của câu.</li>
+            <li><code>Đoạn đọc: tiêu đề</code>, đoạn văn, rồi <code>Hết đoạn</code>: đoạn dùng chung cho các câu bên dưới.</li>
+            <li><code>&gt; giải thích</code>: hiện sau khi trả lời (tự luận: đáp án gợi ý).</li>
+            <li><code>&lt;svg viewBox="…"&gt;…&lt;/svg&gt;</code>: hình vẽ của câu (màu: ink, acc, ok, bad…).</li>
+          </ul></details></details>
       <textarea id="bSrc" spellcheck="false" aria-label="Câu hỏi" placeholder="Dán câu hỏi vào đây…">${esc(b.src || "")}</textarea>
       <div class="row"><button class="btn ghost sm" type="button" id="bSample">Xem ví dụ</button><label class="btn ghost sm" for="bFile">Mở file .txt</label><input type="file" id="bFile" accept=".txt,text/plain" hidden><button class="btn sm" type="button" id="bCheck">Kiểm tra</button></div>
       <div id="bRes" aria-live="polite"></div><section class="pv" id="bPrev" aria-label="Xem trước các câu" hidden></section>
@@ -3625,7 +3627,7 @@ Mức: Biết | Hiểu | Vận dụng   → mức độ của câu
       half[n] = null;
       ta.value = Quiz.putAnswer(ta.value, a, v);
       last.src = ta.value; check(); // các câu khác giữ số thứ tự, giữ ý đang chọn dở
-      if (only) { done = keep.add("pv" + n); showBad(true, true); }
+      if (only && $("[data-pf]")) { done = keep.add("pv" + n); showBad(true, true); } // hết câu cần sửa thì hiện lại mọi thẻ
       const c = $("#pv" + n); window.scrollBy({ top: c.getBoundingClientRect().top - top, behavior: "instant" }); c.focus({ preventScroll: true });
     };
     const wireAsks = () => {
