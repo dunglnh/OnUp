@@ -34,6 +34,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const BANKS = require("./nap-de.js").napDe().filter((b) => b.questions || !process.env.TAM);
+const { soatThem } = require("./cau-them.js"); // câu ôn thêm cho “Ôn chủ đề” (lichsu12-tn-them, Phiên BS12-tn)
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
@@ -592,6 +593,8 @@ const ten = new Map();
 DE.forEach((b) => b.questions.forEach((q, i) => ten.set(q, b.id.replace("lichsu12-", "") + "#" + (i + 1))));
 const KHO_Q = BANKS.filter((b) => b.file === "12-lichsu.js" && !b.pool && !/^lichsu12-tn-/.test(b.id)).flatMap((b) => b.questions.map((q, i) => { ten.set(q, b.id.replace("lichsu12-", "") + "#" + (i + 1)); return Object.assign(q, { _de: b.id }); }));
 const TNQ = DE.flatMap((b) => b.questions.map((q) => Object.assign(q, { _de: b.id, _d: dpOf(b, q) })));
+// câu ôn thêm (đề topicOnly lichsu12-tn-them, Phiên BS12-tn): so chữ chung với đề thi thử; đáp án, lựa chọn, dò lộ soát riêng (soatThem, dưới)
+const THEMQ = BANKS.filter((b) => b.id === "lichsu12-tn-them").flatMap((b) => b.questions.map((q, i) => { ten.set(q, "tn-them#" + (i + 1)); return Object.assign(q, { _de: b.id }); }));
 
 // tên riêng nhiều chữ (tổ chức, văn kiện, sự kiện, hội nghị, chiến dịch, địa danh, triều đại): mỗi tên tính là một từ khi so với chữ của sách và
 // của kho khác (như tests/lichsu-diali12-ck2.js)
@@ -614,20 +617,20 @@ const khongDau = nhoChuoi((s) => {
 const chuoi = (s, k) => { const w = khongDau(s).split(" ").filter(Boolean), ra = []; for (let i = 0; i + k <= w.length; i++) { const c = w.slice(i, i + k); if (!c.includes("|") && c.filter((x) => /[a-z]{2}/.test(x)).length >= 5) ra.push(c.join(" ")); } return ra; };
 {
   const ds = BANKS.filter((b) => b.file === "12-lichsu.js" && !b.pool).flatMap((b) => b.questions.map((q) => ({ q, k: gocChu(q.q) })));
-  TNQ.forEach((q) => assert.deepEqual(ds.filter((e) => e.k === gocChu(q.q)).map((e) => ten.get(e.q)), [ten.get(q)], "đề bài trùng câu khác trong 12-lichsu.js"));
+  TNQ.concat(THEMQ).forEach((q) => assert.deepEqual(ds.filter((e) => e.k === gocChu(q.q)).map((e) => ten.get(e.q)), [ten.get(q)], "đề bài trùng câu khác trong 12-lichsu.js"));
   // cặp hai âm tiết liền nhau (như tests/sinhhoc12-tn.js): đề bài cùng các lựa chọn có từ 4 cặp chung với một câu của ba kho và số cặp chung từ
   // một nửa số cặp của câu ít cặp hơn thì báo; không tính cặp có số hay chữ đơn, cặp của nhãn chủ đề, cụm chung và cặp có ở từ 3% số câu của file.
   // Giữa các đề thi thử (cùng cách hỏi của đề tốt nghiệp) chỉ so chuỗi 6 từ.
   const CUM = ["mỗi ý sau đúng hay sai", "nào sau đây", "sắp xếp các sự kiện sau theo trình tự thời gian"];
   const cap2 = (s) => { let t = String(s).normalize("NFC").toLowerCase(); CUM.forEach((c) => { t = t.split(c).join(" | "); });
     const w = t.replace(/[^\p{L}\p{N}\s|]/gu, " ").split(/\s+/).filter(Boolean); return w.slice(1).map((x, k) => w[k] + " " + x).filter((c) => c.split(" ").every((x) => /\p{L}{2}/u.test(x))); };
-  const ca = KHO_Q.concat(TNQ), df = {};
+  const ca = KHO_Q.concat(TNQ, THEMQ), df = {};
   ca.forEach((q) => new Set(cap2(q.q)).forEach((c) => (df[c] = (df[c] || 0) + 1)));
   const capAm = (q) => { const nhan = new Set(cap2(q.topic)); return new Set(cap2([q.q].concat(q.o || []).join(" | ")).filter((c) => !nhan.has(c) && (df[c] || 0) < 0.03 * ca.length)); };
   const gan_ = [], gan6 = [], trung = [];
-  TNQ.forEach((q) => {
+  TNQ.concat(THEMQ).forEach((q) => {
     const c = capAm(q);
-    KHO_Q.concat(TNQ.filter((p) => p._de !== q._de)).forEach((p) => {
+    KHO_Q.concat(TNQ.concat(THEMQ).filter((p) => p._de !== q._de)).forEach((p) => {
       const d = capAm(p), chung = [...c].filter((x) => d.has(x));
       if (!/^lichsu12-tn-/.test(p._de) && chung.length >= 4 && chung.length >= 0.5 * Math.min(c.size, d.size)) gan_.push(`${ten.get(q)} ~ ${ten.get(p)}: ${chung.join(", ")}`);
       const s = " " + khongDau(p.q) + " "; chuoi(q.q, 6).forEach((x) => { if (s.includes(" " + x + " ")) gan6.push(ten.get(q) + " ~ " + ten.get(p) + ": " + x); });
@@ -717,12 +720,24 @@ const DA_XEM = [
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 
+/* ---------- câu ôn thêm cho “Ôn chủ đề” (đề topicOnly lichsu12-tn-them, Phiên BS12-tn) ----------
+   CUOC: cuộc chiến đấu bảo vệ Tổ quốc → thời gian theo Lịch sử 12, Bài 8 (tr. 55–57), năm và tháng; tháng ghi trong đề rơi vào cuộc nào thì đó là đáp án. */
+const CUOC = { "Bảo vệ biên giới Tây Nam": [[1977, 4], [1979, 1]], "Bảo vệ biên giới phía Bắc": [[1979, 2], [1989, 12]], "Kháng chiến chống Mỹ": [[1954, 7], [1975, 4]] };
+const THEM_S = [
+  { has: "Nhà mồ Ba Chúc", right: (q) => { const m = /tháng (\d+) – (\d{4})\./.exec(q.q); assert.ok(m, "đề ghi tháng, năm"); const t = +m[2] * 12 + +m[1], trong = Object.keys(CUOC).filter((k) => { const [a, b] = CUOC[k].map(([y_, th]) => y_ * 12 + th); return t >= a && t <= b; });
+    assert.ok(trong.length === 1 && Object.keys(CUOC).every((k) => q.o.includes(k)), "tháng đó chỉ thuộc một cuộc chiến đấu"); return trong[0]; } },
+];
+const THEM = soatThem({ BANKS, ma: "lichsu12-tn-them", muc: THEM_S, cumChung: [...CUM_CHUNG], daXem: [
+  // câu hỏi tên hai cuộc chiến đấu từ sau tháng 4 – 1975, không nhắc tới Ba Chúc
+  "lichsu12-tn-de7#15 → lichsu12-tn-them#1: biên giới tây", "lichsu12-tn-de7#15 → lichsu12-tn-them#1: giới tây nam",
+] });
+
 /* ---------- không chép sách: so với chữ OCR của mọi cuốn ở OnUp-Book (nếu có) ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
 const truongChu = (q) => (q.type === "note" ? [q.x] : chu(q));
 // tra nhanh: các chuỗi k từ của chữ đề thi thử (Map chuỗi → các câu), đi một lượt qua chữ nguồn đã chuẩn hoá; trả về Map chuỗi → các mã nguồn có chuỗi đó
-const chuoiDe = (k, them) => { const m = new Map(); TNQ.concat(NOTES).forEach((q) => new Set(truongChu(q).concat(them && q._d ? [q._d] : []).flatMap((x) => chuoi(x, k))).forEach((c) => { if (!m.has(c)) m.set(c, []); m.get(c).push(q); })); return m; };
+const chuoiDe = (k, them) => { const m = new Map(); TNQ.concat(NOTES, THEMQ).forEach((q) => new Set(truongChu(q).concat(them && q._d ? [q._d] : []).flatMap((x) => chuoi(x, k))).forEach((c) => { if (!m.has(c)) m.set(c, []); m.get(c).push(q); })); return m; };
 const timChuoi = (nguon, k, ds) => {
   const dau = new Set([...ds.keys()].map((c) => c.split(" ").slice(0, 2).join(" "))), ra = new Map();
   nguon.forEach(({ id, t }) => { const w = t.split(" "); for (let i = 0; i + k <= w.length; i++) { if (!dau.has(w[i] + " " + w[i + 1])) continue; const c = w.slice(i, i + k).join(" ");
@@ -775,5 +790,6 @@ if (SACH.length) {
 }
 DE.forEach((b) => console.log(`${b.id}: ${b.questions.length} câu (${b.questions.filter((q) => q.type === "mc").length} nhiều lựa chọn, ${b.questions.filter((q) => q.type === "tf4").length} đúng/sai 4 ý), ` +
   `${b.questions.filter((q) => lop(q.topic) === 11).length} câu lớp 11, ${Object.keys(b.passages || {}).length} đoạn tư liệu; đáp án đúng dài nhất hoặc ngắn nhất ở ${b._le}/${b._mc} câu nhiều lựa chọn.`));
+console.log(THEM.dong);
 console.log(n + " câu đã tính lại hoặc so với bảng.");
 console.log("MATH OK");

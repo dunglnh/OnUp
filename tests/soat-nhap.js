@@ -463,13 +463,18 @@ const DONG_LO = []; // từng dòng “B → A: chuỗi” (in bằng --in-da-xe
     da.chu.filter((c) => TT.includes(" " + c + " ")).forEach((c) => ghi(A, B, c));
     if (da.so.length) { const kq = T.flatMap((s) => [...String(s).matchAll(KQ)].map((x) => giaTri(x[1]))); da.so.filter((v) => kq.includes(v)).forEach((v) => ghi(A, B, String(v).replace(".", ","))); }
   };
-  // cùng đề nháp: mọi câu cùng hiện, cả lời dặn
+  const kCD = (e) => e.b.file + "|" + e.q.topic, theoCD = new Map();
+  // nhóm chủ đề (Phiên K8; bảng ONTAP_TOPIC_GROUPS): file, chủ đề của câu → tên các nhóm lấy câu của chủ đề đó
+  const nhomCD = new Map(), theoN = new Map(), nhomCau = (e) => nhomCD.get(e.b.file + "|" + ND.gopChuDe(e.q.topic)) || [];
+  Object.entries(ND.napNhom()).forEach(([f, l]) => l.forEach((g) => [[f, g.t]].concat(g.from).forEach(([y, t]) => { const k = y + "|" + ND.gopChuDe(t); nhomCD.set(k, (nhomCD.get(k) || []).concat(f + " “" + g.t + "”")); })));
+  // cùng đề nháp: mọi câu cùng hiện, cả lời dặn. Đề topicOnly không bao giờ hiện cả đề (chỉ góp câu cho “Ôn chủ đề”), nên chỉ dò câu cùng chủ
+  // đề hay cùng nhóm chủ đề (Phiên BS12-tn)
+  const cungLuot = (A, B) => kCD(A) === kCD(B) || nhomCau(A).some((k) => nhomCau(B).includes(k));
   DE_NHAP.forEach((b) => {
     const cau = CAU_NHAP.filter((e) => e.b === b), note = b.note ? { ma: b.id + " lời dặn", loi: b.note, b: null, id: b.id } : null;
-    cau.forEach((A) => cau.concat(note ? [note] : []).forEach((B) => { if (B !== A) xet(A, B); }));
+    cau.forEach((A) => cau.concat(note ? [note] : []).forEach((B) => { if (B !== A && (!b.topicOnly || B === note || cungLuot(A, B))) xet(A, B); }));
   });
   // cùng chủ đề: một câu là câu nháp; đề “Ôn chủ đề” rút câu cùng chủ đề trong các đề cùng khối, cùng môn (cùng file câu hỏi)
-  const kCD = (e) => e.b.file + "|" + e.q.topic, theoCD = new Map();
   CA.filter((e) => e.q.type !== "essay").forEach((e) => { if (!theoCD.has(kCD(e))) theoCD.set(kCD(e), []); theoCD.get(kCD(e)).push(e); });
   CAU_NHAP.forEach((N) => (theoCD.get(kCD(N)) || []).forEach((K) => {
     if (K.b.id === N.b.id) return;
@@ -478,8 +483,6 @@ const DONG_LO = []; // từng dòng “B → A: chuỗi” (in bằng --in-da-xe
   }));
   // cùng nhóm chủ đề (Phiên K8; bảng ONTAP_TOPIC_GROUPS): đề “Ôn chủ đề” của nhóm rút chung câu của mọi chủ đề trong nhóm, cả ở file lớp dưới (nhóm dưới 10
   // câu thì câu nào cũng hiện). Script của môn không dò các cặp này nên ghi ở Xem
-  const nhomCD = new Map(), theoN = new Map(), nhomCau = (e) => nhomCD.get(e.b.file + "|" + ND.gopChuDe(e.q.topic)) || [];
-  Object.entries(ND.napNhom()).forEach(([f, l]) => l.forEach((g) => [[f, g.t]].concat(g.from).forEach(([y, t]) => { const k = y + "|" + ND.gopChuDe(t); nhomCD.set(k, (nhomCD.get(k) || []).concat(f + " “" + g.t + "”")); })));
   CA.filter((e) => e.q.type !== "essay").forEach((e) => nhomCau(e).forEach((k) => { if (!theoN.has(k)) theoN.set(k, []); theoN.get(k).push(e); }));
   noiGhi = theoNhom;
   CAU_NHAP.forEach((N) => new Set(nhomCau(N).flatMap((k) => theoN.get(k) || [])).forEach((K) => {

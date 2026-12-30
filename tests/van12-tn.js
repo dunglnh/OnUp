@@ -37,6 +37,8 @@
 // tên văn bản không có trong sách Ngữ văn 6–12. So với mọi câu, đoạn đọc của các kho khác (không chuỗi 8 từ nào trùng; DO_KHO=1 in
 // chuỗi 5 từ) và giữa các đề thi thử tốt nghiệp với nhau (đoạn đọc, đề bài, lựa chọn, lời giải; thang chấm và khung đề bài câu viết
 // được dùng chung).
+// Câu ôn thêm cho “Ôn chủ đề” (đề topicOnly van12-tn-them, Phiên BS12-tn): mỗi chủ đề truyện, thơ, kí một văn bản mới; đáp án tính lại từ chữ của
+// văn bản (THEM_V), các bước chung ở tests/cau-them.js; chữ so với sách, kho khác cùng các đề thi thử.
 // Chạy: node tests/van12-tn.js → in VAN12 TN OK.
 "use strict";
 const assert = require("assert");
@@ -44,6 +46,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const BANKS = require("./nap-de.js").napDe();
+const { soatThem } = require("./cau-them.js");
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../js/quiz.js"), "utf8"), ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../data/calendar-2026-2027.js"), "utf8"), ctx);
@@ -110,6 +113,9 @@ assert.ok(ev && ev.grades.join() === "12" && ev.subjects.includes("Ngữ văn"),
 const ten = new Map(), deOf = new Map();
 DE.forEach((b) => b.questions.forEach((q, i) => { ten.set(q, "de" + so(b) + "#" + (i + 1)); deOf.set(q, b); }));
 const ALL = DE.flatMap((b) => b.questions);
+// đề chỉ góp câu cho “Ôn chủ đề” (Phiên BS12-tn): soát riêng bằng soatThem, dùng chung các bước so chữ với sách, kho khác
+const THEM_DE = BANKS.filter((b) => b.id === "van12-tn-them"), DE_CHU = DE.concat(THEM_DE);
+THEM_DE.forEach((b) => b.questions.forEach((q, i) => { ten.set(q, "them#" + (i + 1)); deOf.set(q, b); }));
 const doan = (b, p) => { assert.ok(b.passages && b.passages[p], `${b.id}: không có đoạn ${p}`); return b.passages[p]; };
 const maDoc = (b) => b.questions.find((q) => q.part === P1).p; // văn bản đọc hiểu của đề
 const cach2026 = (b) => so(b) >= TU_2026;
@@ -652,11 +658,11 @@ mc.forEach((q) => {
 const moiChu = (b) => [b.note].concat(...Object.values(b.passages).map((ps) => [ps.title, ps.text]), ...b.questions.map((q) => [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c))));
 DE.forEach((b) => moiChu(b).forEach((s) => assert.ok(!/(^|[^\p{L}])(huyện|thị xã|thị trấn|63 tỉnh)(?![\p{L}])/iu.test(s), `${b.id}: không dùng đơn vị hành chính cũ: ${s.slice(0, 60)}`)));
 
-/* ---------- đề “Ôn chủ đề” (Phiên UX14): lấy hết câu chấm tự động của chủ đề trong các đề thi thử ---------- */
+/* ---------- đề “Ôn chủ đề” (Phiên UX14): lấy hết câu chấm tự động của chủ đề trong các đề thi thử, câu ôn thêm (Phiên BS12-tn) ---------- */
 [...new Set(ALL.filter((q) => q.type !== "essay").map((q) => q.topic))].forEach((t) => {
-  const tb = Quiz.topicBank(DE, t, { id: "chu-de", title: t }), cau = ALL.filter((q) => q.topic === t && q.type !== "essay").length;
+  const tb = Quiz.topicBank(DE_CHU, t, { id: "chu-de", title: t }), cau = DE_CHU.flatMap((b) => b.questions).filter((q) => q.topic === t && q.type !== "essay").length;
   assert.equal(tb.questions.length, cau, `Ôn chủ đề «${t}»: kho có đủ ${cau} câu`);
-  if (cau < Quiz.TOPIC_N) { const d = Quiz.draw(tb); assert.equal(d.notes.length, 0, `Ôn chủ đề «${t}»: rút có ghi chú`); assert.equal(d.questions.length, cau); }
+  if (cau <= Quiz.TOPIC_N) { const d = Quiz.draw(tb); assert.equal(d.notes.length, 0, `Ôn chủ đề «${t}»: rút có ghi chú`); assert.equal(d.questions.length, cau); }
   // chủ đề chỉ có ở đề thi thử tốt nghiệp: không trùng chữ chủ đề của các kho Ngữ văn 12 khác
   assert.ok(!BANKS.some((b) => b.grade === 12 && b.subject === "Ngữ văn" && !/^van12-tn-/.test(b.id) && b.questions.some((q) => q.topic === t)), `chủ đề «${t}» trùng chữ chủ đề của kho Ngữ văn 12 khác`);
 });
@@ -728,6 +734,51 @@ assert.deepEqual(DE.flatMap((b) => yLo(b)), [], "ý đúng/sai có chuỗi 4 t�
   assert.deepEqual(bonTu("truyện «Đợi lửa nguội» rất hay"), []);
 }
 
+/* ---------- câu ôn thêm cho “Ôn chủ đề” (đề topicOnly van12-tn-them, Phiên BS12-tn) ----------
+   Như CHECKS: mỗi mục đối chiếu các chi tiết của văn bản làm căn cứ cho đáp án, ý đúng/sai tính từ chữ của văn bản. */
+const coV = (H, ...ds) => { ds.forEach((x) => assert.ok(H.doan.includes(x), `văn bản phải có «${x}»`)); return true; };
+const truoc = (H, a, b) => coV(H, a, b) && H.doan.indexOf(a) < H.doan.indexOf(b);
+const motCho = (H, re) => { const m = [...H.doan.matchAll(re)]; assert.equal(m.length, 1, `văn bản nói đúng một lần: ${re}`); return m[0][1]; };
+const THEM_V = [
+  // truyện «Hòn đá ở khúc cua»
+  { has: "ông Páo đã gùi hòn đá từ dưới ___", right: (q, H) => motCho(H, /đã gùi nó từ dưới (\p{L}+) lên/gu) },
+  { has: "«Chị không biết gì cả.»", right: (q, H) => { assert.ok(truoc(H, "gật đầu chào hai người đang đứng thở dốc bên đường", "Chị không biết gì cả."), "chị có chào rồi mới đi khuất"); return motLuaChon(q, /^Chị vừa qua một mối nguy/); } },
+  { has: "«Bác không kể tiếp.»", right: (q, H) => { assert.ok(truoc(H, "– Có lần bác cũng quên.", "Bác không kể tiếp. Lực cũng không dám hỏi.") && coV(H, "người đi sau bác là một cậu thợ xây") && !/tai nạn|đâm|ngã/.test(H.doan), "văn bản không nói thẳng ra tai nạn"); return motLuaChon(q, /^Để người đọc tự hình dung/); } },
+  { has: "diễn biến truyện «Hòn đá ở khúc cua»", right: (q, H) => tf(q, [
+    [/Xe vừa nổ máy, Lực đã nhớ ra/, !truoc(H, "– Hòn đá đâu?", "Lực ngớ ra.")],
+    [/vì có xe đang đi lên dốc/, coV(H, "một quầng đèn xe máy đang chậm chạp bò lên. Bác Thuận chạy.")],
+    [/xe lại chết máy ở khúc cua thứ bảy/, !coV(H, "máy chạy êm ru. Lực xin bác dừng lại một phút.")],
+    [/vẫn còn ở khúc cua/, coV(H, "Ông mất đã chín năm. Hòn đá vẫn ở đó", "«Dùng xong thì trả nó về chỗ cũ.»")]]) },
+  { has: "Lực vẫn xin dừng xe để gạt lá, kê lại hòn đá", right: (q, H) => { coV(H, "gạt lớp lá rụng phủ trên hòn đá, kê lại cho chắc", "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
+  // bài thơ «Nhịp cầu của bố»
+  { has: "«Nhịp cầu của bố» là một bài thơ tự do", right: (q, H) => { const dong = H.doan.split("\n").map((l) => l.trim()).filter(Boolean), dd = dong.map((l) => tieng(l).length);
+    // số tiếng của ba dòng lời giải dẫn ra: ba, bốn, tám tiếng; ở 360px dòng dài quá 36 kí tự thì rớt chữ
+    assert.deepEqual(["Con nhìn xuống", "Năm con lên sáu", "mười hai năm chưa phải vá chỗ nào."].map((l) => dd[dong.indexOf(l)]), [3, 4, 8], "số tiếng của ba dòng dẫn trong lời giải");
+    assert.deepEqual(dong.filter((l) => l.length > 36), [], "dòng thơ dài quá 36 kí tự");
+    assert.ok(new Set(dd).size >= 5, "số tiếng các dòng khác nhau"); return motLuaChon(q, /^Các dòng dài ngắn khác nhau/); } },
+  { has: "chỉ còn được ___ nhớ tới", right: (q, H) => motCho(H, /chỉ ([\p{L} ]+?) còn nhớ\nnhững đôi vai đã đi qua nắng/gu) },
+  { has: "«giận bữa cơm thừa một chiếc bát»", right: (q, H) => { coV(H, "con chẳng viết thư,\ngiận bữa cơm thừa một chiếc bát"); assert.ok(!/mẹ/.test(H.doan), "bài thơ không nhắc tới mẹ"); return motLuaChon(q, /^Tủi và nhớ/); } },
+  { has: "hình ảnh, từ ngữ của bài thơ «Nhịp cầu của bố»", right: (q, H) => tf(q, [
+    [/đo quãng đời lớn lên/, coV(H, "Con đếm tuổi bằng những cây cầu")],
+    [/có khắc tên từng người thợ/, !coV(H, "Không ai khắc tên người trộn vữa")],
+    [/lấy một bộ phận của cơ thể/, coV(H, "những đôi vai đã đi qua nắng")], // hoán dụ: vai người thợ chỉ người thợ
+    [/trên đường trở về sống cùng bố/, !truoc(H, "Rồi con đi học xa.", "Xe qua một cây cầu lúc rạng sáng")]]) },
+  { has: "«con vừa đi qua / những bữa cơm bố vắng»", right: (q, H) => { assert.ok(truoc(H, "giận bữa cơm thừa một chiếc bát", "con vừa đi qua\nnhững bữa cơm bố vắng"), "ngày trước giận, qua cầu thì hiểu"); return motLuaChon(q, /^Con hiểu ra/); } },
+  // bài kí «Theo mùa hoa»
+  { has: "vì sao phải chuyển các thùng ong vào ban đêm", right: (q, H) => { coV(H, "Ban ngày ong toả đi kiếm mật, dời thùng lúc ấy là bỏ lại nửa đàn", "đợi con ong cuối cùng chui về tổ"); return motLuaChon(q, /^Ban đêm cả đàn đã về tổ/); } },
+  { has: "sống trong chiếc ___ dựng cạnh bãi ong", right: (q, H) => motCho(H, /nhà của họ là chiếc ([\p{L} ]+?) dựng cạnh bãi ong/gu) },
+  { has: "cách ghi chép của bài kí «Theo mùa hoa»", right: (q, H) => { const moc = ["Chập tối", "quá nửa đêm", "Gần sáng", "Buổi trưa", "Trên chuyến xe về"].map((x) => coV(H, x) && H.doan.indexOf(x));
+    return tf(q, [
+      [/theo thứ tự trước sau/, moc.every((x, i) => !i || x > moc[i - 1])],
+      [/nâng niu đàn ong/, coV(H, "tay nhẹ như người đắp chăn cho trẻ")],
+      [/không dẫn lời nói trực tiếp/, !coV(H, "chị Thơm ghé tai tôi: «Ong nó cũng cần ngủ.»", "«Ở đấy đang là hoa gì hả bố?»")],
+      [/không bộc lộ cảm xúc/, !(coV(H, "tôi cứ nghĩ mãi về câu hỏi của cu Bin", "bỗng thấy nó nặng"))]]); } },
+  { has: "Câu hỏi của cu Bin", right: (q, H) => { coV(H, "ở với bà ngoại", "Nó học địa lí bằng những mùa hoa."); return motLuaChon(q, /^Cậu sống xa bố mẹ/); } },
+  { has: "«bỗng thấy nó nặng»", right: (q, H) => { assert.ok(truoc(H, "Cả đời một con ong thợ chỉ gom được chưa tới một phần mười thìa cà phê mật", "bỗng thấy nó nặng"), "người viết nghe về công của con ong rồi mới thấy giọt mật nặng"); return motLuaChon(q, /^Giọt mật nhỏ mà gói công/); } },
+  { has: "Bài kí khép lại bằng ý", right: (q, H) => { assert.ok(coV(H, "hết vải lại nhãn, hết nhãn lại tràm, cà phê, bạc hà") && /không nở hoa\.$/.test(H.doan), "hết mùa hoa này đến mùa hoa khác; câu trích là câu cuối bài"); return motLuaChon(q, /^Tháng nào cũng có một miền quê vào mùa đẹp/); } },
+];
+const THEM = soatThem({ BANKS, ma: "van12-tn-them", muc: THEM_V, tho: { "qua-cau": "tu-do" }, daXem: [] });
+
 /* ---------- không chép sách: so với chữ OCR (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
 const SACH = fs.existsSync(BOOK) ? fs.readdirSync(BOOK).filter((l) => /^lop-\d+$/.test(l)).flatMap((l) => fs.readdirSync(path.join(BOOK, l)).map((c) => path.join(BOOK, l, c, "chu.txt"))).filter((f) => fs.existsSync(f)) : [];
@@ -738,18 +789,18 @@ const tuKD = (s) => khongDau(s).split(" ").filter(Boolean);
 const chuoi = (s, k) => { const w = tuKD(s), ra = []; for (let i = 0; i + k <= w.length; i++) ra.push(w.slice(i, i + k).join(" ")); return ra; };
 const boChuoi = (texts, k) => { const set = new Set(); texts.forEach((t) => chuoi(t, k).forEach((c) => set.add(c))); return set; };
 // mọi trường chữ của một đề, theo từng câu (đoạn đọc, note tính vào câu đầu dùng chúng)
-const truongDe = (b) => b.questions.map((q, i) => ({ q, s: chu(q).concat(i ? [] : [b.note], q.p && b.questions.findIndex((x) => x.p === q.p) === i ? [b.passages[q.p].title, b.passages[q.p].text] : []) }));
+const truongDe = (b) => b.questions.map((q, i) => ({ q, s: chu(q).concat(i || !b.note ? [] : [b.note], q.p && b.questions.findIndex((x) => x.p === q.p) === i ? [b.passages[q.p].title, b.passages[q.p].text] : []) }));
 if (SACH.length) {
   assert.ok(SACH.some((f) => /ngu-van-12-tap-2/.test(f)), "OnUp-Book có Ngữ văn 12 tập hai");
   const texts = SACH.map((f) => fs.readFileSync(f, "utf8").replace(/=== page-\d+ · [^=]* ===/g, " "));
-  const bao = (k) => { const set = boChuoi(texts, k); return DE.flatMap((b) => truongDe(b).flatMap(({ q, s }) => s.flatMap((x) => chuoi(x, k).filter((c) => set.has(c)).map((c) => `${ten.get(q)}: ${c}`)))); };
+  const bao = (k) => { const set = boChuoi(texts, k); return DE_CHU.flatMap((b) => truongDe(b).flatMap(({ q, s }) => s.flatMap((x) => chuoi(x, k).filter((c) => set.has(c)).map((c) => `${ten.get(q)}: ${c}`)))); };
   if (process.env.DO_SACH) console.log("Chuỗi 6 từ trùng chữ OCR của sách (xem tay):\n" + [...new Set(bao(6))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
   // ngữ liệu ngoài sách Ngữ văn 6–12: tên văn bản không có trong sách Ngữ văn 6–12. So sau khi bỏ dấu, giữ nguyên âm (boDau): tên ba,
   // bốn chữ mà gộp nguyên âm thì khớp nhầm nhiều câu của sách («Đợi lửa nguội» thành «da la nga»).
   const vanSach = SACH.filter((f) => /lop-([6-9]|1[0-2])\/ngu-van-/.test(f)).map((f) => boDau(fs.readFileSync(f, "utf8")));
   assert.ok(vanSach.length >= 14, "OnUp-Book có sách Ngữ văn 6–12");
-  DE.forEach((b) => { const ps = b.passages[maDoc(b)]; assert.ok(!vanSach.some((t) => t.includes(boDau(tenVanBan(ps)))), `${b.id}: «${tenVanBan(ps)}» có trong sách Ngữ văn 6–12`); });
+  DE.map((b) => [b, b.passages[maDoc(b)]]).concat(THEM_DE.flatMap((b) => Object.values(b.passages).map((ps) => [b, ps]))).forEach(([b, ps]) => assert.ok(!vanSach.some((t) => t.includes(boDau(tenVanBan(ps)))), `${b.id}: «${tenVanBan(ps)}» có trong sách Ngữ văn 6–12`));
   // thơ của câu 2: không dòng nào (từ sáu tiếng; dòng ngắn thì ghép với dòng sau) có trong sách Ngữ văn 6–12. Tên bài thơ là chữ thường gặp
   // («Lòng mẹ», «Nhớ») nên không so tên.
   let nDong = 0;
@@ -766,17 +817,18 @@ if (SACH.length) {
 {
   const khac = BANKS.filter((b) => !/^van12-tn-/.test(b.id)).flatMap((b) => b.questions.filter((q) => !b.pool || q.src === b.id)
     .map((q) => chu(q).concat(q.p && b.passages && b.passages[q.p] ? [b.passages[q.p].text || ""] : []).join(" | ")));
-  const bao = (k) => { const set = boChuoi(khac, k); return DE.flatMap((b) => truongDe(b).flatMap(({ q, s }) => [...new Set(s.flatMap((x) => chuoi(x, k)))].filter((c) => set.has(c)).map((c) => `${ten.get(q)}: ${c}`))); };
+  const bao = (k) => { const set = boChuoi(khac, k); return DE_CHU.flatMap((b) => truongDe(b).flatMap(({ q, s }) => [...new Set(s.flatMap((x) => chuoi(x, k)))].filter((c) => set.has(c)).map((c) => `${ten.get(q)}: ${c}`))); };
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng câu của kho khác (xem tay):\n" + [...new Set(bao(5))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng câu của kho khác");
   // giữa các đề thi thử: đoạn đọc, đề bài, lựa chọn, lời giải không dùng lại của đề khác (thang chấm, note, khung đề bài câu viết dùng chung)
   const boKhung = (s) => s.replace(/^(Dàn ý gợi ý|Gợi ý):\s*/, "").replace(/(^|\n)– [^:\n]{1,40}: /g, "\n"); // nhãn của dàn ý: Mở bài, Kết đoạn…
   const rieng = (b) => Object.values(b.passages).map((ps) => ps.text).concat(...b.questions.map((q) => [boKhung(q.x)].concat(q.type === "essay" ? [] : [q.q], q.o || [])));
-  DE.forEach((b) => {
-    const set = boChuoi(DE.filter((c) => c !== b).flatMap(rieng), 8);
+  DE_CHU.forEach((b) => {
+    const set = boChuoi(DE_CHU.filter((c) => c !== b).flatMap(rieng), 8);
     rieng(b).forEach((s) => chuoi(s, 8).forEach((c) => assert.ok(!set.has(c), `${b.id} dùng lại chữ của đề thi thử khác: ${c}`)));
   });
 }
 console.log(nKhoa + " từ khoá vấn đề nghị luận xã hội dò ở " + deBaiTuLuan.length + " đề bài câu Viết, câu tự luận nghị luận; loại văn bản đọc hiểu: " + loaiCuThe.join(", ") + ".");
+console.log(THEM.dong);
 console.log(DE.length + " đề, " + ALL.length + " câu (" + ALL.filter((q) => q.type !== "essay").length + " câu chấm tự động, " + ALL.filter((q) => q.type === "essay").length + " câu tự luận); " + nCheck + " câu tính lại đáp án, " + nTile + " tỉ lệ tính lại, " + nTrich + " câu trích đối chiếu văn bản; đáp án là lựa chọn dài nhất ở " + daiNhat + "/" + mc.length + ", ngắn nhất ở " + nganNhat + "/" + mc.length + " câu nhiều lựa chọn.");
 console.log("VAN12 TN OK");
