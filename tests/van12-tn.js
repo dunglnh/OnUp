@@ -749,7 +749,7 @@ const THEM_V = [
     [/vì có xe đang đi lên dốc/, coV(H, "một quầng đèn xe máy đang chậm chạp bò lên. Bác Thuận chạy.")],
     [/xe lại chết máy ở khúc cua thứ bảy/, !coV(H, "máy chạy êm ru. Lực xin bác dừng lại một phút.")],
     [/vẫn còn ở khúc cua/, coV(H, "Ông mất đã chín năm. Hòn đá vẫn ở đó", "«Dùng xong thì trả nó về chỗ cũ.»")]]) },
-  { has: "Lực vẫn xin dừng xe để gạt lá, kê lại hòn đá", right: (q, H) => { coV(H, "gạt lớp lá mục phủ trên hòn đá, kê lại cho chắc", "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
+  { has: "Lực vẫn xin dừng xe để gạt lá, kê lại hòn đá", right: (q, H) => { coV(H, "gạt lớp lá rụng phủ trên hòn đá, kê lại cho chắc", "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
   // bài thơ «Nhịp cầu của bố»
   { has: "«Nhịp cầu của bố» là một bài thơ tự do", right: (q, H) => { const dong = H.doan.split("\n").map((l) => l.trim()).filter(Boolean), dd = dong.map((l) => tieng(l).length);
     // số tiếng của ba dòng lời giải dẫn ra: ba, bốn, tám tiếng; ở 360px dòng dài quá 36 kí tự thì rớt chữ
