@@ -526,7 +526,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Bệnh sốt rét", "Bệnh kiết lị", "Bệnh quai bị", "Bệnh lang ben"],
         x: "Những cơn run, nóng bừng rồi vã mồ hôi lặp lại sau một hai ngày là dấu hiệu của bệnh sốt rét, do trùng sốt rét phá các tế bào máu theo từng đợt. Bác cần đi khám, xét nghiệm máu ngay. Ba bệnh còn lại không gây những cơn như vậy.", lv: 1 },
       { topic: "Nguyên sinh vật", type: "mc", q: "Hai lọ nuôi sinh vật tí hon đều có nước ao, rơm khô và cùng đặt cạnh cửa sổ. Riêng nước và rơm của lọ 2 đã được đun sôi, để nguội. Một tuần sau, chỉ lọ 1 có nhiều nguyên sinh vật. Vì sao?",
-        o: ["Đun sôi làm chết hết sinh vật có sẵn trong lọ 2", "Đun sôi làm nước ao có quá nhiều chất dinh dưỡng", "Rơm trong lọ 2 đã hút hết các sinh vật trong nước", "Nguyên sinh vật chỉ sinh sản trong nước còn nóng"],
+        o: ["Đun sôi làm chết hết nguyên sinh vật trong lọ 2", "Đun sôi làm nước ao có quá nhiều chất dinh dưỡng", "Rơm trong lọ 2 đã hút hết các sinh vật trong nước", "Nguyên sinh vật chỉ sinh sản trong nước còn nóng"],
         x: "Nước ao và rơm khô có sẵn nhiều nguyên sinh vật. Đun sôi thì chúng chết hết, nên lọ 2 không còn con nào để sinh sôi. Hai lọ chỉ khác nhau ở chỗ có đun sôi hay không nên mới kết luận được như vậy.", lv: 3 },
       { topic: "Nguyên sinh vật", type: "mc", q: "Nước thải chăn nuôi chảy vào ao nhà ông Ba. Ít lâu sau, nước ao xanh đặc như nước rau má, cá nổi đầu rồi chết hàng loạt. Nguyên nhân hợp lí nhất là gì?",
         o: ["Tảo sinh sôi quá nhanh, nước thiếu oxygen", "Nước thải làm nước ao lạnh đi, cá bị chết cóng", "Tảo thải ra quá nhiều muối nên nước ao bị mặn", "Cá ăn quá nhiều tảo nên lớn nhanh rồi chết"],
