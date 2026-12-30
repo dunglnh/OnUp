@@ -682,7 +682,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         a: [true, false, true, false],
         x: "a), c) Đúng: người Khơ-me mượn câu chuyện của Ấn Độ rồi thêm chi tiết mới cho hợp với mình. b) Sai: nếu chép y nguyên thì không có đoạn nàng tiên cá. d) Sai: Riêm-kê cho thấy có thể vừa học cái hay của nước khác, vừa giữ nét riêng.", lv: 3 },
       { topic: "Nhà nước Văn Lang, Âu Lạc", type: "mc", q: "Nhà nước Văn Lang ra đời vào khoảng thời gian nào?",
-        o: ["Thế kỉ VII TCN", "Thế kỉ XV TCN", "Thế kỉ V TCN", "Thế kỉ VII"],
+        o: ["Thế kỉ VII TCN", "Thế kỉ XX TCN", "Thế kỉ V TCN", "Thế kỉ VII"],
         x: "Khoảng thế kỉ VII TCN, nước Văn Lang được lập nên ở vùng sông Hồng, sông Mã; kinh đô là Phong Châu.", lv: 1 },
       { topic: "Nhà nước Văn Lang, Âu Lạc", type: "order", q: "Ở một chạ của nước Văn Lang có việc lớn cần báo lên nhà vua. Sắp xếp những người lần lượt nhận tin báo, từ gần dân làng nhất trở lên.",
         o: ["Bồ chính", "Lạc tướng", "Hùng Vương"],

@@ -256,7 +256,7 @@ const CHECKS = [
     assert.ok(q.x.includes(`${E} − ${u} = ${E - u}`), "lời giải ghi phép trừ");
     return E - u;
   } },
-  { id: POOL, has: "mỗi giây một chiếc máy mài biến năng lượng điện thành", right: (q) => {
+  { id: POOL, has: "một chiếc máy mài mỗi giây biến năng lượng điện thành", right: (q) => {
     const [u, h, t] = so(q, /thành (\d+) J động năng của đá mài và (\d+) J năng lượng nhiệt, năng lượng âm\. Trong (\d+) giây/);
     const kq = (u + h) * t;
     assert.ok(q.x.includes(`${u} + ${h} = ${u + h}`) && q.x.includes(`${u + h} × ${t} = ${String(kq).replace(/\B(?=(\d{3})+$)/g, " ")}`), "lời giải ghi hai phép tính");
