@@ -21,7 +21,8 @@
 // đề, đề ngẫu nhiên rút chung các câu khác chủ đề): đáp án bằng số ở vị trí kết quả của câu kia, cặp nối có cả hai vế ở câu kia; đáp
 // án bằng chữ (trắc nghiệm, điền) có ở câu kia thì in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. Câu 13
 // của gdcd6-ck1-de1 (Phiên N22 hỏi theo chiều khác) cũng được dò với các câu rút được cùng lúc trong kho cuối kì I.
-// Kho GDCD (Phiên RS6-2, rà soát đợt 2): thêm luật chung ở tests/luat-kho.js, như tests/lsdl-gdcd6-gk2.js; dò lộ cả với câu cùng chủ đề của giữa kì II.
+// Kho GDCD (Phiên RS6-2), kho Lịch sử và Địa lí (Phiên RS6-3), rà soát đợt 2: thêm luật chung ở tests/luat-kho.js, như tests/lsdl-gdcd6-gk2.js;
+// dò lộ cả với câu cùng chủ đề của giữa kì II.
 // Chạy: node tests/lsdl-gdcd6-ck2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -54,9 +55,9 @@ const THEM = {
   gdcd: {}
 };
 /* số liệu của sách in năm 2026 dùng ở câu riêng (Phiên BS6-lsdl-b): Bài 19 (Thánh địa Mỹ Sơn được ghi danh là Di sản văn hoá thế giới
-   năm 1999, hình 6), Bài 24 (rừng mưa nhiệt đới có 4 – 5 tầng; mỗi năm mất khoảng 130 nghìn km² rừng nhiệt đới; rừng A-ma-dôn tạo ra
-   khoảng 20% lượng oxy), Bài 25 (rừng Tai-ga chiếm 9% diện tích Trái Đất), Bài 27 (năm 2018 thế giới có 7,6 tỉ dân) */
-const SO_LIEU = { mySon: 1999, tang: "4 – 5", matRung: 130, oxy: 20, taiGa: 9, danSo2018: "7,6" };
+   năm 1999, hình 6), Bài 24 (rừng mưa nhiệt đới có 4 – 5 tầng; mỗi năm mất khoảng 130 nghìn km² rừng nhiệt đới), Bài 25 (rừng Tai-ga
+   chiếm 9% diện tích Trái Đất), Bài 27 (năm 2018 thế giới có 7,6 tỉ dân) */
+const SO_LIEU = { mySon: 1999, tang: "4 – 5", matRung: 130, taiGa: 9, danSo2018: "7,6" };
 /* vĩ độ gần đúng (°B) của vùng có kinh đô Chăm-pa (Bài 19): trước thế kỉ VIII và thế kỉ IX ở vùng Đà Nẵng, thế kỉ VIII ở vùng Khánh Hoà */
 const KINH_DO = { "thành phố Đà Nẵng": 15.9, "tỉnh Khánh Hoà": 12.2 };
 
@@ -237,8 +238,9 @@ const CHECKS = [
     const v = docMatDo(q.svg), it = v[0], nhieu = v[v.length - 1];
     const xs = q.x.toLowerCase(); // “Đồng bằng ven biển có mật độ trên 200 người/km², đồi và cao nguyên từ 10 đến 200 người/km², …”
     v.forEach((x) => { const t = x.ten.toLowerCase().replace(", ", " và "), l = x.lop.toLowerCase(); assert.ok(xs.includes(`${t} có mật độ ${l}`) || xs.includes(`${t} ${l}`), "lời giải ghi đúng bậc mật độ của " + x.ten); });
-    assert.ok(q.o.includes(`Vùng ${it.ten.toLowerCase()} có mật độ dân số cao nhất đảo, ${nhieu.ten.toLowerCase()} thấp nhất`), "lựa chọn sai: đảo ngược hai vùng");
-    return `Dân cư phân bố không đều: đông nhất ở ${nhieu.ten.toLowerCase()}, thưa nhất ở vùng ${it.ten.toLowerCase()}`; } },
+    const cau = (a, b) => `${a.ten} đông dân nhất, ${b.ten.toLowerCase()} thưa dân nhất`;
+    assert.ok(q.o.slice(1).includes(cau(it, nhieu)), "lựa chọn sai: đảo ngược hai vùng");
+    return cau(nhieu, it); } },
   { id: L.de2, has: "Mật độ dân số của vùng M gấp bao nhiêu lần", right: (q) => {
     const v = [...q.q.matchAll(/Vùng ([MN]) có diện tích ([\d ]+) km², số dân ([\d ]+) người/g)].map((m) => ({ s: val(m[2]), d: val(m[3]) }));
     assert.equal(v.length, 2); const [m, n] = v.map((x) => x.d / x.s); assert.ok(Number.isInteger(m) && Number.isInteger(n) && Number.isInteger(m / n));
@@ -251,8 +253,6 @@ const CHECKS = [
     assert.equal(+m[1], SO_LIEU.matRung, "diện tích mất mỗi năm đúng sách"); const v = +m[1] * 1000 * +m[2];
     assert.ok(q.unit === "km²" && q.x.includes(`${vn(+m[1] * 1000)} × ${m[2]} = ${vn(v)}`), "lời giải đổi ra km² rồi nhân"); return v; } },
   { id: L.pool, has: "thường có khoảng bao nhiêu tầng cây", right: () => SO_LIEU.tang + " tầng" },
-  { id: L.pool, has: "lượng oxy cho Trái Đất", right: (q) => {
-    assert.ok(q.q.includes(`khoảng ${SO_LIEU.oxy}% lượng oxy`), "tỉ lệ oxy đúng sách"); return q.o[0]; } },
   { id: L.pool, has: "rừng Tai-ga chiếm khoảng bao nhiêu", right: () => `Khoảng ${SO_LIEU.taiGa}%` },
   { id: L.pool, has: "Năm 2018, số dân thế giới vào khoảng bao nhiêu", right: () => SO_LIEU.danSo2018 + " tỉ người" },
   { id: L.pool, has: "Nơi nào dưới đây không thể có rừng nhiệt đới", right: (q) => {
@@ -419,9 +419,22 @@ assert.deepEqual(thu([tim("Năm 905, người Việt giành lại"), gia(khac, "
 assert.deepEqual(thu([tim("Một xã có 18 000 người"), gia(khac, "Mật độ là 400 người/km².")]), ["400"]);
 assert.deepEqual(thu([tim("Nối mỗi cuộc khởi nghĩa"), gia(khac, "Khởi nghĩa Bà Triệu chống nhà Ngô.")]), ["Khởi nghĩa Bà Triệu → Nhà Ngô"]);
 assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), gia(khac, "Nước Lâm Ấp ra đời năm 192.")]), ["Lâm Ấp"]);
-/* ---------- kho GDCD: luật chung của các kho viết trước khi có những luật này (Phiên RS6-2; các bước ở đầu tests/luat-kho.js) ---------- */
+/* ---------- luật chung của các kho viết trước khi có những luật này (kho GDCD: Phiên RS6-2; kho Lịch sử và Địa lí: Phiên RS6-3; các bước ở đầu
+   tests/luat-kho.js) ---------- */
 {
   const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "lsdl6-ck2"), {
+    // cách nói chung, có ở câu hỏi về việc khác
+    cumChung: ["do người Việt", "của con người", "khí hậu của", "có những loài", "Đông Nam Á"],
+    // tên riêng nhiều chữ tính là một từ; lời dặn chung của câu có biểu đồ, tên việc ở Bài 30 của sách
+    gop: ["Mai Thúc Loan"],
+    boQua: ["số liệu tự đặt", "nhận xét nào đúng", "Biểu đồ dưới đây cho biết số dân", "khai thác thông minh tài nguyên thiên nhiên"],
+    // đã xem (Phiên RS6-3): câu kia không nói đáp án
+    daXem: [
+      "de2#4 → de1#5: người việt học", "de2#5 → de1#5: người việt học", // học chữ, học lễ nghi; de1#5 hỏi cách người Việt đón tết
+      "de2#23 → de1#23: trồng lúa nước" // vùng đồi núi không hợp trồng lúa nước; de1#23 hỏi vùng đồng bằng thấp
+    ]
+  });
   KL.soatKho(KL.moKho(BANKS, "gdcd6-ck2"), {
     cumChung: ["với bố mẹ", "kể với bố", "trẻ em được", "cho học sinh", "là nghĩa vụ", "được đi học", "đều có quyền", "theo pháp luật", "được chăm sóc", "chăm sóc sức", "sóc sức khoẻ", "chính quyền xã", "sinh ra ở"],
     // tên văn bản, tên quyền, tên tổ chức viết đúng như luật
