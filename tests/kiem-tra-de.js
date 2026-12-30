@@ -835,7 +835,7 @@ const soatNhom = (nhom, kho) => {
    tiếp", chủ đề gợi ý của Hôm nay đi theo danh mục, nên phần nhắc lại lớp 10, 11 phải theo lớp, theo chương như bảng. So thẳng với bảng, không
    qua chuDe. Nhóm chưa có trong danh mục thì bỏ qua (soChuDe báo thiếu). */
 const soatThuTu = (muc, nhom) => Object.entries(nhom || {}).flatMap(([f, l]) => {
-  const ten = [...new Set(l.map((x) => topicOf(x.t)))], co = ((muc || {})[f] || []).map((x) => x[0]).filter((t) => ten.includes(t));
+  const ten = [...new Set((Array.isArray(l) ? l : []).map((x) => topicOf(x && x.t)))], co = ((muc || {})[f] || []).map((x) => x[0]).filter((t) => ten.includes(t));
   const dung = ten.filter((t) => co.includes(t)), i = co.findIndex((t, k) => t !== dung[k]);
   return i < 0 ? [] : [`${f}: chủ đề nhóm không theo thứ tự của bảng nhóm: chỗ thứ ${i + 1} là "${co[i]}", theo bảng là "${dung[i]}"`];
 });
