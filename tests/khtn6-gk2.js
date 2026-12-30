@@ -340,22 +340,22 @@ const CHECKS = [
 /* Câu đã sửa ở Phiên RS6-3 còn lại: [đoạn chữ của đề, đáp án]. Đáp án là chữ của lựa chọn đúng, của câu điền; kiểu Đ/S của câu bốn ý; mảng: đoạn chữ
    của từng ô theo đúng thứ tự (sắp xếp), của từng ô cột phải (nối cột). */
 const DAP_AN = [
-  ["ngựa và lừa cũng là hai loài rất gần nhau", "giống"], ["tìm thấy một loài ếch lạ trong rừng", "gần gũi với những loài nào"], ["Oryza sativa", "Oryza là tên chi, sativa là tên loài"],
+  ["như đơn vị chứa hai loài ngựa và lừa", "giống"], ["tìm thấy một loài ếch lạ trong rừng", "gần gũi với những loài nào"], ["Oryza sativa", "Oryza là tên chi, sativa là tên loài"],
   ["Hồ sơ phân loại của cây cà phê chè", ["Giới", "Ngành", "Lớp", "Bộ", "Họ", "Chi", "Loài"]], ["bên trong chưa có nhân hoàn chỉnh", "Giới Khởi sinh"], ["Nấm men và nấm rơm cùng thuộc giới Nấm", "Nấm men đơn bào, nấm rơm đa bào"],
   ["bỏ câu hỏi “Cây cao hơn 1 mét?”", "thay đổi khi cây lớn lên"], ["Rễ lạc có nhiều nốt nhỏ chứa vi khuẩn", "SĐĐS"], ["Nồi canh ăn thừa để hở", ["vừa sôi", "nguội dần", "sinh sản rất nhanh", "phải đổ bỏ"]],
   ["nối nhau thành chuỗi như chuỗi hạt", "Liên cầu khuẩn"], ["thuốc kháng sinh X", "nay chịu được thuốc X"], ["bị đầy bụng, khó tiêu dù bệnh đã khỏi", "diệt cả những vi khuẩn có lợi"], ["Lan và Hoa pha sữa chua", "Ở chỗ lạnh, vi khuẩn lactic hoạt động rất chậm"],
   ["Thể thực khuẩn T4", "hỗn hợp"], ["phá thành tế bào của chúng", "chưa có cấu tạo tế bào"], ["bé Na 4 tháng tuổi", "Đeo khẩu trang, rửa tay"], ["chỉ gây bệnh cho sâu xanh", "ĐSĐS"], ["Bé Bi tiêm vaccine sởi", "“tập” chống virus sởi"],
-  ["Muốn nhìn thấy virus cúm", "điện tử"], ["Đậu mùa là bệnh do virus", "Vaccine đã được tiêm rộng khắp"], ["Phóng to con trùng giày", "Bơi đi trong nước"], ["trùng giày bơi vụt qua liên tục", "thả vài sợi bông"],
+  ["Muốn nhìn thấy virus cúm", "điện tử"], ["Đậu mùa là bệnh do virus", "Vaccine đã được tiêm rộng khắp"], ["Phóng to con trùng giày", "Bơi đi trong nước"], ["sinh vật nhỏ xíu cứ vụt qua liên tục", "thả vài sợi bông"],
   ["lấy một giọt nước ao soi dưới kính hiển vi", "SĐSĐ"], ["lây qua vết đốt của muỗi Anophen", "vũng nước cho muỗi đẻ trứng"], ["Nối mỗi bệnh với cách phòng bệnh chủ yếu", ["Ăn chín, uống sôi", "Giữ da sạch", "Tiêm phòng cho chó, mèo", "Chải răng"]],
   ["Bột rau câu dùng để nấu thạch", "Tảo"], ["Nhiều khả năng Tí mắc bệnh nào", "Bệnh kiết lị"], ["Hai lọ nuôi trùng roi, trùng giày", "Đun sôi đã làm chết các trùng"], ["chảy vào ao nhà ông Ba", "Tảo sinh sôi quá nhanh"],
   ["Nấm kim châm, nấm đùi gà", "Nấm đảm"], ["mọc đầy mộc nhĩ", "ĐSĐS"], ["bác Tám hái một rổ nấm lạ", "Không ăn"], ["Địa y gồm nấm và tảo sống chung", "SĐĐS"], ["trồng nấm sò trong các bịch mùn cưa", ["Trộn mùn cưa", "Hấp nóng", "bịch nguội hẳn", "Phun nước giữ ẩm"]],
-  ["Khi làm tương", "Biến đổi chất trong xôi"], ["Bà cất lạc", "Phơi thật khô"], ["Củ su hào mọc trên mặt đất", "Thân cây"], ["Một bể kính có cá, ốc và nhiều rong", "ĐĐSĐ"], ["trồng một hàng trúc đào", "có chất độc"],
+  ["Khi làm tương", "Biến tinh bột trong xôi"], ["Bà cất lạc", "Phơi thật khô"], ["Củ su hào mọc trên mặt đất", "Thân cây"], ["Một bể kính có cá, ốc và nhiều rong", "ĐĐSĐ"], ["trồng một hàng trúc đào", "có chất độc"],
   ["mái hiên lợp tôn", "thoát hơi nước"], ["ngựa vằn ăn cỏ, sư tử ăn ngựa vằn", "cũng cần thực vật để sống"], ["gọi đó là “quả thông”", "không có quả bọc"], ["về động vật có xương sống đúng hay sai", "SĐSĐ"],
-  ["nhiều hạt trắng đục nhỏ như hạt gạo", "ấu trùng sán dây"], ["hình như chiếc ô", "Ruột khoang"], ["Ăn cá đuối kho", "sụn"], ["thả vịt chạy trên ruộng", "ăn bớt ốc bươu vàng"], ["thân mỏng như chiếc lá nhỏ", "Giun dẹp"],
-  ["chỉ có ở các loài chim", "lông vũ"], ["Con đỉa có thân mềm", "Giun đốt"], ["Một cây sung non", "Chim, dơi ăn quả"], ["khu vườn nào có đa dạng sinh học cao hơn", "Số loài sinh vật"], ["rùa tai đỏ, một loài rùa từ nước ngoài", "giành thức ăn, chỗ ở"],
-  ["Vườn quốc gia Cúc Phương", "Giữ gìn các loài sinh vật"], ["Làng A chỉ gieo một giống lúa", "có thể có giống chống được bệnh"], ["Voi ma mút", "tuyệt chủng"], ["bị chặt để trồng toàn bạch đàn", "SĐSĐ"],
-  ["Nhãn này còn thiếu thông tin nào", "Nơi lấy mẫu và ngày lấy mẫu"], ["sâu róm có lông gây ngứa", "Dùng panh kẹp"], ["bướm đã bay mất", "Khoá miệng vợt"], ["muốn làm tập san giới thiệu", "nhóm phân loại hoặc môi trường sống"],
-  ["Các số 3 và 9 cho biết điều gì", "Số lượng cá thể và kích thước"], ["Bộ trang phục nào phù hợp nhất", "giày kín và mũ"], ["nhiều đốm nâu nhỏ chứa bào tử", "Dương xỉ"], ["Con chấy sống trên da đầu", "Trên cơ thể một loài khác"]
+  ["nhiều hạt trắng đục nhỏ như hạt gạo", "ấu trùng sán dây"], ["giống một chiếc ô", "Ruột khoang"], ["Ăn cá đuối kho", "sụn"], ["thả vịt chạy trên ruộng", "ăn bớt ốc bươu vàng"], ["thân mỏng như chiếc lá nhỏ", "Giun dẹp"],
+  ["chỉ có ở các loài chim", "lông vũ"], ["Con đỉa có cơ thể mềm", "Giun đốt"], ["Một cây sung non", "Chim, dơi ăn quả"], ["khu vườn nào có đa dạng sinh học cao hơn", "Số loài sinh vật"], ["rùa tai đỏ, một loài rùa từ nước ngoài", "giành thức ăn, chỗ ở"],
+  ["Vườn quốc gia Cúc Phương", "Giữ gìn các loài sinh vật"], ["Làng A chỉ gieo một giống lúa", "có thể có giống chống được bệnh"], ["Voi ma mút", "tuyệt chủng"], ["bị chặt hết để trồng toàn bạch đàn", "SĐSĐ"],
+  ["Nhãn này còn thiếu những thông tin nào", "Nơi lấy mẫu và ngày lấy mẫu"], ["sâu róm có lông gây ngứa", "Dùng panh gắp"], ["bướm đã bay mất", "Khoá miệng vợt"], ["muốn làm tập san để người xem", "nhóm phân loại hoặc môi trường sống"],
+  ["Các số 3 và 9 cho biết điều gì", "Số lượng cá thể và kích thước"], ["Bộ trang phục nào phù hợp nhất", "giày kín và mũ"], ["nhiều đốm nâu nhỏ chứa bào tử", "Dương xỉ"], ["Con chấy được ghi vào mục nào", "Trên cơ thể một loài khác"]
 ];
 
 const pool = bank(POOL);
@@ -444,7 +444,7 @@ assert.ok(mine.every((q) => seen.has(Quiz.key(q))), "400 lần rút thử phải
     cumChung: ["loài sinh vật", "vi khuẩn gây", "vi khuẩn lactic", "những vi khuẩn", "môi trường sống"],
     boQua: ["Mỗi ý sau đúng hay sai", "Hình dưới là sơ đồ"],
     // đã xem (Phiên RS6-3): câu kia chỉ gọi tên (lựa chọn sai, tên bệnh ở cột trái, bộ phận của vi khuẩn), không nói đáp án
-    daXem: ["de1#5 → de1#9: thành tế bào", "de1#6 → nn#6: khuẩn có lợi", "de1#6 → nn#6: vi khuẩn có", "nn#6 → de2#6: khuẩn gây bệnh", "nn#12 → nn#37: bệnh kiết lị", "nn#13 → nn#37: bệnh kiết lị",
+    daXem: ["de1#5 → de1#9: thành tế bào", "de1#6 → nn#6: khuẩn có lợi", "de1#6 → nn#6: vi khuẩn có", "nn#6 → de2#6: khuẩn gây bệnh", "nn#13 → nn#37: bệnh kiết lị",
       "nn#20 → de2#19: ruột khoang", "de2#19 → nn#20: giun dẹp", "nn#22 → nn#20: giun dẹp", "nn#20 → nn#22: giun đốt", "nn#3 → nn#4: có chân"]
   });
 }

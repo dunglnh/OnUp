@@ -270,13 +270,13 @@ const CHECKS = [
     assert.ok(q.x.includes(`${vao.gt} − ${ra.filter((m) => m.gt != null).map((m) => m.gt).join(" − ")} = ${kq}`), "lời giải ghi phép trừ");
     return kq;
   } },
-  { id: DE1, has: "Hình bên là hình dạng Mặt Trăng", right: (q) => TUAN[docMatTrang(q.svg)] },
+  { id: DE1, has: "Hình dưới là hình dạng Mặt Trăng", right: (q) => TUAN[docMatTrang(q.svg)] },
   { id: DE2, has: "cắm một chiếc cọc thẳng đứng giữa sân", right: (q) => {
-    // bốn ô ứng với bóng lúc 7, 9, 12, 16 giờ: dài ngả tây, ngắn hơn vẫn ngả tây, ngắn nhất, dài ra ngả đông
+    // bốn ô ứng với bóng lúc 7, 9, 12, 16 giờ: dài ngả tây, khá ngắn ngả tây, ngắn nhất, khá dài ngả đông
     const [s, g, t, c] = [7, 9, 12, 16].map(BONG);
     assert.ok(s.phia === "tây" && g.phia === "tây" && g.dai < s.dai && c.phia === "đông" && c.dai > t.dai, "bóng theo giờ");
     for (let h = 6.5; h <= 17.5; h += 0.25) assert.ok(BONG(h).dai >= t.dai, "bóng ngắn nhất lúc giữa trưa");
-    return ["Bóng dài, ngả về phía " + s.phia, "Bóng ngắn hơn, vẫn ngả về phía " + g.phia, "Bóng ngắn nhất trong ngày", "Bóng dài dần ra, ngả về phía " + c.phia];
+    return ["Bóng dài, ngả về phía " + s.phia, "Bóng khá ngắn, ngả về phía " + g.phia, "Bóng ngắn nhất trong ngày", "Bóng khá dài, ngả về phía " + c.phia];
   } },
   { id: POOL, has: "hành tinh nào có nhiệt độ cao hơn", right: (q) => {
     const thuTu = docHanhTinh(q.svg);
@@ -305,9 +305,9 @@ const CHECKS = [
 // câu viết lại ở Phiên RS6-3 không có phép tính: [đoạn chữ của đề, đoạn chữ của lựa chọn đúng]
 const DAP_AN = [
   ["chạy mãi mà không cần nhiên liệu", "năng lượng không thể tự sinh ra"], ["có chỗ vỏ chuyển sang màu xanh", "Không ăn"], ["có một chiếc lò xo nhỏ ở bên trong", "bút bi bấm"], ["Rêu và dương xỉ giống nhau", "sinh sản bằng bào tử"],
-  ["Lực đàn hồi của lò xo kéo tay Hoa", "Sang bên trái"], ["Sàn gạch men và đế giày", "lồi lõm rất nhỏ"], ["Một mỏ than đã khai thác hết", "hàng triệu năm"], ["để pha một cốc trà", "vừa đủ pha trà"],
-  ["ưu điểm của bình này", "Không tốn tiền điện"], ["Hôm nay có nhật thực", "có thể làm hỏng mắt"], ["Lớp 6A đi thăm một đài thiên văn", "qua kính thiên văn lớn"], ["treo vào cân một bao gạo 15 kg", "không co lại được"],
-  ["đưa khách đi ngắm rừng", "Phục vụ du lịch"], ["hàng cây phi lao", "Chắn gió, giữ cát"], ["thùng nuôi ong trong vườn nhãn", "thụ phấn"], ["Một vùng đầm lầy bị khô cạn", "chết hoặc bỏ đi"], ["đi từ vật này sang vật kia bằng cách truyền nhiệt", "túi chườm nóng"], ["Khi đốt một đống lửa trại", "Năng lượng nhiệt và năng lượng ánh sáng"]
+  ["Lực đàn hồi của lò xo kéo tay Hoa", "Sang bên trái"], ["đẩy quyển vở trượt trên bàn", "lồi lõm rất nhỏ"], ["Một mỏ than đã khai thác hết", "hàng triệu năm"], ["cần nước sôi để pha trà", "vừa đủ dùng rồi đun sôi một lần"],
+  ["ưu điểm của bình này", "Không tốn tiền điện"], ["Hôm nay có nhật thực", "có thể làm hỏng mắt"], ["Lớp 6A đi thăm một đài thiên văn", "qua một ống kính rất lớn"], ["treo vào cân một bao gạo 15 kg", "không co lại như cũ"],
+  ["đưa khách đi ngắm rừng", "Phục vụ du lịch"], ["hàng cây phi lao", "Chắn bớt gió, giữ cát"], ["thùng nuôi ong trong vườn nhãn", "thụ phấn"], ["Một vùng đầm lầy bị khô cạn", "ếch bỏ đi nơi khác"], ["đi từ vật này sang vật kia bằng cách truyền nhiệt", "túi chườm nóng"], ["Khi đốt một đống lửa trại", "Năng lượng nhiệt và năng lượng ánh sáng"]
 ];
 
 const pool = bank(POOL);
