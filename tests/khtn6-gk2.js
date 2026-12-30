@@ -11,7 +11,7 @@
 // Phiên BS6-khtn thêm 22 câu riêng (sau 26 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở
 // THEM, chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 6, câu trùng tính một lần); khoá lưỡng phân mới (tra con
 // dơi theo khoá bốn con vật, bảng CON2) và câu tách gà với vịt (bảng GA_VIT) đọc lại bằng code.
-// Phiên RS6-3 (rà soát đợt 2, viết lại 77 câu): câu hỏi giới, ngành, lớp tính lại từ bảng phân loại LOAI (nhóm nào đủ, đếm con vật không có
+// Phiên RS6-3 (rà soát đợt 2, sửa 82 câu): câu hỏi giới, ngành, lớp tính lại từ bảng phân loại LOAI (nhóm nào đủ, đếm con vật không có
 // xương sống); cặp đặc điểm của khoá lưỡng phân thử với từng con vật ở DAC_DIEM; bệnh – tác nhân theo BENH; mô hình phóng to, số cây đủ
 // oxygen tính lại từ số của đề; câu đã sửa còn lại so với DAP_AN (đoạn chữ của đề → chữ của đáp án đúng, thứ tự, kiểu Đ/S). Cả kho theo
 // luật chung ở tests/luat-kho.js: lựa chọn, kiểu Đ/S, chữ viết, dò lộ đáp án trong một đề, trong cùng chủ đề, so với sách và mọi kho khác
@@ -352,7 +352,7 @@ const DAP_AN = [
   ["Thể thực khuẩn T4", "hỗn hợp"], ["phá thành tế bào của chúng", "chưa có cấu tạo tế bào"], ["bé Na 4 tháng tuổi", "Đeo khẩu trang, rửa tay"], ["chỉ gây bệnh cho sâu xanh", "ĐSĐS"], ["Bé Bi tiêm vaccine sởi", "“tập” chống virus sởi"],
   ["Muốn nhìn thấy virus cúm", "điện tử"], ["Đậu mùa là bệnh do virus", "không còn người để lây sang"], ["Phóng to con trùng giày", "Bơi đi trong nước"], ["sinh vật nhỏ xíu cứ vụt qua liên tục", "thả vài sợi bông"],
   ["lấy một giọt nước ao soi dưới kính hiển vi", "SĐSĐ"], ["lây qua vết đốt của muỗi Anophen", "vũng nước cho muỗi đẻ trứng"], ["Nối mỗi bệnh với cách phòng bệnh chủ yếu", ["Ăn chín, uống sôi", "Giữ da sạch", "Tiêm phòng cho chó, mèo", "Chải răng"]],
-  ["Bột rau câu dùng để nấu thạch", "Tảo"], ["Nhiều khả năng bác mắc bệnh nào", "Bệnh sốt rét"], ["Hai lọ nuôi sinh vật tí hon", "Đun sôi đã làm chết sinh vật"], ["chảy vào ao nhà ông Ba", "Tảo sinh sôi quá nhanh"],
+  ["Bột rau câu dùng để nấu thạch", "Tảo"], ["Nhiều khả năng bác mắc bệnh nào", "Bệnh sốt rét"], ["Hai lọ nuôi sinh vật tí hon", "Đun sôi làm chết hết sinh vật"], ["chảy vào ao nhà ông Ba", "Tảo sinh sôi quá nhanh"],
   ["Nấm kim châm, nấm đùi gà", "Nấm đảm"], ["mọc đầy mộc nhĩ", "ĐSĐS"], ["bác Tám hái một rổ nấm lạ", "Không ăn"], ["Địa y gồm nấm và tảo sống chung", "SĐĐS"], ["trồng nấm sò trong các bịch mùn cưa", ["Trộn mùn cưa", "Hấp nóng", "bịch nguội hẳn", "Phun nước giữ ẩm"]],
   ["Khi làm tương", "Biến tinh bột trong xôi"], ["Bà cất lạc", "Phơi thật khô"], ["Củ su hào mọc trên mặt đất", "Thân cây"], ["Một bể kính có cá, ốc và nhiều rong", "ĐĐSĐ"], ["trồng một hàng trúc đào", "có chất độc"],
   ["mái hiên lợp tôn", "thoát hơi nước"], ["ngựa vằn ăn cỏ, sư tử ăn ngựa vằn", "cũng cần thực vật để sống"], ["gọi đó là “quả thông”", "không có quả bọc"], ["về các lớp động vật đúng hay sai", "SĐSĐ"],

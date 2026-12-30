@@ -16,7 +16,7 @@
 // THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của KHTN 6); tính lại chiều
 // dài ban đầu của lò xo, khoảng cách vạch chia của cân lò xo tự làm, lực hấp dẫn trên Hoả tinh và vật đo được bằng lực kế có GHĐ cho
 // trước; dò lộ xét thêm mọi cặp câu cùng chủ đề (đề “Ôn chủ đề” rút chung cả chủ đề).
-// Phiên RS6-3 (rà soát đợt 2, sửa 33 câu): thứ tự bóng của chiếc cọc tính từ độ cao Mặt Trời ở vĩ độ Hà Nội trong ngày (BONG), thứ tự thiên thể tính từ
+// Phiên RS6-3 (rà soát đợt 2, sửa 53 câu): thứ tự bóng của chiếc cọc tính từ độ cao Mặt Trời ở vĩ độ Hà Nội trong ngày (BONG), thứ tự thiên thể tính từ
 // bán kính (BAN_KINH), lớp của bốn con vật tên “cá …” theo bảng LOP; câu viết lại còn lại so với DAP_AN. Cả kho theo luật chung ở
 // tests/luat-kho.js, dò lộ cả với câu Thực vật, Động vật, Đa dạng sinh học của giữa kì II (DO_LO=1, DO_SACH=1, DO_KHO=1 in thêm).
 // Chạy: node tests/khtn6-ck2.js → in MATH OK.
@@ -256,8 +256,8 @@ const CHECKS = [
     assert.ok(q.x.includes(`${E} − ${u} = ${E - u}`), "lời giải ghi phép trừ");
     return E - u;
   } },
-  { id: POOL, has: "một chiếc máy mài mỗi giây biến năng lượng điện thành", right: (q) => {
-    const [u, h, t] = so(q, /thành (\d+) J động năng của đá mài và (\d+) J năng lượng nhiệt, năng lượng âm\. Trong (\d+) giây/);
+  { id: POOL, has: "mỗi giây một chiếc máy mài biến năng lượng điện thành", right: (q) => {
+    const [u, h, t] = so(q, /thành (\d+) J động năng của đá mài và tổng cộng (\d+) J năng lượng nhiệt, năng lượng âm\. Trong (\d+) giây/);
     const kq = (u + h) * t;
     assert.ok(q.x.includes(`${u} + ${h} = ${u + h}`) && q.x.includes(`${u + h} × ${t} = ${String(kq).replace(/\B(?=(\d{3})+$)/g, " ")}`), "lời giải ghi hai phép tính");
     return kq;

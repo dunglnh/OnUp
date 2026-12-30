@@ -143,7 +143,7 @@ const docDoi = (svg) => {
   assert.deepEqual(Object.keys(out).sort(), ["1", "2", "3", "4", "5"], "năm đới đánh số 1–5");
   return out;
 };
-const DAC_DIEM = { "nóng": "Nóng quanh năm; mưa nhiều hay ít làm cảnh vật khác nhau", "ôn hoà": "Thời tiết đổi rõ theo bốn mùa xuân, hạ, thu, đông", "lạnh": "Giá lạnh quanh năm, nơi lạnh nhất Trái Đất" };
+const DAC_DIEM = { "nóng": "Nóng quanh năm; có nơi mưa nhiều, có nơi mưa ít", "ôn hoà": "Thời tiết đổi rõ theo bốn mùa xuân, hạ, thu, đông", "lạnh": "Giá lạnh quanh năm, nơi lạnh nhất Trái Đất" };
 
 /* Mặt cắt bãi cọc: thang độ cao bên trái (số nguyên, text-anchor="end", ngay cạnh vạch), cọc là đa giác tô ink (đầu cọc là điểm cao
    nhất), mực nước là đường kẻ ngang nét đứt màu acc với tên ghi ngay trên đường (cao hơn 6 đơn vị). Trả về độ cao (m). */
