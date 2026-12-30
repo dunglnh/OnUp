@@ -23,6 +23,9 @@
    - cụm bỏ qua của script giữ kho khác: câu trùng tests/toan9-vao10.js chỉ ở cụm chung của nó (danh sách tên CUM_CHUNG: PR #575) thì không báo, trùng thật thì
      vẫn báo;
    - BUOC của tests/e2e.js (Phiên 9am, L78; tests/chay-buoc.js): cắt riêng được từng bước, số dòng giữ nguyên, tên gõ sai thì báo.
+   - tests/luat-kho.js (Phiên RS6-2): kho GDCD 6 giữa kì II không lỗi; cài lỗi (đáp án dài hơn hẳn, dài nhất ở quá nhiều câu, ba lựa chọn sai cùng mở đầu, kiểu
+     Đ/S, dấu thanh cũ, xưng “em”, nhắc phương án A, lời giải câu này nói đáp án câu kia, chép câu của kho khác) thì báo đúng lỗi đó.
+   - tests/doc-ta.js (Phiên RS6-2): câu phát âm, trọng âm, dạng của từ, điểm ngữ pháp, chữ trích đoạn đọc viết đúng thì qua, viết sai thì báo.
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
    tests/chay-mon.js chạy cả script này (Phiên 9ah). */
 "use strict";
@@ -151,6 +154,30 @@ try {
   assert.deepEqual([loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo ghét nhau."), loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo mà ghen nhau thôi.") !== "", loiLucBat("Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo sao ghét nhau.")],
     ["dòng 2 có 7 tiếng", true, "dòng 2 không vần với dòng trước"], "cau-them.js: luật lục bát");
   assert.ok(loiTuDo("một hai ba\nbốn năm sáu bảy\n\ntám chín\n\nmười một mười hai mười ba") === "" && loiTuDo("một hai ba\nbốn năm sáu") !== "", "cau-them.js: thơ tự do");
+  // luật chung của kho viết trước khi môn có script riêng (tests/luat-kho.js, Phiên RS6-2): kho đang có không lỗi; cài lỗi nào vào câu của kho GDCD 6 giữa kì II thì báo lỗi đó
+  const L = require("./luat-kho.js"), khoGD = () => L.moKho(N.napDe().filter((b) => /^[67]-gdcd\.js$/.test(b.file)), "gdcd6-gk2"), caLoi = (K) => L.loiLuaChon(K).loi.concat(L.loiDungSai(K), L.loiChu(K), L.loiDoan(K).loi);
+  assert.deepEqual(caLoi(khoGD()), [], "luat-kho.js: kho GDCD 6 giữa kì II không lỗi");
+  const loiCai = (doi) => { const K = khoGD(), truoc = L.doLo(K).concat(L.trungChuoi(K, 8, {})), q = K.cau.filter((x) => x.type === "mc"), t = K.cau.filter((x) => x.type === "tf4"); doi(q, t, K); return caLoi(K).concat(L.doLo(K), L.trungChuoi(K, 8, {})).filter((x) => !truoc.includes(x)).join("\n"); };
+  [["đáp án đúng dài hơn hẳn", (q) => { q[0].o[0] += ", làm ai đi qua đó cũng phải dừng lại rồi tìm đường khác để đi cho an toàn"; }],
+    ["ba lựa chọn sai cùng mở đầu bằng “Vì”", (q) => { q[0].o = ["Do trời mưa to", "Vì trời nắng to", "Vì trời đầy mây", "Vì trời trở gió"]; }],
+    ["đáp án đúng dài nhất ở", (q) => { q.forEach((x) => { x.o = [x.o[0] + "…"].concat(x.o.slice(1).map((o) => o.slice(0, 12) + o.length)); }); }],
+    ["bốn ý toàn Đ", (q, t) => { t[0].a = [true, true, true, true]; }], ["ý a của mọi câu bốn ý đều đúng", (q, t) => { t.forEach((x) => { x.a = [true].concat(x.a.slice(1)); }); }],
+    ["viết kiểu cũ", (q) => { q[1].x += " Giữ gìn sức khỏe."; }], ["gọi người làm bài là “bạn”", (q) => { q[1].q += " Em sẽ làm gì?"; }], ["nhắc vị trí của phương án", (q) => { q[1].x += " Vậy phương án A đúng."; }],
+    [": soạn sẵn sách", (q, t, K) => { K.tim("tiết kiệm sức lực").x += " Nên soạn sẵn sách vở từ hôm trước."; }],
+    ["gdcd7-", (q, t, K) => { q[2].x += " " + K.BANKS.find((b) => b.id === "gdcd7-gk2-de1").questions[0].q; }]
+  ].forEach(([cum, doi]) => assert.ok(loiCai(doi).includes(cum), `luat-kho.js phải báo “${cum}”`));
+  // phần Tiếng Anh (tests/doc-ta.js, Phiên RS6-2): câu đúng thì qua; đáp án phát âm sai, hai lựa chọn cùng hợp, phiên âm sai, hỏi lại một điểm ngữ pháp, dạng của từ sai, chữ trích không có trong đoạn thì báo
+  const TA = require("./doc-ta.js"), AM = { ready: "ˈredi", team: "tiːm", beach: "biːtʃ", clean: "kliːn", head: "hed", machine: "məˈʃiːn", garden: "ˈɡɑːdn", kitchen: "ˈkɪtʃɪn", window: "ˈwɪndəʊ" };
+  const khoTA = (ds) => ({ ma: "thử", p: { file: "thử" }, BANKS: [], cau: ds, d1: { questions: ds }, d2: { questions: [] }, ten: (q) => "de1#" + (ds.indexOf(q) + 1), doan: () => ({ text: "We swim in the sea." }) });
+  const ea = (o, x) => ({ topic: "Pronunciation", type: "mc", q: "Which word has the letters ea pronounced differently from the others?", o, x }), xEa = "In ready /ˈredi/, the letters ea are pronounced /e/. In team, beach and clean, they are pronounced /iː/.";
+  const un = (q, o) => ({ topic: "Unit 1 · Test", type: "mc", q, o, x: "" }), dien = (q, a) => ({ topic: "Unit 1 · Test", type: "fill", q: "Write the correct form of the verb in brackets. " + q, ans: [a], x: a + "." });
+  assert.equal(TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], xEa), { topic: "Pronunciation", type: "mc", q: "Choose the word with a different stress pattern.", o: ["machine", "garden", "kitchen", "window"], x: "" }]), AM), 2);
+  assert.equal(TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stopped"), dien("Did you ___ (swim) there?", "swim"), dien("If Nam ___ (not bring) it, we can't play.", "doesn't bring"), dien("This box is ___ (heavy) than that one.", "heavier")])), 4);
+  [["đáp án khác kết quả tính lại", () => TA.soatPhatAm(khoTA([ea(["team", "ready", "beach", "clean"], xEa)]), AM)], ["đúng một lựa chọn hợp, có 0", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "head", "clean"], xEa)]), AM)],
+    ["khác bảng", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], xEa.replace("ˈredi", "ˈriːdi"))]), AM)], ["lời giải nói “clean” có âm /e/", () => TA.soatPhatAm(khoTA([ea(["ready", "team", "beach", "clean"], "Ready and clean have the sound /e/.")]), AM)],
+    ["hỏi lại điểm so", () => TA.soatDiem(khoTA([un("a ___", ["so"]), un("b ___", ["so"])]), { de1: { 1: "so", 2: "so" }, de2: {} })], ["đáp án khác kết quả tính lại", () => TA.soatDang(khoTA([dien("Last week, the bus ___ (stop) here.", "stoped")]))],
+    ["không có trong đoạn đọc", () => TA.soatTrichDoc(khoTA([{ p: "a", x: "The text says: We swim in the lake." }]))]
+  ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-ta.js phải báo “${cum}”`));
 
   // cài lỗi
   const d = JSON.parse(JSON.stringify(require(goc))), qs = d.questions;
