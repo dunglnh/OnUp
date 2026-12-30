@@ -1957,7 +1957,7 @@
     const s = t.replace(new RegExp("^(?:" + ARROW_W + "|[•*–-])+\\s*"), "").replace(/^[([]\s*(?=đáp)/i, "").replace(/^(?:vậy|do đó|nên)[\s,]+/i, "");
     let m = /^(?:đáp\s*án(?:\s+(?:đúng|cần chọn|chính xác))*(?:\s+là)?|đ\/\s*[aá]|key|answers?|ans|trả\s*lời|đáp\s*số)\s*[:=]\s*(.*)$/i.exec(s)
       || /^(?:ĐA|Đ\.A)\s*[:.]\s*(.*)$/.exec(s) || /^đáp\s*án(?:\s+(?:đúng|cần chọn|chính xác))+\s+là\s+(.+)$/i.exec(s)
-      || /^(?:đáp\s*án|key|answer)(?:\s+là)?\s*[.–-]?\s*(\(?[A-H]\)?\s*(?:$|[.)–-](?!\s*(?:sai|loại|không đúng)).*))$/i.exec(s);
+      || /^(?:đáp\s*án|key|answer)(?:\s+là)?\s*[.–-]?\s*(\(?[A-H]\)?\s*(?:$|[.)–-](?!\s*(?:sai|loại|không đúng)).*)|[-−–]?\d[\d.,/]*(?:\s?\p{L}{1,3}[²³23]?)?)$/iu.exec(s);
     if (m) return (/^[^([]*[)\]]$/.test(m[1]) ? m[1].slice(0, -1) : m[1]).trim(); // "(Đáp án: B)"
     m = /^(?:ta\s+)?chọn(?:\s+(?:đáp\s*án|phương\s*án|câu|ý))?\s*:?\s*(\(?[A-H]\)?(?![\p{L}\d]))(?!\s*(?:[,;/]|và|hoặc|hay)\s*[A-H](?![\p{L}\d]))(.*)$/iu.exec(s);
     return m ? (m[1] + m[2]).trim() : null;
@@ -2021,7 +2021,7 @@
   const isTitle = (t) => SEC_W.test(t) || TITLE_W.test(t);
   const ROMAN_W = /^[IVX]{1,4}\s*[.:)/–-]\s*\S/; // "I. Choose …": tên phần, hay phát biểu I, II, III của một câu (kindsW xét)
   // lời dẫn đoạn đọc chung: "Đọc đoạn văn sau và trả lời câu hỏi", "Dùng thông tin sau cho Câu 1 và Câu 2: …", "Read the passage and choose …"
-  const LEAD_W = /^(?:[*•–-]\s*)?(?:(?:[IVX]{1,4}|\d{1,2}|[A-H])\s*[.:)/–-]\s*|(?:từ\s+)?(?:câu|questions?|bài)\s*\d{1,3}\s*(?:[–-]|đến|to|and|và)\s*(?:câu\s*)?\d{1,3}\s*[:.)]\s*)?(?:(?:em\s+)?hãy\s+)?(?:đọc\s+(?:(?:thầm|kĩ|kỹ|hiểu|lại|và\s+\S+)\s+)*(?:các\s+|những\s+|một\s+)?(?:đoạn|bài|văn bản|câu chuyện|truyện|thông tin|mẩu|ngữ liệu|khổ|phần|bảng|tư liệu|tài liệu)|dựa vào\s+(?:các\s+)?(?:đoạn|thông tin|bài|văn bản|tư liệu|bảng|dữ kiện)|(?:cho|sử dụng|dùng)\s.{3,80}(?:trả lời|làm|cho)\s+(?:các\s+)?câu|read\s+(?:the|this|these)\s+(?:following\s+)?(?:passage|text|paragraph|story|letter|e-?mail|article|advertisement|notice|conversation|dialogue|extract|information|announcement|leaflet|poem))(?=.*(?:sau|dưới đây|trả lời|thực hiện|hoàn thành|following|below|answer|choose|mark|:))/i;
+  const LEAD_W = /^(?:[*•–-]\s*)?(?:(?:[IVX]{1,4}|\d{1,2}|[A-H])\s*[.:)/–-]\s*|(?:từ\s+)?(?:câu|questions?|bài)\s*\d{1,3}\s*(?:[–-]|đến|to|and|và)\s*(?:câu\s*)?\d{1,3}\s*[:.)]\s*)?(?:(?:em\s+)?hãy\s+)?(?:đọc\s+(?:(?:thầm|kĩ|kỹ|hiểu|lại|và\s+\S+)\s+)*(?:các\s+|những\s+|một\s+)?(?:đoạn|bài|văn bản|câu chuyện|truyện|thông tin|mẩu|ngữ liệu|khổ|phần|bảng|tư liệu|tài liệu)|dựa vào\s+(?:các\s+)?(?:đoạn|thông tin|bài|văn bản|tư liệu|bảng|dữ kiện)|(?:cho|sử dụng|dùng)\s.{3,80}(?:trả lời|làm|cho)\s+(?:các\s+)?câu|read\s+(?:the|this|these|an?)\s+(?:[\w-]+\s+){0,4}?(?:passage|text|paragraph|story|letter|e-?mail|article|advertisement|notice|sign|conversation|dialogue|extract|information|announcement|leaflet|poster|poem|entry|lines|sentences|blog|diary|recipe|menu|timetable|schedule)s?)(?=.*(?:sau|dưới đây|trả lời|thực hiện|hoàn thành|following|below|answer|choose|mark|complete|fill|decide|:))/i;
   const TELL_W = /^(?:[*•–-]\s*)?(?:(?:em\s+)?hãy\s+)?(?:khoanh|chọn|điền|nối|đánh dấu|đúng ghi|ghi đúng|trả lời|thí sinh|học sinh|choose|circle|mark|fill|complete|match|listen|look|put|find|rewrite|reorder|rearrange|give|supply|underline|odd one out|write)(?!\p{L})/iu; // lời dặn làm bài
   const END_W = /^[\s*=_–—.-]*(?:hết|the end|end)[\s*=_–—.!-]*$/i;
   const FOOT_W = /^\(?\s*(?:cán bộ coi thi|giám thị|thí sinh không|học sinh không được|họ,? (?:và )?tên|họ tên|số báo danh|sbd\s*:|chữ k[íý]|mã đề|đề\s+(?:thi\s+|kiểm tra\s+|này\s+)?(?:gồm|có)\s+\d+\s+(?:trang|câu)|trang\s+\d+\s*(?:$|[/–-]))/i;
@@ -2094,7 +2094,7 @@
       if (/^<svg/i.test(t)) { r.svg.push(t); return; }
       const lv = /^Mức(?:\s+độ)?\s*:\s*(.+)$/i.exec(t), f = lv && LV_WORDS.find(([, re]) => re.test(lv[1].trim().toLowerCase().replace(/\.$/, "")));
       if (f) { r.tags.lv = f[0]; return; }
-      const s = SOL_W.exec(t);
+      const s = !(g.key && !k && /^(?:explanation|solution)s?$/i.test(t)) && SOL_W.exec(t); // "24. explanation" ở mục đáp án là đáp án
       if (s) { st = "sol"; t = t.slice(s[0].length); if (!t) return; }
       const a = /^đáp\s*số/i.test(t) && (st === "sol" || (g.key && main.length)) ? null : ansLine(t); // "Đáp số" cuối bài giải là lời giải
       if (a != null) { if (a && !DOTS_W.test(a)) r.ans.push(a); st = a ? "sol" : "wait"; return; }
@@ -2190,7 +2190,7 @@
     const S = flat(r.S.replace(/^[→⇒]\s*/, "")), B = blanksW(S), tf1 = TF_APP.exec(S), kb = keyBlank(S, true);
     // mục đáp án: số, hay chữ ngắn của câu không ghi điểm, là đáp án; câu tự luận, câu ghi điểm thì chữ ở đó là gợi ý để tự chấm
     const kv = !k || k.lab ? [] : k.ans.length ? k.ans : k.S && !/\n/.test(k.S) && !k.sol.length && (numW(k.S) || B.length || (!loose && k.S.length <= 40)) ? [k.S] : [];
-    if (k && !k.lab && !kv.length && k.S && !r.sol.length) xs = k.S.split("\n").concat(k.sol);
+    if (k && k.S && !kv.length && !r.sol.length) xs = k.S.split("\n").concat(k.sol);
     const v = r.ans[0] || kv[0] || "", num = numW(v), one = tfList(v), isEssay = /^\(?tự luận\)?$/i.test(v);
     const essay = () => {
       if (v && !isEssay) xs = [v].concat(r.ans.slice(1), xs);
@@ -2261,7 +2261,8 @@
     if (ls.some((t) => SOL_W.test(t) || isTitle(t) || (ansLine(t) != null && !/^đáp\s*số/i.test(t)))) return 0;
     const lab = labelsOf(S);
     if (lab && lab.any) return 0;
-    if (ls.some((t) => TF_APP.test(t)) || keyBlank(S, strict)) return 1;
+    const tf = ls.filter((t) => TF_APP.test(t)); // "a) Đúng: …" lẫn với "b) Chưa đúng: …", hay đứng một mình trong đề Word: là lựa chọn của một câu
+    if ((tf.length && ls.every((t) => !LB_W.test(t) || TF_APP.test(t)) && !(strict && tf.length === 1 && LB_W.test(tf[0]))) || keyBlank(S, strict)) return 1;
     if (ls.some((t) => /^Đáp số\s*:/i.test(t))) return 2;
     const g = {}, no = ls.filter((t) => /^\d+[).]\s+\S/.test(t));
     if (h) headTags(h.rest, g);
@@ -2271,7 +2272,8 @@
   /* appW: đánh dấu l.app các dòng để parse đọc như cũ (khối theo mẫu của app, "# chủ đề", "Đoạn đọc: … Hết đoạn"); false khi mọi khối có dấu hiệu đề Word đều theo mẫu của app */
   function appW(L) {
     const has = (re) => L.some((l) => re.test(l.t));
-    if (!L.some((l) => l.h || l.ab || (l.an && !/^đáp\s*số/i.test(l.t)) || isTitle(l.t)) && L.filter(gapN).length < 2 && !(has(/^\*?\s*\(?a\s?[.)/]/i) && has(/^\*?\s*\(?b\s?[.)/]/i))) return false;
+    const tagged = (l) => { const h = numHead(l.t), g = {}; return !!h && (headTags(h.rest, g), g.pts != null || !!g.lv); }; // "1. (1 điểm) …"
+    if (!L.some((l) => l.h || l.ab || (l.an && !/^đáp\s*số/i.test(l.t)) || isTitle(l.t) || tagged(l)) && L.filter(gapN).length < 2 && !(has(/^\*?\s*\(?a\s?[.)/]/i) && has(/^\*?\s*\(?b\s?[.)/]/i))) return false;
     for (let j = 0; j < L.length; j++) if (/^Đoạn đọc\s*:/i.test(L[j].t)) {
       const k = Math.max(j, L.findIndex((l, x) => x > j && /^Hết đoạn(\s+đọc)?\s*\.?$/i.test(l.t)));
       for (; j <= k; j++) L[j].app = 1;
@@ -2285,7 +2287,7 @@
       b.push(l);
     });
     const kind = (ls, strict) => appish(ls.map((x) => x.t), strict);
-    if (!blocks.some((ls) => !kind(ls) && ls.some((x) => x.h || x.ab || x.an || LB_W.test(x.t) || isTitle(x.t) || gapN(x)))) return false;
+    if (!blocks.some((ls) => !kind(ls) && ls.some((x) => x.h || x.ab || x.an || LB_W.test(x.t) || isTitle(x.t) || gapN(x) || tagged(x)))) return false;
     blocks.forEach((ls) => {
       const k = kind(ls, true); if (!k || (k === 2 && (ls[0].h || numHead(ls[0].t)))) return; // câu có số thứ tự mà ghi "Đáp số:": đọc như dòng đáp án
       ls.forEach((l) => { l.app = 1; if (l.h) l.o = l.h.rest; }); // bỏ "Câu 3." ở đầu, như các câu khác của đề
@@ -2438,7 +2440,7 @@
         if ((p && (p.length > 1 || m[1])) || cells(r)) return r;
         if (m[1] || /^(?:và|[–+&(-]|đề|môn|phần|chi tiết|tham khảo|kiểm tra|mã|trắc nghiệm|tự luận|biểu điểm|thang điểm|chấm)/i.test(m[2])) return "";
         // "Đáp án" đứng một mình: dòng sau là bảng, là câu khác thì là tên mục; là "B" thì là đáp án của câu đang mở
-        return !r && (pairsOf(nt) || numRow(nt) || cells(nt) || headOf(nt) || (nh && nh.n <= last) || isTitle(nt) || ROMAN_W.test(nt) || /^câu\s*[:|]?$/i.test(nt)) ? "" : null;
+        return !r && (!nt || pairsOf(nt) || numRow(nt) || cells(nt) || headOf(nt) || (nh && nh.n <= last) || isTitle(nt) || ROMAN_W.test(nt) || /^câu\s*[:|]?$/i.test(nt)) ? "" : null;
       }
       if (/^(?:hướng\s*dẫn\s*chấm|biểu\s*điểm|thang\s*điểm)/i.test(s)) return "";
       if (/^(?:hướng\s*dẫn\s*giải|lời\s*giải|giải)(?:\s*chi\s*tiết)?(?:\s+(?:đề|và)(?!\p{L}).*)?$/iu.test(s)) return nh && nh.n <= last ? "" : null;

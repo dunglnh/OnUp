@@ -249,34 +249,879 @@ B. 38
 C. 36
 D. 32. Đáp án: C`, ["mc | 6 × 6 bằng bao nhiêu? | 12 | *36 | 30 | 66", "mc | 72 : 2 bằng bao nhiêu? | 34 | 38 | *36 | 32"]);
 
+mau("đề Toán 4: tiêu đề hai cột, mức M1–M3, điền, Đúng ghi Đ, bảng đáp án trong hướng dẫn chấm", `PHÒNG GD&ĐT QUẬN SƠN TRÀ\tĐỀ KIỂM TRA CUỐI HỌC KÌ I
+TRƯỜNG TIỂU HỌC BIỂN XANH\tNĂM HỌC 2026 – 2027
+\tMôn: Toán – Lớp 4
+\tThời gian: 40 phút (không kể thời gian giao đề)
+Họ và tên: ……………………………………… Lớp: 4…
+Điểm\tLời nhận xét của thầy cô
+\t………………………………………………
+\t………………………………………………
+
+I. PHẦN TRẮC NGHIỆM: (4 điểm) Khoanh tròn vào chữ cái đặt trước câu trả lời đúng:
+Câu 1. (0,5 điểm – M1) Số “Bảy mươi hai nghìn không trăm linh năm” viết là:
+A. 72 005\tB. 72 050\tC. 7 205\tD. 720 005
+Câu 2. (0,5 điểm – M1) Chữ số 6 trong số 465 210 có giá trị là:
+A. 600\tB. 6 000\tC. 60 000\tD. 600 000
+Câu 3. (M2 – 0,5 điểm) Một hình chữ nhật có chiều dài 12 cm, chiều rộng 7 cm. Chu vi của hình đó là:
+A. 19 cm
+B. 38 cm
+C. 84 cm
+D. 38 cm2
+Câu 4 (1 điểm). Đúng ghi Đ, sai ghi S vào chỗ chấm:
+a) 5 tạ 7 kg = 570 kg …
+b) 3 giờ 15 phút = 195 phút …
+c) 2 m² 5 dm² = 205 dm² …
+d) 1 thế kỉ = 1 000 năm …
+Câu 5. (0,5 điểm) Điền số thích hợp vào chỗ chấm: 4 tấn 25 kg = ……… kg
+Câu 6: Góc nào lớn hơn góc vuông? (0,5 điểm)
+A. Góc nhọn          B. Góc tù
+C. Góc vuông         D. Góc có số đo 60°
+II. PHẦN TỰ LUẬN: (6 điểm)
+Câu 7. (2 điểm) Đặt tính rồi tính:
+a) 36 278 + 45 519\t\tb) 80 200 – 27 654
+c) 2 407 × 6\t\t\td) 9 135 : 5
+……………………………………………………………………………………
+……………………………………………………………………………………
+Câu 8. (2 điểm) Một đội công nhân hai ngày sửa được 1 260 m đường. Ngày thứ nhất sửa được nhiều hơn ngày thứ hai 180 m. Hỏi mỗi ngày đội đó sửa được bao nhiêu mét đường?
+Bài giải
+……………………………………………………………………………………
+……………………………………………………………………………………
+Câu 9. (2 điểm) Tính bằng cách thuận tiện nhất:
+a) 25 × 37 × 4
+b) 128 × 63 + 128 × 37
+--------------- Hết ---------------
+
+HƯỚNG DẪN CHẤM MÔN TOÁN LỚP 4
+I. TRẮC NGHIỆM (4 điểm)
+Câu\t1\t2\t3\t4\t5\t6
+Đáp án\tA\tC\tB\tS – Đ – Đ – S\t4025\tB
+II. TỰ LUẬN (6 điểm)
+Câu 7. Mỗi phép tính đúng được 0,5 điểm.
+a) 81 797\tb) 52 546\tc) 14 442\td) 1 827
+Câu 8.
+Ngày thứ nhất sửa được là: (1 260 + 180) : 2 = 720 (m)
+Ngày thứ hai sửa được là: 1 260 – 720 = 540 (m)
+Đáp số: 720 m; 540 m
+Câu 9. a) 25 × 37 × 4 = (25 × 4) × 37 = 100 × 37 = 3 700
+b) 128 × 63 + 128 × 37 = 128 × (63 + 37) = 128 × 100 = 12 800`, [
+  "mc | Số “Bảy mươi hai nghìn không trăm linh năm” viết là: | *72 005 | 72 050 | 7 205 | 720 005 @1",
+  "mc | Chữ số 6 trong số 465 210 có giá trị là: | 600 | 6 000 | *60 000 | 600 000 @1",
+  "mc | Một hình chữ nhật có chiều dài 12 cm, chiều rộng 7 cm. Chu vi của hình đó là: | 19 cm | *38 cm | 84 cm | 38 cm2 @2",
+  "tf4 | Đúng ghi Đ, sai ghi S vào chỗ chấm: | 5 tạ 7 kg = 570 kg S | 3 giờ 15 phút = 195 phút Đ | 2 m² 5 dm² = 205 dm² Đ | 1 thế kỉ = 1 000 năm S",
+  "fill | Điền số thích hợp vào chỗ chấm: 4 tấn 25 kg = ___ kg | 4025",
+  "mc | Góc nào lớn hơn góc vuông? | Góc nhọn | *Góc tù | Góc vuông | Góc có số đo 60°",
+  "essay | Đặt tính rồi tính:⏎a) 36 278 + 45 519 b) 80 200 – 27 654⏎c) 2 407 × 6 d) 9 135 : 5 | 2đ # Mỗi phép tính đúng được 0,5 điểm.⏎a) 81 797 b) 52 546 c) 14 442 d) 1 827",
+  "essay | Một đội công nhân hai ngày sửa được 1 260 m đường. Ngày thứ nhất sửa được nhiều hơn ngày thứ hai 180 m. Hỏi mỗi ngày đội đó sửa được bao nhiêu mét đường? | 2đ # Ngày thứ nhất sửa được là: (1 260 + 180) : 2 = 720 (m)⏎Ngày thứ hai sửa được là: 1 260 – 720 = 540 (m)⏎Đáp số: 720 m; 540 m",
+  "essay | Tính bằng cách thuận tiện nhất:⏎a) 25 × 37 × 4⏎b) 128 × 63 + 128 × 37 | 2đ # a) 25 × 37 × 4 = (25 × 4) × 37 = 100 × 37 = 3 700⏎b) 128 × 63 + 128 × 37 = 128 × (63 + 37) = 128 × 100 = 12 800"], {
+  boQua: ["PHÒNG GD&ĐT QUẬN SƠN TRÀ\tĐỀ KIỂM TRA CUỐI HỌC KÌ I", "TRƯỜNG TIỂU HỌC BIỂN XANH\tNĂM HỌC 2026 – 2027", "Môn: Toán – Lớp 4", "Thời gian: 40 phút (không kể thời gian giao đề)", "Họ và tên: ……………………………………… Lớp: 4…", "Điểm\tLời nhận xét của thầy cô", "I. PHẦN TRẮC NGHIỆM: (4 điểm) Khoanh tròn vào chữ cái đặt trước câu trả lời đúng:", "II. PHẦN TỰ LUẬN: (6 điểm)", "--------------- Hết ---------------"] });
+
+mau("đề Tiếng Việt 4: đọc hiểu có tên bài, câu tự luận có dòng chấm, bài văn không đánh số", `TRƯỜNG TIỂU HỌC SUỐI TIÊN\t\tKIỂM TRA CUỐI HỌC KÌ II
+Họ và tên: …………………………\t\tMôn: TIẾNG VIỆT – Lớp 4
+A. KIỂM TRA ĐỌC (10 điểm)
+I. Đọc thành tiếng (3 điểm)
+Giáo viên cho học sinh bốc thăm đọc một đoạn trong các bài đã học.
+II. Đọc hiểu (7 điểm)
+Đọc thầm bài văn sau và làm bài tập:
+CHIẾC XE ĐẠP CŨ
+Ông nội có chiếc xe đạp cũ, sơn đã tróc gần hết. Sáng nào ông cũng lau xe rồi đạp ra chợ mua rau.
+Hôm Bin sốt, trời mưa to, ông mặc áo mưa đạp xe ba cây số đi mua thuốc. Từ đó, Bin coi chiếc xe như một người bạn.
+Theo Minh Tâm
+Khoanh vào chữ cái trước ý trả lời đúng hoặc viết câu trả lời:
+Câu 1 (M1 – 0,5đ): Chiếc xe đạp của ông nội trông như thế nào?
+A. Còn mới tinh
+B. Sơn đã tróc gần hết
+C. Không có yên
+D. Rất cao
+Câu 2 (M2 - 1đ): Vì sao Bin coi chiếc xe như một người bạn?
+…………………………………………………………………
+…………………………………………………………………
+Câu 3 (M3 – 1 điểm). Đặt một câu có trạng ngữ chỉ thời gian để nói về ông của em.
+…………………………………………………………………
+Câu 4 (M1 – 0,5 điểm). Trong câu “Sáng nào ông cũng lau xe.”, chủ ngữ là: ………………
+B. KIỂM TRA VIẾT (10 điểm)
+Đề bài: Hãy viết bài văn tả một đồ vật gắn bó với em.
+ĐÁP ÁN
+Câu 1: B
+Câu 2: Vì chiếc xe đã giúp ông đi mua thuốc cho Bin khi Bin ốm.
+Câu 4: ông`, [
+  "mc | Chiếc xe đạp của ông nội trông như thế nào? | Còn mới tinh | *Sơn đã tróc gần hết | Không có yên | Rất cao @1 ~d1",
+  "essay | Vì sao Bin coi chiếc xe như một người bạn? | 1đ # Vì chiếc xe đã giúp ông đi mua thuốc cho Bin khi Bin ốm. @2 ~d1",
+  "essay | Đặt một câu có trạng ngữ chỉ thời gian để nói về ông của em. | 1đ @3 ~d1",
+  "fill | Trong câu “Sáng nào ông cũng lau xe.”, chủ ngữ là: ___ | ông @1 ~d1",
+  "essay | Hãy viết bài văn tả một đồ vật gắn bó với em. | 10đ"], {
+  boQua: ["TRƯỜNG TIỂU HỌC SUỐI TIÊN\t\tKIỂM TRA CUỐI HỌC KÌ II", "Họ và tên: …………………………\t\tMôn: TIẾNG VIỆT – Lớp 4", "A. KIỂM TRA ĐỌC (10 điểm)", "I. Đọc thành tiếng (3 điểm)", "Giáo viên cho học sinh bốc thăm đọc một đoạn trong các bài đã học.", "II. Đọc hiểu (7 điểm)", "Khoanh vào chữ cái trước ý trả lời đúng hoặc viết câu trả lời:", "B. KIỂM TRA VIẾT (10 điểm)"],
+  doan: ["CHIẾC XE ĐẠP CŨ | Đọc thầm bài văn sau và làm bài tập:⏎Ông nội có chiếc xe đạp cũ, sơn đã tróc gần hết. Sáng nào ông cũng lau xe rồi đạp ra chợ mua rau.⏎Hôm Bin sốt, trời mưa to, ông mặc áo mưa đạp xe ba cây số đi mua thuốc. Từ đó, Bin coi chiếc xe như một người bạn.⏎Theo Minh Tâm"] });
+
+mau("đề Tiếng Anh 6: phần A–D, lời dặn thay cho đề bài trống, viết lại câu, đoạn văn ghi ở tên phần", `SCHOOL: ____________________
+FULL NAME: ____________________ CLASS: 6___
+THE FIRST TERM TEST – ENGLISH 6
+Time allowance: 45 minutes
+A. PHONETICS (1 pt)
+I. Choose the word whose underlined part is pronounced differently from the others.
+1. A. books\tB. pens\tC. maps\tD. cats
+2. A. watched\tB. needed\tC. stopped\tD. washed
+B. VOCABULARY AND GRAMMAR (3 pts)
+II. Choose the best answer A, B, C or D to complete the sentences.
+3. My brother ______ football every Sunday afternoon.
+A. play\tB. plays\tC. playing\tD. to play
+4. There ______ a bookshelf and two chairs in my room.
+A. am\tB. are\tC. is\tD. be
+5. A: Would you like to come to my party on Friday?
+B: ____________. What time does it start?
+A. Yes, I'd love to\tB. No, I wouldn't\tC. You're welcome\tD. Never mind
+III. Give the correct form of the verbs in brackets.
+6. Listen! Someone (sing) __________ in the next room.
+7. We usually (not go) __________ to school by bus.
+C. READING (3 pts)
+IV. Read the passage and choose the best answer for each question.
+Nam lives in a small village near Hue. Every morning he gets up at six and helps his mother feed the chickens. After breakfast, he rides his bike to school with his friend Mai. Classes start at 7.15.
+8. Where does Nam live?
+A. In Ha Noi\tB. In a village near Hue\tC. By the sea\tD. In a big city
+9. How does he go to school?
+A. By bus\tB. On foot\tC. By bike\tD. By car
+10. What time do classes start?
+A. 6.00\tB. 6.15\tC. 7.00\tD. 7.15
+D. WRITING (3 pts)
+V. Rewrite the sentences without changing the meaning.
+11. My house has four rooms.
+→ There _________________________________________.
+12. Mai is taller than Lan.
+→ Lan is ________________________________________.
+VI. Write a short paragraph (50–60 words) about your best friend. (1.5 pts)
+THE END
+ANSWER KEY
+1. B\t2. B\t3. B\t4. C\t5. A
+6. is singing
+7. don't go
+8. B\t9. C\t10. D
+11. There are four rooms in my house.
+12. Lan is shorter than Mai.`, [
+  "mc | Choose the word whose underlined part is pronounced differently from the others. | books | *pens | maps | cats",
+  "mc | Choose the word whose underlined part is pronounced differently from the others. | watched | *needed | stopped | washed",
+  "mc | My brother ______ football every Sunday afternoon. | play | *plays | playing | to play",
+  "mc | There ______ a bookshelf and two chairs in my room. | am | are | *is | be",
+  "mc | A: Would you like to come to my party on Friday?⏎B: ____________. What time does it start? | *Yes, I'd love to | No, I wouldn't | You're welcome | Never mind",
+  "fill | Listen! Someone (sing) ___ in the next room. | is singing",
+  "fill | We usually (not go) ___ to school by bus. | don't go",
+  "mc | Where does Nam live? | In Ha Noi | *In a village near Hue | By the sea | In a big city ~d1",
+  "mc | How does he go to school? | By bus | On foot | *By bike | By car ~d1",
+  "mc | What time do classes start? | 6.00 | 6.15 | 7.00 | *7.15 ~d1",
+  "fill | My house has four rooms.⏎→ There ___. | are four rooms in my house.",
+  "fill | Mai is taller than Lan.⏎→ Lan is ___. | shorter than Mai.",
+  "essay | Write a short paragraph (50–60 words) about your best friend. | 1,5đ"], {
+  boQua: ["SCHOOL: ____________________", "FULL NAME: ____________________ CLASS: 6___", "THE FIRST TERM TEST – ENGLISH 6", "Time allowance: 45 minutes", "A. PHONETICS (1 pt)", "I. Choose the word whose underlined part is pronounced differently from the others.", "B. VOCABULARY AND GRAMMAR (3 pts)", "II. Choose the best answer A, B, C or D to complete the sentences.", "III. Give the correct form of the verbs in brackets.", "C. READING (3 pts)", "D. WRITING (3 pts)", "V. Rewrite the sentences without changing the meaning.", "THE END"],
+  doan: ["Read the passage and choose the best answer for each question.⏎Nam lives in a small village near Hue. Every morning he gets up at six and helps his mother feed the chickens. After breakfast, he rides his bike to school with his friend Mai. Classes start at 7.15."] });
+
+mau("Question 2 – 4: đoạn đọc cho một khoảng câu, Answer: 1. B 2. B", `Question 1: Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer.
+She has lived here ______ 2015.
+A. for\t\tB. since\t\tC. in\t\tD. at
+Question 2 – 4: Read the notice and choose the correct answer.
+SCHOOL LIBRARY
+Open from 8 a.m. to 4 p.m. No food or drinks.
+Question 2. What time does the library close?
+A. 8 a.m.\tB. 4 p.m.\tC. noon\tD. 6 p.m.
+Question 3. What must you NOT bring?
+A. books\tB. food\tC. pens\tD. bags
+Question 4. A. since\tB. for\tC. at\tD. on
+Answer: 1. B 2. B 3. B`, [
+  "mc | Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer.⏎She has lived here ______ 2015. | for | *since | in | at",
+  "mc | What time does the library close? | 8 a.m. | *4 p.m. | noon | 6 p.m. ~d1",
+  "mc | What must you NOT bring? | books | *food | pens | bags ~d1",
+  "?mc | Question 4 | since | for | at | on ~d1"], {
+  doan: ["SCHOOL LIBRARY | Read the notice and choose the correct answer.⏎Open from 8 a.m. to 4 p.m. No food or drinks."] });
+
+mau("đề Ngữ văn: đọc hiểu và viết, hướng dẫn chấm thành gợi ý", `I. ĐỌC HIỂU (4,0 điểm)
+Đọc đoạn trích sau:
+MÙA GẶT
+Tháng Năm, đồng làng vàng như một tấm thảm lớn. Bố dậy từ lúc trời còn sương, mài lại chiếc liềm cũ rồi gánh đôi quang ra bờ mương.
+Mẹ bảo mùa này được, năm sau sẽ sửa lại mái bếp cho đỡ dột.
+(Theo một tạp chí thiếu nhi)
+Thực hiện các yêu cầu:
+Câu 1 (0,5 điểm). Xác định phương thức biểu đạt chính của đoạn trích.
+Câu 2 (0,5 điểm). Chỉ ra một hình ảnh so sánh trong đoạn trích.
+Câu 3 (1,0 điểm). Chi tiết “sửa lại mái bếp cho đỡ dột” cho em hiểu gì về gia đình này?
+Câu 4 (2,0 điểm). Em rút ra được điều gì cho bản thân từ đoạn trích? Trình bày trong 3 đến 5 dòng.
+II. VIẾT (6,0 điểm)
+Câu 1 (2,0 điểm). Viết đoạn văn (khoảng 150 chữ) nêu cảm nhận của em về nhân vật người bố trong đoạn trích trên.
+Câu 2 (4,0 điểm). Viết bài văn kể lại một trải nghiệm đáng nhớ của em khi giúp đỡ gia đình.
+------------------ HẾT ------------------
+HƯỚNG DẪN CHẤM
+I. ĐỌC HIỂU
+Câu 1. Phương thức biểu đạt chính: tự sự.
+Câu 2. Hình ảnh so sánh: đồng làng vàng như một tấm thảm lớn.
+Câu 3. Gia đình còn khó khăn nhưng lạc quan, biết lo toan.
+Câu 4. Học sinh nêu bài học hợp lí: chăm chỉ, biết ơn cha mẹ, …
+II. VIẾT
+Câu 1. a. Đảm bảo hình thức đoạn văn.
+b. Nêu được nét chính: chịu khó, thương con.
+c. Diễn đạt rõ ràng, đúng chính tả.
+Câu 2. Bài viết đủ ba phần, có cảm xúc.`, [
+  "essay | Xác định phương thức biểu đạt chính của đoạn trích. | 0,5đ # Phương thức biểu đạt chính: tự sự. ~d1",
+  "essay | Chỉ ra một hình ảnh so sánh trong đoạn trích. | 0,5đ # Hình ảnh so sánh: đồng làng vàng như một tấm thảm lớn. ~d1",
+  "essay | Chi tiết “sửa lại mái bếp cho đỡ dột” cho em hiểu gì về gia đình này? | 1đ # Gia đình còn khó khăn nhưng lạc quan, biết lo toan. ~d1",
+  "essay | Em rút ra được điều gì cho bản thân từ đoạn trích? Trình bày trong 3 đến 5 dòng. | 2đ # Học sinh nêu bài học hợp lí: chăm chỉ, biết ơn cha mẹ, … ~d1",
+  "essay | Viết đoạn văn (khoảng 150 chữ) nêu cảm nhận của em về nhân vật người bố trong đoạn trích trên. | 2đ # a. Đảm bảo hình thức đoạn văn.⏎b. Nêu được nét chính: chịu khó, thương con.⏎c. Diễn đạt rõ ràng, đúng chính tả.",
+  "essay | Viết bài văn kể lại một trải nghiệm đáng nhớ của em khi giúp đỡ gia đình. | 4đ # Bài viết đủ ba phần, có cảm xúc."], {
+  boQua: ["I. ĐỌC HIỂU (4,0 điểm)", "Thực hiện các yêu cầu:", "II. VIẾT (6,0 điểm)", "------------------ HẾT ------------------"],
+  doan: ["MÙA GẶT | Đọc đoạn trích sau:⏎Tháng Năm, đồng làng vàng như một tấm thảm lớn. Bố dậy từ lúc trời còn sương, mài lại chiếc liềm cũ rồi gánh đôi quang ra bờ mương.⏎Mẹ bảo mùa này được, năm sau sẽ sửa lại mái bếp cho đỡ dột.⏎(Theo một tạp chí thiếu nhi)"] });
+
+mau("phát biểu I, II, III, phương trình có mũi tên, ngoặc vuông của công thức", `Câu 1. Cho các phát biểu sau về quá trình phiên mã:
+I. Mạch khuôn được dùng là mạch 3′→5′.
+II. ARN pôlimeraza trượt theo chiều 5′→3′ trên mạch khuôn.
+III. Uraxin của môi trường liên kết với ađênin của mạch khuôn.
+IV. Sản phẩm là một phân tử ARN mạch đơn.
+Có bao nhiêu phát biểu đúng?
+A. 1.\tB. 2.\tC. 3.\tD. 4.
+Đáp án C. Các phát biểu đúng: I, III, IV.
+Câu 2. Hoà tan 5,6 gam sắt trong dung dịch HCl dư. Thể tích khí thu được ở đkc là
+A. 2,479 lít.
+B. 24,79 lít.
+C. 4,958 lít.
+D. 1,2395 lít.
+Hướng dẫn giải:
+Fe + 2HCl → FeCl2 + H2
+n(Fe) = 5,6 : 56 = 0,1 (mol) → V = 0,1 × 24,79 = 2,479 (lít).
+→ Đáp án A.
+Câu 3. Cho dãy các chất:
+(1) NaCl
+(2) HCl
+(3) C2H5OH
+Số chất điện li là
+A. 1
+B. 2
+C. 3
+D. 0
+Lời giải
+Chọn B
+NaCl, HCl điện li; C2H5OH không điện li. Loại đáp án A.
+Câu 4. Trong phức chất [Ag(NH3)2]OH, số phối trí của bạc là bao nhiêu?
+Đáp án: 2
+Câu 5. Tìm giá trị lớn nhất của hàm số y = x³ − 3x + 1 trên đoạn [0; 2].
+Đáp án: 3
+Câu 6. Tìm giá trị nhỏ nhất của hàm số y = x² − 2x trên đoạn [0; 3].`, [
+  "mc | Cho các phát biểu sau về quá trình phiên mã:⏎I. Mạch khuôn được dùng là mạch 3′→5′.⏎II. ARN pôlimeraza trượt theo chiều 5′→3′ trên mạch khuôn.⏎III. Uraxin của môi trường liên kết với ađênin của mạch khuôn.⏎IV. Sản phẩm là một phân tử ARN mạch đơn.⏎Có bao nhiêu phát biểu đúng? | 1. | 2. | *3. | 4. # Các phát biểu đúng: I, III, IV.",
+  "mc | Hoà tan 5,6 gam sắt trong dung dịch HCl dư. Thể tích khí thu được ở đkc là | *2,479 lít. | 24,79 lít. | 4,958 lít. | 1,2395 lít. # Fe + 2HCl → FeCl2 + H2⏎n(Fe) = 5,6 : 56 = 0,1 (mol) → V = 0,1 × 24,79 = 2,479 (lít).",
+  "mc | Cho dãy các chất:⏎(1) NaCl⏎(2) HCl⏎(3) C2H5OH⏎Số chất điện li là | 1 | *2 | 3 | 0 # NaCl, HCl điện li; C2H5OH không điện li. Loại đáp án A.",
+  "num | Trong phức chất [Ag(NH3)2]OH, số phối trí của bạc là bao nhiêu? | 2",
+  "num | Tìm giá trị lớn nhất của hàm số y = x³ − 3x + 1 trên đoạn [0; 2]. | 3",
+  "?text | Tìm giá trị nhỏ nhất của hàm số y = x² − 2x trên đoạn [0; 3]."]);
+
+mau("đề Tin học: dấu ngoặc trong mã lệnh, a[1], đoạn chương trình", `Câu 1: Trong Python, câu lệnh nào in ra màn hình chữ Xin chao?
+A. print("Xin chao")
+B. input("Xin chao")
+C. echo Xin chao
+D. printf("Xin chao")
+Đáp án: A
+Câu 2: Cho a = [3, 5, 7]. Giá trị của a[1] là bao nhiêu?
+Đáp án: 5
+Câu 3: Sau khi chạy đoạn chương trình sau, s bằng bao nhiêu?
+s = 0
+for i in range(1, 4):
+    s = s + i
+print(s)
+A. 3\t\tB. 6\t\tC. 10\t\tD. 4
+Đáp án: B
+Câu 4: Thiết bị nào sau đây là thiết bị vào?
+A. Màn hình   B. Loa   C. Bàn phím   D. Máy in`, [
+  "mc | Trong Python, câu lệnh nào in ra màn hình chữ Xin chao? | *print(\"Xin chao\") | input(\"Xin chao\") | echo Xin chao | printf(\"Xin chao\")",
+  "num | Cho a = [3, 5, 7]. Giá trị của a[1] là bao nhiêu? | 5",
+  "mc | Sau khi chạy đoạn chương trình sau, s bằng bao nhiêu?⏎s = 0⏎for i in range(1, 4):⏎    s = s + i⏎print(s) | 3 | *6 | 10 | 4",
+  "?mc | Thiết bị nào sau đây là thiết bị vào? | Màn hình | Loa | Bàn phím | Máy in"]);
+
+mau("đề có lời giải sau từng câu: Đáp án đúng là: B, Đáp án A, Vậy chọn đáp án B", `ĐỀ ÔN TẬP HOÁ HỌC 12 – CÓ LỜI GIẢI CHI TIẾT
+Câu 1: Chất nào sau đây là ester?
+A. CH3COOH.
+B. CH3COOCH3.
+C. C2H5OH.
+D. CH3CHO.
+Lời giải:
+Đáp án đúng là: B
+CH3COOCH3 (methyl acetate) là ester.
+Câu 2: Công thức cấu tạo của ethyl formate là
+A. HCOOC2H5.
+B. CH3COOCH3.
+C. HCOOCH3.
+D. C2H5COOH.
+Hướng dẫn giải
+Đáp án A
+Ethyl formate tạo từ formic acid và ethanol.
+Câu 3: Phản ứng thuỷ phân ester trong môi trường kiềm gọi là phản ứng
+A. trùng hợp.
+B. xà phòng hoá.
+C. ester hoá.
+D. cộng.
+Giải thích: Thuỷ phân ester trong kiềm là phản ứng xà phòng hoá.
+Vậy chọn đáp án B.
+Câu 4: Phát biểu nào sai?
+A. Chất béo là triester của glycerol.
+B. Dầu thực vật thường ở thể lỏng.
+C. Mỡ động vật chủ yếu chứa gốc acid béo không no.
+D. Chất béo nhẹ hơn nước.
+Đáp án: C
+- A đúng, chất béo là triglyceride.
+- C sai vì mỡ động vật chủ yếu chứa gốc acid béo no.`, [
+  "mc | Chất nào sau đây là ester? | CH3COOH. | *CH3COOCH3. | C2H5OH. | CH3CHO. # CH3COOCH3 (methyl acetate) là ester.",
+  "mc | Công thức cấu tạo của ethyl formate là | *HCOOC2H5. | CH3COOCH3. | HCOOCH3. | C2H5COOH. # Ethyl formate tạo từ formic acid và ethanol.",
+  "mc | Phản ứng thuỷ phân ester trong môi trường kiềm gọi là phản ứng | trùng hợp. | *xà phòng hoá. | ester hoá. | cộng. # Thuỷ phân ester trong kiềm là phản ứng xà phòng hoá.",
+  "mc | Phát biểu nào sai? | Chất béo là triester của glycerol. | Dầu thực vật thường ở thể lỏng. | *Mỡ động vật chủ yếu chứa gốc acid béo không no. | Chất béo nhẹ hơn nước. # - A đúng, chất béo là triglyceride.⏎- C sai vì mỡ động vật chủ yếu chứa gốc acid béo no."], {
+  boQua: ["ĐỀ ÔN TẬP HOÁ HỌC 12 – CÓ LỜI GIẢI CHI TIẾT"] });
+
+mau("chép lại cả câu ở phần lời giải chi tiết", `ĐỀ KIỂM TRA 15 PHÚT
+Câu 1. Số nguyên tố nhỏ nhất là
+A. 0.\tB. 1.\tC. 2.\tD. 3.
+Câu 2. Kết quả của 2³ là
+A. 6.\tB. 8.\tC. 9.\tD. 5.
+Câu 3. Số đối của 5 là số nào?
+LỜI GIẢI CHI TIẾT
+Câu 1. Số nguyên tố nhỏ nhất là
+A. 0.\tB. 1.\tC. 2.\tD. 3.
+Lời giải
+Chọn C
+Số 2 chỉ có hai ước là 1 và 2.
+Câu 2. Kết quả của 2³ là
+A. 6.\tB. 8.\tC. 9.\tD. 5.
+Lời giải
+Ta có 2³ = 2 × 2 × 2 = 8. Chọn B.
+Câu 3. Số đối của 5 là số nào?
+Đáp án: −5
+Số đối của a là −a.`, [
+  "mc | Số nguyên tố nhỏ nhất là | 0. | 1. | *2. | 3. # Số 2 chỉ có hai ước là 1 và 2.",
+  "mc | Kết quả của 2³ là | 6. | *8. | 9. | 5. # Ta có 2³ = 2 × 2 × 2 = 8.",
+  "num | Số đối của 5 là số nào? | −5 # Số đối của a là −a."], {
+  boQua: ["ĐỀ KIỂM TRA 15 PHÚT"] });
+
+mau("hai đề liền nhau, mỗi đề một bảng đáp án", `ĐỀ SỐ 1
+Câu 1. 2 + 3 = ?
+A. 4\tB. 5\tC. 6\tD. 7
+Câu 2. 7 − 4 = ?
+A. 3\tB. 2\tC. 1\tD. 4
+ĐÁP ÁN
+1. B\t2. A
+ĐỀ SỐ 2
+Câu 1. 4 + 4 = ?
+A. 6\tB. 7\tC. 8\tD. 9
+Câu 2. 9 − 3 = ?
+A. 5\tB. 6\tC. 7\tD. 4
+ĐÁP ÁN
+1. C\t2. B`, [
+  "mc | 2 + 3 = ? | 4 | *5 | 6 | 7",
+  "mc | 7 − 4 = ? | *3 | 2 | 1 | 4",
+  "mc | 4 + 4 = ? | 6 | 7 | *8 | 9",
+  "mc | 9 − 3 = ? | 5 | *6 | 7 | 4"], {
+  boQua: ["ĐỀ SỐ 1", "ĐỀ SỐ 2"] });
+
+mau("câu xếp theo bài học, đáp án theo bài học", `BÀI 5: TỪ VÀ CẤU TẠO TỪ
+Câu 1. Từ nào là từ ghép?
+A. xinh xắn
+B. xe đạp
+C. long lanh
+D. rì rào
+Câu 2. Từ nào là từ láy?
+A. bàn ghế
+B. sách vở
+C. lung linh
+D. nhà cửa
+BÀI 6: DẤU GẠCH NGANG
+Câu 1. Dấu gạch ngang dùng để làm gì?
+A. Kết thúc câu kể
+B. Đánh dấu lời nói của nhân vật
+C. Ngăn cách trạng ngữ
+D. Kết thúc câu hỏi
+ĐÁP ÁN
+BÀI 5
+1B 2C
+BÀI 6
+1B`, [
+  "mc | Từ nào là từ ghép? | xinh xắn | *xe đạp | long lanh | rì rào",
+  "mc | Từ nào là từ láy? | bàn ghế | sách vở | *lung linh | nhà cửa",
+  "mc | Dấu gạch ngang dùng để làm gì? | Kết thúc câu kể | *Đánh dấu lời nói của nhân vật | Ngăn cách trạng ngữ | Kết thúc câu hỏi"], {
+  boQua: ["BÀI 5: TỪ VÀ CẤU TẠO TỪ", "BÀI 6: DẤU GẠCH NGANG"] });
+
+mau("Bài 1 gồm các câu 1., 2.; Bài 3 gồm các câu con a), b) có lựa chọn riêng", `Bài 1: (3 điểm) Khoanh vào chữ cái đặt trước câu trả lời đúng:
+1. Số liền trước của 1 000 là:
+A. 999\tB. 1 001\tC. 990\tD. 900
+2. Trong các số 235; 532; 253; 352 số bé nhất là:
+A. 235\tB. 532\tC. 253\tD. 352
+Bài 2: (2 điểm) Tính nhẩm:
+40 × 5 = ……\t\t600 : 3 = ……
+Bài 3: Cho hình vuông ABCD có cạnh 6 cm.
+a) Chu vi hình vuông là:
+A. 12 cm\tB. 24 cm\tC. 36 cm\tD. 18 cm
+b) Diện tích hình vuông là:
+A. 12 cm²\tB. 24 cm²\tC. 36 cm²\tD. 18 cm²
+Đáp án: a) B; b) C`, [
+  "?mc | Số liền trước của 1 000 là: | 999 | 1 001 | 990 | 900",
+  "?mc | Trong các số 235; 532; 253; 352 số bé nhất là: | 235 | 532 | 253 | 352",
+  "essay | Tính nhẩm:⏎40 × 5 = …… 600 : 3 = …… | 2đ",
+  "mc | Cho hình vuông ABCD có cạnh 6 cm.⏎Chu vi hình vuông là: | 12 cm | *24 cm | 36 cm | 18 cm",
+  "mc | Cho hình vuông ABCD có cạnh 6 cm.⏎Diện tích hình vuông là: | 12 cm² | 24 cm² | *36 cm² | 18 cm²"], {
+  boQua: ["Bài 1: (3 điểm) Khoanh vào chữ cái đặt trước câu trả lời đúng:"] });
+
+mau("tự luận không đánh số, đánh số 1., 2.", `B. TẬP LÀM VĂN (8 điểm)
+Đề bài: Tả một loài cây mà em yêu thích.
+II. TỰ LUẬN
+1. (1 điểm) Tính giá trị biểu thức 25 × 4 + 130.
+2. (2 điểm) Tìm x, biết x + 125 = 300.
+3. Một hình vuông có chu vi 36 cm. Tính diện tích hình vuông đó.`, [
+  "essay | Tả một loài cây mà em yêu thích. | 8đ",
+  "essay | Tính giá trị biểu thức 25 × 4 + 130. | 1đ",
+  "essay | Tìm x, biết x + 125 = 300. | 2đ",
+  "essay | Một hình vuông có chu vi 36 cm. Tính diện tích hình vuông đó. | 1đ"], {
+  boQua: ["B. TẬP LÀM VĂN (8 điểm)", "II. TỰ LUẬN"] });
+
+mau("bảng đáp án đúng/sai, mỗi ô bốn ý", `PHẦN II
+Câu 1. Cho tam giác đều cạnh 6 cm.
+a) Chu vi là 18 cm.
+b) Diện tích là 36 cm².
+c) Mỗi góc bằng 60°.
+d) Có đúng hai trục đối xứng.
+Câu 2. Cho số 2 540.
+a) Là số chẵn.
+b) Chia hết cho 3.
+c) Chia hết cho 5.
+d) Là số nguyên tố.
+ĐÁP ÁN
+Câu\t1\t2
+Đáp án\ta) Đ\ta) Đ
+\tb) S\tb) S
+\tc) Đ\tc) Đ
+\td) S\td) S`, [
+  "tf4 | Cho tam giác đều cạnh 6 cm. | Chu vi là 18 cm. Đ | Diện tích là 36 cm². S | Mỗi góc bằng 60°. Đ | Có đúng hai trục đối xứng. S",
+  "tf4 | Cho số 2 540. | Là số chẵn. Đ | Chia hết cho 3. S | Chia hết cho 5. Đ | Là số nguyên tố. S"], {
+  boQua: ["PHẦN II"] });
+
+mau("bảng đáp án đúng/sai, mỗi hàng một ý", `Câu 1. Cho tam giác đều cạnh 6 cm.
+a) Chu vi là 18 cm.
+b) Diện tích là 36 cm².
+c) Mỗi góc bằng 60°.
+d) Có đúng hai trục đối xứng.
+Câu 2. Cho số 2 540.
+a) Là số chẵn.
+b) Chia hết cho 3.
+c) Chia hết cho 5.
+d) Là số nguyên tố.
+BẢNG ĐÁP ÁN
+Câu\t1\t2
+a)\tĐ\tĐ
+b)\tS\tS
+c)\tĐ\tĐ
+d)\tS\tS`, [
+  "tf4 | Cho tam giác đều cạnh 6 cm. | Chu vi là 18 cm. Đ | Diện tích là 36 cm². S | Mỗi góc bằng 60°. Đ | Có đúng hai trục đối xứng. S",
+  "tf4 | Cho số 2 540. | Là số chẵn. Đ | Chia hết cho 3. S | Chia hết cho 5. Đ | Là số nguyên tố. S"]);
+
+mau("đáp án đúng/sai viết 1a Đ, 1b S", `Câu 1. Cho tam giác đều cạnh 6 cm.
+a) Chu vi là 18 cm.
+b) Diện tích là 36 cm².
+c) Mỗi góc bằng 60°.
+d) Có đúng hai trục đối xứng.
+Câu 2. Cho số 2 540.
+a) Là số chẵn.
+b) Chia hết cho 3.
+c) Chia hết cho 5.
+d) Là số nguyên tố.
+ĐÁP ÁN: 1a Đ, 1b S, 1c Đ, 1d S
+2a-Đ 2b-S 2c-Đ 2d-S`, [
+  "tf4 | Cho tam giác đều cạnh 6 cm. | Chu vi là 18 cm. Đ | Diện tích là 36 cm². S | Mỗi góc bằng 60°. Đ | Có đúng hai trục đối xứng. S",
+  "tf4 | Cho số 2 540. | Là số chẵn. Đ | Chia hết cho 3. S | Chia hết cho 5. Đ | Là số nguyên tố. S"]);
+
+mau("nhãn a/ b/, bảng đáp án dán ra mỗi ô một dòng", `1/ Từ nào là động từ?
+a/ xanh
+b/ chạy
+c/ nhà
+d/ đẹp
+2/ Từ nào là tính từ?
+a/ ăn
+b/ học
+c/ cao
+d/ bàn
+Câu
+1
+2
+Đáp án
+B
+C`, [
+  "mc | Từ nào là động từ? | xanh | *chạy | nhà | đẹp",
+  "mc | Từ nào là tính từ? | ăn | học | *cao | bàn"]);
+
+mau("nhãn a. b. c. d., Đáp án: b", `1) Từ nào là động từ?
+a. xanh
+b. chạy
+c. nhà
+d. đẹp
+Đáp án: b
+2) Từ nào là tính từ?
+a. ăn    b. học    c. cao    d. bàn
+Đáp án: c
+3) Câu "Bé ngủ." có mấy từ?
+a. 1
+b. 2
+c. 3
+Đáp án: b`, [
+  "mc | Từ nào là động từ? | xanh | *chạy | nhà | đẹp",
+  "mc | Từ nào là tính từ? | ăn | học | *cao | bàn",
+  "mc | Câu \"Bé ngủ.\" có mấy từ? | 1 | *2 | 3"]);
+
+mau("câu không đánh số có lựa chọn, dòng 1B 2C 3B không có tên mục", `TRƯỜNG TIỂU HỌC HOA MAI
+PHIẾU BÀI TẬP TUẦN 12
+Khoanh vào đáp án đúng.
+Con vật nào biết bay?
+A. Cá
+B. Chim
+C. Mèo
+D. Chó
+Con vật nào sống dưới nước? A. Gà B. Vịt C. Cá D. Thỏ
+Quả nào có vị chua?
+
+A. Chuối
+B. Chanh
+
+C. Mít
+D. Na
+1B 2C 3B`, [
+  "mc | Con vật nào biết bay? | Cá | *Chim | Mèo | Chó",
+  "mc | Con vật nào sống dưới nước? | Gà | Vịt | *Cá | Thỏ",
+  "mc | Quả nào có vị chua? | Chuối | *Chanh | Mít | Na"], {
+  boQua: ["TRƯỜNG TIỂU HỌC HOA MAI", "PHIẾU BÀI TẬP TUẦN 12", "Khoanh vào đáp án đúng."] });
+
+mau("câu không đánh số, có đáp án, cách nhau dòng trống", `Thủ đô của Pháp là gì?
+Đáp án: Pa-ri
+
+Số liền sau của 99 là số nào?
+Đáp án: 100
+
+Từ nào là động từ?
+A. xanh
+B. chạy
+C. nhà
+
+Một tuần có mấy ngày?
+Đáp án: 7 ngày`, [
+  "fill | Thủ đô của Pháp là gì? ___ | Pa-ri",
+  "num | Số liền sau của 99 là số nào? | 100",
+  "?mc | Từ nào là động từ? | xanh | chạy | nhà",
+  "num | Một tuần có mấy ngày? | 7 ngày"]);
+
+mau("một câu không đánh số, chưa có đáp án", `Thủ đô của Việt Nam là gì?
+A. Huế
+B. Hà Nội
+C. Đà Nẵng
+D. Cần Thơ`, [
+  "?mc | Thủ đô của Việt Nam là gì? | Huế | Hà Nội | Đà Nẵng | Cần Thơ"]);
+
+mau("đề Word xen câu viết theo mẫu của app", `# Phép cộng
+345 678 + 254 322 = ?
+* 600 000
+- 590 000
+- 599 990
+
+Câu 2. 25 × 4 = ?
+A. 90
+B. 100
+C. 110
+D. 120
+Đáp án: B
+
+Câu 3. 1 000 000 − 456 789 = [543211|543 211]
+
+Câu 4. Sợi dây dài 2 m, cắt đi 0,75 m. Còn lại bao nhiêu mét?
+Đáp số: 1,25 m
+
+# Viết
+Tự luận: Viết 3 đến 5 câu kể về một việc tốt bạn đã làm.
++ Viết đủ 3 đến 5 câu, đúng chủ đề (1)
+> Gợi ý: Nói bạn đã làm việc gì.
+
+Dòng này của mẫu app nhưng thiếu đáp án`, [
+  "mc | 345 678 + 254 322 = ? | *600 000 | 590 000 | 599 990",
+  "mc | 25 × 4 = ? | 90 | *100 | 110 | 120",
+  "fill | 1 000 000 − 456 789 = ___ | 543211 / 543 211",
+  "num | Sợi dây dài 2 m, cắt đi 0,75 m. Còn lại bao nhiêu mét? | 1,25 m",
+  "essay | Viết 3 đến 5 câu kể về một việc tốt bạn đã làm. | 1đ # Gợi ý: Nói bạn đã làm việc gì."], {
+  boQua: ["Dòng này của mẫu app nhưng thiếu đáp án"] });
+
+mau("mẫu của app, câu nọ liền câu kia không có dòng trống", `Câu 1. 5 + 3 = ?
+* 8
+- 7
+- 9
+Câu 2. 4 tấn = [4000] kg
+Câu 3. Số nào chẵn?
+- 5
+* 6
+- 7
+Câu 4. Đúng: Hình vuông có 4 góc vuông.
+Câu 5. Hình tam giác có bốn cạnh. Đúng hay sai?
+Đáp án: Sai`, [
+  "mc | 5 + 3 = ? | *8 | 7 | 9",
+  "fill | 4 tấn = ___ kg | 4000",
+  "mc | Số nào chẵn? | 5 | *6 | 7",
+  "tf | Hình vuông có 4 góc vuông. | Đ",
+  "tf | Hình tam giác có bốn cạnh. Đúng hay sai? | S"]);
+
+mau("lựa chọn trống, nhiều đáp án đúng, ba ý đúng/sai, đáp án không khớp, đáp án là chữ của lựa chọn", `Câu 1. Hình nào là hình thoi?
+A.
+B.
+C.
+D.
+Đáp án: A
+Câu 2. Số nào chia hết cho 2?
+*A. 12
+B. 15
+*C. 18
+D. 7
+Câu 3. Số nào chia hết cho 3?
+A. 12
+B. 15
+C. 10
+D. 7
+Đáp án: A, B
+Câu 4. Đúng ghi Đ, sai ghi S:
+a) 5 > 3
+b) 2 > 9
+c) 7 = 7
+Đáp án: Đ, S, Đ
+Câu 5. Tỉnh nào giáp biển?
+A. Hà Nội
+B. Quảng Ninh
+C. Lào Cai
+D. Cả A và B đều đúng
+Đáp án: E
+Câu 6. Số nào lớn nhất?
+A. 12
+B. 15
+C. 9
+D. 7
+Đáp án: 15
+Câu 7. Số nào bé nhất?
+A. 12
+*B. 15
+C. 9
+D. 7
+Đáp án: D`, [
+  "! lựa chọn A, B, C, D đang trống (hình, công thức trong Word không dán theo được): gõ thêm chữ cho lựa chọn",
+  "! câu ghi nhiều đáp án đúng; app chỉ chấm câu có một đáp án đúng",
+  "! câu ghi nhiều đáp án đúng; app chỉ chấm câu có một đáp án đúng",
+  "! câu đúng/sai nhiều ý cần đúng 4 ý (đang có 3)",
+  "?mc | Tỉnh nào giáp biển? | Hà Nội | Quảng Ninh | Lào Cai | Cả A và B đều đúng",
+  "mc | Số nào lớn nhất? | 12 | *15 | 9 | 7",
+  "mc | Số nào bé nhất? | 12 | 15 | 9 | *7"], {
+  loi: ["câu 7: đáp án ghi ở hai chỗ khác nhau (B, D): app lấy D"] });
+
+mau("số: ngăn hàng nghìn bằng dấu chấm, số thập phân, phân số, số âm, sai số, cm2, hai cách viết", `Câu 1. Ba quyển vở giá bao nhiêu tiền?
+Đáp án: 1.200 đồng
+Câu 2. 10 : 4 bằng bao nhiêu?
+Đáp án: 2.5
+Câu 3. Phân số chỉ ba phần tư là phân số nào?
+Đáp án: 3/4
+Câu 4. Lúc 5 giờ sáng, nhiệt độ ở Sa Pa là bao nhiêu?
+Đáp án: −2 °C
+Câu 5. Bàn học dài bao nhiêu mét?
+Đáp án: 1,2 ± 0,05 m
+Câu 6. (−25) + 17 = ……
+Đáp án: −8
+Câu 7. Diện tích hình vuông cạnh 5 cm là bao nhiêu?
+Đáp án 25 cm2
+Câu 8. 12 500 + 1 500 = ……
+Đáp án: 14 000|14000`, [
+  "num | Ba quyển vở giá bao nhiêu tiền? | 1200 đồng",
+  "num | 10 : 4 bằng bao nhiêu? | 2,5",
+  "num | Phân số chỉ ba phần tư là phân số nào? | 3/4",
+  "num | Lúc 5 giờ sáng, nhiệt độ ở Sa Pa là bao nhiêu? | −2 °C",
+  "num | Bàn học dài bao nhiêu mét? | 1,2 ± 0,05 m",
+  "num | (−25) + 17 = …… | −8",
+  "num | Diện tích hình vuông cạnh 5 cm là bao nhiêu? | 25 cm²",
+  "fill | 12 500 + 1 500 = ___ | 14 000 / 14000"]);
+
+mau("bảng đáp án thiếu một ô: không đoán ô nào của câu nào", `Câu 1. 2 + 2 = ?
+A. 3\tB. 4\tC. 5\tD. 6
+Câu 2. 3 + 3 = ?
+A. 6\tB. 7\tC. 8\tD. 9
+Câu 3. 4 + 4 = ?
+A. 6\tB. 7\tC. 8\tD. 9
+Câu\t1\t2\t3
+Đáp án\tB\tC`, [
+  "?mc | 2 + 2 = ? | 3 | 4 | 5 | 6",
+  "?mc | 3 + 3 = ? | 6 | 7 | 8 | 9",
+  "?mc | 4 + 4 = ? | 6 | 7 | 8 | 9"], { boQua: ["Đáp án\tB\tC"] });
+
+mau("lựa chọn mở đầu bằng Đúng:, Chưa đúng: không phải câu đúng/sai của mẫu app", `Câu 1. Bạn Nam nói: “Số 0 là số tự nhiên nhỏ nhất.” Nam nói đúng hay chưa đúng? Vì sao?
+a) Đúng: không có số tự nhiên nào bé hơn 0
+
+b) Chưa đúng: số tự nhiên nhỏ nhất là 1
+
+c) Đúng: 0 là số chẵn nhỏ nhất có hai chữ số
+
+d) Chưa đúng: không có số tự nhiên nhỏ nhất
+Đáp án: a`, ["mc | Bạn Nam nói: “Số 0 là số tự nhiên nhỏ nhất.” Nam nói đúng hay chưa đúng? Vì sao? | *Đúng: không có số tự nhiên nào bé hơn 0 | Chưa đúng: số tự nhiên nhỏ nhất là 1 | Đúng: 0 là số chẵn nhỏ nhất có hai chữ số | Chưa đúng: không có số tự nhiên nhỏ nhất"]);
+
+mau("chữ A. trong đề bài hình học, dãy số có dấu ba chấm: không phải lựa chọn, chỗ trống", `Câu 1. Cho tam giác ABC vuông tại A. Gọi M là trung điểm của BC. Góc A bằng bao nhiêu độ?
+Đáp án: 90°
+Câu 2. Số tiếp theo của dãy 2; 4; 6; … là số nào?
+A. 7
+B. 8
+C. 9
+Đáp án: B
+Câu 3. Câu “Trời ơi… mưa rồi!” là kiểu câu gì?
+Đáp án: câu cảm`, [
+  "num | Cho tam giác ABC vuông tại A. Gọi M là trung điểm của BC. Góc A bằng bao nhiêu độ? | 90 °",
+  "mc | Số tiếp theo của dãy 2; 4; 6; … là số nào? | 7 | *8 | 9",
+  "fill | Câu “Trời ơi… mưa rồi!” là kiểu câu gì? ___ | câu cảm"]);
+
+/* chữ dán lạ: cùng một đề, mỗi cách biến đổi chữ đều phải đọc ra như nhau */
+const DE_LA = `Câu 1. Đỉnh núi nào cao nhất nước ta?
+A. Bạch Mã
+B. Phan-xi-păng
+C. Tam Đảo
+D. Ba Vì
+Đáp án: B
+Câu 2. Cho hình vuông cạnh 4 cm.
+a) Chu vi là 16 cm.
+b) Diện tích là 8 cm².
+c) Hình có 4 góc vuông.
+d) Hai đường chéo dài 4 cm.
+Đáp án: Đ S Đ S
+Câu 3. 5 tấn 30 kg = …… kg
+Đáp án: 5030
+Bài 4 (2 điểm). Lớp 4A có 32 học sinh, một nửa là nữ. Hỏi lớp 4A có bao nhiêu học sinh nam?
+Lời giải: Số học sinh nam là 32 : 2 = 16 (học sinh).`, DE_LA_RA = [
+  "mc | Đỉnh núi nào cao nhất nước ta? | Bạch Mã | *Phan-xi-păng | Tam Đảo | Ba Vì",
+  "tf4 | Cho hình vuông cạnh 4 cm. | Chu vi là 16 cm. Đ | Diện tích là 8 cm². S | Hình có 4 góc vuông. Đ | Hai đường chéo dài 4 cm. S",
+  "fill | 5 tấn 30 kg = ___ kg | 5030",
+  "essay | Lớp 4A có 32 học sinh, một nửa là nữ. Hỏi lớp 4A có bao nhiêu học sinh nam? | 2đ # Số học sinh nam là 32 : 2 = 16 (học sinh)."];
+[["dấu rời của máy Mac", (s) => s.normalize("NFD")], ["chữ Ð của bộ gõ cũ", (s) => s.replace(/Đ/g, "Ð")], ["khoảng trắng không ngắt", (s) => s.replace(/ /g, "\u00a0")],
+  ["kí tự không có bề rộng", (s) => "\ufeff" + s.replace(/ /g, "\u200b ")], ["xuống dòng mềm (Shift+Enter)", (s) => s.replace(/\n(?!Câu|Bài)/g, "\v")], ["xuống dòng kiểu Windows", (s) => s.replace(/\n/g, "\r\n")],
+  ["cách một dòng trống sau mỗi dòng", (s) => s.replace(/\n/g, "\n\n")], ["thụt đầu dòng, thừa khoảng trắng cuối dòng", (s) => s.replace(/\n/g, "  \n\t")], ["nhãn A) B) (C) D/", (s) => s.replace("A.", "A)").replace("B.", "B)").replace("C.", "(C)").replace("D.", "D/")]]
+  .forEach(([ten, f]) => mau("chữ dán lạ: " + ten, f(DE_LA), DE_LA_RA));
+
+// đề kiểu Word và câu theo mẫu của app trong cùng một ô chữ: câu theo mẫu của app đọc như khi đứng riêng
+const CU = JSON.parse(fs.readFileSync(path.join(__dirname, "nhap-word-cu.json"), "utf8")), APP = CU[0], APP_RA = gon(Object.assign({ orders: Quiz.parse(APP.src).orders }, APP.ra));
+const doanCua = (ps) => Object.values(ps).map((p) => ((p.title ? p.title + " | " : "") + (p.text || "")).replace(/\n/g, "⏎"));
+mau("BANK_SAMPLE của app đứng sau đề Word", DE_LA + "\n\n" + APP.src, DE_LA_RA.concat(APP_RA), { doan: doanCua(APP.ra.passages) });
+mau("BANK_SAMPLE của app đứng trước đề Word", APP.src + "\n\n# Đề Word\n" + DE_LA, APP_RA.concat(DE_LA_RA), { doan: doanCua(APP.ra.passages) });
+
 module.exports = { MAU, gon, Quiz };
 if (require.main !== module) return;
 
 /* ---------- chạy các mẫu ---------- */
 const chon = (ten) => !LOC.length || LOC.some((x) => ten.includes(x));
+const baoCua = (res) => res.issues.filter((x) => !x.dropped).map((x) => (x.n ? `câu ${x.n}: ` : `đoạn ${x.p}: `) + x.msg);
 MAU.filter(([ten]) => chon(ten)).forEach(([ten, src, cau, them]) => {
   soMau++;
-  const res = Quiz.parse(src), ra = gon(res);
-  if (CHI_TIET) console.log(`\n=== ${ten}\n` + ra.map((x) => "  " + x).join("\n") + `\n  bỏ qua: ${J(res.skipped)}\n  đoạn: ${J(res.passages)}\n  báo: ${J(res.issues)}\n  hỏi: ${J((res.asks || []).map((a) => [a.n, a.type, a.at]))}`);
+  const res = Quiz.parse(src), ra = gon(res), bo = res.skipped, can = them.boQua || 0;
+  if (CHI_TIET) console.log(`\n=== ${ten}\n` + ra.map((x) => "  " + x).join("\n") + `\n  bỏ qua: ${J(bo)}\n  đoạn: ${J(res.passages)}\n  báo: ${J(res.issues)}\n  hỏi: ${J(res.asks.map((a) => [a.n, a.type, a.at]))}`);
   if (ra.length !== cau.length) err(ten, `đọc ra ${ra.length} câu, mong đợi ${cau.length}:\n    ${ra.join("\n    ")}`);
   else cau.forEach((c, i) => { if (ra[i] !== c) err(ten, `câu ${i + 1}\n    ra  ${ra[i]}\n    cần ${c}`); });
-  const bo = res.skipped || [], can = them.boQua || 0;
   if (Array.isArray(can) ? J(bo) !== J(can) : bo.length !== can) err(ten, `bỏ qua ${bo.length} dòng ${J(bo)}, mong đợi ${J(can)}`);
-  const doan = Object.values(res.passages).map((p) => ((p.title ? p.title + " | " : "") + (p.text || "")).replace(/\n/g, "⏎"));
-  if (J(doan) !== J(them.doan || [])) err(ten, `đoạn đọc ${J(doan)}, mong đợi ${J(them.doan || [])}`);
-  const bao = res.issues.filter((x) => !x.dropped).map((x) => (x.n ? `câu ${x.n}: ` : `đoạn ${x.p}: `) + x.msg);
-  if (J(bao) !== J(them.loi || [])) err(ten, `lời báo ${J(bao)}, mong đợi ${J(them.loi || [])}`);
+  if (J(doanCua(res.passages)) !== J(them.doan || [])) err(ten, `đoạn đọc ${J(doanCua(res.passages))}, mong đợi ${J(them.doan || [])}`);
+  if (J(baoCua(res)) !== J(them.loi || [])) err(ten, `lời báo ${J(baoCua(res))}, mong đợi ${J(them.loi || [])}`);
 });
 
-/* ---------- 2. mẫu của app: giống hệt trước Phiên K7 ---------- */
-const CU = JSON.parse(fs.readFileSync(path.join(__dirname, "nhap-word-cu.json"), "utf8"));
+/* ---------- 2. mẫu của app ---------- */
 CU.filter(({ ten }) => chon(ten)).forEach(({ ten, src, ra }) => {
   soMau++;
   const { questions, passages, errors, issues, asks, skipped } = Quiz.parse(src);
   Object.entries({ questions, passages, errors, issues }).forEach(([k, v]) => { if (J(v) !== J(ra[k])) err("mẫu của app · " + ten, `${k} khác bản trước:\n    ra  ${J(v)}\n    cần ${J(ra[k])}`); });
-  if ((asks || []).length || (skipped || []).length) err("mẫu của app · " + ten, `không được hỏi đáp án hay bỏ dòng: ${J(asks)} ${J(skipped)}`);
+  if (asks.length || skipped.length) err("mẫu của app · " + ten, `không được hỏi đáp án hay bỏ dòng: ${J(asks)} ${J(skipped)}`);
+});
+// WORD_SAMPLE của js/app.js ("Xem ví dụ"): đọc ra đủ, không câu nào phải hỏi, không bỏ dòng nào
+{
+  const m = /const WORD_SAMPLE = `([^`]+)`;/.exec(fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8")), r = m && Quiz.parse(m[1]);
+  if (!r || r.questions.map((q) => q.type).join() !== "mc,tf4,fill,essay" || r.issues.length || r.skipped.length) err("WORD_SAMPLE của js/app.js", r ? J([gon(r), r.issues, r.skipped]) : "không thấy trong js/app.js");
+}
+
+/* ---------- 3. chạm để chọn đáp án ----------
+   traLoi(ten, src, tra): trả lời mọi câu chưa có đáp án như chạm ở ô xem trước, câu cuối và câu đầu xen nhau. tra(ask) → [chữ sau “Đáp án: ”, câu mong đợi (chuỗi gon) hoặc
+   null khi không so]. Mỗi lần: thêm đúng một dòng ở chỗ ask.at, bớt đúng một câu phải hỏi, các câu khác, các dòng bỏ qua giữ nguyên. Trả về chữ sau khi chèn */
+let soCham = 0;
+function traLoi(ten, src, tra) {
+  let r = Quiz.parse(src), t = src.replace(/\r\n?|[\v\f]/g, "\n");
+  for (let k = 0; r.asks.length; k++) {
+    const a = r.asks[k % 2 ? 0 : r.asks.length - 1], [v, can] = tra(a), cu = gon(r), t2 = Quiz.putAnswer(t, a, v), r2 = Quiz.parse(t2), moi = gon(r2), d = t2.split("\n");
+    soCham++;
+    if (d.splice(a.at + 1, 1)[0] !== "Đáp án: " + v || d.join("\n") !== t) { err(ten, `câu ${a.n}: chèn “Đáp án: ${v}” sai chỗ`); break; }
+    if (r2.asks.length !== r.asks.length - 1 || r2.asks.some((x) => x.n === a.n)) { err(ten, `câu ${a.n}: chèn “Đáp án: ${v}” xong còn hỏi ${r2.asks.length} câu, trước đó ${r.asks.length}: ${moi[a.n - 1]}`); break; }
+    const khac = moi.map((x, i) => (i !== a.n - 1 && x !== cu[i] ? i + 1 : 0)).filter(Boolean);
+    if (khac.length || J(r2.skipped) !== J(r.skipped)) { err(ten, `trả lời câu ${a.n} làm đổi câu ${khac.join(", ")} hay các dòng bỏ qua`); break; }
+    if (can && moi[a.n - 1] !== can) err(ten, `câu ${a.n} sau khi chọn “${v}”\n    ra  ${moi[a.n - 1]}\n    cần ${can}`);
+    r = r2; t = t2;
+  }
+  return t;
+}
+MAU.filter(([ten]) => chon(ten)).forEach(([ten, src, cau]) => {
+  if (!cau.some((c) => c[0] === "?")) return;
+  // trắc nghiệm chạm B; đúng/sai 4 ý chọn Đ S S Đ; câu khác gõ 205 (đề bài có chỗ chấm thì thành câu điền)
+  const sau = (c, type) => { const p = c.slice(1).split(" | "); if (type === "mc") p[3] = "*" + p[3]; else if (type === "tf4") [2, 3, 4, 5].forEach((i) => (p[i] += " " + "ĐSSĐ"[i - 2])); else return [/…/.test(c) ? "fill" : "num", p[1].replace(/…+/, "___"), "205"].join(" | "); return p.join(" | "); };
+  traLoi("chạm chọn đáp án · " + ten, src, (a) => [{ mc: "B", tf4: "Đ S S Đ", text: "205" }[a.type], sau(cau[a.n - 1], a.type)]);
+});
+if (chon("Đây là câu tự luận")) traLoi("chạm chọn đáp án · Đây là câu tự luận", "Câu 1. Vì sao nước biển mặn?\nCâu 2. Nêu hai việc làm để tiết kiệm nước.", (a) => ["Tự luận", ["essay | Vì sao nước biển mặn? | 1đ", "essay | Nêu hai việc làm để tiết kiệm nước. | 1đ"][a.n - 1]]);
+
+/* ---------- 4. vòng đi về ----------
+   Mỗi đề cố định trong data/banks/ viết lại thành một đề kiểu Word (bỏ câu có hình, nối cột, sắp xếp: Word không dán được hay phải theo mẫu của app). Cách đánh số, cách xếp lựa
+   chọn, chỗ của đáp án đúng, cách ghi đáp án (dòng ở từng câu, bảng một dòng, bảng hai hàng, “Câu 1: B”, không ghi) lần lượt theo số thứ tự của đề, của câu nên lần nào chạy
+   cũng như nhau. Đề không ghi đáp án thì trả lời từng câu như ở phần 3. Đọc lại phải ra đúng dạng câu, đề bài, thứ tự lựa chọn, đáp án, đơn vị. */
+let soCau = 0;
+const gop = (x) => String(x).normalize("NFC").replace(/\s+/g, " ").trim(), CHU = "ABCDEFGH";
+const soVn = (x) => String(x).replace(".", ",").replace(/^-/, "−");
+if (chon("vòng đi về")) napDe().filter((b) => !b.pool).forEach((b, d) => {
+  const en = b.subject === "Tiếng Anh", dau = (en ? ["Question #. ", "#. ", "Question #: ", "Câu #. "] : ["Câu #. ", "Câu #: ", "#. ", "CÂU #. ", "Câu hỏi #: "])[d % (en ? 4 : 5)], kieu = d % 7 === 6 ? "khong" : ["dong", "bang", "hang", "cau"][d % 4];
+  // đoạn đọc có dòng “Phần 1”, “1. …”: chữ của đoạn giống đầu câu của đề, bỏ các câu của đoạn đó
+  const doan = (q) => (b.passages && q.p && b.passages[q.p]) || null, la = (p) => p && (!p.text || /(?:^|\n)\s*(?:(?:Bài|Phần|Câu|Part|Question)\s+[\dIVX]|\d{1,2}\s*[.)])/i.test((p.title || "") + "\n" + p.text));
+  const qs = b.questions.filter((q) => ["mc", "tf4", "num", "fill", "essay"].includes(q.type) && !q.svg && !la(doan(q)));
+  const out = [], key = [], can = [];
+  let psg = null;
+  qs.forEach((q, i) => {
+    const p = doan(q), st = (q.type === "fill" ? q.q.replace("___", "……") : q.q).split("\n");
+    if (p !== psg) { psg = p; if (p) { const ls = ((p.title ? p.title + "\n" : "") + p.text).split("\n").filter(Boolean); if (!/^(?:Đọc (?:đoạn|bài|văn bản|thầm)|Read the) /.test(ls[0])) out.push(en ? "Read the following passage and answer the questions:" : "Đọc đoạn văn sau và trả lời câu hỏi:"); out.push(...ls); } else out.push(en ? "PART B" : "PHẦN II"); }
+    out.push(dau.replace("#", i + 1).replace(/\s$/, q.type === "essay" ? " (1 điểm) " : " ") + st[0], ...st.slice(1));
+    let v = "";
+    const m = { type: q.type, q: gop(q.q) };
+    if (q.type === "mc") {
+      const n = q.o.length, r = (i * 7 + d) % n, o = q.o.slice(1); o.splice(r, 0, q.o[0]);
+      const dai = Math.max(...o.map((x) => x.length)), it = o.map((x, k) => `${CHU[k]}. ${x}`), xep = dai < 30 ? (i + d) % (dai < 12 ? 5 : 3) : 0;
+      if (xep === 1) out.push(it.join("\t")); else if (xep === 2) for (let k = 0; k < n; k += 2) out.push(it.slice(k, k + 2).join("\t\t")); else if (xep > 2) out.push(it.join(xep === 3 ? "     " : " ")); else out.push(...it);
+      v = CHU[r]; Object.assign(m, { o: o.map(gop), v: r });
+    } else if (q.type === "tf4") { out.push(...q.o.map((x, k) => `${"abcd"[k]}) ${x}`)); v = q.a.map((x) => (x ? "Đ" : "S")).join(["", " ", ", "][i % 3]); Object.assign(m, { o: q.o.map(gop), v: q.a.map(Boolean) }); }
+    else if (q.type === "essay") { if (q.x && i % 2) out.push("Lời giải: " + q.x.split("\n")[0]); }
+    else { v = q.type === "num" ? soVn(q.ans) + (q.unit ? " " + q.unit : "") : q.ans[0]; m.v = q.type === "num" ? [q.ans, q.unit || ""] : q.ans[0]; }
+    if (v && kieu === "dong") out.push(["Đáp án: ", "Đáp án đúng là: ", "ĐA: "][i % 3] + v); else if (v) key.push([i + 1, v]);
+    can.push(m);
+  });
+  if (!can.length) return;
+  const o1 = (v) => (/^[A-H]$|^[ĐS ,]+$/.test(v) ? v.replace(/[ ,]/g, "") : v), ngan = key.every(([, v]) => !/\s\S*\s|\t/.test(v) || /^[ĐS ,]+$/.test(v));
+  if (kieu === "hang" && ngan) out.push("Câu\t" + key.map((x) => x[0]).join("\t"), "Đáp án\t" + key.map((x) => o1(x[1])).join("\t"));
+  else if (kieu === "bang" && key.length) { out.push("BẢNG ĐÁP ÁN"); const chu = key.filter((x) => /^[A-HĐS]+$/.test(o1(x[1]))); out.push(chu.map(([n, v]) => n + [".", "", "-"][n % 3] + o1(v)).join(" "), ...key.filter((x) => !chu.includes(x)).map(([n, v]) => `Câu ${n}: ${v}`)); }
+  else if (key.length && kieu !== "khong" && kieu !== "dong") out.push("ĐÁP ÁN", ...key.map(([n, v]) => `Câu ${n}: ${v}`));
+  const ten = `vòng đi về · ${b.id} (${dau.trim()}, ${kieu})`, dap = new Map(key);
+  let src = out.join("\n");
+  if (process.env.IN_DE === b.id) console.log("<<<" + src + ">>>");
+  if (kieu === "khong") {
+    const r = Quiz.parse(src);
+    if (r.asks.length !== key.length) { err(ten, `hỏi đáp án ${r.asks.length} câu, mong đợi ${key.length}: ${r.asks.map((a) => a.n).join()}`); return; }
+    src = traLoi(ten, src, (a) => [dap.get(a.n), null]);
+  }
+  const r = Quiz.parse(src);
+  soCau += can.length;
+  if (r.questions.length !== can.length || r.issues.length) { err(ten, `đọc ra ${r.questions.length} câu, mong đợi ${can.length}; ${J(r.issues.slice(0, 3).map((x) => [x.n, x.msg]))}`); return; }
+  const boLa = r.skipped.filter((x) => !/^(PHẦN II|PART B)$/.test(x)); if (boLa.length) err(ten, `bỏ qua dòng ${J(boLa.slice(0, 3))}`);
+  can.forEach((m, i) => {
+    const q = r.questions[i], od = r.orders[i], cham = (x) => gop(x).replace(/___ ?/, "").replace(/[\s.”"»]+$/, "");
+    const khac = q.type !== m.type ? "dạng " + q.type : m.type !== "fill" && gop(q.q) !== m.q ? "đề bài" : m.type === "fill" && cham(q.q) !== cham(m.q) ? "đề bài"
+      : m.type === "mc" && (J(od.map((k) => gop(q.o[k]))) !== J(m.o) || od.indexOf(0) !== m.v) ? "lựa chọn, đáp án" : m.type === "tf4" && (J(q.o.map(gop)) !== J(m.o) || J(q.a) !== J(m.v)) ? "các ý, đáp án"
+      : m.type === "num" && J([q.ans, q.unit || ""]) !== J(m.v) ? "đáp án số" : m.type === "fill" && !Quiz.isRight(q, m.v) ? "đáp án điền" : "";
+    if (khac) err(ten, `câu ${i + 1}: sai ${khac}\n    ra  ${J(q).slice(0, 400)}\n    cần ${J(m).slice(0, 400)}`);
+  });
 });
 
+/* ---------- 5. đề 200 câu ---------- */
+if (chon("đề 200 câu")) {
+  const src = Array.from({ length: 200 }, (_, i) => `Câu ${i + 1}. ${i + 2} × 3 bằng bao nhiêu?\nA. ${i * 3}\nB. ${i * 3 + 6}\nC. ${i * 3 + 7}\nD. ${i * 3 + 9}` + (i % 2 ? "\nĐáp án: B\nLời giải: Lấy " + (i + 2) + " nhân 3." : "")).join("\n");
+  let ms = Infinity, r;
+  for (let k = 0; k < 3; k++) { const t = process.hrtime.bigint(); r = Quiz.parse(src); ms = Math.min(ms, Number(process.hrtime.bigint() - t) / 1e6); }
+  if (r.questions.length !== 100 || r.asks.length !== 100) err("đề 200 câu", `đọc ra ${r.questions.length} câu, hỏi ${r.asks.length} câu`);
+  if (ms > 300) err("đề 200 câu", `đọc mất ${Math.round(ms)} ms, cần dưới 300 ms`);
+  else console.log(`Đề 200 câu đọc trong ${Math.round(ms)} ms`);
+}
+
 if (loi) { console.log(`\n${loi} lỗi`); process.exit(1); }
-console.log(`${soMau} mẫu, ${CU.length} mẫu của app giống hệt trước Phiên K7`);
+console.log(`${soMau} mẫu (${CU.length} mẫu của app giống hệt trước Phiên K7), ${soCham} lần chạm chọn đáp án, ${soCau} câu đi về`);
 console.log("NHAP OK");
