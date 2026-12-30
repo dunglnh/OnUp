@@ -1411,5 +1411,30 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { part: "Phần III. Trả lời ngắn", topic: "Lớp 11 · Khu vực Mỹ La tinh", type: "num", q: "Năm 2015, một quốc gia ở khu vực Mỹ La tinh có 48,0 triệu dân, tỉ lệ dân thành thị 78%; năm 2023 có 52,0 triệu dân, tỉ lệ dân thành thị 81% (số liệu tự đặt). Trong giai đoạn 2015 – 2023, số dân thành thị của quốc gia này tăng thêm bao nhiêu triệu người? (Làm tròn kết quả đến hàng phần mười.)", ans: 4.7, tol: 0.05,
         x: "Số dân thành thị năm 2015: 48,0 × 78 : 100 = 37,44 (triệu người); năm 2023: 52,0 × 81 : 100 = 42,12 (triệu người). Tăng thêm: 42,12 − 37,44 = 4,68 ≈ 4,7 (triệu người).", lv: 3, pt: 0.25 }
     ]
+  },
+  "diali12-tn-them": {
+    questions: [
+      { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Khu vực kinh tế nào đóng góp nhiều nhất vào GDP của Ô-xtrây-li-a hiện nay?",
+        o: ["Dịch vụ", "Công nghiệp khai khoáng", "Công nghiệp chế biến, chế tạo", "Nông nghiệp, lâm nghiệp và thuỷ sản"],
+        x: "Các ngành tài chính, giáo dục, y tế, du lịch, thương mại… tạo ra khoảng hai phần ba GDP của Ô-xtrây-li-a. Khai khoáng và nông nghiệp có nhiều mặt hàng nổi tiếng thế giới nhưng tỉ trọng trong GDP nhỏ hơn nhiều.", lv: 1 },
+      { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Phần lớn thành phố và vùng trồng trọt của Ô-xtrây-li-a nằm ở ven biển phía đông, đông nam. Nguyên nhân chủ yếu là gì?",
+        o: ["Nơi đây mưa nhiều hơn, còn nội địa phần lớn là hoang mạc", "Nội địa có nhiều núi lửa đang hoạt động, hay có động đất mạnh", "Nội địa bị băng tuyết phủ quanh năm nên không trồng trọt được", "Cả nước chỉ có ven biển phía đông là nơi có khoáng sản"],
+        x: "Ven biển phía đông, đông nam đón gió từ biển thổi vào nên khí hậu ôn hoà, đủ nước cho trồng trọt, lại tiện xây cảng. Vùng nội địa rộng lớn khô hạn nên rất thưa dân. Lục địa Ô-xtrây-li-a không có núi lửa đang hoạt động, không bị băng tuyết bao phủ; khoáng sản có ở nhiều nơi, nhất là phía tây.", lv: 2 },
+      { topic: "Lớp 11 · Ô-xtrây-li-a", type: "mc", q: "Để thể hiện sự thay đổi cơ cấu GDP theo ngành của Ô-xtrây-li-a qua sáu năm 2000, 2005, 2010, 2015, 2020, 2023, nên vẽ biểu đồ dạng nào?",
+        o: ["Biểu đồ miền", "Biểu đồ tròn", "Biểu đồ đường", "Biểu đồ cột đơn"],
+        x: "Đề yêu cầu thể hiện cơ cấu (tỉ trọng) qua nhiều mốc năm; bề dày mỗi dải của biểu đồ miền cho thấy tỉ trọng của một ngành tăng hay giảm. Vẽ sáu hình tròn thì khó so sánh. Biểu đồ đường, biểu đồ cột đơn hợp với tốc độ tăng hay giá trị của một đại lượng.", lv: 2 },
+      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "mc", q: "Câu nào nêu đúng vị trí của Cộng hoà Nam Phi trên bản đồ châu Phi?",
+        o: ["Ở cực nam châu Phi, phía tây và phía đông đều giáp biển", "Ở giữa lục địa, không có đường bờ biển", "Ở phía bắc châu lục, gần kênh đào Xuy-ê", "Ở ngay trên đường Xích đạo, thuộc bờ phía tây của châu Phi"],
+        x: "Nước này ở mũi đất cuối cùng về phía nam của châu lục, toàn bộ lãnh thổ thuộc bán cầu Nam; một mặt trông ra Đại Tây Dương, một mặt trông ra Ấn Độ Dương. Nhờ nằm bên đường hàng hải giữa hai đại dương, Cộng hoà Nam Phi có nhiều thuận lợi để phát triển cảng biển, buôn bán với các châu lục khác.", lv: 1 },
+      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "mc", q: "Vùng ven biển phía nam của Cộng hoà Nam Phi trồng được nhiều nho, cam, chanh nhờ kiểu khí hậu nào?",
+        o: ["Cận nhiệt địa trung hải", "Nhiệt đới lục địa khô hạn", "Xích đạo nóng ẩm quanh năm", "Cận cực lạnh giá"],
+        x: "Kiểu khí hậu này có mùa hạ nóng, khô, mùa đông ấm và có mưa, rất hợp với nho, cam, chanh. Vùng nội địa, duyên hải phía tây khô hạn thì chủ yếu chăn thả gia súc; duyên hải đông nam nóng ẩm hợp với mía, chè, dứa. Cộng hoà Nam Phi không có khí hậu xích đạo hay cận cực.", lv: 2 },
+      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "num", q: "Theo tổng điều tra năm 2022, Cộng hoà Nam Phi có khoảng 62 triệu người; diện tích của nước này khoảng 1,22 triệu km². Mật độ dân số của Cộng hoà Nam Phi năm đó là bao nhiêu người/km²? (Làm tròn kết quả đến hàng đơn vị.)", ans: 51, unit: "người/km²", tol: 0.5,
+        x: "Lấy số dân chia cho diện tích: 62 : 1,22 ≈ 51 (người/km²). Hai số cùng tính bằng triệu nên chia thẳng cho nhau được.", lv: 3 },
+      { topic: "Lớp 11 · Cộng hoà Nam Phi", type: "tf4", q: "Cho số liệu về dân số Cộng hoà Nam Phi (số liệu tự đặt). Năm 2000: 45 triệu người; dưới 15 tuổi 34%, từ 15 đến 64 tuổi 61%, từ 65 tuổi trở lên 5%. Năm 2023: 62 triệu người; ba nhóm tuổi lần lượt là 27%, 66%, 7%. Mỗi nhận xét sau đúng hay sai?",
+        o: ["Trẻ em (dưới 15 tuổi) chiếm phần nhỏ dần, người cao tuổi (từ 65 tuổi) chiếm phần lớn dần.", "Số người từ 15 đến 64 tuổi tăng thêm khoảng 13,5 triệu.", "Tỉ lệ người dưới 15 tuổi giảm nên số người dưới 15 tuổi cũng giảm.", "Nhóm từ 15 đến 64 tuổi đông, lại tăng nhanh nên có nhiều lao động nhưng cũng khó lo đủ việc làm."],
+        a: [true, true, false, true],
+        x: "a) Đúng: trẻ em từ 34% còn 27%, người cao tuổi từ 5% lên 7% số dân. b) Đúng: 62 × 66% − 45 × 61% = 40,92 − 27,45 ≈ 13,5 (triệu người). c) Sai: 45 × 34% = 15,3 (triệu người), 62 × 27% = 16,74 (triệu người); tỉ lệ giảm nhưng số dân tăng nhanh nên số người vẫn tăng. d) Đúng: lao động đông là lợi thế khi có đủ việc làm, nếu không thì tỉ lệ thất nghiệp cao.", lv: 3 }
+    ]
   }
 });

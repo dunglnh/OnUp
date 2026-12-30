@@ -955,6 +955,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "van9-vao10-de4", title: "Ngữ văn 9 · Thi thử vào 10 · Đề 4", grade: 9, subject: "Ngữ văn", minutes: 120, n: 10, file: "9-van.js", pts: 10, auto: 3.5 },
   { id: "van9-vao10-de5", title: "Ngữ văn 9 · Thi thử vào 10 · Đề 5", grade: 9, subject: "Ngữ văn", minutes: 120, n: 10, file: "9-van.js", pts: 10, auto: 3.5 },
   { id: "van9-vao10-de6", title: "Ngữ văn 9 · Thi thử vào 10 · Đề 6", grade: 9, subject: "Ngữ văn", minutes: 120, n: 10, file: "9-van.js", pts: 10, auto: 3.5 },
+  { id: "van9-vao10-them", title: "Ngữ văn 9 · Thi thử vào 10 · Câu ôn thêm", grade: 9, subject: "Ngữ văn", n: 10, file: "9-van.js", topicOnly: true },
 
   /* Tiếng Anh 9 · Kiểm tra giữa học kì I (Global Success 9, Units 1–3, Review 1; Phiên N9-gk1-ta). Phạm vi theo đề, đề cương giữa kì I
      tra được (nguồn ở mục 7 của docs/KE-HOACH-NOI-DUNG.md). Kho câu = 25 câu riêng trong
@@ -2126,6 +2127,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "van12-tn-de5", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 5", grade: 12, subject: "Ngữ văn", minutes: 120, n: 7, file: "12-van.js", pts: 10, auto: 3 },
   { id: "van12-tn-de6", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 6", grade: 12, subject: "Ngữ văn", minutes: 120, n: 8, file: "12-van.js", pts: 10, auto: 3 },
   { id: "van12-tn-de7", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Đề 7", grade: 12, subject: "Ngữ văn", minutes: 120, n: 8, file: "12-van.js", pts: 10, auto: 3 },
+  { id: "van12-tn-them", title: "Ngữ văn 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Ngữ văn", n: 16, file: "12-van.js", topicOnly: true },
 
   /* Tiếng Anh 12 · Kiểm tra cuối năm học (Global Success 12, Units 6–10, Review 3, 4, trọng tâm Units 8–10; Phiên N12-ck2-ta).
      Kho câu = 26 câu riêng trong file (1 đoạn điền, 1 bài đọc; Phiên BS12 thêm
@@ -2249,6 +2251,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "lichsu12-tn-de6", title: "Lịch sử 12 · Thi thử tốt nghiệp · Đề 6", grade: 12, subject: "Lịch sử", minutes: 50, n: 28, file: "12-lichsu.js", pts: 10 },
   { id: "lichsu12-tn-de7", title: "Lịch sử 12 · Thi thử tốt nghiệp · Đề 7", grade: 12, subject: "Lịch sử", minutes: 50, n: 28, file: "12-lichsu.js", pts: 10 },
   { id: "lichsu12-tn-de8", title: "Lịch sử 12 · Thi thử tốt nghiệp · Đề 8", grade: 12, subject: "Lịch sử", minutes: 50, n: 28, file: "12-lichsu.js", pts: 10 },
+  { id: "lichsu12-tn-them", title: "Lịch sử 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Lịch sử", n: 1, file: "12-lichsu.js", topicOnly: true },
 
   /* Địa lí 12 · Thi thử tốt nghiệp THPT (đề tính điểm, Phiên N12-tn-diali: Đề 1–4). Khung đề tốt nghiệp THPT từ năm 2025 (Quyết định
      764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 18 câu nhiều lựa chọn (4,5 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), Phần III 6 câu
@@ -2265,6 +2268,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "diali12-tn-de6", title: "Địa lí 12 · Thi thử tốt nghiệp · Đề 6", grade: 12, subject: "Địa lí", minutes: 50, n: 28, file: "12-diali.js", pts: 10 },
   { id: "diali12-tn-de7", title: "Địa lí 12 · Thi thử tốt nghiệp · Đề 7", grade: 12, subject: "Địa lí", minutes: 50, n: 28, file: "12-diali.js", pts: 10 },
   { id: "diali12-tn-de8", title: "Địa lí 12 · Thi thử tốt nghiệp · Đề 8", grade: 12, subject: "Địa lí", minutes: 50, n: 28, file: "12-diali.js", pts: 10 },
+  { id: "diali12-tn-them", title: "Địa lí 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Địa lí", n: 7, file: "12-diali.js", topicOnly: true },
   /* GDKT&PL 12 · Thi thử tốt nghiệp THPT (đề tính điểm, Phiên N12-tn-ktpl: Đề 1–3; Phiên N12-tn-ktpl-b: Đề 4–5). Khung đề tốt nghiệp THPT từ năm 2025 (Quyết định
      764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 24 câu nhiều lựa chọn (6 điểm), Phần II 4 câu đúng/sai 4 ý (4 điểm), không có Phần III.
      App chấm tự động cả hai phần như đề thật. Phạm vi chương trình THPT, chủ yếu GDKT&PL 12 cả năm; như ma trận đề tham khảo năm 2025 (đề
@@ -2286,6 +2290,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "tin12-tn-de3", title: "Tin học 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Tin học", minutes: 50, n: 28, file: "12-tin.js", pts: 10 },
   { id: "tin12-tn-de4", title: "Tin học 12 · Thi thử tốt nghiệp · Đề 4", grade: 12, subject: "Tin học", minutes: 50, n: 28, file: "12-tin.js", pts: 10 },
   { id: "tin12-tn-de5", title: "Tin học 12 · Thi thử tốt nghiệp · Đề 5", grade: 12, subject: "Tin học", minutes: 50, n: 28, file: "12-tin.js", pts: 10 },
+  { id: "tin12-tn-them", title: "Tin học 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Tin học", n: 20, file: "12-tin.js", topicOnly: true },
   /* Công nghệ 12 · Thi thử tốt nghiệp THPT, định hướng Công nghiệp (đề tính điểm, Phiên N12-tn-congnghe: Đề 1–3). Khung đề tốt nghiệp
      THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT): 50 phút, 10 điểm, 28 câu: Phần I 24 câu nhiều lựa chọn (6 điểm), Phần II 4 câu đúng/sai 4
      ý (4 điểm), không có Phần III. Môn Công nghệ thi hai đề riêng theo định hướng; các đề này là đề định hướng Công nghiệp (Công nghệ 10 –
@@ -2297,6 +2302,7 @@ window.ONTAP_SEED_BANKS = [
   { id: "congnghe12-tn-de3", title: "Công nghệ 12 · Thi thử tốt nghiệp · Đề 3", grade: 12, subject: "Công nghệ", minutes: 50, n: 28, file: "12-congnghe.js", pts: 10 },
   { id: "congnghe12-tn-de4", title: "Công nghệ 12 · Thi thử tốt nghiệp · Đề 4", grade: 12, subject: "Công nghệ", minutes: 50, n: 28, file: "12-congnghe.js", pts: 10 },
   { id: "congnghe12-tn-de5", title: "Công nghệ 12 · Thi thử tốt nghiệp · Đề 5", grade: 12, subject: "Công nghệ", minutes: 50, n: 28, file: "12-congnghe.js", pts: 10 },
+  { id: "congnghe12-tn-them", title: "Công nghệ 12 · Thi thử tốt nghiệp · Câu ôn thêm", grade: 12, subject: "Công nghệ", n: 24, file: "12-congnghe.js", topicOnly: true },
 
   /* Sinh học 12 · Kiểm tra cuối năm học (Kết nối tri thức, Sinh học 12, Phần sáu Sinh thái học và môi trường, Bài 23–35; Phiên
      N12-ck2-sinhhoc-ktpl). Phạm vi theo ma trận cuối kì II tra được, trọng tâm Chương 7–8; lời dặn của đề nhắc trường kiểm tra cả Tiến
@@ -4683,9 +4689,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Các kiểu câu ghép", 10, "gk2 ck2"], ["Phương tiện nối các vế câu ghép", 10, "gk2"], ["Lựa chọn câu đơn hoặc câu ghép", 10, "gk2 ck2"],
     ["Nghĩa của từ ngữ", 10, "gk2"], ["Sự phát triển của từ vựng", 10, "gk2 ck2"], ["Biện pháp tu từ", 10, "gk2 ck2"],
     ["Tiếng nói của lương tri", 12, "ck2"], ["Đi và suy ngẫm", 12, "ck2"], ["Tên viết tắt các tổ chức quốc tế", 10, "ck2"],
-    ["Biến đổi cấu trúc câu", 10, "ck2"], ["Mở rộng cấu trúc câu", 10, "ck2"], ["Đọc hiểu truyện", 8, "vao10"],
-    ["Đọc hiểu văn bản nghị luận", 8, "vao10"], ["Đọc hiểu thơ", 9, "vao10"], ["Đọc hiểu văn bản thông tin", 7, "vao10"],
-    ["Đọc hiểu kí", 8, "vao10"]
+    ["Biến đổi cấu trúc câu", 10, "ck2"], ["Mở rộng cấu trúc câu", 10, "ck2"], ["Đọc hiểu truyện", 10, "vao10"],
+    ["Đọc hiểu văn bản nghị luận", 10, "vao10"], ["Đọc hiểu thơ", 10, "vao10"], ["Đọc hiểu văn bản thông tin", 10, "vao10"],
+    ["Đọc hiểu kí", 10, "vao10"]
   ],
   "10-congnghe.js": [
     ["Hình chiếu trục đo. Hình chiếu phối cảnh", 18, "gk2 ck2"], ["Biểu diễn quy ước ren. Bản vẽ cơ khí", 16, "gk2 ck2"],
@@ -4898,10 +4904,10 @@ window.ONTAP_SEED_TOPICS = {
     ["Bo mạch lập trình vi điều khiển", 10, "ck2 tn"], ["Một số mạch xử lí tín hiệu trong điện tử số", 10, "ck2 tn"],
     ["Tín hiệu số và các cổng logic cơ bản", 12, "ck2 tn"], ["Lớp 11 · Giới thiệu chung về cơ khí chế tạo", 28, "tn"],
     ["Lớp 11 · Ô tô", 38, "tn"], ["Lớp 11 · Sản xuất cơ khí", 48, "tn"], ["Lớp 11 · Giới thiệu chung về cơ khí động lực", 13, "tn"],
-    ["Lớp 10 · Công nghệ trồng trọt", 8, "tn"], ["Lớp 11 · Công nghệ chăn nuôi", 8, "tn"],
-    ["Lâm nghiệp · Giới thiệu chung. Bảo vệ và khai thác rừng", 8, "tn"], ["Lâm nghiệp · Trồng và chăm sóc rừng", 6, "tn"],
-    ["Thuỷ sản · Giới thiệu chung. Môi trường nuôi thuỷ sản", 7, "tn"], ["Thuỷ sản · Công nghệ giống. Công nghệ thức ăn", 8, "tn"],
-    ["Thuỷ sản · Công nghệ nuôi thuỷ sản", 5, "tn"], ["Thuỷ sản · Phòng, trị bệnh. Bảo vệ, khai thác nguồn lợi", 6, "tn"]
+    ["Lớp 10 · Công nghệ trồng trọt", 10, "tn"], ["Lớp 11 · Công nghệ chăn nuôi", 10, "tn"],
+    ["Lâm nghiệp · Giới thiệu chung. Bảo vệ và khai thác rừng", 10, "tn"], ["Lâm nghiệp · Trồng và chăm sóc rừng", 10, "tn"],
+    ["Thuỷ sản · Giới thiệu chung. Môi trường nuôi thuỷ sản", 10, "tn"], ["Thuỷ sản · Công nghệ giống. Công nghệ thức ăn", 10, "tn"],
+    ["Thuỷ sản · Công nghệ nuôi thuỷ sản", 10, "tn"], ["Thuỷ sản · Phòng, trị bệnh. Bảo vệ, khai thác nguồn lợi", 10, "tn"]
   ],
   "12-diali.js": [
     ["Vị trí địa lí và phạm vi lãnh thổ", 16, "gk1 ck1 tn"], ["Thiên nhiên nhiệt đới ẩm gió mùa", 20, "gk1 ck1 tn"],
@@ -4922,7 +4928,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 11 · Khu vực Mỹ La tinh", 38, "tn"], ["Lớp 10 · Khí quyển", 25, "tn"], ["Lớp 11 · Khu vực Tây Nam Á", 16, "tn"],
     ["Lớp 10 · Địa lí ngành dịch vụ", 16, "tn"], ["Lớp 11 · Hợp chúng quốc Hoa Kỳ (Hoa Kỳ)", 26, "tn"], ["Lớp 11 · Nhật Bản", 22, "tn"],
     ["Lớp 10 · Thuỷ quyển", 11, "tn"], ["Lớp 11 · Cộng hoà nhân dân Trung Hoa (Trung Quốc)", 25, "tn"], ["Lớp 11 · Liên bang Nga", 19, "tn"],
-    ["Lớp 11 · Ô-xtrây-li-a. Cộng hoà Nam Phi", 3, "tn"], ["Lớp 10 · Địa lí ngành công nghiệp", 13, "tn"]
+    ["Lớp 11 · Ô-xtrây-li-a. Cộng hoà Nam Phi", 10, "tn"], ["Lớp 10 · Địa lí ngành công nghiệp", 13, "tn"]
   ],
   "12-hoahoc.js": [
     ["Ester – Lipid", 36, "gk1 ck1 tn"], ["Xà phòng và chất giặt rửa", 14, "gk1 ck1 tn"],
@@ -4976,7 +4982,7 @@ window.ONTAP_SEED_TOPICS = {
     ["Hoạt động đối ngoại trong kháng chiến chống Pháp và chống Mỹ", 21, "gk2 ck2 tn"],
     ["Lớp 11 · Cách mạng tư sản và sự phát triển của chủ nghĩa tư bản", 75, "tn"],
     ["Lớp 11 · Quá trình giành độc lập dân tộc ở Đông Nam Á", 32, "tn"], ["Lớp 11 · Lịch sử bảo vệ chủ quyền ở Biển Đông", 28, "tn"],
-    ["Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay", 9, "tn"],
+    ["Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay", 10, "tn"],
     ["Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay", 22, "ck2 tn"], ["Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh", 18, "ck2 tn"],
     ["Hồ Chí Minh – Anh hùng giải phóng dân tộc", 29, "ck2 tn"], ["Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam", 14, "ck2 tn"],
     ["Lớp 11 · Chủ nghĩa xã hội từ năm 1917 đến nay", 50, "tn"], ["Lớp 11 · Chiến tranh bảo vệ Tổ quốc và giải phóng dân tộc", 43, "tn"],
@@ -5020,9 +5026,9 @@ window.ONTAP_SEED_TOPICS = {
     ["Lớp 10 · Giải quyết vấn đề với sự trợ giúp của máy tính", 121, "tn"], ["Lớp 11 · Máy tính và xã hội tri thức", 62, "tn"],
     ["Lớp 11 · Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin", 44, "tn"],
     ["Lớp 11 · Giới thiệu các hệ cơ sở dữ liệu. Hướng nghiệp với tin học", 109, "tn"],
-    ["Tin học ứng dụng · Trang web, chỉnh sửa ảnh và làm video", 4, "tn"], ["Lớp 10 · Ứng dụng tin học", 12, "tn"],
-    ["Lớp 11 · Đạo đức, pháp luật và văn hoá trong môi trường số", 14, "tn"], ["Khoa học máy tính · Lớp 11 · Kĩ thuật lập trình", 3, "tn"],
-    ["Khoa học máy tính · Mạng, Học máy và Khoa học dữ liệu", 3, "tn"], ["Lớp 10 · Hướng nghiệp với tin học", 13, "tn"]
+    ["Tin học ứng dụng · Trang web, chỉnh sửa ảnh và làm video", 10, "tn"], ["Lớp 10 · Ứng dụng tin học", 12, "tn"],
+    ["Lớp 11 · Đạo đức, pháp luật và văn hoá trong môi trường số", 14, "tn"], ["Khoa học máy tính · Lớp 11 · Kĩ thuật lập trình", 10, "tn"],
+    ["Khoa học máy tính · Mạng, Học máy và Khoa học dữ liệu", 10, "tn"], ["Lớp 10 · Hướng nghiệp với tin học", 13, "tn"]
   ],
   "12-toan.js": [
     ["Tính đơn điệu và cực trị của hàm số", 52, "gk1 ck1 tn"], ["Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", 31, "gk1 ck1 tn"],
@@ -5050,8 +5056,8 @@ window.ONTAP_SEED_TOPICS = {
     ["Sự thật trong tác phẩm kí", 18, "gk2 ck2"], ["Biện pháp làm tăng tính khẳng định", 10, "gk2 ck2"],
     ["Biện pháp làm tăng tính phủ định", 10, "gk2 ck2"], ["Ngôn ngữ trang trọng và ngôn ngữ thân mật", 12, "gk2 ck2"],
     ["Dữ liệu trong văn bản thông tin", 10, "ck2"], ["Văn học và cuộc đời", 10, "ck2"], ["Tôn trọng và bảo vệ quyền sở hữu trí tuệ", 10, "ck2"],
-    ["Giữ gìn và phát triển tiếng Việt", 10, "ck2"], ["Đọc hiểu truyện", 5, "tn"], ["Đọc hiểu văn bản nghị luận", 10, "tn"],
-    ["Đọc hiểu thơ", 5, "tn"], ["Đọc hiểu văn bản thông tin", 10, "tn"], ["Đọc hiểu kí", 4, "tn"]
+    ["Giữ gìn và phát triển tiếng Việt", 10, "ck2"], ["Đọc hiểu truyện", 10, "tn"], ["Đọc hiểu văn bản nghị luận", 10, "tn"],
+    ["Đọc hiểu thơ", 10, "tn"], ["Đọc hiểu văn bản thông tin", 10, "tn"], ["Đọc hiểu kí", 10, "tn"]
   ],
   "12-vatli.js": [
     ["Cấu trúc của chất. Sự chuyển thể", 18, "gk1 ck1 tn"], ["Nội năng. Định luật I của nhiệt động lực học", 23, "gk1 ck1 tn"],
