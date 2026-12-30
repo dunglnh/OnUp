@@ -423,7 +423,7 @@ assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), g
 {
   const KL = require("./luat-kho.js");
   KL.soatKho(KL.moKho(BANKS, "gdcd6-ck2"), {
-    cumChung: ["với bố mẹ", "kể với bố", "trẻ em được", "cho học sinh", "là nghĩa vụ", "được đi học", "đều có quyền", "theo pháp luật", "được chăm sóc", "chăm sóc sức", "sóc sức khoẻ", "chính quyền xã"],
+    cumChung: ["với bố mẹ", "kể với bố", "trẻ em được", "cho học sinh", "là nghĩa vụ", "được đi học", "đều có quyền", "theo pháp luật", "được chăm sóc", "chăm sóc sức", "sóc sức khoẻ", "chính quyền xã", "sinh ra ở"],
     // tên văn bản, tên quyền, tên tổ chức viết đúng như luật
     boQua: ["Tổng đài quốc gia bảo vệ trẻ em", "Việt Nam phê chuẩn Công ước của Liên hợp quốc về quyền trẻ em", "Công ước của Liên hợp quốc về quyền trẻ em", "đại biểu Hội đồng nhân dân", "quyền tự do kinh doanh của công dân",
       "quyền và nghĩa vụ cơ bản của công dân", "nghĩa vụ cơ bản của công dân", "quyền và nghĩa vụ của công dân", "quy định của pháp luật", "quyền tham gia quản lí nhà nước và xã hội",

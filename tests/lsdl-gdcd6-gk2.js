@@ -348,7 +348,7 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
   const KL = require("./luat-kho.js");
   KL.soatKho(KL.moKho(BANKS, "gdcd6-gk2"), {
     // cách nói chung của bài, có ở nhiều lựa chọn; đáp án khác nhau ở phần sau
-    cumChung: ["biết tiết kiệm", "chưa biết tiết", "chưa đúng vì", "có người lớn", "gặp nguy hiểm", "có thể gặp", "keo kiệt bủn", "kiệt bủn xỉn"],
+    cumChung: ["biết tiết kiệm", "chưa biết tiết", "chưa đúng vì", "có người lớn", "gặp nguy hiểm", "có thể gặp", "keo kiệt bủn", "kiệt bủn xỉn", "sinh ra ở", "ở nước ngoài"],
     boQua: ["Tổng đài quốc gia bảo vệ trẻ em"],
     // đã xem (Phiên RS6-2): chỉ chung cách nói, câu kia không nói đáp án
     daXem: ["de1#14 → de2#17: nào cũng mua", "de1#24 → de2#25: khai sinh cho"]
