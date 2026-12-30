@@ -60,8 +60,10 @@ function khoChuDe(kho, Quiz, nhom, file, chuDe, meta) {
      góp câu riêng), như renderTopic của js/app.js;
    - mã kì: các kì có câu (không phải tự luận) của chủ đề, lấy từ mã đề (gk1, ck1, gk2, ck2, vao10, tn; theo thứ tự đó, ngăn bằng dấu
      cách); đề không có mã kì (đề thử nghiệm) không góp mã;
-   - chủ đề đã vào một nhóm (Phiên K8) không có mục riêng: mục của nhóm (tên của nhóm) đứng ở chỗ gặp đầu tiên, số câu là của mọi nguồn (cả file
-     lớp dưới), mã kì chỉ lấy ở đề của chính file. */
+   - chủ đề đã vào một nhóm (Phiên K8) không có mục riêng: mục của nhóm mang tên của nhóm, số câu là của mọi nguồn (cả file lớp dưới), mã kì chỉ
+     lấy ở đề của chính file;
+   - thứ tự của các nhóm (Phiên K8b, X117): chỗ gặp đầu tiên của các nhóm là các chỗ dành cho nhóm, xếp nhóm vào các chỗ đó theo thứ tự của bảng
+     nhóm (theo lớp, theo chương của sách); chủ đề khác giữ chỗ của mình. */
 const KI_CHU_DE = ["gk1", "ck1", "gk2", "ck2", "vao10", "tn"];
 const kiCuaDe = (id) => { const m = /-(gk1|ck1|gk2|ck2|vao10|tn)-/.exec(String(id) + "-"); return m ? m[1] : ""; };
 const gopChuDe = (t) => String(t == null ? "" : t).normalize("NFC").replace(/\s+/g, " ").trim();
@@ -81,7 +83,9 @@ function chuDe(kho, Quiz, nhom) {
       const k = kiCuaDe(b.id);
       if (k) ki.get(t).add(k);
     }));
-    ra[f] = thuTu.map((t) => [t, khoChuDe(kho, Quiz, nhom, f, t).bank.questions.length, KI_CHU_DE.filter((k) => ki.get(t).has(k)).join(" ")]);
+    // các nhóm có trong file, theo thứ tự của bảng: lần lượt vào các chỗ của nhóm (Phiên K8b)
+    const cacNhom = [...new Set((nhom[f] || []).map((g) => gopChuDe(g.t)))].filter((t) => ki.has(t)), cho = cacNhom.slice();
+    ra[f] = thuTu.map((t) => (cacNhom.includes(t) ? cho.shift() : t)).map((t) => [t, khoChuDe(kho, Quiz, nhom, f, t).bank.questions.length, KI_CHU_DE.filter((k) => ki.get(t).has(k)).join(" ")]);
   });
   return ra;
 }
@@ -101,7 +105,8 @@ function khoiChuDe(o) {
    trong đề; đề ngẫu nhiên chỉ câu riêng): chủ đề đã gộp khoảng trắng; số câu chấm tự động không trùng mà đề “Ôn chủ đề” rút được
    (Quiz.topicBank: bỏ tự luận, đề ngẫu nhiên chỉ góp câu riêng); mã các kì có câu của chủ đề (gk1, ck1, gk2, ck2, vao10, tn, lấy từ
    mã đề). Chủ đề toàn câu tự luận không có. Chủ đề đã vào một nhóm (bảng ONTAP_TOPIC_GROUPS ở trên, Phiên K8) đếm chung ở mục của nhóm, cả
-   câu của file lớp dưới. tests/kiem-tra-de.js đếm lại và báo lỗi khi khối khác số đếm (tests/nap-de.js, chuDe). */
+   câu của file lớp dưới. Các nhóm đứng theo thứ tự của bảng đó, ở các chỗ của chủ đề nhóm; chủ đề khác giữ chỗ (Phiên K8b).
+   tests/kiem-tra-de.js đếm lại và báo lỗi khi khối khác số đếm (tests/nap-de.js, chuDe) hay nhóm không theo thứ tự của bảng. */
 window.ONTAP_SEED_TOPICS = {
 ${tep.join(",\n")}
 };
