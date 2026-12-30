@@ -30,7 +30,7 @@ File này giữ cách chạy UAT, kết quả đo, vấn đề (mã X52–X116, 
 | **UX29** · Chủ đề ít câu; một từ cho mỗi thứ | X85, X89; X95, X96 (từ kiểm thử UI3, Logo) | mọi cấp; An, Linh (đề thi thử) | vừa | **PO chọn 16/12/2026** (chủ app giao chốt các điểm còn chờ), làm theo khung H1–H4; đã làm ở PR #507, kiểm thử thiết kế 23/12/2026: đạt (mục 6) |
 | **UI3b** · Viền focus, viền ô nhập đủ tương phản; manifest chỉ khai biểu tượng PNG | X92–X94 | Linh, An (bàn phím); Mẹ Hạnh, Bố Tuấn (ô nhập) | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3, Logo (16/12/2026); sửa cả bốn bài ôn dạng trang (chủ app duyệt 17/12/2026); đã làm ở PR #513, kiểm thử thiết kế 23/12/2026: đạt (mục 6); viền focus bị khung cắt (có từ trước) thành X105, Phiên UI3c |
 | **UX30** · Phụ huynh đọc đúng lúc, con ôn liền mạch | X97–X100, X102–X104 | Mẹ Hạnh, Bố Tuấn; mọi con (X98, X100) | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #511, kiểm thử thiết kế 23/12/2026: đạt (mục 6); PD vẽ khung G1, G2 theo code |
-| **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; cuối bảng “Hàng đợi”, mục 7 của [KE-HOACH-NOI-DUNG.md](KE-HOACH-NOI-DUNG.md), hạn 28/2/2027 |
+| **K7** · Nhập đề dán từ Word | X101 | Mẹ Hạnh, thầy cô | vừa | **chủ app chọn 22/12/2026**; đã làm ở PR #592, chờ kiểm thử thiết kế |
 | **UI3c** · Viền focus vẽ vào trong ở dòng của danh sách, nhóm | X105 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3b (23/12/2026; có từ trước UI3b); **chủ app chọn 23/12/2026**, duyệt sửa cả hai bài ôn l4, l6; đã làm ở PR #520, kiểm thử thiết kế 24/12/2026: đạt (mục 6); hai ghi nhận của phiên thành X106, X107, Phiên UI3d |
 | **UI3d** · Nút đang focus không khuất sau thanh dính; khung đoạn đọc có viền focus | X106, X107 | Linh, An (bàn phím trên máy tính); Mẹ Hạnh, quản trị | nhỏ | PD tìm ra khi kiểm thử thiết kế UI3c (24/12/2026; Phiên UI3c ghi ở mục 5, có từ trước); **chủ app chọn 24/12/2026**, duyệt sửa cả bốn bài ôn dạng trang; đã làm ở PR #530, kiểm thử thiết kế 28/12/2026: đạt (mục 6) |
 | **UX32** · Kì đã qua có nhóm riêng ở tab Bài ôn | X113 | mọi cấp; nhất là Khoa, Duy, Linh | nhỏ | PD tìm ra ở đợt UAT 28/12/2026; chủ app giao lên lời giao việc luôn; đã làm ở PR #588, chờ kiểm thử thiết kế |
@@ -1373,7 +1373,7 @@ Mẫu thử (chữ tự soạn; phiên viết đủ trong script kiểm thử):
 
 Chưa làm ở phiên này: đọc màu, chữ đậm, gạch chân của Word (sự kiện dán có HTML), hình, bảng, công thức Equation. Có gia đình hay thầy cô cần thì PO xét tiếp.
 
-**Khác đề xuất, chỗ bản chốt chưa nói** (PR #SO_PR; ảnh 360px sáng, tối: [hinh-k7/](hinh-k7/)):
+**Khác đề xuất, chỗ bản chốt chưa nói** (PR #592; ảnh 360px sáng, tối: [hinh-k7/](hinh-k7/)):
 - Bảng đáp án chỉ ghép khi chắc. Đề không đánh số mà bảng nhiều hay ít hơn số câu đọc được, dòng đáp án thiếu ô, số phần của đề và của bảng khác nhau thì app hỏi lại từng câu, không ghép theo thứ tự: ghép lệch một câu là chấm sai cả đề mà bố mẹ khó thấy. Thử với 4 000 đề có nhiễu ở mỗi lần chạy `tests/nhap-word.js`.
 - App xáo lựa chọn khi làm bài, nên chữ cái của đề gốc sẽ chỉ nhầm chỗ. “Cả A, B, C đều đúng”, “Cả ba ý trên” đổi thành “Tất cả các đáp án còn lại đều đúng”, “Cả ba ý còn lại”; “Cả A và C” chép nội dung hai lựa chọn; bỏ “Chọn C” khỏi lời giải; lời giải nhắc “A sai vì …” thì thêm dòng thứ tự trong đề gốc.
 - Ở phần “Trắc nghiệm”, câu ghi điểm hay “Bài 3” mà không có đáp án thì app hỏi đáp án; bản chốt cho là tự luận ở mọi phần. Câu hỏi mở (“Kể tên …”, “Vì sao …”) có đáp án bằng lời là tự luận, đáp án thành gợi ý: app không so chữ được.
