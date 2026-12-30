@@ -11,7 +11,7 @@
 // trong đề); câu có hình đọc lại hình: biểu đồ nhiệt độ, lượng mưa (cột lượng mưa đọc theo trục trái, chấm của đường nhiệt độ đọc
 // theo trục phải, tháng theo chữ số dưới trục; tháng nóng nhất, mưa nhiều nhất, các tháng mưa từ 100 mm, biên độ nhiệt) và sơ đồ
 // vòng tuần hoàn lớn của nước (mũi tên đi từ vùng nào tới vùng nào: biển, đất liền, mây trên biển, mây trên đất liền; số trong
-// vòng tròn đặt cạnh mũi tên nào). GDCD: số tuần để dành đủ tiền. Câu trả lời bằng số và câu điền có đáp án là số nào trong hai kho
+// vòng tròn đặt cạnh mũi tên nào). GDCD: số ngày đọc xong cuốn sách. Câu trả lời bằng số và câu điền có đáp án là số nào trong hai kho
 // cũng phải có kiểm tra ở đây; câu có hình nào cũng phải được đọc lại hình (docBieuDo, docVongTuanHoan).
 // Cuối cùng kiểm tra mức độ và ma trận: mọi câu có lv; ma trận 10 Biết, 8 Hiểu, 7 Vận dụng, chủ đề theo thứ tự bài như hai đề; cả
 // hai đề chia đúng theo ma trận (nên ô nào cũng có gấp đôi số câu ô đó rút); mỗi kho có ít nhất 3 câu đúng/sai 4 ý, không có câu
@@ -19,6 +19,8 @@
 // một đề cố định thì đề ngẫu nhiên không rút lại câu của đề đó; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có
 // sẵn của môn (gộp mọi kì của khối 6, câu trùng tính một lần theo Quiz.key; đề “Ôn chủ đề” rút 10 câu); đề bài của câu riêng không
 // có chuỗi 6 từ (bỏ dấu) trùng đề bài câu khác của kho.
+// Kho GDCD (Phiên RS6-2, rà soát đợt 2): thêm luật chung ở tests/luat-kho.js (lựa chọn, kiểu Đ/S, chữ viết, dò lộ đáp án trong một đề, trong một chủ
+// đề, không trùng chuỗi 8 từ với sách và kho khác). DO_LO=1, DO_KHO=1, DO_SACH=1 in thêm để xem tay.
 // Chạy: node tests/lsdl-gdcd6-gk2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -256,7 +258,10 @@ const CHECKS = [
     assert.equal(sum(SO_LIEU.datThanhPhan), 100); assert.equal(q.unit, "%"); assert.ok(q.x.includes(`khoảng ${SO_LIEU.datKhoang}%`));
     return SO_LIEU.datKhoang; } }, // số liệu của sách, không phải phép tính
   // GDCD: Đề 2
-  { id: G.de2, has: "Mỗi tuần Duy để dành được 25 000 đồng", right: (q) => { assert.ok(q.q.includes("giá 150 000 đồng") && q.unit === "tuần"); return Math.ceil(150000 / 25000); } }
+  { id: G.de2, has: "Mỗi ngày Duy bớt 20 phút xem điện thoại", right: (q) => {
+    const [bot, trang, sach] = [/bớt (\d+) phút/, /mỗi trang đọc hết (\d+) phút/, /dày (\d+) trang/].map((re) => +re.exec(q.q)[1]);
+    assert.ok(bot % trang === 0 && sach % (bot / trang) === 0 && q.unit === "ngày" && q.x.includes(`${bot} : ${trang} = ${bot / trang} (trang)`), "số phút, số trang chia hết, lời giải ghi số trang mỗi ngày");
+    return sach / (bot / trang); } }
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu của hai đề, mỗi câu ghi src)
@@ -338,5 +343,16 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
     assert.equal(chung.length, 0, `${s.pool}: đề bài câu riêng trùng chuỗi 6 từ “${chung[0]}” với câu khác của kho: ${a.q.slice(0, 50)}`);
   }));
 });
+/* ---------- kho GDCD: luật chung của các kho viết trước khi có những luật này (Phiên RS6-2; các bước ở đầu tests/luat-kho.js) ---------- */
+{
+  const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "gdcd6-gk2"), {
+    // cách nói chung của bài, có ở nhiều lựa chọn; đáp án khác nhau ở phần sau
+    cumChung: ["biết tiết kiệm", "chưa biết tiết", "chưa đúng vì", "có người lớn", "gặp nguy hiểm", "có thể gặp", "keo kiệt bủn", "kiệt bủn xỉn", "sinh ra ở", "ở nước ngoài"],
+    boQua: ["Tổng đài quốc gia bảo vệ trẻ em"],
+    // đã xem (Phiên RS6-2): chỉ chung cách nói, câu kia không nói đáp án
+    daXem: ["de1#14 → de2#17: nào cũng mua", "de1#24 → de2#25: khai sinh cho"]
+  });
+}
 console.log(n, "câu đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu (" + kho.filter((q) => q.src === L.pool).length + " câu riêng Lịch sử và Địa lí), 2 ma trận 10 – 8 – 7.");
 console.log("MATH OK");

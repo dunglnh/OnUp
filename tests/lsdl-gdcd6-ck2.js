@@ -21,6 +21,7 @@
 // đề, đề ngẫu nhiên rút chung các câu khác chủ đề): đáp án bằng số ở vị trí kết quả của câu kia, cặp nối có cả hai vế ở câu kia; đáp
 // án bằng chữ (trắc nghiệm, điền) có ở câu kia thì in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. Câu 13
 // của gdcd6-ck1-de1 (Phiên N22 hỏi theo chiều khác) cũng được dò với các câu rút được cùng lúc trong kho cuối kì I.
+// Kho GDCD (Phiên RS6-2, rà soát đợt 2): thêm luật chung ở tests/luat-kho.js, như tests/lsdl-gdcd6-gk2.js; dò lộ cả với câu cùng chủ đề của giữa kì II.
 // Chạy: node tests/lsdl-gdcd6-ck2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -266,8 +267,8 @@ const CHECKS = [
     assert.ok(v[1] < v[0] && v[2] > v[1] && v[2] === v[0], "dời về phía nam rồi chuyển trở lại vùng cũ ở phía bắc");
     return "Kinh đô từng dời về phía nam rồi lại chuyển ra phía bắc"; } },
   // GDCD: số liệu của sách, không phải phép tính
-  { id: G.de1, has: "trẻ em là người dưới ___ tuổi", right: () => "16" }, // Luật Trẻ em năm 2016; Một số thuật ngữ dùng trong sách GDCD 6 (tr. 59)
-  { id: G.de2, has: "thông qua vào năm ___", right: () => "1989" } // ngày 20/11/1989 (GDCD 6, tr. 50)
+  { id: G.de1, has: "Hôm nay chị Vân tròn ___ tuổi", right: () => "16" }, // Luật Trẻ em năm 2016: trẻ em là người dưới 16 tuổi (GDCD 6, tr. 59)
+  { id: G.de2, has: "Cũng vào ngày này năm ___", right: () => "1989" } // ngày 20/11/1989 (GDCD 6, tr. 50)
 ];
 
 const KHO = {}; // mã pool → câu trong kho (câu của hai đề, mỗi câu ghi src)
@@ -418,5 +419,21 @@ assert.deepEqual(thu([tim("Năm 905, người Việt giành lại"), gia(khac, "
 assert.deepEqual(thu([tim("Một xã có 18 000 người"), gia(khac, "Mật độ là 400 người/km².")]), ["400"]);
 assert.deepEqual(thu([tim("Nối mỗi cuộc khởi nghĩa"), gia(khac, "Khởi nghĩa Bà Triệu chống nhà Ngô.")]), ["Khởi nghĩa Bà Triệu → Nhà Ngô"]);
 assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), gia(khac, "Nước Lâm Ấp ra đời năm 192.")]), ["Lâm Ấp"]);
+/* ---------- kho GDCD: luật chung của các kho viết trước khi có những luật này (Phiên RS6-2; các bước ở đầu tests/luat-kho.js) ---------- */
+{
+  const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "gdcd6-ck2"), {
+    cumChung: ["với bố mẹ", "kể với bố", "trẻ em được", "cho học sinh", "là nghĩa vụ", "được đi học", "đều có quyền", "theo pháp luật", "được chăm sóc", "chăm sóc sức", "sóc sức khoẻ", "chính quyền xã", "sinh ra ở"],
+    // tên văn bản, tên quyền, tên tổ chức viết đúng như luật
+    boQua: ["Tổng đài quốc gia bảo vệ trẻ em", "Việt Nam phê chuẩn Công ước của Liên hợp quốc về quyền trẻ em", "Công ước của Liên hợp quốc về quyền trẻ em", "đại biểu Hội đồng nhân dân", "quyền tự do kinh doanh của công dân",
+      "quyền và nghĩa vụ cơ bản của công dân", "nghĩa vụ cơ bản của công dân", "quyền và nghĩa vụ của công dân", "quy định của pháp luật", "quyền tham gia quản lí nhà nước và xã hội",
+      "quyền tự do tín ngưỡng, tôn giáo", "quyền được pháp luật bảo hộ về", "người dân tộc thiểu số"],
+    // “em” ở các câu này là nhân vật (cậu bé bán vé số, em của một bạn), không phải người làm bài
+    emDaXem: ["de1#12", "de1#13", "de2#10", "de2#20"],
+    // đã xem (Phiên RS6-2): chỉ chung cách nói, câu kia không nói đáp án
+    daXem: ["de1#21 → gdcd6-gk2-de2#3: chạy thật nhanh", "de2#11 → de2#3: pháp luật bảo", "de2#12 → de2#21: và báo cho", "de2#15 → de1#16: an toàn cho", "de2#25 → gdcd6-gk2-de2#23: nhập quốc tịch",
+      "de2#7 → de1#8: trên thế giới"]
+  });
+}
 console.log(n, "câu, ý đã tính lại hoặc đọc lại hình (hai ngân hàng); kho " + kho.length + " câu (" + kho.filter((q) => q.src === L.pool).length + " câu riêng Lịch sử và Địa lí), 2 ma trận 10 – 8 – 7.");
 console.log("MATH OK");
