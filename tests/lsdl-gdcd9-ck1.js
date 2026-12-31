@@ -311,7 +311,7 @@ const CHECKS = [
     const M = SO_LIEU.my1948, PHAN = { "ba phần tư": 3 / 4, "một nửa": 1 / 2, "một phần tư": 1 / 4, "một phần mười": 1 / 10 };
     assert.ok(nam(q.q).join() === "1948" && q.x.includes(`khoảng ${M.vang.join("/")} số vàng dự trữ`) && q.x.includes(`hơn một nửa (${M.congNghiep}%) sản lượng công nghiệp`) && M.congNghiep > 50, "lời giải đúng số liệu");
     const dung = q.o.filter((o) => close(PHAN[o.replace(/^Khoảng /, "")], M.vang[0] / M.vang[1])); assert.equal(dung.length, 1); return dung[0]; } },
-  { id: L.pool, has: "Nối mỗi giai đoạn với nét nổi bật của các nước Tây Âu", right: noi([["1945 – 1950", /^Giới tư sản dựa vào Mỹ để giữ chính quyền/], ["1950 – 1973", /^Kinh tế tăng nhanh/], ["1973 – 1991", /^Kinh tế tăng chậm lại/]]) },
+  { id: L.pool, has: "Nối mỗi giai đoạn với nét nổi bật của các nước Tây Âu", right: noi([["1945 – 1950", /^Giới tư sản giữ vững chính quyền/], ["1950 – 1973", /^Kinh tế tăng nhanh/], ["1973 – 1991", /^Kinh tế tăng chậm lại/]]) },
   // Bài 12, tr. 52–60
   { id: L.pool, has: "vẽ truyện tranh về cách mạng Cu-ba", right: (q) => {
     const sk = q.o.map(suKien); sk.forEach(([, , ghi]) => assert.ok(q.x.includes(ghi), "lời giải ghi ngày " + ghi));
