@@ -113,7 +113,7 @@ const NGHIA = {
   anything: "any thing, after a negative verb", something: "some thing, in a positive sentence", nothing: "no thing, with a positive verb", none: "not one of them, with a positive verb",
   myself: "the same person as I, after a preposition", me: "another person's object", my: "before a noun", mine: "a thing that belongs to me",
   still: "going on until now", yet: "not until now, in questions and negatives", ever: "at any time", end: "the last part, after which there is nothing", side: "the left or right part", middle: "the part in the centre",
-  floor: "the part we walk on", "look it up": "find a word in a dictionary", "give it up": "stop doing it", "put it on": "start wearing it", "hand it down": "give or teach it to younger people",
+  floor: "the part we walk on", "look it up": "find a fact in a book or online", "give it up": "stop doing it", "put it on": "start wearing it", "hand it down": "give or teach it to younger people",
   hesitate: "wait because you are not sure", agree: "say yes", promise: "say you will certainly do it", learn: "get to know",
   "turn off": "stop a machine working", "turn on": "start a machine", "take off": "stop wearing", "put on": "start wearing",
   minimise: "make as small as possible", memorise: "learn by heart", organise: "plan and arrange", apologise: "say sorry",
@@ -191,7 +191,7 @@ const RIENG = {
     22: { k: "nghia", y: "the last part, after which there is nothing", tin: "Sometimes it is the start of something better!", tiep: " of the world" }
   },
   4: {
-    5: { k: "thi", can: "qk", S: "he", tin: "two years ago" }, 6: { k: "nghia", y: "find a word in a dictionary", tin: "What does this word mean?", tiep: " in the dictionary" }, 7: { k: "nghia", y: "wait because you are not sure", tin: "If you have any questions", tiep: " to ask me" },
+    5: { k: "thi", can: "qk", S: "he", tin: "two years ago" }, 6: { k: "nghia", y: "find a fact in a book or online", tin: "How do people say “hello” in French?", tiep: " online" }, 7: { k: "nghia", y: "wait because you are not sure", tin: "If you have any questions", tiep: " to ask me" },
     8: { k: "nghia", y: "stop a machine working", tin: "Nobody is watching it.", tiep: " the TV" }, 9: { k: "nghia", y: "make as small as possible", tin: "sleep well and take short breaks", tiep: " stress before an exam" },
     10: { k: "nghia", y: "know who someone is when you see them", tin: "Is this really you in the photo", tiep: " you with such short hair" }, 11: { k: "nghia", y: "say that something is good to try", tin: "Try the noodle shop on the corner.", tiep: " a good place to eat" },
     12: { k: "nghia", y: "a place full of tall buildings, with little green", tin: "so many tall buildings and so few trees" }, 13: { k: "dap", can: "mong được nhận việc", tin: "I had an interview for a summer job" }, 14: { k: "dap", can: "hứa về sớm", tin: "I don't want you to come home late" },
@@ -300,7 +300,7 @@ const DOC = {
 const HO_TU = { danger: { adj: "dangerous" }, invite: { noun: "invitation" }, care: { adj: "careful", adv: "carefully" }, music: { nguoi: "musician" }, possible: { trai: "impossible" }, choose: { noun: "choice" },
   environment: { adj: "environmental" }, collect: { noun: "collection" }, perform: { noun: "performance" }, heavy: { adv: "heavily" }, health: { adj: "healthy", trai: "unhealthy" }, solve: { noun: "solution" },
   peace: { adj: "peaceful" }, explain: { noun: "explanation" }, polite: { adv: "politely", trai: "impolite" }, compete: { noun: "competition", nguoi: "competitor" }, usual: { adv: "usually", trai: "unusual" }, strong: { adv: "strongly", noun: "strength" },
-  tradition: { adj: "traditional" }, invent: { noun: "invention", nguoi: "inventor" }, luck: { adj: "lucky", adv: "luckily" }, science: { adj: "scientific", nguoi: "scientist" }, depend: { adj: "dependent", trai: "independent" }, friend: { adj: "friendly", noun: "friendship" },
+  tradition: { adj: "traditional" }, invent: { noun: "invention", nguoi: "inventor" }, luck: { adj: "lucky", adv: "luckily" }, art: { nguoi: "artist" }, depend: { adj: "dependent", trai: "independent" }, friend: { adj: "friendly", noun: "friendship" },
   protect: { noun: "protection" }, act: { adj: "active" }, quiet: { adv: "quietly" }, village: { nguoi: "villager" }, please: { adj: "pleasant", trai: "unpleasant" }, speak: { noun: "speech" },
   success: { adj: "successful" }, decide: { noun: "decision" }, beauty: { adj: "beautiful", adv: "beautifully" }, agree: { trai: "disagree" }, employ: { nguoi: "employee" }, lose: { noun: "loss" } };
 const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trước, ngay sau chỗ trống làm căn cứ; nhieu: danh từ số nhiều; tin: dấu hiệu nghĩa trái; them: từ khác cũng đúng
@@ -310,7 +310,7 @@ const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trư
     32: { goc: "collect", can: "noun", truoc: "has a ", sau: "of stamps" }, 33: { goc: "health", can: "trai", truoc: "but it is ", sau: "to eat it", tin: "tastes good, but" }, 34: { goc: "solve", can: "noun", nhieu: true, truoc: "is still looking for new ", sau: "to its traffic problems" } },
   3: { 29: { goc: "polite", can: "adv", truoc: "answered every question ", sau: ", so the customers liked her" }, 30: { goc: "explain", can: "noun", truoc: "gave us a clear ", sau: "of the new rule" }, 31: { goc: "compete", can: "nguoi", nhieu: true, truoc: "ten of the fifty ", sau: "finished the race" },
     32: { goc: "peace", can: "adj", truoc: "live in a quiet, ", sau: "village" }, 33: { goc: "strong", can: "noun", truoc: "a lot of ", sau: "to carry" }, 34: { goc: "usual", can: "trai", truoc: "It is ", sau: "for Phuc to be late", tin: "He always comes to school before everyone else." } },
-  4: { 29: { goc: "tradition", can: "adj", truoc: "sells ", sau: "hats" }, 30: { goc: "science", can: "nguoi", nhieu: true, truoc: "A group of ", sau: "from Japan" }, 31: { goc: "friend", can: "noun", truoc: "Their ", sau: "began in Grade 1 and has lasted" },
+  4: { 29: { goc: "tradition", can: "adj", truoc: "sells ", sau: "hats" }, 30: { goc: "art", can: "nguoi", nhieu: true, truoc: "Three young ", sau: "from Hue are showing" }, 31: { goc: "friend", can: "noun", truoc: "Their ", sau: "began in Grade 1 and has lasted" },
     32: { goc: "depend", can: "trai", truoc: "is very ", sau: ". She", tin: "She lives alone and pays for everything herself." }, 33: { goc: "invent", can: "noun", truoc: "is the most useful ", sau: "of all time" }, 34: { goc: "luck", can: "adv", truoc: "We missed the last bus, but ", sau: ", a friend gave us a ride home" } },
   5: { 29: { goc: "act", can: "adj", truoc: "he is still very ", sau: ". He swims every morning" }, 30: { goc: "protect", can: "noun", truoc: "give my hands good ", sau: "from the cold" }, 31: { goc: "please", can: "trai", truoc: "The smell from the river was so ", sau: "that", tin: "we closed all the windows", them: ["displeasing", "unpleasing"] },
     32: { goc: "quiet", can: "adv", truoc: "please close the door ", sau: "." }, 33: { goc: "village", can: "nguoi", nhieu: true, truoc: "Two kind ", sau: "showed us the way" }, 34: { goc: "speak", can: "noun", truoc: "had to give a ", sau: "in front of the whole school" } },
@@ -319,8 +319,8 @@ const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trư
 };
 const TU_DIEN = { // mục từ, cụm của từng câu, cách đổi dạng (nguyen: giữ nguyên; s: ngôi thứ ba số ít; ing: sau be; qk: quá khứ), nhieu: câu nói chung nên a + danh từ đổi thành số nhiều cũng đúng, so: từ thay cho your, them: cách viết khác cũng đúng, chữ ngay trước và ngay sau chỗ trống
   1: { muc: "advice", 35: { cum: "piece of advice", doi: "nguyen", truoc: "Here is a ", sau: "for new cyclists" }, 36: { cum: "ask for advice", doi: "s", truoc: "she usually ", sau: "from her best friend" } },
-  2: { muc: "attention", 35: { cum: "pay attention", doi: "ing", them: ["paying close attention", "paying full attention"], truoc: "because he was ", sau: "to the road." }, 36: { cum: "centre of attention", doi: "nguyen", truoc: "Linh was the ", sau: "." } },
-  3: { muc: "turn", 35: { cum: "take turns", doi: "nguyen", truoc: "My brother and I always ", sau: "washing the dishes." }, 36: { cum: "wait your turn", doi: "qk", so: "her", truoc: "but Mrs Lan stood quietly in the queue and ", sau: "." } },
+  2: { muc: "attention", 35: { cum: "pay attention", doi: "ing", them: ["paying close attention", "paying full attention", "paying careful attention"], truoc: "because he was ", sau: "to the road." }, 36: { cum: "centre of attention", doi: "nguyen", truoc: "Linh was the ", sau: "." } },
+  3: { muc: "turn", 35: { cum: "take turns", doi: "nguyen", them: ["take turns in"], truoc: "My brother and I always ", sau: "washing the dishes." }, 36: { cum: "wait your turn", doi: "qk", so: "her", truoc: "but Mrs Lan stood quietly in the queue and ", sau: "." } },
   4: { muc: "touch", 35: { cum: "keep in touch", doi: "nguyen", truoc: "but we ", sau: "with her by video call every weekend." }, 36: { cum: "lose touch", doi: "qk", truoc: "and we soon ", sau: "." } },
   5: { muc: "mistake", 35: { cum: "by mistake", doi: "nguyen", truoc: "sent the message to our teacher ", sau: "." }, 36: { cum: "make a mistake", doi: "ing", nhieu: true, truoc: "People who are afraid of ", sau: "never speak English well" } },
   6: { muc: "mind", 35: { cum: "peace of mind", doi: "nguyen", truoc: "It gives the whole family ", sau: "." }, 36: { cum: "slip your mind", doi: "qk", so: ["his", "Dad's"], truoc: "Mum asked Dad to buy some eggs, but it ", sau: "." } }
@@ -345,7 +345,7 @@ const CAU_TRUC = {
   "mệnh đề quan hệ": (x) => ({ goc: `The ${x.ng} ${x.vp}. ${x.dai} is ${x.la}.`, hai: `The ${x.ng} ___ is ${x.la}.`, ans: ["who", "that"].map((q) => `${q} ${x.vp}`) }),
   "advise that": (x) => ({ goc: `“You should ${x.v} ${x.o}, ${x.ten},” said ${x.ai}.`, hai: `${x.ai.replace(/^t/, "T")} advised that ___ ${x.o}.`, ans: [`${x.ten} should ${x.v}`, `${x.dai} should ${x.v}`, `${x.ten} ${x.v}`, `${x.dai} ${x.v}`] }),
   "so sánh trạng từ": (x) => ({ goc: `${x.A} is a more ${x.adj} ${x.ng} than ${x.b}.`, hai: `${x.A} ${x.v} ___ ${x.b}.`, ans: [`more ${x.adj}ly than`, `with more ${x.dt} than`, `with greater ${x.dt} than`, `in a more ${x.adj} way than`, `in a more ${x.adj} manner than`] }),
-  "hiện tại hoàn thành": (x) => ({ goc: `The last time ${x.S} ${x.v} ${x.o} was in ${x.t}.`, hai: `${x.S.replace(/^w/, "W")} ___ ${x.o} since ${x.t}.`, ans: ["", " any", " a game of"].flatMap((a) => ["haven't", "have not"].map((h) => `${h} ${x.v}${a}`)) }), // x.o là tên trò chơi
+  "hiện tại hoàn thành": (x) => ({ goc: `The last time ${x.S} ${x.v} ${x.o} was in ${x.t}.`, hai: `${x.S.replace(/^w/, "W")} ___ ${x.o} since ${x.t}.`, ans: ["", " any", " a game of"].map((a) => x.v + a).concat("had a game of").flatMap((v) => ["haven't", "have not"].map((h) => `${h} ${v}`)) }), // x.o là tên trò chơi
   "tường thuật câu hỏi": (x) => ({ goc: `“Do you have to ${x.v} tonight?” ${x.ai} asked ${x.ten}.`, hai: `${x.ai} asked ${x.ten} ___ ${x.v} that night.`, ans: ["had to", "needed to"].flatMap((h) => ["if", "whether", "whether or not"].map((w) => `${w} ${x.dai} ${h}`)) }),
   "so … that": (x) => ({ goc: `The ${x.dt} was too ${x.adj} for me to ${x.v}.`, hai: `The ${x.dt} was so ___ ${x.v} it.`, ans: [`${x.adj} that I`, `${x.adj} I`].flatMap((d) => ["couldn't", "could not", "wasn't able to", "was not able to", "was unable to"].map((k) => `${d} ${k}`)) }),
   "the first time": (x) => ({ goc: `I have never ${x.v} ${x.o} before.`, hai: `This is the ___ ${x.v} ${x.o}.`, ans: ["", "that "].flatMap((t) => ["", " ever"].flatMap((e) => ["I have", "I've"].map((h) => `first time ${t}${h}${e}`))) }),
@@ -361,14 +361,13 @@ const CAU_TRUC = {
       .concat(["it not", "it isn't", "it is not", "it's not", "that it isn't", "that it is not", "that it's not"].map((i) => `${i} easy to ${x.v}`), `difficulty in ${x.ving}`, `difficulty ${x.ving}`) }),
   "mệnh đề có giới từ": (x) => { const md = (v) => x.gt.flatMap((g) => ["", "that ", "which "].map((q) => `${q}we ${v} ${g}`).concat(`${g} which we ${v}`)).concat(`where we ${v}`);
     return { goc: `We ${x.v} ${x.gt[0]} a ${x.adj} ${x.dt}. It was ${x.vt}.`, hai: `The ${x.adj} ${x.dt} ___ ${x.vt}.`,
-      ans: ["was", "is"].flatMap((be) => md(x.v).map((m) => `${m} ${be}`)).concat(md(x.tiepDien).map((m) => `${m} was`), [`we ${x.v} ${x.gt[0]}`, `that we ${x.v} ${x.gt[0]}`, `which we ${x.v} ${x.gt[0]}`, `where we ${x.v}`].flatMap((m) => [`${m} was located`, `${m} was right`]), [`we ${x.v} ${x.gt[0]}`, `that we ${x.v} ${x.gt[0]}`, `which we ${x.v} ${x.gt[0]}`, `where we ${x.v}`].map((m) => `${m} is located`)) }; },
+      ans: ["was", "is"].flatMap((be) => md(x.v).map((m) => `${m} ${be}`)).concat(md(x.tiepDien).map((m) => `${m} was`), ["was", "is"].flatMap((be) => ["located", "right"].flatMap((w) => md(x.v).map((m) => `${m} ${be} ${w}`)))) }; },
   "because of": (x) => ({ goc: `${x.S} because of the ${x.dt} in ${x.o}.`, hai: `${x.S} because ${x.o} ___.`,
-    ans: ["", "too ", "so ", "very ", "really ", "extremely ", "quite ", "terribly ", "incredibly ", "much too ", "far too "].map((m) => `was ${m}${x.adj}`)
-      .concat(["got", "felt", "became"].flatMap((v) => ["", "too ", "so ", "very ", "really "].map((m) => `${v} ${m}${x.adj}`)), `was getting ${x.adj}`, `was getting too ${x.adj}`, x.them || []) }),
+    ans: ["", "too ", "so ", "very ", "really ", "extremely ", "quite ", "terribly ", "incredibly ", "unbearably ", "awfully ", "much too ", "far too "].map((m) => `was ${m}${x.adj}`)
+      .concat(["got", "felt", "became"].flatMap((v) => ["", "too ", "so ", "very ", "really ", "extremely "].map((m) => `${v} ${m}${x.adj}`)), `was getting ${x.adj}`, `was getting too ${x.adj}`, x.them || []) }),
   "stop … from": (x) => ({ goc: `We couldn't go ${x.ving} because of the ${x.dt}.`, hai: `The ${x.dt} stopped ___ ${x.ving}.`, ans: ["us from going", "us from", "us going", "our going"] }),
   "never … than": (x) => ({ goc: `This is the best ${x.dt} I have ever ${x.v}.`, hai: "I have never ___ than this one.",
-    ans: [x.v, x.v2].flatMap((v) => [x.dt].concat(DONG_NGHIA[x.dt] || []).flatMap((d) => [`a better ${d}`, `a ${d} better`, `any better ${d}`, `any ${d} better`, `a ${d} that is better`, `a ${d} that's better`, `a ${d} which is better`, `a ${d} that was better`,
-      `any ${d} that is better`, `any ${d} that's better`, `any ${d} which is better`, `better ${d}s`, `any better ${d}s`, `${d}s better`, `any ${d}s better`]).concat("anything better", "a better one").map((a) => `${v} ${a}`))
+    ans: [x.v, x.v2].flatMap((v) => [x.dt].concat(DONG_NGHIA[x.dt] || []).flatMap((d) => [`a better ${d}`, `a ${d} better`, `any better ${d}`, `any ${d} better`, ...["a", "any"].flatMap((t) => ["that is", "that's", "which is", "that was", "which was"].map((m) => `${t} ${d} ${m} better`)), `better ${d}s`, `any better ${d}s`, `${d}s better`, `any ${d}s better`]).concat("anything better", "a better one").map((a) => `${v} ${a}`))
       .concat([x.v, x.v2].flatMap((v) => [x.dt].concat(DONG_NGHIA[x.dt] || []).flatMap((d) => [`ever ${v} a better ${d}`, `ever ${v} any better ${d}`]))) }) // câu gốc có “ever seen”: never ever cũng đúng
 };
 const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay gặp, app không được chấm đúng
@@ -400,7 +399,7 @@ const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay
     37: { ct: "enough to", x: { S: "My cousin", adj: "young", v: "drive", o: "a car" }, sai: ["enough old to drive", "old enough drive", "too old to drive", "young enough to drive"] },
     38: { ct: "belong to", x: { vat: "bicycle" }, sai: ["bicycle belongs to", "bicycle belong", "belong to bicycle", "bicycle is belong to"] },
     39: { ct: "tường thuật câu hỏi Wh", x: { v: "buy", qk: "bought", vat: "lamp", ai: "Kate" }, sai: ["where did I buy", "where I buy", "where had I bought", "where you bought"] },
-    40: { ct: "because of", x: { S: "I couldn't sleep", dt: "heat", adj: "hot", o: "my room", them: ["was boiling", "was boiling hot", "was too hot to sleep in", "was too hot for me", "was very warm", "was too warm"] }, sai: ["was heat", "is hot", "the heat", "was hotly"] }
+    40: { ct: "because of", x: { S: "I couldn't sleep", dt: "heat", adj: "hot", o: "my room", them: ["was boiling", "was boiling hot", "was too hot to sleep in", "was too hot for me", "was too warm", "was so warm", "was very warm", "was really warm"] }, sai: ["was heat", "is hot", "the heat", "was hotly"] }
   },
   6: {
     37: { ct: "find it", x: { v: "learn", ving: "learning", o: "new words", adj: "hard", ai: "my grandmother" }, sai: ["hard to learn", "it hard learn", "it hardly to learn", "that hard to learn"] },

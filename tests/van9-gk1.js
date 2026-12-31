@@ -197,7 +197,7 @@ const CHECKS = [
   { id: S.pool, has: "rất quý các văn bản chữ Nôm", right: (q) => q.o.find((o) => /từ ngữ|từ cổ/.test(o)) },
   { id: S.pool, has: "«Quốc âm thi tập»", right: (q) => q.o.find((o) => /^Tiếng/.test(o) && /nước mình/.test(o)) },
   { id: S.pool, has: "Mỗi nhận xét sau về chữ Nôm và chữ quốc ngữ", right: (q) => {
-    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/thôi sáng tác bằng chữ Nôm/, false], [/Gặp một tiếng lạ viết bằng chữ quốc ngữ, ta vẫn ghép vần đọc được/, true]];
+    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/thôi sáng tác bằng chữ Nôm/, false], [/Gặp một từ chưa biết nghĩa viết bằng chữ quốc ngữ, ta vẫn ghép vần đọc được/, true]];
     return q.o.map((o) => { const f = y.filter(([re]) => re.test(o)); assert.equal(f.length, 1, "ý chưa có cách tính: " + o); return f[0][1]; });
   } }
 ];
