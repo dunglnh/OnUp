@@ -91,24 +91,24 @@ const haiCau = (s) => nfc(s).split(/(?<=[.?!])\s+/); // tách đoạn hai câu
 /* ---------- từ loại (Bài 1, tr. 10: danh từ chỉ sự vật, hiện tượng tự nhiên, thời gian…; động từ chỉ hoạt động, trạng thái; tính từ chỉ đặc
    điểm của sự vật, hoạt động, trạng thái) ---------- */
 const LOAI = {
-  danh: ["đàn trâu", "bờ đê", "mưa phùn", "sáng nay", "mái phố", "đêm rằm", "xóm nhỏ", "chim sẻ", "mái ngói", "nhà", "sáo sậu", "chim gáy", "cá rô",
-    "ao làng", "chú mèo tam thể", "bậu cửa sổ", "đàn cá", "mẹ", "bánh trôi"],
-  dong: ["gặm", "soi sáng", "nhảy", "nhảy nhót", "bay lượn", "bơi lội", "làm"],
-  tinh: ["đủng đỉnh", "lất phất", "vằng vặc", "ríu rít", "thoăn thoắt", "líu lo", "say sưa", "gay gắt", "dịu dàng", "yếu ớt", "mát mẻ", "hiền hoà",
-    "nhanh nhẹn", "nhỏ"]
+  danh: ["đàn trâu", "bờ đê", "sương muối", "mùa đông", "khoảng vườn", "đêm rằm", "đàn sẻ", "mái ngói", "nhà", "sáo sậu", "chim gáy", "cá rô",
+    "ao làng", "chú mèo tam thể", "mái bếp", "bộ lông", "mẹ", "bánh trôi"],
+  dong: ["gặm", "soi sáng", "leo", "nhảy nhót", "bay lượn", "vuốt ve", "làm"],
+  tinh: ["đủng đỉnh", "vằng vặc", "thoăn thoắt", "líu lo", "mềm mượt", "gay gắt", "rực rỡ", "vàng hoe", "hanh hao", "hiền hoà",
+    "nhanh nhẹn", "nhỏ", "cũ", "đông"]
 };
-const NHOM = { hienTuong: ["mưa phùn"], thoiGian: ["sáng nay", "đêm rằm"], conVat: ["sáo sậu", "chim gáy", "cá rô"] };
+const NHOM = { hienTuong: ["sương muối"], thoiGian: ["mùa đông", "đêm rằm"], conVat: ["sáo sậu", "chim gáy", "cá rô"] };
 const loaiCua = (w) => Object.keys(LOAI).filter((k) => LOAI[k].includes(thuong(w)));
 [...LOAI.danh, ...LOAI.dong, ...LOAI.tinh].forEach((w) => assert.equal(loaiCua(w).length, 1, "bảng từ: “" + w + "” có ở hai từ loại"));
 Object.values(NHOM).flat().forEach((w) => assert.deepEqual(loaiCua(w), ["danh"], "bảng từ: “" + w + "” phải là danh từ"));
 const TEN_LOAI = { danh: "danh từ", dong: "động từ", tinh: "tính từ" };
 // từ loại của mọi từ trong các câu của câu “có đủ danh từ, động từ và tính từ” (HU: từ chỉ lượng, từ chỉ loại, hư từ, từ xưng hô)
-const HU = ["mấy", "chú", "đang", "trên", "và", "em"];
+const HU = ["đang", "trên", "em", "rất", "đã", "lắm", "rồi"];
 const TU_CAU = {
-  "Mấy chú chim sẻ ríu rít nhảy trên mái ngói.": ["chim sẻ", "ríu rít", "nhảy", "mái ngói"],
-  "Mấy chú chim sẻ đang nhảy nhót trên mái ngói.": ["chim sẻ", "nhảy nhót", "mái ngói"],
-  "Mấy chú chim sẻ trên mái ngói nhà em.": ["chim sẻ", "mái ngói", "nhà"],
-  "Mái ngói nhà em và mấy chú chim sẻ nhỏ.": ["mái ngói", "nhà", "chim sẻ", "nhỏ"]
+  "Đàn sẻ nhảy nhót trên mái ngói cũ.": ["đàn sẻ", "nhảy nhót", "mái ngói", "cũ"],
+  "Đàn sẻ đang nhảy nhót trên mái ngói.": ["đàn sẻ", "nhảy nhót", "mái ngói"],
+  "Đàn sẻ trên mái ngói rất đông.": ["đàn sẻ", "mái ngói", "đông"],
+  "Mái ngói nhà em đã cũ lắm rồi.": ["mái ngói", "nhà", "cũ"]
 };
 // các từ ghi ở bảng (cùng HU) phủ kín câu theo đúng thứ tự; trả về danh sách từ tìm được, không phủ kín thì null
 const phuKin = (cau, ds) => {
@@ -134,19 +134,20 @@ const HOI = { "lí do": ["sao"], "cách làm": ["thế nào"], "thời gian": ["
 // đếm đại từ trong một câu (đại từ hai tiếng đếm là một)
 const demDai = (s) => { const w = am(s); let n = 0; for (let i = 0; i < w.length; i++) { if (w[i + 1] && laDai(w[i] + " " + w[i + 1])) { n++; i++; } else if (laDai(w[i])) n++; } return n; };
 // sửa đoạn hai câu lặp từ: câu đầu giữ nguyên, câu sau không còn từ ngữ lặp, có đại từ xưng hô hay thay thế, không thành câu hỏi, còn các từ ở giu
-function suaLap(q, at, lap, giu) {
+// hop (nếu có): đại từ hợp với từ ngữ được thay (một đồ vật → “nó”, một nơi → “đó”); đại từ khác ở câu sau là lựa chọn sai
+function suaLap(q, at, lap, giu, hop) {
   const c1 = haiCau(quote(q))[0];
   assert.ok(coTu(haiCau(quote(q))[1], lap), at + ": câu sau của đoạn đề bài phải lặp “" + lap + "”");
   mot(q, (o) => { const [s1, s2] = haiCau(o); return s1 === c1 && !!s2 && !coTu(s2, lap) && !/\?$/.test(s2) && (giu || []).every((w) => coTu(s2, w))
-    && am(s2).some((w, i, a) => ["xh", "tt"].includes(laDai(w)) || ["xh", "tt"].includes(laDai(w + " " + (a[i + 1] || "")))); }, at);
+    && am(s2).some((w, i, a) => (["xh", "tt"].includes(laDai(w)) || ["xh", "tt"].includes(laDai(w + " " + (a[i + 1] || "")))) && (!hop || hop.includes(w))); }, at);
 }
 
 /* ---------- từ đồng nghĩa (Ghi nhớ tr. 48; luyện tập tr. 58) ---------- */
-const DONG_NGHIA = [["cố gắng", "nỗ lực"], ["hớn hở", "phấn khởi", "vui sướng"], ["chậm rãi", "thong thả"], ["hiền từ", "hiền hậu"], ["lợn", "heo"],
-  ["âu yếm", "trìu mến"], ["lo lắng", "lo âu"], ["giúp đỡ", "hỗ trợ"], ["rộng rãi", "thênh thang"], ["yên ả", "im ắng"], ["gọn gàng", "ngăn nắp", "gọn ghẽ"],
-  ["chăm sóc", "trông nom"], ["nhanh chóng", "mau lẹ"], ["kiên trì", "nhẫn nại"],
+const DONG_NGHIA = [["cố gắng", "nỗ lực"], ["hớn hở", "phấn khởi", "vui sướng"], ["chậm rãi", "thong thả"], ["hiền từ", "nhân hậu"], ["lợn", "heo"],
+  ["âu yếm", "trìu mến"], ["lo lắng", "thấp thỏm"], ["giúp đỡ", "hỗ trợ"], ["rộng rãi", "thênh thang"], ["yên ả", "im ắng"], ["gọn gàng", "ngăn nắp", "tươm tất"],
+  ["dạy dỗ", "bảo ban"], ["nhanh chóng", "mau lẹ"], ["kiên trì", "nhẫn nại"],
   // nhóm từ gần nghĩa của các câu chọn từ hợp văn cảnh
-  ["xanh ngắt", "xanh rì", "xanh lè", "xanh mướt"], ["khiêng", "xách", "cõng", "đeo"], ["thì thầm", "quát tháo", "la hét", "hò reo"], ["đỏ hỏn", "đỏ rực", "đỏ chót", "đỏ ối"]];
+  ["xanh ngắt", "xanh rì", "xanh lè", "xanh mướt"], ["khiêng", "vác", "ôm", "xách"], ["thì thầm", "lẩm bẩm", "làu bàu", "ấp úng"], ["đỏ hỏn", "đỏ rực", "đỏ chót", "đỏ ối"]];
 const nhomDN = (w) => DONG_NGHIA.find((g) => g.includes(thuong(w)));
 DONG_NGHIA.flat().forEach((w) => assert.equal(DONG_NGHIA.filter((g) => g.includes(w)).length, 1, "bảng từ đồng nghĩa: “" + w + "” ở hai nhóm"));
 // từ hợp văn cảnh nhất (lí do ở lời giải từng câu)
@@ -165,17 +166,17 @@ function khacNghia(q, at) {
 }
 
 /* ---------- từ đa nghĩa (Ghi nhớ tr. 66: một nghĩa gốc và một hoặc một số nghĩa chuyển, các nghĩa luôn có liên hệ; luyện tập tr. 74) ---------- */
-const GOC = { tay: "giơ tay", cửa: "cửa sổ", nặng: "bao gạo", bay: "đàn sếu bay", sâu: "cái giếng" }; // cụm từ nhận ra câu dùng nghĩa gốc
-const CHUYEN = { đuôi: "đuôi đoàn tàu", bụng: "tốt bụng", quả: "quả đồi" }; // cụm từ nhận ra câu dùng nghĩa chuyển
+const GOC = { tay: "giơ tay", cửa: "gõ cửa", nặng: "bao gạo", bay: "đàn sếu bay", sâu: "cái giếng" }; // cụm từ nhận ra câu dùng nghĩa gốc
+const CHUYEN = { đuôi: "đuôi đoàn tàu", bụng: "tốt bụng", cây: "cây đàn" }; // cụm từ nhận ra câu dùng nghĩa chuyển
 const NGHIA = { // nghĩa của từ trong câu của đề bài: từ → [câu, nghĩa đúng]
   mở: ["trường em mở hội thi kể chuyện", /^Tổ chức/], non: ["Tay nghề của anh thợ mới vào xưởng còn non", /^Chưa thạo/],
-  tươi: ["Cô giáo nở nụ cười thật tươi", /^Nghĩa chuyển: \(vẻ mặt, nụ cười\)/], già: ["mấy quả mướp già làm hạt giống", /^\(Quả\) đã lớn hết cỡ/],
+  tươi: ["Cô giáo nở nụ cười thật tươi", /^Nghĩa chuyển: vui vẻ/], già: ["mấy quả mướp già làm giống", /^Đã phát triển hết cỡ/],
   dày: ["Mạ mọc dày kín cả ruộng", /^Nhiều, sát vào nhau/] };
 const NOI_NGHIA = { // câu nối: câu → nghĩa của từ trong câu
-  "Cả lớp đứng nghiêm chào cờ.": "Ở tư thế thẳng người, chân đặt trên mặt đất", "Đồng hồ trên tường đứng từ đêm qua vì hết pin.": "Không chạy nữa, ngừng hoạt động (máy móc)",
-  "Bạn Minh đứng đầu lớp về môn Toán.": "Có vị trí, thứ bậc cao nhất trong một nhóm",
-  "Chiếc cặp của em hôm nay rất nhẹ.": "Có trọng lượng nhỏ, dễ nhấc", "Gió thổi nhẹ qua hàng cây.": "Yếu, không mạnh", "Bạn Khoa chỉ bị cảm nhẹ.": "Ở mức độ ít, không đáng lo" };
-const DI = { "Bé đi từng bước chập chững.": "goc", "Ông đi một nước cờ rất hay.": "chuyen", "Chiếc áo trắng đi với quần xanh rất hợp.": "hop" };
+  "Cả lớp đứng nghiêm chào cờ.": "Ở tư thế thẳng người, chân đặt trên mặt đất", "Trưa nay trời đứng gió, ai cũng thấy oi bức.": "Ngừng chuyển động",
+  "Đội kéo co lớp 5A đứng thứ hai toàn trường.": "Ở vào một vị trí, thứ bậc nào đó",
+  "Chiếc gối bông này rất mềm.": "Dễ lún xuống khi ấn vào", "Nghe con xin lỗi, giọng mẹ mềm hẳn đi.": "Dịu lại, không còn gay gắt", "Chị Lan múa quạt rất mềm.": "Uyển chuyển trong từng động tác" };
+const DI = { "Bé đi từng bước chập chững.": "goc", "Ông đi một nước cờ rất hay.": "chuyen", "Chiếc mũ len này không đi với bộ áo dài.": "hop", "Trời rét, bé đi thêm đôi tất len.": "mang" };
 const gocNghia = (q, at, w) => { q.o.forEach((o) => assert.ok(coTu(o, w), at + ": lựa chọn không có từ “" + w + "”")); mot(q, (o) => coTu(o, GOC[w]), at); };
 const chuyenNghia = (q, at, w) => { q.o.forEach((o) => assert.ok(coTu(o, w), at + ": lựa chọn không có từ “" + w + "”")); mot(q, (o) => coTu(o, CHUYEN[w]), at); };
 const noiNghia = (w) => (q, at) => q.l.forEach((l, i) => { assert.ok(coTu(l, w), at + ": câu không có từ “" + w + "”"); assert.equal(q.r[i], NOI_NGHIA[l], `${at}: nghĩa của “${w}” trong câu “${l}”`); });
@@ -187,38 +188,38 @@ const CHECKS = [
   { has: "Đàn trâu đủng đỉnh gặm cỏ", right: (q, at) => { trongCau(quote(q), q.o, at); mot(q, (o) => loaiCua(o)[0] === "dong", at); } },
   { has: "từ “cày” là danh từ", right: (q, at) => { q.o.forEach((o) => assert.ok(coTu(o, "cày"), at)); mot(q, (o) => /(chiếc|cái) cày/.test(thuong(o)), at); } }, // sau từ chỉ loại là tên nông cụ
   { has: "nắng … làm mặt đường như bốc hơi", right: (q, at) => { q.o.forEach((o) => assert.deepEqual(loaiCua(o), ["tinh"], at + ": lựa chọn phải là tính từ: " + o)); mot(q, (o) => o === HOP_TT["nắng … làm mặt đường như bốc hơi"], at); } },
-  { has: "mưa phùn lất phất bay", right: (q, at) => { trongCau(quote(q), q.o, at); mot(q, (o) => NHOM.hienTuong.includes(thuong(o)), at); } },
-  { has: "trăng tròn vằng vặc", right: (q, at) => { const c = quote(q);
+  { has: "sương muối phủ trắng khoảng vườn", right: (q, at) => { trongCau(quote(q), q.o, at); mot(q, (o) => NHOM.hienTuong.includes(thuong(o)), at); } },
+  { has: "trăng vằng vặc soi sáng", right: (q, at) => { const c = quote(q);
     return q.o.map((o) => { const m = /^“([^”]+)” là (danh từ|động từ|tính từ)( chỉ thời gian)?\.$/.exec(o); assert.ok(m, at + ": ý lạ " + o); trongCau(c, [m[1]], at);
       const k = Object.keys(TEN_LOAI).find((x) => TEN_LOAI[x] === m[2]), w = thuong(m[1]); assert.equal(loaiCua(w).length, 1, at + ": chưa ghi từ loại của “" + w + "”");
       return loaiCua(w)[0] === k && (!m[3] || NHOM.thoiGian.includes(w)); }); } },
   { has: "có đủ danh từ, động từ và tính từ", right: (q, at) => mot(q, (o) => { const ds = TU_CAU[o]; assert.ok(ds, at + ": chưa ghi từ loại của câu " + o);
     assert.ok(phuKin(o, ds.concat(HU)), at + ": bảng chưa phủ kín câu " + o); const k = new Set(ds.map((w) => { assert.equal(loaiCua(w).length, 1, at + ": " + w); return loaiCua(w)[0]; }));
     return ["danh", "dong", "tinh"].every((x) => k.has(x)); }, at) },
-  { has: "nhảy thoăn thoắt lên bậu cửa", right: (q, at) => { trongCau(quote(q), q.o, at); q.o.forEach((o) => assert.equal(loaiCua(o).length, 1, at + ": " + o)); mot(q, (o) => loaiCua(o)[0] === "tinh", at); } },
+  { has: "leo thoăn thoắt lên mái bếp", right: (q, at) => { trongCau(quote(q), q.o, at); q.o.forEach((o) => assert.equal(loaiCua(o).length, 1, at + ": " + o)); mot(q, (o) => loaiCua(o)[0] === "tinh", at); } },
   { has: "gồm toàn danh từ chỉ con vật", right: (q, at) => { q.o.forEach((o) => tach(o).forEach((w) => assert.equal(loaiCua(w).length, 1, at + ": chưa ghi từ loại của “" + w + "”")));
     mot(q, (o) => tach(o).every((w) => NHOM.conVat.includes(w)), at); } },
-  { has: "Bé Na say sưa ngắm đàn cá", right: (q, at) => { trongCau(quote(q), q.l, at); q.l.forEach((w, i) => assert.equal(thuong(q.r[i]), TEN_LOAI[loaiCua(w)[0]], `${at}: “${w}”`)); } },
+  { has: "Bé Na vuốt ve bộ lông mềm mượt", right: (q, at) => { trongCau(quote(q), q.l, at); q.l.forEach((w, i) => assert.equal(thuong(q.r[i]), TEN_LOAI[loaiCua(w)[0]], `${at}: “${w}”`)); } },
   { has: "từ “mưa” là động từ", right: (q, at) => { q.o.forEach((o) => assert.ok(coTu(o, "mưa"), at)); mot(q, (o) => /^trời mưa(?![\p{L}])/u.test(thuong(o)), at); } }, // “mưa” sau “Trời” chỉ việc trời đang làm; các câu kia: cơn mưa, hạt mưa, ngắm mưa
   { has: "sinh động hơn. Cách viết nào thêm một tính từ", right: (q, at) => { const gocCau = quote(q);
-    const THEM = { "Dòng sông hiền hoà chảy qua làng.": "hiền hoà", "Dòng sông chảy qua làng em từ xưa.": "em từ xưa", "Dòng sông ấy vẫn chảy qua làng.": "ấy vẫn", "Dòng sông chảy qua làng rồi ra biển.": "rồi ra biển" };
+    const THEM = { "Dòng sông hiền hoà chảy qua làng.": "hiền hoà", "Ngày đêm, dòng sông chảy qua làng.": "ngày đêm", "Dòng sông ấy vẫn chảy qua làng.": "ấy vẫn", "Dòng sông chảy qua làng rồi ra biển.": "rồi ra biển" };
     q.o.forEach((o) => { assert.ok(THEM[o], at + ": chưa ghi phần thêm của " + o); assert.equal(am(o).filter((w) => !am(THEM[o]).includes(w)).join(" "), am(gocCau).join(" "), at + ": bỏ phần thêm phải còn câu gốc: " + o); });
     mot(q, (o) => loaiCua(THEM[o])[0] === "tinh", at); } },
   { has: "Từ “nhanh nhẹn” điền vào chỗ trống", right: (q, at) => { const CHO = { "Chú sóc … chuyền từ cành này sang cành khác.": "tinh", "Chú sóc … một quả thông thật to rồi chạy biến.": "dong",
-      "Chú sóc làm tổ trên một … cây cổ thụ rất cao.": "danh", "… , chú sóc đã chui về tổ ngủ một giấc dài.": "thoi-gian" }; // từ loại chỗ trống cần
+      "Chú sóc làm tổ trên một … cây cổ thụ rất cao.": "danh", "Chú sóc cất hạt dẻ vào một … kín trên thân cây.": "danh" }; // từ loại chỗ trống cần
     assert.deepEqual(loaiCua("nhanh nhẹn"), ["tinh"], at); q.o.forEach((o) => assert.ok(CHO[o], at + ": chưa ghi từ loại cần điền của " + o)); mot(q, (o) => CHO[o] === "tinh", at); } },
   // Đại từ
   { has: "từ “Mình” thuộc loại đại từ nào", right: (q) => { assert.ok(coTu(quote(q), "mình")); return TEN_DAI[laDai("mình")]; } },
   { has: "câu nào có đại từ xưng hô?", right: (q, at) => mot(q, (o) => DAI.xh.some((w) => coTu(o, w)), at) },
   { has: "Điều này” thay cho ý nào", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(coTu(c2, "điều này") && !coTu(c1, "này"), at); mot(q, (o) => am(o).every((w) => am(c1).includes(w)), at); } },
   { has: "từ “sao” dùng để hỏi về điều gì", right: (q, at) => { assert.equal(laDai("sao"), "nv", at); assert.ok(HOI["lí do"].includes("sao"), at); mot(q, (o) => /^Lí do/.test(o), at); } },
-  { has: "chúc mừng sinh nhật bà ngoại", right: (q, at) => mot(q, (o) => coTu(o, "cháu") && coTu(o, "ạ") && !DAI.xh.some((w) => coTu(o, w)), at) }, // nói với người lớn: xưng “cháu”, có “ạ”, không dùng đại từ xưng hô của bạn bè
-  { has: "Bố mua cho Hải một chiếc xe đạp mới", right: (q, at) => suaLap(q, at, "xe đạp") },
-  { has: "Câu nào dưới đây có đại từ thay thế?", right: (q, at) => { q.o.forEach((o) => assert.ok(!DAI.tt.some((w) => coTu(haiCau(o)[0], w)), at + ": câu trước không có đại từ thay thế"));
+  { has: "Chị Thảo ở cạnh nhà bạn vừa thi đỗ đại học", right: (q, at) => mot(q, (o) => coTu(o, "em") && coTu(o, "ạ") && !DAI.xh.some((w) => coTu(o, w)), at) }, // nói với chị: xưng “em”, có “ạ”, không dùng đại từ xưng hô của bạn bè
+  { has: "Bà cho Hải hai chú vịt con.", right: (q, at) => suaLap(q, at, "vịt con", [], ["chúng"]) },
+  { has: "Đoạn nào dưới đây có đại từ thay thế?", right: (q, at) => { q.o.forEach((o) => assert.ok(!DAI.tt.some((w) => coTu(haiCau(o)[0], w)), at + ": câu trước không có đại từ thay thế"));
     mot(q, (o) => DAI.tt.some((w) => coTu(haiCau(o)[1], w)), at); } },
-  { has: "từ ngữ “khi nào” thuộc loại đại từ nào", right: (q) => { assert.ok(coTu(quote(q), "khi nào")); return TEN_DAI[laDai("khi nào")]; } },
-  { has: "Sói quát Dê con", right: (q, at) => { const c = quote(q); assert.ok(coTu(c, "ta") && coTu(c, "ngươi"), at); mot(q, (o) => /hống hách/.test(o), at); } }, // xưng “ta”, gọi “ngươi”: kẻ cả, coi thường
-  { has: "Từ “Chúng tôi” chỉ những người nào", right: (q, at) => mot(q, (o) => /chú bộ đội/i.test(o) && !/bạn nhỏ|người dân/.test(o), at) }, // “chúng tôi” gồm người nói và người cùng phía, không gồm người nghe
+  { has: "từ “gì” thuộc loại đại từ nào", right: (q) => { assert.ok(coTu(quote(q), "gì")); return TEN_DAI[laDai("gì")]; } },
+  { has: "Cáo đứng dưới gốc cây nói với Gà Trống", right: (q, at) => { const c = quote(q); assert.ok(/^Thưa anh /.test(c) && coTu(c, "quý mến") && coTu(c, "em"), at); mot(q, (o) => /thân thiện, nhún nhường/.test(o), at); } }, // gọi “anh”, xưng “em”, có “thưa”: tự coi mình nhỏ hơn
+  { has: "Từ “Chúng tôi” chỉ những người nào", right: (q, at) => mot(q, (o) => /chú bộ đội/i.test(o) && !/phóng viên|người dân/.test(o), at) }, // “chúng tôi” gồm người nói và người cùng phía, không gồm người nghe
   { has: "Anh Tùng học lớp 5", right: (q, at) => mot(q, (o) => coTu(o, "em") && coTu(o, "anh") && !DAI.xh.some((w) => coTu(o, w)), at) },
   { has: "về cách gói bánh chưng", right: (q, at) => mot(q, (o) => HOI["cách làm"].some((w) => coTu(o, w)), at) },
   { has: "Câu nào dưới đây có đại từ nghi vấn?", right: (q, at) => mot(q, (o) => DAI.nv.some((w) => coTu(o, w)), at) },
@@ -226,10 +227,10 @@ const CHECKS = [
   { has: "ghi số đại từ đếm được", right: (q) => demDai(quote(q)) },
   { has: "danh từ được dùng để xưng hô", right: (q, at) => mot(q, (o) => { const m = /^“(\p{L}+) ơi, (\p{L}+) /u.exec(o); return !!m && XUNG_HO_DANH.includes(thuong(m[1])) && XUNG_HO_DANH.includes(thuong(m[2])); }, at) },
   { has: "Từ “vậy” trong “Vì vậy” thay cho ý nào", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(/^Vì vậy/.test(c2), at); mot(q, (o) => am(o).every((w) => am(c1).includes(w)), at); } },
-  { has: "ông để phần cháu đấy", right: (q, at) => { const c = quote(q); assert.ok(coTu(c, "cháu") && coTu(c, "ông"), at); mot(q, (o) => /yêu thương/.test(o), at); } },
+  { has: "Mọi ngày, Nam hay nói: “Phong ơi, giúp tớ với!”", right: (q, at) => { const c = quote(q, 1); assert.ok(coTu(quote(q), "tớ") && coTu(c, "tôi") && coTu(c, "anh") && !coTu(c, "tớ") && !coTu(c, "cậu"), at); mot(q, (o) => /đang giận/.test(o) && /xa cách/.test(o), at); } }, // bạn bè đổi từ gọi tên, xưng “tớ” sang “anh – tôi”: giận, xa cách
   { has: "Em dùng nó để chép", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(coTu(c2, "nó") && !coTu(c1, "nó"), at); mot(q, (o) => thuong(c1).includes(thuong(o)), at); } },
-  { has: "Nghe tin này", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(coTu(c2, "tin này"), at); mot(q, (o) => am(o).every((w) => am(c1).includes(w)), at); } },
-  { has: "Mảnh vườn nhỏ trồng đủ các loại rau", right: (q, at) => suaLap(q, at, "vườn") },
+  { has: "Nghe tin này", right: (q, at) => { const cs = haiCau(quote(q)); assert.ok(cs.length === 3 && coTu(cs[2], "tin này") && /gọi điện/.test(cs[0]), at); mot(q, (o) => am(o).every((w) => am(cs[1]).includes(w)), at); } }, // tin là điều bố báo (câu giữa), không phải việc gọi điện
+  { has: "Chiều nào em cũng ghé vào quán sách cũ.", right: (q, at) => suaLap(q, at, "quán sách cũ", ["ghé vào"], ["đó"]) },
   { has: "Bạn Mai mới chuyển đến lớp 5C", right: (q, at) => mot(q, (o) => coTu(o, "tớ") && !["nó", "ta", "cậu", "họ"].some((w) => coTu(o, w)), at) }, // với bạn cùng lứa: tự xưng “tớ”
   { has: "được xếp ở giá sách nào", right: (q, at) => mot(q, (o) => /^Thưa cô,/.test(o) && /ạ\?$/.test(o) && coTu(o, "nào"), at) },
   { has: "Hoa nhài nhà bà cũng rất thơm", right: (q, at) => suaLap(q, at, "rất thơm", ["hoa nhài"]) },
@@ -242,12 +243,12 @@ const CHECKS = [
   { has: "là cặp từ đồng nghĩa?", right: (q, at) => mot(q, (o) => { const [a, b] = o.split(" – ").map((x) => thuong(x).replace(/^con /, "")); const g = nhomDN(a); return !!g && g.includes(b); }, at) },
   { has: "thay “âu yếm”", right: (q, at) => dongNghia(q, at, "âu yếm") },
   { has: "Hai bạn … chiếc bàn", right: hopDN },
-  { has: "đồng nghĩa với từ “lo lắng”", right: (q, at) => dongNghia(q, at, "lo lắng") },
+  { has: "gần nghĩa nhất với từ “lo lắng”", right: (q, at) => dongNghia(q, at, "lo lắng") },
   { has: "cùng nghĩa với “giúp đỡ”", right: (q, at) => dongNghia(q, at, "giúp đỡ") },
   { has: "gần giống với từ “rộng rãi”", right: (q, at) => dongNghia(q, at, "rộng rãi") },
   { has: "Mặt hồ yên ả", right: (q, at) => { const c = quote(q); mot(q, (o) => { const [a, b] = o.split(" – "); assert.ok(coTu(c, a) && coTu(c, b), at + ": cặp từ phải có trong đoạn: " + o);
     const g = nhomDN(a); return !!g && g.includes(thuong(b)); }, at); } },
-  { has: "gọn gàng, ngăn nắp, gọn ghẽ, bừa bộn", right: khacNghia },
+  { has: "gọn gàng, bừa bộn, ngăn nắp, tươm tất", right: khacNghia },
   { has: "Ghép mỗi từ bên trái với một từ đồng nghĩa", right: (q, at) => q.l.forEach((l, i) => { const g = nhomDN(l); assert.ok(g && g.includes(thuong(q.r[i])), `${at}: “${l}” – “${q.r[i]}”`);
     q.r.forEach((r, k) => assert.ok(k === i || !g.includes(thuong(r)), at + ": mỗi ô bên phải chỉ hợp với một ô bên trái")); }) },
   { has: "hai bạn … với nhau để không làm ồn", right: hopDN },
@@ -263,14 +264,12 @@ const CHECKS = [
   { has: "Cô giáo nở nụ cười thật tươi", right: nghia("tươi") },
   { has: "từ “bụng” với nghĩa chuyển", right: (q, at) => chuyenNghia(q, at, "bụng") },
   { has: "từ “bay” được dùng với nghĩa gốc", right: (q, at) => gocNghia(q, at, "bay") },
-  { has: "từ “quả” với nghĩa chuyển", right: (q, at) => chuyenNghia(q, at, "quả") },
+  { has: "từ “cây” với nghĩa chuyển", right: (q, at) => chuyenNghia(q, at, "cây") },
   { has: "từ “sâu” được dùng với nghĩa gốc", right: (q, at) => gocNghia(q, at, "sâu") },
-  { has: "của từ “nhẹ” trong câu đó", right: noiNghia("nhẹ") },
-  { has: "mấy quả mướp già làm hạt giống", right: nghia("già") },
-  { has: "Mỗi ý sau về từ “đi” đúng hay sai?", right: (q, at) => q.o.map((o) => { // Ghi nhớ tr. 66: các nghĩa của từ đa nghĩa luôn có liên hệ với nhau
-    if (/^Trong câu/.test(o)) { const c = trich(o)[0]; assert.ok(DI[c] && coTu(c, "đi"), at + ": chưa ghi nghĩa của “đi” trong câu " + c);
-      if (/ nghĩa gốc\.$/.test(o)) return DI[c] === "goc"; assert.ok(/hợp với nhau\.$/.test(o), at + ": ý lạ " + o); return DI[c] === "hop"; }
-    assert.ok(/không liên quan gì đến nhau/.test(o), at + ": ý lạ " + o); return false; }) },
+  { has: "của từ “mềm” trong câu đó", right: noiNghia("mềm") },
+  { has: "mấy quả mướp già làm giống", right: nghia("già") },
+  { has: "Mỗi ý sau về từ “đi” đúng hay sai?", right: (q, at) => q.o.map((o) => { const c = trich(o)[0]; assert.ok(/^Trong câu/.test(o) && DI[c] && coTu(c, "đi"), at + ": chưa ghi nghĩa của “đi” trong câu " + c);
+    if (/ nghĩa gốc\.$/.test(o)) return DI[c] === "goc"; if (/hợp với nhau\.$/.test(o)) return DI[c] === "hop"; assert.ok(/mang vào chân\.$/.test(o), at + ": ý lạ " + o); return DI[c] === "mang"; }) },
   { has: "Mạ mọc dày kín cả ruộng", right: nghia("dày") }
 ];
 let soCau = 0;
@@ -298,14 +297,14 @@ kho.filter((q) => q.topic === "Đọc hiểu").forEach((q) => {
   const at = ten.get(q), text = gon(PSG[q.p].text), qq = q.type === "fill" ? q.q.replace("___", q.ans[0]) : q.q;
   trich(qq).concat(trich(q.x)).forEach((c) => assert.ok(text.includes(gon(c).replace(/[.]$/, "")), `${at}: chữ trích “${c}” không có trong đoạn đọc ${q.p}`));
 });
-const THU_TU = { "Nụ quỳnh căng tròn, trắng muốt": "nụ quỳnh căng tròn", "Cả nhà bày ghế ra hiên ngồi chờ": "bày ghế ra hiên",
-  "Những cánh hoa ngoài cùng từ từ tách ra": "từ từ tách ra", "Bông quỳnh nở trọn, to bằng cái bát": "đã nở trọn" };
+const THU_TU = { "Cả nhà bày ghế ra hiên ngồi chờ": "bày ghế ra hiên", "Những cánh hoa ngoài cùng khẽ run lên": "khẽ run lên",
+  "Bông quỳnh nở trọn, to bằng cái bát": "đã nở trọn", "Bà xoa đầu Minh, nói về sự kiên nhẫn": "xoa đầu cháu" };
 kho.filter((q) => q.type === "order").forEach((q) => {
   const at = ten.get(q), text = gon(PSG[q.p].text), i = q.o.map((o) => { assert.ok(THU_TU[o], at + ": chưa ghi chỗ của sự việc ở THU_TU: " + o); return text.indexOf(gon(THU_TU[o])); });
   assert.ok(i.every((v, k) => v >= 0 && (!k || v > i[k - 1])), at + ": các sự việc không theo thứ tự trong đoạn đọc");
 });
 { const tf = kho.filter((q) => q.type === "tf"); assert.ok(tf.length >= 1 && tf.every((q) => q.topic === "Đọc hiểu" && q.p), "câu đúng/sai thuộc Đọc hiểu");
-  const t = tf.find((q) => /lớp vỏ cứng bằng đá vôi/.test(q.q)); assert.ok(t && t.a === true && PSG[t.p].text.includes("Mỗi con tự tạo cho mình một lớp vỏ cứng bằng đá vôi."), "câu đúng/sai khớp đoạn đọc"); }
+  const t = tf.find((q) => /rạn san hô lớn có thể hình thành chỉ sau vài năm\.$/.test(q.q)); assert.ok(t && t.a === false && PSG[t.p].text.includes("qua hàng trăm, hàng nghìn năm, tạo thành những rạn san hô lớn"), "câu đúng/sai khớp đoạn đọc"); }
 { const SO_CHU = { 2: "hai" }; kho.filter((q) => q.type === "num" && q.topic === "Đọc hiểu").forEach((q) => assert.ok(PSG[q.p].text.includes("Mỗi ngày " + SO_CHU[q.ans] + " lần"), ten.get(q) + ": số khớp đoạn đọc")); }
 kho.filter((q) => q.type === "fill").forEach((q) => assert.ok(q.topic === "Đọc hiểu" && q.ans.length === 1 && gon(PSG[q.p].text).includes(gon(trich(q.q)[0].replace("___", q.ans[0]))), ten.get(q) + ": câu điền chép đúng dòng thơ"));
 
@@ -351,7 +350,7 @@ viet.forEach((q) => {
   assert.ok(q.rubric.every((r) => r.p > 0 && r.p * 4 === Math.round(r.p * 4)), "điểm mỗi ý chia hết cho 0,25: " + ten.get(q));
   assert.ok(/^Gợi ý:/.test(q.x) && /\nVí dụ/.test(q.x) && q.x.length > 400, "câu Viết có gợi ý và bài mẫu: " + ten.get(q));
 });
-const KIEU_VIET = { "bài văn kể chuyện sáng tạo (Bài 1–5)": /kể sáng tạo câu chuyện theo lời/, "dàn ý bài văn kể chuyện sáng tạo (Bài 3)": /lập dàn ý để kể lại câu chuyện/,
+const KIEU_VIET = { "bài văn kể chuyện sáng tạo (Bài 1–5)": /^Hãy đóng vai một nhân vật .*để kể lại câu chuyện ấy/, "dàn ý bài văn kể chuyện sáng tạo (Bài 3)": /lập dàn ý để kể lại câu chuyện/,
   "báo cáo công việc (Bài 6–8)": /viết bản báo cáo/, "bài văn tả phong cảnh (Bài 15)": /^Viết bài văn .*tả cảnh/, "dàn ý bài văn tả phong cảnh (Bài 13)": /lập dàn ý cho bài văn tả cảnh/,
   "đoạn văn tả phong cảnh (Bài 14)": /^Viết một đoạn văn .*tả/, "mở bài, kết bài của bài văn tả phong cảnh (Bài 11)": /mở bài theo kiểu gián tiếp và đoạn kết bài theo kiểu mở rộng/ };
 viet.forEach((q) => assert.equal(Object.values(KIEU_VIET).filter((re) => re.test(q.q)).length, 1, "câu Viết thuộc đúng một kiểu bài: " + ten.get(q)));
@@ -490,7 +489,7 @@ assert.deepEqual(lo, DA_XEM, "đáp án có ở câu khác đã đổi: chạy D
 {
   const a = kho.find((q) => q.q.includes("Bầu trời mùa thu …")), b = kho.find((q) => q.q.includes("Hai bạn … chiếc bàn"));
   assert.ok(doLo([a, Object.assign({}, b, { x: b.x + " Ví dụ: “xanh ngắt”." })]).some((s) => /: xanh ngắt$/.test(s)), "bộ dò phải bắt được đáp án hai từ nhắc trong ngoặc kép ở câu khác");
-  const c = kho.find((q) => q.q.includes("Nhóm của Bảo được giao việc gì?")), d = kho.find((q) => q.q.includes("Thầy phụ trách chỉ cho cả nhóm"));
+  const c = kho.find((q) => q.q.includes("Nhóm của Bảo được giao việc gì?")), d = kho.find((q) => q.q.includes("Theo lời thầy phụ trách"));
   assert.ok(doLo([c, Object.assign({}, d, { x: d.x + " Cả nhóm được giao dựng lều ở bìa rừng thông." })]).some((s) => /bìa rừng thông/.test(s)), "bộ dò phải bắt được đáp án nằm trong lời giải câu khác");
   const e = kho.find((q) => q.q.includes("Bầu trời mùa thu …")), f = KHAC_CD.find((q) => q.topic === "Từ đồng nghĩa");
   assert.ok(doLo([e], [Object.assign({}, f, { x: f.x + " “xanh ngắt”." })]).some((s) => /: xanh ngắt$/.test(s)), "bộ dò phải bắt được đáp án có ở câu cùng chủ đề của kho khác");

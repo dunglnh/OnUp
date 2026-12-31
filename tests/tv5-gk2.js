@@ -243,7 +243,7 @@ assert.equal(dien("… Nam chăm chỉ tập luyện … bạn ấy đã giành 
 const TU_NOI = { "vì vậy": "ket-qua", "vì thế": "ket-qua", "thế là": "ket-qua", "trái lại": "tuong-phan", "tuy vậy": "tuong-phan", "nhưng": "tuong-phan",
   "ngoài ra": "bo-sung", "bên cạnh đó": "bo-sung", "đầu tiên": "thu-tu-dau", "sau đó": "thu-tu", "tiếp theo": "thu-tu", "rồi": "thu-tu",
   "cuối cùng": "thu-tu-cuoi", "thứ nhất": "liet-ke-1", "thứ hai": "liet-ke-2", "ngược lại": "tuong-phan", "sau cùng": "thu-tu-cuoi", "hơn nữa": "bo-sung",
-  "do đó": "ket-qua", "không những thế": "bo-sung" };
+  "do đó": "ket-qua", "không những thế": "bo-sung", "thế nhưng": "tuong-phan", "nhờ đó": "ket-qua", "chẳng hạn": "vi-du" };
 const noiDau = (s) => Object.keys(TU_NOI).sort((a, b) => b.length - a.length).find((t) => new RegExp("^" + thoat(t) + "(?![\\p{L}])", "u").test(thuong(s).trim())) || null;
 // hư từ, đại từ không tính khi tìm từ ngữ lặp lại
 const HU_TU = new Set(["và", "là", "có", "một", "những", "các", "của", "cho", "đã", "đang", "sẽ", "rất", "lại", "cũng", "thì", "mà", "với", "trong", "ở",
@@ -256,11 +256,11 @@ const THAY = {
   "Chúng lặn ngụp, rỉa lông, kêu cạc cạc vui vẻ.": { "chúng": "đàn vịt nhà bác Năm" },
   "Người giáo viên trẻ ấy còn chơi đàn ghi-ta rất hay.": { "người giáo viên trẻ ấy": "Cô Hạnh" },
   "Vì thế, bạn nhỏ đặt chậu cây ở bậu cửa sổ đầy nắng.": { "bạn nhỏ": "Hà" },
-  "Cô bé lúc nào cũng nhanh nhẹn, vui vẻ.": { "cô bé": "bạn Minh Anh" },
+  "Ở lớp, cô bé lúc nào cũng nhanh nhẹn, vui vẻ.": { "cô bé": "Minh Anh" },
   "Hai chị em xách giúp mẹ những túi rau quả nặng.": { "hai chị em": "Hoa và em gái" },
   "Mỗi sáng, nó lại hót ríu ran bên cửa sổ.": { "nó": "một chú chim khuyên" },
-  "Người lính già ấy vẫn giữ chiếc ba lô cũ như một kỉ vật.": { "người lính già ấy": "Ông ngoại em" },
-  "Nó đã toả bóng mát cho bao lớp học trò.": { "nó": "một cây phượng già" },
+  "Đến giờ, người lính già vẫn giữ chiếc ba lô cũ như một kỉ vật.": { "người lính già": "Ông ngoại em" },
+  "Bao năm qua, nó toả bóng mát cho học trò cả trường.": { "nó": "một cây phượng già" },
   "Đây là dịp để các bạn học sinh thi tài thể thao.": { "đây": "Hội khoẻ Phù Đổng" },
   "Tùng thường ra đó ngồi câu cá với ông nội.": { "đó": "một con kênh nhỏ" },
   "Ông dạy cậu bé cách mắc mồi, buông câu.": { "cậu bé": "bạn Tùng" },
@@ -271,7 +271,7 @@ const THAY = {
   "Ai cũng háo hức chờ đến ngày ấy.": { "ngày ấy": "Hội khoẻ Phù Đổng" },
   "Vì thế, các bạn thường ra đó ngắm cảnh lúc tan học.": { "đó": "Mặt hồ" },
   // Phiên BS5-toan-tv
-  "Con vật nhỏ ấy có bộ lông vàng óng và đôi mắt tròn xoe.": { "con vật nhỏ ấy": "một chú chó con" },
+  "Chiều chiều, người bạn nhỏ chạy ra tận cổng đón em.": { "người bạn nhỏ": "một chú chó con" },
   "Các bạn thay nhau tưới nước cho khoảnh đất nhỏ ấy mỗi sáng.": { "khoảnh đất nhỏ ấy": "một bồn hoa" }
 };
 const THAY_B = new Map(Object.entries(THAY).map(([k, v]) => [bang(k), v]));
@@ -292,7 +292,7 @@ const lienKet = (s2, truoc) => {
 const cauDoan = (doan) => (/\(\d\)/.test(doan) ? doan.split(/\(\d\)\s*/).map((x) => x.trim()).filter(Boolean)
   : nfc(doan).split(/(?<=[.!?])\s+(?=\p{Lu})/u).map((x) => x.trim()).filter(Boolean));
 const PP = { "Bằng cách lặp từ ngữ": ["lap"], "Bằng từ ngữ nối": ["noi"], "Bằng từ ngữ thay thế": ["the"], "Bằng dấu câu": ["dau-cau"],
-  "Dùng từ ngữ nối và lặp từ ngữ": ["noi", "lap"], "Chỉ dùng từ ngữ nối, không lặp từ": ["noi"], "Chỉ lặp từ ngữ, không dùng từ nối": ["lap"],
+  "Dùng từ ngữ nối và lặp từ ngữ": ["noi", "lap"], "Dùng từ ngữ nối và từ ngữ thay thế": ["noi", "the"], "Chỉ dùng từ ngữ nối": ["noi"], "Chỉ lặp từ ngữ": ["lap"],
   "Dùng từ ngữ thay thế": ["the"] };
 const tap = (s) => [...s].sort().join("+");
 // tự thử
@@ -414,7 +414,7 @@ const CHECKS = [
     mot(q, (o) => tap(PP[o]) === lk, at); } },
   { has: "xương rồng nhỏ", right: (q, at) => { const cs = cauDoan(quote(q)); return q.o.map((y) => yDung(y, cs, at)); } },
   { has: "ra bến cá", right: (q, at) => { const cs = cauDoan(quote(q)); return q.o.map((y) => yDung(y, cs, at)); } },
-  { has: "bằng những cách nào?", right: (q, at) => { const cs = cauDoan(quote(q)), m = /Câu \((\d)\) liên kết với câu \((\d)\)/.exec(q.q); const lk = tap(lienKet(cs[+m[1] - 1], cs[+m[2] - 1]));
+  { has: "liên kết với câu (2) bằng cách nào?", right: (q, at) => { const cs = cauDoan(quote(q)), m = /Câu \((\d)\) liên kết với câu \((\d)\)/.exec(q.q); const lk = tap(lienKet(cs[+m[1] - 1], cs[+m[2] - 1]));
     q.o.forEach((o) => assert.ok(PP[o], at)); mot(q, (o) => tap(PP[o]) === lk, at); } },
   { has: "và liên kết với câu đó bằng từ ngữ thay thế?", right: (q, at) => { const s1 = quote(q); mot(q, (o) => tap(lienKet(o, s1)) === "the", at); } }
 ];
