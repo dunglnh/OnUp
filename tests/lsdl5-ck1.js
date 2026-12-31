@@ -322,7 +322,7 @@ const CHECKS = [
   { has: "Vùng biển nước ta và Biển Đông là hai tên gọi", right: () => false }, // vùng biển Việt Nam là một phần của Biển Đông (Bài 3, tr. 16)
   { has: "Nước ta nhiều hơn nước ít dân nhất trong ba nước này", soLieu: true, right: (q) => {
     const vn = (x) => String(x).replace(".", ","), ds = [...q.q.matchAll(/(Thái Lan|Việt Nam|Mi-an-ma) (\d+,\d)/g)].map((m) => [m[1], val(m[2])]);
-    assert.ok(ds.length === 3 && ds.every(([t, v]) => SO_LIEU.danSo[t] === v) && q.q.startsWith("Số dân năm 2024 của ba nước (triệu người)") && q.unit === "triệu người", "đề ghi đúng số dân năm 2024 của sách");
+    assert.ok(ds.length === 3 && ds.every(([t, v]) => SO_LIEU.danSo[t] === v) && q.q.startsWith("Số dân năm 2024 của ba nước (theo sách, triệu người)") && q.unit === "triệu người", "đề ghi đúng số dân năm 2024 của sách");
     const it = ds.reduce((x, y) => (y[1] < x[1] ? y : x)), a = SO_LIEU.danSo["Việt Nam"], v = Math.round((a - it[1]) * 10) / 10;
     assert.ok(q.x.includes(`${it[0]} ít dân nhất: ${vn(it[1])} triệu người`) && q.x.includes(`${vn(a)} − ${vn(it[1])} = ${vn(v)} (triệu người)`), "lời giải ghi nước ít dân nhất, phép trừ"); return v; } },
   { has: "về hai nhà nước Văn Lang, Âu Lạc đúng hay sai", right: (q) => q.o.map(yQuocGia) },
@@ -341,7 +341,7 @@ const CHECKS = [
 // câu trắc nghiệm còn lại của Phiên BS4-5-hk1-lsdl: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
   ["hầu như nơi nào trên đất liền cũng không quá xa biển", /hẹp bề ngang$/], // Bài 1, tr. 7
-  ["Lễ Khao lề thế lính Hoàng Sa", /^Lý Sơn$/], ["Dựa vào đâu mà biết quần đảo Hoàng Sa", /^Sách sử từ mấy trăm năm trước/], ["không có quần đảo Hoàng Sa, quần đảo Trường Sa", /^Không nên dùng, vì đã vẽ thiếu lãnh thổ$/], // Bài 3, tr. 16–19
+  ["Lễ Khao lề thế lính Hoàng Sa", /^Lý Sơn$/], ["Dựa vào đâu mà biết quần đảo Hoàng Sa", /^Sách sử xưa của nước mình/], ["không có quần đảo Hoàng Sa, quần đảo Trường Sa", /^Không nên dùng, vì đã vẽ thiếu lãnh thổ$/], // Bài 3, tr. 16–19
   ["Nam tô màu vùng đất của nước Văn Lang xưa", /^Bắc Bộ và Bắc Trung Bộ$/], ["đánh đuổi giặc ngoại xâm", /^Thánh Gióng$/], ["tìm thấy cả khuôn đúc mũi tên", /do chính người Âu Lạc làm ra$/], // Bài 5, tr. 25–28
   ["Pho nào là tượng Phật Bình Hoà", /^Tượng gỗ, đức Phật đứng$/], ["ta chưa thể biết điều gì về họ", /nói với nhau bằng tiếng gì$/], // Bài 6, tr. 30–31
   ["Công trình nào dưới đây là tháp Chăm", /^Tháp Nhạn$/], ["tháp Bánh Ít của người Chăm giống nhau", /^Tháp chính có các tháp nhỏ hơn ở quanh$/], ["di sản chung của cả nước", /^Đồng bào Chăm cũng là người Việt Nam$/], // Bài 7, tr. 32–34

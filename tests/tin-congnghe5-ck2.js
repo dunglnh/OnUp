@@ -573,7 +573,7 @@ const CHECKS = [
     return q.o.map((o) => { let m;
       if (/^Cua chỉ đổi trang phục khi chạm cạnh sân khấu\.$/.test(o)) return trongNeu(P, "trang phục kế tiếp");
       if ((m = /^Bỏ lệnh (đợi 1 giây) thì cua vẫn đi đủ (\d+) lượt\.$/.exec(o))) { const K = chep(P), l = K.find((b) => b.t === lap.t); assert.ok(ten.includes(m[1])); l.body = l.body.filter((b) => b.t !== m[1]); return luot(K) === +m[2]; }
-      if ((m = /^Lệnh bật lại nếu chạm cạnh được thực hiện (\d+) lần\.$/.exec(o))) return r.dem.get(khoi(P, "bật lại nếu chạm cạnh")) === +m[1];
+      if (/^Lượt nào chương trình cũng chạy tới lệnh bật lại nếu chạm cạnh\.$/.test(o)) return r.dem.get(khoi(P, "bật lại nếu chạm cạnh")) === 6;
       if ((m = /^Trong mỗi lượt, cua đổi trang phục rồi mới đi (\d+) bước\.$/.exec(o))) return ten.indexOf("trang phục kế tiếp") < ten.indexOf(`di chuyển ${m[1]} bước`);
       return assert.fail("không đọc được ý: " + o); }); } },
   { id: T.pool, has: "bướm bay đủ 10 lượt nhưng không hề vỗ cánh", right: (q) => { // nhân vật có n trang phục: đổi trang phục chỉ thấy khác khi n ≥ 2
@@ -602,7 +602,7 @@ const CHECKS = [
     assert.ok(q.o.slice(1).every((o) => NHOM.some(([re]) => re.test(o)) && !CO_THAN.test(o)), "lựa chọn sai là lệnh của nhân vật");
     return motDung(q, (o) => /^(đang chạm .+|chuột được nhấn|phím .+ được bấm)\?$/.test(o)); } },
   { id: T.pool, has: "đúng lúc mèo không chạm cá", right: (q) => { // chạy thử: điều kiện sai thì bỏ qua lệnh bên trong, chạy tiếp lệnh ở dưới
-    const m = /Mèo có lệnh (nếu .+? thì) (nói “.+?” trong \d+ giây); ghép ngay dưới lệnh nếu là lệnh (di chuyển (\d+) bước)\./.exec(q.q);
+    const m = /Mèo có lệnh (nếu .+? thì) (nói “.+?” trong \d+ giây)\. Bên dưới, ở ngoài lệnh nếu, có lệnh (di chuyển (\d+) bước)\./.exec(q.q);
     const lam = (cham) => chay([{ t: "Khi bấm vào" }, { t: m[1], body: [{ t: m[2] }] }, { t: m[3] }], { cham: () => cham }).viec; assert.equal(lam(true).length, 2); assert.deepEqual(lam(false), ["di " + m[4]]);
     return motDung(q, (o) => o === `Im lặng đi ${m[4]} bước`); } },
   { id: T.pool, has: "Diệp dặn Tùng", right: (q) => { // đổi điều kiện ngược lại thì đổi chỗ hai việc
@@ -642,7 +642,7 @@ const CHECKS = [
     const VAI = { "bạn nhỏ": "nhân vật", "con diều": "nhân vật", "đồng cỏ": "phông nền" }; Object.keys(VAI).forEach((k) => assert.ok(low(q.q).includes(k)));
     const nv = Object.keys(VAI).filter((k) => VAI[k] === "nhân vật"); return motDung(q, (o) => cungTap(Object.keys(VAI).filter((k) => low(o).includes(k)), nv)); } },
   { id: T.pool, has: "chọn mục Chỉ nhân vật này", right: (q) => { assert.equal(PHAM_VI_BIEN["Chỉ nhân vật này"], "nhân vật đang chọn"); assert.ok(/viết lệnh cho chim/.test(q.q) && q.x.includes("Cho tất cả nhân vật")); return motDung(q, (o) => /^Sâu không cộng thêm được vào biến Điểm$/.test(o)); } },
-  { id: T.pool, has: "chơi thử thêm vài lượt", right: (q) => motDung(q, (o) => /^Có thể còn lỗi mà ở lượt chơi đầu chưa gặp$/.test(o)) },
+  { id: T.pool, has: "chơi thử thêm vài lượt", right: (q) => motDung(q, (o) => /^Để tìm lỗi mà lượt đầu chưa gặp$/.test(o)) },
   { id: T.pool, has: "Kịch bản trò chơi “Khỉ hái chuối”", right: (q) => { // so chương trình với kịch bản: điều kiện chọn nhầm nhân vật
     const P = docScratch(q.svg), dich = /mỗi lần khỉ chạm quả (\S+) thì/.exec(q.q)[1], neu = khoi(P, khoi(P, "liên tục").body.find((b) => /^nếu/.test(b.t)).t);
     const nhanVat = /^nếu đang chạm (.+)\? thì$/.exec(neu.t)[1];
@@ -656,7 +656,7 @@ const CHECKS = [
   { id: T.pool, has: "Thuyền tránh đá", right: (q) => { // đọc kịch bản: thuyền theo chuột, đá trôi liên tục, có số mạng; mỗi nhân vật một chương trình
     const hd = /\(3\) (.+?)\. Khi tạo/.exec(q.q)[1];
     return q.o.map((o) => {
-      if (/^Viết một chương trình cho thuyền là đá cũng tự trôi theo\.$/.test(o)) return false; // mỗi nhân vật một chương trình
+      if (/^Viết chương trình cho thuyền xong thì đá cũng tự trôi theo\.$/.test(o)) return false; // mỗi nhân vật một chương trình
       if (/^Mỗi lần thuyền chạm đá, biến đếm số mạng tăng thêm 1\.$/.test(o)) return !/mất một mạng/.test(hd);
       if (/^Thuyền lặp lại lệnh đi tới con trỏ chuột thì lái được bằng chuột\.$/.test(o)) return /dùng chuột lái thuyền/.test(hd);
       if (/^Các lệnh làm đá trôi phải đặt trong một lệnh lặp\.$/.test(o)) return /đá trôi xuống liên tục/.test(hd);

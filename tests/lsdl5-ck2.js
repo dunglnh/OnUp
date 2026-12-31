@@ -330,7 +330,7 @@ const yOlimpic = (s) => {
   let m;
   if ((m = /^Người dự thi đều là dân (.+)\.$/.exec(s))) return m[1] === O_LIM_PIC.nguoiThi;
   if ((m = /tỏ lòng tôn kính (.+)\.$/.exec(s))) return m[1] === O_LIM_PIC.tonKinh;
-  if (/mọi thành bang đều ngừng đánh nhau\.$/.test(s)) return O_LIM_PIC.ngungDanh;
+  if (/^Theo tục lệ, các thành bang tạm ngừng đánh nhau trong dịp lễ hội\.$/.test(s)) return O_LIM_PIC.ngungDanh;
   if ((m = /^(.+) và (.+) là hai môn thi trong lễ hội\.$/.exec(s))) return [m[1], m[2]].every((x) => O_LIM_PIC.mon.includes(low(x)));
   return assert.fail("không đọc được ý: " + s);
 };
@@ -401,19 +401,19 @@ const DAP_AN = [
   ["làm nhân dân nhiều nước trên thế giới khâm phục", /^Nước ta còn nghèo mà thắng/], ["đặt pháo trên các sườn núi", /^Từ trên cao dễ bắn trúng/], ["góc báo tường kể chuyện Phan Đình Giót", /quên mình vì chiến thắng$/], // Bài 15
   ["chia thành mấy cánh quân", /^Năm cánh quân$/], ["tạo điều kiện cho ta mở Chiến dịch Hồ Chí Minh", /^Chiến dịch Huế – Đà Nẵng$/], ["được mang tên Hồ Chí Minh", /điều Bác Hồ hằng mong ước$/], ["coi Dinh Độc Lập là mục tiêu quan trọng", /cơ quan đầu não/], // Bài 16
   ["Nhà bác Tám muốn được chia nhiều thóc hơn", /^Ra đồng làm chung/], ["đến Đà Nẵng dự hội nghị quốc tế APEC", /tin tưởng, coi trọng Việt Nam$/], ["nói về mặt văn hoá, xã hội", /vào học lớp Một$/], ["dậy từ rất sớm để xếp hàng", /^Hàng bán ra rất ít/],
-  ["bốn cây cầu lớn ở nước ta", /^Hai cây cầu$/], ["Tên gọi “thời kì Đổi mới”", /^Cách quản lí, làm ăn, buôn bán$/], ["ti vi, xe máy ở nước ta hầu hết là hàng nước ngoài", /^Trình độ sản xuất trong nước/], // Bài 17
+  ["bốn cây cầu lớn ở nước ta", /^Hai cây cầu$/], ["Bước vào thời kì Đổi mới, nước ta", /^Cách quản lí, làm ăn, buôn bán$/], ["ti vi, xe máy ở nước ta hầu hết là hàng nước ngoài", /^Trình độ sản xuất trong nước/], // Bài 17
   ["đi tàu hoả từ Bắc Kinh xuống phía nam", /^Ôn đới, rồi đến cận nhiệt$/], ["lăng mộ Tần Thuỷ Hoàng", /^Đất nung$/], ["Vì sao rất cần có Trung Quốc cùng bàn", /^Sông bắt nguồn từ miền Tây/], ["Nguyễn An và nhiều thợ giỏi", /đang bị nhà Minh đô hộ$/], // Bài 18
   ["nước Lào phải nhờ cảng", /không giáp biển$/], ["góc trưng bày “Khoáng sản nổi bật”", /^Vàng và đồng$/], ["làng bản của người Lào và của người Mông", /^Người Lào ở đồng bằng, người Mông ở đồi núi$/], ["kinh đô của Vương quốc Lan Xang", /^Luông Pha-băng$/],
   ["ví tình nghĩa Việt – Lào", /^Sông Hồng và sông Cửu Long$/], // Bài 19
-  ["sống trên nhà nổi hoặc nhà sàn có cột rất cao", /^Nước hồ dâng, rút nhiều/], ["khí hậu Cam-pu-chia giống miền nào hơn", /^Miền Nam, vì cùng có mùa mưa và mùa khô$/], ["Cam-pu-chia có nhiều ruộng lúa hơn", /phần lớn thấp và phẳng$/],
-  ["hình đền Ăng-co Vát có ba ngọn tháp", /^Có năm tháp/], ["“Ăng-co Vát còn có tên là Ăng-co Thom.”", /^Một nơi là đền tháp, một nơi là kinh đô xưa$/], ["muốn mở nhiều phòng khám", /^Các vùng nông thôn$/], ["thấy gương mặt Phật khổng lồ", /có mặt Phật ở cả bốn phía$/], // Bài 20
+  ["sống trên nhà nổi hoặc nhà sàn có cột rất cao", /^Nước hồ dâng, rút nhiều/], ["khí hậu Cam-pu-chia giống miền nào hơn", /^Miền Nam, vì cùng có mùa mưa và mùa khô$/], ["Cam-pu-chia có nhiều ruộng lúa hơn", /thấp và phẳng hơn ở Lào$/],
+  ["hình đền Ăng-co Vát có ba ngọn tháp", /^Có năm tháp/], ["“Ăng-co Vát còn có tên là Ăng-co Thom.”", /^Một nơi là đền tháp, một nơi là kinh đô xưa$/], ["muốn mở nhiều phòng khám", /^Các vùng nông thôn$/], ["thấy gương mặt Phật khổng lồ", /có mặt Phật nhìn ra bốn phía$/], // Bài 20
   ["Cuộc kí kết ấy diễn ra ở thành phố nào", /^Băng Cốc$/], ["trong nhóm nước đầu tiên lập ra tổ chức này", /^Ma-lai-xi-a$/], ["chủ yếu để giữ hoà bình, an ninh", /cùng tuần tra trên biển$/], // Bài 21
   ["muốn đặt chân lên Ê-vơ-rét", /^Dãy Hi-ma-lay-a$/], ["Xuân cây đâm chồi, hạ nắng ấm", /^Ôn đới$/], ["giúp người dân vùng Xa-ha-ra", /trữ nước sạch$/], // Bài 22
   ["Trước thế kỉ XIX, cả thế giới mới có khoảng 1 tỉ người", /^Châu Mỹ/], ["giống nhau ở những nét ngoại hình nào", /^Tóc màu đen, mũi thấp$/], ["da trắng, tóc vàng thì chắc chắn", /nhiều ở châu Mỹ$/], // Bài 23
   ["Trên bản đồ châu Phi, nước Ai Cập", /^Góc đông bắc$/], ["Kênh này nối hai biển nào", /^Địa Trung Hải và Biển Đỏ$/], ["đi ngược dòng sông Nin về phía nam", /^Xu-đăng$/], ["mỗi nơi dùng một vật liệu riêng để ghi chép", /^Giấy pa-pi-rút$/],
   ["chụp ảnh cạnh tượng nhân sư", /^Đầu người, thân sư tử$/], ["Nữ hoàng Cờ-lê-ô-pát", /^Lập đội quân mạnh và nhiều tàu chiến$/], // Bài 24
   ["Biểu tượng của một tổ chức quốc tế", /^UNESCO$/], ["tạo ra một cột nước mặn", /^Một cây ô liu$/], ["do vị thần nào khởi xướng", /^Thần Hê-cra-lét$/], ["dồn sức sắp ném chiếc đĩa", /ý chí giành chiến thắng$/], ["còn được coi là thần của điều gì", /^Trí tuệ và nghề thủ công$/], // Bài 25
-  ["sự suy giảm tài nguyên thiên nhiên", /mỏ dầu .* sắp cạn$/], ["khu phố nhà bạn Minh ngập", /không vứt rác ra đường$/], ["Bốn gia đình đi chợ", /mang sẵn từ nhà$/], ["Ví dụ nào cho thấy Tiến nói chưa đúng", /góp vỏ chai cũ đem đi tái chế$/],
+  ["sự suy giảm tài nguyên thiên nhiên", /mỏ dầu .* sắp cạn$/], ["khu phố nhà bạn Minh ngập", /dọn rác và bỏ rác đúng chỗ$/], ["Bốn gia đình đi chợ", /mang sẵn từ nhà$/], ["Ví dụ nào cho thấy Tiến nói chưa đúng", /góp vỏ chai cũ đem đi tái chế$/],
   ["Trái Đất đang nóng dần lên", /^Phơi đồ dưới nắng/], ["Nước thải của một khu mỏ", /^Lấy nước từ nguồn khác/], ["ngư dân lập làng chài", /^Là không gian để con người sinh sống$/], // Bài 26
   ["Ngày 21 – 9 hằng năm", /chấm dứt chiến tranh$/], ["năm vòng tròn to bằng nhau", /^Năm châu lục gắn bó và bình đẳng$/], ["Không kì thị, không phân biệt màu da", /^Mọi người tôn trọng nhau/], ["một vùng đất ở biên giới", /^Toà án Công lí quốc tế$/],
   ["làm quen với một lớp 5 ở Lào", /^Vun đắp tình đoàn kết, hữu nghị$/], ["chỉ Nô-ê được báo trước", /người lương thiện$/], ["lễ hội Vì hoà bình", /bị chiến tranh tàn phá nặng nề$/] // Bài 27

@@ -242,7 +242,7 @@ const CHECKS = [
 const DAP_AN = [
   ["Rau xà lách bà trồng sau nhà", /^Vi khuẩn .* bám lên lá rau$/], ["An mời Hà uống chung chai nước", /^Sai, vì miệng người khoẻ cũng có nhiều vi khuẩn$/], ["Tàu nào mang theo nhiều bắp cải muối chua", /^Vitamin C$/],
   ["Hằng ngày mẹ của Bảo chăm sóc ông", /^Đeo găng tay, xong việc rửa tay bằng xà phòng$/], ["Một em bé bắt đầu hình thành khi có sự kết hợp của", /^Một trứng và một tinh trùng$/], ["đầu em bé thường", /^Quay xuống dưới$/],
-  ["hay hát ru, trò chuyện với con trong bụng", /đã cảm nhận được tiếng của mẹ$/], ["thấy em bé trong bụng đạp nhẹ", /đã biết cử động tay chân$/], ["Vài bạn trong lớp nhại giọng Toàn", /đang tuổi vỡ giọng/],
+  ["hay hát ru, trò chuyện với con trong bụng", /đã cảm nhận được tiếng của mẹ$/], ["mẹ thấy bụng mình khẽ nảy lên", /đã biết cử động tay chân$/], ["Vài bạn trong lớp nhại giọng Toàn", /đang tuổi vỡ giọng/],
   ["Con trai thì không được khóc!", /ai đau cũng có thể khóc$/], ["mặt Thư hay nhờn", /^Rửa mặt bằng nước sạch/], ["KHÔNG nên giữ kín mà cần kể ngay", /dặn giấu bố mẹ$/], ["Ở bể bơi, một người lạ", /^Từ chối rồi đến kể ngay/],
   ["Bạn thân của Lan dạo này hay buồn", /gọi số 111/], ["Vừa chạy bộ xong, Bình thở gấp", /^Khí các-bô-níc và mồ hôi$/], ["môi trường che chở cho con vật", /^Cua chui vào hang/], ["Trên cây đa đầu làng", /^Chứa đựng chất thải/],
   ["cánh đồng điện gió, điện mặt trời", /không phải đốt than đá$/]
