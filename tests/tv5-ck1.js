@@ -237,8 +237,8 @@ const CHECKS = [
   { has: "nhấn mạnh sự chăm chỉ của đàn ong", right: (q, at) => mot(q, coDiep, at) },
   // Phiên BS4-5-hk1-toan-tv: đếm dòng thơ mở đầu bằng cụm từ lặp lại; câu viết tiếp mở đầu bằng cụm từ mở đầu chung của hai câu trong đề (hai lựa chọn), trong đó đúng một câu không nói chuyện buồn
   { has: "“Mưa rơi trên ruộng lúa non", right: (q, at) => { const dong = trich(q.q)[0].split("\n"), mo = dong.map((d) => dem(d.split(" ").slice(0, 2).join(" "), "mưa rơi") === 1); assert.equal(dong.length, 4, at);
-    assert.ok(/Cả bốn dòng thơ/.test(q.o[0]) && /ba dòng thơ liền nhau/.test(q.o[1]) && /mưa mãi không dứt/.test(q.o[2]) && /không tìm được từ khác/.test(q.o[3]), at);
-    return [mo.every(Boolean), mo.join() === "true,true,true,false", coDiep(dong.join(" ")), false]; } },
+    assert.ok(/^Cả bốn dòng thơ đều mở đầu/.test(q.o[0]) && /^Dòng thơ nào cũng có từ “mưa”/.test(q.o[1]) && /mưa mãi không dứt/.test(q.o[2]) && /^“Mưa ơi, tạnh nhé” là lời bạn nhỏ/.test(q.o[3]), at);
+    return [mo.every(Boolean), dong.every((d) => dem(d, "mưa") >= 1), coDiep(dong.join(" ")), mo.join() === "true,true,true,false" && /^Mưa ơi, tạnh nhé, mẹ ngồi nghỉ tay/.test(dong[3])]; } },
   { has: "đang viết đoạn văn về niềm vui đón mùa hè", right: (q, at) => { const [a, b] = trich(q.q)[0].split(/(?<=\.)\s+/), x = a.split(" "), y = b.split(" "); let k = 0; while (x[k] === y[k]) k++;
     const cum = x.slice(0, k).join(" "); assert.equal(cum, "Hè về", at); assert.equal(q.o.filter((o) => o.startsWith(cum + " ")).length, 2, at + ": hai lựa chọn giữ điệp ngữ"); mot(q, (o) => o.startsWith(cum + " ") && !/buồn|mưa mãi/.test(o), at); } },
   // Kết từ

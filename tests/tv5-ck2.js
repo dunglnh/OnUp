@@ -258,7 +258,7 @@ const nhomDN = (w) => DONG_NGHIA.find((g) => g.includes(thuong(w)));
 const HOP_DN = { "mang sang … ông bà nội": "biếu", "nhiều chiến sĩ đã anh dũng …": "hi sinh", "mẹ vừa giặt … như bông": "trắng tinh", "Lời ru … của bà": "ngọt ngào" };
 
 /* ---------- viết hoa danh từ chung (tr. 114–115 của tập hai) ---------- */
-const TON = ["Tổ quốc", "Bác", "Người", "Đất Nước", "Mẹ Thiên Nhiên", "Vua"]; // danh từ chung được viết hoa để tỏ lòng kính trọng (ba từ cuối: Phiên BS5-toan-tv)
+const TON = ["Tổ quốc", "Bác", "Người", "Thầy", "Đất Mẹ", "Vua", "Tướng", "Mẹ", "Non Sông"]; // danh từ chung được viết hoa để tỏ lòng kính trọng
 const RIENG = ["Hải", "Hữu Nghị", "Bạch Long Vĩ", "Cô Tô", "Sen", "Pác Bó", "Mai", "Bát Tràng", "Thảo", "Hà Nội", "Thảo Cầm Viên", "Hoa", "Phú Thọ", "Hùng",
   "Tuấn", "Hạ Long"]; // tên riêng trong các câu đem so
 // các từ viết hoa không đứng đầu câu: mỗi từ phải là danh từ chung tỏ lòng kính trọng (TON) hoặc tên riêng (RIENG)
@@ -392,9 +392,10 @@ const CHECKS = [
   { has: "từ nào được viết hoa vì người viết muốn tỏ lòng kính trọng?", right: (q, at) => { const c = quote(q); q.o.forEach((o) => trongCau(c, [o], at));
     mot(q, (o) => tonTrong(c).includes(o), at); assert.equal(tonTrong(c).length, 1, at); } },
   { has: "Người viết có thể viết hoa một danh từ chung", right: (q, at) => mot(q, (o) => /tôn kính/.test(o), at) },
-  // Phiên BS5-toan-tv: mỗi câu một từ được viết hoa để tỏ lòng kính trọng (Đất Nước, Mẹ Thiên Nhiên, Vua), câu viết hoa thừa, chữ đầu câu, câu chỉ có tên riêng
-  { has: "người viết đã viết hoa một danh từ chung để bày tỏ tình yêu và niềm tự hào?", right: (q, at) => vietHoaCau(q, at) },
-  { has: "các chữ cái đầu của cụm từ “Mẹ Thiên Nhiên” được viết hoa để làm gì?", right: (q, at) => { assert.deepEqual(tonTrong(quote(q)), ["Mẹ Thiên Nhiên"], at); mot(q, (o) => /quý mến, trân trọng/.test(o), at); } },
+  // Phiên BS5-toan-tv, RS5-2: chọn từ nên viết hoa để tỏ lòng kính trọng (thầy, đất mẹ), câu viết hoa thừa, chữ đầu câu, câu chỉ có tên riêng
+  { has: "Có thể viết hoa từ nào trong câu để tỏ lòng kính trọng?", right: (q, at) => { const c = quote(q); assert.deepEqual(hoaGiua(c), [], at); q.o.forEach((o) => trongCau(c, [o], at)); mot(q, (o) => TON.includes(o[0].toUpperCase() + o.slice(1)), at); } },
+  { has: "để tỏ lòng yêu kính quê hương. Cách viết nào đúng?", right: (q, at) => { const c = quote(q); assert.deepEqual(hoaGiua(c), ["Tâm"], at); q.o.forEach((o) => assert.equal(thuong(o), thuong(c), at + ": chỉ khác chỗ viết hoa: " + o));
+    mot(q, (o) => hoaGiua(o).filter((w) => w !== "Tâm").join() === "Đất Mẹ", at); } },
   { has: "Câu nào dưới đây viết hoa một từ không cần viết hoa?", right: (q, at) => mot(q, (o) => hoaGiua(o).some((w) => !TON.some((x) => x.startsWith(w)) && !RIENG.includes(w)), at) },
   { has: "từ nào vốn là danh từ chung nhưng được viết hoa để bày tỏ lòng biết ơn?", right: (q, at) => { const c = quote(q); q.o.forEach((o) => trongCau(c, [o], at));
     assert.equal(tonTrong(c).length, 1, at); mot(q, (o) => tonTrong(c).includes(o), at); } },

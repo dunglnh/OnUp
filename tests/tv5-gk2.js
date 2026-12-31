@@ -243,7 +243,7 @@ assert.equal(dien("… Nam chăm chỉ tập luyện … bạn ấy đã giành 
 const TU_NOI = { "vì vậy": "ket-qua", "vì thế": "ket-qua", "thế là": "ket-qua", "trái lại": "tuong-phan", "tuy vậy": "tuong-phan", "nhưng": "tuong-phan",
   "ngoài ra": "bo-sung", "bên cạnh đó": "bo-sung", "đầu tiên": "thu-tu-dau", "sau đó": "thu-tu", "tiếp theo": "thu-tu", "rồi": "thu-tu",
   "cuối cùng": "thu-tu-cuoi", "thứ nhất": "liet-ke-1", "thứ hai": "liet-ke-2", "ngược lại": "tuong-phan", "sau cùng": "thu-tu-cuoi", "hơn nữa": "bo-sung",
-  "do đó": "ket-qua", "không những thế": "bo-sung" };
+  "do đó": "ket-qua", "không những thế": "bo-sung", "thế nhưng": "tuong-phan", "nhờ đó": "ket-qua", "chẳng hạn": "vi-du" };
 const noiDau = (s) => Object.keys(TU_NOI).sort((a, b) => b.length - a.length).find((t) => new RegExp("^" + thoat(t) + "(?![\\p{L}])", "u").test(thuong(s).trim())) || null;
 // hư từ, đại từ không tính khi tìm từ ngữ lặp lại
 const HU_TU = new Set(["và", "là", "có", "một", "những", "các", "của", "cho", "đã", "đang", "sẽ", "rất", "lại", "cũng", "thì", "mà", "với", "trong", "ở",
@@ -271,7 +271,7 @@ const THAY = {
   "Ai cũng háo hức chờ đến ngày ấy.": { "ngày ấy": "Hội khoẻ Phù Đổng" },
   "Vì thế, các bạn thường ra đó ngắm cảnh lúc tan học.": { "đó": "Mặt hồ" },
   // Phiên BS5-toan-tv
-  "Con vật nhỏ ấy có bộ lông vàng óng và đôi mắt tròn xoe.": { "con vật nhỏ ấy": "một chú chó con" },
+  "Chiều chiều, con vật nhỏ ấy chạy ra tận cổng đón em.": { "con vật nhỏ ấy": "một chú chó con" },
   "Các bạn thay nhau tưới nước cho khoảnh đất nhỏ ấy mỗi sáng.": { "khoảnh đất nhỏ ấy": "một bồn hoa" }
 };
 const THAY_B = new Map(Object.entries(THAY).map(([k, v]) => [bang(k), v]));
