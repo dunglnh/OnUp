@@ -22,7 +22,7 @@
 // lựa chọn bằng code), có phép tính (35 chi tiết của bộ lắp ghép theo bảng chi tiết CHI_TIET; số bộ vít của bập bênh, số chân rô-bốt
 // lắp được, số tiền tiết kiệm khi tự làm đèn) và câu về chi tiết của bập bênh, rô-bốt (bảng BAP_BENH, RO_BOT theo sách) được tính lại;
 // câu nối chỉ dẫn với lệnh xoay kiểm tra chiều mũi tên.
-// Phiên RS4-2 (rà soát đợt 2) sửa 100 câu. Thêm: đọc hình có lệnh để rời (docCacKhoi, chỉ khối có “Khi bấm vào” chạy) và hình bốn nút
+// Phiên RS4-2 (rà soát đợt 2) sửa 106 câu. Thêm: đọc hình có lệnh để rời (docCacKhoi, chỉ khối có “Khi bấm vào” chạy) và hình bốn nút
 // của thanh điều khiển video (docNut: chiều mũi tên, hai vạch, loa); thử mọi thứ tự của câu kể chuyện bằng lệnh, câu rô-bốt tưới cây;
 // tính số giây đứng yên của từng cách sửa lệnh đợi, chỗ con trỏ, chỗ ảnh hiện ra, phần chữ được chọn, quả bóng khi có và không có lệnh
 // bật lại; số chi tiết còn thiếu trong hộp, lỗ giữa của thanh đòn, mảnh bìa vừa đủ, nhóm đồ chơi dân gian, nhóm chi tiết. Luật chung ở
@@ -143,6 +143,19 @@ const chayKhoi = (list) => {
   });
   return { viec, ve };
 };
+/* Đường đi của nhân vật có rẽ hướng: lúc đầu quay mặt sang phải; xoay ↺ 90 độ là quay trái, ↻ 90 độ là quay phải. Trả về từng đoạn đi
+   (“phải 80”, “trên 50”) và lời nói, theo thứ tự (Phiên RS4-2). */
+const duongDi = (list) => {
+  let h = 0, m; const ra = [];
+  list.forEach((t) => {
+    if (/^Khi bấm vào/.test(t)) return;
+    if ((m = /^xoay ([↻↺]) 90 độ$/.exec(t))) h = (h + (m[1] === "↺" ? 1 : 3)) % 4;
+    else if ((m = /^di chuyển (\d+) bước$/.exec(t))) ra.push(["phải", "trên", "trái", "dưới"][h] + " " + m[1]);
+    else if ((m = /^nói “(.+)”$/.exec(t))) ra.push("nói " + m[1]);
+    else assert.fail("lệnh chưa chạy được: " + t);
+  });
+  return ra;
+};
 /* Thanh thẳng của bộ lắp ghép: một rect bo tròn hai đầu (rx bằng nửa chiều cao), các lỗ là circle cùng cỡ, cùng hàng, cách đều nhau,
    nằm trọn trong thanh. Trả về số lỗ. */
 const docThanh = (svg) => {
@@ -209,11 +222,10 @@ const CHECKS = [
     assert.ok(q.x.includes(`${ve[0]} + ${ve[1]} = ${r.ve}`), "lời giải cộng hai đoạn vẽ");
     di.forEach((d) => assert.ok(q.x.includes(d.slice(3) + " bước nhưng không vẽ"), "lời giải nói đoạn đi không vẽ"));
     return r.ve; } },
-  { id: T.de2, has: "Sắp xếp các lệnh để khi nháy lá cờ xanh, chú mèo vẽ một đoạn thẳng", right: (q) => {
-    const m = /dài (\d+) bước rồi đi tiếp (\d+) bước mà không vẽ/.exec(q.q), muon = ["vẽ " + m[1], "đi " + m[2]];
-    const dung = (p) => /^Khi bấm vào/.test(p[0]) && JSON.stringify(chayKhoi(p).viec) === JSON.stringify(muon);
-    const cach = hoanVi(q.o).filter(dung);
-    assert.equal(cach.length, 1, "chỉ một thứ tự lệnh vẽ đúng như đề bài"); return cach[0]; } },
+  { id: T.de2, has: "Chú mèo đang quay mặt sang phải. Sắp xếp các lệnh", right: (q) => { // thử mọi thứ tự: chỉ một thứ tự đi đúng hai đoạn, đúng hướng, nói sau cùng
+    const m = /mèo đi sang phải (\d+) bước, đi thẳng lên trên (\d+) bước rồi nói “(.+?)”/.exec(q.q), muon = ["phải " + m[1], "trên " + m[2], "nói " + m[3]];
+    const cach = hoanVi(q.o).filter((p) => /^Khi bấm vào/.test(p[0]) && JSON.stringify(duongDi(p)) === JSON.stringify(muon));
+    assert.equal(cach.length, 1, "chỉ một thứ tự lệnh đi đúng như đề bài"); return cach[0]; } },
   { id: C.de1, has: "Đó là chi tiết nào?", right: (q) => {
     const n = docThanh(q.svg); assert.ok(q.o.slice(1).every((o) => !o.includes(" " + n + " ")), "lựa chọn sai không có số lỗ đúng");
     assert.ok(q.x.includes("đếm được " + n + " lỗ")); return `Thanh thẳng ${n} lỗ`; } },
@@ -232,9 +244,9 @@ const CHECKS = [
     const kq = { Backspace: go.slice(0, i - 1) + go.slice(i), Delete: go.slice(0, i) + go.slice(i + 1) };
     assert.equal(kq.Delete === dung, false, "Delete không cho chữ đúng");
     return Object.keys(kq).find((k) => kq[k] === dung); } },
-  { id: T.de1, has: "Bạn muốn gõ chữ hoa A. Cách gõ nào đúng?", right: (q) => { // phím do tay trái gõ thì tay phải giữ Shift, và ngược lại
+  { id: T.de1, has: "Bạn muốn gõ chữ hoa A. Cách gõ nào đúng?", right: (q) => { // phím của tay trái thì tay phải giữ Shift suốt lúc gõ; thả Shift trước, nhấn Shift sau thì ra chữ thường
     const tay = /ngón (\S+) tay (trái|phải) gõ phím A/.exec(q.q), kia = tay[2] === "trái" ? "phải" : "trái";
-    return `Ngón út tay ${kia} giữ Shift bên ${kia}, ngón ${tay[1]} tay ${tay[2]} gõ A`; } },
+    return chonMot(q, (o) => o === `Ngón út tay ${kia} nhấn giữ Shift trong lúc ngón ${tay[1]} tay ${tay[2]} gõ A`, true, "giữ Shift bằng tay kia"); } },
   { id: C.de1, has: "nó cứ nghiêng hẳn về bên cánh trái", right: (q) => { // bên nghiêng là bên nặng hơn: thêm đất nặn ở cánh bên kia
     assert.ok(q.x.includes("bên trái nặng hơn")); return "Gắn thêm một chút đất nặn vào đầu cánh phải"; } },
   // Phiên BS4-tincn: câu riêng có hình, có phép tính, câu về chi tiết của rô-bốt mẫu (vài câu đổi số, đổi cách hỏi ở Phiên RS4-2)
@@ -293,10 +305,11 @@ const CHECKS = [
     const b = +/di chuyển (\d+) bước/.exec(q.q)[1], co = chayBong(b, true, 12), mat = chayBong(b, false, 12), mep = Math.max(...mat);
     assert.ok(co.includes(mep) && co[12] < mep, "có lệnh bật lại thì bóng tới mép rồi quay vào"); assert.ok(mat.slice(mat.indexOf(mep)).every((x) => x === mep), "mất lệnh bật lại thì bóng ở mãi mép");
     const kieu = (o) => (/^Đi ra mép/.test(o) ? (/không quay vào/.test(o) ? "ở mép" : "quay vào") : "khác"); return chonMot(q, kieu, "ở mép", "quả bóng"); } },
-  { id: T.pool, has: "Bạn gõ tiếp chữ “a”. Lúc này con trỏ soạn thảo ở chỗ nào?", right: (q) => { // gõ thử: chữ hiện ở con trỏ, con trỏ sang bên phải chữ vừa gõ
-    const go = ([s, i], c) => [s.slice(0, i) + c + s.slice(i), i + 1], sau = go(["b", 1], "a"); assert.deepEqual(sau, ["ba", 2]);
-    const cho = { "Ngay sau chữ “a”": 2, "Giữa chữ “b” và chữ “a”": 1, "Ngay trước chữ “b”": 0, "Ở đầu dòng đang gõ": 0 }; assert.deepEqual(Object.keys(cho), q.o, "bốn chỗ đứng của con trỏ");
-    assert.ok(q.x.includes(`“${go(sau, "n")[0]}”`) && q.x.includes(`không phải “${go(["ba", 1], "n")[0]}”`), "lời giải gõ tiếp một chữ"); return chonMot(q, (o) => cho[o], sau[1], "chỗ đứng của con trỏ"); } },
+  { id: T.pool, has: "Lúc này con trỏ ở chỗ nào?", right: (q) => { // gõ thử: chữ hiện ở con trỏ, con trỏ sang bên phải chữ vừa gõ
+    const m = /giữa chữ “(.)” và chữ “(.)” của “(..)”. Bạn gõ thêm chữ “(.)” để thành “(...)”/.exec(q.q), go = ([t, i], c) => [t.slice(0, i) + c + t.slice(i), i + 1], sau = go([m[3], 1], m[4]);
+    assert.equal(m[3], m[1] + m[2]); assert.equal(sau[0], m[5]);
+    const cho = (o) => { const g = /^Giữa chữ “(.)” và chữ “(.)”$/.exec(o); if (g) { assert.ok(sau[0].includes(g[1] + g[2]), o); return sau[0].indexOf(g[2]); } const k = /^Ngay (sau|trước) chữ “(.)”$/.exec(o); assert.ok(k, "chỗ lạ: " + o); return sau[0].indexOf(k[2]) + (k[1] === "sau" ? 1 : 0); };
+    assert.equal(new Set(q.o.map(cho)).size, 4, "bốn chỗ đứng khác nhau của con trỏ"); return chonMot(q, cho, sau[1], "chỗ đứng của con trỏ"); } },
   { id: T.pool, has: "Bạn muốn sao chép đúng câu thứ hai của đoạn văn", right: (q) => { // chọn thử trên một đoạn bốn câu
     const cau = ["Câu một.", "Câu hai dài.", "Câu ba.", "Câu bốn."], d = cau.join(" "), a2 = d.indexOf(cau[1]), z2 = a2 + cau[1].length;
     const chon = (o) => { const m = /^Kéo thả chuột từ (đầu đoạn văn|đầu câu thứ hai|giữa câu thứ hai) đến (cuối câu đó|cuối câu thứ hai|hết câu|cuối đoạn văn)$/.exec(o); assert.ok(m, "cách chọn lạ: " + o);
@@ -351,12 +364,11 @@ CHECKS.forEach((c) => {
 kho.filter((q) => q.type === "num" || q.svg || (q.type === "order" && q.o.some((o) => /^(đặt bút|nhấc bút|di chuyển)/.test(o)))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 kho.filter((q) => q.svg).forEach((q) => assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)));
 assert.equal(kho.filter((q) => q.svg).length, 6, "sáu câu có hình (bốn hình khối lệnh Scratch, bốn nút điều khiển video, một thanh thẳng)");
-// câu nối chỉ dẫn bằng lời với câu lệnh: cùng số; quay phải là xoay ↻ (theo chiều kim đồng hồ), quay trái là xoay ↺
+// câu nối chỉ dẫn bằng lời với câu lệnh: rẽ phải là xoay ↻ (theo chiều kim đồng hồ), rẽ trái là xoay ↺
 {
   const q = kho.find((c) => c.type === "match" && /chỉ dẫn bằng lời với câu lệnh Scratch/.test(c.q)); assert.ok(q, "thiếu câu nối chỉ dẫn với câu lệnh");
-  const LENH = [[/^Đi thẳng (\d+) bước$/, (n) => `di chuyển ${n} bước`], [/^Quay phải (\d+) độ$/, (n) => `xoay ↻ ${n} độ`], [/^Quay trái (\d+) độ$/, (n) => `xoay ↺ ${n} độ`], [/^Dừng lại (\d+) giây$/, (n) => `đợi ${n} giây`]];
-  q.l.forEach((l, i) => { const g = LENH.find(([re]) => re.test(l)); assert.ok(g, "chỉ dẫn lạ: " + l); assert.equal(q.r[i], g[1](g[0].exec(l)[1]), "câu lệnh của chỉ dẫn " + l); });
-  q.r.slice(q.l.length).forEach((r) => assert.ok(!q.l.some((l) => LENH.some(([re, f]) => re.test(l) && f(re.exec(l)[1]) === r)), "ô thừa ứng với một chỉ dẫn: " + r));
+  const LENH = [[/^Đi thẳng về phía trước$/, /^di chuyển \d+ bước$/], [/^Rẽ sang bên phải$/, /^xoay ↻ \d+ độ$/], [/^Rẽ sang bên trái$/, /^xoay ↺ \d+ độ$/], [/^Đứng lại chờ một lát$/, /^đợi \d+ giây$/]];
+  q.l.forEach((l, i) => { const g = LENH.find(([re]) => re.test(l)); assert.ok(g, "chỉ dẫn lạ: " + l); assert.deepEqual(q.r.map((r) => g[1].test(r)), q.r.map((r, k) => k === i), "chỉ một câu lệnh làm đúng chỉ dẫn " + l); });
   n++;
 }
 // câu nối bộ phận của bập bênh với chi tiết: đúng bảng BAP_BENH; ô thừa không ứng với bộ phận nào
@@ -549,11 +561,11 @@ if (SACH.length) {
   const L = require("./luat-kho.js"), LUAT = {
     tin: {
       daXem: ["de1#12 → nn#32: lệnh di chuyển", "nn#34 → nn#32: lệnh di chuyển", "de2#2 → de2#6: dùng để gõ", "de2#8 → nn#17: nháy chuột vào", "de2#9 → de2#1: vào biểu tượng",
-        "de2#9 → nn#26: các nhóm lệnh", "nn#25 → nn#26: các nhóm lệnh", "nn#2 → nn#4: nháy chuột vào", "nn#27 → de1#9: nhóm lệnh nào"],
+        "de2#9 → nn#26: các nhóm lệnh", "nn#25 → nn#26: các nhóm lệnh", "nn#27 → de1#9: nhóm lệnh nào"],
       tuLo: ["nn#1"] // đề nêu cả ba chữ có thể nhầm (mở đầu, kết thúc, tên thư mục), không riêng đáp án
     },
     congnghe: {
-      daXem: ["de1#9 → nn#30: kẻ các đường", "nn#19 → de2#7: đèn ông sao", "nn#21 → de2#7: con cù quay", "nn#22 → de2#7: con cù quay", "nn#34 → de1#12: đất nặn vào"],
+      daXem: ["nn#19 → de2#7: đèn ông sao", "nn#22 → de2#7: con cù quay", "nn#34 → de1#12: đất nặn vào"],
       tuLo: ["nn#6", "nn#11"] // nn#6: đề kể cả ba loại chi tiết; nn#11: “hướng dẫn” là chữ chung, phải nghĩ ra vì sao còn thừa vít
     }
   };
