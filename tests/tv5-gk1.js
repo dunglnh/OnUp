@@ -298,7 +298,7 @@ kho.filter((q) => q.topic === "Đọc hiểu").forEach((q) => {
   trich(qq).concat(trich(q.x)).forEach((c) => assert.ok(text.includes(gon(c).replace(/[.]$/, "")), `${at}: chữ trích “${c}” không có trong đoạn đọc ${q.p}`));
 });
 const THU_TU = { "Cả nhà bày ghế ra hiên ngồi chờ": "bày ghế ra hiên", "Những cánh hoa ngoài cùng khẽ run lên": "khẽ run lên",
-  "Các cánh hoa từ từ tách ra": "từ từ tách ra", "Bông quỳnh nở trọn, to bằng cái bát": "đã nở trọn" };
+  "Bông quỳnh nở trọn, to bằng cái bát": "đã nở trọn", "Bà xoa đầu Minh, nói về sự kiên nhẫn": "xoa đầu cháu" };
 kho.filter((q) => q.type === "order").forEach((q) => {
   const at = ten.get(q), text = gon(PSG[q.p].text), i = q.o.map((o) => { assert.ok(THU_TU[o], at + ": chưa ghi chỗ của sự việc ở THU_TU: " + o); return text.indexOf(gon(THU_TU[o])); });
   assert.ok(i.every((v, k) => v >= 0 && (!k || v > i[k - 1])), at + ": các sự việc không theo thứ tự trong đoạn đọc");

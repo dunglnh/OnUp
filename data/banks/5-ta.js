@@ -523,7 +523,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Children's Day.", "Teachers' Day.", "New Year's Day.", "Mid-Autumn Festival."],
         x: "It's May now, so next month is June. Children's Day is in June.", lv: 3 },
       { topic: "Unit 14 · Staying Healthy", type: "mc", q: "– How often does Mai drink milk? – ___ She drinks it from Monday to Sunday.",
-        o: ["Every day.", "Every Saturday.", "Once a week.", "Twice a week."],
+        o: ["Every day.", "Three times a week.", "Once a week.", "Twice a week."],
         x: "There are seven days from Monday to Sunday, so Mai drinks milk “every day”.", lv: 1 },
       { topic: "Unit 15 · Our Health", type: "mc", q: "– I want to have good, strong teeth. – You should ___ every morning and evening.",
         o: ["brush them", "eat ice cream", "drink lemonade", "go to the dentist"],

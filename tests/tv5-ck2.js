@@ -218,7 +218,7 @@ const THAY = {
   "Tháng Ba, nó nở hoa đỏ rực cả một góc trời.": { "nó": "một cây gạo cổ thụ" },
   "Chúng ríu rít gọi nhau suốt buổi sáng.": { "chúng": "Một đàn chim sẻ" },
   "Em cũng muốn làm như vậy.": { "vậy": "tưới nước cho những khóm hoa trước sân" },
-  "Tin vui ấy khiến cả trường phấn khởi.": { "tin vui ấy": "Đội văn nghệ của trường vừa đoạt giải nhất" },
+  "Sáng nay, tin vui ấy khiến cả trường phấn khởi.": { "tin vui ấy": "Đội văn nghệ của trường vừa đoạt giải nhất" },
   "Nơi ấy lúc nào cũng xanh mướt.": { "nơi ấy": "khu vườn nhỏ" }
 };
 const THAY_B = new Map(Object.entries(THAY).map(([k, v]) => [bang(k), v]));
