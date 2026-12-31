@@ -214,7 +214,7 @@ const CHECKS = [
   { has: "Giải thích nào đúng?", right: (q) => { assert.ok(DAY_THI.nữ[0] < DAY_THI.nam[0] && /nữ/.test(q.q)); return q.o.find((o) => /nữ thường bắt đầu dậy thì sớm hơn/.test(o)); } },
   // nam và nữ
   { has: "Đặc điểm nào dưới đây là đặc điểm sinh học?", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
-  { has: "Thích nấu ăn là một đặc điểm sinh học", right: () => tra(DAC_DIEM, "nấu ăn") === "sinh học" },
+  { has: "có thể có nhiều đặc điểm xã hội giống nhau", right: () => true },
   // Phiên BS4-5-khoahoc (Bài 24): đặc điểm sinh học có từ khi còn là thai nhi, ít thay đổi; đặc điểm xã hội có thể thay đổi theo thời gian
   { has: "Điều gì ở chị gần như không đổi?", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
   { has: "thay tã, tắm, ru con ngủ thì bố cũng làm được", right: (q) => { assert.ok(/^Chỉ mẹ mới có sữa cho con bú/.test(q.q)); return CHAM_CON["sữa cho con bú"] === "sinh học" && CHAM_CON["thay tã"] === "xã hội"; } },
@@ -224,7 +224,7 @@ const CHECKS = [
   // phòng tránh bị xâm hại (Bài 26: nguy cơ có thể từ người lạ, cũng có thể từ người quen biết)
   { has: "Nguy cơ bị xâm hại có thể đến cả từ người quen biết", right: () => true },
   // Bài 26: mọi trẻ em đều có quyền được bảo vệ sự toàn vẹn cá nhân, từ chối, phản đối khi thấy khó chịu, cả với người quen
-  { has: "vẫn phải đứng yên cho lễ phép", right: () => false },
+  { has: "cũng phải đứng yên cho lễ phép", right: () => false },
   // vi khuẩn xung quanh chúng ta (Bài 18): vi khuẩn là sinh vật, sinh sôi được; vi khuẩn có nhiều hình dạng, có loại hình tròn nối thành chuỗi (Hình 3)
   { has: "Vi khuẩn giống như hạt bụi", right: () => false },
   { has: "như những hạt tròn nối nhau thành chuỗi", right: () => true },
@@ -240,11 +240,11 @@ const CHECKS = [
 // câu nhiều lựa chọn còn lại của Phiên BS4-5-khoahoc (Phiên RS5-3 viết lại): [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và
 // phải là lựa chọn đầu, nên đổi chỗ lựa chọn hay sửa nhầm đáp án thì báo
 const DAP_AN = [
-  ["Rau xà lách bà trồng sau nhà", /^Vi khuẩn .* bám lên lá rau$/], ["An mời Hà uống chung chai nước", /^Sai, vì miệng người khoẻ cũng có nhiều vi khuẩn$/], ["Tàu nào mang theo nhiều bắp cải muối chua", /^Vitamin C$/],
+  ["lật rửa từng lá dưới vòi nước chảy", /^Cuốn trôi được nhiều vi khuẩn hơn$/], ["An mời Hà uống chung chai nước", /^Sai, vì vi khuẩn ở miệng An theo chai sang Hà$/], ["có vị chua là nhờ vi khuẩn lactic", /^Nem chua gói lá chuối$/],
   ["Hằng ngày mẹ của Bảo chăm sóc ông", /^Đeo găng tay, xong việc rửa tay bằng xà phòng$/], ["Một em bé bắt đầu hình thành khi có sự kết hợp của", /^Một trứng và một tinh trùng$/], ["đầu em bé thường", /^Quay xuống dưới$/],
   ["hay hát ru, trò chuyện với con trong bụng", /đã cảm nhận được tiếng của mẹ$/], ["mẹ thấy bụng mình khẽ nảy lên", /đã biết cử động tay chân$/], ["Vài bạn trong lớp nhại giọng Toàn", /đang tuổi vỡ giọng/],
-  ["Con trai thì không được khóc!", /ai đau cũng có thể khóc$/], ["mặt Thư hay nhờn", /^Rửa mặt bằng nước sạch/], ["KHÔNG nên giữ kín mà cần kể ngay", /dặn giấu bố mẹ$/], ["Ở bể bơi, một người lạ", /^Từ chối rồi đến kể ngay/],
-  ["Bạn thân của Lan dạo này hay buồn", /gọi số 111/], ["Vừa chạy bộ xong, Bình thở gấp", /^Khí các-bô-níc và mồ hôi$/], ["môi trường che chở cho con vật", /^Cua chui vào hang/], ["Trên cây đa đầu làng", /^Chứa đựng chất thải/],
+  ["Con trai thì không được khóc!", /ai đau cũng có thể khóc$/], ["mặt Thư hay nhờn", /^Rửa mặt bằng nước sạch/], ["KHÔNG nên giữ kín mà cần kể ngay", /dặn giấu bố mẹ$/], ["Ở bể bơi, một người lạ", /^Kêu to lên rồi chạy đến chỗ thầy dạy bơi$/],
+  ["Bạn thân của Lan dạo này hay buồn", /gọi số 111/], ["Vừa chạy bộ xong, Bình thở gấp", /^Khí các-bô-níc và mồ hôi$/], ["nhờ được môi trường che chở", /^Cua chui tọt vào hang đất/], ["Trên cây đa đầu làng", /^Chứa đựng chất thải/],
   ["cánh đồng điện gió, điện mặt trời", /không phải đốt than đá$/]
 ];
 let n = 0;
