@@ -213,7 +213,7 @@ const CHECKS = [
   { has: "câu nào có đại từ xưng hô?", right: (q, at) => mot(q, (o) => DAI.xh.some((w) => coTu(o, w)), at) },
   { has: "Điều này” thay cho ý nào", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(coTu(c2, "điều này") && !coTu(c1, "này"), at); mot(q, (o) => am(o).every((w) => am(c1).includes(w)), at); } },
   { has: "từ “sao” dùng để hỏi về điều gì", right: (q, at) => { assert.equal(laDai("sao"), "nv", at); assert.ok(HOI["lí do"].includes("sao"), at); mot(q, (o) => /^Lí do/.test(o), at); } },
-  { has: "chúc mừng sinh nhật bà ngoại", right: (q, at) => mot(q, (o) => coTu(o, "cháu") && coTu(o, "ạ") && !DAI.xh.some((w) => coTu(o, w)), at) }, // nói với người lớn: xưng “cháu”, có “ạ”, không dùng đại từ xưng hô của bạn bè
+  { has: "Chị Thảo ở cạnh nhà bạn vừa thi đỗ đại học", right: (q, at) => mot(q, (o) => coTu(o, "em") && coTu(o, "ạ") && !DAI.xh.some((w) => coTu(o, w)), at) }, // nói với chị: xưng “em”, có “ạ”, không dùng đại từ xưng hô của bạn bè
   { has: "Bà cho Hải hai chú vịt con.", right: (q, at) => suaLap(q, at, "vịt con", [], ["chúng"]) },
   { has: "Đoạn nào dưới đây có đại từ thay thế?", right: (q, at) => { q.o.forEach((o) => assert.ok(!DAI.tt.some((w) => coTu(haiCau(o)[0], w)), at + ": câu trước không có đại từ thay thế"));
     mot(q, (o) => DAI.tt.some((w) => coTu(haiCau(o)[1], w)), at); } },
@@ -227,7 +227,7 @@ const CHECKS = [
   { has: "ghi số đại từ đếm được", right: (q) => demDai(quote(q)) },
   { has: "danh từ được dùng để xưng hô", right: (q, at) => mot(q, (o) => { const m = /^“(\p{L}+) ơi, (\p{L}+) /u.exec(o); return !!m && XUNG_HO_DANH.includes(thuong(m[1])) && XUNG_HO_DANH.includes(thuong(m[2])); }, at) },
   { has: "Từ “vậy” trong “Vì vậy” thay cho ý nào", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(/^Vì vậy/.test(c2), at); mot(q, (o) => am(o).every((w) => am(c1).includes(w)), at); } },
-  { has: "Mọi ngày, Nam gọi Phong là “cậu”, xưng “tớ”", right: (q, at) => { const c = quote(q, 2); assert.ok(coTu(c, "tôi") && coTu(c, "anh") && !coTu(c, "tớ") && !coTu(c, "cậu"), at); mot(q, (o) => /đang giận/.test(o) && /xa cách/.test(o), at); } }, // bạn bè đổi “cậu – tớ” thành “anh – tôi”: giận, xa cách
+  { has: "Mọi ngày, Nam hay nói: “Phong ơi, giúp tớ với!”", right: (q, at) => { const c = quote(q, 1); assert.ok(coTu(quote(q), "tớ") && coTu(c, "tôi") && coTu(c, "anh") && !coTu(c, "tớ") && !coTu(c, "cậu"), at); mot(q, (o) => /đang giận/.test(o) && /xa cách/.test(o), at); } }, // bạn bè đổi từ gọi tên, xưng “tớ” sang “anh – tôi”: giận, xa cách
   { has: "Em dùng nó để chép", right: (q, at) => { const [c1, c2] = haiCau(quote(q)); assert.ok(coTu(c2, "nó") && !coTu(c1, "nó"), at); mot(q, (o) => thuong(c1).includes(thuong(o)), at); } },
   { has: "Nghe tin này", right: (q, at) => { const cs = haiCau(quote(q)); assert.ok(cs.length === 3 && coTu(cs[2], "tin này") && /gọi điện/.test(cs[0]), at); mot(q, (o) => am(o).every((w) => am(cs[1]).includes(w)), at); } }, // tin là điều bố báo (câu giữa), không phải việc gọi điện
   { has: "Chiều nào em cũng ghé vào quán sách cũ.", right: (q, at) => suaLap(q, at, "quán sách cũ", ["ghé vào"], ["đó"]) },

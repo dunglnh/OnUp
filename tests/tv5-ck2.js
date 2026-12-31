@@ -218,7 +218,7 @@ const THAY = {
   "Tháng Ba, nó nở hoa đỏ rực cả một góc trời.": { "nó": "một cây gạo cổ thụ" },
   "Chúng ríu rít gọi nhau suốt buổi sáng.": { "chúng": "Một đàn chim sẻ" },
   "Em cũng muốn làm như vậy.": { "vậy": "tưới nước cho những khóm hoa trước sân" },
-  "Sáng nay, tin vui ấy khiến cả trường phấn khởi.": { "tin vui ấy": "Đội văn nghệ của trường vừa đoạt giải nhất" },
+  "Sáng nay, tin vui này khiến cả trường phấn khởi.": { "tin vui này": "Đội văn nghệ của trường vừa đoạt giải nhất" },
   "Nơi ấy lúc nào cũng xanh mướt.": { "nơi ấy": "khu vườn nhỏ" }
 };
 const THAY_B = new Map(Object.entries(THAY).map(([k, v]) => [bang(k), v]));
@@ -391,7 +391,7 @@ const CHECKS = [
   { has: "từ nào được viết hoa vì người viết muốn tỏ lòng kính trọng?", right: (q, at) => { const c = quote(q); q.o.forEach((o) => trongCau(c, [o], at));
     mot(q, (o) => tonTrong(c).includes(o), at); assert.equal(tonTrong(c).length, 1, at); } },
   { has: "chữ “Cô” được viết hoa để tỏ lòng kính trọng?", right: (q, at) => { q.o.forEach((o) => assert.ok(/(^|[^\p{L}])Cô([^\p{L}]|$)/u.test(nfc(o)), at + ": lựa chọn nào cũng có “Cô”: " + o));
-    mot(q, (o) => hoaGiua(o.replace("Cô Tô", "đó")).includes("Cô"), at); } }, // “Cô” không đứng đầu câu, không ở trong tên riêng mà vẫn viết hoa
+    mot(q, (o) => hoaGiua(o.replace("Cô Tiên", "đó")).includes("Cô"), at); } }, // “Cô” không đứng đầu câu, không ở trong tên riêng mà vẫn viết hoa
   // Phiên BS5-toan-tv, RS5-2: chọn từ nên viết hoa để tỏ lòng kính trọng (thầy, đất mẹ), câu viết hoa thừa, chữ đầu câu, câu chỉ có tên riêng
   { has: "Có thể viết hoa từ nào trong câu để tỏ lòng kính trọng?", right: (q, at) => { const c = quote(q); assert.deepEqual(hoaGiua(c), [], at); q.o.forEach((o) => trongCau(c, [o], at)); mot(q, (o) => TON.includes(o[0].toUpperCase() + o.slice(1)), at); } },
   { has: "để tỏ lòng yêu kính quê hương. Cách viết nào đúng?", right: (q, at) => { const c = quote(q); assert.deepEqual(hoaGiua(c), ["Tâm"], at); q.o.forEach((o) => assert.equal(thuong(o), thuong(c), at + ": chỉ khác chỗ viết hoa: " + o));
@@ -453,7 +453,7 @@ const CHECKS = [
   { has: "dùng từ ngữ thay thế chưa đúng", right: (q, at) => { const [c1, c2] = cauDoan(quote(q)); assert.ok(coTu(c1, "một con") && coTu(c2, "chúng"), at + ": một con vật mà dùng “chúng”");
     mot(q, (o) => o === "Thay “chúng” bằng “nó”", at); } },
   { has: "thay thế cho cả câu trước?", right: (q, at) => { const [c1, c2] = cauDoan(quote(q)), th = thayCua(c2), w = Object.keys(th)[0];
-    assert.ok(w && thuong(c1).replace(/[.!?]$/, "") === thuong(th[w]) && coTu(w, "ấy"), at); bon(q).forEach((o) => assert.ok(coTu(c2, o), at)); mot(q, (o) => thuong(o) === w, at); } },
+    assert.ok(w && thuong(c1).replace(/[.!?]$/, "") === thuong(th[w]) && (coTu(w, "ấy") || coTu(w, "này")), at); bon(q).forEach((o) => assert.ok(coTu(c2, o), at)); mot(q, (o) => thuong(o) === w, at); } },
   { has: "bị nhắc lại nhiều lần", right: (q, at) => { const goc = cauDoan(quote(q, 1))[0];
     mot(q, (o) => { const cs = cauDoan(o); return cs[0] === goc && cs.slice(1).every((c) => ["vườn", "nơi ấy"].includes(CN_VUON[c])) && !coTu(o.slice(goc.length), "khu vườn nhỏ của bà ngoại"); }, at);
     q.o.forEach((o) => cauDoan(o).slice(1).forEach((c) => assert.ok(c in CN_VUON, at + ": chưa ghi chủ ngữ: " + c))); } },
@@ -713,7 +713,8 @@ const doLo = (qs, them) => {
 const lo = doLo(kho, LOI_DAN_DE.concat(KHAC_CD));
 if (process.env.DO_LO) console.log("Đáp án có ở câu khác (xem tay):\n" + lo.join("\n"));
 // đã xem tay (Phiên N5-ck2-tv, 23/11/2026): không lộ đáp án thật (ghi lí do từng dòng ở mô tả Pull Request của phiên)
-const DA_XEM = [];
+// Phiên RS5-2: “Chúng ta” chỉ là từ có trong câu mẫu; ck1-de1 câu 12 hỏi từ nào gồm cả người nói lẫn người nghe, hai lựa chọn sai của câu ấy cũng là đại từ xưng hô
+const DA_XEM = ["ngau-nhien#16 → ck1-de1#12: chúng ta"];
 assert.deepEqual(lo, DA_XEM, "đáp án có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
