@@ -350,7 +350,7 @@ const CHECKS = [
   { has: "Một con báo săn chạy được 342 m trong 12 giây. Tính vận tốc của con báo săn theo đơn vị m/s.", right: () => ghi(vanToc("342 m", "12 giây", "m/s"), "m/s") },
   { has: "Một người đi xe máy khởi hành từ A lúc 7 giờ 15 phút và đến B lúc 9 giờ 45 phút. Quãng đường AB dài 95 km.", right: () => ghi(doiVT(div(doi("95 km", "m"), sub(giay("9 giờ 45 phút"), giay("7 giờ 15 phút"))), "km/h"), "km/h") },
   { has: "chỉ cho xe chạy nhanh nhất là 40 km/h. Một ô tô chạy đều, đi 175 m trên đoạn đường đó hết 14 giây.", right: () => {
-    const d = sub(vanToc("175 m", "14 giây", "km/h"), F(40)); return cmp(d, F(0)) === 0 ? "Đúng bằng mức cho phép" : `${cmp(d, F(0)) > 0 ? "Nhanh" : "Chậm"} hơn ${ghi(cmp(d, F(0)) > 0 ? d : sub(F(0), d), "km/h")}`; } },
+    const d = sub(vanToc("175 m", "14 giây", "km/h"), F(40)); return cmp(d, F(0)) === 0 ? "Đúng bằng mức cho phép" : `${cmp(d, F(0)) > 0 ? "Vượt" : "Thấp hơn"} mức cho phép ${ghi(cmp(d, F(0)) > 0 ? d : sub(F(0), d), "km/h")}`; } },
   { has: "Quãng đường từ nhà Hoa đến trường dài 2,1 km. Hoa đi bộ từ nhà lúc 6 giờ 30 phút và đến trường lúc 7 giờ.", right: () => ghi(doiVT(div(doi("2,1 km", "m"), sub(giay("7 giờ"), giay("6 giờ 30 phút"))), "km/h"), "km/h") },
   { has: "Một vận động viên đạp xe được 4,8 km trong 9 phút.", right: () => ghi(vanToc("4,8 km", "9 phút", "km/h"), "km/h") },
   /* Quãng đường, thời gian của một chuyển động đều (Bài 60–62) */

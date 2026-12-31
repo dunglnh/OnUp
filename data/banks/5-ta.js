@@ -576,7 +576,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Unit 19 · Places of Interest", type: "mc", q: "Which word means “very, very good”?",
         o: ["fantastic", "peaceful", "famous", "exciting"],
         x: "“Fantastic” means very, very good. We can say: The zoo is fantastic!", lv: 1 },
-      { topic: "Unit 19 · Places of Interest", type: "fill", q: "Fill in the blank with one word. The word starts with H and has five letters. It's cool in summer at Ba Na ___ in Da Nang because it's in the mountains.", ans: ["Hills"],
+      { topic: "Unit 19 · Places of Interest", type: "fill", q: "Fill in the blank with one word. The word starts with H, ends with s and has five letters. It's cool in summer at Ba Na ___ in Da Nang because it's in the mountains.", ans: ["Hills"],
         x: "The name of the place is Ba Na Hills. Hills are like small mountains.", lv: 1 },
       { topic: "Unit 19 · Places of Interest", type: "order", q: "Put the words in the correct order.",
         o: ["Do your friends", "think", "the new zoo", "is", "an interesting place?"],
