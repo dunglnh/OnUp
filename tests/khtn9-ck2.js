@@ -259,6 +259,12 @@ const CHECKS = [
     coX(q, `${vn(P1 / 1000)} kW · ${vn(p / 60)} h = ${vn(W1)} kWh`, `${vn(P2 / 1000)} kW · ${vn(h)} h = ${vn(W2)} kWh`);
     assert.ok(q.o.includes(`Bàn là tiêu thụ gấp ${vn(P1 / P2)} lần quạt`), "lựa chọn sai: chỉ so công suất, quên thời gian dùng");
     return close(W1, W2) ? "Bàn là và quạt tiêu thụ lượng điện bằng nhau" : q.o.find((o) => o.startsWith(W1 > W2 ? "Bàn là tiêu thụ điện năng nhiều hơn" : "Quạt tiêu thụ điện năng nhiều hơn")); } },
+  { id: "own", has: "định lắp các tấm pin mặt trời cùng loại vào một trong bốn chỗ", right: (q) => { // điện tỉ lệ với số tấm × số giờ nắng
+    const D = [...q.q.matchAll(/(mái trước|mái sau|sân thượng|mái hiên) lắp được (\d+) tấm, (?:mỗi ngày )?có nắng (\d+) giờ/gi)].map((m) => ({ t: m[1][0].toUpperCase() + m[1].slice(1), n: +m[2], h: +m[3] })), cao = (k) => D.reduce((a, b) => (b[k] > a[k] ? b : a)).t;
+    assert.deepEqual(D.map((d) => d.t).sort(), [...q.o].sort(), "đề cho đủ bốn chỗ"); D.forEach((d) => { d.e = d.n * d.h; assert.ok(q.x.toLowerCase().includes(`${d.t.toLowerCase()}: ${d.n} · ${d.h} = ${d.e}`), "lời giải tính " + d.t); });
+    const dung = cao("e"); assert.ok(D.filter((d) => d.e === Math.max(...D.map((v) => v.e))).length === 1 && cao("n") !== dung && cao("h") !== dung && q.x.includes(`${cao("n")} lắp được nhiều tấm nhất, ${cao("h").toLowerCase()} có nắng lâu nhất`), "chỗ nhiều tấm nhất, chỗ nắng lâu nhất đều không phải đáp án"); return dung; } },
+  { id: "own", has: "Một máy trị liệu phát xung điện", right: (q) => { // mỗi giây có một xung, phần còn lại của giây không có dòng điện
+    const [a] = so(q, new RegExp(`mỗi giây một xung kéo dài ${SO} giây`)), [b] = so(q, new RegExp(`trong ${SO} giây còn lại`)); assert.ok(close(a + b, 1)); coX(q, `cứ ${vn(a)} giây có dòng điện lại đến ${vn(b)} giây không có`); return "Dòng điện tạm ngừng"; } },
   { id: "own", has: "máy nước nóng năng lượng mặt trời", right: (q) => {
     const [P, h] = so(q, new RegExp(`công suất ${SO} W, trung bình mỗi ngày bình hoạt động ${SO} giờ`)), [n] = so(q, new RegExp(`Trong ${SO} ngày`)), ngay = (P / 1000) * h;
     coX(q, `${vn(P / 1000)} kW · ${vn(h)} h = ${vn(ngay)} kWh`, `${vn(ngay)} · ${vn(n)} = ${vn(ngay * n)} (kWh)`); return ngay * n; } },

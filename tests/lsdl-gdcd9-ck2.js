@@ -62,7 +62,7 @@ const THEM = {
 /* số liệu của sách in năm 2026 dùng ở câu riêng (Phiên BS9-lsdl): Bài 19 (tr. 99: năm 1997 thông qua Tầm nhìn ASEAN 2020, Cộng đồng
    ASEAN thành lập năm 2015; tr. 97, Hình 19.4: GDP của Hàn Quốc 330 tỉ USD năm 1991, 1 810 tỉ USD năm 2021), Bài 20 (tr. 108: thu nhập
    bình quân đầu người 5,7 triệu đồng năm 2000, 102,9 triệu đồng năm 2023) */
-const SO_LIEU = { tamNhin: 1997, congDong: 2015, gdpHan1991: 330, gdpHan2021: 1810, thuNhap2000: 5.7, thuNhap2023: 102.9 };
+const SO_LIEU = { tamNhin: 1997, congDong: 2015, gdpHan2000: 576, gdpHan2021: 1810, thuNhap2000: 5.7, thuNhap2023: 102.9 };
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -260,9 +260,9 @@ const CHECKS = [
   // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS9-lsdl)
   { id: L.pool, has: "Từ khi ý tưởng được nêu ra đến khi Cộng đồng ASEAN ra đời", right: (q) => {
     assert.deepEqual(nam(q.q), [SO_LIEU.tamNhin, SO_LIEU.congDong], "hai năm đúng sách"); return hieu(q, "năm"); } },
-  { id: L.pool, has: "GDP của Hàn Quốc năm 1991 là", right: (q) => {
-    const [a] = so(/năm 1991 là (\d+) tỉ USD/, q.q), [b] = so(/năm 2021 là ([\d ]+) tỉ USD/, q.q), v = Math.round((b / a) * 10) / 10;
-    assert.deepEqual([a, b], [SO_LIEU.gdpHan1991, SO_LIEU.gdpHan2021], "hai số liệu đúng sách");
+  { id: L.pool, has: "GDP của Hàn Quốc năm 2000 là", right: (q) => {
+    const [a] = so(/năm 2000 là (\d+) tỉ USD/, q.q), [b] = so(/năm 2021 là ([\d ]+) tỉ USD/, q.q), v = Math.round((b / a) * 10) / 10;
+    assert.deepEqual([a, b], [SO_LIEU.gdpHan2000, SO_LIEU.gdpHan2021], "hai số liệu đúng sách");
     assert.ok(q.unit === "lần" && q.tol === 0.1 && q.x.includes(`${vn(b)} : ${vn(a)} ≈ ${vn((b / a).toFixed(2))} ≈ ${vn(v.toFixed(1))} (lần)`), "lời giải ghi phép chia, làm tròn đến hàng phần mười");
     return v; } },
   { id: L.pool, has: "thu nhập bình quân của mỗi người nhiều hơn năm 2000", right: (q) => {

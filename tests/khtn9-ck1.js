@@ -589,9 +589,9 @@ const CHECKS = [
   { id: "own", has: "Ba nucleotide sẽ lần lượt vào các chỗ này", right: (q) => {
     const C = docPhienMa(q.svg); C.filter(([, d]) => !/^\(/.test(d)).forEach(([k, d]) => assert.equal(PHIEN_MA[k], d, "cặp đã ghép đúng nguyên tắc bổ sung")); const T = C.filter(([, d]) => /^\(/.test(d));
     assert.deepEqual(T.map(([, d]) => d), ["(1)", "(2)", "(3)"], "ba chỗ trống theo thứ tự"); assert.ok(C.slice(-T.length).every((c) => T.includes(c)), "mRNA dài thêm ở đầu 3' nên các chỗ trống nằm liền nhau ở đầu 3'"); assert.ok(q.o.includes(T.map(([k]) => k).join(", ")), "một lựa chọn sai chép lại mạch khuôn"); return T.map(([k]) => PHIEN_MA[k]).join(", "); } },
-  { id: "own", has: "Vì sao mỗi codon không thể chỉ gồm hai nucleotide", right: (q) => {
-    const [n, aa] = so(q, /mRNA có (\d+) loại nucleotide, còn protein được tạo nên từ (\d+) loại amino acid/); assert.ok(n ** 2 < aa && n ** 3 > aa && Object.keys(MA).length === n ** 3); coX(q, `${n} · ${n} = ${n ** 2} loại codon`, `${n} · ${n} · ${n} = ${n ** 3} loại`);
-    return `Vì khi đó chỉ có ${n ** 2} loại codon, không đủ dùng`; } },
+  { id: "own", has: "Trên các mRNA này có nhiều nhất bao nhiêu loại codon khác nhau", right: (q) => {
+    const [, a, b] = /chỉ gồm hai loại nucleotide là ([AUGC]) và ([AUGC])\./.exec(q.q), n = Object.keys(MA).filter((c) => [...c].every((k) => k === a || k === b)).length; // đếm trong bảng mã di truyền
+    assert.ok(a !== b && n === 8 && q.o.includes(`${Object.keys(MA).length} loại`), "một lựa chọn sai là số codon khi dùng cả bốn loại nucleotide"); coX(q, `2 · 2 · 2 = ${n} loại`); return `${n} loại`; } },
   { id: "own", has: "Chuỗi polypeptide vừa được tổng hợp xong từ đoạn mRNA này", right: (q) => {
     const [, dau, cuoi] = /mở đầu bằng codon ([AUGC]{3}), kết thúc bằng codon ([AUGC]{3})/.exec(q.q), [nu] = so(q, /dài tất cả (\d+) nucleotide/); assert.ok(MA[dau] === "M" && MA[cuoi] === "*" && nu % 3 === 0); coX(q, `${nu} : 3 = ${nu / 3} codon`, `${nu / 3} − 1 = ${nu / 3 - 1} amino acid`); return nu / 3 - 1; } },
   { id: "own", has: "Phân tử tRNA khớp với codon này", right: (q) => {
@@ -815,27 +815,29 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // mạch bổ sung hay mRNA của trình tự câu này); “tia 1”: tên tia trong hình lăng kính; “tan trong nước”: nói về ethane, ethylene (câu này
 // hỏi về chất béo); “khi đun nóng”: phản ứng tráng bạc; “không có enzyme”: cơ thể người không tiêu hoá được cellulose (câu này hỏi màu hoa
 // khi gene hỏng).
-// Đã xem (Phiên BS9-hk1-khtn-a), câu kia ở bên trái mũi tên: “suất lớn hơn” → câu máy bơm: chiết suất của không khí trên cát nóng;
-// “phản xạ ánh sáng”, “ánh sáng màu” → câu quả cà chua: gương phẳng, góc phản xạ, tấm kính lam, bảy đèn màu, gương chiếu hậu (không câu nào
+// Đã xem (Phiên BS9-hk1-khtn-a), câu kia ở bên trái mũi tên: “phản xạ ánh sáng”, “ánh sáng màu” → câu quả cà chua: gương phẳng, góc phản xạ, tấm kính lam, bảy đèn màu, gương chiếu hậu (không câu nào
 // nói vật trông có màu gì là vì phản xạ màu đó); “cách thấu kính”, “vật và ảnh”, “ảnh cách thấu” → câu Silbermann: khoảng cách đo trong bài
 // tập, không câu nào nói khoảng 2f; “a c g”, “c a t”, “c a u”: ba chữ cái liền nhau trong trình tự hoặc lựa chọn sai của câu khác; “một cặp
-// nucleotide” → câu dạng đột biến: chữ có ở cả bốn lựa chọn; “tia khúc xạ”, “tia phản xạ” → câu tăng dần góc tới: câu kia không nói tia sáng
-// hay mờ; “nên chiết suất” → câu cát nóng: tính chiết suất của chất lỏng; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “để ánh
-// sáng” → câu tấm kính lam: điều kiện của sợi quang; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
+// nucleotide” → câu dạng đột biến: chữ có ở cả bốn lựa chọn; “tia khúc xạ” → câu tăng dần góc tới: câu kia không nói tia sáng
+// hay mờ; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
 // câu ảnh ảo: ảnh thật của ngọn nến.
 // Đã xem (Phiên BS9-hk1-khtn-b): “tinh bột” → câu lát khoai tây gặp iodine: câu kia nói tinh bột bị ướt, bị thuỷ phân, không tan trong nước nguội,
 // có trong cơm, bún, hạt gạo, không câu nào nói màu khi gặp iodine; “phản ứng với” → câu mâm đồng: ethane không phản ứng với nước bromine;
 // “8 g” → câu trung hoà giấm: khối lượng riêng 0,8 g/mL.
+// Đã xem (Phiên RS9-3): “ánh sáng đỏ”, “ánh sáng màu” → câu quả cà chua: tấm kính lam hấp thụ ánh sáng đỏ, ánh sáng màu nào cũng phản xạ toàn
+// phần được; “cặp g c”, “cặp a t” → câu nhận ra đột biến gene: đếm số cặp nucleotide của một đoạn gene bình thường;
+// “tạo ra các” → câu cây ngô, con gà: đột biến gene góp phần tạo ra các giống lúa.
 const DA_XEM = [
-  "own#28 → own#4: suất lớn hơn", "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
-  "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng màu", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
-  "own#44 → own#7: xạ ánh sáng", "own#49 → own#8: cách thấu kính", "own#50 → own#8: vật và ảnh", "own#50 → own#8: cách thấu kính", "own#52 → own#8: ảnh cách thấu",
+  "de1#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
+  "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng đỏ", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
+  "own#44 → own#7: xạ ánh sáng", "de2#6 → own#7: ánh sáng màu", "own#49 → own#8: cách thấu kính", "own#50 → own#8: vật và ảnh", "own#50 → own#8: cách thấu kính", "own#52 → own#8: ảnh cách thấu",
   "own#52 → own#8: cách thấu kính", "own#53 → own#8: cách thấu kính", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "own#59 → own#22: a c g",
   "own#60 → own#22: c a t", "de1#23 → own#22: a c g", "own#68 → own#25: một cặp nucleotide", "own#70 → own#25: một cặp nucleotide", "own#71 → own#25: một cặp nucleotide",
-  "own#27 → own#26: tia khúc xạ", "own#27 → own#26: tia phản xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ", "own#5 → own#28: nên chiết suất",
-  "de2#22 → own#34: chỉ có một", "own#6 → own#36: để ánh sáng", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de1#12 → own#83: phản ứng với", "de2#7 → de1#5: tia 1",
+  "own#27 → own#26: tia khúc xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ",
+  "de2#22 → own#34: chỉ có một", "own#22 → own#60: c a u", "own#74 → own#63: tạo ra các", "de2#25 → own#63: tạo ra các", "de1#12 → own#83: phản ứng với", "de2#7 → de1#5: tia 1",
   "own#49 → de1#8: trên màn chắn", "own#89 → de1#17: tinh bột", "own#96 → de1#17: tinh bột", "own#98 → de1#17: tinh bột", "own#99 → de1#17: tinh bột",
   "own#102 → de1#17: tinh bột", "own#104 → de1#17: tinh bột", "own#105 → de1#17: tinh bột", "own#108 → de1#17: tinh bột", "own#22 → de1#23: c a g",
+  "own#23 → de1#25: cặp g c", "own#23 → de1#25: cặp a t",
   "own#80 → de2#15: 8 g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");

@@ -55,7 +55,7 @@ const THEM = {
    thành viên ASEAN đến năm 1991). Địa lí Bài 2 (tr. 120: mật độ dân số cả nước), Bài 12 (tr. 161: dân cư vùng Trung du và miền
    núi phía Bắc) */
 const SO_LIEU = {
-  bunGaRi: { tu: 1939, den: 1975, lan: 55 }, dienAnBaNi: 1970, thuNhapDongAu: [[1981, 1985, 3.3], [1988, 2.6], [1989, 0.5]], noDongAu: { nam: 1987, tiUSD: 128.6 },
+  bunGaRi: { tu: 1939, den: 1975, lan: 55 }, dienAnBaNi: 1970, thuNhapDongAu: [[1981, 1985, 3.3], [1988, 2.6], [1989, 0.5]],
   gdpMy: { 1950: 27.2, 1991: 21.1 }, my1948: { vang: [3, 4], congNghiep: 56 },
   docLap: { "In-đô-nê-xi-a": 1945, "Việt Nam": 1945, "Lào": 1945, "Phi-líp-pin": 1946, "Miến Điện": 1948, "Cam-pu-chia": 1953, "Mã Lai": 1957, "Bru-nây": 1984 },
   asean: { nam: 1967, sangLap: ["In-đô-nê-xi-a", "Ma-lai-xi-a", "Phi-líp-pin", "Xin-ga-po", "Thái Lan"], them: { "Bru-nây": 1984 } },
@@ -284,19 +284,19 @@ const CHECKS = [
   { id: G.de2, has: "Việc hôm nay chớ để ngày ___", right: () => "mai" },
   // GDCD: câu riêng của đề ngẫu nhiên (Phiên BS6-hk1-lsdl-a); GDCD 9, tr. 22 (biểu hiện của khách quan, công bằng), tr. 27–28 (việc học sinh làm để bảo vệ hoà bình)
   { id: G.pool, has: "Nối mỗi câu thành ngữ, tục ngữ với điều câu đó muốn nói", right: noi([["Trăm nghe", /^Hãy tận mắt kiểm chứng/], ["Yêu nên tốt", /^Cảm tình hay ác cảm/], ["Cầm cân", /^Đứng ra phân định đúng sai/]]) },
-  { id: G.pool, has: "hưởng ứng Ngày Quốc tế Hoà bình", right: theoSach([["giận nhau làm lành", true], ["Thi vẽ vũ khí", false], ["mất mát thời chiến", true], ["kết bạn với học sinh nước khác", true]]) },
+  { id: G.pool, has: "hưởng ứng Ngày Quốc tế Hoà bình", right: theoSach([["giận nhau làm lành", true], ["Thi vẽ vũ khí", false], ["mất mát thời chiến", true], ["xa lánh bạn học đến từ nước đang gây chiến", false]]) },
   // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS9-hk1-lsdl-a); ý đúng/sai theo Bài 7, tr. 30–31
   { id: L.pool, has: "Mỗi ý sau về phong trào cách mạng 1930 – 1931 ở nước ta", right: (q) => q.o.map((o) => {
-    const b = [["Cuộc đại suy thoái của thế giới tư bản", true], ["chưa có tổ chức nào lãnh đạo", false], ["Công nhân Vinh – Bến Thuỷ hưởng ứng", true], ["Phong trào tạm lắng xuống sau khi thực dân Pháp dồn lực lượng đàn áp vào đầu năm 1931", true]].filter(([k]) => o.includes(k));
+    const b = [["Cuộc đại suy thoái của thế giới tư bản", true], ["chưa có tổ chức nào lãnh đạo", false], ["thợ nhà máy cũng đứng dậy, sát cánh với nông dân", true], ["Sang năm 1931, phong trào yếu dần vì nhiều cơ sở bị phá", true]].filter(([k]) => o.includes(k));
     assert.equal(b.length, 1, "ý có trong bảng: " + o); return b[0][1]; }) },
   // câu riêng của Phiên BS9-hk1-lsdl-b (soLieu: mọi số trong đề đều được so với sách, cài lỗi đổi từng số). Lịch sử Bài 9, tr. 42–43
   { id: L.pool, has: "Nước Đức và bán đảo Triều Tiên bị chia đôi", right: noi([["Cộng hoà Liên bang Đức", /^Ở phía tây, được Mỹ/], ["Cộng hoà Dân chủ Đức", /^Ở phía đông, được Liên Xô/], ["Đại Hàn Dân quốc", /^Ở phía nam, được Mỹ/], ["Cộng hoà Dân chủ nhân dân Triều Tiên", /^Ở phía bắc, được Liên Xô/]]) },
   { id: L.pool, has: "Mỗi ý sau về hậu quả của Chiến tranh lạnh", right: theoSach([["đứng ngoài hai khối quân sự", false], ["xung đột tôn giáo nảy sinh", true], ["Chiến tranh cục bộ nổ ra ở nhiều nơi", true], ["các hệ luỵ cũng chấm dứt theo", false]]) },
   // Bài 10, tr. 44–48
   { id: L.pool, has: "Ở Đông Âu, thu nhập quốc dân tăng bình quân", soLieu: true, right: (q) => {
-    const [t1, a, b, t2, c, t3, d] = so(/tăng bình quân ([\d,]+)% mỗi năm trong giai đoạn (\d{4}) – (\d{4}), tăng ([\d,]+)% năm (\d{4}) và chỉ tăng ([\d,]+)% năm (\d{4})/, q.q), no = SO_LIEU.noDongAu;
+    const [t1, a, b, t2, c, t3, d] = so(/tăng bình quân ([\d,]+)% mỗi năm trong giai đoạn (\d{4}) – (\d{4}), tăng ([\d,]+)% năm (\d{4}) và chỉ tăng ([\d,]+)% năm (\d{4})/, q.q);
     assert.deepEqual([[a, b, t1], [c, t2], [d, t3]], SO_LIEU.thuNhapDongAu, "số liệu đúng sách");
-    assert.ok(t1 > t2 && t2 > t3 && t3 > 0 && q.x.includes(`từ ${vn(t1)}% xuống ${vn(t2)}% rồi ${vn(t3)}%`) && q.x.includes(`năm ${no.nam}, các nước này nợ nước ngoài tới hơn ${Math.floor(no.tiUSD)} tỉ USD`), "lời giải đúng số liệu");
+    assert.ok(t1 > t2 && t2 > t3 && t3 > 0 && q.x.includes(`từ ${vn(t1)}% xuống ${vn(t2)}% rồi ${vn(t3)}%`) && t3 < t1 / 6 && q.x.includes(`${vn(t3)} chưa bằng một phần sáu của ${vn(t1)}`), "lời giải đúng số liệu");
     const dung = q.o.filter((o) => /vẫn tăng nhưng ngày một chậm/.test(o)); assert.equal(dung.length, 1); return dung[0]; } },
   { id: L.pool, has: "Bun-ga-ri làm ra lượng hàng công nghiệp gấp", soLieu: true, right: (q) => {
     const [den, lan, tu, dien] = so(/^Năm (\d{4}), Bun-ga-ri .* gấp (\d+) lần năm (\d{4})\. An-ba-ni vốn nghèo nhất châu Âu, đến năm (\d{4}) /, q.q), B = SO_LIEU.bunGaRi;
@@ -306,12 +306,12 @@ const CHECKS = [
   // Bài 11, tr. 49–51
   { id: L.pool, has: "Các ý sau nói về chính trị, kinh tế nước Mỹ", right: (q) => {
     const g = SO_LIEU.gdpMy; assert.ok(q.x.includes(`GDP của Mỹ từ ${vn(g[1950])}% GDP thế giới (năm 1950) xuống còn ${vn(g[1991])}% (năm 1991)`), "lời giải đúng số liệu");
-    return theoSach([["bị Nhật Bản vượt qua", false], ["chỉ do một đảng cầm quyền", false], ["nhiều lần bị đàn áp", true], ["Tỉ trọng của kinh tế Mỹ trong kinh tế thế giới giảm dần", g[1991] < g[1950]]])(q); } },
+    return theoSach([["bị Nhật Bản vượt qua", false], ["chỉ do một đảng cầm quyền", false], ["nhiều lần bị ngăn cấm, bắt bớ", true], ["Phần của nước Mỹ trong GDP toàn cầu năm 1991 nhỏ hơn năm 1950", g[1991] < g[1950]]])(q); } },
   { id: L.pool, has: "Mỹ nắm giữ bao nhiêu dự trữ vàng của thế giới", soLieu: true, right: (q) => {
     const M = SO_LIEU.my1948, PHAN = { "ba phần tư": 3 / 4, "một nửa": 1 / 2, "một phần tư": 1 / 4, "một phần mười": 1 / 10 };
     assert.ok(nam(q.q).join() === "1948" && q.x.includes(`khoảng ${M.vang.join("/")} số vàng dự trữ`) && q.x.includes(`hơn một nửa (${M.congNghiep}%) sản lượng công nghiệp`) && M.congNghiep > 50, "lời giải đúng số liệu");
     const dung = q.o.filter((o) => close(PHAN[o.replace(/^Khoảng /, "")], M.vang[0] / M.vang[1])); assert.equal(dung.length, 1); return dung[0]; } },
-  { id: L.pool, has: "Nối mỗi giai đoạn với nét nổi bật của các nước Tây Âu", right: noi([["1945 – 1950", /^Củng cố chính quyền tư sản/], ["1950 – 1973", /^Kinh tế tăng trưởng cao/], ["1973 – 1991", /^Kinh tế tăng trưởng thấp/]]) },
+  { id: L.pool, has: "Nối mỗi giai đoạn với nét nổi bật của các nước Tây Âu", right: noi([["1945 – 1950", /^Giới tư sản dựa vào Mỹ để giữ chính quyền/], ["1950 – 1973", /^Kinh tế tăng nhanh/], ["1973 – 1991", /^Kinh tế tăng chậm lại/]]) },
   // Bài 12, tr. 52–60
   { id: L.pool, has: "vẽ truyện tranh về cách mạng Cu-ba", right: (q) => {
     const sk = q.o.map(suKien); sk.forEach(([, , ghi]) => assert.ok(q.x.includes(ghi), "lời giải ghi ngày " + ghi));
@@ -322,8 +322,8 @@ const CHECKS = [
     assert.deepEqual(Object.fromEntries(ds), SO_LIEU.docLap, "năm giành độc lập đúng sách"); assert.equal(ds.length, 8);
     const den = (y) => Y.filter((v) => v <= y).length;
     assert.ok(q.x.includes(`đã có ${den(1950)} trên ${ds.length} nước`) && q.x.includes(`${max} − ${min} = ${max - min} (năm)`), "lời giải ghi phép tính");
-    return luat(q, [[/^Đến hết năm (\d{4}), hơn một nửa số nước kể trên đã giành được độc lập\.$/, (m) => den(+m[1]) > ds.length / 2], [/^Nước giành độc lập muộn nhất sau nước sớm nhất gần (\d+) năm\.$/, (m) => max - min < +m[1] && max - min >= +m[1] - 2],
-      [/^Ba nước đầu tiên đã chớp được thời cơ quân Nhật đầu hàng\.$/, () => den(1945) === 3], [/^Nước nào kể trên cũng giành độc lập bằng khởi nghĩa vũ trang\.$/, () => false]]); } }, // tr. 57: Phi-líp-pin, Miến Điện được trao trả độc lập
+    return luat(q, [[/^Đến hết năm (\d{4}), hơn một nửa số nước kể trên đã giành được độc lập\.$/, (m) => den(+m[1]) > ds.length / 2], [/^Nước giành độc lập sớm nhất và nước giành độc lập muộn nhất cách nhau gần (\d+) năm\.$/, (m) => max - min < +m[1] && max - min >= +m[1] - 2],
+      [/^Ba nước đầu tiên đã chớp được thời cơ quân Nhật đầu hàng\.$/, () => den(1945) === 3], [/^Đến hết năm (\d{4}), cả tám nước kể trên đều đã giành được độc lập\.$/, (m) => den(+m[1]) === ds.length]]); } },
   { id: L.pool, has: "Hết năm 1991, ASEAN có bao nhiêu nước thành viên", soLieu: true, right: (q) => {
     const A = SO_LIEU.asean, them = Object.entries(A.them), v = A.sangLap.length + them.length;
     assert.deepEqual([...q.q.matchAll(/\d+/g)].map((m) => +m[0]), [A.nam, 1991, 1991]); assert.ok(them.every(([n, y]) => q.q.includes("chỉ có thêm " + n) && y > A.nam && y <= 1991 && q.x.includes(`${n} (năm ${y})`)));
@@ -332,12 +332,12 @@ const CHECKS = [
   // Địa lí Bài 10, tr. 152–156 (vị trí các cảng hàng không: bản đồ Hình 10.1, tr. 154)
   { id: L.pool, has: "Nối mỗi ví dụ với nhân tố tương ứng", right: noi([["thu nhập ngày càng cao", /^Dân cư và nguồn lao động$/], ["gần trung tâm Đông Nam Á", /^Vị trí địa lí$/], ["bãi biển, hang động", /^Điều kiện tự nhiên$/], ["hiệp định thương mại", /^Chính sách$/]]) },
   { id: L.pool, has: "Nối mỗi cảng hàng không quốc tế", right: noi([["Cát Bi", /^Hải Phòng$/], ["Phú Bài", /^Huế$/], ["Cam Ranh", /^Khánh Hoà$/], ["Tân Sơn Nhất", /^Thành phố Hồ Chí Minh$/]]) },
-  { id: L.pool, has: "Mỗi ý sau về giao thông vận tải nước ta", right: theoSach([["Đường sắt giữ vai trò quan trọng nhất", false], ["ô tô, tàu hoả, tàu thuỷ và máy bay", true], ["chưa tới cửa khẩu, cảng biển", false], ["đang xây dựng đường sắt đô thị", true]]) },
+  { id: L.pool, has: "Mỗi ý sau về giao thông vận tải nước ta", right: theoSach([["Đường sắt giữ vai trò quan trọng nhất", false], ["ô tô, tàu hoả, tàu thuỷ và máy bay", true], ["chưa tới cửa khẩu, cảng biển", false], ["mạng lưới tàu điện trong thành phố còn đang được mở rộng", true]]) },
   // Địa lí Bài 12, tr. 158–165
   { id: L.pool, has: "Mỗi ý sau về dân cư, dân tộc ở vùng Trung du và miền núi phía Bắc", right: (q) => {
     const D = SO_LIEU.matDo2024, [nt] = so(/hơn (\d+)% số dân của vùng sống ở nông thôn/, q.x), [md] = so(/mật độ dân số là (\d+) người\/km²/, q.x);
     assert.ok(nt === Math.floor(SO_LIEU.nongThonVung2024) && md === D["vùng"] && q.x.includes(`chiếm hơn ${SO_LIEU.danTocThieuSoVung}% số dân của vùng`) && q.x.includes("chưa bằng một nửa của cả nước") && md < D["cả nước"] / 2, "lời giải đúng số liệu");
-    return theoSach([["dân tộc thiểu số chiếm hơn một nửa", true], ["Người Tày, người Nùng sống ở Đông Bắc nhiều hơn", true], ["sống ở thành thị", SO_LIEU.nongThonVung2024 < 50], ["lớn hơn mật độ dân số cả nước", D["vùng"] > D["cả nước"]]])(q); } },
+    return theoSach([["người Kinh ít hơn tổng số người của các dân tộc thiểu số", SO_LIEU.danTocThieuSoVung >= 50], ["Đến Cao Bằng, Lạng Sơn dễ gặp người Tày, người Nùng hơn", true], ["sống ở thành thị", SO_LIEU.nongThonVung2024 < 50], ["lớn hơn mật độ dân số cả nước", D["vùng"] > D["cả nước"]]])(q); } },
   { id: L.pool, has: "Nối mỗi điểm du lịch của vùng Trung du và miền núi phía Bắc", right: noi([["Thác Bản Giốc", /^Cao Bằng$/], ["Hồ Ba Bể", /^Thái Nguyên$/], ["Mù Cang Chải", /^Lào Cai$/], ["Đền Hùng", /^Phú Thọ$/]]) },
   { id: L.pool, has: "Mật độ dân số năm 2024 của Phú Thọ", soLieu: true, right: (q) => {
     const [y, p, l] = so(/năm (\d{4}) của Phú Thọ là (\d+) người\/km², của Lai Châu chỉ là (\d+) người\/km²/, q.q), D = SO_LIEU.matDo2024;
@@ -347,7 +347,7 @@ const CHECKS = [
 // câu trắc nghiệm của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
   ["Vì sao chúng dùng tới cả máy bay", /^Chúng hoảng sợ trước khí thế đấu tranh/], ["Tỉnh miền núi H đất rộng, dân ít", /để có thêm việc làm tại chỗ$/], // Lịch sử Bài 7, tr. 31; Địa lí Bài 2, tr. 120
-  ["làm Chiến tranh lạnh khác với hai cuộc chiến tranh thế giới", /không trực tiếp đánh nhau$/], ["lo ngại điều gì mà quay sang chống Liên Xô", /^Chủ nghĩa cộng sản lan rộng/], ["Tháng 10/1962, sự kiện nào", /^Liên Xô đưa tên lửa hạt nhân tới Cu-ba/],
+  ["làm Chiến tranh lạnh khác với hai cuộc chiến tranh thế giới", /không lần nào tuyên chiến với nhau$/], ["lo ngại điều gì mà quay sang chống Liên Xô", /^Chủ nghĩa cộng sản lan rộng/], ["Tháng 10/1962, sự kiện nào", /^Liên Xô đưa tên lửa hạt nhân tới Cu-ba/],
   ["Năm 1961, công trình nào được dựng lên", /^Bức tường Béc-lin$/], ["cuộc chiến tranh nào diễn ra vào những năm 1950 – 1953", /^Chiến tranh Triều Tiên$/], ["nhằm chống Liên Xô và đàn áp cách mạng ở nhiều nước", /^Chiến lược toàn cầu$/], // Lịch sử Bài 9, tr. 41–43
   ["I-u-ri Ga-ga-rin bay một vòng", /^Mở ra thời kì con người chinh phục vũ trụ/], ["Nhà nước lại buông lỏng quản lí", /chống lại chế độ lan truyền/], ["công nhân Ba Lan lại bãi công lớn", /chỗ dựa của chế độ cũng mất dần lòng tin$/],
   ["cứ bốn người dân thì có ba người", /ai cũng được học mà không mất tiền$/], ["Nguyên nhân nào sau đây đến từ bên ngoài", /^Các thế lực đế quốc ra sức chống phá/], // Bài 10, tr. 45–48

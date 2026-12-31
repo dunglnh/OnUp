@@ -337,7 +337,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
   "congnghe9-ck2-ngau-nhien": {
     note: "Công nghệ 9 – Lắp đặt mạng điện trong nhà: ôn Bài 1–4, trọng tâm Bài 5–7; có 2 câu ôn Định hướng nghề nghiệp. Trường học mô đun khác hoặc học Định hướng nghề nghiệp ở học kì II thì xem đề cương của trường. Từ năm học 2026–2027 Sở GD&ĐT ra đề chung cuối kì một số môn lớp 9: xem thông báo của Sở.",
     questions: [
-      { topic: "Ngành nghề liên quan đến lắp đặt mạng điện", type: "mc", q: "Nhóm nào dưới đây thuộc đối tượng lao động của nghề lắp đặt mạng điện trong nhà, tức là những thứ người thợ trực tiếp làm việc cùng?",
+      { topic: "Ngành nghề liên quan đến lắp đặt mạng điện", type: "mc", q: "Nhóm nào dưới đây thuộc đối tượng lao động của nghề lắp đặt mạng điện trong nhà, tức là những thứ người thợ trực tiếp lắp đặt, đấu nối?",
         o: ["Công tắc, ổ cắm, dây dẫn, nguồn điện 220 V", "Cột điện cao thế, máy biến áp đặt ngoài phố", "Dây chuyền sản xuất trong các nhà máy lớn", "Ống nước, vòi nước, bể chứa nước trong nhà"],
         x: "Thợ lắp đặt mạng điện trong nhà làm việc với thiết bị đóng cắt và lấy điện, dây dẫn, nguồn điện áp thấp của gia đình. Đường dây cao áp do công nhân ngành điện quản lí; dây chuyền của nhà máy, đường ống nước là việc của những nghề khác.", lv: 1 },
       { topic: "Ngành nghề liên quan đến lắp đặt mạng điện", type: "mc", q: "Chú Hải học nghề điện ở trình độ sơ cấp. Theo yêu cầu về năng lực của các ngành nghề trong bài học, công việc nào dưới đây hợp với trình độ của chú?",
