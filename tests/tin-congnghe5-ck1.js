@@ -255,9 +255,9 @@ const NOI = {
   // cho biết (Bài 5), điều muốn đổi → lệnh trong nhóm Font (Bài 6, Hình 31), lỗi → cách sửa (Bài 7), việc → lệnh của Paint (Bài 8A, 9A, tr. 40–44)
   "Gõ bài giới thiệu quê mình dài ba trang": "Phần mềm soạn thảo văn bản", "Cho cả lớp xem lần lượt từng trang có ảnh và ý chính": "Phần mềm trình chiếu", "Thu giọng mình đọc thơ để nghe lại": "Phần mềm ghi âm",
   "Mua giày tặng chị": "Số đo bàn chân", "Tổ chức sinh nhật ngoài sân": "Hôm đó có mưa hay không", "Nấu chè đỗ đen đãi mười bạn": "Lượng nguyên liệu cần dùng",
-  "«Thang-9», «Thang-10», «Thang-11»": "Theo thời gian", "«Bai-hat», «Phim», «Tranh»": "Theo loại tệp", "«Khoa-hoc», «Toan», «Tieng-Viet»": "Theo môn học",
+  "«Thang-9», «Thang-10», «Thang-11»": "Theo thời gian", "«Bai-hat», «Phim», «Tranh»": "Theo loại tệp", "«Dao-duc», «Toan», «Tieng-Viet»": "Theo môn học",
   "“Ảnh: Trần Vũ Long”": "Người chụp bức hình", "“Nhạc và lời: Đỗ Bích”": "Người viết bài hát", "“Trích báo Măng Non, số 12”": "Nơi đăng đoạn văn gốc",
-  "To gấp đôi, đứng xa cũng đọc được": "Cỡ chữ", "Tiêu đề từ đen thành đỏ": "Màu chữ", "Nét cứng thành nét mềm, tròn": "Phông chữ",
+  "Tên lớp to gấp đôi, nhìn xa vẫn rõ": "Cỡ chữ", "Tiêu đề từ đen thành đỏ": "Màu chữ", "Nét cứng thành nét mềm, tròn": "Phông chữ",
   "Thừa hẳn một câu": "Chọn rồi nhấn phím Delete", "Hai từ gõ dính liền nhau": "Đặt con trỏ vào chỗ nối, nhấn phím cách", "Thiếu một câu ở giữa bài": "Nháy chuột vào chỗ cần thêm rồi gõ",
   "Phóng to hoặc thu nhỏ hình": "Resize", "Xoay hình sang hướng khác": "Rotate", "Chọn nét vẽ dày hay mảnh": "Size", "Xoá chỗ vẽ bị lem": "Tẩy",
   // Công nghệ: đồ vật → nhu cầu (Bài 1), nhà sáng chế → quê hương (Bài 2, tr. 11–12), sáng chế → điều nhờ nó làm được (Bài 2; ngoài các ví dụ của sách)
@@ -530,7 +530,7 @@ MON.forEach((S) => {
   console.log(`${S.mon} 5 cuối kì I, số câu chấm tự động của từng chủ đề (đề “Ôn chủ đề”): ` + it.map(([t, k]) => `${t} ${k}`).join("; "));
 });
 // câu riêng không dùng tên nhân vật của sách (Tin học 5: An, Minh, Khoa, Hoa, Bình; Công nghệ 5: Nam, Mai, An, Dũng)
-MON.forEach((S) => S.mine.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).forEach((t) => assert.ok(!(S === T ? /(^|[^\p{L}])(An|Minh|Khoa(?![ -]h[oọ]c)|Hoa|Bình)(?!\p{L})/u : /(^|[^\p{L}])(Nam|Mai|An|Dũng)(?!\p{L})/u).test(t), "tên nhân vật của sách: " + t))));
+MON.forEach((S) => S.mine.forEach((q) => [q.q, q.x].concat(q.o || [], q.l || [], q.r || []).forEach((t) => assert.ok(!(S === T ? /(^|[^\p{L}])(An|Minh|Khoa|Hoa|Bình)(?!\p{L})/u : /(^|[^\p{L}])(Nam|Mai|An|Dũng)(?!\p{L})/u).test(t), "tên nhân vật của sách: " + t))));
 const tf4 = kho.filter((q) => q.type === "tf4"), kieu = {};
 assert.ok(tf4.length >= 2 && !kho.some((q) => q.type === "essay"), "ít nhất 2 câu đúng/sai 4 ý, không có câu tự luận");
 tf4.forEach((q) => { const k = q.a.map((a) => (a ? "Đ" : "S")).join(""); kieu[k] = (kieu[k] || 0) + 1; assert.ok(/Đ/.test(k) && /S/.test(k), "câu đúng/sai 4 ý có cả ý đúng và ý sai"); });

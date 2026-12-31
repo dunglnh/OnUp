@@ -221,9 +221,8 @@ const docDoiDo = (svg, tu, den) => {
 /* ---------- bảng tra (theo sách Lịch sử và Địa lí 5 bản chỉnh sửa năm 2026, Bài 1–10) ---------- */
 // số liệu: Bài 1 (34 đơn vị hành chính cấp tỉnh: 28 tỉnh, 6 thành phố), Bài 4 (54 dân tộc), Bài 5 (18 đời Hùng Vương), Bài 10 (ba lần
 // Mông – Nguyên xâm lược: 1258, 1285, 1287 – 1288); câu của Phiên BS4-5-hk1-lsdl: Bài 2 tr. 9 (đồi núi 3/4 diện tích đất liền), Bài 4 tr. 20
-// (số dân năm 2024, triệu người), Bài 3 tr. 18 (bia chủ quyền trên đảo Hoàng Sa, dựng thời Pháp thuộc)
-const SO_LIEU = { tinhThanh: 34, tinh: 28, thanhPho: 6, danToc: 54, doiHungVuong: 18, lanMongNguyen: 3, doiNui: [3, 4], danSo: { "Việt Nam": 101.3, "Thái Lan": 71.7, "Mi-an-ma": 57.5 },
-  namBiaHoangSa: 1938, phapThuoc: [1884, 1945] };
+// (số dân năm 2024, triệu người)
+const SO_LIEU = { tinhThanh: 34, tinh: 28, thanhPho: 6, danToc: 54, doiHungVuong: 18, lanMongNguyen: 3, doiNui: [3, 4], danSo: { "Việt Nam": 101.3, "Thái Lan": 71.7, "Mi-an-ma": 57.5 } };
 // các quốc gia đầu tiên (Bài 5–8): thế kỉ ra đời, năm mất nước (TCN ghi số âm; Âu Lạc: 208 – 179 TCN, ngay sau Văn Lang), nơi đóng đô nay thuộc đâu
 const QUOC_GIA = { "Văn Lang": { ki: -7, het: -208, nay: "Phú Thọ" }, "Âu Lạc": { ki: -3, tu: -208, het: -179, nay: "Hà Nội" }, "Phù Nam": { ki: 1 } };
 const HIEN_VAT_PHU_NAM = ["nền móng kiến trúc", "bếp đun", "đồ gốm", "tiền kim loại", "đồ trang sức", "tượng thần", "tượng Phật"]; // Bài 6, tr. 30–31
@@ -320,15 +319,16 @@ const CHECKS = [
   { has: "kẻ một băng giấy thành", soLieu: true, right: (q) => {
     const n = +/thành (\d+) ô bằng nhau/.exec(q.q)[1], [t, m] = SO_LIEU.doiNui, v = (n * t) / m;
     assert.ok(Number.isInteger(v) && q.unit === "ô" && q.x.includes(`${t}/${m} diện tích`) && q.x.includes(`${n} × ${t} : ${m} = ${v} (ô)`), "lời giải ghi phép tính"); return v; } },
-  { has: "có dựng bia chủ quyền của Việt Nam", right: (q) => {
-    const [a, b] = SO_LIEU.phapThuoc, n = SO_LIEU.namBiaHoangSa; assert.ok(/^Thời Pháp thuộc, trên đảo Hoàng Sa có /.test(q.q) && q.x.includes(`năm ${n}`), "lời giải ghi năm dựng bia"); return a <= n && n <= b; } },
+  { has: "Vùng biển nước ta và Biển Đông là hai tên gọi", right: () => false }, // vùng biển Việt Nam là một phần của Biển Đông (Bài 3, tr. 16)
   { has: "Nước ta nhiều hơn nước ít dân nhất trong ba nước này", soLieu: true, right: (q) => {
     const vn = (x) => String(x).replace(".", ","), ds = [...q.q.matchAll(/(Thái Lan|Việt Nam|Mi-an-ma) (\d+,\d)/g)].map((m) => [m[1], val(m[2])]);
     assert.ok(ds.length === 3 && ds.every(([t, v]) => SO_LIEU.danSo[t] === v) && q.q.startsWith("Số dân năm 2024 của ba nước (triệu người)") && q.unit === "triệu người", "đề ghi đúng số dân năm 2024 của sách");
     const it = ds.reduce((x, y) => (y[1] < x[1] ? y : x)), a = SO_LIEU.danSo["Việt Nam"], v = Math.round((a - it[1]) * 10) / 10;
     assert.ok(q.x.includes(`${it[0]} ít dân nhất: ${vn(it[1])} triệu người`) && q.x.includes(`${vn(a)} − ${vn(it[1])} = ${vn(v)} (triệu người)`), "lời giải ghi nước ít dân nhất, phép trừ"); return v; } },
   { has: "về hai nhà nước Văn Lang, Âu Lạc đúng hay sai", right: (q) => q.o.map(yQuocGia) },
-  { has: "Vương quốc Phù Nam có từ khoảng thế kỉ nào", right: (q) => motDung(q, (o) => o === "Thế kỉ " + laMa(QUOC_GIA["Phù Nam"].ki)) },
+  { has: "Vương quốc Phù Nam ra đời cách ngày nay", right: (q) => { // ra đời khoảng thế kỉ I: số năm đến 2026 gần đáp án nào nhất
+    const k = QUOC_GIA["Phù Nam"].ki, cach = 2026 - (100 * k - 50), so = (o) => val(/^Khoảng (\d[\d ]*) năm$/.exec(o)[1]), gan = Math.min(...q.o.map((o) => Math.abs(so(o) - cach)));
+    assert.ok(q.x.includes("thế kỉ " + laMa(k)) && gan < 100, "lời giải ghi thế kỉ ra đời"); return motDung(q, (o) => Math.abs(so(o) - cach) === gan); } },
   { has: "Mỗi ý sau về Vương quốc Phù Nam đúng hay sai", right: (q) => q.o.map(yQuocGia) },
   { has: "các việc trong truyền thuyết về tháp Pô Klong Ga-rai", right: (q) => {
     const thu = (s) => { const k = TRUYEN_PO_ONG.map((r, i) => (r.test(s) ? i : -1)).filter((i) => i >= 0); assert.equal(k.length, 1, "việc nào cũng có trong truyền thuyết: " + s); return k[0]; };
@@ -340,14 +340,14 @@ const CHECKS = [
 ];
 // câu trắc nghiệm còn lại của Phiên BS4-5-hk1-lsdl: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
-  ["đi từ Bắc vào Nam mất nhiều thời gian hơn", /^Dài theo chiều bắc – nam, hẹp ngang$/], // Bài 1, tr. 7
-  ["Lễ Khao lề thế lính Hoàng Sa", /^Lý Sơn$/], ["viết thư thăm các chú bộ đội", /^Cảm ơn các chú/], ["đăng bản đồ Việt Nam mà không vẽ", /^Không chia sẻ/], // Bài 3, tr. 16–19
-  ["Nhà nước Văn Lang ra đời trên lưu vực", /^Bắc Bộ và Bắc Trung Bộ$/], ["đánh đuổi giặc ngoại xâm", /^Thánh Gióng$/], ["rất nhiều mũi tên bằng đồng", /^Biết chế tạo vũ khí/], // Bài 5, tr. 25–28
-  ["Tượng Phật Bình Hoà", /^Đứng trên toà sen$/], ["thân gỗ to, đầu vót nhọn", /dựng cao trên cọc$/], // Bài 6, tr. 30–31
-  ["Ở khu tháp Mỹ Sơn", /^Những ngôi tháp nhỏ hơn$/], ["Nhiều đền tháp Chăm bị hư hỏng", /di sản quý của người xưa$/], ["Vào lễ hội Ka-tê", /gắn bó với người Chăm$/], // Bài 7, tr. 32–34
+  ["hầu như nơi nào trên đất liền cũng không quá xa biển", /hẹp bề ngang$/], // Bài 1, tr. 7
+  ["Lễ Khao lề thế lính Hoàng Sa", /^Lý Sơn$/], ["Dựa vào đâu mà biết quần đảo Hoàng Sa", /^Sách sử từ mấy trăm năm trước/], ["không có quần đảo Hoàng Sa, quần đảo Trường Sa", /^Không nên dùng, vì đã vẽ thiếu lãnh thổ$/], // Bài 3, tr. 16–19
+  ["Nam tô màu vùng đất của nước Văn Lang xưa", /^Bắc Bộ và Bắc Trung Bộ$/], ["đánh đuổi giặc ngoại xâm", /^Thánh Gióng$/], ["tìm thấy cả khuôn đúc mũi tên", /do chính người Âu Lạc làm ra$/], // Bài 5, tr. 25–28
+  ["Pho nào là tượng Phật Bình Hoà", /^Tượng gỗ, đức Phật đứng$/], ["ta chưa thể biết điều gì về họ", /nói với nhau bằng tiếng gì$/], // Bài 6, tr. 30–31
+  ["Công trình nào dưới đây là tháp Chăm", /^Tháp Nhạn$/], ["tháp Bánh Ít của người Chăm giống nhau", /^Tháp chính có các tháp nhỏ hơn ở quanh$/], ["di sản chung của cả nước", /^Đồng bào Chăm cũng là người Việt Nam$/], // Bài 7, tr. 32–34
   ["đặt tên nước là Vạn Xuân", /^Đất nước bền lâu, mãi yên vui$/], // Bài 8, tr. 38; nghĩa của tên nước: Đại Việt sử kí toàn thư, Ngoại kỉ, quyển 4
-  ["kiến trúc tiêu biểu của Triều Lý", /^Chùa Một Cột$/], ["bài thơ nào được ngâm vang", /^Nam quốc sơn hà$/], ["cách vua Lý Thái Tổ chọn nơi đặt kinh đô", /^Cao ráo, bằng phẳng, ở giữa xã/], // Bài 9, tr. 40–43
-  ["Yết Kiêu, Dã Tượng", /^Mọi tầng lớp đều góp sức/] // Bài 10, tr. 45
+  ["ở Hà Nội có từ thời nhà Lý", /^Chùa Một Cột$/], ["Lý Thường Kiệt cho người đọc vang", /^Nam quốc sơn hà$/], ["cách vua Lý Thái Tổ chọn nơi đặt kinh đô", /^Chọn đất cao, phẳng, ở giữa xã/], // Bài 9, tr. 40–43
+  ["Yết Kiêu, Dã Tượng", /^Người địa vị thấp cũng góp công/] // Bài 10, tr. 45
 ];
 let n = 0;
 const checked = new Set();
