@@ -52,14 +52,14 @@ const r = T.soatTV(K, {
     ["Theo đoạn văn, đền Thượng nằm ở đâu", "Trên đỉnh núi Nghĩa Lĩnh", "lên đền Thượng trên đỉnh núi Nghĩa Lĩnh"], ["diễn ra vào mùng mười tháng ___", "ba", "Mùng mười tháng Ba âm lịch"],
     ["Tuấn thầm hứa sẽ học thật giỏi", "Tuấn biết ơn và tự hào về cha ông", "để xứng đáng với cha ông"], ["mẹ bảo Hà mang gì sang biếu ông Tư", "Mấy chiếc bánh chưng", "nồi bánh chưng vừa chín, mẹ chọn mấy chiếc nhỏ xinh"],
     ["Con cháu ông Tư không ở gần", true, "Con cháu ông đều làm ăn ở xa, mỗi năm chỉ về thăm ông được một lần"], ["Vì sao Hà muốn mời ông Tư", "Vì Hà thương ông đón Tết một mình", "Căn nhà nhỏ vắng lặng", "Ông Tư ở cuối ngõ sống một mình"],
-    ["có một cụ già sống một mình, bạn nên làm gì", "Xin phép bố mẹ rồi sang trò chuyện với cụ"], ["Đọc lại bài thơ “Xe đạp của bố”", [false, true, true, false], "Nước sơn đã bạc màu", "Hôm mưa phùn gió buốt", "Đưa con đến cổng trường", "Bố nghe mà vui lây"],
+    ["Nếu làm giống bạn Hà trong bài", "Xin bố mẹ mời cụ sang ăn cơm cùng cả nhà", "nhà mình mời ông sang đón giao thừa cùng được không ạ"], ["Đọc lại bài thơ “Xe đạp của bố”", [false, true, true, false], "Nước sơn đã bạc màu", "Hôm mưa phùn gió buốt", "Đưa con đến cổng trường", "Bố nghe mà vui lây"],
     ["Vì sao bị ướt mà bố vẫn cười", "Để con yên tâm và không lo cho bố", "Áo mưa bố nhường con", "Ướt vai, bố cười giòn"], ["ngay hôm nay bạn làm được việc nào để bố mẹ mình đỡ vất vả", "Tự gấp quần áo, soạn sách vở đi học"],
     ["Qua mấy lớp cổng cổ kính, các bạn đến đâu", "Một khu vườn rợp bóng cây", "chúng em đến một khu vườn rợp bóng cây"], ["mỗi tấm bia đá được đặt trên lưng một con ___ đá", "rùa", "trên lưng một con rùa đá"],
-    ["ai cũng ngoái nhìn hàng bia đá", "Vì cảm phục người học giỏi ngày xưa", "những người đỗ tiến sĩ", "ai cũng ngoái nhìn hàng bia đá dưới mái ngói"], ["Bạn nào hiểu đúng lời cô giáo", "Hà: “Mình sẽ đọc sách đều mỗi ngày.”", "Phải chăm chỉ, kiên trì suốt nhiều năm"],
+    ["ai cũng ngoái nhìn hàng bia đá", "Vì cảm phục người học giỏi ngày xưa", "những người đỗ tiến sĩ", "ai cũng ngoái nhìn hàng bia đá dưới mái ngói"], ["Bạn nào hiểu đúng lời cô giáo", "Hà: “Muốn giỏi thì năm nào cũng phải chăm.”", "Phải chăm chỉ, kiên trì suốt nhiều năm"],
     ["Ai đã dạy bà nội của bạn nhỏ làm nón", "Mẹ của bà", "chính mẹ của bà đã dạy bà từng mũi kim"],
     ["Sắp xếp các bước làm nón lá", ["Chọn những tàu lá non", "Phơi lá cho khô", "Là (ủi) lá cho thật phẳng", "Xếp lá đều lên khung nón", "Khâu lá vào từng vòng vành tre"], "chọn những tàu lá non. Lá được phơi cho khô, rồi là (ủi) cho thật phẳng. Sau đó, bà xếp lá đều lên khung nón. Cuối cùng, bà dùng kim và sợi cước khâu lá vào từng vòng vành tre"],
     ["Lời bà nói ở cuối bài khuyên con cháu điều gì", "Chịu khó học để giữ nghề của ông bà", "Cháu học được thì nghề sẽ không mất đi"], ["Gia biết cô Hạnh đã làm gì từ lúc trời còn tối", "Nhặt rau, vo gạo", "Gia mới biết cô Hạnh ở nhà bếp đã nhặt rau, vo gạo từ lúc trời còn tối"],
-    ["Vì sao cả lớp muốn làm thiệp tặng cô Hạnh", "Vì hiểu cô vất vả nấu cơm cho mình", "ai cũng viết vào đó một lời cảm ơn"], ["Muốn giúp các cô ở nhà bếp của trường", "Gạt thức ăn thừa, xếp bát gọn gàng"]
+    ["Vì sao cả lớp muốn làm thiệp tặng cô Hạnh", "Vì hiểu cô vất vả nấu cơm cho mình", "ai cũng viết vào đó một lời cảm ơn"], ["nếu làm giống các bạn trong bài thì bạn sẽ làm gì", "Xếp bát đũa gọn gàng rồi mới ra chơi", "xếp bát đũa gọn gàng để cô bớt vất vả"]
   ],
   khac: [
     ["Hai câu “Mẹ nhìn bé.” và “Bé nhìn mẹ.” có nghĩa giống nhau", false, "người nhìn là mẹ", "người nhìn là bé"],
@@ -84,7 +84,7 @@ L.soatKho(K, {
   emDaXem: ["de1#21", "de2#8", "de2#12", "de2#18", "de2#25", "nn#24", "nn#28", "nn#34", "nn#43", "nn#47", "nn#51", "nn#54"],
   boQua: T.BO_QUA.concat(["Bầu ơi thương lấy bí cùng, Tuy rằng khác giống nhưng chung một giàn", "Một con ngựa đau, cả tàu bỏ cỏ"]), // ca dao, tục ngữ
   // đáp án một tiếng, một chữ cái của câu điền: có ở nhiều câu, nhiều đoạn đọc khác, không chỉ ra đáp án
-  cumChung: ["s", "x", "l", "n", "d", "gi", "ba", "vàng", "vở", "tay", "cười", "câu hỏi"],
+  cumChung: ["s", "x", "l", "n", "d", "gi", "ba", "vàng", "vở", "tay", "cười", "câu hỏi", "cùng cả nhà", "nào cũng phải"],
   // đã xem (Phiên RS4-1): chỉ chung cách nói, câu kia không nói đáp án
   daXem: ["de2#1 → tv4-ck1-nn#2: vì các bạn", "nn#10 → tv4-ck1-nn#2: các bạn thấy", "nn#12 → tv4-ck1-nn#20: của bạn nhỏ", "nn#7 → tv4-ck1-de1#3: làm được việc", "tv4-ck1-de1#5 → de1#1: vào mỗi buổi", "tv4-ck1-nn#21 → nn#7: gấp quần áo"]
 });

@@ -43,7 +43,7 @@ const r = T.soatTV(K, {
     ["mở hội Lồng Tồng vào tháng nào", "Tháng Giêng", "Hội thường mở vào tháng Giêng"], ["Quả còn là một quả bóng nhựa", false, "Quả còn được khâu bằng vải nhiều màu, bên trong nhồi hạt bông hoặc hạt thóc"],
     ["được coi là người khéo tay nhất hội", "Vì vòng tròn nhỏ, treo rất cao nên khó ném lọt", "một cây tre thật cao, trên ngọn treo một vòng tròn nhỏ"], ["Dựa vào cách viết của bài “Lễ hội Lồng Tồng”", "Tên, thời gian, ý nghĩa, trò chơi của lễ hội"],
     ["Lớp của bạn nhỏ trồng hàng cây vào thời gian nào", "Đầu xuân", "Đầu xuân lớp em trồng"], ["Hai câu thơ “Chim về đây làm tổ / Hót vang khúc yêu thương”", "Cây lớn lên thì chim sẽ đến ở và vui hót", "Mai đây cây sẽ lớn", "Chim về đây làm tổ", "Hót vang khúc yêu thương"],
-    ["Bạn nhỏ ước “ai cũng trồng cây xanh”", "Cùng bạn trồng cây rồi chăm tưới cho cây lớn", "Ai cũng trồng cây xanh"], ["nước từ thượng nguồn sông ___", "Mê Công", "thượng nguồn sông Mê Công đổ về"],
+    ["Nếu làm giống bạn nhỏ trong bài thơ", "Cùng các bạn trồng cây rồi thay nhau tưới", "Chúng em thay nhau tưới", "Ai cũng trồng cây xanh"], ["nước từ thượng nguồn sông ___", "Mê Công", "thượng nguồn sông Mê Công đổ về"],
     ["Đọc lại bài “Mùa nước nổi”", [false, true, true, false], "chỉ còn một màu nước bạc", "Sáng sớm, ông ngoại chống xuồng ra đồng thăm lưới", "ngồi trước mũi xuồng, ngắm những bông súng tím nở giữa đồng"],
     ["vẫn vui vẻ đón mùa nước nổi", "Vì nước nổi bồi phù sa, mùa sau lúa tốt hơn", "đem phù sa về bồi cho ruộng, mùa sau lúa mới tốt"], ["Những hình ảnh nào trong bài giúp bạn ấy hình dung rõ nhất", "Đồng nước bạc, bông điên điển vàng, xuồng đầy cá linh", "màu nước bạc", "trổ bông vàng rực", "khoang xuồng đầy những con cá linh"],
     ["Chú chim sẻ bay lạc vào đâu", "Phòng khách nhà Ngọc", "bay lạc vào phòng khách nhà Ngọc"], ["Lời Ngọc nói với em trai", "Thương loài vật, muốn chim được sống tự do", "Nhốt trong lồng, nó sẽ buồn lắm"],
@@ -81,7 +81,7 @@ L.soatKho(K, {
   // “em” ở các câu này là người nói trong câu ví dụ, trong thư mẫu, không phải người làm bài
   emDaXem: ["de1#14", "de1#24", "de2#15", "de2#16", "de2#20", "nn#13", "nn#29", "nn#30", "nn#31", "nn#37", "nn#39", "nn#52", "nn#55", "nn#59", "nn#60", "nn#61", "nn#65", "nn#67", "nn#69"],
   // đáp án một tiếng, một chữ cái của câu điền: có ở nhiều câu, nhiều đoạn đọc khác, không chỉ ra đáp án
-  cumChung: ["s", "x", "l", "n", "gi", "tr", "ba", "vàng", "tay", "cười", "rùa", "chim", "đuôi", "rất", "nhẹ", "nhảy", "câu hỏi", "dấu ngoặc kép", "dấu gạch ngang", "lời nói của"],
+  cumChung: ["s", "x", "l", "n", "gi", "tr", "ba", "vàng", "tay", "cười", "rùa", "chim", "đuôi", "rất", "nhẹ", "nhảy", "câu hỏi", "dấu ngoặc kép", "dấu gạch ngang", "lời nói của", "cùng các bạn"],
   // đã xem (Phiên RS4-1): chỉ chung cách nói, câu kia không nói đáp án
   daXem: ["de1#25 → de1#10: tả hình dáng", "de2#4 → tv4-ck1-nn#6: không chạm vào", "de2#6 → tv4-gk2-de1#4: đã giúp bà", "tv4-gk2-de1#4 → de2#6: đã giúp bà", "nn#10 → tv4-gk1-de1#6: trên mặt nước", "nn#11 → tv4-gk1-de1#6: trên mặt nước",
     "nn#31 → nn#60: dùng để làm", "nn#5 → tv4-ck1-nn#20: của bạn nhỏ", "nn#8 → tv4-ck1-nn#20: của bạn nhỏ", "nn#8 → tv4-gk1-de1#6: trên mặt nước", "nn#9 → tv4-gk1-de1#6: trên mặt nước",
