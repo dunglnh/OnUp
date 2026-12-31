@@ -168,7 +168,7 @@ const essayOK = (q, lines, total) => { assert.equal(sum(q.rubric.map((r) => r.p)
 const own = [
   { has: "32 015 × 3", right: () => fmt(32015 * 3) },
   { has: "2 406 × 5", right: () => fmt(2406 * 5), more: (q) => assert.equal(new Set(q.o).size, 4) },
-  { has: "đặt tính rồi tính 1 423 × 24", right: () => [1423 * 4 === 2846, 1423 * 20 === 28460, 1423 * 24 === 1423 * 20 + 1423 * 4, 1423 * 24 === 8538], more: (q) => { assert.ok(q.o[0].includes("1 423 × 2 = 2 846") && q.o[1].includes("2 846 chục, tức là 28 460") && q.o[3].includes("8 538")); assert.deepEqual([1423 * 4, 5692 + 28460, 5692 + 2846], [5692, 1423 * 24, 8538]); } },
+  { has: "Đặt tính rồi tính 1 423 × 24", right: () => [1423 * 4 === 2846, 1423 * 20 === 28460, 1423 * 24 === 1423 * 20 + 1423 * 4, 1423 * 24 === 8538], more: (q) => { assert.ok(q.o[0].includes("1 423 × 2 = 2 846") && q.o[1].includes("2 846 chục, tức là 28 460") && q.o[3].includes("8 538")); assert.deepEqual([1423 * 4, 5692 + 28460, 5692 + 2846], [5692, 1423 * 24, 8538]); } },
   { has: "25 thùng bút, mỗi thùng có 136 chiếc", right: () => 136 * 25 - 1850, more: (q) => assert.ok(q.q.includes("1 850 chiếc")) },
   { has: "850 000 đồng. Trường mua 24 bộ", right: () => 850000 * 24 - 15000000, more: (q) => assert.ok(q.q.includes("15 000 000 đồng")) },
   { has: "dài 108 m, rộng 36 m trồng khoai. Mỗi mét vuông thu hoạch được 2 kg", right: () => fmt(108 * 36 * 2) + " kg", more: (q) => assert.deepEqual([...q.o].slice(1), [fmt(108 * 36), fmt((108 + 36) * 2 * 2), fmt((108 + 36) * 2)].map((x) => x + " kg"), "nhiễu: diện tích; chu vi nhân 2; chu vi") },
@@ -176,7 +176,7 @@ const own = [
   { has: "3 876 : 51", right: () => String(div(3876, 51)), more: () => { assert.equal(387 - 7 * 51, 30); assert.equal(306, 6 * 51); } },
   { has: "9 450 : 25", right: () => [String(9450 / 25).length === 2, 9450 % 25 === 0, 9450 / 25 < 9450 / 50, 9450 / 25 > 300], more: () => { assert.equal(94 - 3 * 25, 19); assert.equal(195 - 7 * 25, 20); assert.equal(200, 8 * 25); assert.deepEqual([9450 / 25, 9450 / 50], [378, 189]); } },
   { has: "1 000 : 62", right: () => String(1000 % 62), more: (q) => { q.o.forEach((o) => assert.ok(+o < 62)); assert.deepEqual([Math.floor(1000 / 62), 16 * 62, 100 % 62, 380 - 6 * 62], [16, 992, 38, 8]); } },
-  { has: "2 450 chiếc cúc áo vào các túi, mỗi túi 36 chiếc", right: () => 36 - (2450 % 36), more: () => { assert.equal(Math.floor(2450 / 36), 68); assert.equal(2450 % 36, 2); } },
+  { has: "2 450 chiếc cúc áo, đóng vào các túi, mỗi túi 36 chiếc", right: () => 36 - (2450 % 36), more: () => { assert.equal(Math.floor(2450 / 36), 68); assert.equal(2450 % 36, 2); } },
   { has: "1 728 chiếc cốc xếp đều vào 48 thùng", essay: (q) => { const [a, b] = rubricNums(q); assert.deepEqual(a, [1728, 48, 36]); assert.equal(div(1728, 48), 36); assert.deepEqual(b, [36, 15, 540, 1728, 48, 15, 540]); assert.equal(36 * 15, 540); assert.ok(q.q.includes("bán được 15 thùng cốc")); essayOK(q, 3, 2); assert.ok(q.x.includes("Đáp số: 540 chiếc cốc")); } },
   { has: "Nối mỗi biểu thức ở cột trái với biểu thức có giá trị bằng nó", right: (q) => q.l.map((l) => { const m = q.r.filter((r) => ev(r) === ev(l)); assert.equal(m.length, 1, "mỗi biểu thức trái bằng đúng một biểu thức phải: " + l); return m[0]; }), more: (q) => assert.ok(!q.l.some((l) => ev(l) === ev(q.r[4]))) },
   { has: "giá trị bằng 45 × 6", right: (q) => { const m = q.o.filter((o) => ev(o) === 45 * 6); assert.equal(m.length, 1); return m[0]; } },
@@ -188,8 +188,8 @@ const own = [
   { has: "50 400 : 100", right: () => fmt(div(50400, 100)) },
   { has: "Số 12 nhân với số nào thì được 12 000", right: () => fmt(div(12000, 12)) },
   { has: "3 980 kg gạo tẻ và 2 015 kg gạo nếp", right: () => "Khoảng " + fmt(roundTo(3980, 1000) + roundTo(2015, 1000)) + " kg", more: () => assert.equal(3980 + 2015, 5995) },
-  { has: "Dùng cách làm tròn số rồi tính", right: () => [41 * 19 < 1000, 298 + 503 > 900, 5020 - 1980 < 2000, 8120 / 40 > 100], more: () => { // số ước lượng cho cùng kết luận với số đúng, không rơi đúng vào mốc so sánh
-    assert.deepEqual([41 * 19, 298 + 503, 5020 - 1980, 8120 / 40], [779, 801, 3040, 203]); assert.deepEqual([40 * 20 < 1000, 300 + 500 > 900, 5000 - 2000 < 2000, 8000 / 40 > 100], [true, false, false, true]); } },
+  { has: "Làm tròn các số rồi tính nhẩm", right: () => [41 * 19 < 1000, 298 + 503 > 900, 5020 - 1980 > 2000, 8120 / 40 > 100], more: () => { // số ước lượng cho cùng kết luận với số đúng, không rơi đúng vào mốc so sánh
+    assert.deepEqual([41 * 19, 298 + 503, 5020 - 1980, 8120 / 40], [779, 801, 3040, 203]); assert.deepEqual([40 * 20 < 1000, 300 + 500 > 900, 5000 - 2000 > 2000, 8000 / 40 > 100], [true, false, true, true]); } },
   { has: "48 và 64", right: () => div(48 + 64, 2) },
   { has: "12, 15, 9 và 20", right: () => div(12 + 15 + 9 + 20, 4) + " nhãn vở", more: (q) => assert.ok(q.o.includes(sum([12, 15, 9, 20]) + " nhãn vở")) },
   { has: "Trung bình cộng của ba số là 150. Hai số đầu là 120 và 135", right: () => 150 * 3 - 120 - 135, more: () => assert.equal((120 + 135 + 195) / 3, 150) },
@@ -205,9 +205,9 @@ const own = [
   { has: "số bạn chọn mỗi loại quả yêu thích", right: (q) => chartOf(q, ["Xoài", "Cam", "Chuối", "Nho"]).sort((a, b) => a[1] - b[1]).map((c) => c[0]), more: (q) => assert.equal(new Set(bieuDo(q.svg).map((c) => c[1])).size, 4, "số bạn chọn phải khác nhau để sắp xếp được") },
   { has: "giấy vụn bốn lớp thu được. Mỗi ki-lô-gam giấy vụn bán được 3 000 đồng", right: (q) => { const d = Object.fromEntries(chartOf(q, ["4A", "4B", "4C", "4D"])); return fmt(d["4B"] * 3000) + " đồng"; }, more: (q) => { const d = bieuDo(q.svg); assert.ok(q.o.includes(fmt(sum(d.map((c) => c[1])) * 3000) + " đồng")); assert.deepEqual(d.map((c) => c[1]), [45, 60, 35, 40]); } },
   { has: "Trong túi chỉ có kẹo dâu và kẹo cam", right: (q) => { // mỗi sự kiện xét với từng kết quả có thể có của một lần lấy: kẹo dâu, kẹo cam
-    const xay = (o, k) => { const m = /^Lan lấy được kẹo (không phải vị )?(.+)$/.exec(o); return (m[2] === k) !== !!m[1]; }; return motO(q, (o) => !["dâu", "cam"].some((k) => xay(o, k))); } },
-  { has: "Cả tháng có 12 ngày trời mưa", right: () => { const thang6 = new Date(2027, 6, 0).getDate(), khong = thang6 - 12; return [khong === 12, khong > 12, true, 12 === thang6 / 2]; }, more: (q) => { assert.ok(q.q.includes("Tháng Sáu có " + new Date(2027, 6, 0).getDate() + " ngày")); assert.ok(q.o[2].includes("chỉ ghi một trong hai sự kiện")); } },
-  { has: "13 lần sút vào lưới và 17 lần sút không vào lưới", right: () => String(13 + 17) },
+    const xay = (o, k) => { const m = /^Lan lấy được kẹo (khác vị )?(.+)$/.exec(o); return (m[2] === k) !== !!m[1]; }; return motO(q, (o) => !["dâu", "cam"].some((k) => xay(o, k))); } },
+  { has: "Cả tháng có 12 ngày trời mưa", right: () => { const thang6 = new Date(2027, 6, 0).getDate(), khong = thang6 - 12; return [khong === 12, khong > 12, 12 + khong === 30, 12 < thang6 / 2]; }, more: (q) => { assert.ok(q.q.includes("Tháng Sáu có " + new Date(2027, 6, 0).getDate() + " ngày")); assert.ok(q.o[2].endsWith("cộng lại bằng 30.") && q.o[3].includes("ít hơn một nửa")); } },
+  { has: "“bóng vào lưới” xuất hiện 13 lần, sự kiện “bóng không vào lưới” xuất hiện 19 lần", right: () => String(13 + 19) },
   { has: "Phân số nào chỉ phần đã tô màu trong hình", right: (q) => { const t = toMau(q.svg); assert.equal(t.length, 1); return t[0].k + "/" + t[0].n; }, more: (q) => { const [t] = toMau(q.svg); assert.deepEqual([t.n, t.k], [6, 5]); assert.ok(q.o.includes((t.n - t.k) + "/" + t.n), "nhiễu: phần chưa tô màu"); } },
   { has: "Nối mỗi cách đọc ở cột trái với phân số", right: (q) => q.l.map(docPS), more: (q) => assert.ok(!q.l.map(docPS).includes(q.r[4])) },
   { has: "Cho phân số 7/12", right: (q) => {
@@ -222,7 +222,7 @@ const own = [
   { has: "5/6 và 13/18 với mẫu số chung là 18, ta nhân cả 5 và 6 với", right: () => fmt(div(18, 6)), more: (q) => assert.ok(q.x.includes(quyDong("5/6", "13/18", 18).split(" và ")[0])) },
   { has: "2/5 và 3/10 (lấy mẫu số chung là 10)", right: () => quyDong("2/5", "3/10", 10) },
   { has: "quy đồng mẫu số hai phân số 2/3 và 7/9, lấy mẫu số chung là 9", right: () => [div(9, 3) === 9, quyDong("2/3", "7/9", 9).startsWith("6/9 "), quyDong("2/3", "7/9", 9).endsWith(" 7/9"), 6 % 3 === 0 && 6 % 9 === 0], more: (q) => assert.ok(q.o[0].endsWith("với 9.") && q.o[1].endsWith("6/9.") && q.o[2].includes("7/9 giữ nguyên") && q.o[3].endsWith("mẫu số chung là 6.")) },
-  { has: "mỗi hình được chia thành 10 phần bằng nhau và tô màu như hình vẽ. So sánh", right: (q) => { const [a, b] = toMau(q.svg), A = a.k + "/" + a.n, B = b.k + "/" + b.n; return A + " " + ss(cmpF(A, B)) + " " + B; }, more: (q) => { const [a, b] = toMau(q.svg); assert.deepEqual([a.n, a.k, b.n, b.k], [10, 7, 10, 4]); } },
+  { has: "mỗi hình đều chia thành 10 phần bằng nhau. So sánh phần tô màu của hình a", right: (q) => { const [a, b] = toMau(q.svg), A = a.k + "/" + a.n, B = b.k + "/" + b.n; return A + " " + ss(cmpF(A, B)) + " " + B; }, more: (q) => { const [a, b] = toMau(q.svg); assert.deepEqual([a.n, a.k, b.n, b.k], [10, 7, 10, 4]); assert.equal(q.o[2], `${a.n - a.k}/${a.n} < ${b.n - b.k}/${b.n}`, "nhiễu: phần chưa tô màu của hai hình"); } },
   { has: "Sắp xếp các phân số sau theo thứ tự từ bé đến lớn", right: (q) => q.o.slice().sort(cmpF), more: (q) => assert.ok(q.o.every((o) => fr(o)[1] === 9)) },
   { has: "Lan đã đọc được 3/8 quyển, Huy đã đọc được 7/24 quyển", right: () => (cmpF("3/8", "7/24") > 0 ? "Lan" : "Huy"), more: () => assert.equal(3 * div(24, 8), 9) },
   { has: "3/4, 7/12 và 17/24", right: (q) => q.o.slice(0, 3).map((o) => { const [, a, d, b] = /^(\S+) ([<>]) (\S+)$/.exec(o); return ss(cmpF(a, b)) === d; }).concat(["3/4", "7/12"].every((f) => cmpF("17/24", f) > 0)), more: (q) => { assert.ok(q.o[3].startsWith("17/24 là phân số lớn nhất")); assert.equal(quyDong("3/4", "7/12", 24), "18/24 và 14/24"); } },
@@ -237,7 +237,7 @@ const own = [
   { has: "Mẹ có 500 000 đồng, định mua", right: () => { const t = sum([198000, 149000, 99000].map((v) => roundTo(v, 10000))); return "Tổng khoảng " + fmt(t) + " đồng, mẹ " + (t <= 500000 ? "đủ tiền" : "không đủ tiền"); }, more: () => assert.ok(198000 + 149000 + 99000 <= 500000) },
   { has: "nối mỗi phép tính với kết quả ước lượng", right: (q) => q.l.map((l) => { const [a, op, b] = l.split(/ ([+−×:]) /); const lead = (v) => roundTo(v, 10 ** (String(v).length - 1)); return "Khoảng " + fmt(ev(lead(val(a)) + " " + op + " " + lead(val(b)))); }), more: (q) => { const uoc = q.r.slice(0, q.l.length).map((r) => val(r.replace("Khoảng ", ""))); q.l.forEach((l, i) => assert.ok(Math.abs(ev(l) - uoc[i]) * 10 <= uoc[i], "ước lượng xa kết quả: " + l)); assert.ok(!uoc.includes(val(q.r[4].replace("Khoảng ", ""))), "ô thừa trùng"); } },
   { has: "31 050 chiếc áo, tháng 6 may được 38 900", right: () => "Khoảng " + fmt(roundTo(31050, 10000) + roundTo(38900, 10000)) + " chiếc áo", more: () => assert.equal(31050 + 38900, 69950) },
-  { has: "Cửa hàng Sao Mai bán 4 hộp bút màu với giá 96 000 đồng", right: () => { const a = div(96000, 4), b = div(120000, 6); return (a < b ? "Cửa hàng Sao Mai" : "Cửa hàng Bé Vui") + ", rẻ hơn " + fmt(Math.abs(a - b)) + " đồng"; }, more: (q) => { assert.ok(q.q.includes("Cửa hàng Bé Vui bán 6 hộp bút màu cùng loại với giá 120 000 đồng")); assert.ok(q.o.includes("Cửa hàng Sao Mai, rẻ hơn " + fmt(120000 - 96000) + " đồng")); } },
+  { has: "Mua 4 hộp bút màu ở cửa hàng Sao Mai hết 96 000 đồng", right: () => { const a = div(96000, 4), b = div(120000, 6); return (a < b ? "Cửa hàng Sao Mai" : "Cửa hàng Bé Vui") + ", rẻ hơn " + fmt(Math.abs(a - b)) + " đồng"; }, more: (q) => { assert.ok(q.q.includes("Mua 6 hộp bút màu cùng loại ở cửa hàng Bé Vui hết 120 000 đồng")); assert.ok(q.o.includes("Cửa hàng Sao Mai, rẻ hơn " + fmt(120000 - 96000) + " đồng")); } },
   { has: "cô bán kem ghi lại vị kem mà khách chọn", right: (q) => { const d = [...q.q.matchAll(/vị (dâu|dừa|sô-cô-la|va-ni) (\d+) lần/g)].map((m) => [m[1], +m[2]]); assert.equal(d.length, 4); assert.equal(new Set(d.map((c) => c[1])).size, 4); return "Khách chọn vị " + argBy(d, (a, b) => a < b); } },
   { has: "5/6 = 35/___", right: () => fmt(6 * div(35, 5)) },
   { has: "21/39 = 7/___", right: () => fmt(div(39, div(21, 7))) },
@@ -313,6 +313,7 @@ pool.pool.from.forEach((id) => { const done = new Set(bank(id).questions.map(Qui
    cùng chủ đề của ba kì (đề “Ôn chủ đề”) và hai câu cùng đề cố định. Dòng ở loDaXem, chuLoDaXem đã xem tay: chỉ trùng số, câu kia nói việc khác. ---------- */
 const chuoi = soatToan4(moKho(BANKS, "toan4-gk2"), {
   saiCoY: ["6 950 + 3 020 = 8 970"], // nn#63: bạn Minh tính sai, ước lượng là biết
+  khacHinh: ["3/10 < 6/10"], // nn#53: phần chưa tô màu, phải nhìn hình mới loại được
   loDaXem: ["gk2-de2#2 lộ đáp án gk2-de1#11: 23", "gk2-de1#1 lộ đáp án gk2-de1#20: 14", "gk2-nn#49 lộ đáp án gk2-de1#23: 3/4", "gk2-nn#25 lộ đáp án gk2-nn#24: 56"],
   chuLoDaXem: ["gk2-nn#37 lộ đáp án gk2-de1#18: Lớp 4B"]
 });

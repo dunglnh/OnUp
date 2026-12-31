@@ -6,9 +6,9 @@
    - doLo(cau, ten, cungLuc) → { lo, chuLo }: đáp án của câu này có ở câu kia, xét các cặp cungLuc(kia, này) (Rút ra N5, N24, N8; chuyển từ tests/toan4-ck2.js).
      Phân số có ở nhiều đề bài, nên đáp án là số (từ hai chữ số), phân số, số kèm đơn vị chỉ tìm ở vị trí kết quả của câu kia (ngay sau “=”, “là”, “bằng”, “được”);
      cặp nối: câu kia có cả hai vế (lo). Đáp án bằng chữ (“Tuần 3”, “Cạnh DC”…) có ở câu kia thì vào chuLo.
-   - soatToan4(K, { saiCoY, emDaXem, loDaXem, chuLoDaXem }) (K là L.moKho của tests/luat-kho.js) → số chuỗi đẳng thức đã tính lại; sai thì dừng với danh sách lỗi:
+   - soatToan4(K, { saiCoY, khacHinh, emDaXem, loDaXem, chuLoDaXem }) (K là L.moKho của tests/luat-kho.js) → số chuỗi đẳng thức đã tính lại; sai thì dừng với danh sách lỗi:
      1. Tính lại mọi đẳng thức, bất đẳng thức ở đề bài, lời giải, thang chấm, ô nối. Cả mệnh đề của câu đúng/sai, cả lựa chọn là một đẳng thức thì đúng hay sai
-        theo đáp án; saiCoY: chuỗi sai mà đề cố ý kể ra (một bạn tính sai).
+        theo đáp án; saiCoY: chuỗi sai mà đề cố ý kể ra (một bạn tính sai); khacHinh: lựa chọn sai là phép so sánh đúng, nhưng không phải phần hình hỏi.
      2. Lựa chọn (cả loHinhThuc), câu đúng/sai, chữ viết theo tests/luat-kho.js; thêm: ý a (và câu đúng/sai một ý) không cùng một đáp án ở quá hai phần ba số câu; lựa chọn không
         đặt tên “Điểm B”, “Cửa hàng A” (lệch nhãn ô chọn); câu bốn ý không có số, đường thẳng tên a, b, c, d (trùng nhãn ý); tên thứ viết “thứ Hai”, “Chủ nhật”;
         đơn vị viết như sách (ki-lô-gam, xăng-ti-mét, số đo viết “45 l”, không “45 lít”).
@@ -73,12 +73,12 @@ const dangThuc = (chu) => {
   return { chuoi, sot };
 };
 // các chuỗi của một câu: đúng hay sai phải khớp đáp án khi cả mệnh đề, cả lựa chọn là một chuỗi; ở chỗ khác thì phải đúng
-const loiTinh = (q, at, saiCoY) => {
+const loiTinh = (q, at, saiCoY, khacHinh) => {
   const loi = []; let n = 0;
   const xet = (chu, cho, dapAn) => {
     if (/___/.test(chu)) return; // chỗ trống: script của kho tính
     const r = dangThuc(chu), ca = r.chuoi.length === 1 && r.chuoi[0].chu === String(chu).normalize("NFC").replace(/\.$/, ""); n += r.chuoi.length;
-    r.chuoi.forEach((c) => { const can = ca && dapAn !== undefined ? dapAn : !(saiCoY || []).includes(c.chu); if (c.dung !== can) loi.push(`${at} ${cho}: “${c.chu}” ${c.dung ? "đúng mà đáp án ghi sai" : "sai"}`); });
+    r.chuoi.forEach((c) => { const can = ca && dapAn !== undefined && !(khacHinh || []).includes(c.chu) ? dapAn : !(saiCoY || []).includes(c.chu); if (c.dung !== can) loi.push(`${at} ${cho}: “${c.chu}” ${c.dung ? "đúng mà đáp án ghi sai" : "sai"}`); });
     r.sot.forEach((c) => loi.push(`${at} ${cho}: không đọc được “${c}”`));
   };
   xet(q.q, "đề", q.type === "tf" ? q.a : undefined); xet(q.x, "lời giải");
@@ -154,7 +154,7 @@ const KI = ["gk1", "ck1", "gk2", "ck2"], kiCua = (id) => KI.indexOf((/-(gk1|ck1|
 const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 function soatToan4(K, o = {}) {
   let n = 0; const loi = [];
-  K.cau.forEach((q) => { const r = loiTinh(q, K.ten(q), o.saiCoY); n += r.n; loi.push(...r.loi, ...loiChuToan(q, K.ten(q))); });
+  K.cau.forEach((q) => { const r = loiTinh(q, K.ten(q), o.saiCoY, o.khacHinh); n += r.n; loi.push(...r.loi, ...loiChuToan(q, K.ten(q))); });
   loi.push(...L.loiLuaChon(K).loi, ...L.loHinhThuc(K), ...L.loiDungSai(K), ...L.loiChu(K, false, o.emDaXem));
   loi.push(...lech(K.cau.filter((q) => q.type === "tf4").map((q) => q.a[0]), "ý a của các câu bốn ý"), ...lech(K.cau.filter((q) => q.type === "tf").map((q) => q.a), "câu đúng/sai một ý"));
   // mọi câu của các kì đến kì này trong cùng file, mỗi câu một lần

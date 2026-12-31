@@ -178,7 +178,7 @@ File này không phải script kiểm tra, `tests/chay-mon.js` không chạy ri�
 ### `tests/luat-toan4.js`: luật chung của Toán 4 (Phiên RS4-1)
 
 Phần dùng chung của `tests/toan4-gk2.js`, `tests/toan4-ck2.js`; dựa trên `tests/luat-kho.js`. `soatToan4(moKho(BANKS, "<kho>"), { … })`:
-- tính lại mọi đẳng thức, bất đẳng thức trong đề bài, lựa chọn, ô nối, lời giải, thang chấm (`dangThuc`; đọc được `(3 × 5)/(4 × 5)`, `95 : 26 = 3 (dư 17)`, `2 tạ 7 kg = 207 kg`). Phép tính sai mà đề cố ý kể ra (một bạn tính sai) ghi ở `saiCoY`; chỗ có dấu “=”, “<”, “>” giữa hai số mà không đọc được cũng báo;
+- tính lại mọi đẳng thức, bất đẳng thức trong đề bài, lựa chọn, ô nối, lời giải, thang chấm (`dangThuc`; đọc được `(3 × 5)/(4 × 5)`, `95 : 26 = 3 (dư 17)`, `2 tạ 7 kg = 207 kg`). Phép tính sai mà đề cố ý kể ra (một bạn tính sai) ghi ở `saiCoY`, lựa chọn sai là phép so sánh đúng nhưng không phải phần hình hỏi ghi ở `khacHinh`; chỗ có dấu “=”, “<”, “>” giữa hai số mà không đọc được cũng báo;
 - lựa chọn (cả `loHinhThuc`), kiểu Đ/S, chữ viết theo `tests/luat-kho.js`; thêm: ý a của câu bốn ý, câu đúng/sai một ý không cùng một đáp án ở quá hai phần ba số câu; lựa chọn không đặt tên “Điểm B”, “Cửa hàng A”; tên thứ, đơn vị viết như sách;
 - tên hình (`<title>`) có đủ, không chứa đáp án, không nói sẵn quan hệ mà đề không nói;
 - không có chuỗi 8 từ trùng sách, trùng câu của kho khác, trừ cụm chung ở `CUM_CHUNG`. `soat-nhap.js` chưa báo trước luật này: câu mới dùng cách nói chung làm script báo thì thêm cụm vào `CUM_CHUNG`;

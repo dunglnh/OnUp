@@ -24,7 +24,7 @@ const r = T.soatTV(K, {
     "[N Cạnh bàn cô giáo], chậu cây vạn tuế / xanh tốt.", "[T Sau cơn mưa], bầu trời / trong vắt.", "[T Mỗi buổi tối], cả nhà em / quây quần xem ti vi.",
     "[T Tối qua], [N tại nhà văn hoá thôn], đội văn nghệ / biểu diễn mấy tiết mục múa.", "[T Sáng sớm], bà em / ra vườn tưới rau.", "[N Dưới bến sông], mấy bác lái đò / đang dỡ hàng.",
     "[T Chiều muộn], cô Tư / mới đi chợ bán rau về.", "[D Để kịp chuyến đò], cả nhà / dậy từ lúc gà gáy.", "[V Vì nước sông dâng cao], đò / không chạy được.", "[N Ngoài sân], các bạn / đang chơi nhảy dây.",
-    "[N Cuối ngõ], mấy bà cụ / ngồi hóng mát.", "[T Cuối tháng], mấy bà cụ / đi xem hội làng.", "[T Đầu năm], mấy bà cụ / đi lễ chùa.", "Mấy bà cụ / ngồi hóng mát rất lâu.", "[T Mùa hè], cả nhà em / về quê thăm ông bà.",
+    "[N Cuối ngõ], mấy bà cụ / ngồi hóng mát.", "[T Cuối tháng], mấy bà cụ / đi xem hội làng.", "[T Đầu năm], mấy bà cụ / đi lễ chùa.", "Mấy bà cụ / ngồi hóng mát rất lâu.", "[N Dưới bếp], mẹ em / đang nấu canh.",
     "[N Dưới gốc đa], mấy cụ già / ngồi đánh cờ.", "[N Trên sân thượng], bố / phơi mấy tấm chăn.", "[T Đêm qua], trời / đổ mưa rào.", "[N Bên bờ ao], mấy khóm chuối / xanh mướt.", "[T Tháng trước], lớp em / đi thăm vườn thú.",
     "[T Lúc tan học], trời / bỗng đổ mưa rất to.", "[N Trước cổng chợ], bác Năm / mở một hiệu sách nhỏ.", "[N Sau đình làng], người ta / vừa xây một cây cầu.", "Buổi sáng / là lúc vườn rau đẹp nhất.",
     "[N Giữa sân trường], cây bàng già / xoè tán lá rộng.", "[T Tối thứ Sáu], cả lớp em / đi xem múa rối nước.", "[N Trên ban công], chị Na / treo mấy giỏ hoa lan.", "[V Nhờ chăm chỉ luyện tập], Nam / đã bơi rất giỏi.",
@@ -41,7 +41,7 @@ const r = T.soatTV(K, {
   // “Nhờ” đi với kết quả tốt; trồng cây thì thêm bóng mát; được tưới nước thì cây không héo; trả ví rồi mới được khen, làm thẻ để đọc truyện
   khongHop: ["Vì được cô giáo khen, Phúc trả lại chiếc ví nhặt được.", "Để làm thẻ thư viện của trường, Minh đọc được nhiều truyện hay.", "Nhờ trời mưa to, cả nhà không đi chơi được.", "Để sân trường bớt bóng mát", "Nhờ được tưới nước đều"],
   chu: { "người": ["Bé Na", "Cô y tá"], "con vật": ["Đàn cò trắng", "Chú gà trống"], "đồ vật": ["Chiếc chuồng chim", "Chiếc đồng hồ treo tường"], "hiện tượng tự nhiên": ["Cơn mưa", "Sương sớm"] },
-  the: ["rất tốt bụng", "xanh trong và cao vút", "đã chín vàng", "rất dịu dàng với học sinh", "rất hiền hoà", "rất khôn", "nghịch ngợm và háu ăn", "xanh tốt", "trong vắt", "xanh mướt"],
+  the: ["rất tốt bụng", "xanh trong và cao vút", "đã chín vàng", "rất dịu dàng với học sinh", "rất hiền hoà", "rất khôn", "rất nghịch ngợm và háu ăn", "xanh tốt", "trong vắt", "xanh mướt"],
   chinhTa: ["sẵn sàng", "sen", "hỏi han", "vỗ về", "nhường nhịn", "dặn", "lên", "giản dị"],
   doc: [
     ["Minh thường đọc truyện cho bà nghe vào lúc nào", "Vào mỗi buổi tối", "Tối nào Minh cũng ngồi bên bà, đọc truyện cho bà nghe"], ["Vì sao Minh đọc truyện cho bà nghe", "Vì bà khó tự đọc được truyện", "mắt bà không còn nhìn rõ nữa"],
@@ -52,7 +52,7 @@ const r = T.soatTV(K, {
     ["Theo đoạn văn, đền Thượng nằm ở đâu", "Trên đỉnh núi Nghĩa Lĩnh", "lên đền Thượng trên đỉnh núi Nghĩa Lĩnh"], ["diễn ra vào mùng mười tháng ___", "ba", "Mùng mười tháng Ba âm lịch"],
     ["Tuấn thầm hứa sẽ học thật giỏi", "Tuấn biết ơn và tự hào về cha ông", "để xứng đáng với cha ông"], ["mẹ bảo Hà mang gì sang biếu ông Tư", "Mấy chiếc bánh chưng", "nồi bánh chưng vừa chín, mẹ chọn mấy chiếc nhỏ xinh"],
     ["Con cháu ông Tư không ở gần", true, "Con cháu ông đều làm ăn ở xa, mỗi năm chỉ về thăm ông được một lần"], ["Vì sao Hà muốn mời ông Tư", "Vì Hà thương ông đón Tết một mình", "Căn nhà nhỏ vắng lặng", "Ông Tư ở cuối ngõ sống một mình"],
-    ["có một cụ già sống một mình. Bạn nên làm gì", "Xin phép bố mẹ rồi sang trò chuyện với cụ"], ["Đọc lại bài thơ “Xe đạp của bố”", [false, true, true, false], "Nước sơn đã bạc màu", "Hôm mưa phùn gió buốt", "Đưa con đến cổng trường", "Bố nghe mà vui lây"],
+    ["có một cụ già sống một mình, bạn nên làm gì", "Xin phép bố mẹ rồi sang trò chuyện với cụ"], ["Đọc lại bài thơ “Xe đạp của bố”", [false, true, true, false], "Nước sơn đã bạc màu", "Hôm mưa phùn gió buốt", "Đưa con đến cổng trường", "Bố nghe mà vui lây"],
     ["Vì sao bị ướt mà bố vẫn cười", "Để con yên tâm và không lo cho bố", "Áo mưa bố nhường con", "Ướt vai, bố cười giòn"], ["ngay hôm nay bạn làm được việc nào để bố mẹ mình đỡ vất vả", "Tự gấp quần áo, soạn sách vở đi học"],
     ["Qua mấy lớp cổng cổ kính, các bạn đến đâu", "Một khu vườn rợp bóng cây", "chúng em đến một khu vườn rợp bóng cây"], ["mỗi tấm bia đá được đặt trên lưng một con ___ đá", "rùa", "trên lưng một con rùa đá"],
     ["ai cũng ngoái nhìn hàng bia đá", "Vì cảm phục người học giỏi ngày xưa", "những người đỗ tiến sĩ", "ai cũng ngoái nhìn hàng bia đá dưới mái ngói"], ["Bạn nào hiểu đúng lời cô giáo", "Hà: “Mình sẽ đọc sách đều mỗi ngày.”", "Phải chăm chỉ, kiên trì suốt nhiều năm"],

@@ -196,7 +196,7 @@ const de2 = [
   { has: "350 chiếc áo. Mỗi tuần xưởng làm việc 6 ngày. Hỏi trong 2 tuần", right: () => fmt(350 * 6 * 2) + " chiếc áo", more: (q) => assert.ok(q.o.includes(fmt(350 * (6 + 2)) + " chiếc áo") && q.o.includes(fmt(350 * 6) + " chiếc áo"), "nhiễu: cộng số ngày với số tuần; mới tính một tuần") },
   { has: "Tuổi trung bình của 5 bạn", right: () => div(9 * 5 + 33, 6) },
   { has: "6 xe tải như nhau", right: () => (400 - div(252, 6) * 9) + " thùng" },
-  { has: "Viết số tự nhiên 24 thành phân số có mẫu số là 1", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(24)) === 0 && mau(o) === 1); assert.equal(m.length, 1); return m[0]; }, more: (q) => { assert.ok(["1/24", "24/24", "48/2"].every((o) => q.o.includes(o)), "nhiễu: đổi chỗ tử số và mẫu số; mẫu số bằng tử số; bằng 24 mà mẫu số là 2"); assert.equal(cmp(P("48/2"), F(24)), 0); } },
+  { has: "Phân số nào dưới đây bằng số tự nhiên 24", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(24)) === 0); assert.equal(m.length, 1); return m[0]; }, more: (q) => assert.ok(["1/24", "24/24", "12/2"].every((o) => q.o.includes(o)), "nhiễu: đổi chỗ tử số và mẫu số; mẫu số bằng tử số; nhân 12 với 2") },
   { has: "rút gọn được thành phân số 2/5", right: (q) => { const m = q.o.filter((o) => toi(o) === "2/5"); assert.equal(m.length, 1); return m[0]; } },
   { has: "hai phân số 18/30 và 7/50", right: () => MOT(quyDong([toi("18/30"), "7/50"], 50).join(" và ")), more: () => assert.ok(50 % 30 !== 0 && 30 % 50 !== 0 && 50 % P(toi("18/30")).d === 0, "phải rút gọn trước mới quy đồng được (lớp 4: một mẫu số chia hết cho mẫu số kia)") },
   { has: "phân số nào lớn hơn 1", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(1)) > 0); assert.equal(m.length, 1); return m[0]; } },
@@ -237,7 +237,7 @@ const own = [
   { has: "Chia một số tự nhiên cho 34", right: () => 34 - 1, more: (q) => { assert.ok(q.x.includes("1 021 : 34 = 30 (dư 1)") && q.x.includes("1 053 : 34 = 30 (dư 33)")); assert.equal(34 * 30 + 1, 1021); assert.equal(34 * 30 + 33, 1053); } },
   { has: "4 368 : 52 có mấy chữ số", right: () => String(div(4368, 52)).length + " chữ số" },
   { has: "57 × 63 + 57 × 36 + 57", right: () => 57 * 63 + 57 * 36 + 57 },
-  { has: "4 hộp dây điện, mỗi hộp có 7 cuộn, mỗi cuộn dài 50 m", right: () => 50 * 7 * 4 },
+  { has: "4 thùng dây điện, mỗi thùng có 7 cuộn, mỗi cuộn dài 50 m", right: () => 50 * 7 * 4 },
   { has: "ngày thứ nhất bán 135 quyển", essay: (q) => {
     const d2 = 135 + 27, d3 = d2 - 18, tb = div(135 + d2 + d3, 3), r = rubricNums(q);
     assert.ok(q.q.includes("ít hơn ngày thứ hai 18 quyển"));
@@ -252,8 +252,8 @@ const own = [
   { has: "đi học muộn", right: (q) => { const d = day(q); return [Math.min(...d) === d[0], d.length === 4, sum(d) === 5, d[2] === 0]; } },
   { has: "Số trang sách Lan đọc trong 5 ngày", right: (q) => day(q).filter((v) => v > 12).length + " ngày" },
   { has: "tung một đồng xu 16 lần", right: (q) => {
-    const kq = /kết quả lần lượt là: ([SN, ]+?) \(/.exec(q.q)[1].split(", "), S = kq.filter((c) => c === "S").length, N = kq.length - S;
-    assert.equal(kq.length, 16); return [N === 8, S === 10, S > N, kq[1] === "N"]; } },
+    const kq = /Kết quả lần lượt là: ([^.]+)\./.exec(q.q)[1].split(", "), S = kq.filter((c) => c === "sấp").length, N = kq.filter((c) => c === "ngửa").length;
+    assert.deepEqual([kq.length, S + N], [16, 16]); return [N === 8, S === 10, S > N, kq[1] === "ngửa"]; } },
   { has: "Đội bóng lớp 4D đá 12 trận", right: (q) => ketQua(q).thắng, more: (q) => { const k = ketQua(q); assert.equal(+k.thắng + k.thua + k.hoà, 12); assert.ok(q.x.includes(`có ${k.thắng} chữ “thắng”`) && q.x.includes(`thua ${k.thua} trận, hoà ${k.hoà} trận`)); } },
   { has: "6 m dây ruy băng cắt thành 7 đoạn", right: () => str(F(6, 7)) },
   { has: "20 viên kẹo, trong đó có 9 viên vị dâu", right: () => [str(F(9, 20)) === "9/20", str(F(20 - 9, 20)) === "11/9", 20 - 9 === 11, 9 === 20 / 2] },
@@ -277,7 +277,7 @@ const own = [
     const ban = +str(mul(F(480), P("2/5"))), tien = ban * 35000, r = rubricNums(q);
     assert.deepEqual(r.slice(0, 2), [[480, 2, 5, ban, 480, 5, 2, ban], [35000, ban, tien, ban, 35000]]); assert.equal(div(480, 5) * 2, ban); essayOK(q, 3, 2); assert.ok(q.x.includes("Đáp số: " + fmt(tien) + " đồng")); } },
   { has: "chiều dài 28 cm, chiều rộng bằng 3/7 chiều dài", right: () => 28 * +str(mul(F(28), P("3/7"))) },
-  { has: "Mỗi số đo ở cột trái bằng số đo nào ở cột phải", right: () => [str(mul(F(100), P("1/5"))) + " kg", str(mul(F(60), P("2/3"))) + " phút", (4 * 100 + 9) + " dm²", str(mul(F(60), P("3/4"))) + " phút"], more: (q) => assert.equal(q.r[4], str(mul(F(1000), P("1/5"))) + " kg", "ô thừa: nhầm tạ với tấn") },
+  { has: "Mỗi số đo ở cột trái bằng số đo nào ở cột phải", right: () => [str(mul(F(60), P("2/3"))) + " phút", str(mul(F(60), P("3/4"))) + " phút", (4 * 100 + 9) + " dm²", (4 * 100 + 90) + " dm²"], more: (q) => { assert.deepEqual([...q.l], ["2/3 giờ", "3/4 giờ", "4 m² 9 dm²", "4 m² 90 dm²"]); assert.equal(q.r[4], (4 * 10 + 9) + " dm²", "ô thừa: nhầm 1 m² là 10 dm²"); } },
   { has: "3/4 thế kỉ = 25 năm", right: () => str(mul(F(100), P("3/4"))) === "25", more: () => assert.equal(str(mul(F(100), P("1/4"))), "25") },
   { has: "tấm bìa hình chữ nhật dài 6 dm, rộng 4 dm", right: () => div(6 * 10, 2) * div(4 * 10, 2), more: () => assert.equal(div(60 * 40, 2 * 2), 600) },
   { has: "chạy nhanh 3 giây", right: () => { const g = 3 * 24; return Math.floor(g / 60) + " phút " + (g % 60) + " giây"; } },
@@ -413,11 +413,11 @@ assert.deepEqual(thuLo([mine[3], gia(d1[0], "Ví dụ: 3 062 145 có chữ số 
    kia nói việc khác. ---------- */
 const chuoi = soatToan4(K, {
   emDaXem: ["nn#32"], // “em Bống”
-  loDaXem: ["ck2-de1#22 lộ đáp án ck1-nn#24: 1 tấn → 1 000 kg", "ck2-nn#41 lộ đáp án ck1-nn#24: 1 tạ → 100 kg", "ck2-nn#41 lộ đáp án ck1-nn#24: 1 m² → 100 dm²", "ck2-nn#42 lộ đáp án ck1-nn#24: 1 thế kỉ → 100 năm",
+  loDaXem: ["ck2-de1#22 lộ đáp án ck1-nn#24: 1 tấn → 1 000 kg", "ck2-nn#41 lộ đáp án ck1-nn#24: 1 m² → 100 dm²", "ck2-nn#42 lộ đáp án ck1-nn#24: 1 thế kỉ → 100 năm",
     "ck2-de1#21 lộ đáp án gk1-nn#46: 10", "ck1-de3#24 lộ đáp án ck2-de1#21: 65", "ck1-nn#25 lộ đáp án ck2-de2#21: 15",
     "ck2-nn#7 lộ đáp án gk2-nn#11: 34", "gk2-de2#2 lộ đáp án ck2-de2#4: 36", "gk2-nn#7 lộ đáp án ck2-de2#4: 36", "gk2-nn#12 lộ đáp án ck2-de2#4: 36", "gk2-nn#35 lộ đáp án ck2-de2#19: 50", "gk2-de2#14 lộ đáp án ck2-nn#12: 38",
     "ck2-nn#32 lộ đáp án ck2-de1#13: 1/12", "ck2-de2#25 lộ đáp án ck2-de1#25: 32", "ck2-nn#23 lộ đáp án ck2-nn#24: 2/3"],
-  chuLoDaXem: ["de1#1", "de1#2", "de2#2", "nn#3", "nn#4"].map((c) => `ck2-${c} lộ đáp án ck1-de1#2: Hàng triệu`).concat(["de1#21", "de1#22", "de2#22", "nn#41"].map((c) => `ck2-${c} lộ đáp án ck1-de2#19: tạ`),
+  chuLoDaXem: ["de1#1", "de1#2", "de2#2", "nn#3", "nn#4"].map((c) => `ck2-${c} lộ đáp án ck1-de1#2: Hàng triệu`).concat(["de1#21", "de1#22", "de2#22"].map((c) => `ck2-${c} lộ đáp án ck1-de2#19: tạ`),
     ["ck2-nn#17 lộ đáp án gk2-de1#18: Lớp 4B", "ck2-nn#15 lộ đáp án gk2-de2#18: Thứ Năm"])
 });
 console.log(n, "câu đã tính lại (50 câu của 2 đề cố định, " + mine.length + " câu riêng của đề ngẫu nhiên), " + chuoi + " chuỗi đẳng thức trong đề, lời giải, thang chấm; kho " + pool.questions.length + " câu; trung bình " + (essays / 400).toFixed(2) + " câu tự luận mỗi lần rút.");

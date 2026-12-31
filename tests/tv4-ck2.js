@@ -14,7 +14,7 @@ const r = T.soatTV(K, {
     "Chị Linh / cao và gầy hơn mẹ em.", "Bạn Nam / gấp chiếc thuyền giấy.",
     // Trạng ngữ chỉ phương tiện
     "[B Bằng đôi bàn tay khéo léo], chị Hoa / đã đan xong chiếc khăn len tặng mẹ.", "[B Với chiếc kính lúp nhỏ], Khôi / quan sát rõ từng đường gân trên chiếc lá.", "[B Bằng chiếc xe đạp cũ], ông Sáu / chở rau ra chợ mỗi sáng.",
-    "[B Bằng những viên gạch đỏ], các chú thợ / xây nên bức tường rào mới.", "[B Bằng những mảnh vải vụn], mẹ / khâu cho em một chiếc gối nhỏ.", "[B Bằng chiếc thuyền nan], người dân / chở lúa qua sông.",
+    "[B Bằng những viên gạch đỏ], các chú thợ xây / đã dựng xong bức tường rào mới.", "[B Bằng những mảnh vải vụn], mẹ / khâu cho em một chiếc gối nhỏ.", "[B Bằng chiếc thuyền nan], người dân / chở lúa qua sông.",
     "[B Bằng chiếc thuyền nan], người dân / gặt lúa trên đồi.", "[B Bằng chiếc liềm nhỏ], người dân / chở lúa qua sông.", "[B Bằng chiếc cuốc nhỏ], người dân / tuốt lúa ngoài sân.",
     "[B Với chiếc máy tính bảng của bố], Lan / học tiếng Anh mỗi tối.", "[T Mỗi tối], Lan / mượn chiếc máy tính bảng của bố.", "[D Để học tiếng Anh], tối nào Lan / cũng mượn máy tính bảng của bố.",
     "[V Vì có máy tính bảng], Lan / học tiếng Anh mỗi tối."
@@ -33,7 +33,7 @@ const r = T.soatTV(K, {
   doc: [
     ["Cây xoài trổ hoa vào thời gian nào", "Đầu mùa xuân", "Đầu mùa xuân, xoài trổ hoa"],
     ["Sắp xếp những điều bài đọc tả về cây xoài", ["Những chùm hoa li ti toả hương thơm dịu", "Từng chùm quả non đung đưa trên cành", "Quả lớn dần, vỏ chuyển sang vàng ươm", "Bà Hai hái những quả chín đầu mùa"]],
-    ["Vì sao bà Hai mang những quả xoài chín đầu mùa", "Vì bà quý hàng xóm, có quả ngon là muốn chia", "mang sang tặng mấy nhà hàng xóm, rồi mới để dành cho các cháu", "bà Hai ở căn nhà đầu ngõ vẫn chăm cây"], ["Bạn nên làm gì trước khi viết", "Quan sát cây nhiều lần và ghi lại điều đặc biệt"],
+    ["Vì sao bà Hai mang những quả xoài chín đầu mùa", "Vì bà quý hàng xóm và muốn chia quả ngon cho họ", "mang sang tặng mấy nhà hàng xóm, rồi mới để dành cho các cháu", "bà Hai ở căn nhà đầu ngõ vẫn chăm cây"], ["Bạn nên làm gì trước khi viết", "Quan sát cây nhiều lần và ghi lại điều đặc biệt"],
     ["chạy giữa hai hàng cây gì", "Hàng cau", "Chạy giữa hai hàng cau"], ["cho thấy điều gì về người dân trong làng", "Họ chăm chỉ làm việc từ lúc sáng sớm", "Kìa bác Ba ra ruộng", "Kìa cô Tư đi chợ", "Sớm mai em đi học"],
     ["khi gặp bác hàng xóm trên đường đi học", "Vui vẻ chào bác rồi mới đi học tiếp", "Gặp bao người chào nhau", "Nhớ lời chào rộn ràng"], ["Rùa mẹ thường bò lên bãi cát để đẻ trứng vào lúc nào", "Ban đêm", "Đêm xuống, rùa lặng lẽ bò lên bãi"],
     ["Đọc lại bài “Rùa biển về Côn Đảo”", [true, false, false, true], "dùng chân đào một cái hố sâu", "khoảng một trăm quả trứng tròn, trắng", "rùa lấp cát kín hố rồi trở về biển"],
@@ -41,7 +41,7 @@ const r = T.soatTV(K, {
     ["Nếu được đi xem rùa lên bờ đẻ trứng", "Đứng xa, giữ yên lặng và không bật đèn", "chỉ cần ánh đèn hay tiếng ồn là rùa có thể bỏ về biển"], ["Bà cụ người nước ngoài đang tìm đường đến đâu", "Một khách sạn bên hồ", "mảnh giấy ghi tên một khách sạn bên hồ"],
     ["Vì sao bà cụ tặng Bảo tấm bưu thiếp", "Vì bà biết ơn mẹ con Bảo đã giúp bà", "dẫn bà đến tận cửa khách sạn", "nói “Cảm ơn” bằng tiếng Việt"], ["Nếu gặp một du khách nước ngoài cần giúp đỡ", "Nhờ bố mẹ hoặc người lớn cùng giúp họ"],
     ["mở hội Lồng Tồng vào tháng nào", "Tháng Giêng", "Hội thường mở vào tháng Giêng"], ["Quả còn là một quả bóng nhựa", false, "Quả còn được khâu bằng vải nhiều màu, bên trong nhồi hạt bông hoặc hạt thóc"],
-    ["được coi là người khéo tay nhất hội", "Vì vòng tròn nhỏ, treo rất cao nên khó ném lọt", "một cây tre thật cao, trên ngọn treo một vòng tròn nhỏ"], ["Dựa vào cách viết của bài “Lễ hội Lồng Tồng”", "Tên, thời gian, ý nghĩa và hoạt động chính của lễ hội"],
+    ["được coi là người khéo tay nhất hội", "Vì vòng tròn nhỏ, treo rất cao nên khó ném lọt", "một cây tre thật cao, trên ngọn treo một vòng tròn nhỏ"], ["Dựa vào cách viết của bài “Lễ hội Lồng Tồng”", "Tên, thời gian, ý nghĩa, trò chơi của lễ hội"],
     ["Lớp của bạn nhỏ trồng hàng cây vào thời gian nào", "Đầu xuân", "Đầu xuân lớp em trồng"], ["Hai câu thơ “Chim về đây làm tổ / Hót vang khúc yêu thương”", "Cây lớn lên thì chim sẽ đến ở và vui hót", "Mai đây cây sẽ lớn", "Chim về đây làm tổ", "Hót vang khúc yêu thương"],
     ["Bạn nhỏ ước “ai cũng trồng cây xanh”", "Cùng bạn trồng cây rồi chăm tưới cho cây lớn", "Ai cũng trồng cây xanh"], ["nước từ thượng nguồn sông ___", "Mê Công", "thượng nguồn sông Mê Công đổ về"],
     ["Đọc lại bài “Mùa nước nổi”", [false, true, true, false], "chỉ còn một màu nước bạc", "Sáng sớm, ông ngoại chống xuồng ra đồng thăm lưới", "ngồi trước mũi xuồng, ngắm những bông súng tím nở giữa đồng"],
