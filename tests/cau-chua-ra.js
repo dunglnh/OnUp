@@ -30,6 +30,7 @@ const DA_RA = [
   { khoi: 6, ma: "824d826e1e14ea0bccfde88e6a167e2cf90d0ec0", phien: "RS6-2 (PR #595)", mon: ["van", "ta", "gdcd"], ki: ["gk2", "ck2"] },
   { khoi: 6, ma: "dcb7d0331e093d973fa2d5f1916d5cedabbda0bf", phien: "RS6-3 (PR #597)", mon: ["khtn", "lsdl"], ki: ["gk2", "ck2"] },
   { khoi: 4, ma: "16631f9e5142b6ddc7f470f6d5886b14c2f440f2", phien: "RS4-1 (PR #598)", mon: ["toan", "tv"], ki: ["gk2", "ck2"] },
+  { khoi: 4, ma: "7bfe5c5b8370883004fd68aea2d0748c4a6ba038", phien: "RS4-2 (PR #599)", mon: ["khoahoc", "lsdl", "tin", "congnghe", "ta"], ki: ["ck2"] },
 ];
 
 const git = (...a) => spawnSync("git", a, { cwd: D.ROOT, encoding: "utf8", maxBuffer: 256 << 20 });
