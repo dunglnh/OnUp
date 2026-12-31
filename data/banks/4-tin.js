@@ -200,7 +200,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
      Hình: khối lệnh Scratch vẽ mỗi lệnh một hình chữ nhật bo góc tô theo màu nhóm lệnh (Sự kiện sun-soft, Chuyển động acc-soft, Điều
      khiển bad-soft, Hiển thị moc-soft, Bút vẽ ok-soft), lệnh “Khi bấm vào” có lá cờ xanh vẽ bằng line và polygon; lệnh để rời vẽ
      lệch sang phải, cách khối. tests/tin-congnghe4-ck2.js đọc lại hình, chạy thử khối lệnh, tính lại các câu có phép tính và dò lộ
-     đáp án. Phiên RS4-2 (rà soát đợt 2) sửa 46 câu, thêm hai hình: khối lệnh có một lệnh để rời, bốn nút của thanh điều khiển video. */
+     đáp án. Phiên RS4-2 (rà soát đợt 2) sửa 47 câu, thêm hai hình: khối lệnh có một lệnh để rời, bốn nút của thanh điều khiển video. */
   "tin4-ck2-de1": {
     note: "Cuối năm học (sách Kết nối tri thức, Tin học 4, Bài 10–16): soạn thảo, chỉnh sửa văn bản; đa phương tiện, luyện gõ bàn phím; chương trình máy tính, lập trình trực quan với Scratch. Trường kiểm tra khác phạm vi này thì xem đề cương của trường.",
     questions: [
@@ -300,7 +300,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         x: "Mở từ máy tính để chọn tệp đã có trên máy. Lưu về máy tính là cất chương trình đang làm thành tệp, Mới là bắt đầu một chương trình trống; Chỉnh sửa không nằm trong bảng chọn Tập tin.", lv: 1 },
       { topic: "Chương trình máy tính", type: "mc", q: "Bạn chơi xong trò chơi và đóng phần mềm Scratch. Một hộp thoại hiện ra hỏi bạn có muốn rời khỏi phần mềm không. Muốn thoát hẳn, bạn chọn nút nào?",
         o: ["Leave", "Stay", "Load", "Share"],
-        x: "Chọn Leave thì thoát khỏi phần mềm Scratch. Chọn Stay thì vẫn ở lại màn hình Scratch.", lv: 1 },
+        x: "Leave nghĩa là rời đi: chọn nút này thì phần mềm Scratch đóng lại. Stay nghĩa là ở lại: chọn nút này thì bạn vẫn ở màn hình Scratch.", lv: 1 },
       { topic: "Chương trình máy tính", type: "mc", q: "Vùng tạo chương trình của Scratch đang trống. Bạn cần đưa gì vào đó để chú mèo biết đi, biết nói?",
         o: ["Các lệnh lấy từ nhóm lệnh", "Các nhân vật lấy từ thư viện", "Các phông nền lấy từ thư viện", "Các tệp ảnh có sẵn trong máy"],
         x: "Nhân vật chỉ làm theo các lệnh được kéo vào vùng tạo chương trình và ghép lại với nhau. Thêm nhân vật, đổi phông nền thì làm ở những vùng khác trên màn hình Scratch.", lv: 1 },
