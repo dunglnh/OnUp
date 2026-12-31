@@ -231,6 +231,8 @@ const TRANG = { good: "well", beautiful: "beautifully", fast: "fast", hard: "har
 const diBang = ({ xa, buyt }) => (!xa ? "on foot" : buyt ? "by bus" : "by taxi");
 // ý kiến về nơi chốn (Book map Unit 19)
 const Y_KIEN = { quiet: "peaceful", "fun games": "exciting", "very, very good": "fantastic" };
+// tháng → mùa ở Hà Nội (bài hát, bài đọc của Unit 16), chỗ đau → nơi cần đến (đau răng: dentist, chỗ khác: doctor), chân mỏi thì nghỉ
+const THANG_MUA = { March: "spring" }, NOI_KHAM = (cho) => (/^(tooth|teeth)$/.test(cho) ? "dentist" : "doctor"), NGHI = ["go to bed early", "have a rest"];
 // đúng/sai của câu theo dữ liệu: đúng một lựa chọn đúng → lựa chọn đó phải đứng đầu
 const motDung = (q, dung) => { const d = q.o.filter(dung); assert.equal(d.length, 1, ten.get(q) + ": cần đúng một lựa chọn đúng, có " + d.length + " (" + d.join(" | ") + ")"); return d[0]; };
 const docBang = (s) => { const r = {}; s.split("; ").forEach((x) => { const m = /^(\w+) – (.+)$/.exec(x.trim()); assert.ok(m, "đọc được bảng: " + x); r[m[1]] = m[2].split(", "); }); return r; };
@@ -347,51 +349,52 @@ const CHECKS = [
     && /^(Visit|Go|Join|Practise) [a-z -]+\.$/.test(q.r[1]) && /^Who are you going with\?$/.test(q.l[2]) && /^With my [a-z]+\.$/.test(q.r[2]) && !/^(Visit|Go|Join|With)/.test(q.r[3]) ? q.r[0] : null) },
   /* Phiên BS4-5-ta: 34 câu riêng bổ sung (ô ghi ở THEM, phần ma trận) */
   // Unit 11
-  { has: "did your family go to Phu Quoc? – Last summer.", right: (q) => (/– Last summer\.$/.test(q.q) ? "When" : null) },
+  { has: "did your parents take this photo in Sa Pa?", right: (q) => (/– Last December\.$/.test(q.q) ? "When" : null) },
   // Unit 12
-  { has: "They're red flowers, and my mum likes them.", right: (q) => motDung(q, (o) => HOA.includes(o)) },
-  { has: "My friend Lan will have a ___ at her house at Tet.", right: (q) => motDung(q, (o) => /party$/.test(o)) },
-  { match: "What will you do for Tet?", right: (q) => (/^I'll [a-z ]+\.$/.test(q.r[0]) && /^Will your brother /.test(q.l[1]) && q.r[1] === "Yes, he will."
-    && /^Do you like /.test(q.l[2]) && q.r[2] === "Yes, I love it." && !/^(I'll|Yes, he|Yes, I)/.test(q.r[3]) ? q.r[0] : null) },
-  { has: "Tet is coming soon. My parents ___ a lot of food", right: (q) => motDung(q, (o) => /^will [a-z]+$/.test(o)) },
+  { has: "My mum loves red flowers, so we always buy some ___ for Tet.", right: (q) => motDung(q, (o) => HOA.includes(o)) },
+  { has: "It's Tet, and there's a ___ at Lan's house this evening.", right: (q) => motDung(q, (o) => /party$/.test(o)) },
+  { match: "When will you clean your room?", right: (q) => (/^On [A-Z][a-z]+day morning\.$/.test(q.r[0]) && /^Who will /.test(q.l[1]) && /^My \w+ and I\.$/.test(q.r[1])
+    && /^Will your sister /.test(q.l[2]) && q.r[2] === "Yes, she will." && !/^(On|My)|will\.$/.test(q.r[3]) ? q.r[0] : null) },
+  { has: "Tet is next week. Tomorrow, my parents ___ some cakes", right: (q) => motDung(q, (o) => /^will [a-z]+$/.test(o)) },
   // Unit 13
-  { has: "Mangoes, grapes and bananas are ___.", right: (q) => (q.q.split(" are ")[0].replace(/ and /, ", ").split(", ").every((f) => QUA.includes(f.toLowerCase())) ? "fruit" : null) },
-  { has: "We'll eat fish and ___.", right: (q) => motDung(q, (o) => DO_AN.includes(o)) },
-  { order: "We", right: (q) => (q.o.join(" ") === "We will have a party at Mid-Autumn Festival." ? q.o[0] : null) },
-  { has: "Children's Day is in June, and Teachers' Day is in November.", right: (q) => { const t = /It's (\w+) now/.exec(q.q)[1]; return Object.keys(THANG).find((d) => THANG[d] === t) + "."; } },
+  { has: "At our class party, we'll have pizza, water and some ___.", right: (q) => { const mang = [...q.q.matchAll(/will bring (\w+)/g)].map((m) => m[1]); return mang.length === 2 && mang.every((f) => QUA.includes(f)) ? "fruit" : null; } },
+  { has: "My sister will ___ a party at home on Saturday.", right: (q) => motDung(q, (o) => o === "have") }, // have a party (tr. 18)
+  { order: "Our class", right: (q) => (/^Our class will [a-z ]+ at Mid-Autumn Festival\.$/.test(q.o.join(" ")) && q.o[1] === "will" && !goc(q.o[2].split(" ")[0]) ? q.o[0] : null) },
+  { has: "Children's Day is in June, and Teachers' Day is in November.", right: (q) => { const T = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const nay = /It's (\w+) now\. Which special day will we have next month\?$/.exec(q.q)[1], sau = T[(T.indexOf(nay) + 1) % 12]; return Object.keys(THANG).find((d) => THANG[d] === sau) + "."; } },
   // Unit 14
-  { has: "How often does Mai drink milk?", right: (q) => hoa(TAN(/every morning/.test(q.q) ? 7 : 0)) + "." },
+  { has: "How often does Mai drink milk?", right: (q) => motDung(q, (o) => [1, 2, 3, 7].map((n) => hoa(TAN(n)) + ".").includes(o)) },
   // Unit 15
-  { has: "You should ___ your teeth every morning and evening.", right: () => "brush" },
-  { has: "– I don't feel well, Mum. – You should go to the ___.", right: () => "doctor" },
+  { has: "– I want to have good, strong teeth. – You should ___ every morning and evening.", right: (q) => motDung(q, (o) => o === "brush them") },
+  { has: "– My ear hurts a lot, Mum. – You should go to the ___.", right: (q) => NOI_KHAM(/My (\w+) hurts/.exec(q.q)[1]) },
   { has: "I can't go to school today. – ___", right: (q) => motDung(q, (o) => o === "I'm sorry to hear that.") },
-  { has: "– I have a sore throat. What should I do? – You should ___.", right: () => KHUYEN["sore throat"] },
+  { has: "– I walked ten kilometres today, and now my legs hurt. – You should ___.", right: (q) => motDung(q, (o) => NGHI.includes(o)) },
   // Unit 16
-  { has: "In Ha Noi, ___ is warm", right: () => Object.keys(MUA).find((m) => MUA[m] === "warm") },
-  { has: "Which one do we wear on our legs?", right: () => "trousers" },
-  { has: "Ben lives in Sydney. What does he usually wear in December?", right: (q) => hoa(/it's (\w+) in Sydney/.exec(q.q)[1]) + " clothes." },
+  { has: "It's March in Ha Noi. It's warm", right: (q) => { const m = THANG_MUA[/It's (\w+) in Ha Noi/.exec(q.q)[1]]; assert.ok(new RegExp("It's " + MUA[m] + ",").test(q.q)); return hoa(m) + "."; } },
+  { has: "What do we wear on our legs?", right: (q) => motDung(q, (o) => o === "Trousers.") },
+  { has: "Linh lives in Ho Chi Minh City. What does she usually wear in January?", right: (q) => (/it's hot and sunny in Ho Chi Minh City/.test(q.q) ? motDung(q, (o) => !AM.some((x) => o.includes(x))) : null) },
   { has: "Who is in a cold place?", right: (q) => { const ai = {};
-    q.q.replace(/(\w+) wears (?:an? )?([\w-]+) and (?:an? )?([\w-]+)/g, (_, ai0, a, b) => (ai[ai0] = [a, b]));
-    const lanh = Object.keys(ai).filter((t) => ai[t].every((x) => AM.includes(x))); assert.equal(lanh.length, 1, "đúng một người mặc đồ ấm"); return lanh[0] + "."; } },
+    q.q.replace(/(\w+) is wearing (?:an? )?([\w-]+) and (?:an? )?([\w-]+)/g, (_, ai0, a, b) => (ai[ai0] = [a, b])); assert.equal(Object.keys(ai).length, 4, "đọc được bốn bạn");
+    const lanh = Object.keys(ai).filter((t) => ai[t].some((x) => ["coat", "jumper"].includes(x))); assert.equal(lanh.length, 1, "đúng một người mặc áo ấm"); return lanh[0] + "."; } },
   // Unit 17
   { has: "There are seven ___ in the story of Snow White.", right: () => TRUYEN["Snow White"].split(" ")[1] },
   { has: "My dad works from morning to evening. He works very ___.", right: () => TRANG.hard },
-  { has: "– What are you reading? – ___", right: (q) => motDung(q, (o) => { const m = /^The (\w+) and the (\w+)\.$/.exec(o); return !!m && TRUYEN[m[1].toLowerCase()] === m[2].toLowerCase(); }) },
-  { has: "– Which character do you like? – ___ She's very kind.", right: (q) => motDung(q, (o) => /^I like [A-Z]/.test(o) && Object.keys(TRUYEN).some((k) => o.includes(k))) },
+  { has: "– What are you reading, Nam? – ___", right: (q) => motDung(q, (o) => /^A story about [a-z ]+\.$/.test(o)) },
+  { has: "Which character do you like? – ___ He's very clever.", right: (q) => { const m = /The story is about a (\w+) and a (\w+)\./.exec(q.q); return motDung(q, (o) => [m[1], m[2]].some((c) => o === `I like the ${c}.`)); } },
   // Unit 18
   { has: "How can Tom get to Viet Nam from London?", right: (q) => (/very, very far/.test(q.q) ? "By plane." : null) },
-  { has: "How can I get to Phu Quoc? There's no bridge to it.", right: (q) => (/no bridge/.test(q.q) ? "By boat." : null) },
+  { has: "There's a small island in the lake, and there's no bridge to it.", right: (q) => (/no bridge/.test(q.q) ? "By boat." : null) },
   { has: "How can Hai get to school?", right: (q) => { const xa = /far from his house/.test(q.q), buyt = !/no bus/.test(q.q), oto = /goes there by car/.test(q.q);
     return motDung(q, (o) => { const m = /^(By car|On foot|By bus) with /.exec(o); assert.ok(m, ten.get(q) + ": đọc được ý “" + o + "”");
       return m[1] === "By car" ? xa && !buyt && oto : m[1] === "On foot" ? !xa : buyt; }); } },
-  { has: "Where does Mai want to visit?", right: (q) => (/Mai likes water parks/.test(q.q) ? "Dam Sen Water Park." : null) },
+  { has: "Mai likes swimming and playing games outside. Where does she want to visit?", right: (q) => { q.o.forEach((o) => assert.ok(q.q.includes(o.replace(/^The/, "the").replace(/\.$/, "")), "nơi có trong đề: " + o)); return motDung(q, (o) => /water park/.test(o)); } },
   // Unit 19
-  { has: "The water park is very, very good. I think it's ___!", right: () => Y_KIEN["very, very good"] },
-  { has: "Ba Na ___ is a famous place near Da Nang.", right: () => NOI["Ba Na"] },
-  { order: "Do you think", right: (q) => (q.o.join(" ") === "Do you think the museum is interesting?" ? q.o[0] : null) },
+  { has: "Which word means “very, very good”?", right: () => Y_KIEN["very, very good"] },
+  { has: "It's cool in summer at Ba Na ___ in Da Nang", right: () => NOI["Ba Na"] },
+  { order: "Do your friends", right: (q) => (/^Do your friends think the [a-z ]+ is an? [a-z]+ place\?$/.test(q.o.join(" ")) ? q.o[0] : null) },
   { has: "Can Mai walk there?", right: (q) => (+/about (\d+) kilometres/.exec(q.q)[1] > 5 ? "No, she can't. It's too far." : "Yes, she can. It's near.") },
   // Unit 20
-  { has: "We can see a lot of fish at the ___.", right: () => "aquarium" },
+  { has: "walk under tall trees and listen to the birds in the ___.", right: (q) => motDung(q, (o) => o === "forest") },
   { has: "My Khe ___ in Da Nang", right: () => NOI["My Khe"] },
   { has: "Have a good time! – ___", right: () => "Thank you." },
   { has: "Are you going to visit Hoi An this summer?", right: (q) => (/I'm going to visit Hue\./.test(q.q) ? "No, I'm not." : "Yes, I am.") },
@@ -543,7 +546,15 @@ const DA_XEM = ["ck2-de1#18 → ck2-de1#17: on foot", "ck2-de2#18 → ck2-de1#17
   "ck2-ngau-nhien#37 → ck2-de1#12: should go to", "ck2-ngau-nhien#37 → ck2-de1#12: go to the", "ck2-ngau-nhien#40 → ck2-de1#13: autumn",
   "ck2-de1#14 → ck2-ngau-nhien#41: trousers", "ck2-ngau-nhien#42 → ck2-de2#13: jumper", "ck2-de1#16 → ck2-ngau-nhien#45: hard",
   "ck2-ngau-nhien#48 → ck2-de1#17: on foot", "ck2-ngau-nhien#49 → ck2-de2#18: get to the", "ck2-ngau-nhien#50 → ck2-de1#17: on foot",
-  "ck2-de1#21 → ck2-ngau-nhien#56: aquarium", "ck2-ngau-nhien#56 → ck2-de1#21: cave", "ck2-de2#21 → ck2-ngau-nhien#56: aquarium"];
+  "ck2-ngau-nhien#56 → ck2-de1#21: cave",
+  // Phiên RS5-2 (câu viết lại, đã xem tay): từ chung (have, hot, well), tên nơi, áo quần có ở câu khác; spring trong spring rolls; forest là chỗ
+  // cắm trại, chỗ ở của hai con vật, không nói tới chim; to the dentist là lựa chọn sai của câu giữ răng (không nói đau răng thì đi đâu)
+  "ck2-ngau-nhien#42 → ck2-ngau-nhien#13: hot", "ck2-ngau-nhien#42 → ck2-ngau-nhien#18: ho chi minh city", "ck2-ngau-nhien#7 → ck2-ngau-nhien#32: have",
+  "ck2-ngau-nhien#31 → ck2-ngau-nhien#32: have", "ck2-ngau-nhien#34 → ck2-ngau-nhien#32: have", "ck2-de1#7 → ck2-ngau-nhien#32: have",
+  "ck2-de2#6 → ck2-ngau-nhien#32: have", "ck2-ngau-nhien#27 → ck2-ngau-nhien#40: spring", "ck2-ngau-nhien#43 → ck2-ngau-nhien#42: a blous and",
+  "ck2-de1#14 → ck2-ngau-nhien#42: a blous and", "ck2-de2#18 → ck2-ngau-nhien#51: the water park", "ck2-de2#16 → ck2-ngau-nhien#56: forest",
+  "ck2-de2#21 → ck2-ngau-nhien#56: forest", "ck2-ngau-nhien#36 → ck2-de1#12: to the dentist", "ck2-ngau-nhien#29 → ck2-de2#9: yes she does",
+  "ck2-ngau-nhien#38 → ck2-de2#15: well"];
 assert.deepEqual(lo.filter((s) => !DA_XEM.includes(s)), [], "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
@@ -630,12 +641,12 @@ if (SACH.length) {
   assert.deepEqual(thieuBM, [], "từ chép ở BOOK_MAP phải có trong chữ OCR của Book map (tr. 4–5)");
   // từ vựng là đáp án (bảng TU): có trong trang của đúng Unit (cộng Wordlist, Book map của Unit đó)
   const TU = { 11: ["souvenirs", "Bay", "When"], 12: ["decorate", "banh chung", "fireworks", "roses", "New Year party", "will buy"],
-    13: ["Teachers' Day", "milk tea", "burgers", "fruit", "chips"], 14: ["yoga", "vegetables", "exercise"],
-    15: ["headache", "stomach ache", "medicine", "brush", "doctor", "drink warm water"], 16: ["autumn", "jumper", "hot", "spring", "trousers"],
+    13: ["Teachers' Day", "milk tea", "burgers", "fruit", "have"], 14: ["yoga", "vegetables", "exercise"],
+    15: ["headache", "stomach ache", "medicine", "brush them", "doctor"], 16: ["autumn", "jumper", "hot", "spring", "trousers"],
     17: ["hare", "well", "grasshopper", "beautifully", "fast", "dwarfs", "hard"], 19: ["peaceful", "exciting", "fantastic", "Hills"],
-    20: ["Cave", "go camping", "join", "aquarium", "Beach"] };
+    20: ["Cave", "go camping", "join", "forest", "Beach"] };
   const chuUnit = (u) => (trangDen(BAT_DAU[u - 11], BAT_DAU[u - 10]) + " " + WORDLIST + " " + BOOK_MAP[u]).toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ");
-  Object.entries(TU).forEach(([u, ws]) => { const c = chuUnit(+u); ws.forEach((t) => assert.ok(c.includes(t.toLowerCase().replace(/ing$/, "").replace(/!$/, "")), `từ “${t}” không có trong trang của Unit ${u}`)); });
+  Object.entries(TU).forEach(([u, ws]) => { const c = chuUnit(+u); ws.forEach((t) => assert.ok(c.includes(t.toLowerCase().replace(/ing$/, "").replace(/!$/, "").replace(/ them$/, "")), `từ “${t}” không có trong trang của Unit ${u}`)); });
   kho.filter((q) => unitOf(q) && (q.type === "mc" || q.type === "fill")).forEach((q) => {
     const d = q.type === "mc" ? q.o[0] : q.ans[0];
     if (/^[A-Za-z!' ]+$/.test(d) && d.split(" ").length <= 3 && !/'s$/.test(d) && !/^(No|Yes|She|He|We|They|It|I)\b/.test(d) && !Object.values(PAST).includes(d) && !/^(shouldn't|won't|didn't)$/.test(d))
@@ -655,6 +666,8 @@ if (SACH.length) {
   const hocDen = (u) => { const s = tuSach(trangDen(6, u ? BAT_DAU[u - 10] : 76) + " " + Object.entries(BOOK_MAP).filter(([k]) => !u || +k <= u).map(([, v]) => v).join(" ") + " " + BM1 + " " + (u ? "" : WORDLIST));
     L4.forEach((w) => s.add(w)); TAP1.forEach((w) => s.add(w)); LOP3.concat(META, NAMES).forEach((w) => s.add(w)); return s; };
   const HOC = { 0: hocDen(0) }; for (let u = 11; u <= 20; u++) HOC[u] = hocDen(u);
+  // chữ có trong trang mà OCR bỏ sót, đã xem ảnh trang: island (ô giữa của bảng Tic-Tac-Toe, bài 6 tr. 55, Unit 18)
+  const TRONG_ANH = { 18: ["island"] }; Object.entries(TRONG_ANH).forEach(([k, ws]) => { for (let u = +k; u <= 20; u++) ws.forEach((w) => HOC[u].add(w)); });
   const bien = (w) => { const r = [w];
     if (/n't$/.test(w)) r.push(w === "can't" ? "can" : w === "won't" ? "will" : w.replace(/n't$/, ""), "not");
     if (/'(s|m|re|d|ll|ve)$/.test(w)) r.push(w.replace(/'(s|m|re|d|ll|ve)$/, ""));

@@ -350,11 +350,11 @@ const CHECKS = [
   } },
   /* Phiên BS4-9-hk1-ta: 34 câu riêng bổ sung (ô ghi ở THEM, phần ma trận) */
   // Unit 1
-  { has: "I love my ___.", right: (q) => { const LOAI = { pets: ["cat", "dog", "rabbit"], toys: ["ball", "doll", "kite"], sandwiches: [], teachers: [] }, co = q.q.match(/\b(cat|dog|rabbit|ball|doll|kite)(?=s?\b)/g);
+  { has: "Bill's family has three ___: a parrot and two goldfish.", right: (q) => { const LOAI = { pets: ["parrot", "goldfish", "cat", "dog", "rabbit"], birds: ["parrot"], dogs: ["dog"], dolphins: [] }, co = q.q.match(/\b(cat|dog|rabbit|parrot|goldfish)\b/g);
     assert.ok(co.length >= 2); return motDung(q, (o) => co.every((x) => LOAI[o].includes(x))); } },
-  { has: "but my friends ___ me", right: (q) => { const m = /^My name's ((?:[A-Z][a-z]+ )+)([A-Z][a-z]+), but my friends ___ me ([A-Z][a-z]+)\.$/.exec(q.q); return m && m[2] === m[3] ? motDung(q, (o) => o === "call") : null; } },
+  { has: "We have a little white cat. We ___ her Lucy.", right: (q) => motDung(q, (o) => o === "call") },
   { has: "– My favourite drink is milk. ___", right: (q) => (/– I like (orange juice|water|milk)\.$/.test(q.q) ? motDung(q, (o) => o === "And you?") : null) },
-  { order: "What's your", right: (q) => (/^What's your \w+ (sister|brother)'s favourite (colour|food|sport|animal|subject)\?$/.test(q.o.join(" ")) ? q.o[0] : null) },
+  { order: "What", right: (q) => (/^What is your \w+ (sister|brother)'s favourite (colour|food|sport|animal|subject)\?$/.test(q.o.join(" ")) ? q.o[0] : null) },
   // Unit 2: số nhà ba chữ số đọc từng chữ số (Wordlist: 116 là one one six), số căn hộ và số nhà
   { has: "What number is her house?", right: (q) => /^\w+ lives at ((?:[a-z]+ )+)[A-Z]/.exec(q.q)[1].trim().split(" ").map((w) => { const n = SO.indexOf(w); assert.ok(n > 0 && n < 10); return n; }).join("") },
   { has: "about five ___ from the city centre", right: (q) => motDung(q, (o) => ["kilometres", "metres"].includes(o)) },
@@ -367,16 +367,16 @@ const CHECKS = [
       assert.fail(ten.get(q) + ": chưa đọc được lựa chọn “" + o + "”"); }); } },
   // Unit 3
   { match: "Lucy is from Britain. She's", right: (q) => (q.l.every((l, i) => { const m = /^\w+ is from ([A-Z][A-Za-z ]+)\. (He|She)'s$/.exec(l); return m && q.r[i] === NAT[m[1]] + "."; }) && !q.l.some((l) => q.r[3] === NAT[/from ([^.]+)\./.exec(l)[1]] + ".") ? q.r[0] : null) },
-  { has: "– Is your friend Tony friendly?", right: (q) => (/All the pupils in my class like Tony\.$/.test(q.q) ? motDung(q, (o) => o === "Yes, he is.") : null) },
+  { has: "– Is your friend Tony friendly?", right: (q) => (/He says hello to all the pupils in my school\.$/.test(q.q) ? motDung(q, (o) => o === "Yes, he is.") : null) },
   { has: "– Why do you think Tom is very helpful? – ___", right: (q) => motDung(q, (o) => /^Because he (cleans|cooks|washes|helps) [a-z ]+ (with|for) his \w+\.$/.test(o)) },
-  { order: "Our new English teacher", right: (q) => { const m = /^Our new English teacher is (\w+) and (\w+)\.$/.exec(q.o.join(" ")); return m && m[1] !== m[2] && [m[1], m[2]].every((x) => Object.keys(TINH_CACH).includes(x)) ? q.o[0] : null; } },
+  { order: "My friend", right: (q) => { const m = /^My friend from (\w+) is (\w+) and very (\w+)\.$/.exec(q.o.join(" ")); return m && NAT[m[1]] && m[2] !== m[3] && [m[2], m[3]].every((x) => Object.keys(TINH_CACH).includes(x)) ? q.o[0] : null; } },
   // Unit 4
   { match: "What do you like doing in your free time?", right: (q) => (/^I like \w+ing /.test(q.r[0]) && q.l[1] === "What do you do at the weekend?" && /^I [a-z ]+ on (Saturdays|Sundays)\.$/.test(q.r[1])
     && q.l[2] === "Do you like roller skating?" && /^No\. I can't roller skate\.$/.test(q.r[2]) && /^She /.test(q.r[3]) ? q.r[0] : null) },
   // Unit 5
   { has: "Mr Hung works with a big red truck.", right: (q) => (/a lot of water in it/.test(q.q) && /helps people/.test(q.q) ? motDung(q, (o) => o === "firefighter") : null) },
-  { has: "My mother is a nurse. She works in a ___.", right: (q) => motDung(q, (o) => (VIEC_NGHE["work in a " + o] || []).includes("nurse")) },
-  { has: "– Would you like to be a farmer, Tom? – ___", right: (q) => (/I'd like to work in an office\.$/.test(q.q) ? "No, I wouldn't." : null) },
+  { has: "– Where do nurses work? – They work in a ___.", right: (q) => motDung(q, (o) => (VIEC_NGHE["work in a " + o] || []).includes("nurse")) },
+  { has: "– Would your brother like to be a farmer? – ___", right: (q) => (/He likes growing rice\.$/.test(q.q) ? motDung(q, (o) => o === "Yes, he would.") : null) },
   { has: "Look at the survey about future jobs", right: (q) => { const nghe = {}; /jobs: ([^.]+)\./.exec(q.q)[1].split("; ").forEach((s) => { const [ai, n] = s.split(" – "); nghe[ai] = n; });
     return q.o.map((o) => { const m = /^(\w+)(?: and (\w+))? would like to ([a-z ]+)\.$/.exec(o); assert.ok(m && VIEC_NGHE[m[3]], ten.get(q) + ": đọc được ý “" + o + "”");
       return [m[1], m[2]].filter(Boolean).every((ai) => { assert.ok(nghe[ai]); return VIEC_NGHE[m[3]].includes(nghe[ai]); }); }); } },
@@ -388,7 +388,7 @@ const CHECKS = [
     return motDung(q, (o) => { assert.ok(so.left.concat(so.right).includes(o), "lựa chọn “" + o + "” không có trong sơ đồ"); return o === day[i + 1]; }); } },
   { order: "Nick: Hello, Ms Hoa. I can't find the English room.", right: (q) => ([/can't find the English room\.$/, / It isn't on this floor\. Go (upstairs|downstairs), Nick\.$/, / on the left or on the right\?$/, /: On the (left|right)\. Look for the \w+ door\.$/, / Thanks a lot, Ms Hoa\.$/].every((r, i) => r.test(q.o[i])) ? q.o[0] : null) },
   // Unit 7
-  { has: "– ___ – Because she thinks it's fun.", right: (q) => motDung(q, (o) => /^Why does [A-Z]\w+ like \w+ing\?$/.test(o)) },
+  { has: "– What school activities ___ Mai and Duc like?", right: (q) => (/___ [A-Z]\w+ and [A-Z]\w+ like\? – They like /.test(q.q) ? motDung(q, (o) => o === "do") : null) }, // hai người → do
   { order: "My sister", right: (q) => (/^My sister thinks \w+ing \w+ is (a lot of fun|very useful)\.$/.test(q.o.join(" ")) ? q.o[0] : null) },
   { has: "The pupils in Class 5C are working in groups.", right: (q) => (/making a big poster/.test(q.q) ? motDung(q, (o) => /^They're doing a project\.$/.test(o)) : null) },
   { has: "Look at the survey of Class 5A.", right: (q) => { const so = {}; /activity: ([^.]+)\. Is each/.exec(q.q)[1].split("; ").forEach((s) => { const m = /^([a-z ]+) – (\d+) pupils$/.exec(s); so[m[1]] = +m[2]; });
@@ -399,19 +399,19 @@ const CHECKS = [
       assert.fail(ten.get(q) + ": chưa đọc được ý “" + o + "”"); }); } },
   // Unit 8
   { has: "I want to put this photo in my notebook.", right: (q) => motDung(q, (o) => o === "glue stick") },
-  { has: "– Mum, where's my school bag?", right: (q) => (/Look! It's ___ you, on the table\.$/.test(q.q) ? motDung(q, (o) => o === "in front of") : null) },
+  { has: "– I can't see the board. – Oh, Minh is sitting ___ you", right: (q) => (/he's very tall\.$/.test(q.q) ? motDung(q, (o) => o === "in front of") : null) },
   { has: "– Is this ruler Nam's or Hoa's?", right: (q) => motDung(q, (o) => /^It's (Nam|Hoa)'s\.$/.test(o)) },
-  { order: "Are the", right: (q) => (/^Are the \w+s (on|in|under|above|beside) (the|your) [a-z' ]+\?$/.test(q.o.join(" ")) ? q.o[0] : null) },
+  { order: "Are", right: (q) => (/^Are the \w+s (on|under|above|beside) the [a-z' ]+ or in the [a-z]+\?$/.test(q.o.join(" ")) ? q.o[0] : null) },
   // Unit 9
   { match: "Where were you yesterday?", right: (q) => (/^In [A-Z][A-Za-z ]+\.$/.test(q.r[0]) && q.l[1] === "What did you do there?" && new RegExp("^We (" + Object.values(PAST).join("|") + ") [a-z ]+\\.$").test(q.r[1])
-    && /^Were you [a-z ]+\?$/.test(q.l[2]) && q.r[2] === "Yes, we were." && q.r[3] === "Yes, we are." ? q.r[0] : null) },
+    && q.l[2] === "Who was with you?" && /^My [a-z]+\.$/.test(q.r[2]) && !/^(In|At|We|My) /.test(q.r[3]) ? q.r[0] : null) },
   // Unit 10
   { has: "small shops at Ben Thanh ___.", right: () => NOI["Ben Thanh"] },
   { has: "– ___ did they go on the school trip? – To Thu Le Zoo.", right: () => "Where" },
   { order: "Our bus arrived at the zoo at 8 a.m.", right: (q) => { // mốc giờ của từng câu: 8 a.m. → 8, in the morning → 9, at noon → 12, after lunch → 13, 4 p.m. → 16
     const gio = q.o.map((o) => { const m = /at (\d+) (a|p)\.m\.$/.exec(o); return m ? +m[1] % 12 + (m[2] === "p" ? 12 : 0) : /^In the morning, /.test(o) ? 9 : /^At noon, /.test(o) ? 12 : /^After lunch, /.test(o) ? 13 : null; });
     return gio.every((g, i) => g !== null && (!i || g > gio[i - 1])) ? q.o[0] : null; } },
-  { has: "famous buildings in the mountains near Da Nang", right: (q) => motDung(q, (o) => o === "Ba Na Hills") },
+  { has: "visited a famous place in the mountains in Da Nang", right: (q) => motDung(q, (o) => o === "Ba Na Hills") },
   // Reading: đáp án lấy từ chữ của đoạn đọc
   { has: "Where does Khoa's family live?", right: (q) => (PSG.khoa.text.includes("lives " + q.o[0].replace(/^In/, "in").replace(/\.$/, "")) ? q.o[0] : null) },
   { has: "Jack is from Australia.", right: () => new RegExp("he's " + NAT.Australia).test(PSG.khoa.text) },
@@ -622,7 +622,7 @@ if (SACH.length) {
   assert.deepEqual(thieuBM, [], "từ chép ở BOOK_MAP phải có trong chữ OCR của Book map (tr. 4–5)");
   // từ vựng là đáp án (bảng TU): có trong trang của đúng Unit (cộng Wordlist, Book map của Unit đó)
   const TU = { 1: ["animal", "sport", "countryside", "sandwich", "pets", "call"], 2: ["address", "kilometres"], 3: ["Japanese", "Malaysian", "nationality", "active", "clever"], 4: ["surfing", "violin", "water"],
-    5: ["dentist", "reporter", "gardener", "firefighter", "hospital"], 6: ["please", "along", "downstairs", "music room", "ground floor", "welcome"], 7: ["interesting"], 8: ["beside", "under", "Whose", "glue stick", "in front of"], 9: ["aquarium"], 10: ["Market", "Where", "Ba Na Hills"] };
+    5: ["dentist", "reporter", "gardener", "firefighter", "hospital"], 6: ["please", "along", "downstairs", "music room", "ground floor", "welcome"], 7: ["interesting", "do"], 8: ["beside", "under", "Whose", "glue stick", "in front of"], 9: ["aquarium"], 10: ["Market", "Where", "Ba Na Hills"] };
   const chuUnit = (u) => (trangDen(BAT_DAU[u - 1], BAT_DAU[u]) + " " + WORDLIST + " " + BOOK_MAP[u]).toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ");
   Object.entries(TU).forEach(([u, ws]) => { const c = chuUnit(+u); ws.forEach((t) => assert.ok(c.includes(t.toLowerCase().replace(/ing$/, "").replace(/!$/, "")), `từ “${t}” không có trong trang của Unit ${u}`)); });
   kho.filter((q) => unitOf(q) && (q.type === "mc" || q.type === "fill")).forEach((q) => {
