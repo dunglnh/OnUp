@@ -33,7 +33,7 @@
 // hai đề cố định vẫn chia đúng ma trận. Câu riêng có hình đọc lại bằng docScratch rồi chạy thử (bộ chạy nhận thêm giá trị ban đầu của biến
 // và điều kiện là biểu thức so sánh như trả lời = “có”, Điểm = 10); câu sửa, chọn chương trình thử từng lựa chọn bằng code (lệnh lặp cho ong
 // dừng khi chạm hoa, sửa số giây đợi, số bước, đặt lại biến khi chơi lại, điều kiện thắng); câu đời thường, câu Công nghệ đọc lại bằng bảng
-// theo sách (LOAI_LAP, DIEU_KIEN_CHAM, BIEN_SAN, PHAM_VI_BIEN, KHUNG_XE, DUNG_CU_GIO, BO_PHAN_GIO, BO_PHAN_MT…). Rút thử: đã làm hết một đề cố
+// theo sách (LOAI_LAP, DIEU_KIEN_CHAM, BIEN_SAN, PHAM_VI_BIEN, CO_DINH, VIEC_GIO, BO_PHAN_GIO, BO_PHAN_MT…). Rút thử: đã làm hết một đề cố
 // định thì không rút lại câu của đề đó; làm hết cả hai đề thì ô nào cũng rút câu riêng trước. Lời dặn của đề ngẫu nhiên cũng là “câu kia”
 // khi dò lộ, cũng được so với sách.
 // Chạy: node tests/tin-congnghe5-ck2.js → in TIN-CONGNGHE5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
@@ -316,16 +316,13 @@ const TIEU_CHI_GIO = ["đúng và đủ các bộ phận", "đúng hình dạng"
 const CHI_TIET_MT = { "Tấm lớn": 1, "Thanh chữ U dài": 4, "Thanh chữ U ngắn": 1, "Thanh chữ L dài": 4, "Tấm pin mặt trời và dây dẫn điện": 1, "Đèn LED": 1,
   "Đai ốc": 9, "Vít ngắn": 9 };
 const HAN_CHE_MT = { docHai: true, luuTruTon: true };
-// Phiên BS5-tincn: khung xe gồm tấm lớn, hai thanh chữ U dài, bốn thanh thẳng 3 lỗ (Bài 7, Bước 1, tr. 34); dụng cụ trong bảng chi tiết của
-// Bài 8 (tr. 40–41: tua-vít, cờ-lê, kéo); bộ phận chính của mô hình máy phát điện gió (tr. 40) và mô hình điện mặt trời (tr. 46); trang trại
-// điện gió tạo ra đủ điện cho một địa phương (tr. 39); điện năng lượng mặt trời là nguồn năng lượng tái tạo sạch (tr. 45)
-const KHUNG_XE = { "Tấm lớn": 1, "Thanh chữ U dài": 2, "Thanh thẳng 3 lỗ": 4 };
-const DUNG_CU_GIO = ["tua-vít", "cờ-lê", "kéo"];
+// Phiên BS5-tincn (câu Công nghệ viết lại ở Phiên RS5-3): bộ phận chính của mô hình máy phát điện gió (tr. 40), mỗi bộ phận làm việc gì (VIEC_GIO),
+// bộ phận chính của mô hình điện mặt trời (tr. 46); điện năng lượng mặt trời là nguồn năng lượng tái tạo (tr. 45)
 const BO_PHAN_GIO = ["máy phát điện cánh quạt", "khung giá đỡ", "dây dẫn điện", "đèn LED"];
 const BO_PHAN_MT = ["tấm pin mặt trời", "khung giá đỡ", "dây dẫn điện", "đèn LED"];
-const TRANG_TRAI_GIO = { duDienChoVung: true };
-const NANG_LUONG_MT = { taiTao: true, sach: true };
-Object.keys(KHUNG_XE).forEach((t) => assert.ok(CHI_TIET_XE[t] >= KHUNG_XE[t], "chi tiết của khung xe có trong bảng chi tiết: " + t));
+const VIEC_GIO = { "đèn LED": "đang dùng điện", "dây dẫn điện": "đưa điện đi xa", "máy phát điện cánh quạt": "đang hứng gió", "khung giá đỡ": "cột cao đỡ" };
+assert.deepEqual(Object.keys(VIEC_GIO).sort(), BO_PHAN_GIO.slice().sort(), "VIEC_GIO đủ bộ phận của mô hình máy phát điện gió");
+const NANG_LUONG_MT = { taiTao: true };
 // đọc “Hai thanh chữ U dài”, “một tấm lớn”: số viết bằng chữ, tên chi tiết viết hoa chữ đầu như bảng
 const docChiTiet = (s) => { const m = /^(\S+) (.+)$/.exec(s.trim()), n = SO[m[1].toLowerCase()]; assert.ok(n, "số chữ lạ: " + s); return [m[2][0].toUpperCase() + m[2].slice(1), n]; };
 // đọc danh sách “A, B và C” thành mảng chữ thường
@@ -662,15 +659,13 @@ const CHECKS = [
       if (/^Chương trình của đá cần một lệnh lặp để đá trôi mãi\.$/.test(o)) return /đá trôi xuống liên tục/.test(hd);
       return assert.fail("không đọc được ý: " + o); }); } },
   // ----- Công nghệ (bảng tra theo sách) -----
-  { id: C.pool, has: "bốn bánh xe của mô hình xe điện", right: (q) => {
-    const truc = Object.keys(CHI_TIET_XE).filter((t) => /^Trục/.test(t)); assert.deepEqual(truc, ["Trục thẳng dài"]); assert.equal(CHI_TIET_XE["Bánh xe"], 4);
-    return motDung(q, (o) => { const [t, n] = docChiTiet(o); return t === truc[0] && n === CHI_TIET_XE[t]; }); } },
-  { id: C.pool, has: "chuẩn bị chi tiết cho bước lắp khung xe", right: (q) => {
-    const co = Object.fromEntries(/Nhóm đã có (.+?)\. Theo/.exec(q.q)[1].split(/, | và /).map(docChiTiet)), thieu = Object.keys(KHUNG_XE).filter((t) => (co[t] || 0) < KHUNG_XE[t]);
-    assert.equal(thieu.length, 1); return motDung(q, (o) => { const [t, n] = docChiTiet(o); return t === thieu[0] && n === KHUNG_XE[t] - (co[t] || 0); }); } },
-  { id: C.pool, has: "để lắp mô hình máy phát điện gió, bạn cần chuẩn bị những dụng cụ nào?", right: (q) => motDung(q, (o) => cungTap(dsChu(o), DUNG_CU_GIO)) },
-  { id: C.pool, has: "trang trại điện gió", right: (q) => motDung(q, (o) => TRANG_TRAI_GIO.duDienChoVung && /đủ điện/.test(o)) },
-  { id: C.pool, has: "điện tạo ra từ ánh sáng mặt trời được xếp vào", right: (q) => motDung(q, (o) => NANG_LUONG_MT.taiTao && NANG_LUONG_MT.sach && /tái tạo/.test(o) && /sạch/.test(o)) },
+  { id: C.pool, has: "gắn giá pin lên khung xe điện", right: (q) => motDung(q, (o) => { assert.ok(CHI_TIET_XE[o], "thứ có trong bảng chi tiết của xe: " + o); return /giá pin/.test(CO_DINH[o] || ""); }) },
+  { id: C.pool, has: "kéo dài khung để làm xe 6 bánh", right: (q) => { // mỗi trục mang hai bánh như bảng chi tiết của xe 4 bánh
+    const [co, can] = [/Tâm có (\d+) bánh/, /xe (\d+) bánh/].map((re) => +re.exec(q.q)[1]), moi = CHI_TIET_XE["Bánh xe"] / CHI_TIET_XE["Trục thẳng dài"]; assert.equal(co, CHI_TIET_XE["Bánh xe"]); assert.ok(q.x.includes(`${can} − ${co} = ${can - co} (bánh xe)`));
+    return motDung(q, (o) => { const c = Object.fromEntries(o.split(" và ").map(docChiTiet)); return c["Bánh xe"] === can - co && c["Trục thẳng dài"] === (can - co) / moi; }); } },
+  { id: C.pool, has: "giống như một nhà máy điện gió thu nhỏ", right: (q) => { const b = q.o.map((o) => { const k = Object.keys(VIEC_GIO).filter((x) => o.includes(VIEC_GIO[x])); assert.equal(k.length, 1, "lựa chọn ứng với một bộ phận: " + o); return k[0]; }); assert.equal(new Set(b).size, 4); return motDung(q, (o) => b[q.o.indexOf(o)] === "đèn LED"); } },
+  { id: C.pool, has: "Ở trang trại điện gió, hai máy phát cạnh nhau", right: (q) => motDung(q, (o) => /máy trước không chắn gió của máy sau$/.test(o)) }, // gió đi qua một máy thì yếu bớt
+  { id: C.pool, has: "điện mặt trời được coi là năng lượng tái tạo", right: (q) => motDung(q, (o) => NANG_LUONG_MT.taiTao && /ánh nắng dùng mãi không cạn$/.test(o)) },
   { id: C.pool, has: "có chung những bộ phận chính nào?", right: (q) => {
     const chung = BO_PHAN_GIO.filter((b) => BO_PHAN_MT.includes(b)).map(low); return motDung(q, (o) => cungTap(dsChu(o), chung)); } },
 ];
@@ -872,7 +867,8 @@ const r = MON.map((S) => doLo(S.kho, tenCau, LOI_DAN.filter((d) => d.m === S.m))
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho (xem tay):\n" + r.chuLo.join("\n"));
 // đã xem (Phiên BS5-tincn; Phiên 9ad chỉ đổi tên câu, thêm “tin:”): ngau-nhien#7 (tên ba loại lệnh lặp, “Lệnh lặp liên tục” là lựa chọn sai) và de1#3 (kể tên ba lệnh lặp) chỉ nhắc tên
 // lệnh liên tục, không cho biết lệnh nào làm ngôi sao nhấp nháy mãi đến khi bấm nút dừng (ngau-nhien#10)
-const DA_XEM = ["tin:ngau-nhien#7 → tin:ngau-nhien#10: liên tục", "tin:de1#3 → tin:ngau-nhien#10: liên tục"];
+// Phiên RS5-3: congnghe:de1#5 nói băng dính 2 mặt để dán đèn LED (mô hình máy phát điện gió), không nói gắn giá pin của xe điện bằng gì
+const DA_XEM = ["tin:ngau-nhien#7 → tin:ngau-nhien#10: liên tục", "tin:de1#3 → tin:ngau-nhien#10: liên tục", "congnghe:de1#5 → congnghe:ngau-nhien#1: Băng dính 2 mặt"];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “là 78”, cả hai vế một cặp nối, hai ô liền nhau của câu sắp xếp, lựa chọn đúng
@@ -901,7 +897,7 @@ assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
   if (process.env.DO_KHO) console.log("Câu gần trùng kho Tin học và Công nghệ 4, kho cuối kì I lớp 5:\n" + ganTrung.join("\n"));
   // đã xem: bánh của xe điện lắp trên trục nào (lớp 5) và mỗi bộ phận của bập bênh lắp từ chi tiết nào (lớp 4) là hai câu khác nhau. Cặp này lên
   // xuống quanh mức một nửa: “chi tiết” có là cụm hay gặp hay không tuỳ số câu của kho cuối kì I (Phiên BS5-hk1-tin-congnghe thêm 90 câu)
-  const DA_XEM_GAN = ["congnghe:ngau-nhien#1 ~ Theo hướng dẫn, mỗi bộ phận của mô hình bập bênh đ"];
+  const DA_XEM_GAN = []; // câu đã xem, khác nhau thật: "<câu> ~ <đầu đề bài kia>"
   assert.deepEqual(ganTrung.filter((s) => !DA_XEM_GAN.some((d) => s.startsWith(d))), [], "đề bài gần trùng câu của kho Tin học và Công nghệ 4 hay kho cuối kì I lớp 5: xem tay, khác nhau thì ghi vào DA_XEM_GAN");
 }
 

@@ -258,19 +258,20 @@ const NOI = {
   "Đứng xa vẫn đọc rõ": "Cỡ chữ", "Tiêu đề từ đen thành đỏ": "Màu chữ", "Nét cứng thành nét mềm, tròn": "Phông chữ",
   "Thừa hẳn một câu": "Chọn rồi nhấn phím Delete", "Hai từ gõ dính liền nhau": "Đặt con trỏ vào chỗ nối, nhấn phím cách", "Thiếu một câu ở giữa bài": "Nháy chuột vào chỗ cần thêm rồi gõ",
   "Phóng to hoặc thu nhỏ hình": "Resize", "Xoay hình sang hướng khác": "Rotate", "Chọn nét vẽ dày hay mảnh": "Size", "Xoá chỗ vẽ bị lem": "Tẩy",
-  // Công nghệ: đồ vật → nhu cầu (Bài 1), nhà sáng chế → quê hương (Bài 2, tr. 11–12), sáng chế → thay đổi trong đời sống (Bài 2)
+  // Công nghệ: đồ vật → nhu cầu (Bài 1), nhà sáng chế → quê hương (Bài 2, tr. 11–12), sáng chế → điều nhờ nó làm được (Bài 2; ngoài các ví dụ của sách)
   "Máy dệt vải": "Mặc", "Xe buýt": "Đi lại", "Đàn ghi-ta": "Giải trí",
   "Giêm Oát": "Xcốt-len", "Tô-mát Ê-đi-xơn": "Mỹ", "Các Ben": "Đức",
-  "Bóng đèn điện": "Buổi tối vẫn học, làm việc được", "Điện thoại": "Ở xa vẫn nghe được tiếng nhau", "Ô tô": "Chở người, chở hàng đi xa nhanh hơn"
+  "Thang máy": "Lên tầng cao mà không phải leo bậc", "La bàn": "Đi biển xa mà vẫn biết hướng", "Máy in": "Có nhiều cuốn sách giống hệt nhau"
 };
 // lệnh khi nháy nút phải chuột vào ảnh trên trang web (Tin học Bài 2, Hình 9) → kết quả; việc với chiếc xe đạp → hoạt động (Công nghệ Bài 3, tr. 14)
 const LENH_ANH = { "Save image as…": "tệp trong máy", "Copy image": "chép tạm", "Copy image address": "chép địa chỉ", "Open image in new tab": "mở thẻ mới" };
+const DUNG_CU = { "kéo": true, "thước kẻ": true, "com pa": true, "giấy màu": false, "giấy bìa": false, "dây chun": false }; // dụng cụ (đúng) hay vật liệu (sai) khi làm mặt nạ (Công nghệ Bài 3, 4)
 const HOAT_DONG = { "Vẽ kiểu khung xe lên giấy": "thiết kế", "Hàn ống thép thành khung xe": "sản xuất", "Đạp xe đến trường mỗi sáng": "sử dụng", "Tra dầu vào xích, bơm bánh xe": "bảo dưỡng, sửa chữa" };
 // thứ tự của các câu sắp xếp: mỗi bước cần kết quả của bước trước
 const BUOC = {
   chonCay: [/^Tìm xem những cây/, /^So sánh/, /^Đi mua/, /tưới/],
   doiAnh: [/^Nháy chọn ảnh/, /^Xoá ảnh vừa chọn$/, /^Chèn ảnh .* vừa trống$/, /^Chỉnh ảnh vừa chèn/, /^Gõ nguồn ảnh .* đã chỉnh$/],
-  ongTien: [/^Rửa sạch hộp/, /^Phơi hộp cho ráo nước$/, /^Cắt khe .* đã khô$/, /^Bỏ thử tờ tiền .* qua khe$/],
+  ongTien: [/^Bàn nhau xem ống đựng loại tiền nào/, /^Vẽ chiếc ống đúng cỡ đã bàn/, /^Khoét khe .* theo hình đã vẽ$/, /^Nhét thử .* thì sửa lại khe$/], // ý tưởng, phác thảo, làm mẫu, đánh giá và hoàn thiện (Bài 3, tr. 15)
   lauTu: [/rút phích cắm/, /^Chuyển thức ăn .* sang thùng đá$/, /^Lau sạch/, /cắm điện lại/, /^Đợi tủ đủ lạnh mới xếp thức ăn/]
 };
 // năm (khoảng) mỗi loại đèn ra đời: đuốc từ thời nguyên thuỷ, đèn dầu từ thời cổ, bóng đèn sợi đốt 1879 (sách, tr. 11), đèn LED từ năm 1962
@@ -279,8 +280,8 @@ const NAM_DEN = { "Bó đuốc": -400000, "Đèn dầu": -10000, "Bóng đèn s�
 const DUNG_SAI = [
   [/^Vy chơi trò chơi trên máy tính rất giỏi\. Vậy là Vy dùng thành thạo cả/, false], [/không cố ý nên Thuý cứ để bài thơ ở đó cũng được\.$/, false],
   [/^Tiêu đề đang in đậm, cỡ chữ 20\. Đổi tiêu đề sang màu nâu thì chữ vẫn đậm và vẫn cỡ 20\.$/, true], [/^Bức tranh vẽ bằng Paint, lưu lại rồi thì chèn được/, true],
-  [/không cắm điện nên không phải là sản phẩm công nghệ/, false], [/người thiết kế vẫn nên nhờ vài người dùng thử/, true],
-  [/^Muốn có danh sách 20 món đồ .* nhắn tin gửi sang tiện hơn là gọi điện/, true], [/^Đèn trong tủ lạnh còn sáng thì tủ vẫn chạy tốt, dù chai nước .* chưa mát\.$/, false]
+  [/không cắm điện nên không phải là sản phẩm công nghệ/, false], [/^Ngày trước, va li chỉ có quai xách\. .* là một việc thiết kế\.$/, true],
+  [/^Muốn có danh sách 20 món đồ .* nhắn tin gửi sang tiện hơn là gọi điện/, true], [/^Mở cửa tủ lạnh thấy đèn bên trong vẫn sáng thì biết tủ vẫn làm lạnh tốt\.$/, false]
 ];
 // nhấn một phím khi con trỏ (dấu |) đứng trong đoạn chữ
 const soanThao = (s, phim) => { const i = s.indexOf("|"), a = s.slice(0, i), b = s.slice(i + 1); return { Backspace: a.slice(0, -1) + "|" + b, Delete: a + "|" + b.slice(1), Shift: s, "Phím cách (Space)": a + " |" + b, Enter: a + "\n|" + b }[phim]; };
@@ -386,10 +387,10 @@ const CHECKS = [
   { id: C.pool, has: "với nhu cầu mà nó đáp ứng", right: noi },
   { id: C.pool, has: "Nhắc đến Gra-ham Beo", right: (q) => { const [t] = Object.keys(SANG_CHE).filter((s) => s.endsWith("Gra-ham Beo")), [sc, nam] = SANG_CHE[t]; assert.ok(q.x.includes(t) && q.x.includes("năm " + nam)); return motDung(q, (o) => low(o).includes(low(sc))); } },
   { id: C.pool, has: "Ba nhà sáng chế dưới đây quê ở đâu", right: noi },
-  { id: C.pool, has: "điều đã thay đổi trong đời sống", right: noi },
+  { id: C.pool, has: "điều mà nhờ nó con người làm được", right: noi },
   { id: C.pool, has: "cách thắp sáng của con người", right: (q) => q.o.slice().sort((a, b) => { assert.ok(NAM_DEN[a] && NAM_DEN[b], "loại đèn có trong bảng"); return NAM_DEN[a] - NAM_DEN[b]; }) },
   { id: C.pool, has: "thuộc hoạt động sản xuất xe đạp", right: (q) => motDung(q, (o) => (HOAT_DONG[o] || assert.fail("việc chưa có trong bảng: " + o)) === "sản xuất") },
-  { id: C.pool, has: "Thứ nào là dụng cụ, không phải vật liệu", right: (q) => { const nam = ["giấy", "nan tre", "dây dù"]; assert.ok(nam.every((v) => q.q.includes(v) && low(q.x.split("vật liệu")[0]).includes(v))); return motDung(q, (o) => !nam.some((v) => low(o).includes(v))); } },
+  { id: C.pool, has: "chỉ gồm dụng cụ, không lẫn vật liệu", right: (q) => motDung(q, (o) => o.split(", ").map((v) => { const d = DUNG_CU[low(v)]; assert.ok(d !== undefined, "đồ chưa có trong bảng: " + v); return d; }).every(Boolean)) },
   { id: C.pool, has: "vẽ mặt số cho chiếc đồng hồ đồ chơi như hình", right: (q) => {
     const vt = docMatSo(q.svg), sai = Object.keys(vt).map(Number).filter((k) => vt[k] !== k); assert.equal(sai.length, 2, "đúng hai số nằm nhầm chỗ");
     sai.forEach((k) => assert.ok(q.x.includes(`sau số ${k - 1} lại là số ${vt[k]}`), "lời giải nêu đúng chỗ sai"));
@@ -397,9 +398,9 @@ const CHECKS = [
   { id: C.pool, has: "Cạnh của miếng bìa phải dài ít nhất", right: (q) => { const r = +/bán kính (\d+) cm/.exec(q.q)[1]; assert.ok(q.x.includes(`${r} × 2 = ${2 * r} (cm)`)); return 2 * r; } },
   { id: C.pool, has: "ống tiết kiệm từ hộp sữa giấy", right: (q) => xep(q, BUOC.ongTien) },
   { id: C.pool, has: "làm hộp đựng vở với ba yêu cầu", right: (q) => {
-    const [vd, vr, hd, hr] = [/quyển vở dài (\d+) cm/, /quyển vở dài \d+ cm, rộng (\d+) cm/, /hộp làm xong: dài (\d+) cm/, /hộp làm xong: dài \d+ cm, rộng (\d+) cm/].map((re) => +re.exec(q.q)[1]), vua = hd >= vd && hr >= vr, nap = /nắp đậy khít/i.test(q.q), ten2 = !/chưa có chỗ ghi tên/.test(q.q);
+    const [vd, vr, hd, hr] = [/quyển vở dài (\d+) cm/, /quyển vở dài \d+ cm, rộng (\d+) cm/, /hộp làm xong: dài (\d+) cm/, /hộp làm xong: dài \d+ cm, rộng (\d+) cm/].map((re) => +re.exec(q.q)[1]), vua = (d, r) => d >= vd && r >= vr, nap = /nắp đậy khít/i.test(q.q); assert.ok(/chưa có chỗ ghi tên/.test(q.q));
     assert.ok(q.x.includes(`${vr} − ${hr} = ${vr - hr} (cm)`), "lời giải ghi phép trừ");
-    return theoBang(q, [[/đặt nằm gọn/, vua], [/đạt cả ba yêu cầu/, vua && nap && ten2], [/về nắp đã đạt/, nap], [/rộng thêm ít nhất/, (o) => +/ít nhất (\d+) cm/.exec(o)[1] === vr - hr]]); } },
+    return theoBang(q, [[/^Thêm chỗ ghi tên nữa là hộp đạt hết yêu cầu/, vua(hd, hr) && nap], [/^Bớt chiều dài hộp đi/, (o) => vua(hd - +/đi (\d+) cm/.exec(o)[1], hr)], [/^Chiều dài bên trong hộp đủ/, hd >= vd], [/rộng thêm ít nhất/, (o) => +/ít nhất (\d+) cm/.exec(o)[1] === vr - hr]]); } },
   { id: C.pool, has: "lau dọn tủ lạnh", right: (q) => xep(q, BUOC.lauTu) }
 ];
 // câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và phải là lựa chọn đầu. Câu trắc nghiệm
@@ -416,12 +417,12 @@ const DAP_AN = [
   ["bài có hai khổ thơ giống hệt nhau", /^Dùng lệnh Copy thay vì lệnh Cut$/], ["chèn xong thì ảnh lại nằm ở cuối bài", /con trỏ đứng cuối bài$/], ["đổi chữ q thành chữ hoa", /giữ phím Shift/],
   ["đã chọn công cụ vẽ hình tam giác", /^Nhấn giữ chuột, kéo rồi thả/], ["bản sao dính theo cả cỏ", /ở chỗ trống rồi sao chép$/], ["gõ lời chúc lên tấm thiệp", /^Khung chữ đã đóng/],
   // Công nghệ: Bài 1, 2, 3
-  ["mặt trái của công nghệ đối với môi trường", /làm bẩn đất$/], ["trò chuyện trực tiếp với nhau nhiều hơn", /^Cất máy, cùng chơi/], ["nhờ phần mềm viết hộ", /ngại nghĩ, viết văn ngày càng kém$/], ["đòi được xem ảnh và danh bạ", /^Thông tin riêng .* bị lộ$/],
-  ["một kiểu động cơ hơi nước mới", /ít nhiên liệu/], ["Muốn làm như một nhà sáng chế", /rồi thử tiếp$/], ["Trên bản vẽ cần ghi thêm gì", /^Số đo/], ["ghế cho trẻ mẫu giáo", /^Thấp hơn/], ["gắn dải phản quang lên cặp sách", /^Giúp người lái xe dễ thấy bạn$/],
+  ["mặt trái của công nghệ đối với môi trường", /làm bẩn đất$/], ["được trò chuyện trực tiếp với nhau", /^Sang nhà ông bà chơi/], ["nhờ phần mềm viết hộ", /^Nghĩ mãi không ra ý/], ["đáng ngờ, dễ làm lộ thông tin riêng", /^Ứng dụng đèn pin xin xem danh bạ$/],
+  ["một kiểu động cơ hơi nước mới", /ít nhiên liệu/], ["Việc ghi lại giúp Hải", /^Biết kiểu nào đã hỏng/], ["Trên bản vẽ cần có thêm gì", /^Số đo/], ["bàn chải đánh răng", /^Cán to hơn/], ["gắn dải phản quang lên cặp sách", /^Giúp người lái xe dễ thấy bạn$/],
   // Công nghệ: Bài 4, 5, 6
-  ["Vy làm xe đẩy bằng bìa", /que làm trục$/], ["nơi hay bị mưa hắt", /^Vỏ sò và ống tre$/], ["giá đổ ngửa ra sau", /đế dài thêm về phía sau$/], ["bé Bông 5 tuổi", /^Số to, hai kim khác màu/],
-  ["Nhà bà chỉ có điện thoại cố định", /^Gọi nhờ bố/], ["bước vào thang máy", /sóng rất yếu$/], ["bị lạc mẹ", /nhờ chú bảo vệ gọi$/], ["Nhờ có tủ lạnh, gia đình bạn", /^Đi chợ .* mỗi ngày$/], ["Ngăn nhỏ ở cánh cửa tủ lạnh", /^Chai nước, lọ/],
-  ["nồi chè còn bốc hơi nghi ngút", /làm hộp sữa bị ấm lên$/], ["tủ lạnh nhà Thư nhồi chật cứng", /^Bớt đồ ra/]
+  ["Vy làm ô tô từ hộp giấy", /^Gắn nắp chai vào hai que/], ["nơi hay bị mưa hắt", /^Vỏ sò và ống tre$/], ["giá đổ ngửa ra sau", /đế dài thêm về phía sau$/], ["bé Bông 5 tuổi", /^Số to, hai kim khác màu/],
+  ["Nhà bà chỉ có điện thoại cố định", /^Gọi nhờ bố/], ["bước vào thang máy", /^Sóng điện thoại .* quá yếu$/], ["Nhà Ngọc sắp đi hội chợ", /^Học thuộc số điện thoại/], ["Nhờ có tủ lạnh, gia đình bạn", /^Đi chợ .* mỗi ngày$/], ["Ngăn nhỏ ở cánh cửa tủ lạnh", /^Chai nước, lọ/],
+  ["nồi chè còn bốc hơi", /làm hộp sữa cạnh nó ấm lên$/], ["Tủ lạnh nhà Thư", /^Lấy bớt đồ ra/]
 ];
 let n = 0;
 const checked = new Set();
