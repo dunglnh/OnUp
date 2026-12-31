@@ -23,9 +23,9 @@
 // của câu với chữ OCR của sách sau khi bỏ dấu, gộp nguyên âm và gộp các tên riêng nhiều chữ (tên vùng, tên di sản) thành một từ:
 // không có chuỗi 8 từ liền nhau trùng sách; DO_SACH=1 in cả chuỗi 6 từ để xem tay. Không có sách thì bỏ qua bước này. So thêm với
 // mọi đề khác trong data/banks/ (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 5 từ để xem tay).
-// Phiên RS4-2 (rà soát đợt 2, đọc tay cả 130 câu): 22 câu nữa tính lại từ bảng tra SACH4 chép theo trang sách (độ cao cao nguyên, loại đất và
+// Phiên RS4-2 (rà soát đợt 2, đọc tay cả 130 câu): 24 câu nữa tính lại từ bảng tra SACH4 chép theo trang sách (độ cao cao nguyên, loại đất và
 // cây trồng, địa danh làm muối, bãi biển, cảng, lễ hội, loại di sản, quê và dân tộc của nhân vật, nơi nổ ra phong trào, bốn tỉnh của Không gian
-// văn hoá Cồng chiêng, mùa mưa, sản phẩm và ngành công nghiệp của Nam Bộ, số liệu); số ý đúng của câu bốn ý phải thay đổi; đề bài không đặt tên
+// văn hoá Cồng chiêng, mùa mưa, tỉnh, chợ nổi, sản phẩm và ngành công nghiệp của Nam Bộ, số liệu); số ý đúng của câu bốn ý phải thay đổi; đề bài không đặt tên
 // A, B, C, D (trùng nhãn ô chọn); cả kho theo luật chung ở tests/luat-kho.js, thêm loHinhThuc, loiViTri.
 // Chạy: node tests/lsdl4-ck2.js → in MATH OK.
 "use strict";
@@ -246,7 +246,9 @@ const SACH4 = {
   muaMua: [5, 11], // trang 101: mùa mưa ở Nam Bộ từ tháng 5 đến tháng 11
   sanPham: { "Nuôi trồng thuỷ sản": ["cá tra", "cá ba sa", "tôm"], "Trồng cây ăn quả": ["sầu riêng", "chôm chôm", "xoài", "dừa", "cam", "quýt"], "Trồng cây công nghiệp": ["cao su", "điều", "hồ tiêu"],
     "Chăn nuôi": ["lợn", "gà", "vịt"] }, // trang 103, 104
-  nganh: [["may áo", "dệt may"], ["giàn khoan", "khai thác dầu khí"], ["xay xát", "chế biến lương thực"]], // trang 105
+  nganh: [["may áo", "dệt may"], ["giàn khoan", "khai thác dầu khí"], ["phân bón, thuốc trừ sâu", "hoá chất"]], // trang 105
+  tinhNamBo: ["Thành phố Hồ Chí Minh", "Đồng Nai", "Tây Ninh", "Đồng Tháp", "Vĩnh Long", "An Giang", "Cần Thơ", "Cà Mau"], // trang 104, từ tháng 7/2025
+  choNoi: ["Cái Răng", "Phong Điền", "Phụng Hiệp", "Ngã Năm", "Cái Bè", "Trà Ôn"], // trang 108
   soLieu: [["khoảng ___ triệu người", 27], ["hơn ___ năm tuổi", 300], ["dài khoảng ___ km", 250]], // trang 72, 113, 117
   doSau: [3, 12], // trang 117: độ sâu của Địa đạo Củ Chi (m)
   viDo: { "Hà Nội": 21, "Huế": 16.5, "Thành phố Hồ Chí Minh": 10.8 } // vĩ độ gần đúng
@@ -287,7 +289,9 @@ CHECKS.push(
     const mua = (s) => { const th = +/tháng (\d+)/i.exec(s)[1]; return th >= SACH4.muaMua[0] && th <= SACH4.muaMua[1]; };
     assert.ok(q.x.includes(`tháng ${SACH4.muaMua.join(" – ")}`)); return [mua(q.o[0]), false, false, !mua(q.o[3])]; } },
   { id: S.pool, has: "Bố mẹ An làm việc trong những ngành công nghiệp nào", right: (q) => { const [me, bo] = q.q.split(". "); return `Mẹ: ${nganhCua(me)}. Bố: ${nganhCua(bo)}`; } },
-  { id: S.pool, has: "mua lúa của nông dân về xay xát", right: (q) => { const n = nganhCua(q.q); return n[0].toUpperCase() + n.slice(1); } },
+  { id: S.pool, has: "Nhà máy này thuộc ngành công nghiệp nào?", right: (q) => { const n = nganhCua(q.q); return n[0].toUpperCase() + n.slice(1); } },
+  { id: S.pool, has: "Tỉnh nào dưới đây thuộc vùng Nam Bộ?", right: (q) => chon(q, (o) => SACH4.tinhNamBo.includes(o)) },
+  { id: S.pool, has: "Chợ nào dưới đây là một chợ nổi lớn ở Nam Bộ?", right: (q) => chon(q, (o) => SACH4.choNoi.includes(o.replace("Chợ ", ""))) },
   { id: S.pool, has: "Các đường hầm của Địa đạo Củ Chi được đào ở độ sâu", right: (q) => chon(q, (o) => { const m = /^Từ (\d+) m đến (\d+) m/.exec(o); return m && +m[1] === SACH4.doSau[0] && +m[2] === SACH4.doSau[1]; }) },
   ...SACH4.soLieu.map(([has, so]) => ({ id: has.includes("tuổi") ? S.pool : S.de2, has, right: () => String(so) }))
 );
@@ -446,7 +450,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 const DA_XEM = [
   "ngau-nhien#26 → ngau-nhien#1: Cao nguyên", "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên",
   "de1#14 → ngau-nhien#1: Cao nguyên", "de2#1 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên", "de1#17 → ngau-nhien#3: Cây công nghiệp",
-  "ngau-nhien#69 → ngau-nhien#10: Phía tây", "de1#1 → ngau-nhien#10: Phía tây", "ngau-nhien#39 → ngau-nhien#41: Bác Hồ", "de1#20 → ngau-nhien#41: Bác Hồ", "de1#7 → de2#8: Đinh Núp"
+  "ngau-nhien#39 → ngau-nhien#41: Bác Hồ", "de1#20 → ngau-nhien#41: Bác Hồ", "de1#7 → de2#8: Đinh Núp"
 ];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
@@ -510,9 +514,8 @@ if (fs.existsSync(SACH)) {
     // câu nói trích nguyên văn, tên bốn tỉnh, cách gọi sự kiện
     boQua: [TRICH[0], "Quảng Ngãi, Gia Lai, Đắk Lắk, Lâm Đồng", "ra đi tìm đường cứu nước", "cuộc phản công quân Pháp ở", "kháng chiến chống Mỹ, cứu nước", "Mỗi ý sau đúng hay sai"],
     // đã xem (Phiên RS4-2), câu kia không cho biết đáp án: cảng Chân Mây, Dung Quất và nhà máy thuỷ điện ở vùng khác, không nói Thành phố Hồ Chí Minh là
-    // trung tâm gì; Đinh Núp, phong trào Đồng khởi, khai thác dầu khí chỉ là tên ở một lựa chọn sai; các dòng còn lại chỉ chung vài chữ thường gặp
-    daXem: ["de1#3 → de1#23: có cảng biển", "de1#4 → de1#23: nhiều nhà máy", "de1#7 → de2#8: đinh núp", "nn#21 → de1#21: phong trào đồng", "nn#21 → de1#21: trào đồng khởi",
-      "nn#18 → nn#61: khai thác dầu", "nn#18 → nn#61: thác dầu khí", "de2#15 → de1#16: đổ ra biển", "nn#39 → nn#41: bác hồ", "nn#42 → de1#9: của nước ta", "nn#79 → nn#77: nên địch khó"]
+    // trung tâm gì; Đinh Núp chỉ là tên ở một lựa chọn sai; các dòng còn lại chỉ chung vài chữ thường gặp
+    daXem: ["de1#3 → de1#23: có cảng biển", "de1#4 → de1#23: nhiều nhà máy", "de1#7 → de2#8: đinh núp", "de2#15 → de1#16: đổ ra biển", "nn#39 → nn#41: bác hồ", "nn#42 → de1#9: của nước ta", "nn#79 → nn#77: nên địch khó"]
   });
   assert.deepEqual(L.loHinhThuc(K), [], "chỉ đáp án đúng có dấu phẩy, viết hoa chữ đầu");
   assert.deepEqual(L.loiViTri(K), [], "lời giải trỏ vị trí của lựa chọn");
