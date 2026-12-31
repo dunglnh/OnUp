@@ -28,7 +28,7 @@
 // câu gần trùng.
 // Phiên BS5-lsdl thêm 85 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở THEM
 // (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Lịch sử và Địa lí 5). Phiên RS5-3 viết
-// lại phần lớn các câu này: câu nào cũng có kiểm tra. Tính lại: số năm kỉ niệm chiến thắng Điện Biên Phủ (kiNiem), tuổi của một bạn vào năm
+// lại phần lớn các câu này: câu nào cũng có kiểm tra. Tính lại: số năm đến dịp kỉ niệm 100 năm chiến thắng Điện Biên Phủ (kiNiem), tuổi của một bạn vào năm
 // kỉ niệm 50 năm nước ta gia nhập ASEAN (tuoiKiNiem), số năm xây kim tự tháp Kê-ốp, số dân Lào năm 2024, từng ý về Cánh đồng Chum (CHUM), về
 // lễ hội Ô-lim-píc cổ đại (O_LIM_PIC), về bảng diện tích, bảng số dân các châu lục (số liệu chép trong đề phải đúng BANG_CHAU, DAN_SO); câu
 // nhiều lựa chọn còn lại theo DAP_AN (đoạn chữ của đề, chữ của đáp án đúng; chỉ lựa chọn đầu khớp).
@@ -274,11 +274,11 @@ const yDan = (d, s) => {
 const motDung = (q, f) => { const d = q.o.map(f); assert.deepEqual(d.map(Boolean), q.o.map((o, i) => i === 0), "chỉ lựa chọn đầu khớp: " + q.q.slice(0, 50)); return q.o[0]; };
 const namTimeline = new Map(); // câu trục thời gian → năm của mốc được hỏi (dò lộ đáp án)
 
-// Phiên RS5-3: số năm kỉ niệm chiến thắng Điện Biên Phủ (ngày, tháng trong đề đúng ngày toàn thắng; năm thắng trận chỉ có ở lời giải)
+// Phiên RS5-3: số năm còn lại đến dịp kỉ niệm tròn 100 năm chiến thắng Điện Biên Phủ (đề ghi năm bắt đầu tính, không ghi năm toàn thắng)
 const kiNiem = (q) => {
-  const [[, d, m, y]] = [...q.q.matchAll(DATE)], [d0, m0, y0] = DBP.cuoi, n = y - y0;
-  assert.deepEqual([+d, +m], [d0, m0], "ngày kỉ niệm đúng ngày toàn thắng"); assert.ok(!q.q.includes(String(y0)), "đề không ghi năm toàn thắng");
-  assert.equal(q.unit, "năm"); assert.ok(q.x.includes(`${y} − ${y0} = ${n}`), "lời giải ghi phép trừ"); return n;
+  const tu = +/^Tính từ năm (\d{4}),/.exec(q.q)[1], y0 = DBP.cuoi[2], ki = y0 + 100, n = ki - tu;
+  assert.ok(!q.q.includes(String(y0)), "đề không ghi năm toàn thắng"); assert.equal(q.unit, "năm");
+  assert.ok(q.x.includes(`${y0} + 100 = ${ki}`) && q.x.includes(`${ki} − ${tu} = ${n}`), "lời giải ghi hai phép tính"); return n;
 };
 // tuổi của một bạn (năm sinh ghi trong đề) vào năm kỉ niệm 50 năm nước ta gia nhập ASEAN
 const tuoiKiNiem = (q) => {
@@ -382,7 +382,7 @@ const CHECKS = [
     const d = docCotChau(q.svg, "Triệu người"); assert.deepEqual(d, DAN_SO, "biểu đồ đúng số dân các châu lục năm 2024 trong sách"); return motDung(q, (o) => yDan(d, o)); } },
   { has: "Kim tự tháp Kê-ốp cao", right: (q) => { const h = +/Kê-ốp cao (\d+) m/.exec(q.q)[1]; return h === SO_LIEU.keOp; } },
   // câu riêng Phiên BS5-lsdl thêm
-  { has: "kỉ niệm chiến thắng Điện Biên Phủ tròn bao nhiêu năm", right: (q) => kiNiem(q) },
+  { has: "tròn 100 năm chiến thắng Điện Biên Phủ", right: (q) => kiNiem(q) },
   { has: "tròn 50 năm gia nhập ASEAN", right: (q) => tuoiKiNiem(q) },
   { has: "bắt đầu xây kim tự tháp Kê-ốp", right: (q) => { assert.equal(q.unit, "tuổi"); return SO_LIEU.keOpNam; } },
   { has: "Nước Lào láng giềng ít dân hơn nhiều", right: () => SO_LIEU.danSoLao },
@@ -398,22 +398,22 @@ const DAP_AN = [
   ["khuyên tướng nhà Minh ra hàng", /^Nguyễn Trãi$/], ["dụ quân Minh vào trận địa mai phục", /giả thua, bỏ chạy$/], ["nêu gương học sinh giỏi trên bảng danh dự", /^Dựng bia đá/], ["ngày giỗ Lê Lai năm 2026", /^Thứ Năm$/], // Bài 12
   ["Hoàng Việt luật lệ là bộ luật", /^Vua Gia Long$/], ["nhân danh vua Hàm Nghi", /^Tôn Thất Thuyết$/], ["Nguyễn Công Trứ đưa dân ra vùng ven biển", /có ruộng để cày cấy$/], ["cắm các cột mốc có khắc chữ", /thuộc chủ quyền nước mình$/], // Bài 13
   ["Nơi đầu tiên Bác ở và làm việc", /^Pác Bó$/], ["tổ chức nào đứng ra tập hợp người dân Hà Nội", /^Mặt trận Việt Minh$/], ["Gia đình Tuấn muốn đến ba nơi", /^Nhà hát Lớn, 48 Hàng Ngang, Quảng trường Ba Đình$/], ["Khải nói câu nào chưa đúng", /^Quân Đồng minh đem lại/], // Bài 14
-  ["làm nhân dân nhiều nước trên thế giới khâm phục", /^Nước ta còn nghèo mà thắng/], ["đặt pháo trên các sườn núi", /^Từ trên cao dễ bắn trúng/], ["góc báo tường kể chuyện Phan Đình Giót", /quên mình vì chiến thắng$/], // Bài 15
+  ["làm nhân dân nhiều nước trên thế giới khâm phục", /^Nước ta còn nghèo mà thắng/], ["Quân ta ở trên các sườn núi", /^Từ trên cao nhìn rõ, dễ đánh trúng địch$/], ["góc báo tường kể chuyện Phan Đình Giót", /quên mình vì chiến thắng$/], // Bài 15
   ["chia thành mấy cánh quân", /^Năm cánh quân$/], ["tạo điều kiện cho ta mở Chiến dịch Hồ Chí Minh", /^Chiến dịch Huế – Đà Nẵng$/], ["được mang tên Hồ Chí Minh", /điều Bác Hồ hằng mong ước$/], ["coi Dinh Độc Lập là mục tiêu quan trọng", /cơ quan đầu não/], // Bài 16
   ["Nhà bác Tám muốn được chia nhiều thóc hơn", /^Ra đồng làm chung/], ["đến Đà Nẵng dự hội nghị quốc tế APEC", /tin tưởng, coi trọng Việt Nam$/], ["nói về mặt văn hoá, xã hội", /vào học lớp Một$/], ["dậy từ rất sớm để xếp hàng", /^Hàng bán ra rất ít/],
-  ["bốn cây cầu lớn ở nước ta", /^Hai cây cầu$/], ["Bước vào thời kì Đổi mới, nước ta", /^Cách quản lí, làm ăn, buôn bán$/], ["ti vi, xe máy ở nước ta hầu hết là hàng nước ngoài", /^Trình độ sản xuất trong nước/], // Bài 17
+  ["bốn cây cầu lớn ở nước ta", /^Hai cây cầu$/], ["Bước vào thời kì Đổi mới, việc làm ăn", /^Người dân được tự mở xưởng, mở cửa hàng$/], ["có ghi nơi sản xuất là Việt Nam", /^Hàng làm ở nước ta đủ tốt/], // Bài 17
   ["đi tàu hoả từ Bắc Kinh xuống phía nam", /^Ôn đới, rồi đến cận nhiệt$/], ["lăng mộ Tần Thuỷ Hoàng", /^Đất nung$/], ["Vì sao rất cần có Trung Quốc cùng bàn", /^Sông bắt nguồn từ miền Tây/], ["Nguyễn An và nhiều thợ giỏi", /đang bị nhà Minh đô hộ$/], // Bài 18
-  ["nước Lào phải nhờ cảng", /không giáp biển$/], ["góc trưng bày “Khoáng sản nổi bật”", /^Vàng và đồng$/], ["làng bản của người Lào và của người Mông", /^Người Lào ở đồng bằng, người Mông ở đồi núi$/], ["kinh đô của Vương quốc Lan Xang", /^Luông Pha-băng$/],
+  ["muốn chở gỗ, cà phê đi bán", /^Chở hàng sang cảng biển của nước bên cạnh$/], ["góc trưng bày “Khoáng sản nổi bật”", /^Vàng và đồng$/], ["làng bản của người Lào và của người Mông", /^Người Lào ở đồng bằng, người Mông ở đồi núi$/], ["kinh đô của Vương quốc Lan Xang", /^Luông Pha-băng$/],
   ["ví tình nghĩa Việt – Lào", /^Sông Hồng và sông Cửu Long$/], // Bài 19
   ["sống trên nhà nổi hoặc nhà sàn có cột rất cao", /^Nước hồ dâng, rút nhiều/], ["khí hậu Cam-pu-chia giống miền nào hơn", /^Miền Nam, vì cùng có mùa mưa và mùa khô$/], ["Cam-pu-chia có nhiều ruộng lúa hơn", /thấp và phẳng hơn ở Lào$/],
   ["hình đền Ăng-co Vát có ba ngọn tháp", /^Có năm tháp/], ["“Ăng-co Vát còn có tên là Ăng-co Thom.”", /^Một nơi là đền tháp, một nơi là kinh đô xưa$/], ["muốn mở nhiều phòng khám", /^Các vùng nông thôn$/], ["thấy gương mặt Phật khổng lồ", /có mặt Phật nhìn ra bốn phía$/], // Bài 20
   ["Cuộc kí kết ấy diễn ra ở thành phố nào", /^Băng Cốc$/], ["trong nhóm nước đầu tiên lập ra tổ chức này", /^Ma-lai-xi-a$/], ["chủ yếu để giữ hoà bình, an ninh", /cùng tuần tra trên biển$/], // Bài 21
   ["muốn đặt chân lên Ê-vơ-rét", /^Dãy Hi-ma-lay-a$/], ["Xuân cây đâm chồi, hạ nắng ấm", /^Ôn đới$/], ["giúp người dân vùng Xa-ha-ra", /trữ nước sạch$/], // Bài 22
-  ["Trước thế kỉ XIX, cả thế giới mới có khoảng 1 tỉ người", /^Châu Mỹ/], ["giống nhau ở những nét ngoại hình nào", /^Tóc màu đen, mũi thấp$/], ["da trắng, tóc vàng thì chắc chắn", /nhiều ở châu Mỹ$/], // Bài 23
+  ["Trước thế kỉ XIX, cả thế giới mới có khoảng 1 tỉ người", /^Châu Mỹ/], ["giống nhau ở những nét ngoại hình nào", /^Tóc màu đen, mũi thấp$/], ["không thấy ghi châu Nam Cực", /^Nơi đó quá lạnh, không có ai ở lâu dài$/], // Bài 23
   ["Trên bản đồ châu Phi, nước Ai Cập", /^Góc đông bắc$/], ["Kênh này nối hai biển nào", /^Địa Trung Hải và Biển Đỏ$/], ["đi ngược dòng sông Nin về phía nam", /^Xu-đăng$/], ["mỗi nơi dùng một vật liệu riêng để ghi chép", /^Giấy pa-pi-rút$/],
   ["chụp ảnh cạnh tượng nhân sư", /^Đầu người, thân sư tử$/], ["Nữ hoàng Cờ-lê-ô-pát", /^Lập đội quân mạnh và nhiều tàu chiến$/], // Bài 24
-  ["Biểu tượng của một tổ chức quốc tế", /^UNESCO$/], ["tạo ra một cột nước mặn", /^Một cây ô liu$/], ["do vị thần nào khởi xướng", /^Thần Hê-cra-lét$/], ["dồn sức sắp ném chiếc đĩa", /ý chí giành chiến thắng$/], ["còn được coi là thần của điều gì", /^Trí tuệ và nghề thủ công$/], // Bài 25
-  ["sự suy giảm tài nguyên thiên nhiên", /mỏ dầu .* sắp cạn$/], ["khu phố nhà bạn Minh ngập", /dọn rác và bỏ rác đúng chỗ$/], ["Bốn gia đình đi chợ", /mang sẵn từ nhà$/], ["Ví dụ nào cho thấy Tiến nói chưa đúng", /góp vỏ chai cũ đem đi tái chế$/],
+  ["Biểu tượng của một tổ chức quốc tế", /^UNESCO$/], ["tạo ra một cột nước mặn", /^Cây ô liu$/], ["do vị thần nào lập ra", /^Thần Hê-cra-lét$/], ["dồn sức sắp ném chiếc đĩa", /ý chí giành chiến thắng$/], ["còn được coi là thần của điều gì", /^Trí tuệ và nghề thủ công$/], // Bài 25
+  ["sự suy giảm tài nguyên thiên nhiên", /mỏ dầu .* sắp cạn$/], ["khu phố nhà bạn Minh ngập", /dọn rác và bỏ rác đúng chỗ$/], ["Bốn gia đình đi chợ", /mang sẵn từ nhà$/], ["Ví dụ nào cho thấy Tiến nói chưa đúng", /^Lớp 5A khoá kĩ vòi nước/],
   ["Trái Đất đang nóng dần lên", /^Phơi đồ dưới nắng/], ["Nước thải của một khu mỏ", /^Lấy nước từ nguồn khác/], ["ngư dân lập làng chài", /^Là không gian để con người sinh sống$/], // Bài 26
   ["Ngày 21 – 9 hằng năm", /chấm dứt chiến tranh$/], ["năm vòng tròn to bằng nhau", /^Năm châu lục gắn bó và bình đẳng$/], ["Không kì thị, không phân biệt màu da", /^Mọi người tôn trọng nhau/], ["một vùng đất ở biên giới", /^Toà án Công lí quốc tế$/],
   ["làm quen với một lớp 5 ở Lào", /^Vun đắp tình đoàn kết, hữu nghị$/], ["chỉ Nô-ê được báo trước", /người lương thiện$/], ["lễ hội Vì hoà bình", /bị chiến tranh tàn phá nặng nề$/] // Bài 27
@@ -581,7 +581,8 @@ const doLo = (qs, name, notes) => {
 const tenCau = (q) => (q.note ? q.ten : ten.get(q));
 const r = doLo(kho, tenCau, LOI_DAN);
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác của kho (xem tay):\n" + r.chuLo.join("\n"));
-const DA_XEM = [];
+// Phiên RS5-3: de1#25 (chủ đề khác) kể chuyện chim bồ câu mang về cành ô liu, hai lựa chọn sai nhắc “cây ô liu”; không nói vị thần nào trồng cây gì
+const DA_XEM = ["de1#25 → own#92: Cây ô liu"];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 37”, cả hai vế một cặp nối, hai ô liền nhau của câu sắp xếp, năm của mốc được

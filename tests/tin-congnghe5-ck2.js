@@ -545,15 +545,15 @@ const CHECKS = [
   { id: T.pool, has: "chỉ dừng khi một điều kiện đã xảy ra?", right: (q) => {
     const loai = (o) => (/^Nếu /.test(o) ? "rẽ nhánh" : / đến lúc .+ hết$/.test(o) ? "lặp có điều kiện" : / đủ \S+ lần$|^Rửa ba /.test(o) ? "lặp số lần biết trước" : assert.fail("không phân loại được: " + o));
     return motDung(q, (o) => loai(o) === "lặp có điều kiện"); } },
-  { id: T.pool, has: "Ngôi sao trên thiệp phải nhấp nháy", right: (q) => { // phải nhấp nháy mãi (thử 300 lượt), không dừng khi nháy chuột
+  { id: T.pool, has: "Ngôi sao trên thiệp phải nhấp nháy", right: (q) => { // phải nhấp nháy mãi (thử 300 lượt), không dừng khi bấm phím mũi tên lên (lúc lời chúc hiện ra)
     const lan = (o) => { const P = [{ t: "Khi bấm vào" }, { t: o.replace(/^Lệnh /, ""), body: [{ t: "trang phục kế tiếp" }, { t: "đợi 1 giây" }] }];
-      return chay(P, { luot: 300, chuot: (l) => l >= 5 }).viec.filter((v) => v === "đổi trang phục").length; };
+      return chay(P, { luot: 300, phim: (l, ten) => ten === "mũi tên lên" && l >= 5 }).viec.filter((v) => v === "đổi trang phục").length; };
     return motDung(q, (o) => lan(o) >= 300); } },
   { id: T.pool, has: "Lan tưới 6 chậu cây", right: (q) => { // việc làm lại với mỗi chậu nằm trong lệnh lặp; lấy bình, cất bình chỉ làm một lần
     const LAP = { "lấy bình": false, "tưới một chậu": true, "bước sang chậu sau": true, "cất": false };
     return motDung(q, (o) => o.split(" rồi ").every((v) => { const k = Object.keys(LAP).filter((x) => low(v).startsWith(x)); assert.equal(k.length, 1, "việc chưa có trong bảng: " + v); return LAP[k[0]]; })); } },
   { id: T.pool, has: "thì bớt được mấy lệnh?", right: (q) => { // thử mọi nhóm lệnh liền nhau lặp lại đủ cả khối: viết ngắn nhất là một lệnh lặp lại và các lệnh của một lượt
-    const P = docScratch(q.svg), L = P.filter((b) => b.t !== "Khi bấm vào").map((b) => b.t), n = L.length, muon = JSON.stringify(chay(P).viec); assert.ok(q.q.includes(`có ${n} lệnh ghép dưới`));
+    const P = docScratch(q.svg), L = P.filter((b) => b.t !== "Khi bấm vào").map((b) => b.t), n = L.length, muon = JSON.stringify(chay(P).viec); assert.ok(q.q.includes(`có ${n} lệnh, không kể lệnh Khi bấm vào lá cờ`));
     const d = Array.from({ length: n - 1 }, (_, i) => i + 1).filter((k) => n % k === 0 && L.every((t, i) => t === L[i % k]))[0]; assert.ok(d, "khối lệnh có nhóm lệnh lặp lại");
     assert.equal(JSON.stringify(chay([{ t: "Khi bấm vào" }, { t: "lặp lại " + n / d, body: L.slice(0, d).map((t) => ({ t })) }]).viec), muon, "viết gọn mà mèo vẫn làm như cũ");
     assert.ok(q.x.includes(`1 + ${d} = ${1 + d} (lệnh)`) && q.x.includes(`${n} − ${1 + d} = ${n - 1 - d} (lệnh)`)); return motDung(q, (o) => o === `${n - 1 - d} lệnh`); } },
@@ -598,9 +598,9 @@ const CHECKS = [
   // ----- Cấu trúc rẽ nhánh -----
   { id: T.pool, has: "bạn làm gì để vịt kêu?", right: (q) => { assert.ok(q.q.includes("nếu đang chạm con trỏ chuột? thì") && /con trỏ chuột đặt lên nhân vật/.test(DIEU_KIEN_CHAM["đang chạm con trỏ chuột?"])); return motDung(q, (o) => /^Đưa con trỏ chuột lên mình vịt$/.test(o)); } },
   { id: T.pool, has: "Chị dặn Tú", right: (q) => { const m = /“Tú (.+?) nếu (.+?) nhé!”/.exec(q.q); assert.ok(q.o.slice(1).some((o) => low(m[1]).startsWith(low(o))), "việc được làm khi điều kiện đúng là một lựa chọn sai"); return motDung(q, (o) => low(o).startsWith(low(m[2]))); } },
-  { id: T.pool, has: "Ô điều kiện của lệnh nếu … thì có thể nhận khối nào", right: (q) => { // điều kiện là câu hỏi đúng/sai; khối kia là lệnh
-    assert.ok(q.o.slice(1).every((o) => NHOM.some(([re]) => re.test(o)) && !CO_THAN.test(o)), "lựa chọn sai là lệnh của nhân vật");
-    return motDung(q, (o) => /^(đang chạm .+|chuột được nhấn|phím .+ được bấm)\?$/.test(o)); } },
+  { id: T.pool, has: "Ô điều kiện của lệnh nếu … thì có thể nhận khối nào", right: (q) => { // điều kiện là khối cho biết đúng hay sai; khối kia là lệnh, hoặc phép tính cho ra một số
+    const lenh = (o) => NHOM.some(([re]) => re.test(o)); assert.equal(q.o.filter(lenh).length, 2, "hai lựa chọn sai là lệnh của nhân vật");
+    return motDung(q, (o) => !lenh(o) && typeof tinh(o, { "Táo": 12 }) === "boolean"); } },
   { id: T.pool, has: "đúng lúc mèo không chạm cá", right: (q) => { // chạy thử: điều kiện sai thì bỏ qua lệnh bên trong, chạy tiếp lệnh ở dưới
     const m = /Mèo có lệnh (nếu .+? thì) (nói “.+?” trong \d+ giây)\. Bên dưới, ở ngoài lệnh nếu, có lệnh (di chuyển (\d+) bước)\./.exec(q.q);
     const lam = (cham) => chay([{ t: "Khi bấm vào" }, { t: m[1], body: [{ t: m[2] }] }, { t: m[3] }], { cham: () => cham }).viec; assert.equal(lam(true).length, 2); assert.deepEqual(lam(false), ["di " + m[4]]);
@@ -654,7 +654,7 @@ const CHECKS = [
     const luc = (o) => { const r = Array.from({ length: 12 }, (_, i) => i + 1).find((k) => chay([{ t: "Khi bấm vào" }, { t: "đặt Điểm thành 0" }, { t: "liên tục", body: [{ t: "nếu đang chạm Thóc? thì", body: [{ t: "thay đổi Điểm một lượng " + d }] }, { t: `nếu ${o} thì`, body: [{ t: "nói “Thắng rồi!”" }] }] }], { luot: k, cham: (l, ten) => ten === "Thóc" }).viec.includes("nói Thắng rồi!")); return r; };
     return motDung(q, (o) => luc(o) === n); } },
   { id: T.pool, has: "Thuyền tránh đá", right: (q) => { // đọc kịch bản: thuyền theo chuột, đá trôi liên tục, có số mạng; mỗi nhân vật một chương trình
-    const hd = /\(3\) (.+?)\. Khi tạo/.exec(q.q)[1];
+    const hd = /“Thuyền tránh đá”: (.+?)\. Khi tạo/.exec(q.q)[1];
     return q.o.map((o) => {
       if (/^Viết chương trình cho thuyền xong thì đá cũng tự trôi theo\.$/.test(o)) return false; // mỗi nhân vật một chương trình
       if (/^Mỗi lần thuyền chạm đá, biến đếm số mạng tăng thêm 1\.$/.test(o)) return !/mất một mạng/.test(hd);
