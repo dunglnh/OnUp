@@ -21,7 +21,8 @@
 // đề, đề ngẫu nhiên rút chung các câu khác chủ đề): đáp án bằng số ở vị trí kết quả của câu kia, cặp nối có cả hai vế ở câu kia; đáp
 // án bằng chữ (trắc nghiệm, điền) có ở câu kia thì in ra khi chạy với DO_LO=1 để người làm xem, danh sách đã xem ghi ở DA_XEM. Câu 13
 // của gdcd6-ck1-de1 (Phiên N22 hỏi theo chiều khác) cũng được dò với các câu rút được cùng lúc trong kho cuối kì I.
-// Kho GDCD (Phiên RS6-2, rà soát đợt 2): thêm luật chung ở tests/luat-kho.js, như tests/lsdl-gdcd6-gk2.js; dò lộ cả với câu cùng chủ đề của giữa kì II.
+// Kho GDCD (Phiên RS6-2), kho Lịch sử và Địa lí (Phiên RS6-3), rà soát đợt 2: thêm luật chung ở tests/luat-kho.js, như tests/lsdl-gdcd6-gk2.js;
+// dò lộ cả với câu cùng chủ đề của giữa kì II.
 // Chạy: node tests/lsdl-gdcd6-ck2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -54,9 +55,9 @@ const THEM = {
   gdcd: {}
 };
 /* số liệu của sách in năm 2026 dùng ở câu riêng (Phiên BS6-lsdl-b): Bài 19 (Thánh địa Mỹ Sơn được ghi danh là Di sản văn hoá thế giới
-   năm 1999, hình 6), Bài 24 (rừng mưa nhiệt đới có 4 – 5 tầng; mỗi năm mất khoảng 130 nghìn km² rừng nhiệt đới; rừng A-ma-dôn tạo ra
-   khoảng 20% lượng oxy), Bài 25 (rừng Tai-ga chiếm 9% diện tích Trái Đất), Bài 27 (năm 2018 thế giới có 7,6 tỉ dân) */
-const SO_LIEU = { mySon: 1999, tang: "4 – 5", matRung: 130, oxy: 20, taiGa: 9, danSo2018: "7,6" };
+   năm 1999, hình 6), Bài 24 (rừng mưa nhiệt đới có 4 – 5 tầng; mỗi năm mất khoảng 130 nghìn km² rừng nhiệt đới), Bài 25 (rừng Tai-ga
+   chiếm 9% diện tích Trái Đất), Bài 27 (năm 2018 thế giới có 7,6 tỉ dân) */
+const SO_LIEU = { mySon: 1999, tang: "4 – 5", matRung: 130, taiGa: 9, danSo2018: "7,6" };
 /* vĩ độ gần đúng (°B) của vùng có kinh đô Chăm-pa (Bài 19): trước thế kỉ VIII và thế kỉ IX ở vùng Đà Nẵng, thế kỉ VIII ở vùng Khánh Hoà */
 const KINH_DO = { "thành phố Đà Nẵng": 15.9, "tỉnh Khánh Hoà": 12.2 };
 
@@ -142,7 +143,7 @@ const docDoi = (svg) => {
   assert.deepEqual(Object.keys(out).sort(), ["1", "2", "3", "4", "5"], "năm đới đánh số 1–5");
   return out;
 };
-const DAC_DIEM = { "nóng": "Nóng quanh năm; mưa nhiều hay ít làm cảnh vật khác nhau", "ôn hoà": "Thời tiết đổi rõ theo bốn mùa xuân, hạ, thu, đông", "lạnh": "Giá lạnh, mặt đất phủ băng tuyết gần như cả năm" };
+const DAC_DIEM = { "nóng": "Nóng quanh năm; có nơi mưa nhiều, có nơi mưa ít", "ôn hoà": "Thời tiết đổi rõ theo bốn mùa xuân, hạ, thu, đông", "lạnh": "Giá lạnh quanh năm, nơi lạnh nhất Trái Đất" };
 
 /* Mặt cắt bãi cọc: thang độ cao bên trái (số nguyên, text-anchor="end", ngay cạnh vạch), cọc là đa giác tô ink (đầu cọc là điểm cao
    nhất), mực nước là đường kẻ ngang nét đứt màu acc với tên ghi ngay trên đường (cao hơn 6 đơn vị). Trả về độ cao (m). */
@@ -184,14 +185,14 @@ const docMatDo = (svg) => {
 
 /* ---------- các câu cần tính ----------
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
-const hieu = (q, unit) => { const y = nam(q.q); assert.equal(y.length, 2, "đề ghi đúng hai năm: " + q.q); assert.equal(q.unit, unit); assert.ok(q.x.includes(`${y[1]} − ${y[0]} = ${y[1] - y[0]}`), "lời giải ghi phép trừ"); return y[1] - y[0]; };
+const hieu = (q, unit) => { const y = nam(q.q); assert.equal(y.length, 2, "đề ghi đúng hai năm: " + q.q); assert.equal(q.unit, unit); assert.ok(q.x.includes(`${y[1]} − ${y[0]} = ${vn(y[1] - y[0])}`), "lời giải ghi phép trừ"); return y[1] - y[0]; };
 const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
   { id: L.de1, has: "Hai cuộc khởi nghĩa cách nhau bao nhiêu năm?", right: (q) => hieu(q, "năm") },
-  { id: L.de1, has: "người Việt giành lại quyền tự chủ từ tay chính quyền đô hộ", right: (q) => hieu(q, "năm") },
+  { id: L.de1, has: "Chiến thắng Bạch Đằng của Ngô Quyền diễn ra vào năm 938. Đến năm 2026", right: (q) => hieu(q, "năm") },
   { id: L.de1, has: "Số liệu khí hậu của bốn địa điểm", right: (q) => {
-    const d = [...q.q.matchAll(/([A-D]): (?:nhiệt độ trung bình năm )?(\d+) °C, (?:lượng mưa năm )?([\d ]+) mm(?:, ([^;.]+))?/g)].map((m) => ({ ten: m[1], t: +m[2], r: val(m[3]), mua: m[4] || "" }));
-    assert.deepEqual(d.map((x) => x.ten), ["A", "B", "C", "D"], "đọc được số liệu của bốn địa điểm");
+    const d = [...q.q.matchAll(/([M-Q]): (?:nhiệt độ trung bình năm )?(\d+) °C, (?:lượng mưa năm )?([\d ]+) mm(?:, ([^;.]+))?/g)].map((m) => ({ ten: m[1], t: +m[2], r: val(m[3]), mua: m[4] || "" }));
+    assert.deepEqual(d.map((x) => x.ten), ["M", "N", "P", "Q"], "đọc được số liệu của bốn địa điểm");
     const hop = d.filter((x) => x.t > 21 && x.r > 1700 && x.mua === "mưa nhiều quanh năm"); // rừng nhiệt đới: trên 21 °C, trên 1 700 mm; rừng mưa: mưa nhiều quanh năm
     assert.equal(hop.length, 1, "đúng một địa điểm hợp với rừng mưa nhiệt đới");
     assert.ok(d.filter((x) => x !== hop[0]).every((x) => x.t <= 21 || x.r <= 1700 || x.mua !== "mưa nhiều quanh năm"));
@@ -213,8 +214,8 @@ const CHECKS = [
     assert.ok(q.x.includes(tang.join(", ")) && q.x.includes(`${c[i + 1].v} − ${c[i].v} = ${lon} triệu người`), "lời giải ghi đúng số tăng");
     return `Số dân tăng liên tục; ${gd(i)} tăng nhiều nhất`; } },
   { id: L.de1, has: "Thành phố nào là siêu đô thị?", right: (q) => {
-    const tp = [...q.q.matchAll(/([A-D]) (\d+(?:,\d+)?) (triệu|nghìn) người/g)].map((m) => ({ ten: m[1], dan: val(m[2]) * (m[3] === "triệu" ? 1e6 : 1e3) }));
-    assert.deepEqual(tp.map((t) => t.ten), ["A", "B", "C", "D"], "đọc được số dân của bốn thành phố");
+    const tp = [...q.q.matchAll(/([M-Q]): (\d+(?:,\d+)?) (triệu|nghìn) người/g)].map((m) => ({ ten: m[1], dan: val(m[2]) * (m[3] === "triệu" ? 1e6 : 1e3) }));
+    assert.deepEqual(tp.map((t) => t.ten), ["M", "N", "P", "Q"], "đọc được số dân của bốn thành phố");
     const sieu = tp.filter((t) => t.dan >= 1e7); assert.equal(sieu.length, 1, "đúng một siêu đô thị (từ 10 triệu người)");
     assert.ok(q.x.includes("từ 10 triệu dân trở lên"), "lời giải nêu ngưỡng 10 triệu");
     return "Thành phố " + sieu[0].ten; } },
@@ -237,8 +238,9 @@ const CHECKS = [
     const v = docMatDo(q.svg), it = v[0], nhieu = v[v.length - 1];
     const xs = q.x.toLowerCase(); // “Đồng bằng ven biển có mật độ trên 200 người/km², đồi và cao nguyên từ 10 đến 200 người/km², …”
     v.forEach((x) => { const t = x.ten.toLowerCase().replace(", ", " và "), l = x.lop.toLowerCase(); assert.ok(xs.includes(`${t} có mật độ ${l}`) || xs.includes(`${t} ${l}`), "lời giải ghi đúng bậc mật độ của " + x.ten); });
-    assert.ok(q.o.includes(`Vùng ${it.ten.toLowerCase()} có mật độ dân số cao nhất đảo, ${nhieu.ten.toLowerCase()} thấp nhất`), "lựa chọn sai: đảo ngược hai vùng");
-    return `Dân cư phân bố không đều: đông nhất ở ${nhieu.ten.toLowerCase()}, thưa nhất ở vùng ${it.ten.toLowerCase()}`; } },
+    // lựa chọn “Vùng <tên>: <bậc mật độ>”: đúng một lựa chọn khớp màu của vùng với chú giải
+    const dung = q.o.filter((o) => { const m = /^Vùng (.+): (.+)$/.exec(o), x = m && v.find((y) => y.ten.toLowerCase() === m[1]); assert.ok(x && v.some((y) => y.lop.toLowerCase() === m[2]), "lựa chọn nêu một vùng, một bậc mật độ của lược đồ: " + o); return x.lop.toLowerCase() === m[2]; });
+    assert.equal(dung.length, 1, "đúng một nhận xét khớp lược đồ"); return dung[0]; } },
   { id: L.de2, has: "Mật độ dân số của vùng M gấp bao nhiêu lần", right: (q) => {
     const v = [...q.q.matchAll(/Vùng ([MN]) có diện tích ([\d ]+) km², số dân ([\d ]+) người/g)].map((m) => ({ s: val(m[2]), d: val(m[3]) }));
     assert.equal(v.length, 2); const [m, n] = v.map((x) => x.d / x.s); assert.ok(Number.isInteger(m) && Number.isInteger(n) && Number.isInteger(m / n));
@@ -251,8 +253,6 @@ const CHECKS = [
     assert.equal(+m[1], SO_LIEU.matRung, "diện tích mất mỗi năm đúng sách"); const v = +m[1] * 1000 * +m[2];
     assert.ok(q.unit === "km²" && q.x.includes(`${vn(+m[1] * 1000)} × ${m[2]} = ${vn(v)}`), "lời giải đổi ra km² rồi nhân"); return v; } },
   { id: L.pool, has: "thường có khoảng bao nhiêu tầng cây", right: () => SO_LIEU.tang + " tầng" },
-  { id: L.pool, has: "lượng oxy cho Trái Đất", right: (q) => {
-    assert.ok(q.q.includes(`khoảng ${SO_LIEU.oxy}% lượng oxy`), "tỉ lệ oxy đúng sách"); return q.o[0]; } },
   { id: L.pool, has: "rừng Tai-ga chiếm khoảng bao nhiêu", right: () => `Khoảng ${SO_LIEU.taiGa}%` },
   { id: L.pool, has: "Năm 2018, số dân thế giới vào khoảng bao nhiêu", right: () => SO_LIEU.danSo2018 + " tỉ người" },
   { id: L.pool, has: "Nơi nào dưới đây không thể có rừng nhiệt đới", right: (q) => {
@@ -408,20 +408,32 @@ const k13 = ck1.questions.find((q) => q.src === "gdcd6-ck1-de1" && q.q === c13.q
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
 // đã xem (Phiên N22): …; Phiên BS6-lsdl-b: “Mã Viện” chỉ là lựa chọn sai của lsdl-de2#6 (chủ tướng quân Nam Hán năm 938), lời giải câu đó
 // nói Tô Định, Mã Viện, Dương Tư Húc đều là tướng phương Bắc thời trước, không nói ai sang đàn áp Hai Bà Trưng: không lộ.
-const DA_XEM = ["lsdl-de2#6 → lsdl-nn#1: Mã Viện"];
+const DA_XEM = ["lsdl-de1#9 → lsdl-de2#11: Chân Lạp"]; // chữ ở lựa chọn sai của câu kia
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 33 (năm)”, “là 400 người/km²”, cả hai vế một cặp nối, lựa chọn đúng
 const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
 const thu = (qs) => { const M = new Proxy({}, { get: () => [1, 1, 1] }), r = doLo(qs, M, (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
 const khac = tim("Phát triển bền vững là");
-assert.deepEqual(thu([tim("Năm 905, người Việt giành lại"), gia(khac, "Ví dụ: 938 − 905 = 33 (năm).")]), ["33"]);
+assert.deepEqual(thu([tim("Hai cuộc khởi nghĩa cách nhau"), gia(khac, "Ví dụ: 542 − 248 = 294 (năm).")]), ["294"]);
 assert.deepEqual(thu([tim("Một xã có 18 000 người"), gia(khac, "Mật độ là 400 người/km².")]), ["400"]);
 assert.deepEqual(thu([tim("Nối mỗi cuộc khởi nghĩa"), gia(khac, "Khởi nghĩa Bà Triệu chống nhà Ngô.")]), ["Khởi nghĩa Bà Triệu → Nhà Ngô"]);
 assert.deepEqual(thu([tim("Lúc mới lập, nước đó có tên là gì?"), gia(khac, "Nước Lâm Ấp ra đời năm 192.")]), ["Lâm Ấp"]);
-/* ---------- kho GDCD: luật chung của các kho viết trước khi có những luật này (Phiên RS6-2; các bước ở đầu tests/luat-kho.js) ---------- */
+/* ---------- luật chung của các kho viết trước khi có những luật này (kho GDCD: Phiên RS6-2; kho Lịch sử và Địa lí: Phiên RS6-3; các bước ở đầu
+   tests/luat-kho.js) ---------- */
 {
   const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "lsdl6-ck2"), {
+    // cách nói chung, có ở câu hỏi về việc khác
+    cumChung: ["do người Việt", "của con người", "khí hậu của", "có những loài", "Đông Nam Á"],
+    // tên riêng nhiều chữ tính là một từ; lời dặn chung của câu có biểu đồ, tên Bài 29 của sách
+    gop: ["Mai Thúc Loan"],
+    boQua: ["số liệu tự đặt", "nhận xét nào đúng", "Biểu đồ dưới đây cho biết số dân", "khai thác thông minh tài nguyên thiên nhiên"],
+    // đã xem (Phiên RS6-3): câu kia không nói đáp án
+    daXem: [
+      "de2#4 → de1#5: người việt học", "de2#5 → de1#5: người việt học" // học chữ, học lễ nghi; de1#5 hỏi cách người Việt đón tết
+    ]
+  });
   KL.soatKho(KL.moKho(BANKS, "gdcd6-ck2"), {
     cumChung: ["với bố mẹ", "kể với bố", "trẻ em được", "cho học sinh", "là nghĩa vụ", "được đi học", "đều có quyền", "theo pháp luật", "được chăm sóc", "chăm sóc sức", "sóc sức khoẻ", "chính quyền xã", "sinh ra ở"],
     // tên văn bản, tên quyền, tên tổ chức viết đúng như luật

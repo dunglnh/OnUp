@@ -1,10 +1,12 @@
 // Tính lại đáp án và kiểm tra ma trận hai ngân hàng lớp 6 giữa kì II của Phiên N12: Lịch sử và Địa lí (data/banks/6-lsdl.js) và
 // GDCD (6-gdcd.js). Mỗi ngân hàng = Đề 1 + Đề 2 (25 câu mỗi đề, cùng chia theo ma trận) + câu riêng của đề ngẫu nhiên (chỉ ở các ô ghi ở
 // THEM: Phiên BS6-lsdl-a thêm 70 câu riêng Lịch sử và Địa lí để 12 chủ đề có 10 câu cho đề “Ôn chủ đề”; GDCD không có câu riêng).
-// Câu riêng mới có số liệu, hình cũng được tính lại, đọc lại ở đây: số năm nước Âu Lạc tồn tại (hai năm TCN: trừ), lượng mưa trung bình
-// năm từ lượng mưa nhiều năm, tỉ lệ hạt khoáng trong đất (SO_LIEU), sáu biểu đồ nhiệt độ – lượng mưa mới (địa điểm E, G, H, K, L, M:
+// Câu riêng mới có số liệu, hình cũng được tính lại, đọc lại ở đây: số năm nước Âu Lạc tồn tại (hai năm TCN: trừ), lượng mưa của năm còn
+// lại khi biết trung bình của 5 năm, tỉ lệ hạt khoáng trong đất (SO_LIEU), sáu biểu đồ nhiệt độ – lượng mưa mới (địa điểm E, G, H, K, L, M:
 // tháng lạnh nhất, mưa ít nhất; tháng nóng nhất có phải tháng mưa ít nhất; nhiệt độ của tháng mưa nhiều nhất; chênh lệch lượng mưa;
 // xếp đới khí hậu theo nhiệt độ các tháng; tổng lượng mưa ba tháng).
+// Phiên RS6-3 (rà soát đợt 2) thêm: ba ngày nắng liền nhau để phơi thóc (thử từng lựa chọn với dự báo trong đề), mùa lũ theo các tháng mưa
+// nhiều nhất, nơi hình thành và tộc người của các vương quốc Đông Nam Á (VUONG_QUOC, bảng chép từ sách).
 // Câu có phép tính hoặc có hình được nhận ra bằng một đoạn chữ của đề (has, đúng một câu trong hai kho, đúng đề ghi ở id); so đáp
 // án với kết quả tính bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0]. Lịch sử và Địa lí: số năm (từ năm TCN
 // đến năm Công nguyên: cộng hai số năm, như các ngân hàng trước), nhiệt độ trung bình ngày, năm, tổng lượng mưa năm (đọc số liệu
@@ -19,8 +21,8 @@
 // một đề cố định thì đề ngẫu nhiên không rút lại câu của đề đó; chủ đề nào của ma trận cũng có từ 10 câu chấm tự động trong các đề có
 // sẵn của môn (gộp mọi kì của khối 6, câu trùng tính một lần theo Quiz.key; đề “Ôn chủ đề” rút 10 câu); đề bài của câu riêng không
 // có chuỗi 6 từ (bỏ dấu) trùng đề bài câu khác của kho.
-// Kho GDCD (Phiên RS6-2, rà soát đợt 2): thêm luật chung ở tests/luat-kho.js (lựa chọn, kiểu Đ/S, chữ viết, dò lộ đáp án trong một đề, trong một chủ
-// đề, không trùng chuỗi 8 từ với sách và kho khác). DO_LO=1, DO_KHO=1, DO_SACH=1 in thêm để xem tay.
+// Kho GDCD (Phiên RS6-2), kho Lịch sử và Địa lí (Phiên RS6-3), rà soát đợt 2: thêm luật chung ở tests/luat-kho.js (lựa chọn, kiểu Đ/S, chữ viết,
+// dò lộ đáp án trong một đề, trong một chủ đề, không trùng chuỗi 8 từ với sách và kho khác). DO_LO=1, DO_KHO=1, DO_SACH=1 in thêm để xem tay.
 // Chạy: node tests/lsdl-gdcd6-gk2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -56,6 +58,14 @@ const THEM = {
 /* số liệu của sách in năm 2026 dùng ở câu riêng (Phiên BS6-lsdl-a): Bài 14, 15 (Âu Lạc ra đời khoảng năm 208 TCN, năm 179 TCN Triệu Đà
    chiếm Âu Lạc), Bài 22 (hình tỉ lệ trung bình các thành phần trong đất: hạt khoáng 45%, không khí 25%, nước 25%, chất hữu cơ 5%) */
 const SO_LIEU = { auLac: [208, 179], datKhoang: 45, datThanhPhan: [45, 25, 25, 5] };
+/* Bài 12 (trang in 54) và lược đồ trang in 52: vương quốc → [nơi hình thành, tộc người lập nên]; các nước ngày nay (ngoài Việt Nam) có quốc
+   gia sơ kì theo Bài 11, trang in 52 (Phiên RS6-3) */
+const VUONG_QUOC = {
+  "Sri Vi-giay-a": ["đảo Xu-ma-tơ-ra", "Mã Lai"], "Ka-lin-ga": ["đảo Gia-va", "In-đô-nê-xi-a"], "Chân Lạp": ["vùng trung lưu sông Mê Công", "Khơ-me"],
+  "Đva-ra-va-ti": ["lưu vực sông Chao Phray-a", "Môn"], "Pa-gan": ["lưu vực sông I-ra-oa-đi", "Miến"], "Chăm-pa": ["miền Trung Việt Nam ngày nay", "Chăm"]
+};
+const NUOC_SO_KI = ["Thái Lan", "In-đô-nê-xi-a"];
+const THU = ["thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy", "Chủ nhật"];
 
 /* ---------- số ---------- */
 const close = (x, y) => Math.abs(x - y) < 1e-9;
@@ -166,9 +176,10 @@ const QUA_TRINH = {
    id: đề chứa câu; has: đoạn chữ của đề; right(q): đáp án tính bằng code (so với ans[0], ans hoặc o[0]); more(q): kiểm tra thêm. */
 const CHECKS = [
   // Lịch sử và Địa lí: Đề 1
-  { id: L.de1, has: "Khoảng năm 208 TCN, Thục Phán lập ra nhà nước Âu Lạc. Tính đến năm 2026", right: (q) => { assert.equal(q.unit, "năm"); return 208 + 2026; }, more: (q) => assert.ok(q.x.includes("208 + 2026 = 2 234")) }, // từ năm TCN đến năm CN: cộng hai số năm
+  { id: L.pool, has: "Khoảng năm 208 TCN, Thục Phán lập ra nhà nước Âu Lạc. Tính đến năm 2026", right: (q) => { assert.equal(q.unit, "năm"); return 208 + 2026; }, more: (q) => assert.ok(q.x.includes("208 + 2026 = 2 234")) }, // từ năm TCN đến năm CN: cộng hai số năm
   { id: L.de1, has: "kéo dài từ năm 179 TCN đến năm 938", right: (q) => { assert.equal(q.unit, "năm"); return 179 + 938; }, more: (q) => assert.ok(q.x.includes("179 + 938 = 1 117") && q.x.includes("hơn một nghìn năm")) },
-  { id: L.de1, has: "nhiệt kế đo nhiệt độ không khí được đặt trong lều khí tượng, cách mặt đất ___ m", right: () => "1,5" }, // số liệu của sách, không phải phép tính
+  { id: L.de1, has: "Vương quốc Sri Vi-giay-a thời xưa nằm ở đảo nào", right: () => VUONG_QUOC["Sri Vi-giay-a"][0].replace("đảo", "Đảo") },
+  { id: L.de1, has: "đặt nhiệt kế trong một chiếc lều gỗ sơn màu ___", right: () => "trắng" }, // theo sách (tr. 146), không phải phép tính
   { id: L.de1, has: "Một trạm khí tượng đo nhiệt độ không khí trong ngày", right: (q) => {
     const m = [...q.q.matchAll(/lúc (\d+) giờ là (\d+) °C/g)];
     assert.deepEqual(m.map((x) => +x[1]), [1, 7, 13, 19], "đo lúc 1, 7, 13, 19 giờ như các trạm khí tượng ở Việt Nam");
@@ -191,6 +202,9 @@ const CHECKS = [
     Object.entries(so).forEach(([k, v]) => assert.ok(k === "3" ? q.x.startsWith("Mũi tên số 3 đi từ đám mây trên đất liền xuống mặt đất: " + QUA_TRINH[v].x) : q.x.toLowerCase().includes(`số ${k} ${QUA_TRINH[v].x}`), "lời giải số " + k));
     return QUA_TRINH[so["3"]].o; } },
   // Lịch sử và Địa lí: Đề 2
+  { id: L.de2, has: "Nối mỗi vương quốc với khu vực nơi vương quốc đó hình thành", right: (q) => {
+    q.l.forEach((v, i) => assert.ok(q.r[i].toLowerCase().startsWith(VUONG_QUOC[v][0].toLowerCase()), "nơi hình thành của " + v));
+    assert.ok(q.r.slice(q.l.length).every((r) => !q.l.some((v) => r.toLowerCase().includes(VUONG_QUOC[v][0].toLowerCase()))), "ô thừa không phải nơi của vương quốc nào"); return true; } },
   { id: L.de2, has: "Nhiệt độ trung bình các tháng (°C) ở một địa điểm", right: (q) => {
     const t = soSau(q.q, "lần lượt là:"); assert.equal(t.length, 12); assert.equal(q.unit, "°C");
     assert.ok(q.x.includes(`(${t.join(" + ")}) : 12 = ${sum(t)} : 12`)); return sum(t) / 12; } },
@@ -204,14 +218,31 @@ const CHECKS = [
     const r = soSau(q.q, "lần lượt là:"); assert.equal(r.length, 12); assert.equal(q.unit, "mm");
     assert.ok(q.x.includes(`${r.join(" + ")} = 1 664`)); return sum(r); } },
   // Lịch sử và Địa lí: câu riêng của đề ngẫu nhiên (Phiên BS6-lsdl-a)
-  { id: L.pool, has: "Nước Âu Lạc ra đời khoảng năm 208 TCN và mất vào năm 179 TCN", right: (q) => {
+  { id: L.de1, has: "Nước Âu Lạc ra đời khoảng năm 208 TCN và mất vào năm 179 TCN", right: (q) => {
     const [ra, mat] = SO_LIEU.auLac, m = q.q.match(/năm (\d+) TCN và mất vào năm (\d+) TCN/);
     assert.deepEqual([+m[1], +m[2]], [ra, mat], "hai mốc đúng sách"); assert.equal(q.unit, "năm");
     assert.ok(q.x.includes(`${ra} − ${mat} = ${ra - mat}`)); return ra - mat; } }, // hai năm cùng trước Công nguyên: lấy năm lớn trừ năm nhỏ
-  { id: L.pool, has: "Tổng lượng mưa đo được ở một trạm khí tượng trong 5 năm liên tiếp", right: (q) => {
-    const r = [...q.q.split("Từ số liệu")[0].matchAll(/(\d{1,3}(?: \d{3})*) mm/g)].map((x) => +x[1].replace(/ /g, "")), s = sum(r);
-    assert.equal(r.length, 5); assert.equal(q.unit, "mm"); assert.equal(s % 5, 0, "lượng mưa trung bình năm là số nguyên");
-    assert.ok(q.x.includes(`(${r.map(nghin).join(" + ")}) : 5 = ${nghin(s)} : 5 = ${nghin(s / 5)}`)); return s / 5; } },
+  { id: L.pool, has: "Ngoài Việt Nam, các quốc gia sơ kì của Đông Nam Á từng xuất hiện trên đất của những nước nào dưới đây", right: () => NUOC_SO_KI.join(" và "),
+    more: (q) => q.o.slice(1).forEach((o) => assert.ok(o.split(" và ").some((x) => !NUOC_SO_KI.includes(x)), "lựa chọn sai có nước không có quốc gia sơ kì: " + o)) },
+  { id: L.pool, has: "Buổi đầu, nước Chân Lạp do người Khơ-me dựng lên nằm ở đâu", right: () => "Ở " + VUONG_QUOC["Chân Lạp"][0] },
+  { id: L.pool, has: "Vương quốc Đva-ra-va-ti ở Đông Nam Á (thế kỉ VII – X) là vương quốc của tộc người nào", right: () => "Người " + VUONG_QUOC["Đva-ra-va-ti"][1] },
+  { id: L.pool, has: "Vương quốc Ka-lin-ga của người In-đô-nê-xi-a hình thành trên đảo nào", right: () => VUONG_QUOC["Ka-lin-ga"][0].replace("đảo", "Đảo") },
+  { id: L.pool, has: "tính trong 5 năm thì trung bình mỗi năm mưa", right: (q) => {
+    const r = [...q.q.matchAll(/(\d{1,3}(?: \d{3})*) mm/g)].map((x) => +x[1].replace(/ /g, "")), [tb, ...bon] = r, s = sum(bon), nam5 = tb * 5 - s;
+    assert.equal(r.length, 5); assert.equal(q.unit, "mm"); assert.equal((s + nam5) / 5, tb, "trung bình của 5 năm đúng số trong đề");
+    assert.ok(nam5 !== tb && bon.every((v) => v !== nam5) && nam5 > Math.min(...bon) && nam5 < Math.max(...bon), "lượng mưa năm thứ năm khác các số trong đề, vẫn hợp lí");
+    assert.ok(q.x.includes(`${nghin(tb)} × 5 = ${nghin(tb * 5)}`) && q.x.includes(`${bon.map(nghin).join(" + ")} = ${nghin(s)}`) && q.x.includes(`${nghin(tb * 5)} − ${nghin(s)} = ${nghin(nam5)}`)); return nam5; } },
+  { id: L.pool, has: "Bác Tư định gặt lúa trong một ngày", right: (q) => {
+    const [, m, a1, a2, b1, b2] = /(thứ \S+) có mây, không mưa; từ (thứ \S+) đến (thứ \S+) nắng; từ (thứ \S+) đến (Chủ nhật) mưa dông/.exec(q.q), iT = (t) => { const i = THU.indexOf(t); assert.ok(i >= 0, "tên ngày: " + t); return i; };
+    const troi = THU.map((t, i) => (i === iT(m) ? "mây" : i >= iT(a1) && i <= iT(a2) ? "nắng" : i >= iT(b1) && i <= iT(b2) ? "mưa" : "?"));
+    assert.ok(!troi.includes("?"), "dự báo đủ bảy ngày");
+    // gặt một ngày không mưa, hôm sau phơi ba ngày liền đều nắng
+    const duoc = (o) => { const [, g, c1, c2] = /^Gặt (thứ \S+), phơi từ (thứ \S+) đến (thứ \S+|Chủ nhật)$/.exec(o).map((t, i) => (i ? iT(t) : t)); assert.ok(c1 === g + 1 && c2 === c1 + 2, "phơi ba ngày liền ngay sau hôm gặt: " + o); return troi[g] !== "mưa" && [c1, c1 + 1, c2].every((i) => troi[i] === "nắng"); };
+    const dung = q.o.filter(duoc); assert.equal(dung.length, 1, "chỉ một cách làm hợp với dự báo"); return dung[0]; } },
+  { id: L.pool, has: "Mùa lũ của sông D thường vào khoảng nào", right: (q) => {
+    const m = [...q.q.matchAll(/các tháng (\d+) – (\d+) mỗi tháng (?:mưa )?(\d+) – (\d+) mm/g)].map((x) => x.slice(1).map(Number)).sort((x, y) => y[2] - x[2]);
+    assert.deepEqual(m.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i)).sort((x, y) => x - y), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "đủ 12 tháng, không trùng");
+    assert.ok(q.q.includes("lấy nước chủ yếu từ mưa") && m[0][2] > 3 * m[1][3], "ba nhóm tháng chênh nhau rõ"); return `Từ tháng ${m[0][0]} đến tháng ${m[0][1]}`; } },
   { id: L.pool, has: "Ở địa điểm E (biểu đồ dưới đây), tháng lạnh nhất và tháng mưa ít nhất", right: (q) => {
     const { mua, nhiet } = docBieuDo(q.svg), t = viTriNho(nhiet), r = viTriNho(mua);
     assert.ok(tang(nhiet)[1] - tang(nhiet)[0] >= 2 && tang(mua)[1] - tang(mua)[0] >= 20, "điểm thấp nhất của đường, cột thấp nhất nhìn rõ");
@@ -285,7 +316,7 @@ CHECKS.forEach((c) => {
   assert.equal(m.length, 1, `“${c.has}”: cần đúng một câu trong kho, có ${m.length}`);
   const q = m[0], at = c.id + ": " + c.has;
   assert.equal(q.src, c.id, at + ": câu nằm ở đề " + q.src);
-  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf" ? q.a : q.o[0];
+  const want = c.right(q), got = q.type === "fill" ? q.ans[0] : q.type === "num" ? q.ans : q.type === "tf" ? q.a : q.type === "match" ? true : q.o[0]; // nối cột: right tự kiểm tra từng cặp
   assert.ok(typeof want === "number" ? typeof got === "number" && close(got, want) : got === want, at + ": đáp án " + JSON.stringify(got) + ", tính được " + JSON.stringify(want));
   if (q.type === "mc") assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng");
   if (c.more) c.more(q);
@@ -343,9 +374,28 @@ const dem = (qs, t, lv) => qs.filter((q) => q.topic === t && q.lv === lv).length
     assert.equal(chung.length, 0, `${s.pool}: đề bài câu riêng trùng chuỗi 6 từ “${chung[0]}” với câu khác của kho: ${a.q.slice(0, 50)}`);
   }));
 });
-/* ---------- kho GDCD: luật chung của các kho viết trước khi có những luật này (Phiên RS6-2; các bước ở đầu tests/luat-kho.js) ---------- */
+/* ---------- luật chung của các kho viết trước khi có những luật này (kho GDCD: Phiên RS6-2; kho Lịch sử và Địa lí: Phiên RS6-3; các bước ở đầu
+   tests/luat-kho.js) ---------- */
 {
   const KL = require("./luat-kho.js");
+  KL.soatKho(KL.moKho(BANKS, "lsdl6-gk2"), {
+    // cách nói chung và tên nước In-đô-nê-xi-a (có ở lựa chọn của nhiều câu)
+    cumChung: ["của người Việt", "trong khu vực", "đến tháng 12", "có nước ở", "in đô nê", "đô nê xi", "nê xi a"],
+    // tên riêng nhiều chữ tính là một từ; lời dặn, cách gọi biểu đồ chung của môn Địa lí
+    gop: ["Chao Phray-a", "I-ra-oa-đi", "In-đô-nê-xi-a", "Phi-líp-pin", "Mi-an-ma", "Boóc-nê-ô", "Xu-ma-tơ-ra", "Sri Vi-giay-a", "Đva-ra-va-ti"],
+    boQua: ["Mỗi nhận xét sau đúng hay sai", "Biểu đồ nhiệt độ và lượng mưa của địa điểm", "nhiệt độ trung bình năm của địa điểm"],
+    // đã xem (Phiên RS6-3): câu kia không nói đáp án
+    daXem: [
+      "de1#4 → de1#7: thế kỉ vii", // thế kỉ VII sau Công nguyên; de1#7 hỏi thế kỉ VII TCN, có cả hai ở lựa chọn
+      "de1#5 → de1#2: từ ấn độ", // nơi tôn giáo truyền tới, không nói đường biển của thuyền buôn
+      "nn#13 → nn#15: chữ hán", "de1#22 → nn#49: lưu vực", // là lựa chọn sai của câu kia
+      "nn#9 → de1#3: đảo xu ma", "nn#9 → de1#3: xu ma tơ", "nn#9 → de1#3: ma tơ ra", // đảo Xu-ma-tơ-ra là lựa chọn sai của câu về Ka-lin-ga
+      "nn#5 → de1#1: phù nam", // chỉ nhắc tên
+      "de1#3 → nn#9: đảo gia va", // đảo Gia-va là lựa chọn sai của câu về Sri Vi-giay-a
+      "de2#14 → de1#13: trắng", // làn sương “mờ trắng”, không nói màu sơn của lều khí tượng
+      "de1#14 → nn#27: gần xích đạo" // nơi nóng quanh năm, không nói mưa nhiều hay ít
+    ]
+  });
   KL.soatKho(KL.moKho(BANKS, "gdcd6-gk2"), {
     // cách nói chung của bài, có ở nhiều lựa chọn; đáp án khác nhau ở phần sau
     cumChung: ["biết tiết kiệm", "chưa biết tiết", "chưa đúng vì", "có người lớn", "gặp nguy hiểm", "có thể gặp", "keo kiệt bủn", "kiệt bủn xỉn", "sinh ra ở", "ở nước ngoài"],
