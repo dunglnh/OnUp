@@ -158,11 +158,11 @@ const quyDong = (fs, m) => fs.map((f) => { const p = P(f); return p.n * div(m, p
 const MOT = (s) => { const t = s.split(" và "); return t.slice(0, -1).join(", ") + (t.length > 1 ? " và " : "") + t[t.length - 1]; };
 
 const de1 = [
-  { has: "Số 6 030 405 gồm", right: () => gom(6030405) },
+  { has: "Số 6 305 040 gồm", right: () => gom(6305040) },
   { has: "bốn khu vui chơi", right: (q) => soTrongDe(q).sort((a, b) => a - b).map(fmt) },
   { has: "2 708 × 34", right: () => fmt(2708 * 34), more: (q) => { assert.ok(q.x.includes(fmt(2708 * 4)) && q.x.includes(fmt(2708 * 3)) && q.x.includes(fmt(2708 * 30))); } },
   { has: "9 516 : 26", right: () => fmt(div(9516, 26)), more: () => { assert.equal(95 - 3 * 26, 17); assert.equal(171 - 6 * 26, 15); assert.equal(156, 6 * 26); } },
-  { has: "4 × 39 × 25 + 61 × 100", right: () => 4 * 39 * 25 + 61 * 100, more: () => assert.equal((39 + 61) * 100, 10000) },
+  { has: "5 × 39 × 20 + 61 × 100", right: () => 5 * 39 * 20 + 61 * 100, more: () => assert.equal((39 + 61) * 100, 10000) },
   { has: "Trung bình cộng của hai số là 75. Số lớn hơn số bé 16", right: () => div(75 * 2 + 16, 2), more: (q) => { assert.equal((83 + 67) / 2, 75); assert.equal(83 - 67, 16); assert.ok(q.x.includes("số bé là 150 − 83 = 67")); } },
   { has: "6 phút in được 270 trang", right: () => div(630, div(270, 6)) },
   { has: "thanh sô-cô-la", right: (q) => { const b = bang(q.svg); assert.deepEqual([b.n, b.k], [9, 4]); return (b.n - b.k) + "/" + b.n; }, more: (q) => assert.ok(q.o.includes("4/9"), "lựa chọn phần đã ăn") },
@@ -193,7 +193,7 @@ const de2 = [
   { has: "7 777 777", right: () => fmt(div(7000000, 7000)) + " lần" },
   { has: "1 506 × 23", right: () => fmt(1506 * 23), more: (q) => assert.ok(q.o.includes(fmt(1506 * 3 + 1506 * 2)), "nhiễu: quên viết lùi tích riêng") },
   { has: "1 152 học sinh xếp đều thành 32 hàng", right: () => div(1152, 32), more: () => { assert.equal(115 - 3 * 32, 19); assert.equal(192, 6 * 32); } },
-  { has: "125 chiếc áo", right: () => fmt(125 * 6 * 8) + " chiếc áo" },
+  { has: "350 chiếc áo. Mỗi tuần xưởng làm việc 6 ngày. Hỏi trong 2 tuần", right: () => fmt(350 * 6 * 2) + " chiếc áo", more: (q) => assert.ok(q.o.includes(fmt(350 * (6 + 2)) + " chiếc áo") && q.o.includes(fmt(350 * 6) + " chiếc áo"), "nhiễu: cộng số ngày với số tuần; mới tính một tuần") },
   { has: "Tuổi trung bình của 5 bạn", right: () => div(9 * 5 + 33, 6) },
   { has: "6 xe tải như nhau", right: () => (400 - div(252, 6) * 9) + " thùng" },
   { has: "Viết số tự nhiên 24 thành phân số có mẫu số là 1", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(24)) === 0 && mau(o) === 1); assert.equal(m.length, 1); return m[0]; }, more: (q) => { assert.ok(["1/24", "24/24", "48/2"].every((o) => q.o.includes(o)), "nhiễu: đổi chỗ tử số và mẫu số; mẫu số bằng tử số; bằng 24 mà mẫu số là 2"); assert.equal(cmp(P("48/2"), F(24)), 0); } },
@@ -237,7 +237,7 @@ const own = [
   { has: "Chia một số tự nhiên cho 34", right: () => 34 - 1, more: (q) => { assert.ok(q.x.includes("1 021 : 34 = 30 (dư 1)") && q.x.includes("1 053 : 34 = 30 (dư 33)")); assert.equal(34 * 30 + 1, 1021); assert.equal(34 * 30 + 33, 1053); } },
   { has: "4 368 : 52 có mấy chữ số", right: () => String(div(4368, 52)).length + " chữ số" },
   { has: "57 × 63 + 57 × 36 + 57", right: () => 57 * 63 + 57 * 36 + 57 },
-  { has: "4 hộp dây điện, mỗi hộp có 7 cuộn", right: () => 25 * 7 * 4 },
+  { has: "4 hộp dây điện, mỗi hộp có 7 cuộn, mỗi cuộn dài 50 m", right: () => 50 * 7 * 4 },
   { has: "ngày thứ nhất bán 135 quyển", essay: (q) => {
     const d2 = 135 + 27, d3 = d2 - 18, tb = div(135 + d2 + d3, 3), r = rubricNums(q);
     assert.ok(q.q.includes("ít hơn ngày thứ hai 18 quyển"));
@@ -246,7 +246,7 @@ const own = [
   { has: "36 kg gạo trong 4 ngày", essay: (q) => {
     const ngay = div(36, 4), kg = 2 * 100 + 7, r = rubricNums(q);
     assert.deepEqual(r.slice(0, 3), [[1, 36, 4, ngay], [2, 7, kg], [kg, ngay, div(kg, ngay)]]); essayOK(q, 4, 2); assert.ok(q.x.includes("Đáp số: " + div(kg, ngay) + " ngày")); } },
-  { has: "Nhóm của Hà có 6 bạn, trong một giờ cắt được 72 ngôi sao", right: () => div(72, 6) * (6 + 3), more: (q) => assert.ok(q.q.includes("thêm 3 bạn")) },
+  { has: "Nhóm của Hà có 6 bạn, trong một giờ cắt được 72 ngôi sao", right: () => div(72, 6) * (6 + 2), more: (q) => assert.ok(q.q.includes("thêm 2 bạn")) },
   { has: "ném vòng", right: (q) => day(q)[4] + " điểm" },
   { has: "quả dưa hấu", right: (q) => Math.max(...day(q)) === 6 },
   { has: "đi học muộn", right: (q) => { const d = day(q); return [Math.min(...d) === d[0], d.length === 4, sum(d) === 5, d[2] === 0]; } },
@@ -254,7 +254,7 @@ const own = [
   { has: "tung một đồng xu 16 lần", right: (q) => {
     const kq = /kết quả lần lượt là: ([SN, ]+?) \(/.exec(q.q)[1].split(", "), S = kq.filter((c) => c === "S").length, N = kq.length - S;
     assert.equal(kq.length, 16); return [N === 8, S === 10, S > N, kq[1] === "N"]; } },
-  { has: "Đội bóng lớp 4D đá 12 trận", right: (q) => ketQua(q).thắng, more: (q) => { const k = ketQua(q); assert.equal(+k.thắng + k.thua + k.hoà, 12); assert.ok(q.x.includes(`được ${k.thắng} trận`) && q.x.includes(`thua ${k.thua} trận, hoà ${k.hoà} trận`)); } },
+  { has: "Đội bóng lớp 4D đá 12 trận", right: (q) => ketQua(q).thắng, more: (q) => { const k = ketQua(q); assert.equal(+k.thắng + k.thua + k.hoà, 12); assert.ok(q.x.includes(`có ${k.thắng} chữ “thắng”`) && q.x.includes(`thua ${k.thua} trận, hoà ${k.hoà} trận`)); } },
   { has: "6 m dây ruy băng cắt thành 7 đoạn", right: () => str(F(6, 7)) },
   { has: "20 viên kẹo, trong đó có 9 viên vị dâu", right: () => [str(F(9, 20)) === "9/20", str(F(20 - 9, 20)) === "11/9", 20 - 9 === 11, 9 === 20 / 2] },
   { has: "Bạn Minh rút gọn một số phân số", right: () => [isMin("14/21"), toi("15/35") === "3/7", isMin("10/15"), toi("60/72") === "5/6" && isMin("5/6")], more: () => assert.equal(toi("100/150"), toi("10/15")) },
@@ -275,7 +275,7 @@ const own = [
   { has: "cuộn dây dài 68 m. 3/4 cuộn dây", right: () => str(mul(F(68), P("3/4"))) },
   { has: "480 chậu hoa. Cửa hàng đã bán được 2/5 số chậu hoa đó, mỗi chậu giá 35 000 đồng", essay: (q) => {
     const ban = +str(mul(F(480), P("2/5"))), tien = ban * 35000, r = rubricNums(q);
-    assert.deepEqual(r.slice(0, 2), [[480, 2, 5, ban, 480, 5, 2, ban], [ban, 35000, tien]]); assert.equal(div(480, 5) * 2, ban); essayOK(q, 3, 2); assert.ok(q.x.includes("Đáp số: " + fmt(tien) + " đồng")); } },
+    assert.deepEqual(r.slice(0, 2), [[480, 2, 5, ban, 480, 5, 2, ban], [35000, ban, tien, ban, 35000]]); assert.equal(div(480, 5) * 2, ban); essayOK(q, 3, 2); assert.ok(q.x.includes("Đáp số: " + fmt(tien) + " đồng")); } },
   { has: "chiều dài 28 cm, chiều rộng bằng 3/7 chiều dài", right: () => 28 * +str(mul(F(28), P("3/7"))) },
   { has: "Mỗi số đo ở cột trái bằng số đo nào ở cột phải", right: () => [str(mul(F(100), P("1/5"))) + " kg", str(mul(F(60), P("2/3"))) + " phút", (4 * 100 + 9) + " dm²", str(mul(F(60), P("3/4"))) + " phút"], more: (q) => assert.equal(q.r[4], str(mul(F(1000), P("1/5"))) + " kg", "ô thừa: nhầm tạ với tấn") },
   { has: "3/4 thế kỉ = 25 năm", right: () => str(mul(F(100), P("3/4"))) === "25", more: () => assert.equal(str(mul(F(100), P("1/4"))), "25") },

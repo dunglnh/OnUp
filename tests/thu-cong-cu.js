@@ -197,7 +197,7 @@ try {
     // phần Tiếng Việt 4 (tests/doc-tv4.js, Phiên RS4-1): thành phần câu, loại trạng ngữ, kiểu câu, dấu ngoặc kép, tên cơ quan, chính tả, chữ của đoạn đọc, câu Viết
     const TV = require("./doc-tv4.js"), BTV = { cau: ["[T Sáng sớm], bà em / ra vườn tưới rau.", "[N Ngoài sân], các bạn / đang chơi nhảy dây."], ten: ["Bộ|Y tế", "Hội|Nông dân|Việt Nam"], chinhTa: ["sẵn sàng"], doc: [["Bà ra vườn lúc nào", "Sáng sớm", "swim in the sea"]] };
     const tv = (q, o, them) => Object.assign({ topic: "Trạng ngữ", type: "mc", q, o, x: "" }, them), dsTV = [tv("Chủ ngữ của câu “Sáng sớm, bà em ra vườn tưới rau.” là:", ["bà em", "Sáng sớm"]), tv("Câu nào có trạng ngữ chỉ nơi chốn?", ["Ngoài sân, các bạn đang chơi nhảy dây.", "Sáng sớm, bà em ra vườn tưới rau."]),
-      tv("Câu “Bạn có mệt không?” là kiểu câu gì?", ["Câu hỏi", "Câu kể"]), tv("Mỗi câu sau dùng dấu ngoặc kép đúng hay sai?", ["Em đọc truyện “Tấm Cám”.", "“Hôm nay” trời đẹp."], { type: "tf4", a: [true, false] }), tv("Tên cơ quan nào dưới đây viết hoa chưa đúng?", ["Hội Nông Dân Việt Nam", "Bộ Y tế"]),
+      tv("Câu “Bạn có mệt không?” là kiểu câu gì?", ["Câu hỏi", "Câu kể"]), tv("Mỗi câu sau dùng dấu ngoặc kép đúng hay sai?", ["Em đọc truyện “Tấm Cám”.", "“Hôm nay” trời đẹp."], { type: "tf4", a: [true, false] }), tv("Tên cơ quan, tổ chức nào dưới đây viết hoa chưa đúng?", ["Hội Nông Dân Việt Nam", "Bộ Y tế"]),
       tv("Từ nào viết đúng chính tả?", ["sẵn sàng", "sẳn sàng"]), tv("Bà ra vườn lúc nào?", ["Sáng sớm", "Chiều muộn"], { p: "a" })];
     const loiTV = (doi) => { const ds = JSON.parse(JSON.stringify(dsTV)); doi(ds); return TV.soatTV(khoTA(ds), BTV).loi.join("\n"); };
     assert.equal(loiTV(() => {}), "", "doc-tv4.js: câu viết đúng thì qua");

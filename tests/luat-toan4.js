@@ -142,7 +142,7 @@ const lech = (ds, ten) => { const d = ds.filter(Boolean).length; return ds.lengt
 const CUM_CHUNG = [
   // lời dặn của dạng câu, dùng chung cho mọi kho
   "Nối mỗi phép tính ở cột trái với kết quả", "Nối mỗi phân số ở cột trái với phân số", "Nối mỗi biểu thức ở cột trái với biểu thức", "Mỗi ý sau đúng hay sai", "Viết kết quả dưới dạng phân số", "Trình bày lời giải",
-  "theo thứ tự từ bé đến lớn", "theo thứ tự từ lớn đến bé", "Biểu thức nào dưới đây có giá trị", "nào ở cột phải? Hãy nối cho đúng", "Có câu lời giải cho từng phép tính và ghi đáp số đúng",
+  "theo thứ tự từ bé đến lớn", "theo thứ tự từ lớn đến bé", "Biểu thức nào dưới đây có giá trị", "nào ở cột phải? Hãy nối cho đúng", "Có câu lời giải cho mỗi phép tính", "Ghi đáp số đúng, có đơn vị",
   // tên phép làm, tên tính chất, quy tắc nói theo một cách
   "tính chất phân phối của phép nhân đối với phép cộng", "viết lùi sang trái một cột", "Cộng hai tích riêng", "Quy đồng mẫu số hai phân số", "Nhân từ phải sang trái", "Đổi chỗ rồi nhóm 25 với 4", "Mẫu số của phân số phải khác 0",
   "Hình thoi có bốn cạnh bằng nhau", "Hình bình hành có các cạnh đối diện bằng nhau", "Diện tích hình chữ nhật", "phép chia có dư", "viết chữ số 0 ở thương", "cùng chia hết cho", "tối giản vì",
