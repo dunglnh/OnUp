@@ -196,7 +196,7 @@ const de2 = [
   { has: "125 chiếc áo", right: () => fmt(125 * 6 * 8) + " chiếc áo" },
   { has: "Tuổi trung bình của 5 bạn", right: () => div(9 * 5 + 33, 6) },
   { has: "6 xe tải như nhau", right: () => (400 - div(252, 6) * 9) + " thùng" },
-  { has: "Viết số tự nhiên 24 thành phân số có mẫu số là 1", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(24)) === 0); assert.equal(m.length, 1); assert.equal(mau(m[0]), 1); return m[0]; }, more: (q) => assert.ok(["1/24", "24/24"].every((o) => q.o.includes(o)), "nhiễu: đổi chỗ tử số và mẫu số; mẫu số bằng tử số") },
+  { has: "Viết số tự nhiên 24 thành phân số có mẫu số là 1", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(24)) === 0 && mau(o) === 1); assert.equal(m.length, 1); return m[0]; }, more: (q) => { assert.ok(["1/24", "24/24", "48/2"].every((o) => q.o.includes(o)), "nhiễu: đổi chỗ tử số và mẫu số; mẫu số bằng tử số; bằng 24 mà mẫu số là 2"); assert.equal(cmp(P("48/2"), F(24)), 0); } },
   { has: "rút gọn được thành phân số 2/5", right: (q) => { const m = q.o.filter((o) => toi(o) === "2/5"); assert.equal(m.length, 1); return m[0]; } },
   { has: "hai phân số 18/30 và 7/50", right: () => MOT(quyDong([toi("18/30"), "7/50"], 50).join(" và ")), more: () => assert.ok(50 % 30 !== 0 && 30 % 50 !== 0 && 50 % P(toi("18/30")).d === 0, "phải rút gọn trước mới quy đồng được (lớp 4: một mẫu số chia hết cho mẫu số kia)") },
   { has: "phân số nào lớn hơn 1", right: (q) => { const m = q.o.filter((o) => cmp(P(o), F(1)) > 0); assert.equal(m.length, 1); return m[0]; } },
@@ -252,7 +252,7 @@ const own = [
   { has: "đi học muộn", right: (q) => { const d = day(q); return [Math.min(...d) === d[0], d.length === 4, sum(d) === 5, d[2] === 0]; } },
   { has: "Số trang sách Lan đọc trong 5 ngày", right: (q) => day(q).filter((v) => v > 12).length + " ngày" },
   { has: "tung một đồng xu 16 lần", right: (q) => {
-    const kq = /kết quả: ([SN, ]+?) \(/.exec(q.q)[1].split(", "), S = kq.filter((c) => c === "S").length, N = kq.length - S;
+    const kq = /kết quả lần lượt là: ([SN, ]+?) \(/.exec(q.q)[1].split(", "), S = kq.filter((c) => c === "S").length, N = kq.length - S;
     assert.equal(kq.length, 16); return [N === 8, S === 10, S > N, kq[1] === "N"]; } },
   { has: "Đội bóng lớp 4D đá 12 trận", right: (q) => ketQua(q).thắng, more: (q) => { const k = ketQua(q); assert.equal(+k.thắng + k.thua + k.hoà, 12); assert.ok(q.x.includes(`được ${k.thắng} trận`) && q.x.includes(`thua ${k.thua} trận, hoà ${k.hoà} trận`)); } },
   { has: "6 m dây ruy băng cắt thành 7 đoạn", right: () => str(F(6, 7)) },
@@ -277,11 +277,11 @@ const own = [
     const ban = +str(mul(F(480), P("2/5"))), tien = ban * 35000, r = rubricNums(q);
     assert.deepEqual(r.slice(0, 2), [[480, 2, 5, ban, 480, 5, 2, ban], [ban, 35000, tien]]); assert.equal(div(480, 5) * 2, ban); essayOK(q, 3, 2); assert.ok(q.x.includes("Đáp số: " + fmt(tien) + " đồng")); } },
   { has: "chiều dài 28 cm, chiều rộng bằng 3/7 chiều dài", right: () => 28 * +str(mul(F(28), P("3/7"))) },
-  { has: "Mỗi số đo ở cột trái bằng số đo nào ở cột phải", right: () => [str(mul(F(100), P("1/5"))) + " kg", str(mul(F(60), P("2/3"))) + " phút", (4 * 100 + 9) + " dm²", str(mul(F(60), P("3/4"))) + " giây"], more: (q) => assert.equal(q.r[4], str(mul(F(1000), P("1/5"))) + " kg", "ô thừa: nhầm tạ với tấn") },
+  { has: "Mỗi số đo ở cột trái bằng số đo nào ở cột phải", right: () => [str(mul(F(100), P("1/5"))) + " kg", str(mul(F(60), P("2/3"))) + " phút", (4 * 100 + 9) + " dm²", str(mul(F(60), P("3/4"))) + " phút"], more: (q) => assert.equal(q.r[4], str(mul(F(1000), P("1/5"))) + " kg", "ô thừa: nhầm tạ với tấn") },
   { has: "3/4 thế kỉ = 25 năm", right: () => str(mul(F(100), P("3/4"))) === "25", more: () => assert.equal(str(mul(F(100), P("1/4"))), "25") },
   { has: "tấm bìa hình chữ nhật dài 6 dm, rộng 4 dm", right: () => div(6 * 10, 2) * div(4 * 10, 2), more: () => assert.equal(div(60 * 40, 2 * 2), 600) },
   { has: "chạy nhanh 3 giây", right: () => { const g = 3 * 24; return Math.floor(g / 60) + " phút " + (g % 60) + " giây"; } },
-  { has: "gợi nên hai đường thẳng vuông góc", right: () => "Hai nét của dấu cộng (+)" },
+  { has: "hình ảnh của hai đường thẳng vuông góc", right: () => "Hai nét của dấu cộng (+)" },
   { has: "đường thẳng MN và các điểm P, Q, R, S, T", right: (q) => {
     const D = diem(q.svg, ["M", "N", "P", "Q", "R", "S", "T"]), MN = vsub(D.N, D.M);
     const L = tags(q.svg, "line").filter((l) => l.stroke === "acc"); assert.equal(L.length, 1, "một đường thẳng MN");
@@ -319,10 +319,10 @@ const run = (id, qs, checks) => {
     assert.strictEqual(JSON.stringify(got()), JSON.stringify(typeof want === "string" && q.type === "num" && !want.includes("/") ? +want : want), at + ": đáp án " + JSON.stringify(got()) + ", tính được " + JSON.stringify(want));
     if (q.type === "num" && typeof q.ans === "string") { assert.ok(/^\d+\/\d+$/.test(q.ans) && isMin(q.ans), at + ": đáp án phân số viết tối giản"); assert.ok(/Viết kết quả dưới dạng phân số\./.test(q.q), at + ": đề dặn viết kết quả dưới dạng phân số"); assert.ok(!new RegExp("(^|[^\\d/])" + q.ans.replace("/", "\\/") + "(?![\\d/])").test(q.q), at + ": đáp án " + q.ans + " có sẵn trong đề"); }
     if (q.type === "mc") assert.ok(!q.o.slice(1).includes(q.o[0]), at + ": nhiễu trùng đáp án đúng");
-    // lựa chọn phân số không bằng nhau về giá trị (câu rút gọn: phân số bằng mà chưa tối giản vẫn là lựa chọn sai)
+    // lựa chọn phân số không bằng nhau về giá trị (câu rút gọn: phân số bằng mà chưa tối giản vẫn là lựa chọn sai; câu “có mẫu số là 1”: bằng mà mẫu số khác 1)
     if (q.type === "mc" && q.o.every((o) => /^\d+\/\d+$/.test(o))) {
-      const v = q.o.map((o) => str(P(o))), rg = q.topic === "Rút gọn phân số";
-      q.o.forEach((o, k) => q.o.forEach((p, j) => { if (j > k && v[j] === v[k]) assert.ok(rg && k === 0 && !isMin(p), at + ": hai lựa chọn bằng nhau " + o + ", " + p); }));
+      const v = q.o.map((o) => str(P(o))), rg = q.topic === "Rút gọn phân số", m1 = /có mẫu số là 1,/.test(q.q);
+      q.o.forEach((o, k) => q.o.forEach((p, j) => { if (j > k && v[j] === v[k]) assert.ok(k === 0 && ((rg && !isMin(p)) || (m1 && mau(p) !== 1)), at + ": hai lựa chọn bằng nhau " + o + ", " + p); }));
     }
     if (q.type === "tf4") assert.ok(q.a.includes(true) && q.a.includes(false), at + ": đúng/sai 4 ý cần có cả ý đúng và ý sai");
     if (c.more) c.more(q);

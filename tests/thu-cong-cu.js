@@ -212,6 +212,10 @@ try {
     const K = khoGD(), q = K.cau.filter((x) => x.type === "mc")[0]; q.o = ["Bảo tàng Hồ Chí Minh", "Bảo Tàng Hồ Chí Minh", "bảo tàng Hồ Chí Minh"];
     assert.ok(L.loiLuaChon(K).loi.some((x) => x.includes("lựa chọn trùng nhau")), "luat-kho.js phải báo hai lựa chọn chỉ khác chữ hoa"); q.q = "Tên nào viết hoa đúng?";
     assert.ok(!L.loiLuaChon(K).loi.some((x) => x.includes("lựa chọn trùng nhau")), "luat-kho.js: câu hỏi về viết hoa thì so cả chữ hoa");
+    // chỉ đáp án đúng có dấu phẩy, viết hoa chữ đầu
+    const hinhThuc = (o) => { q.o = o; return L.loHinhThuc(K).filter((x) => x.startsWith(K.ten(q) + ":")).map((x) => x.slice(K.ten(q).length + 2)); };
+    assert.deepEqual([["Sáng sớm", "bà em", "ra vườn"], ["Vì vui, đỡ mệt", "Vì được khen", "Vì được quà"], ["Vì vui, đỡ mệt", "Vì được khen, thưởng", "Vì được quà"], ["bà em", "Sáng sớm", "ra vườn"]].map((o) => hinhThuc(o).join()),
+      ["chỉ đáp án đúng viết hoa chữ đầu", "chỉ đáp án đúng có dấu phẩy", "", ""], "luat-kho.js: dấu hiệu hình thức");
   }
 
   // cài lỗi

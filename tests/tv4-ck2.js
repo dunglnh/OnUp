@@ -33,7 +33,7 @@ const r = T.soatTV(K, {
   doc: [
     ["Cây xoài trổ hoa vào thời gian nào", "Đầu mùa xuân", "Đầu mùa xuân, xoài trổ hoa"],
     ["Sắp xếp những điều bài đọc tả về cây xoài", ["Những chùm hoa li ti toả hương thơm dịu", "Từng chùm quả non đung đưa trên cành", "Quả lớn dần, vỏ chuyển sang vàng ươm", "Bà Hai hái những quả chín đầu mùa"]],
-    ["Vì sao bà Hai mang những quả xoài chín đầu mùa", "Vì bà quý hàng xóm, có quả ngon là muốn chia", "mang sang tặng mấy nhà hàng xóm, rồi mới để dành cho các cháu", "bà Hai ở căn nhà đầu ngõ vẫn chăm cây"], ["Bạn nên làm gì trước khi viết", "Quan sát cây nhiều lần, ghi lại điều đặc biệt"],
+    ["Vì sao bà Hai mang những quả xoài chín đầu mùa", "Vì bà quý hàng xóm, có quả ngon là muốn chia", "mang sang tặng mấy nhà hàng xóm, rồi mới để dành cho các cháu", "bà Hai ở căn nhà đầu ngõ vẫn chăm cây"], ["Bạn nên làm gì trước khi viết", "Quan sát cây nhiều lần và ghi lại điều đặc biệt"],
     ["chạy giữa hai hàng cây gì", "Hàng cau", "Chạy giữa hai hàng cau"], ["cho thấy điều gì về người dân trong làng", "Họ chăm chỉ làm việc từ lúc sáng sớm", "Kìa bác Ba ra ruộng", "Kìa cô Tư đi chợ", "Sớm mai em đi học"],
     ["khi gặp bác hàng xóm trên đường đi học", "Vui vẻ chào bác rồi mới đi học tiếp", "Gặp bao người chào nhau", "Nhớ lời chào rộn ràng"], ["Rùa mẹ thường bò lên bãi cát để đẻ trứng vào lúc nào", "Ban đêm", "Đêm xuống, rùa lặng lẽ bò lên bãi"],
     ["Đọc lại bài “Rùa biển về Côn Đảo”", [true, false, false, true], "dùng chân đào một cái hố sâu", "khoảng một trăm quả trứng tròn, trắng", "rùa lấp cát kín hố rồi trở về biển"],
@@ -41,12 +41,12 @@ const r = T.soatTV(K, {
     ["Nếu được đi xem rùa lên bờ đẻ trứng", "Đứng xa, giữ yên lặng và không bật đèn", "chỉ cần ánh đèn hay tiếng ồn là rùa có thể bỏ về biển"], ["Bà cụ người nước ngoài đang tìm đường đến đâu", "Một khách sạn bên hồ", "mảnh giấy ghi tên một khách sạn bên hồ"],
     ["Vì sao bà cụ tặng Bảo tấm bưu thiếp", "Vì bà biết ơn mẹ con Bảo đã giúp bà", "dẫn bà đến tận cửa khách sạn", "nói “Cảm ơn” bằng tiếng Việt"], ["Nếu gặp một du khách nước ngoài cần giúp đỡ", "Nhờ bố mẹ hoặc người lớn cùng giúp họ"],
     ["mở hội Lồng Tồng vào tháng nào", "Tháng Giêng", "Hội thường mở vào tháng Giêng"], ["Quả còn là một quả bóng nhựa", false, "Quả còn được khâu bằng vải nhiều màu, bên trong nhồi hạt bông hoặc hạt thóc"],
-    ["được coi là người khéo tay nhất hội", "Vì vòng tròn nhỏ treo trên ngọn tre cao, rất khó ném lọt", "một cây tre thật cao, trên ngọn treo một vòng tròn nhỏ"], ["Dựa vào cách viết của bài “Lễ hội Lồng Tồng”", "Tên, thời gian, ý nghĩa và hoạt động chính của lễ hội"],
-    ["Lớp của bạn nhỏ trồng hàng cây vào thời gian nào", "Đầu xuân", "Đầu xuân lớp em trồng"], ["Hai câu thơ “Chim về đây làm tổ / Hót vang khúc yêu thương”", "Cây lớn lên, chim sẽ đến ở và vui hót", "Mai đây cây sẽ lớn", "Chim về đây làm tổ", "Hót vang khúc yêu thương"],
-    ["Bạn nhỏ ước “ai cũng trồng cây xanh”", "Cùng bạn trồng cây, tưới cây, không bẻ cành, hái lá", "Ai cũng trồng cây xanh"], ["nước từ thượng nguồn sông ___", "Mê Công", "thượng nguồn sông Mê Công đổ về"],
+    ["được coi là người khéo tay nhất hội", "Vì vòng tròn nhỏ, treo rất cao nên khó ném lọt", "một cây tre thật cao, trên ngọn treo một vòng tròn nhỏ"], ["Dựa vào cách viết của bài “Lễ hội Lồng Tồng”", "Tên, thời gian, ý nghĩa và hoạt động chính của lễ hội"],
+    ["Lớp của bạn nhỏ trồng hàng cây vào thời gian nào", "Đầu xuân", "Đầu xuân lớp em trồng"], ["Hai câu thơ “Chim về đây làm tổ / Hót vang khúc yêu thương”", "Cây lớn lên thì chim sẽ đến ở và vui hót", "Mai đây cây sẽ lớn", "Chim về đây làm tổ", "Hót vang khúc yêu thương"],
+    ["Bạn nhỏ ước “ai cũng trồng cây xanh”", "Cùng bạn trồng cây rồi chăm tưới cho cây lớn", "Ai cũng trồng cây xanh"], ["nước từ thượng nguồn sông ___", "Mê Công", "thượng nguồn sông Mê Công đổ về"],
     ["Đọc lại bài “Mùa nước nổi”", [false, true, true, false], "chỉ còn một màu nước bạc", "Sáng sớm, ông ngoại chống xuồng ra đồng thăm lưới", "ngồi trước mũi xuồng, ngắm những bông súng tím nở giữa đồng"],
     ["vẫn vui vẻ đón mùa nước nổi", "Vì nước nổi bồi phù sa, mùa sau lúa tốt hơn", "đem phù sa về bồi cho ruộng, mùa sau lúa mới tốt"], ["Những hình ảnh nào trong bài giúp bạn ấy hình dung rõ nhất", "Đồng nước bạc, bông điên điển vàng, xuồng đầy cá linh", "màu nước bạc", "trổ bông vàng rực", "khoang xuồng đầy những con cá linh"],
-    ["Chú chim sẻ bay lạc vào đâu", "Phòng khách nhà Ngọc", "bay lạc vào phòng khách nhà Ngọc"], ["Lời Ngọc nói với em trai", "Biết thương loài vật, muốn chim được sống tự do", "Nhốt trong lồng, nó sẽ buồn lắm"],
+    ["Chú chim sẻ bay lạc vào đâu", "Phòng khách nhà Ngọc", "bay lạc vào phòng khách nhà Ngọc"], ["Lời Ngọc nói với em trai", "Thương loài vật, muốn chim được sống tự do", "Nhốt trong lồng, nó sẽ buồn lắm"],
     ["Nếu thấy một chú chim non", "Nhờ người lớn giúp đặt chim về lại tổ"]
   ],
   khac: [
@@ -74,15 +74,16 @@ const r = T.soatTV(K, {
 assert.deepEqual(r.loi, [], "tv4-ck2: tính lại đáp án");
 const v = T.soatVi(K);
 assert.deepEqual(v.loi, [], "tv4-ck2: câu Viết");
+assert.deepEqual(L.loHinhThuc(K), [], "tv4-ck2: dấu phẩy, chữ hoa chỉ có ở đáp án đúng");
 
 L.soatKho(K, {
   boQua: T.BO_QUA.concat(["Đoàn Thanh niên Cộng sản Hồ Chí Minh"]),
   // “em” ở các câu này là người nói trong câu ví dụ, trong thư mẫu, không phải người làm bài
-  emDaXem: ["de1#14", "de1#24", "de2#15", "de2#16", "de2#20", "nn#29", "nn#30", "nn#31", "nn#37", "nn#39", "nn#52", "nn#55", "nn#59", "nn#60", "nn#61", "nn#65", "nn#67", "nn#69"],
+  emDaXem: ["de1#14", "de1#24", "de2#15", "de2#16", "de2#20", "nn#13", "nn#29", "nn#30", "nn#31", "nn#37", "nn#39", "nn#52", "nn#55", "nn#59", "nn#60", "nn#61", "nn#65", "nn#67", "nn#69"],
   // đáp án một tiếng, một chữ cái của câu điền: có ở nhiều câu, nhiều đoạn đọc khác, không chỉ ra đáp án
   cumChung: ["s", "x", "l", "n", "gi", "tr", "ba", "vàng", "tay", "cười", "rùa", "chim", "đuôi", "rất", "nhẹ", "nhảy", "dấu ngoặc kép", "dấu gạch ngang", "lời nói của"],
   // đã xem (Phiên RS4-1): chỉ chung cách nói, câu kia không nói đáp án
-  daXem: ["de1#25 → de1#10: tả hình dáng", "de2#4 → tv4-ck1-nn#6: không chạm vào", "nn#10 → tv4-gk1-de1#6: trên mặt nước", "nn#11 → tv4-gk1-de1#6: trên mặt nước",
+  daXem: ["de1#25 → de1#10: tả hình dáng", "de2#4 → tv4-ck1-nn#6: không chạm vào", "de2#6 → tv4-gk2-de1#4: đã giúp bà", "tv4-gk2-de1#4 → de2#6: đã giúp bà", "nn#10 → tv4-gk1-de1#6: trên mặt nước", "nn#11 → tv4-gk1-de1#6: trên mặt nước",
     "nn#31 → nn#60: dùng để làm", "nn#5 → tv4-ck1-nn#20: của bạn nhỏ", "nn#8 → tv4-ck1-nn#20: của bạn nhỏ", "nn#8 → tv4-gk1-de1#6: trên mặt nước", "nn#9 → tv4-gk1-de1#6: trên mặt nước",
     "tv4-ck1-de2#16 → de2#23: ngọt lịm", "tv4-gk2-de1#5 → nn#5: đầu xuân", "tv4-gk2-de1#6 → nn#5: đầu xuân", "tv4-gk2-de1#7 → nn#5: đầu xuân", "tv4-gk2-nn#16 → de1#6: làm việc từ", "tv4-gk2-nn#16 → de1#6: việc từ lúc"]
 });

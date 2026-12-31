@@ -104,21 +104,21 @@ function soatTV(K, BANG) {
       bang(q, m[1] === "chủ ngữ" ? cn : m[1] === "vị ngữ" ? vn : h.startsWith(gon(c.cn) + " ") && HOI_TN[c.tn[0].loai].test(m[3]));
     }],
     [/^(Trạng ngữ|Vị ngữ) (?:trong|của) câu “(.+?)” trả lời cho câu hỏi nào\?$/, (q, m) => { const c = cau(m[2]); chon(q, (o) => (m[1] === "Vị ngữ" ? gon(o).startsWith(gon(c.cn) + " ") && hoiVN[loaiVN(c.vn)].test(o) : HOI_TN[c.tn[0].loai].test(o))); }],
-    [/^Câu nào trả lời cho câu hỏi “(.+?)”\?$/, (q, m) => { const l = Object.keys(HOI_TN).filter((k) => HOI_TN[k].test(m[1])); assert.equal(l.length, 1); chon(q, (o) => tn1(o).loai === l[0]); }],
+    [/^Câu nào(?: dưới đây)? trả lời(?: cho)? câu hỏi:? “(.+?)”\??$/, (q, m) => { const l = Object.keys(HOI_TN).filter((k) => HOI_TN[k].test(m[1])); assert.equal(l.length, 1); chon(q, (o) => tn1(o).loai === l[0]); }],
     // chọn câu theo loại trạng ngữ, chủ ngữ, vị ngữ
-    [/^Câu nào có trạng ngữ chỉ (thời gian|nơi chốn|nguyên nhân|mục đích|phương tiện)\?$|(?:mở đầu bằng|và có) trạng ngữ chỉ (nguyên nhân|mục đích|phương tiện)(?: đứng đầu câu)?\?$/, (q, m) => chon(q, (o) => cau(o).tn.some((t) => t.loai === loaiCua(m[1] || m[2])) && !KHONG_HOP.has(gon(o)))],
+    [/^Câu nào có trạng ngữ chỉ (thời gian|nơi chốn|nguyên nhân|mục đích|phương tiện)\?$|(?:mở đầu bằng|và có) trạng ngữ chỉ (nguyên nhân|mục đích|phương tiện)(?: đứng đầu câu\?|\?|\. Cách nối nào đúng\?)$/, (q, m) => chon(q, (o) => cau(o).tn.some((t) => t.loai === loaiCua(m[1] || m[2])) && !KHONG_HOP.has(gon(o)))],
     [/^Câu nào có trạng ngữ cùng loại với trạng ngữ của câu “(.+?)”\?$/, (q, m) => chon(q, (o) => tn1(o).loai === tn1(m[1]).loai)],
     [/^Câu nào có trạng ngữ chỉ (.+?) được dùng phù hợp\?$|^Câu nào dùng trạng ngữ chỉ (.+?) hợp với nghĩa của câu\?$/, (q, m) => chon(q, (o) => tn1(o).loai === loaiCua(m[1] || m[2]) && !KHONG_HOP.has(gon(o)))],
     [/trạng ngữ(?: chỉ (.+?))? (?:phù hợp|thích hợp) để hoàn thành câu: “…, .+”$|^Câu “.+” cần thêm một trạng ngữ chỉ (.+?)\. Chọn dòng nào thì hợp\?$/, (q, m) => { const l = m[1] || m[2]; chon(q, (o) => (!l || loaiTN(o) === loaiCua(l)) && !KHONG_HOP.has(gon(o))); }],
     [/^Câu “(.+?)” có mấy trạng ngữ\?$/, (q, m) => bang(q, hoaDau(SO[cau(m[1]).tn.length]) + " trạng ngữ")],
-    [/^Đọc hai câu: “(.+?)” và “(.+?)” Trạng ngữ của hai câu khác nhau thế nào\?$/, (q, m) => { const t = (s) => Object.keys(TEN_TN).find((k) => TEN_TN[k] === tn1(s).loai); assert.notEqual(t(m[1]), t(m[2])); bang(q, `Câu đầu nêu ${t(m[1])}, câu sau nêu ${t(m[2])}`); }],
-    [/^Bạn .+ viết: “(.+?)” Cần thêm dấu phẩy vào chỗ nào\?$/, (q, m) => bang(q, `Sau từ “${tn1(m[1]).chu.split(" ").pop()}”`)],
+    [/^Đọc hai câu: “(.+?)” và “(.+?)” Trạng ngữ của (?:hai câu khác nhau thế nào|mỗi câu nêu điều gì)\?$/, (q, m) => { const t = (s) => Object.keys(TEN_TN).find((k) => TEN_TN[k] === tn1(s).loai); assert.notEqual(t(m[1]), t(m[2])); bang(q, `Câu đầu nêu ${t(m[1])}, câu sau nêu ${t(m[2])}`); }],
+    [/^Bạn .+ viết: “(.+?)” Cần thêm dấu phẩy vào chỗ nào\?$/, (q, m) => bang(q, `Sau chữ “${tn1(m[1]).chu.split(" ").pop()}”`)],
     [/^Câu nào có chủ ngữ chỉ (.+?)\?$/, (q, m) => chon(q, (o) => chuChi(cau(o)) === m[1])],
     [/^Câu nào có chủ ngữ là “(.+?)”\?$/, (q, m) => chon(q, (o) => gon(cau(o).cn) === gon(m[1]))],
     [/^Câu nào có vị ngữ (dùng để giới thiệu|nêu hoạt động|nêu đặc điểm)/, (q, m) => chon(q, (o) => loaiVN(cau(o).vn) === { "dùng để giới thiệu": "là", "nêu hoạt động": "làm gì", "nêu đặc điểm": "thế nào" }[m[1]])],
     [/^Chọn phần viết tiếp để câu có vị ngữ nêu đặc điểm: “(.+?) …”$/, (q) => chon(q, (o) => !THIEU.has(gon(o)) && loaiVN(o) === "thế nào")],
     [/^Nối mỗi câu với điều mà chủ ngữ của câu đó chỉ\.$/, (q) => q.l.forEach((s, i) => assert.equal(q.r[i], "Chủ ngữ chỉ " + chuChi(cau(s)), s))],
-    [/^Nối mỗi câu với câu hỏi mà vị ngữ của câu đó trả lời\.$/, (q) => q.l.forEach((s, i) => assert.equal(q.r[i], { "là": "Là gì?", "thế nào": "Thế nào?", "làm gì": "Làm gì?" }[loaiVN(cau(s).vn)], s))],
+    [/^Vị ngữ của mỗi câu trả lời câu hỏi nào\? Hãy nối cho đúng\.$/, (q) => q.l.forEach((s, i) => assert.equal(q.r[i], { "là": "Là gì?", "thế nào": "Thế nào?", "làm gì": "Làm gì?" }[loaiVN(cau(s).vn)], s))],
     // đủ ý hay chưa, sắp xếp thành câu
     [/^Thêm dấu chấm vào cuối, dòng nào dưới đây thành một câu\?$|Cách viết lại nào đúng\?$/, (q) => { chon(q, (o) => CAU.has(gon(o)) && !!cau(o).cn); q.o.slice(1).forEach((o) => assert.ok(THIEU.has(gon(o)), `“${o}” chưa ghi ở bảng thieu`)); }],
     [/^Bạn .+ viết liền: “.+”\. Dòng nào tách đúng thành hai câu\?$/, (q) => chon(q, (o) => { const c = nfc(o).match(/[^.!?]+[.!?]/g).map((x) => x.trim()); return c.length === 2 && c.every((x) => /^\p{Lu}/u.test(x) && CAU.has(gon(x)) && !!cau(x).cn); })],
@@ -154,7 +154,7 @@ function soatTV(K, BANG) {
   const Y = [
     [/^Câu “(.+?)” có trạng ngữ\.$/, (m) => cau(m[1]).tn.length > 0],
     [/^Trong câu “(.+?)”, “(.+?)” là trạng ngữ chỉ (.+?)\.$/, (m) => cau(m[1]).tn.some((t) => gon(t.chu) === gon(m[2]) && t.loai === loaiCua(m[3]))],
-    [/^Trong câu “(.+?)”, trạng ngữ chỉ (.+?)\.$/, (m) => tn1(m[1]).loai === loaiCua(m[2])],
+    [/^Câu “(.+?)” có trạng ngữ chỉ (.+?)\.$/, (m) => tn1(m[1]).loai === loaiCua(m[2])],
     [/^Trong câu “(.+?)”, “(.+?)” là (danh|động|tính) từ\.$/, (m) => { assert.ok(` ${gon(m[1])} `.includes(` ${gon(m[2])} `)); return tuLoai(m[2]) === m[3]; }]
   ];
   const kho = K.cau.filter((q) => q.type !== "essay"), doc = BANG.doc || [], khac = BANG.khac || [];
@@ -199,7 +199,7 @@ function soatVi(K) {
 }
 
 /* lời dặn, chữ gợi ý và thang chấm dùng chung của các đề Tiếng Việt 4 (boQua của soatKho) */
-const BO_QUA = ["Mỗi ý sau đúng hay sai", "Chọn từ thích hợp nhất điền vào chỗ trống", "Viết đoạn văn (khoảng 5 đến 7 câu)", "Viết bài văn ngắn (khoảng 8 đến 10 câu)", "câu chuyện bạn đã đọc hoặc đã nghe",
+const BO_QUA = ["Mỗi ý sau đúng hay sai", "Chọn từ thích hợp nhất điền vào chỗ trống", "Viết đoạn văn (khoảng 5 đến 7 câu)", "Viết bài văn ngắn (khoảng 8 đến 10 câu)", "câu chuyện bạn đã đọc hoặc đã nghe", "mà bạn đã đọc hoặc đã nghe",
   "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu); dùng từ đúng, viết đúng chính tả", "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu); viết đúng chính tả", "câu văn rõ ý, viết đúng chính tả",
   "Bài văn đủ ba phần, có từ ngữ chỉ trình tự; viết đúng chính tả", "Bài văn có mở bài, thân bài, kết bài", "Đoạn văn cần: câu mở đầu giới thiệu", "Đoạn văn cần: câu mở đầu nêu tên câu chuyện và ý kiến của bạn", "Câu mở đầu nêu tên câu chuyện và ý kiến của bạn",
   "câu kết khẳng định lại ý kiến", "Bài văn cần: mở bài giới thiệu câu chuyện", "Kết bài: nêu suy nghĩ, cảm xúc của bạn về"];

@@ -85,6 +85,13 @@ function loiLuaChon(K) {
   return { loi, nhat, ngan, mc: mc.length };
 }
 
+/* dấu hiệu hình thức (Phiên RS4-1): trong câu nhiều lựa chọn, chỉ đáp án đúng có dấu phẩy (đáp án gộp hai ý, lựa chọn sai chỉ một ý), hay chỉ đáp án đúng viết hoa chữ đầu
+   (ba lựa chọn kia cắt từ giữa câu). Script của kho đã sửa hết thì gọi (Toán 4, Tiếng Việt 4 kì II); soatKho không gọi vì các kho khác chưa sửa. */
+function loHinhThuc(K) {
+  const DAU = [[(o) => /[,;]/.test(o), "có dấu phẩy"], [(o) => /^[“"]?\p{Lu}/u.test(nfc(o)), "viết hoa chữ đầu"]];
+  return K.cau.filter((q) => q.type === "mc").flatMap((q) => DAU.filter(([f]) => f(q.o[0]) && !q.o.slice(1).some(f)).map(([, m]) => `${K.ten(q)}: chỉ đáp án đúng ${m}`));
+}
+
 /* 3. đúng/sai */
 function loiDungSai(K) {
   const loi = [], kieu = (q) => q.a.map((x) => (x ? "Đ" : "S")).join(""), tf4 = K.cau.filter((q) => q.type === "tf4"), ds = tf4.map(kieu), tf = K.cau.filter((q) => q.type === "tf");
@@ -188,4 +195,4 @@ function soatKho(K, o = {}) {
   console.log(`${K.ma}: ${K.cau.length} câu (${K.rieng.length} câu riêng), đáp án đúng dài nhất ở ${lc.nhat}/${lc.mc} câu nhiều lựa chọn${doan.n ? `, ${doan.n} chữ trích đối chiếu đoạn đọc` : ""}; dò lộ, so với ${D.coSach() ? D.cacCuon().length + " cuốn sách và " : ""}mọi kho khác.`);
 }
 
-module.exports = { moKho, soatKho, soatMaTran, loiLuaChon, loiDungSai, loiChu, loiDoan, doLo, trungChuoi, tuCua };
+module.exports = { moKho, soatKho, soatMaTran, loiLuaChon, loHinhThuc, loiDungSai, loiChu, loiDoan, doLo, trungChuoi, tuCua };

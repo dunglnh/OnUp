@@ -9,7 +9,7 @@
    - soatToan4(K, { saiCoY, emDaXem, loDaXem, chuLoDaXem }) (K là L.moKho của tests/luat-kho.js) → số chuỗi đẳng thức đã tính lại; sai thì dừng với danh sách lỗi:
      1. Tính lại mọi đẳng thức, bất đẳng thức ở đề bài, lời giải, thang chấm, ô nối. Cả mệnh đề của câu đúng/sai, cả lựa chọn là một đẳng thức thì đúng hay sai
         theo đáp án; saiCoY: chuỗi sai mà đề cố ý kể ra (một bạn tính sai).
-     2. Lựa chọn, câu đúng/sai, chữ viết theo tests/luat-kho.js; thêm: ý a (và câu đúng/sai một ý) không cùng một đáp án ở quá hai phần ba số câu; lựa chọn không
+     2. Lựa chọn (cả loHinhThuc), câu đúng/sai, chữ viết theo tests/luat-kho.js; thêm: ý a (và câu đúng/sai một ý) không cùng một đáp án ở quá hai phần ba số câu; lựa chọn không
         đặt tên “Điểm B”, “Cửa hàng A” (lệch nhãn ô chọn); câu bốn ý không có số, đường thẳng tên a, b, c, d (trùng nhãn ý); tên thứ viết “thứ Hai”, “Chủ nhật”;
         đơn vị viết như sách (ki-lô-gam, xăng-ti-mét, số đo viết “45 l”, không “45 lít”).
      3. Tên hình (<title>, trình đọc màn hình đọc) có đủ, không chứa đáp án, không nói sẵn quan hệ mà đề không nói.
@@ -155,7 +155,7 @@ const goc = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N
 function soatToan4(K, o = {}) {
   let n = 0; const loi = [];
   K.cau.forEach((q) => { const r = loiTinh(q, K.ten(q), o.saiCoY); n += r.n; loi.push(...r.loi, ...loiChuToan(q, K.ten(q))); });
-  loi.push(...L.loiLuaChon(K).loi, ...L.loiDungSai(K), ...L.loiChu(K, false, o.emDaXem));
+  loi.push(...L.loiLuaChon(K).loi, ...L.loHinhThuc(K), ...L.loiDungSai(K), ...L.loiChu(K, false, o.emDaXem));
   loi.push(...lech(K.cau.filter((q) => q.type === "tf4").map((q) => q.a[0]), "ý a của các câu bốn ý"), ...lech(K.cau.filter((q) => q.type === "tf").map((q) => q.a), "câu đúng/sai một ý"));
   // mọi câu của các kì đến kì này trong cùng file, mỗi câu một lần
   const cau = [], ten = new Map(), de = new Map();
