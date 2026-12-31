@@ -398,8 +398,10 @@ const CHECKS = [
   { id: "de2", has: "Hiệu suất của quá trình trùng hợp là", right: (q) => {
     // trùng hợp không tạo ra chất nào khác: khối lượng polymer theo lí thuyết bằng khối lượng monomer
     const [m0, m1] = so(q, /Trùng hợp ([\d,]+) tấn ethylene thì thu được ([\d,]+) tấn polyethylene/); return vn(tron((m1 / m0) * 100)) + "%"; } },
-  { id: "own", has: "Alkene X có mạch carbon gồm", right: (q) => {
-    const n = { "hai": 2, "ba": 3, "bốn": 4, "năm": 5 }[/gồm (\S+) nguyên tử/.exec(q.q)[1]]; return "C" + chiSo(n) + "H" + chiSo(2 * n); } },
+  { id: "own", has: "Có bốn hydrocarbon mạch hở", right: (q) => { // mạch hở: CₙH₂ₙ₊₂ là alkane, CₙH₂ₙ có đúng một liên kết đôi
+    const so1 = (s) => +s.replace(/[₀-₉]/g, (c) => "₀₁₂₃₄₅₆₇₈₉".indexOf(c)), ct = [...q.q.matchAll(/C([₀-₉]+)H([₀-₉]+)/g)].map((m) => [m[0], so1(m[1]), so1(m[2])]);
+    const a = ct.filter(([, n, h]) => h === 2 * n), b = ct.filter(([, n, h]) => h === 2 * n + 2); assert.ok(ct.length === 4 && a.length + b.length === 4, "bốn chất đều là alkane hoặc alkene");
+    coX(q, a.map((v) => v[0]).join(", ") + " ít hơn alkane", b.map((v) => v[0]).join(", ") + " là alkane"); return `${a.length} chất`; } },
   { id: "own", has: "Dẫn 0,4 mol hỗn hợp khí gồm methane và ethylene", right: (q) => {
     const nt = ntDe(q), [n, dm] = so(q, /Dẫn ([\d,]+) mol hỗn hợp khí gồm methane và ethylene .* khối lượng bình tăng thêm ([\d,]+) g/), pt = ptCua(q, "C₂H₄", "Br₂");
     assert.equal(heSo(pt, "C₂H₄"), 1); const nE = dm / KL("C₂H₄", nt); return tron(((n - nE) / n) * 100); } },
@@ -684,13 +686,13 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // phản ứng”, “phản ứng với”: methane không phản ứng với nước bromine, ethylene phản ứng với bromine (câu này hỏi alkane với acid, base;
 // các lựa chọn sai không nói tới bromine); “aabb”: kiểu gene aabb (lặn) của các câu lai, đáp án là AAbb (chữ hoa bị gộp); “góc tới và
 // góc khúc xạ”: câu đọc số đo góc trong hình (câu này hỏi vòng tròn chia độ dùng để làm gì; mọi lựa chọn đều nói về góc tới, góc khúc xạ).
-// Đã xem (Phiên BS9-hk1-khtn-a): own#30 → own#3: lựa chọn sai “động năng lớn nhất” của câu ném bóng rổ; “lớn hơn của”: thế năng quả dừa
-// lớn hơn của quả bưởi (câu này so chiết suất hai chất lỏng); “tự thụ phấn”: cây Aa tự thụ phấn một lần, hỏi tỉ lệ đời con (câu này hỏi
-// cách Mendel tạo cây thuần chủng).
+// Đã xem (Phiên BS9-hk1-khtn-a): own#30 → own#3: lựa chọn sai “động năng lớn nhất” của câu ném bóng rổ; “tự thụ phấn”: cây Aa tự thụ phấn
+// một lần, hỏi tỉ lệ đời con (câu này hỏi cách Mendel tạo cây thuần chủng). Đã xem (Phiên RS9-3): “C₂H₆”: một trong bốn chất của câu đếm alkene
+// (câu này tìm công thức từ số mol CO₂, H₂O).
 const DA_XEM = [
   "own#5 → own#3: động năng lớn", "own#30 → own#3: động năng lớn", "own#14 → own#4: 6 kg", "de2#19 → own#24: di truyền và",
   "de2#22 → own#37: tự thụ phấn", "de1#15 → de1#2: bị phân huỷ", "de1#15 → de1#2: khi gặp ánh",
-  "own#16 → de1#13: không phản ứng", "own#16 → de1#13: phản ứng với", "de1#16 → de1#13: phản ứng với", "de1#2 → de1#15: bị phân huỷ", "own#22 → de1#20: aabb",
+  "own#16 → de1#13: không phản ứng", "own#16 → de1#13: phản ứng với", "de1#16 → de1#13: phản ứng với", "own#15 → de1#14: c₂h₆", "de1#2 → de1#15: bị phân huỷ", "own#22 → de1#20: aabb",
   "own#23 → de1#20: aabb", "de1#23 → de1#20: aabb", "de2#23 → de1#20: aabb", "de2#10 → de2#9: góc tới và", "de2#10 → de2#9: tới và góc", "de2#10 → de2#9: và góc khúc",
   "own#24 → de2#19: di truyền và"
 ];
@@ -711,7 +713,7 @@ if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề c�
 const DA_XEM_CHU_DE = [
   "ck1-own#1 → own#3: năng lớn hơn", "ck1-de1#22 → own#24: thông tin di", "ck1-de1#22 → own#24: tin di truyền", "ck1-de1#3 → own#30: năng lớn nhất", "de2#3 → de1#3: bằng một nửa", "ck1-de1#2 → de1#3: năng của xe",
   "ck1-de2#4 → de1#7: công cơ học", "ck1-de2#5 → de1#10: 000 km s", "ck1-de1#13 → de1#17: dầu hoả", "de2#10 → de2#9: góc tới và", "de2#10 → de2#9: tới và góc",
-  "de2#10 → de2#9: và góc khúc", "own#31 → ck1-own#4: có công suất", "own#15 → ck1-de2#12: liên kết đôi", "own#15 → ck1-de2#12: chứa một liên", "own#15 → ck1-de2#12: một liên kết", "de2#19 → ck1-de2#20: biến dị"
+  "de2#10 → de2#9: và góc khúc", "own#31 → ck1-own#4: có công suất", "own#15 → ck1-de2#12: liên kết đôi", "own#15 → ck1-de2#12: một liên kết", "de2#19 → ck1-de2#20: biến dị"
 ];
 assert.deepEqual(loCD.chuLo, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD.lo, [], "lộ đáp án giữa câu cùng chủ đề:\n" + loCD.lo.join("\n"));

@@ -573,12 +573,24 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // nhược điểm của điện gió); “oxygen”: ý sai “nung đá vôi tạo khí oxygen” và lựa chọn sai “lượng oxygen tăng gấp đôi” (câu này hỏi
 // nguyên tố nhiều nhất trong vỏ Trái Đất); “có công suất”, “khối lượng lớn”, “ở nhiệt độ”: chữ chung (tua-bin có công suất 3 MW,
 // chiếm phần trăm khối lượng lớn nhất, ở nhiệt độ thường).
+// Đã xem (Phiên RS9-3; câu riêng của Phiên BS9-khtn viết lại, cả cặp cùng chủ đề của đề “Ôn chủ đề”), câu kia ở bên trái mũi tên: “và cuộn dây” →
+// own#3: lựa chọn sai của câu nam châm điện; “dòng điện qua”, “nam châm điện” → own#27: dòng điện qua hai đèn, qua cơ thể người, nam châm điện hút
+// đinh sắt; “sinh lí” → câu hàng rào điện: tên tác dụng ở lựa chọn, ý sai về đèn LED, nước muối sinh lí; “mặt trời làm” → câu hồ thuỷ điện: máy
+// nước nóng năng lượng mặt trời; “tua bin gió” → câu có thêm điện mà không đốt nhiên liệu, câu nhược điểm của điện gió: công suất, tua-bin ngoài khơi,
+// không câu nào nói thay câu kia; “được làm từ” → câu xăng sinh học: gạch làm từ đất sét; “các tế bào”, “gene đột biến” → câu hở khe môi, “có nhiều cây”
+// → câu bãi thải, “hầu như không” → câu giống chuối, “cho đời sau” → câu chân cò: chữ chung; “thuốc diệt cỏ” → câu cải dầu, “bị đột biến” → câu chuột
+// lông xám, “chọn lọc tự nhiên” → câu gọi tên quá trình: chữ của lựa chọn sai; “amino acid”, “rna” → own#85, own#87: tên các loại phân tử ở lựa chọn.
 const DA_XEM = [
-  "de1#10 → own#9: kẽm", "own#8 → de1#7: tua bin gió", "own#15 → de1#12: oxygen", "own#17 → de1#12: oxygen", "own#8 → de2#1: có công suất",
-  "de1#12 → de2#6: khối lượng lớn", "own#11 → de2#10: ở nhiệt độ", "own#15 → de2#10: ở nhiệt độ", "de2#11 → de2#10: ở nhiệt độ",
-  // Phiên BS9-khtn (cặp cùng chủ đề của đề “Ôn chủ đề”): own#73 chỉ gọi tên chọn lọc tự nhiên để hỏi nó tác động trực tiếp lên gì; de2#23
-  // tả quá trình rồi hỏi tên (bốn lựa chọn đều là tên quá trình), nên biết tên không chỉ ra lựa chọn nào khớp với mô tả
-  "own#73 → de2#23: chọn lọc tự", "own#73 → de2#23: lọc tự nhiên"
+  "own#27 → own#3: và cuộn dây", "de1#10 → own#9: kẽm", "de2#1 → own#27: dòng điện qua", "de2#5 → own#27: dòng điện qua",
+  "de2#5 → own#27: nam châm điện", "own#5 → own#29: sinh lí", "own#33 → own#29: sinh lí", "de1#5 → own#29: sinh lí", "de1#14 → own#29: sinh lí",
+  "own#44 → own#35: mặt trời làm", "own#8 → own#39: tua bin gió", "de1#7 → own#39: tua bin gió", "de2#7 → own#39: tua bin gió",
+  "de1#15 → own#54: được làm từ", "own#19 → own#59: các tế bào", "own#56 → own#59: gene đột biến", "own#67 → own#59: các tế bào",
+  "de2#25 → own#59: các tế bào", "own#64 → own#69: thuốc diệt cỏ", "own#81 → own#79: bị đột biến", "own#69 → own#80: có nhiều cây",
+  "own#43 → own#81: hầu như không", "own#68 → own#81: hầu như không", "de2#11 → own#81: hầu như không", "own#86 → own#85: amino acid",
+  "own#85 → own#87: rna", "own#8 → de1#7: tua bin gió", "own#39 → de1#7: tua bin gió", "own#15 → de1#12: oxygen", "own#17 → de1#12: oxygen",
+  "own#51 → de1#12: oxygen", "own#58 → de1#12: oxygen", "own#8 → de2#1: có công suất", "de1#12 → de2#6: khối lượng lớn",
+  "own#11 → de2#10: ở nhiệt độ", "own#15 → de2#10: ở nhiệt độ", "de2#11 → de2#10: ở nhiệt độ", "own#79 → de2#23: chọn lọc tự",
+  "own#79 → de2#23: lọc tự nhiên", "own#56 → de2#24: cho đời sau", "own#77 → de2#24: cho đời sau"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
