@@ -91,13 +91,13 @@ const haiCau = (s) => nfc(s).split(/(?<=[.?!])\s+/); // tách đoạn hai câu
 /* ---------- từ loại (Bài 1, tr. 10: danh từ chỉ sự vật, hiện tượng tự nhiên, thời gian…; động từ chỉ hoạt động, trạng thái; tính từ chỉ đặc
    điểm của sự vật, hoạt động, trạng thái) ---------- */
 const LOAI = {
-  danh: ["đàn trâu", "bờ đê", "sương muối", "cuối đông", "vườn rau", "đêm rằm", "đàn sẻ", "mái ngói", "nhà", "sáo sậu", "chim gáy", "cá rô",
+  danh: ["đàn trâu", "bờ đê", "sương muối", "mùa đông", "khoảng vườn", "đêm rằm", "đàn sẻ", "mái ngói", "nhà", "sáo sậu", "chim gáy", "cá rô",
     "ao làng", "chú mèo tam thể", "bậu cửa sổ", "bộ lông", "mẹ", "bánh trôi"],
   dong: ["gặm", "soi sáng", "nhảy", "nhảy nhót", "bay lượn", "vuốt ve", "làm"],
   tinh: ["đủng đỉnh", "vằng vặc", "thoăn thoắt", "líu lo", "mềm mượt", "gay gắt", "rực rỡ", "vàng hoe", "hanh hao", "hiền hoà",
     "nhanh nhẹn", "nhỏ", "cũ", "đông"]
 };
-const NHOM = { hienTuong: ["sương muối"], thoiGian: ["cuối đông", "đêm rằm"], conVat: ["sáo sậu", "chim gáy", "cá rô"] };
+const NHOM = { hienTuong: ["sương muối"], thoiGian: ["mùa đông", "đêm rằm"], conVat: ["sáo sậu", "chim gáy", "cá rô"] };
 const loaiCua = (w) => Object.keys(LOAI).filter((k) => LOAI[k].includes(thuong(w)));
 [...LOAI.danh, ...LOAI.dong, ...LOAI.tinh].forEach((w) => assert.equal(loaiCua(w).length, 1, "bảng từ: “" + w + "” có ở hai từ loại"));
 Object.values(NHOM).flat().forEach((w) => assert.deepEqual(loaiCua(w), ["danh"], "bảng từ: “" + w + "” phải là danh từ"));
@@ -188,7 +188,7 @@ const CHECKS = [
   { has: "Đàn trâu đủng đỉnh gặm cỏ", right: (q, at) => { trongCau(quote(q), q.o, at); mot(q, (o) => loaiCua(o)[0] === "dong", at); } },
   { has: "từ “cày” là danh từ", right: (q, at) => { q.o.forEach((o) => assert.ok(coTu(o, "cày"), at)); mot(q, (o) => /(chiếc|cái) cày/.test(thuong(o)), at); } }, // sau từ chỉ loại là tên nông cụ
   { has: "nắng … làm mặt đường như bốc hơi", right: (q, at) => { q.o.forEach((o) => assert.deepEqual(loaiCua(o), ["tinh"], at + ": lựa chọn phải là tính từ: " + o)); mot(q, (o) => o === HOP_TT["nắng … làm mặt đường như bốc hơi"], at); } },
-  { has: "sương muối phủ trắng vườn rau", right: (q, at) => { trongCau(quote(q), q.o, at); mot(q, (o) => NHOM.hienTuong.includes(thuong(o)), at); } },
+  { has: "sương muối phủ trắng khoảng vườn", right: (q, at) => { trongCau(quote(q), q.o, at); mot(q, (o) => NHOM.hienTuong.includes(thuong(o)), at); } },
   { has: "trăng tròn vằng vặc", right: (q, at) => { const c = quote(q);
     return q.o.map((o) => { const m = /^“([^”]+)” là (danh từ|động từ|tính từ)( chỉ thời gian)?\.$/.exec(o); assert.ok(m, at + ": ý lạ " + o); trongCau(c, [m[1]], at);
       const k = Object.keys(TEN_LOAI).find((x) => TEN_LOAI[x] === m[2]), w = thuong(m[1]); assert.equal(loaiCua(w).length, 1, at + ": chưa ghi từ loại của “" + w + "”");
