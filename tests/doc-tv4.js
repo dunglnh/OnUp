@@ -187,7 +187,7 @@ function soatTV(K, BANG) {
 }
 
 /* ---------- câu Viết ---------- */
-const CUNG_CO = ["tên bài", "bước", "lí do", "chi tiết nổi bật", "so sánh", "lòng biết ơn", "bằng lời của bạn", "ý kiến", "sự việc chính", "mở bài", "kết bài", "chủ đề", "hỏi thăm", "lời chúc"];
+const CUNG_CO = ["tên bài", "bước", "lí do", "chi tiết trong truyện", "chi tiết nổi bật", "do bạn nghĩ ra", "so sánh", "lòng biết ơn", "bằng lời của bạn", "ý kiến", "sự việc chính", "mở bài", "kết bài", "chủ đề", "hỏi thăm", "lời chúc"];
 function soatVi(K) {
   const loi = [], ds = K.cau.filter((q) => q.type === "essay");
   ds.forEach((q) => {
