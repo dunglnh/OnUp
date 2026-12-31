@@ -827,8 +827,8 @@ const CHECKS = [
       if ((m = /^Thể tích là (\d+)π cm³$/.exec(s))) return eq(v, F(+m[1]));
       if ((m = /^Diện tích toàn phần \(diện tích xung quanh cộng diện tích hai đáy\) là (\d+)π cm²$/.exec(s))) return eq(tp, F(+m[1]));
       throw new Error("ý lạ: " + s); }); } },
-  { has: "Hình nón trong hình vẽ có bán kính đáy 12 cm và đường sinh 20 cm", right: (q) => {
-    const n = docNon(q.svg, "hình nón 12 cm, 20 cm"); assert.ok(eq(n.r, F(12)) && eq(n.l, F(20))); const h = sqrt(sub(pw(n.l, 2), pw(n.r, 2))); assert.ok(eq(h, F(16)));
+  { has: "Hình nón trong hình vẽ có bán kính đáy 12 cm và đường sinh 37 cm", right: (q) => {
+    const n = docNon(q.svg, "hình nón 12 cm, 37 cm"); assert.ok(eq(n.r, F(12)) && eq(n.l, F(37))); const h = sqrt(sub(pw(n.l, 2), pw(n.r, 2))); assert.ok(eq(h, F(35)));
     return lamTronDung(q, PI(mul(F(1, 3), mul(pw(n.r, 2), h)))); } },
   { has: "Một thùng phi dạng hình trụ có đường kính đáy 0,6 m và chiều cao 0,9 m chứa đầy dầu", essay: (q) => {
     const R = fr("0,3"), V = mul(pw(R, 2), fr("0,9")), lit = lamTron(PI(V) * 1000, 0), can = Math.ceil((PI(V) * 1000) / 20);
@@ -841,7 +841,7 @@ const CHECKS = [
   { has: "Diện tích mặt cầu có bán kính 7 cm là", right: (q) => theo(q, /^(.+) cm²$/, (k) => eq(ev(k[1]), PI(mul(F(4), pw(F(7), 2))))) },
   { has: "Một mặt phẳng đi qua tâm của một hình cầu bán kính 10 cm cắt hình cầu đó", right: () => "hình tròn bán kính 10 cm" },
   { has: "Quay một nửa đường tròn một vòng quanh đường kính của nó thì ta được", right: () => "một mặt cầu" },
-  { has: "Một quả bóng có dạng hình cầu với đường kính 16 cm", right: (q) => lamTronDung(q, PI(mul(F(4, 3), pw(F(8), 3)))) },
+  { has: "Một quả bưởi có dạng hình cầu với đường kính 16 cm", right: (q) => lamTronDung(q, PI(mul(F(4, 3), pw(F(8), 3)))) },
   { has: "Một khối gỗ hình lập phương cạnh 10 cm được tiện thành một quả cầu lớn nhất", right: (q) => lamTronDung(q, 1000 - PI(mul(F(4, 3), pw(F(5), 3)))) },
   { has: "Người ta mạ vàng mặt ngoài của 50 viên bi dạng hình cầu", right: (q) => lamTronDung(q, PI(mul(F(50), mul(F(4), pw(fr("0,6"), 2))))) },
   { has: "Một bể cá dạng hình hộp chữ nhật có đáy là hình chữ nhật kích thước 40 cm × 25 cm", right: (q) => lamTronDung(q, PI(mul(F(8), mul(F(4, 3), pw(F(3), 3)))) / (40 * 25)) },

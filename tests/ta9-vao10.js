@@ -108,7 +108,7 @@ const NGHIA = {
   surface: "the top or outside part", centre: "the middle point", orbit: "the path round the Sun", shape: "the form of something",
   "pick me up": "come and take someone by car", "wake me up": "stop someone sleeping", "look me up": "find information about someone", "give me up": "leave someone",
   decisive: "choosing quickly and surely", dependent: "needing other people's help", repetitive: "doing the same thing again and again", "well-paid": "getting a lot of money for the job",
-  "handed down": "give or teach to younger people", "got on with": "be friendly with", "ran out of": "have none left", "looked around": "walk around a place and look at things",
+  "handed down": "give or teach to younger people", "turned down": "say no to, make less loud", "cut down": "make a tree fall, use less", "slowed down": "move less fast",
   battery: "the part that keeps electricity", screen: "the part that shows pictures", keyboard: "the part to type on", camera: "the part that takes photos",
   anything: "any thing, after a negative verb", something: "some thing, in a positive sentence", nothing: "no thing, with a positive verb", none: "not one of them, with a positive verb",
   myself: "the same person as I, after a preposition", me: "another person's object", my: "before a noun", mine: "a thing that belongs to me",
@@ -145,14 +145,14 @@ const DAP = { // lời đáp trong hội thoại: việc mà lời đó làm
   "Not at all.": "không phiền", "Yes, I do.": "có phiền", "No, thanks.": "từ chối lời mời", "You're welcome.": "đáp lời cảm ơn",
   "That's all right.": "đáp lời xin lỗi", "You're very welcome.": "đáp lời cảm ơn", "Yes, please.": "nhận lời mời", "Well done!": "khen", "Sure, you can.": "cho phép", "I'm afraid not.": "không cho phép", "Yes, you did.": "xác nhận việc đã làm", "No, thank you.": "từ chối lời mời",
   "I hope you'll get it!": "mong được nhận việc", "I hope you'll get well!": "mong khỏi bệnh", "Better luck next time!": "an ủi khi không được", "What a pity!": "tiếc",
-  "I promise I'll be back by nine.": "hứa về sớm", "I promised to go with you.": "kể lời hứa đi cùng", "Have a good time there!": "chúc người đi chơi", "I'm sorry I was late.": "xin lỗi vì đã muộn",
+  "I promise I'll be back by nine.": "hứa về sớm", "I promised Mai a nice present.": "kể lời hứa tặng quà", "Have a good time there!": "chúc người đi chơi", "I'm sorry I was late.": "xin lỗi vì đã muộn",
   "She's a shop assistant.": "nói nghề", "She's repairing my computer.": "nói việc đang làm", "She's very kind to everyone.": "nói tính cách", "She did it last weekend.": "kể việc đã làm",
   "Go along this road and turn left.": "chỉ đường", "It opens at eight in the morning.": "nói giờ mở cửa", "It's famous for its conical hats.": "nói nơi đó có gì", "I bought a beautiful hat there.": "kể việc đã làm",
   "Certainly. I'll speak more slowly.": "đồng ý nói lại", "Well done! You ran very fast today.": "khen", "No, thanks. I'm not thirsty.": "từ chối lời mời", "That's all right. Don't worry.": "đáp lời xin lỗi",
   "Of course. I'm not busy now.": "nhận lời giúp", "Yes, please. Thank you.": "nhận lời mời", "Never mind. I'll do it later.": "để làm sau", "You're welcome. See you soon.": "đáp lời cảm ơn"
 };
 const TU_LOAI = { excited: "adj-ed", exciting: "adj-ing", excitedly: "adv", excite: "verb", clearly: "adv", clear: "adj", clearer: "adj-er", clearing: "ving", strange: "adj", strangely: "adv", stranger: "adj-er", "more strangely": "adv-er" };
-const MAU = { fancy: "ving", suggest: "ving", "my job was": "to", "looking forward": "to-ving", "has promised": "to", "made everyone": "nguyen", "play it after dark": "to",
+const MAU = { fancy: "ving", "how about": "ving", "my job was": "to", "looking forward": "to-ving", "has promised": "to", "made everyone": "nguyen", "play it after dark": "to",
   "is learning": "to", "it is busy": "ving", "are planning": "to", "it starts": "ving", "let your thoughts": "nguyen" }; // dạng động từ sau từ, cụm này (câu đủ + to + động từ: mục đích)
 const DI_VOI_OF = { consists: true, includes: false, contains: false, has: false }; // động từ + of (gồm)
 const SS_HON = { hot: "hotter", soon: "sooner", good: "better", happy: "happier", early: "earlier", funny: "funnier" };
@@ -175,16 +175,16 @@ const RIENG = {
     20: { k: "tuloai", can: "adj-ed", truoc: "Grandpa was very " }, 21: { k: "ssnhat", goc: "happy", tin: "day of his life" }, 22: { k: "mau", sau: "looking forward" }
   },
   2: {
-    5: { k: "sshon", goc: "soon", tin: "The earlier we leave, ___" }, 6: { k: "mau", sau: "suggest" }, 7: { k: "thi", can: "ht-phu-dinh", S: "you", tin: "you'll get a headache", truoc: "If you " },
+    5: { k: "sshon", goc: "soon", tin: "The earlier we leave, ___" }, 6: { k: "mau", sau: "how about" }, 7: { k: "thi", can: "ht-phu-dinh", S: "you", tin: "you'll get a headache", truoc: "If you " },
     8: { k: "nghia", y: "done before now", tin: "Don't worry, Mum. I've ___ fed her." }, 9: { k: "nghia", y: "repairs cars", tin: "My car makes a strange noise" }, 10: { k: "nghia", y: "a chance to do something", tin: "to learn about another culture" },
     11: { k: "nghia", y: "the date of a past event", tin: "They got married fifty years ago today." }, 12: { k: "nghia", y: "the weather on Earth is changing", tin: "Summers are getting hotter, and the sea is slowly rising." },
     13: { k: "dap", can: "xác nhận phải làm", tin: "It's the rule" }, 14: { k: "dap", can: "không phiền", tin: "I'll do it every morning." },
     17: { k: "how", tin: "got back to its family" }, 18: { k: "nghia", y: "from one side to the other", tin: "flew out (18) ___ an open window" }, 19: { k: "tuloai", can: "adv", truoc: "said very " },
-    20: { k: "nghia", y: "let something fall", tin: "___ his cup of tea" }, 21: { k: "haitanngu", tin: "___ Coco our address" }, 22: { k: "nghia", y: "earlier than", tin: "the windows are closed (22) ___ they let Coco fly" }
+    20: { k: "nghia", y: "let something fall", tin: "___ his cup of tea" }, 21: { k: "haitanngu", tin: "___ Coco our address" }, 22: { k: "nghia", y: "earlier than", tin: "the windows are closed (22) ___ Coco flies" }
   },
   3: {
     5: { k: "thi", can: "qk-phu-dinh", S: "I", tin: "but I'm too busy tonight", truoc: "I wish I " }, 6: { k: "nghia", y: "the top or outside part", tin: "The other 30% is land." }, 7: { k: "nghia", y: "come and take someone by car", tin: "How will you get home", tiep: " in his car" },
-    8: { k: "nghia", y: "choosing quickly and surely", tin: "She looked at both plans for one minute and chose the second one." }, 9: { k: "of" }, 10: { k: "nghia", y: "give or teach to younger people", tin: "and she taught it to me", tiep: " the recipe to my mum" },
+    8: { k: "nghia", y: "choosing quickly and surely", tin: "She looked at both plans for one minute and chose the second one." }, 9: { k: "of" }, 10: { k: "nghia", y: "give or teach to younger people", tin: "and she taught it to me", tiep: " from my grandmother to my mum" },
     11: { k: "nghia", y: "the part that keeps electricity", tin: "Can I use your charger", tiep: " is almost empty" }, 12: { k: "mau", sau: "has promised" }, 13: { k: "dap", can: "đáp lời xin lỗi", tin: "I don't need it until Thursday" }, 14: { k: "dap", can: "cho phép", tin: "But don't swim too far out" },
     17: { k: "nghia", y: "any thing, after a negative verb", truoc: "and couldn't eat " }, 18: { k: "mau", sau: "made everyone" }, 19: { k: "nghia", y: "the same person as I, after a preposition", truoc: "I was angry with " },
     20: { k: "hon", goc: "funny", truoc: "much ", tiep: " than the one we had practised" }, 21: { k: "nghia", y: "going on until now", tin: "It is almost midnight now, but my heart is", tiep: " beating fast" },
@@ -210,7 +210,7 @@ const RIENG = {
   6: {
     5: { k: "nghia", y: "at a time in a period", tiep: " my bus journey" }, 6: { k: "nghia", y: "keep work on a computer", tin: "I lost everything last time!", tiep: " your work" }, 7: { k: "nghia", y: "knowing a lot", tin: "She can answer almost any question about the past." },
     8: { k: "mau", sau: "are planning" }, 9: { k: "nghia", y: "having something on every side", tiep: " by high mountains" }, 10: { k: "nghia", y: "easy to change", tin: "We could change them at any time." },
-    11: { k: "nghia", y: "show in words", tiep: " my feelings in it" }, 12: { k: "nghia", y: "change something, a verb", truoc: "can ", tiep: " the climate of the whole area" }, 13: { k: "dap", can: "đồng ý nói lại", tin: "Sorry, could you say that again, please?" },
+    11: { k: "nghia", y: "show in words", tiep: " my feelings in it" }, 12: { k: "nghia", y: "change something, a verb", truoc: "can ", tiep: " the weather of the whole area" }, 13: { k: "dap", can: "đồng ý nói lại", tin: "Sorry, could you say that again, please?" },
     14: { k: "dap", can: "nhận lời giúp", tin: "Could you do me a favour" },
     17: { k: "nghia", y: "every time that", tiep: " we have a free minute" }, 18: { k: "nghia", y: "feeling fear (of)", tiep: " of doing nothing" }, 19: { k: "mau", sau: "it starts" }, 20: { k: "nghia", y: "the part that you face", truoc: "in ", tiep: " of a screen" },
     21: { k: "nghia", y: "a person, no name", tiep: " else's adventures" }, 22: { k: "mau", sau: "let your thoughts" }
@@ -305,7 +305,7 @@ const HO_TU = { danger: { adj: "dangerous" }, invite: { noun: "invitation" }, ca
   success: { adj: "successful" }, decide: { noun: "decision" }, beauty: { adj: "beautiful", adv: "beautifully" }, agree: { trai: "disagree" }, employ: { nguoi: "employee" }, lose: { noun: "loss" } };
 const TU_GOC = { // từ gốc, loại từ chỗ trống cần, chữ ngay trước, ngay sau chỗ trống làm căn cứ; nhieu: danh từ số nhiều; tin: dấu hiệu nghĩa trái; them: từ khác cũng đúng
   1: { 29: { goc: "invite", can: "noun", truoc: "got an ", sau: "to Ms Hoa's wedding" }, 30: { goc: "care", can: "adv", truoc: "checks his answers ", sau: ", so he rarely makes mistakes" }, 31: { goc: "danger", can: "adj", truoc: "It is ", sau: "to ride" },
-    32: { goc: "music", can: "nguoi", nhieu: true, truoc: "Two famous ", sau: "from Hue will play" }, 33: { goc: "choose", can: "noun", nhieu: true, truoc: "There are many healthy ", sau: "on the new menu" }, 34: { goc: "possible", can: "trai", truoc: "It is ", sau: "to read", tin: "nine hundred pages" } },
+    32: { goc: "music", can: "nguoi", nhieu: true, truoc: "Two famous ", sau: "from Hue will play" }, 33: { goc: "choose", can: "noun", nhieu: true, truoc: "There are many delicious ", sau: "on the new menu" }, 34: { goc: "possible", can: "trai", truoc: "It is ", sau: "to read", tin: "nine hundred pages" } },
   2: { 29: { goc: "perform", can: "noun", truoc: "dance ", sau: "was the best part" }, 30: { goc: "environment", can: "adj", truoc: "one of the biggest ", sau: "problems" }, 31: { goc: "heavy", can: "adv", truoc: "It was raining so ", sau: "that" },
     32: { goc: "collect", can: "noun", truoc: "has a ", sau: "of stamps" }, 33: { goc: "health", can: "trai", truoc: "but it is ", sau: "to eat it", tin: "tastes good, but" }, 34: { goc: "solve", can: "noun", nhieu: true, truoc: "is still looking for new ", sau: "to its traffic problems" } },
   3: { 29: { goc: "polite", can: "adv", truoc: "answered every question ", sau: ", so the customers liked her" }, 30: { goc: "explain", can: "noun", truoc: "gave us a clear ", sau: "of the new rule" }, 31: { goc: "compete", can: "nguoi", nhieu: true, truoc: "ten of the fifty ", sau: "finished the race" },
@@ -338,7 +338,7 @@ const hoa = (s) => s.replace(/^\w/, (c) => c.toUpperCase());
 const CAU_TRUC = {
   "không bằng": (x) => ({ goc: `${x.A} was ${SS_HON[x.adj]} than ${x.b}.`, hai: `${x.B} isn't ___ ${x.a}.`, ans: ["as", "so"].map((t) => `${t} ${x.adj} as`).concat(`as ${x.adj} ${mao(x.vat)} as`) }),
   "wish": (x) => ({ goc: `I'm not ${x.adj} enough to ${x.vp}. What a pity!`, hai: `I wish I ___ enough to ${x.vp}.`, ans: SAU_WISH.map((b) => `${b} ${x.adj}`) }),
-  "such … that": (x) => ({ goc: `The ${x.dt} was so ${x.adj} that ${x.kq}.`, hai: `It was ___ ${x.dt} that ${x.kq}.`, ans: [x.adj].concat(DONG_NGHIA[x.adj] || []).flatMap((a) => [`such ${mao(a)}`, `so ${a} a`]) }),
+  "such … that": (x) => ({ goc: `The ${x.dt} was very ${x.adj}, so ${x.kq}.`, hai: `It was ___ ${x.dt} that ${x.kq}.`, ans: [x.adj].concat(DONG_NGHIA[x.adj] || []).flatMap((a) => [`such ${mao(a)}`, `so ${a} a`]) }),
   "the … the": (x) => ({ goc: `If ${x.S} gets ${SS_HON[x.adj]}, ${x.S2} ${x.v} more ${x.dt}.`, hai: `The ${SS_HON[x.adj]} ${x.S} gets, ___ ${x.S2} ${x.v}.`, ans: [`the more ${x.dt}`] }),
   "it takes": (x) => ({ goc: `I spend ${x.t} ${x.ving} ${x.o}.`, hai: `It takes me ___ ${x.v} ${x.o}.`, ans: [x.t, x.t.replace(/^\w+/, (w) => SO[w])].map((t) => `${t} to`) }),
   "tường thuật": (x) => ({ goc: `“I will ${x.v} you ${x.o} tomorrow,” ${x.ten} said to me.`, hai: `${x.ten} told me that ___ me ${x.o} the next day.`, ans: ["would", "'d", "was going to"].map((w) => `${x.dai}${w === "'d" ? "" : " "}${w} ${x.v}`) }),
@@ -387,7 +387,7 @@ const VIET_LAI = { // ct: cấu trúc; x: các phần của câu; sai: lỗi hay
     37: { ct: "so sánh trạng từ", x: { A: "Tuan", adj: "careful", dt: "care", ng: "worker", v: "works", b: "his brother" }, sai: ["more careful than", "carefully than", "carefuller than", "as carefully as"] },
     38: { ct: "hiện tại hoàn thành", x: { S: "we", v: "played", o: "chess", t: "June" }, sai: ["didn't play", "haven't play", "hasn't played", "don't play"] },
     39: { ct: "tường thuật câu hỏi", x: { v: "work", ai: "Ben", ten: "his mum", dai: "she" }, sai: ["did she have to", "if she has to", "if did she have to", "if you had to"] },
-    40: { ct: "so … that", x: { dt: "coffee", adj: "hot", v: "drink" }, sai: ["hot that I can't", "hot that I didn't", "hot that I could", "hot so I couldn't"] }
+    40: { ct: "so … that", x: { dt: "milk", adj: "cold", v: "drink" }, sai: ["cold that I can't", "cold that I didn't", "cold that I could", "cold so I couldn't"] }
   },
   4: {
     37: { ct: "the first time", x: { v: "eaten", o: "Korean food" }, sai: ["first time", "first time I", "first time I had", "last time I have"] },

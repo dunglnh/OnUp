@@ -500,7 +500,8 @@ const CHECKS = [
   { has: "Bộ phát wifi đặt tại điểm O có tầm phủ sóng", right: (q) => { const [r] = soTrongDe(q, /tầm phủ sóng (\d+) m/), d = /lần lượt là (.+)\. Có/.exec(q.q)[1].split("; ").map((s) => fr(s.replace(/ m$/, ""))); assert.equal(d.length, 5); return d.filter((v) => cmp(v, r) <= 0).length; } },
   { has: "Mép một tấm bìa hình tròn tâm O có một vết mực còn ướt tại điểm A", right: (q) => { // gấp theo đường kính góc b: B đối xứng với A qua đường kính ấy; nếp gấp không đi qua A
     const cap = [10, 77, 200, 311].flatMap((a) => [35, 100, 128].map((b) => [diemTron(a), diemTron(2 * b - a)])), O = [0, 0]; assert.ok(cap.some(([A, B]) => Math.abs(dist(A, B) - 2) < 1e-9), "có nếp gấp vuông góc với OA: AB là đường kính");
-    const y = { "B nằm trên mép tấm bìa": ([, B]) => Math.abs(dist(B, O) - 1) < 1e-9, "B nằm phía trong, không chạm mép": ([, B]) => dist(B, O) < 1 - 1e-9, "AB là một đường kính": ([A, B]) => Math.abs(dist(A, B) - 2) < 1e-9, "B trùng với tâm O": ([, B]) => dist(B, O) < 1e-9 };
+    const y = { "OB = OA": ([A, B]) => Math.abs(dist(B, O) - dist(A, O)) < 1e-9, "OB < OA": ([A, B]) => dist(B, O) < dist(A, O) - 1e-9, "AB = 2OA": ([A, B]) => Math.abs(dist(A, B) - 2 * dist(A, O)) < 1e-9, "OA ⊥ OB": ([A, B]) => Math.abs(dot(A, B)) < 1e-9 };
+    assert.ok(Math.abs(dot(diemTron(10), diemTron(2 * 55 - 10))) < 1e-9, "nếp gấp tạo với OA góc 45° thì OA ⊥ OB");
     return theo(q, /^(.+)$/, (k) => { assert.ok(y[k[1]], "khẳng định lạ: " + k[1]); return cap.every(y[k[1]]); }); } },
   { has: "Đường tròn (O; 10) có tâm O là gốc của mặt phẳng toạ độ Oxy", right: (q) => theo(q, /^[M-Q](\(.+\))$/, (k) => { const p = cap(k[1]); return eq(add(mul(p.x, p.x), mul(p.y, p.y)), F(100)); }) },
   /* ----- Bài 14 ----- */
