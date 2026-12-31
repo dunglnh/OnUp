@@ -29,7 +29,7 @@
 // Phiên BS5-lsdl thêm 85 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở THEM
 // (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Lịch sử và Địa lí 5). Phiên RS5-3 viết
 // lại phần lớn các câu này: câu nào cũng có kiểm tra. Tính lại: số năm đến dịp kỉ niệm 100 năm chiến thắng Điện Biên Phủ (kiNiem), tuổi của một bạn vào năm
-// kỉ niệm 50 năm nước ta gia nhập ASEAN (tuoiKiNiem), số năm xây kim tự tháp Kê-ốp, số dân Lào năm 2024, từng ý về Cánh đồng Chum (CHUM), về
+// kỉ niệm 50 năm nước ta gia nhập ASEAN (tuoiKiNiem), số năm xây kim tự tháp Kê-ốp, sông lớn nhất của Lào, từng ý về Cánh đồng Chum (CHUM), về
 // lễ hội Ô-lim-píc cổ đại (O_LIM_PIC), về bảng diện tích, bảng số dân các châu lục (số liệu chép trong đề phải đúng BANG_CHAU, DAN_SO); câu
 // nhiều lựa chọn còn lại theo DAP_AN (đoạn chữ của đề, chữ của đáp án đúng; chỉ lựa chọn đầu khớp).
 // Chạy: node tests/lsdl5-ck2.js → in LSDL5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
@@ -190,9 +190,9 @@ const docCotChau = (svg, donVi) => {
 // nước trên Trái Đất), Bài 24 (kim tự tháp Kê-ốp cao 147 m)
 const SO_LIEU = { tinhPhu: "30 tỉnh và 1 phủ", chienSi: 34, danTocTQ: 56, hanTQ: 90, danSoTQ: "1,4 tỉ", dienTichTQ: "9,6 triệu km²", thuTQ: "thứ tư",
   thatLuong: 45, quocGiaDNA: 11, thuTuVN: 7, nuocDaiDuong: 96, keOp: 147,
-  // Phiên BS5-lsdl, RS5-3: Bài 19 (Lào khoảng 7,7 triệu người năm 2024), Bài 21 (Việt Nam gia nhập ASEAN năm 1995), Bài 24 (xây kim tự tháp
+  // Phiên BS5-lsdl, RS5-3: Bài 19 (sông lớn nhất chảy qua Lào: sông Mê Công), Bài 21 (Việt Nam gia nhập ASEAN năm 1995), Bài 24 (xây kim tự tháp
   // Kê-ốp trong khoảng 20 năm), Bài 25 (Hy Lạp ở phía nam châu Âu, ba phía giáp biển)
-  danSoLao: "7,7", vnAsean: 1995, keOpNam: 20, hyLapGiapBien: true };
+  songLao: "Mê Công", vnAsean: 1995, keOpNam: 20, hyLapGiapBien: true };
 // Cánh đồng Chum (Bài 19, tr. 84): di tích khảo cổ trên cao nguyên, có từ khoảng 500 năm TCN, chum tạo từ những khối đá cổ, chiếc lớn nhất
 // nặng khoảng 14 tấn
 const CHUM = { diaHinh: "cao nguyên", tcn: 500, chatLieu: "đá", nangNhat: 14 };
@@ -385,7 +385,7 @@ const CHECKS = [
   { has: "tròn 100 năm chiến thắng Điện Biên Phủ", right: (q) => kiNiem(q) },
   { has: "tròn 50 năm gia nhập ASEAN", right: (q) => tuoiKiNiem(q) },
   { has: "bắt đầu xây kim tự tháp Kê-ốp", right: (q) => { assert.equal(q.unit, "tuổi"); return SO_LIEU.keOpNam; } },
-  { has: "Nước Lào láng giềng ít dân hơn nhiều", right: () => SO_LIEU.danSoLao },
+  { has: "Dòng sông lớn nhất ở nước Lào", right: () => SO_LIEU.songLao },
   { has: "Hy Lạp nằm sâu trong đất liền", right: (q) => { assert.ok(q.q.includes("không giáp biển")); return !SO_LIEU.hyLapGiapBien; } },
   { has: "chuyến thăm Cánh đồng Chum", right: (q) => q.o.map(yChum) },
   { has: "lễ hội thể thao Ô-lim-píc thời Hy Lạp cổ đại đúng hay sai", right: (q) => q.o.map(yOlimpic) },
