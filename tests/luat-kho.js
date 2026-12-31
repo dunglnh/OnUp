@@ -2,7 +2,7 @@
    kiểm tra, tests/chay-mon.js không chạy riêng. Kho của một kì là hai đề cố định và câu riêng của đề ngẫu nhiên (mã "<kho>-de1", "<kho>-de2",
    "<kho>-ngau-nhien"). Script môn gọi:
      const L = require("./luat-kho.js"), K = L.moKho(BANKS, "ta6-gk2");
-     L.soatKho(K, { daXem, cumChung, gop, boQua, khongDem, anh, trich, emDaXem, khongRut, deCu, khoRut, sachDaXem, khoDaXem });
+     L.soatKho(K, { daXem, cumChung, gop, boQua, khongDem, anh, trich, emDaXem, khongRut, deCu, khoRut, tong, sachDaXem, khoDaXem });
    moKho → { ma, d1, d2, p: ba đề; cau: mọi câu của kho; rieng: câu riêng; ten(q): mã ngắn "de1#5"; doan(q): đoạn đọc của câu; PSG; tim(chữ): đúng một câu
    có đoạn chữ đó trong đề bài }.
    soatKho làm các bước dưới đây rồi in một dòng tóm tắt; sai thì dừng với danh sách lỗi:
@@ -10,6 +10,7 @@
       của kho (trừ khongRut: câu có ô luôn được lấp bằng câu có đoạn đọc); đã làm hết một đề cố định thì không rút lại câu của đề đó. deCu: true: hai đề cố định
       viết trước khi có ma trận (Tiếng Việt 4 giữa kì II, Phiên RS4-1), không so với ma trận; câu của chúng ở ô không rút chỉ gặp ở đề cố định và đề “Ôn chủ đề”.
       khoRut: kho mở từ dữ liệu gốc để rút thử, khi K đã đổi cách ghi đoạn đọc trong bộ nhớ (tachDoan của tests/doc-tv4.js).
+      tong: số câu Biết, Hiểu, Vận dụng của ma trận, mặc định [10, 8, 7] (Tin học 4 là [5, 4, 4], Công nghệ 4 là [5, 4, 3]; Phiên RS4-2).
    2. Lựa chọn: khác nhau (câu hỏi về viết hoa thì so cả chữ hoa); đáp án đúng không dài hơn hẳn (1,2 lần và 8 kí tự), là lựa chọn dài nhất hay ngắn nhất ở không quá một phần ba số câu nhiều lựa
       chọn; không là lựa chọn duy nhất có chữ của nhãn chủ đề; ba lựa chọn sai không cùng mở đầu bằng một chữ mà đáp án đúng không có.
    3. Đúng/sai: câu bốn ý có cả Đ và S, kiểu không lặp trong một đề cố định, không quá một phần ba cả kho, có kiểu mở đầu bằng S; từ ba câu đúng/sai một ý
@@ -43,10 +44,10 @@ function moKho(BANKS, ma) {
 }
 
 /* 1. ma trận, rút thử */
-function soatMaTran(K, Quiz, khongRut, deCu) {
+function soatMaTran(K, Quiz, khongRut, deCu, tong = [10, 8, 7]) {
   const M = K.p.pool.matrix, dem = (ds, t, l) => ds.filter((q) => q.topic === t && q.lv === l).length, loi = [], het = new Set();
-  const tong = [0, 1, 2].map((k) => Object.values(M).reduce((s, v) => s + v[k], 0));
-  assert.deepEqual(tong, [10, 8, 7], K.ma + ": ma trận 10 Biết, 8 Hiểu, 7 Vận dụng");
+  const co = [0, 1, 2].map((k) => Object.values(M).reduce((s, v) => s + v[k], 0));
+  assert.deepEqual(co, tong, `${K.ma}: ma trận ${tong[0]} Biết, ${tong[1]} Hiểu, ${tong[2]} Vận dụng`);
   Object.entries(M).forEach(([t, v]) => [1, 2, 3].forEach((l) => {
     if (!deCu) [K.d1, K.d2].forEach((d) => { if (dem(d.questions, t, l) !== v[l - 1]) loi.push(`${d.id}: chủ đề ${t}, mức ${l} có ${dem(d.questions, t, l)} câu, ma trận ghi ${v[l - 1]}`); });
     if (dem(K.cau, t, l) < 2 * v[l - 1]) loi.push(`ô (${t}, mức ${l}) rút ${v[l - 1]} câu mà kho có ${dem(K.cau, t, l)}`);
@@ -184,7 +185,7 @@ function trungChuoi(K, k, { gop, boQua, sach, khongDem }) {
 
 function soatKho(K, o = {}) {
   const Quiz = ND.napQuiz(), tru = (ds, xem, ten) => { const x = new Set(xem || []); const thua = [...x].filter((s) => !ds.includes(s)); assert.deepEqual(thua, [], `${K.ma}: ${ten} ghi dòng không còn nữa`); return ds.filter((s) => !x.has(s)); };
-  soatMaTran(o.khoRut || K, Quiz, o.khongRut, o.deCu);
+  soatMaTran(o.khoRut || K, Quiz, o.khongRut, o.deCu, o.tong);
   const lc = loiLuaChon(K), doan = loiDoan(K, o.trich);
   assert.deepEqual(lc.loi, [], K.ma + ": lựa chọn");
   assert.deepEqual(loiDungSai(K), [], K.ma + ": câu đúng/sai");
