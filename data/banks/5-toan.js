@@ -1169,7 +1169,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Ôn tập phân số", type: "mc", q: "Trong các phân số 6/14; 9/21; 8/15; 12/18, phân số tối giản là:",
         o: ["8/15", "6/14", "9/21", "12/18"],
         x: "Chỉ có 8/15 không rút gọn được nữa: 8 và 15 chỉ cùng chia hết cho 1. Các phân số kia rút gọn được: 6/14 và 9/21 cùng bằng 3/7, 12/18 bằng 2/3.", lv: 1 },
-      { topic: "Ôn tập phân số", type: "fill", q: "Khi quy đồng mẫu số 3/10 và 7/15 với mẫu số chung là 30, ta được 3/10 = 9/30 và 7/15 = ___", ans: ["14/30"],
+      { topic: "Ôn tập phân số", type: "fill", q: "Lấy 30 làm mẫu số chung, Nam quy đồng mẫu số hai phân số 3/10 và 7/15. Nam viết: 3/10 = 9/30 và 7/15 = ___", ans: ["14/30"],
         x: "30 : 15 = 2. Nhân cả tử số và mẫu số với 2: 7/15 = (7 × 2)/(15 × 2) = 14/30.", lv: 2 },
       { topic: "Phân số thập phân", type: "mc", q: "Trên tia số dưới đây, đoạn từ vạch 1 đến vạch 2 gồm 10 phần bằng nhau. Điểm M ứng với phân số thập phân nào?",
         o: ["14/10", "4/10", "15/10", "16/10"],

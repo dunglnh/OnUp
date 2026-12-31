@@ -311,8 +311,8 @@ const CHECKS = [
     return q.l.map((l) => { const k = Object.keys(DAP).filter((x) => l.includes(x)); assert.equal(k.length, 1, "bài toán lạ: " + l); const m = q.r.filter((e) => eq(ev(e), F(DAP[k[0]]))); assert.equal(m.length, 1, "đúng một biểu thức cho bài: " + l); return m[0]; }); } },
   /* Ôn tập phân số */
   { has: "Trong các phân số 6/14; 9/21; 8/15; 12/18, phân số tối giản là", right: (q) => { cungLuaChon(q, dsSau(q, /các phân số (.+), phân số tối giản/)); return motLuaChon(q, toiGian); } },
-  { has: "Khi quy đồng mẫu số 3/10 và 7/15 với mẫu số chung là 30", right: (q) => {
-    const m = /ta được 3\/10 = (\d+)\/30 và 7\/15 = ___/.exec(q.q); assert.ok(m && eq(F(+m[1], 30), fr("3/10")), "phân số đã quy đồng sẵn trong đề đúng");
+  { has: "Lấy 30 làm mẫu số chung, Nam quy đồng mẫu số hai phân số 3/10 và 7/15.", right: (q) => {
+    const m = /Nam viết: 3\/10 = (\d+)\/30 và 7\/15 = ___$/.exec(q.q); assert.ok(m && eq(F(+m[1], 30), fr("3/10")), "phân số đã quy đồng sẵn trong đề đúng");
     const t = mul(fr("7/15"), F(30)); assert.equal(t.d, 1); return t.n + "/30"; } },
   { has: "Hình dưới đây được chia thành các phần bằng nhau. Phần đã tô màu chiếm bao nhiêu phần của hình?", right: (q) => { const { tong, to } = oToMau(q); return to + "/" + tong; } },
   { has: "Sắp xếp các phân số 7/10; 3/5; 4/5; 13/20 theo thứ tự từ bé đến lớn", right: (q) => { const s = dsSau(q, /các phân số (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => cmp(fr(a), fr(b))); } },
