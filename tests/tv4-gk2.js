@@ -75,7 +75,7 @@ const r = T.soatTV(K, {
 assert.deepEqual(r.loi, [], "tv4-gk2: tính lại đáp án");
 const v = T.soatVi(K);
 assert.deepEqual(v.loi, [], "tv4-gk2: câu Viết");
-assert.deepEqual(L.loHinhThuc(K), [], "tv4-gk2: dấu phẩy, chữ hoa chỉ có ở đáp án đúng");
+assert.deepEqual(L.loHinhThuc(K).concat(L.loiViTri(K)), [], "tv4-gk2: dấu phẩy, chữ hoa chỉ có ở đáp án đúng; lời giải trỏ vị trí của lựa chọn");
 
 L.soatKho(K, {
   deCu: true, khoRut: L.moKho(N.napDe(), "tv4-gk2"),

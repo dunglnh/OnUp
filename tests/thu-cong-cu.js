@@ -216,6 +216,9 @@ try {
     const hinhThuc = (o) => { q.o = o; return L.loHinhThuc(K).filter((x) => x.startsWith(K.ten(q) + ":")).map((x) => x.slice(K.ten(q).length + 2)); };
     assert.deepEqual([["Sáng sớm", "bà em", "ra vườn"], ["Vì vui, đỡ mệt", "Vì được khen", "Vì được quà"], ["Vì vui, đỡ mệt", "Vì được khen, thưởng", "Vì được quà"], ["bà em", "Sáng sớm", "ra vườn"]].map((o) => hinhThuc(o).join()),
       ["chỉ đáp án đúng viết hoa chữ đầu", "chỉ đáp án đúng có dấu phẩy", "", ""], "luat-kho.js: dấu hiệu hình thức");
+    // lời giải trỏ vị trí của lựa chọn: câu không có đoạn đọc thì báo
+    const viTri = (x, p) => { q.x = x; q.p = p; return L.loiViTri(K).filter((s) => s.startsWith(K.ten(q) + ":")).length; };
+    assert.deepEqual([viTri("Hai dòng cuối nói về lòng can đảm."), viTri("Hai dòng cuối nói về lòng can đảm.", "bai-tho"), viTri("Câu cuối có dấu chấm.")], [1, 0, 0], "luat-kho.js: lời giải trỏ vị trí");
   }
 
   // cài lỗi

@@ -59,7 +59,7 @@ const r = T.soatTV(K, {
     ["quả bòn bon (một loại quả", true, "bòn bon"], ["Chè lam (một món bánh", "Chè lam được làm từ những gì", "bột gạo nếp, mật mía và gừng"], ["Cô bé Hà Mi (học sinh lớp 4B)", false, "học sinh lớp 4B"], ["một yến gạo (10 ki-lô-gam)", "Một yến gạo nặng bao nhiêu", "10 ki-lô-gam"],
     ["Câu lạc bộ Cờ vua (viết tắt: CLB Cờ vua)", true, "CLB"], ["để người đọc biết tuổi của bà", "năm nay đã tám mươi", "năm nay đã tám mươi"], ["cái cối xay thóc (đồ dùng để tách vỏ trấu khỏi hạt gạo)", "Cối xay thóc dùng để làm gì", "tách vỏ trấu khỏi hạt gạo"],
     ["phần trong dấu ngoặc đơn cho biết thời gian", "Giỗ Tổ Hùng Vương (mùng 10 tháng Ba âm lịch) là ngày lễ lớn.", "Mùng 10 tháng Ba âm lịch"], ["Văn Miếu (ở Hà Nội)", false, "Ở Hà Nội"],
-    ["đặt dấu gạch ngang đúng chỗ", "Trận đá cầu 4A – 4C diễn ra vào chiều thứ Sáu.", "4A – 4C"], ["chuẩn bị ba tiết mục", "Dấu gạch ngang, vì đây là các ý liệt kê", "kể ra lần lượt"],
+    ["đặt dấu gạch ngang đúng chỗ", "Trận đá cầu 4A – 4C diễn ra vào chiều thứ Sáu.", "4A – 4C"], ["chuẩn bị ba tiết mục", "Dấu gạch ngang, vì đây là các ý liệt kê", "ba ý được liệt kê"],
     ["đặt dấu ngoặc đơn đúng chỗ", "Mỗi sáng, ông em tập dưỡng sinh (một môn thể dục nhẹ nhàng cho người cao tuổi).", "ngay sau từ “dưỡng sinh”"], ["quả chôm chôm (…) ở chợ", "vỏ có nhiều lông mềm, vị ngọt"],
     ["dùng đúng cả dấu ngoặc kép và dấu ngoặc đơn", "Bài hát “Cháu yêu bà” (nhạc sĩ Xuân Giao sáng tác) rất quen thuộc.", "“Cháu yêu bà”"], ["Mỗi câu sau dùng dấu ngoặc đơn đúng hay sai?", [true, false, true, true]],
     ["nhiều loại cây ăn quả … nhãn", "Dấu hai chấm", "cây ăn quả: nhãn"], ["bài thơ (Mùa thu trên phố em)", "Thay cặp dấu ngoặc đơn bằng cặp dấu ngoặc kép", "bài thơ “Mùa thu trên phố em”"],
@@ -74,14 +74,14 @@ const r = T.soatTV(K, {
 assert.deepEqual(r.loi, [], "tv4-ck2: tính lại đáp án");
 const v = T.soatVi(K);
 assert.deepEqual(v.loi, [], "tv4-ck2: câu Viết");
-assert.deepEqual(L.loHinhThuc(K), [], "tv4-ck2: dấu phẩy, chữ hoa chỉ có ở đáp án đúng");
+assert.deepEqual(L.loHinhThuc(K).concat(L.loiViTri(K)), [], "tv4-ck2: dấu phẩy, chữ hoa chỉ có ở đáp án đúng; lời giải trỏ vị trí của lựa chọn");
 
 L.soatKho(K, {
   boQua: T.BO_QUA.concat(["Đoàn Thanh niên Cộng sản Hồ Chí Minh"]),
   // “em” ở các câu này là người nói trong câu ví dụ, trong thư mẫu, không phải người làm bài
   emDaXem: ["de1#14", "de1#24", "de2#15", "de2#16", "de2#20", "nn#13", "nn#29", "nn#30", "nn#31", "nn#37", "nn#39", "nn#52", "nn#55", "nn#59", "nn#60", "nn#61", "nn#65", "nn#67", "nn#69"],
   // đáp án một tiếng, một chữ cái của câu điền: có ở nhiều câu, nhiều đoạn đọc khác, không chỉ ra đáp án
-  cumChung: ["s", "x", "l", "n", "gi", "tr", "ba", "vàng", "tay", "cười", "rùa", "chim", "đuôi", "rất", "nhẹ", "nhảy", "dấu ngoặc kép", "dấu gạch ngang", "lời nói của"],
+  cumChung: ["s", "x", "l", "n", "gi", "tr", "ba", "vàng", "tay", "cười", "rùa", "chim", "đuôi", "rất", "nhẹ", "nhảy", "câu hỏi", "dấu ngoặc kép", "dấu gạch ngang", "lời nói của"],
   // đã xem (Phiên RS4-1): chỉ chung cách nói, câu kia không nói đáp án
   daXem: ["de1#25 → de1#10: tả hình dáng", "de2#4 → tv4-ck1-nn#6: không chạm vào", "de2#6 → tv4-gk2-de1#4: đã giúp bà", "tv4-gk2-de1#4 → de2#6: đã giúp bà", "nn#10 → tv4-gk1-de1#6: trên mặt nước", "nn#11 → tv4-gk1-de1#6: trên mặt nước",
     "nn#31 → nn#60: dùng để làm", "nn#5 → tv4-ck1-nn#20: của bạn nhỏ", "nn#8 → tv4-ck1-nn#20: của bạn nhỏ", "nn#8 → tv4-gk1-de1#6: trên mặt nước", "nn#9 → tv4-gk1-de1#6: trên mặt nước",

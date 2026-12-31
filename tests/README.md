@@ -93,7 +93,7 @@ Script của môn vẫn là bước kiểm tra cuối: tính lại đáp án, đ
 - `tests/luat-kho.js` (Phiên RS6-2): kho GDCD 6 giữa kì II không lỗi; cài mười lỗi (đáp án dài hơn hẳn, dài nhất ở quá nhiều câu, ba lựa chọn sai cùng mở đầu, bốn ý toàn Đ, ý a luôn đúng, dấu thanh cũ, xưng “em”, nhắc phương án A, lời giải câu này nói đáp án câu kia, chép câu của kho khác) thì báo đúng.
 - `tests/doc-ta.js` (Phiên RS6-2): câu Tiếng Anh viết đúng thì qua; đáp án phát âm sai, hai lựa chọn cùng hợp, phiên âm sai, hỏi lại một điểm ngữ pháp, dạng của từ sai, chữ trích không có trong đoạn đọc thì báo.
 - `tests/doc-tu.js` (Phiên RS6-2): câu Ngữ văn viết đúng thì qua; từ láy chấm thành từ ghép, cụm từ sai loại, chữ trích không có trong đoạn, sự việc xếp sai thứ tự, thang chấm không đủ điểm, bài tham khảo quá ngắn thì báo.
-- `tests/doc-tv4.js` (Phiên RS4-1): câu Tiếng Việt 4 viết đúng thì qua; đổi đáp án của bảy cách hỏi (chủ ngữ, loại trạng ngữ, kiểu câu, dấu ngoặc kép, tên cơ quan, chính tả, đọc hiểu) thì báo đúng câu đó; câu chưa có cách đọc, loại trạng ngữ ghi sai trong bảng, thang chấm lệch, bài ví dụ thiếu câu thì báo. `tests/luat-kho.js`: hai lựa chọn chỉ khác chữ hoa thì báo, trừ câu hỏi về viết hoa; chỉ đáp án đúng có dấu phẩy, viết hoa chữ đầu thì `loHinhThuc` báo.
+- `tests/doc-tv4.js` (Phiên RS4-1): câu Tiếng Việt 4 viết đúng thì qua; đổi đáp án của bảy cách hỏi (chủ ngữ, loại trạng ngữ, kiểu câu, dấu ngoặc kép, tên cơ quan, chính tả, đọc hiểu) thì báo đúng câu đó; câu chưa có cách đọc, loại trạng ngữ ghi sai trong bảng, thang chấm lệch, bài ví dụ thiếu câu thì báo. `tests/luat-kho.js`: hai lựa chọn chỉ khác chữ hoa thì báo, trừ câu hỏi về viết hoa; chỉ đáp án đúng có dấu phẩy, viết hoa chữ đầu thì `loHinhThuc` báo; lời giải trỏ “hai dòng cuối” thì `loiViTri` báo.
 
 Sửa `tests/de-chung.js`, `cau-them.js`, `luat-kho.js`, `doc-ta.js`, `doc-tu.js`, `doc-tv4.js`, `doc-script.js`, `soat-nhap.js`, `ghep-de.js`, `tim.js`, `chay-buoc.js` thì chạy lại. Script môn mới hay bước so trùng viết lại cũng vậy.
 
@@ -139,7 +139,7 @@ Kho cũ (lớp 4, 6) nhiều môn chưa có script kiểm tra: phiên rà soát 
 - dò lộ: chuỗi 3 từ của đáp án có ở đề bài, lựa chọn, lời giải, đoạn đọc của câu cùng đề cố định, hay câu cùng chủ đề ở kho này và ở các kì trước cùng file (đề “Ôn chủ đề” rút chung). `DO_LO=1` in ra; dòng đã xem ghi ở `daXem` (dòng không còn nữa thì báo để xoá), cụm nói chung của môn ở `cumChung`;
 - không trùng chuỗi 8 từ với chữ OCR của sách và với câu của mọi kho khác. `DO_KHO=1`, `DO_SACH=1` in thêm chuỗi 6 từ; tên riêng ghi ở `gop`, cụm chung ghi ở `boQua`.
 
-`loHinhThuc(K)` (Phiên RS4-1; `soatKho` không gọi): câu nhiều lựa chọn mà chỉ đáp án đúng có dấu phẩy, hay chỉ đáp án đúng viết hoa chữ đầu (ba lựa chọn kia cắt từ giữa câu): bạn nhỏ chọn được mà không cần đọc đề. Script của kho đã sửa hết thì gọi, đang có ở bốn script kì II của Toán 4, Tiếng Việt 4; phiên rà kho khác sửa xong thì thêm lời gọi.
+`loHinhThuc(K)` (Phiên RS4-1; `soatKho` không gọi): câu nhiều lựa chọn mà chỉ đáp án đúng có dấu phẩy, hay chỉ đáp án đúng viết hoa chữ đầu (ba lựa chọn kia cắt từ giữa câu): bạn nhỏ chọn được mà không cần đọc đề. `loiViTri(K)` (cùng phiên): lời giải trỏ theo vị trí (“hai dòng cuối nói về…”) trong khi app xáo lựa chọn; câu có đoạn đọc không xét. Script của kho đã sửa hết thì gọi cả hai, đang có ở bốn script kì II của Toán 4, Tiếng Việt 4; phiên rà kho khác sửa xong thì thêm lời gọi.
 
 `tests/thu-cong-cu.js` tự thử: cài từng lỗi vào kho GDCD 6 thì hàm báo đúng lỗi đó.
 
@@ -179,7 +179,7 @@ File này không phải script kiểm tra, `tests/chay-mon.js` không chạy ri�
 
 Phần dùng chung của `tests/toan4-gk2.js`, `tests/toan4-ck2.js`; dựa trên `tests/luat-kho.js`. `soatToan4(moKho(BANKS, "<kho>"), { … })`:
 - tính lại mọi đẳng thức, bất đẳng thức trong đề bài, lựa chọn, ô nối, lời giải, thang chấm (`dangThuc`; đọc được `(3 × 5)/(4 × 5)`, `95 : 26 = 3 (dư 17)`, `2 tạ 7 kg = 207 kg`). Phép tính sai mà đề cố ý kể ra (một bạn tính sai) ghi ở `saiCoY`, lựa chọn sai là phép so sánh đúng nhưng không phải phần hình hỏi ghi ở `khacHinh`; chỗ có dấu “=”, “<”, “>” giữa hai số mà không đọc được cũng báo;
-- lựa chọn (cả `loHinhThuc`), kiểu Đ/S, chữ viết theo `tests/luat-kho.js`; thêm: ý a của câu bốn ý, câu đúng/sai một ý không cùng một đáp án ở quá hai phần ba số câu; lựa chọn không đặt tên “Điểm B”, “Cửa hàng A”; tên thứ, đơn vị viết như sách;
+- lựa chọn (cả `loHinhThuc`, `loiViTri`), kiểu Đ/S, chữ viết theo `tests/luat-kho.js`; thêm: ý a của câu bốn ý, câu đúng/sai một ý không cùng một đáp án ở quá hai phần ba số câu; lựa chọn không đặt tên “Điểm B”, “Cửa hàng A”; tên thứ, đơn vị viết như sách;
 - tên hình (`<title>`) có đủ, không chứa đáp án, không nói sẵn quan hệ mà đề không nói;
 - không có chuỗi 8 từ trùng sách, trùng câu của kho khác, trừ cụm chung ở `CUM_CHUNG`. `soat-nhap.js` chưa báo trước luật này: câu mới dùng cách nói chung làm script báo thì thêm cụm vào `CUM_CHUNG`;
 - dò lộ (`doLo`): đáp án của câu này có ở vị trí kết quả của câu cùng đề cố định, cùng chủ đề ở kì này và các kì trước. Dòng đã xem, chỉ trùng số, ghi ở `loDaXem`, `chuLoDaXem`.

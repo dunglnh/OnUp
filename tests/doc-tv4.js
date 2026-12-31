@@ -201,7 +201,7 @@ function soatVi(K) {
 /* lời dặn, chữ gợi ý và thang chấm dùng chung của các đề Tiếng Việt 4 (boQua của soatKho) */
 const BO_QUA = ["Mỗi ý sau đúng hay sai", "Chọn từ thích hợp nhất điền vào chỗ trống", "Viết đoạn văn (khoảng 5 đến 7 câu)", "Viết bài văn ngắn (khoảng 8 đến 10 câu)", "câu chuyện bạn đã đọc hoặc đã nghe", "mà bạn đã đọc hoặc đã nghe",
   "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu); dùng từ đúng, viết đúng chính tả", "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu); viết đúng chính tả", "câu văn rõ ý, viết đúng chính tả",
-  "Bài văn đủ ba phần, có từ ngữ chỉ trình tự; viết đúng chính tả", "Bài văn có mở bài, thân bài, kết bài", "Đoạn văn cần: câu mở đầu giới thiệu", "Đoạn văn cần: câu mở đầu nêu tên câu chuyện và ý kiến của bạn", "Câu mở đầu nêu tên câu chuyện và ý kiến của bạn",
+  "Bài văn đủ ba phần, khoảng 8 đến 10 câu", "có từ ngữ chỉ trình tự; viết đúng chính tả", "hoạt động gì, diễn ra khi nào, ở đâu", "Bài văn có mở bài, thân bài, kết bài", "Đoạn văn cần: câu mở đầu giới thiệu", "Đoạn văn cần: câu mở đầu nêu tên câu chuyện và ý kiến của bạn", "Câu mở đầu nêu tên câu chuyện và ý kiến của bạn",
   "câu kết khẳng định lại ý kiến", "Bài văn cần: mở bài giới thiệu câu chuyện", "Kết bài: nêu suy nghĩ, cảm xúc của bạn về"];
 
 module.exports = { BO_QUA, tachDoan, soatTV, soatVi, tachCau, loaiTN, kieuCau, congDung, vietTen, demCau, gon };
