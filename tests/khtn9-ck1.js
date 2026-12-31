@@ -421,10 +421,10 @@ const CHECKS = [
     const [i, r] = so(q, /với góc tới (\d+)° thì góc khúc xạ là (\d+)°/), n = Math.sin(i * RAD) / Math.sin(r * RAD);
     assert.ok(q.q.includes("Làm tròn kết quả đến chữ số thập phân thứ hai") && q.tol && Math.abs(q.ans - n) <= q.tol, "làm tròn hai chữ số, sai số tol");
     coX(q, `sin ${i}° : sin ${r}° ≈ ${vn(Math.sin(i * RAD).toFixed(3))} : ${Math.sin(r * RAD).toFixed(3).replace(".", ",")} ≈ ${vn(tron(n))}`); return tron(n); } },
-  { id: "de2", has: "hình chỉ vẽ tia 1 và tia 2 ở hai mép của dải màu", right: (q) => {
+  { id: "de2", has: "hai màu tách nhau thành tia 1 và tia 2", right: (q) => {
     const ra = docLangKinh(q.svg).sort((a, b) => a.n - b.n), [d, t] = [ra[0], ra[ra.length - 1]];
     assert.ok(ra.length === 2 && d.D < t.D, "tia có chiết suất lớn hơn lệch nhiều hơn");
-    coX(q, `tia ${t.so} lệch về phía đáy nhiều hơn tia ${d.so}`); return `Tia ${d.so} màu đỏ, tia ${t.so} màu tím`; } },
+    coX(q, `tia ${d.so} lệch về phía đáy ít hơn tia ${t.so}`, `tia ${d.so} màu đỏ, tia ${t.so} màu tím`); return String(d.so) === "1" ? "Tia 1 màu đỏ, vì lệch ít hơn" : "Tia 1 màu tím, vì lệch nhiều hơn"; } },
   { id: "de1", has: "Ảnh A'B' của vật AB cách thấu kính bao nhiêu", right: (q) => {
     const L = docLuoi(q.svg), [c] = so(q, /Mỗi ô vuông có cạnh (\d+) cm/), a = anh(L.d * c, L.f * c, L.h * c);
     assert.ok(a.that && a.da / c <= L.ben && a.ha / c <= L.duoi, "ảnh thật nằm trong lưới");
@@ -503,9 +503,11 @@ const CHECKS = [
   { id: "own", has: "Mạch 2 được dùng làm khuôn để phiên mã", right: (q) => {
     const [, s] = /có mạch 1 là ([ATGC–]+) và mạch 2/.exec(q.q), m1 = chuoiNu(s), m2 = m1.map((x) => BO_SUNG[x]), mRNA = m2.map((x) => PHIEN_MA[x]);
     const tr = (o) => { const m = /có trình tự ([ATGCU–]+)\.$/.exec(o); return m ? chuoiNu(m[1]).join("") : null; };
-    const [a, b, c, d] = q.o, nU = +(/có (\d+) nucleotide loại U\./.exec(d) || [])[1];
-    assert.ok(/^Đoạn mRNA/.test(a) && /^Mạch 2/.test(b) && /mỗi phân tử DNA con gồm một mạch cũ và một mạch mới/.test(c), "thứ tự các ý");
-    return [tr(a) === mRNA.join(""), tr(b) === m2.join(""), true, nU === mRNA.filter((x) => x === "U").length]; } },
+    const [a, b, c, d] = q.o, nU = +(/có (\d+) nucleotide loại U\./.exec(d) || [])[1], [, at, gc] = /^Đoạn gene này có (\d+) cặp A – T và (\d+) cặp G – C\.$/.exec(c) || [];
+    assert.ok(/^Đoạn mRNA/.test(a) && /^Mạch 2/.test(b) && gc, "thứ tự các ý");
+    // mỗi A hay T của mạch 1 nằm trong một cặp A – T, mỗi G hay C trong một cặp G – C
+    const nAT = m1.filter((x) => x === "A" || x === "T").length; coX(q, `đoạn gene có ${nAT} cặp A – T`, `có ${m1.length - nAT} cặp G – C`);
+    return [tr(a) === mRNA.join(""), tr(b) === m2.join(""), +at === nAT && +gc === m1.length - nAT, nU === mRNA.filter((x) => x === "U").length]; } },
   { id: "de1", has: "Cho biết một số codon và amino acid tương ứng", right: (q) => {
     const bang = {}; [...q.q.matchAll(/([AUGC]{3}) – (\p{L}+) \((\w+)\)/gu)].forEach((m) => { bang[m[1]] = m[3]; assert.deepEqual(TEN_AA[MA[m[1]]], [m[2], m[3]], "bảng mã đề cho đúng mã chuẩn: " + m[1]); });
     const ket = [...q.q.matchAll(/([AUGC]{3}) là codon kết thúc/g)].map((m) => m[1]); ket.forEach((c) => assert.equal(MA[c], "*", c + " là codon kết thúc"));
@@ -568,7 +570,8 @@ const CHECKS = [
   /* ----- di truyền ----- */
   { id: "own", has: "Trong máy PCR", right: (q) => { const [k] = so(q, /sau (\d+) chu kì có tất cả/); assert.ok(/được sao chép thành hai/.test(q.q)); coX(q, `phải nhân 2 ${["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"][k]} lần: 2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[k]} = ${2 ** k} (phân tử)`); return 2 ** k; } },
   { id: "own", has: "Số nucleotide loại U của đoạn mRNA", right: (q) => {
-    const [A, T] = so(q, /Mạch khuôn của một đoạn gene có (\d+) nucleotide loại A, (\d+) loại T, (\d+) loại G và (\d+) loại C/); assert.equal(PHIEN_MA.A, "U"); coX(q, `cũng có ${A} nucleotide loại U`, `Số ${T} (loại T của mạch khuôn)`); return A; } },
+    const [cap, , T] = so(q, /có (\d+) cặp A – T và (\d+) cặp G – C; trên mạch khuôn có (\d+) nucleotide loại T/), A = cap - T; // mỗi cặp A – T góp cho mạch khuôn hoặc A hoặc T
+    assert.ok(PHIEN_MA.A === "U" && A > 0 && A !== T); coX(q, `mạch khuôn có ${cap} − ${T} = ${A} nucleotide loại A`, `Số ${T} là số nucleotide loại A của mRNA`); return A; } },
   { id: "own", has: "Số nucleotide loại G của cả hai đoạn DNA tạo thành cộng lại", right: (q) => {
     const [L, l, pA] = so(q, /dài ([\d ]+) Å; mỗi cặp nucleotide dài ([\d,]+) Å và (\d+)% số nucleotide của đoạn là loại A\. Đoạn này tái bản một lần\./), cap = L / l, pG = (100 - 2 * pA) / 2, G = (2 * cap * pG) / 100;
     assert.ok(close(cap, Math.round(cap)) && close(G, Math.round(G)), "số cặp, số nucleotide là số nguyên"); coX(q, `${vn(L)} : ${vn(l)} = ${vn(cap)} cặp`, `(100% − 2 · ${pA}%) : 2 = ${pG}%, tức là ${vn(G)} nucleotide`, `2 · ${vn(G)} = ${vn(2 * G)} nucleotide loại G`); return Math.round(2 * G); } },
@@ -587,9 +590,9 @@ const CHECKS = [
   { id: "own", has: "Ba nucleotide sẽ lần lượt vào các chỗ này", right: (q) => {
     const C = docPhienMa(q.svg); C.filter(([, d]) => !/^\(/.test(d)).forEach(([k, d]) => assert.equal(PHIEN_MA[k], d, "cặp đã ghép đúng nguyên tắc bổ sung")); const T = C.filter(([, d]) => /^\(/.test(d));
     assert.deepEqual(T.map(([, d]) => d), ["(1)", "(2)", "(3)"], "ba chỗ trống theo thứ tự"); assert.ok(C.slice(-T.length).every((c) => T.includes(c)), "mRNA dài thêm ở đầu 3' nên các chỗ trống nằm liền nhau ở đầu 3'"); assert.ok(q.o.includes(T.map(([k]) => k).join(", ")), "một lựa chọn sai chép lại mạch khuôn"); return T.map(([k]) => PHIEN_MA[k]).join(", "); } },
-  { id: "own", has: "Vì sao mỗi codon không thể chỉ gồm hai nucleotide", right: (q) => {
-    const [n, aa] = so(q, /mRNA có (\d+) loại nucleotide, còn protein được tạo nên từ (\d+) loại amino acid/); assert.ok(n ** 2 < aa && n ** 3 > aa && Object.keys(MA).length === n ** 3); coX(q, `${n} · ${n} = ${n ** 2} loại codon`, `${n} · ${n} · ${n} = ${n ** 3} loại`);
-    return `Vì khi đó chỉ có ${n ** 2} loại codon, không đủ dùng`; } },
+  { id: "own", has: "Trên các mRNA này có nhiều nhất bao nhiêu loại codon khác nhau", right: (q) => {
+    const [, a, b] = /chỉ gồm hai loại nucleotide là ([AUGC]) và ([AUGC])\./.exec(q.q), n = Object.keys(MA).filter((c) => [...c].every((k) => k === a || k === b)).length; // đếm trong bảng mã di truyền
+    assert.ok(a !== b && n === 8 && q.o.includes(`${Object.keys(MA).length} loại`), "một lựa chọn sai là số codon khi dùng cả bốn loại nucleotide"); coX(q, `2 · 2 · 2 = ${n} loại`); return `${n} loại`; } },
   { id: "own", has: "Chuỗi polypeptide vừa được tổng hợp xong từ đoạn mRNA này", right: (q) => {
     const [, dau, cuoi] = /mở đầu bằng codon ([AUGC]{3}), kết thúc bằng codon ([AUGC]{3})/.exec(q.q), [nu] = so(q, /dài tất cả (\d+) nucleotide/); assert.ok(MA[dau] === "M" && MA[cuoi] === "*" && nu % 3 === 0); coX(q, `${nu} : 3 = ${nu / 3} codon`, `${nu / 3} − 1 = ${nu / 3 - 1} amino acid`); return nu / 3 - 1; } },
   { id: "own", has: "Phân tử tRNA khớp với codon này", right: (q) => {
@@ -813,27 +816,29 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // mạch bổ sung hay mRNA của trình tự câu này); “tia 1”: tên tia trong hình lăng kính; “tan trong nước”: nói về ethane, ethylene (câu này
 // hỏi về chất béo); “khi đun nóng”: phản ứng tráng bạc; “không có enzyme”: cơ thể người không tiêu hoá được cellulose (câu này hỏi màu hoa
 // khi gene hỏng).
-// Đã xem (Phiên BS9-hk1-khtn-a), câu kia ở bên trái mũi tên: “suất lớn hơn” → câu máy bơm: chiết suất của không khí trên cát nóng;
-// “phản xạ ánh sáng”, “ánh sáng màu” → câu quả cà chua: gương phẳng, góc phản xạ, tấm kính lam, bảy đèn màu, gương chiếu hậu (không câu nào
+// Đã xem (Phiên BS9-hk1-khtn-a), câu kia ở bên trái mũi tên: “phản xạ ánh sáng”, “ánh sáng màu” → câu quả cà chua: gương phẳng, góc phản xạ, tấm kính lam, bảy đèn màu, gương chiếu hậu (không câu nào
 // nói vật trông có màu gì là vì phản xạ màu đó); “cách thấu kính”, “vật và ảnh”, “ảnh cách thấu” → câu Silbermann: khoảng cách đo trong bài
 // tập, không câu nào nói khoảng 2f; “a c g”, “c a t”, “c a u”: ba chữ cái liền nhau trong trình tự hoặc lựa chọn sai của câu khác; “một cặp
-// nucleotide” → câu dạng đột biến: chữ có ở cả bốn lựa chọn; “tia khúc xạ”, “tia phản xạ” → câu tăng dần góc tới: câu kia không nói tia sáng
-// hay mờ; “nên chiết suất” → câu cát nóng: tính chiết suất của chất lỏng; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “để ánh
-// sáng” → câu tấm kính lam: điều kiện của sợi quang; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
+// nucleotide” → câu dạng đột biến: chữ có ở cả bốn lựa chọn; “tia khúc xạ” → câu tăng dần góc tới: câu kia không nói tia sáng
+// hay mờ; “chỉ có một” → câu laser: RNA thường chỉ có một mạch; “tạo ra các” → câu cây ngô, con gà: đột biến tạo ra các allele mới; “trên màn chắn” →
 // câu ảnh ảo: ảnh thật của ngọn nến.
 // Đã xem (Phiên BS9-hk1-khtn-b): “tinh bột” → câu lát khoai tây gặp iodine: câu kia nói tinh bột bị ướt, bị thuỷ phân, không tan trong nước nguội,
 // có trong cơm, bún, hạt gạo, không câu nào nói màu khi gặp iodine; “phản ứng với” → câu mâm đồng: ethane không phản ứng với nước bromine;
 // “8 g” → câu trung hoà giấm: khối lượng riêng 0,8 g/mL.
+// Đã xem (Phiên RS9-3): “ánh sáng đỏ”, “ánh sáng màu” → câu quả cà chua: tấm kính lam hấp thụ ánh sáng đỏ, ánh sáng màu nào cũng phản xạ toàn
+// phần được; “cặp g c”, “cặp a t” → câu nhận ra đột biến gene: đếm số cặp nucleotide của một đoạn gene bình thường;
+// “g t c”, “t c a”: trình tự của câu khác; “tinh bột” → câu lát khoai tây: amylase giúp tiêu hoá tinh bột.
 const DA_XEM = [
-  "own#28 → own#4: suất lớn hơn", "de1#6 → own#4: suất lớn hơn", "de2#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
-  "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng màu", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
-  "own#44 → own#7: xạ ánh sáng", "own#49 → own#8: cách thấu kính", "own#50 → own#8: vật và ảnh", "own#50 → own#8: cách thấu kính", "own#52 → own#8: ảnh cách thấu",
+  "de1#6 → own#4: suất lớn hơn", "own#30 → own#7: phản xạ ánh", "own#30 → own#7: xạ ánh sáng",
+  "own#31 → own#7: phản xạ ánh", "own#31 → own#7: xạ ánh sáng", "own#36 → own#7: ánh sáng đỏ", "own#38 → own#7: ánh sáng màu", "own#44 → own#7: phản xạ ánh",
+  "own#44 → own#7: xạ ánh sáng", "de2#6 → own#7: ánh sáng màu", "own#49 → own#8: cách thấu kính", "own#50 → own#8: vật và ảnh", "own#50 → own#8: cách thấu kính", "own#52 → own#8: ảnh cách thấu",
   "own#52 → own#8: cách thấu kính", "own#53 → own#8: cách thấu kính", "de1#9 → own#8: cách thấu kính", "own#23 → own#22: a c g", "own#59 → own#22: a c g",
-  "own#60 → own#22: c a t", "de1#23 → own#22: a c g", "own#68 → own#25: một cặp nucleotide", "own#70 → own#25: một cặp nucleotide", "own#71 → own#25: một cặp nucleotide",
-  "own#27 → own#26: tia khúc xạ", "own#27 → own#26: tia phản xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ", "own#5 → own#28: nên chiết suất",
-  "de2#22 → own#34: chỉ có một", "own#6 → own#36: để ánh sáng", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de1#12 → own#83: phản ứng với", "de2#7 → de1#5: tia 1",
+  "own#60 → own#22: c a t", "de1#23 → own#22: a c g", "de1#23 → own#22: g t c", "de1#23 → own#22: t c a", "own#68 → own#25: một cặp nucleotide", "own#70 → own#25: một cặp nucleotide", "own#71 → own#25: một cặp nucleotide",
+  "own#27 → own#26: tia khúc xạ", "de1#5 → own#26: tia khúc xạ", "de2#6 → own#26: tia khúc xạ",
+  "de2#22 → own#34: chỉ có một", "own#22 → own#60: c a u", "de2#25 → own#63: tạo ra các", "de1#12 → own#83: phản ứng với", "de2#7 → de1#5: tia 1",
   "own#49 → de1#8: trên màn chắn", "own#89 → de1#17: tinh bột", "own#96 → de1#17: tinh bột", "own#98 → de1#17: tinh bột", "own#99 → de1#17: tinh bột",
-  "own#102 → de1#17: tinh bột", "own#104 → de1#17: tinh bột", "own#105 → de1#17: tinh bột", "own#108 → de1#17: tinh bột", "own#22 → de1#23: c a g",
+  "own#102 → de1#17: tinh bột", "own#104 → de1#17: tinh bột", "own#105 → de1#17: tinh bột", "own#106 → de1#17: tinh bột", "own#108 → de1#17: tinh bột", "own#22 → de1#23: c a g",
+  "own#23 → de1#25: cặp g c", "own#23 → de1#25: cặp a t", "own#55 → de1#25: cặp g c", "own#55 → de1#25: cặp a t",
   "own#80 → de2#15: 8 g", "de2#12 → de2#16: tan trong nước", "own#17 → de2#18: khi đun nóng", "de2#17 → de2#24: không có enzyme"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");

@@ -1091,11 +1091,19 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // dùng điện”, “số ghi trên”, “vỏ cách điện”, “nối với nhau”: cụm từ thường.
 // Phiên BS9-nho: “nhà quản trị” (lựa chọn sai «Nhà quản trị cơ sở dữ liệu» của câu chọn nghề thuộc nhóm phân tích và phát triển phần mềm;
 // câu đó không nói nhà quản trị hệ thống làm việc gì).
+// Phiên RS9-3: “viết các bước”, “vẽ sơ đồ”, “sơ đồ khối” (hai câu cùng nói cách trình bày thuật toán; câu kia không nói bản nào là chương trình), “máy tính
+// làm” (chữ chung), “điện 220 v”, “công tắc ổ”, “tắc ổ cắm”, “thiết bị đóng cắt và” (tên thiết bị; không câu nào kể đối tượng lao động của nghề hay thiết bị
+// cần xác định khi nghiên cứu sơ đồ lắp đặt).
 const DA_XEM = [
+  "tin-de1#9 → tin-ngau-nhien#3: viết các bước",
   "tin-de1#22 → tin-ngau-nhien#6: nhà quản trị",
   "tin-de1#5 → tin-de1#3: lớn hơn hoặc",
   "tin-de1#5 → tin-de1#3: hơn hoặc bằng",
+  "tin-ngau-nhien#3 → tin-de1#9: viết các bước",
+  "tin-ngau-nhien#3 → tin-de1#9: vẽ sơ đồ",
+  "tin-ngau-nhien#3 → tin-de1#9: sơ đồ khối",
   "tin-de2#1 → tin-de1#9: theo thứ tự",
+  "tin-ngau-nhien#3 → tin-de1#12: máy tính làm",
   "tin-de1#15 → tin-de1#14: đầu vào là",
   "tin-de1#15 → tin-de1#14: vào là số",
   "tin-de1#15 → tin-de1#14: đầu ra là",
@@ -1127,6 +1135,9 @@ const DA_XEM = [
   "tin-de1#22 → tin-de2#25: chuyên môn về",
   "tin-de1#22 → tin-de2#25: cơ sở dữ",
   "tin-de1#22 → tin-de2#25: sở dữ liệu",
+  "congnghe-de1#2 → congnghe-ngau-nhien#1: điện 220 v",
+  "congnghe-de1#16 → congnghe-ngau-nhien#1: công tắc ổ",
+  "congnghe-de1#16 → congnghe-ngau-nhien#1: tắc ổ cắm",
   "congnghe-de1#5 → congnghe-de1#1: cầu chì",
   "congnghe-de1#13 → congnghe-de1#1: cầu chì",
   "congnghe-de1#16 → congnghe-de1#1: cầu chì",
@@ -1168,6 +1179,9 @@ const DA_XEM = [
   "congnghe-de2#17 → congnghe-de2#1: các đồ dùng",
   "congnghe-de1#17 → congnghe-de2#5: công tắc số",
   "congnghe-de2#18 → congnghe-de2#5: ngắt công tắc",
+  "congnghe-ngau-nhien#1 → congnghe-de2#7: thiết bị đóng",
+  "congnghe-ngau-nhien#1 → congnghe-de2#7: bị đóng cắt",
+  "congnghe-ngau-nhien#1 → congnghe-de2#7: đóng cắt và",
   "congnghe-de1#4 → congnghe-de2#7: công tơ điện",
   "congnghe-de1#6 → congnghe-de2#7: công tơ điện",
   "congnghe-de1#16 → congnghe-de2#8: theo đúng thứ",

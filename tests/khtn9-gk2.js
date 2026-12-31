@@ -332,7 +332,7 @@ const CHECKS = [
   { id: "own", has: "lớn gấp bao nhiêu lần điện trở tương đương khi mắc cả ba song song", right: (q) => {
     assert.ok(/ba điện trở giống nhau/.test(q.q)); const [R] = so(q, new RegExp(`mỗi điện trở ${SO} Ω`)), nt = 3 * R, ss = 1 / (1 / R + 1 / R + 1 / R);
     coX(q, `${vn(R)} + ${vn(R)} + ${vn(R)} = ${vn(nt)} (Ω)`, `Rtđ = ${vn(R)} : 3 = ${vn(ss)} (Ω)`, `${vn(nt)} : ${vn(ss)} = ${vn(nt / ss)} (lần)`); return nt / ss; } },
-  { id: "own", has: "Để trang trí cành đào ngày Tết", right: (q) => {
+  { id: "own", has: "Để làm dây đèn treo quanh bảng tin của lớp", right: (q) => {
     const [n, u, U] = so(q, new RegExp(`có ${SO} bóng đèn nhỏ giống nhau, trên mỗi bóng ghi ${SO} V, và một bộ nguồn có hiệu điện thế ${SO} V`));
     // các bóng giống nhau: nối tiếp cả n bóng thì mỗi bóng U : n; song song cả n bóng thì mỗi bóng U; dãy n/2 bóng nối tiếp (đứng riêng hay hai dãy
     // mắc song song) thì mỗi bóng U : (n/2). Chỉ cách đầu cho mỗi bóng đúng số ghi trên bóng.
@@ -340,7 +340,7 @@ const CHECKS = [
     assert.ok(q.o.some((o) => o.startsWith("Mắc song song cả " + n + " bóng")) && q.o.filter((o) => o.includes(n / 2 + " bóng nối tiếp") || o.includes("Nối tiếp " + n / 2 + " bóng")).length === 2, "các lựa chọn sai: song song cả n bóng, dãy n/2 bóng");
     coX(q, `${vn(U)} : ${vn(n)} = ${vn(U / n)} (V)`, `${vn(U)} V hoặc ${vn(U / (n / 2))} V`); return `Nối tiếp cả ${n} bóng thành một dãy rồi nối vào bộ nguồn`; } },
   { id: "own", has: "cổng sạc USB", right: (q) => {
-    const [Ud, I] = so(q, new RegExp(`hai đầu đèn hiệu điện thế ${SO} V thì dòng điện qua đèn có cường độ ${SO} A`)), [U] = so(q, new RegExp(`cổng sạc USB có hiệu điện thế ${SO} V`));
+    const [Ud, I] = so(q, new RegExp(`đặt vào hiệu điện thế ${SO} V; khi đó dòng điện qua đèn có cường độ ${SO} A`)), [U] = so(q, new RegExp(`cổng sạc USB có hiệu điện thế ${SO} V`));
     assert.ok(/mắc đèn nối tiếp với một điện trở R/.test(q.q)); coX(q, `${vn(U)} − ${vn(Ud)} = ${vn(U - Ud)} (V)`, `R = ${vn(U - Ud)} : ${vn(I)} = ${vn((U - Ud) / I)} (Ω)`); return (U - Ud) / I; } },
   /* ----- Hoá học ----- */
   { id: "de1", has: "Cho 5,4 g nhôm (Al)", right: (q) => {
@@ -675,17 +675,13 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // sulfate (FeSO₄)”: lựa chọn sai của câu sắt tác dụng với lưu huỳnh; “19”, “80”: số NST của cà rốt lệch bội, 80% Fe₂O₃ của quặng
 // (câu này hỏi số NST của trứng mèo, số chromatid); “thụ tinh”: câu tinh trùng mang X hay Y, lựa chọn sai của câu lai phân tích (câu
 // này hỏi quá trình khôi phục bộ NST lưỡng bội); “lưu huỳnh”: câu sắt tác dụng với lưu huỳnh (câu này hỏi phi kim có trong que diêm).
-// đã xem (Phiên BS9-khtn, câu riêng mới và cặp cùng chủ đề của đề “Ôn chủ đề”): “các kim loại”: mọi lựa chọn của câu dây tóc tungsten
-// (own#31) đều kết thúc bằng “trong các kim loại”, câu kia chỉ nhắc kim loại nói chung; “tâm động”: tf4 own#19 gọi tên NST theo vị trí
-// tâm động, hình de1#25 ghi chấm tròn là tâm động, không câu nào nói NST đính vào thoi phân bào ở tâm động (own#33 hỏi); “di truyền
-// cùng”, “truyền cùng nhau”: giả thiết chung của các câu phép lai liên kết (own#24, own#45, own#51), còn own#50 hỏi cặp gene nào trên
-// bản đồ cùng một NST (phải đọc bản đồ để chọn đúng cặp).
+// đã xem (Phiên RS9-3, các câu riêng của Phiên BS9-khtn đã viết lại): “tế bào đang” → câu nguyên nhân đột biến NST: hỏi kì của phân bào;
+// “đột biến NST” → câu dòng lúa bông to: tên của chủ đề; “là phi kim” → câu mẫu X, mẫu Y: iodine là phi kim (câu này phải nhận ra từ tính chất).
 const DA_XEM = [
   "de2#6 → own#4: thế của mạng", "de2#6 → own#4: của mạng điện", "de2#10 → own#9: + 2hcl →", "de2#13 → own#9: + 2hcl →",
-  "own#9 → own#13: dung dịch feso₄", "de1#22 → own#21: nguyên phân", "de2#22 → own#21: nguyên phân", "de2#11 → own#31: các kim loại",
-  "own#19 → own#33: tâm động", "de1#25 → own#33: tâm động", "own#24 → own#50: di truyền cùng", "own#24 → own#50: truyền cùng nhau",
-  "own#45 → own#50: truyền cùng nhau", "own#51 → own#50: truyền cùng nhau", "own#8 → de1#12: iron ii sulfate", "own#8 → de1#12: ii sulfate feso₄",
-  "de2#25 → de1#20: 19", "own#23 → de1#21: thụ tinh", "own#24 → de1#21: thụ tinh", "own#8 → de2#17: lưu huỳnh", "de1#16 → de2#20: 80"
+  "own#9 → own#13: dung dịch feso₄", "de1#22 → own#21: nguyên phân", "de2#22 → own#21: nguyên phân", "de2#19 → own#52: tế bào đang",
+  "own#52 → own#53: đột biến nst", "own#8 → de1#12: iron ii sulfate", "own#8 → de1#12: ii sulfate feso₄",
+  "de2#25 → de1#20: 19", "own#23 → de1#21: thụ tinh", "own#24 → de1#21: thụ tinh", "own#8 → de2#17: lưu huỳnh", "own#32 → de2#18: là phi kim", "de1#16 → de2#20: 80"
 ];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));

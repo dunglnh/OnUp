@@ -97,14 +97,14 @@ const chuGiaiCua = (svg, o) => o.map((r) => {
   assert.equal(t.length, 1, "ô chú giải nào cũng có chữ"); return { fill: r.fill, ten: t[0].t };
 });
 /* Biểu đồ cột (một hay hai dãy cột): đường lưới nằm ngang (nét màu line), số ở đầu trái mỗi đường lưới (text-anchor="end") là giá trị;
-   cột là hình chữ nhật đứng trên đường đáy, số ghi ở đỉnh cột (giữa cột, cao hơn đỉnh 6 đơn vị), năm ghi dưới đáy (giữa cột, hay giữa
+   cột là hình chữ nhật đứng trên đường đáy, số ghi ở đỉnh cột (giữa cột, cao hơn đỉnh 6 đến 8 đơn vị), năm ghi dưới đáy (giữa cột, hay giữa
    nhóm cột khi có hai dãy); hai dãy cột thì chú giải là các ô màu dưới đáy. Trả về [{ nam, v }] (một dãy) hay { nam: { dãy: v } }. */
 const docCot = (svg, donVi) => {
   daDoc.add(svg);
   const lu = tags(svg, "line").filter((l) => l.stroke === "line");
   assert.ok(lu.length >= 4 && lu.every(ngang), "đường lưới nằm ngang");
   const x0 = Math.min(...lu.map((l) => num(l, "x1"))), ys = lu.map((l) => num(l, "y1")), day = Math.max(...ys), tx = texts(svg);
-  const giaTri = trucSo(tx.filter((t) => /^\d[\d ]*$/.test(t.t) && t["text-anchor"] === "end" && +t.x < x0).map((t) => ({ v: val(t.t), y: +t.y })), ys, "trục số");
+  const giaTri = trucSo(tx.filter((t) => /^\d[\d ]*(?:,\d+)?$/.test(t.t) && t["text-anchor"] === "end" && +t.x < x0).map((t) => ({ v: val(t.t), y: +t.y })), ys, "trục số");
   assert.equal(Math.round(giaTri(day)), 0, "số 0 ở đường đáy");
   assert.ok(tx.some((t) => t.t === donVi && !t["text-anchor"] && +t.y < Math.min(...ys)), "trục ghi đơn vị " + donVi);
   const hcn = tags(svg, "rect"), chuGiai = chuGiaiCua(svg, hcn.filter((r) => num(r, "y") > day));
@@ -113,7 +113,7 @@ const docCot = (svg, donVi) => {
     assert.ok(Math.abs(num(r, "y") + num(r, "height") - day) < 1e-6, "cột đứng trên đường đáy");
     const cx = num(r, "x") + num(r, "width") / 2, v = Math.round(giaTri(num(r, "y")) * 1000) / 1000;
     const dinh = tx.filter((t) => t["text-anchor"] === "middle" && Math.abs(+t.x - cx) < 1e-6 && +t.y < day);
-    assert.equal(dinh.length, 1, "mỗi cột một số ở đỉnh"); assert.ok(Math.abs(+dinh[0].y - (num(r, "y") - 6)) < 1e-6, "số ghi ngay trên đỉnh cột");
+    assert.equal(dinh.length, 1, "mỗi cột một số ở đỉnh"); const cao = num(r, "y") - +dinh[0].y; assert.ok(cao >= 6 && cao <= 8, "số ghi ngay trên đỉnh cột");
     assert.equal(val(dinh[0].t), v, `số ở đỉnh cột (${dinh[0].t}) khớp chiều cao cột (${v})`);
     const n = [...namDuoi].sort((a, b) => Math.abs(+a.x - cx) - Math.abs(+b.x - cx))[0];
     assert.ok(n && Math.abs(+n.x - cx) < 30, "cột nào cũng có năm ở dưới");
@@ -262,28 +262,31 @@ const CHECKS = [
   { id: L.pool, has: "Nối mỗi sự kiện của nước Nga Xô viết", right: (q) => { // Bài 1, tr. 8–9
     ["Cuối năm 1920", "tháng 12/1922", "năm 1928", "tháng 6/1941", "từ năm 1937"].forEach((s) => assert.ok(q.x.includes(s), "lời giải ghi " + s));
     return noi([["giữ vững chính quyền", /^1920$/], ["Liên bang Xô viết", /^1922$/], ["kế hoạch 5 năm đầu tiên", /^1928$/], ["kế hoạch 5 năm lần thứ ba", /^1941$/]])(q); } },
-  { id: L.pool, has: "Mỗi ý sau về cuộc đại suy thoái nổ ra từ tháng 10/1929", right: theoSach([["Năm 1932, kinh tế các nước tư bản đã hồi phục", false], ["thất nghiệp lên tới khoảng 50 triệu người", true], ["nông dân mất ruộng đất", true], ["Hàng triệu người bãi công", true]]) }, // Bài 2, tr. 11–12
-  { id: L.pool, has: "Mỗi ý sau về cuộc cách mạng ở Trung Quốc", right: theoSach([["Những năm 1927 – 1937, Đảng Cộng sản lãnh đạo", true], ["Chỉ có sinh viên tham gia phong trào Ngũ tứ", false], ["vẫn tiếp tục đánh nhau", false], ["Năm 1937, Nhật Bản mở rộng", true]]) }, // Bài 3, tr. 16
-  { id: L.pool, has: "Nối mỗi phong trào, tổ chức yêu nước ở Đông Nam Á", right: noi([["Tha-kin", /^Miến Điện$/], ["A-cha Hem-chiêu", /^Cam-pu-chia$/], ["Gia-va và Xu-ma-tơ-ra", /^In-đô-nê-xi-a$/], ["Thanh niên Ma-lay-a", /^Mã Lai$/]]) }, // Bài 3, tr. 17
+  { id: L.pool, has: "Trong cuộc đại suy thoái ở các nước tư bản, có lúc khoảng 50 triệu công nhân thất nghiệp", right: (q) => { // Bài 2, tr. 11–12
+    const [a, b, n] = so(/từ năm (\d{4}) đến hết năm (\d{4}), khoảng (\d+) triệu người tham gia bãi công/, q.q), nam = b - a + 1, tb = Math.round((n / nam) * 10) / 10;
+    assert.ok(q.x.includes(`là ${nam} năm; ${n} : ${nam} ≈ ${vn(tb)} (triệu người)`), "lời giải ghi phép chia");
+    return theoSach([["Khủng hoảng nặng nhất ngay trong năm đầu tiên", false], ["Cả ngân hàng, nhà máy, đồng ruộng, cửa hàng", true], ["phong trào đấu tranh lại dâng cao", true], ["trung bình mỗi năm có gần 3 triệu người bãi công", tb > 2.5 && tb < 3]])(q); } },
+  { id: L.pool, has: "Mỗi ý sau về cách mạng Trung Quốc", right: theoSach([["Năm 1935, nội chiến giữa Đảng Cộng sản và Quốc dân đảng vẫn đang diễn ra", true], ["Chỉ có sinh viên tham gia phong trào Ngũ tứ", false], ["vẫn không chịu hợp tác", false], ["Đảng Cộng sản Trung Quốc ra đời sau phong trào Ngũ tứ khoảng hai năm", true]]) }, // Bài 3, tr. 16
+  { id: L.pool, has: "Nối mỗi phong trào, tổ chức yêu nước ở Đông Nam Á", right: noi([["Tha-kin", /^Miến Điện$/], ["A-cha Hem-chiêu", /^Cam-pu-chia$/], ["Đảng Cộng sản ra đời tháng 11/1930", /^Phi-líp-pin$/], ["Liên minh Thanh niên", /^Mã Lai$/]]) }, // Bài 3, tr. 17
   { id: L.pool, has: "So sánh Chiến tranh thế giới thứ nhất với Chiến tranh thế giới thứ hai", right: (q) => {
-    const [n1, n2, c1, c2, b1, b2] = so(/số nước tham gia là (\d+) và (\d+); số người chết khoảng (\d+) triệu và (\d+) triệu; số người bị thương khoảng (\d+) triệu và (\d+) triệu/, q.q);
+    const [n1, n2, c1, c2, b1, b2] = so(/số nước tham gia lần lượt là (\d+) và (\d+); số người chết lần lượt khoảng (\d+) triệu và (\d+) triệu; số người bị thương lần lượt khoảng (\d+) triệu và (\d+) triệu/, q.q);
     assert.deepEqual([[n1, c1, b1], [n2, c2, b2]], SO_LIEU.chienTranh, "số liệu của hai cuộc chiến tranh đúng sách");
     assert.ok(q.x.includes(`${c2} : ${c1} = ${c2 / c1} (lần)`) && q.x.includes(`${n2} : ${n1} = ${n2 / n1} (lần)`) && q.x.includes(`từ khoảng ${c1} triệu tăng lên ${c2} triệu`), "lời giải ghi phép tính");
     const LAN = { "đôi": 2 };
     return luat(q, [[/^Số người chết ở lần thứ hai gấp (\d+) lần/, (m) => c2 / c1 === +m[1]], [/^Nhờ vũ khí hiện đại hơn, lần thứ hai có ít người chết hơn lần thứ nhất\.$/, () => c2 < c1],
       [/^Số nước tham gia ở lần thứ hai gấp (đôi) /, (m) => n2 / n1 === LAN[m[1]]], [/^Số liệu cho thấy lần thứ hai có quy mô lớn hơn, gây tổn thất nặng nề hơn lần thứ nhất\.$/, () => n2 > n1 && c2 > c1 && b2 > b1]]); } },
-  { id: L.pool, has: "Nối mỗi tên ở cột trái với thông tin đúng về tên đó", right: noi([["Đảng Lập hiến", /tư sản, đại địa chủ ở Sài Gòn/], ["yêu nước Việt Nam tại Pháp", /Phan Châu Trinh/], ["Tân Việt Cách mạng đảng", /chủ yếu ở Trung Kì/], ["Nam Đồng thư xã", /^Nhà xuất bản tiến bộ/]]) }, // Bài 5, tr. 22–25
+  { id: L.pool, has: "Nối mỗi tên ở cột trái với thông tin đúng về tên đó", right: noi([["Đảng Lập hiến", /^Đòi một số quyền lợi cho tư sản, địa chủ lớn/], ["yêu nước Việt Nam tại Pháp", /Phan Châu Trinh/], ["Tân Việt Cách mạng đảng", /^Cơ sở tập trung ở miền Trung/], ["Nam Đồng thư xã", /^Nhà xuất bản tiến bộ/]]) }, // Bài 5, tr. 22–25
   { id: L.pool, has: "Mỗi ý sau về sự thành lập Đảng Cộng sản Việt Nam", right: (q) => { // Bài 6, tr. 28–29
     assert.ok(q.x.includes("ngày 24/2/1930") && q.x.includes("đến năm 1960"), "lời giải ghi hai mốc");
-    return theoSach([["có ý nghĩa như một đại hội thành lập Đảng", true], ["Đông Dương Cộng sản liên đoàn gia nhập Đảng sau khi", true], ["ngay tại hội nghị này", false], ["gắn liền với cách mạng thế giới", true]])(q); } },
-  { id: L.pool, has: "vẽ theo số liệu của Cục Thống kê về số dân nước ta", right: (q) => {
-    const c = docCot(q.svg, "Triệu người"); assert.deepEqual(Object.fromEntries(c.map((x) => [x.nam, x.v])), Object.fromEntries(Object.entries(SO_LIEU.soDan)), "số dân các năm đúng sách");
+    return theoSach([["vừa lập ra một đảng duy nhất, vừa vạch đường lối, như một đại hội", true], ["Đông Dương Cộng sản liên đoàn gia nhập Đảng sau khi", true], ["ngay tại hội nghị này", false], ["gắn liền với cách mạng thế giới", true]])(q); } },
+  { id: L.pool, has: "vẽ số dân của tỉnh K trong các năm", right: (q) => { // số liệu tự đặt, đọc từ hình
+    const c = docCot(q.svg, "Triệu người"), v = (y) => c.find((x) => x.nam === +y).v; assert.ok(q.q.includes("(số liệu tự đặt)") && c.length === 4 && c.every((x) => q.q.includes(String(x.nam))), "hình có đủ các năm đề nêu");
     const tam = tags(q.svg, "rect").map((r) => num(r, "x") + num(r, "width") / 2), buoc = (i) => (tam[i] - tam[0]) / (c[i].nam - c[0].nam);
     assert.ok(tam.length === c.length && c.every((x, i) => !i || Math.abs(buoc(i) - buoc(1)) < 1e-6), "cột đặt đúng khoảng cách năm");
-    const v = (y) => SO_LIEU.soDan[y], tron = (x) => Math.round(x * 10) / 10, vn1 = (x) => x.toFixed(1).replace(".", ","), tang = (a, b) => tron(v(b) - v(a)), ghi = (a, b) => q.x.includes(`${vn1(v(b))} − ${vn1(v(a))} = ${vn1(tang(a, b))}`);
-    assert.ok(ghi(1999, 2024) && ghi(2009, 2019) && ghi(1999, 2009) && q.x.includes(`${vn(v(2024))} : ${vn(v(1999))} ≈ ${vn(tron(v(2024) / v(1999)))} (lần)`) && q.x.includes(`năm 2019, số dân nước ta là ${vn(v(2019))} triệu`), "lời giải ghi phép tính");
-    return luat(q, [[/^Từ năm (\d{4}) đến năm (\d{4}), số dân nước ta tăng thêm ([\d,]+) triệu người\.$/, (m) => close(tang(m[1], m[2]), val(m[3]))], [/^Số dân năm (\d{4}) gấp hơn ([\d,]+) lần số dân năm (\d{4})\.$/, (m) => v(m[1]) / v(m[3]) > val(m[2])],
-      [/^Giai đoạn (\d{4}) – (\d{4}), số dân tăng thêm nhiều hơn giai đoạn (\d{4}) – (\d{4})\.$/, (m) => tang(m[1], m[2]) > tang(m[3], m[4])], [/^Đến năm (\d{4}), số dân nước ta đã vượt (\d+) triệu người\.$/, (m) => v(m[1]) > +m[2]]]); } },
+    const tron = (x) => Math.round(x * 10) / 10, vn1 = (x) => x.toFixed(1).replace(".", ","), tang = (a, b) => tron(v(b) - v(a)), ghi = (a, b) => q.x.includes(`${vn1(v(b))} − ${vn1(v(a))} = ${vn1(tang(a, b))}`);
+    assert.ok(ghi(1999, 2024) && ghi(2009, 2019) && ghi(1999, 2009) && q.x.includes(`${vn(v(2024))} : ${vn(v(1999))} ≈ ${vn(tron(v(2024) / v(1999)))} (lần)`) && q.x.includes(`năm 2019, số dân của tỉnh là ${vn(v(2019))} triệu`), "lời giải ghi phép tính");
+    return luat(q, [[/^Từ năm (\d{4}) đến năm (\d{4}), số dân của tỉnh tăng thêm ([\d,]+) triệu người\.$/, (m) => close(tang(m[1], m[2]), val(m[3]))], [/^Số dân năm (\d{4}) gấp hơn ([\d,]+) lần số dân năm (\d{4})\.$/, (m) => v(m[1]) / v(m[3]) > val(m[2])],
+      [/^Giai đoạn (\d{4}) – (\d{4}), số dân tăng thêm nhiều hơn giai đoạn (\d{4}) – (\d{4})\.$/, (m) => tang(m[1], m[2]) > tang(m[3], m[4])], [/^Đến năm (\d{4}), số dân của tỉnh đã vượt (\d+) triệu người\.$/, (m) => v(m[1]) > +m[2]]]); } },
   { id: L.pool, has: "sao mỗi năm nước ta vẫn có thêm khoảng 1 triệu người", right: (q) => {
     const [a, b] = so(/^Tỉ lệ tăng dân số nước ta năm 1999 là ([\d,]+)%, năm 2024 chỉ còn ([\d,]+)%/, q.q), them = (nam, p) => Math.round(SO_LIEU.soDan[nam] * p) / 100, ghi = (nam, p) => `${vn(p)}% của ${vn(SO_LIEU.soDan[nam])} triệu dân (năm ${nam}) là khoảng ${vn(them(nam, p))} triệu`;
     assert.deepEqual([a, b], [SO_LIEU.tangDan[1999], SO_LIEU.tangDan[2024]], "tỉ lệ tăng dân số đúng sách");
@@ -294,7 +297,7 @@ const CHECKS = [
     assert.ok(close(t[2024] + SO_LIEU.nongThon2024, 100) && q.x.includes(`${vn(t[2024])} : ${vn(t[1990])} ≈ ${Math.round(gap)} `) && q.x.includes(vn(SO_LIEU.nongThon2024) + "% là tỉ lệ dân nông thôn năm 2024") && gap > 1.9 && gap < 2, "số liệu đúng sách");
     const dung = q.o.filter((o) => { const m = /từ ([\d,]+)% (?:lên|xuống) ([\d,]+)%$/.exec(o); return m && val(m[1]) === t[1990] && val(m[2]) === t[2024]; });
     assert.ok(dung.length === 1 && dung[0].startsWith("Tăng gần gấp đôi"), "đúng một lựa chọn đúng số liệu"); return dung[0]; } },
-  { id: L.pool, has: "Nối mỗi đặc điểm phân bố dân cư, quần cư", right: noi([["đồng bằng châu thổ đông dân", /^Đất phù sa màu mỡ/], ["Vùng núi cao", /^Địa hình dốc/], ["chuyển đến Đông Nam Bộ", /^Công nghiệp phát triển/], ["làng quê", /đô thị hoá và xây dựng nông thôn mới/]]) }, // Địa lí Bài 2, tr. 120, 122
+  { id: L.pool, has: "Nối mỗi đặc điểm phân bố dân cư, quần cư", right: noi([["đồng bằng châu thổ đông dân", /^Đất phù sa màu mỡ/], ["Vùng núi cao", /^Địa hình dốc/], ["Dải đất ven biển miền Trung hẹp mà vẫn đông dân", /^Có cảng, nghề cá/], ["làng quê", /đô thị hoá và xây dựng nông thôn mới/]]) }, // Địa lí Bài 2, tr. 120, 122
   { id: L.pool, has: "Nối mỗi cách giải quyết việc làm", right: noi([["dạy nghề", /^Nâng cao chất lượng/], ["ngày hội tuyển dụng", /tìm được nhau$/], ["ở Nhật Bản, Hàn Quốc", /^Mở rộng thị trường lao động ra ngoài nước$/], ["du lịch ở làng quê", /khi hết mùa vụ$/]]) }, // Bài 3, tr. 126
   { id: L.pool, has: "Tính lực lượng lao động của nước ta khi đó", right: (q) => {
     const [d, p] = so(/có ([\d,]+) triệu người vào năm 2024; lực lượng lao động chiếm ([\d,]+)% số dân/, q.q), v = Math.round((d * p) / 10) / 10;
@@ -306,18 +309,18 @@ const CHECKS = [
 ];
 // câu trắc nghiệm còn lại của câu riêng: [đoạn chữ của đề, chữ của đáp án đúng theo sách]; đúng một lựa chọn khớp và phải là lựa chọn đầu
 const DAP_AN = [
-  ["chính quyền Xô viết non trẻ phải chiến đấu chống", /^Quân đội của 14 đế quốc cùng/], ["Điều nào sau đây là một thiếu sót", /^Nóng vội, thiếu dân chủ/], ["cơ cấu giai cấp ở Liên Xô", /^Nông dân tập thể, công nhân và trí thức mới$/],
+  ["chính quyền Xô viết non trẻ phải chiến đấu chống", /^Quân nhiều đế quốc và kẻ chống đối trong nước$/], ["Điều nào sau đây là một thiếu sót", /^Nóng vội, thiếu dân chủ/], ["cơ cấu giai cấp ở Liên Xô", /^Nông dân tập thể, công nhân và trí thức mới$/],
   ["Nhờ thực hiện Chính sách kinh tế mới (NEP)", /^Sản xuất dần hồi phục/], ["Nhà nước Xô viết ra đời đã đem lại thay đổi nào", /từng dân tộc có quyền tự quyết$/], // Bài 1, tr. 7–9
-  ["cuộc tổng bãi công ở Béc-lin", /^Chế độ quân chủ sụp đổ/], ["cần lập ra Quốc tế Cộng sản", /cần một tổ chức chung đứng ra lãnh đạo$/], ["đưa Hít-le lên làm Thủ tướng", /^Cứu vãn kinh tế và dập tắt/], ["học thuyết Mơn-rô", /^Chi phối khu vực Mỹ La-tinh/],
+  ["cuộc tổng bãi công ở Béc-lin", /^Chế độ quân chủ sụp đổ/], ["cần lập ra Quốc tế Cộng sản", /cần một tổ chức chung đứng ra lãnh đạo$/], ["đưa Hít-le lên làm Thủ tướng", /^Dựng chính quyền độc tài/], ["học thuyết Mơn-rô", /^Chi phối khu vực Mỹ La-tinh/],
   ["Điểm chung của các biện pháp đó", /^Nhà nước đứng ra can thiệp/], // Bài 2, tr. 10–13
-  ["Kinh tế Nhật Bản trong những năm 1918 – 1929", /^Có lúc tăng nhanh nhưng bấp bênh/], ["vừa gây chiến tranh xâm lược, vừa làm gì ở trong nước", /^Đưa giới quân sự vào nắm giữ bộ máy nhà nước$/], ["Họ đã nắm lấy thời cơ nào", /^Nhật Bản thua trận/], ["Cách mạng tháng Mười Nga thắng lợi đã ảnh hưởng", /^Phong trào dâng cao/], // Bài 3, tr. 14–17
+  ["Kinh tế Nhật Bản trong những năm 1918 – 1929", /^Có lúc tăng nhanh nhưng bấp bênh/], ["bộ máy cầm quyền ở Nhật Bản thay đổi ra sao", /^Giới quân sự nắm ngày càng nhiều quyền lực$/], ["Họ đã nắm lấy thời cơ nào", /^Nhật Bản thua trận/], ["Cách mạng tháng Mười Nga thắng lợi đã cổ vũ các dân tộc châu Á", /^Có thêm công nhân tham gia lãnh đạo$/], // Bài 3, tr. 14–17
   ["Nguyên nhân sâu xa nào dẫn tới", /^Các nước đế quốc tranh giành/], ["đổ bộ lên Noóc-măng-đi", /^Mở thêm mặt trận ở Tây Âu/], ["Bên nào cầm súng cũng đáng lên án như nhau", /^Chưa đúng: nhân dân các nước bị chiếm đóng/], // Bài 4, tr. 18–21
-  ["bị tư sản nước ngoài chèn ép", /^Dùng hàng Việt Nam, tẩy chay hàng của Hoa kiều$/], ["phong trào “vô sản hoá”. Cán bộ của Hội", /^Vào nhà máy, hầm mỏ, đồn điền/], ["lễ truy điệu Phan Châu Trinh", /^Khơi dậy lòng yêu nước/], // Bài 5, tr. 22–24
+  ["bị tư sản nước ngoài chèn ép", /^Dùng hàng Việt Nam thay cho hàng của Hoa kiều$/], ["phong trào “vô sản hoá”. Cán bộ của Hội", /^Vào nhà máy, hầm mỏ, đồn điền/], ["lễ truy điệu Phan Châu Trinh", /^Thổi bùng lòng yêu nước/], // Bài 5, tr. 22–24
   ["mở nhiều lớp huấn luyện cho thanh niên yêu nước", /^Đào tạo được lớp cán bộ đầu tiên/], ["có tới ba tổ chức cộng sản ra đời", /^Khuynh hướng vô sản đã lớn mạnh/], ["coi dân cày nghèo là chỗ dựa", /^Đoàn kết đông đảo các tầng lớp/], ["được coi là bước ngoặt của cách mạng nước ta", /^Từ đây, giai cấp công nhân lãnh đạo cách mạng theo đường lối đúng$/],
-  ["Những yếu tố nào đã gặp gỡ", /^Chủ nghĩa Mác – Lê-nin, phong trào công nhân/], // Bài 6, tr. 27–29
+  ["Những yếu tố nào đã gặp gỡ", /^Chủ nghĩa Mác – Lê-nin, phong trào công nhân cùng phong trào yêu nước$/], // Bài 6, tr. 27–29
   ["phong trào Đông Dương đại hội", /ghi lại nguyện vọng của dân/], ["góc trưng bày về phong trào cách mạng", /^Cuốn sách «Vấn đề dân cày»/], // Bài 7, tr. 32–33
   ["nơi cư trú của các dân tộc ở nước ta", /nhiều dân tộc sống xen kẽ với nhau$/], ["tỉ số giới tính khi sinh của nước ta", /^Tuyên truyền coi con gái như con trai/], // Địa lí Bài 1, tr. 117–119
-  ["Dân cư nước ta phân bố không đều", /^Nơi đông dân khó lo đủ việc làm/], ["Vì sao thanh niên khó tìm việc hơn", /chưa có tay nghề và kinh nghiệm$/], ["ngày càng ít lao động từ 15 đến 24 tuổi", /đang già đi/], // Bài 2, 3, tr. 120–126
+  ["Dân cư nước ta phân bố không đều", /^Nơi đông dân khó lo đủ việc làm/], ["Vì sao thanh niên khó tìm việc hơn", /mới học xong nên còn thiếu tay nghề$/], ["ngày càng ít lao động từ 15 đến 24 tuổi", /đang già đi/], // Bài 2, 3, tr. 120–126
   ["“khai thác IUU” là cách gọi của việc làm nào", /trái phép, không khai báo/], ["Dựa vào nguồn gốc hình thành", /^Rừng tự nhiên và rừng trồng$/], ["không dùng gỗ do phá rừng mà có", /^Dùng gỗ rừng trồng có chứng chỉ/], // Bài 6, tr. 136–140
   ["nhà máy điện gió lớn", /^Quảng Trị, Khánh Hoà, Cà Mau$/], ["Nhờ các hiệp định thương mại tự do", /^Có thêm nơi bán hàng/] // Bài 8, tr. 143, 147
 ];
@@ -561,8 +564,7 @@ Object.entries(NGAY_CU).forEach(([t, ds]) => {
   KHO[L.pool].filter((q) => q.topic === t).forEach((q) => ds.filter((g) => chu(q).some((s) => coCum(s, g))).forEach((g) => loAll.push(`${ten.get(q)}: ngày ${g} của câu về trình tự thời gian ở kho cuối kì I`)));
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuAll.join("\n"));
-// đã xem (Phiên BS9-hk1-lsdl-a): câu nối phong trào với nước có tên In-đô-nê-xi-a, không nói đảng cộng sản nước nào ra đời sớm nhất
-const DA_XEM = ["lsdl-ngau-nhien#16 → lsdl-de1#3: In-đô-nê-xi-a"];
+const DA_XEM = []; // mỗi mục "câu kia → câu này: chữ", kèm lí do không phải là lộ
 assert.deepEqual(chuAll, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loAll, [], "lộ đáp án:\n" + loAll.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 45”, ngày tháng của câu về thứ tự, lựa chọn đúng, cặp nối
