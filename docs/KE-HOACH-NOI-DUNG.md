@@ -257,7 +257,7 @@ Hai màu bất kì khác nhau ΔE từ 22 với mắt thường, từ 18 với m
 |---|---|---|
 | `tests/toan4-ck1.js`, `tests/toan6-ck1.js` | toạ độ trong hình: góc, vuông góc, song song, cạnh bằng nhau | mẫu cho script Toán mới (Rút ra N1) |
 | `tests/toan4-gk1.js` | thước đo góc, mặt đồng hồ, tia số, bảng hàng và lớp; phép tính trong phạm vi 100 000 | tia số có số lớn: hai vạch liền nhau ghi “0” và “100 000” cách nhau từ 44 (viewBox rộng 320) (Rút ra N23) |
-| `tests/toan4-gk2.js` | biểu đồ cột (trục số bên trái, số ở đỉnh cột, khớp nhau), hình chữ nhật chia phần tô màu | một biểu đồ cho hai câu: chép cùng chuỗi `svg` vào hai câu, không dùng `passages`; hình chia phần rộng 240 (Rút ra N7) |
+| `tests/toan4-gk2.js` | biểu đồ cột (trục số bên trái, số ở đỉnh cột, khớp nhau), hình chữ nhật chia phần tô màu, bảng kiểm đếm | một biểu đồ cho hai câu: chép cùng chuỗi `svg` vào hai câu, không dùng `passages`; hình chia phần rộng 240 (Rút ra N7) |
 | `tests/toan6-gk1.js` | tia số, trục số, nhiệt kế, bảng, sơ đồ cột; số đo trong hình chữ nhật, hình thang cân, hình bình hành, hình thoi; bộ dò lộ đáp án | |
 | `tests/toan6-gk2.js` | phân số, số thập phân bằng số hữu tỉ chính xác `{n, d}`, làm tròn theo sách (số âm làm tròn số đối rồi đặt dấu), mệnh đề “… = …”, “… < …” của câu đúng/sai 4 ý; điểm thuộc đường thẳng, tia, đoạn thẳng | bộ đọc biểu thức đọc đúng chữ của đề (“−8/−20”, “1 800/8”) (Rút ra N8) |
 | `tests/khtn6-ck1.js`, `tests/khtn6-gk1.js` | thước, nhiệt kế, kính lúp, sơ đồ tế bào, sơ đồ chuyển thể, biểu đồ cột, thước có vật không đặt ở vạch 0 | thước 10 cm từ x = 20 đến 320 thì viewBox rộng 340, không cắt nhãn “10” (Rút ra N25) |
