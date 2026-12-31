@@ -421,7 +421,7 @@ const CHECKS = [
     const [i, r] = so(q, /với góc tới (\d+)° thì góc khúc xạ là (\d+)°/), n = Math.sin(i * RAD) / Math.sin(r * RAD);
     assert.ok(q.q.includes("Làm tròn kết quả đến chữ số thập phân thứ hai") && q.tol && Math.abs(q.ans - n) <= q.tol, "làm tròn hai chữ số, sai số tol");
     coX(q, `sin ${i}° : sin ${r}° ≈ ${vn(Math.sin(i * RAD).toFixed(3))} : ${Math.sin(r * RAD).toFixed(3).replace(".", ",")} ≈ ${vn(tron(n))}`); return tron(n); } },
-  { id: "de2", has: "hình chỉ vẽ tia 1 và tia 2 ở hai mép của dải màu", right: (q) => {
+  { id: "de2", has: "tia 1 và tia 2 là hai tia ngoài cùng của chùm sáng ló ra", right: (q) => {
     const ra = docLangKinh(q.svg).sort((a, b) => a.n - b.n), [d, t] = [ra[0], ra[ra.length - 1]];
     assert.ok(ra.length === 2 && d.D < t.D, "tia có chiết suất lớn hơn lệch nhiều hơn");
     coX(q, `tia ${t.so} lệch về phía đáy nhiều hơn tia ${d.so}`); return `Tia ${d.so} màu đỏ, tia ${t.so} màu tím`; } },
@@ -503,9 +503,11 @@ const CHECKS = [
   { id: "own", has: "Mạch 2 được dùng làm khuôn để phiên mã", right: (q) => {
     const [, s] = /có mạch 1 là ([ATGC–]+) và mạch 2/.exec(q.q), m1 = chuoiNu(s), m2 = m1.map((x) => BO_SUNG[x]), mRNA = m2.map((x) => PHIEN_MA[x]);
     const tr = (o) => { const m = /có trình tự ([ATGCU–]+)\.$/.exec(o); return m ? chuoiNu(m[1]).join("") : null; };
-    const [a, b, c, d] = q.o, nU = +(/có (\d+) nucleotide loại U\./.exec(d) || [])[1];
-    assert.ok(/^Đoạn mRNA/.test(a) && /^Mạch 2/.test(b) && /mỗi phân tử DNA con gồm một mạch cũ và một mạch mới/.test(c), "thứ tự các ý");
-    return [tr(a) === mRNA.join(""), tr(b) === m2.join(""), true, nU === mRNA.filter((x) => x === "U").length]; } },
+    const [a, b, c, d] = q.o, nU = +(/có (\d+) nucleotide loại U\./.exec(d) || [])[1], [, at, gc] = /^Đoạn gene này có (\d+) cặp A – T và (\d+) cặp G – C\.$/.exec(c) || [];
+    assert.ok(/^Đoạn mRNA/.test(a) && /^Mạch 2/.test(b) && gc, "thứ tự các ý");
+    // mỗi A hay T của mạch 1 nằm trong một cặp A – T, mỗi G hay C trong một cặp G – C
+    const nAT = m1.filter((x) => x === "A" || x === "T").length; coX(q, `đoạn gene có ${nAT} cặp A – T`, `có ${m1.length - nAT} cặp G – C`);
+    return [tr(a) === mRNA.join(""), tr(b) === m2.join(""), +at === nAT && +gc === m1.length - nAT, nU === mRNA.filter((x) => x === "U").length]; } },
   { id: "de1", has: "Cho biết một số codon và amino acid tương ứng", right: (q) => {
     const bang = {}; [...q.q.matchAll(/([AUGC]{3}) – (\p{L}+) \((\w+)\)/gu)].forEach((m) => { bang[m[1]] = m[3]; assert.deepEqual(TEN_AA[MA[m[1]]], [m[2], m[3]], "bảng mã đề cho đúng mã chuẩn: " + m[1]); });
     const ket = [...q.q.matchAll(/([AUGC]{3}) là codon kết thúc/g)].map((m) => m[1]); ket.forEach((c) => assert.equal(MA[c], "*", c + " là codon kết thúc"));

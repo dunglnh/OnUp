@@ -453,7 +453,7 @@ const CHECKS = [
     const [P, h, m] = so(q, /công suất (\d+) W, .* lên sàn cao (\d+) m\. Cả thùng và gạch có khối lượng (\d+) kg; bỏ qua hao phí/), F = 10 * m, A = F * h; coX(q, `F = 10 · ${m} = ${vn(F)} (N)`, `A = F · s = ${vn(F)} · ${h} = ${vn(A)} (J)`, `${vn(A)} : ${P} = ${vn(A / P)} (s)`); return A / P; } },
   { id: "own", has: "vào chất lỏng X và chất lỏng Y với cùng một góc tới", right: (q) => {
     const [X, Y] = docHaiChatLong(q.svg); assert.ok(X.ten === "X" && Y.ten === "Y" && Math.abs(X.i - Y.i) < 0.3 && X.soI === Y.soI, "hai góc tới bằng nhau"); assert.ok(Math.min(X.n, Y.n) > 1.3 && Math.max(X.n, Y.n) < 1.8 && Math.abs(X.soR - Y.soR) >= 5, "chiết suất của chất lỏng thật, hai góc khúc xạ khác nhau rõ");
-    coX(q, `góc ${X.soR}°, nhỏ hơn góc ${Y.soR}°`); return X.n > Y.n ? "X lớn hơn của Y" : "X nhỏ hơn của Y"; } },
+    coX(q, `góc ${X.soR}°, nhỏ hơn góc ${Y.soR}°`); return X.n > Y.n ? "Chất lỏng X" : "Chất lỏng Y"; } },
   { id: "own", has: "Một alkane có khối lượng mol", right: (q) => {
     const nt = ntDe(q), [M] = so(q, /khối lượng mol (\d+) g\/mol/), dung = q.o.filter((o) => laAlkane(o) && close(KL(o, nt), M)); assert.equal(dung.length, 1, "đúng một lựa chọn là alkane có khối lượng mol đó");
     coX(q, "12n + (2n + 2) = 14n + 2", `14n + 2 = ${M} suy ra n = ${(M - 2) / 14}`); q.o.slice(1).forEach((o) => assert.ok(new RegExp(`${o} (?:\\(|có khối lượng mol )${KL(o, nt)} g/mol`).test(q.x), "lời giải nêu khối lượng mol của " + o)); return dung[0]; } },
@@ -688,7 +688,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // lớn hơn của quả bưởi (câu này so chiết suất hai chất lỏng); “tự thụ phấn”: cây Aa tự thụ phấn một lần, hỏi tỉ lệ đời con (câu này hỏi
 // cách Mendel tạo cây thuần chủng).
 const DA_XEM = [
-  "own#5 → own#3: động năng lớn", "own#30 → own#3: động năng lớn", "own#14 → own#4: 6 kg", "de2#19 → own#24: di truyền và", "de2#3 → own#32: lớn hơn của",
+  "own#5 → own#3: động năng lớn", "own#30 → own#3: động năng lớn", "own#14 → own#4: 6 kg", "de2#19 → own#24: di truyền và",
   "de2#22 → own#37: tự thụ phấn", "de1#15 → de1#2: bị phân huỷ", "de1#15 → de1#2: khi gặp ánh",
   "own#16 → de1#13: không phản ứng", "own#16 → de1#13: phản ứng với", "de1#16 → de1#13: phản ứng với", "de1#2 → de1#15: bị phân huỷ", "own#22 → de1#20: aabb",
   "own#23 → de1#20: aabb", "de1#23 → de1#20: aabb", "de2#23 → de1#20: aabb", "de2#10 → de2#9: góc tới và", "de2#10 → de2#9: tới và góc", "de2#10 → de2#9: và góc khúc",
@@ -717,7 +717,7 @@ assert.deepEqual(loCD.chuLo, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu
 assert.deepEqual(loCD.lo, [], "lộ đáp án giữa câu cùng chủ đề:\n" + loCD.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 67,5”, “là 160”, cụm của đáp án bằng chữ
 {
-  const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x }), khac = tim("Trong tế bào, loại RNA nào");
+  const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x }), khac = tim("Trong tế bào, phân tử nào có chức năng mang amino acid");
   const thuLo = (qs) => { const r = doLo(qs, () => true, (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
   assert.deepEqual(thuLo([tim("Động năng của quả bóng là bao nhiêu jun"), gia(khac, "Ví dụ Wđ = 67,5 J.")]), ["67.5"]);
   assert.deepEqual(thuLo([tim("Bạn Hùng có khối lượng"), gia(khac, "Công suất là 160 W.")]), [160]);
