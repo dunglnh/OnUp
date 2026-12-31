@@ -22,7 +22,7 @@
 // lựa chọn bằng code), có phép tính (35 chi tiết của bộ lắp ghép theo bảng chi tiết CHI_TIET; số bộ vít của bập bênh, số chân rô-bốt
 // lắp được, số tiền tiết kiệm khi tự làm đèn) và câu về chi tiết của bập bênh, rô-bốt (bảng BAP_BENH, RO_BOT theo sách) được tính lại;
 // câu nối chỉ dẫn với lệnh xoay kiểm tra chiều mũi tên.
-// Phiên RS4-2 (rà soát đợt 2) sửa 106 câu. Thêm: đọc hình có lệnh để rời (docCacKhoi, chỉ khối có “Khi bấm vào” chạy) và hình bốn nút
+// Phiên RS4-2 (rà soát đợt 2) sửa 107 câu. Thêm: đọc hình có lệnh để rời (docCacKhoi, chỉ khối có “Khi bấm vào” chạy) và hình bốn nút
 // của thanh điều khiển video (docNut: chiều mũi tên, hai vạch, loa); thử mọi thứ tự của câu kể chuyện bằng lệnh, câu rô-bốt tưới cây;
 // tính số giây đứng yên của từng cách sửa lệnh đợi, chỗ con trỏ, chỗ ảnh hiện ra, phần chữ được chọn, quả bóng khi có và không có lệnh
 // bật lại; số chi tiết còn thiếu trong hộp, lỗ giữa của thanh đòn, mảnh bìa vừa đủ, nhóm đồ chơi dân gian, nhóm chi tiết. Luật chung ở
