@@ -206,6 +206,10 @@ try {
     assert.throws(() => TV.tachCau("[N Sáng sớm], bà em / ra vườn."), /là loại T, bảng ghi N/, "doc-tv4.js phải báo loại trạng ngữ ghi sai");
     const viTV = (p, vd) => TV.soatVi(khoTA([{ type: "essay", q: "Viết đoạn văn (khoảng 5 đến 7 câu) tả mẹ.", x: "Đoạn văn cần: …\nVí dụ: “" + vd + "”", rubric: [{ c: "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu)", p }, { c: "ý", p: 4 }] }])).loi.join("\n");
     assert.deepEqual([viTV(1, "A. ".repeat(6).trim()), /cộng được 5.5/.test(viTV(1.5, "A. ".repeat(6).trim())), /bài ví dụ 3 câu/.test(viTV(1, "A. B. C."))], ["", true, true], "doc-tv4.js: câu Viết");
+    // điều đề dặn và điều thang chấm hỏi phải khớp nhau
+    const khopTV = (de, thang) => TV.soatVi(khoTA([{ type: "essay", q: de, x: "Bài cần: …\nVí dụ: “A.”", rubric: [{ c: thang, p: 5 }] }])).loi.join("\n");
+    assert.deepEqual([khopTV("Viết bài hướng dẫn, có tên bài.", "Có tên bài"), khopTV("Viết bài hướng dẫn, có tên bài.", "Có tên bài hoặc câu mở đầu").includes("đề bắt có tên bài"), khopTV("Thuật lại buổi lễ.", "Có chi tiết nổi bật").includes("“chi tiết nổi bật” chỉ có ở thang chấm"),
+      khopTV("Tả cây bàng, dùng hình ảnh so sánh.", "Tả rõ thân, lá").includes("“so sánh” chỉ có ở đề"), khopTV("Viết đoạn văn (khoảng 5 đến 7 câu) tả mẹ.", "Đủ ba phần, khoảng 8 đến 10 câu").includes("đề ghi 5 đến 7 câu, thang chấm ghi 8 đến 10")], ["", true, true, true, true], "doc-tv4.js: thang chấm khớp với đề");
   }
   {
     // câu hỏi về viết hoa: hai lựa chọn chỉ khác chữ hoa thì được, câu khác thì báo (Phiên RS4-1)

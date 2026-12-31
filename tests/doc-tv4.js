@@ -12,7 +12,8 @@
        phải có trong lời giải]. Đáp án ghi lại sau khi tự làm câu hỏi, không chép từ dữ liệu.
    - congDung(câu): công dụng của từng cặp dấu ngoặc kép (“lời” nói của nhân vật, “tên” tác phẩm, “trích” dẫn, “” dùng sai), đọc từ chữ đứng trước dấu.
    - vietTen(bộ phận): tên cơ quan viết hoa đúng: chữ cái đầu của từng bộ phận, tên người, tên nước viết hoa từng tiếng.
-   - soatVi(K): câu Viết: thang chấm cộng đúng 5 điểm, mỗi ý chia hết cho 0,25; số câu của bài ví dụ đúng khoảng số câu ghi trong đề. */
+   - soatVi(K): câu Viết: thang chấm cộng đúng 5 điểm, mỗi ý chia hết cho 0,25; số câu của bài ví dụ đúng khoảng số câu ghi trong đề; điều kể ở CUNG_CO (“tên bài”, “lí do”,
+     “so sánh”…) có ở đề thì thang chấm phải có, và ngược lại, để con không mất điểm vì điều đề không dặn. */
 "use strict";
 const assert = require("assert");
 
@@ -186,6 +187,7 @@ function soatTV(K, BANG) {
 }
 
 /* ---------- câu Viết ---------- */
+const CUNG_CO = ["tên bài", "bước", "lí do", "chi tiết nổi bật", "so sánh", "lòng biết ơn", "bằng lời của bạn", "ý kiến", "sự việc chính", "mở bài", "kết bài", "chủ đề", "hỏi thăm", "lời chúc"];
 function soatVi(K) {
   const loi = [], ds = K.cau.filter((q) => q.type === "essay");
   ds.forEach((q) => {
@@ -194,6 +196,10 @@ function soatVi(K) {
     if (vd.length < 2) loi.push(`${at}: lời giải chưa có ví dụ`);
     else if (m) { const s = demCau(vd[1].trim().replace(/^“|”$/g, "").replace(/‘[^’]*’/g, "")); if (s < +m[1] || s > +m[2]) loi.push(`${at}: bài ví dụ ${s} câu, đề ghi ${m[1]} đến ${m[2]}`); }
     if (m && !q.rubric.some((y) => /Đúng hình thức đoạn văn \(khoảng 5 đến 7 câu\)|[Đđ]ủ ba phần|Mở bài/.test(y.c))) loi.push(`${at}: thang chấm chưa có ý về hình thức`);
+    const de = nfc(q.q).toLowerCase(), thang = nfc(q.rubric.map((y) => y.c).join(" ")).toLowerCase(), r = /khoảng (\d+) đến (\d+) câu/.exec(thang);
+    CUNG_CO.filter((c) => de.includes(c) !== thang.includes(c)).forEach((c) => loi.push(`${at}: “${c}” chỉ có ở ${de.includes(c) ? "đề" : "thang chấm"}`));
+    if (/tên bài hoặc/.test(thang)) loi.push(`${at}: đề bắt có tên bài, thang chấm cho thay bằng điều khác`);
+    if (m && r && (m[1] !== r[1] || m[2] !== r[2])) loi.push(`${at}: đề ghi ${m[1]} đến ${m[2]} câu, thang chấm ghi ${r[1]} đến ${r[2]}`);
   });
   return { loi, n: ds.length };
 }
