@@ -522,7 +522,7 @@ const CHECKS = [
     const r = chay(docScratch(q.svg)), k = r.viec.indexOf("nói Đến nơi!"); assert.ok(k > 0 && k < r.viec.length - 1, "còn lệnh di chuyển sau lệnh nói");
     assert.equal(q.unit, "bước"); return sum(r.viec.slice(0, k).filter((v) => /^di /.test(v)).map((v) => +v.slice(3))); } },
   { id: T.pool, has: "Nga xem chương trình của bạn rồi kể", right: (q) => { // thử mọi thứ tự: chỉ một thứ tự cho mèo làm đúng như Nga kể
-    const m = /“(\S+) giây đầu mèo nằm im\. Sau đó mèo kêu ‘(.+?)’ trong (\d+) giây\. Lời kêu vừa tắt thì mèo đổi động tác rồi lao đi\.”/.exec(q.q), nhan = (v) => v.replace(/^di \d+$/, "di");
+    const m = /“(\S+) giây đầu mèo nằm im\. Sau đó mèo nói ‘(.+?)’ trong (\d+) giây\. Lời nói vừa tắt thì mèo đổi trang phục rồi lao đi\.”/.exec(q.q), nhan = (v) => v.replace(/^di \d+$/, "di");
     const muon = JSON.stringify(["đợi " + SO[m[1].toLowerCase()], "nói " + m[2], "đổi trang phục", "di"]); assert.ok(q.o.some((o) => o.endsWith(`trong ${m[3]} giây`)), "số giây kêu đúng lệnh nói");
     const dung = hoanVi(q.o).filter((p) => JSON.stringify(chay([{ t: "Khi bấm vào" }].concat(p.map((t) => ({ t })))).viec.map(nhan)) === muon);
     assert.equal(dung.length, 1, "chỉ một thứ tự đúng lời kể"); return dung[0]; } },
