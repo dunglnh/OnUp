@@ -10,8 +10,7 @@
 // hàng phần mười, hàng phần trăm), đổi đơn vị đo độ dài, khối lượng, dung tích, thời gian, diện tích (1 ha = 10 000 m², 1 km² = 100 ha).
 // Câu có hình: đọc lại tia số (số ở hai vạch đầu cuối, số phần bằng nhau, điểm ở đúng một vạch), hình chia phần tô màu (các phần bằng
 // nhau, đếm phần tô màu), hình tứ giác (cặp cạnh song song), góc (đo góc từ toạ độ: nhọn, vuông, tù, bẹt), hình vuông, hình chữ nhật
-// (số đo ghi trong hình thuộc cạnh gần nó nhất, đúng tỉ lệ, khớp đề), bảng đơn vị đo diện tích (thứ tự từ lớn đến bé, ô còn thiếu);
-// chữ trong hình cỡ từ 13, nằm trọn trong khung, không đè nhau; phần tô của hình chia phần fill="acc" fill-opacity="0.6" (L51).
+// (số đo ghi trong hình thuộc cạnh gần nó nhất, đúng tỉ lệ, khớp đề); chữ trong hình cỡ từ 13, nằm trọn trong khung, không đè nhau; phần tô của hình chia phần fill="acc" fill-opacity="0.6" (L51).
 // Rồi kiểm tra như tests/toan5-ck1.js: ma trận (mỗi ô rút 1 câu và có 4
 // câu: một câu ở mỗi đề cố định, hai câu riêng; Chủ đề 1 13 câu, Chủ đề 2 9, Chủ đề 3 3; rút thử ra đúng 10 Biết, 8 Hiểu, 7 Vận dụng;
 // đã làm hết một đề cố định thì không gặp lại câu của đề đó), chữ chủ đề của bài đã có ở kho cuối kì I đúng chữ của kho đó, chủ đề ôn
@@ -858,13 +857,9 @@ if (SACH.length) {
   const soChung = kho.flatMap((q) => { const s = soRieng(q); return trang.map((p) => [p.ten, s.filter((x) => p.so.has(x))]).filter(([, c]) => c.length >= 2).map(([t, c]) => `${ten.get(q.q)} ~ trang ${t}: ${c.join("; ")} (câu có ${s.length} số)`); });
   if (process.env.DO_SACH) console.log("Trang sách có từ hai số liệu chung với một câu (xem tay):\n" + soChung.join("\n"));
   // đã xem tay (Phiên N5-gk1-toan): số chung trùng ngẫu nhiên với trang bài khác: trang 12 (chữ OCR lẫn số của bài tập quy đồng, so sánh
-  // phân số khác hẳn), trang 104 (diện tích hình thang: 25 cm, 15 cm, 20 m), trang 83–86 (nhân, chia số thập phân với 0,1; 0,01; 0,001;
-  // câu đổi 1 kg ra tấn chỉ có ba số đó)
+  // phân số khác hẳn), trang 104 (diện tích hình thang: 25 cm, 15 cm, 20 m)
   const SO_XEM = ["own#18 ~ trang 12: 20; 75; 25 (câu có 5 số)", "own#18 ~ trang 104: 15; 20; 25 (câu có 5 số)",
-    "own#35 ~ trang 83: 0,001; 0,01; 0,1 (câu có 3 số)", "own#35 ~ trang 84: 0,001; 0,01; 0,1 (câu có 3 số)", "own#35 ~ trang 85: 0,001; 0,01; 0,1 (câu có 3 số)",
-    "own#35 ~ trang 86: 0,001; 0,01; 0,1 (câu có 3 số)", "de2#6 ~ trang 12: 20; 12; 16 (câu có 5 số)", "de2#6 ~ trang 104: 20; 12; 14 (câu có 5 số)",
-    // Phiên BS4-5-hk1-toan-tv: câu bốn dòng “… = …” về tính chất phép tính có 11 số, trang 12 toàn phân số của bài quy đồng, so sánh
-    "own#53 ~ trang 12: 19; 37; 25; 28 (câu có 11 số)"];
+    "de2#6 ~ trang 12: 20; 12; 16 (câu có 5 số)", "de2#6 ~ trang 104: 20; 12; 14 (câu có 5 số)"];
   assert.deepEqual(soChung.filter((s) => /: (.+) \(/.exec(s)[1].split("; ").length >= 3 && !SO_XEM.includes(s)), [], "trang sách có từ ba số liệu chung với một câu");
   console.log("Đã so với chữ OCR của " + SACH.length + " cuốn sách (OnUp-Book).");
 } else console.log("Không có ../OnUp-Book: bỏ qua bước so với chữ của sách.");
