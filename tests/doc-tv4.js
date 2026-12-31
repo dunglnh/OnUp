@@ -61,11 +61,11 @@ function congDung(cau) {
   const ra = [];
   [...nfc(cau).matchAll(/“([^”]*)”/g)].forEach((m) => {
     const t = nfc(cau).slice(0, m.index).trim();
-    ra.push(/(ca dao|tục ngữ|câu thơ)( có câu)?:?$/i.test(t) ? "trích" : /:$/.test(t) ? "lời" : /(^| )(truyện|cổ tích|chuyện|bài thơ|bài hát|bài|báo|phim|cuốn|đọc)$/i.test(t) ? "tên" : "");
+    ra.push(/(ca dao|tục ngữ|câu thơ)( có câu)?:?$/i.test(t) ? "trích" : /:$/.test(t) ? "lời" : /(^| )(truyện|cổ tích|chuyện|bài thơ|bài hát|bài|báo|phim|cuốn|đọc|xem)$/i.test(t) ? "tên" : "");
   });
   return ra;
 }
-const RIENG = /^(Việt Nam|Hồ Chí Minh|Nguyễn Trãi|Thăng Long)$/i;
+const RIENG = /^(Việt Nam|Hồ Chí Minh|Hà Nội|Thăng Long)$/i;
 const vietTen = (bo) => bo.split("|").map((p) => (RIENG.test(p) ? p.split(" ").map((w) => hoaDau(w.toLowerCase())).join(" ") : hoaDau(p.toLowerCase()))).join(" ");
 
 /* ---------- tính lại đáp án ---------- */
@@ -106,10 +106,10 @@ function soatTV(K, BANG) {
     [/^(Trạng ngữ|Vị ngữ) (?:trong|của) câu “(.+?)” trả lời cho câu hỏi nào\?$/, (q, m) => { const c = cau(m[2]); chon(q, (o) => (m[1] === "Vị ngữ" ? gon(o).startsWith(gon(c.cn) + " ") && hoiVN[loaiVN(c.vn)].test(o) : HOI_TN[c.tn[0].loai].test(o))); }],
     [/^Câu nào trả lời cho câu hỏi “(.+?)”\?$/, (q, m) => { const l = Object.keys(HOI_TN).filter((k) => HOI_TN[k].test(m[1])); assert.equal(l.length, 1); chon(q, (o) => tn1(o).loai === l[0]); }],
     // chọn câu theo loại trạng ngữ, chủ ngữ, vị ngữ
-    [/^Câu nào có trạng ngữ chỉ (thời gian|nơi chốn|nguyên nhân|mục đích|phương tiện)\?$|(?:mở đầu bằng|và có) trạng ngữ chỉ (nguyên nhân|mục đích|phương tiện)(?: đứng đầu câu)?\?$/, (q, m) => chon(q, (o) => cau(o).tn.some((t) => t.loai === loaiCua(m[1] || m[2])))],
+    [/^Câu nào có trạng ngữ chỉ (thời gian|nơi chốn|nguyên nhân|mục đích|phương tiện)\?$|(?:mở đầu bằng|và có) trạng ngữ chỉ (nguyên nhân|mục đích|phương tiện)(?: đứng đầu câu)?\?$/, (q, m) => chon(q, (o) => cau(o).tn.some((t) => t.loai === loaiCua(m[1] || m[2])) && !KHONG_HOP.has(gon(o)))],
     [/^Câu nào có trạng ngữ cùng loại với trạng ngữ của câu “(.+?)”\?$/, (q, m) => chon(q, (o) => tn1(o).loai === tn1(m[1]).loai)],
     [/^Câu nào có trạng ngữ chỉ (.+?) được dùng phù hợp\?$|^Câu nào dùng trạng ngữ chỉ (.+?) hợp với nghĩa của câu\?$/, (q, m) => chon(q, (o) => tn1(o).loai === loaiCua(m[1] || m[2]) && !KHONG_HOP.has(gon(o)))],
-    [/trạng ngữ(?: chỉ (.+?))? (?:phù hợp|thích hợp) để hoàn thành câu: “…, .+”$|^Thêm trạng ngữ chỉ (.+?) nào vào câu/, (q, m) => { const l = m[1] || m[2]; chon(q, (o) => (!l || loaiTN(o) === loaiCua(l)) && !KHONG_HOP.has(gon(o))); }],
+    [/trạng ngữ(?: chỉ (.+?))? (?:phù hợp|thích hợp) để hoàn thành câu: “…, .+”$|^Câu “.+” cần thêm một trạng ngữ chỉ (.+?)\. Chọn dòng nào thì hợp\?$/, (q, m) => { const l = m[1] || m[2]; chon(q, (o) => (!l || loaiTN(o) === loaiCua(l)) && !KHONG_HOP.has(gon(o))); }],
     [/^Câu “(.+?)” có mấy trạng ngữ\?$/, (q, m) => bang(q, hoaDau(SO[cau(m[1]).tn.length]) + " trạng ngữ")],
     [/^Đọc hai câu: “(.+?)” và “(.+?)” Trạng ngữ của hai câu khác nhau thế nào\?$/, (q, m) => { const t = (s) => Object.keys(TEN_TN).find((k) => TEN_TN[k] === tn1(s).loai); assert.notEqual(t(m[1]), t(m[2])); bang(q, `Câu đầu nêu ${t(m[1])}, câu sau nêu ${t(m[2])}`); }],
     [/^Bạn .+ viết: “(.+?)” Cần thêm dấu phẩy vào chỗ nào\?$/, (q, m) => bang(q, `Sau từ “${tn1(m[1]).chu.split(" ").pop()}”`)],
@@ -132,23 +132,23 @@ function soatTV(K, BANG) {
     [/^Câu “(.+?)” có mấy (danh|động|tính) từ\?$/, (q, m) => bang(q, hoaDau(SO[gon(m[1]).split(" ").filter((w) => tuLoai(w) === m[2]).length]) + ` ${m[2]} từ`)],
     [/^Đúng hay sai: Trong câu “(.+?)”, từ “(.+?)” là (danh|động|tính) từ\.$/, (q, m) => { assert.ok(` ${gon(m[1])} `.includes(` ${gon(m[2])} `)); bang(q, tuLoai(m[2]) === m[3]); }],
     [/^Câu “(.+?)” có (danh|động|tính) từ chỉ .+ là ___$/, (q, m) => { const d = [...TU.keys()].filter((t) => TU.get(t) === m[2] && ` ${gon(m[1])} `.includes(` ${t} `)); assert.equal(d.length, 1, `câu có một ${m[2]} từ: ${d.join(", ")}`); bang(q, d[0]); }],
-    [/^Dòng nào gồm đủ các (danh|động|tính) từ của câu “(.+?)”\?$/, (q, m) => { const s = ` ${gon(m[2])} `, d = [...TU.keys()].filter((t) => TU.get(t) === m[1] && s.includes(` ${t} `)).sort(); chon(q, (o) => JSON.stringify(o.split(", ").map(gon).sort()) === JSON.stringify(d)); }],
+    [/^Dòng nào ghi đúng và đủ các (danh|động|tính) từ của câu “(.+?)”\?$/, (q, m) => { const s = ` ${gon(m[2])} `, d = [...TU.keys()].filter((t) => TU.get(t) === m[1] && s.includes(` ${t} `)).sort(); chon(q, (o) => JSON.stringify(o.split(", ").map(gon).sort()) === JSON.stringify(d)); }],
     [/nhóm từ nào gồm toàn (danh|động|tính) từ\?$/, (q, m) => chon(q, (o) => o.split(", ").every((t) => tuLoai(t) === m[1]))],
     // chính tả
     [/từ(?: ngữ)? (?:nào )?viết (đúng|sai) chính tả/i, (q, m) => chon(q, (o) => DUNG.has(gon(o)) === (m[1] === "đúng"))],
     [/^Điền (\p{L}+) hoặc (\p{L}+) vào chỗ trống: .*___(\p{L}+)/u, (q, m) => { const d = [m[1], m[2]].filter((c) => DUNG.has(gon(c + m[3]))); assert.equal(d.length, 1, "đúng một chữ thành từ viết đúng"); bang(q, d[0]); bang(q, d[0] + m[3]); }],
     // dấu ngoặc kép
-    [/^Dấu ngoặc kép trong câu sau đánh dấu điều gì\? (.+)$/, (q, m) => { const d = congDung(m[1]); assert.equal(d.length, 1); chon(q, (o) => /^Lời |^Tên /.test(o) && { "lời": /^Lời (?!hỏi)/, "tên": /^Tên (một tờ báo|một cuốn truyện)$/ }[d[0]].test(o) && (d[0] !== "lời" || /dặn của bà nội/.test(o))); }],
+    [/^Dấu ngoặc kép trong câu sau đánh dấu điều gì\? (.+)$/, (q, m) => { const d = congDung(m[1])[0], noi = (o) => /^Lời nói của (.+)$/.exec(o); chon(q, (o) => (d === "lời" ? !!noi(o) && gon(m[1]).startsWith(gon(noi(o)[1])) : d === "tên" && /^Tên một (tờ báo|cuốn truyện|bộ phim)$/.test(o))); }],
     [/^Dấu ngoặc kép trong mỗi câu dùng để làm gì\? Nối cho đúng\.$/, (q) => q.l.forEach((s, i) => assert.equal(q.r[i], "Đánh dấu " + { "lời": "lời đối thoại", "tên": "tên tác phẩm", "trích": "phần trích dẫn trực tiếp" }[congDung(s)[0]], s))],
-    [/^Đúng hay sai: Trong câu sau, dấu ngoặc kép đánh dấu tên một bộ phim: (.+)$/, (q, m) => bang(q, congDung(m[1])[0] === "tên")],
+    [/^Đọc câu sau: (.+)\nĐúng hay sai: Dấu ngoặc kép trong câu trên đánh dấu (lời nói|tên tác phẩm|phần trích dẫn|phần chú thích)\.$/, (q, m) => bang(q, { "lời": "lời nói", "tên": "tên tác phẩm", "trích": "phần trích dẫn" }[congDung(m[1])[0]] === m[2])],
     [/có mấy tên tác phẩm .+ được đặt trong dấu ngoặc kép\? (.+)$/, (q, m) => bang(q, String(congDung(m[1]).filter((x) => x === "tên").length))],
     [/dấu ngoặc kép được dùng với mấy công dụng khác nhau\? (.+)$/, (q, m) => bang(q, hoaDau(SO[new Set(congDung(m[1])).size]) + " công dụng")],
     [/^Câu nào dưới đây có dấu ngoặc kép đánh dấu tên một bài hát\?$/, (q) => chon(q, (o) => congDung(o)[0] === "tên" && /hát bài “/.test(o))],
-    [/^Cần đặt dấu ngoặc kép|Cần đặt dấu ngoặc kép vào những từ ngữ nào\? (.+)$/, (q, m) => chon(q, (o) => m[1].includes(o) && congDung(m[1].replace(o, `“${o}”`))[0] === "trích")],
+    [/^Phần nào của câu sau cần đặt trong dấu ngoặc kép\? (.+)$/, (q, m) => chon(q, (o) => m[1].includes(o) && congDung(m[1].replace(o, `“${o}”`))[0] === "trích")],
     [/dùng dấu câu đúng khi dẫn lời nói của nhân vật\?$/, (q) => chon(q, (o) => congDung(o)[0] === "lời" && /^[^“”]+: “[^“”]+[?.!]”$/.test(o))],
     // tên cơ quan, tổ chức
-    [/Tên (?:viện|bảo tàng ấy) viết thế nào cho đúng\?$/, (q) => chon(q, (o) => (BANG.ten || []).some((t) => vietTen(t) === nfc(o)))],
-    [/^Tên cơ quan nào dưới đây viết hoa chưa đúng\?$/, (q) => { q.o.forEach((o) => assert.ok((BANG.ten || []).some((t) => gon(vietTen(t)) === gon(o)), `“${o}” chưa ghi ở bảng ten`)); chon(q, (o) => !(BANG.ten || []).some((t) => vietTen(t) === nfc(o))); }]
+    [/Tên (?:viện|trường) viết thế nào cho đúng\?$/, (q) => chon(q, (o) => (BANG.ten || []).some((t) => vietTen(t) === nfc(o)))],
+    [/^Tên cơ quan, tổ chức nào dưới đây viết hoa chưa đúng\?$/, (q) => { q.o.forEach((o) => assert.ok((BANG.ten || []).some((t) => gon(vietTen(t)) === gon(o)), `“${o}” chưa ghi ở bảng ten`)); chon(q, (o) => !(BANG.ten || []).some((t) => vietTen(t) === nfc(o))); }]
   ];
   // câu bốn ý: mỗi ý một mẫu
   const Y = [
@@ -201,7 +201,7 @@ function soatVi(K) {
 /* lời dặn, chữ gợi ý và thang chấm dùng chung của các đề Tiếng Việt 4 (boQua của soatKho) */
 const BO_QUA = ["Mỗi ý sau đúng hay sai", "Chọn từ thích hợp nhất điền vào chỗ trống", "Viết đoạn văn (khoảng 5 đến 7 câu)", "Viết bài văn ngắn (khoảng 8 đến 10 câu)", "câu chuyện bạn đã đọc hoặc đã nghe",
   "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu); dùng từ đúng, viết đúng chính tả", "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu); viết đúng chính tả", "câu văn rõ ý, viết đúng chính tả",
-  "Bài văn đủ ba phần, có từ ngữ chỉ trình tự; viết đúng chính tả", "Đoạn văn cần: câu mở đầu giới thiệu", "Đoạn văn cần: câu mở đầu nêu tên câu chuyện và ý kiến của bạn", "Câu mở đầu nêu tên câu chuyện và ý kiến của bạn",
+  "Bài văn đủ ba phần, có từ ngữ chỉ trình tự; viết đúng chính tả", "Bài văn có mở bài, thân bài, kết bài", "Đoạn văn cần: câu mở đầu giới thiệu", "Đoạn văn cần: câu mở đầu nêu tên câu chuyện và ý kiến của bạn", "Câu mở đầu nêu tên câu chuyện và ý kiến của bạn",
   "câu kết khẳng định lại ý kiến", "Bài văn cần: mở bài giới thiệu câu chuyện", "Kết bài: nêu suy nghĩ, cảm xúc của bạn về"];
 
 module.exports = { BO_QUA, tachDoan, soatTV, soatVi, tachCau, loaiTN, kieuCau, congDung, vietTen, demCau, gon };

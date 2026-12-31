@@ -12,7 +12,7 @@ const r = T.soatTV(K, {
   cau: [
     // Câu, Chủ ngữ
     "Đàn chim sẻ / ríu rít trên mái nhà.", "[T Chiều nay], lớp em / trồng cây.", "Ai / cũng vui.", "Bạn Thư / chia nửa chiếc bánh cho bạn cùng bàn.",
-    "Những bông hoa phượng / đỏ rực cả góc sân.", "Con mèo / đang rình chuột.", "Mẹ em / là giáo viên.", "Đàn cò trắng / bay về phía đồng lúa.", "Bé Na / cho đàn gà ăn thóc.", "Chiếc chuồng chim / treo trên cây.",
+    "Những bông hoa phượng / đỏ rực cả góc sân.", "Chú thợ / đang sơn cửa.", "Mẹ em / là giáo viên.", "Đàn cò trắng / bay về phía đồng lúa.", "Bé Na / cho đàn gà ăn thóc.", "Chiếc chuồng chim / treo trên cây.",
     "Cơn mưa / làm ướt mấy chú vịt con.", "Chiếc diều giấy / bay cao trên bầu trời.", "Em và Lan / cùng làm bài tập.", "Cô thủ thư / xếp sách lên giá rất ngay ngắn.", "Cô y tá / tiêm thuốc cho em bé.",
     "Chiếc đồng hồ treo tường / kêu tích tắc.", "Chú gà trống / gáy vang.", "Sương sớm / đọng trên lá cỏ.", "[T Sau giờ tan học], tổ em / đã cùng nhau quét lớp.",
     // Vị ngữ
@@ -20,29 +20,29 @@ const r = T.soatTV(K, {
     "Cô Thu / đang dán nhãn cho sách mới.", "Cô Thu / rất dịu dàng với học sinh.", "Cô Thu / đến trường từ lúc bảy giờ sáng.", "Mấy chú vịt con / lạch bạch theo mẹ ra ao.", "Anh trai em / đang đá bóng.",
     "Dòng sông quê em / rất hiền hoà.", "Chú Ba / là thợ mộc.", "Chú chó Mực nhà em / rất khôn.",
     // Trạng ngữ
-    "[N Ngoài vườn], mấy luống cải / đã trổ hoa.", "[T Chiều nay], lớp em / đi xem xiếc.", "[T Hằng năm], làng em / mở hội đua thuyền.", "Bé Bông / đang chơi xếp hình.", "Con mèo / đang ngủ say.",
-    "[N Cạnh bàn cô giáo], chậu cây vạn tuế / xanh tốt.", "[T Sau cơn mưa], bầu trời / trong vắt.", "[T Sau bữa cơm tối], cả nhà em / quây quần xem ti vi.",
+    "[N Ngoài vườn], mấy luống cải / đã trổ hoa.", "[T Sáng mai], tổ em / đi xem xiếc.", "[T Hằng năm], làng em / mở hội đua thuyền.", "Bé Bông / đang chơi xếp hình.", "Con mèo / đang ngủ say.",
+    "[N Cạnh bàn cô giáo], chậu cây vạn tuế / xanh tốt.", "[T Sau cơn mưa], bầu trời / trong vắt.", "[T Mỗi buổi tối], cả nhà em / quây quần xem ti vi.",
     "[T Tối qua], [N tại nhà văn hoá thôn], đội văn nghệ / biểu diễn mấy tiết mục múa.", "[T Sáng sớm], bà em / ra vườn tưới rau.", "[N Bên bến sông], mấy con thuyền / đang dỡ hàng.",
     "[T Chiều muộn], cô Tư / mới gánh rau đi chợ về.", "[D Để kịp chuyến đò], cả nhà / dậy từ lúc gà gáy.", "[V Vì nước sông dâng cao], đò / không chạy được.", "[N Ngoài sân], các bạn / đang chơi nhảy dây.",
-    "[N Cuối ngõ], mấy bà cụ / ngồi hóng mát.", "[T Cuối tháng], mấy bà cụ / đi xem hội làng.", "[T Đầu năm], mấy bà cụ / đi lễ chùa.", "Mấy bà cụ / ngồi hóng mát rất lâu.", "[T Cuối tuần], cả nhà em / về quê thăm ông bà.",
+    "[N Cuối ngõ], mấy bà cụ / ngồi hóng mát.", "[T Cuối tháng], mấy bà cụ / đi xem hội làng.", "[T Đầu năm], mấy bà cụ / đi lễ chùa.", "Mấy bà cụ / ngồi hóng mát rất lâu.", "[T Mùa hè], cả nhà em / về quê thăm ông bà.",
     "[N Dưới gốc đa], mấy cụ già / ngồi đánh cờ.", "[N Trên sân thượng], bố / phơi mấy tấm chăn.", "[T Đêm qua], trời / đổ mưa rào.", "[N Bên bờ ao], mấy khóm chuối / xanh mướt.", "[T Tháng trước], lớp em / đi thăm vườn thú.",
-    "[T Lúc tan học], trời / bỗng đổ mưa rất to.", "[N Cuối dãy phố], / có một hiệu sách nhỏ.", "[N Đầu làng], người ta / vừa xây một cây cầu.", "Buổi sáng / là lúc vườn rau đẹp nhất.",
+    "[T Lúc tan học], trời / bỗng đổ mưa rất to.", "[N Trước cổng chợ], / có một hiệu sách nhỏ.", "[N Sau đình làng], người ta / vừa xây một cây cầu.", "Buổi sáng / là lúc vườn rau đẹp nhất.",
     "[N Giữa sân trường], cây bàng già / xoè tán lá rộng.", "[T Tối thứ Sáu], cả lớp em / đi xem múa rối nước.", "[N Trên ban công], chị Na / treo mấy giỏ hoa lan.", "[V Nhờ chăm chỉ luyện tập], Nam / đã bơi rất giỏi.",
     "[D Để đón Tết], cả nhà em / cùng gói bánh chưng.", "[V Vì mải chơi], Tí / quên làm bài tập về nhà.", "[N Ngoài đồng], các bác nông dân / đang gặt lúa.", "[T Tối qua], em / đọc xong cuốn truyện dày.",
     "[V Vì bị ốm], Lan / phải nghỉ học.", "[D Để mau khỏi ốm], Lan / uống thuốc đúng giờ.", "[D Để ngắm mặt trời mọc], các bạn / dậy thật sớm.", "[V Vì trời nóng quá], các bạn / dậy thật sớm.",
     "[T Từ lúc bốn giờ sáng], các bạn / đã dậy rồi.", "[N Ở khu cắm trại], các bạn / đều dậy thật sớm.", "[V Do mưa lớn suốt đêm], con đường làng / bị ngập.", "[D Để kịp giờ vào lớp], Huy / dậy từ sớm.",
     "[D Nhằm bảo vệ đôi mắt], em / ngồi học đúng tư thế.", "[V Vì mải xem hoạt hình], bé Na / đi ngủ muộn.", "[V Nhờ có chiếc ô], hai bạn / không bị ướt.", "[V Nhờ trời mưa to], cả nhà / không đi chơi được.",
     "[D Để có chiếc ô], hai bạn / không bị ướt.", "[D Để trời mưa to], hai bạn / mang theo ô.", "[V Vì đã trả lại chiếc ví nhặt được], Phúc / được cô giáo khen.", "[D Để trả lại chiếc ví nhặt được], Phúc / được cô giáo khen.",
-    "[D Nhằm được cô giáo khen], Phúc / trả lại chiếc ví nhặt được.", "[T Sáng nay], Phúc / nhặt được ví, trả lại rồi được cô giáo khen.", "[D Để đọc được nhiều truyện hay], Minh / làm thẻ thư viện của trường.",
-    "[V Vì đọc được nhiều truyện hay], Minh / làm thẻ thư viện của trường.", "[N Trong thư viện của trường], Minh / đọc được rất nhiều truyện hay mỗi tuần.", "[V Nhờ làm thẻ thư viện], Minh / muốn đọc được nhiều truyện hay."
+    "[V Vì được cô giáo khen], Phúc / trả lại chiếc ví nhặt được.", "[T Sáng nay], Phúc / nhặt được ví, trả lại rồi được cô giáo khen.", "[D Để đọc được nhiều truyện hay], Minh / làm thẻ thư viện của trường.",
+    "[D Để làm thẻ thư viện của trường], Minh / đọc được nhiều truyện hay.", "[N Trong thư viện của trường], Minh / đọc được rất nhiều truyện hay mỗi tuần.", "[V Nhờ làm thẻ thư viện], Minh / muốn đọc được nhiều truyện hay."
   ],
   thieu: ["Tiếng hót của đàn chim sẻ trên mái nhà", "Ríu rít suốt buổi sáng trên mái nhà", "Khi đàn chim sẻ bay về trên mái nhà", "Sau giờ tan học, đã cùng nhau quét lớp sạch sẽ.", "Đã cùng nhau quét lớp sau giờ tan học.",
     "Sau giờ tan học, đã cùng nhau quét lớp, quét sân.", "Hôm qua, chú chó Mực của nhà em.", "Chú chó Mực và chú mèo nhà em.", "Chú chó Mực to lớn của nhà em.", "và chú hươu cao cổ bên cạnh."],
-  // “Nhờ” đi với kết quả tốt; trồng cây thì thêm bóng mát; được tưới nước thì cây không héo
-  khongHop: ["Nhờ trời mưa to, cả nhà không đi chơi được.", "Để sân trường bớt bóng mát", "Nhờ được tưới nước đều"],
+  // “Nhờ” đi với kết quả tốt; trồng cây thì thêm bóng mát; được tưới nước thì cây không héo; trả ví rồi mới được khen, làm thẻ để đọc truyện
+  khongHop: ["Vì được cô giáo khen, Phúc trả lại chiếc ví nhặt được.", "Để làm thẻ thư viện của trường, Minh đọc được nhiều truyện hay.", "Nhờ trời mưa to, cả nhà không đi chơi được.", "Để sân trường bớt bóng mát", "Nhờ được tưới nước đều"],
   chu: { "người": ["Bé Na", "Cô y tá"], "con vật": ["Đàn cò trắng", "Chú gà trống"], "đồ vật": ["Chiếc chuồng chim", "Chiếc đồng hồ treo tường"], "hiện tượng tự nhiên": ["Cơn mưa", "Sương sớm"] },
-  the: ["rất tốt bụng", "xanh trong và cao vút", "chín vàng", "rất dịu dàng với học sinh", "rất hiền hoà", "rất khôn", "rất nghịch ngợm và háu ăn", "xanh tốt", "trong vắt", "xanh mướt"],
-  chinhTa: ["sẵn sàng", "sen", "sẻ chia", "biết ơn", "nhường nhịn", "dặn", "lên", "giản dị"],
+  the: ["rất tốt bụng", "xanh trong và cao vút", "chín vàng", "rất dịu dàng với học sinh", "rất hiền hoà", "rất khôn", "nghịch ngợm và háu ăn", "xanh tốt", "trong vắt", "xanh mướt"],
+  chinhTa: ["sẵn sàng", "sen", "hỏi han", "vỗ về", "nhường nhịn", "dặn", "lên", "giản dị"],
   doc: [
     ["Minh thường đọc truyện cho bà nghe vào lúc nào", "Vào mỗi buổi tối", "Tối nào, Minh cũng ngồi bên bà, đọc truyện cho bà nghe"], ["Vì sao Minh đọc truyện cho bà nghe", "Vì bà khó tự đọc được truyện", "mắt bà không còn nhìn rõ nữa"],
     ["Hôm bà bị cảm, Minh pha sữa nóng", false, "Minh rót nước ấm mời bà uống"], ["Minh thấy “lòng ấm áp lạ thường”", "Vì mình đã làm cho bà vui, đỡ mệt", "bảo có cháu ở bên, bà thấy khoẻ hẳn ra", "lòng ấm áp lạ thường"],
@@ -59,7 +59,7 @@ const r = T.soatTV(K, {
     ["Ai đã dạy bà nội của bạn nhỏ làm nón", "Mẹ của bà", "chính mẹ của bà đã dạy bà từng mũi kim"],
     ["Sắp xếp các bước làm nón lá", ["Chọn những tàu lá non", "Phơi lá cho khô", "Là lá cho thật phẳng", "Xếp lá đều lên khung nón", "Khâu lá vào từng vòng vành tre"], "chọn những tàu lá non. Lá được phơi cho khô, rồi là cho thật phẳng. Sau đó, bà xếp lá đều lên khung nón. Cuối cùng, bà dùng kim và sợi cước khâu lá vào từng vòng vành tre"],
     ["Lời bà nói ở cuối bài khuyên con cháu điều gì", "Học và giữ lấy nghề của ông bà", "Cháu học được thì nghề sẽ không mất đi"], ["Gia thấy cô Hạnh đang làm gì", "Nhặt rau, vo gạo", "Gia thấy cô Hạnh ở nhà bếp đã nhặt rau, vo gạo"],
-    ["Vì sao cả lớp muốn làm thiệp tặng cô Hạnh", "Vì hiểu cô vất vả nấu cơm cho mình", "ai cũng viết vào đó một lời cảm ơn"], ["Muốn các cô ở nhà bếp của trường đỡ vất vả", "Tự xếp bát, gạt thức ăn thừa gọn một chỗ"]
+    ["Vì sao cả lớp muốn làm thiệp tặng cô Hạnh", "Vì hiểu cô vất vả nấu cơm cho mình", "ai cũng viết vào đó một lời cảm ơn"], ["Muốn giúp các cô ở nhà bếp của trường", "Tự xếp bát, gạt thức ăn thừa gọn một chỗ"]
   ],
   khac: [
     ["Hai câu “Mẹ nhìn bé.” và “Bé nhìn mẹ.” có nghĩa giống nhau", false, "người nhìn là mẹ", "người nhìn là bé"],
@@ -86,7 +86,7 @@ L.soatKho(K, {
   cumChung: ["s", "x", "l", "n", "d", "gi", "ba", "vàng", "vở", "tay", "cười", "câu hỏi"],
   // đã xem (Phiên RS4-1): chỉ chung cách nói, câu kia không nói đáp án
   daXem: ["de2#1 → nn#7: sách vở của", "de2#1 → tv4-ck1-nn#2: vì các bạn", "de2#2 → nn#7: sách vở của", "de2#3 → nn#7: sách vở của", "de2#4 → nn#7: sách vở của", "nn#10 → tv4-ck1-nn#2: các bạn thấy", "nn#12 → tv4-ck1-nn#20: của bạn nhỏ",
-    "nn#37 → de2#19: nguyên nhân câu", "nn#4 → nn#14: của ông bà", "tv4-ck1-de1#5 → de1#1: vào mỗi buổi", "tv4-ck1-nn#21 → nn#7: gấp quần áo"]
+    "nn#4 → nn#14: của ông bà", "tv4-ck1-de1#5 → de1#1: vào mỗi buổi", "tv4-ck1-nn#21 → nn#7: gấp quần áo"]
 });
 console.log(`${r.n} câu tính lại đáp án, ${v.n} câu Viết đã soát thang chấm và bài ví dụ.`);
 console.log("TV4 GK2 OK");
