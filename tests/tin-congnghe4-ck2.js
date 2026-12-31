@@ -289,7 +289,7 @@ const CHECKS = [
     return chonMot(q, giay, muon, "số giây đứng yên"); } },
   { id: T.pool, has: "Cách nào làm thuyền trôi chậm nhất?", right: (q) => { // số giây thuyền trôi: chỉ lệnh lướt mới di chuyển dần, đi tới thì tới nơi ngay
     const troi = (o) => { const m = /^lướt trong (\d+) giây tới/.exec(o); return m ? +m[1] : 0; }, mx = Math.max(...q.o.map(troi)); assert.ok(mx > 0); return chonMot(q, troi, mx, "số giây lướt"); } },
-  { id: T.de1, has: "Lan lỡ xoá mất lệnh thứ hai", right: (q) => { // chạy thử quả bóng khi còn và khi mất lệnh bật lại nếu chạm cạnh
+  { id: T.de1, has: "Lan lỡ xoá mất lệnh bật lại", right: (q) => { // chạy thử quả bóng khi còn và khi mất lệnh bật lại nếu chạm cạnh
     const b = +/di chuyển (\d+) bước/.exec(q.q)[1], co = chayBong(b, true, 12), mat = chayBong(b, false, 12), mep = Math.max(...mat);
     assert.ok(co.includes(mep) && co[12] < mep, "có lệnh bật lại thì bóng tới mép rồi quay vào"); assert.ok(mat.slice(mat.indexOf(mep)).every((x) => x === mep), "mất lệnh bật lại thì bóng ở mãi mép");
     const kieu = (o) => (/^Đi ra mép/.test(o) ? (/không quay vào/.test(o) ? "ở mép" : "quay vào") : "khác"); return chonMot(q, kieu, "ở mép", "quả bóng"); } },
@@ -315,7 +315,7 @@ const CHECKS = [
     assert.deepEqual(bang, SO_LUONG, "số lượng như bảng của sách"); const thieu = Object.keys(bang).filter((k) => dem[k] !== bang[k]); assert.equal(thieu.length, 1);
     assert.ok(q.x.includes(`phải có ${bang[thieu[0]]} mà chỉ đếm được ${dem[thieu[0]]} nên thiếu ${bang[thieu[0]] - dem[thieu[0]]}`)); return `Hộp thiếu ${bang[thieu[0]] - dem[thieu[0]]} ${thieu[0]}`; } },
   { id: C.pool, has: "Phải luồn trục qua lỗ thứ mấy", right: (q) => { // lỗ chính giữa của thanh có số lỗ lẻ
-    const n = +/thanh thẳng (\d+) lỗ/.exec(q.q)[1]; assert.ok(CHI_TIET["hình thanh"].includes(`Thanh thẳng ${n} lỗ`) && n % 2 === 1);
+    const n = +/có (\d+) lỗ cách đều nhau/.exec(q.q)[1]; assert.equal(n % 2, 1);
     const lech = (o) => { const k = +/^Lỗ thứ (\d+)$/.exec(o)[1]; return Math.abs(k - 1 - (n - k)); }, d = chonMot(q, lech, 0, "lỗ chính giữa"), k = +d.slice(7); assert.ok(q.x.includes(`${k - 1} + 1 + ${n - k} = ${n}`)); return d; } },
   { id: C.pool, has: "bạn lấy ra bao nhiêu vít ngắn?", right: (q) => {
     const a = +/phần đầu cần (\d+) vít ngắn/.exec(q.q)[1], b = +/phần thân cần (\d+) vít ngắn/.exec(q.q)[1]; assert.deepEqual([a, b], [RO_BOT_VIT["đầu"], RO_BOT_VIT["thân"]], "số vít ngắn mỗi bước như sách");
@@ -553,7 +553,7 @@ if (SACH.length) {
       tuLo: ["nn#1"] // đề nêu cả ba chữ có thể nhầm (mở đầu, kết thúc, tên thư mục), không riêng đáp án
     },
     congnghe: {
-      daXem: ["de1#9 → nn#30: kẻ các đường", "nn#27 → nn#30: kẻ các đường", "nn#19 → de2#7: đèn ông sao", "nn#21 → de2#7: con cù quay", "nn#22 → de2#7: con cù quay", "nn#34 → de1#12: đất nặn vào"],
+      daXem: ["de1#9 → nn#30: kẻ các đường", "nn#19 → de2#7: đèn ông sao", "nn#21 → de2#7: con cù quay", "nn#22 → de2#7: con cù quay", "nn#34 → de1#12: đất nặn vào"],
       tuLo: ["nn#6", "nn#11"] // nn#6: đề kể cả ba loại chi tiết; nn#11: “hướng dẫn” là chữ chung, phải nghĩ ra vì sao còn thừa vít
     }
   };
