@@ -2,7 +2,7 @@
 // Kho = Đề 1 + Đề 2 (25 câu mỗi đề, chia đúng ma trận) + 25 câu riêng của đề ngẫu nhiên; mỗi ô (chủ đề, mức) có đúng 3 câu: một ở
 // mỗi đề cố định, một câu riêng. Câu có hình, có phép tính hoặc có chuỗi thức ăn được nhận ra bằng một đoạn chữ của đề (has, đúng
 // một câu trong kho, đúng đề ghi ở id) và tính lại đáp án bằng code: điền khuyết ans[0], trả lời bằng số ans, trắc nghiệm o[0], sắp
-// xếp o. Hình đọc lại từ chuỗi SVG: cây nấm mũ (số nào chỉ vào mũ, thân, chân nấm), tháp dinh dưỡng sáu tầng ghi chữ (tầng dưới cùng
+// xếp o. Hình đọc lại từ chuỗi SVG: cây nấm mũ (số nào chỉ vào mũ, thân, chân nấm), tháp dinh dưỡng sáu tầng ghi số (tầng dưới cùng
 // rộng nhất), sơ đồ chuỗi thức ăn (ô có chữ hoặc số, mũi tên là đoạn thẳng và đầu mũi tên tam giác; mũi tên chỉ từ thức ăn đến con
 // vật ăn nó), rồi đếm số chuỗi thức ăn của sơ đồ nhiều nhánh. Câu chuỗi thức ăn bằng chữ: đọc các quan hệ “A ăn B”, “A bắt B”, “A săn
 // B”, “A hút mật B” trong đề, xếp thành chuỗi, so với đáp án; ý đúng/sai (“A là thức ăn của B”, số chuỗi có một sinh vật, số sinh vật
@@ -17,6 +17,8 @@
 // ở THEM (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Khoa học 4); câu chuỗi thức ăn
 // ở chum nước (rêu tảo, bọ gậy, cá bảy màu) tính lại theo bảng AN; dò lộ xét thêm mọi cặp câu cùng chủ đề (đề “Ôn chủ đề” rút chung cả
 // chủ đề, nên cả hai câu cùng ô).
+// Phiên RS4-2 (rà soát đợt 2, sửa 75 câu): nhóm chất của từng món ăn theo bảng NHOM (nhóm thức ăn, bữa ăn còn thiếu nhóm chất nào, hộp cơm đủ bốn nhóm), chuỗi thức ăn
+// mất con vật ở giữa, nhiệt độ cất sữa; cả kho theo luật chung ở tests/luat-kho.js (dò lộ cả với câu cùng chủ đề, DO_LO=1, DO_SACH=1, DO_KHO=1 in thêm).
 // Có sách ở ../OnUp-Book/lop-4/khoa-hoc-4/chu.txt (repo riêng tư, mục 4 của docs/KE-HOACH-NOI-DUNG.md) thì so mọi trường chữ của
 // câu với chữ OCR của sách sau khi bỏ dấu, gộp nguyên âm (chữ OCR của cuốn này hay sai dấu, sai nguyên âm): không có chuỗi 8 từ
 // liền nhau trùng sách; DO_SACH=1 in cả chuỗi 6 từ để xem tay. Không có sách thì bỏ qua bước này.
@@ -76,7 +78,7 @@ const docNam = (svg) => {
   assert.deepEqual(ket, { 1: "Mũ nấm", 2: "Thân nấm", 3: "Chân nấm" }, "số 1, 2, 3 chỉ mũ, thân, chân nấm từ trên xuống");
   return ket;
 };
-/* Tháp dinh dưỡng: các tầng là rect xếp chồng, tầng dưới rộng hơn tầng trên, chữ ghi giữa tầng. Trả về chữ từ trên xuống. */
+/* Tháp dinh dưỡng: các tầng là rect xếp chồng, tầng dưới rộng hơn tầng trên, số ghi giữa tầng. Trả về số từ trên xuống. */
 const docThap = (svg) => {
   daDoc.add(svg);
   const t = tags(svg, "rect").sort((a, b) => num(a, "y") - num(b, "y")), so = texts(svg);
@@ -85,7 +87,7 @@ const docThap = (svg) => {
     assert.ok(close(num(r, "x") + num(r, "width") / 2, 160), "tầng ở giữa hình");
     if (i) { assert.ok(num(r, "width") > num(t[i - 1], "width"), "tầng dưới rộng hơn tầng trên"); assert.ok(num(r, "y") >= num(t[i - 1], "y") + num(t[i - 1], "height"), "các tầng không chồng lên nhau"); }
   });
-  return t.map((r) => { const c = so.filter((x) => trongHop(+x.x, +x.y - 5, r)); assert.equal(c.length, 1, "mỗi tầng một chữ"); return c[0].t; });
+  return t.map((r) => { const c = so.filter((x) => trongHop(+x.x, +x.y - 5, r)); assert.equal(c.length, 1, "mỗi tầng một số"); return c[0].t; });
 };
 /* Sơ đồ chuỗi thức ăn: ô là rect có chữ ở giữa; mũi tên là line (điểm đầu ở gốc) và polygon tam giác (đỉnh đầu tiên là mũi nhọn).
    Gốc mũi tên nằm sát một ô (thức ăn), mũi nhọn nằm sát một ô khác (con vật ăn nó). Trả về các cặp [thức ăn, con vật ăn nó]. */
@@ -122,9 +124,28 @@ const thucTe = (q) => { // chỉ lựa chọn đầu có mọi mắt xích trong
   assert.ok(q.x.includes(q.o[0]), "lời giải ghi chuỗi đúng");
   return q.o[0]; };
 
+/* Phiên RS4-2. Nhóm chất dinh dưỡng của từng món (Bài 23; b: chất bột đường, d: chất đạm, e: chất béo, v: vi-ta-min và chất khoáng). Món rán, xào, rim có dầu mỡ. */
+const NHOM = { "bánh mì": "b", "miến": "b", "ngô luộc": "b", "cơm": "b", "bún": "b", "khoai lang luộc": "b", "trứng": "d", "thịt gà": "d", "cá": "d", "tôm hấp": "d", "dầu ăn": "e", "bơ": "e",
+  "lạc rang": "de", "trứng rán": "de", "đậu phụ rán": "de", "cá rán": "de", "thịt lợn nướng": "de", "rau cải luộc": "v", "bí xanh luộc": "v", "canh bí": "v", "một quả cam": "v", "rau xào": "ve" };
+const TEN_NHOM = { b: "chất bột đường", d: "chất đạm", e: "chất béo", v: "vi-ta-min và chất khoáng" };
+const nhomCua = (mon) => mon.split(", ").map((m) => { const n = NHOM[m.trim().toLowerCase()]; assert.ok(n, "bảng NHOM chưa có món “" + m + "”"); return n; });
+const chiMot = (q, dung) => { assert.deepEqual(q.o.map(dung), [true, false, false, false], "chỉ lựa chọn đầu đúng: " + q.o.join(" | ")); return q.o[0]; };
+
 const CHECKS = [
+  // Phiên RS4-2: nhóm thức ăn, bữa ăn đọc theo bảng NHOM; mất con vật ở giữa chuỗi thì thức ăn của nó tăng, con vật ăn nó thiếu mồi; nhiệt độ ghi trên nhãn sữa
+  { id: S.de1, has: "gồm toàn thức ăn chứa nhiều chất bột đường", right: (q) => chiMot(q, (o) => nhomCua(o).every((n) => n.includes("b"))) },
+  { id: S.de2, has: "Bữa sáng của Phương chỉ có", right: (q) => {
+    const da = nhomCua(/chỉ có (.+?)\. /.exec(q.q)[1].replace(" và ", ", ")).join(""), thieu = [..."bdev"].filter((n) => !da.includes(n)).map((n) => TEN_NHOM[n]);
+    return chiMot(q, (o) => o.toLowerCase() === thieu.join(" và ")); } },
+  { id: S.pool, has: "Bốn bạn mang hộp cơm trưa đến lớp", right: (q) => chiMot(q, (o) => [..."bdev"].every((n) => nhomCua(o.split(": ")[1]).join("").includes(n))) },
+  { id: S.de1, has: "vét sạch cá con", right: (q) => {
+    const c = xepChuoi(quanHe(q.q.split(". ")[0].replace("Ở một con suối, ", ""))); assert.deepEqual(c, ["rong rêu", "cá con", "chim bói cá"], "chuỗi thức ăn đọc từ đề bài");
+    return `${c[0][0].toUpperCase() + c[0].slice(1)} mọc dày, ${c[2]} thiếu mồi`; } },
+  { id: S.pool, has: "Bảo quản lạnh ở", right: (q) => {
+    const [a, b] = /ở (\d+)–(\d+) °C/.exec(q.q).slice(1).map(Number), NOI = { "ngăn mát": [1, 8], "ngăn đá": [-25, -5], "tủ bếp": [12, 40], "bàn ăn": [12, 40] };
+    return chiMot(q, (o) => { const k = Object.keys(NOI).find((n) => o.toLowerCase().includes(n)); assert.ok(k, "chỗ cất sữa: " + o); return NOI[k][0] <= a && b <= NOI[k][1]; }); } },
   { id: S.de1, has: "Bộ phận được đánh số 2 là", right: (q) => { const k = docNam(q.svg); assert.ok(["Mũ nấm", "Chân nấm"].every((b) => q.o.includes(b)), "lựa chọn sai gồm hai bộ phận kia"); return k[2]; } },
-  { id: S.de2, has: "Nhóm ngũ cốc, khoai củ nằm ở tầng nào", right: (q) => { const t = docThap(q.svg); assert.deepEqual(t, ["A", "B", "C", "D", "E", "F"], "chữ A ở trên cùng đến F ở dưới cùng"); assert.ok(q.x.includes("tầng dưới cùng"), "lời giải nói tầng dưới cùng"); return "Tầng " + t[t.length - 1]; } },
+  { id: S.de2, has: "Nhóm ngũ cốc, khoai củ nằm ở tầng nào", right: (q) => { const t = docThap(q.svg); assert.deepEqual(t, ["1", "2", "3", "4", "5", "6"], "số 1 ở trên cùng đến số 6 ở dưới cùng"); assert.ok(q.x.includes("tầng dưới cùng"), "lời giải nói tầng dưới cùng"); return "Tầng " + t[t.length - 1]; } },
   { id: S.de1, has: "Chuỗi thức ăn nào dưới đây đúng với thực tế ở một cái ao", right: thucTe },
   { id: S.de1, has: "sinh vật ở ô số 2 là", right: (q) => {
     const ch = xepChuoi(docSoDo(q.svg)), qh = xepChuoi(quanHe(q.q.split(".")[0])); // sơ đồ: ô 1 → tên → ô 2; đề bài: chuỗi viết bằng chữ
@@ -132,8 +153,8 @@ const CHECKS = [
     ch.forEach((x, i) => { if (!/^\d$/.test(x)) assert.equal(x.toLowerCase(), qh[i], "ô có tên đứng đúng chỗ trong chuỗi của đề bài"); });
     assert.ok(q.x.includes("ô số 2 là " + qh[ch.indexOf("2")]), "lời giải nói ô số 2");
     return qh[ch.indexOf("2")]; } },
-  { id: S.de2, has: "viết được bao nhiêu chuỗi thức ăn bắt đầu từ cây dẻ", right: (q) => {
-    const c = chuoiTu(docSoDo(q.svg)); assert.ok(c.every((x) => x[0] === "Cây dẻ"), "chuỗi nào cũng bắt đầu từ cây dẻ");
+  { id: S.de2, has: "viết được bao nhiêu chuỗi thức ăn có ba sinh vật, bắt đầu từ cây dẻ", right: (q) => {
+    const c = chuoiTu(docSoDo(q.svg)); assert.ok(c.every((x) => x[0] === "Cây dẻ" && x.length === 3), "chuỗi nào cũng có ba sinh vật, bắt đầu từ cây dẻ");
     c.forEach((x) => assert.ok(q.x.includes(x.join(" → ")), "lời giải liệt kê " + x.join(" → ")));
     return c.length; } },
   { id: S.de1, has: "Năng lượng: 120 kcal", right: (q) => { const k = +/(\d+) kcal/.exec(q.q)[1]; assert.ok(q.x.includes(`${k} × 1 000 = ${vn(k * 1000)}`)); return k * 1000; } },
@@ -147,7 +168,8 @@ const CHECKS = [
     const [d, m] = /ngày (\d+)\/(\d+)/.exec(q.q).slice(1).map(Number), [hd, hm] = /Hạn sử dụng: (\d+)\/(\d+)/.exec(q.q).slice(1).map(Number);
     assert.ok(m * 100 + d > hm * 100 + hd, "hôm nay đã qua hạn sử dụng"); assert.ok(q.o[1].includes(`quá hạn ${["", "một", "hai", "ba"][d - hd]} ngày`), "lựa chọn sai ghi đúng số ngày quá hạn");
     return "Không ăn, vì đã quá hạn sử dụng"; } },
-  { id: S.de2, has: "Rong rêu → Ốc → Vịt, mũi tên từ ốc đến vịt", right: (q) => { const c = tachMuiTen(/: (.+?), mũi tên/.exec(q.q)[1]); assert.ok(laThucAn(c, "ốc", "vịt")); return "Ốc là thức ăn của vịt"; } },
+  { id: S.de2, has: "Rong biển → Nhím biển → Sao biển, mũi tên từ nhím biển đến sao biển", right: (q) => {
+    const c = tachMuiTen(/: (.+?), mũi tên/.exec(q.q)[1]), [, a, b] = /mũi tên từ (.+?) đến (.+?) cho biết/.exec(q.q); assert.ok(laThucAn(c, a, b)); return `${a[0].toUpperCase() + a.slice(1)} là thức ăn của ${b}`; } },
   { id: S.pool, has: "Dế ăn lá cỏ, gà bắt dế để ăn", right: (q) => {
     const c = xepChuoi(quanHe(q.q.split(".")[0]).map(([a, b]) => [a.replace("lá cỏ", "cỏ"), b])); return c.map((x) => x[0].toUpperCase() + x.slice(1)).join(" → "); } },
   { id: S.pool, has: "Sắp xếp các sinh vật thành một chuỗi thức ăn", right: (q) => {
@@ -296,20 +318,8 @@ const ten = new Map();
 [S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("khoahoc4-ck2-", "") + "#" + (i + 1))));
 const r = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + r.chuLo.join("\n"));
-// đã xem (Phiên N16): các câu kia chỉ nhắc tên chất, tên bệnh, không cho biết điều câu này hỏi. “Chất đạm” ở các câu nước ngọt, canh
-// ngao, xúc xích, hạt điều, bữa trưa của Phương không nói vai trò giúp cơ thể lớn lên, cao thêm; câu dấu hiệu béo phì và câu nối dấu
-// hiệu chỉ có tên bệnh, câu của Khang hỏi theo thói quen ăn uống, vận động.
-// đã xem (Phiên BS4-5-khoahoc, thêm cặp cùng chủ đề của đề “Ôn chủ đề”): ngau-nhien#32 (nấm ăn cho chất đạm, vi-ta-min) và ngau-nhien#40
-// (phòng tránh cả hai bệnh) chỉ nhắc tên chất, tên bệnh; lời giải de2#3 chỉ kể tên nấm kim châm trong các nấm ăn, không tả hình dạng.
-// Hai chỗ lộ cũ lộ ra khi xét cặp cùng ô: cặp nối “Chất đạm – Giúp cơ thể phát triển, cao lớn” của de2#8 trả lời de1#8; cặp nối “Thừa cân
-// béo phì – Thường ăn nhiều đồ ngọt, đồ chiên rán và rất ít vận động” của ngau-nhien#15 trả lời de1#15 (đề “Ôn chủ đề” rút chung; đề ngẫu
-// nhiên không rút chung vì cùng ô). Phiên bổ sung câu không sửa đề cố định, câu riêng cũ: ghi ở Pull Request.
-const DA_XEM = [
-  "de2#3 → ngau-nhien#3: Nấm kim châm",
-  "ngau-nhien#9 → de1#8: Chất đạm", "ngau-nhien#10 → de1#8: Chất đạm", "ngau-nhien#12 → de1#8: Chất đạm", "ngau-nhien#32 → de1#8: Chất đạm",
-  "de2#8 → de1#8: Chất đạm", "de2#9 → de1#8: Chất đạm", "de2#10 → de1#8: Chất đạm",
-  "ngau-nhien#15 → de1#15: Thừa cân béo phì", "ngau-nhien#40 → de1#15: Thừa cân béo phì", "de1#14 → de1#15: Thừa cân béo phì", "de2#14 → de1#15: Thừa cân béo phì"
-];
+// Từ Phiên RS4-2 không còn chỗ nào phải xem tay: mười một chỗ cũ (“Chất đạm” trả lời de1#8, “Thừa cân béo phì” trả lời de1#15) đã hết vì hai câu đó hỏi điều khác.
+const DA_XEM = [];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 300”, cả hai vế một cặp nối, cả chuỗi của câu sắp xếp, lựa chọn đúng
@@ -317,9 +327,9 @@ const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.
 const thu = (qs) => { const k = doLo(qs, (q) => q.q.slice(0, 12)); return k.lo.concat(k.chuLo).map((s) => s.replace(/^.*: /, "")); };
 const khac = tim("Nơi nào dưới đây an toàn để tập bơi");
 assert.deepEqual(thu([tim("Lan cần uống thêm"), gia(khac, "Ví dụ: 1 300 − 1 000 = 300.")]), ["300"]);
-assert.deepEqual(thu([tim("Nối mỗi bệnh với dấu hiệu"), gia(khac, "Bạn suy dinh dưỡng thấp còi thường thấp và nhẹ cân hơn hẳn các bạn cùng tuổi.")]), ["Suy dinh dưỡng thấp còi → Thấp và nhẹ cân hơn hẳn các bạn cùng tuổi"]);
+assert.deepEqual(thu([tim("Nối mỗi bệnh với dấu hiệu"), gia(khac, "Bạn suy dinh dưỡng thấp còi: chiều cao, cân nặng đều kém xa các bạn cùng tuổi.")]), ["Suy dinh dưỡng thấp còi → Chiều cao, cân nặng đều kém xa các bạn cùng tuổi"]);
 assert.deepEqual(thu([tim("Sắp xếp các sinh vật thành"), gia(khac, "Ví dụ: Tảo → Cá mè → Cá quả → Chim cốc.")]), ["tảo → cá mè → cá quả → chim cốc"]);
-assert.deepEqual(thu([tim("Nhóm nào dưới đây gồm toàn nấm ăn"), gia(khac, "Nấm rơm, nấm sò, mộc nhĩ đều ăn được.")]), ["Nấm rơm, nấm sò, mộc nhĩ"]);
+assert.deepEqual(thu([tim("túi bún tươi không còn an toàn"), gia(khac, "Sợi bún chảy nhớt, mùi chua nồng là bún đã hỏng.")]), ["Sợi bún chảy nhớt, mùi chua nồng"]);
 
 /* ---------- không chép sách: so với chữ OCR của Khoa học 4 (bỏ dấu), nếu có OnUp-Book ---------- */
 const SACH = path.join(__dirname, "../../OnUp-Book/lop-4/khoa-hoc-4/chu.txt");
@@ -357,5 +367,20 @@ if (fs.existsSync(SACH)) {
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng chữ của sách");
   console.log("Đã so với chữ OCR của sách Khoa học 4 (OnUp-Book).");
 } else console.log("Không có ../OnUp-Book/lop-4/khoa-hoc-4/chu.txt: bỏ qua bước so với chữ của sách.");
+/* ---------- luật chung của các kho viết trước khi có những luật này (Phiên RS4-2; các bước ở đầu tests/luat-kho.js) ---------- */
+{
+  const KL = require("./luat-kho.js"), K = KL.moKho(BANKS, "khoahoc4-ck2");
+  KL.soatKho(K, {
+    // cách gọi chung của bài: mũi tên “A → B” đọc là “A là thức ăn của B”
+    cumChung: ["chuỗi thức ăn", "thức ăn ở", "là thức ăn", "thức ăn của"],
+    boQua: ["Mỗi ý sau đúng hay sai", "Sắp xếp các việc theo đúng thứ tự"], // lời dặn chung
+    emDaXem: ["nn#19"], // em trai 3 tuổi của Long
+    // đã xem (Phiên RS4-2): câu kia chỉ nói chỗ để hộp sữa, cách dùng chữ “hạn sử dụng”, “có loại nấm”, không nói đáp án
+    daXem: ["de1#14 → nn#39: vận động giúp", "de1#17 → nn#41: để trong tủ", "de1#7 → de2#6: có loại nấm", "de2#17 → de1#17: hạn sử dụng"]
+  });
+  assert.deepEqual(KL.loHinhThuc(K).concat(KL.loiViTri(K)), [], "đáp án lộ vì hình thức, lời giải trỏ vị trí");
+  // câu bốn ý: số ý đúng thay đổi (câu nào cũng hai đúng, hai sai thì biết hai ý là đoán được hai ý kia)
+  assert.ok(new Set(tf4.map((q) => q.a.filter(Boolean).length)).size >= 3, "số ý đúng của các câu bốn ý");
+}
 console.log(n, "câu, ý đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu (" + cu.length + " câu riêng cũ, " + moi.length + " câu riêng Phiên BS4-5-khoahoc), ma trận 10 – 8 – 7 trên " + Object.keys(M).length + " chủ đề.");
 console.log("MATH OK");

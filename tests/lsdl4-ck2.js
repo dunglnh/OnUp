@@ -23,6 +23,10 @@
 // của câu với chữ OCR của sách sau khi bỏ dấu, gộp nguyên âm và gộp các tên riêng nhiều chữ (tên vùng, tên di sản) thành một từ:
 // không có chuỗi 8 từ liền nhau trùng sách; DO_SACH=1 in cả chuỗi 6 từ để xem tay. Không có sách thì bỏ qua bước này. So thêm với
 // mọi đề khác trong data/banks/ (không chuỗi 8 từ nào trùng; DO_KHO=1 in chuỗi 5 từ để xem tay).
+// Phiên RS4-2 (rà soát đợt 2, đọc tay cả 130 câu): 24 câu nữa tính lại từ bảng tra SACH4 chép theo trang sách (độ cao cao nguyên, loại đất và
+// cây trồng, địa danh làm muối, bãi biển, cảng, lễ hội, loại di sản, quê và dân tộc của nhân vật, nơi nổ ra phong trào, bốn tỉnh của Không gian
+// văn hoá Cồng chiêng, mùa mưa, tỉnh, chợ nổi, sản phẩm và ngành công nghiệp của Nam Bộ, số liệu); số ý đúng của câu bốn ý phải thay đổi; đề bài không đặt tên
+// A, B, C, D (trùng nhãn ô chọn); cả kho theo luật chung ở tests/luat-kho.js, thêm loHinhThuc, loiViTri.
 // Chạy: node tests/lsdl4-ck2.js → in MATH OK.
 "use strict";
 const assert = require("assert");
@@ -201,7 +205,7 @@ const VI_DO = { "Cao nguyên Kon Tum": 14.4, "Cao nguyên Pleiku": 13.9, "Cao ng
 const theoNam = (o) => o.slice().sort((a, b) => NAM[a] - NAM[b]);
 
 const CHECKS = [
-  { id: S.de1, has: "lượng mưa trung bình các tháng ở địa điểm A", right: (q) => {
+  { id: S.de1, has: "lượng mưa trung bình các tháng ở một nơi ven biển", right: (q) => {
     const m = docBangMua(q.svg), mua = m.map((v, i) => (v >= 100 ? i + 1 : 0)).filter(Boolean);
     m.forEach((v, i) => assert.ok(Math.abs(v - 100) >= 20, `tháng ${i + 1}: ${v} mm quá gần ngưỡng 100 mm`));
     assert.ok(mua.every((t, i) => i === 0 || t === mua[i - 1] + 1), "mùa mưa là các tháng liền nhau");
@@ -223,6 +227,75 @@ const CHECKS = [
     namCua.set(q, [...new Set(q.o.flatMap(namTrong))]); return q.o.map(yThuTu); } }
 ];
 
+/* ---------- bảng tra của Phiên RS4-2 (số trang là trang in của sách) ---------- */
+const SACH4 = {
+  doCao: { "Kon Tum": 500, "Pleiku": 800, "Đắk Lắk": 500, "Mơ Nông": 800, "Lâm Viên": 1500, "Di Linh": 1000 }, // trang 66: độ cao trung bình (m)
+  thang1: { "Hà": "lạnh", "Minh": "ấm" }, // trang 68: tháng Một ở Bắc Trung Bộ (Hà), ở ven biển Nam Trung Bộ (Minh)
+  datCay: { "đồi núi": ["cà phê", "cao su", "chè"], "đồng bằng ven biển": ["lúa", "mía", "lạc"], "đất badan": ["cao su", "điều", "hồ tiêu"] }, // trang 68, 101
+  bien: { "ruộng muối": ["Sa Huỳnh", "Cà Ná"], "tắm biển": ["Sầm Sơn", "Lăng Cô", "Mỹ Khê", "Non Nước", "Nha Trang"], "cập bến": ["Cửa Lò", "Chân Mây", "Đà Nẵng", "Dung Quất"] }, // trang 74
+  diSan: { "Vườn quốc gia Phong Nha – Kẻ Bàng": "thiên nhiên", "Thành nhà Hồ": "văn hoá vật thể", "Thánh địa Mỹ Sơn": "văn hoá vật thể", "Phố cổ Hội An": "văn hoá vật thể",
+    "Dân ca Ví, Giặm Nghệ Tĩnh": "văn hoá phi vật thể" }, // trang 79
+  leHoi: { "Lễ hội Ka-tê": "Đồng bào Chăm", "Lễ Rước cá Ông": "Ngư dân vùng ven biển", "Lễ hội Đua voi": "Đồng bào các dân tộc ở Buôn Đôn" }, // trang 80–82
+  noiNoRa: { "Phong trào Xô viết Nghệ – Tĩnh": "Bắc Trung Bộ và Nam Trung Bộ", "Phong trào Đồng khởi ở Bến Tre": "Nam Bộ", "Khởi nghĩa Hai Bà Trưng ở Mê Linh": "Đồng bằng Bắc Bộ",
+    "Khởi nghĩa Bắc Sơn ở Lạng Sơn": "Trung du và miền núi phía Bắc" }, // trang 84, 110
+  danToc: { "Đinh Núp": "Ba Na", "Phan Bội Châu": "Kinh", "Trần Phú": "Kinh", "Võ Nguyên Giáp": "Kinh" }, // trang 84, 87
+  que: { "Bác Hồ": "Nghệ An", "Anh hùng Núp": "Gia Lai", "Huỳnh Thúc Kháng": "Đà Nẵng", "Võ Nguyên Giáp": "Quảng Trị" }, // trang 85–87; Võ Nguyên Giáp: xã Lệ Thuỷ, tên tỉnh từ tháng 7/2025
+  ghiDanh: { "Quần thể di tích Cố đô Huế": 1993, "Vịnh Hạ Long": 1994, "Phố cổ Hội An": 1999, "Thánh địa Mỹ Sơn": 1999, "Vườn quốc gia Phong Nha – Kẻ Bàng": 2003, "Hoàng thành Thăng Long": 2010,
+    "Thành nhà Hồ": 2011, "Tràng An": 2014 }, // năm UNESCO ghi danh; trang 88: Huế là di sản đầu tiên
+  cong: { tinh: ["Quảng Ngãi", "Gia Lai", "Đắk Lắk", "Lâm Đồng"], danToc: ["Ê Đê", "Gia Rai", "Ba Na", "Mạ", "Xơ Đăng", "Cơ Ho", "Mnông"] }, // trang 96
+  muaMua: [5, 11], // trang 101: mùa mưa ở Nam Bộ từ tháng 5 đến tháng 11
+  sanPham: { "Nuôi trồng thuỷ sản": ["cá tra", "cá ba sa", "tôm"], "Trồng cây ăn quả": ["sầu riêng", "chôm chôm", "xoài", "dừa", "cam", "quýt"], "Trồng cây công nghiệp": ["cao su", "điều", "hồ tiêu"],
+    "Chăn nuôi": ["lợn", "gà", "vịt"] }, // trang 103, 104
+  nganh: [["may áo", "dệt may"], ["giàn khoan", "khai thác dầu khí"], ["phân bón, thuốc trừ sâu", "hoá chất"]], // trang 105
+  tinhNamBo: ["Thành phố Hồ Chí Minh", "Đồng Nai", "Tây Ninh", "Đồng Tháp", "Vĩnh Long", "An Giang", "Cần Thơ", "Cà Mau"], // trang 104, từ tháng 7/2025
+  choNoi: ["Cái Răng", "Phong Điền", "Phụng Hiệp", "Ngã Năm", "Cái Bè", "Trà Ôn"], // trang 108
+  soLieu: [["khoảng ___ triệu người", 27], ["hơn ___ năm tuổi", 300], ["dài khoảng ___ km", 250]], // trang 72, 113, 117
+  doSau: [3, 12], // trang 117: độ sâu của Địa đạo Củ Chi (m)
+  viDo: { "Hà Nội": 21, "Huế": 16.5, "Thành phố Hồ Chí Minh": 10.8 } // vĩ độ gần đúng
+};
+// lựa chọn duy nhất khớp bảng; không khớp hay khớp nhiều lựa chọn thì báo
+const chon = (q, f) => { const d = q.o.filter(f); return d.length === 1 ? d[0] : `khớp ${d.length} lựa chọn: ${d.join(" | ")}`; };
+const nhomCua = (bang, ds) => Object.keys(bang).filter((k) => ds.every((t) => bang[k].includes(t)));
+const nganhCua = (cau) => { const d = SACH4.nganh.filter(([v]) => cau.includes(v)); assert.equal(d.length, 1, "nhận ra một ngành: " + cau); return d[0][1]; };
+CHECKS.push(
+  { id: S.de1, has: "Mỗi ý sau về địa hình vùng Bắc Trung Bộ", right: (q) => { // ý a “đều cao như nhau”; độ cao ghi ở lời giải theo bảng
+    const cao = [...q.x.matchAll(/cao nguyên (\p{Lu}[\p{L} ]+?) cao khoảng ([\d ]+) m/gu)]; assert.equal(cao.length, 2, "lời giải ghi độ cao của hai cao nguyên");
+    cao.forEach(([, ten, h]) => assert.equal(val(h), SACH4.doCao[ten], "độ cao cao nguyên " + ten));
+    return [new Set(Object.values(SACH4.doCao)).size === 1, true, false, true]; } },
+  { id: S.pool, has: "Vào tháng Một, bạn Hà ở Bắc Trung Bộ và bạn Minh ở ven biển Nam Trung Bộ", right: (q) => chon(q, (o) => Object.entries(SACH4.thang1).every(([ban, troi]) =>
+    (new RegExp(`(?:${ban}|Cả hai bạn): trời (?:vẫn |đều )?(lạnh|ấm|nóng)`).exec(o) || [])[1] === troi)) },
+  { id: S.pool, has: "Nhà bạn Hải có đất ở vùng đồi núi, nhà bạn Ngọc có đất ở đồng bằng ven biển", right: (q) => chon(q, (o) => {
+    const m = /^Nhà Hải trồng (.+), nhà Ngọc trồng (.+)$/.exec(o) || /^Cả nhà Hải và nhà Ngọc đều trồng (.+)$/.exec(o);
+    return SACH4.datCay["đồi núi"].includes(m[1]) && SACH4.datCay["đồng bằng ven biển"].includes(m[2] || m[1]); }) },
+  { id: S.de1, has: "ở phía bắc khu vực Đông Nam Bộ có nhiều đất badan", right: (q) => chon(q, (o) => SACH4.datCay["đất badan"].includes(o.replace("Cây ", ""))) },
+  { id: S.de1, has: "Nối mỗi cảnh với nhóm địa danh", right: (q) => q.l.map((l) => { const k = Object.keys(SACH4.bien).find((c) => l.includes(c)); return chon({ o: q.r }, (r) => r.split(", ").every((d) => SACH4.bien[k].includes(d))); }) },
+  { id: S.de1, has: "Nối mỗi nhóm sản phẩm với hoạt động sản xuất", right: (q) => q.l.map((l) => nhomCua(SACH4.sanPham, l.toLowerCase().split(", ")).join(" | ")) },
+  { id: S.pool, has: "một thùng trái cây trồng nhiều ở quê mình", right: (q) => chon(q, (o) => o.toLowerCase().split(", ").every((v) => SACH4.sanPham["Trồng cây ăn quả"].includes(v))) },
+  { id: S.de2, has: "Nối mỗi lễ hội ở vùng Bắc Trung Bộ", right: (q) => q.l.map((l) => SACH4.leHoi[l]) },
+  { id: S.de1, has: "Mỗi ý sau về các di sản thế giới", right: (q) => q.o.map((s) => { const m = /^(.+?)(?: đều)? là (?:một )?di sản (.+)\.$/.exec(s); return m[1].split(" và ").every((d) => { assert.ok(SACH4.diSan[d], "chưa có trong bảng: " + d); return SACH4.diSan[d] === m[2]; }); }) },
+  { id: S.de2, has: "Phong trào yêu nước nào dưới đây nổ ra ở vùng", right: (q) => chon(q, (o) => { assert.ok(SACH4.noiNoRa[o], "chưa có trong bảng: " + o); return q.q.includes("vùng " + SACH4.noiNoRa[o]); }) },
+  { id: S.de2, has: "các tấm gương yêu nước đều là người Kinh", right: (q) => { assert.ok(q.x.includes("người " + SACH4.danToc[q.o[0]])); return chon(q, (o) => SACH4.danToc[o] !== "Kinh"); } },
+  { id: S.pool, has: "đến thăm xã Kim Liên", right: (q) => chon(q, (o) => q.q.includes(`(tỉnh ${SACH4.que[o]})`)) },
+  { id: S.pool, has: "Quần thể di tích Cố đô Huế có điểm gì nổi bật", right: (q) => {
+    const hue = SACH4.ghiDanh["Quần thể di tích Cố đô Huế"]; assert.ok(q.x.includes("ghi danh năm " + hue), "lời giải ghi năm " + hue);
+    return Object.values(SACH4.ghiDanh).every((y) => y >= hue) ? "Được ghi danh sớm nhất" : "?"; } },
+  { id: S.pool, has: "cùng đi tham quan Cố đô Huế. Mỗi bạn đi theo hướng nào", right: (q) => {
+    const huong = (noi) => (SACH4.viDo[noi] > SACH4.viDo["Huế"] ? "phía nam" : "phía bắc"), o = [...q.q.matchAll(/bạn (\p{L}+) ở (Hà Nội|Thành phố Hồ Chí Minh)/giu)].map((m) => [m[1], huong(m[2])]);
+    return o.map(([ban, h]) => `${ban} đi về ${h}`).join(", "); } },
+  { id: S.pool, has: "Bạn nào sống ở nơi thuộc Không gian văn hoá Cồng chiêng Tây Nguyên", right: (q) => {
+    assert.ok(q.x.includes(SACH4.cong.tinh.join(", ")), "lời giải ghi đủ bốn tỉnh");
+    return chon(q, (o) => { const m = /, người (.+) ở (?:tỉnh|thành phố) (.+)$/.exec(o); return SACH4.cong.danToc.includes(m[1]) && SACH4.cong.tinh.includes(m[2]); }); } },
+  { id: S.pool, has: "Mỗi ý sau về khí hậu vùng Nam Bộ", right: (q) => { // ý a: tháng có mưa lớn; ý d: tháng ít mưa
+    const mua = (s) => { const th = +/tháng (\d+)/i.exec(s)[1]; return th >= SACH4.muaMua[0] && th <= SACH4.muaMua[1]; };
+    assert.ok(q.x.includes(`tháng ${SACH4.muaMua.join(" – ")}`)); return [mua(q.o[0]), false, false, !mua(q.o[3])]; } },
+  { id: S.pool, has: "Bố mẹ An làm việc trong những ngành công nghiệp nào", right: (q) => { const [me, bo] = q.q.split(". "); return `Mẹ: ${nganhCua(me)}. Bố: ${nganhCua(bo)}`; } },
+  { id: S.pool, has: "Nhà máy này thuộc ngành công nghiệp nào?", right: (q) => { const n = nganhCua(q.q); return n[0].toUpperCase() + n.slice(1); } },
+  { id: S.pool, has: "Tỉnh nào dưới đây thuộc vùng Nam Bộ?", right: (q) => chon(q, (o) => SACH4.tinhNamBo.includes(o)) },
+  { id: S.pool, has: "Chợ nào dưới đây là một chợ nổi lớn ở Nam Bộ?", right: (q) => chon(q, (o) => SACH4.choNoi.includes(o.replace("Chợ ", ""))) },
+  { id: S.pool, has: "Các đường hầm của Địa đạo Củ Chi được đào ở độ sâu", right: (q) => chon(q, (o) => { const m = /^Từ (\d+) m đến (\d+) m/.exec(o); return m && +m[1] === SACH4.doSau[0] && +m[2] === SACH4.doSau[1]; }) },
+  ...SACH4.soLieu.map(([has, so]) => ({ id: has.includes("tuổi") ? S.pool : S.de2, has, right: () => String(so) }))
+);
+
 const p = bank(S.pool), d1 = bank(S.de1), d2 = bank(S.de2);
 assert.ok(p && d1 && d2, "thiếu đề");
 assert.deepEqual(p.pool.from, [S.de1, S.de2], "from là Đề 1 và Đề 2");
@@ -242,15 +315,29 @@ CHECKS.forEach((c) => {
   const want = c.right(q);
   if (q.type === "tf4") assert.deepEqual(q.a, want, at + ": ý đúng, ý sai");
   else if (q.type === "order") assert.deepEqual(q.o, want, at + ": thứ tự " + JSON.stringify(q.o) + ", xếp được " + JSON.stringify(want));
+  else if (q.type === "match") assert.deepEqual(q.r.slice(0, q.l.length), want, at + ": ô nối");
+  else if (q.type === "fill") assert.equal(q.ans[0], want, at + ": đáp án điền");
   else { assert.equal(q.o[0], want, at + ": đáp án " + JSON.stringify(q.o[0]) + ", đọc được " + JSON.stringify(want)); assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng"); }
   checked.add(q); n++;
 });
-// câu tính số năm: đáp án = năm lớn nhất − năm nhỏ nhất ghi trong đề, lời giải ghi đúng phép trừ
+// câu tính số năm: đáp án = năm lớn nhất − năm nhỏ nhất, lời giải ghi đúng phép trừ. Đề ghi cả hai năm, hoặc một năm và một mốc phải nhớ từ bài học
+// (NHO: năm của mốc, trang in của sách; Phiên RS4-2)
+const NHO = { "Một năm sau Cách mạng tháng Tám": 1945 + 1, "Không gian văn hoá Cồng chiêng Tây Nguyên được ghi danh sau đó": 2005 }; // trang 85, 97
 kho.filter((q) => q.type === "num").forEach((q) => {
-  const nam = (q.q.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || []).map(Number), a = Math.max(...nam), b = Math.min(...nam);
-  assert.ok(nam.length >= 2 && q.unit === "năm", "câu số năm ghi hai năm và đơn vị năm: " + q.q.slice(0, 50));
+  const ghi = (q.q.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || []).map(Number), nho = Object.keys(NHO).filter((k) => q.q.includes(k)).map((k) => NHO[k]), nam = ghi.concat(nho), a = Math.max(...nam), b = Math.min(...nam);
+  // câu tính tuổi lúc ra đi: năm về nước − năm sinh − số năm ở nước ngoài (sách trang 86: “Sau 30 năm…”, về nước năm 1941)
+  const xa = q.q.match(/Sau (\d+) năm xa Tổ quốc, Người trở về nước vào năm 1941/);
+  if (xa) {
+    assert.ok(ghi.length === 2 && xa[1] === "30" && q.unit === "tuổi", "câu tính tuổi: " + q.q.slice(0, 50));
+    assert.equal(q.ans, a - b - xa[1], "tính lại số tuổi: " + q.q.slice(0, 50));
+    assert.ok(q.x.includes(`${a} − ${b} = ${a - b}`) && q.x.includes(`${a - b} − ${xa[1]} = ${q.ans}`), "lời giải ghi hai phép trừ");
+    checked.add(q); n++;
+    return;
+  }
+  assert.ok(nam.length === 2 && ghi.length >= 1 && q.unit === "năm", "câu số năm có hai mốc và đơn vị năm: " + q.q.slice(0, 50));
   assert.equal(q.ans, a - b, "tính lại số năm: " + q.q.slice(0, 50));
   assert.ok(q.x.includes(`${a} − ${b} = ${a - b}`), "lời giải ghi phép trừ " + `${a} − ${b}`);
+  nho.forEach((y) => assert.ok(!q.q.includes(String(y)) && q.x.includes("năm " + y), "lời giải nói năm phải nhớ: " + y));
   checked.add(q); n++;
 });
 kho.filter((q) => q.svg || q.type === "num" || q.type === "order" || (q.type === "tf4" && /trước khi|cách nhau/.test(q.o.join(" ")))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
@@ -367,17 +454,13 @@ const ten = new Map();
 [S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("lsdl4-ck2-", "") + "#" + (i + 1))));
 const r = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + r.chuLo.join("\n"));
-// đã xem (Phiên N16b): “cao nguyên” ở các câu kia là tên vùng, tên cao nguyên (vùng cao nguyên, cao nguyên Mơ Nông…), không cho biết
-// phần nào của mặt cắt là cao nguyên; “phía tây” ở các câu kia nói về địa hình, vị trí của cả vùng, không nói chùa Thiên Mụ ở phía nào
-// Kinh thành; “Đinh Núp” ở de1#7 chỉ là một lựa chọn sai (tên người), không cho biết ông là người dân tộc nào.
-// đã xem (Phiên BS4-lsdl, thêm cặp cùng chủ đề của đề “Ôn chủ đề”; 55 câu riêng mới không có dòng nào): “cao nguyên” ở ý b của de1#1
-// (đi về phía tây gặp đồi núi và cao nguyên) và tên các cao nguyên ở de2#1 không cho biết phần nào của mặt cắt là cao nguyên (phía tây
-// của mặt cắt có cả dãy núi); “Sông Đồng Nai” ở de2#15 chỉ là một lựa chọn sai, không cho biết sông chảy qua khu vực nào.
+// đã xem (Phiên N16b, xem lại ở Phiên RS4-2): “cao nguyên” ở các câu kia là tên vùng, tên cao nguyên (vùng cao nguyên, cao nguyên Mơ Nông…), nơi
+// rừng ngập mặn không mọc: không câu nào cho biết phần nào của mặt cắt là cao nguyên. “Cây công nghiệp” ở de1#17 là ô thừa của câu nối. “Đinh Núp”
+// ở de1#7 chỉ là một lựa chọn sai, không cho biết ông là người dân tộc nào. “Bác Hồ” ở hai câu kia không nói quê ở Kim Liên.
 const DA_XEM = [
-  "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên", "de1#14 → ngau-nhien#1: Cao nguyên",
-  "de2#1 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên", "de2#17 → ngau-nhien#1: Cao nguyên",
-  "ngau-nhien#1 → ngau-nhien#10: Phía tây", "de1#1 → ngau-nhien#10: Phía tây", "de2#1 → ngau-nhien#10: Phía tây", "de2#13 → ngau-nhien#10: Phía tây",
-  "de2#15 → ngau-nhien#15: Sông Đồng Nai", "de1#7 → de2#8: Đinh Núp"
+  "ngau-nhien#26 → ngau-nhien#1: Cao nguyên", "ngau-nhien#62 → ngau-nhien#1: Cao nguyên", "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên",
+  "de1#14 → ngau-nhien#1: Cao nguyên", "de2#1 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên", "de1#17 → ngau-nhien#3: Cây công nghiệp",
+  "ngau-nhien#39 → ngau-nhien#41: Bác Hồ", "de1#20 → ngau-nhien#41: Bác Hồ", "de1#7 → de2#8: Đinh Núp"
 ];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
@@ -427,6 +510,30 @@ if (fs.existsSync(SACH)) {
   const bao = (k) => kho.flatMap((q) => chu(q).flatMap((s) => trung(s, k).map((c) => `${ten.get(q)}: ${c}`)));
   if (process.env.DO_KHO) console.log("Chuỗi 5 từ trùng đề khác (xem tay):\n" + [...new Set(bao(5))].join("\n"));
   assert.deepEqual([...new Set(bao(8))], [], "chuỗi 8 từ trùng đề khác trong data/banks/");
+}
+/* ---------- luật chung của các phiên rà soát (Phiên RS4-2; các bước ở đầu tests/luat-kho.js) ---------- */
+{
+  const L = require("./luat-kho.js"), K = L.moKho(BANKS, "lsdl4-ck2");
+  L.soatKho(K, {
+    // tên chung của bài, có ở nhiều câu cùng chủ đề
+    cumChung: ["cao nguyên", "đánh cồng chiêng", "cồng chiêng là"],
+    // tên vùng, tên người, tên di sản, danh hiệu: mỗi tên tính là một từ
+    gop: ["Bắc Trung Bộ và Nam Trung Bộ", "Trung du và miền núi phía Bắc", "đồng bằng sông Cửu Long", "Đông Nam Bộ", "Thành phố Hồ Chí Minh", "Hồ Chí Minh", "Nguyễn Tất Thành", "Nguyễn Thị Định", "Nguyễn Trung Trực", "Trương Định",
+      "Tôn Thất Thuyết", "Huỳnh Thúc Kháng", "Anh hùng Lực lượng vũ trang nhân dân", "Anh hùng giải phóng dân tộc", "Bình Tây Đại Nguyên soái", "Không gian văn hoá Cồng chiêng Tây Nguyên", "Lễ hội Cồng chiêng Tây Nguyên",
+      "Kinh thành Huế", "Cố đô Huế"],
+    // câu nói trích nguyên văn, tên bốn tỉnh, cách gọi sự kiện
+    boQua: [TRICH[0], "Quảng Ngãi, Gia Lai, Đắk Lắk, Lâm Đồng", "ra đi tìm đường cứu nước", "cuộc phản công quân Pháp ở", "kháng chiến chống Mỹ, cứu nước", "Mỗi ý sau đúng hay sai"],
+    // đã xem (Phiên RS4-2), câu kia không cho biết đáp án: cảng Chân Mây, Dung Quất và nhà máy thuỷ điện ở vùng khác, không nói Thành phố Hồ Chí Minh là
+    // trung tâm gì; Đinh Núp chỉ là tên ở một lựa chọn sai; các dòng còn lại chỉ chung vài chữ thường gặp
+    daXem: ["de1#3 → de1#23: có cảng biển", "de1#4 → de1#23: nhiều nhà máy", "de1#7 → de2#8: đinh núp", "de2#15 → de1#16: đổ ra biển", "nn#39 → nn#41: bác hồ", "nn#42 → de1#9: của nước ta", "nn#79 → nn#77: nên địch khó"]
+  });
+  assert.deepEqual(L.loHinhThuc(K), [], "chỉ đáp án đúng có dấu phẩy, viết hoa chữ đầu");
+  assert.deepEqual(L.loiViTri(K), [], "lời giải trỏ vị trí của lựa chọn");
+  // câu bốn ý: có câu một, hai, ba ý đúng; không quá nửa số câu cùng có hai ý đúng (biết hai ý là đoán được hai ý kia)
+  const soDung = tf4.map((q) => q.a.filter(Boolean).length);
+  assert.ok([1, 2, 3].every((k) => soDung.includes(k)) && 2 * soDung.filter((k) => k === 2).length <= soDung.length, "số ý đúng của các câu bốn ý: " + soDung.join(", "));
+  // app ghi A, B, C, D ở đầu các lựa chọn, nên đề bài không gọi sông, bạn, nơi chốn bằng các chữ đó
+  kho.forEach((q) => assert.ok(!/(?<![\p{L}\d'’.])[A-D](?![\p{L}\d'’])/u.test(q.q), "tên A, B, C, D trong đề bài: " + q.q));
 }
 console.log(n, "câu đã tính lại hoặc đọc lại hình; kho " + kho.length + " câu (" + cu.length + " câu riêng cũ, " + moi.length + " câu riêng Phiên BS4-lsdl), ma trận 10 – 8 – 7 trên " + Object.keys(M).length + " chủ đề.");
 console.log("MATH OK");
