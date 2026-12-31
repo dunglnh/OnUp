@@ -448,7 +448,7 @@ const CHECKS = [
     const dung_ = `${18} ÷ ${75} % =`; assert.ok(eq(tinhPhim(tachPhim(dung_)), phanTram(18, 75)));
     q.o.slice(1).forEach((o) => { let v = null; try { v = tinhPhim(tachPhim(o)); } catch (e) { v = null; } assert.ok(!v || !eq(v, phanTram(18, 75)), "lựa chọn sai cho cùng kết quả: " + o); });
     return dung_; } },
-  { has: "Bạn Tuấn bấm lần lượt các phím như hình dưới đây để tìm tỉ số phần trăm của hai số. Màn hình hiện số ___.", right: (q) => { const k = docPhim(q); assert.ok(k.includes("÷") && k.includes("%"), "dãy phím tìm tỉ số phần trăm"); return tinhPhim(k); } },
+  { has: "Bạn Tuấn bấm lần lượt các phím như hình dưới đây. Màn hình hiện số ___.", right: (q) => { const k = docPhim(q); assert.ok(k.includes("÷") && k.includes("%"), "dãy phím tìm tỉ số phần trăm"); return tinhPhim(k); } },
   /* Thể tích của một hình (Bài 45) */
   { has: "Người ta dùng các hình lập phương nhỏ như nhau xếp kín (không có chỗ trống) thành hình hộp chữ nhật dưới đây.", right: (q) => { const h = docKhoi(q); assert.equal(h.length, 1); assert.ok(h[0].cot.every((x) => x === h[0].cot[0]), "hình hộp chữ nhật"); return F(h[0].so); } },
   { has: "Hai hình A, B dưới đây gồm các hình lập phương nhỏ bằng nhau, xếp kín, không có chỗ trống. Mỗi ý sau đúng hay sai?", right: (q) => {
@@ -526,8 +526,8 @@ const CHECKS = [
   { has: "Một hình lập phương có diện tích toàn phần là 726 cm². Thể tích của hình lập phương đó là", right: () => { const mat = div(F(726), F(6)), a = Math.round(Math.sqrt(toNum(mat))); assert.ok(eq(F(a * a), mat), "diện tích một mặt là số chính phương"); return ghi(V(a, a, a), "cm³"); } },
   /* Phiên BS5-toan-tv: 38 câu riêng bổ sung cho 9 chủ đề dưới 10 câu chấm tự động (ô ghi ở THEM, phần ma trận bên dưới) */
   // Tỉ lệ bản đồ
-  { has: "Trên một bản đồ, độ dài 1 cm ứng với 40 m trên thực tế. Bản đồ đó có tỉ lệ là", right: (q) => {
-    const dung_ = ti(1, thou(String(nguyen(doi("40 m", "cm"))))); q.o.slice(1).forEach((o) => assert.notEqual(o, dung_)); return dung_; } },
+  { has: "Trên một bản đồ, đoạn thẳng dài 2 cm ứng với 500 m trên thực tế. Bản đồ đó có tỉ lệ là", right: (q) => {
+    const dung_ = ti(1, thou(String(nguyen(div(doi("500 m", "cm"), F(2)))))); q.o.slice(1).forEach((o) => assert.notEqual(o, dung_)); return dung_; } },
   { has: "Quãng đường từ bến xe đến khu du lịch dài 36 km.", right: (q) => {
     assert.ok(q.q.includes("bản đồ thứ nhất có tỉ lệ 1 : 400 000, bản đồ thứ hai có tỉ lệ 1 : 1 200 000"));
     const a = div(doi("36 km", "cm"), fr("400 000")), b = div(doi("36 km", "cm"), fr("1 200 000")); assert.notEqual(cmp(a, b), 0);
@@ -537,42 +537,39 @@ const CHECKS = [
   { has: "Thùng thứ nhất có nhiều hơn thùng thứ hai 28 l dầu. Người ta đổ thêm vào mỗi thùng 5 l dầu", right: () => sub(hieuTi(28, 3, 5)[0], F(5)),
     more: (q) => assert.ok(q.q.includes("thùng thứ hai bằng 3/5 số dầu ở thùng thứ nhất")) },
   // Tìm tỉ số phần trăm của hai số (thương lấy bốn chữ số ở phần thập phân như sách: cắt bớt, không làm tròn)
-  { has: "đội A sút 50 quả phạt đền, vào lưới 39 quả; đội B sút 40 quả, vào lưới 31 quả.", right: () => {
-    const a = phanTram(39, 50), b = phanTram(31, 40); return cmp(a, b) > 0 ? "Đội A" : cmp(a, b) < 0 ? "Đội B" : "Hai đội như nhau"; } },
+  { has: "Gieo 150 hạt đỗ thì có 117 hạt nảy mầm, gieo 120 hạt ngô thì có 99 hạt nảy mầm.", right: () => { // loại có ít hạt nảy mầm hơn lại có tỉ số cao hơn: so số hạt thì chọn sai
+    const a = phanTram(117, 150), b = phanTram(99, 120); assert.ok(117 > 99 && cmp(a, b) < 0); return cmp(a, b) > 0 ? "Hạt đỗ" : cmp(a, b) < 0 ? "Hạt ngô" : "Hai loại hạt như nhau"; } },
   { has: "Một đội văn nghệ có 30 bạn, trong đó có 19 bạn nữ.", right: () => mul(F(Math.floor((19 * 10000) / 30), 10000), F(100)),
     more: (q) => assert.ok(q.q.includes("phần thập phân của thương chỉ lấy bốn chữ số")) },
   { has: "Mỗi phép tính dưới đây có kết quả là tỉ số phần trăm nào?", right: (q) => {
     const P = (r) => { assert.ok(/^\d+(,\d+)?%$/.test(r), "ô phải: " + r); return fr(r.slice(0, -1)); }, tinh = (l) => ev(l.replace(/%/g, ""));
     return q.l.map((l) => { const m = q.r.filter((r) => eq(P(r), tinh(l))); assert.equal(m.length, 1, "ô " + l + " bằng đúng một ô phải"); return m[0]; }); },
     more: (q) => q.r.slice(q.l.length).forEach((r) => assert.ok(q.l.every((l) => !eq(fr(r.slice(0, -1)), ev(l.replace(/%/g, "")))), "ô thừa bằng một ô trái")) },
-  { has: "Theo kế hoạch, một đội công nhân phải sửa 1 500 m đường. Sau hai tuần, đội đã sửa được 1 320 m đường.", right: () => phanTram(fr("1 320"), fr("1 500")) },
+  { has: "Một cuốn truyện dày 160 trang. Bình đã đọc được 116 trang.", right: () => phanTram(116, 160) },
   { has: "Thư viện của trường có 250 quyển sách, gồm 115 quyển truyện, 85 quyển sách khoa học", right: (q) => {
     const ca = 250, truyen = 115, khoaHoc = 85, thamKhao = ca - truyen - khoaHoc;
     return [eq(soSau(q.o[0], "chiếm"), phanTram(khoaHoc, ca)), eq(soSau(q.o[1], "chiếm"), phanTram(truyen, ca)), eq(soSau(q.o[2], "có"), F(thamKhao)), eq(soSau(q.o[3], "chiếm"), phanTram(thamKhao, ca))]; },
     more: (q) => assert.ok(/^Số sách khoa học/.test(q.o[0]) && /^Số truyện/.test(q.o[1]) && /^Thư viện có/.test(q.o[2]) && /^Số sách tham khảo/.test(q.o[3])) },
   { has: "Một hộp có 40 quả bóng, trong đó có 25 quả bóng xanh. Số bóng xanh chiếm 62,5% số bóng trong hộp.", right: () => eq(phanTram(25, 40), fr("62,5")) },
   // Máy tính cầm tay
-  { has: "Để tính 3 456 : 12 bằng máy tính cầm tay, ta bấm lần lượt các phím nào?", right: (q) => {
-    const dung_ = "3 456 ÷ 12 ="; assert.ok(eq(tinhPhim(tachPhim(dung_)), ev("3 456 : 12")));
-    q.o.slice(1).forEach((o) => assert.ok(!eq(tinhPhim(tachPhim(o)), ev("3 456 : 12")), "lựa chọn sai cho cùng kết quả: " + o)); return dung_; } },
+  { has: "Bạn Tú tính được 3 456 : 12 = 288. Tú dùng máy tính cầm tay để thử lại.", right: (q) => { // thử lại phép chia: thương nhân số chia bằng số bị chia
+    assert.ok(eq(ev("3 456 : 12"), F(288))); return motLuaChon(q, (o) => eq(tinhPhim(tachPhim(o)), fr("3 456"))); } },
   { has: "Bạn Linh dùng máy tính cầm tay để tính hiệu của hai số và bấm các phím theo thứ tự như hình dưới đây.", right: (q) => { const k = docPhim(q); assert.ok(k.includes("−"), "dãy phím tính hiệu"); return tinhPhim(k); } },
-  { has: "Để tính 12% của 350 bằng máy tính cầm tay, ta bấm lần lượt các phím nào?", right: (q) => {
-    const dung_ = "350 × 12 % ="; assert.ok(eq(tinhPhim(tachPhim(dung_)), giaTri(350, 12)));
-    q.o.slice(1).forEach((o) => { let v = null; try { v = tinhPhim(tachPhim(o)); } catch (e) { v = null; } assert.ok(!v || !eq(v, giaTri(350, 12)), "lựa chọn sai cho cùng kết quả: " + o); });
-    return dung_; } },
-  { has: "Để tìm tỉ số phần trăm của 21 và 60, bạn Mai bấm lần lượt các phím 21 × 60 % = trên máy tính cầm tay.", right: () => eq(tinhPhim(tachPhim("21 × 60 % =")), phanTram(21, 60)) },
+  { has: "Bạn Vy bấm lần lượt các phím 1 2 5 × ? = trên máy tính cầm tay thì màn hình hiện 1 000.", right: (q) => motLuaChon(q, (o) => eq(tinhPhim(tachPhim("125 × " + /^phím (\d)$/.exec(o)[1] + " =")), F(1000))) },
+  // máy tính đơn giản tính theo thứ tự nhập (tr. 24–25): (30 + 8) × 5, không phải 30 + 8 × 5
+  { has: "Máy tính cầm tay của Nam tính ngay phép tính nào được nhập trước. Nam bấm lần lượt 30 + 8 × 5 =", right: () => eq(ev("(30 + 8) × 5"), ev("30 + 8 × 5")) },
   { has: "Bấm lần lượt các phím 943 ÷ 23 = trên máy tính cầm tay thì màn hình hiện số ___.", right: () => tinhPhim(tachPhim("943 ÷ 23 =")) },
-  { has: "Bạn Tâm bấm lần lượt các phím 450 000 × 7 % = trên máy tính cầm tay và màn hình hiện 31 500.", right: () => {
-    assert.ok(eq(tinhPhim(tachPhim("450 000 × 7 % =")), fr("31 500"))); return "Giá trị 7% của 450 000"; } },
+  { has: "Bạn Tâm dùng máy tính cầm tay để tính 5 639 + 1 284 nhưng màn hình hiện 4 355.", right: (q) => motLuaChon(q, (o) => { const m = /^Bấm phím (−|×|÷) thay cho phím \+$/.exec(o);
+    assert.ok(m || o === "Nhập số 1 284 trước số 5 639", "lựa chọn lạ: " + o); return eq(tinhPhim(tachPhim(m ? `5 639 ${m[1]} 1 284 =` : "1 284 + 5 639 =")), fr("4 355")); }) },
   // Thể tích của một hình (thể tích hình ghép bằng tổng thể tích các hình; xếp hình hộp chữ nhật từ hình lập phương nhỏ cạnh 1 cm)
-  { has: "Ghép hình X gồm 8 hình lập phương nhỏ với hình Y gồm 7 hình lập phương nhỏ như thế, ta được hình Z.", right: (q) => 8 + 7 === nguyen(soSau(q.q, "thể tích của")) },
+  { has: "Hình A gồm 10 hình lập phương nhỏ cạnh 1 cm. Hình B gồm 10 hình lập phương nhỏ cạnh 2 cm.", right: () => eq(mul(F(10), V(1, 1, 1)), mul(F(10), V(2, 2, 2))) },
   { has: "Bạn Hoa có 30 hình lập phương nhỏ cạnh 1 cm.", right: () => div(F(30), mul(F(5), F(3))), more: (q) => assert.ok(q.q.includes("chiều dài 5 cm, chiều rộng 3 cm")) },
   // Xăng-ti-mét khối, đề-xi-mét khối
   { has: "Số đo 52,07 dm³ đọc là", right: (q) => { q.o.slice(1).forEach((o) => assert.notEqual(o, docSoDo("52,07 dm³"))); return docSoDo("52,07 dm³"); } },
   { has: "So sánh hai số đo 3,2 dm³ và 3 020 cm³. Cách viết nào dưới đây đúng?", right: () => { const c = cmp(doi("3,2 dm³", "cm³"), doi("3 020 cm³", "cm³")); return "3,2 dm³ " + (c > 0 ? ">" : c < 0 ? "<" : "=") + " 3 020 cm³"; } },
   { has: "7,2 dm³ : 3 = ___ dm³", right: () => div(doi("7,2 dm³", "dm³"), F(3)) },
-  { has: "Một hộp phấn có thể tích 0,75 dm³.", right: () => doi("0,75 dm³", "cm³") },
-  { has: "Số đo nào dưới đây bằng 800 cm³?", right: (q) => motLuaChon(q, (o) => eq(doi(o, "cm³"), F(800))) },
+  { has: "Một hộp phấn có thể tích 0,58 dm³.", right: () => doi("0,58 dm³", "cm³") },
+  { has: "Số đo nào dưới đây bằng 70 cm³?", right: (q) => motLuaChon(q, (o) => eq(doi(o, "cm³"), F(70))) },
   { has: "2,05 dm³ = 2 500 cm³", right: () => eq(doi("2,05 dm³", "cm³"), fr("2 500")) },
   // Hình khai triển
   { has: "Tấm bìa nào dưới đây không gấp được thành một hình lập phương?", right: (q) => {
@@ -580,7 +577,7 @@ const CHECKS = [
     return motLuaChon({ o: ts.map((t) => t.ten) }, (n) => gap(ts.find((t) => t.ten === n).o) === null); } },
   { has: "Bạn Hùng muốn làm một chiếc hộp không có nắp dạng hình lập phương bằng bìa.", right: () => (6 - 1) + " hình vuông" },
   // Diện tích xung quanh, diện tích toàn phần của hình lập phương
-  { has: "Một chiếc hộp dạng hình lập phương có cạnh 1,2 dm. Tính diện tích xung quanh", right: () => mul(mul(fr("1,2"), fr("1,2")), F(4)) },
+  { has: "Một chiếc hộp dạng hình lập phương có cạnh 1,3 dm. Tính diện tích xung quanh", right: () => mul(mul(fr("1,3"), fr("1,3")), F(4)) },
   { has: "Hình lập phương có cạnh 5 dm thì có diện tích toàn phần là 100 dm².", right: () => eq(Stp(5, 5, 5), F(100)) },
   { has: "Người ta sơn tất cả các mặt của một khối gỗ dạng hình lập phương có cạnh 0,4 m.", right: () => Stp("0,4", "0,4", "0,4") },
   { has: "Mỗi hình lập phương dưới đây có diện tích xung quanh là bao nhiêu?", right: (q) => {
@@ -590,10 +587,8 @@ const CHECKS = [
   { has: "Tính diện tích toàn phần của hình lập phương dưới đây.", right: (q) => { const h = docHop(q); assert.ok(h.lapPhuong); assert.equal(q.unit, h.u + "²"); return Stp(h.dai, h.dai, h.dai); } },
   { has: "Một hình lập phương có diện tích xung quanh là 49 cm². Tính diện tích một mặt", right: () => div(F(49), F(4)) },
   // Thể tích của hình lập phương
-  { has: "Một khối gỗ dạng hình lập phương có cạnh 9 dm. Một khối gỗ khác dạng hình hộp chữ nhật", right: (q) => {
-    assert.ok(q.q.includes("chiều dài 14 dm, chiều rộng 6 dm và chiều cao 8 dm")); const a = V(9, 9, 9), b = V(14, 6, 8); assert.notEqual(cmp(a, b), 0);
-    return (cmp(a, b) > 0 ? "Khối lập phương" : "Khối hộp chữ nhật") + ", lớn hơn " + ghi(cmp(a, b) > 0 ? sub(a, b) : sub(b, a), "dm³"); } },
-  { has: "Một hình lập phương có cạnh 7 cm. Nếu tăng cạnh của hình lập phương đó thêm 1 cm", right: () => eq(sub(V(8, 8, 8), V(7, 7, 7)), F(169)) },
+  { has: "những viên nến dạng hình lập phương cạnh 2 cm. Với 2,64 dm³ sáp", right: () => { const v = div(doi("2,64 dm³", "cm³"), V(2, 2, 2)); assert.equal(v.d, 1); return v.n + " viên"; } },
+  { has: "một khối đất nặn dạng hình lập phương cạnh 7 cm. An đắp thêm đất nặn để được khối lập phương cạnh 8 cm.", right: () => eq(sub(V(8, 8, 8), V(7, 7, 7)), F(169)) },
   { has: "Một bể dạng hình lập phương có cạnh 1,2 m, đang không có nước.", right: () => div(doi(ghi(V("1,2", "1,2", "1,2"), "m³"), "l"), F(24)),
     more: (q) => assert.ok(q.q.includes("mỗi phút được 24 l")) },
   { has: "Một chiếc thùng gỗ dạng hình lập phương có cạnh 3 dm đựng đầy gạo.", right: () => mul(V(3, 3, 3), fr("0,8")), more: (q) => assert.ok(q.q.includes("1 dm³ gạo cân nặng 0,8 kg")) },

@@ -319,7 +319,7 @@ const CHECKS = [
   { has: "Làm tròn số 3,264 đến hàng phần trăm", right: () => lamTron(fr("3,264"), 2) },
   { has: "Một sợi dây dài 4,175 m. Làm tròn số đo đó đến hàng phần trăm", right: () => lamTronDe("4,175", "hàng phần trăm") + " m" },
   /* Đơn vị đo diện tích */
-  { has: "1 km² = … ha", right: () => fmtDec(doi("1 km²", "ha")) },
+  { has: "9 km² = … ha", right: () => fmtDec(doi("9 km²", "ha")) },
   { has: "Trong các đơn vị đo diện tích dưới đây, đơn vị nào bé nhất?", right: (q) => { assert.ok(q.o.every((o) => LOAI[o] === "rộng"), "lựa chọn là đơn vị đo diện tích"); return q.o.reduce((a, b) => (cmp(DV[b], DV[a]) < 0 ? b : a)); } },
   { has: "7 m² = ___ dm²", right: () => doi("7 m²", "dm²") },
   { has: "Một khu đất hình vuông có cạnh dài 100 m. Diện tích khu đất đó là", right: (q) => motLuaChon(q, (o) => eq(doi(o, "m²"), mul(F(100), F(100)))) },
@@ -349,7 +349,7 @@ const CHECKS = [
   { has: "Mỗi phép nhân sau đúng hay sai?", right: (q) => q.o.map(dungPT) },
   { has: "Mỗi ki-lô-gam nho giá 85 000 đồng. Mẹ mua 2,4 kg nho", right: () => ev("85 000 × 2,4") },
   // Phiên BS4-5-hk1-toan-tv
-  { has: "Biết 47 × 32 = 1 504. Không đặt tính, hãy nối mỗi phép nhân với tích của nó", right: (q) => { assert.ok(dungPT("47 × 32 = 1 504")); return noiKetQua(q); } },
+  { has: "quên viết dấu phẩy ở tích, nên phép nhân nào cũng ra 1 504. Hãy nối mỗi phép nhân với tích đúng của nó", right: (q) => { assert.ok(dungPT("47 × 32 = 1 504")); return noiKetQua(q); } },
   { has: "Tính bằng cách thuận tiện: 2,6 × 7,4 + 2,6 × 2,6", right: () => { assert.ok(eq(ev("7,4 + 2,6"), F(10))); return ev("2,6 × 7,4 + 2,6 × 2,6"); } },
   { has: "Mặt bàn học của Nga có dạng hình chữ nhật, dài 1,5 m và rộng 0,64 m", right: (q) => { const S = ev("1,5 × 0,64");
     assert.deepEqual(q.o.slice(1), [mul(S, F(10)), ev("1,5 + 0,64"), ev("(1,5 + 0,64) × 2")].map((v) => fmtDec(v) + " m²"), "nhiễu: đặt sai dấu phẩy, cộng hai cạnh, chu vi"); return fmtDec(S) + " m²"; } },
@@ -378,7 +378,7 @@ const CHECKS = [
   { has: "9,4 : 0,01 = ___", right: () => ev("9,4 : 0,01") },
   { has: "0,725 × 1 000 = ?", right: () => fmtDec(ev("0,725 × 1 000")) },
   { has: "Mỗi phép tính sau đúng hay sai?", right: (q) => q.o.map(dungPT) },
-  { has: "Trong phép nhân 52,7 × ? = 0,527, thừa số còn thiếu", right: () => { const v = ev("0,527 : 52,7"); assert.ok(eq(mul(fr("52,7"), v), fr("0,527"))); return v; } },
+  { has: "Trong phép chia ? : 0,001 = 5 270, số bị chia", right: () => { const v = ev("5 270 × 0,001"); assert.ok(eq(div(v, fr("0,001")), fr("5 270"))); return v; } },
   { has: "100 cái kẹp giấy như nhau cân nặng 58,5 g", right: () => ev("58,5 : 100") },
   { has: "Sắp xếp các phép tính sau theo thứ tự kết quả từ bé đến lớn", right: (q) => { q.o.forEach((e) => { assert.ok(e.startsWith("47,3 ")); assert.ok(q.x.includes(`${e} = ${fmtDec(ev(e))}`), "lời giải ghi kết quả của " + e); }); return xepKetQua(q); } },
   /* Hình tam giác */
@@ -401,10 +401,9 @@ const CHECKS = [
   { has: "Một mảnh đất hình tam giác có độ dài đáy là 24,5 m, chiều cao bằng 4/7 độ dài đáy", right: () => { const a = fr("24,5"), h = mul(a, fr("4/7")); return div(mul(a, h), F(2)); } },
   { has: "hai cạnh góc vuông dài 15 cm và 12 cm. Nam dán giấy màu kín cả hai mặt", right: () => mul(ev("15 × 12 : 2"), F(2)) },
   // Phiên BS4-5-hk1-toan-tv: mỗi đáy của hình tam giác vuông với đúng một ô là đường cao (đi từ đỉnh đối diện, chân nằm trên đáy, vuông góc với đáy)
-  { has: "Cho hình tam giác vuông ENK (góc E vuông), đoạn thẳng EH vuông góc với NK", right: (q) => {
-    const svg = doc(q), tam = ["E", "N", "K"], P = diem(svg, [...tam, "H"]); daGiac(svg, P, tam, "none");
-    assert.ok(vuong(vsub(P.N, P.E), vsub(P.K, P.E)), "góc E vuông"); kiHieuVuong(svg, P.E, P.N, P.K);
-    assert.ok(trongDoan(P.H, P.N, P.K) && vuong(vsub(P.E, P.H), vsub(P.K, P.N)) && coNet(svg, P.E, P.H, true), "EH vuông góc với NK, nét đứt"); kiHieuVuong(svg, P.H, P.E, P.N, P.K);
+  { has: "Trong hình tam giác ENK dưới đây, hãy nối mỗi đáy với đường cao ứng với đáy đó.", right: (q) => {
+    const svg = doc(q), tam = ["E", "N", "K"], P = diem(svg, [...tam, "H", "I", "P"]); daGiac(svg, P, tam, "none");
+    [["H", "E", "N", "K"], ["I", "N", "E", "K"], ["P", "K", "E", "N"]].forEach(([C, V, X, Y]) => { assert.ok(trongDoan(P[C], P[X], P[Y]) && vuong(vsub(P[V], P[C]), vsub(P[Y], P[X])) && coNet(svg, P[V], P[C], true), `${V}${C} vuông góc với ${X}${Y}, nét đứt`); kiHieuVuong(svg, P[C], P[V], P[X], P[Y]); });
     return q.l.map((l) => { const [, X, Y] = /^Đáy ([ENK])([ENK])$/.exec(l), V = tam.find((n) => n !== X && n !== Y);
       const m = q.r.filter((o) => { const [a, b] = [...o], C = a === V ? b : b === V ? a : null; return C && thangHang(P[C], P[X], P[Y]) && vuong(vsub(P[V], P[C]), vsub(P[Y], P[X])) && coNet(svg, P[V], P[C]); });
       assert.equal(m.length, 1, l + ": đúng một ô là đường cao: " + m); return m[0]; }); } },
