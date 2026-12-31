@@ -258,7 +258,7 @@ const chon = (q, f) => { const d = q.o.filter(f); return d.length === 1 ? d[0] :
 const nhomCua = (bang, ds) => Object.keys(bang).filter((k) => ds.every((t) => bang[k].includes(t)));
 const nganhCua = (cau) => { const d = SACH4.nganh.filter(([v]) => cau.includes(v)); assert.equal(d.length, 1, "nhận ra một ngành: " + cau); return d[0][1]; };
 CHECKS.push(
-  { id: S.de1, has: "đúng hay sai về địa hình vùng Bắc Trung Bộ", right: (q) => { // ý a “đều cao như nhau”; độ cao ghi ở lời giải theo bảng
+  { id: S.de1, has: "Mỗi ý sau về địa hình vùng Bắc Trung Bộ", right: (q) => { // ý a “đều cao như nhau”; độ cao ghi ở lời giải theo bảng
     const cao = [...q.x.matchAll(/cao nguyên (\p{Lu}[\p{L} ]+?) cao khoảng ([\d ]+) m/gu)]; assert.equal(cao.length, 2, "lời giải ghi độ cao của hai cao nguyên");
     cao.forEach(([, ten, h]) => assert.equal(val(h), SACH4.doCao[ten], "độ cao cao nguyên " + ten));
     return [new Set(Object.values(SACH4.doCao)).size === 1, true, false, true]; } },
@@ -272,20 +272,20 @@ CHECKS.push(
   { id: S.de1, has: "Nối mỗi nhóm sản phẩm với hoạt động sản xuất", right: (q) => q.l.map((l) => nhomCua(SACH4.sanPham, l.toLowerCase().split(", ")).join(" | ")) },
   { id: S.pool, has: "một thùng trái cây trồng nhiều ở quê mình", right: (q) => chon(q, (o) => o.toLowerCase().split(", ").every((v) => SACH4.sanPham["Trồng cây ăn quả"].includes(v))) },
   { id: S.de2, has: "Nối mỗi lễ hội ở vùng Bắc Trung Bộ", right: (q) => q.l.map((l) => SACH4.leHoi[l]) },
-  { id: S.de1, has: "đúng hay sai về các di sản thế giới", right: (q) => q.o.map((s) => { const m = /^(.+?)(?: đều)? là (?:một )?di sản (.+)\.$/.exec(s); return m[1].split(" và ").every((d) => { assert.ok(SACH4.diSan[d], "chưa có trong bảng: " + d); return SACH4.diSan[d] === m[2]; }); }) },
+  { id: S.de1, has: "Mỗi ý sau về các di sản thế giới", right: (q) => q.o.map((s) => { const m = /^(.+?)(?: đều)? là (?:một )?di sản (.+)\.$/.exec(s); return m[1].split(" và ").every((d) => { assert.ok(SACH4.diSan[d], "chưa có trong bảng: " + d); return SACH4.diSan[d] === m[2]; }); }) },
   { id: S.de2, has: "Phong trào yêu nước nào dưới đây nổ ra ở vùng", right: (q) => chon(q, (o) => { assert.ok(SACH4.noiNoRa[o], "chưa có trong bảng: " + o); return q.q.includes("vùng " + SACH4.noiNoRa[o]); }) },
   { id: S.de2, has: "các tấm gương yêu nước đều là người Kinh", right: (q) => { assert.ok(q.x.includes("người " + SACH4.danToc[q.o[0]])); return chon(q, (o) => SACH4.danToc[o] !== "Kinh"); } },
   { id: S.pool, has: "đến thăm xã Kim Liên", right: (q) => chon(q, (o) => q.q.includes(`(tỉnh ${SACH4.que[o]})`)) },
   { id: S.pool, has: "Quần thể di tích Cố đô Huế có điểm gì nổi bật", right: (q) => {
     const hue = SACH4.ghiDanh["Quần thể di tích Cố đô Huế"]; assert.ok(q.x.includes("ghi danh năm " + hue), "lời giải ghi năm " + hue);
-    return Object.values(SACH4.ghiDanh).every((y) => y >= hue) ? "Được UNESCO ghi danh sớm nhất" : "?"; } },
+    return Object.values(SACH4.ghiDanh).every((y) => y >= hue) ? "Được ghi danh sớm nhất" : "?"; } },
   { id: S.pool, has: "cùng đi tham quan Cố đô Huế. Mỗi bạn đi theo hướng nào", right: (q) => {
     const huong = (noi) => (SACH4.viDo[noi] > SACH4.viDo["Huế"] ? "phía nam" : "phía bắc"), o = [...q.q.matchAll(/bạn (\p{L}+) ở (Hà Nội|Thành phố Hồ Chí Minh)/giu)].map((m) => [m[1], huong(m[2])]);
     return o.map(([ban, h]) => `${ban} đi về ${h}`).join(", "); } },
   { id: S.pool, has: "Bạn nào sống ở nơi thuộc Không gian văn hoá Cồng chiêng Tây Nguyên", right: (q) => {
     assert.ok(q.x.includes(SACH4.cong.tinh.join(", ")), "lời giải ghi đủ bốn tỉnh");
     return chon(q, (o) => { const m = /, người (.+) ở (?:tỉnh|thành phố) (.+)$/.exec(o); return SACH4.cong.danToc.includes(m[1]) && SACH4.cong.tinh.includes(m[2]); }); } },
-  { id: S.pool, has: "đúng hay sai về khí hậu vùng Nam Bộ", right: (q) => { // ý a: tháng có mưa lớn; ý d: tháng ít mưa
+  { id: S.pool, has: "Mỗi ý sau về khí hậu vùng Nam Bộ", right: (q) => { // ý a: tháng có mưa lớn; ý d: tháng ít mưa
     const mua = (s) => { const th = +/tháng (\d+)/i.exec(s)[1]; return th >= SACH4.muaMua[0] && th <= SACH4.muaMua[1]; };
     assert.ok(q.x.includes(`tháng ${SACH4.muaMua.join(" – ")}`)); return [mua(q.o[0]), false, false, !mua(q.o[3])]; } },
   { id: S.pool, has: "Bố mẹ An làm việc trong những ngành công nghiệp nào", right: (q) => { const [me, bo] = q.q.split(". "); return `Mẹ: ${nganhCua(me)}. Bố: ${nganhCua(bo)}`; } },
@@ -320,12 +320,24 @@ CHECKS.forEach((c) => {
   else { assert.equal(q.o[0], want, at + ": đáp án " + JSON.stringify(q.o[0]) + ", đọc được " + JSON.stringify(want)); assert.ok(!q.o.slice(1).includes(want), at + ": nhiễu trùng đáp án đúng"); }
   checked.add(q); n++;
 });
-// câu tính số năm: đáp án = năm lớn nhất − năm nhỏ nhất ghi trong đề, lời giải ghi đúng phép trừ
+// câu tính số năm: đáp án = năm lớn nhất − năm nhỏ nhất, lời giải ghi đúng phép trừ. Đề ghi cả hai năm, hoặc một năm và một mốc phải nhớ từ bài học
+// (NHO: năm của mốc, trang in của sách; Phiên RS4-2)
+const NHO = { "một năm sau Cách mạng tháng Tám": 1945 + 1, "Không gian văn hoá Cồng chiêng Tây Nguyên được ghi danh sau đó": 2005 }; // trang 85, 97
 kho.filter((q) => q.type === "num").forEach((q) => {
-  const nam = (q.q.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || []).map(Number), a = Math.max(...nam), b = Math.min(...nam);
-  assert.ok(nam.length >= 2 && q.unit === "năm", "câu số năm ghi hai năm và đơn vị năm: " + q.q.slice(0, 50));
+  const ghi = (q.q.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || []).map(Number), nho = Object.keys(NHO).filter((k) => q.q.includes(k)).map((k) => NHO[k]), nam = ghi.concat(nho), a = Math.max(...nam), b = Math.min(...nam);
+  // câu tính tuổi lúc ra đi: năm về nước − năm sinh − số năm ở nước ngoài (sách trang 86: “Sau 30 năm…”, về nước năm 1941)
+  const xa = q.q.match(/Sau (\d+) năm xa Tổ quốc, Người trở về nước vào năm 1941/);
+  if (xa) {
+    assert.ok(ghi.length === 2 && xa[1] === "30" && q.unit === "tuổi", "câu tính tuổi: " + q.q.slice(0, 50));
+    assert.equal(q.ans, a - b - xa[1], "tính lại số tuổi: " + q.q.slice(0, 50));
+    assert.ok(q.x.includes(`${a} − ${b} = ${a - b}`) && q.x.includes(`${a - b} − ${xa[1]} = ${q.ans}`), "lời giải ghi hai phép trừ");
+    checked.add(q); n++;
+    return;
+  }
+  assert.ok(nam.length === 2 && ghi.length >= 1 && q.unit === "năm", "câu số năm có hai mốc và đơn vị năm: " + q.q.slice(0, 50));
   assert.equal(q.ans, a - b, "tính lại số năm: " + q.q.slice(0, 50));
   assert.ok(q.x.includes(`${a} − ${b} = ${a - b}`), "lời giải ghi phép trừ " + `${a} − ${b}`);
+  nho.forEach((y) => assert.ok(!q.q.includes(String(y)) && q.x.includes("năm " + y), "lời giải nói năm phải nhớ: " + y));
   checked.add(q); n++;
 });
 kho.filter((q) => q.svg || q.type === "num" || q.type === "order" || (q.type === "tf4" && /trước khi|cách nhau/.test(q.o.join(" ")))).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
@@ -442,13 +454,11 @@ const ten = new Map();
 [S.de1, S.de2, S.pool].forEach((id) => kho.filter((q) => q.src === id).forEach((q, i) => ten.set(q, id.replace("lsdl4-ck2-", "") + "#" + (i + 1))));
 const r = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + r.chuLo.join("\n"));
-// đã xem (Phiên N16b, xem lại ở Phiên RS4-2): “cao nguyên” ở các câu kia là tên vùng, tên cao nguyên (vùng cao nguyên, cao nguyên Mơ
-// Nông…), nơi rừng ngập mặn không mọc; ý b của de1#1 nói phía tây có cả đồi núi và cao nguyên: không câu nào cho biết phần nào của mặt cắt
-// là cao nguyên. “Phía tây” ở hai câu kia nói về địa hình của cả vùng, hay là một lựa chọn sai, không nói chùa Thiên Mụ ở phía nào Kinh
-// thành. “Cây công nghiệp” ở de1#17 là ô thừa của câu nối. “Đinh Núp” ở de1#7 chỉ là một lựa chọn sai, không cho biết ông là người dân tộc
-// nào. “Bác Hồ” ở hai câu kia không nói quê ở Kim Liên.
+// đã xem (Phiên N16b, xem lại ở Phiên RS4-2): “cao nguyên” ở các câu kia là tên vùng, tên cao nguyên (vùng cao nguyên, cao nguyên Mơ Nông…), nơi
+// rừng ngập mặn không mọc: không câu nào cho biết phần nào của mặt cắt là cao nguyên. “Cây công nghiệp” ở de1#17 là ô thừa của câu nối. “Đinh Núp”
+// ở de1#7 chỉ là một lựa chọn sai, không cho biết ông là người dân tộc nào. “Bác Hồ” ở hai câu kia không nói quê ở Kim Liên.
 const DA_XEM = [
-  "ngau-nhien#26 → ngau-nhien#1: Cao nguyên", "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên",
+  "ngau-nhien#26 → ngau-nhien#1: Cao nguyên", "ngau-nhien#62 → ngau-nhien#1: Cao nguyên", "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên",
   "de1#14 → ngau-nhien#1: Cao nguyên", "de2#1 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên", "de1#17 → ngau-nhien#3: Cây công nghiệp",
   "ngau-nhien#39 → ngau-nhien#41: Bác Hồ", "de1#20 → ngau-nhien#41: Bác Hồ", "de1#7 → de2#8: Đinh Núp"
 ];
