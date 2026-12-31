@@ -193,7 +193,7 @@ const RO_BOT = {
 // số vít ngắn của từng bước (trang in 43, 44), chi tiết làm hai cánh tay (Hình 1, 3 của Bài 9), số lượng trong bảng chi tiết (Hình 3 của Bài 7)
 const RO_BOT_VIT = { "đầu": 3, "thân": 10, "hoàn thiện": 4 }, CANH_TAY = "Thanh chữ U dài", SO_LUONG = { "bánh xe": 7, "bánh đai": 5, "đai truyền": 2 };
 // đồ chơi dân gian có trong sách (Hình 1, 3, 4 của Bài 10) và đồ chơi hiện đại dùng ở lựa chọn sai
-const DAN_GIAN = ["quả còn", "con cù quay", "đèn ông sao", "tò he", "đầu sư tử", "cờ cá ngựa", "diều giấy", "chong chóng", "ông tiến sĩ giấy"], HIEN_DAI = ["ô tô điều khiển", "búp bê nhựa", "súng nước"];
+const DAN_GIAN = ["quả còn", "con cù quay", "đèn ông sao", "tò he", "đầu sư tử", "cờ cá ngựa", "diều giấy", "chong chóng", "ông tiến sĩ giấy"], HIEN_DAI = ["ô tô điều khiển", "búp bê nhựa", "súng nước nhựa"];
 // mọi chi tiết trong hai bảng có trong bảng chi tiết của bộ lắp ghép (trục của bập bênh là trục thẳng ngắn 1)
 Object.values(BAP_BENH).map((b) => b.chiTiet).concat(Object.values(RO_BOT)).forEach((b) => Object.keys(b).forEach((t) =>
   assert.ok(Object.values(CHI_TIET).flat().includes(t === "Trục thẳng ngắn" ? "Trục thẳng ngắn 1" : t), "chi tiết lạ: " + t)));
@@ -263,10 +263,10 @@ const CHECKS = [
     assert.deepEqual(Object.keys(cach).sort(), q.o.slice().sort(), "mỗi lựa chọn là một cách sửa đã thử bằng code");
     const dung = Object.keys(cach).filter((c) => chay(cach[c]) === Y);
     assert.equal(dung.length, 1, "chỉ một cách sửa cho đúng ý tưởng"); return dung[0]; } },
-  { id: C.pool, has: "bao nhiêu chi tiết, không tính dụng cụ?", right: (q) => {
-    const so = Object.values(CHI_TIET).map((v) => v.length); // 10 + 12 + 4 + 9 loại chi tiết
-    assert.deepEqual(so, [10, 12, 4, 9], "số loại chi tiết của bốn nhóm như bảng của sách");
-    assert.ok(q.x.includes(`${so.join(" + ")} = ${sum(so)} chi tiết`) && Object.keys(CHI_TIET).every((t, i) => new RegExp(`${t} có ${so[i]}(?!\\d)`).test(q.x)), "lời giải nêu số chi tiết của từng nhóm rồi cộng"); return sum(so); } },
+  { id: C.pool, has: "Bộ lắp ghép có tất cả bao nhiêu loại chi tiết?", right: (q) => {
+    const so = Object.values(CHI_TIET).map((v) => v.length), ghi = Object.keys(CHI_TIET).map((t) => +new RegExp(`nhóm ${t} có (\\d+) loại`).exec(q.q)[1]);
+    assert.deepEqual(so, [10, 12, 4, 9], "số loại chi tiết của bốn nhóm như bảng của sách"); assert.deepEqual(ghi, so, "đề ghi số loại của từng nhóm như bảng của sách");
+    assert.ok(q.q.includes("cờ-lê, tua-vít") && q.x.includes(`${so.join(" + ")} = ${sum(so)} loại chi tiết`) && /dụng cụ.*không tính/.test(q.x), "dụng cụ không tính vào chi tiết"); return sum(so); } },
   { id: C.pool, has: "Nhóm cần tất cả bao nhiêu bộ vít ngắn và đai ốc?", right: (q) => {
     const n = +/lắp (\d+) mô hình bập bênh/.exec(q.q)[1], a = +/lắp chân đế cần (\d+) bộ/.exec(q.q)[1], b = +/lắp thanh đòn và ghế ngồi cần (\d+) bộ/.exec(q.q)[1];
     assert.deepEqual([a, b], [BAP_BENH["Chân đế"].vit, BAP_BENH["Thanh đòn và ghế ngồi"].vit], "số bộ vít mỗi bước như sách");
@@ -323,16 +323,17 @@ const CHECKS = [
     const tuoi = (p) => { let cho = "đầu", nuoc = false, cay = false; p.forEach((l) => { if (l === "đi tới vòi nước") cho = "vòi"; else if (l === "hứng nước đầy bình") nuoc = nuoc || cho === "vòi"; else if (l === "mang bình nước tới chậu cây") cho = "cây"; else if (l === "tưới nước vào chậu cây") cay = cay || (cho === "cây" && nuoc); else assert.fail("lệnh lạ: " + l); }); return cay; };
     const cach = hoanVi(q.o).filter(tuoi); assert.equal(cach.length, 1, "chỉ một thứ tự tưới được cây"); return cach[0]; } },
   // Phiên RS4-2, Công nghệ
-  { id: C.pool, has: "Nhóm cần báo với cô điều gì?", right: (q) => { // so số đếm được với bảng chi tiết của sách
-    const doc = (s) => Object.fromEntries([...s.matchAll(/(\d+) (bánh xe|bánh đai|đai truyền)/g)].map((m) => [m[2], +m[1]])), [bang, dem] = q.q.split("Nhóm bạn đếm").map(doc);
-    assert.deepEqual(bang, SO_LUONG, "số lượng như bảng của sách"); const thieu = Object.keys(bang).filter((k) => dem[k] !== bang[k]); assert.equal(thieu.length, 1);
+  { id: C.pool, has: "Nhóm cần báo với cô điều gì?", right: (q) => { // so số đếm được (tả bằng hình dạng như ảnh của sách) với bảng chi tiết
+    const HINH = { "bánh to có lốp đen": "bánh xe", "bánh nhỏ có rãnh": "bánh đai", "vòng dây cao su": "đai truyền" };
+    const doc = (s) => Object.fromEntries([...s.matchAll(/(\d+) (bánh xe|bánh đai|đai truyền|bánh to có lốp đen|bánh nhỏ có rãnh|vòng dây cao su)/g)].map((m) => [HINH[m[2]] || m[2], +m[1]])), [bang, dem] = q.q.split("Nhóm bạn đếm").map(doc);
+    assert.deepEqual(bang, SO_LUONG, "số lượng như bảng của sách"); assert.deepEqual(Object.keys(dem), Object.keys(bang)); const thieu = Object.keys(bang).filter((k) => dem[k] !== bang[k]); assert.equal(thieu.length, 1);
     assert.ok(q.x.includes(`phải có ${bang[thieu[0]]} mà chỉ đếm được ${dem[thieu[0]]} nên thiếu ${bang[thieu[0]] - dem[thieu[0]]}`)); return `Hộp thiếu ${bang[thieu[0]] - dem[thieu[0]]} ${thieu[0]}`; } },
   { id: C.pool, has: "Phải luồn trục qua lỗ thứ mấy", right: (q) => { // lỗ chính giữa của thanh có số lỗ lẻ
     const n = +/có (\d+) lỗ cách đều nhau/.exec(q.q)[1]; assert.equal(n % 2, 1);
     const lech = (o) => { const k = +/^Lỗ thứ (\d+)$/.exec(o)[1]; return Math.abs(k - 1 - (n - k)); }, d = chonMot(q, lech, 0, "lỗ chính giữa"), k = +d.slice(7); assert.ok(q.x.includes(`${k - 1} + 1 + ${n - k} = ${n}`)); return d; } },
-  { id: C.pool, has: "bạn lấy ra bao nhiêu vít ngắn?", right: (q) => {
+  { id: C.pool, has: "bạn lấy ra bao nhiêu đai ốc?", right: (q) => { // mỗi vít một đai ốc
     const a = +/phần đầu cần (\d+) vít ngắn/.exec(q.q)[1], b = +/phần thân cần (\d+) vít ngắn/.exec(q.q)[1]; assert.deepEqual([a, b], [RO_BOT_VIT["đầu"], RO_BOT_VIT["thân"]], "số vít ngắn mỗi bước như sách");
-    assert.ok(q.x.includes(`${a} + ${b} = ${a + b} vít ngắn`)); return a + b; } },
+    assert.ok(q.x.includes(`${a} + ${b} = ${a + b} đai ốc`) && q.x.includes("số đai ốc bằng số vít")); return a + b; } },
   { id: C.pool, has: "hai cánh tay được lắp từ chi tiết nào?", right: (q) => { assert.ok(RO_BOT["thân"][CANH_TAY] >= 2 && q.o.slice(1).every((o) => !RO_BOT["thân"][o] && Object.values(CHI_TIET).flat().includes(o)), "lựa chọn sai là chi tiết không dùng ở thân rô-bốt"); return CANH_TAY; } },
   { id: C.de2, has: "chi tiết nào làm phần chính của thân rô-bốt?", right: (q) => { assert.ok(q.o.every((o) => CHI_TIET["hình tấm"].includes(o)), "bốn lựa chọn đều là chi tiết hình tấm"); return chonMot(q, (o) => !!RO_BOT["thân"][o], true, "tấm dùng ở thân"); } },
   { id: C.de2, has: "gồm toàn đồ chơi dân gian?", right: (q) => { // nhóm sai nào cũng lẫn đúng một món hiện đại
