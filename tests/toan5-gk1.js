@@ -419,9 +419,9 @@ const CHECKS = [
   { has: "Số thập phân 2,05 viết dưới dạng phân số thập phân là", right: (q) => motLuaChon(q, (o) => MAU_TP.includes(+o.split("/")[1]) && eq(fr(o), fr("2,05"))) },
   /* So sánh số thập phân */
   { has: "Số bé nhất trong các số 0,73; 0,703; 0,8; 0,71 là", right: (q) => { const s = dsSau(q, /các số (.+) là/); cungLuaChon(q, s); return s.reduce((a, b) => (cmp(fr(b), fr(a)) < 0 ? b : a)); } },
-  { has: "Bốn bạn trồng cùng một giống đậu. Sau một tuần", right: (q) => {
-    const c = [...q.q.matchAll(/cây của (\p{Lu}\p{Ll}*) cao ([\d,]+) cm/gu)].map((m) => [m[1], fr(m[2])]); assert.equal(c.length, 4); cungLuaChon(q, c.map((x) => x[0]));
-    return c.sort((a, b) => cmp(b[1], a[1]))[/cao thứ hai\?$/.test(q.q) ? 1 : 0][0]; } },
+  { has: "Bốn bạn thi nhảy xa.", right: (q) => {
+    const c = [...q.q.matchAll(/(\p{Lu}\p{Ll}*) nhảy được ([\d,]+) m[;.]/gu)].map((m) => [m[1], fr(m[2])]); assert.equal(c.length, 4); cungLuaChon(q, c.map((x) => x[0]));
+    return c.sort((a, b) => cmp(b[1], a[1]))[/nhảy xa thứ hai\?$/.test(q.q) ? 1 : 0][0]; } },
   { has: "Trong các số 7,26; 7,028; 7,19; 6,94, số nào lớn hơn 7,2?", right: (q) => { cungLuaChon(q, dsSau(q, /các số (.+), số nào/)); return motLuaChon(q, (o) => cmp(fr(o), fr("7,2")) > 0); } },
   { has: "Số thập phân lớn nhất có hai chữ số ở phần thập phân và bé hơn 4,3", right: () => sub(fr("4,3"), F(1, 100)) },
   { has: "Hai số 12,50 và 12,500 bằng nhau", right: () => eq(fr("12,50"), fr("12,500")) },

@@ -76,10 +76,10 @@ const trongCau = (q, cau, ws, at) => ws.forEach((w) => assert.ok(coTu(cau, w), `
 /* ---------- bảng từ (theo Ghi nhớ của sách: danh từ, động từ, tính từ tr. 10; đại từ tr. 21; từ đồng nghĩa tr. 48; kết từ tr. 142) ---------- */
 const LOAI = {
   dong: ["gieo", "tưới", "vun xới", "nhổ", "hút", "mua", "soi bóng", "báo hiệu", "rơi", "quên", "ngủ", "thức", "nghỉ ngơi", "chạy", "ném", "viết", "nhảy", "đá", "bơi", "tập văn nghệ", "dựng rạp", "chuẩn bị", "tưới cây"],
-  danh: ["khu vườn", "luống rau", "bầy ong", "giỏ cam", "mẹ", "mặt hồ", "tán cây", "cánh đồng", "chân trời", "sấm", "giông", "bình minh", "buổi trưa", "mùa thu", "áo len", "ghế đá", "hội trường", "hôm nay", "hội làng", "chiếc cầu", "mét", "vườn trường", "lan", "sáng sớm", "sương", "lá cỏ"],
+  danh: ["khu vườn", "luống rau", "bầy ong", "giỏ cam", "mẹ", "mặt hồ", "tán cây", "cánh đồng", "chân trời", "sấm", "dông", "bình minh", "buổi trưa", "mùa thu", "áo len", "ghế đá", "hội trường", "hôm nay", "hội làng", "chiếc cầu", "mét", "vườn trường", "lan", "sáng sớm", "sương", "lá cỏ"],
   tinh: ["xanh tốt", "cần mẫn", "vàng óng", "phẳng lặng", "oi ả", "trôi chảy", "xinh", "dài", "long lanh"]
 };
-const NHOM_LOAI = { danhTN: ["sấm", "giông", "sương"], danhTG: ["sáng sớm", "bình minh", "buổi trưa", "mùa thu"], dongTT: ["ngủ", "thức", "nghỉ ngơi"], tinhMau: ["vàng óng"], danhNguoi: ["mẹ"] };
+const NHOM_LOAI = { danhTN: ["sấm", "dông", "sương"], danhTG: ["sáng sớm", "bình minh", "buổi trưa", "mùa thu"], dongTT: ["ngủ", "thức", "nghỉ ngơi"], tinhMau: ["vàng óng"], danhNguoi: ["mẹ"] };
 const loaiCua = (w) => Object.keys(LOAI).filter((k) => LOAI[k].includes(thuong(w)));
 Object.values(NHOM_LOAI).forEach((ws) => ws.forEach((w) => assert.equal(loaiCua(w).length, 1, "bảng từ: “" + w + "” phải có đúng một từ loại")));
 [...LOAI.dong, ...LOAI.danh, ...LOAI.tinh].forEach((w) => assert.equal(loaiCua(w).length, 1, "bảng từ: “" + w + "” có ở hai từ loại"));

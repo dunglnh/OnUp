@@ -358,7 +358,7 @@ const CHECKS = [
   // Unit 2: số nhà ba chữ số đọc từng chữ số (Wordlist: 116 là one one six), số căn hộ và số nhà
   { has: "What number is her house?", right: (q) => /^\w+ lives at ((?:[a-z]+ )+)[A-Z]/.exec(q.q)[1].trim().split(" ").map((w) => { const n = SO.indexOf(w); assert.ok(n > 0 && n < 10); return n; }).join("") },
   { has: "about five ___ from the city centre", right: (q) => motDung(q, (o) => ["kilometres", "metres"].includes(o)) },
-  { order: "Mai: Excuse me. Is this Sunny Tower?", right: (q) => ([/ Is this [A-Z]\w+ Tower\?$/, /^Mr \w+: Yes, it is\. I live here\.$/, / Does Ms (\w+) live here, too\?$/, /^Mr \w+: No\. She lives in the house over there\.$/, / Thank you!$/].every((r, i) => r.test(q.o[i])) ? q.o[0] : null) },
+  { order: "Mai: Excuse me. Is this Sunny Tower?", right: (q) => ([/ Is this [A-Z]\w+ Tower\?$/, /^Mr \w+: Yes, it is\. I live here\.$/, / Does Ms (\w+) live here, too\?$/, /^Mr \w+: No\. She lives in the house over there\.$/, / Thank you\. Goodbye!$/].every((r, i) => r.test(q.o[i])) ? q.o[0] : null) },
   { has: "Nga lives here:", right: (q) => { const [, can, toa, so, pho] = /Flat (\d+), (\w+) Building, (\d+) ([A-Z][a-z]+(?: [A-Z][a-z]+)*) Street\./.exec(q.q);
     return motDung(q, (o) => { let m;
       if ((m = /^Nga's flat is number ([a-z-]+)\.$/.exec(o))) return soTuChu(m[1]) === +can;
@@ -371,7 +371,7 @@ const CHECKS = [
   { has: "– Why do you think Tom is very helpful? – ___", right: (q) => motDung(q, (o) => /^Because he (cleans|cooks|washes|helps) [a-z ]+ (with|for) his \w+\.$/.test(o)) },
   { order: "My friend", right: (q) => { const m = /^My friend from (\w+) is very (\w+) and (\w+)\.$/.exec(q.o.join(" ")); return m && NAT[m[1]] && m[2] !== m[3] && [m[2], m[3]].every((x) => Object.keys(TINH_CACH).includes(x)) ? q.o[0] : null; } },
   // Unit 4
-  { match: "What do you like doing in your free time?", right: (q) => (/^I like \w+ing /.test(q.r[0]) && q.l[1] === "What do you do at the weekend?" && /^I [a-z ]+ on (Saturdays|Sundays)\.$/.test(q.r[1])
+  { match: "What do you like doing in your free time?", right: (q) => (/^\w+ing my \w+\.$/.test(q.r[0]) && q.l[1] === "What do you do at the weekend?" && /^I [a-z ]+ on (Saturdays|Sundays)\.$/.test(q.r[1])
     && q.l[2] === "Do you like roller skating?" && /^No\. I can't roller skate\.$/.test(q.r[2]) && /^She /.test(q.r[3]) ? q.r[0] : null) },
   // Unit 5
   { has: "Mr Hung works with a big red truck.", right: (q) => (/a lot of water in it/.test(q.q) && /helps people/.test(q.q) ? motDung(q, (o) => o === "firefighter") : null) },
@@ -386,7 +386,7 @@ const CHECKS = [
   { has: "Look at the map.", right: (q) => { const so = docSoDo(q.svg), m = /Go past the ([a-z ]+)\. It's the second room on the (left|right)\.$/.exec(q.q), day = so[m[2]], i = day.indexOf(m[1]);
     assert.ok(so.left.length === 2 && so.right.length === 2 && i === 0, "sơ đồ có hai phòng mỗi bên, " + m[1] + " là phòng thứ nhất nên phòng sau là phòng thứ hai");
     return motDung(q, (o) => { assert.ok(so.left.concat(so.right).includes(o), "lựa chọn “" + o + "” không có trong sơ đồ"); return o === day[i + 1]; }); } },
-  { order: "Nick: Hello, Ms Hoa. I can't find the English room.", right: (q) => ([/can't find the English room\.$/, / It isn't on this floor\. Go (upstairs|downstairs), Nick\.$/, / on the left or on the right\?$/, /: On the (left|right)\. Look for the \w+ door\.$/, / Thanks a lot, Ms Hoa\.$/].every((r, i) => r.test(q.o[i])) ? q.o[0] : null) },
+  { order: "Nick: Hello, Ms Hoa. I can't find the English room.", right: (q) => ([/can't find the English room\.$/, / It isn't on this floor\. Go (upstairs|downstairs), Nick\.$/, / on the left or on the right\?$/, /: On the (left|right)\. Look for the \w+ door\.$/, / Thanks a lot, Ms Hoa\. Goodbye!$/].every((r, i) => r.test(q.o[i])) ? q.o[0] : null) },
   // Unit 7
   { has: "– What school activities ___ Mai and Duc like?", right: (q) => (/___ [A-Z]\w+ and [A-Z]\w+ like\? – They like /.test(q.q) ? motDung(q, (o) => o === "do") : null) }, // hai người → do
   { order: "My sister", right: (q) => (/^My sister thinks \w+ing \w+ is (a lot of fun|very useful)\.$/.test(q.o.join(" ")) ? q.o[0] : null) },

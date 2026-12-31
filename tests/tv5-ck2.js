@@ -342,7 +342,6 @@ const hopCap = (q, at) => { // vế câu ghép với phần đầu cho sẵn: ph
 const CHECKS = [
   // Đại từ
   { has: "”, từ nào là đại từ?", right: (q, at) => { const c = quote(q); trongCau(c, q.o, at); mot(q, (o) => !!laDai(o), at); } },
-  { has: "những từ nào là đại từ?", right: (q, at) => { const c = quote(q); q.o.forEach((o) => trongCau(c, tach(o), at)); mot(q, (o) => tach(o).every((w) => laDai(w)), at); } },
   { has: "Đại từ nghi vấn trong câu", right: (q, at) => { const c = quote(q); trongCau(c, q.o, at); mot(q, (o) => laDai(o) === "nv", at); } },
   { has: "Câu nào dưới đây có đại từ xưng hô?", right: (q, at) => mot(q, (o) => DAI.xh.some((w) => coTu(o, w)), at) },
   { has: "được dùng thay cho từ ngữ nào?", right: (q, at) => { const [c1, c2] = cauDoan(quote(q)), w = quote(q, 1), goc = thayCua(c2)[thuong(w)];
@@ -391,7 +390,8 @@ const CHECKS = [
   { has: "có một từ không phải tên riêng nhưng vẫn được viết hoa", right: (q, at) => vietHoaCau(q, at) },
   { has: "từ nào được viết hoa vì người viết muốn tỏ lòng kính trọng?", right: (q, at) => { const c = quote(q); q.o.forEach((o) => trongCau(c, [o], at));
     mot(q, (o) => tonTrong(c).includes(o), at); assert.equal(tonTrong(c).length, 1, at); } },
-  { has: "Người viết có thể viết hoa một danh từ chung", right: (q, at) => mot(q, (o) => /tôn kính/.test(o), at) },
+  { has: "chữ “Cô” được viết hoa để tỏ lòng kính trọng?", right: (q, at) => { q.o.forEach((o) => assert.ok(/(^|[^\p{L}])Cô([^\p{L}]|$)/u.test(nfc(o)), at + ": lựa chọn nào cũng có “Cô”: " + o));
+    mot(q, (o) => hoaGiua(o.replace("Cô Tô", "đó")).includes("Cô"), at); } }, // “Cô” không đứng đầu câu, không ở trong tên riêng mà vẫn viết hoa
   // Phiên BS5-toan-tv, RS5-2: chọn từ nên viết hoa để tỏ lòng kính trọng (thầy, đất mẹ), câu viết hoa thừa, chữ đầu câu, câu chỉ có tên riêng
   { has: "Có thể viết hoa từ nào trong câu để tỏ lòng kính trọng?", right: (q, at) => { const c = quote(q); assert.deepEqual(hoaGiua(c), [], at); q.o.forEach((o) => trongCau(c, [o], at)); mot(q, (o) => TON.includes(o[0].toUpperCase() + o.slice(1)), at); } },
   { has: "để tỏ lòng yêu kính quê hương. Cách viết nào đúng?", right: (q, at) => { const c = quote(q); assert.deepEqual(hoaGiua(c), ["Tâm"], at); q.o.forEach((o) => assert.equal(thuong(o), thuong(c), at + ": chỉ khác chỗ viết hoa: " + o));
@@ -432,7 +432,7 @@ const CHECKS = [
   // Dấu gạch ngang
   { has: "có dấu gạch ngang nối hai tên riêng thành một liên danh?", right: (q, at) => mot(q, (o) => motCong(o) === "lien-danh", at) },
   { has: "dấu gạch ngang được dùng giống như trong câu", right: (q, at) => { const k = motCong(quote(q)); mot(q, (o) => motCong(o) === k, at); } },
-  { has: "có dấu gạch nối, không có dấu gạch ngang?", right: (q, at) => mot(q, (o) => tenGach(o).length > 0 && !o.includes("–"), at) },
+  { has: "Câu nào dưới đây không có dấu gạch ngang?", right: (q, at) => { mot(q, (o) => !o.includes("–"), at); assert.ok(tenGach(q.o[0]).length > 0, at + ": câu đúng có dấu gạch nối"); } },
   { has: "Ghép mỗi câu với tác dụng của dấu gạch ngang", right: (q, at) => { assert.ok(q.r.length > q.l.length, at + ": có ô thừa"); q.l.forEach((l, i) => assert.equal(R_DUNG[q.r[i]], motCong(l), `${at}: “${l}”`));
     q.r.slice(q.l.length).forEach((r) => assert.ok(R_DUNG[r] && !q.l.some((l) => motCong(l) === R_DUNG[r]), at + ": ô thừa không đúng với câu nào")); } },
   { has: "phần nằm giữa hai dấu gạch ngang nói rõ điều gì?", right: (q, at) => { const c = quote(q); assert.equal(motCong(c), "chu-thich", at);
@@ -442,7 +442,7 @@ const CHECKS = [
     return [g[0] === "lien-danh", g[1] === "loi-noi", g[3] === "loi-noi", new Set(g).size === 3]; } },
   { has: "dùng dấu gạch ngang chưa đúng?", right: (q, at) => mot(q, (o) => !docDuoc(o), at) },
   // Liên kết câu trong đoạn văn
-  { has: "Từ ngữ nào ở đầu câu (2) giúp câu này gắn với câu (1)?", right: (q, at) => { const cs = cauDoan(quote(q)); bon(q).forEach((o) => assert.ok(coTu(quote(q), o), at));
+  { has: "Từ ngữ nào trong câu (2) giúp câu này gắn với câu (1)?", right: (q, at) => { const cs = cauDoan(quote(q)); bon(q).forEach((o) => assert.ok(coTu(quote(q), o), at));
     mot(q, (o) => noiDau(cs[1]) === thuong(o), at); } },
   { has: "Từ ngữ nào cho biết câu (2) có ý trái ngược với câu (1)?", right: (q, at) => { const cs = cauDoan(quote(q)); bon(q).forEach((o) => assert.ok(coTu(quote(q), o), at));
     mot(q, (o) => noiDau(cs[1]) === thuong(o) && TU_NOI[thuong(o)] === "tuong-phan", at); } },
@@ -721,8 +721,8 @@ assert.deepEqual(lo, DA_XEM, "đáp án có ở câu khác đã đổi: chạy D
   assert.ok(doLo([a, Object.assign({}, b, { x: b.x + " Ví dụ: “biếu”." })]).some((s) => /: biếu$/.test(s)), "bộ dò phải bắt được đáp án một từ nhắc trong ngoặc kép ở câu khác");
   const c = kho.find((q) => q.q.includes("Ông nội Khánh từng làm công việc gì?")), d = kho.find((q) => q.q.includes("Khánh không bỏ cuộc"));
   assert.ok(doLo([c, Object.assign({}, d, { x: d.x + " Ông là nghệ sĩ đàn bầu của một đoàn nghệ thuật." })]).some((s) => /nghệ sĩ đàn/.test(s)), "bộ dò phải bắt được đáp án nằm trong lời giải câu khác");
-  const e = kho.find((q) => q.q.includes("Tớ sẽ kể cho cậu nghe")), f = KHAC_CD.find((q) => q.topic === "Đại từ");
-  assert.ok(doLo([e], [Object.assign({}, f, { x: f.x + " “Tớ, cậu”." })]).some((s) => /tớ cậu$/.test(s)), "bộ dò phải bắt được đáp án có ở câu cùng chủ đề của kho khác");
+  const e = kho.find((q) => q.q.includes("Tôi sẽ kể cho các bạn nghe")), f = KHAC_CD.find((q) => q.topic === "Đại từ");
+  assert.ok(doLo([e], [Object.assign({}, f, { x: f.x + " “Tôi”." })]).some((s) => /: tôi$/.test(s)), "bộ dò phải bắt được đáp án có ở câu cùng chủ đề của kho khác");
 }
 
 /* ---------- câu ôn không trùng câu cùng chủ đề của kho cuối kì I, giữa kì II (lời giao việc; như tests/khtn9-ck2.js) ----------

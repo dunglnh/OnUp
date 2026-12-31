@@ -350,7 +350,7 @@ const CHECKS = [
   { has: "Một con báo săn chạy được 342 m trong 12 giây. Tính vận tốc của con báo săn theo đơn vị m/s.", right: () => ghi(vanToc("342 m", "12 giây", "m/s"), "m/s") },
   { has: "Một người đi xe máy khởi hành từ A lúc 7 giờ 15 phút và đến B lúc 9 giờ 45 phút. Quãng đường AB dài 95 km.", right: () => ghi(doiVT(div(doi("95 km", "m"), sub(giay("9 giờ 45 phút"), giay("7 giờ 15 phút"))), "km/h"), "km/h") },
   { has: "chỉ cho xe chạy nhanh nhất là 40 km/h. Một ô tô chạy đều, đi 175 m trên đoạn đường đó hết 14 giây.", right: () => {
-    const d = sub(vanToc("175 m", "14 giây", "km/h"), F(40)); return cmp(d, F(0)) === 0 ? "Ô tô chạy đúng bằng mức cho phép" : `Ô tô chạy ${cmp(d, F(0)) > 0 ? "nhanh" : "chậm"} hơn mức cho phép ${ghi(cmp(d, F(0)) > 0 ? d : sub(F(0), d), "km/h")}`; } },
+    const d = sub(vanToc("175 m", "14 giây", "km/h"), F(40)); return cmp(d, F(0)) === 0 ? "Đúng bằng mức cho phép" : `${cmp(d, F(0)) > 0 ? "Nhanh" : "Chậm"} hơn ${ghi(cmp(d, F(0)) > 0 ? d : sub(F(0), d), "km/h")}`; } },
   { has: "Quãng đường từ nhà Hoa đến trường dài 2,1 km. Hoa đi bộ từ nhà lúc 6 giờ 30 phút và đến trường lúc 7 giờ.", right: () => ghi(doiVT(div(doi("2,1 km", "m"), sub(giay("7 giờ"), giay("6 giờ 30 phút"))), "km/h"), "km/h") },
   { has: "Một vận động viên đạp xe được 4,8 km trong 9 phút.", right: () => ghi(vanToc("4,8 km", "9 phút", "km/h"), "km/h") },
   /* Quãng đường, thời gian của một chuyển động đều (Bài 60–62) */
@@ -407,7 +407,7 @@ const CHECKS = [
   { has: "Bạn Hà gieo một con xúc xắc nhiều lần, thấy mặt chẵn xuất hiện 14 lần, mặt lẻ xuất hiện 11 lần.", right: () => ti(11, 14 + 11) },
   { has: "Bạn Nam ném bóng vào rổ 20 lần, có 9 lần bóng vào rổ.", right: (q) => ti(9, 20) === /là (\d+\/\d+)\.$/.exec(q.q)[1] },
   { has: "Trong 15 ngày đầu của tháng Sáu, có 4 ngày trời mưa.", right: () => ti(4, 15) },
-  { has: "Tháng Tư có 30 ngày. Ở một thành phố, tháng Tư năm nay có 18 ngày trời nắng", right: () => ti(SO_NGAY["Tư"] - 18, SO_NGAY["Tư"]) },
+  { has: "Tháng Tư có 30 ngày. Ở một thành phố, tháng Tư năm nay có 19 ngày trời nắng", right: () => ti(SO_NGAY["Tư"] - 19, SO_NGAY["Tư"]) },
   { has: "Bạn Tâm gieo một con xúc xắc 20 lần và ghi lại:", right: (q) => {
     const dem = {}; [...q.q.matchAll(/mặt (\d) chấm (\d+) lần/g)].forEach((m) => (dem[m[1]] = +m[2]));
     assert.deepEqual(Object.keys(dem), ["1", "2", "3", "4", "5", "6"]); const n = Object.values(dem).reduce((a, b) => a + b, 0); assert.equal(n, 20);
@@ -450,7 +450,7 @@ const CHECKS = [
   { has: "Số người đến thư viện trong 5 ngày lần lượt là:", right: (q) => { const d = dayCua(q); assert.equal(d.length, 5); return d.reduce((a, b) => (cmp(a, b) >= 0 ? a : b)); } },
   { has: "Bạn Khánh muốn biết các bạn lớp 5B đến trường bằng cách nào nhiều nhất.", right: () => "Hỏi từng bạn trong lớp rồi ghi lại câu trả lời" },
   // Tỉ số của số lần lặp lại một sự kiện
-  { has: "Bạn Khôi lấy một viên bi từ trong hộp, xem màu rồi trả lại hộp.", right: (q) => { const d = demLoai(q); return ti(d["đỏ"], Object.values(d).reduce((a, b) => a + b, 0)); } },
+  { has: "Mỗi lần, bạn Khôi lấy một viên bi trong hộp, xem màu rồi cho lại vào hộp.", right: (q) => { const d = demLoai(q); return ti(d["đỏ"], Object.values(d).reduce((a, b) => a + b, 0)); } },
   { has: "Bạn Lâm tung một đồng xu 42 lần. Số lần xuất hiện mặt sấp nhiều hơn số lần xuất hiện mặt ngửa là 8 lần.", right: (q) => {
     const sap = (42 + 8) / 2; assert.ok(Number.isInteger(sap)); assert.ok(q.o.includes(ti(42 - sap, 42)), "nhiễu: tỉ số của số lần xuất hiện mặt ngửa"); return ti(sap, 42); } },
 ];

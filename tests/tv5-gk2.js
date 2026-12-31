@@ -256,10 +256,10 @@ const THAY = {
   "Chúng lặn ngụp, rỉa lông, kêu cạc cạc vui vẻ.": { "chúng": "đàn vịt nhà bác Năm" },
   "Người giáo viên trẻ ấy còn chơi đàn ghi-ta rất hay.": { "người giáo viên trẻ ấy": "Cô Hạnh" },
   "Vì thế, bạn nhỏ đặt chậu cây ở bậu cửa sổ đầy nắng.": { "bạn nhỏ": "Hà" },
-  "Cô bé lúc nào cũng nhanh nhẹn, vui vẻ.": { "cô bé": "bạn Minh Anh" },
+  "Cô bé lúc nào cũng nhanh nhẹn, vui vẻ.": { "cô bé": "Minh Anh" },
   "Hai chị em xách giúp mẹ những túi rau quả nặng.": { "hai chị em": "Hoa và em gái" },
   "Mỗi sáng, nó lại hót ríu ran bên cửa sổ.": { "nó": "một chú chim khuyên" },
-  "Người lính già ấy vẫn giữ chiếc ba lô cũ như một kỉ vật.": { "người lính già ấy": "Ông ngoại em" },
+  "Người lính già vẫn giữ chiếc ba lô cũ như một kỉ vật.": { "người lính già": "Ông ngoại em" },
   "Nó đã toả bóng mát cho bao lớp học trò.": { "nó": "một cây phượng già" },
   "Đây là dịp để các bạn học sinh thi tài thể thao.": { "đây": "Hội khoẻ Phù Đổng" },
   "Tùng thường ra đó ngồi câu cá với ông nội.": { "đó": "một con kênh nhỏ" },
@@ -271,7 +271,7 @@ const THAY = {
   "Ai cũng háo hức chờ đến ngày ấy.": { "ngày ấy": "Hội khoẻ Phù Đổng" },
   "Vì thế, các bạn thường ra đó ngắm cảnh lúc tan học.": { "đó": "Mặt hồ" },
   // Phiên BS5-toan-tv
-  "Chiều chiều, con vật nhỏ ấy chạy ra tận cổng đón em.": { "con vật nhỏ ấy": "một chú chó con" },
+  "Chiều chiều, người bạn nhỏ chạy ra tận cổng đón em.": { "người bạn nhỏ": "một chú chó con" },
   "Các bạn thay nhau tưới nước cho khoảnh đất nhỏ ấy mỗi sáng.": { "khoảnh đất nhỏ ấy": "một bồn hoa" }
 };
 const THAY_B = new Map(Object.entries(THAY).map(([k, v]) => [bang(k), v]));

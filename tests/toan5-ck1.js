@@ -378,7 +378,7 @@ const CHECKS = [
   { has: "9,4 : 0,01 = ___", right: () => ev("9,4 : 0,01") },
   { has: "0,725 × 1 000 = ?", right: () => fmtDec(ev("0,725 × 1 000")) },
   { has: "Mỗi phép tính sau đúng hay sai?", right: (q) => q.o.map(dungPT) },
-  { has: "Trong phép chia ? : 0,001 = 5 270, số bị chia", right: () => { const v = ev("5 270 × 0,001"); assert.ok(eq(div(v, fr("0,001")), fr("5 270"))); return v; } },
+  { has: "Một số chia cho 0,001 thì được 5 270.", right: () => { const v = ev("5 270 × 0,001"); assert.ok(eq(div(v, fr("0,001")), fr("5 270"))); return v; } },
   { has: "100 cái kẹp giấy như nhau cân nặng 58,5 g", right: () => ev("58,5 : 100") },
   { has: "Sắp xếp các phép tính sau theo thứ tự kết quả từ bé đến lớn", right: (q) => { q.o.forEach((e) => { assert.ok(e.startsWith("47,3 ")); assert.ok(q.x.includes(`${e} = ${fmtDec(ev(e))}`), "lời giải ghi kết quả của " + e); }); return xepKetQua(q); } },
   /* Hình tam giác */

@@ -358,13 +358,13 @@ const CHECKS = [
     && /^How many cakes /.test(q.l[2]) && /^About [a-z]+\.$/.test(q.r[2]) && /^Yes, /.test(q.r[3]) && !q.l.some((l) => /^Will /.test(l)) ? q.r[0] : null) }, // ô thừa trả lời câu hỏi Will…?
   { has: "Tet is next week. Tomorrow, my parents ___ some cakes", right: (q) => motDung(q, (o) => /^will [a-z]+$/.test(o)) },
   // Unit 13
-  { has: "At our class party, we'll have pizza, water and some ___.", right: (q) => { const mang = [...q.q.matchAll(/will bring (\w+)/g)].map((m) => m[1]); return mang.length === 2 && mang.every((f) => QUA.includes(f)) ? "fruit" : null; } },
+  { has: "At our class party, we'll have pizza, water and some ___ like", right: (q) => { const mang = (/some ___ like (\w+) and (\w+)\.$/.exec(q.q) || []).slice(1); return mang.length === 2 && mang.every((f) => QUA.includes(f)) ? "fruit" : null; } },
   { has: "My sister will ___ a party at home on Saturday.", right: (q) => motDung(q, (o) => o === "have") }, // have a party (tr. 18)
   { order: "Our class", right: (q) => (/^Our class will [a-z ]+ at Mid-Autumn Festival\.$/.test(q.o.join(" ")) && q.o[1] === "will" && !goc(q.o[2].split(" ")[0]) ? q.o[0] : null) },
   { has: "Children's Day is in June, and Teachers' Day is in November.", right: (q) => { const T = THANG_NAM;
     const nay = /It's (\w+) now\. Which special day will we have next month\?$/.exec(q.q)[1], sau = T[(T.indexOf(nay) + 1) % 12]; return Object.keys(THANG).find((d) => THANG[d] === sau) + "."; } },
   // Unit 14
-  { has: "How often does Mai drink milk?", right: (q) => (/She always drinks it at breakfast\.$/.test(q.q) ? motDung(q, (o) => o === hoa(TAN(7)) + ".") : null) }, // bữa sáng ngày nào cũng có
+  { has: "How often does Mai drink milk?", right: (q) => (/She drinks it from Monday to Sunday\.$/.test(q.q) ? motDung(q, (o) => o === hoa(TAN(7)) + ".") : null) }, // đủ bảy ngày trong tuần
   // Unit 15
   { has: "– I want to have good, strong teeth. – You should ___ every morning and evening.", right: (q) => motDung(q, (o) => o === "brush them") },
   { has: "– My ear hurts a lot, Mum. – You should go to the ___.", right: (q) => NOI_KHAM(/My (\w+) hurts/.exec(q.q)[1]) },
@@ -388,7 +388,7 @@ const CHECKS = [
   { has: "How can Hai get to school?", right: (q) => { const xa = /far from his house/.test(q.q), buyt = !/no bus/.test(q.q), oto = /goes there by car/.test(q.q);
     return motDung(q, (o) => { const m = /^(By car|On foot|By bus) with /.exec(o); assert.ok(m, ten.get(q) + ": đọc được ý “" + o + "”");
       return m[1] === "By car" ? xa && !buyt && oto : m[1] === "On foot" ? !xa : buyt; }); } },
-  { has: "Mai likes swimming and playing games outside. Where does she want to visit?", right: (q) => { q.o.forEach((o) => assert.ok(q.q.includes(o.replace(/^The/, "the").replace(/\.$/, "")), "nơi có trong đề: " + o)); return motDung(q, (o) => /water park/.test(o)); } },
+  { has: "She likes swimming and playing games outside. Where should she go?", right: (q) => motDung(q, (o) => /water park/.test(o)) },
   // Unit 19
   { has: "Which word means “very, very good”?", right: () => Y_KIEN["very, very good"] },
   { has: "It's cool in summer at Ba Na ___ in Da Nang", right: () => NOI["Ba Na"] },
