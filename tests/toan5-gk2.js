@@ -557,7 +557,7 @@ const CHECKS = [
   { has: "Bạn Linh dùng máy tính cầm tay để tính hiệu của hai số và bấm các phím theo thứ tự như hình dưới đây.", right: (q) => { const k = docPhim(q); assert.ok(k.includes("−"), "dãy phím tính hiệu"); return tinhPhim(k); } },
   { has: "Bạn Vy bấm lần lượt các phím 1 2 5 × ? = trên máy tính cầm tay thì màn hình hiện 1 000.", right: (q) => motLuaChon(q, (o) => eq(tinhPhim(tachPhim("125 × " + /^phím (\d)$/.exec(o)[1] + " =")), F(1000))) },
   // máy tính đơn giản tính theo thứ tự nhập (tr. 24–25): (30 + 8) × 5, không phải 30 + 8 × 5
-  { has: "Máy tính cầm tay của Nam tính ngay phép tính nào được nhập trước. Nam bấm lần lượt 30 + 8 × 5 =", right: () => eq(ev("(30 + 8) × 5"), ev("30 + 8 × 5")) },
+  { has: "Với máy tính cầm tay của Nam, phép tính nào nhập trước thì máy thực hiện trước. Nam bấm lần lượt 30 + 8 × 5 =", right: () => eq(ev("(30 + 8) × 5"), ev("30 + 8 × 5")) },
   { has: "Bấm lần lượt các phím 943 ÷ 23 = trên máy tính cầm tay thì màn hình hiện số ___.", right: () => tinhPhim(tachPhim("943 ÷ 23 =")) },
   { has: "Bạn Tâm dùng máy tính cầm tay để tính 5 639 + 1 284 nhưng màn hình hiện 4 355.", right: (q) => motLuaChon(q, (o) => { const m = /^Bấm phím (−|×|÷) thay cho phím \+$/.exec(o);
     assert.ok(m || o === "Nhập số 1 284 trước số 5 639", "lựa chọn lạ: " + o); return eq(tinhPhim(tachPhim(m ? `5 639 ${m[1]} 1 284 =` : "1 284 + 5 639 =")), fr("4 355")); }) },
@@ -588,7 +588,7 @@ const CHECKS = [
   { has: "Một hình lập phương có diện tích xung quanh là 49 cm². Tính diện tích một mặt", right: () => div(F(49), F(4)) },
   // Thể tích của hình lập phương
   { has: "những viên nến dạng hình lập phương cạnh 2 cm. Với 2,64 dm³ sáp", right: () => { const v = div(doi("2,64 dm³", "cm³"), V(2, 2, 2)); assert.equal(v.d, 1); return v.n + " viên"; } },
-  { has: "một khối đất nặn dạng hình lập phương cạnh 7 cm. An đắp thêm đất nặn để được khối lập phương cạnh 8 cm.", right: () => eq(sub(V(8, 8, 8), V(7, 7, 7)), F(169)) },
+  { has: "một khối đất nặn dạng hình lập phương cạnh 7 cm. An đắp thêm đất nặn để được khối lập phương cạnh 9 cm.", right: () => eq(sub(V(9, 9, 9), V(7, 7, 7)), F(386)) },
   { has: "Một bể dạng hình lập phương có cạnh 1,2 m, đang không có nước.", right: () => div(doi(ghi(V("1,2", "1,2", "1,2"), "m³"), "l"), F(24)),
     more: (q) => assert.ok(q.q.includes("mỗi phút được 24 l")) },
   { has: "Một chiếc thùng gỗ dạng hình lập phương có cạnh 3 dm đựng đầy gạo.", right: () => mul(V(3, 3, 3), fr("0,8")), more: (q) => assert.ok(q.q.includes("1 dm³ gạo cân nặng 0,8 kg")) },

@@ -361,7 +361,7 @@ const CHECKS = [
   { has: "Chú Hùng đạp xe với vận tốc 14 km/h trên quãng đường dài 21 km.", right: (q) => {
     const t = thoiGian("21 km", "14 km/h"); q.o.slice(1).forEach((o) => assert.ok(!eq(giay(o), t), "lựa chọn sai bằng thời gian đúng: " + o)); return ghi(div(t, giay("1 giờ")), "giờ"); } },
   { has: "Một xe máy đi với vận tốc 44 km/h. Hỏi trong 45 phút, xe máy đi được bao nhiêu ki-lô-mét?", right: () => ghi(quangDuong("44 km/h", "45 phút", "km"), "km") },
-  { has: "Thang cuốn ở một nhà ga chạy đều với vận tốc 0,5 m/s. Đứng yên trên thang, một người đi hết đoạn thang dài 27 m", right: () => thoiGian("27 m", "0,5 m/s") },
+  { has: "Thang cuốn ở một nhà ga chạy đều với vận tốc 0,5 m/s. Một người đứng yên trên thang thì sau ___ giây sẽ lên hết đoạn thang dài 27 m", right: () => thoiGian("27 m", "0,5 m/s") },
   { has: "Một tàu thuỷ đi với vận tốc 25 km/h. Tàu đi hết quãng đường 60 km trong bao lâu?", right: () => tg(thoiGian("60 km", "25 km/h")) },
   { has: "Hai ô tô khởi hành cùng một lúc: một xe đi từ A về phía B, một xe đi từ B về phía A. Sau 2 giờ, hai xe gặp nhau tại C (như sơ đồ). Xe đi từ A có vận tốc 46 km/h, xe đi từ B có vận tốc 39 km/h.", right: (q) => {
     const sd = docSoDo(doc(q)), AC = quangDuong("46 km/h", "2 giờ", "km"), CB = quangDuong("39 km/h", "2 giờ", "km");
@@ -374,7 +374,7 @@ const CHECKS = [
     const sd = docSoDo(doc(q)); assert.deepEqual(Object.keys(sd.X).sort(), ["A", "B"]); muiTenTu(sd, "A", 1, "1,2 m/s"); muiTenTu(sd, "B", -1, "1,3 m/s");
     assert.deepEqual(sd.so, [{ tu: "A", den: "B", chu: "1 800 m" }]); const t = giay("7 phút"); assert.ok(!eq(qd("1,2 m/s", t, "m"), sub(doi("1 800 m", "m"), qd("1,3 m/s", t, "m"))), "chưa gặp nhau");
     return ghi(sub(sub(doi("1 800 m", "m"), qd("1,2 m/s", t, "m")), qd("1,3 m/s", t, "m")), "m"); } },
-  { has: "Một tàu du lịch rời đảo lúc 6 giờ 50 phút để về đất liền. Tàu chạy 54 km với vận tốc 24 km/h, giữa đường dừng 25 phút", right: () => luc(add(add(giay("6 giờ 50 phút"), thoiGian("54 km", "24 km/h")), giay("25 phút"))) },
+  { has: "Một tàu du lịch rời đảo lúc 6 giờ 50 phút để về đất liền. Tàu chạy 46,2 km với vận tốc 22 km/h, giữa đường dừng 25 phút", right: () => luc(add(add(giay("6 giờ 50 phút"), thoiGian("46,2 km", "22 km/h")), giay("25 phút"))) },
   /* Thu thập, phân loại, sắp xếp các số liệu (Bài 63) */
   { has: "Số quyển sách mỗi bạn trong tổ Hai đọc được trong tháng Ba là:", right: (q) => ghi(F(dayCua(q).filter((x) => cmp(x, F(5)) >= 0).length), "bạn") },
   { has: "Chiều cao (đơn vị: cm) của 10 cây con trong vườn ươm là:", right: (q) => { const d = dayCua(q); assert.equal(d.length, 10); return d.filter((x) => cmp(x, F(30)) < 0).length + " cây"; } },
@@ -403,7 +403,7 @@ const CHECKS = [
   /* Tỉ số của số lần lặp lại một sự kiện (Bài 65) */
   { has: "Bạn Lan quay một vòng quay có ba phần màu đỏ, xanh, vàng 40 lần và thấy mũi tên chỉ vào phần màu đỏ 13 lần.", right: (q) => { assert.ok(q.o.includes(ti(40 - 13, 40)), "nhiễu: tỉ số của số lần không chỉ vào phần màu đỏ"); return ti(13, 40); } },
   { has: "Bạn Minh tung một đồng xu 50 lần, có 23 lần xuất hiện mặt sấp", right: () => ti(50 - 23, 50) },
-  { has: "Bạn Tú tập bắn cung 25 lần, có 6 lần bắn trúng hồng tâm.", right: () => ti(6, 25) },
+  { has: "Bạn Tú tập bắn cung 35 lần, có 6 lần bắn trúng hồng tâm.", right: () => ti(6, 35) },
   { has: "Bạn Hà gieo một con xúc xắc nhiều lần, thấy mặt chẵn xuất hiện 14 lần, mặt lẻ xuất hiện 11 lần.", right: () => ti(11, 14 + 11) },
   { has: "Bạn Nam ném bóng vào rổ 20 lần, có 9 lần bóng vào rổ.", right: (q) => ti(9, 20) === /là (\d+\/\d+)\.$/.exec(q.q)[1] },
   { has: "Trong 15 ngày đầu của tháng Sáu, có 4 ngày trời mưa.", right: () => ti(4, 15) },
@@ -420,8 +420,8 @@ const CHECKS = [
     const m = q.o.filter((o) => thang(o).every((t) => SO_NGAY[t] === 31)); assert.equal(m.length, 1, "đúng một cặp đều có 31 ngày"); return m[0]; } },
   { has: "Một chuyến bay kéo dài 2,15 giờ.", right: () => ghi(div(giay("2,15 giờ"), giay("1 phút")), "phút") },
   // Cộng, trừ số đo thời gian
-  { has: "4 phút 42 giây + 3 phút 57 giây = 8 phút ___ giây", right: () => {
-    const d = add(giay("4 phút 42 giây"), giay("3 phút 57 giây")); assert.ok(tg(d).startsWith("8 phút "), "phần phút ghi sẵn"); return sub(d, giay("8 phút")); } },
+  { has: "4 phút 35 giây + 3 phút 59 giây = 8 phút ___ giây", right: () => {
+    const d = add(giay("4 phút 35 giây"), giay("3 phút 59 giây")); assert.ok(tg(d).startsWith("8 phút "), "phần phút ghi sẵn"); return sub(d, giay("8 phút")); } },
   { has: "Một chuyến tàu đến ga lúc 13 giờ 5 phút. Thời gian tàu chạy trên đường là 2 giờ 48 phút, ngoài ra dọc đường tàu dừng lại 12 phút.", right: () => luc(sub(giay("13 giờ 5 phút"), add(giay("2 giờ 48 phút"), giay("12 phút")))) },
   // Nhân, chia số đo thời gian với một số
   { has: "Mỗi phép tính dưới đây bằng số đo thời gian nào? Hãy nối cho đúng.", right: (q) => {
@@ -431,7 +431,7 @@ const CHECKS = [
     return q.l.map((l) => { const m = q.r.filter((r) => eq(giay(r), tinh(l))); assert.equal(m.length, 1, "ô " + l + " bằng đúng một ô phải"); return m[0]; }); } },
   { has: "Chú Toàn chạy 3 vòng quanh hồ hết 41 phút 15 giây.", right: () => tg(div(giay("41 phút 15 giây"), F(3))) },
   { has: "Một bộ phim hoạt hình có 4 tập, mỗi tập dài 24 phút 15 giây.", right: () => div(mul(giay("24 phút 15 giây"), F(4)), giay("1 phút")) },
-  { has: "Một vận động viên bơi 4 lượt, mỗi lượt hết 1 phút 48 giây. Tổng thời gian bơi 4 lượt là 7 phút 12 giây.", right: () => eq(mul(giay("1 phút 48 giây"), F(4)), giay("7 phút 12 giây")) },
+  { has: "Một vận động viên bơi 4 lượt, mỗi lượt hết 1 phút 46 giây. Tổng thời gian bơi 4 lượt là 7 phút 4 giây.", right: () => eq(mul(giay("1 phút 46 giây"), F(4)), giay("7 phút 4 giây")) },
   { has: "Buổi sinh hoạt của lớp dài 1 giờ 55 phút, được chia đều cho 5 nhóm trình bày.", right: () => ghi(div(div(giay("1 giờ 55 phút"), F(5)), giay("1 phút")), "phút") },
   { has: "12 phút 40 giây : 5 = ?", right: (q) => { q.o.forEach((o) => giay(o)); return tg(div(giay("12 phút 40 giây"), F(5))); } },
   // Vận tốc
