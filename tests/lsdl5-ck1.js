@@ -527,7 +527,7 @@ assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
   assert.deepEqual(thuLo([tim("phần lãnh thổ của nước ta mà nơi đó thuộc về"), gia(khac, "Quần đảo Trường Sa thuộc vùng đất của nước ta.")]), ["Quần đảo Trường Sa → Vùng đất"]);
   assert.deepEqual(thuLo([tim("các sự kiện thời nhà Trần sau đây"), gia(khac, "Hội nghị Diên Hồng họp trước, sau đó là chiến thắng Bạch Đằng, bắt sống Ô Mã Nhi.")]), ["Hội nghị Diên Hồng → Chiến thắng Bạch Đằng, bắt sống Ô Mã Nhi"]);
   assert.deepEqual(thuLo([tim("Lớp 5A làm trục thời gian về thời kì Bắc thuộc"), gia(khac, "Hai cuộc khởi nghĩa ấy nổ ra vào năm 40 và năm 766.")]), ["năm 766, 40"]);
-  assert.deepEqual(thuLo([tim("Dân số đông gây ra khó khăn nào"), gia(khac, "Dân số đông làm khó lo đủ việc làm, nhà ở, trường học, bệnh viện.")]), ["Khó lo đủ việc làm, nhà ở, trường học, bệnh viện"]); }
+  assert.deepEqual(thuLo([tim("Dân số đông gây ra khó khăn nào"), gia(khac, "Dân số đông thì phải lo thêm nhiều việc làm, nhà ở.")]), ["Phải lo thêm nhiều việc làm, nhà ở"]); }
 // bộ đọc hình bắt được hình vẽ sai: hai quần đảo đổi chỗ thì đáp án đổi, cột vẽ lệch số ở đỉnh, mốc thời gian ghi năm giảm dần, mũi tên
 // hướng bắc chỉ xuống
 { const tim = (has) => kho.find((q) => q.q.includes(has));

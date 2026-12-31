@@ -200,7 +200,7 @@ const CHECKS = [
     const sau = Object.fromEntries(s.mui); assert.equal(s.mui.length, thu.length - 1, "ba mũi tên");
     thu.slice(0, -1).forEach((t, i) => assert.equal(sau[t === dap ? "?" : t], thu[i + 1] === dap ? "?" : thu[i + 1], "mũi tên đi từ " + t + " sang giai đoạn kế tiếp"));
     return motDung(q, (o) => o === dap); } },
-  { has: "tuổi trưởng thành của con người kéo dài", right: (q) => { const [, a, b] = GIAI_DOAN.find(([t]) => t === "Tuổi trưởng thành"); return motDung(q, (o) => o === `Từ ${a} đến ${b} tuổi`); } },
+  { has: "bước vào tuổi trưởng thành từ năm bao nhiêu tuổi", right: (q) => motDung(q, (o) => o === `${batDau("Tuổi trưởng thành")} tuổi`) },
   { has: "nguồn dinh dưỡng chính của trẻ là:", right: (q) => { assert.ok(/6 tháng đầu/.test(q.q) && AU_THO[0].dac.includes("sữa mẹ")); return motDung(q, (o) => /sữa mẹ/i.test(o)); } },
   { has: "Cốm có thể đang ở độ tuổi nào?", right: (q) => {
     const diem = AU_THO.map((g) => g.dac.filter((d) => low(q.q).includes(d)).length), max = Math.max(...diem);

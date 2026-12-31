@@ -571,7 +571,7 @@ const CHECKS = [
   { id: T.pool, has: "Chú cua chạy khối lệnh ở hình", right: (q) => {
     const P = docScratch(q.svg), r = chay(P), lap = P.find((b) => /^lặp lại \d+$/.test(b.t)), ten = lap.body.map((b) => b.t), luot = (p) => chay(p).viec.filter((v) => /^di /.test(v)).length;
     return q.o.map((o) => { let m;
-      if (/^Cua chỉ đổi trang phục khi chạm cạnh sân khấu\.$/.test(o)) return trongNeu(P, "trang phục kế tiếp");
+      if (/^Khi nào chạm cạnh sân khấu, cua mới đổi trang phục\.$/.test(o)) return trongNeu(P, "trang phục kế tiếp");
       if ((m = /^Bỏ lệnh (đợi 1 giây) thì cua vẫn đi đủ (\d+) lượt\.$/.exec(o))) { const K = chep(P), l = K.find((b) => b.t === lap.t); assert.ok(ten.includes(m[1])); l.body = l.body.filter((b) => b.t !== m[1]); return luot(K) === +m[2]; }
       if (/^Lượt nào chương trình cũng chạy tới lệnh bật lại nếu chạm cạnh\.$/.test(o)) return r.dem.get(khoi(P, "bật lại nếu chạm cạnh")) === 6;
       if ((m = /^Trong mỗi lượt, cua đổi trang phục rồi mới đi (\d+) bước\.$/.exec(o))) return ten.indexOf("trang phục kế tiếp") < ten.indexOf(`di chuyển ${m[1]} bước`);
@@ -657,7 +657,7 @@ const CHECKS = [
     const hd = /“Thuyền tránh đá”: (.+?)\. Khi tạo/.exec(q.q)[1];
     return q.o.map((o) => {
       if (/^Viết chương trình cho thuyền xong thì đá cũng tự trôi theo\.$/.test(o)) return false; // mỗi nhân vật một chương trình
-      if (/^Mỗi lần thuyền chạm đá, biến đếm số mạng tăng thêm 1\.$/.test(o)) return !/mất một mạng/.test(hd);
+      if (/^Mỗi lần thuyền chạm đá, biến lưu số mạng còn lại tăng thêm 1\.$/.test(o)) return !/mất một mạng/.test(hd);
       if (/^Thuyền lặp lại lệnh đi tới con trỏ chuột thì lái được bằng chuột\.$/.test(o)) return /dùng chuột lái thuyền/.test(hd);
       if (/^Các lệnh làm đá trôi phải đặt trong một lệnh lặp\.$/.test(o)) return /đá trôi xuống liên tục/.test(hd);
       return assert.fail("không đọc được ý: " + o); }); } },

@@ -261,7 +261,7 @@ const HON_HOP = { "mật ong": "dd", "si-rô": "dd", "muối": "dd", "sỏi": "h
 const SO_CHAT = { "bột ngũ cốc": 3, "dây đồng": 1, "đường trắng": 1, "lá nhôm": 1 }; // số chất trộn lẫn (hỗn hợp: từ hai chất)
 const honHop = (s) => { const k = Object.keys(HON_HOP).filter((m) => low(s).includes(m)); assert.equal(k.length, 1, `“${s}”: cần đúng một chất trong bảng HON_HOP`); return HON_HOP[k[0]]; };
 // có chất mới được tạo thành (biến đổi hoá học) hay không
-const BIEN_DOI = { "táo": true, "que diêm": true, "thiu": true, "khét": true, "nước đá": false, "xé": false, "bơ": false, "kem": false, "nghiền": false,
+const BIEN_DOI = { "táo": true, "viên sủi": true, "thiu": true, "khét": true, "nước đá": false, "xé": false, "bơ": false, "kem": false, "nghiền": false,
   "tinh dầu": false, "báo cũ": true, "rơm khô": true, "lá bàng": true, "rây bột": false, "nướng bánh": true, "cắt chiếc bánh": false, "rắc đường": false,
   "mực đỏ": false, "đậu biếc": true, "chuông đồng": true, "xoài": true };
 const DA_XAY_RA = { "đất nặn": "chỉ đổi hình dạng", "hơi nước": "chỉ đổi trạng thái", "sữa chua": "có chất mới" }; // đổi hình dạng, đổi trạng thái hay biến đổi hoá học (Bài 4, 5)
@@ -301,7 +301,7 @@ const VONG_DOI = { "tằm": ["Trứng", "Tằm (ấu trùng)", "Nhộng", "Ngài
 const DUNG_SAI = [
   [/^Đất trên đồi trọc thường có nhiều mùn hơn đất trong rừng/, false], // tỉ lệ các thành phần thay đổi theo từng nơi (Bài 1); đất trống bị mưa gió cuốn mất mùn (Bài 2)
   [/^Nước muối là dung dịch nên không phải là hỗn hợp\.$/, false], // dung dịch cũng là hỗn hợp (Bài 3)
-  [/^Đường đã biến mất, trong cốc chỉ còn nước\.$/, false], [/^Cốc nước nặng hơn lúc chưa cho đường vào\.$/, true], [/qua tấm vải thì lấy lại được đường\.$/, false], [/^Rót thêm nước lọc .+ bớt ngọt đi\.$/, true], // chất đã tan vẫn ở trong dung dịch (Bài 3)
+  [/^Đường đã biến mất, trong cốc không còn đường nữa\.$/, false], [/^Cốc nước nặng hơn lúc chưa cho đường vào\.$/, true], [/qua tấm vải thì lấy lại được đường\.$/, false], [/^Rót thêm nước lọc .+ bớt ngọt đi\.$/, true], // chất đã tan vẫn ở trong dung dịch (Bài 3)
   [/củ khoai tây cũng là do rễ cây phình to mà thành\.$/, false], // củ khoai lang: rễ, củ khoai tây: đoạn cành nằm dưới đất (Bài 14, tr. 54)
   [/^Lúc nằm ngủ yên, cơ thể .+ không dùng đến năng lượng\.$/, false], // sinh vật luôn cần năng lượng (Bài 7)
   [/^Trứng gà không được thụ tinh thì .+ không nở thành gà con\.$/, true], // con non phát triển từ hợp tử (Bài 15)
