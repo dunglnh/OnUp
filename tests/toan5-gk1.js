@@ -311,9 +311,9 @@ const CHECKS = [
     return q.l.map((l) => { const k = Object.keys(DAP).filter((x) => l.includes(x)); assert.equal(k.length, 1, "bài toán lạ: " + l); const m = q.r.filter((e) => eq(ev(e), F(DAP[k[0]]))); assert.equal(m.length, 1, "đúng một biểu thức cho bài: " + l); return m[0]; }); } },
   /* Ôn tập phân số */
   { has: "Trong các phân số 6/14; 9/21; 8/15; 12/18, phân số tối giản là", right: (q) => { cungLuaChon(q, dsSau(q, /các phân số (.+), phân số tối giản/)); return motLuaChon(q, toiGian); } },
-  { has: "Khi quy đồng mẫu số 3/4 và 5/6 với mẫu số chung là 12", right: (q) => {
-    const m = /ta được 3\/4 = (\d+)\/12 và 5\/6 = ___/.exec(q.q); assert.ok(m && eq(F(+m[1], 12), fr("3/4")), "phân số đã quy đồng sẵn trong đề đúng");
-    const t = mul(fr("5/6"), F(12)); assert.equal(t.d, 1); return t.n + "/12"; } },
+  { has: "Khi quy đồng mẫu số 3/10 và 7/15 với mẫu số chung là 30", right: (q) => {
+    const m = /ta được 3\/10 = (\d+)\/30 và 7\/15 = ___/.exec(q.q); assert.ok(m && eq(F(+m[1], 30), fr("3/10")), "phân số đã quy đồng sẵn trong đề đúng");
+    const t = mul(fr("7/15"), F(30)); assert.equal(t.d, 1); return t.n + "/30"; } },
   { has: "Hình dưới đây được chia thành các phần bằng nhau. Phần đã tô màu chiếm bao nhiêu phần của hình?", right: (q) => { const { tong, to } = oToMau(q); return to + "/" + tong; } },
   { has: "Sắp xếp các phân số 7/10; 3/5; 4/5; 13/20 theo thứ tự từ bé đến lớn", right: (q) => { const s = dsSau(q, /các phân số (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => cmp(fr(a), fr(b))); } },
   { has: "Phân số 7/5 lớn hơn 1", right: () => cmp(fr("7/5"), F(1)) > 0 },
@@ -432,18 +432,18 @@ const CHECKS = [
     return q.o.map((o) => { let m = /^(\p{Lu}\p{Ll}*) cao (\d.*)\.$/u.exec(o); if (m) return eq(doi(m[2], "m"), h[m[1]]);
       m = /^(\p{Lu}\p{Ll}*) và (\p{Lu}\p{Ll}*) cao bằng nhau\.$/u.exec(o); return m ? eq(h[m[1]], h[m[2]]) : yChieuCao(o, h); }); } },
   /* Viết số đo dưới dạng số thập phân */
-  { has: "4 dm = ___ m", right: () => doi("4 dm", "m") },
+  { has: "6 dm = ___ m", right: () => doi("6 dm", "m") },
   { has: "65 g = … kg", right: () => fmtDec(doi("65 g", "kg")) },
   { has: "70 kg viết dưới dạng số thập phân với đơn vị tấn là", right: (q) => { const v = doi("70 kg", "tấn"); q.o.slice(1).forEach((o) => assert.ok(!eq(soDV(o)[0], v), "lựa chọn sai bằng đáp án: " + o)); return fmtDec(v) + " tấn"; } },
   { has: "85 ml = ___ l", right: () => doi("85 ml", "l") },
-  { has: "8 m² 9 dm² = ___ m²", right: () => doi("8 m² 9 dm²", "m²") },
+  { has: "8 dm² 3 cm² = ___ dm²", right: () => doi("8 dm² 3 cm²", "dm²") },
   { has: "4 km 35 m = … km", right: () => fmtDec(doi("4 km 35 m", "km")) },
   { has: "Nối mỗi khối lượng ở cột trái với số ki-lô-gam bằng nó ở cột phải", right: (q) => noiSoDo(q) },
-  { has: "Một con đường dài 2 km 350 m", right: () => doi("2 km 350 m", "km") },
+  { has: "Một con đường dài 5 km 640 m", right: () => doi("5 km 640 m", "km") },
   { has: "Một viên gạch men hình vuông có cạnh 4 dm", right: (q) => { const h = hcn(q); assert.ok(h.vuong && h.u === "dm" && eq(h.dai, F(4)), "hình vuông cạnh 4 dm như đề");
     return div(mul(h.dai, h.dai), F(100)); } },
   { has: "Sắp xếp các khối lượng 1,2 kg; 1 kg 25 g; 1 250 g; 1,02 kg theo thứ tự từ bé đến lớn", right: (q) => { const s = dsSau(q, /khối lượng (.+) theo thứ tự/); cungLuaChon(q, s); return s.sort((a, b) => cmp(doi(a, "g"), doi(b, "g"))); } },
-  { has: "Quả dưa hấu nặng 3 kg 200 g, quả bưởi nặng 1,35 kg, quả na nặng 0,4 kg", right: (q) => {
+  { has: "Quả dưa hấu nặng 3 kg 700 g, quả bưởi nặng 1,95 kg, quả na nặng 0,4 kg", right: (q) => {
     const k = {}; [...q.q.matchAll(/[Qq]uả (dưa hấu|bưởi|na) nặng (\d+(?:,\d+)? kg(?: \d+ g)?|\d+ g)/g)].forEach((m) => (k[m[1]] = doi(m[2], "g"))); assert.deepEqual(Object.keys(k), ["dưa hấu", "bưởi", "na"]);
     return q.o.map((o) => { let m = /^Quả (dưa hấu|bưởi|na) nặng hơn quả (dưa hấu|bưởi|na)\.$/.exec(o); if (m) return cmp(k[m[1]], k[m[2]]) > 0;
       m = /^Quả (dưa hấu|bưởi|na) nặng (.+)\.$/.exec(o); assert.ok(m, "ý lạ: " + o); return eq(doi(m[2], "g"), k[m[1]]); }); } },
@@ -457,14 +457,10 @@ const CHECKS = [
   { has: "Nối mỗi số ở cột trái với số làm tròn đến hàng phần mười của nó ở cột phải", right: (q) => {
     const v = q.l.map((l) => lamTronDe(l, "hàng phần mười")); q.r.slice(q.l.length).forEach((r) => assert.ok(!v.includes(r), "ô thừa là số làm tròn của một ô trái: " + r)); return v; } },
   { has: "Trong các số dưới đây, số nào làm tròn đến hàng phần mười được 3,7?", right: (q) => motLuaChon(q, (o) => lamTronDe(o, "hàng phần mười") === "3,7") },
-  { has: "Xét số 9,836.", right: (q) => { const s = fr("9,836");
-    return q.o.map((o) => { let m = /^Làm tròn đến (số tự nhiên gần nhất|hàng phần mười|hàng phần trăm) được ([\d,]+)\.$/.exec(o);
-      if (m) return eq(fr(m[2]), lamTron(s, HANG_LT[m[1]]));
-      // chữ số quyết định cách làm tròn là chữ số ngay sau hàng làm tròn
-      m = /^Muốn làm tròn đến (hàng phần mười|hàng phần trăm) thì xem chữ số (hàng phần mười|hàng phần trăm|hàng phần nghìn)\.$/.exec(o); assert.ok(m, "ý lạ: " + o);
-      const H = ["hàng phần mười", "hàng phần trăm", "hàng phần nghìn"]; return H.indexOf(m[2]) === H.indexOf(m[1]) + 1; }); } },
+  { has: "Xét hai số 9,836 và 9,834.", right: (q) => q.o.map((o) => { const m = /^Số (9,836|9,834) làm tròn đến (số tự nhiên gần nhất|hàng phần mười|hàng phần trăm) được ([\d,]+)\.$/.exec(o); assert.ok(m, "ý lạ: " + o);
+    return eq(fr(m[3]), lamTron(fr(m[1]), HANG_LT[m[2]])); }) },
   { has: "Bác sĩ đo được Hùng cao 1,456 m", right: () => mul(lamTron(fr("1,456"), 2), F(100)) },
-  { has: "Một số có hai chữ số ở phần thập phân, làm tròn đến số tự nhiên gần nhất thì được 8. Số lớn nhất như vậy", right: () => [...Array(2000).keys()].map((k) => F(k, 100)).filter((v) => eq(lamTron(v, 0), F(8))).reduce((a, b) => (cmp(b, a) > 0 ? b : a)) },
+  { has: "Một số có hai chữ số ở phần thập phân, làm tròn đến số tự nhiên gần nhất thì được 11. Số lớn nhất như vậy", right: () => [...Array(2000).keys()].map((k) => F(k, 100)).filter((v) => eq(lamTron(v, 0), F(11))).reduce((a, b) => (cmp(b, a) > 0 ? b : a)) },
   /* Đơn vị đo diện tích */
   // diện tích thật (m²): sân bóng 11 người cỡ chuẩn 105 m × 68 m; phòng học 40–70 m²; sân cầu lông 13,4 m × 6,1 m; thành phố từ hàng trăm km² trở lên
   { has: "Nơi nào dưới đây có diện tích gần một héc-ta nhất?", right: (q) => { const S = { "một sân bóng 11 người": 105 * 68, "mặt sàn một phòng học": 50, "một sân chơi cầu lông": 82, "một thành phố ven biển": 1e9 };
@@ -486,7 +482,7 @@ const CHECKS = [
     const h = hcn(q); assert.ok(h.u === "m" && h.ghiRong && eq(h.dai, F(60)) && eq(h.rong, F(45)), "số đo trong hình khớp đề"); const S = mul(h.dai, h.rong);
     return q.o.map((o) => { let m = /^Chu vi bãi đỗ xe là (.+)\.$/.exec(o); if (m) return eq(doi(m[1], "m"), mul(F(2), add(h.dai, h.rong)));
       m = /^Diện tích bãi đỗ xe (?:là|bằng) (.+)\.$/.exec(o); assert.ok(m, "ý lạ: " + o); return eq(doi(m[1], "m²"), S); }); } },
-  { has: "Một hồ nuôi cá có diện tích 4 ha", right: () => div(doi("4 ha", "m²"), F(800)) }
+  { has: "Một hồ nuôi cá có diện tích 10 ha", right: () => div(doi("10 ha", "m²"), F(800)) }
 ];
 // cộng, trừ hai phân số khác mẫu số (Bài 6): không mẫu số nào chia hết cho mẫu số kia
 function khacMau(a, b) { const x = +a.split("/")[1], y = +b.split("/")[1]; assert.ok(x % y && y % x, `${a} và ${b} phải khác mẫu số, không mẫu số nào chia hết cho mẫu số kia`); }
@@ -736,13 +732,13 @@ const DA_XEM = [
 ];
 assert.deepEqual(chuLo.filter((s_) => !DA_XEM.includes(s_)), [], "đáp án bằng chữ có ở câu khác của kho đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(loDA, [], "lộ đáp án:\n" + loDA.join("\n"));
-// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “bằng 2 542”, “là 8,09 m²”, cả hai vế một cặp nối; số đứng trước phép tính không tính
+// bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “bằng 2 542”, “là 8,03 dm²”, cả hai vế một cặp nối; số đứng trước phép tính không tính
 { const tim = (has) => kho.find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const khac = tim("Phân số 7/5 lớn hơn 1"), thuLo = (qs) => doLo(qs, (q) => q.q.slice(0, 10).replace(/:/g, "")).lo.map((s) => s.replace(/^.*? lộ đáp án [^:]*: /, ""));
   assert.deepEqual(thuLo([tim("Giá trị của biểu thức 2 450 + 1 380 : 15"), gia(khac, "Ví dụ: tổng bằng 2 542.")]), ["2542"]);
   assert.deepEqual(thuLo([tim("Giá trị của biểu thức 2 450 + 1 380 : 15"), gia(khac, "Ví dụ 2 542 × 2 = 5 084.")]), []);
-  assert.deepEqual(thuLo([tim("8 m² 9 dm² = ___ m²"), gia(khac, "Diện tích là 8,09 m².")]), ["8,09"]);
-  assert.deepEqual(thuLo([tim("8 m² 9 dm² = ___ m²"), gia(khac, "Ta có 8,09 m².")]), []);
+  assert.deepEqual(thuLo([tim("8 dm² 3 cm² = ___ dm²"), gia(khac, "Diện tích là 8,03 dm².")]), ["8,03"]);
+  assert.deepEqual(thuLo([tim("8 dm² 3 cm² = ___ dm²"), gia(khac, "Ta có 8,03 dm².")]), []);
   assert.deepEqual(thuLo([tim("Nối mỗi hỗn số ở cột trái"), gia(khac, "Ví dụ 1 7/100 = 107/100.")]), ["1 7/100 → 107/100"]); }
 // bộ đọc hình bắt được hình vẽ sai: điểm lệch khỏi vạch, số đo không đúng tỉ lệ, cạnh không song song, chữ nhỏ quá
 { const tim = (has) => CHECKS.find((c) => q0(c.has)), q0 = (has) => kho.some((q) => q.q.includes(has) && q.svg), cau = (has) => kho.find((q) => q.q.includes(has));

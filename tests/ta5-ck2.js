@@ -210,6 +210,7 @@ const NOI = { "Ha Long": "Bay", "Phong Nha": "Cave", "Phu Quoc": "Island", Huong
 const DO_UONG = ["milk tea", "apple juice", "lemonade", "water", "fruit juice"], DO_AN = ["pizza", "chicken", "burgers", "bread", "sandwiches", "cakes", "chips"];
 // hoa (Unit 12: buy roses, buy a branch of peach blossoms), quả (Unit 13: mangoes, grapes, bananas), ngày đặc biệt theo tháng (Unit 13)
 const HOA = ["roses", "peach blossoms"], QUA = ["mangoes", "grapes", "bananas"];
+const THANG_NAM = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const THANG = { "Children's Day": "June", "Teachers' Day": "November", "New Year's Day": "January" };
 // do / play (Unit 14) và đồ ăn tốt cho sức khoẻ
 const DO = ["yoga", "morning exercise"], PLAY = ["chess", "football", "badminton", "sports", "basketball", "table tennis"];
@@ -349,21 +350,21 @@ const CHECKS = [
     && /^(Visit|Go|Join|Practise) [a-z -]+\.$/.test(q.r[1]) && /^Who are you going with\?$/.test(q.l[2]) && /^With my [a-z]+\.$/.test(q.r[2]) && !/^(Visit|Go|Join|With)/.test(q.r[3]) ? q.r[0] : null) },
   /* Phiên BS4-5-ta: 34 câu riêng bổ sung (ô ghi ở THEM, phần ma trận) */
   // Unit 11
-  { has: "did your parents take this photo in Sa Pa?", right: (q) => (/– Last December\.$/.test(q.q) ? "When" : null) },
+  { has: "did your parents visit Can Tho?", right: (q) => (/– Last December\.$/.test(q.q) ? "When" : null) },
   // Unit 12
   { has: "My mum loves red flowers, so we always buy some ___ for Tet.", right: (q) => motDung(q, (o) => HOA.includes(o)) },
   { has: "It's Tet, and there's a ___ at Lan's house this evening.", right: (q) => motDung(q, (o) => /party$/.test(o)) },
   { match: "When will you clean your room?", right: (q) => (/^On [A-Z][a-z]+day morning\.$/.test(q.r[0]) && /^Who will /.test(q.l[1]) && /^My \w+ and I\.$/.test(q.r[1])
-    && /^Will your sister /.test(q.l[2]) && q.r[2] === "Yes, she will." && !/^(On|My)|will\.$/.test(q.r[3]) ? q.r[0] : null) },
+    && /^How many cakes /.test(q.l[2]) && /^About [a-z]+\.$/.test(q.r[2]) && /^Yes, /.test(q.r[3]) && !q.l.some((l) => /^Will /.test(l)) ? q.r[0] : null) }, // ô thừa trả lời câu hỏi Will…?
   { has: "Tet is next week. Tomorrow, my parents ___ some cakes", right: (q) => motDung(q, (o) => /^will [a-z]+$/.test(o)) },
   // Unit 13
   { has: "At our class party, we'll have pizza, water and some ___.", right: (q) => { const mang = [...q.q.matchAll(/will bring (\w+)/g)].map((m) => m[1]); return mang.length === 2 && mang.every((f) => QUA.includes(f)) ? "fruit" : null; } },
   { has: "My sister will ___ a party at home on Saturday.", right: (q) => motDung(q, (o) => o === "have") }, // have a party (tr. 18)
   { order: "Our class", right: (q) => (/^Our class will [a-z ]+ at Mid-Autumn Festival\.$/.test(q.o.join(" ")) && q.o[1] === "will" && !goc(q.o[2].split(" ")[0]) ? q.o[0] : null) },
-  { has: "Children's Day is in June, and Teachers' Day is in November.", right: (q) => { const T = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  { has: "Children's Day is in June, and Teachers' Day is in November.", right: (q) => { const T = THANG_NAM;
     const nay = /It's (\w+) now\. Which special day will we have next month\?$/.exec(q.q)[1], sau = T[(T.indexOf(nay) + 1) % 12]; return Object.keys(THANG).find((d) => THANG[d] === sau) + "."; } },
   // Unit 14
-  { has: "How often does Mai drink milk?", right: (q) => motDung(q, (o) => [1, 2, 3, 7].map((n) => hoa(TAN(n)) + ".").includes(o)) },
+  { has: "How often does Mai drink milk?", right: (q) => (/She always drinks it at breakfast\.$/.test(q.q) ? motDung(q, (o) => o === hoa(TAN(7)) + ".") : null) }, // bữa sáng ngày nào cũng có
   // Unit 15
   { has: "– I want to have good, strong teeth. – You should ___ every morning and evening.", right: (q) => motDung(q, (o) => o === "brush them") },
   { has: "– My ear hurts a lot, Mum. – You should go to the ___.", right: (q) => NOI_KHAM(/My (\w+) hurts/.exec(q.q)[1]) },
@@ -373,9 +374,9 @@ const CHECKS = [
   { has: "It's March in Ha Noi. It's warm", right: (q) => { const m = THANG_MUA[/It's (\w+) in Ha Noi/.exec(q.q)[1]]; assert.ok(new RegExp("It's " + MUA[m] + ",").test(q.q)); return hoa(m) + "."; } },
   { has: "What do we wear on our legs?", right: (q) => motDung(q, (o) => o === "Trousers.") },
   { has: "Linh lives in Ho Chi Minh City. What does she usually wear in January?", right: (q) => (/it's hot and sunny in Ho Chi Minh City/.test(q.q) ? motDung(q, (o) => !AM.some((x) => o.includes(x))) : null) },
-  { has: "Who is in a cold place?", right: (q) => { const ai = {};
-    q.q.replace(/(\w+) is wearing (?:an? )?([\w-]+) and (?:an? )?([\w-]+)/g, (_, ai0, a, b) => (ai[ai0] = [a, b])); assert.equal(Object.keys(ai).length, 4, "đọc được bốn bạn");
-    const lanh = Object.keys(ai).filter((t) => ai[t].some((x) => ["coat", "jumper"].includes(x))); assert.equal(lanh.length, 1, "đúng một người mặc áo ấm"); return lanh[0] + "."; } },
+  // tháng không nằm trong khoảng hay mưa ghi ở đề (Đà Nẵng mưa nhiều từ tháng 9 đến tháng 12)
+  { has: "Which month is good for his trip?", right: (q) => { const m = /it's often rainy from (\w+) to (\w+)\. .*doesn't like rainy days\./.exec(q.q), so = (t) => { const i = THANG_NAM.indexOf(t); assert.ok(i >= 0, "tháng lạ: " + t); return i; };
+    return m && motDung(q, (o) => so(o.replace(/\.$/, "")) < so(m[1]) || so(o.replace(/\.$/, "")) > so(m[2])); } },
   // Unit 17
   { has: "There are seven ___ in the story of Snow White.", right: () => TRUYEN["Snow White"].split(" ")[1] },
   { has: "My dad works from morning to evening. He works very ___.", right: () => TRANG.hard },

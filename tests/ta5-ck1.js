@@ -369,14 +369,14 @@ const CHECKS = [
   { match: "Lucy is from Britain. She's", right: (q) => (q.l.every((l, i) => { const m = /^\w+ is from ([A-Z][A-Za-z ]+)\. (He|She)'s$/.exec(l); return m && q.r[i] === NAT[m[1]] + "."; }) && !q.l.some((l) => q.r[3] === NAT[/from ([^.]+)\./.exec(l)[1]] + ".") ? q.r[0] : null) },
   { has: "– Is your friend Tony friendly?", right: (q) => (/He says hello to all the pupils in my school\.$/.test(q.q) ? motDung(q, (o) => o === "Yes, he is.") : null) },
   { has: "– Why do you think Tom is very helpful? – ___", right: (q) => motDung(q, (o) => /^Because he (cleans|cooks|washes|helps) [a-z ]+ (with|for) his \w+\.$/.test(o)) },
-  { order: "My friend", right: (q) => { const m = /^My friend from (\w+) is (\w+) and very (\w+)\.$/.exec(q.o.join(" ")); return m && NAT[m[1]] && m[2] !== m[3] && [m[2], m[3]].every((x) => Object.keys(TINH_CACH).includes(x)) ? q.o[0] : null; } },
+  { order: "My friend", right: (q) => { const m = /^My friend from (\w+) is very (\w+) and (\w+)\.$/.exec(q.o.join(" ")); return m && NAT[m[1]] && m[2] !== m[3] && [m[2], m[3]].every((x) => Object.keys(TINH_CACH).includes(x)) ? q.o[0] : null; } },
   // Unit 4
   { match: "What do you like doing in your free time?", right: (q) => (/^I like \w+ing /.test(q.r[0]) && q.l[1] === "What do you do at the weekend?" && /^I [a-z ]+ on (Saturdays|Sundays)\.$/.test(q.r[1])
     && q.l[2] === "Do you like roller skating?" && /^No\. I can't roller skate\.$/.test(q.r[2]) && /^She /.test(q.r[3]) ? q.r[0] : null) },
   // Unit 5
   { has: "Mr Hung works with a big red truck.", right: (q) => (/a lot of water in it/.test(q.q) && /helps people/.test(q.q) ? motDung(q, (o) => o === "firefighter") : null) },
   { has: "– Where do nurses work? – They work in a ___.", right: (q) => motDung(q, (o) => (VIEC_NGHE["work in a " + o] || []).includes("nurse")) },
-  { has: "– Would your brother like to be a farmer? – ___", right: (q) => (/He likes growing rice\.$/.test(q.q) ? motDung(q, (o) => o === "Yes, he would.") : null) },
+  { has: "– What's your father's job? – ___", right: (q) => motDung(q, (o) => /^He's a [a-z ]+\.$/.test(o)) },
   { has: "Look at the survey about future jobs", right: (q) => { const nghe = {}; /jobs: ([^.]+)\./.exec(q.q)[1].split("; ").forEach((s) => { const [ai, n] = s.split(" – "); nghe[ai] = n; });
     return q.o.map((o) => { const m = /^(\w+)(?: and (\w+))? would like to ([a-z ]+)\.$/.exec(o); assert.ok(m && VIEC_NGHE[m[3]], ten.get(q) + ": đọc được ý “" + o + "”");
       return [m[1], m[2]].filter(Boolean).every((ai) => { assert.ok(nghe[ai]); return VIEC_NGHE[m[3]].includes(nghe[ai]); }); }); } },
