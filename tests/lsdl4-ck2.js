@@ -235,7 +235,7 @@ const SACH4 = {
   bien: { "ruộng muối": ["Sa Huỳnh", "Cà Ná"], "tắm biển": ["Sầm Sơn", "Lăng Cô", "Mỹ Khê", "Non Nước", "Nha Trang"], "cập bến": ["Cửa Lò", "Chân Mây", "Đà Nẵng", "Dung Quất"] }, // trang 74
   diSan: { "Vườn quốc gia Phong Nha – Kẻ Bàng": "thiên nhiên", "Thành nhà Hồ": "văn hoá vật thể", "Thánh địa Mỹ Sơn": "văn hoá vật thể", "Phố cổ Hội An": "văn hoá vật thể",
     "Dân ca Ví, Giặm Nghệ Tĩnh": "văn hoá phi vật thể" }, // trang 79
-  leHoi: { "Lễ hội Ka-tê": "Đồng bào Chăm", "Lễ Khao lề thế lính Hoàng Sa": "Người dân đảo Lý Sơn", "Lễ hội Đua voi": "Đồng bào các dân tộc ở Buôn Đôn" }, // trang 81, 82
+  leHoi: { "Lễ hội Ka-tê": "Đồng bào Chăm", "Lễ Rước cá Ông": "Ngư dân vùng ven biển", "Lễ hội Đua voi": "Đồng bào các dân tộc ở Buôn Đôn" }, // trang 80–82
   noiNoRa: { "Phong trào Xô viết Nghệ – Tĩnh": "Bắc Trung Bộ và Nam Trung Bộ", "Phong trào Đồng khởi ở Bến Tre": "Nam Bộ", "Khởi nghĩa Hai Bà Trưng ở Mê Linh": "Đồng bằng Bắc Bộ",
     "Khởi nghĩa Bắc Sơn ở Lạng Sơn": "Trung du và miền núi phía Bắc" }, // trang 84, 110
   danToc: { "Đinh Núp": "Ba Na", "Phan Bội Châu": "Kinh", "Trần Phú": "Kinh", "Võ Nguyên Giáp": "Kinh" }, // trang 84, 87
