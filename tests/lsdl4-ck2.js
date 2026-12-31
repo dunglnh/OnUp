@@ -440,14 +440,13 @@ const r = doLo(kho, (q) => ten.get(q));
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + r.chuLo.join("\n"));
 // đã xem (Phiên N16b, xem lại ở Phiên RS4-2): “cao nguyên” ở các câu kia là tên vùng, tên cao nguyên (vùng cao nguyên, cao nguyên Mơ
 // Nông…), nơi rừng ngập mặn không mọc; ý b của de1#1 nói phía tây có cả đồi núi và cao nguyên: không câu nào cho biết phần nào của mặt cắt
-// là cao nguyên. “Phía tây” ở các câu kia nói về địa hình, vị trí của cả vùng hay là một lựa chọn sai, không nói chùa Thiên Mụ ở phía nào
-// Kinh thành. “Cây công nghiệp” ở de1#17 là ô thừa của câu nối. “Đinh Núp” ở de1#7 chỉ là một lựa chọn sai, không cho biết ông là người dân
-// tộc nào. “Bác Hồ” ở hai câu kia không nói quê ở Kim Liên.
+// là cao nguyên. “Phía tây” ở hai câu kia nói về địa hình của cả vùng, hay là một lựa chọn sai, không nói chùa Thiên Mụ ở phía nào Kinh
+// thành. “Cây công nghiệp” ở de1#17 là ô thừa của câu nối. “Đinh Núp” ở de1#7 chỉ là một lựa chọn sai, không cho biết ông là người dân tộc
+// nào. “Bác Hồ” ở hai câu kia không nói quê ở Kim Liên.
 const DA_XEM = [
   "ngau-nhien#26 → ngau-nhien#1: Cao nguyên", "de1#1 → ngau-nhien#1: Cao nguyên", "de1#7 → ngau-nhien#1: Cao nguyên", "de1#13 → ngau-nhien#1: Cao nguyên",
   "de1#14 → ngau-nhien#1: Cao nguyên", "de2#1 → ngau-nhien#1: Cao nguyên", "de2#8 → ngau-nhien#1: Cao nguyên", "de1#17 → ngau-nhien#3: Cây công nghiệp",
-  "ngau-nhien#1 → ngau-nhien#10: Phía tây", "ngau-nhien#69 → ngau-nhien#10: Phía tây", "de1#1 → ngau-nhien#10: Phía tây", "de2#1 → ngau-nhien#10: Phía tây",
-  "ngau-nhien#39 → ngau-nhien#41: Bác Hồ", "de1#20 → ngau-nhien#41: Bác Hồ", "de1#7 → de2#8: Đinh Núp"
+  "ngau-nhien#69 → ngau-nhien#10: Phía tây", "de1#1 → ngau-nhien#10: Phía tây", "ngau-nhien#39 → ngau-nhien#41: Bác Hồ", "de1#20 → ngau-nhien#41: Bác Hồ", "de1#7 → de2#8: Đinh Núp"
 ];
 assert.deepEqual(r.chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(r.lo, [], "lộ đáp án:\n" + r.lo.join("\n"));
