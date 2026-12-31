@@ -189,12 +189,12 @@ const docCotChau = (svg, donVi) => {
 // nước trên Trái Đất), Bài 24 (kim tự tháp Kê-ốp cao 147 m)
 const SO_LIEU = { tinhPhu: "30 tỉnh và 1 phủ", chienSi: 34, danTocTQ: 56, hanTQ: 90, danSoTQ: "1,4 tỉ", dienTichTQ: "9,6 triệu km²", thuTQ: "thứ tư",
   thatLuong: 45, quocGiaDNA: 11, thuTuVN: 7, nuocDaiDuong: 96, keOp: 147,
-  // Phiên BS5-lsdl: Bài 15 (tháng 12 – 1953 Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ), Bài 19 (Lào khoảng 7,7 triệu người năm 2024),
-  // Bài 21 (Việt Nam gia nhập ASEAN năm 1995), Bài 24 (xây kim tự tháp Kê-ốp trong khoảng 20 năm), Bài 25 (Hy Lạp ở phía nam châu Âu)
-  quyetDinhDBP: [12, 1953], danSoLao: "7,7", vnAsean: 1995, keOpNam: 20, hyLap: "phía nam châu Âu" };
-// Cánh đồng Chum (Bài 19, tr. 84): di tích khảo cổ trên cao nguyên Xiêng Khoảng, khoảng 2 000 chiếc chum, tạo từ những khối đá cổ, chiếc lớn
-// nhất nặng khoảng 14 tấn
-const CHUM = { caoNguyen: "Xiêng Khoảng", so: 2000, chatLieu: "đá", nangNhat: 14 };
+  // Phiên BS5-lsdl, RS5-3: Bài 19 (Lào khoảng 7,7 triệu người năm 2024), Bài 21 (Việt Nam gia nhập ASEAN năm 1995), Bài 24 (xây kim tự tháp
+  // Kê-ốp trong khoảng 20 năm), Bài 25 (Hy Lạp ở phía nam châu Âu, ba phía giáp biển)
+  danSoLao: "7,7", vnAsean: 1995, keOpNam: 20, hyLapGiapBien: true };
+// Cánh đồng Chum (Bài 19, tr. 84): di tích khảo cổ trên cao nguyên, có từ khoảng 500 năm TCN, chum tạo từ những khối đá cổ, chiếc lớn nhất
+// nặng khoảng 14 tấn
+const CHUM = { diaHinh: "cao nguyên", tcn: 500, chatLieu: "đá", nangNhat: 14 };
 const SO_CHU = ["", "nhất", "hai", "ba", "tư", "năm", "sáu", "bảy", "tám", "chín", "mười"];
 const BANG_CHAU = { "châu Á": 44.4, "châu Âu": 10.3, "châu Phi": 30.3, "châu Mỹ": 42, "châu Đại Dương": 8.5, "châu Nam Cực": 14 }; // triệu km², tr. 93
 const BANG_DD = { "Đại Tây Dương": [106.4, 3338], "Ấn Độ Dương": [70.6, 3741], "Thái Bình Dương": [165.3, 4280], "Bắc Băng Dương": [14.1, 987], "Nam Đại Dương": [22.0, 3270] }; // tr. 97
@@ -273,11 +273,17 @@ const yDan = (d, s) => {
 const motDung = (q, f) => { const d = q.o.map(f); assert.deepEqual(d.map(Boolean), q.o.map((o, i) => i === 0), "chỉ lựa chọn đầu khớp: " + q.q.slice(0, 50)); return q.o[0]; };
 const namTimeline = new Map(); // câu trục thời gian → năm của mốc được hỏi (dò lộ đáp án)
 
-// Phiên BS5-lsdl: số tháng từ khi quyết định mở chiến dịch Điện Biên Phủ đến khi kết thúc (tháng, năm ghi trong đề đúng sách; lời giải ghi kết quả)
-const soThang = (q) => {
-  const t = [...q.q.matchAll(/tháng (\d{1,2}) – (\d{4})/g)].map((m) => [+m[1], +m[2]]);
-  assert.deepEqual(t[0], SO_LIEU.quyetDinhDBP, "tháng quyết định mở chiến dịch đúng sách"); assert.deepEqual(t[1], DBP.cuoi.slice(1), "tháng kết thúc chiến dịch đúng sách");
-  const n = (t[1][1] - t[0][1]) * 12 + t[1][0] - t[0][0]; assert.equal(q.unit, "tháng"); assert.ok(q.x.includes(`= ${n} (tháng)`), "lời giải ghi số tháng"); return n;
+// Phiên RS5-3: số năm kỉ niệm chiến thắng Điện Biên Phủ (ngày, tháng trong đề đúng ngày toàn thắng; năm thắng trận chỉ có ở lời giải)
+const kiNiem = (q) => {
+  const [[, d, m, y]] = [...q.q.matchAll(DATE)], [d0, m0, y0] = DBP.cuoi, n = y - y0;
+  assert.deepEqual([+d, +m], [d0, m0], "ngày kỉ niệm đúng ngày toàn thắng"); assert.ok(!q.q.includes(String(y0)), "đề không ghi năm toàn thắng");
+  assert.equal(q.unit, "năm"); assert.ok(q.x.includes(`${y} − ${y0} = ${n}`), "lời giải ghi phép trừ"); return n;
+};
+// tuổi của một bạn (năm sinh ghi trong đề) vào năm kỉ niệm 50 năm nước ta gia nhập ASEAN
+const tuoiKiNiem = (q) => {
+  const sinh = +/sinh năm (\d{4})/.exec(q.q)[1], v = SO_LIEU.vnAsean, ki = v + 50, n = ki - sinh;
+  assert.ok(q.q.includes("tính từ năm " + v), "năm gia nhập ASEAN trong đề đúng sách"); assert.equal(q.unit, "tuổi");
+  assert.ok(q.x.includes(`${v} + 50 = ${ki}`) && q.x.includes(`${ki} − ${sinh} = ${n}`), "lời giải ghi hai phép tính"); return n;
 };
 // bảng diện tích các châu lục chép trong đề (phải đúng BANG_CHAU); một ý → đúng hay sai
 const bangChau = (q) => {
@@ -310,10 +316,10 @@ const yDanSo = (d, s) => {
 // một ý về Cánh đồng Chum → đúng hay sai, theo bảng CHUM
 const yChum = (s) => {
   let m;
-  if ((m = /cao nguyên (.+?)\.$/.exec(s))) return m[1] === CHUM.caoNguyen;
-  if ((m = /khoảng (\d[\d ]*) chiếc/.exec(s))) return val(m[1]) === CHUM.so;
-  if ((m = /nặng khoảng (\d+) tấn/.exec(s))) return +m[1] === CHUM.nangNhat;
-  if ((m = /bằng (\S+)\.$/.exec(s))) return m[1] === CHUM.chatLieu;
+  if (/nằm rải rác trên cao nguyên\.$/.test(s)) return CHUM.diaHinh === "cao nguyên";
+  if ((m = /hơn (\d[\d ]*) năm tuổi\.$/.exec(s))) return CHUM.tcn + 2026 > val(m[1]);
+  if ((m = /nặn chum bằng (\S+) rồi/.exec(s))) return m[1] === CHUM.chatLieu;
+  if (/nặng hơn mười tấn\.$/.test(s)) return CHUM.nangNhat > 10;
   return assert.fail("không đọc được ý: " + s);
 };
 
@@ -364,12 +370,12 @@ const CHECKS = [
     const d = docCotChau(q.svg, "Triệu người"); assert.deepEqual(d, DAN_SO, "biểu đồ đúng số dân các châu lục năm 2024 trong sách"); return motDung(q, (o) => yDan(d, o)); } },
   { has: "Kim tự tháp Kê-ốp cao", right: (q) => { const h = +/Kê-ốp cao (\d+) m/.exec(q.q)[1]; return h === SO_LIEU.keOp; } },
   // câu riêng Phiên BS5-lsdl thêm
-  { has: "Tính theo tháng, từ tháng", right: (q) => soThang(q) },
-  { has: "Việt Nam đã là thành viên của ASEAN được bao nhiêu năm", right: (q) => hieu(q, [SO_LIEU.vnAsean, 2030]) },
-  { has: "xây kim tự tháp Kê-ốp trong khoảng bao nhiêu năm", right: (q) => { assert.equal(q.unit, "năm"); return SO_LIEU.keOpNam; } },
-  { has: "số dân của Lào năm 2024 khoảng", right: () => SO_LIEU.danSoLao },
-  { has: "Hy Lạp là một quốc gia ở", right: (q) => q.q.includes(SO_LIEU.hyLap) },
-  { has: "Mỗi ý sau về Cánh đồng Chum", right: (q) => q.o.map(yChum) },
+  { has: "kỉ niệm chiến thắng Điện Biên Phủ tròn bao nhiêu năm", right: (q) => kiNiem(q) },
+  { has: "tròn 50 năm gia nhập ASEAN", right: (q) => tuoiKiNiem(q) },
+  { has: "bắt đầu xây kim tự tháp Kê-ốp", right: (q) => { assert.equal(q.unit, "tuổi"); return SO_LIEU.keOpNam; } },
+  { has: "Nước Lào láng giềng ít dân hơn nhiều", right: () => SO_LIEU.danSoLao },
+  { has: "Hy Lạp nằm sâu trong đất liền", right: (q) => { assert.ok(q.q.includes("không giáp biển")); return !SO_LIEU.hyLapGiapBien; } },
+  { has: "chuyến thăm Cánh đồng Chum", right: (q) => q.o.map(yChum) },
   { has: "Diện tích các châu lục theo sách", right: (q) => { const t = bangChau(q); return q.o.map((s) => yChau(t, s)); } },
   { has: "Số dân các châu lục năm 2024 (theo sách, triệu người)", right: (q) => { const d = bangDan(q); return q.o.map((s) => yDanSo(d, s)); } }
 ];

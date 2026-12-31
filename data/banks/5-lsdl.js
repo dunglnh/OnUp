@@ -563,7 +563,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
       { topic: "Vương quốc Cam-pu-chia", type: "mc", q: "Trên Quốc kì Cam-pu-chia, hình đền Ăng-co Vát có ba ngọn tháp. Nhận xét nào đúng về khu trung tâm của ngôi đền thật?",
         o: ["Có năm tháp, nhìn từ phía trước chỉ thấy rõ ba", "Có ba tháp, đúng bằng số tháp trên Quốc kì", "Có bốn tháp, mỗi tháp nằm ở một góc đền", "Có hơn 50 tháp, trên Quốc kì chỉ vẽ ba tháp"],
         x: "Giữa đền là một tháp cao, bốn góc có bốn tháp thấp hơn, tất cả là năm tháp. Đứng ở phía trước nhìn vào thì tháp phía sau bị che bớt.", lv: 2 },
-      { topic: "Vương quốc Cam-pu-chia", type: "mc", q: "Bạn Thảo viết: “Ăng-co Vát và Ăng-co Thom là hai tên gọi của cùng một công trình.” Điểm khác nhau nào cho thấy Thảo nhầm?",
+      { topic: "Vương quốc Cam-pu-chia", type: "mc", q: "Bạn Thảo viết: “Ăng-co Vát còn có tên là Ăng-co Thom.” Điểm khác nhau nào cho thấy Thảo nhầm?",
         o: ["Một nơi là đền tháp, một nơi là kinh đô xưa", "Một nơi ở Cam-pu-chia, một nơi ở nước Lào", "Một nơi xây bằng đá, một nơi dựng bằng gỗ", "Một nơi xây thời xưa, một nơi mới xây gần đây"],
         x: "Ăng-co Vát là quần thể đền tháp. Ăng-co Thom rộng hơn nhiều, là kinh đô ngày xưa của đế quốc Khơ-me, có tường thành bao quanh.", lv: 2 },
       { topic: "Vương quốc Cam-pu-chia", type: "mc", q: "Một tổ chức y tế muốn mở nhiều phòng khám ở gần nơi phần lớn người dân Cam-pu-chia sinh sống. Nên chọn nơi nào?",
