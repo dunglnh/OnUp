@@ -27,6 +27,7 @@
      Đ/S, dấu thanh cũ, xưng “em”, nhắc phương án A, lời giải câu này nói đáp án câu kia, chép câu của kho khác) thì báo đúng lỗi đó.
    - tests/doc-ta.js (Phiên RS6-2): câu phát âm, trọng âm, dạng của từ, điểm ngữ pháp, chữ trích đoạn đọc viết đúng thì qua, viết sai thì báo.
    - tests/doc-tu.js (Phiên RS6-2): từ láy, từ ghép, cụm từ, trạng ngữ, chữ trích, thứ tự sự việc, thang chấm viết đúng thì qua, viết sai thì báo.
+   - tests/doc-tv4.js (Phiên RS4-1): thành phần câu, loại trạng ngữ, kiểu câu, dấu ngoặc kép, tên cơ quan, chính tả, đọc hiểu, câu Viết viết đúng thì qua, viết sai thì báo.
    Đề dùng để thử: Lịch sử 12 · Thi thử tốt nghiệp · Đề 8 (đã qua tests/lichsu12-tn.js và mọi script khác); không ghi gì vào repo.
    tests/chay-mon.js chạy cả script này (Phiên 9ah). */
 "use strict";
@@ -193,6 +194,35 @@ try {
       ["thứ tự các ô khác thứ tự", () => TU.soatThuTu(khoTA([{ p: "a", type: "order", o: ["biển", "bơi"] }]), [["biển", "sea"], ["bơi", "swim"]])], ["thang chấm cộng được 3", () => TU.soatViet(khoTA([tuLuan([2, 1], "Đoạn văn tham khảo: Hôm nay trời đẹp, tôi đi học.")]), 4)],
       ["bài tham khảo 2 chữ", () => TU.soatViet(khoTA([tuLuan([4], "Đoạn văn tham khảo: Hôm nay.")]), 4)]
     ].forEach(([cum, lam]) => assert.throws(lam, (e) => `${e.message} ${e.actual}`.includes(cum), `doc-tu.js phải báo “${cum}”`));
+    // phần Tiếng Việt 4 (tests/doc-tv4.js, Phiên RS4-1): thành phần câu, loại trạng ngữ, kiểu câu, dấu ngoặc kép, tên cơ quan, chính tả, chữ của đoạn đọc, câu Viết
+    const TV = require("./doc-tv4.js"), BTV = { cau: ["[T Sáng sớm], bà em / ra vườn tưới rau.", "[N Ngoài sân], các bạn / đang chơi nhảy dây."], ten: ["Bộ|Y tế", "Hội|Nông dân|Việt Nam"], chinhTa: ["sẵn sàng"], doc: [["Bà ra vườn lúc nào", "Sáng sớm", "swim in the sea"]] };
+    const tv = (q, o, them) => Object.assign({ topic: "Trạng ngữ", type: "mc", q, o, x: "" }, them), dsTV = [tv("Chủ ngữ của câu “Sáng sớm, bà em ra vườn tưới rau.” là:", ["bà em", "Sáng sớm"]), tv("Câu nào có trạng ngữ chỉ nơi chốn?", ["Ngoài sân, các bạn đang chơi nhảy dây.", "Sáng sớm, bà em ra vườn tưới rau."]),
+      tv("Câu “Bạn có mệt không?” là kiểu câu gì?", ["Câu hỏi", "Câu kể"]), tv("Mỗi câu sau dùng dấu ngoặc kép đúng hay sai?", ["Em đọc truyện “Tấm Cám”.", "“Hôm nay” trời đẹp."], { type: "tf4", a: [true, false] }), tv("Tên cơ quan, tổ chức nào dưới đây viết hoa chưa đúng?", ["Hội Nông Dân Việt Nam", "Bộ Y tế"]),
+      tv("Từ nào viết đúng chính tả?", ["sẵn sàng", "sẳn sàng"]), tv("Bà ra vườn lúc nào?", ["Sáng sớm", "Chiều muộn"], { p: "a" })];
+    const loiTV = (doi) => { const ds = JSON.parse(JSON.stringify(dsTV)); doi(ds); return TV.soatTV(khoTA(ds), BTV).loi.join("\n"); };
+    assert.equal(loiTV(() => {}), "", "doc-tv4.js: câu viết đúng thì qua");
+    dsTV.forEach((q, i) => assert.ok(loiTV((ds) => { if (q.a) ds[i].a = q.a.map((x) => !x); else ds[i].o.reverse(); }).startsWith(`de1#${i + 1}:`), `doc-tv4.js phải báo đáp án sai của câu ${i + 1}`));
+    assert.ok(loiTV((ds) => { ds[0].q = "Câu này hỏi gì?"; }).includes("chưa có cách đọc câu này"), "doc-tv4.js phải báo câu lạ");
+    assert.throws(() => TV.tachCau("[N Sáng sớm], bà em / ra vườn."), /là loại T, bảng ghi N/, "doc-tv4.js phải báo loại trạng ngữ ghi sai");
+    const viTV = (p, vd) => TV.soatVi(khoTA([{ type: "essay", q: "Viết đoạn văn (khoảng 5 đến 7 câu) tả mẹ.", x: "Đoạn văn cần: …\nVí dụ: “" + vd + "”", rubric: [{ c: "Đúng hình thức đoạn văn (khoảng 5 đến 7 câu)", p }, { c: "ý", p: 4 }] }])).loi.join("\n");
+    assert.deepEqual([viTV(1, "A. ".repeat(6).trim()), /cộng được 5.5/.test(viTV(1.5, "A. ".repeat(6).trim())), /bài ví dụ 3 câu/.test(viTV(1, "A. B. C."))], ["", true, true], "doc-tv4.js: câu Viết");
+    // điều đề dặn và điều thang chấm hỏi phải khớp nhau
+    const khopTV = (de, thang) => TV.soatVi(khoTA([{ type: "essay", q: de, x: "Bài cần: …\nVí dụ: “A.”", rubric: [{ c: thang, p: 5 }] }])).loi.join("\n");
+    assert.deepEqual([khopTV("Viết bài hướng dẫn, có tên bài.", "Có tên bài"), khopTV("Viết bài hướng dẫn, có tên bài.", "Có tên bài hoặc câu mở đầu").includes("đề bắt có tên bài"), khopTV("Thuật lại buổi lễ.", "Có chi tiết nổi bật").includes("“chi tiết nổi bật” chỉ có ở thang chấm"),
+      khopTV("Tả cây bàng, dùng hình ảnh so sánh.", "Tả rõ thân, lá").includes("“so sánh” chỉ có ở đề"), khopTV("Viết đoạn văn (khoảng 5 đến 7 câu) tả mẹ.", "Đủ ba phần, khoảng 8 đến 10 câu").includes("đề ghi 5 đến 7 câu, thang chấm ghi 8 đến 10")], ["", true, true, true, true], "doc-tv4.js: thang chấm khớp với đề");
+  }
+  {
+    // câu hỏi về viết hoa: hai lựa chọn chỉ khác chữ hoa thì được, câu khác thì báo (Phiên RS4-1)
+    const K = khoGD(), q = K.cau.filter((x) => x.type === "mc")[0]; q.o = ["Bảo tàng Hồ Chí Minh", "Bảo Tàng Hồ Chí Minh", "bảo tàng Hồ Chí Minh"];
+    assert.ok(L.loiLuaChon(K).loi.some((x) => x.includes("lựa chọn trùng nhau")), "luat-kho.js phải báo hai lựa chọn chỉ khác chữ hoa"); q.q = "Tên nào viết hoa đúng?";
+    assert.ok(!L.loiLuaChon(K).loi.some((x) => x.includes("lựa chọn trùng nhau")), "luat-kho.js: câu hỏi về viết hoa thì so cả chữ hoa");
+    // chỉ đáp án đúng có dấu phẩy, viết hoa chữ đầu
+    const hinhThuc = (o) => { q.o = o; return L.loHinhThuc(K).filter((x) => x.startsWith(K.ten(q) + ":")).map((x) => x.slice(K.ten(q).length + 2)); };
+    assert.deepEqual([["Sáng sớm", "bà em", "ra vườn"], ["Vì vui, đỡ mệt", "Vì được khen", "Vì được quà"], ["Vì vui, đỡ mệt", "Vì được khen, thưởng", "Vì được quà"], ["bà em", "Sáng sớm", "ra vườn"]].map((o) => hinhThuc(o).join()),
+      ["chỉ đáp án đúng viết hoa chữ đầu", "chỉ đáp án đúng có dấu phẩy", "", ""], "luat-kho.js: dấu hiệu hình thức");
+    // lời giải trỏ vị trí của lựa chọn: câu không có đoạn đọc thì báo
+    const viTri = (x, p) => { q.x = x; q.p = p; return L.loiViTri(K).filter((s) => s.startsWith(K.ten(q) + ":")).length; };
+    assert.deepEqual([viTri("Hai dòng cuối nói về lòng can đảm."), viTri("Hai dòng cuối nói về lòng can đảm.", "bai-tho"), viTri("Câu cuối có dấu chấm.")], [1, 0, 0], "luat-kho.js: lời giải trỏ vị trí");
   }
 
   // cài lỗi
