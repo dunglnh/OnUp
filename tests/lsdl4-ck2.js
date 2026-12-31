@@ -322,7 +322,7 @@ CHECKS.forEach((c) => {
 });
 // câu tính số năm: đáp án = năm lớn nhất − năm nhỏ nhất, lời giải ghi đúng phép trừ. Đề ghi cả hai năm, hoặc một năm và một mốc phải nhớ từ bài học
 // (NHO: năm của mốc, trang in của sách; Phiên RS4-2)
-const NHO = { "một năm sau Cách mạng tháng Tám": 1945 + 1, "Không gian văn hoá Cồng chiêng Tây Nguyên được ghi danh sau đó": 2005 }; // trang 85, 97
+const NHO = { "Một năm sau Cách mạng tháng Tám": 1945 + 1, "Không gian văn hoá Cồng chiêng Tây Nguyên được ghi danh sau đó": 2005 }; // trang 85, 97
 kho.filter((q) => q.type === "num").forEach((q) => {
   const ghi = (q.q.match(/\b(1[0-9]{3}|20[0-9]{2})\b/g) || []).map(Number), nho = Object.keys(NHO).filter((k) => q.q.includes(k)).map((k) => NHO[k]), nam = ghi.concat(nho), a = Math.max(...nam), b = Math.min(...nam);
   // câu tính tuổi lúc ra đi: năm về nước − năm sinh − số năm ở nước ngoài (sách trang 86: “Sau 30 năm…”, về nước năm 1941)
