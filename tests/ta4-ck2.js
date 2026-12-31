@@ -1,6 +1,6 @@
 // Kiểm tra ngân hàng Tiếng Anh 4 cuối năm (data/banks/4-ta.js, ta4-ck2-*; câu của Phiên N17, BS4-5-ta, rà soát ở Phiên RS4-2): Global Success 4 tập hai, Unit 11–20, Reading.
 // Luật chung ở tests/luat-kho.js, phần của môn ở tests/doc-ta.js, như tests/ta6-gk2.js; câu phát âm nằm trong từng Unit. Tính lại thêm: số tiền, số viết bằng chữ, vị trí cửa
-// hàng trong dãy, thời tiết trong bảng, thứ tự biển chỉ đường, bên trái và bên phải khi đi ngược lại, số ngày làm việc trong tuần; thì hiện tại tiếp diễn sau Look!, now.
+// hàng trong dãy, thời tiết trong bảng, nơi đến theo biển chỉ đường, bên trái và bên phải khi đi ngược lại, số ngày làm việc trong tuần; thì hiện tại tiếp diễn sau Look!, now.
 // Dò lộ cả với câu cùng chủ đề của kho (đề “Ôn chủ đề” luôn hiện đủ 10 câu của một Unit). DO_LO=1, DO_KHO=1, DO_SACH=1 như tests/luat-kho.js.
 // Chạy: node tests/ta4-ck2.js → in TA4 CK2 OK.
 "use strict";
@@ -19,7 +19,7 @@ assert.ok(new Set(K.cau.filter((q) => /different stress pattern/.test(q.q)).map(
 const diem = T.soatDiem(K, {
   de1: { 1: "in với tên đường", 3: "What does she do?", 4: "a, an", 5: "What does she look like?", 6: "câu ghép, tả hai người", 7: "at noon", 10: "động từ thêm -s", 11: "was, hỏi thời tiết đã qua", 14: "It says", 16: "between", 17: "can't",
     18: "They're với danh từ số nhiều", 19: "lí do với because", 22: "are và V-ing" },
-  de2: { 1: "Where do you live?", 6: "have với chủ ngữ số nhiều", 8: "What do you do…?", 10: "câu ghép, việc của hai người", 12: "Sorry, I can't", 14: "thứ tự hai biển", 16: "How much is", 17: "wants to buy", 19: "singing merrily", 21: "What are … doing?" }
+  de2: { 1: "Where do you live?", 6: "have với chủ ngữ số nhiều", 8: "What do you do…?", 10: "câu ghép, việc của hai người", 12: "Sorry, I can't", 14: "đi theo biển chỉ đường", 16: "How much is", 17: "wants to buy", 19: "singing merrily", 21: "What are … doing?" }
 });
 // “(play)” sau chủ ngữ ngôi thứ ba số ít ở câu nói thói quen (On Saturdays) thêm -s; tính từ sau động từ dance, run thêm -ly thành trạng từ
 const dang = T.soatDang(K, (c, m) => (/^On \w+s, my (brother|sister|father|mother) ___/.test(c) ? m[2] + (/(s|sh|ch|x|o)$/.test(m[2]) ? "es" : "s") : /^\w+ (dance|run|sing|roar) ___ \(/.test(c) ? m[2] + "ly" : undefined));
@@ -38,7 +38,7 @@ tinh("Look at this road: gift shop – toy shop", (q) => { // các nơi nằm th
   const day = /Look at this road: ([^.]+)\./.exec(q.q)[1].split(" – ");
   mot(q, (o) => { const m = /^The (.+) is between the (.+) and the (.+)\.$/.exec(o); if (!m) { assert.ok(/ is (opposite|behind) the /.test(o), o); return false; } const [i, a, b] = m.slice(1).map((x) => day.indexOf(x)); assert.ok(i >= 0 && a >= 0 && b >= 0, o); return a < i && i < b; }); });
 tinh("Look at the weather last weekend", (q) => { const bang = Object.fromEntries([...q.q.matchAll(/(Saturday|Sunday) – (\w+)/g)].map((m) => [m[1], m[2]])); mot(q, (o) => { const m = /^(\w+) was (\w+)\.$/.exec(o); return bang[m[1]] === m[2]; }); });
-tinh("She sees two road signs", (q) => { const [a, b] = /signs: '([^']+)', and then '([^']+)'/.exec(q.q).slice(1).map((x) => x.replace(/^(turn|go) /, (y, v) => ({ turn: "turns", go: "goes" }[v] + " "))); mot(q, (o) => o === `She ${a} and then ${b}.`); });
+tinh("She sees the road sign", (q) => { const huong = /road sign 'turn (left|right)'/.exec(q.q)[1], noi = new RegExp(`the (\\w+) is on her ${huong}`, "i").exec(q.q)[1]; mot(q, (o) => o === `To the ${noi}.`); });
 tinh("Where is the library when he walks home?", (q) => { const doi = { right: "left", left: "right" }; mot(q, (o) => o === `It's on his ${doi[/library is on his (\w+)/.exec(q.q)[1]]}.`); });
 tinh("You want to go to the food stall", (q) => mot(q, (o) => o === `Turn ${/the food stall is on your (left|right)/.exec(q.q)[1]}.`));
 tinh("Where is Phong's sister today?", (q) => { const nay = /Today is (\w+)/.exec(q.q)[1], m = /His sister swims (at the [^.]+?) every (\w+)\./.exec(q.q); assert.equal(m[2], nay); mot(q, (o) => o.toLowerCase() === m[1] + "."); });
