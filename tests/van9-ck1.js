@@ -125,13 +125,15 @@ CHECKS.forEach((c) => {
 });
 
 /* ---------- 31 câu thêm của Phiên BS9-hk1-van: bảng tách câu, lời dẫn, khoá đáp án ----------
-   TACH: mỗi câu của đoạn văn, đoạn thoại, lựa chọn trong đề tách thành trạng ngữ (tn), chủ ngữ (cn), vị ngữ (vn), hay từ, cụm từ đứng làm câu
+   TACH: mỗi câu của đoạn văn, đoạn thoại, lựa chọn trong đề tách thành trạng ngữ (tn), chủ ngữ (cn), vị ngữ (vn), bổ ngữ (bn), từ nối (noi), hay từ, cụm từ đứng làm câu
    (db), ghi theo thứ tự trong câu (câu ghép: một mảng các vế); ghép lại phải đúng câu. Có cả chủ ngữ lẫn vị ngữ là câu đủ, có db là câu đặc
    biệt, còn lại là câu rút gọn (Ngữ văn 9 tập một, tr. 117, 121, 130). Đáp án các câu nhận ra kiểu câu tính từ bảng này. */
 const gonChu = (x) => tieng(String(x).replace(/^–\s*/, "")).join(" ").toLowerCase();
 const TACH = new Map([
-  ["Ai vẽ bức tranh này thế?", { cn: "Ai", vn: "vẽ bức tranh này thế" }], ["Chị Lan.", { cn: "Chị Lan" }], ["Vẽ bao giờ?", { vn: "Vẽ", tn: "bao giờ" }], ["Tối qua.", { tn: "Tối qua" }],
-  ["Chị Lan vẽ bức tranh này tối qua.", { cn: "Chị Lan", vn: "vẽ bức tranh này", tn: "tối qua" }],
+  ["Cậu tìm gì thế?", { cn: "Cậu", vn: "tìm gì thế" }], ["Cái bút đỏ.", { bn: "Cái bút đỏ" }], ["Rơi ở đâu?", { vn: "Rơi", tn: "ở đâu" }], ["Gần cửa sổ.", { tn: "Gần cửa sổ" }],
+  ["Mình tìm cái bút đỏ.", { cn: "Mình", vn: "tìm", bn: "cái bút đỏ" }],
+  ["Bão về.", { cn: "Bão", vn: "về" }], ["Cây bàng đầu ngõ bật gốc.", { cn: "Cây bàng đầu ngõ", vn: "bật gốc" }], ["Rồi cây phượng.", { noi: "Rồi", cn: "cây phượng" }],
+  ["Rồi cả hàng chuối nhà bác Tư.", { noi: "Rồi", cn: "cả hàng chuối nhà bác Tư" }], ["Rồi cây phượng bật gốc.", { noi: "Rồi", cn: "cây phượng", vn: "bật gốc" }],
   ["Hết rồi!", { vn: "Hết rồi" }], ["Thịt trong bát cháu hết rồi!", { cn: "Thịt trong bát cháu", vn: "hết rồi" }], ["Phở của quán nhà cháu hết rồi!", { cn: "Phở của quán nhà cháu", vn: "hết rồi" }],
   ["Giờ bán hàng hết rồi!", { cn: "Giờ bán hàng", vn: "hết rồi" }], ["Chỗ ngồi trong quán hết rồi!", { cn: "Chỗ ngồi trong quán", vn: "hết rồi" }],
   ["Chiều xuống.", { cn: "Chiều", vn: "xuống" }], ["Bà cụ chống gậy ra ngõ.", { cn: "Bà cụ", vn: "chống gậy ra ngõ" }], ["Đứng đợi.", { vn: "Đứng đợi" }], ["Gió thổi.", { cn: "Gió", vn: "thổi" }],
@@ -143,9 +145,10 @@ const TACH = new Map([
   ["Người lớn, trẻ con ngồi chật ba phía.", { cn: "Người lớn, trẻ con", vn: "ngồi chật ba phía" }],
   ["Im lặng.", { db: "Im lặng" }], ["Gió lùa qua khe cửa.", { cn: "Gió", vn: "lùa qua khe cửa" }], ["Một bóng người dừng trước sân, gọi khe khẽ:", { cn: "Một bóng người", vn: "dừng trước sân, gọi khe khẽ" }],
   ["Thầy ơi!", { db: "Thầy ơi" }], ["Ông giáo già bật dậy, châm đèn.", { cn: "Ông giáo già", vn: "bật dậy, châm đèn" }], ["Mọi vật đều im lặng.", { cn: "Mọi vật", vn: "đều im lặng" }],
-  ["Màn nhung kéo lên.", { cn: "Màn nhung", vn: "kéo lên" }], ["Đèn sân khấu bật sáng.", { cn: "Đèn sân khấu", vn: "bật sáng" }], ["Tiếng vỗ tay.", { db: "Tiếng vỗ tay" }],
+  ["Màn nhung kéo lên.", { cn: "Màn nhung", vn: "kéo lên" }], ["Đèn sân khấu bật sáng.", { cn: "Đèn sân khấu", vn: "bật sáng" }], ["Những tràng pháo tay.", { db: "Những tràng pháo tay" }],
   ["Cô bé cúi chào khán giả.", { cn: "Cô bé", vn: "cúi chào khán giả" }], ["Thảo ơi!", { db: "Thảo ơi" }], ["Dạ!", { db: "Dạ" }], ["Ra đây bà nhờ chút việc.", [{ vn: "Ra đây" }, { cn: "bà", vn: "nhờ chút việc" }]],
-  ["Những ngọn đèn ven bến cảng làm em nhớ ngoại.", { cn: "Những ngọn đèn ven bến cảng", vn: "làm em nhớ ngoại" }]
+  ["Khi những ngọn đèn ven bến cảng bật sáng.", { tn: "Khi những ngọn đèn ven bến cảng bật sáng" }], ["Em lại nhớ ngoại.", { cn: "Em", vn: "lại nhớ ngoại" }],
+  ["Khi những ngọn đèn ven bến cảng bật sáng, em lại nhớ ngoại.", { tn: "Khi những ngọn đèn ven bến cảng bật sáng", cn: "em", vn: "lại nhớ ngoại" }]
 ]);
 TACH.forEach((t, c) => assert.equal([].concat(t).map((v) => gonChu(Object.values(v).join(" "))).join(" "), gonChu(c), "bảng tách câu ghép lại phải đúng câu: " + c));
 const phan = (c) => { const t = TACH.get(String(c).replace(/^–\s*/, "").trim()); assert.ok(t, "câu chưa có trong bảng tách câu: " + c); return [].concat(t); };
@@ -175,50 +178,50 @@ const CHECKS_BS = [
     assert.ok(["có thể", "một số người", "buổi chiều", "khó ngủ"].every((c) => nk(q.q)[0].includes(c)), "bốn ý của lời bác sĩ");
     return motCau(q.o, (o) => /có người/.test(o) && /có thể/.test(o) && /chiều/.test(o) && /khó ngủ/.test(o) && !/hễ|phải|suốt|buổi sáng/.test(o), "giữ đúng bốn ý ấy");
   } },
-  { has: "cái hay của chữ «run rẩy»", right: (q) => { assert.ok(/Ngọn đèn dầu run rẩy/.test(q.q)); return motCau(q.o, (o) => /^Giữ nguyên/.test(o) && !/đổi/.test(o), "bàn về một chữ thì giữ nguyên câu có chữ ấy"); } },
+  { has: "cái hay của chữ «run rẩy»", right: (q) => { assert.ok(/Ngọn đèn dầu run rẩy/.test(q.q)); return motCau(q.o, (o) => /^Giữ nguyên từng chữ/.test(o) && !/thay/.test(o), "bàn về một chữ thì giữ nguyên câu có chữ ấy"); } },
   { has: "Nhà văn Minh Trà kể rằng", right: (q) => {
     const d = /\n«([^»]+)»\n/.exec(q.q)[1], c = d.split(/(?<=\.”?)\s+/);
     assert.equal(c.length, 3, "đoạn văn có ba câu: " + JSON.stringify(c));
-    const sauRang = / rằng (.+)$/.exec(c[0])[1], loi = nk(c[1])[0]; // sau «rằng» là lời thuật lại (gọi nhà văn là «bà»), không phải nguyên văn; đổi một chữ thì hết nguyên văn
+    const sauRang = / rằng (.+)$/.exec(c[0])[1], loi = nk(c[1])[0]; // sau «rằng» là lời thuật lại (gọi nhà văn là «bà»), không phải nguyên văn; dẫn gián tiếp không được thêm ý («chỉ…»)
     assert.ok(loi.includes("ô cửa"));
     return theoY(q, [[/Câu cuối lồng mấy chữ nguyên văn/, () => nk(c[2]).length === 1 && !/: “/.test(c[2])], [/Thêm ngoặc kép cho phần sau chữ «rằng»/, () => !/(^|\s)bà(\s|$)/.test(sauRang)],
-      [/Đổi «ô cửa» thành «cánh cửa»/, () => loi.replace("ô cửa", "cánh cửa") === loi], [/chỉ dùng một cách dẫn/, () => new Set(c.map((x) => nk(x).length > 0)).size === 1]]);
+      [/Dẫn gián tiếp câu thứ hai thành «Bà cho rằng chỉ sách mới giúp ta hiểu đời»/, () => / chỉ | hiểu đời/.test(" " + loi + " ")], [/chỉ dùng một cách dẫn/, () => new Set(c.map((x) => nk(x).length > 0)).size === 1]]);
   } },
   // trích dẫn tài liệu
   { has: "Trong cuốn «Nói với rừng»", right: (q) => { const goc = nk(q.q)[0]; return motCau(q.o, (o) => nk(o).length === 1 && gonChu(nk(o)[0]) === gonChu(goc) && /Lê Hoài Sơn, «Nói với rừng»/.test(ngoaiNk(o)), "nguyên văn trong ngoặc kép, nêu người viết, tên sách"); } },
   { has: "lấy một con số từ bài viết trên báo điện tử", right: (q) => motCau(q.o, (o) => /^[^,«]+, «[^»]+», báo điện tử [^,]+, \d{1,2}\/\d{1,2}\/\d{4}$/.test(o), "người viết, tên bài, tên báo, ngày đăng") },
   { has: "thì bị coi là ___", right: (q) => { const w = tieng(q.ans[0]); assert.ok(w.length === 2 && w[1] === "văn" && /hai tiếng, tiếng sau là «văn»/.test(q.q)); return "đạo văn"; } },
-  { has: "Khi dùng tài liệu tham khảo", right: (q) => theoY(q, [[/sửa lại cho hợp/, () => false], [/được thêm bớt ý/, () => false], [/giữ đúng từng chữ/, () => true], [/ghi ngay tên sách, số trang/, () => true]]) },
+  { has: "Khi dùng tài liệu tham khảo", right: (q) => theoY(q, [[/sửa lại cho hợp/, () => false], [/được nói mạnh thêm/, () => false], [/giữ đúng từng chữ/, () => true], [/ghi ngay tên sách, số trang/, () => true]]) },
   // câu rút gọn
-  { has: "Ai vẽ bức tranh này thế?", right: (q) => {
+  { has: "Cậu tìm gì thế?", right: (q) => {
     assert.deepEqual(q.q.split("\n").slice(1, 5).map(kieuCau), ["đủ", "rút gọn", "rút gọn", "rút gọn"]);
-    assert.ok(q.x.includes("«Chị Lan vẽ bức tranh này tối qua.»") && kieuCau("Chị Lan vẽ bức tranh này tối qua.") === "đủ", "lời giải viết lại lời đáp cuối thành câu đủ");
+    assert.ok(q.x.includes("«Mình tìm cái bút đỏ.»") && kieuCau("Mình tìm cái bút đỏ.") === "đủ", "lời giải viết lại lời đáp đầu thành câu đủ");
     const v = (c) => phan(c)[0];
-    return theoY(q, [[/«Ai vẽ bức tranh này thế\?» là câu rút gọn/, () => kieuCau("Ai vẽ bức tranh này thế?") === "rút gọn"], [/«Tối qua\.» lược cả chủ ngữ lẫn vị ngữ, chỉ còn trạng ngữ/, () => { const t = v("Tối qua."); return !t.cn && !t.vn && !!t.tn; }],
-      [/«Vẽ bao giờ\?» lược vị ngữ, chỉ còn chủ ngữ/, () => { const t = v("Vẽ bao giờ?"); return !t.vn && !!t.cn; }], [/«Chị Lan\.» có đủ chủ ngữ và vị ngữ/, () => kieuCau("Chị Lan.") === "đủ"]]);
+    return theoY(q, [[/«Cậu tìm gì thế\?» là câu rút gọn/, () => kieuCau("Cậu tìm gì thế?") === "rút gọn"], [/«Cái bút đỏ\.» lược cả chủ ngữ lẫn động từ «tìm»/, () => { const t = v("Cái bút đỏ."); return !t.cn && !t.vn && !!t.bn; }],
+      [/«Rơi ở đâu\?» lược vị ngữ, chỉ còn chủ ngữ/, () => { const t = v("Rơi ở đâu?"); return !t.vn && !!t.cn; }], [/«Gần cửa sổ\.» có đủ chủ ngữ và vị ngữ/, () => kieuCau("Gần cửa sổ.") === "đủ"]]);
   } },
   { has: "Còn phở không cháu?", right: (q) => {
-    assert.ok(/trong bát không còn miếng thịt nào/.test(q.q) && kieuCau("Hết rồi!") === "rút gọn" && q.o.every((o) => kieuCau(trongNgoac(o)) === "đủ" && phan(trongNgoac(o))[0].vn === "hết rồi"), "bốn câu đủ cùng vị ngữ «hết rồi»");
+    assert.ok(/mải tìm miếng thịt cuối cùng trong bát của mình/.test(q.q) && /nồi phở vẫn còn đầy/.test(q.q) && kieuCau("Hết rồi!") === "rút gọn" && q.o.every((o) => kieuCau(trongNgoac(o)) === "đủ" && phan(trongNgoac(o))[0].vn === "hết rồi"), "bốn câu đủ cùng vị ngữ «hết rồi»");
     return motCau(q.o, (o) => /thịt/i.test(phan(trongNgoac(o))[0].cn), "điều cậu bé nghĩ tới");
   } },
   { has: "Chép lại câu rút gọn trong đoạn", right: (q) => boDauCau(motCau(cacCau(trongNgoac(q.q)), (c) => kieuCau(c) === "rút gọn", "câu rút gọn trong đoạn")) },
   { has: "Bốn tấm biển trong công viên", right: (q) => motCau(q.o, (o) => kieuCau(o) !== "rút gọn", "biển ghi câu đủ thành phần") },
   { has: "Mấy giờ xe chạy hả cậu?", right: (q) => motCau(q.o, (o) => kieuCau(trongNgoac(o)) === "rút gọn" && /rưỡi|giờ \d/.test(o), "câu rút gọn còn giữ giờ xe chạy") },
   // câu đặc biệt
-  { has: "Sân đình làng Hạ.", right: (q) => { const c = cacCau(trongNgoac(q.q)); assert.deepEqual(c.map(kieuCau), ["đặc biệt", "đủ", "đủ"]); return motCau(q.o, (o) => /nơi chốn/.test(o), "câu đặc biệt nêu nơi chốn"); } },
-  { has: "Câu đặc biệt «Dạ!»", right: (q) => { assert.deepEqual(q.q.split("\n").slice(1, 4).map(kieuCau), ["đặc biệt", "đặc biệt", "rút gọn"]); return motCau(q.o, (o) => /^Đáp lời gọi/.test(o), "câu đặc biệt dùng để đáp"); } },
+  { has: "Sân đình làng Hạ.", right: (q) => { const c = cacCau(trongNgoac(q.q)); assert.deepEqual(c.map(kieuCau), ["đặc biệt", "đủ", "đủ"]); return motCau(q.o, (o) => /^Cho thấy nơi chốn/.test(o), "câu đặc biệt nêu nơi chốn"); } },
+  { has: "Câu đặc biệt «Dạ!»", right: (q) => { assert.deepEqual(q.q.split("\n").slice(1, 4).map(kieuCau), ["đặc biệt", "đặc biệt", "rút gọn"]); return motCau(q.o, (o) => /^Đáp lại/.test(o), "câu đặc biệt dùng để đáp"); } },
   { has: "Câu «Một tiếng hát.» có mặt ở hai đoạn", right: (q) => {
     const hoi = /\(1\) – ([^?]+\?) – Một tiếng hát\./.exec(q.q)[1], du = hoi.replace("Cậu", "Mình").replace("gì thế?", "một tiếng hát."); // lời đáp ở (1) đặt vào câu hỏi thành câu đủ
     assert.ok(q.x.includes("«" + du + "»") && /\(2\) Cả xóm đã ngủ\. Một tiếng hát\./.test(q.q), "ở (1) là lời đáp rút gọn, ở (2) đứng một mình");
     return motCau(q.o, (o) => /^Ở \(2\)/.test(o), "đoạn có câu đặc biệt");
   } },
-  { has: "Những ngọn đèn ven bến cảng. Làm em nhớ ngoại.", right: (q) => {
-    const [a, b] = cacCau(trongNgoac(q.q)); const du = boDauCau(a) + " " + b.charAt(0).toLowerCase() + b.slice(1); assert.ok(kieuCau(du) === "đủ" && q.x.includes("«" + du + "»"), "nối hai mảnh thành một câu đủ, có ở lời giải");
-    return motCau(q.o, (o) => /^Chưa đúng/.test(o) && !/câu đủ/.test(o), "mảnh bị ngắt khỏi vị ngữ, không phải câu đặc biệt");
+  { has: "Khi những ngọn đèn ven bến cảng bật sáng. Em lại nhớ ngoại.", right: (q) => {
+    const [a, b] = cacCau(trongNgoac(q.q)); const du = boDauCau(a) + ", " + b.charAt(0).toLowerCase() + b.slice(1); assert.ok(kieuCau(du) === "đủ" && q.x.includes("«" + du + "»"), "thay dấu chấm bằng dấu phẩy thì thành một câu đủ, có ở lời giải");
+    assert.ok(phan(a).length === 1 && phan(a)[0].tn && !phan(a)[0].cn, "mảnh đầu chỉ có trạng ngữ"); return motCau(q.o, (o) => /^Chưa đúng/.test(o) && /trạng ngữ/.test(o), "trạng ngữ bị ngắt khỏi câu, không phải câu đặc biệt");
   } },
   { has: "Im lặng. Gió lùa qua khe cửa.", right: (q) => {
     const c = cacCau(/\n«([^»]+)»\n/.exec(q.q)[1]); assert.deepEqual(c.map(kieuCau), ["đặc biệt", "đủ", "đủ", "đặc biệt", "đủ"]);
-    return theoY(q, [[/«Im lặng\.» dựng lên/, () => kieuCau("Im lặng.") === "đặc biệt" && c.indexOf("Im lặng.") < c.indexOf("Thầy ơi!")], [/«Thầy ơi!» cho ông giáo biết/, () => kieuCau("Thầy ơi!") === "đặc biệt" && /^Ông giáo/.test(c[c.indexOf("Thầy ơi!") + 1])],
+    return theoY(q, [[/«Im lặng\.» dựng lên/, () => kieuCau("Im lặng.") === "đặc biệt" && c.indexOf("Im lặng.") < c.indexOf("Thầy ơi!")], [/«Thầy ơi!» tuy ngắn nhưng không lược mất thành phần nào/, () => kieuCau("Thầy ơi!") === "đặc biệt"],
       [/Viết «Mọi vật đều im lặng\.» thì câu có đủ/, () => kieuCau("Mọi vật đều im lặng.") === "đủ"], [/«Gió lùa qua khe cửa\.» cũng là câu đặc biệt/, () => kieuCau("Gió lùa qua khe cửa.") === "đặc biệt"]]);
   } },
   { has: "Chép lại câu đặc biệt trong đoạn", right: (q) => boDauCau(motCau(cacCau(trongNgoac(q.q)), (c) => kieuCau(c) === "đặc biệt", "câu đặc biệt trong đoạn")) },
@@ -230,8 +233,8 @@ const CHECKS_BS = [
   { has: "Vì sao một công trình nghiên cứu khoa học", right: () => "Vì người đọc cần kiểm chứng từng kết quả" },
   { has: "Mấy chữ «trích lại trong»", right: () => "Người viết lấy câu ấy từ sách của Vũ An, không từ bản gốc" },
   { has: "bạn nên tránh dùng câu rút gọn", right: () => "Thưa chuyện với thầy hiệu trưởng" },
-  { has: "Gặp một câu rất ngắn", right: (q) => { assert.equal(kieuCau("Trời mưa."), "đủ"); return "Nhìn các câu xung quanh, thử thêm lại phần đã lược"; } },
-  { has: "bác bảo vệ hô to", right: () => "Mấy tiếng đủ báo nguy, ai nghe cũng bật dậy ngay" }
+  { has: "Gặp một câu rất ngắn", right: (q) => { assert.equal(kieuCau("Trời mưa."), "đủ"); return "Thử viết lại thành câu đủ nhờ các câu xung quanh"; } },
+  { has: "bác bảo vệ hô to", right: () => "Chỉ mấy tiếng đã đủ làm mọi người bật dậy" }
 ];
 assert.equal(CHECKS_BS.length, them.length, "câu nào của Phiên BS9-hk1-van cũng có cách tính lại hoặc khoá đáp án");
 assert.equal(new Set(CHECKS_BS.map((c) => them.findIndex((q) => q.q.includes(c.has)))).size, them.length, "mỗi câu của Phiên BS9-hk1-van đúng một mục ở CHECKS_BS");
@@ -243,6 +246,12 @@ CHECKS_BS.forEach((c) => {
   assert.deepEqual(got, want, `${ten.get(q)} (${c.has}): đáp án ${JSON.stringify(got)}, tính được ${JSON.stringify(want)}`);
   n++;
 });
+// câu 23 của Đề 2 (viết lại ở Phiên RS9-2): thành phần bị lược tính từ bảng tách câu
+{
+  const q = kho.find((x) => x.q.includes("Câu «Rồi cây phượng.» lược thành phần nào?")), t = phan("Rồi cây phượng.")[0];
+  assert.deepEqual(cacCau(trongNgoac(q.q)).map(kieuCau), ["đủ", "đủ", "rút gọn", "rút gọn"]); assert.ok(q.x.includes("«Rồi cây phượng bật gốc.»") && kieuCau("Rồi cây phượng bật gốc.") === "đủ", "lời giải viết lại thành câu đủ");
+  assert.equal(q.o[0], t.cn && !t.vn ? "Vị ngữ" : t.vn && !t.cn ? "Chủ ngữ" : "?", "Đề 2, câu 23: thành phần bị lược"); n++;
+}
 // chỗ dựa ở sách in năm 2026 (Ngữ văn 9 tập một): trang có các cụm này (chữ OCR; khung kiến thức bên lề nào OCR không đọc được thì đã xem ảnh trang)
 const SACH_BS = { 88: ["lí lẽ và bằng chứng", "đạo văn", "chuyên sâu", "từ nhiều nguồn"], 94: ["Lược bỏ dấu ngoặc kép", "trung thành với ý"], 101: ["trích lại trong"], 117: ["tự thấy trước", "gọi - đáp", "nơi chốn"], 122: ["người trên", "hiểu lầm", "khôi phục thành phần"] };
 
@@ -381,13 +390,15 @@ if (process.env.DO_LO) console.log("Đáp án có ở câu rút được cùng l
 // đã xem (Phiên N9-ck1-van): chữ chung, không làm lộ đáp án. “của người viết”, “cho thấy người”, “nhân vật qua”, “người phụ nữ”,
 // “số phận người”, “ở cõi tiên”, “tên tướng giặc”: cụm từ thường gặp, câu kia không nói tới điều câu này hỏi; “tớ”: «Trước thầy sau
 // tớ» (người hầu) trong đoạn trích «Truyện Kiều», không phải từ xưng hô; “hán”: chữ «Hán Việt» của câu, nhãn chủ đề yếu tố Hán Việt,
-// không nói gì về chữ Nôm.
+// không nói gì về chữ Nôm. Phiên RS9-2: “vị ngữ” là tên gọi chung, các câu về câu đặc biệt nhắc tới, không nói câu «Rồi cây phượng.» lược gì.
 const DA_XEM = [
   "de1#21 → ngau-nhien#11: của người viết", "de2#24 → ngau-nhien#11: của người viết", "de1#5 → ngau-nhien#12: cho thấy người",
   "de2#7 → ngau-nhien#21: tớ", "de2#8 → ngau-nhien#21: tớ", "de2#9 → ngau-nhien#21: tớ", "de1#3 → de1#1: tên tướng giặc",
   "ngau-nhien#25 → de1#2: nhân vật qua", "de1#11 → de1#10: người phụ nữ", "de1#12 → de1#10: người phụ nữ", "de2#25 → de1#10: người phụ nữ",
   "de1#10 → de1#11: người phụ nữ", "de1#12 → de1#11: người phụ nữ", "de2#25 → de1#11: số phận người", "de2#25 → de1#11: người phụ nữ",
-  "de1#17 → de1#20: hán", "de2#3 → de2#2: ở cõi tiên"
+  "de1#17 → de1#20: hán", "de2#3 → de2#2: ở cõi tiên", "ngau-nhien#22 → de2#23: vị ngữ", "ngau-nhien#53 → de2#23: vị ngữ",
+  "ngau-nhien#54 → de2#23: vị ngữ", "ngau-nhien#55 → de2#23: vị ngữ", "ngau-nhien#56 → de2#23: vị ngữ", "de1#24 → de2#23: vị ngữ",
+  "de2#24 → de2#23: vị ngữ"
 ];
 assert.deepEqual(lo, DA_XEM, "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 /* Đề “Ôn chủ đề” hỏi mười câu chấm tự động của một chủ đề, lời giải hiện ngay sau từng câu khi ôn luyện. Sáu chủ đề Bài 4, 5 chỉ có ở kho này
@@ -399,22 +410,24 @@ const loCD = BAI45.flatMap((t) => doLo(kho.filter((q) => q.topic === t), (q) => 
 if (process.env.DO_LO) console.log("Đáp án có ở câu cùng chủ đề (xem tay):\n" + loCD.join("\n"));
 // đã xem: chỉ có cặp câu cũ với nhau (hai đề cố định, 25 câu riêng cũ; không sửa chữ câu cũ), không cặp nào có câu của Phiên BS9-hk1-van.
 // “cho thấy người”, “ấy cho thấy”, “bằng chứng cho”, “để làm rõ”, “hai người bạn”, “giằng xé giữa”: cụm thường gặp, câu kia nói về bài thơ,
-// cảnh kịch khác. de1#22 → de2#22: lời giải câu “vì sao phải ghi rõ nguồn” nhắc ghi tên tác giả, tên tài liệu. de2#24 → de1#24: «Xác định
-// thời gian diễn ra sự việc» là một lựa chọn sai của câu kia (Rút ra N25).
+// cảnh kịch khác. de2#24 → de1#24: «Xác định
+// thời gian diễn ra sự việc» là một lựa chọn sai của câu kia (Rút ra N25). “vị ngữ” (de2#23, Phiên RS9-2): tên gọi chung, câu nào cũng nhắc.
 const DA_XEM_CHU_DE = [
   "de1#10 → ngau-nhien#12: cho thấy người", "de1#11 → ngau-nhien#12: cho thấy người", "de1#12 → ngau-nhien#12: cho thấy người",
   "de2#10 → ngau-nhien#12: ấy cho thấy", "de2#11 → ngau-nhien#12: ấy cho thấy", "de2#12 → ngau-nhien#12: ấy cho thấy", "de2#11 → de1#11: bằng chứng cho",
-  "de1#12 → de2#11: để làm rõ", "ngau-nhien#10 → de2#12: hai người bạn", "ngau-nhien#14 → de1#14: giằng xé giữa", "de1#22 → de2#22: tên tác giả", "de1#22 → de2#22: tác giả tên",
-  "de2#24 → de1#24: xác định thời", "de2#24 → de1#24: định thời gian", "de2#24 → de1#24: thời gian diễn", "de2#24 → de1#24: gian diễn ra", "de2#24 → de1#24: diễn ra sự", "de2#24 → de1#24: ra sự việc"
+  "de1#12 → de2#11: để làm rõ", "ngau-nhien#10 → de2#12: hai người bạn", "ngau-nhien#14 → de1#14: giằng xé giữa", "ngau-nhien#43 → de2#23: vị ngữ",
+  "ngau-nhien#46 → de2#23: vị ngữ", "ngau-nhien#47 → de2#23: vị ngữ", "ngau-nhien#48 → de2#23: vị ngữ", "ngau-nhien#49 → de2#23: vị ngữ",
+  "de1#23 → de2#23: vị ngữ", "de2#24 → de1#24: xác định thời", "de2#24 → de1#24: định thời gian", "de2#24 → de1#24: thời gian diễn",
+  "de2#24 → de1#24: gian diễn ra", "de2#24 → de1#24: diễn ra sự", "de2#24 → de1#24: ra sự việc"
 ];
 assert.deepEqual(loCD, DA_XEM_CHU_DE, "đáp án có ở câu cùng chủ đề đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = kho.find((q) => q.q.includes("Mị Châu hứa sẽ làm gì")), b = kho.find((q) => q.q.includes("Câu rút gọn có đặc điểm"));
+  const a = kho.find((q) => q.q.includes("Mị Châu hứa sẽ làm gì")), b = kho.find((q) => q.q.includes("Câu «Rồi cây phượng.» lược thành phần nào"));
   const gia = Object.assign({}, b, { x: b.x + " Mị Châu hứa rắc lông ngỗng trên đường." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => / rắc lông ngỗng$/.test(s)), "bộ dò phải bắt được đáp án nằm trong lời giải câu khác");
   const c = them.find((q) => q.type === "fill" && q.topic === "Câu đặc biệt"), d = them.find((q) => q.topic === "Câu đặc biệt" && q !== c);
-  assert.ok(doLo([c, Object.assign({}, d, { x: d.x + " Ví dụ khác: «Tiếng vỗ tay.»" })], (q) => q.type, (x, y) => x !== y).some((s) => /: tiếng vỗ tay$/.test(s)), "bộ dò phải bắt được đáp án nằm trong lời giải câu cùng chủ đề");
+  assert.ok(doLo([c, Object.assign({}, d, { x: d.x + " Ví dụ khác: «Những tràng pháo tay.»" })], (q) => q.type, (x, y) => x !== y).some((s) => /: (những tràng pháo|tràng pháo tay)$/.test(s)), "bộ dò phải bắt được đáp án nằm trong lời giải câu cùng chủ đề");
 }
 
 /* ---------- không chép sách: so với chữ OCR (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ---------- */

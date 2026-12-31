@@ -46,6 +46,7 @@ const icbrt = (n) => { const r = Math.round(Math.cbrt(n)); return r * r * r === 
 const sqrt = (a) => { assert.ok(toNum(a) >= 0, "căn bậc hai của số âm"); if (isR(a)) { const p = isqrt(a.n), q = isqrt(a.d); if (p !== null && q !== null) return F(p, q); } return Math.sqrt(toNum(a)); };
 const cbrt = (a) => { if (isR(a)) { const p = icbrt(a.n), q = icbrt(a.d); if (p !== null && q !== null) return F(p, q); } return Math.cbrt(toNum(a)); };
 const RAD = Math.PI / 180;
+let SO_PI = Math.PI; // giá trị của π khi tính lại; run() đổi sang 3,14 để thử cách lấy gần đúng
 const TRIG = { sin: (d) => Math.sin(d * RAD), cos: (d) => Math.cos(d * RAD), tan: (d) => Math.tan(d * RAD), cot: (d) => 1 / Math.tan(d * RAD) };
 const cmp = (a, b) => (isR(a) && isR(b) ? a.n * b.d - b.n * a.d : Math.abs(toNum(a) - toNum(b)) <= 1e-9 * Math.max(1, Math.abs(toNum(a))) ? 0 : toNum(a) - toNum(b));
 const eq = (a, b) => cmp(a, b) === 0;
@@ -78,7 +79,7 @@ const fmtDec = (a, k) => {
 // số thực (có căn, π, tỉ số lượng giác) mà chữ số bỏ đi gần đúng bằng 5 thì đề không nên hỏi làm tròn (máy tính khác nhau cho kết quả khác)
 const lamTron = (x, k) => {
   const p = 10 ** k, t = Math.abs(toNum(x)) * p;
-  if (!isR(x)) assert.ok(Math.abs(t - Math.floor(t) - 0.5) > 1e-4, "số ở sát ranh giới làm tròn: " + toNum(x));
+  if (!isR(x) && SO_PI === Math.PI) assert.ok(Math.abs(t - Math.floor(t) - 0.5) > 1e-4, "số ở sát ranh giới làm tròn: " + toNum(x)); // lấy 3,14 thì ra số thập phân hữu hạn, chữ số 5 làm tròn lên
   return Math.sign(toNum(x)) * Math.floor(t + 0.5 + 1e-9) / p;
 };
 
@@ -108,7 +109,7 @@ function ev(src, vars) {
   const atom = () => {
     const t = next(); assert.ok(t, "thiếu số trong " + src);
     if (t.t === "n") return t.v;
-    if (t.t === "π") return Math.PI;
+    if (t.t === "π") return SO_PI;
     if (t.t === "(") { const v = expr(); assert.equal((next() || {}).t, ")", "thiếu ngoặc đóng trong " + src); return v; }
     if (t.t === "|") { inAbs++; const v = expr(); inAbs--; assert.equal((next() || {}).t, "|", "thiếu | trong " + src); return toNum(v) < 0 ? neg(v) : v; }
     if (t.t === "√") return sqrt(power());
@@ -522,7 +523,7 @@ const tap = (s) => { const m = /^Ω = \{(.+)\}$/.exec(s); assert.ok(m, "không �
 const cungTapChu = (u, v) => JSON.stringify(u.slice().sort()) === JSON.stringify(v.slice().sort());
 const dsSo = (s) => s.split("; ").map((x) => toNum(fr(x)));
 // số đo hình khối: Sxq, V của hình trụ, hình nón, hình cầu (bán kính, chiều cao là số hữu tỉ; kết quả là hệ số của π)
-const PI = (k) => mul(k, Math.PI);
+const PI = (k) => mul(k, SO_PI);
 const lamTronDung = (q, x) => {
   // câu dặn làm tròn: tol đúng bằng nửa đơn vị làm tròn, ans là x làm tròn theo quy tắc của sách
   const k = /hàng đơn vị|đến mét/.test(q.q) ? 0 : /hàng phần mười|chữ số thập phân thứ nhất/.test(q.q) ? 1 : /hàng phần trăm|chữ số thập phân thứ hai/.test(q.q) ? 2 : null;
@@ -826,8 +827,8 @@ const CHECKS = [
       if ((m = /^Thể tích là (\d+)π cm³$/.exec(s))) return eq(v, F(+m[1]));
       if ((m = /^Diện tích toàn phần \(diện tích xung quanh cộng diện tích hai đáy\) là (\d+)π cm²$/.exec(s))) return eq(tp, F(+m[1]));
       throw new Error("ý lạ: " + s); }); } },
-  { has: "Hình nón trong hình vẽ có bán kính đáy 12 cm và đường sinh 20 cm", right: (q) => {
-    const n = docNon(q.svg, "hình nón 12 cm, 20 cm"); assert.ok(eq(n.r, F(12)) && eq(n.l, F(20))); const h = sqrt(sub(pw(n.l, 2), pw(n.r, 2))); assert.ok(eq(h, F(16)));
+  { has: "Hình nón trong hình vẽ có bán kính đáy 12 cm và đường sinh 37 cm", right: (q) => {
+    const n = docNon(q.svg, "hình nón 12 cm, 37 cm"); assert.ok(eq(n.r, F(12)) && eq(n.l, F(37))); const h = sqrt(sub(pw(n.l, 2), pw(n.r, 2))); assert.ok(eq(h, F(35)));
     return lamTronDung(q, PI(mul(F(1, 3), mul(pw(n.r, 2), h)))); } },
   { has: "Một thùng phi dạng hình trụ có đường kính đáy 0,6 m và chiều cao 0,9 m chứa đầy dầu", essay: (q) => {
     const R = fr("0,3"), V = mul(pw(R, 2), fr("0,9")), lit = lamTron(PI(V) * 1000, 0), can = Math.ceil((PI(V) * 1000) / 20);
@@ -840,13 +841,13 @@ const CHECKS = [
   { has: "Diện tích mặt cầu có bán kính 7 cm là", right: (q) => theo(q, /^(.+) cm²$/, (k) => eq(ev(k[1]), PI(mul(F(4), pw(F(7), 2))))) },
   { has: "Một mặt phẳng đi qua tâm của một hình cầu bán kính 10 cm cắt hình cầu đó", right: () => "hình tròn bán kính 10 cm" },
   { has: "Quay một nửa đường tròn một vòng quanh đường kính của nó thì ta được", right: () => "một mặt cầu" },
-  { has: "Một quả bóng có dạng hình cầu với đường kính 16 cm", right: (q) => lamTronDung(q, PI(mul(F(4, 3), pw(F(8), 3)))) },
+  { has: "Một quả bưởi có dạng hình cầu với đường kính 16 cm", right: (q) => lamTronDung(q, PI(mul(F(4, 3), pw(F(8), 3)))) },
   { has: "Một khối gỗ hình lập phương cạnh 10 cm được tiện thành một quả cầu lớn nhất", right: (q) => lamTronDung(q, 1000 - PI(mul(F(4, 3), pw(F(5), 3)))) },
   { has: "Người ta mạ vàng mặt ngoài của 50 viên bi dạng hình cầu", right: (q) => lamTronDung(q, PI(mul(F(50), mul(F(4), pw(fr("0,6"), 2))))) },
   { has: "Một bể cá dạng hình hộp chữ nhật có đáy là hình chữ nhật kích thước 40 cm × 25 cm", right: (q) => lamTronDung(q, PI(mul(F(8), mul(F(4, 3), pw(F(3), 3)))) / (40 * 25)) },
   { has: "Hai quả cầu có bán kính lần lượt là R và 2R", right: (q) => theo(q, /^(.+) lần$/, (k) => eq(ev(k[1]), div(pw(F(2), 3), F(1)))) },
   /* ----- câu riêng thêm ở Phiên BS9-nho (chủ đề dưới 10 câu chấm tự động) ----- */
-  { has: "có bốn giá trị với các tần số lần lượt là", right: (q) => dsTrongDe(q, /lần lượt là ([\d; ]+)\./).reduce((s, x) => s + +x, 0) },
+  { has: "ghi bốn giá trị khác nhau, với các tần số lần lượt là", right: (q) => dsTrongDe(q, /lần lượt là ([\d; ]+)\./).reduce((s, x) => s + +x, 0) },
   { has: "số tin nhắn nhận được mỗi ngày trong 15 ngày", right: (q) => {
     const d = dsTrongDe(q, /trong 15 ngày: ([\d; ]+)\./); assert.equal(d.length, 15); return ["2", "3", "4", "5", "6"].map((v) => dem(d, v)).join("; "); } },
   { has: "có 31 số liệu thuộc nhóm [5; 10)", right: () => mul(F(31, 50), F(100)) },
@@ -854,13 +855,13 @@ const CHECKS = [
     // nhóm [40; 50) gồm số liệu x với 40 ≤ x < 50: tính lại từ dãy dữ liệu trong đề (có số liệu 40, 50 ở đầu mút)
     const d = dsTrongDe(q, /như sau: ([\d; ]+)\./).map(Number); assert.equal(d.length, 25); assert.ok(d.includes(40) && d.includes(50), "có số liệu ở đầu mút nhóm");
     return mul(F(d.filter((x) => x >= 40 && x < 50).length, d.length), F(100)); } },
-  { has: "Cô giáo chọn ngẫu nhiên một bạn làm tổ trưởng", right: (q) => theo(q, /^Ω = \{(.+)\}$/, (k) => cungTapChu(k[1].split("; "), ["Quân", "Ngọc", "Trâm"])) },
-  { has: "nếu được mặt sấp (S) thì gieo thêm một lần nữa", right: (q) => {
+  { has: "Cô giáo bốc thăm chọn một trong ba bạn Quân, Ngọc, Trâm", right: (q) => theo(q, /^Ω = \{(.+)\}$/, (k) => cungTapChu(k[1].split("; "), ["Quân", "Ngọc", "Trâm"])) },
+  { has: "nếu lần đầu được mặt sấp (S) thì gieo thêm đúng một lần nữa rồi dừng", right: (q) => {
     // gieo lần hai chỉ khi lần đầu được S: các kết quả SS, SN và N
     const om = ["S", "N"].flatMap((a) => (a === "S" ? ["S", "N"].map((b) => a + b) : [a])); assert.deepEqual(om, ["SS", "SN", "N"]);
     return theo(q, /^Ω = \{(.+)\}$/, (k) => cungTapChu(k[1].split("; "), om)); } },
-  { has: "Thể tích của hình cầu có bán kính 9 cm là", right: (q) => theo(q, /^(.+) cm³$/, (k) => eq(ev(k[1]), PI(mul(F(4, 3), pw(F(9), 3))))) },
-  { has: "Một quả bóng bay dạng hình cầu có đường kính 24 cm", right: (q) => lamTronDung(q, PI(mul(F(4), sub(pw(F(18), 2), pw(F(12), 2))))) }
+  { has: "Thể tích của hình cầu có bán kính 12 cm là", right: (q) => theo(q, /^(.+) cm³$/, (k) => eq(ev(k[1]), PI(mul(F(4, 3), pw(F(12), 3))))) },
+  { has: "Một quả bóng bay dạng hình cầu có đường kính 26 cm", right: (q) => lamTronDung(q, PI(mul(F(4), sub(pw(F(32, 2), 2), pw(F(26, 2), 2))))) }
 ];
 
 /* ---------- chạy kiểm tra: mỗi câu khớp đúng một mục của CHECKS (theo chữ has trong đề bài) ---------- */
@@ -884,6 +885,9 @@ const run = (id, qs) => qs.forEach((q, i) => {
       assert.ok(Math.abs(a - toNum(want)) <= 1e-9 * Math.max(1, Math.abs(a)), "đáp án " + q.ans + ", tính được " + toNum(want));
       if (typeof q.ans === "string") { const f = fr(q.ans); assert.ok(q.ans === f.n + "/" + f.d && f.d > 1, "đáp án phân số phải tối giản: " + q.ans); }
       assert.equal(/làm tròn/.test(q.q), q.tol !== undefined, "chỉ câu dặn làm tròn mới có tol");
+      // đề không dặn dùng phím π thì lấy π ≈ 3,14 (sách tập một, tr. 91) cũng phải làm tròn ra đúng đáp số (Rút ra RS9-2)
+      if (q.tol && /π/.test(q.x) && !/phím π/.test(q.q)) { SO_PI = 3.14; let w; try { w = toNum(c.right(q)); } catch (e) { w = NaN; } finally { SO_PI = Math.PI; }
+        assert.ok(Math.abs(a - w) < 1e-9, "lấy π ≈ 3,14 thì ra " + w + ", không ra " + a + ": đổi số hoặc dặn “dùng phím π của máy tính cầm tay”"); }
     } else {
       const got = { fill: () => q.ans[0], tf: () => q.a, tf4: () => q.a, match: () => q.r.slice(0, q.l.length), order: () => q.o }[q.type] || (() => q.o[0]);
       // so bằng JSON: câu hỏi nạp trong vm khác (tests/nap-de.js), mảng của nó không cùng nguyên mẫu với mảng ở đây

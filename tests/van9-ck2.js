@@ -222,20 +222,18 @@ const CHECKS = [
     const a = trich(q.q)[0], dung = q.o.filter((o) => tuiTu(o) === tu(a).concat("bị").sort().join(" ") && tu(o).slice(0, 4).join(" ") === "hàng cây ven đường");
     assert.equal(dung.length, 1); return dung[0];
   } },
-  { id: S.pool, has: "Viết lại câu «Khu rừng hồi sinh làm cả bản vui mừng.»", right: (q) => {
-    // cụm chủ ngữ – vị ngữ «khu rừng / hồi sinh» làm chủ ngữ thành «sự hồi sinh của khu rừng», phần còn lại giữ nguyên
-    const a = trich(q.q)[0], cn = "khu rừng", vn = "hồi sinh", con = "làm cả bản vui mừng";
-    assert.equal(a, "Khu rừng " + vn + " " + con + "."); return "Sự " + vn + " của " + cn + " " + con + ".";
+  { id: S.pool, has: "Câu «Sự im lặng của Minh làm cả nhóm lo lắng.» có thể viết lại", right: (q) => {
+    // cụm danh từ «sự … của …» làm chủ ngữ mở lại thành cụm chủ ngữ – vị ngữ, phần còn lại giữ nguyên
+    const m = /^Sự (.+) của (\S+) (làm .+)$/.exec(trich(q.q)[0]); return m[2] + " " + m[1] + " " + m[3];
   } },
-  { id: S.pool, has: "Câu «Sách thì tôi đọc nhiều, còn truyện tranh thì tôi ít đọc.»", right: (q) => {
-    const ve = trich(q.q)[0].split(", còn "); assert.ok(/^Sách thì tôi /.test(ve[0]) && /^truyện tranh thì tôi /.test(ve[1]), "hai đối tượng đứng đầu hai vế, có «thì»");
+  { id: S.pool, has: "Câu «Truyện dài thì tôi đọc nhiều, còn truyện tranh thì tôi ít đọc.»", right: (q) => {
+    const ve = trich(q.q)[0].split(", còn "); assert.ok(/^Truyện dài thì tôi /.test(ve[0]) && /^truyện tranh thì tôi /.test(ve[1]), "hai đối tượng đứng đầu hai vế, có «thì»");
     return q.o.find((o) => /^Nêu hai thứ cần so sánh/.test(o));
   } },
-  { id: S.pool, has: "đã giúp nhà mình trong việc sửa lại mái bếp.»", right: (q) => {
-    // hai câu cùng các từ (bỏ «trong», «của»), chỉ khác trật tự; từ ngữ đứng ngay sau «giúp» là chỗ sự giúp đỡ hướng vào
-    const [a, b] = trich(q.q), bo = (c, w) => tu(c).filter((x) => x !== w).sort().join(" "), sau = (c) => tu(c).slice(tu(c).indexOf("giúp") + 1, tu(c).indexOf("giúp") + 3).join(" ");
-    assert.equal(bo(a, "trong"), bo(b, "của"), "cùng các từ ngữ"); assert.equal(sau(a), "nhà mình"); assert.equal(sau(b), "việc sửa");
-    return q.o.find((o) => /^Vào công việc/.test(o));
+  { id: S.pool, has: "Hai câu «Tôi không hoàn toàn đồng ý với bạn.»", right: (q) => {
+    // hai câu cùng các từ, chỉ khác trật tự; «không» đứng trước «hoàn toàn» là phủ định một phần, đứng ngay trước «đồng ý» là phủ định hẳn
+    const [a, b] = trich(q.q), motPhan = (c) => / không hoàn toàn đồng ý /.test(c), han = (c) => / hoàn toàn không đồng ý /.test(c);
+    assert.equal(tuiTu(a), tuiTu(b), "cùng các từ ngữ"); assert.ok(motPhan(a) && han(b)); return q.o.find((o) => /^Câu trước còn đồng ý một phần/.test(o));
   } },
   { id: S.pool, has: "Trong câu «Mẹ tin rằng con sẽ làm được.»", right: (q) => { const w = tu(trich(q.q)[0]); return w.slice(w.indexOf("rằng") + 1).join(" "); } },
   { id: S.pool, has: "được mở rộng từ câu «Chiều nay đội tuyển sẽ về tới trường.»", right: (q) => {
@@ -271,11 +269,17 @@ const TEN = { // tên viết tắt: [tên tiếng Việt, tên tiếng Anh]
   UNESCO: ["Tổ chức Giáo dục, Khoa học và Văn hoá của Liên hợp quốc", "United Nations Educational, Scientific and Cultural Organization"],
   // Phiên BS9-nho
   IOC: ["Uỷ ban Olympic Quốc tế", "International Olympic Committee"],
-  WIPO: ["Tổ chức Sở hữu Trí tuệ Thế giới", "World Intellectual Property Organization"],
   ICAO: ["Tổ chức Hàng không Dân dụng Quốc tế", "International Civil Aviation Organization"],
-  ITU: ["Liên minh Viễn thông Quốc tế", "International Telecommunication Union"]
+  ITU: ["Liên minh Viễn thông Quốc tế", "International Telecommunication Union"],
+  // Phiên RS9-2
+  IMO: ["Tổ chức Hàng hải Quốc tế", "International Maritime Organization"],
+  UPU: ["Liên minh Bưu chính Thế giới", "Universal Postal Union"],
+  IPC: ["Uỷ ban Paralympic Quốc tế", "International Paralympic Committee"],
+  OPEC: ["Tổ chức Các nước Xuất khẩu Dầu mỏ", "Organization of the Petroleum Exporting Countries"],
+  UNDP: ["Chương trình Phát triển Liên hợp quốc", "United Nations Development Programme"]
 };
-const SAI = ["IFM", "MIF", "Imf", "ANSEA", "Asean", "asean", "WPIO", "Wipo", "TCSH", "Itu"]; // cách viết sai cố ý, chỉ ở lựa chọn sai của câu về cách viết
+const DOC_LIEN = ["UNESCO", "UNICEF", "ASEAN", "OPEC", "APEC"]; // đọc liền như một từ (ba tên đầu: sách tr. 71); các tên khác đọc tên từng chữ cái
+const SAI = ["IFM", "MIF", "Imf", "ANSEA", "Asean", "asean", "Itu"]; // cách viết sai cố ý, chỉ ở lựa chọn sai của câu về cách viết
 const PHO_BIEN = ["UNESCO"]; // tên viết tắt quen thuộc, đoạn đọc dùng không cần chú thích
 const tat = (en) => en.split(/[\s-]+/).filter((w) => !/^(of|and|the)$/i.test(w)).map((w) => w[0].toUpperCase()).join("");
 Object.entries(TEN).forEach(([a, [, en]]) => assert.equal(tat(en), a, `${a}: chữ cái đầu của «${en}»`));
@@ -302,6 +306,8 @@ Object.entries(TEN).forEach(([a, [, en]]) => assert.equal(tat(en), a, `${a}: ch�
   kho.filter((q) => q.topic === VT && /tên tiếng Anh: /.test(q.q)).forEach((q) => { assert.equal(q.o[0], tat(/tên tiếng Anh: ([^)]+)\)/.exec(q.q)[1])); n++; });
   // câu hỏi nghĩa của tên viết tắt trong ngữ cảnh: đáp án là tên tiếng Việt của tổ chức ấy
   kho.filter((q) => q.topic === VT && /([A-Z]{2,6}) là tổ chức nào\?$/.test(q.q)).forEach((q) => { assert.equal(q.o[0], TEN[/([A-Z]{2,6}) là tổ chức nào\?$/.exec(q.q)[1]][0]); n++; });
+  // câu về cách đọc: đúng một lựa chọn đọc liền như một từ
+  kho.filter((q) => q.topic === VT && /đọc liền như một từ/.test(q.q)).forEach((q) => { assert.deepEqual(q.o.filter((o) => DOC_LIEN.includes(o)), [q.o[0]]); assert.ok(q.o.every((o) => TEN[o])); n++; });
   // câu chọn cách viết đúng: đáp án có tên viết tắt đúng, mỗi lựa chọn sai có đúng một chữ viết sai
   kho.filter((q) => q.topic === VT && /viết đúng tên viết tắt của (.+)\?$/.test(q.q)).forEach((q) => {
     const a = Object.keys(TEN).find((k) => TEN[k][0] === /viết đúng tên viết tắt của (.+)\?$/.exec(q.q)[1]);

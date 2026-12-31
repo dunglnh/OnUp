@@ -181,13 +181,13 @@ const CHECKS = [
     assert.equal(lai, "bật mí", "đổi phần vần, thanh của «bí mật» được «bật mí»"); assert.ok(q.q.includes("«" + "Chuyện này là bí mật")); return "Nói lái";
   } },
   /* ---- câu riêng thêm ở Phiên BS9-hk1-van ---- */
-  { id: S.pool, has: "hai nhóm ba tiếng cùng một trật tự thanh: bằng – bằng – trắc", right: (q) => {
+  { id: S.pool, has: "hai nhóm ba tiếng cùng một trật tự thanh: trắc – bằng – bằng", right: (q) => {
     const mau = q.o.map((o) => o.split(", ").map((g) => tieng(g).map(thanh).join("")));
     assert.ok(mau.every((m) => m.length === 2 && m.every((x) => x.length === 3)), "dòng nào cũng gồm hai nhóm ba tiếng");
     const lap = q.o.filter((o, i) => mau[i][0] === mau[i][1]); // lời giải: hai dòng lặp một trật tự, hai dòng kia không lặp
     assert.deepEqual(lap.map((o) => mau[q.o.indexOf(o)][0]).sort(), ["BBT", "TBB"], "một dòng lặp bằng – bằng – trắc, một dòng lặp trắc – bằng – bằng");
-    assert.ok(q.x.includes("«" + lap.find((o) => mau[q.o.indexOf(o)][0] === "TBB") + "» cũng lặp"), "lời giải nêu đúng dòng lặp trắc – bằng – bằng");
-    return lap.find((o) => mau[q.o.indexOf(o)][0] === "BBT");
+    assert.ok(q.x.includes("«" + lap.find((o) => mau[q.o.indexOf(o)][0] === "BBT") + "» cũng lặp"), "lời giải nêu đúng dòng lặp bằng – bằng – trắc");
+    return lap.find((o) => mau[q.o.indexOf(o)][0] === "TBB");
   } },
   { id: S.pool, has: "đôi khi cùng một âm đầu lại có hai cách viết", right: (q) => {
     const AM = { gh: "g", ngh: "ng", k: "c", qu: "c" }, r = q.o.filter((o) => { const [a, b] = [...o.matchAll(/«([^»]+)»/g)].map((m) => dau(m[1])); return a !== b && (AM[a] || a) === (AM[b] || b); });
@@ -197,7 +197,7 @@ const CHECKS = [
   { id: S.pool, has: "rất quý các văn bản chữ Nôm", right: (q) => q.o.find((o) => /từ ngữ|từ cổ/.test(o)) },
   { id: S.pool, has: "«Quốc âm thi tập»", right: (q) => q.o.find((o) => /^Tiếng/.test(o) && /nước mình/.test(o)) },
   { id: S.pool, has: "Mỗi nhận xét sau về chữ Nôm và chữ quốc ngữ", right: (q) => {
-    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/thôi sáng tác bằng chữ Nôm/, false], [/biết ghép vần là đọc được chữ quốc ngữ/, true]];
+    const y = [[/^Chữ Nôm ra đời trước chữ quốc ngữ/, true], [/giống hệt lúc mới ra đời/, false], [/thôi sáng tác bằng chữ Nôm/, false], [/Gặp một từ chưa biết nghĩa viết bằng chữ quốc ngữ, ta vẫn ghép vần đọc được/, true]];
     return q.o.map((o) => { const f = y.filter(([re]) => re.test(o)); assert.equal(f.length, 1, "ý chưa có cách tính: " + o); return f[0][1]; });
   } }
 ];

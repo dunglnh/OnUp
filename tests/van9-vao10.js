@@ -523,7 +523,7 @@ const THEM_V = [
   // văn bản thông tin «Chú ve đã ở đâu trước mùa hè?»
   { has: "tiếng ve phát ra nhờ hai ___ mỏng", right: (q, H) => motCho(H, /Hai bên bụng ve đực có hai (\p{L}+) mỏng/gu) },
   { has: "loài ve sống dưới đất mười ba hoặc mười bảy năm", right: (q, H) => { const m = /thường kéo dài từ (\p{L}+) đến (\p{L}+) năm; ở Bắc Mỹ có loài sống dưới đất tới mười (\p{L}+) hoặc mười (\p{L}+) năm/u.exec(H.doan);
-    assert.ok(m && 10 + SO[m[3]] > 2 * SO[m[2]] && SO[m[4]] > SO[m[3]], "loài ở Bắc Mỹ sống dưới đất lâu hơn hẳn mức thường gặp"); return luaChon(q, /^Cho thấy có loài ở dưới đất lâu hơn hẳn/); } },
+    assert.ok(m && 10 + SO[m[3]] > 2 * SO[m[2]] && SO[m[4]] > SO[m[3]], "loài ở Bắc Mỹ sống dưới đất lâu hơn hẳn mức thường gặp"); return luaChon(q, /^Nêu một trường hợp vượt xa mức thường gặp/); } },
   { has: "đời sống của ve sầu", right: (q, H) => tf(q, [
     [/cùng cất tiếng để gọi nhau/, !coV(H, "Chỉ ve đực mới kêu.")],
     [/chưa bay được ngay/, coV(H, "cánh còn ướt và mềm. Vài giờ sau, cánh khô cứng, ve mới bay được.")],

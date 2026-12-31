@@ -41,6 +41,7 @@ const icbrt = (n) => { const r = Math.round(Math.cbrt(n)); return r * r * r === 
 const sqrt = (a) => { assert.ok(toNum(a) >= 0, "căn bậc hai của số âm"); if (isR(a)) { const p = isqrt(a.n), q = isqrt(a.d); if (p !== null && q !== null) return F(p, q); } return Math.sqrt(toNum(a)); };
 const cbrt = (a) => { if (isR(a)) { const p = icbrt(a.n), q = icbrt(a.d); if (p !== null && q !== null) return F(p, q); } return Math.cbrt(toNum(a)); };
 const RAD = Math.PI / 180;
+let SO_PI = Math.PI; // giá trị của π khi tính lại; run() đổi sang 3,14 để thử cách lấy gần đúng
 const TRIG = { sin: (d) => Math.sin(d * RAD), cos: (d) => Math.cos(d * RAD), tan: (d) => Math.tan(d * RAD), cot: (d) => 1 / Math.tan(d * RAD) };
 const cmp = (a, b) => (isR(a) && isR(b) ? a.n * b.d - b.n * a.d : Math.abs(toNum(a) - toNum(b)) <= 1e-9 * Math.max(1, Math.abs(toNum(a))) ? 0 : toNum(a) - toNum(b));
 const eq = (a, b) => cmp(a, b) === 0;
@@ -73,7 +74,7 @@ const fmtDec = (a, k) => {
 // số thực (có căn, π, tỉ số lượng giác) mà chữ số bỏ đi gần đúng bằng 5 thì đề không nên hỏi làm tròn (máy tính khác nhau cho kết quả khác)
 const lamTron = (x, k) => {
   const p = 10 ** k, t = Math.abs(toNum(x)) * p;
-  if (!isR(x)) assert.ok(Math.abs(t - Math.floor(t) - 0.5) > 1e-4, "số ở sát ranh giới làm tròn: " + toNum(x));
+  if (!isR(x) && SO_PI === Math.PI) assert.ok(Math.abs(t - Math.floor(t) - 0.5) > 1e-4, "số ở sát ranh giới làm tròn: " + toNum(x)); // lấy 3,14 thì ra số thập phân hữu hạn, chữ số 5 làm tròn lên
   return Math.sign(toNum(x)) * Math.floor(t + 0.5 + 1e-9) / p;
 };
 
@@ -103,7 +104,7 @@ function ev(src, vars) {
   const atom = () => {
     const t = next(); assert.ok(t, "thiếu số trong " + src);
     if (t.t === "n") return t.v;
-    if (t.t === "π") return Math.PI;
+    if (t.t === "π") return SO_PI;
     if (t.t === "(") { const v = expr(); assert.equal((next() || {}).t, ")", "thiếu ngoặc đóng trong " + src); return v; }
     if (t.t === "|") { inAbs++; const v = expr(); inAbs--; assert.equal((next() || {}).t, "|", "thiếu | trong " + src); return toNum(v) < 0 ? neg(v) : v; }
     if (t.t === "√") return sqrt(power());
@@ -194,6 +195,7 @@ const texts = (svg) => [...svg.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)].map((
 const subv = (p, q) => [p[0] - q[0], p[1] - q[1]];
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
+const diemTron = (g) => [Math.cos(g * RAD), Math.sin(g * RAD)]; // điểm ở góc g độ trên đường tròn đơn vị
 const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
 const goc = (o, a, b) => Math.acos(Math.max(-1, Math.min(1, dot(subv(a, o), subv(b, o)) / (dist(a, o) * dist(b, o))))) / RAD; // số đo góc aob (độ)
 const dDoan = (p, a, b) => { const ab = subv(b, a), t = Math.max(0, Math.min(1, dot(subv(p, a), ab) / dot(ab, ab))); return dist(p, [a[0] + t * ab[0], a[1] + t * ab[1]]); };
@@ -425,16 +427,16 @@ const CHECKS = [
     return [50 === 50, 80 === 100, 360 - 50 === 310, 50 + 80 === 150]; } },
   { has: "Trên đường tròn (O; R) lấy hai điểm A, B sao cho dây AB = R", right: () => lamTron(2 * doDo(Math.asin(0.5)), 6) },
   /* ----- Bài 15 ----- */
-  { has: "Một đường tròn có đường kính 12 cm. Tính độ dài cung 75°", right: () => lamTron(Math.PI * (12 / 2) * 75 / 180, 1) },
+  { has: "Một đường tròn có đường kính 12 cm. Tính độ dài cung 75°", right: () => lamTron(SO_PI * (12 / 2) * 75 / 180, 1) },
   { has: "Một hình quạt tròn có bán kính 10 cm, góc ở tâm 54°", right: (q) => { const ds = doDai(q.svg, "quạt"), g = gocGhi(q.svg, "quạt"), D = diem(q.svg);
     assert.deepEqual(ds.map((d) => cs(d.P + d.Q) + "=" + d.v), ["AO=10"]); assert.deepEqual(g.map((x) => x.O + x.v), ["O54"]); assert.ok(Math.abs(dist(D.O, D.A) - dist(D.O, D.B)) < 0.6, "OA = OB");
-    const r = +/A (\d+(?:\.\d+)?) /.exec(q.svg)[1]; assert.ok(Math.abs(r - dist(D.O, D.A)) < 0.6, "cung tròn có bán kính OA"); return lamTron(Math.PI * 100 * 54 / 360, 1); } },
-  { has: "Hình vành khuyên nằm giữa hai đường tròn cùng tâm O, có đường kính 14 cm và 8 cm", right: (q) => theo(q, /^(.+)$/, (k) => eq(giaTri(k[1]), Math.PI * ((14 / 2) ** 2 - (8 / 2) ** 2))) },
+    const r = +/A (\d+(?:\.\d+)?) /.exec(q.svg)[1]; assert.ok(Math.abs(r - dist(D.O, D.A)) < 0.6, "cung tròn có bán kính OA"); return lamTron(SO_PI * 100 * 54 / 360, 1); } },
+  { has: "Hình vành khuyên nằm giữa hai đường tròn cùng tâm O, có đường kính 14 cm và 8 cm", right: (q) => theo(q, /^(.+)$/, (k) => eq(giaTri(k[1]), SO_PI * ((14 / 2) ** 2 - (8 / 2) ** 2))) },
   { has: "Một đường tròn có chu vi 42 cm. Tính độ dài cung 120°", right: () => mul(F(42), F(120, 360)) },
-  { has: "Lưỡi gạt nước của một ô tô", right: () => lamTron(120 / 360 * Math.PI * (50 * 50 - 15 * 15), 0) },
-  { has: "Một vườn hoa có dạng hình quạt tròn bán kính 6 m, góc ở tâm 110°", right: () => lamTron(12 + Math.PI * 6 * 110 / 180, 1) },
-  { has: "Một con lắc có dây dài 80 cm", right: () => lamTron(Math.PI * 80 * 30 / 180, 1) },
-  { has: "Một bồn hoa có dạng hình vành khuyên", right: () => lamTron(Math.PI * (4 * 4 - 3 * 3) * 0.4, 1) },
+  { has: "Lưỡi gạt nước của một ô tô", right: () => lamTron(120 / 360 * SO_PI * (50 * 50 - 15 * 15), 0) },
+  { has: "Một vườn hoa có dạng hình quạt tròn bán kính 6 m, góc ở tâm 110°", right: () => lamTron(12 + SO_PI * 6 * 110 / 180, 1) },
+  { has: "Một con lắc có dây dài 80 cm", right: () => lamTron(SO_PI * 80 * 30 / 180, 1) },
+  { has: "Một bồn hoa có dạng hình vành khuyên", right: () => lamTron(SO_PI * (4 * 4 - 3 * 3) * 0.4, 1) },
   /* ----- Bài 16 ----- */
   { has: "Cho đường tròn (O; 6 cm) và đường thẳng a cách O một khoảng 5,5 cm", right: () => (5.5 < 6 ? "2" : 5.5 === 6 ? "1" : "0") },
   { has: "Cho đường tròn (O; 4 cm) và đường thẳng a cách O một khoảng 6 cm", right: () => (6 < 4 ? "Cắt nhau" : 6 === 4 ? "Tiếp xúc nhau" : "Không giao nhau") },
@@ -469,25 +471,25 @@ const CHECKS = [
   { has: "Tính rồi nối mỗi biểu thức chứa căn bậc hai với giá trị của nó.", right: noiGiaTri, more: oThua },
   /* ----- Bài 8 ----- */
   { has: "Tính √(36 · 121), không dùng máy tính.", right: () => ev("√(36 · 121)") },
-  { has: "Với a ≥ 0, biểu thức √(3a) · √(12a) bằng", right: (q) => theo(q, /^(.+)$/, (k) => [0, 1, 4, 7].every((a) => eq(ev(k[1], { a: F(a) }), ev("√(3a) · √(12a)", { a: F(a) })))) },
-  { has: "Tính √12 : √147", right: () => ev("√12 : √147") },
+  { has: "Với x ≥ 0, biểu thức √(2x) · √(8x³) bằng", right: (q) => theo(q, /^(.+)$/, (k) => [0, 1, 2, 3, 7].every((x) => eq(ev(k[1], { x: F(x) }), ev("√(2x) · √(8x³)", { x: F(x) })))) },
+  { has: "Tính √3,2 : √9,8", right: (q) => { const [a, b] = soTrongDe(q, /√(\d+,\d+) : √(\d+,\d+)/); return sqrt(div(a, b)); } },
   { has: "Mỗi phép tính sau cho kết quả đúng hay sai?", right: (q) => q.o.map((s) => stmt(s)) },
   { has: "Nối mỗi phép tính về căn bậc hai với kết quả đúng.", right: noiGiaTri, more: oThua },
   { has: "Hai cạnh của một tấm kính hình chữ nhật dài √98 cm và √50 cm", right: (q) => { const m = /dài (√\d+) cm và (√\d+) cm/.exec(q.q); return mul(ev(m[1]), ev(m[2])); } },
   /* ----- Bài 9 ----- */
   { has: "Rút gọn biểu thức √99 − √44 + √11, ta được", right: (q) => bang(q, ev("√99 − √44 + √11")) },
-  { has: "Cho biểu thức Q = √x/(√x − 2) − 4/(x − 2√x)", right: (q) => { const Q = (x) => ev("√x/(√x − 2) − 4/(x − 2√x)", { x: F(x) }), [n, d] = soTrongDe(q, /Q = (\d+)\/(\d+)\.$/);
+  { has: "Cho biểu thức Q = √x/(√x − 3) − 9/(x − 3√x)", right: (q) => { const Q = (x) => ev("√x/(√x − 3) − 9/(x − 3√x)", { x: F(x) }), [n, d] = soTrongDe(q, /Q = (\d+)\/(\d+)\.$/);
     // dạng rút gọn trong lời giải đúng ở mọi x thoả mãn điều kiện; Q nhận giá trị đề cho tại đúng một số x (tìm trong 1–400 và nghịch đảo)
-    [1, 9, 2, 7, 25, 100].forEach((x) => assert.ok(eq(Q(x), ev("(√x + 2)/√x", { x: F(x) })), "rút gọn sai ở x = " + x));
-    const r = []; for (let x = 1; x <= 400; x++) if (x !== 4 && eq(Q(x), div(n, d))) r.push(x); assert.equal(r.length, 1); return r[0]; } },
+    [1, 4, 2, 7, 25, 100].forEach((x) => ["(√x + 3)/√x", "x/(√x(√x − 3)) − 9/(√x(√x − 3))", "(x − 9)/(√x(√x − 3))", "((√x − 3)(√x + 3))/(√x(√x − 3))"].forEach((b) => assert.ok(eq(Q(x), ev(b, { x: F(x) })) && q.x.includes(b), "bước rút gọn sai ở x = " + x + ": " + b)));
+    const r = []; for (let x = 1; x <= 400; x++) if (x !== 9 && eq(Q(x), div(n, d))) r.push(x); assert.equal(r.length, 1); return r[0]; } },
   { has: "Rút gọn tổng S = 1/(√2 + 1) + 1/(√3 + √2) + 1/(2 + √3)", right: () => ev("1/(√2 + 1) + 1/(√3 + √2) + 1/(2 + √3)"),
     more: (q) => ["√2 − 1", "√3 − √2", "2 − √3"].forEach((v, i) => { const u = ["1/(√2 + 1)", "1/(√3 + √2)", "1/(2 + √3)"][i]; assert.ok(stmt(u + " = " + v) && q.x.includes(" = " + v), "trục căn thức " + u); }) },
   /* ----- Bài 10 ----- */
   { has: "Số nào dưới đây có căn bậc ba là −6?", right: (q) => theo(q, /^(.+)$/, (k) => eq(cbrt(fr(k[1])), F(-6))) },
-  { has: "Căn thức ∛(1 − 2x) nhận giá trị nào tại x = 63?", right: taiX },
-  { has: "Căn thức nào dưới đây xác định với mọi số thực x?", right: (q) => theo(q, /^(.+)$/, (k) => [-100, -3, 0, 3, 100].every((x) => { try { ev(k[1], { x: F(x) }); return true; } catch (e) { assert.ok(/căn bậc hai của số âm/.test(e.message)); return false; } })),
-    more: (q) => q.o.slice(1).forEach((o) => { const m = new RegExp(o.replace(/[()+]/g, "\\$&") + " tại x = (−?\\d+)").exec(q.x); assert.ok(m, "lời giải thiếu ví dụ của " + o); assert.throws(() => ev(o, { x: fr(m[1]) }), /căn bậc hai của số âm/); }) },
-  { has: "Xét từng đẳng thức dưới đây với x là số thực tuỳ ý", right: (q) => q.o.map((s) => [-3, -1, 0, 1, 2, 5].every((x) => stmt(s, { x: F(x) }))) },
+  { has: "Căn thức ∛(3 − 4x) nhận giá trị nào tại x = 32?", right: taiX },
+  { has: "Với x = −3, căn thức nào dưới đây không xác định?", right: (q) => theo(q, /^(.+)$/, (k) => { try { ev(k[1], { x: F(-3) }); return false; } catch (e) { assert.ok(/căn bậc hai của số âm/.test(e.message)); return true; } }),
+    more: (q) => assert.ok(q.o.filter((o) => o.startsWith("∛")).length === 2 && stmt("∛(−3 + 2) = ∛(−1)") && stmt("∛(5 · (−3)) = ∛(−15)") && ["∛(−1)", "∛(−15)"].every((s) => q.x.includes(s)), "có cả căn bậc hai và căn bậc ba trong các lựa chọn sai (chủ đề căn bậc ba: đáp án không là căn thức khác loại duy nhất)") },
+  { has: "chọn Đúng nếu hai vế luôn bằng nhau dù x là số thực nào", right: (q) => q.o.map((s) => [-3, -1, 0, 1, 2, 5].every((x) => stmt(s, { x: F(x) }))) },
   { has: "Nối mỗi căn bậc ba với số bằng nó.", right: noiGiaTri, more: oThua },
   { has: "Tính từng căn bậc ba rồi xếp bốn số sau từ bé đến lớn.", right: (q) => q.o.slice().sort((a, b) => toNum(ev(a)) - toNum(ev(b))), more: (q) => assert.ok(q.x.includes(q.o.map((s) => fmtDec(ev(s))).join("; ")), "lời giải ghi giá trị bốn số") },
   /* ----- Bài 13 ----- */
@@ -496,36 +498,40 @@ const CHECKS = [
   { has: "Kí hiệu (K; 2,4 cm) chỉ hình nào dưới đây?", right: (q) => { const [, tam, bk] = /Kí hiệu \((.); (.+?)\)/.exec(q.q); return `Đường tròn tâm ${tam}, bán kính ${bk}`; } },
   { has: "điểm D đối xứng với C qua tâm O", right: (q) => mul(F(2), soTrongDe(q, /\(O; (\d+,\d+) cm\)/)[0]) },
   { has: "Bộ phát wifi đặt tại điểm O có tầm phủ sóng", right: (q) => { const [r] = soTrongDe(q, /tầm phủ sóng (\d+) m/), d = /lần lượt là (.+)\. Có/.exec(q.q)[1].split("; ").map((s) => fr(s.replace(/ m$/, ""))); assert.equal(d.length, 5); return d.filter((v) => cmp(v, r) <= 0).length; } },
-  { has: "Đường thẳng d đi qua tâm của đường tròn (O)", right: (q) => { const kc = [10, 77, 200, 311].flatMap((a) => [0, 35, 128].map((b) => Math.hypot(Math.cos((2 * b - a) * RAD), Math.sin((2 * b - a) * RAD)))); // ảnh của điểm ở góc a qua đường thẳng góc b
-    assert.ok(kc.every((v) => Math.abs(v - 1) < 1e-9)); return theo(q, /^luôn (thuộc|nằm trong|nằm ngoài|nằm trên) /, (k) => k[1] === "thuộc"); } },
+  { has: "Mép một tấm bìa hình tròn tâm O có một vết mực còn ướt tại điểm A", right: (q) => { // gấp theo đường kính góc b: B đối xứng với A qua đường kính ấy; nếp gấp không đi qua A
+    const cap = [10, 77, 200, 311].flatMap((a) => [35, 100, 128].map((b) => [diemTron(a), diemTron(2 * b - a)])), O = [0, 0]; assert.ok(cap.some(([A, B]) => Math.abs(dist(A, B) - 2) < 1e-9), "có nếp gấp vuông góc với OA: AB là đường kính");
+    const y = { "OB = OA": ([A, B]) => Math.abs(dist(B, O) - dist(A, O)) < 1e-9, "OB < OA": ([A, B]) => dist(B, O) < dist(A, O) - 1e-9, "AB = 2OA": ([A, B]) => Math.abs(dist(A, B) - 2 * dist(A, O)) < 1e-9, "OA ⊥ OB": ([A, B]) => Math.abs(dot(A, B)) < 1e-9 };
+    assert.ok(Math.abs(dot(diemTron(10), diemTron(2 * 55 - 10))) < 1e-9, "nếp gấp tạo với OA góc 45° thì OA ⊥ OB");
+    return theo(q, /^(.+)$/, (k) => { assert.ok(y[k[1]], "khẳng định lạ: " + k[1]); return cap.every(y[k[1]]); }); } },
   { has: "Đường tròn (O; 10) có tâm O là gốc của mặt phẳng toạ độ Oxy", right: (q) => theo(q, /^[M-Q](\(.+\))$/, (k) => { const p = cap(k[1]); return eq(add(mul(p.x, p.x), mul(p.y, p.y)), F(100)); }) },
   /* ----- Bài 14 ----- */
   { has: "có gắn 24 bóng đèn cách đều nhau", right: (q) => { const [n, a, b] = soTrongDe(q, /gắn (\d+) bóng đèn .*bóng đèn số (\d+) với bóng đèn số (\d+)/).map(toNum), g = (b - a) * 360 / n; return Math.min(g, 360 - g); } },
   { has: "cách tâm O một khoảng OH = 15 cm (hình vẽ)", right: (q) => { trenDT(q.svg, ["A", "B"]); assert.deepEqual(gocVuong(q.svg), ["H"]); const ds = doDai(q.svg, "dây AB"); tiLe(ds, "dây AB");
     assert.deepEqual(ds.map((d) => cs(d.P + d.Q) + "=" + d.v).sort(), ["AO=25", "HO=15"]); const D = diem(q.svg); assert.ok(coDoan(q.svg, D.A, D.B) && dDoan(D.H, D.A, D.B) < 0.6, "H nằm trên AB");
     const [R, d] = soTrongDe(q, /\(O; (\d+) cm\).*OH = (\d+) cm/); return mul(F(2), sqrt(sub(mul(R, R), mul(d, d)))); } },
-  { has: "Cho MN là đường kính của đường tròn (O), điểm P thuộc đường tròn và góc MOP = 68°", right: (q) => { trenDT(q.svg, ["M", "N", "P"]); const D = diem(q.svg), g = gocGhi(q.svg, "đường kính MN"); assert.ok(Math.abs(goc(D.O, D.M, D.N) - 180) < 0.5, "MN đi qua O");
+  { has: "Cho MN là đường kính của đường tròn (O), điểm P thuộc đường tròn và góc MOP = 68°", right: (q) => { trenDT(q.svg, ["M", "N", "P"]); const D = diem(q.svg), g = gocGhi(q.svg, "đường kính MN"); assert.ok(Math.abs(goc(D.O, D.M, D.N) - 180) < 0.5, "MN đi qua O"); assert.ok(coDoan(q.svg, D.M, D.P), "hình có dây MP (ý a hỏi góc OMP)");
     assert.deepEqual(g.map((x) => x.O + cs(x.A + x.B) + x.v), ["OMP68"]); const a = g[0].v, b = 180 - a, so = (s) => +/(\d+)°$/.exec(s)[1];
     return [(180 - a) / 2 === so(q.o[0]), b > a, 360 - a === so(q.o[2]), b === so(q.o[3])]; } },
   { has: "ba cung có số đo tỉ lệ với 4; 5; 6", right: (q) => { const k = soTrongDe(q, /tỉ lệ với (\d+); (\d+); (\d+)/).map(toNum); return 360 * Math.max(...k) / k.reduce((s, v) => s + v, 0); } },
   { has: "Cung nhỏ AB của đường tròn (O; 6 cm) có số đo 90°", right: (q) => theo(q, /^(.+)$/, (k) => eq(giaTri(k[1]), 2 * 6 * Math.sin(45 * RAD))) },
   { has: "tạo với bán kính OA một góc OAB = 35°", right: (q) => { const [a] = soTrongDe(q, /OAB = (\d+)°/).map(toNum); return 360 - (180 - 2 * a); } },
   /* ----- Bài 15 ----- */
-  { has: "Một cung tròn dài 8π cm nằm trên đường tròn có bán kính 15 cm", right: () => lamTron(8 * Math.PI / (Math.PI * 15) * 180, 6) },
+  { has: "Một cung tròn dài 8π cm nằm trên đường tròn có bán kính 15 cm", right: () => lamTron(8 * SO_PI / (SO_PI * 15) * 180, 6) },
   { has: "Con bò được buộc bằng dây dài 5 m vào cọc ở góc A phía ngoài nhà", right: (q) => { const [W, H, r] = soTrongDe(q, /dài (\d+) m, rộng (\d+) m.*dây dài (\d+) m/).map(toNum); assert.ok(r < W && r < H, "dây ngắn hơn hai cạnh nhà: hình quạt đúng 270°");
     // hình: nền nhà và hình quạt cùng tỉ lệ, đỉnh của hình quạt là góc A của nhà, cung lớn 270° không đi qua phần trong nhà
     const nha = attrs(/<rect [^>]*>/.exec(q.svg)[0]), k = +nha.width / W, A = diem(q.svg).A; assert.ok(Math.abs(+nha.height / H - k) < 0.05, "nền nhà đúng tỉ lệ");
     const p = /<path d="M ([\d.]+),([\d.]+) L ([\d.]+),([\d.]+) A ([\d.]+) ([\d.]+) 0 1 0 ([\d.]+),([\d.]+) Z"/.exec(q.svg); assert.ok(p, "hình quạt vẽ bằng cung lớn"); const v = p.slice(1).map(Number);
     assert.deepEqual([v[0], v[1]], A); assert.ok(Math.abs(v[4] / k - r) < 0.05 && v[4] === v[5], "bán kính hình quạt đúng tỉ lệ"); assert.deepEqual([v[2], v[3], v[6], v[7]], [A[0], A[1] - v[4], A[0] + v[4], A[1]]);
-    assert.deepEqual([+nha.x, +nha.y + +nha.height], A); return lamTron(270 / 360 * Math.PI * r * r, 1); } },
+    assert.deepEqual([+nha.x, +nha.y + +nha.height], A); return lamTron(270 / 360 * SO_PI * r * r, 1); } },
   /* ----- Bài 16 ----- */
   { has: "Coi Mặt Trời là một đường tròn, đường chân trời là một đường thẳng.", right: (q) => { // khoảng cách d từ tâm Mặt Trời đến đường chân trời so với bán kính R = 1
     const d = q.l.map((s) => (/nhô lên được một nửa/.test(s) ? 0 : /Mép dưới .* vừa chạm/.test(s) ? 1 : /rời hẳn/.test(s) ? 3 : NaN)); return d.map((v) => (v < 1 ? "Cắt nhau" : v === 1 ? "Tiếp xúc nhau" : v > 1 ? "Không giao nhau" : "?")); } },
   { has: "Hai tiếp tuyến tại C và D của đường tròn (O; 7 cm) cắt nhau tại S", right: (q) => { const [r, so] = soTrongDe(q, /\(O; (\d+) cm\).*SO = (\d+) cm/).map(toNum), t = Math.sqrt(so * so - r * r), a = Math.asin(r / so);
     // toạ độ: S(0; 0), O(so; 0), C và D là hai tiếp điểm
     const C = [t * Math.cos(a), t * Math.sin(a)], D = [C[0], -C[1]]; assert.ok(Math.abs(dist(C, [so, 0]) - r) < 1e-9 && Math.abs(dot(C, subv([so, 0], C))) < 1e-9, "SC ⊥ OC");
-    return [t === 24, Math.abs(dot([so, 0], subv(C, D))) < 1e-9, Math.abs(so * Math.abs(C[1]) - 84) < 1e-9, doDo(2 * a) < 60]; },
-    more: (q) => assert.ok(q.x.includes("góc CSO ≈ " + fmtDec(doDo(Math.asin(7 / 25)), 1) + "°") && q.x.includes("≈ " + fmtDec(doDo(2 * Math.asin(7 / 25)), 1) + "°"), "số đo góc trong lời giải") },
+    return [t === 24, Math.abs(dist(C, D) - 14) < 1e-9, Math.abs(so * Math.abs(C[1]) - 84) < 1e-9, doDo(2 * a) < 60]; },
+    // hai chữ số thập phân: 2 · 16,26 = 32,52, số ghi trong lời giải nhân lên khớp nhau
+    more: (q) => assert.ok(q.x.includes("góc CSO ≈ " + fmtDec(lamTron(doDo(Math.asin(7 / 25)), 2), 2) + "°") && q.x.includes("≈ " + fmtDec(lamTron(doDo(2 * Math.asin(7 / 25)), 2), 2) + "°"), "số đo góc trong lời giải") },
   { has: "Một chiếc bàn tròn có bán kính mặt bàn 55 cm được kê vào góc phòng", right: (q) => { const [r] = soTrongDe(q, /mặt bàn (\d+) cm/).map(toNum), D = diem(q.svg), C = trenDT(q.svg, ["H", "K"]);
     // hình: hai bức tường là hai đường thẳng vuông góc ở A, cách tâm O đúng bán kính; H, K là hai tiếp điểm
     assert.ok(Math.abs(goc(D.A, D.H, D.K) - 90) < 0.5 && ["H", "K"].every((K) => coDoan(q.svg, D.A, D[K]) && Math.abs(dThang(D.O, D.A, D[K]) - C.r) < 0.6), "hai bức tường tiếp xúc với mép bàn");
@@ -538,13 +544,16 @@ const CHECKS = [
     assert.deepEqual([vt("B", "C"), vt("C", "D"), vt("A", "C")], ["tiếp xúc ngoài", "đựng", "ở ngoài nhau"]); return theo(q, /^\((.)\) và \((.)\)$/, (k) => vt(k[1], k[2]) === "cắt nhau"); } },
   { has: "Hai chiếc đĩa tròn có bán kính 8 cm và 15 cm", right: (q) => { const [a, b] = soTrongDe(q, /bán kính (\d+) cm và (\d+) cm/); assert.equal(viTri(toNum(b), toNum(a), toNum(a) + toNum(b)), "tiếp xúc ngoài"); return add(a, b); } },
   { has: "Nối mỗi hình ảnh với vị trí tương đối của hai đường tròn có trong hình ảnh đó.", right: (q) => q.l.map((s) => (/Olympic/.test(s) ? "Cắt nhau" : /xe đạp/.test(s) ? "Ở ngoài nhau" : /bánh vòng/.test(s) ? "Đường tròn lớn đựng đường tròn nhỏ" : "?")), more: (q) => assert.deepEqual(Array.from(q.r.slice(3)), ["Tiếp xúc ngoài"]) },
-  { has: "Hai đường tròn (O; 5,5 cm) và (O′; 2,5 cm) ở ngoài nhau", right: (q) => theo(q, /^(\d+) cm$/, (k) => viTri(5.5, 2.5, +k[1]) === "ở ngoài nhau") },
-  { has: "tiếp xúc ngoài, tiếp điểm là A. Khẳng định nào dưới đây đúng?", right: (q) => { // O(0; 0), O′(R + r; 0), A(R; 0) với vài cặp bán kính
-    const dung = [[5, 3], [2, 6], [4, 4]].map(([R, r]) => { const O = [0, 0], P = [R + r, 0], A = [R, 0], ab = subv(O, A), ac = subv(P, A);
-      return { "Ba điểm O, A, O′ thẳng hàng": Math.abs(cross(ab, ac)) < 1e-9, "OA vuông góc với O′A": Math.abs(dot(ab, ac)) < 1e-9, "A luôn là trung điểm của OO′": R === r, "OO′ nhỏ hơn OA": dist(O, P) < dist(O, A) }; });
-    return theo(q, /^(.+)$/, (k) => dung.every((o) => { assert.ok(k[1] in o, "khẳng định lạ: " + k[1]); return o[k[1]]; })); } },
-  { has: "Cho hai đường tròn (I; 6 cm) và (K; 4 cm), độ dài đoạn IK thay đổi", right: (q) => { const [a, , c, d] = q.o.map((s) => +(/IK = (\d+) cm/.exec(s) || [])[1]);
-    return [viTri(6, 4, a) === "cắt nhau", viTri(6, 4, 0) === "tiếp xúc trong", viTri(6, 4, c) === "tiếp xúc ngoài", viTri(6, 4, d) === "ở ngoài nhau"]; } }
+  { has: "Hai đường tròn (O; 8,5 cm) và (O′; 3,5 cm) ở ngoài nhau", right: (q) => theo(q, /^(\d+) cm$/, (k) => viTri(8.5, 3.5, +k[1]) === "ở ngoài nhau") },
+  { has: "Trong hình bạn Hưng vẽ, điểm A không nằm trên đường thẳng OO′", right: (q) => { // O(0; 0), O′(R + r; 0): điểm chung duy nhất của hai đường tròn là A(R; 0)
+    const dung = [[5, 3], [2, 6], [4, 4]].map(([R, r]) => { const O = [0, 0], P = [R + r, 0], A = [R, 0]; assert.ok(Math.abs(dist(A, P) - r) < 1e-9, "A thuộc cả hai đường tròn");
+      return { tren: Math.abs(dist(O, A) + dist(A, P) - dist(O, P)) < 1e-9, giua: Math.abs(dist(O, A) - dist(A, P)) < 1e-9, vuong: Math.abs(dot(subv(O, A), subv(P, A))) < 1e-9 }; });
+    // A thuộc cả hai đường tròn mà không nằm trên OO′ thì có thêm điểm chung đối xứng qua OO′: hai điểm chung, không tiếp xúc
+    const [R, r, d] = [5, 4, 6], x = (d * d + R * R - r * r) / (2 * d), y = Math.sqrt(R * R - x * x); assert.ok([[x, y], [x, -y]].every((M) => Math.abs(dist(M, [0, 0]) - R) < 1e-9 && Math.abs(dist(M, [d, 0]) - r) < 1e-9) && y > 0 && viTri(R, r, d) === "cắt nhau");
+    const y2 = { "Hình sai, vì A phải nằm trên đoạn thẳng OO′": dung.every((o) => o.tren), "Hình sai, vì A phải là trung điểm của OO′": dung.every((o) => o.giua), "Hình đúng, miễn là OA vuông góc với O′A": dung.some((o) => o.vuong), "Hình đúng, miễn là A thuộc cả hai đường tròn": false };
+    return theo(q, /^(.+)$/, (k) => { assert.ok(k[1] in y2, "khẳng định lạ: " + k[1]); return y2[k[1]]; }); } },
+  { has: "Cho hai đường tròn (I; 10 cm) và (K; 5 cm), độ dài đoạn IK thay đổi", right: (q) => { const [a, , c, d] = q.o.map((s) => +(/IK = (\d+) cm/.exec(s) || [])[1]);
+    return [viTri(10, 5, a) === "cắt nhau", viTri(10, 5, 0) === "tiếp xúc trong", viTri(10, 5, c) === "tiếp xúc ngoài", viTri(10, 5, d) === "ở ngoài nhau"]; } }
 ];
 
 /* ---------- chạy kiểm tra: mỗi câu khớp đúng một mục của CHECKS (theo chữ has trong đề bài) ---------- */
@@ -567,6 +576,9 @@ const run = (id, qs) => qs.forEach((q, i) => {
       assert.ok(Math.abs(a - toNum(want)) <= 1e-9 * Math.max(1, Math.abs(a)), "đáp án " + q.ans + ", tính được " + toNum(want));
       if (typeof q.ans === "string") { const f = fr(q.ans); assert.ok(q.ans === f.n + "/" + f.d && f.d > 1, "đáp án phân số phải tối giản: " + q.ans); }
       if (/làm tròn/.test(q.q) && q.tol) assert.ok(q.tol <= 0.5 * 10 ** -((String(a).split(".")[1] || "").length) + 1e-12, "tol lớn hơn nửa đơn vị làm tròn");
+      // đề không dặn dùng phím π thì lấy π ≈ 3,14 (sách tập một, tr. 91) cũng phải làm tròn ra đúng đáp số (Rút ra RS9-2)
+      if (q.tol && /π/.test(q.x) && !/phím π/.test(q.q)) { SO_PI = 3.14; let w; try { w = toNum(c.right(q)); } catch (e) { w = NaN; } finally { SO_PI = Math.PI; }
+        assert.ok(Math.abs(a - w) < 1e-9, "lấy π ≈ 3,14 thì ra " + w + ", không ra " + a + ": đổi số hoặc dặn “dùng phím π của máy tính cầm tay”"); }
     } else {
       const got = { fill: () => q.ans[0], tf: () => q.a, tf4: () => q.a, match: () => q.r.slice(0, q.l.length), order: () => q.o }[q.type] || (() => q.o[0]);
       // so bằng JSON: câu hỏi nạp trong vm khác (tests/nap-de.js), mảng của nó không cùng nguyên mẫu với mảng ở đây
