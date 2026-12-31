@@ -132,7 +132,7 @@ const gonChu = (x) => tieng(String(x).replace(/^–\s*/, "")).join(" ").toLowerC
 const TACH = new Map([
   ["Cậu tìm gì thế?", { cn: "Cậu", vn: "tìm gì thế" }], ["Cái bút đỏ.", { bn: "Cái bút đỏ" }], ["Rơi ở đâu?", { vn: "Rơi", tn: "ở đâu" }], ["Gần cửa sổ.", { tn: "Gần cửa sổ" }],
   ["Mình tìm cái bút đỏ.", { cn: "Mình", vn: "tìm", bn: "cái bút đỏ" }],
-  ["Bão tan.", { cn: "Bão", vn: "tan" }], ["Cây bàng đầu ngõ bật gốc.", { cn: "Cây bàng đầu ngõ", vn: "bật gốc" }], ["Rồi cây phượng.", { noi: "Rồi", cn: "cây phượng" }],
+  ["Bão về.", { cn: "Bão", vn: "về" }], ["Cây bàng đầu ngõ bật gốc.", { cn: "Cây bàng đầu ngõ", vn: "bật gốc" }], ["Rồi cây phượng.", { noi: "Rồi", cn: "cây phượng" }],
   ["Rồi cả hàng chuối nhà bác Tư.", { noi: "Rồi", cn: "cả hàng chuối nhà bác Tư" }], ["Rồi cây phượng bật gốc.", { noi: "Rồi", cn: "cây phượng", vn: "bật gốc" }],
   ["Hết rồi!", { vn: "Hết rồi" }], ["Thịt trong bát cháu hết rồi!", { cn: "Thịt trong bát cháu", vn: "hết rồi" }], ["Phở của quán nhà cháu hết rồi!", { cn: "Phở của quán nhà cháu", vn: "hết rồi" }],
   ["Giờ bán hàng hết rồi!", { cn: "Giờ bán hàng", vn: "hết rồi" }], ["Chỗ ngồi trong quán hết rồi!", { cn: "Chỗ ngồi trong quán", vn: "hết rồi" }],

@@ -487,7 +487,7 @@ const CHECKS = [
   /* ----- Bài 10 ----- */
   { has: "Số nào dưới đây có căn bậc ba là −6?", right: (q) => theo(q, /^(.+)$/, (k) => eq(cbrt(fr(k[1])), F(-6))) },
   { has: "Căn thức ∛(3 − 4x) nhận giá trị nào tại x = 32?", right: taiX },
-  { has: "Căn thức nào dưới đây không xác định tại x = −3?", right: (q) => theo(q, /^(.+)$/, (k) => { try { ev(k[1], { x: F(-3) }); return false; } catch (e) { assert.ok(/căn bậc hai của số âm/.test(e.message)); return true; } }),
+  { has: "Với x = −3, căn thức nào dưới đây không xác định?", right: (q) => theo(q, /^(.+)$/, (k) => { try { ev(k[1], { x: F(-3) }); return false; } catch (e) { assert.ok(/căn bậc hai của số âm/.test(e.message)); return true; } }),
     more: (q) => assert.ok(q.o.filter((o) => o.startsWith("∛")).length === 2 && stmt("∛(−3 + 2) = ∛(−1)") && stmt("∛(5 · (−3)) = ∛(−15)") && ["∛(−1)", "∛(−15)"].every((s) => q.x.includes(s)), "có cả căn bậc hai và căn bậc ba trong các lựa chọn sai (chủ đề căn bậc ba: đáp án không là căn thức khác loại duy nhất)") },
   { has: "chọn Đúng nếu hai vế luôn bằng nhau dù x là số thực nào", right: (q) => q.o.map((s) => [-3, -1, 0, 1, 2, 5].every((x) => stmt(s, { x: F(x) }))) },
   { has: "Nối mỗi căn bậc ba với số bằng nó.", right: noiGiaTri, more: oThua },
