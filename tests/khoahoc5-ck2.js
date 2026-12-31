@@ -22,9 +22,9 @@
 // nguyên âm; DO_SACH=1 in chuỗi 6 từ). So thêm với mọi câu của các kho khác, cả câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng;
 // DO_KHO=1 in chuỗi 6 từ và câu gần trùng kho lớp 4, kho cuối kì I.
 // Phiên BS4-5-khoahoc thêm 25 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô
-// ở THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Khoa học 5); câu đúng/sai
-// và câu của chủ đề các giai đoạn phát triển mới thêm đều có kiểm tra theo bảng (vi khuẩn là sinh vật, nhiều hình dạng; đặc điểm sinh học,
-// xã hội; quyền được an toàn; rừng ngập mặn chắn sóng; AU_THO).
+// ở THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Khoa học 5). Phiên RS5-3
+// viết lại các câu này: câu nào cũng có kiểm tra, theo bảng (DAC_DIEM, THAY_DOI_DAY_THI, CHAM_CON…) ở CHECKS hoặc theo DAP_AN (đoạn chữ của
+// đề, chữ của đáp án đúng; chỉ lựa chọn đầu khớp).
 // Chạy: node tests/khoahoc5-ck2.js → in KHOAHOC5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");
@@ -135,7 +135,9 @@ const TA_BIEU_HIEN = ["Đầy bụng, sôi bụng", "Đi ngoài nhiều lần, n
 // nhiệt độ, thời gian (Bài 19): vi khuẩn lactic muối chua hoạt động tốt 30–50 °C; sữa chua ủ 40–50 °C trong 8–12 giờ
 const NHIET = { muoiChua: [30, 50], suaChua: [40, 50], uSuaChua: [8, 12] };
 const DAC_DIEM = { "mọc râu": "sinh học", "cờ vua": "xã hội", "tóc dài": "xã hội", "lái xe": "xã hội", "nấu ăn": "xã hội",
-  "màu tóc": "sinh học", "đọc truyện": "xã hội", "đuôi ngựa": "xã hội", "hay nói": "xã hội" };
+  "màu mắt": "sinh học", "ăn mặc": "xã hội", "món ăn": "xã hội", "thói quen": "xã hội" };
+const THAY_DOI_DAY_THI = { "da nhờn": "nam và nữ", "giọng nói ồm ồm": "nam", "kinh nguyệt": "nữ", "mọc râu": "nam" }; // thay đổi khi dậy thì gặp ở ai (Bài 23–25)
+const CHAM_CON = { "sữa cho con bú": "sinh học", "thay tã": "xã hội" }; // việc chỉ mẹ làm được (đặc điểm sinh học) và việc bố, mẹ đều làm được (Bài 24)
 const CHUC_NANG = { "gặm cỏ": "Cung cấp thức ăn", "che chở": "Bảo vệ khỏi những tác động bên ngoài", "phân trâu": "Chứa đựng chất thải của sinh vật" };
 const YEU_TO = ["ánh sáng", "không khí", "đất", "nước", "nhiệt độ"];
 const TAI_NGUYEN = ["dầu mỏ", "than đá", "nước", "gió", "ánh sáng mặt trời", "khoáng sản"];
@@ -198,15 +200,13 @@ const CHECKS = [
     const sau = Object.fromEntries(s.mui); assert.equal(s.mui.length, thu.length - 1, "ba mũi tên");
     thu.slice(0, -1).forEach((t, i) => assert.equal(sau[t === dap ? "?" : t], thu[i + 1] === dap ? "?" : thu[i + 1], "mũi tên đi từ " + t + " sang giai đoạn kế tiếp"));
     return motDung(q, (o) => o === dap); } },
-  { has: "tuổi trưởng thành của con người kéo dài", right: (q) => { const [, a, b] = GIAI_DOAN.find(([t]) => t === "Tuổi trưởng thành"); return motDung(q, (o) => o === `Từ ${a} đến ${b} tuổi`); } },
+  { has: "bước vào tuổi trưởng thành từ năm bao nhiêu tuổi", right: (q) => motDung(q, (o) => o === `${batDau("Tuổi trưởng thành")} tuổi`) },
   { has: "nguồn dinh dưỡng chính của trẻ là:", right: (q) => { assert.ok(/6 tháng đầu/.test(q.q) && AU_THO[0].dac.includes("sữa mẹ")); return motDung(q, (o) => /sữa mẹ/i.test(o)); } },
   { has: "Cốm có thể đang ở độ tuổi nào?", right: (q) => {
     const diem = AU_THO.map((g) => g.dac.filter((d) => low(q.q).includes(d)).length), max = Math.max(...diem);
     assert.equal(diem.filter((d) => d === max).length, 1, "đặc điểm trong đề chỉ khớp một giai đoạn"); return AU_THO[diem.indexOf(max)].ten; } },
-  // Phiên BS4-5-khoahoc: thay răng, tự chăm sóc bản thân, học tập là chính → từ 6 đến 9 tuổi
-  { has: "Độ tuổi nào dưới đây phù hợp với Ti?", right: (q) => {
-    const diem = AU_THO.map((g) => g.dac.filter((d) => low(q.q).includes(d)).length), max = Math.max(...diem);
-    assert.equal(diem.filter((d) => d === max).length, 1, "đặc điểm trong đề chỉ khớp một giai đoạn"); return motDung(q, (o) => o === AU_THO[diem.indexOf(max)].ten); } },
+  // thay đổi chung của bạn nam và bạn nữ khi dậy thì (Phiên RS5-3 viết lại câu của Phiên BS4-5-khoahoc)
+  { has: "Thay đổi nào cả hai bạn đều có thể gặp?", right: (q) => { assert.ok(/\(nam\)/.test(q.q) && /\(nữ\)/.test(q.q)); return motDung(q, (o) => tra(THAY_DOI_DAY_THI, o) === "nam và nữ"); } },
   { has: "Ai trong số đó đang ở tuổi già?", right: (q) => motDung(q, (o) => giaiDoan(so(/\((\d+) tuổi\)/, o)) === "Tuổi già") },
   { has: "bước vào tuổi vị thành niên?", right: (q) => { const t = so(/lên (\d+) tuổi/, q.q), kq = batDau("Tuổi vị thành niên") - t; assert.equal(giaiDoan(t), "Tuổi ấu thơ"); assert.ok(q.x.includes(`10 − ${t} = ${kq}`)); return kq; } },
   { has: "Mỗi ý sau về tuổi vị thành niên", right: (q) => q.o.map(yDungSai) },
@@ -214,28 +214,38 @@ const CHECKS = [
   { has: "Giải thích nào đúng?", right: (q) => { assert.ok(DAY_THI.nữ[0] < DAY_THI.nam[0] && /nữ/.test(q.q)); return q.o.find((o) => /nữ thường bắt đầu dậy thì sớm hơn/.test(o)); } },
   // nam và nữ
   { has: "Đặc điểm nào dưới đây là đặc điểm sinh học?", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
-  { has: "Thích nấu ăn là một đặc điểm sinh học", right: () => tra(DAC_DIEM, "nấu ăn") === "sinh học" },
+  { has: "có thể có nhiều đặc điểm xã hội giống nhau", right: () => true },
   // Phiên BS4-5-khoahoc (Bài 24): đặc điểm sinh học có từ khi còn là thai nhi, ít thay đổi; đặc điểm xã hội có thể thay đổi theo thời gian
-  { has: "đã có từ khi còn ở trong bụng mẹ và ít thay đổi", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
-  { has: "Một người có thể thay đổi sở thích, cách ăn mặc khi lớn lên", right: () => true },
+  { has: "Điều gì ở chị gần như không đổi?", right: (q) => motDung(q, (o) => tra(DAC_DIEM, o) === "sinh học") },
+  { has: "thay tã, tắm, ru con ngủ thì bố cũng làm được", right: (q) => { assert.ok(/^Chỉ mẹ mới có sữa cho con bú/.test(q.q)); return CHAM_CON["sữa cho con bú"] === "sinh học" && CHAM_CON["thay tã"] === "xã hội"; } },
   // chăm sóc sức khoẻ tuổi dậy thì
   { has: "thay băng vệ sinh", right: (q) => motDung(q, (o) => o === `Từ ${BANG_VS[0]} đến ${BANG_VS[1]} giờ một lần`) },
   { has: "giúp cơ thể sạch sẽ ở tuổi dậy thì", right: (q) => q.o.map(yDungSai) },
   // phòng tránh bị xâm hại (Bài 26: nguy cơ có thể từ người lạ, cũng có thể từ người quen biết)
   { has: "Nguy cơ bị xâm hại có thể đến cả từ người quen biết", right: () => true },
-  // Phiên BS4-5-khoahoc (Bài 26): mọi trẻ em đều có quyền được bảo vệ sự toàn vẹn cá nhân, phản đối mọi sự xâm hại
-  { has: "Mọi trẻ em đều có quyền được an toàn", right: () => true },
-  // vi khuẩn xung quanh chúng ta (Bài 18; Phiên BS4-5-khoahoc): vi khuẩn là sinh vật; vi khuẩn có nhiều hình dạng (Hình 3)
-  { has: "Vi khuẩn không phải là sinh vật", right: () => false },
-  { has: "Mọi loại vi khuẩn đều có chung một hình dạng", right: () => false },
-  // chức năng của môi trường (Bài 28, Hình 9; Phiên BS4-5-khoahoc): rừng ngập mặn chắn sóng, bảo vệ bờ biển
-  { has: "Rừng ngập mặn ven biển giúp chắn sóng", right: () => true },
+  // Bài 26: mọi trẻ em đều có quyền được bảo vệ sự toàn vẹn cá nhân, từ chối, phản đối khi thấy khó chịu, cả với người quen
+  { has: "cũng phải đứng yên cho lễ phép", right: () => false },
+  // vi khuẩn xung quanh chúng ta (Bài 18): vi khuẩn là sinh vật, sinh sôi được; vi khuẩn có nhiều hình dạng, có loại hình tròn nối thành chuỗi (Hình 3)
+  { has: "Vi khuẩn giống như hạt bụi", right: () => false },
+  { has: "như những hạt tròn nối nhau thành chuỗi", right: () => true },
+  // chức năng của môi trường (Bài 28): chất thải của sinh vật được phân huỷ; túi ni lông hàng trăm năm chưa phân huỷ hết
+  { has: "Túi ni lông vứt ra vườn cũng mục hết", right: () => false },
   // chức năng của môi trường
   { has: "Nối mỗi ví dụ với chức năng của môi trường", right: (q) => { const r = q.l.map((l) => tra(CHUC_NANG, l)); assert.equal(q.r.filter((x) => !r.includes(x)).length, 1); return r; } },
   { has: "chỉ có những yếu tố của môi trường tự nhiên?", right: (q) => motDung(q, (o) => o.split(", ").every((x) => YEU_TO.includes(low(x)))) },
   // tác động của con người đến môi trường
   { has: "đều là tài nguyên thiên nhiên?", right: (q) => motDung(q, (o) => o.split(", ").every((x) => TAI_NGUYEN.includes(low(x)))) },
   { has: "tác động tích cực đến môi trường", right: (q) => q.o.map(yDungSai) }
+];
+// câu nhiều lựa chọn còn lại của Phiên BS4-5-khoahoc (Phiên RS5-3 viết lại): [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và
+// phải là lựa chọn đầu, nên đổi chỗ lựa chọn hay sửa nhầm đáp án thì báo
+const DAP_AN = [
+  ["lật rửa từng lá dưới vòi nước chảy", /^Cuốn trôi được nhiều vi khuẩn hơn$/], ["An mời Hà uống chung chai nước", /^Sai, vì vi khuẩn ở miệng An theo chai sang Hà$/], ["có vị chua là nhờ vi khuẩn lactic", /^Nem chua gói lá chuối$/],
+  ["Hằng ngày mẹ của Bảo chăm sóc ông", /^Đeo găng tay, xong việc rửa tay bằng xà phòng$/], ["Một em bé bắt đầu hình thành khi có sự kết hợp của", /^Một trứng và một tinh trùng$/], ["đầu em bé thường", /^Quay xuống dưới$/],
+  ["hay hát ru, trò chuyện với con trong bụng", /đã cảm nhận được tiếng của mẹ$/], ["mẹ thấy bụng mình khẽ nảy lên", /đã biết cử động tay chân$/], ["Vài bạn trong lớp nhại giọng Toàn", /đang tuổi vỡ giọng/],
+  ["Con trai thì không được khóc!", /ai đau cũng có thể khóc$/], ["mặt Thư hay nhờn", /^Rửa mặt bằng nước sạch/], ["KHÔNG nên giữ kín mà cần kể ngay", /dặn giấu bố mẹ$/], ["Ở bể bơi, một người lạ", /^Kêu to lên rồi chạy đến chỗ thầy dạy bơi$/],
+  ["Bạn thân của Lan dạo này hay buồn", /gọi số 111/], ["Vừa chạy bộ xong, Bình thở gấp", /^Khí các-bô-níc và mồ hôi$/], ["nhờ được môi trường che chở", /^Cua chui tọt vào hang đất/], ["Trên cây đa đầu làng", /^Chứa đựng chất thải/],
+  ["cánh đồng điện gió, điện mặt trời", /không phải đốt than đá$/]
 ];
 let n = 0;
 const checked = new Set();
@@ -251,6 +261,8 @@ kho.forEach((q) => {
   checked.add(q); n++;
 });
 CHECKS.forEach((c) => assert.ok(kho.filter((q) => q.q.includes(c.has)).length >= 1, "mục CHECKS không khớp câu nào: " + c.has));
+DAP_AN.forEach(([has, re]) => { const m = moi.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng thêm sau, có ${m.length}`); assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu chưa có ở CHECKS: " + has); motDung(m[0], (o) => re.test(o)); checked.add(m[0]); n++; });
+moi.forEach((q) => assert.ok(checked.has(q), "câu riêng thêm sau chưa có kiểm tra: " + q.q.slice(0, 60)));
 // câu có hình, câu trả lời bằng số, câu sắp xếp, nối cột, đúng/sai và câu của chủ đề có bảng tra nào cũng phải có kiểm tra
 const CO_BANG = ["Các giai đoạn phát triển của con người"];
 kho.filter((q) => q.svg || ["num", "order", "match", "tf", "tf4"].includes(q.type) || CO_BANG.includes(q.topic))
