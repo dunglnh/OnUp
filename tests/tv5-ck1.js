@@ -223,7 +223,7 @@ const CHECKS = [
   { has: "Dấu gạch ngang trong đoạn sau dùng để làm gì?", right: (q) => DUNG[motCong(trich(q.q)[0])] },
   { has: "phần nằm giữa hai dấu gạch ngang là phần chú thích", right: (q, at) => mot(q, (o) => motCong(o) === "chu-thich", at) },
   { has: "đi tàu Hà Nội – Hải Phòng", right: (q) => { const c = trich(q.q)[0], cau = c.split(/(?<=[.!])\s+(?=\p{Lu})/u), g = (x) => gach(cau.find((s) => s.includes(x)));
-    return [g("Hà Nội – Hải Phòng")[0] === "lien-danh", g("em trai của bố").every((x) => x === "chu-thich"), g("Lần sau nhớ")[0] === "liet-ke", new Set(gach(c)).size === 1]; } },
+    return [g("Hà Nội – Hải Phòng")[0] === "lien-danh", g("anh trai của bố").every((x) => x === "chu-thich"), g("Lần sau nhớ")[0] === "liet-ke", new Set(gach(c)).size === 1]; } },
   { has: "vẫn đủ ý khi bỏ phần nằm giữa hai dấu gạch ngang", right: (q, at) => { assert.equal(motCong(trich(q.q)[0]), "chu-thich", at); mot(q, (o) => /giải thích/.test(o), at); } },
   { has: "Các dấu gạch ngang trong đoạn giúp người đọc điều gì?", right: (q, at) => { assert.equal(motCong(trich(q.q)[0]), "liet-ke", at); mot(q, (o) => /từng việc/.test(o), at); } },
   // Biện pháp điệp từ, điệp ngữ
