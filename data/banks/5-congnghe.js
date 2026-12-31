@@ -258,7 +258,7 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["Ngôi nhà đang dùng điện", "Đường dây đưa điện đi xa", "Cánh quạt lớn đang hứng gió", "Chiếc cột cao đỡ cánh quạt"],
         x: "Đèn LED sáng lên nhờ điện của máy phát, giống như ngôi nhà ngoài đời dùng điện. Dây dẫn điện của mô hình mới giống đường dây tải điện, còn khung giá đỡ thì giống chiếc cột.", lv: 1 },
       { topic: "Mô hình máy phát điện gió", type: "mc", q: "Ở trang trại điện gió, hai máy phát cạnh nhau thường đứng cách nhau mấy trăm mét. Vì sao người ta không dựng chúng sát nhau?",
-        o: ["Để máy trước không chắn gió của máy sau", "Để gió thổi mát đều cả vùng đất đó", "Để điện của máy này không lẫn sang máy kia", "Để máy nào cũng được nắng chiếu tới"],
+        o: ["Để máy trước không chắn gió của máy sau", "Để gió thổi mát đều cả vùng đất đó", "Để điện của các máy không lẫn vào nhau", "Để máy nào cũng được nắng chiếu tới"],
         x: "Gió đi qua một máy thì yếu bớt vì đã đẩy cánh quạt quay. Máy đứng sát phía sau sẽ đón được ít gió hơn hẳn, nên người ta dựng các máy cách xa nhau.", lv: 2 },
       { topic: "Mô hình điện mặt trời", type: "mc", q: "Vì sao điện mặt trời được coi là năng lượng tái tạo?",
         o: ["Vì ánh nắng dùng mãi không cạn", "Vì tấm pin hỏng tái chế được", "Vì điện dùng rồi lại quay về tấm pin", "Vì nhà nào cũng tự làm được tấm pin"],
