@@ -22,9 +22,9 @@
 // nguyên âm; DO_SACH=1 in chuỗi 6 từ). So thêm với mọi câu của các kho khác, cả câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng;
 // DO_KHO=1 in chuỗi 6 từ và câu gần trùng kho lớp 4, kho cuối kì I.
 // Phiên BS4-5-khoahoc thêm 25 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô
-// ở THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Khoa học 5); câu đúng/sai
-// và câu của chủ đề các giai đoạn phát triển mới thêm đều có kiểm tra theo bảng (vi khuẩn là sinh vật, nhiều hình dạng; đặc điểm sinh học,
-// xã hội; quyền được an toàn; rừng ngập mặn chắn sóng; AU_THO).
+// ở THEM (25 câu riêng cũ vẫn chia đúng ma trận), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Khoa học 5). Phiên RS5-3
+// viết lại các câu này: câu nào cũng có kiểm tra, theo bảng (DAC_DIEM, THAY_DOI_DAY_THI, CHAM_CON…) ở CHECKS hoặc theo DAP_AN (đoạn chữ của
+// đề, chữ của đáp án đúng; chỉ lựa chọn đầu khớp).
 // Chạy: node tests/khoahoc5-ck2.js → in KHOAHOC5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");

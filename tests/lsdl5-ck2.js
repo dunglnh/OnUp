@@ -27,10 +27,11 @@
 // thêm với mọi câu của các kho khác, cả kho cuối kì I và câu riêng của các đề ngẫu nhiên: không có chuỗi 8 từ trùng; DO_KHO=1 in chuỗi 6 từ và
 // câu gần trùng.
 // Phiên BS5-lsdl thêm 85 câu riêng (sau 25 câu riêng cũ) để mỗi chủ đề có từ 10 câu chấm tự động cho đề “Ôn chủ đề”: câu mới đúng ô ở THEM
-// (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Lịch sử và Địa lí 5); câu mới có số
-// liệu, phép tính tính lại như câu cũ: số tháng từ khi quyết định mở chiến dịch Điện Biên Phủ đến khi kết thúc, số năm Việt Nam là thành viên
-// ASEAN, số năm xây kim tự tháp Kê-ốp, số dân Lào năm 2024, Cánh đồng Chum (CHUM), từng ý của câu đúng/sai 4 ý về bảng diện tích các châu lục
-// và bảng số dân các châu lục (số liệu chép trong đề phải đúng BANG_CHAU, DAN_SO).
+// (25 câu riêng cũ vẫn mỗi ô một câu), chủ đề nào của ma trận cũng có từ 10 câu (gộp mọi đề có sẵn của Lịch sử và Địa lí 5). Phiên RS5-3 viết
+// lại phần lớn các câu này: câu nào cũng có kiểm tra. Tính lại: số năm kỉ niệm chiến thắng Điện Biên Phủ (kiNiem), tuổi của một bạn vào năm
+// kỉ niệm 50 năm nước ta gia nhập ASEAN (tuoiKiNiem), số năm xây kim tự tháp Kê-ốp, số dân Lào năm 2024, từng ý về Cánh đồng Chum (CHUM), về
+// lễ hội Ô-lim-píc cổ đại (O_LIM_PIC), về bảng diện tích, bảng số dân các châu lục (số liệu chép trong đề phải đúng BANG_CHAU, DAN_SO); câu
+// nhiều lựa chọn còn lại theo DAP_AN (đoạn chữ của đề, chữ của đáp án đúng; chỉ lựa chọn đầu khớp).
 // Chạy: node tests/lsdl5-ck2.js → in LSDL5 CK2 OK. DO_LO=1 in đáp án bằng chữ có ở câu khác để người làm xem.
 "use strict";
 const assert = require("assert");
@@ -323,6 +324,17 @@ const yChum = (s) => {
   return assert.fail("không đọc được ý: " + s);
 };
 
+// lễ hội thể thao Ô-lim-píc thời Hy Lạp cổ đại (Bài 25, tr. 108; bơi lội, bắn cung sách kể thêm không có trong tài liệu khác nên không dùng)
+const O_LIM_PIC = { nguoiThi: "khắp các thành bang", tonKinh: "các vị thần", ngungDanh: true, mon: ["chạy", "nhảy", "ném đĩa", "đua ngựa"] };
+const yOlimpic = (s) => {
+  let m;
+  if ((m = /^Người dự thi đều là dân (.+)\.$/.exec(s))) return m[1] === O_LIM_PIC.nguoiThi;
+  if ((m = /tỏ lòng tôn kính (.+)\.$/.exec(s))) return m[1] === O_LIM_PIC.tonKinh;
+  if (/mọi thành bang đều ngừng đánh nhau\.$/.test(s)) return O_LIM_PIC.ngungDanh;
+  if ((m = /^(.+) và (.+) là hai môn thi trong lễ hội\.$/.exec(s))) return [m[1], m[2]].every((x) => O_LIM_PIC.mon.includes(low(x)));
+  return assert.fail("không đọc được ý: " + s);
+};
+
 /* ---------- kiểm tra từng câu: has (chữ có trong đề bài), right(q) (đáp án tính bằng code) ---------- */
 const CHECKS = [
   { has: "trị vì trong bao nhiêu năm", right: (q) => hieu(q, [1460, 1497]) },
@@ -376,8 +388,35 @@ const CHECKS = [
   { has: "Nước Lào láng giềng ít dân hơn nhiều", right: () => SO_LIEU.danSoLao },
   { has: "Hy Lạp nằm sâu trong đất liền", right: (q) => { assert.ok(q.q.includes("không giáp biển")); return !SO_LIEU.hyLapGiapBien; } },
   { has: "chuyến thăm Cánh đồng Chum", right: (q) => q.o.map(yChum) },
+  { has: "lễ hội thể thao Ô-lim-píc thời Hy Lạp cổ đại đúng hay sai", right: (q) => q.o.map(yOlimpic) },
   { has: "Diện tích các châu lục theo sách", right: (q) => { const t = bangChau(q); return q.o.map((s) => yChau(t, s)); } },
   { has: "Số dân các châu lục năm 2024 (theo sách, triệu người)", right: (q) => { const d = bangDan(q); return q.o.map((s) => yDanSo(d, s)); } }
+];
+// câu nhiều lựa chọn còn lại của Phiên BS5-lsdl (Phiên RS5-3 viết lại phần lớn): [đoạn chữ của đề, chữ của đáp án đúng]; đúng một lựa chọn khớp và
+// phải là lựa chọn đầu, nên đổi chỗ lựa chọn hay sửa nhầm đáp án thì báo
+const DAP_AN = [
+  ["khuyên tướng nhà Minh ra hàng", /^Nguyễn Trãi$/], ["dụ quân Minh vào trận địa mai phục", /giả thua, bỏ chạy$/], ["nêu gương học sinh giỏi trên bảng danh dự", /^Dựng bia đá/], ["ngày giỗ Lê Lai năm 2026", /^Thứ Năm$/], // Bài 12
+  ["Hoàng Việt luật lệ là bộ luật", /^Vua Gia Long$/], ["nhân danh vua Hàm Nghi", /^Tôn Thất Thuyết$/], ["Nguyễn Công Trứ đưa dân ra vùng ven biển", /có ruộng để cày cấy$/], ["cắm các cột mốc có khắc chữ", /thuộc chủ quyền nước mình$/], // Bài 13
+  ["Nơi đầu tiên Bác ở và làm việc", /^Pác Bó$/], ["tổ chức nào đứng ra tập hợp người dân Hà Nội", /^Mặt trận Việt Minh$/], ["Gia đình Tuấn muốn đến ba nơi", /^Nhà hát Lớn, 48 Hàng Ngang, Quảng trường Ba Đình$/], ["Khải nói câu nào chưa đúng", /^Quân Đồng minh đem lại/], // Bài 14
+  ["làm nhân dân nhiều nước trên thế giới khâm phục", /^Nước ta còn nghèo mà thắng/], ["đặt pháo trên các sườn núi", /^Từ trên cao dễ bắn trúng/], ["góc báo tường kể chuyện Phan Đình Giót", /quên mình vì chiến thắng$/], // Bài 15
+  ["chia thành mấy cánh quân", /^Năm cánh quân$/], ["tạo điều kiện cho ta mở Chiến dịch Hồ Chí Minh", /^Chiến dịch Huế – Đà Nẵng$/], ["được mang tên Hồ Chí Minh", /điều Bác Hồ hằng mong ước$/], ["coi Dinh Độc Lập là mục tiêu quan trọng", /cơ quan đầu não/], // Bài 16
+  ["Nhà bác Tám muốn được chia nhiều thóc hơn", /^Ra đồng làm chung/], ["đến Đà Nẵng dự hội nghị quốc tế APEC", /tin tưởng, coi trọng Việt Nam$/], ["nói về mặt văn hoá, xã hội", /vào học lớp Một$/], ["dậy từ rất sớm để xếp hàng", /^Hàng bán ra rất ít/],
+  ["bốn cây cầu lớn ở nước ta", /^Hai cây cầu$/], ["Tên gọi “thời kì Đổi mới”", /^Cách quản lí, làm ăn, buôn bán$/], ["ti vi, xe máy ở nước ta hầu hết là hàng nước ngoài", /^Trình độ sản xuất trong nước/], // Bài 17
+  ["đi tàu hoả từ Bắc Kinh xuống phía nam", /^Ôn đới, rồi đến cận nhiệt$/], ["lăng mộ Tần Thuỷ Hoàng", /^Đất nung$/], ["Vì sao rất cần có Trung Quốc cùng bàn", /^Sông bắt nguồn từ miền Tây/], ["Nguyễn An và nhiều thợ giỏi", /đang bị nhà Minh đô hộ$/], // Bài 18
+  ["nước Lào phải nhờ cảng", /không giáp biển$/], ["góc trưng bày “Khoáng sản nổi bật”", /^Vàng và đồng$/], ["làng bản của người Lào và của người Mông", /^Người Lào ở đồng bằng, người Mông ở đồi núi$/], ["kinh đô của Vương quốc Lan Xang", /^Luông Pha-băng$/],
+  ["ví tình nghĩa Việt – Lào", /^Sông Hồng và sông Cửu Long$/], // Bài 19
+  ["sống trên nhà nổi hoặc nhà sàn có cột rất cao", /^Nước hồ dâng, rút nhiều/], ["khí hậu Cam-pu-chia giống miền nào hơn", /^Miền Nam, vì cùng có mùa mưa và mùa khô$/], ["Cam-pu-chia có nhiều ruộng lúa hơn", /phần lớn thấp và phẳng$/],
+  ["hình đền Ăng-co Vát có ba ngọn tháp", /^Có năm tháp/], ["“Ăng-co Vát còn có tên là Ăng-co Thom.”", /^Một nơi là đền tháp, một nơi là kinh đô xưa$/], ["muốn mở nhiều phòng khám", /^Các vùng nông thôn$/], ["thấy gương mặt Phật khổng lồ", /có mặt Phật ở cả bốn phía$/], // Bài 20
+  ["Cuộc kí kết ấy diễn ra ở thành phố nào", /^Băng Cốc$/], ["trong nhóm nước đầu tiên lập ra tổ chức này", /^Ma-lai-xi-a$/], ["chủ yếu để giữ hoà bình, an ninh", /cùng tuần tra trên biển$/], // Bài 21
+  ["muốn đặt chân lên Ê-vơ-rét", /^Dãy Hi-ma-lay-a$/], ["Xuân cây đâm chồi, hạ nắng ấm", /^Ôn đới$/], ["giúp người dân vùng Xa-ha-ra", /trữ nước sạch$/], // Bài 22
+  ["Trước thế kỉ XIX, cả thế giới mới có khoảng 1 tỉ người", /^Châu Mỹ/], ["giống nhau ở những nét ngoại hình nào", /^Tóc màu đen, mũi thấp$/], ["da trắng, tóc vàng thì chắc chắn", /nhiều ở châu Mỹ$/], // Bài 23
+  ["Trên bản đồ châu Phi, nước Ai Cập", /^Góc đông bắc$/], ["Kênh này nối hai biển nào", /^Địa Trung Hải và Biển Đỏ$/], ["đi ngược dòng sông Nin về phía nam", /^Xu-đăng$/], ["mỗi nơi dùng một vật liệu riêng để ghi chép", /^Giấy pa-pi-rút$/],
+  ["chụp ảnh cạnh tượng nhân sư", /^Đầu người, thân sư tử$/], ["Nữ hoàng Cờ-lê-ô-pát", /^Lập đội quân mạnh và nhiều tàu chiến$/], // Bài 24
+  ["Biểu tượng của một tổ chức quốc tế", /^UNESCO$/], ["tạo ra một cột nước mặn", /^Một cây ô liu$/], ["do vị thần nào khởi xướng", /^Thần Hê-cra-lét$/], ["dồn sức sắp ném chiếc đĩa", /ý chí giành chiến thắng$/], ["còn được coi là thần của điều gì", /^Trí tuệ và nghề thủ công$/], // Bài 25
+  ["sự suy giảm tài nguyên thiên nhiên", /mỏ dầu .* sắp cạn$/], ["khu phố nhà bạn Minh ngập", /không vứt rác ra đường$/], ["Bốn gia đình đi chợ", /mang sẵn từ nhà$/], ["Ví dụ nào cho thấy Tiến nói chưa đúng", /góp vỏ chai cũ đem đi tái chế$/],
+  ["Trái Đất đang nóng dần lên", /^Phơi đồ dưới nắng/], ["Nước thải của một khu mỏ", /^Lấy nước từ nguồn khác/], ["ngư dân lập làng chài", /^Là không gian để con người sinh sống$/], // Bài 26
+  ["Ngày 21 – 9 hằng năm", /chấm dứt chiến tranh$/], ["năm vòng tròn to bằng nhau", /^Năm châu lục gắn bó và bình đẳng$/], ["Không kì thị, không phân biệt màu da", /^Mọi người tôn trọng nhau/], ["một vùng đất ở biên giới", /^Toà án Công lí quốc tế$/],
+  ["làm quen với một lớp 5 ở Lào", /^Vun đắp tình đoàn kết, hữu nghị$/], ["chỉ Nô-ê được báo trước", /người lương thiện$/], ["lễ hội Vì hoà bình", /bị chiến tranh tàn phá nặng nề$/] // Bài 27
 ];
 let n = 0;
 const checked = new Set();
@@ -393,6 +432,9 @@ kho.forEach((q) => {
   checked.add(q); n++;
 });
 CHECKS.forEach((c) => assert.ok(kho.filter((q) => q.q.includes(c.has)).length >= 1, "mục CHECKS không khớp câu nào: " + c.has));
+DAP_AN.forEach(([has, re]) => { const m = moi.filter((q) => q.q.includes(has)); assert.equal(m.length, 1, `“${has}”: cần đúng một câu riêng thêm sau, có ${m.length}`); assert.ok(m[0].type === "mc" && !checked.has(m[0]), "câu chưa có ở CHECKS: " + has);
+  motDung(m[0], (o) => re.test(o)); assert.throws(() => motDung(Object.assign({}, m[0], { o: [m[0].o[1], m[0].o[0]].concat(m[0].o.slice(2)) }), (o) => re.test(o)), "đổi chỗ đáp án thì báo"); checked.add(m[0]); n++; });
+moi.forEach((q) => assert.ok(checked.has(q), "câu riêng thêm sau chưa có kiểm tra: " + q.q.slice(0, 60)));
 // câu có hình, câu trả lời bằng số, câu sắp xếp, nối cột, điền, đúng/sai nào cũng phải có kiểm tra
 kho.filter((q) => q.svg || ["num", "order", "match", "fill", "tf"].includes(q.type)).forEach((q) => assert.ok(checked.has(q), "chưa có kiểm tra cho câu: " + q.q.slice(0, 60)));
 kho.filter((q) => q.svg).forEach((q) => { assert.ok(daDoc.has(q.svg), "hình chưa được đọc lại: " + q.q.slice(0, 60)); chuHinh(q.svg, ten.get(q)); });
