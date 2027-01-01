@@ -326,7 +326,7 @@ const THANH_THI_2024 = { "Thành phố Hồ Chí Minh": 78.1, "Hà Nội": 49.1,
 const DAN_THANH_THI = { 2010: 26.5, 2024: 39.0 }, DAO_TAO_2024 = { "thành thị": 42.4, "nông thôn": 19.7 };
 // Hình 11, Bảng 11 (tr. 48–49): cơ cấu GDP năm 2024 theo ngành và theo thành phần kinh tế (%)
 const GDP_2024 = { nn: 11.9, cn: 37.6, dv: 42.4, thue: 8.1, ngoai: 50.4, nhanuoc: 21.1, fdi: 20.4 };
-// tr. 7: diện tích đất liền; tr. 7, 163: vùng biển khoảng 1 triệu km²; tr. 5: nước láng giềng trên đất liền
+// tr. 7: diện tích vùng đất (đất liền và các đảo); tr. 7, 163: vùng biển khoảng 1 triệu km²; tr. 5: nước láng giềng trên đất liền
 const DAT_LIEN = 331, VUNG_BIEN = 1, LANG_GIENG = ["Trung Quốc", "Lào", "Cam-pu-chia"];
 // tr. 28: đất tự nhiên năm 2024 (triệu ha) và cơ cấu (%)
 const DAT_2024 = [33.1, 84.5, 12.0, 3.5];
@@ -567,15 +567,15 @@ const RIENG = {
         [/^Năm (\d{4}), công nghiệp và xây dựng có tỉ trọng lớn nhất$/, (m) => lon(m[1]) === CN], [/^Tỉ trọng lao động dịch vụ giảm liên tục$/, () => giamLT(N.map((n) => d[DV][n]))]]); } },
     { has: "cán cân thương mại của quốc gia P", right: (q) => { const [x, n] = so(q.q, "bán ra nước ngoài # tỉ USD hàng hoá và dịch vụ, mua từ nước ngoài # tỉ USD"); return (x >= n ? "Xuất siêu " : "Nhập siêu ") + vn(Math.abs(x - n)) + " tỉ USD"; } },
     { has: "Nước ta ở phía đông bán đảo Đông Dương", right: (q) => {
-      const [dl] = so(q.q, "Phần đất liền rộng khoảng # nghìn km²"), [bien] = so(q.q, "vùng biển rộng khoảng # triệu km²"); assert.deepEqual([dl, bien], [DAT_LIEN, VUNG_BIEN], "số liệu như sách (tr. 7)");
-      return yTung(q, [[/^Vùng biển của nước ta rộng hơn ba lần phần đất liền\.$/, () => (bien * 1000) / dl > 3],
+      const [dl] = so(q.q, "Vùng đất (đất liền và các đảo) rộng khoảng # nghìn km²"), [bien] = so(q.q, "vùng biển rộng khoảng # triệu km²"); assert.deepEqual([dl, bien], [DAT_LIEN, VUNG_BIEN], "số liệu như sách (tr. 7)");
+      return yTung(q, [[/^Vùng biển của nước ta rộng gấp khoảng ba lần vùng đất\.$/, () => Math.abs((bien * 1000) / dl - 3) < 0.1],
         [/^Phần đất liền nước ta giáp với bốn quốc gia\.$/, () => LANG_GIENG.length === 4], [/^Nằm trong vùng nội chí tuyến nên nước ta có nền nhiệt độ cao\.$/, () => true], // tr. 10
         [/^Vị trí gần trung tâm Đông Nam Á gây trở ngại khi nước ta mở rộng quan hệ/, () => false]]); } }, // tr. 9
     { has: "cơ cấu dân số theo nhóm tuổi của tỉnh A", right: (q) => {
       const t = bangNam(q, [2014, 2024], ["0 – 14 tuổi", "15 – 64 tuổi", "từ 65 tuổi trở lên"]); [2014, 2024].forEach((n) => assert.ok(Math.abs(sum(t[n]) - 100) < 1e-9, "cơ cấu cộng lại 100%"));
       return yTung(q, [[/^Từ năm 2014 đến năm 2024, tỉ trọng nhóm từ 65 tuổi trở lên tăng (.+) điểm phần trăm/, (m) => gan(t[2024][2] - t[2014][2], val(m[1]), 1e-9)],
         [/^Năm 2024, nhóm 15 – 64 tuổi chiếm dưới (\d+)% dân số/, (m) => t[2024][1] < +m[1]], [/^Tỉ trọng nhóm 0 – 14 tuổi tăng/, () => t[2024][0] > t[2014][0]],
-        [/^Năm 2024, số người 15 – 64 tuổi gấp hơn hai lần số người của hai nhóm tuổi còn lại/, () => t[2024][1] > 2 * (t[2024][0] + t[2024][2])]]); } },
+        [/^Năm 2014, cứ bốn người dân tỉnh A thì có khoảng một trẻ em dưới 15 tuổi/, () => Math.abs(t[2014][0] - 25) < 0.5]]); } },
     { has: "hoạt động du lịch của tỉnh Q", right: (q) => {
       const N = [2019, 2021, 2024], t = bangNam(q, N, ["khách nội địa", "khách quốc tế", "doanh thu"]), tong = (n) => t[n][0] + t[n][1], bq = (n) => t[n][2] / tong(n);
       coX(q, "≈ " + vnf(bq(2024), 2));
@@ -646,7 +646,7 @@ const RIENG = {
       const c = d.cot.v.map((p) => p.v), g = d.duong.v.map((p) => p.v), [c0, c1] = dauCuoi(c), [g0, g1] = dauCuoi(g);
       return yTung(q, [[/^Diện tích rừng trồng mới hằng năm của tỉnh X tăng qua các năm/, () => tangLT(c)], [/^Lượng gỗ khai thác được năm 2024 gấp hơn hai lần năm 2015/, () => g1 / g0 > 2],
         [/^Sản lượng gỗ khai thác tăng nhanh hơn diện tích rừng trồng mới/, () => g1 / g0 > c1 / c0], [/^Gỗ khai thác từ rừng trồng là nguồn nguyên liệu cho chế biến gỗ, sản xuất giấy/, () => true]]); } }, // tr. 60–61
-    { has: "Một trạm khí tượng ở nước ta có tổng lượng mưa năm", right: tinh("tổng lượng mưa năm là # mm, trong đó lượng mưa các tháng mùa mưa (từ tháng 5 đến tháng 10) là # mm", (t, m) => (m / t) * 100) },
+    { has: "Một trạm khí tượng ở nước ta có tổng lượng mưa năm", right: tinh("tổng lượng mưa năm là # mm, trong đó lượng mưa các tháng mùa mưa là # mm", (t, m) => (m / t) * 100) },
     { has: "khu vực công nghiệp và xây dựng của tỉnh H tạo ra giá trị", right: tinh("tạo ra giá trị # nghìn tỉ đồng với # triệu lao động", (g, l) => g / l) },
     { has: "tỉ kWh điện, số dân là", right: tinh("sản xuất được # tỉ kWh điện, số dân là # triệu người", (e, d) => { assert.equal(d, LAO_DONG_2024[0], "số dân như sách (tr. 34)"); return (e * 1000) / d; }) },
     { has: "Mật độ đường ô tô của tỉnh X", right: tinh("Tỉnh X có diện tích # km². Tổng chiều dài mạng lưới đường ô tô của tỉnh là # km năm 2015 và # km năm 2024", (s, a, b) => (b - a) / s) },
@@ -743,7 +743,7 @@ const RIENG = {
     { has: "vượt qua một dãy núi cao", right: (q) => {
       const [t0] = so(q.q, "có nhiệt độ #°C ở chân sườn đón gió"), [h] = so(q.q, "dãy núi cao # m"), [a] = so(q.q, "nhiệt độ của khối khí giảm #°C khi lên cao 100 m"), [b] = so(q.q, "nhiệt độ tăng #°C khi xuống thấp 100 m");
       const dinh = t0 - (a * h) / 100; coX(q, "= " + vn(dinh) + "°C"); return vn(dinh + (b * h) / 100) + "°C"; } }, // Địa lí 10, Bài 9: gió phơn
-    { has: "đai cận nhiệt trên núi nằm trong khoảng độ cao", right: (q) => yTung(q, [[/^Mùa hạ ở đai cận nhiệt trên núi rất nóng/, () => false], // tr. 20: mùa hạ mát, dưới 25°C
+    { has: "đai cận nhiệt trên núi nằm trong khoảng độ cao", right: (q) => yTung(q, [[/^Mùa hạ ở đai cận nhiệt trên núi cũng nóng như ở các đồng bằng/, () => false], // tr. 20: mùa hạ mát, dưới 25°C
       [/^Đất feralit có mùn hình thành do chất hữu cơ phân huỷ chậm khi nhiệt độ thấp\.$/, () => true], [/^Ở miền Nam, đai cận nhiệt trên núi bắt đầu ở độ cao thấp hơn miền Bắc\.$/, () => false], // tr. 20: 900 – 1 000 m so với 600 – 700 m
       [/^Trong đai cận nhiệt trên núi có các loài chim, thú cận nhiệt như gấu, sóc\.$/, () => true]]) },
     { has: "trên mỗi ki-lô-mét vuông lãnh thổ nước ta có bình quân", right: (q) => {
@@ -1190,40 +1190,37 @@ const DA_XEM = [
   "tn-de5#20 → ck1-de2#19: tư nước ngoài", "tn-de5#20 → ck1-de2#19: vốn đầu tư", "tn-de5#20 → ck1-de2#19: đầu tư nước",
   "tn-de6#19 → ck1-de2#17: trang trại",
   "tn-de8#22 → ck2-de2#20: cây ăn quả",
-  // Phiên N12-gk1-lichsu-diali. gk1-de2#11 tính biên độ nhiệt năm của một địa điểm (số liệu tự đặt), không nói phía nam dãy Bạch Mã có
-  // biên độ nhỏ (tn-de8#3); tn-de8#19 nói cơ cấu lao động cả nước, không cho biết biểu đồ của tỉnh M (gk1-de1#21); tn-de3#2 chỉ gọi tên
-  // gió mùa Đông Bắc ở câu về Tín phong, không nói vụ đông ở đồng bằng Bắc Bộ (gk1-de2#8); tn-de3#19 nói biến đổi khí hậu ảnh hưởng tới đất,
-  // không nói vì sao đồng bằng sông Cửu Long thiếu nước ngọt mùa khô (gk1-de2#13)
-  "gk1-de2#11 → tn-de8#3: biên độ nhiệt", "gk1-de2#11 → tn-de8#3: độ nhiệt năm",
-  "tn-de8#19 → gk1-de1#21: công nghiệp xây", "tn-de8#19 → gk1-de1#21: dịch vụ tăng", "tn-de8#19 → gk1-de1#21: nghiệp xây dựng",
-  "tn-de3#2 → gk1-de2#8: gió mùa đông", "tn-de3#2 → gk1-de2#8: mùa đông bắc",
-  "tn-de3#19 → gk1-de2#13: biến đổi khí", "tn-de3#19 → gk1-de2#13: đổi khí hậu"
+  // Phiên RS12-3 (kho giữa kì I viết lại). gk1-de2#10 xếp ba trạm khí tượng (số liệu tự đặt) từ bắc vào nam, không nhắc dãy Bạch Mã (tn-de8#3);
+  // tn-de8#19 nói cơ cấu lao động cả nước, không cho biết biểu đồ của tỉnh M (gk1-de1#21)
+  "gk1-de2#10 → tn-de8#3: biên độ nhiệt", "gk1-de2#10 → tn-de8#3: độ nhiệt năm",
+  "tn-de8#19 → gk1-de1#21: công nghiệp xây", "tn-de8#19 → gk1-de1#21: nghiệp xây dựng"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 
 /* ---------- câu ôn thêm cho “Ôn chủ đề” (đề topicOnly diali12-tn-them, Phiên BS12-tn): Ô-xtrây-li-a, Cộng hoà Nam Phi (Địa lí 11, tr. 150–164) ---------- */
 const THEM_D = [
-  { has: "Trong cơ cấu GDP của Ô-xtrây-li-a hiện nay", right: sach("Địa lí 11, tr. 151, Hình 29.2", "Dịch vụ") },
-  { has: "vùng trồng trọt của Ô-xtrây-li-a nằm ở ven biển phía đông", right: (q) => chon(q, "mưa nhiều hơn", "hoang mạc") },
-  // cơ cấu qua từ bốn mốc năm: biểu đồ miền; một đến ba mốc: biểu đồ tròn
-  { has: "sự thay đổi cơ cấu GDP theo ngành của Ô-xtrây-li-a", right: (q) => { const nam = [...q.q.matchAll(/(?<!\d)20\d\d(?!\d)/g)].length; assert.ok(/cơ cấu/.test(q.q) && nam === 6, "cơ cấu, sáu mốc năm"); return chon(q, nam >= 4 ? "Biểu đồ miền" : "Biểu đồ tròn"); } },
-  { has: "bị lãnh thổ Cộng hoà Nam Phi bao quanh", right: sach("Địa lí 11, tr. 153", "Vương quốc Lê-xô-thô") },
-  { has: "trồng được nhiều nho, cam, chanh", right: sach("Địa lí 11, tr. 154", "Cận nhiệt địa trung hải") },
+  { has: "Ô-xtrây-li-a nổi tiếng thế giới về xuất khẩu quặng sắt", right: sach("Địa lí 11, tr. 151, Hình 29.2: dịch vụ 66,3% năm 2020", "Các ngành dịch vụ") },
+  { has: "Phần lớn dân cư và thành phố của Ô-xtrây-li-a", right: (q) => chon(q, "khí hậu ôn hoà", "đủ nước") },
+  // hai chỉ số khác đơn vị trên cùng một biểu đồ: kết hợp cột và đường (Bảng 29, tr. 150)
+  { has: "hai chỉ số của Ô-xtrây-li-a qua sáu năm", right: (q) => { assert.ok(/tỉ USD/.test(q.q) && /%/.test(q.q)); return chon(q, "kết hợp cột và đường"); } },
+  { has: "bắt buộc phải đi qua đất Cộng hoà Nam Phi", right: sach("Địa lí 11, tr. 152, 153", "Lê-xô-thô") },
+  { has: "trồng nhiều nho, cam, chanh", right: sach("Địa lí 11, tr. 154", "cận nhiệt địa trung hải và nhiệt đới ẩm") },
   { has: "trung bình mỗi năm nước này có thêm", right: (q) => { const [y0, y1] = [...q.q.matchAll(/năm (\d{4})/g)].map((m) => +m[1]), [d0] = so(q.q, "là # triệu người, năm"), [d1] = so(q.q, "là # triệu người (theo"), tang = lam((d1 - d0) / (y1 - y0), 4);
     coX(q, `${vn(d1)} − ${vn(d0)} = ${vn(lam(d1 - d0, 4))} (triệu người)`, `: ${y1 - y0} = ${vn(tang)} (triệu người)`); return lam(tang * 1000, 4); } },
-  { has: "Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc)", right: (q) => {
+  { has: "Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc, năm 2022)", right: (q) => {
     const [d0, a0, b0, c0] = so(q.q, "Năm 2000: # triệu người; dưới 15 tuổi #%, từ 15 đến 64 tuổi #%, từ 65 tuổi trở lên #%"), [d1, a1, b1, c1] = so(q.q, "Năm 2020: # triệu người; ba nhóm tuổi lần lượt là #%, #%, #%");
     assert.ok(gan(a0 + b0 + c0, 100) && gan(a1 + b1 + c1, 100), "ba nhóm tuổi cộng lại 100%");
     // số liệu là Bảng 30.2 của sách (Địa lí 11, tr. 156), các năm 2000, 2020
     assert.deepEqual([[d0, a0, b0, c0], [d1, a1, b1, c1]], [[44.9, 35.2, 60.6, 4.2], [59.3, 28.7, 65.3, 6]], "số liệu của đề khớp Bảng 30.2");
     const g = (d, t) => (d * t) / 100, mot = (x) => { const v = vn(lam(x, 1)); return v.includes(",") ? v : v + ",0"; };
     coX(q, `≈ ${mot(g(d1, b1))} − ${mot(g(d0, b0))} = ${mot(g(d1, b1) - g(d0, b0))} (triệu người)`, `≈ ${mot(g(d0, a0))} (triệu người)`, `≈ ${mot(g(d1, a1))} (triệu người)`);
-    return traY(q, { "Tỉ lệ trẻ em (dưới 15 tuổi) giảm": a1 < a0 && c1 > c0, "tăng thêm khoảng": (o) => gan(so(o, "khoảng # triệu")[0], lam(g(d1, b1) - g(d0, b0), 1)), "số người dưới 15 tuổi cũng giảm": g(d1, a1) < g(d0, a0), "khó lo đủ việc làm": b1 > 60 && g(d1, b1) > g(d0, b0) }); } },
+    coX(q, `≈ ${mot(b1 / (a1 + c1))}, chưa tới hai người`, `gấp gần ${mot(g(d1, c1) / g(d0, c0))} lần`, `gấp khoảng ${mot(g(d1, b1) / g(d0, b0))} lần`);
+    return traY(q, { "tăng thêm khoảng": (o) => gan(so(o, "khoảng # triệu")[0], lam(g(d1, b1) - g(d0, b0), 1)), "số người dưới 15 tuổi cũng giảm": g(d1, a1) < g(d0, a0), "tăng nhanh hơn số người từ 15 đến 64 tuổi": g(d1, c1) / g(d0, c0) > g(d1, b1) / g(d0, b0), "hơn hai người từ 15 đến 64 tuổi": b1 / (a1 + c1) > 2 }); } },
 ];
 const THEM = soatThem({ BANKS, ma: "diali12-tn-them", muc: THEM_D, cumChung: [...CUM_CHUNG], daXem: [] });
 { // đổi số liệu của đề thì đáp án tính được đổi theo
-  const lay = (has) => [THEMQ.find((x) => x.q.includes(has)), THEM_D.find((x) => has.includes(x.has) || x.has.includes(has)).right], [md, fMd] = lay("trung bình mỗi năm nước này có thêm"), [ds, fDs] = lay("Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc)");
+  const lay = (has) => [THEMQ.find((x) => x.q.includes(has)), THEM_D.find((x) => has.includes(x.has) || x.has.includes(has)).right], [md, fMd] = lay("trung bình mỗi năm nước này có thêm"), [ds, fDs] = lay("Cho số liệu về dân số Cộng hoà Nam Phi (theo Liên hợp quốc, năm 2022)");
   assert.throws(() => fMd(Object.assign({}, md, { q: md.q.replace("59,3 triệu", "61,3 triệu") })), undefined, "tự thử: đổi số dân thì mức tăng mỗi năm đổi");
   assert.throws(() => fDs(Object.assign({}, ds, { q: ds.q.replace("28,7%, 65,3%, 6,0%", "20,7%, 73,3%, 6,0%") })), undefined, "tự thử: đổi tỉ lệ nhóm tuổi thì số người đổi");
 }

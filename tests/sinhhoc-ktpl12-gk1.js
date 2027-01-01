@@ -158,16 +158,18 @@ const CHECKS = [
     const [k] = so(q.q, "chọn ngẫu nhiên # hạt"), xanh = tiLe(lai("Aa", "Aa"), (g) => !troi(g, "a")), vang = fTru(F(1), xanh);
     assert.ok(/Cây Aa tự thụ phấn/.test(q.q)); let p = fNhan(F(k), xanh); for (let i = 1; i < k; i++) p = fNhan(p, vang);
     coX(q, "= " + fChu(p) + "."); return fChu(p); } },
-  { id: "sh1", has: "3 cây cao, quả đỏ : 3 cây cao, quả vàng", right: (q) => {
-    // tỉ lệ kiểu hình đề cho (thân cao A–, quả đỏ B–) so với đời con của từng cặp bố mẹ ở các lựa chọn
+  { id: "sh1", has: "Lai một cây cao, quả vàng với một cây thấp, quả đỏ", right: (q) => {
+    // cặp bố mẹ phải đúng kiểu hình đề cho và cho đời con đúng tỉ lệ (thân cao A–, quả đỏ B–)
     const kh = [...q.q.matchAll(/(\d+) cây (cao|thấp), quả (đỏ|vàng)/g)].map((x) => ({ n: +x[1], a: x[2] === "cao", b: x[3] === "đỏ" })), tong = sum(kh.map((x) => x.n));
-    assert.equal(kh.length, 4); const muon = kh.map((x) => fChu(F(x.n, tong)));
-    const hop = q.o.filter((o) => { const [p1, p2] = y(o, /^(\w+) × (\w+)$/).slice(1), m = lai(p1, p2);
-      return JSON.stringify(kh.map((x) => fChu(tiLe(m, (g) => troi(g, "a") === x.a && troi(g, "b") === x.b)))) === JSON.stringify(muon); });
-    assert.equal(hop.length, 1, "chỉ một cặp bố mẹ cho đúng tỉ lệ"); return hop[0]; } },
-  { id: "sh1", has: "F1 toàn cây hoa hồng. Cho F1 lai với cây hoa đỏ thuần chủng", right: (q) => {
-    // trội không hoàn toàn: AA đỏ, Aa hồng, aa trắng; F1 (Aa) × hoa đỏ thuần chủng (AA)
-    const MAU = { AA: "hoa đỏ", Aa: "hoa hồng", aa: "hoa trắng" }, m = lai("Aa", "AA"), co = ["AA", "Aa", "aa"].filter((g) => m.has(g));
+    const bm = /Lai một cây (cao|thấp), quả (đỏ|vàng) với một cây (cao|thấp), quả (đỏ|vàng),/.exec(q.q); assert.equal(kh.length, 4); const muon = kh.map((x) => fChu(F(x.n, tong)));
+    const kieu = (g) => (troi(g, "a") ? "cao" : "thấp") + (troi(g, "b") ? "đỏ" : "vàng");
+    const cap = q.o.map((o) => y(o, /^(\w+) × (\w+)$/).slice(1)), dungTiLe = ([p1, p2]) => { const m = lai(p1, p2); return JSON.stringify(kh.map((x) => fChu(tiLe(m, (g) => troi(g, "a") === x.a && troi(g, "b") === x.b)))) === JSON.stringify(muon); };
+    const hop = q.o.filter((o, i) => dungTiLe(cap[i]) && kieu(cap[i][0]) === bm[1] + bm[2] && kieu(cap[i][1]) === bm[3] + bm[4]);
+    assert.equal(hop.length, 1, "chỉ một cặp bố mẹ vừa đúng kiểu hình vừa cho đúng tỉ lệ"); assert.equal(cap.filter(dungTiLe).length, 2, "một lựa chọn sai đúng tỉ lệ mà khác kiểu hình bố mẹ"); return hop[0]; } },
+  { id: "sh1", has: "lai gà lông đen thuần chủng với gà lông trắng thuần chủng", right: (q) => {
+    // trội không hoàn toàn: AA đen, Aa xanh xám, aa trắng; F1 (Aa) × gà đen thuần chủng (AA)
+    assert.ok(/F1 đều có lông xanh xám\. Cho gà F1 giao phối với gà lông đen thuần chủng/.test(q.q));
+    const MAU = { AA: "gà đen", Aa: "gà xanh xám", aa: "gà trắng" }, m = lai("Aa", "AA"), co = ["AA", "Aa", "aa"].filter((g) => m.has(g));
     const nho = Math.min(...co.map((g) => fSo(m.get(g)))); return co.map((g) => fSo(m.get(g)) / nho + " " + MAU[g]).join(" : "); } },
   { id: "sh1", has: "ông P có nhóm máu AB, ông Q có nhóm máu B", essay: (q) => {
     const [, me, con] = /người mẹ có nhóm máu (AB|A|B|O) sinh được một con nhóm máu (AB|A|B|O)\./.exec(q.q);
@@ -182,15 +184,16 @@ const CHECKS = [
     const p = F([...meKG[0]].flatMap((u) => [...boKG[0]].map((v) => u + v)).filter((g) => g.includes("A")).length, 4);
     assert.equal(dapSo(q), "a) ông Q; b) " + fChu(p)); coThang(q, "IᴼIᴼ", "Ông P (IᴬIᴮ)", "IᴮIᴼ", "mẹ là IᴬIᴼ", fChu(p)); coX(q, "IᴬIᴼ", "IᴮIᴼ"); } },
   // ---- Sinh học, Đề 2 ----
-  { id: "sh2", has: "5'–ATGCCA–3'", right: (q) => {
-    const mach = /5'–([ATGC]+)–3'/.exec(q.q)[1], bs = [...mach].map((c) => BO_SUNG_DNA[c]).join("");
-    // mạch bổ sung viết theo chiều 5' → 3' cũng đúng: không lựa chọn sai nào được là cách viết đó
-    assert.ok(!q.o.includes("5'–" + [...bs].reverse().join("") + "–3'"), "lựa chọn sai là mạch bổ sung viết theo chiều khác");
-    coX(q, "3'–" + bs + "–5'"); return "3'–" + bs + "–5'"; } },
+  { id: "sh2", has: "trên mạch mới có một đoạn RNA mồi, trong đó sáu nucleotide liền nhau", right: (q) => {
+    // đoạn mồi và DNA thay vào chỗ đó cùng bổ sung với một đoạn mạch khuôn: cùng trình tự, T thay cho U
+    const moi = /lần lượt là ((?:[AUGC], ){5}[AUGC])\./.exec(q.q)[1].split(", "), khuon = moi.map((c) => BO_SUNG_DNA[c === "U" ? "T" : c]);
+    assert.ok(q.o.includes(khuon.join(", ")) && q.o.includes(moi.join(", ")), "hai lựa chọn sai: mạch khuôn, chính đoạn mồi");
+    assert.equal(new Set(q.o.map((o) => o.split(", ").reverse().join(", ")).concat(q.o)).size, 8, "viết theo chiều nào cũng không lẫn"); return khuon.map((c) => BO_SUNG_DNA[c]).join(", "); } },
   { id: "sh2", has: "(A + G) : (T + C) = 0,8", right: (q) => { const [r] = so(q.q, "(A + G) : (T + C) = #"); coX(q, "1 : " + vn(r) + " = " + vn(1 / r)); return 1 / r; } },
-  { id: "sh2", has: "chứa 240 nucleotide loại T", right: (q) => {
-    // mRNA cùng trình tự với mạch mã hoá, thay T bằng U
-    const [t] = so(q.q, "chứa # nucleotide loại T"); assert.ok(/Mạch mã hoá \(mạch bổ sung với mạch khuôn\)/.test(q.q) && /loại U/.test(q.q)); return t; } },
+  { id: "sh2", has: "nằm liền nhau, dùng chung một vùng điều hoà", right: (q) => {
+    // mỗi lần phiên mã được một mRNA mang trình tự của cả cụm; mỗi ribosome đi hết mRNA cho mỗi gene một chuỗi
+    const g = /ba gene ((?:[A-Z], )+[A-Z]) nằm liền nhau/.exec(q.q)[1].split(", ").length, [l] = so(q.q, "được phiên mã # lần"), [r] = so(q.q, "có # ribosome"); assert.equal(g, 3);
+    coX(q, l + " · " + r + " · " + g + " = " + l * r * g); return l * r * g; } },
   { id: "sh2", has: "xét một tế bào sinh tinh trải qua giảm phân", right: (q) => {
     const [n2] = so(q.q, "(2n = #)"); coX(q, "4 · " + n2 / 2 + " = " + 2 * n2); return 4 * (n2 / 2); } },
   { id: "sh2", has: "Một cây hoa đỏ (P) tự thụ phấn cho đời F1 có cả cây hoa đỏ và cây hoa trắng", right: (q) => {
@@ -205,30 +208,38 @@ const CHECKS = [
     const [pt] = so(q.q, "lớn hơn #%"), trang = fSo(tiLe(lai("Aa", "Aa"), (g) => !troi(g, "a"))), con = (k) => 1 - (1 - trang) ** k;
     let k = 1; while (!(con(k) > pt / 100)) k++;
     coX(q, "n = " + (k - 1), "≈ " + vn((1 - trang) ** (k - 1), 4), "≈ " + vn(con(k - 1), 4), "n = " + k, "≈ " + vn((1 - trang) ** k, 4), "≈ " + vn(con(k), 4)); return k; } },
-  { id: "sh2", has: "Một cây mang kiểu gene aaBB có hoa màu gì?", right: (q) => {
-    // con đường chuyển hoá: không màu → (enzyme của A) → vàng → (enzyme của B) → đỏ
-    assert.ok(/chất không màu biến thành chất màu vàng nhờ enzyme của allele A, rồi chất màu vàng biến thành chất màu đỏ nhờ enzyme của allele B/.test(q.q));
-    const g = /kiểu gene (\w+) có hoa màu gì/.exec(q.q)[1]; return !troi(g, "a") ? "Màu trắng" : !troi(g, "b") ? "Màu vàng" : "Màu đỏ"; } },
-  { id: "sh2", has: "Lai cây AaBb với cây aabb", right: (q) => {
-    const [p1, p2] = /Lai cây (\w+) với cây (\w+)\./.exec(q.q).slice(1); assert.ok(/có mặt cả hai loại allele trội A và B cho hoa đỏ/.test(q.q));
-    return fChu(tiLe(lai(p1, p2), (g) => !(troi(g, "a") && troi(g, "b")))); } },
+  { id: "sh2", has: "Cây có kiểu gene nào cho hoa đỏ?", right: (q) => {
+    // có A mới có enzyme; có B thì enzyme mất hoạt tính
+    assert.ok(/allele A tạo ra enzyme biến một chất không màu thành sắc tố đỏ; allele B tạo ra protein gắn vào enzyme này và làm nó mất hoạt tính/.test(q.q));
+    const do_ = q.o.filter((g) => troi(g, "a") && !troi(g, "b")); assert.equal(do_.length, 1); return do_[0]; } },
+  { id: "sh2", has: "Cho cây F1 lai với một trong hai cây hoa trắng ban đầu", right: (q) => {
+    // hoa đỏ cần cả A và B; tìm mọi cặp P hoa trắng thuần chủng cho F1 toàn hoa đỏ, rồi lai F1 với từng cây P
+    assert.ok(/hoa chỉ có màu đỏ khi kiểu gene mang cả allele A và allele B/.test(q.q) && /hai cây hoa trắng thuần chủng/.test(q.q));
+    const do_ = (g) => troi(g, "a") && troi(g, "b"), trang = ["AABB", "AAbb", "aaBB", "aabb"].filter((g) => !do_(g));
+    const cap = trang.flatMap((p1, i) => trang.slice(i).map((p2) => [p1, p2])).filter(([p1, p2]) => tiLe(lai(p1, p2), do_).n === tiLe(lai(p1, p2), do_).d); assert.deepEqual(cap, [["AAbb", "aaBB"]]);
+    const kq = [...new Set(cap[0].map((g) => fChu(tiLe(lai("AaBb", g), (x) => !do_(x)))))]; assert.equal(kq.length, 1, "lai với cây nào cũng ra một kết quả"); return kq[0]; } },
   // ---- GDKT&PL, Đề 1 ----
-  { id: "kt1", has: "hệ số Gini của quốc gia K giảm từ 0,42 xuống 0,36", right: (q) => {
-    const [g0, g1] = so(q.q, "giảm từ # xuống #"); assert.ok(g1 < g0 && g0 < 1); return "thu nhập ở K được chia đều hơn giữa các tầng lớp dân cư"; } },
-  { id: "kt1", has: "quốc gia A có GDP 100 tỉ USD và tăng trưởng 6%", right: (q) => {
-    const [ga, ra] = so(q.q, "quốc gia A có GDP # tỉ USD và tăng trưởng #%"), [gb, rb] = so(q.q, "quốc gia B có GDP # tỉ USD và tăng trưởng #%"), ta = (ga * ra) / 100, tb = (gb * rb) / 100;
-    coX(q, ga + " · " + ra + "% = " + vn(ta), gb + " · " + rb + "% = " + vn(tb)); assert.ok(tb > ta && rb < ra && rb > 0);
-    return "Phần GDP tăng thêm của B lớn hơn A, dù tốc độ tăng thấp hơn"; } },
-  { id: "kt1", has: "các hộ gia đình chi tiêu 250", right: (q) => {
-    const [c] = so(q.q, "hộ gia đình chi tiêu #"), [i] = so(q.q, "chi cho đầu tư #"), [g] = so(q.q, "Chính phủ chi tiêu #"), [x] = so(q.q, "xuất khẩu #"), [m] = so(q.q, "nhập khẩu #");
+  { id: "kt1", has: "Kinh tế quốc gia K tăng trưởng 6% trong năm 2023", right: (q) => {
+    const r = so(q.q, "tăng trưởng #% trong năm 2023, #% trong năm 2024 và #% trong năm 2025"); assert.ok(r.every((x) => x > 0), "năm nào cũng tăng trưởng dương");
+    const g = r.reduce((a, x) => a.concat(a[a.length - 1] * (1 + x / 100)), [100]), them = g.slice(1).map((x, i) => x - g[i]);
+    assert.ok(them[0] > them[1] && them[1] > them[2] && them[2] > 0); return "Vẫn tăng qua từng năm, nhưng mức tăng ít dần"; } },
+  { id: "kt1", has: "giá mọi thứ đều tăng 5%", right: (q) => {
+    const [g] = so(q.q, "giá mọi thứ đều tăng #%"); assert.ok(/làm ra lượng hàng hoá, dịch vụ đúng bằng năm 2025/.test(q.q)); assert.ok(q.o[1].startsWith(vn(g) + "%") && q.o[2].startsWith("−" + vn(g) + "%"));
+    return "0%, vì M không làm ra nhiều hơn trước"; } },
+  { id: "kt1", has: "GDP của quốc gia A là 100 tỉ USD", right: (q) => {
+    const [ga, gb] = so(q.q, "GDP của quốc gia A là # tỉ USD, của quốc gia B là # tỉ USD"), [ra, rb] = so(q.q, "GDP của A tăng #%, GDP của B tăng #%");
+    const a = (ga * (100 + ra)) / 100, b = (gb * (100 + rb)) / 100; assert.ok(ra > rb && b - a > gb - ga, "A tăng nhanh hơn mà chênh lệch vẫn rộng ra");
+    coX(q, `${ga} · ${100 + ra}% = ${vn(a)}`, `${gb} · ${100 + rb}% = ${vn(b)}`, `${vn(b)} − ${vn(a)} = ${vn(b - a)}`); return `Tăng từ ${vn(gb - ga)} lên ${vn(b - a)} tỉ USD`; } },
+  { id: "kt1", has: "các hộ gia đình chi tiêu: 250", right: (q) => {
+    const [c] = so(q.q, "hộ gia đình chi tiêu: #"), [i] = so(q.q, "chi cho đầu tư: #"), [g] = so(q.q, "Chính phủ chi tiêu: #"), [x] = so(q.q, "xuất khẩu: #"), [m] = so(q.q, "nhập khẩu: #");
     coX(q, `${c} + ${i} + ${g} + (${x} − ${m}) = ${c + i + g + x - m}`); return c + i + g + x - m; } },
-  { id: "kt1", has: "Cán cân thương mại hàng hoá của P năm đó thặng dư", right: (q) => {
-    const [x] = so(q.q, "bán ra nước ngoài lượng hàng hoá trị giá # tỉ USD"), [m] = so(q.q, "mua vào lượng hàng hoá trị giá # tỉ USD");
-    assert.ok(x > m, "xuất khẩu lớn hơn nhập khẩu: thặng dư"); coX(q, x + " − " + m + " = " + (x - m)); return x - m; } },
-  { id: "kt1", has: "xuất khẩu một lô áo trị giá 500 000 USD", right: (q) => {
-    const [v] = so(q.q, "trị giá # USD"), [t] = so(q.q, "đối với lô hàng là #%"), [a, b, , d] = q.o, [tien] = so(a, "khoản thuế nhập khẩu # USD");
-    assert.ok(/theo hiệp định, thuế suất là 0%/.test(q.q)); coX(q, vn(v) + " · " + t + "% = " + vn((v * t) / 100));
-    return [gan((v * t) / 100, tien), /làm áo của Công ty Q đắt hơn/.test(b) ? false : null, null, /chỉ có lợi cho nước M/.test(d) ? false : null]; } },
+  { id: "kt1", has: "xuất khẩu và nhập khẩu tổng cộng 720 tỉ USD hàng hoá", right: (q) => {
+    const [t] = so(q.q, "tổng cộng # tỉ USD hàng hoá"), [d] = so(q.q, "thặng dư # tỉ USD"), m = (t - d) / 2; assert.ok(m + d + m === t && /nhập khẩu trong năm đó là bao nhiêu/.test(q.q));
+    coX(q, `(${t} − ${d}) : 2 = ${m}`, `${m} + ${d} = ${m + d}`); return m; } },
+  { id: "kt1", has: "Công ty may Q bán cho nước M một lô áo trị giá 500 000 USD", right: (q) => {
+    const [v] = so(q.q, "trị giá # USD"), [t] = so(q.q, "Thuế nhập khẩu áo của M là #%"), [a, b] = q.o, [re] = so(a, "bán rẻ hơn #% so với"), [tien] = so(b, "bớt được # USD");
+    assert.ok(/áo của Việt Nam chịu thuế 0%/.test(q.q) && /áo của H vẫn chịu thuế 12%/.test(q.q)); const giaH = ((100 - re) * (100 + t)) / 10000; // so với giá áo của Q = 1
+    coX(q, vn(v) + " · " + t + "% = " + vn((v * t) / 100), `${vn(10 - re / 10)} · ${100 + t}% = ${vn(10 * giaH)}`); return [giaH < 1, gan((v * t) / 100, tien), null, null]; } },
   { id: "kt1", has: "Sau trận lũ lớn, ở xã M", essay: (q) => {
     // a) một việc ngay sau lũ, hai việc lâu dài (vốn, giống để sản xuất lại; nghề, việc làm cho thanh niên mất việc); b) một việc của học sinh
     assert.ok(/a\) đề xuất một việc chính quyền nên làm để giúp người dân ổn định cuộc sống ngay sau lũ và hai việc giúp họ có thu nhập lâu dài; b\) nêu một việc/.test(q.q));
@@ -242,9 +253,22 @@ const CHECKS = [
     // GDP bình quân đầu người tăng chậm hơn GDP khi dân số tăng
     const [g0, d0, h0] = so(q.q, "quốc gia P có GDP # tỉ USD, dân số # triệu người, tỉ lệ hộ nghèo #%"), [g1, d1, h1] = so(q.q, "là # tỉ USD, dân số # triệu người, tỉ lệ hộ nghèo #%");
     const n0 = (g0 * 1e9) / (d0 * 1e6), n1 = (g1 * 1e9) / (d1 * 1e6), [a, b, c, d] = q.o;
-    coX(q, "= " + vn(n0) + " USD/người", "= " + vn(((n1 - n0) / n0) * 100) + "%");
-    return [gan(((g1 - g0) / g0) * 100, so(a, "tăng #%")[0]), gan(n1, so(b, "là # USD")[0]), gan(h0 - h1, so(c, "giảm # điểm phần trăm")[0]),
-      gan(((n1 - n0) / n0) * 100, so(d, "tăng #%")[0])]; } },
+    coX(q, "= " + vn(n0) + " USD/người", "= " + vn(n1) + " USD/người", "tăng " + vn(((n1 - n0) / n0) * 100) + "%"); assert.equal(so(c, "dân số vẫn là # triệu người")[0], d0); assert.ok(/chưa bằng một nửa/.test(d));
+    return [gan(((g1 - g0) / g0) * 100, so(a, "tăng #%")[0]), gan(((n1 - n0) / n0) * 100, so(b, "tăng #%")[0]), gan((g1 * 1e9) / (d0 * 1e6), so(c, "sẽ là # USD")[0]), h1 < h0 / 2]; } },
+  { id: "kt2", has: "Năng suất lao động chung của hai ngành", right: (q) => {
+    const [c0, c1] = so(q.q, "làm công nghiệp tăng từ #% lên #%"), [n0, n1] = so(q.q, "nông nghiệp giảm từ #% xuống #%"); assert.ok(/gấp bốn lần/.test(q.q) && c0 + n0 === 100 && c1 + n1 === 100);
+    const a = (n0 + 4 * c0) / 100, b = (n1 + 4 * c1) / 100; coX(q, "= " + vn(a), "= " + vn(b)); assert.ok(b > a); return "tăng, vì thêm nhiều người làm ở ngành có năng suất cao"; } },
+  { id: "kt2", has: "Chị Thu nằm viện, viện phí 20 triệu đồng", right: (q) => {
+    const [v] = so(q.q, "viện phí # triệu đồng"), [p] = so(q.q, "quỹ trả #%"), [m] = so(q.q, "nhiều nhất # triệu đồng"), y = (v * p) / 100, con = v - y, a = Math.min(con, m);
+    coX(q, `${v} · ${p}% = ${vn(y)}`, `còn ${vn(con)} triệu đồng`); assert.deepEqual(q.o.slice(1, 3), [vn(con) + " triệu đồng", vn(v - m) + " triệu đồng"]); return vn(con - a) + " triệu đồng"; } },
+  { id: "kt2", has: "mỗi xưởng thiệt hại 2 tỉ đồng", right: (q) => {
+    const [t] = so(q.q, "mỗi xưởng thiệt hại # tỉ đồng"), [b] = so(q.q, "nhận # tỉ đồng bồi thường"); coX(q, vn(t - b) + " tỉ đồng"); assert.ok(b > t / 2); return "Chuyển phần lớn thiệt hại sang cho bên khác gánh"; } },
+  { id: "kt2", has: "chiếc ô tô trị giá 600 triệu đồng", right: (q) => {
+    const [g] = so(q.q, "trị giá # triệu đồng"), [p] = so(q.q, "bằng #% giá trị xe"); coX(q, `${g} · ${vn(p)}% = ${vn((g * p) / 100)}`); assert.ok(/đến hết ngày 28\/2\/2027/.test(q.q) && /^Ngày 5\/3\/2027/.test(q.o[1]) && /^Tháng 9\/2026/.test(q.o[3]));
+    return [gan((g * p) / 100, so(q.o[0], "đóng # triệu đồng")[0]), false, false, true]; } },
+  { id: "kt2", has: "Quỹ hỗ trợ của xã tính hai cách giúp anh trong 5 năm", right: (q) => {
+    const [n] = so(q.q, "trong # năm"), [t] = so(q.q, "trợ cấp # triệu đồng mỗi tháng"), [h] = so(q.q, "trả # triệu đồng tiền học nghề"), [v] = so(q.q, "cho vay # triệu đồng mở tiệm"), [l] = so(q.q, "kiếm được # triệu đồng mỗi tháng");
+    coX(q, `${vn(t)} · 12 · ${n} = ${vn(t * 12 * n)}`); coX(q, `bỏ ra ${h + v} triệu đồng`); assert.ok(h < t * 12 * n && h + v > t * 12 * n && l > t && /trả hết nợ/.test(q.q)); return "Cách 2 tốn ít tiền hơn vì tiền cho vay rồi sẽ thu về"; } },
   { id: "kt2", has: "Xe ô tô của anh Phong", right: (q) => {
     const [pt] = so(q.q, "bồi thường #% chi phí sửa chữa"), [kt] = so(q.q, "mức khấu trừ # triệu đồng"), [cp] = so(q.q, "chi phí sửa chữa là # triệu đồng");
     coX(q, cp + " − " + kt + " = " + (cp - kt), cp - kt + " · " + pt + "% = " + vn(((cp - kt) * pt) / 100)); return ((cp - kt) * pt) / 100; } }
@@ -287,8 +311,8 @@ MON.forEach((m) => assert.ok(m.kho.every((q) => !q.svg), m.ma + ": câu có hìn
   assert.equal(fChu(tiLe(lai("AaBb", "Aabb"), (g) => troi(g, "a") && !troi(g, "b"))), "3/8"); assert.equal(fChu(tiLe(lai("AaBb", "aaBb"), (g) => troi(g, "a") && !troi(g, "b"))), "1/8");
   const tim = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)), sua = (q, k, v) => Object.assign({}, q, { [k]: v });
   const chay = (has, q) => CHECKS.find((c) => c.has === has).right(q);
-  assert.notEqual(chay("Lai cây AaBb với cây aabb", sua(tim("Lai cây AaBb với cây aabb"), "q", tim("Lai cây AaBb với cây aabb").q.replace("Lai cây AaBb với cây aabb", "Lai cây AaBb với cây AaBb"))), "3/4");
-  assert.equal(chay("Một cây mang kiểu gene aaBB có hoa màu gì?", sua(tim("aaBB có hoa màu gì?"), "q", tim("aaBB có hoa màu gì?").q.replace("aaBB", "AAbb"))), "Màu vàng");
+  { const h = "nằm liền nhau, dùng chung một vùng điều hoà", q = tim(h); assert.equal(chay(h, sua(sua(q, "q", q.q.replace("phiên mã 4 lần", "phiên mã 5 lần")), "x", q.x.replace("4 · 10 · 3 = 120", "5 · 10 · 3 = 150"))), 150); }
+  { const h = "Cây có kiểu gene nào cho hoa đỏ?"; assert.throws(() => chay(h, sua(tim(h), "o", ["AaBb", "AABB", "aaBB", "aabb"]))); }
   assert.throws(() => CHECKS.find((c) => c.has.startsWith("ông P")).essay(sua(tim("ông P có nhóm máu AB"), "q", tim("ông P có nhóm máu AB").q.replace("ông Q có nhóm máu B", "ông Q có nhóm máu AB"))), /chỉ ông Q/);
 }
 
@@ -302,7 +326,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     // dấu thanh kiểu sách (hoá, thuỷ, hoà, khoẻ, tuỳ)
     assert.ok(!/(?<![\p{L}])(?:hóa|hòa|thủy|tỏa|hủy|tùy|khỏe|lũy)(?![\p{L}])/iu.test(s), at + ": dấu thanh kiểu mới: " + s);
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 5, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 10, at + ": đơn vị ngắn"); // dài nhất “triệu đồng”
 }));
 // Sinh học: thuật ngữ như sách in năm 2026 (gene, allele, DNA, RNA, Mendel, nucleotide, codon, protein…)
 SH.kho.forEach((q) => chu(q).forEach((s) => {
@@ -534,24 +558,29 @@ MON.forEach((m) => {
   const r2 = doLo(on, Object.assign({}, m.ck1M, m.M), (q) => ten.get(q), [], (p, q) => p.topic === q.topic && cuaKhoNay(p) !== cuaKhoNay(q)); loCD.push(...r2.lo); chuLoCD.push(...r2.chuLo);
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n") + "\nĐáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I (xem tay):\n" + chuLoCD.join("\n"));
-const DA_XEM = [];
+// đã xem (RS12-3): câu tự luận xếp việc hỗ trợ khẩn cấp sau lũ vào trợ giúp xã hội, không nói tới trợ cấp hằng tháng cho người nghèo một mình nuôi con.
+// đã xem (RS12-3, Sinh học): “gene quy định” là cách gọi chung, câu kia không nói gene nào chỉ có sản phẩm là RNA; kiểu gene so không phân biệt
+// chữ hoa, chữ thường: AAbb × aaBB (P của câu kia) không phải Aabb × aaBb, aabb không phải Aabb.
+const DA_XEM = ["sh2#11 → sh1#5: gene quy định", "sh2#17 → sh1#5: gene quy định", "sh2#25 → sh1#22: aabb × aabb", "sh1#22 → sh2#24: aabb", "sh2#25 → sh2#24: aabb", "kt1#25 → kt1#20: trợ giúp xã", "kt1#25 → kt1#20: giúp xã hội"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // đã xem (Phiên N12-gk1-sinhhoc-ktpl): “liên minh kinh tế”: “Liên minh kinh tế – tiền tệ” chỉ là lựa chọn sai của câu kia về cấp độ hội
 // nhập (song phương, khu vực, toàn cầu), câu kia không nói mức đó gồm những gì; “BB”: chữ thường bb là kiểu gene của một cặp gene trong
 // phép lai cà chua của câu này, không nói cừu đực có kiểu gene gì.
-const DA_XEM_CHU_DE = ["sh1#22 → ck1-sh2#10: bb", "ck1-kt1#4 → kt1#8: liên minh kinh", "ck1-kt1#4 → kt1#8: minh kinh tế"];
+// (RS12-3) “thoả thuận thương mại ưu đãi” chỉ là lựa chọn sai của ck1-kt1#5, câu đó không nói mức này gồm những gì; “trợ giúp xã hội”: kt1#20 nói trợ cấp
+// hằng tháng cho người nghèo một mình nuôi con, hai câu kia nói cứu trợ sau lũ và dịch vụ cơ bản.
+const DA_XEM_CHU_DE = ["ck1-sh1#13 → sh2#24: aabb", "ck1-sh2#13 → sh2#24: aabb", "sh1#22 → ck1-sh2#10: bb", "ck1-kt1#5 → kt1#8: thoả thuận thương", "ck1-kt1#5 → kt1#8: thuận thương mại", "ck1-kt1#5 → kt1#8: thương mại ưu", "ck1-kt1#5 → kt1#8: mại ưu đãi", "ck1-kt1#10 → kt1#20: trợ giúp xã", "ck1-kt1#10 → kt1#20: giúp xã hội", "ck1-kt2#10 → kt1#20: trợ giúp xã", "ck1-kt2#10 → kt1#20: giúp xã hội", "kt1#20 → ck1-kt1#10: trợ giúp xã", "kt1#20 → ck1-kt1#10: giúp xã hội"];
 assert.deepEqual(chuLoCD, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của hai kho:\n" + loCD.join("\n"));
 // bộ dò bắt được chỗ lộ cố ý viết sai: lời giải câu khác có “= 410”, “là 27/64”, cụm của đáp án bằng chữ
 {
   const tim = (has) => MON.flatMap((m) => m.kho).find((q) => q.q.includes(has)), gia = (q, x) => Object.assign({}, q, { x: q.x + " " + x });
   const thuLo = (qs) => { const r = doLo(qs, Object.assign({}, SH.M, KT.M), (q) => q.q.slice(0, 12)); return r.lo.concat(r.chuLo).map((s) => s.replace(/^.*: /, "")); };
-  const khac = tim("Hệ gene của một sinh vật là"), khacK = tim("Tỉ lệ hộ nghèo đa chiều của một địa phương cho biết");
+  const khac = tim("nhận đọc trình tự hệ gene của một bệnh nhân"), khacK = tim("Để xét theo chuẩn nghèo đa chiều");
   assert.deepEqual(thuLo([tim("có đúng 1 hạt xanh"), gia(khac, "Xác suất là 27/64.")]), ["0,421875 "]);
   assert.deepEqual(thuLo([tim("có đúng 1 hạt xanh"), gia(khac, "Có 27 cây.")]), []);
-  assert.deepEqual(thuLo([tim("các hộ gia đình chi tiêu 250"), gia(khacK, "GDP = 410 tỉ USD.")]), ["410 "]);
-  assert.deepEqual(thuLo([tim("các hộ gia đình chi tiêu 250"), gia(khacK, "Có 410 + 5 hộ.")]), []);
+  assert.deepEqual(thuLo([tim("các hộ gia đình chi tiêu: 250"), gia(khacK, "GDP = 410 tỉ USD.")]), ["410 tỉ USD"]);
+  assert.deepEqual(thuLo([tim("các hộ gia đình chi tiêu: 250"), gia(khacK, "Có 410 + 5 hộ.")]), []);
   assert.ok(thuLo([khac, gia(tim("62 mạch polynucleotide"), "Đó là " + khac.o[0] + ".")]).length > 0);
 }
 

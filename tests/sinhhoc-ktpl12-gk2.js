@@ -425,14 +425,13 @@ const CHECKS = [
     const [tuoi, lop] = so(q.q, "Bạn Lục # tuổi, đang học lớp #"); assert.ok(tuoi - lop === LUAT.vaoLop1 && lop <= LUAT.lopCuoiTHCS, "đúng tuổi của lớp, còn ở cấp trung học cơ sở");
     coX(q, "Bắt Lục " + tuoi + " tuổi nghỉ học"); return "Bố mẹ Lục vi phạm vì không để con trong độ tuổi quy định được đi học"; } },
   // câu riêng của đề ngẫu nhiên (Phiên BS12)
-  { id: "shr", has: "Chuột nhắt có cổ rất ngắn, lạc đà có cổ dài", right: (q) => {
-    // cấu trúc tương đồng: cùng số đốt sống cổ dù độ dài cổ khác xa → thừa hưởng từ tổ tiên; lựa chọn sai: chức năng, môi trường, tự tạo ra
-    assert.ok(/cả hai đều có 7 đốt sống cổ/.test(q.q), "đề cho cùng số đốt sống cổ");
-    const d = q.o.filter((o) => /thừa hưởng/.test(o) && /cổ xưa/.test(o)); assert.equal(d.length, 1); return d[0]; } },
-  { id: "shr", has: "tự tổng hợp được vitamin C nhờ một gene", right: (q) => {
-    // gene còn dấu vết nhưng mất chức năng (như gene hemoglobin của cá băng, tr. 100) → tổ tiên từng có gene hoạt động
-    assert.ok(/vẫn còn trong hệ gene nhưng mang nhiều đột biến/.test(q.q));
-    const d = q.o.filter((o) => /^Tổ tiên của người từng có gene này hoạt động/.test(o)); assert.equal(d.length, 1); return d[0]; } }
+  { id: "shr", has: "Nhìn hình dáng thì cá heo giống cá mập", right: (q) => {
+    // giống nhau về hình dáng do cùng nơi sống (cơ quan tương tự, tr. 99), không do họ hàng gần; DNA của cá heo gần với bò
+    assert.ok(/so trình tự DNA thì cá heo lại gần với bò hơn/.test(q.q)); const d = q.o.filter((o) => /vì cùng thích nghi để bơi nhanh$/.test(o)); assert.equal(d.length, 1); return d[0]; } },
+  { id: "shr", has: "Người, tinh tinh và chuột lang đều không tự tổng hợp được vitamin C", right: (q) => {
+    // cặp loài có chung nhiều đột biến ở cùng vị trí thì gene hỏng từ tổ tiên chung của cặp đó; loài còn lại hỏng riêng
+    const [, a, b] = /gene G hỏng của (\S+) và của (.+?) có nhiều đột biến giống nhau ở cùng vị trí/.exec(q.q), [, c] = /còn gene G hỏng của (.+?) có đột biến ở các vị trí khác/.exec(q.q);
+    return `Gene G hỏng trước khi ${a} và ${b} tách nhau, còn ở ${c} nó hỏng riêng`; } }
 ];
 
 /* ---------- chạy kiểm tra ---------- */

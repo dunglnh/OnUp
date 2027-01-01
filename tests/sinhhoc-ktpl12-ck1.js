@@ -391,7 +391,7 @@ const CHECKS = [
     const [a] = so(q.q, "năm 2023 là # tỉ USD"), [b] = so(q.q, "là # tỉ USD. Tốc độ"); coX(q, "(" + b + " − " + a + ") : " + a); return ((b - a) / a) * 100; } },
   { id: "kt1", has: "hệ số Gini tăng từ 0,35 lên 0,45", right: (q) => {
     const [g0, g1] = so(q.q, "hệ số Gini tăng từ # lên #"); assert.ok(/Khoảng cách thu nhập giữa người giàu và người nghèo ở K thu hẹp lại\./.test(q.o[2]));
-    assert.ok(/tỉ trọng nông nghiệp trong GDP gần như không đổi/.test(q.q) && /chuyển dịch theo hướng tích cực/.test(q.o[1]));
+    assert.ok(/tỉ trọng các ngành trong GDP gần như không đổi/.test(q.q) && /chuyển dịch theo hướng tích cực/.test(q.o[1]));
     return [null, false, !(g1 > g0), null]; } },
   { id: "kt1", has: "Gia đình chị Mai có bốn người", essay: (q) => {
     // bài gợi ý: tỉ lệ cộng lại 100%, số tiền mỗi phần đúng với thu nhập, khoản để dành cho mục tiêu đủ sau 24 tháng
@@ -405,9 +405,9 @@ const CHECKS = [
   { id: "kt2", has: "cơ cấu GDP của quốc gia S", right: (q) => {
     const [n0, c0, d0] = so(q.q, "gồm nông nghiệp #%, công nghiệp #%, dịch vụ #%"), [n1, c1, d1] = so(q.q, "năm 2025 là nông nghiệp #%, công nghiệp #%, dịch vụ #%");
     assert.equal(n0 + c0 + d0, 100); assert.equal(n1 + c1 + d1, 100); assert.ok(/Giá trị sản xuất của cả ba ngành đều tăng/.test(q.q));
-    const [, b, c] = q.o;
-    return [n1 < n0 && c1 > c0 && d1 > d0, n0 - n1 === +y(b, /giảm (\d+) điểm phần trăm\.$/)[1],
-      (([u, v]) => u === c0 + d0 && v === c1 + d1)(so(c, "tăng từ #% lên #%")), null]; } },
+    const [a, b, c] = q.o, moi = { "nông nghiệp": n1, "công nghiệp": c1, "dịch vụ": d1 }, tang = { "nông nghiệp": n1 - n0, "công nghiệp": c1 - c0, "dịch vụ": d1 - d0 };
+    return [moi[y(a, /^Năm 2025, (.+) vẫn góp nhiều nhất vào GDP/)[1]] === Math.max(...Object.values(moi)), n0 - n1 === +y(b, /giảm (\d+) điểm phần trăm\.$/)[1],
+      tang[y(c, /^Trong ba ngành, (.+) có tỉ trọng tăng nhiều nhất\.$/)[1]] === Math.max(...Object.values(tang)), null]; } },
   { id: "kt2", has: "Vợ chồng anh Dũng chia thu nhập hằng tháng", right: (q) => {
     const [a, b, c] = so(q.q, "như sau: #% cho chi thiết yếu, #% cho chi không thiết yếu, #% cho tiết kiệm"); assert.equal(a + b + c, 100);
     const [thu, tk] = so(q.o[2], "là # triệu đồng thì khoản tiết kiệm, dự phòng là # triệu đồng"); return [null, null, gan((c / 100) * thu, tk), null]; } },
@@ -443,21 +443,21 @@ const docDoThi = (svg, at) => {
 };
 CHECKS.push({ id: "shr", has: "Ba giống lúa P, Q, R", right: (q) => {
   const { muc, ns } = docDoThi(q.svg, "đồ thị năng suất"); assert.deepEqual(muc, ["Bón ít", "Bón vừa", "Bón nhiều"]); assert.deepEqual(Object.keys(ns).sort(), ["P", "Q", "R"]);
-  const dau = (i) => { const m = Math.max(...Object.values(ns).map((v) => v[i])), g = Object.keys(ns).filter((k) => ns[k][i] === m); assert.equal(g.length, 1); return g[0]; }, rong = (g) => Math.max(...ns[g]) - Math.min(...ns[g]);
-  coX(q, "Q đạt " + ns.Q[0] + " tấn/ha, R đạt " + ns.R[0] + ", P chỉ đạt " + ns.P[0], "từ " + ns.R[0] + " lên " + ns.R[1] + " rồi tụt còn " + ns.R[2], "Q chỉ xê dịch " + rong("Q") + " tấn/ha (từ " + Math.min(...ns.Q) + " đến " + Math.max(...ns.Q) + "), R xê dịch " + rong("R") + ", P xê dịch " + rong("P"), "với " + ns.P[2] + " tấn/ha");
+  const dau = (i) => { const m = Math.max(...Object.values(ns).map((v) => v[i])), g = Object.keys(ns).filter((k) => ns[k][i] === m); assert.equal(g.length, 1); return g[0]; }, tang = (g) => ns[g][1] - ns[g][0];
+  coX(q, "Q đạt " + ns.Q[0] + " tấn/ha, R đạt " + ns.R[0] + ", P chỉ đạt " + ns.P[0], "từ " + ns.R[0] + " lên " + ns.R[1] + " rồi tụt còn " + ns.R[2], "R tăng " + tang("R") + " tấn/ha, P tăng " + tang("P") + ", Q chỉ tăng " + tang("Q"), "với " + ns.P[2] + " tấn/ha");
   return q.o.map((o) => { let m;
-    if ((m = /^Khi bón ít phân, giống ([PQR]) cho năng suất cao nhất\.$/.exec(o))) return dau(0) === m[1];
+    if ((m = /^Khi bón ít phân, giống ([PQR]) cho năng suất cao hơn hai giống kia\.$/.exec(o))) return dau(0) === m[1];
     if (/^Bón càng nhiều phân thì cả ba giống cho năng suất càng cao\.$/.test(o)) return Object.values(ns).every((v) => v[0] < v[1] && v[1] < v[2]);
-    if ((m = /^Giống ([PQR]) có mức phản ứng hẹp nhất trong ba giống\.$/.exec(o))) return Object.keys(ns).every((g) => g === m[1] || rong(g) > rong(m[1]));
+    if ((m = /^Từ bón ít sang bón vừa, giống ([PQR]) tăng năng suất nhiều nhất\.$/.exec(o))) return Object.keys(ns).every((g) => g === m[1] || tang(g) < tang(m[1]));
     if ((m = /^Giống ([PQR]) chỉ dẫn đầu khi được bón nhiều phân\.$/.exec(o))) return [0, 1, 2].every((i) => (dau(i) === m[1]) === (i === 2));
     throw new Error("ý chưa có cách tính: " + o); }); } });
 // câu không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
 [
-  ["thí nghiệm năm 1909 của Correns", [false, false, true, false]], // tr. 78, 79
+  ["Năm 1909, Correns làm các phép lai ở cây hoa bốn giờ", [false, true, false, false]], // tr. 78, 79 (Bảng 15.1: cặp màu nào cũng lai hai chiều)
   ["có thể bắt nguồn từ DNA ti thể bị đột biến", "Hội chứng Leigh (thoái hoá thần kinh)"], // tr. 80
-  ["Ti thể của một phụ nữ mang gene đột biến", "Đưa nhân trứng người mẹ vào trứng bỏ nhân của người hiến"], // tr. 80, Hình 15.3
-  ["mẫu vật của các nạn nhân", "Nhận ra từng nạn nhân là người thân của ai"], // tr. 81
-  ["thiếu enzyme G6PD", "Kiểu gene gây bệnh có biểu hiện ra hay không còn tuỳ môi trường"], // tr. 84
+  ["Chị Hà mang gene ti thể bị đột biến", "Chị Lan"], // tr. 80, Hình 15.3: ti thể ở tế bào chất của trứng bỏ nhân
+  ["bộ hài cốt nghi là của một nam liệt sĩ", "Em gái cùng mẹ khác cha"], // tr. 81: DNA ti thể nhận từ mẹ
+  ["thiếu enzyme G6PD", "Khôi có thể bị vỡ hồng cầu hàng loạt nếu ăn đậu tằm"], // tr. 84: kiểu gene giống Minh, chưa gặp yếu tố môi trường gây bệnh
   ["ảnh hưởng đến chiều cao của người nhiều hay ít", "Sinh đôi cùng trứng, mỗi người lớn lên ở một gia đình"] // tr. 84
 ].forEach(([has, da]) => CHECKS.push({ id: "shr", has, right: () => da }));
 

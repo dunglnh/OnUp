@@ -133,7 +133,7 @@ const RIENG = {
     { has: "tự xưng là “thầy”", right: (q) => chon(q, "trục lợi") },
     { has: "cùng hơn 160 nền kinh tế khác", right: (q) => chon(q, "toàn cầu") },
     { has: "mua trái phiếu do Nhà nước phát hành", right: (q) => chon(q, "huy động vốn") },
-    { has: "lao động tự do có thu nhập thấp", right: (q) => chon(q, "ốm đau, tuổi già") },
+    { has: "người thuộc hộ nghèo được hỗ trợ ở mức cao nhất", right: (q) => chon(q, "ốm đau, tuổi già") },
     { has: "mở tiệm sửa xe máy", right: (q) => chon(q, "tài chính") },
     { has: "Công ty gốm Hưng Phát", right: (q) => chon(q, "đạo đức") },
     { has: "Công ty xuất khẩu tôm", right: (q) => chon(q, "hoàn thuế") },
@@ -623,17 +623,10 @@ const DA_XEM = [
   // lời giải của câu kho nói bảo hiểm xã hội tự nguyện do Nhà nước tổ chức; tn-de1#14 hỏi bảo hiểm y tế tự nguyện, lựa chọn sai là bảo hiểm
   // của doanh nghiệp tư nhân: phải biết bảo hiểm y tế tự nguyện cũng do Nhà nước cung cấp
   "ck1-de1#7 → tn-de1#14: tự nguyện do", "ck1-de1#7 → tn-de1#14: nguyện do nhà",
-  "gk1-de1#24 → tn-de2#15: khi ốm đau", "gk1-de2#1 → tn-de3#13: có tăng trưởng", "gk1-de1#16 → tn-de4#14: cho người lao",
-  "tn-de1#25 → gk1-de1#10: phải đáp ứng", "tn-de4#25 → gk1-de1#10: của thị trường", "tn-de2#14 → gk1-de1#14: ngân sách nhà",
-  "tn-de2#14 → gk1-de1#14: sách nhà nước", "tn-de1#14 → gk1-de1#18: được chi trả", "tn-de1#14 → gk1-de1#19: mua bảo hiểm",
-  "tn-de3#25 → gk1-de1#19: mua bảo hiểm", "tn-de5#15 → gk1-de1#20: người có công", "tn-de5#15 → gk1-de1#20: có công với",
-  "tn-de5#15 → gk1-de1#20: công với cách", "tn-de5#15 → gk1-de1#20: với cách mạng", "tn-de3#15 → gk1-de1#22: xã hội cho",
-  "tn-de3#15 → gk1-de1#22: hội cho người", "tn-de3#13 → gk1-de2#1: có tăng trưởng", "tn-de1#25 → gk1-de2#11: lao động và",
-  "tn-de2#14 → gk1-de2#15: phí bảo hiểm", "tn-de3#25 → gk1-de2#15: phí bảo hiểm", "tn-de3#25 → gk1-de2#15: theo hợp đồng",
-  "tn-de5#14 → gk1-de2#15: đóng phí bảo", "tn-de5#14 → gk1-de2#15: phí bảo hiểm", "tn-de1#14 → gk1-de2#16: quỹ bảo hiểm",
-  "tn-de1#14 → gk1-de2#16: bảo hiểm y", "tn-de1#14 → gk1-de2#16: hiểm y tế", "tn-de3#25 → gk1-de2#16: quỹ bảo hiểm",
-  "tn-de3#25 → gk1-de2#16: bảo hiểm y", "tn-de3#25 → gk1-de2#16: hiểm y tế", "tn-de5#15 → gk1-de2#20: người yếu thế",
-  "tn-de4#26 → gk1-de2#21: ổn định cuộc", "tn-de4#26 → gk1-de2#21: định cuộc sống"
+  // Phiên RS12-3 (kho giữa kì I viết lại). tn-de2#14 nói quỹ bảo hiểm góp vốn đầu tư, không nói ai chi tiền cứu trợ khi bão (gk1-de1#14); tn-de1#14,
+  // tn-de3#25 nói bảo hiểm y tế, cháy nổ, không nói vụ tôm nên mua loại bảo hiểm nào (gk1-de1#19)
+  "tn-de2#14 → gk1-de1#14: ngân sách nhà", "tn-de2#14 → gk1-de1#14: sách nhà nước",
+  "tn-de1#14 → gk1-de1#19: mua bảo hiểm", "tn-de3#25 → gk1-de1#19: mua bảo hiểm"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));

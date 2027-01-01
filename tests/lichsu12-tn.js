@@ -116,7 +116,7 @@ const RIENG = {
     { has: "thời Minh Mạng, triều đình cử thuỷ quân", right: (q) => chon(q, "liên tục") },
     { has: "thông qua năm 1948", right: (q) => chon(q, "Nhân quyền") },
     { has: "nhiều cơ chế hợp tác khu vực ra đời", right: (q) => chon(q, "đối thoại") },
-    { has: "Năm 1994, ASEAN lập ra diễn đàn", right: (q) => chon(q, "ARF") },
+    { has: "Năm 1994, ASEAN lập ra cơ chế", right: (q) => chon(q, "ARF") },
     { has: "thông qua năm 2003", right: (q) => chon(q, "Ba-li II") },
     { has: "xuất phát từ bên ngoài", right: (q) => chon(q, "cường quốc") },
     { has: "Đại hội Quốc dân họp ở Tân Trào", right: (q) => chon(q, "10 chính sách") },
@@ -150,7 +150,7 @@ const RIENG = {
     { has: "Điểm giống nhau giữa cuộc cải cách của Lê Thánh Tông", right: (q) => chon(q, "tập trung cao độ") },
     { has: "đều có một phiếu bầu", right: (q) => chon(q, "Bình đẳng") },
     { has: "Năm 1949, Mỹ cùng nhiều nước Tây Âu", right: (q) => chon(q, "Bắc Đại Tây Dương") },
-    { has: "Năm 1963, Ma-lai-xi-a", right: (q) => chon(q, "MAPHILINDO") },
+    { has: "Năm 1963, một tổ chức khu vực", right: (q) => chon(q, "MAPHILINDO") },
     { has: "trong mười năm tiếp theo", right: (q) => chon(q, "2025") },
     { has: "Tầm nhìn ASEAN 2020", right: (q) => chon(q, "Phác hoạ") },
     { has: "tập dượt trực tiếp", right: (q) => chon(q, "kháng Nhật") },
@@ -219,7 +219,7 @@ const RIENG = {
     { has: "Nhật Bản và các nước Tây Âu vươn lên mạnh mẽ", right: (q) => chon(q, "trung tâm kinh tế") },
     { has: "ra đời năm 1999", right: (q) => chon(q, "G20") },
     { has: "Năm 1971, ASEAN ra tuyên bố", right: (q) => chon(q, "trung lập") },
-    { has: "ASEAN 5 (1967) đến ASEAN 10 (1999)", right: (q) => chon(q, "giữ ổn định") },
+    { has: "ASEAN 5 (1967) đến ASEAN 10 (1999)", right: (q) => chon(q, "ổn định hơn") },
     { has: "ba trụ cột nào sau đây", right: (q) => chon(q, "Chính trị – An ninh, Kinh tế, Văn hoá – Xã hội") },
     { has: "một đơn vị của Giải phóng quân rời Tân Trào", right: (q) => chon(q, "Thái Nguyên") },
     { has: "Năm 1952, ở vùng tự do", right: (q) => chon(q, "tiết kiệm") },
@@ -258,7 +258,7 @@ const RIENG = {
     { has: "UNCTAD", right: (q) => chon(q, "thương mại") },
     { has: "trật tự thế giới đa cực", right: (q) => chon(q, "chi phối") },
     { has: "Cam-pu-chia trở thành thành viên thứ mười", right: (q) => chon(q, "Hà Nội") },
-    { has: "Cộng đồng Văn hoá – Xã hội ASEAN", right: (q) => chon(q, "Phúc lợi") },
+    { has: "Cộng đồng Văn hoá – Xã hội ASEAN", right: (q) => chon(q, "phúc lợi") },
     { has: "Cộng đồng Kinh tế ASEAN (AEC)", right: (q) => chon(q, "Kế thừa") },
     { has: "Cách mạng tháng Tám năm 1945 đã mở ra", right: (q) => chon(q, "kỉ nguyên") },
     { has: "Quyết tử để Tổ quốc quyết sinh", right: (q) => chon(q, "Cảm tử") },
@@ -334,7 +334,7 @@ const RIENG = {
     { has: "Uỷ ban Di sản thế giới", right: (q) => chon(q, "UNESCO") },
     { has: "trên lãnh thổ nước Đức", right: (q) => chon(q, "hai khối đối lập") },
     { has: "Việt Nam gia nhập ASEAN (7 – 1995)", right: (q) => chon(q, "triển vọng") },
-    { has: "Cộng đồng Văn hoá – Xã hội ASEAN có nền tảng", right: (q) => chon(q, "văn hoá lâu đời") },
+    { has: "Cộng đồng Văn hoá – Xã hội ASEAN có nền tảng", right: (q) => chon(q, "có từ lâu đời") },
     { has: "vị trí thứ mấy", right: (q) => motCai(q, (o) => o === "Thứ năm") },
     { has: "Tính từ khi Đảng Cộng sản Việt Nam ra đời", right: (q) => { const m = /\(năm (\d{4})\).*\(năm (\d{4})\)/.exec(q.q); return motCai(q, (o) => o === m[2] - m[1] + " năm"); } },
     { has: "Kế hoạch Na-va", right: (q) => chon(q, "18 tháng") },
@@ -710,12 +710,6 @@ const DA_XEM = [
   // tn-de8#23 (Tuần lễ vàng giải quyết khó khăn tài chính): ck2-de1#17 chỉ có “Lời kêu gọi đồng bào tham gia Tuần lễ vàng” ở một lựa chọn sai,
   // không cho biết phong trào đó nhằm việc gì
   "ck2-de1#17 → tn-de8#23: tuần lễ vàng",
-  // Phiên N12-gk1-lichsu-diali: chữ chung, tên cơ quan, tên trụ cột; câu kia không cho biết điều câu của kho giữa kì I hỏi (gk1-de2#1: các
-  // điểm cơ bản các nước Đồng minh thoả thuận năm 1943; gk1-de2#18: nền tảng của Cộng đồng Chính trị – An ninh; gk1-de1#10, #11, #16: ý
-  // nghĩa của Cách mạng Trung Quốc 1949, của sự sụp đổ trật tự hai cực, của các văn kiện kinh tế ASEAN năm 1992)
-  "tn-de1#7 → gk1-de2#1: đại hội đồng", "tn-de2#7 → gk1-de2#1: đại hội đồng", "tn-de6#7 → gk1-de2#1: đại hội đồng",
-  "tn-de4#11 → gk1-de2#18: chính trị an", "tn-de4#11 → gk1-de2#18: trị an ninh", "tn-de7#8 → gk1-de1#10: của liên xô",
-  "tn-de2#8 → gk1-de1#11: các quốc gia", "tn-de4#10 → gk1-de1#16: các thành viên",
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
