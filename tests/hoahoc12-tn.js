@@ -1011,7 +1011,13 @@ const DA_XEM = [
   // aniline có làm quỳ tím đổi màu hay không.
   "tn-de2#20 → tn-de8#6: bị đông tụ", "tn-de5#12 → tn-de8#11: acetylene", "tn-de8#5 → ck1-de2#10: aniline",
   // Phiên N12-gk1-vatli-hoahoc (kho giữa kì I): câu glucose và fructose khử Cu(OH)₂ không nói fructose có bị thuỷ phân hay không.
-  "gk1-de2#12 → tn-de1#3: fructose"];
+  "gk1-de2#12 → tn-de1#3: fructose",
+  // Phiên RS12-3 (kho giữa kì I viết lại): chỉ chung tên chất. fructose ở câu độ cồn của rượu vang, câu vòng của α-glucose; lysine, valine là tên gốc
+  // trong các peptide khác; maltose, cellulose ở câu xếp loại, câu tính toán, câu tiêu hoá: không nói lactose thuộc loại nào, chất xơ trong rau là chất gì
+  "gk1-de1#12 → tn-de1#3: fructose", "gk1-de2#10 → tn-de1#3: fructose", "gk1-de2#22 → tn-de1#6: lysine", "tn-de4#2 → gk1-de2#13: maltose",
+  "tn-de1#4 → gk1-de2#16: cellulose", "tn-de1#25 → gk1-de2#16: cellulose", "tn-de4#3 → gk1-de2#16: cellulose", "tn-de5#19 → gk1-de2#16: cellulose",
+  "tn-de6#3 → gk1-de2#16: cellulose", "tn-de7#4 → gk1-de2#16: cellulose", "tn-de1#6 → gk1-de2#22: valine", "tn-de1#26 → gk1-de2#22: valine",
+  "tn-de2#6 → gk1-de2#22: valine", "tn-de3#5 → gk1-de2#22: valine", "tn-de6#19 → gk1-de2#22: valine", "tn-de7#6 → gk1-de2#22: valine", "tn-de8#23 → gk1-de2#22: valine"];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
 

@@ -512,19 +512,16 @@ const CHECKS = [
     // thuỷ luyện: kim loại khử được Cu²⁺ phải có E° nhỏ hơn của đồng
     const sai = q.o.filter((o) => E0_SACH[kiHieu(o)] > E0_SACH.Cu); assert.equal(sai.length, 1); coX(q, "E°(Ag⁺/Ag) = +0,799 V"); return sai[0]; } },
   // câu riêng của đề ngẫu nhiên (Phiên BS12)
-  { id: "hhr", has: "Các nguyên tố thuộc khối nào sau đây đều là kim loại", right: (q) => {
-    // khối d (và khối f) chỉ gồm kim loại; khối s có H, He; khối p có cả kim loại và phi kim; nhóm VIIIA là khí hiếm
-    const DEU_KL = { "Khối d": true, "Khối f": true, "Khối s": false, "Khối p": false, "Nhóm VIIIA": false };
-    q.o.forEach((o) => assert.ok(o in DEU_KL, "lựa chọn chưa có trong bảng: " + o));
-    const d = q.o.filter((o) => DEU_KL[o]); assert.equal(d.length, 1); return d[0]; } },
-  { id: "hhr", has: "Nguyên tử vanadium (Z = 23) có cấu hình electron", right: (q) => {
-    // đọc cấu hình: số electron mỗi lớp, lớp ngoài cùng là lớp có số thứ tự lớn nhất; tổng bằng Z
-    const SO = { "⁰": 0, "¹": 1, "²": 2, "³": 3, "⁴": 4, "⁵": 5, "⁶": 6, "⁷": 7, "⁸": 8, "⁹": 9 };
-    const ch = /cấu hình electron ((?:\d[spdf][⁰¹²³⁴⁵⁶⁷⁸⁹]+)+)/.exec(q.q)[1], [Z] = so(q.q, "(Z = #)"), lop = {}, phan = {};
-    [...ch.matchAll(/(\d)([spdf])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].forEach(([, n, l, e]) => { const k = [...e].reduce((a, c) => a * 10 + SO[c], 0); lop[n] = (lop[n] || 0) + k; phan[n + l] = k; });
-    assert.equal(sum(Object.values(lop)), Z, "tổng số electron bằng Z");
-    const ngoai = Math.max(...Object.keys(lop).map(Number));
-    return "Lớp ngoài cùng có " + lop[ngoai] + " electron, phân lớp 3d chứa " + phan["3d"] + " electron"; } }
+  { id: "hhr", has: "Các nguyên tố thuộc hai khối nào sau đây đều là kim loại", right: (q) => {
+    // khối d, khối f chỉ gồm kim loại; khối s có H, He; khối p có phi kim và khí hiếm
+    const CO_PHI_KIM = { s: ["H", "He"], p: ["C", "N", "O", "F", "Ne"], d: [], f: [] }, khoi = (o) => [...o.matchAll(/khối ([spdf])/gi)].map((m) => m[1]);
+    q.o.forEach((o) => assert.equal(khoi(o).length, 2, "mỗi lựa chọn có hai khối: " + o));
+    const d = q.o.filter((o) => khoi(o).every((k) => !CO_PHI_KIM[k].length)); assert.equal(d.length, 1); return d[0]; } },
+  { id: "hhr", has: "Khi nung nóng qua 912 °C, tinh thể sắt chuyển từ mạng lập phương tâm khối", right: (q) => {
+    // số quả cầu trong một ô cơ sở và phần thể tích quả cầu chiếm: lập phương tâm khối 2 quả, cạnh 4r/√3; lập phương tâm mặt 4 quả, cạnh 2√2·r
+    const phan = (n, a) => (n * (4 / 3) * Math.PI) / a ** 3, bcc = phan(2, 4 / Math.sqrt(3)), fcc = phan(4, 2 * Math.SQRT2), [p1] = so(q.q, "chiếm #% thể tích tinh thể"), [p2] = so(q.q, "(các nguyên tử chiếm #%)");
+    assert.ok(Math.round(bcc * 100) === p1 && Math.round(fcc * 100) === p2, "phần thể tích: " + bcc + ", " + fcc);
+    const dau = p2 > p1 ? "giảm" : "tăng", d = q.o.filter((o) => o.startsWith(dau) && /xếp khít|khoảng trống/.test(o)); assert.equal(d.length, 1); return d[0]; } }
 ];
 
 /* ---------- chạy kiểm tra ---------- */
@@ -779,7 +776,7 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút đ�
 // câu CO khử oxide, không nói tên quặng; “khu vực cathode”: câu điện phân KBr nói môi trường base ở cathode, không nói Cl₂ tác dụng với NaOH.
 // Phiên BS12: “lớp ngoài cùng” có ở cả bốn lựa chọn của câu cấu hình vanadium (hhr#2), câu kia chỉ hỏi số electron lớp ngoài cùng của
 // kim loại nói chung hay nhắc tên lớp, không nói vanadium có mấy electron ở lớp nào.
-const DA_XEM = ["vl2#20 → vl1#20: dòng điện foucault", "hh2#5 → hhr#2: lớp ngoài cùng", "hh2#22 → hhr#2: lớp ngoài cùng", "hh2#9 → hh1#7: các electron tự",
+const DA_XEM = ["vl2#20 → vl1#20: dòng điện foucault", "hh2#9 → hh1#7: các electron tự",
   "hh2#9 → hh1#7: electron tự do", "hh2#15 → hh1#8: bạc ag", "hh1#15 → hh2#14: fe₂o₃", "hh1#8 → hh2#15: bạc ag", "hh2#2 → hh2#24: khu vực cathode"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
