@@ -291,7 +291,7 @@ const CHECKS = [
     coThang(q, "= " + vn(Q) + " J", vnf(m1, 2) + " · c · " + vn(dtD) + " = " + vn(m1 * dtD) + "c", "c = " + vn(Q) + " : " + vn(m1 * dtD) + " = " + vn(c) + " J/kg.K"); assert.equal(dapSo(q), "c = " + vn(c) + " J/kg.K."); } },
   { id: "vl1", has: "Trong lò của một xưởng kim hoàn", right: (q) => {
     const [m, tnc] = so(q.q, "xưởng kim hoàn, # kg bạc vừa nóng tới # °C"), [P] = so(q.q, "nhiệt lượng # J"), [lam] = so(q.q, "nóng chảy riêng của bạc là # J/kg"), Q = lam * m;
-    const [qa] = so(q.o[0], "thêm nhiệt lượng # kJ"), [ph, tb] = so(q.o[1], "Sau # phút nữa, bạc trong lò đã nóng hơn # °C"), [m2, ph2] = so(q.o[2], "Nếu khối bạc nặng # kg thì nó chảy lỏng hết sau gần # phút"), giay = (lam * m2) / P;
+    const [qa] = so(q.o[0], "thêm nhiệt lượng # kJ"), [ph, tb] = so(q.o[1], "Sau # phút nữa, bạc trong lò đã nóng hơn # °C"), [m2, ph2] = so(q.o[2], "Nếu khối bạc có khối lượng # kg thì nó chảy lỏng hết sau gần # phút"), giay = (lam * m2) / P;
     // ý c dùng thời gian của khối bạc trong đề cho khối nặng hơn: “gần n phút” là kém n phút dưới nửa phút
     const gan1 = (s, p) => s < p * 60 && s > p * 60 - 30; assert.ok(gan1(Q / P, ph2) && gan1(giay, 5)); coX(q, vn(lam * m2) + " J, mỗi giây nhận " + vn(P) + " J thì mất " + vn(giay) + " s, tức gần 5 phút");
     assert.ok(tb === tnc && /nội năng của bạc lớn hơn/.test(q.o[3])); coX(q, "Q = λm = " + sci(lam, 2) + " · " + vnf(m, 2) + " = " + vn(Q) + " (J)", vn(P) + " · 60 = " + vn(P * 60) + " (J)");

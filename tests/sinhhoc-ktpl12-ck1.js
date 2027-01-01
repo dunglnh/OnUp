@@ -457,7 +457,7 @@ CHECKS.push({ id: "shr", has: "Ba giống lúa P, Q, R", right: (q) => {
   ["có thể bắt nguồn từ DNA ti thể bị đột biến", "Hội chứng Leigh (thoái hoá thần kinh)"], // tr. 80
   ["Chị Hà mang gene ti thể bị đột biến", "Chị Lan"], // tr. 80, Hình 15.3: ti thể ở tế bào chất của trứng bỏ nhân
   ["bộ hài cốt nghi là của một nam liệt sĩ", "Em gái cùng mẹ khác cha"], // tr. 81: DNA ti thể nhận từ mẹ
-  ["thiếu enzyme G6PD", "kiểu gene thiếu enzyme gặp thức ăn có đậu tằm"], // tr. 84
+  ["thiếu enzyme G6PD", "Khôi có thể bị vỡ hồng cầu hàng loạt nếu ăn đậu tằm"], // tr. 84: kiểu gene giống Minh, chưa gặp yếu tố môi trường gây bệnh
   ["ảnh hưởng đến chiều cao của người nhiều hay ít", "Sinh đôi cùng trứng, mỗi người lớn lên ở một gia đình"] // tr. 84
 ].forEach(([has, da]) => CHECKS.push({ id: "shr", has, right: () => da }));
 

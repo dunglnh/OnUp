@@ -369,7 +369,7 @@ const CHECKS = [
   { id: "ls1", has: "Ngày Liên hợp quốc theo quyết định của Đại hội đồng", right: (q) => {
     const moc = docTruc(q.svg), m = moc.find((x) => x.nam === 1947); assert.ok(m, "trục có năm 1947");
     coX(q, "31 – 10 – 1947", "24 – 10 – 1945"); return "Mốc " + m.nhan; } },
-  { id: "ls2", has: "bốn năm mở đầu bốn giai đoạn mà ASEAN đã và đang trải qua", right: (q) => {
+  { id: "ls2", has: "bốn giai đoạn mà ASEAN đã và đang trải qua", right: (q) => {
     const moc = docTruc(q.svg), nam = Object.fromEntries(moc.map((m) => [m.nhan, m.nam]));
     assert.deepEqual(moc.map((m) => m.nam), GIAI_DOAN_ASEAN, "bốn mốc mở đầu bốn giai đoạn theo sách");
     const dai = [0, 1, 2].map((i) => GIAI_DOAN_ASEAN[i + 1] - GIAI_DOAN_ASEAN[i]), cua = (v) => GIAI_DOAN_ASEAN.filter((m) => m <= v).length - 1; // số năm ba giai đoạn đầu; giai đoạn có năm v
@@ -425,7 +425,7 @@ const CHECKS = [
   { id: "dl1", has: "tỉnh K có 800 nghìn lao động", right: (q) => {
     const [t0, p0] = so(q.q, "tỉnh K có # nghìn lao động, trong đó #% đã qua đào tạo"), [t1, p1] = so(q.q, "tỉnh có # nghìn lao động, #% đã qua đào tạo"), n1 = 2030, a = (t0 * p0) / 100, b = (t1 * p1) / 100, k = n1 - 2024, v = (b - a) / k;
     coX(q, `${vn(t0)} × ${vn(p0)} : 100 = ${vn(a)}`, `${vn(t1)} × ${vn(p1)} : 100 = ${vn(b)}`, `${vn(b)} − ${vn(a)} = ${vn(b - a)}`, `${vn(b - a)} : ${k} = ${vn(v)}`); return v; } },
-  { id: "dl1", has: "số dân thành thị, nông thôn của tỉnh P", right: (q) => {
+  { id: "dl1", has: "thành thị, nông thôn của tỉnh P thay đổi", right: (q) => {
     const c = docCot(q.svg, "Nghìn người"), nam = Object.keys(c).sort(), T = (n) => c[n]["Thành thị"], N = (n) => c[n]["Nông thôn"], S = (n) => T(n) + N(n), n0 = nam[0], n1 = nam[nam.length - 1];
     const [na] = y(q.o[0], /^Năm (\d{4}), cứ mười người dân của tỉnh P thì có ba người sống ở thành thị\.$/).slice(1).map(Number), [u, w, x] = y(q.o[3], /^Cứ theo nhịp của giai đoạn (\d{4}) – (\d{4}) thì đến năm (\d{4}) dân thành thị đông hơn dân nông thôn\.$/).slice(1).map(Number);
     assert.ok(/^Tính bình quân mỗi năm, dân thành thị tăng thêm nhiều nhất ở giai đoạn 2020 – 2024\.$/.test(q.o[1]) && /^Dân thành thị tăng thêm bao nhiêu thì dân nông thôn giảm đi bấy nhiêu\.$/.test(q.o[2]));
@@ -841,7 +841,7 @@ if (SACH.length) {
   assert.throws(() => docKhiHau(kh.replace(/<circle cx="56" cy="[\d.]+" r="3.5" fill="bad" stroke="none"\/>/, "")));
   assert.throws(() => docKhiHau(kh.replace('<text x="290" y="51" text-anchor="start" font-size="15">40</text>', '<text x="290" y="51" text-anchor="start" font-size="15">45</text>')));
   assert.throws(() => docMien(doi(hinh("cơ cấu lao động đang làm việc theo ba khu vực kinh tế"), "52", "57")));
-  assert.throws(() => docCot(doi(hinh("số dân thành thị, nông thôn của tỉnh P"), "520", "560"), "Nghìn người"));
+  assert.throws(() => docCot(doi(hinh("thành thị, nông thôn của tỉnh P thay đổi"), "520", "560"), "Nghìn người"));
   assert.throws(() => docCot(doi(hinh("số lao động đang làm việc và số lao động đã qua đào tạo của tỉnh N"), "710", "750"), "Nghìn người"));
   assert.throws(() => docDuong(doi(hinh("tỉ suất sinh thô và tỉ suất tử thô của tỉnh H"), "17,2", "19,2"), "‰"));
   const be = tim("cứ 100 bé gái thì có 115 bé trai"), cao = tim("bắt đầu ở độ cao bao nhiêu mét");

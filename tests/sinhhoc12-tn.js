@@ -255,7 +255,7 @@ const BAI_HOC = {
   nhieuDiem: "rút ngắn thời gian tái bản toàn bộ phân tử DNA", phienMaNhan: "nhân tế bào", alleleMoi: "làm xuất hiện các allele mới",
   luaVang: "chuyển gene từ loài khác vào cây lúa", thanhPhanNST: "DNA và protein histone", dongThuan: "cho từng giống tự thụ phấn qua nhiều thế hệ",
   soLuong: "do nhiều gene cùng quy định và dễ thay đổi theo môi trường", tuBoi: "tế bào to, cơ quan sinh dưỡng lớn, sinh trưởng mạnh",
-  nuoiDuong: "nuôi dưỡng, chăm sóc hợp với nhu cầu của giống", noiCongSinh: "vi khuẩn hiếu khí được tế bào nhân thực sơ khai thực bào",
+  nuoiDuong: "khẩu phần chưa đáp ứng nhu cầu của một giống lớn nhanh", noiCongSinh: "vi khuẩn hiếu khí được tế bào nhân thực sơ khai thực bào",
   anSinhVat: "sinh vật này ăn sinh vật khác", dongVatChat: "vật chất được sử dụng lại theo chu trình, năng lượng truyền một chiều", hoangMac: "hoang mạc",
   xeBuyt: "Đi xe buýt hoặc xe đạp thay cho xe máy cá nhân", huongNuoc: "hướng nước", ruotNon: "ruột non",
   sinhSan: { "Thuỷ tức có thể sinh sản vô tính bằng cách nảy chồi": true, "Ếch đồng thụ tinh trong": false, "sự thụ tinh thường diễn ra ở ống dẫn trứng": true, "Sinh sản vô tính tạo ra các cá thể con đa dạng": false }
@@ -519,7 +519,7 @@ const RIENG = {
       assert.ok(/đồng hợp lặn ab\/ab/.test(q.q)); return motCai(q, (o) => gan(phanTram(o) / 100, gt.ab * gt.ab)); } },
     { has: "cây tứ bội (4n)", right: () => BAI_HOC.tuBoi },
     { has: "do đột biến cấu trúc NST gây ra", right: (q) => motCai(q, (o) => { assert.ok(o in NGUYEN_NHAN, "chưa có " + o); return NGUYEN_NHAN[o] === "cấu trúc NST"; }) },
-    { has: "Một giống lợn có khả năng tăng cân nhanh", right: () => BAI_HOC.nuoiDuong },
+    { has: "nuôi một giống lợn nổi tiếng lớn nhanh", right: () => BAI_HOC.nuoiDuong },
     { has: "giả thuyết nội cộng sinh", right: () => BAI_HOC.noiCongSinh },
     { has: "Cây nắp ấm", right: () => BAI_HOC.anSinhVat },
     { has: "dòng vật chất khác dòng năng lượng", right: () => BAI_HOC.dongVatChat },
