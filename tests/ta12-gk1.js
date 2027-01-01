@@ -274,7 +274,7 @@ const dien = (q, o) => q.q.replace(/^[^.]*\. (?=[A-Z])/, (m) => (/^(Write|Fill)/
 // Unit 1: quá khứ đơn, quá khứ tiếp diễn (khung Remember! tr. 10). Hành động ngắn (NGAN) chỉ ở quá khứ đơn; mệnh đề while (hành động dài)
 // ở quá khứ tiếp diễn; when + hành động ngắn ở quá khứ đơn cắt ngang hành động dài (DAI) thì hành động dài ở quá khứ tiếp diễn; câu kể việc
 // đã qua không có thì hiện tại (hiện tại đơn, hiện tại tiếp diễn, hiện tại hoàn thành).
-const QKD = { "went off": "go off", slipped: "slip", saw: "see", heard: "hear", reached: "reach", started: "start", "fell asleep": "fall asleep",
+const QKD = { "went off": "go off", dropped: "drop", slipped: "slip", saw: "see", heard: "hear", reached: "reach", started: "start", "fell asleep": "fall asleep",
   finished: "finish", drove: "drive", repaired: "repair", had: "have", visited: "visit", hit: "hit", played: "play", watched: "watch",
   carried: "carry", taught: "teach", worked: "work", sang: "sing", set: "set", flew: "fly", hurt: "hurt", landed: "land", arrived: "arrive",
   "woke up": "wake up", "got married": "get married" };
@@ -283,7 +283,7 @@ const ING = { having: "have", carrying: "carry", slipping: "slip", cleaning: "cl
   playing: "play", watching: "watch", repairing: "repair", teaching: "teach", working: "work", singing: "sing", landing: "land", beating: "beat",
   dancing: "dance", "getting married": "get married" };
 // Mốc giờ cụ thể (At this time yesterday…) dùng quá khứ tiếp diễn; việc đã xong có năm (in 1965) dùng quá khứ đơn.
-const NGAN = ["go off", "slip", "see", "hurt", "hear", "reach", "start", "fall asleep", "finish", "visit", "hit", "land", "arrive", "wake up", "get married"];
+const NGAN = ["go off", "drop", "slip", "see", "hurt", "hear", "reach", "start", "fall asleep", "finish", "visit", "hit", "land", "arrive", "wake up", "get married"];
 const DAI = ["have", "carry", "clean", "iron", "get dark", "blow", "drive", "set", "fly", "play", "watch", "repair", "teach", "work", "sing", "beat", "dance"];
 const HIEN_TAI = /\b(has had|is having|teaches|has taught|is teaching|sets|sing|have been singing|are singing|works|has worked|is working|have flown|are flying)\b/;
 const menhDe = (s) => s.replace(/[.!?]$/, "").split(/,\s*| (?=(?:when|while|before|after|and then|and the) )/i).map((c) => c.trim()).filter(Boolean);
@@ -406,7 +406,7 @@ const CHECKS = [
   { has: "Our team's robot came second", right: (q) => motCum(q, DAP_VUI, "đáp lời niềm vui", DAP_VUI.concat(VUI)) },
   { has: "What might she say to express her pleasure?", right: (q) => motCum(q, VUI, "bày tỏ niềm vui", VUI.concat(DAP_VUI)) },
   { has: "“account”", right: (q) => NGHIA.account },
-  { has: "", order: "Le Minh Hieu was born", right: () => null },
+  { has: "", order: "The person I admire most is Le Minh Hieu", right: () => null },
   { has: "because of her ___ (determine)", right: (q) => q.ans[0] },
   { has: "very ___ (inspire)", right: (q) => q.ans[0] },
   // Unit 2

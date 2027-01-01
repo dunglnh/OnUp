@@ -258,7 +258,7 @@ const TIN_HIEU = [["Cáp UTP", "Dao động điện"], ["không dây", "Sóng v�
 const CHECKS = [
   /* Tin học */
   // Bài 3: tự luận, nối các thiết bị vào mạng gia đình (thiết bị không có Wi-Fi cắm cáp vào cổng LAN; đủ cổng LAN cho các thiết bị cắm cáp)
-  { id: "th1", has: "Nhà Minh dùng Internet cáp quang", essay: (q) => { coThang(q, "cáp mạng", "cổng LAN", "sóng Wi-Fi", "mở rộng phạm vi"); coX(q, "Bài gợi ý:", "cổng WAN");
+  { id: "th1", has: "Nhà Minh dùng Internet cáp quang", essay: (q) => { coThang(q, "cáp mạng", "cổng LAN", "sóng Wi-Fi", "mở rộng phạm vi"); coX(q, "Bài gợi ý:", "hai cổng LAN");
     const [lan] = so(q.q, "# cổng LAN"), cam = q.rubric.filter((r) => /cổng LAN/.test(r.c)).length;
     assert.ok(cam >= 2 && cam <= lan, "số thiết bị cắm cáp vào cổng LAN không quá số cổng LAN của router"); } },
   // Bài 2: tự luận, hai lợi ích và hai nguy cơ (kèm cách hạn chế) của ứng dụng trí tuệ nhân tạo chấm bài nói
@@ -276,9 +276,9 @@ const CHECKS = [
   { id: "cn1", has: "Ba bóng đèn loại 220 V – 100 W được mắc", right: (q) => { const sd = docBaPha(q.svg), [Ud, Up] = so(q.q, "#/# V"), [Uden] = so(q.q, "loại # V"), U = apDen(sd, Ud, Up);
     return q.o.map((o) => {
       if (o === "Ba bóng đèn được nối hình tam giác.") return cachNoi(sd) === "tam giác";
-      if (/^Mỗi bóng đèn chịu điện áp \d+ V, đúng định mức\.$/.test(o)) { const [u] = so(o, "điện áp # V"); return u === Uden && U.every((x) => x === u); }
+      if (o === "Dòng điện trong mỗi dây pha bằng dòng điện qua mỗi đèn.") return cachNoi(sd) !== "tam giác";
       if (o === "Nếu dây pha C bị đứt thì điện áp đặt vào Đ1 vẫn không đổi.") return !sd.tai[0].includes("C");
-      if (/^Muốn đèn sáng bình thường, cần nối mỗi đèn giữa một dây pha và dây O\.$/.test(o)) return Up === Uden;
+      if (/^Lúc vừa đóng điện, mỗi đèn tiêu thụ công suất lớn hơn \d+ W\.$/.test(o)) { const [P] = so(q.q, "– # W"), [moc] = so(o, "lớn hơn # W"); return U.every((u) => P * (u / Uden) ** 2 > moc); }
       return null; }); } },
   // Bài 4: cắt một trạm biến áp thì mất điện ở mọi nơi tiêu thụ nhận điện qua trạm đó (đọc sơ đồ)
   { id: "cn1", has: "phải cắt điện để sửa chữa", right: (q) => { const c = docCay(q.svg), t = c.tim(y(q.q, /Trạm ([\d,]+\/[\d,]+ kV) phải cắt điện/)[1]);
@@ -533,7 +533,8 @@ const CUM_CHUNG = new Set(["truyền dữ liệu", "một máy tính",
   "dây trung tính", "tải ba pha", "ba dây pha", "điện áp định", "áp định mức", "lưới truyền tải", "khu dân cư", "điện mặt trời", "pin tích năng",
   "tủ điện động", "điện động lực", "tủ động lực", "tủ chiếu sáng", "tủ khu vực", "các thiết bị"]);
 const DA_XEM = [];
-const DA_XEM_CHU_DE = [];
+// câu cuối kì I hỏi nhà bỏ ADSL, chuyển sang cáp quang thì phải thay thiết bị nào; hai câu này nói về loại modem, về tấm ảnh gửi qua modem
+const DA_XEM_CHU_DE = ["th1#10 → ck1-th1#6: modem", "th2#10 → ck1-th1#6: modem"];
 const boDau = (s) => String(s).normalize("NFC").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const TU_CHUNG_ = TU_CHUNG.map((p) => " " + boDau(p) + " ").sort((a, b) => b.length - a.length);
 const khongDau = nhoChuoi((s) => {

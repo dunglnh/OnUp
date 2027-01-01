@@ -946,7 +946,7 @@ const THEM_N = [
     return motLuaChon(q, (o) => o.startsWith("Lợn " + nen) && o.includes("chỉ tốn " + vn(fcr[nen]) + " kg")); } },
   { has: "thấy khói bốc lên từ trong rừng", right: (q) => chon(q, "Báo ngay cho chủ rừng") },
   { has: "vùng đệm của vườn quốc gia bàn kế hoạch bảo vệ rừng", right: (q) => traY(q, { "trồng cây lấy gỗ trong vườn nhà, ven đường": true, "phân khu bảo vệ nghiêm ngặt": false, "Trước mùa khô": true, "thả trâu bò": false }) },
-  { has: "Bốn khu cây giống lim xẹt", right: (q) => { const nam = { "Khu 2": so(q.q, "khu 2 ra hoa lần đầu cách đây # năm")[0], "Khu 3": so(q.q, "khu 3 cách đây # năm")[0], "Khu 4": so(q.q, "khu 4 cách đây hơn # năm")[0] }, c = Object.keys(nam).filter((k) => nam[k] >= 5 && nam[k] <= 10); assert.equal(c.length, 1); return laDung(q, c[0]); } },
+  { has: "Một khu rừng lim xẹt ra hoa lần đầu", right: (q) => { const [nam] = so(q.q, "ra hoa lần đầu cách đây # năm"); assert.ok(nam >= 5 && nam <= 10, "5–10 năm sau lần ra hoa đầu: giai đoạn thành thục"); return chon(q, "Giai đoạn thành thục"); } },
   // Bài 5: trồng bằng cây con tốn ít hạt, cây khoẻ, giảm số lần chăm sóc; gieo hạt thẳng thì hạt dễ bị côn trùng, chim, thú phá, tốn hạt
   { has: "định trồng lim xanh trên khu đồi", right: (q) => chon(q, "cây con", "cây khoẻ", "đỡ tốn hạt") },
   { has: "trồng 2 ha rừng keo", right: (q) => { const [ha] = so(q.q, "trồng # ha"), [md] = so(q.q, "mật độ # cây/ha"); coX(q, "= " + vn(ha * md) + " (cây)");
@@ -972,7 +972,7 @@ const THEM_N = [
   { has: "Một lô vaccine vô hoạt", right: (q) => chon(q, "gene của một kháng nguyên", "không có mầm bệnh") },
   { has: "bắt cá ngừ đại dương cỡ lớn", right: (q) => chon(q, "Câu tay") },
   { has: "Một tàu lưới kéo đánh cá", right: (q) => { const [v] = so(q.q, "tốc độ # km/giờ"), [t] = so(q.q, "mỗi mẻ dắt # giờ"), [a, b] = so(q.x, "chỉ dắt #–# giờ"); coX(q, "= " + vn(v * t) + " (km)"); assert.ok(t >= a && t <= b, "thời gian dắt lưới của đề trong khoảng của sách");
-    return traY(q, { "Mỗi mẻ, lưới được kéo đi": (o) => gan(so(o, "khoảng # km")[0], v * t), "vẫn tươi như cũ": (o) => so(o, "thành # giờ")[0] <= b, "mẻ sau nên đổi chỗ thả lưới": true, "chuyển sang bắt tôm": true }); } },
+    return traY(q, { "Mỗi mẻ, lưới được kéo đi": (o) => gan(so(o, "khoảng # km")[0], v * t), "vẫn tươi như cũ": (o) => so(o, "thành # giờ")[0] <= b, "mẻ sau nên đổi sang chỗ khác": true, "chuyển sang bắt tôm": true }); } },
 ];
 // dò lộ: các dòng đã xem tay (Phiên BS12-tn): thuật ngữ chung của bài ở câu hỏi về việc khác, không chỉ ra đáp án
 const THEM = soatThem({ BANKS, ma: "congnghe12-tn-them", muc: THEM_N, cumChung: [...CUM_CHUNG], daXem: [

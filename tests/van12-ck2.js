@@ -247,7 +247,7 @@ const CHECKS = [
     assert.ok(/Lần đầu tớ hình dung được/.test(q.q) && ["nhận thức", "giáo dục", "thẩm mĩ", "văn hoá"].every((g) => q.o.includes("Giá trị " + g)));
     return "Giá trị nhận thức"; } },
   { id: S.pool, has: "Con suối nhỏ hỏi biển", right: (q) => { assert.ok(/nằm thấp hơn mọi dòng sông/.test(q.q)); return motLuaChon(q, /khiêm nhường/); } },
-  { id: S.pool, has: "có một câu lấy ý thơ Lý Bạch mà không ghi chú gì", right: (q) => { assert.ok(/^Thời Lê/.test(q.q)); return motLuaChon(q, /^xem là thường/); } },
+  { id: S.pool, has: "có một câu lấy ý thơ Lý Bạch mà không ghi chú gì", right: (q) => { assert.ok(/^Thời Lê/.test(q.q)); return motLuaChon(q, /^coi là chuyện thường/); } },
   { id: S.pool, has: "bài viết về chợ phiên vùng cao", right: (q) => { assert.ok(/đánh số 1 nhỏ sau câu/.test(q.q) && /ghi ở cuối trang: «1\. /.test(q.q), "ghi chú có đánh số, đặt ở chân trang"); return q.o.find((o) => o === "Cước chú"); } },
   { id: S.pool, has: "Hạ có quyền tác giả đối với bài hát từ ngày nào", right: (q) => {
     // bảng giải thích thuật ngữ tr. 134: phát sinh khi tác phẩm được sáng tạo và thể hiện dưới một hình thức nhất định
@@ -259,7 +259,7 @@ const CHECKS = [
     const ok = q.o.filter((o) => o.includes(ng) && o.includes(bao)); assert.equal(ok.length, 1, "chỉ một dòng ghi đủ người chụp và nơi đăng"); return ok[0]; } },
   { id: S.pool, has: "Giải Nhất hôm nay là hậu quả", right: (q) => { // «hậu quả» chỉ kết quả xấu: sai ở cách dùng từ; bốn lựa chọn là bốn phương diện của chuẩn (tr. 114)
     assert.deepEqual([...q.o].sort(), ["Cách dùng từ", "Cách phát âm", "Cách viết chữ", "Cách đặt câu"].sort()); return "Cách dùng từ"; } },
-  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đủ: từ mới cần thiết, hợp quy định chung/) }
+  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đúng: từ mới, từ mượn cần thiết/) }
 ];
 function chu(q) { return [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c)).map(String); }
 let n = 0;

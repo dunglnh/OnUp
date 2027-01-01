@@ -470,7 +470,7 @@ const CHECKS = [
   { has: "", order: "Dear Editor,", right: (q) => { assert.ok(/^I am writing to\b/.test(q.o[1]) && /^I would be grateful\b/.test(q.o[q.o.length - 2]), "thư: lí do viết ở đầu, lời đề nghị ngay trước lời kết"); return null; } },
   { has: "", order: "Mai: Have you seen the video", right: (q) => { assert.ok(/\?$/.test(q.o[1]) && /^Mai: No\b/.test(q.o[2]), "câu hỏi của Nam được Mai trả lời ngay sau"); return null; } },
   // ôn Units 1–5
-  { has: "can learn ___ the ways", right: (q) => { assert.ok(VP_GOC.includes("learn " + VP.learn), "learn about có trong khung của sách"); assert.deepEqual(q.ans, [VP.learn]); return VP.learn; } },
+  { has: "can learn more ___ AI", right: (q) => { assert.ok(VP_GOC.includes("learn " + VP.learn), "learn about có trong khung của sách"); assert.deepEqual(q.ans, [VP.learn]); return VP.learn; } },
   { has: "Minh was recording a video", right: (q) => {
     assert.deepEqual(vai(trongNgoac(q.q).replace(/\. /, ", ")), { record: "QKTD", die: "QKD" }, "câu gốc: quay video là hành động dài");
     return motLuaChon(q, (o) => !loiQK(o).length && /^(While|When) /.test(o) && JSON.stringify(vai(o)) === JSON.stringify({ record: "QKTD", die: "QKD" }));

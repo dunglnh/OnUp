@@ -608,7 +608,7 @@ const CHECKS = [
   { has: "Đồ thị của hàm số nào dưới đây có tiệm cận đứng là đường thẳng x = 7?", right: (q) => theo(q, /^y = (.+)$/, (k) => tiemCan(hs(k[1])).dung.some((x) => eq(x, F(7)))) },
   { has: "Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số y = (x² − 1)/(x² − 3x + 2)", right: (q) => {
     const f = hamTrongDe(q, /hàm số y = (.+) là$/), t = tiemCan(f); assert.equal(t.xien, null); return theo(q, /^(\d+)$/, (k) => +k[1] === t.dung.length + (t.ngang ? 1 : 0)); } },
-  { has: "có tiệm cận xiên đi qua điểm A(2; 5)", right: (q) => {
+  { has: "có tiệm cận xiên đi qua điểm A(5; 5)", right: (q) => {
     const src = /hàm số y = (.+) \(m là tham số\)/.exec(q.q)[1], [X, Y] = /A\((.+); (.+)\)/.exec(q.q).slice(1).map(fr), ra = [];
     for (let m = -100; m <= 100; m++) { const f = hs(src, "x", { m: F(m) }), t = tiemCan(f).xien; if (deg(f.Q) >= 1 && t && eq(add(mul(t.m, X), t.c), Y)) ra.push(m); }
     assert.equal(ra.length, 1, "cần đúng một giá trị m"); return F(ra[0]); } },
@@ -618,7 +618,7 @@ const CHECKS = [
     const g = doc(q, docDoThi, "đồ thị"), f = hs("x³ − 3x − 1"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
     bacBa(g).forEach((c, i) => assert.ok(Math.abs(c - toNum(f.P[i] || F(0))) < 0.01, "đường cong không xác định đúng hàm bậc ba"));
     const n = demNghiem(rfSub(f, RF([F(1)])).P); return theo(q, /^(\d+)$/, (k) => +k[1] === n); } },
-  { has: "Cho hàm số y = (x² − 5x + 5)/(x − 1). Mỗi ý sau", right: (q) => tfTheo(q, (s) => menhDeHam(s, hamTrongDe(q, /y = (.+)\. Mỗi/))) },
+  { has: "Cho hàm số y = (x² − 3x)/(x + 1). Mỗi ý sau", right: (q) => tfTheo(q, (s) => menhDeHam(s, hamTrongDe(q, /y = (.+)\. Mỗi/))) },
   { has: "Số chim của một loài", right: (q) => {
     const P = hamTrongDe(q, /P\(t\) = (.+?) \(con\)/, "t"), t = tiemCan(P);
     assert.ok(bienThien(P).every((k) => toNum(k.b) <= 0 || k.s < 0), "số chim giảm dần khi t ≥ 0");
@@ -932,7 +932,7 @@ assert.deepEqual(loCD.lo, [], "lộ đáp án giữa câu cùng chủ đề củ
   assert.deepEqual(thuLo([tim("Lượng nước trong bể ở phút thứ t"), gia(khac, "Có 35 sản phẩm, x = 35x + 1.")]), []);
   assert.deepEqual(thuLo([tim("Tính khoảng cách giữa hai điểm cực trị"), gia(khac, "Kết quả ≈ 8,25.")]), ["8,25"]);
   assert.deepEqual(thuLo([tim("đạt cực tiểu tại x = 4. Tìm m."), gia(khac, "Khi đó m = −23 thì")]), ["−23"]);
-  assert.deepEqual(thuLo([tim("eˣ đạt cực tiểu tại điểm nào"), gia(khac, "Điểm x = 6 là")]), ["x = 6"]); }
+  assert.deepEqual(thuLo([tim("eˣ đạt cực tiểu tại điểm nào"), gia(khac, "Điểm x = 9 là")]), ["x = 9"]); }
 
 /* ---------- câu không trùng câu cùng chủ đề của kho cuối kì I, đề thi thử: đề bài, chuỗi 6 từ của đề bài (bỏ cụm chung của môn), đáp án ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");

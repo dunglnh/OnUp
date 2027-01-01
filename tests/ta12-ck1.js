@@ -204,11 +204,12 @@ const daTinh = new Set();
 kho.filter((q) => q.topic === "Pronunciation").forEach((q) => {
   daTinh.add(q); n++;
   if (/NOT stressed in connected speech/.test(q.q)) {
-    // Unit 4: đúng một lựa chọn là từ ngữ pháp (ở đây là trợ động từ: có quá khứ phân từ theo sau), các lựa chọn đều có trong câu
+    // Unit 4: đúng một lựa chọn là từ ngữ pháp (liên từ and; trợ động từ thì có quá khứ phân từ theo sau), các lựa chọn đều có trong câu
     const c = trongNgoac(q.q), w = c.toLowerCase().replace(/[.,!?]/g, "").split(" ");
     q.o.forEach((o) => assert.ok(w.includes(o), `“${o}” không có trong câu: ` + ten.get(q)));
     const d = q.o.filter((o) => TU_NGU_PHAP.has(o)); assert.deepEqual(d, [q.o[0]], "đúng một lựa chọn là từ ngữ pháp: " + ten.get(q));
-    assert.ok(Object.values(PP).includes(w[w.indexOf(q.o[0]) + 1]), "trợ động từ có quá khứ phân từ theo sau: " + ten.get(q));
+    const i = w.indexOf(q.o[0]);
+    assert.ok(q.o[0] === "and" ? i > 0 && i < w.length - 1 : Object.values(PP).includes(w[i + 1]), "liên từ and nối hai phần, trợ động từ có quá khứ phân từ theo sau: " + ten.get(q));
     return;
   }
   if (/auxiliary or modal verb usually stressed/.test(q.q)) {
@@ -276,7 +277,7 @@ const vai = (s) => { const r = {}; menhDe(s).forEach((c) => { const d = dongTu(c
 // chung chung; danh từ đếm được số ít chưa xác định (hour, certificate) cần a / an, theo âm đầu ghi ở AM_DAU (không đoán theo chữ cái).
 const TEN = ["indian ocean", "united kingdom", "united states", "ha noi", "hoi an", "mount fuji", "da nang", "viet nam"];
 const THE = ["indian_ocean", "philippines", "united_kingdom", "united_states", "nile", "moon", "world", "violin", "guitar"];
-const ZERO = ["japan", "egypt", "ha_noi", "hoi_an", "mount_fuji", "globalisation", "elephants", "canada"];
+const ZERO = ["japan", "egypt", "africa", "london", "ha_noi", "hoi_an", "mount_fuji", "globalisation", "elephants", "canada"];
 const BAT_DINH = ["hour", "up-to-date"];
 const AM_DAU = { hour: "nguyên âm", "up-to-date": "nguyên âm", united_kingdom: "phụ âm", university: "phụ âm", school: "phụ âm", documentary: "phụ âm" };
 const tachTu = (s) => TEN.reduce((a, t) => a.split(t).join(t.replace(" ", "_")), " " + s.toLowerCase().replace(/[“”".,;:!?()]/g, " ") + " ").split(/\s+/).filter(Boolean);
@@ -378,16 +379,16 @@ const CHECKS = [
   { has: "Is each sentence grammatically correct?", unit: 2, right: (q) => q.o.map((o) => !loiMaoTu(o).length) },
   { has: "travelled to the Japan", right: (q) => kiemLoi(q, loiMaoTu, "Japan", "travelled to Japan") },
   { has: "It took us ___ hour", right: (q) => motLuaChon(q, (o) => !loiMaoTu(dien(q, o.replace("– (no article)", ""))).length) },
-  { has: "about ___ Egypt and ___ Nile", right: (q) => motLuaChon(q, (o) => { const [a, b] = o.split(" / ").map((x) => (x === "–" ? "" : x)); return !loiMaoTu(trongNgoac(q.q).replace("___", a).replace("___", b)).length; }) },
+  { has: "about ___ Africa and ___ Nile", right: (q) => motLuaChon(q, (o) => { const [a, b] = o.split(" / ").map((x) => (x === "–" ? "" : x)); return !loiMaoTu(trongNgoac(q.q).replace("___", a).replace("___", b)).length; }) },
   { has: "Which sentence uses articles correctly?", right: (q) => motLuaChon(q, (o) => !loiMaoTu(o).length) },
   { has: "Thanks to the globalisation", right: (q) => kiemLoi(q, loiMaoTu, "globalisation", "Thanks to globalisation, young people can now enjoy") },
   // Unit 3
-  { has: "apologised ___ wrapping", right: (q) => { assert.deepEqual(loiGioiTu(dien(q, q.ans[0])), []); return VP.apologised; } },
+  { has: "apologised ___ the amount of plastic", right: (q) => { assert.deepEqual(loiGioiTu(dien(q, q.ans[0])), []); return VP.apologised; } },
   { has: "Is each sentence grammatically correct?", unit: 3, right: (q) => q.o.map((o) => !loiGioiTu(o).length) },
   { has: "depends ___ the students", right: (q) => motLuaChon(q, (o) => !loiGioiTu(dien(q, o)).length) },
   { has: "Our school has banned plastic straws. This", right: (q) => motLuaChon(q, whichCaCau) },
   { has: "", order: "My neighbours", right: (q) => { assert.ok(whichCaCau(q.o.join(" ")), "mệnh đề which chỉ cả câu"); return null; } },
-  { has: "that encourages people to reuse", right: (q) => kiemLoi(q, (s) => (whichCaCau(s) ? [] : ["dùng , which"]), "which encourages", "…, which encourages people to reuse things.") },
+  { has: "which it encourages people to reuse", right: (q) => kiemLoi(q, (s) => (whichCaCau(s) ? [] : ["dùng , which, không thêm it"]), "which encourages", "…, which encourages people to reuse things.") },
   // Unit 4
   { has: "have been getting ___", right: (q) => motLuaChon(q, (o) => ssKep(dien(q, o))) },
   { has: "___ we leave home, the longer", right: (q) => motLuaChon(q, (o) => ssKep(dien(q, o))) },

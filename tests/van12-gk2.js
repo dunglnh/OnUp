@@ -130,7 +130,7 @@ const CHECKS = [
   { id: S.pool, has: "Từ ngữ nào điền vào chỗ trống thì câu văn bác bỏ dứt khoát nhất", right: (q) => {
     // bốn cụm cùng làm câu phủ định; chỉ một cụm phủ định hẳn (khung tr. 27), ba cụm kia nói mức hiếm hoặc nghi ngờ
     q.o.forEach((o) => assert.ok(/^«[^»]+»$/.test(o), "lựa chọn là một cụm từ: " + o));
-    assert.ok(q.o.slice(1).every((o) => /^«(chưa chắc|ít khi|không mấy khi|hiếm khi)»$/.test(o)), "lựa chọn sai: mức hiếm, nghi ngờ");
+    assert.ok(q.o.slice(1).every((o) => /^«(chưa chắc|khó mà|ít khi|không mấy khi|hiếm khi|không phải lúc nào cũng)»$/.test(o)), "lựa chọn sai: mức hiếm, nghi ngờ");
     return motLuaChon(q, /^«(không hề|chẳng hề|chẳng bao giờ|chưa bao giờ|chưa từng)»$/, "từ ngữ phủ định hẳn");
   } },
   { id: S.pool, has: "chứ không phải những lời khen ngọt ngào", right: (q) => {

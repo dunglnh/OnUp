@@ -552,9 +552,9 @@ const CHECKS = [
     return m[0][1]; } },
   { has: "Nên hiểu câu nói ấy thế nào", right: (q) => {
     assert.ok(co(q, "«Mặt ngoài là may cho người ta ngắm. Mặt trong mới cho biết người thợ là ai.»") && co(q, "chính cách ta làm phần khuất ấy") && khongCo(q, "thêu"), "mặt trong là phần khuất, cho biết ta là người thế nào; văn bản không nói tới thêu tên");
-    return motLuaChon(q, /^Phần khuất mới làm lộ tay nghề/); } },
+    return motLuaChon(q, /^Phần khuất mới cho thấy tay nghề/); } },
   { has: "Văn bản nhắc tới lời nói, cách nghĩ của nhiều người", right: (q) => tf(q, [
-      [/chỉ nghĩ tới mặt ngoài của chiếc áo/, co(q, "«Có ai mặc áo lộn trái ra đường đâu mà bà xem?»")],
+      [/mặt trong chiếc áo không đáng xem/, co(q, "«Có ai mặc áo lộn trái ra đường đâu mà bà xem?»")],
       [/chê những bạn trẻ/, !co(q, "ai chẳng mong được người khác nhìn thấy. Điều ấy không có gì sai.")],
       [/«có ai thấy đâu» là cách nghĩ của người làm qua loa/, co(q, "một người tặc lưỡi «có ai thấy đâu» rồi làm qua loa")],
       [/lượng sức mình với việc giấu chỗ làm ẩu/, co(q, "Cái trước là lượng sức mình. Cái sau là lừa người, và lừa cả mình.")]]) },
@@ -582,7 +582,7 @@ const CHECKS = [
   { has: "Nguyên tắc «phục chế là trả lại, không phải vẽ thêm»", right: (q) => {
     const d = doanVan(q).find((x) => x.includes("phục chế là trả lại, không phải vẽ thêm"));
     assert.ok(d && d.includes("Chỗ nào không có căn cứ, anh để mờ và báo lại cho gia đình"), "nguyên tắc nằm cùng đoạn với việc để mờ chỗ không có căn cứ");
-    assert.ok(co(q, "độ phân giải cao") && co(q, "chổi lông mềm") && co(q, "giấy tốt"), "ba lựa chọn sai là việc có trong văn bản nhưng thuộc kĩ thuật quét, làm sạch, in ảnh");
+    assert.ok(co(q, "luôn đeo găng") && co(q, "chổi lông mềm") && co(q, "giấy tốt"), "ba lựa chọn sai là việc có trong văn bản nhưng thuộc cách cầm, làm sạch, in ảnh");
     return motLuaChon(q, /^Để mờ chỗ không có căn cứ/); } },
   { has: "hãy cho biết từng ý dưới đây đúng hay sai", right: (q) => tf(q, [
     [/vá nền trời, bức tường khó hơn vá gương mặt/, !(co(q, "Nền trời, bức tường, vạt áo đều làm khá nhanh. Gương mặt thì khác") && co(q, "người trong ảnh đã thành người lạ"))],
@@ -592,7 +592,7 @@ const CHECKS = [
   { has: "Chuyện bức ảnh năm người đứng dưới gốc đa", right: (q) => {
     assert.ok(co(q, "Ảnh sáng rõ trở lại, từng nếp áo cũng hiện ra, nhưng cả nhà không còn ai biết hai người đứng bên trái là ai") && co(q, "«Còn cái tên thì chỉ người trong nhà mới trả lại được, mà phải hỏi khi ông bà còn kể được.»"), "ảnh rõ lại mà không ai nhớ tên người trong ảnh");
     assert.ok(["ngoài trời", "đông người", "từ chối"].every((x) => khongCo(q, x)), "văn bản không so ảnh ngoài trời với ảnh trong nhà, không khuyên từ chối ảnh đông người; ảnh rõ mà không ai nhận ra nên ảnh rõ chưa chắc dễ nhận ra");
-    return motLuaChon(q, /^Có những điều kĩ thuật không khôi phục được/); } },
+    return motLuaChon(q, /^Có những điều mà kĩ thuật không trả lại được/); } },
   { has: "đã sửa ảnh cũ thì nên thêm vào những thứ cho đẹp", right: (q) => { co(q, "Nguyên tắc của nghề gói trong một câu: phục chế là trả lại, không phải vẽ thêm."); return null; } },
   { has: "tìm hiểu và lưu giữ kí ức gia đình", right: (q) => { co(q, "ảnh cưới của ông bà"); return null; } },
   { has: "So sánh, đánh giá hai đoạn thơ viết về người lính", right: (q) => {
@@ -744,16 +744,16 @@ const THEM_V = [
   { has: "diễn biến truyện «Hòn đá ở khúc cua»", right: (q, H) => tf(q, [
     [/Xe vừa nổ máy, Lực đã nhớ ra/, !truoc(H, "– Hòn đá đâu?", "Lực ngớ ra.")],
     [/nhanh nhẹn khác hẳn/, coV(H, "lần nào xuống xe bác cũng phải vịn cửa", "chạy như một thanh niên")],
-    [/bắt Lực hứa/, !coV(H, "Bác không kể tiếp. Lực cũng không dám hỏi.")],
+    [/dặn cánh lái xe phải chạy thật chậm/, !coV(H, "Ông dặn cánh lái xe đúng một câu: «Dùng xong thì trả nó về chỗ cũ.»")],
     [/vẫn còn ở khúc cua/, coV(H, "Ông mất đã chín năm. Hòn đá vẫn ở đó", "«Dùng xong thì trả nó về chỗ cũ.»")]]) },
-  { has: "Lực xin dừng xe một phút để kê lại hòn đá cho chắc", right: (q, H) => { coV(H, "gạt lớp lá rụng phủ trên hòn đá, kê lại cho chắc", "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
+  { has: "Lực xin dừng xe một phút, kê lại hòn đá cho chắc", right: (q, H) => { coV(H, "gạt lớp lá rụng phủ trên hòn đá, kê lại cho chắc", "như chờ xem ai sắp đi lên", "Lực leo vội vào ca bin"); return motLuaChon(q, /^Cậu bắt đầu nghĩ tới những người đi sau/); } },
   // bài thơ «Nhịp cầu của bố»
   { has: "xếp «Nhịp cầu của bố» vào thể thơ tự do", right: (q, H) => { const dong = H.doan.split("\n").map((l) => l.trim()).filter(Boolean), dd = dong.map((l) => tieng(l).length);
     // số tiếng của ba dòng lời giải dẫn ra: ba, bốn, tám tiếng; ở 360px dòng dài quá 36 kí tự thì rớt chữ
     assert.deepEqual(["Con nhìn xuống", "Năm con lên sáu", "mười hai năm chưa phải vá chỗ nào."].map((l) => dd[dong.indexOf(l)]), [3, 4, 8], "số tiếng của ba dòng dẫn trong lời giải");
     assert.deepEqual(dong.filter((l) => l.length > 36), [], "dòng thơ dài quá 36 kí tự");
     assert.ok(new Set(dd).size >= 5, "số tiếng các dòng khác nhau"); return motLuaChon(q, /^Các dòng dài ngắn khác nhau/); } },
-  { has: "chỉ còn được ___ nhớ tới", right: (q, H) => motCho(H, /chỉ ([\p{L} ]+?) còn nhớ\nnhững đôi vai đã đi qua nắng/gu) },
+  { has: "thư bố gửi về mỏng như ___", right: (q, H) => motCho(H, /Thư bố về mỏng như ([\p{L} ]+?)\n/gu) },
   { has: "«giận bữa cơm thừa một chiếc bát»", right: (q, H) => { coV(H, "con chẳng viết thư,\ngiận bữa cơm thừa một chiếc bát"); assert.ok(!/mẹ/.test(H.doan), "bài thơ không nhắc tới mẹ"); return motLuaChon(q, /^Tủi và nhớ/); } },
   { has: "hình ảnh, từ ngữ của bài thơ «Nhịp cầu của bố»", right: (q, H) => tf(q, [
     [/đo quãng đời lớn lên/, coV(H, "Con đếm tuổi bằng những cây cầu")],
@@ -769,12 +769,14 @@ const THEM_V = [
       [/theo thứ tự trước sau/, moc.every((x, i) => !i || x > moc[i - 1])],
       [/nâng niu đàn ong/, coV(H, "tay nhẹ như người đắp chăn cho trẻ")],
       [/lời cu Bin nhắn cho bố mẹ/, !coV(H, "Trên chuyến xe về, tôi cứ nghĩ mãi")],
-      [/người thợ làm thuê/, !(coV(H, "Tôi xin theo vợ chồng anh Khoan một chuyến", "Chín năm nay, nhà của họ"))]]); } },
+      [/người thợ được vợ chồng anh Khoan thuê/, !coV(H, "Tôi xin theo vợ chồng anh Khoan một chuyến")]]); } },
   { has: "Câu hỏi của cu Bin", right: (q, H) => { coV(H, "ở với bà ngoại", "Nó học địa lí bằng những mùa hoa."); return motLuaChon(q, /^Cậu sống xa bố mẹ/); } },
   { has: "«bỗng thấy nó nặng»", right: (q, H) => { assert.ok(truoc(H, "Cả đời một con ong thợ chỉ gom được chưa tới một phần mười thìa cà phê mật", "bỗng thấy nó nặng"), "người viết nghe về công của con ong rồi mới thấy giọt mật nặng"); return motLuaChon(q, /^Người viết nghĩ tới công sức cả đời/); } },
   { has: "Bài kí khép lại bằng ý", right: (q, H) => { assert.ok(coV(H, "hết vải lại nhãn, hết nhãn lại tràm, cà phê, bạc hà") && /không nở hoa\.$/.test(H.doan), "hết mùa hoa này đến mùa hoa khác; câu trích là câu cuối bài"); return motLuaChon(q, /^Tháng nào cũng có một miền quê vào mùa đẹp/); } },
 ];
-const THEM = soatThem({ BANKS, ma: "van12-tn-them", muc: THEM_V, tho: { "qua-cau": "tu-do" }, daXem: [] });
+const THEM = soatThem({ BANKS, ma: "van12-tn-them", muc: THEM_V, tho: { "qua-cau": "tu-do" }, daXem: [
+  // «lá thư» trong bài thơ của Đề 3 không dính gì tới hình ảnh so sánh ở câu điền «mỏng như ___»
+  "van12-tn-de3#1 → van12-tn-them#7: lá", "van12-tn-de3#2 → van12-tn-them#7: lá", "van12-tn-de3#3 → van12-tn-them#7: lá", "van12-tn-de3#4 → van12-tn-them#7: lá", "van12-tn-de3#5 → van12-tn-them#7: lá"] });
 
 /* ---------- không chép sách: so với chữ OCR (bỏ dấu, gộp nguyên âm), nếu có OnUp-Book ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");

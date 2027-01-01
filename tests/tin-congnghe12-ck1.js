@@ -523,8 +523,8 @@ const CHECKS = [
     const cung = s.noi(s.K[0][s.vt.K1], s.K[1][s.vt.K2]);
     return (sang ? "Sáng" : "Tắt") + ", vì hai lưỡi gạt " + (cung ? "cùng nối vào một dây nối" : "nối vào hai dây nối khác nhau"); } },
   // Bài 10: tự luận, tìm chỗ hỏng và sửa mạch đèn cầu thang (Phiên RS12-2)
-  { id: "cn1", has: "công tắc ở tầng 2 gạt kiểu gì đèn cũng không đổi", essay: (q) => {
-    coThang(q, "công tắc ba cực ở tầng 2", "aptomat", "thử hết điện", "cực giữa", "gạt thử ở cả hai chỗ"); coX(q, "Bài gợi ý:", "lần gạt nào đèn cũng phải đổi trạng thái"); } },
+  { id: "cn1", has: "gạt kiểu gì đèn cũng không đổi", essay: (q) => {
+    coThang(q, "công tắc ba cực ở tầng 2", "aptomat", "thử hết điện", "cực giữa", "gạt thử ở cả hai chỗ"); coX(q, "Bài gợi ý:", "đứng ở tầng nào cũng bật, tắt được đèn"); } },
   // Bài 12: điện năng tiết kiệm = số bóng × công suất giảm × thời gian
   { id: "cn1", has: "thay 12 bóng đèn huỳnh quang", right: (q) => { const [n, P1, n2, P2] = so(q.q, "thay # bóng đèn huỳnh quang # W bằng # bóng đèn LED # W"), [t] = so(q.q, "bật # giờ");
     assert.equal(n, n2); assert.ok(DIEN_NANG.test(q.q), "đề ghi sẵn cách tính điện năng"); return (n * (P1 - P2) * t) / 1000; } },
@@ -557,7 +557,7 @@ const CHECKS = [
     assert.ok(q.q.includes("Giả định giá điện") && DIEN_NANG.test(q.q), "đề ghi sẵn giá điện giả định, cách tính điện năng"); return P * h * d * (g1 - g2); } },
   /* ===== câu riêng của Phiên BS12-hk1 ===== */
   // Bài 7: chú thích <!-- … --> không hiện ra trang; các lựa chọn khác là phần tử có chữ hiện ra
-  { id: "thr", has: "để lại một lời nhắc trong tệp HTML", right: (q) => { const la = /^<!-- ([^<>]+) -->$/, c = q.o.filter((o) => la.test(o)); assert.equal(c.length, 1);
+  { id: "thr", has: "để lại một lời nhắc cho người sửa trang sau này", right: (q) => { const la = /^<!-- ([^<>]+) -->$/, c = q.o.filter((o) => la.test(o)); assert.equal(c.length, 1);
     q.o.filter((o) => !la.test(o)).forEach((o) => assert.deepEqual(chuHien(docHtml(o)), [/^</.test(o) ? la.exec(c[0])[1] : o], "phần tử hiện đúng lời nhắc: " + o)); return c[0]; } },
   // Bài 10: chỉ đường dẫn có giao thức, tên miền mới gắn cứng với tên miền cũ
   { id: "thr", has: "dời sang một tên miền mới", right: (q) => { assert.ok(/liên kết có href nào/.test(q.q)); const c = q.o.filter((o) => /^https?:\/\/[^/]+\//.test(o)); assert.equal(c.length, 1); return c[0]; } },
@@ -590,13 +590,13 @@ const CHECKS = [
 // câu của Phiên BS12-hk1 không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
 const KHOA = [
   ["thr", "Bài của bạn nào chắc chắn là siêu văn bản", "Bài của Hà: nháy vào một tên người thì mở trang viết về người đó"], // tr. 57: siêu liên kết
-  ["cnr", "không lắp trong bếp hay phòng khách", "Để người ghi số, kiểm tra không phải vào nhà"], // tr. 39: công tơ ở tủ điện ngoài trời, trước tủ điện tổng
+  ["cnr", "ít khi lắp bên trong nhà", "Để người ghi số, kiểm tra không phải vào nhà"], // tr. 39: công tơ ở tủ điện ngoài trời, trước tủ điện tổng
   ["cnr", "Tối nay đèn không sáng", "Bóng và công tắc của đèn"], // tr. 40: tủ điện nhánh cấp điện cho đèn, ổ cắm
-  ["cnr", "Dây chảy trong cầu dao nhà ông Sáu", "Dây đồng to không đứt khi dòng lớn quá mức, mạch không ngắt"], // tr. 44
+  ["cnr", "Dây chảy trong cầu dao nhà ông Sáu", "Khi dòng lớn quá mức, mạch không được ngắt"], // tr. 44
   ["cnr", "Hai cuộn dây điện lõi đồng", "Lõi to hơn, dùng được cho đồ điện mạnh hơn"], // tr. 46
   ["cnr", "hai công tắc hai cực mắc nối tiếp", "Tắt ở chỗ này thì chỗ kia không bật lại được đèn"], // tr. 50
   ["cnr", "chưa vặn bóng", "Dòng điện rất lớn chạy tắt qua chỗ chạm, dây dễ cháy"], // tr. 52: mạch không đoản mạch
-  ["cnr", "vỏ khác màu cho dây pha", "Để lúc sửa chữa nhận ra ngay từng loại dây"], // tr. 56
+  ["cnr", "ba dây có vỏ ba màu khác nhau", "Để phân biệt dây pha, dây trung tính, dây tiếp đất"], // tr. 56
   ["cnr", "Aptomat của nhà tắm", "Mạch đang rò hoặc chập: ngừng dùng, gọi thợ tới tìm"], // tr. 56
   ["cnr", "Khi kiểm tra và sửa chữa đồ điện", [false, true, true, true]], // tr. 57
   ["cnr", "Bớt dùng điện chưa hẳn là tiết kiệm", "Tối học bài nhờ ánh đèn hắt từ phòng khách"], // tr. 59
@@ -766,6 +766,8 @@ const DA_XEM = [
   "th2#2 → th1#4: ra quyết định",
   // Tin học (Phiên BS12-hk1): câu của Tuấn chỉ hỏi định dạng dữ liệu, có sẵn chữ “siêu văn bản” ở tên HTML, không nói cặp thẻ nào tạo siêu liên kết
   "thr#2 → th1#12: siêu văn bản",
+  // Công nghệ (Phiên RS12-2): tên ba loại dây có ở câu về sơ đồ nối đèn, về ổ cắm ba lỗ, bút thử điện; không câu nào nói tới màu vỏ dây
+  "cn2#6 → cnr#12: trung tính dây", "cn2#22 → cnr#12: dây tiếp đất", "cn2#23 → cnr#12: dây tiếp đất",
   // Công nghệ: tên nhóm nghề, thuật ngữ (lưới điện, đường dây 500 kV, nối hình sao, lưỡi gạt) ở câu khác ý; không câu nào nêu ý của đáp án
   "cn2#4 → cn1#3: vận hành điện",
   "cn1#3 → cn1#4: kĩ thuật viên",
