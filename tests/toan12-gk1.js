@@ -427,6 +427,7 @@ const menhDeHam = (s, f) => {
   if ((m = /^Đồ thị hàm số có (\S+) đường tiệm cận$/.exec(s))) return soTiemCan(f) === SO_CHU[m[1]];
   if ((m = /^Tập xác định của hàm số là ℝ \\ \{(.+)\}$/.exec(s))) { const xs = m[1].split("; ").map(fr); return lo(f).length === xs.length && xs.every((x) => lo(f).some((y) => eq(x, y))); }
   if ((m = /^Đồ thị hàm số nhận điểm \((.+); (.+)\) làm tâm đối xứng$/.exec(s))) { const [a, b] = tamDoiXung(f); return eq(a, fr(m[1])) && eq(b, fr(m[2])); }
+  if ((m = /^Đồ thị hàm số cắt trục hoành tại điểm có hoành độ bằng (.+)$/.exec(s))) return pEval(f.P, fr(m[1])).n === 0 && pEval(f.Q, fr(m[1])).n !== 0;
   if ((m = /^Đồ thị hàm số cắt trục tung tại điểm \(0; (.+)\)$/.exec(s))) return eq(rfEval(f, F(0)), fr(m[1]));
   throw new Error("không đọc được mệnh đề: " + s);
 };
@@ -469,14 +470,14 @@ const CHECKS = [
   { has: "có đạo hàm f′(x) = (x − 2)(x + 5) với mọi x ∈ ℝ", right: (q) => {
     const g = hamTrongDe(q, /f′\(x\) = (.+) với mọi/); return theo(q, /^(\(.+\))$/, (k) => { const [a, c] = khoang(k[1]); return dauTren(g, a, c) === -1; }); } },
   { has: "Cho hàm số y = x³ + 3x² − 45x + 1. Mỗi ý sau", right: (q) => tfTheo(q, (s) => menhDeHam(s, hamTrongDe(q, /y = (.+)\. Mỗi/))) },
-  { has: "Tìm giá trị cực tiểu của hàm số y = (x² − 2x + 9)/(x − 2)", right: (q) => motCucTri(hamTrongDe(q, /y = (.+)\.$/), "CT").y },
+  { has: "Tìm giá trị cực tiểu của hàm số y = (x² − 4x + 12)/(x − 3)", right: (q) => motCucTri(hamTrongDe(q, /y = (.+)\.$/), "CT").y },
   { has: "đồng biến trên khoảng (4; +∞)?", right: (q) => {
     const [, src, a] = /hàm số y = (.+) đồng biến trên khoảng \((\d+); \+∞\)/.exec(q.q); let n = 0;
     // y′ ≥ 0 với mọi x > a (đa thức bậc hai theo x, hệ số của x² dương: xét dày trên [a; a + 50])
     for (let m = 1; m <= 300; m++) { const d = rfDer(hs(src, "x", { m: F(m) })).P; let ok = true; for (let x = +a; x <= +a + 50; x += 0.01) if (pEvalF(d, x) < -1e-9) { ok = false; break; } if (ok) { assert.ok(m < 300, "tập giá trị m không bị chặn"); n++; } }
     return F(n); } },
-  { has: "đạt cực tiểu tại x = 2. Tìm m.", right: (q) => {
-    const src = /hàm số y = (.+) \(m là tham số\)/.exec(q.q)[1], x0 = F(2), ra = [];
+  { has: "đạt cực tiểu tại x = 4. Tìm m.", right: (q) => {
+    const src = /hàm số y = (.+) \(m là tham số\)/.exec(q.q)[1], x0 = fr(/đạt cực tiểu tại x = (\S+)\. Tìm m/.exec(q.q)[1]), ra = [];
     for (let m = -100; m <= 100; m++) { const d = rfDer(hs(src, "x", { m: F(m) })); if (pEval(d.P, x0).n === 0 && dau(d, sub(x0, F(1, 1000))) < 0 && dau(d, add(x0, F(1, 1000))) > 0) ra.push(m); }
     assert.equal(ra.length, 1, "cần đúng một giá trị m"); return F(ra[0]); } },
   // ===== Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số =====
@@ -488,14 +489,14 @@ const CHECKS = [
     const g = doc(q, docDoThi, "đồ thị"), f = hs("(x³ − 3x² − 9x + 3)/8"); assert.ok(khopDoThi(g, f, [F(-2), F(2)]), "đồ thị không khớp hàm số");
     dauMut(g, f, -2, 2); ngoaiDoan(g, -2, 2); ghiLoai("đồ thị bậc ba");
     return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), gtTrenDoan(f, F(-2), F(2)).max)); } },
-  { has: "Tìm giá trị lớn nhất của hàm số y = −x³ + 6x² − 9x + 15 trên đoạn", right: (q) => { const m = /y = (.+) trên đoạn \[(.+); (.+)\]/.exec(q.q); return gtTrenDoan(hs(m[1]), fr(m[2]), fr(m[3])).max; } },
-  { has: "Giá trị nhỏ nhất của hàm số y = x³ − 12x + 1 trên đoạn", right: (q) => { const m = /y = (.+) trên đoạn \[(.+); (.+)\]/.exec(q.q), g = gtTrenDoan(hs(m[1]), fr(m[2]), fr(m[3])); return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), g.min)); } },
+  { has: "Tìm giá trị lớn nhất của hàm số y = −x³ + 3x² + 9x − 4 trên đoạn", right: (q) => { const m = /y = (.+) trên đoạn \[(.+); (.+)\]/.exec(q.q); return gtTrenDoan(hs(m[1]), fr(m[2]), fr(m[3])).max; } },
+  { has: "Giá trị nhỏ nhất của hàm số y = x³ − 27x + 10 trên đoạn", right: (q) => { const m = /y = (.+) trên đoạn \[(.+); (.+)\]/.exec(q.q), g = gtTrenDoan(hs(m[1]), fr(m[2]), fr(m[3])); return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), g.min)); } },
   { has: "không vượt quá 10?", right: (q) => {
     const [, src, a, b, c] = /hàm số y = (.+) trên đoạn \[(.+); (.+)\] không vượt quá (\d+)\?/.exec(q.q); let n = 0;
     for (let m = 1; m <= 300; m++) if (cmp(gtTrenDoan(hs(src, "x", { m: F(m) }), fr(a), fr(b)).max, fr(c)) <= 0) { assert.ok(m < 300, "tập giá trị m không bị chặn"); n++; }
     return F(n); } },
   // ===== Bài 3. Đường tiệm cận của đồ thị hàm số =====
-  { has: "Tiệm cận đứng của đồ thị hàm số y = (2x + 1)/(x − 5)", right: (q) => { const t = tiemCan(hamTrongDe(q, /y = (.+) là đường thẳng/)); assert.equal(t.dung.length, 1); return theo(q, /^x = (.+)$/, (k) => eq(fr(k[1]), t.dung[0])); } },
+  { has: "Tiệm cận đứng của đồ thị hàm số y = (7x − 3)/(x + 11)", right: (q) => { const t = tiemCan(hamTrongDe(q, /y = (.+) là đường thẳng/)); assert.equal(t.dung.length, 1); return theo(q, /^x = (.+)$/, (k) => eq(fr(k[1]), t.dung[0])); } },
   { has: "Tiệm cận ngang của đồ thị hàm số đã cho là đường thẳng", right: (q) => {
     const b = doc(q, docBBT, "bảng biến thiên"), f = hs("(−6x + 3)/(x + 2)"); khopBBT(b, f, "bảng biến thiên"); ghiLoai("bảng biến thiên có ‖");
     return theo(q, /^y = (.+)$/, (k) => eq(fr(k[1]), tiemCan(f).ngang)); } },
@@ -536,8 +537,8 @@ const CHECKS = [
   // ===== Bài 5. Ứng dụng đạo hàm để giải quyết vấn đề thực tiễn =====
   { has: "Công thức tính vận tốc tức thời v(t) (m/s) của vật là", right: (q) => { const s = hamTrongDe(q, /s\(t\) = (.+?) \(mét\)/, "t"); return theo(q, /^v\(t\) = (.+)$/, (k) => rfEq(hs(k[1], "t"), rfDer(s))); } },
   { has: "Nhiệt độ của một lò nung", right: (q) => rfEval(rfDer(hamTrongDe(q, /T\(t\) = (.+?) \(°C\)/, "t")), fr(/tại thời điểm t = (\d+)/.exec(q.q)[1])) },
-  { has: "Vận tốc của xe nhỏ nhất tại thời điểm", right: (q) => {
-    const s = hamTrongDe(q, /s\(t\) = (.+?) \(mét\)/, "t"), v = rfDer(s), [, a, b] = /(\d+) ≤ t ≤ (\d+)/.exec(q.q).map(Number), A = F(a), B = F(b);
+  { has: "Vận tốc của đầu khắc nhỏ nhất tại thời điểm", right: (q) => {
+    const s = hamTrongDe(q, /s\(t\) = (.+?) \(mm\)/, "t"), v = rfDer(s), [, a, b] = /(\d+) ≤ t ≤ (\d+)/.exec(q.q).map(Number), A = F(a), B = F(b);
     const xs = [A, B, ...diemTH(v).filter((t) => cmp(t, A) > 0 && cmp(t, B) < 0)], t0 = xs.reduce((m, t) => (cmp(rfEval(v, t), rfEval(v, m)) < 0 ? t : m));
     assert.ok(eq(rfEval(v, t0), gtTrenDoan(v, A, B).min)); return theo(q, /^t = (.+)$/, (k) => eq(fr(k[1]), t0)); } },
   { has: "khúc gỗ hình nón", essay: (q) => {
@@ -561,7 +562,10 @@ const CHECKS = [
   { has: "Điểm cực tiểu của đồ thị hàm số đã cho là", right: (q) => {
     const b = doc(q, docBBT, "bảng biến thiên"), f = hs("2x³ − 15x² + 24x − 4"); khopBBT(b, f, "bảng biến thiên"); const c = motCucTri(f, "CT");
     return theo(q, /^\((.+); (.+)\)$/, (k) => eq(fr(k[1]), c.x) && eq(fr(k[2]), c.y)); } },
-  { has: "Hàm số y = x⁴ − 8x³ + 1 đạt cực tiểu tại điểm nào", right: (q) => { const c = motCucTri(hamTrongDe(q, /Hàm số y = (.+) đạt cực tiểu/), "CT"); return theo(q, /^x = (.+)$/, (k) => eq(fr(k[1]), c.x)); } },
+  { has: "eˣ đạt cực tiểu tại điểm nào dưới đây?", right: (q) => {
+    // y = p(x)eˣ: y′ = (p + p′)eˣ cùng dấu với p + p′; điểm cực tiểu là nơi p + p′ đổi dấu từ âm sang dương
+    const p = hamTrongDe(q, /Hàm số y = \((.+)\)eˣ đạt cực tiểu/), d = rfAdd(p, rfDer(p)), e = F(1, 1000), ct = nghiem0(d.P).filter((x) => dau(d, sub(x, e)) < 0 && dau(d, add(x, e)) > 0);
+    assert.equal(ct.length, 1, "cần đúng một điểm cực tiểu"); return theo(q, /^x = (.+)$/, (k) => eq(fr(k[1]), ct[0])); } },
   { has: "có giá trị cực đại là a và giá trị cực tiểu là b", right: (q) => {
     const c = cucTri(hamTrongDe(q, /Hàm số y = (.+) có giá trị/)), cd = [...new Set(c.filter((x) => x.loai === "CĐ").map((x) => fmtSo(x.y)))], ct = [...new Set(c.filter((x) => x.loai === "CT").map((x) => fmtSo(x.y)))];
     assert.ok(cd.length === 1 && ct.length === 1, "một giá trị cực đại, một giá trị cực tiểu"); return sub(fr(cd[0]), fr(ct[0])); } },
@@ -584,24 +588,24 @@ const CHECKS = [
       if ((m = /^f\((.+)\) > f\((.+)\)$/.exec(s))) { const G = pNguyenHam(d.P); return cmp(pEval(G, fr(m[1])), pEval(G, fr(m[2]))) > 0; }
       throw new Error("không đọc được mệnh đề: " + s); }); } },
   { has: "có bảng biến thiên trên khoảng (0; +∞)", right: (q) => {
-    const b = doc(q, docBBT, "bảng biến thiên"), f = hs("x + 4/x − 4");
+    const b = doc(q, docBBT, "bảng biến thiên"), f = hs("x + 16/x + 3");
     // trên khoảng (0; +∞): hàng x là 0, các điểm tới hạn dương, +∞; giá trị ở 0 là giới hạn bên phải
     const z = diemTH(f).filter((x) => toNum(x) > 0); assert.deepEqual(b.pts.map((p) => p.t), ["0", ...z.map(fmtSo), "+∞"]); assert.deepEqual(b.mark, ["", ...z.map(() => "0"), ""]);
     const ks = [F(0), ...z, Infinity]; b.sg.forEach((s, i) => assert.equal(s, dau(rfDer(f), giua(ks[i], ks[i + 1]))));
     assert.ok(khopGT(b.val[0][0], gioiHanLo(f, F(0), 1)) && khopGT(b.val[b.val.length - 1][0], gioiHanVC(f, 1)) && z.every((x, i) => khopGT(b.val[i + 1][0], rfEval(f, x))), "giá trị trong bảng khớp hàm số");
     const min = z.map((x) => rfEval(f, x)).reduce((m, y) => (cmp(y, m) < 0 ? y : m)); ghiLoai("bảng biến thiên trên khoảng");
-    return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), min)); } },
+    return theo(q, /^bằng (.+)$/, (k) => eq(fr(k[1]), min)); } },
   { has: "có f′(x) > 0 với mọi x thuộc khoảng (2; 6)", right: (q) => { const [, a, b] = /liên tục trên đoạn \[([^;]+); ([^\]]+)\]/.exec(q.q); assert.ok(/Giá trị lớn nhất/.test(q.q)); return theo(q, /^f\(([^()]+)\)$/, (k) => eq(fr(k[1]), fr(b)) && cmp(fr(b), fr(a)) > 0); } },
   { has: "Tìm giá trị nhỏ nhất của hàm số y = 2x³ − 3x² − 12x + 10 trên đoạn", right: (q) => { const m = /y = (.+) trên đoạn \[(.+); (.+)\]/.exec(q.q); return gtTrenDoan(hs(m[1]), fr(m[2]), fr(m[3])).min; } },
   { has: "Giá trị lớn nhất của hàm số y = (x − 1)/(x² + 3) trên ℝ bằng", right: (q) => {
     const f = hamTrongDe(q, /y = (.+) trên ℝ/), c = cucTri(f).filter((x) => x.loai === "CĐ"); assert.equal(lo(f).length, 0, "hàm số xác định trên ℝ");
     const max = c.map((x) => x.y).reduce((m, y) => (cmp(y, m) > 0 ? y : m)); assert.ok(cmp(max, tiemCan(f).ngang) > 0, "giá trị cực đại lớn hơn giới hạn ở vô cực");
     return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), max)); } },
-  { has: "2cos³x − 3cos²x + 4", right: (q) => { const src = /y = (.+)\.$/.exec(q.q)[1].replace(/cos³x/g, "t³").replace(/cos²x/g, "t²").replace(/cos x/g, "t"); return gtTrenDoan(hs(src, "t"), F(-1), F(1)).max; } },
+  { has: "Tìm giá trị nhỏ nhất của hàm số y = 2cos³x − 3cos²x + 10", right: (q) => { const src = /y = (.+)\.$/.exec(q.q)[1].replace(/cos³x/g, "t³").replace(/cos²x/g, "t²").replace(/cos x/g, "t"); return gtTrenDoan(hs(src, "t"), F(-1), F(1)).min; } },
   { has: "Tiệm cận ngang của đồ thị hàm số là đường thẳng", right: (q) => {
     const g = doc(q, docDoThi, "đồ thị"), f = hs("(3x − 6)/(x − 4)"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số"); khopTiemCan(g, f, "đồ thị"); ghiLoai("đồ thị phân thức có tiệm cận đứng, ngang");
     assert.equal(g.tcn.length, 1); return theo(q, /^y = (.+)$/, (k) => Math.abs(toNum(fr(k[1])) - g.tcn[0]) < 1e-6); } },
-  { has: "Đồ thị của hàm số nào dưới đây có tiệm cận đứng là đường thẳng x = 2?", right: (q) => theo(q, /^y = (.+)$/, (k) => tiemCan(hs(k[1])).dung.some((x) => eq(x, F(2)))) },
+  { has: "Đồ thị của hàm số nào dưới đây có tiệm cận đứng là đường thẳng x = 7?", right: (q) => theo(q, /^y = (.+)$/, (k) => tiemCan(hs(k[1])).dung.some((x) => eq(x, F(7)))) },
   { has: "Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số y = (x² − 1)/(x² − 3x + 2)", right: (q) => {
     const f = hamTrongDe(q, /hàm số y = (.+) là$/), t = tiemCan(f); assert.equal(t.xien, null); return theo(q, /^(\d+)$/, (k) => +k[1] === t.dung.length + (t.ngang ? 1 : 0)); } },
   { has: "có tiệm cận xiên đi qua điểm A(2; 5)", right: (q) => {
@@ -614,7 +618,7 @@ const CHECKS = [
     const g = doc(q, docDoThi, "đồ thị"), f = hs("x³ − 3x − 1"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
     bacBa(g).forEach((c, i) => assert.ok(Math.abs(c - toNum(f.P[i] || F(0))) < 0.01, "đường cong không xác định đúng hàm bậc ba"));
     const n = demNghiem(rfSub(f, RF([F(1)])).P); return theo(q, /^(\d+)$/, (k) => +k[1] === n); } },
-  { has: "Cho hàm số y = (x² + 2x + 2)/(x + 1). Mỗi ý sau", right: (q) => tfTheo(q, (s) => menhDeHam(s, hamTrongDe(q, /y = (.+)\. Mỗi/))) },
+  { has: "Cho hàm số y = (x² − 5x + 5)/(x − 1). Mỗi ý sau", right: (q) => tfTheo(q, (s) => menhDeHam(s, hamTrongDe(q, /y = (.+)\. Mỗi/))) },
   { has: "Số chim của một loài", right: (q) => {
     const P = hamTrongDe(q, /P\(t\) = (.+?) \(con\)/, "t"), t = tiemCan(P);
     assert.ok(bienThien(P).every((k) => toNum(k.b) <= 0 || k.s < 0), "số chim giảm dần khi t ≥ 0");
@@ -622,7 +626,8 @@ const CHECKS = [
     return t.ngang; } },
   { has: "Bảng biến thiên của hàm số bậc ba y = f(x) cho ở hình vẽ. Mỗi ý", right: (q) => {
     const b = doc(q, docBBT, "bảng biến thiên"), f = hs("x³ − 3x² − 9x + 5"); khopBBT(b, f, "bảng biến thiên"); return tfTheo(q, (s) => menhDeHam(s, f)); } },
-  { has: "Trong kinh tế, đạo hàm C′(x) được gọi là", right: (q) => { assert.ok(/C\(x\)/.test(q.q)); return theo(q, /^(.+)$/, (k) => k[1] === "chi phí biên"); } },
+  { has: "một xưởng mộc làm ra x cái bàn", right: (q) => { // C′(n) ≈ C(n + 1) − C(n): số tiền tốn thêm để làm cái thứ n + 1
+    const [, n_, v] = /Biết C′\((\d+)\) = (\d+)\./.exec(q.q); return theo(q, /^làm thêm cái bàn thứ (\d+) tốn thêm khoảng (\d+) nghìn đồng$/, (k) => +k[1] === +n_ + 1 && k[2] === v); } },
   { has: "Doanh thu (nghìn đồng) khi bán được x sản phẩm", right: (q) => rfEval(rfDer(hamTrongDe(q, /R\(x\) = (.+), 0/)), fr(/tại x = (\d+)/.exec(q.q)[1])) },
   { has: "Trong một lần chạy thử, vận tốc của một ô tô", right: (q) => rfEval(rfDer(hamTrongDe(q, /v\(t\) = (.+?) \(m\/s\)/, "t")), fr(/lúc t = (\d+)/.exec(q.q)[1])) },
   { has: "Một sân vận động gồm phần sân cỏ", essay: (q) => {
@@ -637,7 +642,7 @@ const CHECKS = [
     const b = doc(q, docBBT, "bảng xét dấu"), f = hs("(x² + 15)/(x − 1)"); khopBBT(b, f, "bảng xét dấu"); ghiLoai("bảng xét dấu có ‖");
     return theo(q, /^(\(.+\))$/, (k) => { const [a, c] = khoang(k[1]); return donDieuBang(b, a, c, 1); }); } },
   { has: "trên lưới ô vuông. Giá trị cực tiểu của hàm số đã cho bằng", right: (q) => {
-    const g = doc(q, docDoThi, "đồ thị"), f = hs("−x⁴/4 + 2x²"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
+    const g = doc(q, docDoThi, "đồ thị"), f = hs("−(x − 1)⁴/4 + 2(x − 1)²"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
     return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), motCucTri(f, "CT").y)); } },
   { has: "Điểm cực đại của đồ thị hàm số đã cho là", right: (q) => {
     const g = doc(q, docDoThi, "đồ thị"), f = hs("(2x³ + 3x² − 12x + 25)/9"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số"); const c = motCucTri(f, "CĐ");
@@ -666,7 +671,7 @@ const CHECKS = [
     const f = hamTrongDe(q, /y = (.+) trên khoảng/), z = diemTH(f).filter((x) => toNum(x) > 0); assert.equal(z.length, 1);
     assert.ok(gioiHanLo(f, F(0), 1) === Infinity && gioiHanVC(f, 1) === Infinity && dau(rfDer(f), giua(F(0), z[0])) < 0 && dau(rfDer(f), giua(z[0], Infinity)) > 0, "giảm rồi tăng trên (0; +∞)");
     return theo(q, /^(.+)$/, (k) => eq(fr(k[1]), rfEval(f, z[0]))); } },
-  { has: "Biết giá trị lớn nhất của hàm số y = x³ − 3x² + m trên đoạn [1; 3] bằng 7", right: (q) => {
+  { has: "Biết giá trị lớn nhất của hàm số y = 2x³ + 9x² − 24x + m trên đoạn [−1; 2] bằng 52", right: (q) => {
     const [, src, a, b, M] = /hàm số y = (.+) trên đoạn \[(.+); (.+)\] bằng (.+)\. Tìm/.exec(q.q), ra = [];
     for (let m = -100; m <= 100; m++) { const g = gtTrenDoan(hs(src, "x", { m: F(m) }), fr(a), fr(b)); if (eq(g.max, fr(M))) ra.push(g.min); }
     assert.equal(ra.length, 1, "cần đúng một giá trị m"); return ra[0]; } },
@@ -681,10 +686,7 @@ const CHECKS = [
       let m;
       if ((m = /^Khi m = (.+), đồ thị hàm số không có tiệm cận đứng$/.exec(s))) return tiemCan(fm(fr(m[1]))).dung.length === 0;
       if ((m = /^Khi m = (.+), đường thẳng x = (.+) là tiệm cận đứng của đồ thị hàm số$/.exec(s))) return tiemCan(fm(fr(m[1]))).dung.some((x) => eq(x, fr(m[2])));
-      if ((m = /^Với m ≠ (.+), đường thẳng y = (.+) là tiệm cận xiên của đồ thị hàm số$/.exec(s))) {
-        const h = hs(m[2]); let ok = true;
-        for (let k = -30; k <= 30; k++) { if (eq(F(k), fr(m[1]))) continue; const f = fm(F(k)), t = tiemCan(f).xien; if (!(deg(f.Q) >= 1 && t && rfEq(h, RF([t.c, t.m])))) ok = false; }
-        return ok; }
+      if ((m = /^Khi m = (.+), đường thẳng y = (.+) là tiệm cận xiên của đồ thị hàm số$/.exec(s))) { const f = fm(fr(m[1])), t = tiemCan(f).xien; return deg(f.Q) >= 1 && !!t && rfEq(hs(m[2]), RF([t.c, t.m])); }
       if ((m = /^Khi m = (.+), đồ thị hàm số có tiệm cận ngang$/.exec(s))) return !!tiemCan(fm(fr(m[1]))).ngang;
       throw new Error("không đọc được mệnh đề: " + s); }); } },
   { has: "hai đường nét đứt là các tiệm cận đứng và ngang của đồ thị. Công thức của f(x) là", right: (q) => {
@@ -696,10 +698,10 @@ const CHECKS = [
     // tiệm cận ngang y = a, tiệm cận đứng x = −c, giao điểm với trục tung (0; b/c)
     const a = g.tcn[0], c = -g.tcd[0], b = toNum(rfEval(f, F(0))) * c, dauSo = { a, b, c };
     return theo(q, /^(.+)$/, (k) => k[1].split(", ").every((t) => { const m = /^([abc]) ([<>]) 0$/.exec(t); assert.ok(m, "lựa chọn lạ " + t); return m[2] === ">" ? dauSo[m[1]] > 0 : dauSo[m[1]] < 0; })); } },
-  { has: "Phương trình |f(x)| = 1 có mấy nghiệm thực?", right: (q) => {
+  { has: "Phương trình |f(x)| = 2 có mấy nghiệm thực?", right: (q) => {
     const g = doc(q, docDoThi, "đồ thị"), f = hs("x³ − 3x² + 1"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
     bacBa(g).forEach((c, i) => assert.ok(Math.abs(c - toNum(f.P[i] || F(0))) < 0.01, "đường cong không xác định đúng hàm bậc ba"));
-    return F(demNghiem(rfSub(f, RF([F(1)])).P) + demNghiem(rfAdd(f, RF([F(1)])).P)); } },
+    const c = fr(/\|f\(x\)\| = (\d+)/.exec(q.q)[1]); return F(demNghiem(rfSub(f, RF([c])).P) + demNghiem(rfAdd(f, RF([c])).P)); } },
   { has: "là đồ thị của hàm số y = ax³ + bx² + cx + d (a, b, c, d là các số thực, a ≠ 0) trên lưới ô vuông. Mỗi ý", right: (q) => {
     const g = doc(q, docDoThi, "đồ thị"), f = hs("(−x³ + 3x² + 9x − 11)/8"); assert.ok(khopDoThi(g, f), "đồ thị không khớp hàm số");
     const h = bacBa(g); h.forEach((c, i) => assert.ok(Math.abs(c - toNum(f.P[i] || F(0))) < 0.01, "đường cong không xác định đúng hàm bậc ba"));
@@ -710,14 +712,16 @@ const CHECKS = [
       if (s === "Hai điểm cực trị của hàm số cùng dấu") { assert.equal(ct.length, 2); return toNum(ct[0].x) * toNum(ct[1].x) > 0; }
       if (s === "Tâm đối xứng của đồ thị nằm trên trục hoành") return toNum(y0) === 0 && Number.isFinite(toNum(x0));
       throw new Error("không đọc được mệnh đề: " + s); }); } },
-  { has: "Đại lượng V′(5) cho biết điều gì?", right: (q) => { assert.ok(/V\(t\) \(lít\) là lượng nước/.test(q.q)); return theo(q, /^(.+)$/, (k) => k[1] === "Tốc độ thay đổi của lượng nước tại thời điểm 5 phút"); } },
+  { has: "lượng pin còn lại của một điện thoại sau t giờ sử dụng", right: (q) => { // P′(a) = v là tốc độ thay đổi tức thời lúc a giờ: v < 0 thì đang giảm
+    const [, a, v] = /Biết P′\((\d+)\) = (−?\d+)\./.exec(q.q), t = toNum(fr(v));
+    return theo(q, /^Tại thời điểm (\d+) giờ, lượng pin đang (tăng|giảm) với tốc độ (\d+)%\/giờ$/, (k) => k[1] === a && k[2] === (t < 0 ? "giảm" : "tăng") && +k[3] === Math.abs(t)); } },
   { has: "Người ta bơm khí vào một quả bóng bay", right: (q) => {
     // V(r) = 4πr³/3: V′(r) = 4πr² (hệ số của π)
     assert.ok(/V\(r\) = 4πr³\/3/.test(q.q)); const r = fr(/khi bán kính bằng (\d+) cm/.exec(q.q)[1]), k = rfEval(rfDer(hs("4x³/3")), r);
     return theo(q, /^(\d+)π cm³\/cm$/, (m) => eq(fr(m[1]), k)); } },
   { has: "Lượng nước trong bể ở phút thứ t tính từ lúc mở van", right: (q) => rfEval(rfDer(hamTrongDe(q, /V\(t\) = (.+?) \(lít\)/, "t")), fr(/tại thời điểm t = (\d+)/.exec(q.q)[1])) },
-  { has: "Một trang sách hình chữ nhật có diện tích 600 cm²", right: (q) => {
-    const S = +/diện tích (\d+) cm²/.exec(q.q)[1], tb = +/Lề trên và lề dưới mỗi lề rộng (\d+) cm/.exec(q.q)[1], lr = +/lề trái và lề phải mỗi lề rộng (\d+) cm/.exec(q.q)[1];
+  { has: "Một tờ áp phích hình chữ nhật có diện tích 1 500 cm²", right: (q) => {
+    const S = +/diện tích (\d[\d ]*) cm²/.exec(q.q)[1].replace(/ /g, ""), tb = +/Lề trên và lề dưới mỗi lề rộng (\d+) cm/.exec(q.q)[1], lr = +/lề trái và lề phải mỗi lề rộng (\d+) cm/.exec(q.q)[1];
     // chiều rộng x, chiều dài S/x: phần in (x − 2·lr)(S/x − 2·tb)
     const A = hs("(x − a)(b/x − c)", "x", { a: F(2 * lr), b: F(S), c: F(2 * tb) }), z = diemTH(A).filter((x) => toNum(x) > 2 * lr); assert.equal(z.length, 1);
     assert.ok(dau(rfDer(A), giua(F(2 * lr), z[0])) > 0 && dau(rfDer(A), giua(z[0], Infinity)) < 0, "tăng rồi giảm"); return rfEval(A, z[0]); } },
@@ -793,7 +797,7 @@ hinh.forEach((q) => chuHinh(q.svg, q.q.slice(0, 40)));
   const tim = (has) => pool.questions.find((q) => q.q.includes(has));
   const q1 = tim("Điểm cực tiểu của đồ thị hàm số đã cho là");
   assert.throws(() => khopBBT(docBBT(q1.svg.replace(">−20<", ">−21<"), "thử"), hs("2x³ − 15x² + 24x − 4"), "thử"), /giá trị tại x = 4/);
-  const q2 = tim("Phương trình |f(x)| = 1 có mấy nghiệm thực?");
+  const q2 = tim("Phương trình |f(x)| = 2 có mấy nghiệm thực?");
   assert.equal(khopDoThi(docDoThi(q2.svg, "thử"), hs("x³ − 3x² + 2")), false);
   const q3 = tim("tiệm cận đứng và tiệm cận xiên của đồ thị. Tiệm cận xiên");
   assert.throws(() => khopTiemCan(docDoThi(q3.svg, "thử"), hs("(x² + 3x + 1)/(x − 1)"), "thử"), /tiệm cận xiên vẽ sai/);
@@ -927,8 +931,8 @@ assert.deepEqual(loCD.lo, [], "lộ đáp án giữa câu cùng chủ đề củ
   assert.deepEqual(thuLo([tim("Lượng nước trong bể ở phút thứ t"), gia(khac, "Ta được V′ = 35.")]), [35]);
   assert.deepEqual(thuLo([tim("Lượng nước trong bể ở phút thứ t"), gia(khac, "Có 35 sản phẩm, x = 35x + 1.")]), []);
   assert.deepEqual(thuLo([tim("Tính khoảng cách giữa hai điểm cực trị"), gia(khac, "Kết quả ≈ 8,25.")]), ["8,25"]);
-  assert.deepEqual(thuLo([tim("đạt cực tiểu tại x = 2. Tìm m."), gia(khac, "Khi đó m = −7 thì")]), ["−7"]);
-  assert.deepEqual(thuLo([tim("Hàm số y = x⁴ − 8x³ + 1 đạt cực tiểu tại điểm nào"), gia(khac, "Điểm x = 6 là")]), ["x = 6"]); }
+  assert.deepEqual(thuLo([tim("đạt cực tiểu tại x = 4. Tìm m."), gia(khac, "Khi đó m = −23 thì")]), ["−23"]);
+  assert.deepEqual(thuLo([tim("eˣ đạt cực tiểu tại điểm nào"), gia(khac, "Điểm x = 6 là")]), ["x = 6"]); }
 
 /* ---------- câu không trùng câu cùng chủ đề của kho cuối kì I, đề thi thử: đề bài, chuỗi 6 từ của đề bài (bỏ cụm chung của môn), đáp án ---------- */
 const BOOK = path.join(__dirname, "../../OnUp-Book");
