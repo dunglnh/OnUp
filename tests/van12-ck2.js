@@ -260,7 +260,7 @@ const CHECKS = [
     const ok = q.o.filter((o) => o.includes(ng) && o.includes(bao)); assert.equal(ok.length, 1, "chỉ một dòng ghi đủ người chụp và nơi đăng"); return ok[0]; } },
   { id: S.pool, has: "Giải Nhất hôm nay là hậu quả", right: (q) => { // «hậu quả» chỉ kết quả xấu: sai ở cách dùng từ; bốn lựa chọn là bốn phương diện của chuẩn (tr. 114)
     assert.deepEqual([...q.o].sort(), ["Cách dùng từ", "Cách phát âm", "Cách viết chữ", "Cách đặt câu"].sort()); return "Cách dùng từ"; } },
-  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đúng: thứ gì mới có thì cần từ mới, từ mượn/) }
+  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đúng: có cái mới cần gọi tên thì vẫn cần từ mới, từ mượn$/) }
 ];
 function chu(q) { return [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c)).map(String); }
 let n = 0;

@@ -166,7 +166,7 @@ const CHECKS_BS = [
   // Bài 4: truyện «Ông khách áo xanh»
   { has: "Chi tiết nào trong truyện là chi tiết kì ảo", right: (q) => { coDu(doan("ao-xanh"), "hạ lệnh đốn cả rừng lim làm cột", "viết một mạch đến canh ba", "Tháng tám, nước lũ từ trên nguồn đổ về", "hàng trăm người áo xanh đứng kín sân"); return chiMot(q, (o) => /hàng trăm người áo xanh/.test(o), "việc không thể có trong đời thực"); } },
   { has: "có thể đoán ông khách áo xanh là ai", right: () => { coDu(doan("ao-xanh"), "xưng họ Mộc", "râu dài như rễ cây", "ở ven suối đã hơn ba trăm năm", "ven con suối lớn, có rừng lim cổ thụ", "chỉ còn mấy chiếc lá lim"); return "Hồn của rừng lim, hiện thành người để kêu cứu"; } },
-  { has: "Bụt hiện lên giúp Tấm", right: () => { coDu(doan("ao-xanh"), "tính ngay thẳng", "xin thầy viết giúp tờ đơn", "Lời đơn câu nào cũng đúng lẽ"); return "Bên cạnh thần linh, người ngay thẳng cũng bênh vực được lẽ phải"; } },
+  { has: "Bụt hiện lên giúp Tấm", right: () => { coDu(doan("ao-xanh"), "tính ngay thẳng", "xin thầy viết giúp tờ đơn", "Lời đơn câu nào cũng đúng lẽ"); return "Không riêng thần linh, người ngay thẳng cũng bênh vực được lẽ phải"; } },
   { has: "Xét từng ý sau về truyện «Ông khách áo xanh»", right: () => { coDu(doan("ao-xanh"), "lặng lẽ chìa ra một tờ đơn", "Đời Lê, ở vùng núi xứ Thanh", "Thầy đồ nghe chuyện bất bình, chong đèn viết một mạch", "lũ gặp rừng lim thì chậm lại, nhà cửa còn nguyên"); return [false, true, true, false]; } },
   // Bài 5: cảnh hài kịch «Ông phiên dịch»
   { has: "câu tiếng Anh của vị khách trẻ có nghĩa là gì", right: () => { const h = /cháu chỉ hỏi (nhà vệ sinh ở đâu)/.exec(doan("phien-dich"))[1]; return h[0].toUpperCase() + h.slice(1); } },
