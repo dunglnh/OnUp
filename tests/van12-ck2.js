@@ -233,30 +233,33 @@ const CHECKS = [
   { id: S.de2, has: "«hok bít», «j zậy»", right: (q) => motLuaChon(q, /lệch chuẩn chính tả/) },
   { id: S.de2, has: "cách kết hợp «nắng ướt»", right: (q) => motLuaChon(q, /mới lạ/) },
   /* ---- câu riêng thêm ở Phiên BS12 ---- */
-  { id: S.pool, has: "chỉ dựa vào kết quả một cuộc khảo sát làm cách đây mười lăm năm", right: (q) => {
-    assert.ok(/học sinh bây giờ/.test(q.q), "bài viết nói về hiện nay mà dùng số liệu cũ"); return motLuaChon(q, /^khảo sát đã quá cũ/); } },
-  { id: S.pool, has: "Hai bài báo cùng nói về số khách đến một bảo tàng", right: (q) => {
-    // bài thứ nhất có số cụ thể và nguồn (nơi trực tiếp đếm khách); bài thứ hai số mơ hồ, không nguồn
-    assert.ok(/bài thứ nhất ghi [\d\s]+ lượt, dẫn theo báo cáo của chính bảo tàng/.test(q.q) && /bài thứ hai ghi «hàng triệu lượt», không nêu số liệu lấy ở đâu/.test(q.q));
-    return motLuaChon(q, /^bài thứ nhất, vì có nguồn/); } },
-  { id: S.pool, has: "Một truyện khoa học viễn tưởng tả cảnh con người năm 2200", right: (q) => {
-    // giá trị nhận thức: giúp người đọc hình dung điều có thể xảy ra (Tri thức ngữ văn Bài 9, tr. 91); không đặt giá trị giáo dục vào lựa chọn
-    assert.ok(/hình dung được điều có thể xảy ra/.test(q.q) && q.o.every((o) => /^Giá trị /.test(o)) && !q.o.some((o) => /giáo dục/.test(o)));
+  { id: S.pool, has: "Học sinh lên mạng xã hội để làm gì?", right: (q) => {
+    const dang = +/đăng tháng \d+ năm (\d{4})/.exec(q.q)[1], lam = +/thực hiện năm (\d{4})/.exec(q.q)[1];
+    assert.ok(dang - lam >= 10 && /khảo sát 3 000 học sinh ở nhiều tỉnh do một viện nghiên cứu/.test(q.q), "số liệu cũ hơn mười năm; số người, nơi làm đáng tin"); return motLuaChon(q, /^năm khảo sát/); } },
+  { id: S.pool, has: "Năm ngoái, một bảo tàng đón bao nhiêu lượt khách", right: (q) => {
+    // bài thứ nhất: đếm trực tiếp ở cửa; bài thứ hai: ước tính; lựa chọn sai thứ ba là trung bình cộng của hai số
+    const so = (re) => +re.exec(q.q)[1].replace(/\s/g, ""), a = so(/thứ nhất ghi ([\d ]+) lượt, theo máy đếm/), b = so(/thứ hai ghi ([\d ]+) lượt, theo ước tính/);
+    const dau = (o) => +(/^([\d ]+) lượt/.exec(o) || [0, "0"])[1].replace(/\s/g, "");
+    assert.ok(q.o.some((o) => dau(o) === (a + b) / 2) && q.o.some((o) => dau(o) === b), "lựa chọn sai: số ước tính, số trung bình");
+    const ok = q.o.filter((o) => dau(o) === a); assert.equal(ok.length, 1); return ok[0]; } },
+  { id: S.pool, has: "Đọc một truyện khoa học viễn tưởng tả con người năm 2200", right: (q) => {
+    // giá trị nhận thức: giúp người đọc hình dung điều có thể xảy ra (Tri thức ngữ văn Bài 9, tr. 91); bốn lựa chọn là bốn giá trị của sách
+    assert.ok(/Lần đầu tớ hình dung được/.test(q.q) && ["nhận thức", "giáo dục", "thẩm mĩ", "văn hoá"].every((g) => q.o.includes("Giá trị " + g)));
     return "Giá trị nhận thức"; } },
   { id: S.pool, has: "Con suối nhỏ hỏi biển", right: (q) => { assert.ok(/nằm thấp hơn mọi dòng sông/.test(q.q)); return motLuaChon(q, /khiêm nhường/); } },
-  { id: S.pool, has: "Thời trung đại, khi một nhà thơ mượn ý thơ", right: (q) => motLuaChon(q, /^là việc thường/) },
-  { id: S.pool, has: "Ngoài cách trích dẫn ngay trong phần chính của bài viết", right: (q) => motLuaChon(q, /chân trang/) },
-  { id: S.pool, has: "Quyền tác giả đối với một tác phẩm như bài thơ, bài hát", right: (q) => {
+  { id: S.pool, has: "có một câu lấy ý thơ Lý Bạch mà không ghi chú gì", right: (q) => { assert.ok(/^Thời Lê/.test(q.q)); return motLuaChon(q, /^xem là thường/); } },
+  { id: S.pool, has: "bài viết về chợ phiên vùng cao", right: (q) => { assert.ok(/đánh số 1 nhỏ sau câu/.test(q.q) && /ghi ở cuối trang: «1\. /.test(q.q), "ghi chú có đánh số, đặt ở chân trang"); return q.o.find((o) => o === "Cước chú"); } },
+  { id: S.pool, has: "Hạ có quyền tác giả đối với bài hát từ ngày nào", right: (q) => {
     // bảng giải thích thuật ngữ tr. 134: phát sinh khi tác phẩm được sáng tạo và thể hiện dưới một hình thức nhất định
-    assert.ok(q.o.some((o) => /đăng kí/.test(o)) && q.o.some((o) => /in thành sách/.test(o)), "lựa chọn sai: đăng kí, in sách");
-    return motLuaChon(q, /được sáng tác và ghi lại dưới dạng cụ thể/); } },
-  { id: S.pool, has: "Nhóm của Hà dùng một bức ảnh ruộng bậc thang", right: (q) => {
+    const ngay = /chép ra giấy ngày (\d+\/\d+)/.exec(q.q)[1]; q.o.forEach((o) => assert.ok(q.q.includes(/^Từ (\d+\/\d+),/.exec(o)[1]), "ngày có trong đề: " + o));
+    const ok = q.o.filter((o) => o.startsWith("Từ " + ngay + ",")); assert.equal(ok.length, 1); return ok[0]; } },
+  { id: S.pool, has: "Bài giới thiệu quê hương của nhóm Hà có bức ảnh ruộng bậc thang", right: (q) => {
     // dòng ghi đúng: có cả tên người chụp và tên báo đã đăng ảnh (lấy từ đề bài); chỉ một lựa chọn như vậy
-    const ng = /nhiếp ảnh gia (.+?) chụp/.exec(q.q)[1], bao = /đăng trên (báo điện tử .+?) \(/.exec(q.q)[1];
+    const ng = /nhiếp ảnh gia (.+?) chụp/.exec(q.q)[1], bao = /đăng trên báo điện tử (.+?) \(/.exec(q.q)[1];
     const ok = q.o.filter((o) => o.includes(ng) && o.includes(bao)); assert.equal(ok.length, 1, "chỉ một dòng ghi đủ người chụp và nơi đăng"); return ok[0]; } },
-  { id: S.pool, has: "Chuẩn của tiếng Việt được xác lập ở những phương diện", right: (q) => {
-    const ok = q.o.filter((o) => ["ngữ âm", "chữ viết", "từ ngữ", "ngữ pháp"].every((w) => o.toLowerCase().includes(w))); assert.equal(ok.length, 1); return ok[0]; } },
-  { id: S.pool, has: "Có những cách nói khi mới xuất hiện bị chê là lạ tai", right: (q) => motLuaChon(q, /không cố định/) }
+  { id: S.pool, has: "Giải Nhất hôm nay là hậu quả", right: (q) => { // «hậu quả» chỉ kết quả xấu: sai ở cách dùng từ; bốn lựa chọn là bốn phương diện của chuẩn (tr. 114)
+    assert.deepEqual([...q.o].sort(), ["Cách dùng từ", "Cách phát âm", "Cách viết chữ", "Cách đặt câu"].sort()); return "Cách dùng từ"; } },
+  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đủ: từ mới cần thiết, hợp quy định chung/) }
 ];
 function chu(q) { return [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c)).map(String); }
 let n = 0;
