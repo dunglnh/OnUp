@@ -156,7 +156,7 @@ const CHECKS = [
     return motLuaChon(q, /^sớm gieo cải bên hiên, chiều đọc thơ dưới gốc cây$/, "việc buổi sớm, buổi chiều");
   } },
   { id: S.de1, has: "Hai câu thực «Tóc bạc như sương", right: (q) => { const [l3, l4] = dongTho("tham-thay").slice(2, 4); assert.ok(/^Tóc bạc/.test(l3) && /chẳng vơi đầy/.test(l4), "hai câu thực"); return motLuaChon(q, /bạc tóc, không làm phai/, "tóc đổi, lòng không đổi"); } },
-  { id: S.de1, has: "Nhóm dấu hiệu nào trong bài cho thấy rõ nhất điều đó", right: (q) => { assert.equal(loaiTho("tham-thay"), "bát cú"); return motLuaChon(q, /^niêm luật chặt; cặp thực, cặp luận đều có đối/, "nét cổ điển của bài bát cú"); } },
+  { id: S.de1, has: "Nhóm dấu hiệu nào trong bài cho thấy rõ nhất điều đó", right: (q) => { assert.equal(loaiTho("tham-thay"), "bát cú"); return motLuaChon(q, /^niêm luật chặt, hai cặp câu đối nhau; có ngõ trúc/, "nét cổ điển của bài bát cú"); } },
   { id: S.de1, has: "căn gác trọ được so sánh với hình ảnh nào", right: (q) => { const m = /^Căn gác trọ chật như (.+?),$/.exec(bienGoi[0][0]); assert.ok(m, "câu đầu «Biển gọi»"); return q.o.find((o) => o.toLowerCase() === m[1]); } },
   { id: S.de1, has: "Tôi đếm đời bằng tiếng kim đồng hồ", right: (q) => trongNgoac(q).split(" / ").every((l) => coTrong("bien-goi", l.replace(/[,.]$/, ""))) && motLuaChon(q, /đơn điệu.*tàn lụi/, "ngày đều đều, giấc mơ héo dần") },
   { id: S.de1, has: "phong cách của bài thơ «Biển gọi» đúng hay sai", right: () => {

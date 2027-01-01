@@ -167,16 +167,16 @@ const CHECKS = [
     const r = MUON.r; assert.ok(r["Sách tham khảo các môn học"][1] > 0, "sách tham khảo vẫn được mượn: «bỏ hẳn» là sai");
     coTrong("doc-gi", "cần một cuộc khảo sát khác mới khẳng định được");
     assert.ok(r["Sách khoa học, kĩ thuật"][1] >= 1.5 * r["Sách khoa học, kĩ thuật"][0], "sách khoa học, kĩ thuật năm sau được mượn nhiều hơn hẳn");
-    return motLuaChon(q, /^năm học sau, sách khoa học/);
+    return motLuaChon(q, /^sách khoa học ở trường này được mượn nhiều hơn hẳn năm trước$/);
   } },
   { id: S.de1, has: "người qua đường cho rằng việc bà gieo hạt", right: (q) => coTrong("mua-kho", "trời chưa mưa, gieo uổng") && motLuaChon(q, /uổng công, vì trời chưa có mưa/) },
   { id: S.de1, has: "đời cũng như đất ấy", right: (q) => coTrong("mua-kho", "đời cũng như đất ấy", "mùa khô khát") && motLuaChon(q, /gian khó/) },
   { id: S.de1, has: "Cảm hứng chủ đạo nào xuyên suốt bài thơ", right: (q) => coTrong("mua-kho", "niềm tin", "mướt xanh") && motLuaChon(q, /lạc quan/) },
   { id: S.de1, has: "Xét bài thơ theo các giá trị của tác phẩm văn học", right: (q) => tf(q, [
     [/hướng dẫn kĩ thuật gieo trồng/, () => false],
-    [/sống chủ động, không buông xuôi/, () => coTrong("mua-kho", "Người giữ được niềm tin")],
-    [/chỉ có giá trị khi bà cụ, thửa ruộng trong bài đều có thật/, () => !coTrong("mua-kho", "đời cũng như đất ấy")],
-    [/mầm non nhú lên giữa khe kẽ, ruộng xanh từng hàng/, () => coTrong("mua-kho", "Mầm non nhú lên giữa từng khe kẽ", "mướt xanh từng hàng")]]) },
+    [/bền lòng, không buông xuôi/, () => coTrong("mua-kho", "Người giữ được niềm tin")],
+    [/chỉ có giá trị khi câu chuyện về bà cụ, thửa ruộng trong bài là có thật/, () => !coTrong("mua-kho", "đời cũng như đất ấy")],
+    [/mầm non nhú lên giữa khe kẽ/, () => coTrong("mua-kho", "Mầm non nhú lên giữa từng khe kẽ", "mướt xanh từng hàng")]]) },
   { id: S.de1, has: "Chỉ có thể giữ cho dòng kênh sạch", right: (q) => {
     const c = trongNgoac(q).toLowerCase(); q.o.forEach((o) => assert.ok(c.includes(o.slice(1, -1)), "lựa chọn có trong câu: " + o));
     assert.ok(!/(mọi|tất cả|toàn thể|luôn|chắc chắn|rõ ràng)/.test(c), "câu chỉ có một từ ngữ khẳng định");
@@ -260,7 +260,7 @@ const CHECKS = [
     const ok = q.o.filter((o) => o.includes(ng) && o.includes(bao)); assert.equal(ok.length, 1, "chỉ một dòng ghi đủ người chụp và nơi đăng"); return ok[0]; } },
   { id: S.pool, has: "Giải Nhất hôm nay là hậu quả", right: (q) => { // «hậu quả» chỉ kết quả xấu: sai ở cách dùng từ; bốn lựa chọn là bốn phương diện của chuẩn (tr. 114)
     assert.deepEqual([...q.o].sort(), ["Cách dùng từ", "Cách phát âm", "Cách viết chữ", "Cách đặt câu"].sort()); return "Cách dùng từ"; } },
-  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đúng: từ mới, từ mượn cần thiết/) }
+  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đúng: thứ gì mới có thì cần từ mới, từ mượn/) }
 ];
 function chu(q) { return [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c)).map(String); }
 let n = 0;

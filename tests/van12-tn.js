@@ -586,7 +586,7 @@ const CHECKS = [
     return motLuaChon(q, /^Để mờ chỗ không có căn cứ/); } },
   { has: "hãy cho biết từng ý dưới đây đúng hay sai", right: (q) => tf(q, [
     [/vá nền trời, bức tường khó hơn vá gương mặt/, !(co(q, "Nền trời, bức tường, vạt áo đều làm khá nhanh. Gương mặt thì khác") && co(q, "người trong ảnh đã thành người lạ"))],
-    [/bản quét đầu tiên được cất riêng/, co(q, "Bản quét đầu tiên được cất riêng, không ai động vào") && co(q, "«Sửa hỏng trên máy thì làm lại được»")],
+    [/cất riêng bản quét đầu tiên/, co(q, "Bản quét đầu tiên được cất riêng, không ai động vào") && co(q, "«Sửa hỏng trên máy thì làm lại được»")],
     [/biết chính xác người trong ảnh mặc áo màu gì/, !co(q, "màu áo, màu da chỉ là phỏng đoán")],
     [/ghi chú sau ảnh bằng bút bi/, !(co(q, "lấy bút chì mềm, viết thật nhẹ ở mặt sau ảnh") && co(q, "Mực bút bi, bút dạ có thể thấm qua giấy, làm hỏng hình"))]]) },
   { has: "Chuyện bức ảnh năm người đứng dưới gốc đa", right: (q) => {
@@ -739,7 +739,7 @@ const motCho = (H, re) => { const m = [...H.doan.matchAll(re)]; assert.equal(m.l
 const THEM_V = [
   // truyện «Hòn đá ở khúc cua»
   { has: "ông Páo đã gùi hòn đá từ dưới ___", right: (q, H) => motCho(H, /đã gùi nó từ dưới (\p{L}+) lên/gu) },
-  { has: "«Chị không biết gì cả.»", right: (q, H) => { assert.ok(truoc(H, "gật đầu chào hai người đang đứng thở dốc bên đường", "Chị không biết gì cả."), "chị có chào rồi mới đi khuất"); return motLuaChon(q, /^Chị vừa qua một mối nguy/); } },
+  { has: "«Chị không biết gì cả.»", right: (q, H) => { assert.ok(truoc(H, "gật đầu chào hai người đang đứng thở dốc bên đường", "Chị không biết gì cả."), "chị có chào rồi mới đi khuất"); return motLuaChon(q, /^Chị vừa thoát một mối nguy/); } },
   { has: "«Bác không kể tiếp.»", right: (q, H) => { assert.ok(truoc(H, "– Có lần bác cũng quên.", "Bác không kể tiếp. Lực cũng không dám hỏi.") && coV(H, "người đi sau bác là một cậu thợ xây") && !/tai nạn|đâm|ngã/.test(H.doan), "văn bản không nói thẳng ra tai nạn"); return motLuaChon(q, /^Gợi ra một tai nạn/); } },
   { has: "diễn biến truyện «Hòn đá ở khúc cua»", right: (q, H) => tf(q, [
     [/Xe vừa nổ máy, Lực đã nhớ ra/, !truoc(H, "– Hòn đá đâu?", "Lực ngớ ra.")],

@@ -195,7 +195,7 @@ const CHECKS_BS = [
   { has: "Mỗi ý sau về điển cố trong thơ văn", right: () => [false, false, true, false] },
   { has: "kết cỏ ngậm vành về sau", right: (q) => { cauKieu(q); return "Hứa sẽ nhớ và đền đáp ơn cứu giúp"; } },
   { has: "con ngựa gỗ thành Tơ-roa", right: () => "Món quà trông đẹp nhưng có thể giấu mối nguy hại" },
-  { has: "Dù khi lá thắm chỉ hồng", right: (q) => { cauKieu(q); return "Nghĩa vẫn thế nhưng bớt kín đáo, bớt trang nhã"; } }
+  { has: "Dù khi lá thắm chỉ hồng", right: (q) => { cauKieu(q); return "Ý chính vẫn thế nhưng bớt kín đáo, bớt trang nhã"; } }
 ];
 assert.equal(CHECKS_BS.length, them.length, "câu nào của Phiên BS12-hk1 cũng có cách tính lại hoặc khoá đáp án");
 assert.equal(new Set(CHECKS_BS.map((c) => them.findIndex((q) => q.q.includes(c.has)))).size, them.length, "mỗi câu của Phiên BS12-hk1 đúng một mục ở CHECKS_BS");

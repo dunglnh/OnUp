@@ -421,9 +421,9 @@ window.ONTAP_SEED_QUESTIONS = Object.assign(window.ONTAP_SEED_QUESTIONS || {}, {
         o: ["That its food was said to be delicious", "That people often have a nap after lunch", "That families have dinner at the same time", "That Tet songs are easy to learn"],
         x: "The text says Anna knew almost nothing about Viet Nam except that the food was supposed to be delicious.", lv: 1 },
       { topic: "Reading", type: "tf4", p: "host-family", q: "Read the text again. Is each sentence true or false?",
-        o: ["Nga had had long conversations with foreigners before Anna came.", "Anna went back to Finland before Tet.", "In Finland, family members often have dinner at different times.", "Anna taught the Le family a game from her country."],
+        o: ["Nga had had long conversations with foreigners before Anna came.", "Anna stayed in Viet Nam for less than six months.", "In Finland, people who share a home often have dinner at different times.", "Anna taught the Le family a game from her country."],
         a: [false, false, true, true],
-        x: "False: Nga had never spoken to a foreigner for more than a few minutes. False: Anna left in June, a few months after Tet. True: Anna explained that in Finland people who live together often eat at different times. True: Anna taught the family a Finnish board game.", lv: 2 },
+        x: "False: Nga had never spoken to a foreigner for more than a few minutes. False: Anna came in September and left in June, about nine months later. True: Anna explained that in Finland people who live together often eat at different times. True: Anna taught the family a Finnish board game.", lv: 2 },
       { topic: "Reading", type: "mc", p: "host-family", q: "What did Anna mean when she said she “also learnt a lot about Finland”?",
         o: ["Explaining her culture helped her understand it.", "She missed Finland so much that she read about it online.", "Nga taught her many facts about Finland.", "Finnish and Vietnamese cultures are almost the same."],
         x: "Anna had to explain Finnish habits every day, and this made her look at her own culture in a new way.", lv: 3 }
