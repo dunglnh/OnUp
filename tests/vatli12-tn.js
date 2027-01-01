@@ -543,7 +543,7 @@ const RIENG = {
   "vatli12-tn-de5": [
     { has: "bề mặt Sao Hoả có thể xuống tới khoảng", right: (q) => vn(so(q.q, "khoảng # K")[0] - 273) + " °C" },
     { has: "Một thỏi đồng khối lượng", right: (q) => { const [m] = so(q.q, "khối lượng # kg"), [dt] = so(q.q, "nóng thêm # °C"), [c] = so(q.q, "của đồng là # J/kg.K"); return vn(m * c * dt) + " J"; } },
-    { has: "kg mồ hôi bay hơi khỏi da", right: (q) => { const [L] = so(q.q, "nước khoảng # J/kg"), [m] = so(q.q, "có # kg mồ hôi"); return vn((L * m) / 1000) + " kJ"; } },
+    { has: "kg mồ hôi bay hơi khỏi da", right: (q) => { const [L] = so(q.q, "nước là # J/kg"), [m] = so(q.q, "có # kg mồ hôi"); return vn((L * m) / 1000) + " kJ"; } },
     { has: "giữa hai lần va chạm kế tiếp nhau, một phân tử khí bất kì", right: () => BAI_HOC.thangDeu },
     { has: "Bịt kín đầu kim của một ống tiêm", right: (q) => {
       const [V1] = so(q.q, "chứa # mL"), [V2] = so(q.q, "tăng lên # mL"), k = V2 / V1; // pV không đổi: p tỉ lệ nghịch với V
@@ -773,7 +773,7 @@ const RIENG = {
       return vnf((h.Z * mp + (h.A - h.Z) * mn - m) * MEV, 1) + " MeV"; } }, // năng lượng liên kết: Δm · c²
     { has: "Chu kì bán rã của ¹⁹⁸Au là", right: (q) => { const [T] = so(q.q, "¹⁹⁸Au là # ngày"), [t] = so(q.q, "Sau # ngày"); return vnf((1 - 2 ** (-t / T)) * 100, 1) + "%"; } },
     { has: "Thanh nhiên liệu đã qua sử dụng của lò phản ứng", right: () => BAI_HOC.chatThai },
-    { has: "tác nhân của một động cơ nhiệt nhận từ nguồn nóng", right: (q) => {
+    { has: "Trong mỗi chu trình, một động cơ nhiệt nhận từ nguồn nóng", right: (q) => {
       const [Q1] = so(q.q, "nhận từ nguồn nóng nhiệt lượng # kJ"), [Q2] = so(q.q, "truyền cho nguồn lạnh nhiệt lượng # kJ"), [n] = so(q.q, "Mỗi giây động cơ thực hiện # chu trình"), A = Q1 - Q2; // sau một chu trình ΔU = 0
       const [Aa] = so(q.o[0], "công cơ học # kJ"), [Hc] = so(q.o[2], "là #%"), [Pd] = so(q.o[3], "là # kW");
       assert.ok(/nội năng của tác nhân trở về giá trị ban đầu/.test(q.o[1]));
@@ -1072,7 +1072,8 @@ const DA_XEM = [
   "gk2-de1#11 → tn-de1#10: vòng dây đứng", "gk2-de1#11 → tn-de1#10: dây đứng yên",
   "ck2-de2#13 → tn-de1#16: khối lượng nghỉ", "ck2-de2#16 → tn-de1#16: khối lượng nghỉ", "ck2-de2#16 → tn-de1#16: lượng nghỉ của", "ck2-de2#17 → tn-de1#16: tổng khối lượng",
   "ck2-de1#8 → tn-de3#14: tia hồng ngoại", "ck2-de2#8 → tn-de3#14: tia hồng ngoại",
-  "tn-de3#1 → ck1-de1#1: thể rắn", "tn-de2#13 → ck2-de1#7: cuộn thứ cấp", "tn-de4#21 → ck2-de1#7: cuộn thứ cấp", "tn-de5#13 → ck2-de1#7: cuộn thứ cấp", "tn-de6#13 → ck2-de1#7: cuộn thứ cấp", "tn-de7#12 → ck2-de1#7: cuộn thứ cấp",
+  "tn-de3#1 → ck1-de1#1: thể rắn", "tn-de6#3 → gk1-de2#18: nhiệt độ nóng", "tn-de6#3 → gk1-de2#18: độ nóng chảy",
+  "tn-de8#3 → gk1-de2#18: nhiệt độ nóng", "tn-de8#3 → gk1-de2#18: độ nóng chảy", "tn-de2#13 → ck2-de1#7: cuộn thứ cấp", "tn-de4#21 → ck2-de1#7: cuộn thứ cấp", "tn-de5#13 → ck2-de1#7: cuộn thứ cấp", "tn-de6#13 → ck2-de1#7: cuộn thứ cấp", "tn-de7#12 → ck2-de1#7: cuộn thứ cấp",
   "tn-de2#22 → ck2-de1#16: ⁴₂he", "tn-de3#16 → ck2-de1#16: ⁴₂he", "tn-de4#27 → ck2-de1#16: ⁴₂he", "tn-de4#28 → ck2-de1#16: ⁴₂he",
   "tn-de6#22 → ck2-de1#16: ⁴₂he", "tn-de7#16 → ck2-de1#16: ⁴₂he", "tn-de8#27 → ck2-de1#16: ⁴₂he",
   "tn-de8#28 → ck2-de1#16: ⁴₂he"
