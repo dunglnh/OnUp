@@ -535,13 +535,14 @@ const RIENG = {
         fBang(psTrong(y[2]), fChia(tiLe(F1, (g) => g === "AaBb"), pDT)), gan(phanTram(y[3]) / 100, fSo(tiLe(F1, (g) => !troi(g, "a") && !troi(g, "b"))))]; } },
     { has: "phả hệ của một gia đình có người mắc bệnh H", right: (q) => {
       const ph = docPhaHe(q.svg, "phả hệ bệnh H"), k = kieuDiTruyen(ph); assert.deepEqual(k, ["trội, NST thường"], "chỉ một kiểu di truyền khớp phả hệ");
-      const G = ganPhaHe(ph, k[0]), G2 = ganPhaHe(ph, k[0], (g) => F(g.join("") === "aa" ? 3 : 1)), y = q.o;
-      const [s1, s2] = /^Người số (\d+) và người số (\d+) đều có kiểu gene dị hợp\.$/.exec(y[1]).slice(1).map(Number), [s3] = /người số (\d+) có kiểu gene đồng hợp/.exec(y[2]).slice(1).map(Number);
-      const [c1, c2] = /con đầu lòng của cặp vợ chồng (\d+) – (\d+) không mắc bệnh/.exec(y[3]).slice(1).map(Number);
-      const diHop = (H) => xs(H, (g) => g.get(s1).join("") === "Aa" && g.get(s2).join("") === "Aa"), dongHop = (H) => xs(H, (g) => g.get(s3).join("") === "AA");
-      const lanh = (H) => fCong(F(1), fNhan(F(-1), conBenh(H, ph, c1, c2)));
-      [[diHop(G), diHop(G2)], [dongHop(G), dongHop(G2)], [lanh(G), lanh(G2)]].forEach(([u, v]) => assert.ok(fBang(u, v), "kết quả không phụ thuộc tiên nghiệm"));
-      return [/^Allele gây bệnh là allele trội và gene này nằm trên NST thường\.$/.test(y[0]), fBang(diHop(G), F(1)), fBang(psTrong(y[2]), dongHop(G)), fBang(psTrong(y[3]), lanh(G))]; } },
+      const G = ganPhaHe(ph, k[0]), G2 = ganPhaHe(ph, k[0], (g) => F(g.join("") === "aa" ? 3 : 1)), y = q.o, hai = (o, re) => re.exec(o).slice(1).map(Number);
+      const [s5] = hai(y[0], /^Nếu gene này nằm trên NST X thì người số (\d+) cũng phải mắc bệnh\.$/), cung = hai(y[1], /^Người số (\d+) và người số (\d+) có kiểu gene giống nhau\.$/);
+      const c = hai(y[2], /^Nếu cặp vợ chồng (\d+) – (\d+) sinh thêm một con thì con đó không mắc bệnh/), d = hai(y[3], /con đầu lòng của cặp vợ chồng (\d+) – (\d+) không mắc bệnh/);
+      // ý a: giữ nguyên hình thì không kiểu NST X nào khớp, đổi riêng người này thành mắc bệnh thì có kiểu khớp
+      const nstX = (p) => kieuDiTruyen(p).filter((t) => /NST X$/.test(t)).length, doi = Object.assign({}, ph, { nguoi: ph.nguoi.map((n) => (n.so === s5 ? Object.assign({}, n, { benh: !n.benh }) : n)) });
+      const giong = (H) => xs(H, (g) => g.get(cung[0]).join("") === g.get(cung[1]).join("")), lanh = (H, cap) => fTru(F(1), conBenh(H, ph, ...cap));
+      [giong, (H) => lanh(H, c), (H) => lanh(H, d)].forEach((f) => assert.ok(fBang(f(G), f(G2)), "kết quả không phụ thuộc tiên nghiệm"));
+      return [!ph.so(s5).benh && nstX(ph) === 0 && nstX(doi) > 0, fBang(giong(G), F(1)), fBang(psTrong(y[2]), lanh(G, c)), fBang(psTrong(y[3]), lanh(G, d))]; } },
     { has: "Người ta thả 50 con thỏ lên một hòn đảo", right: (q) => {
       const N = [...q.q.matchAll(new RegExp("năm thứ (\\d+): (" + NUM + ") con", "gu"))].map((m) => ({ nam: +m[1], so: val(m[2]) })), y = q.o, lay = (k) => N.find((r) => r.nam === k).so;
       assert.deepEqual(N.map((r) => r.nam), [1, 2, 3, 4, 5, 6, 7, 8], "đủ tám năm");
@@ -596,10 +597,10 @@ const RIENG = {
     { has: "phả hệ của một gia đình có người mắc bệnh P", right: (q) => {
       const ph = docPhaHe(q.svg, "phả hệ bệnh P"), k = kieuDiTruyen(ph); assert.deepEqual(k, ["lặn, NST thường"], "chỉ một kiểu di truyền khớp phả hệ");
       const G = ganPhaHe(ph, k[0]), G2 = ganPhaHe(ph, k[0], (g) => F(g.join("") === "AA" ? 3 : 1)), y = q.o;
-      const [s7] = /^Xác suất người số (\d+) mang allele gây bệnh/.exec(y[2]).slice(1).map(Number), [c1, c2] = /cặp vợ chồng (\d+) – (\d+) sinh con trai đầu lòng không mắc bệnh/.exec(y[3]).slice(1).map(Number);
+      const [s7] = /^Xác suất người số (\d+) mang allele gây bệnh/.exec(y[2]).slice(1).map(Number), [c1, c2] = /^Xác suất để con đầu lòng của người số (\d+) và người số (\d+) vừa là con trai, vừa không mắc bệnh/.exec(y[3]).slice(1).map(Number);
       const mang = (H) => xs(H, (g) => g.get(s7).includes("a")), traiLanh = (H) => conGioi(H, ph, c1, c2, "nam", false);
       [[mang(G), mang(G2)], [traiLanh(G), traiLanh(G2)]].forEach(([u, v]) => assert.ok(fBang(u, v), "kết quả không phụ thuộc tiên nghiệm"));
-      return [/^Gene gây bệnh P nằm trên NST thường, allele gây bệnh là allele lặn\.$/.test(y[0]), +/có (\d+) người biết được kiểu gene chắc chắn/.exec(y[1])[1] === chacChan(G, ph),
+      return [/^Gene gây bệnh P nằm trên NST thường, allele gây bệnh là allele lặn\.$/.test(y[0]), +/có (\d+) người biết được chắc chắn kiểu gene/.exec(y[1])[1] === chacChan(G, ph),
         fBang(psTrong(y[2]), mang(G)), fBang(psTrong(y[3]), traiLanh(G))]; } },
     { has: "Người ta nuôi thử ba loài giáp xác P, Q, R", right: (q) => {
       const L = {}; [...q.q.matchAll(/loài (P|Q|R): giới hạn sinh thái (\d+)‰ – (\d+)‰, khoảng thuận lợi (\d+)‰ – (\d+)‰/g)].forEach((m) => (L[m[1]] = { a: +m[2], b: +m[3], c: +m[4], d: +m[5] }));
@@ -704,12 +705,12 @@ const RIENG = {
     { has: "phả hệ của một gia đình có người mắc bệnh K", right: (q) => {
       const ph = docPhaHe(q.svg, "phả hệ bệnh K"), k = kieuDiTruyen(ph); assert.deepEqual(k, ["trội, NST thường"], "chỉ một kiểu di truyền khớp phả hệ");
       const G = ganPhaHe(ph, k[0]), G2 = ganPhaHe(ph, k[0], (g) => F(g.join("") === "AA" ? 3 : 1)), y = q.o;
-      const [n0] = so(y[1], "Trong # người của phả hệ"), [nc] = so(y[1], "có đúng # người biết được chắc chắn kiểu gene"), [s6] = so(y[2], "Người số # có xác suất");
-      const [c1, c2] = /người số (\d+) lấy người số (\d+) thì xác suất con đầu lòng của họ không mắc bệnh/.exec(y[3]).slice(1).map(Number);
-      const dongHop = (H) => xs(H, (g) => g.get(s6).join("") === "AA"), lanh = (H) => fTru(F(1), conBenh(H, ph, c1, c2));
-      [[dongHop(G), dongHop(G2)], [lanh(G), lanh(G2)]].forEach(([u, v]) => assert.ok(fBang(u, v), "kết quả không phụ thuộc tiên nghiệm"));
+      const [n0] = so(y[1], "Trong # người của phả hệ"), [nc] = so(y[1], "có đúng # người biết được chắc chắn kiểu gene"), hai = (o, re) => re.exec(o).slice(1).map(Number);
+      const dh = hai(y[0], /^Người số (\d+) và người số (\d+) cùng có kiểu gene dị hợp\.$/), b = hai(y[2], /^Nếu cặp vợ chồng (\d+) – (\d+) sinh thêm một con thì con đó mắc bệnh K/), c = hai(y[3], /^Xác suất đứa con đầu tiên của vợ chồng (\d+) – (\d+) không mắc bệnh K/);
+      const diHop = (H) => xs(H, (g) => dh.every((s) => g.get(s).includes("A") && g.get(s).includes("a"))), benh = (H) => conBenh(H, ph, ...b), lanh = (H) => fTru(F(1), conBenh(H, ph, ...c));
+      [diHop, benh, lanh].forEach((f) => assert.ok(fBang(f(G), f(G2)), "kết quả không phụ thuộc tiên nghiệm"));
       assert.equal(n0, ph.nguoi.length, "số người của phả hệ");
-      return [/^Allele gây bệnh K là allele trội, gene này nằm trên NST thường\.$/.test(y[0]), nc === chacChan(G, ph), fBang(psTrong(y[2]), dongHop(G)), fBang(psTrong(y[3]), lanh(G))]; } },
+      return [fBang(diHop(G), F(1)), nc === chacChan(G, ph), fBang(psTrong(y[2]), benh(G)), fBang(psTrong(y[3]), lanh(G))]; } },
     { has: "ảnh hưởng của ánh sáng, người ta trồng cây con của hai loài X và Y", right: (q) => {
       const muc = so(q.q, "ở ba mức chiếu sáng: #%, #% và #% ánh sáng tự nhiên"), X = so(q.q, "loài X: # g, # g, # g"), Y = so(q.q, "loài Y: # g, # g, # g"), y = q.o;
       const tot = (v) => muc[v.indexOf(Math.max(...v))], thap = muc.indexOf(Math.min(...muc));
@@ -1039,11 +1040,9 @@ if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu khác (x
 // Đề 3: “mất một cặp”, “một cặp nucleotide” ở lựa chọn sai, lời giải câu liên kết hydrogen không nói dạng đột biến nào làm lệch khung đọc.
 // Đề 4: “tự thụ phấn” ở lựa chọn sai của câu lai phân tích, đề bài câu AaBb tự thụ phấn (kho) và một ý của câu phép lai (Đề 1) không nói Mendel
 // tạo dòng thuần bằng cách nào; ý “Allele gây bệnh là allele trội và gene này nằm trên NST thường” của câu phả hệ không nói kiểu di truyền của phả hệ ở câu kia.
-// Giữa kì I (Phiên N12-gk1-sinhhoc-ktpl): “tự thụ phấn”, “trình tự nucleotide”, “có trình tự”, “thông tin di truyền”, “tế bào chất”, “đột biến
-// gene”, “ở tế bào” là thuật ngữ chung của bài, câu kia không nói điều câu này hỏi (Mendel tạo dòng thuần bằng cách nào; hai DNA con giống DNA
-// mẹ; chức năng của DNA; vì sao ở vi khuẩn dịch mã bắt đầu khi đang phiên mã; che nắng để làm gì); “trình tự amino acid của chuỗi” ở ý đột biến
-// UUU thành UUC của câu kia không nói thay một cặp nucleotide trong intron có làm đổi chuỗi polypeptide hay không; “hoa đỏ 1”: tỉ lệ kiểu gene
-// viết liền ở lời giải câu kia, không nói F1 hoa hồng lai với cây hoa đỏ thuần chủng cho tỉ lệ nào.
+// Giữa kì I (Phiên N12-gk1-sinhhoc-ktpl, rà lại ở RS12-3): “tự thụ phấn”, “một cặp nucleotide”, “không làm đổi” là cách nói chung, câu kia
+// không nói điều câu này hỏi (Mendel tạo dòng thuần bằng cách nào; biến đổi nào là đột biến gene; đột biến trong intron có làm đổi enzyme hay
+// không); câu ba gene dùng chung một “vùng điều hoà” không nói promoter nằm ở vùng nào.
 const DA_XEM = [
   "tn-de3#3 → ck1-de1#6: mất một cặp", "tn-de3#3 → ck1-de1#6: một cặp nucleotide",
   "ck1-de1#10 → tn-de4#6: tự thụ phấn", "ck1-de1#9 → tn-de4#6: tự thụ phấn", "tn-de1#19 → tn-de4#6: tự thụ phấn", "tn-de4#20 → ck1-de1#21: nằm trên nst",
@@ -1058,14 +1057,9 @@ const DA_XEM = [
   "tn-de5#20 → ck1-de1#21: nằm trên nst", "tn-de5#20 → ck1-de1#21: trên nst thường", "tn-de5#12 → gk2-de1#7: chọn lọc tự", "tn-de5#12 → gk2-de1#7: lọc tự nhiên",
   "ck1-de2#20 → tn-de6#9: tư vấn di", "ck1-de2#20 → tn-de6#9: vấn di truyền",
   "gk2-de1#14 → tn-de7#10: đại paleozoic cổ", "gk2-de1#14 → tn-de7#10: paleozoic cổ sinh", "tn-de7#10 → gk2-de1#14: đại mesozoic trung", "tn-de7#10 → gk2-de1#14: mesozoic trung sinh",
-  "tn-de7#20 → ck1-de1#21: nằm trên nst", "tn-de7#20 → ck1-de1#21: trên nst thường",
   "tn-de8#20 → gk2-de1#7: chọn lọc tự", "tn-de8#20 → gk2-de1#7: lọc tự nhiên", "ck2-de1#19 → tn-de8#15: savanna",
   "gk1-de1#21 → tn-de4#6: tự thụ phấn", "gk1-de2#21 → tn-de4#6: tự thụ phấn", "gk1-de2#22 → tn-de4#6: tự thụ phấn",
-  "gk1-de2#1 → tn-de8#1: trình tự nucleotide", "gk1-de2#2 → tn-de8#1: có trình tự", "tn-de2#19 → gk1-de1#13: trình tự amino",
-  "tn-de2#19 → gk1-de1#13: tự amino acid", "tn-de2#19 → gk1-de1#13: amino acid của", "tn-de2#19 → gk1-de1#13: acid của chuỗi",
-  "tn-de7#19 → gk1-de1#24: hoa đỏ 1", "tn-de8#1 → gk1-de2#1: thông tin di", "tn-de8#1 → gk1-de2#1: tin di truyền",
-  "tn-de4#2 → gk1-de2#7: tế bào chất", "tn-de4#3 → gk1-de2#14: đột biến gene", "tn-de4#3 → gk1-de2#14: ở tế bào",
-  "tn-de8#3 → gk1-de2#14: đột biến gene"
+  "gk1-de2#8 → tn-de3#2: vùng điều hoà", "tn-de1#3 → gk1-de2#12: một cặp nucleotide", "tn-de3#3 → gk1-de2#12: một cặp nucleotide", "tn-de4#3 → gk1-de1#13: không làm đổi"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));

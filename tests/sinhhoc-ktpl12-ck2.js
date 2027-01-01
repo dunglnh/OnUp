@@ -356,23 +356,26 @@ const CHECKS = [
     coThang(q, "làm hư hại di tích", "gây ô nhiễm môi trường", "Nhắc nhở khách giữ gìn di tích", "ban quản lí di tích");
     coX(q, "hư hại di tích", "ô nhiễm môi trường", "nhắc nhở khách giữ gìn di tích", "ban quản lí di tích"); } },
   // câu riêng của đề ngẫu nhiên (Phiên BS12)
-  { id: "shr", has: "chia thành ba nhóm: khí hậu, chất vô cơ, chất hữu cơ", right: (q) => {
-    // Hình 28.1 (tr. 152): khí hậu (ánh sáng, nhiệt độ không khí, lượng mưa, gió), chất vô cơ (H₂O, NaCl, CO₂), chất hữu cơ (vật chất rơi rụng, xác, chất thải)
-    const NHOM = { "Lượng mưa hằng năm": "khí hậu", "Muối khoáng tan trong nước": "vô cơ", "Xác sinh vật, lá cây rụng": "hữu cơ", "Khí carbon dioxide (CO₂)": "vô cơ" };
+  { id: "shr", has: "thứ nào sau đây là chất hữu cơ nằm trong sinh cảnh", right: (q) => {
+    // Hình 28.1 (tr. 152): khí hậu, chất vô cơ, chất hữu cơ (vật chất rơi rụng, xác, chất thải); sinh vật thì thuộc quần xã
+    const NHOM = { "Lớp lá mục ở dưới gốc cây": "hữu cơ", "Nấm mọc trên thân cây đổ": "quần xã", "Muối khoáng tan trong nước": "vô cơ", "Ánh sáng lọt qua các tán cây": "khí hậu" };
     q.o.forEach((o) => assert.ok(o in NHOM, "lựa chọn chưa có trong bảng: " + o));
-    const d = q.o.filter((o) => NHOM[o] === "khí hậu"); assert.equal(d.length, 1); return d[0]; } },
-  { id: "shr", has: "các hệ sinh thái tự nhiên được chia thành hai nhóm nào", right: (q) => {
-    const d = q.o.filter((o) => /trên cạn/.test(o) && /dưới nước/.test(o)); assert.equal(d.length, 1, "Kiến thức cốt lõi tr. 154: trên cạn và dưới nước"); return d[0]; } },
-  { id: "shr", has: "Lá cây từ khu rừng ven bờ rụng xuống dòng suối", right: (q) => {
-    // vật chất đi từ rừng vào suối và từ suối ra rừng: hệ thống mở (tr. 152)
-    assert.ok(/rụng xuống dòng suối/.test(q.q) && /bay về rừng/.test(q.q), "có dòng vật chất đi vào và đi ra");
-    const d = q.o.filter((o) => /hệ thống mở/.test(o)); assert.equal(d.length, 1); return d[0]; } },
-  { id: "shr", has: "san một quả đồi để xây khu công nghiệp", right: (q) => {
-    const d = q.o.filter((o) => /^Dự đoán/.test(o)); assert.equal(d.length, 1, "tầm quan trọng của nghiên cứu diễn thế (tr. 163): dự đoán để ứng phó"); return d[0]; } },
+    const d = q.o.filter((o) => NHOM[o] === "hữu cơ"); assert.equal(d.length, 1); return d[0]; } },
+  { id: "shr", has: "vừa là hệ sinh thái tự nhiên, vừa thuộc nhóm hệ sinh thái trên cạn", right: (q) => {
+    const HE = { "Đồng rêu ở vùng hàn đới": ["tự nhiên", "trên cạn"], "Rừng cao su ở Tây Nguyên": ["nhân tạo", "trên cạn"], "Hồ nước ở giữa sa mạc": ["tự nhiên", "dưới nước"], "Ruộng lúa nước ở đồng bằng": ["nhân tạo", "trên cạn"] }; // tr. 153, 154
+    q.o.forEach((o) => assert.ok(o in HE, "lựa chọn chưa có trong bảng: " + o));
+    const d = q.o.filter((o) => HE[o].join() === "tự nhiên,trên cạn"); assert.equal(d.length, 1); return d[0]; } },
+  { id: "shr", has: "Ở một con suối nhỏ, lượng chất hữu cơ", right: (q) => {
+    // hệ thống mở (tr. 152): sinh vật của suối dùng nhiều hơn phần suối làm ra thì phải nhận thêm từ ngoài
+    assert.ok(/chỉ bằng khoảng một phần mười lượng mà động vật và vi khuẩn của suối sử dụng/.test(q.q));
+    const d = q.o.filter((o) => /rơi từ trên bờ$/.test(o)); assert.equal(d.length, 1); return d[0]; } },
+  { id: "shr", has: "Một hồ nước nông dần vì phù sa bồi lắng", right: (q) => {
+    // dãy từ giữa hồ vào bờ là thứ tự thay thế khi nước cạn dần: nhóm đứng ngay sau sen, súng
+    const day = y(q.q, /lần lượt gặp (.+), rồi (.+), rồi (.+), cuối cùng là (.+?)\. /).slice(1), i = day.indexOf("sen và súng"); assert.ok(i > 0 && i < 2);
+    return day[i + 1][0].toUpperCase() + day[i + 1].slice(1) + " từ phía bờ mọc lấn ra"; } },
   { id: "shr", has: "Một bãi thải sau khai thác mỏ", right: (q) => {
-    // gia tăng sinh học (tr. 177): bổ sung sinh vật cần cho hệ, như cây họ Đậu trên đất nghèo đạm
-    assert.ok(/nghèo đạm/.test(q.q));
-    const d = q.o.filter((o) => /cây họ Đậu/.test(o)); assert.equal(d.length, 1); return d[0]; } }
+    // cây họ Đậu chịu được đất nghèo đạm mà vẫn chết: phải bỏ yếu tố gây hại trước (cải tạo sinh học, tr. 177), rồi mới bổ sung sinh vật
+    assert.ok(/arsenic cao gấp nhiều lần/.test(q.q) && /cây họ Đậu/.test(q.q)); const d = q.o.filter((o) => /hút nhiều arsenic rồi cắt mang đi$/.test(o)); assert.equal(d.length, 1); return d[0]; } }
 ];
 
 /* ---------- chạy kiểm tra ---------- */
