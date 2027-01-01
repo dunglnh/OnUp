@@ -291,9 +291,11 @@ const CHECKS = [
     coThang(q, "= " + vn(Q) + " J", vnf(m1, 2) + " · c · " + vn(dtD) + " = " + vn(m1 * dtD) + "c", "c = " + vn(Q) + " : " + vn(m1 * dtD) + " = " + vn(c) + " J/kg.K"); assert.equal(dapSo(q), "c = " + vn(c) + " J/kg.K."); } },
   { id: "vl1", has: "Trong lò của một xưởng kim hoàn", right: (q) => {
     const [m, tnc] = so(q.q, "xưởng kim hoàn, # kg bạc vừa nóng tới # °C"), [P] = so(q.q, "nhiệt lượng # J"), [lam] = so(q.q, "nóng chảy riêng của bạc là # J/kg"), Q = lam * m;
-    const [qa] = so(q.o[0], "thêm nhiệt lượng # kJ"), [ph, tb] = so(q.o[1], "Sau # phút nữa, bạc trong lò đã nóng hơn # °C");
-    assert.ok(tb === tnc && /^Khối bạc nặng gấp đôi thì nhiệt nóng chảy riêng của nó cũng lớn gấp đôi\.$/.test(q.o[2]) && /nội năng của bạc lớn hơn/.test(q.o[3])); coX(q, "Q = λm = " + sci(lam, 2) + " · " + vnf(m, 2) + " = " + vn(Q) + " (J)", vn(P) + " · 60 = " + vn(P * 60) + " (J)");
-    return [gan(qa * 1000, Q), P * 60 * ph > Q, false, true]; } },
+    const [qa] = so(q.o[0], "thêm nhiệt lượng # kJ"), [ph, tb] = so(q.o[1], "Sau # phút nữa, bạc trong lò đã nóng hơn # °C"), [m2, ph2] = so(q.o[2], "Nếu khối bạc nặng # kg thì nó chảy lỏng hết sau gần # phút"), giay = (lam * m2) / P;
+    // ý c dùng thời gian của khối bạc trong đề cho khối nặng hơn: “gần n phút” là kém n phút dưới nửa phút
+    const gan1 = (s, p) => s < p * 60 && s > p * 60 - 30; assert.ok(gan1(Q / P, ph2) && gan1(giay, 5)); coX(q, vn(lam * m2) + " J, mỗi giây nhận " + vn(P) + " J thì mất " + vn(giay) + " s, tức gần 5 phút");
+    assert.ok(tb === tnc && /nội năng của bạc lớn hơn/.test(q.o[3])); coX(q, "Q = λm = " + sci(lam, 2) + " · " + vnf(m, 2) + " = " + vn(Q) + " (J)", vn(P) + " · 60 = " + vn(P * 60) + " (J)");
+    return [gan(qa * 1000, Q), P * 60 * ph > Q, gan1(giay, ph2), true]; } },
   { id: "vl1", has: "kg thiếc theo thời gian", right: (q) => {
     const g = docNhietDo(q.svg, "đồ thị thiếc"), [m] = so(q.q, "đồ thị nhiệt độ t của # kg thiếc"), [tnc] = so(q.q, "Thiếc nóng chảy ở # °C"), [lam] = so(q.q, "nhiệt nóng chảy riêng của thiếc là # J/kg");
     const [a, b] = g.ngang(tnc), t = (b - a) * 60, Q = lam * m;
@@ -400,16 +402,15 @@ const CHECKS = [
     assert.equal(dapSo(q), "X là CH₃CH(NH₂)COOH (alanine)."); } },
   /* ----- Hoá học, Đề 2 ----- */
   { id: "hh2", has: "một gốc stearate (C₁₇H₃₅COO–) và hai gốc oleate", right: (q) => {
-    // mỗi gốc oleate có một liên kết đôi C=C: số nguyên tử H của gốc no C₁₇H₃₅ trừ gốc C₁₇H₃₃, chia 2; ba gốc acid béo cho 3 mol muối; số C: ba gốc COO và ba C của glycerol
-    const noi = (congThuc("C₁₇H₃₅").H - congThuc("C₁₇H₃₃").H) / 2, [k] = so(q.o[0], "1 mol X cần # mol H₂"), [s] = so(q.o[1], "Khi 1 mol X bị xà phòng hoá hết thì có # mol muối"), [c] = so(q.o[2], "có # nguyên tử carbon");
-    assert.ok(/Có hai cấu tạo khác nhau/.test(q.o[3])); const xep = new Set(["SOO", "OSO", "OOS"].map((t) => [t, [...t].reverse().join("")].sort()[0]));
-    return [k === 2 * noi, s === 3, c === 3 * congThuc("C₁₇H₃₅COO").C + 3, xep.size === 2]; } },
+    const S = congThuc("C₁₇H₃₅COO"), O = congThuc("C₁₇H₃₃COO"), G = congThuc("C₃H₅"), X = (k) => S[k] + 2 * O[k] + (G[k] || 0), T = (k) => 3 * S[k] + (G[k] || 0), [c] = so(q.o[2], "có # nguyên tử carbon");
+    assert.ok(/bằng phân tử khối của tristearin/.test(q.o[0]) && /dung dịch H₂SO₄ loãng .* hai muối/.test(q.o[1]) && /tristearin có số nguyên tử oxygen bằng nhau/.test(q.o[3]));
+    return [["C", "H", "O"].every((k) => X(k) === T(k)), false, c === X("C"), X("O") === T("O")]; } },
   { id: "hh2", has: "Một nhà máy có 2,5 tấn dầu chứa 70,72%", right: (q) => {
     const nt = ntDe(q), [mt, pc] = so(q.q, "có # tấn dầu chứa #% khối lượng là triolein"), [Vm] = so(q.q, "mỗi mol khí chiếm # L"), tri = "(C₁₇H₃₃COO)₃C₃H₅", pt = ptCua(q, tri, "H₂");
     const m = mt * 1000 * (pc / 100), n = m / KL(tri, nt), nH = molTheoPT(pt, tri, n, "H₂"); coX(q, "= " + vn(m) + " (kg)", vn(m) + " : " + vn(KL(tri, nt)) + " = " + vn(n) + " (kmol)", vn(nH) + " · " + vn(Vm) + " = " + vn(nH * Vm) + " (m³)"); return nH * Vm; } },
   { id: "hh2", has: "Một lô hàng có 1 000 bánh xà phòng", right: (q) => {
-    const nt = ntDe(q), [sb, mb, pc] = so(q.q, "có # bánh xà phòng, mỗi bánh nặng # g và chứa #% khối lượng là sodium stearate"), [H] = so(q.q, "hiệu suất phản ứng đạt #%"), tri = "(C₁₇H₃₅COO)₃C₃H₅", pt = ptCua(q, tri, "C₁₇H₃₅COONa");
-    const m = (sb * mb * pc) / 100 / 1000, lt = molTheoPT(pt, "C₁₇H₃₅COONa", m / KL("C₁₇H₃₅COONa", nt), tri) * KL(tri, nt); coX(q, "= " + vn(m) + " kg", "= " + vn(lt) + " (kg)"); return lt / (H / 100); } },
+    const nt = ntDe(q), [sb, mb, pc] = so(q.q, "có # bánh xà phòng, mỗi bánh nặng # g và chứa #% khối lượng là sodium oleate"), [H] = so(q.q, "hiệu suất phản ứng đạt #%"), tri = "(C₁₇H₃₃COO)₃C₃H₅", pt = ptCua(q, tri, "C₁₇H₃₃COONa");
+    const m = (sb * mb * pc) / 100 / 1000, lt = molTheoPT(pt, "C₁₇H₃₃COONa", m / KL("C₁₇H₃₃COONa", nt), tri) * KL(tri, nt); coX(q, "= " + vn(m) + " kg", "= " + vn(lt) + " (kg)"); return lt / (H / 100); } },
   { id: "hh2", has: "Sirô ngô dùng để pha nước ngọt", right: (q) => {
     const nt = ntDe(q), [ms] = so(q.q, "Hoà tan # g sirô"), [mC] = so(q.q, "thu được # g Cu₂O"), pt = ptCua(q, "C₆H₁₂O₆", "Cu₂O"), m = molTheoPT(pt, "Cu₂O", mC / KL("Cu₂O", nt), "C₆H₁₂O₆") * KL("C₆H₁₂O₆", nt);
     coX(q, "= " + vn(mC / KL("Cu₂O", nt)) + " (mol)", "= " + vn(m) + " (g)"); return (m / ms) * 100; } },
@@ -686,7 +687,7 @@ const CUM_CHUNG = new Set(["các phân tử", "của phân tử", "giữa các p
   "ở nhiệt độ", "nhiệt độ cao", "tan trong nước", "dễ tan trong", "trong dung dịch", "tác dụng với", "dung dịch naoh", "của chất béo", "gốc acid béo",
   "chất giặt rửa", "giặt rửa tổng", "rửa tổng hợp", "của xà phòng", "trong môi trường", "môi trường kiềm", "môi trường acid", "tinh bột và",
   "bột và cellulose", "của tinh bột", "toả ra nhiệt", "ra nhiệt lượng", "°c ứng với", "nhiệt độ thấp", "độ thấp hơn", "không tan trong", "năng của nó",
-  "của nó tăng", "nên nội năng"]);
+  "của nó tăng", "nên nội năng", "mỗi phân tử", "hai phân tử", "bị thuỷ phân"]);
 const NOTES = MON.flatMap((m) => [...new Set(m.DE.map((id) => bank(id).note))].map((s, i) => { const o = { q: m.ki + "-note" + (i + 1), x: s, topic: "note", type: "note", lv: 0 }; ten.set(o, o.q); return o; }));
 const doLo = (qs, M, tenCau, them = [], cap = () => true) => {
   const lo = [], chuLo = [], cungLuc = (p, q) => p !== q && (p.type === "note" || p.topic !== q.topic || (p.type !== "essay" && q.type !== "essay") || p.lv !== q.lv || M[p.topic][p.lv - 1] >= 2);
@@ -713,12 +714,11 @@ MON.forEach((m) => {
   const r2 = doLo(on, Object.assign({}, m.ck1M, m.M), (q) => ten.get(q), [], (p, q) => p.topic === q.topic && cuaKhoNay(p) !== cuaKhoNay(q)); loCD.push(...r2.lo); chuLoCD.push(...r2.chuLo);
 });
 if (process.env.DO_LO) console.log("Đáp án bằng chữ có ở câu rút được cùng lúc (xem tay):\n" + chuLo.join("\n") + "\nĐáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I (xem tay):\n" + chuLoCD.join("\n"));
-// đã xem (Phiên RS12-3): chỉ chung tên chất, tên nguyên tử. Câu hỏi vòng của α-glucose: các câu kia đếm nguyên tử carbon của chất khác; câu lactose cùng loại
-// với maltose: các câu kia dùng maltose làm lựa chọn sai hay số liệu, không xếp loại; câu chất xơ: các câu kia nói công thức, loại của cellulose, không nói
-// cellulose có ở rau, vỏ quả.
+// đã xem (Phiên RS12-3): chỉ chung tên chất, tên nguyên tử. Câu hỏi vòng của α-glucose: các câu kia đếm nguyên tử của chất khác; câu chất xơ: các câu kia nói
+// công thức, thành phần của cellulose hoặc dùng làm lựa chọn sai, không nói cellulose có ở rau, vỏ quả.
 const DA_XEM = ["hh1#5 → hh2#10: nguyên tử carbon", "hh1#10 → hh2#10: nguyên tử carbon", "hh1#10 → hh2#10: một nguyên tử", "hh1#10 → hh2#10: nguyên tử oxygen", "hh1#22 → hh2#10: nguyên tử carbon",
-  "hh2#1 → hh2#10: nguyên tử carbon", "hh2#4 → hh2#10: nguyên tử carbon", "hh2#19 → hh2#10: nguyên tử carbon", "hh1#13 → hh2#13: maltose", "hh1#15 → hh2#13: maltose", "hh1#16 → hh2#13: maltose",
-  "hh1#16 → hh2#16: cellulose", "hh1#17 → hh2#16: cellulose", "hh2#13 → hh2#16: cellulose", "hh2#17 → hh2#16: cellulose"];
+  "hh2#1 → hh2#10: nguyên tử carbon", "hh2#4 → hh2#10: nguyên tử carbon", "hh2#4 → hh2#10: nguyên tử oxygen", "hh2#17 → hh2#10: nguyên tử carbon", "hh2#19 → hh2#10: nguyên tử carbon",
+  "hh1#16 → hh2#16: cellulose", "hh1#17 → hh2#16: cellulose", "hh2#17 → hh2#16: cellulose"];
 assert.deepEqual(chuLo, DA_XEM, "đáp án bằng chữ có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // đã xem (Phiên N12-gk1-vatli-hoahoc): chữ chung, câu kia không nói tới điều câu này hỏi. “khí bị nén”: câu bơm xe đạp của kho cuối kì I nói
@@ -727,9 +727,9 @@ assert.deepEqual(lo, [], "lộ đáp án:\n" + lo.join("\n"));
 // nói ý nghĩa của nhiệt dung riêng 880 J/kg.K; “a > 0”: ý sai của câu chai nước ngọt (khí giãn nở thì A < 0), không nói về không khí bị nén
 // trong ống bơm; “aniline”: ba câu này nói ứng dụng, phản ứng với bromine, với HCl của aniline, không nói dung dịch aniline có làm quỳ tím đổi
 // màu hay không.
-// (Phiên RS12-3) “maltose”, “cellulose”: như ở DA_XEM; “các nhóm oh”: câu kia nói saccharose phản ứng với Cu(OH)₂, không nói vì sao nước đường không dẫn điện; “dầu
+// (Phiên RS12-3) “cellulose”: như ở DA_XEM; “các nhóm oh”: câu kia nói saccharose phản ứng với Cu(OH)₂, không nói vì sao nước đường không dẫn điện; “dầu
 // hướng dương”: câu kia hỏi vì sao mỡ bò ở thể rắn, câu omega-3 chỉ nhắc tên dầu đang dùng; “aniline” còn ba câu sau, như trên.
-const DA_XEM_CHU_DE = ["ck1-vl2#4 → vl1#7: khí bị nén", "ck1-vl2#6 → vl2#12: nhiệt kế rượu", "ck1-hh1#7 → hh2#13: maltose", "ck1-hh1#7 → hh2#14: các nhóm oh", "ck1-hh1#8 → hh2#16: cellulose", "ck1-hh2#8 → hh2#16: cellulose",
+const DA_XEM_CHU_DE = ["ck1-vl2#4 → vl1#7: khí bị nén", "ck1-vl2#6 → vl2#12: nhiệt kế rượu", "ck1-hh1#7 → hh2#14: các nhóm oh", "ck1-hh1#8 → hh2#16: cellulose", "ck1-hh2#8 → hh2#16: cellulose",
   "hh1#1 → ck1-hh2#2: dầu hướng dương", "hh1#20 → ck1-hh2#10: aniline", "hh1#21 → ck1-hh2#10: aniline", "hh2#20 → ck1-hh2#10: aniline"];
 assert.deepEqual(chuLoCD, DA_XEM_CHU_DE, "đáp án bằng chữ có ở câu cùng chủ đề của kho cuối kì I đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM_CHU_DE");
 assert.deepEqual(loCD, [], "lộ đáp án giữa câu cùng chủ đề của hai kho:\n" + loCD.join("\n"));

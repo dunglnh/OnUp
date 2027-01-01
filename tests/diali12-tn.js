@@ -1191,11 +1191,9 @@ const DA_XEM = [
   "tn-de6#19 → ck1-de2#17: trang trại",
   "tn-de8#22 → ck2-de2#20: cây ăn quả",
   // Phiên RS12-3 (kho giữa kì I viết lại). gk1-de2#10 xếp ba trạm khí tượng (số liệu tự đặt) từ bắc vào nam, không nhắc dãy Bạch Mã (tn-de8#3);
-  // tn-de8#19 nói cơ cấu lao động cả nước, không cho biết biểu đồ của tỉnh M (gk1-de1#21); tn-de3#2 gọi tên Tín phong bán cầu Bắc ở phía nam vĩ
-  // tuyến 16°B, không nói tới ngày nắng ấm giữa mùa đông ở Hà Nội (gk1-de1#4), gọi tên gió mùa Đông Bắc, không nói tới biển động (gk1-de2#6)
+  // tn-de8#19 nói cơ cấu lao động cả nước, không cho biết biểu đồ của tỉnh M (gk1-de1#21)
   "gk1-de2#10 → tn-de8#3: biên độ nhiệt", "gk1-de2#10 → tn-de8#3: độ nhiệt năm",
-  "tn-de8#19 → gk1-de1#21: công nghiệp xây", "tn-de8#19 → gk1-de1#21: nghiệp xây dựng",
-    "tn-de3#2 → gk1-de2#6: gió mùa đông", "tn-de3#2 → gk1-de2#6: mùa đông bắc"
+  "tn-de8#19 → gk1-de1#21: công nghiệp xây", "tn-de8#19 → gk1-de1#21: nghiệp xây dựng"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));

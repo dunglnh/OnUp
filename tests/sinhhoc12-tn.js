@@ -255,7 +255,7 @@ const BAI_HOC = {
   nhieuDiem: "rút ngắn thời gian tái bản toàn bộ phân tử DNA", phienMaNhan: "nhân tế bào", alleleMoi: "làm xuất hiện các allele mới",
   luaVang: "chuyển gene từ loài khác vào cây lúa", thanhPhanNST: "DNA và protein histone", dongThuan: "cho từng giống tự thụ phấn qua nhiều thế hệ",
   soLuong: "do nhiều gene cùng quy định và dễ thay đổi theo môi trường", tuBoi: "tế bào to, cơ quan sinh dưỡng lớn, sinh trưởng mạnh",
-  nuoiDuong: "kết hợp giống tốt với cách nuôi dưỡng, chăm sóc phù hợp", noiCongSinh: "vi khuẩn hiếu khí được tế bào nhân thực sơ khai thực bào",
+  nuoiDuong: "nuôi dưỡng, chăm sóc hợp với nhu cầu của giống", noiCongSinh: "vi khuẩn hiếu khí được tế bào nhân thực sơ khai thực bào",
   anSinhVat: "sinh vật này ăn sinh vật khác", dongVatChat: "vật chất được sử dụng lại theo chu trình, năng lượng truyền một chiều", hoangMac: "hoang mạc",
   xeBuyt: "Đi xe buýt hoặc xe đạp thay cho xe máy cá nhân", huongNuoc: "hướng nước", ruotNon: "ruột non",
   sinhSan: { "Thuỷ tức có thể sinh sản vô tính bằng cách nảy chồi": true, "Ếch đồng thụ tinh trong": false, "sự thụ tinh thường diễn ra ở ống dẫn trứng": true, "Sinh sản vô tính tạo ra các cá thể con đa dạng": false }
@@ -600,7 +600,7 @@ const RIENG = {
       const [s7] = /^Xác suất người số (\d+) mang allele gây bệnh/.exec(y[2]).slice(1).map(Number), [c1, c2] = /^Xác suất để con đầu lòng của người số (\d+) và người số (\d+) vừa là con trai, vừa không mắc bệnh/.exec(y[3]).slice(1).map(Number);
       const mang = (H) => xs(H, (g) => g.get(s7).includes("a")), traiLanh = (H) => conGioi(H, ph, c1, c2, "nam", false);
       [[mang(G), mang(G2)], [traiLanh(G), traiLanh(G2)]].forEach(([u, v]) => assert.ok(fBang(u, v), "kết quả không phụ thuộc tiên nghiệm"));
-      return [/^Gene gây bệnh P nằm trên NST thường, allele gây bệnh là allele lặn\.$/.test(y[0]), +/có (\d+) người biết được chắc chắn kiểu gene/.exec(y[1])[1] === chacChan(G, ph),
+      return [/^Gene gây bệnh P nằm trên NST thường, allele gây bệnh là allele lặn\.$/.test(y[0]), +/xác định được chắc chắn kiểu gene của (\d+) người/.exec(y[1])[1] === chacChan(G, ph),
         fBang(psTrong(y[2]), mang(G)), fBang(psTrong(y[3]), traiLanh(G))]; } },
     { has: "Người ta nuôi thử ba loài giáp xác P, Q, R", right: (q) => {
       const L = {}; [...q.q.matchAll(/loài (P|Q|R): giới hạn sinh thái (\d+)‰ – (\d+)‰, khoảng thuận lợi (\d+)‰ – (\d+)‰/g)].forEach((m) => (L[m[1]] = { a: +m[2], b: +m[3], c: +m[4], d: +m[5] }));

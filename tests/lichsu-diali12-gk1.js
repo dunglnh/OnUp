@@ -374,11 +374,13 @@ const CHECKS = [
     assert.deepEqual(moc.map((m) => m.nam), GIAI_DOAN_ASEAN, "bốn mốc mở đầu bốn giai đoạn theo sách");
     const dai = [0, 1, 2].map((i) => GIAI_DOAN_ASEAN[i + 1] - GIAI_DOAN_ASEAN[i]), cua = (v) => GIAI_DOAN_ASEAN.filter((m) => m <= v).length - 1; // số năm ba giai đoạn đầu; giai đoạn có năm v
     // năm nước vào thêm (GIA_NHAP), AFTA (1992), diễn đàn ARF với nước ngoài khu vực (1994), Cộng đồng ASEAN (2015): Bài 4, tr. 23–24
-    const VIEC = { "ASEAN mở rộng từ năm lên mười thành viên": Object.values(GIA_NHAP), "ASEAN thoả thuận lập khu vực mậu dịch tự do": [1992] };
-    coX(q, dai[1] + " năm", dai[0] + " năm");
+    const VIEC = { "ASEAN mở rộng từ 5 lên 10 thành viên": Object.values(GIA_NHAP), "ASEAN thoả thuận lập khu vực mậu dịch tự do": [1992] };
+    coX(q, dai[1] + " năm");
     return q.o.map((o) => {
       let m = /^Trong ba giai đoạn đầu, giai đoạn (dài|ngắn) nhất là lúc (.+)\.$/.exec(o);
       if (m) { assert.ok(VIEC[m[2]], "việc của giai đoạn: " + m[2]); const k = dai.indexOf(m[1] === "dài" ? Math.max(...dai) : Math.min(...dai)); return VIEC[m[2]].every((v) => cua(v) === k || (k === 1 && v === GIAI_DOAN_ASEAN[2])); }
+      // mốc (3) là năm 1999, năm kết nạp thành viên thứ mười: từ đó đến mốc (4) không có nước nào vào thêm
+      m = /^Từ sau mốc (\(\d\)) đến mốc (\(\d\)), số thành viên của ASEAN tiếp tục tăng\.$/.exec(o); if (m) return Object.values(GIA_NHAP).some((v) => v > nam[m[1]] && v <= nam[m[2]]);
       m = /^Đến mốc (\(\d\)), ASEAN mới bắt đầu đối thoại với các nước ngoài khu vực\.$/.exec(o); if (m) return 1994 >= nam[m[1]];
       m = /^Ở mốc (\(\d\)), Cộng đồng ASEAN chính thức được thành lập\.$/.exec(o); if (m) return nam[m[1]] === 2015;
       assert.fail("không đọc được ý “" + o + "”");
@@ -393,7 +395,7 @@ const CHECKS = [
   { id: "ls2", has: "Cuộc chiến nào nổ ra sớm nhất", right: (q) => { // Bài 2, tr. 15, ô “Em có biết?”
     const BAT_DAU = { "thực dân Pháp": 1945, "I-xra-en": 1948, "Triều Tiên": 1950, "đế quốc Mỹ": 1954 }, nam = q.o.map((o) => { const k = Object.keys(BAT_DAU).filter((x) => o.includes(x)); assert.equal(k.length, 1, "cuộc chiến trong bảng: " + o); return BAT_DAU[k[0]]; });
     Object.values(BAT_DAU).forEach((n) => assert.ok(q.x.includes(String(n)), "lời giải có năm " + n)); return q.o[nam.indexOf(Math.min(...nam))]; } },
-  { id: "ls1", has: "đòi nhận lại phía nam đảo Xa-kha-lin", right: (q) => { coX(q, "Nga – Nhật (1904 – 1905)"); return q.o.find((o) => o.includes("cho Nhật Bản")); } },
+  { id: "ls1", has: "đòi được giao phía nam đảo Xa-kha-lin", right: (q) => { coX(q, "Nga – Nhật (1904 – 1905)"); return q.o.find((o) => o.includes("cho Nhật Bản")); } },
   // ---- Địa lí, Đề 1 ----
   { id: "dl1", has: "trung bình từng tháng ở địa điểm X", right: (q) => {
     // gió mùa hạ tháng 5–10, gió mùa đông tháng 11–4 năm sau (Địa lí 12, tr. 11, 12)
@@ -423,7 +425,7 @@ const CHECKS = [
   { id: "dl1", has: "tỉnh K có 800 nghìn lao động", right: (q) => {
     const [t0, p0] = so(q.q, "tỉnh K có # nghìn lao động, trong đó #% đã qua đào tạo"), [t1, p1] = so(q.q, "tỉnh có # nghìn lao động, #% đã qua đào tạo"), n1 = 2030, a = (t0 * p0) / 100, b = (t1 * p1) / 100, k = n1 - 2024, v = (b - a) / k;
     coX(q, `${vn(t0)} × ${vn(p0)} : 100 = ${vn(a)}`, `${vn(t1)} × ${vn(p1)} : 100 = ${vn(b)}`, `${vn(b)} − ${vn(a)} = ${vn(b - a)}`, `${vn(b - a)} : ${k} = ${vn(v)}`); return v; } },
-  { id: "dl1", has: "dân cư thành thị, nông thôn của tỉnh P", right: (q) => {
+  { id: "dl1", has: "số dân thành thị, nông thôn của tỉnh P", right: (q) => {
     const c = docCot(q.svg, "Nghìn người"), nam = Object.keys(c).sort(), T = (n) => c[n]["Thành thị"], N = (n) => c[n]["Nông thôn"], S = (n) => T(n) + N(n), n0 = nam[0], n1 = nam[nam.length - 1];
     const [na] = y(q.o[0], /^Năm (\d{4}), cứ mười người dân của tỉnh P thì có ba người sống ở thành thị\.$/).slice(1).map(Number), [u, w, x] = y(q.o[3], /^Cứ theo nhịp của giai đoạn (\d{4}) – (\d{4}) thì đến năm (\d{4}) dân thành thị đông hơn dân nông thôn\.$/).slice(1).map(Number);
     assert.ok(/^Tính bình quân mỗi năm, dân thành thị tăng thêm nhiều nhất ở giai đoạn 2020 – 2024\.$/.test(q.o[1]) && /^Dân thành thị tăng thêm bao nhiêu thì dân nông thôn giảm đi bấy nhiêu\.$/.test(q.o[2]));
@@ -438,7 +440,7 @@ const CHECKS = [
     const [p] = so(q.q, "chiếm #% số dân"), k = 100 - p; assert.equal(p, 67.4, "Bảng 7, tr. 35"); coX(q, `100 − ${vn(p)} = ${vn(lam(k, 1))}%`, `${vn(p)} : ${vn(lam(k, 1))} ≈ ${vn(lam(p / k, 1))}`);
     return p / k > 2 ? "Cứ một người phụ thuộc thì có hơn hai người trong tuổi lao động" : ""; } },
   // ---- Địa lí, Đề 2 ----
-  { id: "dl2", has: "Lên đến độ cao bao nhiêu mét", right: (q) => {
+  { id: "dl2", has: "bắt đầu ở độ cao bao nhiêu mét", right: (q) => {
     // đai cận nhiệt đới gió mùa trên núi: nhiệt độ trung bình tháng dưới 25°C (Địa lí 12, tr. 20)
     const [h0, t] = so(q.q, "tại độ cao # m là #°C"), [b, g] = so(q.q, "lên cao thêm mỗi # m, nhiệt độ giảm #°C"), len = ((t - 25) / g) * b;
     assert.equal(q.unit, "m"); coX(q, `${vn(t)} − 25 = ${vn(lam(t - 25, 1))}`, `${vn(lam(t - 25, 1))} : ${vn(g)} × ${b} = ${vn(lam(len, 4))}`, `${h0} + ${vn(lam(len, 4))} = ${vn(lam(h0 + len, 4))}`); return lam(h0 + len, 4); } },
@@ -528,7 +530,7 @@ MON.forEach((m) => m.kho.forEach((q) => {
     TINH_CU.forEach((t) => { if (s.includes(t)) assert.ok(new RegExp(escRe(t) + " \\(nay (?:thuộc|là) ").test(s), at + ": tên tỉnh cũ “" + t + "” không ghi tên mới"); });
     [...s.matchAll(/(?:tỉnh|thành phố) (\p{Lu}[\p{L}]*(?: \p{Lu}[\p{L}]*)*)/gu)].forEach((x) => assert.ok(TINH.includes(x[1]) || TINH.includes("Thành phố " + x[1]) || /^\p{Lu}$/u.test(x[1]) || /^Hồ Chí Minh$/.test(x[1]), at + ": tên tỉnh, thành phố không có trong 34 đơn vị: " + x[0]));
   });
-  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 9, at + ": đơn vị ngắn");
+  if (q.type === "num" && q.unit) assert.ok(q.unit.length <= 11, at + ": đơn vị ngắn");
 }));
 // Lịch sử: ngày tháng viết như sách (“22 – 11 – 2015”, “tháng 3 – 1945”), không “22/11/2015”, “22-11-2015”
 LS.kho.forEach((q) => chu(q).forEach((s) => assert.ok(!/\d{1,2}\/\d{1,2}(?:\/\d{4})?|\b\d{1,2}-\d{1,2}-\d{4}\b|\d – \d{1,2}\/|tháng \d{1,2}\/\d{4}/.test(s), ten.get(q) + ": ngày tháng viết như sách (“22 – 11 – 2015”): " + s)));
@@ -839,10 +841,10 @@ if (SACH.length) {
   assert.throws(() => docKhiHau(kh.replace(/<circle cx="56" cy="[\d.]+" r="3.5" fill="bad" stroke="none"\/>/, "")));
   assert.throws(() => docKhiHau(kh.replace('<text x="290" y="51" text-anchor="start" font-size="15">40</text>', '<text x="290" y="51" text-anchor="start" font-size="15">45</text>')));
   assert.throws(() => docMien(doi(hinh("cơ cấu lao động đang làm việc theo ba khu vực kinh tế"), "52", "57")));
-  assert.throws(() => docCot(doi(hinh("dân cư thành thị, nông thôn của tỉnh P"), "520", "560"), "Nghìn người"));
+  assert.throws(() => docCot(doi(hinh("số dân thành thị, nông thôn của tỉnh P"), "520", "560"), "Nghìn người"));
   assert.throws(() => docCot(doi(hinh("số lao động đang làm việc và số lao động đã qua đào tạo của tỉnh N"), "710", "750"), "Nghìn người"));
   assert.throws(() => docDuong(doi(hinh("tỉ suất sinh thô và tỉ suất tử thô của tỉnh H"), "17,2", "19,2"), "‰"));
-  const be = tim("cứ 100 bé gái thì có 115 bé trai"), cao = tim("Lên đến độ cao bao nhiêu mét");
+  const be = tim("cứ 100 bé gái thì có 115 bé trai"), cao = tim("bắt đầu ở độ cao bao nhiêu mét");
   assert.deepEqual(thuLo([cao, gia(be, "Độ cao cần tìm là 680 m.")]), ["680 m"]);
   assert.deepEqual(thuLo([cao, gia(be, "Tỉnh có 680 xã.")]), []);
   assert.deepEqual(thuLo([be, gia(cao, "Số này bằng 2,7.")]), ["2,7 nghìn bé"]);

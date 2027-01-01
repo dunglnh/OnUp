@@ -623,17 +623,10 @@ const DA_XEM = [
   // lời giải của câu kho nói bảo hiểm xã hội tự nguyện do Nhà nước tổ chức; tn-de1#14 hỏi bảo hiểm y tế tự nguyện, lựa chọn sai là bảo hiểm
   // của doanh nghiệp tư nhân: phải biết bảo hiểm y tế tự nguyện cũng do Nhà nước cung cấp
   "ck1-de1#7 → tn-de1#14: tự nguyện do", "ck1-de1#7 → tn-de1#14: nguyện do nhà",
-  
-  "tn-de2#14 → gk1-de1#14: ngân sách nhà",
-  "tn-de2#14 → gk1-de1#14: sách nhà nước", "tn-de1#14 → gk1-de1#19: mua bảo hiểm",
-  "tn-de3#25 → gk1-de1#19: mua bảo hiểm", 
-  
-  
-  
-  
-  
-  
-  
+  // Phiên RS12-3 (kho giữa kì I viết lại). tn-de2#14 nói quỹ bảo hiểm góp vốn đầu tư, không nói ai chi tiền cứu trợ khi bão (gk1-de1#14); tn-de1#14,
+  // tn-de3#25 nói bảo hiểm y tế, cháy nổ, không nói vụ tôm nên mua loại bảo hiểm nào (gk1-de1#19)
+  "tn-de2#14 → gk1-de1#14: ngân sách nhà", "tn-de2#14 → gk1-de1#14: sách nhà nước",
+  "tn-de1#14 → gk1-de1#19: mua bảo hiểm", "tn-de3#25 → gk1-de1#19: mua bảo hiểm"
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
