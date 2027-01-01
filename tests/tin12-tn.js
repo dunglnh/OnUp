@@ -1001,9 +1001,12 @@ const DA_XEM = [
   "ck1-de1#14 → tn-de2#18: <h1>", "gk2-de1#7 → tn-de2#23: font weight normal",
   "ck1-de1#17 → tn-de4#19: <td>", "ck1-de1#22 → tn-de4#21: <audio>", "ck1-de1#4 → tn-de4#13: áp lực thất", "ck1-de1#4 → tn-de4#13: lực thất nghiệp",
   "ck1-de2#2 → tn-de5#13: trợ lí ảo",
+  // câu thi thử nói modem 4G đổi tín hiệu, router có một cổng WAN; câu kho cuối kì I hỏi đường dây đồng vào nhà được thay bằng cáp quang thì
+  // phải thay thiết bị nào, thiết bị nào chọn đường đi cho dữ liệu
+  "tn-de4#25 → ck1-de1#6: modem", "tn-de4#25 → ck1-de2#5: router",
   // cụm “truyền dữ liệu” có ở đề bài, lựa chọn của câu thi thử về địa chỉ MAC, về giao thức; câu kho giữa kì I hỏi tên tiếng Việt của TCP,
   // câu thi thử không nêu tên đó
-  "tn-de1#15 → gk1-de2#14: truyền dữ liệu", "tn-de2#25 → gk1-de2#14: truyền dữ liệu",
+  
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
@@ -1018,10 +1021,10 @@ const THEM_T = [
   { has: "ghép từ nhiều lớp trong GIMP", right: (q) => { const LOP = { ".xcf": true, ".jpg": false, ".png": false, ".bmp": false }; return motLuaChon(q, (o) => { assert.ok(o in LOP, "định dạng lạ: " + o); return LOP[o]; }); } },
   { has: "ảnh in khổ 8 × 10 inch", right: (q) => { const [w, h] = so(q.q, "khổ # × # inch"), [dpi] = so(q.q, "ít nhất # dpi"), diem = (o) => so(o, "# × # điểm ảnh"); coX(q, "= " + vn(w * dpi) + ", chiều dài", "= " + vn(h * dpi) + " (điểm ảnh)");
     q.o.slice(1).forEach((o) => { const [a, b] = diem(o); assert.ok(a / w === b / h && q.x.includes(vn(a / w) + " dpi"), "lời giải ghi đúng dpi của ảnh " + o); });
-    return motLuaChon(q, (o) => { const [a, b] = diem(o); return a >= w * dpi && b >= h * dpi; }); } },
+    return q.o.filter((o) => { const [a, b] = diem(o); return a >= w * dpi && b >= h * dpi; }).reduce((u, v) => (diem(u)[0] <= diem(v)[0] ? u : v)); } },
   { has: "công cụ Rectangle Select chọn vùng có lá cờ", right: (q) => traY(q, { "chỉ tác động lên phần ảnh nằm trong vùng": true, "bỏ vùng chọn trước khi chỉnh": false, "tăng giá trị ở ô Saturation": true, "giữ phím Ctrl khi kéo chuột": false }) },
   { has: "dùng phần mềm VideoPad làm phim", right: (q) => { const [a] = so(q.q, ": # ảnh"), [g] = so(q.q, "mỗi ảnh hiện # giây"), [v] = so(q.q, "video dài # giây"), [n_] = so(q.q, "một tệp dài # giây"), hinh = a * g + v; coX(q, "= " + hinh + " (giây)", "= " + (n_ - hinh) + " (giây)");
-    return traY(q, { "Phần hình của phim": (o) => so(o, "dài # giây")[0] === hinh, "dài hơn phần hình": (o) => so(o, "phần hình # giây")[0] === n_ - hinh && n_ > hinh, "Fade out": false, "chế độ Timeline": true }); } },
+    return traY(q, { "Phần hình của phim": (o) => so(o, "dài # giây")[0] === hinh, "dài hơn phần hình": n_ > hinh, "Fade out": false, "chế độ Timeline": true }); } },
   { has: "A[1][2] là số nào", right: (q) => { const m = /cho A = (\[\[[\d, [\]]+\]\])\./.exec(q.q); assert.ok(m, "đọc được mảng hai chiều của đề");
     const r = (i, j) => inRa("A = " + m[1] + "\nprint(A[" + i + "][" + j + "])"); assert.deepEqual([r(0, 1), r(2, 1)], ["7", "9"], "lời giải: đếm chỉ số từ 1 ra 7, đổi chỗ hàng với cột ra 9"); return laDung(q, r(1, 2)); } },
   { has: "phương pháp làm mịn dần", right: (q) => chon(q, "các bước nhỏ dần") },
@@ -1039,22 +1042,22 @@ const THEM_T = [
     return traY(q, { "Chương trình in ra số": (o) => o === "Chương trình in ra số " + inRa(ma) + ".", "danh sách kho vẫn rỗng": inRa(ma + "\nprint(len(kho))").split("\n").pop() === "0",
       "nhờ lệnh import": inRa("import sys, types\nm = types.ModuleType('quan_li')\nexec(sys.stdin.read(), m.__dict__)\nsys.modules['quan_li'] = m\nimport quan_li\nk = []\nquan_li.them(k, 'x', 3)\nprint(quan_li.tong(k))", ham) === "3",
       "không phải sửa hàm them": !/them\(/.test(ham.slice(ham.indexOf("def tong"))) && !/tong\(/.test(ham.slice(0, ham.indexOf("def tong"))) }); } },
-  { has: "không phải nhớ địa chỉ IP", right: (q) => laDung(q, "DNS server") },
-  { has: "nên dùng mô phỏng trên máy tính", right: (q) => chon(q, "phi công", "động cơ ngừng chạy") },
-  { has: "Thay hub bằng switch", right: (q) => chon(q, "miền xung đột") },
+  { has: "không đăng nhập vào mạng được", right: (q) => laDung(q, "Authentication server") },
+  { has: "nên dùng mô phỏng trên máy tính", right: (q) => chon(q, "cháy trong hầm") },
+  { has: "Thay hub bằng switch", right: (q) => chon(q, "mỗi cổng một miền riêng") },
   { has: "ba switch này nối vào một switch chính", right: (q) => { const [t] = so(q.q, "mỗi tầng # máy tính"); coX(q, "chỉ " + t + " máy của tầng 2");
-    return traY(q, { "ở cả ba tầng đều mất mạng": false, "cấu trúc phân cấp": true, "mua thiết bị trước": false, "mô hình miền": true }); } },
+    return traY(q, { "ở cả ba tầng đều mất mạng": false, "cấu trúc phân cấp": true, "ít nhất 60 cổng": false, "mô hình miền": true }); } },
   { has: "ảnh lá cây đã gán nhãn", right: (q) => { const [ca] = so(q.q, "có # ảnh"), [a] = so(q.q, "dùng # ảnh"), [b] = so(q.q, "còn # ảnh"); assert.equal(a + b, ca, "ảnh huấn luyện và ảnh để riêng cộng lại bằng số ảnh"); return chon(q, "chưa từng học"); } },
   { has: "bộ lọc thư rác được thử", right: (q) => { const [ca] = so(q.q, "với # thư"), [r, dr] = so(q.q, "Trong # thư rác, nó nhận ra đúng # thư"), [t, sai] = so(q.q, "trong # thư thường, nó nhầm # thư"); assert.equal(r + t, ca);
     const pt = (x) => vn(lam(100 * x, 1)) + "%"; assert.deepEqual(q.o.slice(1).sort(), [pt(dr / r), pt((t - sai) / t), pt((r - dr + sai) / ca)].sort(), "ba lựa chọn sai: chỉ tính thư rác, chỉ tính thư thường, tỉ lệ sai"); return laDung(q, pt((dr + t - sai) / ca)); } },
   { has: "Một ứng dụng nghe nhạc phân tích lịch sử nghe", right: (q) => traY(q, { "tự mua siêu máy tính": false, "cá nhân hoá dịch vụ": true, "nhiều bộ xử lí cùng làm": true, "bỏ qua một bài": true }) },
 ];
 // dò lộ đã xem tay: cáp quang ít bị nhiễu điện từ ↔ switch chia nhỏ miền xung đột, chỉ chung chữ “tín hiệu ít”
-const THEM = soatThem({ BANKS, ma: "tin12-tn-them", muc: THEM_T, cumChung: [...CUM_CHUNG], daXem: ["tin12-tn-de4#28 → tin12-tn-them#16: tín hiệu ít"] });
+const THEM = soatThem({ BANKS, ma: "tin12-tn-them", muc: THEM_T, cumChung: [...CUM_CHUNG], daXem: [] });
 { // đổi mã, đổi số liệu của đề thì đáp án tính được đổi theo
   const lay = (has) => { const q = THEMQ.find((x) => x.q.includes(has)); assert.ok(q, "tự thử: có câu “" + has + "”"); return [q, THEM_T.find((x) => x.has === has).right]; };
   const [ch, fCh] = lay("Hàm chen trong hình"), [bl, fBl] = lay("bộ lọc thư rác được thử"), [ks, fKs] = lay("ghi số sách nhập vào kho");
-  assert.throws(() => fCh(Object.assign({}, ch, { svg: ch.svg.replace("A[j] &gt; v", "A[j] &lt; v") })), undefined, "tự thử: đổi dấu so sánh của hàm chen");
+  assert.throws(() => fCh(Object.assign({}, ch, { svg: ch.svg.replace("A[j] &lt; v", "A[j] &gt; v") })), undefined, "tự thử: đổi dấu so sánh của hàm chen");
   assert.throws(() => fBl(Object.assign({}, bl, { q: bl.q.replace("nhầm 6 thư", "nhầm 9 thư") })), undefined, "tự thử: đổi số thư nhầm");
   assert.notDeepStrictEqual(fKs(Object.assign({}, ks, { svg: ks.svg.replace("12)", "15)") })), ks.a, "tự thử: đổi số sách nhập thì ý về tổng đổi");
 }

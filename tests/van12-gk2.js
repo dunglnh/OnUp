@@ -127,17 +127,18 @@ const CHECKS = [
   { id: S.de2, has: "có dùng tiếng lóng", right: (q) => motLuaChon(q, /(xịn|con xe)/, "tiếng lóng") },
   { id: S.de2, has: "Tin nhắn nào phù hợp nhất", right: (q) => { const ok = q.o.filter((o) => /^Thưa thầy/.test(o) && /ạ\.$/.test(o) && !THAN_MAT.test(o.toLowerCase())); assert.equal(ok.length, 1, "tin nhắn xin phép: đúng một lựa chọn lễ phép"); return ok[0]; } },
   /* ---- câu riêng thêm ở Phiên BS12 ---- */
-  { id: S.pool, has: "chưa từng bảo đảm cho ai một cuộc sống hạnh phúc", right: (q) => {
-    // các lựa chọn đều là từ ngữ có trong câu; chỉ một lựa chọn là từ ngữ mang nghĩa phủ định (khung tr. 27)
-    const c = trongNgoac(q).toLowerCase();
-    q.o.forEach((o) => assert.ok(/^«[^»]+»$/.test(o) && c.includes(o.slice(1, -1)), "lựa chọn là từ ngữ có trong câu: " + o));
-    return motLuaChon(q, /^«(không|chẳng|chưa|không hề|chẳng bao giờ|chưa bao giờ|chưa từng)»$/, "từ ngữ phủ định");
+  { id: S.pool, has: "Từ ngữ nào điền vào chỗ trống thì câu văn bác bỏ dứt khoát nhất", right: (q) => {
+    // bốn cụm cùng làm câu phủ định; chỉ một cụm phủ định hẳn (khung tr. 27), ba cụm kia nói mức hiếm hoặc nghi ngờ
+    q.o.forEach((o) => assert.ok(/^«[^»]+»$/.test(o), "lựa chọn là một cụm từ: " + o));
+    assert.ok(q.o.slice(1).every((o) => /^«(chưa chắc|khó mà|ít khi|không mấy khi|hiếm khi|không phải lúc nào cũng)»$/.test(o)), "lựa chọn sai: mức hiếm, nghi ngờ");
+    return motLuaChon(q, /^«(không hề|chẳng hề|chẳng bao giờ|chưa bao giờ|chưa từng)»$/, "từ ngữ phủ định hẳn");
   } },
   { id: S.pool, has: "chứ không phải những lời khen ngọt ngào", right: (q) => {
-    // «… là A, chứ không phải B»: gạt B, đề cao A; chỉ một lựa chọn gạt đi lời khen mà đề cao lòng chân thành
-    const [a, b] = trongNgoac(q).replace(/\.$/, "").split(", chứ không phải ");
+    // câu (1) khẳng định A; câu (2) «… là A, chứ không phải B» thêm vế gạt B: chỉ một lựa chọn nói việc gạt bỏ B
+    const [a, b] = [...q.q.matchAll(/«([^»]+)»/g)].map((m) => m[1]).find((s) => s.includes(", chứ không phải ")).replace(/\.$/, "").split(", chứ không phải ");
     assert.ok(/ là sự chân thành$/.test(a) && /lời khen/.test(b), "kiểu câu «… là A, chứ không phải B»");
-    return motLuaChon(q, /^gạt đi [^,]*lời khen[^,]*, đề cao lòng chân thành$/, "phủ định B, khẳng định A");
+    assert.ok(q.q.includes("«Người bạn tốt phải chân thành.»"), "câu (1) chỉ khẳng định A");
+    return motLuaChon(q, /^bác bỏ luôn cách lấy lời khen/, "câu (2) thêm vế phủ định B");
   } }
 ];
 let n = 0;

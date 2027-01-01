@@ -5,7 +5,7 @@
 // số đề lấy từ danh mục (không ghi cứng); ma trận 10 – 8 – 7 của kho lớp 12 (đoạn “Chung của các phiên lớp 12” của
 // docs/KE-HOACH-NOI-DUNG.md).
 // Đọc lại bằng code: bài thơ tám chữ người soạn viết (số tiếng từng dòng, khổ bốn dòng, vần chân cách: cùng vần, cùng thanh bằng hoặc
-// trắc), bảng số lượt mượn sách (tổng mỗi năm, tỉ lệ đọc sách, loại sách duy nhất tăng hơn một phần ba) và bảng lượng nước mưa từng tháng
+// trắc), bảng số lượt mượn sách (tổng mỗi năm, tỉ lệ đọc sách, loại sách duy nhất tăng tới một nửa) và bảng lượng nước mưa từng tháng
 // (tổng của mười hai tháng, số tháng không thu được nước) của hai văn bản thông tin, các mốc giờ của bài phóng sự, rồi tính lại đáp án các
 // câu có số liệu, các ý đúng/sai 4 ý, các câu hỏi chi tiết (đối chiếu chữ của đoạn đọc) và các câu tiếng Việt nhận ra một biện pháp, một
 // dấu hiệu (chỉ một lựa chọn có dấu hiệu được hỏi; CHECKS: nhận câu bằng một đoạn chữ của đề, đúng một câu trong kho).
@@ -105,9 +105,9 @@ const MUON = (() => {
   assert.ok(new RegExp("phiếu hỏi cho " + m[2] + " học sinh").test(t), "số học sinh được hỏi khớp");
   const ld = [...t.matchAll(/«[^»]+» \((\d+) bạn\)/g)].map((x) => +x[1]);
   assert.ok(ld.length === 2 && ld[0] > ld[1] && sum(ld) <= +m[2] - +m[1], "số bạn chọn hai lí do (nhiều nhất trước) không quá số bạn không đọc");
-  const tang = loai.filter((l) => r[l][1] - r[l][0] > r[l][0] / 3);
-  assert.deepEqual(tang, ["Sách khoa học, kĩ thuật"], "sách khoa học, kĩ thuật là loại duy nhất tăng hơn một phần ba");
-  assert.ok(/sách khoa học, kĩ thuật là loại duy nhất có số lượt mượn tăng hơn một phần ba/.test(t));
+  const tang = loai.filter((l) => r[l][1] - r[l][0] >= r[l][0] / 2);
+  assert.deepEqual(tang, ["Sách khoa học, kĩ thuật"], "sách khoa học, kĩ thuật là loại duy nhất tăng tới một nửa");
+  assert.ok(/sách khoa học, kĩ thuật là loại duy nhất có số lượt mượn tăng tới một nửa/.test(t));
   return { r, loai, doc: +m[1], hoi: +m[2] };
 })();
 const MUA = (() => {
@@ -156,7 +156,7 @@ const CHECKS = [
     [/nhóm sinh viên tình nguyện/, () => /nhóm sinh viên tình nguyện/.test(t)],
     [/chỉ nêu số chuyến xe/, () => !/Anh Lộc/.test(t)],
     [/bộc lộ suy nghĩ riêng/, () => /Tôi .*chợt nghĩ/.test(t)]]); } },
-  { id: S.de1, has: "dữ liệu nào là dữ liệu sơ cấp", right: (q) => coTrong("doc-gi", "phát phiếu hỏi cho " + MUON.hoi + " học sinh", "lấy từ sổ mượn") && motLuaChon(q, /phiếu hỏi/) },
+  { id: S.de1, has: "đâu là dữ liệu sơ cấp", right: (q) => coTrong("doc-gi", "phát phiếu hỏi cho " + MUON.hoi + " học sinh", "lấy từ sổ mượn") && motLuaChon(q, /phiếu hỏi/) },
   { id: S.de1, has: "Theo tôi, đây là tín hiệu đáng mừng nhất", right: (q) => coTrong("doc-gi", trongNgoac(q)) && motLuaChon(q, /chủ quan/) },
   { id: S.de1, has: "Dựa vào số liệu đã cho", right: (q) => { const r = MUON.r, tg = (l) => r[l][1] - r[l][0]; return tf(q, [
     [/Tổng số lượt mượn .* ít hơn năm học trước/, () => r["Tổng cộng"][1] < r["Tổng cộng"][0]],
@@ -166,16 +166,17 @@ const CHECKS = [
   { id: S.de1, has: "Kết luận nào dưới đây có đủ cơ sở", right: (q) => {
     const r = MUON.r; assert.ok(r["Sách tham khảo các môn học"][1] > 0, "sách tham khảo vẫn được mượn: «bỏ hẳn» là sai");
     coTrong("doc-gi", "cần một cuộc khảo sát khác mới khẳng định được");
-    return motLuaChon(q, /^ở trường này, .*khoa học/);
+    assert.ok(r["Sách khoa học, kĩ thuật"][1] >= 1.5 * r["Sách khoa học, kĩ thuật"][0], "sách khoa học, kĩ thuật năm sau được mượn nhiều hơn hẳn");
+    return motLuaChon(q, /^sách khoa học ở trường này được mượn nhiều hơn hẳn năm trước$/);
   } },
   { id: S.de1, has: "người qua đường cho rằng việc bà gieo hạt", right: (q) => coTrong("mua-kho", "trời chưa mưa, gieo uổng") && motLuaChon(q, /uổng công, vì trời chưa có mưa/) },
   { id: S.de1, has: "đời cũng như đất ấy", right: (q) => coTrong("mua-kho", "đời cũng như đất ấy", "mùa khô khát") && motLuaChon(q, /gian khó/) },
   { id: S.de1, has: "Cảm hứng chủ đạo nào xuyên suốt bài thơ", right: (q) => coTrong("mua-kho", "niềm tin", "mướt xanh") && motLuaChon(q, /lạc quan/) },
   { id: S.de1, has: "Xét bài thơ theo các giá trị của tác phẩm văn học", right: (q) => tf(q, [
     [/hướng dẫn kĩ thuật gieo trồng/, () => false],
-    [/sống chủ động, không buông xuôi/, () => coTrong("mua-kho", "Người giữ được niềm tin")],
-    [/chỉ kể chuyện riêng của một bà cụ/, () => !doan("mua-kho").includes("đời cũng như đất ấy")],
-    [/mầm non nhú lên giữa khe kẽ, ruộng xanh từng hàng/, () => coTrong("mua-kho", "Mầm non nhú lên giữa từng khe kẽ", "mướt xanh từng hàng")]]) },
+    [/bền lòng, không buông xuôi/, () => coTrong("mua-kho", "Người giữ được niềm tin")],
+    [/chỉ có giá trị khi câu chuyện về bà cụ, thửa ruộng trong bài là có thật/, () => !coTrong("mua-kho", "đời cũng như đất ấy")],
+    [/mầm non nhú lên giữa khe kẽ/, () => coTrong("mua-kho", "Mầm non nhú lên giữa từng khe kẽ", "mướt xanh từng hàng")]]) },
   { id: S.de1, has: "Chỉ có thể giữ cho dòng kênh sạch", right: (q) => {
     const c = trongNgoac(q).toLowerCase(); q.o.forEach((o) => assert.ok(c.includes(o.slice(1, -1)), "lựa chọn có trong câu: " + o));
     assert.ok(!/(mọi|tất cả|toàn thể|luôn|chắc chắn|rõ ràng)/.test(c), "câu chỉ có một từ ngữ khẳng định");
@@ -233,30 +234,33 @@ const CHECKS = [
   { id: S.de2, has: "«hok bít», «j zậy»", right: (q) => motLuaChon(q, /lệch chuẩn chính tả/) },
   { id: S.de2, has: "cách kết hợp «nắng ướt»", right: (q) => motLuaChon(q, /mới lạ/) },
   /* ---- câu riêng thêm ở Phiên BS12 ---- */
-  { id: S.pool, has: "chỉ dựa vào kết quả một cuộc khảo sát làm cách đây mười lăm năm", right: (q) => {
-    assert.ok(/học sinh bây giờ/.test(q.q), "bài viết nói về hiện nay mà dùng số liệu cũ"); return motLuaChon(q, /^khảo sát đã quá cũ/); } },
-  { id: S.pool, has: "Hai bài báo cùng nói về số khách đến một bảo tàng", right: (q) => {
-    // bài thứ nhất có số cụ thể và nguồn (nơi trực tiếp đếm khách); bài thứ hai số mơ hồ, không nguồn
-    assert.ok(/bài thứ nhất ghi [\d\s]+ lượt, dẫn theo báo cáo của chính bảo tàng/.test(q.q) && /bài thứ hai ghi «hàng triệu lượt», không nêu số liệu lấy ở đâu/.test(q.q));
-    return motLuaChon(q, /^bài thứ nhất, vì có nguồn/); } },
-  { id: S.pool, has: "Một truyện khoa học viễn tưởng tả cảnh con người năm 2200", right: (q) => {
-    // giá trị nhận thức: giúp người đọc hình dung điều có thể xảy ra (Tri thức ngữ văn Bài 9, tr. 91); không đặt giá trị giáo dục vào lựa chọn
-    assert.ok(/hình dung được điều có thể xảy ra/.test(q.q) && q.o.every((o) => /^Giá trị /.test(o)) && !q.o.some((o) => /giáo dục/.test(o)));
+  { id: S.pool, has: "Học sinh lên mạng xã hội để làm gì?", right: (q) => {
+    const dang = +/đăng tháng \d+ năm (\d{4})/.exec(q.q)[1], lam = +/thực hiện năm (\d{4})/.exec(q.q)[1];
+    assert.ok(dang - lam >= 10 && /khảo sát 3 000 học sinh ở nhiều tỉnh do một viện nghiên cứu/.test(q.q), "số liệu cũ hơn mười năm; số người, nơi làm đáng tin"); return motLuaChon(q, /^năm khảo sát/); } },
+  { id: S.pool, has: "Năm ngoái, một bảo tàng đón bao nhiêu lượt khách", right: (q) => {
+    // bài thứ nhất: đếm trực tiếp ở cửa; bài thứ hai: ước tính; lựa chọn sai thứ ba là trung bình cộng của hai số
+    const so = (re) => +re.exec(q.q)[1].replace(/\s/g, ""), a = so(/thứ nhất ghi ([\d ]+) lượt, theo máy đếm/), b = so(/thứ hai ghi ([\d ]+) lượt, theo ước tính/);
+    const dau = (o) => +(/^([\d ]+) lượt/.exec(o) || [0, "0"])[1].replace(/\s/g, "");
+    assert.ok(q.o.some((o) => dau(o) === (a + b) / 2) && q.o.some((o) => dau(o) === b), "lựa chọn sai: số ước tính, số trung bình");
+    const ok = q.o.filter((o) => dau(o) === a); assert.equal(ok.length, 1); return ok[0]; } },
+  { id: S.pool, has: "Đọc một truyện khoa học viễn tưởng tả con người năm 2200", right: (q) => {
+    // giá trị nhận thức: giúp người đọc hình dung điều có thể xảy ra (Tri thức ngữ văn Bài 9, tr. 91); bốn lựa chọn là bốn giá trị của sách
+    assert.ok(/Lần đầu tớ hình dung được/.test(q.q) && ["nhận thức", "giáo dục", "thẩm mĩ", "văn hoá"].every((g) => q.o.includes("Giá trị " + g)));
     return "Giá trị nhận thức"; } },
   { id: S.pool, has: "Con suối nhỏ hỏi biển", right: (q) => { assert.ok(/nằm thấp hơn mọi dòng sông/.test(q.q)); return motLuaChon(q, /khiêm nhường/); } },
-  { id: S.pool, has: "Thời trung đại, khi một nhà thơ mượn ý thơ", right: (q) => motLuaChon(q, /^là việc thường/) },
-  { id: S.pool, has: "Ngoài cách trích dẫn ngay trong phần chính của bài viết", right: (q) => motLuaChon(q, /chân trang/) },
-  { id: S.pool, has: "Quyền tác giả đối với một tác phẩm như bài thơ, bài hát", right: (q) => {
+  { id: S.pool, has: "có một câu lấy ý thơ Lý Bạch mà không ghi chú gì", right: (q) => { assert.ok(/^Thời Lê/.test(q.q)); return motLuaChon(q, /^coi là chuyện thường/); } },
+  { id: S.pool, has: "bài viết về chợ phiên vùng cao", right: (q) => { assert.ok(/đánh số 1 nhỏ sau câu/.test(q.q) && /ghi ở cuối trang: «1\. /.test(q.q), "ghi chú có đánh số, đặt ở chân trang"); return q.o.find((o) => o === "Cước chú"); } },
+  { id: S.pool, has: "Hạ có quyền tác giả đối với bài hát từ ngày nào", right: (q) => {
     // bảng giải thích thuật ngữ tr. 134: phát sinh khi tác phẩm được sáng tạo và thể hiện dưới một hình thức nhất định
-    assert.ok(q.o.some((o) => /đăng kí/.test(o)) && q.o.some((o) => /in thành sách/.test(o)), "lựa chọn sai: đăng kí, in sách");
-    return motLuaChon(q, /được sáng tác và ghi lại dưới dạng cụ thể/); } },
-  { id: S.pool, has: "Nhóm của Hà dùng một bức ảnh ruộng bậc thang", right: (q) => {
+    const ngay = /chép ra giấy ngày (\d+\/\d+)/.exec(q.q)[1]; q.o.forEach((o) => assert.ok(q.q.includes(/^Từ (\d+\/\d+),/.exec(o)[1]), "ngày có trong đề: " + o));
+    const ok = q.o.filter((o) => o.startsWith("Từ " + ngay + ",")); assert.equal(ok.length, 1); return ok[0]; } },
+  { id: S.pool, has: "Bài giới thiệu quê hương của nhóm Hà có bức ảnh ruộng bậc thang", right: (q) => {
     // dòng ghi đúng: có cả tên người chụp và tên báo đã đăng ảnh (lấy từ đề bài); chỉ một lựa chọn như vậy
-    const ng = /nhiếp ảnh gia (.+?) chụp/.exec(q.q)[1], bao = /đăng trên (báo điện tử .+?) \(/.exec(q.q)[1];
+    const ng = /nhiếp ảnh gia (.+?) chụp/.exec(q.q)[1], bao = /đăng trên báo điện tử (.+?) \(/.exec(q.q)[1];
     const ok = q.o.filter((o) => o.includes(ng) && o.includes(bao)); assert.equal(ok.length, 1, "chỉ một dòng ghi đủ người chụp và nơi đăng"); return ok[0]; } },
-  { id: S.pool, has: "Chuẩn của tiếng Việt được xác lập ở những phương diện", right: (q) => {
-    const ok = q.o.filter((o) => ["ngữ âm", "chữ viết", "từ ngữ", "ngữ pháp"].every((w) => o.toLowerCase().includes(w))); assert.equal(ok.length, 1); return ok[0]; } },
-  { id: S.pool, has: "Có những cách nói khi mới xuất hiện bị chê là lạ tai", right: (q) => motLuaChon(q, /không cố định/) }
+  { id: S.pool, has: "Giải Nhất hôm nay là hậu quả", right: (q) => { // «hậu quả» chỉ kết quả xấu: sai ở cách dùng từ; bốn lựa chọn là bốn phương diện của chuẩn (tr. 114)
+    assert.deepEqual([...q.o].sort(), ["Cách dùng từ", "Cách phát âm", "Cách viết chữ", "Cách đặt câu"].sort()); return "Cách dùng từ"; } },
+  { id: S.pool, has: "không dùng từ mới, từ mượn nào cả", right: (q) => motLuaChon(q, /^chưa đúng: có cái mới cần gọi tên thì vẫn cần từ mới, từ mượn$/) }
 ];
 function chu(q) { return [q.q, q.x].concat(q.o || [], q.ans || [], (q.rubric || []).map((r) => r.c)).map(String); }
 let n = 0;
@@ -490,7 +494,8 @@ const khoGK2 = gk2[2].questions.filter((q) => TOPICS.includes(q.topic) && q.topi
 const loGK2 = TOPICS.filter((t) => t !== "Viết").flatMap((t) => doLo(kho.filter((q) => q.topic === t).concat(khoGK2.filter((q) => q.topic === t)), tenAll, psgCua))
   .filter((s) => s.includes("gk2:") && !/^gk2:\S+ → gk2:/.test(s));
 if (process.env.DO_LO) console.log("Đáp án có ở câu rút được cùng lúc (xem tay):\n" + lo.concat(loGK2).join("\n"));
-const DA_XEM = [];
+// câu đúng/sai và câu hỏi kết luận cùng gọi tên một loại sách trong bảng; ý đúng/sai nói ngược chiều, không chỉ ra đáp án (Phiên RS12-2)
+const DA_XEM = ["de1#9 → de1#10: sách khoa học"];
 assert.deepEqual(lo.concat(loGK2), DA_XEM, "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {

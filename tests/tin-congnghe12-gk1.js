@@ -254,11 +254,11 @@ const vaVoi = (ds) => (ds.length > 1 ? ds.slice(0, -1).join(", ") + " và " + ds
 /* ---------- câu có phép tính, có hình, câu sắp xếp, câu nối, câu tự luận ----------
    id: th1, th2 (Tin học Đề 1, 2), cn1, cn2 (Công nghệ Đề 1, 2); has: đoạn chữ của đề, đúng một câu trong kho. */
 // Tin học Bài 3: đường truyền và loại tín hiệu vật lí mang dữ liệu (cáp xoắn đôi: tín hiệu điện; Wi-Fi: sóng vô tuyến; cáp quang: ánh sáng)
-const TIN_HIEU = [["Cáp UTP", "Dao động điện"], ["Wi-Fi", "Sóng vô tuyến điện"], ["Cáp quang", "Tín hiệu ánh sáng"]];
+const TIN_HIEU = [["Cáp UTP", "Dao động điện"], ["không dây", "Sóng vô tuyến điện"], ["Sợi thuỷ tinh", "Tín hiệu ánh sáng"]];
 const CHECKS = [
   /* Tin học */
   // Bài 3: tự luận, nối các thiết bị vào mạng gia đình (thiết bị không có Wi-Fi cắm cáp vào cổng LAN; đủ cổng LAN cho các thiết bị cắm cáp)
-  { id: "th1", has: "Nhà Minh dùng Internet cáp quang", essay: (q) => { coThang(q, "cáp mạng", "cổng LAN", "sóng Wi-Fi", "mở rộng phạm vi"); coX(q, "Bài gợi ý:", "cổng WAN");
+  { id: "th1", has: "Nhà Minh dùng Internet cáp quang", essay: (q) => { coThang(q, "cáp mạng", "cổng LAN", "sóng Wi-Fi", "mở rộng phạm vi"); coX(q, "Bài gợi ý:", "hai cổng LAN");
     const [lan] = so(q.q, "# cổng LAN"), cam = q.rubric.filter((r) => /cổng LAN/.test(r.c)).length;
     assert.ok(cam >= 2 && cam <= lan, "số thiết bị cắm cáp vào cổng LAN không quá số cổng LAN của router"); } },
   // Bài 2: tự luận, hai lợi ích và hai nguy cơ (kèm cách hạn chế) của ứng dụng trí tuệ nhân tạo chấm bài nói
@@ -267,18 +267,18 @@ const CHECKS = [
   // Bài 3: nối đường truyền với tín hiệu (bảng TIN_HIEU), ô thừa là tín hiệu không dùng trong mạng máy tính
   { id: "th2", has: "Nối mỗi đường truyền với loại tín hiệu", right: (q) => q.l.map((l) => { const c = TIN_HIEU.filter(([k]) => l.includes(k)); assert.equal(c.length, 1, "đường truyền có trong bảng: " + l); return [l, c[0][1]]; }) },
   /* Công nghệ */
-  // Bài 2: các bước sản xuất đèn LED theo thứ tự của sách
-  { id: "cn1", has: "quy trình sản xuất đèn LED", right: (q) => xepTheo(q.o, ["linh kiện đầu vào", "lắp ráp", "đo, thử", "đóng gói"]) },
+  // Bài 2: các công đoạn làm một máy biến áp nhỏ (có cuộn dây rồi mới lồng lá thép, ráp xong mới đo, đạt mới dán nhãn)
+  { id: "cn1", has: "làm máy biến áp cho đèn trang trí", right: (q) => xepTheo(q.o, ["quấn dây đồng", "lồng lá thép", "đo điện áp ra", "dán nhãn"]) },
   // Bài 3: động cơ nối tam giác, tổng trở Z = √(R² + X²), Up = Ud, Id = √3·Ip
   { id: "cn1", has: "Một máy nén khí chạy bằng động cơ ba pha", right: (q) => { assert.ok(q.q.includes("nối tam giác")); const [Rt, X] = so(q.q, "R = # Ω, X = # Ω"), [Ud] = so(q.q, "Ud = # V");
     coX(q, "Z = √(" + vn(Rt) + "² + " + vn(X) + "²) = " + vn(Math.hypot(Rt, X)) + " (Ω)"); return lam(BA * Ud / Math.hypot(Rt, X), 1); } },
   // Bài 3: ba đèn 220 V nối tam giác vào mạng 380/220 V (đọc sơ đồ)
-  { id: "cn1", has: "Ba bóng đèn loại 220 V – 100 W được mắc", right: (q) => { const sd = docBaPha(q.svg), [Ud, Up] = so(q.q, "#/# V"), [Uden] = so(q.q, "loại # V"), U = apDen(sd, Ud, Up);
+  { id: "cn1", has: "Ba bóng đèn sợi đốt loại 220 V – 100 W được mắc", right: (q) => { const sd = docBaPha(q.svg), [Ud, Up] = so(q.q, "#/# V"), [Uden] = so(q.q, "loại # V"), U = apDen(sd, Ud, Up);
     return q.o.map((o) => {
       if (o === "Ba bóng đèn được nối hình tam giác.") return cachNoi(sd) === "tam giác";
-      if (/^Mỗi bóng đèn chịu điện áp \d+ V, đúng định mức\.$/.test(o)) { const [u] = so(o, "điện áp # V"); return u === Uden && U.every((x) => x === u); }
-      if (/^Khi đóng điện, các bóng đèn dễ bị hỏng vì điện áp đặt vào cao hơn định mức\.$/.test(o)) return U.every((x) => x > Uden);
-      if (/^Muốn đèn sáng bình thường, cần nối mỗi đèn giữa một dây pha và dây O\.$/.test(o)) return Up === Uden;
+      if (o === "Dòng điện trong mỗi dây pha bằng dòng điện qua mỗi đèn.") return cachNoi(sd) !== "tam giác";
+      if (o === "Nếu dây pha C bị đứt thì điện áp đặt vào Đ1 vẫn không đổi.") return !sd.tai[0].includes("C");
+      if (/^Khi ba đèn còn sáng, mỗi đèn tiêu thụ công suất lớn hơn \d+ W\.$/.test(o)) { const [P] = so(q.q, "– # W"), [moc] = so(o, "lớn hơn # W"); return U.every((u) => P * (u / Uden) ** 2 > moc); }
       return null; }); } },
   // Bài 4: cắt một trạm biến áp thì mất điện ở mọi nơi tiêu thụ nhận điện qua trạm đó (đọc sơ đồ)
   { id: "cn1", has: "phải cắt điện để sửa chữa", right: (q) => { const c = docCay(q.svg), t = c.tim(y(q.q, /Trạm ([\d,]+\/[\d,]+ kV) phải cắt điện/)[1]);
@@ -286,16 +286,14 @@ const CHECKS = [
     assert.ok(ca.every((n) => !tram(n.ten)) && mat.length >= 2 && mat.length < ca.length, "sơ đồ có nơi mất điện, nơi vẫn có điện");
     const tang = tram(c.duong(t)[1].ten); assert.ok(tang && tang.vao < tang.ra, "trạm sau nhà máy là trạm tăng áp");
     return vaVoi(mat.map((x, i) => (i ? x.ten.charAt(0).toLowerCase() + x.ten.slice(1) : x.ten))); } },
-  // Bài 6: đường đi của điện năng tới đèn của một phân xưởng
-  { id: "cn1", has: "tới hệ thống đèn của phân xưởng 1", right: (q) => xepTheo(q.o, ["trung áp", "trạm biến áp", "phân phối tổng", "phân phối nhánh", "chiếu sáng"]) },
-  // Bài 6: tự luận, sơ đồ mạng điện sản xuất quy mô nhỏ hai phân xưởng (đúng số tủ của đề), thứ tự đóng điện
-  { id: "cn1", has: "cho một xưởng may lấy điện từ đường dây 22 kV", essay: (q) => {
-    coThang(q, "380/220 V", "tủ điện phân phối tổng", "tủ điện phân phối nhánh", "từ nguồn đến tải", "ngược lại"); coX(q, "Bài gợi ý:");
-    const dl = (px) => (y(q.q, new RegExp("phân xưởng " + px + " có (một|hai) tủ điện động lực"))[1] === "một" ? 1 : 2);
-    assert.ok(q.rubric.some((r) => r.c.includes("phân xưởng cắt: " + dl("cắt") + " tủ động lực") && r.c.includes("phân xưởng may: " + dl("may") + " tủ động lực")), "thang chấm đúng số tủ động lực của từng phân xưởng"); } },
+  // Bài 6: các việc khi lắp thêm một máy tiện (đọc nhãn máy trước, đóng điện sau cùng)
+  { id: "cn1", has: "mua thêm một máy tiện.", right: (q) => xepTheo(q.o, ["đọc nhãn máy", "chọn aptomat", "ngắt điện ở tủ điện", "soát lại mối nối", "đóng điện cho máy"]) },
+  // Bài 6: tự luận, bố trí lại tủ điện của xưởng có hai phân xưởng, việc cần làm khi sửa một máy
+  { id: "cn1", has: "Hễ một máy may bị chập", essay: (q) => {
+    coThang(q, "tủ điện phân phối tổng", "tủ điện phân phối nhánh", "tủ điện động lực", "tủ điện chiếu sáng", "thử hết điện"); coX(q, "Bài gợi ý:"); } },
   // Bài 7: điện áp thấp hơn định mức bao nhiêu phần trăm
-  { id: "cn1", has: "đo điện áp ở ổ cắm nhà mình được", right: (q) => { const [U] = so(q.q, "nhà mình được # V"), [U0] = so(q.q, "định mức # V");
-    coX(q, "không quá 5%"); return lam((U0 - U) / U0 * 100, 1); } },
+  { id: "cn1", has: "chỉ điện áp 207 V", right: (q) => { const [U] = so(q.q, "chỉ điện áp # V"), [U0] = so(q.q, "định mức # V");
+    return lam((U0 - U) / U0 * 100, 1); } },
   // Bài 3: tần số f = 1/T
   { id: "cn2", has: "có chu kì T = ", right: (q) => { const [T] = so(q.q, "T = # s"); return lam(1 / T, 6); } },
   // Bài 3: ba đèn 220 V nối sao có dây trung tính (đọc sơ đồ)
@@ -321,12 +319,17 @@ const CHECKS = [
     return d.filter((t) => t && t.vao > t.ra).length; } },
   // Bài 4: tự luận, đường đi của điện năng: trạm tăng áp, hạ áp; đường dây thuộc lưới truyền tải hay phân phối
   { id: "cn2", has: "Bạn hãy mô tả điện năng đi như thế nào từ nhà máy thuỷ điện", essay: (q) => {
-    coThang(q, "Trạm tăng áp 15/220 kV", "Trạm hạ áp 220/22 kV", "Trạm hạ áp 22/0,4 kV"); coX(q, "Bài gợi ý:");
+    coThang(q, "Trạm tăng áp 15/220 kV", "Trạm hạ áp 220/35 kV", "Trạm hạ áp 35/0,4 kV"); coX(q, "Bài gợi ý:");
     const r = q.rubric.map((c) => c.c).join(" | "), dd = [...r.matchAll(/[Đđ]ường dây (\d+(?:,\d+)?) kV[^|]*?thuộc lưới (truyền tải|phân phối)/g)];
     assert.equal(dd.length, 3, "thang chấm nói lưới của cả ba đường dây");
     dd.forEach((x) => assert.equal(x[2], luoi(val(x[1])), "đường dây " + x[1] + " kV thuộc lưới " + luoi(val(x[1])))); } },
-  // Bài 5: các bước ở nhà máy điện gió có pin tích năng (sách: AC → DC nạp pin → DC – AC → hoà lưới)
-  { id: "cn2", has: "nhà máy điện gió có pin tích năng", right: (q) => xepTheo(q.o, ["gió làm quay", "máy phát điện tạo", "nạp vào pin", "bộ biến đổi", "hoà vào lưới"]) },
+  // Bài 5: nhà máy thuỷ điện tích năng: bơm nước lên hồ trên lúc thừa điện, xả xuống phát điện lúc cao điểm; so sản lượng bốn loại nhà máy
+  { id: "cn2", has: "Nhà máy thuỷ điện tích năng", right: (q) => xepTheo(q.o, ["máy bơm lấy điện từ lưới", "từ hồ dưới lên hồ trên", "được xả xuống", "máy phát điện quay", "được đưa lên lưới"]) },
+  { id: "cn2", has: "ít nhất 700 triệu kWh", right: (q) => { const [can] = so(q.q, "ít nhất # triệu kWh"), [P] = so(q.q, "nhà máy # MW"), h = { "Thuỷ điện": so(q.q, "thuỷ điện # giờ")[0], "Nhiệt điện than": so(q.q, "nhiệt điện than # giờ")[0], "Điện gió": so(q.q, "điện gió # giờ")[0], "Điện mặt trời": so(q.q, "điện mặt trời # giờ")[0] };
+    const dat = Object.keys(h).filter((k) => k !== "Nhiệt điện than" && P * h[k] / 1000 >= can); assert.equal(dat.length, 1, "một loại đủ điện, không thải khí nhà kính"); coX(q, vn(P * h[dat[0]] / 1000) + " triệu kWh");
+    const c = q.o.filter((o) => o.startsWith(dat[0] + ",")); assert.equal(c.length, 1); assert.ok(c[0].includes("khoảng " + vn(P * h[dat[0]] / 1000) + " triệu kWh")); return c[0]; } },
+  // Bài 6: phân xưởng mới có tủ phân phối nhánh, tủ động lực, tủ chiếu sáng; tủ phân phối tổng dùng chung cho cả xưởng
+  { id: "cn2", has: "Xưởng xây thêm phân xưởng 3", right: (q) => { assert.ok(/máy dệt .*và hệ thống đèn/.test(q.q)); const TU = ["tủ phân phối nhánh", "tủ động lực", "tủ chiếu sáng"]; assert.ok(q.q.includes("dùng chung một tủ động lực")); TU.forEach((t) => coX(q, t)); return lam(TU.length, 1) + " tủ"; } },
   // Bài 7: ngắt tủ nào để chỉ một khu mất điện (đọc sơ đồ)
   { id: "cn2", has: "Cần sửa đường dây tới khu C", right: (q) => { const c = docCay(q.svg), C = c.tim("Khu C");
     const giu = c.la(c.goc).filter((x) => x !== C).map((x) => x.ten);
@@ -532,7 +535,8 @@ const CUM_CHUNG = new Set(["truyền dữ liệu", "một máy tính",
   "dây trung tính", "tải ba pha", "ba dây pha", "điện áp định", "áp định mức", "lưới truyền tải", "khu dân cư", "điện mặt trời", "pin tích năng",
   "tủ điện động", "điện động lực", "tủ động lực", "tủ chiếu sáng", "tủ khu vực", "các thiết bị"]);
 const DA_XEM = [];
-const DA_XEM_CHU_DE = [];
+// câu cuối kì I hỏi đường dây đồng vào nhà được thay bằng cáp quang thì phải thay thiết bị nào; hai câu này nói về loại modem, về tấm ảnh gửi qua modem
+const DA_XEM_CHU_DE = ["th1#10 → ck1-th1#6: modem", "th2#10 → ck1-th1#6: modem"];
 const boDau = (s) => String(s).normalize("NFC").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const TU_CHUNG_ = TU_CHUNG.map((p) => " " + boDau(p) + " ").sort((a, b) => b.length - a.length);
 const khongDau = nhoChuoi((s) => {

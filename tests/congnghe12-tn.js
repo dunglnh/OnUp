@@ -342,7 +342,7 @@ const RIENG = {
     { has: "thuộc nhóm sản xuất, chế tạo thiết bị điện", right: (q) => chon(q, "quạt điện") },
     { has: "Đường dây 500 kV mạch 1 nối miền Bắc với miền Nam", right: (q) => laDung(q, "1994") },
     { has: "mà nước có được nhờ nằm ở trên cao", right: (q) => laDung(q, "Thế năng") },
-    { has: "tủ điện phân phối tổng thường được đặt ở đâu", right: (q) => chon(q, "trạm biến áp") },
+    { has: "tủ điện phân phối tổng thường được đặt ở đâu", right: (q) => chon(q, "Ở trạm biến áp") },
     { has: "là việc của ngành kĩ thuật điện tử", right: (q) => chon(q, "mạch hẹn giờ") },
     { has: "thông số kĩ thuật của một loại diode", right: (q) => chon(q, "datasheet") },
     { has: "Đại số logic", right: (q) => laDung(q, "Cộng logic, nhân logic và phủ định") },
@@ -391,7 +391,7 @@ const RIENG = {
     { has: "Nitinol", right: (q) => laDung(q, "Nickel và titanium") },
     { has: "chân vịt", right: (q) => laDung(q, "Máy công tác") },
     { has: "triển vọng của kĩ thuật điện", right: (q) => chon(q, "xe điện") },
-    { has: "là mạch đối xứng", right: (q) => laDung(q, "Nguồn và tải ba pha đều đối xứng") },
+    { has: "là mạch đối xứng", right: (q) => laDung(q, "Cả nguồn và tải đều đối xứng") },
     { has: "dây dẫn điện được lắp theo những cách nào", right: (q) => chon(q, "đi ngầm trong tường") },
     { has: "không được đến gần đường dây cao áp", right: (q) => chon(q, "phóng qua không khí") },
     { has: "Thông số điện cảm (L)", right: (q) => chon(q, "năng lượng từ trường") },
@@ -920,9 +920,9 @@ const DA_XEM = [
   // tên cổng logic có ở mọi câu về cổng logic; câu thi thử hỏi cổng cho máy dập chạy khi bấm cả hai nút
   "ck2-de1#10 → tn-de3#20: cổng and", "ck2-de1#12 → tn-de3#20: cổng and", "ck2-de2#10 → tn-de3#20: cổng and", "ck2-de2#12 → tn-de3#20: cổng and",
   "ck2-de2#13 → tn-de3#20: cổng and", "tn-de1#28 → tn-de3#20: cổng and", "tn-de3#20 → ck2-de1#10: cổng nor",
-  // tên tủ điện, tên cách sản xuất điện (Bài 5–7) có ở lựa chọn, lời giải câu thi thử; câu kho giữa kì I (Phiên N12-gk1-tin-congnghe) hỏi tủ
-  // nào cần lắp thêm cho phân xưởng mới, tủ nào ngắt để chỉ khu C mất điện, nguồn điện cho hòn đảo: câu thi thử không nêu ý của câu kia
-  "tn-de1#15 → gk1-de2#22: tủ động lực", "tn-de3#25 → gk1-de2#24: tủ khu vực", "tn-de2#7 → gk1-de1#19: điện mặt trời",
+  // tên tủ điện, tên lưới điện (Bài 4, 7) có ở lựa chọn, lời giải câu thi thử; câu kho giữa kì I (Phiên N12-gk1-tin-congnghe, RS12-2) hỏi tủ
+  // nào ngắt để chỉ khu C mất điện, vì sao tỉnh cạn nước hồ vẫn có điện: câu thi thử không nêu ý của câu kia
+  "tn-de3#25 → gk1-de2#24: tủ khu vực", "tn-de1#25 → gk1-de1#12: lưới truyền tải",
 ];
 assert.deepEqual([...r1.chuLo, ...r2.chuLo].sort(), [...DA_XEM].sort(), "đáp án bằng chữ có ở câu khác đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 assert.deepEqual([...r1.lo, ...r2.lo], [], "lộ đáp án:\n" + [...r1.lo, ...r2.lo].join("\n"));
@@ -941,50 +941,48 @@ const THEM_N = [
   { has: "bón hết phần phân lân xuống ruộng", right: (q) => { coX(q, "Phân lân khó tan", "Phân đạm dễ tan"); return laDung(q, "Phân lân tan chậm, phân đạm dễ tan"); } },
   { has: "mọc nhiều cây sim, cây mua", right: (q) => { const [pH] = so(q.q, "có pH #"); assert.ok(SACH_N.datChua(pH), "đất trong đề là đất chua"); return chon(q, "vôi"); } },
   { has: "chai sữa tươi thanh trùng phải giữ lạnh", right: (q) => { const [a] = so(q.x, "lên khoảng #–"), [b] = so(q.x, "nâng sữa lên #–"); assert.ok(a < b, "thanh trùng ở nhiệt độ thấp hơn tiệt trùng"); return chon(q, "nóng sữa ít hơn"); } },
-  { has: "Hai lợn đực A và B", right: (q) => { const [m0, m1] = so(q.q, "đều tăng từ # kg lên # kg"), [a] = so(q.q, "Lợn A ăn hết # kg"), [b] = so(q.q, "lợn B ăn hết # kg"), tang = m1 - m0, fcr = { A: a / tang, B: b / tang };
-    const nen = fcr.A < fcr.B ? "A" : "B"; coX(q, "= " + vn(fcr.A) + " (kg", "= " + vn(fcr.B) + " (kg)");
+  { has: "Hai lợn đực M và N", right: (q) => { const [m0, m1] = so(q.q, "đều tăng từ # kg lên # kg"), [a] = so(q.q, "Lợn M ăn hết # kg"), [b] = so(q.q, "lợn N ăn hết # kg"), tang = m1 - m0, fcr = { M: a / tang, N: b / tang };
+    const nen = fcr.M < fcr.N ? "M" : "N"; coX(q, "= " + vn(fcr.M) + " (kg", "= " + vn(fcr.N) + " (kg)");
     return motLuaChon(q, (o) => o.startsWith("Lợn " + nen) && o.includes("chỉ tốn " + vn(fcr[nen]) + " kg")); } },
   { has: "thấy khói bốc lên từ trong rừng", right: (q) => chon(q, "Báo ngay cho chủ rừng") },
-  { has: "vùng đệm của vườn quốc gia bàn kế hoạch bảo vệ rừng", right: (q) => traY(q, { "trồng cây lấy gỗ trong vườn nhà, ven đường": true, "đắp đập chặn suối": false, "Trước mùa khô": true, "chặt cây gỗ to": false }) },
-  { has: "trồng để lấy hạt", right: (q) => laDung(q, "Giai đoạn thành thục") },
+  { has: "vùng đệm của vườn quốc gia bàn kế hoạch bảo vệ rừng", right: (q) => traY(q, { "trồng cây lấy gỗ trong vườn nhà, ven đường": true, "phân khu bảo vệ nghiêm ngặt": false, "Trước mùa khô": true, "thả trâu bò": false }) },
+  { has: "Một khu rừng lim xẹt ra hoa lần đầu", right: (q) => { const [nam] = so(q.q, "ra hoa lần đầu cách đây # năm"); assert.ok(nam >= 5 && nam <= 10, "5–10 năm sau lần ra hoa đầu: giai đoạn thành thục"); return chon(q, "Giai đoạn thành thục"); } },
   // Bài 5: trồng bằng cây con tốn ít hạt, cây khoẻ, giảm số lần chăm sóc; gieo hạt thẳng thì hạt dễ bị côn trùng, chim, thú phá, tốn hạt
   { has: "định trồng lim xanh trên khu đồi", right: (q) => chon(q, "cây con", "cây khoẻ", "đỡ tốn hạt") },
   { has: "trồng 2 ha rừng keo", right: (q) => { const [ha] = so(q.q, "trồng # ha"), [md] = so(q.q, "mật độ # cây/ha"); coX(q, "= " + vn(ha * md) + " (cây)");
     return traY(q, { "để nguyên túi nhựa": false, "cây giống để trồng": (o) => gan(so(o, "Cần # cây giống")[0], ha * md), "xới đất trên toàn bộ diện tích": false, "Nên làm sạch cỏ quanh gốc": true }); } },
-  { has: "phân khu phục hồi sinh thái", right: (q) => laDung(q, "Rừng đặc dụng") },
-  { has: "cá thuộc nhóm ôn đới, hợp với nước lạnh", right: (q) => motLuaChon(q, (o) => { const c = o.toLowerCase(); assert.ok(c in SACH_N.KHI_HAU, "loài chưa có trong bảng: " + o); return SACH_N.KHI_HAU[c] === "ôn đới"; }) },
+  { has: "Quanh một ngôi đền cổ đã được xếp hạng di tích", right: (q) => chon(q, "Rừng đặc dụng") },
+  { has: "nhiệt độ nước quanh năm khoảng 13–18 °C", right: (q) => motLuaChon(q, (o) => { const c = o.toLowerCase(); assert.ok(c in SACH_N.KHI_HAU, "loài chưa có trong bảng: " + o); return SACH_N.KHI_HAU[c] === "ôn đới"; }) },
   { has: "độ trong chỉ còn", right: (q) => { const [d] = so(q.q, "độ trong chỉ còn # cm"), [a, b] = so(q.q, "cần độ trong #–# cm"); assert.ok(d < a && a < b, "độ trong của ao thấp hơn khoảng cần"); return chon(q, "thực vật phù du quang hợp kém"); } },
   // Bài 12: NH₃ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter); tính một chuỗi hai bước, thiếu bước sau thì chất giữa tích tụ
   { has: "gần như không có Nitrobacter", right: (q) => { let a = 100, b = 0, c = 0; for (let k = 0; k < 50; k++) { const x = 0.2 * a, y_ = 0 * b; a -= x; b += x - y_; c += y_; }
     assert.ok(a < 1 && b > 99 && c === 0, "NH₃ hết dần, NO₂⁻ dồn lại, không sinh ra NO₃⁻"); return chon(q, "NH₃ giảm", "NO₂⁻", "tích tụ"); } },
   { has: "tinh trùng tốt vào đầu tháng 3", right: (q) => { const ngay = (Date.UTC(2026, 4, 15) - Date.UTC(2026, 2, 1)) / 864e5, du = Object.keys(SACH_N.GIU_TINH).filter((k) => SACH_N.GIU_TINH[k] >= ngay);
     assert.ok(/giữa tháng 5 cá cái/.test(q.q) && du.length === 1, "từ đầu tháng 3 đến giữa tháng 5: " + ngay + " ngày, một cách giữ đủ lâu"); return chon(q, du[0]); } },
-  { has: "khô đậu nành đã lên men", right: (q) => chon(q, "chất kháng dinh dưỡng", "hấp thu") },
-  { has: "công nghệ Biofloc", right: (q) => chon(q, "vi khuẩn có lợi", "gom chất thải") },
-  { has: "nuôi ngao ở bãi triều", right: (q) => chon(q, "lọc lấy tảo") },
+  { has: "khô đậu nành đã lên men", right: (q) => chon(q, "phân huỷ bớt", "khó tiêu") },
+  { has: "công nghệ Biofloc", right: (q) => chon(q, "floc ít dần", "khí độc") },
+  { has: "ngao nuôi chậm lớn", right: (q) => chon(q, "San bớt ngao") },
   { has: "nuôi 3 000 con cá rô phi", right: (q) => { const [con] = so(q.q, "nuôi # con"), [g] = so(q.q, "trung bình # g/con"), [t0, t1] = so(q.q, "bằng #–# % khối lượng".replace(" %", "%")), kg = con * g / 1000;
     coX(q, "= " + vn(kg) + " (kg)", "= " + vn(kg * t0 / 100) + " (kg)", "= " + vn(kg * t1 / 100) + " (kg)");
     return traY(q, { "nặng tổng cộng": (o) => gan(so(o, "khoảng # kg")[0], kg), "cả lồng cần": (o) => { const [a, b] = so(o, "khoảng #–# kg"); return gan(a, kg * t0 / 100) && gan(b, kg * t1 / 100); }, "nên tăng lượng thức ăn": false, "đến đúng ngày thu hoạch": false }); } },
-  { has: "Theo VietGAP, cá chết vớt lên", right: (q) => chon(q, "Chôn", "vôi khử trùng") },
+  { has: "Ao nuôi cá theo VietGAP có cá chết", right: (q) => chon(q, "chôn cách xa ao", "vôi khử trùng") },
   // Bài 22, Hình 22.13: ghép mí rồi thanh trùng ở nhiệt độ trên 100 °C
   { has: "Cá hộp chưa mở", right: (q) => chon(q, "ghép kín", "trên 100 °C") },
-  { has: "trên vỏ nổi nhiều đốm trắng", right: (q) => { coX(q, "bệnh đốm trắng do virus"); return chon(q, "ra kênh chung"); } },
-  { has: "vaccine DNA phòng bệnh cho cá", right: (q) => chon(q, "gene mã hoá kháng nguyên", "không chứa mầm bệnh") },
-  { has: "ít làm hại nguồn lợi thuỷ sản nhất", right: (q) => chon(q, "Câu bằng cần") },
+  { has: "vỏ nổi đốm trắng rồi chết nhanh", right: (q) => { coX(q, "bệnh đốm trắng do virus"); return chon(q, "ra kênh chung"); } },
+  { has: "Một lô vaccine vô hoạt", right: (q) => chon(q, "gene của một kháng nguyên", "không có mầm bệnh") },
+  { has: "bắt cá ngừ đại dương cỡ lớn", right: (q) => chon(q, "Câu tay") },
   { has: "Một tàu lưới kéo đánh cá", right: (q) => { const [v] = so(q.q, "tốc độ # km/giờ"), [t] = so(q.q, "mỗi mẻ dắt # giờ"), [a, b] = so(q.x, "chỉ dắt #–# giờ"); coX(q, "= " + vn(v * t) + " (km)"); assert.ok(t >= a && t <= b, "thời gian dắt lưới của đề trong khoảng của sách");
-    return traY(q, { "Mỗi mẻ, lưới được kéo đi": (o) => gan(so(o, "khoảng # km")[0], v * t), "vẫn tươi như cũ": (o) => so(o, "thành # giờ")[0] <= b, "chọn chỗ thả lưới cho mẻ sau": true, "treo cờ Tổ quốc": true }); } },
+    return traY(q, { "Mỗi mẻ, lưới được kéo đi": (o) => gan(so(o, "khoảng # km")[0], v * t), "vẫn tươi như cũ": (o) => so(o, "thành # giờ")[0] <= b, "mẻ sau nên đổi sang chỗ khác": true, "chuyển sang bắt tôm": true }); } },
 ];
 // dò lộ: các dòng đã xem tay (Phiên BS12-tn): thuật ngữ chung của bài ở câu hỏi về việc khác, không chỉ ra đáp án
 const THEM = soatThem({ BANKS, ma: "congnghe12-tn-them", muc: THEM_N, cumChung: [...CUM_CHUNG], daXem: [
-  "congnghe12-tn-de4#12 → congnghe12-tn-them#17: trong nước biển", // giữ cá ngừ trong nước biển lạnh ↔ thức ăn của ngao
   "congnghe12-tn-de5#5 → congnghe12-tn-them#3: vi sinh vật", // vi sinh vật ở hầm biogas ↔ sữa thanh trùng
   "congnghe12-tn-de5#8 → congnghe12-tn-them#12: vật phù du", // bón phân gây màu ↔ nước đục làm cá ngạt
   "congnghe12-tn-them#1 → congnghe12-tn-de5#13: phân hữu cơ", // lời giải ghi phân lân, phân đạm không phải phân hữu cơ ↔ ủ rơm rạ
-  "congnghe12-tn-them#16 → congnghe12-tn-de4#12: oxygen trong nước", // một ý sai của câu Biofloc (tạo thêm oxygen) ↔ bóng khí nitrogen đẩy bớt oxygen
 ] });
 { // đổi số liệu của đề thì đáp án tính được đổi theo
   const doi = (has, a, b) => { const q = THEMQ.find((x) => x.q.includes(has)), m = THEM_N.find((x) => x.has === has); assert.ok(q && q.q.includes(a), "tự thử: đề có “" + a + "”"); return () => m.right(Object.assign({}, q, { q: q.q.replace(a, b) })); };
-  assert.throws(doi("Hai lợn đực A và B", "203 kg", "161 kg"), undefined, "tự thử: lợn B tốn ít thức ăn hơn");
+  assert.throws(doi("Hai lợn đực M và N", "203 kg", "161 kg"), undefined, "tự thử: lợn N tốn ít thức ăn hơn");
   assert.throws(doi("mọc nhiều cây sim, cây mua", "pH 4,3", "pH 6,8"), undefined, "tự thử: đất không chua");
   assert.throws(doi("trồng 2 ha rừng keo", "2 ha", "3 ha"), undefined, "tự thử: đổi diện tích rừng");
 }
