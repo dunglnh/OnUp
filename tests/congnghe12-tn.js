@@ -391,7 +391,7 @@ const RIENG = {
     { has: "Nitinol", right: (q) => laDung(q, "Nickel và titanium") },
     { has: "chân vịt", right: (q) => laDung(q, "Máy công tác") },
     { has: "triển vọng của kĩ thuật điện", right: (q) => chon(q, "xe điện") },
-    { has: "là mạch đối xứng", right: (q) => laDung(q, "Nguồn và tải ba pha đều đối xứng") },
+    { has: "là mạch đối xứng", right: (q) => laDung(q, "Cả nguồn và tải đều đối xứng") },
     { has: "dây dẫn điện được lắp theo những cách nào", right: (q) => chon(q, "đi ngầm trong tường") },
     { has: "không được đến gần đường dây cao áp", right: (q) => chon(q, "phóng qua không khí") },
     { has: "Thông số điện cảm (L)", right: (q) => chon(q, "năng lượng từ trường") },
@@ -959,7 +959,7 @@ const THEM_N = [
     assert.ok(a < 1 && b > 99 && c === 0, "NH₃ hết dần, NO₂⁻ dồn lại, không sinh ra NO₃⁻"); return chon(q, "NH₃ giảm", "NO₂⁻", "tích tụ"); } },
   { has: "tinh trùng tốt vào đầu tháng 3", right: (q) => { const ngay = (Date.UTC(2026, 4, 15) - Date.UTC(2026, 2, 1)) / 864e5, du = Object.keys(SACH_N.GIU_TINH).filter((k) => SACH_N.GIU_TINH[k] >= ngay);
     assert.ok(/giữa tháng 5 cá cái/.test(q.q) && du.length === 1, "từ đầu tháng 3 đến giữa tháng 5: " + ngay + " ngày, một cách giữ đủ lâu"); return chon(q, du[0]); } },
-  { has: "khô đậu nành đã lên men", right: (q) => chon(q, "phân huỷ bớt", "khó tiêu hoá") },
+  { has: "khô đậu nành đã lên men", right: (q) => chon(q, "phân huỷ bớt", "khó tiêu") },
   { has: "công nghệ Biofloc", right: (q) => chon(q, "floc ít dần", "khí độc") },
   { has: "ngao nuôi chậm lớn", right: (q) => chon(q, "San bớt ngao") },
   { has: "nuôi 3 000 con cá rô phi", right: (q) => { const [con] = so(q.q, "nuôi # con"), [g] = so(q.q, "trung bình # g/con"), [t0, t1] = so(q.q, "bằng #–# % khối lượng".replace(" %", "%")), kg = con * g / 1000;

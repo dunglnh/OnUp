@@ -118,7 +118,12 @@ assert.equal(tuoi.length, 3, "thuyen-giay: ba khổ mở bằng «năm … tuổ
 const coTrong = (id, s) => { assert.ok(doan(id).includes(s), `đoạn ${id} phải có «${s}»`); return true; };
 const CHECKS = [
   { id: S.de1, has: "được viết theo thể thơ nào", right: () => (chieuThu.length === 4 ? "Thất ngôn tứ tuyệt" : chieuThu.length === 8 ? "Thất ngôn bát cú" : null) },
-  { id: S.de1, has: "Đối chiếu với đặc điểm của phong cách cổ điển", right: (q) => q.o.map((o, i) => (/số chữ mỗi câu tuỳ ý, không gieo vần/.test(o) ? !(chieuThu.every((l) => l.length === 7) && new Set([0, 1, 3].map((k) => van(chieuThu[k][6]))).size === 1) : q.a[i])) },
+  { id: S.de1, has: "Đối chiếu với đặc điểm của phong cách cổ điển", right: (q) => {
+    // câu 4 (thể thơ) dựa vào số chữ, vần; ý b: bài chỉ bốn câu bảy chữ mà có năm cảnh, không thể tả tỉ mỉ
+    assert.ok(chieuThu.every((l) => l.length === 7) && new Set([0, 1, 3].map((k) => van(chieuThu[k][6]))).size === 1, "bốn câu bảy chữ, hiệp vần ở câu 1, 2, 4");
+    const canh = ["buồm", "cò", "Non xanh", "mây trắng"].filter((c) => coTrong("chieu-thu", c)).length;
+    return q.o.map((o, i) => (/tả tỉ mỉ từng chi tiết/.test(o) ? chieuThu.flat().length / canh > 20 : q.a[i]));
+  } },
   { id: S.de2, has: "con thuyền giấy ở những tuổi nào", right: (q) => { const ok = q.o.filter((o) => o.split(/,|\svà\s/).map((t) => docSo(t.replace(/tuổi/g, " "))).join() === tuoi.join()); assert.equal(ok.length, 1, "đúng một lựa chọn khớp các mốc tuổi"); return ok[0]; } },
   { id: S.de2, has: "hình ảnh và cách trình bày của bài thơ", right: (q) => q.o.map((o, i) => (/lặp lại cấu trúc «năm … tuổi»/.test(o) ? tuoi.length === 3 : /không viết hoa đầu dòng, không dùng dấu câu/.test(o) ? !/[A-ZĐÀ-Ỹ]|[.,;:!?…]/.test(doan("thuyen-giay").replace(/[a-zđà-ỹ]/g, "")) : q.a[i])) },
   { id: S.de1, has: "số tiền Thắm có được", right: (q) => coTrong("cho-cuoi-nam", "chỉ đủ cho một trong hai thứ: chiếc áo bông cho mẹ, hoặc tiền học") && q.o[0] },
@@ -161,7 +166,7 @@ const CHECKS_BS = [
   // Bài 4: truyện «Ông khách áo xanh»
   { has: "Chi tiết nào trong truyện là chi tiết kì ảo", right: (q) => { coDu(doan("ao-xanh"), "hạ lệnh đốn cả rừng lim làm cột", "viết một mạch đến canh ba", "Tháng tám, nước lũ từ trên nguồn đổ về", "hàng trăm người áo xanh đứng kín sân"); return chiMot(q, (o) => /hàng trăm người áo xanh/.test(o), "việc không thể có trong đời thực"); } },
   { has: "có thể đoán ông khách áo xanh là ai", right: () => { coDu(doan("ao-xanh"), "xưng họ Mộc", "râu dài như rễ cây", "ở ven suối đã hơn ba trăm năm", "ven con suối lớn, có rừng lim cổ thụ", "chỉ còn mấy chiếc lá lim"); return "Hồn của rừng lim, hiện thành người để kêu cứu"; } },
-  { has: "Bụt hiện lên giúp Tấm", right: () => { coDu(doan("ao-xanh"), "tính ngay thẳng", "xin thầy viết giúp tờ đơn", "Lời đơn câu nào cũng đúng lẽ"); return "Người ngay thẳng, bằng ngòi bút của mình, cũng bênh vực được lẽ phải"; } },
+  { has: "Bụt hiện lên giúp Tấm", right: () => { coDu(doan("ao-xanh"), "tính ngay thẳng", "xin thầy viết giúp tờ đơn", "Lời đơn câu nào cũng đúng lẽ"); return "Bên cạnh thần linh, người ngay thẳng cũng bênh vực được lẽ phải"; } },
   { has: "Xét từng ý sau về truyện «Ông khách áo xanh»", right: () => { coDu(doan("ao-xanh"), "lặng lẽ chìa ra một tờ đơn", "Đời Lê, ở vùng núi xứ Thanh", "Thầy đồ nghe chuyện bất bình, chong đèn viết một mạch", "lũ gặp rừng lim thì chậm lại, nhà cửa còn nguyên"); return [false, true, true, false]; } },
   // Bài 5: cảnh hài kịch «Ông phiên dịch»
   { has: "câu tiếng Anh của vị khách trẻ có nghĩa là gì", right: () => { const h = /cháu chỉ hỏi (nhà vệ sinh ở đâu)/.exec(doan("phien-dich"))[1]; return h[0].toUpperCase() + h.slice(1); } },
@@ -169,7 +174,7 @@ const CHECKS_BS = [
   { has: "Cách gây cười nào có trong cảnh «Ông phiên dịch»", right: (q) => { coDu(doan("phien-dich"), "hỏi lại đúng câu ấy"); return "Cho một tình huống lặp lại để sự vô lí càng lộ rõ"; } },
   { has: "Bốn bạn nhận xét cảnh «Ông phiên dịch»", right: () => { coDu(doan("phien-dich"), "mồ hôi ròng ròng", "khen cả tôi nói tiếng Anh giỏi!\n(Bà con vỗ tay rào rào.", "bèn nói tiếng Việt, rất sõi", "Đường ra nhà vệ sinh thì tôi rành thật!"); return [false, false, true, true]; } },
   // Bài 3: lỗi logic
-  { has: "nêu nguyên nhân không hợp với kết quả", right: (q) => { assert.ok(q.o.every((o) => /^Vì .+ nên .+\.$/.test(o)), "bốn câu cùng khuôn “Vì … nên …”"); return chiMot(q, (o) => /viết chữ rất đẹp/.test(o) && /giải Toán/.test(o), "lí do không liên quan"); } },
+  { has: "nói về bạn Thảo", right: (q) => { assert.ok(q.o.every((o) => /^Vì .+ nên .+\.$/.test(o)), "bốn câu cùng khuôn “Vì … nên …”"); return chiMot(q, (o) => /viết chữ rất đẹp/.test(o) && /giải Toán/.test(o), "lí do không liên quan"); } },
   { has: "Ba trong bốn câu dưới đây vô lí", right: (q) => { const CHUNG = { "tiếng Nhật": "ngoại ngữ", "tiếng Anh": "ngoại ngữ" };
     const voLi = (o) => { let m; if ((m = /^Ngoài (.+?), Hân còn học thêm (.+?)\.$/.exec(o))) return CHUNG[m[1]] === m[2]; if ((m = /ba thứ tiếng là (.+)\.$/.exec(o))) return m[1].split(/, | và /).length !== 3; if (/chưa từng học .+ đã quên/.test(o)) return true; throw new Error("chưa có cách tính: " + o); };
     return chiMot(q, (o) => !voLi(o), "câu hợp lí"); } },
@@ -190,7 +195,7 @@ const CHECKS_BS = [
   { has: "Mỗi ý sau về điển cố trong thơ văn", right: () => [false, false, true, false] },
   { has: "kết cỏ ngậm vành về sau", right: (q) => { cauKieu(q); return "Hứa sẽ nhớ và đền đáp ơn cứu giúp"; } },
   { has: "con ngựa gỗ thành Tơ-roa", right: () => "Món quà trông đẹp nhưng có thể giấu mối nguy hại" },
-  { has: "Dù khi lá thắm chỉ hồng", right: (q) => { cauKieu(q); return "Nghĩa vẫn thế nhưng kém kín đáo, trang nhã"; } }
+  { has: "Dù khi lá thắm chỉ hồng", right: (q) => { cauKieu(q); return "Nghĩa vẫn thế nhưng bớt kín đáo, bớt trang nhã"; } }
 ];
 assert.equal(CHECKS_BS.length, them.length, "câu nào của Phiên BS12-hk1 cũng có cách tính lại hoặc khoá đáp án");
 assert.equal(new Set(CHECKS_BS.map((c) => them.findIndex((q) => q.q.includes(c.has)))).size, them.length, "mỗi câu của Phiên BS12-hk1 đúng một mục ở CHECKS_BS");

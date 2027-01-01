@@ -1001,8 +1001,9 @@ const DA_XEM = [
   "ck1-de1#14 → tn-de2#18: <h1>", "gk2-de1#7 → tn-de2#23: font weight normal",
   "ck1-de1#17 → tn-de4#19: <td>", "ck1-de1#22 → tn-de4#21: <audio>", "ck1-de1#4 → tn-de4#13: áp lực thất", "ck1-de1#4 → tn-de4#13: lực thất nghiệp",
   "ck1-de2#2 → tn-de5#13: trợ lí ảo",
-  // câu thi thử nói modem 4G đổi tín hiệu; câu kho cuối kì I hỏi nhà chuyển sang cáp quang thì phải thay thiết bị nào
-  "tn-de4#25 → ck1-de1#6: modem",
+  // câu thi thử nói modem 4G đổi tín hiệu, router có một cổng WAN; câu kho cuối kì I hỏi đường dây đồng vào nhà được thay bằng cáp quang thì
+  // phải thay thiết bị nào, thiết bị nào chọn đường đi cho dữ liệu
+  "tn-de4#25 → ck1-de1#6: modem", "tn-de4#25 → ck1-de2#5: router",
   // cụm “truyền dữ liệu” có ở đề bài, lựa chọn của câu thi thử về địa chỉ MAC, về giao thức; câu kho giữa kì I hỏi tên tiếng Việt của TCP,
   // câu thi thử không nêu tên đó
   

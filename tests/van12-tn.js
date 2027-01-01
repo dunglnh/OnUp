@@ -582,13 +582,13 @@ const CHECKS = [
   { has: "Nguyên tắc «phục chế là trả lại, không phải vẽ thêm»", right: (q) => {
     const d = doanVan(q).find((x) => x.includes("phục chế là trả lại, không phải vẽ thêm"));
     assert.ok(d && d.includes("Chỗ nào không có căn cứ, anh để mờ và báo lại cho gia đình"), "nguyên tắc nằm cùng đoạn với việc để mờ chỗ không có căn cứ");
-    assert.ok(co(q, "luôn đeo găng") && co(q, "chổi lông mềm") && co(q, "giấy tốt"), "ba lựa chọn sai là việc có trong văn bản nhưng thuộc cách cầm, làm sạch, in ảnh");
+    assert.ok(co(q, "dính chặt vào nhau, anh không cố bóc") && co(q, "anh xoá vết xước, vá góc rách") && co(q, "giấy tốt"), "ba lựa chọn sai là việc có trong văn bản nhưng thuộc cách giữ ảnh, sửa vết hỏng, in ảnh");
     return motLuaChon(q, /^Để mờ chỗ không có căn cứ/); } },
   { has: "hãy cho biết từng ý dưới đây đúng hay sai", right: (q) => tf(q, [
     [/vá nền trời, bức tường khó hơn vá gương mặt/, !(co(q, "Nền trời, bức tường, vạt áo đều làm khá nhanh. Gương mặt thì khác") && co(q, "người trong ảnh đã thành người lạ"))],
     [/bản quét đầu tiên được cất riêng/, co(q, "Bản quét đầu tiên được cất riêng, không ai động vào") && co(q, "«Sửa hỏng trên máy thì làm lại được»")],
     [/biết chính xác người trong ảnh mặc áo màu gì/, !co(q, "màu áo, màu da chỉ là phỏng đoán")],
-    [/không cần giữ tấm ảnh gốc/, !co(q, "Tấm ảnh gốc trở về với gia đình, nằm trong túi giấy không chứa a-xít")]]) },
+    [/ghi chú sau ảnh bằng bút bi/, !(co(q, "lấy bút chì mềm, viết thật nhẹ ở mặt sau ảnh") && co(q, "Mực bút bi, bút dạ có thể thấm qua giấy, làm hỏng hình"))]]) },
   { has: "Chuyện bức ảnh năm người đứng dưới gốc đa", right: (q) => {
     assert.ok(co(q, "Ảnh sáng rõ trở lại, từng nếp áo cũng hiện ra, nhưng cả nhà không còn ai biết hai người đứng bên trái là ai") && co(q, "«Còn cái tên thì chỉ người trong nhà mới trả lại được, mà phải hỏi khi ông bà còn kể được.»"), "ảnh rõ lại mà không ai nhớ tên người trong ảnh");
     assert.ok(["ngoài trời", "đông người", "từ chối"].every((x) => khongCo(q, x)), "văn bản không so ảnh ngoài trời với ảnh trong nhà, không khuyên từ chối ảnh đông người; ảnh rõ mà không ai nhận ra nên ảnh rõ chưa chắc dễ nhận ra");

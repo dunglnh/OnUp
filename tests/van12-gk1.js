@@ -183,12 +183,12 @@ const CHECKS = [
   } },
   /* ---- Đề 2 ---- */
   { id: S.de2, has: "Ai là người kể lại bữa cơm", right: (q) => coTrong("bua-com-thu-bay", "Tôi mười bốn tuổi") && motLuaChon(q, /mười bốn tuổi.*«tôi»/, "người kể") },
-  { id: S.de2, has: "Mỗi người trong bữa cơm nói theo một kiểu riêng", right: (q) => coTrong("bua-com-thu-bay", "Nhất nghệ tinh, nhất thân vinh") && coTrong("bua-com-thu-bay", "«Kết nối», «đầu ra»") && motLuaChon(q, /quan niệm sống/, "nhiều bè ngôn ngữ") },
+  { id: S.de2, has: "bố, anh và chú mỗi người nói một kiểu", right: (q) => coTrong("bua-com-thu-bay", "Nhất nghệ tinh, nhất thân vinh") && coTrong("bua-com-thu-bay", "«Kết nối», «đầu ra»") && motLuaChon(q, /quan niệm sống/, "nhiều bè ngôn ngữ") },
   { id: S.de2, has: "cách chọn người kể của đoạn trích", right: () => {
     const t = doan("bua-com-thu-bay");
     return [/tay mẹ run/.test(t) && /rửa rất lâu/.test(t), !/hiểu được chừng một nửa/.test(t), true, /không biết mình nên đứng về phía ai\.$/.test(t)];
   } },
-  { id: S.de2, has: "ông Phúc trả bà cụ bao nhiêu tiền", right: (q) => {
+  { id: S.de2, has: "ông Phúc cho bà cụ cầm chiếc chăn bông lấy bao nhiêu tiền", right: (q) => {
     const t = doan("hieu-cam-do"), xin = /cho tôi cầm (\S+) hào/.exec(t)[1], tra = /«Chăn bông cũ, rách, ẩm: (\S+) hào\.»/.exec(t)[1];
     const SO = { hai: 2, ba: 3, bốn: 4, năm: 5 };
     assert.ok(SO[tra] < SO[xin], "ông Phúc trả ít hơn số tiền bà cụ xin");
@@ -197,8 +197,8 @@ const CHECKS = [
   { id: S.de2, has: "đã định nói «thôi thì năm hào»", right: (q) => coTrong("hieu-cam-do", "Ông đã định nói «thôi thì năm hào»") && coTrong("hieu-cam-do", "– Ba hào.") && motLuaChon(q, /trắc ẩn.*nhường chỗ/, "lòng trắc ẩn thua nỗi lo lời lỗ") },
   { id: S.de2, has: "chất hiện thực của đoạn trích", right: () => {
     const t = doan("hieu-cam-do");
-    // a) lời kể không than thở, bình luận; c) bà cụ nói rồi bỏ lửng, ông Phúc đáp gọn; d) bà cụ hẹn ra Giêng mới chuộc
-    return [/(thương thay|tội nghiệp|đáng thương|xót xa|than ôi|độc ác|nhẫn tâm)/i.test(t), /Lũ cuốn mất/.test(t), /nhà tôi còn ba đứa cháu…\n/.test(t) && /\n– Ba hào\. Lấy thì lấy, không thì thôi, cụ ạ\./.test(t), !/ra Giêng tôi chuộc/.test(t)];
+    // a) lời kể không than thở, bình luận; c) bà cụ nói rồi bỏ lửng, ông Phúc đáp gọn; d) ông nhìn đúng chỗ bà cụ đã đứng
+    return [/(thương thay|tội nghiệp|đáng thương|xót xa|than ôi|độc ác|nhẫn tâm)/i.test(t), /Lũ cuốn mất/.test(t), /nhà tôi còn ba đứa cháu…\n/.test(t) && /\n– Ba hào\. Lấy thì lấy, không thì thôi, cụ ạ\./.test(t), !/nhìn mãi ra cửa, chỗ lúc trưa bà cụ đã đứng/.test(t)];
   } },
   { id: S.de2, has: "Ở khổ thơ thứ ba, người con đang ở đâu, vào lúc nào", right: (q) => { assert.ok(/Chiều phố lạ mưa rơi/.test(hatMuoi[2][1]) && /Chấm miếng cơm với muối/.test(hatMuoi[2][2]), "khổ ba: chiều mưa phố lạ, cơm chấm muối"); return motLuaChon(q, /^nơi phố lạ, vào một chiều mưa rơi$/, "cảnh của khổ ba"); } },
   { id: S.de2, has: "«hạt muối» dần gợi đến điều gì", right: (q) => coTrong("hat-muoi", "Mà mặn suốt đời con.") && motLuaChon(q, /lặng thầm của cha/, "ý nghĩa biểu tượng") },
@@ -449,7 +449,7 @@ const DA_XEM = [];
 assert.deepEqual(lo.concat(loCK1), DA_XEM, "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {
-  const a = motCau("ông Phúc trả bà cụ bao nhiêu tiền"), b = motCau("Câu văn nào dưới đây có hàm ý mỉa mai");
+  const a = motCau("ông Phúc cho bà cụ cầm chiếc chăn bông lấy bao nhiêu tiền"), b = motCau("Câu văn nào dưới đây có hàm ý mỉa mai");
   const gia = Object.assign({}, b, { x: b.x + " Hiệu cầm đồ trả ba hào, ít hơn số tiền bà cụ xin cầm." });
   assert.ok(doLo([a, gia], (q) => q.topic).some((s) => / ba hào ít$| bà cụ xin$/.test(s)), "bộ dò phải bắt được đáp án nằm trong lời giải câu khác");
 }

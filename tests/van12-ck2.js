@@ -5,7 +5,7 @@
 // số đề lấy từ danh mục (không ghi cứng); ma trận 10 – 8 – 7 của kho lớp 12 (đoạn “Chung của các phiên lớp 12” của
 // docs/KE-HOACH-NOI-DUNG.md).
 // Đọc lại bằng code: bài thơ tám chữ người soạn viết (số tiếng từng dòng, khổ bốn dòng, vần chân cách: cùng vần, cùng thanh bằng hoặc
-// trắc), bảng số lượt mượn sách (tổng mỗi năm, tỉ lệ đọc sách, loại sách duy nhất tăng hơn một phần ba) và bảng lượng nước mưa từng tháng
+// trắc), bảng số lượt mượn sách (tổng mỗi năm, tỉ lệ đọc sách, loại sách duy nhất tăng tới một nửa) và bảng lượng nước mưa từng tháng
 // (tổng của mười hai tháng, số tháng không thu được nước) của hai văn bản thông tin, các mốc giờ của bài phóng sự, rồi tính lại đáp án các
 // câu có số liệu, các ý đúng/sai 4 ý, các câu hỏi chi tiết (đối chiếu chữ của đoạn đọc) và các câu tiếng Việt nhận ra một biện pháp, một
 // dấu hiệu (chỉ một lựa chọn có dấu hiệu được hỏi; CHECKS: nhận câu bằng một đoạn chữ của đề, đúng một câu trong kho).
@@ -105,9 +105,9 @@ const MUON = (() => {
   assert.ok(new RegExp("phiếu hỏi cho " + m[2] + " học sinh").test(t), "số học sinh được hỏi khớp");
   const ld = [...t.matchAll(/«[^»]+» \((\d+) bạn\)/g)].map((x) => +x[1]);
   assert.ok(ld.length === 2 && ld[0] > ld[1] && sum(ld) <= +m[2] - +m[1], "số bạn chọn hai lí do (nhiều nhất trước) không quá số bạn không đọc");
-  const tang = loai.filter((l) => r[l][1] - r[l][0] > r[l][0] / 3);
-  assert.deepEqual(tang, ["Sách khoa học, kĩ thuật"], "sách khoa học, kĩ thuật là loại duy nhất tăng hơn một phần ba");
-  assert.ok(/sách khoa học, kĩ thuật là loại duy nhất có số lượt mượn tăng hơn một phần ba/.test(t));
+  const tang = loai.filter((l) => r[l][1] - r[l][0] >= r[l][0] / 2);
+  assert.deepEqual(tang, ["Sách khoa học, kĩ thuật"], "sách khoa học, kĩ thuật là loại duy nhất tăng tới một nửa");
+  assert.ok(/sách khoa học, kĩ thuật là loại duy nhất có số lượt mượn tăng tới một nửa/.test(t));
   return { r, loai, doc: +m[1], hoi: +m[2] };
 })();
 const MUA = (() => {
@@ -156,7 +156,7 @@ const CHECKS = [
     [/nhóm sinh viên tình nguyện/, () => /nhóm sinh viên tình nguyện/.test(t)],
     [/chỉ nêu số chuyến xe/, () => !/Anh Lộc/.test(t)],
     [/bộc lộ suy nghĩ riêng/, () => /Tôi .*chợt nghĩ/.test(t)]]); } },
-  { id: S.de1, has: "dữ liệu nào là dữ liệu sơ cấp", right: (q) => coTrong("doc-gi", "phát phiếu hỏi cho " + MUON.hoi + " học sinh", "lấy từ sổ mượn") && motLuaChon(q, /phiếu hỏi/) },
+  { id: S.de1, has: "đâu là dữ liệu sơ cấp", right: (q) => coTrong("doc-gi", "phát phiếu hỏi cho " + MUON.hoi + " học sinh", "lấy từ sổ mượn") && motLuaChon(q, /phiếu hỏi/) },
   { id: S.de1, has: "Theo tôi, đây là tín hiệu đáng mừng nhất", right: (q) => coTrong("doc-gi", trongNgoac(q)) && motLuaChon(q, /chủ quan/) },
   { id: S.de1, has: "Dựa vào số liệu đã cho", right: (q) => { const r = MUON.r, tg = (l) => r[l][1] - r[l][0]; return tf(q, [
     [/Tổng số lượt mượn .* ít hơn năm học trước/, () => r["Tổng cộng"][1] < r["Tổng cộng"][0]],
@@ -166,7 +166,8 @@ const CHECKS = [
   { id: S.de1, has: "Kết luận nào dưới đây có đủ cơ sở", right: (q) => {
     const r = MUON.r; assert.ok(r["Sách tham khảo các môn học"][1] > 0, "sách tham khảo vẫn được mượn: «bỏ hẳn» là sai");
     coTrong("doc-gi", "cần một cuộc khảo sát khác mới khẳng định được");
-    return motLuaChon(q, /^ở trường này, .*khoa học/);
+    assert.ok(r["Sách khoa học, kĩ thuật"][1] >= 1.5 * r["Sách khoa học, kĩ thuật"][0], "sách khoa học, kĩ thuật năm sau được mượn nhiều hơn hẳn");
+    return motLuaChon(q, /^năm học sau, sách khoa học/);
   } },
   { id: S.de1, has: "người qua đường cho rằng việc bà gieo hạt", right: (q) => coTrong("mua-kho", "trời chưa mưa, gieo uổng") && motLuaChon(q, /uổng công, vì trời chưa có mưa/) },
   { id: S.de1, has: "đời cũng như đất ấy", right: (q) => coTrong("mua-kho", "đời cũng như đất ấy", "mùa khô khát") && motLuaChon(q, /gian khó/) },
@@ -174,7 +175,7 @@ const CHECKS = [
   { id: S.de1, has: "Xét bài thơ theo các giá trị của tác phẩm văn học", right: (q) => tf(q, [
     [/hướng dẫn kĩ thuật gieo trồng/, () => false],
     [/sống chủ động, không buông xuôi/, () => coTrong("mua-kho", "Người giữ được niềm tin")],
-    [/chỉ kể chuyện riêng của một bà cụ/, () => !doan("mua-kho").includes("đời cũng như đất ấy")],
+    [/chỉ có giá trị khi bà cụ, thửa ruộng trong bài đều có thật/, () => !coTrong("mua-kho", "đời cũng như đất ấy")],
     [/mầm non nhú lên giữa khe kẽ, ruộng xanh từng hàng/, () => coTrong("mua-kho", "Mầm non nhú lên giữa từng khe kẽ", "mướt xanh từng hàng")]]) },
   { id: S.de1, has: "Chỉ có thể giữ cho dòng kênh sạch", right: (q) => {
     const c = trongNgoac(q).toLowerCase(); q.o.forEach((o) => assert.ok(c.includes(o.slice(1, -1)), "lựa chọn có trong câu: " + o));
@@ -493,7 +494,8 @@ const khoGK2 = gk2[2].questions.filter((q) => TOPICS.includes(q.topic) && q.topi
 const loGK2 = TOPICS.filter((t) => t !== "Viết").flatMap((t) => doLo(kho.filter((q) => q.topic === t).concat(khoGK2.filter((q) => q.topic === t)), tenAll, psgCua))
   .filter((s) => s.includes("gk2:") && !/^gk2:\S+ → gk2:/.test(s));
 if (process.env.DO_LO) console.log("Đáp án có ở câu rút được cùng lúc (xem tay):\n" + lo.concat(loGK2).join("\n"));
-const DA_XEM = [];
+// câu đúng/sai và câu hỏi kết luận cùng gọi tên một loại sách trong bảng; ý đúng/sai nói ngược chiều, không chỉ ra đáp án (Phiên RS12-2)
+const DA_XEM = ["de1#9 → de1#10: sách khoa học"];
 assert.deepEqual(lo.concat(loGK2), DA_XEM, "đáp án có ở câu rút được cùng lúc đã đổi: chạy DO_LO=1, xem tay rồi sửa DA_XEM");
 // bộ dò bắt được chỗ lộ cố ý viết sai
 {

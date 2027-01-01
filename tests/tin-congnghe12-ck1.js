@@ -571,7 +571,7 @@ const CHECKS = [
     assert.equal(s.at.name, hoi, "hỏi đúng tên dữ liệu"); const op = tim(s, "option").filter((o) => chuCuaNut(o) === chon); assert.equal(op.length, 1); return op[0].at.value; } },
   // Bài 8, Bài 10: trình tự việc làm
   { id: "cnr", has: "cần lập sơ đồ nguyên lí cho mạch điện của căn bếp", right: (q) => xepTheo(q.o, ["hỏi chủ nhà", "liệt kê công tắc", "vừa liệt kê nối", "vẽ các kí hiệu"]) },
-  { id: "cnr", has: "mạch đèn cổng", right: (q) => xepTheo(q.o, ["đánh dấu lên tường", "gắn máng gen", "luồn dây vào máng gen", "soát từng mối nối", "đấu mạch với nguồn"]) },
+  { id: "cnr", has: "mạch đèn cổng", right: (q) => xepTheo(q.o, ["đánh dấu lên tường", "gắn máng gen", "đi dây trong máng gen", "soát từng mối nối", "đấu mạch với nguồn"]) },
   // Bài 9: công suất ứng với dòng điện định mức của ổ cắm kéo dài ở điện áp lưới (P = U × I, cosφ = 1), phần còn lại được dùng thêm
   { id: "cnr", has: "Một ổ cắm kéo dài ghi", right: (q) => { const [Uo, I] = so(q.q, "“# V – # A”"), [U] = so(q.q, "ở lưới điện # V"), [Im] = so(q.q, "vẫn không quá # A"), P = U * I, [a] = so(q.q, "nồi cơm điện # W"), [b] = so(q.q, "ấm siêu tốc # W");
     assert.ok(/cosφ = 1\)/.test(q.q) && Im === I && U <= Uo && a + b < P, "ổ đang dùng chưa quá dòng điện định mức"); const w = (o) => +y(o, / (\d{1,3}(?: \d{3})*) W$/)[1].replace(/ /g, ""), c = q.o.filter((o) => a + b + w(o) <= P).sort((x, y2) => w(y2) - w(x)); assert.ok(/có công suất lớn nhất cắm được/.test(q.q) && c.length === 2 && q.o.some((o) => a + b + w(o) > P && a + b + w(o) <= Uo * I), "hai đồ cắm được, có đồ chỉ cắm được khi tính nhầm theo điện áp ghi trên ổ");
@@ -592,7 +592,7 @@ const KHOA = [
   ["thr", "Bài của bạn nào chắc chắn là siêu văn bản", "Bài của Hà: nháy vào một tên người thì mở trang viết về người đó"], // tr. 57: siêu liên kết
   ["cnr", "ít khi lắp bên trong nhà", "Để người ghi số, kiểm tra không phải vào nhà"], // tr. 39: công tơ ở tủ điện ngoài trời, trước tủ điện tổng
   ["cnr", "Tối nay đèn không sáng", "Bóng và công tắc của đèn"], // tr. 40: tủ điện nhánh cấp điện cho đèn, ổ cắm
-  ["cnr", "Dây chảy trong cầu dao nhà ông Sáu", "Khi dòng lớn quá mức, mạch không được ngắt"], // tr. 44
+  ["cnr", "Dây chảy trong cầu dao nhà ông Sáu", "Khi dòng lớn quá mức, mạch không tự ngắt"], // tr. 44
   ["cnr", "Hai cuộn dây điện lõi đồng", "Lõi to hơn, dùng được cho đồ điện mạnh hơn"], // tr. 46
   ["cnr", "hai công tắc hai cực mắc nối tiếp", "Tắt ở chỗ này thì chỗ kia không bật lại được đèn"], // tr. 50
   ["cnr", "chưa vặn bóng", "Dòng điện rất lớn chạy tắt qua chỗ chạm, dây dễ cháy"], // tr. 52: mạch không đoản mạch

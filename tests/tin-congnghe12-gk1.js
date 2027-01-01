@@ -273,12 +273,12 @@ const CHECKS = [
   { id: "cn1", has: "Một máy nén khí chạy bằng động cơ ba pha", right: (q) => { assert.ok(q.q.includes("nối tam giác")); const [Rt, X] = so(q.q, "R = # Ω, X = # Ω"), [Ud] = so(q.q, "Ud = # V");
     coX(q, "Z = √(" + vn(Rt) + "² + " + vn(X) + "²) = " + vn(Math.hypot(Rt, X)) + " (Ω)"); return lam(BA * Ud / Math.hypot(Rt, X), 1); } },
   // Bài 3: ba đèn 220 V nối tam giác vào mạng 380/220 V (đọc sơ đồ)
-  { id: "cn1", has: "Ba bóng đèn loại 220 V – 100 W được mắc", right: (q) => { const sd = docBaPha(q.svg), [Ud, Up] = so(q.q, "#/# V"), [Uden] = so(q.q, "loại # V"), U = apDen(sd, Ud, Up);
+  { id: "cn1", has: "Ba bóng đèn sợi đốt loại 220 V – 100 W được mắc", right: (q) => { const sd = docBaPha(q.svg), [Ud, Up] = so(q.q, "#/# V"), [Uden] = so(q.q, "loại # V"), U = apDen(sd, Ud, Up);
     return q.o.map((o) => {
       if (o === "Ba bóng đèn được nối hình tam giác.") return cachNoi(sd) === "tam giác";
       if (o === "Dòng điện trong mỗi dây pha bằng dòng điện qua mỗi đèn.") return cachNoi(sd) !== "tam giác";
       if (o === "Nếu dây pha C bị đứt thì điện áp đặt vào Đ1 vẫn không đổi.") return !sd.tai[0].includes("C");
-      if (/^Lúc vừa đóng điện, mỗi đèn tiêu thụ công suất lớn hơn \d+ W\.$/.test(o)) { const [P] = so(q.q, "– # W"), [moc] = so(o, "lớn hơn # W"); return U.every((u) => P * (u / Uden) ** 2 > moc); }
+      if (/^Khi ba đèn còn sáng, mỗi đèn tiêu thụ công suất lớn hơn \d+ W\.$/.test(o)) { const [P] = so(q.q, "– # W"), [moc] = so(o, "lớn hơn # W"); return U.every((u) => P * (u / Uden) ** 2 > moc); }
       return null; }); } },
   // Bài 4: cắt một trạm biến áp thì mất điện ở mọi nơi tiêu thụ nhận điện qua trạm đó (đọc sơ đồ)
   { id: "cn1", has: "phải cắt điện để sửa chữa", right: (q) => { const c = docCay(q.svg), t = c.tim(y(q.q, /Trạm ([\d,]+\/[\d,]+ kV) phải cắt điện/)[1]);
@@ -287,7 +287,7 @@ const CHECKS = [
     const tang = tram(c.duong(t)[1].ten); assert.ok(tang && tang.vao < tang.ra, "trạm sau nhà máy là trạm tăng áp");
     return vaVoi(mat.map((x, i) => (i ? x.ten.charAt(0).toLowerCase() + x.ten.slice(1) : x.ten))); } },
   // Bài 6: đường đi của điện năng tới đèn của một phân xưởng
-  { id: "cn1", has: "mua thêm một máy tiện ba pha", right: (q) => xepTheo(q.o, ["đọc nhãn máy", "chọn aptomat", "ngắt điện ở tủ điện", "soát lại mối nối", "đóng điện cho máy"]) },
+  { id: "cn1", has: "mua thêm một máy tiện.", right: (q) => xepTheo(q.o, ["đọc nhãn máy", "chọn aptomat", "ngắt điện ở tủ điện", "soát lại mối nối", "đóng điện cho máy"]) },
   // Bài 6: tự luận, sơ đồ mạng điện sản xuất quy mô nhỏ hai phân xưởng (đúng số tủ của đề), thứ tự đóng điện
   { id: "cn1", has: "Hễ một máy may bị chập", essay: (q) => {
     coThang(q, "tủ điện phân phối tổng", "tủ điện phân phối nhánh", "tủ điện động lực", "tủ điện chiếu sáng", "thử hết điện"); coX(q, "Bài gợi ý:"); } },
@@ -328,6 +328,8 @@ const CHECKS = [
   { id: "cn2", has: "ít nhất 700 triệu kWh", right: (q) => { const [can] = so(q.q, "ít nhất # triệu kWh"), [P] = so(q.q, "nhà máy # MW"), h = { "Thuỷ điện": so(q.q, "thuỷ điện # giờ")[0], "Nhiệt điện than": so(q.q, "nhiệt điện than # giờ")[0], "Điện gió": so(q.q, "điện gió # giờ")[0], "Điện mặt trời": so(q.q, "điện mặt trời # giờ")[0] };
     const dat = Object.keys(h).filter((k) => k !== "Nhiệt điện than" && P * h[k] / 1000 >= can); assert.equal(dat.length, 1, "một loại đủ điện, không thải khí nhà kính"); coX(q, vn(P * h[dat[0]] / 1000) + " triệu kWh");
     const c = q.o.filter((o) => o.startsWith(dat[0] + ",")); assert.equal(c.length, 1); assert.ok(c[0].includes("khoảng " + vn(P * h[dat[0]] / 1000) + " triệu kWh")); return c[0]; } },
+  // Bài 6: phân xưởng mới có tủ phân phối nhánh, tủ động lực, tủ chiếu sáng; tủ phân phối tổng dùng chung cho cả xưởng
+  { id: "cn2", has: "Xưởng xây thêm phân xưởng 3", right: (q) => { assert.ok(/máy dệt và hệ thống đèn/.test(q.q)); const TU = ["tủ phân phối nhánh", "tủ động lực", "tủ chiếu sáng"]; coX(q, TU.join(", ")); return lam(TU.length, 1) + " tủ"; } },
   // Bài 7: ngắt tủ nào để chỉ một khu mất điện (đọc sơ đồ)
   { id: "cn2", has: "Cần sửa đường dây tới khu C", right: (q) => { const c = docCay(q.svg), C = c.tim("Khu C");
     const giu = c.la(c.goc).filter((x) => x !== C).map((x) => x.ten);
@@ -533,7 +535,7 @@ const CUM_CHUNG = new Set(["truyền dữ liệu", "một máy tính",
   "dây trung tính", "tải ba pha", "ba dây pha", "điện áp định", "áp định mức", "lưới truyền tải", "khu dân cư", "điện mặt trời", "pin tích năng",
   "tủ điện động", "điện động lực", "tủ động lực", "tủ chiếu sáng", "tủ khu vực", "các thiết bị"]);
 const DA_XEM = [];
-// câu cuối kì I hỏi nhà bỏ ADSL, chuyển sang cáp quang thì phải thay thiết bị nào; hai câu này nói về loại modem, về tấm ảnh gửi qua modem
+// câu cuối kì I hỏi đường dây đồng vào nhà được thay bằng cáp quang thì phải thay thiết bị nào; hai câu này nói về loại modem, về tấm ảnh gửi qua modem
 const DA_XEM_CHU_DE = ["th1#10 → ck1-th1#6: modem", "th2#10 → ck1-th1#6: modem"];
 const boDau = (s) => String(s).normalize("NFC").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const TU_CHUNG_ = TU_CHUNG.map((p) => " " + boDau(p) + " ").sort((a, b) => b.length - a.length);
