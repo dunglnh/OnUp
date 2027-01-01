@@ -510,10 +510,10 @@ const CHECKS = [
     return motLuaChon(q, (o) => !loiTT(o).length && /\bnot to\b/.test(o) === phuDinh && /\btold us\b/.test(o));
   } },
   { has: "my aunt offered me to cook", np: 1, right: (q) => kiemLoi(q, loiTT, "offered to cook") },
-  // Phiên BS12: tường thuật lời đề nghị lịch sự (Could you …, please?) bằng ask + tân ngữ + to-infinitive
-  { has: "Grandpa said to me", np: 1, right: (q) => {
-    assert.ok(/^Could you \w+ me\b.*please\?$/.test(trongNgoac(q.q)), "câu gốc là lời đề nghị lịch sự");
-    return motLuaChon(q, (o) => !loiTT(o).length && /\basked me to show him\b/.test(o) && !/\bnot to\b/.test(o));
+  // Phiên BS12, RS12-2: tường thuật lời mời (Would you like to …?) bằng invite + tân ngữ + to-infinitive
+  { has: "“Would you like to join our book club, Mr Hung?”", np: 1, right: (q) => {
+    assert.ok(/^Would you like to \w+\b.*\?$/.test(trongNgoac(q.q)), "câu gốc là lời mời");
+    return motLuaChon(q, (o) => !loiTT(o).length && /\binvited Mr Hung to join their\b/.test(o));
   } },
   { has: "advised my grandfather ___ (not / sit)", np: 1, right: (q) => {
     const c = (f) => dien(q, f).replace(" (not / sit)", "");

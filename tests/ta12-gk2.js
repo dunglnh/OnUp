@@ -485,9 +485,9 @@ const CHECKS = [
     q.o.forEach((o) => assert.ok(/^responded \w+$/.test(o), "mọi lựa chọn là responded + một giới từ"));
     return motLuaChon(q, (o) => o === "responded " + VP.respond);
   } },
-  { has: "the most beautiful place I ___", right: (q) => {
-    assert.ok(/\bthe most \w+ \w+ I ___/.test(q.q), "so sánh nhất, chủ ngữ I");
-    return motLuaChon(q, (o) => /^have ever \w+ed$/.test(o), "present perfect + ever, hợp chủ ngữ I");
+  { has: "the smallest kitchen I ___", right: (q) => {
+    assert.ok(/\bthe \w+est \w+ I ___/.test(q.q) && /\bhas the\b/.test(q.q), "so sánh nhất, chủ ngữ I, câu ở thì hiện tại");
+    return motLuaChon(q, (o) => /^have ever (seen|\w+ed)$/.test(o), "present perfect + ever, hợp chủ ngữ I");
   } },
   { has: "The new bus line runs every ten minutes. This has made", right: (q) => {
     // câu sau mở đầu bằng This (nói về cả câu trước) → , which + phần còn lại của câu sau
@@ -495,11 +495,11 @@ const CHECKS = [
     assert.ok(/^This /.test(b), "câu sau mở đầu bằng This");
     return motLuaChon(q, (o) => o === a.replace(/\.$/, "") + ", which " + b.replace(/^This /, ""));
   } },
-  { has: "Lan didn't apply for the job because she didn't have enough experience", right: (q) => {
-    // X because Y → Y, so X (đổi chỗ tên và đại từ); so chỉ kết quả
+  { has: "We moved to the suburbs because the rent in the city centre was too high", right: (q) => {
+    // X because Y → Y, so X; so chỉ kết quả
     const [x, y] = trongNgoac(q.q).replace(/\.$/, "").split(" because ");
     assert.equal(QH.so, "kết quả");
-    const want = y.replace(/^she /, "Lan ") + ", so " + x.replace(/^Lan /, "she ") + ".";
+    const want = y.replace(/^the /, "The ") + ", so " + x.replace(/^We /, "we ") + ".";
     return motLuaChon(q, (o) => !loiNoi(o).length && o === want);
   } },
   // Cloze

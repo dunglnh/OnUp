@@ -249,7 +249,7 @@ const ING = { ringing: "ring", "going out": "go out", breaking: "break", arrivin
   walking: "walk", skiing: "ski", cooking: "cook", taking: "take", watching: "watch", cleaning: "clean", shining: "shine", losing: "lose" };
 const NGAN = ["ring", "go out", "break", "arrive", "move", "finish", "see", "lose"], DAI = ["take", "cook", "clean", "watch", "ski", "walk", "shine"];
 const HIEN_TAI = /\b(rings|cooks|has rung|have rung|takes|is ringing)\b/;
-const menhDe = (s) => s.replace(/[.!?]$/, "").split(/,\s*| (?=(?:when|while|after|and then) )/i).map((c) => c.trim()).filter(Boolean);
+const menhDe = (s) => s.replace(/[.!?]$/, "").split(/,\s*| (?=(?:when|while|after|and then|and my) )/i).map((c) => c.trim()).filter(Boolean);
 const dongTu = (c) => {
   const m = /\b(was|were) (going out|\w+ing)\b/.exec(c);
   if (m) return { thi: "QKTD", v: ING[m[2]] || m[2] };
@@ -265,7 +265,7 @@ const loiQK = (s) => {
     if (/^while\b/i.test(c) && d.thi !== "QKTD") loi.push("mệnh đề while (hành động dài) dùng quá khứ tiếp diễn: " + c);
     if (/\bin (1[89]|20)\d\d\b/.test(c) && d.thi === "QKTD") loi.push("việc đã xong, có năm: quá khứ đơn: " + c);
   });
-  if (/^At \d+ (a|p)\.m\./.test(s)) cs.filter((x) => DAI.includes(x.d.v) && x.d.thi !== "QKTD").forEach((x) => loi.push("mốc giờ cụ thể: quá khứ tiếp diễn: " + x.c));
+  if (/^At (\d+ (a|p)\.m\.|\w+ o'clock last night)/.test(s)) cs.filter((x) => DAI.includes(x.d.v) && x.d.thi !== "QKTD").forEach((x) => loi.push("mốc giờ cụ thể: quá khứ tiếp diễn: " + x.c));
   const ngan = /\bwhen\b/i.test(s) && cs.find((x) => NGAN.includes(x.d.v) && x.d.thi === "QKD");
   if (ngan) cs.filter((x) => x !== ngan && DAI.includes(x.d.v) && x.d.thi !== "QKTD").forEach((x) => loi.push("hành động dài bị cắt ngang: quá khứ tiếp diễn: " + x.c));
   return loi;
@@ -362,7 +362,7 @@ const THU = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
 const CHECKS = [
   // Unit 1
   { has: "When the fire alarm ___", right: (q) => motLuaChon(q, (o) => !loiQK(dien(q, o)).length) },
-  { has: "While my mother ___ (cook)", right: (q) => {
+  { has: "At seven o'clock last night, my mother ___ (cook)", right: (q) => {
     const c = (o) => dien(q, o).replace(" (cook)", "");
     assert.deepEqual(loiQK(c(q.ans[0])), []); ["cooked", "cooks"].forEach((f) => assert.ok(loiQK(c(f)).length, "dạng khác phải sai: " + f));
     return q.ans[0];
