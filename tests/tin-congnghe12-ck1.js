@@ -558,7 +558,7 @@ const CHECKS = [
   /* ===== câu riêng của Phiên BS12-hk1 ===== */
   // Bài 7: chú thích <!-- … --> không hiện ra trang; các lựa chọn khác là phần tử có chữ hiện ra
   { id: "thr", has: "để lại một lời nhắc trong tệp HTML", right: (q) => { const la = /^<!-- ([^<>]+) -->$/, c = q.o.filter((o) => la.test(o)); assert.equal(c.length, 1);
-    q.o.filter((o) => !la.test(o)).forEach((o) => assert.deepEqual(chuHien(docHtml(o)), [la.exec(c[0])[1]], "phần tử hiện đúng lời nhắc: " + o)); return c[0]; } },
+    q.o.filter((o) => !la.test(o)).forEach((o) => assert.deepEqual(chuHien(docHtml(o)), [/^</.test(o) ? la.exec(c[0])[1] : o], "phần tử hiện đúng lời nhắc: " + o)); return c[0]; } },
   // Bài 10: chỉ đường dẫn có giao thức, tên miền mới gắn cứng với tên miền cũ
   { id: "thr", has: "dời sang một tên miền mới", right: (q) => { assert.ok(/liên kết có href nào/.test(q.q)); const c = q.o.filter((o) => /^https?:\/\/[^/]+\//.test(o)); assert.equal(c.length, 1); return c[0]; } },
   // Bài 11: định dạng ảnh trình duyệt hỗ trợ (sách: PNG, JPEG, GIF, thêm JPEG-XR, WebP); ảnh méo khi width, height khác tỉ lệ ảnh gốc
@@ -589,7 +589,7 @@ const CHECKS = [
 ];
 // câu của Phiên BS12-hk1 không tính được bằng code: khoá đáp án đã đối chiếu với sách (trang in ghi kèm)
 const KHOA = [
-  ["thr", "Tệp .txt soạn bằng Notepad", "Nháy vào một chỗ là sang được tài liệu khác"], // tr. 57: siêu liên kết
+  ["thr", "Bài của bạn nào chắc chắn là siêu văn bản", "Bài của Hà: nháy vào một tên người thì mở trang viết về người đó"], // tr. 57: siêu liên kết
   ["cnr", "đứng trước mọi tủ điện trong nhà", "Đo đủ điện các phòng, người ghi số không phải vào nhà"], // tr. 39: công tơ ở tủ điện ngoài trời, trước tủ điện tổng
   ["cnr", "Tối nay đèn không sáng", "Bóng và công tắc của đèn"], // tr. 40: tủ điện nhánh cấp điện cho đèn, ổ cắm
   ["cnr", "Cầu dao có lắp dây chảy", "Dây chảy nóng lên rồi đứt, làm hở mạch"], // tr. 44

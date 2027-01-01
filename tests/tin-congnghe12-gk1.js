@@ -254,7 +254,7 @@ const vaVoi = (ds) => (ds.length > 1 ? ds.slice(0, -1).join(", ") + " và " + ds
 /* ---------- câu có phép tính, có hình, câu sắp xếp, câu nối, câu tự luận ----------
    id: th1, th2 (Tin học Đề 1, 2), cn1, cn2 (Công nghệ Đề 1, 2); has: đoạn chữ của đề, đúng một câu trong kho. */
 // Tin học Bài 3: đường truyền và loại tín hiệu vật lí mang dữ liệu (cáp xoắn đôi: tín hiệu điện; Wi-Fi: sóng vô tuyến; cáp quang: ánh sáng)
-const TIN_HIEU = [["Cáp UTP", "Dao động điện"], ["Wi-Fi", "Sóng vô tuyến điện"], ["Cáp quang", "Tín hiệu ánh sáng"]];
+const TIN_HIEU = [["Cáp UTP", "Dao động điện"], ["không dây", "Sóng vô tuyến điện"], ["Sợi thuỷ tinh", "Tín hiệu ánh sáng"]];
 const CHECKS = [
   /* Tin học */
   // Bài 3: tự luận, nối các thiết bị vào mạng gia đình (thiết bị không có Wi-Fi cắm cáp vào cổng LAN; đủ cổng LAN cho các thiết bị cắm cáp)
